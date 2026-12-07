@@ -1,0 +1,6 @@
+2026-12-07 20:20:29 INFO  Decompile.java> shard 1: 1000 ok, 0 failed, 3s  
+2026-12-07 20:20:31 INFO  Decompile.java> shard 1: 2000 ok, 0 failed, 5s  
+2026-12-07 20:20:34 INFO  Decompile.java> shard 1: 3000 ok, 0 failed, 8s  
+2026-12-07 20:20:38 INFO  Decompile.java> shard 1: 4000 ok, 0 failed, 12s  
+2026-12-07 20:20:41 INFO  Decompile.java> shard 1: 5000 ok, 0 failed, 15s  
+2026-12-07 20:20:43 INFO  Decompile.java> shard 1 done: 5424 ok, 0 failed  

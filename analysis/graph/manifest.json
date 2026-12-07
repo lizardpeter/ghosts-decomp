@@ -46,14 +46,14 @@
     },
     {
       "file": "iw6/functions-x360_mp_0909.jsonl",
-      "sha256": "7fa694d4ce53298152b02a5b45eefbbefd41cea78b96a0777f409bdccfb1f620",
-      "rows": 40679,
+      "sha256": "bbc4dab4a025363c499a9e4ff575f49135d672a83154c0d11f3d00440a3f7567",
+      "rows": 41048,
       "cypher": "UNWIND {{ROWS}} AS r MATCH (b:Build {id:r.build}) MERGE (fn:Function {key:r.key}) SET fn.name = coalesce(fn.name, r.name), fn.symbol = r.symbol MERGE (fi:FunctionInstance {id:r.id}) SET fi.build=r.build, fi.va=r.va, fi.size=r.size, fi.status=r.status, fi.type=r.type, fi.src=r.src, fi.bytes_sha256=r.sha MERGE (fi)-[:INSTANCE_OF]->(fn) MERGE (fi)-[:IN_BUILD]->(b) WITH fn, r WHERE r.source <> '' MATCH (sf:SourceFile {path:r.source}) MERGE (fn)-[d:DEFINED_IN]->(sf) SET d.line=r.line"
     },
     {
       "file": "iw6/functions-x360_sp_0909.jsonl",
-      "sha256": "2da586c1490d36172574af092ce38c1d28527465d05af918e84f89429d64e927",
-      "rows": 35994,
+      "sha256": "11ad2ac261a5dcbf874fe497a3d6ad57e8b756d0ec452c18802466ebb8445aa4",
+      "rows": 36164,
       "cypher": "UNWIND {{ROWS}} AS r MATCH (b:Build {id:r.build}) MERGE (fn:Function {key:r.key}) SET fn.name = coalesce(fn.name, r.name), fn.symbol = r.symbol MERGE (fi:FunctionInstance {id:r.id}) SET fi.build=r.build, fi.va=r.va, fi.size=r.size, fi.status=r.status, fi.type=r.type, fi.src=r.src, fi.bytes_sha256=r.sha MERGE (fi)-[:INSTANCE_OF]->(fn) MERGE (fi)-[:IN_BUILD]->(b) WITH fn, r WHERE r.source <> '' MATCH (sf:SourceFile {path:r.source}) MERGE (fn)-[d:DEFINED_IN]->(sf) SET d.line=r.line"
     },
     {
@@ -84,6 +84,18 @@
       "file": "iw6/calls-iw6_ds_xb3.jsonl",
       "sha256": "1ae4822c68ef03266ccc9730de0ffb49485468d965fd7c76567f88c3dc3401b1",
       "rows": 54226,
+      "cypher": "UNWIND {{ROWS}} AS r MATCH (a:FunctionInstance {id:r.caller}) MATCH (c:FunctionInstance {id:r.callee}) MERGE (a)-[e:CALLS]->(c) SET e.kind=r.kind"
+    },
+    {
+      "file": "iw6/calls-x360_mp_0909.jsonl",
+      "sha256": "d5ce840bd1d4c5c37641478da71525f73ebb9ea4434efc6f47a2114404354645",
+      "rows": 72833,
+      "cypher": "UNWIND {{ROWS}} AS r MATCH (a:FunctionInstance {id:r.caller}) MATCH (c:FunctionInstance {id:r.callee}) MERGE (a)-[e:CALLS]->(c) SET e.kind=r.kind"
+    },
+    {
+      "file": "iw6/calls-x360_sp_0909.jsonl",
+      "sha256": "eebaa3fa1747cae75a93db321ea0522418ae4af480650a44c81a34a0b22b0657",
+      "rows": 65541,
       "cypher": "UNWIND {{ROWS}} AS r MATCH (a:FunctionInstance {id:r.caller}) MATCH (c:FunctionInstance {id:r.callee}) MERGE (a)-[e:CALLS]->(c) SET e.kind=r.kind"
     },
     {
