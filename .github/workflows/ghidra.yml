@@ -98,11 +98,19 @@ jobs:
           lang=$(python3 -c "import tomllib; b=[b for b in tomllib.load(open('target.toml','rb'))['build'] if b['id']=='${{ matrix.build }}'][0]; print(b.get('ghidra_language',''))")
           langargs=()
           if [ -n "$lang" ]; then langargs=(-processor "$lang" -cspec default); fi
+          # ghidra_seed_functions: create the PDB's functions from tools/pdb/extract.py's table before analysis,
+          # for builds whose PDB Ghidra's importer cannot load (tools/ghidra/SeedFunctions.java)
+          seed=$(python3 -c "import tomllib; b=[b for b in tomllib.load(open('target.toml','rb'))['build'] if b['id']=='${{ matrix.build }}'][0]; print(b.get('ghidra_seed_functions', False))")
+          seedargs=()
+          if [ "$seed" = "True" ]; then
+            seedargs=(-preScript SeedFunctions.java "$GITHUB_WORKSPACE/analysis/${{ matrix.build }}/pdb/functions.tsv")
+          fi
           /opt/ghidra/support/analyzeHeadless /tmp/proj iw6 \
             -import /tmp/in/${{ matrix.build }}.exe \
             "${langargs[@]}" \
             -scriptPath tools/ghidra \
             -preScript PrepAnalysis.java \
+            "${seedargs[@]}" \
             "${pdbargs[@]}" \
             -postScript ExportAll.java /tmp/raw \
             -analysisTimeoutPerFile 19000 \

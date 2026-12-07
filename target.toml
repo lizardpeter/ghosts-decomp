@@ -16,6 +16,7 @@ source_roots = ['c:\trees\iw6\code_source\src', 'E:\Jenkins\workspace\iw6_valida
 #       "related" = no symbols, but helpful: the Steam builds, which the community clients (iw6x-client, iw6-mod)
 #       have named addresses for, so their names can be carried to the target by matching.
 # `ghidra_language` names the Ghidra language (default compiler spec) where the PE loader cannot pick one.
+# `ghidra_seed_functions = true` creates the PDB's functions (tools/ghidra/SeedFunctions.java) before analysis.
 # `analyze = true` puts a build in the next Ghidra pipeline run (.github/workflows/ghidra.yml); a manual run can
 # name any builds instead.
 #
@@ -114,6 +115,8 @@ analyze = true
 timestamp = "2013-09-08T15:24:33Z"
 original_name = "2-iw6mp.exe"
 ghidra_language = "PowerPC:BE:64:A2ALT-32addr"  # Ghidra has no PE opinion for machine 0x1F2: name it
+ghidra_pdb = false  # Ghidra's PDB importer stops on a big-endian bitfield struct and drops the whole PDB
+ghidra_seed_functions = true  # so its functions are created from analysis/<build>/pdb/functions.tsv instead
 pdb_guid = "1477943A-2F6C-43EE-A4B7-D29F133331BC"
 pdb_age = 1
 exe = { key = "ghosts/exes/[X360] Call of Duty Ghosts [2013-09-09] (PE+MAP+PDB)/2-iw6mp.pe", sha256 = "84d3e2956d0ad5fd8eca40c025b61447d150736511bfa576c31186e46c9ab623" }
@@ -127,6 +130,8 @@ analyze = true
 timestamp = "2013-09-08T15:24:52Z"
 original_name = "1-iw6sp.exe"
 ghidra_language = "PowerPC:BE:64:A2ALT-32addr"  # Ghidra has no PE opinion for machine 0x1F2: name it
+ghidra_pdb = false  # Ghidra's PDB importer stops on a big-endian bitfield struct and drops the whole PDB
+ghidra_seed_functions = true  # so its functions are created from analysis/<build>/pdb/functions.tsv instead
 pdb_guid = "BA954CC0-A098-4B43-A4C2-BE686AF0CB94"
 pdb_age = 1
 exe = { key = "ghosts/exes/[X360] Call of Duty Ghosts [2013-09-09] (PE+MAP+PDB)/1-iw6sp.pe", sha256 = "ff058eb4d0010f941ad7c3c6a7efd4e697ee23f4000bb7a1bb26741c7cf138be" }

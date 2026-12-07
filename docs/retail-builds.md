@@ -98,8 +98,15 @@ also holds the "fast server" and demo builds and the default launch images (not 
   360-specific, so every layout taken from them is still checked against the Store exe. The renderer below the
   draw-list level is the 360's Direct3D 9 variant, not the PC's D3D11; platform folders (`xenon`) don't apply.
 - **Ghidra.** The PE loader has no language for machine 0x1F2, so target.toml names one
-  (`ghidra_language = "PowerPC:BE:64:A2ALT-32addr"`). Stock Ghidra does not decode the Xenon-only VMX128
-  instructions, so functions using them disassemble only partly.
+  (`ghidra_language = "PowerPC:BE:64:A2ALT-32addr"`). Two things Ghidra can't do here, and what replaces them:
+  - Its PDB importer stops on an Xbox GPU register struct (`ArrayIndexOutOfBoundsException` in
+    `DefaultCompositeMember.isGoodAlignment`, on big-endian bitfields) and drops the whole PDB.
+  - It has no exception-directory (.pdata) support for PowerPC, which is where it normally gets function bounds.
+  So these builds run with `ghidra_pdb = false` and `ghidra_seed_functions = true`: tools/ghidra/SeedFunctions.java
+  creates and names every PDB function from analysis/<build>/pdb/functions.tsv before analysis. Types come from
+  analysis/<build>/pdb/types.h (resymc), not Ghidra. A first run without seeding found 22,199 of the SP client's
+  36,070 functions, unnamed.
+  Stock Ghidra does not decode the Xenon-only VMX128 instructions, so functions using them disassemble only partly.
 - `locals.tsv` is empty for these builds, as for the x64 servers: tools/pdb/extract.py reads only 32-bit x86
   frame records.
 
