@@ -9,12 +9,13 @@ ghidra = "12.1.4"
 compiler = "Store target: VS2019 16.11 (cl 19.29.30154), x64, LTCG. Servers and Steam exes: VS2012 (cl 17.00, Updates 2/4), x64"
 # Original source roots, for turning PDB/MAP paths into repo paths (tools/pdb/extract.py). From the server PDBs;
 # demonware, libs and speex sit beside src\ and are kept as <external>.
-source_roots = ['c:\trees\iw6\code_source\src']
+source_roots = ['c:\trees\iw6\code_source\src', 'E:\Jenkins\workspace\iw6_validate_code\iw6\code_source\src']
 
 # kind: "retail" = the final target (the Microsoft Store build, reportedly without Arxan; R2 key pending upload).
 #       "reference" = has symbols (PDB/MAP: the PC server build, Xbox 360 prototype MAPs), keys pending.
 #       "related" = no symbols, but helpful: the Steam builds, which the community clients (iw6x-client, iw6-mod)
 #       have named addresses for, so their names can be carried to the target by matching.
+# `ghidra_language` names the Ghidra language (default compiler spec) where the PE loader cannot pick one.
 # `analyze = true` puts a build in the next Ghidra pipeline run (.github/workflows/ghidra.yml); a manual run can
 # name any builds instead.
 #
@@ -100,6 +101,37 @@ changelist = 715098
 exe = { key = "ghosts/Ghosts/Call of Duty - Ghosts Xbox 360 Server/iw6_ds.exe", sha256 = "1e6d1e312ec1ecfb7233f9efaed1109916c2631292d7ed1144a132abe35b4d3a" }
 pdb = { key = "ghosts/Ghosts/Call of Duty - Ghosts Xbox 360 Server/iw6_ds.pdb", sha256 = "adc55327519572bff56583efbad6822d3ebc6281fe3f91cf1204b481aa5545ca" }
 map = { key = "ghosts/Ghosts/Call of Duty - Ghosts Xbox 360 Server/iw6_ds.map", sha256 = "f55d7409b3259c2bac1de99d9b3450c74b883e7152d403ca986e8d674b9941ad" }
+
+# Xbox 360 clients from the "2013-09-09" dump (linked Sep 8 2013, two months before release): full private PDBs with types, and linker MAPs.
+# IW's "Test" configuration (optimized, asserts kept), built by Jenkins job iw6_validate_code with XDK Nov 2012.
+# PowerPC (big-endian, machine 0x1F2) at 0x82000000, so used for names, types, layouts and source files of the
+# client code the server PDBs lack (cgame, UI/LUI, sound, input, singleplayer), never for code comparison.
+# `exe` is the plain PE image (.pe); the packaged XEX2 (.exe in the folder) sits beside it.
+[[build]]
+id = "x360_mp_0909"
+kind = "reference"
+analyze = true
+timestamp = "2013-09-08T15:24:33Z"
+original_name = "2-iw6mp.exe"
+ghidra_language = "PowerPC:BE:64:A2ALT-32addr"  # Ghidra has no PE opinion for machine 0x1F2: name it
+pdb_guid = "1477943A-2F6C-43EE-A4B7-D29F133331BC"
+pdb_age = 1
+exe = { key = "ghosts/exes/[X360] Call of Duty Ghosts [2013-09-09] (PE+MAP+PDB)/2-iw6mp.pe", sha256 = "84d3e2956d0ad5fd8eca40c025b61447d150736511bfa576c31186e46c9ab623" }
+pdb = { key = "ghosts/exes/[X360] Call of Duty Ghosts [2013-09-09] (PE+MAP+PDB)/2-iw6mp.pdb", sha256 = "520a84a6612a121200a40a811f054d11bbafed9138ff121feabdc889d9cf79f9" }
+map = { key = "ghosts/exes/[X360] Call of Duty Ghosts [2013-09-09] (PE+MAP+PDB)/2-iw6mp.map", sha256 = "d50be5298acd90ee6e3c335007900f44a7861dd111fcced55ce462c5e3a12d7d" }
+
+[[build]]
+id = "x360_sp_0909"
+kind = "reference"
+analyze = true
+timestamp = "2013-09-08T15:24:52Z"
+original_name = "1-iw6sp.exe"
+ghidra_language = "PowerPC:BE:64:A2ALT-32addr"  # Ghidra has no PE opinion for machine 0x1F2: name it
+pdb_guid = "BA954CC0-A098-4B43-A4C2-BE686AF0CB94"
+pdb_age = 1
+exe = { key = "ghosts/exes/[X360] Call of Duty Ghosts [2013-09-09] (PE+MAP+PDB)/1-iw6sp.pe", sha256 = "ff058eb4d0010f941ad7c3c6a7efd4e697ee23f4000bb7a1bb26741c7cf138be" }
+pdb = { key = "ghosts/exes/[X360] Call of Duty Ghosts [2013-09-09] (PE+MAP+PDB)/1-iw6sp.pdb", sha256 = "b67cf84475a0bb2772e44f4e23b3ded9f76e35162c306fbfa31abc2ac427bdfa" }
+map = { key = "ghosts/exes/[X360] Call of Duty Ghosts [2013-09-09] (PE+MAP+PDB)/1-iw6sp.map", sha256 = "a6b64a5ed9ec2c0537b898588e77ee262d37d8c2e0e3801b80a3092c9a670469" }
 
 # Final Steam MP exe (2018-04-25, ProductVersion 3.15), as distributed in Plutonium's exe set.
 # Activision Authenticode signature verifies (digest matches): an unmodified original.

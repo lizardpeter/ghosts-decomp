@@ -62,6 +62,47 @@ These are **ship builds** (config `ServerDH_ORBIS_Ship`): optimized, unlike BO1'
 server builds. So byte-matching the reference is not realistic either; behavioural equivalence is the bar
 throughout. The reference and the retail client should still be much closer in code generation than on BO1.
 
+## Reference builds: Xbox 360 clients with full PDBs (Sep 2013)
+
+The multiplayer and singleplayer Xbox 360 clients from a devkit dump labelled 2013-09-09, linked on Sep 8 2013,
+two months before release. In R2 under `ghosts/exes/[X360] Call of Duty Ghosts [2013-09-09] (PE+MAP+PDB)/`, which
+also holds the "fast server" and demo builds and the default launch images (not yet used).
+
+| Build | File | Linked (UTC) | PDB GUID | Functions (PDB) | MAP publics | Modules |
+|---|---|---|---|---|---|---|
+| **x360_mp_0909** | 2-iw6mp | 2013-09-08 15:24:33 | 1477943A-2F6C-43EE-A4B7-D29F133331BC | 39,718 | 129,325 | 2,142 |
+| x360_sp_0909 | 1-iw6sp | 2013-09-08 15:24:52 | BA954CC0-A098-4B43-A4C2-BE686AF0CB94 | 36,070 | 116,995 | 1,993 |
+
+- **What they are.** IW's "Test" configuration (optimized, asserts kept), built by the Jenkins job
+  `iw6_validate_code` (`E:\Jenkins\workspace\iw6_validate_code\iw6\code_source\src`) with the November 2012 XDK.
+  PowerPC (Xenon, big-endian, PE machine 0x1F2) at 0x82000000. `exe` is the plain PE image (`.pe`); the packaged
+  XEX2 beside it is not needed.
+- **Full private PDBs**: not stripped, about 100,000 type records and 17,500 structs with sizes, globals, statics
+  and line tables. One type each that resymc cannot rebuild (types-errors.txt).
+- **Why they matter: they cover the client.** The server PDBs only hold what a dedicated server links. Functions
+  per source folder, MP client against the PS4 server:
+
+  | Folder | x360_mp_0909 | iw6_ds_ps4 |
+  |---|---|---|
+  | client_mp | 1,413 | 72 |
+  | cgame / cgame_mp | 1,248 / 751 | 102 / 51 |
+  | ui / LUI | 1,334 / 1,153 | 373 / 0 |
+  | snd, snd.cpp | 367, 304 | 6, 30 |
+  | EffectsCore | 1,098 | 0 |
+  | gfx_d3d | 3,149 | 1,080 |
+
+  Client structs are defined in full: `clientActive_t` (56,448 bytes), `cgs_t`, `UiContext`, `LUIElement`,
+  `snd_local_t`, `GfxBackEndData`, `GfxCmdBufState` and the rest.
+- **Limits.** Different CPU, so never compared by code: they give names, prototypes, source files and types, carried
+  to the Store build by content-based matching (strings, constants, call graph). Two months before release and
+  360-specific, so every layout taken from them is still checked against the Store exe. The renderer below the
+  draw-list level is the 360's Direct3D 9 variant, not the PC's D3D11; platform folders (`xenon`) don't apply.
+- **Ghidra.** The PE loader has no language for machine 0x1F2, so target.toml names one
+  (`ghidra_language = "PowerPC:BE:64:A2ALT-32addr"`). Stock Ghidra does not decode the Xenon-only VMX128
+  instructions, so functions using them disassemble only partly.
+- `locals.tsv` is empty for these builds, as for the x64 servers: tools/pdb/extract.py reads only 32-bit x86
+  frame records.
+
 ## Related builds (no symbols): Steam exes from Plutonium's set
 
 | Build | Linked | Notes | sha256 |

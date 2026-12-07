@@ -94,8 +94,13 @@ jobs:
             pdbargs=(-preScript PrepPdb.java /tmp/in/${{ matrix.build }}.pdb
                      -postScript ApplyPdbNames.java "$GITHUB_WORKSPACE/analysis/${{ matrix.build }}/pdb/locals.tsv")
           fi
+          # a build whose machine Ghidra's PE loader has no opinion for (Xbox 360 PowerPC) names its language
+          lang=$(python3 -c "import tomllib; b=[b for b in tomllib.load(open('target.toml','rb'))['build'] if b['id']=='${{ matrix.build }}'][0]; print(b.get('ghidra_language',''))")
+          langargs=()
+          if [ -n "$lang" ]; then langargs=(-processor "$lang" -cspec default); fi
           /opt/ghidra/support/analyzeHeadless /tmp/proj iw6 \
             -import /tmp/in/${{ matrix.build }}.exe \
+            "${langargs[@]}" \
             -scriptPath tools/ghidra \
             -preScript PrepAnalysis.java \
             "${pdbargs[@]}" \

@@ -1,0 +1,1 @@
+Error encountered while reconstructing '_unnamed_0x102c9': pdb error: Support for types of kind 0x0001 is not implemented

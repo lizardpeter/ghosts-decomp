@@ -27,13 +27,13 @@ decrypted exe. We decrypt by emulation instead (`docs/arxan.md`).
 
 ## Symbol builds
 
+- **Xbox 360 clients, Sep 2013, with full private PDBs** (in use: builds `x360_mp_0909`, `x360_sp_0909`, see
+  docs/retail-builds.md). A devkit dump labelled 2013-09-09 carries every exe with its PDB and MAP: the MP and
+  SP clients, two "fast server" builds, two demo builds and the default launch images.
 - **Xbox 360 prototypes with linker MAPs.** The May 9 2013 (build 507466) and May 21 2013 (build 515054)
-  prototypes on archive.org contain `1-iw6sp.exe` with **`1-iw6sp.map`**. The May 9 MAP has 35,899 named
-  functions with MSVC-decorated names (argument types included) across 1,534 objects: names, prototypes and
-  the source-file layout of the singleplayer engine, six months before release. PowerPC, so it can be used
-  only by content-based matching (strings, constants, call graph), never by code comparison.
-  Hidden Palace says the full archives also carry PDBs; unverified (the full download is 9.3 GB).
-- Later 360 prototypes (Jul 19, Aug 29 2013, Sep 23 MP beta): symbol status unknown.
+  prototypes on archive.org contain `1-iw6sp.exe` with **`1-iw6sp.map`** (35,899 named functions in the May 9
+  MAP). Superseded by the September PDBs above, which are later and carry types.
+- Other 360 prototypes (Jul 19, Aug 29, Sep 2 2013, Sep 23 MP beta): symbol status unknown.
 - No PC PDB or MAP is known publicly. (The user mentioned a PC server build with EXE and MAP; R2 key
   pending.) Ghosts has no separate dedicated-server exe; servers ran `iw6mp64_ship.exe`.
 
