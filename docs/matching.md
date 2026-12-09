@@ -60,6 +60,38 @@ Why coverage is lower than on the server pair: the Store build is a client (rend
 code the server lacks), compiled by VS2019 with LTCG (more inlining, different code shape), and the server
 registers few named commands (315 against the client's 1,144).
 
+## Several references, and the Xbox 360 clients (PowerPC)
+
+Each run writes `analysis/<target>/match/<reference>.tsv`; `match/functions.tsv` merges them in target.toml order.
+A target function keeps the first reference's pair, so the PS4 server's 5,467 Store pairs are unchanged (checked
+byte for byte), and a later reference only fills functions nothing earlier matched. Where two references name the
+same target function differently, both are listed in `match/conflicts.tsv`.
+
+The Xbox 360 clients (`x360_mp_0909`, `x360_sp_0909`, docs/retail-builds.md) cover the client code no server has.
+They are PowerPC, so the scan differs (`Build._scan_ppc`): addresses and 32-bit constants are built from
+`lis` plus `addi`/`ori` or a load/store displacement, tracked per register through each function and cleared by
+calls; data tables hold 32-bit big-endian pointers. Floats are loaded from memory there but are often immediates on
+x64, so constants contribute little across the two.
+
+**Inlining.** The 360 clients are IW's "Test" configuration, which keeps small helpers out of line that the final
+builds inline. A string unique to such a helper on the 360 then belongs to its caller in the Store build:
+`mp/cac/camos.csv` is `BG_Customization_RegisterCamos` on the 360 but is inlined into `BG_Customization_Init` on
+the PS4 server and the Store build. Across architectures the matcher therefore refuses a pair whose target is more
+than 2.5 times the reference's size, whatever the method.
+
+First measurement, MP client against the Store build, on the first Ghidra run, whose 360 call graph was damaged
+(docs/retail-builds.md), so propagation is weak; to be redone on the corrected run:
+
+| | pairs |
+|---|---:|
+| 360 MP client → Store, all methods | 1,458 |
+| Store functions the PS4 server had not matched | 932 (474 in LUI, 87 client_mp, 80 social, 45 ui) |
+| matched by both references | 548 before the size cap: 482 agree (88%) |
+
+The disagreements are mostly the inlining case above, or a 360 helper's name against its caller's; the merge keeps
+the PS4 server's name for them. Unlike the Xbox One server, the 360 clients have no blind run, so their precision on
+functions only they cover is estimated from this overlap.
+
 ## Next
 
 - Fuzzy structural matching for the rest (instruction n-grams, constant sets, CFG shape), scored the same way.
