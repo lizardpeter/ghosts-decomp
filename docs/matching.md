@@ -21,23 +21,22 @@ The Xbox One server was analysed **blind** (Ghidra without its PDB, `ghidra_pdb 
 PS4 server, then scored against its own PDB/MAP names (`tools/match/validate.py`; folded functions count as
 correct when their name sets intersect).
 
-**That analysis was not fully blind.** Ghidra finds a PDB by its GUID in the import folder and loads it on its own,
-so the October run of `iw6_ds_xb3` applied its PDB anyway (17,583 of its 18,152 functions carry PDB names). The
-matcher reads no names from the target side, so the names did not leak into matching; the PDB's function bounds
-did, and the Store build has no such bounds, so the precision below is somewhat optimistic. The pipeline now moves
-the PDB out of the import folder for `ghidra_pdb = false` builds; the table below stands until `iw6_ds_xb3` is
-re-analysed and re-scored.
+The first run (October) was not fully blind: Ghidra finds a PDB by its GUID in the import folder and loads it on
+its own, so `iw6_ds_xb3` got its PDB's names and function bounds anyway. The pipeline now moves the PDB out of the
+import folder for `ghidra_pdb = false` builds, and the build was re-analysed (Ghidra alone found 15,635 of the PDB's
+16,190 functions). The leak had made almost no difference:
 
 | method | correct | wrong | precision |
 |---|---:|---:|---:|
-| string | 1,407 | 3 | 99.8% |
-| constant | 70 | 0 | 100% |
-| named | 189 | 0 | 100% |
-| callee | 5,200 | 1 | 100.0% |
-| caller | 5,043 | 4 | 99.9% |
-| **all** | **11,909** | **8** | **99.9%** |
+| string | 1,402 | 3 | 99.8% |
+| constant | 69 | 0 | 100% |
+| named | 155 | 0 | 100% |
+| callee | 5,075 | 1 | 100.0% |
+| caller | 4,927 | 5 | 99.9% |
+| **all** | **11,628** | **9** | **99.9%** |
 
-Coverage: 11,917 of 18,093 functions (65.9%). (BO1, same method: 97.6% precision, 32.6% coverage.) Both are
+Coverage: 11,637 of 17,470 functions (66.6%); with the PDB leaked it was 11,917 of 18,093 (65.9%) at the same
+99.9%. (BO1, same method: 97.6% precision, 32.6% coverage.) Both are
 VS2012 server builds, so this is the easy case; the Store build is harder.
 
 ## Store build (iw6mp64_MSStore_ship) against the PS4 server
