@@ -7,69 +7,68 @@
 void FUN_14047c4a0(void)
 
 {
-  char *pcVar1;
-  longlong *plVar2;
-  undefined *puVar3;
-  int iVar4;
-  undefined8 uVar5;
+  char *_Source;
+  longlong *plVar1;
+  char *_Dest;
+  int iVar2;
+  undefined8 uVar3;
   
-  uVar5 = 0x14047c4aa;
-  CRYPTO_lock(5,1,".\\crypto\\err\\err_str.c",0xee,0x14047c4aa);
+  uVar3 = 0x14047c4aa;
+  FUN_1404037a0(5,1,".\\crypto\\err\\err_str.c",0xee,0x14047c4aa);
   if (DAT_14060f310 == 0) {
-    CRYPTO_lock(6,1,".\\crypto\\err\\err_str.c",0xf1);
+    FUN_1404037a0(6,1,".\\crypto\\err\\err_str.c",0xf1);
     return;
   }
-  CRYPTO_lock(6,1,".\\crypto\\err\\err_str.c",0xf5,uVar5);
-  CRYPTO_lock(9,1,".\\crypto\\err\\err_str.c",0xf6);
+  FUN_1404037a0(6,1,".\\crypto\\err\\err_str.c",0xf5,uVar3);
+  FUN_1404037a0(9,1,".\\crypto\\err\\err_str.c",0xf6);
   if (DAT_14060f310 == 0) {
-    CRYPTO_lock(10,1,".\\crypto\\err\\err_str.c",0xf9);
+    FUN_1404037a0(10,1,".\\crypto\\err\\err_str.c",0xf9);
     return;
   }
-  puVar3 = &DAT_14589a450;
-  plVar2 = &DAT_14589b438;
-  iVar4 = 1;
+  _Dest = &DAT_14589a450;
+  plVar1 = &DAT_14589b438;
+  iVar2 = 1;
   do {
-    *(int *)(plVar2 + -1) = iVar4;
-    if (*plVar2 == 0) {
-      pcVar1 = strerror(iVar4);
-      if (pcVar1 != (char *)0x0) {
-        strncpy();
-        puVar3[0x1f] = 0;
-        *plVar2 = (longlong)puVar3;
+    *(int *)(plVar1 + -1) = iVar2;
+    if (*plVar1 == 0) {
+      _Source = (char *)FUN_1403b0740(iVar2);
+      if (_Source != (char *)0x0) {
+        strncpy(_Dest,_Source,0x20);
+        _Dest[0x1f] = '\0';
+        *plVar1 = (longlong)_Dest;
       }
-      if (*plVar2 == 0) {
-        *plVar2 = (longlong)"unknown";
+      if (*plVar1 == 0) {
+        *plVar1 = (longlong)"unknown";
       }
     }
-    iVar4 = iVar4 + 1;
-    plVar2 = plVar2 + 2;
-    puVar3 = puVar3 + 0x20;
-  } while (iVar4 < 0x80);
+    iVar2 = iVar2 + 1;
+    plVar1 = plVar1 + 2;
+    _Dest = _Dest + 0x20;
+  } while (iVar2 < 0x80);
   DAT_14060f310 = 0;
-  CRYPTO_lock(10,1,".\\crypto\\err\\err_str.c",0x116);
+  FUN_1404037a0(10,1,".\\crypto\\err\\err_str.c",0x116);
   return;
 }
 
 
-// 14047C600  ERR_load_ERR_strings  (line unknown)
+// 14047C600  FUN_14047c600  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 
-void ERR_load_ERR_strings
-               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void FUN_14047c600(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   longlong lVar1;
   undefined8 uVar2;
   
   uVar2 = 0x14047c60a;
-  lVar1 = ERR_func_error_string(DAT_14060f010);
+  lVar1 = FUN_1403f8b50(DAT_14060f010);
   if (lVar1 == 0) {
-    ERR_load_strings(0,&DAT_14060ee50,param_3,param_4,uVar2);
-    ERR_load_strings(0,&DAT_14060f0d0);
-    ERR_load_strings(2,&DAT_14060f010);
+    FUN_1403f8980(0,&DAT_14060ee50,param_3,param_4,uVar2);
+    FUN_1403f8980(0,&DAT_14060f0d0);
+    FUN_1403f8980(2,&DAT_14060f010);
     FUN_14047c4a0();
-    ERR_load_strings(2,&DAT_14589b430);
+    FUN_1403f8980(2,&DAT_14589b430);
   }
   return;
 }

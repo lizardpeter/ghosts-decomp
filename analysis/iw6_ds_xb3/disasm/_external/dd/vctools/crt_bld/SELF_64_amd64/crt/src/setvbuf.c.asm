@@ -86,7 +86,7 @@ LAB_1403afc2b:
   1403AFC3D  5F                   POP RDI
   1403AFC3E  C3                   RET
 
-; 140480D3E  setvbuf$fin$0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/setvbuf.c:150)
+; 140480D3E  FUN_140480d3e  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/setvbuf.c:150)
   140480D3E  4055                 PUSH RBP
   140480D40  4883EC20             SUB RSP,0x20
   140480D44  488BEA               MOV RBP,RDX

@@ -2,41 +2,46 @@
 
 // 1403CB624  _wincmdln  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/wincmdln.c:53)
 
-uchar * __cdecl _wincmdln(void)
+/* Library Function - Single Match
+    _wincmdln
+   
+   Libraries: Visual Studio 2008 Release, Visual Studio 2010 Release, Visual Studio 2012 Release */
+
+byte * _wincmdln(void)
 
 {
   bool bVar1;
   int iVar2;
-  char *pcVar3;
+  byte *pbVar3;
   
-  if (__mbctype_initialized == 0) {
+  if (DAT_14589cf98 == 0) {
     __initmbctable();
   }
-  pcVar3 = _acmdln;
+  pbVar3 = DAT_14589bf48;
   bVar1 = false;
-  if (_acmdln == (char *)0x0) {
-    pcVar3 = "";
+  if (DAT_14589bf48 == (byte *)0x0) {
+    pbVar3 = &DAT_140495da5;
     bVar1 = false;
   }
   do {
-    if ((byte)*pcVar3 < 0x21) {
-      if (*pcVar3 == 0) {
-        return (byte *)pcVar3;
+    if (*pbVar3 < 0x21) {
+      if (*pbVar3 == 0) {
+        return pbVar3;
       }
       if (!bVar1) {
-        for (; (*pcVar3 != 0 && ((byte)*pcVar3 < 0x21)); pcVar3 = pcVar3 + 1) {
+        for (; (*pbVar3 != 0 && (*pbVar3 < 0x21)); pbVar3 = pbVar3 + 1) {
         }
-        return (byte *)pcVar3;
+        return pbVar3;
       }
     }
-    if (*pcVar3 == 0x22) {
+    if (*pbVar3 == 0x22) {
       bVar1 = !bVar1;
     }
-    iVar2 = _ismbblead((uint)(byte)*pcVar3);
+    iVar2 = _ismbblead((uint)*pbVar3);
     if (iVar2 != 0) {
-      pcVar3 = pcVar3 + 1;
+      pbVar3 = pbVar3 + 1;
     }
-    pcVar3 = pcVar3 + 1;
+    pbVar3 = pbVar3 + 1;
   } while( true );
 }
 

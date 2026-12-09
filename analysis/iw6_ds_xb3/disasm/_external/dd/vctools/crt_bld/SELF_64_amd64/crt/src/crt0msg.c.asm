@@ -41,7 +41,7 @@ LAB_1403bfe1f:
   1403BFE25  498B44C108           MOV RAX,qword ptr [R9 + RAX*0x8 + 0x8]
   1403BFE2A  C3                   RET
 
-; 1403BFE2C  _NMSG_WRITE  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/crt0msg.c:205)
+; 1403BFE2C  FUN_1403bfe2c  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/crt0msg.c:205)
   1403BFE2C  48895C2410           MOV qword ptr [RSP + 0x10],RBX
   1403BFE31  48896C2418           MOV qword ptr [RSP + 0x18],RBP
   1403BFE36  4889742420           MOV qword ptr [RSP + 0x20],RSI

@@ -2,33 +2,45 @@
 
 // 1403BB450  getSystemCP  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/mbctype.c:295)
 
+/* Library Function - Single Match
+    int __cdecl getSystemCP(int)
+   
+   Library: Visual Studio 2012 Release */
+
 int __cdecl getSystemCP(int param_1)
 
 {
-  _LocaleUpdate local_28;
+  longlong local_28 [2];
+  longlong local_18;
+  char local_10;
   
-  _LocaleUpdate::_LocaleUpdate(&local_28,(localeinfo_struct *)0x0);
-  fSystemSet = 0;
+  _LocaleUpdate::_LocaleUpdate((_LocaleUpdate *)local_28,(localeinfo_struct *)0x0);
+  DAT_14589714c = 0;
   if (param_1 == -2) {
-    fSystemSet = 1;
+    DAT_14589714c = 1;
     param_1 = GetOEMCP();
   }
   else if (param_1 == -3) {
-    fSystemSet = 1;
+    DAT_14589714c = 1;
     param_1 = GetACP();
   }
   else if (param_1 == -4) {
-    fSystemSet = 1;
-    param_1 = (local_28.localeinfo.locinfo)->lc_codepage;
+    DAT_14589714c = 1;
+    param_1 = *(UINT *)(local_28[0] + 4);
   }
-  if (local_28.updated != false) {
-    (local_28.ptd)->_ownlocale = (local_28.ptd)->_ownlocale & 0xfffffffd;
+  if (local_10 != '\0') {
+    *(uint *)(local_18 + 200) = *(uint *)(local_18 + 200) & 0xfffffffd;
   }
   return param_1;
 }
 
 
 // 1403BB4D0  setSBCS  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/mbctype.c:372)
+
+/* Library Function - Single Match
+    void __cdecl setSBCS(struct threadmbcinfostruct * __ptr64)
+   
+   Library: Visual Studio 2012 Release */
 
 void __cdecl setSBCS(threadmbcinfostruct *param_1)
 
@@ -40,7 +52,7 @@ void __cdecl setSBCS(threadmbcinfostruct *param_1)
   
   puVar2 = param_1->mbctype;
   lVar3 = 0x101;
-  memset();
+  FUN_1403a94c0(puVar2,0,0x101);
   param_1->mbcodepage = 0;
   param_1->ismbcodepage = 0;
   param_1->mblocalename = (wchar_t *)0x0;
@@ -50,14 +62,14 @@ void __cdecl setSBCS(threadmbcinfostruct *param_1)
     puVar4 = puVar4 + 1;
   }
   do {
-    *puVar2 = puVar2[(longlong)&__initialmbcinfo - (longlong)param_1];
+    *puVar2 = puVar2[(longlong)&DAT_1405f3e40 - (longlong)param_1];
     puVar2 = puVar2 + 1;
     lVar3 = lVar3 + -1;
   } while (lVar3 != 0);
   puVar2 = param_1->mbcasemap;
   lVar1 = 0x100;
   do {
-    *puVar2 = puVar2[(longlong)&__initialmbcinfo - (longlong)param_1];
+    *puVar2 = puVar2[(longlong)&DAT_1405f3e40 - (longlong)param_1];
     puVar2 = puVar2 + 1;
     lVar1 = lVar1 + -1;
   } while (lVar1 != 0);
@@ -68,6 +80,10 @@ void __cdecl setSBCS(threadmbcinfostruct *param_1)
 // 1403BB560  setSBUpLow  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/mbctype.c:411)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
+/* Library Function - Single Match
+    void __cdecl setSBUpLow(struct threadmbcinfostruct * __ptr64)
+   
+   Library: Visual Studio 2012 Release */
 
 void __cdecl setSBUpLow(threadmbcinfostruct *param_1)
 
@@ -75,23 +91,23 @@ void __cdecl setSBUpLow(threadmbcinfostruct *param_1)
   byte bVar1;
   BOOL BVar2;
   uint uVar3;
-  char *pcVar4;
+  CHAR *pCVar4;
   ulonglong uVar5;
   uchar *puVar6;
   BYTE *pBVar7;
-  ushort *puVar8;
+  WORD *pWVar8;
   longlong lVar9;
   undefined1 auStackY_588 [32];
   _cpinfo local_538;
-  char local_518 [232];
+  CHAR local_518 [232];
   uchar auStack_430 [24];
-  char local_418 [232];
+  CHAR local_418 [232];
   uchar auStack_330 [24];
-  char local_318 [256];
-  ushort local_218 [256];
+  CHAR local_318 [256];
+  WORD local_218 [256];
   ulonglong local_18;
   
-  local_18 = __security_cookie ^ (ulonglong)auStackY_588;
+  local_18 = DAT_1405f3a30 ^ (ulonglong)auStackY_588;
   BVar2 = GetCPInfo(param_1->mbcodepage,&local_538);
   lVar9 = 0x100;
   if (BVar2 == 0) {
@@ -118,11 +134,11 @@ LAB_1403bb705:
   }
   else {
     uVar3 = 0;
-    pcVar4 = local_518;
+    pCVar4 = local_518;
     do {
-      *pcVar4 = (char)uVar3;
+      *pCVar4 = (CHAR)uVar3;
       uVar3 = uVar3 + 1;
-      pcVar4 = pcVar4 + 1;
+      pCVar4 = pCVar4 + 1;
     } while (uVar3 < 0x100);
     local_518[0] = ' ';
     pBVar7 = local_538.LeadByte;
@@ -136,17 +152,17 @@ LAB_1403bb705:
       pBVar7 = pBVar7 + 2;
       local_538.LeadByte[0] = *pBVar7;
     }
-    __crtGetStringTypeA((localeinfo_struct *)0x0,1,local_518,0x100,local_218,param_1->mbcodepage,0);
-    __crtLCMapStringA((localeinfo_struct *)0x0,param_1->mblocalename,0x100,local_518,0x100,local_418
-                      ,0x100,param_1->mbcodepage,0);
-    __crtLCMapStringA((localeinfo_struct *)0x0,param_1->mblocalename,0x200,local_518,0x100,local_318
-                      ,0x100,param_1->mbcodepage,0);
-    puVar8 = local_218;
+    __crtGetStringTypeA((_locale_t)0x0,1,local_518,0x100,local_218,param_1->mbcodepage,0);
+    __crtLCMapStringA((_locale_t)0x0,param_1->mblocalename,0x100,local_518,0x100,local_418,0x100,
+                      param_1->mbcodepage,0);
+    __crtLCMapStringA((_locale_t)0x0,param_1->mblocalename,0x200,local_518,0x100,local_318,0x100,
+                      param_1->mbcodepage,0);
+    pWVar8 = local_218;
     puVar6 = param_1->mbctype;
     do {
       puVar6 = puVar6 + 1;
-      if ((*puVar8 & 1) == 0) {
-        if ((*puVar8 & 2) != 0) {
+      if ((*pWVar8 & 1) == 0) {
+        if ((*pWVar8 & 2) != 0) {
           *puVar6 = *puVar6 | 0x20;
           bVar1 = puVar6[(longlong)(local_418 + (0xe7 - (longlong)param_1))];
           goto LAB_1403bb6c1;
@@ -159,7 +175,7 @@ LAB_1403bb705:
 LAB_1403bb6c1:
         puVar6[0x100] = bVar1;
       }
-      puVar8 = puVar8 + 1;
+      pWVar8 = pWVar8 + 1;
       lVar9 = lVar9 + -1;
     } while (lVar9 != 0);
   }
@@ -169,351 +185,365 @@ LAB_1403bb6c1:
 
 // 1403BB744  __updatetmbcinfo  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/mbctype.c:505)
 
-threadmbcinfostruct * __cdecl __updatetmbcinfo(void)
+/* Library Function - Single Match
+    __updatetmbcinfo
+   
+   Library: Visual Studio 2012 Release */
+
+pthreadmbcinfo __cdecl __updatetmbcinfo(void)
 
 {
-  _tiddata *p_Var1;
-  threadmbcinfostruct *ptVar2;
+  _ptiddata p_Var1;
+  pthreadmbcinfo _Memory;
   
   p_Var1 = _getptd();
-  if (((p_Var1->_ownlocale & __globallocalestatus) == 0) ||
-     (p_Var1->ptlocinfo == (threadlocaleinfostruct *)0x0)) {
+  if (((p_Var1->_ownlocale & DAT_1405f44ac) == 0) || (p_Var1->ptlocinfo == (pthreadlocinfo)0x0)) {
     _lock(0xd);
-    ptVar2 = p_Var1->ptmbcinfo;
-    if (ptVar2 != __ptmbcinfo) {
-      if (ptVar2 != (threadmbcinfostruct *)0x0) {
+    _Memory = p_Var1->ptmbcinfo;
+    if (_Memory != (pthreadmbcinfo)PTR_DAT_1405f3d38) {
+      if (_Memory != (pthreadmbcinfo)0x0) {
         LOCK();
-        ptVar2->refcount = ptVar2->refcount + -1;
+        _Memory->refcount = _Memory->refcount + -1;
         UNLOCK();
-        if ((ptVar2->refcount == 0) && (ptVar2 != &__initialmbcinfo)) {
-          free(ptVar2);
+        if ((_Memory->refcount == 0) && (_Memory != (pthreadmbcinfo)&DAT_1405f3e40)) {
+          free(_Memory);
         }
       }
-      p_Var1->ptmbcinfo = __ptmbcinfo;
-      ptVar2 = __ptmbcinfo;
+      p_Var1->ptmbcinfo = (pthreadmbcinfo)PTR_DAT_1405f3d38;
+      _Memory = (pthreadmbcinfo)PTR_DAT_1405f3d38;
       LOCK();
-      __ptmbcinfo->refcount = __ptmbcinfo->refcount + 1;
+      *(int *)PTR_DAT_1405f3d38 = *(int *)PTR_DAT_1405f3d38 + 1;
       UNLOCK();
     }
-    _unlock(0xd);
+    FUN_1403c079c(0xd);
   }
   else {
-    ptVar2 = p_Var1->ptmbcinfo;
+    _Memory = p_Var1->ptmbcinfo;
   }
-  if (ptVar2 == (threadmbcinfostruct *)0x0) {
-                    /* WARNING: Subroutine does not return */
+  if (_Memory == (pthreadmbcinfo)0x0) {
     _amsg_exit(0x20);
   }
-  return ptVar2;
+  return _Memory;
 }
 
 
-// 140480FCA  __updatetmbcinfo$fin$0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/mbctype.c:537)
+// 140480FCA  FUN_140480fca  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/mbctype.c:537)
 
-void __updatetmbcinfo_fin_0(void)
+void FUN_140480fca(void)
 
 {
-  _unlock(0xd);
+  FUN_1403c079c(0xd);
   return;
 }
 
 
-// 1403BB800  _setmbcp  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/mbctype.c:582)
+// 1403BB800  FUN_1403bb800  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/mbctype.c:582)
 
-int __cdecl _setmbcp(int param_1)
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+int FUN_1403bb800(int param_1)
 
 {
-  undefined8 uVar1;
-  ushort uVar2;
-  ushort uVar3;
-  int iVar4;
-  int iVar5;
-  _tiddata *p_Var6;
-  threadmbcinfostruct *ptVar7;
-  longlong lVar8;
-  int *piVar9;
-  threadmbcinfostruct *ptVar10;
-  threadmbcinfostruct *ptVar11;
-  int iVar12;
-  threadmbcinfostruct *ptVar13;
-  threadmbcinfostruct *ptVar14;
-  int iVar15;
+  pthreadmbcinfo ptVar1;
+  undefined4 uVar2;
+  undefined4 uVar3;
+  undefined4 uVar4;
+  undefined8 uVar5;
+  int iVar6;
+  ushort uVar7;
+  ushort uVar8;
+  pthreadmbcinfo ptVar9;
+  int iVar10;
+  int iVar11;
+  _ptiddata p_Var12;
+  pthreadmbcinfo ptVar13;
+  longlong lVar14;
+  ulong *puVar15;
+  pthreadmbcinfo ptVar16;
+  pthreadmbcinfo ptVar17;
+  int iVar18;
   
-  iVar5 = -1;
-  p_Var6 = _getptd();
+  iVar11 = -1;
+  p_Var12 = _getptd();
   __updatetmbcinfo();
-  ptVar7 = p_Var6->ptmbcinfo;
-  iVar4 = getSystemCP(param_1);
-  if (iVar4 == ptVar7->mbcodepage) {
-    iVar5 = 0;
+  ptVar13 = p_Var12->ptmbcinfo;
+  iVar10 = getSystemCP(param_1);
+  if (iVar10 == ptVar13->mbcodepage) {
+    iVar11 = 0;
   }
   else {
-    ptVar7 = _malloc_crt(0x228);
-    iVar15 = 0;
-    if (ptVar7 != (threadmbcinfostruct *)0x0) {
-      if ((((uint)p_Var6->ptmbcinfo | (uint)ptVar7) & 0xf) == 0) {
-        lVar8 = 4;
-        ptVar11 = ptVar7;
-        ptVar14 = p_Var6->ptmbcinfo;
+    ptVar13 = _malloc_crt(0x228);
+    iVar18 = 0;
+    if (ptVar13 != (pthreadmbcinfo)0x0) {
+      ptVar1 = p_Var12->ptmbcinfo;
+      if ((((uint)ptVar1 | (uint)ptVar13) & 0xf) == 0) {
+        lVar14 = 4;
+        ptVar9 = ptVar13;
         do {
-          ptVar13 = ptVar14;
-          ptVar10 = ptVar11;
-          iVar5 = ptVar13->mbcodepage;
-          iVar12 = ptVar13->ismbcodepage;
-          uVar2 = ptVar13->mbulinfo[0];
-          uVar3 = ptVar13->mbulinfo[1];
-          ptVar10->refcount = ptVar13->refcount;
-          ptVar10->mbcodepage = iVar5;
-          ptVar10->ismbcodepage = iVar12;
-          ptVar10->mbulinfo[0] = uVar2;
-          ptVar10->mbulinfo[1] = uVar3;
-          uVar1 = *(undefined8 *)ptVar13->mbctype;
-          *(undefined8 *)(ptVar10->mbulinfo + 2) = *(undefined8 *)(ptVar13->mbulinfo + 2);
-          *(undefined8 *)ptVar10->mbctype = uVar1;
-          uVar1 = *(undefined8 *)(ptVar13->mbctype + 0x10);
-          *(undefined8 *)(ptVar10->mbctype + 8) = *(undefined8 *)(ptVar13->mbctype + 8);
-          *(undefined8 *)(ptVar10->mbctype + 0x10) = uVar1;
-          uVar1 = *(undefined8 *)(ptVar13->mbctype + 0x20);
-          *(undefined8 *)(ptVar10->mbctype + 0x18) = *(undefined8 *)(ptVar13->mbctype + 0x18);
-          *(undefined8 *)(ptVar10->mbctype + 0x20) = uVar1;
-          uVar1 = *(undefined8 *)(ptVar13->mbctype + 0x30);
-          *(undefined8 *)(ptVar10->mbctype + 0x28) = *(undefined8 *)(ptVar13->mbctype + 0x28);
-          *(undefined8 *)(ptVar10->mbctype + 0x30) = uVar1;
-          uVar1 = *(undefined8 *)(ptVar13->mbctype + 0x40);
-          *(undefined8 *)(ptVar10->mbctype + 0x38) = *(undefined8 *)(ptVar13->mbctype + 0x38);
-          *(undefined8 *)(ptVar10->mbctype + 0x40) = uVar1;
-          uVar1 = *(undefined8 *)(ptVar13->mbctype + 0x50);
-          *(undefined8 *)(ptVar10->mbctype + 0x48) = *(undefined8 *)(ptVar13->mbctype + 0x48);
-          *(undefined8 *)(ptVar10->mbctype + 0x50) = uVar1;
-          ptVar11 = (threadmbcinfostruct *)(ptVar10->mbctype + 0x68);
-          uVar1 = *(undefined8 *)(ptVar13->mbctype + 0x60);
-          *(undefined8 *)(ptVar10->mbctype + 0x58) = *(undefined8 *)(ptVar13->mbctype + 0x58);
-          *(undefined8 *)(ptVar10->mbctype + 0x60) = uVar1;
-          ptVar14 = (threadmbcinfostruct *)(ptVar13->mbctype + 0x68);
-          lVar8 = lVar8 + -1;
-        } while (lVar8 != 0);
-        iVar5 = ptVar14->mbcodepage;
-        uVar1 = *(undefined8 *)(ptVar13->mbctype + 0x70);
-        ptVar11->refcount = ptVar14->refcount;
-        ptVar11->mbcodepage = iVar5;
-        *(undefined8 *)(ptVar10->mbctype + 0x70) = uVar1;
-        uVar1 = *(undefined8 *)(ptVar13->mbctype + 0x80);
-        *(undefined8 *)(ptVar10->mbctype + 0x78) = *(undefined8 *)(ptVar13->mbctype + 0x78);
-        *(undefined8 *)(ptVar10->mbctype + 0x80) = uVar1;
-        *(undefined8 *)(ptVar10->mbctype + 0x88) = *(undefined8 *)(ptVar13->mbctype + 0x88);
+          ptVar17 = ptVar1;
+          ptVar16 = ptVar9;
+          iVar11 = ptVar17->mbcodepage;
+          iVar6 = ptVar17->ismbcodepage;
+          uVar7 = ptVar17->mbulinfo[0];
+          uVar8 = ptVar17->mbulinfo[1];
+          ptVar16->refcount = ptVar17->refcount;
+          ptVar16->mbcodepage = iVar11;
+          ptVar16->ismbcodepage = iVar6;
+          ptVar16->mbulinfo[0] = uVar7;
+          ptVar16->mbulinfo[1] = uVar8;
+          uVar5 = *(undefined8 *)ptVar17->mbctype;
+          *(undefined8 *)(ptVar16->mbulinfo + 2) = *(undefined8 *)(ptVar17->mbulinfo + 2);
+          *(undefined8 *)ptVar16->mbctype = uVar5;
+          uVar5 = *(undefined8 *)(ptVar17->mbctype + 0x10);
+          *(undefined8 *)(ptVar16->mbctype + 8) = *(undefined8 *)(ptVar17->mbctype + 8);
+          *(undefined8 *)(ptVar16->mbctype + 0x10) = uVar5;
+          uVar5 = *(undefined8 *)(ptVar17->mbctype + 0x20);
+          *(undefined8 *)(ptVar16->mbctype + 0x18) = *(undefined8 *)(ptVar17->mbctype + 0x18);
+          *(undefined8 *)(ptVar16->mbctype + 0x20) = uVar5;
+          uVar5 = *(undefined8 *)(ptVar17->mbctype + 0x30);
+          *(undefined8 *)(ptVar16->mbctype + 0x28) = *(undefined8 *)(ptVar17->mbctype + 0x28);
+          *(undefined8 *)(ptVar16->mbctype + 0x30) = uVar5;
+          uVar5 = *(undefined8 *)(ptVar17->mbctype + 0x40);
+          *(undefined8 *)(ptVar16->mbctype + 0x38) = *(undefined8 *)(ptVar17->mbctype + 0x38);
+          *(undefined8 *)(ptVar16->mbctype + 0x40) = uVar5;
+          uVar5 = *(undefined8 *)(ptVar17->mbctype + 0x50);
+          *(undefined8 *)(ptVar16->mbctype + 0x48) = *(undefined8 *)(ptVar17->mbctype + 0x48);
+          *(undefined8 *)(ptVar16->mbctype + 0x50) = uVar5;
+          uVar5 = *(undefined8 *)(ptVar17->mbctype + 0x60);
+          *(undefined8 *)(ptVar16->mbctype + 0x58) = *(undefined8 *)(ptVar17->mbctype + 0x58);
+          *(undefined8 *)(ptVar16->mbctype + 0x60) = uVar5;
+          lVar14 = lVar14 + -1;
+          ptVar9 = (pthreadmbcinfo)(ptVar16->mbctype + 0x68);
+          ptVar1 = (pthreadmbcinfo)(ptVar17->mbctype + 0x68);
+        } while (lVar14 != 0);
+        uVar2 = *(undefined4 *)(ptVar17->mbctype + 0x6c);
+        uVar3 = *(undefined4 *)(ptVar17->mbctype + 0x70);
+        uVar4 = *(undefined4 *)(ptVar17->mbctype + 0x74);
+        ((pthreadmbcinfo)(ptVar16->mbctype + 0x68))->refcount =
+             ((pthreadmbcinfo)(ptVar17->mbctype + 0x68))->refcount;
+        *(undefined4 *)(ptVar16->mbctype + 0x6c) = uVar2;
+        *(undefined4 *)(ptVar16->mbctype + 0x70) = uVar3;
+        *(undefined4 *)(ptVar16->mbctype + 0x74) = uVar4;
+        uVar5 = *(undefined8 *)(ptVar17->mbctype + 0x80);
+        *(undefined8 *)(ptVar16->mbctype + 0x78) = *(undefined8 *)(ptVar17->mbctype + 0x78);
+        *(undefined8 *)(ptVar16->mbctype + 0x80) = uVar5;
+        *(undefined8 *)(ptVar16->mbctype + 0x88) = *(undefined8 *)(ptVar17->mbctype + 0x88);
       }
       else {
-        memcpy();
+        memcpy(ptVar13,ptVar1,0x228);
       }
-      ptVar7->refcount = 0;
-      iVar5 = _setmbcp_nolock(iVar4,ptVar7);
-      if (iVar5 == 0) {
-        ptVar11 = p_Var6->ptmbcinfo;
+      ptVar13->refcount = 0;
+      iVar11 = _setmbcp_nolock(iVar10,ptVar13);
+      if (iVar11 == 0) {
+        ptVar1 = p_Var12->ptmbcinfo;
         LOCK();
-        ptVar11->refcount = ptVar11->refcount + -1;
+        ptVar1->refcount = ptVar1->refcount + -1;
         UNLOCK();
-        if ((ptVar11->refcount == 0) && (p_Var6->ptmbcinfo != &__initialmbcinfo)) {
-          free(p_Var6->ptmbcinfo);
+        if ((ptVar1->refcount == 0) && (p_Var12->ptmbcinfo != (pthreadmbcinfo)&DAT_1405f3e40)) {
+          free(p_Var12->ptmbcinfo);
         }
-        p_Var6->ptmbcinfo = ptVar7;
+        p_Var12->ptmbcinfo = ptVar13;
         LOCK();
-        ptVar7->refcount = ptVar7->refcount + 1;
+        ptVar13->refcount = ptVar13->refcount + 1;
         UNLOCK();
-        if (((p_Var6->_ownlocale & 2) == 0) && (((byte)__globallocalestatus & 1) == 0)) {
+        if (((p_Var12->_ownlocale & 2) == 0) && (((byte)DAT_1405f44ac & 1) == 0)) {
           _lock(0xd);
-          __mbcodepage = ptVar7->mbcodepage;
-          __ismbcodepage = ptVar7->ismbcodepage;
-          __mblocalename = ptVar7->mblocalename;
-          for (iVar4 = iVar15; iVar12 = iVar15, iVar4 < 5; iVar4 = iVar4 + 1) {
-            __mbulinfo[iVar4] = ptVar7->mbulinfo[iVar4];
+          _DAT_145897138 = ptVar13->mbcodepage;
+          _DAT_14589713c = ptVar13->ismbcodepage;
+          _DAT_145897130 = ptVar13->mblocalename;
+          for (iVar10 = 0; iVar10 < 5; iVar10 = iVar10 + 1) {
+            *(ushort *)(&DAT_145897140 + (longlong)iVar10 * 2) = ptVar13->mbulinfo[iVar10];
           }
-          for (; iVar12 < 0x101; iVar12 = iVar12 + 1) {
-            _mbctype[iVar12] = ptVar7->mbctype[iVar12];
+          for (iVar10 = 0; iVar10 < 0x101; iVar10 = iVar10 + 1) {
+            (&DAT_1405f3c30)[iVar10] = ptVar13->mbctype[iVar10];
           }
-          for (; iVar15 < 0x100; iVar15 = iVar15 + 1) {
-            _mbcasemap[iVar15] = ptVar7->mbcasemap[iVar15];
-          }
-          LOCK();
-          iVar4 = __ptmbcinfo->refcount;
-          __ptmbcinfo->refcount = __ptmbcinfo->refcount + -1;
-          UNLOCK();
-          if ((iVar4 == 1) && (__ptmbcinfo != &__initialmbcinfo)) {
-            free(__ptmbcinfo);
+          for (; iVar18 < 0x100; iVar18 = iVar18 + 1) {
+            (&DAT_1405f3d40)[iVar18] = ptVar13->mbcasemap[iVar18];
           }
           LOCK();
-          __ptmbcinfo = ptVar7;
-          ptVar7->refcount = ptVar7->refcount + 1;
+          iVar10 = *(int *)PTR_DAT_1405f3d38;
+          *(int *)PTR_DAT_1405f3d38 = *(int *)PTR_DAT_1405f3d38 + -1;
           UNLOCK();
-          _unlock(0xd);
+          if ((iVar10 == 1) && ((undefined4 *)PTR_DAT_1405f3d38 != &DAT_1405f3e40)) {
+            free(PTR_DAT_1405f3d38);
+          }
+          LOCK();
+          PTR_DAT_1405f3d38 = (undefined *)ptVar13;
+          ptVar13->refcount = ptVar13->refcount + 1;
+          UNLOCK();
+          FUN_1403c079c(0xd);
         }
       }
-      else if (iVar5 == -1) {
-        if (ptVar7 != &__initialmbcinfo) {
-          free(ptVar7);
+      else if (iVar11 == -1) {
+        if (ptVar13 != (pthreadmbcinfo)&DAT_1405f3e40) {
+          free(ptVar13);
         }
-        piVar9 = _errno();
-        *piVar9 = 0x16;
+        puVar15 = __doserrno();
+        *puVar15 = 0x16;
       }
     }
   }
-  return iVar5;
+  return iVar11;
 }
 
 
 // 1403BBA5C  _setmbcp_nolock  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/mbctype.c:694)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
+/* Library Function - Single Match
+    _setmbcp_nolock
+   
+   Library: Visual Studio 2012 Release */
 
-int __cdecl _setmbcp_nolock(int param_1,threadmbcinfostruct *param_2)
+undefined8 _setmbcp_nolock(int param_1,threadmbcinfostruct *param_2)
 
 {
   byte bVar1;
-  uchar uVar2;
-  int iVar3;
+  int iVar2;
   uint CodePage;
-  BOOL BVar4;
-  code_page_info *pcVar5;
-  uchar *puVar6;
-  wchar_t *pwVar7;
-  ulonglong uVar8;
-  longlong lVar9;
-  ushort *puVar10;
-  BYTE *pBVar11;
-  uchar (*pauVar12) [8];
-  uint uVar13;
-  uchar (*pauVar15) [8];
-  uint uVar16;
-  char *pcVar17;
+  BOOL BVar3;
+  uint *puVar4;
+  uchar *puVar5;
+  wchar_t *pwVar6;
+  ulonglong uVar7;
+  longlong lVar8;
+  ushort *puVar9;
+  BYTE *pBVar10;
+  byte *pbVar11;
+  uint uVar12;
+  byte *pbVar14;
+  uint uVar15;
+  byte *pbVar16;
   undefined1 auStack_68 [32];
   _cpinfo local_48;
   ulonglong local_30;
-  wchar_t *pwVar14;
+  wchar_t *pwVar13;
   
-  local_30 = __security_cookie ^ (ulonglong)auStack_68;
+  local_30 = DAT_1405f3a30 ^ (ulonglong)auStack_68;
   CodePage = getSystemCP(param_1);
-  pwVar7 = (wchar_t *)0x0;
+  pwVar6 = (wchar_t *)0x0;
   if (CodePage != 0) {
-    pcVar5 = __rgcode_page_info;
-    pwVar14 = pwVar7;
+    puVar4 = &DAT_1405f3b40;
+    pwVar13 = pwVar6;
     do {
-      if (pcVar5->code_page == CodePage) {
-        memset();
-        pcVar17 = __rgctypeflag;
-        lVar9 = 4;
-        pauVar15 = __rgcode_page_info[(longlong)pwVar14].rgrange;
+      if (*puVar4 == CodePage) {
+        FUN_1403a94c0(param_2->mbctype,0,0x101);
+        pbVar16 = &DAT_1405f3b30;
+        lVar8 = 4;
+        pbVar14 = &DAT_1405f3b50 + (longlong)pwVar13 * 0x30;
         do {
-          uVar2 = (*pauVar15)[0];
-          pauVar12 = pauVar15;
-          while ((uVar2 != '\0' && ((*pauVar12)[1] != '\0'))) {
-            bVar1 = (*pauVar12)[0];
-            uVar13 = (uint)bVar1;
-            if (bVar1 <= (*pauVar12)[1]) {
-              uVar16 = (uint)bVar1;
+          bVar1 = *pbVar14;
+          pbVar11 = pbVar14;
+          while ((bVar1 != 0 && (pbVar11[1] != 0))) {
+            bVar1 = *pbVar11;
+            uVar12 = (uint)bVar1;
+            if (bVar1 <= pbVar11[1]) {
+              uVar15 = (uint)bVar1;
               do {
-                uVar16 = uVar16 + 1;
-                if (0x100 < uVar16) break;
-                uVar13 = uVar13 + 1;
-                param_2->mbctype[uVar16] = param_2->mbctype[uVar16] | *pcVar17;
-              } while (uVar13 <= (*pauVar12)[1]);
+                uVar15 = uVar15 + 1;
+                if (0x100 < uVar15) break;
+                uVar12 = uVar12 + 1;
+                param_2->mbctype[uVar15] = param_2->mbctype[uVar15] | *pbVar16;
+              } while (uVar12 <= pbVar11[1]);
             }
-            pauVar12 = (uchar (*) [8])(*pauVar12 + 2);
-            uVar2 = (*pauVar12)[0];
+            pbVar11 = pbVar11 + 2;
+            bVar1 = *pbVar11;
           }
-          pauVar15 = pauVar15 + 1;
-          pcVar17 = pcVar17 + 1;
-          lVar9 = lVar9 + -1;
-        } while (lVar9 != 0);
+          pbVar14 = pbVar14 + 8;
+          pbVar16 = pbVar16 + 1;
+          lVar8 = lVar8 + -1;
+        } while (lVar8 != 0);
         param_2->mbcodepage = CodePage;
         param_2->ismbcodepage = 1;
         if (CodePage == 0x3a4) {
-          pwVar7 = L"ja-JP";
+          pwVar6 = L"ja-JP";
         }
         else if (CodePage == 0x3a8) {
-          pwVar7 = L"zh-CN";
+          pwVar6 = L"zh-CN";
         }
         else if (CodePage == 0x3b5) {
-          pwVar7 = L"ko-KR";
+          pwVar6 = L"ko-KR";
         }
         else if (CodePage == 0x3b6) {
-          pwVar7 = L"zh-TW";
+          pwVar6 = L"zh-TW";
         }
-        param_2->mblocalename = pwVar7;
-        puVar10 = param_2->mbulinfo;
-        lVar9 = 6;
+        param_2->mblocalename = pwVar6;
+        puVar9 = param_2->mbulinfo;
+        lVar8 = 6;
         do {
-          *puVar10 = *(ushort *)
-                      (((longlong)pwVar14 * 0x30 - (longlong)param_2) + 0x1405f3b38 +
-                      (longlong)puVar10);
-          puVar10 = puVar10 + 1;
-          lVar9 = lVar9 + -1;
-        } while (lVar9 != 0);
+          *puVar9 = *(ushort *)
+                     (((longlong)pwVar13 * 0x30 - (longlong)param_2) + 0x1405f3b38 +
+                     (longlong)puVar9);
+          puVar9 = puVar9 + 1;
+          lVar8 = lVar8 + -1;
+        } while (lVar8 != 0);
         goto LAB_1403bbcda;
       }
-      uVar13 = (int)pwVar14 + 1;
-      pwVar14 = (wchar_t *)(ulonglong)uVar13;
-      pcVar5 = pcVar5 + 1;
-    } while (uVar13 < 5);
-    if ((CodePage - 65000 < 2) || (BVar4 = IsValidCodePage(CodePage & 0xffff), BVar4 == 0)) {
-      return -1;
+      uVar12 = (int)pwVar13 + 1;
+      pwVar13 = (wchar_t *)(ulonglong)uVar12;
+      puVar4 = puVar4 + 0xc;
+    } while (uVar12 < 5);
+    if ((CodePage - 65000 < 2) || (BVar3 = IsValidCodePage(CodePage & 0xffff), BVar3 == 0)) {
+      return 0xffffffff;
     }
-    BVar4 = GetCPInfo(CodePage,&local_48);
-    if (BVar4 != 0) {
-      memset();
+    BVar3 = GetCPInfo(CodePage,&local_48);
+    if (BVar3 != 0) {
+      FUN_1403a94c0(param_2->mbctype,0,0x101);
       param_2->mbcodepage = CodePage;
       param_2->mblocalename = (wchar_t *)0x0;
       if (local_48.MaxCharSize < 2) {
         param_2->ismbcodepage = 0;
       }
       else {
-        pBVar11 = local_48.LeadByte;
-        while ((local_48.LeadByte[0] != 0 && (pBVar11[1] != 0))) {
-          bVar1 = *pBVar11;
-          if ((uint)bVar1 <= (uint)pBVar11[1]) {
-            puVar6 = param_2->mbctype + (bVar1 + 1);
-            uVar8 = (ulonglong)(((uint)pBVar11[1] - (uint)bVar1) + 1);
+        pBVar10 = local_48.LeadByte;
+        while ((local_48.LeadByte[0] != 0 && (pBVar10[1] != 0))) {
+          bVar1 = *pBVar10;
+          if ((uint)bVar1 <= (uint)pBVar10[1]) {
+            puVar5 = param_2->mbctype + (bVar1 + 1);
+            uVar7 = (ulonglong)(((uint)pBVar10[1] - (uint)bVar1) + 1);
             do {
-              *puVar6 = *puVar6 | 4;
-              puVar6 = puVar6 + 1;
-              uVar8 = uVar8 - 1;
-            } while (uVar8 != 0);
+              *puVar5 = *puVar5 | 4;
+              puVar5 = puVar5 + 1;
+              uVar7 = uVar7 - 1;
+            } while (uVar7 != 0);
           }
-          pBVar11 = pBVar11 + 2;
-          local_48.LeadByte[0] = *pBVar11;
+          pBVar10 = pBVar10 + 2;
+          local_48.LeadByte[0] = *pBVar10;
         }
-        puVar6 = param_2->mbctype + 2;
-        lVar9 = 0xfe;
+        puVar5 = param_2->mbctype + 2;
+        lVar8 = 0xfe;
         do {
-          *puVar6 = *puVar6 | 8;
-          puVar6 = puVar6 + 1;
-          lVar9 = lVar9 + -1;
-        } while (lVar9 != 0);
-        iVar3 = param_2->mbcodepage;
-        if (iVar3 == 0x3a4) {
-          pwVar7 = L"ja-JP";
+          *puVar5 = *puVar5 | 8;
+          puVar5 = puVar5 + 1;
+          lVar8 = lVar8 + -1;
+        } while (lVar8 != 0);
+        iVar2 = param_2->mbcodepage;
+        if (iVar2 == 0x3a4) {
+          pwVar6 = L"ja-JP";
         }
-        else if (iVar3 == 0x3a8) {
-          pwVar7 = L"zh-CN";
+        else if (iVar2 == 0x3a8) {
+          pwVar6 = L"zh-CN";
         }
-        else if (iVar3 == 0x3b5) {
-          pwVar7 = L"ko-KR";
+        else if (iVar2 == 0x3b5) {
+          pwVar6 = L"ko-KR";
         }
-        else if (iVar3 == 0x3b6) {
-          pwVar7 = L"zh-TW";
+        else if (iVar2 == 0x3b6) {
+          pwVar6 = L"zh-TW";
         }
-        param_2->mblocalename = pwVar7;
+        param_2->mblocalename = pwVar6;
         param_2->ismbcodepage = 1;
       }
-      puVar10 = param_2->mbulinfo;
-      for (lVar9 = 6; lVar9 != 0; lVar9 = lVar9 + -1) {
-        *puVar10 = 0;
-        puVar10 = puVar10 + 1;
+      puVar9 = param_2->mbulinfo;
+      for (lVar8 = 6; lVar8 != 0; lVar8 = lVar8 + -1) {
+        *puVar9 = 0;
+        puVar9 = puVar9 + 1;
       }
 LAB_1403bbcda:
       setSBUpLow(param_2);
       return 0;
     }
-    if (fSystemSet == 0) {
-      return -1;
+    if (DAT_14589714c == 0) {
+      return 0xffffffff;
     }
   }
   setSBCS(param_2);
@@ -523,12 +553,17 @@ LAB_1403bbcda:
 
 // 1403BB428  __initmbctable  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/mbctype.c:851)
 
-int __cdecl __initmbctable(void)
+/* Library Function - Single Match
+    __initmbctable
+   
+   Library: Visual Studio 2012 Release */
+
+undefined8 __initmbctable(void)
 
 {
-  if (__mbctype_initialized == 0) {
-    _setmbcp(-3);
-    __mbctype_initialized = 1;
+  if (DAT_14589cf98 == 0) {
+    FUN_1403bb800(0xfffffffd);
+    DAT_14589cf98 = 1;
   }
   return 0;
 }

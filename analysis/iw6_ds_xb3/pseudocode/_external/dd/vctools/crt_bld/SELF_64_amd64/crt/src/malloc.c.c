@@ -2,44 +2,48 @@
 
 // 1403B4C20  malloc  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/malloc.c:83)
 
-void * __cdecl malloc(ulong64 param_1)
+/* Library Function - Single Match
+    malloc
+   
+   Libraries: Visual Studio 2010 Release, Visual Studio 2012 Release */
+
+void * __cdecl malloc(size_t _Size)
 
 {
   int iVar1;
   LPVOID pvVar2;
-  int *piVar3;
+  ulong *puVar3;
   SIZE_T dwBytes;
   
-  if (param_1 < 0xffffffffffffffe1) {
+  if (_Size < 0xffffffffffffffe1) {
     dwBytes = 1;
-    if (param_1 != 0) {
-      dwBytes = param_1;
+    if (_Size != 0) {
+      dwBytes = _Size;
     }
     do {
-      if (_crtheap == (void *)0x0) {
+      if (DAT_145897a30 == (HANDLE)0x0) {
         _FF_MSGBANNER();
-        _NMSG_WRITE(0x1e);
-                    /* WARNING: Subroutine does not return */
+        FUN_1403bfe2c(0x1e);
         __crtExitProcess(0xff);
       }
-      pvVar2 = HeapAlloc(_crtheap,0,dwBytes);
+      pvVar2 = HeapAlloc(DAT_145897a30,0,dwBytes);
       if (pvVar2 != (LPVOID)0x0) {
         return pvVar2;
       }
-      if (_newmode == 0) {
-        piVar3 = _errno();
-        *piVar3 = 0xc;
+      if (DAT_145897d0c == 0) {
+        puVar3 = __doserrno();
+        *puVar3 = 0xc;
         break;
       }
-      iVar1 = _callnewh(param_1);
+      iVar1 = _callnewh(_Size);
     } while (iVar1 != 0);
-    piVar3 = _errno();
-    *piVar3 = 0xc;
+    puVar3 = __doserrno();
+    *puVar3 = 0xc;
   }
   else {
-    _callnewh(param_1);
-    piVar3 = _errno();
-    *piVar3 = 0xc;
+    _callnewh(_Size);
+    puVar3 = __doserrno();
+    *puVar3 = 0xc;
   }
   return (void *)0x0;
 }

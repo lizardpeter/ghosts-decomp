@@ -20,17 +20,17 @@ longlong FUN_1403d55d0(longlong param_1)
 }
 
 
-// 1403D5600  curl_slist_append  (line unknown)
+// 1403D5600  FUN_1403d5600  (line unknown)
 
-longlong * curl_slist_append(longlong *param_1,undefined8 param_2)
+longlong * FUN_1403d5600(longlong *param_1,undefined8 param_2)
 
 {
   longlong *plVar1;
   longlong lVar2;
   
-  plVar1 = (longlong *)(*(code *)Curl_cmalloc)(0x10);
+  plVar1 = (longlong *)(*(code *)PTR_malloc_1405f52f0)(0x10);
   if (plVar1 != (longlong *)0x0) {
-    lVar2 = (*(code *)Curl_cstrdup)(param_2);
+    lVar2 = (*(code *)PTR_FUN_1405f5308)(param_2);
     if (lVar2 != 0) {
       plVar1[1] = 0;
       *plVar1 = lVar2;
@@ -41,15 +41,15 @@ longlong * curl_slist_append(longlong *param_1,undefined8 param_2)
       }
       return plVar1;
     }
-    (*(code *)Curl_cfree)(plVar1);
+    (*(code *)PTR_free_1405f52f8)(plVar1);
   }
   return (longlong *)0x0;
 }
 
 
-// 1403D56A0  curl_slist_free_all  (line unknown)
+// 1403D56A0  FUN_1403d56a0  (line unknown)
 
-void curl_slist_free_all(longlong *param_1)
+void FUN_1403d56a0(longlong *param_1)
 
 {
   longlong *plVar1;
@@ -57,9 +57,9 @@ void curl_slist_free_all(longlong *param_1)
   while (param_1 != (longlong *)0x0) {
     plVar1 = (longlong *)param_1[1];
     if (*param_1 != 0) {
-      (*(code *)Curl_cfree)();
+      (*(code *)PTR_free_1405f52f8)();
     }
-    (*(code *)Curl_cfree)(param_1);
+    (*(code *)PTR_free_1405f52f8)(param_1);
     param_1 = plVar1;
   }
   return;
@@ -68,20 +68,20 @@ void curl_slist_free_all(longlong *param_1)
 
 // 1403D56F0  FUN_1403d56f0  (line unknown)
 
-undefined4 FUN_1403d56f0(longlong param_1,undefined4 param_2,undefined8 param_3,undefined8 param_4)
+undefined4 FUN_1403d56f0(longlong param_1,undefined4 param_2,void *param_3,size_t param_4)
 
 {
   undefined4 uVar1;
-  longlong lVar2;
+  void *_Dst;
   
-  lVar2 = (*(code *)Curl_cmalloc)(param_4);
-  if (lVar2 == 0) {
+  _Dst = (void *)(*(code *)PTR_malloc_1405f52f0)(param_4);
+  if (_Dst == (void *)0x0) {
     uVar1 = 0x1b;
   }
   else {
-    memcpy();
-    *(longlong *)(param_1 + 0x8660) = lVar2;
-    *(undefined8 *)(param_1 + 0x8668) = param_4;
+    memcpy(_Dst,param_3,param_4);
+    *(void **)(param_1 + 0x8660) = _Dst;
+    *(size_t *)(param_1 + 0x8668) = param_4;
     *(undefined4 *)(param_1 + 0x8670) = param_2;
     *(uint *)(param_1 + 0x100) = *(uint *)(param_1 + 0x100) | 0x10;
     uVar1 = 0;
@@ -90,9 +90,9 @@ undefined4 FUN_1403d56f0(longlong param_1,undefined4 param_2,undefined8 param_3,
 }
 
 
-// 1403D5780  Curl_read_plain  (line unknown)
+// 1403D5780  FUN_1403d5780  (line unknown)
 
-undefined4 Curl_read_plain(void)
+undefined4 FUN_1403d5780(void)
 
 {
   int iVar1;
@@ -113,66 +113,71 @@ undefined4 Curl_read_plain(void)
 }
 
 
-// 1403D57D0  Curl_read  (line unknown)
+// 1403D57D0  FUN_1403d57d0  (line unknown)
 
 undefined8
-Curl_read(longlong *param_1,longlong param_2,longlong param_3,ulonglong param_4,ulonglong *param_5)
+FUN_1403d57d0(longlong *param_1,longlong param_2,void *param_3,ulonglong param_4,size_t *param_5)
 
 {
   uint uVar1;
-  bool bVar2;
-  char cVar3;
-  uint uVar4;
-  longlong lVar5;
-  undefined8 uVar6;
-  ulonglong uVar7;
-  longlong local_res8;
+  longlong lVar2;
+  bool bVar3;
+  char cVar4;
+  uint uVar5;
+  ulonglong uVar6;
+  size_t _Size;
+  undefined8 uVar7;
+  void *pvVar8;
+  ulonglong uVar9;
+  size_t local_res8;
   
   local_res8 = 0;
-  if ((*(longlong *)(*param_1 + 0x10) == 0) || (cVar3 = Curl_multi_canPipeline(), cVar3 == '\0')) {
-    bVar2 = false;
+  if ((*(longlong *)(*param_1 + 0x10) == 0) || (cVar4 = FUN_1403d6a20(), cVar4 == '\0')) {
+    bVar3 = false;
   }
   else {
-    bVar2 = true;
+    bVar3 = true;
   }
-  lVar5 = param_1[0x25];
+  lVar2 = param_1[0x25];
   *param_5 = 0;
-  if (bVar2) {
-    uVar7 = param_4;
-    if ((ulonglong)(param_1[0x51] - param_1[0x50]) < param_4) {
-      uVar7 = param_1[0x51] - param_1[0x50];
+  if (bVar3) {
+    uVar6 = param_1[0x51] - param_1[0x50];
+    uVar9 = param_4;
+    if (uVar6 < param_4) {
+      uVar9 = uVar6;
     }
-    if (uVar7 != 0) {
-      memcpy();
-      param_1[0x50] = param_1[0x50] + uVar7;
+    if (uVar9 != 0) {
+      memcpy(param_3,(void *)(param_1[0x50] + param_1[0x4f]),uVar9);
+      param_1[0x50] = param_1[0x50] + uVar9;
       *(undefined1 *)((longlong)param_1 + 0x1fc) = 0;
-      *param_5 = uVar7;
+      *param_5 = uVar9;
       return 0;
     }
-    param_3 = param_1[0x4f];
-    uVar7 = 0x4000;
+    pvVar8 = (void *)param_1[0x4f];
+    uVar9 = 0x4000;
     if (param_4 < 0x4000) {
-      uVar7 = param_4;
+      uVar9 = param_4;
     }
   }
   else {
     uVar1 = *(uint *)(*param_1 + 0x330);
-    uVar4 = 0x4000;
+    uVar5 = 0x4000;
     if (uVar1 != 0) {
-      uVar4 = uVar1;
+      uVar5 = uVar1;
     }
-    if ((int)uVar4 <= (int)param_4) {
-      uVar4 = 0x4000;
+    if ((int)uVar5 <= (int)param_4) {
+      uVar5 = 0x4000;
       if (uVar1 != 0) {
-        uVar4 = uVar1;
+        uVar5 = uVar1;
       }
-      param_4 = (ulonglong)uVar4;
+      param_4 = (ulonglong)uVar5;
     }
-    uVar7 = (longlong)(int)param_4;
+    pvVar8 = param_3;
+    uVar9 = (longlong)(int)param_4;
   }
-  if (*(int *)((longlong)param_1 + (longlong)(int)(uint)(param_2 == lVar5) * 0x28 + 0x134) == 2) {
-    lVar5 = Curl_ssl_recv(param_1,param_2 == lVar5,param_3,uVar7);
-    if (lVar5 == -1) {
+  if (*(int *)((longlong)param_1 + (longlong)(int)(uint)(param_2 == lVar2) * 0x28 + 0x134) == 2) {
+    _Size = FUN_1403d8bd0(param_1,param_2 == lVar2,pvVar8,uVar9);
+    if (_Size == 0xffffffffffffffff) {
       return 0xffffffff;
     }
   }
@@ -180,19 +185,19 @@ Curl_read(longlong *param_1,longlong param_2,longlong param_3,ulonglong param_4,
     if ((int)param_1[0x4b] != 0) {
       return 0;
     }
-    uVar6 = Curl_read_plain(param_2,param_3,uVar7,&local_res8);
-    lVar5 = local_res8;
-    if ((int)uVar6 != 0) {
-      return uVar6;
+    uVar7 = FUN_1403d5780(param_2,pvVar8,uVar9,&local_res8);
+    _Size = local_res8;
+    if ((int)uVar7 != 0) {
+      return uVar7;
     }
   }
-  if (-1 < lVar5) {
-    if (bVar2) {
-      memcpy();
-      param_1[0x51] = lVar5;
-      param_1[0x50] = lVar5;
+  if (-1 < (longlong)_Size) {
+    if (bVar3) {
+      memcpy(param_3,(void *)param_1[0x4f],_Size);
+      param_1[0x51] = _Size;
+      param_1[0x50] = _Size;
     }
-    *param_5 = *param_5 + lVar5;
+    *param_5 = *param_5 + _Size;
   }
   return 0;
 }
@@ -200,7 +205,7 @@ Curl_read(longlong *param_1,longlong param_2,longlong param_3,ulonglong param_4,
 
 // 1403D5960  FUN_1403d5960  (line unknown)
 
-undefined8 FUN_1403d5960(longlong param_1,int param_2,void *param_3,ulong64 param_4)
+undefined8 FUN_1403d5960(longlong param_1,int param_2,void *param_3,size_t param_4)
 
 {
   undefined8 uVar1;
@@ -210,18 +215,19 @@ undefined8 FUN_1403d5960(longlong param_1,int param_2,void *param_3,ulong64 para
     return uVar1;
   }
   if ((-1 < param_2) && (param_2 < 3)) {
-    fwrite(&DAT_14053fd70 + (longlong)param_2 * 3,2,1,*(_iobuf **)(param_1 + 0x130));
-    fwrite(param_3,param_4,1,*(_iobuf **)(param_1 + 0x130));
+    fwrite(&DAT_14053fd70 + (longlong)param_2 * 3,2,1,*(FILE **)(param_1 + 0x130));
+    fwrite(param_3,param_4,1,*(FILE **)(param_1 + 0x130));
   }
   return 0;
 }
 
 
-// 1403D5A00  Curl_debug  (line unknown)
+// 1403D5A00  FUN_1403d5a00  (line unknown)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-void Curl_debug(longlong param_1,int param_2,undefined8 param_3,undefined8 param_4,longlong param_5)
+void FUN_1403d5a00(longlong param_1,int param_2,undefined8 param_3,undefined8 param_4,
+                  longlong param_5)
 
 {
   char cVar1;
@@ -229,19 +235,19 @@ void Curl_debug(longlong param_1,int param_2,undefined8 param_3,undefined8 param
   ulonglong uVar3;
   char *pcVar4;
   undefined1 auStack_108 [32];
-  char *local_e8;
+  undefined *local_e8;
   longlong local_e0;
   char local_d8 [160];
   ulonglong local_38;
   
-  local_38 = __security_cookie ^ (ulonglong)auStack_108;
+  local_38 = DAT_1405f3a30 ^ (ulonglong)auStack_108;
   if (((*(char *)(param_1 + 0x364) == '\0') || (param_5 == 0)) ||
      (*(longlong *)(param_5 + 0xb8) == 0)) goto LAB_1403d5aec;
   pcVar4 = "Data";
   if (param_2 == 1) {
     pcVar4 = "Header";
 LAB_1403d5a8e:
-    local_e8 = "from";
+    local_e8 = &DAT_1404de51c;
   }
   else {
     if (param_2 == 2) {
@@ -251,10 +257,10 @@ LAB_1403d5a8e:
       if (param_2 == 3) goto LAB_1403d5a8e;
       if (param_2 != 4) goto LAB_1403d5aec;
     }
-    local_e8 = "to";
+    local_e8 = &DAT_1404de524;
   }
   local_e0 = *(longlong *)(param_5 + 0xb8);
-  curl_msnprintf(local_d8,0xa0,"[%s %s %s]",pcVar4);
+  FUN_1403e3130(local_d8,0xa0,"[%s %s %s]",pcVar4);
   uVar3 = 0xffffffffffffffff;
   pcVar4 = local_d8;
   do {
@@ -273,11 +279,11 @@ LAB_1403d5aec:
 }
 
 
-// 1403D5B20  Curl_infof  (line unknown)
+// 1403D5B20  FUN_1403d5b20  (line unknown)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-void Curl_infof(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void FUN_1403d5b20(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   char cVar1;
@@ -291,10 +297,10 @@ void Curl_infof(longlong param_1,undefined8 param_2,undefined8 param_3,undefined
   ulonglong local_28;
   
   if ((param_1 != 0) &&
-     (local_28 = __security_cookie ^ (ulonglong)auStack_868, *(char *)(param_1 + 0x37c) != '\0')) {
+     (local_28 = DAT_1405f3a30 ^ (ulonglong)auStack_868, *(char *)(param_1 + 0x37c) != '\0')) {
     local_res18 = param_3;
     local_res20 = param_4;
-    curl_mvsnprintf(local_838,0x801,param_2,&local_res18);
+    FUN_1403e30d0(local_838,0x801,param_2,&local_res18);
     uVar2 = 0xffffffffffffffff;
     pcVar3 = local_838;
     do {
@@ -304,15 +310,15 @@ void Curl_infof(longlong param_1,undefined8 param_2,undefined8 param_3,undefined
       pcVar3 = pcVar3 + 1;
     } while (cVar1 != '\0');
     local_848 = 0;
-    Curl_debug(param_1,0,local_838,~uVar2 - 1);
+    FUN_1403d5a00(param_1,0,local_838,~uVar2 - 1);
   }
   return;
 }
 
 
-// 1403D5BD0  Curl_failf  (line unknown)
+// 1403D5BD0  FUN_1403d5bd0  (line unknown)
 
-void Curl_failf(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void FUN_1403d5bd0(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   char cVar1;
@@ -324,9 +330,9 @@ void Curl_failf(longlong param_1,undefined8 param_2,undefined8 param_3,undefined
   
   local_res18 = param_3;
   local_res20 = param_4;
-  curl_mvsnprintf(param_1 + 0x630,0x4000,param_2,&local_res18);
+  FUN_1403e30d0(param_1 + 0x630,0x4000,param_2,&local_res18);
   if ((*(longlong *)(param_1 + 0x140) != 0) && (*(char *)(param_1 + 0x8680) == '\0')) {
-    curl_msnprintf(*(longlong *)(param_1 + 0x140),0x100,"%s",param_1 + 0x630);
+    FUN_1403e3130(*(longlong *)(param_1 + 0x140),0x100,&DAT_1404982b8,param_1 + 0x630);
     *(undefined1 *)(param_1 + 0x8680) = 1;
   }
   if (*(char *)(param_1 + 0x37c) != '\0') {
@@ -345,7 +351,7 @@ void Curl_failf(longlong param_1,undefined8 param_2,undefined8 param_3,undefined
       *(undefined1 *)(uVar2 + 0x630 + param_1) = 0;
       uVar3 = uVar2;
     }
-    Curl_debug(param_1,0,param_1 + 0x630,uVar3,0);
+    FUN_1403d5a00(param_1,0,param_1 + 0x630,uVar3,0);
   }
   return;
 }
@@ -366,18 +372,18 @@ longlong FUN_1403d5ca0(undefined8 *param_1,int param_2,undefined8 param_3,undefi
     if (iVar2 == 0x2733) {
       return 0;
     }
-    uVar3 = Curl_strerror(param_1,iVar2);
-    Curl_failf(*param_1,"Send failure: %s",uVar3);
+    uVar3 = FUN_1403d6700(param_1,iVar2);
+    FUN_1403d5bd0(*param_1,"Send failure: %s",uVar3);
   }
   return (longlong)iVar1;
 }
 
 
-// 1403D5D20  Curl_write  (line unknown)
+// 1403D5D20  FUN_1403d5d20  (line unknown)
 
 undefined8
-Curl_write(longlong param_1,longlong param_2,undefined8 param_3,undefined8 param_4,longlong *param_5
-          )
+FUN_1403d5d20(longlong param_1,longlong param_2,undefined8 param_3,undefined8 param_4,
+             longlong *param_5)
 
 {
   longlong lVar1;
@@ -386,7 +392,7 @@ Curl_write(longlong param_1,longlong param_2,undefined8 param_3,undefined8 param
   
   bVar3 = param_2 == *(longlong *)(param_1 + 0x128);
   if (*(int *)(param_1 + 0x134 + (longlong)(int)(uint)bVar3 * 0x28) == 2) {
-    lVar1 = Curl_ssl_send(param_1,bVar3);
+    lVar1 = thunk_FUN_1403ebbd0(param_1,bVar3);
   }
   else if (*(int *)(param_1 + 600) == 0) {
     lVar1 = FUN_1403d5ca0(param_1,bVar3);
@@ -403,11 +409,11 @@ Curl_write(longlong param_1,longlong param_2,undefined8 param_3,undefined8 param
 }
 
 
-// 1403D5D90  Curl_write_plain  (line unknown)
+// 1403D5D90  FUN_1403d5d90  (line unknown)
 
 undefined8
-Curl_write_plain(longlong param_1,longlong param_2,undefined8 param_3,undefined8 param_4,
-                longlong *param_5)
+FUN_1403d5d90(longlong param_1,longlong param_2,undefined8 param_3,undefined8 param_4,
+             longlong *param_5)
 
 {
   longlong lVar1;
@@ -423,9 +429,9 @@ Curl_write_plain(longlong param_1,longlong param_2,undefined8 param_3,undefined8
 }
 
 
-// 1403D5DD0  Curl_client_write  (line unknown)
+// 1403D5DD0  FUN_1403d5dd0  (line unknown)
 
-undefined8 Curl_client_write(longlong *param_1,uint param_2,char *param_3,ulonglong param_4)
+undefined8 FUN_1403d5dd0(longlong *param_1,uint param_2,char *param_3,ulonglong param_4)
 
 {
   longlong lVar1;
@@ -454,11 +460,11 @@ undefined8 Curl_client_write(longlong *param_1,uint param_2,char *param_3,ulongl
       return 0x38;
     }
     lVar1 = param_4 + *(longlong *)(lVar3 + 0x8668);
-    lVar4 = (*(code *)Curl_crealloc)(*(undefined8 *)(lVar3 + 0x8660),lVar1);
+    lVar4 = (*(code *)PTR_realloc_1405f5300)(*(undefined8 *)(lVar3 + 0x8660),lVar1);
     if (lVar4 == 0) {
       return 0x1b;
     }
-    memcpy();
+    memcpy((void *)(lVar4 + *(longlong *)(lVar3 + 0x8668)),param_3,param_4);
     *(longlong *)(lVar3 + 0x8660) = lVar4;
     *(longlong *)(lVar3 + 0x8668) = lVar1;
     return 0;
@@ -470,7 +476,7 @@ undefined8 Curl_client_write(longlong *param_1,uint param_2,char *param_3,ulongl
       return uVar5;
     }
     if (uVar7 != param_4) {
-      Curl_failf(lVar3,"Failed writing body (%d != %d)",uVar7 & 0xffffffff,param_4 & 0xffffffff);
+      FUN_1403d5bd0(lVar3,"Failed writing body (%d != %d)",uVar7 & 0xffffffff,param_4 & 0xffffffff);
       return 0x17;
     }
   }
@@ -486,7 +492,7 @@ undefined8 Curl_client_write(longlong *param_1,uint param_2,char *param_3,ulongl
       return uVar5;
     }
     if (uVar7 != param_4) {
-      Curl_failf(lVar3,"Failed writing header");
+      FUN_1403d5bd0(lVar3,"Failed writing header");
       return 0x17;
     }
   }

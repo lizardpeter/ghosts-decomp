@@ -58,6 +58,6 @@ LAB_1403b068d:
   1403B0696  5F                   POP RDI
   1403B0697  C3                   RET
 
-; 1403B0698  strcoll  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/strcoll.c:84)
+; 1403B0698  FUN_1403b0698  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/strcoll.c:84)
   1403B0698  4533C0               XOR R8D,R8D
   1403B069B  E940FFFFFF           JMP 0x1403b05e0

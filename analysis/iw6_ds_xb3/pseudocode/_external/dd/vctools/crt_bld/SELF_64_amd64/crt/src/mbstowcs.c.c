@@ -2,189 +2,206 @@
 
 // 1403C8540  _mbstowcs_l_helper  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/mbstowcs.c:56)
 
-ulong64 __cdecl
-_mbstowcs_l_helper(wchar_t *param_1,char *param_2,ulong64 param_3,localeinfo_struct *param_4)
+/* Library Function - Single Match
+    _mbstowcs_l_helper
+   
+   Library: Visual Studio 2012 Release */
+
+size_t _mbstowcs_l_helper(LPWSTR param_1,byte *param_2,ulonglong param_3,localeinfo_struct *param_4)
 
 {
   int iVar1;
   DWORD DVar2;
-  int *piVar3;
-  ulong64 extraout_RAX;
-  ulong64 uVar4;
+  ulong *puVar3;
+  size_t sVar4;
   uint cchWideChar;
   byte *pbVar5;
   uint uVar6;
-  ulonglong uVar7;
-  _LocaleUpdate local_38;
+  localeinfo_struct local_38;
+  longlong local_28;
+  char local_20;
   
-  uVar4 = 0;
-  if (param_1 != (wchar_t *)0x0) {
+  sVar4 = 0;
+  if (param_1 != (LPWSTR)0x0) {
     if (param_3 == 0) {
       return 0;
     }
     *param_1 = L'\0';
   }
-  if (param_2 == (char *)0x0) {
-    piVar3 = _errno();
-    *piVar3 = 0x16;
-    _invalid_parameter_noinfo();
+  if (param_2 == (byte *)0x0) {
+    puVar3 = __doserrno();
+    *puVar3 = 0x16;
+    FUN_1403b7960();
     return 0xffffffffffffffff;
   }
-  _LocaleUpdate::_LocaleUpdate(&local_38,param_4);
-  if (param_1 == (wchar_t *)0x0) {
-    if ((local_38.localeinfo.locinfo)->locale_name[2] == (ushort *)0x0) {
-      strlen();
-      uVar4 = extraout_RAX;
+  _LocaleUpdate::_LocaleUpdate((_LocaleUpdate *)&local_38,param_4);
+  if (param_1 == (LPWSTR)0x0) {
+    if ((local_38.locinfo)->locale_name[2] == (wchar_t *)0x0) {
+      sVar4 = strlen((char *)param_2);
       goto LAB_1403c86e7;
     }
-    uVar4 = 0xffffffffffffffff;
-    iVar1 = MultiByteToWideChar((local_38.localeinfo.locinfo)->lc_codepage,9,param_2,-1,(LPWSTR)0x0,
-                                0);
+    sVar4 = 0xffffffffffffffff;
+    iVar1 = MultiByteToWideChar((local_38.locinfo)->lc_codepage,9,(LPCSTR)param_2,-1,(LPWSTR)0x0,0);
     if (iVar1 == 0) {
-      piVar3 = _errno();
-      *piVar3 = 0x2a;
+      puVar3 = __doserrno();
+      *puVar3 = 0x2a;
       goto LAB_1403c86e7;
     }
   }
   else {
-    if ((local_38.localeinfo.locinfo)->locale_name[2] == (ushort *)0x0) {
+    if ((local_38.locinfo)->locale_name[2] == (wchar_t *)0x0) {
       if (param_3 != 0) {
         do {
-          *param_1 = (ushort)(byte)param_2[uVar4];
-          if (param_2[uVar4] == '\0') break;
-          uVar4 = uVar4 + 1;
+          *param_1 = (ushort)param_2[sVar4];
+          if (param_2[sVar4] == 0) break;
+          sVar4 = sVar4 + 1;
           param_1 = param_1 + 1;
-        } while (uVar4 < param_3);
+        } while (sVar4 < param_3);
       }
       goto LAB_1403c86e7;
     }
     cchWideChar = (uint)param_3;
-    iVar1 = MultiByteToWideChar((local_38.localeinfo.locinfo)->lc_codepage,9,param_2,-1,param_1,
+    iVar1 = MultiByteToWideChar((local_38.locinfo)->lc_codepage,9,(LPCSTR)param_2,-1,param_1,
                                 cchWideChar);
     if (iVar1 == 0) {
       DVar2 = GetLastError();
       if (DVar2 == 0x7a) {
-        uVar7 = param_3 & 0xffffffff;
-        pbVar5 = (byte *)param_2;
+        param_3 = param_3 & 0xffffffff;
+        pbVar5 = param_2;
         uVar6 = cchWideChar;
         while (uVar6 != 0) {
-          uVar6 = (int)uVar7 - 1;
-          uVar7 = (ulonglong)uVar6;
+          uVar6 = (int)param_3 - 1;
+          param_3 = (ulonglong)uVar6;
           if (*pbVar5 == 0) break;
-          iVar1 = _isleadbyte_l((uint)*pbVar5,&local_38.localeinfo);
+          iVar1 = _isleadbyte_l((uint)*pbVar5,&local_38);
           if ((iVar1 != 0) && (pbVar5 = pbVar5 + 1, *pbVar5 == 0)) goto LAB_1403c8683;
           pbVar5 = pbVar5 + 1;
         }
-        iVar1 = MultiByteToWideChar((local_38.localeinfo.locinfo)->lc_codepage,1,param_2,
+        iVar1 = MultiByteToWideChar((local_38.locinfo)->lc_codepage,1,(LPCSTR)param_2,
                                     (int)pbVar5 - (int)param_2,param_1,cchWideChar);
-        uVar4 = (ulong64)iVar1;
+        sVar4 = (size_t)iVar1;
         if (iVar1 != 0) goto LAB_1403c86e7;
       }
 LAB_1403c8683:
-      piVar3 = _errno();
-      *piVar3 = 0x2a;
+      puVar3 = __doserrno();
+      *puVar3 = 0x2a;
       *param_1 = L'\0';
-      uVar4 = 0xffffffffffffffff;
+      sVar4 = 0xffffffffffffffff;
       goto LAB_1403c86e7;
     }
   }
-  uVar4 = (longlong)iVar1 - 1;
+  sVar4 = (longlong)iVar1 - 1;
 LAB_1403c86e7:
-  if (local_38.updated != false) {
-    (local_38.ptd)->_ownlocale = (local_38.ptd)->_ownlocale & 0xfffffffd;
+  if (local_20 != '\0') {
+    *(uint *)(local_28 + 200) = *(uint *)(local_28 + 200) & 0xfffffffd;
   }
-  return uVar4;
+  return sVar4;
 }
 
 
 // 1403C871C  _mbstowcs_s_l  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/mbstowcs.c:236)
 
-int __cdecl
-_mbstowcs_s_l(ulong64 *param_1,wchar_t *param_2,ulong64 param_3,char *param_4,ulong64 param_5,
-             localeinfo_struct *param_6)
+/* Library Function - Single Match
+    _mbstowcs_s_l
+   
+   Library: Visual Studio 2012 Release */
+
+errno_t __cdecl
+_mbstowcs_s_l(size_t *_PtNumOfCharConverted,wchar_t *_DstBuf,size_t _SizeInWords,char *_SrcBuf,
+             size_t _MaxCount,_locale_t _Locale)
 
 {
-  int *piVar1;
-  ulong64 uVar2;
+  ulong *puVar1;
+  longlong lVar2;
   ulonglong uVar3;
-  int iVar4;
-  _LocaleUpdate local_38;
+  ulong uVar4;
+  size_t sVar5;
+  _LocaleUpdate local_38 [16];
+  longlong local_28;
+  char local_20;
   
-  iVar4 = 0;
-  if (param_2 == (wchar_t *)0x0) {
-    if (param_3 != 0) {
+  uVar4 = 0;
+  if (_DstBuf == (wchar_t *)0x0) {
+    if (_SizeInWords != 0) {
 LAB_1403c8758:
-      piVar1 = _errno();
-      *piVar1 = 0x16;
-      _invalid_parameter_noinfo();
+      puVar1 = __doserrno();
+      *puVar1 = 0x16;
+      FUN_1403b7960();
       return 0x16;
     }
   }
   else {
-    if (param_3 == 0) goto LAB_1403c8758;
-    *param_2 = L'\0';
+    if (_SizeInWords == 0) goto LAB_1403c8758;
+    *_DstBuf = L'\0';
   }
-  if (param_1 != (ulong64 *)0x0) {
-    *param_1 = 0;
+  if (_PtNumOfCharConverted != (size_t *)0x0) {
+    *_PtNumOfCharConverted = 0;
   }
-  _LocaleUpdate::_LocaleUpdate(&local_38,param_6);
-  uVar2 = param_5;
-  if (param_3 < param_5) {
-    uVar2 = param_3;
+  _LocaleUpdate::_LocaleUpdate(local_38,_Locale);
+  sVar5 = _MaxCount;
+  if (_SizeInWords < _MaxCount) {
+    sVar5 = _SizeInWords;
   }
-  if (uVar2 < 0x80000000) {
-    uVar2 = _mbstowcs_l_helper(param_2,param_4,uVar2,&local_38.localeinfo);
-    if (uVar2 == 0xffffffffffffffff) {
-      if (param_2 != (wchar_t *)0x0) {
-        *param_2 = L'\0';
+  if (sVar5 < 0x80000000) {
+    lVar2 = _mbstowcs_l_helper(_DstBuf,_SrcBuf,sVar5,local_38);
+    if (lVar2 == -1) {
+      if (_DstBuf != (wchar_t *)0x0) {
+        *_DstBuf = L'\0';
       }
-      piVar1 = _errno();
-      iVar4 = *piVar1;
+      puVar1 = __doserrno();
+      uVar4 = *puVar1;
       goto LAB_1403c881d;
     }
-    uVar3 = uVar2 + 1;
-    if (param_2 != (wchar_t *)0x0) {
-      if (param_3 < uVar3) {
-        if (param_5 != 0xffffffffffffffff) {
-          *param_2 = L'\0';
-          piVar1 = _errno();
-          iVar4 = 0x22;
+    uVar3 = lVar2 + 1;
+    if (_DstBuf != (wchar_t *)0x0) {
+      if (_SizeInWords < uVar3) {
+        if (_MaxCount != 0xffffffffffffffff) {
+          *_DstBuf = L'\0';
+          puVar1 = __doserrno();
+          uVar4 = 0x22;
           goto LAB_1403c87fe;
         }
-        iVar4 = 0x50;
-        uVar3 = param_3;
+        uVar4 = 0x50;
+        uVar3 = _SizeInWords;
       }
-      param_2[uVar3 - 1] = L'\0';
+      _DstBuf[uVar3 - 1] = L'\0';
     }
-    if (param_1 != (ulong64 *)0x0) {
-      *param_1 = uVar3;
+    if (_PtNumOfCharConverted != (size_t *)0x0) {
+      *_PtNumOfCharConverted = uVar3;
     }
   }
   else {
-    piVar1 = _errno();
-    iVar4 = 0x16;
+    puVar1 = __doserrno();
+    uVar4 = 0x16;
 LAB_1403c87fe:
-    *piVar1 = iVar4;
-    _invalid_parameter_noinfo();
+    *puVar1 = uVar4;
+    FUN_1403b7960();
   }
 LAB_1403c881d:
-  if (local_38.updated == false) {
-    return iVar4;
+  if (local_20 == '\0') {
+    return uVar4;
   }
-  (local_38.ptd)->_ownlocale = (local_38.ptd)->_ownlocale & 0xfffffffd;
-  return iVar4;
+  *(uint *)(local_28 + 200) = *(uint *)(local_28 + 200) & 0xfffffffd;
+  return uVar4;
 }
 
 
 // 1403C884C  mbstowcs_s  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/mbstowcs.c:308)
 
-int __cdecl
-mbstowcs_s(ulong64 *param_1,wchar_t *param_2,ulong64 param_3,char *param_4,ulong64 param_5)
+/* Library Function - Single Match
+    mbstowcs_s
+   
+   Library: Visual Studio 2012 Release */
+
+errno_t __cdecl
+mbstowcs_s(size_t *_PtNumOfCharConverted,wchar_t *_DstBuf,size_t _SizeInWords,char *_SrcBuf,
+          size_t _MaxCount)
 
 {
-  int iVar1;
+  errno_t eVar1;
   
-  iVar1 = _mbstowcs_s_l(param_1,param_2,param_3,param_4,param_5,(localeinfo_struct *)0x0);
-  return iVar1;
+  eVar1 = _mbstowcs_s_l(_PtNumOfCharConverted,_DstBuf,_SizeInWords,_SrcBuf,_MaxCount,(_locale_t)0x0)
+  ;
+  return eVar1;
 }
 

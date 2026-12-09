@@ -2,13 +2,15 @@
 
 // 1403C30F0  _local_unwind  (line unknown)
 
-void __cdecl _local_unwind(void)
+/* Library Function - Single Match
+    _local_unwind
+   
+   Library: Visual Studio 2012 Release */
+
+void _local_unwind(PVOID param_1,PVOID param_2)
 
 {
-  PVOID in_RCX;
-  PVOID in_RDX;
-  
-  RtlUnwindEx(in_RCX,in_RDX,(PEXCEPTION_RECORD)0x0,(PVOID)0x0,(PCONTEXT)&stack0xfffffffffffffb28,
+  RtlUnwindEx(param_1,param_2,(PEXCEPTION_RECORD)0x0,(PVOID)0x0,(PCONTEXT)&stack0xfffffffffffffb28,
               (PUNWIND_HISTORY_TABLE)0x0);
   return;
 }
@@ -16,26 +18,31 @@ void __cdecl _local_unwind(void)
 
 // 1403C3120  _NLG_Notify  (line unknown)
 
-void __cdecl _NLG_Notify(void)
+/* Library Function - Single Match
+    _NLG_Notify
+   
+   Library: Visual Studio 2012 Release */
+
+void _NLG_Notify(void)
 
 {
-  __NLG_Dispatch2();
+  FUN_1403c3140();
   return;
 }
 
 
-// 1403C3140  __NLG_Dispatch2  (line unknown)
+// 1403C3140  FUN_1403c3140  (line unknown)
 
-void __cdecl __NLG_Dispatch2(void)
+void FUN_1403c3140(void)
 
 {
   return;
 }
 
 
-// 1403C3150  __NLG_Return2  (line unknown)
+// 1403C3150  FUN_1403c3150  (line unknown)
 
-void __cdecl __NLG_Return2(void)
+void FUN_1403c3150(void)
 
 {
   return;

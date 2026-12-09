@@ -144,6 +144,6 @@ LAB_1403d1d4c:
   1403D1D5F  5F                   POP RDI
   1403D1D60  C3                   RET
 
-; 1403D1BAC  _mbsnbicmp  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/mbsnbicm.c:134)
+; 1403D1BAC  FUN_1403d1bac  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/mbsnbicm.c:134)
   1403D1BAC  4533C9               XOR R9D,R9D
   1403D1BAF  E900000000           JMP 0x1403d1bb4

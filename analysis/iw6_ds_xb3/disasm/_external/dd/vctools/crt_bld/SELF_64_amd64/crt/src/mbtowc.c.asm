@@ -106,6 +106,6 @@ LAB_1403ce85e:
   1403CE85E  8BC3                 MOV EAX,EBX
   1403CE860  E9EEFEFFFF           JMP 0x1403ce753
 
-; 1403CE868  mbtowc  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/mbtowc.c:123)
+; 1403CE868  FUN_1403ce868  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/mbtowc.c:123)
   1403CE868  4533C9               XOR R9D,R9D
   1403CE86B  E9A4FEFFFF           JMP 0x1403ce714

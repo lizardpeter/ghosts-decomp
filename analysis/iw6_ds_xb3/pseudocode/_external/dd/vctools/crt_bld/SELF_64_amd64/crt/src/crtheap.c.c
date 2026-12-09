@@ -2,24 +2,29 @@
 
 // 1403C03BC  _malloc_crt  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/crtheap.c:39)
 
-void * __cdecl _malloc_crt(ulong64 param_1)
+/* Library Function - Single Match
+    _malloc_crt
+   
+   Library: Visual Studio 2012 Release */
+
+void * __cdecl _malloc_crt(size_t _Size)
 
 {
-  ulong uVar1;
+  uint uVar1;
   void *pvVar2;
   uint dwMilliseconds;
   
   dwMilliseconds = 0;
   while( true ) {
-    uVar1 = _maxwait;
-    pvVar2 = malloc(param_1);
+    uVar1 = DAT_1458977a0;
+    pvVar2 = malloc(_Size);
     if (pvVar2 != (void *)0x0) {
       return pvVar2;
     }
     if (uVar1 == 0) break;
     Sleep(dwMilliseconds);
     dwMilliseconds = dwMilliseconds + 1000;
-    if (_maxwait < dwMilliseconds) {
+    if (DAT_1458977a0 < dwMilliseconds) {
       dwMilliseconds = 0xffffffff;
     }
     if (dwMilliseconds == 0xffffffff) {
@@ -32,7 +37,12 @@ void * __cdecl _malloc_crt(ulong64 param_1)
 
 // 1403C033C  _calloc_crt  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/crtheap.c:54)
 
-void * __cdecl _calloc_crt(ulong64 param_1,ulong64 param_2)
+/* Library Function - Single Match
+    _calloc_crt
+   
+   Library: Visual Studio 2012 Release */
+
+void * __cdecl _calloc_crt(size_t _Count,size_t _Size)
 
 {
   void *pvVar1;
@@ -40,14 +50,14 @@ void * __cdecl _calloc_crt(ulong64 param_1,ulong64 param_2)
   
   dwMilliseconds = 0;
   while( true ) {
-    pvVar1 = _calloc_impl(param_1,param_2,(int *)0x0);
+    pvVar1 = (void *)_calloc_impl(_Count,_Size,0);
     if (pvVar1 != (void *)0x0) {
       return pvVar1;
     }
-    if (_maxwait == 0) break;
+    if (DAT_1458977a0 == 0) break;
     Sleep(dwMilliseconds);
     dwMilliseconds = dwMilliseconds + 1000;
-    if (_maxwait < dwMilliseconds) {
+    if (DAT_1458977a0 < dwMilliseconds) {
       dwMilliseconds = 0xffffffff;
     }
     if (dwMilliseconds == 0xffffffff) {
@@ -60,7 +70,12 @@ void * __cdecl _calloc_crt(ulong64 param_1,ulong64 param_2)
 
 // 1403C0438  _realloc_crt  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/crtheap.c:71)
 
-void * __cdecl _realloc_crt(void *param_1,ulong64 param_2)
+/* Library Function - Single Match
+    _realloc_crt
+   
+   Library: Visual Studio 2012 Release */
+
+void * __cdecl _realloc_crt(void *_Ptr,size_t _NewSize)
 
 {
   void *pvVar1;
@@ -68,19 +83,19 @@ void * __cdecl _realloc_crt(void *param_1,ulong64 param_2)
   
   dwMilliseconds = 0;
   do {
-    pvVar1 = realloc(param_1,param_2);
+    pvVar1 = realloc(_Ptr,_NewSize);
     if (pvVar1 != (void *)0x0) {
       return pvVar1;
     }
-    if (param_2 == 0) {
+    if (_NewSize == 0) {
       return (void *)0x0;
     }
-    if (_maxwait == 0) {
+    if (DAT_1458977a0 == 0) {
       return (void *)0x0;
     }
     Sleep(dwMilliseconds);
     dwMilliseconds = dwMilliseconds + 1000;
-    if (_maxwait < dwMilliseconds) {
+    if (DAT_1458977a0 < dwMilliseconds) {
       dwMilliseconds = 0xffffffff;
     }
   } while (dwMilliseconds != 0xffffffff);
@@ -90,7 +105,12 @@ void * __cdecl _realloc_crt(void *param_1,ulong64 param_2)
 
 // 1403C04BC  _recalloc_crt  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/crtheap.c:86)
 
-void * __cdecl _recalloc_crt(void *param_1,ulong64 param_2,ulong64 param_3)
+/* Library Function - Single Match
+    _recalloc_crt
+   
+   Library: Visual Studio 2012 Release */
+
+void * __cdecl _recalloc_crt(void *_Ptr,size_t _Count,size_t _Size)
 
 {
   void *pvVar1;
@@ -98,19 +118,19 @@ void * __cdecl _recalloc_crt(void *param_1,ulong64 param_2,ulong64 param_3)
   
   dwMilliseconds = 0;
   do {
-    pvVar1 = _recalloc(param_1,param_2,param_3);
+    pvVar1 = _recalloc(_Ptr,_Count,_Size);
     if (pvVar1 != (void *)0x0) {
       return pvVar1;
     }
-    if (param_3 == 0) {
+    if (_Size == 0) {
       return (void *)0x0;
     }
-    if (_maxwait == 0) {
+    if (DAT_1458977a0 == 0) {
       return (void *)0x0;
     }
     Sleep(dwMilliseconds);
     dwMilliseconds = dwMilliseconds + 1000;
-    if (_maxwait < dwMilliseconds) {
+    if (DAT_1458977a0 < dwMilliseconds) {
       dwMilliseconds = 0xffffffff;
     }
   } while (dwMilliseconds != 0xffffffff);

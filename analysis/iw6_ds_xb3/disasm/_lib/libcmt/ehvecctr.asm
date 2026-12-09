@@ -36,7 +36,7 @@ LAB_1403abd80:
   1403ABD9A  5F                   POP RDI
   1403ABD9B  C3                   RET
 
-; 140480B26  fin$0  (line unknown)
+; 140480B26  FUN_140480b26  (line unknown)
   140480B26  4055                 PUSH RBP
   140480B28  4883EC20             SUB RSP,0x20
   140480B2C  488BEA               MOV RBP,RDX

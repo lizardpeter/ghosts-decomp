@@ -6,22 +6,22 @@ void FUN_1403dff20(longlong param_1,longlong *param_2)
 
 {
   if (param_2[1] != 0) {
-    (*(code *)Curl_cfree)();
+    (*(code *)PTR_free_1405f52f8)();
   }
   if (*param_2 != 0) {
     (**(code **)(param_1 + 0x18))();
   }
                     /* WARNING: Could not recover jumptable at 0x0001403dff57. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (*(code *)Curl_cfree)(param_2);
+  (*(code *)PTR_free_1405f52f8)(param_2);
   return;
 }
 
 
-// 1403DFF60  Curl_hash_init  (line unknown)
+// 1403DFF60  FUN_1403dff60  (line unknown)
 
 undefined8
-Curl_hash_init(longlong *param_1,int param_2,longlong param_3,longlong param_4,longlong param_5)
+FUN_1403dff60(longlong *param_1,int param_2,longlong param_3,longlong param_4,longlong param_5)
 
 {
   longlong lVar1;
@@ -37,21 +37,21 @@ Curl_hash_init(longlong *param_1,int param_2,longlong param_3,longlong param_4,l
     lVar4 = (longlong)param_2;
     lVar3 = 0;
     param_1[5] = 0;
-    lVar1 = (*(code *)Curl_cmalloc)(lVar4 * 8);
+    lVar1 = (*(code *)PTR_malloc_1405f52f0)(lVar4 * 8);
     *param_1 = lVar1;
     if (lVar1 == 0) {
       return 1;
     }
     if (0 < lVar4) {
       do {
-        uVar2 = Curl_llist_alloc(FUN_1403dff20);
+        uVar2 = FUN_1403e55e0(FUN_1403dff20);
         *(undefined8 *)(*param_1 + lVar3 * 8) = uVar2;
         if (*(longlong *)(*param_1 + lVar3 * 8) == 0) {
           while (lVar3 != 0) {
             lVar3 = lVar3 + -1;
-            Curl_llist_destroy(*(undefined8 *)(*param_1 + lVar3 * 8),0);
+            FUN_1403e5750(*(undefined8 *)(*param_1 + lVar3 * 8),0);
           }
-          (*(code *)Curl_cfree)(*param_1);
+          (*(code *)PTR_free_1405f52f8)(*param_1);
           return 1;
         }
         lVar3 = lVar3 + 1;
@@ -63,9 +63,9 @@ Curl_hash_init(longlong *param_1,int param_2,longlong param_3,longlong param_4,l
 }
 
 
-// 1403E0050  Curl_hash_alloc  (line unknown)
+// 1403E0050  FUN_1403e0050  (line unknown)
 
-longlong Curl_hash_alloc(int param_1,longlong param_2,longlong param_3,longlong param_4)
+longlong FUN_1403e0050(int param_1,longlong param_2,longlong param_3,longlong param_4)
 
 {
   int iVar1;
@@ -75,10 +75,10 @@ longlong Curl_hash_alloc(int param_1,longlong param_2,longlong param_3,longlong 
     lVar2 = 0;
   }
   else {
-    lVar2 = (*(code *)Curl_cmalloc)(0x30);
-    if ((lVar2 != 0) && (iVar1 = Curl_hash_init(lVar2,param_1,param_2,param_3,param_4), iVar1 != 0))
+    lVar2 = (*(code *)PTR_malloc_1405f52f0)(0x30);
+    if ((lVar2 != 0) && (iVar1 = FUN_1403dff60(lVar2,param_1,param_2,param_3,param_4), iVar1 != 0))
     {
-      (*(code *)Curl_cfree)(lVar2);
+      (*(code *)PTR_free_1405f52f8)(lVar2);
       lVar2 = 0;
     }
   }
@@ -88,22 +88,22 @@ longlong Curl_hash_alloc(int param_1,longlong param_2,longlong param_3,longlong 
 
 // 1403E00F0  FUN_1403e00f0  (line unknown)
 
-undefined8 * FUN_1403e00f0(undefined8 param_1,undefined8 param_2,undefined8 param_3)
+undefined8 * FUN_1403e00f0(void *param_1,size_t param_2,undefined8 param_3)
 
 {
   undefined8 *puVar1;
-  longlong lVar2;
+  void *_Dst;
   
-  puVar1 = (undefined8 *)(*(code *)Curl_cmalloc)(0x18);
+  puVar1 = (undefined8 *)(*(code *)PTR_malloc_1405f52f0)(0x18);
   if (puVar1 != (undefined8 *)0x0) {
-    lVar2 = (*(code *)Curl_cmalloc)(param_2);
-    if (lVar2 == 0) {
-      (*(code *)Curl_cfree)(puVar1);
+    _Dst = (void *)(*(code *)PTR_malloc_1405f52f0)(param_2);
+    if (_Dst == (void *)0x0) {
+      (*(code *)PTR_free_1405f52f8)(puVar1);
       puVar1 = (undefined8 *)0x0;
     }
     else {
-      memcpy();
-      puVar1[1] = lVar2;
+      memcpy(_Dst,param_1,param_2);
+      puVar1[1] = _Dst;
       puVar1[2] = param_2;
       *puVar1 = param_3;
     }
@@ -112,9 +112,9 @@ undefined8 * FUN_1403e00f0(undefined8 param_1,undefined8 param_2,undefined8 para
 }
 
 
-// 1403E0180  Curl_hash_add  (line unknown)
+// 1403E0180  FUN_1403e0180  (line unknown)
 
-undefined8 Curl_hash_add(longlong *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+undefined8 FUN_1403e0180(longlong *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   undefined8 *puVar1;
@@ -135,21 +135,21 @@ undefined8 Curl_hash_add(longlong *param_1,undefined8 param_2,undefined8 param_3
   }
   lVar5 = FUN_1403e00f0(param_2,param_3,param_4);
   if (lVar5 != 0) {
-    iVar4 = Curl_llist_insert_next(puVar1,puVar1[1],lVar5);
+    iVar4 = FUN_1403e5620(puVar1,puVar1[1],lVar5);
     if (iVar4 != 0) {
       param_1[5] = param_1[5] + 1;
       return param_4;
     }
-    (*(code *)Curl_cfree)(*(undefined8 *)(lVar5 + 8));
-    (*(code *)Curl_cfree)(lVar5);
+    (*(code *)PTR_free_1405f52f8)(*(undefined8 *)(lVar5 + 8));
+    (*(code *)PTR_free_1405f52f8)(lVar5);
   }
   return 0;
 }
 
 
-// 1403E0270  Curl_hash_delete  (line unknown)
+// 1403E0270  FUN_1403e0270  (line unknown)
 
-undefined8 Curl_hash_delete(longlong *param_1,undefined8 param_2,undefined8 param_3)
+undefined8 FUN_1403e0270(longlong *param_1,undefined8 param_2,undefined8 param_3)
 
 {
   undefined8 *puVar1;
@@ -169,14 +169,14 @@ undefined8 Curl_hash_delete(longlong *param_1,undefined8 param_2,undefined8 para
     if (lVar3 != 0) break;
     plVar2 = (longlong *)plVar2[2];
   }
-  Curl_llist_remove(puVar1,plVar2,param_1);
+  FUN_1403e56c0(puVar1,plVar2,param_1);
   return 0;
 }
 
 
-// 1403E0310  Curl_hash_pick  (line unknown)
+// 1403E0310  FUN_1403e0310  (line unknown)
 
-undefined8 Curl_hash_pick(longlong *param_1,undefined8 param_2,undefined8 param_3)
+undefined8 FUN_1403e0310(longlong *param_1,undefined8 param_2,undefined8 param_3)
 
 {
   longlong *plVar1;
@@ -198,9 +198,9 @@ undefined8 Curl_hash_pick(longlong *param_1,undefined8 param_2,undefined8 param_
 }
 
 
-// 1403E03A0  Curl_hash_clean  (line unknown)
+// 1403E03A0  FUN_1403e03a0  (line unknown)
 
-void Curl_hash_clean(longlong *param_1)
+void FUN_1403e03a0(longlong *param_1)
 
 {
   ulonglong uVar1;
@@ -211,7 +211,7 @@ void Curl_hash_clean(longlong *param_1)
   uVar3 = uVar1;
   if (0 < (int)param_1[4]) {
     do {
-      Curl_llist_destroy(*(undefined8 *)(uVar3 + *param_1),param_1);
+      FUN_1403e5750(*(undefined8 *)(uVar3 + *param_1),param_1);
       uVar2 = (int)uVar1 + 1;
       uVar1 = (ulonglong)uVar2;
       *(undefined8 *)(uVar3 + *param_1) = 0;
@@ -220,14 +220,14 @@ void Curl_hash_clean(longlong *param_1)
   }
                     /* WARNING: Could not recover jumptable at 0x0001403e0409. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (*(code *)Curl_cfree)(*param_1);
+  (*(code *)PTR_free_1405f52f8)(*param_1);
   return;
 }
 
 
-// 1403E0410  Curl_hash_clean_with_criterium  (line unknown)
+// 1403E0410  FUN_1403e0410  (line unknown)
 
-void Curl_hash_clean_with_criterium(longlong *param_1,undefined8 param_2,code *param_3)
+void FUN_1403e0410(longlong *param_1,undefined8 param_2,code *param_3)
 
 {
   undefined8 *puVar1;
@@ -248,7 +248,7 @@ void Curl_hash_clean_with_criterium(longlong *param_1,undefined8 param_2,code *p
         puVar2 = (undefined8 *)puVar3[2];
         iVar4 = (*param_3)(param_2,*(undefined8 *)*puVar3);
         if (iVar4 != 0) {
-          Curl_llist_remove(puVar1,puVar3,param_1);
+          FUN_1403e56c0(puVar1,puVar3,param_1);
           param_1[5] = param_1[5] + -1;
         }
       }
@@ -261,29 +261,29 @@ void Curl_hash_clean_with_criterium(longlong *param_1,undefined8 param_2,code *p
 }
 
 
-// 1403E04D0  Curl_hash_destroy  (line unknown)
+// 1403E04D0  FUN_1403e04d0  (line unknown)
 
-void Curl_hash_destroy(longlong param_1)
+void FUN_1403e04d0(longlong param_1)
 
 {
   if (param_1 != 0) {
-    Curl_hash_clean();
-    (*(code *)Curl_cfree)(param_1);
+    FUN_1403e03a0();
+    (*(code *)PTR_free_1405f52f8)(param_1);
   }
   return;
 }
 
 
-// 1403E0530  Curl_str_key_compare  (line unknown)
+// 1403E0530  FUN_1403e0530  (line unknown)
 
-undefined8 Curl_str_key_compare(char *param_1,longlong param_2,char *param_3,longlong param_4)
+undefined8 FUN_1403e0530(char *param_1,size_t param_2,char *param_3,size_t param_4)
 
 {
-  int extraout_EAX;
+  int iVar1;
   
   if ((param_2 == param_4) && (*param_1 == *param_3)) {
-    memcmp();
-    if (extraout_EAX == 0) {
+    iVar1 = memcmp(param_1,param_3,param_2);
+    if (iVar1 == 0) {
       return 1;
     }
   }

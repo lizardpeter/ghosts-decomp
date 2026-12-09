@@ -356,7 +356,7 @@ LAB_1403f88bb:
   1403F897C  5B                   POP RBX
   1403F897D  C3                   RET
 
-; 1403F8980  ERR_load_strings  (line unknown)
+; 1403F8980  FUN_1403f8980  (line unknown)
   1403F8980  48895C2408           MOV qword ptr [RSP + 0x8],RBX
   1403F8985  57                   PUSH RDI
   1403F8986  B820000000           MOV EAX,0x20
@@ -403,7 +403,7 @@ LAB_1403f8a18:
   1403F8A21  5F                   POP RDI
   1403F8A22  C3                   RET
 
-; 1403F8A30  ERR_free_strings  (line unknown)
+; 1403F8A30  FUN_1403f8a30  (line unknown)
   1403F8A30  B828000000           MOV EAX,0x28
   1403F8A35  E8D625FBFF           CALL 0x1403ab010
   1403F8A3A  482BE0               SUB RSP,RAX
@@ -430,7 +430,7 @@ LAB_1403f8a9e:
   1403F8A9E  4883C428             ADD RSP,0x28
   1403F8AA2  48FF6008             JMP qword ptr [RAX + 0x8]
 
-; 1403F8AB0  ERR_lib_error_string  (line unknown)
+; 1403F8AB0  FUN_1403f8ab0  (line unknown)
   1403F8AB0  4053                 PUSH RBX
   1403F8AB2  B830000000           MOV EAX,0x30
   1403F8AB7  E85425FBFF           CALL 0x1403ab010
@@ -471,7 +471,7 @@ LAB_1403f8b3f:
   1403F8B47  5B                   POP RBX
   1403F8B48  C3                   RET
 
-; 1403F8B50  ERR_func_error_string  (line unknown)
+; 1403F8B50  FUN_1403f8b50  (line unknown)
   1403F8B50  4053                 PUSH RBX
   1403F8B52  B830000000           MOV EAX,0x30
   1403F8B57  E8B424FBFF           CALL 0x1403ab010
@@ -517,7 +517,7 @@ LAB_1403f8bee:
   1403F8BF6  5B                   POP RBX
   1403F8BF7  C3                   RET
 
-; 1403F8C00  ERR_reason_error_string  (line unknown)
+; 1403F8C00  FUN_1403f8c00  (line unknown)
   1403F8C00  48895C2408           MOV qword ptr [RSP + 0x8],RBX
   1403F8C05  57                   PUSH RDI
   1403F8C06  B830000000           MOV EAX,0x30
@@ -570,7 +570,7 @@ LAB_1403f8cba:
   1403F8CC7  5F                   POP RDI
   1403F8CC8  C3                   RET
 
-; 1403F8D20  ERR_remove_state  (line unknown)
+; 1403F8D20  FUN_1403f8d20  (line unknown)
   1403F8D20  4053                 PUSH RBX
   1403F8D22  B830020000           MOV EAX,0x230
   1403F8D27  E8E422FBFF           CALL 0x1403ab010
@@ -607,7 +607,7 @@ LAB_1403f8d96:
   1403F8DB0  5B                   POP RBX
   1403F8DB1  C3                   RET
 
-; 1403F8DC0  ERR_get_state  (line unknown)
+; 1403F8DC0  FUN_1403f8dc0  (line unknown)
   1403F8DC0  4053                 PUSH RBX
   1403F8DC2  55                   PUSH RBP
   1403F8DC3  B838020000           MOV EAX,0x238

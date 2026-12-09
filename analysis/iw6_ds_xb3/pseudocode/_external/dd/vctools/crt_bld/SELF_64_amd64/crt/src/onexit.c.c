@@ -2,93 +2,108 @@
 
 // 1403AB6E0  _onexit  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/onexit.c:81)
 
-_func___cdecl_int * __cdecl _onexit(_func___cdecl_int *param_1)
+/* Library Function - Single Match
+    _onexit
+   
+   Library: Visual Studio 2012 Release */
+
+_onexit_t __cdecl _onexit(_onexit_t _Func)
 
 {
   ulonglong uVar1;
+  undefined8 *_Memory;
   undefined8 *puVar2;
-  undefined8 *puVar3;
-  ulong64 uVar4;
-  PVOID pvVar5;
-  ulong64 uVar6;
-  _func___cdecl_int *p_Var7;
+  size_t sVar3;
+  PVOID pvVar4;
+  size_t sVar5;
+  _onexit_t p_Var6;
   
-  _lockexit();
-  puVar2 = DecodePointer(__onexitbegin);
-  puVar3 = DecodePointer(__onexitend);
-  if (puVar2 <= puVar3) {
-    uVar1 = ((longlong)puVar3 - (longlong)puVar2) + 8;
+  FUN_1403abb20();
+  _Memory = DecodePointer(DAT_14589cf90);
+  puVar2 = DecodePointer(DAT_14589cf88);
+  if (_Memory <= puVar2) {
+    uVar1 = ((longlong)puVar2 - (longlong)_Memory) + 8;
     if (7 < uVar1) {
-      uVar4 = _msize(puVar2);
-      if (uVar4 < uVar1) {
-        uVar6 = 0x1000;
-        if (uVar4 < 0x1000) {
-          uVar6 = uVar4;
+      sVar3 = _msize(_Memory);
+      if (sVar3 < uVar1) {
+        sVar5 = 0x1000;
+        if (sVar3 < 0x1000) {
+          sVar5 = sVar3;
         }
-        if ((uVar6 + uVar4 < uVar4) ||
-           (pvVar5 = _realloc_crt(puVar2,uVar6 + uVar4), pvVar5 == (void *)0x0)) {
-          p_Var7 = (_func___cdecl_int *)0x0;
-          if ((uVar4 + 0x20 < uVar4) ||
-             (pvVar5 = _realloc_crt(puVar2,uVar4 + 0x20), pvVar5 == (void *)0x0))
+        if ((sVar5 + sVar3 < sVar3) ||
+           (pvVar4 = _realloc_crt(_Memory,sVar5 + sVar3), pvVar4 == (void *)0x0)) {
+          p_Var6 = (_onexit_t)0x0;
+          if ((sVar3 + 0x20 < sVar3) ||
+             (pvVar4 = _realloc_crt(_Memory,sVar3 + 0x20), pvVar4 == (void *)0x0))
           goto LAB_1403ab7c8;
         }
-        puVar3 = (undefined8 *)((longlong)pvVar5 + ((longlong)puVar3 - (longlong)puVar2 >> 3) * 8);
-        __onexitbegin = EncodePointer(pvVar5);
+        puVar2 = (undefined8 *)((longlong)pvVar4 + ((longlong)puVar2 - (longlong)_Memory >> 3) * 8);
+        DAT_14589cf90 = EncodePointer(pvVar4);
       }
-      pvVar5 = EncodePointer(param_1);
-      *puVar3 = pvVar5;
-      __onexitend = EncodePointer(puVar3 + 1);
-      p_Var7 = param_1;
+      pvVar4 = EncodePointer(_Func);
+      *puVar2 = pvVar4;
+      DAT_14589cf88 = EncodePointer(puVar2 + 1);
+      p_Var6 = _Func;
       goto LAB_1403ab7c8;
     }
   }
-  p_Var7 = (_func___cdecl_int *)0x0;
+  p_Var6 = (_onexit_t)0x0;
 LAB_1403ab7c8:
-  _unlockexit();
-  return p_Var7;
+  FUN_1403abb2c();
+  return p_Var6;
 }
 
 
-// 140480AEE  _onexit$fin$0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/onexit.c:89)
+// 140480AEE  FUN_140480aee  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/onexit.c:89)
 
-void _onexit_fin_0(void)
+void FUN_140480aee(void)
 
 {
-  _unlockexit();
+  FUN_1403abb2c();
   return;
 }
 
 
 // 1403AB7EC  atexit  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/onexit.c:161)
 
-int __cdecl atexit(_func___cdecl_void *param_1)
+/* Library Function - Single Match
+    atexit
+   
+   Library: Visual Studio 2012 Release */
+
+int __cdecl atexit(_func_5014 *param_1)
 
 {
-  _func___cdecl_int *p_Var1;
+  _onexit_t p_Var1;
   
-  p_Var1 = _onexit((_func___cdecl_int *)param_1);
-  return (p_Var1 != (_func___cdecl_int *)0x0) - 1;
+  p_Var1 = _onexit((_onexit_t)param_1);
+  return (p_Var1 != (_onexit_t)0x0) - 1;
 }
 
 
 // 1403AB69C  __onexitinit  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/onexit.c:201)
 
-int __cdecl __onexitinit(void)
+/* Library Function - Single Match
+    __onexitinit
+   
+   Library: Visual Studio 2012 Release */
+
+undefined4 __onexitinit(void)
 
 {
-  int iVar1;
+  undefined4 uVar1;
   undefined8 *Ptr;
   
   Ptr = _calloc_crt(0x20,8);
-  __onexitend = EncodePointer(Ptr);
-  __onexitbegin = __onexitend;
+  DAT_14589cf88 = EncodePointer(Ptr);
+  DAT_14589cf90 = DAT_14589cf88;
   if (Ptr == (undefined8 *)0x0) {
-    iVar1 = 0x18;
+    uVar1 = 0x18;
   }
   else {
     *Ptr = 0;
-    iVar1 = 0;
+    uVar1 = 0;
   }
-  return iVar1;
+  return uVar1;
 }
 

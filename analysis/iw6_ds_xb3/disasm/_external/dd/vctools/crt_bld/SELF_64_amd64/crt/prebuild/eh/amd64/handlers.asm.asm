@@ -17,8 +17,3 @@
   1403CBBF6  E82575FFFF           CALL 0x1403c3120
   1403CBBFB  4883C428             ADD RSP,0x28
   1403CBBFF  C3                   RET
-
-; 1403CBC00  _GetNextInstrOffset  (line unknown)
-  1403CBC00  488B0424             MOV RAX,qword ptr [RSP]
-  1403CBC04  488901               MOV qword ptr [RCX],RAX
-  1403CBC07  C3                   RET

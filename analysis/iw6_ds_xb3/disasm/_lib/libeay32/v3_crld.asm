@@ -64,7 +64,7 @@ LAB_14042e201:
   14042E20F  5F                   POP RDI
   14042E210  C3                   RET
 
-; 14042E240  DIST_POINT_free  (line unknown)
+; 14042E240  FUN_14042e240  (line unknown)
   14042E240  B828000000           MOV EAX,0x28
   14042E245  E8C6CDF7FF           CALL 0x1403ab010
   14042E24A  482BE0               SUB RSP,RAX

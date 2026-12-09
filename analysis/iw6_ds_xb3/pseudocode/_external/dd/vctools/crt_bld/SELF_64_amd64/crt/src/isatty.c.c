@@ -2,23 +2,28 @@
 
 // 1403CE514  _isatty  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/isatty.c:37)
 
-int __cdecl _isatty(int param_1)
+/* Library Function - Single Match
+    _isatty
+   
+   Library: Visual Studio 2010 Release */
+
+int __cdecl _isatty(int _FileHandle)
 
 {
-  int *piVar1;
+  ulong *puVar1;
   
-  if (param_1 == -2) {
-    piVar1 = _errno();
-    *piVar1 = 9;
+  if (_FileHandle == -2) {
+    puVar1 = __doserrno();
+    *puVar1 = 9;
   }
   else {
-    if ((-1 < param_1) && ((uint)param_1 < (uint)_nhandle)) {
-      return (int)*(char *)(*(longlong *)(&__pioinfo + ((longlong)param_1 >> 5) * 8) + 8 +
-                           (ulonglong)(param_1 & 0x1f) * 0x58) & 0x40;
+    if ((-1 < _FileHandle) && ((uint)_FileHandle < DAT_14589be4c)) {
+      return (int)*(char *)((&DAT_145897a40)[(longlong)_FileHandle >> 5] + 8 +
+                           (ulonglong)(_FileHandle & 0x1f) * 0x58) & 0x40;
     }
-    piVar1 = _errno();
-    *piVar1 = 9;
-    _invalid_parameter_noinfo();
+    puVar1 = __doserrno();
+    *puVar1 = 9;
+    FUN_1403b7960();
   }
   return 0;
 }

@@ -10,12 +10,12 @@ byte FUN_14042b170(int param_1,longlong *param_2)
   longlong lVar1;
   
   if (param_1 == 0) {
-    lVar1 = RSA_new();
+    lVar1 = FUN_140406c60();
     *param_2 = lVar1;
     return -(lVar1 != 0) & 2;
   }
   if (param_1 == 2) {
-    RSA_free(*param_2);
+    FUN_140406ae0(*param_2);
     *param_2 = 0;
     return 2;
   }
@@ -23,50 +23,50 @@ byte FUN_14042b170(int param_1,longlong *param_2)
 }
 
 
-// 14042B1D0  d2i_RSAPrivateKey  (line unknown)
+// 14042B1D0  FUN_14042b1d0  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 
-void d2i_RSAPrivateKey(void)
+void FUN_14042b1d0(void)
 
 {
-  ASN1_item_d2i();
+  FUN_14040a7b0();
   return;
 }
 
 
-// 14042B1F0  i2d_RSAPrivateKey  (line unknown)
+// 14042B1F0  FUN_14042b1f0  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 
-void i2d_RSAPrivateKey(undefined8 param_1,undefined8 param_2)
+void FUN_14042b1f0(undefined8 param_1,undefined8 param_2)
 
 {
-  ASN1_item_i2d(param_1,param_2,&DAT_140558a20);
+  FUN_140412bf0(param_1,param_2,&DAT_140558a20);
   return;
 }
 
 
-// 14042B210  d2i_RSAPublicKey  (line unknown)
+// 14042B210  FUN_14042b210  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 
-void d2i_RSAPublicKey(void)
+void FUN_14042b210(void)
 
 {
-  ASN1_item_d2i();
+  FUN_14040a7b0();
   return;
 }
 
 
-// 14042B230  RSAPrivateKey_dup  (line unknown)
+// 14042B230  FUN_14042b230  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 
-void RSAPrivateKey_dup(undefined8 param_1)
+void FUN_14042b230(undefined8 param_1)
 
 {
-  ASN1_item_dup(&DAT_140558a20,param_1);
+  FUN_1404186f0(&DAT_140558a20,param_1);
   return;
 }
 

@@ -2,22 +2,26 @@
 
 // 140472124  __initconin  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/initconin.c:53)
 
+/* Library Function - Single Match
+    __initconin
+   
+   Libraries: Visual Studio 2010 Release, Visual Studio 2012 Release */
+
 void __cdecl __initconin(void)
 
 {
-  _coninpfh = (long64)CreateFileW(L"CONIN$",0xc0000000,3,(LPSECURITY_ATTRIBUTES)0x0,3,0,(HANDLE)0x0)
-  ;
+  DAT_140609310 = CreateFileW(L"CONIN$",0xc0000000,3,(LPSECURITY_ATTRIBUTES)0x0,3,0,(HANDLE)0x0);
   return;
 }
 
 
-// 140472104  __termconin  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/initconin.c:83)
+// 140472104  FUN_140472104  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/initconin.c:83)
 
-void __cdecl __termconin(void)
+void FUN_140472104(void)
 
 {
-  if (1 < _coninpfh + 2U) {
-    CloseHandle((HANDLE)_coninpfh);
+  if (1 < (longlong)DAT_140609310 + 2U) {
+    CloseHandle(DAT_140609310);
   }
   return;
 }

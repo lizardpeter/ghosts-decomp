@@ -2,19 +2,26 @@
 
 // 1403D33A8  _towlower_l  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/towlower.c:37)
 
-ushort __cdecl _towlower_l(ushort param_1,localeinfo_struct *param_2)
+/* Library Function - Single Match
+    _towlower_l
+   
+   Library: Visual Studio 2012 Release */
+
+wint_t __cdecl _towlower_l(wint_t _C,_locale_t _Locale)
 
 {
   int iVar1;
-  wchar_t local_res8 [4];
-  wchar_t local_res18 [8];
-  _LocaleUpdate local_28;
+  WCHAR local_res8 [4];
+  WCHAR local_res18 [8];
+  longlong local_28 [2];
+  longlong local_18;
+  char local_10;
   
   local_res8[0] = L'\xffff';
-  if (param_1 != 0xffff) {
-    local_res8[0] = param_1;
-    _LocaleUpdate::_LocaleUpdate(&local_28,param_2);
-    if ((wchar_t *)(local_28.localeinfo.locinfo)->locale_name[2] == (wchar_t *)0x0) {
+  if (_C != 0xffff) {
+    local_res8[0] = _C;
+    _LocaleUpdate::_LocaleUpdate((_LocaleUpdate *)local_28,_Locale);
+    if (*(LPCWSTR *)(local_28[0] + 0x138) == (LPCWSTR)0x0) {
       if ((ushort)(local_res8[0] + L'﾿') < 0x1a) {
         local_res8[0] = local_res8[0] + L' ';
       }
@@ -22,32 +29,31 @@ ushort __cdecl _towlower_l(ushort param_1,localeinfo_struct *param_2)
     else if ((ushort)local_res8[0] < 0x100) {
       iVar1 = iswctype(local_res8[0],1);
       if (iVar1 != 0) {
-        local_res8[0] = (wchar_t)(local_28.localeinfo.locinfo)->pclmap[(ushort)local_res8[0]];
+        local_res8[0] =
+             (WCHAR)*(byte *)(*(longlong *)(local_28[0] + 0x110) + (ulonglong)(ushort)local_res8[0])
+        ;
       }
     }
     else {
-      iVar1 = __crtLCMapStringW((wchar_t *)(local_28.localeinfo.locinfo)->locale_name[2],0x100,
-                                local_res8,1,local_res18,1);
+      iVar1 = __crtLCMapStringW(*(LPCWSTR *)(local_28[0] + 0x138),0x100,local_res8,1,local_res18,1);
       if (iVar1 != 0) {
         local_res8[0] = local_res18[0];
       }
     }
-    if (local_28.updated != false) {
-      (local_28.ptd)->_ownlocale = (local_28.ptd)->_ownlocale & 0xfffffffd;
+    if (local_10 != '\0') {
+      *(uint *)(local_18 + 200) = *(uint *)(local_18 + 200) & 0xfffffffd;
     }
   }
   return local_res8[0];
 }
 
 
-// 1403D3474  towlower  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/towlower.c:94)
+// 1403D3474  FUN_1403d3474  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/towlower.c:94)
 
-ushort __cdecl towlower(ushort param_1)
+void FUN_1403d3474(wint_t param_1)
 
 {
-  ushort uVar1;
-  
-  uVar1 = _towlower_l(param_1,(localeinfo_struct *)0x0);
-  return uVar1;
+  _towlower_l(param_1,(_locale_t)0x0);
+  return;
 }
 

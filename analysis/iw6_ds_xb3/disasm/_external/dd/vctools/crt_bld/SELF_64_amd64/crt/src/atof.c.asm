@@ -56,7 +56,7 @@ LAB_1403aadbb:
   1403AADCC  5B                   POP RBX
   1403AADCD  C3                   RET
 
-; 1403AADD0  atof  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/atof.c:70)
+; 1403AADD0  FUN_1403aadd0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/atof.c:70)
   1403AADD0  33D2                 XOR EDX,EDX
   1403AADD2  E93DFFFFFF           JMP 0x1403aad14
 

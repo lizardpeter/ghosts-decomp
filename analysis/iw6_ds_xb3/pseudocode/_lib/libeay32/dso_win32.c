@@ -17,25 +17,25 @@ undefined8 FUN_1404453e0(longlong param_1)
   
   uVar5 = 0x1404453fa;
   puVar2 = (undefined8 *)0x0;
-  lpLibFileName = (LPCSTR)DSO_convert_filename(param_1,0);
+  lpLibFileName = (LPCSTR)FUN_14043c440(param_1,0);
   if (lpLibFileName == (LPCSTR)0x0) {
-    ERR_put_error(0x25,0x78,0x6f,".\\crypto\\dso\\dso_win32.c",0xa6,uVar5);
+    FUN_1403f92a0(0x25,0x78,0x6f,".\\crypto\\dso\\dso_win32.c",0xa6,uVar5);
   }
   else {
     hLibModule = LoadLibraryA(lpLibFileName);
     if (hLibModule == (HMODULE)0x0) {
-      ERR_put_error(0x25,0x78,0x67,".\\crypto\\dso\\dso_win32.c",0xac,uVar5);
-      ERR_add_error_data(3,"filename(",lpLibFileName,&s__);
+      FUN_1403f92a0(0x25,0x78,0x67,".\\crypto\\dso\\dso_win32.c",0xac,uVar5);
+      FUN_1403f9470(3,"filename(",lpLibFileName,&DAT_140496690);
     }
     else {
-      puVar2 = (undefined8 *)CRYPTO_malloc(8,".\\crypto\\dso\\dso_win32.c",0xb0);
+      puVar2 = (undefined8 *)FUN_1403f9a70(8,".\\crypto\\dso\\dso_win32.c",0xb0);
       if (puVar2 == (undefined8 *)0x0) {
         uVar4 = 0xb3;
         uVar3 = 0x41;
       }
       else {
         *puVar2 = hLibModule;
-        iVar1 = sk_push(*(undefined8 *)(param_1 + 8),puVar2);
+        iVar1 = FUN_1403faf20(*(undefined8 *)(param_1 + 8),puVar2);
         if (iVar1 != 0) {
           *(LPCSTR *)(param_1 + 0x40) = lpLibFileName;
           return 1;
@@ -43,11 +43,11 @@ undefined8 FUN_1404453e0(longlong param_1)
         uVar4 = 0xb9;
         uVar3 = 0x69;
       }
-      ERR_put_error(0x25,0x78,uVar3,".\\crypto\\dso\\dso_win32.c",uVar4,uVar5);
+      FUN_1403f92a0(0x25,0x78,uVar3,".\\crypto\\dso\\dso_win32.c",uVar4,uVar5);
     }
-    CRYPTO_free(lpLibFileName);
+    FUN_1403f9df0(lpLibFileName);
     if (puVar2 != (undefined8 *)0x0) {
-      CRYPTO_free(puVar2);
+      FUN_1403f9df0(puVar2);
     }
     if (hLibModule != (HMODULE)0x0) {
       FreeLibrary(hLibModule);
@@ -71,25 +71,25 @@ undefined8 FUN_140445530(longlong param_1)
   
   uVar4 = 0x14044553c;
   if (param_1 == 0) {
-    ERR_put_error(0x25,0x79,0x43,".\\crypto\\dso\\dso_win32.c",0xcf,0x14044553c);
+    FUN_1403f92a0(0x25,0x79,0x43,".\\crypto\\dso\\dso_win32.c",0xcf,0x14044553c);
     return 0;
   }
-  iVar1 = sk_num(*(undefined8 *)(param_1 + 8));
+  iVar1 = FUN_1403fb0b0(*(undefined8 *)(param_1 + 8));
   if (iVar1 < 1) {
     return 1;
   }
-  puVar3 = (undefined8 *)sk_pop(*(undefined8 *)(param_1 + 8));
+  puVar3 = (undefined8 *)FUN_1403fb000(*(undefined8 *)(param_1 + 8));
   if (puVar3 == (undefined8 *)0x0) {
-    ERR_put_error(0x25,0x79,0x68,".\\crypto\\dso\\dso_win32.c",0xd7,uVar4);
+    FUN_1403f92a0(0x25,0x79,0x68,".\\crypto\\dso\\dso_win32.c",0xd7,uVar4);
     return 0;
   }
   BVar2 = FreeLibrary((HMODULE)*puVar3);
   if (BVar2 == 0) {
-    ERR_put_error(0x25,0x79,0x6b,".\\crypto\\dso\\dso_win32.c",0xdc,uVar4);
-    sk_push(*(undefined8 *)(param_1 + 8),puVar3);
+    FUN_1403f92a0(0x25,0x79,0x6b,".\\crypto\\dso\\dso_win32.c",0xdc,uVar4);
+    FUN_1403faf20(*(undefined8 *)(param_1 + 8),puVar3);
     return 0;
   }
-  CRYPTO_free(puVar3);
+  FUN_1403f9df0(puVar3);
   return 1;
 }
 
@@ -114,28 +114,28 @@ FARPROC FUN_140445630(longlong param_1,LPCSTR param_2)
     uVar4 = 0x43;
   }
   else {
-    iVar1 = sk_num(*(undefined8 *)(param_1 + 8));
+    iVar1 = FUN_1403fb0b0(*(undefined8 *)(param_1 + 8));
     if (iVar1 < 1) {
       uVar5 = 0xf5;
       uVar4 = 0x69;
     }
     else {
-      iVar1 = sk_num(*(undefined8 *)(param_1 + 8));
-      puVar2 = (undefined8 *)sk_value(*(undefined8 *)(param_1 + 8),iVar1 + -1);
+      iVar1 = FUN_1403fb0b0(*(undefined8 *)(param_1 + 8));
+      puVar2 = (undefined8 *)FUN_1403fb0c0(*(undefined8 *)(param_1 + 8),iVar1 + -1);
       if (puVar2 != (undefined8 *)0x0) {
         pFVar3 = GetProcAddress((HMODULE)*puVar2,param_2);
         if (pFVar3 != (FARPROC)0x0) {
           return pFVar3;
         }
-        ERR_put_error(0x25,0x77,0x6a,".\\crypto\\dso\\dso_win32.c",0x101,uVar6);
-        ERR_add_error_data(3,"symname(",param_2,&s__);
+        FUN_1403f92a0(0x25,0x77,0x6a,".\\crypto\\dso\\dso_win32.c",0x101,uVar6);
+        FUN_1403f9470(3,"symname(",param_2,&DAT_140496690);
         return (FARPROC)0x0;
       }
       uVar5 = 0xfb;
       uVar4 = 0x68;
     }
   }
-  ERR_put_error(0x25,0x77,uVar4,".\\crypto\\dso\\dso_win32.c",uVar5,uVar6);
+  FUN_1403f92a0(0x25,0x77,uVar4,".\\crypto\\dso\\dso_win32.c",uVar5,uVar6);
   return (FARPROC)0x0;
 }
 
@@ -160,28 +160,28 @@ FARPROC FUN_140445730(longlong param_1,LPCSTR param_2)
     uVar4 = 0x43;
   }
   else {
-    iVar1 = sk_num(*(undefined8 *)(param_1 + 8));
+    iVar1 = FUN_1403fb0b0(*(undefined8 *)(param_1 + 8));
     if (iVar1 < 1) {
       uVar5 = 0x114;
       uVar4 = 0x69;
     }
     else {
-      iVar1 = sk_num(*(undefined8 *)(param_1 + 8));
-      puVar2 = (undefined8 *)sk_value(*(undefined8 *)(param_1 + 8),iVar1 + -1);
+      iVar1 = FUN_1403fb0b0(*(undefined8 *)(param_1 + 8));
+      puVar2 = (undefined8 *)FUN_1403fb0c0(*(undefined8 *)(param_1 + 8),iVar1 + -1);
       if (puVar2 != (undefined8 *)0x0) {
         pFVar3 = GetProcAddress((HMODULE)*puVar2,param_2);
         if (pFVar3 != (FARPROC)0x0) {
           return pFVar3;
         }
-        ERR_put_error(0x25,0x76,0x6a,".\\crypto\\dso\\dso_win32.c",0x120,uVar6);
-        ERR_add_error_data(3,"symname(",param_2,&s__);
+        FUN_1403f92a0(0x25,0x76,0x6a,".\\crypto\\dso\\dso_win32.c",0x120,uVar6);
+        FUN_1403f9470(3,"symname(",param_2,&DAT_140496690);
         return (FARPROC)0x0;
       }
       uVar5 = 0x11a;
       uVar4 = 0x68;
     }
   }
-  ERR_put_error(0x25,0x76,uVar4,".\\crypto\\dso\\dso_win32.c",uVar5,uVar6);
+  FUN_1403f92a0(0x25,0x76,uVar4,".\\crypto\\dso\\dso_win32.c",uVar5,uVar6);
   return (FARPROC)0x0;
 }
 
@@ -203,16 +203,16 @@ undefined8 * FUN_140445830(undefined8 param_1,char *param_2,int param_3)
   
   uVar7 = 0x140445845;
   if (param_2 == (char *)0x0) {
-    ERR_put_error(0x25,0x88,0x6f,".\\crypto\\dso\\dso_win32.c",0x13a,0x140445845);
+    FUN_1403f92a0(0x25,0x88,0x6f,".\\crypto\\dso\\dso_win32.c",0x13a,0x140445845);
     return (undefined8 *)0x0;
   }
-  puVar2 = (undefined8 *)CRYPTO_malloc(0x50,".\\crypto\\dso\\dso_win32.c",0x13f);
+  puVar2 = (undefined8 *)FUN_1403f9a70(0x50,".\\crypto\\dso\\dso_win32.c",0x13f);
   if (puVar2 == (undefined8 *)0x0) {
-    ERR_put_error(0x25,0x88,0x41,".\\crypto\\dso\\dso_win32.c",0x143,uVar7);
+    FUN_1403f92a0(0x25,0x88,0x41,".\\crypto\\dso\\dso_win32.c",0x143,uVar7);
     puVar2 = (undefined8 *)0x0;
   }
   else {
-    memset();
+    FUN_1403a94c0(puVar2,0,0x50);
     if (((*param_2 == '\\') && (param_2[1] == '\\')) ||
        ((pcVar5 = param_2, iVar6 = 1, *param_2 == '/' && (param_2[1] == '/')))) {
       param_2 = param_2 + 2;
@@ -249,8 +249,8 @@ LAB_140445951:
       }
       else if (cVar1 == ':') {
         if (iVar6 != 1) {
-          ERR_put_error(0x25,0x88,0x73,".\\crypto\\dso\\dso_win32.c",0x15c,uVar7);
-          CRYPTO_free(puVar2);
+          FUN_1403f92a0(0x25,0x88,0x73,".\\crypto\\dso\\dso_win32.c",0x15c,uVar7);
+          FUN_1403f9df0(puVar2);
           return (undefined8 *)0x0;
         }
         puVar2[2] = pcVar5;
@@ -309,7 +309,8 @@ char * FUN_140445a50(undefined8 param_1,char *param_2)
   char cVar2;
   bool bVar3;
   char *pcVar4;
-  char *pcVar5;
+  longlong lVar5;
+  char *_Format;
   uint uVar6;
   undefined8 uVar7;
   undefined8 uVar8;
@@ -322,9 +323,9 @@ char * FUN_140445a50(undefined8 param_1,char *param_2)
     pcVar4 = pcVar4 + 1;
     cVar2 = *pcVar4;
   }
-  pcVar4 = strstr(param_2,"/");
-  if (((pcVar4 == (char *)0x0) && (pcVar4 = strstr(param_2,"\\"), pcVar4 == (char *)0x0)) &&
-     (pcVar4 = strstr(param_2,":"), pcVar4 == (char *)0x0)) {
+  lVar5 = FUN_1403aa0e4(param_2,&DAT_14049c3f4);
+  if (((lVar5 == 0) && (lVar5 = FUN_1403aa0e4(param_2,&DAT_1404a0444), lVar5 == 0)) &&
+     (lVar5 = FUN_1403aa0e4(param_2,&DAT_1404cf200), lVar5 == 0)) {
     bVar3 = true;
     iVar1 = (uVar6 & 0x7fffffff) + 5;
     uVar7 = 0x279;
@@ -333,16 +334,16 @@ char * FUN_140445a50(undefined8 param_1,char *param_2)
     iVar1 = (uVar6 & 0x7fffffff) + 1;
     uVar7 = 0x27c;
   }
-  pcVar4 = (char *)CRYPTO_malloc(iVar1,".\\crypto\\dso\\dso_win32.c",uVar7);
+  pcVar4 = (char *)FUN_1403f9a70(iVar1,".\\crypto\\dso\\dso_win32.c",uVar7);
   if (pcVar4 != (char *)0x0) {
-    pcVar5 = "%s.dll";
+    _Format = "%s.dll";
     if (!bVar3) {
-      pcVar5 = "%s";
+      _Format = "%s";
     }
-    sprintf(pcVar4,pcVar5);
+    sprintf(pcVar4,_Format,param_2);
     return pcVar4;
   }
-  ERR_put_error(0x25,0x7d,0x6d,".\\crypto\\dso\\dso_win32.c",0x280,uVar8);
+  FUN_1403f92a0(0x25,0x7d,0x6d,".\\crypto\\dso\\dso_win32.c",0x280,uVar8);
   return (char *)0x0;
 }
 
@@ -351,134 +352,135 @@ char * FUN_140445a50(undefined8 param_1,char *param_2)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 
-undefined2 * FUN_140445b60(undefined8 param_1,longlong *param_2)
+char * FUN_140445b60(undefined8 param_1,longlong *param_2)
 
 {
-  undefined2 *puVar1;
-  longlong lVar2;
-  ulonglong uVar3;
-  int iVar4;
+  char *_Dest;
+  longlong lVar1;
+  ulonglong uVar2;
+  int iVar3;
+  char *pcVar4;
   char *pcVar5;
   char *pcVar6;
-  char *pcVar7;
-  int iVar8;
-  char *pcVar9;
-  undefined8 uVar10;
+  int iVar7;
+  char *pcVar8;
+  undefined8 uVar9;
   
-  uVar10 = 0x140445b70;
-  iVar4 = 0;
-  iVar8 = 0;
+  uVar9 = 0x140445b70;
+  iVar3 = 0;
+  iVar7 = 0;
   if (param_2 == (longlong *)0x0) {
-    ERR_put_error(0x25,0x87,0x43,".\\crypto\\dso\\dso_win32.c",0x1b3,0x140445b70);
-    return (undefined2 *)0x0;
+    FUN_1403f92a0(0x25,0x87,0x43,".\\crypto\\dso\\dso_win32.c",0x1b3,0x140445b70);
+    return (char *)0x0;
   }
   if (*param_2 == 0) {
     if (param_2[2] != 0) {
-      iVar4 = (int)param_2[3] + 1;
+      iVar3 = (int)param_2[3] + 1;
     }
   }
   else {
-    iVar4 = (int)param_2[1] + 2;
+    iVar3 = (int)param_2[1] + 2;
     if (((param_2[4] != 0) || (param_2[6] != 0)) || (param_2[8] != 0)) {
-      iVar4 = (int)param_2[1] + 3;
+      iVar3 = (int)param_2[1] + 3;
     }
   }
-  iVar4 = iVar4 + (int)param_2[5];
+  iVar3 = iVar3 + (int)param_2[5];
   if ((param_2[4] != 0) && ((param_2[6] != 0 || (param_2[8] != 0)))) {
-    iVar4 = iVar4 + 1;
+    iVar3 = iVar3 + 1;
   }
-  iVar4 = iVar4 + (int)param_2[7];
+  iVar3 = iVar3 + (int)param_2[7];
   if ((param_2[6] != 0) && (param_2[8] != 0)) {
-    iVar4 = iVar4 + 1;
+    iVar3 = iVar3 + 1;
   }
-  iVar4 = iVar4 + (int)param_2[9];
-  if (iVar4 == 0) {
-    ERR_put_error(0x25,0x87,0x71,".\\crypto\\dso\\dso_win32.c",0x1ce,0x140445b70);
-    return (undefined2 *)0x0;
+  iVar3 = iVar3 + (int)param_2[9];
+  if (iVar3 == 0) {
+    FUN_1403f92a0(0x25,0x87,0x71,".\\crypto\\dso\\dso_win32.c",0x1ce,0x140445b70);
+    return (char *)0x0;
   }
-  puVar1 = (undefined2 *)CRYPTO_malloc(iVar4 + 1,".\\crypto\\dso\\dso_win32.c",0x1d2);
-  if (puVar1 == (undefined2 *)0x0) {
-    ERR_put_error(0x25,0x87,0x41,".\\crypto\\dso\\dso_win32.c",0x1d6,uVar10);
-    return (undefined2 *)0x0;
+  _Dest = (char *)FUN_1403f9a70(iVar3 + 1,".\\crypto\\dso\\dso_win32.c",0x1d2);
+  if (_Dest == (char *)0x0) {
+    FUN_1403f92a0(0x25,0x87,0x41,".\\crypto\\dso\\dso_win32.c",0x1d6,uVar9);
+    return (char *)0x0;
   }
   if (*param_2 == 0) {
-    if (param_2[2] != 0) {
-      strncpy();
-      lVar2 = param_2[3];
-      *(undefined1 *)((longlong)(int)lVar2 + (longlong)puVar1) = 0x3a;
-      iVar8 = (int)lVar2 + 1;
+    if ((char *)param_2[2] != (char *)0x0) {
+      strncpy(_Dest,(char *)param_2[2],(longlong)(int)param_2[3]);
+      lVar1 = param_2[3];
+      _Dest[(int)lVar1] = ':';
+      iVar7 = (int)lVar1 + 1;
     }
   }
   else {
-    *puVar1 = 0x5c5c;
-    *(undefined1 *)(puVar1 + 1) = 0;
-    strncpy();
-    iVar8 = (int)param_2[1] + 2;
+    _Dest[0] = '\\';
+    _Dest[1] = '\\';
+    _Dest[2] = '\0';
+    strncpy(_Dest + 2,(char *)*param_2,(longlong)(int)param_2[1]);
+    iVar7 = (int)param_2[1] + 2;
     if (((param_2[4] != 0) || (param_2[6] != 0)) || (param_2[8] != 0)) {
-      lVar2 = (longlong)iVar8;
-      iVar8 = (int)param_2[1] + 3;
-      *(undefined1 *)(lVar2 + (longlong)puVar1) = 0x5c;
+      lVar1 = (longlong)iVar7;
+      iVar7 = (int)param_2[1] + 3;
+      _Dest[lVar1] = '\\';
     }
   }
-  pcVar5 = (char *)param_2[4];
-  lVar2 = (longlong)(int)param_2[5];
-  pcVar9 = pcVar5;
-  if (0 < lVar2) {
+  pcVar4 = (char *)param_2[4];
+  lVar1 = (longlong)(int)param_2[5];
+  pcVar8 = pcVar4;
+  if (0 < lVar1) {
     do {
-      pcVar5 = pcVar5 + lVar2;
-      uVar3 = 0;
-      pcVar6 = pcVar9;
-      pcVar7 = pcVar5;
-      if (pcVar5 != pcVar9) {
+      pcVar4 = pcVar4 + lVar1;
+      uVar2 = 0;
+      pcVar5 = pcVar8;
+      pcVar6 = pcVar4;
+      if (pcVar4 != pcVar8) {
         do {
-          pcVar7 = pcVar5;
-          if ((*pcVar6 == '\0') || (pcVar7 = pcVar6, *pcVar6 == '/')) break;
-          uVar3 = uVar3 + 1;
-          pcVar6 = pcVar6 + 1;
-          pcVar7 = pcVar5;
-        } while (uVar3 < (ulonglong)((longlong)pcVar5 - (longlong)pcVar9));
+          pcVar6 = pcVar4;
+          if ((*pcVar5 == '\0') || (pcVar6 = pcVar5, *pcVar5 == '/')) break;
+          uVar2 = uVar2 + 1;
+          pcVar5 = pcVar5 + 1;
+          pcVar6 = pcVar4;
+        } while (uVar2 < (ulonglong)((longlong)pcVar4 - (longlong)pcVar8));
       }
-      strncpy();
-      iVar4 = (int)pcVar9;
-      pcVar9 = pcVar7 + 1;
-      iVar4 = iVar8 + ((int)pcVar7 - iVar4);
-      iVar8 = iVar4 + 1;
-      *(undefined1 *)((longlong)iVar4 + (longlong)puVar1) = 0x5c;
-      pcVar5 = (char *)param_2[4];
-      lVar2 = (longlong)(int)param_2[5];
-    } while ((longlong)pcVar9 - (longlong)pcVar5 < lVar2);
+      strncpy(_Dest + iVar7,pcVar8,(longlong)pcVar6 - (longlong)pcVar8);
+      iVar3 = (int)pcVar8;
+      pcVar8 = pcVar6 + 1;
+      iVar3 = iVar7 + ((int)pcVar6 - iVar3);
+      iVar7 = iVar3 + 1;
+      _Dest[iVar3] = '\\';
+      pcVar4 = (char *)param_2[4];
+      lVar1 = (longlong)(int)param_2[5];
+    } while ((longlong)pcVar8 - (longlong)pcVar4 < lVar1);
   }
-  pcVar5 = (char *)param_2[6];
-  lVar2 = (longlong)(int)param_2[7];
-  pcVar9 = pcVar5;
-  if (0 < lVar2) {
+  pcVar4 = (char *)param_2[6];
+  lVar1 = (longlong)(int)param_2[7];
+  pcVar8 = pcVar4;
+  if (0 < lVar1) {
     do {
-      pcVar5 = pcVar5 + lVar2;
-      uVar3 = 0;
-      pcVar6 = pcVar9;
-      pcVar7 = pcVar5;
-      if (pcVar5 != pcVar9) {
+      pcVar4 = pcVar4 + lVar1;
+      uVar2 = 0;
+      pcVar5 = pcVar8;
+      pcVar6 = pcVar4;
+      if (pcVar4 != pcVar8) {
         do {
-          pcVar7 = pcVar5;
-          if ((*pcVar6 == '\0') || (pcVar7 = pcVar6, *pcVar6 == '/')) break;
-          uVar3 = uVar3 + 1;
-          pcVar6 = pcVar6 + 1;
-          pcVar7 = pcVar5;
-        } while (uVar3 < (ulonglong)((longlong)pcVar5 - (longlong)pcVar9));
+          pcVar6 = pcVar4;
+          if ((*pcVar5 == '\0') || (pcVar6 = pcVar5, *pcVar5 == '/')) break;
+          uVar2 = uVar2 + 1;
+          pcVar5 = pcVar5 + 1;
+          pcVar6 = pcVar4;
+        } while (uVar2 < (ulonglong)((longlong)pcVar4 - (longlong)pcVar8));
       }
-      strncpy();
-      iVar4 = (int)pcVar9;
-      pcVar9 = pcVar7 + 1;
-      iVar4 = iVar8 + ((int)pcVar7 - iVar4);
-      iVar8 = iVar4 + 1;
-      *(undefined1 *)((longlong)iVar4 + (longlong)puVar1) = 0x5c;
-      pcVar5 = (char *)param_2[6];
-      lVar2 = (longlong)(int)param_2[7];
-    } while ((longlong)pcVar9 - (longlong)pcVar5 < lVar2);
+      strncpy(_Dest + iVar7,pcVar8,(longlong)pcVar6 - (longlong)pcVar8);
+      iVar3 = (int)pcVar8;
+      pcVar8 = pcVar6 + 1;
+      iVar3 = iVar7 + ((int)pcVar6 - iVar3);
+      iVar7 = iVar3 + 1;
+      _Dest[iVar3] = '\\';
+      pcVar4 = (char *)param_2[6];
+      lVar1 = (longlong)(int)param_2[7];
+    } while ((longlong)pcVar8 - (longlong)pcVar4 < lVar1);
   }
-  strncpy();
-  *(undefined1 *)((longlong)(int)param_2[9] + (longlong)iVar8 + (longlong)puVar1) = 0;
-  return puVar1;
+  strncpy(_Dest + iVar7,(char *)param_2[8],(longlong)(int)param_2[9]);
+  _Dest[(longlong)(int)param_2[9] + (longlong)iVar7] = '\0';
+  return _Dest;
 }
 
 
@@ -506,7 +508,7 @@ longlong FUN_140445e60(undefined8 param_1,char *param_2,char *param_3)
   plVar4 = plVar5;
   if (param_2 == (char *)0x0) {
     if (param_3 == (char *)0x0) {
-      ERR_put_error(0x25,0x86,0x43,".\\crypto\\dso\\dso_win32.c",0x223,0x140445e80);
+      FUN_1403f92a0(0x25,0x86,0x43,".\\crypto\\dso\\dso_win32.c",0x223,0x140445e80);
       return 0;
     }
     cVar1 = *param_3;
@@ -518,7 +520,7 @@ longlong FUN_140445e60(undefined8 param_1,char *param_2,char *param_3)
       cVar1 = *pcVar2;
       plVar7 = (longlong *)(ulonglong)uVar6;
     }
-    lVar3 = CRYPTO_malloc((uVar6 & 0x7fffffff) + 1,".\\crypto\\dso\\dso_win32.c",0x233);
+    lVar3 = FUN_1403f9a70((uVar6 & 0x7fffffff) + 1,".\\crypto\\dso\\dso_win32.c",0x233);
     if (lVar3 != 0) {
       lVar8 = lVar3 - (longlong)param_3;
       do {
@@ -540,7 +542,7 @@ longlong FUN_140445e60(undefined8 param_1,char *param_2,char *param_3)
       cVar1 = *pcVar2;
       plVar7 = (longlong *)(ulonglong)uVar6;
     }
-    lVar3 = CRYPTO_malloc((uVar6 & 0x7fffffff) + 1,".\\crypto\\dso\\dso_win32.c",0x228);
+    lVar3 = FUN_1403f9a70((uVar6 & 0x7fffffff) + 1,".\\crypto\\dso\\dso_win32.c",0x228);
     if (lVar3 != 0) {
       lVar8 = lVar3 - (longlong)param_2;
       do {
@@ -549,8 +551,8 @@ longlong FUN_140445e60(undefined8 param_1,char *param_2,char *param_3)
         param_2[lVar8 + -1] = cVar1;
       } while (cVar1 != '\0');
 LAB_1404460a2:
-      CRYPTO_free(plVar4);
-      CRYPTO_free(plVar5);
+      FUN_1403f9df0(plVar4);
+      FUN_1403f9df0(plVar5);
       return lVar3;
     }
     uVar9 = 0x22c;
@@ -560,8 +562,8 @@ LAB_1404460a2:
     if (plVar4 != (longlong *)0x0) {
       plVar5 = (longlong *)FUN_140445830(param_1,param_3,1);
       if (plVar5 == (longlong *)0x0) {
-        ERR_put_error(0x25,0x86,0x41,".\\crypto\\dso\\dso_win32.c",0x249);
-        CRYPTO_free(plVar4);
+        FUN_1403f92a0(0x25,0x86,0x41,".\\crypto\\dso\\dso_win32.c",0x249);
+        FUN_1403f9df0(plVar4);
         return 0;
       }
       if ((*plVar4 == 0) && (plVar4[2] == 0)) {
@@ -590,7 +592,7 @@ LAB_1404460a2:
     }
     uVar9 = 0x242;
   }
-  ERR_put_error(0x25,0x86,0x41,".\\crypto\\dso\\dso_win32.c",uVar9,uVar10);
+  FUN_1403f92a0(0x25,0x86,0x41,".\\crypto\\dso\\dso_win32.c",uVar9,uVar10);
   return 0;
 }
 

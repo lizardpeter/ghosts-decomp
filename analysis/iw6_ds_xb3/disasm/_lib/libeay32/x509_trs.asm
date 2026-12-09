@@ -99,7 +99,7 @@ LAB_14040f326:
   14040F326  B801000000           MOV EAX,0x1
   14040F32B  EBDD                 JMP 0x14040f30a
 
-; 14040F330  X509_check_trust  (line unknown)
+; 14040F330  FUN_14040f330  (line unknown)
   14040F330  48895C2408           MOV qword ptr [RSP + 0x8],RBX
   14040F335  4889742410           MOV qword ptr [RSP + 0x10],RSI
   14040F33A  57                   PUSH RDI

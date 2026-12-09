@@ -198,7 +198,7 @@ LAB_14040e9b7:
   14040E9CC  5F                   POP RDI
   14040E9CD  C3                   RET
 
-; 14040E9D0  ASN1_mbstring_ncopy  (line unknown)
+; 14040E9D0  FUN_14040e9d0  (line unknown)
   14040E9D0  4053                 PUSH RBX
   14040E9D2  4154                 PUSH R12
   14040E9D4  4155                 PUSH R13
@@ -551,7 +551,7 @@ LAB_14040eeb1:
   14040EEEB  5B                   POP RBX
   14040EEEC  C3                   RET
 
-; 14040EEF0  ASN1_mbstring_copy  (line unknown)
+; 14040EEF0  FUN_14040eef0  (line unknown)
   14040EEF0  B848000000           MOV EAX,0x48
   14040EEF5  E816C1F9FF           CALL 0x1403ab010
   14040EEFA  482BE0               SUB RSP,RAX

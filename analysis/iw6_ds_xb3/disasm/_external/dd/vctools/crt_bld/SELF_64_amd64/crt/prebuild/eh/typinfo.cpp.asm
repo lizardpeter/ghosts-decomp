@@ -11,7 +11,7 @@
   1403ABCF5  4883C428             ADD RSP,0x28
   1403ABCF9  C3                   RET
 
-; 1403ABCFC  `scalar_deleting_destructor'  (line unknown)
+; 1403ABCFC  FUN_1403abcfc  (line unknown)
   1403ABCFC  48895C2408           MOV qword ptr [RSP + 0x8],RBX
   1403ABD01  57                   PUSH RDI
   1403ABD02  4883EC20             SUB RSP,0x20

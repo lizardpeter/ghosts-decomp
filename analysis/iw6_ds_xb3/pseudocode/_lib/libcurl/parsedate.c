@@ -13,11 +13,11 @@ int FUN_1403ef820(undefined8 param_1,ulonglong param_2)
   bVar1 = false;
   ppuVar4 = &PTR_s_Monday_140544558;
   if (param_2 < 4) {
-    ppuVar4 = &Curl_wkday;
+    ppuVar4 = &PTR_DAT_140544520;
   }
   iVar3 = 0;
   do {
-    iVar2 = Curl_raw_equal(param_1,*ppuVar4);
+    iVar2 = FUN_1403e8c20(param_1,*ppuVar4);
     if (iVar2 != 0) {
       bVar1 = true;
       break;
@@ -44,10 +44,10 @@ int FUN_1403ef890(undefined8 param_1)
   undefined **ppuVar4;
   
   bVar1 = false;
-  ppuVar4 = &Curl_month;
+  ppuVar4 = &PTR_DAT_140544590;
   iVar3 = 0;
   do {
-    iVar2 = Curl_raw_equal(param_1,*ppuVar4);
+    iVar2 = FUN_1403e8c20(param_1,*ppuVar4);
     if (iVar2 != 0) {
       bVar1 = true;
       break;
@@ -75,7 +75,7 @@ int FUN_1403ef900(undefined8 param_1)
   puVar3 = &DAT_1405445f0;
   uVar2 = 0;
   do {
-    iVar1 = Curl_raw_equal(param_1,puVar3);
+    iVar1 = FUN_1403e8c20(param_1,puVar3);
     if (iVar1 != 0) {
       return *(int *)(puVar3 + 8) * 0x3c;
     }
@@ -153,11 +153,11 @@ longlong FUN_1403efae0(byte *param_1)
   long lVar6;
   longlong lVar7;
   ulonglong uVar8;
-  byte *pbVar9;
-  int iVar10;
-  int *piVar11;
+  byte *_Src;
+  int iVar9;
+  int *piVar10;
+  int iVar11;
   int iVar12;
-  int iVar13;
   undefined1 auStack_b8 [32];
   int *local_98;
   int local_88;
@@ -165,7 +165,7 @@ longlong FUN_1403efae0(byte *param_1)
   byte *local_80;
   int local_78;
   int local_74;
-  undefined4 local_70;
+  undefined4 local_70 [2];
   byte *local_68;
   byte *local_60;
   int local_58;
@@ -180,14 +180,14 @@ longlong FUN_1403efae0(byte *param_1)
   undefined1 local_39;
   ulonglong local_38;
   
-  local_38 = __security_cookie ^ (ulonglong)auStack_b8;
+  local_38 = DAT_1405f3a30 ^ (ulonglong)auStack_b8;
   iVar5 = -1;
-  iVar13 = -1;
-  local_70 = 0xffffffff;
+  iVar12 = -1;
+  local_70[0] = 0xffffffff;
   local_88 = -1;
   local_84 = 0xffffffff;
-  iVar12 = -1;
-  iVar10 = -1;
+  iVar11 = -1;
+  iVar9 = -1;
   local_74 = -1;
   bVar3 = false;
   local_78 = 0;
@@ -198,60 +198,60 @@ longlong FUN_1403efae0(byte *param_1)
       if (5 < local_78) break;
       bVar2 = false;
       FUN_1403ef970(&local_80);
-      pbVar9 = local_80;
+      _Src = local_80;
       iVar4 = isalpha((uint)*local_80);
       if (iVar4 == 0) {
-        iVar4 = isdigit((uint)*pbVar9);
+        iVar4 = isdigit((uint)*_Src);
         if (iVar4 != 0) {
           if (local_88 == -1) {
             local_98 = &local_88;
-            iVar4 = sscanf((char *)pbVar9,"%02d:%02d:%02d");
+            iVar4 = FID_conflict_sscanf((char *)_Src,"%02d:%02d:%02d",local_70,&local_84);
             if (iVar4 == 3) {
-              local_80 = pbVar9 + 8;
-              pbVar9 = local_80;
+              local_80 = _Src + 8;
+              _Src = local_80;
               goto LAB_1403efd6a;
             }
           }
-          lVar6 = strtol((char *)pbVar9,(char **)&local_68,10);
-          if ((((iVar10 == -1) && ((longlong)local_68 - (longlong)pbVar9 == 4)) && (lVar6 < 0x579))
-             && ((local_60 < pbVar9 && ((bVar1 = pbVar9[-1], bVar1 == 0x2b || (bVar1 == 0x2d)))))) {
+          lVar6 = strtol((char *)_Src,(char **)&local_68,10);
+          if ((((iVar9 == -1) && ((longlong)local_68 - (longlong)_Src == 4)) && (lVar6 < 0x579)) &&
+             ((local_60 < _Src && ((bVar1 = _Src[-1], bVar1 == 0x2b || (bVar1 == 0x2d)))))) {
             bVar2 = true;
             iVar4 = lVar6 + (lVar6 / 100) * -0x28;
-            iVar10 = iVar4 * 0x3c;
+            iVar9 = iVar4 * 0x3c;
             if (bVar1 == 0x2b) {
-              iVar10 = iVar4 * -0x3c;
+              iVar9 = iVar4 * -0x3c;
             }
           }
           local_80 = local_68;
-          if ((((longlong)local_68 - (longlong)pbVar9 == 8) && (iVar12 == -1)) &&
-             ((iVar5 == -1 && (iVar13 == -1)))) {
-            iVar12 = lVar6 / 10000;
+          if ((((longlong)local_68 - (longlong)_Src == 8) && (iVar11 == -1)) &&
+             ((iVar5 == -1 && (iVar12 == -1)))) {
+            iVar11 = lVar6 / 10000;
             iVar5 = (lVar6 % 10000) / 100 + -1;
-            iVar13 = lVar6 % 100;
-            pbVar9 = local_68;
+            iVar12 = lVar6 % 100;
+            _Src = local_68;
           }
           else {
-            pbVar9 = local_68;
+            _Src = local_68;
             if (!bVar2) {
               if (!bVar3) {
-                if (iVar13 != -1) {
+                if (iVar12 != -1) {
                   return -1;
                 }
                 bVar2 = lVar6 - 1U < 0x1f;
                 if (bVar2) {
-                  iVar13 = lVar6;
+                  iVar12 = lVar6;
                 }
                 bVar3 = true;
                 if (bVar2) goto LAB_1403efd6a;
               }
-              if (iVar12 != -1) {
+              if (iVar11 != -1) {
                 return -1;
               }
-              iVar12 = lVar6;
-              if ((lVar6 < 0x76c) && (iVar12 = lVar6 + 0x76c, lVar6 < 0x47)) {
-                iVar12 = lVar6 + 2000;
+              iVar11 = lVar6;
+              if ((lVar6 < 0x76c) && (iVar11 = lVar6 + 0x76c, lVar6 < 0x47)) {
+                iVar11 = lVar6 + 2000;
               }
-              if (iVar13 == -1) {
+              if (iVar12 == -1) {
                 bVar3 = false;
               }
             }
@@ -269,32 +269,33 @@ longlong FUN_1403efae0(byte *param_1)
         local_3f = 0;
         local_3b = 0;
         local_39 = 0;
-        sscanf((char *)pbVar9,"%31[ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz]");
+        FID_conflict_sscanf((char *)_Src,"%31[ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz]"
+                            ,&local_58);
         uVar8 = 0xffffffffffffffff;
-        piVar11 = &local_58;
+        piVar10 = &local_58;
         do {
           if (uVar8 == 0) break;
           uVar8 = uVar8 - 1;
-          iVar4 = *piVar11;
-          piVar11 = (int *)((longlong)piVar11 + 1);
+          iVar4 = *piVar10;
+          piVar10 = (int *)((longlong)piVar10 + 1);
         } while ((char)iVar4 != '\0');
         if (((local_74 != -1) || (local_74 = FUN_1403ef820(&local_58,~uVar8 - 1), local_74 == -1))
            && ((iVar5 != -1 || (iVar5 = FUN_1403ef890(&local_58), iVar5 == -1)))) {
-          if (iVar10 != -1) {
+          if (iVar9 != -1) {
             return -1;
           }
-          iVar10 = FUN_1403ef900(&local_58);
-          if (iVar10 == -1) {
+          iVar9 = FUN_1403ef900(&local_58);
+          if (iVar9 == -1) {
             return -1;
           }
         }
-        local_80 = pbVar9 + (~uVar8 - 1);
-        pbVar9 = local_80;
+        local_80 = _Src + (~uVar8 - 1);
+        _Src = local_80;
       }
 LAB_1403efd6a:
       local_78 = local_78 + 1;
-    } while (*pbVar9 != 0);
-    uStack_50 = local_70;
+    } while (*_Src != 0);
+    uStack_50 = local_70[0];
     uStack_54 = local_84;
     local_58 = local_88;
     if (local_88 != -1) goto LAB_1403efe06;
@@ -303,20 +304,20 @@ LAB_1403efd6a:
   uStack_50 = 0;
   uStack_54 = 0;
 LAB_1403efe06:
-  if (((iVar13 != -1) && (iVar5 != -1)) && (iVar12 != -1)) {
-    iStack_44 = iVar12 + -0x76c;
-    iStack_4c = iVar13;
+  if (((iVar12 != -1) && (iVar5 != -1)) && (iVar11 != -1)) {
+    iStack_44 = iVar11 + -0x76c;
+    iStack_4c = iVar12;
     iStack_48 = iVar5;
     lVar7 = FUN_1403ef9b0(&local_58);
     if ((int)lVar7 == -1) {
       return lVar7;
     }
-    iVar12 = 0;
-    if (iVar10 != -1) {
-      iVar12 = iVar10;
+    iVar11 = 0;
+    if (iVar9 != -1) {
+      iVar11 = iVar9;
     }
-    if ((iVar12 < 1) || (lVar7 <= iVar12 + lVar7)) {
-      return lVar7 + iVar12;
+    if ((iVar11 < 1) || (lVar7 <= iVar11 + lVar7)) {
+      return lVar7 + iVar11;
     }
   }
   return -1;

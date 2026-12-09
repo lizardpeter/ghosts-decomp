@@ -199,7 +199,7 @@ LAB_14047461a:
   14047466C  4883C448             ADD RSP,0x48
   140474670  C3                   RET
 
-; 140474680  EVP_des_cbc  (line unknown)
+; 140474680  FUN_140474680  (line unknown)
   140474680  488D0529011000       LEA RAX,[0x1405747b0]
   140474687  C3                   RET
 

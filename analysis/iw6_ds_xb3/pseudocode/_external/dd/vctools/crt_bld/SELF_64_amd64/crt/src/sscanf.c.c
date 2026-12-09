@@ -2,61 +2,90 @@
 
 // 1403AB0D0  vscan_fn  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/sscanf.c:42)
 
-int __cdecl
-vscan_fn(_func___cdecl_int__iobuf_ptr_uchar_ptr_localeinfo_struct_ptr_char_ptr *param_1,
-        char *param_2,char *param_3,localeinfo_struct *param_4,char *param_5)
+/* Library Function - Single Match
+    vscan_fn
+   
+   Library: Visual Studio 2012 Release */
+
+undefined8
+vscan_fn(code *param_1,char *param_2,longlong param_3,undefined8 param_4,undefined8 param_5)
 
 {
-  int iVar1;
-  int *piVar2;
-  ulonglong extraout_RAX;
-  _iobuf local_38;
+  ulong *puVar1;
+  size_t sVar2;
+  undefined8 uVar3;
+  char *local_38;
+  undefined4 local_30 [2];
+  char *local_28;
+  undefined4 local_20;
   
-  local_38._ptr = (char *)0x0;
-  memset();
-  if ((param_2 == (char *)0x0) || (param_3 == (char *)0x0)) {
-    piVar2 = _errno();
-    *piVar2 = 0x16;
-    _invalid_parameter_noinfo();
-    iVar1 = -1;
+  local_38 = (char *)0x0;
+  FUN_1403a94c0(local_30,0,0x28);
+  if ((param_2 == (char *)0x0) || (param_3 == 0)) {
+    puVar1 = __doserrno();
+    *puVar1 = 0x16;
+    FUN_1403b7960();
+    uVar3 = 0xffffffff;
   }
   else {
-    strlen();
-    local_38._cnt = (int)extraout_RAX;
-    if (0x7fffffff < extraout_RAX) {
-      local_38._cnt = 0x7fffffff;
+    sVar2 = strlen(param_2);
+    local_30[0] = (undefined4)sVar2;
+    if (0x7fffffff < sVar2) {
+      local_30[0] = 0x7fffffff;
     }
-    local_38._flag = 0x49;
-    local_38._ptr = param_2;
-    local_38._base = param_2;
-    iVar1 = (*param_1)(&local_38,(uchar *)param_3,param_4,param_5);
+    local_20 = 0x49;
+    local_38 = param_2;
+    local_28 = param_2;
+    uVar3 = (*param_1)(&local_38,param_3,param_4,param_5);
   }
+  return uVar3;
+}
+
+
+// 1403AB060  FID_conflict:sscanf  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/sscanf.c:157)
+
+/* Library Function - Multiple Matches With Different Base Names
+    sscanf
+    sscanf_s
+   
+   Library: Visual Studio 2012 Release */
+
+int __cdecl FID_conflict_sscanf(char *_Src,char *_Format,...)
+
+{
+  int iVar1;
+  undefined8 in_R8;
+  undefined8 in_R9;
+  undefined8 local_res18;
+  undefined8 local_res20;
+  
+  local_res18 = in_R8;
+  local_res20 = in_R9;
+  iVar1 = vscan_fn(FUN_1403bcac4,_Src,_Format,0,&local_res18);
   return iVar1;
 }
 
 
-// 1403AB060  sscanf  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/sscanf.c:157)
+// 1403AB098  FID_conflict:sscanf  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/sscanf.c:230)
 
-int __cdecl sscanf(char *param_1,char *param_2)
+/* Library Function - Multiple Matches With Different Base Names
+    sscanf
+    sscanf_s
+   
+   Library: Visual Studio 2012 Release */
 
-{
-  int iVar1;
-  char local_res18 [16];
-  
-  iVar1 = vscan_fn(_input_l,param_1,param_2,(localeinfo_struct *)0x0,local_res18);
-  return iVar1;
-}
-
-
-// 1403AB098  sscanf_s  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/sscanf.c:230)
-
-int __cdecl sscanf_s(char *param_1,char *param_2)
+int __cdecl FID_conflict_sscanf(char *_Src,char *_Format,...)
 
 {
   int iVar1;
-  char local_res18 [16];
+  undefined8 in_R8;
+  undefined8 in_R9;
+  undefined8 local_res18;
+  undefined8 local_res20;
   
-  iVar1 = vscan_fn(_input_s_l,param_1,param_2,(localeinfo_struct *)0x0,local_res18);
+  local_res18 = in_R8;
+  local_res20 = in_R9;
+  iVar1 = vscan_fn(FUN_1403bdb6c,_Src,_Format,0,&local_res18);
   return iVar1;
 }
 

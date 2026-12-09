@@ -17,12 +17,12 @@ longlong FUN_1403ebd80(undefined1 *param_1,longlong param_2,ulonglong param_3)
   char local_28 [16];
   ulonglong local_18;
   
-  local_18 = __security_cookie ^ (ulonglong)auStack_68;
+  local_18 = DAT_1405f3a30 ^ (ulonglong)auStack_68;
   local_38 = (uint)(byte)param_1[3];
   local_40 = (uint)(byte)param_1[2];
   local_48 = (uint)(byte)param_1[1];
   local_28[0] = '\0';
-  curl_msnprintf(local_28,0x10,"%d.%d.%d.%d",*param_1);
+  FUN_1403e3130(local_28,0x10,"%d.%d.%d.%d",*param_1);
   uVar2 = 0xffffffffffffffff;
   pcVar3 = local_28;
   do {
@@ -47,9 +47,9 @@ longlong FUN_1403ebd80(undefined1 *param_1,longlong param_2,ulonglong param_3)
 }
 
 
-// 1403EBE50  Curl_inet_ntop  (line unknown)
+// 1403EBE50  FUN_1403ebe50  (line unknown)
 
-undefined8 Curl_inet_ntop(int param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+undefined8 FUN_1403ebe50(int param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   undefined8 uVar1;

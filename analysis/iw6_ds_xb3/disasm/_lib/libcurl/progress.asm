@@ -196,7 +196,7 @@ LAB_1403e4e36:
   1403E4E4A  5B                   POP RBX
   1403E4E4B  C3                   RET
 
-; 1403E4E50  Curl_pgrsResetTimes  (line unknown)
+; 1403E4E50  FUN_1403e4e50  (line unknown)
   1403E4E50  33C0                 XOR EAX,EAX
   1403E4E52  48898158050000       MOV qword ptr [RCX + 0x558],RAX
   1403E4E59  48898160050000       MOV qword ptr [RCX + 0x560],RAX
@@ -204,7 +204,7 @@ LAB_1403e4e36:
   1403E4E67  48898178050000       MOV qword ptr [RCX + 0x578],RAX
   1403E4E6E  C3                   RET
 
-; 1403E4E70  Curl_pgrsTime  (line unknown)
+; 1403E4E70  FUN_1403e4e70  (line unknown)
   1403E4E70  4053                 PUSH RBX
   1403E4E72  4883EC20             SUB RSP,0x20
   1403E4E76  83C2FF               ADD EDX,-0x1
@@ -279,7 +279,7 @@ caseD_6:
   1403E4F77  5B                   POP RBX
   1403E4F78  C3                   RET
 
-; 1403E4FA0  Curl_pgrsStartNow  (line unknown)
+; 1403E4FA0  FUN_1403e4fa0  (line unknown)
   1403E4FA0  4053                 PUSH RBX
   1403E4FA2  4883EC20             SUB RSP,0x20
   1403E4FA6  488BD9               MOV RBX,RCX
@@ -290,15 +290,15 @@ caseD_6:
   1403E4FC3  5B                   POP RBX
   1403E4FC4  C3                   RET
 
-; 1403E4FD0  Curl_pgrsSetDownloadCounter  (line unknown)
+; 1403E4FD0  FUN_1403e4fd0  (line unknown)
   1403E4FD0  48899118050000       MOV qword ptr [RCX + 0x518],RDX
   1403E4FD7  C3                   RET
 
-; 1403E4FE0  Curl_pgrsSetUploadCounter  (line unknown)
+; 1403E4FE0  FUN_1403e4fe0  (line unknown)
   1403E4FE0  48899120050000       MOV qword ptr [RCX + 0x520],RDX
   1403E4FE7  C3                   RET
 
-; 1403E4FF0  Curl_pgrsSetDownloadSize  (line unknown)
+; 1403E4FF0  FUN_1403e4ff0  (line unknown)
   1403E4FF0  4885D2               TEST RDX,RDX
   1403E4FF3  48899108050000       MOV qword ptr [RCX + 0x508],RDX
   1403E4FFA  7E08                 JLE 0x1403e5004
@@ -308,7 +308,7 @@ LAB_1403e5004:
   1403E5004  83A138050000BF       AND dword ptr [RCX + 0x538],0xffffffbf
   1403E500B  C3                   RET
 
-; 1403E5010  Curl_pgrsSetUploadSize  (line unknown)
+; 1403E5010  FUN_1403e5010  (line unknown)
   1403E5010  4885D2               TEST RDX,RDX
   1403E5013  48899110050000       MOV qword ptr [RCX + 0x510],RDX
   1403E501A  7E08                 JLE 0x1403e5024
@@ -318,7 +318,7 @@ LAB_1403e5024:
   1403E5024  83A138050000DF       AND dword ptr [RCX + 0x538],0xffffffdf
   1403E502B  C3                   RET
 
-; 1403E5030  Curl_pgrsUpdate  (line unknown)
+; 1403E5030  FUN_1403e5030  (line unknown)
   1403E5030  48895C2418           MOV qword ptr [RSP + 0x18],RBX
   1403E5035  48896C2420           MOV qword ptr [RSP + 0x20],RBP
   1403E503A  57                   PUSH RDI
@@ -647,7 +647,7 @@ LAB_1403e5558:
   1403E558B  5F                   POP RDI
   1403E558C  C3                   RET
 
-; 1403E5590  Curl_pgrsDone  (line unknown)
+; 1403E5590  FUN_1403e5590  (line unknown)
   1403E5590  4053                 PUSH RBX
   1403E5592  4883EC20             SUB RSP,0x20
   1403E5596  488B19               MOV RBX,qword ptr [RCX]

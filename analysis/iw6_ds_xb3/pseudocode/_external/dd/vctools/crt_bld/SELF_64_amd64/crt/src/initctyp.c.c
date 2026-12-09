@@ -3,8 +3,12 @@
 // 1403CE8A8  __init_ctype  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/initctyp.c:59)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
+/* Library Function - Single Match
+    __init_ctype
+   
+   Library: Visual Studio 2012 Release */
 
-int __cdecl __init_ctype(threadlocaleinfostruct *param_1)
+int __cdecl __init_ctype(threadlocinfo *_LocInfo)
 
 {
   uint *puVar1;
@@ -13,127 +17,127 @@ int __cdecl __init_ctype(threadlocaleinfostruct *param_1)
   int iVar4;
   uint uVar5;
   BOOL BVar6;
-  char *pcVar7;
-  char *pcVar8;
-  char *pcVar9;
-  char *pcVar10;
-  char *pcVar12;
-  BYTE *pBVar13;
-  uint uVar14;
-  int iVar15;
+  LPCSTR _Memory;
+  LPCSTR _Memory_00;
+  LPCSTR _Memory_01;
+  LPCSTR _LpSrcStr;
+  LPCSTR pCVar8;
+  BYTE *pBVar9;
+  uint uVar10;
+  int iVar11;
   undefined1 auStackY_b8 [32];
   int *local_60;
-  localeinfo_struct local_58;
+  threadlocinfo *local_58;
+  undefined8 local_50;
   _cpinfo local_48;
   ulonglong local_30;
-  char *pcVar11;
+  LPCSTR pCVar7;
   
-  local_30 = __security_cookie ^ (ulonglong)auStackY_b8;
-  pcVar11 = (char *)0x0;
+  local_30 = DAT_1405f3a30 ^ (ulonglong)auStackY_b8;
+  pCVar7 = (LPCSTR)0x0;
   local_60 = (int *)0x0;
-  local_58.mbcinfo = (threadmbcinfostruct *)0x0;
-  if ((wchar_t *)param_1->locale_name[2] == (wchar_t *)0x0) {
-    piVar3 = param_1->ctype1_refcount;
+  local_50 = 0;
+  if (_LocInfo->locale_name[2] == (wchar_t *)0x0) {
+    piVar3 = _LocInfo->ctype1_refcount;
     if (piVar3 != (int *)0x0) {
       LOCK();
       *piVar3 = *piVar3 + -1;
       UNLOCK();
     }
-    param_1->ctype1_refcount = (int *)0x0;
-    param_1->pctype = __newctype + 0x80;
-    param_1->ctype1 = (ushort *)0x0;
-    param_1->pclmap = __newclmap + 0x80;
-    param_1->mb_cur_max = 1;
-    param_1->pcumap = __newcumap + 0x80;
+    _LocInfo->ctype1_refcount = (int *)0x0;
+    _LocInfo->pctype = (ushort *)&DAT_14053a9b0;
+    _LocInfo->ctype1 = (ushort *)0x0;
+    _LocInfo->pclmap = "";
+    _LocInfo->mb_cur_max = 1;
+    _LocInfo->pcumap = "";
     return 0;
   }
-  puVar1 = &param_1->lc_codepage;
-  iVar15 = 1;
-  local_58.locinfo = param_1;
+  puVar1 = &_LocInfo->lc_codepage;
+  iVar11 = 1;
+  local_58 = _LocInfo;
   if ((*puVar1 != 0) ||
-     (iVar4 = __getlocaleinfo(&local_58,0,(wchar_t *)param_1->locale_name[2],0x1004,puVar1),
-     pcVar10 = pcVar11, pcVar8 = pcVar11, pcVar9 = pcVar11, pcVar7 = pcVar11, iVar4 == 0)) {
+     (iVar4 = FUN_1403c0110(&local_58,0,_LocInfo->locale_name[2],0x1004), _LpSrcStr = pCVar7,
+     _Memory_00 = pCVar7, _Memory_01 = pCVar7, _Memory = pCVar7, iVar4 == 0)) {
     local_60 = _malloc_crt(4);
-    pcVar7 = _calloc_crt(0x180,2);
-    pcVar8 = _calloc_crt(0x180,1);
-    pcVar9 = _calloc_crt(0x180,1);
-    pcVar10 = _calloc_crt(0x101,1);
+    _Memory = _calloc_crt(0x180,2);
+    _Memory_00 = _calloc_crt(0x180,1);
+    _Memory_01 = _calloc_crt(0x180,1);
+    _LpSrcStr = _calloc_crt(0x101,1);
     if ((local_60 != (int *)0x0) &&
-       ((((pcVar7 != (char *)0x0 && (pcVar10 != (char *)0x0)) && (pcVar8 != (char *)0x0)) &&
-        (pcVar9 != (char *)0x0)))) {
+       ((((_Memory != (LPCSTR)0x0 && (_LpSrcStr != (LPCSTR)0x0)) && (_Memory_00 != (LPCSTR)0x0)) &&
+        (_Memory_01 != (LPCSTR)0x0)))) {
       *local_60 = 0;
-      pcVar12 = pcVar10;
+      pCVar8 = _LpSrcStr;
       do {
-        *pcVar12 = (char)pcVar11;
-        uVar5 = (int)pcVar11 + 1;
-        pcVar11 = (char *)(ulonglong)uVar5;
-        pcVar12 = pcVar12 + 1;
+        *pCVar8 = (CHAR)pCVar7;
+        uVar5 = (int)pCVar7 + 1;
+        pCVar7 = (LPCSTR)(ulonglong)uVar5;
+        pCVar8 = pCVar8 + 1;
       } while ((int)uVar5 < 0x100);
       BVar6 = GetCPInfo(*puVar1,&local_48);
       if ((BVar6 != 0) && (local_48.MaxCharSize < 6)) {
         uVar5 = local_48.MaxCharSize & 0xffff;
-        iVar4 = __crtLCMapStringA((localeinfo_struct *)0x0,(wchar_t *)param_1->locale_name[2],0x100,
-                                  pcVar10 + 1,0xff,pcVar8 + 0x81,0xff,*puVar1,0);
+        iVar4 = __crtLCMapStringA((_locale_t)0x0,_LocInfo->locale_name[2],0x100,_LpSrcStr + 1,0xff,
+                                  _Memory_00 + 0x81,0xff,*puVar1,0);
         if ((iVar4 != 0) &&
-           (iVar4 = __crtLCMapStringA((localeinfo_struct *)0x0,(wchar_t *)param_1->locale_name[2],
-                                      0x200,pcVar10 + 1,0xff,pcVar9 + 0x81,0xff,*puVar1,0),
-           iVar4 != 0)) {
+           (iVar4 = __crtLCMapStringA((_locale_t)0x0,_LocInfo->locale_name[2],0x200,_LpSrcStr + 1,
+                                      0xff,_Memory_01 + 0x81,0xff,*puVar1,0), iVar4 != 0)) {
           if ((1 < uVar5) && (local_48.LeadByte[0] != '\0')) {
-            pBVar13 = local_48.LeadByte + 1;
+            pBVar9 = local_48.LeadByte + 1;
             do {
-              if (*pBVar13 == 0) break;
-              for (uVar14 = (uint)pBVar13[-1]; (int)uVar14 <= (int)(uint)*pBVar13;
-                  uVar14 = uVar14 + 1) {
-                pcVar10[(int)uVar14] = ' ';
+              if (*pBVar9 == 0) break;
+              for (uVar10 = (uint)pBVar9[-1]; (int)uVar10 <= (int)(uint)*pBVar9; uVar10 = uVar10 + 1
+                  ) {
+                _LpSrcStr[(int)uVar10] = ' ';
               }
-              pBVar2 = pBVar13 + 1;
-              pBVar13 = pBVar13 + 2;
+              pBVar2 = pBVar9 + 1;
+              pBVar9 = pBVar9 + 2;
             } while (*pBVar2 != 0);
           }
-          iVar4 = __crtGetStringTypeA((localeinfo_struct *)0x0,1,pcVar10,0x100,
-                                      (ushort *)(pcVar7 + 0x100),*puVar1,0);
-          if (iVar4 != 0) {
-            *(ushort *)(pcVar7 + 0xfe) = 0;
-            pcVar8[0x7f] = '\0';
-            pcVar9[0x7f] = '\0';
-            pcVar8[0x80] = '\0';
-            pcVar9[0x80] = '\0';
+          BVar6 = __crtGetStringTypeA((_locale_t)0x0,1,_LpSrcStr,0x100,(LPWORD)(_Memory + 0x100),
+                                      *puVar1,0);
+          if (BVar6 != 0) {
+            *(ushort *)(_Memory + 0xfe) = 0;
+            _Memory_00[0x7f] = '\0';
+            _Memory_01[0x7f] = '\0';
+            _Memory_00[0x80] = '\0';
+            _Memory_01[0x80] = '\0';
             if ((1 < uVar5) && (local_48.LeadByte[0] != '\0')) {
-              pBVar13 = local_48.LeadByte + 1;
+              pBVar9 = local_48.LeadByte + 1;
               do {
-                if (*pBVar13 == 0) break;
-                for (uVar14 = (uint)pBVar13[-1]; (int)uVar14 <= (int)(uint)*pBVar13;
-                    uVar14 = uVar14 + 1) {
-                  (pcVar7 + (longlong)(int)uVar14 * 2 + 0x100)[0] = '\0';
-                  (pcVar7 + (longlong)(int)uVar14 * 2 + 0x100)[1] = -0x80;
+                if (*pBVar9 == 0) break;
+                for (uVar10 = (uint)pBVar9[-1]; (int)uVar10 <= (int)(uint)*pBVar9;
+                    uVar10 = uVar10 + 1) {
+                  (_Memory + (longlong)(int)uVar10 * 2 + 0x100)[0] = '\0';
+                  (_Memory + (longlong)(int)uVar10 * 2 + 0x100)[1] = -0x80;
                 }
-                pBVar2 = pBVar13 + 1;
-                pBVar13 = pBVar13 + 2;
+                pBVar2 = pBVar9 + 1;
+                pBVar9 = pBVar9 + 2;
               } while (*pBVar2 != 0);
             }
-            memcpy();
-            memcpy();
-            memcpy();
-            piVar3 = param_1->ctype1_refcount;
+            memcpy(_Memory,_Memory + 0x200,0xfe);
+            memcpy(_Memory_00,_Memory_00 + 0x100,0x7f);
+            memcpy(_Memory_01,_Memory_01 + 0x100,0x7f);
+            piVar3 = _LocInfo->ctype1_refcount;
             if (piVar3 != (int *)0x0) {
               LOCK();
               *piVar3 = *piVar3 + -1;
               UNLOCK();
               if (*piVar3 == 0) {
-                free(param_1->ctype1 + -0x7f);
-                free(param_1->pclmap + -0x80);
-                free(param_1->pcumap + -0x80);
-                free(param_1->ctype1_refcount);
+                free(_LocInfo->ctype1 + -0x7f);
+                free(_LocInfo->pclmap + -0x80);
+                free(_LocInfo->pcumap + -0x80);
+                free(_LocInfo->ctype1_refcount);
               }
             }
             *local_60 = 1;
-            param_1->ctype1_refcount = local_60;
-            param_1->pctype = (ushort *)(pcVar7 + 0x100);
-            param_1->ctype1 = (ushort *)(pcVar7 + 0xfe);
-            param_1->pclmap = (uchar *)(pcVar8 + 0x80);
-            param_1->pcumap = (uchar *)(pcVar9 + 0x80);
-            param_1->mb_cur_max = uVar5;
-            iVar15 = 0;
+            _LocInfo->ctype1_refcount = local_60;
+            _LocInfo->pctype = (ushort *)(_Memory + 0x100);
+            _LocInfo->ctype1 = (ushort *)(_Memory + 0xfe);
+            _LocInfo->pclmap = (uchar *)(_Memory_00 + 0x80);
+            _LocInfo->pcumap = (uchar *)(_Memory_01 + 0x80);
+            _LocInfo->mb_cur_max = uVar5;
+            iVar11 = 0;
             goto LAB_1403cec3a;
           }
         }
@@ -141,26 +145,27 @@ int __cdecl __init_ctype(threadlocaleinfostruct *param_1)
     }
   }
   free(local_60);
-  free(pcVar7);
-  free(pcVar8);
-  free(pcVar9);
+  free(_Memory);
+  free(_Memory_00);
+  free(_Memory_01);
 LAB_1403cec3a:
-  free(pcVar10);
-  return iVar15;
+  free(_LpSrcStr);
+  return iVar11;
 }
 
 
-// 1403CE870  ___lc_codepage_func  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/initctyp.c:268)
+// 1403CE870  FUN_1403ce870  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/initctyp.c:268)
 
-uint __cdecl ___lc_codepage_func(void)
+uint FUN_1403ce870(void)
 
 {
-  _tiddata *p_Var1;
-  threadlocaleinfostruct *ptVar2;
+  _ptiddata p_Var1;
+  pthreadlocinfo ptVar2;
   
   p_Var1 = _getptd();
   ptVar2 = p_Var1->ptlocinfo;
-  if ((ptVar2 != __ptlocinfo) && ((__globallocalestatus & p_Var1->_ownlocale) == 0)) {
+  if ((ptVar2 != (pthreadlocinfo)PTR_DAT_1405f4330) && ((DAT_1405f44ac & p_Var1->_ownlocale) == 0))
+  {
     ptVar2 = __updatetlocinfo();
   }
   return ptVar2->lc_codepage;

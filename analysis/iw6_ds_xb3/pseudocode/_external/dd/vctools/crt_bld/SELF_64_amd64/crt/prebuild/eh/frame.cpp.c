@@ -2,127 +2,120 @@
 
 // 1403BA298  __InternalCxxFrameHandler  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/frame.cpp:323)
 
-_EXCEPTION_DISPOSITION __cdecl
+/* Library Function - Single Match
+    __InternalCxxFrameHandler
+   
+   Library: Visual Studio 2012 Release */
+
+undefined8
 __InternalCxxFrameHandler
-          (EHExceptionRecord *param_1,ulong64 *param_2,_CONTEXT *param_3,
-          _xDISPATCHER_CONTEXT *param_4,_s_FuncInfo *param_5,int param_6,ulong64 *param_7,
-          uchar param_8)
+          (int *param_1,__uint64 *param_2,longlong param_3,_xDISPATCHER_CONTEXT *param_4,
+          _s_FuncInfo *param_5,int param_6,undefined8 param_7,byte param_8)
 
 {
   uint uVar1;
   int iVar2;
-  _EXCEPTION_DISPOSITION _Var3;
-  _tiddata *p_Var4;
-  ulong64 uVar5;
-  longlong lVar6;
-  code *pcVar7;
+  _ptiddata p_Var3;
+  longlong lVar4;
+  undefined8 uVar5;
+  code *pcVar6;
+  undefined8 in_stack_ffffffffffffffd8;
+  undefined4 uVar7;
   undefined8 in_stack_ffffffffffffffe0;
   undefined4 uVar8;
   
+  uVar7 = (undefined4)((ulonglong)in_stack_ffffffffffffffd8 >> 0x20);
   uVar8 = (undefined4)((ulonglong)in_stack_ffffffffffffffe0 >> 0x20);
-  p_Var4 = _getptd();
-  if (((((p_Var4->_cxxReThrow != 0) || (param_1->ExceptionCode == 0xe06d7363)) ||
-       ((param_1->ExceptionCode == 0x80000029 &&
-        ((param_1->NumberParameters == 0xf && (*(longlong *)&param_1[1].params == 0x19930520))))))
-      || (param_1->ExceptionCode == 0x80000026)) ||
-     ((param_5->magicNumber < 0x19930522 || ((param_5->EHFlags & 1) == 0)))) {
-    if ((param_1->ExceptionFlags & 0x66) == 0) {
+  p_Var3 = _getptd();
+  if (((((p_Var3->_cxxReThrow != 0) || (*param_1 == -0x1f928c9d)) ||
+       ((*param_1 == -0x7fffffd7 &&
+        ((param_1[6] == 0xf && (*(longlong *)(param_1 + 0x18) == 0x19930520)))))) ||
+      (*param_1 == -0x7fffffda)) ||
+     (((param_5->magicNumber_and_bbtFlags & 0x1fffffff) < 0x19930522 ||
+      ((param_5->EHFlags & 1) == 0)))) {
+    if ((param_1[1] & 0x66U) == 0) {
       if (param_5->nTryBlocks == 0) {
-        if (param_5->magicNumber < 0x19930521) {
-          return ExceptionContinueSearch;
+        if ((param_5->magicNumber_and_bbtFlags & 0x1fffffff) < 0x19930521) {
+          return 1;
         }
         if (param_5->dispESTypeList == 0) {
-          lVar6 = 0;
+          lVar4 = 0;
         }
         else {
-          uVar5 = _GetImageBase();
-          lVar6 = uVar5 + (longlong)param_5->dispESTypeList;
+          lVar4 = _GetImageBase();
+          lVar4 = lVar4 + (int)param_5->dispESTypeList;
         }
-        if (lVar6 == 0) {
-          return ExceptionContinueSearch;
+        if (lVar4 == 0) {
+          return 1;
         }
       }
-      if (((param_1->ExceptionCode == 0xe06d7363) && (2 < param_1->NumberParameters)) &&
-         (0x19930522 < (param_1->params).magicNumber)) {
-        if (((param_1->params).pThrowInfo)->pForwardCompat == 0) {
-          pcVar7 = (code *)0x0;
+      if (((*param_1 == -0x1f928c9d) && (2 < (uint)param_1[6])) && (0x19930522 < (uint)param_1[8]))
+      {
+        if (*(int *)(*(longlong *)(param_1 + 0xc) + 8) == 0) {
+          pcVar6 = (code *)0x0;
         }
         else {
-          uVar5 = _GetThrowImageBase();
-          pcVar7 = (code *)((longlong)((param_1->params).pThrowInfo)->pForwardCompat + uVar5);
+          lVar4 = _GetThrowImageBase();
+          pcVar6 = (code *)(*(int *)(*(longlong *)(param_1 + 0xc) + 8) + lVar4);
         }
-        if (pcVar7 != (code *)0x0) {
-          _Var3 = (*pcVar7)(param_1,param_2,param_3,param_4,param_5,param_6,param_7,
+        if (pcVar6 != (code *)0x0) {
+          uVar5 = (*pcVar6)(param_1,param_2,param_3,param_4,param_5,param_6,param_7,
                             CONCAT44(uVar8,(uint)param_8));
-          return _Var3;
+          return uVar5;
         }
       }
-      FindHandler(param_1,param_2,param_3,param_4,param_5,param_8,param_6,param_7);
+      FUN_1403b93dc(param_1,param_2,param_3,param_4,param_5,param_8,CONCAT44(uVar7,param_6),param_7)
+      ;
     }
     else if ((param_5->maxState != 0) && (param_6 == 0)) {
-      uVar1 = param_1->ExceptionFlags & 0x20;
-      if ((uVar1 == 0) || (param_1->ExceptionCode != 0x80000026)) {
-        if ((uVar1 == 0) || (param_1->ExceptionCode != 0x80000029)) {
+      uVar1 = param_1[1] & 0x20;
+      if ((uVar1 == 0) || (*param_1 != -0x7fffffda)) {
+        if ((uVar1 == 0) || (*param_1 != -0x7fffffd7)) {
           __FrameUnwindToEmptyState(param_2,param_4,param_5);
-          return ExceptionContinueSearch;
+          return 1;
         }
-        iVar2 = *(int *)&(param_1->params).pThrowImageBase;
+        iVar2 = param_1[0xe];
         if ((iVar2 < -1) || (param_5->maxState <= iVar2)) {
-                    /* WARNING: Subroutine does not return */
           _inconsistency();
         }
-        param_2 = (param_1->params).pExceptionObject;
+        param_2 = *(__uint64 **)(param_1 + 10);
       }
       else {
-        iVar2 = __StateFromIp(param_5,param_4,param_3->Rip);
+        iVar2 = __StateFromIp(param_5,param_4,*(__int64 *)(param_3 + 0xf8));
         if ((iVar2 < -1) || (param_5->maxState <= iVar2)) {
-                    /* WARNING: Subroutine does not return */
           _inconsistency();
         }
       }
       __FrameUnwindToState(param_2,param_4,param_5,iVar2);
     }
   }
-  return ExceptionContinueSearch;
+  return 1;
 }
 
 
-// 1403B92CC  ~bad_exception  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/stdhpp/exception:356)
+// 1403B93DC  FUN_1403b93dc  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/frame.cpp:480)
 
-void __thiscall std::bad_exception::~bad_exception(bad_exception *this)
-
-{
-  *(undefined ***)this = vftable;
-  exception::~exception((exception *)this);
-  return;
-}
-
-
-// 1403B93DC  FindHandler  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/frame.cpp:480)
-
-void __cdecl
-FindHandler(EHExceptionRecord *param_1,ulong64 *param_2,_CONTEXT *param_3,
-           _xDISPATCHER_CONTEXT *param_4,_s_FuncInfo *param_5,uchar param_6,int param_7,
-           ulong64 *param_8)
+void FUN_1403b93dc(EHExceptionRecord *param_1,__uint64 *param_2,_CONTEXT *param_3,
+                  _xDISPATCHER_CONTEXT *param_4,_s_FuncInfo *param_5,uchar param_6,int param_7,
+                  __uint64 *param_8)
 
 {
-  uchar uVar1;
+  char cVar1;
   bool bVar2;
   int iVar3;
   int iVar4;
-  _tiddata *p_Var5;
-  ulong64 uVar6;
+  _ptiddata p_Var5;
+  longlong lVar6;
   type_info *this;
   _s_TryBlockMapEntry *p_Var7;
-  _s_ESTypeList *p_Var8;
-  ulong64 *puVar9;
-  _s_ESTypeList *p_Var10;
+  longlong lVar8;
+  __uint64 *p_Var9;
+  type_info *ptVar10;
   type_info *ptVar11;
-  type_info *ptVar12;
-  _s_HandlerType *p_Var13;
-  int *piVar14;
-  uint uVar15;
-  type_info *ptVar16;
+  _s_HandlerType *p_Var12;
+  int *piVar13;
+  uint uVar14;
+  type_info *ptVar15;
   char *local_res8;
   _CONTEXT *local_res18;
   uint local_84;
@@ -131,13 +124,13 @@ FindHandler(EHExceptionRecord *param_1,ulong64 *param_2,_CONTEXT *param_3,
   int local_78;
   int *local_70;
   _s_CatchableType *local_68;
-  ulong64 local_60;
-  exception local_58;
+  __uint64 local_60;
+  undefined **local_58 [4];
   
-  ptVar12 = (type_info *)0x0;
+  ptVar11 = (type_info *)0x0;
   local_res8 = (char *)((ulonglong)local_res8 & 0xffffffffffffff00);
   bVar2 = false;
-  iVar3 = __StateFromControlPc(param_5,param_4);
+  iVar3 = FUN_1403ba678(param_5,param_4);
   _GetEstablisherFrame(param_2,param_4,param_5,&local_60);
   iVar4 = __GetUnwindTryBlock(param_2,param_4,param_5);
   if (iVar4 < iVar3) {
@@ -148,13 +141,12 @@ FindHandler(EHExceptionRecord *param_1,ulong64 *param_2,_CONTEXT *param_3,
     iVar3 = __GetUnwindTryBlock(param_2,param_4,param_5);
   }
   if ((iVar3 < -1) || (param_5->maxState <= iVar3)) {
-                    /* WARNING: Subroutine does not return */
     _inconsistency();
   }
-  if (param_1->ExceptionCode == 0xe06d7363) {
+  if (*(int *)param_1 == -0x1f928c9d) {
     local_res18 = param_3;
-    if (((param_1->NumberParameters == 4) && ((param_1->params).magicNumber + 0xe66cfae0 < 3)) &&
-       ((param_1->params).pThrowInfo == (_s_ThrowInfo *)0x0)) {
+    if (((*(int *)(param_1 + 0x18) == 4) && (*(int *)(param_1 + 0x20) + 0xe66cfae0U < 3)) &&
+       (*(longlong *)(param_1 + 0x30) == 0)) {
       p_Var5 = _getptd();
       if (p_Var5->_curexception == (void *)0x0) {
         return;
@@ -164,122 +156,114 @@ FindHandler(EHExceptionRecord *param_1,ulong64 *param_2,_CONTEXT *param_3,
       p_Var5 = _getptd();
       local_res18 = p_Var5->_curcontext;
       local_res8 = (char *)CONCAT71(local_res8._1_7_,1);
-      _SetThrowImageBase((ulong64)(param_1->params).pThrowImageBase);
-      iVar4 = _ValidateExecute((_func___cdecl_long64 *)param_1);
+      FUN_1403aa784(*(undefined8 *)(param_1 + 0x38));
+      iVar4 = FID_conflict__ValidateRead(param_1,1);
       if (iVar4 == 0) {
-                    /* WARNING: Subroutine does not return */
         _inconsistency();
       }
-      if (((param_1->ExceptionCode == 0xe06d7363) && (param_1->NumberParameters == 4)) &&
-         (((param_1->params).magicNumber + 0xe66cfae0 < 3 &&
-          ((param_1->params).pThrowInfo == (_s_ThrowInfo *)0x0)))) {
-                    /* WARNING: Subroutine does not return */
+      if (((*(int *)param_1 == -0x1f928c9d) && (*(int *)(param_1 + 0x18) == 4)) &&
+         ((*(int *)(param_1 + 0x20) + 0xe66cfae0U < 3 && (*(longlong *)(param_1 + 0x30) == 0)))) {
         _inconsistency();
       }
       p_Var5 = _getptd();
       if (p_Var5->_curexcspec != (void *)0x0) {
         p_Var5 = _getptd();
-        p_Var10 = p_Var5->_curexcspec;
+        piVar13 = p_Var5->_curexcspec;
         p_Var5 = _getptd();
         p_Var5->_curexcspec = (void *)0x0;
-        uVar1 = IsInExceptionSpec(param_1,p_Var10);
-        if (uVar1 == '\0') {
-          ptVar11 = ptVar12;
-          ptVar16 = ptVar12;
-          if (0 < p_Var10->nCount) {
+        cVar1 = FUN_1403b9af8(param_1,piVar13);
+        if (cVar1 == '\0') {
+          ptVar10 = ptVar11;
+          ptVar15 = ptVar11;
+          if (0 < *piVar13) {
             do {
-              uVar6 = _GetImageBase();
-              this = ptVar12;
-              if (*(int *)(ptVar11->_M_d_name + (longlong)p_Var10->dispTypeArray + uVar6 + -0xc) !=
-                  0) {
-                uVar6 = _GetImageBase();
-                iVar3 = *(int *)(ptVar11->_M_d_name +
-                                (longlong)p_Var10->dispTypeArray + uVar6 + -0xc);
-                uVar6 = _GetImageBase();
-                this = (type_info *)(uVar6 + (longlong)iVar3);
+              lVar6 = _GetImageBase();
+              this = ptVar11;
+              if (*(int *)(ptVar10 + (longlong)piVar13[1] + 4 + lVar6) != 0) {
+                lVar6 = _GetImageBase();
+                iVar3 = *(int *)(ptVar10 + (longlong)piVar13[1] + 4 + lVar6);
+                lVar6 = _GetImageBase();
+                this = (type_info *)(lVar6 + iVar3);
               }
               bVar2 = type_info::operator==
                                 (this,(type_info *)&std::bad_exception::RTTI_Type_Descriptor);
               if (bVar2) {
-                __DestructExceptionObject(param_1,'\x01');
+                __DestructExceptionObject(param_1,1);
                 local_res8 = "bad exception";
-                std::exception::exception(&local_58,&local_res8);
-                local_58._padding_ = (longlong)std::bad_exception::vftable;
+                std::exception::exception((exception *)local_58,&local_res8);
+                local_58[0] = std::bad_exception::vftable;
                     /* WARNING: Subroutine does not return */
-                _CxxThrowException(&local_58,(_s__ThrowInfo *)&_TI2_AVbad_exception_std__);
+                _CxxThrowException(local_58,(ThrowInfo *)&DAT_1405cd2d8);
               }
-              uVar15 = (int)ptVar16 + 1;
-              ptVar11 = (type_info *)&ptVar11->field_0x14;
-              ptVar16 = (type_info *)(ulonglong)uVar15;
-            } while ((int)uVar15 < p_Var10->nCount);
+              uVar14 = (int)ptVar15 + 1;
+              ptVar10 = ptVar10 + 0x14;
+              ptVar15 = (type_info *)(ulonglong)uVar14;
+            } while ((int)uVar14 < *piVar13);
           }
                     /* WARNING: Subroutine does not return */
-          terminate();
+          FUN_1403ba72c();
         }
       }
     }
     param_3 = local_res18;
-    if (((param_1->ExceptionCode == 0xe06d7363) && (param_1->NumberParameters == 4)) &&
-       ((param_1->params).magicNumber + 0xe66cfae0 < 3)) {
+    if (((*(int *)param_1 == -0x1f928c9d) && (*(int *)(param_1 + 0x18) == 4)) &&
+       (*(int *)(param_1 + 0x20) + 0xe66cfae0U < 3)) {
       if ((param_5->nTryBlocks != 0) &&
          (p_Var7 = _GetRangeOfTrysToCheck(param_2,param_5,param_7,iVar3,&local_84,&local_80,param_4)
          , local_84 < local_80)) {
-        piVar14 = &p_Var7->dispHandlerArray;
-        uVar15 = local_80;
+        piVar13 = &p_Var7->dispHandlerArray;
+        uVar14 = local_80;
         do {
-          if ((((_s_TryBlockMapEntry *)(piVar14 + -4))->tryLow <= iVar3) && (iVar3 <= piVar14[-3]))
-          {
-            uVar6 = _GetImageBase();
-            p_Var13 = (_s_HandlerType *)((longlong)*piVar14 + uVar6);
-            for (local_7c = piVar14[-1]; uVar15 = local_80, 0 < local_7c; local_7c = local_7c + -1)
+          if ((piVar13[-4] <= iVar3) && (iVar3 <= piVar13[-3])) {
+            lVar6 = _GetImageBase();
+            p_Var12 = (_s_HandlerType *)(*piVar13 + lVar6);
+            for (local_7c = piVar13[-1]; uVar14 = local_80, 0 < local_7c; local_7c = local_7c + -1)
             {
-              uVar6 = _GetThrowImageBase();
-              local_70 = (int *)(uVar6 + 4 +
-                                (longlong)((param_1->params).pThrowInfo)->pCatchableTypeArray);
-              uVar6 = _GetThrowImageBase();
-              for (local_78 = *(int *)(uVar6 + (longlong)
-                                               ((param_1->params).pThrowInfo)->pCatchableTypeArray);
+              lVar6 = _GetThrowImageBase();
+              local_70 = (int *)(lVar6 + 4 + (longlong)*(int *)(*(longlong *)(param_1 + 0x30) + 0xc)
+                                );
+              lVar6 = _GetThrowImageBase();
+              for (local_78 = *(int *)(lVar6 + *(int *)(*(longlong *)(param_1 + 0x30) + 0xc));
                   0 < local_78; local_78 = local_78 + -1) {
-                uVar6 = _GetThrowImageBase();
-                local_68 = (_s_CatchableType *)(uVar6 + (longlong)*local_70);
-                iVar4 = __TypeMatch(p_Var13,local_68,(param_1->params).pThrowInfo);
+                lVar6 = _GetThrowImageBase();
+                local_68 = (_s_CatchableType *)(lVar6 + *local_70);
+                iVar4 = __TypeMatch(p_Var12,local_68,*(undefined8 *)(param_1 + 0x30));
                 if (iVar4 != 0) {
                   bVar2 = true;
-                  CatchIt(param_1,param_2,local_res18,param_4,param_5,p_Var13,local_68,
-                          (_s_TryBlockMapEntry *)(piVar14 + -4),param_7,param_8,(uchar)local_res8,
+                  CatchIt(param_1,param_2,local_res18,param_4,param_5,p_Var12,local_68,
+                          (_s_TryBlockMapEntry *)(piVar13 + -4),param_7,param_8,(uchar)local_res8,
                           param_6);
-                  uVar15 = local_80;
+                  uVar14 = local_80;
                   goto LAB_1403b9735;
                 }
                 local_70 = local_70 + 1;
               }
-              p_Var13 = p_Var13 + 1;
+              p_Var12 = p_Var12 + 1;
             }
           }
 LAB_1403b9735:
           local_84 = local_84 + 1;
-          piVar14 = piVar14 + 5;
-        } while (local_84 < uVar15);
+          piVar13 = piVar13 + 5;
+        } while (local_84 < uVar14);
         if (bVar2) goto LAB_1403b97e0;
       }
-      p_Var10 = (_s_ESTypeList *)0x0;
-      if (0x19930520 < param_5->magicNumber) {
+      lVar6 = 0;
+      if (0x19930520 < (param_5->magicNumber_and_bbtFlags & 0x1fffffff)) {
         iVar3 = param_5->dispESTypeList;
-        p_Var8 = p_Var10;
+        lVar8 = lVar6;
         if (iVar3 != 0) {
-          uVar6 = _GetImageBase();
-          p_Var8 = (_s_ESTypeList *)(uVar6 + (longlong)iVar3);
+          lVar8 = _GetImageBase();
+          lVar8 = lVar8 + iVar3;
         }
-        if (p_Var8 != (_s_ESTypeList *)0x0) {
+        if (lVar8 != 0) {
           if (iVar3 != 0) {
-            uVar6 = _GetImageBase();
-            p_Var10 = (_s_ESTypeList *)(uVar6 + (longlong)param_5->dispESTypeList);
+            lVar6 = _GetImageBase();
+            lVar6 = lVar6 + (int)param_5->dispESTypeList;
           }
-          uVar1 = IsInExceptionSpec(param_1,p_Var10);
-          if (uVar1 == '\0') {
-            puVar9 = _GetEstablisherFrame(param_2,param_4,param_5,(ulong64 *)&local_res8);
-            _UnwindNestedFrames(param_2,param_1,local_res18,puVar9,(void *)0x0,-1,param_5,param_4,
-                                param_6);
+          cVar1 = FUN_1403b9af8(param_1,lVar6);
+          if (cVar1 == '\0') {
+            p_Var9 = _GetEstablisherFrame(param_2,param_4,param_5,(__uint64 *)&local_res8);
+            FUN_1403aa7a0(param_2,param_1,local_res18,p_Var9,0,0xffffffff,param_5,param_4,param_6);
           }
         }
       }
@@ -289,98 +273,102 @@ LAB_1403b9735:
   if (param_5->nTryBlocks != 0) {
     if (param_6 != '\0') {
                     /* WARNING: Subroutine does not return */
-      terminate();
+      FUN_1403ba72c();
     }
     FindHandlerForForeignException(param_1,param_2,param_3,param_4,param_5,iVar3,param_7,param_8);
   }
 LAB_1403b97e0:
   p_Var5 = _getptd();
-  if (p_Var5->_curexcspec == (void *)0x0) {
-    return;
+  if (p_Var5->_curexcspec != (void *)0x0) {
+    _inconsistency();
   }
-                    /* WARNING: Subroutine does not return */
-  _inconsistency();
+  return;
 }
 
 
 // 1403B9890  FindHandlerForForeignException  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/frame.cpp:824)
 
+/* Library Function - Single Match
+    void __cdecl FindHandlerForForeignException(struct EHExceptionRecord * __ptr64,unsigned __int64
+   * __ptr64,struct _CONTEXT * __ptr64,struct _xDISPATCHER_CONTEXT * __ptr64,struct _s_FuncInfo
+   const * __ptr64,int,int,unsigned __int64 * __ptr64)
+   
+   Library: Visual Studio 2012 Release */
+
 void __cdecl
 FindHandlerForForeignException
-          (EHExceptionRecord *param_1,ulong64 *param_2,_CONTEXT *param_3,
+          (EHExceptionRecord *param_1,__uint64 *param_2,_CONTEXT *param_3,
           _xDISPATCHER_CONTEXT *param_4,_s_FuncInfo *param_5,int param_6,int param_7,
-          ulong64 *param_8)
+          __uint64 *param_8)
 
 {
   int iVar1;
-  _tiddata *p_Var2;
+  _ptiddata p_Var2;
   PVOID pvVar3;
   _s_TryBlockMapEntry *p_Var4;
-  ulong64 uVar5;
-  longlong lVar6;
-  int *piVar7;
+  longlong lVar5;
+  int *piVar6;
   uint local_res8 [2];
   uint local_48 [4];
   
-  if (param_1->ExceptionCode != 0x80000003) {
+  if (*(int *)param_1 != -0x7ffffffd) {
     p_Var2 = _getptd();
     if (p_Var2->_translator != (void *)0x0) {
       pvVar3 = EncodePointer((PVOID)0x0);
       p_Var2 = _getptd();
-      if ((((p_Var2->_translator != pvVar3) && (param_1->ExceptionCode != 0xe0434f4d)) &&
-          (param_1->ExceptionCode != 0xe0434352)) &&
+      if ((((p_Var2->_translator != pvVar3) && (*(int *)param_1 != -0x1fbcb0b3)) &&
+          (*(int *)param_1 != -0x1fbcbcae)) &&
          (iVar1 = _CallSETranslator(param_1,param_2,param_3,param_4,param_5,param_7,param_8),
          iVar1 != 0)) {
         return;
       }
     }
     if (param_5->nTryBlocks == 0) {
-                    /* WARNING: Subroutine does not return */
       _inconsistency();
     }
     p_Var4 = _GetRangeOfTrysToCheck(param_2,param_5,param_7,param_6,local_res8,local_48,param_4);
     if (local_res8[0] < local_48[0]) {
-      piVar7 = &p_Var4->nCatches;
+      piVar6 = &p_Var4->nCatches;
       do {
-        if ((((_s_TryBlockMapEntry *)(piVar7 + -3))->tryLow <= param_6) && (param_6 <= piVar7[-2]))
+        if ((((_s_TryBlockMapEntry *)(piVar6 + -3))->tryLow <= param_6) && (param_6 <= piVar6[-2]))
         {
-          uVar5 = _GetImageBase();
-          if (*(int *)((uVar5 - 0x10) + (longlong)piVar7[1] + (longlong)*piVar7 * 0x14) == 0) {
-            lVar6 = 0;
+          lVar5 = _GetImageBase();
+          if (*(int *)(lVar5 + -0x10 + (longlong)piVar6[1] + (longlong)*piVar6 * 0x14) == 0) {
+            lVar5 = 0;
           }
           else {
-            uVar5 = _GetImageBase();
-            iVar1 = *(int *)((uVar5 - 0x10) + (longlong)piVar7[1] + (longlong)*piVar7 * 0x14);
-            uVar5 = _GetImageBase();
-            lVar6 = uVar5 + (longlong)iVar1;
+            lVar5 = _GetImageBase();
+            iVar1 = *(int *)(lVar5 + -0x10 + (longlong)piVar6[1] + (longlong)*piVar6 * 0x14);
+            lVar5 = _GetImageBase();
+            lVar5 = lVar5 + iVar1;
           }
-          if (lVar6 != 0) {
-            uVar5 = _GetImageBase();
-            if (*(int *)((uVar5 - 0x10) + (longlong)piVar7[1] + (longlong)*piVar7 * 0x14) == 0) {
-              lVar6 = 0;
+          if (lVar5 != 0) {
+            lVar5 = _GetImageBase();
+            if (*(int *)(lVar5 + -0x10 + (longlong)piVar6[1] + (longlong)*piVar6 * 0x14) == 0) {
+              lVar5 = 0;
             }
             else {
-              uVar5 = _GetImageBase();
-              iVar1 = *(int *)((uVar5 - 0x10) + (longlong)piVar7[1] + (longlong)*piVar7 * 0x14);
-              uVar5 = _GetImageBase();
-              lVar6 = uVar5 + (longlong)iVar1;
+              lVar5 = _GetImageBase();
+              iVar1 = *(int *)(lVar5 + -0x10 + (longlong)piVar6[1] + (longlong)*piVar6 * 0x14);
+              lVar5 = _GetImageBase();
+              lVar5 = lVar5 + iVar1;
             }
-            if (*(char *)(lVar6 + 0x10) != '\0') goto LAB_1403b9ac6;
+            if (*(char *)(lVar5 + 0x10) != '\0') goto LAB_1403b9ac6;
           }
-          uVar5 = _GetImageBase();
-          if ((*(byte *)((uVar5 - 0x14) + (longlong)piVar7[1] + (longlong)*piVar7 * 0x14) & 0x40) ==
+          lVar5 = _GetImageBase();
+          if ((*(byte *)(lVar5 + -0x14 + (longlong)piVar6[1] + (longlong)*piVar6 * 0x14) & 0x40) ==
               0) {
-            uVar5 = _GetImageBase();
+            lVar5 = _GetImageBase();
             CatchIt(param_1,param_2,param_3,param_4,param_5,
                     (_s_HandlerType *)
-                    (uVar5 + (longlong)(*piVar7 + -1) * 0x14 + (longlong)piVar7[1]),
-                    (_s_CatchableType *)0x0,(_s_TryBlockMapEntry *)(piVar7 + -3),param_7,param_8,
+                    (lVar5 + (longlong)(*piVar6 + -1) * 0x14 + (longlong)piVar6[1]),
+                    (_s_CatchableType *)0x0,(_s_TryBlockMapEntry *)(piVar6 + -3),param_7,param_8,
                     '\x01','\0');
           }
         }
 LAB_1403b9ac6:
         local_res8[0] = local_res8[0] + 1;
-        piVar7 = piVar7 + 5;
+        piVar6 = piVar6 + 5;
       } while (local_res8[0] < local_48[0]);
     }
   }
@@ -390,83 +378,95 @@ LAB_1403b9ac6:
 
 // 1403BA4BC  __TypeMatch  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/frame.cpp:910)
 
-int __cdecl __TypeMatch(_s_HandlerType *param_1,_s_CatchableType *param_2,_s_ThrowInfo *param_3)
+/* Library Function - Single Match
+    __TypeMatch
+   
+   Library: Visual Studio 2012 Release */
+
+undefined8 __TypeMatch(byte *param_1,byte *param_2,byte *param_3)
 
 {
-  int extraout_EAX;
-  ulong64 uVar1;
+  int iVar1;
   longlong lVar2;
   longlong lVar3;
-  int iVar4;
+  longlong lVar4;
   
-  iVar4 = param_1->dispType;
-  lVar3 = 0;
-  lVar2 = lVar3;
-  if (iVar4 != 0) {
-    uVar1 = _GetImageBase();
-    lVar2 = (longlong)iVar4 + uVar1;
+  iVar1 = *(int *)(param_1 + 4);
+  lVar4 = 0;
+  lVar2 = lVar4;
+  if (iVar1 != 0) {
+    lVar2 = _GetImageBase();
+    lVar2 = iVar1 + lVar2;
   }
   if (lVar2 != 0) {
-    if (iVar4 == 0) {
-      iVar4 = 0;
-      lVar2 = lVar3;
+    if (iVar1 == 0) {
+      iVar1 = 0;
+      lVar2 = lVar4;
     }
     else {
-      iVar4 = param_1->dispType;
-      uVar1 = _GetImageBase();
-      lVar2 = (longlong)iVar4 + uVar1;
+      iVar1 = *(int *)(param_1 + 4);
+      lVar2 = _GetImageBase();
+      lVar2 = iVar1 + lVar2;
     }
     if (*(char *)(lVar2 + 0x10) != '\0') {
-      lVar2 = lVar3;
-      if (iVar4 != 0) {
-        uVar1 = _GetImageBase();
-        lVar2 = uVar1 + (longlong)param_1->dispType;
+      lVar2 = lVar4;
+      if (iVar1 != 0) {
+        lVar2 = _GetImageBase();
+        lVar2 = lVar2 + *(int *)(param_1 + 4);
       }
-      uVar1 = _GetThrowImageBase();
-      if (lVar2 != uVar1 + (longlong)param_2->pType) {
-        if (param_1->dispType != 0) {
-          _GetImageBase();
+      lVar3 = _GetThrowImageBase();
+      if (lVar2 != lVar3 + *(int *)(param_2 + 4)) {
+        if (*(int *)(param_1 + 4) != 0) {
+          lVar4 = _GetImageBase();
+          lVar4 = lVar4 + *(int *)(param_1 + 4);
         }
-        _GetThrowImageBase();
-        strcmp();
-        if (extraout_EAX != 0) {
+        lVar2 = _GetThrowImageBase();
+        iVar1 = strcmp((char *)(lVar4 + 0x10),
+                       (char *)((longlong)*(int *)(param_2 + 4) + 0x10 + lVar2));
+        if (iVar1 != 0) {
           return 0;
         }
       }
-      if ((((((param_2->properties & 2) == 0) || ((param_1->adjectives & 8) != 0)) &&
-           (((param_3->attributes & 1) == 0 || ((param_1->adjectives & 1) != 0)))) &&
-          (((param_3->attributes & 4) == 0 || ((param_1->adjectives & 4) != 0)))) &&
-         (((param_3->attributes & 2) == 0 || (lVar3 = 0, (param_1->adjectives & 2) != 0)))) {
-        lVar3 = 1;
+      if (((*param_2 & 2) != 0) && ((*param_1 & 8) == 0)) {
+        return 0;
       }
-      return (int)lVar3;
+      if (((*param_3 & 1) != 0) && ((*param_1 & 1) == 0)) {
+        return 0;
+      }
+      if (((*param_3 & 4) != 0) && ((*param_1 & 4) == 0)) {
+        return 0;
+      }
+      if (((*param_3 & 2) != 0) && ((*param_1 & 2) == 0)) {
+        return 0;
+      }
+      return 1;
     }
   }
   return 1;
 }
 
 
-// 1403BA0B0  __FrameUnwindFilter  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/frame.cpp:946)
+// 1403BA0B0  FUN_1403ba0b0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/frame.cpp:946)
 
-int __cdecl __FrameUnwindFilter(_EXCEPTION_POINTERS *param_1)
+undefined8 FUN_1403ba0b0(undefined8 *param_1)
 
 {
-  _EXCEPTION_RECORD *p_Var1;
-  _tiddata *p_Var2;
+  int *piVar1;
+  _ptiddata p_Var2;
   
-  p_Var1 = param_1->ExceptionRecord;
-  if ((p_Var1->ExceptionCode == 0xe0434352) || (p_Var1->ExceptionCode == 0xe0434f4d)) {
+  piVar1 = (int *)*param_1;
+  if ((*piVar1 == -0x1fbcbcae) || (*piVar1 == -0x1fbcb0b3)) {
     p_Var2 = _getptd();
     if (0 < p_Var2->_ProcessingThrow) {
       p_Var2 = _getptd();
       p_Var2->_ProcessingThrow = p_Var2->_ProcessingThrow + -1;
     }
   }
-  else if (p_Var1->ExceptionCode == 0xe06d7363) {
+  else if (*piVar1 == -0x1f928c9d) {
     p_Var2 = _getptd();
     p_Var2->_ProcessingThrow = 0;
                     /* WARNING: Subroutine does not return */
-    terminate();
+    FUN_1403ba72c();
   }
   return 0;
 }
@@ -474,18 +474,21 @@ int __cdecl __FrameUnwindFilter(_EXCEPTION_POINTERS *param_1)
 
 // 1403BA104  __FrameUnwindToState  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/frame.cpp:1017)
 
-void __cdecl
-__FrameUnwindToState
-          (ulong64 *param_1,_xDISPATCHER_CONTEXT *param_2,_s_FuncInfo *param_3,int param_4)
+/* Library Function - Single Match
+    __FrameUnwindToState
+   
+   Library: Visual Studio 2012 Release */
+
+void __FrameUnwindToState
+               (__uint64 *param_1,_xDISPATCHER_CONTEXT *param_2,_s_FuncInfo *param_3,int param_4)
 
 {
   int iVar1;
   int iVar2;
-  ulong64 uVar3;
-  _tiddata *p_Var4;
-  ulong64 uVar5;
+  undefined8 uVar3;
+  _ptiddata p_Var4;
+  longlong lVar5;
   longlong lVar6;
-  longlong lVar7;
   
   uVar3 = _GetImageBase();
   iVar2 = __GetCurrentState(param_1,param_2,param_3);
@@ -493,30 +496,34 @@ __FrameUnwindToState
   p_Var4->_ProcessingThrow = p_Var4->_ProcessingThrow + 1;
   while ((iVar2 != -1 && (param_4 < iVar2))) {
     if ((iVar2 < 0) || (param_3->maxState <= iVar2)) {
-                    /* WARNING: Subroutine does not return */
       _inconsistency();
     }
-    lVar7 = (longlong)iVar2;
-    uVar5 = _GetImageBase();
-    iVar2 = *(int *)((longlong)param_3->dispUnwindMap + uVar5 + lVar7 * 8);
-    uVar5 = _GetImageBase();
-    if (*(int *)((longlong)param_3->dispUnwindMap + 4 + uVar5 + lVar7 * 8) == 0) {
-      lVar6 = 0;
+    lVar6 = (longlong)iVar2;
+    lVar5 = _GetImageBase();
+    iVar2 = *(int *)((longlong)(int)param_3->dispUnwindMap + lVar5 + lVar6 * 8);
+    lVar5 = _GetImageBase();
+    if (*(int *)((longlong)(int)param_3->dispUnwindMap + 4 + lVar5 + lVar6 * 8) == 0) {
+      lVar5 = 0;
     }
     else {
-      uVar5 = _GetImageBase();
-      iVar1 = *(int *)((longlong)param_3->dispUnwindMap + 4 + uVar5 + lVar7 * 8);
-      uVar5 = _GetImageBase();
-      lVar6 = uVar5 + (longlong)iVar1;
+      lVar5 = _GetImageBase();
+      iVar1 = *(int *)((longlong)(int)param_3->dispUnwindMap + 4 + lVar5 + lVar6 * 8);
+      lVar5 = _GetImageBase();
+      lVar5 = lVar5 + iVar1;
     }
-    if (lVar6 != 0) {
+    if (lVar5 != 0) {
       __SetState(param_1,param_2,param_3,iVar2);
-      uVar5 = _GetImageBase();
-      if (*(int *)((longlong)param_3->dispUnwindMap + 4 + uVar5 + lVar7 * 8) != 0) {
-        _GetImageBase();
-        _GetImageBase();
+      lVar5 = _GetImageBase();
+      if (*(int *)((longlong)(int)param_3->dispUnwindMap + 4 + lVar5 + lVar6 * 8) == 0) {
+        lVar5 = 0;
       }
-      _CallSettingFrame();
+      else {
+        lVar5 = _GetImageBase();
+        iVar1 = *(int *)((longlong)(int)param_3->dispUnwindMap + 4 + lVar5 + lVar6 * 8);
+        lVar5 = _GetImageBase();
+        lVar5 = lVar5 + iVar1;
+      }
+      _CallSettingFrame(lVar5,param_1,0x103);
       _SetImageBase(uVar3);
     }
   }
@@ -526,7 +533,6 @@ __FrameUnwindToState
     p_Var4->_ProcessingThrow = p_Var4->_ProcessingThrow + -1;
   }
   if ((iVar2 != -1) && (param_4 < iVar2)) {
-                    /* WARNING: Subroutine does not return */
     _inconsistency();
   }
   __SetState(param_1,param_2,param_3,iVar2);
@@ -534,22 +540,22 @@ __FrameUnwindToState
 }
 
 
-// 140480F72  __FrameUnwindToState$filt$0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/frame.cpp:1068)
+// 140480F72  FUN_140480f72  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/frame.cpp:1068)
 
-void __FrameUnwindToState_filt_0(_EXCEPTION_POINTERS *param_1)
+void FUN_140480f72(void)
 
 {
-  __FrameUnwindFilter(param_1);
+  FUN_1403ba0b0();
   return;
 }
 
 
-// 140480F88  __FrameUnwindToState$fin$1  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/frame.cpp:1074)
+// 140480F88  FUN_140480f88  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/frame.cpp:1074)
 
-void __FrameUnwindToState_fin_1(void)
+void FUN_140480f88(void)
 
 {
-  _tiddata *p_Var1;
+  _ptiddata p_Var1;
   
   p_Var1 = _getptd();
   if (0 < p_Var1->_ProcessingThrow) {
@@ -562,84 +568,96 @@ void __FrameUnwindToState_fin_1(void)
 
 // 1403B9318  CatchIt  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/frame.cpp:1134)
 
+/* Library Function - Single Match
+    void __cdecl CatchIt(struct EHExceptionRecord * __ptr64,unsigned __int64 * __ptr64,struct
+   _CONTEXT * __ptr64,struct _xDISPATCHER_CONTEXT * __ptr64,struct _s_FuncInfo const *
+   __ptr64,struct _s_HandlerType const * __ptr64,struct _s_CatchableType const * __ptr64,struct
+   _s_TryBlockMapEntry const * __ptr64,int,unsigned __int64 * __ptr64,unsigned char,unsigned char)
+   
+   Library: Visual Studio 2012 Release */
+
 void __cdecl
-CatchIt(EHExceptionRecord *param_1,ulong64 *param_2,_CONTEXT *param_3,_xDISPATCHER_CONTEXT *param_4,
-       _s_FuncInfo *param_5,_s_HandlerType *param_6,_s_CatchableType *param_7,
-       _s_TryBlockMapEntry *param_8,int param_9,ulong64 *param_10,uchar param_11,uchar param_12)
+CatchIt(EHExceptionRecord *param_1,__uint64 *param_2,_CONTEXT *param_3,_xDISPATCHER_CONTEXT *param_4
+       ,_s_FuncInfo *param_5,_s_HandlerType *param_6,_s_CatchableType *param_7,
+       _s_TryBlockMapEntry *param_8,int param_9,__uint64 *param_10,uchar param_11,uchar param_12)
 
 {
-  ulong64 *puVar1;
-  ulong64 uVar2;
-  ulong64 local_res10;
+  __uint64 *p_Var1;
+  longlong lVar2;
+  __uint64 local_res10;
   
-  puVar1 = _GetEstablisherFrame(param_2,param_4,param_5,&local_res10);
+  p_Var1 = _GetEstablisherFrame(param_2,param_4,param_5,&local_res10);
   if (param_7 != (_s_CatchableType *)0x0) {
-    __BuildCatchObject(param_1,puVar1,param_6,param_7);
+    __BuildCatchObject(param_1,p_Var1,param_6);
   }
-  uVar2 = _GetImageBase();
-  _UnwindNestedFrames(param_2,param_1,param_3,puVar1,
-                      (void *)(uVar2 + (longlong)param_6->dispOfHandler),param_8->tryLow,param_5,
-                      param_4,param_12);
+  lVar2 = _GetImageBase();
+  FUN_1403aa7a0(param_2,param_1,param_3,p_Var1,lVar2 + (int)param_6->dispOfHandler,param_8->tryLow,
+                param_5,param_4,param_12);
   return;
 }
 
 
 // 1403B9EAC  __CxxCallCatchBlock  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/frame.cpp:1222)
 
-void * __cdecl __CxxCallCatchBlock(_EXCEPTION_RECORD *param_1)
+/* Library Function - Single Match
+    __CxxCallCatchBlock
+   
+   Library: Visual Studio 2012 Release */
+
+undefined8 __CxxCallCatchBlock(longlong param_1)
 
 {
   void *pvVar1;
   void *pvVar2;
-  EHExceptionRecord *pEVar3;
-  ulong64 uVar4;
+  int *piVar3;
+  longlong lVar4;
   void *pvVar5;
   longlong *plVar6;
   int iVar7;
-  _tiddata *p_Var8;
-  FrameInfo *pFVar9;
-  void *extraout_RAX;
-  FrameInfo local_50 [3];
+  _ptiddata p_Var8;
+  undefined8 uVar9;
+  undefined8 uVar10;
+  undefined1 local_50 [24];
   
   p_Var8 = _getptd();
   pvVar1 = p_Var8->_curcontext;
   p_Var8 = _getptd();
   pvVar2 = p_Var8->_curexception;
-  pEVar3 = (EHExceptionRecord *)param_1->ExceptionInformation[6];
-  uVar4 = param_1->ExceptionInformation[5];
-  pvVar5 = (void *)param_1->ExceptionInformation[4];
-  plVar6 = (longlong *)param_1->ExceptionInformation[1];
+  piVar3 = *(int **)(param_1 + 0x50);
+  lVar4 = *(longlong *)(param_1 + 0x48);
+  pvVar5 = *(void **)(param_1 + 0x40);
+  uVar10 = *(undefined8 *)(param_1 + 0x30);
+  plVar6 = *(longlong **)(param_1 + 0x28);
   p_Var8 = _getptd();
-  p_Var8->_curexception = pEVar3;
+  p_Var8->_curexception = piVar3;
   p_Var8 = _getptd();
   p_Var8->_curcontext = pvVar5;
   p_Var8 = _getptd();
-  pFVar9 = _CreateFrameInfo(local_50,*(void **)((longlong)p_Var8->_curexception + 0x28));
-  if (param_1->ExceptionInformation[7] != 0) {
+  uVar9 = _CreateFrameInfo(local_50,*(undefined8 *)((longlong)p_Var8->_curexception + 0x28));
+  if (*(longlong *)(param_1 + 0x58) != 0) {
     _getptd();
   }
-  _CallSettingFrame();
-  _FindAndUnlinkFrame(pFVar9);
-  if ((((pEVar3->ExceptionCode == 0xe06d7363) && (pEVar3->NumberParameters == 4)) &&
-      ((pEVar3->params).magicNumber + 0xe66cfae0 < 3)) &&
-     (iVar7 = _IsExceptionObjectToBeDestroyed((pEVar3->params).pExceptionObject), iVar7 != 0)) {
-    __DestructExceptionObject(pEVar3,'\x01');
+  uVar10 = _CallSettingFrame(uVar10,plVar6,0x100);
+  _FindAndUnlinkFrame(uVar9);
+  if ((((*piVar3 == -0x1f928c9d) && (piVar3[6] == 4)) && (piVar3[8] + 0xe66cfae0U < 3)) &&
+     (iVar7 = _IsExceptionObjectToBeDestroyed(*(undefined8 *)(piVar3 + 10)), iVar7 != 0)) {
+    __DestructExceptionObject(piVar3,1);
   }
   p_Var8 = _getptd();
   p_Var8->_curexception = pvVar2;
   p_Var8 = _getptd();
   p_Var8->_curcontext = pvVar1;
-  *(undefined8 *)((longlong)*(int *)(uVar4 + 0x1c) + *plVar6) = 0xfffffffffffffffe;
-  return extraout_RAX;
+  *(undefined8 *)((longlong)*(int *)(lVar4 + 0x1c) + *plVar6) = 0xfffffffffffffffe;
+  return uVar10;
 }
 
 
-// 140480DE8  __CxxCallCatchBlock$filt$0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/frame.cpp:1267)
+// 140480DE8  FUN_140480de8  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/frame.cpp:1267)
 
-undefined4 __CxxCallCatchBlock_filt_0(undefined8 param_1,longlong param_2)
+undefined4 FUN_140480de8(undefined8 param_1,longlong param_2)
 
 {
-  _tiddata *p_Var1;
+  _ptiddata p_Var1;
   
   *(undefined8 *)(param_2 + 0x70) = param_1;
   *(undefined8 *)(param_2 + 0x68) = param_1;
@@ -672,22 +690,22 @@ undefined4 __CxxCallCatchBlock_filt_0(undefined8 param_1,longlong param_2)
 }
 
 
-// 140480EDC  __CxxCallCatchBlock$fin$1  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/frame.cpp:1282)
+// 140480EDC  FUN_140480edc  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/frame.cpp:1282)
 
-void __CxxCallCatchBlock_fin_1(undefined8 param_1,longlong param_2)
+void FUN_140480edc(undefined8 param_1,longlong param_2)
 
 {
-  EHExceptionRecord *pEVar1;
+  int *piVar1;
   int iVar2;
-  _tiddata *p_Var3;
+  _ptiddata p_Var3;
   
-  _FindAndUnlinkFrame(*(FrameInfo **)(param_2 + 0x38));
+  _FindAndUnlinkFrame(*(undefined8 *)(param_2 + 0x38));
   if ((((*(int *)(param_2 + 0x20) == 0) &&
-       (pEVar1 = *(EHExceptionRecord **)(param_2 + 0xd8), pEVar1->ExceptionCode == 0xe06d7363)) &&
-      (pEVar1->NumberParameters == 4)) && ((pEVar1->params).magicNumber + 0xe66cfae0 < 3)) {
-    iVar2 = _IsExceptionObjectToBeDestroyed((pEVar1->params).pExceptionObject);
+       (piVar1 = *(int **)(param_2 + 0xd8), *piVar1 == -0x1f928c9d)) && (piVar1[6] == 4)) &&
+     (piVar1[8] + 0xe66cfae0U < 3)) {
+    iVar2 = _IsExceptionObjectToBeDestroyed(*(undefined8 *)(piVar1 + 10));
     if (iVar2 != 0) {
-      __DestructExceptionObject(pEVar1,'\x01');
+      __DestructExceptionObject(piVar1,1);
     }
   }
   p_Var3 = _getptd();
@@ -700,132 +718,136 @@ void __CxxCallCatchBlock_fin_1(undefined8 param_1,longlong param_2)
 
 // 1403B9CAC  __BuildCatchObjectHelper  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/frame.cpp:1495)
 
-int __cdecl
-__BuildCatchObjectHelper
-          (EHExceptionRecord *param_1,void *param_2,_s_HandlerType *param_3,
-          _s_CatchableType *param_4)
+/* Library Function - Single Match
+    __BuildCatchObjectHelper
+   
+   Library: Visual Studio 2012 Release */
+
+char __BuildCatchObjectHelper(longlong param_1,longlong *param_2,uint *param_3,byte *param_4)
 
 {
-  _func___cdecl_long64 *p_Var1;
+  uint uVar1;
   int iVar2;
-  ulong64 uVar3;
-  void *pvVar4;
-  _func___cdecl_long64 *p_Var5;
-  _func___cdecl_long64 *p_Var6;
-  _func___cdecl_long64 *p_Var7;
+  longlong lVar3;
+  longlong lVar4;
+  void *_Src;
   
-  p_Var6 = (_func___cdecl_long64 *)0x0;
-  p_Var7 = (_func___cdecl_long64 *)0x0;
-  iVar2 = param_3->dispType;
-  p_Var5 = p_Var6;
-  if (iVar2 != 0) {
-    uVar3 = _GetImageBase();
-    p_Var5 = (_func___cdecl_long64 *)((longlong)iVar2 + uVar3);
+  lVar4 = 0;
+  uVar1 = param_3[1];
+  lVar3 = lVar4;
+  if (uVar1 != 0) {
+    lVar3 = _GetImageBase();
+    lVar3 = (int)uVar1 + lVar3;
   }
-  if (p_Var5 == (_func___cdecl_long64 *)0x0) {
-    return 0;
-  }
-  p_Var5 = p_Var6;
-  if (iVar2 != 0) {
-    uVar3 = _GetImageBase();
-    p_Var5 = (_func___cdecl_long64 *)(uVar3 + (longlong)param_3->dispType);
-  }
-  if (p_Var5[0x10] == (_func___cdecl_long64)0x0) {
-    return 0;
-  }
-  if ((param_3->dispCatchObj == 0) && ((param_3->adjectives & 0x80000000) == 0)) {
-    return 0;
-  }
-  if ((param_3->adjectives & 0x80000000) == 0) {
-    param_2 = (void *)((longlong)param_3->dispCatchObj + *(longlong *)param_2);
-  }
-  if ((param_3->adjectives & 8) == 0) {
-    if ((param_4->properties & 1) == 0) {
-      p_Var5 = p_Var6;
-      if (param_4->copyFunction != 0) {
-        uVar3 = _GetThrowImageBase();
-        p_Var5 = (_func___cdecl_long64 *)(uVar3 + (longlong)param_4->copyFunction);
+  if (lVar3 != 0) {
+    lVar3 = lVar4;
+    if (uVar1 != 0) {
+      lVar3 = _GetImageBase();
+      lVar3 = lVar3 + (int)param_3[1];
+    }
+    if ((*(char *)(lVar3 + 0x10) != '\0') && ((param_3[2] != 0 || ((*param_3 & 0x80000000) != 0))))
+    {
+      if ((*param_3 & 0x80000000) == 0) {
+        param_2 = (longlong *)((longlong)(int)param_3[2] + *param_2);
       }
-      p_Var1 = (param_1->params).pExceptionObject;
-      if (p_Var5 != (_func___cdecl_long64 *)0x0) {
-        iVar2 = _ValidateExecute(p_Var1);
-        if ((iVar2 != 0) && (iVar2 = _ValidateExecute(param_2), iVar2 != 0)) {
-          if (param_4->copyFunction != 0) {
-            uVar3 = _GetThrowImageBase();
-            p_Var6 = (_func___cdecl_long64 *)(uVar3 + (longlong)param_4->copyFunction);
+      if ((*param_3 & 8) == 0) {
+        if ((*param_4 & 1) == 0) {
+          if (*(int *)(param_4 + 0x18) != 0) {
+            lVar4 = _GetThrowImageBase();
+            lVar4 = lVar4 + *(int *)(param_4 + 0x18);
           }
-          iVar2 = _ValidateExecute(p_Var6);
-          if (iVar2 != 0) {
-            p_Var7 = (_func___cdecl_long64 *)(ulonglong)(((param_4->properties & 4) != 0) + 1);
-            goto LAB_1403b9e83;
+          if (lVar4 == 0) {
+            iVar2 = FID_conflict__ValidateRead(*(undefined8 *)(param_1 + 0x28),1);
+            if ((iVar2 != 0) && (iVar2 = FID_conflict__ValidateRead(param_2,1), iVar2 != 0)) {
+              iVar2 = *(int *)(param_4 + 0x14);
+              _Src = (void *)__AdjustPointer(*(undefined8 *)(param_1 + 0x28),param_4 + 8);
+              memcpy(param_2,_Src,(longlong)iVar2);
+              return '\0';
+            }
+          }
+          else {
+            iVar2 = FID_conflict__ValidateRead(*(undefined8 *)(param_1 + 0x28),1);
+            if ((iVar2 != 0) && (iVar2 = FID_conflict__ValidateRead(param_2,1), iVar2 != 0)) {
+              if (*(int *)(param_4 + 0x18) != 0) {
+                _GetThrowImageBase();
+              }
+              iVar2 = FID_conflict__ValidateRead();
+              if (iVar2 != 0) {
+                return ((*param_4 & 4) != 0) + '\x01';
+              }
+            }
           }
         }
-LAB_1403b9e7d:
-                    /* WARNING: Subroutine does not return */
-        _inconsistency();
+        else {
+          iVar2 = FID_conflict__ValidateRead(*(undefined8 *)(param_1 + 0x28),1);
+          if ((iVar2 != 0) && (iVar2 = FID_conflict__ValidateRead(param_2,1), iVar2 != 0)) {
+            memcpy(param_2,*(void **)(param_1 + 0x28),(longlong)*(int *)(param_4 + 0x14));
+            if (*(int *)(param_4 + 0x14) != 8) {
+              return '\0';
+            }
+            if (*param_2 == 0) {
+              return '\0';
+            }
+            lVar3 = *param_2;
+            goto LAB_1403b9d72;
+          }
+        }
       }
-      iVar2 = _ValidateExecute(p_Var1);
-      if ((iVar2 == 0) || (iVar2 = _ValidateExecute(param_2), iVar2 == 0)) goto LAB_1403b9e7d;
-      __AdjustPointer((param_1->params).pExceptionObject,&param_4->thisDisplacement);
-      memcpy();
-      goto LAB_1403b9e83;
+      else {
+        iVar2 = FID_conflict__ValidateRead(*(undefined8 *)(param_1 + 0x28),1);
+        if ((iVar2 != 0) && (iVar2 = FID_conflict__ValidateRead(param_2,1), iVar2 != 0)) {
+          lVar3 = *(longlong *)(param_1 + 0x28);
+          *param_2 = lVar3;
+LAB_1403b9d72:
+          lVar3 = __AdjustPointer(lVar3,param_4 + 8);
+          *param_2 = lVar3;
+          return '\0';
+        }
+      }
+      _inconsistency();
+      return '\0';
     }
-    iVar2 = _ValidateExecute((param_1->params).pExceptionObject);
-    if ((iVar2 == 0) || (iVar2 = _ValidateExecute(param_2), iVar2 == 0)) goto LAB_1403b9e7d;
-    memcpy();
-    p_Var7 = p_Var6;
-    if ((param_4->sizeOrOffset != 8) || (*(longlong *)param_2 == 0)) goto LAB_1403b9e83;
-    pvVar4 = *(void **)param_2;
   }
-  else {
-    iVar2 = _ValidateExecute((param_1->params).pExceptionObject);
-    if ((iVar2 == 0) || (iVar2 = _ValidateExecute(param_2), iVar2 == 0)) goto LAB_1403b9e7d;
-    pvVar4 = (param_1->params).pExceptionObject;
-    *(void **)param_2 = pvVar4;
-  }
-  pvVar4 = __AdjustPointer(pvVar4,&param_4->thisDisplacement);
-  *(void **)param_2 = pvVar4;
-  p_Var7 = p_Var6;
-LAB_1403b9e83:
-  return (int)p_Var7;
+  return '\0';
 }
 
 
 // 1403B9BF4  __BuildCatchObject  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/frame.cpp:1626)
 
-void __cdecl
-__BuildCatchObject(EHExceptionRecord *param_1,void *param_2,_s_HandlerType *param_3,
-                  _s_CatchableType *param_4)
+/* Library Function - Single Match
+    __BuildCatchObject
+   
+   Library: Visual Studio 2012 Release */
+
+void __BuildCatchObject(longlong param_1,longlong *param_2,uint *param_3,longlong param_4)
 
 {
   int iVar1;
-  ulong64 uVar2;
-  void *pvVar3;
+  longlong lVar2;
+  undefined8 uVar3;
   code *pcVar4;
-  void *pvVar5;
   
-  pvVar5 = param_2;
-  if ((param_3->adjectives & 0x80000000) == 0) {
-    pvVar5 = (void *)((longlong)param_3->dispCatchObj + *(longlong *)param_2);
+  if ((*param_3 & 0x80000000) == 0) {
+    param_2 = (longlong *)((longlong)(int)param_3[2] + *param_2);
   }
-  iVar1 = __BuildCatchObjectHelper(param_1,param_2,param_3,param_4);
+  iVar1 = __BuildCatchObjectHelper();
   if (iVar1 == 1) {
     pcVar4 = (code *)0x0;
-    if (param_4->copyFunction != 0) {
-      uVar2 = _GetThrowImageBase();
-      pcVar4 = (code *)((longlong)param_4->copyFunction + uVar2);
+    if (*(int *)(param_4 + 0x18) != 0) {
+      lVar2 = _GetThrowImageBase();
+      pcVar4 = (code *)(*(int *)(param_4 + 0x18) + lVar2);
     }
-    pvVar3 = __AdjustPointer((param_1->params).pExceptionObject,&param_4->thisDisplacement);
-    (*pcVar4)(pvVar5,pvVar3);
+    uVar3 = __AdjustPointer(*(undefined8 *)(param_1 + 0x28),param_4 + 8);
+    (*pcVar4)(param_2,uVar3);
   }
   else if (iVar1 == 2) {
     pcVar4 = (code *)0x0;
-    if (param_4->copyFunction != 0) {
-      uVar2 = _GetThrowImageBase();
-      pcVar4 = (code *)(uVar2 + (longlong)param_4->copyFunction);
+    if (*(int *)(param_4 + 0x18) != 0) {
+      lVar2 = _GetThrowImageBase();
+      pcVar4 = (code *)(lVar2 + *(int *)(param_4 + 0x18));
     }
-    pvVar3 = __AdjustPointer((param_1->params).pExceptionObject,&param_4->thisDisplacement);
-    (*pcVar4)(pvVar5,pvVar3,1);
+    uVar3 = __AdjustPointer(*(undefined8 *)(param_1 + 0x28),param_4 + 8);
+    (*pcVar4)(param_2,uVar3,1);
   }
   return;
 }
@@ -833,34 +855,37 @@ __BuildCatchObject(EHExceptionRecord *param_1,void *param_2,_s_HandlerType *para
 
 // 1403B9238  __DestructExceptionObject  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/frame.cpp:1699)
 
-void __cdecl __DestructExceptionObject(EHExceptionRecord *param_1,uchar param_2)
+/* Library Function - Single Match
+    __DestructExceptionObject
+   
+   Library: Visual Studio 2012 Release */
+
+void __DestructExceptionObject(int *param_1)
 
 {
-  _s_ThrowInfo *p_Var1;
-  longlong *plVar2;
+  byte *pbVar1;
   
-  if ((((param_1 != (EHExceptionRecord *)0x0) && (param_1->ExceptionCode == 0xe06d7363)) &&
-      (param_1->NumberParameters == 4)) &&
-     (((param_1->params).magicNumber + 0xe66cfae0 < 3 &&
-      (p_Var1 = (param_1->params).pThrowInfo, p_Var1 != (_s_ThrowInfo *)0x0)))) {
-    if (p_Var1->pmfnUnwind == 0) {
-      if (((p_Var1->attributes & 0x10) != 0) &&
-         (plVar2 = *(longlong **)(param_1->params).pExceptionObject, plVar2 != (longlong *)0x0)) {
-        (**(code **)(*plVar2 + 0x10))();
+  if ((((param_1 != (int *)0x0) && (*param_1 == -0x1f928c9d)) && (param_1[6] == 4)) &&
+     ((param_1[8] + 0xe66cfae0U < 3 && (pbVar1 = *(byte **)(param_1 + 0xc), pbVar1 != (byte *)0x0)))
+     ) {
+    if (*(int *)(pbVar1 + 4) == 0) {
+      if (((*pbVar1 & 0x10) != 0) && ((longlong *)**(longlong **)(param_1 + 10) != (longlong *)0x0))
+      {
+        (**(code **)(*(longlong *)**(longlong **)(param_1 + 10) + 0x10))();
       }
     }
     else {
-      (*(code *)((longlong)(param_1->params).pThrowImageBase + (longlong)p_Var1->pmfnUnwind))
-                ((param_1->params).pExceptionObject);
+      (*(code *)(*(longlong *)(param_1 + 0xe) + (longlong)*(int *)(pbVar1 + 4)))
+                (*(undefined8 *)(param_1 + 10));
     }
   }
   return;
 }
 
 
-// 140480F5A  __DestructExceptionObject$filt$0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/frame.cpp:1726)
+// 140480F5A  FUN_140480f5a  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/frame.cpp:1726)
 
-bool __DestructExceptionObject_filt_0(undefined8 param_1,longlong param_2)
+bool FUN_140480f5a(undefined8 param_1,longlong param_2)
 
 {
   return *(char *)(param_2 + 0x38) != '\0';
@@ -869,94 +894,98 @@ bool __DestructExceptionObject_filt_0(undefined8 param_1,longlong param_2)
 
 // 1403B9BD0  __AdjustPointer  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/frame.cpp:1760)
 
-void * __cdecl __AdjustPointer(void *param_1,PMD *param_2)
+/* Library Function - Single Match
+    __AdjustPointer
+   
+   Library: Visual Studio 2012 Release */
+
+longlong __AdjustPointer(longlong param_1,int *param_2)
 
 {
-  void *pvVar1;
+  longlong lVar1;
   
-  pvVar1 = (void *)((longlong)param_2->mdisp + (longlong)param_1);
-  if (-1 < param_2->pdisp) {
-    pvVar1 = (void *)((longlong)pvVar1 +
-                     (longlong)
-                     *(int *)((longlong)param_2->vdisp +
-                             *(longlong *)((longlong)param_2->pdisp + (longlong)param_1)) +
-                     (longlong)param_2->pdisp);
+  lVar1 = *param_2 + param_1;
+  if (-1 < param_2[1]) {
+    lVar1 = lVar1 + (longlong)*(int *)((longlong)param_2[2] + *(longlong *)(param_2[1] + param_1)) +
+                    (longlong)param_2[1];
   }
-  return pvVar1;
+  return lVar1;
 }
 
 
-// 1403B9AF8  IsInExceptionSpec  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/frame.cpp:2100)
+// 1403B9AF8  FUN_1403b9af8  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/frame.cpp:2100)
 
-uchar __cdecl IsInExceptionSpec(EHExceptionRecord *param_1,_s_ESTypeList *param_2)
+undefined1 FUN_1403b9af8(longlong param_1,int *param_2)
 
 {
   int iVar1;
-  ulong64 uVar2;
-  ulong64 uVar3;
+  longlong lVar2;
+  longlong lVar3;
   int iVar4;
   int iVar5;
-  uchar uVar6;
-  int *piVar7;
+  undefined1 uVar6;
+  undefined1 uVar7;
+  int *piVar8;
   
-  if (param_2 == (_s_ESTypeList *)0x0) {
-                    /* WARNING: Subroutine does not return */
+  if (param_2 == (int *)0x0) {
     _inconsistency();
+                    /* WARNING: Subroutine does not return */
+    FUN_1403ba72c();
   }
   iVar5 = 0;
-  uVar6 = '\0';
-  if (0 < param_2->nCount) {
+  uVar6 = 0;
+  uVar7 = 0;
+  if (0 < *param_2) {
     do {
-      uVar2 = _GetThrowImageBase();
-      piVar7 = (int *)((longlong)((param_1->params).pThrowInfo)->pCatchableTypeArray + 4 + uVar2);
-      uVar2 = _GetThrowImageBase();
-      iVar4 = *(int *)(uVar2 + (longlong)((param_1->params).pThrowInfo)->pCatchableTypeArray);
+      lVar2 = _GetThrowImageBase();
+      piVar8 = (int *)((longlong)*(int *)(*(longlong *)(param_1 + 0x30) + 0xc) + 4 + lVar2);
+      lVar2 = _GetThrowImageBase();
+      iVar4 = *(int *)(lVar2 + *(int *)(*(longlong *)(param_1 + 0x30) + 0xc));
+      uVar6 = uVar7;
       if (0 < iVar4) {
         do {
-          uVar2 = _GetThrowImageBase();
-          iVar1 = *piVar7;
-          uVar3 = _GetImageBase();
-          iVar1 = __TypeMatch((_s_HandlerType *)
-                              ((longlong)param_2->dispTypeArray + uVar3 + (longlong)iVar5 * 0x14),
-                              (_s_CatchableType *)(uVar2 + (longlong)iVar1),
-                              (param_1->params).pThrowInfo);
+          lVar2 = _GetThrowImageBase();
+          iVar1 = *piVar8;
+          lVar3 = _GetImageBase();
+          iVar1 = __TypeMatch((longlong)param_2[1] + lVar3 + (longlong)iVar5 * 0x14,lVar2 + iVar1,
+                              *(undefined8 *)(param_1 + 0x30));
           if (iVar1 != 0) {
-            uVar6 = '\x01';
+            uVar6 = 1;
             break;
           }
           iVar4 = iVar4 + -1;
-          piVar7 = piVar7 + 1;
+          piVar8 = piVar8 + 1;
         } while (0 < iVar4);
       }
       iVar5 = iVar5 + 1;
-    } while (iVar5 < param_2->nCount);
+      uVar7 = uVar6;
+    } while (iVar5 < *param_2);
   }
   return uVar6;
 }
 
 
-// 1403B92A8  bad_exception  (line unknown)
+// 1403B92A8  FUN_1403b92a8  (line unknown)
 
-bad_exception * __thiscall
-std::bad_exception::bad_exception(bad_exception *this,bad_exception *param_1)
+exception * FUN_1403b92a8(exception *param_1,exception *param_2)
 
 {
-  exception::exception((exception *)this,(exception *)param_1);
-  *(undefined ***)this = vftable;
-  return this;
+  std::exception::exception(param_1,param_2);
+  *(undefined ***)param_1 = std::bad_exception::vftable;
+  return param_1;
 }
 
 
-// 1403B92DC  `scalar_deleting_destructor'  (line unknown)
+// 1403B92DC  FUN_1403b92dc  (line unknown)
 
-void * __thiscall std::bad_exception::_scalar_deleting_destructor_(bad_exception *this,uint param_1)
+undefined8 * FUN_1403b92dc(undefined8 *param_1,uint param_2)
 
 {
-  *(undefined ***)this = vftable;
-  exception::~exception((exception *)this);
-  if ((param_1 & 1) != 0) {
-    ::operator_delete(this);
+  *param_1 = std::bad_exception::vftable;
+  FUN_1403b74b0();
+  if ((param_2 & 1) != 0) {
+    free(param_1);
   }
-  return this;
+  return param_1;
 }
 

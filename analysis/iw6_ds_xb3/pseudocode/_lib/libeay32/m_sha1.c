@@ -7,14 +7,14 @@
 void FUN_140403600(longlong param_1,undefined8 param_2)
 
 {
-  SHA1_Final(param_2,*(undefined8 *)(param_1 + 0x18));
+  FUN_14041bf20(param_2,*(undefined8 *)(param_1 + 0x18));
   return;
 }
 
 
-// 140403620  EVP_sha1  (line unknown)
+// 140403620  FUN_140403620  (line unknown)
 
-undefined * EVP_sha1(void)
+undefined * FUN_140403620(void)
 
 {
   return &DAT_140547550;
@@ -28,7 +28,7 @@ undefined * EVP_sha1(void)
 void FUN_140403630(longlong param_1)
 
 {
-  SHA224_Init(*(undefined8 *)(param_1 + 0x18));
+  FUN_14041c0c0(*(undefined8 *)(param_1 + 0x18));
   return;
 }
 
@@ -40,7 +40,7 @@ void FUN_140403630(longlong param_1)
 void FUN_140403650(longlong param_1)
 
 {
-  SHA256_Init(*(undefined8 *)(param_1 + 0x18));
+  FUN_14041c110(*(undefined8 *)(param_1 + 0x18));
   return;
 }
 
@@ -52,7 +52,7 @@ void FUN_140403650(longlong param_1)
 void FUN_140403670(longlong param_1)
 
 {
-  SHA256_Update(*(undefined8 *)(param_1 + 0x18));
+  FUN_14041d1e0(*(undefined8 *)(param_1 + 0x18));
   return;
 }
 
@@ -64,23 +64,23 @@ void FUN_140403670(longlong param_1)
 void FUN_140403690(longlong param_1,undefined8 param_2)
 
 {
-  SHA256_Final(param_2,*(undefined8 *)(param_1 + 0x18));
+  FUN_14041d310(param_2,*(undefined8 *)(param_1 + 0x18));
   return;
 }
 
 
-// 1404036B0  EVP_sha224  (line unknown)
+// 1404036B0  FUN_1404036b0  (line unknown)
 
-undefined * EVP_sha224(void)
+undefined * FUN_1404036b0(void)
 
 {
   return &DAT_1405475c0;
 }
 
 
-// 1404036C0  EVP_sha256  (line unknown)
+// 1404036C0  FUN_1404036c0  (line unknown)
 
-undefined * EVP_sha256(void)
+undefined * FUN_1404036c0(void)
 
 {
   return &DAT_140547630;
@@ -94,7 +94,7 @@ undefined * EVP_sha256(void)
 void FUN_1404036d0(longlong param_1)
 
 {
-  SHA384_Init(*(undefined8 *)(param_1 + 0x18));
+  FUN_14041d650(*(undefined8 *)(param_1 + 0x18));
   return;
 }
 
@@ -106,7 +106,7 @@ void FUN_1404036d0(longlong param_1)
 void FUN_1404036f0(longlong param_1)
 
 {
-  SHA512_Init(*(undefined8 *)(param_1 + 0x18));
+  FUN_14041d6e0(*(undefined8 *)(param_1 + 0x18));
   return;
 }
 
@@ -118,7 +118,7 @@ void FUN_1404036f0(longlong param_1)
 void FUN_140403710(longlong param_1)
 
 {
-  SHA512_Update(*(undefined8 *)(param_1 + 0x18));
+  FUN_14041f3f0(*(undefined8 *)(param_1 + 0x18));
   return;
 }
 
@@ -130,23 +130,23 @@ void FUN_140403710(longlong param_1)
 void FUN_140403730(longlong param_1,undefined8 param_2)
 
 {
-  SHA512_Final(param_2,*(undefined8 *)(param_1 + 0x18));
+  FUN_14041ee30(param_2,*(undefined8 *)(param_1 + 0x18));
   return;
 }
 
 
-// 140403750  EVP_sha384  (line unknown)
+// 140403750  FUN_140403750  (line unknown)
 
-undefined * EVP_sha384(void)
+undefined * FUN_140403750(void)
 
 {
   return &DAT_1405476a0;
 }
 
 
-// 140403760  EVP_sha512  (line unknown)
+// 140403760  FUN_140403760  (line unknown)
 
-undefined * EVP_sha512(void)
+undefined * FUN_140403760(void)
 
 {
   return &DAT_140547710;

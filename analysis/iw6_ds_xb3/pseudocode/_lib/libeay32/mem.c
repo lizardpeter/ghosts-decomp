@@ -44,11 +44,11 @@ void FUN_1403f9a00(void)
 }
 
 
-// 1403F9A20  CRYPTO_free_locked  (line unknown)
+// 1403F9A20  FUN_1403f9a20  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 
-void CRYPTO_free_locked(undefined8 param_1)
+void FUN_1403f9a20(undefined8 param_1)
 
 {
   if (DAT_1458982a0 != (code *)0x0) {
@@ -62,12 +62,12 @@ void CRYPTO_free_locked(undefined8 param_1)
 }
 
 
-// 1403F9A70  CRYPTO_malloc  (line unknown)
+// 1403F9A70  FUN_1403f9a70  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-undefined1 * CRYPTO_malloc(int param_1,undefined8 param_2,undefined4 param_3)
+undefined1 * FUN_1403f9a70(int param_1,undefined8 param_2,undefined4 param_3)
 
 {
   undefined1 *puVar1;
@@ -85,18 +85,18 @@ undefined1 * CRYPTO_malloc(int param_1,undefined8 param_2,undefined4 param_3)
     (*DAT_145898290)(puVar1,param_1,param_2,param_3,1);
   }
   if ((puVar1 != (undefined1 *)0x0) && (0x800 < param_1)) {
-    *puVar1 = cleanse_ctr;
+    *puVar1 = DAT_1458989b0;
   }
   return puVar1;
 }
 
 
-// 1403F9B40  CRYPTO_realloc  (line unknown)
+// 1403F9B40  FUN_1403f9b40  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-undefined1 * CRYPTO_realloc(longlong param_1,int param_2,undefined8 param_3,ulonglong param_4)
+undefined1 * FUN_1403f9b40(longlong param_1,int param_2,undefined8 param_3,ulonglong param_4)
 
 {
   undefined1 *puVar1;
@@ -117,7 +117,7 @@ undefined1 * CRYPTO_realloc(longlong param_1,int param_2,undefined8 param_3,ulon
         (*DAT_145898290)(puVar1,param_2,param_3,param_4 & 0xffffffff,1);
       }
       if ((puVar1 != (undefined1 *)0x0) && (0x800 < param_2)) {
-        *puVar1 = cleanse_ctr;
+        *puVar1 = DAT_1458989b0;
       }
     }
   }
@@ -139,22 +139,22 @@ undefined1 * CRYPTO_realloc(longlong param_1,int param_2,undefined8 param_3,ulon
 }
 
 
-// 1403F9C70  CRYPTO_realloc_clean  (line unknown)
+// 1403F9C70  FUN_1403f9c70  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 undefined1 *
-CRYPTO_realloc_clean(longlong param_1,int param_2,int param_3,undefined8 param_4,undefined4 param_5)
+FUN_1403f9c70(void *param_1,int param_2,int param_3,undefined8 param_4,undefined4 param_5)
 
 {
-  undefined1 *puVar1;
-  undefined4 uVar2;
+  undefined1 *_Dst;
+  undefined4 uVar1;
   
-  uVar2 = 1;
-  if (param_1 == 0) {
+  uVar1 = 1;
+  if (param_1 == (void *)0x0) {
     if (param_3 < 1) {
-      puVar1 = (undefined1 *)0x0;
+      _Dst = (undefined1 *)0x0;
     }
     else {
       _DAT_1405f5438 = 0;
@@ -162,42 +162,42 @@ CRYPTO_realloc_clean(longlong param_1,int param_2,int param_3,undefined8 param_4
         _DAT_1405f543c = 0;
         (*DAT_145898290)(0,param_3,param_4,param_5,0,0x1403f9c8e);
       }
-      puVar1 = (undefined1 *)(*(code *)PTR_FUN_1405f5448)((longlong)param_3,param_4,param_5);
+      _Dst = (undefined1 *)(*(code *)PTR_FUN_1405f5448)((longlong)param_3,param_4,param_5);
       if (DAT_145898290 != (code *)0x0) {
-        (*DAT_145898290)(puVar1,param_3,param_4,param_5,1);
+        (*DAT_145898290)(_Dst,param_3,param_4,param_5,1);
       }
-      if ((puVar1 != (undefined1 *)0x0) && (0x800 < param_3)) {
-        *puVar1 = cleanse_ctr;
+      if ((_Dst != (undefined1 *)0x0) && (0x800 < param_3)) {
+        *_Dst = DAT_1458989b0;
       }
     }
   }
   else if (param_3 < 1) {
-    puVar1 = (undefined1 *)0x0;
+    _Dst = (undefined1 *)0x0;
   }
   else {
     if (DAT_145898298 != (code *)0x0) {
-      uVar2 = 1;
+      uVar1 = 1;
       (*DAT_145898298)(param_1,0,param_3,param_4,param_5,0x100000000);
     }
-    puVar1 = (undefined1 *)(*(code *)PTR_FUN_1405f5448)((longlong)param_3,param_4,param_5);
-    if (puVar1 != (undefined1 *)0x0) {
-      memcpy();
-      OPENSSL_cleanse(param_1,(longlong)param_2);
+    _Dst = (undefined1 *)(*(code *)PTR_FUN_1405f5448)((longlong)param_3,param_4,param_5);
+    if (_Dst != (undefined1 *)0x0) {
+      memcpy(_Dst,param_1,(longlong)param_2);
+      FUN_140402a70(param_1,(longlong)param_2);
       (*(code *)PTR_free_1405f5460)(param_1);
     }
     if (DAT_145898298 != (code *)0x0) {
-      (*DAT_145898298)(param_1,puVar1,param_3,param_4,param_5,CONCAT44(uVar2,1));
+      (*DAT_145898298)(param_1,_Dst,param_3,param_4,param_5,CONCAT44(uVar1,1));
     }
   }
-  return puVar1;
+  return _Dst;
 }
 
 
-// 1403F9DF0  CRYPTO_free  (line unknown)
+// 1403F9DF0  FUN_1403f9df0  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 
-void CRYPTO_free(undefined8 param_1)
+void FUN_1403f9df0(undefined8 param_1)
 
 {
   if (DAT_1458982a0 != (code *)0x0) {
@@ -211,11 +211,11 @@ void CRYPTO_free(undefined8 param_1)
 }
 
 
-// 1403F9E40  CRYPTO_push_info_  (line unknown)
+// 1403F9E40  FUN_1403f9e40  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 
-undefined8 CRYPTO_push_info_(void)
+undefined8 FUN_1403f9e40(void)
 
 {
   undefined8 uVar1;
@@ -230,11 +230,11 @@ undefined8 CRYPTO_push_info_(void)
 }
 
 
-// 1403F9E70  CRYPTO_pop_info  (line unknown)
+// 1403F9E70  FUN_1403f9e70  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 
-undefined8 CRYPTO_pop_info(void)
+undefined8 FUN_1403f9e70(void)
 
 {
   undefined8 uVar1;

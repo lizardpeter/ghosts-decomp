@@ -2,40 +2,50 @@
 
 // 1403B7438  exception  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/stdhpp/exception:127)
 
+/* Library Function - Single Match
+    public: __cdecl std::exception::exception(char const * __ptr64 const & __ptr64) __ptr64
+   
+   Library: Visual Studio 2012 Release */
+
 exception * __thiscall std::exception::exception(exception *this,char **param_1)
 
 {
-  this->_Mywhat = (char *)0x0;
-  this->_Mydofree = false;
-  this->_padding_ = (longlong)vftable;
+  *(undefined8 *)(this + 8) = 0;
+  this[0x10] = (exception)0x0;
+  *(undefined ***)this = vftable;
   _Copy_str(this,*param_1);
   return this;
 }
 
 
-// 1403B7468  exception  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/stdhpp/exception:132)
+// 1403B7468  FUN_1403b7468  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/stdhpp/exception:132)
 
-exception * __thiscall std::exception::exception(exception *this,char **param_1,int param_2)
+undefined8 * FUN_1403b7468(undefined8 *param_1,undefined8 *param_2)
 
 {
-  char *pcVar1;
+  undefined8 uVar1;
   
-  this->_padding_ = (longlong)vftable;
-  pcVar1 = *param_1;
-  this->_Mydofree = false;
-  this->_Mywhat = pcVar1;
-  return this;
+  *param_1 = std::exception::vftable;
+  uVar1 = *param_2;
+  *(undefined1 *)(param_1 + 2) = 0;
+  param_1[1] = uVar1;
+  return param_1;
 }
 
 
 // 1403B7484  exception  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/stdhpp/exception:136)
 
+/* Library Function - Single Match
+    public: __cdecl std::exception::exception(class std::exception const & __ptr64) __ptr64
+   
+   Libraries: Visual Studio 2010 Release, Visual Studio 2012 Release */
+
 exception * __thiscall std::exception::exception(exception *this,exception *param_1)
 
 {
-  this->_Mywhat = (char *)0x0;
-  this->_padding_ = (longlong)vftable;
-  this->_Mydofree = false;
+  *(undefined8 *)(this + 8) = 0;
+  *(undefined ***)this = vftable;
+  this[0x10] = (exception)0x0;
   operator=(this,param_1);
   return this;
 }
@@ -43,43 +53,49 @@ exception * __thiscall std::exception::exception(exception *this,exception *para
 
 // 1403B74C0  operator=  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/stdhpp/exception:141)
 
+/* Library Function - Single Match
+    public: class std::exception & __ptr64 __cdecl std::exception::operator=(class std::exception
+   const & __ptr64) __ptr64
+   
+   Library: Visual Studio 2012 Release */
+
 exception * __thiscall std::exception::operator=(exception *this,exception *param_1)
 
 {
   if (this != param_1) {
     _Tidy(this);
-    if (param_1->_Mydofree == false) {
-      this->_Mywhat = param_1->_Mywhat;
+    if (param_1[0x10] == (exception)0x0) {
+      *(undefined8 *)(this + 8) = *(undefined8 *)(param_1 + 8);
     }
     else {
-      _Copy_str(this,param_1->_Mywhat);
+      _Copy_str(this,*(char **)(param_1 + 8));
     }
   }
   return this;
 }
 
 
-// 1403B74B0  ~exception  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/stdhpp/exception:160)
+// 1403B74B0  FUN_1403b74b0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/stdhpp/exception:160)
 
-void __thiscall std::exception::~exception(exception *this)
+void FUN_1403b74b0(exception *param_1)
 
 {
-  this->_padding_ = (longlong)vftable;
-  _Tidy(this);
+  *(undefined ***)param_1 = std::exception::vftable;
+  std::exception::_Tidy(param_1);
   return;
 }
 
 
-// 1403B75C4  what  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/stdhpp/exception:165)
+// 1403B75C4  FUN_1403b75c4  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/stdhpp/exception:165)
 
-char * __thiscall std::exception::what(exception *this)
+char * FUN_1403b75c4(longlong param_1)
 
 {
   char *pcVar1;
   
   pcVar1 = "Unknown exception";
-  if (this->_Mywhat != (char *)0x0) {
-    pcVar1 = this->_Mywhat;
+  if (*(longlong *)(param_1 + 8) != 0) {
+    pcVar1 = *(char **)(param_1 + 8);
   }
   return pcVar1;
 }
@@ -87,19 +103,24 @@ char * __thiscall std::exception::what(exception *this)
 
 // 1403B7540  _Copy_str  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/stdhpp/exception:171)
 
+/* Library Function - Single Match
+    private: void __cdecl std::exception::_Copy_str(char const * __ptr64) __ptr64
+   
+   Library: Visual Studio 2012 Release */
+
 void __thiscall std::exception::_Copy_str(exception *this,char *param_1)
 
 {
-  longlong extraout_RAX;
-  char *pcVar1;
+  size_t sVar1;
+  char *_Dst;
   
   if (param_1 != (char *)0x0) {
-    strlen();
-    pcVar1 = malloc(extraout_RAX + 1);
-    this->_Mywhat = pcVar1;
-    if (pcVar1 != (char *)0x0) {
-      strcpy_s(pcVar1,extraout_RAX + 1,param_1);
-      this->_Mydofree = true;
+    sVar1 = strlen(param_1);
+    _Dst = malloc(sVar1 + 1);
+    *(char **)(this + 8) = _Dst;
+    if (_Dst != (char *)0x0) {
+      strcpy_s(_Dst,sVar1 + 1,param_1);
+      this[0x10] = (exception)0x1;
     }
   }
   return;
@@ -108,28 +129,33 @@ void __thiscall std::exception::_Copy_str(exception *this,char *param_1)
 
 // 1403B759C  _Tidy  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/stdhpp/exception:187)
 
+/* Library Function - Single Match
+    private: void __cdecl std::exception::_Tidy(void) __ptr64
+   
+   Libraries: Visual Studio 2010 Release, Visual Studio 2012 Release */
+
 void __thiscall std::exception::_Tidy(exception *this)
 
 {
-  if (this->_Mydofree != false) {
-    free(this->_Mywhat);
+  if (this[0x10] != (exception)0x0) {
+    free(*(void **)(this + 8));
   }
-  this->_Mywhat = (char *)0x0;
-  this->_Mydofree = false;
+  *(undefined8 *)(this + 8) = 0;
+  this[0x10] = (exception)0x0;
   return;
 }
 
 
-// 1403B7504  `scalar_deleting_destructor'  (line unknown)
+// 1403B7504  FUN_1403b7504  (line unknown)
 
-void * __thiscall std::exception::_scalar_deleting_destructor_(exception *this,uint param_1)
+exception * FUN_1403b7504(exception *param_1,uint param_2)
 
 {
-  this->_padding_ = (longlong)vftable;
-  _Tidy(this);
-  if ((param_1 & 1) != 0) {
-    ::operator_delete(this);
+  *(undefined ***)param_1 = std::exception::vftable;
+  std::exception::_Tidy(param_1);
+  if ((param_2 & 1) != 0) {
+    free(param_1);
   }
-  return this;
+  return param_1;
 }
 

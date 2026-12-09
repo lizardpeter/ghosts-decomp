@@ -2,22 +2,27 @@
 
 // 1403CED54  wcscmp  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/wcscmp.c:49)
 
-int __cdecl wcscmp(wchar_t *param_1,wchar_t *param_2)
+/* Library Function - Single Match
+    wcscmp
+   
+   Library: Visual Studio 2012 Release */
+
+int __cdecl wcscmp(wchar_t *_Str1,wchar_t *_Str2)
 
 {
   wchar_t wVar1;
   int iVar2;
   longlong lVar3;
   
-  wVar1 = *param_2;
-  iVar2 = (uint)(ushort)*param_1 - (uint)(ushort)wVar1;
+  wVar1 = *_Str2;
+  iVar2 = (uint)(ushort)*_Str1 - (uint)(ushort)wVar1;
   if (iVar2 == 0) {
-    lVar3 = (longlong)param_1 - (longlong)param_2;
+    lVar3 = (longlong)_Str1 - (longlong)_Str2;
     do {
       if (wVar1 == L'\0') break;
-      param_2 = param_2 + 1;
-      wVar1 = *param_2;
-      iVar2 = (uint)*(ushort *)(lVar3 + (longlong)param_2) - (uint)(ushort)wVar1;
+      _Str2 = _Str2 + 1;
+      wVar1 = *_Str2;
+      iVar2 = (uint)*(ushort *)(lVar3 + (longlong)_Str2) - (uint)(ushort)wVar1;
     } while (iVar2 == 0);
   }
   if (iVar2 < 0) {

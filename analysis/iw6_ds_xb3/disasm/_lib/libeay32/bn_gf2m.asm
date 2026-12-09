@@ -220,7 +220,7 @@ LAB_14043f03f:
   14043F058  5F                   POP RDI
   14043F059  C3                   RET
 
-; 14043F060  BN_GF2m_add  (line unknown)
+; 14043F060  FUN_14043f060  (line unknown)
   14043F060  48895C2408           MOV qword ptr [RSP + 0x8],RBX
   14043F065  4889742410           MOV qword ptr [RSP + 0x10],RSI
   14043F06A  57                   PUSH RDI
@@ -314,7 +314,7 @@ LAB_14043f155:
   14043F168  5F                   POP RDI
   14043F169  C3                   RET
 
-; 14043F170  BN_GF2m_mod_arr  (line unknown)
+; 14043F170  FUN_14043f170  (line unknown)
   14043F170  4053                 PUSH RBX
   14043F172  56                   PUSH RSI
   14043F173  57                   PUSH RDI
@@ -539,7 +539,7 @@ LAB_14043f3d6:
   14043F3E6  5B                   POP RBX
   14043F3E7  C3                   RET
 
-; 14043F3F0  BN_GF2m_mod_sqr_arr  (line unknown)
+; 14043F3F0  FUN_14043f3f0  (line unknown)
   14043F3F0  48895C2418           MOV qword ptr [RSP + 0x18],RBX
   14043F3F5  55                   PUSH RBP
   14043F3F6  56                   PUSH RSI
@@ -724,7 +724,7 @@ LAB_14043f61e:
   14043F637  5D                   POP RBP
   14043F638  C3                   RET
 
-; 14043F640  BN_GF2m_poly2arr  (line unknown)
+; 14043F640  FUN_14043f640  (line unknown)
   14043F640  48895C2410           MOV qword ptr [RSP + 0x10],RBX
   14043F645  48896C2418           MOV qword ptr [RSP + 0x18],RBP
   14043F64A  4889742420           MOV qword ptr [RSP + 0x20],RSI
@@ -794,7 +794,7 @@ LAB_14043f700:
   14043F713  5F                   POP RDI
   14043F714  C3                   RET
 
-; 14043F720  BN_GF2m_mod  (line unknown)
+; 14043F720  FUN_14043f720  (line unknown)
   14043F720  48895C2408           MOV qword ptr [RSP + 0x8],RBX
   14043F725  48896C2410           MOV qword ptr [RSP + 0x10],RBP
   14043F72A  4889742418           MOV qword ptr [RSP + 0x18],RSI
@@ -856,7 +856,7 @@ LAB_14043f7d9:
   14043F7F1  415C                 POP R12
   14043F7F3  C3                   RET
 
-; 14043F800  BN_GF2m_mod_mul_arr  (line unknown)
+; 14043F800  FUN_14043f800  (line unknown)
   14043F800  4C894C2420           MOV qword ptr [RSP + 0x20],R9
   14043F805  4C89442418           MOV qword ptr [RSP + 0x18],R8
   14043F80A  48894C2408           MOV qword ptr [RSP + 0x8],RCX
@@ -1068,7 +1068,7 @@ LAB_14043fac8:
   14043FAF0  5B                   POP RBX
   14043FAF1  C3                   RET
 
-; 14043FB00  BN_GF2m_mod_mul  (line unknown)
+; 14043FB00  FUN_14043fb00  (line unknown)
   14043FB00  48895C2408           MOV qword ptr [RSP + 0x8],RBX
   14043FB05  48896C2410           MOV qword ptr [RSP + 0x10],RBP
   14043FB0A  4889742418           MOV qword ptr [RSP + 0x18],RSI
@@ -1136,7 +1136,7 @@ LAB_14043fbc9:
   14043FBE0  5F                   POP RDI
   14043FBE1  C3                   RET
 
-; 14043FBF0  BN_GF2m_mod_inv  (line unknown)
+; 14043FBF0  FUN_14043fbf0  (line unknown)
   14043FBF0  48895C2410           MOV qword ptr [RSP + 0x10],RBX
   14043FBF5  48896C2418           MOV qword ptr [RSP + 0x18],RBP
   14043FBFA  4889742420           MOV qword ptr [RSP + 0x20],RSI
@@ -1274,7 +1274,7 @@ LAB_14043fd7d:
   14043FDA3  5F                   POP RDI
   14043FDA4  C3                   RET
 
-; 14043FDB0  BN_GF2m_mod_div  (line unknown)
+; 14043FDB0  FUN_14043fdb0  (line unknown)
   14043FDB0  48895C2408           MOV qword ptr [RSP + 0x8],RBX
   14043FDB5  48896C2410           MOV qword ptr [RSP + 0x10],RBP
   14043FDBA  4889742418           MOV qword ptr [RSP + 0x18],RSI

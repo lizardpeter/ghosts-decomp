@@ -17,7 +17,7 @@ LAB_1403eca03:
   1403ECA05  4883C428             ADD RSP,0x28
   1403ECA09  C3                   RET
 
-; 1403ECA10  Curl_socket_ready  (line unknown)
+; 1403ECA10  FUN_1403eca10  (line unknown)
   1403ECA10  488BC4               MOV RAX,RSP
   1403ECA13  55                   PUSH RBP
   1403ECA14  56                   PUSH RSI

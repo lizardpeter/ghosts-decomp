@@ -2,33 +2,38 @@
 
 // 1403AEE64  ftell  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/ftell.c:45)
 
-long __cdecl ftell(_iobuf *param_1)
+/* Library Function - Single Match
+    ftell
+   
+   Library: Visual Studio 2012 Release */
+
+long __cdecl ftell(FILE *_File)
 
 {
   long lVar1;
-  int *piVar2;
+  ulong *puVar2;
   
-  if (param_1 == (_iobuf *)0x0) {
-    piVar2 = _errno();
-    *piVar2 = 0x16;
-    _invalid_parameter_noinfo();
+  if (_File == (FILE *)0x0) {
+    puVar2 = __doserrno();
+    *puVar2 = 0x16;
+    FUN_1403b7960();
     lVar1 = -1;
   }
   else {
-    _lock_file(param_1);
-    lVar1 = _ftell_nolock(param_1);
-    _unlock_file(param_1);
+    _lock_file(_File);
+    lVar1 = _ftell_nolock(_File);
+    _unlock_file(_File);
   }
   return lVar1;
 }
 
 
-// 140480C0B  fgetc$fin$0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/fgetc.c:52)
+// 140480C0B  FUN_140480c0b  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/fgetc.c:52)
 
-void fgetc_fin_0(undefined8 param_1,longlong param_2)
+void FUN_140480c0b(undefined8 param_1,longlong param_2)
 
 {
-  _unlock_file(*(_iobuf **)(param_2 + 0x30));
+  _unlock_file(*(FILE **)(param_2 + 0x30));
   return;
 }
 
@@ -37,29 +42,30 @@ void fgetc_fin_0(undefined8 param_1,longlong param_2)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
+/* Library Function - Single Match
+    _ftell_nolock
+   
+   Library: Visual Studio 2012 Release */
 
-long __cdecl _ftell_nolock(_iobuf *param_1)
+long __cdecl _ftell_nolock(FILE *_File)
 
 {
-  longlong lVar1;
-  uint uVar2;
-  long lVar3;
-  BOOL BVar4;
-  long lVar5;
-  int *piVar6;
-  long64 lVar7;
-  ulonglong uVar8;
-  char *pcVar9;
-  byte *pbVar10;
-  char *pcVar11;
-  uint uVar12;
-  ulonglong uVar13;
-  char cVar14;
+  uint uVar1;
+  int iVar2;
+  BOOL BVar3;
+  int iVar4;
+  ulong *puVar5;
+  longlong lVar6;
+  ulonglong uVar7;
+  char *pcVar8;
+  byte *pbVar9;
+  char *pcVar10;
+  uint uVar11;
+  ulonglong uVar12;
+  char cVar13;
+  longlong lVar14;
   longlong lVar15;
-  uint uVar16;
-  uint uVar17;
-  longlong lVar18;
-  bool bVar19;
+  bool bVar16;
   undefined1 auStackY_1078 [32];
   uint local_1048 [3];
   byte abStack_1039 [4097];
@@ -67,127 +73,128 @@ long __cdecl _ftell_nolock(_iobuf *param_1)
   undefined8 local_30;
   
   local_30 = 0x1403aeb92;
-  local_38 = __security_cookie ^ (ulonglong)auStackY_1078;
-  if (param_1 == (_iobuf *)0x0) {
-    piVar6 = _errno();
-    *piVar6 = 0x16;
-    _invalid_parameter_noinfo();
+  local_38 = DAT_1405f3a30 ^ (ulonglong)auStackY_1078;
+  if (_File == (FILE *)0x0) {
+    puVar5 = __doserrno();
+    *puVar5 = 0x16;
+    FUN_1403b7960();
   }
   else {
-    uVar2 = _fileno(param_1);
-    if (param_1->_cnt < 0) {
-      param_1->_cnt = 0;
+    uVar1 = _fileno(_File);
+    if (_File->_cnt < 0) {
+      _File->_cnt = 0;
     }
-    lVar3 = _lseek(uVar2,0,1);
-    if (-1 < lVar3) {
-      uVar12 = param_1->_flag;
-      lVar15 = (longlong)(int)uVar2 >> 5;
-      lVar1 = *(longlong *)(&__pioinfo + lVar15 * 8);
-      lVar18 = (ulonglong)(uVar2 & 0x1f) * 0x58;
-      cVar14 = (char)(*(char *)(lVar18 + 0x38 + lVar1) * '\x02') >> 1;
-      if ((uVar12 & 0x108) == 0) {
-        return lVar3 - param_1->_cnt;
+    iVar2 = FUN_1403c4d8c(uVar1);
+    if (-1 < iVar2) {
+      uVar11 = _File->_flag;
+      lVar14 = (longlong)(int)uVar1 >> 5;
+      lVar6 = (&DAT_145897a40)[lVar14];
+      lVar15 = (ulonglong)(uVar1 & 0x1f) * 0x58;
+      cVar13 = (char)(*(char *)(lVar15 + 0x38 + lVar6) * '\x02') >> 1;
+      if ((uVar11 & 0x108) == 0) {
+        return iVar2 - _File->_cnt;
       }
-      uVar16 = *(int *)&param_1->_ptr - *(int *)&param_1->_base;
-      if ((uVar12 & 3) == 0) {
-        if (-1 < (char)uVar12) {
-          piVar6 = _errno();
-          *piVar6 = 0x16;
+      uVar12 = (ulonglong)(uint)(*(int *)&_File->_ptr - *(int *)&_File->_base);
+      if ((uVar11 & 3) == 0) {
+        if (-1 < (char)uVar11) {
+          puVar5 = __doserrno();
+          *puVar5 = 0x16;
           return -1;
         }
       }
       else {
-        if ((cVar14 == '\x01') && (*(int *)(lVar18 + 0x48 + lVar1) != 0)) {
-          uVar13 = (ulonglong)((longlong)param_1->_ptr - (longlong)param_1->_base) >> 1;
-          if (param_1->_cnt == 0) {
-            return lVar3;
+        if ((cVar13 == '\x01') && (*(int *)(lVar15 + 0x48 + lVar6) != 0)) {
+          uVar12 = (ulonglong)((longlong)_File->_ptr - (longlong)_File->_base) >> 1;
+          if (_File->_cnt == 0) {
+            return iVar2;
           }
-          lVar7 = _lseeki64(uVar2,*(long64 *)(lVar18 + 0x40 + lVar1),0);
-          if (lVar7 != *(longlong *)(lVar18 + 0x40 + *(longlong *)(&__pioinfo + lVar15 * 8))) {
+          lVar6 = FUN_1403c4f04(uVar1,*(undefined8 *)(lVar15 + 0x40 + lVar6));
+          if (lVar6 != *(longlong *)(lVar15 + 0x40 + (&DAT_145897a40)[lVar14])) {
             return -1;
           }
-          BVar4 = ReadFile(*(HANDLE *)(lVar18 + *(longlong *)(&__pioinfo + lVar15 * 8)),
-                           abStack_1039 + 1,0x1000,local_1048,(LPOVERLAPPED)0x0);
-          if (BVar4 == 0) {
+          BVar3 = ReadFile(*(HANDLE *)(lVar15 + (&DAT_145897a40)[lVar14]),abStack_1039 + 1,0x1000,
+                           local_1048,(LPOVERLAPPED)0x0);
+          if (BVar3 == 0) {
             return -1;
           }
-          lVar3 = _lseek(uVar2,lVar3,0);
-          if (lVar3 < 0) {
+          iVar2 = FUN_1403c4d8c(uVar1,iVar2,0);
+          if (iVar2 < 0) {
             return -1;
           }
-          uVar8 = (ulonglong)local_1048[0];
-          if (uVar8 < uVar13) {
+          uVar7 = (ulonglong)local_1048[0];
+          if (uVar7 < uVar12) {
             return -1;
           }
-          pbVar10 = abStack_1039 + 1;
-          if (uVar13 != 0) {
+          pbVar9 = abStack_1039 + 1;
+          if (uVar12 != 0) {
             do {
-              uVar13 = uVar13 - 1;
-              if (abStack_1039 + uVar8 + 1 <= pbVar10) break;
-              if (*pbVar10 == 0xd) {
-                if ((pbVar10 < abStack_1039 + uVar8) && (pbVar10[1] == 10)) {
-                  pbVar10 = pbVar10 + 1;
+              uVar12 = uVar12 - 1;
+              if (abStack_1039 + uVar7 + 1 <= pbVar9) break;
+              if (*pbVar9 == 0xd) {
+                if ((pbVar9 < abStack_1039 + uVar7) && (pbVar9[1] == 10)) {
+                  pbVar9 = pbVar9 + 1;
                 }
               }
               else {
-                pbVar10 = pbVar10 + _lookuptrailbytes[*pbVar10];
+                pbVar9 = pbVar9 + (char)(&DAT_1405f49a0)[*pbVar9];
               }
-              pbVar10 = pbVar10 + 1;
-            } while (uVar13 != 0);
+              pbVar9 = pbVar9 + 1;
+            } while (uVar12 != 0);
           }
-          return (int)lVar7 + ((int)pbVar10 - ((int)abStack_1039 + 1));
+          return (int)lVar6 + ((int)pbVar9 - ((int)abStack_1039 + 1));
         }
-        if ((*(byte *)(lVar18 + 8 + lVar1) & 0x80) != 0) {
-          for (pcVar9 = param_1->_base; pcVar9 < param_1->_ptr; pcVar9 = pcVar9 + 1) {
-            if (*pcVar9 == '\n') {
-              uVar16 = uVar16 + 1;
+        if ((*(byte *)(lVar15 + 8 + lVar6) & 0x80) != 0) {
+          for (pcVar8 = _File->_base; pcVar8 < _File->_ptr; pcVar8 = pcVar8 + 1) {
+            if (*pcVar8 == '\n') {
+              uVar12 = (ulonglong)((int)uVar12 + 1);
             }
           }
         }
       }
-      if (lVar3 == 0) {
-        return uVar16;
+      if (iVar2 == 0) {
+        return (long)uVar12;
       }
-      uVar17 = uVar16;
-      if (((uVar12 & 1) != 0) && (uVar17 = 0, param_1->_cnt != 0)) {
-        uVar12 = (*(int *)&param_1->_ptr - *(int *)&param_1->_base) + param_1->_cnt;
-        if ((*(byte *)(lVar18 + 8 + lVar1) & 0x80) != 0) {
-          lVar5 = _lseek(uVar2,0,2);
-          if (lVar5 == lVar3) {
-            pcVar9 = param_1->_base;
-            pcVar11 = pcVar9 + uVar12;
-            for (; pcVar9 < pcVar11; pcVar9 = pcVar9 + 1) {
-              if (*pcVar9 == '\n') {
-                uVar12 = uVar12 + 1;
+      uVar7 = uVar12;
+      if (((uVar11 & 1) != 0) && (uVar7 = 0, _File->_cnt != 0)) {
+        uVar11 = (*(int *)&_File->_ptr - *(int *)&_File->_base) + _File->_cnt;
+        if ((*(byte *)(lVar15 + 8 + lVar6) & 0x80) != 0) {
+          iVar4 = FUN_1403c4d8c(uVar1,0,2);
+          if (iVar4 == iVar2) {
+            pcVar8 = _File->_base;
+            pcVar10 = pcVar8 + uVar11;
+            for (; pcVar8 < pcVar10; pcVar8 = pcVar8 + 1) {
+              if (*pcVar8 == '\n') {
+                uVar11 = uVar11 + 1;
               }
             }
-            bVar19 = (param_1->_flag & 0x2000U) == 0;
+            bVar16 = (_File->_flag & 0x2000U) == 0;
           }
           else {
-            lVar5 = _lseek(uVar2,lVar3,0);
-            if (lVar5 < 0) {
+            iVar4 = FUN_1403c4d8c(uVar1,iVar2,0);
+            if (iVar4 < 0) {
               return -1;
             }
-            if (((0x200 < uVar12) || ((param_1->_flag & 8) == 0)) ||
-               (uVar12 = 0x200, (param_1->_flag & 0x400U) != 0)) {
-              uVar12 = param_1->_bufsiz;
+            if (((0x200 < uVar11) || ((_File->_flag & 8) == 0)) ||
+               (uVar11 = 0x200, (_File->_flag & 0x400U) != 0)) {
+              uVar11 = _File->_bufsiz;
             }
-            bVar19 = (*(byte *)(lVar18 + 8 + *(longlong *)(&__pioinfo + lVar15 * 8)) & 4) == 0;
+            bVar16 = (*(byte *)(lVar15 + 8 + (&DAT_145897a40)[lVar14]) & 4) == 0;
           }
-          if (!bVar19) {
-            uVar12 = uVar12 + 1;
+          if (!bVar16) {
+            uVar11 = uVar11 + 1;
           }
-          if (cVar14 == '\x01') {
-            uVar12 = uVar12 >> 1;
+          if (cVar13 == '\x01') {
+            uVar11 = uVar11 >> 1;
           }
         }
-        lVar3 = lVar3 - uVar12;
-        uVar17 = uVar16;
+        iVar2 = iVar2 - uVar11;
+        uVar7 = uVar12;
       }
-      if (cVar14 == '\x01') {
-        uVar17 = uVar17 >> 1;
+      iVar4 = (int)uVar7;
+      if (cVar13 == '\x01') {
+        iVar4 = (int)(uVar7 >> 1);
       }
-      return uVar17 + lVar3;
+      return iVar4 + iVar2;
     }
   }
   return -1;

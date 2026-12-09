@@ -23,14 +23,14 @@ longlong FUN_140420bc0(longlong *param_1)
     *(uint *)(param_1 + 3) = uVar1 + 1;
     return param_1[1] + (ulonglong)(uVar1 & 0xf) * 0x18;
   }
-  lVar2 = CRYPTO_malloc(400,".\\crypto\\bn\\bn_ctx.c");
+  lVar2 = FUN_1403f9a70(400,".\\crypto\\bn\\bn_ctx.c");
   if (lVar2 == 0) {
     return 0;
   }
   lVar3 = 0x10;
   lVar4 = lVar2;
   do {
-    BN_init(lVar4);
+    FUN_1403fdde0(lVar4);
     lVar4 = lVar4 + 0x18;
     lVar3 = lVar3 + -1;
   } while (lVar3 != 0);
@@ -54,18 +54,18 @@ longlong FUN_140420bc0(longlong *param_1)
 }
 
 
-// 140420CE0  BN_CTX_new  (line unknown)
+// 140420CE0  FUN_140420ce0  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 
-undefined8 * BN_CTX_new(void)
+undefined8 * FUN_140420ce0(void)
 
 {
   undefined8 *puVar1;
   
-  puVar1 = (undefined8 *)CRYPTO_malloc(0x40,".\\crypto\\bn\\bn_ctx.c",0xd8);
+  puVar1 = (undefined8 *)FUN_1403f9a70(0x40,".\\crypto\\bn\\bn_ctx.c",0xd8);
   if (puVar1 == (undefined8 *)0x0) {
-    ERR_put_error(3,0x6a,0x41,".\\crypto\\bn\\bn_ctx.c",0xdb);
+    FUN_1403f92a0(3,0x6a,0x41,".\\crypto\\bn\\bn_ctx.c",0xdb);
     return (undefined8 *)0x0;
   }
   puVar1[2] = 0;
@@ -83,11 +83,11 @@ undefined8 * BN_CTX_new(void)
 }
 
 
-// 140420D60  BN_CTX_free  (line unknown)
+// 140420D60  FUN_140420d60  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 
-void BN_CTX_free(longlong *param_1)
+void FUN_140420d60(longlong *param_1)
 
 {
   longlong *plVar1;
@@ -95,7 +95,7 @@ void BN_CTX_free(longlong *param_1)
   
   if (param_1 != (longlong *)0x0) {
     if (*(int *)((longlong)param_1 + 0x2c) != 0) {
-      CRYPTO_free(param_1[4]);
+      FUN_1403f9df0(param_1[4]);
     }
     lVar2 = *param_1;
     while (lVar2 != 0) {
@@ -103,36 +103,36 @@ void BN_CTX_free(longlong *param_1)
       lVar2 = 0x10;
       do {
         if (*plVar1 != 0) {
-          BN_clear_free(plVar1);
+          FUN_1403fdd10(plVar1);
         }
         plVar1 = plVar1 + 3;
         lVar2 = lVar2 + -1;
       } while (lVar2 != 0);
       param_1[1] = *(longlong *)(*param_1 + 0x188);
-      CRYPTO_free();
+      FUN_1403f9df0();
       lVar2 = param_1[1];
       *param_1 = lVar2;
     }
-    CRYPTO_free(param_1);
+    FUN_1403f9df0(param_1);
   }
   return;
 }
 
 
-// 140420E00  BN_CTX_start  (line unknown)
+// 140420E00  FUN_140420e00  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 
-void BN_CTX_start(longlong param_1)
+void FUN_140420e00(longlong param_1)
 
 {
   int iVar1;
   undefined4 uVar2;
-  longlong lVar3;
-  uint uVar4;
-  undefined8 uVar5;
+  void *_Dst;
+  uint uVar3;
+  undefined8 uVar4;
   
-  uVar5 = 0x140420e0c;
+  uVar4 = 0x140420e0c;
   if ((*(int *)(param_1 + 0x34) != 0) || (*(int *)(param_1 + 0x38) != 0)) {
     *(int *)(param_1 + 0x34) = *(int *)(param_1 + 0x34) + 1;
     return;
@@ -141,25 +141,25 @@ void BN_CTX_start(longlong param_1)
   uVar2 = *(undefined4 *)(param_1 + 0x30);
   if (*(int *)(param_1 + 0x28) == iVar1) {
     if (iVar1 == 0) {
-      uVar4 = 0x20;
+      uVar3 = 0x20;
     }
     else {
-      uVar4 = (uint)(iVar1 * 3) >> 1;
+      uVar3 = (uint)(iVar1 * 3) >> 1;
     }
-    lVar3 = CRYPTO_malloc(uVar4 * 4,".\\crypto\\bn\\bn_ctx.c",0x152);
-    if (lVar3 == 0) {
-      ERR_put_error(3,0x81,0x6d,".\\crypto\\bn\\bn_ctx.c",0x108,uVar5);
+    _Dst = (void *)FUN_1403f9a70(uVar3 * 4,".\\crypto\\bn\\bn_ctx.c",0x152);
+    if (_Dst == (void *)0x0) {
+      FUN_1403f92a0(3,0x81,0x6d,".\\crypto\\bn\\bn_ctx.c",0x108,uVar4);
       *(int *)(param_1 + 0x34) = *(int *)(param_1 + 0x34) + 1;
       return;
     }
-    if (*(int *)(param_1 + 0x28) != 0) {
-      memcpy();
+    if (*(uint *)(param_1 + 0x28) != 0) {
+      memcpy(_Dst,*(void **)(param_1 + 0x20),(ulonglong)*(uint *)(param_1 + 0x28) << 2);
     }
     if (*(int *)(param_1 + 0x2c) != 0) {
-      CRYPTO_free(*(undefined8 *)(param_1 + 0x20));
+      FUN_1403f9df0(*(undefined8 *)(param_1 + 0x20));
     }
-    *(longlong *)(param_1 + 0x20) = lVar3;
-    *(uint *)(param_1 + 0x2c) = uVar4;
+    *(void **)(param_1 + 0x20) = _Dst;
+    *(uint *)(param_1 + 0x2c) = uVar3;
   }
   *(undefined4 *)(*(longlong *)(param_1 + 0x20) + (ulonglong)*(uint *)(param_1 + 0x28) * 4) = uVar2;
   *(int *)(param_1 + 0x28) = *(int *)(param_1 + 0x28) + 1;
@@ -167,9 +167,9 @@ void BN_CTX_start(longlong param_1)
 }
 
 
-// 140420F00  BN_CTX_end  (line unknown)
+// 140420F00  FUN_140420f00  (line unknown)
 
-void BN_CTX_end(longlong param_1)
+void FUN_140420f00(longlong param_1)
 
 {
   uint uVar1;
@@ -203,11 +203,11 @@ void BN_CTX_end(longlong param_1)
 }
 
 
-// 140420F80  BN_CTX_get  (line unknown)
+// 140420F80  FUN_140420f80  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 
-longlong BN_CTX_get(longlong param_1)
+longlong FUN_140420f80(longlong param_1)
 
 {
   longlong lVar1;
@@ -218,10 +218,10 @@ longlong BN_CTX_get(longlong param_1)
     lVar1 = FUN_140420bc0();
     if (lVar1 == 0) {
       *(undefined4 *)(param_1 + 0x38) = 1;
-      ERR_put_error(3,0x74,0x6d,".\\crypto\\bn\\bn_ctx.c",0x12a,uVar2);
+      FUN_1403f92a0(3,0x74,0x6d,".\\crypto\\bn\\bn_ctx.c",0x12a,uVar2);
       return 0;
     }
-    BN_set_word(lVar1,0);
+    FUN_1403fe170(lVar1,0);
     *(int *)(param_1 + 0x30) = *(int *)(param_1 + 0x30) + 1;
     return lVar1;
   }

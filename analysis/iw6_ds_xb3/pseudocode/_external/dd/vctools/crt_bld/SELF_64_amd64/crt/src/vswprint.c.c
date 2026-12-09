@@ -2,49 +2,56 @@
 
 // 140470CEC  _vsnwprintf_l  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/vswprint.c:125)
 
+/* Library Function - Single Match
+    _vsnwprintf_l
+   
+   Library: Visual Studio 2012 Release */
+
 int __cdecl
-_vsnwprintf_l(ushort *param_1,ulong64 param_2,wchar_t *param_3,localeinfo_struct *param_4,
-             char *param_5)
+_vsnwprintf_l(wchar_t *_DstBuf,size_t _MaxCount,wchar_t *_Format,_locale_t _Locale,va_list _ArgList)
 
 {
   int iVar1;
-  int *piVar2;
-  _iobuf local_38;
+  ulong *puVar2;
+  wchar_t *local_38;
+  int local_30 [2];
+  wchar_t *local_28;
+  undefined4 local_20;
   
-  local_38._ptr = (char *)0x0;
-  memset();
-  if ((param_3 == (wchar_t *)0x0) || ((param_2 != 0 && (param_1 == (ushort *)0x0)))) {
-    piVar2 = _errno();
-    *piVar2 = 0x16;
-    _invalid_parameter_noinfo();
+  local_38 = (wchar_t *)0x0;
+  FUN_1403a94c0(local_30,0,0x28);
+  if ((_Format == (wchar_t *)0x0) || ((_MaxCount != 0 && (_DstBuf == (wchar_t *)0x0)))) {
+    puVar2 = __doserrno();
+    *puVar2 = 0x16;
+    FUN_1403b7960();
     iVar1 = -1;
   }
   else {
-    local_38._flag = 0x42;
-    if (param_2 < 0x40000000) {
-      local_38._cnt = (int)param_2 * 2;
+    local_20 = 0x42;
+    if (_MaxCount < 0x40000000) {
+      local_30[0] = (int)_MaxCount * 2;
     }
     else {
-      local_38._cnt = 0x7fffffff;
+      local_30[0] = 0x7fffffff;
     }
-    local_38._ptr = (char *)param_1;
-    local_38._base = (char *)param_1;
-    iVar1 = _woutput_l(&local_38,param_3,param_4,param_5);
-    if (param_1 != (ushort *)0x0) {
-      local_38._cnt = local_38._cnt + -1;
-      if (local_38._cnt < 0) {
-        _flsbuf(0,&local_38);
+    local_38 = _DstBuf;
+    local_28 = _DstBuf;
+    iVar1 = FUN_14047153c(&local_38,_Format,_Locale,_ArgList);
+    if (_DstBuf != (wchar_t *)0x0) {
+      local_30[0] = local_30[0] + -1;
+      if (local_30[0] < 0) {
+        FUN_1403bbde8(0,&local_38);
       }
       else {
-        *local_38._ptr = 0;
-        local_38._ptr = (char *)((longlong)local_38._ptr + 1);
+        *(undefined1 *)local_38 = 0;
+        local_38 = (wchar_t *)((longlong)local_38 + 1);
       }
-      local_38._cnt = local_38._cnt + -1;
-      if (local_38._cnt < 0) {
-        _flsbuf(0,&local_38);
+      local_30[0] = local_30[0] + -1;
+      if (local_30[0] < 0) {
+        FUN_1403bbde8(0,&local_38);
       }
       else {
-        *local_38._ptr = 0;
+        *(undefined1 *)local_38 = 0;
       }
     }
   }
@@ -54,12 +61,17 @@ _vsnwprintf_l(ushort *param_1,ulong64 param_2,wchar_t *param_3,localeinfo_struct
 
 // 140470CD4  _vsnwprintf  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/vswprint.c:224)
 
-int __cdecl _vsnwprintf(ushort *param_1,ulong64 param_2,wchar_t *param_3,char *param_4)
+/* Library Function - Single Match
+    _vsnwprintf
+   
+   Library: Visual Studio 2012 Release */
+
+int __cdecl _vsnwprintf(wchar_t *_Dest,size_t _Count,wchar_t *_Format,va_list _Args)
 
 {
   int iVar1;
   
-  iVar1 = _vsnwprintf_l(param_1,param_2,param_3,(localeinfo_struct *)0x0,param_4);
+  iVar1 = _vsnwprintf_l(_Dest,_Count,_Format,(_locale_t)0x0,_Args);
   return iVar1;
 }
 

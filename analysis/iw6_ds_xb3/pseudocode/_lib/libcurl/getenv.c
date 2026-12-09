@@ -13,13 +13,13 @@ undefined8 FUN_1403eda10(char *param_1)
   CHAR local_128 [272];
   ulonglong local_18;
   
-  local_18 = __security_cookie ^ (ulonglong)auStack_148;
+  local_18 = DAT_1405f3a30 ^ (ulonglong)auStack_148;
   lpSrc = getenv(param_1);
   local_128[0] = '\0';
   if (lpSrc != (char *)0x0) {
     ExpandEnvironmentStringsA(lpSrc,local_128,0x104);
     if (local_128[0] != '\0') {
-      uVar1 = (*(code *)Curl_cstrdup)(local_128);
+      uVar1 = (*(code *)PTR_FUN_1405f5308)(local_128);
       return uVar1;
     }
   }

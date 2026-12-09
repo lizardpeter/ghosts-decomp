@@ -2,38 +2,48 @@
 
 // 1403AADD8  _snprintf  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/sprintf.c:99)
 
-int __cdecl _snprintf(char *param_1,ulong64 param_2,char *param_3)
+/* Library Function - Single Match
+    _snprintf
+   
+   Libraries: Visual Studio 2010 Release, Visual Studio 2012 Release */
+
+int __cdecl _snprintf(char *_Dest,size_t _Count,char *_Format,...)
 
 {
   int iVar1;
-  int *piVar2;
-  char local_res20 [8];
-  _iobuf local_58;
+  ulong *puVar2;
+  undefined8 in_R9;
+  undefined8 local_res20;
+  char *local_58;
+  int local_50 [2];
+  char *local_48;
+  undefined4 local_40;
   
-  local_58._ptr = (char *)0x0;
-  memset();
-  if ((param_3 == (char *)0x0) || ((param_2 != 0 && (param_1 == (char *)0x0)))) {
-    piVar2 = _errno();
-    *piVar2 = 0x16;
-    _invalid_parameter_noinfo();
+  local_58 = (char *)0x0;
+  local_res20 = in_R9;
+  FUN_1403a94c0(local_50,0,0x28);
+  if ((_Format == (char *)0x0) || ((_Count != 0 && (_Dest == (char *)0x0)))) {
+    puVar2 = __doserrno();
+    *puVar2 = 0x16;
+    FUN_1403b7960();
     iVar1 = -1;
   }
   else {
-    local_58._flag = 0x42;
-    local_58._cnt = (int)param_2;
-    if (0x7fffffff < param_2) {
-      local_58._cnt = 0x7fffffff;
+    local_40 = 0x42;
+    local_50[0] = (int)_Count;
+    if (0x7fffffff < _Count) {
+      local_50[0] = 0x7fffffff;
     }
-    local_58._ptr = param_1;
-    local_58._base = param_1;
-    iVar1 = _output_l(&local_58,param_3,(localeinfo_struct *)0x0,local_res20);
-    if (param_1 != (char *)0x0) {
-      local_58._cnt = local_58._cnt + -1;
-      if (local_58._cnt < 0) {
-        _flsbuf(0,&local_58);
+    local_58 = _Dest;
+    local_48 = _Dest;
+    iVar1 = FUN_1403bbf74(&local_58,_Format,0,&local_res20);
+    if (_Dest != (char *)0x0) {
+      local_50[0] = local_50[0] + -1;
+      if (local_50[0] < 0) {
+        FUN_1403bbde8(0,&local_58);
       }
       else {
-        *local_58._ptr = '\0';
+        *local_58 = '\0';
       }
     }
   }
@@ -43,34 +53,47 @@ int __cdecl _snprintf(char *param_1,ulong64 param_2,char *param_3)
 
 // 1403AB178  sprintf  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/sprintf.c:99)
 
-int __cdecl sprintf(char *param_1,char *param_2)
+/* Library Function - Single Match
+    sprintf
+   
+   Libraries: Visual Studio 2010 Release, Visual Studio 2012 Release */
+
+int __cdecl sprintf(char *_Dest,char *_Format,...)
 
 {
   int iVar1;
-  int *piVar2;
-  char local_res18 [16];
-  _iobuf local_48;
+  ulong *puVar2;
+  undefined8 in_R8;
+  undefined8 in_R9;
+  undefined8 local_res18;
+  undefined8 local_res20;
+  char *local_48;
+  int local_40 [2];
+  char *local_38;
+  undefined4 local_30;
   
-  local_48._ptr = (char *)0x0;
-  memset();
-  if ((param_2 == (char *)0x0) || (param_1 == (char *)0x0)) {
-    piVar2 = _errno();
-    *piVar2 = 0x16;
-    _invalid_parameter_noinfo();
+  local_48 = (char *)0x0;
+  local_res18 = in_R8;
+  local_res20 = in_R9;
+  FUN_1403a94c0(local_40,0,0x28);
+  if ((_Format == (char *)0x0) || (_Dest == (char *)0x0)) {
+    puVar2 = __doserrno();
+    *puVar2 = 0x16;
+    FUN_1403b7960();
     iVar1 = -1;
   }
   else {
-    local_48._cnt = 0x7fffffff;
-    local_48._flag = 0x42;
-    local_48._ptr = param_1;
-    local_48._base = param_1;
-    iVar1 = _output_l(&local_48,param_2,(localeinfo_struct *)0x0,local_res18);
-    local_48._cnt = local_48._cnt + -1;
-    if (local_48._cnt < 0) {
-      _flsbuf(0,&local_48);
+    local_40[0] = 0x7fffffff;
+    local_30 = 0x42;
+    local_48 = _Dest;
+    local_38 = _Dest;
+    iVar1 = FUN_1403bbf74(&local_48,_Format,0,&local_res18);
+    local_40[0] = local_40[0] + -1;
+    if (local_40[0] < 0) {
+      FUN_1403bbde8(0,&local_48);
     }
     else {
-      *local_48._ptr = '\0';
+      *local_48 = '\0';
     }
   }
   return iVar1;

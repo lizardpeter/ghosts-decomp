@@ -2,16 +2,21 @@
 
 // 1403CEE78  wcsncmp  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/wcsncmp.c:47)
 
-int __cdecl wcsncmp(wchar_t *param_1,wchar_t *param_2,ulong64 param_3)
+/* Library Function - Single Match
+    wcsncmp
+   
+   Library: Visual Studio 2012 Release */
+
+int __cdecl wcsncmp(wchar_t *_Str1,wchar_t *_Str2,size_t _MaxCount)
 
 {
-  if (param_3 == 0) {
+  if (_MaxCount == 0) {
     return 0;
   }
-  for (; ((param_3 = param_3 - 1, param_3 != 0 && (*param_1 != L'\0')) && (*param_1 == *param_2));
-      param_1 = param_1 + 1) {
-    param_2 = param_2 + 1;
+  for (; ((_MaxCount = _MaxCount - 1, _MaxCount != 0 && (*_Str1 != L'\0')) && (*_Str1 == *_Str2));
+      _Str1 = _Str1 + 1) {
+    _Str2 = _Str2 + 1;
   }
-  return (uint)(ushort)*param_1 - (uint)(ushort)*param_2;
+  return (uint)(ushort)*_Str1 - (uint)(ushort)*_Str2;
 }
 

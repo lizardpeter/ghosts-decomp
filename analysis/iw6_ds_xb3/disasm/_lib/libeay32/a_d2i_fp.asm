@@ -192,7 +192,7 @@ LAB_14042af3f:
   14042AF47  83C8FF               OR EAX,0xffffffff
   14042AF4A  E9CAFEFFFF           JMP 0x14042ae19
 
-; 14042AF50  ASN1_d2i_bio  (line unknown)
+; 14042AF50  FUN_14042af50  (line unknown)
   14042AF50  48895C2408           MOV qword ptr [RSP + 0x8],RBX
   14042AF55  48896C2410           MOV qword ptr [RSP + 0x10],RBP
   14042AF5A  4889742418           MOV qword ptr [RSP + 0x18],RSI
@@ -231,7 +231,7 @@ LAB_14042afb6:
   14042AFCC  5F                   POP RDI
   14042AFCD  C3                   RET
 
-; 14042AFD0  ASN1_item_d2i_bio  (line unknown)
+; 14042AFD0  FUN_14042afd0  (line unknown)
   14042AFD0  48895C2408           MOV qword ptr [RSP + 0x8],RBX
   14042AFD5  48896C2410           MOV qword ptr [RSP + 0x10],RBP
   14042AFDA  4889742418           MOV qword ptr [RSP + 0x18],RSI

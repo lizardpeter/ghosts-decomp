@@ -8,7 +8,7 @@ undefined8 FUN_14042b090(int param_1,longlong *param_2)
 
 {
   if (param_1 == 3) {
-    EVP_PKEY_free(*(undefined8 *)(*param_2 + 0x38));
+    FUN_1403f2d30(*(undefined8 *)(*param_2 + 0x38));
   }
   return 1;
 }
@@ -22,7 +22,7 @@ undefined8 FUN_14042b0f0(int param_1,longlong *param_2)
 
 {
   if (param_1 == 3) {
-    X509_free(*(undefined8 *)(*param_2 + 0x20));
+    FUN_140400000(*(undefined8 *)(*param_2 + 0x20));
   }
   return 1;
 }

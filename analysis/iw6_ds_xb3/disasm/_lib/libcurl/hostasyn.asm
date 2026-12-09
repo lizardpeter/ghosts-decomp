@@ -61,5 +61,5 @@ LAB_1403f03f4:
   1403F0417  5F                   POP RDI
   1403F0418  C3                   RET
 
-; 1403F0420  Curl_addrinfo4_callback  (line unknown)
+; 1403F0420  thunk_FUN_1403f0350  (line unknown)
   1403F0420  E92BFFFFFF           JMP 0x1403f0350

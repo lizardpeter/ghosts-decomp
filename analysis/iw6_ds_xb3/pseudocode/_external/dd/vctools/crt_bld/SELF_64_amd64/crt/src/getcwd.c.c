@@ -2,108 +2,120 @@
 
 // 1403D4C44  _wgetcwd  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/getcwd.c:62)
 
-ushort * __cdecl _wgetcwd(ushort *param_1,int param_2)
+/* Library Function - Single Match
+    _wgetcwd
+   
+   Library: Visual Studio 2012 Release */
+
+wchar_t * __cdecl _wgetcwd(wchar_t *_DstBuf,int _SizeInWords)
 
 {
-  ushort *puVar1;
+  wchar_t *pwVar1;
   
-  puVar1 = _wgetdcwd(0,param_1,param_2);
-  return puVar1;
+  pwVar1 = _wgetdcwd(0,_DstBuf,_SizeInWords);
+  return pwVar1;
 }
 
 
 // 1403D4C54  _wgetdcwd  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/getcwd.c:147)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
+/* Library Function - Single Match
+    _wgetdcwd
+   
+   Library: Visual Studio 2012 Release */
 
-ushort * __cdecl _wgetdcwd(int param_1,ushort *param_2,int param_3)
+wchar_t * __cdecl _wgetdcwd(int _Drive,wchar_t *_DstBuf,int _SizeInWords)
 
 {
   int iVar1;
   DWORD DVar2;
   DWORD DVar3;
   ulong *puVar4;
-  int *piVar5;
   LPWSTR lpBuffer;
   undefined1 auStack_68 [32];
   LPWSTR local_48;
   WCHAR local_40 [4];
   ulonglong local_38;
   
-  local_38 = __security_cookie ^ (ulonglong)auStack_68;
-  if (param_1 == 0) {
-    param_1 = _getdrive();
+  local_38 = DAT_1405f3a30 ^ (ulonglong)auStack_68;
+  if (_Drive == 0) {
+    _Drive = _getdrive();
   }
   else {
-    iVar1 = _validdrive(param_1);
+    iVar1 = _validdrive(_Drive);
     if (iVar1 == 0) {
       puVar4 = __doserrno();
       *puVar4 = 0xf;
-      piVar5 = _errno();
-      *piVar5 = 0xd;
+      puVar4 = __doserrno();
+      *puVar4 = 0xd;
       goto LAB_1403d4c9c;
     }
   }
-  if (param_2 == (ushort *)0x0) {
+  if (_DstBuf == (wchar_t *)0x0) {
     DVar3 = 0;
   }
   else {
-    if (param_3 < 1) {
-      piVar5 = _errno();
-      *piVar5 = 0x16;
+    if (_SizeInWords < 1) {
+      puVar4 = __doserrno();
+      *puVar4 = 0x16;
 LAB_1403d4c9c:
-      _invalid_parameter_noinfo();
-      return (ushort *)0x0;
+      FUN_1403b7960();
+      return (wchar_t *)0x0;
     }
-    *param_2 = 0;
-    DVar3 = param_3;
+    *_DstBuf = L'\0';
+    DVar3 = _SizeInWords;
   }
-  if (param_1 == 0) {
+  if (_Drive == 0) {
     local_40[0] = L'.';
     local_40[1] = 0;
   }
   else {
-    local_40[0] = (short)param_1 + L'@';
+    local_40[0] = (short)_Drive + L'@';
     local_40[1] = 0x3a;
     local_40[2] = 0x2e;
     local_40[3] = 0;
   }
-  DVar2 = GetFullPathNameW(local_40,DVar3,(LPWSTR)param_2,&local_48);
+  DVar2 = GetFullPathNameW(local_40,DVar3,_DstBuf,&local_48);
   if (DVar2 != 0) {
-    if (param_2 != (ushort *)0x0) {
+    if (_DstBuf != (wchar_t *)0x0) {
       if ((int)DVar3 <= (int)DVar2) {
-        piVar5 = _errno();
-        *piVar5 = 0x22;
-        *param_2 = 0;
-        return (ushort *)0x0;
+        puVar4 = __doserrno();
+        *puVar4 = 0x22;
+        *_DstBuf = L'\0';
+        return (wchar_t *)0x0;
       }
-      return param_2;
+      return _DstBuf;
     }
-    if (param_3 < (int)DVar2) {
-      param_3 = DVar2;
+    if (_SizeInWords < (int)DVar2) {
+      _SizeInWords = DVar2;
     }
-    lpBuffer = calloc((longlong)param_3,2);
+    lpBuffer = calloc((longlong)_SizeInWords,2);
     if (lpBuffer == (LPWSTR)0x0) {
-      piVar5 = _errno();
-      *piVar5 = 0xc;
+      puVar4 = __doserrno();
+      *puVar4 = 0xc;
       puVar4 = __doserrno();
       *puVar4 = 8;
-      return (ushort *)0x0;
+      return (wchar_t *)0x0;
     }
-    DVar3 = GetFullPathNameW(local_40,param_3,lpBuffer,&local_48);
-    if ((DVar3 != 0) && ((int)DVar3 < param_3)) {
-      return (ushort *)lpBuffer;
+    DVar3 = GetFullPathNameW(local_40,_SizeInWords,lpBuffer,&local_48);
+    if ((DVar3 != 0) && ((int)DVar3 < _SizeInWords)) {
+      return lpBuffer;
     }
   }
   DVar3 = GetLastError();
   _dosmaperr(DVar3);
-  return (ushort *)0x0;
+  return (wchar_t *)0x0;
 }
 
 
 // 1403D5044  _validdrive  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/getcwd.c:258)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
+/* Library Function - Single Match
+    _validdrive
+   
+   Library: Visual Studio 2012 Release */
 
 int __cdecl _validdrive(uint param_1)
 
@@ -111,12 +123,11 @@ int __cdecl _validdrive(uint param_1)
   uint uVar1;
   UINT UVar2;
   ulong *puVar3;
-  int *piVar4;
   undefined1 auStack_38 [32];
   WCHAR local_18 [4];
   ulonglong local_10;
   
-  local_10 = __security_cookie ^ (ulonglong)auStack_38;
+  local_10 = DAT_1405f3a30 ^ (ulonglong)auStack_38;
   if (param_1 < 0x1b) {
     if (param_1 == 0) {
       uVar1 = 1;
@@ -133,9 +144,9 @@ int __cdecl _validdrive(uint param_1)
   else {
     puVar3 = __doserrno();
     *puVar3 = 0xf;
-    piVar4 = _errno();
-    *piVar4 = 0xd;
-    _invalid_parameter_noinfo();
+    puVar3 = __doserrno();
+    *puVar3 = 0xd;
+    FUN_1403b7960();
     uVar1 = 0;
   }
   return uVar1;

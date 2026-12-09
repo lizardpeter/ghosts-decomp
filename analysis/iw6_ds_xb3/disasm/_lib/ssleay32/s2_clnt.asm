@@ -721,7 +721,7 @@ LAB_14044b15b:
   14044B191  5F                   POP RDI
   14044B192  C3                   RET
 
-; 14044B1A0  ssl2_set_certificate  (line unknown)
+; 14044B1A0  FUN_14044b1a0  (line unknown)
   14044B1A0  48895C2408           MOV qword ptr [RSP + 0x8],RBX
   14044B1A5  48896C2410           MOV qword ptr [RSP + 0x10],RBP
   14044B1AA  4889742418           MOV qword ptr [RSP + 0x18],RSI
@@ -1474,7 +1474,7 @@ LAB_14044bc44:
   14044BC59  5E                   POP RSI
   14044BC5A  C3                   RET
 
-; 14044BC60  ssl2_connect  (line unknown)
+; 14044BC60  FUN_14044bc60  (line unknown)
   14044BC60  48895C2418           MOV qword ptr [RSP + 0x18],RBX
   14044BC65  48896C2420           MOV qword ptr [RSP + 0x20],RBP
   14044BC6A  56                   PUSH RSI
@@ -1744,6 +1744,6 @@ LAB_14044c00a:
   14044C025  5E                   POP RSI
   14044C026  C3                   RET
 
-; 14044C0E0  SSLv2_client_method  (line unknown)
+; 14044C0E0  FUN_14044c0e0  (line unknown)
   14044C0E0  488D0559A01B00       LEA RAX,[0x140606140]
   14044C0E7  C3                   RET

@@ -2,18 +2,23 @@
 
 // 1403C55A0  _getpath  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/getpath.c:77)
 
-char * __cdecl _getpath(char *param_1,char *param_2,ulong64 param_3)
+/* Library Function - Single Match
+    _getpath
+   
+   Library: Visual Studio 2012 Release */
+
+char * __cdecl _getpath(char *_Src,char *_Dst,size_t _SizeInChars)
 
 {
   char cVar1;
-  int *piVar2;
+  ulong *puVar2;
   char *pcVar3;
   char *pcVar4;
   
-  for (; *param_1 == ';'; param_1 = param_1 + 1) {
+  for (; *_Src == ';'; _Src = _Src + 1) {
   }
-  pcVar3 = param_1;
-  while (param_3 = param_3 - 1, param_3 != 0) {
+  pcVar3 = _Src;
+  while (_SizeInChars = _SizeInChars - 1, _SizeInChars != 0) {
     while( true ) {
       cVar1 = *pcVar3;
       if (cVar1 == '\0') goto LAB_1403c562e;
@@ -24,27 +29,27 @@ char * __cdecl _getpath(char *param_1,char *param_2,ulong64 param_3)
       if (cVar1 == '\0') goto LAB_1403c562e;
       do {
         if (cVar1 == '\"') break;
-        *param_2 = cVar1;
+        *_Dst = cVar1;
         pcVar3 = pcVar3 + 1;
-        param_2 = param_2 + 1;
-        param_3 = param_3 - 1;
-        if (param_3 == 0) goto LAB_1403c55d5;
+        _Dst = _Dst + 1;
+        _SizeInChars = _SizeInChars - 1;
+        if (_SizeInChars == 0) goto LAB_1403c55d5;
         cVar1 = *pcVar3;
       } while (cVar1 != '\0');
       if (*pcVar3 == '\0') goto LAB_1403c562e;
       pcVar3 = pcVar3 + 1;
     }
-    *param_2 = cVar1;
-    param_2 = param_2 + 1;
+    *_Dst = cVar1;
+    _Dst = _Dst + 1;
   }
 LAB_1403c55d5:
-  piVar2 = _errno();
-  *piVar2 = 0x22;
-  param_1 = pcVar3;
+  puVar2 = __doserrno();
+  *puVar2 = 0x22;
+  _Src = pcVar3;
 LAB_1403c5632:
-  *param_2 = '\0';
+  *_Dst = '\0';
   pcVar4 = (char *)0x0;
-  if (param_1 != pcVar3) {
+  if (_Src != pcVar3) {
     pcVar4 = pcVar3;
   }
   return pcVar4;

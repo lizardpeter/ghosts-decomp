@@ -34,7 +34,7 @@ undefined8 FUN_14040e720(byte *param_1,int param_2,int param_3,code *param_4,und
       param_2 = param_2 + -4;
     }
     else {
-      iVar1 = UTF8_getc(param_1,param_2,local_res10);
+      iVar1 = FUN_14040ce90(param_1,param_2,local_res10);
       if (iVar1 < 0) {
         return 0xffffffff;
       }
@@ -57,7 +57,7 @@ undefined8 FUN_14040e840(undefined4 param_1,int *param_2)
 {
   int iVar1;
   
-  iVar1 = UTF8_putc(0,0xffffffff,param_1);
+  iVar1 = FUN_14040d130(0,0xffffffff,param_1);
   *param_2 = *param_2 + iVar1;
   return 1;
 }
@@ -72,7 +72,7 @@ undefined8 FUN_14040e8d0(undefined4 param_1,longlong *param_2)
 {
   int iVar1;
   
-  iVar1 = UTF8_putc(*param_2,0xff,param_1);
+  iVar1 = FUN_14040d130(*param_2,0xff,param_1);
   *param_2 = *param_2 + (longlong)iVar1;
   return 1;
 }
@@ -85,7 +85,7 @@ undefined8 FUN_14040e8d0(undefined4 param_1,longlong *param_2)
 undefined8 FUN_14040e910(uint param_1,uint *param_2)
 
 {
-  char *pcVar1;
+  longlong lVar1;
   uint uVar2;
   
   uVar2 = *param_2;
@@ -94,8 +94,8 @@ undefined8 FUN_14040e910(uint param_1,uint *param_2)
     if ((((0x60 < (int)param_1) && ((int)param_1 < 0x7b)) ||
         ((0x40 < (int)param_1 && ((int)param_1 < 0x5b)))) ||
        (((0x2f < (int)param_1 && ((int)param_1 < 0x3a)) || (param_1 == 0x20)))) goto LAB_14040e971;
-    pcVar1 = strchr("\'()+,-./:=?",param_1);
-    if (pcVar1 != (char *)0x0) goto LAB_14040e971;
+    lVar1 = FUN_1403aaf70("\'()+,-./:=?",param_1);
+    if (lVar1 != 0) goto LAB_14040e971;
   }
   uVar2 = uVar2 & 0xfffffffd;
 LAB_14040e971:
@@ -116,13 +116,13 @@ LAB_14040e971:
 }
 
 
-// 14040E9D0  ASN1_mbstring_ncopy  (line unknown)
+// 14040E9D0  FUN_14040e9d0  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-uint ASN1_mbstring_ncopy(undefined8 *param_1,char *param_2,uint param_3,int param_4,uint param_5,
-                        int param_6,int param_7)
+uint FUN_14040e9d0(undefined8 *param_1,char *param_2,uint param_3,int param_4,uint param_5,
+                  int param_6,int param_7)
 
 {
   char cVar1;
@@ -145,7 +145,7 @@ uint ASN1_mbstring_ncopy(undefined8 *param_1,char *param_2,uint param_3,int para
   undefined1 local_68 [32];
   ulonglong local_48;
   
-  local_48 = __security_cookie ^ (ulonglong)auStack_b8;
+  local_48 = DAT_1405f3a30 ^ (ulonglong)auStack_b8;
   pcVar10 = (code *)0x0;
   uVar9 = 0;
   local_88 = 0;
@@ -171,10 +171,10 @@ uint ASN1_mbstring_ncopy(undefined8 *param_1,char *param_2,uint param_3,int para
   uVar8 = param_3;
   if (param_4 == 0x1000) {
     for (; uVar8 != 0; uVar8 = uVar8 - iVar4) {
-      iVar4 = UTF8_getc(pcVar5,uVar8,local_78);
+      iVar4 = FUN_14040ce90(pcVar5,uVar8,local_78);
       if (iVar4 < 0) {
         local_98 = (uint *)CONCAT44(local_98._4_4_,0x84);
-        ERR_put_error(0xd,0x7a,0x86,".\\crypto\\asn1\\a_mbstr.c");
+        FUN_1403f92a0(0xd,0x7a,0x86,".\\crypto\\asn1\\a_mbstr.c");
         return 0xffffffff;
       }
       uVar9 = uVar9 + 1;
@@ -187,7 +187,7 @@ uint ASN1_mbstring_ncopy(undefined8 *param_1,char *param_2,uint param_3,int para
       if (param_4 == 0x1002) {
         if ((param_3 & 1) != 0) {
           local_98 = (uint *)CONCAT44(local_98._4_4_,0x6f);
-          ERR_put_error(0xd,0x7a,0x81,".\\crypto\\asn1\\a_mbstr.c");
+          FUN_1403f92a0(0xd,0x7a,0x81,".\\crypto\\asn1\\a_mbstr.c");
           return 0xffffffff;
         }
         uVar9 = (int)param_3 >> 1;
@@ -195,12 +195,12 @@ uint ASN1_mbstring_ncopy(undefined8 *param_1,char *param_2,uint param_3,int para
       else {
         if (param_4 != 0x1004) {
           local_98 = (uint *)CONCAT44(local_98._4_4_,0x8e);
-          ERR_put_error(0xd,0x7a,0xa0,".\\crypto\\asn1\\a_mbstr.c");
+          FUN_1403f92a0(0xd,0x7a,0xa0,".\\crypto\\asn1\\a_mbstr.c");
           return 0xffffffff;
         }
         if ((param_3 & 3) != 0) {
           local_98 = (uint *)CONCAT44(local_98._4_4_,0x78);
-          ERR_put_error(0xd,0x7a,0x85,".\\crypto\\asn1\\a_mbstr.c");
+          FUN_1403f92a0(0xd,0x7a,0x85,".\\crypto\\asn1\\a_mbstr.c");
           return 0xffffffff;
         }
         uVar9 = (int)param_3 >> 2;
@@ -211,23 +211,23 @@ uint ASN1_mbstring_ncopy(undefined8 *param_1,char *param_2,uint param_3,int para
   iVar4 = param_6;
   if ((0 < param_6) && ((int)uVar9 < param_6)) {
     local_98 = (uint *)CONCAT44(local_98._4_4_,0x93);
-    ERR_put_error(0xd,0x7a,0x98,".\\crypto\\asn1\\a_mbstr.c");
-    BIO_snprintf(local_68,0x20,"%ld",iVar4);
-    ERR_add_error_data(2,"minsize=",local_68);
+    FUN_1403f92a0(0xd,0x7a,0x98,".\\crypto\\asn1\\a_mbstr.c");
+    FUN_14040ce10(local_68,0x20,&DAT_140542020,iVar4);
+    FUN_1403f9470(2,"minsize=",local_68);
     return 0xffffffff;
   }
   if ((0 < param_7) && (param_7 < (int)uVar9)) {
     local_98 = (uint *)CONCAT44(local_98._4_4_,0x9a);
-    ERR_put_error(0xd,0x7a,0x97,".\\crypto\\asn1\\a_mbstr.c");
-    BIO_snprintf(local_68,0x20,"%ld",iVar3);
-    ERR_add_error_data(2,"maxsize=",local_68);
+    FUN_1403f92a0(0xd,0x7a,0x97,".\\crypto\\asn1\\a_mbstr.c");
+    FUN_14040ce10(local_68,0x20,&DAT_140542020,iVar3);
+    FUN_1403f9470(2,"maxsize=",local_68);
     return 0xffffffff;
   }
   local_98 = &param_5;
   iVar4 = FUN_14040e720(param_2,param_3,local_84,FUN_14040e910);
   if (iVar4 < 0) {
     local_98 = (uint *)CONCAT44(local_98._4_4_,0xa2);
-    ERR_put_error(0xd,0x7a,0x7c,".\\crypto\\asn1\\a_mbstr.c");
+    FUN_1403f92a0(0xd,0x7a,0x7c,".\\crypto\\asn1\\a_mbstr.c");
     return 0xffffffff;
   }
   iVar4 = 0x1001;
@@ -266,7 +266,7 @@ uint ASN1_mbstring_ncopy(undefined8 *param_1,char *param_2,uint param_3,int para
   puVar6 = (uint *)*param_1;
   if (puVar6 == (uint *)0x0) {
     bVar2 = true;
-    puVar6 = (uint *)ASN1_STRING_type_new(uVar8);
+    puVar6 = (uint *)FUN_1403fa050(uVar8);
     if (puVar6 == (uint *)0x0) {
       local_98 = (uint *)CONCAT44(local_98._4_4_,0xc5);
       goto LAB_14040ed74;
@@ -277,14 +277,14 @@ uint ASN1_mbstring_ncopy(undefined8 *param_1,char *param_2,uint param_3,int para
     bVar2 = false;
     if (*(longlong *)(puVar6 + 2) != 0) {
       *puVar6 = 0;
-      CRYPTO_free();
+      FUN_1403f9df0();
       puVar6[2] = 0;
       puVar6[3] = 0;
     }
     puVar6[1] = uVar8;
   }
   if (local_84 == iVar4) {
-    iVar4 = ASN1_STRING_set(puVar6,param_2,param_3);
+    iVar4 = FUN_1403f9f30(puVar6,param_2,param_3);
     if (iVar4 != 0) {
       return uVar8;
     }
@@ -309,7 +309,7 @@ uint ASN1_mbstring_ncopy(undefined8 *param_1,char *param_2,uint param_3,int para
       pcVar10 = (code *)&LAB_14040e8a0;
       local_88 = uVar9 * 4;
     }
-    local_80 = CRYPTO_malloc(local_88 + 1,".\\crypto\\asn1\\a_mbstr.c",0xea);
+    local_80 = FUN_1403f9a70(local_88 + 1,".\\crypto\\asn1\\a_mbstr.c",0xea);
     if (local_80 != 0) {
       *puVar6 = local_88;
       *(longlong *)(puVar6 + 2) = local_80;
@@ -319,24 +319,24 @@ uint ASN1_mbstring_ncopy(undefined8 *param_1,char *param_2,uint param_3,int para
       return uVar8;
     }
     if (bVar2) {
-      sk_free(puVar6);
+      FUN_1403fb070(puVar6);
     }
     local_98 = (uint *)CONCAT44(local_98._4_4_,0xec);
   }
 LAB_14040ed74:
-  ERR_put_error(0xd,0x7a,0x41,".\\crypto\\asn1\\a_mbstr.c");
+  FUN_1403f92a0(0xd,0x7a,0x41,".\\crypto\\asn1\\a_mbstr.c");
   return 0xffffffff;
 }
 
 
-// 14040EEF0  ASN1_mbstring_copy  (line unknown)
+// 14040EEF0  FUN_14040eef0  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 
-void ASN1_mbstring_copy(void)
+void FUN_14040eef0(void)
 
 {
-  ASN1_mbstring_ncopy();
+  FUN_14040e9d0();
   return;
 }
 

@@ -2,19 +2,24 @@
 
 // 1403CEDFC  wcscspn  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/wcscspn.c:44)
 
-ulong64 __cdecl wcscspn(wchar_t *param_1,wchar_t *param_2)
+/* Library Function - Single Match
+    wcscspn
+   
+   Library: Visual Studio 2012 Release */
+
+size_t __cdecl wcscspn(wchar_t *_Str,wchar_t *_Control)
 
 {
   wchar_t *pwVar1;
   wchar_t wVar2;
   wchar_t *pwVar3;
   
-  wVar2 = *param_1;
-  pwVar1 = param_1;
+  wVar2 = *_Str;
+  pwVar1 = _Str;
   while (wVar2 != L'\0') {
-    if (*param_2 != L'\0') {
-      wVar2 = *param_2;
-      pwVar3 = param_2;
+    if (*_Control != L'\0') {
+      wVar2 = *_Control;
+      pwVar3 = _Control;
       do {
         if (wVar2 == *pwVar1) goto LAB_1403cee34;
         pwVar3 = pwVar3 + 1;
@@ -25,6 +30,6 @@ ulong64 __cdecl wcscspn(wchar_t *param_1,wchar_t *param_2)
     wVar2 = *pwVar1;
   }
 LAB_1403cee34:
-  return (longlong)pwVar1 - (longlong)param_1 >> 1;
+  return (longlong)pwVar1 - (longlong)_Str >> 1;
 }
 

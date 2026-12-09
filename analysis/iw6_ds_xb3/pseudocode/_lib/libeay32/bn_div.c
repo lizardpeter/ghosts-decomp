@@ -36,31 +36,31 @@ FUN_140435d90(longlong *param_1,longlong param_2,longlong param_3,longlong param
   ulonglong local_60;
   
   if (*(int *)(param_4 + 8) == 0) {
-    ERR_put_error(3,0x8a,0x67,".\\crypto\\bn\\bn_div.c",0x1ba);
+    FUN_1403f92a0(3,0x8a,0x67,".\\crypto\\bn\\bn_div.c",0x1ba);
     return 0;
   }
-  BN_CTX_start(param_5);
-  plVar8 = (longlong *)BN_CTX_get(param_5);
-  plVar9 = (longlong *)BN_CTX_get(param_5);
-  plVar10 = (longlong *)BN_CTX_get(param_5);
+  FUN_140420e00(param_5);
+  plVar8 = (longlong *)FUN_140420f80(param_5);
+  plVar9 = (longlong *)FUN_140420f80(param_5);
+  plVar10 = (longlong *)FUN_140420f80(param_5);
   if (param_1 == (longlong *)0x0) {
-    param_1 = (longlong *)BN_CTX_get(param_5);
+    param_1 = (longlong *)FUN_140420f80(param_5);
   }
   if ((plVar10 != (longlong *)0x0) && (param_1 != (longlong *)0x0)) {
-    iVar6 = BN_num_bits(param_4);
+    iVar6 = FUN_1403fdcd0(param_4);
     uVar16 = iVar6 >> 0x1f & 0x3f;
     iVar6 = -((iVar6 + uVar16 & 0x3f) - uVar16);
-    iVar7 = BN_lshift(plVar10,param_4,iVar6 + 0x40);
+    iVar7 = FUN_140428220(plVar10,param_4,iVar6 + 0x40);
     if (iVar7 != 0) {
       iVar6 = iVar6 + 0x80;
       *(undefined4 *)(plVar10 + 2) = 0;
-      iVar7 = BN_lshift(plVar9,param_3,iVar6);
+      iVar7 = FUN_140428220(plVar9,param_3,iVar6);
       if (iVar7 != 0) {
         *(undefined4 *)(plVar9 + 2) = 0;
         if ((int)plVar10[1] + 1 < (int)plVar9[1]) {
           plVar11 = plVar9;
           if (*(int *)((longlong)plVar9 + 0xc) < (int)plVar9[1] + 1) {
-            plVar11 = (longlong *)bn_expand2(plVar9);
+            plVar11 = (longlong *)FUN_1403fdfb0(plVar9);
           }
           if (plVar11 == (longlong *)0x0) goto LAB_1404361f1;
           *(undefined8 *)(*plVar9 + (longlong)(int)plVar9[1] * 8) = 0;
@@ -69,7 +69,7 @@ FUN_140435d90(longlong *param_1,longlong param_2,longlong param_3,longlong param
         else {
           plVar11 = plVar9;
           if (*(int *)((longlong)plVar9 + 0xc) < (int)plVar10[1] + 2) {
-            plVar11 = (longlong *)bn_expand2(plVar9);
+            plVar11 = (longlong *)FUN_1403fdfb0(plVar9);
           }
           if (plVar11 == (longlong *)0x0) goto LAB_1404361f1;
           uVar15 = (ulonglong)(int)plVar9[1];
@@ -99,7 +99,7 @@ FUN_140435d90(longlong *param_1,longlong param_2,longlong param_3,longlong param
         *(uint *)(param_1 + 2) = *(uint *)(param_4 + 0x10) ^ *(uint *)(param_3 + 0x10);
         plVar11 = param_1;
         if (*(int *)((longlong)param_1 + 0xc) < iVar18 + 1) {
-          plVar11 = (longlong *)bn_expand2(param_1);
+          plVar11 = (longlong *)FUN_1403fdfb0(param_1);
         }
         if (plVar11 != (longlong *)0x0) {
           uVar16 = iVar18 - 1;
@@ -107,7 +107,7 @@ FUN_140435d90(longlong *param_1,longlong param_2,longlong param_3,longlong param
           local_70 = (ulonglong *)(*param_1 + (longlong)(int)uVar16 * 8);
           plVar11 = plVar8;
           if (*(int *)((longlong)plVar8 + 0xc) < iVar7 + 1) {
-            plVar11 = (longlong *)bn_expand2(plVar8,iVar7 + 1);
+            plVar11 = (longlong *)FUN_1403fdfb0(plVar8,iVar7 + 1);
           }
           if (plVar11 != (longlong *)0x0) {
             if ((int)param_1[1] == 0) {
@@ -125,7 +125,7 @@ FUN_140435d90(longlong *param_1,longlong param_2,longlong param_3,longlong param
                   uVar20 = 0xffffffffffffffff;
                 }
                 else {
-                  uVar20 = bn_div_words(*puVar22,uVar19,uVar15);
+                  uVar20 = FUN_140431560(*puVar22,uVar19,uVar15);
                   auVar2._8_8_ = 0;
                   auVar2._0_8_ = uVar20;
                   auVar3._8_8_ = 0;
@@ -148,13 +148,13 @@ FUN_140435d90(longlong *param_1,longlong param_2,longlong param_3,longlong param
                     } while (uVar19 <= uVar17);
                   }
                 }
-                uVar13 = bn_mul_words(*plVar8,*plVar10,iVar7,uVar20);
+                uVar13 = FUN_140431350(*plVar8,*plVar10,iVar7,uVar20);
                 lVar21 = lVar21 + -8;
                 *(undefined8 *)(*plVar8 + (longlong)iVar7 * 8) = uVar13;
-                lVar14 = bn_sub_words(lVar21,lVar21,*plVar8,iVar7 + 1);
+                lVar14 = FUN_1404317f0(lVar21,lVar21,*plVar8,iVar7 + 1);
                 if (lVar14 != 0) {
                   uVar20 = uVar20 - 1;
-                  lVar14 = bn_add_words(lVar21,lVar21,*plVar10,iVar7);
+                  lVar14 = FUN_1404316d0(lVar21,lVar21,*plVar10,iVar7);
                   if (lVar14 != 0) {
                     *puVar22 = *puVar22 + 1;
                   }
@@ -176,7 +176,7 @@ FUN_140435d90(longlong *param_1,longlong param_2,longlong param_3,longlong param
             }
             if (param_2 != 0) {
               uVar1 = *(undefined4 *)(param_3 + 0x10);
-              BN_rshift(param_2,plVar9,iVar6);
+              FUN_140428390(param_2,plVar9,iVar6);
               if (*(int *)(param_2 + 8) != 0) {
                 *(undefined4 *)(param_2 + 0x10) = uVar1;
               }
@@ -190,7 +190,7 @@ FUN_140435d90(longlong *param_1,longlong param_2,longlong param_3,longlong param
                 *(int *)(param_1 + 1) = (int)param_1[1] + -1;
               } while (0 < (int)param_1[1]);
             }
-            BN_CTX_end(param_5);
+            FUN_140420f00(param_5);
             return 1;
           }
         }
@@ -198,17 +198,18 @@ FUN_140435d90(longlong *param_1,longlong param_2,longlong param_3,longlong param
     }
   }
 LAB_1404361f1:
-  BN_CTX_end(param_5);
+  FUN_140420f00(param_5);
   return 0;
 }
 
 
-// 140436230  BN_div  (line unknown)
+// 140436230  FUN_140436230  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 
 undefined8
-BN_div(longlong *param_1,longlong param_2,longlong *param_3,longlong param_4,undefined8 param_5)
+FUN_140436230(longlong *param_1,longlong param_2,longlong *param_3,longlong param_4,
+             undefined8 param_5)
 
 {
   ulonglong uVar1;
@@ -240,7 +241,7 @@ BN_div(longlong *param_1,longlong param_2,longlong *param_3,longlong param_4,und
   
   if ((0 < (int)param_3[1]) && (*(longlong *)(*param_3 + -8 + (longlong)(int)param_3[1] * 8) == 0))
   {
-    ERR_put_error(3,0x6b,0x6b,".\\crypto\\bn\\bn_div.c",0xc3);
+    FUN_1403f92a0(3,0x6b,0x6b,".\\crypto\\bn\\bn_div.c",0xc3);
     return 0;
   }
   if (((*(byte *)((longlong)param_3 + 0x14) & 4) != 0) || ((*(byte *)(param_4 + 0x14) & 4) != 0)) {
@@ -248,36 +249,36 @@ BN_div(longlong *param_1,longlong param_2,longlong *param_3,longlong param_4,und
     return uVar13;
   }
   if (*(int *)(param_4 + 8) == 0) {
-    ERR_put_error(3,0x6b,0x67,".\\crypto\\bn\\bn_div.c",0xd5);
+    FUN_1403f92a0(3,0x6b,0x67,".\\crypto\\bn\\bn_div.c",0xd5);
     return 0;
   }
-  iVar5 = BN_ucmp(param_3,param_4);
+  iVar5 = FUN_1403fe480(param_3,param_4);
   if (iVar5 < 0) {
-    if ((param_2 != 0) && (lVar7 = BN_copy(param_2,param_3), lVar7 == 0)) {
+    if ((param_2 != 0) && (lVar7 = FUN_1403fe020(param_2,param_3), lVar7 == 0)) {
       return 0;
     }
     if (param_1 != (longlong *)0x0) {
-      BN_set_word(param_1,0);
+      FUN_1403fe170(param_1,0);
     }
     return 1;
   }
-  BN_CTX_start(param_5);
-  plVar8 = (longlong *)BN_CTX_get(param_5);
-  plVar9 = (longlong *)BN_CTX_get(param_5);
-  plVar10 = (longlong *)BN_CTX_get(param_5);
+  FUN_140420e00(param_5);
+  plVar8 = (longlong *)FUN_140420f80(param_5);
+  plVar9 = (longlong *)FUN_140420f80(param_5);
+  plVar10 = (longlong *)FUN_140420f80(param_5);
   if (param_1 == (longlong *)0x0) {
-    param_1 = (longlong *)BN_CTX_get(param_5);
+    param_1 = (longlong *)FUN_140420f80(param_5);
   }
   if ((((plVar10 != (longlong *)0x0) && (param_1 != (longlong *)0x0)) && (plVar8 != (longlong *)0x0)
       ) && (plVar9 != (longlong *)0x0)) {
-    iVar5 = BN_num_bits(param_4);
+    iVar5 = FUN_1403fdcd0(param_4);
     uVar14 = iVar5 >> 0x1f & 0x3f;
     iVar5 = -((iVar5 + uVar14 & 0x3f) - uVar14);
-    iVar6 = BN_lshift(plVar10,param_4,iVar5 + 0x40);
+    iVar6 = FUN_140428220(plVar10,param_4,iVar5 + 0x40);
     if (iVar6 != 0) {
       iVar5 = iVar5 + 0x80;
       *(undefined4 *)(plVar10 + 2) = 0;
-      iVar6 = BN_lshift(plVar9,param_3,iVar5);
+      iVar6 = FUN_140428220(plVar9,param_3,iVar5);
       if (iVar6 != 0) {
         *(undefined4 *)(plVar9 + 2) = 0;
         iVar6 = (int)plVar10[1];
@@ -297,7 +298,7 @@ BN_div(longlong *param_1,longlong param_2,longlong *param_3,longlong param_4,und
         plVar11 = param_1;
         local_48 = iVar6;
         if (*(int *)((longlong)param_1 + 0xc) < iVar20 + 1) {
-          plVar11 = (longlong *)bn_expand2(param_1);
+          plVar11 = (longlong *)FUN_1403fdfb0(param_1);
         }
         if (plVar11 != (longlong *)0x0) {
           *(int *)(param_1 + 1) = iVar20;
@@ -305,15 +306,15 @@ BN_div(longlong *param_1,longlong param_2,longlong *param_3,longlong param_4,und
           puVar21 = (ulonglong *)(*param_1 + (longlong)(int)uVar14 * 8);
           plVar11 = plVar8;
           if (*(int *)((longlong)plVar8 + 0xc) < iVar6 + 1) {
-            plVar11 = (longlong *)bn_expand2(plVar8,iVar6 + 1);
+            plVar11 = (longlong *)FUN_1403fdfb0(plVar8,iVar6 + 1);
           }
           if (plVar11 != (longlong *)0x0) {
-            iVar20 = BN_ucmp(&local_50,plVar10);
+            iVar20 = FUN_1403fe480(&local_50,plVar10);
             if (iVar20 < 0) {
               *(int *)(param_1 + 1) = (int)param_1[1] + -1;
             }
             else {
-              bn_sub_words(local_50,local_50,*plVar10,iVar6);
+              FUN_1404317f0(local_50,local_50,*plVar10,iVar6);
               *puVar21 = 1;
             }
             if ((int)param_1[1] == 0) {
@@ -330,7 +331,7 @@ BN_div(longlong *param_1,longlong param_2,longlong *param_3,longlong param_4,und
                   uVar18 = 0xffffffffffffffff;
                 }
                 else {
-                  uVar18 = bn_div_words(*puVar17,uVar16,uVar1);
+                  uVar18 = FUN_140431560(*puVar17,uVar16,uVar1);
                   auVar2._8_8_ = 0;
                   auVar2._0_8_ = uVar18;
                   auVar3._8_8_ = 0;
@@ -353,13 +354,13 @@ BN_div(longlong *param_1,longlong param_2,longlong *param_3,longlong param_4,und
                     } while (uVar16 <= uVar15);
                   }
                 }
-                uVar13 = bn_mul_words(*plVar8,*plVar10,iVar6,uVar18);
+                uVar13 = FUN_140431350(*plVar8,*plVar10,iVar6,uVar18);
                 *(undefined8 *)(*plVar8 + (longlong)iVar6 * 8) = uVar13;
                 local_50 = local_50 + -8;
-                lVar7 = bn_sub_words(local_50,local_50,*plVar8,iVar6 + 1);
+                lVar7 = FUN_1404317f0(local_50,local_50,*plVar8,iVar6 + 1);
                 if (lVar7 != 0) {
                   uVar18 = uVar18 - 1;
-                  lVar7 = bn_add_words(local_50,local_50,*plVar10,iVar6);
+                  lVar7 = FUN_1404316d0(local_50,local_50,*plVar10,iVar6);
                   if (lVar7 != 0) {
                     *puVar17 = *puVar17 + 1;
                   }
@@ -381,19 +382,19 @@ BN_div(longlong *param_1,longlong param_2,longlong *param_3,longlong param_4,und
             }
             if (param_2 != 0) {
               lVar7 = param_3[2];
-              BN_rshift(param_2,plVar9,iVar5);
+              FUN_140428390(param_2,plVar9,iVar5);
               if (*(int *)(param_2 + 8) != 0) {
                 *(int *)(param_2 + 0x10) = (int)lVar7;
               }
             }
-            BN_CTX_end(param_5);
+            FUN_140420f00(param_5);
             return 1;
           }
         }
       }
     }
   }
-  BN_CTX_end(param_5);
+  FUN_140420f00(param_5);
   return 0;
 }
 

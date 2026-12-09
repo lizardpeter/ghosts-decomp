@@ -26,6 +26,6 @@
   140407337  4883C428             ADD RSP,0x28
   14040733B  E990A7FFFF           JMP 0x140401ad0
 
-; 140407340  EVP_md5  (line unknown)
+; 140407340  FUN_140407340  (line unknown)
   140407340  488D05390B1400       LEA RAX,[0x140547e80]
   140407347  C3                   RET

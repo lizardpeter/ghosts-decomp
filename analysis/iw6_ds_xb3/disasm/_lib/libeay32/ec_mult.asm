@@ -279,7 +279,7 @@ LAB_14041f852:
   14041F865  5D                   POP RBP
   14041F866  C3                   RET
 
-; 14041F870  ec_wNAF_mul  (line unknown)
+; 14041F870  FUN_14041f870  (line unknown)
   14041F870  4C894C2420           MOV qword ptr [RSP + 0x20],R9
   14041F875  4C89442418           MOV qword ptr [RSP + 0x18],R8
   14041F87A  4889542410           MOV qword ptr [RSP + 0x10],RDX
@@ -1088,7 +1088,7 @@ LAB_14042044f:
   140420471  498BFC               MOV RDI,R12
   140420474  E980FAFFFF           JMP 0x14041fef9
 
-; 140420480  ec_wNAF_precompute_mult  (line unknown)
+; 140420480  FUN_140420480  (line unknown)
   140420480  4053                 PUSH RBX
   140420482  55                   PUSH RBP
   140420483  57                   PUSH RDI
@@ -1567,7 +1567,7 @@ LAB_140420b65:
   140420B76  5B                   POP RBX
   140420B77  C3                   RET
 
-; 140420B80  ec_wNAF_have_precompute_mult  (line unknown)
+; 140420B80  FUN_140420b80  (line unknown)
   140420B80  B828000000           MOV EAX,0x28
   140420B85  E886A4F8FF           CALL 0x1403ab010
   140420B8A  482BE0               SUB RSP,RAX

@@ -2,41 +2,49 @@
 
 // 1403D47E8  _mbsnicmp_l  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/mbsnicmp.c:52)
 
-int __cdecl _mbsnicmp_l(uchar *param_1,uchar *param_2,ulong64 param_3,localeinfo_struct *param_4)
+/* Library Function - Single Match
+    _mbsnicmp_l
+   
+   Library: Visual Studio 2012 Release */
+
+int __cdecl _mbsnicmp_l(uchar *_Str1,uchar *_Str2,size_t _MaxCount,_locale_t _Locale)
 
 {
   byte bVar1;
   int iVar2;
-  int *piVar3;
+  ulong *puVar3;
   ulonglong uVar4;
   byte *pbVar5;
   byte *pbVar6;
   ushort uVar7;
-  _LocaleUpdate local_28;
+  _LocaleUpdate local_28 [8];
+  longlong local_20;
+  longlong local_18;
+  char local_10;
   ulonglong uVar8;
   
-  if (param_3 == 0) {
+  if (_MaxCount == 0) {
     iVar2 = 0;
   }
   else {
-    _LocaleUpdate::_LocaleUpdate(&local_28,param_4);
-    if ((local_28.localeinfo.mbcinfo)->ismbcodepage == 0) {
-      iVar2 = _strnicmp((char *)param_1,(char *)param_2,param_3);
+    _LocaleUpdate::_LocaleUpdate(local_28,_Locale);
+    if (*(int *)(local_20 + 8) == 0) {
+      iVar2 = _strnicmp((char *)_Str1,(char *)_Str2,_MaxCount);
     }
-    else if ((param_1 == (uchar *)0x0) || (param_2 == (uchar *)0x0)) {
-      piVar3 = _errno();
-      *piVar3 = 0x16;
-      _invalid_parameter_noinfo();
+    else if ((_Str1 == (uchar *)0x0) || (_Str2 == (uchar *)0x0)) {
+      puVar3 = __doserrno();
+      *puVar3 = 0x16;
+      FUN_1403b7960();
       iVar2 = 0x7fffffff;
     }
     else {
       do {
-        uVar4 = (ulonglong)*param_1;
-        param_3 = param_3 - 1;
-        pbVar5 = param_1 + 1;
-        if (((local_28.localeinfo.mbcinfo)->mbctype[uVar4 + 1] & 4) == 0) {
-          if (((local_28.localeinfo.mbcinfo)->mbctype[uVar4 + 1] & 0x10) != 0) {
-            uVar4 = (ulonglong)(local_28.localeinfo.mbcinfo)->mbcasemap[uVar4];
+        uVar4 = (ulonglong)*_Str1;
+        _MaxCount = _MaxCount - 1;
+        pbVar5 = _Str1 + 1;
+        if ((*(byte *)(uVar4 + 0x19 + local_20) & 4) == 0) {
+          if ((*(byte *)(uVar4 + 0x19 + local_20) & 0x10) != 0) {
+            uVar4 = (ulonglong)*(byte *)(uVar4 + 0x119 + local_20);
           }
         }
         else if (*pbVar5 == 0) {
@@ -44,25 +52,24 @@ int __cdecl _mbsnicmp_l(uchar *param_1,uchar *param_2,ulong64 param_3,localeinfo
         }
         else {
           bVar1 = *pbVar5;
-          pbVar5 = param_1 + 2;
-          uVar7 = CONCAT11(*param_1,bVar1);
+          pbVar5 = _Str1 + 2;
+          uVar7 = CONCAT11(*_Str1,bVar1);
           uVar4 = (ulonglong)uVar7;
-          if ((uVar7 < (local_28.localeinfo.mbcinfo)->mbulinfo[0]) ||
-             ((local_28.localeinfo.mbcinfo)->mbulinfo[1] < uVar7)) {
-            if (((local_28.localeinfo.mbcinfo)->mbulinfo[3] <= uVar7) &&
-               (uVar7 <= (local_28.localeinfo.mbcinfo)->mbulinfo[4])) {
-              uVar4 = (ulonglong)(ushort)(uVar7 + (local_28.localeinfo.mbcinfo)->mbulinfo[5]);
+          if ((uVar7 < *(ushort *)(local_20 + 0xc)) || (*(ushort *)(local_20 + 0xe) < uVar7)) {
+            if ((*(ushort *)(local_20 + 0x12) <= uVar7) && (uVar7 <= *(ushort *)(local_20 + 0x14)))
+            {
+              uVar4 = (ulonglong)(ushort)(uVar7 + *(short *)(local_20 + 0x16));
             }
           }
           else {
-            uVar4 = (ulonglong)(ushort)(uVar7 + (local_28.localeinfo.mbcinfo)->mbulinfo[2]);
+            uVar4 = (ulonglong)(ushort)(uVar7 + *(short *)(local_20 + 0x10));
           }
         }
-        uVar8 = (ulonglong)*param_2;
-        pbVar6 = param_2 + 1;
-        if (((local_28.localeinfo.mbcinfo)->mbctype[uVar8 + 1] & 4) == 0) {
-          if (((local_28.localeinfo.mbcinfo)->mbctype[uVar8 + 1] & 0x10) != 0) {
-            uVar8 = (ulonglong)(local_28.localeinfo.mbcinfo)->mbcasemap[uVar8];
+        uVar8 = (ulonglong)*_Str2;
+        pbVar6 = _Str2 + 1;
+        if ((*(byte *)(uVar8 + 0x19 + local_20) & 4) == 0) {
+          if ((*(byte *)(uVar8 + 0x19 + local_20) & 0x10) != 0) {
+            uVar8 = (ulonglong)*(byte *)(uVar8 + 0x119 + local_20);
           }
         }
         else if (*pbVar6 == 0) {
@@ -70,18 +77,17 @@ int __cdecl _mbsnicmp_l(uchar *param_1,uchar *param_2,ulong64 param_3,localeinfo
         }
         else {
           bVar1 = *pbVar6;
-          pbVar6 = param_2 + 2;
-          uVar7 = CONCAT11(*param_2,bVar1);
+          pbVar6 = _Str2 + 2;
+          uVar7 = CONCAT11(*_Str2,bVar1);
           uVar8 = (ulonglong)uVar7;
-          if ((uVar7 < (local_28.localeinfo.mbcinfo)->mbulinfo[0]) ||
-             ((local_28.localeinfo.mbcinfo)->mbulinfo[1] < uVar7)) {
-            if (((local_28.localeinfo.mbcinfo)->mbulinfo[3] <= uVar7) &&
-               (uVar7 <= (local_28.localeinfo.mbcinfo)->mbulinfo[4])) {
-              uVar8 = (ulonglong)(ushort)(uVar7 + (local_28.localeinfo.mbcinfo)->mbulinfo[5]);
+          if ((uVar7 < *(ushort *)(local_20 + 0xc)) || (*(ushort *)(local_20 + 0xe) < uVar7)) {
+            if ((*(ushort *)(local_20 + 0x12) <= uVar7) && (uVar7 <= *(ushort *)(local_20 + 0x14)))
+            {
+              uVar8 = (ulonglong)(ushort)(uVar7 + *(short *)(local_20 + 0x16));
             }
           }
           else {
-            uVar8 = (ulonglong)(ushort)(uVar7 + (local_28.localeinfo.mbcinfo)->mbulinfo[2]);
+            uVar8 = (ulonglong)(ushort)(uVar7 + *(short *)(local_20 + 0x10));
           }
         }
         uVar7 = (ushort)uVar4;
@@ -89,26 +95,24 @@ int __cdecl _mbsnicmp_l(uchar *param_1,uchar *param_2,ulong64 param_3,localeinfo
           iVar2 = (-(uint)((ushort)uVar8 < uVar7) & 2) - 1;
           goto LAB_1403d4942;
         }
-      } while ((uVar7 != 0) && (param_1 = pbVar5, param_2 = pbVar6, param_3 != 0));
+      } while ((uVar7 != 0) && (_Str1 = pbVar5, _Str2 = pbVar6, _MaxCount != 0));
       iVar2 = 0;
     }
 LAB_1403d4942:
-    if (local_28.updated != false) {
-      (local_28.ptd)->_ownlocale = (local_28.ptd)->_ownlocale & 0xfffffffd;
+    if (local_10 != '\0') {
+      *(uint *)(local_18 + 200) = *(uint *)(local_18 + 200) & 0xfffffffd;
     }
   }
   return iVar2;
 }
 
 
-// 1403D47E0  _mbsnicmp  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/mbsnicmp.c:118)
+// 1403D47E0  FUN_1403d47e0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/mbsnicmp.c:118)
 
-int __cdecl _mbsnicmp(uchar *param_1,uchar *param_2,ulong64 param_3)
+void FUN_1403d47e0(uchar *param_1,uchar *param_2,size_t param_3)
 
 {
-  int iVar1;
-  
-  iVar1 = _mbsnicmp_l(param_1,param_2,param_3,(localeinfo_struct *)0x0);
-  return iVar1;
+  _mbsnicmp_l(param_1,param_2,param_3,(_locale_t)0x0);
+  return;
 }
 

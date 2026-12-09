@@ -67,6 +67,6 @@ LAB_1403c42ce:
   1403C42DF  5F                   POP RDI
   1403C42E0  C3                   RET
 
-; 1403C4220  _mbsrchr  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/mbsrchr.c:85)
+; 1403C4220  FUN_1403c4220  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/mbsrchr.c:85)
   1403C4220  4533C0               XOR R8D,R8D
   1403C4223  E900000000           JMP 0x1403c4228

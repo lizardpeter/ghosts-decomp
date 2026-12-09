@@ -2,8 +2,12 @@
 
 // 1403ABDFC  __ArrayUnwind  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/ehvecdtr.cpp:112)
 
-void __cdecl
-__ArrayUnwind(void *param_1,ulong64 param_2,int param_3,_func___cdecl_void_void_ptr *param_4)
+/* Library Function - Single Match
+    void __cdecl __ArrayUnwind(void * __ptr64,unsigned __int64,int,void (__cdecl*)(void * __ptr64))
+   
+   Library: Visual Studio 2012 Release */
+
+void __cdecl __ArrayUnwind(void *param_1,__uint64 param_2,int param_3,_func_void_void_ptr *param_4)
 
 {
   while( true ) {
@@ -18,7 +22,15 @@ __ArrayUnwind(void *param_1,ulong64 param_2,int param_3,_func___cdecl_void_void_
 
 // 140480B7E  filt$0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/ehvecdtr.cpp:123)
 
-undefined4 `__ArrayUnwind'::__l1::filt_0(undefined8 param_1,longlong param_2)
+/* Library Function - Single Match
+    int `void __cdecl __ArrayUnwind(void * __ptr64,unsigned __int64,int,void (__cdecl*)(void *
+   __ptr64))'::`1'::filt$0
+   
+   Library: Visual Studio 2005 Release */
+
+undefined4
+`void___cdecl___ArrayUnwind(void*___ptr64,unsigned___int64,int,void_(__cdecl*)(void*___ptr64))'::
+__l1::filt_0(undefined8 param_1,longlong param_2)
 
 {
   *(undefined8 *)(param_2 + 0x38) = param_1;
@@ -29,15 +41,21 @@ undefined4 `__ArrayUnwind'::__l1::filt_0(undefined8 param_1,longlong param_2)
     return *(undefined4 *)(param_2 + 0x20);
   }
                     /* WARNING: Subroutine does not return */
-  terminate();
+  FUN_1403ba72c();
 }
 
 
 // 1403ABD9C  `eh_vector_destructor_iterator'  (line unknown)
 
+/* Library Function - Single Match
+    void __cdecl `eh vector destructor iterator'(void * __ptr64,unsigned __int64,int,void
+   (__cdecl*)(void * __ptr64))
+   
+   Library: Visual Studio 2012 Release */
+
 void __cdecl
 _eh_vector_destructor_iterator_
-          (void *param_1,ulong64 param_2,int param_3,_func___cdecl_void_void_ptr *param_4)
+          (void *param_1,__uint64 param_2,int param_3,_func_void_void_ptr *param_4)
 
 {
   void *pvVar1;
@@ -59,12 +77,19 @@ _eh_vector_destructor_iterator_
 
 // 140480B52  fin$0  (line unknown)
 
-void ``eh_vector_destructor_iterator''::__l1::fin_0(undefined8 param_1,longlong param_2)
+/* Library Function - Single Match
+    int `void __cdecl `eh vector destructor iterator'(void * __ptr64,unsigned __int64,int,void
+   (__cdecl*)(void * __ptr64))'::`1'::fin$0
+   
+   Library: Visual Studio 2005 Release */
+
+void `void___cdecl_`eh_vector_destructor_iterator'(void*___ptr64,unsigned___int64,int,void_(__cdecl*)(void*___ptr64))'
+     ::__l1::fin_0(undefined8 param_1,longlong param_2)
 
 {
   if (*(int *)(param_2 + 0x20) == 0) {
-    __ArrayUnwind(*(void **)(param_2 + 0x60),*(ulong64 *)(param_2 + 0x68),*(int *)(param_2 + 0x70),
-                  *(_func___cdecl_void_void_ptr **)(param_2 + 0x78));
+    __ArrayUnwind(*(void **)(param_2 + 0x60),*(__uint64 *)(param_2 + 0x68),*(int *)(param_2 + 0x70),
+                  *(_func_void_void_ptr **)(param_2 + 0x78));
   }
   return;
 }

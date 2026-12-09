@@ -2,26 +2,32 @@
 
 // 1403C40AC  xtoa_s  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/xtoa.c:93)
 
-int __cdecl xtoa_s(ulong param_1,char *param_2,ulong64 param_3,uint param_4,int param_5)
+/* Library Function - Single Match
+    xtoa_s
+   
+   Library: Visual Studio 2012 Release */
+
+ulong xtoa_s(uint param_1,char *param_2,ulonglong param_3,uint param_4,int param_5)
 
 {
-  char *pcVar1;
-  int *piVar2;
-  ulonglong uVar3;
+  ulonglong uVar1;
+  char *pcVar2;
+  ulong *puVar3;
   ulonglong uVar4;
   char cVar5;
-  int iVar6;
+  ulong uVar6;
   char *pcVar7;
   char *pcVar8;
+  ulonglong uVar9;
   
   if ((param_2 != (char *)0x0) && (param_3 != 0)) {
     *param_2 = '\0';
     if (param_3 <= (ulonglong)(param_5 != 0) + 1) {
-      piVar2 = _errno();
-      iVar6 = 0x22;
+      puVar3 = __doserrno();
+      uVar6 = 0x22;
       goto LAB_1403c40d6;
     }
-    iVar6 = 0x22;
+    uVar6 = 0x22;
     if (param_4 - 2 < 0x23) {
       pcVar8 = param_2;
       if (param_5 != 0) {
@@ -30,13 +36,14 @@ int __cdecl xtoa_s(ulong param_1,char *param_2,ulong64 param_3,uint param_4,int 
         param_1 = -param_1;
       }
       uVar4 = (ulonglong)(param_5 != 0);
-      pcVar1 = pcVar8;
+      pcVar2 = pcVar8;
+      uVar9 = (ulonglong)param_1;
       do {
-        pcVar7 = pcVar1;
-        uVar3 = (ulonglong)param_1;
-        param_1 = param_1 / param_4;
-        cVar5 = (char)(uVar3 % (ulonglong)param_4);
-        if ((uint)(uVar3 % (ulonglong)param_4) < 10) {
+        pcVar7 = pcVar2;
+        uVar1 = uVar9 / param_4;
+        uVar9 = uVar9 % (ulonglong)param_4;
+        cVar5 = (char)uVar9;
+        if ((uint)uVar9 < 10) {
           cVar5 = cVar5 + '0';
         }
         else {
@@ -44,7 +51,7 @@ int __cdecl xtoa_s(ulong param_1,char *param_2,ulong64 param_3,uint param_4,int 
         }
         *pcVar7 = cVar5;
         uVar4 = uVar4 + 1;
-      } while ((param_1 != 0) && (pcVar1 = pcVar7 + 1, uVar4 < param_3));
+      } while (((int)uVar1 != 0) && (pcVar2 = pcVar7 + 1, uVar9 = uVar1, uVar4 < param_3));
       if (uVar4 < param_3) {
         pcVar7[1] = '\0';
         do {
@@ -57,93 +64,105 @@ int __cdecl xtoa_s(ulong param_1,char *param_2,ulong64 param_3,uint param_4,int 
         return 0;
       }
       *param_2 = '\0';
-      piVar2 = _errno();
+      puVar3 = __doserrno();
       goto LAB_1403c40d6;
     }
   }
-  piVar2 = _errno();
-  iVar6 = 0x16;
+  puVar3 = __doserrno();
+  uVar6 = 0x16;
 LAB_1403c40d6:
-  *piVar2 = iVar6;
-  _invalid_parameter_noinfo();
-  return iVar6;
+  *puVar3 = uVar6;
+  FUN_1403b7960();
+  return uVar6;
 }
 
 
 // 1403D4314  xtow_s  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/xtoa.c:93)
 
-int __cdecl xtow_s(ulong param_1,ushort *param_2,ulong64 param_3,uint param_4,int param_5)
+/* Library Function - Single Match
+    xtow_s
+   
+   Library: Visual Studio 2012 Release */
+
+ulong xtow_s(uint param_1,short *param_2,ulonglong param_3,uint param_4,int param_5)
 
 {
-  ushort *puVar1;
-  int *piVar2;
-  ulonglong uVar3;
+  ulonglong uVar1;
+  short *psVar2;
+  ulong *puVar3;
   ulonglong uVar4;
   short sVar5;
-  ushort uVar6;
-  int iVar7;
-  ushort *puVar8;
-  ushort *puVar9;
+  ulong uVar6;
+  short *psVar7;
+  short *psVar8;
+  ulonglong uVar9;
   
-  if ((param_2 != (ushort *)0x0) && (param_3 != 0)) {
+  if ((param_2 != (short *)0x0) && (param_3 != 0)) {
     *param_2 = 0;
     if (param_3 <= (ulonglong)(param_5 != 0) + 1) {
-      piVar2 = _errno();
-      iVar7 = 0x22;
+      puVar3 = __doserrno();
+      uVar6 = 0x22;
       goto LAB_1403d4345;
     }
-    iVar7 = 0x22;
+    uVar6 = 0x22;
     if (param_4 - 2 < 0x23) {
-      puVar8 = param_2;
+      psVar7 = param_2;
       if (param_5 != 0) {
-        puVar8 = param_2 + 1;
+        psVar7 = param_2 + 1;
         *param_2 = 0x2d;
         param_1 = -param_1;
       }
       uVar4 = (ulonglong)(param_5 != 0);
-      puVar1 = puVar8;
+      psVar2 = psVar7;
+      uVar9 = (ulonglong)param_1;
       do {
-        puVar9 = puVar1;
-        uVar3 = (ulonglong)param_1;
-        param_1 = param_1 / param_4;
-        sVar5 = (short)(uVar3 % (ulonglong)param_4);
-        if ((uint)(uVar3 % (ulonglong)param_4) < 10) {
-          uVar6 = sVar5 + 0x30;
+        psVar8 = psVar2;
+        uVar1 = uVar9 / param_4;
+        uVar9 = uVar9 % (ulonglong)param_4;
+        sVar5 = (short)uVar9;
+        if ((uint)uVar9 < 10) {
+          sVar5 = sVar5 + 0x30;
         }
         else {
-          uVar6 = sVar5 + 0x57;
+          sVar5 = sVar5 + 0x57;
         }
-        *puVar9 = uVar6;
+        *psVar8 = sVar5;
         uVar4 = uVar4 + 1;
-      } while ((param_1 != 0) && (puVar1 = puVar9 + 1, uVar4 < param_3));
+      } while (((int)uVar1 != 0) && (psVar2 = psVar8 + 1, uVar9 = uVar1, uVar4 < param_3));
       if (uVar4 < param_3) {
-        puVar9[1] = 0;
+        psVar8[1] = 0;
         do {
-          uVar6 = *puVar9;
-          *puVar9 = *puVar8;
-          *puVar8 = uVar6;
-          puVar8 = puVar8 + 1;
-          puVar9 = puVar9 + -1;
-        } while (puVar8 < puVar9);
+          sVar5 = *psVar8;
+          *psVar8 = *psVar7;
+          *psVar7 = sVar5;
+          psVar7 = psVar7 + 1;
+          psVar8 = psVar8 + -1;
+        } while (psVar7 < psVar8);
         return 0;
       }
       *param_2 = 0;
-      piVar2 = _errno();
+      puVar3 = __doserrno();
       goto LAB_1403d4345;
     }
   }
-  piVar2 = _errno();
-  iVar7 = 0x16;
+  puVar3 = __doserrno();
+  uVar6 = 0x16;
 LAB_1403d4345:
-  *piVar2 = iVar7;
-  _invalid_parameter_noinfo();
-  return iVar7;
+  *puVar3 = uVar6;
+  FUN_1403b7960();
+  return uVar6;
 }
 
 
 // 140470178  xtoa  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/xtoa.c:93)
 
-void __cdecl xtoa(ulong param_1,char *param_2,uint param_3,int param_4)
+/* Library Function - Single Match
+    xtoa
+   
+   Libraries: Visual Studio 2008 Release, Visual Studio 2010 Release, Visual Studio 2012 Release,
+   Visual Studio 2019 Release */
+
+void xtoa(uint param_1,char *param_2,uint param_3,int param_4)
 
 {
   ulonglong uVar1;
@@ -163,7 +182,7 @@ void __cdecl xtoa(ulong param_1,char *param_2,uint param_3,int param_4)
     pcVar5 = param_2;
     uVar1 = (ulonglong)param_1;
     uVar2 = uVar1 / param_3;
-    param_1 = (ulong)uVar2;
+    param_1 = (uint)uVar2;
     uVar1 = uVar1 % (ulonglong)param_3;
     cVar3 = (char)uVar1;
     if ((uint)uVar1 < 10) {
@@ -189,48 +208,50 @@ void __cdecl xtoa(ulong param_1,char *param_2,uint param_3,int param_4)
 
 // 1403D42EC  _itow_s  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/xtoa.c:172)
 
-int __cdecl _itow_s(int param_1,ushort *param_2,ulong64 param_3,int param_4)
+/* Library Function - Single Match
+    _itow_s
+   
+   Library: Visual Studio 2012 Release */
+
+errno_t __cdecl _itow_s(int _Val,wchar_t *_DstBuf,size_t _SizeInWords,int _Radix)
 
 {
-  int iVar1;
+  errno_t eVar1;
   
-  if ((param_4 == 10) && (param_1 < 0)) {
-    iVar1 = 1;
-  }
-  else {
-    iVar1 = 0;
-  }
-  iVar1 = xtow_s(param_1,param_2,param_3,param_4,iVar1);
-  return iVar1;
+  eVar1 = xtow_s();
+  return eVar1;
 }
 
 
 // 1403C4098  _ultoa_s  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/xtoa.c:199)
 
-int __cdecl _ultoa_s(ulong param_1,char *param_2,ulong64 param_3,int param_4)
+/* Library Function - Single Match
+    _ultoa_s
+   
+   Library: Visual Studio 2012 Release */
+
+errno_t __cdecl _ultoa_s(ulong _Val,char *_DstBuf,size_t _Size,int _Radix)
 
 {
-  int iVar1;
+  errno_t eVar1;
   
-  iVar1 = xtoa_s(param_1,param_2,param_3,param_4,0);
-  return iVar1;
+  eVar1 = xtoa_s();
+  return eVar1;
 }
 
 
 // 14047014C  _itoa  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/xtoa.c:235)
 
-char * __cdecl _itoa(int param_1,char *param_2,int param_3)
+/* Library Function - Single Match
+    _itoa
+   
+   Libraries: Visual Studio 2008 Release, Visual Studio 2010 Release, Visual Studio 2012 Release,
+   Visual Studio 2019 Release */
+
+char * __cdecl _itoa(int _Value,char *_Dest,int _Radix)
 
 {
-  int iVar1;
-  
-  if ((param_3 == 10) && (param_1 < 0)) {
-    iVar1 = 1;
-  }
-  else {
-    iVar1 = 0;
-  }
-  xtoa(param_1,param_2,param_3,iVar1);
-  return param_2;
+  xtoa();
+  return _Dest;
 }
 

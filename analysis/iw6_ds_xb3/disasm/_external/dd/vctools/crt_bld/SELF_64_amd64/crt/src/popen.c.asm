@@ -472,7 +472,7 @@ LAB_1403af827:
   1403AF838  5B                   POP RBX
   1403AF839  C3                   RET
 
-; 140480CFC  _popen$fin$0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/popen.c:412)
+; 140480CFC  FUN_140480cfc  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/popen.c:412)
   140480CFC  4055                 PUSH RBP
   140480CFE  4883EC50             SUB RSP,0x50
   140480D02  488BEA               MOV RBP,RDX
@@ -551,7 +551,7 @@ LAB_1403af1a8:
   1403AF1B6  5F                   POP RDI
   1403AF1B7  C3                   RET
 
-; 140480CE1  _pclose$fin$0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/popen.c:494)
+; 140480CE1  FUN_140480ce1  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/popen.c:494)
   140480CE1  4055                 PUSH RBP
   140480CE3  4883EC20             SUB RSP,0x20
   140480CE7  488BEA               MOV RBP,RDX

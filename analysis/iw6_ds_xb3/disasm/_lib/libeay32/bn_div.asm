@@ -354,7 +354,7 @@ LAB_1404361fb:
   140436227  5D                   POP RBP
   140436228  C3                   RET
 
-; 140436230  BN_div  (line unknown)
+; 140436230  FUN_140436230  (line unknown)
   140436230  4C89442418           MOV qword ptr [RSP + 0x18],R8
   140436235  4889542410           MOV qword ptr [RSP + 0x10],RDX
   14043623A  53                   PUSH RBX

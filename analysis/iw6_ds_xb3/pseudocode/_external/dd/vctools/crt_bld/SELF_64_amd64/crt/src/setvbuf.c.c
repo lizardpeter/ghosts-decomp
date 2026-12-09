@@ -2,61 +2,67 @@
 
 // 1403AFB28  setvbuf  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/setvbuf.c:50)
 
-int __cdecl setvbuf(_iobuf *param_1,char *param_2,int param_3,ulong64 param_4)
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* Library Function - Single Match
+    setvbuf
+   
+   Library: Visual Studio 2012 Release */
+
+int __cdecl setvbuf(FILE *_File,char *_Buf,int _Mode,size_t _Size)
 
 {
-  int *piVar1;
-  ulonglong uVar2;
-  int iVar3;
+  ulong *puVar1;
+  ulonglong _Size_00;
+  int iVar2;
   
-  iVar3 = 0;
-  if ((((param_1 == (_iobuf *)0x0) || ((param_3 & 0xffffffbbU) != 0)) || (param_3 == 0x44)) ||
-     (((param_3 & 0xffffffbfU) == 0 && (0x7ffffffd < param_4 - 2)))) {
-    piVar1 = _errno();
-    *piVar1 = 0x16;
-    _invalid_parameter_noinfo();
+  iVar2 = 0;
+  if ((((_File == (FILE *)0x0) || ((_Mode & 0xffffffbbU) != 0)) || (_Mode == 0x44)) ||
+     (((_Mode & 0xffffffbfU) == 0 && (0x7ffffffd < _Size - 2)))) {
+    puVar1 = __doserrno();
+    *puVar1 = 0x16;
+    FUN_1403b7960();
     return -1;
   }
-  uVar2 = param_4 & 0xfffffffffffffffe;
-  _lock_file(param_1);
-  _flush(param_1);
-  _freebuf(param_1);
-  param_1->_flag = param_1->_flag & 0xffffc2f3;
-  if ((param_3 & 4U) == 0) {
-    if (param_2 == (char *)0x0) {
-      param_2 = _malloc_crt(uVar2);
-      if ((int *)param_2 == (int *)0x0) {
-        _cflush = _cflush + 1;
-        iVar3 = -1;
+  _Size_00 = _Size & 0xfffffffffffffffe;
+  _lock_file(_File);
+  _flush(_File);
+  _freebuf(_File);
+  _File->_flag = _File->_flag & 0xffffc2f3;
+  if ((_Mode & 4U) == 0) {
+    if (_Buf == (char *)0x0) {
+      _Buf = _malloc_crt(_Size_00);
+      if ((int *)_Buf == (int *)0x0) {
+        _DAT_145896a18 = _DAT_145896a18 + 1;
+        iVar2 = -1;
         goto LAB_1403afc0c;
       }
-      param_1->_flag = param_1->_flag | 0x408;
+      _File->_flag = _File->_flag | 0x408;
     }
     else {
-      param_1->_flag = param_1->_flag | 0x500;
+      _File->_flag = _File->_flag | 0x500;
     }
   }
   else {
-    param_1->_flag = param_1->_flag | 4;
-    param_2 = (char *)&param_1->_charbuf;
-    uVar2 = 2;
+    _File->_flag = _File->_flag | 4;
+    _Buf = (char *)&_File->_charbuf;
+    _Size_00 = 2;
   }
-  param_1->_bufsiz = (int)uVar2;
-  param_1->_base = param_2;
-  param_1->_ptr = param_2;
-  param_1->_cnt = 0;
+  _File->_bufsiz = (int)_Size_00;
+  _File->_base = _Buf;
+  _File->_ptr = _Buf;
+  _File->_cnt = 0;
 LAB_1403afc0c:
-  _unlock_file(param_1);
-  return iVar3;
+  _unlock_file(_File);
+  return iVar2;
 }
 
 
-// 140480D3E  setvbuf$fin$0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/setvbuf.c:150)
+// 140480D3E  FUN_140480d3e  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/setvbuf.c:150)
 
-void setvbuf_fin_0(undefined8 param_1,longlong param_2)
+void FUN_140480d3e(undefined8 param_1,longlong param_2)
 
 {
-  _unlock_file(*(_iobuf **)(param_2 + 0x40));
+  _unlock_file(*(FILE **)(param_2 + 0x40));
   return;
 }
 

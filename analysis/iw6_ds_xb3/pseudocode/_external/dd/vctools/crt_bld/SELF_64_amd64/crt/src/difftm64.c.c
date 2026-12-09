@@ -2,19 +2,24 @@
 
 // 1403B107C  _difftime64  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/difftm64.c:37)
 
-double __cdecl _difftime64(long64 param_1,long64 param_2)
+/* Library Function - Single Match
+    _difftime64
+   
+   Library: Visual Studio 2012 Release */
+
+double __cdecl _difftime64(__time64_t _Time1,__time64_t _Time2)
 
 {
-  int *piVar1;
+  ulong *puVar1;
   double dVar2;
   
-  if ((param_2 < 0) || (param_1 < 0)) {
-    piVar1 = _errno();
+  if ((_Time2 < 0) || (_Time1 < 0)) {
+    puVar1 = __doserrno();
     dVar2 = 0.0;
-    *piVar1 = 0x16;
+    *puVar1 = 0x16;
   }
   else {
-    dVar2 = (double)(param_1 - param_2);
+    dVar2 = (double)(_Time1 - _Time2);
   }
   return dVar2;
 }

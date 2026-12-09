@@ -86,7 +86,7 @@ LAB_140448e49:
   140448E61  5E                   POP RSI
   140448E62  C3                   RET
 
-; 140448E70  SSL_use_PrivateKey  (line unknown)
+; 140448E70  FUN_140448e70  (line unknown)
   140448E70  4053                 PUSH RBX
   140448E72  B830000000           MOV EAX,0x30
   140448E77  E89421F6FF           CALL 0x1403ab010
@@ -235,7 +235,7 @@ LAB_140449046:
   14044908C  5E                   POP RSI
   14044908D  C3                   RET
 
-; 140449090  SSL_CTX_use_PrivateKey  (line unknown)
+; 140449090  FUN_140449090  (line unknown)
   140449090  4053                 PUSH RBX
   140449092  B830000000           MOV EAX,0x30
   140449097  E8741FF6FF           CALL 0x1403ab010
@@ -279,7 +279,7 @@ LAB_140449112:
   140449121  5B                   POP RBX
   140449122  E909FCFFFF           JMP 0x140448d30
 
-; 140449130  SSL_CTX_use_PrivateKey_file  (line unknown)
+; 140449130  FUN_140449130  (line unknown)
   140449130  48895C2408           MOV qword ptr [RSP + 0x8],RBX
   140449135  48896C2410           MOV qword ptr [RSP + 0x10],RBP
   14044913A  4889742418           MOV qword ptr [RSP + 0x18],RSI
@@ -369,7 +369,7 @@ LAB_14044924e:
   140449268  415C                 POP R12
   14044926A  C3                   RET
 
-; 140449270  SSL_use_certificate  (line unknown)
+; 140449270  FUN_140449270  (line unknown)
   140449270  4053                 PUSH RBX
   140449272  B830000000           MOV EAX,0x30
   140449277  E8941DF6FF           CALL 0x1403ab010
@@ -413,7 +413,7 @@ LAB_1404492f4:
   140449303  5B                   POP RBX
   140449304  E907FCFFFF           JMP 0x140448f10
 
-; 140449310  SSL_CTX_use_certificate  (line unknown)
+; 140449310  FUN_140449310  (line unknown)
   140449310  4053                 PUSH RBX
   140449312  B830000000           MOV EAX,0x30
   140449317  E8F41CF6FF           CALL 0x1403ab010
@@ -457,7 +457,7 @@ LAB_140449392:
   1404493A1  5B                   POP RBX
   1404493A2  E969FBFFFF           JMP 0x140448f10
 
-; 1404493B0  SSL_CTX_use_certificate_file  (line unknown)
+; 1404493B0  FUN_1404493b0  (line unknown)
   1404493B0  48895C2408           MOV qword ptr [RSP + 0x8],RBX
   1404493B5  48896C2410           MOV qword ptr [RSP + 0x10],RBP
   1404493BA  4889742418           MOV qword ptr [RSP + 0x18],RSI
@@ -547,7 +547,7 @@ LAB_1404494ce:
   1404494E8  415C                 POP R12
   1404494EA  C3                   RET
 
-; 1404494F0  SSL_CTX_use_certificate_chain_file  (line unknown)
+; 1404494F0  FUN_1404494f0  (line unknown)
   1404494F0  48895C2410           MOV qword ptr [RSP + 0x10],RBX
   1404494F5  48896C2418           MOV qword ptr [RSP + 0x18],RBP
   1404494FA  4889742420           MOV qword ptr [RSP + 0x20],RSI

@@ -2,33 +2,41 @@
 
 // 1403C2C40  _fcloseall  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/closeall.c:43)
 
+/* Library Function - Single Match
+    _fcloseall
+   
+   Library: Visual Studio 2012 Release */
+
 int __cdecl _fcloseall(void)
 
 {
-  _iobuf *p_Var1;
+  FILE *_File;
+  int iVar1;
   int iVar2;
-  int iVar3;
+  longlong lVar3;
   int iVar4;
   
   iVar4 = 0;
   _lock(1);
-  for (iVar3 = 3; iVar3 < _nstream; iVar3 = iVar3 + 1) {
-    p_Var1 = __piob[iVar3];
-    if (p_Var1 != (_iobuf *)0x0) {
-      if ((p_Var1->_flag & 0x83) != 0) {
-        iVar2 = fclose(p_Var1);
-        if (iVar2 != -1) {
+  for (iVar2 = 3; iVar2 < DAT_14589bf60; iVar2 = iVar2 + 1) {
+    lVar3 = (longlong)iVar2;
+    _File = *(FILE **)(DAT_14589bf58 + lVar3 * 8);
+    if (_File != (FILE *)0x0) {
+      if ((_File->_flag & 0x83) != 0) {
+        iVar1 = fclose(_File);
+        if (iVar1 != -1) {
           iVar4 = iVar4 + 1;
         }
       }
-      if (0x13 < iVar3) {
-        DeleteCriticalSection((LPCRITICAL_SECTION)((longlong)__piob[iVar3] + 0x30));
-        free(__piob[iVar3]);
-        __piob[iVar3] = (void *)0x0;
+      if (0x13 < iVar2) {
+        DeleteCriticalSection((LPCRITICAL_SECTION)(*(longlong *)(DAT_14589bf58 + lVar3 * 8) + 0x30))
+        ;
+        free(*(void **)(DAT_14589bf58 + lVar3 * 8));
+        *(undefined8 *)(DAT_14589bf58 + lVar3 * 8) = 0;
       }
     }
   }
-  _unlock(1);
+  FUN_1403c079c(1);
   return iVar4;
 }
 

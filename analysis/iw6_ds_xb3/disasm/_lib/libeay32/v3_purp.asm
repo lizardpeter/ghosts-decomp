@@ -285,7 +285,7 @@ LAB_1403ff6b9:
   1403FF6BD  5F                   POP RDI
   1403FF6BE  C3                   RET
 
-; 1403FF790  X509_check_ca  (line unknown)
+; 1403FF790  FUN_1403ff790  (line unknown)
   1403FF790  4053                 PUSH RBX
   1403FF792  B820000000           MOV EAX,0x20
   1403FF797  E874B8FAFF           CALL 0x1403ab010
@@ -352,7 +352,7 @@ LAB_1403ff83f:
   1403FF845  5B                   POP RBX
   1403FF846  C3                   RET
 
-; 1403FFBD0  X509_check_issued  (line unknown)
+; 1403FFBD0  FUN_1403ffbd0  (line unknown)
   1403FFBD0  48895C2410           MOV qword ptr [RSP + 0x10],RBX
   1403FFBD5  48896C2418           MOV qword ptr [RSP + 0x18],RBP
   1403FFBDA  56                   PUSH RSI
@@ -472,7 +472,7 @@ LAB_1403ffd24:
   1403FFD37  5E                   POP RSI
   1403FFD38  C3                   RET
 
-; 1403FFD40  X509_check_purpose  (line unknown)
+; 1403FFD40  FUN_1403ffd40  (line unknown)
 caseD_0:
   1403FF850  8B4A40               MOV ECX,dword ptr [RDX + 0x40]
   1403FF853  F6C104               TEST CL,0x4
@@ -966,6 +966,6 @@ LAB_1403ffe79:
   1403FFE86  4883C450             ADD RSP,0x50
   1403FFE8A  5F                   POP RDI
   1403FFE8B  C3                   RET
-ssl_ok:
+caseD_6:
   140447D20  B801000000           MOV EAX,0x1
   140447D25  C3                   RET

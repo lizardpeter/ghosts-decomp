@@ -16,7 +16,7 @@
   1403B0EB0  4883C428             ADD RSP,0x28
   1403B0EB4  C3                   RET
 
-; 1403B0E4C  __inittime  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/clock.c:97)
+; 1403B0E4C  FUN_1403b0e4c  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/clock.c:97)
   1403B0E4C  4883EC28             SUB RSP,0x28
   1403B0E50  488D4C2430           LEA RCX,[RSP + 0x30]
   1403B0E55  FF1575360E00         CALL qword ptr [0x1404944d0]

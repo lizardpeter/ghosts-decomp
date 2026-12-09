@@ -8,40 +8,40 @@ void FUN_14043c5b0(int *param_1)
 
 {
   if ((*(byte *)(param_1 + 0xe) & 1) != 0) {
-    CRYPTO_free(*(undefined8 *)(param_1 + 2));
+    FUN_1403f9df0(*(undefined8 *)(param_1 + 2));
     if (*param_1 == 3) {
-      CRYPTO_free(*(undefined8 *)(param_1 + 8));
-      CRYPTO_free(*(undefined8 *)(param_1 + 10));
-      CRYPTO_free(*(undefined8 *)(param_1 + 0xc));
+      FUN_1403f9df0(*(undefined8 *)(param_1 + 8));
+      FUN_1403f9df0(*(undefined8 *)(param_1 + 10));
+      FUN_1403f9df0(*(undefined8 *)(param_1 + 0xc));
     }
   }
-  CRYPTO_free(param_1);
+  FUN_1403f9df0(param_1);
   return;
 }
 
 
-// 14043C600  UI_free  (line unknown)
+// 14043C600  FUN_14043c600  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 
-void UI_free(longlong param_1)
+void FUN_14043c600(longlong param_1)
 
 {
   if (param_1 != 0) {
-    sk_pop_free(*(undefined8 *)(param_1 + 8),FUN_14043c5b0);
-    CRYPTO_free_ex_data(0xb,param_1,param_1 + 0x18);
-    CRYPTO_free(param_1);
+    FUN_1403fb430(*(undefined8 *)(param_1 + 8),FUN_14043c5b0);
+    FUN_1403f7ae0(0xb,param_1,param_1 + 0x18);
+    FUN_1403f9df0(param_1);
   }
   return;
 }
 
 
-// 14043C650  UI_add_input_string  (line unknown)
+// 14043C650  FUN_14043c650  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 
-ulonglong UI_add_input_string(longlong param_1,longlong param_2,int param_3,longlong param_4,
-                             int param_5,int param_6)
+ulonglong FUN_14043c650(longlong param_1,longlong param_2,int param_3,longlong param_4,int param_5,
+                       int param_6)
 
 {
   int *piVar1;
@@ -49,14 +49,14 @@ ulonglong UI_add_input_string(longlong param_1,longlong param_2,int param_3,long
   ulonglong uVar3;
   
   if (param_2 == 0) {
-    ERR_put_error(0x28,0x6d,0x43,".\\crypto\\ui\\ui_lib.c",0x93,0x14043c66b);
+    FUN_1403f92a0(0x28,0x6d,0x43,".\\crypto\\ui\\ui_lib.c",0x93,0x14043c66b);
     return 0xffffffff;
   }
   if (param_4 == 0) {
-    ERR_put_error(0x28,0x6d,0x69,".\\crypto\\ui\\ui_lib.c",0x98,0x14043c66b);
+    FUN_1403f92a0(0x28,0x6d,0x69,".\\crypto\\ui\\ui_lib.c",0x98,0x14043c66b);
     return 0xffffffff;
   }
-  piVar1 = (int *)CRYPTO_malloc(0x40,".\\crypto\\ui\\ui_lib.c");
+  piVar1 = (int *)FUN_1403f9a70(0x40,".\\crypto\\ui\\ui_lib.c");
   if (piVar1 == (int *)0x0) {
 LAB_14043c757:
     uVar3 = 0xffffffff;
@@ -68,16 +68,16 @@ LAB_14043c757:
     *(longlong *)(piVar1 + 6) = param_4;
     piVar1[0xe] = 0;
     if (*(longlong *)(param_1 + 8) == 0) {
-      lVar2 = sk_new_null();
+      lVar2 = FUN_1403fb270();
       *(longlong *)(param_1 + 8) = lVar2;
       if (lVar2 == 0) {
         if (((*(byte *)(piVar1 + 0xe) & 1) != 0) &&
-           (CRYPTO_free(*(undefined8 *)(piVar1 + 2)), *piVar1 == 3)) {
-          CRYPTO_free(*(undefined8 *)(piVar1 + 8));
-          CRYPTO_free(*(undefined8 *)(piVar1 + 10));
-          CRYPTO_free(*(undefined8 *)(piVar1 + 0xc));
+           (FUN_1403f9df0(*(undefined8 *)(piVar1 + 2)), *piVar1 == 3)) {
+          FUN_1403f9df0(*(undefined8 *)(piVar1 + 8));
+          FUN_1403f9df0(*(undefined8 *)(piVar1 + 10));
+          FUN_1403f9df0(*(undefined8 *)(piVar1 + 0xc));
         }
-        CRYPTO_free(piVar1);
+        FUN_1403f9df0(piVar1);
         goto LAB_14043c757;
       }
     }
@@ -85,7 +85,7 @@ LAB_14043c757:
     piVar1[0xb] = 0;
     piVar1[8] = param_5;
     piVar1[9] = param_6;
-    uVar3 = sk_push(*(undefined8 *)(param_1 + 8),piVar1);
+    uVar3 = FUN_1403faf20(*(undefined8 *)(param_1 + 8),piVar1);
     if ((int)uVar3 < 1) {
       uVar3 = (ulonglong)((int)uVar3 - 1);
     }
@@ -94,13 +94,12 @@ LAB_14043c757:
 }
 
 
-// 14043C7A0  UI_add_verify_string  (line unknown)
+// 14043C7A0  FUN_14043c7a0  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 
-ulonglong UI_add_verify_string
-                    (longlong param_1,longlong param_2,int param_3,longlong param_4,int param_5,
-                    int param_6,undefined8 param_7)
+ulonglong FUN_14043c7a0(longlong param_1,longlong param_2,int param_3,longlong param_4,int param_5,
+                       int param_6,undefined8 param_7)
 
 {
   int *piVar1;
@@ -108,14 +107,14 @@ ulonglong UI_add_verify_string
   ulonglong uVar3;
   
   if (param_2 == 0) {
-    ERR_put_error(0x28,0x6d,0x43,".\\crypto\\ui\\ui_lib.c",0x93,0x14043c7bb);
+    FUN_1403f92a0(0x28,0x6d,0x43,".\\crypto\\ui\\ui_lib.c",0x93,0x14043c7bb);
     return 0xffffffff;
   }
   if (param_4 == 0) {
-    ERR_put_error(0x28,0x6d,0x69,".\\crypto\\ui\\ui_lib.c",0x98,0x14043c7bb);
+    FUN_1403f92a0(0x28,0x6d,0x69,".\\crypto\\ui\\ui_lib.c",0x98,0x14043c7bb);
     return 0xffffffff;
   }
-  piVar1 = (int *)CRYPTO_malloc(0x40,".\\crypto\\ui\\ui_lib.c");
+  piVar1 = (int *)FUN_1403f9a70(0x40,".\\crypto\\ui\\ui_lib.c");
   if (piVar1 == (int *)0x0) {
 LAB_14043c8aa:
     uVar3 = 0xffffffff;
@@ -127,23 +126,23 @@ LAB_14043c8aa:
     *piVar1 = 2;
     *(longlong *)(piVar1 + 6) = param_4;
     if (*(longlong *)(param_1 + 8) == 0) {
-      lVar2 = sk_new_null();
+      lVar2 = FUN_1403fb270();
       *(longlong *)(param_1 + 8) = lVar2;
       if (lVar2 == 0) {
         if (((*(byte *)(piVar1 + 0xe) & 1) != 0) &&
-           (CRYPTO_free(*(undefined8 *)(piVar1 + 2)), *piVar1 == 3)) {
-          CRYPTO_free(*(undefined8 *)(piVar1 + 8));
-          CRYPTO_free(*(undefined8 *)(piVar1 + 10));
-          CRYPTO_free(*(undefined8 *)(piVar1 + 0xc));
+           (FUN_1403f9df0(*(undefined8 *)(piVar1 + 2)), *piVar1 == 3)) {
+          FUN_1403f9df0(*(undefined8 *)(piVar1 + 8));
+          FUN_1403f9df0(*(undefined8 *)(piVar1 + 10));
+          FUN_1403f9df0(*(undefined8 *)(piVar1 + 0xc));
         }
-        CRYPTO_free(piVar1);
+        FUN_1403f9df0(piVar1);
         goto LAB_14043c8aa;
       }
     }
     piVar1[8] = param_5;
     piVar1[9] = param_6;
     *(undefined8 *)(piVar1 + 10) = param_7;
-    uVar3 = sk_push(*(undefined8 *)(param_1 + 8),piVar1);
+    uVar3 = FUN_1403faf20(*(undefined8 *)(param_1 + 8),piVar1);
     if ((int)uVar3 < 1) {
       uVar3 = (ulonglong)((int)uVar3 - 1);
     }
@@ -189,11 +188,11 @@ undefined8 FUN_14043c900(undefined8 param_1,undefined8 param_2,longlong *param_3
 }
 
 
-// 14043C970  UI_process  (line unknown)
+// 14043C970  FUN_14043c970  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 
-undefined8 UI_process(longlong *param_1)
+undefined8 FUN_14043c970(longlong *param_1)
 
 {
   longlong lVar1;
@@ -208,15 +207,15 @@ undefined8 UI_process(longlong *param_1)
     return 0xffffffff;
   }
   if ((*(uint *)(param_1 + 5) >> 8 & 1) != 0) {
-    ERR_print_errors_cb(FUN_14043c900,param_1);
+    FUN_1403f72e0(FUN_14043c900,param_1);
   }
   iVar5 = 0;
-  iVar2 = sk_num(param_1[1]);
+  iVar2 = FUN_1403fb0b0(param_1[1]);
   if (0 < iVar2) {
     do {
       lVar1 = *param_1;
       if (*(longlong *)(lVar1 + 0x10) != 0) {
-        uVar3 = sk_value(param_1[1],iVar5);
+        uVar3 = FUN_1403fb0c0(param_1[1],iVar5);
         iVar2 = (**(code **)(lVar1 + 0x10))(param_1,uVar3);
         if (iVar2 == 0) {
           uVar4 = 0xffffffff;
@@ -224,7 +223,7 @@ undefined8 UI_process(longlong *param_1)
         }
       }
       iVar5 = iVar5 + 1;
-      iVar2 = sk_num(param_1[1]);
+      iVar2 = FUN_1403fb0b0(param_1[1]);
     } while (iVar5 < iVar2);
   }
   if (*(code **)(*param_1 + 0x18) != (code *)0x0) {
@@ -239,12 +238,12 @@ undefined8 UI_process(longlong *param_1)
     }
   }
   iVar5 = 0;
-  iVar2 = sk_num(param_1[1]);
+  iVar2 = FUN_1403fb0b0(param_1[1]);
   if (0 < iVar2) {
     do {
       lVar1 = *param_1;
       if (*(longlong *)(lVar1 + 0x20) != 0) {
-        uVar4 = sk_value(param_1[1],iVar5);
+        uVar4 = FUN_1403fb0c0(param_1[1],iVar5);
         iVar2 = (**(code **)(lVar1 + 0x20))(param_1,uVar4);
         if (iVar2 == -1) {
           uVar4 = 0xfffffffe;
@@ -257,7 +256,7 @@ undefined8 UI_process(longlong *param_1)
       }
       uVar4 = 0;
       iVar5 = iVar5 + 1;
-      iVar2 = sk_num(param_1[1]);
+      iVar2 = FUN_1403fb0b0(param_1[1]);
     } while (iVar5 < iVar2);
   }
 LAB_14043ca87:
@@ -269,9 +268,9 @@ LAB_14043ca87:
 }
 
 
-// 14043CAC0  UI_get_string_type  (line unknown)
+// 14043CAC0  FUN_14043cac0  (line unknown)
 
-undefined4 UI_get_string_type(undefined4 *param_1)
+undefined4 FUN_14043cac0(undefined4 *param_1)
 
 {
   if (param_1 == (undefined4 *)0x0) {
@@ -281,9 +280,9 @@ undefined4 UI_get_string_type(undefined4 *param_1)
 }
 
 
-// 14043CAD0  UI_get_input_flags  (line unknown)
+// 14043CAD0  FUN_14043cad0  (line unknown)
 
-undefined4 UI_get_input_flags(longlong param_1)
+undefined4 FUN_14043cad0(longlong param_1)
 
 {
   if (param_1 == 0) {
@@ -293,9 +292,9 @@ undefined4 UI_get_input_flags(longlong param_1)
 }
 
 
-// 14043CAF0  UI_get0_action_string  (line unknown)
+// 14043CAF0  FUN_14043caf0  (line unknown)
 
-undefined8 UI_get0_action_string(int *param_1)
+undefined8 FUN_14043caf0(int *param_1)
 
 {
   if ((param_1 != (int *)0x0) && ((*param_1 == 1 || (*param_1 == 3)))) {
@@ -305,9 +304,9 @@ undefined8 UI_get0_action_string(int *param_1)
 }
 
 
-// 14043CB10  UI_get0_result_string  (line unknown)
+// 14043CB10  FUN_14043cb10  (line unknown)
 
-undefined8 UI_get0_result_string(int *param_1)
+undefined8 FUN_14043cb10(int *param_1)
 
 {
   if ((param_1 != (int *)0x0) && (*param_1 - 1U < 2)) {
@@ -317,9 +316,9 @@ undefined8 UI_get0_result_string(int *param_1)
 }
 
 
-// 14043CB30  UI_get0_test_string  (line unknown)
+// 14043CB30  FUN_14043cb30  (line unknown)
 
-undefined8 UI_get0_test_string(int *param_1)
+undefined8 FUN_14043cb30(int *param_1)
 
 {
   if ((param_1 != (int *)0x0) && (*param_1 == 2)) {
@@ -329,19 +328,20 @@ undefined8 UI_get0_test_string(int *param_1)
 }
 
 
-// 14043CB50  UI_set_result  (line unknown)
+// 14043CB50  FUN_14043cb50  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-undefined8 UI_set_result(longlong param_1,int *param_2,char *param_3)
+undefined8 FUN_14043cb50(longlong param_1,int *param_2,char *param_3)
 
 {
   char cVar1;
   int iVar2;
   char *pcVar3;
-  uint uVar4;
-  undefined8 uVar5;
+  longlong lVar4;
+  uint uVar5;
+  undefined8 uVar6;
   undefined1 auStack_78 [32];
   undefined1 *local_58;
   char *local_50;
@@ -351,64 +351,64 @@ undefined8 UI_set_result(longlong param_1,int *param_2,char *param_3)
   undefined8 uStack_20;
   
   uStack_20 = 0x14043cb62;
-  local_28 = __security_cookie ^ (ulonglong)auStack_78;
+  local_28 = DAT_1405f3a30 ^ (ulonglong)auStack_78;
   cVar1 = *param_3;
   pcVar3 = param_3;
-  for (uVar4 = 0; (cVar1 != '\0' && (uVar4 < 0x80000000)); uVar4 = uVar4 + 1) {
+  for (uVar5 = 0; (cVar1 != '\0' && (uVar5 < 0x80000000)); uVar5 = uVar5 + 1) {
     pcVar3 = pcVar3 + 1;
     cVar1 = *pcVar3;
   }
   *(uint *)(param_1 + 0x28) = *(uint *)(param_1 + 0x28) & 0xfffffffe;
   if (param_2 == (int *)0x0) {
 LAB_14043ccf5:
-    uVar5 = 0xffffffff;
+    uVar6 = 0xffffffff;
   }
   else {
     iVar2 = *param_2;
     if (0 < iVar2) {
       if (iVar2 < 3) {
-        BIO_snprintf(local_38,0xd,"%d",param_2[8]);
-        BIO_snprintf(local_48,0xd,"%d",param_2[9]);
-        if ((int)(uVar4 & 0x7fffffff) < param_2[8]) {
+        FUN_14040ce10(local_38,0xd,&DAT_140496350,param_2[8]);
+        FUN_14040ce10(local_48,0xd,&DAT_140496350,param_2[9]);
+        if ((int)(uVar5 & 0x7fffffff) < param_2[8]) {
           local_58 = (undefined1 *)CONCAT44(local_58._4_4_,0x352);
-          uVar5 = 0x65;
+          uVar6 = 0x65;
         }
         else {
-          if ((int)(uVar4 & 0x7fffffff) <= param_2[9]) {
+          if ((int)(uVar5 & 0x7fffffff) <= param_2[9]) {
             if (*(longlong *)(param_2 + 6) == 0) {
               local_58 = (undefined1 *)CONCAT44(local_58._4_4_,0x363);
-              ERR_put_error(0x28,0x69,0x69,".\\crypto\\ui\\ui_lib.c");
+              FUN_1403f92a0(0x28,0x69,0x69,".\\crypto\\ui\\ui_lib.c");
               return 0xffffffff;
             }
-            BUF_strlcpy(*(longlong *)(param_2 + 6),param_3,(longlong)(param_2[9] + 1));
+            FUN_140402b90(*(longlong *)(param_2 + 6),param_3,(longlong)(param_2[9] + 1));
             goto LAB_14043cd4c;
           }
           local_58 = (undefined1 *)CONCAT44(local_58._4_4_,0x35a);
-          uVar5 = 100;
+          uVar6 = 100;
         }
         *(uint *)(param_1 + 0x28) = *(uint *)(param_1 + 0x28) | 1;
-        ERR_put_error(0x28,0x69,uVar5,".\\crypto\\ui\\ui_lib.c");
+        FUN_1403f92a0(0x28,0x69,uVar6,".\\crypto\\ui\\ui_lib.c");
         local_58 = local_48;
         local_50 = " characters";
-        ERR_add_error_data(5,"You must type in ",local_38," to ");
+        FUN_1403f9470(5,"You must type in ",local_38,&DAT_14055c5a4);
         goto LAB_14043ccf5;
       }
       if (iVar2 == 3) {
         if (*(undefined1 **)(param_2 + 6) == (undefined1 *)0x0) {
           local_58 = (undefined1 *)CONCAT44(local_58._4_4_,0x370);
-          ERR_put_error(0x28,0x69,0x69,".\\crypto\\ui\\ui_lib.c");
+          FUN_1403f92a0(0x28,0x69,0x69,".\\crypto\\ui\\ui_lib.c");
           return 0xffffffff;
         }
         **(undefined1 **)(param_2 + 6) = 0;
         cVar1 = *param_3;
         while (cVar1 != '\0') {
-          pcVar3 = strchr(*(char **)(param_2 + 10),(int)*param_3);
-          if (pcVar3 != (char *)0x0) {
+          lVar4 = FUN_1403aaf70(*(undefined8 *)(param_2 + 10),(int)*param_3);
+          if (lVar4 != 0) {
             **(undefined1 **)(param_2 + 6) = **(undefined1 **)(param_2 + 10);
             break;
           }
-          pcVar3 = strchr(*(char **)(param_2 + 0xc),(int)*param_3);
-          if (pcVar3 != (char *)0x0) {
+          lVar4 = FUN_1403aaf70(*(undefined8 *)(param_2 + 0xc),(int)*param_3);
+          if (lVar4 != 0) {
             **(undefined1 **)(param_2 + 6) = **(undefined1 **)(param_2 + 0xc);
             break;
           }
@@ -418,36 +418,36 @@ LAB_14043ccf5:
       }
     }
 LAB_14043cd4c:
-    uVar5 = 0;
+    uVar6 = 0;
   }
-  return uVar5;
+  return uVar6;
 }
 
 
-// 14043CD70  UI_new  (line unknown)
+// 14043CD70  FUN_14043cd70  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 
-longlong * UI_new(void)
+longlong * FUN_14043cd70(void)
 
 {
   longlong *plVar1;
   undefined8 uVar2;
   
   uVar2 = 0x14043cd7c;
-  plVar1 = (longlong *)CRYPTO_malloc(0x30,".\\crypto\\ui\\ui_lib.c",0x50);
+  plVar1 = (longlong *)FUN_1403f9a70(0x30,".\\crypto\\ui\\ui_lib.c",0x50);
   if (plVar1 == (longlong *)0x0) {
-    ERR_put_error(0x28,0x68,0x41,".\\crypto\\ui\\ui_lib.c",0x53,uVar2);
+    FUN_1403f92a0(0x28,0x68,0x41,".\\crypto\\ui\\ui_lib.c",0x53,uVar2);
     return (longlong *)0x0;
   }
   if (DAT_145898c00 == 0) {
-    DAT_145898c00 = UI_OpenSSL();
+    DAT_145898c00 = FUN_140441680();
   }
   *plVar1 = DAT_145898c00;
   plVar1[1] = 0;
   plVar1[2] = 0;
   *(undefined4 *)(plVar1 + 5) = 0;
-  CRYPTO_new_ex_data(0xb,plVar1,plVar1 + 3);
+  FUN_1403f7a40(0xb,plVar1,plVar1 + 3);
   return plVar1;
 }
 

@@ -51,7 +51,7 @@ LAB_1403ba6f4:
   1403BA707  5F                   POP RDI
   1403BA708  C3                   RET
 
-; 1403BA678  __StateFromControlPc  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/amd64/ehstate.cpp:55)
+; 1403BA678  FUN_1403ba678  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/amd64/ehstate.cpp:55)
   1403BA678  4C8B02               MOV R8,qword ptr [RDX]
   1403BA67B  E900000000           JMP 0x1403ba680
 

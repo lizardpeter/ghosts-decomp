@@ -3,8 +3,12 @@
 // 1403AB010  __chkstk  (line unknown)
 
 /* WARNING: This is an inlined function */
+/* Library Function - Single Match
+    __chkstk
+   
+   Libraries: Visual Studio 2005, Visual Studio 2008, Visual Studio 2010, Visual Studio 2012 */
 
-void __cdecl __chkstk(void)
+void __chkstk(void)
 
 {
   undefined1 *in_RAX;

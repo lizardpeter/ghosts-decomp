@@ -17,8 +17,8 @@
   1403C312F  49C7C120059319       MOV R9,0x19930520
   1403C3136  EB08                 JMP 0x1403c3140
 
-; 1403C3140  __NLG_Dispatch2  (line unknown)
+; 1403C3140  FUN_1403c3140  (line unknown)
   1403C3140  C3                   RET
 
-; 1403C3150  __NLG_Return2  (line unknown)
+; 1403C3150  FUN_1403c3150  (line unknown)
   1403C3150  C3                   RET

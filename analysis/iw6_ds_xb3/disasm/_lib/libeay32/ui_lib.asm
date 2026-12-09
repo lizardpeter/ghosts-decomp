@@ -24,7 +24,7 @@ LAB_14043c5f1:
   14043C5F8  5B                   POP RBX
   14043C5F9  E9F2D7FBFF           JMP 0x1403f9df0
 
-; 14043C600  UI_free  (line unknown)
+; 14043C600  FUN_14043c600  (line unknown)
   14043C600  4885C9               TEST RCX,RCX
   14043C603  743F                 JZ 0x14043c644
   14043C605  53                   PUSH RBX
@@ -46,7 +46,7 @@ LAB_14043c5f1:
 LAB_14043c644:
   14043C644  C20000               RET 0x0
 
-; 14043C650  UI_add_input_string  (line unknown)
+; 14043C650  FUN_14043c650  (line unknown)
   14043C650  48896C2410           MOV qword ptr [RSP + 0x10],RBP
   14043C655  4889742418           MOV qword ptr [RSP + 0x18],RSI
   14043C65A  48897C2420           MOV qword ptr [RSP + 0x20],RDI
@@ -141,7 +141,7 @@ LAB_14043c775:
   14043C797  83E801               SUB EAX,0x1
   14043C79A  EBBE                 JMP 0x14043c75a
 
-; 14043C7A0  UI_add_verify_string  (line unknown)
+; 14043C7A0  FUN_14043c7a0  (line unknown)
   14043C7A0  48896C2410           MOV qword ptr [RSP + 0x10],RBP
   14043C7A5  4889742418           MOV qword ptr [RSP + 0x18],RSI
   14043C7AA  48897C2420           MOV qword ptr [RSP + 0x20],RDI
@@ -268,7 +268,7 @@ LAB_14043c967:
   14043C969  4883C468             ADD RSP,0x68
   14043C96D  C3                   RET
 
-; 14043C970  UI_process  (line unknown)
+; 14043C970  FUN_14043c970  (line unknown)
   14043C970  48895C2418           MOV qword ptr [RSP + 0x18],RBX
   14043C975  57                   PUSH RDI
   14043C976  B820000000           MOV EAX,0x20
@@ -393,7 +393,7 @@ LAB_14043caaa:
   14043CAB5  5F                   POP RDI
   14043CAB6  C3                   RET
 
-; 14043CAC0  UI_get_string_type  (line unknown)
+; 14043CAC0  FUN_14043cac0  (line unknown)
   14043CAC0  4885C9               TEST RCX,RCX
   14043CAC3  7503                 JNZ 0x14043cac8
   14043CAC5  33C0                 XOR EAX,EAX
@@ -402,7 +402,7 @@ LAB_14043cac8:
   14043CAC8  8B01                 MOV EAX,dword ptr [RCX]
   14043CACA  C3                   RET
 
-; 14043CAD0  UI_get_input_flags  (line unknown)
+; 14043CAD0  FUN_14043cad0  (line unknown)
   14043CAD0  4885C9               TEST RCX,RCX
   14043CAD3  7503                 JNZ 0x14043cad8
   14043CAD5  33C0                 XOR EAX,EAX
@@ -411,7 +411,7 @@ LAB_14043cad8:
   14043CAD8  8B4110               MOV EAX,dword ptr [RCX + 0x10]
   14043CADB  C3                   RET
 
-; 14043CAF0  UI_get0_action_string  (line unknown)
+; 14043CAF0  FUN_14043caf0  (line unknown)
   14043CAF0  4885C9               TEST RCX,RCX
   14043CAF3  488BD1               MOV RDX,RCX
   14043CAF6  7503                 JNZ 0x14043cafb
@@ -428,7 +428,7 @@ LAB_14043cb07:
   14043CB07  488B4220             MOV RAX,qword ptr [RDX + 0x20]
   14043CB0B  C3                   RET
 
-; 14043CB10  UI_get0_result_string  (line unknown)
+; 14043CB10  FUN_14043cb10  (line unknown)
   14043CB10  4885C9               TEST RCX,RCX
   14043CB13  740F                 JZ 0x14043cb24
   14043CB15  8B01                 MOV EAX,dword ptr [RCX]
@@ -441,7 +441,7 @@ LAB_14043cb24:
   14043CB24  33C0                 XOR EAX,EAX
   14043CB26  C3                   RET
 
-; 14043CB30  UI_get0_test_string  (line unknown)
+; 14043CB30  FUN_14043cb30  (line unknown)
   14043CB30  4885C9               TEST RCX,RCX
   14043CB33  7503                 JNZ 0x14043cb38
 LAB_14043cb35:
@@ -453,7 +453,7 @@ LAB_14043cb38:
   14043CB3D  488B4128             MOV RAX,qword ptr [RCX + 0x28]
   14043CB41  C3                   RET
 
-; 14043CB50  UI_set_result  (line unknown)
+; 14043CB50  FUN_14043cb50  (line unknown)
   14043CB50  48895C2420           MOV qword ptr [RSP + 0x20],RBX
   14043CB55  55                   PUSH RBP
   14043CB56  56                   PUSH RSI
@@ -605,7 +605,7 @@ LAB_14043cd4e:
   14043CD69  5D                   POP RBP
   14043CD6A  C3                   RET
 
-; 14043CD70  UI_new  (line unknown)
+; 14043CD70  FUN_14043cd70  (line unknown)
   14043CD70  4053                 PUSH RBX
   14043CD72  B830000000           MOV EAX,0x30
   14043CD77  E894E2F6FF           CALL 0x1403ab010

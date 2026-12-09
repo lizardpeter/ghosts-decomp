@@ -231,7 +231,7 @@ LAB_1404217e3:
   1404217EF  5B                   POP RBX
   1404217F0  C3                   RET
 
-; 140421800  EC_GROUP_new_by_curve_name  (line unknown)
+; 140421800  FUN_140421800  (line unknown)
   140421800  4053                 PUSH RBX
   140421802  B830000000           MOV EAX,0x30
   140421807  E80498F8FF           CALL 0x1403ab010

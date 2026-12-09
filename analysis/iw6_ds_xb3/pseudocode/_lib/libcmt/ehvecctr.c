@@ -2,10 +2,16 @@
 
 // 1403ABD38  `eh_vector_constructor_iterator'  (line unknown)
 
+/* Library Function - Single Match
+    void __cdecl `eh vector constructor iterator'(void * __ptr64,unsigned __int64,int,void
+   (__cdecl*)(void * __ptr64),void (__cdecl*)(void * __ptr64))
+   
+   Library: Visual Studio 2012 Release */
+
 void __cdecl
 _eh_vector_constructor_iterator_
-          (void *param_1,ulong64 param_2,int param_3,_func___cdecl_void_void_ptr *param_4,
-          _func___cdecl_void_void_ptr *param_5)
+          (void *param_1,__uint64 param_2,int param_3,_func_void_void_ptr *param_4,
+          _func_void_void_ptr *param_5)
 
 {
   int iVar1;
@@ -18,14 +24,14 @@ _eh_vector_constructor_iterator_
 }
 
 
-// 140480B26  fin$0  (line unknown)
+// 140480B26  FUN_140480b26  (line unknown)
 
-void ``eh_vector_constructor_iterator''::__l1::fin_0(undefined8 param_1,longlong param_2)
+void FUN_140480b26(undefined8 param_1,longlong param_2)
 
 {
   if (*(int *)(param_2 + 0x20) == 0) {
-    __ArrayUnwind(*(void **)(param_2 + 0x50),*(ulong64 *)(param_2 + 0x58),*(int *)(param_2 + 0x24),
-                  *(_func___cdecl_void_void_ptr **)(param_2 + 0x70));
+    __ArrayUnwind(*(void **)(param_2 + 0x50),*(__uint64 *)(param_2 + 0x58),*(int *)(param_2 + 0x24),
+                  *(_func_void_void_ptr **)(param_2 + 0x70));
   }
   return;
 }

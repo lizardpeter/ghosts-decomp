@@ -55,7 +55,7 @@ LAB_1403b81f6:
   1403B8206  5F                   POP RDI
   1403B8207  C3                   RET
 
-; 140480D8A  _ctrlfp$filt$0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/tran/amd64/fpctrl.c:105)
+; 140480D8A  FUN_140480d8a  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/tran/amd64/fpctrl.c:105)
   140480D8A  4055                 PUSH RBP
   140480D8C  4883EC20             SUB RSP,0x20
   140480D90  488BEA               MOV RBP,RDX

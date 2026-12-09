@@ -14,22 +14,22 @@ longlong FUN_1403f0350(longlong *param_1,int param_2,undefined8 param_3)
   *(int *)((longlong)param_1 + 0x3ec) = param_2;
   lVar3 = lVar4;
   if (param_2 == 0) {
-    lVar2 = Curl_addrinfo_copy(param_3,(int)param_1[0x7b]);
+    lVar2 = thunk_FUN_1403ebf70(param_3,(int)param_1[0x7b]);
     if (lVar2 == 0) {
       lVar4 = 0x1b;
     }
     else {
       lVar1 = *param_1;
       if (*(longlong *)(lVar1 + 0x20) != 0) {
-        Curl_share_lock(lVar1,3,2);
+        FUN_1403ebe90(lVar1,3,2);
       }
-      lVar3 = Curl_cache_addr(lVar1,lVar2,param_1[0x7a],(int)param_1[0x7b]);
+      lVar3 = FUN_1403d8ef0(lVar1,lVar2,param_1[0x7a],(int)param_1[0x7b]);
       if (lVar3 == 0) {
-        Curl_freeaddrinfo(lVar2);
+        FUN_1403ebf10(lVar2);
         lVar4 = 0x1b;
       }
       if (*(longlong *)(lVar1 + 0x20) != 0) {
-        Curl_share_unlock(lVar1,3);
+        FUN_1403ebed0(lVar1,3);
       }
     }
   }

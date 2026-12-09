@@ -3,100 +3,110 @@
 // 1403AAD14  _atof_l  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/atof.c:49)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
+/* Library Function - Single Match
+    _atof_l
+   
+   Library: Visual Studio 2012 Release */
 
-double __cdecl _atof_l(char *param_1,localeinfo_struct *param_2)
+double __cdecl _atof_l(char *_String,_locale_t _Locale)
 
 {
   uint uVar1;
-  int *piVar2;
-  _flt *p_Var3;
-  threadlocaleinfostruct *ptVar4;
+  ulong *puVar2;
+  FLT p_Var3;
+  pthreadlocinfo ptVar4;
   double dVar5;
   undefined1 auStack_68 [32];
-  _LocaleUpdate local_48;
+  localeinfo_struct local_48;
+  longlong local_38;
+  char local_30;
   _flt local_28;
   ulonglong local_10;
   
-  local_10 = __security_cookie ^ (ulonglong)auStack_68;
-  _LocaleUpdate::_LocaleUpdate(&local_48,param_2);
-  ptVar4 = local_48.localeinfo.locinfo;
-  if (param_1 == (char *)0x0) {
-    piVar2 = _errno();
-    *piVar2 = 0x16;
-    _invalid_parameter_noinfo();
+  local_10 = DAT_1405f3a30 ^ (ulonglong)auStack_68;
+  _LocaleUpdate::_LocaleUpdate((_LocaleUpdate *)&local_48,_Locale);
+  ptVar4 = local_48.locinfo;
+  if (_String == (char *)0x0) {
+    puVar2 = __doserrno();
+    *puVar2 = 0x16;
+    FUN_1403b7960();
     dVar5 = 0.0;
   }
   else {
     while( true ) {
       if (ptVar4->mb_cur_max < 2) {
-        uVar1 = ptVar4->pctype[(byte)*param_1] & 8;
+        uVar1 = ptVar4->pctype[(byte)*_String] & 8;
       }
       else {
-        uVar1 = _isctype_l((uint)(byte)*param_1,8,&local_48.localeinfo);
-        ptVar4 = local_48.localeinfo.locinfo;
+        uVar1 = _isctype_l((uint)(byte)*_String,8,&local_48);
+        ptVar4 = local_48.locinfo;
       }
       if (uVar1 == 0) break;
-      param_1 = param_1 + 1;
+      _String = _String + 1;
     }
-    p_Var3 = _fltin2(&local_28,param_1,&local_48.localeinfo);
+    p_Var3 = _fltin2(&local_28,_String,&local_48);
     dVar5 = p_Var3->dval;
   }
-  if (local_48.updated != false) {
-    (local_48.ptd)->_ownlocale = (local_48.ptd)->_ownlocale & 0xfffffffd;
+  if (local_30 != '\0') {
+    *(uint *)(local_38 + 200) = *(uint *)(local_38 + 200) & 0xfffffffd;
   }
   return dVar5;
 }
 
 
-// 1403AADD0  atof  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/atof.c:70)
+// 1403AADD0  FUN_1403aadd0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/atof.c:70)
 
-double __cdecl atof(char *param_1)
+void FUN_1403aadd0(char *param_1)
 
 {
-  double dVar1;
-  
-  dVar1 = _atof_l(param_1,(localeinfo_struct *)0x0);
-  return dVar1;
+  _atof_l(param_1,(_locale_t)0x0);
+  return;
 }
 
 
 // 1403AAC6C  _LocaleUpdate  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/setlocal.h:245)
+
+/* Library Function - Single Match
+    public: __cdecl _LocaleUpdate::_LocaleUpdate(struct localeinfo_struct * __ptr64) __ptr64
+   
+   Library: Visual Studio 2012 Release */
 
 _LocaleUpdate * __thiscall
 _LocaleUpdate::_LocaleUpdate(_LocaleUpdate *this,localeinfo_struct *param_1)
 
 {
   uint uVar1;
-  _tiddata *p_Var2;
-  threadlocaleinfostruct *ptVar3;
-  threadmbcinfostruct *ptVar4;
+  _ptiddata p_Var2;
+  pthreadlocinfo ptVar3;
+  pthreadmbcinfo ptVar4;
   
-  this->updated = false;
+  this[0x18] = (_LocaleUpdate)0x0;
   if (param_1 == (localeinfo_struct *)0x0) {
     p_Var2 = _getptd();
-    this->ptd = p_Var2;
+    *(_ptiddata *)(this + 0x10) = p_Var2;
     ptVar3 = p_Var2->ptlocinfo;
-    (this->localeinfo).locinfo = ptVar3;
-    (this->localeinfo).mbcinfo = p_Var2->ptmbcinfo;
-    if ((ptVar3 != __ptlocinfo) && ((__globallocalestatus & p_Var2->_ownlocale) == 0)) {
+    *(pthreadlocinfo *)this = ptVar3;
+    *(pthreadmbcinfo *)(this + 8) = p_Var2->ptmbcinfo;
+    if ((ptVar3 != (pthreadlocinfo)PTR_DAT_1405f4330) && ((DAT_1405f44ac & p_Var2->_ownlocale) == 0)
+       ) {
       ptVar3 = __updatetlocinfo();
-      (this->localeinfo).locinfo = ptVar3;
+      *(pthreadlocinfo *)this = ptVar3;
     }
-    if (((this->localeinfo).mbcinfo != __ptmbcinfo) &&
-       ((__globallocalestatus & this->ptd->_ownlocale) == 0)) {
+    if ((*(undefined **)(this + 8) != PTR_DAT_1405f3d38) &&
+       ((DAT_1405f44ac & *(uint *)(*(longlong *)(this + 0x10) + 200)) == 0)) {
       ptVar4 = __updatetmbcinfo();
-      (this->localeinfo).mbcinfo = ptVar4;
+      *(pthreadmbcinfo *)(this + 8) = ptVar4;
     }
-    uVar1 = this->ptd->_ownlocale;
+    uVar1 = *(uint *)(*(longlong *)(this + 0x10) + 200);
     if ((uVar1 & 2) == 0) {
-      this->ptd->_ownlocale = uVar1 | 2;
-      this->updated = true;
+      *(uint *)(*(longlong *)(this + 0x10) + 200) = uVar1 | 2;
+      this[0x18] = (_LocaleUpdate)0x1;
     }
   }
   else {
     ptVar4 = param_1->mbcinfo;
-    (this->localeinfo).locinfo = param_1->locinfo;
-    (this->localeinfo).mbcinfo = ptVar4;
+    *(pthreadlocinfo *)this = param_1->locinfo;
+    *(pthreadmbcinfo *)(this + 8) = ptVar4;
   }
   return this;
 }

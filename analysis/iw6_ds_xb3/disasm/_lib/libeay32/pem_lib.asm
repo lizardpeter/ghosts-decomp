@@ -15,7 +15,7 @@ LAB_140416329:
   140416329  0FBAF01F             BTR EAX,0x1f
   14041632D  C3                   RET
 
-; 140416330  PEM_def_callback  (line unknown)
+; 140416330  FUN_140416330  (line unknown)
   140416330  48895C2408           MOV qword ptr [RSP + 0x8],RBX
   140416335  48896C2410           MOV qword ptr [RSP + 0x10],RBP
   14041633A  4889742418           MOV qword ptr [RSP + 0x18],RSI
@@ -99,7 +99,7 @@ LAB_14041642c:
   14041643F  5F                   POP RDI
   140416440  C3                   RET
 
-; 140416450  PEM_dek_info  (line unknown)
+; 140416450  FUN_140416450  (line unknown)
   140416450  48895C2408           MOV qword ptr [RSP + 0x8],RBX
   140416455  48896C2410           MOV qword ptr [RSP + 0x10],RBP
   14041645A  4889742418           MOV qword ptr [RSP + 0x18],RSI
@@ -175,7 +175,7 @@ LAB_14041653c:
   14041654F  5F                   POP RDI
   140416550  C3                   RET
 
-; 140416560  PEM_ASN1_read  (line unknown)
+; 140416560  FUN_140416560  (line unknown)
   140416560  48895C2408           MOV qword ptr [RSP + 0x8],RBX
   140416565  48896C2410           MOV qword ptr [RSP + 0x10],RBP
   14041656A  4889742418           MOV qword ptr [RSP + 0x18],RSI
@@ -384,7 +384,7 @@ LAB_14041682c:
   140416833  5F                   POP RDI
   140416834  C3                   RET
 
-; 140416840  PEM_do_header  (line unknown)
+; 140416840  FUN_140416840  (line unknown)
   140416840  4055                 PUSH RBP
   140416842  56                   PUSH RSI
   140416843  4154                 PUSH R12
@@ -592,7 +592,7 @@ LAB_140416b05:
   140416B25  33C0                 XOR EAX,EAX
   140416B27  EBC7                 JMP 0x140416af0
 
-; 140416B30  PEM_write_bio  (line unknown)
+; 140416B30  FUN_140416b30  (line unknown)
   140416B30  4056                 PUSH RSI
   140416B32  57                   PUSH RDI
   140416B33  4155                 PUSH R13
@@ -788,7 +788,7 @@ LAB_140416d9f:
   140416E0A  4103C4               ADD EAX,R12D
   140416E0D  E955FFFFFF           JMP 0x140416d67
 
-; 140416E20  PEM_read_bio  (line unknown)
+; 140416E20  FUN_140416e20  (line unknown)
   140416E20  4055                 PUSH RBP
   140416E22  56                   PUSH RSI
   140416E23  57                   PUSH RDI
@@ -1277,7 +1277,7 @@ LAB_140417586:
   1404175BE  33C0                 XOR EAX,EAX
   1404175C0  E930FAFFFF           JMP 0x140416ff5
 
-; 1404175D0  PEM_ASN1_write_bio  (line unknown)
+; 1404175D0  FUN_1404175d0  (line unknown)
   1404175D0  4053                 PUSH RBX
   1404175D2  55                   PUSH RBP
   1404175D3  56                   PUSH RSI
@@ -1544,7 +1544,7 @@ LAB_1404179e9:
   140417A0D  5B                   POP RBX
   140417A0E  C3                   RET
 
-; 140417A10  PEM_get_EVP_CIPHER_INFO  (line unknown)
+; 140417A10  FUN_140417a10  (line unknown)
   140417A10  48895C2418           MOV qword ptr [RSP + 0x18],RBX
   140417A15  48896C2420           MOV qword ptr [RSP + 0x20],RBP
   140417A1A  56                   PUSH RSI
@@ -1714,7 +1714,7 @@ LAB_140417c32:
   140417C45  5E                   POP RSI
   140417C46  C3                   RET
 
-; 140417C50  PEM_bytes_read_bio  (line unknown)
+; 140417C50  FUN_140417c50  (line unknown)
   140417C50  4053                 PUSH RBX
   140417C52  55                   PUSH RBP
   140417C53  56                   PUSH RSI

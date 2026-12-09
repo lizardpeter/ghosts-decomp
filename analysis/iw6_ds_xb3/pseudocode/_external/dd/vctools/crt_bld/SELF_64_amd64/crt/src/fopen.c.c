@@ -2,90 +2,98 @@
 
 // 1403ADA88  _fsopen  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/fopen.c:50)
 
-_iobuf * __cdecl _fsopen(char *param_1,char *param_2,int param_3)
+/* Library Function - Single Match
+    _fsopen
+   
+   Library: Visual Studio 2012 Release */
+
+FILE * __cdecl _fsopen(char *_Filename,char *_Mode,int _ShFlag)
 
 {
-  int *piVar1;
-  _iobuf *p_Var2;
-  _iobuf *p_Var3;
+  ulong *puVar1;
+  FILE *_File;
+  FILE *pFVar2;
   undefined1 auStack_38 [32];
   undefined1 *local_18;
   
   local_18 = auStack_38;
-  if (((param_1 == (char *)0x0) || (param_2 == (char *)0x0)) || (*param_2 == '\0')) {
+  if (((_Filename == (char *)0x0) || (_Mode == (char *)0x0)) || (*_Mode == '\0')) {
     local_18 = auStack_38;
-    piVar1 = _errno();
-    *piVar1 = 0x16;
-    _invalid_parameter_noinfo();
+    puVar1 = __doserrno();
+    *puVar1 = 0x16;
+    FUN_1403b7960();
   }
   else {
-    p_Var2 = _getstream();
-    if (p_Var2 != (_iobuf *)0x0) {
-      if (*param_1 == '\0') {
-        piVar1 = _errno();
-        *piVar1 = 0x16;
-        _local_unwind();
-        return (_iobuf *)0x0;
+    _File = _getstream();
+    if (_File != (FILE *)0x0) {
+      if (*_Filename == '\0') {
+        puVar1 = __doserrno();
+        *puVar1 = 0x16;
+        _local_unwind(local_18,0x1403adb24);
+        return (FILE *)0x0;
       }
-      p_Var3 = _openfile(param_1,param_2,param_3,p_Var2);
-      _unlock_file(p_Var2);
-      return p_Var3;
+      pFVar2 = _openfile(_Filename,_Mode,_ShFlag,_File);
+      _unlock_file(_File);
+      return pFVar2;
     }
-    piVar1 = _errno();
-    *piVar1 = 0x18;
+    puVar1 = __doserrno();
+    *puVar1 = 0x18;
   }
-  return (_iobuf *)0x0;
+  return (FILE *)0x0;
 }
 
 
-// 140480BF1  _fsopen$fin$0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/fopen.c:90)
+// 140480BF1  FUN_140480bf1  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/fopen.c:90)
 
-void _fsopen_fin_0(undefined8 param_1,longlong param_2)
+void FUN_140480bf1(undefined8 param_1,longlong param_2)
 
 {
-  _unlock_file(*(_iobuf **)(param_2 + 0x40));
+  _unlock_file(*(FILE **)(param_2 + 0x40));
   return;
 }
 
 
-// 1403ADB60  fopen  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/fopen.c:124)
+// 1403ADB60  FUN_1403adb60  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/fopen.c:124)
 
-_iobuf * __cdecl fopen(char *param_1,char *param_2)
+void FUN_1403adb60(char *param_1,char *param_2)
 
 {
-  _iobuf *p_Var1;
-  
-  p_Var1 = _fsopen(param_1,param_2,0x40);
-  return p_Var1;
+  _fsopen(param_1,param_2,0x40);
+  return;
 }
 
 
 // 1403ADB6C  fopen_s  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/fopen.c:158)
 
-int __cdecl fopen_s(_iobuf **param_1,char *param_2,char *param_3)
+/* Library Function - Single Match
+    fopen_s
+   
+   Library: Visual Studio 2012 Release */
+
+errno_t __cdecl fopen_s(FILE **_File,char *_Filename,char *_Mode)
 
 {
-  int *piVar1;
-  _iobuf *p_Var2;
-  int iVar3;
+  ulong *puVar1;
+  FILE *pFVar2;
+  ulong uVar3;
   
-  if (param_1 == (_iobuf **)0x0) {
-    piVar1 = _errno();
-    iVar3 = 0x16;
-    *piVar1 = 0x16;
-    _invalid_parameter_noinfo();
+  if (_File == (FILE **)0x0) {
+    puVar1 = __doserrno();
+    uVar3 = 0x16;
+    *puVar1 = 0x16;
+    FUN_1403b7960();
   }
   else {
-    p_Var2 = _fsopen(param_2,param_3,0x80);
-    *param_1 = p_Var2;
-    if (p_Var2 == (_iobuf *)0x0) {
-      piVar1 = _errno();
-      iVar3 = *piVar1;
+    pFVar2 = _fsopen(_Filename,_Mode,0x80);
+    *_File = pFVar2;
+    if (pFVar2 == (FILE *)0x0) {
+      puVar1 = __doserrno();
+      uVar3 = *puVar1;
     }
     else {
-      iVar3 = 0;
+      uVar3 = 0;
     }
   }
-  return iVar3;
+  return uVar3;
 }
 

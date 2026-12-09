@@ -2,7 +2,13 @@
 
 // 1403ACFDC  strtoxq  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/strtoq.c:83)
 
-ulong64 __cdecl
+/* Library Function - Single Match
+    unsigned __int64 __cdecl strtoxq(struct localeinfo_struct * __ptr64,char const * __ptr64,char
+   const * __ptr64 * __ptr64,int,int)
+   
+   Library: Visual Studio 2012 Release */
+
+__uint64 __cdecl
 strtoxq(localeinfo_struct *param_1,char *param_2,char **param_3,int param_4,int param_5)
 
 {
@@ -10,29 +16,31 @@ strtoxq(localeinfo_struct *param_1,char *param_2,char **param_3,int param_4,int 
   undefined1 auVar2 [16];
   byte *pbVar3;
   uint uVar4;
-  int *piVar5;
+  ulong *puVar5;
   ulonglong uVar6;
   int iVar7;
   byte *pbVar8;
   byte bVar9;
   ulonglong uVar10;
-  threadlocaleinfostruct *ptVar11;
-  _LocaleUpdate local_48;
+  pthreadlocinfo ptVar11;
+  localeinfo_struct local_48;
+  longlong local_38;
+  char local_30;
   
-  _LocaleUpdate::_LocaleUpdate(&local_48,param_1);
+  _LocaleUpdate::_LocaleUpdate((_LocaleUpdate *)&local_48,param_1);
   if (param_3 != (char **)0x0) {
     *param_3 = param_2;
   }
   if ((param_2 == (char *)0x0) || ((param_4 != 0 && (0x22 < param_4 - 2U)))) {
-    piVar5 = _errno();
-    *piVar5 = 0x16;
-    _invalid_parameter_noinfo();
+    puVar5 = __doserrno();
+    *puVar5 = 0x16;
+    FUN_1403b7960();
     uVar10 = 0;
     goto LAB_1403ad1f5;
   }
   bVar9 = *param_2;
   uVar10 = 0;
-  ptVar11 = local_48.localeinfo.locinfo;
+  ptVar11 = local_48.locinfo;
   pbVar3 = (byte *)param_2;
   while( true ) {
     pbVar8 = pbVar3 + 1;
@@ -40,8 +48,8 @@ strtoxq(localeinfo_struct *param_1,char *param_2,char **param_3,int param_4,int 
       uVar4 = ptVar11->pctype[bVar9] & 8;
     }
     else {
-      uVar4 = _isctype_l((uint)bVar9,8,&local_48.localeinfo);
-      ptVar11 = local_48.localeinfo.locinfo;
+      uVar4 = _isctype_l((uint)bVar9,8,&local_48);
+      ptVar11 = local_48.locinfo;
     }
     if (uVar4 == 0) break;
     bVar9 = *pbVar8;
@@ -110,8 +118,8 @@ LAB_1403ad0f4:
           (((param_5 & 1U) == 0 &&
            ((((param_5 & 2U) != 0 && (0x8000000000000000 < uVar10)) ||
             (((param_5 & 2U) == 0 && (0x7fffffffffffffff < uVar10)))))))) {
-    piVar5 = _errno();
-    *piVar5 = 0x22;
+    puVar5 = __doserrno();
+    *puVar5 = 0x22;
     if ((param_5 & 1U) == 0) {
       uVar10 = (ulonglong)((param_5 & 2U) != 0) + 0x7fffffffffffffff;
     }
@@ -126,8 +134,8 @@ LAB_1403ad0f4:
     uVar10 = -uVar10;
   }
 LAB_1403ad1f5:
-  if (local_48.updated != false) {
-    (local_48.ptd)->_ownlocale = (local_48.ptd)->_ownlocale & 0xfffffffd;
+  if (local_30 != '\0') {
+    *(uint *)(local_38 + 200) = *(uint *)(local_38 + 200) & 0xfffffffd;
   }
   return uVar10;
 }
@@ -135,38 +143,48 @@ LAB_1403ad1f5:
 
 // 1403AD22C  _strtoi64  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/strtoq.c:214)
 
-long64 __cdecl _strtoi64(char *param_1,char **param_2,int param_3)
+/* Library Function - Single Match
+    _strtoi64
+   
+   Library: Visual Studio 2012 Release */
+
+longlong __cdecl _strtoi64(char *_String,char **_EndPtr,int _Radix)
 
 {
-  ulong64 uVar1;
-  localeinfo_struct *plVar2;
+  __uint64 _Var1;
+  undefined **ppuVar2;
   
-  if (__locale_changed == 0) {
-    plVar2 = &__initiallocalestructinfo;
+  if (DAT_145897150 == 0) {
+    ppuVar2 = &PTR_DAT_1405f4498;
   }
   else {
-    plVar2 = (localeinfo_struct *)0x0;
+    ppuVar2 = (undefined **)0x0;
   }
-  uVar1 = strtoxq(plVar2,param_1,param_2,param_3,0);
-  return uVar1;
+  _Var1 = strtoxq((localeinfo_struct *)ppuVar2,_String,_EndPtr,_Radix,0);
+  return _Var1;
 }
 
 
 // 1403AD25C  _strtoui64  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/strtoq.c:239)
 
-ulong64 __cdecl _strtoui64(char *param_1,char **param_2,int param_3)
+/* Library Function - Single Match
+    _strtoui64
+   
+   Library: Visual Studio 2012 Release */
+
+ulonglong __cdecl _strtoui64(char *_String,char **_EndPtr,int _Radix)
 
 {
-  ulong64 uVar1;
-  localeinfo_struct *plVar2;
+  __uint64 _Var1;
+  undefined **ppuVar2;
   
-  if (__locale_changed == 0) {
-    plVar2 = &__initiallocalestructinfo;
+  if (DAT_145897150 == 0) {
+    ppuVar2 = &PTR_DAT_1405f4498;
   }
   else {
-    plVar2 = (localeinfo_struct *)0x0;
+    ppuVar2 = (undefined **)0x0;
   }
-  uVar1 = strtoxq(plVar2,param_1,param_2,param_3,1);
-  return uVar1;
+  _Var1 = strtoxq((localeinfo_struct *)ppuVar2,_String,_EndPtr,_Radix,1);
+  return _Var1;
 }
 

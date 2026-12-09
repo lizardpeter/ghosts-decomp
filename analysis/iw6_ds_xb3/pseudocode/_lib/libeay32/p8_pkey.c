@@ -11,41 +11,41 @@ undefined8 FUN_14042b340(int param_1,longlong *param_2,undefined8 param_3,undefi
   
   if ((param_1 == 2) && (*(longlong *)(*(longlong *)(*param_2 + 0x18) + 8) != 0)) {
     piVar1 = *(int **)(*(longlong *)(*param_2 + 0x18) + 8);
-    OPENSSL_cleanse(*(undefined8 *)(piVar1 + 2),(longlong)*piVar1,param_3,param_4,0x14042b34a);
+    FUN_140402a70(*(undefined8 *)(piVar1 + 2),(longlong)*piVar1,param_3,param_4,0x14042b34a);
   }
   return 1;
 }
 
 
-// 14042B380  PKCS8_PRIV_KEY_INFO_it  (line unknown)
+// 14042B380  FUN_14042b380  (line unknown)
 
-undefined * PKCS8_PRIV_KEY_INFO_it(void)
+undefined * FUN_14042b380(void)
 
 {
   return &DAT_140558c20;
 }
 
 
-// 14042B390  d2i_PKCS8_PRIV_KEY_INFO  (line unknown)
+// 14042B390  FUN_14042b390  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 
-void d2i_PKCS8_PRIV_KEY_INFO(void)
+void FUN_14042b390(void)
 
 {
-  ASN1_item_d2i();
+  FUN_14040a7b0();
   return;
 }
 
 
-// 14042B3B0  PKCS8_PRIV_KEY_INFO_free  (line unknown)
+// 14042B3B0  FUN_14042b3b0  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 
-void PKCS8_PRIV_KEY_INFO_free(undefined8 param_1)
+void FUN_14042b3b0(undefined8 param_1)
 
 {
-  ASN1_item_free(param_1,&DAT_140558c20);
+  FUN_1404136c0(param_1,&DAT_140558c20);
   return;
 }
 

@@ -93,7 +93,7 @@ LAB_1403e8baf:
   1403E8BAF  8AC1                 MOV AL,CL
   1403E8BB1  C3                   RET
 
-; 1403E8C20  Curl_raw_equal  (line unknown)
+; 1403E8C20  FUN_1403e8c20  (line unknown)
   1403E8C20  4053                 PUSH RBX
   1403E8C22  4883EC20             SUB RSP,0x20
   1403E8C26  0FB619               MOVZX EBX,byte ptr [RCX]
@@ -130,7 +130,7 @@ LAB_1403e8c61:
   1403E8C85  5B                   POP RBX
   1403E8C86  C3                   RET
 
-; 1403E8C90  Curl_raw_nequal  (line unknown)
+; 1403E8C90  FUN_1403e8c90  (line unknown)
   1403E8C90  48895C2408           MOV qword ptr [RSP + 0x8],RBX
   1403E8C95  57                   PUSH RDI
   1403E8C96  4883EC20             SUB RSP,0x20

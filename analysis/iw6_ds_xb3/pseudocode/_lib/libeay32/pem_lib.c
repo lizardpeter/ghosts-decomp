@@ -17,66 +17,67 @@ uint FUN_140416310(char *param_1)
 }
 
 
-// 140416330  PEM_def_callback  (line unknown)
+// 140416330  FUN_140416330  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 
-ulonglong PEM_def_callback(undefined8 param_1,uint param_2,undefined4 param_3,char *param_4)
+ulonglong FUN_140416330(void *param_1,uint param_2,undefined4 param_3,char *param_4)
 
 {
   char cVar1;
-  uint uVar2;
-  int iVar3;
+  int iVar2;
+  char *pcVar3;
   char *pcVar4;
-  _iobuf *p_Var5;
-  uint uVar6;
-  ulonglong uVar7;
-  char *pcVar8;
+  ulonglong uVar5;
+  longlong lVar6;
+  uint uVar7;
+  uint uVar8;
   undefined8 uVar9;
   
   uVar9 = 0x14041634a;
   if (param_4 == (char *)0x0) {
-    pcVar4 = (char *)EVP_get_pw_prompt();
-    pcVar8 = "Enter PEM pass phrase:";
+    pcVar4 = (char *)FUN_140432c90();
+    pcVar3 = "Enter PEM pass phrase:";
     if (pcVar4 != (char *)0x0) {
-      pcVar8 = pcVar4;
+      pcVar3 = pcVar4;
     }
-    iVar3 = EVP_read_pw_string(param_1,param_2,pcVar8,param_3);
-    while (iVar3 == 0) {
-      uVar7 = FUN_140416310(param_1);
-      if (3 < (int)uVar7) {
-        return uVar7;
+    iVar2 = FUN_140432cb0(param_1,param_2,pcVar3,param_3);
+    while (iVar2 == 0) {
+      uVar5 = FUN_140416310(param_1);
+      if (3 < (int)uVar5) {
+        return uVar5;
       }
-      p_Var5 = __iob_func();
-      fprintf(p_Var5 + 2,"phrase is too short, needs to be at least %d chars\n");
-      iVar3 = EVP_read_pw_string(param_1,param_2,pcVar8,param_3);
+      lVar6 = FUN_1403ad974();
+      FUN_1403ae4e8(lVar6 + 0x60,"phrase is too short, needs to be at least %d chars\n",4);
+      iVar2 = FUN_140432cb0(param_1,param_2,pcVar3,param_3);
     }
-    ERR_put_error(9,100,0x6d,".\\crypto\\pem\\pem_lib.c",0x69,uVar9);
-    memset();
-    uVar7 = 0xffffffff;
+    FUN_1403f92a0(9,100,0x6d,".\\crypto\\pem\\pem_lib.c",0x69,uVar9);
+    FUN_1403a94c0(param_1,0,param_2);
+    uVar5 = 0xffffffff;
   }
   else {
     cVar1 = *param_4;
-    for (uVar6 = 0; (cVar1 != '\0' && (uVar6 < 0x80000000)); uVar6 = uVar6 + 1) {
-      param_4 = param_4 + 1;
-      cVar1 = *param_4;
+    pcVar3 = param_4;
+    for (uVar7 = 0; (cVar1 != '\0' && (uVar7 < 0x80000000)); uVar7 = uVar7 + 1) {
+      pcVar3 = pcVar3 + 1;
+      cVar1 = *pcVar3;
     }
-    uVar2 = uVar6 & 0x7fffffff;
-    if ((int)param_2 < (int)(uVar6 & 0x7fffffff)) {
-      uVar2 = param_2;
+    uVar8 = uVar7 & 0x7fffffff;
+    if ((int)param_2 < (int)(uVar7 & 0x7fffffff)) {
+      uVar8 = param_2;
     }
-    uVar7 = (ulonglong)uVar2;
-    memcpy();
+    memcpy(param_1,param_4,(longlong)(int)uVar8);
+    uVar5 = (ulonglong)uVar8;
   }
-  return uVar7;
+  return uVar5;
 }
 
 
-// 140416450  PEM_dek_info  (line unknown)
+// 140416450  FUN_140416450  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 
-void PEM_dek_info(char *param_1,undefined8 param_2,uint param_3,longlong param_4)
+void FUN_140416450(char *param_1,undefined8 param_2,uint param_3,longlong param_4)
 
 {
   longlong lVar1;
@@ -87,9 +88,9 @@ void PEM_dek_info(char *param_1,undefined8 param_2,uint param_3,longlong param_4
   char *pcVar7;
   ulonglong uVar4;
   
-  BUF_strlcat(param_1,"DEK-Info: ",0x400);
-  BUF_strlcat(param_1,param_2,0x400);
-  BUF_strlcat(param_1,&s__,0x400);
+  FUN_140402bf0(param_1,"DEK-Info: ",0x400);
+  FUN_140402bf0(param_1,param_2,0x400);
+  FUN_140402bf0(param_1,&DAT_14049cadc,0x400);
   cVar2 = *param_1;
   uVar4 = 0;
   pcVar7 = param_1;
@@ -123,12 +124,12 @@ void PEM_dek_info(char *param_1,undefined8 param_2,uint param_3,longlong param_4
 }
 
 
-// 140416560  PEM_ASN1_read  (line unknown)
+// 140416560  FUN_140416560  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 
 undefined8
-PEM_ASN1_read(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+FUN_140416560(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
              undefined8 param_5,undefined8 param_6)
 
 {
@@ -140,16 +141,16 @@ PEM_ASN1_read(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined
   
   uVar3 = (undefined4)((ulonglong)in_stack_ffffffffffffffe8 >> 0x20);
   uVar4 = 0x140416580;
-  uVar1 = BIO_s_file();
-  lVar2 = BIO_new(uVar1);
+  uVar1 = FUN_14040e050();
+  lVar2 = FUN_1403f3ff0(uVar1);
   if (lVar2 == 0) {
-    ERR_put_error(9,0x66,7,".\\crypto\\pem\\pem_lib.c",CONCAT44(uVar3,0xa9),uVar4);
+    FUN_1403f92a0(9,0x66,7,".\\crypto\\pem\\pem_lib.c",CONCAT44(uVar3,0xa9),uVar4);
     uVar1 = 0;
   }
   else {
-    BIO_ctrl(lVar2,0x6a,0,param_3);
-    uVar1 = PEM_ASN1_read_bio(param_1,param_2,lVar2,param_4,param_5,param_6);
-    BIO_free(lVar2);
+    FUN_1403f3b10(lVar2,0x6a,0,param_3);
+    uVar1 = FUN_140416240(param_1,param_2,lVar2,param_4,param_5,param_6);
+    FUN_1403f3490(lVar2);
   }
   return uVar1;
 }
@@ -476,13 +477,13 @@ undefined4 FUN_140416630(char *param_1,char *param_2)
 }
 
 
-// 140416840  PEM_do_header  (line unknown)
+// 140416840  FUN_140416840  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
 undefined8
-PEM_do_header(longlong *param_1,longlong param_2,int *param_3,code *param_4,undefined8 param_5)
+FUN_140416840(longlong *param_1,longlong param_2,int *param_3,code *param_4,undefined8 param_5)
 
 {
   int iVar1;
@@ -500,44 +501,44 @@ PEM_do_header(longlong *param_1,longlong param_2,int *param_3,code *param_4,unde
   undefined1 local_448 [1024];
   ulonglong local_48;
   
-  local_48 = __security_cookie ^ (ulonglong)auStack_558;
+  local_48 = DAT_1405f3a30 ^ (ulonglong)auStack_558;
   iVar2 = *param_3;
   if (*param_1 == 0) {
     uVar3 = 1;
   }
   else {
     if (param_4 == (code *)0x0) {
-      iVar1 = PEM_def_callback(local_448,0x400,0);
+      iVar1 = FUN_140416330(local_448,0x400,0);
     }
     else {
       iVar1 = (*param_4)(local_448,0x400,0,param_5);
     }
     if (iVar1 < 1) {
       local_538 = (longlong *)CONCAT44(local_538._4_4_,0x196);
-      ERR_put_error(9,0x6a,0x68,".\\crypto\\pem\\pem_lib.c");
+      FUN_1403f92a0(9,0x6a,0x68,".\\crypto\\pem\\pem_lib.c");
       uVar3 = 0;
     }
     else {
-      uVar3 = EVP_md5();
+      uVar3 = FUN_140407340();
       local_520 = 0;
       local_528 = local_468;
       local_530 = 1;
       local_538 = (longlong *)CONCAT44(local_538._4_4_,iVar1);
-      EVP_BytesToKey(*param_1,uVar3,param_1 + 1,local_448);
+      FUN_140432da0(*param_1,uVar3,param_1 + 1,local_448);
       local_518 = iVar2;
-      EVP_CIPHER_CTX_init(local_508);
+      FUN_1404290d0(local_508);
       local_538 = param_1 + 1;
-      EVP_DecryptInit_ex(local_508,*param_1,0,local_468);
+      FUN_140433040(local_508,*param_1,0,local_468);
       local_538._0_4_ = local_518;
-      EVP_DecryptUpdate(local_508,param_2,local_514,param_2);
-      iVar2 = EVP_DecryptFinal_ex(local_508,local_514[0] + param_2,&local_518);
-      EVP_CIPHER_CTX_cleanup(local_508);
-      OPENSSL_cleanse(local_448,0x400);
-      OPENSSL_cleanse(local_468,0x20);
+      FUN_1404332e0(local_508,param_2,local_514,param_2);
+      iVar2 = FUN_140433420(local_508,local_514[0] + param_2,&local_518);
+      FUN_1404290f0(local_508);
+      FUN_140402a70(local_448,0x400);
+      FUN_140402a70(local_468,0x20);
       local_518 = local_518 + local_514[0];
       if (iVar2 == 0) {
         local_538 = (longlong *)CONCAT44(local_538._4_4_,0x1ac);
-        ERR_put_error(9,0x6a,0x65,".\\crypto\\pem\\pem_lib.c");
+        FUN_1403f92a0(9,0x6a,0x65,".\\crypto\\pem\\pem_lib.c");
         uVar3 = 0;
       }
       else {
@@ -567,7 +568,7 @@ undefined8 FUN_140416a40(undefined8 *param_1,longlong param_2,int param_3)
   uVar6 = 0x140416a5a;
   pcVar2 = (char *)*param_1;
   if (0 < param_3) {
-    memset();
+    FUN_1403a94c0(param_2,0,(longlong)param_3);
   }
   uVar4 = 0;
   if (0 < param_3 * 2) {
@@ -576,7 +577,7 @@ undefined8 FUN_140416a40(undefined8 *param_1,longlong param_2,int param_3)
       if ((cVar3 < '0') || ('9' < cVar3)) {
         if ((cVar3 < 'A') || ('F' < cVar3)) {
           if ((cVar3 < 'a') || ('f' < cVar3)) {
-            ERR_put_error(9,0x65,0x67,".\\crypto\\pem\\pem_lib.c",0x1fd,uVar6);
+            FUN_1403f92a0(9,0x65,0x67,".\\crypto\\pem\\pem_lib.c",0x1fd,uVar6);
             return 0;
           }
           cVar3 = cVar3 + -0x57;
@@ -600,12 +601,12 @@ undefined8 FUN_140416a40(undefined8 *param_1,longlong param_2,int param_3)
 }
 
 
-// 140416B30  PEM_write_bio  (line unknown)
+// 140416B30  FUN_140416b30  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-int PEM_write_bio(undefined8 param_1,char *param_2,char *param_3,longlong param_4,int param_5)
+int FUN_140416b30(undefined8 param_1,char *param_2,char *param_3,longlong param_4,int param_5)
 
 {
   char cVar1;
@@ -626,10 +627,10 @@ int PEM_write_bio(undefined8 param_1,char *param_2,char *param_3,longlong param_
   undefined1 local_b8 [96];
   ulonglong local_58;
   
-  local_58 = __security_cookie ^ (ulonglong)auStack_f8;
+  local_58 = DAT_1405f3a30 ^ (ulonglong)auStack_f8;
   local_c4 = 7;
   local_c0 = param_4;
-  EVP_EncodeInit(local_b8);
+  FUN_140433780(local_b8);
   iVar10 = 0;
   cVar1 = *param_2;
   pcVar9 = param_2;
@@ -638,9 +639,9 @@ int PEM_write_bio(undefined8 param_1,char *param_2,char *param_3,longlong param_
     cVar1 = *pcVar9;
   }
   uVar8 = uVar8 & 0x7fffffff;
-  iVar2 = BIO_write(param_1,"-----BEGIN ",0xb);
-  if (((iVar2 == 0xb) && (uVar3 = BIO_write(param_1,param_2,uVar8), uVar3 == uVar8)) &&
-     (iVar2 = BIO_write(param_1,"-----\n",6), iVar2 == 6)) {
+  iVar2 = FUN_1403f3690(param_1,"-----BEGIN ",0xb);
+  if (((iVar2 == 0xb) && (uVar3 = FUN_1403f3690(param_1,param_2,uVar8), uVar3 == uVar8)) &&
+     (iVar2 = FUN_1403f3690(param_1,"-----\n",6), iVar2 == 6)) {
     cVar1 = *param_3;
     pcVar9 = param_3;
     for (uVar3 = 0; (cVar1 != '\0' && (uVar3 < 0x80000000)); uVar3 = uVar3 + 1) {
@@ -649,9 +650,9 @@ int PEM_write_bio(undefined8 param_1,char *param_2,char *param_3,longlong param_
     }
     uVar3 = uVar3 & 0x7fffffff;
     if ((uVar3 == 0) ||
-       ((uVar4 = BIO_write(param_1,param_3,uVar3), uVar4 == uVar3 &&
-        (iVar2 = BIO_write(param_1,&s__,1), iVar2 == 1)))) {
-      lVar6 = CRYPTO_malloc(0x2000,".\\crypto\\pem\\pem_lib.c",0x233);
+       ((uVar4 = FUN_1403f3690(param_1,param_3,uVar3), uVar4 == uVar3 &&
+        (iVar2 = FUN_1403f3690(param_1,&DAT_14049cab8,1), iVar2 == 1)))) {
+      lVar6 = FUN_1403f9a70(0x2000,".\\crypto\\pem\\pem_lib.c",0x233);
       if (lVar6 == 0) {
         local_c4 = 0x41;
       }
@@ -663,20 +664,20 @@ int PEM_write_bio(undefined8 param_1,char *param_2,char *param_3,longlong param_
             iVar7 = 0x1400;
           }
           local_d8 = iVar7;
-          EVP_EncodeUpdate(local_b8,lVar6,&local_c8,iVar10 + local_c0);
-          if ((local_c8 != 0) && (iVar5 = BIO_write(param_1,lVar6,local_c8), iVar5 != local_c8))
+          FUN_140433a90(local_b8,lVar6,&local_c8,iVar10 + local_c0);
+          if ((local_c8 != 0) && (iVar5 = FUN_1403f3690(param_1,lVar6,local_c8), iVar5 != local_c8))
           goto LAB_140416d2a;
           iVar2 = iVar2 + local_c8;
           iVar10 = iVar10 + iVar7;
         }
-        EVP_EncodeFinal(local_b8,lVar6,&local_c8);
-        if ((local_c8 < 1) || (iVar10 = BIO_write(param_1,lVar6), iVar10 == local_c8)) {
-          OPENSSL_cleanse(lVar6,0x2000);
-          CRYPTO_free(lVar6);
-          iVar10 = BIO_write(param_1,"-----END ",9);
+        FUN_140433be0(local_b8,lVar6,&local_c8);
+        if ((local_c8 < 1) || (iVar10 = FUN_1403f3690(param_1,lVar6), iVar10 == local_c8)) {
+          FUN_140402a70(lVar6,0x2000);
+          FUN_1403f9df0(lVar6);
+          iVar10 = FUN_1403f3690(param_1,"-----END ",9);
           if ((iVar10 == 9) &&
-             ((uVar3 = BIO_write(param_1,param_2,uVar8), uVar3 == uVar8 &&
-              (iVar10 = BIO_write(param_1,"-----\n",6), iVar10 == 6)))) {
+             ((uVar3 = FUN_1403f3690(param_1,param_2,uVar8), uVar3 == uVar8 &&
+              (iVar10 = FUN_1403f3690(param_1,"-----\n",6), iVar10 == 6)))) {
             return local_c8 + iVar2;
           }
           goto LAB_140416d44;
@@ -684,26 +685,26 @@ int PEM_write_bio(undefined8 param_1,char *param_2,char *param_3,longlong param_
       }
 LAB_140416d2a:
       if (lVar6 != 0) {
-        OPENSSL_cleanse(lVar6,0x2000);
-        CRYPTO_free(lVar6);
+        FUN_140402a70(lVar6,0x2000);
+        FUN_1403f9df0(lVar6);
       }
     }
   }
 LAB_140416d44:
   local_d8 = 0x254;
-  ERR_put_error(9,0x72,local_c4,".\\crypto\\pem\\pem_lib.c");
+  FUN_1403f92a0(9,0x72,local_c4,".\\crypto\\pem\\pem_lib.c");
   return 0;
 }
 
 
-// 140416E20  PEM_read_bio  (line unknown)
+// 140416E20  FUN_140416e20  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
 undefined8
-PEM_read_bio(undefined8 param_1,undefined8 *param_2,undefined8 *param_3,undefined8 *param_4,
-            int *param_5)
+FUN_140416e20(undefined8 param_1,undefined8 *param_2,undefined8 *param_3,undefined8 *param_4,
+             int *param_5)
 
 {
   char cVar1;
@@ -711,22 +712,17 @@ PEM_read_bio(undefined8 param_1,undefined8 *param_2,undefined8 *param_3,undefine
   bool bVar3;
   int iVar4;
   int iVar5;
-  int extraout_EAX;
-  int extraout_EAX_00;
-  int extraout_EAX_01;
-  int extraout_EAX_02;
-  int extraout_EAX_03;
-  int extraout_EAX_04;
-  int extraout_EAX_05;
-  longlong lVar6;
+  int iVar6;
   longlong lVar7;
   longlong lVar8;
-  char *pcVar9;
-  longlong lVar10;
-  uint uVar11;
+  longlong lVar9;
+  char *pcVar10;
+  longlong lVar11;
   uint uVar12;
-  int iVar13;
-  longlong lVar14;
+  uint uVar13;
+  int iVar14;
+  size_t sVar15;
+  longlong lVar16;
   undefined1 auStack_228 [32];
   int local_208;
   int local_1f8 [2];
@@ -738,226 +734,231 @@ PEM_read_bio(undefined8 param_1,undefined8 *param_2,undefined8 *param_3,undefine
   undefined8 *local_1c8;
   undefined8 *local_1c0;
   undefined1 local_1b8 [96];
-  char local_158 [11];
+  char local_158 [9];
+  char local_14f [2];
   char local_14d;
   char local_14c [242];
   undefined1 local_5a;
   ulonglong local_58;
   
-  local_58 = __security_cookie ^ (ulonglong)auStack_228;
-  uVar12 = 0;
+  local_58 = DAT_1405f3a30 ^ (ulonglong)auStack_228;
+  uVar13 = 0;
   local_1d0 = param_5;
   bVar3 = false;
   local_1f8[0] = 0;
   local_1d8 = param_2;
   local_1c8 = param_3;
   local_1c0 = param_4;
-  lVar6 = BUF_MEM_new();
-  local_1e8 = lVar6;
-  lVar7 = BUF_MEM_new();
-  local_1f0 = lVar7;
-  lVar8 = BUF_MEM_new();
-  if (((lVar6 == 0) || (lVar7 == 0)) || (lVar8 == 0)) {
-    BUF_MEM_free(lVar6);
-    BUF_MEM_free(lVar7);
-    BUF_MEM_free(lVar8);
+  lVar7 = FUN_14040ef20();
+  local_1e8 = lVar7;
+  lVar8 = FUN_14040ef20();
+  local_1f0 = lVar8;
+  lVar9 = FUN_14040ef20();
+  if (((lVar7 == 0) || (lVar8 == 0)) || (lVar9 == 0)) {
+    FUN_14040ef80(lVar7);
+    FUN_14040ef80(lVar8);
+    FUN_14040ef80(lVar9);
     local_208 = 0x27d;
-    ERR_put_error(9,0x6d,0x41,".\\crypto\\pem\\pem_lib.c");
+    FUN_1403f92a0(9,0x6d,0x41,".\\crypto\\pem\\pem_lib.c");
     return 0;
   }
   local_5a = 0;
-  iVar5 = BIO_gets(param_1,local_158,0xfe);
+  iVar5 = FUN_1403f38c0(param_1,local_158,0xfe);
   while (0 < iVar5) {
-    lVar10 = (longlong)iVar5;
+    lVar11 = (longlong)iVar5;
     if (-1 < iVar5) {
       do {
-        if (' ' < local_158[lVar10]) break;
+        if (' ' < local_158[lVar11]) break;
         iVar5 = iVar5 + -1;
-        lVar10 = lVar10 + -1;
-      } while (-1 < lVar10);
+        lVar11 = lVar11 + -1;
+      } while (-1 < lVar11);
     }
     local_158[iVar5 + 1] = '\n';
     local_158[(longlong)(iVar5 + 1) + 1] = '\0';
-    strncmp();
-    if (extraout_EAX == 0) {
-      pcVar9 = &local_14d;
+    iVar5 = strncmp(local_158,"-----BEGIN ",0xb);
+    if (iVar5 == 0) {
+      pcVar10 = &local_14d;
       cVar1 = local_14d;
-      for (uVar11 = 0; (cVar1 != '\0' && (uVar11 < 0x80000000)); uVar11 = uVar11 + 1) {
-        pcVar9 = pcVar9 + 1;
-        cVar1 = *pcVar9;
+      for (uVar12 = 0; (cVar1 != '\0' && (uVar12 < 0x80000000)); uVar12 = uVar12 + 1) {
+        pcVar10 = pcVar10 + 1;
+        cVar1 = *pcVar10;
       }
-      strncmp();
-      if (extraout_EAX_00 == 0) {
-        iVar5 = BUF_MEM_grow(lVar6,(uVar11 & 0x7fffffff) + 9);
+      uVar12 = uVar12 & 0x7fffffff;
+      iVar5 = strncmp(local_158 + (int)(uVar12 + 5),"-----\n",6);
+      if (iVar5 == 0) {
+        iVar5 = FUN_14040efd0(lVar7,uVar12 + 9);
         if (iVar5 == 0) {
           local_208 = 0x297;
-          ERR_put_error(9,0x6d,0x41,".\\crypto\\pem\\pem_lib.c");
+          FUN_1403f92a0(9,0x6d,0x41,".\\crypto\\pem\\pem_lib.c");
           goto LAB_140416fd1;
         }
-        memcpy();
-        *(undefined1 *)((longlong)(int)(uVar11 & 0x7fffffff) + -6 + *(longlong *)(lVar6 + 8)) = 0;
-        iVar5 = BUF_MEM_grow(lVar7,0x100);
+        memcpy(*(void **)(lVar7 + 8),&local_14d,(longlong)(int)(uVar12 - 6));
+        *(undefined1 *)((longlong)(int)uVar12 + -6 + *(longlong *)(lVar7 + 8)) = 0;
+        iVar5 = FUN_14040efd0(lVar8,0x100);
         if (iVar5 != 0) {
-          **(undefined1 **)(lVar7 + 8) = 0;
-          iVar5 = BIO_gets(param_1,local_158,0xfe);
+          **(undefined1 **)(lVar8 + 8) = 0;
+          iVar5 = FUN_1403f38c0(param_1,local_158,0xfe);
           iVar4 = 0;
           goto joined_r0x0001404170c7;
         }
         local_208 = 0x2a1;
-        ERR_put_error(9,0x6d,0x41,".\\crypto\\pem\\pem_lib.c");
+        FUN_1403f92a0(9,0x6d,0x41,".\\crypto\\pem\\pem_lib.c");
         goto LAB_140416fd1;
       }
     }
-    iVar5 = BIO_gets(param_1,local_158,0xfe);
+    iVar5 = FUN_1403f38c0(param_1,local_158,0xfe);
   }
   local_208 = 0x288;
-  ERR_put_error(9,0x6d,0x6c,".\\crypto\\pem\\pem_lib.c");
+  FUN_1403f92a0(9,0x6d,0x6c,".\\crypto\\pem\\pem_lib.c");
   goto LAB_140416fd1;
 joined_r0x0001404170c7:
   bVar2 = false;
   if (iVar5 < 1) goto LAB_1404171ee;
-  lVar7 = (longlong)iVar5;
+  lVar8 = (longlong)iVar5;
   if (-1 < iVar5) {
     do {
-      if (' ' < local_158[lVar7]) break;
+      if (' ' < local_158[lVar8]) break;
       iVar5 = iVar5 + -1;
-      lVar7 = lVar7 + -1;
-    } while (-1 < lVar7);
+      lVar8 = lVar8 + -1;
+    } while (-1 < lVar8);
   }
-  iVar13 = iVar5 + 2;
   local_158[iVar5 + 1] = '\n';
-  local_158[iVar13] = '\0';
-  lVar7 = local_1f0;
+  sVar15 = (size_t)(iVar5 + 2);
+  local_158[sVar15] = '\0';
+  lVar8 = local_1f0;
   bVar2 = false;
   if (local_158[0] == '\n') goto LAB_1404171ee;
-  iVar5 = BUF_MEM_grow(local_1f0,iVar13 + iVar4 + 9);
+  iVar14 = iVar5 + 2 + iVar4;
+  iVar5 = FUN_14040efd0(local_1f0,iVar14 + 9);
   if (iVar5 == 0) {
     local_208 = 0x2ad;
-    ERR_put_error(9,0x6d,0x41,".\\crypto\\pem\\pem_lib.c");
-    lVar6 = local_1e8;
+    FUN_1403f92a0(9,0x6d,0x41,".\\crypto\\pem\\pem_lib.c");
+    lVar7 = local_1e8;
     goto LAB_140416fd1;
   }
-  strncmp();
-  if (extraout_EAX_01 == 0) {
-    lVar7 = local_1f0;
+  iVar5 = strncmp(local_158,"-----END ",9);
+  if (iVar5 == 0) {
+    lVar8 = local_1f0;
     bVar2 = true;
     goto LAB_1404171ee;
   }
-  memcpy();
-  *(undefined1 *)((longlong)iVar4 + *(longlong *)(local_1f0 + 8) + (longlong)iVar13) = 0;
-  iVar5 = BIO_gets(param_1,local_158,0xfe);
-  lVar7 = local_1f0;
-  iVar4 = iVar13 + iVar4;
+  memcpy((void *)((longlong)iVar4 + *(longlong *)(local_1f0 + 8)),local_158,sVar15);
+  *(undefined1 *)((longlong)iVar4 + *(longlong *)(local_1f0 + 8) + sVar15) = 0;
+  iVar5 = FUN_1403f38c0(param_1,local_158,0xfe);
+  lVar8 = local_1f0;
+  iVar4 = iVar14;
   goto joined_r0x0001404170c7;
 LAB_1404171ee:
   local_1f8[0] = 0;
-  iVar5 = BUF_MEM_grow(lVar8,0x400);
+  iVar5 = FUN_14040efd0(lVar9,0x400);
   if (iVar5 == 0) {
     local_208 = 0x2ba;
-    ERR_put_error(9,0x6d,0x41,".\\crypto\\pem\\pem_lib.c");
-    lVar6 = local_1e8;
+    FUN_1403f92a0(9,0x6d,0x41,".\\crypto\\pem\\pem_lib.c");
+    lVar7 = local_1e8;
     goto LAB_140416fd1;
   }
-  **(undefined1 **)(lVar8 + 8) = 0;
-  lVar10 = lVar8;
-  lVar14 = lVar7;
-  lVar6 = lVar8;
+  **(undefined1 **)(lVar9 + 8) = 0;
+  lVar11 = lVar9;
+  lVar16 = lVar8;
+  lVar7 = lVar9;
   if (!bVar2) {
-    iVar5 = BIO_gets(param_1,local_158,0xfe);
-    while (lVar10 = lVar7, lVar14 = lVar8, iVar4 = local_1f8[0], lVar6 = local_1f0, 0 < iVar5) {
-      lVar6 = (longlong)iVar5;
+    iVar5 = FUN_1403f38c0(param_1,local_158,0xfe);
+    while (lVar11 = lVar8, lVar16 = lVar9, iVar4 = local_1f8[0], lVar7 = local_1f0, 0 < iVar5) {
+      lVar7 = (longlong)iVar5;
       if (-1 < iVar5) {
         do {
-          if (' ' < local_158[lVar6]) break;
+          if (' ' < local_158[lVar7]) break;
           iVar5 = iVar5 + -1;
-          lVar6 = lVar6 + -1;
-        } while (-1 < lVar6);
+          lVar7 = lVar7 + -1;
+        } while (-1 < lVar7);
       }
-      iVar13 = iVar5 + 2;
+      iVar14 = iVar5 + 2;
       local_158[iVar5 + 1] = '\n';
-      local_158[iVar13] = '\0';
-      if (iVar13 != 0x41) {
+      sVar15 = (size_t)iVar14;
+      local_158[sVar15] = '\0';
+      if (iVar14 != 0x41) {
         bVar3 = true;
       }
-      strncmp();
+      iVar6 = strncmp(local_158,"-----END ",9);
       iVar4 = local_1f8[0];
-      lVar6 = local_1f0;
-      if ((extraout_EAX_02 == 0) || (0x41 < iVar13)) break;
-      iVar5 = BUF_MEM_grow_clean(lVar8,iVar5 + 0xb + local_1f8[0]);
+      lVar7 = local_1f0;
+      if ((iVar6 == 0) || (0x41 < iVar14)) break;
+      iVar5 = FUN_14040f0e0(lVar9,iVar5 + 0xb + local_1f8[0]);
       if (iVar5 == 0) {
         local_208 = 0x2cc;
-        ERR_put_error(9,0x6d,0x41,".\\crypto\\pem\\pem_lib.c");
-        lVar6 = local_1e8;
+        FUN_1403f92a0(9,0x6d,0x41,".\\crypto\\pem\\pem_lib.c");
+        lVar7 = local_1e8;
         goto LAB_140416fd1;
       }
-      memcpy();
-      *(undefined1 *)((longlong)local_1f8[0] + *(longlong *)(lVar8 + 8) + (longlong)iVar13) = 0;
-      local_1f8[0] = local_1f8[0] + iVar13;
+      memcpy((void *)((longlong)local_1f8[0] + *(longlong *)(lVar9 + 8)),local_158,sVar15);
+      *(undefined1 *)((longlong)local_1f8[0] + *(longlong *)(lVar9 + 8) + sVar15) = 0;
+      local_1f8[0] = local_1f8[0] + iVar14;
       if (bVar3) {
         local_158[0] = '\0';
-        iVar5 = BIO_gets(param_1,local_158,0xfe);
+        iVar5 = FUN_1403f38c0(param_1,local_158,0xfe);
         iVar4 = local_1f8[0];
-        lVar6 = local_1f0;
+        lVar7 = local_1f0;
         if (0 < iVar5) {
-          lVar7 = (longlong)iVar5;
+          lVar8 = (longlong)iVar5;
           if (iVar5 < 0) goto LAB_140417382;
           goto LAB_140417370;
         }
         break;
       }
-      iVar5 = BIO_gets(param_1,local_158,0xfe);
+      iVar5 = FUN_1403f38c0(param_1,local_158,0xfe);
     }
   }
   goto LAB_1404173e3;
   while( true ) {
     iVar5 = iVar5 + -1;
-    lVar7 = lVar7 + -1;
-    if (lVar7 < 0) break;
+    lVar8 = lVar8 + -1;
+    if (lVar8 < 0) break;
 LAB_140417370:
-    if (' ' < local_158[lVar7]) break;
+    if (' ' < local_158[lVar8]) break;
   }
 LAB_140417382:
   local_158[iVar5 + 1] = '\n';
   local_158[(longlong)(iVar5 + 1) + 1] = '\0';
 LAB_1404173e3:
-  local_1f0 = lVar6;
+  local_1f0 = lVar7;
   local_1f8[0] = iVar4;
-  lVar6 = local_1e8;
-  pcVar9 = *(char **)(local_1e8 + 8);
-  cVar1 = *pcVar9;
-  for (; (cVar1 != '\0' && (uVar12 < 0x80000000)); uVar12 = uVar12 + 1) {
-    pcVar9 = pcVar9 + 1;
-    cVar1 = *pcVar9;
+  lVar7 = local_1e8;
+  pcVar10 = *(char **)(local_1e8 + 8);
+  cVar1 = *pcVar10;
+  for (; (cVar1 != '\0' && (uVar13 < 0x80000000)); uVar13 = uVar13 + 1) {
+    pcVar10 = pcVar10 + 1;
+    cVar1 = *pcVar10;
   }
-  strncmp();
-  lVar8 = lVar14;
-  if (((extraout_EAX_03 == 0) && (strncmp(), extraout_EAX_04 == 0)) &&
-     (strncmp(), extraout_EAX_05 == 0)) {
-    EVP_DecodeInit(local_1b8);
+  iVar5 = strncmp(local_158,"-----END ",9);
+  lVar9 = lVar16;
+  if (((iVar5 == 0) &&
+      (iVar5 = strncmp(*(char **)(lVar7 + 8),local_14f,(longlong)(int)(uVar13 & 0x7fffffff)),
+      iVar5 == 0)) &&
+     (iVar5 = strncmp(local_158 + (int)((uVar13 & 0x7fffffff) + 9),"-----\n",6), iVar5 == 0)) {
+    FUN_1404338c0(local_1b8);
     local_208 = local_1f8[0];
-    iVar5 = EVP_DecodeUpdate(local_1b8,*(undefined8 *)(lVar14 + 8),local_1f8,
-                             *(undefined8 *)(lVar14 + 8));
+    iVar5 = FUN_140433c60(local_1b8,*(undefined8 *)(lVar16 + 8),local_1f8,
+                          *(undefined8 *)(lVar16 + 8));
     if (iVar5 < 0) {
       local_208 = 0x2f5;
-      ERR_put_error(9,0x6d,100,".\\crypto\\pem\\pem_lib.c");
+      FUN_1403f92a0(9,0x6d,100,".\\crypto\\pem\\pem_lib.c");
     }
     else {
-      iVar5 = EVP_DecodeFinal(local_1b8,(longlong)local_1f8[0] + *(longlong *)(lVar14 + 8),local_1e0
-                             );
+      iVar5 = FUN_140433a20(local_1b8,(longlong)local_1f8[0] + *(longlong *)(lVar16 + 8),local_1e0);
       if (iVar5 < 0) {
         local_208 = 0x2fb;
-        ERR_put_error(9,0x6d,100,".\\crypto\\pem\\pem_lib.c");
+        FUN_1403f92a0(9,0x6d,100,".\\crypto\\pem\\pem_lib.c");
       }
       else {
         local_1f8[0] = local_1f8[0] + local_1e0[0];
         if (local_1f8[0] != 0) {
-          *local_1d8 = *(undefined8 *)(lVar6 + 8);
-          *local_1c8 = *(undefined8 *)(lVar10 + 8);
-          *local_1c0 = *(undefined8 *)(lVar14 + 8);
+          *local_1d8 = *(undefined8 *)(lVar7 + 8);
+          *local_1c8 = *(undefined8 *)(lVar11 + 8);
+          *local_1c0 = *(undefined8 *)(lVar16 + 8);
           *local_1d0 = local_1f8[0];
-          CRYPTO_free(lVar6);
-          CRYPTO_free(lVar10);
-          CRYPTO_free(lVar14);
+          FUN_1403f9df0(lVar7);
+          FUN_1403f9df0(lVar11);
+          FUN_1403f9df0(lVar16);
           return 1;
         }
       }
@@ -965,24 +966,24 @@ LAB_1404173e3:
   }
   else {
     local_208 = 0x2eb;
-    ERR_put_error(9,0x6d,0x66,".\\crypto\\pem\\pem_lib.c");
+    FUN_1403f92a0(9,0x6d,0x66,".\\crypto\\pem\\pem_lib.c");
   }
 LAB_140416fd1:
-  BUF_MEM_free(lVar6);
-  BUF_MEM_free(local_1f0);
-  BUF_MEM_free(lVar8);
+  FUN_14040ef80(lVar7);
+  FUN_14040ef80(local_1f0);
+  FUN_14040ef80(lVar9);
   return 0;
 }
 
 
-// 1404175D0  PEM_ASN1_write_bio  (line unknown)
+// 1404175D0  FUN_1404175d0  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-char * PEM_ASN1_write_bio(code *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
-                         longlong param_5,undefined1 *param_6,int param_7,code *param_8,
-                         undefined8 param_9)
+char * FUN_1404175d0(code *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+                    longlong param_5,undefined1 *param_6,int param_7,code *param_8,
+                    undefined8 param_9)
 
 {
   char cVar1;
@@ -1016,7 +1017,7 @@ char * PEM_ASN1_write_bio(code *param_1,undefined8 param_2,undefined8 param_3,un
   char *pcVar9;
   
   uStack_48 = 0x1404175e7;
-  local_58 = __security_cookie ^ (ulonglong)auStack_598;
+  local_58 = DAT_1405f3a30 ^ (ulonglong)auStack_598;
   pcVar9 = (char *)0x0;
   pcVar10 = (char *)0x0;
   local_530 = param_8;
@@ -1026,11 +1027,11 @@ char * PEM_ASN1_write_bio(code *param_1,undefined8 param_2,undefined8 param_3,un
   local_538 = param_3;
   pcVar6 = pcVar9;
   if (param_5 != 0) {
-    uVar2 = ASN1_STRING_length(param_5);
-    pcVar4 = (char *)OBJ_nid2sn(uVar2);
+    uVar2 = FUN_1403f7430(param_5);
+    pcVar4 = (char *)FUN_1404079d0(uVar2);
     if (pcVar4 == (char *)0x0) {
       local_578 = (undefined1 *)CONCAT44(local_578._4_4_,0x12e);
-      ERR_put_error(9,0x69,0x71,".\\crypto\\pem\\pem_lib.c");
+      FUN_1403f92a0(9,0x69,0x71,".\\crypto\\pem\\pem_lib.c");
       pcVar10 = pcVar9;
       pcVar11 = pcVar9;
       goto LAB_14041798c;
@@ -1041,15 +1042,15 @@ char * PEM_ASN1_write_bio(code *param_1,undefined8 param_2,undefined8 param_3,un
   uVar8 = 0;
   if ((int)uVar5 < 0) {
     local_578 = (undefined1 *)CONCAT44(local_578._4_4_,0x135);
-    ERR_put_error(9,0x69,0xd,".\\crypto\\pem\\pem_lib.c");
+    FUN_1403f92a0(9,0x69,0xd,".\\crypto\\pem\\pem_lib.c");
     pcVar11 = (char *)0x0;
     pcVar10 = pcVar9;
   }
   else {
-    pcVar6 = (char *)CRYPTO_malloc((int)uVar5 + 0x14,".\\crypto\\pem\\pem_lib.c",0x13b);
+    pcVar6 = (char *)FUN_1403f9a70((int)uVar5 + 0x14,".\\crypto\\pem\\pem_lib.c",0x13b);
     if (pcVar6 == (char *)0x0) {
       local_578 = (undefined1 *)CONCAT44(local_578._4_4_,0x13e);
-      ERR_put_error(9,0x69,0x41,".\\crypto\\pem\\pem_lib.c");
+      FUN_1403f92a0(9,0x69,0x41,".\\crypto\\pem\\pem_lib.c");
       pcVar10 = pcVar9;
     }
     else {
@@ -1061,32 +1062,32 @@ char * PEM_ASN1_write_bio(code *param_1,undefined8 param_2,undefined8 param_3,un
       else {
         if (param_6 == (undefined1 *)0x0) {
           if (local_530 == (code *)0x0) {
-            param_7 = PEM_def_callback();
+            param_7 = FUN_140416330();
           }
           else {
             param_7 = (*local_530)(local_458,0x400,1,local_550);
           }
           if (param_7 < 1) {
             local_578 = (undefined1 *)CONCAT44(local_578._4_4_,0x14e);
-            ERR_put_error(9,0x69,0x6f,".\\crypto\\pem\\pem_lib.c");
+            FUN_1403f92a0(9,0x69,0x6f,".\\crypto\\pem\\pem_lib.c");
             goto LAB_14041798c;
           }
           param_6 = local_458;
         }
-        RAND_add(pcVar6,local_558,0);
+        FUN_1403f1510(pcVar6,local_558,0);
         if (0x10 < *(int *)(param_5 + 0xc)) {
-          OpenSSLDie(".\\crypto\\pem\\pem_lib.c",0x158,"enc->iv_len <= (int)sizeof(iv)");
+          FUN_140403cc0(".\\crypto\\pem\\pem_lib.c",0x158,"enc->iv_len <= (int)sizeof(iv)");
         }
-        iVar3 = RAND_pseudo_bytes(local_488,*(undefined4 *)(param_5 + 0xc));
+        iVar3 = FUN_1403f1650(local_488,*(undefined4 *)(param_5 + 0xc));
         if (iVar3 < 0) goto LAB_14041798c;
-        uVar7 = EVP_md5();
+        uVar7 = FUN_140407340();
         local_560 = 0;
         local_568 = local_478;
         local_570 = 1;
         local_578 = (undefined1 *)CONCAT44(local_578._4_4_,param_7);
-        EVP_BytesToKey(param_5,uVar7,local_488,param_6);
+        FUN_140432da0(param_5,uVar7,local_488,param_6);
         if (param_6 == local_458) {
-          OPENSSL_cleanse(local_458,0x400);
+          FUN_140402a70(local_458,0x400);
         }
         cVar1 = *pcVar4;
         pcVar10 = pcVar4;
@@ -1097,52 +1098,49 @@ char * PEM_ASN1_write_bio(code *param_1,undefined8 param_2,undefined8 param_3,un
           pcVar9 = (char *)(ulonglong)uVar8;
         }
         if (0x400 < (uVar8 & 0x7fffffff) + 0x24 + *(int *)(param_5 + 0xc) * 2) {
-          OpenSSLDie(".\\crypto\\pem\\pem_lib.c",0x161,
-                     "strlen(objstr)+23+2*enc->iv_len+13 <= sizeof buf");
+          FUN_140403cc0(".\\crypto\\pem\\pem_lib.c",0x161,
+                        "strlen(objstr)+23+2*enc->iv_len+13 <= sizeof buf");
         }
         local_458[0] = 0;
-        BUF_strlcat(local_458,"Proc-Type: 4,",0x400);
-        BUF_strlcat(local_458,"ENCRYPTED",0x400);
-        BUF_strlcat(local_458,&s__,0x400);
-        PEM_dek_info(local_458,pcVar4,*(undefined4 *)(param_5 + 0xc),local_488);
-        EVP_CIPHER_CTX_init(local_528);
+        FUN_140402bf0(local_458,"Proc-Type: 4,",0x400);
+        FUN_140402bf0(local_458,"ENCRYPTED",0x400);
+        FUN_140402bf0(local_458,&DAT_14049cab8,0x400);
+        FUN_140416450(local_458,pcVar4,*(undefined4 *)(param_5 + 0xc),local_488);
+        FUN_1404290d0(local_528);
         local_578 = local_488;
-        EVP_EncryptInit_ex(local_528,param_5,0,local_478);
+        FUN_140433010(local_528,param_5,0,local_478);
         local_578 = (undefined1 *)CONCAT44(local_578._4_4_,local_558);
-        EVP_EncryptUpdate(local_528,pcVar6,&local_554,pcVar6);
-        EVP_EncryptFinal_ex(local_528,pcVar6 + local_554,&local_558);
-        EVP_CIPHER_CTX_cleanup(local_528);
+        FUN_140433070(local_528,pcVar6,&local_554,pcVar6);
+        FUN_140433200(local_528,pcVar6 + local_554,&local_558);
+        FUN_1404290f0(local_528);
         local_558 = local_558 + local_554;
       }
       local_578 = (undefined1 *)CONCAT44(local_578._4_4_,local_558);
-      local_558 = PEM_write_bio(local_538,local_548,local_458,pcVar6);
+      local_558 = FUN_140416b30(local_538,local_548,local_458,pcVar6);
       pcVar10 = (char *)(ulonglong)(0 < local_558);
     }
   }
 LAB_14041798c:
-  OPENSSL_cleanse(local_478,0x20);
-  OPENSSL_cleanse(local_488,0x10);
-  OPENSSL_cleanse(local_528,0xa0);
-  OPENSSL_cleanse(local_458,0x400);
+  FUN_140402a70(local_478,0x20);
+  FUN_140402a70(local_488,0x10);
+  FUN_140402a70(local_528,0xa0);
+  FUN_140402a70(local_458,0x400);
   if (pcVar6 != (char *)0x0) {
-    OPENSSL_cleanse(pcVar6,pcVar11);
-    CRYPTO_free(pcVar6);
+    FUN_140402a70(pcVar6,pcVar11);
+    FUN_1403f9df0(pcVar6);
   }
   return pcVar10;
 }
 
 
-// 140417A10  PEM_get_EVP_CIPHER_INFO  (line unknown)
+// 140417A10  FUN_140417a10  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 
-bool PEM_get_EVP_CIPHER_INFO(char *param_1,longlong *param_2)
+bool FUN_140417a10(char *param_1,longlong *param_2)
 
 {
   char cVar1;
-  int extraout_EAX;
-  int extraout_EAX_00;
-  int extraout_EAX_01;
   int iVar2;
   longlong lVar3;
   char *pcVar4;
@@ -1154,13 +1152,13 @@ bool PEM_get_EVP_CIPHER_INFO(char *param_1,longlong *param_2)
   if (((param_1 == (char *)0x0) || (*param_1 == '\0')) || (*param_1 == '\n')) {
     return true;
   }
-  strncmp();
-  if (extraout_EAX == 0) {
+  iVar2 = strncmp(param_1,"Proc-Type: ",0xb);
+  if (iVar2 == 0) {
     if ((param_1[0xb] == '4') && (param_1[0xc] == ',')) {
       param_1 = param_1 + 0xd;
-      strncmp();
-      if (extraout_EAX_00 != 0) {
-        ERR_put_error(9,0x6b,0x6a,".\\crypto\\pem\\pem_lib.c",0x1c2,uVar5);
+      iVar2 = strncmp(param_1,"ENCRYPTED",9);
+      if (iVar2 != 0) {
+        FUN_1403f92a0(9,0x6b,0x6a,".\\crypto\\pem\\pem_lib.c",0x1c2,uVar5);
         return false;
       }
       cVar1 = *param_1;
@@ -1171,9 +1169,9 @@ bool PEM_get_EVP_CIPHER_INFO(char *param_1,longlong *param_2)
         cVar1 = *pcVar4;
       }
       if (*param_1 != '\0') {
-        strncmp();
-        if (extraout_EAX_01 != 0) {
-          ERR_put_error(9,0x6b,0x69,".\\crypto\\pem\\pem_lib.c",0x1c9,uVar5);
+        iVar2 = strncmp(param_1 + 1,"DEK-Info: ",10);
+        if (iVar2 != 0) {
+          FUN_1403f92a0(9,0x6b,0x69,".\\crypto\\pem\\pem_lib.c",0x1c9,uVar5);
           return false;
         }
         for (pcVar4 = param_1 + 0xb;
@@ -1181,7 +1179,7 @@ bool PEM_get_EVP_CIPHER_INFO(char *param_1,longlong *param_2)
             ((cVar1 == '-' || ((byte)(cVar1 - 0x30U) < 10)))); pcVar4 = pcVar4 + 1) {
         }
         *pcVar4 = '\0';
-        lVar3 = EVP_get_cipherbyname(param_1 + 0xb);
+        lVar3 = FUN_1403f8360(param_1 + 0xb);
         local_res8 = pcVar4 + 1;
         *param_2 = lVar3;
         *pcVar4 = cVar1;
@@ -1189,28 +1187,28 @@ bool PEM_get_EVP_CIPHER_INFO(char *param_1,longlong *param_2)
           iVar2 = FUN_140416a40(&local_res8,param_2 + 1,*(undefined4 *)(lVar3 + 0xc));
           return iVar2 != 0;
         }
-        ERR_put_error(9,0x6b,0x72,".\\crypto\\pem\\pem_lib.c",0x1e2,uVar5);
+        FUN_1403f92a0(9,0x6b,0x72,".\\crypto\\pem\\pem_lib.c",0x1e2,uVar5);
         return false;
       }
 LAB_140417b0a:
-      ERR_put_error(9,0x6b,0x70,".\\crypto\\pem\\pem_lib.c",0x1c6,uVar5);
+      FUN_1403f92a0(9,0x6b,0x70,".\\crypto\\pem\\pem_lib.c",0x1c6,uVar5);
       return false;
     }
   }
   else {
-    ERR_put_error(9,0x6b,0x6b,".\\crypto\\pem\\pem_lib.c",0x1bd,uVar5);
+    FUN_1403f92a0(9,0x6b,0x6b,".\\crypto\\pem\\pem_lib.c",0x1bd,uVar5);
   }
   return false;
 }
 
 
-// 140417C50  PEM_bytes_read_bio  (line unknown)
+// 140417C50  FUN_140417c50  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-int PEM_bytes_read_bio(undefined8 *param_1,undefined4 *param_2,undefined8 *param_3,
-                      undefined8 param_4,undefined8 param_5,undefined8 param_6,undefined4 *param_7)
+int FUN_140417c50(undefined8 *param_1,undefined4 *param_2,undefined8 *param_3,undefined8 param_4,
+                 undefined8 param_5,undefined8 param_6,undefined4 *param_7)
 
 {
   undefined8 uVar1;
@@ -1231,39 +1229,39 @@ int PEM_bytes_read_bio(undefined8 *param_1,undefined4 *param_2,undefined8 *param
   undefined8 uStack_48;
   
   uStack_48 = 0x140417c67;
-  local_58 = __security_cookie ^ (ulonglong)auStack_c8;
+  local_58 = DAT_1405f3a30 ^ (ulonglong)auStack_c8;
   local_78 = param_7;
   local_a8 = local_98;
   local_80 = 0;
   local_88 = 0;
   local_90 = 0;
-  iVar4 = PEM_read_bio(param_5,&local_80,&local_88,&local_90);
+  iVar4 = FUN_140416e20(param_5,&local_80,&local_88,&local_90);
   uVar1 = local_80;
   while( true ) {
     local_80 = uVar1;
     if (iVar4 == 0) {
-      uVar5 = ERR_peek_error();
+      uVar5 = FUN_1403f9930();
       if ((uVar5 & 0xfff) == 0x6c) {
-        ERR_add_error_data(2,"Expecting: ",param_4);
+        FUN_1403f9470(2,"Expecting: ",param_4);
       }
       return 0;
     }
     iVar4 = FUN_140416630(uVar1,param_4);
     uVar3 = local_88;
     if (iVar4 != 0) break;
-    CRYPTO_free(uVar1);
-    CRYPTO_free(local_88);
-    CRYPTO_free(local_90);
+    FUN_1403f9df0(uVar1);
+    FUN_1403f9df0(local_88);
+    FUN_1403f9df0(local_90);
     local_a8 = local_98;
-    iVar4 = PEM_read_bio(param_5,&local_80,&local_88,&local_90);
+    iVar4 = FUN_140416e20(param_5,&local_80,&local_88,&local_90);
     uVar1 = local_80;
   }
-  iVar6 = PEM_get_EVP_CIPHER_INFO(local_88,local_70);
+  iVar6 = FUN_140417a10(local_88,local_70);
   uVar2 = local_90;
   iVar4 = 0;
   if (iVar6 != 0) {
     local_a8 = local_78;
-    iVar6 = PEM_do_header(local_70,local_90,local_98,param_6);
+    iVar6 = FUN_140416840(local_70,local_90,local_98,param_6);
     if (iVar6 != 0) {
       *param_1 = uVar2;
       *param_2 = local_98[0];
@@ -1276,13 +1274,13 @@ int PEM_bytes_read_bio(undefined8 *param_1,undefined4 *param_2,undefined8 *param
     }
   }
   iVar6 = iVar4;
-  CRYPTO_free(uVar1);
+  FUN_1403f9df0(uVar1);
 LAB_140417de1:
-  CRYPTO_free(uVar3);
+  FUN_1403f9df0(uVar3);
   if (iVar6 != 0) {
     return iVar6;
   }
-  CRYPTO_free(uVar2);
+  FUN_1403f9df0(uVar2);
   return 0;
 }
 

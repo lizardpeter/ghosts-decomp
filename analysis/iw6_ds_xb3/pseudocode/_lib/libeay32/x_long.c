@@ -26,7 +26,7 @@ int FUN_140422820(uint *param_1,undefined1 *param_2,undefined8 param_3,longlong 
   if ((int)uVar1 < 0) {
     uVar6 = -uVar1 - 1;
   }
-  uVar2 = BN_num_bits_word(uVar6);
+  uVar2 = FUN_1403fdbc0(uVar6);
   bVar9 = (uVar2 & 7) == 0;
   uVar4 = 0;
   iVar8 = (int)(uVar2 + 7) >> 3;
@@ -104,7 +104,7 @@ FUN_1404228e0(uint *param_1,byte *param_2,int param_3,undefined8 param_4,undefin
   else {
     uVar6 = 0x94;
   }
-  ERR_put_error(0xd,0xa6,0x80,".\\crypto\\asn1\\x_long.c",uVar6,0x1404228ec);
+  FUN_1403f92a0(0xd,0xa6,0x80,".\\crypto\\asn1\\x_long.c",uVar6,0x1404228ec);
   return 0;
 }
 

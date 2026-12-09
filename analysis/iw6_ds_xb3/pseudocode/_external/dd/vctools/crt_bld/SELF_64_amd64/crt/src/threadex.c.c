@@ -2,41 +2,46 @@
 
 // 140470408  _beginthreadex  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/threadex.c:174)
 
-ulong64 __cdecl
-_beginthreadex(void *param_1,uint param_2,_func___cdecl_uint_void_ptr *param_3,void *param_4,
-              uint param_5,uint *param_6)
+/* Library Function - Single Match
+    _beginthreadex
+   
+   Library: Visual Studio 2012 Release */
+
+uintptr_t __cdecl
+_beginthreadex(void *_Security,uint _StackSize,_StartAddress *_StartAddress,void *_ArgList,
+              uint _InitFlag,uint *_ThrdAddr)
 
 {
   DWORD DVar1;
-  int *piVar2;
-  _tiddata *lpParameter;
-  _tiddata *p_Var3;
+  ulong *puVar2;
+  void *lpParameter;
+  _ptiddata p_Var3;
   HANDLE pvVar4;
   DWORD *lpThreadId;
   DWORD local_res18 [2];
   
   DVar1 = 0;
-  if (param_3 == (_func___cdecl_uint_void_ptr *)0x0) {
-    piVar2 = _errno();
-    *piVar2 = 0x16;
-    _invalid_parameter_noinfo();
+  if (_StartAddress == (_StartAddress *)0x0) {
+    puVar2 = __doserrno();
+    *puVar2 = 0x16;
+    FUN_1403b7960();
   }
   else {
     lpParameter = _calloc_crt(1,0x478);
-    if (lpParameter != (_tiddata *)0x0) {
+    if (lpParameter != (void *)0x0) {
       p_Var3 = _getptd();
-      _initptd(lpParameter,p_Var3->ptlocinfo);
-      lpParameter->_thandle = 0xffffffffffffffff;
+      FUN_1403b90d0(lpParameter,p_Var3->ptlocinfo);
+      *(undefined8 *)((longlong)lpParameter + 8) = 0xffffffffffffffff;
       lpThreadId = local_res18;
-      if (param_6 != (uint *)0x0) {
-        lpThreadId = param_6;
+      if (_ThrdAddr != (uint *)0x0) {
+        lpThreadId = _ThrdAddr;
       }
-      lpParameter->_initaddr = param_3;
-      lpParameter->_initarg = param_4;
-      pvVar4 = CreateThread(param_1,(ulonglong)param_2,_threadstartex,lpParameter,param_5,lpThreadId
-                           );
+      *(_StartAddress **)((longlong)lpParameter + 0x90) = _StartAddress;
+      *(void **)((longlong)lpParameter + 0x98) = _ArgList;
+      pvVar4 = CreateThread(_Security,(ulonglong)_StackSize,FUN_1404705b4,lpParameter,_InitFlag,
+                            lpThreadId);
       if (pvVar4 != (HANDLE)0x0) {
-        return (ulong64)pvVar4;
+        return (uintptr_t)pvVar4;
       }
       DVar1 = GetLastError();
     }
@@ -49,9 +54,9 @@ _beginthreadex(void *param_1,uint param_2,_func___cdecl_uint_void_ptr *param_3,v
 }
 
 
-// 140481B9C  __tmainCRTStartup$filt$0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/crt0.c:250)
+// 140481B9C  FUN_140481b9c  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/crt0.c:250)
 
-void __tmainCRTStartup_filt_0(_EXCEPTION_POINTERS *param_1)
+void FUN_140481b9c(_EXCEPTION_POINTERS *param_1)
 
 {
   _XcptFilter(param_1->ExceptionRecord->ExceptionCode,param_1);
@@ -59,44 +64,44 @@ void __tmainCRTStartup_filt_0(_EXCEPTION_POINTERS *param_1)
 }
 
 
-// 1404705B4  _threadstartex  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/threadex.c:277)
+// 1404705B4  FUN_1404705b4  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/threadex.c:277)
 
-ulong __cdecl _threadstartex(void *param_1)
+void FUN_1404705b4(DWORD *param_1)
 
 {
-  ulong uVar1;
+  undefined4 uVar1;
   int iVar2;
   DWORD DVar3;
-  void *pvVar4;
+  DWORD DVar4;
+  DWORD *pDVar5;
   HMODULE hModule;
   FARPROC Ptr;
-  code *pcVar5;
-  uint uVar6;
+  code *pcVar6;
   
-  uVar1 = __get_flsindex();
-  pvVar4 = __crtFlsGetValue(uVar1);
-  uVar6 = 0;
-  if (pvVar4 == (void *)0x0) {
-    uVar1 = __get_flsindex();
-    iVar2 = __crtFlsSetValue(uVar1,param_1);
+  uVar1 = FUN_1403b8eb0();
+  pDVar5 = (DWORD *)FUN_1403c08d0(uVar1);
+  DVar3 = 0;
+  if (pDVar5 == (DWORD *)0x0) {
+    uVar1 = FUN_1403b8eb0();
+    iVar2 = FUN_1403c08ec(uVar1);
     if (iVar2 == 0) {
       DVar3 = GetLastError();
                     /* WARNING: Subroutine does not return */
       ExitThread(DVar3);
     }
-    DVar3 = GetCurrentThreadId();
-    *(DWORD *)param_1 = DVar3;
-    pvVar4 = param_1;
+    DVar4 = GetCurrentThreadId();
+    *param_1 = DVar4;
+    pDVar5 = param_1;
   }
   else {
-    *(undefined8 *)((longlong)pvVar4 + 0x90) = *(undefined8 *)((longlong)param_1 + 0x90);
-    *(undefined8 *)((longlong)pvVar4 + 0x98) = *(undefined8 *)((longlong)param_1 + 0x98);
-    *(undefined8 *)((longlong)pvVar4 + 8) = *(undefined8 *)((longlong)param_1 + 8);
+    *(undefined8 *)(pDVar5 + 0x24) = *(undefined8 *)(param_1 + 0x24);
+    *(undefined8 *)(pDVar5 + 0x26) = *(undefined8 *)(param_1 + 0x26);
+    *(undefined8 *)(pDVar5 + 2) = *(undefined8 *)(param_1 + 2);
     _freefls(param_1);
   }
-  iVar2 = __crtIsPackagedApp();
-  *(int *)((longlong)pvVar4 + 0x468) = iVar2;
-  if (iVar2 == 0) goto LAB_1404706b1;
+  DVar4 = FUN_1403c0934();
+  pDVar5[0x11a] = DVar4;
+  if (DVar4 == 0) goto LAB_1404706b1;
   if (DAT_14589a3e8 == 0) {
     hModule = LoadLibraryExW(L"combase.dll",(HANDLE)0x0,0x800);
     Ptr = GetProcAddress(hModule,"RoInitialize");
@@ -108,45 +113,54 @@ ulong __cdecl _threadstartex(void *param_1)
   }
   else {
 LAB_140470695:
-    pcVar5 = DecodePointer(DAT_14589a3e0);
-    iVar2 = (*pcVar5)(1);
-    uVar6 = (uint)(iVar2 == 0);
+    pcVar6 = DecodePointer(DAT_14589a3e0);
+    iVar2 = (*pcVar6)(1);
+    DVar3 = (DWORD)(iVar2 == 0);
   }
-  *(uint *)((longlong)pvVar4 + 0x468) = uVar6;
+  pDVar5[0x11a] = DVar3;
 LAB_1404706b1:
-                    /* WARNING: Subroutine does not return */
-  _callthreadstartex();
+  FUN_1404704f8();
+  pcVar6 = (code *)swi(3);
+  (*pcVar6)();
+  return;
 }
 
 
-// 1404704F8  _callthreadstartex  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/threadex.c:341)
+// 1404704F8  FUN_1404704f8  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/threadex.c:341)
 
-void __cdecl _callthreadstartex(void)
+void FUN_1404704f8(void)
 
 {
-  uint uVar1;
-  _tiddata *p_Var2;
+  uint _Retval;
+  undefined4 extraout_EAX;
+  _ptiddata p_Var1;
   
-  p_Var2 = _getptd();
-  uVar1 = (*p_Var2->_initaddr)(p_Var2->_initarg);
+  p_Var1 = _getptd();
+  _Retval = (*p_Var1->_initaddr)(p_Var1->_initarg);
+  _endthreadex(_Retval);
                     /* WARNING: Subroutine does not return */
-  _endthreadex(uVar1);
+  FUN_1403aba58(extraout_EAX);
 }
 
 
 // 140470524  _endthreadex  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/threadex.c:388)
 
-void __cdecl _endthreadex(uint param_1)
+/* Library Function - Single Match
+    _endthreadex
+   
+   Library: Visual Studio 2012 Release */
+
+void __cdecl _endthreadex(uint _Retval)
 
 {
-  _tiddata *p_Var1;
+  _ptiddata _Ptd;
   HMODULE hModule;
   FARPROC Ptr;
-  code *pcVar2;
+  code *pcVar1;
   
-  p_Var1 = _getptd_noexit();
-  if (p_Var1 == (_tiddata *)0x0) goto LAB_1404705ab;
-  if (p_Var1->_initapartment != 0) {
+  _Ptd = _getptd_noexit();
+  if (_Ptd == (_ptiddata)0x0) goto LAB_1404705ab;
+  if (_Ptd->_initapartment != 0) {
     if (DAT_14589a3ec == 0) {
       hModule = LoadLibraryExW(L"combase.dll",(HANDLE)0x0,0x800);
       Ptr = GetProcAddress(hModule,"RoUninitialize");
@@ -154,13 +168,13 @@ void __cdecl _endthreadex(uint param_1)
       DAT_14589a3f0 = EncodePointer(Ptr);
       DAT_14589a3ec = 1;
     }
-    pcVar2 = DecodePointer(DAT_14589a3f0);
-    (*pcVar2)();
+    pcVar1 = DecodePointer(DAT_14589a3f0);
+    (*pcVar1)();
   }
 LAB_1404705a3:
-  _freeptd(p_Var1);
+  _freeptd(_Ptd);
 LAB_1404705ab:
                     /* WARNING: Subroutine does not return */
-  ExitThread(param_1);
+  ExitThread(_Retval);
 }
 

@@ -18,17 +18,17 @@ undefined8 FUN_14042daa0(undefined8 param_1,undefined8 param_2,undefined8 param_
   undefined8 uStack_10;
   
   uStack_10 = 0x14042dab0;
-  local_18 = __security_cookie ^ (ulonglong)auStack_98;
+  local_18 = DAT_1405f3a30 ^ (ulonglong)auStack_98;
   iVar3 = 0;
   local_78[0] = param_3;
-  iVar1 = sk_num(param_2);
+  iVar1 = FUN_1403fb0b0(param_2);
   if (0 < iVar1) {
     do {
-      uVar2 = sk_value(param_2,iVar3);
-      i2t_ASN1_OBJECT(local_68,0x50,uVar2);
-      X509V3_add_value(0,local_68,local_78);
+      uVar2 = FUN_1403fb0c0(param_2,iVar3);
+      FUN_1403fcc40(local_68,0x50,uVar2);
+      FUN_140414af0(0,local_68,local_78);
       iVar3 = iVar3 + 1;
-      iVar1 = sk_num(param_2);
+      iVar1 = FUN_1403fb0b0(param_2);
     } while (iVar3 < iVar1);
   }
   return local_78[0];
@@ -50,31 +50,31 @@ longlong FUN_14042db50(undefined8 param_1,undefined8 param_2,undefined8 param_3)
   undefined8 in_stack_ffffffffffffffd8;
   undefined4 uVar6;
   
-  lVar2 = sk_new_null();
+  lVar2 = FUN_1403fb270();
   if (lVar2 == 0) {
-    ERR_put_error(0x22,0x67,0x41,".\\crypto\\x509v3\\v3_extku.c",0x7d);
+    FUN_1403f92a0(0x22,0x67,0x41,".\\crypto\\x509v3\\v3_extku.c",0x7d);
     return 0;
   }
   iVar5 = 0;
-  iVar1 = sk_num(param_3);
+  iVar1 = FUN_1403fb0b0(param_3);
   if (0 < iVar1) {
     do {
-      puVar3 = (undefined8 *)sk_value(param_3,iVar5);
+      puVar3 = (undefined8 *)FUN_1403fb0c0(param_3,iVar5);
       lVar4 = puVar3[2];
       if (lVar4 == 0) {
         lVar4 = puVar3[1];
       }
-      lVar4 = OBJ_txt2obj(lVar4,0);
+      lVar4 = FUN_1404083b0(lVar4,0);
       uVar6 = (undefined4)((ulonglong)in_stack_ffffffffffffffd8 >> 0x20);
       if (lVar4 == 0) {
-        sk_pop_free(lVar2,ASN1_OBJECT_free);
-        ERR_put_error(0x22,0x67,0x6e,".\\crypto\\x509v3\\v3_extku.c",CONCAT44(uVar6,0x87));
-        ERR_add_error_data(6,"section:",*puVar3,",name:",puVar3[1],",value:",puVar3[2]);
+        FUN_1403fb430(lVar2,FUN_1403fcdf0);
+        FUN_1403f92a0(0x22,0x67,0x6e,".\\crypto\\x509v3\\v3_extku.c",CONCAT44(uVar6,0x87));
+        FUN_1403f9470(6,"section:",*puVar3,",name:",puVar3[1],",value:",puVar3[2]);
         return 0;
       }
-      sk_push(lVar2,lVar4);
+      FUN_1403faf20(lVar2,lVar4);
       iVar5 = iVar5 + 1;
-      iVar1 = sk_num(param_3);
+      iVar1 = FUN_1403fb0b0(param_3);
     } while (iVar5 < iVar1);
   }
   return lVar2;

@@ -251,7 +251,7 @@ LAB_14045a863:
   14045A883  5B                   POP RBX
   14045A884  C3                   RET
 
-; 14045A890  tls1_change_cipher_state  (line unknown)
+; 14045A890  FUN_14045a890  (line unknown)
   14045A890  48895C2418           MOV qword ptr [RSP + 0x18],RBX
   14045A895  55                   PUSH RBP
   14045A896  56                   PUSH RSI
@@ -668,7 +668,7 @@ LAB_14045af5d:
   14045AF86  5D                   POP RBP
   14045AF87  C3                   RET
 
-; 14045AF90  tls1_setup_key_block  (line unknown)
+; 14045AF90  FUN_14045af90  (line unknown)
   14045AF90  4057                 PUSH RDI
   14045AF92  B840000000           MOV EAX,0x40
   14045AF97  E87400F5FF           CALL 0x1403ab010
@@ -792,7 +792,7 @@ LAB_14045b187:
   14045B19A  5F                   POP RDI
   14045B19B  C3                   RET
 
-; 14045B1A0  tls1_enc  (line unknown)
+; 14045B1A0  FUN_14045b1a0  (line unknown)
   14045B1A0  48895C2418           MOV qword ptr [RSP + 0x18],RBX
   14045B1A5  55                   PUSH RBP
   14045B1A6  56                   PUSH RSI
@@ -975,7 +975,7 @@ LAB_14045b3db:
   14045B3F1  5D                   POP RBP
   14045B3F2  C3                   RET
 
-; 14045B400  tls1_cert_verify_mac  (line unknown)
+; 14045B400  FUN_14045b400  (line unknown)
   14045B400  48895C2408           MOV qword ptr [RSP + 0x8],RBX
   14045B405  57                   PUSH RDI
   14045B406  B840000000           MOV EAX,0x40
@@ -1000,7 +1000,7 @@ LAB_14045b3db:
   14045B459  5F                   POP RDI
   14045B45A  C3                   RET
 
-; 14045B460  tls1_final_finish_mac  (line unknown)
+; 14045B460  FUN_14045b460  (line unknown)
   14045B460  4053                 PUSH RBX
   14045B462  55                   PUSH RBP
   14045B463  56                   PUSH RSI
@@ -1118,7 +1118,7 @@ LAB_14045b5d0:
   14045B641  5B                   POP RBX
   14045B642  C3                   RET
 
-; 14045B650  tls1_mac  (line unknown)
+; 14045B650  FUN_14045b650  (line unknown)
   14045B650  4053                 PUSH RBX
   14045B652  57                   PUSH RDI
   14045B653  B868010000           MOV EAX,0x168
@@ -1274,7 +1274,7 @@ LAB_14045b8cc:
   14045B8E8  5B                   POP RBX
   14045B8E9  C3                   RET
 
-; 14045B8F0  tls1_generate_master_secret  (line unknown)
+; 14045B8F0  FUN_14045b8f0  (line unknown)
   14045B8F0  48895C2410           MOV qword ptr [RSP + 0x10],RBX
   14045B8F5  55                   PUSH RBP
   14045B8F6  56                   PUSH RSI

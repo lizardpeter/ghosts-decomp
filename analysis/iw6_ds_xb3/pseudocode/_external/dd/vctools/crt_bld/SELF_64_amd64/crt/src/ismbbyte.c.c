@@ -2,41 +2,54 @@
 
 // 1403D380C  _ismbblead  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/ismbbyte.c:171)
 
-int __cdecl _ismbblead(uint param_1)
+/* Library Function - Single Match
+    _ismbblead
+   
+   Library: Visual Studio 2012 Release */
+
+int __cdecl _ismbblead(uint _C)
 
 {
   int iVar1;
   
-  iVar1 = x_ismbbtype_l((localeinfo_struct *)0x0,param_1,0,4);
+  iVar1 = x_ismbbtype_l((localeinfo_struct *)0x0,_C,0,4);
   return iVar1;
 }
 
 
 // 1403D3790  x_ismbbtype_l  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/ismbbyte.c:213)
 
+/* Library Function - Single Match
+    int __cdecl x_ismbbtype_l(struct localeinfo_struct * __ptr64,unsigned int,int,int)
+   
+   Library: Visual Studio 2012 Release */
+
 int __cdecl x_ismbbtype_l(localeinfo_struct *param_1,uint param_2,int param_3,int param_4)
 
 {
   uint uVar1;
   int iVar2;
-  _LocaleUpdate local_28;
+  longlong local_28;
+  longlong local_20;
+  longlong local_18;
+  char local_10;
   
-  _LocaleUpdate::_LocaleUpdate(&local_28,param_1);
-  if (((local_28.localeinfo.mbcinfo)->mbctype[(ulonglong)(param_2 & 0xff) + 1] & (byte)param_4) == 0
-     ) {
+  _LocaleUpdate::_LocaleUpdate((_LocaleUpdate *)&local_28,param_1);
+  if ((*(byte *)((ulonglong)(param_2 & 0xff) + 0x19 + local_20) & (byte)param_4) == 0) {
     if (param_3 == 0) {
       uVar1 = 0;
     }
     else {
-      uVar1 = (uint)(local_28.localeinfo.locinfo)->pctype[param_2 & 0xff] & param_3;
+      uVar1 = (uint)*(ushort *)(*(longlong *)(local_28 + 0x108) + (ulonglong)(param_2 & 0xff) * 2) &
+              param_3;
     }
     iVar2 = 0;
     if (uVar1 == 0) goto LAB_1403d37e6;
   }
   iVar2 = 1;
 LAB_1403d37e6:
-  if (local_28.updated != false) {
-    (local_28.ptd)->_ownlocale = (local_28.ptd)->_ownlocale & 0xfffffffd;
+  if (local_10 != '\0') {
+    *(uint *)(local_18 + 200) = *(uint *)(local_18 + 200) & 0xfffffffd;
   }
   return iVar2;
 }

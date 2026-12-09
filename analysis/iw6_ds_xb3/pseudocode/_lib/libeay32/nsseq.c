@@ -11,7 +11,7 @@ undefined8 FUN_140430c50(int param_1,undefined8 *param_2)
   
   if (param_1 == 1) {
     param_2 = (undefined8 *)*param_2;
-    uVar1 = OBJ_nid2obj(0x4f);
+    uVar1 = FUN_140407920(0x4f);
     *param_2 = uVar1;
   }
   return 1;

@@ -80,7 +80,7 @@ LAB_1403ab7c8:
   1403AB7E7  415C                 POP R12
   1403AB7E9  C3                   RET
 
-; 140480AEE  _onexit$fin$0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/onexit.c:89)
+; 140480AEE  FUN_140480aee  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/onexit.c:89)
   140480AEE  4055                 PUSH RBP
   140480AF0  4883EC20             SUB RSP,0x20
   140480AF4  488BEA               MOV RBP,RDX

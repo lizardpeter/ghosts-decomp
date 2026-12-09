@@ -31,7 +31,7 @@ LAB_1403aeeb1:
   1403AEEBA  5F                   POP RDI
   1403AEEBB  C3                   RET
 
-; 140480C0B  fgetc$fin$0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/fgetc.c:52)
+; 140480C0B  FUN_140480c0b  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/fgetc.c:52)
   140480C0B  4055                 PUSH RBP
   140480C0D  4883EC20             SUB RSP,0x20
   140480C11  488BEA               MOV RBP,RDX

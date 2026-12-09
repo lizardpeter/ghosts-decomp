@@ -2,160 +2,166 @@
 
 // 1403A8C00  qsort  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/qsort.c:106)
 
+/* Library Function - Single Match
+    qsort
+   
+   Library: Visual Studio 2012 Release */
+
 void __cdecl
-qsort(void *param_1,ulong64 param_2,ulong64 param_3,_func___cdecl_int_void_ptr_void_ptr *param_4)
+qsort(void *_Base,size_t _NumOfElements,size_t _SizeOfElements,_PtFuncCompare *_PtFuncCompare)
 
 {
   ulonglong uVar1;
-  char cVar2;
+  undefined1 uVar2;
   int iVar3;
-  int *piVar4;
-  char *pcVar5;
-  char *pcVar6;
-  char *pcVar7;
-  char *pcVar8;
-  ulong64 uVar9;
+  ulong *puVar4;
+  undefined1 *puVar5;
+  undefined1 *puVar6;
+  undefined1 *puVar7;
+  undefined1 *puVar8;
+  size_t sVar9;
   longlong lVar10;
-  char *pcVar11;
+  undefined1 *puVar11;
   undefined8 auStack_408 [62];
   undefined8 auStack_218 [62];
   
-  if ((((param_1 == (void *)0x0) && (param_2 != 0)) || (param_3 == 0)) ||
-     (param_4 == (_func___cdecl_int_void_ptr_void_ptr *)0x0)) {
-    piVar4 = _errno();
-    *piVar4 = 0x16;
-    _invalid_parameter_noinfo();
+  if ((((_Base == (void *)0x0) && (_NumOfElements != 0)) || (_SizeOfElements == 0)) ||
+     (_PtFuncCompare == (_PtFuncCompare *)0x0)) {
+    puVar4 = __doserrno();
+    *puVar4 = 0x16;
+    FUN_1403b7960();
     return;
   }
-  if (param_2 < 2) {
+  if (_NumOfElements < 2) {
     return;
   }
   lVar10 = 0;
-  pcVar11 = (char *)((param_2 - 1) * param_3 + (longlong)param_1);
+  puVar11 = (undefined1 *)((_NumOfElements - 1) * _SizeOfElements + (longlong)_Base);
 LAB_1403a8c90:
-  while (uVar1 = (ulonglong)((longlong)pcVar11 - (longlong)param_1) / param_3 + 1, 8 < uVar1) {
-    pcVar7 = (char *)((longlong)param_1 + (uVar1 >> 1) * param_3);
-    iVar3 = (*param_4)(param_1,pcVar7);
-    if ((0 < iVar3) && (param_1 != pcVar7)) {
-      pcVar6 = pcVar7;
-      uVar9 = param_3;
+  while (uVar1 = (ulonglong)((longlong)puVar11 - (longlong)_Base) / _SizeOfElements + 1, 8 < uVar1)
+  {
+    puVar7 = (undefined1 *)((longlong)_Base + (uVar1 >> 1) * _SizeOfElements);
+    iVar3 = (*_PtFuncCompare)(_Base,puVar7);
+    if ((0 < iVar3) && (_Base != puVar7)) {
+      puVar6 = puVar7;
+      sVar9 = _SizeOfElements;
       do {
-        cVar2 = pcVar6[(longlong)param_1 - (longlong)pcVar7];
-        (pcVar6 + 1)[((longlong)param_1 - (longlong)pcVar7) + -1] = *pcVar6;
-        *pcVar6 = cVar2;
-        uVar9 = uVar9 - 1;
-        pcVar6 = pcVar6 + 1;
-      } while (uVar9 != 0);
+        uVar2 = puVar6[(longlong)_Base - (longlong)puVar7];
+        (puVar6 + 1)[((longlong)_Base - (longlong)puVar7) + -1] = *puVar6;
+        *puVar6 = uVar2;
+        sVar9 = sVar9 - 1;
+        puVar6 = puVar6 + 1;
+      } while (sVar9 != 0);
     }
-    iVar3 = (*param_4)(param_1,pcVar11);
-    if ((0 < iVar3) && (param_1 != pcVar11)) {
-      pcVar6 = pcVar11;
-      uVar9 = param_3;
+    iVar3 = (*_PtFuncCompare)(_Base,puVar11);
+    if ((0 < iVar3) && (_Base != puVar11)) {
+      puVar6 = puVar11;
+      sVar9 = _SizeOfElements;
       do {
-        cVar2 = pcVar6[(longlong)param_1 - (longlong)pcVar11];
-        (pcVar6 + 1)[((longlong)param_1 - (longlong)pcVar11) + -1] = *pcVar6;
-        *pcVar6 = cVar2;
-        uVar9 = uVar9 - 1;
-        pcVar6 = pcVar6 + 1;
-      } while (uVar9 != 0);
+        uVar2 = puVar6[(longlong)_Base - (longlong)puVar11];
+        (puVar6 + 1)[((longlong)_Base - (longlong)puVar11) + -1] = *puVar6;
+        *puVar6 = uVar2;
+        sVar9 = sVar9 - 1;
+        puVar6 = puVar6 + 1;
+      } while (sVar9 != 0);
     }
-    iVar3 = (*param_4)(pcVar7,pcVar11);
-    pcVar6 = param_1;
-    pcVar8 = pcVar11;
-    if ((0 < iVar3) && (pcVar7 != pcVar11)) {
-      pcVar5 = pcVar11;
-      uVar9 = param_3;
+    iVar3 = (*_PtFuncCompare)(puVar7,puVar11);
+    puVar6 = _Base;
+    puVar8 = puVar11;
+    if ((0 < iVar3) && (puVar7 != puVar11)) {
+      puVar5 = puVar11;
+      sVar9 = _SizeOfElements;
       do {
-        cVar2 = pcVar5[(longlong)pcVar7 - (longlong)pcVar11];
-        (pcVar5 + 1)[((longlong)pcVar7 - (longlong)pcVar11) + -1] = *pcVar5;
-        *pcVar5 = cVar2;
-        uVar9 = uVar9 - 1;
-        pcVar5 = pcVar5 + 1;
-      } while (uVar9 != 0);
+        uVar2 = puVar5[(longlong)puVar7 - (longlong)puVar11];
+        (puVar5 + 1)[((longlong)puVar7 - (longlong)puVar11) + -1] = *puVar5;
+        *puVar5 = uVar2;
+        sVar9 = sVar9 - 1;
+        puVar5 = puVar5 + 1;
+      } while (sVar9 != 0);
     }
 LAB_1403a8d90:
-    if (pcVar6 < pcVar7) {
+    if (puVar6 < puVar7) {
       do {
-        pcVar6 = pcVar6 + param_3;
-        if (pcVar7 <= pcVar6) goto LAB_1403a8db0;
-        iVar3 = (*param_4)(pcVar6,pcVar7);
+        puVar6 = puVar6 + _SizeOfElements;
+        if (puVar7 <= puVar6) goto LAB_1403a8db0;
+        iVar3 = (*_PtFuncCompare)(puVar6,puVar7);
       } while (iVar3 < 1);
-      if (pcVar7 <= pcVar6) goto LAB_1403a8db0;
+      if (puVar7 <= puVar6) goto LAB_1403a8db0;
     }
     else {
 LAB_1403a8db0:
       do {
-        pcVar6 = pcVar6 + param_3;
-        if (pcVar11 < pcVar6) break;
-        iVar3 = (*param_4)(pcVar6,pcVar7);
+        puVar6 = puVar6 + _SizeOfElements;
+        if (puVar11 < puVar6) break;
+        iVar3 = (*_PtFuncCompare)(puVar6,puVar7);
       } while (iVar3 < 1);
     }
     do {
-      pcVar8 = pcVar8 + -param_3;
-      if (pcVar8 <= pcVar7) break;
-      iVar3 = (*param_4)(pcVar8,pcVar7);
+      puVar8 = puVar8 + -_SizeOfElements;
+      if (puVar8 <= puVar7) break;
+      iVar3 = (*_PtFuncCompare)(puVar8,puVar7);
     } while (0 < iVar3);
-    if (pcVar6 <= pcVar8) {
-      if (pcVar6 != pcVar8) {
-        pcVar5 = pcVar8;
-        uVar9 = param_3;
+    if (puVar6 <= puVar8) {
+      if (puVar6 != puVar8) {
+        puVar5 = puVar8;
+        sVar9 = _SizeOfElements;
         do {
-          cVar2 = pcVar5[(longlong)pcVar6 - (longlong)pcVar8];
-          (pcVar5 + 1)[((longlong)pcVar6 - (longlong)pcVar8) + -1] = *pcVar5;
-          *pcVar5 = cVar2;
-          uVar9 = uVar9 - 1;
-          pcVar5 = pcVar5 + 1;
-        } while (uVar9 != 0);
+          uVar2 = puVar5[(longlong)puVar6 - (longlong)puVar8];
+          (puVar5 + 1)[((longlong)puVar6 - (longlong)puVar8) + -1] = *puVar5;
+          *puVar5 = uVar2;
+          sVar9 = sVar9 - 1;
+          puVar5 = puVar5 + 1;
+        } while (sVar9 != 0);
       }
-      if (pcVar7 == pcVar8) {
-        pcVar7 = pcVar6;
+      if (puVar7 == puVar8) {
+        puVar7 = puVar6;
       }
       goto LAB_1403a8d90;
     }
-    pcVar8 = pcVar8 + param_3;
-    if (pcVar7 < pcVar8) {
+    puVar8 = puVar8 + _SizeOfElements;
+    if (puVar7 < puVar8) {
       do {
-        pcVar8 = pcVar8 + -param_3;
-        if (pcVar8 <= pcVar7) goto LAB_1403a8e40;
-        iVar3 = (*param_4)(pcVar8,pcVar7);
+        puVar8 = puVar8 + -_SizeOfElements;
+        if (puVar8 <= puVar7) goto LAB_1403a8e40;
+        iVar3 = (*_PtFuncCompare)(puVar8,puVar7);
       } while (iVar3 == 0);
-      if (pcVar8 <= pcVar7) goto LAB_1403a8e40;
+      if (puVar8 <= puVar7) goto LAB_1403a8e40;
     }
     else {
 LAB_1403a8e40:
       do {
-        pcVar8 = pcVar8 + -param_3;
-        if (pcVar8 <= param_1) break;
-        iVar3 = (*param_4)(pcVar8,pcVar7);
+        puVar8 = puVar8 + -_SizeOfElements;
+        if (puVar8 <= _Base) break;
+        iVar3 = (*_PtFuncCompare)(puVar8,puVar7);
       } while (iVar3 == 0);
     }
-    if ((longlong)pcVar8 - (longlong)param_1 < (longlong)pcVar11 - (longlong)pcVar6)
+    if ((longlong)puVar8 - (longlong)_Base < (longlong)puVar11 - (longlong)puVar6)
     goto LAB_1403a8e8c;
-    if (param_1 < pcVar8) {
-      auStack_408[lVar10] = param_1;
-      auStack_218[lVar10] = pcVar8;
+    if (_Base < puVar8) {
+      auStack_408[lVar10] = _Base;
+      auStack_218[lVar10] = puVar8;
       lVar10 = lVar10 + 1;
     }
-    param_1 = pcVar6;
-    if (pcVar11 <= pcVar6) goto LAB_1403a8cb6;
+    _Base = puVar6;
+    if (puVar11 <= puVar6) goto LAB_1403a8cb6;
   }
-  shortsort(param_1,pcVar11,param_3,param_4);
+  shortsort(_Base,puVar11,_SizeOfElements,_PtFuncCompare);
   goto LAB_1403a8cb6;
 LAB_1403a8e8c:
-  if (pcVar6 < pcVar11) {
-    auStack_408[lVar10] = pcVar6;
-    auStack_218[lVar10] = pcVar11;
+  if (puVar6 < puVar11) {
+    auStack_408[lVar10] = puVar6;
+    auStack_218[lVar10] = puVar11;
     lVar10 = lVar10 + 1;
   }
-  pcVar11 = pcVar8;
-  if (pcVar8 <= param_1) {
+  puVar11 = puVar8;
+  if (puVar8 <= _Base) {
 LAB_1403a8cb6:
     lVar10 = lVar10 + -1;
     if (lVar10 < 0) {
       return;
     }
-    param_1 = (char *)auStack_408[lVar10];
-    pcVar11 = (char *)auStack_218[lVar10];
+    _Base = (undefined1 *)auStack_408[lVar10];
+    puVar11 = (undefined1 *)auStack_218[lVar10];
   }
   goto LAB_1403a8c90;
 }
@@ -163,33 +169,37 @@ LAB_1403a8cb6:
 
 // 1403A8EF0  shortsort  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/qsort.c:344)
 
-void __cdecl
-shortsort(char *param_1,char *param_2,ulong64 param_3,_func___cdecl_int_void_ptr_void_ptr *param_4)
+/* Library Function - Single Match
+    shortsort
+   
+   Library: Visual Studio 2012 Release */
+
+void shortsort(undefined1 *param_1,undefined1 *param_2,longlong param_3,code *param_4)
 
 {
-  char cVar1;
-  char *pcVar2;
+  undefined1 uVar1;
+  undefined1 *puVar2;
   int iVar3;
-  char *pcVar4;
-  ulong64 uVar5;
+  undefined1 *puVar4;
+  longlong lVar5;
   
-  for (; pcVar2 = param_1, pcVar4 = param_1, param_1 < param_2; param_2 = param_2 + -param_3) {
-    while (pcVar4 = pcVar4 + param_3, pcVar4 <= param_2) {
-      iVar3 = (*param_4)(pcVar4,pcVar2);
+  for (; puVar2 = param_1, puVar4 = param_1, param_1 < param_2; param_2 = param_2 + -param_3) {
+    while (puVar4 = puVar4 + param_3, puVar4 <= param_2) {
+      iVar3 = (*param_4)(puVar4,puVar2);
       if (0 < iVar3) {
-        pcVar2 = pcVar4;
+        puVar2 = puVar4;
       }
     }
-    if ((pcVar2 != param_2) && (param_3 != 0)) {
-      pcVar4 = param_2;
-      uVar5 = param_3;
+    if ((puVar2 != param_2) && (param_3 != 0)) {
+      puVar4 = param_2;
+      lVar5 = param_3;
       do {
-        cVar1 = pcVar4[(longlong)pcVar2 - (longlong)param_2];
-        (pcVar4 + 1)[((longlong)pcVar2 - (longlong)param_2) + -1] = *pcVar4;
-        *pcVar4 = cVar1;
-        uVar5 = uVar5 - 1;
-        pcVar4 = pcVar4 + 1;
-      } while (uVar5 != 0);
+        uVar1 = puVar4[(longlong)puVar2 - (longlong)param_2];
+        (puVar4 + 1)[((longlong)puVar2 - (longlong)param_2) + -1] = *puVar4;
+        *puVar4 = uVar1;
+        lVar5 = lVar5 + -1;
+        puVar4 = puVar4 + 1;
+      } while (lVar5 != 0);
     }
   }
   return;

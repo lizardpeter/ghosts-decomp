@@ -2,19 +2,24 @@
 
 // 1403C79C0  __getgmtimebuf  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/gmtime.c:167)
 
+/* Library Function - Single Match
+    __getgmtimebuf
+   
+   Library: Visual Studio 2012 Release */
+
 tm * __cdecl __getgmtimebuf(void)
 
 {
-  _tiddata *p_Var1;
-  int *piVar2;
+  _ptiddata p_Var1;
+  ulong *puVar2;
   tm *ptVar3;
   void *pvVar4;
   
   p_Var1 = _getptd_noexit();
-  if (p_Var1 == (_tiddata *)0x0) {
+  if (p_Var1 == (_ptiddata)0x0) {
 LAB_1403c79d3:
-    piVar2 = _errno();
-    *piVar2 = 0xc;
+    puVar2 = __doserrno();
+    *puVar2 = 0xc;
     ptVar3 = (tm *)0x0;
   }
   else {

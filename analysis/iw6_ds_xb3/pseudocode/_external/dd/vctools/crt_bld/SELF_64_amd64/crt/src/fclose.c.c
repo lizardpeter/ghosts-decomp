@@ -2,26 +2,31 @@
 
 // 1403ADCF8  fclose  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/fclose.c:43)
 
-int __cdecl fclose(_iobuf *param_1)
+/* Library Function - Single Match
+    fclose
+   
+   Library: Visual Studio 2012 Release */
+
+int __cdecl fclose(FILE *_File)
 
 {
   int iVar1;
-  int *piVar2;
+  ulong *puVar2;
   
   iVar1 = -1;
-  if (param_1 == (_iobuf *)0x0) {
-    piVar2 = _errno();
-    *piVar2 = 0x16;
-    _invalid_parameter_noinfo();
+  if (_File == (FILE *)0x0) {
+    puVar2 = __doserrno();
+    *puVar2 = 0x16;
+    FUN_1403b7960();
     iVar1 = -1;
   }
-  else if ((param_1->_flag & 0x40) == 0) {
-    _lock_file(param_1);
-    iVar1 = _fclose_nolock(param_1);
-    _unlock_file(param_1);
+  else if ((_File->_flag & 0x40) == 0) {
+    _lock_file(_File);
+    iVar1 = _fclose_nolock(_File);
+    _unlock_file(_File);
   }
   else {
-    param_1->_flag = 0;
+    _File->_flag = 0;
   }
   return iVar1;
 }
@@ -29,35 +34,40 @@ int __cdecl fclose(_iobuf *param_1)
 
 // 1403ADC7C  _fclose_nolock  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/fclose.c:85)
 
-int __cdecl _fclose_nolock(_iobuf *param_1)
+/* Library Function - Single Match
+    _fclose_nolock
+   
+   Library: Visual Studio 2012 Release */
+
+int __cdecl _fclose_nolock(FILE *_File)
 
 {
   int iVar1;
   int iVar2;
-  int *piVar3;
+  ulong *puVar3;
   
   iVar1 = -1;
-  if (param_1 == (_iobuf *)0x0) {
-    piVar3 = _errno();
-    *piVar3 = 0x16;
-    _invalid_parameter_noinfo();
+  if (_File == (FILE *)0x0) {
+    puVar3 = __doserrno();
+    *puVar3 = 0x16;
+    FUN_1403b7960();
     iVar1 = -1;
   }
   else {
-    if ((param_1->_flag & 0x83) != 0) {
-      iVar1 = _flush(param_1);
-      _freebuf(param_1);
-      iVar2 = _fileno(param_1);
-      iVar2 = _close(iVar2);
+    if ((_File->_flag & 0x83) != 0) {
+      iVar1 = _flush(_File);
+      _freebuf(_File);
+      iVar2 = _fileno(_File);
+      iVar2 = FUN_1403c34a8(iVar2);
       if (iVar2 < 0) {
         iVar1 = -1;
       }
-      else if (param_1->_tmpfname != (char *)0x0) {
-        free(param_1->_tmpfname);
-        param_1->_tmpfname = (char *)0x0;
+      else if (_File->_tmpfname != (char *)0x0) {
+        free(_File->_tmpfname);
+        _File->_tmpfname = (char *)0x0;
       }
     }
-    param_1->_flag = 0;
+    _File->_flag = 0;
   }
   return iVar1;
 }

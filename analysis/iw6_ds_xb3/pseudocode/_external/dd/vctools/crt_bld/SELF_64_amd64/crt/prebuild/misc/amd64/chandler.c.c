@@ -2,81 +2,91 @@
 
 // 1403B4A40  __C_specific_handler  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/misc/amd64/chandler.c:99)
 
-_EXCEPTION_DISPOSITION __cdecl
+/* Library Function - Single Match
+    __C_specific_handler
+   
+   Library: Visual Studio 2012 Release */
+
+EXCEPTION_DISPOSITION
 __C_specific_handler
-          (_EXCEPTION_RECORD *param_1,void *param_2,_CONTEXT *param_3,_DISPATCHER_CONTEXT *param_4)
+          (_EXCEPTION_RECORD *ExceptionRecord,void *EstablisherFrame,_CONTEXT *ContextRecord,
+          _DISPATCHER_CONTEXT *DispatcherContext)
 
 {
   uint uVar1;
-  ulong64 uVar2;
+  longlong lVar2;
   uint *puVar3;
   int iVar4;
-  ulonglong uVar5;
-  uint uVar6;
-  ulonglong uVar7;
-  uint *puVar8;
-  uint uVar9;
-  ulonglong uVar10;
+  BOOL BVar5;
+  ulonglong uVar6;
+  uint uVar7;
+  ulonglong uVar8;
+  uint *puVar9;
+  uint uVar10;
+  ulonglong uVar11;
   _EXCEPTION_RECORD *local_38;
   _CONTEXT *local_30;
   
-  uVar2 = param_4->ImageBase;
-  puVar3 = param_4->HandlerData;
-  uVar10 = param_4->ControlPc - uVar2;
-  if ((param_1->ExceptionFlags & 0x66) == 0) {
-    local_38 = param_1;
-    local_30 = param_3;
-    for (uVar6 = param_4->ScopeIndex; uVar6 < *puVar3; uVar6 = uVar6 + 1) {
-      uVar7 = (ulonglong)uVar6;
-      if (((puVar3[uVar7 * 4 + 1] <= uVar10) && (uVar10 < puVar3[uVar7 * 4 + 2])) &&
-         (puVar3[uVar7 * 4 + 4] != 0)) {
-        if (puVar3[uVar7 * 4 + 3] != 1) {
-          iVar4 = (*(code *)(puVar3[uVar7 * 4 + 3] + uVar2))(&local_38,param_2);
+  lVar2 = *(longlong *)(DispatcherContext + 8);
+  puVar3 = *(uint **)(DispatcherContext + 0x38);
+  uVar11 = *(longlong *)DispatcherContext - lVar2;
+  if ((ExceptionRecord->ExceptionFlags & 0x66) == 0) {
+    local_38 = ExceptionRecord;
+    local_30 = ContextRecord;
+    for (uVar7 = *(uint *)(DispatcherContext + 0x48); uVar7 < *puVar3; uVar7 = uVar7 + 1) {
+      uVar8 = (ulonglong)uVar7;
+      if (((puVar3[uVar8 * 4 + 1] <= uVar11) && (uVar11 < puVar3[uVar8 * 4 + 2])) &&
+         (puVar3[uVar8 * 4 + 4] != 0)) {
+        if (puVar3[uVar8 * 4 + 3] != 1) {
+          iVar4 = (*(code *)((ulonglong)puVar3[uVar8 * 4 + 3] + lVar2))(&local_38,EstablisherFrame);
           if (iVar4 < 0) {
             return ExceptionContinueExecution;
           }
           if (iVar4 < 1) goto LAB_1403b4b4d;
         }
-        if ((param_1->ExceptionCode == 0xe06d7363) &&
-           (iVar4 = _IsNonwritableInCurrentImage((uchar *)&_pDestructExceptionObject), iVar4 != 0))
-        {
-          __DestructExceptionObject((EHExceptionRecord *)param_1,'\x01');
+        if ((ExceptionRecord->ExceptionCode == 0xe06d7363) &&
+           (BVar5 = _IsNonwritableInCurrentImage((PBYTE)&PTR___DestructExceptionObject_140536b68),
+           BVar5 != 0)) {
+          __DestructExceptionObject(ExceptionRecord,1);
         }
-        _NLG_Notify();
-        RtlUnwindEx(param_2,(PVOID)(puVar3[uVar7 * 4 + 4] + uVar2),(PEXCEPTION_RECORD)param_1,
-                    (PVOID)(ulonglong)param_1->ExceptionCode,(PCONTEXT)param_4->ContextRecord,
-                    (PUNWIND_HISTORY_TABLE)param_4->HistoryTable);
-        __NLG_Return2();
+        _NLG_Notify((ulonglong)puVar3[uVar8 * 4 + 4] + lVar2,EstablisherFrame,1);
+        RtlUnwindEx(EstablisherFrame,(PVOID)((ulonglong)puVar3[uVar8 * 4 + 4] + lVar2),
+                    ExceptionRecord,(PVOID)(ulonglong)ExceptionRecord->ExceptionCode,
+                    *(PCONTEXT *)(DispatcherContext + 0x28),
+                    *(PUNWIND_HISTORY_TABLE *)(DispatcherContext + 0x40));
+        FUN_1403c3150();
       }
 LAB_1403b4b4d:
     }
   }
   else {
-    uVar7 = param_4->TargetIp - uVar2;
-    for (uVar6 = param_4->ScopeIndex; uVar1 = *puVar3, uVar6 < uVar1; uVar6 = uVar6 + 1) {
-      uVar5 = (ulonglong)uVar6;
-      if ((puVar3[uVar5 * 4 + 1] <= uVar10) && (uVar10 < puVar3[uVar5 * 4 + 2])) {
-        if ((param_1->ExceptionFlags & 0x20) != 0) {
-          uVar9 = 0;
+    uVar8 = *(longlong *)(DispatcherContext + 0x20) - lVar2;
+    for (uVar7 = *(uint *)(DispatcherContext + 0x48); uVar1 = *puVar3, uVar7 < uVar1;
+        uVar7 = uVar7 + 1) {
+      uVar6 = (ulonglong)uVar7;
+      if ((puVar3[uVar6 * 4 + 1] <= uVar11) && (uVar11 < puVar3[uVar6 * 4 + 2])) {
+        if ((ExceptionRecord->ExceptionFlags & 0x20) != 0) {
+          uVar10 = 0;
           if (uVar1 != 0) {
-            puVar8 = puVar3 + 2;
+            puVar9 = puVar3 + 2;
             do {
-              if ((((puVar8[-1] <= uVar7) && (uVar7 < *puVar8)) &&
-                  (puVar8[2] == puVar3[uVar5 * 4 + 4])) && (puVar8[1] == puVar3[uVar5 * 4 + 3]))
+              if ((((puVar9[-1] <= uVar8) && (uVar8 < *puVar9)) &&
+                  (puVar9[2] == puVar3[uVar6 * 4 + 4])) && (puVar9[1] == puVar3[uVar6 * 4 + 3]))
               break;
-              uVar9 = uVar9 + 1;
-              puVar8 = puVar8 + 4;
-            } while (uVar9 < uVar1);
+              uVar10 = uVar10 + 1;
+              puVar9 = puVar9 + 4;
+            } while (uVar10 < uVar1);
           }
-          if (uVar9 != uVar1) {
+          if (uVar10 != uVar1) {
             return ExceptionContinueSearch;
           }
         }
-        if (puVar3[uVar5 * 4 + 4] == 0) {
-          param_4->ScopeIndex = uVar6 + 1;
-          (*(code *)(puVar3[uVar5 * 4 + 3] + uVar2))(CONCAT71((int7)(uVar5 * 2 >> 8),1),param_2);
+        if (puVar3[uVar6 * 4 + 4] == 0) {
+          *(uint *)(DispatcherContext + 0x48) = uVar7 + 1;
+          (*(code *)((ulonglong)puVar3[uVar6 * 4 + 3] + lVar2))
+                    (CONCAT71((int7)(uVar6 * 2 >> 8),1),EstablisherFrame);
         }
-        else if (uVar7 == puVar3[uVar5 * 4 + 4]) {
+        else if (uVar8 == puVar3[uVar6 * 4 + 4]) {
           return ExceptionContinueSearch;
         }
       }

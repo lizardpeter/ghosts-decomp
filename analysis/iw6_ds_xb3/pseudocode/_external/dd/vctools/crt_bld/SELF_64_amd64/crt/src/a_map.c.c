@@ -4,6 +4,11 @@
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
+/* Library Function - Single Match
+    int __cdecl __crtLCMapStringA_stat(struct localeinfo_struct * __ptr64,wchar_t const *
+   __ptr64,unsigned long,char const * __ptr64,int,char * __ptr64,int,int,int)
+   
+   Library: Visual Studio 2012 Release */
 
 int __cdecl
 __crtLCMapStringA_stat
@@ -12,93 +17,92 @@ __crtLCMapStringA_stat
 
 {
   longlong lVar1;
-  ulong64 uVar2;
-  wchar_t *pwVar3;
-  int iVar4;
+  size_t _Size;
+  wchar_t *pwVar2;
+  int iVar3;
   int cchWideChar;
-  char *pcVar5;
+  char *pcVar4;
+  ulonglong uVar5;
   ulonglong uVar6;
-  ulonglong uVar7;
-  undefined4 *puVar8;
+  undefined4 *puVar7;
   LPCWSTR lpWideCharStr;
+  undefined1 *puVar8;
   undefined1 *puVar9;
   undefined1 *puVar10;
-  undefined1 *puVar11;
-  wchar_t *pwVar12;
-  int iVar13;
+  undefined4 *puVar11;
+  int iVar12;
   undefined1 auStackY_78 [32];
   wchar_t *local_38;
   ulonglong local_30;
   
-  puVar9 = auStackY_78;
-  local_30 = __security_cookie ^ (ulonglong)&local_38;
-  pwVar12 = (wchar_t *)0x0;
+  puVar8 = auStackY_78;
+  local_30 = DAT_1405f3a30 ^ (ulonglong)&local_38;
+  puVar11 = (undefined4 *)0x0;
   cchWideChar = 0;
-  pcVar5 = param_4;
-  iVar13 = param_5;
+  pcVar4 = param_4;
+  iVar12 = param_5;
   if (0 < param_5) {
     do {
-      iVar13 = iVar13 + -1;
-      if (*pcVar5 == '\0') goto LAB_1403c68f6;
-      pcVar5 = pcVar5 + 1;
-    } while (iVar13 != 0);
-    iVar13 = -1;
+      iVar12 = iVar12 + -1;
+      if (*pcVar4 == '\0') goto LAB_1403c68f6;
+      pcVar4 = pcVar4 + 1;
+    } while (iVar12 != 0);
+    iVar12 = -1;
 LAB_1403c68f6:
-    iVar4 = (param_5 - iVar13) + -1;
-    iVar13 = param_5 - iVar13;
-    if (param_5 <= iVar4) {
-      iVar13 = iVar4;
+    iVar3 = (param_5 - iVar12) + -1;
+    iVar12 = param_5 - iVar12;
+    if (param_5 <= iVar3) {
+      iVar12 = iVar3;
     }
   }
   if (param_8 == 0) {
     param_8 = param_1->locinfo->lc_codepage;
   }
   local_38 = param_2;
-  iVar4 = MultiByteToWideChar(param_8,(-(uint)(param_9 != 0) & 8) + 1,param_4,iVar13,(LPWSTR)0x0,0);
-  puVar11 = auStackY_78;
-  if (iVar4 != 0) {
-    puVar10 = auStackY_78;
-    if ((0 < iVar4) && (puVar10 = auStackY_78, 1 < 0xffffffffffffffe0U / (ulonglong)(longlong)iVar4)
-       ) {
-      lVar1 = (longlong)iVar4 * 2;
-      uVar7 = lVar1 + 0x10;
-      if (uVar7 < 0x401) {
-        uVar6 = lVar1 + 0x1f;
-        if (uVar6 <= uVar7) {
-          uVar6 = 0xffffffffffffff0;
+  iVar3 = MultiByteToWideChar(param_8,(-(uint)(param_9 != 0) & 8) + 1,param_4,iVar12,(LPWSTR)0x0,0);
+  puVar10 = auStackY_78;
+  if (iVar3 != 0) {
+    puVar9 = auStackY_78;
+    if ((0 < iVar3) && (puVar9 = auStackY_78, 1 < 0xffffffffffffffe0U / (ulonglong)(longlong)iVar3))
+    {
+      lVar1 = (longlong)iVar3 * 2;
+      uVar6 = lVar1 + 0x10;
+      if (uVar6 < 0x401) {
+        uVar5 = lVar1 + 0x1f;
+        if (uVar5 <= uVar6) {
+          uVar5 = 0xffffffffffffff0;
         }
-        lVar1 = -(uVar6 & 0xfffffffffffffff0);
-        puVar9 = auStackY_78 + lVar1;
-        puVar8 = (undefined4 *)((longlong)&local_38 + lVar1);
-        puVar11 = auStackY_78 + lVar1;
-        if (puVar8 == (undefined4 *)0x0) goto LAB_1403c6944;
-        *puVar8 = 0xcccc;
+        lVar1 = -(uVar5 & 0xfffffffffffffff0);
+        puVar8 = auStackY_78 + lVar1;
+        puVar7 = (undefined4 *)((longlong)&local_38 + lVar1);
+        puVar10 = auStackY_78 + lVar1;
+        if (puVar7 == (undefined4 *)0x0) goto LAB_1403c6944;
+        *puVar7 = 0xcccc;
       }
       else {
-        puVar8 = malloc(uVar7);
-        pwVar12 = (wchar_t *)0x0;
-        puVar10 = auStackY_78;
-        if (puVar8 == (undefined4 *)0x0) goto LAB_1403c69ba;
-        *puVar8 = 0xdddd;
+        puVar7 = malloc(uVar6);
+        puVar11 = (undefined4 *)0x0;
+        puVar9 = auStackY_78;
+        if (puVar7 == (undefined4 *)0x0) goto LAB_1403c69ba;
+        *puVar7 = 0xdddd;
       }
-      pwVar12 = (wchar_t *)(puVar8 + 4);
-      puVar10 = puVar9;
+      puVar11 = puVar7 + 4;
+      puVar9 = puVar8;
     }
 LAB_1403c69ba:
-    puVar11 = puVar10;
-    if (pwVar12 != (wchar_t *)0x0) {
-      *(int *)(puVar10 + 0x28) = iVar4;
-      *(wchar_t **)(puVar10 + 0x20) = pwVar12;
-      *(undefined8 *)(puVar10 + -8) = 0x1403c69dd;
-      iVar13 = MultiByteToWideChar(param_8,1,param_4,iVar13,*(LPWSTR *)(puVar10 + 0x20),
-                                   *(int *)(puVar10 + 0x28));
-      pwVar3 = local_38;
-      if (iVar13 != 0) {
-        *(undefined4 *)(puVar10 + 0x28) = 0;
-        *(undefined8 *)(puVar10 + 0x20) = 0;
-        *(undefined8 *)(puVar10 + -8) = 0x1403c6a03;
-        cchWideChar = __crtLCMapStringEx(pwVar3,param_3,pwVar12,iVar4,*(ushort **)(puVar10 + 0x20),
-                                         *(int *)(puVar10 + 0x28));
+    puVar10 = puVar9;
+    if (puVar11 != (undefined4 *)0x0) {
+      *(int *)(puVar9 + 0x28) = iVar3;
+      *(undefined4 **)(puVar9 + 0x20) = puVar11;
+      *(undefined8 *)(puVar9 + -8) = 0x1403c69dd;
+      iVar12 = MultiByteToWideChar(param_8,1,param_4,iVar12,*(LPWSTR *)(puVar9 + 0x20),
+                                   *(int *)(puVar9 + 0x28));
+      pwVar2 = local_38;
+      if (iVar12 != 0) {
+        *(undefined4 *)(puVar9 + 0x28) = 0;
+        *(undefined8 *)(puVar9 + 0x20) = 0;
+        *(undefined8 *)(puVar9 + -8) = 0x1403c6a03;
+        cchWideChar = FUN_1403d0780(pwVar2,param_3,puVar11,iVar3);
         if (cchWideChar != 0) {
           if ((param_3 & 0x400) == 0) {
             if ((cchWideChar < 1) || (0xffffffffffffffe0U / (ulonglong)(longlong)cchWideChar < 2)) {
@@ -106,74 +110,72 @@ LAB_1403c69ba:
             }
             else {
               lVar1 = (longlong)cchWideChar * 2;
-              uVar2 = lVar1 + 0x10;
-              if (uVar2 < 0x401) {
-                uVar7 = lVar1 + 0x1f;
-                if (uVar7 <= uVar2) {
-                  uVar7 = 0xffffffffffffff0;
+              _Size = lVar1 + 0x10;
+              if (_Size < 0x401) {
+                uVar6 = lVar1 + 0x1f;
+                if (uVar6 <= _Size) {
+                  uVar6 = 0xffffffffffffff0;
                 }
-                *(undefined8 *)(puVar10 + -8) = 0x1403c6a8b;
-                lVar1 = -(uVar7 & 0xfffffffffffffff0);
-                puVar11 = puVar10 + lVar1;
-                puVar8 = (undefined4 *)(puVar10 + lVar1 + 0x40);
-                if (puVar8 == (undefined4 *)0x0) goto LAB_1403c6b31;
-                *puVar8 = 0xcccc;
-                puVar10 = puVar10 + lVar1;
+                *(undefined8 *)(puVar9 + -8) = 0x1403c6a8b;
+                lVar1 = -(uVar6 & 0xfffffffffffffff0);
+                puVar10 = puVar9 + lVar1;
+                puVar7 = (undefined4 *)(puVar9 + lVar1 + 0x40);
+                if (puVar7 == (undefined4 *)0x0) goto LAB_1403c6b31;
+                *puVar7 = 0xcccc;
+                puVar9 = puVar9 + lVar1;
               }
               else {
-                *(undefined8 *)(puVar10 + -8) = 0x1403c6aa9;
-                puVar8 = malloc(uVar2);
+                *(undefined8 *)(puVar9 + -8) = 0x1403c6aa9;
+                puVar7 = malloc(_Size);
                 lpWideCharStr = (LPCWSTR)0x0;
-                if (puVar8 == (undefined4 *)0x0) goto LAB_1403c6abf;
-                *puVar8 = 0xdddd;
+                if (puVar7 == (undefined4 *)0x0) goto LAB_1403c6abf;
+                *puVar7 = 0xdddd;
               }
-              lpWideCharStr = (LPCWSTR)(puVar8 + 4);
-              puVar11 = puVar10;
+              lpWideCharStr = (LPCWSTR)(puVar7 + 4);
+              puVar10 = puVar9;
             }
 LAB_1403c6abf:
             if (lpWideCharStr != (LPCWSTR)0x0) {
-              *(int *)(puVar11 + 0x28) = cchWideChar;
-              *(LPCWSTR *)(puVar11 + 0x20) = lpWideCharStr;
-              *(undefined8 *)(puVar11 + -8) = 0x1403c6ade;
-              iVar13 = __crtLCMapStringEx(pwVar3,param_3,pwVar12,iVar4,*(ushort **)(puVar11 + 0x20),
-                                          *(int *)(puVar11 + 0x28));
-              if (iVar13 != 0) {
-                *(undefined8 *)(puVar11 + 0x38) = 0;
-                *(undefined8 *)(puVar11 + 0x30) = 0;
+              *(int *)(puVar10 + 0x28) = cchWideChar;
+              *(LPCWSTR *)(puVar10 + 0x20) = lpWideCharStr;
+              *(undefined8 *)(puVar10 + -8) = 0x1403c6ade;
+              iVar12 = FUN_1403d0780(pwVar2,param_3,puVar11,iVar3);
+              if (iVar12 != 0) {
+                *(undefined8 *)(puVar10 + 0x38) = 0;
+                *(undefined8 *)(puVar10 + 0x30) = 0;
                 if (param_7 == 0) {
-                  *(undefined4 *)(puVar11 + 0x28) = 0;
-                  *(undefined8 *)(puVar11 + 0x20) = 0;
+                  *(undefined4 *)(puVar10 + 0x28) = 0;
+                  *(undefined8 *)(puVar10 + 0x20) = 0;
                 }
                 else {
-                  *(int *)(puVar11 + 0x28) = param_7;
-                  *(char **)(puVar11 + 0x20) = param_6;
+                  *(int *)(puVar10 + 0x28) = param_7;
+                  *(char **)(puVar10 + 0x20) = param_6;
                 }
-                *(undefined8 *)(puVar11 + -8) = 0x1403c6b1e;
+                *(undefined8 *)(puVar10 + -8) = 0x1403c6b1e;
                 cchWideChar = WideCharToMultiByte(param_8,0,lpWideCharStr,cchWideChar,
-                                                  *(LPSTR *)(puVar11 + 0x20),
-                                                  *(int *)(puVar11 + 0x28),
-                                                  *(LPCSTR *)(puVar11 + 0x30),
-                                                  *(LPBOOL *)(puVar11 + 0x38));
+                                                  *(LPSTR *)(puVar10 + 0x20),
+                                                  *(int *)(puVar10 + 0x28),
+                                                  *(LPCSTR *)(puVar10 + 0x30),
+                                                  *(LPBOOL *)(puVar10 + 0x38));
               }
               if (*(int *)(lpWideCharStr + -8) == 0xdddd) {
-                *(undefined8 *)(puVar11 + -8) = 0x1403c6b31;
+                *(undefined8 *)(puVar10 + -8) = 0x1403c6b31;
                 free(lpWideCharStr + -8);
               }
             }
           }
           else if ((param_7 != 0) && (cchWideChar <= param_7)) {
-            *(int *)(puVar10 + 0x28) = param_7;
-            *(char **)(puVar10 + 0x20) = param_6;
-            *(undefined8 *)(puVar10 + -8) = 0x1403c6a4a;
-            __crtLCMapStringEx(pwVar3,param_3,pwVar12,iVar4,*(ushort **)(puVar10 + 0x20),
-                               *(int *)(puVar10 + 0x28));
+            *(int *)(puVar9 + 0x28) = param_7;
+            *(char **)(puVar9 + 0x20) = param_6;
+            *(undefined8 *)(puVar9 + -8) = 0x1403c6a4a;
+            FUN_1403d0780(pwVar2,param_3,puVar11,iVar3);
           }
         }
       }
 LAB_1403c6b31:
-      if (*(int *)(pwVar12 + -8) == 0xdddd) {
-        *(undefined8 *)(puVar11 + -8) = 0x1403c6b42;
-        free(pwVar12 + -8);
+      if (puVar11[-4] == 0xdddd) {
+        *(undefined8 *)(puVar10 + -8) = 0x1403c6b42;
+        free(puVar11 + -4);
       }
       goto LAB_1403c6b44;
     }
@@ -181,27 +183,34 @@ LAB_1403c6b31:
 LAB_1403c6944:
   cchWideChar = 0;
 LAB_1403c6b44:
-  *(undefined8 *)(puVar11 + -8) = 0x1403c6b50;
+  *(undefined8 *)(puVar10 + -8) = 0x1403c6b50;
   return cchWideChar;
 }
 
 
 // 1403C6B6C  __crtLCMapStringA  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/a_map.c:258)
 
+/* Library Function - Single Match
+    __crtLCMapStringA
+   
+   Library: Visual Studio 2012 Release */
+
 int __cdecl
-__crtLCMapStringA(localeinfo_struct *param_1,wchar_t *param_2,ulong param_3,char *param_4,
-                 int param_5,char *param_6,int param_7,int param_8,int param_9)
+__crtLCMapStringA(_locale_t _Plocinfo,LPCWSTR _LocaleName,DWORD _DwMapFlag,LPCSTR _LpSrcStr,
+                 int _CchSrc,LPSTR _LpDestStr,int _CchDest,int _Code_page,BOOL _BError)
 
 {
   int iVar1;
-  _LocaleUpdate local_28;
+  localeinfo_struct local_28;
+  longlong local_18;
+  char local_10;
   
-  _LocaleUpdate::_LocaleUpdate(&local_28,param_1);
+  _LocaleUpdate::_LocaleUpdate((_LocaleUpdate *)&local_28,_Plocinfo);
   iVar1 = __crtLCMapStringA_stat
-                    (&local_28.localeinfo,param_2,param_3,param_4,param_5,param_6,param_7,param_8,
-                     param_9);
-  if (local_28.updated != false) {
-    (local_28.ptd)->_ownlocale = (local_28.ptd)->_ownlocale & 0xfffffffd;
+                    (&local_28,_LocaleName,_DwMapFlag,_LpSrcStr,_CchSrc,_LpDestStr,_CchDest,
+                     _Code_page,_BError);
+  if (local_10 != '\0') {
+    *(uint *)(local_18 + 200) = *(uint *)(local_18 + 200) & 0xfffffffd;
   }
   return iVar1;
 }

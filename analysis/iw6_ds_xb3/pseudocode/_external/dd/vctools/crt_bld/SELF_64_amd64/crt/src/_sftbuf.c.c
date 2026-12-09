@@ -2,66 +2,77 @@
 
 // 1403C140C  _stbuf  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/_sftbuf.c:59)
 
-int __cdecl _stbuf(_iobuf *param_1)
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* Library Function - Single Match
+    _stbuf
+   
+   Library: Visual Studio 2012 Release */
+
+int __cdecl _stbuf(FILE *_File)
 
 {
   int iVar1;
-  _iobuf *p_Var2;
+  longlong lVar2;
   char *pcVar3;
   
-  iVar1 = _fileno(param_1);
+  iVar1 = _fileno(_File);
   iVar1 = _isatty(iVar1);
   if (iVar1 == 0) {
     return 0;
   }
-  p_Var2 = __iob_func();
-  if (param_1 == p_Var2 + 1) {
+  lVar2 = FUN_1403ad974();
+  if (_File == (FILE *)(lVar2 + 0x30)) {
     iVar1 = 0;
   }
   else {
-    p_Var2 = __iob_func();
-    if (param_1 != p_Var2 + 2) {
+    lVar2 = FUN_1403ad974();
+    if (_File != (FILE *)(lVar2 + 0x60)) {
       return 0;
     }
     iVar1 = 1;
   }
-  _cflush = _cflush + 1;
-  if ((param_1->_flag & 0x10cU) != 0) {
+  _DAT_145896a18 = _DAT_145896a18 + 1;
+  if ((_File->_flag & 0x10cU) != 0) {
     return 0;
   }
-  pcVar3 = _stdbuf[iVar1];
+  pcVar3 = (char *)(&DAT_145897a10)[iVar1];
   if (pcVar3 == (char *)0x0) {
     pcVar3 = _malloc_crt(0x1000);
-    _stdbuf[iVar1] = pcVar3;
+    (&DAT_145897a10)[iVar1] = pcVar3;
     if (pcVar3 == (char *)0x0) {
-      param_1->_base = (char *)&param_1->_charbuf;
-      param_1->_ptr = (char *)&param_1->_charbuf;
-      param_1->_bufsiz = 2;
-      param_1->_cnt = 2;
+      _File->_base = (char *)&_File->_charbuf;
+      _File->_ptr = (char *)&_File->_charbuf;
+      _File->_bufsiz = 2;
+      _File->_cnt = 2;
       goto LAB_1403c14ba;
     }
   }
-  param_1->_base = pcVar3;
-  param_1->_ptr = pcVar3;
-  param_1->_bufsiz = 0x1000;
-  param_1->_cnt = 0x1000;
+  _File->_base = pcVar3;
+  _File->_ptr = pcVar3;
+  _File->_bufsiz = 0x1000;
+  _File->_cnt = 0x1000;
 LAB_1403c14ba:
-  param_1->_flag = param_1->_flag | 0x1102;
+  _File->_flag = _File->_flag | 0x1102;
   return 1;
 }
 
 
 // 1403C13D4  _ftbuf  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/_sftbuf.c:138)
 
-void __cdecl _ftbuf(int param_1,_iobuf *param_2)
+/* Library Function - Single Match
+    _ftbuf
+   
+   Library: Visual Studio 2012 Release */
+
+void __cdecl _ftbuf(int _Flag,FILE *_File)
 
 {
-  if ((param_1 != 0) && ((param_2->_flag & 0x1000U) != 0)) {
-    _flush(param_2);
-    param_2->_flag = param_2->_flag & 0xffffeeff;
-    param_2->_bufsiz = 0;
-    param_2->_ptr = (char *)0x0;
-    param_2->_base = (char *)0x0;
+  if ((_Flag != 0) && ((_File->_flag & 0x1000U) != 0)) {
+    _flush(_File);
+    _File->_flag = _File->_flag & 0xffffeeff;
+    _File->_bufsiz = 0;
+    _File->_ptr = (char *)0x0;
+    _File->_base = (char *)0x0;
   }
   return;
 }

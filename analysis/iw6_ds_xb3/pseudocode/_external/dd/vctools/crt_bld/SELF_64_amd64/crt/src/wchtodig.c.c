@@ -2,107 +2,112 @@
 
 // 1403D50C4  _wchartodigit  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/wchtodig.c:32)
 
-int __cdecl _wchartodigit(wchar_t param_1)
+/* Library Function - Single Match
+    _wchartodigit
+   
+   Library: Visual Studio 2012 Release */
+
+int _wchartodigit(ushort param_1)
 
 {
-  wchar_t wVar1;
+  ushort uVar1;
   int iVar2;
   
   iVar2 = 0x30;
-  if ((ushort)param_1 < 0x30) {
+  if (param_1 < 0x30) {
     return -1;
   }
-  if ((ushort)param_1 < 0x3a) goto LAB_1403d50d8;
+  if (param_1 < 0x3a) goto LAB_1403d50d8;
   iVar2 = 0xff10;
-  if ((ushort)param_1 < 0xff10) {
+  if (param_1 < 0xff10) {
     iVar2 = 0x660;
-    if ((ushort)param_1 < 0x660) {
+    if (param_1 < 0x660) {
       return -1;
     }
-    if ((ushort)param_1 < 0x66a) goto LAB_1403d50d8;
+    if (param_1 < 0x66a) goto LAB_1403d50d8;
     iVar2 = 0x6f0;
-    if ((ushort)param_1 < 0x6f0) {
+    if (param_1 < 0x6f0) {
       return -1;
     }
-    if ((ushort)param_1 < 0x6fa) goto LAB_1403d50d8;
+    if (param_1 < 0x6fa) goto LAB_1403d50d8;
     iVar2 = 0x966;
-    if ((ushort)param_1 < 0x966) {
+    if (param_1 < 0x966) {
       return -1;
     }
-    if ((ushort)param_1 < 0x970) goto LAB_1403d50d8;
+    if (param_1 < 0x970) goto LAB_1403d50d8;
     iVar2 = 0x9e6;
-    if ((ushort)param_1 < 0x9e6) {
+    if (param_1 < 0x9e6) {
       return -1;
     }
-    if ((ushort)param_1 < 0x9f0) goto LAB_1403d50d8;
+    if (param_1 < 0x9f0) goto LAB_1403d50d8;
     iVar2 = 0xa66;
-    if ((ushort)param_1 < 0xa66) {
+    if (param_1 < 0xa66) {
       return -1;
     }
-    if ((ushort)param_1 < 0xa70) goto LAB_1403d50d8;
+    if (param_1 < 0xa70) goto LAB_1403d50d8;
     iVar2 = 0xae6;
-    if ((ushort)param_1 < 0xae6) {
+    if (param_1 < 0xae6) {
       return -1;
     }
-    if ((ushort)param_1 < 0xaf0) goto LAB_1403d50d8;
+    if (param_1 < 0xaf0) goto LAB_1403d50d8;
     iVar2 = 0xb66;
-    if ((ushort)param_1 < 0xb66) {
+    if (param_1 < 0xb66) {
       return -1;
     }
-    if ((ushort)param_1 < 0xb70) goto LAB_1403d50d8;
+    if (param_1 < 0xb70) goto LAB_1403d50d8;
     iVar2 = 0xc66;
-    if ((ushort)param_1 < 0xc66) {
+    if (param_1 < 0xc66) {
       return -1;
     }
-    if ((ushort)param_1 < 0xc70) goto LAB_1403d50d8;
+    if (param_1 < 0xc70) goto LAB_1403d50d8;
     iVar2 = 0xce6;
-    if ((ushort)param_1 < 0xce6) {
+    if (param_1 < 0xce6) {
       return -1;
     }
-    if ((ushort)param_1 < 0xcf0) goto LAB_1403d50d8;
+    if (param_1 < 0xcf0) goto LAB_1403d50d8;
     iVar2 = 0xd66;
-    if ((ushort)param_1 < 0xd66) {
+    if (param_1 < 0xd66) {
       return -1;
     }
-    if ((ushort)param_1 < 0xd70) goto LAB_1403d50d8;
+    if (param_1 < 0xd70) goto LAB_1403d50d8;
     iVar2 = 0xe50;
-    if ((ushort)param_1 < 0xe50) {
+    if (param_1 < 0xe50) {
       return -1;
     }
-    if ((ushort)param_1 < 0xe5a) goto LAB_1403d50d8;
+    if (param_1 < 0xe5a) goto LAB_1403d50d8;
     iVar2 = 0xed0;
-    if ((ushort)param_1 < 0xed0) {
+    if (param_1 < 0xed0) {
       return -1;
     }
-    if ((ushort)param_1 < 0xeda) goto LAB_1403d50d8;
+    if (param_1 < 0xeda) goto LAB_1403d50d8;
     iVar2 = 0xf20;
-    if ((ushort)param_1 < 0xf20) {
+    if (param_1 < 0xf20) {
       return -1;
     }
-    if ((ushort)param_1 < 0xf2a) goto LAB_1403d50d8;
+    if (param_1 < 0xf2a) goto LAB_1403d50d8;
     iVar2 = 0x1040;
-    if ((ushort)param_1 < 0x1040) {
+    if (param_1 < 0x1040) {
       return -1;
     }
-    if ((ushort)param_1 < 0x104a) goto LAB_1403d50d8;
+    if (param_1 < 0x104a) goto LAB_1403d50d8;
     iVar2 = 0x17e0;
-    if ((ushort)param_1 < 0x17e0) {
+    if (param_1 < 0x17e0) {
       return -1;
     }
-    if ((ushort)param_1 < 0x17ea) goto LAB_1403d50d8;
+    if (param_1 < 0x17ea) goto LAB_1403d50d8;
     iVar2 = 0x1810;
-    if ((ushort)param_1 < 0x1810) {
+    if (param_1 < 0x1810) {
       return -1;
     }
-    wVar1 = L'᠚';
+    uVar1 = 0x181a;
   }
   else {
-    wVar1 = L'：';
+    uVar1 = 0xff1a;
   }
-  if ((ushort)wVar1 <= (ushort)param_1) {
+  if (uVar1 <= param_1) {
     return -1;
   }
 LAB_1403d50d8:
-  return (uint)(ushort)param_1 - iVar2;
+  return (uint)param_1 - iVar2;
 }
 

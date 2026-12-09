@@ -6,28 +6,33 @@
 /* WARNING: Removing unreachable block (ram,0x0001403b3ca0) */
 /* WARNING: Removing unreachable block (ram,0x0001403b3c7f) */
 /* WARNING: Removing unreachable block (ram,0x0001403b3c33) */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* Library Function - Single Match
+    __isa_available_init
+   
+   Library: Visual Studio 2012 Release */
 
-int __cdecl __isa_available_init(void)
+undefined8 __isa_available_init(void)
 
 {
   longlong lVar1;
   uint *puVar2;
   uint uVar3;
   
-  __isa_enabled = 2;
-  __isa_available = 1;
+  _DAT_1405f3a2c = 2;
+  DAT_1405f3a28 = 1;
   lVar1 = cpuid_Version_info(1);
   if ((*(uint *)(lVar1 + 0xc) >> 0x14 & 1) != 0) {
-    __isa_available = 2;
-    __isa_enabled = 6;
+    DAT_1405f3a28 = 2;
+    _DAT_1405f3a2c = 6;
     if ((*(uint *)(lVar1 + 0xc) >> 0x1c & 1) != 0) {
-      __isa_available = 3;
-      __isa_enabled = 0xe;
+      DAT_1405f3a28 = 3;
+      _DAT_1405f3a2c = 0xe;
     }
   }
   lVar1 = cpuid_Extended_Feature_Enumeration_info(7);
   if ((*(uint *)(lVar1 + 4) >> 9 & 1) != 0) {
-    __favor = __favor | 2;
+    DAT_145896b88 = DAT_145896b88 | 2;
   }
   lVar1 = cpuid_basic_info(0);
   if (((*(int *)(lVar1 + 4) == 0x756e6547) && (*(int *)(lVar1 + 8) == 0x49656e69)) &&
@@ -38,7 +43,7 @@ int __cdecl __isa_available_init(void)
        ((uVar3 == 0x20670 ||
         ((uVar3 - 0x30650 < 0x21 &&
          ((0x100010001U >> ((ulonglong)(uVar3 - 0x30650) & 0x3f) & 1) != 0)))))) {
-      __favor = __favor | 1;
+      DAT_145896b88 = DAT_145896b88 | 1;
     }
   }
   return 0;

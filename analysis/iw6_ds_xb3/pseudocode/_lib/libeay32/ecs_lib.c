@@ -12,31 +12,31 @@ undefined8 * FUN_140405f80(void)
   undefined8 uVar3;
   
   uVar3 = 0x140405f8c;
-  puVar1 = (undefined8 *)CRYPTO_malloc(0x30,".\\crypto\\ecdsa\\ecs_lib.c",0x6d);
+  puVar1 = (undefined8 *)FUN_1403f9a70(0x30,".\\crypto\\ecdsa\\ecs_lib.c",0x6d);
   if (puVar1 == (undefined8 *)0x0) {
-    ERR_put_error(0x2a,100,0x41,".\\crypto\\ecdsa\\ecs_lib.c",0x70,uVar3);
+    FUN_1403f92a0(0x2a,100,0x41,".\\crypto\\ecdsa\\ecs_lib.c",0x70,uVar3);
     return (undefined8 *)0x0;
   }
   *puVar1 = 0;
   if (DAT_1458989e8 == 0) {
-    DAT_1458989e8 = ECDSA_OpenSSL();
+    DAT_1458989e8 = FUN_1404218b0();
   }
   puVar1[3] = DAT_1458989e8;
   puVar1[1] = 0;
-  lVar2 = ENGINE_get_default_ECDSA();
+  lVar2 = FUN_1404225d0();
   puVar1[1] = lVar2;
   if (lVar2 != 0) {
-    lVar2 = ENGINE_get_ECDSA(lVar2);
+    lVar2 = FUN_1404225f0(lVar2);
     puVar1[3] = lVar2;
     if (lVar2 == 0) {
-      ERR_put_error(0x2a,100,0x26,".\\crypto\\ecdsa\\ecs_lib.c",0x80,uVar3);
-      ENGINE_finish(puVar1[1]);
-      CRYPTO_free(puVar1);
+      FUN_1403f92a0(0x2a,100,0x26,".\\crypto\\ecdsa\\ecs_lib.c",0x80,uVar3);
+      FUN_140401e20(puVar1[1]);
+      FUN_1403f9df0(puVar1);
       return (undefined8 *)0x0;
     }
   }
   *(undefined4 *)(puVar1 + 2) = *(undefined4 *)(puVar1[3] + 0x20);
-  CRYPTO_new_ex_data(0xc,puVar1,puVar1 + 4);
+  FUN_1403f7a40(0xc,puVar1,puVar1 + 4);
   return puVar1;
 }
 
@@ -66,43 +66,43 @@ void FUN_1404060b0(longlong param_1)
 
 {
   if (*(longlong *)(param_1 + 8) != 0) {
-    ENGINE_finish();
+    FUN_140401e20();
   }
-  CRYPTO_free_ex_data(0xc,param_1,param_1 + 0x20);
-  OPENSSL_cleanse(param_1,0x30);
-  CRYPTO_free(param_1);
+  FUN_1403f7ae0(0xc,param_1,param_1 + 0x20);
+  FUN_140402a70(param_1,0x30);
+  FUN_1403f9df0(param_1);
   return;
 }
 
 
-// 140406100  ecdsa_check  (line unknown)
+// 140406100  FUN_140406100  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 
-longlong ecdsa_check(undefined8 param_1)
+longlong FUN_140406100(undefined8 param_1)
 
 {
   longlong lVar1;
   undefined8 uVar2;
   
   uVar2 = 0x140406115;
-  lVar1 = EC_KEY_get_key_method_data(param_1,FUN_140406080,FUN_1404060b0,FUN_1404060b0);
+  lVar1 = FUN_140405eb0(param_1,FUN_140406080,FUN_1404060b0,FUN_1404060b0);
   if (lVar1 == 0) {
     lVar1 = FUN_140405f80();
     if (lVar1 == 0) {
       return 0;
     }
-    EC_KEY_insert_key_method_data(param_1,lVar1,FUN_140406080,FUN_1404060b0,FUN_1404060b0,uVar2);
+    FUN_140405ed0(param_1,lVar1,FUN_140406080,FUN_1404060b0,FUN_1404060b0,uVar2);
   }
   return lVar1;
 }
 
 
-// 140406190  ECDSA_size  (line unknown)
+// 140406190  FUN_140406190  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 
-undefined4 ECDSA_size(longlong param_1)
+undefined4 FUN_140406190(longlong param_1)
 
 {
   int iVar1;
@@ -116,25 +116,25 @@ undefined4 ECDSA_size(longlong param_1)
   if (param_1 == 0) {
     return 0;
   }
-  lVar3 = ASN1_STRING_data();
+  lVar3 = FUN_1403fa1a0();
   if (lVar3 == 0) {
     return 0;
   }
-  lVar4 = BN_new();
+  lVar4 = FUN_1403fddf0();
   if (lVar4 != 0) {
-    iVar1 = EC_GROUP_get_order(lVar3,lVar4,0);
+    iVar1 = FUN_140403e30(lVar3,lVar4,0);
     if (iVar1 != 0) {
-      iVar1 = BN_num_bits(lVar4);
+      iVar1 = FUN_1403fdcd0(lVar4);
       local_28[1] = 2;
       local_res8[0] = 0xff;
       local_28[0] = (int)(iVar1 + 7 + (iVar1 + 7 >> 0x1f & 7U)) >> 3;
       local_20 = local_res8;
-      iVar1 = i2d_ASN1_INTEGER(local_28,0);
-      uVar2 = ASN1_object_size(1,iVar1 * 2);
-      BN_clear_free(lVar4);
+      iVar1 = FUN_14040d310(local_28,0);
+      uVar2 = FUN_1403f9ef0(1,iVar1 * 2);
+      FUN_1403fdd10(lVar4);
       return uVar2;
     }
-    BN_clear_free(lVar4);
+    FUN_1403fdd10(lVar4);
   }
   return 0;
 }

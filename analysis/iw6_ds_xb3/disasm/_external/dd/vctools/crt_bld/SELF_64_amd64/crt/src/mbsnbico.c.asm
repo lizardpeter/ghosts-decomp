@@ -79,6 +79,6 @@ LAB_1403c25a2:
   1403C25BC  415E                 POP R14
   1403C25BE  C3                   RET
 
-; 1403C24B8  _mbsnbicoll  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/mbsnbico.c:86)
+; 1403C24B8  FUN_1403c24b8  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/mbsnbico.c:86)
   1403C24B8  4533C9               XOR R9D,R9D
   1403C24BB  E900000000           JMP 0x1403c24c0

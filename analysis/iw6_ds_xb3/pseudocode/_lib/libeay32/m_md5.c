@@ -7,7 +7,7 @@
 void FUN_1404072e0(longlong param_1)
 
 {
-  MD4_Init(*(undefined8 *)(param_1 + 0x18));
+  FUN_140400f90(*(undefined8 *)(param_1 + 0x18));
   return;
 }
 
@@ -19,7 +19,7 @@ void FUN_1404072e0(longlong param_1)
 void FUN_140407300(longlong param_1)
 
 {
-  MD5_Update(*(undefined8 *)(param_1 + 0x18));
+  FUN_1404019a0(*(undefined8 *)(param_1 + 0x18));
   return;
 }
 
@@ -31,14 +31,14 @@ void FUN_140407300(longlong param_1)
 void FUN_140407320(longlong param_1,undefined8 param_2)
 
 {
-  MD5_Final(param_2,*(undefined8 *)(param_1 + 0x18));
+  FUN_140401ad0(param_2,*(undefined8 *)(param_1 + 0x18));
   return;
 }
 
 
-// 140407340  EVP_md5  (line unknown)
+// 140407340  FUN_140407340  (line unknown)
 
-undefined * EVP_md5(void)
+undefined * FUN_140407340(void)
 
 {
   return &DAT_140547e80;

@@ -498,7 +498,7 @@ LAB_1403e2f65:
   1403E2F6E  5D                   POP RBP
   1403E2F6F  C3                   RET
 
-; 1403E30D0  curl_mvsnprintf  (line unknown)
+; 1403E30D0  FUN_1403e30d0  (line unknown)
   1403E30D0  4883EC48             SUB RSP,0x48
   1403E30D4  48894C2420           MOV qword ptr [RSP + 0x20],RCX
   1403E30D9  4889542430           MOV qword ptr [RSP + 0x30],RDX
@@ -525,7 +525,7 @@ LAB_1403e3125:
   1403E3128  4883C448             ADD RSP,0x48
   1403E312C  C3                   RET
 
-; 1403E3130  curl_msnprintf  (line unknown)
+; 1403E3130  FUN_1403e3130  (line unknown)
   1403E3130  4C89442418           MOV qword ptr [RSP + 0x18],R8
   1403E3135  4C894C2420           MOV qword ptr [RSP + 0x20],R9
   1403E313A  4883EC28             SUB RSP,0x28
@@ -1336,7 +1336,7 @@ LAB_1403e3b38:
   1403E3B38  8D4301               LEA EAX,[RBX + 0x1]
   1403E3B3B  EBD7                 JMP 0x1403e3b14
 
-; 1403E3B40  curl_maprintf  (line unknown)
+; 1403E3B40  FUN_1403e3b40  (line unknown)
   1403E3B40  4C8BDC               MOV R11,RSP
   1403E3B43  49894B08             MOV qword ptr [R11 + 0x8],RCX
   1403E3B47  49895310             MOV qword ptr [R11 + 0x10],RDX
@@ -1380,7 +1380,7 @@ LAB_1403e3bd1:
   1403E3BD3  4883C448             ADD RSP,0x48
   1403E3BD7  C3                   RET
 
-; 1403E3BE0  curl_mvaprintf  (line unknown)
+; 1403E3BE0  FUN_1403e3be0  (line unknown)
   1403E3BE0  4883EC48             SUB RSP,0x48
   1403E3BE4  33C0                 XOR EAX,EAX
   1403E3BE6  4C8BCA               MOV R9,RDX
@@ -1419,7 +1419,7 @@ LAB_1403e3c61:
   1403E3C63  4883C448             ADD RSP,0x48
   1403E3C67  C3                   RET
 
-; 1403E3C70  curl_mfprintf  (line unknown)
+; 1403E3C70  FUN_1403e3c70  (line unknown)
   1403E3C70  4889542410           MOV qword ptr [RSP + 0x10],RDX
   1403E3C75  4C89442418           MOV qword ptr [RSP + 0x18],R8
   1403E3C7A  4C894C2420           MOV qword ptr [RSP + 0x20],R9

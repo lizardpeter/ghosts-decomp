@@ -2,64 +2,69 @@
 
 // 1403B0A6C  _toupper_l  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/toupper.c:73)
 
-int __cdecl _toupper_l(int param_1,localeinfo_struct *param_2)
+/* Library Function - Single Match
+    _toupper_l
+   
+   Library: Visual Studio 2012 Release */
+
+int __cdecl _toupper_l(int _C,_locale_t _Locale)
 
 {
   uint uVar1;
   int iVar2;
-  int *piVar3;
-  char local_res8;
-  char local_res9;
+  ulong *puVar3;
+  CHAR local_res8;
+  CHAR local_res9;
   undefined1 local_resa;
   byte local_res18;
   undefined1 local_res19;
-  _LocaleUpdate local_28;
+  localeinfo_struct local_28;
+  longlong local_18;
+  char local_10;
   
-  _LocaleUpdate::_LocaleUpdate(&local_28,param_2);
-  if ((uint)param_1 < 0x100) {
-    if ((local_28.localeinfo.locinfo)->mb_cur_max < 2) {
-      uVar1 = (local_28.localeinfo.locinfo)->pctype[param_1] & 2;
+  _LocaleUpdate::_LocaleUpdate((_LocaleUpdate *)&local_28,_Locale);
+  if ((uint)_C < 0x100) {
+    if ((local_28.locinfo)->mb_cur_max < 2) {
+      uVar1 = (local_28.locinfo)->pctype[_C] & 2;
     }
     else {
-      uVar1 = _isctype_l(param_1,2,&local_28.localeinfo);
+      uVar1 = _isctype_l(_C,2,&local_28);
     }
     if (uVar1 == 0) {
 LAB_1403b0ad7:
-      if (local_28.updated == false) {
-        return param_1;
+      if (local_10 == '\0') {
+        return _C;
       }
-      (local_28.ptd)->_ownlocale = (local_28.ptd)->_ownlocale & 0xfffffffd;
-      return param_1;
+      *(uint *)(local_18 + 200) = *(uint *)(local_18 + 200) & 0xfffffffd;
+      return _C;
     }
-    uVar1 = (uint)(local_28.localeinfo.locinfo)->pcumap[param_1];
+    uVar1 = (uint)(local_28.locinfo)->pcumap[_C];
   }
   else {
-    if (((local_28.localeinfo.locinfo)->mb_cur_max < 2) ||
-       (iVar2 = _isleadbyte_l(param_1 >> 8 & 0xff,&local_28.localeinfo), iVar2 == 0)) {
-      piVar3 = _errno();
+    if (((local_28.locinfo)->mb_cur_max < 2) ||
+       (iVar2 = _isleadbyte_l(_C >> 8 & 0xff,&local_28), iVar2 == 0)) {
+      puVar3 = __doserrno();
       iVar2 = 1;
-      *piVar3 = 0x2a;
+      *puVar3 = 0x2a;
       local_res9 = '\0';
-      local_res8 = (char)param_1;
+      local_res8 = (CHAR)_C;
     }
     else {
       local_resa = 0;
       iVar2 = 2;
-      local_res8 = (char)((uint)param_1 >> 8);
-      local_res9 = (char)param_1;
+      local_res8 = (CHAR)((uint)_C >> 8);
+      local_res9 = (CHAR)_C;
     }
-    iVar2 = __crtLCMapStringA(&local_28.localeinfo,
-                              (wchar_t *)(local_28.localeinfo.locinfo)->locale_name[2],0x200,
-                              &local_res8,iVar2,(char *)&local_res18,3,
-                              (local_28.localeinfo.locinfo)->lc_codepage,1);
+    iVar2 = __crtLCMapStringA(&local_28,(local_28.locinfo)->locale_name[2],0x200,&local_res8,iVar2,
+                              (LPSTR)&local_res18,3,(local_28.locinfo)->lc_codepage,1);
     if (iVar2 == 0) goto LAB_1403b0ad7;
     uVar1 = (uint)local_res18;
     if (iVar2 != 1) {
       uVar1 = (uint)CONCAT11(local_res18,local_res19);
     }
   }
-  if (local_28.updated != false) {
-    (local_28.ptd)->_ownlocale = (local_28.ptd)->_ownlocale & 0xfffffffd;
+  if (local_10 != '\0') {
+    *(uint *)(local_18 + 200) = *(uint *)(local_18 + 200) & 0xfffffffd;
   }
   return uVar1;
 }
@@ -67,18 +72,23 @@ LAB_1403b0ad7:
 
 // 1403B0BBC  toupper  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/toupper.c:149)
 
-int __cdecl toupper(int param_1)
+/* Library Function - Single Match
+    toupper
+   
+   Library: Visual Studio 2012 Release */
+
+int __cdecl toupper(int _C)
 
 {
   int iVar1;
   
-  if (__locale_changed == 0) {
-    if (param_1 - 0x61U < 0x1a) {
-      param_1 = param_1 + -0x20;
+  if (DAT_145897150 == 0) {
+    if (_C - 0x61U < 0x1a) {
+      _C = _C + -0x20;
     }
-    return param_1;
+    return _C;
   }
-  iVar1 = _toupper_l(param_1,(localeinfo_struct *)0x0);
+  iVar1 = _toupper_l(_C,(_locale_t)0x0);
   return iVar1;
 }
 

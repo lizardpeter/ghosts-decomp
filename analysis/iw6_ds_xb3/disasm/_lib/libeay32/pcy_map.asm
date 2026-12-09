@@ -27,7 +27,7 @@ LAB_140433f6f:
   140433F76  5B                   POP RBX
   140433F77  E9745EFCFF           JMP 0x1403f9df0
 
-; 140433F80  policy_cache_set_mapping  (line unknown)
+; 140433F80  FUN_140433f80  (line unknown)
   140433F80  48895C2408           MOV qword ptr [RSP + 0x8],RBX
   140433F85  48896C2410           MOV qword ptr [RSP + 0x10],RBP
   140433F8A  4889742418           MOV qword ptr [RSP + 0x18],RSI

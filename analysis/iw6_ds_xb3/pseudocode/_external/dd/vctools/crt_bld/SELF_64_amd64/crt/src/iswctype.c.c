@@ -2,7 +2,12 @@
 
 // 1403D2E14  iswctype  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/iswctype.c:74)
 
-int __cdecl iswctype(ushort param_1,ushort param_2)
+/* Library Function - Single Match
+    iswctype
+   
+   Library: Visual Studio 2012 Release */
+
+int __cdecl iswctype(wint_t _C,wctype_t _Type)
 
 {
   ushort uVar1;
@@ -11,22 +16,22 @@ int __cdecl iswctype(ushort param_1,ushort param_2)
   WCHAR local_res8 [8];
   ushort local_res18 [8];
   
-  if (param_1 == 0xffff) {
+  if (_C == 0xffff) {
     uVar3 = 0;
   }
   else {
-    if (param_1 < 0x100) {
-      uVar1 = _pwctype[param_1];
+    if (_C < 0x100) {
+      uVar1 = *(ushort *)(PTR_DAT_1405f52d8 + (ulonglong)_C * 2);
     }
     else {
-      local_res8[0] = param_1;
+      local_res8[0] = _C;
       BVar2 = GetStringTypeW(1,local_res8,1,local_res18);
       uVar1 = 0;
       if (BVar2 != 0) {
         uVar1 = local_res18[0];
       }
     }
-    uVar3 = (uint)(uVar1 & param_2);
+    uVar3 = (uint)(uVar1 & _Type);
   }
   return uVar3;
 }

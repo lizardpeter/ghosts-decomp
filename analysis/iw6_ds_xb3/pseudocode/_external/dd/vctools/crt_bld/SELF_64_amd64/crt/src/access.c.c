@@ -2,70 +2,79 @@
 
 // 1403C2BC8  _access_s  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/access.c:79)
 
-int __cdecl _access_s(char *param_1,int param_2)
+/* Library Function - Single Match
+    _access_s
+   
+   Library: Visual Studio 2012 Release */
+
+errno_t __cdecl _access_s(char *_Filename,int _AccessMode)
 
 {
-  int iVar1;
-  int *piVar2;
+  BOOL BVar1;
+  ulong uVar2;
+  ulong *puVar3;
   wchar_t *local_res8;
   
   local_res8 = (wchar_t *)0x0;
-  if ((param_1 == (char *)0x0) ||
-     (iVar1 = __copy_path_to_wide_string(param_1,(ushort **)&local_res8), iVar1 != 0)) {
-    iVar1 = _waccess_s(local_res8,param_2);
+  if ((_Filename == (char *)0x0) ||
+     (BVar1 = __copy_path_to_wide_string(_Filename,&local_res8), BVar1 != 0)) {
+    uVar2 = _waccess_s(local_res8,_AccessMode);
     free(local_res8);
   }
   else {
-    piVar2 = _errno();
-    iVar1 = *piVar2;
+    puVar3 = __doserrno();
+    uVar2 = *puVar3;
   }
-  return iVar1;
+  return uVar2;
 }
 
 
 // 1403D19D0  _waccess_s  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/access.c:103)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
+/* Library Function - Single Match
+    _waccess_s
+   
+   Library: Visual Studio 2012 Release */
 
-int __cdecl _waccess_s(wchar_t *param_1,int param_2)
+errno_t __cdecl _waccess_s(wchar_t *_Filename,int _AccessMode)
 
 {
   BOOL BVar1;
   DWORD DVar2;
   ulong *puVar3;
-  int *piVar4;
-  int iVar5;
+  ulong uVar4;
   undefined1 auStack_58 [32];
   byte local_38 [40];
   ulonglong local_10;
   
-  local_10 = __security_cookie ^ (ulonglong)auStack_58;
-  if ((param_1 == (wchar_t *)0x0) || ((param_2 & 0xfffffff9U) != 0)) {
+  local_10 = DAT_1405f3a30 ^ (ulonglong)auStack_58;
+  if ((_Filename == (wchar_t *)0x0) || ((_AccessMode & 0xfffffff9U) != 0)) {
     puVar3 = __doserrno();
     *puVar3 = 0;
-    piVar4 = _errno();
-    iVar5 = 0x16;
-    *piVar4 = 0x16;
-    _invalid_parameter_noinfo();
+    puVar3 = __doserrno();
+    uVar4 = 0x16;
+    *puVar3 = 0x16;
+    FUN_1403b7960();
   }
   else {
-    BVar1 = GetFileAttributesExW(param_1,GetFileExInfoStandard,local_38);
+    BVar1 = GetFileAttributesExW(_Filename,GetFileExInfoStandard,local_38);
     if (BVar1 == 0) {
       DVar2 = GetLastError();
       _dosmaperr(DVar2);
     }
     else {
-      if ((((local_38[0] & 0x10) != 0) || ((local_38[0] & 1) == 0)) || ((param_2 & 2U) == 0)) {
+      if ((((local_38[0] & 0x10) != 0) || ((local_38[0] & 1) == 0)) || ((_AccessMode & 2U) == 0)) {
         return 0;
       }
       puVar3 = __doserrno();
       *puVar3 = 5;
-      piVar4 = _errno();
-      *piVar4 = 0xd;
+      puVar3 = __doserrno();
+      *puVar3 = 0xd;
     }
-    piVar4 = _errno();
-    iVar5 = *piVar4;
+    puVar3 = __doserrno();
+    uVar4 = *puVar3;
   }
-  return iVar5;
+  return uVar4;
 }
 

@@ -70,7 +70,7 @@ LAB_1403ecd42:
   1403ECD48  49890E               MOV qword ptr [R14],RCX
   1403ECD4B  EBD6                 JMP 0x1403ecd23
 
-; 1403ECD50  Curl_SOCKS4  (line unknown)
+; 1403ECD50  FUN_1403ecd50  (line unknown)
   1403ECD50  4053                 PUSH RBX
   1403ECD52  55                   PUSH RBP
   1403ECD53  56                   PUSH RSI
@@ -392,7 +392,7 @@ LAB_1403ed1f7:
   1403ED217  5B                   POP RBX
   1403ED218  C3                   RET
 
-; 1403ED220  Curl_SOCKS5  (line unknown)
+; 1403ED220  FUN_1403ed220  (line unknown)
   1403ED220  4053                 PUSH RBX
   1403ED222  55                   PUSH RBP
   1403ED223  56                   PUSH RSI

@@ -14,7 +14,7 @@ LAB_14040b07e:
   14040B083  4883C428             ADD RSP,0x28
   14040B087  C3                   RET
 
-; 14040B0A0  X509_PUBKEY_get  (line unknown)
+; 14040B0A0  FUN_14040b0a0  (line unknown)
   14040B0A0  48895C2420           MOV qword ptr [RSP + 0x20],RBX
   14040B0A5  55                   PUSH RBP
   14040B0A6  56                   PUSH RSI

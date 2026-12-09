@@ -3,6 +3,10 @@
 // 1403D35B0  _getdrive  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/drive.c:44)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
+/* Library Function - Single Match
+    _getdrive
+   
+   Library: Visual Studio 2012 Release */
 
 int __cdecl _getdrive(void)
 
@@ -11,22 +15,22 @@ int __cdecl _getdrive(void)
   DWORD DVar2;
   uint uVar3;
   LPWSTR lpBuffer;
-  int *piVar4;
+  ulong *puVar4;
   int iVar5;
   undefined1 auStack_248 [32];
   WCHAR local_228 [264];
   ulonglong local_18;
   
-  local_18 = __security_cookie ^ (ulonglong)auStack_248;
+  local_18 = DAT_1405f3a30 ^ (ulonglong)auStack_248;
   lpBuffer = local_228;
   DVar2 = GetCurrentDirectoryW(0x105,local_228);
   bVar1 = false;
   if (0x104 < (int)DVar2) {
     lpBuffer = _calloc_crt((longlong)(int)(DVar2 + 1),2);
     if (lpBuffer == (LPWSTR)0x0) {
-      piVar4 = _errno();
+      puVar4 = __doserrno();
       DVar2 = 0;
-      *piVar4 = 0xc;
+      *puVar4 = 0xc;
       bVar1 = false;
     }
     else {
@@ -38,8 +42,8 @@ int __cdecl _getdrive(void)
   }
   iVar5 = 0;
   if (DVar2 == 0) {
-    piVar4 = _errno();
-    *piVar4 = 0xc;
+    puVar4 = __doserrno();
+    *puVar4 = 0xc;
   }
   else if (lpBuffer[1] == L':') {
     uVar3 = (uint)(ushort)*lpBuffer;

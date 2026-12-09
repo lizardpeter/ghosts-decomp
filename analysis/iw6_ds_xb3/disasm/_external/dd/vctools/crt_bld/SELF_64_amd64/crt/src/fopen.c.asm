@@ -72,7 +72,7 @@ LAB_1403adb47:
   1403ADB5A  415E                 POP R14
   1403ADB5C  C3                   RET
 
-; 140480BF1  _fsopen$fin$0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/fopen.c:90)
+; 140480BF1  FUN_140480bf1  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/fopen.c:90)
   140480BF1  4055                 PUSH RBP
   140480BF3  4883EC20             SUB RSP,0x20
   140480BF7  488BEA               MOV RBP,RDX
@@ -83,7 +83,7 @@ LAB_1403adb47:
   140480C08  5D                   POP RBP
   140480C09  C3                   RET
 
-; 1403ADB60  fopen  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/fopen.c:124)
+; 1403ADB60  FUN_1403adb60  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/fopen.c:124)
   1403ADB60  41B840000000         MOV R8D,0x40
   1403ADB66  E91DFFFFFF           JMP 0x1403ada88
 

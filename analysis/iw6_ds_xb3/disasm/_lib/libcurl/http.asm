@@ -45,7 +45,7 @@ LAB_1403e58cd:
   1403E58DE  5F                   POP RDI
   1403E58DF  C3                   RET
 
-; 1403E58E0  Curl_copy_header_value  (line unknown)
+; 1403E58E0  FUN_1403e58e0  (line unknown)
   1403E58E0  48895C2410           MOV qword ptr [RSP + 0x10],RBX
   1403E58E5  57                   PUSH RDI
   1403E58E6  4883EC20             SUB RSP,0x20
@@ -247,7 +247,7 @@ LAB_1403e5b4b:
   1403E5B5B  8AC2                 MOV AL,DL
   1403E5B5D  C3                   RET
 
-; 1403E5B60  Curl_http_perhapsrewind  (line unknown)
+; 1403E5B60  FUN_1403e5b60  (line unknown)
   1403E5B60  48895C2410           MOV qword ptr [RSP + 0x10],RBX
   1403E5B65  57                   PUSH RDI
   1403E5B66  4883EC20             SUB RSP,0x20
@@ -536,7 +536,7 @@ LAB_1403e5f20:
   1403E5F37  5F                   POP RDI
   1403E5F38  C3                   RET
 
-; 1403E5F40  Curl_http_input_auth  (line unknown)
+; 1403E5F40  FUN_1403e5f40  (line unknown)
   1403E5F40  48895C2408           MOV qword ptr [RSP + 0x8],RBX
   1403E5F45  48896C2410           MOV qword ptr [RSP + 0x10],RBP
   1403E5F4A  4889742418           MOV qword ptr [RSP + 0x18],RSI
@@ -642,7 +642,7 @@ LAB_1403e609a:
   1403E60B3  5F                   POP RDI
   1403E60B4  C3                   RET
 
-; 1403E60C0  Curl_http_should_fail  (line unknown)
+; 1403E60C0  FUN_1403e60c0  (line unknown)
   1403E60C0  488B11               MOV RDX,qword ptr [RCX]
   1403E60C3  80BA6D03000000       CMP byte ptr [RDX + 0x36d],0x0
   1403E60CA  8B82C0000000         MOV EAX,dword ptr [RDX + 0xc0]
@@ -983,7 +983,7 @@ LAB_1403e6524:
   1403E6537  5E                   POP RSI
   1403E6538  C3                   RET
 
-; 1403E6540  Curl_compareheader  (line unknown)
+; 1403E6540  FUN_1403e6540  (line unknown)
   1403E6540  48895C2410           MOV qword ptr [RSP + 0x10],RBX
   1403E6545  48896C2418           MOV qword ptr [RSP + 0x18],RBP
   1403E654A  57                   PUSH RDI
@@ -1090,7 +1090,7 @@ LAB_1403e666e:
   1403E6672  5B                   POP RBX
   1403E6673  C3                   RET
 
-; 1403E66C0  Curl_http_done  (line unknown)
+; 1403E66C0  FUN_1403e66c0  (line unknown)
   1403E66C0  48895C2410           MOV qword ptr [RSP + 0x10],RBX
   1403E66C5  48896C2418           MOV qword ptr [RSP + 0x18],RBP
   1403E66CA  57                   PUSH RDI
@@ -1197,7 +1197,7 @@ LAB_1403e682c:
   1403E682C  B001                 MOV AL,0x1
   1403E682E  C3                   RET
 
-; 1403E6830  Curl_http_auth_act  (line unknown)
+; 1403E6830  FUN_1403e6830  (line unknown)
   1403E6830  48895C2408           MOV qword ptr [RSP + 0x8],RBX
   1403E6835  4889742410           MOV qword ptr [RSP + 0x10],RSI
   1403E683A  57                   PUSH RDI
@@ -1488,7 +1488,7 @@ LAB_1403e6bf0:
   1403E6C03  5F                   POP RDI
   1403E6C04  C3                   RET
 
-; 1403E6C10  Curl_http  (line unknown)
+; 1403E6C10  FUN_1403e6c10  (line unknown)
   1403E6C10  4C8BDC               MOV R11,RSP
   1403E6C13  53                   PUSH RBX
   1403E6C14  55                   PUSH RBP
@@ -2826,7 +2826,7 @@ LAB_1403e80d4:
   1403E80F5  5B                   POP RBX
   1403E80F6  C3                   RET
 
-; 1403E8100  Curl_proxyCONNECT  (line unknown)
+; 1403E8100  FUN_1403e8100  (line unknown)
   1403E8100  6644894C2420         MOV word ptr [RSP + 0x20],R9W
   1403E8106  4C89442418           MOV qword ptr [RSP + 0x18],R8
   1403E810B  89542410             MOV dword ptr [RSP + 0x10],EDX
@@ -3411,7 +3411,7 @@ LAB_1403e8a1f:
   1403E8A31  5B                   POP RBX
   1403E8A32  C3                   RET
 
-; 1403E8A40  Curl_http_connect  (line unknown)
+; 1403E8A40  FUN_1403e8a40  (line unknown)
   1403E8A40  48895C2408           MOV qword ptr [RSP + 0x8],RBX
   1403E8A45  4889742410           MOV qword ptr [RSP + 0x10],RSI
   1403E8A4A  57                   PUSH RDI

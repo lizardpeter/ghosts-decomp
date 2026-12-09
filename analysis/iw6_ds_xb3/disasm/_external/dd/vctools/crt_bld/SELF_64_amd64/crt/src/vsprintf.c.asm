@@ -260,7 +260,7 @@ LAB_1403b05c5:
   1403B0491  4883C438             ADD RSP,0x38
   1403B0495  C3                   RET
 
-; 1403B56E4  _vscprintf_helper  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/vsprintf.c:394)
+; 1403B56E4  FID_conflict:_vscwprintf_helper  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/vsprintf.c:394)
   1403B56E4  488BC4               MOV RAX,RSP
   1403B56E7  48895808             MOV qword ptr [RAX + 0x8],RBX
   1403B56EB  48896810             MOV qword ptr [RAX + 0x10],RBP
@@ -301,7 +301,7 @@ LAB_1403b575e:
   1403B5771  5F                   POP RDI
   1403B5772  C3                   RET
 
-; 1403B56CC  _vscprintf  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/vsprintf.c:413)
+; 1403B56CC  FID_conflict:_vscprintf  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/vsprintf.c:413)
   1403B56CC  4C8BCA               MOV R9,RDX
   1403B56CF  488BD1               MOV RDX,RCX
   1403B56D2  488D0D9B680000       LEA RCX,[0x1403bbf74]

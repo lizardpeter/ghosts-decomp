@@ -101,7 +101,7 @@ LAB_1403ade58:
   1403ADE73  5F                   POP RDI
   1403ADE74  C3                   RET
 
-; 1403ADE78  _flushall  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/fflush.c:193)
+; 1403ADE78  FUN_1403ade78  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/fflush.c:193)
   1403ADE78  B901000000           MOV ECX,0x1
   1403ADE7D  E946000000           JMP 0x1403adec8
 
@@ -179,7 +179,7 @@ LAB_1403adf81:
   1403ADFAB  415D                 POP R13
   1403ADFAD  C3                   RET
 
-; 140480C23  flsall$fin$0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/fflush.c:276)
+; 140480C23  FUN_140480c23  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/fflush.c:276)
   140480C23  4055                 PUSH RBP
   140480C25  4883EC20             SUB RSP,0x20
   140480C29  488BEA               MOV RBP,RDX
@@ -193,7 +193,7 @@ LAB_1403adf81:
   140480C48  5D                   POP RBP
   140480C49  C3                   RET
 
-; 140480C4B  flsall$fin$1  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/fflush.c:282)
+; 140480C4B  FUN_140480c4b  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/fflush.c:282)
   140480C4B  4055                 PUSH RBP
   140480C4D  4883EC20             SUB RSP,0x20
   140480C51  488BEA               MOV RBP,RDX

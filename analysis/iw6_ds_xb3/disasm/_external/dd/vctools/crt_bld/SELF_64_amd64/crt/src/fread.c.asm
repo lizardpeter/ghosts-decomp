@@ -55,7 +55,7 @@ LAB_1403ae8dc:
   1403AE8F4  415F                 POP R15
   1403AE8F6  C3                   RET
 
-; 140480CB1  fread_s$fin$0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/fread.c:111)
+; 140480CB1  FUN_140480cb1  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/fread.c:111)
   140480CB1  4055                 PUSH RBP
   140480CB3  4883EC30             SUB RSP,0x30
   140480CB7  488BEA               MOV RBP,RDX

@@ -2,14 +2,19 @@
 
 // 1403B66B0  __raise_securityfailure  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/gs_report.c:64)
 
-void __cdecl __raise_securityfailure(_EXCEPTION_POINTERS *param_1)
+/* Library Function - Single Match
+    __raise_securityfailure
+   
+   Library: Visual Studio 2012 Release */
+
+void __raise_securityfailure(EXCEPTION_POINTERS *param_1)
 
 {
-  DebuggerWasPresent = IsDebuggerPresent();
-  __crt_debugger_hook(1);
+  DAT_145897110 = IsDebuggerPresent();
+  FUN_1403cb6a0(1);
   __crtUnhandledException(param_1);
-  if (DebuggerWasPresent == 0) {
-    __crt_debugger_hook(1);
+  if (DAT_145897110 == 0) {
+    FUN_1403cb6a0(1);
   }
   __crtTerminateProcess(0xc0000409);
   return;
@@ -18,7 +23,13 @@ void __cdecl __raise_securityfailure(_EXCEPTION_POINTERS *param_1)
 
 // 1403B66FC  __report_gsfailure  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/gs_report.c:129)
 
-void __cdecl __report_gsfailure(ulong64 param_1)
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* Library Function - Single Match
+    __report_gsfailure
+   
+   Library: Visual Studio 2012 Release */
+
+void __cdecl __report_gsfailure(uintptr_t _StackCookie)
 
 {
   code *pcVar1;
@@ -35,26 +46,32 @@ void __cdecl __report_gsfailure(ulong64 param_1)
     puVar3 = auStack_30;
   }
   *(undefined8 *)(puVar3 + -8) = 0x1403b6726;
-  __crtCapturePreviousContext(&GS_ContextRecord);
-  GS_ExceptionRecord.ExceptionAddress = *(void **)(puVar3 + 0x38);
-  GS_ContextRecord.Rsp = (ulong64)(puVar3 + 0x40);
-  GS_ContextRecord.Rcx = *(ulong64 *)(puVar3 + 0x40);
-  GS_ExceptionRecord.ExceptionCode = 0xc0000409;
-  GS_ExceptionRecord.ExceptionFlags = 1;
-  GS_ExceptionRecord.NumberParameters = 1;
-  GS_ExceptionRecord.ExceptionInformation[0] = 2;
-  *(ulong64 *)(puVar3 + 0x20) = __security_cookie;
-  *(ulong64 *)(puVar3 + 0x28) = __security_cookie_complement;
-                    /* WARNING: Subroutine does not return */
-  *(undefined **)(puVar3 + -8) = &UNK_1403b67c8;
-  GS_ContextRecord.Rip = (ulong64)GS_ExceptionRecord.ExceptionAddress;
-  __raise_securityfailure(&GS_ExceptionPointers);
+  __crtCapturePreviousContext((CONTEXT *)&DAT_145896c40);
+  _DAT_145896bb0 = *(undefined8 *)(puVar3 + 0x38);
+  _DAT_145896cd8 = puVar3 + 0x40;
+  _DAT_145896cc0 = *(undefined8 *)(puVar3 + 0x40);
+  _DAT_145896ba0 = 0xc0000409;
+  _DAT_145896ba4 = 1;
+  _DAT_145896bb8 = 1;
+  DAT_145896bc0 = 2;
+  *(undefined8 *)(puVar3 + 0x20) = DAT_1405f3a30;
+  *(undefined8 *)(puVar3 + 0x28) = DAT_1405f3a38;
+  *(undefined8 *)(puVar3 + -8) = 0x1403b67c8;
+  DAT_145896d38 = _DAT_145896bb0;
+  __raise_securityfailure(&PTR_DAT_140536730);
+  return;
 }
 
 
 // 1403B67E4  __report_securityfailure  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/gs_report.c:386)
 
-void __cdecl __report_securityfailure(ulong param_1)
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* Library Function - Single Match
+    __report_securityfailure
+   
+   Library: Visual Studio 2012 Release */
+
+void __report_securityfailure(undefined4 param_1)
 
 {
   code *pcVar1;
@@ -71,26 +88,31 @@ void __cdecl __report_securityfailure(ulong param_1)
     puVar3 = auStack_20;
   }
   *(undefined8 *)(puVar3 + -8) = 0x1403b680e;
-  __crtCaptureCurrentContext(&GS_ContextRecord);
-  GS_ExceptionRecord.ExceptionAddress = *(void **)(puVar3 + 0x28);
-  GS_ContextRecord.Rsp = (ulong64)(puVar3 + 0x30);
-  GS_ExceptionRecord.ExceptionCode = 0xc0000409;
-  GS_ExceptionRecord.ExceptionFlags = 1;
-  GS_ExceptionRecord.NumberParameters = 1;
-  GS_ExceptionRecord.ExceptionInformation[0] = (ulong64)*(uint *)(puVar3 + 0x30);
-                    /* WARNING: Subroutine does not return */
-  *(undefined **)(puVar3 + -8) = &UNK_1403b687a;
-  GS_ContextRecord.Rip = (ulong64)GS_ExceptionRecord.ExceptionAddress;
-  __raise_securityfailure(&GS_ExceptionPointers);
+  __crtCaptureCurrentContext((CONTEXT *)&DAT_145896c40);
+  _DAT_145896bb0 = *(undefined8 *)(puVar3 + 0x28);
+  _DAT_145896cd8 = puVar3 + 0x30;
+  _DAT_145896ba0 = 0xc0000409;
+  _DAT_145896ba4 = 1;
+  _DAT_145896bb8 = 1;
+  DAT_145896bc0 = (ulonglong)*(uint *)(puVar3 + 0x30);
+  *(undefined8 *)(puVar3 + -8) = 0x1403b687a;
+  DAT_145896d38 = _DAT_145896bb0;
+  __raise_securityfailure(&PTR_DAT_140536730);
+  return;
 }
 
 
 // 1403B67D0  __report_rangecheckfailure  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/gs_report.c:480)
 
-void __cdecl __report_rangecheckfailure(void)
+/* Library Function - Single Match
+    __report_rangecheckfailure
+   
+   Libraries: Visual Studio 2012, Visual Studio 2015, Visual Studio 2017, Visual Studio 2019 */
+
+void __report_rangecheckfailure(void)
 
 {
-                    /* WARNING: Subroutine does not return */
   __report_securityfailure(8);
+  return;
 }
 

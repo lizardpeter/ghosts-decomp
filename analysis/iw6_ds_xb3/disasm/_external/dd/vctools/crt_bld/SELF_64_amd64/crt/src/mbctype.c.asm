@@ -279,7 +279,7 @@ LAB_1403bb7f0:
   1403BB7FC  5F                   POP RDI
   1403BB7FD  C3                   RET
 
-; 140480FCA  __updatetmbcinfo$fin$0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/mbctype.c:537)
+; 140480FCA  FUN_140480fca  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/mbctype.c:537)
   140480FCA  4055                 PUSH RBP
   140480FCC  4883EC20             SUB RSP,0x20
   140480FD0  488BEA               MOV RBP,RDX
@@ -288,7 +288,7 @@ LAB_1403bb7f0:
   140480FDC  5D                   POP RBP
   140480FDD  E9BAF7F3FF           JMP 0x1403c079c
 
-; 1403BB800  _setmbcp  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/mbctype.c:582)
+; 1403BB800  FUN_1403bb800  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/mbctype.c:582)
   1403BB800  488BC4               MOV RAX,RSP
   1403BB803  48895808             MOV qword ptr [RAX + 0x8],RBX
   1403BB807  48897010             MOV qword ptr [RAX + 0x10],RSI

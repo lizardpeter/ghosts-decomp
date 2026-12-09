@@ -7,18 +7,18 @@
 undefined8 FUN_1404304e0(undefined8 param_1,longlong *param_2,undefined8 param_3,undefined4 param_4)
 
 {
-  BIO_printf(param_3,"%*s",param_4,"");
+  FUN_14040cd10(param_3,&DAT_1405455d4,param_4,&DAT_140495da5);
   if (*param_2 != 0) {
-    BIO_write(param_3,"Not Before: ",0xc);
-    ASN1_GENERALIZEDTIME_print(param_3,*param_2);
+    FUN_1403f3690(param_3,"Not Before: ",0xc);
+    FUN_1403fd240(param_3,*param_2);
     if (param_2[1] == 0) {
       return 1;
     }
-    BIO_write(param_3,", ",2);
+    FUN_1403f3690(param_3,&DAT_14049cae0,2);
   }
   if (param_2[1] != 0) {
-    BIO_write(param_3,"Not After: ",0xb);
-    ASN1_GENERALIZEDTIME_print(param_3,param_2[1]);
+    FUN_1403f3690(param_3,"Not After: ",0xb);
+    FUN_1403fd240(param_3,param_2[1]);
   }
   return 1;
 }

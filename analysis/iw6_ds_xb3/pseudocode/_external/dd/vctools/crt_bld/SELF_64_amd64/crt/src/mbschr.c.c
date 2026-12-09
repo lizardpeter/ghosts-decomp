@@ -2,59 +2,65 @@
 
 // 1403D1910  _mbschr_l  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/mbschr.c:53)
 
-uchar * __cdecl _mbschr_l(uchar *param_1,uint param_2,localeinfo_struct *param_3)
+/* Library Function - Single Match
+    _mbschr_l
+   
+   Library: Visual Studio 2012 Release */
+
+uchar * __cdecl _mbschr_l(uchar *_Str,uint _Ch,_locale_t _Locale)
 
 {
   byte bVar1;
-  int *piVar2;
+  ulong *puVar2;
   byte *pbVar3;
-  _LocaleUpdate local_28;
+  _LocaleUpdate local_28 [8];
+  longlong local_20;
+  longlong local_18;
+  char local_10;
   
-  _LocaleUpdate::_LocaleUpdate(&local_28,param_3);
-  if (param_1 == (uchar *)0x0) {
-    piVar2 = _errno();
-    *piVar2 = 0x16;
-    _invalid_parameter_noinfo();
+  _LocaleUpdate::_LocaleUpdate(local_28,_Locale);
+  if (_Str == (uchar *)0x0) {
+    puVar2 = __doserrno();
+    *puVar2 = 0x16;
+    FUN_1403b7960();
   }
   else {
-    if ((local_28.localeinfo.mbcinfo)->ismbcodepage == 0) {
-      param_1 = (uchar *)strchr((char *)param_1,param_2);
+    if (*(int *)(local_20 + 8) == 0) {
+      _Str = (uchar *)FUN_1403aaf70(_Str,_Ch);
       goto LAB_1403d19a7;
     }
     while( true ) {
-      bVar1 = *param_1;
+      bVar1 = *_Str;
       if (bVar1 == 0) break;
-      if (((local_28.localeinfo.mbcinfo)->mbctype[(ulonglong)bVar1 + 1] & 4) == 0) {
-        pbVar3 = param_1;
-        if (param_2 == bVar1) break;
+      if ((*(byte *)((ulonglong)bVar1 + 0x19 + local_20) & 4) == 0) {
+        pbVar3 = _Str;
+        if (_Ch == bVar1) break;
       }
       else {
-        pbVar3 = param_1 + 1;
+        pbVar3 = _Str + 1;
         if (*pbVar3 == 0) goto LAB_1403d19a4;
-        if (param_2 == CONCAT11(bVar1,*pbVar3)) goto LAB_1403d19a7;
+        if (_Ch == CONCAT11(bVar1,*pbVar3)) goto LAB_1403d19a7;
       }
-      param_1 = pbVar3 + 1;
+      _Str = pbVar3 + 1;
     }
-    if (param_2 == bVar1) goto LAB_1403d19a7;
+    if (_Ch == bVar1) goto LAB_1403d19a7;
   }
 LAB_1403d19a4:
-  param_1 = (byte *)0x0;
+  _Str = (byte *)0x0;
 LAB_1403d19a7:
-  if (local_28.updated != false) {
-    (local_28.ptd)->_ownlocale = (local_28.ptd)->_ownlocale & 0xfffffffd;
+  if (local_10 != '\0') {
+    *(uint *)(local_18 + 200) = *(uint *)(local_18 + 200) & 0xfffffffd;
   }
-  return param_1;
+  return _Str;
 }
 
 
-// 1403D1908  _mbschr  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/mbschr.c:86)
+// 1403D1908  FUN_1403d1908  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/mbschr.c:86)
 
-uchar * __cdecl _mbschr(uchar *param_1,uint param_2)
+void FUN_1403d1908(uchar *param_1,uint param_2)
 
 {
-  uchar *puVar1;
-  
-  puVar1 = _mbschr_l(param_1,param_2,(localeinfo_struct *)0x0);
-  return puVar1;
+  _mbschr_l(param_1,param_2,(_locale_t)0x0);
+  return;
 }
 

@@ -693,7 +693,7 @@ LAB_14043eaa4:
   14043EAB0  5B                   POP RBX
   14043EAB1  E9DA5AFCFF           JMP 0x140404590
 
-; 14043EAC0  ec_GF2m_simple_mul  (line unknown)
+; 14043EAC0  FUN_14043eac0  (line unknown)
   14043EAC0  48895C2418           MOV qword ptr [RSP + 0x18],RBX
   14043EAC5  48896C2420           MOV qword ptr [RSP + 0x20],RBP
   14043EACA  4889542410           MOV qword ptr [RSP + 0x10],RDX
@@ -882,14 +882,14 @@ LAB_14043ed00:
   14043ED17  5E                   POP RSI
   14043ED18  C3                   RET
 
-; 14043ED20  ec_GF2m_precompute_mult  (line unknown)
+; 14043ED20  FUN_14043ed20  (line unknown)
   14043ED20  B828000000           MOV EAX,0x28
   14043ED25  E8E6C2F6FF           CALL 0x1403ab010
   14043ED2A  482BE0               SUB RSP,RAX
   14043ED2D  4883C428             ADD RSP,0x28
   14043ED31  E94A17FEFF           JMP 0x140420480
 
-; 14043ED40  ec_GF2m_have_precompute_mult  (line unknown)
+; 14043ED40  FUN_14043ed40  (line unknown)
   14043ED40  B828000000           MOV EAX,0x28
   14043ED45  E8C6C2F6FF           CALL 0x1403ab010
   14043ED4A  482BE0               SUB RSP,RAX

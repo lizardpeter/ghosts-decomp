@@ -2,52 +2,68 @@
 
 // 1403B8228  _statfp  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/tran/amd64/fpctrl.c:41)
 
-ulong64 __cdecl _statfp(void)
+/* Library Function - Single Match
+    _statfp
+   
+   Library: Visual Studio 2012 Release */
+
+uint _statfp(void)
 
 {
-  uint extraout_EAX;
+  uint uVar1;
   
-  _get_fpsr();
-  return (ulonglong)(extraout_EAX & 0x3f);
+  uVar1 = _get_fpsr();
+  return uVar1 & 0x3f;
 }
 
 
 // 1403B816C  _clrfp  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/tran/amd64/fpctrl.c:65)
 
-ulong64 __cdecl _clrfp(void)
+/* Library Function - Single Match
+    _clrfp
+   
+   Library: Visual Studio 2012 Release */
+
+uint _clrfp(void)
 
 {
-  uint extraout_EAX;
+  uint uVar1;
   
-  _get_fpsr();
+  uVar1 = _get_fpsr();
   _fclrf();
-  return (ulonglong)(extraout_EAX & 0x3f);
+  return uVar1 & 0x3f;
 }
 
 
 // 1403B818C  _ctrlfp  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/tran/amd64/fpctrl.c:91)
 
-ulong64 __cdecl _ctrlfp(ulong64 param_1,ulong64 param_2)
+/* Library Function - Single Match
+    _ctrlfp
+   
+   Libraries: Visual Studio 2010 Release, Visual Studio 2012 Release, Visual Studio 2015 Release,
+   Visual Studio 2019 Release */
+
+uint _ctrlfp(uint param_1,uint param_2)
 
 {
-  uint extraout_EAX;
+  uint uVar1;
+  uint uVar2;
   
-  _get_fpsr();
-  if ((dazSupported == '\0') ||
-     ((((~(uint)param_2 | 0xffff807f) & extraout_EAX | (uint)param_1 & (uint)param_2) & 0x40) == 0))
-  {
-    _set_fpsr();
+  uVar1 = _get_fpsr();
+  uVar2 = (~param_2 | 0xffff807f) & uVar1 | param_1 & param_2;
+  if ((DAT_1405f3aa8 == '\0') || ((uVar2 & 0x40) == 0)) {
+    FUN_1403cb770(uVar2 & 0xffffffbf);
   }
   else {
-    _set_fpsr();
+    FUN_1403cb770();
   }
-  return (ulonglong)extraout_EAX;
+  return uVar1;
 }
 
 
-// 140480D8A  _ctrlfp$filt$0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/tran/amd64/fpctrl.c:105)
+// 140480D8A  FUN_140480d8a  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/tran/amd64/fpctrl.c:105)
 
-undefined8 _ctrlfp_filt_0(undefined8 *param_1)
+undefined8 FUN_140480d8a(undefined8 *param_1)
 
 {
   undefined8 uVar1;
@@ -64,11 +80,18 @@ undefined8 _ctrlfp_filt_0(undefined8 *param_1)
 
 // 1403B8208  _set_statfp  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/tran/amd64/fpctrl.c:135)
 
-void __cdecl _set_statfp(ulong64 param_1)
+/* Library Function - Single Match
+    _set_statfp
+   
+   Libraries: Visual Studio 2010 Release, Visual Studio 2012 Release, Visual Studio 2019 Release */
+
+void _set_statfp(uint param_1)
 
 {
-  _get_fpsr();
-  _set_fpsr();
+  uint uVar1;
+  
+  uVar1 = _get_fpsr();
+  FUN_1403cb770(uVar1 | param_1 & 0x3f);
   return;
 }
 

@@ -17,15 +17,15 @@ void FUN_1403e4b60(undefined8 *param_1,longlong param_2)
   if (lVar1 < 100) {
     lVar2 = SUB168(SEXT816(-0x7777777777777777) * SEXT816(param_2 % 0xe10),8) + param_2 % 0xe10;
     lVar2 = (lVar2 >> 5) - (lVar2 >> 0x3f);
-    curl_msnprintf(param_1,9,"%2lld:%02lld:%02lld",lVar1,lVar2,
-                   param_2 + (lVar1 * 0x3c + lVar2) * -0x3c);
+    FUN_1403e3130(param_1,9,"%2lld:%02lld:%02lld",lVar1,lVar2,
+                  param_2 + (lVar1 * 0x3c + lVar2) * -0x3c);
     return;
   }
   if (param_2 / 0x15180 < 1000) {
-    curl_msnprintf(param_1,9,"%3lldd %02lldh",param_2 / 0x15180,(param_2 % 0x15180) / 0xe10);
+    FUN_1403e3130(param_1,9,"%3lldd %02lldh",param_2 / 0x15180,(param_2 % 0x15180) / 0xe10);
     return;
   }
-  curl_msnprintf(param_1,9,"%7lldd");
+  FUN_1403e3130(param_1,9,"%7lldd");
   return;
 }
 
@@ -56,7 +56,7 @@ undefined8 FUN_1403e4c90(longlong param_1,undefined8 param_2)
         param_1 = param_1 >> 0x14;
         lVar1 = SUB168(SEXT816(-0x5fffc3ffe97ff78f) * SEXT816(lVar1),8) + lVar1 >> 0x10;
 LAB_1403e4d1d:
-        curl_msnprintf(param_2,6,pcVar3,param_1,lVar1 - (lVar1 >> 0x3f));
+        FUN_1403e3130(param_2,6,pcVar3,param_1,lVar1 - (lVar1 >> 0x3f));
         return param_2;
       }
       if (param_1 < 0x271000000) {
@@ -87,14 +87,14 @@ LAB_1403e4d1d:
       }
     }
   }
-  curl_msnprintf(param_2,6,pcVar3,param_1);
+  FUN_1403e3130(param_2,6,pcVar3,param_1);
   return param_2;
 }
 
 
-// 1403E4E50  Curl_pgrsResetTimes  (line unknown)
+// 1403E4E50  FUN_1403e4e50  (line unknown)
 
-void Curl_pgrsResetTimes(longlong param_1)
+void FUN_1403e4e50(longlong param_1)
 
 {
   *(undefined8 *)(param_1 + 0x558) = 0;
@@ -105,69 +105,69 @@ void Curl_pgrsResetTimes(longlong param_1)
 }
 
 
-// 1403E4E70  Curl_pgrsTime  (line unknown)
+// 1403E4E70  FUN_1403e4e70  (line unknown)
 
-void Curl_pgrsTime(longlong param_1,undefined4 param_2)
+void FUN_1403e4e70(longlong param_1,undefined4 param_2)
 
 {
   undefined8 uVar1;
   
   switch(param_2) {
   case 1:
-    uVar1 = curlx_tvnow();
-    uVar1 = curlx_tvdiff_secs(uVar1,*(undefined8 *)(param_1 + 0x590));
+    uVar1 = FUN_1403e4610();
+    uVar1 = FUN_1403e4690(uVar1,*(undefined8 *)(param_1 + 0x590));
     *(undefined8 *)(param_1 + 0x558) = uVar1;
     return;
   case 2:
-    uVar1 = curlx_tvnow();
-    uVar1 = curlx_tvdiff_secs(uVar1,*(undefined8 *)(param_1 + 0x590));
+    uVar1 = FUN_1403e4610();
+    uVar1 = FUN_1403e4690(uVar1,*(undefined8 *)(param_1 + 0x590));
     *(undefined8 *)(param_1 + 0x560) = uVar1;
     return;
   case 3:
-    uVar1 = curlx_tvnow();
-    uVar1 = curlx_tvdiff_secs(uVar1,*(undefined8 *)(param_1 + 0x590));
+    uVar1 = FUN_1403e4610();
+    uVar1 = FUN_1403e4690(uVar1,*(undefined8 *)(param_1 + 0x590));
     *(undefined8 *)(param_1 + 0x568) = uVar1;
     return;
   case 4:
-    uVar1 = curlx_tvnow();
-    uVar1 = curlx_tvdiff_secs(uVar1,*(undefined8 *)(param_1 + 0x590));
+    uVar1 = FUN_1403e4610();
+    uVar1 = FUN_1403e4690(uVar1,*(undefined8 *)(param_1 + 0x590));
     *(undefined8 *)(param_1 + 0x570) = uVar1;
     return;
   case 5:
-    uVar1 = curlx_tvnow();
-    uVar1 = curlx_tvdiff_secs(uVar1,*(undefined8 *)(param_1 + 0x590));
+    uVar1 = FUN_1403e4610();
+    uVar1 = FUN_1403e4690(uVar1,*(undefined8 *)(param_1 + 0x590));
     *(undefined8 *)(param_1 + 0x578) = uVar1;
     return;
   case 7:
-    uVar1 = curlx_tvnow();
+    uVar1 = FUN_1403e4610();
     *(undefined8 *)(param_1 + 0x590) = uVar1;
     return;
   case 8:
-    uVar1 = curlx_tvnow();
-    uVar1 = curlx_tvdiff_secs(uVar1,*(undefined8 *)(param_1 + 0x588));
+    uVar1 = FUN_1403e4610();
+    uVar1 = FUN_1403e4690(uVar1,*(undefined8 *)(param_1 + 0x588));
     *(undefined8 *)(param_1 + 0x580) = uVar1;
   }
   return;
 }
 
 
-// 1403E4FA0  Curl_pgrsStartNow  (line unknown)
+// 1403E4FA0  FUN_1403e4fa0  (line unknown)
 
-void Curl_pgrsStartNow(longlong param_1)
+void FUN_1403e4fa0(longlong param_1)
 
 {
   undefined8 uVar1;
   
   *(undefined4 *)(param_1 + 0x5f8) = 0;
-  uVar1 = curlx_tvnow();
+  uVar1 = FUN_1403e4610();
   *(undefined8 *)(param_1 + 0x588) = uVar1;
   return;
 }
 
 
-// 1403E4FD0  Curl_pgrsSetDownloadCounter  (line unknown)
+// 1403E4FD0  FUN_1403e4fd0  (line unknown)
 
-void Curl_pgrsSetDownloadCounter(longlong param_1,undefined8 param_2)
+void FUN_1403e4fd0(longlong param_1,undefined8 param_2)
 
 {
   *(undefined8 *)(param_1 + 0x518) = param_2;
@@ -175,9 +175,9 @@ void Curl_pgrsSetDownloadCounter(longlong param_1,undefined8 param_2)
 }
 
 
-// 1403E4FE0  Curl_pgrsSetUploadCounter  (line unknown)
+// 1403E4FE0  FUN_1403e4fe0  (line unknown)
 
-void Curl_pgrsSetUploadCounter(longlong param_1,undefined8 param_2)
+void FUN_1403e4fe0(longlong param_1,undefined8 param_2)
 
 {
   *(undefined8 *)(param_1 + 0x520) = param_2;
@@ -185,9 +185,9 @@ void Curl_pgrsSetUploadCounter(longlong param_1,undefined8 param_2)
 }
 
 
-// 1403E4FF0  Curl_pgrsSetDownloadSize  (line unknown)
+// 1403E4FF0  FUN_1403e4ff0  (line unknown)
 
-void Curl_pgrsSetDownloadSize(longlong param_1,longlong param_2)
+void FUN_1403e4ff0(longlong param_1,longlong param_2)
 
 {
   *(longlong *)(param_1 + 0x508) = param_2;
@@ -200,9 +200,9 @@ void Curl_pgrsSetDownloadSize(longlong param_1,longlong param_2)
 }
 
 
-// 1403E5010  Curl_pgrsSetUploadSize  (line unknown)
+// 1403E5010  FUN_1403e5010  (line unknown)
 
-void Curl_pgrsSetUploadSize(longlong param_1,longlong param_2)
+void FUN_1403e5010(longlong param_1,longlong param_2)
 
 {
   *(longlong *)(param_1 + 0x510) = param_2;
@@ -215,11 +215,11 @@ void Curl_pgrsSetUploadSize(longlong param_1,longlong param_2)
 }
 
 
-// 1403E5030  Curl_pgrsUpdate  (line unknown)
+// 1403E5030  FUN_1403e5030  (line unknown)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-int Curl_pgrsUpdate(longlong *param_1)
+int FUN_1403e5030(longlong *param_1)
 
 {
   longlong lVar1;
@@ -265,14 +265,14 @@ int Curl_pgrsUpdate(longlong *param_1)
   undefined1 local_46 [14];
   ulonglong local_38;
   
-  local_38 = __security_cookie ^ (ulonglong)auStack_128;
+  local_38 = DAT_1405f3a30 ^ (ulonglong)auStack_128;
   lVar1 = *param_1;
   uVar8 = 0;
   iVar3 = *(int *)(lVar1 + 0x5f8);
   local_b0 = 0;
   local_b8 = 0;
   bVar2 = false;
-  uVar4 = curlx_tvnow();
+  uVar4 = FUN_1403e4610();
   iVar14 = (int)uVar4;
   dVar18 = (double)((int)((ulonglong)uVar4 >> 0x20) - *(int *)(lVar1 + 0x58c)) / 1000000.0 +
            (double)(iVar14 - *(int *)(lVar1 + 0x588));
@@ -322,7 +322,7 @@ int Curl_pgrsUpdate(longlong *param_1)
                                (int)(((longlong)iVar3 / 6 + ((longlong)iVar3 >> 0x3f) & 0xffffffffU)
                                     >> 0x1f)) * -6);
       }
-      iVar3 = curlx_tvdiff(uVar4,*(undefined8 *)(lVar1 + 0x5c8 + (longlong)(int)uVar6 * 8));
+      iVar3 = FUN_1403e4650(uVar4,*(undefined8 *)(lVar1 + 0x5c8 + (longlong)(int)uVar6 * 8));
       if (iVar3 == 0) {
         iVar3 = 1;
       }
@@ -345,16 +345,16 @@ int Curl_pgrsUpdate(longlong *param_1)
       if (iVar3 == 0) {
         return 0;
       }
-      Curl_failf(lVar1,"Callback aborted");
+      FUN_1403d5bd0(lVar1,"Callback aborted");
       return iVar3;
     }
     if (bVar2) {
       if (-1 < (char)*(uint *)(lVar1 + 0x538)) {
         if (*(longlong *)(lVar1 + 0x87b0) != 0) {
-          curl_mfprintf(*(undefined8 *)(lVar1 + 0x130),
+          FUN_1403e3c70(*(undefined8 *)(lVar1 + 0x130),
                         "** Resuming transfer from byte position %lld\n");
         }
-        curl_mfprintf(*(undefined8 *)(lVar1 + 0x130),
+        FUN_1403e3c70(*(undefined8 *)(lVar1 + 0x130),
                       "  %% Total    %% Received %% Xferd  Average Speed   Time    Time     Time  Current\n                                 Dload  Upload   Total   Spent    Left  Speed\n"
                      );
         *(uint *)(lVar1 + 0x538) = *(uint *)(lVar1 + 0x538) | 0x80;
@@ -417,25 +417,25 @@ int Curl_pgrsUpdate(longlong *param_1)
       local_e8 = uVar10;
       local_e0 = uVar9;
       local_c0 = uVar4;
-      curl_mfprintf(*(undefined8 *)(lVar1 + 0x130),
+      FUN_1403e3c70(*(undefined8 *)(lVar1 + 0x130),
                     "\r%3lld %s  %3lld %s  %3lld %s  %s  %s %s %s %s %s",uVar8,uVar13);
-      fflush(*(_iobuf **)(lVar1 + 0x130));
+      fflush(*(FILE **)(lVar1 + 0x130));
     }
   }
   return 0;
 }
 
 
-// 1403E5590  Curl_pgrsDone  (line unknown)
+// 1403E5590  FUN_1403e5590  (line unknown)
 
-void Curl_pgrsDone(longlong *param_1)
+void FUN_1403e5590(longlong *param_1)
 
 {
   longlong lVar1;
   
   lVar1 = *param_1;
   *(undefined4 *)(lVar1 + 0x500) = 0;
-  Curl_pgrsUpdate();
+  FUN_1403e5030();
   *(undefined4 *)(lVar1 + 0x5f8) = 0;
   return;
 }

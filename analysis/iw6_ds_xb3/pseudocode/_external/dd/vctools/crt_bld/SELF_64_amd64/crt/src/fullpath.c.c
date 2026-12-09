@@ -2,67 +2,72 @@
 
 // 1403D347C  _wfullpath  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/fullpath.c:93)
 
-ushort * __cdecl _wfullpath(ushort *param_1,wchar_t *param_2,ulong64 param_3)
+/* Library Function - Single Match
+    _wfullpath
+   
+   Library: Visual Studio 2012 Release */
+
+wchar_t * __cdecl _wfullpath(wchar_t *_FullPath,wchar_t *_Path,size_t _SizeInWords)
 
 {
   DWORD DVar1;
-  ulonglong uVar2;
-  int *piVar3;
+  ulonglong _Count;
+  ulong *puVar2;
   LPWSTR lpBuffer;
-  ushort *puVar4;
+  wchar_t *pwVar3;
   LPWSTR local_res10;
   
-  if ((param_2 == (wchar_t *)0x0) || (*param_2 == L'\0')) {
-    puVar4 = _wgetcwd(param_1,(int)param_3);
-    return puVar4;
+  if ((_Path == (wchar_t *)0x0) || (*_Path == L'\0')) {
+    pwVar3 = _wgetcwd(_FullPath,(int)_SizeInWords);
+    return pwVar3;
   }
-  if (param_1 == (ushort *)0x0) {
-    DVar1 = GetFullPathNameW(param_2,0,(LPWSTR)0x0,(LPWSTR *)0x0);
+  if (_FullPath == (wchar_t *)0x0) {
+    DVar1 = GetFullPathNameW(_Path,0,(LPWSTR)0x0,(LPWSTR *)0x0);
     if (DVar1 == 0) goto LAB_1403d34c7;
-    uVar2 = (ulonglong)DVar1;
-    if (DVar1 < param_3) {
-      uVar2 = param_3;
+    _Count = (ulonglong)DVar1;
+    if (DVar1 < _SizeInWords) {
+      _Count = _SizeInWords;
     }
-    if (0x7fffffffffffffff < uVar2) {
-      piVar3 = _errno();
-      *piVar3 = 0x16;
-      return (ushort *)0x0;
+    if (0x7fffffffffffffff < _Count) {
+      puVar2 = __doserrno();
+      *puVar2 = 0x16;
+      return (wchar_t *)0x0;
     }
-    lpBuffer = calloc(uVar2,2);
-    param_3 = uVar2;
+    lpBuffer = calloc(_Count,2);
+    _SizeInWords = _Count;
     if (lpBuffer == (LPWSTR)0x0) {
-      piVar3 = _errno();
-      *piVar3 = 0xc;
-      return (ushort *)0x0;
+      puVar2 = __doserrno();
+      *puVar2 = 0xc;
+      return (wchar_t *)0x0;
     }
   }
   else {
-    lpBuffer = (LPWSTR)param_1;
-    if (param_3 == 0) {
-      piVar3 = _errno();
-      *piVar3 = 0x16;
-      _invalid_parameter_noinfo();
-      return (ushort *)0x0;
+    lpBuffer = _FullPath;
+    if (_SizeInWords == 0) {
+      puVar2 = __doserrno();
+      *puVar2 = 0x16;
+      FUN_1403b7960();
+      return (wchar_t *)0x0;
     }
   }
-  DVar1 = GetFullPathNameW(param_2,(DWORD)param_3,lpBuffer,&local_res10);
-  if (param_3 <= DVar1) {
-    if (param_1 == (ushort *)0x0) {
+  DVar1 = GetFullPathNameW(_Path,(DWORD)_SizeInWords,lpBuffer,&local_res10);
+  if (_SizeInWords <= DVar1) {
+    if (_FullPath == (wchar_t *)0x0) {
       free(lpBuffer);
     }
-    piVar3 = _errno();
-    *piVar3 = 0x22;
-    return (ushort *)0x0;
+    puVar2 = __doserrno();
+    *puVar2 = 0x22;
+    return (wchar_t *)0x0;
   }
   if (DVar1 != 0) {
-    return (ushort *)lpBuffer;
+    return lpBuffer;
   }
-  if (param_1 == (ushort *)0x0) {
+  if (_FullPath == (wchar_t *)0x0) {
     free(lpBuffer);
   }
 LAB_1403d34c7:
   DVar1 = GetLastError();
   _dosmaperr(DVar1);
-  return (ushort *)0x0;
+  return (wchar_t *)0x0;
 }
 

@@ -487,7 +487,7 @@ LAB_14040fb7f:
   14040FB7F  4883C428             ADD RSP,0x28
   14040FB83  C3                   RET
 
-; 14040FB90  X509_policy_tree_free  (line unknown)
+; 14040FB90  FUN_14040fb90  (line unknown)
   14040FB90  4885C9               TEST RCX,RCX
   14040FB93  0F84AE000000         JZ 0x14040fc47
   14040FB99  57                   PUSH RDI
@@ -792,7 +792,7 @@ LAB_14040ff3c:
   14040FF50  5B                   POP RBX
   14040FF51  C3                   RET
 
-; 14040FF60  X509_policy_check  (line unknown)
+; 14040FF60  FUN_14040ff60  (line unknown)
   14040FF60  4055                 PUSH RBP
   14040FF62  56                   PUSH RSI
   14040FF63  4156                 PUSH R14

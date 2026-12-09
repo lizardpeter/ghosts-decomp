@@ -10,7 +10,7 @@ undefined8 FUN_140406270(int param_1,undefined8 *param_2)
   undefined8 *puVar1;
   
   if (param_1 == 0) {
-    puVar1 = (undefined8 *)CRYPTO_malloc(0x10,".\\crypto\\dsa\\dsa_asn1.c",0x4c);
+    puVar1 = (undefined8 *)FUN_1403f9a70(0x10,".\\crypto\\dsa\\dsa_asn1.c",0x4c);
     *puVar1 = 0;
     puVar1[1] = 0;
     *param_2 = puVar1;
@@ -30,12 +30,12 @@ byte FUN_1404062c0(int param_1,longlong *param_2)
   longlong lVar1;
   
   if (param_1 == 0) {
-    lVar1 = DSA_new();
+    lVar1 = FUN_140406f40();
     *param_2 = lVar1;
     return -(lVar1 != 0) & 2;
   }
   if (param_1 == 2) {
-    DSA_free(*param_2);
+    FUN_140406e50(*param_2);
     *param_2 = 0;
     return 2;
   }
@@ -43,49 +43,49 @@ byte FUN_1404062c0(int param_1,longlong *param_2)
 }
 
 
-// 140406320  d2i_DSAPrivateKey  (line unknown)
+// 140406320  FUN_140406320  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 
-void d2i_DSAPrivateKey(void)
+void FUN_140406320(void)
 
 {
-  ASN1_item_d2i();
+  FUN_14040a7b0();
   return;
 }
 
 
-// 140406340  d2i_DSAparams  (line unknown)
+// 140406340  FUN_140406340  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 
-void d2i_DSAparams(void)
+void FUN_140406340(void)
 
 {
-  ASN1_item_d2i();
+  FUN_14040a7b0();
   return;
 }
 
 
-// 140406370  d2i_DSAPublicKey  (line unknown)
+// 140406370  FUN_140406370  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 
-void d2i_DSAPublicKey(void)
+void FUN_140406370(void)
 
 {
-  ASN1_item_d2i();
+  FUN_14040a7b0();
   return;
 }
 
 
-// 140406390  DSA_sign  (line unknown)
+// 140406390  FUN_140406390  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 
 undefined8
-DSA_sign(undefined8 param_1,undefined8 param_2,undefined4 param_3,undefined8 param_4,
-        undefined4 *param_5,undefined8 param_6)
+FUN_140406390(undefined8 param_1,undefined8 param_2,undefined4 param_3,undefined8 param_4,
+             undefined4 *param_5,undefined8 param_6)
 
 {
   undefined4 uVar1;
@@ -93,24 +93,24 @@ DSA_sign(undefined8 param_1,undefined8 param_2,undefined4 param_3,undefined8 par
   undefined8 local_res20;
   
   local_res20 = param_4;
-  RAND_seed(param_2,param_3);
-  lVar2 = DSA_do_sign(param_2,param_3,param_6);
+  FUN_1403f1480(param_2,param_3);
+  lVar2 = FUN_140422a40(param_2,param_3,param_6);
   if (lVar2 == 0) {
     *param_5 = 0;
     return 0;
   }
-  uVar1 = ASN1_item_i2d(lVar2,&local_res20,&DAT_140547950);
+  uVar1 = FUN_140412bf0(lVar2,&local_res20,&DAT_140547950);
   *param_5 = uVar1;
-  DSA_SIG_free(lVar2);
+  FUN_1404229f0(lVar2);
   return 1;
 }
 
 
-// 140406420  DSA_size  (line unknown)
+// 140406420  FUN_140406420  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 
-void DSA_size(longlong param_1)
+void FUN_140406420(longlong param_1)
 
 {
   int iVar1;
@@ -120,24 +120,24 @@ void DSA_size(longlong param_1)
   undefined8 uStack_8;
   
   uStack_8 = 0x14040642a;
-  iVar1 = BN_num_bits(*(undefined8 *)(param_1 + 0x18));
+  iVar1 = FUN_1403fdcd0(*(undefined8 *)(param_1 + 0x18));
   local_28[1] = 2;
   local_res8[0] = 0xff;
   local_28[0] = (int)(iVar1 + 7 + (iVar1 + 7 >> 0x1f & 7U)) >> 3;
   local_20 = local_res8;
-  iVar1 = i2d_ASN1_INTEGER(local_28,0);
-  ASN1_object_size(1,iVar1 * 2);
+  iVar1 = FUN_14040d310(local_28,0);
+  FUN_1403f9ef0(1,iVar1 * 2);
   return;
 }
 
 
-// 140406480  DSA_verify  (line unknown)
+// 140406480  FUN_140406480  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 
 undefined4
-DSA_verify(undefined8 param_1,undefined8 param_2,undefined4 param_3,undefined8 param_4,
-          undefined4 param_5,undefined8 param_6)
+FUN_140406480(undefined8 param_1,undefined8 param_2,undefined4 param_3,undefined8 param_4,
+             undefined4 param_5,undefined8 param_6)
 
 {
   undefined4 uVar1;
@@ -148,13 +148,13 @@ DSA_verify(undefined8 param_1,undefined8 param_2,undefined4 param_3,undefined8 p
   local_18[1] = 0x14040649a;
   uVar1 = 0xffffffff;
   local_res20 = param_4;
-  local_18[0] = DSA_SIG_new();
+  local_18[0] = FUN_1404229b0();
   if (local_18[0] != 0) {
-    lVar2 = ASN1_item_d2i(local_18,&local_res20,param_5,&DAT_140547950);
+    lVar2 = FUN_14040a7b0(local_18,&local_res20,param_5,&DAT_140547950);
     if (lVar2 != 0) {
-      uVar1 = DSA_do_verify(param_2,param_3,local_18[0],param_6);
+      uVar1 = FUN_140422a80(param_2,param_3,local_18[0],param_6);
     }
-    DSA_SIG_free(local_18[0]);
+    FUN_1404229f0(local_18[0]);
   }
   return uVar1;
 }

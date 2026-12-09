@@ -2,42 +2,49 @@
 
 // 1403D4704  _strnicmp_l  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/strnicmp.c:51)
 
-int __cdecl _strnicmp_l(char *param_1,char *param_2,ulong64 param_3,localeinfo_struct *param_4)
+/* Library Function - Single Match
+    _strnicmp_l
+   
+   Library: Visual Studio 2012 Release */
+
+int __cdecl _strnicmp_l(char *_Str1,char *_Str2,size_t _MaxCount,_locale_t _Locale)
 
 {
   int iVar1;
   int iVar2;
-  int *piVar3;
+  ulong *puVar3;
   longlong lVar4;
-  _LocaleUpdate local_28;
+  localeinfo_struct local_28;
+  longlong local_18;
+  char local_10;
   
-  if (param_3 == 0) {
+  if (_MaxCount == 0) {
     iVar1 = 0;
   }
   else {
-    _LocaleUpdate::_LocaleUpdate(&local_28,param_4);
+    _LocaleUpdate::_LocaleUpdate((_LocaleUpdate *)&local_28,_Locale);
     iVar1 = 0x7fffffff;
-    if (((param_1 == (char *)0x0) || (param_2 == (char *)0x0)) || (0x7fffffff < param_3)) {
-      piVar3 = _errno();
-      *piVar3 = 0x16;
-      _invalid_parameter_noinfo();
+    if (((_Str1 == (char *)0x0) || (_Str2 == (char *)0x0)) || (0x7fffffff < _MaxCount)) {
+      puVar3 = __doserrno();
+      *puVar3 = 0x16;
+      FUN_1403b7960();
     }
-    else if ((local_28.localeinfo.locinfo)->locale_name[2] == (ushort *)0x0) {
-      iVar1 = __ascii_strnicmp(param_1,param_2,param_3);
+    else if ((local_28.locinfo)->locale_name[2] == (wchar_t *)0x0) {
+      iVar1 = __ascii_strnicmp(_Str1,_Str2,_MaxCount);
     }
     else {
-      lVar4 = (longlong)param_1 - (longlong)param_2;
+      lVar4 = (longlong)_Str1 - (longlong)_Str2;
       do {
-        iVar1 = _tolower_l((uint)(byte)param_2[lVar4],&local_28.localeinfo);
-        iVar2 = _tolower_l((uint)(byte)*param_2,&local_28.localeinfo);
-        param_2 = param_2 + 1;
-        param_3 = param_3 - 1;
-        if ((param_3 == 0) || (iVar1 == 0)) break;
+        iVar1 = _tolower_l((uint)(byte)_Str2[lVar4],&local_28);
+        iVar2 = _tolower_l((uint)(byte)*_Str2,&local_28);
+        _Str2 = _Str2 + 1;
+        _MaxCount = _MaxCount - 1;
+        if ((_MaxCount == 0) || (iVar1 == 0)) break;
       } while (iVar1 == iVar2);
       iVar1 = iVar1 - iVar2;
     }
-    if (local_28.updated != false) {
-      (local_28.ptd)->_ownlocale = (local_28.ptd)->_ownlocale & 0xfffffffd;
+    if (local_10 != '\0') {
+      *(uint *)(local_18 + 200) = *(uint *)(local_18 + 200) & 0xfffffffd;
     }
   }
   return iVar1;
@@ -46,29 +53,34 @@ int __cdecl _strnicmp_l(char *param_1,char *param_2,ulong64 param_3,localeinfo_s
 
 // 1403D466C  __ascii_strnicmp  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/strnicmp.c:90)
 
-int __cdecl __ascii_strnicmp(char *param_1,char *param_2,ulong64 param_3)
+/* Library Function - Single Match
+    __ascii_strnicmp
+   
+   Library: Visual Studio 2012 Release */
+
+int __cdecl __ascii_strnicmp(char *_Str1,char *_Str2,size_t _MaxCount)
 
 {
   byte bVar1;
   uint uVar2;
   uint uVar3;
   
-  if (param_3 != 0) {
+  if (_MaxCount != 0) {
     do {
-      bVar1 = *param_1;
+      bVar1 = *_Str1;
       uVar3 = (uint)bVar1;
-      param_1 = param_1 + 1;
+      _Str1 = _Str1 + 1;
       if (bVar1 - 0x41 < 0x1a) {
         uVar3 = bVar1 + 0x20;
       }
-      bVar1 = *param_2;
+      bVar1 = *_Str2;
       uVar2 = (uint)bVar1;
-      param_2 = param_2 + 1;
+      _Str2 = _Str2 + 1;
       if (bVar1 - 0x41 < 0x1a) {
         uVar2 = bVar1 + 0x20;
       }
-      param_3 = param_3 - 1;
-    } while (((param_3 != 0) && (uVar3 != 0)) && (uVar3 == uVar2));
+      _MaxCount = _MaxCount - 1;
+    } while (((_MaxCount != 0) && (uVar3 != 0)) && (uVar3 == uVar2));
     return uVar3 - uVar2;
   }
   return 0;
@@ -77,23 +89,28 @@ int __cdecl __ascii_strnicmp(char *param_1,char *param_2,ulong64 param_3)
 
 // 1403D46B4  _strnicmp  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/strnicmp.c:125)
 
-int __cdecl _strnicmp(char *param_1,char *param_2,ulong64 param_3)
+/* Library Function - Single Match
+    _strnicmp
+   
+   Library: Visual Studio 2012 Release */
+
+int __cdecl _strnicmp(char *_Str1,char *_Str2,size_t _MaxCount)
 
 {
   int iVar1;
-  int *piVar2;
+  ulong *puVar2;
   
-  if (__locale_changed != 0) {
-    iVar1 = _strnicmp_l(param_1,param_2,param_3,(localeinfo_struct *)0x0);
+  if (DAT_145897150 != 0) {
+    iVar1 = _strnicmp_l(_Str1,_Str2,_MaxCount,(_locale_t)0x0);
     return iVar1;
   }
-  if (((param_1 != (char *)0x0) && (param_2 != (char *)0x0)) && (param_3 < 0x80000000)) {
-    iVar1 = __ascii_strnicmp(param_1,param_2,param_3);
+  if (((_Str1 != (char *)0x0) && (_Str2 != (char *)0x0)) && (_MaxCount < 0x80000000)) {
+    iVar1 = __ascii_strnicmp(_Str1,_Str2,_MaxCount);
     return iVar1;
   }
-  piVar2 = _errno();
-  *piVar2 = 0x16;
-  _invalid_parameter_noinfo();
+  puVar2 = __doserrno();
+  *puVar2 = 0x16;
+  FUN_1403b7960();
   return 0x7fffffff;
 }
 

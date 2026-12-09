@@ -2,46 +2,51 @@
 
 // 1403D4E54  wcstoxl  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/wcstol.c:81)
 
+/* Library Function - Single Match
+    unsigned long __cdecl wcstoxl(wchar_t const * __ptr64,wchar_t const * __ptr64 * __ptr64,int,int)
+   
+   Library: Visual Studio 2012 Release */
+
 ulong __cdecl wcstoxl(wchar_t *param_1,wchar_t **param_2,int param_3,int param_4)
 
 {
   wchar_t *pwVar1;
   int iVar2;
   uint uVar3;
-  int *piVar4;
+  ulong *puVar4;
   wchar_t *pwVar5;
-  wchar_t wVar6;
-  ulong uVar7;
-  uint uVar8;
+  wchar_t _C;
+  ulong uVar6;
+  uint uVar7;
   
   if (param_2 != (wchar_t **)0x0) {
     *param_2 = param_1;
   }
   if ((param_1 == (wchar_t *)0x0) || ((param_3 != 0 && (0x22 < param_3 - 2U)))) {
-    piVar4 = _errno();
-    *piVar4 = 0x16;
-    _invalid_parameter_noinfo();
+    puVar4 = __doserrno();
+    *puVar4 = 0x16;
+    FUN_1403b7960();
     return 0;
   }
-  wVar6 = *param_1;
-  uVar7 = 0;
+  _C = *param_1;
+  uVar6 = 0;
   pwVar1 = param_1;
   while( true ) {
     pwVar5 = pwVar1 + 1;
-    iVar2 = iswctype(wVar6,8);
+    iVar2 = iswctype(_C,8);
     if (iVar2 == 0) break;
-    wVar6 = *pwVar5;
+    _C = *pwVar5;
     pwVar1 = pwVar5;
   }
-  if (wVar6 == L'-') {
+  if (_C == L'-') {
     param_4 = param_4 | 2;
 LAB_1403d4ede:
-    wVar6 = *pwVar5;
+    _C = *pwVar5;
     pwVar5 = pwVar1 + 2;
   }
-  else if (wVar6 == L'+') goto LAB_1403d4ede;
+  else if (_C == L'+') goto LAB_1403d4ede;
   if (param_3 == 0) {
-    iVar2 = _wchartodigit(wVar6);
+    iVar2 = _wchartodigit(_C);
     if (iVar2 != 0) {
       param_3 = 10;
       goto LAB_1403d4f46;
@@ -52,76 +57,74 @@ LAB_1403d4ede:
     }
     param_3 = 0x10;
   }
-  if (((param_3 == 0x10) && (iVar2 = _wchartodigit(wVar6), iVar2 == 0)) &&
+  if (((param_3 == 0x10) && (iVar2 = _wchartodigit(_C), iVar2 == 0)) &&
      ((*pwVar5 + L'ﾨ' & 0xffdfU) == 0)) {
-    wVar6 = pwVar5[1];
+    _C = pwVar5[1];
     pwVar5 = pwVar5 + 2;
   }
 LAB_1403d4f46:
   do {
-    uVar3 = _wchartodigit(wVar6);
+    uVar3 = _wchartodigit(_C);
     if (uVar3 == 0xffffffff) {
-      if ((0x19 < (ushort)(wVar6 + L'﾿')) && (0x19 < (ushort)(wVar6 + L'ﾟ'))) {
+      if ((0x19 < (ushort)(_C + L'﾿')) && (0x19 < (ushort)(_C + L'ﾟ'))) {
 LAB_1403d4fa1:
         pwVar5 = pwVar5 + -1;
         if ((param_4 & 8U) == 0) {
           if (param_2 != (wchar_t **)0x0) {
             pwVar5 = param_1;
           }
-          uVar7 = 0;
+          uVar6 = 0;
         }
         else if (((param_4 & 4U) != 0) ||
                 (((param_4 & 1U) == 0 &&
-                 ((((param_4 & 2U) != 0 && (0x80000000 < uVar7)) ||
-                  (((param_4 & 2U) == 0 && (0x7fffffff < uVar7)))))))) {
-          piVar4 = _errno();
-          *piVar4 = 0x22;
+                 ((((param_4 & 2U) != 0 && (0x80000000 < uVar6)) ||
+                  (((param_4 & 2U) == 0 && (0x7fffffff < uVar6)))))))) {
+          puVar4 = __doserrno();
+          *puVar4 = 0x22;
           if ((param_4 & 1U) == 0) {
-            uVar7 = ((param_4 & 2U) != 0) + 0x7fffffff;
+            uVar6 = ((param_4 & 2U) != 0) + 0x7fffffff;
           }
           else {
-            uVar7 = 0xffffffff;
+            uVar6 = 0xffffffff;
           }
         }
         if (param_2 != (wchar_t **)0x0) {
           *param_2 = pwVar5;
         }
         if ((param_4 & 2U) != 0) {
-          uVar7 = -uVar7;
+          uVar6 = -uVar6;
         }
-        return uVar7;
+        return uVar6;
       }
-      uVar3 = (uint)(ushort)wVar6;
-      if ((ushort)(wVar6 + L'ﾟ') < 0x1a) {
-        uVar3 = (ushort)wVar6 - 0x20;
+      uVar3 = (uint)(ushort)_C;
+      if ((ushort)(_C + L'ﾟ') < 0x1a) {
+        uVar3 = (ushort)_C - 0x20;
       }
       uVar3 = uVar3 - 0x37;
     }
     if ((uint)param_3 <= uVar3) goto LAB_1403d4fa1;
-    uVar8 = (uint)(0xffffffff / (ulonglong)(uint)param_3);
-    if ((uVar7 < uVar8) ||
-       ((uVar7 == uVar8 && (uVar3 <= (uint)(0xffffffff % (ulonglong)(uint)param_3))))) {
-      uVar7 = uVar7 * param_3 + uVar3;
+    uVar7 = (uint)(0xffffffff / (ulonglong)(uint)param_3);
+    if ((uVar6 < uVar7) ||
+       ((uVar6 == uVar7 && (uVar3 <= (uint)(0xffffffff % (ulonglong)(uint)param_3))))) {
+      uVar6 = uVar6 * param_3 + uVar3;
       param_4 = param_4 | 8;
     }
     else {
       param_4 = param_4 | 0xc;
       if (param_2 == (wchar_t **)0x0) goto LAB_1403d4fa1;
     }
-    wVar6 = *pwVar5;
+    _C = *pwVar5;
     pwVar5 = pwVar5 + 1;
   } while( true );
 }
 
 
-// 1403D503C  wcstol  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/wcstol.c:214)
+// 1403D503C  FUN_1403d503c  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/wcstol.c:214)
 
-long __cdecl wcstol(wchar_t *param_1,wchar_t **param_2,int param_3)
+void FUN_1403d503c(wchar_t *param_1,wchar_t **param_2,int param_3)
 
 {
-  ulong uVar1;
-  
-  uVar1 = wcstoxl(param_1,param_2,param_3,0);
-  return uVar1;
+  wcstoxl(param_1,param_2,param_3,0);
+  return;
 }
 

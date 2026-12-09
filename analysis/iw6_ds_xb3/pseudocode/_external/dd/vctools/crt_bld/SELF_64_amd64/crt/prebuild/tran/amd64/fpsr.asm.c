@@ -2,40 +2,40 @@
 
 // 1403CB760  _get_fpsr  (line unknown)
 
-void __cdecl _get_fpsr(void)
+/* Library Function - Single Match
+    _get_fpsr
+   
+   Libraries: Visual Studio 2010 Release, Visual Studio 2012 Release, Visual Studio 2015 Release,
+   Visual Studio 2019 Release */
+
+undefined4 _get_fpsr(void)
 
 {
-  return;
+  return MXCSR;
 }
 
 
-// 1403CB770  _set_fpsr  (line unknown)
+// 1403CB770  FUN_1403cb770  (line unknown)
 
-void __cdecl _set_fpsr(void)
+void FUN_1403cb770(undefined4 param_1)
 
 {
-  undefined4 in_ECX;
-  
-  MXCSR = in_ECX;
+  MXCSR = param_1;
   return;
 }
 
 
 // 1403CB77A  _fclrf  (line unknown)
 
-void __cdecl _fclrf(void)
+/* Library Function - Single Match
+    _fclrf
+   
+   Library: Visual Studio */
+
+void _fclrf(void)
 
 {
   MXCSR = MXCSR & 0xffffffc0;
-  return;
-}
-
-
-// 1403CB78E  _frnd  (line unknown)
-
-void __cdecl _frnd(void)
-
-{
   return;
 }
 

@@ -2,82 +2,87 @@
 
 // 1403D49C8  _chsize_nolock  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/chsize.c:81)
 
-int __cdecl _chsize_nolock(int param_1,long64 param_2)
+/* Library Function - Single Match
+    _chsize_nolock
+   
+   Library: Visual Studio 2012 Release */
+
+int __cdecl _chsize_nolock(int _FileHandle,longlong _Size)
 
 {
+  int _Mode;
   int iVar1;
-  int iVar2;
-  BOOL BVar3;
-  DWORD DVar4;
-  long64 lVar5;
-  long64 lVar6;
-  HANDLE pvVar7;
+  BOOL BVar2;
+  DWORD DVar3;
+  longlong _Offset;
+  longlong lVar4;
+  HANDLE pvVar5;
   LPVOID lpMem;
-  int *piVar8;
-  ulong *puVar9;
-  longlong lVar10;
-  longlong lVar11;
-  uint uVar12;
+  ulong *puVar6;
+  longlong lVar7;
+  ulonglong uVar8;
+  ulonglong uVar9;
   
-  lVar11 = 0;
-  lVar5 = _lseeki64_nolock(param_1,0,1);
-  if ((lVar5 == -1) || (lVar6 = _lseeki64_nolock(param_1,0,2), lVar6 == -1)) goto LAB_1403d4a50;
-  lVar10 = param_2 - lVar6;
-  if (lVar10 < 1) {
-    if (lVar10 < 0) {
-      lVar6 = _lseeki64_nolock(param_1,param_2,0);
-      if (lVar6 == -1) goto LAB_1403d4a50;
-      pvVar7 = (HANDLE)_get_osfhandle(param_1);
-      BVar3 = SetEndOfFile(pvVar7);
-      if (BVar3 == 0) {
-        piVar8 = _errno();
-        *piVar8 = 0xd;
-        puVar9 = __doserrno();
-        DVar4 = GetLastError();
-        *puVar9 = DVar4;
-        lVar11 = -1;
+  lVar7 = 0;
+  _Offset = _lseeki64_nolock(_FileHandle,0,1);
+  if ((_Offset == -1) || (lVar4 = _lseeki64_nolock(_FileHandle,0,2), lVar4 == -1))
+  goto LAB_1403d4a50;
+  uVar8 = _Size - lVar4;
+  if ((longlong)uVar8 < 1) {
+    if ((longlong)uVar8 < 0) {
+      lVar7 = _lseeki64_nolock(_FileHandle,_Size,0);
+      if (lVar7 == -1) goto LAB_1403d4a50;
+      pvVar5 = (HANDLE)_get_osfhandle(_FileHandle);
+      BVar2 = SetEndOfFile(pvVar5);
+      if (BVar2 == 0) {
+        puVar6 = __doserrno();
+        *puVar6 = 0xd;
+        puVar6 = __doserrno();
+        DVar3 = GetLastError();
+        *puVar6 = DVar3;
+        lVar7 = -1;
         goto LAB_1403d4b38;
       }
     }
   }
   else {
-    pvVar7 = GetProcessHeap();
-    lpMem = HeapAlloc(pvVar7,8,0x1000);
+    pvVar5 = GetProcessHeap();
+    lpMem = HeapAlloc(pvVar5,8,0x1000);
     if (lpMem == (LPVOID)0x0) {
-      piVar8 = _errno();
-      *piVar8 = 0xc;
+      puVar6 = __doserrno();
+      *puVar6 = 0xc;
       goto LAB_1403d4a50;
     }
-    iVar1 = _setmode_nolock(param_1,0x8000);
+    _Mode = _setmode_nolock(_FileHandle,0x8000);
     do {
-      uVar12 = (uint)lVar10;
-      if (0xfff < lVar10) {
-        uVar12 = 0x1000;
+      uVar9 = uVar8 & 0xffffffff;
+      if (0xfff < (longlong)uVar8) {
+        uVar9 = 0x1000;
       }
-      iVar2 = _write_nolock(param_1,lpMem,uVar12);
-      if (iVar2 == -1) {
-        puVar9 = __doserrno();
-        if (*puVar9 == 5) {
-          piVar8 = _errno();
-          *piVar8 = 0xd;
+      iVar1 = FUN_1403c3818(_FileHandle,lpMem,uVar9);
+      if (iVar1 == -1) {
+        puVar6 = __doserrno();
+        if (*puVar6 == 5) {
+          puVar6 = __doserrno();
+          *puVar6 = 0xd;
         }
-        lVar11 = -1;
+        lVar7 = -1;
         break;
       }
-      lVar10 = lVar10 - iVar2;
-    } while (0 < lVar10);
-    _setmode_nolock(param_1,iVar1);
-    pvVar7 = GetProcessHeap();
-    HeapFree(pvVar7,0,lpMem);
+      uVar8 = uVar8 - (longlong)iVar1;
+    } while (0 < (longlong)uVar8);
+    _setmode_nolock(_FileHandle,_Mode);
+    pvVar5 = GetProcessHeap();
+    HeapFree(pvVar5,0,lpMem);
 LAB_1403d4b38:
-    if (lVar11 == -1) goto LAB_1403d4a50;
+    if (lVar7 == -1) goto LAB_1403d4a50;
   }
-  lVar5 = _lseeki64_nolock(param_1,lVar5,0);
-  if (lVar5 != -1) {
+  lVar7 = _lseeki64_nolock(_FileHandle,_Offset,0);
+  if (lVar7 != -1) {
     return 0;
   }
 LAB_1403d4a50:
-  piVar8 = _errno();
-  return *piVar8;
+  puVar6 = __doserrno();
+  return *puVar6;
 }
 

@@ -3,8 +3,12 @@
 // 1403CBC08  _ld12tod  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/include/intrncvt.inl:611)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
+/* Library Function - Single Match
+    _ld12tod
+   
+   Library: Visual Studio 2012 Release */
 
-INTRNCVT_STATUS __cdecl _ld12tod(_LDBL12 *param_1,_CRT_DOUBLE *param_2)
+INTRNCVT_STATUS _ld12tod(_LDBL12 *_Ifp,_CRT_DOUBLE *_D)
 
 {
   uint uVar1;
@@ -38,14 +42,14 @@ INTRNCVT_STATUS __cdecl _ld12tod(_LDBL12 *param_1,_CRT_DOUBLE *param_2)
   uint local_40 [4];
   ulonglong local_30;
   
-  local_30 = __security_cookie ^ (ulonglong)auStack_88;
+  local_30 = DAT_1405f3a30 ^ (ulonglong)auStack_88;
   uVar2 = 0;
   IVar7 = INTRNCVT_OK;
-  local_64 = *(ushort *)(param_1->ld12 + 10) & 0x8000;
-  local_50 = (uint)*(ushort *)param_1->ld12 << 0x10;
-  local_48 = *(uint *)(param_1->ld12 + 6);
-  uVar9 = *(ushort *)(param_1->ld12 + 10) & 0x7fff;
-  uStack_44 = *(undefined4 *)(param_1->ld12 + 2);
+  local_64 = *(ushort *)(_Ifp->ld12 + 10) & 0x8000;
+  local_50 = (uint)*(ushort *)_Ifp->ld12 << 0x10;
+  local_48 = *(uint *)(_Ifp->ld12 + 6);
+  uVar9 = *(ushort *)(_Ifp->ld12 + 10) & 0x7fff;
+  uStack_44 = *(undefined4 *)(_Ifp->ld12 + 2);
   iVar10 = uVar9 - 0x3fff;
   local_40[0] = local_48;
   local_40[1] = uStack_44;
@@ -66,9 +70,9 @@ INTRNCVT_STATUS __cdecl _ld12tod(_LDBL12 *param_1,_CRT_DOUBLE *param_2)
     } while ((longlong)uVar2 < 3);
   }
   else {
-    local_60 = DoubleFormat.precision + -1;
-    uVar6 = DoubleFormat.precision >> 0x1f & 0x1f;
-    uVar1 = DoubleFormat.precision + uVar6;
+    local_60 = DAT_1405f4fe8 + -1;
+    uVar6 = DAT_1405f4fe8 >> 0x1f & 0x1f;
+    uVar1 = DAT_1405f4fe8 + uVar6;
     iVar16 = (int)uVar1 >> 5;
     local_4c = 0x1f - ((uVar1 & 0x1f) - uVar6);
     IVar18 = INTRNCVT_OK;
@@ -107,30 +111,31 @@ LAB_1403cbd28:
       }
     }
     local_40[iVar16] = local_40[iVar16] & -1 << ((byte)local_4c & 0x1f);
+    lVar3 = (longlong)(iVar16 + 1);
     local_68 = iVar10;
-    local_58 = param_2;
-    if (iVar16 + 1 < 3) {
-      memset();
+    local_58 = _D;
+    if (lVar3 < 3) {
+      FUN_1403a94c0(local_40 + lVar3,0,(3 - lVar3) * 4);
     }
     if (IVar18 != INTRNCVT_OK) {
       iVar10 = uVar9 - 0x3ffe;
     }
-    param_2 = local_58;
-    if (iVar10 < DoubleFormat.min_exp - DoubleFormat.precision) {
+    _D = local_58;
+    if (iVar10 < DAT_1405f4fe4 - DAT_1405f4fe8) {
       local_40[0] = 0;
       local_40[1] = 0;
       IVar13 = IVar7;
       IVar7 = INTRNCVT_UNDERFLOW;
     }
-    else if (DoubleFormat.min_exp < iVar10) {
-      uVar9 = DoubleFormat.exp_width >> 0x1f & 0x1f;
-      iVar16 = DoubleFormat.exp_width + uVar9;
+    else if (DAT_1405f4fe4 < iVar10) {
+      uVar9 = DAT_1405f4fec >> 0x1f & 0x1f;
+      iVar16 = DAT_1405f4fec + uVar9;
       bVar4 = ((byte)iVar16 & 0x1f) - (char)uVar9;
       iVar16 = iVar16 >> 5;
       uVar9 = ~(-1 << (bVar4 & 0x1f));
-      if (iVar10 < DoubleFormat.max_exp) {
+      if (iVar10 < DAT_1405f4fe0) {
         local_40[0] = local_40[0] & 0x7fffffff;
-        IVar13 = DoubleFormat.bias + iVar10;
+        IVar13 = DAT_1405f4ff4 + iVar10;
         puVar14 = local_40;
         do {
           uVar1 = *puVar14;
@@ -173,7 +178,7 @@ LAB_1403cbd28:
           }
           lVar17 = lVar17 + -1;
         } while (-1 < lVar17);
-        IVar13 = DoubleFormat.bias + DoubleFormat.max_exp;
+        IVar13 = DAT_1405f4ff4 + DAT_1405f4fe0;
         IVar7 = INTRNCVT_OVERFLOW;
       }
     }
@@ -181,9 +186,9 @@ LAB_1403cbd28:
       local_40[0] = local_48;
       local_40[1] = uStack_44;
       local_40[2] = local_50;
-      uVar9 = DoubleFormat.min_exp - local_68 >> 0x1f & 0x1f;
+      uVar9 = DAT_1405f4fe4 - local_68 >> 0x1f & 0x1f;
       puVar14 = local_40;
-      iVar10 = (DoubleFormat.min_exp - local_68) + uVar9;
+      iVar10 = (DAT_1405f4fe4 - local_68) + uVar9;
       bVar4 = ((byte)iVar10 & 0x1f) - (char)uVar9;
       uVar5 = uVar2;
       do {
@@ -243,12 +248,13 @@ LAB_1403cbefe:
         }
       }
       local_40[iVar10] = local_40[iVar10] & -1 << (bVar4 & 0x1f);
-      if (iVar10 + 1 < 3) {
-        memset();
+      lVar3 = (longlong)(iVar10 + 1);
+      if (lVar3 < 3) {
+        FUN_1403a94c0(local_40 + lVar3,0,(3 - lVar3) * 4);
       }
       puVar14 = local_40;
-      uVar9 = DoubleFormat.exp_width + 1 >> 0x1f & 0x1f;
-      iVar10 = DoubleFormat.exp_width + 1 + uVar9;
+      uVar9 = DAT_1405f4fec + 1 >> 0x1f & 0x1f;
+      iVar10 = DAT_1405f4fec + 1 + uVar9;
       bVar4 = ((byte)iVar10 & 0x1f) - (char)uVar9;
       do {
         uVar9 = *puVar14;
@@ -268,18 +274,18 @@ LAB_1403cbefe:
         lVar17 = lVar17 + -1;
       } while (-1 < lVar17);
       IVar13 = INTRNCVT_OK;
-      param_2 = local_58;
+      _D = local_58;
       IVar7 = INTRNCVT_UNDERFLOW;
     }
   }
-  local_40[0] = IVar13 << (0x1fU - (char)DoubleFormat.exp_width & 0x1f) |
-                -(uint)(local_64 != 0) & 0x80000000 | local_40[0];
-  if (DoubleFormat.format_width == 0x40) {
-    *(uint *)((longlong)&param_2->x + 4) = local_40[0];
-    *(uint *)&param_2->x = local_40[1];
+  local_40[0] = IVar13 << (0x1fU - (char)DAT_1405f4fec & 0x1f) | -(uint)(local_64 != 0) & 0x80000000
+                | local_40[0];
+  if (DAT_1405f4ff0 == 0x40) {
+    *(uint *)((longlong)&_D->x + 4) = local_40[0];
+    *(uint *)&_D->x = local_40[1];
   }
-  else if (DoubleFormat.format_width == 0x20) {
-    *(uint *)&param_2->x = local_40[0];
+  else if (DAT_1405f4ff0 == 0x20) {
+    *(uint *)&_D->x = local_40[0];
   }
   return IVar7;
 }
@@ -288,8 +294,13 @@ LAB_1403cbefe:
 // 1403CC1B8  _ld12tof  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/include/intrncvt.inl:631)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
+/* Library Function - Multiple Matches With Different Base Names
+    _ld12tod
+    _ld12tof
+   
+   Library: Visual Studio 2012 Release */
 
-INTRNCVT_STATUS __cdecl _ld12tof(_LDBL12 *param_1,_CRT_FLOAT *param_2)
+INTRNCVT_STATUS _ld12tof(_LDBL12 *_Ifp,_CRT_FLOAT *_F)
 
 {
   uint uVar1;
@@ -326,14 +337,14 @@ INTRNCVT_STATUS __cdecl _ld12tof(_LDBL12 *param_1,_CRT_FLOAT *param_2)
   int local_38;
   ulonglong local_30;
   
-  local_30 = __security_cookie ^ (ulonglong)auStack_88;
+  local_30 = DAT_1405f3a30 ^ (ulonglong)auStack_88;
   uVar2 = 0;
   IVar7 = INTRNCVT_OK;
-  local_64 = *(ushort *)(param_1->ld12 + 10) & 0x8000;
-  local_50 = (uint)*(ushort *)param_1->ld12 << 0x10;
-  local_48 = *(uint *)(param_1->ld12 + 6);
-  uVar9 = *(ushort *)(param_1->ld12 + 10) & 0x7fff;
-  fStack_44 = *(float *)(param_1->ld12 + 2);
+  local_64 = *(ushort *)(_Ifp->ld12 + 10) & 0x8000;
+  local_50 = (uint)*(ushort *)_Ifp->ld12 << 0x10;
+  local_48 = *(uint *)(_Ifp->ld12 + 6);
+  uVar9 = *(ushort *)(_Ifp->ld12 + 10) & 0x7fff;
+  fStack_44 = *(float *)(_Ifp->ld12 + 2);
   iVar10 = uVar9 - 0x3fff;
   local_40 = local_48;
   fStack_3c = fStack_44;
@@ -354,9 +365,9 @@ INTRNCVT_STATUS __cdecl _ld12tof(_LDBL12 *param_1,_CRT_FLOAT *param_2)
     } while ((longlong)uVar2 < 3);
   }
   else {
-    local_60 = FloatFormat.precision + -1;
-    uVar6 = FloatFormat.precision >> 0x1f & 0x1f;
-    uVar1 = FloatFormat.precision + uVar6;
+    local_60 = DAT_1405f5000 + -1;
+    uVar6 = DAT_1405f5000 >> 0x1f & 0x1f;
+    uVar1 = DAT_1405f5000 + uVar6;
     iVar17 = (int)uVar1 >> 5;
     local_4c = 0x1f - ((uVar1 & 0x1f) - uVar6);
     IVar19 = INTRNCVT_OK;
@@ -395,30 +406,31 @@ LAB_1403cc2d8:
       }
     }
     (&local_40)[iVar17] = (&local_40)[iVar17] & -1 << ((byte)local_4c & 0x1f);
+    lVar3 = (longlong)(iVar17 + 1);
     local_68 = iVar10;
-    local_58 = param_2;
-    if (iVar17 + 1 < 3) {
-      memset();
+    local_58 = _F;
+    if (lVar3 < 3) {
+      FUN_1403a94c0(&local_40 + lVar3,0,(3 - lVar3) * 4);
     }
     if (IVar19 != INTRNCVT_OK) {
       iVar10 = uVar9 - 0x3ffe;
     }
-    param_2 = local_58;
-    if (iVar10 < FloatFormat.min_exp - FloatFormat.precision) {
+    _F = local_58;
+    if (iVar10 < DAT_1405f4ffc - DAT_1405f5000) {
       local_40 = 0;
       fStack_3c = 0.0;
       IVar13 = IVar7;
       IVar7 = INTRNCVT_UNDERFLOW;
     }
-    else if (FloatFormat.min_exp < iVar10) {
-      uVar9 = FloatFormat.exp_width >> 0x1f & 0x1f;
-      iVar17 = FloatFormat.exp_width + uVar9;
+    else if (DAT_1405f4ffc < iVar10) {
+      uVar9 = DAT_1405f5004 >> 0x1f & 0x1f;
+      iVar17 = DAT_1405f5004 + uVar9;
       bVar4 = ((byte)iVar17 & 0x1f) - (char)uVar9;
       iVar17 = iVar17 >> 5;
       uVar9 = ~(-1 << (bVar4 & 0x1f));
-      if (iVar10 < FloatFormat.max_exp) {
+      if (iVar10 < DAT_1405f4ff8) {
         local_40 = local_40 & 0x7fffffff;
-        IVar13 = FloatFormat.bias + iVar10;
+        IVar13 = DAT_1405f500c + iVar10;
         puVar15 = &local_40;
         do {
           uVar1 = *puVar15;
@@ -461,7 +473,7 @@ LAB_1403cc2d8:
           }
           lVar18 = lVar18 + -1;
         } while (-1 < lVar18);
-        IVar13 = FloatFormat.bias + FloatFormat.max_exp;
+        IVar13 = DAT_1405f500c + DAT_1405f4ff8;
         IVar7 = INTRNCVT_OVERFLOW;
       }
     }
@@ -469,9 +481,9 @@ LAB_1403cc2d8:
       local_40 = local_48;
       fStack_3c = fStack_44;
       local_38 = local_50;
-      uVar9 = FloatFormat.min_exp - local_68 >> 0x1f & 0x1f;
+      uVar9 = DAT_1405f4ffc - local_68 >> 0x1f & 0x1f;
       puVar15 = &local_40;
-      iVar10 = (FloatFormat.min_exp - local_68) + uVar9;
+      iVar10 = (DAT_1405f4ffc - local_68) + uVar9;
       bVar4 = ((byte)iVar10 & 0x1f) - (char)uVar9;
       uVar5 = uVar2;
       do {
@@ -531,12 +543,13 @@ LAB_1403cc4ae:
         }
       }
       (&local_40)[iVar10] = (&local_40)[iVar10] & -1 << (bVar4 & 0x1f);
-      if (iVar10 + 1 < 3) {
-        memset();
+      lVar3 = (longlong)(iVar10 + 1);
+      if (lVar3 < 3) {
+        FUN_1403a94c0(&local_40 + lVar3,0,(3 - lVar3) * 4);
       }
       puVar15 = &local_40;
-      uVar9 = FloatFormat.exp_width + 1 >> 0x1f & 0x1f;
-      iVar10 = FloatFormat.exp_width + 1 + uVar9;
+      uVar9 = DAT_1405f5004 + 1 >> 0x1f & 0x1f;
+      iVar10 = DAT_1405f5004 + 1 + uVar9;
       bVar4 = ((byte)iVar10 & 0x1f) - (char)uVar9;
       do {
         uVar9 = *puVar15;
@@ -556,18 +569,18 @@ LAB_1403cc4ae:
         lVar18 = lVar18 + -1;
       } while (-1 < lVar18);
       IVar13 = INTRNCVT_OK;
-      param_2 = local_58;
+      _F = local_58;
       IVar7 = INTRNCVT_UNDERFLOW;
     }
   }
-  fVar14 = (float)(IVar13 << (0x1fU - (char)FloatFormat.exp_width & 0x1f) |
+  fVar14 = (float)(IVar13 << (0x1fU - (char)DAT_1405f5004 & 0x1f) |
                    -(uint)(local_64 != 0) & 0x80000000 | local_40);
-  if (FloatFormat.format_width == 0x40) {
-    param_2[1].f = fVar14;
-    param_2->f = fStack_3c;
+  if (DAT_1405f5008 == 0x40) {
+    _F[1].f = fVar14;
+    _F->f = fStack_3c;
   }
-  else if (FloatFormat.format_width == 0x20) {
-    param_2->f = fVar14;
+  else if (DAT_1405f5008 == 0x20) {
+    _F->f = fVar14;
   }
   return IVar7;
 }

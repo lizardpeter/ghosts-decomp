@@ -7,7 +7,7 @@ undefined4 FUN_1403f0430(char *param_1,uint *param_2)
 {
   char cVar1;
   bool bVar2;
-  char *pcVar3;
+  longlong lVar3;
   uint uVar4;
   int iVar5;
   byte *pbVar6;
@@ -21,8 +21,8 @@ undefined4 FUN_1403f0430(char *param_1,uint *param_2)
   if (cVar1 != '\0') {
     do {
       param_1 = param_1 + 1;
-      pcVar3 = strchr("0123456789",(int)cVar1);
-      if (pcVar3 == (char *)0x0) {
+      lVar3 = FUN_1403aaf70("0123456789",(int)cVar1);
+      if (lVar3 == 0) {
         if (cVar1 != 0x2e) {
           return 0;
         }
@@ -37,7 +37,7 @@ undefined4 FUN_1403f0430(char *param_1,uint *param_2)
         *pbVar6 = 0;
       }
       else {
-        uVar4 = ((uint)*pbVar6 + (uint)*pbVar6 * 4) * 2 + -0x40544868 + (int)pcVar3;
+        uVar4 = ((uint)*pbVar6 + (uint)*pbVar6 * 4) * 2 + -0x40544868 + (int)lVar3;
         if (0xff < uVar4) {
           return 0;
         }
@@ -61,9 +61,9 @@ undefined4 FUN_1403f0430(char *param_1,uint *param_2)
 }
 
 
-// 1403F0500  Curl_inet_pton  (line unknown)
+// 1403F0500  FUN_1403f0500  (line unknown)
 
-undefined8 Curl_inet_pton(int param_1,undefined8 param_2,undefined8 param_3)
+undefined8 FUN_1403f0500(int param_1,undefined8 param_2,undefined8 param_3)
 
 {
   undefined8 uVar1;

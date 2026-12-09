@@ -26,7 +26,7 @@ LAB_1403eee10:
   1403EEE44  5F                   POP RDI
   1403EEE45  C3                   RET
 
-; 1403EEE50  Curl_output_digest  (line unknown)
+; 1403EEE50  FUN_1403eee50  (line unknown)
   1403EEE50  4053                 PUSH RBX
   1403EEE52  55                   PUSH RBP
   1403EEE53  56                   PUSH RSI
@@ -320,7 +320,7 @@ LAB_1403ef2b2:
   1403EF2D2  5B                   POP RBX
   1403EF2D3  C3                   RET
 
-; 1403EF2E0  Curl_digest_cleanup_one  (line unknown)
+; 1403EF2E0  FUN_1403ef2e0  (line unknown)
   1403EF2E0  48895C2408           MOV qword ptr [RSP + 0x8],RBX
   1403EF2E5  57                   PUSH RDI
   1403EF2E6  4883EC20             SUB RSP,0x20
@@ -370,7 +370,7 @@ LAB_1403ef35b:
   1403EF372  5F                   POP RDI
   1403EF373  C3                   RET
 
-; 1403EF380  Curl_digest_cleanup  (line unknown)
+; 1403EF380  FUN_1403ef380  (line unknown)
   1403EF380  4053                 PUSH RBX
   1403EF382  4883EC20             SUB RSP,0x20
   1403EF386  488BD9               MOV RBX,RCX
@@ -381,7 +381,7 @@ LAB_1403ef35b:
   1403EF3A0  5B                   POP RBX
   1403EF3A1  E93AFFFFFF           JMP 0x1403ef2e0
 
-; 1403EF3B0  Curl_input_digest  (line unknown)
+; 1403EF3B0  FUN_1403ef3b0  (line unknown)
   1403EF3B0  4053                 PUSH RBX
   1403EF3B2  55                   PUSH RBP
   1403EF3B3  57                   PUSH RDI

@@ -2,38 +2,44 @@
 
 // 1403C4384  memcpy_s  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/memcpy_s.c:47)
 
-int __cdecl memcpy_s(void *param_1,ulong64 param_2,void *param_3,ulong64 param_4)
+/* Library Function - Single Match
+    memcpy_s
+   
+   Libraries: Visual Studio 2010 Release, Visual Studio 2012 Release, Visual Studio 2015 Debug,
+   Visual Studio 2015 Release */
+
+errno_t __cdecl memcpy_s(void *_Dst,rsize_t _DstSize,void *_Src,rsize_t _MaxCount)
 
 {
-  int *piVar1;
-  int iVar2;
+  ulong *puVar1;
+  ulong uVar2;
   
-  if (param_4 == 0) {
+  if (_MaxCount == 0) {
 LAB_1403c43a1:
-    iVar2 = 0;
+    uVar2 = 0;
   }
   else {
-    if (param_1 == (void *)0x0) {
+    if (_Dst == (void *)0x0) {
 LAB_1403c43aa:
-      piVar1 = _errno();
-      iVar2 = 0x16;
+      puVar1 = __doserrno();
+      uVar2 = 0x16;
     }
     else {
-      if ((param_3 != (void *)0x0) && (param_4 <= param_2)) {
-        memcpy();
+      if ((_Src != (void *)0x0) && (_MaxCount <= _DstSize)) {
+        memcpy(_Dst,_Src,_MaxCount);
         goto LAB_1403c43a1;
       }
-      memset();
-      if (param_3 == (void *)0x0) goto LAB_1403c43aa;
-      if (param_4 <= param_2) {
+      FUN_1403a94c0(_Dst,0,_DstSize);
+      if (_Src == (void *)0x0) goto LAB_1403c43aa;
+      if (_MaxCount <= _DstSize) {
         return 0x16;
       }
-      piVar1 = _errno();
-      iVar2 = 0x22;
+      puVar1 = __doserrno();
+      uVar2 = 0x22;
     }
-    *piVar1 = iVar2;
-    _invalid_parameter_noinfo();
+    *puVar1 = uVar2;
+    FUN_1403b7960();
   }
-  return iVar2;
+  return uVar2;
 }
 

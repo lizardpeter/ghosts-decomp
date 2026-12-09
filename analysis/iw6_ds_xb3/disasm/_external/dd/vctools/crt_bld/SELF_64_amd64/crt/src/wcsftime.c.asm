@@ -127,7 +127,7 @@ LAB_1403c799d:
   1403C79BC  5D                   POP RBP
   1403C79BD  C3                   RET
 
-; 1403C6C04  _W_expandtime  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/wcsftime.c:450)
+; 1403C6C04  FUN_1403c6c04  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/wcsftime.c:450)
   1403C6C04  488BC4               MOV RAX,RSP
   1403C6C07  48895808             MOV qword ptr [RAX + 0x8],RBX
   1403C6C0B  48896810             MOV qword ptr [RAX + 0x10],RBP

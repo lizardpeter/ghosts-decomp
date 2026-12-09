@@ -2,41 +2,45 @@
 
 // 1403CB6A8  _calloc_impl  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/calloc_impl.c:21)
 
-void * __cdecl _calloc_impl(ulong64 param_1,ulong64 param_2,int *param_3)
+/* Library Function - Single Match
+    _calloc_impl
+   
+   Library: Visual Studio 2012 Release */
+
+LPVOID _calloc_impl(ulonglong param_1,ulonglong param_2,undefined4 *param_3)
 
 {
   int iVar1;
-  int *piVar2;
+  ulong *puVar2;
   LPVOID pvVar3;
-  ulonglong dwBytes;
   
   if ((param_1 == 0) || (param_2 <= 0xffffffffffffffe0 / param_1)) {
-    dwBytes = param_2 * param_1;
-    if (dwBytes == 0) {
-      dwBytes = 1;
+    param_2 = param_2 * param_1;
+    if (param_2 == 0) {
+      param_2 = 1;
     }
     do {
-      if ((dwBytes < 0xffffffffffffffe1) &&
-         (pvVar3 = HeapAlloc(_crtheap,8,dwBytes), pvVar3 != (LPVOID)0x0)) {
+      if ((param_2 < 0xffffffffffffffe1) &&
+         (pvVar3 = HeapAlloc(DAT_145897a30,8,param_2), pvVar3 != (LPVOID)0x0)) {
         return pvVar3;
       }
-      if (_newmode == 0) {
-        if (param_3 == (int *)0x0) {
-          return (void *)0x0;
+      if (DAT_145897d0c == 0) {
+        if (param_3 == (undefined4 *)0x0) {
+          return (LPVOID)0x0;
         }
         *param_3 = 0xc;
-        return (void *)0x0;
+        return (LPVOID)0x0;
       }
-      iVar1 = _callnewh(dwBytes);
+      iVar1 = _callnewh(param_2);
     } while (iVar1 != 0);
-    if (param_3 != (int *)0x0) {
+    if (param_3 != (undefined4 *)0x0) {
       *param_3 = 0xc;
     }
   }
   else {
-    piVar2 = _errno();
-    *piVar2 = 0xc;
+    puVar2 = __doserrno();
+    *puVar2 = 0xc;
   }
-  return (void *)0x0;
+  return (LPVOID)0x0;
 }
 

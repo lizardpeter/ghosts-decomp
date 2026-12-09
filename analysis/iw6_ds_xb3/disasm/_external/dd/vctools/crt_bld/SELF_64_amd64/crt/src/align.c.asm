@@ -41,7 +41,7 @@ LAB_1403ad8a6:
   1403AD8AA  5B                   POP RBX
   1403AD8AB  C3                   RET
 
-; 1403AD81C  _aligned_free  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/align.c:459)
+; 1403AD81C  FUN_1403ad81c  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/align.c:459)
   1403AD81C  4883EC28             SUB RSP,0x28
   1403AD820  4885C9               TEST RCX,RCX
   1403AD823  740D                 JZ 0x1403ad832

@@ -134,7 +134,7 @@ LAB_1403f1c49:
   1403F1C59  4881C4D8000000       ADD RSP,0xd8
   1403F1C60  C3                   RET
 
-; 1403F1C70  RAND_poll  (line unknown)
+; 1403F1C70  FUN_1403f1c70  (line unknown)
   1403F1C70  48895C2408           MOV qword ptr [RSP + 0x8],RBX
   1403F1C75  4889742410           MOV qword ptr [RSP + 0x10],RSI
   1403F1C7A  48897C2418           MOV qword ptr [RSP + 0x18],RDI
@@ -709,7 +709,7 @@ LAB_1403f2590:
   1403F2617  415D                 POP R13
   1403F2619  C3                   RET
 
-; 1403F2620  RAND_screen  (line unknown)
+; 1403F2620  FUN_1403f2620  (line unknown)
   1403F2620  B828000000           MOV EAX,0x28
   1403F2625  E8E689FBFF           CALL 0x1403ab010
   1403F262A  482BE0               SUB RSP,RAX

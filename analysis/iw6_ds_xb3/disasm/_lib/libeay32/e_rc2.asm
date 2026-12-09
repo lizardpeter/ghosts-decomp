@@ -110,7 +110,7 @@ LAB_140473924:
   140473983  5B                   POP RBX
   140473984  C3                   RET
 
-; 140473990  EVP_rc2_cbc  (line unknown)
+; 140473990  FUN_140473990  (line unknown)
   140473990  488D05B9051000       LEA RAX,[0x140573f50]
   140473997  C3                   RET
 

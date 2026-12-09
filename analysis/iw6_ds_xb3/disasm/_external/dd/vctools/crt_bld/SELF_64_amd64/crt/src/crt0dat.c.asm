@@ -53,12 +53,12 @@ LAB_1403aba4c:
   1403ABA55  5F                   POP RDI
   1403ABA56  C3                   RET
 
-; 1403ABCD0  exit  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/crt0dat.c:394)
+; 1403ABCD0  FUN_1403abcd0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/crt0dat.c:394)
   1403ABCD0  4533C0               XOR R8D,R8D
   1403ABCD3  33D2                 XOR EDX,EDX
   1403ABCD5  E95EFEFFFF           JMP 0x1403abb38
 
-; 1403ABA58  _exit  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/crt0dat.c:402)
+; 1403ABA58  FUN_1403aba58  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/crt0dat.c:402)
   1403ABA58  4533C0               XOR R8D,R8D
   1403ABA5B  418D5001             LEA EDX,[R8 + 0x1]
   1403ABA5F  E9D4000000           JMP 0x1403abb38
@@ -68,12 +68,6 @@ LAB_1403aba4c:
   1403AB99A  33C9                 XOR ECX,ECX
   1403AB99C  448D4201             LEA R8D,[RDX + 0x1]
   1403AB9A0  E993010000           JMP 0x1403abb38
-
-; 1403AB988  _c_exit  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/crt0dat.c:416)
-  1403AB988  BA01000000           MOV EDX,0x1
-  1403AB98D  33C9                 XOR ECX,ECX
-  1403AB98F  448BC2               MOV R8D,EDX
-  1403AB992  E9A1010000           JMP 0x1403abb38
 
 ; 1403AB960  _amsg_exit  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/crt0dat.c:441)
   1403AB960  4053                 PUSH RBX
@@ -199,7 +193,7 @@ LAB_1403abcb5:
   1403ABCCB  5F                   POP RDI
   1403ABCCC  C3                   RET
 
-; 140480B02  doexit$fin$0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/crt0dat.c:626)
+; 140480B02  FUN_140480b02  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/crt0dat.c:626)
   140480B02  4055                 PUSH RBP
   140480B04  4883EC20             SUB RSP,0x20
   140480B08  488BEA               MOV RBP,RDX
@@ -243,15 +237,15 @@ LAB_1403ab93f:
   1403AB955  8BCB                 MOV ECX,EBX
   1403AB957  FF159B8B0E00         CALL qword ptr [0x1404944f8]
 
-; 1403ABB20  _lockexit  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/crt0dat.c:775)
+; 1403ABB20  FUN_1403abb20  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/crt0dat.c:775)
   1403ABB20  B908000000           MOV ECX,0x8
   1403ABB25  E98A4A0100           JMP 0x1403c05b4
 
-; 1403ABB2C  _unlockexit  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/crt0dat.c:801)
+; 1403ABB2C  FUN_1403abb2c  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/crt0dat.c:801)
   1403ABB2C  B908000000           MOV ECX,0x8
   1403ABB31  E9664C0100           JMP 0x1403c079c
 
-; 1403ABA64  _init_pointers  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/crt0dat.c:826)
+; 1403ABA64  FUN_1403aba64  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/crt0dat.c:826)
   1403ABA64  4053                 PUSH RBX
   1403ABA66  4883EC20             SUB RSP,0x20
   1403ABA6A  33C9                 XOR ECX,ECX

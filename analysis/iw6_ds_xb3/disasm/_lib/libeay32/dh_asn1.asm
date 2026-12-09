@@ -32,7 +32,7 @@ LAB_140430fbb:
   140430FC4  5B                   POP RBX
   140430FC5  C3                   RET
 
-; 140430FD0  d2i_DHparams  (line unknown)
+; 140430FD0  FUN_140430fd0  (line unknown)
   140430FD0  B828000000           MOV EAX,0x28
   140430FD5  E836A0F7FF           CALL 0x1403ab010
   140430FDA  482BE0               SUB RSP,RAX
@@ -40,7 +40,7 @@ LAB_140430fbb:
   140430FE4  4883C428             ADD RSP,0x28
   140430FE8  E9C397FDFF           JMP 0x14040a7b0
 
-; 140430FF0  i2d_DHparams  (line unknown)
+; 140430FF0  FUN_140430ff0  (line unknown)
   140430FF0  B828000000           MOV EAX,0x28
   140430FF5  E816A0F7FF           CALL 0x1403ab010
   140430FFA  482BE0               SUB RSP,RAX

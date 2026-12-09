@@ -15,7 +15,7 @@
   140470E10  5B                   POP RBX
   140470E11  C3                   RET
 
-; 140481BD3  _getch$fin$0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/getch.c:243)
+; 140481BD3  FUN_140481bd3  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/getch.c:243)
   140481BD3  4055                 PUSH RBP
   140481BD5  4883EC20             SUB RSP,0x20
   140481BD9  488BEA               MOV RBP,RDX

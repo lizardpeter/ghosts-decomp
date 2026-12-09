@@ -13,16 +13,16 @@ bool FUN_1403d85e0(longlong param_1,longlong param_2)
     }
   }
   else if (param_2 != 0) {
-    iVar1 = Curl_raw_equal();
+    iVar1 = FUN_1403e8c20();
     return iVar1 != 0;
   }
   return false;
 }
 
 
-// 1403D8610  Curl_ssl_config_matches  (line unknown)
+// 1403D8610  FUN_1403d8610  (line unknown)
 
-undefined8 Curl_ssl_config_matches(int *param_1,int *param_2)
+undefined8 FUN_1403d8610(int *param_1,int *param_2)
 
 {
   char cVar1;
@@ -49,9 +49,9 @@ undefined8 Curl_ssl_config_matches(int *param_1,int *param_2)
 }
 
 
-// 1403D86B0  Curl_clone_ssl_config  (line unknown)
+// 1403D86B0  FUN_1403d86b0  (line unknown)
 
-undefined8 Curl_clone_ssl_config(undefined4 *param_1,undefined4 *param_2)
+undefined8 FUN_1403d86b0(undefined4 *param_1,undefined4 *param_2)
 
 {
   longlong lVar1;
@@ -61,35 +61,35 @@ undefined8 Curl_clone_ssl_config(undefined4 *param_1,undefined4 *param_2)
   param_2[2] = param_1[2];
   *param_2 = *param_1;
   if (*(longlong *)(param_1 + 6) != 0) {
-    lVar1 = (*(code *)Curl_cstrdup)();
+    lVar1 = (*(code *)PTR_FUN_1405f5308)();
     *(longlong *)(param_2 + 6) = lVar1;
     if (lVar1 == 0) {
       return 0;
     }
   }
   if (*(longlong *)(param_1 + 4) != 0) {
-    lVar1 = (*(code *)Curl_cstrdup)();
+    lVar1 = (*(code *)PTR_FUN_1405f5308)();
     *(longlong *)(param_2 + 4) = lVar1;
     if (lVar1 == 0) {
       return 0;
     }
   }
   if (*(longlong *)(param_1 + 0x10) != 0) {
-    lVar1 = (*(code *)Curl_cstrdup)();
+    lVar1 = (*(code *)PTR_FUN_1405f5308)();
     *(longlong *)(param_2 + 0x10) = lVar1;
     if (lVar1 == 0) {
       return 0;
     }
   }
   if (*(longlong *)(param_1 + 0xe) != 0) {
-    lVar1 = (*(code *)Curl_cstrdup)();
+    lVar1 = (*(code *)PTR_FUN_1405f5308)();
     *(longlong *)(param_2 + 0xe) = lVar1;
     if (lVar1 == 0) {
       return 0;
     }
   }
   if (*(longlong *)(param_1 + 0xc) != 0) {
-    lVar1 = (*(code *)Curl_cstrdup)();
+    lVar1 = (*(code *)PTR_FUN_1405f5308)();
     *(longlong *)(param_2 + 0xc) = lVar1;
     if (lVar1 == 0) {
       return 0;
@@ -99,23 +99,23 @@ undefined8 Curl_clone_ssl_config(undefined4 *param_1,undefined4 *param_2)
 }
 
 
-// 1403D8770  Curl_free_ssl_config  (line unknown)
+// 1403D8770  FUN_1403d8770  (line unknown)
 
-void Curl_free_ssl_config(longlong param_1)
+void FUN_1403d8770(longlong param_1)
 
 {
-  Curl_safefree(*(undefined8 *)(param_1 + 0x18));
-  Curl_safefree(*(undefined8 *)(param_1 + 0x10));
-  Curl_safefree(*(undefined8 *)(param_1 + 0x40));
-  Curl_safefree(*(undefined8 *)(param_1 + 0x38));
-  Curl_safefree(*(undefined8 *)(param_1 + 0x30));
+  FUN_1403d9250(*(undefined8 *)(param_1 + 0x18));
+  FUN_1403d9250(*(undefined8 *)(param_1 + 0x10));
+  FUN_1403d9250(*(undefined8 *)(param_1 + 0x40));
+  FUN_1403d9250(*(undefined8 *)(param_1 + 0x38));
+  FUN_1403d9250(*(undefined8 *)(param_1 + 0x30));
   return;
 }
 
 
-// 1403D87B0  Curl_ssl_init  (line unknown)
+// 1403D87B0  FUN_1403d87b0  (line unknown)
 
-undefined8 Curl_ssl_init(void)
+undefined8 FUN_1403d87b0(void)
 
 {
   undefined8 uVar1;
@@ -124,56 +124,56 @@ undefined8 Curl_ssl_init(void)
     return 1;
   }
   DAT_145897ed8 = 1;
-  uVar1 = Curl_ossl_init();
+  uVar1 = FUN_1403e92c0();
   return uVar1;
 }
 
 
-// 1403D87D0  Curl_ssl_cleanup  (line unknown)
+// 1403D87D0  FUN_1403d87d0  (line unknown)
 
-void Curl_ssl_cleanup(void)
+void FUN_1403d87d0(void)
 
 {
   if (DAT_145897ed8 != '\0') {
-    Curl_ossl_cleanup();
+    FUN_1403e92e0();
     DAT_145897ed8 = '\0';
   }
   return;
 }
 
 
-// 1403D87F0  Curl_ssl_connect  (line unknown)
+// 1403D87F0  FUN_1403d87f0  (line unknown)
 
-ulonglong Curl_ssl_connect(undefined8 *param_1,int param_2)
+ulonglong FUN_1403d87f0(undefined8 *param_1,int param_2)
 
 {
   ulonglong uVar1;
   
   *(undefined1 *)(param_1 + (longlong)param_2 * 5 + 0x26) = 1;
   *(undefined4 *)((longlong)param_1 + (longlong)param_2 * 0x28 + 0x134) = 1;
-  uVar1 = Curl_ossl_connect();
+  uVar1 = FUN_1403ebb80();
   if ((int)uVar1 == 0) {
-    Curl_pgrsTime(*param_1,3);
+    FUN_1403e4e70(*param_1,3);
     uVar1 = uVar1 & 0xffffffff;
   }
   return uVar1;
 }
 
 
-// 1403D8840  Curl_ssl_connect_nonblocking  (line unknown)
+// 1403D8840  FUN_1403d8840  (line unknown)
 
-void Curl_ssl_connect_nonblocking(longlong param_1,int param_2)
+void FUN_1403d8840(longlong param_1,int param_2)
 
 {
   *(undefined1 *)(param_1 + 0x130 + (longlong)param_2 * 0x28) = 1;
-  Curl_ossl_connect_nonblocking();
+  FUN_1403ebb70();
   return;
 }
 
 
-// 1403D8860  Curl_ssl_getsessionid  (line unknown)
+// 1403D8860  FUN_1403d8860  (line unknown)
 
-undefined8 Curl_ssl_getsessionid(longlong *param_1,undefined8 *param_2,undefined8 *param_3)
+undefined8 FUN_1403d8860(longlong *param_1,undefined8 *param_2,undefined8 *param_3)
 
 {
   longlong lVar1;
@@ -193,9 +193,9 @@ undefined8 Curl_ssl_getsessionid(longlong *param_1,undefined8 *param_2,undefined
     do {
       lVar2 = *(longlong *)(lVar1 + 0x8650);
       if ((((*(longlong *)(lVar5 + 8 + lVar2) != 0) &&
-           (iVar4 = Curl_raw_equal(param_1[0x16],*(undefined8 *)(lVar5 + lVar2)), iVar4 != 0)) &&
+           (iVar4 = FUN_1403e8c20(param_1[0x16],*(undefined8 *)(lVar5 + lVar2)), iVar4 != 0)) &&
           (*(short *)((longlong)param_1 + 0xe4) == *(short *)(lVar5 + 0x1c + lVar2))) &&
-         (cVar3 = Curl_ssl_config_matches(param_1 + 0x30,lVar5 + 0x20 + lVar2), cVar3 != '\0')) {
+         (cVar3 = FUN_1403d8610(param_1 + 0x30,lVar5 + 0x20 + lVar2), cVar3 != '\0')) {
         *(int *)(lVar1 + 0x8658) = *(int *)(lVar1 + 0x8658) + 1;
         *(undefined4 *)(lVar5 + 0x18 + lVar2) = *(undefined4 *)(lVar1 + 0x8658);
         *param_2 = *(undefined8 *)(lVar5 + 8 + lVar2);
@@ -219,11 +219,11 @@ undefined8 FUN_1403d8980(undefined8 *param_1)
 
 {
   if (param_1[1] != 0) {
-    Curl_ossl_session_free();
+    thunk_FUN_140449990();
     param_1[1] = 0;
     *(undefined4 *)(param_1 + 3) = 0;
-    Curl_free_ssl_config(param_1 + 4);
-    Curl_safefree(*param_1);
+    FUN_1403d8770(param_1 + 4);
+    FUN_1403d9250(*param_1);
     *param_1 = 0;
     return 0;
   }
@@ -231,9 +231,9 @@ undefined8 FUN_1403d8980(undefined8 *param_1)
 }
 
 
-// 1403D89E0  Curl_ssl_addsessionid  (line unknown)
+// 1403D89E0  FUN_1403d89e0  (line unknown)
 
-undefined4 Curl_ssl_addsessionid(longlong *param_1,longlong param_2,longlong param_3)
+undefined4 FUN_1403d89e0(longlong *param_1,longlong param_2,longlong param_3)
 
 {
   int iVar1;
@@ -250,7 +250,7 @@ undefined4 Curl_ssl_addsessionid(longlong *param_1,longlong param_2,longlong par
   lVar2 = *param_1;
   plVar8 = *(longlong **)(lVar2 + 0x8650);
   iVar9 = (int)plVar8[3];
-  lVar5 = (*(code *)Curl_cstrdup)(param_1[0x16]);
+  lVar5 = (*(code *)PTR_FUN_1405f5308)(param_1[0x16]);
   if (lVar5 == 0) {
     uVar4 = 0x1b;
   }
@@ -282,11 +282,11 @@ undefined4 Curl_ssl_addsessionid(longlong *param_1,longlong param_2,longlong par
     plVar8[2] = param_3;
     *(undefined4 *)(plVar8 + 3) = *(undefined4 *)(lVar2 + 0x8658);
     if (*plVar8 != 0) {
-      (*(code *)Curl_cfree)();
+      (*(code *)PTR_free_1405f52f8)();
     }
     *plVar8 = lVar5;
     *(undefined2 *)((longlong)plVar8 + 0x1c) = *(undefined2 *)((longlong)param_1 + 0xe4);
-    cVar3 = Curl_clone_ssl_config(param_1 + 0x30,plVar8 + 4);
+    cVar3 = FUN_1403d86b0(param_1 + 0x30,plVar8 + 4);
     uVar4 = 0;
     if (cVar3 == '\0') {
       uVar4 = 0x1b;
@@ -296,9 +296,9 @@ undefined4 Curl_ssl_addsessionid(longlong *param_1,longlong param_2,longlong par
 }
 
 
-// 1403D8B20  Curl_ssl_close_all  (line unknown)
+// 1403D8B20  FUN_1403d8b20  (line unknown)
 
-void Curl_ssl_close_all(longlong param_1)
+void FUN_1403d8b20(longlong param_1)
 
 {
   int iVar1;
@@ -311,22 +311,22 @@ void Curl_ssl_close_all(longlong param_1)
         iVar1 = iVar1 + 1;
       } while (iVar1 < *(int *)(param_1 + 0x308));
     }
-    (*(code *)Curl_cfree)(*(undefined8 *)(param_1 + 0x8650));
+    (*(code *)PTR_free_1405f52f8)(*(undefined8 *)(param_1 + 0x8650));
     *(undefined8 *)(param_1 + 0x8650) = 0;
   }
-  Curl_ossl_close_all(param_1);
+  FUN_1403e9400(param_1);
   return;
 }
 
 
-// 1403D8BD0  Curl_ssl_recv  (line unknown)
+// 1403D8BD0  FUN_1403d8bd0  (line unknown)
 
-longlong Curl_ssl_recv(void)
+longlong FUN_1403d8bd0(void)
 
 {
   longlong lVar1;
   
-  lVar1 = Curl_ossl_recv();
+  lVar1 = FUN_1403ebcb0();
   if (lVar1 == -1) {
     lVar1 = 0;
   }
@@ -334,15 +334,15 @@ longlong Curl_ssl_recv(void)
 }
 
 
-// 1403D8C00  Curl_ssl_initsessions  (line unknown)
+// 1403D8C00  FUN_1403d8c00  (line unknown)
 
-undefined8 Curl_ssl_initsessions(longlong param_1,int param_2)
+undefined8 FUN_1403d8c00(longlong param_1,int param_2)
 
 {
   longlong lVar1;
   
   if (*(longlong *)(param_1 + 0x8650) == 0) {
-    lVar1 = (*(code *)Curl_ccalloc)(0x88,(longlong)param_2);
+    lVar1 = (*(code *)PTR_calloc_1405f5310)(0x88,(longlong)param_2);
     if (lVar1 == 0) {
       return 0x1b;
     }
@@ -354,9 +354,9 @@ undefined8 Curl_ssl_initsessions(longlong param_1,int param_2)
 }
 
 
-// 1403D8C90  Curl_ssl_free_certinfo  (line unknown)
+// 1403D8C90  FUN_1403d8c90  (line unknown)
 
-void Curl_ssl_free_certinfo(longlong param_1)
+void FUN_1403d8c90(longlong param_1)
 
 {
   longlong lVar1;
@@ -367,12 +367,12 @@ void Curl_ssl_free_certinfo(longlong param_1)
     if (0 < *(int *)(param_1 + 0x8830)) {
       lVar1 = 0;
       do {
-        curl_slist_free_all(*(undefined8 *)(*(longlong *)(param_1 + 0x8838) + lVar1));
+        FUN_1403d56a0(*(undefined8 *)(*(longlong *)(param_1 + 0x8838) + lVar1));
         iVar2 = iVar2 + 1;
         lVar1 = lVar1 + 8;
       } while (iVar2 < *(int *)(param_1 + 0x8830));
     }
-    (*(code *)Curl_cfree)(*(undefined8 *)(param_1 + 0x8838));
+    (*(code *)PTR_free_1405f52f8)(*(undefined8 *)(param_1 + 0x8838));
     *(undefined4 *)(param_1 + 0x8830) = 0;
   }
   return;

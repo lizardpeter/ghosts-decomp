@@ -70,6 +70,6 @@ LAB_1403d19ba:
   1403D19CB  5F                   POP RDI
   1403D19CC  C3                   RET
 
-; 1403D1908  _mbschr  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/mbschr.c:86)
+; 1403D1908  FUN_1403d1908  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/mbschr.c:86)
   1403D1908  4533C0               XOR R8D,R8D
   1403D190B  E900000000           JMP 0x1403d1910

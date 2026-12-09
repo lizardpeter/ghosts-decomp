@@ -2,29 +2,36 @@
 
 // 1403C42E4  _rmtmp  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/rmtmp.c:50)
 
+/* Library Function - Single Match
+    _rmtmp
+   
+   Library: Visual Studio 2012 Release */
+
 int __cdecl _rmtmp(void)
 
 {
-  void *pvVar1;
-  _iobuf *p_Var2;
-  int iVar3;
-  int iVar4;
+  void *_File;
+  FILE *_File_00;
+  int _Index;
+  longlong lVar1;
+  int iVar2;
   
-  iVar4 = 0;
+  iVar2 = 0;
   _lock(1);
-  for (iVar3 = 0; iVar3 < _nstream; iVar3 = iVar3 + 1) {
-    pvVar1 = __piob[iVar3];
-    if ((pvVar1 != (void *)0x0) && ((*(byte *)((longlong)pvVar1 + 0x18) & 0x83) != 0)) {
-      _lock_file2(iVar3,pvVar1);
-      p_Var2 = __piob[iVar3];
-      if (((p_Var2->_flag & 0x83) != 0) && (p_Var2->_tmpfname != (char *)0x0)) {
-        _fclose_nolock(p_Var2);
-        iVar4 = iVar4 + 1;
+  for (_Index = 0; _Index < DAT_14589bf60; _Index = _Index + 1) {
+    lVar1 = (longlong)_Index;
+    _File = *(void **)(DAT_14589bf58 + lVar1 * 8);
+    if ((_File != (void *)0x0) && ((*(byte *)((longlong)_File + 0x18) & 0x83) != 0)) {
+      _lock_file2(_Index,_File);
+      _File_00 = *(FILE **)(DAT_14589bf58 + lVar1 * 8);
+      if (((_File_00->_flag & 0x83) != 0) && (_File_00->_tmpfname != (char *)0x0)) {
+        _fclose_nolock(_File_00);
+        iVar2 = iVar2 + 1;
       }
-      _unlock_file2(iVar3,__piob[iVar3]);
+      _unlock_file2(_Index,*(void **)(DAT_14589bf58 + lVar1 * 8));
     }
   }
-  _unlock(1);
-  return iVar4;
+  FUN_1403c079c(1);
+  return iVar2;
 }
 

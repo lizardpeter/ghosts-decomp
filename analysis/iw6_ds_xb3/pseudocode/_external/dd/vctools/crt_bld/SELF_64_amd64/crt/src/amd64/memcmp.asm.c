@@ -2,65 +2,89 @@
 
 // 1403AB5A0  memcmp  (line unknown)
 
-void __cdecl memcmp(void)
+/* Library Function - Single Match
+    memcmp
+   
+   Library: Visual Studio */
+
+int __cdecl memcmp(void *_Buf1,void *_Buf2,size_t _Size)
 
 {
-  longlong *in_RCX;
-  longlong in_RDX;
-  longlong lVar1;
-  ulonglong in_R8;
+  uint uVar1;
   ulonglong uVar2;
+  longlong lVar3;
+  ulonglong uVar4;
+  bool bVar5;
   
-  lVar1 = in_RDX - (longlong)in_RCX;
-  if (7 < in_R8) {
-    for (; ((ulonglong)in_RCX & 7) != 0; in_RCX = (longlong *)((longlong)in_RCX + 1)) {
-      if ((char)*in_RCX != *(char *)(lVar1 + (longlong)in_RCX)) {
-        return;
-      }
-      in_R8 = in_R8 - 1;
+  lVar3 = (longlong)_Buf2 - (longlong)_Buf1;
+  if (7 < _Size) {
+    for (; ((ulonglong)_Buf1 & 7) != 0; _Buf1 = (void *)((longlong)_Buf1 + 1)) {
+      bVar5 = (byte)*(ulonglong *)_Buf1 < *(byte *)(lVar3 + (longlong)_Buf1);
+      if ((byte)*(ulonglong *)_Buf1 != *(byte *)(lVar3 + (longlong)_Buf1)) goto LAB_1403ab5e3;
+      _Size = _Size - 1;
     }
-    if (in_R8 >> 3 != 0) {
-      uVar2 = in_R8 >> 5;
-      if (uVar2 != 0) {
+    if (_Size >> 3 != 0) {
+      uVar4 = _Size >> 5;
+      if (uVar4 != 0) {
         do {
-          if (*in_RCX != *(longlong *)(lVar1 + (longlong)in_RCX)) {
-            return;
+          uVar2 = *(ulonglong *)_Buf1;
+          if (uVar2 != *(ulonglong *)(lVar3 + (longlong)_Buf1)) goto LAB_1403ab654;
+          uVar2 = *(ulonglong *)((longlong)_Buf1 + 8);
+          if (uVar2 != *(ulonglong *)(lVar3 + 8 + (longlong)_Buf1)) {
+LAB_1403ab650:
+            _Buf1 = (void *)((longlong)_Buf1 + 8);
+            goto LAB_1403ab654;
           }
-          if (in_RCX[1] != *(longlong *)(lVar1 + 8 + (longlong)in_RCX)) {
-            return;
+          uVar2 = *(ulonglong *)((longlong)_Buf1 + 0x10);
+          if (uVar2 != *(ulonglong *)(lVar3 + 0x10 + (longlong)_Buf1)) {
+LAB_1403ab64c:
+            _Buf1 = (void *)((longlong)_Buf1 + 8);
+            goto LAB_1403ab650;
           }
-          if (in_RCX[2] != *(longlong *)(lVar1 + 0x10 + (longlong)in_RCX)) {
-            return;
+          uVar2 = *(ulonglong *)((longlong)_Buf1 + 0x18);
+          if (uVar2 != *(ulonglong *)(lVar3 + 0x18 + (longlong)_Buf1)) {
+            _Buf1 = (void *)((longlong)_Buf1 + 8);
+            goto LAB_1403ab64c;
           }
-          if (in_RCX[3] != *(longlong *)(lVar1 + 0x18 + (longlong)in_RCX)) {
-            return;
-          }
-          in_RCX = in_RCX + 4;
-          uVar2 = uVar2 - 1;
-        } while (uVar2 != 0);
-        in_R8 = in_R8 & 0x1f;
+          _Buf1 = (void *)((longlong)_Buf1 + 0x20);
+          uVar4 = uVar4 - 1;
+        } while (uVar4 != 0);
+        _Size = _Size & 0x1f;
       }
-      uVar2 = in_R8 >> 3;
-      if (uVar2 != 0) {
+      uVar4 = _Size >> 3;
+      if (uVar4 != 0) {
         do {
-          if (*in_RCX != *(longlong *)(lVar1 + (longlong)in_RCX)) {
-            return;
+          uVar2 = *(ulonglong *)_Buf1;
+          if (uVar2 != *(ulonglong *)(lVar3 + (longlong)_Buf1)) {
+LAB_1403ab654:
+            uVar4 = *(ulonglong *)((longlong)_Buf1 + lVar3);
+            uVar1 = (uint)((uVar2 >> 0x38 | (uVar2 & 0xff000000000000) >> 0x28 |
+                            (uVar2 & 0xff0000000000) >> 0x18 | (uVar2 & 0xff00000000) >> 8 |
+                            (uVar2 & 0xff000000) << 8 | (uVar2 & 0xff0000) << 0x18 |
+                            (uVar2 & 0xff00) << 0x28 | uVar2 << 0x38) <
+                          (uVar4 >> 0x38 | (uVar4 & 0xff000000000000) >> 0x28 |
+                           (uVar4 & 0xff0000000000) >> 0x18 | (uVar4 & 0xff00000000) >> 8 |
+                           (uVar4 & 0xff000000) << 8 | (uVar4 & 0xff0000) << 0x18 |
+                           (uVar4 & 0xff00) << 0x28 | uVar4 << 0x38));
+            return (1 - uVar1) - (uint)(uVar1 != 0);
           }
-          in_RCX = in_RCX + 1;
-          uVar2 = uVar2 - 1;
-        } while (uVar2 != 0);
-        in_R8 = in_R8 & 7;
+          _Buf1 = (void *)((longlong)_Buf1 + 8);
+          uVar4 = uVar4 - 1;
+        } while (uVar4 != 0);
+        _Size = _Size & 7;
       }
     }
   }
   while( true ) {
-    if (in_R8 == 0) {
-      return;
+    if (_Size == 0) {
+      return 0;
     }
-    if ((char)*in_RCX != *(char *)(lVar1 + (longlong)in_RCX)) break;
-    in_RCX = (longlong *)((longlong)in_RCX + 1);
-    in_R8 = in_R8 - 1;
+    bVar5 = (byte)*(ulonglong *)_Buf1 < *(byte *)(lVar3 + (longlong)_Buf1);
+    if ((byte)*(ulonglong *)_Buf1 != *(byte *)(lVar3 + (longlong)_Buf1)) break;
+    _Buf1 = (void *)((longlong)_Buf1 + 1);
+    _Size = _Size - 1;
   }
-  return;
+LAB_1403ab5e3:
+  return (1 - (uint)bVar5) - (uint)(bVar5 != 0);
 }
 

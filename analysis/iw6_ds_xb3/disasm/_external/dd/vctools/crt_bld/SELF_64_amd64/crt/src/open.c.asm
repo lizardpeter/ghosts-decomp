@@ -62,7 +62,7 @@ LAB_1403c578f:
   1403C5793  5B                   POP RBX
   1403C5794  C3                   RET
 
-; 140481168  _open$fin$0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/open.c:126)
+; 140481168  FUN_140481168  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/open.c:126)
   140481168  4055                 PUSH RBP
   14048116A  4883EC40             SUB RSP,0x40
   14048116E  488BEA               MOV RBP,RDX
@@ -231,7 +231,7 @@ LAB_1403d2616:
   1403D261F  5F                   POP RDI
   1403D2620  C3                   RET
 
-; 1404811AF  _sopen_helper$fin$0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/open.c:174)
+; 1404811AF  FUN_1404811af  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/open.c:174)
   1404811AF  4055                 PUSH RBP
   1404811B1  4883EC40             SUB RSP,0x40
   1404811B5  488BEA               MOV RBP,RDX
@@ -363,7 +363,7 @@ LAB_1403d252b:
   1403D2543  415E                 POP R14
   1403D2545  C3                   RET
 
-; 1403D2624  _wsopen_nolock  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/open.c:285)
+; 1403D2624  FUN_1403d2624  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/open.c:285)
   1403D2624  488BC4               MOV RAX,RSP
   1403D2627  48895810             MOV qword ptr [RAX + 0x10],RBX
   1403D262B  4C894018             MOV qword ptr [RAX + 0x18],R8

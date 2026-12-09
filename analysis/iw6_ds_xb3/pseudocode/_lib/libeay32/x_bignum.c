@@ -9,7 +9,7 @@ bool FUN_140422620(longlong *param_1)
 {
   longlong lVar1;
   
-  lVar1 = BN_new();
+  lVar1 = FUN_1403fddf0();
   *param_1 = lVar1;
   return lVar1 != 0;
 }
@@ -24,11 +24,11 @@ void FUN_140422650(longlong *param_1,longlong param_2)
 {
   if (*param_1 != 0) {
     if ((*(byte *)(param_2 + 0x20) & 1) != 0) {
-      BN_clear_free();
+      FUN_1403fdd10();
       *param_1 = 0;
       return;
     }
-    BN_free();
+    FUN_1403fdd80();
     *param_1 = 0;
   }
   return;
@@ -51,16 +51,16 @@ int FUN_1404226a0(longlong *param_1,undefined1 *param_2)
   if (lVar1 == 0) {
     return -1;
   }
-  uVar3 = BN_num_bits(lVar1);
+  uVar3 = FUN_1403fdcd0(lVar1);
   uVar4 = (uint)((uVar3 & 7) == 0);
   if (param_2 != (undefined1 *)0x0) {
     if (uVar4 != 0) {
       *param_2 = 0;
       param_2 = param_2 + 1;
     }
-    BN_bn2bin(lVar1,param_2);
+    FUN_1403fe3e0(lVar1,param_2);
   }
-  iVar2 = BN_num_bits(lVar1);
+  iVar2 = FUN_1403fdcd0(lVar1);
   return ((int)(iVar2 + 7 + (iVar2 + 7 >> 0x1f & 7U)) >> 3) + uVar4;
 }
 
@@ -77,18 +77,18 @@ FUN_140422730(longlong *param_1,undefined8 param_2,undefined4 param_3,undefined8
   longlong lVar1;
   
   if (*param_1 == 0) {
-    lVar1 = BN_new();
+    lVar1 = FUN_1403fddf0();
     *param_1 = lVar1;
   }
-  lVar1 = BN_bin2bn(param_2,param_3,*param_1);
+  lVar1 = FUN_1403fe200(param_2,param_3,*param_1);
   if (lVar1 == 0) {
     if (*param_1 != 0) {
       if ((*(byte *)(param_6 + 0x20) & 1) != 0) {
-        BN_clear_free();
+        FUN_1403fdd10();
         *param_1 = 0;
         return 0;
       }
-      BN_free();
+      FUN_1403fdd80();
       *param_1 = 0;
     }
     return 0;

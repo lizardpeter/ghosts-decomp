@@ -2,26 +2,31 @@
 
 // 1403ABCDC  operator==  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/typinfo.cpp:72)
 
+/* Library Function - Single Match
+    public: bool __cdecl type_info::operator==(class type_info const & __ptr64)const __ptr64
+   
+   Library: Visual Studio 2012 Release */
+
 bool __thiscall type_info::operator==(type_info *this,type_info *param_1)
 
 {
-  int extraout_EAX;
+  int iVar1;
   
-  strcmp();
-  return extraout_EAX == 0;
+  iVar1 = strcmp((char *)(param_1 + 0x11),(char *)(this + 0x11));
+  return iVar1 == 0;
 }
 
 
-// 1403ABCFC  `scalar_deleting_destructor'  (line unknown)
+// 1403ABCFC  FUN_1403abcfc  (line unknown)
 
-void * __thiscall type_info::_scalar_deleting_destructor_(type_info *this,uint param_1)
+type_info * FUN_1403abcfc(type_info *param_1,uint param_2)
 
 {
-  this->_padding_ = (longlong)vftable;
-  _Type_info_dtor(this);
-  if ((param_1 & 1) != 0) {
-    ::operator_delete(this);
+  *(undefined ***)param_1 = type_info::vftable;
+  type_info::_Type_info_dtor(param_1);
+  if ((param_2 & 1) != 0) {
+    free(param_1);
   }
-  return this;
+  return param_1;
 }
 

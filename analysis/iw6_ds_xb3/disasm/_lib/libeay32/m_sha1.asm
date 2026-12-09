@@ -10,7 +10,7 @@
   140403617  4883C428             ADD RSP,0x28
   14040361B  E900890100           JMP 0x14041bf20
 
-; 140403620  EVP_sha1  (line unknown)
+; 140403620  FUN_140403620  (line unknown)
   140403620  488D05293F1400       LEA RAX,[0x140547550]
   140403627  C3                   RET
 
@@ -48,11 +48,11 @@
   1404036A7  4883C428             ADD RSP,0x28
   1404036AB  E9609C0100           JMP 0x14041d310
 
-; 1404036B0  EVP_sha224  (line unknown)
+; 1404036B0  FUN_1404036b0  (line unknown)
   1404036B0  488D05093F1400       LEA RAX,[0x1405475c0]
   1404036B7  C3                   RET
 
-; 1404036C0  EVP_sha256  (line unknown)
+; 1404036C0  FUN_1404036c0  (line unknown)
   1404036C0  488D05693F1400       LEA RAX,[0x140547630]
   1404036C7  C3                   RET
 
@@ -90,10 +90,10 @@
   140403747  4883C428             ADD RSP,0x28
   14040374B  E9E0B60100           JMP 0x14041ee30
 
-; 140403750  EVP_sha384  (line unknown)
+; 140403750  FUN_140403750  (line unknown)
   140403750  488D05493F1400       LEA RAX,[0x1405476a0]
   140403757  C3                   RET
 
-; 140403760  EVP_sha512  (line unknown)
+; 140403760  FUN_140403760  (line unknown)
   140403760  488D05A93F1400       LEA RAX,[0x140547710]
   140403767  C3                   RET

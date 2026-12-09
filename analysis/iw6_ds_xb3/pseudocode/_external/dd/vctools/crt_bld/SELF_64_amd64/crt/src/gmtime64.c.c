@@ -2,50 +2,56 @@
 
 // 1403B10F4  _gmtime64_s  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/gmtime64.c:47)
 
-int __cdecl _gmtime64_s(tm *param_1,long64 *param_2)
+/* Library Function - Single Match
+    _gmtime64_s
+   
+   Library: Visual Studio 2012 Release */
+
+errno_t __cdecl _gmtime64_s(tm *_Tm,__time64_t *_Time)
 
 {
   bool bVar1;
   uint uVar2;
   uint uVar3;
-  int *piVar4;
+  ulong *puVar4;
   int iVar5;
   uint uVar6;
   int *piVar7;
-  longlong lVar8;
+  int *piVar8;
   longlong lVar9;
+  longlong lVar10;
   
   bVar1 = false;
-  if ((param_1 == (tm *)0x0) || (memset(), param_2 == (long64 *)0x0)) {
-    piVar4 = _errno();
-    *piVar4 = 0x16;
-    _invalid_parameter_noinfo();
+  if ((_Tm == (tm *)0x0) || (FUN_1403a94c0(_Tm,0xff,0x24), _Time == (__time64_t *)0x0)) {
+    puVar4 = __doserrno();
+    *puVar4 = 0x16;
+    FUN_1403b7960();
     return 0x16;
   }
-  lVar8 = *param_2;
-  if ((lVar8 < -0xa8c0) || (0x7934126cf < lVar8)) {
-    piVar4 = _errno();
-    *piVar4 = 0x16;
+  lVar9 = *_Time;
+  if ((lVar9 < -0xa8c0) || (0x7934126cf < lVar9)) {
+    puVar4 = __doserrno();
+    *puVar4 = 0x16;
     return 0x16;
   }
-  lVar9 = lVar8 + SUB168(SEXT816(-0x77ceb70a34ed8f47) * SEXT816(lVar8),8);
-  iVar5 = (int)((ulonglong)lVar9 >> 0x18) - ((int)(char)((ulonglong)lVar9 >> 0x38) >> 0x1f);
+  lVar10 = lVar9 + SUB168(SEXT816(-0x77ceb70a34ed8f47) * SEXT816(lVar9),8);
+  iVar5 = (int)((ulonglong)lVar10 >> 0x18) - ((int)(char)((ulonglong)lVar10 >> 0x38) >> 0x1f);
   uVar6 = iVar5 + 0x46;
   uVar3 = iVar5 + 0x45;
-  lVar8 = lVar8 + ((longlong)iVar5 * -0x16d -
+  lVar9 = lVar9 + ((longlong)iVar5 * -0x16d -
                   (longlong)
                   (((iVar5 + 0x171) / 400 - (int)uVar3 / 100) +
                   ((int)(uVar3 + ((int)uVar3 >> 0x1f & 3U)) >> 2) + -0x11)) * 0x15180;
-  if (lVar8 < 0) {
+  if (lVar9 < 0) {
     uVar2 = uVar3 & 0x80000003;
     if ((int)uVar2 < 0) {
       uVar2 = (uVar2 - 1 | 0xfffffffc) + 1;
     }
     uVar6 = uVar3;
     if (((uVar2 != 0) || (uVar3 == ((int)uVar3 / 100) * 100)) &&
-       (lVar9 = lVar8 + 0x1e13380, bVar1 = false, iVar5 + 0x7b1 != ((iVar5 + 0x7b1) / 400) * 400))
+       (lVar10 = lVar9 + 0x1e13380, bVar1 = false, iVar5 + 0x7b1 != ((iVar5 + 0x7b1) / 400) * 400))
     goto LAB_1403b12b3;
-    lVar8 = lVar8 + 0x1e28500;
+    lVar9 = lVar9 + 0x1e28500;
   }
   else {
     uVar3 = uVar6 & 0x80000003;
@@ -53,53 +59,58 @@ int __cdecl _gmtime64_s(tm *param_1,long64 *param_2)
       uVar3 = (uVar3 - 1 | 0xfffffffc) + 1;
     }
     if (((uVar3 != 0) || (uVar6 == ((int)uVar6 / 100) * 100)) &&
-       (lVar9 = lVar8, iVar5 + 0x7b2 != ((iVar5 + 0x7b2) / 400) * 400)) goto LAB_1403b12b3;
+       (lVar10 = lVar9, iVar5 + 0x7b2 != ((iVar5 + 0x7b2) / 400) * 400)) goto LAB_1403b12b3;
   }
   bVar1 = true;
-  lVar9 = lVar8;
+  lVar10 = lVar9;
 LAB_1403b12b3:
-  param_1->tm_year = uVar6;
-  piVar4 = _lpdays;
-  iVar5 = (int)(lVar9 / 0x15180);
-  param_1->tm_yday = iVar5;
-  lVar9 = lVar9 + (longlong)iVar5 * -0x15180;
+  _Tm->tm_year = uVar6;
+  piVar7 = &DAT_1405f4ae0;
+  iVar5 = (int)(lVar10 / 0x15180);
+  _Tm->tm_yday = iVar5;
+  lVar10 = lVar10 + (longlong)iVar5 * -0x15180;
   iVar5 = 1;
-  piVar7 = piVar4;
+  piVar8 = piVar7;
   if (!bVar1) {
-    piVar4 = _days;
-    piVar7 = piVar4;
+    piVar7 = (int *)&DAT_1405f4aa8;
+    piVar8 = piVar7;
   }
-  while (piVar4 = piVar4 + 1, *piVar4 < param_1->tm_yday) {
+  while (piVar7 = piVar7 + 1, *piVar7 < _Tm->tm_yday) {
     iVar5 = iVar5 + 1;
   }
-  param_1->tm_mon = iVar5 + -1;
-  param_1->tm_mday = param_1->tm_yday - piVar7[iVar5 + -1];
-  lVar8 = *param_2;
-  param_1->tm_isdst = 0;
-  param_1->tm_wday = ((int)(lVar8 / 0x15180) + 4) % 7;
-  iVar5 = (int)(lVar9 / 0xe10);
-  param_1->tm_hour = iVar5;
-  lVar9 = lVar9 + (longlong)iVar5 * -0xe10;
-  lVar8 = SUB168(SEXT816(-0x7777777777777777) * SEXT816(lVar9),8) + lVar9;
-  iVar5 = (int)(lVar8 >> 5) - (int)(lVar8 >> 0x3f);
-  param_1->tm_min = iVar5;
-  param_1->tm_sec = (int)lVar9 + iVar5 * -0x3c;
+  _Tm->tm_mon = iVar5 + -1;
+  _Tm->tm_mday = _Tm->tm_yday - piVar8[iVar5 + -1];
+  lVar9 = *_Time;
+  _Tm->tm_isdst = 0;
+  _Tm->tm_wday = ((int)(lVar9 / 0x15180) + 4) % 7;
+  iVar5 = (int)(lVar10 / 0xe10);
+  _Tm->tm_hour = iVar5;
+  lVar10 = lVar10 + (longlong)iVar5 * -0xe10;
+  lVar9 = SUB168(SEXT816(-0x7777777777777777) * SEXT816(lVar10),8) + lVar10;
+  iVar5 = (int)(lVar9 >> 5) - (int)(lVar9 >> 0x3f);
+  _Tm->tm_min = iVar5;
+  _Tm->tm_sec = (int)lVar10 + iVar5 * -0x3c;
   return 0;
 }
 
 
 // 1403B10AC  _gmtime64  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/gmtime64.c:161)
 
-tm * __cdecl _gmtime64(long64 *param_1)
+/* Library Function - Single Match
+    _gmtime64
+   
+   Library: Visual Studio 2012 Release */
+
+tm * __cdecl _gmtime64(__time64_t *_Time)
 
 {
-  int iVar1;
-  tm *ptVar2;
+  errno_t eVar1;
+  tm *_Tm;
   
-  ptVar2 = __getgmtimebuf();
-  if ((ptVar2 != (tm *)0x0) && (iVar1 = _gmtime64_s(ptVar2,param_1), iVar1 != 0)) {
-    ptVar2 = (tm *)0x0;
+  _Tm = __getgmtimebuf();
+  if ((_Tm != (tm *)0x0) && (eVar1 = _gmtime64_s(_Tm,_Time), eVar1 != 0)) {
+    _Tm = (tm *)0x0;
   }
-  return ptVar2;
+  return _Tm;
 }
 

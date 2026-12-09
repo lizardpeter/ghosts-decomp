@@ -2,28 +2,21 @@
 
 // 1403CBBC0  _CallSettingFrame  (line unknown)
 
-void __cdecl _CallSettingFrame(void)
+/* Library Function - Single Match
+    _CallSettingFrame
+   
+   Library: Visual Studio 2012 Release */
+
+void _CallSettingFrame(undefined8 param_1,undefined8 *param_2)
 
 {
-  code *extraout_RAX;
+  code *pcVar1;
+  undefined8 uVar2;
   
-  _NLG_Notify();
-  (*extraout_RAX)();
-  __NLG_Return2();
-  _NLG_Notify();
-  return;
-}
-
-
-// 1403CBC00  _GetNextInstrOffset  (line unknown)
-
-void __cdecl _GetNextInstrOffset(void)
-
-{
-  undefined8 *in_RCX;
-  undefined8 unaff_retaddr;
-  
-  *in_RCX = unaff_retaddr;
+  pcVar1 = (code *)_NLG_Notify(param_1,*param_2);
+  (*pcVar1)();
+  uVar2 = FUN_1403c3150();
+  _NLG_Notify(uVar2,*param_2,2);
   return;
 }
 

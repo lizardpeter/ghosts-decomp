@@ -2,35 +2,40 @@
 
 // 1403CD714  __init_time  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/inittime.c:56)
 
-int __cdecl __init_time(threadlocaleinfostruct *param_1)
+/* Library Function - Single Match
+    __init_time
+   
+   Library: Visual Studio 2012 Release */
+
+int __cdecl __init_time(threadlocinfo *_LocInfo)
 
 {
   int *piVar1;
   int iVar2;
-  __lc_time_data *p_Var3;
+  undefined **_Memory;
   
-  if (param_1->locale_name[5] == (ushort *)0x0) {
-    p_Var3 = &__lc_time_c;
+  if (_LocInfo->locale_name[5] == (wchar_t *)0x0) {
+    _Memory = &PTR_DAT_1405f4070;
 LAB_1403cd785:
-    if (param_1->lc_time_curr != &__lc_time_c) {
+    if (_LocInfo->lc_time_curr != (__lc_time_data *)&PTR_DAT_1405f4070) {
       LOCK();
-      piVar1 = &param_1->lc_time_curr->refcount;
+      piVar1 = &_LocInfo->lc_time_curr->refcount;
       *piVar1 = *piVar1 + -1;
       UNLOCK();
     }
-    param_1->lc_time_curr = p_Var3;
+    _LocInfo->lc_time_curr = (__lc_time_data *)_Memory;
     iVar2 = 0;
   }
   else {
-    p_Var3 = _calloc_crt(1,0x2c0);
-    if (p_Var3 != (__lc_time_data *)0x0) {
-      iVar2 = _get_lc_time(p_Var3,param_1);
+    _Memory = _calloc_crt(1,0x2c0);
+    if ((__lc_time_data *)_Memory != (__lc_time_data *)0x0) {
+      iVar2 = _get_lc_time(_Memory,_LocInfo);
       if (iVar2 == 0) {
-        p_Var3->refcount = 1;
+        ((__lc_time_data *)_Memory)->refcount = 1;
         goto LAB_1403cd785;
       }
-      __free_lc_time(p_Var3);
-      free(p_Var3);
+      __free_lc_time(_Memory);
+      free(_Memory);
     }
     iVar2 = 1;
   }
@@ -40,10 +45,15 @@ LAB_1403cd785:
 
 // 1403CD7B4  _get_lc_time  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/inittime.c:94)
 
-int __cdecl _get_lc_time(__lc_time_data *param_1,threadlocaleinfostruct *param_2)
+/* Library Function - Single Match
+    _get_lc_time
+   
+   Library: Visual Studio 2012 Release */
+
+uint _get_lc_time(longlong param_1,longlong param_2)
 
 {
-  wchar_t *pwVar1;
+  undefined8 uVar1;
   uint uVar2;
   uint uVar3;
   uint uVar4;
@@ -131,105 +141,105 @@ int __cdecl _get_lc_time(__lc_time_data *param_1,threadlocaleinfostruct *param_2
   uint uVar86;
   uint uVar87;
   uint uVar88;
-  ushort *puVar89;
-  localeinfo_struct local_18;
+  undefined8 uVar89;
+  longlong local_18 [2];
   
-  pwVar1 = (wchar_t *)param_2->locale_name[5];
-  if (param_1 == (__lc_time_data *)0x0) {
+  uVar1 = *(undefined8 *)(param_2 + 0x150);
+  if (param_1 == 0) {
     uVar88 = 0xffffffff;
   }
   else {
-    puVar89 = __copy_locale_name(pwVar1);
-    local_18.mbcinfo = (threadmbcinfostruct *)0x0;
-    param_1->_W_ww_locale_name = puVar89;
-    local_18.locinfo = param_2;
-    uVar2 = __getlocaleinfo(&local_18,1,pwVar1,0x31,param_1->wday_abbr + 1);
-    uVar3 = __getlocaleinfo(&local_18,1,pwVar1,0x32,param_1->wday_abbr + 2);
-    uVar4 = __getlocaleinfo(&local_18,1,pwVar1,0x33,param_1->wday_abbr + 3);
-    uVar5 = __getlocaleinfo(&local_18,1,pwVar1,0x34,param_1->wday_abbr + 4);
-    uVar6 = __getlocaleinfo(&local_18,1,pwVar1,0x35,param_1->wday_abbr + 5);
-    uVar7 = __getlocaleinfo(&local_18,1,pwVar1,0x36,param_1->wday_abbr + 6);
-    uVar8 = __getlocaleinfo(&local_18,1,pwVar1,0x37,param_1);
-    uVar9 = __getlocaleinfo(&local_18,1,pwVar1,0x2a,param_1->wday + 1);
-    uVar10 = __getlocaleinfo(&local_18,1,pwVar1,0x2b,param_1->wday + 2);
-    uVar11 = __getlocaleinfo(&local_18,1,pwVar1,0x2c,param_1->wday + 3);
-    uVar12 = __getlocaleinfo(&local_18,1,pwVar1,0x2d,param_1->wday + 4);
-    uVar13 = __getlocaleinfo(&local_18,1,pwVar1,0x2e,param_1->wday + 5);
-    uVar14 = __getlocaleinfo(&local_18,1,pwVar1,0x2f,param_1->wday + 6);
-    uVar15 = __getlocaleinfo(&local_18,1,pwVar1,0x30,param_1->wday);
-    uVar16 = __getlocaleinfo(&local_18,1,pwVar1,0x44,param_1->month_abbr);
-    uVar17 = __getlocaleinfo(&local_18,1,pwVar1,0x45,param_1->month_abbr + 1);
-    uVar18 = __getlocaleinfo(&local_18,1,pwVar1,0x46,param_1->month_abbr + 2);
-    uVar19 = __getlocaleinfo(&local_18,1,pwVar1,0x47,param_1->month_abbr + 3);
-    uVar20 = __getlocaleinfo(&local_18,1,pwVar1,0x48,param_1->month_abbr + 4);
-    uVar21 = __getlocaleinfo(&local_18,1,pwVar1,0x49,param_1->month_abbr + 5);
-    uVar22 = __getlocaleinfo(&local_18,1,pwVar1,0x4a,param_1->month_abbr + 6);
-    uVar23 = __getlocaleinfo(&local_18,1,pwVar1,0x4b,param_1->month_abbr + 7);
-    uVar24 = __getlocaleinfo(&local_18,1,pwVar1,0x4c,param_1->month_abbr + 8);
-    uVar25 = __getlocaleinfo(&local_18,1,pwVar1,0x4d,param_1->month_abbr + 9);
-    uVar26 = __getlocaleinfo(&local_18,1,pwVar1,0x4e,param_1->month_abbr + 10);
-    uVar27 = __getlocaleinfo(&local_18,1,pwVar1,0x4f,param_1->month_abbr + 0xb);
-    uVar28 = __getlocaleinfo(&local_18,1,pwVar1,0x38,param_1->month);
-    uVar29 = __getlocaleinfo(&local_18,1,pwVar1,0x39,param_1->month + 1);
-    uVar30 = __getlocaleinfo(&local_18,1,pwVar1,0x3a,param_1->month + 2);
-    uVar31 = __getlocaleinfo(&local_18,1,pwVar1,0x3b,param_1->month + 3);
-    uVar32 = __getlocaleinfo(&local_18,1,pwVar1,0x3c,param_1->month + 4);
-    uVar33 = __getlocaleinfo(&local_18,1,pwVar1,0x3d,param_1->month + 5);
-    uVar34 = __getlocaleinfo(&local_18,1,pwVar1,0x3e,param_1->month + 6);
-    uVar35 = __getlocaleinfo(&local_18,1,pwVar1,0x3f,param_1->month + 7);
-    uVar36 = __getlocaleinfo(&local_18,1,pwVar1,0x40,param_1->month + 8);
-    uVar37 = __getlocaleinfo(&local_18,1,pwVar1,0x41,param_1->month + 9);
-    uVar38 = __getlocaleinfo(&local_18,1,pwVar1,0x42,param_1->month + 10);
-    uVar39 = __getlocaleinfo(&local_18,1,pwVar1,0x43,param_1->month + 0xb);
-    uVar40 = __getlocaleinfo(&local_18,1,pwVar1,0x28,param_1->ampm);
-    uVar41 = __getlocaleinfo(&local_18,1,pwVar1,0x29,param_1->ampm + 1);
-    uVar42 = __getlocaleinfo(&local_18,1,pwVar1,0x1f,&param_1->ww_sdatefmt);
-    uVar43 = __getlocaleinfo(&local_18,1,pwVar1,0x20,&param_1->ww_ldatefmt);
-    uVar44 = __getlocaleinfo(&local_18,1,pwVar1,0x1003,&param_1->ww_timefmt);
-    uVar45 = __getlocaleinfo(&local_18,0,pwVar1,0x1009,&param_1->ww_caltype);
-    uVar46 = __getlocaleinfo(&local_18,2,pwVar1,0x31,param_1->_W_wday_abbr + 1);
-    uVar47 = __getlocaleinfo(&local_18,2,pwVar1,0x32,param_1->_W_wday_abbr + 2);
-    uVar48 = __getlocaleinfo(&local_18,2,pwVar1,0x33,param_1->_W_wday_abbr + 3);
-    uVar49 = __getlocaleinfo(&local_18,2,pwVar1,0x34,param_1->_W_wday_abbr + 4);
-    uVar50 = __getlocaleinfo(&local_18,2,pwVar1,0x35,param_1->_W_wday_abbr + 5);
-    uVar51 = __getlocaleinfo(&local_18,2,pwVar1,0x36,param_1->_W_wday_abbr + 6);
-    uVar52 = __getlocaleinfo(&local_18,2,pwVar1,0x37,param_1->_W_wday_abbr);
-    uVar53 = __getlocaleinfo(&local_18,2,pwVar1,0x2a,param_1->_W_wday + 1);
-    uVar54 = __getlocaleinfo(&local_18,2,pwVar1,0x2b,param_1->_W_wday + 2);
-    uVar55 = __getlocaleinfo(&local_18,2,pwVar1,0x2c,param_1->_W_wday + 3);
-    uVar56 = __getlocaleinfo(&local_18,2,pwVar1,0x2d,param_1->_W_wday + 4);
-    uVar57 = __getlocaleinfo(&local_18,2,pwVar1,0x2e,param_1->_W_wday + 5);
-    uVar58 = __getlocaleinfo(&local_18,2,pwVar1,0x2f,param_1->_W_wday + 6);
-    uVar59 = __getlocaleinfo(&local_18,2,pwVar1,0x30,param_1->_W_wday);
-    uVar60 = __getlocaleinfo(&local_18,2,pwVar1,0x44,param_1->_W_month_abbr);
-    uVar61 = __getlocaleinfo(&local_18,2,pwVar1,0x45,param_1->_W_month_abbr + 1);
-    uVar62 = __getlocaleinfo(&local_18,2,pwVar1,0x46,param_1->_W_month_abbr + 2);
-    uVar63 = __getlocaleinfo(&local_18,2,pwVar1,0x47,param_1->_W_month_abbr + 3);
-    uVar64 = __getlocaleinfo(&local_18,2,pwVar1,0x48,param_1->_W_month_abbr + 4);
-    uVar65 = __getlocaleinfo(&local_18,2,pwVar1,0x49,param_1->_W_month_abbr + 5);
-    uVar66 = __getlocaleinfo(&local_18,2,pwVar1,0x4a,param_1->_W_month_abbr + 6);
-    uVar67 = __getlocaleinfo(&local_18,2,pwVar1,0x4b,param_1->_W_month_abbr + 7);
-    uVar68 = __getlocaleinfo(&local_18,2,pwVar1,0x4c,param_1->_W_month_abbr + 8);
-    uVar69 = __getlocaleinfo(&local_18,2,pwVar1,0x4d,param_1->_W_month_abbr + 9);
-    uVar70 = __getlocaleinfo(&local_18,2,pwVar1,0x4e,param_1->_W_month_abbr + 10);
-    uVar71 = __getlocaleinfo(&local_18,2,pwVar1,0x4f,param_1->_W_month_abbr + 0xb);
-    uVar72 = __getlocaleinfo(&local_18,2,pwVar1,0x38,param_1->_W_month);
-    uVar73 = __getlocaleinfo(&local_18,2,pwVar1,0x39,param_1->_W_month + 1);
-    uVar74 = __getlocaleinfo(&local_18,2,pwVar1,0x3a,param_1->_W_month + 2);
-    uVar75 = __getlocaleinfo(&local_18,2,pwVar1,0x3b,param_1->_W_month + 3);
-    uVar76 = __getlocaleinfo(&local_18,2,pwVar1,0x3c,param_1->_W_month + 4);
-    uVar77 = __getlocaleinfo(&local_18,2,pwVar1,0x3d,param_1->_W_month + 5);
-    uVar78 = __getlocaleinfo(&local_18,2,pwVar1,0x3e,param_1->_W_month + 6);
-    uVar79 = __getlocaleinfo(&local_18,2,pwVar1,0x3f,param_1->_W_month + 7);
-    uVar80 = __getlocaleinfo(&local_18,2,pwVar1,0x40,param_1->_W_month + 8);
-    uVar81 = __getlocaleinfo(&local_18,2,pwVar1,0x41,param_1->_W_month + 9);
-    uVar82 = __getlocaleinfo(&local_18,2,pwVar1,0x42,param_1->_W_month + 10);
-    uVar83 = __getlocaleinfo(&local_18,2,pwVar1,0x43,param_1->_W_month + 0xb);
-    uVar84 = __getlocaleinfo(&local_18,2,pwVar1,0x28,param_1->_W_ampm);
-    uVar85 = __getlocaleinfo(&local_18,2,pwVar1,0x29,param_1->_W_ampm + 1);
-    uVar86 = __getlocaleinfo(&local_18,2,pwVar1,0x1f,&param_1->_W_ww_sdatefmt);
-    uVar87 = __getlocaleinfo(&local_18,2,pwVar1,0x20,&param_1->_W_ww_ldatefmt);
-    uVar88 = __getlocaleinfo(&local_18,2,pwVar1,0x1003,&param_1->_W_ww_timefmt);
+    uVar89 = FUN_1403becd0(uVar1);
+    local_18[1] = 0;
+    *(undefined8 *)(param_1 + 0x2b8) = uVar89;
+    local_18[0] = param_2;
+    uVar2 = FUN_1403c0110(local_18,1,uVar1,0x31,param_1 + 8);
+    uVar3 = FUN_1403c0110(local_18,1,uVar1,0x32,param_1 + 0x10);
+    uVar4 = FUN_1403c0110(local_18,1,uVar1,0x33,param_1 + 0x18);
+    uVar5 = FUN_1403c0110(local_18,1,uVar1,0x34,param_1 + 0x20);
+    uVar6 = FUN_1403c0110(local_18,1,uVar1,0x35,param_1 + 0x28);
+    uVar7 = FUN_1403c0110(local_18,1,uVar1,0x36,param_1 + 0x30);
+    uVar8 = FUN_1403c0110(local_18,1,uVar1,0x37,param_1);
+    uVar9 = FUN_1403c0110(local_18,1,uVar1,0x2a,param_1 + 0x40);
+    uVar10 = FUN_1403c0110(local_18,1,uVar1,0x2b,param_1 + 0x48);
+    uVar11 = FUN_1403c0110(local_18,1,uVar1,0x2c,param_1 + 0x50);
+    uVar12 = FUN_1403c0110(local_18,1,uVar1,0x2d,param_1 + 0x58);
+    uVar13 = FUN_1403c0110(local_18,1,uVar1,0x2e,param_1 + 0x60);
+    uVar14 = FUN_1403c0110(local_18,1,uVar1,0x2f,param_1 + 0x68);
+    uVar15 = FUN_1403c0110(local_18,1,uVar1,0x30,param_1 + 0x38);
+    uVar16 = FUN_1403c0110(local_18,1,uVar1,0x44,param_1 + 0x70);
+    uVar17 = FUN_1403c0110(local_18,1,uVar1,0x45,param_1 + 0x78);
+    uVar18 = FUN_1403c0110(local_18,1,uVar1,0x46,param_1 + 0x80);
+    uVar19 = FUN_1403c0110(local_18,1,uVar1,0x47,param_1 + 0x88);
+    uVar20 = FUN_1403c0110(local_18,1,uVar1,0x48,param_1 + 0x90);
+    uVar21 = FUN_1403c0110(local_18,1,uVar1,0x49,param_1 + 0x98);
+    uVar22 = FUN_1403c0110(local_18,1,uVar1,0x4a,param_1 + 0xa0);
+    uVar23 = FUN_1403c0110(local_18,1,uVar1,0x4b,param_1 + 0xa8);
+    uVar24 = FUN_1403c0110(local_18,1,uVar1,0x4c,param_1 + 0xb0);
+    uVar25 = FUN_1403c0110(local_18,1,uVar1,0x4d,param_1 + 0xb8);
+    uVar26 = FUN_1403c0110(local_18,1,uVar1,0x4e,param_1 + 0xc0);
+    uVar27 = FUN_1403c0110(local_18,1,uVar1,0x4f,param_1 + 200);
+    uVar28 = FUN_1403c0110(local_18,1,uVar1,0x38,param_1 + 0xd0);
+    uVar29 = FUN_1403c0110(local_18,1,uVar1,0x39,param_1 + 0xd8);
+    uVar30 = FUN_1403c0110(local_18,1,uVar1,0x3a,param_1 + 0xe0);
+    uVar31 = FUN_1403c0110(local_18,1,uVar1,0x3b,param_1 + 0xe8);
+    uVar32 = FUN_1403c0110(local_18,1,uVar1,0x3c,param_1 + 0xf0);
+    uVar33 = FUN_1403c0110(local_18,1,uVar1,0x3d,param_1 + 0xf8);
+    uVar34 = FUN_1403c0110(local_18,1,uVar1,0x3e,param_1 + 0x100);
+    uVar35 = FUN_1403c0110(local_18,1,uVar1,0x3f,param_1 + 0x108);
+    uVar36 = FUN_1403c0110(local_18,1,uVar1,0x40,param_1 + 0x110);
+    uVar37 = FUN_1403c0110(local_18,1,uVar1,0x41,param_1 + 0x118);
+    uVar38 = FUN_1403c0110(local_18,1,uVar1,0x42,param_1 + 0x120);
+    uVar39 = FUN_1403c0110(local_18,1,uVar1,0x43,param_1 + 0x128);
+    uVar40 = FUN_1403c0110(local_18,1,uVar1,0x28,param_1 + 0x130);
+    uVar41 = FUN_1403c0110(local_18,1,uVar1,0x29,param_1 + 0x138);
+    uVar42 = FUN_1403c0110(local_18,1,uVar1,0x1f,param_1 + 0x140);
+    uVar43 = FUN_1403c0110(local_18,1,uVar1,0x20,param_1 + 0x148);
+    uVar44 = FUN_1403c0110(local_18,1,uVar1,0x1003,param_1 + 0x150);
+    uVar45 = FUN_1403c0110(local_18,0,uVar1,0x1009,param_1 + 0x158);
+    uVar46 = FUN_1403c0110(local_18,2,uVar1,0x31,param_1 + 0x168);
+    uVar47 = FUN_1403c0110(local_18,2,uVar1,0x32,param_1 + 0x170);
+    uVar48 = FUN_1403c0110(local_18,2,uVar1,0x33,param_1 + 0x178);
+    uVar49 = FUN_1403c0110(local_18,2,uVar1,0x34,param_1 + 0x180);
+    uVar50 = FUN_1403c0110(local_18,2,uVar1,0x35,param_1 + 0x188);
+    uVar51 = FUN_1403c0110(local_18,2,uVar1,0x36,param_1 + 400);
+    uVar52 = FUN_1403c0110(local_18,2,uVar1,0x37,param_1 + 0x160);
+    uVar53 = FUN_1403c0110(local_18,2,uVar1,0x2a,param_1 + 0x1a0);
+    uVar54 = FUN_1403c0110(local_18,2,uVar1,0x2b,param_1 + 0x1a8);
+    uVar55 = FUN_1403c0110(local_18,2,uVar1,0x2c,param_1 + 0x1b0);
+    uVar56 = FUN_1403c0110(local_18,2,uVar1,0x2d,param_1 + 0x1b8);
+    uVar57 = FUN_1403c0110(local_18,2,uVar1,0x2e,param_1 + 0x1c0);
+    uVar58 = FUN_1403c0110(local_18,2,uVar1,0x2f,param_1 + 0x1c8);
+    uVar59 = FUN_1403c0110(local_18,2,uVar1,0x30,param_1 + 0x198);
+    uVar60 = FUN_1403c0110(local_18,2,uVar1,0x44,param_1 + 0x1d0);
+    uVar61 = FUN_1403c0110(local_18,2,uVar1,0x45,param_1 + 0x1d8);
+    uVar62 = FUN_1403c0110(local_18,2,uVar1,0x46,param_1 + 0x1e0);
+    uVar63 = FUN_1403c0110(local_18,2,uVar1,0x47,param_1 + 0x1e8);
+    uVar64 = FUN_1403c0110(local_18,2,uVar1,0x48,param_1 + 0x1f0);
+    uVar65 = FUN_1403c0110(local_18,2,uVar1,0x49,param_1 + 0x1f8);
+    uVar66 = FUN_1403c0110(local_18,2,uVar1,0x4a,param_1 + 0x200);
+    uVar67 = FUN_1403c0110(local_18,2,uVar1,0x4b,param_1 + 0x208);
+    uVar68 = FUN_1403c0110(local_18,2,uVar1,0x4c,param_1 + 0x210);
+    uVar69 = FUN_1403c0110(local_18,2,uVar1,0x4d,param_1 + 0x218);
+    uVar70 = FUN_1403c0110(local_18,2,uVar1,0x4e,param_1 + 0x220);
+    uVar71 = FUN_1403c0110(local_18,2,uVar1,0x4f,param_1 + 0x228);
+    uVar72 = FUN_1403c0110(local_18,2,uVar1,0x38,param_1 + 0x230);
+    uVar73 = FUN_1403c0110(local_18,2,uVar1,0x39,param_1 + 0x238);
+    uVar74 = FUN_1403c0110(local_18,2,uVar1,0x3a,param_1 + 0x240);
+    uVar75 = FUN_1403c0110(local_18,2,uVar1,0x3b,param_1 + 0x248);
+    uVar76 = FUN_1403c0110(local_18,2,uVar1,0x3c,param_1 + 0x250);
+    uVar77 = FUN_1403c0110(local_18,2,uVar1,0x3d,param_1 + 600);
+    uVar78 = FUN_1403c0110(local_18,2,uVar1,0x3e,param_1 + 0x260);
+    uVar79 = FUN_1403c0110(local_18,2,uVar1,0x3f,param_1 + 0x268);
+    uVar80 = FUN_1403c0110(local_18,2,uVar1,0x40,param_1 + 0x270);
+    uVar81 = FUN_1403c0110(local_18,2,uVar1,0x41,param_1 + 0x278);
+    uVar82 = FUN_1403c0110(local_18,2,uVar1,0x42,param_1 + 0x280);
+    uVar83 = FUN_1403c0110(local_18,2,uVar1,0x43,param_1 + 0x288);
+    uVar84 = FUN_1403c0110(local_18,2,uVar1,0x28,param_1 + 0x290);
+    uVar85 = FUN_1403c0110(local_18,2,uVar1,0x29,param_1 + 0x298);
+    uVar86 = FUN_1403c0110(local_18,2,uVar1,0x1f,param_1 + 0x2a0);
+    uVar87 = FUN_1403c0110(local_18,2,uVar1,0x20,param_1 + 0x2a8);
+    uVar88 = FUN_1403c0110(local_18,2,uVar1,0x1003,param_1 + 0x2b0);
     uVar88 = uVar88 | uVar2 | uVar3 | uVar4 | uVar5 | uVar6 | uVar7 | uVar8 | uVar9 | uVar10 |
                       uVar11 | uVar12 | uVar13 | uVar14 | uVar15 | uVar16 | uVar17 | uVar18 | uVar19
                       | uVar20 | uVar21 | uVar22 | uVar23 | uVar24 | uVar25 | uVar26 | uVar27 |
@@ -248,97 +258,102 @@ int __cdecl _get_lc_time(__lc_time_data *param_1,threadlocaleinfostruct *param_2
 
 // 1403CD318  __free_lc_time  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/inittime.c:230)
 
-void __cdecl __free_lc_time(__lc_time_data *param_1)
+/* Library Function - Single Match
+    __free_lc_time
+   
+   Library: Visual Studio 2012 Release */
+
+void __free_lc_time(undefined8 *param_1)
 
 {
-  if (param_1 != (__lc_time_data *)0x0) {
-    free(param_1->wday_abbr[1]);
-    free(param_1->wday_abbr[2]);
-    free(param_1->wday_abbr[3]);
-    free(param_1->wday_abbr[4]);
-    free(param_1->wday_abbr[5]);
-    free(param_1->wday_abbr[6]);
-    free(param_1->wday_abbr[0]);
-    free(param_1->wday[1]);
-    free(param_1->wday[2]);
-    free(param_1->wday[3]);
-    free(param_1->wday[4]);
-    free(param_1->wday[5]);
-    free(param_1->wday[6]);
-    free(param_1->wday[0]);
-    free(param_1->month_abbr[0]);
-    free(param_1->month_abbr[1]);
-    free(param_1->month_abbr[2]);
-    free(param_1->month_abbr[3]);
-    free(param_1->month_abbr[4]);
-    free(param_1->month_abbr[5]);
-    free(param_1->month_abbr[6]);
-    free(param_1->month_abbr[7]);
-    free(param_1->month_abbr[8]);
-    free(param_1->month_abbr[9]);
-    free(param_1->month_abbr[10]);
-    free(param_1->month_abbr[0xb]);
-    free(param_1->month[0]);
-    free(param_1->month[1]);
-    free(param_1->month[2]);
-    free(param_1->month[3]);
-    free(param_1->month[4]);
-    free(param_1->month[5]);
-    free(param_1->month[6]);
-    free(param_1->month[7]);
-    free(param_1->month[8]);
-    free(param_1->month[9]);
-    free(param_1->month[10]);
-    free(param_1->month[0xb]);
-    free(param_1->ampm[0]);
-    free(param_1->ampm[1]);
-    free(param_1->ww_sdatefmt);
-    free(param_1->ww_ldatefmt);
-    free(param_1->ww_timefmt);
-    free(param_1->_W_wday_abbr[1]);
-    free(param_1->_W_wday_abbr[2]);
-    free(param_1->_W_wday_abbr[3]);
-    free(param_1->_W_wday_abbr[4]);
-    free(param_1->_W_wday_abbr[5]);
-    free(param_1->_W_wday_abbr[6]);
-    free(param_1->_W_wday_abbr[0]);
-    free(param_1->_W_wday[1]);
-    free(param_1->_W_wday[2]);
-    free(param_1->_W_wday[3]);
-    free(param_1->_W_wday[4]);
-    free(param_1->_W_wday[5]);
-    free(param_1->_W_wday[6]);
-    free(param_1->_W_wday[0]);
-    free(param_1->_W_month_abbr[0]);
-    free(param_1->_W_month_abbr[1]);
-    free(param_1->_W_month_abbr[2]);
-    free(param_1->_W_month_abbr[3]);
-    free(param_1->_W_month_abbr[4]);
-    free(param_1->_W_month_abbr[5]);
-    free(param_1->_W_month_abbr[6]);
-    free(param_1->_W_month_abbr[7]);
-    free(param_1->_W_month_abbr[8]);
-    free(param_1->_W_month_abbr[9]);
-    free(param_1->_W_month_abbr[10]);
-    free(param_1->_W_month_abbr[0xb]);
-    free(param_1->_W_month[0]);
-    free(param_1->_W_month[1]);
-    free(param_1->_W_month[2]);
-    free(param_1->_W_month[3]);
-    free(param_1->_W_month[4]);
-    free(param_1->_W_month[5]);
-    free(param_1->_W_month[6]);
-    free(param_1->_W_month[7]);
-    free(param_1->_W_month[8]);
-    free(param_1->_W_month[9]);
-    free(param_1->_W_month[10]);
-    free(param_1->_W_month[0xb]);
-    free(param_1->_W_ampm[0]);
-    free(param_1->_W_ampm[1]);
-    free(param_1->_W_ww_sdatefmt);
-    free(param_1->_W_ww_ldatefmt);
-    free(param_1->_W_ww_timefmt);
-    free(param_1->_W_ww_locale_name);
+  if (param_1 != (undefined8 *)0x0) {
+    free((void *)param_1[1]);
+    free((void *)param_1[2]);
+    free((void *)param_1[3]);
+    free((void *)param_1[4]);
+    free((void *)param_1[5]);
+    free((void *)param_1[6]);
+    free((void *)*param_1);
+    free((void *)param_1[8]);
+    free((void *)param_1[9]);
+    free((void *)param_1[10]);
+    free((void *)param_1[0xb]);
+    free((void *)param_1[0xc]);
+    free((void *)param_1[0xd]);
+    free((void *)param_1[7]);
+    free((void *)param_1[0xe]);
+    free((void *)param_1[0xf]);
+    free((void *)param_1[0x10]);
+    free((void *)param_1[0x11]);
+    free((void *)param_1[0x12]);
+    free((void *)param_1[0x13]);
+    free((void *)param_1[0x14]);
+    free((void *)param_1[0x15]);
+    free((void *)param_1[0x16]);
+    free((void *)param_1[0x17]);
+    free((void *)param_1[0x18]);
+    free((void *)param_1[0x19]);
+    free((void *)param_1[0x1a]);
+    free((void *)param_1[0x1b]);
+    free((void *)param_1[0x1c]);
+    free((void *)param_1[0x1d]);
+    free((void *)param_1[0x1e]);
+    free((void *)param_1[0x1f]);
+    free((void *)param_1[0x20]);
+    free((void *)param_1[0x21]);
+    free((void *)param_1[0x22]);
+    free((void *)param_1[0x23]);
+    free((void *)param_1[0x24]);
+    free((void *)param_1[0x25]);
+    free((void *)param_1[0x26]);
+    free((void *)param_1[0x27]);
+    free((void *)param_1[0x28]);
+    free((void *)param_1[0x29]);
+    free((void *)param_1[0x2a]);
+    free((void *)param_1[0x2d]);
+    free((void *)param_1[0x2e]);
+    free((void *)param_1[0x2f]);
+    free((void *)param_1[0x30]);
+    free((void *)param_1[0x31]);
+    free((void *)param_1[0x32]);
+    free((void *)param_1[0x2c]);
+    free((void *)param_1[0x34]);
+    free((void *)param_1[0x35]);
+    free((void *)param_1[0x36]);
+    free((void *)param_1[0x37]);
+    free((void *)param_1[0x38]);
+    free((void *)param_1[0x39]);
+    free((void *)param_1[0x33]);
+    free((void *)param_1[0x3a]);
+    free((void *)param_1[0x3b]);
+    free((void *)param_1[0x3c]);
+    free((void *)param_1[0x3d]);
+    free((void *)param_1[0x3e]);
+    free((void *)param_1[0x3f]);
+    free((void *)param_1[0x40]);
+    free((void *)param_1[0x41]);
+    free((void *)param_1[0x42]);
+    free((void *)param_1[0x43]);
+    free((void *)param_1[0x44]);
+    free((void *)param_1[0x45]);
+    free((void *)param_1[0x46]);
+    free((void *)param_1[0x47]);
+    free((void *)param_1[0x48]);
+    free((void *)param_1[0x49]);
+    free((void *)param_1[0x4a]);
+    free((void *)param_1[0x4b]);
+    free((void *)param_1[0x4c]);
+    free((void *)param_1[0x4d]);
+    free((void *)param_1[0x4e]);
+    free((void *)param_1[0x4f]);
+    free((void *)param_1[0x50]);
+    free((void *)param_1[0x51]);
+    free((void *)param_1[0x52]);
+    free((void *)param_1[0x53]);
+    free((void *)param_1[0x54]);
+    free((void *)param_1[0x55]);
+    free((void *)param_1[0x56]);
+    free((void *)param_1[0x57]);
   }
   return;
 }

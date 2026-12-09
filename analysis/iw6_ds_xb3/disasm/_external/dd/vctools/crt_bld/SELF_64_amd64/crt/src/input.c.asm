@@ -52,7 +52,7 @@ LAB_1403bdb32:
   1403BDB40  5F                   POP RDI
   1403BDB41  C3                   RET
 
-; 1403BCAC4  _input_l  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/input.c:372)
+; 1403BCAC4  FUN_1403bcac4  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/input.c:372)
   1403BCAC4  48895C2418           MOV qword ptr [RSP + 0x18],RBX
   1403BCAC9  55                   PUSH RBP
   1403BCACA  56                   PUSH RSI
@@ -1317,7 +1317,7 @@ LAB_1403bda80:
   1403BDAA8  5D                   POP RBP
   1403BDAA9  C3                   RET
 
-; 1403BDB6C  _input_s_l  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/input.c:372)
+; 1403BDB6C  FUN_1403bdb6c  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/input.c:372)
   1403BDB6C  48895C2418           MOV qword ptr [RSP + 0x18],RBX
   1403BDB71  55                   PUSH RBP
   1403BDB72  56                   PUSH RSI
@@ -2663,7 +2663,7 @@ LAB_1403bec57:
   1403BEC7F  5D                   POP RBP
   1403BEC80  C3                   RET
 
-; 1403BDB44  _inc  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/input.c:1424)
+; 1403BDB44  FUN_1403bdb44  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/input.c:1424)
   1403BDB44  4883EC28             SUB RSP,0x28
   1403BDB48  FF4908               DEC dword ptr [RCX + 0x8]
   1403BDB4B  780E                 JS 0x1403bdb5b

@@ -68,7 +68,7 @@ LAB_1404704dc:
   1404704F3  5F                   POP RDI
   1404704F4  C3                   RET
 
-; 140481B9C  __tmainCRTStartup$filt$0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/crt0.c:250)
+; 140481B9C  FUN_140481b9c  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/crt0.c:250)
   140481B9C  4055                 PUSH RBP
   140481B9E  4883EC20             SUB RSP,0x20
   140481BA2  488BEA               MOV RBP,RDX
@@ -81,7 +81,7 @@ LAB_1404704dc:
   140481BB7  5D                   POP RBP
   140481BB8  C3                   RET
 
-; 1404705B4  _threadstartex  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/threadex.c:277)
+; 1404705B4  FUN_1404705b4  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/threadex.c:277)
   1404705B4  48895C2408           MOV qword ptr [RSP + 0x8],RBX
   1404705B9  4889742410           MOV qword ptr [RSP + 0x10],RSI
   1404705BE  57                   PUSH RDI
@@ -150,8 +150,9 @@ LAB_1404706ab:
   1404706AB  899F68040000         MOV dword ptr [RDI + 0x468],EBX
 LAB_1404706b1:
   1404706B1  E842FEFFFF           CALL 0x1404704f8
+  1404706B6  CC                   INT3
 
-; 1404704F8  _callthreadstartex  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/threadex.c:341)
+; 1404704F8  FUN_1404704f8  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/threadex.c:341)
   1404704F8  4883EC28             SUB RSP,0x28
   1404704FC  E8278BF4FF           CALL 0x1403b9028
   140470501  90                   NOP
@@ -159,6 +160,9 @@ LAB_1404706b1:
   140470509  FF9090000000         CALL qword ptr [RAX + 0x90]
   14047050F  8BC8                 MOV ECX,EAX
   140470511  E80E000000           CALL 0x140470524
+  140470516  90                   NOP
+  140470517  8BC8                 MOV ECX,EAX
+  140470519  E83AB5F3FF           CALL 0x1403aba58
 
 ; 140470524  _endthreadex  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/threadex.c:388)
   140470524  48895C2408           MOV qword ptr [RSP + 0x8],RBX

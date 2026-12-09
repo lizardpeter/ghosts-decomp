@@ -147,7 +147,7 @@ LAB_1403afde2:
   1403AFDF9  415C                 POP R12
   1403AFDFB  C3                   RET
 
-; 140480D56  _tmpnam_helper$fin$0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/tmpfile.c:215)
+; 140480D56  FUN_140480d56  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/tmpfile.c:215)
   140480D56  4055                 PUSH RBP
   140480D58  4883EC30             SUB RSP,0x30
   140480D5C  488BEA               MOV RBP,RDX
@@ -175,7 +175,7 @@ LAB_1403b00bf:
   1403B00BF  4883C438             ADD RSP,0x38
   1403B00C3  C3                   RET
 
-; 1403AFED4  init_namebuf  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/tmpfile.c:472)
+; 1403AFED4  FUN_1403afed4  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/tmpfile.c:472)
   1403AFED4  48895C2408           MOV qword ptr [RSP + 0x8],RBX
   1403AFED9  48896C2410           MOV qword ptr [RSP + 0x10],RBP
   1403AFEDE  4889742418           MOV qword ptr [RSP + 0x18],RSI
@@ -311,7 +311,7 @@ LAB_1403b006e:
   1403B007C  33C9                 XOR ECX,ECX
   1403B007E  E8FD780000           CALL 0x1403b7980
 
-; 1403AFDFC  genfname  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/tmpfile.c:568)
+; 1403AFDFC  FUN_1403afdfc  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/tmpfile.c:568)
   1403AFDFC  48895C2418           MOV qword ptr [RSP + 0x18],RBX
   1403AFE01  55                   PUSH RBP
   1403AFE02  56                   PUSH RSI

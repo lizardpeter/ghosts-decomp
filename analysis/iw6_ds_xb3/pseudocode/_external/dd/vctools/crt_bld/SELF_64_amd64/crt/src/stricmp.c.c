@@ -2,37 +2,44 @@
 
 // 1403B5618  _stricmp_l  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/stricmp.c:47)
 
-int __cdecl _stricmp_l(char *param_1,char *param_2,localeinfo_struct *param_3)
+/* Library Function - Single Match
+    _stricmp_l
+   
+   Library: Visual Studio 2012 Release */
+
+int __cdecl _stricmp_l(char *_Str1,char *_Str2,_locale_t _Locale)
 
 {
   int iVar1;
   int iVar2;
-  int *piVar3;
+  ulong *puVar3;
   longlong lVar4;
-  _LocaleUpdate local_28;
+  localeinfo_struct local_28;
+  longlong local_18;
+  char local_10;
   
-  _LocaleUpdate::_LocaleUpdate(&local_28,param_3);
-  if ((param_1 == (char *)0x0) || (param_2 == (char *)0x0)) {
-    piVar3 = _errno();
-    *piVar3 = 0x16;
-    _invalid_parameter_noinfo();
+  _LocaleUpdate::_LocaleUpdate((_LocaleUpdate *)&local_28,_Locale);
+  if ((_Str1 == (char *)0x0) || (_Str2 == (char *)0x0)) {
+    puVar3 = __doserrno();
+    *puVar3 = 0x16;
+    FUN_1403b7960();
     iVar1 = 0x7fffffff;
   }
-  else if ((local_28.localeinfo.locinfo)->locale_name[2] == (ushort *)0x0) {
-    iVar1 = __ascii_stricmp(param_1,param_2);
+  else if ((local_28.locinfo)->locale_name[2] == (wchar_t *)0x0) {
+    iVar1 = __ascii_stricmp(_Str1,_Str2);
   }
   else {
-    lVar4 = (longlong)param_1 - (longlong)param_2;
+    lVar4 = (longlong)_Str1 - (longlong)_Str2;
     do {
-      iVar1 = _tolower_l((uint)(byte)param_2[lVar4],&local_28.localeinfo);
-      iVar2 = _tolower_l((uint)(byte)*param_2,&local_28.localeinfo);
-      param_2 = param_2 + 1;
+      iVar1 = _tolower_l((uint)(byte)_Str2[lVar4],&local_28);
+      iVar2 = _tolower_l((uint)(byte)*_Str2,&local_28);
+      _Str2 = _Str2 + 1;
       if (iVar1 == 0) break;
     } while (iVar1 == iVar2);
     iVar1 = iVar1 - iVar2;
   }
-  if (local_28.updated != false) {
-    (local_28.ptd)->_ownlocale = (local_28.ptd)->_ownlocale & 0xfffffffd;
+  if (local_10 != '\0') {
+    *(uint *)(local_18 + 200) = *(uint *)(local_18 + 200) & 0xfffffffd;
   }
   return iVar1;
 }
@@ -40,7 +47,12 @@ int __cdecl _stricmp_l(char *param_1,char *param_2,localeinfo_struct *param_3)
 
 // 1403B5594  __ascii_stricmp  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/stricmp.c:75)
 
-int __cdecl __ascii_stricmp(char *param_1,char *param_2)
+/* Library Function - Single Match
+    __ascii_stricmp
+   
+   Library: Visual Studio 2012 Release */
+
+int __cdecl __ascii_stricmp(char *_Str1,char *_Str2)
 
 {
   byte bVar1;
@@ -48,15 +60,15 @@ int __cdecl __ascii_stricmp(char *param_1,char *param_2)
   uint uVar3;
   
   do {
-    bVar1 = *param_1;
+    bVar1 = *_Str1;
     uVar3 = (uint)bVar1;
-    param_1 = param_1 + 1;
+    _Str1 = _Str1 + 1;
     if (bVar1 - 0x41 < 0x1a) {
       uVar3 = bVar1 + 0x20;
     }
-    bVar1 = *param_2;
+    bVar1 = *_Str2;
     uVar2 = (uint)bVar1;
-    param_2 = param_2 + 1;
+    _Str2 = _Str2 + 1;
     if (bVar1 - 0x41 < 0x1a) {
       uVar2 = bVar1 + 0x20;
     }
@@ -67,23 +79,28 @@ int __cdecl __ascii_stricmp(char *param_1,char *param_2)
 
 // 1403B55D0  _stricmp  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/stricmp.c:94)
 
-int __cdecl _stricmp(char *param_1,char *param_2)
+/* Library Function - Single Match
+    _stricmp
+   
+   Library: Visual Studio 2012 Release */
+
+int __cdecl _stricmp(char *_Str1,char *_Str2)
 
 {
   int iVar1;
-  int *piVar2;
+  ulong *puVar2;
   
-  if (__locale_changed != 0) {
-    iVar1 = _stricmp_l(param_1,param_2,(localeinfo_struct *)0x0);
+  if (DAT_145897150 != 0) {
+    iVar1 = _stricmp_l(_Str1,_Str2,(_locale_t)0x0);
     return iVar1;
   }
-  if ((param_1 != (char *)0x0) && (param_2 != (char *)0x0)) {
-    iVar1 = __ascii_stricmp(param_1,param_2);
+  if ((_Str1 != (char *)0x0) && (_Str2 != (char *)0x0)) {
+    iVar1 = __ascii_stricmp(_Str1,_Str2);
     return iVar1;
   }
-  piVar2 = _errno();
-  *piVar2 = 0x16;
-  _invalid_parameter_noinfo();
+  puVar2 = __doserrno();
+  *puVar2 = 0x16;
+  FUN_1403b7960();
   return 0x7fffffff;
 }
 

@@ -18,31 +18,31 @@ FUN_14042dca0(undefined8 param_1,undefined8 *param_2,undefined8 param_3,undefine
   
   uVar5 = (undefined4)((ulonglong)in_stack_ffffffffffffffd8 >> 0x20);
   uVar6 = 1;
-  iVar1 = ASN1_INTEGER_get(*param_2);
-  BIO_printf(param_3,"%*sVersion: %ld (0x%lX)",param_4,"",CONCAT44(uVar5,iVar1 + 1),
-             CONCAT44(uVar6,iVar1));
+  iVar1 = FUN_1403fee00(*param_2);
+  FUN_14040cd10(param_3,"%*sVersion: %ld (0x%lX)",param_4,&DAT_140495da5,CONCAT44(uVar5,iVar1 + 1),
+                CONCAT44(uVar6,iVar1));
   iVar4 = 0;
-  iVar1 = sk_num(param_2[1]);
+  iVar1 = FUN_1403fb0b0(param_2[1]);
   if (0 < iVar1) {
     do {
-      puVar2 = (undefined8 *)sk_value(param_2[1],iVar4);
-      uVar3 = i2s_ASN1_INTEGER(0,*puVar2);
-      BIO_printf(param_3,"\n%*sZone: %s, User: ",param_4,"",uVar3);
-      CRYPTO_free(uVar3);
-      ASN1_STRING_print(param_3,puVar2[1]);
+      puVar2 = (undefined8 *)FUN_1403fb0c0(param_2[1],iVar4);
+      uVar3 = FUN_140414d30(0,*puVar2);
+      FUN_14040cd10(param_3,"\n%*sZone: %s, User: ",param_4,&DAT_140495da5,uVar3);
+      FUN_1403f9df0(uVar3);
+      FUN_1403fd150(param_3,puVar2[1]);
       iVar4 = iVar4 + 1;
-      iVar1 = sk_num(param_2[1]);
+      iVar1 = FUN_1403fb0b0(param_2[1]);
     } while (iVar4 < iVar1);
   }
   return 1;
 }
 
 
-// 14042DD80  SXNET_get_id_INTEGER  (line unknown)
+// 14042DD80  FUN_14042dd80  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 
-undefined8 SXNET_get_id_INTEGER(longlong param_1,undefined8 param_2)
+undefined8 FUN_14042dd80(longlong param_1,undefined8 param_2)
 
 {
   int iVar1;
@@ -50,27 +50,27 @@ undefined8 SXNET_get_id_INTEGER(longlong param_1,undefined8 param_2)
   int iVar3;
   
   iVar3 = 0;
-  iVar1 = sk_num(*(undefined8 *)(param_1 + 8));
+  iVar1 = FUN_1403fb0b0(*(undefined8 *)(param_1 + 8));
   if (0 < iVar1) {
     do {
-      puVar2 = (undefined8 *)sk_value(*(undefined8 *)(param_1 + 8),iVar3);
-      iVar1 = ASN1_STRING_cmp(*puVar2,param_2);
+      puVar2 = (undefined8 *)FUN_1403fb0c0(*(undefined8 *)(param_1 + 8),iVar3);
+      iVar1 = FUN_1403fa0c0(*puVar2,param_2);
       if (iVar1 == 0) {
         return puVar2[1];
       }
       iVar3 = iVar3 + 1;
-      iVar1 = sk_num(*(undefined8 *)(param_1 + 8));
+      iVar1 = FUN_1403fb0b0(*(undefined8 *)(param_1 + 8));
     } while (iVar3 < iVar1);
   }
   return 0;
 }
 
 
-// 14042DE00  SXNET_add_id_INTEGER  (line unknown)
+// 14042DE00  FUN_14042de00  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 
-undefined8 SXNET_add_id_INTEGER(longlong *param_1,longlong param_2,char *param_3,uint param_4)
+undefined8 FUN_14042de00(longlong *param_1,longlong param_2,char *param_3,uint param_4)
 
 {
   char cVar1;
@@ -84,7 +84,7 @@ undefined8 SXNET_add_id_INTEGER(longlong *param_1,longlong param_2,char *param_3
   uVar7 = 0x14042de19;
   plVar6 = (longlong *)0x0;
   if (((param_1 == (longlong *)0x0) || (param_2 == 0)) || (param_3 == (char *)0x0)) {
-    ERR_put_error(0x22,0x7e,0x6b,".\\crypto\\x509v3\\v3_sxnet.c",0xbd,0x14042de19);
+    FUN_1403f92a0(0x22,0x7e,0x6b,".\\crypto\\x509v3\\v3_sxnet.c",0xbd,0x14042de19);
     return 0;
   }
   if (param_4 == 0xffffffff) {
@@ -97,22 +97,22 @@ undefined8 SXNET_add_id_INTEGER(longlong *param_1,longlong param_2,char *param_3
     param_4 = param_4 & 0x7fffffff;
   }
   if (0x40 < (int)param_4) {
-    ERR_put_error(0x22,0x7e,0x84,".\\crypto\\x509v3\\v3_sxnet.c",0xc2,0x14042de19);
+    FUN_1403f92a0(0x22,0x7e,0x84,".\\crypto\\x509v3\\v3_sxnet.c",0xc2,0x14042de19);
     return 0;
   }
   puVar4 = (undefined8 *)*param_1;
   if (puVar4 == (undefined8 *)0x0) {
-    puVar4 = (undefined8 *)ASN1_item_new(&DAT_140559cb0);
-    if ((puVar4 == (undefined8 *)0x0) || (iVar2 = ASN1_INTEGER_set(*puVar4,0), iVar2 == 0))
+    puVar4 = (undefined8 *)FUN_140413270(&DAT_140559cb0);
+    if ((puVar4 == (undefined8 *)0x0) || (iVar2 = FUN_1403fece0(*puVar4,0), iVar2 == 0))
     goto LAB_14042df89;
     *param_1 = (longlong)puVar4;
   }
-  lVar5 = SXNET_get_id_INTEGER(puVar4,param_2);
+  lVar5 = FUN_14042dd80(puVar4,param_2);
   if (lVar5 != 0) {
-    ERR_put_error(0x22,0x7e,0x85,".\\crypto\\x509v3\\v3_sxnet.c",0xcb,uVar7);
+    FUN_1403f92a0(0x22,0x7e,0x85,".\\crypto\\x509v3\\v3_sxnet.c",0xcb,uVar7);
     return 0;
   }
-  plVar6 = (longlong *)ASN1_item_new(&DAT_140559c40);
+  plVar6 = (longlong *)FUN_140413270(&DAT_140559c40);
   if (plVar6 != (longlong *)0x0) {
     if (param_4 == 0xffffffff) {
       cVar1 = *param_3;
@@ -123,16 +123,16 @@ undefined8 SXNET_add_id_INTEGER(longlong *param_1,longlong param_2,char *param_3
       }
       param_4 = param_4 & 0x7fffffff;
     }
-    iVar2 = ASN1_STRING_set(plVar6[1],param_3,param_4);
-    if ((iVar2 != 0) && (iVar2 = sk_push(puVar4[1],plVar6), iVar2 != 0)) {
+    iVar2 = FUN_1403f9f30(plVar6[1],param_3,param_4);
+    if ((iVar2 != 0) && (iVar2 = FUN_1403faf20(puVar4[1],plVar6), iVar2 != 0)) {
       *plVar6 = param_2;
       return 1;
     }
   }
 LAB_14042df89:
-  ERR_put_error(0x22,0x7e,0x41,".\\crypto\\x509v3\\v3_sxnet.c",0xd8,uVar7);
-  ASN1_item_free(plVar6,&DAT_140559c40);
-  ASN1_item_free(puVar4,&DAT_140559cb0);
+  FUN_1403f92a0(0x22,0x7e,0x41,".\\crypto\\x509v3\\v3_sxnet.c",0xd8,uVar7);
+  FUN_1404136c0(plVar6,&DAT_140559c40);
+  FUN_1404136c0(puVar4,&DAT_140559cb0);
   *param_1 = 0;
   return 0;
 }
@@ -157,24 +157,24 @@ ulonglong FUN_14042e000(undefined8 param_1,undefined8 param_2,undefined8 param_3
   uVar7 = 0x14042e015;
   uVar5 = 0;
   local_res20 = 0;
-  iVar2 = sk_num(param_3);
+  iVar2 = FUN_1403fb0b0(param_3);
   uVar6 = uVar5;
   if (0 < iVar2) {
     do {
-      lVar3 = sk_value(param_3,uVar5);
+      lVar3 = FUN_1403fb0c0(param_3,uVar5);
       uVar1 = *(undefined8 *)(lVar3 + 0x10);
-      lVar3 = s2i_ASN1_INTEGER(0,*(undefined8 *)(lVar3 + 8));
+      lVar3 = FUN_140414db0(0,*(undefined8 *)(lVar3 + 8));
       if (lVar3 == 0) {
-        ERR_put_error(0x22,0x7d,0x83,".\\crypto\\x509v3\\v3_sxnet.c",0x9d,uVar7);
+        FUN_1403f92a0(0x22,0x7d,0x83,".\\crypto\\x509v3\\v3_sxnet.c",0x9d,uVar7);
         return 0;
       }
-      iVar2 = SXNET_add_id_INTEGER(&local_res20,lVar3,uVar1,0xffffffff);
+      iVar2 = FUN_14042de00(&local_res20,lVar3,uVar1,0xffffffff);
       if (iVar2 == 0) {
         return 0;
       }
       uVar4 = (int)uVar5 + 1;
       uVar5 = (ulonglong)uVar4;
-      iVar2 = sk_num(param_3);
+      iVar2 = FUN_1403fb0b0(param_3);
       uVar6 = local_res20;
     } while ((int)uVar4 < iVar2);
   }

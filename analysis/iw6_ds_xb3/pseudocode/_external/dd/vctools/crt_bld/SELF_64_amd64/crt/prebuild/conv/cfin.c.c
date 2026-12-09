@@ -3,8 +3,12 @@
 // 1403BA76C  _fltin2  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/conv/cfin.c:46)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
+/* Library Function - Single Match
+    _fltin2
+   
+   Library: Visual Studio 2012 Release */
 
-_flt * __cdecl _fltin2(_flt *param_1,char *param_2,localeinfo_struct *param_3)
+FLT __cdecl _fltin2(FLT _Flt,char *_Str,_locale_t _Locale)
 
 {
   uint uVar1;
@@ -16,9 +20,9 @@ _flt * __cdecl _fltin2(_flt *param_1,char *param_2,localeinfo_struct *param_3)
   _LDBL12 local_38;
   ulonglong local_28;
   
-  local_28 = __security_cookie ^ (ulonglong)auStackY_88;
+  local_28 = DAT_1405f3a30 ^ (ulonglong)auStackY_88;
   uVar3 = 0;
-  uVar1 = __strgtold12_l(&local_38,(char **)local_40,param_2,0,0,0,0,param_3);
+  uVar1 = __strgtold12_l(&local_38,(char **)local_40,_Str,0,0,0,0,_Locale);
   if ((uVar1 & 4) == 0) {
     IVar2 = _ld12tod(&local_38,&local_48);
     if (((uVar1 & 2) != 0) || (IVar2 == INTRNCVT_OVERFLOW)) {
@@ -33,9 +37,9 @@ _flt * __cdecl _fltin2(_flt *param_1,char *param_2,localeinfo_struct *param_3)
     local_48.x._4_4_ = 0;
     uVar3 = 0x200;
   }
-  param_1->flags = uVar3;
-  param_1->nbytes = local_40[0] - (int)param_2;
-  param_1->dval = (double)CONCAT44(local_48.x._4_4_,local_48.x._0_4_);
-  return param_1;
+  _Flt->flags = uVar3;
+  _Flt->nbytes = local_40[0] - (int)_Str;
+  _Flt->dval = (double)CONCAT44(local_48.x._4_4_,local_48.x._0_4_);
+  return _Flt;
 }
 

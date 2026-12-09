@@ -2,29 +2,37 @@
 
 // 1403AD434  strtoxl  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/strtol.c:80)
 
+/* Library Function - Single Match
+    unsigned long __cdecl strtoxl(struct localeinfo_struct * __ptr64,char const * __ptr64,char const
+   * __ptr64 * __ptr64,int,int)
+   
+   Library: Visual Studio 2012 Release */
+
 ulong __cdecl
 strtoxl(localeinfo_struct *param_1,char *param_2,char **param_3,int param_4,int param_5)
 
 {
   byte *pbVar1;
   uint uVar2;
-  int *piVar3;
+  ulong *puVar3;
   int iVar4;
   byte *pbVar5;
   byte bVar6;
   ulong uVar7;
-  threadlocaleinfostruct *ptVar8;
+  pthreadlocinfo ptVar8;
   uint uVar9;
-  _LocaleUpdate local_48;
+  localeinfo_struct local_48;
+  longlong local_38;
+  char local_30;
   
-  _LocaleUpdate::_LocaleUpdate(&local_48,param_1);
+  _LocaleUpdate::_LocaleUpdate((_LocaleUpdate *)&local_48,param_1);
   if (param_3 != (char **)0x0) {
     *param_3 = param_2;
   }
   if ((param_2 != (char *)0x0) && ((param_4 == 0 || (param_4 - 2U < 0x23)))) {
     bVar6 = *param_2;
     uVar7 = 0;
-    ptVar8 = local_48.localeinfo.locinfo;
+    ptVar8 = local_48.locinfo;
     pbVar1 = (byte *)param_2;
     while( true ) {
       pbVar5 = pbVar1 + 1;
@@ -32,8 +40,8 @@ strtoxl(localeinfo_struct *param_1,char *param_2,char **param_3,int param_4,int 
         uVar2 = ptVar8->pctype[bVar6] & 8;
       }
       else {
-        uVar2 = _isctype_l((uint)bVar6,8,&local_48.localeinfo);
-        ptVar8 = local_48.localeinfo.locinfo;
+        uVar2 = _isctype_l((uint)bVar6,8,&local_48);
+        ptVar8 = local_48.locinfo;
       }
       if (uVar2 == 0) break;
       bVar6 = *pbVar5;
@@ -100,14 +108,14 @@ LAB_1403ad564:
       pbVar5 = pbVar5 + 1;
     } while( true );
   }
-  piVar3 = _errno();
-  *piVar3 = 0x16;
-  _invalid_parameter_noinfo();
+  puVar3 = __doserrno();
+  *puVar3 = 0x16;
+  FUN_1403b7960();
 LAB_1403ad516:
   uVar7 = 0;
 LAB_1403ad642:
-  if (local_48.updated != false) {
-    (local_48.ptd)->_ownlocale = (local_48.ptd)->_ownlocale & 0xfffffffd;
+  if (local_30 != '\0') {
+    *(uint *)(local_38 + 200) = *(uint *)(local_38 + 200) & 0xfffffffd;
   }
   return uVar7;
 LAB_1403ad5c5:
@@ -122,8 +130,8 @@ LAB_1403ad5c5:
           (((param_5 & 1U) == 0 &&
            ((((param_5 & 2U) != 0 && (0x80000000 < uVar7)) ||
             (((param_5 & 2U) == 0 && (0x7fffffff < uVar7)))))))) {
-    piVar3 = _errno();
-    *piVar3 = 0x22;
+    puVar3 = __doserrno();
+    *puVar3 = 0x22;
     if ((param_5 & 1U) == 0) {
       uVar7 = ((param_5 & 2U) != 0) + 0x7fffffff;
     }
@@ -143,38 +151,48 @@ LAB_1403ad5c5:
 
 // 1403AD670  strtol  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/strtol.c:229)
 
-long __cdecl strtol(char *param_1,char **param_2,int param_3)
+/* Library Function - Single Match
+    strtol
+   
+   Library: Visual Studio 2012 Release */
+
+long __cdecl strtol(char *_Str,char **_EndPtr,int _Radix)
 
 {
   ulong uVar1;
-  localeinfo_struct *plVar2;
+  undefined **ppuVar2;
   
-  if (__locale_changed == 0) {
-    plVar2 = &__initiallocalestructinfo;
+  if (DAT_145897150 == 0) {
+    ppuVar2 = &PTR_DAT_1405f4498;
   }
   else {
-    plVar2 = (localeinfo_struct *)0x0;
+    ppuVar2 = (undefined **)0x0;
   }
-  uVar1 = strtoxl(plVar2,param_1,param_2,param_3,0);
+  uVar1 = strtoxl((localeinfo_struct *)ppuVar2,_Str,_EndPtr,_Radix,0);
   return uVar1;
 }
 
 
 // 1403AD6A0  strtoul  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/strtol.c:255)
 
-ulong __cdecl strtoul(char *param_1,char **param_2,int param_3)
+/* Library Function - Single Match
+    strtoul
+   
+   Library: Visual Studio 2012 Release */
+
+ulong __cdecl strtoul(char *_Str,char **_EndPtr,int _Radix)
 
 {
   ulong uVar1;
-  localeinfo_struct *plVar2;
+  undefined **ppuVar2;
   
-  if (__locale_changed == 0) {
-    plVar2 = &__initiallocalestructinfo;
+  if (DAT_145897150 == 0) {
+    ppuVar2 = &PTR_DAT_1405f4498;
   }
   else {
-    plVar2 = (localeinfo_struct *)0x0;
+    ppuVar2 = (undefined **)0x0;
   }
-  uVar1 = strtoxl(plVar2,param_1,param_2,param_3,1);
+  uVar1 = strtoxl((localeinfo_struct *)ppuVar2,_Str,_EndPtr,_Radix,1);
   return uVar1;
 }
 

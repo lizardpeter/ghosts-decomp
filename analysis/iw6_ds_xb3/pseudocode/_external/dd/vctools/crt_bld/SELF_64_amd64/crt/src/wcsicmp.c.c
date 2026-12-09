@@ -2,51 +2,58 @@
 
 // 1403D2F00  _wcsicmp_l  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/wcsicmp.c:47)
 
-int __cdecl _wcsicmp_l(wchar_t *param_1,wchar_t *param_2,localeinfo_struct *param_3)
+/* Library Function - Single Match
+    _wcsicmp_l
+   
+   Library: Visual Studio 2012 Release */
+
+int __cdecl _wcsicmp_l(wchar_t *_Str1,wchar_t *_Str2,_locale_t _Locale)
 
 {
   int iVar1;
-  int *piVar2;
+  ulong *puVar2;
   wchar_t wVar3;
   wchar_t wVar4;
   longlong lVar5;
-  _LocaleUpdate local_28;
+  localeinfo_struct local_28;
+  longlong local_18;
+  char local_10;
   
-  _LocaleUpdate::_LocaleUpdate(&local_28,param_3);
-  if ((param_1 == (wchar_t *)0x0) || (param_2 == (wchar_t *)0x0)) {
-    piVar2 = _errno();
-    *piVar2 = 0x16;
-    _invalid_parameter_noinfo();
+  _LocaleUpdate::_LocaleUpdate((_LocaleUpdate *)&local_28,_Locale);
+  if ((_Str1 == (wchar_t *)0x0) || (_Str2 == (wchar_t *)0x0)) {
+    puVar2 = __doserrno();
+    *puVar2 = 0x16;
+    FUN_1403b7960();
     iVar1 = 0x7fffffff;
   }
   else {
-    if ((local_28.localeinfo.locinfo)->locale_name[2] == (ushort *)0x0) {
-      lVar5 = (longlong)param_1 - (longlong)param_2;
+    if ((local_28.locinfo)->locale_name[2] == (wchar_t *)0x0) {
+      lVar5 = (longlong)_Str1 - (longlong)_Str2;
       do {
-        wVar4 = *(wchar_t *)(lVar5 + (longlong)param_2);
+        wVar4 = *(wchar_t *)(lVar5 + (longlong)_Str2);
         if ((ushort)(wVar4 + L'﾿') < 0x1a) {
           wVar4 = wVar4 + L' ';
         }
-        wVar3 = *param_2;
+        wVar3 = *_Str2;
         if ((ushort)(wVar3 + L'﾿') < 0x1a) {
           wVar3 = wVar3 + L' ';
         }
-        param_2 = param_2 + 1;
+        _Str2 = _Str2 + 1;
       } while ((wVar4 != L'\0') && (wVar4 == wVar3));
     }
     else {
       do {
-        wVar4 = _towlower_l(*param_1,&local_28.localeinfo);
-        param_1 = param_1 + 1;
-        wVar3 = _towlower_l(*param_2,&local_28.localeinfo);
-        param_2 = param_2 + 1;
+        wVar4 = _towlower_l(*_Str1,&local_28);
+        _Str1 = _Str1 + 1;
+        wVar3 = _towlower_l(*_Str2,&local_28);
+        _Str2 = _Str2 + 1;
         if (wVar4 == L'\0') break;
       } while (wVar4 == wVar3);
     }
     iVar1 = (uint)(ushort)wVar4 - (uint)(ushort)wVar3;
   }
-  if (local_28.updated != false) {
-    (local_28.ptd)->_ownlocale = (local_28.ptd)->_ownlocale & 0xfffffffd;
+  if (local_10 != '\0') {
+    *(uint *)(local_18 + 200) = *(uint *)(local_18 + 200) & 0xfffffffd;
   }
   return iVar1;
 }
@@ -54,37 +61,42 @@ int __cdecl _wcsicmp_l(wchar_t *param_1,wchar_t *param_2,localeinfo_struct *para
 
 // 1403D2E7C  _wcsicmp  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/wcsicmp.c:82)
 
-int __cdecl _wcsicmp(wchar_t *param_1,wchar_t *param_2)
+/* Library Function - Single Match
+    _wcsicmp
+   
+   Library: Visual Studio 2012 Release */
+
+int __cdecl _wcsicmp(wchar_t *_Str1,wchar_t *_Str2)
 
 {
   int iVar1;
-  int *piVar2;
+  ulong *puVar2;
   wchar_t wVar3;
   wchar_t wVar4;
   longlong lVar5;
   
-  if (__locale_changed != 0) {
-    iVar1 = _wcsicmp_l(param_1,param_2,(localeinfo_struct *)0x0);
+  if (DAT_145897150 != 0) {
+    iVar1 = _wcsicmp_l(_Str1,_Str2,(_locale_t)0x0);
     return iVar1;
   }
-  if ((param_1 != (wchar_t *)0x0) && (param_2 != (wchar_t *)0x0)) {
-    lVar5 = (longlong)param_1 - (longlong)param_2;
+  if ((_Str1 != (wchar_t *)0x0) && (_Str2 != (wchar_t *)0x0)) {
+    lVar5 = (longlong)_Str1 - (longlong)_Str2;
     do {
-      wVar4 = *(wchar_t *)(lVar5 + (longlong)param_2);
+      wVar4 = *(wchar_t *)(lVar5 + (longlong)_Str2);
       if ((ushort)(wVar4 + L'﾿') < 0x1a) {
         wVar4 = wVar4 + L' ';
       }
-      wVar3 = *param_2;
+      wVar3 = *_Str2;
       if ((ushort)(wVar3 + L'﾿') < 0x1a) {
         wVar3 = wVar3 + L' ';
       }
-      param_2 = param_2 + 1;
+      _Str2 = _Str2 + 1;
     } while ((wVar4 != L'\0') && (wVar4 == wVar3));
     return (uint)(ushort)wVar4 - (uint)(ushort)wVar3;
   }
-  piVar2 = _errno();
-  *piVar2 = 0x16;
-  _invalid_parameter_noinfo();
+  puVar2 = __doserrno();
+  *puVar2 = 0x16;
+  FUN_1403b7960();
   return 0x7fffffff;
 }
 

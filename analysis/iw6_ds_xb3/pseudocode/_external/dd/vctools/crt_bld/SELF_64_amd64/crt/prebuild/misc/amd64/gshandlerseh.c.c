@@ -2,27 +2,32 @@
 
 // 1403D4B60  __GSHandlerCheck_SEH  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/misc/amd64/gshandlerseh.c:70)
 
-_EXCEPTION_DISPOSITION __cdecl
+/* Library Function - Single Match
+    __GSHandlerCheck_SEH
+   
+   Library: Visual Studio 2012 Release */
+
+EXCEPTION_DISPOSITION
 __GSHandlerCheck_SEH
           (_EXCEPTION_RECORD *param_1,void *param_2,_CONTEXT *param_3,_DISPATCHER_CONTEXT *param_4)
 
 {
   uint uVar1;
   uint *puVar2;
-  _EXCEPTION_DISPOSITION _Var3;
+  EXCEPTION_DISPOSITION EVar3;
   uint uVar4;
   
-  puVar2 = param_4->HandlerData;
+  puVar2 = *(uint **)(param_4 + 0x38);
   uVar1 = *puVar2;
-  __GSHandlerCheckCommon(param_2,param_4,(_GS_HANDLER_DATA *)(puVar2 + (ulonglong)uVar1 * 4 + 1));
-  _Var3 = ExceptionContinueSearch;
+  __GSHandlerCheckCommon(param_2,param_4,puVar2 + (ulonglong)uVar1 * 4 + 1);
+  EVar3 = ExceptionContinueSearch;
   uVar4 = puVar2[(ulonglong)uVar1 * 4 + 1] & 2;
   if ((param_1->ExceptionFlags & 0x66) == 0) {
     uVar4 = puVar2[(ulonglong)uVar1 * 4 + 1] & 1;
   }
   if (uVar4 != 0) {
-    _Var3 = __C_specific_handler(param_1,param_2,param_3,param_4);
+    EVar3 = __C_specific_handler(param_1,param_2,param_3,param_4);
   }
-  return _Var3;
+  return EVar3;
 }
 

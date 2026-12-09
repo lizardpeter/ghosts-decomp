@@ -2,56 +2,67 @@
 
 // 1403ACF70  getenv  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/getenv.c:75)
 
-char * __cdecl getenv(char *param_1)
+/* Library Function - Single Match
+    getenv
+   
+   Library: Visual Studio 2012 Release */
+
+char * __cdecl getenv(char *_VarName)
 
 {
-  int *piVar1;
-  ulong64 uVar2;
+  ulong *puVar1;
+  size_t sVar2;
   char *pcVar3;
   
-  if ((param_1 != (char *)0x0) && (uVar2 = strnlen(param_1,0x7fff), uVar2 < 0x7fff)) {
+  if ((_VarName != (char *)0x0) && (sVar2 = strnlen(_VarName,0x7fff), sVar2 < 0x7fff)) {
     _lock(7);
-    pcVar3 = _getenv_helper_nolock(param_1);
-    _unlock(7);
+    pcVar3 = _getenv_helper_nolock(_VarName);
+    FUN_1403c079c(7);
     return pcVar3;
   }
-  piVar1 = _errno();
-  *piVar1 = 0x16;
-  _invalid_parameter_noinfo();
+  puVar1 = __doserrno();
+  *puVar1 = 0x16;
+  FUN_1403b7960();
   return (char *)0x0;
 }
 
 
-// 140480BD8  getenv$fin$0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/getenv.c:85)
+// 140480BD8  FUN_140480bd8  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/getenv.c:85)
 
-void getenv_fin_0(void)
+void FUN_140480bd8(void)
 
 {
-  _unlock(7);
+  FUN_1403c079c(7);
   return;
 }
 
 
 // 1403ACECC  _getenv_helper_nolock  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/getenv.c:95)
 
+/* Library Function - Single Match
+    _getenv_helper_nolock
+   
+   Library: Visual Studio 2012 Release */
+
 char * __cdecl _getenv_helper_nolock(char *param_1)
 
 {
   int iVar1;
-  ulonglong extraout_RAX;
-  ulonglong extraout_RAX_00;
-  char **ppcVar2;
+  size_t sVar2;
+  size_t sVar3;
+  longlong *plVar4;
   
-  if (((__env_initialized != 0) &&
-      ((_environ != (char **)0x0 ||
-       (((_wenviron != (ushort **)0x0 && (iVar1 = __wtomb_environ(), iVar1 == 0)) &&
-        (_environ != (char **)0x0)))))) && (ppcVar2 = _environ, param_1 != (char *)0x0)) {
-    strlen();
-    for (; *ppcVar2 != (char *)0x0; ppcVar2 = ppcVar2 + 1) {
-      strlen();
-      if (((extraout_RAX < extraout_RAX_00) && ((*ppcVar2)[extraout_RAX] == '=')) &&
-         (iVar1 = _mbsnbicoll((uchar *)*ppcVar2,(uchar *)param_1,extraout_RAX), iVar1 == 0)) {
-        return *ppcVar2 + extraout_RAX + 1;
+  if (((DAT_14589cf9c != 0) &&
+      ((DAT_1458969d8 != (longlong *)0x0 ||
+       (((DAT_1458969e0 != 0 && (iVar1 = __wtomb_environ(), iVar1 == 0)) &&
+        (DAT_1458969d8 != (longlong *)0x0)))))) && (plVar4 = DAT_1458969d8, param_1 != (char *)0x0))
+  {
+    sVar2 = strlen(param_1);
+    for (; (char *)*plVar4 != (char *)0x0; plVar4 = plVar4 + 1) {
+      sVar3 = strlen((char *)*plVar4);
+      if (((sVar2 < sVar3) && (*(char *)(*plVar4 + sVar2) == '=')) &&
+         (iVar1 = FUN_1403c24b8(*plVar4,param_1,sVar2), iVar1 == 0)) {
+        return (char *)(*plVar4 + 1 + sVar2);
       }
     }
   }
@@ -61,68 +72,72 @@ char * __cdecl _getenv_helper_nolock(char *param_1)
 
 // 1403ACDC8  _dupenv_s  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/getenv.c:303)
 
-int __cdecl _dupenv_s(char **param_1,ulong64 *param_2,char *param_3)
+/* Library Function - Single Match
+    _dupenv_s
+   
+   Library: Visual Studio 2012 Release */
+
+errno_t __cdecl _dupenv_s(char **_PBuffer,size_t *_PBufferSizeInBytes,char *_VarName)
 
 {
-  ulong64 uVar1;
-  int iVar2;
-  int *piVar3;
-  char *pcVar4;
-  longlong extraout_RAX;
-  char *pcVar5;
-  int iVar6;
+  errno_t eVar1;
+  ulong *puVar2;
+  char *_Str;
+  size_t sVar3;
+  char *_Dst;
+  ulong uVar4;
   
   _lock(7);
-  if (param_1 != (char **)0x0) {
-    *param_1 = (char *)0x0;
-    if (param_2 != (ulong64 *)0x0) {
-      *param_2 = 0;
+  if (_PBuffer != (char **)0x0) {
+    *_PBuffer = (char *)0x0;
+    if (_PBufferSizeInBytes != (size_t *)0x0) {
+      *_PBufferSizeInBytes = 0;
     }
-    if (param_3 != (char *)0x0) {
-      pcVar4 = _getenv_helper_nolock(param_3);
-      iVar6 = 0;
-      if (pcVar4 != (char *)0x0) {
-        strlen();
-        uVar1 = extraout_RAX + 1;
-        pcVar5 = calloc(uVar1,1);
-        *param_1 = pcVar5;
-        if (pcVar5 == (char *)0x0) {
-          piVar3 = _errno();
-          *piVar3 = 0xc;
-          piVar3 = _errno();
-          iVar6 = *piVar3;
+    if (_VarName != (char *)0x0) {
+      _Str = _getenv_helper_nolock(_VarName);
+      uVar4 = 0;
+      if (_Str != (char *)0x0) {
+        sVar3 = strlen(_Str);
+        sVar3 = sVar3 + 1;
+        _Dst = calloc(sVar3,1);
+        *_PBuffer = _Dst;
+        if (_Dst == (char *)0x0) {
+          puVar2 = __doserrno();
+          *puVar2 = 0xc;
+          puVar2 = __doserrno();
+          uVar4 = *puVar2;
         }
         else {
-          iVar2 = strcpy_s(pcVar5,uVar1,pcVar4);
-          if (iVar2 != 0) {
+          eVar1 = strcpy_s(_Dst,sVar3,_Str);
+          if (eVar1 != 0) {
                     /* WARNING: Subroutine does not return */
             _invoke_watson((wchar_t *)0x0,(wchar_t *)0x0,(wchar_t *)0x0,0,0);
           }
-          if (param_2 != (ulong64 *)0x0) {
-            *param_2 = uVar1;
-            iVar6 = 0;
+          if (_PBufferSizeInBytes != (size_t *)0x0) {
+            *_PBufferSizeInBytes = sVar3;
+            uVar4 = 0;
           }
         }
       }
       goto LAB_1403ace8c;
     }
   }
-  piVar3 = _errno();
-  *piVar3 = 0x16;
-  _invalid_parameter_noinfo();
-  iVar6 = 0x16;
+  puVar2 = __doserrno();
+  *puVar2 = 0x16;
+  FUN_1403b7960();
+  uVar4 = 0x16;
 LAB_1403ace8c:
-  _unlock(7);
-  return iVar6;
+  FUN_1403c079c(7);
+  return uVar4;
 }
 
 
-// 140480BBF  _dupenv_s$fin$0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/getenv.c:314)
+// 140480BBF  FUN_140480bbf  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/getenv.c:314)
 
-void _dupenv_s_fin_0(void)
+void FUN_140480bbf(void)
 
 {
-  _unlock(7);
+  FUN_1403c079c(7);
   return;
 }
 

@@ -2,7 +2,12 @@
 
 // 1403B1A00  _time64  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/time64.c:56)
 
-long64 __cdecl _time64(long64 *param_1)
+/* Library Function - Single Match
+    _time64
+   
+   Library: Visual Studio 2012 Release */
+
+__time64_t __cdecl _time64(__time64_t *_Time)
 
 {
   ulonglong uVar1;
@@ -13,8 +18,8 @@ long64 __cdecl _time64(long64 *param_1)
   if (0x793406fff < uVar1) {
     uVar1 = 0xffffffffffffffff;
   }
-  if (param_1 != (long64 *)0x0) {
-    *param_1 = uVar1;
+  if (_Time != (__time64_t *)0x0) {
+    *_Time = uVar1;
   }
   return uVar1;
 }

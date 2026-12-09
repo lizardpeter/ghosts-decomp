@@ -2,102 +2,112 @@
 
 // 1403C41A4  strcat_s  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/tcscat_s.inl:13)
 
-int __cdecl strcat_s(char *param_1,ulong64 param_2,char *param_3)
+/* Library Function - Single Match
+    strcat_s
+   
+   Library: Visual Studio 2012 Release */
+
+errno_t __cdecl strcat_s(char *_Dst,rsize_t _SizeInBytes,char *_Src)
 
 {
   char cVar1;
-  int *piVar2;
+  ulong *puVar2;
   char *pcVar3;
   longlong lVar4;
-  int iVar5;
+  ulong uVar5;
   
-  if ((param_1 != (char *)0x0) && (param_2 != 0)) {
-    pcVar3 = param_1;
-    if (param_3 == (char *)0x0) {
-      *param_1 = '\0';
+  if ((_Dst != (char *)0x0) && (_SizeInBytes != 0)) {
+    pcVar3 = _Dst;
+    if (_Src == (char *)0x0) {
+      *_Dst = '\0';
     }
     else {
       do {
         if (*pcVar3 == '\0') break;
         pcVar3 = pcVar3 + 1;
-        param_2 = param_2 - 1;
-      } while (param_2 != 0);
-      if (param_2 != 0) {
-        lVar4 = (longlong)pcVar3 - (longlong)param_3;
+        _SizeInBytes = _SizeInBytes - 1;
+      } while (_SizeInBytes != 0);
+      if (_SizeInBytes != 0) {
+        lVar4 = (longlong)pcVar3 - (longlong)_Src;
         do {
-          cVar1 = *param_3;
-          param_3[lVar4] = cVar1;
-          param_3 = param_3 + 1;
+          cVar1 = *_Src;
+          _Src[lVar4] = cVar1;
+          _Src = _Src + 1;
           if (cVar1 == '\0') break;
-          param_2 = param_2 - 1;
-        } while (param_2 != 0);
-        if (param_2 != 0) {
+          _SizeInBytes = _SizeInBytes - 1;
+        } while (_SizeInBytes != 0);
+        if (_SizeInBytes != 0) {
           return 0;
         }
-        *param_1 = '\0';
-        piVar2 = _errno();
-        iVar5 = 0x22;
+        *_Dst = '\0';
+        puVar2 = __doserrno();
+        uVar5 = 0x22;
         goto LAB_1403c41cc;
       }
-      *param_1 = '\0';
+      *_Dst = '\0';
     }
   }
-  piVar2 = _errno();
-  iVar5 = 0x16;
+  puVar2 = __doserrno();
+  uVar5 = 0x16;
 LAB_1403c41cc:
-  *piVar2 = iVar5;
-  _invalid_parameter_noinfo();
-  return iVar5;
+  *puVar2 = uVar5;
+  FUN_1403b7960();
+  return uVar5;
 }
 
 
 // 1403CECCC  wcscat_s  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/tcscat_s.inl:13)
 
-int __cdecl wcscat_s(ushort *param_1,ulong64 param_2,wchar_t *param_3)
+/* Library Function - Single Match
+    wcscat_s
+   
+   Library: Visual Studio 2012 Release */
+
+errno_t __cdecl wcscat_s(wchar_t *_Dst,rsize_t _SizeInWords,wchar_t *_Src)
 
 {
   wchar_t wVar1;
-  int *piVar2;
-  ushort *puVar3;
+  ulong *puVar2;
+  wchar_t *pwVar3;
   longlong lVar4;
-  int iVar5;
+  ulong uVar5;
   
-  if ((param_1 != (ushort *)0x0) && (param_2 != 0)) {
-    puVar3 = param_1;
-    if (param_3 == (wchar_t *)0x0) {
-      *param_1 = 0;
+  if ((_Dst != (wchar_t *)0x0) && (_SizeInWords != 0)) {
+    pwVar3 = _Dst;
+    if (_Src == (wchar_t *)0x0) {
+      *_Dst = L'\0';
     }
     else {
       do {
-        if (*puVar3 == 0) break;
-        puVar3 = puVar3 + 1;
-        param_2 = param_2 - 1;
-      } while (param_2 != 0);
-      if (param_2 != 0) {
-        lVar4 = (longlong)puVar3 - (longlong)param_3;
+        if (*pwVar3 == L'\0') break;
+        pwVar3 = pwVar3 + 1;
+        _SizeInWords = _SizeInWords - 1;
+      } while (_SizeInWords != 0);
+      if (_SizeInWords != 0) {
+        lVar4 = (longlong)pwVar3 - (longlong)_Src;
         do {
-          wVar1 = *param_3;
-          *(wchar_t *)(lVar4 + (longlong)param_3) = wVar1;
-          param_3 = param_3 + 1;
+          wVar1 = *_Src;
+          *(wchar_t *)(lVar4 + (longlong)_Src) = wVar1;
+          _Src = _Src + 1;
           if (wVar1 == L'\0') break;
-          param_2 = param_2 - 1;
-        } while (param_2 != 0);
-        if (param_2 != 0) {
+          _SizeInWords = _SizeInWords - 1;
+        } while (_SizeInWords != 0);
+        if (_SizeInWords != 0) {
           return 0;
         }
-        *param_1 = 0;
-        piVar2 = _errno();
-        iVar5 = 0x22;
+        *_Dst = L'\0';
+        puVar2 = __doserrno();
+        uVar5 = 0x22;
         goto LAB_1403cecf5;
       }
-      *param_1 = 0;
+      *_Dst = L'\0';
     }
   }
-  piVar2 = _errno();
-  iVar5 = 0x16;
+  puVar2 = __doserrno();
+  uVar5 = 0x16;
 LAB_1403cecf5:
-  *piVar2 = iVar5;
-  _invalid_parameter_noinfo();
-  return iVar5;
+  *puVar2 = uVar5;
+  FUN_1403b7960();
+  return uVar5;
 }
 

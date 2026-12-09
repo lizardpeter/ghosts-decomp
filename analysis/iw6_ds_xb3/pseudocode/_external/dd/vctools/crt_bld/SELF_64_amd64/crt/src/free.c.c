@@ -2,19 +2,24 @@
 
 // 1403AD7DC  free  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/free.c:40)
 
-void __cdecl free(void *param_1)
+/* Library Function - Single Match
+    free
+   
+   Library: Visual Studio 2012 Release */
+
+void __cdecl free(void *_Memory)
 
 {
   BOOL BVar1;
   DWORD DVar2;
-  int iVar3;
-  int *piVar4;
+  ulong uVar3;
+  ulong *puVar4;
   
-  if ((param_1 != (void *)0x0) && (BVar1 = HeapFree(_crtheap,0,param_1), BVar1 == 0)) {
-    piVar4 = _errno();
+  if ((_Memory != (void *)0x0) && (BVar1 = HeapFree(DAT_145897a30,0,_Memory), BVar1 == 0)) {
+    puVar4 = __doserrno();
     DVar2 = GetLastError();
-    iVar3 = _get_errno_from_oserr(DVar2);
-    *piVar4 = iVar3;
+    uVar3 = _get_errno_from_oserr(DVar2);
+    *puVar4 = uVar3;
   }
   return;
 }

@@ -57,7 +57,7 @@ LAB_1403acad4:
   1403ACAD7  418B44C204           MOV EAX,dword ptr [R10 + RAX*0x8 + 0x4]
   1403ACADC  C3                   RET
 
-; 1403ACA70  _errno  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/dosmap.c:279)
+; 1403ACA70  __doserrno  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/dosmap.c:279)
   1403ACA70  4883EC28             SUB RSP,0x28
   1403ACA74  E8D3C50000           CALL 0x1403b904c
   1403ACA79  4885C0               TEST RAX,RAX

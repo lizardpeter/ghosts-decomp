@@ -16,29 +16,29 @@ undefined8 FUN_140448d30(undefined8 *param_1,int *param_2)
   undefined8 uVar7;
   
   uVar7 = 0x140448d40;
-  iVar3 = ssl_cert_type(0);
+  iVar3 = FUN_140455520(0);
   if (iVar3 < 0) {
-    ERR_put_error(0x14,0xc1,0xf7,".\\ssl\\ssl_rsa.c",0xbd);
+    FUN_1403f92a0(0x14,0xc1,0xf7,".\\ssl\\ssl_rsa.c",0xbd);
     return 0;
   }
   plVar2 = param_1 + (longlong)iVar3 * 2 + 9;
   if (*plVar2 != 0) {
-    uVar5 = X509_get_pubkey();
-    EVP_PKEY_copy_parameters(uVar5,param_2);
-    EVP_PKEY_free(uVar5);
-    ERR_clear_error();
-    if (((*param_2 != 6) || (uVar6 = RSA_flags(*(undefined8 *)(param_2 + 4)), (uVar6 & 1) == 0)) &&
-       (iVar4 = X509_check_private_key(*plVar2,param_2), iVar4 == 0)) {
-      X509_free(*plVar2);
+    uVar5 = FUN_1403f3310();
+    FUN_1403f2a90(uVar5,param_2);
+    FUN_1403f2d30(uVar5);
+    FUN_1403f93c0();
+    if (((*param_2 != 6) || (uVar6 = FUN_140406c50(*(undefined8 *)(param_2 + 4)), (uVar6 & 1) == 0))
+       && (iVar4 = FUN_1403f3340(*plVar2,param_2), iVar4 == 0)) {
+      FUN_140400000(*plVar2);
       *plVar2 = 0;
       return 0;
     }
   }
   lVar1 = (longlong)iVar3 + 5;
   if (param_1[lVar1 * 2] != 0) {
-    EVP_PKEY_free();
+    FUN_1403f2d30();
   }
-  CRYPTO_add_lock(param_2 + 2,1,10,".\\ssl\\ssl_rsa.c",0xdb,uVar7);
+  FUN_1404037d0(param_2 + 2,1,10,".\\ssl\\ssl_rsa.c",0xdb,uVar7);
   param_1[lVar1 * 2] = param_2;
   *param_1 = plVar2;
   *(undefined4 *)(param_1 + 1) = 0;
@@ -46,11 +46,11 @@ undefined8 FUN_140448d30(undefined8 *param_1,int *param_2)
 }
 
 
-// 140448E70  SSL_use_PrivateKey  (line unknown)
+// 140448E70  FUN_140448e70  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 
-undefined8 SSL_use_PrivateKey(longlong param_1,longlong param_2)
+undefined8 FUN_140448e70(longlong param_1,longlong param_2)
 
 {
   int iVar1;
@@ -58,12 +58,12 @@ undefined8 SSL_use_PrivateKey(longlong param_1,longlong param_2)
   
   uVar2 = 0x140448e7c;
   if (param_2 == 0) {
-    ERR_put_error(0x14,0xc9,0x43,".\\ssl\\ssl_rsa.c",0x12d,0x140448e7c);
+    FUN_1403f92a0(0x14,0xc9,0x43,".\\ssl\\ssl_rsa.c",0x12d,0x140448e7c);
     return 0;
   }
-  iVar1 = ssl_cert_inst((undefined8 *)(param_1 + 0xf8));
+  iVar1 = FUN_140452370((undefined8 *)(param_1 + 0xf8));
   if (iVar1 == 0) {
-    ERR_put_error(0x14,0xc9,0x41,".\\ssl\\ssl_rsa.c",0x132,uVar2);
+    FUN_1403f92a0(0x14,0xc9,0x41,".\\ssl\\ssl_rsa.c",0x132,uVar2);
     return 0;
   }
   uVar2 = FUN_140448d30(*(undefined8 *)(param_1 + 0xf8),param_2);
@@ -86,39 +86,39 @@ undefined8 FUN_140448f10(longlong *param_1,longlong param_2)
   undefined8 uVar6;
   
   uVar6 = 0x140448f25;
-  lVar3 = X509_get_pubkey(param_2);
+  lVar3 = FUN_1403f3310(param_2);
   if (lVar3 == 0) {
-    ERR_put_error(0x14,0xbf,0x10c,".\\ssl\\ssl_rsa.c",0x192,uVar6);
+    FUN_1403f92a0(0x14,0xbf,0x10c,".\\ssl\\ssl_rsa.c",0x192,uVar6);
     return 0;
   }
-  iVar2 = ssl_cert_type(param_2,lVar3);
+  iVar2 = FUN_140455520(param_2,lVar3);
   if (iVar2 < 0) {
-    ERR_put_error(0x14,0xbf,0xf7,".\\ssl\\ssl_rsa.c",0x199,uVar6);
-    EVP_PKEY_free(lVar3);
+    FUN_1403f92a0(0x14,0xbf,0xf7,".\\ssl\\ssl_rsa.c",0x199,uVar6);
+    FUN_1403f2d30(lVar3);
     return 0;
   }
   lVar5 = (longlong)iVar2;
   lVar1 = lVar5 + 5;
   if (param_1[lVar1 * 2] != 0) {
-    EVP_PKEY_copy_parameters(lVar3);
-    ERR_clear_error();
+    FUN_1403f2a90(lVar3);
+    FUN_1403f93c0();
     if (*(int *)param_1[lVar1 * 2] == 6) {
-      uVar4 = RSA_flags(*(undefined8 *)((int *)param_1[lVar1 * 2] + 4));
+      uVar4 = FUN_140406c50(*(undefined8 *)((int *)param_1[lVar1 * 2] + 4));
       if ((uVar4 & 1) != 0) goto LAB_140449022;
     }
-    iVar2 = X509_check_private_key(param_2,param_1[lVar1 * 2]);
+    iVar2 = FUN_1403f3340(param_2,param_1[lVar1 * 2]);
     if (iVar2 == 0) {
-      EVP_PKEY_free(param_1[lVar1 * 2]);
+      FUN_1403f2d30(param_1[lVar1 * 2]);
       param_1[lVar1 * 2] = 0;
-      ERR_clear_error();
+      FUN_1403f93c0();
     }
   }
 LAB_140449022:
-  EVP_PKEY_free(lVar3);
+  FUN_1403f2d30(lVar3);
   if (param_1[lVar5 * 2 + 9] != 0) {
-    X509_free();
+    FUN_140400000();
   }
-  CRYPTO_add_lock(param_2 + 0x1c,1,3,".\\ssl\\ssl_rsa.c",0x1bd);
+  FUN_1404037d0(param_2 + 0x1c,1,3,".\\ssl\\ssl_rsa.c",0x1bd);
   param_1[lVar5 * 2 + 9] = param_2;
   *param_1 = (longlong)(param_1 + lVar5 * 2 + 9);
   *(undefined4 *)(param_1 + 1) = 0;
@@ -126,11 +126,11 @@ LAB_140449022:
 }
 
 
-// 140449090  SSL_CTX_use_PrivateKey  (line unknown)
+// 140449090  FUN_140449090  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 
-undefined8 SSL_CTX_use_PrivateKey(longlong param_1,longlong param_2)
+undefined8 FUN_140449090(longlong param_1,longlong param_2)
 
 {
   int iVar1;
@@ -138,12 +138,12 @@ undefined8 SSL_CTX_use_PrivateKey(longlong param_1,longlong param_2)
   
   uVar2 = 0x14044909c;
   if (param_2 == 0) {
-    ERR_put_error(0x14,0xae,0x43,".\\ssl\\ssl_rsa.c",0x26d,0x14044909c);
+    FUN_1403f92a0(0x14,0xae,0x43,".\\ssl\\ssl_rsa.c",0x26d,0x14044909c);
     return 0;
   }
-  iVar1 = ssl_cert_inst((undefined8 *)(param_1 + 0x120));
+  iVar1 = FUN_140452370((undefined8 *)(param_1 + 0x120));
   if (iVar1 == 0) {
-    ERR_put_error(0x14,0xae,0x41,".\\ssl\\ssl_rsa.c",0x272,uVar2);
+    FUN_1403f92a0(0x14,0xae,0x41,".\\ssl\\ssl_rsa.c",0x272,uVar2);
     return 0;
   }
   uVar2 = FUN_140448d30(*(undefined8 *)(param_1 + 0x120),param_2);
@@ -151,11 +151,11 @@ undefined8 SSL_CTX_use_PrivateKey(longlong param_1,longlong param_2)
 }
 
 
-// 140449130  SSL_CTX_use_PrivateKey_file  (line unknown)
+// 140449130  FUN_140449130  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 
-undefined4 SSL_CTX_use_PrivateKey_file(longlong param_1,undefined8 param_2,int param_3)
+undefined4 FUN_140449130(longlong param_1,undefined8 param_2,int param_3)
 
 {
   int iVar1;
@@ -169,13 +169,13 @@ undefined4 SSL_CTX_use_PrivateKey_file(longlong param_1,undefined8 param_2,int p
   
   uVar8 = 0x140449150;
   uVar2 = 0;
-  uVar3 = BIO_s_file();
-  lVar4 = BIO_new(uVar3);
+  uVar3 = FUN_14040e050();
+  lVar4 = FUN_1403f3ff0(uVar3);
   if (lVar4 == 0) {
-    ERR_put_error(0x14,0xb0,7,".\\ssl\\ssl_rsa.c",0x282,uVar8);
+    FUN_1403f92a0(0x14,0xb0,7,".\\ssl\\ssl_rsa.c",0x282,uVar8);
     return 0;
   }
-  iVar1 = BIO_ctrl(lVar4,0x6c,3,param_2);
+  iVar1 = FUN_1403f3b10(lVar4,0x6c,3,param_2);
   if (iVar1 < 1) {
     uVar7 = 0x288;
     uVar6 = 2;
@@ -183,8 +183,8 @@ undefined4 SSL_CTX_use_PrivateKey_file(longlong param_1,undefined8 param_2,int p
   else {
     if (param_3 == 1) {
       uVar6 = 9;
-      lVar5 = PEM_read_bio_PrivateKey
-                        (lVar4,0,*(undefined8 *)(param_1 + 0xa0),*(undefined8 *)(param_1 + 0xa8));
+      lVar5 = FUN_140430c90(lVar4,0,*(undefined8 *)(param_1 + 0xa0),*(undefined8 *)(param_1 + 0xa8))
+      ;
     }
     else {
       if (param_3 != 2) {
@@ -193,28 +193,28 @@ undefined4 SSL_CTX_use_PrivateKey_file(longlong param_1,undefined8 param_2,int p
         goto LAB_140449230;
       }
       uVar6 = 0xd;
-      lVar5 = d2i_PrivateKey_bio(lVar4,0);
+      lVar5 = FUN_140410e10(lVar4,0);
     }
     if (lVar5 != 0) {
-      uVar2 = SSL_CTX_use_PrivateKey(param_1,lVar5);
-      EVP_PKEY_free(lVar5);
+      uVar2 = FUN_140449090(param_1,lVar5);
+      FUN_1403f2d30(lVar5);
       goto LAB_140449246;
     }
     uVar7 = 0x29d;
   }
 LAB_140449230:
-  ERR_put_error(0x14,0xb0,uVar6,".\\ssl\\ssl_rsa.c",uVar7,uVar8);
+  FUN_1403f92a0(0x14,0xb0,uVar6,".\\ssl\\ssl_rsa.c",uVar7,uVar8);
 LAB_140449246:
-  BIO_free(lVar4);
+  FUN_1403f3490(lVar4);
   return uVar2;
 }
 
 
-// 140449270  SSL_use_certificate  (line unknown)
+// 140449270  FUN_140449270  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 
-undefined8 SSL_use_certificate(longlong param_1,longlong param_2)
+undefined8 FUN_140449270(longlong param_1,longlong param_2)
 
 {
   int iVar1;
@@ -222,12 +222,12 @@ undefined8 SSL_use_certificate(longlong param_1,longlong param_2)
   
   uVar2 = 0x14044927c;
   if (param_2 == 0) {
-    ERR_put_error(0x14,0xc6,0x43,".\\ssl\\ssl_rsa.c",0x49,0x14044927c);
+    FUN_1403f92a0(0x14,0xc6,0x43,".\\ssl\\ssl_rsa.c",0x49,0x14044927c);
     return 0;
   }
-  iVar1 = ssl_cert_inst((undefined8 *)(param_1 + 0xf8));
+  iVar1 = FUN_140452370((undefined8 *)(param_1 + 0xf8));
   if (iVar1 == 0) {
-    ERR_put_error(0x14,0xc6,0x41,".\\ssl\\ssl_rsa.c",0x4e,uVar2);
+    FUN_1403f92a0(0x14,0xc6,0x41,".\\ssl\\ssl_rsa.c",0x4e,uVar2);
     return 0;
   }
   uVar2 = FUN_140448f10(*(undefined8 *)(param_1 + 0xf8),param_2);
@@ -235,11 +235,11 @@ undefined8 SSL_use_certificate(longlong param_1,longlong param_2)
 }
 
 
-// 140449310  SSL_CTX_use_certificate  (line unknown)
+// 140449310  FUN_140449310  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 
-undefined8 SSL_CTX_use_certificate(longlong param_1,longlong param_2)
+undefined8 FUN_140449310(longlong param_1,longlong param_2)
 
 {
   int iVar1;
@@ -247,12 +247,12 @@ undefined8 SSL_CTX_use_certificate(longlong param_1,longlong param_2)
   
   uVar2 = 0x14044931c;
   if (param_2 == 0) {
-    ERR_put_error(0x14,0xab,0x43,".\\ssl\\ssl_rsa.c",0x17f,0x14044931c);
+    FUN_1403f92a0(0x14,0xab,0x43,".\\ssl\\ssl_rsa.c",0x17f,0x14044931c);
     return 0;
   }
-  iVar1 = ssl_cert_inst((undefined8 *)(param_1 + 0x120));
+  iVar1 = FUN_140452370((undefined8 *)(param_1 + 0x120));
   if (iVar1 == 0) {
-    ERR_put_error(0x14,0xab,0x41,".\\ssl\\ssl_rsa.c",0x184,uVar2);
+    FUN_1403f92a0(0x14,0xab,0x41,".\\ssl\\ssl_rsa.c",0x184,uVar2);
     return 0;
   }
   uVar2 = FUN_140448f10(*(undefined8 *)(param_1 + 0x120),param_2);
@@ -260,11 +260,11 @@ undefined8 SSL_CTX_use_certificate(longlong param_1,longlong param_2)
 }
 
 
-// 1404493B0  SSL_CTX_use_certificate_file  (line unknown)
+// 1404493B0  FUN_1404493b0  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 
-undefined4 SSL_CTX_use_certificate_file(longlong param_1,undefined8 param_2,int param_3)
+undefined4 FUN_1404493b0(longlong param_1,undefined8 param_2,int param_3)
 
 {
   int iVar1;
@@ -278,13 +278,13 @@ undefined4 SSL_CTX_use_certificate_file(longlong param_1,undefined8 param_2,int 
   
   uVar8 = 0x1404493d0;
   uVar2 = 0;
-  uVar3 = BIO_s_file();
-  lVar4 = BIO_new(uVar3);
+  uVar3 = FUN_14040e050();
+  lVar4 = FUN_1403f3ff0(uVar3);
   if (lVar4 == 0) {
-    ERR_put_error(0x14,0xad,7,".\\ssl\\ssl_rsa.c",0x1d0,uVar8);
+    FUN_1403f92a0(0x14,0xad,7,".\\ssl\\ssl_rsa.c",0x1d0,uVar8);
     return 0;
   }
-  iVar1 = BIO_ctrl(lVar4,0x6c,3,param_2);
+  iVar1 = FUN_1403f3b10(lVar4,0x6c,3,param_2);
   if (iVar1 < 1) {
     uVar7 = 0x1d6;
     uVar6 = 2;
@@ -292,7 +292,7 @@ undefined4 SSL_CTX_use_certificate_file(longlong param_1,undefined8 param_2,int 
   else {
     if (param_3 == 2) {
       uVar6 = 0xd;
-      lVar5 = d2i_X509_bio(lVar4,0);
+      lVar5 = FUN_140410d30(lVar4,0);
     }
     else {
       if (param_3 != 1) {
@@ -301,29 +301,29 @@ undefined4 SSL_CTX_use_certificate_file(longlong param_1,undefined8 param_2,int 
         goto LAB_1404494b0;
       }
       uVar6 = 9;
-      lVar5 = PEM_read_bio_X509(lVar4,0,*(undefined8 *)(param_1 + 0xa0),
-                                *(undefined8 *)(param_1 + 0xa8));
+      lVar5 = FUN_1403fdae0(lVar4,0,*(undefined8 *)(param_1 + 0xa0),*(undefined8 *)(param_1 + 0xa8))
+      ;
     }
     if (lVar5 != 0) {
-      uVar2 = SSL_CTX_use_certificate(param_1,lVar5);
-      X509_free(lVar5);
+      uVar2 = FUN_140449310(param_1,lVar5);
+      FUN_140400000(lVar5);
       goto LAB_1404494c6;
     }
     uVar7 = 0x1eb;
   }
 LAB_1404494b0:
-  ERR_put_error(0x14,0xad,uVar6,".\\ssl\\ssl_rsa.c",uVar7,uVar8);
+  FUN_1403f92a0(0x14,0xad,uVar6,".\\ssl\\ssl_rsa.c",uVar7,uVar8);
 LAB_1404494c6:
-  BIO_free(lVar4);
+  FUN_1403f3490(lVar4);
   return uVar2;
 }
 
 
-// 1404494F0  SSL_CTX_use_certificate_chain_file  (line unknown)
+// 1404494F0  FUN_1404494f0  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 
-int SSL_CTX_use_certificate_chain_file(longlong param_1,undefined8 param_2)
+int FUN_1404494f0(longlong param_1,undefined8 param_2)
 
 {
   int iVar1;
@@ -337,47 +337,47 @@ int SSL_CTX_use_certificate_chain_file(longlong param_1,undefined8 param_2)
   
   uVar8 = 0x14044950a;
   iVar2 = 0;
-  ERR_clear_error();
-  uVar4 = BIO_s_file();
-  lVar5 = BIO_new(uVar4);
+  FUN_1403f93c0();
+  uVar4 = FUN_14040e050();
+  lVar5 = FUN_1403f3ff0(uVar4);
   if (lVar5 == 0) {
-    ERR_put_error(0x14,0xdc,7,".\\ssl\\ssl_rsa.c",0x2cc,uVar8);
+    FUN_1403f92a0(0x14,0xdc,7,".\\ssl\\ssl_rsa.c",0x2cc,uVar8);
   }
   else {
-    iVar1 = BIO_ctrl(lVar5,0x6c,3,param_2);
+    iVar1 = FUN_1403f3b10(lVar5,0x6c,3,param_2);
     if (iVar1 < 1) {
-      ERR_put_error(0x14,0xdc,2,".\\ssl\\ssl_rsa.c",0x2d2,uVar8);
+      FUN_1403f92a0(0x14,0xdc,2,".\\ssl\\ssl_rsa.c",0x2d2,uVar8);
     }
     else {
-      lVar6 = PEM_read_bio_X509_AUX
-                        (lVar5,0,*(undefined8 *)(param_1 + 0xa0),*(undefined8 *)(param_1 + 0xa8));
+      lVar6 = FUN_140413ad0(lVar5,0,*(undefined8 *)(param_1 + 0xa0),*(undefined8 *)(param_1 + 0xa8))
+      ;
       if (lVar6 == 0) {
-        ERR_put_error(0x14,0xdc,9,".\\ssl\\ssl_rsa.c",0x2d9);
+        FUN_1403f92a0(0x14,0xdc,9,".\\ssl\\ssl_rsa.c",0x2d9);
       }
       else {
-        iVar2 = SSL_CTX_use_certificate(param_1,lVar6);
-        iVar1 = ERR_peek_error();
+        iVar2 = FUN_140449310(param_1,lVar6);
+        iVar1 = FUN_1403f9930();
         if (iVar1 == 0) {
           if (iVar2 != 0) {
             if (*(longlong *)(param_1 + 0xf0) != 0) {
-              sk_pop_free(*(longlong *)(param_1 + 0xf0),X509_free);
+              FUN_1403fb430(*(longlong *)(param_1 + 0xf0),FUN_140400000);
               *(undefined8 *)(param_1 + 0xf0) = 0;
             }
-            lVar7 = PEM_read_bio_X509(lVar5,0,*(undefined8 *)(param_1 + 0xa0),
-                                      *(undefined8 *)(param_1 + 0xa8));
+            lVar7 = FUN_1403fdae0(lVar5,0,*(undefined8 *)(param_1 + 0xa0),
+                                  *(undefined8 *)(param_1 + 0xa8));
             while (lVar7 != 0) {
-              iVar1 = SSL_CTX_ctrl(param_1,0xe,0,lVar7);
+              iVar1 = FUN_140446fc0(param_1,0xe,0,lVar7);
               if (iVar1 == 0) {
-                X509_free(lVar7);
+                FUN_140400000(lVar7);
                 iVar2 = 0;
                 goto LAB_1404496ba;
               }
-              lVar7 = PEM_read_bio_X509(lVar5,0,*(undefined8 *)(param_1 + 0xa0),
-                                        *(undefined8 *)(param_1 + 0xa8));
+              lVar7 = FUN_1403fdae0(lVar5,0,*(undefined8 *)(param_1 + 0xa0),
+                                    *(undefined8 *)(param_1 + 0xa8));
             }
-            uVar3 = ERR_peek_last_error();
+            uVar3 = FUN_1403f9980();
             if (((uVar3 & 0xff000000) == 0x9000000) && ((uVar3 & 0xfff) == 0x6c)) {
-              ERR_clear_error();
+              FUN_1403f93c0();
             }
             else {
               iVar2 = 0;
@@ -390,10 +390,10 @@ int SSL_CTX_use_certificate_chain_file(longlong param_1,undefined8 param_2)
       }
 LAB_1404496ba:
       if (lVar6 != 0) {
-        X509_free(lVar6);
+        FUN_140400000(lVar6);
       }
     }
-    BIO_free(lVar5);
+    FUN_1403f3490(lVar5);
   }
   return iVar2;
 }

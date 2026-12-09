@@ -1,18 +1,18 @@
-2026-10-15 18:37:20 INFO  (LoggingInitialization) Using log config file: jar:file:/opt/ghidra/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
-2026-10-15 18:37:20 INFO  (LoggingInitialization) Using log file: /tmp/out/decompile-1.log  
-2026-10-15 18:37:20 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
-2026-10-15 18:37:20 INFO  (Preferences) Loading user preferences: /home/runner/.config/ghidra/ghidra_12.1.4_PUBLIC/preferences  
-2026-10-15 18:37:20 INFO  (ClassSearcher) Searching for classes...  
-2026-10-15 18:37:21 INFO  (ClassSearcher) Class search complete (1062 ms)  
-2026-10-15 18:37:22 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
-2026-10-15 18:37:22 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
-2026-10-15 18:37:22 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
-2026-10-15 18:37:22 INFO  (DefaultTrustManagerFactory) Trust manager disabled, cacerts have not been set  
-2026-10-15 18:37:22 INFO  (FileCacheMaintenanceDaemon) Starting cache cleanup: /var/tmp/runner-ghidra/fscache2  
-2026-10-15 18:37:22 INFO  (FileCacheMaintenanceDaemon) Finished cache cleanup, estimated storage used: 0  
-2026-10-15 18:37:23 INFO  (AnalyzeHeadless) Headless startup complete (3521 ms)  
-2026-10-15 18:37:23 INFO  (ClassSearcher) Class searcher loaded 59 extension points (20 false positives)  
-2026-10-15 18:37:23 INFO  (HeadlessAnalyzer) HEADLESS Script Paths:
+2026-12-09 20:13:22 INFO  (LoggingInitialization) Using log config file: jar:file:/opt/ghidra/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-12-09 20:13:22 INFO  (LoggingInitialization) Using log file: /tmp/out/decompile-1.log  
+2026-12-09 20:13:22 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-12-09 20:13:22 INFO  (Preferences) Loading user preferences: /home/runner/.config/ghidra/ghidra_12.1.4_PUBLIC/preferences  
+2026-12-09 20:13:22 INFO  (ClassSearcher) Searching for classes...  
+2026-12-09 20:13:23 INFO  (ClassSearcher) Class search complete (971 ms)  
+2026-12-09 20:13:24 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-12-09 20:13:25 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-12-09 20:13:25 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
+2026-12-09 20:13:25 INFO  (DefaultTrustManagerFactory) Trust manager disabled, cacerts have not been set  
+2026-12-09 20:13:25 INFO  (FileCacheMaintenanceDaemon) Starting cache cleanup: /var/tmp/runner-ghidra/fscache2  
+2026-12-09 20:13:25 INFO  (FileCacheMaintenanceDaemon) Finished cache cleanup, estimated storage used: 0  
+2026-12-09 20:13:26 INFO  (AnalyzeHeadless) Headless startup complete (4718 ms)  
+2026-12-09 20:13:26 INFO  (ClassSearcher) Class searcher loaded 59 extension points (20 false positives)  
+2026-12-09 20:13:26 INFO  (HeadlessAnalyzer) HEADLESS Script Paths:
     /opt/ghidra/Ghidra/Features/SystemEmulation/ghidra_scripts
     /opt/ghidra/Ghidra/Features/GnuDemangler/ghidra_scripts
     /home/runner/work/ghosts-decomp/ghosts-decomp/tools/ghidra
@@ -36,15 +36,14 @@
     /opt/ghidra/Ghidra/Features/FileFormats/ghidra_scripts
     /opt/ghidra/Ghidra/Features/BSim/ghidra_scripts
     /opt/ghidra/Ghidra/Features/BytePatterns/ghidra_scripts  
-2026-10-15 18:37:23 INFO  (HeadlessAnalyzer) HEADLESS: execution starts  
-2026-10-15 18:37:23 INFO  (HeadlessAnalyzer) Opening existing project: /tmp/proj/iw6  
-2026-10-15 18:37:23 DEBUG (DefaultProjectManager) No tools found; Installing default tools  
-2026-10-15 18:37:23 DEBUG (DefaultProjectManager) 	no recent project directories found  
-2026-10-15 18:37:23 INFO  (HeadlessProject) Opening project: /tmp/proj/iw6  
-2026-10-15 18:37:25 INFO  (HeadlessAnalyzer) REPORT: Processing read-only project file: /iw6_ds_xb3.exe  
-2026-10-15 18:37:25 INFO  (HeadlessAnalyzer) REPORT: Execute script: Decompile.java '/tmp/out/decomp-1.jsonl' '1' '6' '90'   
-2026-10-15 18:37:27 INFO  (HeadlessAnalyzer) SCRIPT: /home/runner/work/ghosts-decomp/ghosts-decomp/tools/ghidra/Decompile.java  
-2026-10-15 18:37:48 INFO  (GhidraScript) Decompile.java> shard 1: 1000 ok, 0 failed, 21s  
-2026-10-15 18:38:07 INFO  (GhidraScript) Decompile.java> shard 1: 2000 ok, 0 failed, 39s  
-2026-10-15 18:38:17 INFO  (GhidraScript) Decompile.java> shard 1: 3000 ok, 0 failed, 49s  
-2026-10-15 18:38:23 INFO  (GhidraScript) Decompile.java> shard 1 done: 3016 ok, 0 failed  
+2026-12-09 20:13:26 INFO  (HeadlessAnalyzer) HEADLESS: execution starts  
+2026-12-09 20:13:26 INFO  (HeadlessAnalyzer) Opening existing project: /tmp/proj/iw6  
+2026-12-09 20:13:26 DEBUG (DefaultProjectManager) No tools found; Installing default tools  
+2026-12-09 20:13:26 DEBUG (DefaultProjectManager) 	no recent project directories found  
+2026-12-09 20:13:26 INFO  (HeadlessProject) Opening project: /tmp/proj/iw6  
+2026-12-09 20:13:28 INFO  (HeadlessAnalyzer) REPORT: Processing read-only project file: /iw6_ds_xb3.exe  
+2026-12-09 20:13:28 INFO  (HeadlessAnalyzer) REPORT: Execute script: Decompile.java '/tmp/out/decomp-1.jsonl' '1' '6' '90'   
+2026-12-09 20:13:30 INFO  (HeadlessAnalyzer) SCRIPT: /home/runner/work/ghosts-decomp/ghosts-decomp/tools/ghidra/Decompile.java  
+2026-12-09 20:13:42 INFO  (GhidraScript) Decompile.java> shard 1: 1000 ok, 0 failed, 11s  
+2026-12-09 20:13:58 INFO  (GhidraScript) Decompile.java> shard 1: 2000 ok, 0 failed, 27s  
+2026-12-09 20:14:11 INFO  (GhidraScript) Decompile.java> shard 1 done: 2912 ok, 0 failed  

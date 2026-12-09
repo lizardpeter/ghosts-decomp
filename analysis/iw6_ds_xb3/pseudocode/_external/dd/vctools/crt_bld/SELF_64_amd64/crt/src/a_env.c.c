@@ -2,7 +2,12 @@
 
 // 1403CB530  __crtGetEnvironmentStringsA  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/a_env.c:40)
 
-void * __cdecl __crtGetEnvironmentStringsA(void)
+/* Library Function - Single Match
+    __crtGetEnvironmentStringsA
+   
+   Library: Visual Studio 2012 Release */
+
+LPVOID __cdecl __crtGetEnvironmentStringsA(void)
 
 {
   WCHAR WVar1;
@@ -41,6 +46,6 @@ void * __cdecl __crtGetEnvironmentStringsA(void)
     }
     FreeEnvironmentStringsW(lpWideCharStr);
   }
-  return (void *)0x0;
+  return (LPVOID)0x0;
 }
 

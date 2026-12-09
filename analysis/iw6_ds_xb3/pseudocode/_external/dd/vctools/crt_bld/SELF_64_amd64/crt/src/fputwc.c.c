@@ -3,81 +3,82 @@
 // 140472160  _fputwc_nolock  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/fputwc.c:87)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
+/* Library Function - Single Match
+    _fputwc_nolock
+   
+   Library: Visual Studio 2012 Release */
 
-ushort __cdecl _fputwc_nolock(wchar_t param_1,_iobuf *param_2)
+wint_t __cdecl _fputwc_nolock(wchar_t _Ch,FILE *_File)
 
 {
   int *piVar1;
   int iVar2;
   uint uVar3;
-  ioinfo *piVar4;
-  int iVar5;
-  ioinfo *piVar6;
+  errno_t eVar4;
+  undefined *puVar5;
+  undefined *puVar6;
   char *pcVar7;
   undefined1 auStack_58 [32];
   int local_38;
   char local_34 [12];
   ulonglong local_28;
   
-  local_28 = __security_cookie ^ (ulonglong)auStack_58;
-  if ((param_2->_flag & 0x40) == 0) {
-    iVar2 = _fileno(param_2);
-    piVar6 = &__badioinfo;
-    if ((iVar2 == -1) || (iVar2 = _fileno(param_2), iVar2 == -2)) {
-      piVar4 = &__badioinfo;
+  local_28 = DAT_1405f3a30 ^ (ulonglong)auStack_58;
+  if ((_File->_flag & 0x40) == 0) {
+    iVar2 = _fileno(_File);
+    puVar6 = &DAT_1405f4940;
+    if ((iVar2 == -1) || (iVar2 = _fileno(_File), iVar2 == -2)) {
+      puVar5 = &DAT_1405f4940;
     }
     else {
-      iVar2 = _fileno(param_2);
-      uVar3 = _fileno(param_2);
-      piVar4 = (ioinfo *)
-               ((ulonglong)(uVar3 & 0x1f) * 0x58 +
-               *(longlong *)(&__pioinfo + ((longlong)iVar2 >> 5) * 8));
+      iVar2 = _fileno(_File);
+      uVar3 = _fileno(_File);
+      puVar5 = (undefined *)
+               ((ulonglong)(uVar3 & 0x1f) * 0x58 + (&DAT_145897a40)[(longlong)iVar2 >> 5]);
     }
-    if (piVar4->textmode != '\x02') {
-      iVar2 = _fileno(param_2);
-      if ((iVar2 == -1) || (iVar2 = _fileno(param_2), iVar2 == -2)) {
-        piVar4 = &__badioinfo;
+    if ((puVar5[0x38] & 0x7f) != 2) {
+      iVar2 = _fileno(_File);
+      if ((iVar2 == -1) || (iVar2 = _fileno(_File), iVar2 == -2)) {
+        puVar5 = &DAT_1405f4940;
       }
       else {
-        iVar2 = _fileno(param_2);
-        uVar3 = _fileno(param_2);
-        piVar4 = (ioinfo *)
-                 ((ulonglong)(uVar3 & 0x1f) * 0x58 +
-                 *(longlong *)(&__pioinfo + ((longlong)iVar2 >> 5) * 8));
+        iVar2 = _fileno(_File);
+        uVar3 = _fileno(_File);
+        puVar5 = (undefined *)
+                 ((ulonglong)(uVar3 & 0x1f) * 0x58 + (&DAT_145897a40)[(longlong)iVar2 >> 5]);
       }
-      if (piVar4->textmode != '\x01') {
-        iVar2 = _fileno(param_2);
-        if ((iVar2 != -1) && (iVar2 = _fileno(param_2), iVar2 != -2)) {
-          iVar2 = _fileno(param_2);
-          uVar3 = _fileno(param_2);
-          piVar6 = (ioinfo *)
-                   ((ulonglong)(uVar3 & 0x1f) * 0x58 +
-                   *(longlong *)(&__pioinfo + ((longlong)iVar2 >> 5) * 8));
+      if ((puVar5[0x38] & 0x7f) != 1) {
+        iVar2 = _fileno(_File);
+        if ((iVar2 != -1) && (iVar2 = _fileno(_File), iVar2 != -2)) {
+          iVar2 = _fileno(_File);
+          uVar3 = _fileno(_File);
+          puVar6 = (undefined *)
+                   ((ulonglong)(uVar3 & 0x1f) * 0x58 + (&DAT_145897a40)[(longlong)iVar2 >> 5]);
         }
-        if ((piVar6->osfile & 0x80U) != 0) {
-          iVar2 = wctomb_s(&local_38,local_34,5,param_1);
-          iVar5 = 0;
-          if (iVar2 == 0) {
+        if ((puVar6[8] & 0x80) != 0) {
+          eVar4 = wctomb_s(&local_38,local_34,5,_Ch);
+          iVar2 = 0;
+          if (eVar4 == 0) {
             if (local_38 < 1) {
-              return param_1;
+              return _Ch;
             }
             pcVar7 = local_34;
             while( true ) {
-              piVar1 = &param_2->_cnt;
+              piVar1 = &_File->_cnt;
               *piVar1 = *piVar1 + -1;
               if (*piVar1 < 0) {
-                uVar3 = _flsbuf((int)*pcVar7,param_2);
+                uVar3 = FUN_1403bbde8((int)*pcVar7,_File);
               }
               else {
-                *param_2->_ptr = *pcVar7;
-                uVar3 = (uint)(byte)*param_2->_ptr;
-                param_2->_ptr = param_2->_ptr + 1;
+                *_File->_ptr = *pcVar7;
+                uVar3 = (uint)(byte)*_File->_ptr;
+                _File->_ptr = _File->_ptr + 1;
               }
               if (uVar3 == 0xffffffff) break;
-              iVar5 = iVar5 + 1;
+              iVar2 = iVar2 + 1;
               pcVar7 = pcVar7 + 1;
-              if (local_38 <= iVar5) {
-                return param_1;
+              if (local_38 <= iVar2) {
+                return _Ch;
               }
             }
           }
@@ -86,16 +87,15 @@ ushort __cdecl _fputwc_nolock(wchar_t param_1,_iobuf *param_2)
       }
     }
   }
-  iVar2 = param_2->_cnt + -2;
-  param_2->_cnt = iVar2;
+  iVar2 = _File->_cnt + -2;
+  _File->_cnt = iVar2;
   if (iVar2 < 0) {
-    iVar2 = _flswbuf((uint)(ushort)param_1,param_2);
-    param_1 = (wchar_t)iVar2;
+    _Ch = FUN_140472338(_Ch,_File);
   }
   else {
-    *(wchar_t *)param_2->_ptr = param_1;
-    param_2->_ptr = param_2->_ptr + 2;
+    *(wchar_t *)_File->_ptr = _Ch;
+    _File->_ptr = _File->_ptr + 2;
   }
-  return param_1;
+  return _Ch;
 }
 

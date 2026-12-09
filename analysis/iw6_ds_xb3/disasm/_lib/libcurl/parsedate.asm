@@ -509,5 +509,5 @@ LAB_1403efe6f:
   1403EFE9E  5F                   POP RDI
   1403EFE9F  C3                   RET
 
-; 1403EFEA0  curl_getdate  (line unknown)
+; 1403EFEA0  thunk_FUN_1403efae0  (line unknown)
   1403EFEA0  E93BFCFFFF           JMP 0x1403efae0

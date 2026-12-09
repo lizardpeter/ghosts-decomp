@@ -17,8 +17,8 @@ undefined8 FUN_140473ee0(longlong *param_1,longlong param_2,longlong param_3,uin
     uVar4 = 0;
     do {
       lVar2 = param_1[0xe];
-      DES_ecb3_encrypt(uVar4 + param_3,uVar4 + param_2,lVar2,lVar2 + 0x80,lVar2 + 0x100,
-                       (int)param_1[2]);
+      FUN_14047a3d0(uVar4 + param_3,uVar4 + param_2,lVar2,lVar2 + 0x80,lVar2 + 0x100,(int)param_1[2]
+                   );
       uVar3 = (int)uVar4 + uVar1;
       uVar4 = (ulonglong)uVar3;
     } while (uVar3 <= param_4 - uVar1);
@@ -37,9 +37,8 @@ undefined8 FUN_140473f70(longlong param_1,undefined8 param_2,undefined8 param_3,
   longlong lVar1;
   
   lVar1 = *(longlong *)(param_1 + 0x70);
-  DES_ede3_ofb64_encrypt
-            (param_3,param_2,param_4,lVar1,lVar1 + 0x80,lVar1 + 0x100,param_1 + 0x28,param_1 + 0x58)
-  ;
+  FUN_14047a4c0(param_3,param_2,param_4,lVar1,lVar1 + 0x80,lVar1 + 0x100,param_1 + 0x28,
+                param_1 + 0x58);
   return 1;
 }
 
@@ -54,9 +53,8 @@ undefined8 FUN_140473fe0(longlong param_1,undefined8 param_2,undefined8 param_3,
   longlong lVar1;
   
   lVar1 = *(longlong *)(param_1 + 0x70);
-  DES_ede3_cbc_encrypt
-            (param_3,param_2,param_4,lVar1,lVar1 + 0x80,lVar1 + 0x100,param_1 + 0x28,
-             CONCAT44(1,*(undefined4 *)(param_1 + 0x10)));
+  FUN_140419ab0(param_3,param_2,param_4,lVar1,lVar1 + 0x80,lVar1 + 0x100,param_1 + 0x28,
+                CONCAT44(1,*(undefined4 *)(param_1 + 0x10)));
   return 1;
 }
 
@@ -71,9 +69,8 @@ undefined8 FUN_140474040(longlong param_1,undefined8 param_2,undefined8 param_3,
   longlong lVar1;
   
   lVar1 = *(longlong *)(param_1 + 0x70);
-  DES_ede3_cfb64_encrypt
-            (param_3,param_2,param_4,lVar1,lVar1 + 0x80,lVar1 + 0x100,param_1 + 0x28,param_1 + 0x58,
-             *(undefined4 *)(param_1 + 0x10),0x140474055);
+  FUN_14047a6f0(param_3,param_2,param_4,lVar1,lVar1 + 0x80,lVar1 + 0x100,param_1 + 0x28,
+                param_1 + 0x58,*(undefined4 *)(param_1 + 0x10),0x140474055);
   return 1;
 }
 
@@ -105,9 +102,8 @@ undefined8 FUN_1404740c0(longlong param_1,longlong param_2,longlong param_3,uint
       uVar5 = uVar6 >> 3;
       local_res20[0] = -(((byte)(1 << (7 - bVar2 & 0x1f)) & *(byte *)(uVar5 + param_3)) != 0) & 0x80
       ;
-      DES_ede3_cfb_encrypt
-                (local_res20,local_38,1,1,lVar1,lVar1 + 0x80,lVar1 + 0x100,param_1 + 0x28,
-                 *(undefined4 *)(param_1 + 0x10));
+      FUN_14047a9b0(local_res20,local_38,1,1,lVar1,lVar1 + 0x80,lVar1 + 0x100,param_1 + 0x28,
+                    *(undefined4 *)(param_1 + 0x10));
       uVar3 = (int)uVar4 + 1;
       uVar4 = (ulonglong)uVar3;
       *(byte *)(uVar5 + param_2) =
@@ -129,16 +125,15 @@ undefined8 FUN_1404741f0(longlong param_1,undefined8 param_2,undefined8 param_3,
   longlong lVar1;
   
   lVar1 = *(longlong *)(param_1 + 0x70);
-  DES_ede3_cfb_encrypt
-            (param_3,param_2,8,param_4,lVar1,lVar1 + 0x80,lVar1 + 0x100,param_1 + 0x28,
-             *(undefined4 *)(param_1 + 0x10),0x140474200);
+  FUN_14047a9b0(param_3,param_2,8,param_4,lVar1,lVar1 + 0x80,lVar1 + 0x100,param_1 + 0x28,
+                *(undefined4 *)(param_1 + 0x10),0x140474200);
   return 1;
 }
 
 
-// 140474260  EVP_des_ede3_cbc  (line unknown)
+// 140474260  FUN_140474260  (line unknown)
 
-undefined * EVP_des_ede3_cbc(void)
+undefined * FUN_140474260(void)
 
 {
   return &DAT_140574570;
@@ -152,9 +147,9 @@ undefined * EVP_des_ede3_cbc(void)
 undefined8 FUN_140474270(longlong param_1,longlong param_2)
 
 {
-  DES_set_key_unchecked(param_2,*(undefined8 *)(param_1 + 0x70));
-  DES_set_key_unchecked(param_2 + 8,*(longlong *)(param_1 + 0x70) + 0x80);
-  memcpy();
+  FUN_140400110(param_2,*(undefined8 *)(param_1 + 0x70));
+  FUN_140400110(param_2 + 8,*(longlong *)(param_1 + 0x70) + 0x80);
+  memcpy((void *)((longlong)*(void **)(param_1 + 0x70) + 0x100),*(void **)(param_1 + 0x70),0x80);
   return 1;
 }
 
@@ -166,9 +161,9 @@ undefined8 FUN_140474270(longlong param_1,longlong param_2)
 undefined8 FUN_1404742d0(longlong param_1,longlong param_2)
 
 {
-  DES_set_key_unchecked(param_2,*(undefined8 *)(param_1 + 0x70));
-  DES_set_key_unchecked(param_2 + 8,*(longlong *)(param_1 + 0x70) + 0x80);
-  DES_set_key_unchecked(param_2 + 0x10,*(longlong *)(param_1 + 0x70) + 0x100);
+  FUN_140400110(param_2,*(undefined8 *)(param_1 + 0x70));
+  FUN_140400110(param_2 + 8,*(longlong *)(param_1 + 0x70) + 0x80);
+  FUN_140400110(param_2 + 0x10,*(longlong *)(param_1 + 0x70) + 0x100);
   return 1;
 }
 
@@ -185,16 +180,16 @@ undefined8 FUN_140474330(longlong param_1,int param_2,undefined8 param_3,longlon
   if (param_2 != 6) {
     return 0xffffffff;
   }
-  iVar1 = RAND_bytes(param_4,*(undefined4 *)(param_1 + 0x68));
+  iVar1 = FUN_1403f15b0(param_4,*(undefined4 *)(param_1 + 0x68));
   if (iVar1 < 1) {
     return 0;
   }
-  DES_set_odd_parity(param_4);
+  FUN_1404000b0(param_4);
   if (0xf < *(int *)(param_1 + 0x68)) {
-    DES_set_odd_parity(param_4 + 8);
+    FUN_1404000b0(param_4 + 8);
   }
   if (0x17 < *(int *)(param_1 + 0x68)) {
-    DES_set_odd_parity(param_4 + 0x10);
+    FUN_1404000b0(param_4 + 0x10);
   }
   return 1;
 }

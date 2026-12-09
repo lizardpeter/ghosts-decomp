@@ -44,7 +44,7 @@ LAB_1403f0584:
   1403F05B5  415C                 POP R12
   1403F05B7  C3                   RET
 
-; 1403F05C0  Curl_base64_decode  (line unknown)
+; 1403F05C0  FUN_1403f05c0  (line unknown)
   1403F05C0  4053                 PUSH RBX
   1403F05C2  55                   PUSH RBP
   1403F05C3  56                   PUSH RSI
@@ -148,7 +148,7 @@ LAB_1403f06be:
   1403F06D2  5B                   POP RBX
   1403F06D3  C3                   RET
 
-; 1403F06E0  Curl_base64_encode  (line unknown)
+; 1403F06E0  FUN_1403f06e0  (line unknown)
   1403F06E0  48895C2418           MOV qword ptr [RSP + 0x18],RBX
   1403F06E5  55                   PUSH RBP
   1403F06E6  56                   PUSH RSI

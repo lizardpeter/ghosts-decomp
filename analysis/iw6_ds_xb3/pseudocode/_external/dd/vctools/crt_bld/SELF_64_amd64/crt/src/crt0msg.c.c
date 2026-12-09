@@ -2,6 +2,11 @@
 
 // 1403BFDB8  _FF_MSGBANNER  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/crt0msg.c:143)
 
+/* Library Function - Single Match
+    _FF_MSGBANNER
+   
+   Library: Visual Studio 2012 Release */
+
 void __cdecl _FF_MSGBANNER(void)
 
 {
@@ -13,95 +18,104 @@ void __cdecl _FF_MSGBANNER(void)
     if (iVar1 != 0) {
       return;
     }
-    if (__app_type != 1) {
+    if (DAT_145897160 != 1) {
       return;
     }
   }
-  _NMSG_WRITE(0xfc);
-  _NMSG_WRITE(0xff);
+  FUN_1403bfe2c(0xfc);
+  FUN_1403bfe2c(0xff);
   return;
 }
 
 
 // 1403BFDFC  _GET_RTERRMSG  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/crt0msg.c:174)
 
+/* Library Function - Single Match
+    _GET_RTERRMSG
+   
+   Library: Visual Studio 2012 Release */
+
 wchar_t * __cdecl _GET_RTERRMSG(int param_1)
 
 {
   uint uVar1;
-  rterrmsgs *prVar2;
+  int *piVar2;
   
   uVar1 = 0;
-  prVar2 = rterrs;
+  piVar2 = &DAT_1405371f0;
   do {
-    if (param_1 == prVar2->rterrno) {
-      return rterrs[(int)uVar1].rterrtxt;
+    if (param_1 == *piVar2) {
+      return (wchar_t *)
+             (&PTR_u_R6002___floating_point_support_n_1405371f8)[(longlong)(int)uVar1 * 2];
     }
     uVar1 = uVar1 + 1;
-    prVar2 = prVar2 + 1;
+    piVar2 = piVar2 + 4;
   } while (uVar1 < 0x17);
   return (wchar_t *)0x0;
 }
 
 
-// 1403BFE2C  _NMSG_WRITE  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/crt0msg.c:205)
+// 1403BFE2C  FUN_1403bfe2c  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/crt0msg.c:205)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void __cdecl _NMSG_WRITE(int param_1)
+void FUN_1403bfe2c(int param_1)
 
 {
   int iVar1;
-  DWORD DVar2;
-  DWORD nNumberOfBytesToWrite;
-  wchar_t *pwVar3;
-  ulong64 uVar4;
+  errno_t eVar2;
+  DWORD DVar3;
+  wchar_t *_Src;
+  longlong lVar4;
   HANDLE hFile;
-  undefined1 *puVar5;
-  uint uVar6;
+  size_t sVar5;
+  char *pcVar6;
+  uint uVar7;
   undefined1 auStackY_268 [32];
   DWORD local_238 [4];
-  undefined1 local_228 [499];
+  char local_228 [499];
   undefined1 local_35;
   ulonglong local_28;
   
-  local_28 = __security_cookie ^ (ulonglong)auStackY_268;
-  pwVar3 = _GET_RTERRMSG(param_1);
-  uVar6 = 0;
-  if (pwVar3 != (wchar_t *)0x0) {
+  local_28 = DAT_1405f3a30 ^ (ulonglong)auStackY_268;
+  _Src = _GET_RTERRMSG(param_1);
+  uVar7 = 0;
+  if (_Src != (wchar_t *)0x0) {
     iVar1 = _set_error_mode(3);
-    if ((iVar1 != 1) && ((iVar1 = _set_error_mode(3), iVar1 != 0 || (__app_type != 1)))) {
+    if ((iVar1 != 1) && ((iVar1 = _set_error_mode(3), iVar1 != 0 || (DAT_145897160 != 1)))) {
       if (param_1 == 0xfc) {
         return;
       }
-      iVar1 = wcscpy_s((ushort *)outmsg,0x314,L"Runtime Error!\n\nProgram: ");
-      if (iVar1 != 0) {
+      eVar2 = wcscpy_s((wchar_t *)&DAT_145897170,0x314,L"Runtime Error!\n\nProgram: ");
+      if (eVar2 != 0) {
                     /* WARNING: Subroutine does not return */
         _invoke_watson((wchar_t *)0x0,(wchar_t *)0x0,(wchar_t *)0x0,0,0);
       }
-      outmsg[0x11d] = L'\0';
-      DVar2 = GetModuleFileNameW((HMODULE)0x0,outmsg + 0x19,0x104);
-      if ((DVar2 == 0) &&
-         (iVar1 = wcscpy_s((ushort *)(outmsg + 0x19),0x2fb,L"<program name unknown>"), iVar1 != 0))
+      _DAT_1458973aa = 0;
+      DVar3 = GetModuleFileNameW((HMODULE)0x0,(LPWSTR)&DAT_1458971a2,0x104);
+      if ((DVar3 == 0) &&
+         (eVar2 = wcscpy_s((wchar_t *)&DAT_1458971a2,0x2fb,L"<program name unknown>"), eVar2 != 0))
       {
                     /* WARNING: Subroutine does not return */
         _invoke_watson((wchar_t *)0x0,(wchar_t *)0x0,(wchar_t *)0x0,0,0);
       }
-      uVar4 = wcslen(outmsg + 0x19);
-      if (0x3c < uVar4 + 1) {
-        uVar4 = wcslen(outmsg + 0x19);
-        iVar1 = wcsncpy_s((ushort *)((longlong)&__pInconsistency + uVar4 * 2 + 4),
-                          0x2fb - ((longlong)(uVar4 * 2 + -0x76) >> 1),L"...",3);
-        if (iVar1 != 0) {
+      lVar4 = FUN_1403cee3c(&DAT_1458971a2);
+      if (0x3c < lVar4 + 1U) {
+        lVar4 = FUN_1403cee3c(&DAT_1458971a2);
+        eVar2 = wcsncpy_s((wchar_t *)((longlong)&DAT_145897128 + lVar4 * 2 + 4),
+                          0x2fb - (lVar4 * 2 + -0x76 >> 1),L"...",3);
+        if (eVar2 != 0) {
                     /* WARNING: Subroutine does not return */
           _invoke_watson((wchar_t *)0x0,(wchar_t *)0x0,(wchar_t *)0x0,0,0);
         }
       }
-      iVar1 = wcscat_s((ushort *)outmsg,0x314,L"\n\n");
-      if (iVar1 == 0) {
-        iVar1 = wcscat_s((ushort *)outmsg,0x314,pwVar3);
-        if (iVar1 == 0) {
-          __crtMessageBoxW(outmsg,L"Microsoft Visual C++ Runtime Library",0x12010);
+      eVar2 = wcscat_s((wchar_t *)&DAT_145897170,0x314,L"\n\n");
+      if (eVar2 == 0) {
+        eVar2 = wcscat_s((wchar_t *)&DAT_145897170,0x314,_Src);
+        if (eVar2 == 0) {
+          FID_conflict___crtMessageBoxA
+                    (&DAT_145897170,(LPCSTR)L"Microsoft Visual C++ Runtime Library",0x12010);
           return;
         }
                     /* WARNING: Subroutine does not return */
@@ -112,17 +126,17 @@ void __cdecl _NMSG_WRITE(int param_1)
     }
     hFile = GetStdHandle(0xfffffff4);
     if ((longlong)hFile - 1U < 0xfffffffffffffffe) {
-      puVar5 = local_228;
+      pcVar6 = local_228;
       do {
-        *puVar5 = (char)*pwVar3;
-        if (*pwVar3 == L'\0') break;
-        uVar6 = uVar6 + 1;
-        puVar5 = puVar5 + 1;
-        pwVar3 = pwVar3 + 1;
-      } while (uVar6 < 500);
+        *pcVar6 = (char)*_Src;
+        if (*_Src == L'\0') break;
+        uVar7 = uVar7 + 1;
+        pcVar6 = pcVar6 + 1;
+        _Src = _Src + 1;
+      } while (uVar7 < 500);
       local_35 = 0;
-      strlen();
-      WriteFile(hFile,local_228,nNumberOfBytesToWrite,local_238,(LPOVERLAPPED)0x0);
+      sVar5 = strlen(local_228);
+      WriteFile(hFile,local_228,(DWORD)sVar5,local_238,(LPOVERLAPPED)0x0);
     }
   }
   return;

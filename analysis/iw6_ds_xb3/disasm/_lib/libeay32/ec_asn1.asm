@@ -608,7 +608,7 @@ LAB_140429f5a:
   140429F61  4883C438             ADD RSP,0x38
   140429F65  C3                   RET
 
-; 140429F70  d2i_ECPKParameters  (line unknown)
+; 140429F70  FUN_140429f70  (line unknown)
   140429F70  4889742410           MOV qword ptr [RSP + 0x10],RSI
   140429F75  57                   PUSH RDI
   140429F76  B830000000           MOV EAX,0x30
@@ -675,7 +675,7 @@ LAB_14042a033:
   14042A053  5F                   POP RDI
   14042A054  C3                   RET
 
-; 14042A060  d2i_ECPrivateKey  (line unknown)
+; 14042A060  FUN_14042a060  (line unknown)
   14042A060  48895C2408           MOV qword ptr [RSP + 0x8],RBX
   14042A065  4889742410           MOV qword ptr [RSP + 0x10],RSI
   14042A06A  57                   PUSH RDI
@@ -852,7 +852,7 @@ LAB_14042a2d7:
   14042A2E8  5F                   POP RDI
   14042A2E9  C3                   RET
 
-; 14042A2F0  d2i_ECParameters  (line unknown)
+; 14042A2F0  FUN_14042a2f0  (line unknown)
   14042A2F0  48896C2410           MOV qword ptr [RSP + 0x10],RBP
   14042A2F5  4889742418           MOV qword ptr [RSP + 0x18],RSI
   14042A2FA  57                   PUSH RDI
@@ -928,7 +928,7 @@ LAB_14042a3c0:
   14042A3F0  5F                   POP RDI
   14042A3F1  C3                   RET
 
-; 14042A400  o2i_ECPublicKey  (line unknown)
+; 14042A400  FUN_14042a400  (line unknown)
   14042A400  48895C2408           MOV qword ptr [RSP + 0x8],RBX
   14042A405  4889742410           MOV qword ptr [RSP + 0x10],RSI
   14042A40A  57                   PUSH RDI

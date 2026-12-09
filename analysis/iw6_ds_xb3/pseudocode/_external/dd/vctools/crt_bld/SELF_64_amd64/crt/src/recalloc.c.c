@@ -2,26 +2,33 @@
 
 // 1403D0C9C  _recalloc  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/recalloc.c:54)
 
-void * __cdecl _recalloc(void *param_1,ulong64 param_2,ulong64 param_3)
+/* Library Function - Single Match
+    _recalloc
+   
+   Library: Visual Studio 2012 Release */
+
+void * __cdecl _recalloc(void *_Memory,size_t _Count,size_t _Size)
 
 {
-  int *piVar1;
-  ulong64 uVar2;
+  ulong *puVar1;
+  size_t sVar2;
   void *pvVar3;
+  ulonglong _NewSize;
   
-  uVar2 = 0;
-  if ((param_2 == 0) || (param_3 <= 0xffffffffffffffe0 / param_2)) {
-    if (param_1 != (void *)0x0) {
-      uVar2 = _msize(param_1);
+  sVar2 = 0;
+  if ((_Count == 0) || (_Size <= 0xffffffffffffffe0 / _Count)) {
+    _NewSize = _Count * _Size;
+    if (_Memory != (void *)0x0) {
+      sVar2 = _msize(_Memory);
     }
-    pvVar3 = realloc(param_1,param_2 * param_3);
-    if ((pvVar3 != (void *)0x0) && (uVar2 < param_2 * param_3)) {
-      memset();
+    pvVar3 = realloc(_Memory,_NewSize);
+    if ((pvVar3 != (void *)0x0) && (sVar2 < _NewSize)) {
+      FUN_1403a94c0(sVar2 + (longlong)pvVar3,0,_NewSize - sVar2);
     }
   }
   else {
-    piVar1 = _errno();
-    *piVar1 = 0xc;
+    puVar1 = __doserrno();
+    *puVar1 = 0xc;
     pvVar3 = (void *)0x0;
   }
   return pvVar3;

@@ -2,56 +2,60 @@
 
 // 1403C56C8  _open  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/open.c:102)
 
-int __cdecl _open(char *param_1,int param_2)
+/* Library Function - Single Match
+    _open
+   
+   Library: Visual Studio 2012 Release */
+
+int __cdecl _open(char *_Filename,int _OpenFlag,...)
 
 {
   byte *pbVar1;
-  int iVar2;
-  int *piVar3;
+  ulong uVar2;
+  ulong *puVar3;
   int in_R8D;
   uint local_18;
   int local_14;
-  int local_10;
+  ulong local_10;
   
   local_18 = 0xffffffff;
   local_14 = 0;
-  if (param_1 == (char *)0x0) {
-    piVar3 = _errno();
-    *piVar3 = 0x16;
-    _invalid_parameter_noinfo();
+  if (_Filename == (char *)0x0) {
+    puVar3 = __doserrno();
+    *puVar3 = 0x16;
+    FUN_1403b7960();
   }
   else {
-    iVar2 = _sopen_nolock(&local_14,(int *)&local_18,param_1,param_2,0x40,in_R8D,0);
-    local_10 = iVar2;
+    uVar2 = _sopen_nolock(&local_14,(int *)&local_18,_Filename,_OpenFlag,0x40,in_R8D,0);
+    local_10 = uVar2;
     if (local_14 != 0) {
-      if (iVar2 != 0) {
-        pbVar1 = (byte *)(*(longlong *)(&__pioinfo + ((longlong)(int)local_18 >> 5) * 8) + 8 +
+      if (uVar2 != 0) {
+        pbVar1 = (byte *)((&DAT_145897a40)[(longlong)(int)local_18 >> 5] + 8 +
                          (ulonglong)(local_18 & 0x1f) * 0x58);
         *pbVar1 = *pbVar1 & 0xfe;
       }
       _unlock_fhandle(local_18);
     }
-    if (iVar2 == 0) {
+    if (uVar2 == 0) {
       return local_18;
     }
-    piVar3 = _errno();
-    *piVar3 = iVar2;
+    puVar3 = __doserrno();
+    *puVar3 = uVar2;
   }
   return -1;
 }
 
 
-// 140481168  _open$fin$0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/open.c:126)
+// 140481168  FUN_140481168  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/open.c:126)
 
-void _open_fin_0(undefined8 param_1,longlong param_2)
+void FUN_140481168(undefined8 param_1,longlong param_2)
 
 {
   byte *pbVar1;
   
   if (*(int *)(param_2 + 0x44) != 0) {
     if (*(int *)(param_2 + 0x48) != 0) {
-      pbVar1 = (byte *)(*(longlong *)
-                         (&__pioinfo + ((longlong)(int)*(uint *)(param_2 + 0x40) >> 5) * 8) + 8 +
+      pbVar1 = (byte *)((&DAT_145897a40)[(longlong)(int)*(uint *)(param_2 + 0x40) >> 5] + 8 +
                        (ulonglong)(*(uint *)(param_2 + 0x40) & 0x1f) * 0x58);
       *pbVar1 = *pbVar1 & 0xfe;
     }
@@ -63,93 +67,103 @@ void _open_fin_0(undefined8 param_1,longlong param_2)
 
 // 1403C5798  _sopen_helper  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/open.c:154)
 
-int __cdecl
-_sopen_helper(char *param_1,int param_2,int param_3,int param_4,int *param_5,int param_6)
+/* Library Function - Single Match
+    _sopen_helper
+   
+   Library: Visual Studio 2012 Release */
+
+errno_t __cdecl
+_sopen_helper(char *_Filename,int _OFlag,int _ShFlag,int _PMode,int *_PFileHandle,int _BSecure)
 
 {
   byte *pbVar1;
-  int iVar2;
-  int *piVar3;
+  errno_t eVar2;
+  ulong *puVar3;
   int local_18;
-  int local_14;
+  errno_t local_14;
   
   local_18 = 0;
-  if (((param_5 == (int *)0x0) || (*param_5 = -1, param_1 == (char *)0x0)) ||
-     ((param_6 != 0 && ((param_4 & 0xfffffe7fU) != 0)))) {
-    piVar3 = _errno();
-    iVar2 = 0x16;
-    *piVar3 = 0x16;
-    _invalid_parameter_noinfo();
+  if (((_PFileHandle == (int *)0x0) || (*_PFileHandle = -1, _Filename == (char *)0x0)) ||
+     ((_BSecure != 0 && ((_PMode & 0xfffffe7fU) != 0)))) {
+    puVar3 = __doserrno();
+    eVar2 = 0x16;
+    *puVar3 = 0x16;
+    FUN_1403b7960();
   }
   else {
-    iVar2 = _sopen_nolock(&local_18,param_5,param_1,param_2,param_3,param_4,param_6);
+    eVar2 = _sopen_nolock(&local_18,_PFileHandle,_Filename,_OFlag,_ShFlag,_PMode,_BSecure);
     if (local_18 != 0) {
-      if (iVar2 != 0) {
-        pbVar1 = (byte *)(*(longlong *)(&__pioinfo + ((longlong)*param_5 >> 5) * 8) + 8 +
-                         (ulonglong)(*param_5 & 0x1f) * 0x58);
+      if (eVar2 != 0) {
+        pbVar1 = (byte *)((&DAT_145897a40)[(longlong)*_PFileHandle >> 5] + 8 +
+                         (ulonglong)(*_PFileHandle & 0x1f) * 0x58);
         *pbVar1 = *pbVar1 & 0xfe;
       }
-      local_14 = iVar2;
-      _unlock_fhandle(*param_5);
+      local_14 = eVar2;
+      _unlock_fhandle(*_PFileHandle);
     }
-    if (iVar2 != 0) {
-      *param_5 = -1;
+    if (eVar2 != 0) {
+      *_PFileHandle = -1;
     }
   }
-  return iVar2;
+  return eVar2;
 }
 
 
 // 1403D2548  _wsopen_helper  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/open.c:154)
 
-int __cdecl
-_wsopen_helper(wchar_t *param_1,int param_2,int param_3,int param_4,int *param_5,int param_6)
+/* Library Function - Multiple Matches With Different Base Names
+    _sopen_helper
+    _wsopen_helper
+   
+   Library: Visual Studio 2012 Release */
+
+errno_t __cdecl
+_wsopen_helper(wchar_t *_Filename,int _OFlag,int _ShFlag,int _PMode,int *_PFileHandle,int _BSecure)
 
 {
   byte *pbVar1;
   int iVar2;
-  int *piVar3;
+  ulong *puVar3;
   int local_18;
   int local_14;
   
   local_18 = 0;
-  if (((param_5 == (int *)0x0) || (*param_5 = -1, param_1 == (wchar_t *)0x0)) ||
-     ((param_6 != 0 && ((param_4 & 0xfffffe7fU) != 0)))) {
-    piVar3 = _errno();
+  if (((_PFileHandle == (int *)0x0) || (*_PFileHandle = -1, _Filename == (wchar_t *)0x0)) ||
+     ((_BSecure != 0 && ((_PMode & 0xfffffe7fU) != 0)))) {
+    puVar3 = __doserrno();
     iVar2 = 0x16;
-    *piVar3 = 0x16;
-    _invalid_parameter_noinfo();
+    *puVar3 = 0x16;
+    FUN_1403b7960();
   }
   else {
-    iVar2 = _wsopen_nolock(&local_18,param_5,param_1,param_2,param_3,param_4,param_6);
+    iVar2 = FUN_1403d2624(&local_18,_PFileHandle,_Filename,_OFlag,_ShFlag,_PMode,_BSecure);
     if (local_18 != 0) {
       if (iVar2 != 0) {
-        pbVar1 = (byte *)(*(longlong *)(&__pioinfo + ((longlong)*param_5 >> 5) * 8) + 8 +
-                         (ulonglong)(*param_5 & 0x1f) * 0x58);
+        pbVar1 = (byte *)((&DAT_145897a40)[(longlong)*_PFileHandle >> 5] + 8 +
+                         (ulonglong)(*_PFileHandle & 0x1f) * 0x58);
         *pbVar1 = *pbVar1 & 0xfe;
       }
       local_14 = iVar2;
-      _unlock_fhandle(*param_5);
+      _unlock_fhandle(*_PFileHandle);
     }
     if (iVar2 != 0) {
-      *param_5 = -1;
+      *_PFileHandle = -1;
     }
   }
   return iVar2;
 }
 
 
-// 1404811AF  _sopen_helper$fin$0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/open.c:174)
+// 1404811AF  FUN_1404811af  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/open.c:174)
 
-void _sopen_helper_fin_0(undefined8 param_1,longlong param_2)
+void FUN_1404811af(undefined8 param_1,longlong param_2)
 
 {
   byte *pbVar1;
   
   if (*(int *)(param_2 + 0x40) != 0) {
     if (*(int *)(param_2 + 0x44) != 0) {
-      pbVar1 = (byte *)(*(longlong *)
-                         (&__pioinfo + ((longlong)(int)**(uint **)(param_2 + 0x80) >> 5) * 8) + 8 +
+      pbVar1 = (byte *)((&DAT_145897a40)[(longlong)(int)**(uint **)(param_2 + 0x80) >> 5] + 8 +
                        (ulonglong)(**(uint **)(param_2 + 0x80) & 0x1f) * 0x58);
       *pbVar1 = *pbVar1 & 0xfe;
     }
@@ -161,353 +175,363 @@ void _sopen_helper_fin_0(undefined8 param_1,longlong param_2)
 
 // 1403C5874  _sopen_nolock  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/open.c:205)
 
-int __cdecl
-_sopen_nolock(int *param_1,int *param_2,char *param_3,int param_4,int param_5,int param_6,
-             int param_7)
+/* Library Function - Single Match
+    _sopen_nolock
+   
+   Library: Visual Studio 2012 Release */
+
+errno_t __cdecl
+_sopen_nolock(int *UnlockFlag,int *_FileHandle,char *_Filename,int _OpenFlag,int _ShareFlag,
+             int _PermissionFlag,int _SecureFlag)
 
 {
-  int iVar1;
+  BOOL BVar1;
+  errno_t eVar2;
   wchar_t *local_18 [2];
   
   local_18[0] = (wchar_t *)0x0;
-  iVar1 = __copy_path_to_wide_string(param_3,(ushort **)local_18);
-  if (iVar1 == 0) {
-    iVar1 = -1;
+  BVar1 = __copy_path_to_wide_string(_Filename,local_18);
+  if (BVar1 == 0) {
+    eVar2 = -1;
   }
   else {
-    iVar1 = _wsopen_nolock(param_1,param_2,local_18[0],param_4,param_5,param_6,param_7);
+    eVar2 = FUN_1403d2624(UnlockFlag,_FileHandle,local_18[0],_OpenFlag,_ShareFlag,_PermissionFlag,
+                          _SecureFlag);
     free(local_18[0]);
   }
-  return iVar1;
+  return eVar2;
 }
 
 
 // 1403D2454  __createFile  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/open.c:231)
 
-void * __cdecl
-__createFile(wchar_t *param_1,ulong param_2,ulong param_3,_SECURITY_ATTRIBUTES *param_4,
-            ulong param_5,ulong param_6,ulong param_7)
+/* Library Function - Single Match
+    __createFile
+   
+   Library: Visual Studio 2012 Release */
+
+HANDLE __createFile(LPCWSTR param_1,DWORD param_2,DWORD param_3,LPSECURITY_ATTRIBUTES param_4,
+                   DWORD param_5,uint param_6,uint param_7)
 
 {
   int iVar1;
   HMODULE hModule;
-  void *pvVar2;
+  HANDLE pvVar2;
   FARPROC local_38;
   
-  iVar1 = __crtIsPackagedApp();
+  iVar1 = FUN_1403c0934();
   if (iVar1 != 0) {
     hModule = GetModuleHandleW(L"kernel32.dll");
     local_38 = GetProcAddress(hModule,"CreateFile2");
     if (local_38 == (FARPROC)0x0) {
-      return (void *)0xffffffffffffffff;
+      return (HANDLE)0xffffffffffffffff;
     }
   }
-  iVar1 = __crtIsPackagedApp();
+  iVar1 = FUN_1403c0934();
   if (iVar1 == 0) {
-    pvVar2 = CreateFileW(param_1,param_2,param_3,(LPSECURITY_ATTRIBUTES)param_4,param_5,
-                         param_6 | param_7,(HANDLE)0x0);
+    pvVar2 = CreateFileW(param_1,param_2,param_3,param_4,param_5,param_6 | param_7,(HANDLE)0x0);
   }
   else {
-    pvVar2 = (void *)(*local_38)();
+    pvVar2 = (HANDLE)(*local_38)();
   }
   return pvVar2;
 }
 
 
-// 1403D2624  _wsopen_nolock  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/open.c:285)
+// 1403D2624  FUN_1403d2624  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/open.c:285)
 
-int __cdecl
-_wsopen_nolock(int *param_1,int *param_2,wchar_t *param_3,int param_4,int param_5,int param_6,
-              int param_7)
+/* WARNING: Removing unreachable block (ram,0x0001403d2a58) */
+
+ulong FUN_1403d2624(undefined4 *param_1,uint *param_2,undefined8 param_3,uint param_4,int param_5,
+                   byte param_6)
 
 {
   byte *pbVar1;
-  longlong lVar2;
-  int iVar3;
+  int iVar2;
+  uint uVar3;
   uint uVar4;
-  uint uVar5;
+  DWORD DVar5;
   int iVar6;
-  DWORD DVar7;
-  int iVar8;
-  ulong *puVar9;
-  int *piVar10;
-  long64 lVar11;
-  void *pvVar12;
-  longlong lVar13;
-  byte bVar14;
+  ulong *puVar7;
+  longlong lVar8;
+  longlong lVar9;
+  byte bVar10;
+  byte bVar11;
+  uint uVar12;
+  int iVar13;
+  bool bVar14;
   byte bVar15;
-  uint uVar16;
-  bool bVar17;
   byte local_res20;
+  undefined8 in_stack_ffffffffffffff58;
+  undefined4 uVar16;
   uint local_88;
-  ulong local_84;
   uint local_80;
   uint local_78;
-  short local_74 [2];
   ulonglong local_70;
-  uint local_68 [2];
-  void *local_60;
-  _SECURITY_ATTRIBUTES local_58;
+  uint local_68;
+  HANDLE local_60;
+  undefined4 local_58 [2];
+  undefined8 local_50;
+  uint local_48;
   
-  uVar5 = 0;
-  local_58.nLength = 0x18;
-  uVar16 = 1;
-  local_68[0] = 0;
+  uVar16 = (undefined4)((ulonglong)in_stack_ffffffffffffff58 >> 0x20);
+  uVar4 = 0;
+  local_58[0] = 0x18;
+  uVar12 = 1;
+  local_68 = 0;
   local_res20 = 0;
-  local_58.lpSecurityDescriptor = (void *)0x0;
-  bVar17 = (param_4 & 0x80U) == 0;
-  if (bVar17) {
-    bVar14 = 0;
+  local_50 = 0;
+  bVar14 = (param_4 & 0x80) == 0;
+  if (bVar14) {
+    bVar10 = 0;
   }
   else {
-    bVar14 = 0x10;
+    bVar10 = 0x10;
   }
-  local_58.bInheritHandle = (int)bVar17;
-  iVar3 = _get_fmode((int *)local_68);
-  if (iVar3 != 0) {
+  local_48 = (uint)bVar14;
+  iVar2 = FUN_1403d224c();
+  if (iVar2 != 0) {
                     /* WARNING: Subroutine does not return */
     _invoke_watson((wchar_t *)0x0,(wchar_t *)0x0,(wchar_t *)0x0,0,0);
   }
-  if (((param_4 & 0x8000U) == 0) && (((param_4 & 0x74000U) != 0 || (local_68[0] != 0x8000)))) {
-    bVar14 = bVar14 | 0x80;
+  if (((param_4 & 0x8000) == 0) && (((param_4 & 0x74000) != 0 || (local_68 != 0x8000)))) {
+    bVar10 = bVar10 | 0x80;
   }
   local_88 = 0x80000000;
-  if ((param_4 & 3U) != 0) {
-    if ((param_4 & 3U) == 1) {
-      if (((param_4 & 8U) == 0) || ((param_4 & 0x70000U) == 0)) {
+  if ((param_4 & 3) != 0) {
+    if ((param_4 & 3) == 1) {
+      if (((param_4 & 8) == 0) || ((param_4 & 0x70000) == 0)) {
         local_88 = 0x40000000;
         goto LAB_1403d271d;
       }
     }
-    else if ((param_4 & 3U) != 2) goto LAB_1403d26c7;
+    else if ((param_4 & 3) != 2) goto LAB_1403d26c7;
     local_88 = 0xc0000000;
   }
 LAB_1403d271d:
-  iVar3 = 2;
-  local_84 = 0;
-  if ((param_5 != 0x10) && (local_84 = uVar16, param_5 != 0x20)) {
-    if (param_5 == 0x30) {
-      local_84 = 2;
-    }
-    else if (param_5 == 0x40) {
-      local_84 = 3;
-    }
-    else {
-      if (param_5 != 0x80) goto LAB_1403d26c7;
-      local_84 = (uint)(local_88 == 0x80000000);
-    }
+  iVar2 = 2;
+  if (param_5 == 0x10) {
+    bVar15 = 0;
   }
-  uVar4 = param_4 & 0x700;
-  if (uVar4 == 0) {
-LAB_1403d27b8:
-    uVar16 = 3;
+  else if (param_5 == 0x20) {
+    bVar15 = 1;
   }
-  else if (uVar4 == 0x100) {
-    uVar16 = 4;
+  else if (param_5 == 0x30) {
+    bVar15 = 2;
   }
-  else if (uVar4 == 0x200) {
-LAB_1403d27a8:
-    uVar16 = 5;
-  }
-  else if (uVar4 == 0x300) {
-    uVar16 = 2;
+  else if (param_5 == 0x40) {
+    bVar15 = 3;
   }
   else {
-    if (uVar4 == 0x400) goto LAB_1403d27b8;
-    if (uVar4 != 0x500) {
-      if (uVar4 == 0x600) goto LAB_1403d27a8;
-      if (uVar4 != 0x700) {
+    if (param_5 != 0x80) goto LAB_1403d26c7;
+    bVar15 = local_88 == 0x80000000;
+  }
+  uVar3 = param_4 & 0x700;
+  if ((param_4 & 0x700) == 0) {
+LAB_1403d27b8:
+    uVar12 = 3;
+  }
+  else if (uVar3 == 0x100) {
+    uVar12 = 4;
+  }
+  else if (uVar3 == 0x200) {
+LAB_1403d27a8:
+    uVar12 = 5;
+  }
+  else if (uVar3 == 0x300) {
+    uVar12 = 2;
+  }
+  else {
+    if (uVar3 == 0x400) goto LAB_1403d27b8;
+    if (uVar3 != 0x500) {
+      if (uVar3 == 0x600) goto LAB_1403d27a8;
+      if (uVar3 != 0x700) {
 LAB_1403d26c7:
-        puVar9 = __doserrno();
-        *puVar9 = 0;
-        *param_2 = -1;
-        piVar10 = _errno();
-        *piVar10 = 0x16;
-        _invalid_parameter_noinfo();
+        puVar7 = __doserrno();
+        *puVar7 = 0;
+        *param_2 = 0xffffffff;
+        puVar7 = __doserrno();
+        *puVar7 = 0x16;
+        FUN_1403b7960();
         return 0x16;
       }
     }
   }
   local_78 = 0x80;
   local_80 = 0;
-  if ((param_4 & 0x100U) != 0) {
-    local_78 = 0x80;
-    if ((~(byte)_umaskval & (byte)param_6 & 0x80) == 0) {
-      local_78 = 1;
-    }
+  if (((param_4 & 0x100) != 0) && (local_78 = 0x80, (~DAT_1458969f8 & param_6 & 0x80) == 0)) {
+    local_78 = 1;
   }
-  if ((param_4 & 0x40U) != 0) {
+  if ((param_4 & 0x40) != 0) {
     local_88 = local_88 | 0x10000;
-    uVar5 = 0x4000000;
-    local_84 = local_84 | 4;
+    uVar4 = 0x4000000;
+    bVar15 = bVar15 | 4;
     local_80 = 0x4000000;
   }
-  if (((uint)param_4 >> 0xc & 1) != 0) {
+  if ((param_4 >> 0xc & 1) != 0) {
     local_78 = local_78 | 0x100;
   }
-  if (((uint)param_4 >> 0xd & 1) != 0) {
-    uVar5 = uVar5 | 0x2000000;
-    local_80 = uVar5;
+  if ((param_4 >> 0xd & 1) != 0) {
+    uVar4 = uVar4 | 0x2000000;
+    local_80 = uVar4;
   }
-  if ((param_4 & 0x20U) == 0) {
-    if ((param_4 & 0x10U) != 0) {
-      local_80 = uVar5 | 0x10000000;
+  if ((param_4 & 0x20) == 0) {
+    if ((param_4 & 0x10) != 0) {
+      local_80 = uVar4 | 0x10000000;
     }
   }
   else {
-    local_80 = uVar5 | 0x8000000;
+    local_80 = uVar4 | 0x8000000;
   }
-  iVar6 = _alloc_osfhnd();
-  *param_2 = iVar6;
-  if (iVar6 == -1) {
-    puVar9 = __doserrno();
-    *puVar9 = 0;
-    *param_2 = -1;
-    piVar10 = _errno();
-    *piVar10 = 0x18;
-    piVar10 = _errno();
-    return *piVar10;
+  uVar4 = FUN_1403d1dfc();
+  *param_2 = uVar4;
+  if (uVar4 == 0xffffffff) {
+    puVar7 = __doserrno();
+    *puVar7 = 0;
+    *param_2 = 0xffffffff;
+    puVar7 = __doserrno();
+    *puVar7 = 0x18;
+    puVar7 = __doserrno();
+    return *puVar7;
   }
   *param_1 = 1;
-  local_60 = __createFile(param_3,local_88,local_84,&local_58,uVar16,local_78,local_80);
-  if (local_60 == (void *)0xffffffffffffffff) {
-    if (((local_88 & 0xc0000000) == 0xc0000000) && ((param_4 & 1U) != 0)) {
+  local_60 = (HANDLE)__createFile(param_3,local_88,bVar15,local_58,CONCAT44(uVar16,uVar12),local_78,
+                                  local_80);
+  if (local_60 == (HANDLE)0xffffffffffffffff) {
+    if (((local_88 & 0xc0000000) == 0xc0000000) && ((param_4 & 1) != 0)) {
       local_88 = local_88 & 0x7fffffff;
-      local_60 = __createFile(param_3,local_88,local_84,&local_58,uVar16,local_78,local_80);
-      if (local_60 != (void *)0xffffffffffffffff) goto LAB_1403d292d;
+      local_60 = (HANDLE)__createFile(param_3,local_88,bVar15,local_58,uVar12,local_78,local_80);
+      if (local_60 != (HANDLE)0xffffffffffffffff) goto LAB_1403d292d;
     }
-    pbVar1 = (byte *)(*(longlong *)(&__pioinfo + ((longlong)*param_2 >> 5) * 8) + 8 +
+    pbVar1 = (byte *)((&DAT_145897a40)[(longlong)(int)*param_2 >> 5] + 8 +
                      (ulonglong)(*param_2 & 0x1f) * 0x58);
     *pbVar1 = *pbVar1 & 0xfe;
-    DVar7 = GetLastError();
-    _dosmaperr(DVar7);
+    DVar5 = GetLastError();
+    _dosmaperr(DVar5);
     goto LAB_1403d2921;
   }
 LAB_1403d292d:
-  DVar7 = GetFileType(local_60);
-  if (DVar7 == 0) {
-    pbVar1 = (byte *)(*(longlong *)(&__pioinfo + ((longlong)*param_2 >> 5) * 8) + 8 +
+  DVar5 = GetFileType(local_60);
+  if (DVar5 == 0) {
+    pbVar1 = (byte *)((&DAT_145897a40)[(longlong)(int)*param_2 >> 5] + 8 +
                      (ulonglong)(*param_2 & 0x1f) * 0x58);
     *pbVar1 = *pbVar1 & 0xfe;
-    DVar7 = GetLastError();
-    _dosmaperr(DVar7);
+    DVar5 = GetLastError();
+    _dosmaperr(DVar5);
     CloseHandle(local_60);
-    if (DVar7 == 0) {
-      piVar10 = _errno();
-      *piVar10 = 0xd;
+    if (DVar5 == 0) {
+      puVar7 = __doserrno();
+      *puVar7 = 0xd;
     }
     goto LAB_1403d2921;
   }
-  if (DVar7 == 2) {
-    bVar14 = bVar14 | 0x40;
+  if (DVar5 == 2) {
+    bVar10 = bVar10 | 0x40;
   }
-  else if (DVar7 == 3) {
-    bVar14 = bVar14 | 8;
+  else if (DVar5 == 3) {
+    bVar10 = bVar10 | 8;
   }
-  _set_osfhnd(*param_2,(long64)local_60);
-  bVar15 = bVar14 | 1;
-  *(byte *)(*(longlong *)(&__pioinfo + ((longlong)*param_2 >> 5) * 8) + 8 +
-           (ulonglong)(*param_2 & 0x1f) * 0x58) = bVar15;
-  pbVar1 = (byte *)(*(longlong *)(&__pioinfo + ((longlong)*param_2 >> 5) * 8) + 0x38 +
+  _set_osfhnd(*param_2,(intptr_t)local_60);
+  bVar11 = bVar10 | 1;
+  *(byte *)((&DAT_145897a40)[(longlong)(int)*param_2 >> 5] + 8 + (ulonglong)(*param_2 & 0x1f) * 0x58
+           ) = bVar11;
+  pbVar1 = (byte *)((&DAT_145897a40)[(longlong)(int)*param_2 >> 5] + 0x38 +
                    (ulonglong)(*param_2 & 0x1f) * 0x58);
   *pbVar1 = *pbVar1 & 0x80;
-  if ((bVar14 & 0x48) == 0) {
-    if (-1 < (char)bVar15) goto LAB_1403d2ca5;
-    if ((param_4 & 2U) == 0) goto LAB_1403d2a80;
+  if ((bVar10 & 0x48) == 0) {
+    if (-1 < (char)bVar11) goto LAB_1403d2ca5;
+    if ((param_4 & 2) == 0) goto LAB_1403d2a80;
     local_70 = _lseeki64_nolock(*param_2,-1,2);
     if (local_70 == 0xffffffffffffffff) {
-      puVar9 = __doserrno();
-      if (*puVar9 == 0x83) goto LAB_1403d2a80;
+      puVar7 = __doserrno();
+      if (*puVar7 == 0x83) goto LAB_1403d2a80;
     }
     else {
-      local_74[0] = 0;
-      iVar6 = _read_nolock(*param_2,local_74,1);
-      if ((((iVar6 != 0) || (local_74[0] != 0x1a)) ||
-          (iVar6 = _chsize_nolock(*param_2,local_70), iVar6 != -1)) &&
-         (lVar11 = _lseeki64_nolock(*param_2,0,0), lVar11 != -1)) goto LAB_1403d2a80;
+      FUN_1403c4528(*param_2);
+      lVar8 = _lseeki64_nolock(*param_2,0,0);
+      if (lVar8 != -1) goto LAB_1403d2a80;
     }
 LAB_1403d2a2c:
-    _close_nolock(*param_2);
+    FUN_1403c356c(*param_2);
   }
   else {
 LAB_1403d2a80:
-    if ((char)bVar15 < '\0') {
-      if ((param_4 & 0x74000U) == 0) {
-        if ((local_68[0] & 0x74000) == 0) {
+    if ((char)bVar11 < '\0') {
+      if ((param_4 & 0x74000) == 0) {
+        if ((local_68 & 0x74000) == 0) {
           param_4 = param_4 | 0x4000;
         }
         else {
-          param_4 = param_4 | local_68[0] & 0x74000;
+          param_4 = param_4 | local_68 & 0x74000;
         }
       }
-      uVar5 = param_4 & 0x74000;
-      if (uVar5 == 0x4000) {
+      uVar4 = param_4 & 0x74000;
+      if (uVar4 == 0x4000) {
         local_res20 = 0;
       }
-      else if ((uVar5 - 0x10000 & 0xffffbfff) == 0) {
-        if ((param_4 & 0x301U) == 0x301) goto LAB_1403d2ae6;
+      else if ((uVar4 - 0x10000 & 0xffffbfff) == 0) {
+        if ((param_4 & 0x301) == 0x301) goto LAB_1403d2ae6;
       }
-      else if ((uVar5 - 0x20000 & 0xffffbfff) == 0) {
+      else if ((uVar4 - 0x20000 & 0xffffbfff) == 0) {
 LAB_1403d2ae6:
         local_res20 = 2;
       }
-      else if ((uVar5 - 0x40000 & 0xffffbfff) == 0) {
+      else if ((uVar4 - 0x40000 & 0xffffbfff) == 0) {
         local_res20 = 1;
       }
-      if (((param_4 & 0x70000U) != 0) &&
-         (local_70 = local_70 & 0xffffffff00000000, (bVar14 & 0x40) == 0)) {
-        uVar5 = local_88 & 0xc0000000;
-        if (uVar5 == 0x40000000) {
-          if (uVar16 != 0) {
-            if (2 < uVar16) {
-              if (uVar16 < 5) {
-                lVar11 = _lseeki64_nolock(*param_2,0,2);
-                if (lVar11 != 0) goto LAB_1403d2c4d;
+      if (((param_4 & 0x70000) != 0) &&
+         (local_70 = local_70 & 0xffffffff00000000, (bVar10 & 0x40) == 0)) {
+        uVar4 = local_88 & 0xc0000000;
+        if (uVar4 == 0x40000000) {
+          if (uVar12 != 0) {
+            if (2 < uVar12) {
+              if (uVar12 < 5) {
+                lVar8 = _lseeki64_nolock(*param_2,0,2);
+                if (lVar8 != 0) goto LAB_1403d2c4d;
               }
               else {
 LAB_1403d2b45:
-                if (uVar16 != 5) goto LAB_1403d2ca5;
+                if (uVar12 != 5) goto LAB_1403d2ca5;
               }
             }
 LAB_1403d2b4f:
-            iVar6 = 0;
+            iVar13 = 0;
             if (local_res20 == 1) {
               local_70 = CONCAT44(local_70._4_4_,0xbfbbef);
-              iVar3 = 3;
+              iVar2 = 3;
             }
             else {
               if (local_res20 != 2) goto LAB_1403d2ca5;
               local_70 = CONCAT44(local_70._4_4_,0xfeff);
-              iVar6 = 0;
+              iVar13 = 0;
             }
             do {
-              iVar8 = _write(*param_2,(void *)((longlong)local_68 + (longlong)iVar6 + -8),
-                             iVar3 - iVar6);
-              if (iVar8 == -1) goto LAB_1403d2a2c;
-              iVar6 = iVar6 + iVar8;
-            } while (iVar6 < iVar3);
+              iVar6 = FUN_1403c3738(*param_2,(longlong)&local_70 + (longlong)iVar13,iVar2 - iVar13);
+              if (iVar6 == -1) goto LAB_1403d2a2c;
+              iVar13 = iVar13 + iVar6;
+            } while (iVar13 < iVar2);
           }
         }
-        else if (uVar5 == 0x80000000) {
+        else if (uVar4 == 0x80000000) {
 LAB_1403d2b99:
-          iVar3 = _read_nolock(*param_2,&local_70,3);
-          if (iVar3 == -1) goto LAB_1403d2a2c;
-          if (iVar3 == 2) {
+          iVar2 = FUN_1403c4528(*param_2);
+          if (iVar2 == -1) goto LAB_1403d2a2c;
+          if (iVar2 == 2) {
 LAB_1403d2bd7:
             if ((short)local_70 == -2) {
-              _close_nolock(*param_2);
-              piVar10 = _errno();
-              *piVar10 = 0x16;
+              FUN_1403c356c(*param_2);
+              puVar7 = __doserrno();
+              *puVar7 = 0x16;
               return 0x16;
             }
             if ((short)local_70 == -0x101) {
-              lVar11 = _lseeki64_nolock(*param_2,2,0);
-              if (lVar11 == -1) goto LAB_1403d2a2c;
+              lVar8 = _lseeki64_nolock(*param_2,2,0);
+              if (lVar8 == -1) goto LAB_1403d2a2c;
               local_res20 = 2;
               goto LAB_1403d2ca5;
             }
           }
-          else if (iVar3 == 3) {
+          else if (iVar2 == 3) {
             if ((int)local_70 == 0xbfbbef) {
               local_res20 = 1;
               goto LAB_1403d2ca5;
@@ -515,16 +539,16 @@ LAB_1403d2bd7:
             goto LAB_1403d2bd7;
           }
 LAB_1403d2c4d:
-          lVar11 = _lseeki64_nolock(*param_2,0,0);
-          if (lVar11 == -1) goto LAB_1403d2a2c;
+          lVar8 = _lseeki64_nolock(*param_2,0,0);
+          if (lVar8 == -1) goto LAB_1403d2a2c;
         }
-        else if ((uVar5 == 0xc0000000) && (uVar16 != 0)) {
-          if (2 < uVar16) {
-            if (4 < uVar16) goto LAB_1403d2b45;
-            lVar11 = _lseeki64_nolock(*param_2,0,2);
-            if (lVar11 != 0) {
-              lVar11 = _lseeki64_nolock(*param_2,0,0);
-              if (lVar11 == -1) goto LAB_1403d2a2c;
+        else if ((uVar4 == 0xc0000000) && (uVar12 != 0)) {
+          if (2 < uVar12) {
+            if (4 < uVar12) goto LAB_1403d2b45;
+            lVar8 = _lseeki64_nolock(*param_2,0,2);
+            if (lVar8 != 0) {
+              lVar8 = _lseeki64_nolock(*param_2,0,0);
+              if (lVar8 == -1) goto LAB_1403d2a2c;
               goto LAB_1403d2b99;
             }
           }
@@ -533,69 +557,82 @@ LAB_1403d2c4d:
       }
     }
 LAB_1403d2ca5:
-    lVar13 = (ulonglong)(*param_2 & 0x1f) * 0x58;
-    lVar2 = *(longlong *)(&__pioinfo + ((longlong)*param_2 >> 5) * 8);
-    pbVar1 = (byte *)(lVar2 + 0x38 + lVar13);
+    lVar9 = (ulonglong)(*param_2 & 0x1f) * 0x58;
+    lVar8 = (&DAT_145897a40)[(longlong)(int)*param_2 >> 5];
+    pbVar1 = (byte *)(lVar8 + 0x38 + lVar9);
     *pbVar1 = *pbVar1 & 0x80;
-    pbVar1 = (byte *)(lVar2 + 0x38 + lVar13);
+    pbVar1 = (byte *)(lVar8 + 0x38 + lVar9);
     *pbVar1 = *pbVar1 | local_res20;
-    lVar13 = (ulonglong)(*param_2 & 0x1f) * 0x58;
-    lVar2 = *(longlong *)(&__pioinfo + ((longlong)*param_2 >> 5) * 8);
-    pbVar1 = (byte *)(lVar2 + 0x38 + lVar13);
+    lVar9 = (ulonglong)(*param_2 & 0x1f) * 0x58;
+    lVar8 = (&DAT_145897a40)[(longlong)(int)*param_2 >> 5];
+    pbVar1 = (byte *)(lVar8 + 0x38 + lVar9);
     *pbVar1 = *pbVar1 & 0x7f;
-    pbVar1 = (byte *)(lVar2 + 0x38 + lVar13);
-    *pbVar1 = *pbVar1 | (char)((uint)param_4 >> 0x10) << 7;
-    if (((bVar14 & 0x48) == 0) && ((param_4 & 8U) != 0)) {
-      pbVar1 = (byte *)(*(longlong *)(&__pioinfo + ((longlong)*param_2 >> 5) * 8) + 8 +
+    pbVar1 = (byte *)(lVar8 + 0x38 + lVar9);
+    *pbVar1 = *pbVar1 | (char)(param_4 >> 0x10) << 7;
+    if (((bVar10 & 0x48) == 0) && ((param_4 & 8) != 0)) {
+      pbVar1 = (byte *)((&DAT_145897a40)[(longlong)(int)*param_2 >> 5] + 8 +
                        (ulonglong)(*param_2 & 0x1f) * 0x58);
       *pbVar1 = *pbVar1 | 0x20;
     }
     if ((local_88 & 0xc0000000) != 0xc0000000) {
       return 0;
     }
-    if ((param_4 & 1U) == 0) {
+    if ((param_4 & 1) == 0) {
       return 0;
     }
     CloseHandle(local_60);
-    pvVar12 = __createFile(param_3,local_88 & 0x7fffffff,local_84,&local_58,3,local_78,local_80);
-    if (pvVar12 != (void *)0xffffffffffffffff) {
-      *(void **)((ulonglong)(*param_2 & 0x1f) * 0x58 +
-                *(longlong *)(&__pioinfo + ((longlong)*param_2 >> 5) * 8)) = pvVar12;
+    lVar8 = __createFile(param_3,local_88 & 0x7fffffff,bVar15,local_58,3,local_78,local_80);
+    if (lVar8 != -1) {
+      *(longlong *)
+       ((ulonglong)(*param_2 & 0x1f) * 0x58 + (&DAT_145897a40)[(longlong)(int)*param_2 >> 5]) =
+           lVar8;
       return 0;
     }
-    DVar7 = GetLastError();
-    _dosmaperr(DVar7);
-    pbVar1 = (byte *)(*(longlong *)(&__pioinfo + ((longlong)*param_2 >> 5) * 8) + 8 +
+    DVar5 = GetLastError();
+    _dosmaperr(DVar5);
+    pbVar1 = (byte *)((&DAT_145897a40)[(longlong)(int)*param_2 >> 5] + 8 +
                      (ulonglong)(*param_2 & 0x1f) * 0x58);
     *pbVar1 = *pbVar1 & 0xfe;
     _free_osfhnd(*param_2);
   }
 LAB_1403d2921:
-  piVar10 = _errno();
-  return *piVar10;
+  puVar7 = __doserrno();
+  return *puVar7;
 }
 
 
 // 1403C58FC  _sopen_s  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/open.c:996)
 
-int __cdecl _sopen_s(int *param_1,char *param_2,int param_3,int param_4,int param_5)
+/* Library Function - Single Match
+    _sopen_s
+   
+   Library: Visual Studio 2012 Release */
+
+errno_t __cdecl
+_sopen_s(int *_FileHandle,char *_Filename,int _OpenFlag,int _ShareFlag,int _PermissionMode)
 
 {
-  int iVar1;
+  errno_t eVar1;
   
-  iVar1 = _sopen_helper(param_2,param_3,param_4,param_5,param_1,1);
-  return iVar1;
+  eVar1 = _sopen_helper(_Filename,_OpenFlag,_ShareFlag,_PermissionMode,_FileHandle,1);
+  return eVar1;
 }
 
 
 // 1403D2DE0  _wsopen_s  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/open.c:996)
 
-int __cdecl _wsopen_s(int *param_1,wchar_t *param_2,int param_3,int param_4,int param_5)
+/* Library Function - Single Match
+    _wsopen_s
+   
+   Library: Visual Studio 2012 Release */
+
+errno_t __cdecl
+_wsopen_s(int *_FileHandle,wchar_t *_Filename,int _OpenFlag,int _ShareFlag,int _PermissionFlag)
 
 {
-  int iVar1;
+  errno_t eVar1;
   
-  iVar1 = _wsopen_helper(param_2,param_3,param_4,param_5,param_1,1);
-  return iVar1;
+  eVar1 = _wsopen_helper(_Filename,_OpenFlag,_ShareFlag,_PermissionFlag,_FileHandle,1);
+  return eVar1;
 }
 

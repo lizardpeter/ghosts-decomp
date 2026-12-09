@@ -16,9 +16,9 @@ undefined8 FUN_1403ec9e0(DWORD param_1)
 }
 
 
-// 1403ECA10  Curl_socket_ready  (line unknown)
+// 1403ECA10  FUN_1403eca10  (line unknown)
 
-int * Curl_socket_ready(ulonglong param_1,ulonglong param_2,ulonglong param_3)
+int * FUN_1403eca10(ulonglong param_1,ulonglong param_2,ulonglong param_3)
 
 {
   uint uVar1;
@@ -56,7 +56,7 @@ int * Curl_socket_ready(ulonglong param_1,ulonglong param_2,ulonglong param_3)
     piVar12 = piVar4;
   }
   else {
-    uVar5 = curlx_tvnow();
+    uVar5 = FUN_1403e4610();
     piVar12 = (int *)(param_3 & 0xffffffff);
   }
   local_448[0] = 0;
@@ -116,8 +116,8 @@ int * Curl_socket_ready(ulonglong param_1,ulonglong param_2,ulonglong param_3)
       return (int *)0xffffffff;
     }
     if (0 < iVar3) {
-      uVar8 = curlx_tvnow();
-      iVar2 = curlx_tvdiff(uVar8,uVar5);
+      uVar8 = FUN_1403e4610();
+      iVar2 = FUN_1403e4650(uVar8,uVar5);
       piVar12 = (int *)(ulonglong)(uint)(iVar3 - iVar2);
       if (iVar3 - iVar2 < 1) {
         return (int *)0xffffffff;
@@ -129,19 +129,19 @@ int * Curl_socket_ready(ulonglong param_1,ulonglong param_2,ulonglong param_3)
   }
   if (iVar2 != 0) {
     if (param_1 != 0xffffffffffffffff) {
-      iVar3 = __WSAFDIsSet(param_1,local_448);
+      iVar3 = Ordinal_151(param_1,local_448);
       piVar4 = (int *)(ulonglong)(iVar3 != 0);
-      iVar2 = __WSAFDIsSet(param_1,local_658);
+      iVar2 = Ordinal_151(param_1,local_658);
       if (iVar2 != 0) {
         piVar4 = (int *)(ulonglong)(iVar3 != 0 | 4);
       }
     }
     if (param_2 != 0xffffffffffffffff) {
-      iVar3 = __WSAFDIsSet(param_2,local_238);
+      iVar3 = Ordinal_151(param_2,local_238);
       if (iVar3 != 0) {
         piVar4 = (int *)(ulonglong)((uint)piVar4 | 2);
       }
-      iVar3 = __WSAFDIsSet(param_2,local_658);
+      iVar3 = Ordinal_151(param_2,local_658);
       if (iVar3 != 0) {
         return (int *)(ulonglong)((uint)piVar4 | 4);
       }

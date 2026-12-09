@@ -58,7 +58,7 @@ LAB_14040630b:
   140406314  5B                   POP RBX
   140406315  C3                   RET
 
-; 140406320  d2i_DSAPrivateKey  (line unknown)
+; 140406320  FUN_140406320  (line unknown)
   140406320  B828000000           MOV EAX,0x28
   140406325  E8E64CFAFF           CALL 0x1403ab010
   14040632A  482BE0               SUB RSP,RAX
@@ -66,7 +66,7 @@ LAB_14040630b:
   140406334  4883C428             ADD RSP,0x28
   140406338  E973440000           JMP 0x14040a7b0
 
-; 140406340  d2i_DSAparams  (line unknown)
+; 140406340  FUN_140406340  (line unknown)
   140406340  B828000000           MOV EAX,0x28
   140406345  E8C64CFAFF           CALL 0x1403ab010
   14040634A  482BE0               SUB RSP,RAX
@@ -74,7 +74,7 @@ LAB_14040630b:
   140406354  4883C428             ADD RSP,0x28
   140406358  E953440000           JMP 0x14040a7b0
 
-; 140406370  d2i_DSAPublicKey  (line unknown)
+; 140406370  FUN_140406370  (line unknown)
   140406370  B828000000           MOV EAX,0x28
   140406375  E8964CFAFF           CALL 0x1403ab010
   14040637A  482BE0               SUB RSP,RAX
@@ -82,7 +82,7 @@ LAB_14040630b:
   140406384  4883C428             ADD RSP,0x28
   140406388  E923440000           JMP 0x14040a7b0
 
-; 140406390  DSA_sign  (line unknown)
+; 140406390  FUN_140406390  (line unknown)
   140406390  48895C2408           MOV qword ptr [RSP + 0x8],RBX
   140406395  4C894C2420           MOV qword ptr [RSP + 0x20],R9
   14040639A  57                   PUSH RDI
@@ -123,7 +123,7 @@ LAB_1404063e4:
   140406415  5F                   POP RDI
   140406416  C3                   RET
 
-; 140406420  DSA_size  (line unknown)
+; 140406420  FUN_140406420  (line unknown)
   140406420  B848000000           MOV EAX,0x48
   140406425  E8E64BFAFF           CALL 0x1403ab010
   14040642A  482BE0               SUB RSP,RAX
@@ -149,7 +149,7 @@ LAB_1404063e4:
   14040647B  4883C448             ADD RSP,0x48
   14040647F  C3                   RET
 
-; 140406480  DSA_verify  (line unknown)
+; 140406480  FUN_140406480  (line unknown)
   140406480  48895C2408           MOV qword ptr [RSP + 0x8],RBX
   140406485  4889742410           MOV qword ptr [RSP + 0x10],RSI
   14040648A  4C894C2420           MOV qword ptr [RSP + 0x20],R9

@@ -129,7 +129,7 @@ LAB_1403f09d2:
   1403F0A67  5B                   POP RBX
   1403F0A68  C3                   RET
 
-; 1403F0A70  Curl_formclean  (line unknown)
+; 1403F0A70  FUN_1403f0a70  (line unknown)
   1403F0A70  48895C2410           MOV qword ptr [RSP + 0x10],RBX
   1403F0A75  56                   PUSH RSI
   1403F0A76  4883EC20             SUB RSP,0x20
@@ -224,7 +224,7 @@ LAB_1403f0b5a:
   1403F0B88  5F                   POP RDI
   1403F0B89  C3                   RET
 
-; 1403F0B90  Curl_FormInit  (line unknown)
+; 1403F0B90  FUN_1403f0b90  (line unknown)
   1403F0B90  4885D2               TEST RDX,RDX
   1403F0B93  7506                 JNZ 0x1403f0b9b
   1403F0B95  B801000000           MOV EAX,0x1
@@ -298,7 +298,7 @@ LAB_1403f0c57:
   1403F0C6A  5F                   POP RDI
   1403F0C6B  C3                   RET
 
-; 1403F0C70  Curl_FormReader  (line unknown)
+; 1403F0C70  FUN_1403f0c70  (line unknown)
   1403F0C70  48895C2408           MOV qword ptr [RSP + 0x8],RBX
   1403F0C75  48896C2410           MOV qword ptr [RSP + 0x10],RBP
   1403F0C7A  4889742418           MOV qword ptr [RSP + 0x18],RSI
@@ -374,7 +374,7 @@ LAB_1403f0d42:
   1403F0D5A  415C                 POP R12
   1403F0D5C  C3                   RET
 
-; 1403F0D60  Curl_formpostheader  (line unknown)
+; 1403F0D60  FUN_1403f0d60  (line unknown)
   1403F0D60  4C8BC1               MOV R8,RCX
   1403F0D63  488B09               MOV RCX,qword ptr [RCX]
   1403F0D66  4885C9               TEST RCX,RCX
@@ -390,7 +390,7 @@ LAB_1403f0d6e:
   1403F0D7F  498910               MOV qword ptr [R8],RDX
   1403F0D82  C3                   RET
 
-; 1403F0D90  Curl_FormBoundary  (line unknown)
+; 1403F0D90  FUN_1403f0d90  (line unknown)
   1403F0D90  4053                 PUSH RBX
   1403F0D92  4883EC20             SUB RSP,0x20
   1403F0D96  B929000000           MOV ECX,0x29
@@ -455,7 +455,7 @@ LAB_1403f0e59:
   1403F0E6E  5B                   POP RBX
   1403F0E6F  C3                   RET
 
-; 1403F0E70  Curl_getFormData  (line unknown)
+; 1403F0E70  FUN_1403f0e70  (line unknown)
   1403F0E70  4053                 PUSH RBX
   1403F0E72  56                   PUSH RSI
   1403F0E73  57                   PUSH RDI

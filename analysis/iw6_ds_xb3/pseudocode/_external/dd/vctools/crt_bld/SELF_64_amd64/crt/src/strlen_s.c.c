@@ -2,21 +2,27 @@
 
 // 1403C23A8  strnlen  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/strlen_s.c:38)
 
-ulong64 __cdecl strnlen(char *param_1,ulong64 param_2)
+/* Library Function - Single Match
+    strnlen
+   
+   Libraries: Visual Studio 2008 Release, Visual Studio 2010 Release, Visual Studio 2012 Release,
+   Visual Studio 2019 Release */
+
+size_t __cdecl strnlen(char *_Str,size_t _MaxCount)
 
 {
-  ulong64 uVar1;
+  size_t sVar1;
   
-  uVar1 = 0;
-  if (param_2 != 0) {
+  sVar1 = 0;
+  if (_MaxCount != 0) {
     do {
-      if (*param_1 == '\0') {
-        return uVar1;
+      if (*_Str == '\0') {
+        return sVar1;
       }
-      uVar1 = uVar1 + 1;
-      param_1 = param_1 + 1;
-    } while (uVar1 < param_2);
+      sVar1 = sVar1 + 1;
+      _Str = _Str + 1;
+    } while (sVar1 < _MaxCount);
   }
-  return uVar1;
+  return sVar1;
 }
 

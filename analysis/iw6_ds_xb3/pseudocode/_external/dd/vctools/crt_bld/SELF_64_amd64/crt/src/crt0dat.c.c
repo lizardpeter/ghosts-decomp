@@ -2,38 +2,44 @@
 
 // 1403AB9A8  _cinit  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/crt0dat.c:260)
 
+/* Library Function - Single Match
+    _cinit
+   
+   Library: Visual Studio 2012 Release */
+
 int __cdecl _cinit(int param_1)
 
 {
-  int iVar1;
-  _func___cdecl_void **pp_Var2;
+  BOOL BVar1;
+  int iVar2;
+  undefined8 *puVar3;
   
-  iVar1 = _IsNonwritableInCurrentImage((uchar *)&_FPinit);
-  if (iVar1 != 0) {
-    _fpmath(param_1);
+  BVar1 = _IsNonwritableInCurrentImage((PBYTE)&PTR_thunk_FUN_1403aa05c_140532310);
+  if (BVar1 != 0) {
+    thunk_FUN_1403aa05c(param_1);
   }
   _initp_misc_cfltcvt_tab();
-  iVar1 = _initterm_e(__xi_a,__xi_z);
-  if (iVar1 == 0) {
-    atexit(_RTC_Terminate);
-    for (pp_Var2 = __xc_a; pp_Var2 < __xc_z; pp_Var2 = pp_Var2 + 1) {
-      if (*pp_Var2 != (_func___cdecl_void *)0x0) {
-        (**pp_Var2)();
+  iVar2 = _initterm_e(&DAT_140495a90,&DAT_140495ad0);
+  if (iVar2 == 0) {
+    atexit(FUN_1403c057c);
+    for (puVar3 = &DAT_140494870; puVar3 < &DAT_140495a88; puVar3 = puVar3 + 1) {
+      if ((code *)*puVar3 != (code *)0x0) {
+        (*(code *)*puVar3)();
       }
     }
-    if ((__dyn_tls_init_callback != (_func___cdecl_void_void_ptr_ulong_void_ptr *)0x0) &&
-       (iVar1 = _IsNonwritableInCurrentImage((uchar *)&__dyn_tls_init_callback), iVar1 != 0)) {
-      (*__dyn_tls_init_callback)((void *)0x0,2,(void *)0x0);
+    if ((DAT_14589cf80 != (code *)0x0) &&
+       (BVar1 = _IsNonwritableInCurrentImage((PBYTE)&DAT_14589cf80), BVar1 != 0)) {
+      (*DAT_14589cf80)(0,2);
     }
-    iVar1 = 0;
+    iVar2 = 0;
   }
-  return iVar1;
+  return iVar2;
 }
 
 
-// 1403ABCD0  exit  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/crt0dat.c:394)
+// 1403ABCD0  FUN_1403abcd0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/crt0dat.c:394)
 
-void __cdecl exit(int param_1)
+void FUN_1403abcd0(undefined8 param_1)
 
 {
   doexit(param_1,0,0);
@@ -41,17 +47,22 @@ void __cdecl exit(int param_1)
 }
 
 
-// 1403ABA58  _exit  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/crt0dat.c:402)
+// 1403ABA58  FUN_1403aba58  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/crt0dat.c:402)
 
-void __cdecl _exit(int param_1)
+void FUN_1403aba58(undefined8 param_1)
 
 {
-  doexit(param_1,1,0);
+  doexit(param_1,1);
   return;
 }
 
 
 // 1403AB998  _cexit  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/crt0dat.c:409)
+
+/* Library Function - Single Match
+    _cexit
+   
+   Library: Visual Studio 2012 Release */
 
 void __cdecl _cexit(void)
 
@@ -61,17 +72,12 @@ void __cdecl _cexit(void)
 }
 
 
-// 1403AB988  _c_exit  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/crt0dat.c:416)
-
-void __cdecl _c_exit(void)
-
-{
-  doexit(0,1,1);
-  return;
-}
-
-
 // 1403AB960  _amsg_exit  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/crt0dat.c:441)
+
+/* Library Function - Single Match
+    _amsg_exit
+   
+   Library: Visual Studio 2012 Release */
 
 void __cdecl _amsg_exit(int param_1)
 
@@ -79,8 +85,8 @@ void __cdecl _amsg_exit(int param_1)
   code *pcVar1;
   
   _FF_MSGBANNER();
-  _NMSG_WRITE(param_1);
-  doexit(0xff,1,0);
+  FUN_1403bfe2c(param_1);
+  doexit(0xff,1);
   pcVar1 = (code *)swi(3);
   (*pcVar1)();
   return;
@@ -89,7 +95,13 @@ void __cdecl _amsg_exit(int param_1)
 
 // 1403ABB38  doexit  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/crt0dat.c:507)
 
-void __cdecl doexit(int param_1,int param_2,int param_3)
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* Library Function - Single Match
+    doexit
+   
+   Library: Visual Studio 2012 Release */
+
+void doexit(UINT param_1,int param_2,int param_3)
 
 {
   longlong *plVar1;
@@ -102,13 +114,13 @@ void __cdecl doexit(int param_1,int param_2,int param_3)
   longlong *plVar8;
   
   _lock(8);
-  if (_C_Exit_Done != 1) {
-    _C_Termination_Done = 1;
-    _exitflag = (char)param_3;
+  if (DAT_1458969c0 != 1) {
+    _DAT_145896a00 = 1;
+    DAT_1458969fc = (undefined1)param_3;
     if (param_2 == 0) {
-      plVar1 = DecodePointer(__onexitbegin);
+      plVar1 = DecodePointer(DAT_14589cf90);
       if (plVar1 != (longlong *)0x0) {
-        plVar2 = DecodePointer(__onexitend);
+        plVar2 = DecodePointer(DAT_14589cf88);
         plVar7 = plVar1;
         plVar8 = plVar2;
         while (plVar2 = plVar2 + -1, plVar1 <= plVar2) {
@@ -119,8 +131,8 @@ void __cdecl doexit(int param_1,int param_2,int param_3)
             pvVar3 = EncodePointer((PVOID)0x0);
             *plVar2 = (longlong)pvVar3;
             (*pcVar4)();
-            plVar5 = DecodePointer(__onexitbegin);
-            plVar6 = DecodePointer(__onexitend);
+            plVar5 = DecodePointer(DAT_14589cf90);
+            plVar6 = DecodePointer(DAT_14589cf88);
             if ((plVar7 != plVar5) || (plVar8 != plVar6)) {
               plVar1 = plVar5;
               plVar2 = plVar6;
@@ -130,34 +142,39 @@ void __cdecl doexit(int param_1,int param_2,int param_3)
           }
         }
       }
-      _initterm(__xp_a,__xp_z);
+      _initterm(&DAT_140495ae8,&DAT_140495b18);
     }
-    _initterm(__xt_a,__xt_z);
+    _initterm(&DAT_140495b20,&DAT_140495b28);
   }
-  if ((param_3 != 0) && (_unlock(8), param_3 != 0)) {
+  if ((param_3 != 0) && (FUN_1403c079c(8), param_3 != 0)) {
     return;
   }
-  _C_Exit_Done = 1;
-  _unlock(8);
+  DAT_1458969c0 = 1;
+  FUN_1403c079c(8);
   __crtCorExitProcess(param_1);
                     /* WARNING: Subroutine does not return */
   ExitProcess(param_1);
 }
 
 
-// 140480B02  doexit$fin$0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/crt0dat.c:626)
+// 140480B02  FUN_140480b02  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/crt0dat.c:626)
 
-void doexit_fin_0(undefined8 param_1,longlong param_2)
+void FUN_140480b02(undefined8 param_1,longlong param_2)
 
 {
   if (*(int *)(param_2 + 0x80) != 0) {
-    _unlock(8);
+    FUN_1403c079c(8);
   }
   return;
 }
 
 
 // 1403AB904  __crtCorExitProcess  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/crt0dat.c:693)
+
+/* Library Function - Single Match
+    __crtCorExitProcess
+   
+   Library: Visual Studio 2012 Release */
 
 void __cdecl __crtCorExitProcess(int param_1)
 
@@ -179,6 +196,11 @@ void __cdecl __crtCorExitProcess(int param_1)
 
 // 1403AB948  __crtExitProcess  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/crt0dat.c:715)
 
+/* Library Function - Single Match
+    __crtExitProcess
+   
+   Library: Visual Studio 2012 Release */
+
 void __cdecl __crtExitProcess(int param_1)
 
 {
@@ -188,9 +210,9 @@ void __cdecl __crtExitProcess(int param_1)
 }
 
 
-// 1403ABB20  _lockexit  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/crt0dat.c:775)
+// 1403ABB20  FUN_1403abb20  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/crt0dat.c:775)
 
-void __cdecl _lockexit(void)
+void FUN_1403abb20(void)
 
 {
   _lock(8);
@@ -198,43 +220,48 @@ void __cdecl _lockexit(void)
 }
 
 
-// 1403ABB2C  _unlockexit  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/crt0dat.c:801)
+// 1403ABB2C  FUN_1403abb2c  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/crt0dat.c:801)
 
-void __cdecl _unlockexit(void)
+void FUN_1403abb2c(void)
 
 {
-  _unlock(8);
+  FUN_1403c079c(8);
   return;
 }
 
 
-// 1403ABA64  _init_pointers  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/crt0dat.c:826)
+// 1403ABA64  FUN_1403aba64  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/crt0dat.c:826)
 
-void __cdecl _init_pointers(void)
+void FUN_1403aba64(void)
 
 {
   PVOID pvVar1;
   
   pvVar1 = EncodePointer((PVOID)0x0);
-  _initp_heap_handler(pvVar1);
-  _initp_misc_invarg(pvVar1);
-  _initp_misc_purevirt(pvVar1);
-  _initp_misc_rand_s(pvVar1);
-  _initp_misc_winsig(pvVar1);
-  _initp_eh_hooks(pvVar1);
-  __crtLoadWinApiPointers();
+  FUN_1403c0e54(pvVar1);
+  FUN_1403b78f0(pvVar1);
+  FUN_1403c02f8(pvVar1);
+  FUN_1403b76b8(pvVar1);
+  FUN_1403c0e6c(pvVar1);
+  FUN_1403ba74c(pvVar1);
+  FUN_1403c0980();
   return;
 }
 
 
 // 1403ABAB0  _initterm  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/crt0dat.c:880)
 
-void __cdecl _initterm(_func___cdecl_void **param_1,_func___cdecl_void **param_2)
+/* Library Function - Single Match
+    _initterm
+   
+   Library: Visual Studio 2012 Release */
+
+void _initterm(undefined8 *param_1,undefined8 *param_2)
 
 {
   for (; param_1 < param_2; param_1 = param_1 + 1) {
-    if (*param_1 != (_func___cdecl_void *)0x0) {
-      (**param_1)();
+    if ((code *)*param_1 != (code *)0x0) {
+      (*(code *)*param_1)();
     }
   }
   return;
@@ -243,68 +270,78 @@ void __cdecl _initterm(_func___cdecl_void **param_1,_func___cdecl_void **param_2
 
 // 1403ABAE4  _initterm_e  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/crt0dat.c:929)
 
-int __cdecl _initterm_e(_func___cdecl_int **param_1,_func___cdecl_int **param_2)
+/* Library Function - Single Match
+    _initterm_e
+   
+   Libraries: Visual Studio 2008 Release, Visual Studio 2010 Release, Visual Studio 2012 Release */
+
+void _initterm_e(undefined8 *param_1,undefined8 *param_2)
 
 {
   int iVar1;
   
   iVar1 = 0;
   while ((param_1 < param_2 && (iVar1 == 0))) {
-    if (*param_1 != (_func___cdecl_int *)0x0) {
-      iVar1 = (**param_1)();
+    if ((code *)*param_1 != (code *)0x0) {
+      iVar1 = (*(code *)*param_1)();
     }
     param_1 = param_1 + 1;
   }
-  return iVar1;
+  return;
 }
 
 
 // 1403AB804  __copy_path_to_wide_string  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/crt0dat.c:1031)
 
-int __cdecl __copy_path_to_wide_string(char *param_1,ushort **param_2)
+/* Library Function - Single Match
+    __copy_path_to_wide_string
+   
+   Library: Visual Studio 2012 Release */
+
+BOOL __cdecl __copy_path_to_wide_string(char *_Str,wchar_t **_WStr)
 
 {
   int iVar1;
   BOOL BVar2;
   DWORD DVar3;
-  int *piVar4;
+  ulong *puVar4;
   LPWSTR lpWideCharStr;
   UINT CodePage;
   
   CodePage = 0;
-  if ((param_1 == (char *)0x0) || (param_2 == (ushort **)0x0)) {
-    piVar4 = _errno();
-    iVar1 = 0x16;
-    *piVar4 = 0x16;
-    _invalid_parameter_noinfo();
+  if ((_Str == (char *)0x0) || (_WStr == (wchar_t **)0x0)) {
+    puVar4 = __doserrno();
+    BVar2 = 0x16;
+    *puVar4 = 0x16;
+    FUN_1403b7960();
   }
   else {
-    iVar1 = __crtIsPackagedApp();
+    iVar1 = FUN_1403c0934();
     if ((iVar1 == 0) && (BVar2 = AreFileApisANSI(), BVar2 == 0)) {
       CodePage = 1;
     }
-    *param_2 = (ushort *)0x0;
-    iVar1 = MultiByteToWideChar(CodePage,0,param_1,-1,(LPWSTR)0x0,0);
+    *_WStr = (wchar_t *)0x0;
+    iVar1 = MultiByteToWideChar(CodePage,0,_Str,-1,(LPWSTR)0x0,0);
     if (iVar1 == 0) {
       DVar3 = GetLastError();
       _dosmaperr(DVar3);
     }
     else {
       lpWideCharStr = _malloc_crt((longlong)iVar1 * 2);
-      *param_2 = (ushort *)lpWideCharStr;
+      *_WStr = lpWideCharStr;
       if (lpWideCharStr != (LPWSTR)0x0) {
-        iVar1 = MultiByteToWideChar(CodePage,0,param_1,-1,lpWideCharStr,iVar1);
+        iVar1 = MultiByteToWideChar(CodePage,0,_Str,-1,lpWideCharStr,iVar1);
         if (iVar1 != 0) {
           return 1;
         }
         DVar3 = GetLastError();
         _dosmaperr(DVar3);
-        free(*param_2);
-        *param_2 = (ushort *)0x0;
+        free(*_WStr);
+        *_WStr = (wchar_t *)0x0;
       }
     }
-    iVar1 = 0;
+    BVar2 = 0;
   }
-  return iVar1;
+  return BVar2;
 }
 

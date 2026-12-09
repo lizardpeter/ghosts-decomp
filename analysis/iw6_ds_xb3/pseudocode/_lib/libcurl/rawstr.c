@@ -76,9 +76,9 @@ ulonglong FUN_1403e8b40(byte param_1)
 }
 
 
-// 1403E8C20  Curl_raw_equal  (line unknown)
+// 1403E8C20  FUN_1403e8c20  (line unknown)
 
-bool Curl_raw_equal(char *param_1,char *param_2)
+bool FUN_1403e8c20(char *param_1,char *param_2)
 
 {
   char cVar1;
@@ -98,9 +98,9 @@ bool Curl_raw_equal(char *param_1,char *param_2)
 }
 
 
-// 1403E8C90  Curl_raw_nequal  (line unknown)
+// 1403E8C90  FUN_1403e8c90  (line unknown)
 
-bool Curl_raw_nequal(char *param_1,char *param_2,longlong param_3)
+bool FUN_1403e8c90(char *param_1,char *param_2,longlong param_3)
 
 {
   char cVar1;

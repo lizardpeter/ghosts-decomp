@@ -2,49 +2,55 @@
 
 // 1403B7390  strlen  (line unknown)
 
-void __cdecl strlen(void)
+/* Library Function - Single Match
+    strlen
+   
+   Library: Visual Studio */
+
+size_t __cdecl strlen(char *_Str)
 
 {
   ulonglong uVar1;
   ulonglong *puVar2;
-  ulonglong *in_RCX;
+  longlong lVar3;
   
-  while (((ulonglong)in_RCX & 7) != 0) {
-    uVar1 = *in_RCX;
-    in_RCX = (ulonglong *)((longlong)in_RCX + 1);
-    if ((char)uVar1 == '\0') {
-      return;
-    }
-  }
-  while( true ) {
+  lVar3 = -(longlong)_Str;
+  do {
+    if (((ulonglong)_Str & 7) == 0) goto LAB_1403b73c1;
+    uVar1 = *(ulonglong *)_Str;
+    _Str = (char *)((longlong)_Str + 1);
+  } while ((char)uVar1 != '\0');
+LAB_1403b7408:
+  return (size_t)(char *)(lVar3 + -1 + (longlong)_Str);
+LAB_1403b73c1:
+  do {
     do {
-      puVar2 = in_RCX;
-      in_RCX = puVar2 + 1;
+      puVar2 = (ulonglong *)_Str;
+      _Str = (char *)(puVar2 + 1);
     } while (((~*puVar2 ^ *puVar2 + 0x7efefefefefefeff) & 0x8101010101010100) == 0);
     uVar1 = *puVar2;
     if ((char)uVar1 == '\0') {
-      return;
+      return (size_t)(char *)(lVar3 + -8 + (longlong)_Str);
     }
     if ((char)(uVar1 >> 8) == '\0') {
-      return;
+      return (size_t)(char *)(lVar3 + -7 + (longlong)_Str);
     }
     if ((char)(uVar1 >> 0x10) == '\0') {
-      return;
+      return (size_t)(char *)(lVar3 + -6 + (longlong)_Str);
     }
     if ((char)(uVar1 >> 0x18) == '\0') {
-      return;
+      return (size_t)(char *)(lVar3 + -5 + (longlong)_Str);
     }
     if ((char)(uVar1 >> 0x20) == '\0') {
-      return;
+      return (size_t)(char *)(lVar3 + -4 + (longlong)_Str);
     }
     if ((char)(uVar1 >> 0x28) == '\0') {
-      return;
+      return (size_t)(char *)(lVar3 + -3 + (longlong)_Str);
     }
-    if ((char)(uVar1 >> 0x30) == '\0') break;
-    if ((char)(uVar1 >> 0x38) == '\0') {
-      return;
+    if ((char)(uVar1 >> 0x30) == '\0') {
+      return (size_t)(char *)(lVar3 + -2 + (longlong)_Str);
     }
-  }
-  return;
+  } while ((char)(uVar1 >> 0x38) != '\0');
+  goto LAB_1403b7408;
 }
 

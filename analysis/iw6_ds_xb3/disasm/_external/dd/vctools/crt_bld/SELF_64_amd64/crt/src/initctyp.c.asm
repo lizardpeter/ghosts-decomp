@@ -270,7 +270,7 @@ LAB_1403cec9a:
   1403CECC9  5F                   POP RDI
   1403CECCA  C3                   RET
 
-; 1403CE870  ___lc_codepage_func  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/initctyp.c:268)
+; 1403CE870  FUN_1403ce870  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/initctyp.c:268)
   1403CE870  4883EC28             SUB RSP,0x28
   1403CE874  E8AFA7FEFF           CALL 0x1403b9028
   1403CE879  488B88C0000000       MOV RCX,qword ptr [RAX + 0xc0]

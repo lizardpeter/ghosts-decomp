@@ -2,49 +2,54 @@
 
 // 1403AD838  _aligned_malloc  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/align.c:68)
 
-void * __cdecl _aligned_malloc(ulong64 param_1,ulong64 param_2)
+/* Library Function - Single Match
+    _aligned_malloc
+   
+   Library: Visual Studio 2012 Release */
+
+void * __cdecl _aligned_malloc(size_t _Size,size_t _Alignment)
 
 {
-  int *piVar1;
-  ulonglong uVar2;
+  ulong *puVar1;
+  ulonglong _Size_00;
+  void *pvVar2;
   void *pvVar3;
-  void *pvVar4;
-  ulong64 uVar5;
+  size_t sVar4;
   
-  if ((param_2 & param_2 - 1) == 0) {
-    uVar5 = 8;
-    if (8 < param_2) {
-      uVar5 = param_2;
+  if ((_Alignment & _Alignment - 1) == 0) {
+    sVar4 = 8;
+    if (8 < _Alignment) {
+      sVar4 = _Alignment;
     }
-    uVar2 = param_1 + 8 + (uVar5 - 1);
-    if (param_1 <= uVar2) {
-      pvVar3 = malloc(uVar2);
-      if (pvVar3 == (void *)0x0) {
+    _Size_00 = _Size + 8 + (sVar4 - 1);
+    if (_Size <= _Size_00) {
+      pvVar2 = malloc(_Size_00);
+      if (pvVar2 == (void *)0x0) {
         return (void *)0x0;
       }
-      pvVar4 = (void *)(uVar5 + 7 + (longlong)pvVar3 & ~(uVar5 - 1));
-      *(void **)((longlong)pvVar4 - 8) = pvVar3;
-      return pvVar4;
+      pvVar3 = (void *)(sVar4 + 7 + (longlong)pvVar2 & ~(sVar4 - 1));
+      *(void **)((longlong)pvVar3 - 8) = pvVar2;
+      return pvVar3;
     }
-    piVar1 = _errno();
-    *piVar1 = 0xc;
+    puVar1 = __doserrno();
+    *puVar1 = 0xc;
   }
   else {
-    piVar1 = _errno();
-    *piVar1 = 0x16;
-    _invalid_parameter_noinfo();
+    puVar1 = __doserrno();
+    *puVar1 = 0x16;
+    FUN_1403b7960();
   }
   return (void *)0x0;
 }
 
 
-// 1403AD81C  _aligned_free  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/align.c:459)
+// 1403AD81C  FUN_1403ad81c  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/align.c:459)
 
-void __cdecl _aligned_free(void *param_1)
+void FUN_1403ad81c(ulonglong param_1)
 
 {
-  if (param_1 != (void *)0x0) {
-    free(*(void **)(((ulonglong)param_1 & 0xfffffffffffffff8) - 8));
+  if (param_1 != 0) {
+    free(*(void **)((param_1 & 0xfffffffffffffff8) - 8));
   }
   return;
 }

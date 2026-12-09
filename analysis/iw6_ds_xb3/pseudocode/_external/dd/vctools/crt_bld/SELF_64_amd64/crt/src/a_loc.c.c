@@ -4,6 +4,11 @@
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
+/* Library Function - Single Match
+    int __cdecl __crtGetLocaleInfoA_stat(struct localeinfo_struct * __ptr64,wchar_t const *
+   __ptr64,unsigned long,char * __ptr64,int)
+   
+   Library: Visual Studio 2012 Release */
 
 int __cdecl
 __crtGetLocaleInfoA_stat
@@ -11,102 +16,109 @@ __crtGetLocaleInfoA_stat
 
 {
   longlong lVar1;
-  ulonglong uVar2;
+  ulonglong _Size;
   UINT CodePage;
+  int iVar2;
   int iVar3;
-  int iVar4;
-  ulonglong uVar5;
-  undefined4 *puVar6;
+  ulonglong uVar4;
+  undefined4 *puVar5;
   LPCWSTR lpWideCharStr;
+  undefined1 *puVar6;
   undefined1 *puVar7;
-  undefined1 *puVar8;
   undefined1 auStack_78 [64];
   ulonglong local_38 [2];
   
-  puVar8 = auStack_78;
   puVar7 = auStack_78;
-  local_38[0] = __security_cookie ^ (ulonglong)local_38;
+  puVar6 = auStack_78;
+  local_38[0] = DAT_1405f3a30 ^ (ulonglong)local_38;
   CodePage = param_1->locinfo->lc_codepage;
   lpWideCharStr = (LPCWSTR)0x0;
-  iVar4 = 0;
-  iVar3 = __crtGetLocaleInfoEx(param_2,param_3,(ushort *)0x0,0);
-  if (iVar3 != 0) {
-    puVar8 = auStack_78;
-    if ((0 < iVar3) && (puVar8 = auStack_78, 1 < 0xffffffffffffffe0U / (ulonglong)(longlong)iVar3))
+  iVar3 = 0;
+  iVar2 = FUN_1403d0640(param_2,param_3,0,0);
+  if (iVar2 != 0) {
+    puVar7 = auStack_78;
+    if ((0 < iVar2) && (puVar7 = auStack_78, 1 < 0xffffffffffffffe0U / (ulonglong)(longlong)iVar2))
     {
-      lVar1 = (longlong)iVar3 * 2;
-      uVar2 = lVar1 + 0x10;
-      if (uVar2 < 0x401) {
-        uVar5 = lVar1 + 0x1f;
-        if (uVar5 <= uVar2) {
-          uVar5 = 0xffffffffffffff0;
+      lVar1 = (longlong)iVar2 * 2;
+      _Size = lVar1 + 0x10;
+      if (_Size < 0x401) {
+        uVar4 = lVar1 + 0x1f;
+        if (uVar4 <= _Size) {
+          uVar4 = 0xffffffffffffff0;
         }
-        lVar1 = -(uVar5 & 0xfffffffffffffff0);
-        puVar8 = auStack_78 + lVar1;
+        lVar1 = -(uVar4 & 0xfffffffffffffff0);
         puVar7 = auStack_78 + lVar1;
-        puVar6 = (undefined4 *)((longlong)local_38 + lVar1);
-        if (puVar6 == (undefined4 *)0x0) goto LAB_1403d0b2f;
-        *puVar6 = 0xcccc;
+        puVar6 = auStack_78 + lVar1;
+        puVar5 = (undefined4 *)((longlong)local_38 + lVar1);
+        if (puVar5 == (undefined4 *)0x0) goto LAB_1403d0b2f;
+        *puVar5 = 0xcccc;
       }
       else {
-        puVar6 = malloc(uVar2);
+        puVar5 = malloc(_Size);
         lpWideCharStr = (LPCWSTR)0x0;
-        puVar8 = auStack_78;
-        if (puVar6 == (undefined4 *)0x0) goto LAB_1403d0ba5;
-        *puVar6 = 0xdddd;
+        puVar7 = auStack_78;
+        if (puVar5 == (undefined4 *)0x0) goto LAB_1403d0ba5;
+        *puVar5 = 0xdddd;
       }
-      lpWideCharStr = (LPCWSTR)(puVar6 + 4);
-      puVar8 = puVar7;
+      lpWideCharStr = (LPCWSTR)(puVar5 + 4);
+      puVar7 = puVar6;
     }
 LAB_1403d0ba5:
     if (lpWideCharStr != (LPCWSTR)0x0) {
-      *(undefined8 *)(puVar8 + -8) = 0x1403d0bbb;
-      iVar3 = __crtGetLocaleInfoEx(param_2,param_3,(ushort *)lpWideCharStr,iVar3);
-      if (iVar3 != 0) {
-        *(undefined8 *)(puVar8 + 0x38) = 0;
-        *(undefined8 *)(puVar8 + 0x30) = 0;
+      *(undefined8 *)(puVar7 + -8) = 0x1403d0bbb;
+      iVar2 = FUN_1403d0640(param_2,param_3,lpWideCharStr,iVar2);
+      if (iVar2 != 0) {
+        *(undefined8 *)(puVar7 + 0x38) = 0;
+        *(undefined8 *)(puVar7 + 0x30) = 0;
         if (param_5 == 0) {
-          *(undefined4 *)(puVar8 + 0x28) = 0;
-          *(undefined8 *)(puVar8 + 0x20) = 0;
+          *(undefined4 *)(puVar7 + 0x28) = 0;
+          *(undefined8 *)(puVar7 + 0x20) = 0;
         }
         else {
-          *(int *)(puVar8 + 0x28) = param_5;
-          *(char **)(puVar8 + 0x20) = param_4;
+          *(int *)(puVar7 + 0x28) = param_5;
+          *(char **)(puVar7 + 0x20) = param_4;
         }
-        *(undefined8 *)(puVar8 + -8) = 0x1403d0bf6;
-        iVar4 = WideCharToMultiByte(CodePage,0,lpWideCharStr,-1,*(LPSTR *)(puVar8 + 0x20),
-                                    *(int *)(puVar8 + 0x28),*(LPCSTR *)(puVar8 + 0x30),
-                                    *(LPBOOL *)(puVar8 + 0x38));
+        *(undefined8 *)(puVar7 + -8) = 0x1403d0bf6;
+        iVar3 = WideCharToMultiByte(CodePage,0,lpWideCharStr,-1,*(LPSTR *)(puVar7 + 0x20),
+                                    *(int *)(puVar7 + 0x28),*(LPCSTR *)(puVar7 + 0x30),
+                                    *(LPBOOL *)(puVar7 + 0x38));
       }
       if (*(int *)(lpWideCharStr + -8) == 0xdddd) {
-        *(undefined8 *)(puVar8 + -8) = 0x1403d0c09;
+        *(undefined8 *)(puVar7 + -8) = 0x1403d0c09;
         free(lpWideCharStr + -8);
       }
       goto LAB_1403d0c0b;
     }
   }
 LAB_1403d0b2f:
-  iVar4 = 0;
+  iVar3 = 0;
 LAB_1403d0c0b:
-  *(undefined8 *)(puVar8 + -8) = 0x1403d0c17;
-  return iVar4;
+  *(undefined8 *)(puVar7 + -8) = 0x1403d0c17;
+  return iVar3;
 }
 
 
 // 1403D0C34  __crtGetLocaleInfoA  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/a_loc.c:120)
 
+/* Library Function - Single Match
+    __crtGetLocaleInfoA
+   
+   Library: Visual Studio 2012 Release */
+
 int __cdecl
-__crtGetLocaleInfoA(localeinfo_struct *param_1,wchar_t *param_2,ulong param_3,char *param_4,
-                   int param_5)
+__crtGetLocaleInfoA(_locale_t _Plocinfo,LPCWSTR _LocaleName,LCTYPE _LCType,LPSTR _LpLCData,
+                   int _CchData)
 
 {
   int iVar1;
-  _LocaleUpdate local_28;
+  localeinfo_struct local_28;
+  longlong local_18;
+  char local_10;
   
-  _LocaleUpdate::_LocaleUpdate(&local_28,param_1);
-  iVar1 = __crtGetLocaleInfoA_stat(&local_28.localeinfo,param_2,param_3,param_4,param_5);
-  if (local_28.updated != false) {
-    (local_28.ptd)->_ownlocale = (local_28.ptd)->_ownlocale & 0xfffffffd;
+  _LocaleUpdate::_LocaleUpdate((_LocaleUpdate *)&local_28,_Plocinfo);
+  iVar1 = __crtGetLocaleInfoA_stat(&local_28,_LocaleName,_LCType,_LpLCData,_CchData);
+  if (local_10 != '\0') {
+    *(uint *)(local_18 + 200) = *(uint *)(local_18 + 200) & 0xfffffffd;
   }
   return iVar1;
 }

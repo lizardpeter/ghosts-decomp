@@ -2,63 +2,70 @@
 
 // 1403CB7B0  _fptostr  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/_fptostr.c:50)
 
-int __cdecl _fptostr(char *param_1,ulong64 param_2,int param_3,_strflt *param_4)
+/* Library Function - Single Match
+    _fptostr
+   
+   Library: Visual Studio 2012 Release */
+
+errno_t __cdecl _fptostr(char *_Buf,size_t _SizeInBytes,int _Digits,STRFLT _PtFlt)
 
 {
-  int *piVar1;
-  char *pcVar2;
+  char *_Str;
+  int iVar1;
+  ulong *puVar2;
   char *pcVar3;
-  char cVar4;
-  int iVar5;
+  size_t sVar4;
+  char *pcVar5;
+  char cVar6;
+  ulong uVar7;
   
-  pcVar3 = param_4->mantissa;
-  if ((param_1 == (char *)0x0) || (param_2 == 0)) {
-    piVar1 = _errno();
-    iVar5 = 0x16;
+  pcVar5 = _PtFlt->mantissa;
+  if ((_Buf == (char *)0x0) || (_SizeInBytes == 0)) {
+    puVar2 = __doserrno();
+    uVar7 = 0x16;
   }
   else {
-    *param_1 = '\0';
-    iVar5 = 0;
-    if (0 < param_3) {
-      iVar5 = param_3;
+    *_Buf = '\0';
+    iVar1 = 0;
+    if (0 < _Digits) {
+      iVar1 = _Digits;
     }
-    if ((ulonglong)(longlong)(iVar5 + 1) < param_2) {
-      *param_1 = '0';
-      pcVar2 = param_1;
-      while( true ) {
-        pcVar2 = pcVar2 + 1;
-        if (param_3 < 1) break;
-        if (*pcVar3 == '\0') {
-          cVar4 = '0';
+    if ((ulonglong)(longlong)(iVar1 + 1) < _SizeInBytes) {
+      _Str = _Buf + 1;
+      *_Buf = '0';
+      pcVar3 = _Str;
+      for (; 0 < _Digits; _Digits = _Digits + -1) {
+        if (*pcVar5 == '\0') {
+          cVar6 = '0';
         }
         else {
-          cVar4 = *pcVar3;
-          pcVar3 = pcVar3 + 1;
+          cVar6 = *pcVar5;
+          pcVar5 = pcVar5 + 1;
         }
-        *pcVar2 = cVar4;
-        param_3 = param_3 + -1;
+        *pcVar3 = cVar6;
+        pcVar3 = pcVar3 + 1;
       }
-      *pcVar2 = '\0';
-      if ((-1 < param_3) && ('4' < *pcVar3)) {
-        while (pcVar2 = pcVar2 + -1, *pcVar2 == '9') {
-          *pcVar2 = '0';
+      *pcVar3 = '\0';
+      if ((-1 < _Digits) && ('4' < *pcVar5)) {
+        while (pcVar3 = pcVar3 + -1, *pcVar3 == '9') {
+          *pcVar3 = '0';
         }
-        *pcVar2 = *pcVar2 + '\x01';
+        *pcVar3 = *pcVar3 + '\x01';
       }
-      if (*param_1 == '1') {
-        param_4->decpt = param_4->decpt + 1;
+      if (*_Buf == '1') {
+        _PtFlt->decpt = _PtFlt->decpt + 1;
       }
       else {
-        strlen();
-        memcpy();
+        sVar4 = strlen(_Str);
+        memcpy(_Buf,_Str,sVar4 + 1);
       }
       return 0;
     }
-    piVar1 = _errno();
-    iVar5 = 0x22;
+    puVar2 = __doserrno();
+    uVar7 = 0x22;
   }
-  *piVar1 = iVar5;
-  _invalid_parameter_noinfo();
-  return iVar5;
+  *puVar2 = uVar7;
+  FUN_1403b7960();
+  return uVar7;
 }
 

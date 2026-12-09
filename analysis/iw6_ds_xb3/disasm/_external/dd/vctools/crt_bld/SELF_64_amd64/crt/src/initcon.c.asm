@@ -14,7 +14,7 @@
   1403D49C2  4883C448             ADD RSP,0x48
   1403D49C6  C3                   RET
 
-; 1403D496C  __termconout  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/initcon.c:83)
+; 1403D496C  FUN_1403d496c  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/initcon.c:83)
   1403D496C  4883EC28             SUB RSP,0x28
   1403D4970  488B0D71092200       MOV RCX,qword ptr [0x1405f52e8]
   1403D4977  488D4102             LEA RAX,[RCX + 0x2]

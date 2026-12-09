@@ -2,31 +2,37 @@
 
 // 1403D369C  __wdtoxmode  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/stat.c:67)
 
-ushort __cdecl __wdtoxmode(int param_1,wchar_t *param_2)
+/* Library Function - Single Match
+    __wdtoxmode
+   
+   Library: Visual Studio 2012 Release */
+
+ushort __wdtoxmode(byte param_1,short *param_2)
 
 {
   int iVar1;
-  wchar_t *pwVar2;
+  wchar_t *_Str1;
+  short *psVar2;
   ushort uVar3;
   
-  pwVar2 = param_2;
-  if (param_2[1] == L':') {
-    pwVar2 = param_2 + 2;
+  psVar2 = param_2;
+  if (param_2[1] == 0x3a) {
+    psVar2 = param_2 + 2;
   }
-  if ((((*pwVar2 == L'\\') || (*pwVar2 == L'/')) && (pwVar2[1] == L'\0')) ||
-     (((param_1 & 0x10U) != 0 || (uVar3 = 0x8000, *pwVar2 == L'\0')))) {
+  if ((((*psVar2 == 0x5c) || (*psVar2 == 0x2f)) && (psVar2[1] == 0)) ||
+     (((param_1 & 0x10) != 0 || (uVar3 = 0x8000, *psVar2 == 0)))) {
     uVar3 = 0x4040;
   }
-  uVar3 = uVar3 | ~(((ushort)param_1 & 0xff) << 7) & 0x80 | 0x100;
-  pwVar2 = (wchar_t *)wcsrchr(param_2,L'.');
-  if (pwVar2 != (wchar_t *)0x0) {
-    iVar1 = _wcsicmp(pwVar2,L".exe");
+  uVar3 = uVar3 | ~((ushort)param_1 << 7) & 0x80 | 0x100;
+  _Str1 = (wchar_t *)FUN_1403d4da4(param_2,0x2e);
+  if (_Str1 != (wchar_t *)0x0) {
+    iVar1 = _wcsicmp(_Str1,L".exe");
     if (iVar1 != 0) {
-      iVar1 = _wcsicmp(pwVar2,L".cmd");
+      iVar1 = _wcsicmp(_Str1,L".cmd");
       if (iVar1 != 0) {
-        iVar1 = _wcsicmp(pwVar2,L".bat");
+        iVar1 = _wcsicmp(_Str1,L".bat");
         if (iVar1 != 0) {
-          iVar1 = _wcsicmp(pwVar2,L".com");
+          iVar1 = _wcsicmp(_Str1,L".com");
           if (iVar1 != 0) goto LAB_1403d3765;
         }
       }

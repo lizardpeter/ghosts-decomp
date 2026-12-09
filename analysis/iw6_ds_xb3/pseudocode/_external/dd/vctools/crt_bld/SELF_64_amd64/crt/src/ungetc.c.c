@@ -2,65 +2,67 @@
 
 // 1403B00C4  _ungetc_nolock  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/ungetc_nolock.inl:32)
 
-int __cdecl _ungetc_nolock(int param_1,_iobuf *param_2)
+/* Library Function - Single Match
+    _ungetc_nolock
+   
+   Library: Visual Studio 2012 Release */
+
+int __cdecl _ungetc_nolock(int _Ch,FILE *_File)
 
 {
   char *pcVar1;
   uint uVar2;
-  int *piVar3;
-  ioinfo *piVar4;
-  ioinfo *piVar5;
+  ulong *puVar3;
+  undefined *puVar4;
+  undefined *puVar5;
   
-  if ((param_2->_flag & 0x40) == 0) {
-    uVar2 = _fileno(param_2);
-    piVar4 = &__badioinfo;
+  if ((_File->_flag & 0x40) == 0) {
+    uVar2 = _fileno(_File);
+    puVar4 = &DAT_1405f4940;
     if (uVar2 + 2 < 2) {
-      piVar5 = &__badioinfo;
+      puVar5 = &DAT_1405f4940;
     }
     else {
-      piVar5 = (ioinfo *)
-               ((ulonglong)(uVar2 & 0x1f) * 0x58 +
-               *(longlong *)(&__pioinfo + ((longlong)(int)uVar2 >> 5) * 8));
+      puVar5 = (undefined *)
+               ((ulonglong)(uVar2 & 0x1f) * 0x58 + (&DAT_145897a40)[(longlong)(int)uVar2 >> 5]);
     }
-    if (piVar5->textmode == '\0') {
+    if ((puVar5[0x38] & 0x7f) == 0) {
       if (1 < uVar2 + 2) {
-        piVar4 = (ioinfo *)
-                 ((ulonglong)(uVar2 & 0x1f) * 0x58 +
-                 *(longlong *)(&__pioinfo + ((longlong)(int)uVar2 >> 5) * 8));
+        puVar4 = (undefined *)
+                 ((ulonglong)(uVar2 & 0x1f) * 0x58 + (&DAT_145897a40)[(longlong)(int)uVar2 >> 5]);
       }
-      if (piVar4->unicode == '\0') goto LAB_1403b0164;
+      if ((puVar4[0x38] & 0x80) == 0) goto LAB_1403b0164;
     }
-    piVar3 = _errno();
-    *piVar3 = 0x16;
-    _invalid_parameter_noinfo();
+    puVar3 = __doserrno();
+    *puVar3 = 0x16;
+    FUN_1403b7960();
   }
   else {
 LAB_1403b0164:
-    if ((param_1 != -1) &&
-       (((param_2->_flag & 1) != 0 ||
-        (((param_2->_flag & 0x80) != 0 && ((param_2->_flag & 2) == 0)))))) {
-      if (param_2->_base == (char *)0x0) {
-        _getbuf(param_2);
+    if ((_Ch != -1) &&
+       (((_File->_flag & 1) != 0 || (((_File->_flag & 0x80) != 0 && ((_File->_flag & 2) == 0)))))) {
+      if (_File->_base == (char *)0x0) {
+        _getbuf(_File);
       }
-      if (param_2->_ptr == param_2->_base) {
-        if (param_2->_cnt != 0) {
+      if (_File->_ptr == _File->_base) {
+        if (_File->_cnt != 0) {
           return -1;
         }
-        param_2->_ptr = param_2->_ptr + 1;
+        _File->_ptr = _File->_ptr + 1;
       }
-      param_2->_ptr = param_2->_ptr + -1;
-      pcVar1 = param_2->_ptr;
-      if ((param_2->_flag & 0x40) == 0) {
-        *pcVar1 = (char)param_1;
+      _File->_ptr = _File->_ptr + -1;
+      pcVar1 = _File->_ptr;
+      if ((_File->_flag & 0x40) == 0) {
+        *pcVar1 = (char)_Ch;
       }
-      else if (*pcVar1 != (char)param_1) {
-        param_2->_ptr = pcVar1 + 1;
+      else if (*pcVar1 != (char)_Ch) {
+        _File->_ptr = pcVar1 + 1;
         return -1;
       }
-      param_2->_cnt = param_2->_cnt + 1;
-      param_2->_flag = param_2->_flag & 0xffffffef;
-      param_2->_flag = param_2->_flag | 1;
-      return param_1 & 0xff;
+      _File->_cnt = _File->_cnt + 1;
+      _File->_flag = _File->_flag & 0xffffffef;
+      _File->_flag = _File->_flag | 1;
+      return _Ch & 0xff;
     }
   }
   return -1;
@@ -69,33 +71,38 @@ LAB_1403b0164:
 
 // 1403B01CC  ungetc  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/ungetc.c:44)
 
-int __cdecl ungetc(int param_1,_iobuf *param_2)
+/* Library Function - Single Match
+    ungetc
+   
+   Libraries: Visual Studio 2010 Release, Visual Studio 2015 Release */
+
+int __cdecl ungetc(int _Ch,FILE *_File)
 
 {
   int iVar1;
-  int *piVar2;
+  ulong *puVar2;
   
-  if (param_2 == (_iobuf *)0x0) {
-    piVar2 = _errno();
-    *piVar2 = 0x16;
-    _invalid_parameter_noinfo();
+  if (_File == (FILE *)0x0) {
+    puVar2 = __doserrno();
+    *puVar2 = 0x16;
+    FUN_1403b7960();
     iVar1 = -1;
   }
   else {
-    _lock_file(param_2);
-    iVar1 = _ungetc_nolock(param_1,param_2);
-    _unlock_file(param_2);
+    _lock_file(_File);
+    iVar1 = _ungetc_nolock(_Ch,_File);
+    _unlock_file(_File);
   }
   return iVar1;
 }
 
 
-// 140481118  fputc$fin$0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/fputc.c:55)
+// 140481118  FUN_140481118  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/fputc.c:55)
 
-void fputc_fin_0(undefined8 param_1,longlong param_2)
+void FUN_140481118(undefined8 param_1,longlong param_2)
 
 {
-  _unlock_file(*(_iobuf **)(param_2 + 0x38));
+  _unlock_file(*(FILE **)(param_2 + 0x38));
   return;
 }
 

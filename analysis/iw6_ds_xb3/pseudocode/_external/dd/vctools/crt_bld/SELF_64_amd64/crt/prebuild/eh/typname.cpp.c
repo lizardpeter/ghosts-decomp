@@ -2,39 +2,44 @@
 
 // 1403C14DC  _Type_info_dtor  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/typname.cpp:31)
 
+/* Library Function - Single Match
+    private: static void __cdecl type_info::_Type_info_dtor(class type_info * __ptr64)
+   
+   Libraries: Visual Studio 2010 Release, Visual Studio 2012 Release */
+
 void __cdecl type_info::_Type_info_dtor(type_info *param_1)
 
 {
-  __type_info_node *p_Var1;
-  __type_info_node *p_Var2;
-  __type_info_node *p_Var3;
+  longlong *_Memory;
+  longlong *plVar1;
+  longlong *plVar2;
   
   _lock(0xe);
-  p_Var1 = __type_info_root_node._Next;
-  if (param_1->_M_data != (void *)0x0) {
-    p_Var2 = &__type_info_root_node;
+  _Memory = DAT_145897a28;
+  if (*(longlong *)(param_1 + 8) != 0) {
+    plVar1 = (longlong *)&DAT_145897a20;
     do {
-      p_Var3 = p_Var2;
-      if (__type_info_root_node._Next == (__type_info_node *)0x0) goto LAB_1403c152a;
-      p_Var2 = __type_info_root_node._Next;
-    } while ((__type_info_root_node._Next)->_MemPtr != param_1->_M_data);
-    p_Var3->_Next = (__type_info_root_node._Next)->_Next;
-    free(p_Var1);
+      plVar2 = plVar1;
+      if (DAT_145897a28 == (longlong *)0x0) goto LAB_1403c152a;
+      plVar1 = DAT_145897a28;
+    } while (*DAT_145897a28 != *(longlong *)(param_1 + 8));
+    plVar2[1] = DAT_145897a28[1];
+    free(_Memory);
 LAB_1403c152a:
-    free(param_1->_M_data);
-    param_1->_M_data = (void *)0x0;
+    free(*(void **)(param_1 + 8));
+    *(undefined8 *)(param_1 + 8) = 0;
   }
-  _unlock(0xe);
+  FUN_1403c079c(0xe);
   return;
 }
 
 
-// 1404810B4  fin$0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/typname.cpp:72)
+// 1404810B4  FUN_1404810b4  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/typname.cpp:72)
 
-void `type_info::_Type_info_dtor'::__l1::fin_0(void)
+void FUN_1404810b4(void)
 
 {
-  _unlock(0xe);
+  FUN_1403c079c(0xe);
   return;
 }
 

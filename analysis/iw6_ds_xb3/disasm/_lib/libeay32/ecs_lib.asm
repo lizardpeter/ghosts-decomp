@@ -104,7 +104,7 @@ LAB_1404060d0:
   1404060F5  5B                   POP RBX
   1404060F6  E9F53CFFFF           JMP 0x1403f9df0
 
-; 140406100  ecdsa_check  (line unknown)
+; 140406100  FUN_140406100  (line unknown)
   140406100  48895C2408           MOV qword ptr [RSP + 0x8],RBX
   140406105  4889742410           MOV qword ptr [RSP + 0x10],RSI
   14040610A  57                   PUSH RDI
@@ -144,7 +144,7 @@ LAB_140406173:
   140406184  5F                   POP RDI
   140406185  C3                   RET
 
-; 140406190  ECDSA_size  (line unknown)
+; 140406190  FUN_140406190  (line unknown)
   140406190  B848000000           MOV EAX,0x48
   140406195  E8764EFAFF           CALL 0x1403ab010
   14040619A  482BE0               SUB RSP,RAX

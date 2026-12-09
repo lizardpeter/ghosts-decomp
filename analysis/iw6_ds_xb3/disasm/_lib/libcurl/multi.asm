@@ -95,7 +95,7 @@ LAB_1403d692f:
   1403D6975  B98F030000           MOV ECX,0x38f
   1403D697A  E9D1960000           JMP 0x1403e0050
 
-; 1403D6980  curl_multi_init  (line unknown)
+; 1403D6980  FUN_1403d6980  (line unknown)
   1403D6980  4053                 PUSH RBX
   1403D6982  4883EC20             SUB RSP,0x20
   1403D6986  BA01000000           MOV EDX,0x1
@@ -141,11 +141,11 @@ LAB_1403d6a06:
   1403D6A18  5B                   POP RBX
   1403D6A19  C3                   RET
 
-; 1403D6A20  Curl_multi_canPipeline  (line unknown)
+; 1403D6A20  FUN_1403d6a20  (line unknown)
   1403D6A20  8A81A8000000         MOV AL,byte ptr [RCX + 0xa8]
   1403D6A26  C3                   RET
 
-; 1403D6A30  Curl_multi_handlePipeBreak  (line unknown)
+; 1403D6A30  FUN_1403d6a30  (line unknown)
   1403D6A30  488B8140030000       MOV RAX,qword ptr [RCX + 0x340]
   1403D6A37  4885C0               TEST RAX,RAX
   1403D6A3A  7408                 JZ 0x1403d6a44
@@ -225,7 +225,7 @@ caseD_6:
   1403D6B24  33C0                 XOR EAX,EAX
   1403D6B26  C3                   RET
 
-; 1403D6B60  curl_multi_cleanup  (line unknown)
+; 1403D6B60  FUN_1403d6b60  (line unknown)
   1403D6B60  4056                 PUSH RSI
   1403D6B62  4883EC20             SUB RSP,0x20
   1403D6B66  4885C9               TEST RCX,RCX
@@ -342,7 +342,7 @@ LAB_1403d6cf3:
   1403D6CFC  5E                   POP RSI
   1403D6CFD  C3                   RET
 
-; 1403D6D00  curl_multi_info_read  (line unknown)
+; 1403D6D00  FUN_1403d6d00  (line unknown)
   1403D6D00  4885C9               TEST RCX,RCX
   1403D6D03  4C8BC2               MOV R8,RDX
   1403D6D06  C70200000000         MOV dword ptr [RDX],0x0
@@ -678,7 +678,7 @@ LAB_1403d717f:
   1403D717F  32C0                 XOR AL,AL
   1403D7181  C3                   RET
 
-; 1403D7190  Curl_expire  (line unknown)
+; 1403D7190  FUN_1403d7190  (line unknown)
   1403D7190  48895C2410           MOV qword ptr [RSP + 0x10],RBX
   1403D7195  4889742418           MOV qword ptr [RSP + 0x18],RSI
   1403D719A  57                   PUSH RDI
@@ -894,7 +894,7 @@ LAB_1403d746f:
   1403D747B  5E                   POP RSI
   1403D747C  C3                   RET
 
-; 1403D7480  curl_multi_remove_handle  (line unknown)
+; 1403D7480  FUN_1403d7480  (line unknown)
   1403D7480  4057                 PUSH RDI
   1403D7482  4883EC20             SUB RSP,0x20
   1403D7486  4885C9               TEST RCX,RCX
@@ -1050,7 +1050,7 @@ LAB_1403d7684:
   1403D768D  5F                   POP RDI
   1403D768E  C3                   RET
 
-; 1403D7690  Curl_multi_rmeasy  (line unknown)
+; 1403D7690  thunk_FUN_1403d7480  (line unknown)
   1403D7690  E9EBFDFFFF           JMP 0x1403d7480
 
 ; 1403D76A0  FUN_1403d76a0  (line unknown)
@@ -1172,7 +1172,7 @@ LAB_1403d783f:
   1403D7843  5B                   POP RBX
   1403D7844  C3                   RET
 
-; 1403D7850  curl_multi_add_handle  (line unknown)
+; 1403D7850  FUN_1403d7850  (line unknown)
   1403D7850  48895C2418           MOV qword ptr [RSP + 0x18],RBX
   1403D7855  48896C2420           MOV qword ptr [RSP + 0x20],RBP
   1403D785A  4154                 PUSH R12
@@ -2028,7 +2028,7 @@ LAB_1403d8493:
   1403D84A7  5B                   POP RBX
   1403D84A8  C3                   RET
 
-; 1403D84F0  curl_multi_perform  (line unknown)
+; 1403D84F0  FUN_1403d84f0  (line unknown)
   1403D84F0  48895C2420           MOV qword ptr [RSP + 0x20],RBX
   1403D84F5  57                   PUSH RDI
   1403D84F6  4154                 PUSH R12

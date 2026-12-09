@@ -15,7 +15,7 @@
   1403B7463  5B                   POP RBX
   1403B7464  C3                   RET
 
-; 1403B7468  exception  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/stdhpp/exception:132)
+; 1403B7468  FUN_1403b7468  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/stdhpp/exception:132)
   1403B7468  488D0539F61700       LEA RAX,[0x140536aa8]
   1403B746F  488901               MOV qword ptr [RCX],RAX
   1403B7472  488B02               MOV RAX,qword ptr [RDX]
@@ -63,12 +63,12 @@ LAB_1403b74f6:
   1403B7502  5F                   POP RDI
   1403B7503  C3                   RET
 
-; 1403B74B0  ~exception  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/stdhpp/exception:160)
+; 1403B74B0  FUN_1403b74b0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/stdhpp/exception:160)
   1403B74B0  488D05F1F51700       LEA RAX,[0x140536aa8]
   1403B74B7  488901               MOV qword ptr [RCX],RAX
   1403B74BA  E9DD000000           JMP 0x1403b759c
 
-; 1403B75C4  what  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/stdhpp/exception:165)
+; 1403B75C4  FUN_1403b75c4  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/stdhpp/exception:165)
   1403B75C4  4883790800           CMP qword ptr [RCX + 0x8],0x0
   1403B75C9  488D05E8F41700       LEA RAX,[0x140536ab8]
   1403B75D0  480F454108           CMOVNZ RAX,qword ptr [RCX + 0x8]
@@ -119,7 +119,7 @@ LAB_1403b75b4:
   1403B75C1  5B                   POP RBX
   1403B75C2  C3                   RET
 
-; 1403B7504  `scalar_deleting_destructor'  (line unknown)
+; 1403B7504  FUN_1403b7504  (line unknown)
   1403B7504  48895C2408           MOV qword ptr [RSP + 0x8],RBX
   1403B7509  57                   PUSH RDI
   1403B750A  4883EC20             SUB RSP,0x20

@@ -57,7 +57,7 @@ LAB_1403c2309:
   1403C2309  33C0                 XOR EAX,EAX
   1403C230B  C3                   RET
 
-; 1403C212C  _decomp  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/tran/util.c:96)
+; 1403C212C  FUN_1403c212c  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/tran/util.c:96)
   1403C212C  0F28C8               MOVAPS XMM1,XMM0
   1403C212F  F20F11442408         MOVSD qword ptr [RSP + 0x8],XMM0
   1403C2135  0F57C0               XORPS XMM0,XMM0

@@ -9,6 +9,7 @@ void FUN_14040b390(longlong *param_1,longlong *param_2,ulonglong *param_3,ulongl
 
 {
   ulonglong uVar1;
+  void *_Dst;
   longlong lVar2;
   
   if ((param_2 != (longlong *)0x0) && (*param_4 <= *param_3)) {
@@ -17,16 +18,16 @@ void FUN_14040b390(longlong *param_1,longlong *param_2,ulonglong *param_3,ulongl
         if (*param_4 == 0) {
           *param_4 = 0x400;
         }
-        lVar2 = CRYPTO_malloc((int)*param_4,".\\crypto\\bio\\b_print.c",0x2e5);
-        *param_2 = lVar2;
+        _Dst = (void *)FUN_1403f9a70((int)*param_4,".\\crypto\\bio\\b_print.c",0x2e5);
+        *param_2 = (longlong)_Dst;
         if (*param_3 != 0) {
-          memcpy();
+          memcpy(_Dst,(void *)*param_1,*param_3);
         }
         *param_1 = 0;
       }
       else {
         *param_4 = *param_4 + 0x400;
-        lVar2 = CRYPTO_realloc(*param_2,(int)*param_4,".\\crypto\\bio\\b_print.c",0x2ed);
+        lVar2 = FUN_1403f9b40(*param_2,(int)*param_4,".\\crypto\\bio\\b_print.c",0x2ed);
         *param_2 = lVar2;
       }
     } while (*param_4 <= *param_3);
@@ -56,50 +57,51 @@ void FUN_14040b490(longlong *param_1,longlong *param_2,ulonglong *param_3,ulongl
   char cVar1;
   ulonglong uVar2;
   char *pcVar3;
-  longlong lVar4;
-  int iVar5;
-  char *pcVar6;
-  int iVar7;
+  void *pvVar4;
+  longlong lVar5;
+  int iVar6;
+  char *pcVar7;
   int iVar8;
+  int iVar9;
   
-  iVar7 = 0;
-  pcVar6 = "<NULL>";
+  iVar8 = 0;
+  pcVar7 = "<NULL>";
   if (param_5 != (char *)0x0) {
-    pcVar6 = param_5;
+    pcVar7 = param_5;
   }
-  cVar1 = *pcVar6;
-  iVar5 = 0;
-  pcVar3 = pcVar6;
+  cVar1 = *pcVar7;
+  iVar6 = 0;
+  pcVar3 = pcVar7;
   while (cVar1 != '\0') {
     pcVar3 = pcVar3 + 1;
-    iVar5 = iVar5 + 1;
+    iVar6 = iVar6 + 1;
     cVar1 = *pcVar3;
   }
-  iVar8 = param_7 - iVar5;
-  if (param_7 - iVar5 < 0) {
-    iVar8 = 0;
+  iVar9 = param_7 - iVar6;
+  if (param_7 - iVar6 < 0) {
+    iVar9 = 0;
   }
   if ((param_6 & 1) != 0) {
-    iVar8 = -iVar8;
+    iVar9 = -iVar9;
   }
-  for (; (0 < iVar8 && (iVar7 < param_8)); iVar7 = iVar7 + 1) {
+  for (; (0 < iVar9 && (iVar8 < param_8)); iVar8 = iVar8 + 1) {
     if ((param_2 != (longlong *)0x0) && (*param_4 <= *param_3)) {
       do {
         if (*param_2 == 0) {
           if (*param_4 == 0) {
             *param_4 = 0x400;
           }
-          lVar4 = CRYPTO_malloc((int)*param_4,".\\crypto\\bio\\b_print.c",0x2e5);
-          *param_2 = lVar4;
+          pvVar4 = (void *)FUN_1403f9a70((int)*param_4,".\\crypto\\bio\\b_print.c",0x2e5);
+          *param_2 = (longlong)pvVar4;
           if (*param_3 != 0) {
-            memcpy();
+            memcpy(pvVar4,(void *)*param_1,*param_3);
           }
           *param_1 = 0;
         }
         else {
           *param_4 = *param_4 + 0x400;
-          lVar4 = CRYPTO_realloc(*param_2,(int)*param_4,".\\crypto\\bio\\b_print.c",0x2ed);
-          *param_2 = lVar4;
+          lVar5 = FUN_1403f9b40(*param_2,(int)*param_4,".\\crypto\\bio\\b_print.c",0x2ed);
+          *param_2 = lVar5;
         }
       } while (*param_4 <= *param_3);
     }
@@ -113,27 +115,27 @@ void FUN_14040b490(longlong *param_1,longlong *param_2,ulonglong *param_3,ulongl
       }
       *param_3 = *param_3 + 1;
     }
-    iVar8 = iVar8 + -1;
+    iVar9 = iVar9 + -1;
   }
-  cVar1 = *pcVar6;
-  for (; (cVar1 != '\0' && (iVar7 < param_8)); iVar7 = iVar7 + 1) {
+  cVar1 = *pcVar7;
+  for (; (cVar1 != '\0' && (iVar8 < param_8)); iVar8 = iVar8 + 1) {
     if ((param_2 != (longlong *)0x0) && (*param_4 <= *param_3)) {
       do {
         if (*param_2 == 0) {
           if (*param_4 == 0) {
             *param_4 = 0x400;
           }
-          lVar4 = CRYPTO_malloc((int)*param_4,".\\crypto\\bio\\b_print.c",0x2e5);
-          *param_2 = lVar4;
+          pvVar4 = (void *)FUN_1403f9a70((int)*param_4,".\\crypto\\bio\\b_print.c",0x2e5);
+          *param_2 = (longlong)pvVar4;
           if (*param_3 != 0) {
-            memcpy();
+            memcpy(pvVar4,(void *)*param_1,*param_3);
           }
           *param_1 = 0;
         }
         else {
           *param_4 = *param_4 + 0x400;
-          lVar4 = CRYPTO_realloc(*param_2,(int)*param_4,".\\crypto\\bio\\b_print.c",0x2ed);
-          *param_2 = lVar4;
+          lVar5 = FUN_1403f9b40(*param_2,(int)*param_4,".\\crypto\\bio\\b_print.c",0x2ed);
+          *param_2 = lVar5;
         }
       } while (*param_4 <= *param_3);
     }
@@ -147,27 +149,27 @@ void FUN_14040b490(longlong *param_1,longlong *param_2,ulonglong *param_3,ulongl
       }
       *param_3 = *param_3 + 1;
     }
-    cVar1 = pcVar6[1];
-    pcVar6 = pcVar6 + 1;
+    cVar1 = pcVar7[1];
+    pcVar7 = pcVar7 + 1;
   }
-  for (; (iVar8 < 0 && (iVar7 < param_8)); iVar7 = iVar7 + 1) {
+  for (; (iVar9 < 0 && (iVar8 < param_8)); iVar8 = iVar8 + 1) {
     if ((param_2 != (longlong *)0x0) && (*param_4 <= *param_3)) {
       do {
         if (*param_2 == 0) {
           if (*param_4 == 0) {
             *param_4 = 0x400;
           }
-          lVar4 = CRYPTO_malloc((int)*param_4,".\\crypto\\bio\\b_print.c",0x2e5);
-          *param_2 = lVar4;
+          pvVar4 = (void *)FUN_1403f9a70((int)*param_4,".\\crypto\\bio\\b_print.c",0x2e5);
+          *param_2 = (longlong)pvVar4;
           if (*param_3 != 0) {
-            memcpy();
+            memcpy(pvVar4,(void *)*param_1,*param_3);
           }
           *param_1 = 0;
         }
         else {
           *param_4 = *param_4 + 0x400;
-          lVar4 = CRYPTO_realloc(*param_2,(int)*param_4,".\\crypto\\bio\\b_print.c",0x2ed);
-          *param_2 = lVar4;
+          lVar5 = FUN_1403f9b40(*param_2,(int)*param_4,".\\crypto\\bio\\b_print.c",0x2ed);
+          *param_2 = lVar5;
         }
       } while (*param_4 <= *param_3);
     }
@@ -181,7 +183,7 @@ void FUN_14040b490(longlong *param_1,longlong *param_2,ulonglong *param_3,ulongl
       }
       *param_3 = *param_3 + 1;
     }
-    iVar8 = iVar8 + 1;
+    iVar9 = iVar9 + 1;
   }
   return;
 }
@@ -198,16 +200,17 @@ void FUN_14040b7b0(longlong *param_1,longlong *param_2,ulonglong *param_3,ulongl
 {
   char cVar1;
   int iVar2;
-  longlong lVar3;
+  void *pvVar3;
   longlong lVar4;
   uint uVar5;
   ulonglong uVar6;
   ulonglong uVar7;
   uint uVar8;
   char *pcVar10;
-  int iVar11;
+  longlong lVar11;
   int iVar12;
-  char *pcVar13;
+  int iVar13;
+  char *pcVar14;
   undefined1 auStack_b8 [32];
   int local_98;
   longlong local_88;
@@ -218,35 +221,35 @@ void FUN_14040b7b0(longlong *param_1,longlong *param_2,ulonglong *param_3,ulongl
   ulonglong uVar9;
   
   uStack_48 = 0x14040b7c7;
-  local_58 = __security_cookie ^ (ulonglong)auStack_b8;
+  local_58 = DAT_1405f3a30 ^ (ulonglong)auStack_b8;
   uVar6 = 0;
   if ((int)param_8 < 0) {
     param_8 = 0;
   }
-  iVar12 = 0;
-  pcVar13 = "";
+  iVar13 = 0;
+  pcVar14 = "";
   if ((param_9 & 0x40) == 0) {
     if ((longlong)param_5 < 0) {
-      iVar12 = 0x2d;
+      iVar13 = 0x2d;
       param_5 = -param_5;
     }
     else if ((param_9 & 2) == 0) {
       if ((param_9 & 4) != 0) {
-        iVar12 = 0x20;
+        iVar13 = 0x20;
       }
     }
     else {
-      iVar12 = 0x2b;
+      iVar13 = 0x2b;
     }
   }
   if ((param_9 & 8) != 0) {
     if (param_6 == 8) {
-      pcVar13 = "0";
+      pcVar14 = "0";
     }
     else {
-      pcVar13 = "0x";
+      pcVar14 = "0x";
       if (param_6 != 0x10) {
-        pcVar13 = "";
+        pcVar14 = "";
       }
     }
   }
@@ -271,8 +274,8 @@ void FUN_14040b7b0(longlong *param_1,longlong *param_2,ulonglong *param_3,ulongl
   local_88 = (longlong)(int)uVar8;
   acStack_79[local_88 + 1] = '\0';
   local_80 = param_8 - uVar8;
-  cVar1 = *pcVar13;
-  pcVar10 = pcVar13;
+  cVar1 = *pcVar14;
+  pcVar10 = pcVar14;
   for (uVar5 = 0; (cVar1 != '\0' && (uVar5 < 0x80000000)); uVar5 = uVar5 + 1) {
     pcVar10 = pcVar10 + 1;
     cVar1 = *pcVar10;
@@ -284,15 +287,15 @@ void FUN_14040b7b0(longlong *param_1,longlong *param_2,ulonglong *param_3,ulongl
   if (local_80 < 0) {
     iVar2 = 0;
   }
-  param_7 = ((param_7 - uVar8) - (uint)(iVar12 != 0)) - (uVar5 & 0x7fffffff);
+  param_7 = ((param_7 - uVar8) - (uint)(iVar13 != 0)) - (uVar5 & 0x7fffffff);
   if (param_7 < 0) {
     param_7 = 0;
   }
-  iVar11 = iVar2;
+  iVar12 = iVar2;
   if ((param_9 & 0x10) != 0) {
-    iVar11 = param_7;
+    iVar12 = param_7;
     if (param_7 <= iVar2) {
-      iVar11 = iVar2;
+      iVar12 = iVar2;
     }
     param_7 = 0;
   }
@@ -306,17 +309,17 @@ void FUN_14040b7b0(longlong *param_1,longlong *param_2,ulonglong *param_3,ulongl
           if (*param_4 == 0) {
             *param_4 = 0x400;
           }
-          lVar3 = CRYPTO_malloc((int)*param_4,".\\crypto\\bio\\b_print.c",0x2e5);
-          *param_2 = lVar3;
+          pvVar3 = (void *)FUN_1403f9a70((int)*param_4,".\\crypto\\bio\\b_print.c",0x2e5);
+          *param_2 = (longlong)pvVar3;
           if (*param_3 != 0) {
-            memcpy();
+            memcpy(pvVar3,(void *)*param_1,*param_3);
           }
           *param_1 = 0;
         }
         else {
           *param_4 = *param_4 + 0x400;
-          lVar3 = CRYPTO_realloc(*param_2,(int)*param_4,".\\crypto\\bio\\b_print.c",0x2ed);
-          *param_2 = lVar3;
+          lVar11 = FUN_1403f9b40(*param_2,(int)*param_4,".\\crypto\\bio\\b_print.c",0x2ed);
+          *param_2 = lVar11;
         }
       } while (*param_4 <= *param_3);
     }
@@ -331,11 +334,11 @@ void FUN_14040b7b0(longlong *param_1,longlong *param_2,ulonglong *param_3,ulongl
       *param_3 = *param_3 + 1;
     }
   }
-  if (iVar12 != 0) {
-    local_98 = iVar12;
+  if (iVar13 != 0) {
+    local_98 = iVar13;
     FUN_14040b390(param_1,param_2,param_3,param_4);
   }
-  cVar1 = *pcVar13;
+  cVar1 = *pcVar14;
   while (cVar1 != '\0') {
     if ((param_2 != (longlong *)0x0) && (*param_4 <= *param_3)) {
       do {
@@ -343,17 +346,17 @@ void FUN_14040b7b0(longlong *param_1,longlong *param_2,ulonglong *param_3,ulongl
           if (*param_4 == 0) {
             *param_4 = 0x400;
           }
-          lVar3 = CRYPTO_malloc((int)*param_4,".\\crypto\\bio\\b_print.c",0x2e5);
-          *param_2 = lVar3;
+          pvVar3 = (void *)FUN_1403f9a70((int)*param_4,".\\crypto\\bio\\b_print.c",0x2e5);
+          *param_2 = (longlong)pvVar3;
           if (*param_3 != 0) {
-            memcpy();
+            memcpy(pvVar3,(void *)*param_1,*param_3);
           }
           *param_1 = 0;
         }
         else {
           *param_4 = *param_4 + 0x400;
-          lVar3 = CRYPTO_realloc(*param_2,(int)*param_4,".\\crypto\\bio\\b_print.c",0x2ed);
-          *param_2 = lVar3;
+          lVar11 = FUN_1403f9b40(*param_2,(int)*param_4,".\\crypto\\bio\\b_print.c",0x2ed);
+          *param_2 = lVar11;
         }
       } while (*param_4 <= *param_3);
     }
@@ -367,28 +370,28 @@ void FUN_14040b7b0(longlong *param_1,longlong *param_2,ulonglong *param_3,ulongl
       }
       *param_3 = *param_3 + 1;
     }
-    pcVar10 = pcVar13 + 1;
-    pcVar13 = pcVar13 + 1;
+    pcVar10 = pcVar14 + 1;
+    pcVar14 = pcVar14 + 1;
     cVar1 = *pcVar10;
   }
-  for (; 0 < iVar11; iVar11 = iVar11 + -1) {
+  for (; 0 < iVar12; iVar12 = iVar12 + -1) {
     if ((param_2 != (longlong *)0x0) && (*param_4 <= *param_3)) {
       do {
         if (*param_2 == 0) {
           if (*param_4 == 0) {
             *param_4 = 0x400;
           }
-          lVar3 = CRYPTO_malloc((int)*param_4,".\\crypto\\bio\\b_print.c",0x2e5);
-          *param_2 = lVar3;
+          pvVar3 = (void *)FUN_1403f9a70((int)*param_4,".\\crypto\\bio\\b_print.c",0x2e5);
+          *param_2 = (longlong)pvVar3;
           if (*param_3 != 0) {
-            memcpy();
+            memcpy(pvVar3,(void *)*param_1,*param_3);
           }
           *param_1 = 0;
         }
         else {
           *param_4 = *param_4 + 0x400;
-          lVar3 = CRYPTO_realloc(*param_2,(int)*param_4,".\\crypto\\bio\\b_print.c",0x2ed);
-          *param_2 = lVar3;
+          lVar11 = FUN_1403f9b40(*param_2,(int)*param_4,".\\crypto\\bio\\b_print.c",0x2ed);
+          *param_2 = lVar11;
         }
       } while (*param_4 <= *param_3);
     }
@@ -412,17 +415,17 @@ void FUN_14040b7b0(longlong *param_1,longlong *param_2,ulonglong *param_3,ulongl
           if (*param_4 == 0) {
             *param_4 = 0x400;
           }
-          lVar3 = CRYPTO_malloc((int)*param_4,".\\crypto\\bio\\b_print.c",0x2e5);
-          *param_2 = lVar3;
+          pvVar3 = (void *)FUN_1403f9a70((int)*param_4,".\\crypto\\bio\\b_print.c",0x2e5);
+          *param_2 = (longlong)pvVar3;
           if (*param_3 != 0) {
-            memcpy();
+            memcpy(pvVar3,(void *)*param_1,*param_3);
           }
           *param_1 = 0;
         }
         else {
           *param_4 = *param_4 + 0x400;
-          lVar3 = CRYPTO_realloc(*param_2,(int)*param_4,".\\crypto\\bio\\b_print.c",0x2ed);
-          *param_2 = lVar3;
+          lVar11 = FUN_1403f9b40(*param_2,(int)*param_4,".\\crypto\\bio\\b_print.c",0x2ed);
+          *param_2 = lVar11;
         }
       } while (*param_4 <= *param_3);
     }
@@ -438,7 +441,7 @@ void FUN_14040b7b0(longlong *param_1,longlong *param_2,ulonglong *param_3,ulongl
     }
   }
   if (param_7 < 0) {
-    lVar3 = (longlong)-param_7;
+    lVar11 = (longlong)-param_7;
     do {
       if ((param_2 != (longlong *)0x0) && (*param_4 <= *param_3)) {
         do {
@@ -446,16 +449,16 @@ void FUN_14040b7b0(longlong *param_1,longlong *param_2,ulonglong *param_3,ulongl
             if (*param_4 == 0) {
               *param_4 = 0x400;
             }
-            lVar4 = CRYPTO_malloc((int)*param_4,".\\crypto\\bio\\b_print.c",0x2e5);
-            *param_2 = lVar4;
+            pvVar3 = (void *)FUN_1403f9a70((int)*param_4,".\\crypto\\bio\\b_print.c",0x2e5);
+            *param_2 = (longlong)pvVar3;
             if (*param_3 != 0) {
-              memcpy();
+              memcpy(pvVar3,(void *)*param_1,*param_3);
             }
             *param_1 = 0;
           }
           else {
             *param_4 = *param_4 + 0x400;
-            lVar4 = CRYPTO_realloc(*param_2,(int)*param_4,".\\crypto\\bio\\b_print.c",0x2ed);
+            lVar4 = FUN_1403f9b40(*param_2,(int)*param_4,".\\crypto\\bio\\b_print.c",0x2ed);
             *param_2 = lVar4;
           }
         } while (*param_4 <= *param_3);
@@ -470,8 +473,8 @@ void FUN_14040b7b0(longlong *param_1,longlong *param_2,ulonglong *param_3,ulongl
         }
         *param_3 = *param_3 + 1;
       }
-      lVar3 = lVar3 + -1;
-    } while (lVar3 != 0);
+      lVar11 = lVar11 + -1;
+    } while (lVar11 != 0);
   }
   return;
 }
@@ -488,20 +491,21 @@ void FUN_14040bd80(longlong *param_1,longlong *param_2,ulonglong *param_3,ulongl
 {
   char cVar1;
   int iVar2;
-  longlong lVar3;
-  int iVar4;
-  ulonglong uVar5;
+  void *pvVar3;
+  longlong lVar4;
+  int iVar5;
   ulonglong uVar6;
-  longlong lVar7;
-  ulonglong uVar8;
-  int iVar9;
-  uint uVar10;
-  ulonglong uVar11;
-  uint uVar12;
-  int iVar13;
-  longlong lVar14;
-  double dVar15;
+  ulonglong uVar7;
+  longlong lVar8;
+  ulonglong uVar9;
+  int iVar10;
+  uint uVar11;
+  ulonglong uVar12;
+  uint uVar13;
+  int iVar14;
+  longlong lVar15;
   double dVar16;
+  double dVar17;
   undefined1 auStack_c8 [32];
   int local_a8;
   int local_98;
@@ -512,87 +516,87 @@ void FUN_14040bd80(longlong *param_1,longlong *param_2,ulonglong *param_3,ulongl
   undefined8 uStack_48;
   
   uStack_48 = 0x14040bd97;
-  local_58 = __security_cookie ^ (ulonglong)auStack_c8;
-  uVar8 = 0;
+  local_58 = DAT_1405f3a30 ^ (ulonglong)auStack_c8;
+  uVar9 = 0;
   if (param_7 < 0) {
     param_7 = 6;
   }
   if (0.0 <= param_5) {
     if ((param_8 & 2) == 0) {
-      iVar13 = 0;
+      iVar14 = 0;
       if ((param_8 & 4) != 0) {
-        iVar13 = 0x20;
+        iVar14 = 0x20;
       }
     }
     else {
-      iVar13 = 0x2b;
+      iVar14 = 0x2b;
     }
   }
   else {
-    iVar13 = 0x2d;
+    iVar14 = 0x2d;
     param_5 = -0.0 - param_5;
   }
-  dVar16 = 1.0;
+  dVar17 = 1.0;
   if (9 < param_7) {
     param_7 = 9;
   }
-  iVar9 = (int)param_5;
-  dVar15 = 1.0;
+  iVar10 = (int)param_5;
+  dVar16 = 1.0;
   for (iVar2 = param_7; iVar2 != 0; iVar2 = iVar2 + -1) {
-    dVar15 = dVar15 * 10.0;
-  }
-  iVar4 = (int)dVar15;
-  iVar2 = param_7;
-  if (0.5 <= dVar15 - (double)iVar4) {
-    iVar4 = iVar4 + 1;
-  }
-  for (; iVar2 != 0; iVar2 = iVar2 + -1) {
     dVar16 = dVar16 * 10.0;
   }
-  dVar16 = (param_5 - (double)iVar9) * dVar16;
-  iVar2 = (int)dVar16;
-  if (0.5 <= dVar16 - (double)iVar2) {
+  iVar5 = (int)dVar16;
+  iVar2 = param_7;
+  if (0.5 <= dVar16 - (double)iVar5) {
+    iVar5 = iVar5 + 1;
+  }
+  for (; iVar2 != 0; iVar2 = iVar2 + -1) {
+    dVar17 = dVar17 * 10.0;
+  }
+  dVar17 = (param_5 - (double)iVar10) * dVar17;
+  iVar2 = (int)dVar17;
+  if (0.5 <= dVar17 - (double)iVar2) {
     iVar2 = iVar2 + 1;
   }
-  uVar5 = uVar8;
-  uVar11 = uVar8;
-  if (iVar4 <= iVar2) {
-    iVar9 = iVar9 + 1;
-    iVar2 = iVar2 - iVar4;
+  uVar6 = uVar9;
+  uVar12 = uVar9;
+  if (iVar5 <= iVar2) {
+    iVar10 = iVar10 + 1;
+    iVar2 = iVar2 - iVar5;
   }
   do {
-    uVar6 = uVar5 + 1;
-    uVar10 = (int)uVar11 + 1;
-    local_88[uVar5] = "0123456789abcdef"[iVar9 % 10];
-    if (iVar9 / 10 == 0) break;
-    uVar5 = uVar6;
-    uVar11 = (ulonglong)uVar10;
-    iVar9 = iVar9 / 10;
-  } while ((longlong)uVar6 < 0x14);
-  if (uVar10 == 0x14) {
-    uVar10 = 0x13;
+    uVar7 = uVar6 + 1;
+    uVar11 = (int)uVar12 + 1;
+    local_88[uVar6] = "0123456789abcdef"[iVar10 % 10];
+    if (iVar10 / 10 == 0) break;
+    uVar6 = uVar7;
+    uVar12 = (ulonglong)uVar11;
+    iVar10 = iVar10 / 10;
+  } while ((longlong)uVar7 < 0x14);
+  if (uVar11 == 0x14) {
+    uVar11 = 0x13;
   }
-  lVar14 = (longlong)(int)uVar10;
-  local_88[lVar14] = '\0';
-  lVar3 = 0;
+  lVar15 = (longlong)(int)uVar11;
+  local_88[lVar15] = '\0';
+  lVar4 = 0;
   do {
-    lVar7 = lVar3 + 1;
-    uVar12 = (int)uVar8 + 1;
-    uVar8 = (ulonglong)uVar12;
-    acStack_71[lVar3 + 1] = "0123456789abcdef"[iVar2 % 10];
-    lVar3 = lVar7;
+    lVar8 = lVar4 + 1;
+    uVar13 = (int)uVar9 + 1;
+    uVar9 = (ulonglong)uVar13;
+    acStack_71[lVar4 + 1] = "0123456789abcdef"[iVar2 % 10];
+    lVar4 = lVar8;
     iVar2 = iVar2 / 10;
-  } while (lVar7 < param_7);
-  if (uVar12 == 0x14) {
-    uVar12 = 0x13;
+  } while (lVar8 < param_7);
+  if (uVar13 == 0x14) {
+    uVar13 = 0x13;
   }
-  local_90 = (longlong)(int)uVar12;
+  local_90 = (longlong)(int)uVar13;
   acStack_71[local_90 + 1] = '\0';
-  local_98 = param_7 - uVar12;
-  if ((int)(param_7 - uVar12) < 0) {
+  local_98 = param_7 - uVar13;
+  if ((int)(param_7 - uVar13) < 0) {
     local_98 = 0;
   }
-  param_6 = (((param_6 - (uint)(iVar13 != 0)) - uVar10) - param_7) + -1;
+  param_6 = (((param_6 - (uint)(iVar14 != 0)) - uVar11) - param_7) + -1;
   if (param_6 < 0) {
     param_6 = 0;
   }
@@ -607,38 +611,38 @@ void FUN_14040bd80(longlong *param_1,longlong *param_2,ulonglong *param_3,ulongl
             if (*param_4 == 0) {
               *param_4 = 0x400;
             }
-            lVar3 = CRYPTO_malloc((int)*param_4,".\\crypto\\bio\\b_print.c",0x2e5);
-            *param_2 = lVar3;
+            pvVar3 = (void *)FUN_1403f9a70((int)*param_4,".\\crypto\\bio\\b_print.c",0x2e5);
+            *param_2 = (longlong)pvVar3;
             if (*param_3 != 0) {
-              memcpy();
+              memcpy(pvVar3,(void *)*param_1,*param_3);
             }
             *param_1 = 0;
           }
           else {
             *param_4 = *param_4 + 0x400;
-            lVar3 = CRYPTO_realloc(*param_2,(int)*param_4,".\\crypto\\bio\\b_print.c",0x2ed);
-            *param_2 = lVar3;
+            lVar4 = FUN_1403f9b40(*param_2,(int)*param_4,".\\crypto\\bio\\b_print.c",0x2ed);
+            *param_2 = lVar4;
           }
         } while (*param_4 <= *param_3);
       }
-      uVar8 = *param_3;
-      if (uVar8 < *param_4) {
+      uVar9 = *param_3;
+      if (uVar9 < *param_4) {
         if (*param_1 == 0) {
-          *(undefined1 *)(uVar8 + *param_2) = 0x20;
+          *(undefined1 *)(uVar9 + *param_2) = 0x20;
         }
         else {
-          *(undefined1 *)(*param_1 + uVar8) = 0x20;
+          *(undefined1 *)(*param_1 + uVar9) = 0x20;
         }
         *param_3 = *param_3 + 1;
       }
     }
   }
   else if (0 < param_6) {
-    if (iVar13 != 0) {
-      local_a8 = iVar13;
+    if (iVar14 != 0) {
+      local_a8 = iVar14;
       FUN_14040b390(param_1,param_2,param_3,param_4);
       param_6 = param_6 + -1;
-      iVar13 = 0;
+      iVar14 = 0;
     }
     for (; 0 < param_6; param_6 = param_6 + -1) {
       if ((param_2 != (longlong *)0x0) && (*param_4 <= *param_3)) {
@@ -647,66 +651,66 @@ void FUN_14040bd80(longlong *param_1,longlong *param_2,ulonglong *param_3,ulongl
             if (*param_4 == 0) {
               *param_4 = 0x400;
             }
-            lVar3 = CRYPTO_malloc((int)*param_4,".\\crypto\\bio\\b_print.c",0x2e5);
-            *param_2 = lVar3;
+            pvVar3 = (void *)FUN_1403f9a70((int)*param_4,".\\crypto\\bio\\b_print.c",0x2e5);
+            *param_2 = (longlong)pvVar3;
             if (*param_3 != 0) {
-              memcpy();
+              memcpy(pvVar3,(void *)*param_1,*param_3);
             }
             *param_1 = 0;
           }
           else {
             *param_4 = *param_4 + 0x400;
-            lVar3 = CRYPTO_realloc(*param_2,(int)*param_4,".\\crypto\\bio\\b_print.c",0x2ed);
-            *param_2 = lVar3;
+            lVar4 = FUN_1403f9b40(*param_2,(int)*param_4,".\\crypto\\bio\\b_print.c",0x2ed);
+            *param_2 = lVar4;
           }
         } while (*param_4 <= *param_3);
       }
-      uVar8 = *param_3;
-      if (uVar8 < *param_4) {
+      uVar9 = *param_3;
+      if (uVar9 < *param_4) {
         if (*param_1 == 0) {
-          *(undefined1 *)(uVar8 + *param_2) = 0x30;
+          *(undefined1 *)(uVar9 + *param_2) = 0x30;
         }
         else {
-          *(undefined1 *)(*param_1 + uVar8) = 0x30;
+          *(undefined1 *)(*param_1 + uVar9) = 0x30;
         }
         *param_3 = *param_3 + 1;
       }
     }
   }
-  if (iVar13 != 0) {
-    local_a8 = iVar13;
+  if (iVar14 != 0) {
+    local_a8 = iVar14;
     FUN_14040b390(param_1,param_2,param_3,param_4);
   }
-  while (0 < lVar14) {
-    cVar1 = local_88[lVar14 + -1];
-    lVar14 = lVar14 + -1;
+  while (0 < lVar15) {
+    cVar1 = local_88[lVar15 + -1];
+    lVar15 = lVar15 + -1;
     if ((param_2 != (longlong *)0x0) && (*param_4 <= *param_3)) {
       do {
         if (*param_2 == 0) {
           if (*param_4 == 0) {
             *param_4 = 0x400;
           }
-          lVar3 = CRYPTO_malloc((int)*param_4,".\\crypto\\bio\\b_print.c",0x2e5);
-          *param_2 = lVar3;
+          pvVar3 = (void *)FUN_1403f9a70((int)*param_4,".\\crypto\\bio\\b_print.c",0x2e5);
+          *param_2 = (longlong)pvVar3;
           if (*param_3 != 0) {
-            memcpy();
+            memcpy(pvVar3,(void *)*param_1,*param_3);
           }
           *param_1 = 0;
         }
         else {
           *param_4 = *param_4 + 0x400;
-          lVar3 = CRYPTO_realloc(*param_2,(int)*param_4,".\\crypto\\bio\\b_print.c",0x2ed);
-          *param_2 = lVar3;
+          lVar4 = FUN_1403f9b40(*param_2,(int)*param_4,".\\crypto\\bio\\b_print.c",0x2ed);
+          *param_2 = lVar4;
         }
       } while (*param_4 <= *param_3);
     }
-    uVar8 = *param_3;
-    if (uVar8 < *param_4) {
+    uVar9 = *param_3;
+    if (uVar9 < *param_4) {
       if (*param_1 == 0) {
-        *(char *)(uVar8 + *param_2) = cVar1;
+        *(char *)(uVar9 + *param_2) = cVar1;
       }
       else {
-        *(char *)(*param_1 + uVar8) = cVar1;
+        *(char *)(*param_1 + uVar9) = cVar1;
       }
       *param_3 = *param_3 + 1;
     }
@@ -723,27 +727,27 @@ void FUN_14040bd80(longlong *param_1,longlong *param_2,ulonglong *param_3,ulongl
             if (*param_4 == 0) {
               *param_4 = 0x400;
             }
-            lVar14 = CRYPTO_malloc((int)*param_4,".\\crypto\\bio\\b_print.c",0x2e5);
-            *param_2 = lVar14;
+            pvVar3 = (void *)FUN_1403f9a70((int)*param_4,".\\crypto\\bio\\b_print.c",0x2e5);
+            *param_2 = (longlong)pvVar3;
             if (*param_3 != 0) {
-              memcpy();
+              memcpy(pvVar3,(void *)*param_1,*param_3);
             }
             *param_1 = 0;
           }
           else {
             *param_4 = *param_4 + 0x400;
-            lVar14 = CRYPTO_realloc(*param_2,(int)*param_4,".\\crypto\\bio\\b_print.c",0x2ed);
-            *param_2 = lVar14;
+            lVar15 = FUN_1403f9b40(*param_2,(int)*param_4,".\\crypto\\bio\\b_print.c",0x2ed);
+            *param_2 = lVar15;
           }
         } while (*param_4 <= *param_3);
       }
-      uVar8 = *param_3;
-      if (uVar8 < *param_4) {
+      uVar9 = *param_3;
+      if (uVar9 < *param_4) {
         if (*param_1 == 0) {
-          *(char *)(uVar8 + *param_2) = cVar1;
+          *(char *)(uVar9 + *param_2) = cVar1;
         }
         else {
-          *(char *)(*param_1 + uVar8) = cVar1;
+          *(char *)(*param_1 + uVar9) = cVar1;
         }
         *param_3 = *param_3 + 1;
       }
@@ -756,27 +760,27 @@ void FUN_14040bd80(longlong *param_1,longlong *param_2,ulonglong *param_3,ulongl
           if (*param_4 == 0) {
             *param_4 = 0x400;
           }
-          lVar14 = CRYPTO_malloc((int)*param_4,".\\crypto\\bio\\b_print.c",0x2e5);
-          *param_2 = lVar14;
+          pvVar3 = (void *)FUN_1403f9a70((int)*param_4,".\\crypto\\bio\\b_print.c",0x2e5);
+          *param_2 = (longlong)pvVar3;
           if (*param_3 != 0) {
-            memcpy();
+            memcpy(pvVar3,(void *)*param_1,*param_3);
           }
           *param_1 = 0;
         }
         else {
           *param_4 = *param_4 + 0x400;
-          lVar14 = CRYPTO_realloc(*param_2,(int)*param_4,".\\crypto\\bio\\b_print.c",0x2ed);
-          *param_2 = lVar14;
+          lVar15 = FUN_1403f9b40(*param_2,(int)*param_4,".\\crypto\\bio\\b_print.c",0x2ed);
+          *param_2 = lVar15;
         }
       } while (*param_4 <= *param_3);
     }
-    uVar8 = *param_3;
-    if (uVar8 < *param_4) {
+    uVar9 = *param_3;
+    if (uVar9 < *param_4) {
       if (*param_1 == 0) {
-        *(undefined1 *)(uVar8 + *param_2) = 0x30;
+        *(undefined1 *)(uVar9 + *param_2) = 0x30;
       }
       else {
-        *(undefined1 *)(*param_1 + uVar8) = 0x30;
+        *(undefined1 *)(*param_1 + uVar9) = 0x30;
       }
       *param_3 = *param_3 + 1;
     }
@@ -790,27 +794,27 @@ void FUN_14040bd80(longlong *param_1,longlong *param_2,ulonglong *param_3,ulongl
             if (*param_4 == 0) {
               *param_4 = 0x400;
             }
-            lVar14 = CRYPTO_malloc((int)*param_4,".\\crypto\\bio\\b_print.c",0x2e5);
-            *param_2 = lVar14;
+            pvVar3 = (void *)FUN_1403f9a70((int)*param_4,".\\crypto\\bio\\b_print.c",0x2e5);
+            *param_2 = (longlong)pvVar3;
             if (*param_3 != 0) {
-              memcpy();
+              memcpy(pvVar3,(void *)*param_1,*param_3);
             }
             *param_1 = 0;
           }
           else {
             *param_4 = *param_4 + 0x400;
-            lVar14 = CRYPTO_realloc(*param_2,(int)*param_4,".\\crypto\\bio\\b_print.c",0x2ed);
-            *param_2 = lVar14;
+            lVar15 = FUN_1403f9b40(*param_2,(int)*param_4,".\\crypto\\bio\\b_print.c",0x2ed);
+            *param_2 = lVar15;
           }
         } while (*param_4 <= *param_3);
       }
-      uVar8 = *param_3;
-      if (uVar8 < *param_4) {
+      uVar9 = *param_3;
+      if (uVar9 < *param_4) {
         if (*param_1 == 0) {
-          *(undefined1 *)(uVar8 + *param_2) = 0x20;
+          *(undefined1 *)(uVar9 + *param_2) = 0x20;
         }
         else {
-          *(undefined1 *)(*param_1 + uVar8) = 0x20;
+          *(undefined1 *)(*param_1 + uVar9) = 0x20;
         }
         *param_3 = *param_3 + 1;
       }
@@ -831,157 +835,158 @@ void FUN_14040c530(longlong *param_1,longlong *param_2,ulonglong *param_3,ulongl
 {
   ulonglong *puVar1;
   int iVar2;
-  longlong lVar3;
-  int iVar4;
-  uint uVar5;
-  byte bVar6;
-  ulonglong uVar7;
-  uint uVar8;
+  void *pvVar3;
+  longlong lVar4;
+  int iVar5;
+  uint uVar6;
+  byte bVar7;
+  ulonglong uVar8;
+  uint uVar9;
   int local_res10;
   uint local_res18;
-  undefined4 uVar9;
+  undefined4 uVar10;
   uint local_48;
   uint local_44;
   ulonglong local_40;
   
-  bVar6 = *param_6;
+  bVar7 = *param_6;
   param_6 = param_6 + 1;
   local_40 = 0;
-  uVar7 = 0;
+  uVar8 = 0;
 LAB_14040c581:
-  iVar4 = 0;
+  iVar5 = 0;
   local_44 = 0xffffffff;
   local_res18 = 0;
   local_res10 = 0;
   local_48 = 0;
-  uVar8 = local_res18;
+  uVar9 = local_res18;
   iVar2 = local_res10;
 LAB_14040c5b0:
-  if ((bVar6 == 0) || ((param_2 == (longlong *)0x0 && (*param_3 <= uVar7)))) goto LAB_14040c6dc;
-  switch(iVar4) {
+  if ((bVar7 == 0) || ((param_2 == (longlong *)0x0 && (*param_3 <= uVar8)))) goto LAB_14040c6dc;
+  switch(iVar5) {
   case 0:
-    if (bVar6 == 0x25) {
-      iVar4 = 1;
+    if (bVar7 == 0x25) {
+      iVar5 = 1;
     }
     else {
       if (param_2 == (longlong *)0x0) {
 LAB_14040c6a4:
-        if (*param_3 <= uVar7) goto LAB_14040c6c9;
+        if (*param_3 <= uVar8) goto LAB_14040c6c9;
       }
-      else if (*param_3 <= uVar7) {
+      else if (*param_3 <= uVar8) {
         do {
           if (*param_2 == 0) {
             if (*param_3 == 0) {
               *param_3 = 0x400;
             }
-            lVar3 = CRYPTO_malloc((uint)*param_3,".\\crypto\\bio\\b_print.c",0x2e5);
-            *param_2 = lVar3;
-            if (uVar7 != 0) {
-              memcpy();
+            pvVar3 = (void *)FUN_1403f9a70((uint)*param_3,".\\crypto\\bio\\b_print.c",0x2e5);
+            *param_2 = (longlong)pvVar3;
+            if (uVar8 != 0) {
+              memcpy(pvVar3,(void *)*param_1,uVar8);
             }
             *param_1 = 0;
           }
           else {
             *param_3 = *param_3 + 0x400;
-            lVar3 = CRYPTO_realloc(*param_2,(uint)*param_3,".\\crypto\\bio\\b_print.c",0x2ed);
-            *param_2 = lVar3;
+            lVar4 = FUN_1403f9b40(*param_2,(uint)*param_3,".\\crypto\\bio\\b_print.c",0x2ed);
+            *param_2 = lVar4;
           }
-          uVar8 = local_res18;
+          uVar9 = local_res18;
           iVar2 = local_res10;
-        } while (*param_3 <= uVar7);
+        } while (*param_3 <= uVar8);
         goto LAB_14040c6a4;
       }
       if (*param_1 == 0) {
-        *(byte *)(uVar7 + *param_2) = bVar6;
+        *(byte *)(uVar8 + *param_2) = bVar7;
       }
       else {
-        *(byte *)(*param_1 + uVar7) = bVar6;
+        *(byte *)(*param_1 + uVar8) = bVar7;
       }
-      uVar7 = uVar7 + 1;
-      local_40 = uVar7;
+      uVar8 = uVar8 + 1;
+      local_40 = uVar8;
     }
 LAB_14040c6c9:
-    bVar6 = *param_6;
+    bVar7 = *param_6;
     param_6 = param_6 + 1;
   default:
-    if (iVar4 == 7) {
+    if (iVar5 == 7) {
 LAB_14040c6dc:
-      uVar8 = (uint)(*param_3 - 1 < uVar7);
-      *param_5 = uVar8;
-      if (uVar8 != 0) {
-        uVar7 = *param_3 - 1;
+      uVar9 = (uint)(*param_3 - 1 < uVar8);
+      *param_5 = uVar9;
+      if (uVar9 != 0) {
+        uVar8 = *param_3 - 1;
       }
       if (param_2 == (longlong *)0x0) goto LAB_14040cc29;
-      if (*param_3 <= uVar7) goto LAB_14040c710;
+      if (*param_3 <= uVar8) goto LAB_14040c710;
       goto LAB_14040cc2e;
     }
     goto LAB_14040c5b0;
   case 1:
-    if (bVar6 == 0x20) {
-      bVar6 = *param_6;
-      local_res18 = uVar8 | 4;
+    if (bVar7 == 0x20) {
+      bVar7 = *param_6;
+      local_res18 = uVar9 | 4;
       param_6 = param_6 + 1;
-      uVar8 = local_res18;
+      uVar9 = local_res18;
     }
-    else if (bVar6 == 0x23) {
-      bVar6 = *param_6;
-      local_res18 = uVar8 | 8;
+    else if (bVar7 == 0x23) {
+      bVar7 = *param_6;
+      local_res18 = uVar9 | 8;
       param_6 = param_6 + 1;
-      uVar8 = local_res18;
+      uVar9 = local_res18;
     }
-    else if (bVar6 == 0x2b) {
-      bVar6 = *param_6;
-      local_res18 = uVar8 | 2;
+    else if (bVar7 == 0x2b) {
+      bVar7 = *param_6;
+      local_res18 = uVar9 | 2;
       param_6 = param_6 + 1;
-      uVar8 = local_res18;
+      uVar9 = local_res18;
     }
-    else if (bVar6 == 0x2d) {
-      bVar6 = *param_6;
-      local_res18 = uVar8 | 1;
+    else if (bVar7 == 0x2d) {
+      bVar7 = *param_6;
+      local_res18 = uVar9 | 1;
       param_6 = param_6 + 1;
-      uVar8 = local_res18;
+      uVar9 = local_res18;
     }
-    else if (bVar6 == 0x30) {
-      bVar6 = *param_6;
-      local_res18 = uVar8 | 0x10;
+    else if (bVar7 == 0x30) {
+      bVar7 = *param_6;
+      local_res18 = uVar9 | 0x10;
       param_6 = param_6 + 1;
-      uVar8 = local_res18;
+      uVar9 = local_res18;
     }
     else {
-      iVar4 = 2;
+      iVar5 = 2;
     }
     goto LAB_14040c5b0;
   case 2:
-    iVar2 = isdigit((uint)bVar6);
+    iVar2 = isdigit((uint)bVar7);
     if (iVar2 != 0) {
-      local_48 = (char)bVar6 + -0x30 + local_48 * 10;
+      local_48 = (char)bVar7 + -0x30 + local_48 * 10;
       break;
     }
-    iVar4 = 3;
-    uVar8 = local_res18;
+    iVar5 = 3;
+    uVar9 = local_res18;
     iVar2 = local_res10;
-    if (bVar6 != 0x2a) goto LAB_14040c5b0;
+    if (bVar7 != 0x2a) goto LAB_14040c5b0;
     local_48 = (uint)*param_7;
     param_7 = param_7 + 1;
     break;
   case 3:
-    if (bVar6 == 0x2e) {
-      bVar6 = *param_6;
+    if (bVar7 == 0x2e) {
+      bVar7 = *param_6;
       param_6 = param_6 + 1;
-      iVar4 = 4;
+      iVar5 = 4;
     }
     else {
-      iVar4 = 5;
+      iVar5 = 5;
     }
     goto LAB_14040c5b0;
   case 4:
-    iVar2 = isdigit((uint)bVar6);
+    iVar2 = isdigit((uint)bVar7);
     if (iVar2 == 0) {
-      iVar4 = 5;
-      uVar8 = local_res18;
+      iVar5 = 5;
+      uVar9 = local_res18;
       iVar2 = local_res10;
-      if (bVar6 == 0x2a) {
-        bVar6 = *param_6;
+      if (bVar7 == 0x2a) {
+        bVar7 = *param_6;
         local_44 = (uint)*param_7;
         param_7 = param_7 + 1;
         param_6 = param_6 + 1;
@@ -991,22 +996,22 @@ LAB_14040c6dc:
     if ((int)local_44 < 0) {
       local_44 = 0;
     }
-    local_44 = (char)bVar6 + -0x30 + local_44 * 10;
+    local_44 = (char)bVar7 + -0x30 + local_44 * 10;
     break;
   case 5:
-    if (bVar6 == 0x4c) {
+    if (bVar7 == 0x4c) {
       local_res10 = 3;
       goto LAB_14040c97f;
     }
-    if (bVar6 == 0x68) {
-      bVar6 = *param_6;
+    if (bVar7 == 0x68) {
+      bVar7 = *param_6;
       param_6 = param_6 + 1;
-      iVar4 = 6;
+      iVar5 = 6;
       local_res10 = 1;
       iVar2 = 1;
     }
     else {
-      if (bVar6 == 0x6c) {
+      if (bVar7 == 0x6c) {
         if (*param_6 == 0x6c) {
           local_res10 = 4;
           param_6 = param_6 + 1;
@@ -1015,132 +1020,132 @@ LAB_14040c6dc:
           local_res10 = 2;
         }
 LAB_14040c97f:
-        bVar6 = *param_6;
+        bVar7 = *param_6;
         param_6 = param_6 + 1;
         iVar2 = local_res10;
       }
-      else if (bVar6 == 0x71) {
+      else if (bVar7 == 0x71) {
         local_res10 = 4;
         goto LAB_14040c97f;
       }
-      iVar4 = 6;
+      iVar5 = 6;
     }
     goto LAB_14040c5b0;
   case 6:
     goto switchD_14040c5de_caseD_6;
   }
-  bVar6 = *param_6;
+  bVar7 = *param_6;
   param_6 = param_6 + 1;
-  uVar8 = local_res18;
+  uVar9 = local_res18;
   iVar2 = local_res10;
   goto LAB_14040c5b0;
 switchD_14040c5de_caseD_6:
-  uVar5 = (uint)(char)bVar6;
-  switch(uVar5) {
+  uVar6 = (uint)(char)bVar7;
+  switch(uVar6) {
   case 0x25:
     goto LAB_14040caff;
   case 0x45:
   case 0x47:
   case 0x65:
   case 0x67:
-    bVar6 = *param_6;
+    bVar7 = *param_6;
     param_6 = param_6 + 1;
     param_7 = param_7 + 1;
     goto LAB_14040c581;
   case 0x58:
-    uVar8 = uVar8 | 0x20;
+    uVar9 = uVar9 | 0x20;
   case 0x6f:
   case 0x75:
   case 0x78:
-    uVar8 = uVar8 | 0x40;
+    uVar9 = uVar9 | 0x40;
     if (iVar2 == 1) {
-      uVar7 = (ulonglong)(ushort)*param_7;
+      uVar8 = (ulonglong)(ushort)*param_7;
     }
     else if ((iVar2 == 2) || (iVar2 != 4)) {
-      uVar7 = (ulonglong)(uint)*param_7;
+      uVar8 = (ulonglong)(uint)*param_7;
     }
     else {
-      uVar7 = *param_7;
+      uVar8 = *param_7;
     }
-    if (bVar6 == 0x6f) {
-      uVar9 = 8;
+    if (bVar7 == 0x6f) {
+      uVar10 = 8;
     }
     else {
-      uVar9 = 0x10;
-      if (bVar6 == 0x75) {
-        uVar9 = 10;
+      uVar10 = 0x10;
+      if (bVar7 == 0x75) {
+        uVar10 = 10;
       }
     }
     break;
   case 99:
-    uVar5 = (uint)*param_7;
+    uVar6 = (uint)*param_7;
     param_7 = param_7 + 1;
 LAB_14040caff:
-    FUN_14040b390(param_1,param_2,&local_40,param_3,uVar5);
+    FUN_14040b390(param_1,param_2,&local_40,param_3,uVar6);
     goto LAB_14040ca22;
   case 100:
   case 0x69:
     if (iVar2 == 1) {
-      uVar7 = (ulonglong)(short)(ushort)*param_7;
+      uVar8 = (ulonglong)(short)(ushort)*param_7;
     }
     else if ((iVar2 == 2) || (iVar2 != 4)) {
-      uVar7 = (ulonglong)(int)(uint)*param_7;
+      uVar8 = (ulonglong)(int)(uint)*param_7;
     }
     else {
-      uVar7 = *param_7;
+      uVar8 = *param_7;
     }
-    uVar9 = 10;
+    uVar10 = 10;
     break;
   case 0x66:
-    uVar7 = *param_7;
+    uVar8 = *param_7;
     param_7 = param_7 + 1;
-    FUN_14040bd80(param_1,param_2,&local_40,param_3,uVar7,local_48,local_44,uVar8);
+    FUN_14040bd80(param_1,param_2,&local_40,param_3,uVar8,local_48,local_44,uVar9);
     goto LAB_14040ca22;
   case 0x6e:
     puVar1 = (ulonglong *)*param_7;
     param_7 = param_7 + 1;
     if (iVar2 == 1) {
-      *(short *)puVar1 = (short)uVar7;
-      bVar6 = *param_6;
+      *(short *)puVar1 = (short)uVar8;
+      bVar7 = *param_6;
       param_6 = param_6 + 1;
     }
     else if ((iVar2 == 2) || (iVar2 != 4)) {
-      *(int *)puVar1 = (int)uVar7;
-      bVar6 = *param_6;
+      *(int *)puVar1 = (int)uVar8;
+      bVar7 = *param_6;
       param_6 = param_6 + 1;
     }
     else {
-      *puVar1 = uVar7;
-      bVar6 = *param_6;
+      *puVar1 = uVar8;
+      bVar7 = *param_6;
       param_6 = param_6 + 1;
     }
     goto LAB_14040c581;
   case 0x70:
-    uVar7 = (ulonglong)(int)(uint)*param_7;
-    uVar8 = uVar8 | 8;
-    uVar9 = 0x10;
+    uVar8 = (ulonglong)(int)(uint)*param_7;
+    uVar9 = uVar9 | 8;
+    uVar10 = 0x10;
     break;
   case 0x73:
-    uVar7 = *param_7;
+    uVar8 = *param_7;
     param_7 = param_7 + 1;
     if (((int)local_44 < 0) && (local_44 = 0x7fffffff, param_2 == (longlong *)0x0)) {
       local_44 = (uint)*param_3;
     }
-    FUN_14040b490(param_1,param_2,&local_40,param_3,uVar7,uVar8,local_48,local_44);
+    FUN_14040b490(param_1,param_2,&local_40,param_3,uVar8,uVar9,local_48,local_44);
     goto LAB_14040ca22;
   case 0x77:
     param_6 = param_6 + 1;
   default:
-    bVar6 = *param_6;
+    bVar7 = *param_6;
     param_6 = param_6 + 1;
     goto LAB_14040c581;
   }
   param_7 = param_7 + 1;
-  FUN_14040b7b0(param_1,param_2,&local_40,param_3,uVar7,uVar9,local_48,local_44,uVar8);
+  FUN_14040b7b0(param_1,param_2,&local_40,param_3,uVar8,uVar10,local_48,local_44,uVar9);
 LAB_14040ca22:
-  bVar6 = *param_6;
+  bVar7 = *param_6;
   param_6 = param_6 + 1;
-  uVar7 = local_40;
+  uVar8 = local_40;
   goto LAB_14040c581;
 LAB_14040c710:
   do {
@@ -1148,44 +1153,45 @@ LAB_14040c710:
       if (*param_3 == 0) {
         *param_3 = 0x400;
       }
-      lVar3 = CRYPTO_malloc((uint)*param_3,".\\crypto\\bio\\b_print.c",0x2e5);
-      *param_2 = lVar3;
-      if (uVar7 != 0) {
-        memcpy();
+      pvVar3 = (void *)FUN_1403f9a70((uint)*param_3,".\\crypto\\bio\\b_print.c",0x2e5);
+      *param_2 = (longlong)pvVar3;
+      if (uVar8 != 0) {
+        memcpy(pvVar3,(void *)*param_1,uVar8);
       }
       *param_1 = 0;
     }
     else {
       *param_3 = *param_3 + 0x400;
-      lVar3 = CRYPTO_realloc(*param_2,(uint)*param_3,".\\crypto\\bio\\b_print.c",0x2ed);
-      *param_2 = lVar3;
+      lVar4 = FUN_1403f9b40(*param_2,(uint)*param_3,".\\crypto\\bio\\b_print.c",0x2ed);
+      *param_2 = lVar4;
     }
-  } while (*param_3 <= uVar7);
+  } while (*param_3 <= uVar8);
 LAB_14040cc29:
-  if (uVar7 < *param_3) {
+  if (uVar8 < *param_3) {
 LAB_14040cc2e:
     if (*param_1 == 0) {
-      *(undefined1 *)(uVar7 + *param_2) = 0;
+      *(undefined1 *)(uVar8 + *param_2) = 0;
     }
     else {
-      *(undefined1 *)(*param_1 + uVar7) = 0;
+      *(undefined1 *)(*param_1 + uVar8) = 0;
     }
   }
   else {
-    uVar7 = uVar7 - 1;
+    uVar8 = uVar8 - 1;
   }
-  *param_4 = uVar7;
+  *param_4 = uVar8;
   return;
 }
 
 
-// 14040CD10  BIO_printf  (line unknown)
+// 14040CD10  FUN_14040cd10  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 /* WARNING: Type propagation algorithm not settling */
 
-undefined4 BIO_printf(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+undefined4
+FUN_14040cd10(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   longlong lVar1;
@@ -1205,35 +1211,35 @@ undefined4 BIO_printf(undefined8 param_1,undefined8 param_2,undefined8 param_3,u
   undefined8 uStack_20;
   
   uStack_20 = 0x14040cd2c;
-  local_28 = __security_cookie ^ (ulonglong)auStack_898;
+  local_28 = DAT_1405f3a30 ^ (ulonglong)auStack_898;
   local_840 = local_828;
   local_850[1] = 0x800;
   local_850[0] = 0;
   local_res18 = param_3;
   local_res20 = param_4;
-  CRYPTO_push_info_("doapr()",".\\crypto\\bio\\b_print.c",0x31a);
+  FUN_1403f9e40("doapr()",".\\crypto\\bio\\b_print.c",0x31a);
   local_878 = local_838;
   local_870 = param_2;
   local_868 = &local_res18;
   FUN_14040c530(&local_840,local_850,local_850 + 1,local_858);
   lVar1 = local_850[0];
   if (local_850[0] == 0) {
-    uVar2 = BIO_write(param_1,local_828,local_858[0]);
+    uVar2 = FUN_1403f3690(param_1,local_828,local_858[0]);
   }
   else {
-    uVar2 = BIO_write(param_1,local_850[0],local_858[0]);
-    CRYPTO_free(lVar1);
+    uVar2 = FUN_1403f3690(param_1,local_850[0],local_858[0]);
+    FUN_1403f9df0(lVar1);
   }
-  CRYPTO_pop_info();
+  FUN_1403f9e70();
   return uVar2;
 }
 
 
-// 14040CE10  BIO_snprintf  (line unknown)
+// 14040CE10  FUN_14040ce10  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 
-ulonglong BIO_snprintf(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+ulonglong FUN_14040ce10(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   ulonglong uVar1;

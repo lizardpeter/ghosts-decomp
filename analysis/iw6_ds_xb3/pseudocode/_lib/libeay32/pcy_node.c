@@ -7,28 +7,29 @@
 void FUN_14042a700(undefined8 *param_1,undefined8 *param_2)
 
 {
-  OBJ_cmp(*(undefined8 *)(*(longlong *)*param_1 + 8),*(undefined8 *)(*(longlong *)*param_2 + 8));
+  FUN_1404078f0(*(undefined8 *)(*(longlong *)*param_1 + 8),
+                *(undefined8 *)(*(longlong *)*param_2 + 8));
   return;
 }
 
 
-// 14042A730  policy_node_cmp_new  (line unknown)
+// 14042A730  FUN_14042a730  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 
-void policy_node_cmp_new(void)
+void FUN_14042a730(void)
 
 {
-  sk_new(FUN_14042a700);
+  FUN_1403fad40(FUN_14042a700);
   return;
 }
 
 
-// 14042A750  tree_find_sk  (line unknown)
+// 14042A750  FUN_14042a750  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 
-undefined8 tree_find_sk(undefined8 param_1,undefined8 param_2)
+undefined8 FUN_14042a750(undefined8 param_1,undefined8 param_2)
 
 {
   int iVar1;
@@ -41,20 +42,20 @@ undefined8 tree_find_sk(undefined8 param_1,undefined8 param_2)
   uStack_10 = 0x14042a75c;
   local_48[0] = local_30;
   local_28 = param_2;
-  iVar1 = sk_find(param_1,local_48);
+  iVar1 = FUN_1403fb380(param_1,local_48);
   if (iVar1 == -1) {
     return 0;
   }
-  uVar2 = sk_value(param_1,iVar1);
+  uVar2 = FUN_1403fb0c0(param_1,iVar1);
   return uVar2;
 }
 
 
-// 14042A7A0  level_find_node  (line unknown)
+// 14042A7A0  FUN_14042a7a0  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 
-undefined8 level_find_node(longlong param_1,undefined8 param_2)
+undefined8 FUN_14042a7a0(longlong param_1,undefined8 param_2)
 
 {
   int iVar1;
@@ -68,39 +69,39 @@ undefined8 level_find_node(longlong param_1,undefined8 param_2)
   uVar2 = *(undefined8 *)(param_1 + 8);
   local_48[0] = local_30;
   local_28 = param_2;
-  iVar1 = sk_find(uVar2,local_48);
+  iVar1 = FUN_1403fb380(uVar2,local_48);
   if (iVar1 == -1) {
     return 0;
   }
-  uVar2 = sk_value(uVar2,iVar1);
+  uVar2 = FUN_1403fb0c0(uVar2,iVar1);
   return uVar2;
 }
 
 
-// 14042A7F0  policy_node_free  (line unknown)
+// 14042A7F0  FUN_14042a7f0  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 
-void policy_node_free(void)
+void FUN_14042a7f0(void)
 
 {
-  CRYPTO_free();
+  FUN_1403f9df0();
   return;
 }
 
 
-// 14042A810  level_add_node  (line unknown)
+// 14042A810  FUN_14042a810  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 
-longlong * level_add_node(longlong param_1,longlong param_2,longlong param_3,longlong param_4)
+longlong * FUN_14042a810(longlong param_1,longlong param_2,longlong param_3,longlong param_4)
 
 {
   int iVar1;
   longlong *plVar2;
   undefined8 uVar3;
   
-  plVar2 = (longlong *)CRYPTO_malloc(0x18,".\\crypto\\x509v3\\pcy_node.c",0x6a);
+  plVar2 = (longlong *)FUN_1403f9a70(0x18,".\\crypto\\x509v3\\pcy_node.c",0x6a);
   if (plVar2 == (longlong *)0x0) {
     return (longlong *)0x0;
   }
@@ -108,29 +109,29 @@ longlong * level_add_node(longlong param_1,longlong param_2,longlong param_3,lon
   plVar2[1] = param_3;
   *(undefined4 *)(plVar2 + 2) = 0;
   if (param_1 != 0) {
-    iVar1 = OBJ_obj2nid(*(undefined8 *)(param_2 + 8));
+    iVar1 = FUN_140407d20(*(undefined8 *)(param_2 + 8));
     if (iVar1 == 0x2ea) {
       if (*(longlong *)(param_1 + 0x10) != 0) goto LAB_14042a8e5;
       *(longlong **)(param_1 + 0x10) = plVar2;
     }
     else {
       if (*(longlong *)(param_1 + 8) == 0) {
-        uVar3 = sk_new(FUN_14042a700);
+        uVar3 = FUN_1403fad40(FUN_14042a700);
         *(undefined8 *)(param_1 + 8) = uVar3;
       }
       if ((*(longlong *)(param_1 + 8) == 0) ||
-         (iVar1 = sk_push(*(longlong *)(param_1 + 8),plVar2), iVar1 == 0)) goto LAB_14042a8e5;
+         (iVar1 = FUN_1403faf20(*(longlong *)(param_1 + 8),plVar2), iVar1 == 0)) goto LAB_14042a8e5;
     }
   }
   if (param_4 != 0) {
     if (*(longlong *)(param_4 + 0x10) == 0) {
-      uVar3 = sk_new_null();
+      uVar3 = FUN_1403fb270();
       *(undefined8 *)(param_4 + 0x10) = uVar3;
     }
     if ((*(longlong *)(param_4 + 0x10) == 0) ||
-       (iVar1 = sk_push(*(longlong *)(param_4 + 0x10),param_2), iVar1 == 0)) {
+       (iVar1 = FUN_1403faf20(*(longlong *)(param_4 + 0x10),param_2), iVar1 == 0)) {
 LAB_14042a8e5:
-      CRYPTO_free(plVar2);
+      FUN_1403f9df0(plVar2);
       return (longlong *)0x0;
     }
   }

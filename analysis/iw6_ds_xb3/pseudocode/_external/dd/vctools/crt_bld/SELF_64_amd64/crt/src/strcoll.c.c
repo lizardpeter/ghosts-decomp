@@ -2,53 +2,55 @@
 
 // 1403B05E0  _strcoll_l  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/strcoll.c:52)
 
-int __cdecl _strcoll_l(char *param_1,char *param_2,localeinfo_struct *param_3)
+/* Library Function - Single Match
+    _strcoll_l
+   
+   Library: Visual Studio 2012 Release */
+
+int __cdecl _strcoll_l(char *_Str1,char *_Str2,_locale_t _Locale)
 
 {
-  int extraout_EAX;
   int iVar1;
-  int *piVar2;
-  _LocaleUpdate local_28;
+  ulong *puVar2;
+  localeinfo_struct local_28;
+  longlong local_18;
+  char local_10;
   
-  _LocaleUpdate::_LocaleUpdate(&local_28,param_3);
-  if ((param_1 == (char *)0x0) || (param_2 == (char *)0x0)) {
-    piVar2 = _errno();
-    *piVar2 = 0x16;
-    _invalid_parameter_noinfo();
+  _LocaleUpdate::_LocaleUpdate((_LocaleUpdate *)&local_28,_Locale);
+  if ((_Str1 == (char *)0x0) || (_Str2 == (char *)0x0)) {
+    puVar2 = __doserrno();
+    *puVar2 = 0x16;
+    FUN_1403b7960();
   }
   else {
-    if ((wchar_t *)(local_28.localeinfo.locinfo)->locale_name[1] == (wchar_t *)0x0) {
-      strcmp();
-      iVar1 = extraout_EAX;
+    if ((local_28.locinfo)->locale_name[1] == (LPCWSTR)0x0) {
+      iVar1 = strcmp(_Str1,_Str2);
       goto LAB_1403b067a;
     }
-    iVar1 = __crtCompareStringA(&local_28.localeinfo,
-                                (wchar_t *)(local_28.localeinfo.locinfo)->locale_name[1],0x1000,
-                                param_1,-1,param_2,-1,(local_28.localeinfo.locinfo)->lc_collate_cp);
+    iVar1 = __crtCompareStringA(&local_28,(local_28.locinfo)->locale_name[1],0x1000,_Str1,-1,_Str2,
+                                -1,(local_28.locinfo)->lc_collate_cp);
     if (iVar1 != 0) {
       iVar1 = iVar1 + -2;
       goto LAB_1403b067a;
     }
-    piVar2 = _errno();
-    *piVar2 = 0x16;
+    puVar2 = __doserrno();
+    *puVar2 = 0x16;
   }
   iVar1 = 0x7fffffff;
 LAB_1403b067a:
-  if (local_28.updated != false) {
-    (local_28.ptd)->_ownlocale = (local_28.ptd)->_ownlocale & 0xfffffffd;
+  if (local_10 != '\0') {
+    *(uint *)(local_18 + 200) = *(uint *)(local_18 + 200) & 0xfffffffd;
   }
   return iVar1;
 }
 
 
-// 1403B0698  strcoll  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/strcoll.c:84)
+// 1403B0698  FUN_1403b0698  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/strcoll.c:84)
 
-int __cdecl strcoll(char *param_1,char *param_2)
+void FUN_1403b0698(char *param_1,char *param_2)
 
 {
-  int iVar1;
-  
-  iVar1 = _strcoll_l(param_1,param_2,(localeinfo_struct *)0x0);
-  return iVar1;
+  _strcoll_l(param_1,param_2,(_locale_t)0x0);
+  return;
 }
 

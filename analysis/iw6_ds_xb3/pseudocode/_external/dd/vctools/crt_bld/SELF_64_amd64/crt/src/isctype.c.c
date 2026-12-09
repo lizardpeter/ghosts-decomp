@@ -2,46 +2,54 @@
 
 // 1403BBD0C  _isctype_l  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/isctype.c:114)
 
-int __cdecl _isctype_l(int param_1,int param_2,localeinfo_struct *param_3)
+/* Library Function - Single Match
+    _isctype_l
+   
+   Library: Visual Studio 2012 Release */
+
+int __cdecl _isctype_l(int _C,int _Type,_locale_t _Locale)
 
 {
   int iVar1;
-  int iVar2;
+  BOOL BVar2;
+  int _CchSrc;
   ushort local_res8 [4];
-  char local_res20;
-  char local_res21;
+  CHAR local_res20;
+  CHAR local_res21;
   undefined1 local_res22;
-  _LocaleUpdate local_38;
+  localeinfo_struct local_38;
+  longlong local_28;
+  char local_20;
   
-  _LocaleUpdate::_LocaleUpdate(&local_38,param_3);
-  if (param_1 + 1U < 0x101) {
-    local_res8[0] = (local_38.localeinfo.locinfo)->pctype[param_1];
+  _LocaleUpdate::_LocaleUpdate((_LocaleUpdate *)&local_38,_Locale);
+  if (_C + 1U < 0x101) {
+    local_res8[0] = (local_38.locinfo)->pctype[_C];
   }
   else {
-    iVar1 = _isleadbyte_l(param_1 >> 8 & 0xff,&local_38.localeinfo);
-    iVar2 = 1;
+    iVar1 = _isleadbyte_l(_C >> 8 & 0xff,&local_38);
+    _CchSrc = 1;
     if (iVar1 == 0) {
       local_res21 = '\0';
-      local_res20 = (char)param_1;
+      local_res20 = (CHAR)_C;
     }
     else {
       local_res22 = 0;
-      iVar2 = 2;
-      local_res20 = (char)((uint)param_1 >> 8);
-      local_res21 = (char)param_1;
+      _CchSrc = 2;
+      local_res20 = (CHAR)((uint)_C >> 8);
+      local_res21 = (CHAR)_C;
     }
-    iVar1 = __crtGetStringTypeA(&local_38.localeinfo,1,&local_res20,iVar2,local_res8,
-                                (local_38.localeinfo.locinfo)->lc_codepage,1);
-    if (iVar1 == 0) {
-      if (local_38.updated != false) {
-        (local_38.ptd)->_ownlocale = (local_38.ptd)->_ownlocale & 0xfffffffd;
+    BVar2 = __crtGetStringTypeA(&local_38,1,&local_res20,_CchSrc,local_res8,
+                                (local_38.locinfo)->lc_codepage,1);
+    if (BVar2 == 0) {
+      if (local_20 != '\0') {
+        *(uint *)(local_28 + 200) = *(uint *)(local_28 + 200) & 0xfffffffd;
       }
       return 0;
     }
   }
-  if (local_38.updated != false) {
-    (local_38.ptd)->_ownlocale = (local_38.ptd)->_ownlocale & 0xfffffffd;
+  if (local_20 != '\0') {
+    *(uint *)(local_28 + 200) = *(uint *)(local_28 + 200) & 0xfffffffd;
   }
-  return (uint)local_res8[0] & param_2;
+  return (uint)local_res8[0] & _Type;
 }
 

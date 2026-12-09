@@ -129,7 +129,7 @@ LAB_1403c072a:
   1403C0738  415E                 POP R14
   1403C073A  C3                   RET
 
-; 140481034  _mtinitlocknum$fin$0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/mlock.c:290)
+; 140481034  FUN_140481034  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/mlock.c:290)
   140481034  4055                 PUSH RBP
   140481036  4883EC20             SUB RSP,0x20
   14048103A  488BEA               MOV RBP,RDX
@@ -159,7 +159,7 @@ LAB_1403c05e3:
   1403C05F0  5F                   POP RDI
   1403C05F1  48FF25783C0D00       JMP qword ptr [0x140494270]
 
-; 1403C079C  _unlock  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/mlock.c:361)
+; 1403C079C  FUN_1403c079c  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/mlock.c:361)
   1403C079C  4863C9               MOVSXD RCX,ECX
   1403C079F  488D052A3D2300       LEA RAX,[0x1405f44d0]
   1403C07A6  4803C9               ADD RCX,RCX

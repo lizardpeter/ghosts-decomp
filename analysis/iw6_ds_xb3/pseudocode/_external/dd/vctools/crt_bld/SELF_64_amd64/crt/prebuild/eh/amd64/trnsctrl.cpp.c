@@ -2,9 +2,15 @@
 
 // 1403AA2DC  _GetEstablisherFrame  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/amd64/trnsctrl.cpp:41)
 
-ulong64 * __cdecl
+/* Library Function - Single Match
+    unsigned __int64 * __ptr64 __cdecl _GetEstablisherFrame(unsigned __int64 * __ptr64,struct
+   _xDISPATCHER_CONTEXT * __ptr64,struct _s_FuncInfo const * __ptr64,unsigned __int64 * __ptr64)
+   
+   Library: Visual Studio 2012 Release */
+
+__uint64 * __cdecl
 _GetEstablisherFrame
-          (ulong64 *param_1,_xDISPATCHER_CONTEXT *param_2,_s_FuncInfo *param_3,ulong64 *param_4)
+          (__uint64 *param_1,_xDISPATCHER_CONTEXT *param_2,_s_FuncInfo *param_3,__uint64 *param_4)
 
 {
   uint uVar1;
@@ -18,7 +24,7 @@ _GetEstablisherFrame
   ulonglong local_res8;
   
   uVar8 = (ulonglong)param_3->nTryBlocks;
-  iVar2 = __StateFromControlPc(param_3,param_2);
+  iVar2 = FUN_1403ba678(param_3);
   *param_4 = *param_1;
   do {
     do {
@@ -26,9 +32,9 @@ _GetEstablisherFrame
         return param_4;
       }
       uVar8 = (ulonglong)((int)uVar8 - 1);
-      lVar7 = (longlong)param_3->dispTryBlockMap + uVar8 * 0x14 + param_2->ImageBase;
+      lVar7 = (longlong)(int)param_3->dispTryBlockMap + uVar8 * 0x14 + *(longlong *)(param_2 + 8);
     } while ((iVar2 <= *(int *)(lVar7 + 4)) || (*(int *)(lVar7 + 8) < iVar2));
-    p_Var3 = RtlLookupFunctionEntry(param_2->ControlPc,&local_res8,(PUNWIND_HISTORY_TABLE)0x0);
+    p_Var3 = RtlLookupFunctionEntry(*(DWORD64 *)param_2,&local_res8,(PUNWIND_HISTORY_TABLE)0x0);
     uVar1 = *(uint *)(lVar7 + 0xc);
     lVar7 = (longlong)*(int *)(lVar7 + 0x10) + local_res8;
     uVar5 = 0;
@@ -42,7 +48,7 @@ _GetEstablisherFrame
       } while (uVar4 < uVar1);
     }
     if ((uint)uVar5 < uVar1) {
-      *param_4 = *(ulong64 *)((longlong)*(int *)(lVar7 + 0x10 + uVar5 * 0x14) + *param_1);
+      *param_4 = *(__uint64 *)((longlong)*(int *)(lVar7 + 0x10 + uVar5 * 0x14) + *param_1);
       return param_4;
     }
   } while( true );
@@ -51,10 +57,15 @@ _GetEstablisherFrame
 
 // 1403AA704  _GetImageBase  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/amd64/trnsctrl.cpp:71)
 
-ulong64 __cdecl _GetImageBase(void)
+/* Library Function - Single Match
+    _GetImageBase
+   
+   Library: Visual Studio 2012 Release */
+
+ulonglong _GetImageBase(void)
 
 {
-  _tiddata *p_Var1;
+  _ptiddata p_Var1;
   
   p_Var1 = _getptd();
   return p_Var1->_ImageBase;
@@ -63,10 +74,15 @@ ulong64 __cdecl _GetImageBase(void)
 
 // 1403AA71C  _GetThrowImageBase  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/amd64/trnsctrl.cpp:76)
 
-ulong64 __cdecl _GetThrowImageBase(void)
+/* Library Function - Single Match
+    _GetThrowImageBase
+   
+   Library: Visual Studio 2012 Release */
+
+ulonglong _GetThrowImageBase(void)
 
 {
-  _tiddata *p_Var1;
+  _ptiddata p_Var1;
   
   p_Var1 = _getptd();
   return p_Var1->_ThrowImageBase;
@@ -75,10 +91,15 @@ ulong64 __cdecl _GetThrowImageBase(void)
 
 // 1403AA768  _SetImageBase  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/amd64/trnsctrl.cpp:81)
 
-void __cdecl _SetImageBase(ulong64 param_1)
+/* Library Function - Single Match
+    _SetImageBase
+   
+   Library: Visual Studio 2012 Release */
+
+void _SetImageBase(ulonglong param_1)
 
 {
-  _tiddata *p_Var1;
+  _ptiddata p_Var1;
   
   p_Var1 = _getptd();
   p_Var1->_ImageBase = param_1;
@@ -86,12 +107,12 @@ void __cdecl _SetImageBase(ulong64 param_1)
 }
 
 
-// 1403AA784  _SetThrowImageBase  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/amd64/trnsctrl.cpp:86)
+// 1403AA784  FUN_1403aa784  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/amd64/trnsctrl.cpp:86)
 
-void __cdecl _SetThrowImageBase(ulong64 param_1)
+void FUN_1403aa784(ulonglong param_1)
 
 {
-  _tiddata *p_Var1;
+  _ptiddata p_Var1;
   
   p_Var1 = _getptd();
   p_Var1->_ThrowImageBase = param_1;
@@ -101,19 +122,26 @@ void __cdecl _SetThrowImageBase(ulong64 param_1)
 
 // 1403AA4D4  __FrameUnwindToEmptyState  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/amd64/trnsctrl.cpp:147)
 
+/* Library Function - Single Match
+    void __cdecl __FrameUnwindToEmptyState(unsigned __int64 * __ptr64,struct _xDISPATCHER_CONTEXT *
+   __ptr64,struct _s_FuncInfo const * __ptr64)
+   
+   Library: Visual Studio 2012 Release */
+
 void __cdecl
-__FrameUnwindToEmptyState(ulong64 *param_1,_xDISPATCHER_CONTEXT *param_2,_s_FuncInfo *param_3)
+__FrameUnwindToEmptyState(__uint64 *param_1,_xDISPATCHER_CONTEXT *param_2,_s_FuncInfo *param_3)
 
 {
   int iVar1;
-  ulong64 *puVar2;
-  _tiddata *p_Var3;
+  __uint64 *p_Var2;
+  _ptiddata p_Var3;
   longlong lVar4;
   ulonglong uVar5;
-  ulong64 local_res18 [2];
+  undefined4 uVar6;
+  __uint64 local_res18 [2];
   
-  puVar2 = _GetEstablisherFrame(param_1,param_2,param_3,local_res18);
-  iVar1 = __StateFromControlPc(param_3,param_2);
+  p_Var2 = _GetEstablisherFrame(param_1,param_2,param_3,local_res18);
+  iVar1 = FUN_1403ba678(param_3,param_2);
   uVar5 = (ulonglong)param_3->nTryBlocks;
   do {
     if ((int)uVar5 == 0) {
@@ -122,62 +150,68 @@ __FrameUnwindToEmptyState(ulong64 *param_1,_xDISPATCHER_CONTEXT *param_2,_s_Func
     }
     uVar5 = (ulonglong)((int)uVar5 - 1);
     p_Var3 = _getptd();
-    lVar4 = p_Var3->_ImageBase + uVar5 * 0x14 + (longlong)param_3->dispTryBlockMap;
+    lVar4 = p_Var3->_ImageBase + uVar5 * 0x14 + (longlong)(int)param_3->dispTryBlockMap;
   } while ((iVar1 <= *(int *)(lVar4 + 4)) || (*(int *)(lVar4 + 8) < iVar1));
   if (lVar4 == 0) {
-    iVar1 = -1;
+    uVar6 = 0xffffffff;
   }
   else {
-    iVar1 = *(int *)(lVar4 + 4);
+    uVar6 = *(undefined4 *)(lVar4 + 4);
   }
-  __FrameUnwindToState(puVar2,param_2,param_3,iVar1);
+  __FrameUnwindToState(p_Var2,param_2,param_3,uVar6);
   return;
 }
 
 
 // 1403AA918  __CxxFrameHandler3  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/amd64/trnsctrl.cpp:185)
 
-_EXCEPTION_DISPOSITION __cdecl
-__CxxFrameHandler3(EHExceptionRecord *param_1,ulong64 param_2,_CONTEXT *param_3,
-                  _xDISPATCHER_CONTEXT *param_4)
+/* Library Function - Single Match
+    __CxxFrameHandler3
+   
+   Library: Visual Studio 2012 Release */
+
+void __CxxFrameHandler3(longlong param_1,undefined8 param_2,undefined8 param_3,longlong param_4)
 
 {
-  _EXCEPTION_DISPOSITION _Var1;
-  _tiddata *p_Var2;
-  ulong64 local_res8;
+  _ptiddata p_Var1;
+  undefined8 local_res8;
   
   local_res8 = param_2;
-  p_Var2 = _getptd();
-  p_Var2->_ImageBase = param_4->ImageBase;
-  p_Var2 = _getptd();
-  p_Var2->_ThrowImageBase = (ulong64)(param_1->params).pThrowImageBase;
-  p_Var2 = _getptd();
-  _Var1 = __InternalCxxFrameHandler
-                    (param_1,&local_res8,param_3,param_4,
-                     (_s_FuncInfo *)((ulonglong)*(uint *)param_4->HandlerData + p_Var2->_ImageBase),
-                     0,(ulong64 *)0x0,'\0');
-  return _Var1;
+  p_Var1 = _getptd();
+  p_Var1->_ImageBase = *(ulonglong *)(param_4 + 8);
+  p_Var1 = _getptd();
+  p_Var1->_ThrowImageBase = *(ulonglong *)(param_1 + 0x38);
+  p_Var1 = _getptd();
+  __InternalCxxFrameHandler
+            (param_1,&local_res8,param_3,param_4,
+             (ulonglong)**(uint **)(param_4 + 0x38) + p_Var1->_ImageBase,0,0,0);
+  return;
 }
 
 
 // 1403AA568  __SehTransFilter  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/amd64/trnsctrl.cpp:234)
 
+/* Library Function - Single Match
+    int __cdecl __SehTransFilter(struct _EXCEPTION_POINTERS * __ptr64,struct EHExceptionRecord *
+   __ptr64,unsigned __int64 * __ptr64,struct _CONTEXT * __ptr64,struct _xDISPATCHER_CONTEXT *
+   __ptr64,struct _s_FuncInfo const * __ptr64,int * __ptr64)
+   
+   Library: Visual Studio 2012 Release */
+
 int __cdecl
-__SehTransFilter(_EXCEPTION_POINTERS *param_1,EHExceptionRecord *param_2,ulong64 *param_3,
+__SehTransFilter(_EXCEPTION_POINTERS *param_1,EHExceptionRecord *param_2,__uint64 *param_3,
                 _CONTEXT *param_4,_xDISPATCHER_CONTEXT *param_5,_s_FuncInfo *param_6,int *param_7)
 
 {
-  _EXCEPTION_RECORD *p_Var1;
-  _tiddata *p_Var2;
+  PEXCEPTION_RECORD pEVar1;
+  _ptiddata p_Var2;
   
   p_Var2 = _getptd();
   p_Var2->_pForeignException = param_2;
-  p_Var1 = param_1->ExceptionRecord;
+  pEVar1 = param_1->ExceptionRecord;
   p_Var2 = _getptd();
-  p_Var2->_ThrowImageBase = p_Var1->ExceptionInformation[3];
-  __InternalCxxFrameHandler
-            ((EHExceptionRecord *)param_1->ExceptionRecord,param_3,param_4,param_5,param_6,0,
-             (ulong64 *)0x0,'\x01');
+  p_Var2->_ThrowImageBase = pEVar1->ExceptionInformation[3];
+  __InternalCxxFrameHandler(param_1->ExceptionRecord,param_3,param_4,param_5,param_6,0,0,1);
   p_Var2 = _getptd();
   p_Var2->_pForeignException = (void *)0x0;
   *param_7 = 1;
@@ -187,29 +221,37 @@ __SehTransFilter(_EXCEPTION_POINTERS *param_1,EHExceptionRecord *param_2,ulong64
 
 // 1403AA60C  _CallSETranslator  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/amd64/trnsctrl.cpp:258)
 
-int __cdecl
-_CallSETranslator(EHExceptionRecord *param_1,ulong64 *param_2,_CONTEXT *param_3,
-                 _xDISPATCHER_CONTEXT *param_4,_s_FuncInfo *param_5,ulong param_6,ulong64 *param_7)
+/* Library Function - Single Match
+    _CallSETranslator
+   
+   Library: Visual Studio 2012 Release */
+
+undefined4 _CallSETranslator(undefined4 *param_1,undefined8 param_2,undefined8 param_3)
 
 {
-  _tiddata *p_Var1;
-  EHExceptionRecord *local_20;
-  _CONTEXT *local_18;
+  _ptiddata p_Var1;
+  undefined4 *local_20;
+  undefined8 local_18;
   
   local_20 = param_1;
   local_18 = param_3;
   p_Var1 = _getptd();
-  (*p_Var1->_translator)(param_1->ExceptionCode,&local_20);
+  (*p_Var1->_translator)(*param_1,&local_20);
   return 0;
 }
 
 
 // 140480AA8  _CallSETranslator$filt$0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/amd64/trnsctrl.cpp:281)
 
+/* Library Function - Single Match
+    _CallSETranslator$filt$0
+   
+   Library: Visual Studio 2005 Release */
+
 void _CallSETranslator_filt_0(_EXCEPTION_POINTERS *param_1,longlong param_2)
 
 {
-  __SehTransFilter(param_1,*(EHExceptionRecord **)(param_2 + 0x70),*(ulong64 **)(param_2 + 0x78),
+  __SehTransFilter(param_1,*(EHExceptionRecord **)(param_2 + 0x70),*(__uint64 **)(param_2 + 0x78),
                    *(_CONTEXT **)(param_2 + 0x80),*(_xDISPATCHER_CONTEXT **)(param_2 + 0x88),
                    *(_s_FuncInfo **)(param_2 + 0x90),(int *)(param_2 + 0x40));
   return;
@@ -218,10 +260,17 @@ void _CallSETranslator_filt_0(_EXCEPTION_POINTERS *param_1,longlong param_2)
 
 // 1403AA3A8  _GetRangeOfTrysToCheck  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/amd64/trnsctrl.cpp:331)
 
+/* Library Function - Single Match
+    struct _s_TryBlockMapEntry const * __ptr64 __cdecl _GetRangeOfTrysToCheck(unsigned __int64 *
+   __ptr64,struct _s_FuncInfo const * __ptr64,int,int,unsigned int * __ptr64,unsigned int *
+   __ptr64,struct _xDISPATCHER_CONTEXT * __ptr64)
+   
+   Library: Visual Studio 2012 Release */
+
 _s_TryBlockMapEntry * __cdecl
 _GetRangeOfTrysToCheck
-          (ulong64 *param_1,_s_FuncInfo *param_2,int param_3,int param_4,uint *param_5,uint *param_6
-          ,_xDISPATCHER_CONTEXT *param_7)
+          (__uint64 *param_1,_s_FuncInfo *param_2,int param_3,int param_4,uint *param_5,
+          uint *param_6,_xDISPATCHER_CONTEXT *param_7)
 
 {
   uint uVar1;
@@ -230,14 +279,14 @@ _GetRangeOfTrysToCheck
   int iVar4;
   ulonglong uVar5;
   longlong lVar6;
+  undefined4 in_register_00000084;
   uint uVar7;
   longlong lVar8;
   
   uVar1 = param_2->nTryBlocks;
   lVar6 = 0;
-  iVar2 = __StateFromControlPc(param_2,param_7);
+  iVar2 = FUN_1403ba678(param_2,param_7,CONCAT44(in_register_00000084,param_3));
   if (uVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
     _inconsistency();
   }
   uVar5 = (ulonglong)uVar1;
@@ -249,20 +298,22 @@ _GetRangeOfTrysToCheck
       iVar4 = (int)uVar5;
       uVar7 = iVar4 - 1;
       uVar5 = (ulonglong)uVar7;
-      lVar8 = param_7->ImageBase + uVar5 * 0x14;
-      if ((*(int *)(lVar8 + 4 + (longlong)param_2->dispTryBlockMap) < iVar2) &&
-         (iVar2 <= *(int *)(lVar8 + 8 + (longlong)param_2->dispTryBlockMap))) break;
+      lVar8 = *(longlong *)(param_7 + 8) + uVar5 * 0x14;
+      if ((*(int *)(lVar8 + 4 + (longlong)(int)param_2->dispTryBlockMap) < iVar2) &&
+         (iVar2 <= *(int *)(lVar8 + 8 + (longlong)(int)param_2->dispTryBlockMap))) break;
       iVar4 = 0;
     } while (uVar7 != 0);
   }
   if (iVar4 != 0) {
-    lVar6 = (longlong)param_2->dispTryBlockMap + (ulonglong)(iVar4 - 1) * 0x14 + param_7->ImageBase;
+    lVar6 = (longlong)(int)param_2->dispTryBlockMap + (ulonglong)(iVar4 - 1) * 0x14 +
+            *(longlong *)(param_7 + 8);
   }
   uVar7 = 0;
   if (uVar1 != 0) {
     lVar8 = 0;
     do {
-      piVar3 = (int *)((longlong)param_2->dispTryBlockMap + param_7->ImageBase + lVar8);
+      piVar3 = (int *)((longlong)(int)param_2->dispTryBlockMap + *(longlong *)(param_7 + 8) + lVar8)
+      ;
       if ((((lVar6 == 0) || ((*(int *)(lVar6 + 4) < *piVar3 && (piVar3[1] <= *(int *)(lVar6 + 8)))))
           && (*piVar3 <= param_4)) && (param_4 <= piVar3[1])) {
         if (*param_5 == 0xffffffff) {
@@ -275,7 +326,8 @@ _GetRangeOfTrysToCheck
     } while (uVar7 < uVar1);
     if (*param_5 != 0xffffffff) {
       return (_s_TryBlockMapEntry *)
-             ((longlong)param_2->dispTryBlockMap + (ulonglong)*param_5 * 0x14 + param_7->ImageBase);
+             ((longlong)(int)param_2->dispTryBlockMap + (ulonglong)*param_5 * 0x14 +
+             *(longlong *)(param_7 + 8));
     }
   }
   *param_5 = 0;
@@ -286,23 +338,27 @@ _GetRangeOfTrysToCheck
 
 // 1403AA660  _CreateFrameInfo  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/amd64/trnsctrl.cpp:377)
 
-FrameInfo * __cdecl _CreateFrameInfo(FrameInfo *param_1,void *param_2)
+/* Library Function - Single Match
+    _CreateFrameInfo
+   
+   Library: Visual Studio 2012 Release */
+
+undefined8 * _CreateFrameInfo(undefined8 *param_1,undefined8 param_2)
 
 {
-  _tiddata *p_Var1;
-  FrameInfo FVar2;
+  _ptiddata p_Var1;
+  void *pvVar2;
   
-  *param_1 = (FrameInfo)param_2;
+  *param_1 = param_2;
   p_Var1 = _getptd();
   if (param_1 < p_Var1->_pFrameInfoChain) {
     p_Var1 = _getptd();
-    FVar2 = (FrameInfo)p_Var1->_pFrameInfoChain;
+    pvVar2 = p_Var1->_pFrameInfoChain;
   }
   else {
-    FVar2.worldIndex = 0;
-    FVar2.timestep = 0.0;
+    pvVar2 = (void *)0x0;
   }
-  param_1[1] = FVar2;
+  param_1[1] = pvVar2;
   p_Var1 = _getptd();
   p_Var1->_pFrameInfoChain = param_1;
   return param_1;
@@ -311,10 +367,15 @@ FrameInfo * __cdecl _CreateFrameInfo(FrameInfo *param_1,void *param_2)
 
 // 1403AA734  _IsExceptionObjectToBeDestroyed  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/amd64/trnsctrl.cpp:395)
 
-int __cdecl _IsExceptionObjectToBeDestroyed(void *param_1)
+/* Library Function - Single Match
+    _IsExceptionObjectToBeDestroyed
+   
+   Library: Visual Studio 2012 Release */
+
+undefined4 _IsExceptionObjectToBeDestroyed(longlong param_1)
 
 {
-  _tiddata *p_Var1;
+  _ptiddata p_Var1;
   longlong *plVar2;
   
   p_Var1 = _getptd();
@@ -323,7 +384,7 @@ int __cdecl _IsExceptionObjectToBeDestroyed(void *param_1)
     if (plVar2 == (longlong *)0x0) {
       return 1;
     }
-    if ((void *)*plVar2 == param_1) break;
+    if (*plVar2 == param_1) break;
     plVar2 = (longlong *)plVar2[1];
   }
   return 0;
@@ -332,134 +393,135 @@ int __cdecl _IsExceptionObjectToBeDestroyed(void *param_1)
 
 // 1403AA6A4  _FindAndUnlinkFrame  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/amd64/trnsctrl.cpp:415)
 
-void __cdecl _FindAndUnlinkFrame(FrameInfo *param_1)
+/* Library Function - Single Match
+    _FindAndUnlinkFrame
+   
+   Library: Visual Studio 2012 Release */
+
+void _FindAndUnlinkFrame(void *param_1)
 
 {
-  _tiddata *p_Var1;
-  FrameInfo FVar2;
+  _ptiddata p_Var1;
+  void *pvVar2;
   
   p_Var1 = _getptd();
   if (param_1 != p_Var1->_pFrameInfoChain) {
-                    /* WARNING: Subroutine does not return */
     _inconsistency();
   }
   p_Var1 = _getptd();
-  FVar2 = (FrameInfo)p_Var1->_pFrameInfoChain;
+  pvVar2 = p_Var1->_pFrameInfoChain;
   while( true ) {
-    if (FVar2 == (FrameInfo)0x0) {
-                    /* WARNING: Subroutine does not return */
+    if (pvVar2 == (void *)0x0) {
       _inconsistency();
+      return;
     }
-    if ((FrameInfo)param_1 == FVar2) break;
-    FVar2 = *(FrameInfo *)((longlong)FVar2 + 8);
+    if (param_1 == pvVar2) break;
+    pvVar2 = *(void **)((longlong)pvVar2 + 8);
   }
   p_Var1 = _getptd();
-  p_Var1->_pFrameInfoChain = (void *)*(FrameInfo *)((longlong)FVar2 + 8);
+  p_Var1->_pFrameInfoChain = *(void **)((longlong)pvVar2 + 8);
   return;
 }
 
 
-// 1403AA7A0  _UnwindNestedFrames  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/amd64/trnsctrl.cpp:444)
+// 1403AA7A0  FUN_1403aa7a0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/amd64/trnsctrl.cpp:444)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-void __cdecl
-_UnwindNestedFrames(ulong64 *param_1,EHExceptionRecord *param_2,_CONTEXT *param_3,ulong64 *param_4,
-                   void *param_5,int param_6,_s_FuncInfo *param_7,_xDISPATCHER_CONTEXT *param_8,
-                   uchar param_9)
+void FUN_1403aa7a0(undefined8 *param_1,ULONG_PTR param_2,ULONG_PTR param_3,ULONG_PTR param_4,
+                  ULONG_PTR param_5,int param_6,ULONG_PTR param_7,undefined8 *param_8,byte param_9)
 
 {
-  ulong64 uVar1;
-  undefined4 uVar2;
-  undefined4 uVar3;
-  void *pvVar4;
-  ulong64 uVar5;
-  ulong64 uVar6;
-  ulong uVar7;
-  ulong uVar8;
-  ulong64 uVar9;
+  ULONG_PTR UVar1;
+  DWORD DVar2;
+  DWORD DVar3;
+  DWORD DVar4;
+  _EXCEPTION_RECORD *p_Var5;
+  PVOID pvVar6;
+  ULONG_PTR UVar7;
+  ULONG_PTR UVar8;
+  ULONG_PTR UVar9;
   EXCEPTION_RECORD *pEVar10;
-  _EXCEPTION_RECORD *p_Var11;
+  DWORD *pDVar11;
   longlong lVar12;
   EXCEPTION_RECORD *pEVar13;
-  _EXCEPTION_RECORD *p_Var14;
+  DWORD *pDVar14;
   undefined1 auStackY_5c8 [32];
   EXCEPTION_RECORD local_598;
   _CONTEXT local_4f8;
   ulonglong local_28;
   
-  local_28 = __security_cookie ^ (ulonglong)auStackY_5c8;
+  local_28 = DAT_1405f3a30 ^ (ulonglong)auStackY_5c8;
   if (((ulonglong)&local_598 & 0xf) == 0) {
     lVar12 = 1;
     pEVar10 = &local_598;
-    p_Var11 = &ExceptionTemplate;
+    pDVar11 = (DWORD *)&DAT_140532320;
     do {
-      p_Var14 = p_Var11;
+      pDVar14 = pDVar11;
       pEVar13 = pEVar10;
-      uVar7 = p_Var14->ExceptionFlags;
-      p_Var11 = p_Var14->ExceptionRecord;
-      pvVar4 = p_Var14->ExceptionAddress;
-      uVar8 = p_Var14->NumberParameters;
-      uVar2 = *(undefined4 *)&p_Var14->field_0x1c;
-      pEVar13->ExceptionCode = p_Var14->ExceptionCode;
-      pEVar13->ExceptionFlags = uVar7;
-      pEVar13->ExceptionRecord = (_EXCEPTION_RECORD *)p_Var11;
-      uVar1 = p_Var14->ExceptionInformation[0];
-      uVar9 = p_Var14->ExceptionInformation[1];
-      pEVar13->ExceptionAddress = pvVar4;
-      pEVar13->NumberParameters = uVar8;
-      *(undefined4 *)&pEVar13->field_0x1c = uVar2;
-      uVar5 = p_Var14->ExceptionInformation[2];
-      uVar6 = p_Var14->ExceptionInformation[3];
-      pEVar13->ExceptionInformation[0] = uVar1;
-      pEVar13->ExceptionInformation[1] = uVar9;
-      uVar1 = p_Var14->ExceptionInformation[4];
-      uVar9 = p_Var14->ExceptionInformation[5];
-      pEVar13->ExceptionInformation[2] = uVar5;
-      pEVar13->ExceptionInformation[3] = uVar6;
-      uVar5 = p_Var14->ExceptionInformation[6];
-      uVar6 = p_Var14->ExceptionInformation[7];
-      pEVar13->ExceptionInformation[4] = uVar1;
-      pEVar13->ExceptionInformation[5] = uVar9;
-      uVar1 = p_Var14->ExceptionInformation[8];
-      uVar9 = p_Var14->ExceptionInformation[9];
-      pEVar13->ExceptionInformation[6] = uVar5;
-      pEVar13->ExceptionInformation[7] = uVar6;
-      uVar5 = p_Var14->ExceptionInformation[10];
-      uVar6 = p_Var14->ExceptionInformation[0xb];
-      pEVar13->ExceptionInformation[8] = uVar1;
-      pEVar13->ExceptionInformation[9] = uVar9;
-      pEVar13->ExceptionInformation[10] = uVar5;
-      pEVar13->ExceptionInformation[0xb] = uVar6;
+      DVar2 = pDVar14[1];
+      p_Var5 = *(_EXCEPTION_RECORD **)(pDVar14 + 2);
+      pvVar6 = *(PVOID *)(pDVar14 + 4);
+      DVar3 = pDVar14[6];
+      DVar4 = pDVar14[7];
+      pEVar13->ExceptionCode = pDVar14[0];
+      pEVar13->ExceptionFlags = DVar2;
+      pEVar13->ExceptionRecord = p_Var5;
+      UVar1 = *(ULONG_PTR *)(pDVar14 + 8);
+      UVar7 = *(ULONG_PTR *)(pDVar14 + 10);
+      pEVar13->ExceptionAddress = pvVar6;
+      pEVar13->NumberParameters = DVar3;
+      *(DWORD *)&pEVar13->field_0x1c = DVar4;
+      UVar8 = *(ULONG_PTR *)(pDVar14 + 0xc);
+      UVar9 = *(ULONG_PTR *)(pDVar14 + 0xe);
+      pEVar13->ExceptionInformation[0] = UVar1;
+      pEVar13->ExceptionInformation[1] = UVar7;
+      UVar1 = *(ULONG_PTR *)(pDVar14 + 0x10);
+      UVar7 = *(ULONG_PTR *)(pDVar14 + 0x12);
+      pEVar13->ExceptionInformation[2] = UVar8;
+      pEVar13->ExceptionInformation[3] = UVar9;
+      UVar8 = *(ULONG_PTR *)(pDVar14 + 0x14);
+      UVar9 = *(ULONG_PTR *)(pDVar14 + 0x16);
+      pEVar13->ExceptionInformation[4] = UVar1;
+      pEVar13->ExceptionInformation[5] = UVar7;
+      UVar1 = *(ULONG_PTR *)(pDVar14 + 0x18);
+      UVar7 = *(ULONG_PTR *)(pDVar14 + 0x1a);
+      pEVar13->ExceptionInformation[6] = UVar8;
+      pEVar13->ExceptionInformation[7] = UVar9;
+      UVar8 = *(ULONG_PTR *)(pDVar14 + 0x1c);
+      UVar9 = *(ULONG_PTR *)(pDVar14 + 0x1e);
+      pEVar13->ExceptionInformation[8] = UVar1;
+      pEVar13->ExceptionInformation[9] = UVar7;
+      pEVar13->ExceptionInformation[10] = UVar8;
+      pEVar13->ExceptionInformation[0xb] = UVar9;
       lVar12 = lVar12 + -1;
       pEVar10 = (EXCEPTION_RECORD *)(pEVar13->ExceptionInformation + 0xc);
-      p_Var11 = (_EXCEPTION_RECORD *)(p_Var14->ExceptionInformation + 0xc);
+      pDVar11 = pDVar14 + 0x20;
     } while (lVar12 != 0);
-    uVar2 = *(undefined4 *)((longlong)p_Var14->ExceptionInformation + 100);
-    uVar9 = p_Var14->ExceptionInformation[0xd];
-    uVar3 = *(undefined4 *)((longlong)p_Var14->ExceptionInformation + 0x6c);
-    uVar1 = p_Var14->ExceptionInformation[0xe];
-    ((EXCEPTION_RECORD *)(pEVar13->ExceptionInformation + 0xc))->ExceptionCode =
-         ((_EXCEPTION_RECORD *)(p_Var14->ExceptionInformation + 0xc))->ExceptionCode;
-    *(undefined4 *)((longlong)pEVar13->ExceptionInformation + 100) = uVar2;
-    *(int *)(pEVar13->ExceptionInformation + 0xd) = (int)uVar9;
-    *(undefined4 *)((longlong)pEVar13->ExceptionInformation + 0x6c) = uVar3;
-    pEVar13->ExceptionInformation[0xe] = uVar1;
+    DVar2 = pDVar14[0x21];
+    DVar3 = pDVar14[0x22];
+    DVar4 = pDVar14[0x23];
+    UVar1 = *(ULONG_PTR *)(pDVar14 + 0x24);
+    ((EXCEPTION_RECORD *)(pEVar13->ExceptionInformation + 0xc))->ExceptionCode = pDVar14[0x20];
+    *(DWORD *)((longlong)pEVar13->ExceptionInformation + 100) = DVar2;
+    *(DWORD *)(pEVar13->ExceptionInformation + 0xd) = DVar3;
+    *(DWORD *)((longlong)pEVar13->ExceptionInformation + 0x6c) = DVar4;
+    pEVar13->ExceptionInformation[0xe] = UVar1;
   }
   else {
-    memcpy();
+    memcpy(&local_598,&DAT_140532320,0x98);
   }
   local_598.ExceptionInformation[0] = (ULONG_PTR)__CxxCallCatchBlock;
-  local_598.ExceptionInformation[2] = (ULONG_PTR)param_5;
+  local_598.ExceptionInformation[2] = param_5;
   local_598.ExceptionInformation[3] = (ULONG_PTR)param_6;
-  local_598.ExceptionInformation[5] = (ULONG_PTR)param_7;
+  local_598.ExceptionInformation[5] = param_7;
   local_598.ExceptionInformation[7] = (ULONG_PTR)param_9;
   local_598.ExceptionInformation[8] = 0x19930520;
-  local_598.ExceptionInformation[1] = (ULONG_PTR)param_4;
-  local_598.ExceptionInformation[4] = (ULONG_PTR)param_3;
-  local_598.ExceptionInformation[6] = (ULONG_PTR)param_2;
-  RtlUnwindEx((PVOID)*param_1,(PVOID)param_8->ControlPc,&local_598,(PVOID)0x0,&local_4f8,
-              (PUNWIND_HISTORY_TABLE)param_8->HistoryTable);
+  local_598.ExceptionInformation[1] = param_4;
+  local_598.ExceptionInformation[4] = param_3;
+  local_598.ExceptionInformation[6] = param_2;
+  RtlUnwindEx((PVOID)*param_1,(PVOID)*param_8,&local_598,(PVOID)0x0,&local_4f8,
+              (PUNWIND_HISTORY_TABLE)param_8[8]);
   return;
 }
 

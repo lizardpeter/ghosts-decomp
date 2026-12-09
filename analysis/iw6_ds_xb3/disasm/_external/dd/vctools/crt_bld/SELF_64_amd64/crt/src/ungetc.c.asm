@@ -126,7 +126,7 @@ LAB_1403b0220:
   1403B0229  5F                   POP RDI
   1403B022A  C3                   RET
 
-; 140481118  fputc$fin$0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/fputc.c:55)
+; 140481118  FUN_140481118  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/fputc.c:55)
   140481118  4055                 PUSH RBP
   14048111A  4883EC20             SUB RSP,0x20
   14048111E  488BEA               MOV RBP,RDX

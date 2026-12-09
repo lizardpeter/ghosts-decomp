@@ -104,7 +104,7 @@ LAB_14047c7c0:
   14047C7E5  5B                   POP RBX
   14047C7E6  E905D6F7FF           JMP 0x1403f9df0
 
-; 14047C7F0  ecdh_check  (line unknown)
+; 14047C7F0  FUN_14047c7f0  (line unknown)
   14047C7F0  48895C2408           MOV qword ptr [RSP + 0x8],RBX
   14047C7F5  4889742410           MOV qword ptr [RSP + 0x10],RSI
   14047C7FA  57                   PUSH RDI

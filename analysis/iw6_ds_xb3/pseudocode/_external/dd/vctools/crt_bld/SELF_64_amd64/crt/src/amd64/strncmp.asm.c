@@ -2,41 +2,44 @@
 
 // 1403B44F0  strncmp  (line unknown)
 
-void __cdecl strncmp(void)
+/* Library Function - Single Match
+    strncmp
+   
+   Library: Visual Studio 2012 Release */
+
+int __cdecl strncmp(char *_Str1,char *_Str2,size_t _MaxCount)
 
 {
-  ulonglong uVar1;
-  ulonglong *in_RCX;
-  longlong in_RDX;
-  longlong lVar2;
-  ulonglong in_R8;
-  bool bVar3;
+  byte bVar1;
+  ulonglong uVar2;
+  longlong lVar3;
+  bool bVar4;
   
-  lVar2 = in_RDX - (longlong)in_RCX;
-  if (in_R8 != 0) {
+  lVar3 = (longlong)_Str2 - (longlong)_Str1;
+  if (_MaxCount != 0) {
     do {
-      if (((ulonglong)in_RCX & 7) == 0) {
-        while ((((int)in_RCX + (int)lVar2 & 0xfffU) < 0xff9 &&
-               (uVar1 = *in_RCX, uVar1 == *(ulonglong *)((longlong)in_RCX + lVar2)))) {
-          in_RCX = in_RCX + 1;
-          bVar3 = in_R8 < 8;
-          in_R8 = in_R8 - 8;
-          if (bVar3 || in_R8 == 0) {
-            return;
+      if (((ulonglong)_Str1 & 7) == 0) {
+        while ((((int)_Str1 + (int)lVar3 & 0xfffU) < 0xff9 &&
+               (uVar2 = *(ulonglong *)_Str1, uVar2 == *(ulonglong *)((longlong)_Str1 + lVar3)))) {
+          _Str1 = (char *)((longlong)_Str1 + 8);
+          bVar4 = _MaxCount < 8;
+          _MaxCount = _MaxCount - 8;
+          if (bVar4 || _MaxCount == 0) {
+            return 0;
           }
-          if ((~uVar1 & uVar1 + 0xfefefefefefefeff & 0x8080808080808080) != 0) {
-            return;
+          if ((~uVar2 & uVar2 + 0xfefefefefefefeff & 0x8080808080808080) != 0) {
+            return 0;
           }
         }
       }
-      uVar1 = *in_RCX;
-      if ((char)uVar1 != *(char *)((longlong)in_RCX + lVar2)) {
-        return;
+      bVar1 = (byte)*(ulonglong *)_Str1;
+      if (bVar1 != *(byte *)((longlong)_Str1 + lVar3)) {
+        return -(uint)(bVar1 < *(byte *)((longlong)_Str1 + lVar3)) | 1;
       }
-      in_RCX = (ulonglong *)((longlong)in_RCX + 1);
-      in_R8 = in_R8 - 1;
-    } while ((in_R8 != 0) && ((char)uVar1 != '\0'));
+      _Str1 = (char *)((longlong)_Str1 + 1);
+      _MaxCount = _MaxCount - 1;
+    } while ((_MaxCount != 0) && (bVar1 != 0));
   }
-  return;
+  return 0;
 }
 

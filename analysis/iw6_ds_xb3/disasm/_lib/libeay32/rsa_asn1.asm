@@ -32,7 +32,7 @@ LAB_14042b1bb:
   14042B1C4  5B                   POP RBX
   14042B1C5  C3                   RET
 
-; 14042B1D0  d2i_RSAPrivateKey  (line unknown)
+; 14042B1D0  FUN_14042b1d0  (line unknown)
   14042B1D0  B828000000           MOV EAX,0x28
   14042B1D5  E836FEF7FF           CALL 0x1403ab010
   14042B1DA  482BE0               SUB RSP,RAX
@@ -40,7 +40,7 @@ LAB_14042b1bb:
   14042B1E4  4883C428             ADD RSP,0x28
   14042B1E8  E9C3F5FDFF           JMP 0x14040a7b0
 
-; 14042B1F0  i2d_RSAPrivateKey  (line unknown)
+; 14042B1F0  FUN_14042b1f0  (line unknown)
   14042B1F0  B828000000           MOV EAX,0x28
   14042B1F5  E816FEF7FF           CALL 0x1403ab010
   14042B1FA  482BE0               SUB RSP,RAX
@@ -48,7 +48,7 @@ LAB_14042b1bb:
   14042B204  4883C428             ADD RSP,0x28
   14042B208  E9E379FEFF           JMP 0x140412bf0
 
-; 14042B210  d2i_RSAPublicKey  (line unknown)
+; 14042B210  FUN_14042b210  (line unknown)
   14042B210  B828000000           MOV EAX,0x28
   14042B215  E8F6FDF7FF           CALL 0x1403ab010
   14042B21A  482BE0               SUB RSP,RAX
@@ -56,7 +56,7 @@ LAB_14042b1bb:
   14042B224  4883C428             ADD RSP,0x28
   14042B228  E983F5FDFF           JMP 0x14040a7b0
 
-; 14042B230  RSAPrivateKey_dup  (line unknown)
+; 14042B230  FUN_14042b230  (line unknown)
   14042B230  B828000000           MOV EAX,0x28
   14042B235  E8D6FDF7FF           CALL 0x1403ab010
   14042B23A  482BE0               SUB RSP,RAX

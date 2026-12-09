@@ -2,17 +2,23 @@
 
 // 1403C0DF0  _ValidateImageBase  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/pesect.c:38)
 
-int __cdecl _ValidateImageBase(uchar *param_1)
+/* Library Function - Single Match
+    _ValidateImageBase
+   
+   Library: Visual Studio 2012 Release */
+
+BOOL __cdecl _ValidateImageBase(PBYTE pImageBase)
 
 {
   uint uVar1;
   
-  if (*(short *)param_1 != 0x5a4d) {
+  if (*(short *)pImageBase != 0x5a4d) {
     return 0;
   }
   uVar1 = 0;
-  if (*(int *)(param_1 + *(int *)(param_1 + 0x3c)) == 0x4550) {
-    uVar1 = (uint)((short)*(int *)((longlong)(param_1 + *(int *)(param_1 + 0x3c)) + 0x18) == 0x20b);
+  if (*(int *)(pImageBase + *(int *)(pImageBase + 0x3c)) == 0x4550) {
+    uVar1 = (uint)((short)*(int *)((longlong)(pImageBase + *(int *)(pImageBase + 0x3c)) + 0x18) ==
+                  0x20b);
   }
   return uVar1;
 }
@@ -20,47 +26,57 @@ int __cdecl _ValidateImageBase(uchar *param_1)
 
 // 1403C0D50  _FindPESection  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/pesect.c:86)
 
-_IMAGE_SECTION_HEADER * __cdecl _FindPESection(uchar *param_1,ulong64 param_2)
+/* Library Function - Single Match
+    _FindPESection
+   
+   Libraries: Visual Studio 2012 Release, Visual Studio 2019 Release */
+
+PIMAGE_SECTION_HEADER __cdecl _FindPESection(PBYTE pImageBase,DWORD_PTR rva)
 
 {
   int iVar1;
-  _IMAGE_SECTION_HEADER *p_Var2;
+  PIMAGE_SECTION_HEADER p_Var2;
   uint uVar3;
   
-  iVar1 = *(int *)(param_1 + 0x3c);
+  iVar1 = *(int *)(pImageBase + 0x3c);
   uVar3 = 0;
-  p_Var2 = (_IMAGE_SECTION_HEADER *)
-           (param_1 +
-           (ulonglong)*(ushort *)(param_1 + (longlong)iVar1 + 0x14) + 0x18 + (longlong)iVar1);
-  if (*(ushort *)(param_1 + (longlong)iVar1 + 6) != 0) {
+  p_Var2 = (PIMAGE_SECTION_HEADER)
+           (pImageBase +
+           (ulonglong)*(ushort *)(pImageBase + (longlong)iVar1 + 0x14) + 0x18 + (longlong)iVar1);
+  if (*(ushort *)(pImageBase + (longlong)iVar1 + 6) != 0) {
     do {
-      if ((p_Var2->VirtualAddress <= param_2) &&
-         (param_2 < (p_Var2->Misc).PhysicalAddress + p_Var2->VirtualAddress)) {
+      if ((p_Var2->VirtualAddress <= rva) &&
+         (rva < (p_Var2->Misc).PhysicalAddress + p_Var2->VirtualAddress)) {
         return p_Var2;
       }
       uVar3 = uVar3 + 1;
       p_Var2 = p_Var2 + 1;
-    } while (uVar3 < *(ushort *)(param_1 + (longlong)iVar1 + 6));
+    } while (uVar3 < *(ushort *)(pImageBase + (longlong)iVar1 + 6));
   }
-  return (_IMAGE_SECTION_HEADER *)0x0;
+  return (PIMAGE_SECTION_HEADER)0x0;
 }
 
 
 // 1403C0DA0  _IsNonwritableInCurrentImage  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/pesect.c:143)
 
-int __cdecl _IsNonwritableInCurrentImage(uchar *param_1)
+/* Library Function - Single Match
+    _IsNonwritableInCurrentImage
+   
+   Library: Visual Studio 2012 Release */
+
+BOOL __cdecl _IsNonwritableInCurrentImage(PBYTE pTarget)
 
 {
-  int iVar1;
+  BOOL BVar1;
   uint uVar2;
-  _IMAGE_SECTION_HEADER *p_Var3;
+  PIMAGE_SECTION_HEADER p_Var3;
   
-  iVar1 = _ValidateImageBase((uchar *)&IMAGE_DOS_HEADER_140000000);
+  BVar1 = _ValidateImageBase((PBYTE)&IMAGE_DOS_HEADER_140000000);
   uVar2 = 0;
-  if (iVar1 != 0) {
-    p_Var3 = _FindPESection((uchar *)&IMAGE_DOS_HEADER_140000000,(ulong64)(param_1 + -0x140000000));
+  if (BVar1 != 0) {
+    p_Var3 = _FindPESection((PBYTE)&IMAGE_DOS_HEADER_140000000,(DWORD_PTR)(pTarget + -0x140000000));
     uVar2 = 0;
-    if (p_Var3 != (_IMAGE_SECTION_HEADER *)0x0) {
+    if (p_Var3 != (PIMAGE_SECTION_HEADER)0x0) {
       uVar2 = ~(p_Var3->Characteristics >> 0x1f) & 1;
     }
   }
@@ -68,9 +84,9 @@ int __cdecl _IsNonwritableInCurrentImage(uchar *param_1)
 }
 
 
-// 140481060  _IsNonwritableInCurrentImage$filt$0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/pesect.c:181)
+// 140481060  FUN_140481060  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/pesect.c:181)
 
-bool _IsNonwritableInCurrentImage_filt_0(undefined8 *param_1)
+bool FUN_140481060(undefined8 *param_1)
 
 {
   return *(int *)*param_1 == -0x3ffffffb;

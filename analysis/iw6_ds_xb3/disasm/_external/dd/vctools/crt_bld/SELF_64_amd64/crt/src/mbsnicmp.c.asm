@@ -129,6 +129,6 @@ LAB_1403d4955:
   1403D4968  5F                   POP RDI
   1403D4969  C3                   RET
 
-; 1403D47E0  _mbsnicmp  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/mbsnicmp.c:118)
+; 1403D47E0  FUN_1403d47e0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/mbsnicmp.c:118)
   1403D47E0  4533C9               XOR R9D,R9D
   1403D47E3  E900000000           JMP 0x1403d47e8

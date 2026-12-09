@@ -37,7 +37,7 @@ LAB_1403acfd5:
   1403ACFD9  5B                   POP RBX
   1403ACFDA  C3                   RET
 
-; 140480BD8  getenv$fin$0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/getenv.c:85)
+; 140480BD8  FUN_140480bd8  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/getenv.c:85)
   140480BD8  4055                 PUSH RBP
   140480BDA  4883EC20             SUB RSP,0x20
   140480BDE  488BEA               MOV RBP,RDX
@@ -190,7 +190,7 @@ LAB_1403aceaf:
   1403ACEC7  415F                 POP R15
   1403ACEC9  C3                   RET
 
-; 140480BBF  _dupenv_s$fin$0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/getenv.c:314)
+; 140480BBF  FUN_140480bbf  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/getenv.c:314)
   140480BBF  4055                 PUSH RBP
   140480BC1  4883EC30             SUB RSP,0x30
   140480BC5  488BEA               MOV RBP,RDX

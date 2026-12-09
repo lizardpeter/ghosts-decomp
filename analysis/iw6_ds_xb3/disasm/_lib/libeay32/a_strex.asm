@@ -960,7 +960,7 @@ LAB_1403f4e19:
   1403F4E38  5B                   POP RBX
   1403F4E39  C3                   RET
 
-; 1403F4E40  X509_NAME_print_ex  (line unknown)
+; 1403F4E40  FUN_1403f4e40  (line unknown)
   1403F4E40  B838000000           MOV EAX,0x38
   1403F4E45  E8C661FBFF           CALL 0x1403ab010
   1403F4E4A  482BE0               SUB RSP,RAX
@@ -978,7 +978,7 @@ LAB_1403f4e5b:
   1403F4E75  4883C438             ADD RSP,0x38
   1403F4E79  C3                   RET
 
-; 1403F4E80  ASN1_STRING_to_UTF8  (line unknown)
+; 1403F4E80  FUN_1403f4e80  (line unknown)
   1403F4E80  4053                 PUSH RBX
   1403F4E82  B850000000           MOV EAX,0x50
   1403F4E87  E88461FBFF           CALL 0x1403ab010

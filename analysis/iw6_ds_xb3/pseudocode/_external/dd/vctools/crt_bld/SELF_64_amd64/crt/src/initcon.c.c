@@ -2,21 +2,26 @@
 
 // 1403D498C  __initconout  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/initcon.c:53)
 
+/* Library Function - Single Match
+    __initconout
+   
+   Libraries: Visual Studio 2010 Release, Visual Studio 2012 Release */
+
 void __cdecl __initconout(void)
 
 {
-  _confh = (long64)CreateFileW(L"CONOUT$",0x40000000,3,(LPSECURITY_ATTRIBUTES)0x0,3,0,(HANDLE)0x0);
+  DAT_1405f52e8 = CreateFileW(L"CONOUT$",0x40000000,3,(LPSECURITY_ATTRIBUTES)0x0,3,0,(HANDLE)0x0);
   return;
 }
 
 
-// 1403D496C  __termconout  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/initcon.c:83)
+// 1403D496C  FUN_1403d496c  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/initcon.c:83)
 
-void __cdecl __termconout(void)
+void FUN_1403d496c(void)
 
 {
-  if (1 < _confh + 2U) {
-    CloseHandle((HANDLE)_confh);
+  if (1 < (longlong)DAT_1405f52e8 + 2U) {
+    CloseHandle(DAT_1405f52e8);
   }
   return;
 }

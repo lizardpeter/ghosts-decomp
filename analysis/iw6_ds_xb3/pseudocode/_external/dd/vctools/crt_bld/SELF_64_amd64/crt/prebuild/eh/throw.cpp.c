@@ -2,25 +2,30 @@
 
 // 1403B75D8  _CxxThrowException  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/throw.cpp:76)
 
-void __cdecl _CxxThrowException(void *param_1,_s__ThrowInfo *param_2)
+/* Library Function - Single Match
+    _CxxThrowException
+   
+   Library: Visual Studio 2012 Release */
+
+void __stdcall _CxxThrowException(void *pExceptionObject,ThrowInfo *pThrowInfo)
 
 {
   PVOID local_res8;
   ULONG_PTR local_28;
   void *local_20;
-  _s__ThrowInfo *local_18;
-  void *local_10;
+  ThrowInfo *local_18;
+  PVOID local_10;
   
   local_28 = 0x19930520;
-  local_10 = (void *)0x0;
-  if ((param_2 != (_s__ThrowInfo *)0x0) && ((param_2->attributes & 0x10) != 0)) {
-    param_2 = *(_s__ThrowInfo **)(*(longlong *)(*(longlong *)param_1 + -8) + 0x30);
+  local_10 = (PVOID)0x0;
+  if ((pThrowInfo != (ThrowInfo *)0x0) && ((pThrowInfo->attributes & 0x10) != 0)) {
+    pThrowInfo = *(ThrowInfo **)(*(longlong *)(*(longlong *)pExceptionObject + -8) + 0x30);
   }
-  local_20 = param_1;
-  local_18 = param_2;
-  local_res8 = RtlPcToFileHeader(param_2,&local_res8);
-  if (param_2 != (_s__ThrowInfo *)0x0) {
-    if ((param_2->attributes & 8) == 0) {
+  local_20 = pExceptionObject;
+  local_18 = pThrowInfo;
+  local_res8 = RtlPcToFileHeader(pThrowInfo,&local_res8);
+  if (pThrowInfo != (ThrowInfo *)0x0) {
+    if ((pThrowInfo->attributes & 8) == 0) {
       if (local_res8 == (PVOID)0x0) {
         local_28._0_4_ = 0x1994000;
       }

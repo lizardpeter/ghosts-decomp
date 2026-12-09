@@ -2,35 +2,41 @@
 
 // 1403CB04C  _setargv  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/stdargv.c:88)
 
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* Library Function - Single Match
+    _setargv
+   
+   Library: Visual Studio 2012 Release */
+
 int __cdecl _setargv(void)
 
 {
-  ulonglong uVar1;
-  char **ppcVar2;
-  ulonglong uVar3;
-  char *pcVar4;
-  ulonglong uVar5;
+  ulonglong _Size;
+  void *pvVar1;
+  ulonglong uVar2;
+  char *pcVar3;
+  ulonglong uVar4;
   int local_res8 [2];
   int local_res10 [2];
   
-  if (__mbctype_initialized == 0) {
+  if (DAT_14589cf98 == 0) {
     __initmbctable();
   }
-  _pgmname[0x104] = '\0';
-  GetModuleFileNameA((HMODULE)0x0,_pgmname,0x104);
-  _pgmptr = _pgmname;
-  if ((_acmdln == (char *)0x0) || (pcVar4 = _acmdln, *_acmdln == '\0')) {
-    pcVar4 = _pgmname;
+  DAT_145897e14 = 0;
+  GetModuleFileNameA((HMODULE)0x0,&DAT_145897d10,0x104);
+  _DAT_1458969e8 = &DAT_145897d10;
+  if ((DAT_14589bf48 == (char *)0x0) || (pcVar3 = DAT_14589bf48, *DAT_14589bf48 == '\0')) {
+    pcVar3 = &DAT_145897d10;
   }
-  parse_cmdline(pcVar4,(char **)0x0,(char *)0x0,local_res8,local_res10);
-  uVar5 = (ulonglong)local_res8[0];
-  if ((((uVar5 < 0x1fffffffffffffff) &&
-       (uVar3 = (ulonglong)local_res10[0], uVar3 != 0xffffffffffffffff)) &&
-      (uVar1 = uVar3 + uVar5 * 8, uVar3 <= uVar1)) &&
-     (ppcVar2 = _malloc_crt(uVar1), ppcVar2 != (char **)0x0)) {
-    parse_cmdline(pcVar4,ppcVar2,(char *)(ppcVar2 + uVar5),local_res8,local_res10);
-    __argc = local_res8[0] + -1;
-    __argv = ppcVar2;
+  parse_cmdline(pcVar3,0,0,local_res8,local_res10);
+  uVar4 = (ulonglong)local_res8[0];
+  if ((((uVar4 < 0x1fffffffffffffff) &&
+       (uVar2 = (ulonglong)local_res10[0], uVar2 != 0xffffffffffffffff)) &&
+      (_Size = uVar2 + uVar4 * 8, uVar2 <= _Size)) &&
+     (pvVar1 = _malloc_crt(_Size), pvVar1 != (void *)0x0)) {
+    parse_cmdline(pcVar3,pvVar1,(void *)((longlong)pvVar1 + uVar4 * 8),local_res8,local_res10);
+    _DAT_1458969c4 = local_res8[0] + -1;
+    _DAT_1458969c8 = pvVar1;
     return 0;
   }
   return -1;
@@ -39,7 +45,12 @@ int __cdecl _setargv(void)
 
 // 1403CB140  parse_cmdline  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/stdargv.c:221)
 
-void __cdecl parse_cmdline(char *param_1,char **param_2,char *param_3,int *param_4,int *param_5)
+/* Library Function - Single Match
+    parse_cmdline
+   
+   Library: Visual Studio 2012 Release */
+
+void parse_cmdline(byte *param_1,undefined8 *param_2,byte *param_3,int *param_4,int *param_5)
 
 {
   bool bVar1;
@@ -52,7 +63,7 @@ void __cdecl parse_cmdline(char *param_1,char **param_2,char *param_3,int *param
   
   *param_5 = 0;
   *param_4 = 1;
-  if (param_2 != (char **)0x0) {
+  if (param_2 != (undefined8 *)0x0) {
     *param_2 = param_3;
     param_2 = param_2 + 1;
   }
@@ -61,33 +72,33 @@ void __cdecl parse_cmdline(char *param_1,char **param_2,char *param_3,int *param
     if (*param_1 == 0x22) {
       bVar2 = !bVar2;
       bVar7 = 0x22;
-      pbVar5 = (byte *)(param_1 + 1);
+      pbVar5 = param_1 + 1;
     }
     else {
       *param_5 = *param_5 + 1;
-      if ((byte *)param_3 != (byte *)0x0) {
+      if (param_3 != (byte *)0x0) {
         *param_3 = *param_1;
         param_3 = param_3 + 1;
       }
       bVar7 = *param_1;
-      pbVar5 = (byte *)(param_1 + 1);
+      pbVar5 = param_1 + 1;
       iVar3 = _ismbblead((uint)bVar7);
       if (iVar3 != 0) {
         *param_5 = *param_5 + 1;
-        if ((byte *)param_3 != (byte *)0x0) {
+        if (param_3 != (byte *)0x0) {
           *param_3 = *pbVar5;
           param_3 = param_3 + 1;
         }
-        pbVar5 = (byte *)(param_1 + 2);
+        pbVar5 = param_1 + 2;
       }
       if (bVar7 == 0) {
         pbVar5 = pbVar5 + -1;
         goto LAB_1403cb1f2;
       }
     }
-    param_1 = (char *)pbVar5;
+    param_1 = pbVar5;
   } while ((bVar2) || ((bVar7 != 0x20 && (bVar7 != 9))));
-  if ((byte *)param_3 != (byte *)0x0) {
+  if (param_3 != (byte *)0x0) {
     param_3[-1] = 0;
   }
 LAB_1403cb1f2:
@@ -96,7 +107,7 @@ LAB_1403cb1f2:
     for (; (*pbVar6 == 0x20 || (*pbVar6 == 9)); pbVar6 = pbVar6 + 1) {
     }
     if (*pbVar6 == 0) break;
-    if (param_2 != (char **)0x0) {
+    if (param_2 != (undefined8 *)0x0) {
       *param_2 = param_3;
       param_2 = param_2 + 1;
     }
@@ -118,7 +129,7 @@ LAB_1403cb1f2:
       }
       while (uVar4 != 0) {
         uVar4 = uVar4 - 1;
-        if ((byte *)param_3 != (byte *)0x0) {
+        if (param_3 != (byte *)0x0) {
           *param_3 = 0x5c;
           param_3 = param_3 + 1;
         }
@@ -128,7 +139,7 @@ LAB_1403cb1f2:
       if ((bVar7 == 0) || ((!bVar2 && ((bVar7 == 0x20 || (bVar7 == 9)))))) break;
       if (bVar1) {
         iVar3 = _ismbblead((int)(char)bVar7);
-        if ((byte *)param_3 == (byte *)0x0) {
+        if (param_3 == (byte *)0x0) {
           if (iVar3 != 0) {
             pbVar5 = pbVar5 + 1;
             *param_5 = *param_5 + 1;
@@ -149,14 +160,14 @@ LAB_1403cb1f2:
       }
       pbVar6 = pbVar5 + 1;
     }
-    if ((byte *)param_3 != (byte *)0x0) {
+    if (param_3 != (byte *)0x0) {
       *param_3 = 0;
       param_3 = param_3 + 1;
     }
     *param_5 = *param_5 + 1;
   }
-  if (param_2 != (char **)0x0) {
-    *param_2 = (char *)0x0;
+  if (param_2 != (undefined8 *)0x0) {
+    *param_2 = 0;
   }
   *param_4 = *param_4 + 1;
   return;

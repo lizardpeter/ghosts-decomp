@@ -105,7 +105,7 @@ LAB_140473d2c:
   140473E2F  5F                   POP RDI
   140473E30  C3                   RET
 
-; 140473E40  EVP_idea_cbc  (line unknown)
+; 140473E40  FUN_140473e40  (line unknown)
   140473E40  488D0529041000       LEA RAX,[0x140574270]
   140473E47  C3                   RET
 

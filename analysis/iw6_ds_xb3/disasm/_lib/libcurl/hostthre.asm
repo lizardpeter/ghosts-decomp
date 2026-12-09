@@ -202,7 +202,7 @@ LAB_1403e3f3b:
   1403E3F5A  5F                   POP RDI
   1403E3F5B  C3                   RET
 
-; 1403E3F60  Curl_destroy_thread_data  (line unknown)
+; 1403E3F60  FUN_1403e3f60  (line unknown)
   1403E3F60  48895C2410           MOV qword ptr [RSP + 0x10],RBX
   1403E3F65  57                   PUSH RDI
   1403E3F66  4883EC20             SUB RSP,0x20
@@ -419,7 +419,7 @@ LAB_1403e423f:
   1403E4251  5F                   POP RDI
   1403E4252  C3                   RET
 
-; 1403E4260  Curl_wait_for_resolv  (line unknown)
+; 1403E4260  FUN_1403e4260  (line unknown)
   1403E4260  48895C2408           MOV qword ptr [RSP + 0x8],RBX
   1403E4265  48896C2410           MOV qword ptr [RSP + 0x10],RBP
   1403E426A  4889742418           MOV qword ptr [RSP + 0x18],RSI
@@ -545,7 +545,7 @@ LAB_1403e4424:
   1403E443B  5F                   POP RDI
   1403E443C  C3                   RET
 
-; 1403E4440  Curl_is_resolved  (line unknown)
+; 1403E4440  FUN_1403e4440  (line unknown)
   1403E4440  48895C2408           MOV qword ptr [RSP + 0x8],RBX
   1403E4445  4889742410           MOV qword ptr [RSP + 0x10],RSI
   1403E444A  57                   PUSH RDI
@@ -585,7 +585,7 @@ LAB_1403e44bf:
   1403E44CF  5F                   POP RDI
   1403E44D0  C3                   RET
 
-; 1403E44E0  Curl_resolv_getsock  (line unknown)
+; 1403E44E0  FUN_1403e44e0  (line unknown)
   1403E44E0  488B81F0030000       MOV RAX,qword ptr [RCX + 0x3f0]
   1403E44E7  4885C0               TEST RAX,RAX
   1403E44EA  7418                 JZ 0x1403e4504
@@ -601,7 +601,7 @@ LAB_1403e4504:
   1403E4504  33C0                 XOR EAX,EAX
   1403E4506  C3                   RET
 
-; 1403E4510  Curl_getaddrinfo  (line unknown)
+; 1403E4510  FUN_1403e4510  (line unknown)
   1403E4510  48895C2410           MOV qword ptr [RSP + 0x10],RBX
   1403E4515  48896C2418           MOV qword ptr [RSP + 0x18],RBP
   1403E451A  56                   PUSH RSI

@@ -21,7 +21,7 @@
   1403F9A0D  4883C428             ADD RSP,0x28
   1403F9A11  48FF2550BA1F00       JMP qword ptr [0x1405f5468]
 
-; 1403F9A20  CRYPTO_free_locked  (line unknown)
+; 1403F9A20  FUN_1403f9a20  (line unknown)
   1403F9A20  4053                 PUSH RBX
   1403F9A22  B820000000           MOV EAX,0x20
   1403F9A27  E8E415FBFF           CALL 0x1403ab010
@@ -46,7 +46,7 @@ LAB_1403f9a61:
   1403F9A65  5B                   POP RBX
   1403F9A66  C3                   RET
 
-; 1403F9A70  CRYPTO_malloc  (line unknown)
+; 1403F9A70  FUN_1403f9a70  (line unknown)
   1403F9A70  48896C2410           MOV qword ptr [RSP + 0x10],RBP
   1403F9A75  4889742418           MOV qword ptr [RSP + 0x18],RSI
   1403F9A7A  57                   PUSH RDI
@@ -108,7 +108,7 @@ LAB_1403f9b1d:
   1403F9B33  5F                   POP RDI
   1403F9B34  C3                   RET
 
-; 1403F9B40  CRYPTO_realloc  (line unknown)
+; 1403F9B40  FUN_1403f9b40  (line unknown)
   1403F9B40  48895C2408           MOV qword ptr [RSP + 0x8],RBX
   1403F9B45  48896C2410           MOV qword ptr [RSP + 0x10],RBP
   1403F9B4A  4889742418           MOV qword ptr [RSP + 0x18],RSI
@@ -201,7 +201,7 @@ LAB_1403f9c50:
   1403F9C68  415C                 POP R12
   1403F9C6A  C3                   RET
 
-; 1403F9C70  CRYPTO_realloc_clean  (line unknown)
+; 1403F9C70  FUN_1403f9c70  (line unknown)
   1403F9C70  48895C2410           MOV qword ptr [RSP + 0x10],RBX
   1403F9C75  48896C2418           MOV qword ptr [RSP + 0x18],RBP
   1403F9C7A  4889742420           MOV qword ptr [RSP + 0x20],RSI
@@ -320,7 +320,7 @@ LAB_1403f9dd0:
   1403F9DE7  5F                   POP RDI
   1403F9DE8  C3                   RET
 
-; 1403F9DF0  CRYPTO_free  (line unknown)
+; 1403F9DF0  FUN_1403f9df0  (line unknown)
   1403F9DF0  4053                 PUSH RBX
   1403F9DF2  B820000000           MOV EAX,0x20
   1403F9DF7  E81412FBFF           CALL 0x1403ab010
@@ -345,7 +345,7 @@ LAB_1403f9e31:
   1403F9E35  5B                   POP RBX
   1403F9E36  C3                   RET
 
-; 1403F9E40  CRYPTO_push_info_  (line unknown)
+; 1403F9E40  FUN_1403f9e40  (line unknown)
   1403F9E40  B828000000           MOV EAX,0x28
   1403F9E45  E8C611FBFF           CALL 0x1403ab010
   1403F9E4A  482BE0               SUB RSP,RAX
@@ -359,7 +359,7 @@ LAB_1403f9e60:
   1403F9E65  4883C428             ADD RSP,0x28
   1403F9E69  C3                   RET
 
-; 1403F9E70  CRYPTO_pop_info  (line unknown)
+; 1403F9E70  FUN_1403f9e70  (line unknown)
   1403F9E70  B828000000           MOV EAX,0x28
   1403F9E75  E89611FBFF           CALL 0x1403ab010
   1403F9E7A  482BE0               SUB RSP,RAX

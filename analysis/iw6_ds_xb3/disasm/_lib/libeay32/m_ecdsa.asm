@@ -8,6 +8,6 @@
   1404734D1  4883C428             ADD RSP,0x28
   1404734D5  E95675FAFF           JMP 0x14041aa30
 
-; 1404734E0  EVP_ecdsa  (line unknown)
+; 1404734E0  FUN_1404734e0  (line unknown)
   1404734E0  488D05B9021000       LEA RAX,[0x1405737a0]
   1404734E7  C3                   RET

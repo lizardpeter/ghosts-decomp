@@ -237,7 +237,7 @@ LAB_1404741d2:
   140474259  5F                   POP RDI
   14047425A  C3                   RET
 
-; 140474260  EVP_des_ede3_cbc  (line unknown)
+; 140474260  FUN_140474260  (line unknown)
   140474260  488D0509031000       LEA RAX,[0x140574570]
   140474267  C3                   RET
 

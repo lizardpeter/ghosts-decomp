@@ -166,12 +166,7 @@ LAB_1403ba4a3:
   1403BA4BA  5F                   POP RDI
   1403BA4BB  C3                   RET
 
-; 1403B92CC  ~bad_exception  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/stdhpp/exception:356)
-  1403B92CC  488D05A5D81700       LEA RAX,[0x140536b78]
-  1403B92D3  488901               MOV qword ptr [RCX],RAX
-  1403B92D6  E9D5E1FFFF           JMP 0x1403b74b0
-
-; 1403B93DC  FindHandler  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/frame.cpp:480)
+; 1403B93DC  FUN_1403b93dc  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/frame.cpp:480)
   1403B93DC  48895C2410           MOV qword ptr [RSP + 0x10],RBX
   1403B93E1  4C89442418           MOV qword ptr [RSP + 0x18],R8
   1403B93E6  55                   PUSH RBP
@@ -793,7 +788,7 @@ LAB_1403ba5bf:
   1403BA5D7  415E                 POP R14
   1403BA5D9  C3                   RET
 
-; 1403BA0B0  __FrameUnwindFilter  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/frame.cpp:946)
+; 1403BA0B0  FUN_1403ba0b0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/frame.cpp:946)
   1403BA0B0  4883EC28             SUB RSP,0x28
   1403BA0B4  488B01               MOV RAX,qword ptr [RCX]
   1403BA0B7  8138524343E0         CMP dword ptr [RAX],0xe0434352
@@ -939,7 +934,7 @@ LAB_1403ba275:
   1403BA294  5B                   POP RBX
   1403BA295  C3                   RET
 
-; 140480F72  __FrameUnwindToState$filt$0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/frame.cpp:1068)
+; 140480F72  FUN_140480f72  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/frame.cpp:1068)
   140480F72  4055                 PUSH RBP
   140480F74  4883EC20             SUB RSP,0x20
   140480F78  488BEA               MOV RBP,RDX
@@ -949,7 +944,7 @@ LAB_1403ba275:
   140480F85  5D                   POP RBP
   140480F86  C3                   RET
 
-; 140480F88  __FrameUnwindToState$fin$1  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/frame.cpp:1074)
+; 140480F88  FUN_140480f88  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/frame.cpp:1074)
   140480F88  4055                 PUSH RBP
   140480F8A  4883EC20             SUB RSP,0x20
   140480F8E  488BEA               MOV RBP,RDX
@@ -1116,7 +1111,7 @@ LAB_1403ba06d:
   1403BA0AD  5B                   POP RBX
   1403BA0AE  C3                   RET
 
-; 140480DE8  __CxxCallCatchBlock$filt$0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/frame.cpp:1267)
+; 140480DE8  FUN_140480de8  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/frame.cpp:1267)
   140480DE8  4055                 PUSH RBP
   140480DEA  4883EC20             SUB RSP,0x20
   140480DEE  488BEA               MOV RBP,RDX
@@ -1181,7 +1176,7 @@ LAB_140480ed2:
   140480ED9  5D                   POP RBP
   140480EDA  C3                   RET
 
-; 140480EDC  __CxxCallCatchBlock$fin$1  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/frame.cpp:1282)
+; 140480EDC  FUN_140480edc  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/frame.cpp:1282)
   140480EDC  4053                 PUSH RBX
   140480EDE  55                   PUSH RBP
   140480EDF  4883EC28             SUB RSP,0x28
@@ -1375,6 +1370,7 @@ LAB_1403b9e60:
   1403B9E7B  EB06                 JMP 0x1403b9e83
 LAB_1403b9e7d:
   1403B9E7D  E88A080000           CALL 0x1403ba70c
+  1403B9E82  90                   NOP
 LAB_1403b9e83:
   1403B9E83  8BC7                 MOV EAX,EDI
   1403B9E85  EB08                 JMP 0x1403b9e8f
@@ -1491,7 +1487,7 @@ LAB_1403b92a1:
 LAB_1403b92a5:
   1403B92A5  C3                   RET
 
-; 140480F5A  __DestructExceptionObject$filt$0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/frame.cpp:1726)
+; 140480F5A  FUN_140480f5a  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/frame.cpp:1726)
   140480F5A  4055                 PUSH RBP
   140480F5C  4883EC20             SUB RSP,0x20
   140480F60  488BEA               MOV RBP,RDX
@@ -1516,7 +1512,7 @@ LAB_1403b92a5:
 LAB_1403b9bf2:
   1403B9BF2  C3                   RET
 
-; 1403B9AF8  IsInExceptionSpec  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/frame.cpp:2100)
+; 1403B9AF8  FUN_1403b9af8  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/frame.cpp:2100)
   1403B9AF8  48895C2408           MOV qword ptr [RSP + 0x8],RBX
   1403B9AFD  48896C2410           MOV qword ptr [RSP + 0x10],RBP
   1403B9B02  4889742418           MOV qword ptr [RSP + 0x18],RSI
@@ -1589,8 +1585,9 @@ LAB_1403b9ba4:
   1403B9BC3  C3                   RET
 LAB_1403b9bc4:
   1403B9BC4  E8430B0000           CALL 0x1403ba70c
+  1403B9BC9  E85E0B0000           CALL 0x1403ba72c
 
-; 1403B92A8  bad_exception  (line unknown)
+; 1403B92A8  FUN_1403b92a8  (line unknown)
   1403B92A8  4053                 PUSH RBX
   1403B92AA  4883EC20             SUB RSP,0x20
   1403B92AE  488BD9               MOV RBX,RCX
@@ -1602,7 +1599,7 @@ LAB_1403b9bc4:
   1403B92C7  5B                   POP RBX
   1403B92C8  C3                   RET
 
-; 1403B92DC  `scalar_deleting_destructor'  (line unknown)
+; 1403B92DC  FUN_1403b92dc  (line unknown)
   1403B92DC  48895C2408           MOV qword ptr [RSP + 0x8],RBX
   1403B92E1  57                   PUSH RDI
   1403B92E2  4883EC20             SUB RSP,0x20

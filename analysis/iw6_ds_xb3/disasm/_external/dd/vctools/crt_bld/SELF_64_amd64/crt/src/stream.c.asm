@@ -87,7 +87,7 @@ LAB_1403c2dfe:
   1403C2E19  5F                   POP RDI
   1403C2E1A  C3                   RET
 
-; 1404810CD  _fcloseall$fin$0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/closeall.c:69)
+; 1404810CD  FUN_1404810cd  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/closeall.c:69)
   1404810CD  4055                 PUSH RBP
   1404810CF  4883EC20             SUB RSP,0x20
   1404810D3  488BEA               MOV RBP,RDX

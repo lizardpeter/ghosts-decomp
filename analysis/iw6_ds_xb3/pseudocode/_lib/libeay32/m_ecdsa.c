@@ -7,14 +7,14 @@
 void FUN_1404734c0(longlong param_1)
 
 {
-  SHA1_Init(*(undefined8 *)(param_1 + 0x18));
+  FUN_14041aa30(*(undefined8 *)(param_1 + 0x18));
   return;
 }
 
 
-// 1404734E0  EVP_ecdsa  (line unknown)
+// 1404734E0  FUN_1404734e0  (line unknown)
 
-undefined * EVP_ecdsa(void)
+undefined * FUN_1404734e0(void)
 
 {
   return &DAT_1405737a0;

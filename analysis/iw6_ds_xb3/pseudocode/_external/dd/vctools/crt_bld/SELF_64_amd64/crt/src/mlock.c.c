@@ -2,25 +2,31 @@
 
 // 1403C073C  _mtinitlocks  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/mlock.c:137)
 
+/* Library Function - Single Match
+    _mtinitlocks
+   
+   Library: Visual Studio 2012 Release */
+
 int __cdecl _mtinitlocks(void)
 
 {
   longlong lVar1;
-  <unnamed_tag_000112F3> *p<Var2;
+  undefined8 *puVar2;
   int iVar3;
   longlong lVar4;
   
   iVar3 = 0;
-  p<Var2 = _locktable;
+  puVar2 = &DAT_1405f44d0;
   lVar4 = 0x24;
   do {
-    if (p<Var2->kind == lkPrealloc) {
+    if (*(int *)(puVar2 + 1) == 1) {
       lVar1 = (longlong)iVar3;
       iVar3 = iVar3 + 1;
-      p<Var2->lock = lclcritsects + lVar1;
-      InitializeCriticalSectionAndSpinCount((LPCRITICAL_SECTION)(lclcritsects + lVar1),4000);
+      *puVar2 = (LPCRITICAL_SECTION)(&DAT_1458977b0 + lVar1 * 0x28);
+      InitializeCriticalSectionAndSpinCount
+                ((LPCRITICAL_SECTION)(&DAT_1458977b0 + lVar1 * 0x28),4000);
     }
-    p<Var2 = p<Var2 + 1;
+    puVar2 = puVar2 + 2;
     lVar4 = lVar4 + -1;
   } while (lVar4 != 0);
   return 1;
@@ -29,35 +35,39 @@ int __cdecl _mtinitlocks(void)
 
 // 1403C05F8  _mtdeletelocks  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/mlock.c:183)
 
+/* Library Function - Single Match
+    _mtdeletelocks
+   
+   Library: Visual Studio 2012 Release */
+
 void __cdecl _mtdeletelocks(void)
 
 {
-  _RTL_CRITICAL_SECTION *lpCriticalSection;
-  <unnamed_tag_000112F3> *p<Var1;
-  <unnamed_tag_000112F1> *p<Var2;
+  LPCRITICAL_SECTION lpCriticalSection;
+  undefined8 *puVar1;
+  int *piVar2;
   longlong lVar3;
   longlong lVar4;
   
   lVar4 = 0x24;
-  p<Var1 = _locktable;
+  puVar1 = &DAT_1405f44d0;
   lVar3 = 0x24;
   do {
-    lpCriticalSection = p<Var1->lock;
-    if ((lpCriticalSection != (_RTL_CRITICAL_SECTION *)0x0) && (p<Var1->kind != lkPrealloc)) {
-      DeleteCriticalSection((LPCRITICAL_SECTION)lpCriticalSection);
+    lpCriticalSection = (LPCRITICAL_SECTION)*puVar1;
+    if ((lpCriticalSection != (LPCRITICAL_SECTION)0x0) && (*(int *)(puVar1 + 1) != 1)) {
+      DeleteCriticalSection(lpCriticalSection);
       free(lpCriticalSection);
-      p<Var1->lock = (_RTL_CRITICAL_SECTION *)0x0;
+      *puVar1 = 0;
     }
-    p<Var1 = p<Var1 + 1;
+    puVar1 = puVar1 + 2;
     lVar3 = lVar3 + -1;
   } while (lVar3 != 0);
-  p<Var2 = &_locktable[0].kind;
+  piVar2 = &DAT_1405f44d8;
   do {
-    if ((((<unnamed_tag_000112F3> *)(p<Var2 + -2))->lock != (_RTL_CRITICAL_SECTION *)0x0) &&
-       (*p<Var2 == lkPrealloc)) {
-      DeleteCriticalSection((LPCRITICAL_SECTION)((<unnamed_tag_000112F3> *)(p<Var2 + -2))->lock);
+    if ((*(LPCRITICAL_SECTION *)(piVar2 + -2) != (LPCRITICAL_SECTION)0x0) && (*piVar2 == 1)) {
+      DeleteCriticalSection(*(LPCRITICAL_SECTION *)(piVar2 + -2));
     }
-    p<Var2 = p<Var2 + 4;
+    piVar2 = piVar2 + 4;
     lVar4 = lVar4 + -1;
   } while (lVar4 != 0);
   return;
@@ -66,80 +76,90 @@ void __cdecl _mtdeletelocks(void)
 
 // 1403C0680  _mtinitlocknum  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/mlock.c:254)
 
-int __cdecl _mtinitlocknum(int param_1)
+/* Library Function - Single Match
+    _mtinitlocknum
+   
+   Library: Visual Studio 2012 Release */
+
+int __cdecl _mtinitlocknum(int _LockNum)
 
 {
-  _RTL_CRITICAL_SECTION *lpCriticalSection;
-  int *piVar1;
+  LPCRITICAL_SECTION lpCriticalSection;
+  ulong *puVar1;
+  longlong lVar2;
   
-  if (_crtheap == (void *)0x0) {
+  lVar2 = (longlong)_LockNum;
+  if (DAT_145897a30 == 0) {
     _FF_MSGBANNER();
-    _NMSG_WRITE(0x1e);
-                    /* WARNING: Subroutine does not return */
+    FUN_1403bfe2c(0x1e);
     __crtExitProcess(0xff);
   }
-  if (_locktable[param_1].lock == (_RTL_CRITICAL_SECTION *)0x0) {
+  if ((&DAT_1405f44d0)[lVar2 * 2] == 0) {
     lpCriticalSection = _malloc_crt(0x28);
-    if (lpCriticalSection == (_RTL_CRITICAL_SECTION *)0x0) {
-      piVar1 = _errno();
-      *piVar1 = 0xc;
+    if (lpCriticalSection == (LPCRITICAL_SECTION)0x0) {
+      puVar1 = __doserrno();
+      *puVar1 = 0xc;
       return 0;
     }
     _lock(10);
-    if (_locktable[param_1].lock == (_RTL_CRITICAL_SECTION *)0x0) {
-      InitializeCriticalSectionAndSpinCount((LPCRITICAL_SECTION)lpCriticalSection,4000);
-      _locktable[param_1].lock = lpCriticalSection;
+    if ((&DAT_1405f44d0)[lVar2 * 2] == 0) {
+      InitializeCriticalSectionAndSpinCount(lpCriticalSection,4000);
+      (&DAT_1405f44d0)[lVar2 * 2] = lpCriticalSection;
     }
     else {
       free(lpCriticalSection);
     }
-    LeaveCriticalSection((LPCRITICAL_SECTION)_locktable[10].lock);
+    LeaveCriticalSection(DAT_1405f4570);
   }
   return 1;
 }
 
 
-// 140481034  _mtinitlocknum$fin$0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/mlock.c:290)
+// 140481034  FUN_140481034  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/mlock.c:290)
 
-void _mtinitlocknum_fin_0(void)
+void FUN_140481034(void)
 
 {
                     /* WARNING: Could not recover jumptable at 0x000140481049. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  LeaveCriticalSection((LPCRITICAL_SECTION)_locktable[10].lock);
+  LeaveCriticalSection(DAT_1405f4570);
   return;
 }
 
 
 // 1403C05B4  _lock  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/mlock.c:323)
 
-void __cdecl _lock(int param_1)
+/* Library Function - Single Match
+    _lock
+   
+   Library: Visual Studio 2012 Release */
+
+void __cdecl _lock(int _File)
 
 {
   int iVar1;
   
-  if (_locktable[param_1].lock == (_RTL_CRITICAL_SECTION *)0x0) {
-    iVar1 = _mtinitlocknum(param_1);
+  if ((&DAT_1405f44d0)[(longlong)_File * 2] == 0) {
+    iVar1 = _mtinitlocknum(_File);
     if (iVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
       _amsg_exit(0x11);
     }
   }
                     /* WARNING: Could not recover jumptable at 0x0001403c05f1. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  EnterCriticalSection((LPCRITICAL_SECTION)_locktable[param_1].lock);
+  EnterCriticalSection((LPCRITICAL_SECTION)(&DAT_1405f44d0)[(longlong)_File * 2]);
   return;
 }
 
 
-// 1403C079C  _unlock  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/mlock.c:361)
+// 1403C079C  FUN_1403c079c  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/mlock.c:361)
 
-void __cdecl _unlock(int param_1)
+void FUN_1403c079c(int param_1)
 
 {
                     /* WARNING: Could not recover jumptable at 0x0001403c07ad. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  LeaveCriticalSection((LPCRITICAL_SECTION)_locktable[param_1].lock);
+  LeaveCriticalSection((LPCRITICAL_SECTION)(&DAT_1405f44d0)[(longlong)param_1 * 2]);
   return;
 }
 

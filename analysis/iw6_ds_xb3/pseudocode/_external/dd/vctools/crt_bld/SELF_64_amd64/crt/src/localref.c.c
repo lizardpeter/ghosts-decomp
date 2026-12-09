@@ -2,60 +2,66 @@
 
 // 1403BB084  __addlocaleref  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/localref.c:36)
 
-void __cdecl __addlocaleref(threadlocaleinfostruct *param_1)
+/* Library Function - Single Match
+    __addlocaleref
+   
+   Library: Visual Studio 2012 Release */
+
+void __addlocaleref(int *param_1)
 
 {
   int *piVar1;
-  int **ppiVar2;
+  int *piVar2;
   longlong lVar3;
   
   LOCK();
-  param_1->refcount = param_1->refcount + 1;
+  *param_1 = *param_1 + 1;
   UNLOCK();
-  piVar1 = param_1->lconv_intl_refcount;
-  if (piVar1 != (int *)0x0) {
+  piVar2 = *(int **)(param_1 + 0x36);
+  if (piVar2 != (int *)0x0) {
     LOCK();
-    *piVar1 = *piVar1 + 1;
+    *piVar2 = *piVar2 + 1;
     UNLOCK();
   }
-  piVar1 = param_1->lconv_mon_refcount;
-  if (piVar1 != (int *)0x0) {
+  piVar2 = *(int **)(param_1 + 0x3a);
+  if (piVar2 != (int *)0x0) {
     LOCK();
-    *piVar1 = *piVar1 + 1;
+    *piVar2 = *piVar2 + 1;
     UNLOCK();
   }
-  piVar1 = param_1->lconv_num_refcount;
-  if (piVar1 != (int *)0x0) {
+  piVar2 = *(int **)(param_1 + 0x38);
+  if (piVar2 != (int *)0x0) {
     LOCK();
-    *piVar1 = *piVar1 + 1;
+    *piVar2 = *piVar2 + 1;
     UNLOCK();
   }
-  piVar1 = param_1->ctype1_refcount;
-  if (piVar1 != (int *)0x0) {
+  piVar2 = *(int **)(param_1 + 0x3e);
+  if (piVar2 != (int *)0x0) {
     LOCK();
-    *piVar1 = *piVar1 + 1;
+    *piVar2 = *piVar2 + 1;
     UNLOCK();
   }
-  ppiVar2 = &param_1->lc_category[0].wrefcount;
+  piVar2 = param_1 + 10;
   lVar3 = 6;
   do {
-    if ((ppiVar2[-2] != (int *)&__wclocalestr) && (piVar1 = *ppiVar2, piVar1 != (int *)0x0)) {
+    if ((*(undefined **)(piVar2 + -4) != &DAT_1405f4068) &&
+       (piVar1 = *(int **)piVar2, piVar1 != (int *)0x0)) {
       LOCK();
       *piVar1 = *piVar1 + 1;
       UNLOCK();
     }
-    if ((((localerefcount *)(ppiVar2 + -3))->locale != (char *)0x0) &&
-       (piVar1 = ppiVar2[-1], piVar1 != (int *)0x0)) {
+    if ((*(longlong *)(piVar2 + -6) != 0) && (piVar1 = *(int **)(piVar2 + -2), piVar1 != (int *)0x0)
+       ) {
       LOCK();
       *piVar1 = *piVar1 + 1;
       UNLOCK();
     }
-    ppiVar2 = ppiVar2 + 4;
+    piVar2 = piVar2 + 8;
     lVar3 = lVar3 + -1;
   } while (lVar3 != 0);
   LOCK();
-  piVar1 = &param_1->lc_time_curr->refcount;
-  *piVar1 = *piVar1 + 1;
+  *(int *)(*(longlong *)(param_1 + 0x48) + 0x15c) =
+       *(int *)(*(longlong *)(param_1 + 0x48) + 0x15c) + 1;
   UNLOCK();
   return;
 }
@@ -63,61 +69,67 @@ void __cdecl __addlocaleref(threadlocaleinfostruct *param_1)
 
 // 1403BB2A8  __removelocaleref  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/localref.c:74)
 
-void * __cdecl __removelocaleref(threadlocaleinfostruct *param_1)
+/* Library Function - Single Match
+    __removelocaleref
+   
+   Library: Visual Studio 2012 Release */
+
+int * __removelocaleref(int *param_1)
 
 {
   int *piVar1;
-  int **ppiVar2;
+  int *piVar2;
   longlong lVar3;
   
-  if (param_1 != (threadlocaleinfostruct *)0x0) {
+  if (param_1 != (int *)0x0) {
     LOCK();
-    param_1->refcount = param_1->refcount + -1;
+    *param_1 = *param_1 + -1;
     UNLOCK();
-    piVar1 = param_1->lconv_intl_refcount;
-    if (piVar1 != (int *)0x0) {
+    piVar2 = *(int **)(param_1 + 0x36);
+    if (piVar2 != (int *)0x0) {
       LOCK();
-      *piVar1 = *piVar1 + -1;
+      *piVar2 = *piVar2 + -1;
       UNLOCK();
     }
-    piVar1 = param_1->lconv_mon_refcount;
-    if (piVar1 != (int *)0x0) {
+    piVar2 = *(int **)(param_1 + 0x3a);
+    if (piVar2 != (int *)0x0) {
       LOCK();
-      *piVar1 = *piVar1 + -1;
+      *piVar2 = *piVar2 + -1;
       UNLOCK();
     }
-    piVar1 = param_1->lconv_num_refcount;
-    if (piVar1 != (int *)0x0) {
+    piVar2 = *(int **)(param_1 + 0x38);
+    if (piVar2 != (int *)0x0) {
       LOCK();
-      *piVar1 = *piVar1 + -1;
+      *piVar2 = *piVar2 + -1;
       UNLOCK();
     }
-    piVar1 = param_1->ctype1_refcount;
-    if (piVar1 != (int *)0x0) {
+    piVar2 = *(int **)(param_1 + 0x3e);
+    if (piVar2 != (int *)0x0) {
       LOCK();
-      *piVar1 = *piVar1 + -1;
+      *piVar2 = *piVar2 + -1;
       UNLOCK();
     }
-    ppiVar2 = &param_1->lc_category[0].wrefcount;
+    piVar2 = param_1 + 10;
     lVar3 = 6;
     do {
-      if ((ppiVar2[-2] != (int *)&__wclocalestr) && (piVar1 = *ppiVar2, piVar1 != (int *)0x0)) {
+      if ((*(undefined **)(piVar2 + -4) != &DAT_1405f4068) &&
+         (piVar1 = *(int **)piVar2, piVar1 != (int *)0x0)) {
         LOCK();
         *piVar1 = *piVar1 + -1;
         UNLOCK();
       }
-      if ((((localerefcount *)(ppiVar2 + -3))->locale != (char *)0x0) &&
-         (piVar1 = ppiVar2[-1], piVar1 != (int *)0x0)) {
+      if ((*(longlong *)(piVar2 + -6) != 0) &&
+         (piVar1 = *(int **)(piVar2 + -2), piVar1 != (int *)0x0)) {
         LOCK();
         *piVar1 = *piVar1 + -1;
         UNLOCK();
       }
-      ppiVar2 = ppiVar2 + 4;
+      piVar2 = piVar2 + 8;
       lVar3 = lVar3 + -1;
     } while (lVar3 != 0);
     LOCK();
-    piVar1 = &param_1->lc_time_curr->refcount;
-    *piVar1 = *piVar1 + -1;
+    *(int *)(*(longlong *)(param_1 + 0x48) + 0x15c) =
+         *(int *)(*(longlong *)(param_1 + 0x48) + 0x15c) + -1;
     UNLOCK();
   }
   return param_1;
@@ -126,58 +138,65 @@ void * __cdecl __removelocaleref(threadlocaleinfostruct *param_1)
 
 // 1403BB110  __freetlocinfo  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/localref.c:129)
 
-void __cdecl __freetlocinfo(threadlocaleinfostruct *param_1)
+/* Library Function - Single Match
+    __freetlocinfo
+   
+   Library: Visual Studio 2012 Release */
+
+void __freetlocinfo(void *param_1)
 
 {
   int *piVar1;
-  __lc_time_data *p_Var2;
-  longlong lVar3;
-  ushort **ppuVar4;
-  int **ppiVar5;
+  longlong lVar2;
+  undefined8 *puVar3;
+  undefined8 *puVar4;
   
-  if ((((param_1->lconv != (lconv *)0x0) && (param_1->lconv != (lconv *)&__lconv_c)) &&
-      (param_1->lconv_intl_refcount != (int *)0x0)) && (*param_1->lconv_intl_refcount == 0)) {
-    piVar1 = param_1->lconv_mon_refcount;
+  if ((((*(undefined ***)((longlong)param_1 + 0xf0) != (undefined **)0x0) &&
+       (*(undefined ***)((longlong)param_1 + 0xf0) != &PTR_DAT_1405f3950)) &&
+      (*(int **)((longlong)param_1 + 0xd8) != (int *)0x0)) &&
+     (**(int **)((longlong)param_1 + 0xd8) == 0)) {
+    piVar1 = *(int **)((longlong)param_1 + 0xe8);
     if ((piVar1 != (int *)0x0) && (*piVar1 == 0)) {
       free(piVar1);
-      __free_lconv_mon(param_1->lconv);
+      __free_lconv_mon(*(undefined8 *)((longlong)param_1 + 0xf0));
     }
-    piVar1 = param_1->lconv_num_refcount;
+    piVar1 = *(int **)((longlong)param_1 + 0xe0);
     if ((piVar1 != (int *)0x0) && (*piVar1 == 0)) {
       free(piVar1);
-      __free_lconv_num(param_1->lconv);
+      __free_lconv_num(*(undefined8 *)((longlong)param_1 + 0xf0));
     }
-    free(param_1->lconv_intl_refcount);
-    free(param_1->lconv);
+    free(*(void **)((longlong)param_1 + 0xd8));
+    free(*(void **)((longlong)param_1 + 0xf0));
   }
-  if ((param_1->ctype1_refcount != (int *)0x0) && (*param_1->ctype1_refcount == 0)) {
-    free(param_1->ctype1 + -0x7f);
-    free(param_1->pclmap + -0x80);
-    free(param_1->pcumap + -0x80);
-    free(param_1->ctype1_refcount);
+  if ((*(int **)((longlong)param_1 + 0xf8) != (int *)0x0) &&
+     (**(int **)((longlong)param_1 + 0xf8) == 0)) {
+    free((void *)(*(longlong *)((longlong)param_1 + 0x100) + -0xfe));
+    free((void *)(*(longlong *)((longlong)param_1 + 0x110) + -0x80));
+    free((void *)(*(longlong *)((longlong)param_1 + 0x118) + -0x80));
+    free(*(void **)((longlong)param_1 + 0xf8));
   }
-  p_Var2 = param_1->lc_time_curr;
-  if ((p_Var2 != &__lc_time_c) && (p_Var2->refcount == 0)) {
-    __free_lc_time(p_Var2);
-    free(param_1->lc_time_curr);
+  if ((*(undefined ***)((longlong)param_1 + 0x120) != &PTR_DAT_1405f4070) &&
+     (*(int *)((longlong)*(undefined ***)((longlong)param_1 + 0x120) + 0x15c) == 0)) {
+    __free_lc_time();
+    free(*(void **)((longlong)param_1 + 0x120));
   }
-  ppuVar4 = param_1->locale_name;
-  ppiVar5 = &param_1->lc_category[0].wrefcount;
-  lVar3 = 6;
+  puVar3 = (undefined8 *)((longlong)param_1 + 0x128);
+  puVar4 = (undefined8 *)((longlong)param_1 + 0x28);
+  lVar2 = 6;
   do {
-    if (((ppiVar5[-2] != (int *)&__wclocalestr) && (piVar1 = *ppiVar5, piVar1 != (int *)0x0)) &&
-       (*piVar1 == 0)) {
+    if ((((undefined *)puVar4[-2] != &DAT_1405f4068) &&
+        (piVar1 = (int *)*puVar4, piVar1 != (int *)0x0)) && (*piVar1 == 0)) {
       free(piVar1);
-      free(*ppuVar4);
+      free((void *)*puVar3);
     }
-    if (((((localerefcount *)(ppiVar5 + -3))->locale != (char *)0x0) &&
-        (piVar1 = ppiVar5[-1], piVar1 != (int *)0x0)) && (*piVar1 == 0)) {
+    if (((puVar4[-3] != 0) && (piVar1 = (int *)puVar4[-1], piVar1 != (int *)0x0)) && (*piVar1 == 0))
+    {
       free(piVar1);
     }
-    ppuVar4 = ppuVar4 + 1;
-    ppiVar5 = ppiVar5 + 4;
-    lVar3 = lVar3 + -1;
-  } while (lVar3 != 0);
+    puVar3 = puVar3 + 1;
+    puVar4 = puVar4 + 4;
+    lVar2 = lVar2 + -1;
+  } while (lVar2 != 0);
   free(param_1);
   return;
 }
@@ -185,23 +204,27 @@ void __cdecl __freetlocinfo(threadlocaleinfostruct *param_1)
 
 // 1403BB3C4  _updatetlocinfoEx_nolock  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/localref.c:217)
 
-threadlocaleinfostruct * __cdecl
-_updatetlocinfoEx_nolock(threadlocaleinfostruct **param_1,threadlocaleinfostruct *param_2)
+/* Library Function - Single Match
+    _updatetlocinfoEx_nolock
+   
+   Library: Visual Studio 2012 Release */
+
+int * _updatetlocinfoEx_nolock(undefined8 *param_1,int *param_2)
 
 {
-  threadlocaleinfostruct *ptVar1;
+  int *piVar1;
   
-  if ((param_2 == (threadlocaleinfostruct *)0x0) || (param_1 == (threadlocaleinfostruct **)0x0)) {
-    param_2 = (threadlocaleinfostruct *)0x0;
+  if ((param_2 == (int *)0x0) || (param_1 == (undefined8 *)0x0)) {
+    param_2 = (int *)0x0;
   }
   else {
-    ptVar1 = *param_1;
-    if (ptVar1 != param_2) {
+    piVar1 = (int *)*param_1;
+    if (piVar1 != param_2) {
       *param_1 = param_2;
       __addlocaleref(param_2);
-      if (((ptVar1 != (threadlocaleinfostruct *)0x0) &&
-          (__removelocaleref(ptVar1), ptVar1->refcount == 0)) && (ptVar1 != &__initiallocinfo)) {
-        __freetlocinfo(ptVar1);
+      if (((piVar1 != (int *)0x0) && (__removelocaleref(piVar1), *piVar1 == 0)) &&
+         (piVar1 != (int *)&DAT_1405f4340)) {
+        __freetlocinfo(piVar1);
       }
     }
   }
@@ -211,25 +234,28 @@ _updatetlocinfoEx_nolock(threadlocaleinfostruct **param_1,threadlocaleinfostruct
 
 // 1403BB34C  __updatetlocinfo  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/localref.c:282)
 
-threadlocaleinfostruct * __cdecl __updatetlocinfo(void)
+/* Library Function - Single Match
+    __updatetlocinfo
+   
+   Library: Visual Studio 2012 Release */
+
+pthreadlocinfo __cdecl __updatetlocinfo(void)
 
 {
-  _tiddata *p_Var1;
-  threadlocaleinfostruct *ptVar2;
+  _ptiddata p_Var1;
+  pthreadlocinfo ptVar2;
   
   p_Var1 = _getptd();
-  if (((p_Var1->_ownlocale & __globallocalestatus) == 0) ||
-     (p_Var1->ptlocinfo == (threadlocaleinfostruct *)0x0)) {
+  if (((p_Var1->_ownlocale & DAT_1405f44ac) == 0) || (p_Var1->ptlocinfo == (pthreadlocinfo)0x0)) {
     _lock(0xc);
-    ptVar2 = _updatetlocinfoEx_nolock(&p_Var1->ptlocinfo,__ptlocinfo);
-    _unlock(0xc);
+    ptVar2 = (pthreadlocinfo)_updatetlocinfoEx_nolock(&p_Var1->ptlocinfo,PTR_DAT_1405f4330);
+    FUN_1403c079c(0xc);
   }
   else {
     p_Var1 = _getptd();
     ptVar2 = p_Var1->ptlocinfo;
   }
-  if (ptVar2 == (threadlocaleinfostruct *)0x0) {
-                    /* WARNING: Subroutine does not return */
+  if (ptVar2 == (pthreadlocinfo)0x0) {
     _amsg_exit(0x20);
   }
   return ptVar2;

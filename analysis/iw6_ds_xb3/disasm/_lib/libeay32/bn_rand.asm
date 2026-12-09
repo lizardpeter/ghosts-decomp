@@ -171,7 +171,7 @@ LAB_140421201:
   140421223  5B                   POP RBX
   140421224  C3                   RET
 
-; 140421230  BN_rand  (line unknown)
+; 140421230  FUN_140421230  (line unknown)
   140421230  B838000000           MOV EAX,0x38
   140421235  E8D69DF8FF           CALL 0x1403ab010
   14042123A  482BE0               SUB RSP,RAX
@@ -184,7 +184,7 @@ LAB_140421201:
   140421252  4883C438             ADD RSP,0x38
   140421256  C3                   RET
 
-; 140421260  BN_pseudo_rand  (line unknown)
+; 140421260  FUN_140421260  (line unknown)
   140421260  B838000000           MOV EAX,0x38
   140421265  E8A69DF8FF           CALL 0x1403ab010
   14042126A  482BE0               SUB RSP,RAX
@@ -328,7 +328,7 @@ LAB_14042142b:
   14042144B  33C0                 XOR EAX,EAX
   14042144D  EBA2                 JMP 0x1404213f1
 
-; 140421450  BN_rand_range  (line unknown)
+; 140421450  FUN_140421450  (line unknown)
   140421450  B828000000           MOV EAX,0x28
   140421455  E8B69BF8FF           CALL 0x1403ab010
   14042145A  482BE0               SUB RSP,RAX

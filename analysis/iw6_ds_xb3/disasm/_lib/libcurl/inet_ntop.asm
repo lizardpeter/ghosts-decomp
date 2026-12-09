@@ -61,7 +61,7 @@ LAB_1403ebe31:
   1403EBE4E  5F                   POP RDI
   1403EBE4F  C3                   RET
 
-; 1403EBE50  Curl_inet_ntop  (line unknown)
+; 1403EBE50  FUN_1403ebe50  (line unknown)
   1403EBE50  4883EC28             SUB RSP,0x28
   1403EBE54  83F902               CMP ECX,0x2
   1403EBE57  498BC0               MOV RAX,R8

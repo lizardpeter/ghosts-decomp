@@ -7,8 +7,8 @@
 undefined8 FUN_140473520(longlong param_1,undefined8 param_2,undefined8 param_3,undefined4 param_4)
 
 {
-  AES_cfb128_encrypt(param_3,param_2,param_4,*(undefined8 *)(param_1 + 0x70),param_1 + 0x28,
-                     param_1 + 0x58,*(undefined4 *)(param_1 + 0x10),0x140473530);
+  FUN_140475a40(param_3,param_2,param_4,*(undefined8 *)(param_1 + 0x70),param_1 + 0x28,
+                param_1 + 0x58,*(undefined4 *)(param_1 + 0x10),0x140473530);
   return 1;
 }
 
@@ -28,7 +28,7 @@ undefined8 FUN_140473580(longlong *param_1,longlong param_2,longlong param_3,uin
   if (uVar1 <= param_4) {
     uVar3 = 0;
     do {
-      AES_ecb_encrypt(uVar3 + param_3,uVar3 + param_2,param_1[0xe],(int)param_1[2]);
+      FUN_140475f80(uVar3 + param_3,uVar3 + param_2,param_1[0xe],(int)param_1[2]);
       uVar2 = (int)uVar3 + uVar1;
       uVar3 = (ulonglong)uVar2;
     } while (uVar2 <= param_4 - uVar1);
@@ -44,15 +44,15 @@ undefined8 FUN_140473580(longlong *param_1,longlong param_2,longlong param_3,uin
 undefined8 FUN_140473600(longlong param_1,undefined8 param_2,undefined8 param_3,undefined4 param_4)
 
 {
-  AES_ofb128_encrypt(param_3,param_2,param_4,*(undefined8 *)(param_1 + 0x70),param_1 + 0x28,
-                     param_1 + 0x58);
+  FUN_140475fb0(param_3,param_2,param_4,*(undefined8 *)(param_1 + 0x70),param_1 + 0x28,
+                param_1 + 0x58);
   return 1;
 }
 
 
-// 140473650  EVP_aes_128_cbc  (line unknown)
+// 140473650  FUN_140473650  (line unknown)
 
-undefined * EVP_aes_128_cbc(void)
+undefined * FUN_140473650(void)
 
 {
   return &DAT_140573880;
@@ -66,24 +66,24 @@ undefined * EVP_aes_128_cbc(void)
 undefined8 FUN_140473660(longlong param_1,undefined8 param_2,undefined8 param_3,undefined4 param_4)
 
 {
-  AES_cbc_encrypt(param_3,param_2,param_4,*(undefined8 *)(param_1 + 0x70),param_1 + 0x28,
-                  CONCAT44(1,*(undefined4 *)(param_1 + 0x10)));
+  FUN_1404756b0(param_3,param_2,param_4,*(undefined8 *)(param_1 + 0x70),param_1 + 0x28,
+                CONCAT44(1,*(undefined4 *)(param_1 + 0x10)));
   return 1;
 }
 
 
-// 1404736A0  EVP_aes_192_cbc  (line unknown)
+// 1404736A0  FUN_1404736a0  (line unknown)
 
-undefined * EVP_aes_192_cbc(void)
+undefined * FUN_1404736a0(void)
 
 {
   return &DAT_140573a00;
 }
 
 
-// 1404736B0  EVP_aes_256_cbc  (line unknown)
+// 1404736B0  FUN_1404736b0  (line unknown)
 
-undefined * EVP_aes_256_cbc(void)
+undefined * FUN_1404736b0(void)
 
 {
   return &DAT_140573b80;
@@ -100,8 +100,8 @@ undefined8 FUN_1404736c0(longlong param_1,undefined8 param_2,undefined8 param_3,
   if ((*(uint *)(param_1 + 0x6c) >> 0xd & 1) == 0) {
     param_4 = param_4 << 3;
   }
-  AES_cfb1_encrypt(param_3,param_2,param_4,*(undefined8 *)(param_1 + 0x70),param_1 + 0x28,
-                   param_1 + 0x58,*(undefined4 *)(param_1 + 0x10),0x1404736cc);
+  FUN_140475d00(param_3,param_2,param_4,*(undefined8 *)(param_1 + 0x70),param_1 + 0x28,
+                param_1 + 0x58,*(undefined4 *)(param_1 + 0x10),0x1404736cc);
   return 1;
 }
 
@@ -113,8 +113,8 @@ undefined8 FUN_1404736c0(longlong param_1,undefined8 param_2,undefined8 param_3,
 undefined8 FUN_140473720(longlong param_1,undefined8 param_2,undefined8 param_3,undefined4 param_4)
 
 {
-  AES_cfb8_encrypt(param_3,param_2,param_4,*(undefined8 *)(param_1 + 0x70),param_1 + 0x28,
-                   param_1 + 0x58,*(undefined4 *)(param_1 + 0x10),0x140473730);
+  FUN_140475ef0(param_3,param_2,param_4,*(undefined8 *)(param_1 + 0x70),param_1 + 0x28,
+                param_1 + 0x58,*(undefined4 *)(param_1 + 0x10),0x140473730);
   return 1;
 }
 
@@ -131,13 +131,13 @@ undefined8 FUN_140473780(longlong *param_1,undefined8 param_2,undefined8 param_3
   
   uVar2 = *(uint *)(*param_1 + 0x10) & 7;
   if (((uVar2 == 3) || (uVar2 == 4)) || (param_4 != 0)) {
-    iVar1 = AES_set_encrypt_key(param_2,(int)param_1[0xd] << 3,param_1[0xe]);
+    iVar1 = FUN_140476050(param_2,(int)param_1[0xd] << 3,param_1[0xe]);
   }
   else {
-    iVar1 = AES_set_decrypt_key(param_2,(int)param_1[0xd] << 3,param_1[0xe]);
+    iVar1 = FUN_140476660(param_2,(int)param_1[0xd] << 3,param_1[0xe]);
   }
   if (iVar1 < 0) {
-    ERR_put_error(6,0x85,0x8f,".\\crypto\\evp\\e_aes.c",0x6e);
+    FUN_1403f92a0(6,0x85,0x8f,".\\crypto\\evp\\e_aes.c",0x6e);
     return 0;
   }
   return 1;

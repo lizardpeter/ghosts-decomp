@@ -75,7 +75,7 @@ LAB_1403c0de2:
   1403C0DEB  5F                   POP RDI
   1403C0DEC  C3                   RET
 
-; 140481060  _IsNonwritableInCurrentImage$filt$0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/pesect.c:181)
+; 140481060  FUN_140481060  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/pesect.c:181)
   140481060  4055                 PUSH RBP
   140481062  4883EC20             SUB RSP,0x20
   140481066  488BEA               MOV RBP,RDX

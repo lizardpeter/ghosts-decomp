@@ -4,24 +4,24 @@
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 
-longlong FUN_1404309d0(undefined8 param_1,int *param_2)
+void * FUN_1404309d0(undefined8 param_1,int *param_2)
 
 {
-  longlong lVar1;
-  undefined8 uVar2;
+  void *_Dst;
+  undefined8 uVar1;
   
-  uVar2 = 0x1404309dc;
+  uVar1 = 0x1404309dc;
   if ((param_2 != (int *)0x0) && (*param_2 != 0)) {
-    lVar1 = CRYPTO_malloc(*param_2 + 1,".\\crypto\\x509v3\\v3_ia5.c",0x55);
-    if (lVar1 == 0) {
-      ERR_put_error(0x22,0x95,0x41,".\\crypto\\x509v3\\v3_ia5.c",0x56,uVar2);
-      return 0;
+    _Dst = (void *)FUN_1403f9a70(*param_2 + 1,".\\crypto\\x509v3\\v3_ia5.c",0x55);
+    if (_Dst == (void *)0x0) {
+      FUN_1403f92a0(0x22,0x95,0x41,".\\crypto\\x509v3\\v3_ia5.c",0x56,uVar1);
+      return (void *)0x0;
     }
-    memcpy();
-    *(undefined1 *)(*param_2 + lVar1) = 0;
-    return lVar1;
+    memcpy(_Dst,*(void **)(param_2 + 2),(longlong)*param_2);
+    *(undefined1 *)((longlong)*param_2 + (longlong)_Dst) = 0;
+    return _Dst;
   }
-  return 0;
+  return (void *)0x0;
 }
 
 
@@ -41,10 +41,10 @@ longlong FUN_140430a70(undefined8 param_1,undefined8 param_2,char *param_3)
   
   uVar6 = 0x140430a7c;
   if (param_3 == (char *)0x0) {
-    ERR_put_error(0x22,100,0x6b,".\\crypto\\x509v3\\v3_ia5.c",99,0x140430a7c);
+    FUN_1403f92a0(0x22,100,0x6b,".\\crypto\\x509v3\\v3_ia5.c",99,0x140430a7c);
     return 0;
   }
-  lVar3 = ASN1_STRING_type_new(0x16);
+  lVar3 = FUN_1403fa050(0x16);
   if (lVar3 != 0) {
     cVar1 = *param_3;
     pcVar4 = param_3;
@@ -52,13 +52,13 @@ longlong FUN_140430a70(undefined8 param_1,undefined8 param_2,char *param_3)
       pcVar4 = pcVar4 + 1;
       cVar1 = *pcVar4;
     }
-    iVar2 = ASN1_STRING_set(lVar3,param_3,uVar5 & 0x7fffffff);
+    iVar2 = FUN_1403f9f30(lVar3,param_3,uVar5 & 0x7fffffff);
     if (iVar2 != 0) {
       return lVar3;
     }
-    sk_free(lVar3);
+    FUN_1403fb070(lVar3);
   }
-  ERR_put_error(0x22,100,0x41,".\\crypto\\x509v3\\v3_ia5.c",0x71,uVar6);
+  FUN_1403f92a0(0x22,100,0x41,".\\crypto\\x509v3\\v3_ia5.c",0x71,uVar6);
   return 0;
 }
 

@@ -30,5 +30,5 @@ LAB_1403eda76:
   1403EDA88  4881C448010000       ADD RSP,0x148
   1403EDA8F  C3                   RET
 
-; 1403EDA90  curl_getenv  (line unknown)
+; 1403EDA90  thunk_FUN_1403eda10  (line unknown)
   1403EDA90  E97BFFFFFF           JMP 0x1403eda10

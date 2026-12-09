@@ -49,7 +49,7 @@ LAB_1403ab161:
   1403AB174  5F                   POP RDI
   1403AB175  C3                   RET
 
-; 1403AB060  sscanf  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/sscanf.c:157)
+; 1403AB060  FID_conflict:sscanf  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/sscanf.c:157)
   1403AB060  4C8BDC               MOV R11,RSP
   1403AB063  49895310             MOV qword ptr [R11 + 0x10],RDX
   1403AB067  4D894318             MOV qword ptr [R11 + 0x18],R8
@@ -65,7 +65,7 @@ LAB_1403ab161:
   1403AB090  4883C438             ADD RSP,0x38
   1403AB094  C3                   RET
 
-; 1403AB098  sscanf_s  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/sscanf.c:230)
+; 1403AB098  FID_conflict:sscanf  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/sscanf.c:230)
   1403AB098  4C8BDC               MOV R11,RSP
   1403AB09B  49895310             MOV qword ptr [R11 + 0x10],RDX
   1403AB09F  4D894318             MOV qword ptr [R11 + 0x18],R8

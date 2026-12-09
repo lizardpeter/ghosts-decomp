@@ -2,20 +2,25 @@
 
 // 1403C3154  _fileno  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/fileno.c:40)
 
-int __cdecl _fileno(_iobuf *param_1)
+/* Library Function - Single Match
+    _fileno
+   
+   Library: Visual Studio 2012 Release */
+
+int __cdecl _fileno(FILE *_File)
 
 {
   int iVar1;
-  int *piVar2;
+  ulong *puVar2;
   
-  if (param_1 == (_iobuf *)0x0) {
-    piVar2 = _errno();
-    *piVar2 = 0x16;
-    _invalid_parameter_noinfo();
+  if (_File == (FILE *)0x0) {
+    puVar2 = __doserrno();
+    *puVar2 = 0x16;
+    FUN_1403b7960();
     iVar1 = -1;
   }
   else {
-    iVar1 = param_1->_file;
+    iVar1 = _File->_file;
   }
   return iVar1;
 }

@@ -2,27 +2,34 @@
 
 // 1403B0E78  clock  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/clock.c:60)
 
-long __cdecl clock(void)
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* Library Function - Single Match
+    clock
+   
+   Library: Visual Studio 2012 Release */
+
+clock_t __cdecl clock(void)
 
 {
   _FILETIME local_res8 [4];
   
   GetSystemTimeAsFileTime(local_res8);
-  return (long)(((((ulonglong)local_res8[0].dwHighDateTime << 0x20) - start_tics) +
-                (ulonglong)local_res8[0].dwLowDateTime) / 10000);
+  return (clock_t)(((((ulonglong)local_res8[0].dwHighDateTime << 0x20) - _DAT_145896b78) +
+                   (ulonglong)local_res8[0].dwLowDateTime) / 10000);
 }
 
 
-// 1403B0E4C  __inittime  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/clock.c:97)
+// 1403B0E4C  FUN_1403b0e4c  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/clock.c:97)
 
-int __cdecl __inittime(void)
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined8 FUN_1403b0e4c(void)
 
 {
   _FILETIME local_res8 [4];
   
   GetSystemTimeAsFileTime(local_res8);
-  start_tics._0_4_ = local_res8[0].dwLowDateTime;
-  start_tics._4_4_ = local_res8[0].dwHighDateTime;
+  _DAT_145896b78 = local_res8[0];
   return 0;
 }
 

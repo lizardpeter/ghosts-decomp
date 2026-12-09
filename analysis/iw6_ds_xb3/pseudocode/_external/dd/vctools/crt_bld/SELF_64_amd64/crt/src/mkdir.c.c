@@ -2,35 +2,46 @@
 
 // 1403B1A60  _mkdir  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/mkdir.c:40)
 
-int __cdecl _mkdir(char *param_1)
+/* Library Function - Single Match
+    _mkdir
+   
+   Library: Visual Studio 2012 Release */
+
+int __cdecl _mkdir(char *_Path)
 
 {
-  int iVar1;
+  BOOL BVar1;
+  int iVar2;
   wchar_t *local_res8 [4];
   
   local_res8[0] = (wchar_t *)0x0;
-  if ((param_1 == (char *)0x0) ||
-     (iVar1 = __copy_path_to_wide_string(param_1,(ushort **)local_res8), iVar1 != 0)) {
-    iVar1 = _wmkdir(local_res8[0]);
+  if ((_Path == (char *)0x0) || (BVar1 = __copy_path_to_wide_string(_Path,local_res8), BVar1 != 0))
+  {
+    iVar2 = _wmkdir(local_res8[0]);
     free(local_res8[0]);
   }
   else {
-    iVar1 = -1;
+    iVar2 = -1;
   }
-  return iVar1;
+  return iVar2;
 }
 
 
 // 1403C850C  _wmkdir  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/mkdir.c:63)
 
-int __cdecl _wmkdir(wchar_t *param_1)
+/* Library Function - Single Match
+    _wmkdir
+   
+   Library: Visual Studio 2012 Release */
+
+int __cdecl _wmkdir(wchar_t *_Path)
 
 {
   BOOL BVar1;
   ulong uVar2;
   int iVar3;
   
-  BVar1 = CreateDirectoryW(param_1,(LPSECURITY_ATTRIBUTES)0x0);
+  BVar1 = CreateDirectoryW(_Path,(LPSECURITY_ATTRIBUTES)0x0);
   if (BVar1 == 0) {
     uVar2 = GetLastError();
   }

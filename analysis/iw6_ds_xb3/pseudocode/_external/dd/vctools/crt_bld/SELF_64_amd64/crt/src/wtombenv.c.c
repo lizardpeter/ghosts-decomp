@@ -2,36 +2,40 @@
 
 // 1403C23C4  __wtomb_environ  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/wtombenv.c:43)
 
+/* Library Function - Single Match
+    __wtomb_environ
+   
+   Library: Visual Studio 2012 Release */
+
 int __cdecl __wtomb_environ(void)
 
 {
   LPCWSTR lpWideCharStr;
   int iVar1;
-  ushort **ppuVar2;
-  char *local_res8;
+  LPSTR lpMultiByteStr;
+  undefined8 *puVar2;
   
-  local_res8 = (LPSTR)0x0;
-  lpWideCharStr = (LPCWSTR)*_wenviron;
-  ppuVar2 = _wenviron;
+  lpWideCharStr = (LPCWSTR)*DAT_1458969e0;
+  puVar2 = DAT_1458969e0;
   while( true ) {
     if (lpWideCharStr == (LPCWSTR)0x0) {
       return 0;
     }
     iVar1 = WideCharToMultiByte(0,0,lpWideCharStr,-1,(LPSTR)0x0,0,(LPCSTR)0x0,(LPBOOL)0x0);
-    if ((iVar1 == 0) || (local_res8 = _calloc_crt((longlong)iVar1,1), local_res8 == (LPSTR)0x0))
-    break;
-    iVar1 = WideCharToMultiByte(0,0,(LPCWSTR)*ppuVar2,-1,local_res8,iVar1,(LPCSTR)0x0,(LPBOOL)0x0);
+    if ((iVar1 == 0) ||
+       (lpMultiByteStr = _calloc_crt((longlong)iVar1,1), lpMultiByteStr == (LPSTR)0x0)) break;
+    iVar1 = WideCharToMultiByte(0,0,(LPCWSTR)*puVar2,-1,lpMultiByteStr,iVar1,(LPCSTR)0x0,(LPBOOL)0x0
+                               );
     if (iVar1 == 0) {
-      free(local_res8);
+      free(lpMultiByteStr);
       return -1;
     }
-    iVar1 = __crtsetenv(&local_res8,0);
-    if ((iVar1 < 0) && (local_res8 != (LPSTR)0x0)) {
-      free(local_res8);
-      local_res8 = (LPSTR)0x0;
+    iVar1 = FUN_1403d0d24();
+    if ((iVar1 < 0) && (lpMultiByteStr != (LPSTR)0x0)) {
+      free(lpMultiByteStr);
     }
-    ppuVar2 = ppuVar2 + 1;
-    lpWideCharStr = (LPCWSTR)*ppuVar2;
+    puVar2 = puVar2 + 1;
+    lpWideCharStr = (LPCWSTR)*puVar2;
   }
   return -1;
 }

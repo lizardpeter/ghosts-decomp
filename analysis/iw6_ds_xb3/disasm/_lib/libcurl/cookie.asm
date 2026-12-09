@@ -70,7 +70,7 @@ LAB_1403e0b9e:
   1403E0BA2  5F                   POP RDI
   1403E0BA3  C3                   RET
 
-; 1403E0BB0  Curl_cookie_add  (line unknown)
+; 1403E0BB0  FUN_1403e0bb0  (line unknown)
   1403E0BB0  4056                 PUSH RSI
   1403E0BB2  57                   PUSH RDI
   1403E0BB3  4154                 PUSH R12
@@ -762,7 +762,7 @@ LAB_1403e14a1:
   1403E14C1  5E                   POP RSI
   1403E14C2  C3                   RET
 
-; 1403E14E0  Curl_cookie_init  (line unknown)
+; 1403E14E0  FUN_1403e14e0  (line unknown)
   1403E14E0  48895C2418           MOV qword ptr [RSP + 0x18],RBX
   1403E14E5  4889742420           MOV qword ptr [RSP + 0x20],RSI
   1403E14EA  57                   PUSH RDI
@@ -894,7 +894,7 @@ LAB_1403e1665:
   1403E1677  5F                   POP RDI
   1403E1678  C3                   RET
 
-; 1403E1680  Curl_cookie_getlist  (line unknown)
+; 1403E1680  FUN_1403e1680  (line unknown)
   1403E1680  48895C2410           MOV qword ptr [RSP + 0x10],RBX
   1403E1685  48896C2418           MOV qword ptr [RSP + 0x18],RBP
   1403E168A  4889742420           MOV qword ptr [RSP + 0x20],RSI
@@ -1009,7 +1009,7 @@ LAB_1403e17c8:
   1403E17C8  33C0                 XOR EAX,EAX
   1403E17CA  EBBE                 JMP 0x1403e178a
 
-; 1403E17D0  Curl_cookie_freelist  (line unknown)
+; 1403E17D0  FUN_1403e17d0  (line unknown)
   1403E17D0  4885C9               TEST RCX,RCX
   1403E17D3  7434                 JZ 0x1403e1809
   1403E17D5  57                   PUSH RDI
@@ -1035,7 +1035,7 @@ LAB_1403e17f7:
 LAB_1403e1809:
   1403E1809  C20000               RET 0x0
 
-; 1403E1810  Curl_cookie_clearsess  (line unknown)
+; 1403E1810  FUN_1403e1810  (line unknown)
   1403E1810  4889742418           MOV qword ptr [RSP + 0x18],RSI
   1403E1815  57                   PUSH RDI
   1403E1816  4883EC20             SUB RSP,0x20
@@ -1082,7 +1082,7 @@ LAB_1403e1885:
   1403E188E  5F                   POP RDI
   1403E188F  C3                   RET
 
-; 1403E1890  Curl_cookie_cleanup  (line unknown)
+; 1403E1890  FUN_1403e1890  (line unknown)
   1403E1890  4885C9               TEST RCX,RCX
   1403E1893  744E                 JZ 0x1403e18e3
   1403E1895  57                   PUSH RDI
@@ -1170,7 +1170,7 @@ LAB_1403e1950:
   1403E19C1  5F                   POP RDI
   1403E19C2  C3                   RET
 
-; 1403E19D0  Curl_cookie_output  (line unknown)
+; 1403E19D0  FUN_1403e19d0  (line unknown)
   1403E19D0  48895C2410           MOV qword ptr [RSP + 0x10],RBX
   1403E19D5  48896C2418           MOV qword ptr [RSP + 0x18],RBP
   1403E19DA  56                   PUSH RSI
@@ -1256,7 +1256,7 @@ LAB_1403e1ada:
   1403E1AEA  5E                   POP RSI
   1403E1AEB  C3                   RET
 
-; 1403E1AF0  Curl_cookie_list  (line unknown)
+; 1403E1AF0  FUN_1403e1af0  (line unknown)
   1403E1AF0  48896C2418           MOV qword ptr [RSP + 0x18],RBP
   1403E1AF5  57                   PUSH RDI
   1403E1AF6  4883EC20             SUB RSP,0x20
@@ -1313,7 +1313,7 @@ LAB_1403e1b81:
   1403E1B8C  5F                   POP RDI
   1403E1B8D  C3                   RET
 
-; 1403E1B90  Curl_cookie_loadfiles  (line unknown)
+; 1403E1B90  FUN_1403e1b90  (line unknown)
   1403E1B90  48895C2408           MOV qword ptr [RSP + 0x8],RBX
   1403E1B95  57                   PUSH RDI
   1403E1B96  4883EC20             SUB RSP,0x20
@@ -1349,7 +1349,7 @@ LAB_1403e1c08:
   1403E1C11  5F                   POP RDI
   1403E1C12  C3                   RET
 
-; 1403E1C20  Curl_cookie_clearall  (line unknown)
+; 1403E1C20  FUN_1403e1c20  (line unknown)
   1403E1C20  4885C9               TEST RCX,RCX
   1403E1C23  7421                 JZ 0x1403e1c46
   1403E1C25  53                   PUSH RBX

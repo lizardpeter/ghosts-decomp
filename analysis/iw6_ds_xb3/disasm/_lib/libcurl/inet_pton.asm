@@ -77,7 +77,7 @@ LAB_1403f04e8:
   1403F04FD  5E                   POP RSI
   1403F04FE  C3                   RET
 
-; 1403F0500  Curl_inet_pton  (line unknown)
+; 1403F0500  FUN_1403f0500  (line unknown)
   1403F0500  4883EC28             SUB RSP,0x28
   1403F0504  83F902               CMP ECX,0x2
   1403F0507  488BC2               MOV RAX,RDX

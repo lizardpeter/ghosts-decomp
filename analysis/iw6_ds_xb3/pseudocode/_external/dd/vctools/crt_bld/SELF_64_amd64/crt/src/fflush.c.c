@@ -2,18 +2,23 @@
 
 // 1403ADE84  fflush  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/fflush.c:56)
 
-int __cdecl fflush(_iobuf *param_1)
+/* Library Function - Single Match
+    fflush
+   
+   Library: Visual Studio 2012 Release */
+
+int __cdecl fflush(FILE *_File)
 
 {
   int iVar1;
   
-  if (param_1 == (_iobuf *)0x0) {
-    iVar1 = flsall(0);
+  if (_File == (FILE *)0x0) {
+    iVar1 = flsall();
   }
   else {
-    _lock_file(param_1);
-    iVar1 = _fflush_nolock(param_1);
-    _unlock_file(param_1);
+    _lock_file(_File);
+    iVar1 = _fflush_nolock(_File);
+    _unlock_file(_File);
   }
   return iVar1;
 }
@@ -21,23 +26,28 @@ int __cdecl fflush(_iobuf *param_1)
 
 // 1403ADDB0  _fflush_nolock  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/fflush.c:97)
 
-int __cdecl _fflush_nolock(_iobuf *param_1)
+/* Library Function - Single Match
+    _fflush_nolock
+   
+   Library: Visual Studio 2012 Release */
+
+int __cdecl _fflush_nolock(FILE *_File)
 
 {
   int iVar1;
   
-  if (param_1 == (_iobuf *)0x0) {
-    iVar1 = flsall(0);
+  if (_File == (FILE *)0x0) {
+    iVar1 = flsall();
     return iVar1;
   }
-  iVar1 = _flush(param_1);
+  iVar1 = _flush(_File);
   if (iVar1 == 0) {
-    if ((param_1->_flag & 0x4000U) == 0) {
+    if ((_File->_flag & 0x4000U) == 0) {
       iVar1 = 0;
     }
     else {
-      iVar1 = _fileno(param_1);
-      iVar1 = _commit(iVar1);
+      iVar1 = _fileno(_File);
+      iVar1 = FUN_1403c3660(iVar1);
       iVar1 = -(uint)(iVar1 != 0);
     }
   }
@@ -50,107 +60,117 @@ int __cdecl _fflush_nolock(_iobuf *param_1)
 
 // 1403ADDFC  _flush  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/fflush.c:142)
 
-int __cdecl _flush(_iobuf *param_1)
+/* Library Function - Single Match
+    _flush
+   
+   Library: Visual Studio 2012 Release */
+
+int __cdecl _flush(FILE *_File)
 
 {
   int iVar1;
-  uint uVar2;
+  int iVar2;
   int iVar3;
-  uint uVar4;
   
-  iVar1 = 0;
   iVar3 = 0;
-  if (((((byte)param_1->_flag & 3) == 2) && (iVar3 = iVar1, (param_1->_flag & 0x108U) != 0)) &&
-     (uVar4 = *(int *)&param_1->_ptr - *(int *)&param_1->_base, 0 < (int)uVar4)) {
-    iVar1 = _fileno(param_1);
-    uVar2 = _write(iVar1,param_1->_base,uVar4);
-    if (uVar2 == uVar4) {
-      if ((char)param_1->_flag < '\0') {
-        param_1->_flag = param_1->_flag & 0xfffffffd;
+  iVar2 = 0;
+  if (((((byte)_File->_flag & 3) == 2) && (iVar2 = iVar3, (_File->_flag & 0x108U) != 0)) &&
+     (iVar3 = *(int *)&_File->_ptr - *(int *)&_File->_base, 0 < iVar3)) {
+    iVar1 = _fileno(_File);
+    iVar1 = FUN_1403c3738(iVar1,_File->_base,iVar3);
+    if (iVar1 == iVar3) {
+      if ((char)_File->_flag < '\0') {
+        _File->_flag = _File->_flag & 0xfffffffd;
       }
     }
     else {
-      param_1->_flag = param_1->_flag | 0x20;
-      iVar3 = -1;
+      _File->_flag = _File->_flag | 0x20;
+      iVar2 = -1;
     }
   }
-  param_1->_cnt = 0;
-  param_1->_ptr = param_1->_base;
-  return iVar3;
+  _File->_cnt = 0;
+  _File->_ptr = _File->_base;
+  return iVar2;
 }
 
 
-// 1403ADE78  _flushall  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/fflush.c:193)
+// 1403ADE78  FUN_1403ade78  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/fflush.c:193)
 
-int __cdecl _flushall(void)
+void FUN_1403ade78(void)
 
 {
-  int iVar1;
-  
-  iVar1 = flsall(1);
-  return iVar1;
+  flsall(1);
+  return;
 }
 
 
 // 1403ADEC8  flsall  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/fflush.c:228)
 
-int __cdecl flsall(int param_1)
+/* Library Function - Single Match
+    flsall
+   
+   Library: Visual Studio 2012 Release */
+
+int flsall(int param_1)
 
 {
-  void *pvVar1;
-  _iobuf *p_Var2;
+  void *_File;
+  FILE *_File_00;
+  int iVar1;
+  int _Index;
+  int iVar2;
   int iVar3;
-  int iVar4;
-  int iVar5;
-  int iVar6;
+  longlong lVar4;
   
-  iVar5 = 0;
-  iVar6 = 0;
+  iVar2 = 0;
+  iVar3 = 0;
   _lock(1);
-  for (iVar4 = 0; iVar4 < _nstream; iVar4 = iVar4 + 1) {
-    pvVar1 = __piob[iVar4];
-    if ((pvVar1 != (void *)0x0) && ((*(byte *)((longlong)pvVar1 + 0x18) & 0x83) != 0)) {
-      _lock_file2(iVar4,pvVar1);
-      p_Var2 = __piob[iVar4];
-      if ((p_Var2->_flag & 0x83) != 0) {
+  for (_Index = 0; _Index < DAT_14589bf60; _Index = _Index + 1) {
+    lVar4 = (longlong)_Index;
+    _File = *(void **)(DAT_14589bf58 + lVar4 * 8);
+    if ((_File != (void *)0x0) && ((*(byte *)((longlong)_File + 0x18) & 0x83) != 0)) {
+      _lock_file2(_Index,_File);
+      _File_00 = *(FILE **)(DAT_14589bf58 + lVar4 * 8);
+      if ((_File_00->_flag & 0x83) != 0) {
         if (param_1 == 1) {
-          iVar3 = _fflush_nolock(p_Var2);
-          if (iVar3 != -1) {
-            iVar5 = iVar5 + 1;
+          iVar1 = _fflush_nolock(_File_00);
+          if (iVar1 != -1) {
+            iVar2 = iVar2 + 1;
           }
         }
-        else if (((param_1 == 0) && ((p_Var2->_flag & 2) != 0)) &&
-                (iVar3 = _fflush_nolock(p_Var2), iVar3 == -1)) {
-          iVar6 = -1;
+        else if (((param_1 == 0) && ((_File_00->_flag & 2) != 0)) &&
+                (iVar1 = _fflush_nolock(_File_00), iVar1 == -1)) {
+          iVar3 = -1;
         }
       }
-      _unlock_file2(iVar4,__piob[iVar4]);
+      _unlock_file2(_Index,*(void **)(DAT_14589bf58 + lVar4 * 8));
     }
   }
-  _unlock(1);
+  FUN_1403c079c(1);
   if (param_1 == 1) {
-    iVar6 = iVar5;
+    iVar3 = iVar2;
   }
-  return iVar6;
+  return iVar3;
 }
 
 
-// 140480C23  flsall$fin$0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/fflush.c:276)
+// 140480C23  FUN_140480c23  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/fflush.c:276)
 
-void flsall_fin_0(undefined8 param_1,longlong param_2)
+void FUN_140480c23(undefined8 param_1,longlong param_2)
 
 {
-  _unlock_file2(*(int *)(param_2 + 0x20),__piob[*(int *)(param_2 + 0x20)]);
+  _unlock_file2(*(int *)(param_2 + 0x20),
+                *(void **)(DAT_14589bf58 + (longlong)*(int *)(param_2 + 0x20) * 8));
   return;
 }
 
 
-// 140480C4B  flsall$fin$1  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/fflush.c:282)
+// 140480C4B  FUN_140480c4b  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/fflush.c:282)
 
-void flsall_fin_1(void)
+void FUN_140480c4b(void)
 
 {
-  _unlock(1);
+  FUN_1403c079c(1);
   return;
 }
 

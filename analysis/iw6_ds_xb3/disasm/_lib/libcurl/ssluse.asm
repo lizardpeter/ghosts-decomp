@@ -104,7 +104,7 @@ LAB_1403e8e7d:
   1403E8E8D  5F                   POP RDI
   1403E8E8E  C3                   RET
 
-; 1403E8E90  Curl_ossl_seed  (line unknown)
+; 1403E8E90  FUN_1403e8e90  (line unknown)
   1403E8E90  4883EC28             SUB RSP,0x28
   1403E8E94  803D7DF04A0500       CMP byte ptr [0x145897f18],0x0
   1403E8E9B  7414                 JZ 0x1403e8eb1
@@ -417,7 +417,7 @@ LAB_1403e91fd:
   1403E92B5  5B                   POP RBX
   1403E92B6  C3                   RET
 
-; 1403E92C0  Curl_ossl_init  (line unknown)
+; 1403E92C0  FUN_1403e92c0  (line unknown)
   1403E92C0  4883EC28             SUB RSP,0x28
   1403E92C4  E8C7050600           CALL 0x140449890
   1403E92C9  E822040600           CALL 0x1404496f0
@@ -428,14 +428,14 @@ LAB_1403e91fd:
   1403E92D7  4883C428             ADD RSP,0x28
   1403E92DB  C3                   RET
 
-; 1403E92E0  Curl_ossl_cleanup  (line unknown)
+; 1403E92E0  FUN_1403e92e0  (line unknown)
   1403E92E0  4883EC28             SUB RSP,0x28
   1403E92E4  E847F70000           CALL 0x1403f8a30
   1403E92E9  E8B2F00000           CALL 0x1403f83a0
   1403E92EE  4883C428             ADD RSP,0x28
   1403E92F2  E909E60000           JMP 0x1403f7900
 
-; 1403E9300  Curl_ossl_check_cxn  (line unknown)
+; 1403E9300  FUN_1403e9300  (line unknown)
   1403E9300  4883EC28             SUB RSP,0x28
   1403E9304  488B8940010000       MOV RCX,qword ptr [RCX + 0x140]
   1403E930B  488D542430           LEA RDX,[RSP + 0x30]
@@ -452,7 +452,7 @@ LAB_1403e9329:
   1403E932D  4883C428             ADD RSP,0x28
   1403E9331  C3                   RET
 
-; 1403E9340  Curl_ossl_set_engine  (line unknown)
+; 1403E9340  FUN_1403e9340  (line unknown)
   1403E9340  4883EC28             SUB RSP,0x28
   1403E9344  488D153D9A1500       LEA RDX,[0x140542d88]
   1403E934B  E880C8FEFF           CALL 0x1403d5bd0
@@ -460,7 +460,7 @@ LAB_1403e9329:
   1403E9355  4883C428             ADD RSP,0x28
   1403E9359  C3                   RET
 
-; 1403E9370  Curl_ossl_close  (line unknown)
+; 1403E9370  FUN_1403e9370  (line unknown)
   1403E9370  48895C2408           MOV qword ptr [RSP + 0x8],RBX
   1403E9375  57                   PUSH RDI
   1403E9376  4883EC20             SUB RSP,0x20
@@ -488,10 +488,10 @@ LAB_1403e93da:
   1403E93E3  5F                   POP RDI
   1403E93E4  C3                   RET
 
-; 1403E93F0  Curl_ossl_session_free  (line unknown)
+; 1403E93F0  thunk_FUN_140449990  (line unknown)
   1403E93F0  E99B050600           JMP 0x140449990
 
-; 1403E9400  Curl_ossl_close_all  (line unknown)
+; 1403E9400  FUN_1403e9400  (line unknown)
   1403E9400  4883EC28             SUB RSP,0x28
   1403E9404  33C9                 XOR ECX,ECX
   1403E9406  E815F90000           CALL 0x1403f8d20
@@ -3168,12 +3168,12 @@ LAB_1403ebb4d:
   1403EBB62  5E                   POP RSI
   1403EBB63  C3                   RET
 
-; 1403EBB70  Curl_ossl_connect_nonblocking  (line unknown)
+; 1403EBB70  FUN_1403ebb70  (line unknown)
   1403EBB70  4D8BC8               MOV R9,R8
   1403EBB73  41B001               MOV R8B,0x1
   1403EBB76  E945FEFFFF           JMP 0x1403eb9c0
 
-; 1403EBB80  Curl_ossl_connect  (line unknown)
+; 1403EBB80  FUN_1403ebb80  (line unknown)
   1403EBB80  4883EC28             SUB RSP,0x28
   1403EBB84  4C8D4C2440           LEA R9,[RSP + 0x40]
   1403EBB89  4533C0               XOR R8D,R8D
@@ -3181,7 +3181,7 @@ LAB_1403ebb4d:
   1403EBB91  4883C428             ADD RSP,0x28
   1403EBB95  C3                   RET
 
-; 1403EBBA0  Curl_ossl_data_pending  (line unknown)
+; 1403EBBA0  FUN_1403ebba0  (line unknown)
   1403EBBA0  4883EC28             SUB RSP,0x28
   1403EBBA4  4863C2               MOVSXD RAX,EDX
   1403EBBA7  488D448028           LEA RAX,[RAX + RAX*0x4 + 0x28]
@@ -3198,7 +3198,7 @@ LAB_1403ebbc4:
   1403EBBC6  4883C428             ADD RSP,0x28
   1403EBBCA  C3                   RET
 
-; 1403EBBD0  Curl_ossl_send  (line unknown)
+; 1403EBBD0  FUN_1403ebbd0  (line unknown)
   1403EBBD0  4053                 PUSH RBX
   1403EBBD2  57                   PUSH RDI
   1403EBBD3  4881ECB8000000       SUB RSP,0xb8
@@ -3265,7 +3265,7 @@ LAB_1403ebc91:
   1403EBCA9  5B                   POP RBX
   1403EBCAA  C3                   RET
 
-; 1403EBCB0  Curl_ossl_recv  (line unknown)
+; 1403EBCB0  FUN_1403ebcb0  (line unknown)
   1403EBCB0  4053                 PUSH RBX
   1403EBCB2  55                   PUSH RBP
   1403EBCB3  56                   PUSH RSI

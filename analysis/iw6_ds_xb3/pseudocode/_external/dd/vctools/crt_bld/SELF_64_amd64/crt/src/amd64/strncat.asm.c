@@ -2,28 +2,32 @@
 
 // 1403B4340  strncat  (line unknown)
 
-void __cdecl strncat(void)
+/* Library Function - Single Match
+    strncat
+   
+   Library: Visual Studio */
+
+char * __cdecl strncat(char *_Dest,char *_Source,size_t _Count)
 
 {
   ulonglong uVar1;
   char cVar2;
-  ulonglong *in_RCX;
   ulonglong *puVar3;
   ulonglong *puVar4;
   longlong lVar5;
-  ulonglong *in_RDX;
-  ulonglong in_R8;
+  ulonglong *puVar6;
   
-  if (in_R8 != 0) {
-    for (; ((ulonglong)in_RCX & 7) != 0; in_RCX = (ulonglong *)((longlong)in_RCX + 1)) {
-      puVar4 = in_RCX;
-      if ((char)*in_RCX == '\0') goto LAB_1403b43d6;
+  puVar6 = (ulonglong *)_Dest;
+  if (_Count != 0) {
+    for (; ((ulonglong)puVar6 & 7) != 0; puVar6 = (ulonglong *)((longlong)puVar6 + 1)) {
+      puVar4 = puVar6;
+      if ((char)*puVar6 == '\0') goto LAB_1403b43d6;
     }
     do {
       do {
-        puVar3 = in_RCX;
+        puVar3 = puVar6;
         uVar1 = *puVar3;
-        in_RCX = puVar3 + 1;
+        puVar6 = puVar3 + 1;
       } while (((uVar1 ^ 0xffffffffffffffff ^ uVar1 + 0x7efefefefefefeff) & 0x8101010101010100) == 0
               );
       puVar4 = puVar3;
@@ -36,92 +40,92 @@ void __cdecl strncat(void)
              ((puVar4 = (ulonglong *)((longlong)puVar3 + 6), (char)(uVar1 >> 0x30) != '\0' &&
               (puVar4 = (ulonglong *)((longlong)puVar3 + 7), (char)(uVar1 >> 0x38) != '\0'))))));
 LAB_1403b43d6:
-    lVar5 = (longlong)puVar4 - (longlong)in_RDX;
+    lVar5 = (longlong)puVar4 - (longlong)_Source;
     do {
-      if (((ulonglong)in_RDX & 7) == 0) goto LAB_1403b4408;
-      uVar1 = *in_RDX;
-      *(char *)(lVar5 + (longlong)in_RDX) = (char)uVar1;
+      if (((ulonglong)_Source & 7) == 0) goto LAB_1403b4408;
+      uVar1 = *(ulonglong *)_Source;
+      *(char *)(lVar5 + (longlong)_Source) = (char)uVar1;
       if ((char)uVar1 == '\0') {
-        return;
+        return _Dest;
       }
-      in_RDX = (ulonglong *)((longlong)in_RDX + 1);
-      in_R8 = in_R8 - 1;
-    } while (in_R8 != 0);
-    *(char *)(lVar5 + (longlong)in_RDX) = '\0';
+      _Source = (char *)((longlong)_Source + 1);
+      _Count = _Count - 1;
+    } while (_Count != 0);
+    *(char *)(lVar5 + (longlong)_Source) = '\0';
   }
-  return;
+  return _Dest;
   while( true ) {
-    *(char *)(lVar5 + (longlong)in_RDX) = (char)uVar1;
+    *(char *)(lVar5 + (longlong)_Source) = (char)uVar1;
     if ((char)uVar1 == '\0') {
-      return;
+      return _Dest;
     }
-    puVar4 = (ulonglong *)((longlong)in_RDX + 1);
-    if (in_R8 == 1) break;
+    puVar6 = (ulonglong *)((longlong)_Source + 1);
+    if (_Count == 1) break;
     cVar2 = (char)(uVar1 >> 8);
-    *(char *)(lVar5 + (longlong)in_RDX + 1) = cVar2;
+    *(char *)(lVar5 + (longlong)_Source + 1) = cVar2;
     if (cVar2 == '\0') {
-      return;
+      return _Dest;
     }
-    puVar4 = (ulonglong *)((longlong)in_RDX + 2);
-    if (in_R8 == 2) break;
+    puVar6 = (ulonglong *)((longlong)_Source + 2);
+    if (_Count == 2) break;
     cVar2 = (char)(uVar1 >> 0x10);
-    *(char *)(lVar5 + (longlong)in_RDX + 2) = cVar2;
+    *(char *)(lVar5 + (longlong)_Source + 2) = cVar2;
     if (cVar2 == '\0') {
-      return;
+      return _Dest;
     }
-    puVar4 = (ulonglong *)((longlong)in_RDX + 3);
-    if (in_R8 == 3) break;
+    puVar6 = (ulonglong *)((longlong)_Source + 3);
+    if (_Count == 3) break;
     cVar2 = (char)(uVar1 >> 0x18);
-    *(char *)(lVar5 + (longlong)in_RDX + 3) = cVar2;
+    *(char *)(lVar5 + (longlong)_Source + 3) = cVar2;
     if (cVar2 == '\0') {
-      return;
+      return _Dest;
     }
-    puVar4 = (ulonglong *)((longlong)in_RDX + 4);
-    if (in_R8 == 4) break;
+    puVar6 = (ulonglong *)((longlong)_Source + 4);
+    if (_Count == 4) break;
     cVar2 = (char)(uVar1 >> 0x20);
-    *(char *)(lVar5 + (longlong)in_RDX + 4) = cVar2;
+    *(char *)(lVar5 + (longlong)_Source + 4) = cVar2;
     if (cVar2 == '\0') {
-      return;
+      return _Dest;
     }
-    puVar4 = (ulonglong *)((longlong)in_RDX + 5);
-    if (in_R8 == 5) break;
+    puVar6 = (ulonglong *)((longlong)_Source + 5);
+    if (_Count == 5) break;
     cVar2 = (char)(uVar1 >> 0x28);
-    *(char *)(lVar5 + (longlong)in_RDX + 5) = cVar2;
+    *(char *)(lVar5 + (longlong)_Source + 5) = cVar2;
     if (cVar2 == '\0') {
-      return;
+      return _Dest;
     }
-    puVar4 = (ulonglong *)((longlong)in_RDX + 6);
-    if (in_R8 == 6) break;
+    puVar6 = (ulonglong *)((longlong)_Source + 6);
+    if (_Count == 6) break;
     cVar2 = (char)(uVar1 >> 0x30);
-    *(char *)(lVar5 + (longlong)in_RDX + 6) = cVar2;
+    *(char *)(lVar5 + (longlong)_Source + 6) = cVar2;
     if (cVar2 == '\0') {
-      return;
+      return _Dest;
     }
-    puVar4 = (ulonglong *)((longlong)in_RDX + 7);
-    if (in_R8 == 7) break;
+    puVar6 = (ulonglong *)((longlong)_Source + 7);
+    if (_Count == 7) break;
     cVar2 = (char)(uVar1 >> 0x38);
-    *(char *)(lVar5 + (longlong)in_RDX + 7) = cVar2;
+    *(char *)(lVar5 + (longlong)_Source + 7) = cVar2;
     if (cVar2 == '\0') {
-      return;
+      return _Dest;
     }
-    in_RDX = in_RDX + 1;
-    in_R8 = in_R8 - 8;
-    puVar4 = in_RDX;
-    if (in_R8 == 0) break;
+    _Source = (char *)((longlong)_Source + 8);
+    _Count = _Count - 8;
+    puVar6 = (ulonglong *)_Source;
+    if (_Count == 0) break;
 LAB_1403b4408:
     while( true ) {
-      uVar1 = *in_RDX;
-      if ((in_R8 < 8) ||
+      uVar1 = *(ulonglong *)_Source;
+      if ((_Count < 8) ||
          (((uVar1 ^ 0xffffffffffffffff ^ uVar1 + 0x7efefefefefefeff) & 0x8101010101010100) != 0))
       break;
-      *(ulonglong *)(lVar5 + (longlong)in_RDX) = uVar1;
-      in_RDX = in_RDX + 1;
-      in_R8 = in_R8 - 8;
+      *(ulonglong *)(lVar5 + (longlong)_Source) = uVar1;
+      _Source = (char *)((longlong)_Source + 8);
+      _Count = _Count - 8;
     }
-    puVar4 = in_RDX;
-    if (in_R8 == 0) break;
+    puVar6 = (ulonglong *)_Source;
+    if (_Count == 0) break;
   }
-  *(char *)(lVar5 + (longlong)puVar4) = '\0';
-  return;
+  *(char *)(lVar5 + (longlong)puVar6) = '\0';
+  return _Dest;
 }
 

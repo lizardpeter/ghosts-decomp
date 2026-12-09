@@ -2,22 +2,27 @@
 
 // 1403AEAFC  fseek  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/fseek.c:96)
 
-int __cdecl fseek(_iobuf *param_1,long param_2,int param_3)
+/* Library Function - Single Match
+    fseek
+   
+   Library: Visual Studio 2012 Release */
+
+int __cdecl fseek(FILE *_File,long _Offset,int _Origin)
 
 {
   int iVar1;
-  int *piVar2;
+  ulong *puVar2;
   
-  if ((param_1 == (_iobuf *)0x0) || (2 < (uint)param_3)) {
-    piVar2 = _errno();
-    *piVar2 = 0x16;
-    _invalid_parameter_noinfo();
+  if ((_File == (FILE *)0x0) || (2 < (uint)_Origin)) {
+    puVar2 = __doserrno();
+    *puVar2 = 0x16;
+    FUN_1403b7960();
     iVar1 = -1;
   }
   else {
-    _lock_file(param_1);
-    iVar1 = _fseek_nolock(param_1,param_2,param_3);
-    _unlock_file(param_1);
+    _lock_file(_File);
+    iVar1 = _fseek_nolock(_File,_Offset,_Origin);
+    _unlock_file(_File);
   }
   return iVar1;
 }
@@ -25,37 +30,42 @@ int __cdecl fseek(_iobuf *param_1,long param_2,int param_3)
 
 // 1403AEA50  _fseek_nolock  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/fseek.c:136)
 
-int __cdecl _fseek_nolock(_iobuf *param_1,long param_2,int param_3)
+/* Library Function - Single Match
+    _fseek_nolock
+   
+   Library: Visual Studio 2012 Release */
+
+int __cdecl _fseek_nolock(FILE *_File,long _Offset,int _Origin)
 
 {
   uint uVar1;
   long lVar2;
   int iVar3;
-  int *piVar4;
+  ulong *puVar4;
   
-  if ((param_1->_flag & 0x83U) == 0) {
-    piVar4 = _errno();
-    *piVar4 = 0x16;
+  if ((_File->_flag & 0x83U) == 0) {
+    puVar4 = __doserrno();
+    *puVar4 = 0x16;
     iVar3 = -1;
   }
   else {
-    param_1->_flag = param_1->_flag & 0xffffffef;
-    if (param_3 == 1) {
-      lVar2 = _ftell_nolock(param_1);
-      param_3 = 0;
-      param_2 = param_2 + lVar2;
+    _File->_flag = _File->_flag & 0xffffffef;
+    if (_Origin == 1) {
+      lVar2 = _ftell_nolock(_File);
+      _Origin = 0;
+      _Offset = _Offset + lVar2;
     }
-    _flush(param_1);
-    uVar1 = param_1->_flag;
+    _flush(_File);
+    uVar1 = _File->_flag;
     if ((char)uVar1 < '\0') {
-      param_1->_flag = uVar1 & 0xfffffffc;
+      _File->_flag = uVar1 & 0xfffffffc;
     }
     else if ((((uVar1 & 1) != 0) && ((uVar1 & 8) != 0)) && ((uVar1 >> 10 & 1) == 0)) {
-      param_1->_bufsiz = 0x200;
+      _File->_bufsiz = 0x200;
     }
-    iVar3 = _fileno(param_1);
-    lVar2 = _lseek(iVar3,param_2,param_3);
-    iVar3 = (lVar2 != -1) - 1;
+    iVar3 = _fileno(_File);
+    iVar3 = FUN_1403c4d8c(iVar3,_Offset,_Origin);
+    iVar3 = (iVar3 != -1) - 1;
   }
   return iVar3;
 }

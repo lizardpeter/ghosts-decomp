@@ -2,25 +2,32 @@
 
 // 1403AB298  isalpha  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/_ctype.c:66)
 
-int __cdecl isalpha(int param_1)
+/* Library Function - Single Match
+    isalpha
+   
+   Library: Visual Studio 2012 Release */
+
+int __cdecl isalpha(int _C)
 
 {
   uint uVar1;
-  _LocaleUpdate local_28;
+  localeinfo_struct local_28;
+  longlong local_18;
+  char local_10;
   
-  if (__locale_changed == 0) {
-    uVar1 = __initiallocinfo.pctype[param_1] & 0x103;
+  if (DAT_145897150 == 0) {
+    uVar1 = *(ushort *)(PTR_DAT_1405f4448 + (longlong)_C * 2) & 0x103;
   }
   else {
-    _LocaleUpdate::_LocaleUpdate(&local_28,(localeinfo_struct *)0x0);
-    if ((local_28.localeinfo.locinfo)->mb_cur_max < 2) {
-      uVar1 = (local_28.localeinfo.locinfo)->pctype[param_1] & 0x103;
+    _LocaleUpdate::_LocaleUpdate((_LocaleUpdate *)&local_28,(localeinfo_struct *)0x0);
+    if ((local_28.locinfo)->mb_cur_max < 2) {
+      uVar1 = (local_28.locinfo)->pctype[_C] & 0x103;
     }
     else {
-      uVar1 = _isctype_l(param_1,0x103,&local_28.localeinfo);
+      uVar1 = _isctype_l(_C,0x103,&local_28);
     }
-    if (local_28.updated != false) {
-      (local_28.ptd)->_ownlocale = (local_28.ptd)->_ownlocale & 0xfffffffd;
+    if (local_10 != '\0') {
+      *(uint *)(local_18 + 200) = *(uint *)(local_18 + 200) & 0xfffffffd;
     }
   }
   return uVar1;
@@ -29,25 +36,32 @@ int __cdecl isalpha(int param_1)
 
 // 1403AB48C  isupper  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/_ctype.c:90)
 
-int __cdecl isupper(int param_1)
+/* Library Function - Single Match
+    isupper
+   
+   Library: Visual Studio 2012 Release */
+
+int __cdecl isupper(int _C)
 
 {
   uint uVar1;
-  _LocaleUpdate local_28;
+  localeinfo_struct local_28;
+  longlong local_18;
+  char local_10;
   
-  if (__locale_changed == 0) {
-    uVar1 = __initiallocinfo.pctype[param_1] & 1;
+  if (DAT_145897150 == 0) {
+    uVar1 = *(ushort *)(PTR_DAT_1405f4448 + (longlong)_C * 2) & 1;
   }
   else {
-    _LocaleUpdate::_LocaleUpdate(&local_28,(localeinfo_struct *)0x0);
-    if ((local_28.localeinfo.locinfo)->mb_cur_max < 2) {
-      uVar1 = (local_28.localeinfo.locinfo)->pctype[param_1] & 1;
+    _LocaleUpdate::_LocaleUpdate((_LocaleUpdate *)&local_28,(localeinfo_struct *)0x0);
+    if ((local_28.locinfo)->mb_cur_max < 2) {
+      uVar1 = (local_28.locinfo)->pctype[_C] & 1;
     }
     else {
-      uVar1 = _isctype_l(param_1,1,&local_28.localeinfo);
+      uVar1 = _isctype_l(_C,1,&local_28);
     }
-    if (local_28.updated != false) {
-      (local_28.ptd)->_ownlocale = (local_28.ptd)->_ownlocale & 0xfffffffd;
+    if (local_10 != '\0') {
+      *(uint *)(local_18 + 200) = *(uint *)(local_18 + 200) & 0xfffffffd;
     }
   }
   return uVar1;
@@ -56,25 +70,32 @@ int __cdecl isupper(int param_1)
 
 // 1403AB394  isdigit  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/_ctype.c:138)
 
-int __cdecl isdigit(int param_1)
+/* Library Function - Single Match
+    isdigit
+   
+   Library: Visual Studio 2012 Release */
+
+int __cdecl isdigit(int _C)
 
 {
   uint uVar1;
-  _LocaleUpdate local_28;
+  localeinfo_struct local_28;
+  longlong local_18;
+  char local_10;
   
-  if (__locale_changed == 0) {
-    uVar1 = __initiallocinfo.pctype[param_1] & 4;
+  if (DAT_145897150 == 0) {
+    uVar1 = *(ushort *)(PTR_DAT_1405f4448 + (longlong)_C * 2) & 4;
   }
   else {
-    _LocaleUpdate::_LocaleUpdate(&local_28,(localeinfo_struct *)0x0);
-    if ((local_28.localeinfo.locinfo)->mb_cur_max < 2) {
-      uVar1 = (local_28.localeinfo.locinfo)->pctype[param_1] & 4;
+    _LocaleUpdate::_LocaleUpdate((_LocaleUpdate *)&local_28,(localeinfo_struct *)0x0);
+    if ((local_28.locinfo)->mb_cur_max < 2) {
+      uVar1 = (local_28.locinfo)->pctype[_C] & 4;
     }
     else {
-      uVar1 = _isctype_l(param_1,4,&local_28.localeinfo);
+      uVar1 = _isctype_l(_C,4,&local_28);
     }
-    if (local_28.updated != false) {
-      (local_28.ptd)->_ownlocale = (local_28.ptd)->_ownlocale & 0xfffffffd;
+    if (local_10 != '\0') {
+      *(uint *)(local_18 + 200) = *(uint *)(local_18 + 200) & 0xfffffffd;
     }
   }
   return uVar1;
@@ -83,25 +104,32 @@ int __cdecl isdigit(int param_1)
 
 // 1403AB508  isxdigit  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/_ctype.c:162)
 
-int __cdecl isxdigit(int param_1)
+/* Library Function - Single Match
+    isxdigit
+   
+   Library: Visual Studio 2012 Release */
+
+int __cdecl isxdigit(int _C)
 
 {
   uint uVar1;
-  _LocaleUpdate local_28;
+  localeinfo_struct local_28;
+  longlong local_18;
+  char local_10;
   
-  if (__locale_changed == 0) {
-    uVar1 = __initiallocinfo.pctype[param_1] & 0x80;
+  if (DAT_145897150 == 0) {
+    uVar1 = *(ushort *)(PTR_DAT_1405f4448 + (longlong)_C * 2) & 0x80;
   }
   else {
-    _LocaleUpdate::_LocaleUpdate(&local_28,(localeinfo_struct *)0x0);
-    if ((local_28.localeinfo.locinfo)->mb_cur_max < 2) {
-      uVar1 = (local_28.localeinfo.locinfo)->pctype[param_1] & 0x80;
+    _LocaleUpdate::_LocaleUpdate((_LocaleUpdate *)&local_28,(localeinfo_struct *)0x0);
+    if ((local_28.locinfo)->mb_cur_max < 2) {
+      uVar1 = (local_28.locinfo)->pctype[_C] & 0x80;
     }
     else {
-      uVar1 = _isctype_l(param_1,0x80,&local_28.localeinfo);
+      uVar1 = _isctype_l(_C,0x80,&local_28);
     }
-    if (local_28.updated != false) {
-      (local_28.ptd)->_ownlocale = (local_28.ptd)->_ownlocale & 0xfffffffd;
+    if (local_10 != '\0') {
+      *(uint *)(local_18 + 200) = *(uint *)(local_18 + 200) & 0xfffffffd;
     }
   }
   return uVar1;
@@ -110,25 +138,32 @@ int __cdecl isxdigit(int param_1)
 
 // 1403AB410  isspace  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/_ctype.c:186)
 
-int __cdecl isspace(int param_1)
+/* Library Function - Single Match
+    isspace
+   
+   Library: Visual Studio 2012 Release */
+
+int __cdecl isspace(int _C)
 
 {
   uint uVar1;
-  _LocaleUpdate local_28;
+  localeinfo_struct local_28;
+  longlong local_18;
+  char local_10;
   
-  if (__locale_changed == 0) {
-    uVar1 = __initiallocinfo.pctype[param_1] & 8;
+  if (DAT_145897150 == 0) {
+    uVar1 = *(ushort *)(PTR_DAT_1405f4448 + (longlong)_C * 2) & 8;
   }
   else {
-    _LocaleUpdate::_LocaleUpdate(&local_28,(localeinfo_struct *)0x0);
-    if ((local_28.localeinfo.locinfo)->mb_cur_max < 2) {
-      uVar1 = (local_28.localeinfo.locinfo)->pctype[param_1] & 8;
+    _LocaleUpdate::_LocaleUpdate((_LocaleUpdate *)&local_28,(localeinfo_struct *)0x0);
+    if ((local_28.locinfo)->mb_cur_max < 2) {
+      uVar1 = (local_28.locinfo)->pctype[_C] & 8;
     }
     else {
-      uVar1 = _isctype_l(param_1,8,&local_28.localeinfo);
+      uVar1 = _isctype_l(_C,8,&local_28);
     }
-    if (local_28.updated != false) {
-      (local_28.ptd)->_ownlocale = (local_28.ptd)->_ownlocale & 0xfffffffd;
+    if (local_10 != '\0') {
+      *(uint *)(local_18 + 200) = *(uint *)(local_18 + 200) & 0xfffffffd;
     }
   }
   return uVar1;
@@ -137,25 +172,32 @@ int __cdecl isspace(int param_1)
 
 // 1403AB218  isalnum  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/_ctype.c:234)
 
-int __cdecl isalnum(int param_1)
+/* Library Function - Single Match
+    isalnum
+   
+   Library: Visual Studio 2012 Release */
+
+int __cdecl isalnum(int _C)
 
 {
   uint uVar1;
-  _LocaleUpdate local_28;
+  localeinfo_struct local_28;
+  longlong local_18;
+  char local_10;
   
-  if (__locale_changed == 0) {
-    uVar1 = __initiallocinfo.pctype[param_1] & 0x107;
+  if (DAT_145897150 == 0) {
+    uVar1 = *(ushort *)(PTR_DAT_1405f4448 + (longlong)_C * 2) & 0x107;
   }
   else {
-    _LocaleUpdate::_LocaleUpdate(&local_28,(localeinfo_struct *)0x0);
-    if ((local_28.localeinfo.locinfo)->mb_cur_max < 2) {
-      uVar1 = (local_28.localeinfo.locinfo)->pctype[param_1] & 0x107;
+    _LocaleUpdate::_LocaleUpdate((_LocaleUpdate *)&local_28,(localeinfo_struct *)0x0);
+    if ((local_28.locinfo)->mb_cur_max < 2) {
+      uVar1 = (local_28.locinfo)->pctype[_C] & 0x107;
     }
     else {
-      uVar1 = _isctype_l(param_1,0x107,&local_28.localeinfo);
+      uVar1 = _isctype_l(_C,0x107,&local_28);
     }
-    if (local_28.updated != false) {
-      (local_28.ptd)->_ownlocale = (local_28.ptd)->_ownlocale & 0xfffffffd;
+    if (local_10 != '\0') {
+      *(uint *)(local_18 + 200) = *(uint *)(local_18 + 200) & 0xfffffffd;
     }
   }
   return uVar1;
@@ -164,25 +206,32 @@ int __cdecl isalnum(int param_1)
 
 // 1403AB318  iscntrl  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/_ctype.c:306)
 
-int __cdecl iscntrl(int param_1)
+/* Library Function - Single Match
+    iscntrl
+   
+   Library: Visual Studio 2012 Release */
+
+int __cdecl iscntrl(int _C)
 
 {
   uint uVar1;
-  _LocaleUpdate local_28;
+  localeinfo_struct local_28;
+  longlong local_18;
+  char local_10;
   
-  if (__locale_changed == 0) {
-    uVar1 = __initiallocinfo.pctype[param_1] & 0x20;
+  if (DAT_145897150 == 0) {
+    uVar1 = *(ushort *)(PTR_DAT_1405f4448 + (longlong)_C * 2) & 0x20;
   }
   else {
-    _LocaleUpdate::_LocaleUpdate(&local_28,(localeinfo_struct *)0x0);
-    if ((local_28.localeinfo.locinfo)->mb_cur_max < 2) {
-      uVar1 = (local_28.localeinfo.locinfo)->pctype[param_1] & 0x20;
+    _LocaleUpdate::_LocaleUpdate((_LocaleUpdate *)&local_28,(localeinfo_struct *)0x0);
+    if ((local_28.locinfo)->mb_cur_max < 2) {
+      uVar1 = (local_28.locinfo)->pctype[_C] & 0x20;
     }
     else {
-      uVar1 = _isctype_l(param_1,0x20,&local_28.localeinfo);
+      uVar1 = _isctype_l(_C,0x20,&local_28);
     }
-    if (local_28.updated != false) {
-      (local_28.ptd)->_ownlocale = (local_28.ptd)->_ownlocale & 0xfffffffd;
+    if (local_10 != '\0') {
+      *(uint *)(local_18 + 200) = *(uint *)(local_18 + 200) & 0xfffffffd;
     }
   }
   return uVar1;

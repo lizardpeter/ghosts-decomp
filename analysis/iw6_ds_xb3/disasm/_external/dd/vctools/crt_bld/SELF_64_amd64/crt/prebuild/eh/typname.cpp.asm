@@ -36,7 +36,7 @@ LAB_1403c1538:
   1403C1546  5B                   POP RBX
   1403C1547  C3                   RET
 
-; 1404810B4  fin$0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/typname.cpp:72)
+; 1404810B4  FUN_1404810b4  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/typname.cpp:72)
   1404810B4  4055                 PUSH RBP
   1404810B6  4883EC20             SUB RSP,0x20
   1404810BA  488BEA               MOV RBP,RDX

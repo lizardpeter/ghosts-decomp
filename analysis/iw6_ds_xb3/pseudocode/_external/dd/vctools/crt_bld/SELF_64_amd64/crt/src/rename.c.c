@@ -2,7 +2,12 @@
 
 // 1403AF9E0  rename  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/rename.c:44)
 
-int __cdecl rename(char *param_1,char *param_2)
+/* Library Function - Single Match
+    rename
+   
+   Library: Visual Studio 2012 Release */
+
+int __cdecl rename(char *_OldFilename,char *_NewFilename)
 
 {
   int iVar1;
@@ -13,7 +18,7 @@ int __cdecl rename(char *param_1,char *param_2)
   wchar_t *lpWideCharStr;
   UINT CodePage;
   
-  iVar1 = __crtIsPackagedApp();
+  iVar1 = FUN_1403c0934();
   CodePage = 0;
   if (iVar1 == 0) {
     BVar2 = AreFileApisANSI();
@@ -22,19 +27,19 @@ int __cdecl rename(char *param_1,char *param_2)
       CodePage = 1;
     }
   }
-  iVar1 = MultiByteToWideChar(CodePage,0,param_1,-1,(LPWSTR)0x0,0);
-  if ((iVar1 == 0) || (iVar3 = MultiByteToWideChar(CodePage,0,param_2,-1,(LPWSTR)0x0,0), iVar3 == 0)
-     ) {
+  iVar1 = MultiByteToWideChar(CodePage,0,_OldFilename,-1,(LPWSTR)0x0,0);
+  if ((iVar1 == 0) ||
+     (iVar3 = MultiByteToWideChar(CodePage,0,_NewFilename,-1,(LPWSTR)0x0,0), iVar3 == 0)) {
     DVar5 = GetLastError();
     _dosmaperr(DVar5);
   }
   else {
     lpWideCharStr = _malloc_crt((longlong)(iVar3 + iVar1) * 2);
     if (lpWideCharStr != (wchar_t *)0x0) {
-      iVar4 = MultiByteToWideChar(CodePage,0,param_1,-1,lpWideCharStr,iVar1);
+      iVar4 = MultiByteToWideChar(CodePage,0,_OldFilename,-1,lpWideCharStr,iVar1);
       if ((iVar4 != 0) &&
-         (iVar3 = MultiByteToWideChar(CodePage,0,param_2,-1,lpWideCharStr + iVar1,iVar3), iVar3 != 0
-         )) {
+         (iVar3 = MultiByteToWideChar(CodePage,0,_NewFilename,-1,lpWideCharStr + iVar1,iVar3),
+         iVar3 != 0)) {
         iVar1 = _wrename(lpWideCharStr,lpWideCharStr + iVar1);
         free(lpWideCharStr);
         return iVar1;
@@ -51,14 +56,19 @@ int __cdecl rename(char *param_1,char *param_2)
 
 // 1403C5688  _wrename  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/rename.c:103)
 
-int __cdecl _wrename(wchar_t *param_1,wchar_t *param_2)
+/* Library Function - Single Match
+    _wrename
+   
+   Library: Visual Studio 2012 Release */
+
+int __cdecl _wrename(wchar_t *_OldFilename,wchar_t *_NewFilename)
 
 {
   BOOL BVar1;
   ulong uVar2;
   int iVar3;
   
-  BVar1 = MoveFileExW(param_1,param_2,2);
+  BVar1 = MoveFileExW(_OldFilename,_NewFilename,2);
   if (BVar1 == 0) {
     uVar2 = GetLastError();
   }

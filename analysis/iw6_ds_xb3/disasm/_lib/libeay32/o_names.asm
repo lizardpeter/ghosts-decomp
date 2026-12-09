@@ -151,7 +151,7 @@ LAB_14041181a:
 LAB_14041181e:
   14041181E  C20000               RET 0x0
 
-; 140411830  OBJ_NAME_cleanup  (line unknown)
+; 140411830  FUN_140411830  (line unknown)
   140411830  4053                 PUSH RBX
   140411832  B820000000           MOV EAX,0x20
   140411837  E8D497F9FF           CALL 0x1403ab010
@@ -189,7 +189,7 @@ LAB_1404118c1:
   1404118C5  5B                   POP RBX
   1404118C6  C3                   RET
 
-; 1404118D0  OBJ_NAME_get  (line unknown)
+; 1404118D0  FUN_1404118d0  (line unknown)
   1404118D0  48896C2410           MOV qword ptr [RSP + 0x10],RBP
   1404118D5  4889742418           MOV qword ptr [RSP + 0x18],RSI
   1404118DA  57                   PUSH RDI
@@ -266,7 +266,7 @@ LAB_1404119cb:
   1404119CB  488B4010             MOV RAX,qword ptr [RAX + 0x10]
   1404119CF  EBE5                 JMP 0x1404119b6
 
-; 1404119E0  OBJ_NAME_add  (line unknown)
+; 1404119E0  FUN_1404119e0  (line unknown)
   1404119E0  48895C2408           MOV qword ptr [RSP + 0x8],RBX
   1404119E5  4889742410           MOV qword ptr [RSP + 0x10],RSI
   1404119EA  57                   PUSH RDI

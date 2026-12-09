@@ -23,6 +23,6 @@ LAB_1403cb47f:
   1403CB47F  4883C428             ADD RSP,0x28
   1403CB483  C3                   RET
 
-; 1403CB43C  __set_app_type  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/errmode.c:93)
+; 1403CB43C  FUN_1403cb43c  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/errmode.c:93)
   1403CB43C  890D1EBD4C05         MOV dword ptr [0x145897160],ECX
   1403CB442  C3                   RET

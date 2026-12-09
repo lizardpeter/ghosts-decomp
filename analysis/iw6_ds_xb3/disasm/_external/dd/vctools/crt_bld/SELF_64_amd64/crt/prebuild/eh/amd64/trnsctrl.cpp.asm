@@ -95,7 +95,7 @@ LAB_1403aa38b:
   1403AA781  5B                   POP RBX
   1403AA782  C3                   RET
 
-; 1403AA784  _SetThrowImageBase  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/amd64/trnsctrl.cpp:86)
+; 1403AA784  FUN_1403aa784  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/amd64/trnsctrl.cpp:86)
   1403AA784  4053                 PUSH RBX
   1403AA786  4883EC20             SUB RSP,0x20
   1403AA78A  488BD9               MOV RBX,RCX
@@ -462,7 +462,7 @@ LAB_1403aa6f0:
   1403AA6F9  48898820010000       MOV qword ptr [RAX + 0x120],RCX
   1403AA700  EBE3                 JMP 0x1403aa6e5
 
-; 1403AA7A0  _UnwindNestedFrames  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/amd64/trnsctrl.cpp:444)
+; 1403AA7A0  FUN_1403aa7a0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/amd64/trnsctrl.cpp:444)
   1403AA7A0  488BC4               MOV RAX,RSP
   1403AA7A3  48895810             MOV qword ptr [RAX + 0x10],RBX
   1403AA7A7  48897018             MOV qword ptr [RAX + 0x18],RSI

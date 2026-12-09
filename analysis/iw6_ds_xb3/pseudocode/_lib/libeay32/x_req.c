@@ -12,7 +12,7 @@ undefined8 FUN_14042ac70(int param_1,longlong *param_2)
   
   lVar1 = *param_2;
   if (param_1 == 1) {
-    lVar2 = sk_new_null();
+    lVar2 = FUN_1403fb270();
     *(longlong *)(lVar1 + 0x28) = lVar2;
     if (lVar2 == 0) {
       return 0;

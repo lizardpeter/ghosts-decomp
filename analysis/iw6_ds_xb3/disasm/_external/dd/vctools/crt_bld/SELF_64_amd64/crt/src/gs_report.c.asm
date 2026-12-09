@@ -58,6 +58,8 @@ LAB_1403b671a:
   1403B67B7  48894C0420           MOV qword ptr [RSP + RAX*0x1 + 0x20],RCX
   1403B67BC  488D0D6DFF1700       LEA RCX,[0x140536730]
   1403B67C3  E8E8FEFFFF           CALL 0x1403b66b0
+  1403B67C8  4883C438             ADD RSP,0x38
+  1403B67CC  C3                   RET
 
 ; 1403B67E4  __report_securityfailure  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/gs_report.c:386)
   1403B67E4  894C2408             MOV dword ptr [RSP + 0x8],ECX
@@ -89,8 +91,12 @@ LAB_1403b6802:
   1403B686A  48891401             MOV qword ptr [RCX + RAX*0x1],RDX
   1403B686E  488D0DBBFE1700       LEA RCX,[0x140536730]
   1403B6875  E836FEFFFF           CALL 0x1403b66b0
+  1403B687A  4883C428             ADD RSP,0x28
+  1403B687E  C3                   RET
 
 ; 1403B67D0  __report_rangecheckfailure  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/gs_report.c:480)
   1403B67D0  4883EC28             SUB RSP,0x28
   1403B67D4  B908000000           MOV ECX,0x8
   1403B67D9  E806000000           CALL 0x1403b67e4
+  1403B67DE  4883C428             ADD RSP,0x28
+  1403B67E2  C3                   RET

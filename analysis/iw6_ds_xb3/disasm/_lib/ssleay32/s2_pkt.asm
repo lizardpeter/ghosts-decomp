@@ -798,7 +798,7 @@ LAB_1404585e1:
   140458604  5D                   POP RBP
   140458605  C3                   RET
 
-; 140458610  ssl2_read  (line unknown)
+; 140458610  FUN_140458610  (line unknown)
   140458610  B828000000           MOV EAX,0x28
   140458615  E8F629F5FF           CALL 0x1403ab010
   14045861A  482BE0               SUB RSP,RAX
@@ -806,7 +806,7 @@ LAB_1404585e1:
   140458620  4883C428             ADD RSP,0x28
   140458624  E907F9FFFF           JMP 0x140457f30
 
-; 140458630  ssl2_peek  (line unknown)
+; 140458630  FUN_140458630  (line unknown)
   140458630  B828000000           MOV EAX,0x28
   140458635  E8D629F5FF           CALL 0x1403ab010
   14045863A  482BE0               SUB RSP,RAX
@@ -814,7 +814,7 @@ LAB_1404585e1:
   140458641  4883C428             ADD RSP,0x28
   140458645  E9E6F8FFFF           JMP 0x140457f30
 
-; 140458650  ssl2_write  (line unknown)
+; 140458650  FUN_140458650  (line unknown)
   140458650  48895C2410           MOV qword ptr [RSP + 0x10],RBX
   140458655  48896C2418           MOV qword ptr [RSP + 0x18],RBP
   14045865A  57                   PUSH RDI
@@ -912,7 +912,7 @@ LAB_14045877b:
   14045877B  428D041E             LEA EAX,[RSI + R11*0x1]
   14045877F  EBE5                 JMP 0x140458766
 
-; 140458790  ssl2_part_read  (line unknown)
+; 140458790  FUN_140458790  (line unknown)
   140458790  4053                 PUSH RBX
   140458792  B830000000           MOV EAX,0x30
   140458797  E87428F5FF           CALL 0x1403ab010
@@ -980,7 +980,7 @@ LAB_140458850:
   140458856  5B                   POP RBX
   140458857  C3                   RET
 
-; 140458860  ssl2_do_write  (line unknown)
+; 140458860  FUN_140458860  (line unknown)
   140458860  4053                 PUSH RBX
   140458862  B840000000           MOV EAX,0x40
   140458867  E8A427F5FF           CALL 0x1403ab010

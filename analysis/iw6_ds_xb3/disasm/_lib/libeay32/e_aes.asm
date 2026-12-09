@@ -86,7 +86,7 @@ LAB_1404735e0:
   14047363F  5B                   POP RBX
   140473640  C3                   RET
 
-; 140473650  EVP_aes_128_cbc  (line unknown)
+; 140473650  FUN_140473650  (line unknown)
   140473650  488D0529021000       LEA RAX,[0x140573880]
   140473657  C3                   RET
 
@@ -110,11 +110,11 @@ LAB_1404735e0:
   14047369D  5B                   POP RBX
   14047369E  C3                   RET
 
-; 1404736A0  EVP_aes_192_cbc  (line unknown)
+; 1404736A0  FUN_1404736a0  (line unknown)
   1404736A0  488D0559031000       LEA RAX,[0x140573a00]
   1404736A7  C3                   RET
 
-; 1404736B0  EVP_aes_256_cbc  (line unknown)
+; 1404736B0  FUN_1404736b0  (line unknown)
   1404736B0  488D05C9041000       LEA RAX,[0x140573b80]
   1404736B7  C3                   RET
 

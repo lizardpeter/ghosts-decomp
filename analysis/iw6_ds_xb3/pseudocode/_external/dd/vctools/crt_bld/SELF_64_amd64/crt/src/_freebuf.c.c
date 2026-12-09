@@ -2,15 +2,20 @@
 
 // 1403C3628  _freebuf  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/_freebuf.c:45)
 
-void __cdecl _freebuf(_iobuf *param_1)
+/* Library Function - Single Match
+    _freebuf
+   
+   Library: Visual Studio 2012 Release */
+
+void __cdecl _freebuf(FILE *_File)
 
 {
-  if (((param_1->_flag & 0x83) != 0) && ((param_1->_flag & 8) != 0)) {
-    free(param_1->_base);
-    param_1->_flag = param_1->_flag & 0xfffffbf7;
-    param_1->_ptr = (char *)0x0;
-    param_1->_base = (char *)0x0;
-    param_1->_cnt = 0;
+  if (((_File->_flag & 0x83) != 0) && ((_File->_flag & 8) != 0)) {
+    free(_File->_base);
+    _File->_flag = _File->_flag & 0xfffffbf7;
+    _File->_ptr = (char *)0x0;
+    _File->_base = (char *)0x0;
+    _File->_cnt = 0;
   }
   return;
 }

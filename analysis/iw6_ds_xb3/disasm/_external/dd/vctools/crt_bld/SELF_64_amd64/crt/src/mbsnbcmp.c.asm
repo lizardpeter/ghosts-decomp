@@ -110,6 +110,6 @@ LAB_1403d1b97:
   1403D1BAA  5F                   POP RDI
   1403D1BAB  C3                   RET
 
-; 1403D1A78  _mbsnbcmp  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/mbsnbcmp.c:106)
+; 1403D1A78  FUN_1403d1a78  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/mbsnbcmp.c:106)
   1403D1A78  4533C9               XOR R9D,R9D
   1403D1A7B  E900000000           JMP 0x1403d1a80

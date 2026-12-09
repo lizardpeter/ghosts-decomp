@@ -1982,7 +1982,7 @@ LAB_14040cc4b:
   14040CC6C  5D                   POP RBP
   14040CC6D  C3                   RET
 
-; 14040CD10  BIO_printf  (line unknown)
+; 14040CD10  FUN_14040cd10  (line unknown)
   14040CD10  4889542410           MOV qword ptr [RSP + 0x10],RDX
   14040CD15  4C89442418           MOV qword ptr [RSP + 0x18],R8
   14040CD1A  4C894C2420           MOV qword ptr [RSP + 0x20],R9
@@ -2042,7 +2042,7 @@ LAB_14040cde3:
   14040CE03  5B                   POP RBX
   14040CE04  C3                   RET
 
-; 14040CE10  BIO_snprintf  (line unknown)
+; 14040CE10  FUN_14040ce10  (line unknown)
   14040CE10  4C89442418           MOV qword ptr [RSP + 0x18],R8
   14040CE15  4C894C2420           MOV qword ptr [RSP + 0x20],R9
   14040CE1A  B868000000           MOV EAX,0x68

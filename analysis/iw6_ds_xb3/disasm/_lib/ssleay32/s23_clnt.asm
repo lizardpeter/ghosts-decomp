@@ -598,7 +598,7 @@ LAB_140450733:
   140450744  5B                   POP RBX
   140450745  C3                   RET
 
-; 140450750  ssl23_connect  (line unknown)
+; 140450750  FUN_140450750  (line unknown)
   140450750  4053                 PUSH RBX
   140450752  55                   PUSH RBP
   140450753  B838000000           MOV EAX,0x38
@@ -789,6 +789,6 @@ LAB_1404509e2:
   1404509EE  5B                   POP RBX
   1404509EF  C3                   RET
 
-; 1404509F0  SSLv23_client_method  (line unknown)
+; 1404509F0  FUN_1404509f0  (line unknown)
   1404509F0  488D0599591B00       LEA RAX,[0x140606390]
   1404509F7  C3                   RET

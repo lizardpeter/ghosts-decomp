@@ -26,9 +26,9 @@ void FUN_1403f19f0(void)
   undefined1 local_58 [24];
   ulonglong local_40;
   
-  local_40 = __security_cookie ^ (ulonglong)auStackY_d8;
+  local_40 = DAT_1405f3a30 ^ (ulonglong)auStackY_d8;
   DVar1 = GetVersion();
-  if ((0x7fffffff < DVar1) || (iVar2 = OPENSSL_isservice(), iVar2 < 1)) {
+  if ((0x7fffffff < DVar1) || (iVar2 = FUN_1404038e0(), iVar2 < 1)) {
     hdc = CreateDCW(L"DISPLAY",(LPCWSTR)0x0,(LPCWSTR)0x0,(DEVMODEW *)0x0);
     hdc_00 = CreateCompatibleDC(hdc);
     iVar2 = GetDeviceCaps(hdc,8);
@@ -37,20 +37,20 @@ void FUN_1403f19f0(void)
     pvVar4 = SelectObject(hdc_00,hbit);
     GetObjectW(hbit,0x20,local_78);
     cb = (uint)local_68 * local_70 * local_6c;
-    lpvBits = (LPVOID)CRYPTO_malloc(cb,".\\crypto\\rand\\rand_win.c",0x306);
+    lpvBits = (LPVOID)FUN_1403f9a70(cb,".\\crypto\\rand\\rand_win.c",0x306);
     if (lpvBits != (LPVOID)0x0) {
       y1 = 0;
       if (0 < iVar3 + -0x10) {
         do {
           BitBlt(hdc_00,0,0,iVar2,0x10,hdc,0,y1,0xcc0020);
           GetBitmapBits(hbit,cb,lpvBits);
-          EVP_sha1();
-          EVP_Digest(lpvBits,cb,local_58,0);
-          RAND_add(local_58,0x14,0);
+          FUN_140403620();
+          FUN_1404032e0(lpvBits,cb,local_58,0);
+          FUN_1403f1510(local_58,0x14,0);
           y1 = y1 + 0x10;
         } while (y1 < iVar3 + -0x10);
       }
-      CRYPTO_free(lpvBits);
+      FUN_1403f9df0(lpvBits);
     }
     pvVar4 = SelectObject(hdc_00,pvVar4);
     DeleteObject(pvVar4);
@@ -61,13 +61,13 @@ void FUN_1403f19f0(void)
 }
 
 
-// 1403F1C70  RAND_poll  (line unknown)
+// 1403F1C70  FUN_1403f1c70  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 /* WARNING: Removing unreachable block (ram,0x0001403f1ee8) */
 
-undefined8 RAND_poll(void)
+undefined8 FUN_1403f1c70(void)
 
 {
   int iVar1;
@@ -120,7 +120,7 @@ undefined8 RAND_poll(void)
   undefined1 local_88 [64];
   ulonglong local_48;
   
-  local_48 = __security_cookie ^ (ulonglong)auStack_998;
+  local_48 = DAT_1405f3a30 ^ (ulonglong)auStack_998;
   pFVar10 = (FARPROC)0x0;
   local_940 = 0;
   local_960 = 0;
@@ -139,13 +139,13 @@ undefined8 RAND_poll(void)
     local_978 = &local_968;
     IVar8 = (*pFVar6)(0,L"LanmanWorkstation",0,0);
     if ((int)IVar8 == 0) {
-      RAND_add(CONCAT44(uStack_964,local_968),0xd8,0x4046800000000000);
+      FUN_1403f1510(CONCAT44(uStack_964,local_968),0xd8,0x4046800000000000);
       (*pFVar7)(CONCAT44(uStack_964,local_968));
     }
     local_978 = &local_968;
     IVar8 = (*pFVar6)(0,L"LanmanServer",0,0);
     if ((int)IVar8 == 0) {
-      RAND_add(CONCAT44(uStack_964,local_968),0x44,0x4031000000000000);
+      FUN_1403f1510(CONCAT44(uStack_964,local_968),0x44,0x4031000000000000);
       (*pFVar7)(CONCAT44(uStack_964,local_968));
     }
   }
@@ -170,7 +170,7 @@ undefined8 RAND_poll(void)
       IVar8 = (*pFVar9)(local_940,0x40,local_88);
       bVar14 = (int)IVar8 != 0;
       if (bVar14) {
-        RAND_add(local_88,0x40,0);
+        FUN_1403f1510(local_88,0x40,0);
         local_960 = 1;
       }
       (*pFVar6)(local_940,0);
@@ -181,7 +181,7 @@ undefined8 RAND_poll(void)
     if ((int)IVar8 != 0) {
       IVar8 = (*pFVar9)(local_940,0x40,local_88);
       if ((int)IVar8 != 0) {
-        RAND_add(local_88,0x40,0x4050000000000000);
+        FUN_1403f1510(local_88,0x40,0x4050000000000000);
         pFVar13 = (FARPROC)0x1;
         local_960 = 1;
       }
@@ -192,27 +192,27 @@ undefined8 RAND_poll(void)
   if (pHVar5 != (HMODULE)0x0) {
     FreeLibrary(pHVar5);
   }
-  if (((local_828.dwPlatformId != 2) || (iVar1 = OPENSSL_isservice(), iVar1 == 0)) &&
+  if (((local_828.dwPlatformId != 2) || (iVar1 = FUN_1404038e0(), iVar1 == 0)) &&
      (pHVar5 = LoadLibraryW(L"USER32.DLL"), pHVar5 != (HMODULE)0x0)) {
     pFVar7 = GetProcAddress(pHVar5,"GetForegroundWindow");
     pFVar6 = GetProcAddress(pHVar5,"GetCursorInfo");
     pFVar10 = GetProcAddress(pHVar5,"GetQueueStatus");
     if (pFVar7 != (FARPROC)0x0) {
       local_948 = (FARPROC)(*pFVar7)();
-      RAND_add(&local_948,8,0);
+      FUN_1403f1510(&local_948,8,0);
     }
     if ((((pFVar6 == (FARPROC)0x0) || (local_828.dwPlatformId != 2)) ||
         (4 < local_828.dwMajorVersion)) && (pFVar6 != (FARPROC)0x0)) {
       local_8e8[0] = 0x18;
       IVar8 = (*pFVar6)(local_8e8);
       if ((int)IVar8 != 0) {
-        RAND_add(local_8e8,local_8e8[0],0x4000000000000000);
+        FUN_1403f1510(local_8e8,local_8e8[0],0x4000000000000000);
       }
     }
     if (pFVar10 != (FARPROC)0x0) {
       IVar8 = (*pFVar10)(0xbf);
       local_950[0] = (DWORD)IVar8;
-      RAND_add(local_950,4,0x3ff0000000000000);
+      FUN_1403f1510(local_950,4,0x3ff0000000000000);
     }
     FreeLibrary(pHVar5);
   }
@@ -255,7 +255,7 @@ undefined8 RAND_poll(void)
       if ((int)IVar8 != 0) {
         local_938 = 0x2a;
         do {
-          RAND_add(&local_908,local_908 & 0xffffffff,0x4008000000000000);
+          FUN_1403f1510(&local_908,local_908 & 0xffffffff,0x4008000000000000);
           local_8a0[1] = 0;
           local_8a0[2] = 0;
           local_8a0[3] = 0;
@@ -268,7 +268,7 @@ undefined8 RAND_poll(void)
             local_934 = 0x50;
             do {
               iVar1 = local_934;
-              RAND_add(local_8a0,local_8a0[0] & 0xffffffff,0x4014000000000000);
+              FUN_1403f1510(local_8a0,local_8a0[0] & 0xffffffff,0x4014000000000000);
               IVar8 = (*pFVar9)(local_8a0);
               if (((int)IVar8 == 0) ||
                  ((iVar12 != 0 && (DVar3 = GetTickCount(), 999 < DVar3 - DVar2)))) break;
@@ -288,7 +288,7 @@ undefined8 RAND_poll(void)
       IVar8 = (*local_920)(hObject,local_708);
       if ((int)IVar8 != 0) {
         do {
-          RAND_add(local_708,local_708[0],0x4022000000000000);
+          FUN_1403f1510(local_708,local_708[0],0x4022000000000000);
           IVar8 = (*pFVar7)(hObject,local_708);
           if ((int)IVar8 == 0) break;
         } while ((iVar12 == 0) || (DVar3 = GetTickCount(), DVar3 - DVar2 < 1000));
@@ -302,7 +302,7 @@ undefined8 RAND_poll(void)
       iVar1 = iVar12;
       if ((int)IVar8 != 0) {
         do {
-          RAND_add(local_8e8,local_8e8[0],0x4018000000000000);
+          FUN_1403f1510(local_8e8,local_8e8[0],0x4018000000000000);
           IVar8 = (*pFVar7)(hObject,local_8e8);
           iVar1 = local_960;
           if ((int)IVar8 == 0) break;
@@ -317,7 +317,7 @@ undefined8 RAND_poll(void)
       pFVar7 = local_8b0;
       if ((int)IVar8 != 0) {
         do {
-          RAND_add(local_4c8,local_4c8[0],0x4022000000000000);
+          FUN_1403f1510(local_4c8,local_4c8[0],0x4022000000000000);
           IVar8 = (*pFVar7)(hObject,local_4c8);
           if ((int)IVar8 == 0) break;
         } while ((iVar12 == 0) || (DVar3 = GetTickCount(), DVar3 - DVar2 < 1000));
@@ -338,30 +338,30 @@ LAB_1403f256f:
   else {
     BVar4 = QueryPerformanceCounter(&local_930);
     if (BVar4 != 0) {
-      RAND_add(&local_930,8,0);
+      FUN_1403f1510(&local_930,8,0);
       goto LAB_1403f256f;
     }
     DAT_1405f5328 = 0;
   }
   local_968 = GetTickCount();
-  RAND_add(&local_968,4,0);
+  FUN_1403f1510(&local_968,4,0);
 LAB_1403f2590:
   GlobalMemoryStatus(&local_868);
-  RAND_add(&local_868,0x38,0x3ff0000000000000);
+  FUN_1403f1510(&local_868,0x38,0x3ff0000000000000);
   local_950[0] = GetCurrentProcessId();
-  RAND_add(local_950,4,0x3ff0000000000000);
+  FUN_1403f1510(local_950,4,0x3ff0000000000000);
   return 1;
 }
 
 
-// 1403F2620  RAND_screen  (line unknown)
+// 1403F2620  FUN_1403f2620  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 
-void RAND_screen(void)
+void FUN_1403f2620(void)
 
 {
-  RAND_poll();
+  FUN_1403f1c70();
   FUN_1403f19f0();
   return;
 }

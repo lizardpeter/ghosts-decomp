@@ -473,7 +473,7 @@ LAB_1403f5b25:
   1403F5B2E  5B                   POP RBX
   1403F5B2F  C3                   RET
 
-; 1403F5B30  X509_get_pubkey_parameters  (line unknown)
+; 1403F5B30  FUN_1403f5b30  (line unknown)
   1403F5B30  48896C2420           MOV qword ptr [RSP + 0x20],RBP
   1403F5B35  56                   PUSH RSI
   1403F5B36  B830000000           MOV EAX,0x30
@@ -575,7 +575,7 @@ LAB_1403f5c63:
   1403F5C6B  41B86C000000         MOV R8D,0x6c
   1403F5C71  E959FFFFFF           JMP 0x1403f5bcf
 
-; 1403F5C80  X509_STORE_CTX_get_ex_new_index  (line unknown)
+; 1403F5C80  FUN_1403f5c80  (line unknown)
   1403F5C80  B838000000           MOV EAX,0x38
   1403F5C85  E88653FBFF           CALL 0x1403ab010
   1403F5C8A  482BE0               SUB RSP,RAX
@@ -590,7 +590,7 @@ LAB_1403f5c63:
   1403F5CAE  4883C438             ADD RSP,0x38
   1403F5CB2  C3                   RET
 
-; 1403F5CC0  X509_STORE_CTX_set_ex_data  (line unknown)
+; 1403F5CC0  FUN_1403f5cc0  (line unknown)
   1403F5CC0  B828000000           MOV EAX,0x28
   1403F5CC5  E84653FBFF           CALL 0x1403ab010
   1403F5CCA  482BE0               SUB RSP,RAX
@@ -598,11 +598,11 @@ LAB_1403f5c63:
   1403F5CD4  4883C428             ADD RSP,0x28
   1403F5CD8  E9A31E0000           JMP 0x1403f7b80
 
-; 1403F5CE0  X509_STORE_CTX_get_current_cert  (line unknown)
+; 1403F5CE0  FUN_1403f5ce0  (line unknown)
   1403F5CE0  488B81B0000000       MOV RAX,qword ptr [RCX + 0xb0]
   1403F5CE7  C3                   RET
 
-; 1403F5CF0  X509_STORE_CTX_cleanup  (line unknown)
+; 1403F5CF0  FUN_1403f5cf0  (line unknown)
   1403F5CF0  48895C2408           MOV qword ptr [RSP + 0x8],RBX
   1403F5CF5  57                   PUSH RDI
   1403F5CF6  B820000000           MOV EAX,0x20
@@ -646,11 +646,11 @@ LAB_1403f5d5f:
   1403F5D8D  5F                   POP RDI
   1403F5D8E  C3                   RET
 
-; 1403F5D90  X509_STORE_CTX_set_verify_cb  (line unknown)
+; 1403F5D90  FUN_1403f5d90  (line unknown)
   1403F5D90  48895140             MOV qword ptr [RCX + 0x40],RDX
   1403F5D94  C3                   RET
 
-; 1403F5DA0  X509_STORE_CTX_set_default  (line unknown)
+; 1403F5DA0  FUN_1403f5da0  (line unknown)
   1403F5DA0  4053                 PUSH RBX
   1403F5DA2  B820000000           MOV EAX,0x20
   1403F5DA7  E86452FBFF           CALL 0x1403ab010
@@ -762,7 +762,7 @@ LAB_1403f5f07:
   1403F5F07  33C0                 XOR EAX,EAX
   1403F5F09  EBDD                 JMP 0x1403f5ee8
 
-; 1403F5F10  X509_cmp_time  (line unknown)
+; 1403F5F10  FUN_1403f5f10  (line unknown)
   1403F5F10  4056                 PUSH RSI
   1403F5F12  B880000000           MOV EAX,0x80
   1403F5F17  E8F450FBFF           CALL 0x1403ab010
@@ -1463,7 +1463,7 @@ LAB_1403f680a:
   1403F6823  415C                 POP R12
   1403F6825  C3                   RET
 
-; 1403F6830  X509_STORE_CTX_init  (line unknown)
+; 1403F6830  FUN_1403f6830  (line unknown)
   1403F6830  48895C2408           MOV qword ptr [RSP + 0x8],RBX
   1403F6835  4889742410           MOV qword ptr [RSP + 0x10],RSI
   1403F683A  57                   PUSH RDI
@@ -1625,7 +1625,7 @@ LAB_1403f6a40:
   1403F6A53  5F                   POP RDI
   1403F6A54  C3                   RET
 
-; 1403F6A60  X509_verify_cert  (line unknown)
+; 1403F6A60  FUN_1403f6a60  (line unknown)
   1403F6A60  4053                 PUSH RBX
   1403F6A62  55                   PUSH RBP
   1403F6A63  57                   PUSH RDI
@@ -2085,6 +2085,6 @@ LAB_1403f70b7:
   1403F70D2  E8C9210000           CALL 0x1403f92a0
   1403F70D7  E965FFFFFF           JMP 0x1403f7041
 
-; 14047CC40  ENGINE_get_ECDH  (line unknown)
+; 14047CC40  FUN_14047cc40  (line unknown)
   14047CC40  488B4128             MOV RAX,qword ptr [RCX + 0x28]
   14047CC44  C3                   RET

@@ -2,27 +2,32 @@
 
 // 1403CAE80  _XcptFilter  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/winxfltr.c:195)
 
-int __cdecl _XcptFilter(ulong param_1,_EXCEPTION_POINTERS *param_2)
+/* Library Function - Single Match
+    _XcptFilter
+   
+   Library: Visual Studio 2012 Release */
+
+int __cdecl _XcptFilter(ulong _ExceptionNum,_EXCEPTION_POINTERS *_ExceptionPtr)
 
 {
   int iVar1;
   ulong *puVar2;
   code *pcVar3;
   void *pvVar4;
-  _tiddata *p_Var5;
+  _ptiddata p_Var5;
   ulong *puVar6;
   longlong lVar7;
   longlong lVar8;
   
   p_Var5 = _getptd_noexit();
-  if (p_Var5 != (_tiddata *)0x0) {
+  if (p_Var5 != (_ptiddata)0x0) {
     puVar2 = p_Var5->_pxcptacttab;
     puVar6 = puVar2;
     do {
-      if (*puVar6 == param_1) break;
+      if (*puVar6 == _ExceptionNum) break;
       puVar6 = puVar6 + 4;
     } while (puVar6 < puVar2 + 0x30);
-    if ((puVar2 + 0x30 <= puVar6) || (*puVar6 != param_1)) {
+    if ((puVar2 + 0x30 <= puVar6) || (*puVar6 != _ExceptionNum)) {
       puVar6 = (ulong *)0x0;
     }
     if ((puVar6 != (ulong *)0x0) && (pcVar3 = *(code **)(puVar6 + 2), pcVar3 != (code *)0x0)) {
@@ -33,7 +38,7 @@ int __cdecl _XcptFilter(ulong param_1,_EXCEPTION_POINTERS *param_2)
       }
       if (pcVar3 != (code *)0x1) {
         pvVar4 = p_Var5->_tpxcptinfoptrs;
-        p_Var5->_tpxcptinfoptrs = param_2;
+        p_Var5->_tpxcptinfoptrs = _ExceptionPtr;
         if (puVar6[1] == 8) {
           lVar7 = 0x30;
           do {

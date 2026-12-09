@@ -7,7 +7,7 @@
 void FUN_14042bf20(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-  s2i_ASN1_INTEGER(param_1,param_3);
+  FUN_140414db0(param_1,param_3);
   return;
 }
 

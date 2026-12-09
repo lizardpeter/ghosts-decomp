@@ -2,44 +2,49 @@
 
 // 1403C5228  _cwait  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/wait.c:49)
 
-long64 __cdecl _cwait(int *param_1,long64 param_2,int param_3)
+/* Library Function - Single Match
+    _cwait
+   
+   Library: Visual Studio 2012 Release */
+
+intptr_t __cdecl _cwait(int *_TermStat,intptr_t _ProcHandle,int _Action)
 
 {
   DWORD DVar1;
   BOOL BVar2;
-  int *piVar3;
-  ulong *puVar4;
-  long64 lVar5;
+  ulong *puVar3;
+  intptr_t iVar4;
   DWORD local_res10 [2];
   
-  if (param_2 + 2U < 2) {
-    piVar3 = _errno();
-    *piVar3 = 10;
-    lVar5 = -1;
+  if (_ProcHandle + 2U < 2) {
+    puVar3 = __doserrno();
+    *puVar3 = 10;
+    iVar4 = -1;
   }
   else {
-    DVar1 = WaitForSingleObject((HANDLE)param_2,0xffffffff);
+    DVar1 = WaitForSingleObject((HANDLE)_ProcHandle,0xffffffff);
     if ((DVar1 != 0) ||
-       (BVar2 = GetExitCodeProcess((HANDLE)param_2,local_res10), lVar5 = param_2, BVar2 == 0)) {
+       (BVar2 = GetExitCodeProcess((HANDLE)_ProcHandle,local_res10), iVar4 = _ProcHandle, BVar2 == 0
+       )) {
       DVar1 = GetLastError();
       if (DVar1 == 6) {
-        piVar3 = _errno();
-        *piVar3 = 10;
-        puVar4 = __doserrno();
-        *puVar4 = 6;
+        puVar3 = __doserrno();
+        *puVar3 = 10;
+        puVar3 = __doserrno();
+        *puVar3 = 6;
       }
       else {
         DVar1 = GetLastError();
         _dosmaperr(DVar1);
       }
       local_res10[0] = 0xffffffff;
-      lVar5 = -1;
+      iVar4 = -1;
     }
-    CloseHandle((HANDLE)param_2);
-    if (param_1 != (int *)0x0) {
-      *param_1 = local_res10[0];
+    CloseHandle((HANDLE)_ProcHandle);
+    if (_TermStat != (int *)0x0) {
+      *_TermStat = local_res10[0];
     }
   }
-  return lVar5;
+  return iVar4;
 }
 

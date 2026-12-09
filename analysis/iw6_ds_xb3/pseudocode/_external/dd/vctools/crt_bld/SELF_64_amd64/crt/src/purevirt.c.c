@@ -2,18 +2,25 @@
 
 // 1403AB668  _purecall  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/purevirt.c:43)
 
-void __cdecl _purecall(void)
+/* Library Function - Single Match
+    _purecall
+   
+   Library: Visual Studio 2012 Release */
+
+void _purecall(void)
 
 {
   code *pcVar1;
   
-  pcVar1 = DecodePointer(__pPurecall);
+  pcVar1 = DecodePointer(DAT_145897798);
   if (pcVar1 != (code *)0x0) {
     (*pcVar1)();
   }
-  _NMSG_WRITE(0x19);
+  FUN_1403bfe2c();
   _set_abort_behavior(0,1);
-                    /* WARNING: Subroutine does not return */
-  abort();
+  FUN_1403c00b8();
+  pcVar1 = (code *)swi(3);
+  (*pcVar1)();
+  return;
 }
 

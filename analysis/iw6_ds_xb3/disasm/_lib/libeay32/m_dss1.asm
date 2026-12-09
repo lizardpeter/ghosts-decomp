@@ -8,6 +8,6 @@
   140473501  4883C428             ADD RSP,0x28
   140473505  E9E688FAFF           JMP 0x14041bdf0
 
-; 140473510  EVP_dss1  (line unknown)
+; 140473510  FUN_140473510  (line unknown)
   140473510  488D05F9021000       LEA RAX,[0x140573810]
   140473517  C3                   RET

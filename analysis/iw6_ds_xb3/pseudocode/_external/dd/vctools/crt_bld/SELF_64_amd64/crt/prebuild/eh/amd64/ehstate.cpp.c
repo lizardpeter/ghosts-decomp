@@ -2,60 +2,71 @@
 
 // 1403BA680  __StateFromIp  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/amd64/ehstate.cpp:25)
 
-int __cdecl __StateFromIp(_s_FuncInfo *param_1,_xDISPATCHER_CONTEXT *param_2,long64 param_3)
+/* Library Function - Single Match
+    int __cdecl __StateFromIp(struct _s_FuncInfo const * __ptr64,struct _xDISPATCHER_CONTEXT *
+   __ptr64,__int64)
+   
+   Library: Visual Studio 2012 Release */
+
+int __cdecl __StateFromIp(_s_FuncInfo *param_1,_xDISPATCHER_CONTEXT *param_2,__int64 param_3)
 
 {
-  longlong lVar1;
-  uint uVar2;
-  int *piVar3;
+  uint uVar1;
+  longlong lVar2;
+  uint uVar3;
+  int *piVar4;
   
   if (param_1 == (_s_FuncInfo *)0x0) {
-                    /* WARNING: Subroutine does not return */
     _inconsistency();
   }
-  if ((longlong)param_1->dispIPtoStateMap + param_2->ImageBase == 0) {
-                    /* WARNING: Subroutine does not return */
+  uVar1 = param_1->nIPMapEntries;
+  if ((longlong)(int)param_1->dispIPToStateMap + *(longlong *)(param_2 + 8) == 0) {
     _inconsistency();
   }
-  uVar2 = 0;
-  if (param_1->nIPMapEntries != 0) {
-    lVar1 = param_2->ImageBase;
-    piVar3 = (int *)(lVar1 + param_1->dispIPtoStateMap);
+  uVar3 = 0;
+  if (uVar1 != 0) {
+    lVar2 = *(longlong *)(param_2 + 8);
+    piVar4 = (int *)(lVar2 + (int)param_1->dispIPToStateMap);
     do {
-      if (param_3 < *piVar3 + lVar1) break;
-      uVar2 = uVar2 + 1;
-      piVar3 = piVar3 + 2;
-    } while (uVar2 < param_1->nIPMapEntries);
-    if (uVar2 != 0) {
-      return *(int *)(lVar1 + (ulonglong)(uVar2 - 1) * 8 + 4 + (longlong)param_1->dispIPtoStateMap);
+      if (param_3 < *piVar4 + lVar2) break;
+      uVar3 = uVar3 + 1;
+      piVar4 = piVar4 + 2;
+    } while (uVar3 < uVar1);
+    if (uVar3 != 0) {
+      return *(int *)(lVar2 + (ulonglong)(uVar3 - 1) * 8 + 4 +
+                     (longlong)(int)param_1->dispIPToStateMap);
     }
   }
   return -1;
 }
 
 
-// 1403BA678  __StateFromControlPc  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/amd64/ehstate.cpp:55)
+// 1403BA678  FUN_1403ba678  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/amd64/ehstate.cpp:55)
 
-int __cdecl __StateFromControlPc(_s_FuncInfo *param_1,_xDISPATCHER_CONTEXT *param_2)
+void FUN_1403ba678(_s_FuncInfo *param_1,_xDISPATCHER_CONTEXT *param_2)
 
 {
-  int iVar1;
-  
-  iVar1 = __StateFromIp(param_1,param_2,param_2->ControlPc);
-  return iVar1;
+  __StateFromIp(param_1,param_2,*(__int64 *)param_2);
+  return;
 }
 
 
 // 1403BA5DC  __GetCurrentState  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/amd64/ehstate.cpp:68)
 
-int __cdecl __GetCurrentState(ulong64 *param_1,_xDISPATCHER_CONTEXT *param_2,_s_FuncInfo *param_3)
+/* Library Function - Single Match
+    int __cdecl __GetCurrentState(unsigned __int64 * __ptr64,struct _xDISPATCHER_CONTEXT *
+   __ptr64,struct _s_FuncInfo const * __ptr64)
+   
+   Library: Visual Studio 2012 Release */
+
+int __cdecl __GetCurrentState(__uint64 *param_1,_xDISPATCHER_CONTEXT *param_2,_s_FuncInfo *param_3)
 
 {
   int iVar1;
   
-  iVar1 = *(int *)((longlong)param_3->dispUwindHelp + *param_1);
+  iVar1 = *(int *)((longlong)param_3->dispUnwindHelp + *param_1);
   if (iVar1 == -2) {
-    iVar1 = __StateFromIp(param_3,param_2,param_2->ControlPc);
+    iVar1 = __StateFromIp(param_3,param_2,*(__int64 *)param_2);
   }
   return iVar1;
 }
@@ -63,27 +74,40 @@ int __cdecl __GetCurrentState(ulong64 *param_1,_xDISPATCHER_CONTEXT *param_2,_s_
 
 // 1403BA630  __SetState  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/amd64/ehstate.cpp:82)
 
+/* Library Function - Single Match
+    void __cdecl __SetState(unsigned __int64 * __ptr64,struct _xDISPATCHER_CONTEXT * __ptr64,struct
+   _s_FuncInfo const * __ptr64,int)
+   
+   Library: Visual Studio 2012 Release */
+
 void __cdecl
-__SetState(ulong64 *param_1,_xDISPATCHER_CONTEXT *param_2,_s_FuncInfo *param_3,int param_4)
+__SetState(__uint64 *param_1,_xDISPATCHER_CONTEXT *param_2,_s_FuncInfo *param_3,int param_4)
 
 {
-  *(int *)((longlong)param_3->dispUwindHelp + *param_1) = param_4;
+  *(int *)((longlong)param_3->dispUnwindHelp + *param_1) = param_4;
   return;
 }
 
 
 // 1403BA63C  __SetUnwindTryBlock  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/amd64/ehstate.cpp:91)
 
+/* Library Function - Single Match
+    void __cdecl __SetUnwindTryBlock(unsigned __int64 * __ptr64,struct _xDISPATCHER_CONTEXT *
+   __ptr64,struct _s_FuncInfo const * __ptr64,int)
+   
+   Library: Visual Studio 2012 Release */
+
 void __cdecl
-__SetUnwindTryBlock(ulong64 *param_1,_xDISPATCHER_CONTEXT *param_2,_s_FuncInfo *param_3,int param_4)
+__SetUnwindTryBlock(__uint64 *param_1,_xDISPATCHER_CONTEXT *param_2,_s_FuncInfo *param_3,int param_4
+                   )
 
 {
-  ulong64 *puVar1;
-  ulong64 local_res18 [2];
+  __uint64 *p_Var1;
+  __uint64 local_res18 [2];
   
-  puVar1 = _GetEstablisherFrame(param_1,param_2,param_3,local_res18);
-  if (*(int *)((longlong)param_3->dispUwindHelp + 4 + *puVar1) < param_4) {
-    *(int *)((longlong)param_3->dispUwindHelp + 4 + *puVar1) = param_4;
+  p_Var1 = _GetEstablisherFrame(param_1,param_2,param_3,local_res18);
+  if (*(int *)((longlong)param_3->dispUnwindHelp + 4 + *p_Var1) < param_4) {
+    *(int *)((longlong)param_3->dispUnwindHelp + 4 + *p_Var1) = param_4;
   }
   return;
 }
@@ -91,13 +115,20 @@ __SetUnwindTryBlock(ulong64 *param_1,_xDISPATCHER_CONTEXT *param_2,_s_FuncInfo *
 
 // 1403BA604  __GetUnwindTryBlock  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/eh/amd64/ehstate.cpp:103)
 
-int __cdecl __GetUnwindTryBlock(ulong64 *param_1,_xDISPATCHER_CONTEXT *param_2,_s_FuncInfo *param_3)
+/* Library Function - Single Match
+    int __cdecl __GetUnwindTryBlock(unsigned __int64 * __ptr64,struct _xDISPATCHER_CONTEXT *
+   __ptr64,struct _s_FuncInfo const * __ptr64)
+   
+   Library: Visual Studio 2012 Release */
+
+int __cdecl
+__GetUnwindTryBlock(__uint64 *param_1,_xDISPATCHER_CONTEXT *param_2,_s_FuncInfo *param_3)
 
 {
-  ulong64 *puVar1;
-  ulong64 local_res18 [2];
+  __uint64 *p_Var1;
+  __uint64 local_res18 [2];
   
-  puVar1 = _GetEstablisherFrame(param_1,param_2,param_3,local_res18);
-  return *(int *)((longlong)param_3->dispUwindHelp + 4 + *puVar1);
+  p_Var1 = _GetEstablisherFrame(param_1,param_2,param_3,local_res18);
+  return *(int *)((longlong)param_3->dispUnwindHelp + 4 + *p_Var1);
 }
 

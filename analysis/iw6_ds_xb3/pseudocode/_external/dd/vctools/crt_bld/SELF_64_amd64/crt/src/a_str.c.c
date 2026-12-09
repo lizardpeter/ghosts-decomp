@@ -4,6 +4,11 @@
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
+/* Library Function - Single Match
+    int __cdecl __crtGetStringTypeA_stat(struct localeinfo_struct * __ptr64,unsigned long,char const
+   * __ptr64,int,unsigned short * __ptr64,int,int)
+   
+   Library: Visual Studio 2012 Release */
 
 int __cdecl
 __crtGetStringTypeA_stat
@@ -11,98 +16,106 @@ __crtGetStringTypeA_stat
           int param_6,int param_7)
 
 {
+  ulonglong _Size;
   longlong lVar1;
-  ulonglong uVar2;
-  int iVar3;
-  BOOL BVar4;
-  ulonglong uVar5;
-  undefined4 *puVar6;
+  int iVar2;
+  BOOL BVar3;
+  ulonglong uVar4;
+  undefined4 *puVar5;
   LPCWSTR lpSrcStr;
+  undefined1 *puVar6;
   undefined1 *puVar7;
-  undefined1 *puVar8;
+  ulonglong uVar8;
   undefined1 auStackY_68 [32];
   ulonglong local_38 [2];
   
-  puVar8 = auStackY_68;
   puVar7 = auStackY_68;
-  local_38[0] = __security_cookie ^ (ulonglong)local_38;
+  puVar6 = auStackY_68;
+  local_38[0] = DAT_1405f3a30 ^ (ulonglong)local_38;
   lpSrcStr = (LPCWSTR)0x0;
-  BVar4 = 0;
+  BVar3 = 0;
   if (param_6 == 0) {
     param_6 = param_1->locinfo->lc_codepage;
   }
-  iVar3 = MultiByteToWideChar(param_6,(-(uint)(param_7 != 0) & 8) + 1,param_3,param_4,(LPWSTR)0x0,0)
+  iVar2 = MultiByteToWideChar(param_6,(-(uint)(param_7 != 0) & 8) + 1,param_3,param_4,(LPWSTR)0x0,0)
   ;
-  if (iVar3 != 0) {
-    puVar8 = auStackY_68;
-    if ((0 < iVar3) && (puVar8 = auStackY_68, (ulonglong)(longlong)iVar3 < 0x7ffffffffffffff1)) {
-      lVar1 = (longlong)iVar3 * 2;
-      uVar2 = lVar1 + 0x10;
-      if (uVar2 < 0x401) {
-        uVar5 = lVar1 + 0x1f;
-        if (uVar5 <= uVar2) {
-          uVar5 = 0xffffffffffffff0;
+  uVar8 = (ulonglong)iVar2;
+  if (iVar2 != 0) {
+    puVar7 = auStackY_68;
+    if ((0 < iVar2) && (puVar7 = auStackY_68, uVar8 < 0x7ffffffffffffff1)) {
+      _Size = uVar8 * 2 + 0x10;
+      if (_Size < 0x401) {
+        uVar4 = uVar8 * 2 + 0x1f;
+        if (uVar4 <= _Size) {
+          uVar4 = 0xffffffffffffff0;
         }
-        lVar1 = -(uVar5 & 0xfffffffffffffff0);
-        puVar8 = auStackY_68 + lVar1;
+        lVar1 = -(uVar4 & 0xfffffffffffffff0);
         puVar7 = auStackY_68 + lVar1;
-        puVar6 = (undefined4 *)((longlong)local_38 + lVar1);
-        if (puVar6 == (undefined4 *)0x0) goto LAB_1403ce39b;
-        *puVar6 = 0xcccc;
+        puVar6 = auStackY_68 + lVar1;
+        puVar5 = (undefined4 *)((longlong)local_38 + lVar1);
+        if (puVar5 == (undefined4 *)0x0) goto LAB_1403ce39b;
+        *puVar5 = 0xcccc;
       }
       else {
-        puVar6 = malloc(uVar2);
+        puVar5 = malloc(_Size);
         lpSrcStr = (LPCWSTR)0x0;
-        puVar8 = auStackY_68;
-        if (puVar6 == (undefined4 *)0x0) goto LAB_1403ce411;
-        *puVar6 = 0xdddd;
+        puVar7 = auStackY_68;
+        if (puVar5 == (undefined4 *)0x0) goto LAB_1403ce411;
+        *puVar5 = 0xdddd;
       }
-      lpSrcStr = (LPCWSTR)(puVar6 + 4);
-      puVar8 = puVar7;
+      lpSrcStr = (LPCWSTR)(puVar5 + 4);
+      puVar7 = puVar6;
     }
 LAB_1403ce411:
     if (lpSrcStr != (LPCWSTR)0x0) {
-      *(undefined8 *)(puVar8 + -8) = 0x1403ce426;
-      memset();
-      *(int *)(puVar8 + 0x28) = iVar3;
-      *(LPCWSTR *)(puVar8 + 0x20) = lpSrcStr;
-      *(undefined8 *)(puVar8 + -8) = 0x1403ce443;
-      iVar3 = MultiByteToWideChar(param_6,1,param_3,param_4,*(LPWSTR *)(puVar8 + 0x20),
-                                  *(int *)(puVar8 + 0x28));
-      if (iVar3 != 0) {
-        *(undefined8 *)(puVar8 + -8) = 0x1403ce45a;
-        BVar4 = GetStringTypeW(param_2,lpSrcStr,iVar3,param_5);
+      *(undefined8 *)(puVar7 + -8) = 0x1403ce426;
+      FUN_1403a94c0(lpSrcStr,0,uVar8 * 2);
+      *(int *)(puVar7 + 0x28) = iVar2;
+      *(LPCWSTR *)(puVar7 + 0x20) = lpSrcStr;
+      *(undefined8 *)(puVar7 + -8) = 0x1403ce443;
+      iVar2 = MultiByteToWideChar(param_6,1,param_3,param_4,*(LPWSTR *)(puVar7 + 0x20),
+                                  *(int *)(puVar7 + 0x28));
+      if (iVar2 != 0) {
+        *(undefined8 *)(puVar7 + -8) = 0x1403ce45a;
+        BVar3 = GetStringTypeW(param_2,lpSrcStr,iVar2,param_5);
       }
       if (*(int *)(lpSrcStr + -8) == 0xdddd) {
-        *(undefined8 *)(puVar8 + -8) = 0x1403ce46d;
+        *(undefined8 *)(puVar7 + -8) = 0x1403ce46d;
         free(lpSrcStr + -8);
       }
       goto LAB_1403ce46f;
     }
   }
 LAB_1403ce39b:
-  BVar4 = 0;
+  BVar3 = 0;
 LAB_1403ce46f:
-  *(undefined8 *)(puVar8 + -8) = 0x1403ce47b;
-  return BVar4;
+  *(undefined8 *)(puVar7 + -8) = 0x1403ce47b;
+  return BVar3;
 }
 
 
 // 1403CE498  __crtGetStringTypeA  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/a_str.c:129)
 
-int __cdecl
-__crtGetStringTypeA(localeinfo_struct *param_1,ulong param_2,char *param_3,int param_4,
-                   ushort *param_5,int param_6,int param_7)
+/* Library Function - Single Match
+    __crtGetStringTypeA
+   
+   Library: Visual Studio 2012 Release */
+
+BOOL __cdecl
+__crtGetStringTypeA(_locale_t _Plocinfo,DWORD _DWInfoType,LPCSTR _LpSrcStr,int _CchSrc,
+                   LPWORD _LpCharType,int _Code_page,BOOL _BError)
 
 {
   int iVar1;
-  _LocaleUpdate local_28;
+  localeinfo_struct local_28;
+  longlong local_18;
+  char local_10;
   
-  _LocaleUpdate::_LocaleUpdate(&local_28,param_1);
+  _LocaleUpdate::_LocaleUpdate((_LocaleUpdate *)&local_28,_Plocinfo);
   iVar1 = __crtGetStringTypeA_stat
-                    (&local_28.localeinfo,param_2,param_3,param_4,param_5,param_6,param_7);
-  if (local_28.updated != false) {
-    (local_28.ptd)->_ownlocale = (local_28.ptd)->_ownlocale & 0xfffffffd;
+                    (&local_28,_DWInfoType,_LpSrcStr,_CchSrc,_LpCharType,_Code_page,_BError);
+  if (local_10 != '\0') {
+    *(uint *)(local_18 + 200) = *(uint *)(local_18 + 200) & 0xfffffffd;
   }
   return iVar1;
 }

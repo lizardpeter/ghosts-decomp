@@ -2,24 +2,40 @@
 
 // 1403B65F0  __GSHandlerCheck  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/misc/amd64/gshandler.c:78)
 
-_EXCEPTION_DISPOSITION __cdecl
-__GSHandlerCheck(_EXCEPTION_RECORD *param_1,void *param_2,_CONTEXT *param_3,
-                _DISPATCHER_CONTEXT *param_4)
+/* Library Function - Single Match
+    __GSHandlerCheck
+   
+   Libraries: Visual Studio 2008 Release, Visual Studio 2010 Release, Visual Studio 2012 Release,
+   Visual Studio 2019 Release */
+
+undefined8
+__GSHandlerCheck(undefined8 param_1,undefined8 param_2,undefined8 param_3,longlong param_4)
 
 {
-  __GSHandlerCheckCommon(param_2,param_4,param_4->HandlerData);
-  return ExceptionContinueSearch;
+  __GSHandlerCheckCommon(param_2,param_4,*(undefined8 *)(param_4 + 0x38));
+  return 1;
 }
 
 
 // 1403B6610  __GSHandlerCheckCommon  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/misc/amd64/gshandler.c:129)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
+/* Library Function - Single Match
+    __GSHandlerCheckCommon
+   
+   Library: Visual Studio 2012 Release */
 
-void __cdecl
-__GSHandlerCheckCommon(void *param_1,_DISPATCHER_CONTEXT *param_2,_GS_HANDLER_DATA *param_3)
+longlong __GSHandlerCheckCommon(undefined8 param_1,longlong param_2)
 
 {
-  return;
+  longlong lVar1;
+  longlong lVar2;
+  
+  lVar1 = *(longlong *)(param_2 + 0x10);
+  lVar2 = (ulonglong)*(uint *)(lVar1 + 8) + *(longlong *)(param_2 + 8);
+  if ((*(byte *)(lVar2 + 3) & 0xf) != 0) {
+    lVar1 = (longlong)(int)(*(byte *)(lVar2 + 3) & 0xfffffff0);
+  }
+  return lVar1;
 }
 

@@ -2,22 +2,27 @@
 
 // 1403AF04C  fwrite  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/fwrite.c:69)
 
-ulong64 __cdecl fwrite(void *param_1,ulong64 param_2,ulong64 param_3,_iobuf *param_4)
+/* Library Function - Single Match
+    fwrite
+   
+   Library: Visual Studio 2012 Release */
+
+size_t __cdecl fwrite(void *_Str,size_t _Size,size_t _Count,FILE *_File)
 
 {
-  int *piVar1;
-  ulong64 uVar2;
+  ulong *puVar1;
+  size_t sVar2;
   
-  if ((param_2 != 0) && (param_3 != 0)) {
-    if (param_4 != (_iobuf *)0x0) {
-      _lock_file(param_4);
-      uVar2 = _fwrite_nolock(param_1,param_2,param_3,param_4);
-      _unlock_file(param_4);
-      return uVar2;
+  if ((_Size != 0) && (_Count != 0)) {
+    if (_File != (FILE *)0x0) {
+      _lock_file(_File);
+      sVar2 = _fwrite_nolock(_Str,_Size,_Count,_File);
+      _unlock_file(_File);
+      return sVar2;
     }
-    piVar1 = _errno();
-    *piVar1 = 0x16;
-    _invalid_parameter_noinfo();
+    puVar1 = __doserrno();
+    *puVar1 = 0x16;
+    FUN_1403b7960();
   }
   return 0;
 }
@@ -25,7 +30,12 @@ ulong64 __cdecl fwrite(void *param_1,ulong64 param_2,ulong64 param_3,_iobuf *par
 
 // 1403AEEBC  _fwrite_nolock  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/fwrite.c:99)
 
-ulong64 __cdecl _fwrite_nolock(void *param_1,ulong64 param_2,ulong64 param_3,_iobuf *param_4)
+/* Library Function - Single Match
+    _fwrite_nolock
+   
+   Library: Visual Studio 2012 Release */
+
+size_t __cdecl _fwrite_nolock(void *_DstBuf,size_t _Size,size_t _Count,FILE *_File)
 
 {
   uint uVar1;
@@ -33,84 +43,84 @@ ulong64 __cdecl _fwrite_nolock(void *param_1,ulong64 param_2,ulong64 param_3,_io
   uint uVar3;
   uint uVar4;
   int iVar5;
-  int *piVar6;
+  ulong *puVar6;
   uint uVar7;
   ulonglong uVar8;
   ulonglong uVar9;
-  ulonglong uVar10;
+  size_t _Size_00;
   
-  if ((param_2 != 0) && (param_3 != 0)) {
-    if ((param_4 != (_iobuf *)0x0) &&
-       ((param_1 != (void *)0x0 &&
-        (auVar2._8_8_ = 0, auVar2._0_8_ = param_2,
-        param_3 <= SUB168((ZEXT816(0) << 0x40 | ZEXT816(0xffffffffffffffff)) / auVar2,0))))) {
-      uVar9 = param_2 * param_3;
+  if ((_Size != 0) && (_Count != 0)) {
+    if ((_File != (FILE *)0x0) &&
+       ((_DstBuf != (void *)0x0 &&
+        (auVar2._8_8_ = 0, auVar2._0_8_ = _Size,
+        _Count <= SUB168((ZEXT816(0) << 0x40 | ZEXT816(0xffffffffffffffff)) / auVar2,0))))) {
+      uVar9 = _Size * _Count;
       uVar8 = uVar9;
-      if ((param_4->_flag & 0x10cU) == 0) {
+      if ((_File->_flag & 0x10cU) == 0) {
         uVar3 = 0x1000;
       }
       else {
-        uVar3 = param_4->_bufsiz;
+        uVar3 = _File->_bufsiz;
       }
 joined_r0x0001403aef59:
       do {
         if (uVar8 == 0) {
-          return param_3;
+          return _Count;
         }
-        uVar4 = param_4->_flag & 0x108;
+        uVar4 = _File->_flag & 0x108;
         uVar7 = (uint)uVar8;
         if (uVar4 != 0) {
-          uVar1 = param_4->_cnt;
-          uVar10 = (ulonglong)uVar1;
+          uVar1 = _File->_cnt;
+          _Size_00 = (size_t)uVar1;
           if (uVar1 != 0) {
             if ((int)uVar1 < 0) goto LAB_1403aeffa;
-            if (uVar8 < uVar10) {
-              uVar10 = uVar8 & 0xffffffff;
+            if (uVar8 < _Size_00) {
+              _Size_00 = uVar8 & 0xffffffff;
             }
-            memcpy();
-            param_4->_cnt = param_4->_cnt - (int)uVar10;
-            param_4->_ptr = param_4->_ptr + uVar10;
-            uVar8 = uVar8 - uVar10;
-            param_1 = (void *)((longlong)param_1 + uVar10);
+            memcpy(_File->_ptr,_DstBuf,_Size_00);
+            _File->_cnt = _File->_cnt - (int)_Size_00;
+            _File->_ptr = _File->_ptr + _Size_00;
+            uVar8 = uVar8 - _Size_00;
+            _DstBuf = (void *)((longlong)_DstBuf + _Size_00);
             goto joined_r0x0001403aef59;
           }
         }
         if (uVar8 < uVar3) {
-          iVar5 = _flsbuf((int)*(char *)param_1,param_4);
+          iVar5 = FUN_1403bbde8((int)*(char *)_DstBuf);
           if (iVar5 == -1) goto LAB_1403aeffe;
-          param_1 = (void *)((longlong)param_1 + 1);
+          _DstBuf = (void *)((longlong)_DstBuf + 1);
           uVar8 = uVar8 - 1;
           uVar3 = 1;
-          if (0 < param_4->_bufsiz) {
-            uVar3 = param_4->_bufsiz;
+          if (0 < _File->_bufsiz) {
+            uVar3 = _File->_bufsiz;
           }
         }
         else {
-          if ((uVar4 != 0) && (iVar5 = _flush(param_4), iVar5 != 0)) goto LAB_1403aeffe;
+          if ((uVar4 != 0) && (iVar5 = _flush(_File), iVar5 != 0)) goto LAB_1403aeffe;
           if (uVar3 != 0) {
             uVar7 = uVar7 - (int)(uVar8 % (ulonglong)uVar3);
           }
-          iVar5 = _fileno(param_4);
-          uVar4 = _write(iVar5,param_1,uVar7);
+          iVar5 = _fileno(_File);
+          uVar4 = FUN_1403c3738(iVar5,_DstBuf,uVar7);
           if (uVar4 == 0xffffffff) goto LAB_1403aeffa;
           uVar1 = uVar4;
           if (uVar7 < uVar4) {
             uVar1 = uVar7;
           }
           uVar8 = uVar8 - uVar1;
-          param_1 = (void *)((longlong)param_1 + (ulonglong)uVar1);
+          _DstBuf = (void *)((longlong)_DstBuf + (ulonglong)uVar1);
           if (uVar4 < uVar7) {
 LAB_1403aeffa:
-            param_4->_flag = param_4->_flag | 0x20;
+            _File->_flag = _File->_flag | 0x20;
 LAB_1403aeffe:
-            return (uVar9 - uVar8) / param_2;
+            return (uVar9 - uVar8) / _Size;
           }
         }
       } while( true );
     }
-    piVar6 = _errno();
-    *piVar6 = 0x16;
-    _invalid_parameter_noinfo();
+    puVar6 = __doserrno();
+    *puVar6 = 0x16;
+    FUN_1403b7960();
   }
   return 0;
 }

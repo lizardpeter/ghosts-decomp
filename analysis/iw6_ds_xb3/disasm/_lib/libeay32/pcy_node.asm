@@ -13,7 +13,7 @@
   14042A721  4883C428             ADD RSP,0x28
   14042A725  E9C6D1FDFF           JMP 0x1404078f0
 
-; 14042A730  policy_node_cmp_new  (line unknown)
+; 14042A730  FUN_14042a730  (line unknown)
   14042A730  B828000000           MOV EAX,0x28
   14042A735  E8D608F8FF           CALL 0x1403ab010
   14042A73A  482BE0               SUB RSP,RAX
@@ -21,7 +21,7 @@
   14042A744  4883C428             ADD RSP,0x28
   14042A748  E9F305FDFF           JMP 0x1403fad40
 
-; 14042A750  tree_find_sk  (line unknown)
+; 14042A750  FUN_14042a750  (line unknown)
   14042A750  4053                 PUSH RBX
   14042A752  B860000000           MOV EAX,0x60
   14042A757  E8B408F8FF           CALL 0x1403ab010
@@ -46,7 +46,7 @@ LAB_14042a788:
   14042A796  5B                   POP RBX
   14042A797  C3                   RET
 
-; 14042A7A0  level_find_node  (line unknown)
+; 14042A7A0  FUN_14042a7a0  (line unknown)
   14042A7A0  4053                 PUSH RBX
   14042A7A2  B860000000           MOV EAX,0x60
   14042A7A7  E86408F8FF           CALL 0x1403ab010
@@ -72,14 +72,14 @@ LAB_14042a7dc:
   14042A7EA  5B                   POP RBX
   14042A7EB  C3                   RET
 
-; 14042A7F0  policy_node_free  (line unknown)
+; 14042A7F0  FUN_14042a7f0  (line unknown)
   14042A7F0  B828000000           MOV EAX,0x28
   14042A7F5  E81608F8FF           CALL 0x1403ab010
   14042A7FA  482BE0               SUB RSP,RAX
   14042A7FD  4883C428             ADD RSP,0x28
   14042A801  E9EAF5FCFF           JMP 0x1403f9df0
 
-; 14042A810  level_add_node  (line unknown)
+; 14042A810  FUN_14042a810  (line unknown)
   14042A810  48895C2408           MOV qword ptr [RSP + 0x8],RBX
   14042A815  48896C2410           MOV qword ptr [RSP + 0x10],RBP
   14042A81A  4889742418           MOV qword ptr [RSP + 0x18],RSI

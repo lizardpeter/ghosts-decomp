@@ -2,21 +2,26 @@
 
 // 1403C0300  _msize  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/msize.c:39)
 
-ulong64 __cdecl _msize(void *param_1)
+/* Library Function - Single Match
+    _msize
+   
+   Library: Visual Studio 2012 Release */
+
+size_t __cdecl _msize(void *_Memory)
 
 {
-  int *piVar1;
-  ulong64 uVar2;
+  ulong *puVar1;
+  size_t sVar2;
   
-  if (param_1 == (void *)0x0) {
-    piVar1 = _errno();
-    *piVar1 = 0x16;
-    _invalid_parameter_noinfo();
+  if (_Memory == (void *)0x0) {
+    puVar1 = __doserrno();
+    *puVar1 = 0x16;
+    FUN_1403b7960();
     return 0xffffffffffffffff;
   }
                     /* WARNING: Could not recover jumptable at 0x0001403c0332. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  uVar2 = HeapSize(_crtheap,0,param_1);
-  return uVar2;
+  sVar2 = HeapSize(DAT_145897a30,0,_Memory);
+  return sVar2;
 }
 

@@ -2,22 +2,27 @@
 
 // 1403B4570  _fseeki64  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/fseeki64.c:56)
 
-int __cdecl _fseeki64(_iobuf *param_1,long64 param_2,int param_3)
+/* Library Function - Single Match
+    _fseeki64
+   
+   Library: Visual Studio 2012 Release */
+
+int __cdecl _fseeki64(FILE *_File,longlong _Offset,int _Origin)
 
 {
   int iVar1;
-  int *piVar2;
+  ulong *puVar2;
   
-  if ((param_1 == (_iobuf *)0x0) || (2 < (uint)param_3)) {
-    piVar2 = _errno();
-    *piVar2 = 0x16;
-    _invalid_parameter_noinfo();
+  if ((_File == (FILE *)0x0) || (2 < (uint)_Origin)) {
+    puVar2 = __doserrno();
+    *puVar2 = 0x16;
+    FUN_1403b7960();
     iVar1 = -1;
   }
   else {
-    _lock_file(param_1);
-    iVar1 = _fseeki64_nolock(param_1,param_2,param_3);
-    _unlock_file(param_1);
+    _lock_file(_File);
+    iVar1 = _fseeki64_nolock(_File,_Offset,_Origin);
+    _unlock_file(_File);
   }
   return iVar1;
 }
@@ -25,36 +30,41 @@ int __cdecl _fseeki64(_iobuf *param_1,long64 param_2,int param_3)
 
 // 1403B45E4  _fseeki64_nolock  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/fseeki64.c:94)
 
-int __cdecl _fseeki64_nolock(_iobuf *param_1,long64 param_2,int param_3)
+/* Library Function - Single Match
+    _fseeki64_nolock
+   
+   Library: Visual Studio 2012 Release */
+
+int __cdecl _fseeki64_nolock(FILE *_File,longlong _Offset,int _Origin)
 
 {
   uint uVar1;
   int iVar2;
-  long64 lVar3;
-  int *piVar4;
+  longlong lVar3;
+  ulong *puVar4;
   
-  if (((param_1->_flag & 0x83U) == 0) || (2 < (uint)param_3)) {
-    piVar4 = _errno();
-    *piVar4 = 0x16;
+  if (((_File->_flag & 0x83U) == 0) || (2 < (uint)_Origin)) {
+    puVar4 = __doserrno();
+    *puVar4 = 0x16;
     iVar2 = -1;
   }
   else {
-    param_1->_flag = param_1->_flag & 0xffffffef;
-    if (param_3 == 1) {
-      lVar3 = _ftelli64_nolock(param_1);
-      param_3 = 0;
-      param_2 = param_2 + lVar3;
+    _File->_flag = _File->_flag & 0xffffffef;
+    if (_Origin == 1) {
+      lVar3 = _ftelli64_nolock(_File);
+      _Origin = 0;
+      _Offset = _Offset + lVar3;
     }
-    _flush(param_1);
-    uVar1 = param_1->_flag;
+    _flush(_File);
+    uVar1 = _File->_flag;
     if ((char)uVar1 < '\0') {
-      param_1->_flag = uVar1 & 0xfffffffc;
+      _File->_flag = uVar1 & 0xfffffffc;
     }
     else if ((((uVar1 & 1) != 0) && ((uVar1 & 8) != 0)) && ((uVar1 >> 10 & 1) == 0)) {
-      param_1->_bufsiz = 0x200;
+      _File->_bufsiz = 0x200;
     }
-    iVar2 = _fileno(param_1);
-    lVar3 = _lseeki64(iVar2,param_2,param_3);
+    iVar2 = _fileno(_File);
+    lVar3 = FUN_1403c4f04(iVar2,_Offset,_Origin);
     iVar2 = (lVar3 != -1) - 1;
   }
   return iVar2;

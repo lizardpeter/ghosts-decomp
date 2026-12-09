@@ -2,25 +2,31 @@
 
 // 1403C59A0  _getbuf  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/_getbuf.c:43)
 
-void __cdecl _getbuf(_iobuf *param_1)
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* Library Function - Single Match
+    _getbuf
+   
+   Library: Visual Studio 2012 Release */
+
+void __cdecl _getbuf(FILE *_File)
 
 {
   char *pcVar1;
   
-  _cflush = _cflush + 1;
+  _DAT_145896a18 = _DAT_145896a18 + 1;
   pcVar1 = _malloc_crt(0x1000);
-  param_1->_base = pcVar1;
+  _File->_base = pcVar1;
   if (pcVar1 == (char *)0x0) {
-    param_1->_flag = param_1->_flag | 4;
-    param_1->_bufsiz = 2;
-    param_1->_base = (char *)&param_1->_charbuf;
+    _File->_flag = _File->_flag | 4;
+    _File->_bufsiz = 2;
+    _File->_base = (char *)&_File->_charbuf;
   }
   else {
-    param_1->_flag = param_1->_flag | 8;
-    param_1->_bufsiz = 0x1000;
+    _File->_flag = _File->_flag | 8;
+    _File->_bufsiz = 0x1000;
   }
-  param_1->_cnt = 0;
-  param_1->_ptr = param_1->_base;
+  _File->_cnt = 0;
+  _File->_ptr = _File->_base;
   return;
 }
 

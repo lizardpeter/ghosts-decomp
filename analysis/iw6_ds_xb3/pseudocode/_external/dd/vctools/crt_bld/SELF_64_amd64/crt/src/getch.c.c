@@ -2,6 +2,11 @@
 
 // 140470DE8  _getch  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/getch.c:237)
 
+/* Library Function - Single Match
+    _getch
+   
+   Libraries: Visual Studio 2010 Release, Visual Studio 2012 Release */
+
 int __cdecl _getch(void)
 
 {
@@ -9,17 +14,17 @@ int __cdecl _getch(void)
   
   _lock(3);
   iVar1 = _getch_nolock();
-  _unlock(3);
+  FUN_1403c079c(3);
   return iVar1;
 }
 
 
-// 140481BD3  _getch$fin$0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/getch.c:243)
+// 140481BD3  FUN_140481bd3  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/getch.c:243)
 
-void _getch_fin_0(void)
+void FUN_140481bd3(void)
 
 {
-  _unlock(3);
+  FUN_1403c079c(3);
   return;
 }
 
@@ -27,79 +32,86 @@ void _getch_fin_0(void)
 // 140470E14  _getch_nolock  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/getch.c:270)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
+/* Library Function - Single Match
+    _getch_nolock
+   
+   Library: Visual Studio 2012 Release */
 
 int __cdecl _getch_nolock(void)
 
 {
-  int iVar1;
-  uint uVar2;
-  BOOL BVar3;
-  CharPair *pCVar4;
+  uint uVar1;
+  BOOL BVar2;
+  byte *pbVar3;
   undefined1 auStack_58 [32];
   DWORD local_38;
   DWORD local_34;
   _INPUT_RECORD local_30;
   ulonglong local_18;
   
-  iVar1 = chbuf;
-  local_18 = __security_cookie ^ (ulonglong)auStack_58;
-  if (chbuf == -1) {
-    if (_coninpfh == -2) {
+  uVar1 = DAT_140609308;
+  local_18 = DAT_1405f3a30 ^ (ulonglong)auStack_58;
+  if (DAT_140609308 == 0xffffffff) {
+    if (DAT_140609310 == (HANDLE)0xfffffffffffffffe) {
       __initconin();
     }
-    if (_coninpfh == -1) {
-      uVar2 = 0xffffffff;
+    if (DAT_140609310 == (HANDLE)0xffffffffffffffff) {
+      uVar1 = 0xffffffff;
     }
     else {
-      GetConsoleMode((HANDLE)_coninpfh,&local_34);
-      SetConsoleMode((HANDLE)_coninpfh,0);
+      GetConsoleMode(DAT_140609310,&local_34);
+      SetConsoleMode(DAT_140609310,0);
       do {
         do {
-          BVar3 = ReadConsoleInputA((HANDLE)_coninpfh,&local_30,1,&local_38);
-          if ((BVar3 == 0) || (local_38 == 0)) {
-            uVar2 = 0xffffffff;
+          BVar2 = ReadConsoleInputA(DAT_140609310,&local_30,1,&local_38);
+          if ((BVar2 == 0) || (local_38 == 0)) {
+            uVar1 = 0xffffffff;
             goto LAB_140470ee9;
           }
         } while ((local_30.EventType != 1) || (local_30.Event.KeyEvent.bKeyDown == 0));
-        uVar2 = (uint)(byte)local_30.Event.MouseEvent.dwControlKeyState._2_1_;
+        uVar1 = (uint)(byte)local_30.Event.MouseEvent.dwControlKeyState._2_1_;
         if (local_30.Event.MouseEvent.dwControlKeyState._2_1_ != 0) goto LAB_140470ee9;
-        pCVar4 = _getextendedkeycode((_KEY_EVENT_RECORD *)&local_30.Event.KeyEvent);
-      } while (pCVar4 == (CharPair *)0x0);
-      uVar2 = (uint)pCVar4->LeadChar;
-      chbuf = (int)pCVar4->SecondChar;
+        pbVar3 = (byte *)_getextendedkeycode(&local_30.Event);
+      } while (pbVar3 == (byte *)0x0);
+      uVar1 = (uint)*pbVar3;
+      DAT_140609308 = (uint)pbVar3[1];
 LAB_140470ee9:
-      SetConsoleMode((HANDLE)_coninpfh,local_34);
+      SetConsoleMode(DAT_140609310,local_34);
     }
   }
   else {
-    chbuf = -1;
-    uVar2 = iVar1 & 0xff;
+    DAT_140609308 = 0xffffffff;
+    uVar1 = uVar1 & 0xff;
   }
-  return uVar2;
+  return uVar1;
 }
 
 
 // 140470F14  _getextendedkeycode  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/getch.c:589)
 
-/* WARNING: Type propagation algorithm not settling */
+/* Library Function - Single Match
+    _getextendedkeycode
+   
+   Library: Visual Studio 2012 Release */
 
-CharPair * __cdecl _getextendedkeycode(_KEY_EVENT_RECORD *param_1)
+char * _getextendedkeycode(longlong param_1)
 
 {
   longlong lVar1;
   uint uVar2;
   longlong lVar3;
-  EnhKeyVals *pEVar4;
-  NormKeyVals *pNVar5;
-  uint uVar6;
+  short *psVar4;
+  undefined *puVar5;
+  char *pcVar6;
+  uint uVar7;
   
-  uVar2 = param_1->dwControlKeyState;
+  uVar2 = *(uint *)(param_1 + 0xc);
   if ((uVar2 >> 8 & 1) != 0) {
-    uVar6 = 0;
-    pEVar4 = EnhancedKeys;
+    uVar7 = 0;
+    psVar4 = &DAT_140573400;
     do {
-      if (pEVar4->ScanCode == param_1->wVirtualScanCode) {
-        lVar3 = (longlong)(int)uVar6;
+      if (*psVar4 == *(short *)(param_1 + 8)) {
+        lVar3 = (longlong)(int)uVar7;
         if ((uVar2 & 3) == 0) {
           if ((uVar2 & 0xc) == 0) {
             lVar1 = lVar3 * 4 + 2;
@@ -114,34 +126,33 @@ CharPair * __cdecl _getextendedkeycode(_KEY_EVENT_RECORD *param_1)
         else {
           lVar1 = lVar3 * 4 + 4;
         }
-        return (CharPair *)(&EnhancedKeys[0].ScanCode + lVar3 + lVar1);
+        return (char *)(&DAT_140573400 + lVar3 + lVar1);
       }
-      uVar6 = uVar6 + 1;
-      pEVar4 = pEVar4 + 1;
-    } while (uVar6 < 0xc);
-    return (CharPair *)0x0;
+      uVar7 = uVar7 + 1;
+      psVar4 = psVar4 + 5;
+    } while (uVar7 < 0xc);
+    return (char *)0x0;
   }
   if ((uVar2 & 3) == 0) {
     if ((uVar2 & 0xc) == 0) {
       if ((uVar2 & 0x10) == 0) {
-        pNVar5 = NormalKeys + param_1->wVirtualScanCode;
+        pcVar6 = &DAT_140573480 + (ulonglong)*(ushort *)(param_1 + 8) * 8;
         goto LAB_140470fdd;
       }
-      lVar3 = 0x140573482;
+      puVar5 = &DAT_140573482;
     }
     else {
-      lVar3 = 0x140573484;
+      puVar5 = &DAT_140573484;
     }
   }
   else {
-    lVar3 = 0x140573486;
+    puVar5 = &DAT_140573486;
   }
-  pNVar5 = (NormKeyVals *)(lVar3 + (ulonglong)param_1->wVirtualScanCode * 8);
+  pcVar6 = puVar5 + (ulonglong)*(ushort *)(param_1 + 8) * 8;
 LAB_140470fdd:
-  if ((((pNVar5->RegChars).LeadChar + 0x20 & 0xdf) != 0) || ((pNVar5->RegChars).SecondChar == '\0'))
-  {
-    pNVar5 = (NormKeyVals *)0x0;
+  if (((*pcVar6 + 0x20U & 0xdf) != 0) || (pcVar6[1] == '\0')) {
+    pcVar6 = (char *)0x0;
   }
-  return &pNVar5->RegChars;
+  return pcVar6;
 }
 

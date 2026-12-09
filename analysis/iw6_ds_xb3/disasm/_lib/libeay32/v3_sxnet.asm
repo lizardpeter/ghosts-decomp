@@ -65,7 +65,7 @@ LAB_14042dd6c:
   14042DD7E  5E                   POP RSI
   14042DD7F  C3                   RET
 
-; 14042DD80  SXNET_get_id_INTEGER  (line unknown)
+; 14042DD80  FUN_14042dd80  (line unknown)
   14042DD80  48895C2408           MOV qword ptr [RSP + 0x8],RBX
   14042DD85  48896C2410           MOV qword ptr [RSP + 0x10],RBP
   14042DD8A  4889742418           MOV qword ptr [RSP + 0x18],RSI
@@ -108,7 +108,7 @@ LAB_14042ddf6:
   14042DDF6  488B4608             MOV RAX,qword ptr [RSI + 0x8]
   14042DDFA  EBE5                 JMP 0x14042dde1
 
-; 14042DE00  SXNET_add_id_INTEGER  (line unknown)
+; 14042DE00  FUN_14042de00  (line unknown)
   14042DE00  48895C2410           MOV qword ptr [RSP + 0x10],RBX
   14042DE05  48896C2418           MOV qword ptr [RSP + 0x18],RBP
   14042DE0A  56                   PUSH RSI

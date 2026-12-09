@@ -88,7 +88,7 @@ LAB_140420cbf:
   140420CDA  5B                   POP RBX
   140420CDB  C3                   RET
 
-; 140420CE0  BN_CTX_new  (line unknown)
+; 140420CE0  FUN_140420ce0  (line unknown)
   140420CE0  B838000000           MOV EAX,0x38
   140420CE5  E826A3F8FF           CALL 0x1403ab010
   140420CEA  482BE0               SUB RSP,RAX
@@ -123,7 +123,7 @@ LAB_140420d2c:
   140420D52  4883C438             ADD RSP,0x38
   140420D56  C3                   RET
 
-; 140420D60  BN_CTX_free  (line unknown)
+; 140420D60  FUN_140420d60  (line unknown)
   140420D60  4885C9               TEST RCX,RCX
   140420D63  0F848D000000         JZ 0x140420df6
   140420D69  56                   PUSH RSI
@@ -173,7 +173,7 @@ LAB_140420de9:
 LAB_140420df6:
   140420DF6  C20000               RET 0x0
 
-; 140420E00  BN_CTX_start  (line unknown)
+; 140420E00  FUN_140420e00  (line unknown)
   140420E00  4053                 PUSH RBX
   140420E02  B830000000           MOV EAX,0x30
   140420E07  E804A2F8FF           CALL 0x1403ab010
@@ -251,7 +251,7 @@ LAB_140420eea:
   140420EF4  5B                   POP RBX
   140420EF5  C3                   RET
 
-; 140420F00  BN_CTX_end  (line unknown)
+; 140420F00  FUN_140420f00  (line unknown)
   140420F00  8B4134               MOV EAX,dword ptr [RCX + 0x34]
   140420F03  4C8BC1               MOV R8,RCX
   140420F06  85C0                 TEST EAX,EAX
@@ -294,7 +294,7 @@ LAB_140420f68:
   140420F6C  41C7403800000000     MOV dword ptr [R8 + 0x38],0x0
   140420F74  C3                   RET
 
-; 140420F80  BN_CTX_get  (line unknown)
+; 140420F80  FUN_140420f80  (line unknown)
   140420F80  4053                 PUSH RBX
   140420F82  B830000000           MOV EAX,0x30
   140420F87  E884A0F8FF           CALL 0x1403ab010

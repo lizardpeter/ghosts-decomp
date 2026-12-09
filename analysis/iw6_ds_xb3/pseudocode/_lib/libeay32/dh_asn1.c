@@ -10,12 +10,12 @@ byte FUN_140430f70(int param_1,longlong *param_2)
   longlong lVar1;
   
   if (param_1 == 0) {
-    lVar1 = DH_new();
+    lVar1 = FUN_140407280();
     *param_2 = lVar1;
     return -(lVar1 != 0) & 2;
   }
   if (param_1 == 2) {
-    DH_free(*param_2);
+    FUN_140407150(*param_2);
     *param_2 = 0;
     return 2;
   }
@@ -23,26 +23,26 @@ byte FUN_140430f70(int param_1,longlong *param_2)
 }
 
 
-// 140430FD0  d2i_DHparams  (line unknown)
+// 140430FD0  FUN_140430fd0  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 
-void d2i_DHparams(void)
+void FUN_140430fd0(void)
 
 {
-  ASN1_item_d2i();
+  FUN_14040a7b0();
   return;
 }
 
 
-// 140430FF0  i2d_DHparams  (line unknown)
+// 140430FF0  FUN_140430ff0  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 
-void i2d_DHparams(undefined8 param_1,undefined8 param_2)
+void FUN_140430ff0(undefined8 param_1,undefined8 param_2)
 
 {
-  ASN1_item_i2d(param_1,param_2,&DAT_14055b290);
+  FUN_140412bf0(param_1,param_2,&DAT_14055b290);
   return;
 }
 

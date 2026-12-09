@@ -14,7 +14,7 @@
   14047215A  4883C448             ADD RSP,0x48
   14047215E  C3                   RET
 
-; 140472104  __termconin  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/initconin.c:83)
+; 140472104  FUN_140472104  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/initconin.c:83)
   140472104  4883EC28             SUB RSP,0x28
   140472108  488B0D01721900       MOV RCX,qword ptr [0x140609310]
   14047210F  488D4102             LEA RAX,[RCX + 0x2]

@@ -2,55 +2,61 @@
 
 // 1403D4554  _wcsnicmp_l  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/wcsnicmp.c:54)
 
-int __cdecl
-_wcsnicmp_l(wchar_t *param_1,wchar_t *param_2,ulong64 param_3,localeinfo_struct *param_4)
+/* Library Function - Single Match
+    _wcsnicmp_l
+   
+   Library: Visual Studio 2012 Release */
+
+int __cdecl _wcsnicmp_l(wchar_t *_Str1,wchar_t *_Str2,size_t _MaxCount,_locale_t _Locale)
 
 {
   int iVar1;
-  int *piVar2;
+  ulong *puVar2;
   wchar_t wVar3;
   wchar_t wVar4;
   longlong lVar5;
-  _LocaleUpdate local_28;
+  localeinfo_struct local_28;
+  longlong local_18;
+  char local_10;
   
   iVar1 = 0;
-  if (param_3 != 0) {
-    if ((param_1 == (wchar_t *)0x0) || (param_2 == (wchar_t *)0x0)) {
-      piVar2 = _errno();
-      *piVar2 = 0x16;
-      _invalid_parameter_noinfo();
+  if (_MaxCount != 0) {
+    if ((_Str1 == (wchar_t *)0x0) || (_Str2 == (wchar_t *)0x0)) {
+      puVar2 = __doserrno();
+      *puVar2 = 0x16;
+      FUN_1403b7960();
       iVar1 = 0x7fffffff;
     }
     else {
-      _LocaleUpdate::_LocaleUpdate(&local_28,param_4);
-      if ((local_28.localeinfo.locinfo)->locale_name[2] == (ushort *)0x0) {
-        lVar5 = (longlong)param_1 - (longlong)param_2;
+      _LocaleUpdate::_LocaleUpdate((_LocaleUpdate *)&local_28,_Locale);
+      if ((local_28.locinfo)->locale_name[2] == (wchar_t *)0x0) {
+        lVar5 = (longlong)_Str1 - (longlong)_Str2;
         do {
-          wVar4 = *(wchar_t *)(lVar5 + (longlong)param_2);
+          wVar4 = *(wchar_t *)(lVar5 + (longlong)_Str2);
           if ((ushort)(wVar4 + L'﾿') < 0x1a) {
             wVar4 = wVar4 + L' ';
           }
-          wVar3 = *param_2;
+          wVar3 = *_Str2;
           if ((ushort)(wVar3 + L'﾿') < 0x1a) {
             wVar3 = wVar3 + L' ';
           }
-          param_2 = param_2 + 1;
-          param_3 = param_3 - 1;
-        } while (((param_3 != 0) && (wVar4 != L'\0')) && (wVar4 == wVar3));
+          _Str2 = _Str2 + 1;
+          _MaxCount = _MaxCount - 1;
+        } while (((_MaxCount != 0) && (wVar4 != L'\0')) && (wVar4 == wVar3));
       }
       else {
         do {
-          wVar4 = _towlower_l(*param_1,&local_28.localeinfo);
-          wVar3 = _towlower_l(*param_2,&local_28.localeinfo);
-          param_1 = param_1 + 1;
-          param_2 = param_2 + 1;
-          param_3 = param_3 - 1;
-          if ((param_3 == 0) || (wVar4 == L'\0')) break;
+          wVar4 = _towlower_l(*_Str1,&local_28);
+          wVar3 = _towlower_l(*_Str2,&local_28);
+          _Str1 = _Str1 + 1;
+          _Str2 = _Str2 + 1;
+          _MaxCount = _MaxCount - 1;
+          if ((_MaxCount == 0) || (wVar4 == L'\0')) break;
         } while (wVar4 == wVar3);
       }
       iVar1 = (uint)(ushort)wVar4 - (uint)(ushort)wVar3;
-      if (local_28.updated != false) {
-        (local_28.ptd)->_ownlocale = (local_28.ptd)->_ownlocale & 0xfffffffd;
+      if (local_10 != '\0') {
+        *(uint *)(local_18 + 200) = *(uint *)(local_18 + 200) & 0xfffffffd;
       }
     }
   }
@@ -60,40 +66,45 @@ _wcsnicmp_l(wchar_t *param_1,wchar_t *param_2,ulong64 param_3,localeinfo_struct 
 
 // 1403D44BC  _wcsnicmp  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/wcsnicmp.c:99)
 
-int __cdecl _wcsnicmp(wchar_t *param_1,wchar_t *param_2,ulong64 param_3)
+/* Library Function - Single Match
+    _wcsnicmp
+   
+   Library: Visual Studio 2012 Release */
+
+int __cdecl _wcsnicmp(wchar_t *_Str1,wchar_t *_Str2,size_t _MaxCount)
 
 {
-  int *piVar1;
+  ulong *puVar1;
   wchar_t wVar2;
   wchar_t wVar3;
   int iVar4;
   longlong lVar5;
   
   iVar4 = 0;
-  if (__locale_changed != 0) {
-    iVar4 = _wcsnicmp_l(param_1,param_2,param_3,(localeinfo_struct *)0x0);
+  if (DAT_145897150 != 0) {
+    iVar4 = _wcsnicmp_l(_Str1,_Str2,_MaxCount,(_locale_t)0x0);
     return iVar4;
   }
-  if (param_3 != 0) {
-    if ((param_1 == (wchar_t *)0x0) || (param_2 == (wchar_t *)0x0)) {
-      piVar1 = _errno();
-      *piVar1 = 0x16;
-      _invalid_parameter_noinfo();
+  if (_MaxCount != 0) {
+    if ((_Str1 == (wchar_t *)0x0) || (_Str2 == (wchar_t *)0x0)) {
+      puVar1 = __doserrno();
+      *puVar1 = 0x16;
+      FUN_1403b7960();
       return 0x7fffffff;
     }
-    lVar5 = (longlong)param_1 - (longlong)param_2;
+    lVar5 = (longlong)_Str1 - (longlong)_Str2;
     do {
-      wVar2 = *(wchar_t *)(lVar5 + (longlong)param_2);
+      wVar2 = *(wchar_t *)(lVar5 + (longlong)_Str2);
       if ((ushort)(wVar2 + L'﾿') < 0x1a) {
         wVar2 = wVar2 + L' ';
       }
-      wVar3 = *param_2;
+      wVar3 = *_Str2;
       if ((ushort)(wVar3 + L'﾿') < 0x1a) {
         wVar3 = wVar3 + L' ';
       }
-      param_2 = param_2 + 1;
-      param_3 = param_3 - 1;
-    } while (((param_3 != 0) && (wVar2 != L'\0')) && (wVar2 == wVar3));
+      _Str2 = _Str2 + 1;
+      _MaxCount = _MaxCount - 1;
+    } while (((_MaxCount != 0) && (wVar2 != L'\0')) && (wVar2 == wVar3));
     iVar4 = (uint)(ushort)wVar2 - (uint)(ushort)wVar3;
   }
   return iVar4;

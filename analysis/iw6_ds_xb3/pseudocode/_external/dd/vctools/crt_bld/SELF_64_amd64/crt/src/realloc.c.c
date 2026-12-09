@@ -2,54 +2,60 @@
 
 // 1403B5794  realloc  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/realloc.c:62)
 
-void * __cdecl realloc(void *param_1,ulong64 param_2)
+/* Library Function - Single Match
+    realloc
+   
+   Library: Visual Studio 2012 Release */
+
+void * __cdecl realloc(void *_Memory,size_t _NewSize)
 
 {
   int iVar1;
   DWORD DVar2;
-  void *pvVar3;
-  LPVOID pvVar4;
-  int *piVar5;
+  ulong uVar3;
+  void *pvVar4;
+  LPVOID pvVar5;
+  ulong *puVar6;
   
-  if (param_1 == (void *)0x0) {
-    pvVar3 = malloc(param_2);
+  if (_Memory == (void *)0x0) {
+    pvVar4 = malloc(_NewSize);
   }
   else {
-    if (param_2 == 0) {
-      free(param_1);
+    if (_NewSize == 0) {
+      free(_Memory);
     }
     else {
       do {
-        if (0xffffffffffffffe0 < param_2) {
-          _callnewh(param_2);
-          piVar5 = _errno();
-          *piVar5 = 0xc;
+        if (0xffffffffffffffe0 < _NewSize) {
+          _callnewh(_NewSize);
+          puVar6 = __doserrno();
+          *puVar6 = 0xc;
           goto LAB_1403b5820;
         }
-        if (param_2 == 0) {
-          param_2 = 1;
+        if (_NewSize == 0) {
+          _NewSize = 1;
         }
-        pvVar4 = HeapReAlloc(_crtheap,0,param_1,param_2);
-        if (pvVar4 != (LPVOID)0x0) {
-          return pvVar4;
+        pvVar5 = HeapReAlloc(DAT_145897a30,0,_Memory,_NewSize);
+        if (pvVar5 != (LPVOID)0x0) {
+          return pvVar5;
         }
-        if (_newmode == 0) {
-          piVar5 = _errno();
+        if (DAT_145897d0c == 0) {
+          puVar6 = __doserrno();
           DVar2 = GetLastError();
-          iVar1 = _get_errno_from_oserr(DVar2);
-          *piVar5 = iVar1;
+          uVar3 = _get_errno_from_oserr(DVar2);
+          *puVar6 = uVar3;
           return (void *)0x0;
         }
-        iVar1 = _callnewh(param_2);
+        iVar1 = _callnewh(_NewSize);
       } while (iVar1 != 0);
-      piVar5 = _errno();
+      puVar6 = __doserrno();
       DVar2 = GetLastError();
-      iVar1 = _get_errno_from_oserr(DVar2);
-      *piVar5 = iVar1;
+      uVar3 = _get_errno_from_oserr(DVar2);
+      *puVar6 = uVar3;
     }
 LAB_1403b5820:
-    pvVar3 = (void *)0x0;
+    pvVar4 = (void *)0x0;
   }
-  return pvVar3;
+  return pvVar4;
 }
 

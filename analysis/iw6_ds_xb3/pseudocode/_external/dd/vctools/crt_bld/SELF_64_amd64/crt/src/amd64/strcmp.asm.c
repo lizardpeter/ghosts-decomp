@@ -2,32 +2,36 @@
 
 // 1403B38D0  strcmp  (line unknown)
 
-void __cdecl strcmp(void)
+/* Library Function - Single Match
+    strcmp
+   
+   Library: Visual Studio 2012 Release */
+
+int __cdecl strcmp(char *_Str1,char *_Str2)
 
 {
-  ulonglong uVar1;
-  ulonglong *in_RCX;
-  longlong in_RDX;
-  longlong lVar2;
+  byte bVar1;
+  ulonglong uVar2;
+  longlong lVar3;
   
-  lVar2 = in_RDX - (longlong)in_RCX;
+  lVar3 = (longlong)_Str2 - (longlong)_Str1;
   while( true ) {
-    if (((ulonglong)in_RCX & 7) == 0) {
-      while ((((int)in_RCX + (int)lVar2 & 0xfffU) < 0xff9 &&
-             (uVar1 = *in_RCX, uVar1 == *(ulonglong *)((longlong)in_RCX + lVar2)))) {
-        in_RCX = in_RCX + 1;
-        if ((~uVar1 & uVar1 + 0xfefefefefefefeff & 0x8080808080808080) != 0) {
-          return;
+    if (((ulonglong)_Str1 & 7) == 0) {
+      while ((((int)_Str1 + (int)lVar3 & 0xfffU) < 0xff9 &&
+             (uVar2 = *(ulonglong *)_Str1, uVar2 == *(ulonglong *)((longlong)_Str1 + lVar3)))) {
+        _Str1 = (char *)((longlong)_Str1 + 8);
+        if ((~uVar2 & uVar2 + 0xfefefefefefefeff & 0x8080808080808080) != 0) {
+          return 0;
         }
       }
     }
-    uVar1 = *in_RCX;
-    if ((char)uVar1 != *(char *)((longlong)in_RCX + lVar2)) break;
-    in_RCX = (ulonglong *)((longlong)in_RCX + 1);
-    if ((char)uVar1 == '\0') {
-      return;
+    bVar1 = (byte)*(ulonglong *)_Str1;
+    if (bVar1 != *(byte *)((longlong)_Str1 + lVar3)) break;
+    _Str1 = (char *)((longlong)_Str1 + 1);
+    if (bVar1 == 0) {
+      return 0;
     }
   }
-  return;
+  return -(uint)(bVar1 < *(byte *)((longlong)_Str1 + lVar3)) | 1;
 }
 

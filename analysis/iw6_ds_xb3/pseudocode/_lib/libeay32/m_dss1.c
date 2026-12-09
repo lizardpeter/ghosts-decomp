@@ -7,14 +7,14 @@
 void FUN_1404734f0(longlong param_1)
 
 {
-  SHA1_Update(*(undefined8 *)(param_1 + 0x18));
+  FUN_14041bdf0(*(undefined8 *)(param_1 + 0x18));
   return;
 }
 
 
-// 140473510  EVP_dss1  (line unknown)
+// 140473510  FUN_140473510  (line unknown)
 
-undefined * EVP_dss1(void)
+undefined * FUN_140473510(void)
 
 {
   return &DAT_140573810;

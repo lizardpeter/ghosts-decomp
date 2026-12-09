@@ -778,7 +778,7 @@ LAB_14043bbe5:
   14043BBF6  5D                   POP RBP
   14043BBF7  C3                   RET
 
-; 14043BC40  ASN1_generate_v3  (line unknown)
+; 14043BC40  FUN_14043bc40  (line unknown)
   14043BC40  4053                 PUSH RBX
   14043BC42  55                   PUSH RBP
   14043BC43  57                   PUSH RDI

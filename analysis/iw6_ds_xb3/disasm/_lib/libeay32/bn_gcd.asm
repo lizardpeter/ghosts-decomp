@@ -227,7 +227,7 @@ LAB_1404232e2:
   140423303  5D                   POP RBP
   140423304  C3                   RET
 
-; 140423310  BN_mod_inverse  (line unknown)
+; 140423310  FUN_140423310  (line unknown)
   140423310  4C894C2420           MOV qword ptr [RSP + 0x20],R9
   140423315  4C89442418           MOV qword ptr [RSP + 0x18],R8
   14042331A  48894C2408           MOV qword ptr [RSP + 0x8],RCX

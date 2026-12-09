@@ -7,8 +7,8 @@
 undefined8 FUN_140473810(longlong param_1,undefined8 param_2,undefined8 param_3,undefined4 param_4)
 
 {
-  RC2_cbc_encrypt(param_3,param_2,param_4,*(longlong *)(param_1 + 0x70) + 4,param_1 + 0x28,
-                  CONCAT44(1,*(undefined4 *)(param_1 + 0x10)));
+  FUN_1404776e0(param_3,param_2,param_4,*(longlong *)(param_1 + 0x70) + 4,param_1 + 0x28,
+                CONCAT44(1,*(undefined4 *)(param_1 + 0x10)));
   return 1;
 }
 
@@ -20,8 +20,8 @@ undefined8 FUN_140473810(longlong param_1,undefined8 param_2,undefined8 param_3,
 undefined8 FUN_140473860(longlong param_1,undefined8 param_2,undefined8 param_3,undefined4 param_4)
 
 {
-  RC2_cfb64_encrypt(param_3,param_2,param_4,*(longlong *)(param_1 + 0x70) + 4,param_1 + 0x28,
-                    param_1 + 0x58,*(undefined4 *)(param_1 + 0x10),0x140473870);
+  FUN_140477ea0(param_3,param_2,param_4,*(longlong *)(param_1 + 0x70) + 4,param_1 + 0x28,
+                param_1 + 0x58,*(undefined4 *)(param_1 + 0x10),0x140473870);
   return 1;
 }
 
@@ -41,7 +41,7 @@ undefined8 FUN_1404738c0(longlong *param_1,longlong param_2,longlong param_3,uin
   if (uVar1 <= param_4) {
     uVar3 = 0;
     do {
-      RC2_ecb_encrypt(uVar3 + param_3,uVar3 + param_2,param_1[0xe] + 4,(int)param_1[2]);
+      FUN_1404780f0(uVar3 + param_3,uVar3 + param_2,param_1[0xe] + 4,(int)param_1[2]);
       uVar2 = (int)uVar3 + uVar1;
       uVar3 = (ulonglong)uVar2;
     } while (uVar2 <= param_4 - uVar1);
@@ -57,15 +57,15 @@ undefined8 FUN_1404738c0(longlong *param_1,longlong param_2,longlong param_3,uin
 undefined8 FUN_140473940(longlong param_1,undefined8 param_2,undefined8 param_3,undefined4 param_4)
 
 {
-  RC2_ofb64_encrypt(param_3,param_2,param_4,*(longlong *)(param_1 + 0x70) + 4,param_1 + 0x28,
-                    param_1 + 0x58);
+  FUN_1404781c0(param_3,param_2,param_4,*(longlong *)(param_1 + 0x70) + 4,param_1 + 0x28,
+                param_1 + 0x58);
   return 1;
 }
 
 
-// 140473990  EVP_rc2_cbc  (line unknown)
+// 140473990  FUN_140473990  (line unknown)
 
-undefined * EVP_rc2_cbc(void)
+undefined * FUN_140473990(void)
 
 {
   return &DAT_140573f50;
@@ -83,8 +83,8 @@ undefined8 FUN_1404739a0(longlong param_1,undefined8 param_2)
   undefined4 uVar2;
   
   puVar1 = *(undefined4 **)(param_1 + 0x70);
-  uVar2 = EVP_CIPHER_CTX_key_length();
-  RC2_set_key(*(longlong *)(param_1 + 0x70) + 4,uVar2,param_2,*puVar1);
+  uVar2 = FUN_14040a980();
+  FUN_1404783c0(*(longlong *)(param_1 + 0x70) + 4,uVar2,param_2,*puVar1);
   return 1;
 }
 
@@ -107,16 +107,16 @@ uint FUN_140473a00(undefined8 param_1,longlong param_2)
   undefined1 local_30 [16];
   ulonglong local_20;
   
-  local_20 = __security_cookie ^ (ulonglong)auStack_68;
+  local_20 = DAT_1405f3a30 ^ (ulonglong)auStack_68;
   local_38[0] = 0;
   if (param_2 == 0) {
     return 0;
   }
-  uVar1 = EVP_CIPHER_CTX_iv_length();
+  uVar1 = FUN_140429210();
   if (0x10 < uVar1) {
-    OpenSSLDie(".\\crypto\\evp\\e_rc2.c",0xb3,"l <= sizeof(iv)");
+    FUN_140403cc0(".\\crypto\\evp\\e_rc2.c",0xb3,"l <= sizeof(iv)");
   }
-  uVar2 = ASN1_TYPE_get_int_octetstring(param_2,local_38,local_30,uVar1);
+  uVar2 = FUN_140428f10(param_2,local_38,local_30,uVar1);
   if (uVar2 == uVar1) {
     if (local_38[0] == 0x3a) {
       iVar3 = 0x80;
@@ -127,7 +127,7 @@ uint FUN_140473a00(undefined8 param_1,longlong param_2)
     else {
       if (local_38[0] != 0xa0) {
         local_48 = (undefined1 *)CONCAT44(local_48._4_4_,0xa3);
-        ERR_put_error(6,0x6d,0x6c,".\\crypto\\evp\\e_rc2.c");
+        FUN_1403f92a0(6,0x6d,0x6c,".\\crypto\\evp\\e_rc2.c");
         goto LAB_140473b28;
       }
       iVar3 = 0x28;
@@ -135,10 +135,10 @@ uint FUN_140473a00(undefined8 param_1,longlong param_2)
     if (0 < (int)uVar2) {
       local_48 = local_30;
       local_40 = 0xffffffff;
-      EVP_CipherInit_ex(param_1,0,0,0);
+      FUN_140429220(param_1,0,0,0);
     }
-    EVP_CIPHER_CTX_ctrl(param_1,3,iVar3);
-    EVP_CIPHER_CTX_set_key_length(param_1,iVar3 >> 3);
+    FUN_140429190(param_1,3,iVar3);
+    FUN_1404335b0(param_1,iVar3 >> 3);
   }
   else {
 LAB_140473b28:
@@ -161,7 +161,7 @@ undefined8 FUN_140473b30(longlong param_1,longlong param_2)
   int local_res10 [2];
   
   if (param_2 != 0) {
-    EVP_CIPHER_CTX_ctrl(param_1,2,0,local_res10);
+    FUN_140429190(param_1,2,0,local_res10);
     if (local_res10[0] == 0x80) {
       uVar3 = 0x3a;
     }
@@ -174,8 +174,8 @@ undefined8 FUN_140473b30(longlong param_1,longlong param_2)
         uVar3 = 0xa0;
       }
     }
-    uVar1 = EVP_CIPHER_CTX_iv_length(param_1);
-    uVar2 = ASN1_TYPE_set_int_octetstring(param_2,uVar3,param_1 + 0x18,uVar1);
+    uVar1 = FUN_140429210(param_1);
+    uVar2 = FUN_140428dd0(param_2,uVar3,param_1 + 0x18,uVar1);
     return uVar2;
   }
   return 0;
@@ -192,7 +192,7 @@ undefined8 FUN_140473bd0(longlong param_1,int param_2,int param_3,undefined4 *pa
   int iVar1;
   
   if (param_2 == 0) {
-    iVar1 = EVP_CIPHER_CTX_key_length();
+    iVar1 = FUN_14040a980();
     **(int **)(param_1 + 0x70) = iVar1 << 3;
     return 1;
   }

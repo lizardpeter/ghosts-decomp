@@ -2,60 +2,65 @@
 
 // 1403C24C0  _mbsnbicoll_l  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/mbsnbico.c:53)
 
-int __cdecl _mbsnbicoll_l(uchar *param_1,uchar *param_2,ulong64 param_3,localeinfo_struct *param_4)
+/* Library Function - Single Match
+    _mbsnbicoll_l
+   
+   Library: Visual Studio 2012 Release */
+
+int __cdecl _mbsnbicoll_l(uchar *_Str1,uchar *_Str2,size_t _MaxCount,_locale_t _Locale)
 
 {
   int iVar1;
   int iVar2;
-  int *piVar3;
-  _LocaleUpdate local_28;
+  ulong *puVar3;
+  localeinfo_struct local_28;
+  longlong local_18;
+  char local_10;
   
-  _LocaleUpdate::_LocaleUpdate(&local_28,param_4);
-  if (param_3 == 0) {
+  _LocaleUpdate::_LocaleUpdate((_LocaleUpdate *)&local_28,_Locale);
+  if (_MaxCount == 0) {
     iVar1 = 0;
   }
-  else if ((param_1 == (uchar *)0x0) || (param_2 == (uchar *)0x0)) {
-    piVar3 = _errno();
-    *piVar3 = 0x16;
-    _invalid_parameter_noinfo();
+  else if ((_Str1 == (uchar *)0x0) || (_Str2 == (uchar *)0x0)) {
+    puVar3 = __doserrno();
+    *puVar3 = 0x16;
+    FUN_1403b7960();
     iVar1 = 0x7fffffff;
   }
   else {
     iVar1 = 0x7fffffff;
-    if (param_3 < 0x80000000) {
-      if ((local_28.localeinfo.mbcinfo)->ismbcodepage == 0) {
-        iVar1 = _strnicoll_l((char *)param_1,(char *)param_2,param_3,param_4);
+    if (_MaxCount < 0x80000000) {
+      if ((local_28.mbcinfo)->ismbcodepage == 0) {
+        iVar1 = _strnicoll_l((char *)_Str1,(char *)_Str2,_MaxCount,_Locale);
       }
       else {
-        iVar2 = __crtCompareStringA(&local_28.localeinfo,(local_28.localeinfo.mbcinfo)->mblocalename
-                                    ,0x1001,(char *)param_1,(int)param_3,(char *)param_2,
-                                    (int)param_3,(local_28.localeinfo.mbcinfo)->mbcodepage);
+        iVar2 = __crtCompareStringA(&local_28,(local_28.mbcinfo)->mblocalename,0x1001,(LPCSTR)_Str1,
+                                    (int)_MaxCount,(LPCSTR)_Str2,(int)_MaxCount,
+                                    (local_28.mbcinfo)->mbcodepage);
         if (iVar2 != 0) {
           iVar1 = iVar2 + -2;
         }
       }
     }
     else {
-      piVar3 = _errno();
-      *piVar3 = 0x16;
-      _invalid_parameter_noinfo();
+      puVar3 = __doserrno();
+      *puVar3 = 0x16;
+      FUN_1403b7960();
     }
   }
-  if (local_28.updated != false) {
-    (local_28.ptd)->_ownlocale = (local_28.ptd)->_ownlocale & 0xfffffffd;
+  if (local_10 != '\0') {
+    *(uint *)(local_18 + 200) = *(uint *)(local_18 + 200) & 0xfffffffd;
   }
   return iVar1;
 }
 
 
-// 1403C24B8  _mbsnbicoll  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/mbsnbico.c:86)
+// 1403C24B8  FUN_1403c24b8  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/mbsnbico.c:86)
 
-int __cdecl _mbsnbicoll(uchar *param_1,uchar *param_2,ulong64 param_3)
+void FUN_1403c24b8(uchar *param_1,uchar *param_2,size_t param_3)
 
 {
-  int iVar1;
-  
-  iVar1 = _mbsnbicoll_l(param_1,param_2,param_3,(localeinfo_struct *)0x0);
-  return iVar1;
+  _mbsnbicoll_l(param_1,param_2,param_3,(_locale_t)0x0);
+  return;
 }
 

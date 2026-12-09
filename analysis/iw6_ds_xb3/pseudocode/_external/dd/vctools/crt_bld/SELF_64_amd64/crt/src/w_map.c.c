@@ -2,19 +2,22 @@
 
 // 1403D4BF8  __crtLCMapStringW  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/w_map.c:63)
 
+/* Library Function - Single Match
+    __crtLCMapStringW
+   
+   Library: Visual Studio 2012 Release */
+
 int __cdecl
-__crtLCMapStringW(wchar_t *param_1,ulong param_2,wchar_t *param_3,int param_4,wchar_t *param_5,
-                 int param_6)
+__crtLCMapStringW(LPCWSTR _LocaleName,DWORD _DWMapFlag,LPCWSTR _LpSrcStr,int _CchSrc,
+                 LPWSTR _LpDestStr,int _CchDest)
 
 {
   int iVar1;
-  ulong64 uVar2;
   
-  if (0 < param_4) {
-    uVar2 = wcsnlen(param_3,(longlong)param_4);
-    param_4 = (int)uVar2;
+  if (0 < _CchSrc) {
+    _CchSrc = FUN_1403cee58(_LpSrcStr,(longlong)_CchSrc);
   }
-  iVar1 = __crtLCMapStringEx(param_1,param_2,param_3,param_4,(ushort *)param_5,param_6);
+  iVar1 = FUN_1403d0780(_LocaleName,_DWMapFlag,_LpSrcStr,_CchSrc);
   return iVar1;
 }
 

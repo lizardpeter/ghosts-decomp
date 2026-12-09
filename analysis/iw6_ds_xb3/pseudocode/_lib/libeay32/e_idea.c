@@ -15,7 +15,7 @@ undefined8 FUN_140473cd0(longlong *param_1,longlong param_2,longlong param_3,uin
   if (uVar1 <= param_4) {
     uVar3 = 0;
     do {
-      idea_ecb_encrypt(uVar3 + param_3,uVar3 + param_2,param_1[0xe]);
+      FUN_140478e40(uVar3 + param_3,uVar3 + param_2,param_1[0xe]);
       uVar2 = (int)uVar3 + uVar1;
       uVar3 = (ulonglong)uVar2;
     } while (uVar2 <= param_4 - uVar1);
@@ -31,8 +31,8 @@ undefined8 FUN_140473cd0(longlong *param_1,longlong param_2,longlong param_3,uin
 undefined8 FUN_140473d50(longlong param_1,undefined8 param_2,undefined8 param_3,undefined4 param_4)
 
 {
-  idea_cbc_encrypt(param_3,param_2,param_4,*(undefined8 *)(param_1 + 0x70),param_1 + 0x28,
-                   CONCAT44(1,*(undefined4 *)(param_1 + 0x10)));
+  FUN_140479700(param_3,param_2,param_4,*(undefined8 *)(param_1 + 0x70),param_1 + 0x28,
+                CONCAT44(1,*(undefined4 *)(param_1 + 0x10)));
   return 1;
 }
 
@@ -44,8 +44,8 @@ undefined8 FUN_140473d50(longlong param_1,undefined8 param_2,undefined8 param_3,
 undefined8 FUN_140473d90(longlong param_1,undefined8 param_2,undefined8 param_3,undefined4 param_4)
 
 {
-  idea_ofb64_encrypt(param_3,param_2,param_4,*(undefined8 *)(param_1 + 0x70),param_1 + 0x28,
-                     param_1 + 0x58);
+  FUN_140479cb0(param_3,param_2,param_4,*(undefined8 *)(param_1 + 0x70),param_1 + 0x28,
+                param_1 + 0x58);
   return 1;
 }
 
@@ -57,15 +57,15 @@ undefined8 FUN_140473d90(longlong param_1,undefined8 param_2,undefined8 param_3,
 undefined8 FUN_140473de0(longlong param_1,undefined8 param_2,undefined8 param_3,undefined4 param_4)
 
 {
-  idea_cfb64_encrypt(param_3,param_2,param_4,*(undefined8 *)(param_1 + 0x70),param_1 + 0x28,
-                     param_1 + 0x58,*(undefined4 *)(param_1 + 0x10),0x140473df0);
+  FUN_140479eb0(param_3,param_2,param_4,*(undefined8 *)(param_1 + 0x70),param_1 + 0x28,
+                param_1 + 0x58,*(undefined4 *)(param_1 + 0x10),0x140473df0);
   return 1;
 }
 
 
-// 140473E40  EVP_idea_cbc  (line unknown)
+// 140473E40  FUN_140473e40  (line unknown)
 
-undefined * EVP_idea_cbc(void)
+undefined * FUN_140473e40(void)
 
 {
   return &DAT_140574270;
@@ -84,14 +84,14 @@ undefined8 FUN_140473e50(longlong param_1,undefined8 param_2,undefined8 param_3,
   undefined8 uStack_10;
   
   uStack_10 = 0x140473e60;
-  if (((param_4 == 0) && (bVar1 = EVP_CIPHER_CTX_flags(), (bVar1 & 7) != 4)) &&
-     (bVar1 = EVP_CIPHER_CTX_flags(param_1), (bVar1 & 7) != 3)) {
-    idea_set_encrypt_key(param_2,local_e8);
-    idea_set_decrypt_key(local_e8,*(undefined8 *)(param_1 + 0x70));
-    OPENSSL_cleanse(local_e8,0xd8);
+  if (((param_4 == 0) && (bVar1 = FUN_140429200(), (bVar1 & 7) != 4)) &&
+     (bVar1 = FUN_140429200(param_1), (bVar1 & 7) != 3)) {
+    FUN_14047a110(param_2,local_e8);
+    FUN_14047a280(local_e8,*(undefined8 *)(param_1 + 0x70));
+    FUN_140402a70(local_e8,0xd8);
     return 1;
   }
-  idea_set_encrypt_key(param_2,*(undefined8 *)(param_1 + 0x70));
+  FUN_14047a110(param_2,*(undefined8 *)(param_1 + 0x70));
   return 1;
 }
 

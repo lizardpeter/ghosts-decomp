@@ -136,7 +136,7 @@ LAB_140458ec1:
   140458EE3  33C0                 XOR EAX,EAX
   140458EE5  EBB8                 JMP 0x140458e9f
 
-; 140458EF0  ssl3_change_cipher_state  (line unknown)
+; 140458EF0  FUN_140458ef0  (line unknown)
   140458EF0  4053                 PUSH RBX
   140458EF2  55                   PUSH RBP
   140458EF3  56                   PUSH RSI
@@ -471,7 +471,7 @@ LAB_14045940a:
   140459438  5B                   POP RBX
   140459439  C3                   RET
 
-; 140459440  ssl3_cleanup_key_block  (line unknown)
+; 140459440  FUN_140459440  (line unknown)
   140459440  4053                 PUSH RBX
   140459442  B820000000           MOV EAX,0x20
   140459447  E8C41BF5FF           CALL 0x1403ab010
@@ -502,7 +502,7 @@ LAB_1404594ac:
   1404594BB  5B                   POP RBX
   1404594BC  C3                   RET
 
-; 1404594C0  ssl3_enc  (line unknown)
+; 1404594C0  FUN_1404594c0  (line unknown)
   1404594C0  48895C2418           MOV qword ptr [RSP + 0x18],RBX
   1404594C5  55                   PUSH RBP
   1404594C6  56                   PUSH RSI
@@ -628,7 +628,7 @@ LAB_140459637:
   14045964C  5D                   POP RBP
   14045964D  C3                   RET
 
-; 140459650  ssl3_init_finished_mac  (line unknown)
+; 140459650  FUN_140459650  (line unknown)
   140459650  4053                 PUSH RBX
   140459652  B820000000           MOV EAX,0x20
   140459657  E8B419F5FF           CALL 0x1403ab010
@@ -653,7 +653,7 @@ LAB_140459637:
   1404596BF  5B                   POP RBX
   1404596C0  E90B98FAFF           JMP 0x140402ed0
 
-; 1404596D0  ssl3_finish_mac  (line unknown)
+; 1404596D0  FUN_1404596d0  (line unknown)
   1404596D0  48895C2408           MOV qword ptr [RSP + 0x8],RBX
   1404596D5  4889742410           MOV qword ptr [RSP + 0x10],RSI
   1404596DA  57                   PUSH RDI
@@ -770,7 +770,7 @@ LAB_1404597c9:
   1404598A4  5B                   POP RBX
   1404598A5  C3                   RET
 
-; 1404598B0  ssl3_generate_master_secret  (line unknown)
+; 1404598B0  FUN_1404598b0  (line unknown)
   1404598B0  4053                 PUSH RBX
   1404598B2  55                   PUSH RBP
   1404598B3  56                   PUSH RSI
@@ -873,7 +873,7 @@ LAB_14045993b:
   140459A44  5B                   POP RBX
   140459A45  C3                   RET
 
-; 140459B60  ssl3_setup_key_block  (line unknown)
+; 140459B60  FUN_140459b60  (line unknown)
   140459B60  4057                 PUSH RDI
   140459B62  B840000000           MOV EAX,0x40
   140459B67  E8A414F5FF           CALL 0x1403ab010
@@ -1001,7 +1001,7 @@ LAB_140459d7d:
   140459D8E  5F                   POP RDI
   140459D8F  C3                   RET
 
-; 140459D90  ssl3_cert_verify_mac  (line unknown)
+; 140459D90  FUN_140459d90  (line unknown)
   140459D90  B838000000           MOV EAX,0x38
   140459D95  E87612F5FF           CALL 0x1403ab010
   140459D9A  482BE0               SUB RSP,RAX
@@ -1012,7 +1012,7 @@ LAB_140459d7d:
   140459DAD  4883C438             ADD RSP,0x38
   140459DB1  C3                   RET
 
-; 140459DC0  ssl3_final_finish_mac  (line unknown)
+; 140459DC0  FUN_140459dc0  (line unknown)
   140459DC0  48895C2408           MOV qword ptr [RSP + 0x8],RBX
   140459DC5  48896C2410           MOV qword ptr [RSP + 0x10],RBP
   140459DCA  4889742418           MOV qword ptr [RSP + 0x18],RSI
@@ -1046,7 +1046,7 @@ LAB_140459d7d:
   140459E3C  415D                 POP R13
   140459E3E  C3                   RET
 
-; 140459E40  ssl3_mac  (line unknown)
+; 140459E40  FUN_140459e40  (line unknown)
   140459E40  48895C2408           MOV qword ptr [RSP + 0x8],RBX
   140459E45  55                   PUSH RBP
   140459E46  56                   PUSH RSI

@@ -31,7 +31,7 @@ longlong FUN_140421470(int *param_1)
   local_res10 = 0;
   local_38[0] = 0;
   local_40 = 0;
-  lVar2 = BN_CTX_new();
+  lVar2 = FUN_140420ce0();
   lVar3 = lVar7;
   if (lVar2 == 0) {
     uVar8 = 0x46d;
@@ -40,70 +40,72 @@ LAB_14042173f:
     lVar5 = lVar7;
   }
   else {
-    local_res18 = BN_new();
-    if (((((local_res18 == 0) || (local_res20 = BN_new(), local_res20 == 0)) ||
-         (local_48 = BN_new(), local_48 == 0)) ||
-        ((local_res10 = BN_new(), local_res10 == 0 || (local_38[0] = BN_new(), local_38[0] == 0))))
-       || (local_40 = BN_new(), local_40 == 0)) {
+    local_res18 = FUN_1403fddf0();
+    if (((((local_res18 == 0) || (local_res20 = FUN_1403fddf0(), local_res20 == 0)) ||
+         (local_48 = FUN_1403fddf0(), local_48 == 0)) ||
+        ((local_res10 = FUN_1403fddf0(), local_res10 == 0 ||
+         (local_38[0] = FUN_1403fddf0(), local_38[0] == 0)))) ||
+       (local_40 = FUN_1403fddf0(), local_40 == 0)) {
       uVar8 = 0x474;
       goto LAB_14042173f;
     }
-    iVar1 = BN_hex2bn(&local_res18,*(undefined8 *)(param_1 + 2));
-    if (((iVar1 == 0) || (iVar1 = BN_hex2bn(&local_res20,*(undefined8 *)(param_1 + 4)), iVar1 == 0))
-       || (iVar1 = BN_hex2bn(&local_48,*(undefined8 *)(param_1 + 6)), iVar1 == 0)) {
+    iVar1 = FUN_140427c70(&local_res18,*(undefined8 *)(param_1 + 2));
+    if (((iVar1 == 0) ||
+        (iVar1 = FUN_140427c70(&local_res20,*(undefined8 *)(param_1 + 4)), iVar1 == 0)) ||
+       (iVar1 = FUN_140427c70(&local_48,*(undefined8 *)(param_1 + 6)), iVar1 == 0)) {
       uVar8 = 0x47b;
       uVar6 = 3;
     }
     else if (*param_1 == 0x196) {
-      lVar3 = EC_GROUP_new_curve_GFp();
+      lVar3 = FUN_1404341a0();
       if (lVar3 != 0) goto LAB_1404215f8;
       uVar8 = 0x483;
       uVar6 = 0x10;
       lVar5 = lVar7;
     }
     else {
-      lVar3 = EC_GROUP_new_curve_GF2m(local_res18,local_res20,local_48,lVar2);
+      lVar3 = FUN_140434290(local_res18,local_res20,local_48,lVar2);
       if (lVar3 == 0) {
         uVar8 = 0x48b;
         uVar6 = 0x10;
       }
       else {
 LAB_1404215f8:
-        lVar5 = EC_POINT_new(lVar3);
+        lVar5 = FUN_1404042a0(lVar3);
         if (lVar5 == 0) {
           uVar8 = 0x492;
           uVar6 = 0x10;
         }
         else {
-          iVar1 = BN_hex2bn(&local_res10,*(undefined8 *)(param_1 + 8));
+          iVar1 = FUN_140427c70(&local_res10,*(undefined8 *)(param_1 + 8));
           if ((iVar1 == 0) ||
-             (iVar1 = BN_hex2bn(local_38,*(undefined8 *)(param_1 + 10)), iVar1 == 0)) {
+             (iVar1 = FUN_140427c70(local_38,*(undefined8 *)(param_1 + 10)), iVar1 == 0)) {
             uVar8 = 0x498;
             uVar6 = 3;
           }
           else {
-            iVar1 = EC_POINT_set_affine_coordinates_GF2m(lVar3,lVar5,local_res10,local_38[0],lVar2);
+            iVar1 = FUN_140404720(lVar3,lVar5,local_res10,local_38[0],lVar2);
             if (iVar1 == 0) {
               uVar8 = 0x49d;
               uVar6 = 0x10;
             }
             else {
-              iVar1 = BN_hex2bn(&local_40,*(undefined8 *)(param_1 + 0xc));
+              iVar1 = FUN_140427c70(&local_40,*(undefined8 *)(param_1 + 0xc));
               if ((iVar1 == 0) ||
-                 (iVar1 = BN_set_word(local_res10,*(undefined8 *)(param_1 + 0xe)), iVar1 == 0)) {
+                 (iVar1 = FUN_1403fe170(local_res10,*(undefined8 *)(param_1 + 0xe)), iVar1 == 0)) {
                 uVar8 = 0x4a2;
                 uVar6 = 3;
               }
               else {
-                iVar1 = EC_GROUP_set_generator(lVar3,lVar5,local_40,local_res10);
+                iVar1 = FUN_1404054e0(lVar3,lVar5,local_40,local_res10);
                 if (iVar1 == 0) {
                   uVar8 = 0x4a7;
                   uVar6 = 0x10;
                 }
                 else {
                   if ((*(longlong *)(param_1 + 0x10) == 0) ||
-                     (lVar4 = EC_GROUP_set_seed(lVar3,*(longlong *)(param_1 + 0x10),
-                                                *(undefined8 *)(param_1 + 0x12)), lVar4 != 0))
+                     (lVar4 = FUN_140403ee0(lVar3,*(longlong *)(param_1 + 0x10),
+                                            *(undefined8 *)(param_1 + 0x12)), lVar4 != 0))
                   goto LAB_140421766;
                   uVar8 = 0x4ae;
                   uVar6 = 0x10;
@@ -115,43 +117,43 @@ LAB_1404215f8:
       }
     }
   }
-  ERR_put_error(0x10,0xaf,uVar6,".\\crypto\\ec\\ec_curve.c",uVar8);
-  EC_GROUP_free(lVar3);
+  FUN_1403f92a0(0x10,0xaf,uVar6,".\\crypto\\ec\\ec_curve.c",uVar8);
+  FUN_140404fa0(lVar3);
   lVar3 = lVar7;
 LAB_140421766:
   if (lVar5 != 0) {
-    EC_POINT_free(lVar5);
+    FUN_1404043a0(lVar5);
   }
   if (lVar2 != 0) {
-    BN_CTX_free(lVar2);
+    FUN_140420d60(lVar2);
   }
   if (local_res18 != 0) {
-    BN_free();
+    FUN_1403fdd80();
   }
   if (local_res20 != 0) {
-    BN_free();
+    FUN_1403fdd80();
   }
   if (local_48 != 0) {
-    BN_free();
+    FUN_1403fdd80();
   }
   if (local_40 != 0) {
-    BN_free();
+    FUN_1403fdd80();
   }
   if (local_res10 != 0) {
-    BN_free();
+    FUN_1403fdd80();
   }
   if (local_38[0] != 0) {
-    BN_free();
+    FUN_1403fdd80();
   }
   return lVar3;
 }
 
 
-// 140421800  EC_GROUP_new_by_curve_name  (line unknown)
+// 140421800  FUN_140421800  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 
-longlong EC_GROUP_new_by_curve_name(int param_1)
+longlong FUN_140421800(int param_1)
 
 {
   int *piVar1;
@@ -170,7 +172,7 @@ longlong EC_GROUP_new_by_curve_name(int param_1)
       if (*piVar1 == param_1) {
         lVar2 = FUN_140421470(*(undefined8 *)(&UNK_140556a68 + uVar3 * 0x10));
         if (lVar2 != 0) {
-          EC_GROUP_set_curve_name(lVar2,param_1);
+          FUN_140403eb0(lVar2,param_1);
           return lVar2;
         }
         break;
@@ -179,7 +181,7 @@ longlong EC_GROUP_new_by_curve_name(int param_1)
       piVar1 = piVar1 + 4;
     } while (uVar3 < DAT_140605190);
   }
-  ERR_put_error(0x10,0xae,0x81,".\\crypto\\ec\\ec_curve.c",0x4dd,uVar4);
+  FUN_1403f92a0(0x10,0xae,0x81,".\\crypto\\ec\\ec_curve.c",0x4dd,uVar4);
   return 0;
 }
 

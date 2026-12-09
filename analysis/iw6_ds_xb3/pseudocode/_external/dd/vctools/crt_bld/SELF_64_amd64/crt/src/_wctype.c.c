@@ -2,16 +2,23 @@
 
 // 1403C6810  _isleadbyte_l  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/_wctype.c:55)
 
-int __cdecl _isleadbyte_l(int param_1,localeinfo_struct *param_2)
+/* Library Function - Single Match
+    _isleadbyte_l
+   
+   Library: Visual Studio 2012 Release */
+
+int __cdecl _isleadbyte_l(int _C,_locale_t _Locale)
 
 {
   ushort uVar1;
-  _LocaleUpdate local_28;
+  longlong local_28 [2];
+  longlong local_18;
+  char local_10;
   
-  _LocaleUpdate::_LocaleUpdate(&local_28,param_2);
-  uVar1 = (local_28.localeinfo.locinfo)->pctype[param_1 & 0xff];
-  if (local_28.updated != false) {
-    (local_28.ptd)->_ownlocale = (local_28.ptd)->_ownlocale & 0xfffffffd;
+  _LocaleUpdate::_LocaleUpdate((_LocaleUpdate *)local_28,_Locale);
+  uVar1 = *(ushort *)(*(longlong *)(local_28[0] + 0x108) + (ulonglong)(_C & 0xff) * 2);
+  if (local_10 != '\0') {
+    *(uint *)(local_18 + 200) = *(uint *)(local_18 + 200) & 0xfffffffd;
   }
   return uVar1 & 0x8000;
 }
@@ -19,16 +26,23 @@ int __cdecl _isleadbyte_l(int param_1,localeinfo_struct *param_2)
 
 // 1403C6854  isleadbyte  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/_wctype.c:63)
 
-int __cdecl isleadbyte(int param_1)
+/* Library Function - Single Match
+    isleadbyte
+   
+   Library: Visual Studio 2012 Release */
+
+int __cdecl isleadbyte(int _C)
 
 {
   ushort uVar1;
-  _LocaleUpdate local_28;
+  longlong local_28 [2];
+  longlong local_18;
+  char local_10;
   
-  _LocaleUpdate::_LocaleUpdate(&local_28,(localeinfo_struct *)0x0);
-  uVar1 = (local_28.localeinfo.locinfo)->pctype[param_1 & 0xff];
-  if (local_28.updated != false) {
-    (local_28.ptd)->_ownlocale = (local_28.ptd)->_ownlocale & 0xfffffffd;
+  _LocaleUpdate::_LocaleUpdate((_LocaleUpdate *)local_28,(localeinfo_struct *)0x0);
+  uVar1 = *(ushort *)(*(longlong *)(local_28[0] + 0x108) + (ulonglong)(_C & 0xff) * 2);
+  if (local_10 != '\0') {
+    *(uint *)(local_18 + 200) = *(uint *)(local_18 + 200) & 0xfffffffd;
   }
   return uVar1 & 0x8000;
 }

@@ -195,6 +195,6 @@ LAB_1403d5027:
   1403D503A  5D                   POP RBP
   1403D503B  C3                   RET
 
-; 1403D503C  wcstol  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/wcstol.c:214)
+; 1403D503C  FUN_1403d503c  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/wcstol.c:214)
   1403D503C  4533C9               XOR R9D,R9D
   1403D503F  E910FEFFFF           JMP 0x1403d4e54

@@ -2,64 +2,72 @@
 
 // 1403C2CE8  _getstream  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/stream.c:45)
 
-_iobuf * __cdecl _getstream(void)
+/* Library Function - Single Match
+    _getstream
+   
+   Library: Visual Studio 2012 Release */
+
+FILE * __cdecl _getstream(void)
 
 {
   int iVar1;
   void *pvVar2;
-  _iobuf *p_Var3;
-  int iVar4;
+  FILE *_File;
+  longlong lVar3;
+  int _Index;
+  longlong lVar4;
   
   _lock(1);
-  iVar4 = 0;
+  _Index = 0;
   do {
-    p_Var3 = (_iobuf *)0x0;
-    if (_nstream <= iVar4) {
+    _File = (FILE *)0x0;
+    if (DAT_14589bf60 <= _Index) {
 LAB_1403c2ddc:
-      if (p_Var3 != (_iobuf *)0x0) {
-        p_Var3->_flag = p_Var3->_flag & 0x8000;
-        p_Var3->_cnt = 0;
-        p_Var3->_base = (char *)0x0;
-        p_Var3->_ptr = (char *)0x0;
-        p_Var3->_tmpfname = (char *)0x0;
-        p_Var3->_file = -1;
+      if (_File != (FILE *)0x0) {
+        _File->_flag = _File->_flag & 0x8000;
+        _File->_cnt = 0;
+        _File->_base = (char *)0x0;
+        _File->_ptr = (char *)0x0;
+        _File->_tmpfname = (char *)0x0;
+        _File->_file = -1;
       }
-      _unlock(1);
-      return p_Var3;
+      FUN_1403c079c(1);
+      return _File;
     }
-    pvVar2 = __piob[iVar4];
-    if (pvVar2 == (void *)0x0) {
+    lVar3 = (longlong)_Index;
+    lVar4 = *(longlong *)(DAT_14589bf58 + lVar3 * 8);
+    if (lVar4 == 0) {
       pvVar2 = _malloc_crt(0x58);
-      __piob[iVar4] = pvVar2;
-      p_Var3 = (_iobuf *)0x0;
+      lVar4 = (longlong)_Index;
+      *(void **)(DAT_14589bf58 + lVar4 * 8) = pvVar2;
+      _File = (FILE *)0x0;
       if (pvVar2 != (void *)0x0) {
         InitializeCriticalSectionAndSpinCount((LPCRITICAL_SECTION)((longlong)pvVar2 + 0x30),4000);
-        EnterCriticalSection((LPCRITICAL_SECTION)((longlong)__piob[iVar4] + 0x30));
-        p_Var3 = __piob[iVar4];
-        p_Var3->_flag = 0;
+        EnterCriticalSection((LPCRITICAL_SECTION)(*(longlong *)(DAT_14589bf58 + lVar4 * 8) + 0x30));
+        _File = *(FILE **)(DAT_14589bf58 + lVar4 * 8);
+        _File->_flag = 0;
       }
       goto LAB_1403c2ddc;
     }
-    if (((*(byte *)((longlong)pvVar2 + 0x18) & 0x83) == 0) &&
-       ((*(uint *)((longlong)pvVar2 + 0x18) & 0x8000) == 0)) {
-      if ((iVar4 - 3U < 0x11) && (iVar1 = _mtinitlocknum(iVar4 + 0x10), iVar1 == 0))
+    if (((*(byte *)(lVar4 + 0x18) & 0x83) == 0) && ((*(uint *)(lVar4 + 0x18) & 0x8000) == 0)) {
+      if ((_Index - 3U < 0x11) && (iVar1 = _mtinitlocknum(_Index + 0x10), iVar1 == 0))
       goto LAB_1403c2ddc;
-      _lock_file2(iVar4,__piob[iVar4]);
-      p_Var3 = __piob[iVar4];
-      if ((p_Var3->_flag & 0x83) == 0) goto LAB_1403c2ddc;
-      _unlock_file2(iVar4,p_Var3);
+      _lock_file2(_Index,*(void **)(DAT_14589bf58 + lVar3 * 8));
+      _File = *(FILE **)(DAT_14589bf58 + lVar3 * 8);
+      if ((_File->_flag & 0x83) == 0) goto LAB_1403c2ddc;
+      _unlock_file2(_Index,_File);
     }
-    iVar4 = iVar4 + 1;
+    _Index = _Index + 1;
   } while( true );
 }
 
 
-// 1404810CD  _fcloseall$fin$0  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/closeall.c:69)
+// 1404810CD  FUN_1404810cd  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/closeall.c:69)
 
-void _fcloseall_fin_0(void)
+void FUN_1404810cd(void)
 
 {
-  _unlock(1);
+  FUN_1403c079c(1);
   return;
 }
 

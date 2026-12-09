@@ -2,91 +2,103 @@
 
 // 1403C2260  _set_exp  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/tran/util.c:31)
 
-double __cdecl _set_exp(double param_1,int param_2)
+/* Library Function - Single Match
+    _set_exp
+   
+   Libraries: Visual Studio 2008 Release, Visual Studio 2010 Release, Visual Studio 2012 Release,
+   Visual Studio 2019 Release */
+
+undefined8 _set_exp(undefined8 param_1,short param_2)
 
 {
   undefined8 local_res18;
   
-  local_res18 = (double)CONCAT26((ushort)((ulonglong)param_1 >> 0x30) & 0x800f |
-                                 ((short)param_2 + 0x3fe) * 0x10,SUB86(param_1,0));
+  local_res18 = CONCAT26((ushort)((ulonglong)param_1 >> 0x30) & 0x800f | (param_2 + 0x3fe) * 0x10,
+                         (int6)param_1);
   return local_res18;
 }
 
 
 // 1403C2298  _sptype  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/tran/util.c:67)
 
-int __cdecl _sptype(double param_1)
+/* Library Function - Single Match
+    _sptype
+   
+   Library: Visual Studio */
+
+undefined8 _sptype(ulonglong param_1)
 
 {
-  ushort uVar1;
+  int iVar1;
+  int iVar2;
+  ushort uVar3;
   
-  if (param_1 == INFINITY) {
+  iVar2 = (int)(param_1 >> 0x20);
+  iVar1 = (int)param_1;
+  if ((iVar2 == 0x7ff00000) && (iVar1 == 0)) {
     return 1;
   }
-  if (param_1 == -INFINITY) {
+  if ((iVar2 == -0x100000) && (iVar1 == 0)) {
     return 2;
   }
-  uVar1 = (ushort)((ulonglong)param_1 >> 0x30) & 0x7ff8;
-  if (uVar1 == 0x7ff8) {
+  uVar3 = (ushort)(param_1 >> 0x30) & 0x7ff8;
+  if (uVar3 == 0x7ff8) {
     return 3;
   }
-  if ((uVar1 == 0x7ff0) &&
-     ((((ulonglong)param_1 >> 0x20 & 0x7ffff) != 0 || (SUB84(param_1,0) != 0)))) {
+  if ((uVar3 == 0x7ff0) && (((param_1 >> 0x20 & 0x7ffff) != 0 || (iVar1 != 0)))) {
     return 4;
   }
   return 0;
 }
 
 
-// 1403C212C  _decomp  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/tran/util.c:96)
+// 1403C212C  FUN_1403c212c  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/prebuild/tran/util.c:96)
 
-double __cdecl _decomp(double param_1,int *param_2)
+double FUN_1403c212c(double param_1,int *param_2)
 
 {
-  bool bVar1;
-  int iVar2;
-  undefined2 uVar3;
-  uint uVar4;
-  int iVar5;
+  undefined2 uVar1;
+  double dVar2;
+  int iVar3;
   undefined8 local_res8;
-  double local_res10;
+  undefined8 local_res10;
   
   local_res8 = 0.0;
   if (param_1 == 0.0) {
-    iVar5 = 0;
+    iVar3 = 0;
   }
   else if ((((ulonglong)param_1 & 0x7ff0000000000000) == 0) &&
           ((local_res8._0_4_ = SUB84(param_1,0), ((ulonglong)param_1 >> 0x20 & 0xfffff) != 0 ||
            ((int)local_res8 != 0)))) {
-    iVar5 = -0x3fd;
-    bVar1 = param_1 < 0.0;
-    local_res8 = param_1;
+    iVar3 = -0x3fd;
+    dVar2 = param_1;
     if (((ulonglong)param_1 >> 0x30 & 0x10) == 0) {
+      local_res8._4_4_ = (uint)((ulonglong)param_1 >> 0x20);
       do {
-        uVar4 = (int)((ulonglong)param_1 >> 0x20) * 2;
-        if (SUB84(param_1,0) < 0) {
-          uVar4 = uVar4 | 1;
+        local_res8._4_4_ = local_res8._4_4_ * 2;
+        if ((int)local_res8 < 0) {
+          local_res8._4_4_ = local_res8._4_4_ | 1;
         }
-        iVar2 = SUB84(param_1,0) * 2;
-        param_1 = (double)CONCAT44(uVar4,iVar2);
-        iVar5 = iVar5 + -1;
-      } while ((uVar4 & 0x100000) == 0);
-      local_res8 = (double)CONCAT44(uVar4,iVar2);
+        local_res8._0_4_ = (int)local_res8 * 2;
+        iVar3 = iVar3 + -1;
+      } while ((local_res8._4_4_ & 0x100000) == 0);
+      dVar2 = local_res8;
     }
-    uVar3 = local_res8._6_2_;
+    local_res8 = dVar2;
+    uVar1 = local_res8._6_2_;
     local_res8 = (double)((ulonglong)local_res8 & 0xffefffffffffffff);
-    if (bVar1) {
-      local_res8 = (double)(CONCAT26(uVar3,(undefined6)local_res8) & 0xffefffffffffffff |
+    if (param_1 < 0.0) {
+      local_res8 = (double)(CONCAT26(uVar1,(undefined6)local_res8) & 0xffefffffffffffff |
                            0x8000000000000000);
     }
     local_res8 = (double)((ulonglong)local_res8 & 0xbfefffffffffffff | 0x3fe0000000000000);
   }
   else {
-    local_res10 = (double)((ulonglong)param_1 & 0xbfefffffffffffff | 0x3fe0000000000000);
-    iVar5 = (short)((ushort)((ulonglong)param_1 >> 0x34) & 0x7ff) + -0x3fe;
-    local_res8 = local_res10;
+    local_res10 = (ulonglong)param_1 & 0xbfefffffffffffff | 0x3fe0000000000000;
+    iVar3 = (short)((ushort)((ulonglong)param_1 >> 0x34) & 0x7ff) + -0x3fe;
+    local_res8 = (double)local_res10;
   }
-  *param_2 = iVar5;
+  *param_2 = iVar3;
   return local_res8;
 }
 

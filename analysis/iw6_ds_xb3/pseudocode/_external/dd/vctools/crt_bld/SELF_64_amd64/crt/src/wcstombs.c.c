@@ -3,213 +3,225 @@
 // 1403C886C  _wcstombs_l_helper  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/wcstombs.c:91)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
+/* Library Function - Single Match
+    _wcstombs_l_helper
+   
+   Library: Visual Studio 2012 Release */
 
-ulong64 __cdecl
-_wcstombs_l_helper(char *param_1,wchar_t *param_2,ulong64 param_3,localeinfo_struct *param_4)
+ulonglong _wcstombs_l_helper(LPSTR param_1,WCHAR *param_2,ulonglong param_3,
+                            localeinfo_struct *param_4)
 
 {
   char cVar1;
-  wchar_t wVar2;
+  WCHAR WVar2;
   int iVar3;
   DWORD DVar4;
-  int *piVar5;
-  wchar_t *pwVar6;
-  ulong64 uVar7;
+  ulong *puVar5;
+  LPCWSTR pWVar6;
+  ulonglong uVar7;
   ulonglong uVar8;
   ulonglong uVar9;
   ulonglong uVar10;
-  ulonglong uVar11;
   undefined1 auStackY_b8 [32];
   BOOL local_78 [2];
-  _LocaleUpdate local_70;
+  longlong local_70 [2];
+  longlong local_60;
+  char local_58;
   CHAR local_50 [8];
   ulonglong local_48;
   
-  local_48 = __security_cookie ^ (ulonglong)auStackY_b8;
-  uVar10 = 0;
+  local_48 = DAT_1405f3a30 ^ (ulonglong)auStackY_b8;
+  uVar9 = 0;
   local_78[0] = 0;
-  if ((param_1 != (char *)0x0) && (param_3 == 0)) {
+  if ((param_1 != (LPSTR)0x0) && (param_3 == 0)) {
     return 0;
   }
-  if (param_2 == (wchar_t *)0x0) {
-    piVar5 = _errno();
-    *piVar5 = 0x16;
-    _invalid_parameter_noinfo();
+  if (param_2 == (LPCWSTR)0x0) {
+    puVar5 = __doserrno();
+    *puVar5 = 0x16;
+    FUN_1403b7960();
     return 0xffffffffffffffff;
   }
-  _LocaleUpdate::_LocaleUpdate(&local_70,param_4);
-  if (param_1 == (char *)0x0) {
-    if ((local_70.localeinfo.locinfo)->locale_name[2] == (ushort *)0x0) {
-      wVar2 = *param_2;
-      while (uVar11 = uVar10, wVar2 != L'\0') {
-        if (0xff < (ushort)wVar2) {
-          piVar5 = _errno();
-          *piVar5 = 0x2a;
-          uVar11 = 0xffffffffffffffff;
+  _LocaleUpdate::_LocaleUpdate((_LocaleUpdate *)local_70,param_4);
+  if (param_1 == (LPSTR)0x0) {
+    if (*(longlong *)(local_70[0] + 0x138) == 0) {
+      WVar2 = *param_2;
+      while (uVar10 = uVar9, WVar2 != L'\0') {
+        if (0xff < (ushort)WVar2) {
+          puVar5 = __doserrno();
+          *puVar5 = 0x2a;
+          uVar10 = 0xffffffffffffffff;
           break;
         }
         param_2 = param_2 + 1;
-        uVar10 = uVar10 + 1;
-        wVar2 = *param_2;
+        uVar9 = uVar9 + 1;
+        WVar2 = *param_2;
       }
       goto LAB_1403c8b5f;
     }
-    iVar3 = WideCharToMultiByte((local_70.localeinfo.locinfo)->lc_codepage,0,param_2,-1,(LPSTR)0x0,0
-                                ,(LPCSTR)0x0,local_78);
+    iVar3 = WideCharToMultiByte(*(UINT *)(local_70[0] + 4),0,param_2,-1,(LPSTR)0x0,0,(LPCSTR)0x0,
+                                local_78);
     if ((iVar3 != 0) && (local_78[0] == 0)) {
-      uVar11 = (longlong)iVar3 - 1;
+      uVar10 = (longlong)iVar3 - 1;
       goto LAB_1403c8b5f;
     }
 LAB_1403c8b51:
-    piVar5 = _errno();
+    puVar5 = __doserrno();
   }
   else {
-    if ((local_70.localeinfo.locinfo)->locale_name[2] == (ushort *)0x0) {
-      uVar11 = uVar10;
+    if (*(longlong *)(local_70[0] + 0x138) == 0) {
+      uVar10 = uVar9;
       if (param_3 != 0) {
         do {
           if (0xff < (ushort)*param_2) goto LAB_1403c8931;
-          param_1[uVar10] = (char)*param_2;
-          wVar2 = *param_2;
+          param_1[uVar9] = (CHAR)*param_2;
+          WVar2 = *param_2;
           param_2 = param_2 + 1;
-          uVar11 = uVar10;
-        } while ((wVar2 != L'\0') && (uVar10 = uVar10 + 1, uVar11 = uVar10, uVar10 < param_3));
+          uVar10 = uVar9;
+        } while ((WVar2 != L'\0') && (uVar9 = uVar9 + 1, uVar10 = uVar9, uVar9 < param_3));
       }
       goto LAB_1403c8b5f;
     }
-    if ((local_70.localeinfo.locinfo)->mb_cur_max != 1) {
-      iVar3 = WideCharToMultiByte((local_70.localeinfo.locinfo)->lc_codepage,0,param_2,-1,param_1,
-                                  (int)param_3,(LPCSTR)0x0,local_78);
+    if (*(int *)(local_70[0] + 0xd4) != 1) {
+      iVar3 = WideCharToMultiByte(*(UINT *)(local_70[0] + 4),0,param_2,-1,param_1,(int)param_3,
+                                  (LPCSTR)0x0,local_78);
       if (iVar3 == 0) {
         if ((local_78[0] == 0) && (DVar4 = GetLastError(), DVar4 == 0x7a)) {
-          uVar11 = 0;
+          uVar10 = 0;
           if (param_3 != 0) {
             do {
-              iVar3 = WideCharToMultiByte((local_70.localeinfo.locinfo)->lc_codepage,0,param_2,1,
-                                          local_50,(local_70.localeinfo.locinfo)->mb_cur_max,
-                                          (LPCSTR)0x0,local_78);
+              iVar3 = WideCharToMultiByte(*(UINT *)(local_70[0] + 4),0,param_2,1,local_50,
+                                          *(int *)(local_70[0] + 0xd4),(LPCSTR)0x0,local_78);
               if ((((iVar3 == 0) || (local_78[0] != 0)) || (iVar3 < 0)) ||
-                 (uVar9 = (ulonglong)iVar3, 5 < uVar9)) goto LAB_1403c8b51;
-              if (param_3 < uVar9 + uVar11) break;
-              uVar8 = uVar10;
-              if (0 < (longlong)uVar9) {
+                 (uVar8 = (ulonglong)iVar3, 5 < uVar8)) goto LAB_1403c8b51;
+              if (param_3 < uVar8 + uVar10) break;
+              uVar7 = uVar9;
+              if (0 < (longlong)uVar8) {
                 do {
-                  cVar1 = local_50[uVar8];
-                  param_1[uVar11] = cVar1;
+                  cVar1 = local_50[uVar7];
+                  param_1[uVar10] = cVar1;
                   if (cVar1 == '\0') goto LAB_1403c8b5f;
-                  uVar8 = uVar8 + 1;
-                  uVar11 = uVar11 + 1;
-                } while ((longlong)uVar8 < (longlong)uVar9);
+                  uVar7 = uVar7 + 1;
+                  uVar10 = uVar10 + 1;
+                } while ((longlong)uVar7 < (longlong)uVar8);
               }
               param_2 = param_2 + 1;
-            } while (uVar11 < param_3);
+            } while (uVar10 < param_3);
           }
           goto LAB_1403c8b5f;
         }
       }
       else if (local_78[0] == 0) {
-        uVar11 = (longlong)iVar3 - 1;
+        uVar10 = (longlong)iVar3 - 1;
         goto LAB_1403c8b5f;
       }
       goto LAB_1403c8b51;
     }
-    pwVar6 = param_2;
-    uVar7 = param_3;
+    pWVar6 = param_2;
+    uVar9 = param_3;
     if (param_3 != 0) {
       do {
-        if (*pwVar6 == L'\0') break;
-        pwVar6 = pwVar6 + 1;
-        uVar7 = uVar7 - 1;
-      } while (uVar7 != 0);
-      if ((uVar7 != 0) && (*pwVar6 == L'\0')) {
-        param_3 = ((longlong)pwVar6 - (longlong)param_2 >> 1) + 1;
+        if (*pWVar6 == L'\0') break;
+        pWVar6 = pWVar6 + 1;
+        uVar9 = uVar9 - 1;
+      } while (uVar9 != 0);
+      if ((uVar9 != 0) && (*pWVar6 == L'\0')) {
+        param_3 = ((longlong)pWVar6 - (longlong)param_2 >> 1) + 1;
       }
     }
-    iVar3 = WideCharToMultiByte((local_70.localeinfo.locinfo)->lc_codepage,0,param_2,(int)param_3,
-                                param_1,(int)param_3,(LPCSTR)0x0,local_78);
-    uVar11 = (ulonglong)iVar3;
+    iVar3 = WideCharToMultiByte(*(UINT *)(local_70[0] + 4),0,param_2,(int)param_3,param_1,
+                                (int)param_3,(LPCSTR)0x0,local_78);
+    uVar10 = (ulonglong)iVar3;
     if ((iVar3 != 0) && (local_78[0] == 0)) {
-      if (param_1[uVar11 - 1] == '\0') {
-        uVar11 = uVar11 - 1;
+      if (param_1[uVar10 - 1] == '\0') {
+        uVar10 = uVar10 - 1;
       }
       goto LAB_1403c8b5f;
     }
 LAB_1403c8931:
-    piVar5 = _errno();
+    puVar5 = __doserrno();
   }
-  *piVar5 = 0x2a;
-  uVar11 = 0xffffffffffffffff;
+  *puVar5 = 0x2a;
+  uVar10 = 0xffffffffffffffff;
 LAB_1403c8b5f:
-  if (local_70.updated != false) {
-    (local_70.ptd)->_ownlocale = (local_70.ptd)->_ownlocale & 0xfffffffd;
+  if (local_58 != '\0') {
+    *(uint *)(local_60 + 200) = *(uint *)(local_60 + 200) & 0xfffffffd;
   }
-  return uVar11;
+  return uVar10;
 }
 
 
 // 1403C8B9C  _wcstombs_s_l  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/wcstombs.c:315)
 
-int __cdecl
-_wcstombs_s_l(ulong64 *param_1,char *param_2,ulong64 param_3,wchar_t *param_4,ulong64 param_5,
-             localeinfo_struct *param_6)
+/* Library Function - Single Match
+    _wcstombs_s_l
+   
+   Library: Visual Studio 2012 Release */
+
+errno_t __cdecl
+_wcstombs_s_l(size_t *_PtNumOfCharConverted,char *_Dst,size_t _DstSizeInBytes,wchar_t *_Src,
+             size_t _MaxCountInBytes,_locale_t _Locale)
 
 {
-  ulong64 uVar1;
-  int *piVar2;
+  longlong lVar1;
+  ulong *puVar2;
   ulonglong uVar3;
-  int iVar4;
+  ulong uVar4;
+  size_t sVar5;
+  errno_t eVar6;
   
-  iVar4 = 0;
-  if (param_2 == (char *)0x0) {
-    if (param_3 == 0) goto LAB_1403c8bca;
+  eVar6 = 0;
+  if (_Dst == (char *)0x0) {
+    if (_DstSizeInBytes == 0) goto LAB_1403c8bca;
   }
-  else if (param_3 != 0) {
+  else if (_DstSizeInBytes != 0) {
 LAB_1403c8bca:
-    if (param_2 != (char *)0x0) {
-      *param_2 = '\0';
+    if (_Dst != (char *)0x0) {
+      *_Dst = '\0';
     }
-    if (param_1 != (ulong64 *)0x0) {
-      *param_1 = 0;
+    if (_PtNumOfCharConverted != (size_t *)0x0) {
+      *_PtNumOfCharConverted = 0;
     }
-    uVar1 = param_5;
-    if (param_3 < param_5) {
-      uVar1 = param_3;
+    sVar5 = _MaxCountInBytes;
+    if (_DstSizeInBytes < _MaxCountInBytes) {
+      sVar5 = _DstSizeInBytes;
     }
-    if (uVar1 < 0x80000000) {
-      uVar1 = _wcstombs_l_helper(param_2,param_4,uVar1,param_6);
-      if (uVar1 == 0xffffffffffffffff) {
-        if (param_2 != (char *)0x0) {
-          *param_2 = '\0';
+    if (sVar5 < 0x80000000) {
+      lVar1 = _wcstombs_l_helper(_Dst,_Src,sVar5,_Locale);
+      if (lVar1 == -1) {
+        if (_Dst != (char *)0x0) {
+          *_Dst = '\0';
         }
-        piVar2 = _errno();
-        return *piVar2;
+        puVar2 = __doserrno();
+        return *puVar2;
       }
-      uVar3 = uVar1 + 1;
-      if (param_2 != (char *)0x0) {
-        iVar4 = 0;
-        if (param_3 < uVar3) {
-          if ((param_5 != 0xffffffffffffffff) && (*param_2 = '\0', param_3 <= uVar3)) {
-            piVar2 = _errno();
-            iVar4 = 0x22;
+      uVar3 = lVar1 + 1;
+      if (_Dst != (char *)0x0) {
+        eVar6 = 0;
+        if (_DstSizeInBytes < uVar3) {
+          if ((_MaxCountInBytes != 0xffffffffffffffff) && (*_Dst = '\0', _DstSizeInBytes <= uVar3))
+          {
+            puVar2 = __doserrno();
+            uVar4 = 0x22;
             goto LAB_1403c8c25;
           }
-          iVar4 = 0x50;
-          uVar3 = param_3;
+          eVar6 = 0x50;
+          uVar3 = _DstSizeInBytes;
         }
-        param_2[uVar3 - 1] = '\0';
+        _Dst[uVar3 - 1] = '\0';
       }
-      if (param_1 == (ulong64 *)0x0) {
-        return iVar4;
+      if (_PtNumOfCharConverted == (size_t *)0x0) {
+        return eVar6;
       }
-      *param_1 = uVar3;
-      return iVar4;
+      *_PtNumOfCharConverted = uVar3;
+      return eVar6;
     }
   }
-  piVar2 = _errno();
-  iVar4 = 0x16;
+  puVar2 = __doserrno();
+  uVar4 = 0x16;
 LAB_1403c8c25:
-  *piVar2 = iVar4;
-  _invalid_parameter_noinfo();
-  return iVar4;
+  *puVar2 = uVar4;
+  FUN_1403b7960();
+  return uVar4;
 }
 

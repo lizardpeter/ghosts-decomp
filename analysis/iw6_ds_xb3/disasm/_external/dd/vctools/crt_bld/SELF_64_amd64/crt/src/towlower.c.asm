@@ -62,6 +62,6 @@ LAB_1403d3467:
   1403D3470  5D                   POP RBP
   1403D3471  C3                   RET
 
-; 1403D3474  towlower  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/towlower.c:94)
+; 1403D3474  FUN_1403d3474  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/towlower.c:94)
   1403D3474  33D2                 XOR EDX,EDX
   1403D3476  E92DFFFFFF           JMP 0x1403d33a8

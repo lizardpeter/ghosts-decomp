@@ -10,15 +10,15 @@ undefined8 FUN_14044fe20(int param_1)
   undefined8 uVar1;
   
   if (param_1 == 2) {
-    uVar1 = SSLv2_client_method();
+    uVar1 = FUN_14044c0e0();
     return uVar1;
   }
   if (param_1 == 0x300) {
-    uVar1 = SSLv3_client_method();
+    uVar1 = FUN_14044fe10();
     return uVar1;
   }
   if (param_1 == 0x301) {
-    uVar1 = TLSv1_client_method();
+    uVar1 = FUN_14044a670();
     return uVar1;
   }
   return 0;
@@ -38,7 +38,7 @@ int FUN_14044fe70(longlong param_1)
   int iVar4;
   int iVar5;
   uint uVar6;
-  long64 lVar7;
+  __time64_t _Var7;
   undefined8 uVar8;
   byte *pbVar9;
   undefined1 *puVar10;
@@ -82,12 +82,12 @@ LAB_14044feaf:
   pbVar2 = *(byte **)(*(longlong *)(param_1 + 0x50) + 8);
   if (*(int *)(param_1 + 0x48) == 0x1210) {
     lVar18 = *(longlong *)(param_1 + 0x80);
-    lVar7 = _time64((long64 *)0x0);
-    *(char *)(lVar18 + 0xb8) = (char)((ulonglong)lVar7 >> 0x18);
-    *(char *)(lVar18 + 0xb9) = (char)((ulonglong)lVar7 >> 0x10);
-    *(char *)(lVar18 + 0xba) = (char)((ulonglong)lVar7 >> 8);
-    *(char *)(lVar18 + 0xbb) = (char)lVar7;
-    iVar4 = RAND_pseudo_bytes(lVar18 + 0xbc,0x1c);
+    _Var7 = _time64((__time64_t *)0x0);
+    *(char *)(lVar18 + 0xb8) = (char)((ulonglong)_Var7 >> 0x18);
+    *(char *)(lVar18 + 0xb9) = (char)((ulonglong)_Var7 >> 0x10);
+    *(char *)(lVar18 + 0xba) = (char)((ulonglong)_Var7 >> 8);
+    *(char *)(lVar18 + 0xbb) = (char)_Var7;
+    iVar4 = FUN_1403f1650(lVar18 + 0xbc,0x1c);
     if (iVar4 < 1) {
       return -1;
     }
@@ -102,7 +102,7 @@ LAB_14044feaf:
     }
     else {
       if (iVar12 != 2) {
-        ERR_put_error(0x14,0x74,0xbf,".\\ssl\\s23_clnt.c",0x11b);
+        FUN_1403f92a0(0x14,0x74,0xbf,".\\ssl\\s23_clnt.c",0x11b);
         return -1;
       }
       bVar3 = 2;
@@ -121,13 +121,13 @@ LAB_14044feaf:
       *(undefined8 *)(pbVar2 + 0x1b) = *(undefined8 *)(lVar18 + 200);
       *(undefined8 *)(pbVar2 + 0x23) = *(undefined8 *)(lVar18 + 0xd0);
       pbVar2[0x2b] = 0;
-      uVar8 = SSL_get_ciphers(param_1);
-      iVar4 = ssl_cipher_list_to_bytes(param_1,uVar8,pbVar2 + 0x2e,&ssl3_put_cipher_by_char);
+      uVar8 = FUN_140447260(param_1);
+      iVar4 = FUN_140447330(param_1,uVar8,pbVar2 + 0x2e,&LAB_140457090);
       if (iVar4 != 0) {
         pbVar2[0x2d] = (byte)iVar4;
         pbVar2[0x2c] = (byte)((uint)iVar4 >> 8);
         if (*(longlong *)(*(longlong *)(param_1 + 0x158) + 0xf8) != 0) {
-          uVar6 = sk_num();
+          uVar6 = FUN_1403fb0b0();
         }
         uVar20 = (undefined4)((ulonglong)in_stack_ffffffffffffffa8 >> 0x20);
         pbVar13 = pbVar1 + (longlong)iVar4 + 0x25 + 1;
@@ -136,8 +136,8 @@ LAB_14044feaf:
         pbVar14 = pbVar13;
         if (0 < (int)uVar6) {
           do {
-            pbVar9 = (byte *)sk_value(*(undefined8 *)(*(longlong *)(param_1 + 0x158) + 0xf8),iVar16)
-            ;
+            pbVar9 = (byte *)FUN_1403fb0c0(*(undefined8 *)(*(longlong *)(param_1 + 0x158) + 0xf8),
+                                           iVar16);
             uVar20 = (undefined4)((ulonglong)in_stack_ffffffffffffffa8 >> 0x20);
             iVar16 = iVar16 + 1;
             pbVar13 = pbVar14 + 1;
@@ -146,9 +146,9 @@ LAB_14044feaf:
           } while (iVar16 < (int)uVar6);
         }
         *pbVar13 = 0;
-        puVar10 = (undefined1 *)ssl_add_clienthello_tlsext(param_1,pbVar13 + 1,pbVar2 + 0x4000);
+        puVar10 = (undefined1 *)FUN_140455880(param_1,pbVar13 + 1,pbVar2 + 0x4000);
         if (puVar10 == (undefined1 *)0x0) {
-          ERR_put_error(0x14,0x74,0x44,".\\ssl\\s23_clnt.c",CONCAT44(uVar20,0x187));
+          FUN_1403f92a0(0x14,0x74,0x44,".\\ssl\\s23_clnt.c",CONCAT44(uVar20,0x187));
           return -1;
         }
         *puVar10 = 0x2a;
@@ -160,7 +160,7 @@ LAB_14044feaf:
         uVar11 = local_res10 + 4;
         pbVar2[7] = (byte)((uint)local_res10 >> 8);
         if (0x4000 < uVar11) {
-          ERR_put_error(0x14,0x74,0x44,".\\ssl\\s23_clnt.c",CONCAT44(uVar20,0x198));
+          FUN_1403f92a0(0x14,0x74,0x44,".\\ssl\\s23_clnt.c",CONCAT44(uVar20,0x198));
           return -1;
         }
         *pbVar2 = 0x16;
@@ -171,7 +171,7 @@ LAB_14044feaf:
         pbVar2[3] = (byte)(uVar11 >> 8);
         *(int *)(param_1 + 0x60) = iVar4;
         *(undefined4 *)(param_1 + 100) = 0;
-        ssl3_finish_mac(param_1,pbVar2 + 5,iVar4 + -5);
+        FUN_1404596d0(param_1,pbVar2 + 5,iVar4 + -5);
         goto LAB_1404502b3;
       }
       uVar8 = 0x16f;
@@ -180,8 +180,9 @@ LAB_14044feaf:
       pbVar2[2] = 1;
       pbVar2[3] = bVar19;
       pbVar2[4] = bVar3;
-      uVar8 = SSL_get_ciphers(param_1);
-      iVar4 = ssl_cipher_list_to_bytes(param_1,uVar8,pbVar2 + 0xb,0);
+      pbVar1 = pbVar2 + 0xb;
+      uVar8 = FUN_140447260(param_1);
+      iVar4 = FUN_140447330(param_1,uVar8,pbVar1,0);
       if (iVar4 != 0) {
         pbVar2[6] = (byte)iVar4;
         pbVar2[5] = (byte)((uint)iVar4 >> 8);
@@ -198,18 +199,20 @@ LAB_14044feaf:
         *(undefined8 *)(lVar18 + 0xc0) = 0;
         *(undefined8 *)(lVar18 + 200) = 0;
         *(undefined8 *)(lVar18 + 0xd0) = 0;
-        iVar5 = RAND_pseudo_bytes(*(longlong *)(param_1 + 0x80) + 0xb8 + (longlong)(0x20 - iVar16),
-                                  iVar16);
+        iVar5 = FUN_1403f1650(*(longlong *)(param_1 + 0x80) + 0xb8 + (longlong)(0x20 - iVar16),
+                              iVar16);
         if (iVar5 < 1) {
           return -1;
         }
-        memcpy();
-        iVar16 = (((int)(pbVar2 + 0xb) + iVar4) - (int)pbVar2) + -2 + iVar16;
+        memcpy(pbVar1 + iVar4,
+               (void *)(*(longlong *)(param_1 + 0x80) + 0xb8 + (longlong)(0x20 - iVar16)),
+               (longlong)iVar16);
+        iVar16 = ((int)(pbVar1 + iVar4) - (int)pbVar2) + -2 + iVar16;
         pbVar2[1] = (byte)iVar16;
         *pbVar2 = (byte)((uint)iVar16 >> 8) | 0x80;
         *(undefined4 *)(param_1 + 100) = 0;
         *(int *)(param_1 + 0x60) = iVar16 + 2;
-        ssl3_finish_mac(param_1,pbVar2 + 2);
+        FUN_1404596d0(param_1,pbVar2 + 2);
 LAB_1404502b3:
         *(undefined4 *)(param_1 + 0x48) = 0x1211;
         *(undefined4 *)(param_1 + 100) = 0;
@@ -217,12 +220,12 @@ LAB_1404502b3:
       }
       uVar8 = 0x132;
     }
-    ERR_put_error(0x14,0x74,0xb5,".\\ssl\\s23_clnt.c",uVar8);
+    FUN_1403f92a0(0x14,0x74,0xb5,".\\ssl\\s23_clnt.c",uVar8);
     iVar4 = -1;
   }
   else {
 LAB_1404502c1:
-    iVar4 = ssl23_write_bytes(param_1);
+    iVar4 = FUN_14045a320(param_1);
     if ((1 < iVar4) && (*(code **)(param_1 + 0x98) != (code *)0x0)) {
       if (uVar15 == 0) {
         iVar16 = iVar4 + -5;
@@ -267,8 +270,8 @@ undefined8 FUN_1404503a0(undefined4 *param_1)
   char local_12;
   ulonglong local_10;
   
-  local_10 = __security_cookie ^ (ulonglong)auStack_48;
-  uVar5 = ssl23_read_bytes(param_1,7);
+  local_10 = DAT_1405f3a30 ^ (ulonglong)auStack_48;
+  uVar5 = FUN_14045a3c0(param_1,7);
   if ((int)uVar5 != 7) {
     return uVar5;
   }
@@ -280,13 +283,13 @@ undefined8 FUN_1404503a0(undefined4 *param_1)
   if ((((cVar1 < '\0') && (pcVar2[2] == '\x04')) && (pcVar2[5] == '\0')) && (pcVar2[6] == '\x02')) {
     if (((uint)param_1[0x61] >> 0x18 & 1) == 0) {
       if (*(longlong *)(param_1 + 0x1e) == 0) {
-        iVar4 = ssl2_new(param_1);
+        iVar4 = FUN_140457a50(param_1);
         if (iVar4 == 0) {
           return 0xffffffff;
         }
       }
       else {
-        ssl2_clear(param_1);
+        FUN_140457620(param_1);
       }
       uVar7 = 0x20;
       if ((*(byte *)(param_1 + 0x61) & 2) != 0) {
@@ -296,11 +299,13 @@ undefined8 FUN_1404503a0(undefined4 *param_1)
         uVar7 = 0x20;
       }
       *(uint *)(*(longlong *)(param_1 + 0x1e) + 0x90) = uVar7;
-      memcpy();
+      memcpy((void *)(*(longlong *)(param_1 + 0x1e) + 0x94),
+             (void *)((longlong)(int)(0x20 - uVar7) + 0xb8 + *(longlong *)(param_1 + 0x20)),
+             (longlong)(int)uVar7);
       if (*(longlong *)(param_1 + 0x20) != 0) {
-        ssl3_free(param_1);
+        FUN_140456240(param_1);
       }
-      iVar4 = BUF_MEM_grow_clean(*(undefined8 *)(param_1 + 0x14),0x3fff);
+      iVar4 = FUN_14040f0e0(*(undefined8 *)(param_1 + 0x14),0x3fff);
       if (iVar4 != 0) {
         param_1[0x12] = 0x1020;
         if (param_1[0x65] != 2) {
@@ -316,7 +321,7 @@ undefined8 FUN_1404503a0(undefined4 *param_1)
         *(undefined4 *)(*(longlong *)(param_1 + 0x1e) + 0x2c) = 7;
         *(undefined4 *)(*(longlong *)(param_1 + 0x1e) + 0x30) = 0;
         *(undefined4 *)(*(longlong *)(param_1 + 0x1e) + 0x100) = 1;
-        lVar6 = SSLv2_client_method();
+        lVar6 = FUN_14044c0e0();
         *(longlong *)(param_1 + 2) = lVar6;
         *(undefined8 *)(param_1 + 0xc) = *(undefined8 *)(lVar6 + 0x28);
         goto LAB_140450652;
@@ -332,7 +337,7 @@ undefined8 FUN_1404503a0(undefined4 *param_1)
   else {
     if ((((cVar1 == '\x16') && (pcVar2[1] == '\x03')) &&
         ((pcVar2[2] == '\0' || (pcVar2[2] == '\x01')))) && (pcVar2[5] == '\x02')) {
-      iVar4 = ssl_init_wbio_buffer(param_1,1);
+      iVar4 = FUN_140447ba0(param_1,1);
       if (iVar4 == 0) {
         return 0xffffffff;
       }
@@ -348,7 +353,7 @@ undefined8 FUN_1404503a0(undefined4 *param_1)
       *(undefined4 *)(*(longlong *)(param_1 + 0x20) + 0xf0) = 0;
       if ((pcVar2[2] == '\0') && (((uint)param_1[0x61] >> 0x19 & 1) == 0)) {
         *param_1 = 0x300;
-        uVar5 = SSLv3_client_method();
+        uVar5 = FUN_14044fe10();
         *(undefined8 *)(param_1 + 2) = uVar5;
       }
       else {
@@ -358,17 +363,17 @@ undefined8 FUN_1404503a0(undefined4 *param_1)
           goto LAB_140450717;
         }
         *param_1 = 0x301;
-        uVar5 = TLSv1_client_method();
+        uVar5 = FUN_14044a670();
         *(undefined8 *)(param_1 + 2) = uVar5;
       }
       *(undefined8 *)(param_1 + 0xc) = *(undefined8 *)(*(longlong *)(param_1 + 2) + 0x28);
 LAB_140450652:
       param_1[0x18] = 0;
-      iVar4 = ssl_get_new_session(param_1,0);
+      iVar4 = FUN_140449cb0(param_1,0);
       if (iVar4 == 0) {
         return 0xffffffff;
       }
-      uVar5 = SSL_connect(param_1);
+      uVar5 = FUN_140448c60(param_1);
       return uVar5;
     }
     if ((((cVar1 == '\x15') && (pcVar2[1] == '\x03')) &&
@@ -390,23 +395,23 @@ LAB_140450652:
     }
   }
 LAB_140450717:
-  ERR_put_error(0x14,0x77,iVar4,".\\ssl\\s23_clnt.c");
+  FUN_1403f92a0(0x14,0x77,iVar4,".\\ssl\\s23_clnt.c");
   return 0xffffffff;
 }
 
 
-// 140450750  ssl23_connect  (line unknown)
+// 140450750  FUN_140450750  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 
-int ssl23_connect(longlong param_1)
+int FUN_140450750(longlong param_1)
 
 {
   int *piVar1;
   int iVar2;
   uint uVar3;
   int iVar4;
-  long64 lVar5;
+  __time64_t _Var5;
   ulonglong uVar6;
   code *pcVar7;
   code *pcVar8;
@@ -414,10 +419,10 @@ int ssl23_connect(longlong param_1)
   undefined4 local_res8 [2];
   
   pcVar9 = (code *)0x0;
-  lVar5 = _time64((long64 *)0x0);
-  local_res8[0] = (undefined4)lVar5;
-  RAND_add(local_res8,4,0);
-  ERR_clear_error();
+  _Var5 = _time64((__time64_t *)0x0);
+  local_res8[0] = (undefined4)_Var5;
+  FUN_1403f1510(local_res8,4,0);
+  FUN_1403f93c0();
   SetLastError(0);
   pcVar8 = *(code **)(param_1 + 0x148);
   if ((*(code **)(param_1 + 0x148) == (code *)0x0) &&
@@ -426,9 +431,9 @@ int ssl23_connect(longlong param_1)
     pcVar8 = pcVar7;
   }
   *(int *)(param_1 + 0x2c) = *(int *)(param_1 + 0x2c) + 1;
-  uVar6 = SSL_state(param_1);
-  if (((uVar6 & 0x3000) == 0) || (uVar3 = SSL_state(param_1), (uVar3 >> 0xe & 1) != 0)) {
-    SSL_clear(param_1);
+  uVar6 = FUN_140447d00(param_1);
+  if (((uVar6 & 0x3000) == 0) || (uVar3 = FUN_140447d00(param_1), (uVar3 >> 0xe & 1) != 0)) {
+    FUN_140447d30(param_1);
   }
   do {
     iVar2 = *(int *)(param_1 + 0x48);
@@ -441,7 +446,7 @@ int ssl23_connect(longlong param_1)
 LAB_1404509b0:
         *(int *)(param_1 + 0x2c) = *(int *)(param_1 + 0x2c) + -1;
         if (pcVar9 != (code *)0x0) {
-          BUF_MEM_free(pcVar9);
+          FUN_14040ef80(pcVar9);
         }
         if (pcVar8 != (code *)0x0) {
           (*pcVar8)(param_1,0x1002,iVar4);
@@ -459,13 +464,13 @@ LAB_1404509b0:
     else {
       if ((iVar2 != 0x4000) && (iVar2 != 0x5000)) {
 LAB_140450957:
-        ERR_put_error(0x14,0x75,0xff,".\\ssl\\s23_clnt.c",0xaf);
+        FUN_1403f92a0(0x14,0x75,0xff,".\\ssl\\s23_clnt.c",0xaf);
         iVar4 = -1;
         goto LAB_1404509b0;
       }
 LAB_14045086d:
       if (*(longlong *)(param_1 + 0x128) != 0) {
-        ERR_put_error(0x14,0x75,0xdd,".\\ssl\\s23_clnt.c",0x79);
+        FUN_1403f92a0(0x14,0x75,0xdd,".\\ssl\\s23_clnt.c",0x79);
         iVar4 = -1;
         goto LAB_1404509b0;
       }
@@ -475,13 +480,13 @@ LAB_14045086d:
       }
       *(undefined4 *)(param_1 + 4) = 0x1000;
       if (*(longlong *)(param_1 + 0x50) == 0) {
-        pcVar7 = (code *)BUF_MEM_new();
+        pcVar7 = (code *)FUN_14040ef20();
         if (pcVar7 == (code *)0x0) {
           iVar4 = -1;
           pcVar9 = pcVar7;
           goto LAB_1404509b0;
         }
-        iVar4 = BUF_MEM_grow(pcVar7,0x4000);
+        iVar4 = FUN_14040efd0(pcVar7,0x4000);
         if (iVar4 == 0) {
           iVar4 = -1;
           pcVar9 = pcVar7;
@@ -489,19 +494,19 @@ LAB_14045086d:
         }
         *(code **)(param_1 + 0x50) = pcVar7;
       }
-      iVar4 = ssl3_setup_buffers(param_1);
+      iVar4 = FUN_140455650(param_1);
       if (iVar4 == 0) {
         iVar4 = -1;
         goto LAB_1404509b0;
       }
-      ssl3_init_finished_mac(param_1);
+      FUN_140459650(param_1);
       *(undefined4 *)(param_1 + 0x48) = 0x1210;
       piVar1 = (int *)(*(longlong *)(param_1 + 0x158) + 0x60);
       *piVar1 = *piVar1 + 1;
       *(undefined4 *)(param_1 + 0x60) = 0;
     }
     if (*(int *)(param_1 + 0x160) != 0) {
-      BIO_ctrl(*(undefined8 *)(param_1 + 0x18),0xb,0);
+      FUN_1403f3b10(*(undefined8 *)(param_1 + 0x18),0xb,0);
     }
     if ((pcVar8 != (code *)0x0) && (iVar4 = *(int *)(param_1 + 0x48), iVar4 != iVar2)) {
       *(int *)(param_1 + 0x48) = iVar2;
@@ -512,9 +517,9 @@ LAB_14045086d:
 }
 
 
-// 1404509F0  SSLv23_client_method  (line unknown)
+// 1404509F0  FUN_1404509f0  (line unknown)
 
-undefined * SSLv23_client_method(void)
+undefined * FUN_1404509f0(void)
 
 {
   return &DAT_140606390;

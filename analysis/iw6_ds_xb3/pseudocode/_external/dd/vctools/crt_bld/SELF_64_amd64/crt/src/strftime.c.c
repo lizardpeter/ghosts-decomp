@@ -2,43 +2,54 @@
 
 // 1403B1060  strftime  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/strftime.c:188)
 
-ulong64 __cdecl strftime(char *param_1,ulong64 param_2,char *param_3,tm *param_4)
+/* Library Function - Single Match
+    strftime
+   
+   Library: Visual Studio 2012 Release */
+
+size_t __cdecl strftime(char *_Buf,size_t _SizeInBytes,char *_Format,tm *_Tm)
 
 {
-  ulong64 uVar1;
+  size_t sVar1;
   
-  uVar1 = _Strftime_l(param_1,param_2,param_3,param_4,(void *)0x0,(localeinfo_struct *)0x0);
-  return uVar1;
+  sVar1 = _Strftime_l();
+  return sVar1;
 }
 
 
 // 1403B0EB8  _Strftime_l  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/strftime.c:244)
 
-ulong64 __cdecl
-_Strftime_l(char *param_1,ulong64 param_2,char *param_3,tm *param_4,void *param_5,
-           localeinfo_struct *param_6)
+/* Library Function - Single Match
+    _Strftime_l
+   
+   Library: Visual Studio 2012 Release */
+
+longlong _Strftime_l(LPSTR param_1,longlong param_2,LPCSTR param_3,longlong param_4,
+                    undefined8 param_5,localeinfo_struct *param_6)
 
 {
   int iVar1;
   DWORD DVar2;
-  int *piVar3;
-  wchar_t *lpWideCharStr;
-  wchar_t *lpWideCharStr_00;
-  ulong64 uVar4;
-  _LocaleUpdate local_48;
+  ulong *puVar3;
+  LPWSTR lpWideCharStr;
+  LPCWSTR lpWideCharStr_00;
+  longlong lVar4;
+  longlong local_48 [2];
+  longlong local_38;
+  char local_30;
   
-  uVar4 = 0;
-  lpWideCharStr = (wchar_t *)0x0;
-  lpWideCharStr_00 = (wchar_t *)0x0;
-  _LocaleUpdate::_LocaleUpdate(&local_48,param_6);
-  if ((((param_1 == (char *)0x0) || (param_2 == 0)) || (*param_1 = '\0', param_3 == (char *)0x0)) ||
-     (param_4 == (tm *)0x0)) {
-    piVar3 = _errno();
-    *piVar3 = 0x16;
-    _invalid_parameter_noinfo();
+  lVar4 = 0;
+  lpWideCharStr = (LPWSTR)0x0;
+  lpWideCharStr_00 = (LPCWSTR)0x0;
+  _LocaleUpdate::_LocaleUpdate((_LocaleUpdate *)local_48,param_6);
+  if ((((param_1 == (LPSTR)0x0) || (param_2 == 0)) || (*param_1 = '\0', param_3 == (LPCSTR)0x0)) ||
+     (param_4 == 0)) {
+    puVar3 = __doserrno();
+    *puVar3 = 0x16;
+    FUN_1403b7960();
     goto LAB_1403b102a;
   }
-  iVar1 = MultiByteToWideChar((local_48.localeinfo.locinfo)->lc_time_cp,0,param_3,-1,(LPWSTR)0x0,0);
+  iVar1 = MultiByteToWideChar(*(UINT *)(local_48[0] + 0xc),0,param_3,-1,(LPWSTR)0x0,0);
   if (iVar1 == 0) {
 LAB_1403b0f4a:
     DVar2 = GetLastError();
@@ -46,20 +57,19 @@ LAB_1403b0f4a:
   }
   else {
     lpWideCharStr = _malloc_crt((longlong)iVar1 * 2);
-    if (lpWideCharStr != (wchar_t *)0x0) {
-      iVar1 = MultiByteToWideChar((local_48.localeinfo.locinfo)->lc_time_cp,0,param_3,-1,
-                                  lpWideCharStr,iVar1);
+    if (lpWideCharStr != (LPWSTR)0x0) {
+      iVar1 = MultiByteToWideChar(*(UINT *)(local_48[0] + 0xc),0,param_3,-1,lpWideCharStr,iVar1);
       if (iVar1 == 0) goto LAB_1403b0f4a;
       lpWideCharStr_00 = _malloc_crt(param_2 * 2);
-      if (lpWideCharStr_00 != (wchar_t *)0x0) {
-        uVar4 = _Wcsftime_l(lpWideCharStr_00,param_2,lpWideCharStr,param_4,param_5,param_6);
-        if (uVar4 != 0) {
-          iVar1 = WideCharToMultiByte((local_48.localeinfo.locinfo)->lc_time_cp,0,lpWideCharStr_00,
-                                      -1,param_1,(int)param_2,(LPCSTR)0x0,(LPBOOL)0x0);
+      if (lpWideCharStr_00 != (LPCWSTR)0x0) {
+        lVar4 = _Wcsftime_l(lpWideCharStr_00,param_2,lpWideCharStr,param_4,param_5,param_6);
+        if (lVar4 != 0) {
+          iVar1 = WideCharToMultiByte(*(UINT *)(local_48[0] + 0xc),0,lpWideCharStr_00,-1,param_1,
+                                      (int)param_2,(LPCSTR)0x0,(LPBOOL)0x0);
           if (iVar1 == 0) {
             DVar2 = GetLastError();
             _dosmaperr(DVar2);
-            uVar4 = 0;
+            lVar4 = 0;
           }
         }
       }
@@ -68,9 +78,9 @@ LAB_1403b0f4a:
   free(lpWideCharStr_00);
   free(lpWideCharStr);
 LAB_1403b102a:
-  if (local_48.updated != false) {
-    (local_48.ptd)->_ownlocale = (local_48.ptd)->_ownlocale & 0xfffffffd;
+  if (local_30 != '\0') {
+    *(uint *)(local_38 + 200) = *(uint *)(local_38 + 200) & 0xfffffffd;
   }
-  return uVar4;
+  return lVar4;
 }
 

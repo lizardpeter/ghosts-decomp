@@ -8,17 +8,17 @@ undefined8 FUN_14040b060(int param_1,longlong *param_2)
 
 {
   if (param_1 == 3) {
-    EVP_PKEY_free(*(undefined8 *)(*param_2 + 0x10));
+    FUN_1403f2d30(*(undefined8 *)(*param_2 + 0x10));
   }
   return 1;
 }
 
 
-// 14040B0A0  X509_PUBKEY_get  (line unknown)
+// 14040B0A0  FUN_14040b0a0  (line unknown)
 
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */
 
-int * X509_PUBKEY_get(longlong *param_1)
+int * FUN_14040b0a0(longlong *param_1)
 
 {
   int *piVar1;
@@ -37,25 +37,25 @@ int * X509_PUBKEY_get(longlong *param_1)
     return (int *)0x0;
   }
   if (param_1[2] != 0) {
-    CRYPTO_add_lock(param_1[2] + 8,1,10,".\\crypto\\asn1\\x_pubkey.c",0x111,0x14040b0b2);
+    FUN_1404037d0(param_1[2] + 8,1,10,".\\crypto\\asn1\\x_pubkey.c",0x111,0x14040b0b2);
     return (int *)param_1[2];
   }
   if (param_1[1] == 0) {
     return (int *)0x0;
   }
-  uVar3 = OBJ_obj2nid(*(undefined8 *)*param_1);
-  local_res8 = (int *)EVP_PKEY_new();
+  uVar3 = FUN_140407d20(*(undefined8 *)*param_1);
+  local_res8 = (int *)FUN_1403f29d0();
   if (local_res8 == (int *)0x0) {
     uVar7 = 0x11a;
     uVar3 = 0x41;
     goto LAB_14040b321;
   }
-  iVar4 = EVP_PKEY_type(uVar3);
+  iVar4 = FUN_1403f2a40(uVar3);
   *local_res8 = iVar4;
   lVar6 = *param_1;
   if (iVar4 == 0x74) {
     if ((*(int **)(lVar6 + 8) != (int *)0x0) && (**(int **)(lVar6 + 8) == 0x10)) {
-      uVar5 = DSA_new();
+      uVar5 = FUN_140406f40();
       *(undefined8 *)(local_res8 + 4) = uVar5;
       if (*(longlong *)(local_res8 + 4) == 0) {
         uVar7 = 0x12e;
@@ -65,7 +65,7 @@ int * X509_PUBKEY_get(longlong *param_1)
       *(undefined4 *)(*(longlong *)(local_res8 + 4) + 8) = 0;
       local_res10 = *(undefined8 *)(*(longlong *)(*(longlong *)(lVar6 + 8) + 8) + 8);
       local_res18 = local_res10;
-      lVar6 = d2i_DSAparams(local_res8 + 4,&local_res10,
+      lVar6 = FUN_140406340(local_res8 + 4,&local_res10,
                             **(undefined4 **)(*(longlong *)(lVar6 + 8) + 8));
       if (lVar6 == 0) goto LAB_14040b335;
     }
@@ -81,22 +81,22 @@ LAB_14040b2e3:
     if (*piVar1 != 0x10) {
       if ((piVar1 != (int *)0x0) && (*piVar1 == 6)) {
         if (*(longlong *)(local_res8 + 4) == 0) {
-          uVar5 = EC_KEY_new();
+          uVar5 = FUN_140405860();
           *(undefined8 *)(local_res8 + 4) = uVar5;
         }
         lVar2 = *(longlong *)(local_res8 + 4);
         if (lVar2 == 0) goto LAB_14040b335;
-        uVar7 = OBJ_obj2nid(*(undefined8 *)(*(longlong *)(lVar6 + 8) + 8));
-        lVar6 = EC_GROUP_new_by_curve_name(uVar7);
+        uVar7 = FUN_140407d20(*(undefined8 *)(*(longlong *)(lVar6 + 8) + 8));
+        lVar6 = FUN_140421800(uVar7);
         if (lVar6 == 0) goto LAB_14040b335;
-        EC_GROUP_set_asn1_flag(lVar6,1);
-        iVar4 = EC_KEY_set_group(lVar2,lVar6);
+        FUN_140403ec0(lVar6,1);
+        iVar4 = FUN_140405e00(lVar2,lVar6);
         if (iVar4 == 0) goto LAB_14040b335;
-        EC_GROUP_free(lVar6);
+        FUN_140404fa0(lVar6);
       }
       goto LAB_14040b2e3;
     }
-    uVar5 = EC_KEY_new();
+    uVar5 = FUN_140405860();
     *(undefined8 *)(local_res8 + 4) = uVar5;
     if (*(longlong *)(local_res8 + 4) == 0) {
       uVar7 = 0x145;
@@ -105,8 +105,8 @@ LAB_14040b2e3:
     else {
       local_res10 = *(undefined8 *)(*(longlong *)(*(longlong *)(lVar6 + 8) + 8) + 8);
       local_res18 = local_res10;
-      lVar6 = d2i_ECParameters(local_res8 + 4,&local_res10,
-                               **(undefined4 **)(*(longlong *)(lVar6 + 8) + 8));
+      lVar6 = FUN_14042a2f0(local_res8 + 4,&local_res10,
+                            **(undefined4 **)(*(longlong *)(lVar6 + 8) + 8));
       if (lVar6 != 0) goto LAB_14040b2e3;
       uVar7 = 0x14c;
       uVar3 = 0x10;
@@ -115,20 +115,20 @@ LAB_14040b2e3:
   else {
 LAB_14040b2ef:
     local_res18 = *(undefined8 *)((undefined4 *)param_1[1] + 2);
-    lVar6 = d2i_PublicKey(uVar3,&local_res8,&local_res18,*(undefined4 *)param_1[1]);
+    lVar6 = FUN_14042a4f0(uVar3,&local_res8,&local_res18,*(undefined4 *)param_1[1]);
     if (lVar6 != 0) {
       param_1[2] = (longlong)local_res8;
-      CRYPTO_add_lock(local_res8 + 2,1,10,".\\crypto\\asn1\\x_pubkey.c",0x173);
+      FUN_1404037d0(local_res8 + 2,1,10,".\\crypto\\asn1\\x_pubkey.c",0x173);
       return local_res8;
     }
     uVar7 = 0x16e;
     uVar3 = 0x66;
   }
 LAB_14040b321:
-  ERR_put_error(0xb,0x77,uVar3,".\\crypto\\asn1\\x_pubkey.c",uVar7);
+  FUN_1403f92a0(0xb,0x77,uVar3,".\\crypto\\asn1\\x_pubkey.c",uVar7);
 LAB_14040b335:
   if (local_res8 != (int *)0x0) {
-    EVP_PKEY_free();
+    FUN_1403f2d30();
   }
   return (int *)0x0;
 }

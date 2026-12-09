@@ -13,7 +13,7 @@
   1403EDF9C  0BC1                 OR EAX,ECX
   1403EDF9E  C3                   RET
 
-; 1403EDFA0  Curl_input_ntlm  (line unknown)
+; 1403EDFA0  FUN_1403edfa0  (line unknown)
   1403EDFA0  48895C2408           MOV qword ptr [RSP + 0x8],RBX
   1403EDFA5  57                   PUSH RDI
   1403EDFA6  4883EC20             SUB RSP,0x20
@@ -358,7 +358,7 @@ LAB_1403ee44c:
   1403EE467  415C                 POP R12
   1403EE469  C3                   RET
 
-; 1403EE470  Curl_output_ntlm  (line unknown)
+; 1403EE470  FUN_1403ee470  (line unknown)
   1403EE470  48895C2418           MOV qword ptr [RSP + 0x18],RBX
   1403EE475  55                   PUSH RBP
   1403EE476  56                   PUSH RSI
@@ -793,5 +793,5 @@ LAB_1403eec5e:
   1403EED39  33C0                 XOR EAX,EAX
   1403EED3B  E9F3FEFFFF           JMP 0x1403eec33
 
-; 1403EED40  Curl_ntlm_cleanup  (line unknown)
+; 1403EED40  FUN_1403eed40  (line unknown)
   1403EED40  C20000               RET 0x0

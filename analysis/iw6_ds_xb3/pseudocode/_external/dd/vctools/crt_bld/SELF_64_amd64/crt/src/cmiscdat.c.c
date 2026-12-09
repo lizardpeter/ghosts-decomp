@@ -2,20 +2,25 @@
 
 // 1403B8E74  _initp_misc_cfltcvt_tab  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/cmiscdat.c:54)
 
-void __cdecl _initp_misc_cfltcvt_tab(void)
+/* Library Function - Single Match
+    _initp_misc_cfltcvt_tab
+   
+   Library: Visual Studio 2012 Release */
+
+void _initp_misc_cfltcvt_tab(void)
 
 {
-  _func___cdecl_void *p_Var1;
-  _func___cdecl_void **pp_Var2;
+  undefined *puVar1;
+  undefined **ppuVar2;
   uint uVar3;
   
   uVar3 = 0;
-  pp_Var2 = _cfltcvt_tab;
+  ppuVar2 = &PTR_LAB_1405f3ab0;
   do {
-    p_Var1 = EncodePointer(*pp_Var2);
+    puVar1 = EncodePointer(*ppuVar2);
     uVar3 = uVar3 + 1;
-    *pp_Var2 = p_Var1;
-    pp_Var2 = pp_Var2 + 1;
+    *ppuVar2 = puVar1;
+    ppuVar2 = ppuVar2 + 1;
   } while (uVar3 < 10);
   return;
 }

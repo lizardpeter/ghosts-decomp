@@ -2,25 +2,30 @@
 
 // 1403ACA20  _dosmaperr  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/dosmap.c:110)
 
+/* Library Function - Single Match
+    _dosmaperr
+   
+   Library: Visual Studio 2012 Release */
+
 void __cdecl _dosmaperr(ulong param_1)
 
 {
   int iVar1;
-  _tiddata *p_Var2;
+  _ptiddata p_Var2;
   ulong *puVar3;
   int *piVar4;
   
   p_Var2 = _getptd_noexit();
-  if (p_Var2 == (_tiddata *)0x0) {
-    puVar3 = &DoserrorNoMem;
+  if (p_Var2 == (_ptiddata)0x0) {
+    puVar3 = &DAT_1405f357c;
   }
   else {
     puVar3 = &p_Var2->_tdoserrno;
   }
   *puVar3 = param_1;
   p_Var2 = _getptd_noexit();
-  piVar4 = &ErrnoNoMem;
-  if (p_Var2 != (_tiddata *)0x0) {
+  piVar4 = (int *)&DAT_1405f3578;
+  if (p_Var2 != (_ptiddata)0x0) {
     piVar4 = &p_Var2->_terrno;
   }
   iVar1 = _get_errno_from_oserr(param_1);
@@ -31,21 +36,26 @@ void __cdecl _dosmaperr(ulong param_1)
 
 // 1403ACA90  _get_errno_from_oserr  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/dosmap.c:119)
 
+/* Library Function - Single Match
+    _get_errno_from_oserr
+   
+   Library: Visual Studio 2012 Release */
+
 int __cdecl _get_errno_from_oserr(ulong param_1)
 
 {
   int iVar1;
   uint uVar2;
-  errentry *peVar3;
+  ulong *puVar3;
   
   uVar2 = 0;
-  peVar3 = errtable;
+  puVar3 = &DAT_1405f3410;
   do {
-    if (param_1 == peVar3->oscode) {
-      return errtable[(int)uVar2].errnocode;
+    if (param_1 == *puVar3) {
+      return *(int *)(&DAT_1405f3414 + (longlong)(int)uVar2 * 8);
     }
     uVar2 = uVar2 + 1;
-    peVar3 = peVar3 + 1;
+    puVar3 = puVar3 + 2;
   } while (uVar2 < 0x2d);
   if (param_1 - 0x13 < 0x12) {
     return 0xd;
@@ -58,36 +68,46 @@ int __cdecl _get_errno_from_oserr(ulong param_1)
 }
 
 
-// 1403ACA70  _errno  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/dosmap.c:279)
+// 1403ACA70  __doserrno  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/dosmap.c:279)
 
-int * __cdecl _errno(void)
+/* Library Function - Single Match
+    __doserrno
+   
+   Library: Visual Studio 2012 Release */
+
+ulong * __cdecl __doserrno(void)
 
 {
-  _tiddata *p_Var1;
+  _ptiddata p_Var1;
   int *piVar2;
   
   p_Var1 = _getptd_noexit();
-  if (p_Var1 == (_tiddata *)0x0) {
-    piVar2 = &ErrnoNoMem;
+  if (p_Var1 == (_ptiddata)0x0) {
+    piVar2 = (int *)&DAT_1405f3578;
   }
   else {
     piVar2 = &p_Var1->_terrno;
   }
-  return piVar2;
+  return (ulong *)piVar2;
 }
 
 
 // 1403ACA00  __doserrno  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/dosmap.c:292)
 
+/* Library Function - Single Match
+    __doserrno
+   
+   Library: Visual Studio 2012 Release */
+
 ulong * __cdecl __doserrno(void)
 
 {
-  _tiddata *p_Var1;
+  _ptiddata p_Var1;
   ulong *puVar2;
   
   p_Var1 = _getptd_noexit();
-  if (p_Var1 == (_tiddata *)0x0) {
-    puVar2 = &DoserrorNoMem;
+  if (p_Var1 == (_ptiddata)0x0) {
+    puVar2 = &DAT_1405f357c;
   }
   else {
     puVar2 = &p_Var1->_tdoserrno;

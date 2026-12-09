@@ -21,14 +21,14 @@ LAB_1403efecf:
   1403EFECF  32C0                 XOR AL,AL
   1403EFED1  C3                   RET
 
-; 1403EFEE0  Curl_httpchunk_init  (line unknown)
+; 1403EFEE0  FUN_1403efee0  (line unknown)
   1403EFEE0  33C0                 XOR EAX,EAX
   1403EFEE2  C7412001000000       MOV dword ptr [RCX + 0x20],0x1
   1403EFEE9  89411C               MOV dword ptr [RCX + 0x1c],EAX
   1403EFEEC  48894130             MOV qword ptr [RCX + 0x30],RAX
   1403EFEF0  C3                   RET
 
-; 1403EFF00  Curl_httpchunk_read  (line unknown)
+; 1403EFF00  FUN_1403eff00  (line unknown)
   1403EFF00  48895C2410           MOV qword ptr [RSP + 0x10],RBX
   1403EFF05  4889742418           MOV qword ptr [RSP + 0x18],RSI
   1403EFF0A  57                   PUSH RDI

@@ -2,38 +2,46 @@
 
 // 1403AAEA4  _vsnprintf_l  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/vsprintf.c:107)
 
+/* Library Function - Single Match
+    _vsnprintf_l
+   
+   Libraries: Visual Studio 2010 Release, Visual Studio 2012 Release */
+
 int __cdecl
-_vsnprintf_l(char *param_1,ulong64 param_2,char *param_3,localeinfo_struct *param_4,char *param_5)
+_vsnprintf_l(char *_DstBuf,size_t _MaxCount,char *_Format,_locale_t _Locale,va_list _ArgList)
 
 {
   int iVar1;
-  int *piVar2;
-  _iobuf local_38;
+  ulong *puVar2;
+  char *local_38;
+  int local_30 [2];
+  char *local_28;
+  undefined4 local_20;
   
-  local_38._ptr = (char *)0x0;
-  memset();
-  if ((param_3 == (char *)0x0) || ((param_2 != 0 && (param_1 == (char *)0x0)))) {
-    piVar2 = _errno();
-    *piVar2 = 0x16;
-    _invalid_parameter_noinfo();
+  local_38 = (char *)0x0;
+  FUN_1403a94c0(local_30,0,0x28);
+  if ((_Format == (char *)0x0) || ((_MaxCount != 0 && (_DstBuf == (char *)0x0)))) {
+    puVar2 = __doserrno();
+    *puVar2 = 0x16;
+    FUN_1403b7960();
     iVar1 = -1;
   }
   else {
-    local_38._cnt = (int)param_2;
-    if (0x7fffffff < param_2) {
-      local_38._cnt = 0x7fffffff;
+    local_30[0] = (int)_MaxCount;
+    if (0x7fffffff < _MaxCount) {
+      local_30[0] = 0x7fffffff;
     }
-    local_38._flag = 0x42;
-    local_38._ptr = param_1;
-    local_38._base = param_1;
-    iVar1 = _output_l(&local_38,param_3,param_4,param_5);
-    if (param_1 != (char *)0x0) {
-      local_38._cnt = local_38._cnt + -1;
-      if (local_38._cnt < 0) {
-        _flsbuf(0,&local_38);
+    local_20 = 0x42;
+    local_38 = _DstBuf;
+    local_28 = _DstBuf;
+    iVar1 = FUN_1403bbf74(&local_38,_Format,_Locale,_ArgList);
+    if (_DstBuf != (char *)0x0) {
+      local_30[0] = local_30[0] + -1;
+      if (local_30[0] < 0) {
+        FUN_1403bbde8(0,&local_38);
       }
       else {
-        *local_38._ptr = '\0';
+        *local_38 = '\0';
       }
     }
   }
@@ -43,98 +51,114 @@ _vsnprintf_l(char *param_1,ulong64 param_2,char *param_3,localeinfo_struct *para
 
 // 1403B0390  _vsnprintf_helper  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/vsprintf.c:107)
 
-int __cdecl
-_vsnprintf_helper(_func___cdecl_int__iobuf_ptr_char_ptr_localeinfo_struct_ptr_char_ptr *param_1,
-                 char *param_2,ulong64 param_3,char *param_4,localeinfo_struct *param_5,
-                 char *param_6)
+/* Library Function - Single Match
+    _vsnprintf_helper
+   
+   Library: Visual Studio 2012 Release */
+
+ulonglong _vsnprintf_helper(code *param_1,undefined1 *param_2,ulonglong param_3,longlong param_4,
+                           undefined8 param_5,undefined8 param_6)
 
 {
   int iVar1;
-  int iVar2;
-  int *piVar3;
-  _iobuf local_48;
+  ulong *puVar2;
+  ulonglong uVar3;
+  undefined1 *local_48;
+  int local_40 [2];
+  undefined1 *local_38;
+  undefined4 local_30;
   
-  local_48._ptr = (char *)0x0;
-  memset();
-  if ((param_4 == (char *)0x0) || ((param_3 != 0 && (param_2 == (char *)0x0)))) {
-    piVar3 = _errno();
-    *piVar3 = 0x16;
-    _invalid_parameter_noinfo();
-    iVar1 = -1;
+  local_48 = (undefined1 *)0x0;
+  FUN_1403a94c0(local_40,0,0x28);
+  if ((param_4 == 0) || ((param_3 != 0 && (param_2 == (undefined1 *)0x0)))) {
+    puVar2 = __doserrno();
+    *puVar2 = 0x16;
+    FUN_1403b7960();
+    uVar3 = 0xffffffff;
   }
   else {
-    local_48._cnt = (int)param_3;
+    local_40[0] = (int)param_3;
     if (0x7fffffff < param_3) {
-      local_48._cnt = 0x7fffffff;
+      local_40[0] = 0x7fffffff;
     }
-    local_48._flag = 0x42;
-    local_48._ptr = param_2;
-    local_48._base = param_2;
-    iVar1 = (*param_1)(&local_48,param_4,param_5,param_6);
-    if (param_2 != (char *)0x0) {
-      if (-1 < iVar1) {
-        local_48._cnt = local_48._cnt + -1;
-        if (-1 < local_48._cnt) {
-          *local_48._ptr = '\0';
-          return iVar1;
+    local_30 = 0x42;
+    local_48 = param_2;
+    local_38 = param_2;
+    uVar3 = (*param_1)(&local_48,param_4,param_5,param_6);
+    if (param_2 != (undefined1 *)0x0) {
+      if (-1 < (int)uVar3) {
+        local_40[0] = local_40[0] + -1;
+        if (-1 < local_40[0]) {
+          *local_48 = 0;
+          return uVar3 & 0xffffffff;
         }
-        iVar2 = _flsbuf(0,&local_48);
-        if (iVar2 != -1) {
-          return iVar1;
+        iVar1 = FUN_1403bbde8(0,&local_48);
+        if (iVar1 != -1) {
+          return uVar3 & 0xffffffff;
         }
       }
-      param_2[param_3 - 1] = '\0';
-      iVar1 = (-1 < local_48._cnt) - 2;
+      param_2[param_3 - 1] = 0;
+      uVar3 = (ulonglong)((-1 < local_40[0]) - 2);
     }
   }
-  return iVar1;
+  return uVar3;
 }
 
 
 // 1403AAE8C  _vsnprintf  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/vsprintf.c:187)
 
-int __cdecl _vsnprintf(char *param_1,ulong64 param_2,char *param_3,char *param_4)
+/* Library Function - Single Match
+    _vsnprintf
+   
+   Libraries: Visual Studio 2010 Release, Visual Studio 2012 Release */
+
+int __cdecl _vsnprintf(char *_Dest,size_t _Count,char *_Format,va_list _Args)
 
 {
   int iVar1;
   
-  iVar1 = _vsnprintf_l(param_1,param_2,param_3,(localeinfo_struct *)0x0,param_4);
+  iVar1 = _vsnprintf_l(_Dest,_Count,_Format,(_locale_t)0x0,_Args);
   return iVar1;
 }
 
 
 // 1403B0498  _vsnprintf_s_l  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/vsprintf.c:272)
 
+/* Library Function - Single Match
+    _vsnprintf_s_l
+   
+   Library: Visual Studio 2012 Release */
+
 int __cdecl
-_vsnprintf_s_l(char *param_1,ulong64 param_2,ulong64 param_3,char *param_4,
-              localeinfo_struct *param_5,char *param_6)
+_vsnprintf_s_l(char *_DstBuf,size_t _DstSize,size_t _MaxCount,char *_Format,_locale_t _Locale,
+              va_list _ArgList)
 
 {
-  int iVar1;
+  ulong uVar1;
   int iVar2;
-  int *piVar3;
+  ulong *puVar3;
   
-  if (param_4 != (char *)0x0) {
-    if (param_3 == 0) {
-      if (param_1 == (char *)0x0) {
-        if (param_2 == 0) {
+  if (_Format != (char *)0x0) {
+    if (_MaxCount == 0) {
+      if (_DstBuf == (char *)0x0) {
+        if (_DstSize == 0) {
           return 0;
         }
       }
       else {
 LAB_1403b04e9:
-        if (param_2 != 0) {
-          if (param_3 < param_2) {
-            piVar3 = _errno();
-            iVar1 = *piVar3;
-            iVar2 = _vsnprintf_helper(_output_s_l,param_1,param_3 + 1,param_4,param_5,param_6);
+        if (_DstSize != 0) {
+          if (_MaxCount < _DstSize) {
+            puVar3 = __doserrno();
+            uVar1 = *puVar3;
+            iVar2 = _vsnprintf_helper(FUN_1403c59f4,_DstBuf,_MaxCount + 1,_Format,_Locale,_ArgList);
             if (iVar2 == -2) {
-              piVar3 = _errno();
-              if (*piVar3 != 0x22) {
+              puVar3 = __doserrno();
+              if (*puVar3 != 0x22) {
                 return -1;
               }
-              piVar3 = _errno();
-              *piVar3 = iVar1;
+              puVar3 = __doserrno();
+              *puVar3 = uVar1;
               return -1;
             }
 LAB_1403b0599:
@@ -143,91 +167,114 @@ LAB_1403b0599:
             }
           }
           else {
-            piVar3 = _errno();
-            iVar1 = *piVar3;
-            iVar2 = _vsnprintf_helper(_output_s_l,param_1,param_2,param_4,param_5,param_6);
-            param_1[param_2 - 1] = '\0';
+            puVar3 = __doserrno();
+            uVar1 = *puVar3;
+            iVar2 = _vsnprintf_helper(FUN_1403c59f4,_DstBuf,_DstSize,_Format,_Locale,_ArgList);
+            _DstBuf[_DstSize - 1] = '\0';
             if (iVar2 != -2) goto LAB_1403b0599;
-            if (param_3 == 0xffffffffffffffff) {
-              piVar3 = _errno();
-              if (*piVar3 != 0x22) {
+            if (_MaxCount == 0xffffffffffffffff) {
+              puVar3 = __doserrno();
+              if (*puVar3 != 0x22) {
                 return -1;
               }
-              piVar3 = _errno();
-              *piVar3 = iVar1;
+              puVar3 = __doserrno();
+              *puVar3 = uVar1;
               return -1;
             }
           }
-          *param_1 = '\0';
+          *_DstBuf = '\0';
           if (iVar2 != -2) {
             return -1;
           }
-          piVar3 = _errno();
-          *piVar3 = 0x22;
+          puVar3 = __doserrno();
+          *puVar3 = 0x22;
           goto LAB_1403b05bd;
         }
       }
     }
-    else if (param_1 != (char *)0x0) goto LAB_1403b04e9;
+    else if (_DstBuf != (char *)0x0) goto LAB_1403b04e9;
   }
-  piVar3 = _errno();
-  *piVar3 = 0x16;
+  puVar3 = __doserrno();
+  *puVar3 = 0x16;
 LAB_1403b05bd:
-  _invalid_parameter_noinfo();
+  FUN_1403b7960();
   return -1;
 }
 
 
 // 1403B0478  _vsnprintf_s  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/vsprintf.c:339)
 
-int __cdecl _vsnprintf_s(char *param_1,ulong64 param_2,ulong64 param_3,char *param_4,char *param_5)
-
-{
-  int iVar1;
-  
-  iVar1 = _vsnprintf_s_l(param_1,param_2,param_3,param_4,(localeinfo_struct *)0x0,param_5);
-  return iVar1;
-}
-
-
-// 1403B56E4  _vscprintf_helper  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/vsprintf.c:394)
+/* Library Function - Single Match
+    _vsnprintf_s
+   
+   Library: Visual Studio 2012 Release */
 
 int __cdecl
-_vscprintf_helper(_func___cdecl_int__iobuf_ptr_char_ptr_localeinfo_struct_ptr_char_ptr *param_1,
-                 char *param_2,localeinfo_struct *param_3,char *param_4)
+_vsnprintf_s(char *_DstBuf,size_t _SizeInBytes,size_t _MaxCount,char *_Format,va_list _ArgList)
 
 {
   int iVar1;
-  int *piVar2;
-  _iobuf local_38;
   
-  local_38._ptr = (char *)0x0;
-  memset();
-  if (param_2 == (char *)0x0) {
-    piVar2 = _errno();
-    *piVar2 = 0x16;
-    _invalid_parameter_noinfo();
-    iVar1 = -1;
-  }
-  else {
-    local_38._base = (char *)0x0;
-    local_38._ptr = (char *)0x0;
-    local_38._cnt = 0x7fffffff;
-    local_38._flag = 0x42;
-    iVar1 = (*param_1)(&local_38,param_2,param_3,param_4);
-  }
+  iVar1 = _vsnprintf_s_l(_DstBuf,_SizeInBytes,_MaxCount,_Format,(_locale_t)0x0,_ArgList);
   return iVar1;
 }
 
 
-// 1403B56CC  _vscprintf  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/vsprintf.c:413)
+// 1403B56E4  FID_conflict:_vscwprintf_helper  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/vsprintf.c:394)
 
-int __cdecl _vscprintf(char *param_1,char *param_2)
+/* Library Function - Multiple Matches With Different Base Names
+    _vscprintf_helper
+    _vscwprintf_helper
+   
+   Libraries: Visual Studio 2010 Release, Visual Studio 2012 Release */
+
+undefined8
+FID_conflict__vscwprintf_helper
+          (code *param_1,longlong param_2,undefined8 param_3,undefined8 param_4)
+
+{
+  ulong *puVar1;
+  undefined8 uVar2;
+  undefined8 local_38;
+  undefined4 local_30 [2];
+  undefined8 local_28;
+  undefined4 local_20;
+  
+  local_38 = 0;
+  FUN_1403a94c0(local_30,0,0x28);
+  if (param_2 == 0) {
+    puVar1 = __doserrno();
+    *puVar1 = 0x16;
+    FUN_1403b7960();
+    uVar2 = 0xffffffff;
+  }
+  else {
+    local_28 = 0;
+    local_38 = 0;
+    local_30[0] = 0x7fffffff;
+    local_20 = 0x42;
+    uVar2 = (*param_1)(&local_38,param_2,param_3,param_4);
+  }
+  return uVar2;
+}
+
+
+// 1403B56CC  FID_conflict:_vscprintf  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/vsprintf.c:413)
+
+/* Library Function - Multiple Matches With Different Base Names
+    _vscprintf
+    _vscprintf_p
+    _vscwprintf
+    _vscwprintf_p
+   
+   Libraries: Visual Studio 2010 Release, Visual Studio 2012 Release */
+
+int __cdecl FID_conflict__vscprintf(wchar_t *_Format,va_list _ArgList)
 
 {
   int iVar1;
   
-  iVar1 = _vscprintf_helper(_output_l,param_1,(localeinfo_struct *)0x0,param_2);
+  iVar1 = FID_conflict__vscwprintf_helper(FUN_1403bbf74,_Format,0,_ArgList);
   return iVar1;
 }
 

@@ -2,19 +2,24 @@
 
 // 1403D21F0  _putwch_nolock  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/putwch.c:84)
 
-ushort __cdecl _putwch_nolock(wchar_t param_1)
+/* Library Function - Single Match
+    _putwch_nolock
+   
+   Libraries: Visual Studio 2010 Release, Visual Studio 2012 Release */
+
+wint_t __cdecl _putwch_nolock(wchar_t _WCh)
 
 {
   BOOL BVar1;
   wchar_t local_res8 [4];
   DWORD local_res10 [6];
   
-  local_res8[0] = param_1;
-  if (_confh == -2) {
+  local_res8[0] = _WCh;
+  if (DAT_1405f52e8 == (HANDLE)0xfffffffffffffffe) {
     __initconout();
   }
-  if ((_confh == -1) ||
-     (BVar1 = WriteConsoleW((HANDLE)_confh,local_res8,1,local_res10,(LPVOID)0x0), BVar1 == 0)) {
+  if ((DAT_1405f52e8 == (HANDLE)0xffffffffffffffff) ||
+     (BVar1 = WriteConsoleW(DAT_1405f52e8,local_res8,1,local_res10,(LPVOID)0x0), BVar1 == 0)) {
     local_res8[0] = L'\xffff';
   }
   return local_res8[0];

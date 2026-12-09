@@ -272,7 +272,7 @@ LAB_1404121e6:
   1404121EF  5F                   POP RDI
   1404121F0  C3                   RET
 
-; 140412200  asn1_ex_i2c  (line unknown)
+; 140412200  FUN_140412200  (line unknown)
   140412200  4889542410           MOV qword ptr [RSP + 0x10],RDX
   140412205  B828000000           MOV EAX,0x28
   14041220A  E8018EF9FF           CALL 0x1403ab010
@@ -626,7 +626,7 @@ LAB_14041259b:
   1404125B0  5E                   POP RSI
   1404125B1  C3                   RET
 
-; 1404125C0  ASN1_item_ex_i2d  (line unknown)
+; 1404125C0  FUN_1404125c0  (line unknown)
   1404125C0  48895C2410           MOV qword ptr [RSP + 0x10],RBX
   1404125C5  48896C2420           MOV qword ptr [RSP + 0x20],RBP
   1404125CA  56                   PUSH RSI
@@ -734,7 +734,7 @@ LAB_14041270b:
   140412713  488BD7               MOV RDX,RDI
   140412716  B907000000           MOV ECX,0x7
   14041271B  41FFD4               CALL R12
-default:
+LAB_14041271e:
   14041271E  33C0                 XOR EAX,EAX
 LAB_140412720:
   140412720  4C8B7C2470           MOV R15,qword ptr [RSP + 0x70]
@@ -1082,7 +1082,7 @@ LAB_140412bd6:
   140412BE4  5B                   POP RBX
   140412BE5  C3                   RET
 
-; 140412BF0  ASN1_item_i2d  (line unknown)
+; 140412BF0  FUN_140412bf0  (line unknown)
   140412BF0  4053                 PUSH RBX
   140412BF2  56                   PUSH RSI
   140412BF3  B838000000           MOV EAX,0x38

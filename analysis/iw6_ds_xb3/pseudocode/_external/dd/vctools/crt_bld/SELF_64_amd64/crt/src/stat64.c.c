@@ -2,67 +2,83 @@
 
 // 1403B49E8  _stat64i32  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/stat64.c:92)
 
-int __cdecl _stat64i32(char *param_1,_stat64i32 *param_2)
+/* Library Function - Single Match
+    _stat64i32
+   
+   Library: Visual Studio 2012 Release */
+
+int _stat64i32(char *param_1,_stat64i32 *param_2)
 
 {
-  int iVar1;
+  BOOL BVar1;
+  int iVar2;
   wchar_t *local_res8;
   
   local_res8 = (wchar_t *)0x0;
   if ((param_1 == (char *)0x0) ||
-     (iVar1 = __copy_path_to_wide_string(param_1,(ushort **)&local_res8), iVar1 != 0)) {
-    iVar1 = _wstat64i32(local_res8,param_2);
+     (BVar1 = __copy_path_to_wide_string(param_1,&local_res8), BVar1 != 0)) {
+    iVar2 = _wstat64i32(local_res8,param_2);
     free(local_res8);
   }
   else {
-    iVar1 = -1;
+    iVar2 = -1;
   }
-  return iVar1;
+  return iVar2;
 }
 
 
 // 140470A80  _stat64  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/stat64.c:92)
 
-int __cdecl _stat64(char *param_1,_stat64 *param_2)
+/* Library Function - Single Match
+    _stat64
+   
+   Library: Visual Studio 2012 Release */
+
+int _stat64(char *param_1,_stat64 *param_2)
 
 {
-  int iVar1;
+  BOOL BVar1;
+  int iVar2;
   wchar_t *local_res8;
   
   local_res8 = (wchar_t *)0x0;
   if ((param_1 == (char *)0x0) ||
-     (iVar1 = __copy_path_to_wide_string(param_1,(ushort **)&local_res8), iVar1 != 0)) {
-    iVar1 = _wstat64(local_res8,param_2);
+     (BVar1 = __copy_path_to_wide_string(param_1,&local_res8), BVar1 != 0)) {
+    iVar2 = _wstat64(local_res8,param_2);
     free(local_res8);
   }
   else {
-    iVar1 = -1;
+    iVar2 = -1;
   }
-  return iVar1;
+  return iVar2;
 }
 
 
 // 1403C9558  _wstat64i32  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/stat64.c:116)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
+/* Library Function - Single Match
+    _wstat64i32
+   
+   Library: Visual Studio 2012 Release */
 
-int __cdecl _wstat64i32(wchar_t *param_1,_stat64i32 *param_2)
+int __cdecl _wstat64i32(wchar_t *_Name,_stat64i32 *_Stat)
 
 {
-  ushort uVar1;
-  int iVar2;
-  UINT UVar3;
-  int iVar4;
-  BOOL BVar5;
-  DWORD DVar6;
-  ulong *puVar7;
-  int *piVar8;
-  ushort *puVar9;
-  HANDLE hFindFile;
-  wchar_t *lpRootPathName;
+  ulong uVar1;
+  ushort uVar2;
+  int iVar3;
+  UINT UVar4;
+  errno_t eVar5;
+  int iVar6;
+  BOOL BVar7;
+  DWORD DVar8;
+  ulong *puVar9;
   wchar_t *pwVar10;
-  ulong64 uVar11;
-  long64 lVar12;
+  HANDLE hFindFile;
+  wchar_t *_Memory;
+  longlong lVar11;
+  __time64_t _Var12;
   int iVar13;
   undefined1 auStackY_508 [32];
   int local_4c8 [2];
@@ -75,183 +91,181 @@ int __cdecl _wstat64i32(wchar_t *param_1,_stat64i32 *param_2)
   undefined8 local_48c;
   int local_484;
   undefined2 local_47c;
-  ushort local_258 [264];
+  wchar_t local_258 [264];
   ulonglong local_48;
   
-  local_48 = __security_cookie ^ (ulonglong)auStackY_508;
-  pwVar10 = (wchar_t *)0x0;
-  iVar2 = 0;
-  if ((param_1 == (wchar_t *)0x0) || (param_2 == (_stat64i32 *)0x0)) {
-    puVar7 = __doserrno();
-    *puVar7 = 0;
-    piVar8 = _errno();
-    *piVar8 = 0x16;
-    _invalid_parameter_noinfo();
+  local_48 = DAT_1405f3a30 ^ (ulonglong)auStackY_508;
+  _Memory = (wchar_t *)0x0;
+  iVar3 = 0;
+  if ((_Name == (wchar_t *)0x0) || (_Stat == (_stat64i32 *)0x0)) {
+    puVar9 = __doserrno();
+    *puVar9 = 0;
+    puVar9 = __doserrno();
+    *puVar9 = 0x16;
+    FUN_1403b7960();
     return -1;
   }
-  puVar9 = wcspbrk(param_1,L"?*");
-  if (puVar9 != (ushort *)0x0) {
+  pwVar10 = wcspbrk(_Name,L"?*");
+  if (pwVar10 != (wchar_t *)0x0) {
 LAB_1403c95d0:
-    piVar8 = _errno();
-    *piVar8 = 2;
-    puVar7 = __doserrno();
-    *puVar7 = 2;
+    puVar9 = __doserrno();
+    *puVar9 = 2;
+    puVar9 = __doserrno();
+    *puVar9 = 2;
     return -1;
   }
-  if (param_1[1] == L':') {
-    if ((*param_1 != L'\0') && (param_1[2] == L'\0')) goto LAB_1403c95d0;
-    uVar1 = towlower(*param_1);
-    iVar13 = uVar1 - 0x60;
+  if (_Name[1] == L':') {
+    if ((*_Name != L'\0') && (_Name[2] == L'\0')) goto LAB_1403c95d0;
+    uVar2 = FUN_1403d3474();
+    iVar13 = uVar2 - 0x60;
   }
   else {
     iVar13 = _getdrive();
   }
-  hFindFile = FindFirstFileExW(param_1,FindExInfoStandard,&local_4a8,FindExSearchNameMatch,
-                               (LPVOID)0x0,0);
-  iVar4 = -1;
+  hFindFile = FindFirstFileExW(_Name,FindExInfoStandard,&local_4a8,FindExSearchNameMatch,(LPVOID)0x0
+                               ,0);
+  iVar6 = -1;
   if (hFindFile == (HANDLE)0xffffffffffffffff) {
-    puVar9 = wcspbrk(param_1,L"./\\");
-    if (puVar9 == (ushort *)0x0) {
+    pwVar10 = wcspbrk(_Name,L"./\\");
+    if (pwVar10 == (wchar_t *)0x0) {
 LAB_1403c9755:
-      piVar8 = _errno();
-      *piVar8 = 2;
-      puVar7 = __doserrno();
-      *puVar7 = 2;
+      puVar9 = __doserrno();
+      *puVar9 = 2;
+      puVar9 = __doserrno();
+      *puVar9 = 2;
       return -1;
     }
-    piVar8 = _errno();
-    iVar2 = *piVar8;
-    piVar8 = _errno();
-    *piVar8 = 0;
-    lpRootPathName = (wchar_t *)_wfullpath(local_258,param_1,0x104);
-    if (lpRootPathName == (wchar_t *)0x0) {
-      piVar8 = _errno();
-      if (*piVar8 != 0x22) goto LAB_1403c9755;
-      piVar8 = _errno();
-      *piVar8 = iVar2;
-      pwVar10 = (wchar_t *)_wfullpath((ushort *)0x0,param_1,0);
-      lpRootPathName = pwVar10;
+    puVar9 = __doserrno();
+    uVar1 = *puVar9;
+    puVar9 = __doserrno();
+    *puVar9 = 0;
+    pwVar10 = _wfullpath(local_258,_Name,0x104);
+    if (pwVar10 == (wchar_t *)0x0) {
+      puVar9 = __doserrno();
+      if (*puVar9 != 0x22) goto LAB_1403c9755;
+      puVar9 = __doserrno();
+      *puVar9 = uVar1;
+      _Memory = _wfullpath((wchar_t *)0x0,_Name,0);
+      pwVar10 = _Memory;
     }
     else {
-      piVar8 = _errno();
-      *piVar8 = iVar2;
+      puVar9 = __doserrno();
+      *puVar9 = uVar1;
     }
-    if ((lpRootPathName == (wchar_t *)0x0) ||
-       (((uVar11 = wcslen(lpRootPathName), uVar11 != 3 &&
-         (iVar2 = IsRootUNCName(lpRootPathName), iVar2 == 0)) ||
-        (UVar3 = GetDriveTypeW(lpRootPathName), UVar3 < 2)))) {
-      if (pwVar10 != (wchar_t *)0x0) {
-        free(pwVar10);
+    if ((pwVar10 == (LPCWSTR)0x0) ||
+       (((lVar11 = FUN_1403cee3c(pwVar10), lVar11 != 3 &&
+         (iVar3 = IsRootUNCName(pwVar10), iVar3 == 0)) ||
+        (UVar4 = GetDriveTypeW(pwVar10), UVar4 < 2)))) {
+      if (_Memory != (wchar_t *)0x0) {
+        free(_Memory);
       }
       goto LAB_1403c9755;
     }
-    if (pwVar10 != (wchar_t *)0x0) {
-      free(pwVar10);
+    if (_Memory != (wchar_t *)0x0) {
+      free(_Memory);
     }
     local_4a8 = 0x10;
     local_48c = 0;
     local_47c = 0;
-    lVar12 = __loctotime64_t(0x7bc,1,1,0,0,0,-1);
-    param_2->st_mtime = lVar12;
-    param_2->st_atime = lVar12;
-    param_2->st_ctime = lVar12;
+    _Var12 = FUN_1403c99e0(0x7bc,1,1,0);
+    _Stat->st_mtime = _Var12;
+    _Stat->st_atime = _Var12;
+    _Stat->st_ctime = _Var12;
     goto LAB_1403c994b;
   }
   if (((local_4a8 & 0x400) != 0) && (local_484 == -0x5ffffff4)) {
     if ((local_4a8 & 0x10) != 0) {
-      iVar2 = 0x2000;
+      iVar3 = 0x2000;
     }
     local_4c8[0] = -1;
-    iVar2 = _wsopen_s(local_4c8,param_1,iVar2,0x40,0);
-    if ((iVar2 != 0) || (local_4c8[0] == -1)) goto LAB_1403c9755;
-    iVar4 = _fstat64i32(local_4c8[0],param_2);
-    _close(local_4c8[0]);
+    eVar5 = _wsopen_s(local_4c8,_Name,iVar3,0x40,0);
+    if ((eVar5 != 0) || (local_4c8[0] == -1)) goto LAB_1403c9755;
+    iVar6 = FUN_1403d2ff0(local_4c8[0],_Stat);
+    FUN_1403c34a8(local_4c8[0]);
     goto LAB_1403c99aa;
   }
   if ((local_494.dwLowDateTime == 0) && (local_494.dwHighDateTime == 0)) {
-    param_2->st_mtime = 0;
+    _Stat->st_mtime = 0;
 LAB_1403c984c:
     if ((local_49c.dwLowDateTime == 0) && (local_49c.dwHighDateTime == 0)) {
-      lVar12 = param_2->st_mtime;
+      _Var12 = _Stat->st_mtime;
     }
     else {
-      BVar5 = FileTimeToLocalFileTime(&local_49c,&local_4c0);
-      if ((BVar5 == 0) || (BVar5 = FileTimeToSystemTime(&local_4c0,&local_4b8), BVar5 == 0))
+      BVar7 = FileTimeToLocalFileTime(&local_49c,&local_4c0);
+      if ((BVar7 == 0) || (BVar7 = FileTimeToSystemTime(&local_4c0,&local_4b8), BVar7 == 0))
       goto LAB_1403c999d;
-      lVar12 = __loctotime64_t((uint)local_4b8.wYear,(uint)local_4b8.wMonth,(uint)local_4b8.wDay,
-                               (uint)local_4b8.wHour,(uint)local_4b8.wMinute,(uint)local_4b8.wSecond
-                               ,-1);
+      _Var12 = FUN_1403c99e0(local_4b8.wYear,local_4b8.wMonth,local_4b8.wDay,local_4b8.wHour);
     }
-    param_2->st_atime = lVar12;
+    _Stat->st_atime = _Var12;
     if ((local_4a4.dwLowDateTime == 0) && (local_4a4.dwHighDateTime == 0)) {
-      lVar12 = param_2->st_mtime;
+      _Var12 = _Stat->st_mtime;
     }
     else {
-      BVar5 = FileTimeToLocalFileTime(&local_4a4,&local_4c0);
-      if ((BVar5 == 0) || (BVar5 = FileTimeToSystemTime(&local_4c0,&local_4b8), BVar5 == 0))
+      BVar7 = FileTimeToLocalFileTime(&local_4a4,&local_4c0);
+      if ((BVar7 == 0) || (BVar7 = FileTimeToSystemTime(&local_4c0,&local_4b8), BVar7 == 0))
       goto LAB_1403c999d;
-      lVar12 = __loctotime64_t((uint)local_4b8.wYear,(uint)local_4b8.wMonth,(uint)local_4b8.wDay,
-                               (uint)local_4b8.wHour,(uint)local_4b8.wMinute,(uint)local_4b8.wSecond
-                               ,-1);
+      _Var12 = FUN_1403c99e0(local_4b8.wYear,local_4b8.wMonth,local_4b8.wDay,local_4b8.wHour);
     }
-    param_2->st_ctime = lVar12;
+    _Stat->st_ctime = _Var12;
     FindClose(hFindFile);
 LAB_1403c994b:
-    iVar2 = 0;
-    uVar1 = __wdtoxmode(local_4a8,param_1);
-    param_2->st_mode = uVar1;
-    param_2->st_nlink = 1;
-    param_2->st_size = local_48c._4_4_;
+    iVar3 = 0;
+    uVar2 = __wdtoxmode(local_4a8,_Name);
+    _Stat->st_mode = uVar2;
+    _Stat->st_nlink = 1;
+    _Stat->st_size = local_48c._4_4_;
     if ((int)local_48c != 0) {
-      piVar8 = _errno();
-      iVar2 = -1;
-      *piVar8 = 0x84;
-      param_2->st_size = 0;
+      puVar9 = __doserrno();
+      iVar3 = -1;
+      *puVar9 = 0x84;
+      _Stat->st_size = 0;
     }
-    param_2->st_ino = 0;
-    param_2->st_uid = 0;
-    param_2->st_gid = 0;
-    param_2->st_dev = iVar13 - 1U;
-    param_2->st_rdev = iVar13 - 1U;
-    return iVar2;
+    _Stat->st_ino = 0;
+    _Stat->st_uid = 0;
+    _Stat->st_gid = 0;
+    _Stat->st_dev = iVar13 - 1U;
+    _Stat->st_rdev = iVar13 - 1U;
+    return iVar3;
   }
-  BVar5 = FileTimeToLocalFileTime(&local_494,&local_4c0);
-  if ((BVar5 != 0) && (BVar5 = FileTimeToSystemTime(&local_4c0,&local_4b8), BVar5 != 0)) {
-    lVar12 = __loctotime64_t((uint)local_4b8.wYear,(uint)local_4b8.wMonth,(uint)local_4b8.wDay,
-                             (uint)local_4b8.wHour,(uint)local_4b8.wMinute,(uint)local_4b8.wSecond,
-                             -1);
-    param_2->st_mtime = lVar12;
+  BVar7 = FileTimeToLocalFileTime(&local_494,&local_4c0);
+  if ((BVar7 != 0) && (BVar7 = FileTimeToSystemTime(&local_4c0,&local_4b8), BVar7 != 0)) {
+    _Var12 = FUN_1403c99e0(local_4b8.wYear,local_4b8.wMonth,local_4b8.wDay,local_4b8.wHour);
+    _Stat->st_mtime = _Var12;
     goto LAB_1403c984c;
   }
 LAB_1403c999d:
-  DVar6 = GetLastError();
-  _dosmaperr(DVar6);
+  DVar8 = GetLastError();
+  _dosmaperr(DVar8);
 LAB_1403c99aa:
   FindClose(hFindFile);
-  return iVar4;
+  return iVar6;
 }
 
 
 // 1404710B4  _wstat64  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/stat64.c:116)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
+/* Library Function - Single Match
+    _wstat64
+   
+   Library: Visual Studio 2012 Release */
 
-int __cdecl _wstat64(wchar_t *param_1,_stat64 *param_2)
+int __cdecl _wstat64(wchar_t *_Name,_stat64 *_Stat)
 
 {
-  ushort uVar1;
-  int iVar2;
-  UINT UVar3;
-  BOOL BVar4;
-  DWORD DVar5;
-  ulong *puVar6;
-  int *piVar7;
-  ushort *puVar8;
-  HANDLE hFindFile;
-  wchar_t *lpRootPathName;
+  ulong uVar1;
+  ushort uVar2;
+  int iVar3;
+  UINT UVar4;
+  errno_t eVar5;
+  BOOL BVar6;
+  DWORD DVar7;
+  ulong *puVar8;
   wchar_t *pwVar9;
-  ulong64 uVar10;
-  long64 lVar11;
+  HANDLE hFindFile;
+  wchar_t *_Memory;
+  longlong lVar10;
+  __time64_t _Var11;
   int iVar12;
   undefined1 auStackY_508 [32];
   int local_4c8 [2];
@@ -264,183 +278,180 @@ int __cdecl _wstat64(wchar_t *param_1,_stat64 *param_2)
   undefined8 local_48c;
   int local_484;
   undefined2 local_47c;
-  ushort local_258 [264];
+  wchar_t local_258 [264];
   ulonglong local_48;
   
-  local_48 = __security_cookie ^ (ulonglong)auStackY_508;
-  pwVar9 = (wchar_t *)0x0;
-  iVar2 = 0;
-  if ((param_1 == (wchar_t *)0x0) || (param_2 == (_stat64 *)0x0)) {
-    puVar6 = __doserrno();
-    *puVar6 = 0;
-    piVar7 = _errno();
-    *piVar7 = 0x16;
-    _invalid_parameter_noinfo();
+  local_48 = DAT_1405f3a30 ^ (ulonglong)auStackY_508;
+  _Memory = (wchar_t *)0x0;
+  iVar3 = 0;
+  if ((_Name == (wchar_t *)0x0) || (_Stat == (_stat64 *)0x0)) {
+    puVar8 = __doserrno();
+    *puVar8 = 0;
+    puVar8 = __doserrno();
+    *puVar8 = 0x16;
+    FUN_1403b7960();
     return -1;
   }
-  puVar8 = wcspbrk(param_1,L"?*");
-  if (puVar8 != (ushort *)0x0) goto LAB_140471125;
-  if (param_1[1] == L':') {
-    if ((*param_1 != L'\0') && (param_1[2] == L'\0')) goto LAB_140471125;
-    uVar1 = towlower(*param_1);
-    iVar12 = uVar1 - 0x60;
+  pwVar9 = wcspbrk(_Name,L"?*");
+  if (pwVar9 != (wchar_t *)0x0) goto LAB_140471125;
+  if (_Name[1] == L':') {
+    if ((*_Name != L'\0') && (_Name[2] == L'\0')) goto LAB_140471125;
+    uVar2 = FUN_1403d3474();
+    iVar12 = uVar2 - 0x60;
   }
   else {
     iVar12 = _getdrive();
   }
-  hFindFile = FindFirstFileExW(param_1,FindExInfoStandard,&local_4a8,FindExSearchNameMatch,
-                               (LPVOID)0x0,0);
+  hFindFile = FindFirstFileExW(_Name,FindExInfoStandard,&local_4a8,FindExSearchNameMatch,(LPVOID)0x0
+                               ,0);
   if (hFindFile == (HANDLE)0xffffffffffffffff) {
-    puVar8 = wcspbrk(param_1,L"./\\");
-    if (puVar8 == (ushort *)0x0) {
+    pwVar9 = wcspbrk(_Name,L"./\\");
+    if (pwVar9 == (wchar_t *)0x0) {
 LAB_140471125:
-      piVar7 = _errno();
-      *piVar7 = 2;
-      puVar6 = __doserrno();
-      *puVar6 = 2;
+      puVar8 = __doserrno();
+      *puVar8 = 2;
+      puVar8 = __doserrno();
+      *puVar8 = 2;
       return -1;
     }
-    piVar7 = _errno();
-    iVar2 = *piVar7;
-    piVar7 = _errno();
-    *piVar7 = 0;
-    lpRootPathName = (wchar_t *)_wfullpath(local_258,param_1,0x104);
-    if (lpRootPathName == (wchar_t *)0x0) {
-      piVar7 = _errno();
-      if (*piVar7 != 0x22) goto LAB_140471125;
-      piVar7 = _errno();
-      *piVar7 = iVar2;
-      pwVar9 = (wchar_t *)_wfullpath((ushort *)0x0,param_1,0);
-      lpRootPathName = pwVar9;
+    puVar8 = __doserrno();
+    uVar1 = *puVar8;
+    puVar8 = __doserrno();
+    *puVar8 = 0;
+    pwVar9 = _wfullpath(local_258,_Name,0x104);
+    if (pwVar9 == (wchar_t *)0x0) {
+      puVar8 = __doserrno();
+      if (*puVar8 != 0x22) goto LAB_140471125;
+      puVar8 = __doserrno();
+      *puVar8 = uVar1;
+      _Memory = _wfullpath((wchar_t *)0x0,_Name,0);
+      pwVar9 = _Memory;
     }
     else {
-      piVar7 = _errno();
-      *piVar7 = iVar2;
+      puVar8 = __doserrno();
+      *puVar8 = uVar1;
     }
-    if ((lpRootPathName == (wchar_t *)0x0) ||
-       (((uVar10 = wcslen(lpRootPathName), uVar10 != 3 &&
-         (iVar2 = IsRootUNCName(lpRootPathName), iVar2 == 0)) ||
-        (UVar3 = GetDriveTypeW(lpRootPathName), UVar3 < 2)))) {
-      if (pwVar9 != (wchar_t *)0x0) {
-        free(pwVar9);
+    if ((pwVar9 == (LPCWSTR)0x0) ||
+       (((lVar10 = FUN_1403cee3c(pwVar9), lVar10 != 3 && (iVar3 = IsRootUNCName(pwVar9), iVar3 == 0)
+         ) || (UVar4 = GetDriveTypeW(pwVar9), UVar4 < 2)))) {
+      if (_Memory != (wchar_t *)0x0) {
+        free(_Memory);
       }
       goto LAB_140471125;
     }
-    if (pwVar9 != (wchar_t *)0x0) {
-      free(pwVar9);
+    if (_Memory != (wchar_t *)0x0) {
+      free(_Memory);
     }
     local_4a8 = 0x10;
     local_48c = 0;
     local_47c = 0;
-    lVar11 = __loctotime64_t(0x7bc,1,1,0,0,0,-1);
-    param_2->st_mtime = lVar11;
-    param_2->st_atime = lVar11;
-    param_2->st_ctime = lVar11;
+    _Var11 = FUN_1403c99e0(0x7bc,1,1,0);
+    _Stat->st_mtime = _Var11;
+    _Stat->st_atime = _Var11;
+    _Stat->st_ctime = _Var11;
     goto LAB_140471499;
   }
   if (((local_4a8 & 0x400) != 0) && (local_484 == -0x5ffffff4)) {
     local_4c8[0] = -1;
     if ((local_4a8 & 0x10) != 0) {
-      iVar2 = 0x2000;
+      iVar3 = 0x2000;
     }
-    iVar2 = _wsopen_s(local_4c8,param_1,iVar2,0x40,0);
-    if ((iVar2 != 0) || (local_4c8[0] == -1)) goto LAB_140471125;
-    iVar2 = _fstat64(local_4c8[0],param_2);
-    _close(local_4c8[0]);
+    eVar5 = _wsopen_s(local_4c8,_Name,iVar3,0x40,0);
+    if ((eVar5 != 0) || (local_4c8[0] == -1)) goto LAB_140471125;
+    iVar3 = FUN_1404706b8(local_4c8[0],_Stat);
+    FUN_1403c34a8(local_4c8[0]);
     goto LAB_1404714e9;
   }
   if ((local_494.dwLowDateTime == 0) && (local_494.dwHighDateTime == 0)) {
-    param_2->st_mtime = 0;
+    _Stat->st_mtime = 0;
   }
   else {
-    BVar4 = FileTimeToLocalFileTime(&local_494,&local_4c0);
-    if ((BVar4 == 0) || (BVar4 = FileTimeToSystemTime(&local_4c0,&local_4b8), BVar4 == 0)) {
-      DVar5 = GetLastError();
-      _dosmaperr(DVar5);
+    BVar6 = FileTimeToLocalFileTime(&local_494,&local_4c0);
+    if ((BVar6 == 0) || (BVar6 = FileTimeToSystemTime(&local_4c0,&local_4b8), BVar6 == 0)) {
+      DVar7 = GetLastError();
+      _dosmaperr(DVar7);
       FindClose(hFindFile);
       return -1;
     }
-    lVar11 = __loctotime64_t((uint)local_4b8.wYear,(uint)local_4b8.wMonth,(uint)local_4b8.wDay,
-                             (uint)local_4b8.wHour,(uint)local_4b8.wMinute,(uint)local_4b8.wSecond,
-                             -1);
-    param_2->st_mtime = lVar11;
+    _Var11 = FUN_1403c99e0(local_4b8.wYear,local_4b8.wMonth,local_4b8.wDay,local_4b8.wHour);
+    _Stat->st_mtime = _Var11;
   }
   if ((local_49c.dwLowDateTime == 0) && (local_49c.dwHighDateTime == 0)) {
-    lVar11 = param_2->st_mtime;
+    _Var11 = _Stat->st_mtime;
 LAB_140471410:
-    param_2->st_atime = lVar11;
+    _Stat->st_atime = _Var11;
     if ((local_4a4.dwLowDateTime == 0) && (local_4a4.dwHighDateTime == 0)) {
-      lVar11 = param_2->st_mtime;
+      _Var11 = _Stat->st_mtime;
     }
     else {
-      BVar4 = FileTimeToLocalFileTime(&local_4a4,&local_4c0);
-      if ((BVar4 == 0) || (BVar4 = FileTimeToSystemTime(&local_4c0,&local_4b8), BVar4 == 0))
+      BVar6 = FileTimeToLocalFileTime(&local_4a4,&local_4c0);
+      if ((BVar6 == 0) || (BVar6 = FileTimeToSystemTime(&local_4c0,&local_4b8), BVar6 == 0))
       goto LAB_1404714d9;
-      lVar11 = __loctotime64_t((uint)local_4b8.wYear,(uint)local_4b8.wMonth,(uint)local_4b8.wDay,
-                               (uint)local_4b8.wHour,(uint)local_4b8.wMinute,(uint)local_4b8.wSecond
-                               ,-1);
+      _Var11 = FUN_1403c99e0(local_4b8.wYear,local_4b8.wMonth,local_4b8.wDay,local_4b8.wHour);
     }
-    param_2->st_ctime = lVar11;
+    _Stat->st_ctime = _Var11;
     FindClose(hFindFile);
 LAB_140471499:
-    uVar1 = __wdtoxmode(local_4a8,param_1);
-    param_2->st_nlink = 1;
-    param_2->st_uid = 0;
-    param_2->st_mode = uVar1;
-    param_2->st_ino = 0;
-    param_2->st_dev = iVar12 - 1U;
-    param_2->st_rdev = iVar12 - 1U;
-    param_2->st_size = CONCAT44((undefined4)local_48c,local_48c._4_4_);
-    param_2->st_gid = 0;
+    uVar2 = __wdtoxmode(local_4a8,_Name);
+    _Stat->st_nlink = 1;
+    _Stat->st_uid = 0;
+    _Stat->st_mode = uVar2;
+    _Stat->st_ino = 0;
+    _Stat->st_dev = iVar12 - 1U;
+    _Stat->st_rdev = iVar12 - 1U;
+    _Stat->st_size = CONCAT44((undefined4)local_48c,local_48c._4_4_);
+    _Stat->st_gid = 0;
     return 0;
   }
-  BVar4 = FileTimeToLocalFileTime(&local_49c,&local_4c0);
-  if ((BVar4 != 0) && (BVar4 = FileTimeToSystemTime(&local_4c0,&local_4b8), BVar4 != 0)) {
-    lVar11 = __loctotime64_t((uint)local_4b8.wYear,(uint)local_4b8.wMonth,(uint)local_4b8.wDay,
-                             (uint)local_4b8.wHour,(uint)local_4b8.wMinute,(uint)local_4b8.wSecond,
-                             -1);
+  BVar6 = FileTimeToLocalFileTime(&local_49c,&local_4c0);
+  if ((BVar6 != 0) && (BVar6 = FileTimeToSystemTime(&local_4c0,&local_4b8), BVar6 != 0)) {
+    _Var11 = FUN_1403c99e0(local_4b8.wYear,local_4b8.wMonth,local_4b8.wDay,local_4b8.wHour);
     goto LAB_140471410;
   }
 LAB_1404714d9:
-  DVar5 = GetLastError();
-  _dosmaperr(DVar5);
-  iVar2 = -1;
+  DVar7 = GetLastError();
+  _dosmaperr(DVar7);
+  iVar3 = -1;
 LAB_1404714e9:
   FindClose(hFindFile);
-  return iVar2;
+  return iVar3;
 }
 
 
 // 140470FF8  IsRootUNCName  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/stat64.c:343)
 
-int __cdecl IsRootUNCName(wchar_t *param_1)
+/* Library Function - Single Match
+    IsRootUNCName
+   
+   Library: Visual Studio 2012 Release */
+
+undefined8 IsRootUNCName(short *param_1)
 
 {
-  ulong64 uVar1;
-  wchar_t *pwVar2;
-  wchar_t wVar3;
+  ulonglong uVar1;
+  short sVar2;
   
-  uVar1 = wcslen(param_1);
-  if ((((4 < uVar1) && ((*param_1 == L'\\' || (*param_1 == L'/')))) &&
-      ((param_1[1] == L'\\' || (param_1[1] == L'/')))) &&
-     ((param_1[2] != L'\\' && (param_1[2] != L'/')))) {
-    pwVar2 = param_1 + 3;
-    wVar3 = *pwVar2;
-    if (wVar3 != L'\0') {
+  uVar1 = FUN_1403cee3c();
+  if ((((4 < uVar1) && ((*param_1 == 0x5c || (*param_1 == 0x2f)))) &&
+      ((param_1[1] == 0x5c || (param_1[1] == 0x2f)))) &&
+     ((param_1[2] != 0x5c && (param_1[2] != 0x2f)))) {
+    param_1 = param_1 + 3;
+    sVar2 = *param_1;
+    if (sVar2 != 0) {
       do {
-        if ((wVar3 == L'\\') || (wVar3 == L'/')) break;
-        pwVar2 = pwVar2 + 1;
-        wVar3 = *pwVar2;
-      } while (wVar3 != L'\0');
-      if ((*pwVar2 != L'\0') && (pwVar2 = pwVar2 + 1, *pwVar2 != L'\0')) {
-        wVar3 = *pwVar2;
-        if (wVar3 != L'\0') {
+        if ((sVar2 == 0x5c) || (sVar2 == 0x2f)) break;
+        param_1 = param_1 + 1;
+        sVar2 = *param_1;
+      } while (sVar2 != 0);
+      if ((*param_1 != 0) && (param_1 = param_1 + 1, *param_1 != 0)) {
+        sVar2 = *param_1;
+        if (sVar2 != 0) {
           do {
-            if ((wVar3 == L'\\') || (wVar3 == L'/')) break;
-            pwVar2 = pwVar2 + 1;
-            wVar3 = *pwVar2;
-          } while (wVar3 != L'\0');
-          if ((*pwVar2 != L'\0') && (pwVar2[1] != L'\0')) {
+            if ((sVar2 == 0x5c) || (sVar2 == 0x2f)) break;
+            param_1 = param_1 + 1;
+            sVar2 = *param_1;
+          } while (sVar2 != 0);
+          if ((*param_1 != 0) && (param_1[1] != 0)) {
             return 0;
           }
         }

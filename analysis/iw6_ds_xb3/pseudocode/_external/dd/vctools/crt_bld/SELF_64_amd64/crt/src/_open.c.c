@@ -2,170 +2,178 @@
 
 // 1403C2E1C  _openfile  (<external>/dd/vctools/crt_bld/SELF_64_amd64/crt/src/_open.c:58)
 
-_iobuf * __cdecl _openfile(char *param_1,char *param_2,int param_3,_iobuf *param_4)
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* Library Function - Single Match
+    _openfile
+   
+   Library: Visual Studio 2012 Release */
+
+FILE * __cdecl _openfile(char *_Filename,char *_Mode,int _ShFlag,FILE *_File)
 
 {
-  char cVar1;
+  bool bVar1;
   bool bVar2;
   bool bVar3;
   bool bVar4;
   bool bVar5;
   bool bVar6;
   bool bVar7;
-  uchar uVar8;
+  char cVar8;
   int iVar9;
-  int *piVar10;
-  uchar *puVar11;
-  uchar *puVar12;
-  uint uVar13;
+  errno_t eVar10;
+  ulong *puVar11;
+  char *pcVar12;
+  char *pcVar13;
   uint uVar14;
+  uint _OpenFlag;
   int local_res10 [2];
   
-  bVar6 = false;
   bVar3 = false;
+  bVar4 = false;
   bVar7 = false;
-  bVar4 = true;
+  bVar5 = true;
   bVar2 = true;
-  cVar1 = *param_2;
-  while (cVar1 == ' ') {
-    param_2 = param_2 + 1;
-    cVar1 = *param_2;
+  cVar8 = *_Mode;
+  while (cVar8 == ' ') {
+    _Mode = _Mode + 1;
+    cVar8 = *_Mode;
   }
-  if (*param_2 == 'a') {
-    uVar14 = 0x109;
+  if (*_Mode == 'a') {
+    _OpenFlag = 0x109;
 LAB_1403c2e97:
-    uVar13 = _commode | 2;
+    uVar14 = DAT_145897c44 | 2;
   }
   else {
-    if (*param_2 != 'r') {
-      if (*param_2 != 'w') goto LAB_1403c2e6d;
-      uVar14 = 0x301;
+    if (*_Mode != 'r') {
+      if (*_Mode != 'w') goto LAB_1403c2e6d;
+      _OpenFlag = 0x301;
       goto LAB_1403c2e97;
     }
-    uVar14 = 0;
-    uVar13 = _commode | 1;
+    _OpenFlag = 0;
+    uVar14 = DAT_145897c44 | 1;
   }
-  puVar11 = (uchar *)(param_2 + 1);
-  uVar8 = *puVar11;
-  if (uVar8 != '\0') {
+  pcVar12 = _Mode + 1;
+  cVar8 = *pcVar12;
+  bVar1 = bVar2;
+  if (cVar8 != '\0') {
     do {
-      if (!bVar2) break;
-      bVar5 = bVar7;
-      if ((char)uVar8 < 'T') {
-        if (uVar8 == 'S') {
-          if (bVar3) goto LAB_1403c2f91;
-          uVar14 = uVar14 | 0x20;
-          bVar3 = bVar4;
+      if (!bVar1) break;
+      bVar6 = bVar7;
+      if (cVar8 < 'T') {
+        if (cVar8 == 'S') {
+          if (bVar4) goto LAB_1403c2f91;
+          _OpenFlag = _OpenFlag | 0x20;
+          bVar4 = bVar5;
         }
-        else if (uVar8 != ' ') {
-          if (uVar8 == '+') {
-            if ((uVar14 & 2) != 0) goto LAB_1403c2f91;
-            uVar14 = uVar14 & 0xfffffffe | 2;
-            uVar13 = uVar13 & 0xfffffffc | 0x80;
+        else if (cVar8 != ' ') {
+          if (cVar8 == '+') {
+            if ((_OpenFlag & 2) != 0) goto LAB_1403c2f91;
+            _OpenFlag = _OpenFlag & 0xfffffffe | 2;
+            uVar14 = uVar14 & 0xfffffffc | 0x80;
           }
           else {
-            bVar5 = bVar4;
-            if (uVar8 == ',') {
+            bVar6 = bVar5;
+            if (cVar8 == ',') {
 LAB_1403c2f91:
-              bVar2 = false;
-              bVar7 = bVar5;
+              bVar1 = false;
+              bVar7 = bVar6;
             }
-            else if (uVar8 == 'D') {
-              bVar5 = bVar7;
-              if ((uVar14 & 0x40) != 0) goto LAB_1403c2f91;
-              uVar14 = uVar14 | 0x40;
+            else if (cVar8 == 'D') {
+              bVar6 = bVar7;
+              if ((_OpenFlag & 0x40) != 0) goto LAB_1403c2f91;
+              _OpenFlag = _OpenFlag | 0x40;
             }
-            else if (uVar8 == 'N') {
-              uVar14 = uVar14 | 0x80;
+            else if (cVar8 == 'N') {
+              _OpenFlag = _OpenFlag | 0x80;
             }
             else {
-              if (uVar8 != 'R') goto LAB_1403c2e6d;
-              bVar5 = bVar7;
-              if (bVar3) goto LAB_1403c2f91;
-              uVar14 = uVar14 | 0x10;
-              bVar3 = bVar4;
+              if (cVar8 != 'R') goto LAB_1403c2e6d;
+              bVar6 = bVar7;
+              if (bVar4) goto LAB_1403c2f91;
+              _OpenFlag = _OpenFlag | 0x10;
+              bVar4 = bVar5;
             }
           }
         }
       }
-      else if (uVar8 == 'T') {
-        if ((uVar14 >> 0xc & 1) != 0) goto LAB_1403c2f91;
-        uVar14 = uVar14 | 0x1000;
+      else if (cVar8 == 'T') {
+        if ((_OpenFlag >> 0xc & 1) != 0) goto LAB_1403c2f91;
+        _OpenFlag = _OpenFlag | 0x1000;
       }
-      else if (uVar8 == 'b') {
-        if ((uVar14 & 0xc000) != 0) goto LAB_1403c2f91;
-        uVar14 = uVar14 | 0x8000;
+      else if (cVar8 == 'b') {
+        if ((_OpenFlag & 0xc000) != 0) goto LAB_1403c2f91;
+        _OpenFlag = _OpenFlag | 0x8000;
       }
-      else if (uVar8 == 'c') {
-        if (bVar6) goto LAB_1403c2f91;
-        bVar6 = true;
-        uVar13 = uVar13 | 0x4000;
-      }
-      else if (uVar8 == 'n') {
-        if (bVar6) goto LAB_1403c2f91;
-        uVar13 = uVar13 & 0xffffbfff;
-        bVar6 = bVar4;
-      }
-      else {
-        if (uVar8 != 't') goto LAB_1403c2e6d;
-        if ((uVar14 & 0xc000) != 0) goto LAB_1403c2f91;
+      else if (cVar8 == 'c') {
+        if (bVar3) goto LAB_1403c2f91;
         uVar14 = uVar14 | 0x4000;
+        bVar3 = bVar2;
       }
-      puVar11 = puVar11 + 1;
-      uVar8 = *puVar11;
-    } while (uVar8 != '\0');
-    if (bVar7) {
-      for (; *puVar11 == ' '; puVar11 = puVar11 + 1) {
-      }
-      iVar9 = _mbsnbcmp((uchar *)"ccs",puVar11,3);
-      if (iVar9 != 0) goto LAB_1403c2e6d;
-      for (puVar11 = puVar11 + 3; *puVar11 == ' '; puVar11 = puVar11 + 1) {
-      }
-      if (*puVar11 != '=') goto LAB_1403c2e6d;
-      do {
-        puVar12 = puVar11;
-        puVar11 = puVar12 + 1;
-      } while (*puVar11 == ' ');
-      iVar9 = _mbsnbicmp(puVar11,(uchar *)"UTF-8",5);
-      if (iVar9 == 0) {
-        puVar11 = puVar12 + 6;
-        uVar14 = uVar14 | 0x40000;
+      else if (cVar8 == 'n') {
+        if (bVar3) goto LAB_1403c2f91;
+        uVar14 = uVar14 & 0xffffbfff;
+        bVar3 = bVar2;
       }
       else {
-        iVar9 = _mbsnbicmp(puVar11,(uchar *)"UTF-16LE",8);
+        if (cVar8 != 't') goto LAB_1403c2e6d;
+        if ((_OpenFlag & 0xc000) != 0) goto LAB_1403c2f91;
+        _OpenFlag = _OpenFlag | 0x4000;
+      }
+      pcVar12 = pcVar12 + 1;
+      cVar8 = *pcVar12;
+    } while (cVar8 != '\0');
+    if (bVar7) {
+      for (; *pcVar12 == ' '; pcVar12 = pcVar12 + 1) {
+      }
+      iVar9 = FUN_1403d1a78(&DAT_140538090,pcVar12,3);
+      if (iVar9 != 0) goto LAB_1403c2e6d;
+      for (pcVar12 = pcVar12 + 3; *pcVar12 == ' '; pcVar12 = pcVar12 + 1) {
+      }
+      if (*pcVar12 != '=') goto LAB_1403c2e6d;
+      do {
+        pcVar13 = pcVar12;
+        pcVar12 = pcVar13 + 1;
+      } while (*pcVar12 == ' ');
+      iVar9 = FUN_1403d1bac(pcVar12,"UTF-8",5);
+      if (iVar9 == 0) {
+        pcVar12 = pcVar13 + 6;
+        _OpenFlag = _OpenFlag | 0x40000;
+      }
+      else {
+        iVar9 = FUN_1403d1bac(pcVar12,"UTF-16LE",8);
         if (iVar9 == 0) {
-          puVar11 = puVar12 + 9;
-          uVar14 = uVar14 | 0x20000;
+          pcVar12 = pcVar13 + 9;
+          _OpenFlag = _OpenFlag | 0x20000;
         }
         else {
-          iVar9 = _mbsnbicmp(puVar11,(uchar *)"UNICODE",7);
+          iVar9 = FUN_1403d1bac(pcVar12,"UNICODE",7);
           if (iVar9 != 0) goto LAB_1403c2e6d;
-          puVar11 = puVar12 + 8;
-          uVar14 = uVar14 | 0x10000;
+          pcVar12 = pcVar13 + 8;
+          _OpenFlag = _OpenFlag | 0x10000;
         }
       }
     }
   }
-  for (; *puVar11 == ' '; puVar11 = puVar11 + 1) {
+  for (; *pcVar12 == ' '; pcVar12 = pcVar12 + 1) {
   }
-  if (*puVar11 == '\0') {
-    iVar9 = _sopen_s(local_res10,param_1,uVar14,param_3,0x180);
-    if (iVar9 != 0) {
-      return (_iobuf *)0x0;
+  if (*pcVar12 == '\0') {
+    eVar10 = _sopen_s(local_res10,_Filename,_OpenFlag,_ShFlag,0x180);
+    if (eVar10 != 0) {
+      return (FILE *)0x0;
     }
-    _cflush = _cflush + 1;
-    param_4->_cnt = 0;
-    param_4->_ptr = (char *)0x0;
-    param_4->_base = (char *)0x0;
-    param_4->_tmpfname = (char *)0x0;
-    param_4->_file = local_res10[0];
-    param_4->_flag = uVar13;
-    return param_4;
+    _DAT_145896a18 = _DAT_145896a18 + 1;
+    _File->_cnt = 0;
+    _File->_ptr = (char *)0x0;
+    _File->_base = (char *)0x0;
+    _File->_tmpfname = (char *)0x0;
+    _File->_file = local_res10[0];
+    _File->_flag = uVar14;
+    return _File;
   }
 LAB_1403c2e6d:
-  piVar10 = _errno();
-  *piVar10 = 0x16;
-  _invalid_parameter_noinfo();
-  return (_iobuf *)0x0;
+  puVar11 = __doserrno();
+  *puVar11 = 0x16;
+  FUN_1403b7960();
+  return (FILE *)0x0;
 }
 
