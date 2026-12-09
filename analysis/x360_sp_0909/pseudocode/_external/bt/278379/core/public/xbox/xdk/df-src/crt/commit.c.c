@@ -5,7 +5,50 @@
 int _commit(int _FileHandle)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4(_FileHandle);
+  int iVar1;
+  uint _Filehandle;
+  int *piVar2;
+  HANDLE hFile;
+  BOOL BVar3;
+  ulong *puVar4;
+  uint uStack00000014;
+  DWORD local_40;
+  
+  _Filehandle = FUN_82a8cfd4(_FileHandle);
+  uStack00000014 = _Filehandle;
+  if (_Filehandle == 0xfffffffe) {
+    piVar2 = _errno();
+    *piVar2 = 9;
+    return -1;
+  }
+  if (((int)_Filehandle < 0) || (DAT_8484df28 <= _Filehandle)) {
+LAB_82a9dba8:
+    piVar2 = _errno();
+    *piVar2 = 9;
+    _invalid_parameter_noinfo();
+    return -1;
+  }
+  iVar1 = (_Filehandle & 0x1f) * 0x48;
+  if ((*(byte *)(iVar1 + (&DAT_8484df40)[(int)_Filehandle >> 5] + 4) & 1) == 0) goto LAB_82a9dba8;
+  __lock_fhandle(_Filehandle);
+  if ((*(byte *)(iVar1 + (&DAT_8484df40)[(int)_Filehandle >> 5] + 4) & 1) != 0) {
+    hFile = (HANDLE)_get_osfhandle(_Filehandle);
+    BVar3 = FlushFileBuffers(hFile);
+    if (BVar3 == 0) {
+      local_40 = GetLastError();
+    }
+    else {
+      local_40 = 0;
+    }
+    if (local_40 == 0) goto LAB_82a9dc58;
+    puVar4 = __doserrno();
+    *puVar4 = local_40;
+  }
+  piVar2 = _errno();
+  *piVar2 = 9;
+  local_40 = 0xffffffff;
+LAB_82a9dc58:
+  FUN_82a9dc90();
+  return local_40;
 }
 

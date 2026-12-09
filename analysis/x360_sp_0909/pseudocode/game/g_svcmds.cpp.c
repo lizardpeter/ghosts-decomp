@@ -22,6 +22,41 @@ void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)
 }
 
 
+// 0825D91F8  Svcmd_EntityList_f  (game/g_svcmds.cpp:268)
+
+void Svcmd_EntityList_f(void)
+
+{
+  undefined8 uVar1;
+  int iVar2;
+  longlong lVar3;
+  short *psVar4;
+  
+  FUN_82a8cfcc();
+  lVar3 = 1;
+  if (1 < DAT_83828744) {
+    psVar4 = &DAT_838342c8;
+    iVar2 = DAT_83828744;
+    do {
+      if (*(char *)(psVar4 + -0x3a) != '\0') {
+        Com_Printf(0,0xffffffff8208c25c,lVar3);
+        uVar1 = BG_GetEntityTypeName(*(undefined1 *)(psVar4 + -0x94));
+        Com_Printf(0,0xffffffff8200e768,uVar1);
+        if (*psVar4 != 0) {
+          uVar1 = SL_ConvertToString();
+          Com_Printf(0,0xffffffff8208c264,uVar1);
+        }
+        Com_Printf(0,0xffffffff8200bcd4);
+        iVar2 = DAT_83828744;
+      }
+      lVar3 = lVar3 + 1;
+      psVar4 = psVar4 + 0x138;
+    } while ((int)lVar3 < iVar2);
+  }
+  return;
+}
+
+
 // 0825D92C8  ConsoleCommand  (game/g_svcmds.cpp:301)
 
 undefined8 ConsoleCommand(void)

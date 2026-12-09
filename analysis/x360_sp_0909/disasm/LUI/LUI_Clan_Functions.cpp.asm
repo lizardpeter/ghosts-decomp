@@ -2393,6 +2393,95 @@ LAB_82342a04:
 ; 082342A60  LUI_LuaCall_Clan_CanUseEntitlement  (LUI/LUI_Clan_Functions.cpp:491)
   082342A60  7D8802A6             mfspr r12,LR
   082342A64  4874A575             bl 0x82a8cfd8
+  082342A68  9421FF70             stwu r1,-0x90(r1)
+  082342A6C  80830028             lwz r4,0x28(r3)
+  082342A70  7C7F1B78             or r31,r3,r3
+  082342A74  81630024             lwz r11,0x24(r3)
+  082342A78  7D445850             subf r10,r4,r11
+  082342A7C  55490038             rlwinm r9,r10,0x0,0x0,0x1c
+  082342A80  2F090010             cmpwi cr6,r9,0x10
+  082342A84  409A0044             bne cr6,0x82342ac8
+  082342A88  7F045840             cmplw cr6,r4,r11
+  082342A8C  4098003C             bge cr6,0x82342ac8
+  082342A90  4BF868E1             bl 0x822c9370
+  082342A94  2F030000             cmpwi cr6,r3,0x0
+  082342A98  419A0030             beq cr6,0x82342ac8
+  082342A9C  817F0028             lwz r11,0x28(r31)
+  082342AA0  815F0024             lwz r10,0x24(r31)
+  082342AA4  396B0008             addi r11,r11,0x8
+  082342AA8  7F0B5040             cmplw cr6,r11,r10
+  082342AAC  4098001C             bge cr6,0x82342ac8
+  082342AB0  816B0004             lwz r11,0x4(r11)
+  082342AB4  556B073E             rlwinm r11,r11,0x0,0x1c,0x1f
+  082342AB8  2F0B0004             cmpwi cr6,r11,0x4
+  082342ABC  419A001C             beq cr6,0x82342ad8
+  082342AC0  2F0B0003             cmpwi cr6,r11,0x3
+  082342AC4  419A0014             beq cr6,0x82342ad8
+LAB_82342ac8:
+  082342AC8  3D608201             lis r11,-0x7dff
+  082342ACC  7FE3FB78             or r3,r31,r31
+  082342AD0  388B7BE0             addi r4,r11,0x7be0
+  082342AD4  4BFA6825             bl 0x822e92f8
+LAB_82342ad8:
+  082342AD8  809F0028             lwz r4,0x28(r31)
+  082342ADC  817F0024             lwz r11,0x24(r31)
+  082342AE0  7F045840             cmplw cr6,r4,r11
+  082342AE4  41980010             blt cr6,0x82342af4
+  082342AE8  3D608202             lis r11,-0x7dfe
+  082342AEC  C02B6864             lfs f1,0x6864(r11)
+  082342AF0  4800000C             b 0x82342afc
+LAB_82342af4:
+  082342AF4  7FE3FB78             or r3,r31,r31
+  082342AF8  4BF86739             bl 0x822c9230
+LAB_82342afc:
+  082342AFC  817F0028             lwz r11,0x28(r31)
+  082342B00  FC00081E             fctiwz f0,f1
+  082342B04  815F0024             lwz r10,0x24(r31)
+  082342B08  D8010058             stfd f0,0x58(r1)
+  082342B0C  388B0008             addi r4,r11,0x8
+  082342B10  8381005C             lwz r28,0x5c(r1)
+  082342B14  7F045040             cmplw cr6,r4,r10
+  082342B18  4198000C             blt cr6,0x82342b24
+  082342B1C  3BC00000             li r30,0x0
+  082342B20  48000014             b 0x82342b34
+LAB_82342b24:
+  082342B24  38A00000             li r5,0x0
+  082342B28  7FE3FB78             or r3,r31,r31
+  082342B2C  4BF9A95D             bl 0x822dd488
+  082342B30  7C7E1B78             or r30,r3,r3
+LAB_82342b34:
+  082342B34  3D608201             lis r11,-0x7dff
+  082342B38  38810050             addi r4,r1,0x50
+  082342B3C  386B7BCC             addi r3,r11,0x7bcc
+  082342B40  3BA00000             li r29,0x0
+  082342B44  4842AB6D             bl 0x8276d6b0
+  082342B48  7FC5F378             or r5,r30,r30
+  082342B4C  38800000             li r4,0x0
+  082342B50  80610050             lwz r3,0x50(r1)
+  082342B54  4842A765             bl 0x8276d2b8
+  082342B58  7C7E1B78             or r30,r3,r3
+  082342B5C  2F03FFFF             cmpwi cr6,r3,-0x1
+  082342B60  419A0020             beq cr6,0x82342b80
+  082342B64  7F83E378             or r3,r28,r28
+  082342B68  83A10050             lwz r29,0x50(r1)
+  082342B6C  480EE5FD             bl 0x82431168
+  082342B70  7FA4EB78             or r4,r29,r29
+  082342B74  7FC5F378             or r5,r30,r30
+  082342B78  4832EB79             bl 0x826716f0
+  082342B7C  7C7D1B78             or r29,r3,r3
+LAB_82342b80:
+  082342B80  57AA063E             rlwinm r10,r29,0x0,0x18,0x1f
+  082342B84  817F0024             lwz r11,0x24(r31)
+  082342B88  39200001             li r9,0x1
+  082342B8C  310AFFFF             subic r8,r10,0x1
+  082342B90  38EB0008             addi r7,r11,0x8
+  082342B94  7CC85110             subfe r6,r8,r10
+  082342B98  912B0004             stw r9,0x4(r11)
+  082342B9C  38600001             li r3,0x1
+  082342BA0  90CB0000             stw r6,0x0(r11)
+  082342BA4  90FF0024             stw r7,0x24(r31)
+  082342BA8  38210090             addi r1,r1,0x90
+  082342BAC  4874A47C             b 0x82a8d028
 
 ; 082342BB0  LUI_CoD_RegisterClanFunctions  (LUI/LUI_Clan_Functions.cpp:568)
   082342BB0  7D8802A6             mfspr r12,LR

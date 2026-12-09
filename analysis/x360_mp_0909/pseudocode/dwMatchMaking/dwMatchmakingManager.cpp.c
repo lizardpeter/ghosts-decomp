@@ -50,8 +50,8 @@ void dwMatchMakingManager_UpdateMinPing(void)
     else {
       if (2 < DAT_82e732fc) {
         uVar1 = va(0xffffffff8200eebc);
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff8200ed58,0x56,0,uVar1);
+        return;
       }
       DAT_82e73300 = 1000;
       uVar1 = 1000;
@@ -69,6 +69,18 @@ undefined4 dwMatchMakingManager_GetMinPing(void)
 
 {
   return DAT_82e73300;
+}
+
+
+// 08234C7E0  dwMatchMakingManager_ResetTimers  (dwMatchMaking/dwMatchmakingManager.cpp:99)
+
+void dwMatchMakingManager_ResetTimers(void)
+
+{
+  DAT_82e73300 = dwMatchMakingSettings_GetMinPing();
+  DAT_82e73304 = Sys_Milliseconds();
+  DAT_84959088 = 0;
+  return;
 }
 
 
@@ -135,43 +147,42 @@ void dwMatchMakingManager_SetDataCenter(int param_1)
 {
   undefined8 uVar1;
   
-  if (-1 < param_1) {
-    DAT_84342ec9 = 1;
-    DAT_84342eb0 = param_1;
-    if (param_1 == 0) {
-      uVar1 = 0xffffffff8200ecf4;
-      if (DAT_82e732fc == 0) {
-        uVar1 = 0xffffffff8200534c;
-      }
-      else if (DAT_82e732fc != 1) {
-        if (DAT_82e732fc < 3) {
-          uVar1 = 0xffffffff8200ed04;
-        }
-        else {
-          uVar1 = 0xffffffff8200ed18;
-        }
-      }
-      Com_Printf(0x19,0xffffffff8200ed28,uVar1);
-      DAT_82e732fc = 1;
+  if (param_1 < 0) {
+    MyAssertHandler(0xffffffff8200ed58,0x85,0,0xffffffff82000c0c,0xffffffff8200edbc);
+  }
+  DAT_84342ec9 = 1;
+  DAT_84342eb0 = param_1;
+  if (param_1 == 0) {
+    uVar1 = 0xffffffff8200ecf4;
+    if (DAT_82e732fc == 0) {
+      uVar1 = 0xffffffff8200534c;
     }
-    else {
-      uVar1 = 0xffffffff8200ed04;
-      if (DAT_82e732fc == 0) {
-        uVar1 = 0xffffffff8200534c;
+    else if (DAT_82e732fc != 1) {
+      if (DAT_82e732fc < 3) {
+        uVar1 = 0xffffffff8200ed04;
       }
-      else if (DAT_82e732fc == 1) {
-        uVar1 = 0xffffffff8200ecf4;
-      }
-      else if (2 < DAT_82e732fc) {
+      else {
         uVar1 = 0xffffffff8200ed18;
       }
-      Com_Printf(0x19,0xffffffff8200ed28,uVar1);
-      DAT_82e732fc = 2;
     }
-    return;
+    Com_Printf(0x19,0xffffffff8200ed28,uVar1);
+    DAT_82e732fc = 1;
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff8200ed58,0x85,0,0xffffffff82000c0c,0xffffffff8200edbc);
+  else {
+    uVar1 = 0xffffffff8200ed04;
+    if (DAT_82e732fc == 0) {
+      uVar1 = 0xffffffff8200534c;
+    }
+    else if (DAT_82e732fc == 1) {
+      uVar1 = 0xffffffff8200ecf4;
+    }
+    else if (2 < DAT_82e732fc) {
+      uVar1 = 0xffffffff8200ed18;
+    }
+    Com_Printf(0x19,0xffffffff8200ed28,uVar1);
+    DAT_82e732fc = 2;
+  }
+  return;
 }
 
 
@@ -215,6 +226,16 @@ void dwMatchMakingManager_Stop(void)
 }
 
 
+// 08234CB48  dwMatchMakingManager_Init  (dwMatchMaking/dwMatchmakingManager.cpp:186)
+
+void dwMatchMakingManager_Init(void)
+
+{
+  DAT_82e732fc = 0;
+  return;
+}
+
+
 // 082CAE468  `dynamic_initializer_for_'COSINE_MELEE_ORIENT_ANGLE''  (bgame/bg_public.h:195)
 
 void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)
@@ -224,6 +245,15 @@ void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)
   
   dVar1 = cos(1.0471975803375244);
   DAT_82e73308 = (float)dVar1;
+  return;
+}
+
+
+// 08234CB58  dwMatchMakingManager_Update  (dwMatchMaking/dwMatchmakingManager.cpp:201)
+
+void dwMatchMakingManager_Update(void)
+
+{
   return;
 }
 
@@ -270,7 +300,6 @@ undefined8 dwMatchMakingManager_ShouldHost(void)
       return uVar1;
     }
     if (2 < DAT_82e732fc) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff8200ed58,0x12f,0,0xffffffff8200edd0);
     }
   }

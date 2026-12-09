@@ -28,6 +28,27 @@
 ; 082983308  jcopy_sample_rows  (jpeg-6/jutils.c:119)
   082983308  7D8802A6             mfspr r12,LR
   08298330C  48109CCD             bl 0x82a8cfd8
+  082983310  9421FF80             stwu r1,-0x80(r1)
+  082983314  548B103A             rlwinm r11,r4,0x2,0x0,0x1d
+  082983318  54CA103A             rlwinm r10,r6,0x2,0x0,0x1d
+  08298331C  7D1C4378             or r28,r8,r8
+  082983320  7D6B1A14             add r11,r11,r3
+  082983324  7D4A2A14             add r10,r10,r5
+  082983328  7CFF3B78             or r31,r7,r7
+  08298332C  2F070000             cmpwi cr6,r7,0x0
+  082983330  40990024             ble cr6,0x82983354
+  082983334  3BCBFFFC             subi r30,r11,0x4
+  082983338  3BAAFFFC             subi r29,r10,0x4
+LAB_8298333c:
+  08298333C  7F85E378             or r5,r28,r28
+  082983340  849E0004             lwzu r4,0x4(r30)
+  082983344  847D0004             lwzu r3,0x4(r29)
+  082983348  4810A2B9             bl 0x82a8d600
+  08298334C  37FFFFFF             subic. r31,r31,0x1
+  082983350  4181FFEC             bgt 0x8298333c
+LAB_82983354:
+  082983354  38210080             addi r1,r1,0x80
+  082983358  48109CD0             b 0x82a8d028
 
 ; 082983360  jcopy_block_row  (jpeg-6/jutils.c:148)
   082983360  7C8B2378             or r11,r4,r4

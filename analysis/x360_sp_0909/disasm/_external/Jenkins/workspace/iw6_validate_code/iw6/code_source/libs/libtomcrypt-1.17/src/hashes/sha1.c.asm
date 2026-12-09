@@ -398,7 +398,188 @@ LAB_82a82ef8:
 ; 082A82F90  sha1_process  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtomcrypt-1.17/src/hashes/sha1.c:185)
   082A82F90  7D8802A6             mfspr r12,LR
   082A82F94  4800A041             bl 0x82a8cfd4
+  082A82F98  9421FF80             stwu r1,-0x80(r1)
+  082A82F9C  8163001C             lwz r11,0x1c(r3)
+  082A82FA0  7C7F1B78             or r31,r3,r3
+  082A82FA4  7C9C2378             or r28,r4,r4
+  082A82FA8  7CBD2B78             or r29,r5,r5
+  082A82FAC  2B0B0040             cmplwi cr6,r11,0x40
+  082A82FB0  40990010             ble cr6,0x82a82fc0
+  082A82FB4  38600010             li r3,0x10
+  082A82FB8  38210080             addi r1,r1,0x80
+  082A82FBC  4800A068             b 0x82a8d024
+LAB_82a82fc0:
+  082A82FC0  2B1D0000             cmplwi cr6,r29,0x0
+  082A82FC4  419A00A8             beq cr6,0x82a8306c
+  082A82FC8  3B600000             li r27,0x0
+LAB_82a82fcc:
+  082A82FCC  817F001C             lwz r11,0x1c(r31)
+  082A82FD0  2B0B0000             cmplwi cr6,r11,0x0
+  082A82FD4  409A002C             bne cr6,0x82a83000
+  082A82FD8  2B1D0040             cmplwi cr6,r29,0x40
+  082A82FDC  41980024             blt cr6,0x82a83000
+  082A82FE0  7F84E378             or r4,r28,r28
+  082A82FE4  7FE3FB78             or r3,r31,r31
+  082A82FE8  4BFFF9A9             bl 0x82a82990
+  082A82FEC  2F030000             cmpwi cr6,r3,0x0
+  082A82FF0  409A0080             bne cr6,0x82a83070
+  082A82FF4  3B9C0040             addi r28,r28,0x40
+  082A82FF8  3BBDFFC0             subi r29,r29,0x40
+  082A82FFC  4800005C             b 0x82a83058
+LAB_82a83000:
+  082A83000  23CB0040             subfic r30,r11,0x40
+  082A83004  7F1DF040             cmplw cr6,r29,r30
+  082A83008  40980008             bge cr6,0x82a83010
+  082A8300C  7FBEEB78             or r30,r29,r29
+LAB_82a83010:
+  082A83010  7D6BFA14             add r11,r11,r31
+  082A83014  7FC5F378             or r5,r30,r30
+  082A83018  7F84E378             or r4,r28,r28
+  082A8301C  386B0020             addi r3,r11,0x20
+  082A83020  4800A5E1             bl 0x82a8d600
+  082A83024  817F001C             lwz r11,0x1c(r31)
+  082A83028  7F9EE214             add r28,r30,r28
+  082A8302C  7D7E5A14             add r11,r30,r11
+  082A83030  7FBEE850             subf r29,r30,r29
+  082A83034  917F001C             stw r11,0x1c(r31)
+  082A83038  2B0B0040             cmplwi cr6,r11,0x40
+  082A8303C  409A0028             bne cr6,0x82a83064
+  082A83040  389F0020             addi r4,r31,0x20
+  082A83044  7FE3FB78             or r3,r31,r31
+  082A83048  4BFFF949             bl 0x82a82990
+  082A8304C  2F030000             cmpwi cr6,r3,0x0
+  082A83050  409A0020             bne cr6,0x82a83070
+  082A83054  937F001C             stw r27,0x1c(r31)
+LAB_82a83058:
+  082A83058  E97F0000             ld r11,0x0(r31)
+  082A8305C  396B0200             addi r11,r11,0x200
+  082A83060  F97F0000             std r11,0x0(r31)
+LAB_82a83064:
+  082A83064  2B1D0000             cmplwi cr6,r29,0x0
+  082A83068  409AFF64             bne cr6,0x82a82fcc
+LAB_82a8306c:
+  082A8306C  38600000             li r3,0x0
+LAB_82a83070:
+  082A83070  38210080             addi r1,r1,0x80
+  082A83074  48009FB0             b 0x82a8d024
 
 ; 082A83078  sha1_done  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtomcrypt-1.17/src/hashes/sha1.c:194)
   082A83078  7D8802A6             mfspr r12,LR
   082A8307C  48009F61             bl 0x82a8cfdc
+  082A83080  9421FF90             stwu r1,-0x70(r1)
+  082A83084  8163001C             lwz r11,0x1c(r3)
+  082A83088  7C7F1B78             or r31,r3,r3
+  082A8308C  7C9E2378             or r30,r4,r4
+  082A83090  2B0B0040             cmplwi cr6,r11,0x40
+  082A83094  41980010             blt cr6,0x82a830a4
+  082A83098  38600010             li r3,0x10
+  082A8309C  38210070             addi r1,r1,0x70
+  082A830A0  48009F8C             b 0x82a8d02c
+LAB_82a830a4:
+  082A830A4  E93F0000             ld r9,0x0(r31)
+  082A830A8  556A1838             rlwinm r10,r11,0x3,0x0,0x1c
+  082A830AC  7D6BFA14             add r11,r11,r31
+  082A830B0  7D4A4A14             add r10,r10,r9
+  082A830B4  39200080             li r9,0x80
+  082A830B8  F95F0000             std r10,0x0(r31)
+  082A830BC  3BA00000             li r29,0x0
+  082A830C0  992B0020             stb r9,0x20(r11)
+  082A830C4  817F001C             lwz r11,0x1c(r31)
+  082A830C8  396B0001             addi r11,r11,0x1
+  082A830CC  917F001C             stw r11,0x1c(r31)
+  082A830D0  2B0B0038             cmplwi cr6,r11,0x38
+  082A830D4  40990040             ble cr6,0x82a83114
+  082A830D8  2B0B0040             cmplwi cr6,r11,0x40
+  082A830DC  40980028             bge cr6,0x82a83104
+LAB_82a830e0:
+  082A830E0  817F001C             lwz r11,0x1c(r31)
+  082A830E4  7D7F5A14             add r11,r31,r11
+  082A830E8  9BAB0020             stb r29,0x20(r11)
+  082A830EC  817F001C             lwz r11,0x1c(r31)
+  082A830F0  394B0001             addi r10,r11,0x1
+  082A830F4  5549003E             rlwinm r9,r10,0x0,0x0,0x1f
+  082A830F8  915F001C             stw r10,0x1c(r31)
+  082A830FC  2B090040             cmplwi cr6,r9,0x40
+  082A83100  4198FFE0             blt cr6,0x82a830e0
+LAB_82a83104:
+  082A83104  389F0020             addi r4,r31,0x20
+  082A83108  7FE3FB78             or r3,r31,r31
+  082A8310C  4BFFF885             bl 0x82a82990
+  082A83110  93BF001C             stw r29,0x1c(r31)
+LAB_82a83114:
+  082A83114  817F001C             lwz r11,0x1c(r31)
+  082A83118  2B0B0038             cmplwi cr6,r11,0x38
+  082A8311C  40980028             bge cr6,0x82a83144
+LAB_82a83120:
+  082A83120  817F001C             lwz r11,0x1c(r31)
+  082A83124  7D7F5A14             add r11,r31,r11
+  082A83128  9BAB0020             stb r29,0x20(r11)
+  082A8312C  817F001C             lwz r11,0x1c(r31)
+  082A83130  394B0001             addi r10,r11,0x1
+  082A83134  5549003E             rlwinm r9,r10,0x0,0x0,0x1f
+  082A83138  915F001C             stw r10,0x1c(r31)
+  082A8313C  2B090038             cmplwi cr6,r9,0x38
+  082A83140  4198FFE0             blt cr6,0x82a83120
+LAB_82a83144:
+  082A83144  897F0000             lbz r11,0x0(r31)
+  082A83148  389F0020             addi r4,r31,0x20
+  082A8314C  895F0001             lbz r10,0x1(r31)
+  082A83150  7FE3FB78             or r3,r31,r31
+  082A83154  893F0002             lbz r9,0x2(r31)
+  082A83158  891F0003             lbz r8,0x3(r31)
+  082A8315C  88FF0004             lbz r7,0x4(r31)
+  082A83160  88DF0005             lbz r6,0x5(r31)
+  082A83164  88BF0006             lbz r5,0x6(r31)
+  082A83168  EBBF0000             ld r29,0x0(r31)
+  082A8316C  997F0058             stb r11,0x58(r31)
+  082A83170  995F0059             stb r10,0x59(r31)
+  082A83174  993F005A             stb r9,0x5a(r31)
+  082A83178  991F005B             stb r8,0x5b(r31)
+  082A8317C  98FF005C             stb r7,0x5c(r31)
+  082A83180  98DF005D             stb r6,0x5d(r31)
+  082A83184  98BF005E             stb r5,0x5e(r31)
+  082A83188  9BBF005F             stb r29,0x5f(r31)
+  082A8318C  4BFFF805             bl 0x82a82990
+  082A83190  895F0008             lbz r10,0x8(r31)
+  082A83194  38600000             li r3,0x0
+  082A83198  995E0000             stb r10,0x0(r30)
+  082A8319C  893F0009             lbz r9,0x9(r31)
+  082A831A0  993E0001             stb r9,0x1(r30)
+  082A831A4  891F000A             lbz r8,0xa(r31)
+  082A831A8  991E0002             stb r8,0x2(r30)
+  082A831AC  80FF0008             lwz r7,0x8(r31)
+  082A831B0  98FE0003             stb r7,0x3(r30)
+  082A831B4  88BF000C             lbz r5,0xc(r31)
+  082A831B8  98BE0004             stb r5,0x4(r30)
+  082A831BC  889F000D             lbz r4,0xd(r31)
+  082A831C0  989E0005             stb r4,0x5(r30)
+  082A831C4  897F000E             lbz r11,0xe(r31)
+  082A831C8  997E0006             stb r11,0x6(r30)
+  082A831CC  815F000C             lwz r10,0xc(r31)
+  082A831D0  995E0007             stb r10,0x7(r30)
+  082A831D4  891F0010             lbz r8,0x10(r31)
+  082A831D8  991E0008             stb r8,0x8(r30)
+  082A831DC  88FF0011             lbz r7,0x11(r31)
+  082A831E0  98FE0009             stb r7,0x9(r30)
+  082A831E4  88DF0012             lbz r6,0x12(r31)
+  082A831E8  98DE000A             stb r6,0xa(r30)
+  082A831EC  80BF0010             lwz r5,0x10(r31)
+  082A831F0  98BE000B             stb r5,0xb(r30)
+  082A831F4  897F0014             lbz r11,0x14(r31)
+  082A831F8  997E000C             stb r11,0xc(r30)
+  082A831FC  895F0015             lbz r10,0x15(r31)
+  082A83200  995E000D             stb r10,0xd(r30)
+  082A83204  893F0016             lbz r9,0x16(r31)
+  082A83208  993E000E             stb r9,0xe(r30)
+  082A8320C  811F0014             lwz r8,0x14(r31)
+  082A83210  991E000F             stb r8,0xf(r30)
+  082A83214  88DF0018             lbz r6,0x18(r31)
+  082A83218  98DE0010             stb r6,0x10(r30)
+  082A8321C  88BF0019             lbz r5,0x19(r31)
+  082A83220  98BE0011             stb r5,0x11(r30)
+  082A83224  889F001A             lbz r4,0x1a(r31)
+  082A83228  989E0012             stb r4,0x12(r30)
+  082A8322C  817F0018             lwz r11,0x18(r31)
+  082A83230  997E0013             stb r11,0x13(r30)
+  082A83234  38210070             addi r1,r1,0x70
+  082A83238  48009DF4             b 0x82a8d02c

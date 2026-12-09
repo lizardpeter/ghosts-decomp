@@ -7,43 +7,131 @@ void CopyClientPosition(undefined8 param_1,float *param_2,float *param_3,float *
 
 {
   undefined8 uVar1;
+  undefined8 uVar2;
   
   uVar1 = FUN_82c7e518();
-  if (((uint)*param_2 & 0x7f800000) != 0x7f800000) {
-    if (((uint)param_2[1] & 0x7f800000) != 0x7f800000) {
-      if (((uint)param_2[2] & 0x7f800000) != 0x7f800000) {
-        if (((uint)*param_3 & 0x7f800000) != 0x7f800000) {
-          if (((uint)param_3[1] & 0x7f800000) != 0x7f800000) {
-            if (((uint)param_3[2] & 0x7f800000) != 0x7f800000) {
-              *param_4 = *param_2;
-              param_4[1] = param_2[1];
-              param_4[2] = param_2[2];
-              *param_5 = *param_3;
-              param_5[1] = param_3[1];
-              param_5[2] = param_3[2];
-              return;
-            }
-          }
-        }
-        uVar1 = va(0xffffffff820d35d0,uVar1,(double)*param_3,(double)param_3[1],(double)param_3[2]);
-                    /* WARNING: Subroutine does not return */
-        MyAssertHandler(0xffffffff820d32b8,0x40,0,0xffffffff82001044,0xffffffff820d3588,uVar1);
-      }
+  if (((uint)*param_2 & 0x7f800000) == 0x7f800000) {
+LAB_82723efc:
+    uVar2 = va(0xffffffff820d3650,uVar1,(double)*param_2,(double)param_2[1],(double)param_2[2]);
+    MyAssertHandler(0xffffffff820d32b8,0x3f,0,0xffffffff82001044,0xffffffff820d3600,uVar2);
+  }
+  else {
+    if (((uint)param_2[1] & 0x7f800000) == 0x7f800000) goto LAB_82723efc;
+    if (((uint)param_2[2] & 0x7f800000) == 0x7f800000) goto LAB_82723efc;
+  }
+  if (((uint)*param_3 & 0x7f800000) != 0x7f800000) {
+    if (((uint)param_3[1] & 0x7f800000) != 0x7f800000) {
+      if (((uint)param_3[2] & 0x7f800000) != 0x7f800000) goto LAB_82723fe4;
     }
   }
-  uVar1 = va(0xffffffff820d3650,uVar1,(double)*param_2,(double)param_2[1],(double)param_2[2]);
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff820d32b8,0x3f,0,0xffffffff82001044,0xffffffff820d3600,uVar1);
+  uVar1 = va(0xffffffff820d35d0,uVar1,(double)*param_3,(double)param_3[1],(double)param_3[2]);
+  MyAssertHandler(0xffffffff820d32b8,0x40,0,0xffffffff82001044,0xffffffff820d3588,uVar1);
+LAB_82723fe4:
+  *param_4 = *param_2;
+  param_4[1] = param_2[1];
+  param_4[2] = param_2[2];
+  *param_5 = *param_3;
+  param_5[1] = param_3[1];
+  param_5[2] = param_3[2];
+  return;
 }
 
 
 // 082724020  G_AntiLagRewindClientPos  (game/g_weapon.cpp:72)
 
-void G_AntiLagRewindClientPos(void)
+void G_AntiLagRewindClientPos(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e500();
+  int iVar1;
+  ulonglong uVar2;
+  longlong lVar3;
+  void *_Dst;
+  char cVar4;
+  int iVar5;
+  int iVar6;
+  ulonglong uVar7;
+  longlong lVar8;
+  int iVar9;
+  char local_410 [8];
+  undefined8 local_408;
+  undefined8 local_400;
+  undefined8 local_3f8;
+  undefined4 local_3f0;
+  
+  uVar2 = ZEXT48(&stack0x00000000);
+  lVar3 = FUN_82c7e500();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff820d32b8,0x4e,0,0xffffffff82000c0c,0xffffffff820d36d8);
+  }
+  _Dst = (void *)param_2;
+  memset(_Dst,0,900);
+  if ((int)lVar3 < 1) {
+    MyAssertHandler(0xffffffff820d32b8,0x51,0,0xffffffff82000c0c,0xffffffff820d36c8);
+  }
+  if ((int)*(uint *)(DAT_840b068c + 0x10) < (int)(DAT_83a12bbc - (int)lVar3)) {
+    lVar3 = (ulonglong)DAT_83a12bbc - (ulonglong)*(uint *)(DAT_840b068c + 0x10);
+  }
+  local_408 = 0;
+  local_400 = 0;
+  local_3f8 = 0;
+  local_3f0 = 0;
+  cVar4 = SV_GetClientPositionsAtTime(lVar3,uVar2 - 0x230,uVar2 - 0x3e0,uVar2 - 0x410);
+  if (cVar4 != '\0') {
+    iVar5 = 0;
+    if (0 < DAT_83a12bb0) {
+      iVar6 = 0;
+      lVar3 = -0x7c5eab48;
+      uVar7 = param_2;
+      do {
+        if (local_410[iVar5] == '\0') {
+LAB_827241b0:
+          *(undefined1 *)((int)_Dst + iVar5 + 0x360) = 0;
+        }
+        else {
+          if ((*(int *)(iVar6 + DAT_83a12678 + 0x2e9c) != 2) ||
+             (*(int *)(iVar6 + DAT_83a12678 + 0x2e80) != 0)) goto LAB_827241b0;
+          CopyClientPosition(iVar5,lVar3,lVar3 + 0xc,uVar7,uVar7 + 0x1b0);
+          CopyClientPosition(iVar5,((uVar2 - 0x230) - param_2) + uVar7,
+                             ((uVar2 - 0x3e0) - param_2) + uVar7,lVar3,lVar3 + 0xc);
+          SV_LinkEntity(lVar3 + -0x138);
+          *(undefined1 *)((int)_Dst + iVar5 + 0x360) = 1;
+        }
+        iVar5 = iVar5 + 1;
+        iVar6 = iVar6 + 0x3600;
+        uVar7 = uVar7 + 0xc;
+        lVar3 = lVar3 + 0x280;
+      } while (iVar5 < DAT_83a12bb0);
+    }
+    iVar5 = 0;
+    if (0 < DAT_83a12bb4) {
+      lVar8 = param_2 + 0x90;
+      lVar3 = -0x7c5e8d48;
+      iVar9 = 0xc;
+      iVar6 = 0;
+      do {
+        iVar1 = iVar6 + DAT_83a126a0;
+        if ((iVar9 < 0xc) || (0x23 < iVar9)) {
+          MyAssertHandler(0xffffffff820d32b8,0x76,0,0xffffffff820d3680,iVar9,0xc,0x23);
+        }
+        if ((local_410[iVar9] == '\0') || (*(int *)(iVar1 + 0x2e80) != iVar9)) {
+          *(undefined1 *)((int)_Dst + iVar9 + 0x360) = 0;
+        }
+        else {
+          CopyClientPosition(iVar9,lVar3,lVar3 + 0xc,lVar8,lVar8 + 0x1b0);
+          CopyClientPosition(iVar9,lVar8 + ((uVar2 - 0x230) - param_2),
+                             lVar8 + ((uVar2 - 0x3e0) - param_2),lVar3,lVar3 + 0xc);
+          SV_LinkEntity(lVar3 + -0x138);
+          *(undefined1 *)((int)_Dst + iVar9 + 0x360) = 1;
+        }
+        iVar5 = iVar5 + 1;
+        iVar6 = iVar6 + 0x3100;
+        iVar9 = iVar9 + 1;
+        lVar8 = lVar8 + 0xc;
+        lVar3 = lVar3 + 0x280;
+      } while (iVar5 < DAT_83a12bb4);
+    }
+  }
+  return;
 }
 
 
@@ -56,7 +144,6 @@ void G_AntiLagRewindClientIndexPos(ulonglong param_1,undefined8 param_2)
   int iVar2;
   
   if (0x23 < (param_1 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820d32b8,0x8f,0,0xffffffff82025960,param_1,0x24);
   }
   iVar2 = (int)param_1;
@@ -84,7 +171,6 @@ void G_AntiLag_RestoreClientPos(void)
   
   iVar1 = FUN_82c7e514();
   if (iVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820d32b8,0xa2,0,0xffffffff82000c0c,0xffffffff820d36d8);
   }
   iVar4 = 0;
@@ -110,7 +196,6 @@ void G_AntiLag_RestoreClientPos(void)
     iVar4 = 0xc;
     do {
       if ((iVar4 < 0xc) || (0x23 < iVar4)) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff820d32b8,0xb4,0,0xffffffff820d3680,iVar4,0xc,0x23);
       }
       if (*(char *)(iVar4 + iVar1 + 0x360) != '\0') {
@@ -158,7 +243,6 @@ void Melee_TraceUseTargetForWeaponParms(undefined4 *param_1,float *param_2)
     if (((iVar3 != 0) && ((param_1[2] & 0x40000) == 0)) &&
        (iVar3 = BG_CalcMeleeAimPos(1,*param_1,&local_30), iVar3 != 0)) {
       if (param_2 == (float *)0x0) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff820d32b8,0x41a,0,0xffffffff82000c0c,0xffffffff820b5c90);
       }
       local_30 = local_30 - param_2[9];
@@ -179,7 +263,6 @@ void Melee_TraceUseTargetForWeaponParms(undefined4 *param_1,float *param_2)
       param_2[3] = local_2c * fVar1;
       param_2[5] = 0.0;
       param_2[4] = -(local_30 * fVar1);
-                    /* WARNING: Subroutine does not return */
       Vec3Cross(param_2 + 3,param_2,param_2 + 6);
     }
   }
@@ -189,31 +272,346 @@ void Melee_TraceUseTargetForWeaponParms(undefined4 *param_1,float *param_2)
 
 // 082724620  Melee_Trace  (game/g_weapon.cpp:1059)
 
-void Melee_Trace(void)
+void Melee_Trace(undefined8 param_1,double param_2,double param_3,undefined8 param_4,
+                ulonglong param_5,undefined8 param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
+  float fVar1;
+  float fVar2;
+  float *pfVar3;
+  undefined4 *puVar5;
+  int iVar6;
+  ulonglong uVar4;
+  uint uVar7;
+  ulonglong in_r9;
+  float *_Dst;
+  ulonglong in_r10;
+  uint uVar8;
+  undefined8 uVar9;
+  uint uVar10;
+  ulonglong uVar11;
+  float *pfVar12;
+  int *piVar13;
+  double dVar14;
+  double extraout_f1;
+  double dVar15;
+  double dVar16;
+  float local_140;
+  float local_13c;
+  float local_138;
+  float local_130;
+  float local_12c;
+  float local_128;
+  float local_120;
+  float local_11c;
+  float local_118;
+  undefined8 local_110;
+  undefined8 local_108;
+  undefined8 local_100;
+  float local_f0 [4];
+  uint local_e0;
+  short local_c8;
+  
   __savegprlr();
+  puVar5 = (undefined4 *)FUN_82c7e988();
+  _Dst = (float *)in_r9;
+  dVar16 = extraout_f1;
+  if (puVar5 == (undefined4 *)0x0) {
+    MyAssertHandler(0xffffffff820d32b8,0x434,0,0xffffffff82000c0c,0xffffffff82002714);
+  }
+  if ((param_5 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff820d32b8,0x435,0,0xffffffff82000c0c,0xffffffff820b5c90);
+  }
+  if ((in_r9 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff820d32b8,0x436,0,0xffffffff82000c0c,0xffffffff820d374c);
+  }
+  if ((in_r10 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff820d32b8,0x437,0,0xffffffff82000c0c,0xffffffff820d3740);
+  }
+  dVar15 = 1.0;
+  *_Dst = 1.0;
+  if ((0.0 < param_2) || (uVar8 = 1, 0.0 < param_3)) {
+    uVar8 = 9;
+  }
+  iVar6 = G_HasClientOrAgent(puVar5);
+  pfVar3 = (float *)param_5;
+  if (iVar6 == 0) {
+    local_140 = pfVar3[9];
+    local_13c = pfVar3[10];
+    local_138 = pfVar3[0xb];
+  }
+  else {
+    local_140 = -(*pfVar3 * 10.0 - pfVar3[9]);
+    local_13c = -(pfVar3[1] * 10.0 - pfVar3[10]);
+    local_138 = -(pfVar3[2] * 10.0 - pfVar3[0xb]);
+  }
+  uVar10 = 0;
+  pfVar12 = _Dst;
+  if (uVar8 != 0) {
+    uVar9 = 0xffffffff82207e00;
+    uVar11 = in_r9;
+    do {
+      local_130 = (float)((double)*pfVar3 * dVar16 + (double)local_140);
+      local_12c = (float)(dVar16 * (double)pfVar3[1] + (double)local_13c);
+      local_128 = (float)(dVar16 * (double)pfVar3[2] + (double)local_138);
+      if (1 < uVar8) {
+        fVar1 = (float)((double)(float)(&DAT_820d36e8)[uVar10 * 2] * param_2);
+        fVar2 = (float)((double)(float)(&DAT_820d36ec)[uVar10 * 2] * param_3);
+        local_130 = fVar2 * pfVar3[6] + pfVar3[3] * fVar1 + local_130;
+        local_12c = pfVar3[7] * fVar2 + pfVar3[4] * fVar1 + local_12c;
+        local_128 = pfVar3[8] * fVar2 + pfVar3[5] * fVar1 + local_128;
+      }
+      G_LocationalTrace(local_f0,&local_140,&local_130,*puVar5,0x280e091,0xffffffff82d0c340);
+      dVar14 = (double)local_f0[0];
+      local_120 = (float)((double)(float)((double)local_130 - (double)local_140) * dVar14 +
+                         (double)local_140);
+      local_11c = (float)((double)(float)((double)local_12c - (double)local_13c) * dVar14 +
+                         (double)local_13c);
+      local_118 = (float)((double)(float)((double)local_128 - (double)local_138) * dVar14 +
+                         (double)local_138);
+      if (uVar10 == 0) {
+        G_CheckHitTriggerDamage(puVar5,&local_140,&local_140,&local_120,param_6,8);
+        uVar4 = Trace_GetGlassHitId(local_f0);
+        if ((uVar4 & 0xffff) != 0) {
+          G_Glass_DamagePiece((uVar4 & 0xffff) - 1,*(undefined4 *)(DAT_8391e28c + 0x10),&local_120,
+                              param_5);
+        }
+        dVar14 = (double)local_f0[0];
+      }
+      if ((dVar14 == dVar15) || ((local_e0 & 0x10) != 0)) {
+        if (*(char *)(DAT_8394c40c + 0x10) != '\0') {
+          G_DebugLineWithDuration(&local_140,&local_130,0xffffffff82207dd0,1,200);
+        }
+      }
+      else {
+        uVar7 = Trace_GetEntityHitId(local_f0);
+        piVar13 = (int *)(&DAT_83a15380 + ((uVar7 & 0xffff) + (uVar7 & 0xffff) * 4) * 0x10);
+        iVar6 = G_HasClientOrAgent(piVar13);
+        pfVar12 = (float *)in_r10;
+        if (iVar6 == 0) {
+          if (*(char *)(DAT_8394c40c + 0x10) != '\0') {
+            G_DebugLineWithDuration(&local_140,&local_130,0xffffffff82207e00,1,200);
+          }
+          if (local_f0[0] <= *(float *)uVar11) {
+            memcpy((float *)uVar11,local_f0,0x34);
+            *pfVar12 = local_120;
+            pfVar12[1] = local_11c;
+            pfVar12[2] = local_118;
+          }
+        }
+        else {
+          iVar6 = G_GetEntityPlayerState(piVar13);
+          if (iVar6 == 0) {
+            MyAssertHandler(0xffffffff820d32b8,0x46b,0,0xffffffff82000c0c,0xffffffff820d3730);
+          }
+          if ((uVar10 < 5) || ((*(uint *)(iVar6 + 0x10) & 0x100) == 0)) {
+            if ((*(int *)(DAT_8394c41c + 0x10) == *piVar13) && (local_c8 != 0x13)) {
+              local_110 = 0xffffffffffffffff;
+              local_108 = 0xffffffffffffffff;
+              local_100 = 0xffffffffffffffff;
+              G_DObjCalcPose(piVar13,&local_110);
+              SV_XModelDebugBoxes(piVar13,0xffffffff82207e20,*(undefined4 *)(DAT_8394c418 + 0x10));
+              CL_AddDebugLine(&local_140,&local_130,0xffffffff82207de0,0,
+                              *(undefined4 *)(DAT_8394c418 + 0x10),1);
+              CL_AddDebugStar(&local_120,0xffffffff82207dd0,*(undefined4 *)(DAT_8394c418 + 0x10),1);
+            }
+            else if (*(char *)(DAT_8394c40c + 0x10) != '\0') {
+              if (local_c8 != 0x13) {
+                uVar9 = 0xffffffff82207de0;
+              }
+              G_DebugLineWithDuration(&local_140,&local_130,uVar9,1,200);
+            }
+            memcpy(_Dst,local_f0,0x34);
+            *pfVar12 = local_120;
+            pfVar12[1] = local_11c;
+            pfVar12[2] = local_118;
+            FUN_82c7e9d4(1);
+            __restgprlr();
+            return;
+          }
+          uVar11 = in_r9 & 0xffffffff;
+        }
+      }
+      pfVar12 = (float *)uVar11;
+      uVar10 = uVar10 + 1;
+    } while (uVar10 < uVar8);
+  }
+  FUN_82c7e9d4((double)*pfVar12 < dVar15);
+  __restgprlr();
+  return;
 }
 
 
 // 082724B78  Weapon_Melee_internal  (game/g_weapon.cpp:1176)
 
-void Weapon_Melee_internal(void)
+/* WARNING: Type propagation algorithm not settling */
+
+int * Weapon_Melee_internal
+                (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+                undefined8 param_5,ulonglong param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e508();
+  uint uVar1;
+  undefined4 *_Src;
+  int iVar5;
+  longlong lVar2;
+  int iVar6;
+  uint uVar7;
+  char *pcVar8;
+  undefined8 uVar3;
+  int iVar9;
+  int iVar10;
+  longlong lVar4;
+  int iVar11;
+  int iVar12;
+  ulonglong in_r9;
+  int *piVar13;
+  ulonglong uVar14;
+  int *piVar15;
+  undefined8 extraout_f1;
+  undefined1 auStack_130 [16];
+  undefined4 local_120;
+  undefined4 local_11c;
+  float local_118;
+  undefined1 auStack_110 [16];
+  int local_100;
+  ushort local_e8;
+  undefined1 auStack_d0 [208];
+  
+  iVar5 = FUN_82c7e508();
+  uVar3 = extraout_f1;
+  if (iVar5 == 0) {
+    MyAssertHandler(0xffffffff820d32b8,0x4ae,0,0xffffffff82000c0c,0xffffffff82002714);
+  }
+  if ((param_6 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff820d32b8,0x4af,0,0xffffffff82000c0c,0xffffffff820b5c90);
+  }
+  _Src = (undefined4 *)param_6;
+  if (_Src[0x11] == 0) {
+    MyAssertHandler(0xffffffff820d32b8,0x4b0,0,0xffffffff82000c0c,0xffffffff820b62fc);
+  }
+  lVar2 = BG_GetMeleeDamage(_Src[0xf],*(undefined1 *)(_Src + 0x10));
+  piVar13 = (int *)in_r9;
+  if ((in_r9 & 0xffffffff) != 0) {
+    *piVar13 = 0;
+  }
+  memcpy(auStack_d0,_Src,0x4c);
+  Melee_TraceUseTargetForWeaponParms(param_5,param_6);
+  iVar6 = Melee_Trace(uVar3,0,iVar5,param_6,lVar2);
+  if (iVar6 == 0) {
+    iVar6 = Melee_Trace(uVar3,param_2,param_3,iVar5,param_6,lVar2);
+  }
+  else {
+    if (local_e8 != 0x13) goto LAB_82724d24;
+    memcpy(_Src,auStack_d0,0x4c);
+    iVar6 = Melee_Trace(uVar3,param_2,param_3,iVar5,param_6,lVar2);
+  }
+  if (iVar6 == 0) {
+    return (int *)0x0;
+  }
+LAB_82724d24:
+  uVar7 = Trace_GetEntityHitId(auStack_110);
+  iVar12 = (uVar7 & 0xffff) + (uVar7 & 0xffff) * 4;
+  iVar11 = iVar12 * 0x80;
+  piVar15 = (int *)(&DAT_83a15380 + iVar12 * 0x10);
+  uVar7 = (uint)LZCOUNT(local_e8 - 0x13) >> 5;
+  iVar6 = (&DAT_83a15528)[iVar12 * 0x20];
+  pcVar8 = (char *)BG_MeleeImpactRumble(_Src[0xf],*(undefined1 *)(_Src + 0x10));
+  if (((((&DAT_83a154d8)[iVar12 * 0x20] != 0) && (pcVar8 != (char *)0x0)) && (*pcVar8 != '\0')) &&
+     (uVar3 = G_RumbleIndex(), (int)uVar3 != 0)) {
+    (&DAT_83a15482)[iVar11] = (&DAT_83a15482)[iVar11] & 0xfe;
+    G_AddEvent(piVar15,0x6a,uVar3);
+  }
+  iVar9 = G_HasClientOrAgent(piVar15);
+  uVar3 = 0x34;
+  if (iVar9 == 0) {
+    uVar3 = 0x35;
+  }
+  iVar9 = G_TempEntity(auStack_130,uVar3);
+  *(undefined4 *)(iVar9 + 0xd4) = 0;
+  *(int *)(iVar9 + 0x78) = *piVar15;
+  *(undefined4 *)(iVar9 + 0xc4) = *(undefined4 *)(iVar5 + 0xc4);
+  *(undefined4 *)(iVar9 + 200) = *(undefined4 *)(iVar5 + 200);
+  *(undefined4 *)(iVar9 + 0x9c) = 0;
+  if ((*(int *)(_Src[0x11] + 0x214) != 0) && (iVar10 = G_HasClientOrAgent(iVar5), iVar10 != 0)) {
+    uVar1 = *(uint *)(iVar9 + 0x9c);
+    *(uint *)(iVar9 + 0x9c) = uVar1 | 1;
+    if (*piVar15 == 0x7fe) {
+      *(uint *)(iVar9 + 0x9c) = uVar1 | 5;
+      *(uint *)(iVar9 + 0xd4) = local_100 >> 0x14 & 0x1f;
+    }
+  }
+  if (uVar7 != 0) {
+    *(uint *)(iVar9 + 0x9c) = *(uint *)(iVar9 + 0x9c) | 2;
+  }
+  if ((*piVar15 == 0x7fe) || ((&DAT_83a154f3)[iVar11] == '\0')) {
+    return (int *)0x0;
+  }
+  local_120 = *_Src;
+  local_11c = _Src[1];
+  local_118 = (float)_Src[2] + DAT_82d0e07c;
+  lVar4 = G_rand();
+  uVar1 = (int)lVar4 / 5 + ((int)lVar4 >> 0x1f);
+  uVar14 = (longlong)(int)uVar1 + (ulonglong)(uVar1 >> 0x1f);
+  lVar2 = (lVar4 - (uVar14 + (uVar14 & 0x3fffffff) * 4)) + lVar2;
+  if (uVar7 == 0) {
+    uVar3 = 0;
+  }
+  else {
+    uVar3 = 0x10;
+    iVar11 = G_HasClientOrAgent(piVar15);
+    if (iVar11 != 0) {
+      G_ShieldNotifyAndDamage(piVar15,iVar5,iVar5,&local_120,auStack_130,lVar2,0x10,8);
+      if ((in_r9 & 0xffffffff) == 0) {
+        return piVar15;
+      }
+      *piVar13 = iVar6 - (&DAT_83a15528)[iVar12 * 0x20];
+      return piVar15;
+    }
+  }
+  G_Damage(piVar15,iVar5,iVar5,&local_120,auStack_130,lVar2,uVar3,8);
+  iVar6 = iVar6 - (&DAT_83a15528)[iVar12 * 0x20];
+  if ((in_r9 & 0xffffffff) != 0) {
+    *piVar13 = iVar6;
+  }
+  iVar11 = G_HasClientOrAgent(piVar15);
+  if (iVar11 == 0) {
+    return piVar15;
+  }
+  iVar11 = G_GetEntityPlayerState(iVar5);
+  if (iVar11 == 0) {
+    MyAssertHandler(0xffffffff820d32b8,0x542,0,0xffffffff82000c0c,0xffffffff82000f94);
+  }
+  if (iVar6 < 1) {
+    return piVar15;
+  }
+  if (*(int *)(iVar11 + 700) == 0xd) {
+    return piVar15;
+  }
+  G_AddEvent(iVar5,0x36,0);
+  return piVar15;
 }
 
 
 // 082725038  Weapon_Melee  (game/g_weapon.cpp:1362)
 
-void Weapon_Melee(void)
+undefined8
+Weapon_Melee(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+            undefined8 param_5,undefined8 param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined8 uVar1;
+  undefined8 uVar2;
+  undefined8 in_r9;
+  undefined8 extraout_f1;
+  undefined1 auStack_3d0 [976];
+  
+  uVar1 = FUN_82c7e528();
+  uVar2 = extraout_f1;
+  G_AntiLagRewindClientPos(in_r9,auStack_3d0);
+  uVar2 = Weapon_Melee_internal(uVar2,param_2,param_3,uVar1,param_5,param_6);
+  G_AntiLag_RestoreClientPos(auStack_3d0);
+  return uVar2;
 }
 
 
@@ -242,21 +640,169 @@ void gunrandom(float *param_1,float *param_2)
 
 // 082725158  Weapon_Throw_Grenade  (game/g_weapon.cpp:1437)
 
-void Weapon_Throw_Grenade(void)
+int Weapon_Throw_Grenade(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  float fVar1;
+  float fVar2;
+  int iVar3;
+  float *pfVar4;
+  float fVar5;
+  int iVar6;
+  undefined4 uVar7;
+  int iVar8;
+  double dVar9;
+  double dVar10;
+  double dVar11;
+  int local_70;
+  int local_6c;
+  longlong local_68;
+  float local_60;
+  float local_5c;
+  float local_58;
+  
+  iVar6 = FUN_82c7e520();
+  if (iVar6 == 0) {
+    MyAssertHandler(0xffffffff820d32b8,0x5a7,0,0xffffffff82000c0c,0xffffffff82002714);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff820d32b8,0x5a8,0,0xffffffff82000c0c,0xffffffff820b5c90);
+  }
+  iVar8 = *(int *)(iVar6 + 0x160);
+  pfVar4 = (float *)param_2;
+  fVar2 = pfVar4[0x11];
+  if (iVar8 == 0) {
+    iVar8 = *(int *)(iVar6 + 0x158);
+    if (iVar8 == 0) {
+      uVar7 = *(undefined4 *)((int)fVar2 + 0x314);
+    }
+    else {
+      uVar7 = *(undefined4 *)((int)fVar2 + 0x310);
+    }
+  }
+  else {
+    uVar7 = *(undefined4 *)((int)fVar2 + 0x310);
+  }
+  BG_GetProjectileSpeed(pfVar4[0xf],*(undefined1 *)(pfVar4 + 0x10),&local_6c,&local_70);
+  iVar3 = *(int *)(iVar6 + 0x160);
+  if (iVar3 == 0) {
+    fVar2 = *(float *)(*(int *)(iVar6 + 0x158) + 0x357c);
+    fVar1 = *(float *)(*(int *)(iVar6 + 0x158) + 0x3580);
+  }
+  else {
+    fVar2 = *(float *)(iVar3 + 0x30d4);
+    fVar1 = *(float *)(iVar3 + 0x30d8);
+  }
+  if (0.0 < fVar2) {
+    local_6c = (int)((float)(longlong)local_6c * fVar2);
+  }
+  if (0.0 < fVar1) {
+    local_70 = (int)((float)(longlong)local_70 * fVar1);
+  }
+  dVar9 = (double)*pfVar4;
+  dVar11 = (double)pfVar4[1];
+  local_68 = (longlong)local_6c;
+  dVar10 = (double)local_68;
+  local_60 = (float)(dVar9 * dVar10);
+  local_5c = (float)(dVar11 * dVar10);
+  local_58 = (float)((double)pfVar4[2] * dVar10 + (double)(longlong)local_70);
+  if (*(int *)((int)pfVar4[0x11] + 0x55c) != 0) {
+    dVar10 = (double)I_rsqrt((double)(float)(dVar11 * dVar11 + (double)(float)(dVar9 * dVar9)));
+    local_68 = (longlong)*(int *)((int)pfVar4[0x11] + 0x55c);
+    local_60 = (float)local_68 * (float)(dVar9 * dVar10) + local_60;
+    local_5c = (float)(dVar11 * dVar10) * (float)local_68 + local_5c;
+  }
+  iVar6 = G_FireGrenade(iVar6,param_2 + 0x24,&local_60,pfVar4[0xf],1,uVar7);
+  fVar1 = SQRT(local_58 * local_58 + local_5c * local_5c + local_60 * local_60);
+  fVar2 = 1.0;
+  if (-fVar1 < 0.0) {
+    fVar2 = fVar1;
+  }
+  fVar2 = 1.0 / fVar2;
+  local_60 = fVar2 * local_60;
+  local_5c = local_5c * fVar2;
+  local_58 = fVar2 * local_58;
+  fVar1 = *(float *)(iVar8 + 0x30) * local_58 +
+          *(float *)(iVar8 + 0x2c) * local_5c + local_60 * *(float *)(iVar8 + 0x28);
+  fVar2 = local_60 * fVar1 + *(float *)(iVar6 + 0x24);
+  local_68 = CONCAT44(fVar2,local_68._4_4_);
+  *(float *)(iVar6 + 0x24) = fVar2;
+  fVar5 = local_5c * fVar1 + *(float *)(iVar6 + 0x28);
+  *(float *)(iVar6 + 0x28) = fVar5;
+  fVar1 = fVar1 * local_58 + *(float *)(iVar6 + 0x2c);
+  *(float *)(iVar6 + 0x2c) = fVar1;
+  if (((((uint)fVar2 & 0x7f800000) == 0x7f800000) ||
+      (local_68 = CONCAT44(fVar5,local_68._4_4_), ((uint)fVar5 & 0x7f800000) == 0x7f800000)) ||
+     (local_68 = CONCAT44(fVar1,local_68._4_4_), ((uint)fVar1 & 0x7f800000) == 0x7f800000)) {
+    MyAssertHandler(0xffffffff820d32b8,0x5d4,0,0xffffffff82000c0c,0xffffffff820d3758);
+  }
+  return iVar6;
 }
 
 
 // 082725498  Weapon_GrenadeLauncher_Fire  (game/g_weapon.cpp:1503)
 
-void Weapon_GrenadeLauncher_Fire(void)
+int Weapon_GrenadeLauncher_Fire(undefined8 param_1,undefined8 param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  float *pfVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  ulonglong uVar5;
+  int iVar6;
+  int iVar7;
+  int local_50;
+  int local_4c;
+  longlong local_48;
+  float local_40;
+  float local_3c;
+  float local_38;
+  
+  uVar5 = FUN_82c7e524();
+  if ((uVar5 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff820d32b8,0x5e7,0,0xffffffff82000c0c,0xffffffff82002714);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff820d32b8,0x5e8,0,0xffffffff82000c0c,0xffffffff820b5c90);
+  }
+  pfVar1 = (float *)param_3;
+  BG_GetProjectileSpeed(pfVar1[0xf],*(undefined1 *)(pfVar1 + 0x10),&local_4c,&local_50);
+  local_48 = (longlong)local_4c;
+  fVar2 = (float)local_48;
+  local_40 = *pfVar1 * fVar2;
+  local_3c = pfVar1[1] * fVar2;
+  local_38 = pfVar1[2] * fVar2 + (float)(longlong)local_50;
+  iVar6 = G_FireGrenade(uVar5,param_3 + 0x24,&local_40,param_2,0,0);
+  *(uint *)(iVar6 + 0x18c) = *(uint *)(iVar6 + 0x18c) | 0x100;
+  iVar7 = G_GetEntityPlayerState(uVar5);
+  if (iVar7 != 0) {
+    fVar3 = SQRT(local_38 * local_38 + local_3c * local_3c + local_40 * local_40);
+    fVar2 = 1.0;
+    if (-fVar3 < 0.0) {
+      fVar2 = fVar3;
+    }
+    fVar2 = 1.0 / fVar2;
+    local_40 = fVar2 * local_40;
+    local_3c = local_3c * fVar2;
+    local_38 = fVar2 * local_38;
+    fVar3 = *(float *)(iVar7 + 0x30) * local_38 +
+            *(float *)(iVar7 + 0x2c) * local_3c + *(float *)(iVar7 + 0x28) * local_40;
+    fVar2 = local_40 * fVar3 + *(float *)(iVar6 + 0x24);
+    local_48 = CONCAT44(fVar2,local_48._4_4_);
+    *(float *)(iVar6 + 0x24) = fVar2;
+    fVar4 = local_3c * fVar3 + *(float *)(iVar6 + 0x28);
+    *(float *)(iVar6 + 0x28) = fVar4;
+    fVar3 = fVar3 * local_38 + *(float *)(iVar6 + 0x2c);
+    *(float *)(iVar6 + 0x2c) = fVar3;
+    if (((((uint)fVar2 & 0x7f800000) != 0x7f800000) &&
+        (local_48 = CONCAT44(fVar4,local_48._4_4_), ((uint)fVar4 & 0x7f800000) != 0x7f800000)) &&
+       (local_48 = CONCAT44(fVar3,local_48._4_4_), ((uint)fVar3 & 0x7f800000) != 0x7f800000)) {
+      return iVar6;
+    }
+    MyAssertHandler(0xffffffff820d32b8,0x5fe,0,0xffffffff82000c0c,0xffffffff820d3758);
+  }
+  return iVar6;
 }
 
 
@@ -391,11 +937,12 @@ Weapon_RocketLauncher_Fire
 {
   float fVar1;
   float fVar2;
-  ulonglong uVar3;
-  undefined8 uVar4;
-  float *pfVar5;
+  int iVar3;
+  ulonglong uVar4;
+  undefined8 uVar5;
+  float *pfVar6;
   double extraout_f1;
-  double dVar6;
+  double dVar7;
   float local_80;
   float local_7c;
   float local_78;
@@ -405,27 +952,26 @@ Weapon_RocketLauncher_Fire
   float local_64;
   float local_60;
   
-  uVar3 = FUN_82c7e514();
-  if ((uVar3 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
+  uVar4 = FUN_82c7e514();
+  dVar7 = extraout_f1;
+  if ((uVar4 & 0xffffffff) == 0) {
     MyAssertHandler(0xffffffff820d32b8,0x646,0,0xffffffff82000c0c,0xffffffff82002714);
   }
   if ((param_4 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820d32b8,0x647,0,0xffffffff82000c0c,0xffffffff820b5c90);
   }
-  dVar6 = tan((double)(float)(extraout_f1 * 0.01745329238474369));
-  dVar6 = (double)((float)dVar6 * 16.0);
+  dVar7 = tan((double)(float)(dVar7 * 0.01745329238474369));
+  dVar7 = (double)((float)dVar7 * 16.0);
   gunrandom(&local_80,&local_7c);
-  pfVar5 = (float *)param_4;
-  fVar1 = (float)((double)local_80 * dVar6);
-  fVar2 = (float)((double)local_7c * dVar6);
-  local_78 = pfVar5[9];
-  local_68 = pfVar5[6] * fVar2 + pfVar5[3] * fVar1 + *pfVar5 * 16.0;
-  local_60 = pfVar5[8] * fVar2 + pfVar5[5] * fVar1 + pfVar5[2] * 16.0;
-  local_74 = pfVar5[10];
-  local_70 = pfVar5[0xb];
-  local_64 = pfVar5[7] * fVar2 + pfVar5[4] * fVar1 + pfVar5[1] * 16.0;
+  pfVar6 = (float *)param_4;
+  fVar1 = (float)((double)local_80 * dVar7);
+  fVar2 = (float)((double)local_7c * dVar7);
+  local_78 = pfVar6[9];
+  local_68 = pfVar6[6] * fVar2 + pfVar6[3] * fVar1 + *pfVar6 * 16.0;
+  local_60 = pfVar6[8] * fVar2 + pfVar6[5] * fVar1 + pfVar6[2] * 16.0;
+  local_74 = pfVar6[10];
+  local_70 = pfVar6[0xb];
+  local_64 = pfVar6[7] * fVar2 + pfVar6[4] * fVar1 + pfVar6[1] * 16.0;
   fVar2 = SQRT(local_64 * local_64 + local_60 * local_60 + local_68 * local_68);
   fVar1 = 1.0;
   if (-fVar2 < 0.0) {
@@ -435,15 +981,15 @@ Weapon_RocketLauncher_Fire
   local_68 = fVar1 * local_68;
   local_64 = fVar1 * local_64;
   local_60 = local_60 * fVar1;
-  uVar4 = G_FireRocket(uVar3,param_2,&local_78,&local_68,param_5,param_6,param_7);
+  uVar5 = G_FireRocket(uVar4,param_2,&local_78,&local_68,param_5,param_6,param_7);
+  iVar3 = DAT_83b553d0;
   if (DAT_83b553d0 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82003000,0x192,0,0xffffffff82000c0c,0xffffffff82000ce4);
   }
-  if (*(char *)(DAT_83b553d0 + 0x10) != '\0') {
-    MacrossMissiles(uVar3,param_2,param_4,&local_78,param_5,param_6,param_7);
+  if (*(char *)(iVar3 + 0x10) != '\0') {
+    MacrossMissiles(uVar4,param_2,param_4,&local_78,param_5,param_6,param_7);
   }
-  return uVar4;
+  return uVar5;
 }
 
 
@@ -476,7 +1022,6 @@ void CalcMuzzlePoints(undefined8 param_1,longlong param_2,undefined8 param_3)
   iVar7 = *(int *)(iVar4 + 0x160);
   if (iVar7 == 0) {
     if (*(int *)(iVar4 + 0x158) == 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff820d32b8,0x67e,0,0xffffffff82000c0c,0xffffffff820b4dcc);
     }
     iVar7 = *(int *)(iVar4 + 0x158);
@@ -490,7 +1035,6 @@ void CalcMuzzlePoints(undefined8 param_1,longlong param_2,undefined8 param_3)
   dVar9 = (double)fVar1;
   dVar8 = (double)fVar2;
   if (iVar7 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820d32b8,0x683,0,0xffffffff82000c0c,0xffffffff82000f94);
   }
   if ((uint)LZCOUNT(iVar5 + -1) >> 5 == 0) {
@@ -508,12 +1052,10 @@ void CalcMuzzlePoints(undefined8 param_1,longlong param_2,undefined8 param_3)
   if ((*(uint *)(iVar7 + 0x124) & 0x200000) == 0) {
     local_7c = (float)dVar9;
     if (((uint)local_7c & 0x7f800000) == 0x7f800000) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff820d32b8,0x69e,0,0xffffffff82000c0c,0xffffffff820d3840);
     }
     local_7c = (float)dVar8;
     if (((uint)local_7c & 0x7f800000) == 0x7f800000) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff820d32b8,0x69f,0,0xffffffff82000c0c,0xffffffff820d382c);
     }
     local_78 = (float)dVar9;
@@ -533,7 +1075,6 @@ void CalcMuzzlePoints(undefined8 param_1,longlong param_2,undefined8 param_3)
   }
   else {
     if (*(int *)(iVar4 + 0x218) == 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff820d32b8,0x6b5,0,0xffffffff82000c0c,0xffffffff820c5dec);
     }
     iVar5 = BG_GetWeaponType(*(undefined4 *)(iVar3 + 0x3c),*(undefined1 *)(iVar3 + 0x40));
@@ -550,13 +1091,165 @@ void CalcMuzzlePoints(undefined8 param_1,longlong param_2,undefined8 param_3)
 }
 
 
-// 082725D58  FireWeapon  (game/g_weapon.cpp:1797)
+// 082723328  FireWeapon_SendClientEvent  (game/g_weapon.cpp:1756)
 
-void FireWeapon(void)
+void FireWeapon_SendClientEvent(undefined8 param_1,longlong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  bool bVar1;
+  undefined8 uVar2;
+  int iVar3;
+  ulonglong uVar4;
+  
+  uVar2 = FUN_82c7e52c();
+  iVar3 = (int)param_3;
+  if ((iVar3 < -1) || (0x24 < iVar3)) {
+    MyAssertHandler(0xffffffff820d32b8,0x6e0,0,0xffffffff820d3308,param_3,0xffffffffffffffff,0x24);
+  }
+  uVar4 = param_2 - 0x2a;
+  if ((uVar4 & 0xffffffff) < 4) {
+    bVar1 = (int)uVar4 != 0;
+    if (param_2 == 0x2b && bVar1) {
+      if (iVar3 == -1) {
+        G_AddEvent(uVar2,0x1f,0);
+        return;
+      }
+      param_2 = 0x27;
+    }
+    else if (uVar4 == 2 && bVar1) {
+      if (iVar3 == -1) {
+        G_AddEvent(uVar2,0x23,0);
+        return;
+      }
+      param_2 = 0x28;
+    }
+    else if (bVar1) {
+      if (iVar3 == -1) {
+        G_AddEvent(uVar2,0x24,0);
+        return;
+      }
+      param_2 = 0x29;
+    }
+    else {
+      if (iVar3 == -1) {
+        G_AddEvent(uVar2,0x1e,0);
+        return;
+      }
+      param_2 = 0x26;
+    }
+  }
+  if (iVar3 == -1) {
+    param_3 = 0;
+  }
+  G_AddEvent(uVar2,param_2,param_3);
+  return;
+}
+
+
+// 082725D58  FireWeapon  (game/g_weapon.cpp:1797)
+
+void FireWeapon(undefined8 param_1,undefined8 param_2,undefined8 param_3)
+
+{
+  float fVar1;
+  int iVar4;
+  int iVar5;
+  undefined8 uVar2;
+  int iVar6;
+  undefined8 uVar3;
+  undefined8 uVar7;
+  double dVar8;
+  double dVar9;
+  double dVar10;
+  float local_498;
+  float local_494;
+  undefined1 auStack_490 [60];
+  uint local_454;
+  char local_450;
+  int local_44c;
+  undefined4 local_448;
+  undefined1 auStack_440 [1088];
+  
+  iVar4 = FUN_82c7e524();
+  iVar6 = *(int *)(iVar4 + 0x160);
+  if (iVar6 == 0) {
+    if (*(int *)(iVar4 + 0x158) == 0) {
+      MyAssertHandler(0xffffffff820d32b8,0x71b,0,0xffffffff82000c0c,0xffffffff820b4dcc);
+    }
+    iVar6 = *(int *)(iVar4 + 0x158);
+    fVar1 = *(float *)(iVar6 + 0x3304);
+  }
+  else {
+    fVar1 = *(float *)(iVar6 + 0x2fe4);
+  }
+  dVar10 = (double)fVar1;
+  if ((((*(uint *)(iVar6 + 0x124) & 0x203800) == 0) || (*(char *)(iVar4 + 0x174) == '\0')) &&
+     (local_454 = *(uint *)(iVar4 + 0xc4), (local_454 & 0xff) != 0)) {
+    local_450 = '\x01' - (*(int *)(iVar4 + 200) == 0);
+    local_44c = BG_WeaponDef(*(undefined4 *)(iVar4 + 0xc4));
+    local_448 = BG_WeaponCompleteDef(*(undefined4 *)(iVar4 + 0xc4),local_450);
+    BG_GetWeaponName(*(undefined4 *)(iVar4 + 0xc4),auStack_440,0x400);
+    Scr_AddString();
+    Scr_Notify(iVar4,DAT_83b7763c,1);
+    CalcMuzzlePoints(iVar4,auStack_490,param_2);
+    BG_GetSpreadForWeapon(iVar6,local_454,&local_498,&local_494);
+    dVar8 = (double)BG_ADSSpread(iVar6,local_454,local_450);
+    dVar9 = 0.0;
+    if (*(float *)(iVar6 + 0x424) == 0.0) {
+      fVar1 = (float)((double)(float)((double)local_494 - (double)local_498) * dVar10 +
+                     (double)local_498);
+    }
+    else {
+      fVar1 = (float)((double)(float)((double)local_494 - (double)local_498) * dVar10 +
+                     (double)local_498) * (1.0 - *(float *)(iVar6 + 0x424)) +
+              (float)((double)(float)((double)local_494 - dVar8) * dVar10 + dVar8) *
+              *(float *)(iVar6 + 0x424);
+    }
+    dVar10 = (double)fVar1;
+    uVar7 = 0xffffffffffffffff;
+    iVar5 = BG_GetWeaponType(local_454,local_450);
+    if (iVar5 == 1) {
+      BG_GetHandFromWeaponEvent(param_3);
+      uVar7 = Bullet_Fire(dVar10,iVar4);
+    }
+    else {
+      iVar5 = BG_GetWeaponType(local_454,local_450);
+      if (iVar5 == 2) {
+        Weapon_Throw_Grenade(iVar4,auStack_490);
+      }
+      else {
+        iVar5 = BG_GetWeaponType(local_454,local_450);
+        if (iVar5 == 3) {
+          iVar5 = BG_GetWeaponClass(local_454,local_450);
+          if (iVar5 == 6) {
+            if (local_450 == '\0') {
+              Weapon_GrenadeLauncher_Fire(iVar4,*(undefined4 *)(iVar4 + 0xc4),auStack_490);
+            }
+            else {
+              uVar2 = BG_GetAltWeapon(*(undefined4 *)(iVar4 + 0xc4));
+              Weapon_GrenadeLauncher_Fire(iVar4,uVar2,auStack_490);
+            }
+          }
+          else {
+            if ((((*(uint *)(iVar6 + 0x56c) & 2) == 0) && (*(int *)(iVar6 + 0x978) != 0)) &&
+               ((dVar9 < (double)(longlong)*(int *)(local_44c + 0x554) &&
+                (iVar6 = BG_WeaponDef(*(undefined4 *)(iVar4 + 0xc4),0),
+                *(char *)(iVar6 + 0x7fb) != '\0')))) {
+              DevDvar_GetFloat(0x4050000000000000,DAT_83b55394);
+            }
+            Weapon_RocketLauncher_Fire(dVar10,iVar4,*(undefined4 *)(iVar4 + 0xc4));
+          }
+        }
+        else {
+          uVar2 = BG_GetWeaponName(*(undefined4 *)(iVar4 + 0xc4),auStack_440,0x400);
+          uVar3 = BG_GetWeaponType(local_454,local_450);
+          Com_Error(1,0xffffffff820d3854,uVar3,uVar2);
+        }
+      }
+    }
+    FireWeapon_SendClientEvent(iVar4,param_3,uVar7);
+  }
+  return;
 }
 
 
@@ -565,18 +1258,57 @@ void FireWeapon(void)
 void G_UseOffHand(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined8 uVar1;
+  undefined4 *puVar2;
+  int iVar3;
+  undefined1 auStack_80 [60];
+  undefined4 local_44;
+  undefined1 local_40;
+  undefined4 local_3c;
+  undefined4 local_38;
+  
+  uVar1 = FUN_82c7e528();
+  puVar2 = (undefined4 *)G_GetEntityPlayerState();
+  if (puVar2 == (undefined4 *)0x0) {
+    MyAssertHandler(0xffffffff820d32b8,0x7b5,0,0xffffffff82000c0c,0xffffffff82000f94);
+  }
+  if (*(char *)((int)puVar2 + 0x413) == '\0') {
+    MyAssertHandler(0xffffffff820d32b8,0x7b8,0,0xffffffff82000c0c,0xffffffff820d38bc);
+  }
+  local_44 = puVar2[0x104];
+  local_40 = 0;
+  local_3c = BG_WeaponDef(puVar2[0x104],0);
+  local_38 = BG_WeaponCompleteDef(puVar2[0x104],0);
+  iVar3 = BG_GetWeaponType(local_44,local_40);
+  if (iVar3 != 2) {
+    MyAssertHandler(0xffffffff820d32b8,0x7bf,0,0xffffffff82000c0c,0xffffffff820d3878);
+  }
+  CalcMuzzlePoints(uVar1,auStack_80,*puVar2);
+  Weapon_Throw_Grenade(uVar1,auStack_80);
+  return;
 }
 
 
 // 082723460  G_ShouldPlayMeleeChargeDeathAnim  (game/g_weapon.cpp:1992)
 
-void G_ShouldPlayMeleeChargeDeathAnim(void)
+bool G_ShouldPlayMeleeChargeDeathAnim(undefined8 param_1,ulonglong param_2,int param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  bool bVar2;
+  
+  iVar1 = FUN_82c7e52c();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff820d32b8,0x7cb,0,0xffffffff82000c0c,0xffffffff82020e50);
+  }
+  if (((iVar1 == 8) && (iVar1 = G_GetEntityPlayerStateConst(param_2), iVar1 != 0)) &&
+     (*(int *)(iVar1 + 0x970) == param_3)) {
+    bVar2 = *(int *)(iVar1 + 700) == 0xd;
+  }
+  else {
+    bVar2 = false;
+  }
+  return bVar2;
 }
 
 
@@ -604,12 +1336,10 @@ void OrientMeleeVictim(undefined8 param_1,ulonglong param_2,ulonglong param_3,in
   
   puVar5 = (undefined4 *)FUN_82c7e510();
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820d32b8,0x7eb,0,0xffffffff82000c0c,0xffffffff82020e50);
   }
   iVar6 = G_GetEntityPlayerState(param_2);
   if (iVar6 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820d32b8,0x7ed,0,0xffffffff82000c0c,0xffffffff820d39bc);
   }
   if (((param_3 & 0xffffffff) == 0) || (param_4 == 0)) {
@@ -640,11 +1370,9 @@ void OrientMeleeVictim(undefined8 param_1,ulonglong param_2,ulonglong param_3,in
       else {
         bVar3 = true;
         if (0x23 < *puVar1) {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff820d32b8,0x80f,0,0xffffffff820d3978,*puVar1,0x24);
         }
         if ((&DAT_83a05b2c)[*puVar1 * 0x167] != 0) {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff820d32b8,0x812,0,0xffffffff82000c0c,0xffffffff820d3968);
         }
       }
@@ -655,7 +1383,6 @@ void OrientMeleeVictim(undefined8 param_1,ulonglong param_2,ulonglong param_3,in
       uVar12 = param_3;
       if (iVar8 != 0) {
         if (0x33 < *(uint *)(iVar8 + 4)) {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff820d32b8,0x82e,0,0xffffffff820d3920,*(uint *)(iVar8 + 4),0x34);
         }
         uVar12 = ((ulonglong)*(uint *)(iVar8 + 4) +
@@ -663,13 +1390,11 @@ void OrientMeleeVictim(undefined8 param_1,ulonglong param_2,ulonglong param_3,in
                  0x7c5eac80;
         iVar9 = *(int *)((int)uVar12 + 4);
         if ((iVar9 != 2) && (iVar9 != 0x13)) {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff820d32b8,0x831,0,0xffffffff82000c0c,0xffffffff820d38f4);
         }
         if (!bVar3) {
           iVar9 = G_GetEntityPlayerState(param_3);
           if (iVar9 == 0) {
-                    /* WARNING: Subroutine does not return */
             MyAssertHandler(0xffffffff820d32b8,0x838,0,0xffffffff82000c0c,0xffffffff820d38e8);
           }
           *(float *)(iVar9 + 0x28) = (float)dVar13;
@@ -687,7 +1412,6 @@ void OrientMeleeVictim(undefined8 param_1,ulonglong param_2,ulonglong param_3,in
       iVar6 = G_ShouldPlayMeleeChargeDeathAnim(8,param_2,*puVar2);
       if (iVar6 != 0) {
         if (puVar5 == (undefined4 *)0x0) {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff820d32b8,0x848,0,0xffffffff82000c0c,0xffffffff820b5c90);
         }
         local_70 = *puVar5;
@@ -708,8 +1432,65 @@ void OrientMeleeVictim(undefined8 param_1,ulonglong param_2,ulonglong param_3,in
 void FireWeaponMelee(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  uint uVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  longlong lVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  undefined8 uVar8;
+  undefined1 auStack_90 [12];
+  undefined1 auStack_84 [12];
+  undefined1 auStack_78 [12];
+  undefined1 auStack_6c [24];
+  undefined4 local_54;
+  undefined1 local_50;
+  undefined4 local_4c;
+  undefined4 local_48;
+  
+  iVar3 = FUN_82c7e524();
+  if (iVar3 == 0) {
+    MyAssertHandler(0xffffffff820d32b8,0x858,0,0xffffffff82000c0c,0xffffffff82002714);
+  }
+  iVar4 = G_GetEntityPlayerState(iVar3);
+  if (iVar4 == 0) {
+    MyAssertHandler(0xffffffff820d32b8,0x863,0,0xffffffff82000c0c,0xffffffff82000f94);
+  }
+  if (((*(uint *)(iVar4 + 0x124) & 0x203800) == 0) || (*(char *)(iVar3 + 0x174) == '\0')) {
+    *(undefined4 *)(iVar4 + 0x974) = 1;
+    iVar2 = DAT_82f73b98;
+    if (DAT_82f73b98 == 0) {
+      MyAssertHandler(0xffffffff82003000,0x192,0,0xffffffff82000c0c,0xffffffff82000ce4);
+    }
+    if (*(char *)(iVar2 + 0x10) == '\0') {
+      local_54 = *(undefined4 *)(iVar3 + 0xc4);
+      local_50 = 0;
+      local_4c = BG_WeaponDef(local_54,0);
+      local_48 = BG_WeaponCompleteDef(*(undefined4 *)(iVar3 + 0xc4),0);
+      G_GetPlayerViewOrigin(iVar4,auStack_6c);
+      BG_GetPlayerViewDirection(iVar4,auStack_90,auStack_84,auStack_78);
+      uVar1 = *(uint *)(iVar4 + 0x970);
+      lVar5 = 0;
+      if ((-1 < (int)uVar1) && ((int)uVar1 < 0x7ff)) {
+        lVar5 = ((ulonglong)uVar1 + ((ulonglong)uVar1 & 0x3fffffff) * 4 & 0x1ffffff) * 0x80 +
+                -0x7c5eac80;
+      }
+      uVar6 = BG_GetMeleeRange((ulonglong)uVar1,*(undefined4 *)(iVar3 + 0xc4),0);
+      uVar7 = BG_GetMeleeWidth(*(undefined4 *)(iVar3 + 0xc4),0);
+      uVar8 = BG_GetMeleeHeight(*(undefined4 *)(iVar3 + 0xc4),0);
+      uVar6 = Weapon_Melee(uVar6,uVar7,uVar8,iVar3,lVar5,auStack_90);
+      OrientMeleeVictim(auStack_90,iVar3,uVar6,0);
+    }
+    else {
+      if ((-1 < *(int *)(iVar4 + 0x970)) && (*(int *)(iVar4 + 0x970) < 0x7ff)) {
+        *(undefined4 *)(iVar4 + 0x28) = 0;
+        *(undefined4 *)(iVar4 + 0x2c) = 0;
+      }
+      PM_MeleeChargeClear(iVar4);
+    }
+  }
+  return;
 }
 
 
@@ -732,7 +1513,6 @@ G_GivePlayerWeapon(undefined8 param_1,ulonglong param_2,longlong param_3,longlon
   
   iVar2 = FUN_82c7e510();
   if (iVar2 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820d32b8,0x8a2,0,0xffffffff82000c0c,0xffffffff82000f94);
   }
   iVar3 = BG_PlayerHasWeapon(iVar2,param_2);
@@ -758,7 +1538,6 @@ G_GivePlayerWeapon(undefined8 param_1,ulonglong param_2,longlong param_3,longlon
   }
   if (DAT_83a126ac != 0) {
     uVar1 = BG_GetWeaponName(param_2,auStack_460,0x400);
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820d32b8,0x8bb,0,0xffffffff820d3a20,0xffffffff820d3a54,uVar1);
   }
   cVar7 = BG_EquipWeapon(iVar2,param_2);
@@ -768,8 +1547,8 @@ G_GivePlayerWeapon(undefined8 param_1,ulonglong param_2,longlong param_3,longlon
   }
   pcVar5 = (char *)BG_GetEquippedWeaponStateNonConst(iVar2,param_2);
   if (pcVar5 == (char *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820d32b8,0x8c4,0,0xffffffff82000c0c,0xffffffff82043264);
+    return 0;
   }
   if (((*(char *)(iVar3 + 0x814) == '\0') && (*(char *)(DAT_82f79ccc + 0x10) != '\0')) ||
      (((int)param_3 == 0 && (cVar7 = BG_WeaponIsDualWield(param_2), cVar7 != '\0')))) {
@@ -800,7 +1579,6 @@ G_GivePlayerWeapon(undefined8 param_1,ulonglong param_2,longlong param_3,longlon
     }
     iVar3 = BG_WeaponDef(*(undefined4 *)(iVar2 + 0x410),0);
     if (iVar3 == 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff820d32b8,0x8ef,0,0xffffffff82000c0c,0xffffffff820d39c8);
     }
     uVar6 = BG_GetFirstAvailableOffhand(iVar2,*(undefined4 *)(iVar3 + 0x5c));
@@ -813,6 +1591,19 @@ G_GivePlayerWeapon(undefined8 param_1,ulonglong param_2,longlong param_3,longlon
 LAB_82726b04:
   G_SetEquippedOffHand(*(undefined4 *)(iVar2 + 0x17c),*(undefined4 *)(iVar2 + 0x410));
   return 1;
+}
+
+
+// 0827277D8  G_SetupNetConstWeapons_Callback  (game/g_weapon.cpp:2374)
+
+void G_SetupNetConstWeapons_Callback(ulonglong param_1,undefined8 param_2)
+
+{
+  if (((param_1 & 0xffffffff) < 0xb9e) || (0xc8b < (param_1 & 0xffffffff))) {
+    MyAssertHandler(0xffffffff820d32b8,0x947,0,0xffffffff820d3e78,param_1,0xb9e,0xc8b);
+  }
+  G_GetWeaponForName(param_2);
+  return;
 }
 
 
@@ -843,7 +1634,6 @@ void G_SetupLevelWeaponDef(void)
 
 {
   if (DAT_82f8abc0 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820d32b8,0x96e,0,0xffffffff82001044,0xffffffff820d3ef4,
                     0xffffffff820d3f14);
   }
@@ -891,7 +1681,6 @@ void G_GetAttachmentIndices
       puVar4 = puVar4 + 1;
     }
     if (6 < *param_3) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff820d32b8,0x987,0,0xffffffff82000c0c,0xffffffff820d33b0);
     }
     if (*param_3 == 0) {
@@ -915,7 +1704,6 @@ void G_GetAttachmentIndices
         puVar4 = puVar4 + 1;
       }
       if (3 < *param_4) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff820d32b8,0x993,0,0xffffffff82000c0c,0xffffffff820d337c);
       }
       if (*param_4 == 0) {
@@ -939,7 +1727,6 @@ void G_GetAttachmentIndices
           puVar4 = puVar4 + 1;
         }
         if (8 < *param_5) {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff820d32b8,0x99f,0,0xffffffff82000c0c,0xffffffff820d3354);
         }
       }
@@ -951,11 +1738,63 @@ void G_GetAttachmentIndices
 
 // 082723748  G_GetWeaponParseBlock  (game/g_weapon.cpp:2471)
 
-void G_GetWeaponParseBlock(void)
+ulonglong G_GetWeaponParseBlock(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  undefined4 *puVar1;
+  char cVar2;
+  char *pcVar3;
+  ulonglong uVar4;
+  
+  puVar1 = (undefined4 *)FUN_82c7e524();
+  if (puVar1 == (undefined4 *)0x0) {
+    MyAssertHandler(0xffffffff820d32b8,0x9ab,0,0xffffffff82000c0c,0xffffffff820020d4);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff820d32b8,0x9ac,0,0xffffffff82000c0c,0xffffffff820020d0);
+  }
+  pcVar3 = (char *)*puVar1;
+  cVar2 = *pcVar3;
+  uVar4 = param_2;
+  if ((param_3 & 0xff) == 0) {
+    if (cVar2 == '\0') goto LAB_827238f8;
+    do {
+      if (cVar2 == '+') break;
+      *(char *)uVar4 = cVar2;
+      uVar4 = uVar4 + 1;
+      pcVar3 = pcVar3 + 1;
+      cVar2 = *pcVar3;
+    } while (cVar2 != '\0');
+  }
+  else {
+    if (cVar2 == '\0') goto LAB_827238f8;
+    do {
+      if ((cVar2 == '_') || (cVar2 == '+')) break;
+      *(char *)uVar4 = cVar2;
+      uVar4 = uVar4 + 1;
+      pcVar3 = pcVar3 + 1;
+      cVar2 = *pcVar3;
+    } while (cVar2 != '\0');
+  }
+  if ((cVar2 != '\0') &&
+     ((((cVar2 == '_' && (pcVar3[1] == 'm')) && (pcVar3[2] == 'p')) ||
+      ((pcVar3[1] == 's' && ((pcVar3[2] == 'p' || (pcVar3[2] == 'o')))))))) {
+    cVar2 = pcVar3[3];
+    if ((cVar2 == '\0') || ((cVar2 == '_' || (cVar2 == '+')))) {
+      *(undefined1 *)uVar4 = 0x5f;
+      cVar2 = pcVar3[1];
+      pcVar3 = pcVar3 + 1;
+      while (((uVar4 = uVar4 + 1, cVar2 != '\0' && (cVar2 != '_')) && (cVar2 != '+'))) {
+        *(char *)uVar4 = cVar2;
+        pcVar3 = pcVar3 + 1;
+        cVar2 = *pcVar3;
+      }
+    }
+  }
+LAB_827238f8:
+  *(undefined1 *)uVar4 = 0;
+  *puVar1 = pcVar3;
+  return param_2;
 }
 
 
@@ -1074,7 +1913,6 @@ LAB_82726e18:
           }
           if (cVar9 != '\0') {
             if (3 < (uVar12 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
               MyAssertHandler(0xffffffff820d32b8,0xa2a,0,0xffffffff82000c0c,0xffffffff820d3d0c);
             }
             uVar12 = uVar12 + 1;
@@ -1175,23 +2013,18 @@ LAB_82726e78:
     uVar12 = (((((uVar13 & 0xf) << 8 | uVar16 & 0xff) << 2 | uVar15 & 3) << 3 | uVar17 & 7) << 6 |
              uVar14 & 0x3f) << 8 | CONCAT44(local_2aa8[0],local_2aa8[0]) & 0xffffffff800000ff;
     if ((uVar17 & 7) != uVar17) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff820d32b8,0xa81,0,0xffffffff82000c0c,0xffffffff820d3b70);
     }
     if ((uVar15 & 3) != uVar15) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff820d32b8,0xa82,0,0xffffffff82000c0c,0xffffffff820d3b40);
     }
     if ((uVar16 & 0xff) != uVar16) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff820d32b8,0xa83,0,0xffffffff82000c0c,0xffffffff820d3b1c);
     }
     if ((uVar13 & 0xf) != uVar13) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff820d32b8,0xa84,0,0xffffffff82000c0c,0xffffffff820d3af4);
     }
     if ((uVar14 & 0x3f) != uVar14) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff820d32b8,0xa85,0,0xffffffff82000c0c,0xffffffff820d3ac8);
     }
   }
@@ -1245,11 +2078,58 @@ void G_RegisterWeaponForKillcamFXRemoval(undefined8 param_1,undefined8 param_2)
 
 // 0827271D0  G_WorldPointToScreenPos  (game/g_weapon.cpp:2739)
 
-void G_WorldPointToScreenPos(void)
+void G_WorldPointToScreenPos
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,float *param_4,
+               float *param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
+  float fVar1;
+  float *pfVar2;
+  double extraout_f1;
+  double dVar3;
+  double dVar4;
+  double dVar5;
+  double dVar6;
+  double dVar7;
+  float local_80;
+  float local_7c;
+  float local_78;
+  float local_70;
+  float local_6c;
+  float local_68;
+  
   FUN_82c7e520();
+  pfVar2 = (float *)FUN_82c7e984();
+  dVar6 = 0.0;
+  dVar3 = extraout_f1;
+  if (extraout_f1 <= 0.0) {
+    MyAssertHandler(0xffffffff820d32b8,0xabb,0,0xffffffff82000c0c,0xffffffff820d3d60);
+  }
+  local_80 = *param_4 - *pfVar2;
+  local_7c = param_4[1] - pfVar2[1];
+  local_78 = param_4[2] - pfVar2[2];
+  MatrixTransposeTransformVector(&local_80,param_2,&local_70);
+  if (dVar6 < (double)local_70) {
+    fVar1 = (float)(1.0 / (double)local_70);
+    dVar5 = (double)(fVar1 * local_6c);
+    dVar4 = (double)(fVar1 * local_68);
+    dVar3 = tan((double)((float)(dVar3 * 0.01745329238474369) * 0.5));
+    dVar7 = (double)(float)dVar3;
+    dVar3 = (double)(float)(dVar7 * 0.75);
+    if (dVar7 <= dVar6) {
+      MyAssertHandler(0xffffffff820d32b8,0xac6,1,0xffffffff82000c0c,0xffffffff820d3d50);
+    }
+    if (dVar3 <= dVar6) {
+      MyAssertHandler(0xffffffff820d32b8,0xac7,1,0xffffffff82000c0c,0xffffffff820d3d40);
+    }
+    *param_5 = (float)(dVar5 / dVar7) * -320.0;
+    param_5[1] = (float)(dVar4 / dVar3) * -240.0;
+    FUN_82c7e9d0(1);
+  }
+  else {
+    FUN_82c7e9d0(0);
+  }
+  return;
 }
 
 
@@ -1263,43 +2143,244 @@ void G_InitDefaultViewmodelRumbles(void)
 }
 
 
-// 082723B58  G_GetShieldTagMatrix  (game/g_weapon.cpp:2893)
+// 082723A30  G_GetShieldTagName  (game/g_weapon.cpp:2777)
 
-void G_GetShieldTagMatrix(void)
+undefined2 G_GetShieldTagName(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined2 uVar1;
+  int iVar2;
+  int iVar3;
+  
+  iVar2 = FUN_82c7e52c();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff820d32b8,0xada,0,0xffffffff82000c0c,0xffffffff820d34a8);
+  }
+  iVar3 = SV_IsAgentEntity(iVar2);
+  if (iVar3 == 0) {
+    if (*(int *)(iVar2 + 0x158) == 0) {
+      MyAssertHandler(0xffffffff820d32b8,0xae6,0,0xffffffff82000c0c,0xffffffff820d3424);
+    }
+    if ((*(uint *)(*(int *)(iVar2 + 0x158) + 0x10) & 0x100) == 0) {
+      MyAssertHandler(0xffffffff820d32b8,0xae7,0,0xffffffff82000c0c,0xffffffff820d33d8);
+    }
+    uVar1 = *(undefined2 *)(*(int *)(iVar2 + 0x158) + 0x3570);
+  }
+  else {
+    if (*(int *)(iVar2 + 0x160) == 0) {
+      MyAssertHandler(0xffffffff820d32b8,0xadf,0,0xffffffff82000c0c,0xffffffff820d3494);
+    }
+    if ((*(uint *)(*(int *)(iVar2 + 0x160) + 0x10) & 0x100) == 0) {
+      MyAssertHandler(0xffffffff820d32b8,0xae0,0,0xffffffff82000c0c,0xffffffff820d3440);
+    }
+    uVar1 = *(undefined2 *)(*(int *)(iVar2 + 0x160) + 0x30ac);
+  }
+  return uVar1;
+}
+
+
+// 082723B58  G_GetShieldTagMatrix  (game/g_weapon.cpp:2893)
+
+bool G_GetShieldTagMatrix(undefined8 param_1,undefined8 param_2)
+
+{
+  undefined4 uVar1;
+  undefined4 *puVar3;
+  undefined8 uVar2;
+  int iVar4;
+  
+  puVar3 = (undefined4 *)FUN_82c7e52c();
+  if (puVar3 == (undefined4 *)0x0) {
+    MyAssertHandler(0xffffffff820d32b8,0xb51,0,0xffffffff82000c0c,0xffffffff820d34a8);
+  }
+  uVar2 = G_GetShieldTagName(puVar3);
+  iVar4 = G_DObjGetWorldTagMatrix(puVar3,uVar2,param_2);
+  if (iVar4 == 0) {
+    uVar1 = *puVar3;
+    uVar2 = SL_ConvertToString(uVar2);
+    Com_PrintWarning(0xf,0xffffffff820d34b8,uVar2,uVar1);
+  }
+  return iVar4 != 0;
 }
 
 
 // 082727360  G_GetShieldCosOfAngleToPoint  (game/g_weapon.cpp:2917)
 
-void G_GetShieldCosOfAngleToPoint(void)
+double G_GetShieldCosOfAngleToPoint(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  float fVar1;
+  float fVar2;
+  int iVar3;
+  int iVar4;
+  char cVar5;
+  undefined8 uVar6;
+  float *pfVar7;
+  undefined8 uVar8;
+  float local_60;
+  float local_5c;
+  float local_58;
+  float local_3c;
+  float local_38;
+  float local_34;
+  
+  iVar3 = FUN_82c7e528();
+  if (iVar3 == 0) {
+    MyAssertHandler(0xffffffff820d32b8,0xb6d,0,0xffffffff82000c0c,0xffffffff820d34a8);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff820d32b8,0xb6e,0,0xffffffff82000c0c,0xffffffff820b2d48);
+  }
+  iVar4 = SV_IsAgentEntity(iVar3);
+  if (iVar4 == 0) {
+    if (*(int *)(iVar3 + 0x158) == 0) {
+      MyAssertHandler(0xffffffff820d32b8,0xb7b,0,0xffffffff82000c0c,0xffffffff820d3424);
+    }
+    if ((*(uint *)(*(int *)(iVar3 + 0x158) + 0x10) & 0x100) != 0) goto LAB_82727480;
+    uVar6 = 0xb7c;
+    uVar8 = 0xffffffff820d33d8;
+  }
+  else {
+    if (*(int *)(iVar3 + 0x160) == 0) {
+      MyAssertHandler(0xffffffff820d32b8,0xb75,0,0xffffffff82000c0c,0xffffffff820d3494);
+    }
+    if ((*(uint *)(*(int *)(iVar3 + 0x160) + 0x10) & 0x100) != 0) goto LAB_82727480;
+    uVar6 = 0xb76;
+    uVar8 = 0xffffffff820d3440;
+  }
+  MyAssertHandler(0xffffffff820d32b8,uVar6,0,0xffffffff82000c0c,uVar8);
+LAB_82727480:
+  cVar5 = G_GetShieldTagMatrix(iVar3,&local_60);
+  if (cVar5 == '\0') {
+    fVar1 = -1.0;
+  }
+  else {
+    pfVar7 = (float *)param_2;
+    local_3c = *pfVar7 - local_3c;
+    local_34 = pfVar7[2] - local_34;
+    local_38 = pfVar7[1] - local_38;
+    fVar2 = SQRT(local_38 * local_38 + local_34 * local_34 + local_3c * local_3c);
+    fVar1 = 1.0;
+    if (-fVar2 < 0.0) {
+      fVar1 = fVar2;
+    }
+    fVar1 = 1.0 / fVar1;
+    fVar1 = local_58 * local_34 * fVar1 + local_60 * fVar1 * local_3c + local_5c * fVar1 * local_38;
+  }
+  return (double)fVar1;
+}
+
+
+// 082727520  G_GetShieldTagNormal  (game/g_weapon.cpp:2989)
+
+void G_GetShieldTagNormal(undefined8 param_1,ulonglong param_2)
+
+{
+  undefined4 *puVar1;
+  int iVar2;
+  char cVar3;
+  undefined4 local_60;
+  undefined4 local_5c;
+  undefined4 local_58;
+  
+  iVar2 = FUN_82c7e528();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff820d32b8,0xbb2,0,0xffffffff82000c0c,0xffffffff820d34a8);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff820d32b8,0xbb3,0,0xffffffff82000c0c,0xffffffff820d3e50);
+  }
+  if ((*(int *)(iVar2 + 0x158) != 0) && ((*(uint *)(*(int *)(iVar2 + 0x158) + 0x10) & 0x100) == 0))
+  {
+    MyAssertHandler(0xffffffff820d32b8,0xbb5,0,0xffffffff82000c0c,0xffffffff820d3de8);
+  }
+  if ((*(int *)(iVar2 + 0x160) != 0) && ((*(uint *)(*(int *)(iVar2 + 0x160) + 0x10) & 0x100) == 0))
+  {
+    MyAssertHandler(0xffffffff820d32b8,2999,0,0xffffffff82000c0c,0xffffffff820d3d78);
+  }
+  cVar3 = G_GetShieldTagMatrix(iVar2,&local_60);
+  puVar1 = (undefined4 *)param_2;
+  if (cVar3 == '\0') {
+    *puVar1 = 0;
+    puVar1[1] = 0;
+    puVar1[2] = 0x3f800000;
+  }
+  else {
+    *puVar1 = local_60;
+    puVar1[1] = local_5c;
+    puVar1[2] = local_58;
+  }
+  return;
 }
 
 
 // 082723BF8  G_TakePlayerWeapon  (game/g_weapon.cpp:3014)
 
-void G_TakePlayerWeapon(void)
+void G_TakePlayerWeapon(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int iVar1;
+  int iVar2;
+  longlong lVar3;
+  undefined1 auStack_430 [1072];
+  
+  iVar1 = FUN_82c7e524();
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff820d32b8,0xbcb,0,0xffffffff82000c0c,0xffffffff82000f94);
+  }
+  lVar3 = ((ulonglong)*(uint *)(iVar1 + 0x17c) +
+           ((ulonglong)*(uint *)(iVar1 + 0x17c) & 0x3fffffff) * 4 & 0x1ffffff) * 0x80 + -0x7c5eac80;
+  iVar2 = G_HasClientOrAgent(lVar3);
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff820d32b8,0xbd1,0,0xffffffff82000c0c,0xffffffff820d34e8);
+  }
+  BG_GetWeaponName(param_2,auStack_430,0x400);
+  Scr_AddString();
+  Scr_Notify(lVar3,DAT_83b77640,1);
+  BG_TakePlayerWeapon(iVar1,param_2);
+  return;
 }
 
 
 // 082727660  G_GetShieldBlastDamageProtection  (game/g_weapon.cpp:3042)
 
-void G_GetShieldBlastDamageProtection(void)
+double G_GetShieldBlastDamageProtection(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int iVar1;
+  int iVar2;
+  double dVar3;
+  
+  iVar1 = FUN_82c7e524();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff820d32b8,0xbed,0,0xffffffff82000c0c,0xffffffff820d3e68);
+  }
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff820d32b8,0xbee,0,0xffffffff82000c0c,0xffffffff82002714);
+  }
+  if ((*(int *)(iVar1 + 0x158) != 0) || (*(int *)(iVar1 + 0x160) != 0)) {
+    iVar2 = G_GetEntityPlayerState(iVar1);
+    if (iVar2 == 0) {
+      MyAssertHandler(0xffffffff820d32b8,0xbfa,0,0xffffffff82000c0c,0xffffffff82000f94);
+    }
+    if ((*(uint *)(iVar2 + 0x10) & 0x100) != 0) {
+      dVar3 = (double)G_GetShieldCosOfAngleToPoint(iVar1,param_2);
+      if (0.9660000205039978 < dVar3) {
+        return (double)*(float *)(DAT_8394c39c + 0x10);
+      }
+      if (0.8659999966621399 < dVar3) {
+        return (double)*(float *)(DAT_8394c398 + 0x10);
+      }
+      if (0.5 < dVar3) {
+        return (double)*(float *)(DAT_8394c394 + 0x10);
+      }
+      if (dVar3 <= 0.0) {
+        return 0.0;
+      }
+      return (double)*(float *)(DAT_8394c390 + 0x10);
+    }
+  }
+  return 0.0;
 }
 
 
@@ -1311,7 +2392,6 @@ void G_AddShieldSplashDamageEvent(double param_1,double param_2,double param_3,u
   ulonglong uVar1;
   
   if ((param_4 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820d32b8,0xc1c,0,0xffffffff82000c0c,0xffffffff82002714);
   }
   uVar1 = (longlong)(param_1 * param_2) & 0xffffffff;
@@ -1333,14 +2413,16 @@ undefined4 G_PlayerTurretWeapon(int param_1)
 {
   int iVar1;
   
+  iVar1 = 0x7ff;
   if ((*(uint *)(param_1 + 0x124) & 0x3800) == 0) {
     if ((*(uint *)(param_1 + 0x10) & 0x200000) == 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff820d32b8,0xc47,0,0xffffffff82000c0c,0xffffffff820d3564);
     }
-    iVar1 = *(int *)(param_1 + 0x54);
-    if (iVar1 == 0x7ff) {
-      return 0;
+    else {
+      iVar1 = *(int *)(param_1 + 0x54);
+      if (iVar1 == 0x7ff) {
+        return 0;
+      }
     }
   }
   else {

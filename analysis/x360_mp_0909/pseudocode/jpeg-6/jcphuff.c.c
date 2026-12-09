@@ -291,18 +291,95 @@ void emit_buffered_bits(undefined8 param_1,longlong param_2,undefined8 param_3)
 void emit_eobrun(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  ulonglong uVar2;
+  int iVar3;
+  int iVar4;
+  ulonglong uVar5;
+  
+  iVar3 = FUN_82c7e52c();
+  if (*(int *)(iVar3 + 0x38) != 0) {
+    iVar4 = *(int *)(iVar3 + 0x38) >> 1;
+    uVar5 = 0;
+    if (iVar4 != 0) {
+      do {
+        iVar4 = iVar4 >> 1;
+        uVar5 = uVar5 + 1;
+      } while (iVar4 != 0);
+      if (0xe < (int)uVar5) {
+        *(undefined4 *)(**(int **)(iVar3 + 0x20) + 0x14) = 0x28;
+        (**(code **)**(undefined4 **)(iVar3 + 0x20))();
+      }
+    }
+    uVar2 = uVar5 & 0xfffffff;
+    if (*(char *)(iVar3 + 0xc) == '\0') {
+      iVar4 = *(int *)((*(int *)(iVar3 + 0x34) + 0x13) * 4 + iVar3);
+      emit_bits(iVar3,*(undefined4 *)((int)(uVar2 << 6) + iVar4),
+                *(undefined1 *)(iVar4 + (int)(uVar2 << 4) + 0x400));
+    }
+    else {
+      iVar1 = (int)(uVar2 << 6);
+      iVar4 = *(int *)((*(int *)(iVar3 + 0x34) + 0x17) * 4 + iVar3);
+      *(int *)(iVar4 + iVar1) = *(int *)(iVar4 + iVar1) + 1;
+    }
+    if ((int)uVar5 != 0) {
+      emit_bits(iVar3,*(undefined4 *)(iVar3 + 0x38),uVar5);
+    }
+    *(undefined4 *)(iVar3 + 0x38) = 0;
+    emit_buffered_bits(iVar3,*(undefined4 *)(iVar3 + 0x40),*(undefined4 *)(iVar3 + 0x3c));
+    *(undefined4 *)(iVar3 + 0x3c) = 0;
+  }
+  return;
 }
 
 
 // 082B09180  emit_restart  (jpeg-6/jcphuff.c:348)
 
-void emit_restart(void)
+void emit_restart(undefined8 param_1,char param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  undefined4 *puVar2;
+  longlong lVar3;
+  int iVar4;
+  
+  iVar1 = FUN_82c7e52c();
+  emit_eobrun();
+  if (*(char *)(iVar1 + 0xc) == '\0') {
+    emit_bits(iVar1,0x7f,7);
+    *(undefined4 *)(iVar1 + 0x18) = 0;
+    *(undefined4 *)(iVar1 + 0x1c) = 0;
+    **(undefined1 **)(iVar1 + 0x10) = 0xff;
+    lVar3 = (ulonglong)*(uint *)(iVar1 + 0x14) - 1;
+    *(int *)(iVar1 + 0x10) = *(int *)(iVar1 + 0x10) + 1;
+    *(int *)(iVar1 + 0x14) = (int)lVar3;
+    if (lVar3 == 0) {
+      dump_buffer(iVar1);
+    }
+    **(char **)(iVar1 + 0x10) = param_2 + -0x30;
+    lVar3 = (ulonglong)*(uint *)(iVar1 + 0x14) - 1;
+    *(int *)(iVar1 + 0x14) = (int)lVar3;
+    *(int *)(iVar1 + 0x10) = *(int *)(iVar1 + 0x10) + 1;
+    if (lVar3 == 0) {
+      dump_buffer(iVar1);
+    }
+  }
+  if (*(int *)(*(int *)(iVar1 + 0x20) + 0x134) == 0) {
+    iVar4 = 0;
+    if (0 < *(int *)(*(int *)(iVar1 + 0x20) + 0xec)) {
+      puVar2 = (undefined4 *)(iVar1 + 0x20);
+      do {
+        puVar2 = puVar2 + 1;
+        *puVar2 = 0;
+        iVar4 = iVar4 + 1;
+      } while (iVar4 < *(int *)(*(int *)(iVar1 + 0x20) + 0xec));
+    }
+  }
+  else {
+    *(undefined4 *)(iVar1 + 0x38) = 0;
+    *(undefined4 *)(iVar1 + 0x3c) = 0;
+  }
+  return;
 }
 
 
@@ -507,21 +584,178 @@ undefined8 encode_mcu_AC_first(undefined8 param_1,int *param_2)
 
 // 082B096F0  encode_mcu_DC_refine  (jpeg-6/jcphuff.c:572)
 
-void encode_mcu_DC_refine(void)
+undefined8 encode_mcu_DC_refine(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int iVar1;
+  undefined4 uVar2;
+  int iVar3;
+  int iVar4;
+  
+  iVar3 = FUN_82c7e524();
+  iVar1 = *(int *)(iVar3 + 0x164);
+  uVar2 = *(undefined4 *)(iVar3 + 0x140);
+  *(undefined4 *)(iVar1 + 0x10) = **(undefined4 **)(iVar3 + 0x20);
+  *(undefined4 *)(iVar1 + 0x14) = *(undefined4 *)(*(int *)(iVar3 + 0x20) + 4);
+  if ((*(int *)(iVar3 + 0xc4) != 0) && (*(int *)(iVar1 + 0x44) == 0)) {
+    emit_restart(iVar1,*(undefined4 *)(iVar1 + 0x48));
+  }
+  iVar4 = 0;
+  if (0 < *(int *)(iVar3 + 0x108)) {
+    param_2 = param_2 + -4;
+    do {
+      param_2 = param_2 + 4;
+      emit_bits(iVar1,(short)((int)*(short *)*(undefined4 *)param_2 >> ((int)(short)uVar2 & 0x3fU)),
+                1);
+      iVar4 = iVar4 + 1;
+    } while (iVar4 < *(int *)(iVar3 + 0x108));
+  }
+  **(undefined4 **)(iVar3 + 0x20) = *(undefined4 *)(iVar1 + 0x10);
+  *(undefined4 *)(*(int *)(iVar3 + 0x20) + 4) = *(undefined4 *)(iVar1 + 0x14);
+  if (*(int *)(iVar3 + 0xc4) != 0) {
+    if (*(int *)(iVar1 + 0x44) == 0) {
+      *(int *)(iVar1 + 0x44) = *(int *)(iVar3 + 0xc4);
+      *(uint *)(iVar1 + 0x48) = *(int *)(iVar1 + 0x48) + 1U & 7;
+    }
+    *(int *)(iVar1 + 0x44) = *(int *)(iVar1 + 0x44) + -1;
+  }
+  return 1;
 }
 
 
 // 082B097F0  encode_mcu_AC_refine  (jpeg-6/jcphuff.c:619)
 
-void encode_mcu_AC_refine(void)
+undefined8 encode_mcu_AC_refine(undefined8 param_1,int *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e508();
+  short sVar1;
+  int iVar2;
+  uint uVar3;
+  uint uVar4;
+  int iVar5;
+  int iVar6;
+  int iVar7;
+  ulonglong uVar8;
+  ulonglong uVar9;
+  int iVar10;
+  uint uVar11;
+  longlong lVar12;
+  int iVar13;
+  ulonglong uVar14;
+  int iVar16;
+  int iVar17;
+  int iVar18;
+  int aiStack_170 [92];
+  int iVar15;
+  
+  iVar7 = FUN_82c7e508();
+  iVar2 = *(int *)(iVar7 + 0x164);
+  uVar11 = *(uint *)(iVar7 + 0x138);
+  uVar3 = *(uint *)(iVar7 + 0x140);
+  *(undefined4 *)(iVar2 + 0x10) = **(undefined4 **)(iVar7 + 0x20);
+  *(undefined4 *)(iVar2 + 0x14) = *(undefined4 *)(*(int *)(iVar7 + 0x20) + 4);
+  if ((*(int *)(iVar7 + 0xc4) != 0) && (*(int *)(iVar2 + 0x44) == 0)) {
+    emit_restart(iVar2,*(undefined4 *)(iVar2 + 0x48));
+  }
+  uVar4 = *(uint *)(iVar7 + 0x134);
+  uVar9 = (ulonglong)uVar4;
+  iVar13 = *param_2;
+  uVar14 = 0;
+  iVar15 = 0;
+  if ((int)uVar4 <= (int)uVar11) {
+    iVar10 = uVar4 << 2;
+    lVar12 = (uVar11 - uVar9) + 1;
+    uVar8 = uVar9;
+    do {
+      sVar1 = *(short *)(*(int *)((int)&DAT_8226bbd0 + iVar10) * 2 + iVar13);
+      iVar15 = (int)sVar1;
+      if (sVar1 < 0) {
+        iVar15 = -(int)sVar1;
+      }
+      iVar15 = iVar15 >> (uVar3 & 0x3f);
+      *(int *)((int)aiStack_170 + iVar10) = iVar15;
+      if (iVar15 == 1) {
+        uVar14 = uVar8;
+      }
+      iVar15 = (int)uVar14;
+      uVar8 = uVar8 + 1;
+      iVar10 = iVar10 + 4;
+      lVar12 = lVar12 + -1;
+    } while (lVar12 != 0);
+  }
+  iVar18 = 0;
+  iVar17 = 0;
+  iVar10 = *(int *)(iVar2 + 0x40) + *(int *)(iVar2 + 0x3c);
+  if ((int)uVar4 <= (int)uVar11) {
+    iVar16 = uVar4 << 2;
+    do {
+      iVar5 = *(int *)((int)aiStack_170 + iVar16);
+      if (iVar5 == 0) {
+        iVar18 = iVar18 + 1;
+      }
+      else {
+        while ((0xf < iVar18 && ((int)uVar9 <= iVar15))) {
+          emit_eobrun(iVar2);
+          if (*(char *)(iVar2 + 0xc) == '\0') {
+            iVar6 = *(int *)((*(int *)(iVar2 + 0x34) + 0x13) * 4 + iVar2);
+            emit_bits(iVar2,*(undefined4 *)(iVar6 + 0x3c0),*(undefined1 *)(iVar6 + 0x4f0));
+          }
+          else {
+            iVar6 = *(int *)((*(int *)(iVar2 + 0x34) + 0x17) * 4 + iVar2);
+            *(int *)(iVar6 + 0x3c0) = *(int *)(iVar6 + 0x3c0) + 1;
+          }
+          iVar18 = iVar18 + -0x10;
+          emit_buffered_bits(iVar2,iVar10,iVar17);
+          iVar17 = 0;
+          iVar10 = *(int *)(iVar2 + 0x40);
+        }
+        if (iVar5 < 2) {
+          emit_eobrun(iVar2);
+          iVar18 = iVar18 * 0x10 + 1;
+          if (*(char *)(iVar2 + 0xc) == '\0') {
+            iVar5 = *(int *)((*(int *)(iVar2 + 0x34) + 0x13) * 4 + iVar2);
+            emit_bits(iVar2,*(undefined4 *)(iVar18 * 4 + iVar5),
+                      *(undefined1 *)(iVar5 + iVar18 + 0x400));
+          }
+          else {
+            iVar5 = *(int *)((*(int *)(iVar2 + 0x34) + 0x17) * 4 + iVar2);
+            *(int *)(iVar5 + iVar18 * 4) = *(int *)(iVar5 + iVar18 * 4) + 1;
+          }
+          emit_bits(iVar2,((longlong)*(short *)(*(int *)((int)&DAT_8226bbd0 + iVar16) * 2 + iVar13)
+                          & 0xffffffffU) >> 0x1f ^ 1,1);
+          emit_buffered_bits(iVar2,iVar10,iVar17);
+          iVar17 = 0;
+          iVar18 = 0;
+          iVar10 = *(int *)(iVar2 + 0x40);
+        }
+        else {
+          *(byte *)(iVar10 + iVar17) = (byte)iVar5 & 1;
+          iVar17 = iVar17 + 1;
+        }
+      }
+      uVar9 = uVar9 + 1;
+      iVar16 = iVar16 + 4;
+    } while ((int)uVar9 <= (int)uVar11);
+    if ((0 < iVar18) || (iVar17 != 0)) {
+      iVar13 = *(int *)(iVar2 + 0x38) + 1;
+      uVar11 = *(int *)(iVar2 + 0x3c) + iVar17;
+      *(int *)(iVar2 + 0x38) = iVar13;
+      *(uint *)(iVar2 + 0x3c) = uVar11;
+      if ((iVar13 == 0x7fff) || (0x3a9 < uVar11)) {
+        emit_eobrun(iVar2);
+      }
+    }
+  }
+  **(undefined4 **)(iVar7 + 0x20) = *(undefined4 *)(iVar2 + 0x10);
+  *(undefined4 *)(*(int *)(iVar7 + 0x20) + 4) = *(undefined4 *)(iVar2 + 0x14);
+  if (*(int *)(iVar7 + 0xc4) != 0) {
+    if (*(int *)(iVar2 + 0x44) == 0) {
+      *(int *)(iVar2 + 0x44) = *(int *)(iVar7 + 0xc4);
+      *(uint *)(iVar2 + 0x48) = *(int *)(iVar2 + 0x48) + 1U & 7;
+    }
+    *(int *)(iVar2 + 0x44) = *(int *)(iVar2 + 0x44) + -1;
+  }
+  return 1;
 }
 
 

@@ -7,8 +7,59 @@ BOOL GetDiskFreeSpaceExA(LPCSTR lpDirectoryName,PULARGE_INTEGER lpFreeBytesAvail
                         PULARGE_INTEGER lpTotalNumberOfFreeBytes)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528(lpDirectoryName,lpFreeBytesAvailableToCaller,lpTotalNumberOfBytes,
-               lpTotalNumberOfFreeBytes);
+  ulonglong uVar1;
+  undefined8 uVar2;
+  int iVar3;
+  DWORD DVar4;
+  ulonglong uVar5;
+  ulonglong uVar6;
+  ulonglong uVar7;
+  undefined4 local_70 [2];
+  undefined1 auStack_68 [8];
+  undefined1 auStack_60 [8];
+  undefined4 local_58;
+  undefined1 *local_54;
+  undefined4 local_50;
+  longlong local_40;
+  longlong local_38;
+  int local_30;
+  int local_2c;
+  
+  uVar7 = (ulonglong)(int)lpTotalNumberOfFreeBytes;
+  uVar6 = (ulonglong)(int)lpTotalNumberOfBytes;
+  uVar5 = (ulonglong)(int)lpFreeBytesAvailableToCaller;
+  uVar2 = FUN_82c7e528(lpDirectoryName);
+  RtlInitAnsiString(auStack_68,uVar2);
+  local_54 = auStack_68;
+  local_58 = 0xfffffffd;
+  local_50 = 0x40;
+  iVar3 = NtOpenFile(local_70,0x100001,&local_58,auStack_60,3,0x800021);
+  if (iVar3 < 0) {
+    RtlSetLastNTError();
+    DVar4 = GetLastError();
+    if (DVar4 == 2) {
+      SetLastError(3);
+    }
+  }
+  else {
+    uVar2 = NtQueryVolumeInformationFile(local_70[0],auStack_60,&local_40,0x18,3);
+    NtClose(local_70[0]);
+    if (-1 < (int)uVar2) {
+      uVar1 = (longlong)local_30 * (longlong)local_2c & 0xffffffff;
+      local_38 = local_38 * uVar1;
+      if ((uVar5 & 0xffffffff) != 0) {
+        *(longlong *)uVar5 = local_38;
+      }
+      if ((uVar6 & 0xffffffff) != 0) {
+        *(longlong *)uVar6 = local_40 * uVar1;
+      }
+      if ((uVar7 & 0xffffffff) != 0) {
+        *(longlong *)uVar7 = local_38;
+      }
+      return 1;
+    }
+    RtlSetLastNTError(uVar2);
+  }
+  return 0;
 }
 

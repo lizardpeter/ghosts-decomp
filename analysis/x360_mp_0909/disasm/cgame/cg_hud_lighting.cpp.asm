@@ -506,13 +506,247 @@ LAB_82333a78:
   082CAE264  7D8803A6             mtspr LR,r12
   082CAE268  4E800020             blr
 
+; 082333AA8  CG_HudLighting_ArchiveState  (cgame/cg_hud_lighting.cpp:213)
+  082333AA8  7D8802A6             mfspr r12,LR
+  082333AAC  9181FFF8             stw r12,-0x8(r1)
+  082333AB0  FBC1FFE8             std r30,-0x18(r1)
+  082333AB4  FBE1FFF0             std r31,-0x10(r1)
+  082333AB8  9421FF90             stwu r1,-0x70(r1)
+  082333ABC  7C9F2378             or r31,r4,r4
+  082333AC0  38A40004             addi r5,r4,0x4
+  082333AC4  38800004             li r4,0x4
+  082333AC8  7C7E1B78             or r30,r3,r3
+  082333ACC  4BFECE3D             bl 0x82320908
+  082333AD0  7FC3F378             or r3,r30,r30
+  082333AD4  38BF0008             addi r5,r31,0x8
+  082333AD8  38800004             li r4,0x4
+  082333ADC  4BFECE2D             bl 0x82320908
+  082333AE0  7FC3F378             or r3,r30,r30
+  082333AE4  38BF000C             addi r5,r31,0xc
+  082333AE8  38800004             li r4,0x4
+  082333AEC  4BFECE1D             bl 0x82320908
+  082333AF0  7FC3F378             or r3,r30,r30
+  082333AF4  38BF0010             addi r5,r31,0x10
+  082333AF8  3880000C             li r4,0xc
+  082333AFC  4BFECE0D             bl 0x82320908
+  082333B00  7FC3F378             or r3,r30,r30
+  082333B04  38BF001C             addi r5,r31,0x1c
+  082333B08  3880000C             li r4,0xc
+  082333B0C  4BFECDFD             bl 0x82320908
+  082333B10  7FC3F378             or r3,r30,r30
+  082333B14  38BF0028             addi r5,r31,0x28
+  082333B18  3880000C             li r4,0xc
+  082333B1C  4BFECDED             bl 0x82320908
+  082333B20  7FC3F378             or r3,r30,r30
+  082333B24  38BF0034             addi r5,r31,0x34
+  082333B28  38800004             li r4,0x4
+  082333B2C  4BFECDDD             bl 0x82320908
+  082333B30  38BF0038             addi r5,r31,0x38
+  082333B34  38800004             li r4,0x4
+  082333B38  7FC3F378             or r3,r30,r30
+  082333B3C  4BFECDCD             bl 0x82320908
+  082333B40  38210070             addi r1,r1,0x70
+  082333B44  8181FFF8             lwz r12,-0x8(r1)
+  082333B48  7D8803A6             mtspr LR,r12
+  082333B4C  EBC1FFE8             ld r30,-0x18(r1)
+  082333B50  EBE1FFF0             ld r31,-0x10(r1)
+  082333B54  4E800020             blr
+
 ; 082333E30  CG_HudLighting_CalcLight  (cgame/cg_hud_lighting.cpp:232)
   082333E30  7D8802A6             mfspr r12,LR
   082333E34  4894A6ED             bl 0x82c7e520
+  082333E38  DBC1FFB8             stfd f30,-0x48(r1)
+  082333E3C  DBE1FFC0             stfd f31,-0x40(r1)
+  082333E40  9421FF50             stwu r1,-0xb0(r1)
+  082333E44  89680000             lbz r11,0x0(r8)
+  082333E48  7C7D1B78             or r29,r3,r3
+  082333E4C  7C9B2378             or r27,r4,r4
+  082333E50  7CBA2B78             or r26,r5,r5
+  082333E54  7CDC3378             or r28,r6,r6
+  082333E58  7D1F4378             or r31,r8,r8
+  082333E5C  2B0B0000             cmplwi cr6,r11,0x0
+  082333E60  419A0160             beq cr6,0x82333fc0
+  082333E64  3BC80010             addi r30,r8,0x10
+  082333E68  38A10050             addi r5,r1,0x50
+  082333E6C  7FC4F378             or r4,r30,r30
+  082333E70  7CE33B78             or r3,r7,r7
+  082333E74  485C6D6D             bl 0x828fabe0
+  082333E78  C1A10058             lfs f13,0x58(r1)
+  082333E7C  ED4D0372             fmuls f10,f13,f13
+  082333E80  C1810054             lfs f12,0x54(r1)
+  082333E84  C1610050             lfs f11,0x50(r1)
+  082333E88  3D608200             lis r11,-0x7e00
+  082333E8C  396B1214             addi r11,r11,0x1214
+  082333E90  C00B0000             lfs f0,0x0(r11)
+  082333E94  FCC00090             fmr f6,f0
+  082333E98  ED2C533A             fmadds f9,f12,f12,f10
+  082333E9C  897F0000             lbz r11,0x0(r31)
+  082333EA0  ED0B4AFA             fmadds f8,f11,f11,f9
+  082333EA4  2B0B0002             cmplwi cr6,r11,0x2
+  082333EA8  ECE0402C             fsqrts f7,f8
+  082333EAC  FCA03850             fneg f5,f7
+  082333EB0  FC85382E             fsel f4,f5,f0,f7
+  082333EB4  EC602024             fdivs f3,f0,f4
+  082333EB8  ECA302F2             fmuls f5,f3,f11
+  082333EBC  EC830332             fmuls f4,f3,f12
+  082333EC0  EC630372             fmuls f3,f3,f13
+  082333EC4  419A000C             beq cr6,0x82333ed0
+  082333EC8  2B0B0003             cmplwi cr6,r11,0x3
+  082333ECC  409A00CC             bne cr6,0x82333f98
+LAB_82333ed0:
+  082333ED0  C1BC0004             lfs f13,0x4(r28)
+  082333ED4  2B0B0002             cmplwi cr6,r11,0x2
+  082333ED8  C19F002C             lfs f12,0x2c(r31)
+  082333EDC  ED8D6028             fsubs f12,f13,f12
+  082333EE0  C15F0030             lfs f10,0x30(r31)
+  082333EE4  C17C0008             lfs f11,0x8(r28)
+  082333EE8  ED6B5028             fsubs f11,f11,f10
+  082333EEC  C13C0000             lfs f9,0x0(r28)
+  082333EF0  C11F0028             lfs f8,0x28(r31)
+  082333EF4  ED494028             fsubs f10,f9,f8
+  082333EF8  C0FF0034             lfs f7,0x34(r31)
+  082333EFC  ECCC0332             fmuls f6,f12,f12
+  082333F00  EC4B32FA             fmadds f2,f11,f11,f6
+  082333F04  EC2A12BA             fmadds f1,f10,f10,f2
+  082333F08  EDA0082C             fsqrts f13,f1
+  082333F0C  ED2D3824             fdivs f9,f13,f7
+  082333F10  ED004828             fsubs f8,f0,f9
+  082333F14  FCE8026E             fsel f7,f8,f9,f0
+  082333F18  ECC03828             fsubs f6,f0,f7
+  082333F1C  409A007C             bne cr6,0x82333f98
+  082333F20  FC406850             fneg f2,f13
+  082333F24  C03E0000             lfs f1,0x0(r30)
+  082333F28  C3FE0004             lfs f31,0x4(r30)
+  082333F2C  3D608200             lis r11,-0x7e00
+  082333F30  C13F0038             lfs f9,0x38(r31)
+  082333F34  C11F003C             lfs f8,0x3c(r31)
+  082333F38  ED084828             fsubs f8,f8,f9
+  082333F3C  C3DE0008             lfs f30,0x8(r30)
+  082333F40  C0EB12C4             lfs f7,0x12c4(r11)
+  082333F44  FC42682E             fsel f2,f2,f0,f13
+  082333F48  FF083800             fcmpu cr6,f8,f7
+  082333F4C  EDA01024             fdivs f13,f0,f2
+  082333F50  ED4D02B2             fmuls f10,f13,f10
+  082333F54  EC4C0372             fmuls f2,f12,f13
+  082333F58  EDAB0372             fmuls f13,f11,f13
+  082333F5C  ED8A0072             fmuls f12,f10,f1
+  082333F60  ED7F60BA             fmadds f11,f31,f2,f12
+  082333F64  EDBE5B7E             fnmadds f13,f30,f13,f11
+  082333F68  409A0018             bne cr6,0x82333f80
+  082333F6C  FF0D4800             fcmpu cr6,f13,f9
+  082333F70  41980008             blt cr6,0x82333f78
+  082333F74  FCE00090             fmr f7,f0
+LAB_82333f78:
+  082333F78  ECC701B2             fmuls f6,f7,f6
+  082333F7C  4800001C             b 0x82333f98
+LAB_82333f80:
+  082333F80  EDAD4828             fsubs f13,f13,f9
+  082333F84  FD8D3B6E             fsel f12,f13,f13,f7
+  082333F88  ED6C4024             fdivs f11,f12,f8
+  082333F8C  ED405828             fsubs f10,f0,f11
+  082333F90  FD2A02EE             fsel f9,f10,f11,f0
+  082333F94  ECC901B2             fmuls f6,f9,f6
+LAB_82333f98:
+  082333F98  C1BF0004             lfs f13,0x4(r31)
+  082333F9C  ED8D01B2             fmuls f12,f13,f6
+  082333FA0  D19D0000             stfs f12,0x0(r29)
+  082333FA4  C17F0008             lfs f11,0x8(r31)
+  082333FA8  ED4B01B2             fmuls f10,f11,f6
+  082333FAC  D15D0004             stfs f10,0x4(r29)
+  082333FB0  C13F000C             lfs f9,0xc(r31)
+  082333FB4  ED0901B2             fmuls f8,f9,f6
+  082333FB8  D11D0008             stfs f8,0x8(r29)
+  082333FBC  48000030             b 0x82333fec
+LAB_82333fc0:
+  082333FC0  3D608200             lis r11,-0x7e00
+  082333FC4  3D408200             lis r10,-0x7e00
+  082333FC8  396B1214             addi r11,r11,0x1214
+  082333FCC  C1AA12C4             lfs f13,0x12c4(r10)
+  082333FD0  C00B0000             lfs f0,0x0(r11)
+  082333FD4  FCA06890             fmr f5,f13
+  082333FD8  D1BD0000             stfs f13,0x0(r29)
+  082333FDC  FC806890             fmr f4,f13
+  082333FE0  D1BD0004             stfs f13,0x4(r29)
+  082333FE4  FC600090             fmr f3,f0
+  082333FE8  D1BD0008             stfs f13,0x8(r29)
+LAB_82333fec:
+  082333FEC  ED4300F2             fmuls f10,f3,f3
+  082333FF0  ED65002A             fadds f11,f5,f0
+  082333FF4  FD802090             fmr f12,f4
+  082333FF8  FDA01890             fmr f13,f3
+  082333FFC  ED24513A             fmadds f9,f4,f4,f10
+  082334000  ED0B4AFA             fmadds f8,f11,f11,f9
+  082334004  ECE0402C             fsqrts f7,f8
+  082334008  FCC03850             fneg f6,f7
+  08233400C  FC46382E             fsel f2,f6,f0,f7
+  082334010  EC201024             fdivs f1,f0,f2
+  082334014  EC0102F2             fmuls f0,f1,f11
+  082334018  D01A0008             stfs f0,0x8(r26)
+  08233401C  ED810332             fmuls f12,f1,f12
+  082334020  D19A0000             stfs f12,0x0(r26)
+  082334024  ED6100F2             fmuls f11,f1,f3
+  082334028  D17A0004             stfs f11,0x4(r26)
+  08233402C  D09B0000             stfs f4,0x0(r27)
+  082334030  D07B0004             stfs f3,0x4(r27)
+  082334034  D0BB0008             stfs f5,0x8(r27)
+  082334038  382100B0             addi r1,r1,0xb0
+  08233403C  CBC1FFB8             lfd f30,-0x48(r1)
+  082334040  CBE1FFC0             lfd f31,-0x40(r1)
+  082334044  4894A52C             b 0x82c7e570
 
 ; 082333B58  CG_HudLighting_ApplyColorScaleOffset  (cgame/cg_hud_lighting.cpp:284)
   082333B58  7D8802A6             mfspr r12,LR
   082333B5C  4894A9CD             bl 0x82c7e528
+  082333B60  9421FF80             stwu r1,-0x80(r1)
+  082333B64  7C7D1B78             or r29,r3,r3
+  082333B68  7C9F2378             or r31,r4,r4
+  082333B6C  7CBE2B78             or r30,r5,r5
+  082333B70  7CDC3378             or r28,r6,r6
+  082333B74  2F050002             cmpwi cr6,r5,0x2
+  082333B78  41980028             blt cr6,0x82333ba0
+  082333B7C  3D608200             lis r11,-0x7e00
+  082333B80  3D408200             lis r10,-0x7e00
+  082333B84  3D208200             lis r9,-0x7e00
+  082333B88  38EB74F4             addi r7,r11,0x74f4
+  082333B8C  38CA0C0C             addi r6,r10,0xc0c
+  082333B90  38697468             addi r3,r9,0x7468
+  082333B94  38A00000             li r5,0x0
+  082333B98  3880011D             li r4,0x11d
+  082333B9C  485B9FC5             bl 0x828edb60
+LAB_82333ba0:
+  082333BA0  3D6082E4             lis r11,-0x7d1c
+  082333BA4  1D5E0044             mulli r10,r30,0x44
+  082333BA8  396B6190             addi r11,r11,0x6190
+  082333BAC  57882036             rlwinm r8,r28,0x4,0x0,0x1b
+  082333BB0  396B0004             addi r11,r11,0x4
+  082333BB4  39200003             li r9,0x3
+  082333BB8  7D6A5A14             add r11,r10,r11
+  082333BBC  7FEAFB78             or r10,r31,r31
+  082333BC0  7D685A14             add r11,r8,r11
+  082333BC4  7CFFE850             subf r7,r31,r29
+  082333BC8  7D2903A6             mtspr CTR,r9
+  082333BCC  812B000C             lwz r9,0xc(r11)
+  082333BD0  80CB0004             lwz r6,0x4(r11)
+  082333BD4  80AB0008             lwz r5,0x8(r11)
+  082333BD8  810B0010             lwz r8,0x10(r11)
+  082333BDC  39690010             addi r11,r9,0x10
+  082333BE0  39280010             addi r9,r8,0x10
+  082333BE4  C0060010             lfs f0,0x10(r6)
+  082333BE8  7D7F5850             subf r11,r31,r11
+  082333BEC  C1A50010             lfs f13,0x10(r5)
+  082333BF0  7D3F4850             subf r9,r31,r9
+LAB_82333bf4:
+  082333BF4  7D8B542E             lfsx f12,r11,r10
+  082333BF8  C16A0000             lfs f11,0x0(r10)
+  082333BFC  ED4C02F2             fmuls f10,f12,f11
+  082333C00  7D29542E             lfsx f9,r9,r10
+  082333C04  ED0A483A             fmadds f8,f10,f0,f9
+  082333C08  ECE8682A             fadds f7,f8,f13
+  082333C0C  7CE7552E             stfsx f7,r7,r10
+  082333C10  394A0004             addi r10,r10,0x4
+  082333C14  4200FFE0             bdnz 0x82333bf4
+  082333C18  38210080             addi r1,r1,0x80
+  082333C1C  4894A95C             b 0x82c7e578
 
 ; 082334048  CG_HudLighting_DrawBegin  (cgame/cg_hud_lighting.cpp:298)
   082334048  7D8802A6             mfspr r12,LR
@@ -636,10 +870,95 @@ LAB_823347a4:
 ; 082333C20  CG_HudLighting_DrawEnd  (cgame/cg_hud_lighting.cpp:317)
   082333C20  7D8802A6             mfspr r12,LR
   082333C24  4894A905             bl 0x82c7e528
+  082333C28  9421FF80             stwu r1,-0x80(r1)
+  082333C2C  3D6082E4             lis r11,-0x7d1c
+  082333C30  3D408200             lis r10,-0x7e00
+  082333C34  3BEB60D0             addi r31,r11,0x60d0
+  082333C38  3D608200             lis r11,-0x7e00
+  082333C3C  3BCA7468             addi r30,r10,0x7468
+  082333C40  3BAB0C0C             addi r29,r11,0xc0c
+  082333C44  897F0000             lbz r11,0x0(r31)
+  082333C48  2B0B0000             cmplwi cr6,r11,0x0
+  082333C4C  409A0020             bne cr6,0x82333c6c
+  082333C50  3D608200             lis r11,-0x7e00
+  082333C54  7FA6EB78             or r6,r29,r29
+  082333C58  38EB7530             addi r7,r11,0x7530
+  082333C5C  7FC3F378             or r3,r30,r30
+  082333C60  38A00000             li r5,0x0
+  082333C64  3880013E             li r4,0x13e
+  082333C68  485B9EF9             bl 0x828edb60
+LAB_82333c6c:
+  082333C6C  3F8082E4             lis r28,-0x7d1c
+  082333C70  897C618C             lbz r11,0x618c(r28)
+  082333C74  2B0B0000             cmplwi cr6,r11,0x0
+  082333C78  409A0020             bne cr6,0x82333c98
+  082333C7C  3D608200             lis r11,-0x7e00
+  082333C80  7FA6EB78             or r6,r29,r29
+  082333C84  38EB7514             addi r7,r11,0x7514
+  082333C88  7FC3F378             or r3,r30,r30
+  082333C8C  38A00000             li r5,0x0
+  082333C90  38800140             li r4,0x140
+  082333C94  485B9ECD             bl 0x828edb60
+LAB_82333c98:
+  082333C98  39600000             li r11,0x0
+  082333C9C  7FE3FB78             or r3,r31,r31
+  082333CA0  997C618C             stb r11,0x618c(r28)
+  082333CA4  388000BC             li r4,0xbc
+  082333CA8  4860C891             bl 0x82940538
+  082333CAC  39600000             li r11,0x0
+  082333CB0  997F0000             stb r11,0x0(r31)
+  082333CB4  38210080             addi r1,r1,0x80
+  082333CB8  4894A8C0             b 0x82c7e578
 
 ; 082333CC0  CG_HudLighting_AddStateSetupCommand  (cgame/cg_hud_lighting.cpp:331)
   082333CC0  7D8802A6             mfspr r12,LR
   082333CC4  4894A865             bl 0x82c7e528
+  082333CC8  9421FF80             stwu r1,-0x80(r1)
+  082333CCC  3D6082E4             lis r11,-0x7d1c
+  082333CD0  3D408200             lis r10,-0x7e00
+  082333CD4  3B8B60D0             addi r28,r11,0x60d0
+  082333CD8  3D608200             lis r11,-0x7e00
+  082333CDC  3BEA7468             addi r31,r10,0x7468
+  082333CE0  3BCB0C0C             addi r30,r11,0xc0c
+  082333CE4  897C0000             lbz r11,0x0(r28)
+  082333CE8  2B0B0000             cmplwi cr6,r11,0x0
+  082333CEC  409A0020             bne cr6,0x82333d0c
+  082333CF0  3D608200             lis r11,-0x7e00
+  082333CF4  7FC6F378             or r6,r30,r30
+  082333CF8  38EB7530             addi r7,r11,0x7530
+  082333CFC  7FE3FB78             or r3,r31,r31
+  082333D00  38A00000             li r5,0x0
+  082333D04  3880014C             li r4,0x14c
+  082333D08  485B9E59             bl 0x828edb60
+LAB_82333d0c:
+  082333D0C  3FA084B5             lis r29,-0x7b4b
+  082333D10  817DBA34             lwz r11,-0x45cc(r29)
+  082333D14  2B0B0000             cmplwi cr6,r11,0x0
+  082333D18  409A0024             bne cr6,0x82333d3c
+  082333D1C  3D608200             lis r11,-0x7e00
+  082333D20  7FC6F378             or r6,r30,r30
+  082333D24  38EB7584             addi r7,r11,0x7584
+  082333D28  7FE3FB78             or r3,r31,r31
+  082333D2C  38A00000             li r5,0x0
+  082333D30  3880014D             li r4,0x14d
+  082333D34  485B9E2D             bl 0x828edb60
+  082333D38  817DBA34             lwz r11,-0x45cc(r29)
+LAB_82333d3c:
+  082333D3C  896B1810             lbz r11,0x1810(r11)
+  082333D40  2B0B0000             cmplwi cr6,r11,0x0
+  082333D44  409A0020             bne cr6,0x82333d64
+  082333D48  3D608200             lis r11,-0x7e00
+  082333D4C  7FC6F378             or r6,r30,r30
+  082333D50  38EB755C             addi r7,r11,0x755c
+  082333D54  7FE3FB78             or r3,r31,r31
+  082333D58  38A00000             li r5,0x0
+  082333D5C  3880014E             li r4,0x14e
+  082333D60  485B9E01             bl 0x828edb60
+LAB_82333d64:
+  082333D64  387C0038             addi r3,r28,0x38
+  082333D68  4877A7F9             bl 0x82aae560
+  082333D6C  38210080             addi r1,r1,0x80
+  082333D70  4894A808             b 0x82c7e578
 
 ; 082334150  CG_HudLighting_DrawRequest  (cgame/cg_hud_lighting.cpp:349)
   082334150  7D8802A6             mfspr r12,LR
@@ -687,6 +1006,7 @@ LAB_823341d0:
   0823341F0  38A00000             li r5,0x0
   0823341F4  3880016D             li r4,0x16d
   0823341F8  485B9969             bl 0x828edb60
+  0823341FC  817EBA34             lwz r11,-0x45cc(r30)
 LAB_82334200:
   082334200  894B1810             lbz r10,0x1810(r11)
   082334204  2B0A0000             cmplwi cr6,r10,0x0
@@ -1024,6 +1344,23 @@ LAB_82334708:
   08233470C  3981FFB0             subi r12,r1,0x50
   082334710  4894A2B9             bl 0x82c7e9c8
   082334714  48949E50             b 0x82c7e564
+
+; 082333D78  CG_HudLighting_ComErrorCleanup  (cgame/cg_hud_lighting.cpp:489)
+  082333D78  7D8802A6             mfspr r12,LR
+  082333D7C  9181FFF8             stw r12,-0x8(r1)
+  082333D80  9421FFA0             stwu r1,-0x60(r1)
+  082333D84  3D6082E4             lis r11,-0x7d1c
+  082333D88  38A000BC             li r5,0xbc
+  082333D8C  386B60D0             addi r3,r11,0x60d0
+  082333D90  38800000             li r4,0x0
+  082333D94  4894AC5D             bl 0x82c7e9f0
+  082333D98  3D4082E4             lis r10,-0x7d1c
+  082333D9C  39200000             li r9,0x0
+  082333DA0  992A618C             stb r9,0x618c(r10)
+  082333DA4  38210060             addi r1,r1,0x60
+  082333DA8  8181FFF8             lwz r12,-0x8(r1)
+  082333DAC  7D8803A6             mtspr LR,r12
+  082333DB0  4E800020             blr
 
 ; 0823347C8  Vec3SafeNormalize  (universal/com_vector.h:758)
   0823347C8  7D8802A6             mfspr r12,LR

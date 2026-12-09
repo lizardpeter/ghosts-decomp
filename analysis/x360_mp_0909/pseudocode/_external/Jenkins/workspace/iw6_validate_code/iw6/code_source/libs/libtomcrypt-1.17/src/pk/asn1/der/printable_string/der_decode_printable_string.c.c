@@ -2,10 +2,66 @@
 
 // 082C76950  der_decode_printable_string  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtomcrypt-1.17/src/pk/asn1/der/printable_string/der_decode_printable_string.c:31)
 
-void der_decode_printable_string(void)
+undefined8 der_decode_printable_string(undefined8 param_1,uint param_2,int param_3,uint *param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  byte bVar1;
+  byte *pbVar2;
+  byte *pbVar3;
+  int iVar4;
+  uint uVar5;
+  uint uVar6;
+  
+  pbVar3 = (byte *)FUN_82c7e524();
+  if ((1 < param_2) && ((*pbVar3 & 0x1f) == 0x13)) {
+    bVar1 = pbVar3[1];
+    if ((bVar1 & 0x80) == 0) {
+      uVar5 = bVar1 & 0x7f;
+      iVar4 = 2;
+    }
+    else {
+      uVar6 = bVar1 & 0x7f;
+      if ((bVar1 & 0x7f) == 0) {
+        return 7;
+      }
+      if (3 < uVar6) {
+        return 7;
+      }
+      if (param_2 < uVar6 + 1) {
+        return 7;
+      }
+      uVar5 = 0;
+      iVar4 = 2;
+      do {
+        pbVar2 = pbVar3 + iVar4;
+        iVar4 = iVar4 + 1;
+        uVar5 = (uint)*pbVar2 | uVar5 << 8;
+        uVar6 = uVar6 - 1;
+      } while (uVar6 != 0);
+    }
+    if (*param_4 < uVar5) {
+      *param_4 = uVar5;
+      return 6;
+    }
+    if (uVar5 + iVar4 <= param_2) {
+      uVar6 = 0;
+      if (uVar5 != 0) {
+        pbVar3 = pbVar3 + iVar4 + -1;
+        uVar6 = 0;
+        do {
+          pbVar3 = pbVar3 + 1;
+          iVar4 = der_printable_value_decode(*pbVar3);
+          if (iVar4 == -1) {
+            return 0x10;
+          }
+          *(char *)(uVar6 + param_3) = (char)iVar4;
+          uVar6 = uVar6 + 1;
+        } while (uVar6 < uVar5);
+      }
+      *param_4 = uVar6;
+      return 0;
+    }
+  }
+  return 7;
 }
 

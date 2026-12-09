@@ -5,28 +5,121 @@
 void CG_Turret_Reset(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar1;
+  undefined4 *puVar2;
+  longlong lVar3;
+  
+  iVar1 = FUN_82a8cfdc();
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff821ccb38,0x19,0,0xffffffff82000bdc,0xffffffff82002288);
+  }
+  if (*(char *)(iVar1 + 0xc0) != '\b') {
+    MyAssertHandler(0xffffffff821ccb38,0x1a,0,0xffffffff82000bdc,0xffffffff820256f0);
+  }
+  puVar2 = (undefined4 *)(iVar1 + 0x24);
+  lVar3 = 9;
+  do {
+    puVar2 = puVar2 + 1;
+    *puVar2 = 0;
+    lVar3 = lVar3 + -1;
+  } while (lVar3 != 0);
+  return;
+}
+
+
+// 082882570  CG_Turret_StopSounds  (turret/turret_client_ent.cpp:34)
+
+void CG_Turret_StopSounds(undefined8 param_1,ulonglong param_2)
+
+{
+  int iVar1;
+  undefined8 uVar2;
+  longlong lVar3;
+  
+  uVar2 = FUN_82a8cfd4();
+  if (0x7ff < (param_2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff821ccb38,0x27,0,0xffffffff8202c854,param_2,0x800);
+    MyAssertHandler(0xffffffff821ccae0,0x6d2,0,0xffffffff8200107c,param_2,0x800);
+  }
+  lVar3 = param_2 * 0x188 + -0x7d364d20;
+  if (lVar3 == 0) {
+    MyAssertHandler(0xffffffff821ccb38,0x2a,0,0xffffffff82000bdc,0xffffffff82002288);
+  }
+  iVar1 = (int)lVar3;
+  if (*(char *)(iVar1 + 2) != '\b') {
+    MyAssertHandler(0xffffffff821ccb38,0x2b,0,0xffffffff82000bdc,0xffffffff821ccb90);
+  }
+  *(undefined1 *)(iVar1 + 0x40) = 0;
+  *(undefined1 *)(iVar1 + 0x41) = 0;
+  *(undefined4 *)(iVar1 + 0x44) = 0;
+  *(undefined1 *)(iVar1 + 0x48) = 0;
+  CG_StopSoundsOnEnt(uVar2,param_2);
+  return;
 }
 
 
 // 082882660  CG_Turret_SoundNotify  (turret/turret_client_ent.cpp:58)
 
-void CG_Turret_SoundNotify(void)
+void CG_Turret_SoundNotify(undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int iVar1;
+  
+  iVar1 = FUN_82a8cfd8();
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff821ccb38,0x3e,0,0xffffffff82000bdc,0xffffffff82002288);
+  }
+  if (*(char *)(iVar1 + 0xc0) != '\b') {
+    MyAssertHandler(0xffffffff821ccb38,0x3f,0,0xffffffff82000bdc,0xffffffff820256f0);
+  }
+  if (*(char *)(iVar1 + 0x41) != '\0') {
+    MyAssertHandler(0xffffffff821ccb38,0x43,0,0xffffffff82000bdc,0xffffffff821ccbf8);
+  }
+  if (*(int *)(iVar1 + 0x44) < 1) {
+    MyAssertHandler(0xffffffff821ccb38,0x44,0,0xffffffff821ccbb0,0xffffffff821ccbd8);
+  }
+  *(undefined1 *)(iVar1 + 0x41) = 1;
+  *(int *)(iVar1 + 0x44) = param_2 + *(int *)(iVar1 + 0x44);
+  return;
 }
 
 
 // 082882748  CG_Turret_GetSpinSoundCount  (turret/turret_client_ent.cpp:78)
 
-void CG_Turret_GetSpinSoundCount(void)
+uint CG_Turret_GetSpinSoundCount(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  int iVar1;
+  int iVar2;
+  uint uVar3;
+  
+  iVar2 = FUN_82a8cfd4();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff821ccb38,0x52,0,0xffffffff82000bdc,0xffffffff82002288);
+  }
+  if ((*(uint *)(iVar2 + 0x170) & 1) == 0) {
+    MyAssertHandler(0xffffffff821ccb38,0x53,0,0xffffffff82000bdc,0xffffffff820226e4);
+  }
+  iVar2 = BG_WeaponDef(*(undefined4 *)(iVar2 + 0x13c),0);
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff821ccb38,0x56,1,0xffffffff82000bdc,0xffffffff8201eb38);
+  }
+  iVar1 = *(int *)(iVar2 + 0x77c);
+  uVar3 = 0;
+  while (((iVar1 != 0 && (*(int *)((uVar3 + 0x1e3) * 4 + iVar2) != 0)) && (uVar3 < 4))) {
+    uVar3 = uVar3 + 1 & 0xff;
+    iVar1 = *(int *)((uVar3 + 0x1df) * 4 + iVar2);
+  }
+  if (uVar3 == 0) {
+    MyAssertHandler(0xffffffff821ccb38,0x5d,0,0xffffffff821ccc84,0xffffffff821ccc9c,0);
+  }
+  if (*(int *)((uVar3 + 0x1de) * 4 + iVar2) == 0) {
+    MyAssertHandler(0xffffffff821ccb38,0x5e,0,0xffffffff82000bdc,0xffffffff821ccc50);
+  }
+  if (*(int *)((uVar3 + 0x1e2) * 4 + iVar2) == 0) {
+    MyAssertHandler(0xffffffff821ccb38,0x5f,0,0xffffffff82000bdc,0xffffffff821ccc18);
+  }
+  return uVar3;
 }
 
 
@@ -52,17 +145,14 @@ void CG_Turret_UpdateBarrelSpinSound(undefined8 param_1,ulonglong param_2)
   
   uVar5 = FUN_82a8cfc8();
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821ccb38,0x75,0,0xffffffff82000bdc,0xffffffff82002288);
   }
   iVar3 = (int)param_2;
   if ((*(uint *)(iVar3 + 0x170) & 1) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821ccb38,0x76,0,0xffffffff82000bdc,0xffffffff820226e4);
   }
   iVar7 = BG_WeaponDef(*(undefined4 *)(iVar3 + 0x13c),0);
   if (iVar7 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821ccb38,0x7f,1,0xffffffff82000bdc,0xffffffff8201eb38);
   }
   if (*(char *)(iVar7 + 0x82f) == '\0') {
@@ -70,7 +160,6 @@ void CG_Turret_UpdateBarrelSpinSound(undefined8 param_1,ulonglong param_2)
   }
   iVar8 = CG_GetLocalClientGlobals(uVar5);
   if (iVar8 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821ccb38,0x85,0,0xffffffff82000bdc,0xffffffff82002684);
   }
   if (((*(uint *)(iVar8 + 0x16564) & 0x1800) == 0) ||
@@ -112,7 +201,6 @@ void CG_Turret_UpdateBarrelSpinSound(undefined8 param_1,ulonglong param_2)
   *(undefined4 *)(iVar3 + 0x44) = uVar2;
   bVar12 = CG_Turret_GetSpinSoundCount(param_2);
   if (bVar12 < bVar11) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821ccb38,0xb4,0,0xffffffff821cccac,0xffffffff821cccd8,bVar11);
   }
   if (*(char *)(iVar3 + 0x40) == '\0') {
@@ -160,20 +248,83 @@ void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)
 
 // 0828828D8  CG_Turret_UpdateBarrelSpinRumble  (turret/turret_client_ent.cpp:225)
 
-void CG_Turret_UpdateBarrelSpinRumble(void)
+void CG_Turret_UpdateBarrelSpinRumble(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  int iVar1;
+  undefined8 uVar2;
+  int iVar3;
+  int iVar4;
+  double dVar5;
+  
+  uVar2 = FUN_82a8cfd0();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821ccb38,0xe8,0,0xffffffff82000bdc,0xffffffff82002288);
+  }
+  iVar1 = (int)param_2;
+  if ((*(uint *)(iVar1 + 0x170) & 1) == 0) {
+    MyAssertHandler(0xffffffff821ccb38,0xe9,0,0xffffffff82000bdc,0xffffffff820226e4);
+  }
+  iVar3 = BG_WeaponDef(*(undefined4 *)(iVar1 + 0x13c),0);
+  if (iVar3 == 0) {
+    MyAssertHandler(0xffffffff821ccb38,0xec,1,0xffffffff82000bdc,0xffffffff8201eb38);
+  }
+  if (((*(char *)(iVar3 + 0x82f) != '\0') && (*(char **)(iVar3 + 0x768) != (char *)0x0)) &&
+     (**(char **)(iVar3 + 0x768) != '\0')) {
+    iVar4 = CG_GetLocalClientGlobals(uVar2);
+    if (iVar4 == 0) {
+      MyAssertHandler(0xffffffff821ccb38,0xf5,1,0xffffffff82000bdc,0xffffffff82002684);
+    }
+    if ((((*(uint *)(iVar4 + 0x16564) & 0x1800) != 0) &&
+        (*(uint *)(iVar4 + 0x166c8) == (uint)*(ushort *)(iVar1 + 0x144))) &&
+       ((dVar5 = (double)BG_Turret_ComputeBarrelSpinRate
+                                   (iVar3,param_2 + 0x118,*(undefined4 *)(iVar4 + 0x164c0)),
+        0.0 < dVar5 && (*(int *)(DAT_82c7d5e4 + 0x10) == 0)))) {
+      CG_PlayRumbleOnClientScaledWithUpdate(uVar2,*(undefined4 *)(iVar3 + 0x768));
+    }
+  }
+  return;
 }
 
 
 // 082882A50  CG_Turret_UpdateHeat  (turret/turret_client_ent.cpp:267)
 
-void CG_Turret_UpdateHeat(void)
+void CG_Turret_UpdateHeat(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  int iVar1;
+  undefined8 uVar2;
+  int iVar3;
+  int iVar4;
+  
+  uVar2 = FUN_82a8cfd0();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821ccb38,0x111,0,0xffffffff82000bdc,0xffffffff82002288);
+  }
+  iVar1 = (int)param_2;
+  if ((*(uint *)(iVar1 + 0x170) & 1) == 0) {
+    MyAssertHandler(0xffffffff821ccb38,0x112,0,0xffffffff82000bdc,0xffffffff820226e4);
+  }
+  iVar3 = BG_WeaponDef(*(undefined4 *)(iVar1 + 0x13c),0);
+  if (iVar3 == 0) {
+    MyAssertHandler(0xffffffff821ccb38,0x115,1,0xffffffff82000bdc,0xffffffff8201eb38);
+  }
+  if ((0.0 < *(float *)(iVar3 + 0x754)) && (0.0 < *(float *)(iVar3 + 0x758))) {
+    iVar4 = CG_GetLocalClientGlobals(uVar2);
+    if (iVar4 == 0) {
+      MyAssertHandler(0xffffffff821ccb38,0x11c,1,0xffffffff82000bdc,0xffffffff82002684);
+    }
+    if ((*(char *)(iVar1 + 0x131) != '\0') && (*(char *)(iVar1 + 0x49) == '\0')) {
+      if (*(int *)(iVar3 + 0x760) != 0) {
+        CG_PlaySoundAlias(*(undefined2 *)(iVar1 + 0x144),param_2 + 0x10);
+      }
+      if (*(int *)(iVar3 + 0x764) != 0) {
+        FX_PlayBoltedEffect(uVar2,*(int *)(iVar3 + 0x764),*(undefined4 *)(iVar4 + 0x164c0),
+                            *(undefined2 *)(iVar1 + 0x144),*(undefined1 *)(iVar1 + 0x38));
+      }
+    }
+    *(undefined1 *)(iVar1 + 0x49) = *(undefined1 *)(iVar1 + 0x131);
+  }
+  return;
 }
 

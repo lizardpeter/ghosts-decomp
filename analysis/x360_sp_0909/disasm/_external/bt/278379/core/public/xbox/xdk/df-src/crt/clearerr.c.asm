@@ -3,6 +3,62 @@
 ; 082A91C58  clearerr_s  (<external>/bt/278379/core/public/xbox/xdk/df-src/crt/clearerr.c:36)
   082A91C58  7D8802A6             mfspr r12,LR
   082A91C5C  4BFFB37D             bl 0x82a8cfd8
+  082A91C60  3BE1FF80             subi r31,r1,0x80
+  082A91C64  9421FF80             stwu r1,-0x80(r1)
+  082A91C68  7C7E1B78             or r30,r3,r3
+  082A91C6C  907F0094             stw r3,0x94(r31)
+  082A91C70  3163FFFF             subic r11,r3,0x1
+  082A91C74  7D6B1911             subfe. r11,r11,r3
+  082A91C78  4082001C             bne 0x82a91c94
+  082A91C7C  4800259D             bl 0x82a94218
+  082A91C80  39600016             li r11,0x16
+  082A91C84  91630000             stw r11,0x0(r3)
+  082A91C88  48007359             bl 0x82a98fe0
+  082A91C8C  38600016             li r3,0x16
+  082A91C90  48000098             b 0x82a91d28
+LAB_82a91c94:
+  082A91C94  7FC3F378             or r3,r30,r30
+  082A91C98  4BFFE899             bl 0x82a90530
+  082A91C9C  7D084378             or r8,r8,r8
+  082A91CA0  817E000C             lwz r11,0xc(r30)
+  082A91CA4  7FC3F378             or r3,r30,r30
+  082A91CA8  556B0732             rlwinm r11,r11,0x0,0x1c,0x19
+  082A91CAC  917E000C             stw r11,0xc(r30)
+  082A91CB0  480099C9             bl 0x82a9b678
+  082A91CB4  2F03FFFF             cmpwi cr6,r3,-0x1
+  082A91CB8  419A0048             beq cr6,0x82a91d00
+  082A91CBC  7FC3F378             or r3,r30,r30
+  082A91CC0  480099B9             bl 0x82a9b678
+  082A91CC4  2F03FFFE             cmpwi cr6,r3,-0x2
+  082A91CC8  419A0038             beq cr6,0x82a91d00
+  082A91CCC  7FC3F378             or r3,r30,r30
+  082A91CD0  480099A9             bl 0x82a9b678
+  082A91CD4  7C6B2E70             srawi r11,r3,0x5
+  082A91CD8  3D408485             lis r10,-0x7b7b
+  082A91CDC  7FC3F378             or r3,r30,r30
+  082A91CE0  557C103A             rlwinm r28,r11,0x2,0x0,0x1d
+  082A91CE4  3BAADF40             subi r29,r10,0x20c0
+  082A91CE8  48009991             bl 0x82a9b678
+  082A91CEC  546B06FE             rlwinm r11,r3,0x0,0x1b,0x1f
+  082A91CF0  7D5CE82E             lwzx r10,r28,r29
+  082A91CF4  1D6B0048             mulli r11,r11,0x48
+  082A91CF8  7D6B5214             add r11,r11,r10
+  082A91CFC  4800000C             b 0x82a91d08
+LAB_82a91d00:
+  082A91D00  3D6082C1             lis r11,-0x7d3f
+  082A91D04  396B4AD0             addi r11,r11,0x4ad0
+LAB_82a91d08:
+  082A91D08  894B0004             lbz r10,0x4(r11)
+  082A91D0C  7D4A0774             extsb r10,r10
+  082A91D10  554A07FA             rlwinm r10,r10,0x0,0x1f,0x1d
+  082A91D14  994B0004             stb r10,0x4(r11)
+  082A91D18  7D084378             or r8,r8,r8
+  082A91D1C  399F0080             addi r12,r31,0x80
+  082A91D20  48000031             bl 0x82a91d50
+  082A91D24  38600000             li r3,0x0
+LAB_82a91d28:
+  082A91D28  383F0080             addi r1,r31,0x80
+  082A91D2C  4BFFB2FC             b 0x82a8d028
 
 ; 082A91D88  clearerr  (<external>/bt/278379/core/public/xbox/xdk/df-src/crt/clearerr.c:75)
   082A91D88  4BFFFED0             b 0x82a91c58

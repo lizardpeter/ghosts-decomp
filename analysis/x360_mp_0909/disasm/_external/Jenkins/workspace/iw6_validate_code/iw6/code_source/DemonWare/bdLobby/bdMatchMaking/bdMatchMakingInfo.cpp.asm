@@ -153,6 +153,96 @@ LAB_82c58888:
 ; 082C58900  bdMatchMakingInfo::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdMatchMaking/bdMatchMakingInfo.cpp:109)
   082C58900  7D8802A6             mfspr r12,LR
   082C58904  48025C25             bl 0x82c7e528
+  082C58908  3BE1FF70             subi r31,r1,0x90
+  082C5890C  9421FF70             stwu r1,-0x90(r1)
+  082C58910  7C7D1B78             or r29,r3,r3
+  082C58914  909F00AC             stw r4,0xac(r31)
+  082C58918  7C9C2378             or r28,r4,r4
+  082C5891C  396000FF             li r11,0xff
+  082C58920  80640000             lwz r3,0x0(r4)
+  082C58924  38BF0050             addi r5,r31,0x50
+  082C58928  917F0050             stw r11,0x50(r31)
+  082C5892C  389D000C             addi r4,r29,0xc
+  082C58930  4BFF56D1             bl 0x82c4e000
+  082C58934  817F0050             lwz r11,0x50(r31)
+  082C58938  39400008             li r10,0x8
+  082C5893C  5469063F             rlwinm. r9,r3,0x0,0x18,0x1f
+  082C58940  3BC00000             li r30,0x0
+  082C58944  915F0050             stw r10,0x50(r31)
+  082C58948  917D010C             stw r11,0x10c(r29)
+  082C5894C  41820020             beq 0x82c5896c
+  082C58950  38BF0050             addi r5,r31,0x50
+  082C58954  807C0000             lwz r3,0x0(r28)
+  082C58958  389D0004             addi r4,r29,0x4
+  082C5895C  4BFF56A5             bl 0x82c4e000
+  082C58960  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082C58964  39600001             li r11,0x1
+  082C58968  40820008             bne 0x82c58970
+LAB_82c5896c:
+  082C5896C  7FCBF378             or r11,r30,r30
+LAB_82c58970:
+  082C58970  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  082C58974  93DF0058             stw r30,0x58(r31)
+  082C58978  4182001C             beq 0x82c58994
+  082C5897C  389F0058             addi r4,r31,0x58
+  082C58980  807C0000             lwz r3,0x0(r28)
+  082C58984  4BFF5445             bl 0x82c4ddc8
+  082C58988  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082C5898C  39600001             li r11,0x1
+  082C58990  40820008             bne 0x82c58998
+LAB_82c58994:
+  082C58994  7FCBF378             or r11,r30,r30
+LAB_82c58998:
+  082C58998  815F0058             lwz r10,0x58(r31)
+  082C5899C  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  082C589A0  93DF0054             stw r30,0x54(r31)
+  082C589A4  915D0110             stw r10,0x110(r29)
+  082C589A8  4182001C             beq 0x82c589c4
+  082C589AC  389F0054             addi r4,r31,0x54
+  082C589B0  807C0000             lwz r3,0x0(r28)
+  082C589B4  4BFF5415             bl 0x82c4ddc8
+  082C589B8  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082C589BC  39600001             li r11,0x1
+  082C589C0  40820008             bne 0x82c589c8
+LAB_82c589c4:
+  082C589C4  7FCBF378             or r11,r30,r30
+LAB_82c589c8:
+  082C589C8  815F0054             lwz r10,0x54(r31)
+  082C589CC  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  082C589D0  915D0114             stw r10,0x114(r29)
+  082C589D4  4182001C             beq 0x82c589f0
+  082C589D8  389F0054             addi r4,r31,0x54
+  082C589DC  807C0000             lwz r3,0x0(r28)
+  082C589E0  4BFF53E9             bl 0x82c4ddc8
+  082C589E4  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082C589E8  39600001             li r11,0x1
+  082C589EC  40820008             bne 0x82c589f4
+LAB_82c589f0:
+  082C589F0  7FCBF378             or r11,r30,r30
+LAB_82c589f4:
+  082C589F4  815F0054             lwz r10,0x54(r31)
+  082C589F8  557E063F             rlwinm. r30,r11,0x0,0x18,0x1f
+  082C589FC  915D0118             stw r10,0x118(r29)
+  082C58A00  40820038             bne 0x82c58a38
+  082C58A04  3D00822B             lis r8,-0x7dd5
+  082C58A08  3D60822B             lis r11,-0x7dd5
+  082C58A0C  3D40822B             lis r10,-0x7dd5
+  082C58A10  3CA0822B             lis r5,-0x7dd5
+  082C58A14  3C80822B             lis r4,-0x7dd5
+  082C58A18  38C830B8             addi r6,r8,0x30b8
+  082C58A1C  392B315C             addi r9,r11,0x315c
+  082C58A20  38EA313C             addi r7,r10,0x313c
+  082C58A24  38A53128             addi r5,r5,0x3128
+  082C58A28  3884FA8C             subi r4,r4,0x574
+  082C58A2C  39000082             li r8,0x82
+  082C58A30  38600002             li r3,0x2
+  082C58A34  480171F5             bl 0x82c6fc28
+LAB_82c58a38:
+  082C58A38  7F83E378             or r3,r28,r28
+  082C58A3C  4B6F80FD             bl 0x82350b38
+  082C58A40  7FC3F378             or r3,r30,r30
+  082C58A44  383F0090             addi r1,r31,0x90
+  082C58A48  48025B30             b 0x82c7e578
 
 ; 082C58758  bdMatchMakingInfo::sizeOf  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdMatchMaking/bdMatchMakingInfo.cpp:136)
   082C58758  3860011C             li r3,0x11c

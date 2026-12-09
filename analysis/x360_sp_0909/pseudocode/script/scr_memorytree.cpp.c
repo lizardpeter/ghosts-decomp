@@ -14,11 +14,55 @@ void TRACK_scr_memorytree(void)
 
 // 0826C88C8  MT_NodeInfoString  (script/scr_memorytree.cpp:142)
 
-void MT_NodeInfoString(void)
+undefined8 MT_NodeInfoString(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  byte bVar1;
+  undefined1 uVar2;
+  undefined4 uVar3;
+  uint uVar5;
+  undefined8 uVar4;
+  undefined4 *puVar6;
+  
+  uVar5 = FUN_82a8cfdc();
+  bVar1 = (&DAT_83cf9208)[uVar5];
+  if (bVar1 == 0) {
+    uVar4 = 0xffffffff8217417c;
+  }
+  else {
+    puVar6 = (undefined4 *)GetRefString(uVar5);
+    if (puVar6 == (undefined4 *)0x0) {
+      uVar2 = (&DAT_83d09208)[uVar5];
+      uVar4 = SL_DebugConvertToString(uVar5 & 0xffff);
+      uVar4 = va(0xffffffff82174158,(&PTR_s_empty_82b34750)[bVar1],uVar4,uVar2);
+    }
+    else {
+      uVar3 = *puVar6;
+      uVar2 = (&DAT_83d09208)[uVar5];
+      uVar4 = SL_DebugConvertToString(uVar5 & 0xffff);
+      uVar4 = va(0xffffffff82174168,(&PTR_s_empty_82b34750)[bVar1],uVar4,uVar2,uVar3);
+    }
+  }
+  return uVar4;
+}
+
+
+// 0826C87B8  GetRefString  (script/scr_stringlist.h:146)
+
+longlong GetRefString(void)
+
+{
+  ulonglong uVar1;
+  
+  uVar1 = FUN_82a8cfdc();
+  if ((uVar1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821740d0,0x93,0,0xffffffff82000bdc,0xffffffff82170d24);
+  }
+  uVar1 = (uVar1 & 0xfffffff) * 0x10;
+  if (0xfffff < uVar1) {
+    MyAssertHandler(0xffffffff821740d0,0x94,0,0xffffffff82000bdc,0xffffffff821740a4);
+  }
+  return uVar1 + DAT_83cf9204;
 }
 
 
@@ -57,7 +101,6 @@ void MT_DumpTree(void)
       iVar5 = iVar5 + 1;
       uVar4 = (1 << ((byte)(&DAT_83d09208)[uVar6] & 0x3f)) + uVar4;
       if (0x17 < bVar1) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff821742b0,0xcb,0,0xffffffff82174278,bVar1,0x18);
       }
       local_d0[bVar1] = (1 << ((byte)(&DAT_83d09208)[uVar6] & 0x3f)) + local_d0[bVar1];
@@ -65,11 +108,9 @@ void MT_DumpTree(void)
     uVar6 = uVar6 + 1;
   } while (uVar6 < 0x10000);
   if (DAT_83e1b31c != iVar5) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821742b0,0xcf,0,0xffffffff82000bdc,0xffffffff82174250);
   }
   if (DAT_83e1b320 != uVar4) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821742b0,0xd0,0,0xffffffff82000bdc,0xffffffff82174218);
   }
   Com_Printf(0x17,0xffffffff82174308);
@@ -85,6 +126,15 @@ void MT_DumpTree(void)
   Com_Printf(0x17,0xffffffff82174184,0xffff - (ulonglong)DAT_83e1b320);
   Com_Printf(0x17,0xffffffff82174308);
   return;
+}
+
+
+// 0826C8BE0  Scr_GetStringUsage  (script/scr_memorytree.cpp:242)
+
+undefined4 Scr_GetStringUsage(void)
+
+{
+  return DAT_83e1b320;
 }
 
 
@@ -152,11 +202,29 @@ void * MT_Init(void)
 
 // 0826C8DA0  MT_Error  (script/scr_memorytree.cpp:319)
 
-void MT_Error(void)
+void MT_Error(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  undefined8 uVar1;
+  char cVar2;
+  
+  uVar1 = FUN_82a8cfd8();
+  MT_DumpTree();
+  if ((param_2 & 0xffffffff) != (longlong)(int)param_2) {
+    truncate_cast_assert(param_2);
+  }
+  Com_Printf(0x17,0xffffffff8217438c,uVar1,param_2);
+  cVar2 = Sys_IsServerThread();
+  if (cVar2 == '\0') {
+    if ((param_2 & 0xffffffff) != (longlong)(int)param_2) {
+      truncate_cast_assert(param_2);
+    }
+    Sys_Error(0xffffffff82174358,uVar1,param_2);
+  }
+  else {
+    Scr_TerminalError(0xffffffff8217432c);
+  }
+  return;
 }
 
 
@@ -168,7 +236,6 @@ longlong MT_GetSize(ulonglong param_1)
   ulonglong uVar1;
   
   if ((param_1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821742b0,0x157,0,0xffffffff82000bdc,0xffffffff821743ec);
   }
   if ((param_1 & 0xffffffff) < 0x10000) {
@@ -212,12 +279,10 @@ ulonglong MT_AllocIndex(undefined8 param_1,int param_2)
   Profile_Begin(0x161);
   uVar8 = MT_GetSize(uVar6);
   if (0x10 < uVar8) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821742b0,0x1c6,0,0xffffffff82000bdc,0xffffffff8217450c);
   }
   uVar16 = (ulonglong)*(uint *)(&DAT_83e1b294 + uVar8 * 4);
   if (0x7ff < uVar16) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821742b0,0x1cc,0,0xffffffff821744cc,uVar16,0x800);
   }
   uVar17 = uVar16;
@@ -405,28 +470,24 @@ LAB_826c9404:
             DAT_83e1b328 = DAT_83e1b320;
           }
           if (param_2 == 0) {
-                    /* WARNING: Subroutine does not return */
             MyAssertHandler(0xffffffff821742b0,0x26d,0,0xffffffff82000bdc,0xffffffff820088ac);
           }
           if (0xffff < (uVar6 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
             MyAssertHandler(0xffffffff821742b0,0x26e,0,0xffffffff82174480,uVar6,0x10000);
           }
           iVar4 = (int)uVar6;
-          if ((&DAT_83cf9208)[iVar4] == '\0') {
-            if ((&DAT_83d09208)[iVar4] == '\0') {
-              (&DAT_83cf9208)[iVar4] = (char)param_2;
-              (&DAT_83d09208)[iVar4] = (char)uVar8;
-              Profile_EndInternal(0);
-              return uVar6;
-            }
+          if ((&DAT_83cf9208)[iVar4] != '\0') {
             uVar7 = MT_NodeInfoString(uVar6);
-                    /* WARNING: Subroutine does not return */
+            MyAssertHandler(0xffffffff821742b0,0x26f,0,0xffffffff82174458,0xffffffff8217442c,uVar7);
+          }
+          if ((&DAT_83d09208)[iVar4] != '\0') {
+            uVar7 = MT_NodeInfoString(uVar6);
             MyAssertHandler(0xffffffff821742b0,0x270,0,0xffffffff82174458,0xffffffff821743fc,uVar7);
           }
-          uVar7 = MT_NodeInfoString(uVar6);
-                    /* WARNING: Subroutine does not return */
-          MyAssertHandler(0xffffffff821742b0,0x26f,0,0xffffffff82174458,0xffffffff8217442c,uVar7);
+          (&DAT_83cf9208)[iVar4] = (char)param_2;
+          (&DAT_83d09208)[iVar4] = (char)uVar8;
+          Profile_EndInternal(0);
+          return uVar6;
         }
       }
       uVar17 = uVar17 + 1 & 0x7ff;
@@ -473,15 +534,16 @@ LAB_826c9368:
   }
   Com_Printf(0x17,0xffffffff8217438c,0xffffffff821744bc,uVar6);
   cVar9 = Sys_IsServerThread();
-  if (cVar9 != '\0') {
+  if (cVar9 == '\0') {
+    if ((uVar6 & 0xffffffff) != (longlong)(int)uVar6) {
+      truncate_cast_assert(uVar6);
+    }
+    Sys_Error(0xffffffff82174358,0xffffffff821744bc,uVar6);
+  }
+  else {
     Scr_TerminalError(0xffffffff8217432c);
-    return 0;
   }
-  if ((uVar6 & 0xffffffff) != (longlong)(int)uVar6) {
-    truncate_cast_assert(uVar6);
-  }
-                    /* WARNING: Subroutine does not return */
-  Sys_Error(0xffffffff82174358,0xffffffff821744bc,uVar6);
+  return 0;
 LAB_826c932c:
   uVar11 = uVar17;
   uVar5 = uVar13 & 0xffffffff;
@@ -501,11 +563,99 @@ LAB_826c9358:
 
 // 0826C95A0  MT_FreeIndex  (script/scr_memorytree.cpp:639)
 
-void MT_FreeIndex(void)
+void MT_FreeIndex(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  uint uVar1;
+  uint uVar2;
+  uint uVar3;
+  int iVar4;
+  ulonglong uVar5;
+  ulonglong uVar6;
+  ulonglong uVar7;
+  undefined8 uVar8;
+  longlong lVar9;
+  uint *puVar10;
+  ulonglong uVar11;
+  undefined4 uVar12;
+  char in_RESERVE;
+  byte in_cr0;
+  
+  uVar6 = FUN_82a8cfd0();
+  Profile_Begin(0x161);
+  uVar7 = MT_GetSize(param_2);
+  if (0x10 < (uVar7 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff821742b0,0x28d,0,0xffffffff82000bdc,0xffffffff8217450c);
+  }
+  if (((uVar6 & 0xffffffff) == 0) || (0xffff < (uVar6 & 0xffffffff))) {
+    MyAssertHandler(0xffffffff821742b0,0x28e,0,0xffffffff82000bdc,0xffffffff82174588);
+  }
+  do {
+    if (in_RESERVE != '\0') {
+      DAT_83e1b31c = storeWordConditionalIndexed((ulonglong)DAT_83e1b31c - 1,0,0xffffffff83e1b31c);
+      in_cr0 = 2;
+    }
+  } while (!(bool)(in_cr0 >> 1 & 1));
+  do {
+    if (in_RESERVE != '\0') {
+      DAT_83e1b320 = storeWordConditionalIndexed
+                               ((ulonglong)(uint)(-1 << ((uint)uVar7 & 0x3f)) +
+                                (ulonglong)DAT_83e1b320,0,0xffffffff83e1b320);
+      in_cr0 = 2;
+    }
+  } while (!(bool)(in_cr0 >> 1 & 1));
+  if ((int)DAT_83e1b324 < (int)DAT_83e1b31c) {
+    DAT_83e1b324 = DAT_83e1b31c;
+  }
+  if ((int)DAT_83e1b328 < (int)DAT_83e1b320) {
+    DAT_83e1b328 = DAT_83e1b320;
+  }
+  uVar3 = (uint)uVar6;
+  if ((&DAT_83cf9208)[uVar3] == '\0') {
+    MyAssertHandler(0xffffffff821742b0,0x2a1,0,0xffffffff82000bdc,0xffffffff82174560);
+  }
+  if ((ulonglong)(byte)(&DAT_83d09208)[uVar3] != (uVar7 & 0xffffffff)) {
+    uVar8 = MT_NodeInfoString(uVar6);
+    MyAssertHandler(0xffffffff821742b0,0x2a2,0,0xffffffff82174458,0xffffffff82174528,uVar8);
+  }
+  uVar6 = (uVar6 & 0xffffffff) >> 5;
+  (&DAT_83cf9208)[uVar3] = 0;
+  (&DAT_83d09208)[uVar3] = 0;
+  sync(1);
+  if ((uVar7 & 0xffffffff) < 5) {
+    uVar1 = *(uint *)((int)&DAT_83e1b280 + (int)((uVar7 & 0xffffffff) << 2));
+    lVar9 = uVar6 * 4 + -0x7c1e6d80;
+    do {
+      puVar10 = (uint *)lVar9;
+      if (in_RESERVE != '\0') {
+        uVar2 = storeWordConditionalIndexed((ulonglong)(uVar1 >> (uVar3 & 0x1f) | *puVar10),0,lVar9)
+        ;
+        *puVar10 = uVar2;
+        in_cr0 = 2;
+      }
+    } while (!(bool)(in_cr0 >> 1 & 1));
+  }
+  else {
+    uVar5 = uVar6;
+    for (uVar11 = (ulonglong)(uint)(1 << ((uint)uVar7 - 5 & 0x3f)); uVar11 != 0; uVar11 = uVar11 - 1
+        ) {
+      lVar9 = uVar5 << 2;
+      uVar5 = uVar5 + 1 & 0x7ff;
+      *(undefined4 *)((int)&DAT_83e19280 + (int)lVar9) = 0xffffffff;
+    }
+  }
+  iVar4 = (int)((uVar7 & 0x3fffffff) << 2);
+  if (0 < (longlong)(*(uint *)(&DAT_83e1b294 + iVar4) - uVar6)) {
+    uVar7 = (ulonglong)*(uint *)((int)&DAT_83e1b2d8 + iVar4) + 8;
+    uVar12 = (undefined4)uVar7;
+    if ((*(uint *)(&DAT_83e1b294 + iVar4) - uVar6 & 0xffffffff) < (uVar7 & 0xffffffff)) {
+      *(int *)(&DAT_83e1b294 + iVar4) = (int)uVar6;
+      uVar12 = 0;
+    }
+    *(undefined4 *)((int)&DAT_83e1b2d8 + iVar4) = uVar12;
+  }
+  Profile_EndInternal(0);
+  return;
 }
 
 
@@ -529,12 +679,11 @@ void MT_Free(int param_1,undefined8 param_2)
   int iVar1;
   
   iVar1 = param_1 + 0x7c2e6d80 >> 4;
-  if ((-1 < iVar1) && (iVar1 < 0x10000)) {
-    MT_FreeIndex(iVar1,param_2);
-    return;
+  if ((iVar1 < 0) || (0xffff < iVar1)) {
+    MyAssertHandler(0xffffffff821742b0,0x2d6,0,0xffffffff821745b4,0xffffffff821745e8,iVar1);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff821742b0,0x2d6,0,0xffffffff821745b4,0xffffffff821745e8,iVar1);
+  MT_FreeIndex(iVar1,param_2);
+  return;
 }
 
 

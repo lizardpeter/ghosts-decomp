@@ -2,10 +2,75 @@
 
 // 082C78FF8  mp_gcd  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtommath-0.41/bn_mp_gcd.c:20)
 
-void mp_gcd(void)
+undefined8 mp_gcd(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  int *piVar4;
+  undefined8 uVar1;
+  longlong lVar2;
+  longlong lVar3;
+  int iVar5;
+  longlong lVar6;
+  int local_60 [2];
+  undefined4 local_58;
+  undefined1 auStack_50 [8];
+  undefined4 local_48;
+  
+  piVar4 = (int *)FUN_82c7e520();
+  if (*piVar4 == 0) {
+    uVar1 = mp_abs(param_2,param_3);
+  }
+  else if (*(int *)param_2 == 0) {
+    uVar1 = mp_abs(piVar4,param_3);
+  }
+  else {
+    uVar1 = mp_init_copy(auStack_50,piVar4);
+    if ((int)uVar1 == 0) {
+      uVar1 = mp_init_copy(local_60,param_2);
+      if ((int)uVar1 == 0) {
+        local_58 = 0;
+        local_48 = 0;
+        lVar2 = mp_cnt_lsb(auStack_50);
+        lVar3 = mp_cnt_lsb(local_60);
+        lVar6 = lVar2;
+        if ((int)lVar3 <= (int)lVar2) {
+          lVar6 = lVar3;
+        }
+        iVar5 = (int)lVar6;
+        if (((iVar5 < 1) ||
+            ((uVar1 = mp_div_2d(auStack_50,lVar6,auStack_50,0), (int)uVar1 == 0 &&
+             (uVar1 = mp_div_2d(local_60,lVar6,local_60,0), (int)uVar1 == 0)))) &&
+           (((int)lVar2 == iVar5 ||
+            (uVar1 = mp_div_2d(auStack_50,lVar2 - lVar6,auStack_50,0), (int)uVar1 == 0)))) {
+          if ((int)lVar3 == iVar5) goto joined_r0x82c79148;
+          uVar1 = mp_div_2d(local_60,lVar3 - lVar6,local_60,0);
+          iVar5 = (int)uVar1;
+          while (iVar5 == 0) {
+joined_r0x82c79148:
+            if (local_60[0] == 0) {
+              uVar1 = mp_mul_2d(auStack_50,lVar6,param_3);
+              if ((int)uVar1 == 0) {
+                uVar1 = 0;
+                *(undefined4 *)((int)param_3 + 8) = 0;
+              }
+              break;
+            }
+            iVar5 = mp_cmp_mag(auStack_50,local_60);
+            if (iVar5 == 1) {
+              mp_exch(auStack_50,local_60);
+            }
+            uVar1 = s_mp_sub(local_60,auStack_50,local_60);
+            if ((int)uVar1 != 0) break;
+            uVar1 = mp_cnt_lsb(local_60);
+            uVar1 = mp_div_2d(local_60,uVar1,local_60,0);
+            iVar5 = (int)uVar1;
+          }
+        }
+        mp_clear(auStack_50);
+      }
+      mp_clear(local_60);
+    }
+  }
+  return uVar1;
 }
 

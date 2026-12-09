@@ -81,6 +81,61 @@ LAB_82a96e34:
 ; 082A96E50  _getptd_noexit  (<external>/bt/278379/core/public/xbox/xdk/df-src/crt/tidtable.c:291)
   082A96E50  7D8802A6             mfspr r12,LR
   082A96E54  4BFF6189             bl 0x82a8cfdc
+  082A96E58  9421FF90             stwu r1,-0x70(r1)
+  082A96E5C  4BF5E8E5             bl 0x829f5740
+  082A96E60  3FC082C1             lis r30,-0x7d3f
+  082A96E64  7C7D1B78             or r29,r3,r3
+  082A96E68  807E4850             lwz r3,0x4850(r30)
+  082A96E6C  4802BF81             bl 0x82ac2dec
+  082A96E70  7C7F1B79             or. r31,r3,r3
+  082A96E74  4082008C             bne 0x82a96f00
+  082A96E78  38800001             li r4,0x1
+  082A96E7C  807E4850             lwz r3,0x4850(r30)
+  082A96E80  4802BF7D             bl 0x82ac2dfc
+  082A96E84  2C030000             cmpwi r3,0x0
+  082A96E88  41820088             beq 0x82a96f10
+  082A96E8C  388000C4             li r4,0xc4
+  082A96E90  38600001             li r3,0x1
+  082A96E94  4BD3A0F5             bl 0x827d0f88
+  082A96E98  7C7F1B79             or. r31,r3,r3
+  082A96E9C  807E4850             lwz r3,0x4850(r30)
+  082A96EA0  41820054             beq 0x82a96ef4
+  082A96EA4  7FE4FB78             or r4,r31,r31
+  082A96EA8  4802BF55             bl 0x82ac2dfc
+  082A96EAC  2C030000             cmpwi r3,0x0
+  082A96EB0  41820034             beq 0x82a96ee4
+  082A96EB4  3D608225             lis r11,-0x7ddb
+  082A96EB8  39400000             li r10,0x0
+  082A96EBC  396BEA60             subi r11,r11,0x15a0
+  082A96EC0  39200001             li r9,0x1
+  082A96EC4  915F0008             stw r10,0x8(r31)
+  082A96EC8  917F005C             stw r11,0x5c(r31)
+  082A96ECC  913F0014             stw r9,0x14(r31)
+  082A96ED0  4BF5DDE1             bl 0x829f4cb0
+  082A96ED4  3960FFFF             li r11,-0x1
+  082A96ED8  907F0000             stw r3,0x0(r31)
+  082A96EDC  917F0004             stw r11,0x4(r31)
+  082A96EE0  48000030             b 0x82a96f10
+LAB_82a96ee4:
+  082A96EE4  7FE3FB78             or r3,r31,r31
+  082A96EE8  4BD3A121             bl 0x827d1008
+  082A96EEC  3BE00000             li r31,0x0
+  082A96EF0  48000020             b 0x82a96f10
+LAB_82a96ef4:
+  082A96EF4  38800000             li r4,0x0
+  082A96EF8  4802BF05             bl 0x82ac2dfc
+  082A96EFC  48000014             b 0x82a96f10
+LAB_82a96f00:
+  082A96F00  397FFFFF             subi r11,r31,0x1
+  082A96F04  216B0000             subfic r11,r11,0x0
+  082A96F08  7D6B5910             subfe r11,r11,r11
+  082A96F0C  7D7FF838             and r31,r11,r31
+LAB_82a96f10:
+  082A96F10  7FA3EB78             or r3,r29,r29
+  082A96F14  4BF65DCD             bl 0x829fcce0
+  082A96F18  7FE3FB78             or r3,r31,r31
+  082A96F1C  38210070             addi r1,r1,0x70
+  082A96F20  4BFF610C             b 0x82a8d02c
 
 ; 082A96F28  _getptd  (<external>/bt/278379/core/public/xbox/xdk/df-src/crt/tidtable.c:376)
   082A96F28  7D8802A6             mfspr r12,LR

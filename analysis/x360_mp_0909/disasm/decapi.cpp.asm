@@ -22,6 +22,44 @@
 ; 082BE3518  XCOMPRESS::LZX_Decode  (<external>/xenon/xdknov12/core/private/flash/corelibs/compression/codec/lzx/decoder/decapi.cpp:97)
   082BE3518  7D8802A6             mfspr r12,LR
   082BE351C  4809B011             bl 0x82c7e52c
+  082BE3520  9421FF90             stwu r1,-0x70(r1)
+  082BE3524  7C7F1B78             or r31,r3,r3
+  082BE3528  90E32B0C             stw r7,0x2b0c(r3)
+  082BE352C  7D653214             add r11,r5,r6
+  082BE3530  90A32B04             stw r5,0x2b04(r3)
+  082BE3534  7CE33B78             or r3,r7,r7
+  082BE3538  396B0004             addi r11,r11,0x4
+  082BE353C  7C9D2378             or r29,r4,r4
+  082BE3540  917F2B08             stw r11,0x2b08(r31)
+  082BE3544  7D3E4B78             or r30,r9,r9
+  082BE3548  480D6805             bl 0x82cb9d4c
+  082BE354C  546B056C             rlwinm r11,r3,0x0,0x15,0x16
+  082BE3550  7FE3FB78             or r3,r31,r31
+  082BE3554  314BFFFF             subic r10,r11,0x1
+  082BE3558  7D6A5910             subfe r11,r10,r11
+  082BE355C  997F2FE4             stb r11,0x2fe4(r31)
+  082BE3560  480008F1             bl 0x82be3e50
+  082BE3564  7FA4EB78             or r4,r29,r29
+  082BE3568  7FE3FB78             or r3,r31,r31
+  082BE356C  48000615             bl 0x82be3b80
+  082BE3570  815F2EC4             lwz r10,0x2ec4(r31)
+  082BE3574  7C6B1B79             or. r11,r3,r3
+  082BE3578  394A0001             addi r10,r10,0x1
+  082BE357C  915F2EC4             stw r10,0x2ec4(r31)
+  082BE3580  40800014             bge 0x82be3594
+  082BE3584  39600000             li r11,0x0
+  082BE3588  38600001             li r3,0x1
+  082BE358C  917E0000             stw r11,0x0(r30)
+  082BE3590  48000018             b 0x82be35a8
+LAB_82be3594:
+  082BE3594  917E0000             stw r11,0x0(r30)
+  082BE3598  38600000             li r3,0x0
+  082BE359C  815F2B10             lwz r10,0x2b10(r31)
+  082BE35A0  7D6A5A14             add r11,r10,r11
+  082BE35A4  917F2B10             stw r11,0x2b10(r31)
+LAB_82be35a8:
+  082BE35A8  38210070             addi r1,r1,0x70
+  082BE35AC  4809AFD0             b 0x82c7e57c
 
 ; 082BE35B0  XCOMPRESS::build_global_tables  (<external>/xenon/xdknov12/core/private/flash/corelibs/compression/codec/lzx/decoder/decapi.cpp:164)
   082BE35B0  7D8802A6             mfspr r12,LR

@@ -2,11 +2,82 @@
 
 // 082ACB9B0  Material_BuildVertexDecl  (gfx_d3d/r_state_vertex.cpp:1631)
 
-void Material_BuildVertexDecl(void)
+ulonglong Material_BuildVertexDecl(undefined8 param_1,longlong param_2,int param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e508();
+  byte bVar1;
+  undefined1 uVar2;
+  undefined1 uVar3;
+  int iVar4;
+  int iVar5;
+  byte *pbVar7;
+  undefined8 uVar6;
+  ushort *puVar8;
+  ulonglong uVar9;
+  ushort *puVar10;
+  ulonglong uVar11;
+  ushort local_c7c [2];
+  undefined4 local_c78;
+  undefined4 local_c70;
+  undefined4 local_c6c;
+  undefined4 local_c68;
+  
+  pbVar7 = (byte *)FUN_82c7e508();
+  local_c78._2_2_ = local_c78._2_2_ & 0xff;
+  local_c78 = (uint)local_c78._2_2_;
+  uVar11 = 0;
+  if ((int)param_2 != 0) {
+    puVar10 = local_c7c;
+    do {
+      if (0xb < *pbVar7) {
+        MyAssertHandler(0xffffffff822612b8,0x671,0,0xffffffff82261270,*pbVar7,0xc);
+      }
+      iVar4 = (uint)*pbVar7 * 8 + param_3;
+      if (*(short *)(iVar4 + 4) == 0xff) {
+        return 0;
+      }
+      bVar1 = pbVar7[1];
+      uVar9 = uVar11;
+      puVar8 = puVar10;
+      if (0 < (int)uVar11) {
+        do {
+          if (*puVar8 <= *(ushort *)(iVar4 + 4)) break;
+          uVar9 = uVar9 - 1;
+          *(undefined4 *)(puVar8 + 6) = *(undefined4 *)puVar8;
+          *(undefined4 *)(puVar8 + 8) = *(undefined4 *)(puVar8 + 2);
+          *(undefined4 *)(puVar8 + 10) = *(undefined4 *)(puVar8 + 4);
+          puVar8 = puVar8 + -6;
+        } while (0 < (longlong)uVar9);
+      }
+      uVar2 = (&DAT_822611a8)[(uint)bVar1 * 2];
+      uVar3 = (&DAT_822611a9)[(uint)bVar1 * 2];
+      iVar5 = (int)((uVar9 + (uVar9 & 0x7fffffff) * 2 & 0x3fffffff) << 2);
+      *(undefined2 *)((int)&local_c70 + iVar5) = *(undefined2 *)(iVar4 + 4);
+      param_2 = param_2 + -1;
+      uVar11 = uVar11 + 1;
+      *(undefined2 *)((int)&local_c70 + iVar5 + 2) = *(undefined2 *)(iVar4 + 6);
+      puVar10 = puVar10 + 6;
+      pbVar7 = pbVar7 + 2;
+      *(undefined4 *)((int)&local_c6c + iVar5) = *(undefined4 *)(iVar4 + 8);
+      *(undefined1 *)((int)&local_c68 + iVar5) = 0;
+      *(undefined1 *)((int)&local_c68 + iVar5 + 1) = uVar2;
+      *(undefined1 *)((int)&local_c68 + iVar5 + 2) = uVar3;
+    } while (param_2 != 0);
+  }
+  iVar4 = (int)((uVar11 + (uVar11 & 0x7fffffff) * 2 & 0x3fffffff) << 2);
+  *(undefined4 *)((int)&local_c70 + iVar4) = 0xff0000;
+  *(undefined4 *)((int)&local_c6c + iVar4) = 0xffffffff;
+  *(uint *)((int)&local_c68 + iVar4) = local_c78;
+  uVar11 = D3DDevice_CreateVertexDeclaration(&local_c70);
+  uVar9 = -(ulonglong)(uVar11 == 0) & 0xffffffff8007000e;
+  if ((int)uVar9 < 0) {
+    uVar6 = R_ErrorDescription(uVar9,uVar11 - 1);
+    Sys_Error(0xffffffff822611d0,0x687,uVar6);
+  }
+  if ((uVar11 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff822612b8,0x689,0,0xffffffff82000c0c,0xffffffff822611c8);
+  }
+  return uVar11;
 }
 
 
@@ -15,7 +86,105 @@ void Material_BuildVertexDecl(void)
 void Load_BuildVertexDecl(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr();
+  byte bVar1;
+  undefined1 uVar2;
+  undefined1 uVar3;
+  undefined2 uVar4;
+  ushort uVar5;
+  undefined4 uVar6;
+  int *piVar8;
+  undefined8 uVar7;
+  ushort *puVar9;
+  int iVar11;
+  ulonglong uVar10;
+  int iVar12;
+  ushort *puVar13;
+  ulonglong uVar14;
+  byte *pbVar15;
+  uint uVar16;
+  ulonglong uVar17;
+  int local_ce0;
+  undefined4 local_cd0;
+  byte local_cc0 [20];
+  ushort local_cac [6];
+  ushort local_ca0 [2];
+  undefined4 local_c9c;
+  undefined4 local_c98;
+  
+  piVar8 = (int *)__savegprlr();
+  memcpy(local_cc0,(void *)(*piVar8 + 4),0x1e);
+  local_ce0 = 0;
+  iVar12 = 0;
+  do {
+    pbVar15 = local_cc0;
+    uVar17 = 0;
+    uVar5 = (ushort)local_cd0;
+    uVar14 = (ulonglong)*(byte *)*piVar8;
+    local_cd0 = (uint)(uVar5 & 0xff);
+    if (*(byte *)*piVar8 != 0) {
+      puVar13 = local_cac;
+      do {
+        uVar16 = (uint)*pbVar15;
+        if (0xb < uVar16) {
+          MyAssertHandler(0xffffffff822612b8,0x671,0,0xffffffff82261270,uVar16,0xc);
+        }
+        iVar11 = uVar16 * 8 + iVar12;
+        uVar5 = *(ushort *)(&DAT_82e057fc + iVar11);
+        if (uVar5 == 0xff) {
+          uVar14 = 0;
+          goto LAB_82acbdd8;
+        }
+        bVar1 = pbVar15[1];
+        uVar10 = uVar17;
+        puVar9 = puVar13;
+        if (0 < (int)uVar17) {
+          do {
+            if (*puVar9 <= uVar5) break;
+            uVar10 = uVar10 - 1;
+            *(undefined4 *)(puVar9 + 6) = *(undefined4 *)puVar9;
+            *(undefined4 *)(puVar9 + 8) = *(undefined4 *)(puVar9 + 2);
+            *(undefined4 *)(puVar9 + 10) = *(undefined4 *)(puVar9 + 4);
+            puVar9 = puVar9 + -6;
+          } while (0 < (longlong)uVar10);
+        }
+        uVar4 = *(undefined2 *)(&DAT_82e057fe + iVar11);
+        uVar6 = *(undefined4 *)(&DAT_82e05800 + iVar11);
+        uVar2 = (&DAT_822611a8)[(uint)bVar1 * 2];
+        uVar3 = (&DAT_822611a9)[(uint)bVar1 * 2];
+        uVar14 = uVar14 - 1;
+        iVar11 = (int)((uVar10 + (uVar10 & 0x7fffffff) * 2 & 0x3fffffff) << 2);
+        *(ushort *)((int)local_ca0 + iVar11) = uVar5;
+        *(undefined2 *)((int)local_ca0 + iVar11 + 2) = uVar4;
+        uVar17 = uVar17 + 1;
+        *(undefined4 *)((int)local_ca0 + iVar11 + 4) = uVar6;
+        puVar13 = puVar13 + 6;
+        *(undefined1 *)((int)&local_c98 + iVar11) = 0;
+        pbVar15 = pbVar15 + 2;
+        *(undefined1 *)((int)&local_c98 + iVar11 + 1) = uVar2;
+        *(undefined1 *)((int)&local_c98 + iVar11 + 2) = uVar3;
+      } while (uVar14 != 0);
+    }
+    iVar11 = (int)((uVar17 + (uVar17 & 0x7fffffff) * 2 & 0x3fffffff) << 2);
+    *(undefined4 *)((int)local_ca0 + iVar11) = 0xff0000;
+    *(undefined4 *)((int)local_ca0 + iVar11 + 4) = 0xffffffff;
+    *(uint *)((int)&local_c98 + iVar11) = local_cd0;
+    uVar14 = D3DDevice_CreateVertexDeclaration(local_ca0);
+    if ((int)-(uint)(uVar14 == 0) < 0) {
+      uVar7 = R_ErrorDescription();
+      Sys_Error("E:\\Jenkins\\workspace\\iw6_validate_code\\iw6\\code_source\\src\\gfx_d3d\\r_state_vertex.cpp (%i) dx.device->CreateVertexDeclaration( elemTable, &decl ) failed: %s\n"
+                ,0x687,uVar7);
+    }
+    if ((uVar14 & 0xffffffff) == 0) {
+      MyAssertHandler(0xffffffff822612b8,0x689,0,0xffffffff82000c0c,&DAT_822611c8);
+    }
+LAB_82acbdd8:
+    iVar12 = iVar12 + 100;
+    *(int *)(local_ce0 + *piVar8 + 4) = (int)uVar14;
+    local_ce0 = local_ce0 + 4;
+    if (0xa27 < iVar12) {
+      __restgprlr();
+      return;
+    }
+  } while( true );
 }
 

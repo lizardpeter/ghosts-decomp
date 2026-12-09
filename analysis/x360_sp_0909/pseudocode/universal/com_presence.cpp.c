@@ -2,11 +2,26 @@
 
 // 08276BB18  Live_GetMapIndex  (universal/com_presence.cpp:211)
 
-void Live_GetMapIndex(void)
+int Live_GetMapIndex(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined8 uVar1;
+  int iVar2;
+  undefined **ppuVar3;
+  int iVar4;
+  
+  uVar1 = FUN_82a8cfdc();
+  ppuVar3 = &PTR_s_black_ice_821915b0;
+  iVar4 = 0;
+  do {
+    iVar2 = I_stricmp(uVar1,*ppuVar3);
+    if (iVar2 == 0) {
+      return iVar4;
+    }
+    iVar4 = iVar4 + 1;
+    ppuVar3 = &PTR_s_black_ice_821915b0 + iVar4 * 3;
+  } while (**ppuVar3 != '\0');
+  return -1;
 }
 
 
@@ -17,7 +32,6 @@ undefined4 Live_GetMapSource(int param_1)
 {
   if ((-1 < param_1) && (*(char *)(DAT_83fac64c + 0x10) == '\0')) {
     if (0x13 < param_1) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff821916a0,0xff,0,0xffffffff821916f8,0xffffffff82191710,param_1);
     }
     return (&DAT_821915b8)[param_1 * 3];

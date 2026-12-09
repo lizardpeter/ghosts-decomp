@@ -3,3 +3,35 @@
 ; 0829FD208  WaitForSingleObjectEx  (<external>/xenon/xdknov12/core/private/flash/corelibs/xrtl/waitforsingleobjectex.c:82)
   0829FD208  7D8802A6             mfspr r12,LR
   0829FD20C  4808FDC9             bl 0x82a8cfd4
+  0829FD210  9421FF70             stwu r1,-0x90(r1)
+  0829FD214  7C7E1B78             or r30,r3,r3
+  0829FD218  7C9F2378             or r31,r4,r4
+  0829FD21C  7CBB2B78             or r27,r5,r5
+  0829FD220  7DAD6B78             or r13,r13,r13
+  0829FD224  7FE4FB78             or r4,r31,r31
+  0829FD228  38610050             addi r3,r1,0x50
+  0829FD22C  4BFF838D             bl 0x829f55b8
+  0829FD230  7C7D1B78             or r29,r3,r3
+  0829FD234  577C063E             rlwinm r28,r27,0x0,0x18,0x1f
+LAB_829fd238:
+  0829FD238  7FA6EB78             or r6,r29,r29
+  0829FD23C  7F85E378             or r5,r28,r28
+  0829FD240  38800001             li r4,0x1
+  0829FD244  7FC3F378             or r3,r30,r30
+  0829FD248  480C5815             bl 0x82ac2a5c
+  0829FD24C  7C7F1B79             or. r31,r3,r3
+  0829FD250  41800018             blt 0x829fd268
+  0829FD254  2F1B0000             cmpwi cr6,r27,0x0
+  0829FD258  419A001C             beq cr6,0x829fd274
+  0829FD25C  2F1F0101             cmpwi cr6,r31,0x101
+  0829FD260  419AFFD8             beq cr6,0x829fd238
+  0829FD264  48000010             b 0x829fd274
+LAB_829fd268:
+  0829FD268  7FE3FB78             or r3,r31,r31
+  0829FD26C  4BFFF79D             bl 0x829fca08
+  0829FD270  3BE0FFFF             li r31,-0x1
+LAB_829fd274:
+  0829FD274  7DCE7378             or r14,r14,r14
+  0829FD278  7FE3FB78             or r3,r31,r31
+  0829FD27C  38210090             addi r1,r1,0x90
+  0829FD280  4808FDA4             b 0x82a8d024

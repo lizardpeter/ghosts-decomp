@@ -64,6 +64,13 @@ LAB_82be5d0c:
   082BE5D40  38600001             li r3,0x1
   082BE5D44  480D3C88             b 0x82cb99cc
 
+; 082BE5D48  XNetXnAddrToInAddr  (<external>/xenon/xdknov12/core/private/flash/xam/net/dll/xnetapi.cpp:157)
+  082BE5D48  7CA62B78             or r6,r5,r5
+  082BE5D4C  7C852378             or r5,r4,r4
+  082BE5D50  7C641B78             or r4,r3,r3
+  082BE5D54  38600001             li r3,0x1
+  082BE5D58  480D3C84             b 0x82cb99dc
+
 ; 082BE5D60  XNetServerToInAddr  (<external>/xenon/xdknov12/core/private/flash/xam/net/dll/xnetapi.cpp:157)
   082BE5D60  7CA62B78             or r6,r5,r5
   082BE5D64  7C852378             or r5,r4,r4
@@ -118,6 +125,28 @@ LAB_82be5d0c:
 ; 082BE5E08  XNetQosLookup  (<external>/xenon/xdknov12/core/private/flash/xam/net/dll/xnetapi.cpp:157)
   082BE5E08  7D8802A6             mfspr r12,LR
   082BE5E0C  4809871D             bl 0x82c7e528
+  082BE5E10  9421FF60             stwu r1,-0xa0(r1)
+  082BE5E14  7D4B5378             or r11,r10,r10
+  082BE5E18  83E1010C             lwz r31,0x10c(r1)
+  082BE5E1C  7D2A4B78             or r10,r9,r9
+  082BE5E20  83C10104             lwz r30,0x104(r1)
+  082BE5E24  7D094378             or r9,r8,r8
+  082BE5E28  83A100FC             lwz r29,0xfc(r1)
+  082BE5E2C  7CE83B78             or r8,r7,r7
+  082BE5E30  838100F4             lwz r28,0xf4(r1)
+  082BE5E34  7CC73378             or r7,r6,r6
+  082BE5E38  91610054             stw r11,0x54(r1)
+  082BE5E3C  7CA62B78             or r6,r5,r5
+  082BE5E40  93E10074             stw r31,0x74(r1)
+  082BE5E44  7C852378             or r5,r4,r4
+  082BE5E48  93C1006C             stw r30,0x6c(r1)
+  082BE5E4C  7C641B78             or r4,r3,r3
+  082BE5E50  93A10064             stw r29,0x64(r1)
+  082BE5E54  38600001             li r3,0x1
+  082BE5E58  9381005C             stw r28,0x5c(r1)
+  082BE5E5C  480D3C11             bl 0x82cb9a6c
+  082BE5E60  382100A0             addi r1,r1,0xa0
+  082BE5E64  48098714             b 0x82c7e578
 
 ; 082BE5E68  XNetQosServiceLookup  (<external>/xenon/xdknov12/core/private/flash/xam/net/dll/xnetapi.cpp:157)
   082BE5E68  7CA62B78             or r6,r5,r5

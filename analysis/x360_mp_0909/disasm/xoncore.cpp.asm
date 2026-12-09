@@ -175,6 +175,64 @@ LAB_82be7e70:
 ; 082BE7D28  XOnlinepGetContextSize  (<external>/xenon/xdknov12/core/private/flash/xam/online/common/xoncore.cpp:185)
   082BE7D28  7D8802A6             mfspr r12,LR
   082BE7D2C  480967F5             bl 0x82c7e520
+  082BE7D30  9421FF60             stwu r1,-0xa0(r1)
+  082BE7D34  7C6B1B78             or r11,r3,r3
+  082BE7D38  3D4084DA             lis r10,-0x7b26
+  082BE7D3C  7C9D2378             or r29,r4,r4
+  082BE7D40  7CBF2B78             or r31,r5,r5
+  082BE7D44  38A10050             addi r5,r1,0x50
+  082BE7D48  386AFA00             subi r3,r10,0x600
+  082BE7D4C  7D645B78             or r4,r11,r11
+  082BE7D50  7CDA3378             or r26,r6,r6
+  082BE7D54  7CFB3B78             or r27,r7,r7
+  082BE7D58  7D1E4378             or r30,r8,r8
+  082BE7D5C  7D3C4B78             or r28,r9,r9
+  082BE7D60  48001041             bl 0x82be8da0
+  082BE7D64  2C030000             cmpwi r3,0x0
+  082BE7D68  4180008C             blt 0x82be7df4
+  082BE7D6C  57AB0739             rlwinm. r11,r29,0x0,0x1c,0x1c
+  082BE7D70  7FEBFB78             or r11,r31,r31
+  082BE7D74  40820008             bne 0x82be7d7c
+  082BE7D78  8161005C             lwz r11,0x5c(r1)
+LAB_82be7d7c:
+  082BE7D7C  57AA05EF             rlwinm. r10,r29,0x0,0x17,0x17
+  082BE7D80  41820010             beq 0x82be7d90
+  082BE7D84  396B0010             addi r11,r11,0x10
+  082BE7D88  556B0036             rlwinm r11,r11,0x0,0x0,0x1b
+  082BE7D8C  396B0104             addi r11,r11,0x104
+LAB_82be7d90:
+  082BE7D90  1D6B0078             mulli r11,r11,0x78
+  082BE7D94  39400064             li r10,0x64
+  082BE7D98  2B1E0000             cmplwi cr6,r30,0x0
+  082BE7D9C  7D6B5396             divwu r11,r11,r10
+  082BE7DA0  396B0003             addi r11,r11,0x3
+  082BE7DA4  556A003A             rlwinm r10,r11,0x0,0x0,0x1d
+  082BE7DA8  419A0008             beq cr6,0x82be7db0
+  082BE7DAC  915E0000             stw r10,0x0(r30)
+LAB_82be7db0:
+  082BE7DB0  2B1C0000             cmplwi cr6,r28,0x0
+  082BE7DB4  419A000C             beq cr6,0x82be7dc0
+  082BE7DB8  39601000             li r11,0x1000
+  082BE7DBC  917C0000             stw r11,0x0(r28)
+LAB_82be7dc0:
+  082BE7DC0  2B1B0000             cmplwi cr6,r27,0x0
+  082BE7DC4  419A0030             beq cr6,0x82be7df4
+  082BE7DC8  57A907BD             rlwinm. r9,r29,0x0,0x1e,0x1e
+  082BE7DCC  3960004C             li r11,0x4c
+  082BE7DD0  41820008             beq 0x82be7dd8
+  082BE7DD4  39600050             li r11,0x50
+LAB_82be7dd8:
+  082BE7DD8  57A905AD             rlwinm. r9,r29,0x0,0x16,0x16
+  082BE7DDC  41820008             beq 0x82be7de4
+  082BE7DE0  396B0004             addi r11,r11,0x4
+LAB_82be7de4:
+  082BE7DE4  7D6B5214             add r11,r11,r10
+  082BE7DE8  7D6BD214             add r11,r11,r26
+  082BE7DEC  396B2E20             addi r11,r11,0x2e20
+  082BE7DF0  917B0000             stw r11,0x0(r27)
+LAB_82be7df4:
+  082BE7DF4  382100A0             addi r1,r1,0xa0
+  082BE7DF8  48096778             b 0x82c7e570
 
 ; 082BE7E88  XOnlineSetupUserBuffer  (<external>/xenon/xdknov12/core/private/flash/xam/online/common/xoncore.cpp:274)
   082BE7E88  7D8802A6             mfspr r12,LR

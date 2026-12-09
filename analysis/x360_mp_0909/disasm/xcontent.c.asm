@@ -91,6 +91,20 @@ LAB_82bdeb80:
 ; 082BDEB88  XContentDelete  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/xcontent.c:116)
   082BDEB88  7D8802A6             mfspr r12,LR
   082BDEB8C  4809F9A1             bl 0x82c7e52c
+  082BDEB90  9421FF90             stwu r1,-0x70(r1)
+  082BDEB94  7C7F1B78             or r31,r3,r3
+  082BDEB98  7C9E2378             or r30,r4,r4
+  082BDEB9C  7CBD2B78             or r29,r5,r5
+  082BDEBA0  7DAD6B78             or r13,r13,r13
+  082BDEBA4  7FA5EB78             or r5,r29,r29
+  082BDEBA8  7FC4F378             or r4,r30,r30
+  082BDEBAC  7FE3FB78             or r3,r31,r31
+  082BDEBB0  480DAB9D             bl 0x82cb974c
+  082BDEBB4  7C7F1B78             or r31,r3,r3
+  082BDEBB8  7DCE7378             or r14,r14,r14
+  082BDEBBC  7FE3FB78             or r3,r31,r31
+  082BDEBC0  38210070             addi r1,r1,0x70
+  082BDEBC4  4809F9B8             b 0x82c7e57c
 
 ; 082BDEBC8  XContentClose  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/xcontent.c:143)
   082BDEBC8  7D8802A6             mfspr r12,LR
@@ -187,6 +201,20 @@ LAB_82bdeb80:
 ; 082BDED18  XContentGetDeviceName  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/xcontent.c:305)
   082BDED18  7D8802A6             mfspr r12,LR
   082BDED1C  4809F811             bl 0x82c7e52c
+  082BDED20  9421FF90             stwu r1,-0x70(r1)
+  082BDED24  7C7F1B78             or r31,r3,r3
+  082BDED28  7C9E2378             or r30,r4,r4
+  082BDED2C  7CBD2B78             or r29,r5,r5
+  082BDED30  7DAD6B78             or r13,r13,r13
+  082BDED34  7FA5EB78             or r5,r29,r29
+  082BDED38  7FC4F378             or r4,r30,r30
+  082BDED3C  7FE3FB78             or r3,r31,r31
+  082BDED40  480DAA5D             bl 0x82cb979c
+  082BDED44  7C7F1B78             or r31,r3,r3
+  082BDED48  7DCE7378             or r14,r14,r14
+  082BDED4C  7FE3FB78             or r3,r31,r31
+  082BDED50  38210070             addi r1,r1,0x70
+  082BDED54  4809F828             b 0x82c7e57c
 
 ; 082BDED58  XContentCalculateSize  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/xcontent.c:416)
   082BDED58  7D8802A6             mfspr r12,LR

@@ -8,7 +8,6 @@ void CL_SetAckedServerCommand(ulonglong param_1,undefined4 param_2)
   int iVar1;
   
   if ((param_1 & 0xffffffff) != 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8203df60,0x2d5,0,0xffffffff82002ce0,param_1,1);
   }
   if (2 < (int)(&DAT_82e51208)[(int)param_1 * 0x65]) {
@@ -52,7 +51,6 @@ void CL_CreateCoOpPacketUserCmds(undefined8 param_1,longlong param_2)
   
   uVar3 = FUN_82a8cfb8();
   if ((uVar3 & 0xffffffff) != 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8203df60,0x2d5,0,0xffffffff82002ce0,uVar3,1);
   }
   iVar1 = (&DAT_82e51208)[(int)uVar3 * 0x65];
@@ -60,7 +58,6 @@ void CL_CreateCoOpPacketUserCmds(undefined8 param_1,longlong param_2)
   puVar7 = (uint *)(iVar4 + 0xc2c8);
   puVar9 = (uint *)(iVar4 + 0xc2c4);
   if ((int)*puVar9 < (int)*puVar7) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8203ffb0,0x50,0,0xffffffff82000bdc,0xffffffff8203ff68);
   }
   if (*puVar9 == 0) {
@@ -81,7 +78,6 @@ void CL_CreateCoOpPacketUserCmds(undefined8 param_1,longlong param_2)
   MSG_Init(&stack0x00000000 + -0xd0,param_2 + 0x10,0x800);
   if ((2 < iVar1) && (*(int *)(DAT_83bc00dc + 0x10) == 0)) {
     if (*(int *)(iVar4 + 0x1068) < (int)*puVar9) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff8203ffb0,0x62,0,0xffffffff82000bdc,0xffffffff8203ff28);
     }
     if ((int)*puVar9 < *(int *)(iVar4 + 0x1068)) {
@@ -93,7 +89,6 @@ void CL_CreateCoOpPacketUserCmds(undefined8 param_1,longlong param_2)
           CoOp_DebugPrint(0xffffffff8203fe94,uVar5,*puVar10,*(undefined4 *)(iVar4 + 0xc2cc));
           MSG_WriteDeltaUsercmd(&stack0x00000000 + -0xd0,puVar8,puVar10);
           if (local_d0[0] != 0) {
-                    /* WARNING: Subroutine does not return */
             MyAssertHandler(0xffffffff8203ffb0,0x6e,0,0xffffffff82000bdc,0xffffffff8203fed4);
           }
           *puVar7 = *puVar9;
@@ -106,14 +101,13 @@ void CL_CreateCoOpPacketUserCmds(undefined8 param_1,longlong param_2)
       } while ((int)*puVar9 < *(int *)(iVar4 + 0x1068));
     }
   }
-  if ((-1 < local_c0) && (local_c0 < 0x801)) {
-    *(int *)(iVar2 + 8) = local_c0;
-    CoOp_DebugPrint(0xffffffff8203fe00,*(undefined4 *)(iVar4 + 0xc2cc),local_c0,
-                    *(undefined4 *)(iVar2 + 0xc));
-    return;
+  if ((local_c0 < 0) || (0x800 < local_c0)) {
+    MyAssertHandler(0xffffffff8203ffb0,0x7c,0,0xffffffff8203fe50,local_c0,0,0x800);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff8203ffb0,0x7c,0,0xffffffff8203fe50,local_c0,0,0x800);
+  *(int *)(iVar2 + 8) = local_c0;
+  CoOp_DebugPrint(0xffffffff8203fe00,*(undefined4 *)(iVar4 + 0xc2cc),local_c0,
+                  *(undefined4 *)(iVar2 + 0xc));
+  return;
 }
 
 
@@ -131,7 +125,6 @@ void CL_CreateCoOpPacketReliableCmds(undefined8 param_1,longlong param_2)
   iVar1 = (int)param_2;
   *(undefined4 *)(iVar1 + 0x810) = 0;
   if (*(int *)(iVar3 + 4) < *(int *)(iVar3 + 8)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8203ffb0,0x8c,0,0xffffffff82000bdc,0xffffffff82040040);
   }
   if (*(int *)(iVar3 + 8) < *(int *)(iVar3 + 4)) {
@@ -141,7 +134,6 @@ void CL_CreateCoOpPacketReliableCmds(undefined8 param_1,longlong param_2)
       }
       *(int *)(iVar3 + 8) = *(int *)(iVar3 + 8) + 1;
       if ((ulonglong)DAT_82e511f8 <= (uVar2 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff8203df60,0x2c7,0,0xffffffff82001118,uVar2);
       }
       CoOp_DebugPrint(0xffffffff82040000,*(uint *)(iVar3 + 8),
@@ -161,8 +153,59 @@ void CL_CreateCoOpPacketReliableCmds(undefined8 param_1,longlong param_2)
 void CL_CreateCoOpPacket(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  uint uVar1;
+  undefined8 uVar2;
+  int iVar3;
+  int iVar4;
+  undefined4 uVar5;
+  char cVar6;
+  undefined *puVar7;
+  uint *puVar8;
+  uint *puVar9;
+  
+  uVar2 = FUN_82a8cfd4();
+  iVar3 = CL_GetLocalClientGlobals();
+  iVar4 = CoOp_GetMyServerClientNum(uVar2);
+  puVar9 = (uint *)(iVar3 + 0xc2cc);
+  iVar3 = (*puVar9 & 0xf) * 0x1014 + iVar4 * 0x12f60;
+  puVar7 = &DAT_82e51398 + iVar3 + 0x2de0;
+  iVar4 = G_GetTime();
+  *(int *)(&DAT_82e51398 + iVar3 + 0x2de0) = iVar4 + *(int *)(DAT_84253764 + 0x10) * 0x32;
+  uVar5 = CoOp_GetRollingChecksum();
+  *(undefined4 *)(&DAT_82e51398 + iVar3 + 0x2de4) = uVar5;
+  CoOp_DebugPrint(0xffffffff820400a8,*puVar9,*(undefined4 *)(&DAT_82e51398 + iVar3 + 0x2de0));
+  CL_CreateCoOpPacketUserCmds(uVar2,puVar7);
+  CL_CreateCoOpPacketReliableCmds(uVar2,puVar7);
+  cVar6 = CoOp_IsClientNumActive(0);
+  if (cVar6 == '\0') goto LAB_82403684;
+  cVar6 = CoOp_IsClientNumLocal(0);
+  uVar1 = *puVar9;
+  if (cVar6 == '\0') {
+    iVar3 = (uVar1 & 0xf) + (uVar1 & 0xf) * 2;
+    puVar8 = &DAT_82e53cf8 + iVar3;
+    if (-1 < (int)(&DAT_82e53cf8)[iVar3]) {
+      iVar3 = *(int *)(&DAT_82e53d00 + iVar3 * 4);
+      goto LAB_82403658;
+    }
+  }
+  else {
+    iVar3 = (uVar1 & 0xf) + (uVar1 & 0xf) * 2;
+    puVar8 = &DAT_82e540b8 + iVar3;
+    if (-1 < (int)(&DAT_82e540b8)[iVar3]) {
+      iVar3 = *(int *)(&DAT_82e540bc + iVar3 * 4);
+LAB_82403658:
+      if (iVar3 < 0) {
+        Com_Error(1,0xffffffff8204008c);
+      }
+    }
+  }
+  uVar1 = *puVar9;
+  puVar8[1] = 0xffffffff;
+  puVar8[2] = 0xffffffff;
+  *puVar8 = uVar1;
+LAB_82403684:
+  *puVar9 = *puVar9 + 1;
+  return;
 }
 
 
@@ -181,11 +224,72 @@ void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)
 
 // 082403698  CL_WriteCoOpAck  (client/cl_coop.cpp:218)
 
-void CL_WriteCoOpAck(void)
+void CL_WriteCoOpAck(undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  uint uVar1;
+  ulonglong uVar2;
+  int iVar3;
+  int *piVar4;
+  int *piVar5;
+  longlong lVar6;
+  longlong lVar7;
+  int aiStack_74 [29];
+  
+  uVar2 = FUN_82a8cfd4();
+  if ((uVar2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8203ffb0,0xe3,0,0xffffffff82000bdc,0xffffffff82027164);
+  }
+  lVar6 = 0;
+  iVar3 = Sys_Milliseconds();
+  piVar5 = aiStack_74;
+  piVar4 = &DAT_82e53dc0 + param_2 * 0x4bd8;
+  lVar7 = 4;
+  do {
+    if (((-1 < *piVar4) && (0 < piVar4[-1])) && (piVar4[-2] < 0)) {
+      piVar5[1] = *piVar4;
+      lVar6 = lVar6 + 1;
+      piVar4[-2] = iVar3;
+      piVar5 = piVar5 + 1;
+    }
+    if (((-1 < piVar4[0xc]) && (0 < piVar4[0xb])) && (piVar4[10] < 0)) {
+      piVar5[1] = piVar4[0xc];
+      lVar6 = lVar6 + 1;
+      piVar4[10] = iVar3;
+      piVar5 = piVar5 + 1;
+    }
+    if (((-1 < piVar4[0x18]) && (0 < piVar4[0x17])) && (piVar4[0x16] < 0)) {
+      piVar5[1] = piVar4[0x18];
+      lVar6 = lVar6 + 1;
+      piVar4[0x16] = iVar3;
+      piVar5 = piVar5 + 1;
+    }
+    if (((-1 < piVar4[0x24]) && (0 < piVar4[0x23])) && (piVar4[0x22] < 0)) {
+      piVar5 = piVar5 + 1;
+      *piVar5 = piVar4[0x24];
+      lVar6 = lVar6 + 1;
+      piVar4[0x22] = iVar3;
+    }
+    piVar4 = piVar4 + 0x30;
+    lVar7 = lVar7 + -1;
+  } while (lVar7 != 0);
+  uVar1 = (uint)lVar6;
+  if ((uVar1 & 0xff) != uVar1) {
+    MyAssertHandler(0xffffffff8203ffb0,0xf4,0,0xffffffff82000bdc,0xffffffff82040124);
+  }
+  MSG_WriteByte(uVar2,lVar6);
+  CoOp_DebugPrint(0xffffffff82040100,lVar6);
+  if (0 < (int)uVar1) {
+    piVar5 = aiStack_74;
+    do {
+      piVar5 = piVar5 + 1;
+      iVar3 = *piVar5;
+      CoOp_DebugPrint(0xffffffff820400dc,iVar3);
+      MSG_WriteLong(uVar2,iVar3);
+      lVar6 = lVar6 + -1;
+    } while (lVar6 != 0);
+  }
+  return;
 }
 
 
@@ -216,16 +320,13 @@ void CL_WriteCoOpCommands(undefined8 param_1,undefined8 param_2,ulonglong param_
   uVar6 = Sys_Milliseconds();
   iVar9 = *(int *)(DAT_84253764 + 0x10);
   if ((uVar4 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8203ffb0,0x110,0,0xffffffff82000bdc,0xffffffff82027164);
   }
   if ((param_3 & 0xffffffff) != 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8203ffb0,0x111,0,0xffffffff82040298,param_3,1);
   }
   cVar8 = CoOp_IsClientNumLocal(param_3);
   if (cVar8 != '\0') {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8203ffb0,0x112,0,0xffffffff82000bdc,0xffffffff8204026c);
   }
   iVar15 = (int)param_3;
@@ -375,24 +476,70 @@ ulonglong CoOp_IsClientNumActive(ulonglong param_1)
 
 {
   if ((param_1 & 0xffffffff) != 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82028e40,0x139,0,0xffffffff82002c40,param_1,1);
   }
   if (DAT_82db6a50 == '\0') {
     return ((~(DAT_82c01c94 ^ param_1) & 0xffffffff) >> 0x1f) + (ulonglong)(DAT_82c01c94 <= param_1)
            & 1;
   }
-  return (ulonglong)((&DAT_82e513a8)[(int)param_1 * 0x4bd8] != 0);
+  return (ulonglong)(*(int *)(&DAT_82e513a8 + (int)param_1 * 0x25ec) != 0);
 }
 
 
 // 082403C48  CL_SendCoOpPacket  (client/cl_coop.cpp:376)
 
-void CL_SendCoOpPacket(void)
+void CL_SendCoOpPacket(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  ulonglong uVar1;
+  undefined8 uVar2;
+  int iVar3;
+  uint uVar4;
+  int iVar5;
+  undefined *puVar6;
+  int local_1050 [2];
+  undefined4 local_1048;
+  undefined4 local_1040;
+  undefined1 auStack_1030 [4144];
+  
+  uVar1 = FUN_82a8cfd4();
+  uVar2 = Sys_Milliseconds();
+  iVar5 = (int)param_2;
+  iVar3 = iVar5 * 0x12f60;
+  puVar6 = &DAT_82e51398 + iVar3;
+  if ((uVar1 & 0xffffffff) != 0) {
+    MyAssertHandler(0xffffffff8203df60,0x2d5,0,0xffffffff82002ce0,uVar1,1);
+  }
+  if ((((&DAT_82e51208)[(int)uVar1 * 0x65] != 1) && ((&DAT_82e51208)[(int)uVar1 * 0x65] != 2)) &&
+     (*(int *)(DAT_83bc00dc + 0x10) == 0)) {
+    (&DAT_82e539b8)[iVar5 * 0x4bd8] = (int)uVar2;
+    uVar4 = (&DAT_82e539f0)[iVar5 * 0x4bd8] + 1;
+    (&DAT_82e539f0)[iVar5 * 0x4bd8] = uVar4;
+    *(uint *)(puVar6 + ((uVar4 & 0xf) + (uVar4 & 0xf) * 2) * 0x10 + 0x2668) = uVar4;
+    *(int *)(puVar6 + (((&DAT_82e539f0)[iVar5 * 0x4bd8] & 0xf) +
+                      ((&DAT_82e539f0)[iVar5 * 0x4bd8] & 0xf) * 2) * 0x10 + 0x2660) = (int)uVar2;
+    *(undefined4 *)
+     (puVar6 + (((&DAT_82e539f0)[iVar5 * 0x4bd8] & 0xf) +
+               ((&DAT_82e539f0)[iVar5 * 0x4bd8] & 0xf) * 2) * 0x10 + 0x2664) = 0xffffffff;
+    CoOp_DebugPrint(0xffffffff820402d8,(&DAT_82e539f0)[iVar5 * 0x4bd8],uVar2,DAT_82e511e8);
+    MSG_Init(local_1050,auStack_1030,0x1000);
+    uVar2 = GetProtocolVersion();
+    MSG_WriteLong(local_1050,uVar2);
+    MSG_WriteLong(local_1050,DAT_82e511e8);
+    MSG_WriteLong(local_1050,(&DAT_82e539f0)[iVar5 * 0x4bd8]);
+    CL_WriteCoOpAck(local_1050,param_2);
+    CL_WriteCoOpCommands(local_1050,uVar1,param_2);
+    if (local_1050[0] != 0) {
+      Com_Error(1,0xffffffff8204008c);
+    }
+    Netchan_Transmit(puVar6,local_1040,local_1048);
+    iVar5 = *(int *)(&DAT_82e513c4 + iVar3);
+    while (iVar5 != 0) {
+      Netchan_TransmitNextFragment(puVar6);
+      iVar5 = *(int *)(&DAT_82e513c4 + iVar3);
+    }
+  }
+  return;
 }
 
 

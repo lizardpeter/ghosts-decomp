@@ -49,6 +49,85 @@
 ; 082A70908  bdTeamProposal::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdTeams/bdTeamProposal.cpp:21)
   082A70908  7D8802A6             mfspr r12,LR
   082A7090C  4801C6CD             bl 0x82a8cfd8
+  082A70910  3BE1FF80             subi r31,r1,0x80
+  082A70914  9421FF80             stwu r1,-0x80(r1)
+  082A70918  7C7E1B78             or r30,r3,r3
+  082A7091C  909F009C             stw r4,0x9c(r31)
+  082A70920  7C9D2378             or r29,r4,r4
+  082A70924  81640000             lwz r11,0x0(r4)
+  082A70928  2B0B0000             cmplwi cr6,r11,0x0
+  082A7092C  917F0054             stw r11,0x54(r31)
+  082A70930  419A0024             beq cr6,0x82a70954
+  082A70934  396B0004             addi r11,r11,0x4
+LAB_82a70938:
+  082A70938  7D2000A6             mfmsr r9
+  082A7093C  7DA10164             mtmsrd r13,1
+  082A70940  7D405828             lwarx r10,0,r11
+  082A70944  394A0001             addi r10,r10,0x1
+  082A70948  7D40592D             stwcx. r10,0,r11
+  082A7094C  7D210164             mtmsrd r9,1
+  082A70950  4082FFE8             bne 0x82a70938
+LAB_82a70954:
+  082A70954  389E0008             addi r4,r30,0x8
+  082A70958  387F0054             addi r3,r31,0x54
+  082A7095C  4BFF4ECD             bl 0x82a65828
+  082A70960  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082A70964  4182001C             beq 0x82a70980
+  082A70968  389E0028             addi r4,r30,0x28
+  082A7096C  807D0000             lwz r3,0x0(r29)
+  082A70970  4BFF1EF9             bl 0x82a62868
+  082A70974  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082A70978  39600001             li r11,0x1
+  082A7097C  40820008             bne 0x82a70984
+LAB_82a70980:
+  082A70980  39600000             li r11,0x0
+LAB_82a70984:
+  082A70984  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  082A70988  41820020             beq 0x82a709a8
+  082A7098C  38A00040             li r5,0x40
+  082A70990  807D0000             lwz r3,0x0(r29)
+  082A70994  389E0030             addi r4,r30,0x30
+  082A70998  4BFF1FA1             bl 0x82a62938
+  082A7099C  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082A709A0  39600001             li r11,0x1
+  082A709A4  40820008             bne 0x82a709ac
+LAB_82a709a8:
+  082A709A8  39600000             li r11,0x0
+LAB_82a709ac:
+  082A709AC  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  082A709B0  41820020             beq 0x82a709d0
+  082A709B4  38A00040             li r5,0x40
+  082A709B8  807D0000             lwz r3,0x0(r29)
+  082A709BC  389E0070             addi r4,r30,0x70
+  082A709C0  4BFF1F79             bl 0x82a62938
+  082A709C4  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082A709C8  39600001             li r11,0x1
+  082A709CC  40820008             bne 0x82a709d4
+LAB_82a709d0:
+  082A709D0  39600000             li r11,0x0
+LAB_82a709d4:
+  082A709D4  39400400             li r10,0x400
+  082A709D8  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  082A709DC  915F0050             stw r10,0x50(r31)
+  082A709E0  41820020             beq 0x82a70a00
+  082A709E4  38BF0050             addi r5,r31,0x50
+  082A709E8  807D0000             lwz r3,0x0(r29)
+  082A709EC  389E00B0             addi r4,r30,0xb0
+  082A709F0  4BFF1FE1             bl 0x82a629d0
+  082A709F4  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082A709F8  39600001             li r11,0x1
+  082A709FC  40820008             bne 0x82a70a04
+LAB_82a70a00:
+  082A70A00  39600000             li r11,0x0
+LAB_82a70a04:
+  082A70A04  815F0050             lwz r10,0x50(r31)
+  082A70A08  557C063E             rlwinm r28,r11,0x0,0x18,0x1f
+  082A70A0C  915E04B0             stw r10,0x4b0(r30)
+  082A70A10  7FA3EB78             or r3,r29,r29
+  082A70A14  4BE304CD             bl 0x828a0ee0
+  082A70A18  7F83E378             or r3,r28,r28
+  082A70A1C  383F0080             addi r1,r31,0x80
+  082A70A20  4801C608             b 0x82a8d028
 
 ; 082A708A8  bdTeamProposal::sizeOf  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdTeams/bdTeamProposal.cpp:34)
   082A708A8  386004B8             li r3,0x4b8

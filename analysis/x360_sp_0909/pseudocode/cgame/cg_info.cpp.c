@@ -8,7 +8,6 @@ void CG_DrawInformation(undefined8 param_1)
   int iVar1;
   
   if (DAT_82c7d328 != '\0') {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820282f8,0x8d,0,0xffffffff82000bdc,0xffffffff82028348);
   }
   iVar1 = CG_GetLocalClientGlobals(param_1);

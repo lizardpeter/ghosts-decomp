@@ -151,10 +151,34 @@ LAB_82b0e594:
 
 // 082B0E840  jinit_inverse_dct  (jpeg-6/jddctmgr.c:248)
 
-void jinit_inverse_dct(void)
+undefined4 * jinit_inverse_dct(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int iVar1;
+  undefined4 *puVar2;
+  void *_Dst;
+  undefined4 *puVar3;
+  undefined4 *puVar4;
+  int iVar5;
+  
+  iVar1 = FUN_82c7e524();
+  puVar2 = (undefined4 *)(*(code *)**(undefined4 **)(iVar1 + 4))(iVar1,1,0x54);
+  *(undefined4 **)(iVar1 + 0x1a4) = puVar2;
+  iVar5 = 0;
+  *puVar2 = start_pass;
+  if (0 < *(int *)(iVar1 + 0x2c)) {
+    puVar4 = (undefined4 *)(*(int *)(iVar1 + 0xcc) + -4);
+    puVar3 = puVar2 + 10;
+    do {
+      _Dst = (void *)(*(code *)**(undefined4 **)(iVar1 + 4))(iVar1,1,0x100);
+      puVar4 = puVar4 + 0x15;
+      *puVar4 = _Dst;
+      puVar2 = memset(_Dst,0,0x100);
+      puVar3 = puVar3 + 1;
+      *puVar3 = 0xffffffff;
+      iVar5 = iVar5 + 1;
+    } while (iVar5 < *(int *)(iVar1 + 0x2c));
+  }
+  return puVar2;
 }
 

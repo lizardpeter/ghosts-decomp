@@ -36,7 +36,6 @@ void CL_Netchan_UpdateProfileStats(ulonglong param_1)
   longlong lVar1;
   
   if (1 < (param_1 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8200b010,0x54f,0,0xffffffff82000ff8,param_1,2);
   }
   if ((&DAT_830d7764)[(int)param_1 * 0x77] != 0) {
@@ -77,12 +76,10 @@ void CL_Netchan_PrintProfileStats(undefined8 param_1,int param_2)
   uVar5 = FUN_82c7e518();
   lVar7 = 0x50;
   if (1 < (uVar5 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8200b010,0x54f,0,0xffffffff82000ff8,uVar5,2);
   }
   if ((&DAT_830d7764)[(int)uVar5 * 0x77] != 0) {
     if (*(int *)(DAT_83d211e4 + 0x10) == 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff820726c0,199,0,0xffffffff82000c0c,0xffffffff82072718);
     }
     CL_Netchan_UpdateProfileStats(uVar5);

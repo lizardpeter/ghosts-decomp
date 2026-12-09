@@ -123,21 +123,96 @@ void Ebml_StartSubElement(int param_1,undefined4 *param_2,undefined8 param_3)
 
 // 082B37ED0  Ebml_EndSubElement  (WebM_atvi_opt/vp8_webm.cpp:120)
 
-void Ebml_EndSubElement(void)
+void Ebml_EndSubElement(undefined8 param_1,undefined4 *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined1 uVar1;
+  undefined4 uVar2;
+  int iVar3;
+  undefined1 *puVar4;
+  longlong lVar5;
+  undefined1 auStack_29 [41];
+  
+  iVar3 = FUN_82c7e52c();
+  uVar2 = *(undefined4 *)(iVar3 + 0x18);
+  lVar5 = 8;
+  puVar4 = auStack_29;
+  *(undefined4 *)(iVar3 + 0x18) = *param_2;
+  do {
+    uVar1 = *puVar4;
+    lVar5 = lVar5 + -1;
+    puVar4 = puVar4 + -1;
+    **(undefined1 **)(iVar3 + 0x18) = uVar1;
+    *(int *)(iVar3 + 0x18) = *(int *)(iVar3 + 0x18) + 1;
+  } while (lVar5 != 0);
+  *(undefined4 *)(iVar3 + 0x18) = uVar2;
+  return;
 }
 
 
 // 082B37F88  write_webm_file_header  (WebM_atvi_opt/vp8_webm.cpp:148)
 
-void write_webm_file_header(void)
+void write_webm_file_header(undefined8 param_1,int param_2,int *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined4 uVar1;
+  undefined4 uVar2;
+  longlong lVar3;
+  undefined8 uVar4;
+  double dVar5;
+  undefined1 auStack_40 [8];
+  longlong local_38;
+  undefined1 auStack_30 [48];
+  
+  lVar3 = FUN_82c7e52c();
+  Ebml_StartSubElement(lVar3,auStack_40,0x1a45dfa3);
+  Ebml_SerializeUnsigned(lVar3,0x4286,1);
+  Ebml_SerializeUnsigned(lVar3,0x42f7,1);
+  Ebml_SerializeUnsigned(lVar3,0x42f2,4);
+  Ebml_SerializeUnsigned(lVar3,0x42f3,8);
+  Ebml_SerializeString(lVar3,0x4282,0xffffffff82271330);
+  Ebml_SerializeUnsigned(lVar3,0x4287,2);
+  Ebml_SerializeUnsigned(lVar3,0x4285,2);
+  uVar4 = Ebml_EndSubElement(lVar3,auStack_40);
+  Ebml_StartSubElement(uVar4,lVar3 + 0x10,0x18538067);
+  Ebml_StartSubElement(lVar3,auStack_30,0x1654ae6b);
+  Ebml_StartSubElement(lVar3,auStack_40,0xae);
+  Ebml_SerializeUnsigned(lVar3,0xd7,1);
+  Ebml_SerializeUnsigned32(lVar3,0x73c5,1);
+  Ebml_SerializeUnsigned(lVar3,0x83,1);
+  Ebml_SerializeString(lVar3,0x86,0xffffffff82271328);
+  local_38 = (longlong)*param_3;
+  uVar1 = *(undefined4 *)(param_2 + 0xc);
+  uVar2 = *(undefined4 *)(param_2 + 0x10);
+  dVar5 = (double)(float)((double)(longlong)param_3[1] / (double)local_38);
+  Ebml_StartSubElement(lVar3,&local_38,0xe0);
+  Ebml_SerializeUnsigned(lVar3,0xb0,uVar1);
+  Ebml_SerializeUnsigned(lVar3,0xba,uVar2);
+  if (DAT_84d7cfc4 == '\0') {
+    Ebml_SerializeUnsigned(lVar3,0x54b0,4);
+    uVar4 = 3;
+  }
+  else {
+    Ebml_SerializeUnsigned(lVar3,0x54b0,0x10);
+    uVar4 = 9;
+  }
+  Ebml_SerializeUnsigned(lVar3,0x54ba,uVar4);
+  Ebml_SerializeFloat(dVar5,lVar3,0x2383e3);
+  uVar4 = Ebml_EndSubElement(lVar3,&local_38);
+  uVar4 = Ebml_EndSubElement(uVar4,auStack_40);
+  Ebml_StartSubElement(uVar4,auStack_40,0xae);
+  Ebml_SerializeUnsigned(lVar3,0xd7,2);
+  Ebml_SerializeUnsigned32(lVar3,0x73c5,2);
+  Ebml_SerializeUnsigned(lVar3,0x83,2);
+  Ebml_SerializeString(lVar3,0x86,0xffffffff82271318);
+  Ebml_StartSubElement(lVar3,&local_38,0xe1);
+  Ebml_SerializeFloat(0x40d7700000000000,lVar3,0xb5);
+  Ebml_SerializeUnsigned(lVar3,0x9f,1);
+  Ebml_SerializeUnsigned(lVar3,0x6264,0x10);
+  uVar4 = Ebml_EndSubElement(lVar3,&local_38);
+  uVar4 = Ebml_EndSubElement(uVar4,auStack_40);
+  Ebml_EndSubElement(uVar4,auStack_30);
+  return;
 }
 
 
@@ -469,20 +544,142 @@ vp8_Init(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined4 par
 
 // 082B388C8  vp8_AddFrame  (WebM_atvi_opt/vp8_webm.cpp:467)
 
-void vp8_AddFrame(void)
+undefined4
+vp8_AddFrame(undefined8 param_1,undefined8 param_2,undefined8 param_3,ulonglong param_4,
+            longlong param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  ulonglong uVar1;
+  int iVar2;
+  int *piVar3;
+  undefined4 local_40;
+  uint local_3c;
+  uint local_38;
+  int local_34;
+  int local_30 [12];
+  
+  DAT_84d80b28 = FUN_82c7e528();
+  param_4 = -(ulonglong)(param_5 != 0) & param_4;
+  uVar1 = stbi_jpeg_load_from_memory_yuv(param_2,param_3,&local_3c,&local_38,&local_34,local_30);
+  if (((((uVar1 & 0xffffffff) != 0) && (local_3c == DAT_84d80a2c)) && (local_38 == DAT_84d80a30)) &&
+     ((((int)local_3c >> 1) + (uint)((int)local_3c < 0 && (local_3c & 1) != 0) == local_34 &&
+      (((int)local_38 >> 1) + (uint)((int)local_38 < 0 && (local_38 & 1) != 0) == local_30[0])))) {
+    memcpy(DAT_84d80a3c,(void *)uVar1,local_3c * local_38 + local_34 * local_30[0] * 2);
+    mspace_free(DAT_84d80b08,uVar1);
+    iVar2 = vpx_codec_encode(0xffffffff84d80aec,0xffffffff84d80a20,DAT_84d80b0c,1,0,1);
+    if (iVar2 == 0) {
+      local_40 = 0;
+      piVar3 = (int *)vpx_codec_get_cx_data(0xffffffff84d80aec,&local_40);
+      while (piVar3 != (int *)0x0) {
+        if (*piVar3 == 0) {
+          write_webm_block(0xffffffff84d80b10,0xffffffff84d80a70,piVar3,param_4,param_5);
+          param_4 = 0;
+        }
+        piVar3 = (int *)vpx_codec_get_cx_data(0xffffffff84d80aec,&local_40);
+      }
+      DAT_84d80b0c = DAT_84d80b0c + 1;
+      return DAT_84d80b28;
+    }
+  }
+  return 0;
 }
 
 
 // 082B38A40  vp8_End  (WebM_atvi_opt/vp8_webm.cpp:507)
 
-void vp8_End(void)
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined1 * vp8_End(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  bool bVar1;
+  undefined1 uVar2;
+  size_t _Size;
+  ulonglong uVar3;
+  undefined1 *puVar4;
+  int iVar5;
+  int *piVar6;
+  longlong lVar7;
+  uint uVar8;
+  uint uVar9;
+  undefined1 local_50;
+  undefined4 local_4c;
+  undefined4 local_48;
+  undefined4 local_44;
+  
+  puVar4 = (undefined1 *)FUN_82c7e520();
+  DAT_84d80b28 = puVar4;
+  iVar5 = vpx_codec_encode(0xffffffff84d80aec,0,DAT_84d80b0c,1,0,1);
+  if (iVar5 == 0) {
+    local_48 = 0;
+    piVar6 = (int *)vpx_codec_get_cx_data(0xffffffff84d80aec,&local_48);
+    uVar3 = DAT_84d80b18;
+    while (DAT_84d80b18 = uVar3, piVar6 != (int *)0x0) {
+      if (*piVar6 == 0) {
+        uVar8 = 0;
+        DAT_84d80b18 = (ulonglong)(*(longlong *)(piVar6 + 4) * (longlong)DAT_84d80a84 * 1000) /
+                       (ulonglong)(longlong)DAT_84d80a88;
+        trapDoubleWordImmediate(6,(longlong)DAT_84d80a88,0);
+        if ((longlong)DAT_84d80b18 <= (longlong)uVar3) {
+          DAT_84d80b18 = uVar3 + 1;
+        }
+        bVar1 = (longlong)(DAT_84d80b18 - _DAT_84d80b2c) < 0x8000;
+        uVar9 = (uint)DAT_84d80b18;
+        if (bVar1) {
+          uVar8 = (uVar9 & 0xffff) - (_DAT_84d80b2c & 0xffff);
+        }
+        if ((!bVar1) || ((piVar6[7] & 1U) != 0)) {
+          if (DAT_84d80b30._0_4_ != 0) {
+            Ebml_EndSubElement(0xffffffff84d80b10,0xffffffff84d80b24);
+          }
+          DAT_84d80b30._0_4_ = 1;
+          uVar8 = 0;
+          _DAT_84d80b2c = uVar9;
+          Ebml_StartSubElement(0xffffffff84d80b10,0xffffffff84d80b24,0x1f43b675);
+          Ebml_SerializeUnsigned(0xffffffff84d80b10,0xe7,_DAT_84d80b2c);
+        }
+        Ebml_WriteID(0xffffffff84d80b10,0xa3);
+        lVar7 = 4;
+        puVar4 = (undefined1 *)((int)&local_4c + 3);
+        do {
+          uVar2 = *puVar4;
+          lVar7 = lVar7 + -1;
+          puVar4 = puVar4 + -1;
+          *DAT_84d80b28 = uVar2;
+          DAT_84d80b28 = DAT_84d80b28 + 1;
+        } while (lVar7 != 0);
+        uVar8 = uVar8 & 0xffff;
+        lVar7 = 2;
+        local_4c._3_1_ = (undefined1)uVar8;
+        puVar4 = (undefined1 *)((int)&local_44 + 1);
+        local_4c._2_1_ = (undefined1)(uVar8 >> 8);
+        *DAT_84d80b28 = local_50;
+        DAT_84d80b28 = DAT_84d80b28 + 1;
+        local_44 = (uint)CONCAT11((undefined1)local_4c,local_4c._2_1_) << 0x10;
+        do {
+          uVar2 = *puVar4;
+          lVar7 = lVar7 + -1;
+          puVar4 = puVar4 + -1;
+          *DAT_84d80b28 = uVar2;
+          DAT_84d80b28 = DAT_84d80b28 + 1;
+        } while (lVar7 != 0);
+        *DAT_84d80b28 = local_50;
+        DAT_84d80b28 = DAT_84d80b28 + 1;
+        _Size = piVar6[3];
+        local_4c = uVar8;
+        memcpy(DAT_84d80b28,(void *)piVar6[2],_Size);
+        DAT_84d80b28 = DAT_84d80b28 + _Size;
+      }
+      piVar6 = (int *)vpx_codec_get_cx_data(0xffffffff84d80aec,&local_48);
+      uVar3 = DAT_84d80b18;
+    }
+    DAT_84d80b0c = DAT_84d80b0c + 1;
+    stbi_set_allocator(0,0);
+    puVar4 = DAT_84d80b28;
+  }
+  else {
+    stbi_set_allocator(0,0);
+  }
+  return puVar4;
 }
 

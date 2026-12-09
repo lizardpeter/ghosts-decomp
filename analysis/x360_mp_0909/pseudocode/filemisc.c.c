@@ -41,8 +41,14 @@ BOOL MoveFileA(LPCSTR lpExistingFileName,LPCSTR lpNewFileName)
 BOOL MoveFileExA(LPCSTR lpExistingFileName,LPCSTR lpNewFileName,DWORD dwFlags)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c(lpExistingFileName,lpNewFileName,dwFlags);
+  LPCSTR lpExistingFileName_00;
+  BOOL BVar1;
+  
+  lpExistingFileName_00 = (LPCSTR)FUN_82c7e52c(lpExistingFileName);
+  BVar1 = MoveFileWithProgressA
+                    (lpExistingFileName_00,lpNewFileName,(LPPROGRESS_ROUTINE)0x0,(LPVOID)0x0,dwFlags
+                    );
+  return BVar1;
 }
 
 
@@ -53,7 +59,57 @@ BOOL MoveFileWithProgressA
                LPVOID lpData,DWORD dwFlags)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520(lpExistingFileName,lpNewFileName,lpProgressRoutine,lpData,dwFlags);
+  undefined8 uVar1;
+  undefined8 uVar2;
+  BOOL BVar3;
+  BOOL BVar4;
+  longlong lVar5;
+  ulonglong uVar6;
+  undefined4 local_80 [2];
+  undefined1 auStack_78 [8];
+  undefined1 auStack_70 [8];
+  undefined4 local_68;
+  undefined1 *local_64;
+  undefined4 local_60;
+  byte local_50 [4];
+  undefined4 local_4c;
+  undefined1 auStack_48 [72];
+  LPCSTR lpExistingFileName_00;
+  
+  uVar6 = (ulonglong)(int)dwFlags;
+  lVar5 = (longlong)(int)lpNewFileName;
+  uVar1 = FUN_82c7e520(lpExistingFileName);
+  RtlInitAnsiString(auStack_78,uVar1);
+  local_64 = auStack_78;
+  local_60 = 0x40;
+  local_68 = 0xfffffffd;
+  uVar2 = NtOpenFile(local_80,0x110000,&local_68,auStack_70,7,0x4020);
+  if (-1 < (int)uVar2) {
+    local_50[0] = (byte)uVar6 & 1;
+    local_4c = 0xfffffffd;
+    RtlInitAnsiString(auStack_48,lVar5);
+    uVar2 = NtSetInformationFile(local_80[0],auStack_70,local_50,0x10,10);
+    NtClose(local_80[0]);
+    if (-1 < (int)uVar2) {
+      return 1;
+    }
+    if (((int)uVar2 == -0x3fffff2c) && ((uVar6 & 2) != 0)) {
+      lpExistingFileName_00 = (LPCSTR)uVar1;
+      BVar3 = CopyFileExA(lpExistingFileName_00,(LPCSTR)lVar5,lpProgressRoutine,lpData,(LPBOOL)0x0,
+                          (uint)LZCOUNT((uint)local_50[0]) >> 5 | 4);
+      if (BVar3 == 0) {
+        return 0;
+      }
+      BVar4 = DeleteFileA(lpExistingFileName_00);
+      if (BVar4 != 0) {
+        return BVar3;
+      }
+      SetFileAttributesA(lpExistingFileName_00,0x80);
+      DeleteFileA(lpExistingFileName_00);
+      return BVar3;
+    }
+  }
+  XapiSetLastNTError(uVar2);
+  return 0;
 }
 

@@ -2,10 +2,113 @@
 
 // 082C98758  RtlpCutoverTimeToSystemTime  (<external>/xenon/xdknov12/core/private/flash/corelibs/xrtl/rtlpcutovertimetosystemtime.c:22)
 
-void RtlpCutoverTimeToSystemTime(void)
+undefined8
+RtlpCutoverTimeToSystemTime
+          (undefined8 param_1,LPFILETIME param_2,FILETIME *param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e508();
+  WORD WVar1;
+  WORD WVar2;
+  WORD WVar3;
+  bool bVar4;
+  SYSTEMTIME *lpSystemTime;
+  BOOL BVar5;
+  char cVar6;
+  short sVar7;
+  WORD WVar8;
+  short sVar9;
+  _FILETIME local_b0 [2];
+  WORD local_a0;
+  WORD local_9e;
+  short local_9c;
+  WORD local_9a;
+  WORD local_98;
+  WORD local_96;
+  WORD local_94;
+  undefined2 local_92;
+  _SYSTEMTIME local_90;
+  undefined1 auStack_80 [4];
+  short local_7c;
+  short local_72;
+  
+  lpSystemTime = (SYSTEMTIME *)FUN_82c7e508();
+  FileTimeToSystemTime(param_3,&local_90);
+  if (lpSystemTime->wYear == 0) {
+    WVar1 = lpSystemTime->wDay;
+    if (((short)WVar1 < 6) && (WVar1 != 0)) {
+      WVar2 = lpSystemTime->wMonth;
+      WVar3 = lpSystemTime->wDayOfWeek;
+      bVar4 = false;
+      WVar8 = local_90.wYear;
+      if ((param_4 & 0xff) == 0) {
+        if ((int)(short)WVar2 < (int)(uint)local_90.wMonth) {
+          WVar8 = local_90.wYear + 1;
+        }
+        else if ((int)(short)WVar2 <= (int)(uint)local_90.wMonth) {
+          bVar4 = true;
+        }
+      }
+      local_9a = lpSystemTime->wHour;
+      local_98 = lpSystemTime->wMinute;
+      local_96 = lpSystemTime->wSecond;
+      local_94 = lpSystemTime->wMilliseconds;
+      local_9c = 1;
+      local_92 = 0;
+      local_a0 = WVar8;
+      local_9e = WVar2;
+      cVar6 = RtlTimeFieldsToTime(&local_a0,local_b0);
+      while (cVar6 != '\0') {
+        RtlTimeToTimeFields(local_b0,auStack_80);
+        if ((short)WVar3 < local_72) {
+          local_9c = (WVar3 - local_72) + local_9c + 7;
+        }
+        else if (local_72 < (short)WVar3) {
+          local_9c = (WVar3 - local_72) + local_9c;
+        }
+        sVar7 = 1;
+        sVar9 = local_9c;
+        if (1 < (short)WVar1) {
+          do {
+            local_9c = local_9c + 7;
+            cVar6 = RtlTimeFieldsToTime(&local_a0,local_b0);
+            if (cVar6 == '\0') break;
+            RtlTimeToTimeFields(local_b0,auStack_80);
+            sVar7 = sVar7 + 1;
+            sVar9 = local_7c;
+          } while (sVar7 < (short)WVar1);
+        }
+        local_9c = sVar9;
+        cVar6 = RtlTimeFieldsToTime(&local_a0,local_b0);
+        if (cVar6 == '\0') {
+          return 0;
+        }
+        if ((!bVar4) ||
+           (((int)(uint)local_90.wDay <= (int)local_9c &&
+            (((int)local_9c != (uint)local_90.wDay || ((longlong)*param_3 <= (longlong)local_b0[0]))
+            )))) {
+          *param_2 = local_b0[0];
+          return 1;
+        }
+        local_98 = lpSystemTime->wMinute;
+        local_96 = lpSystemTime->wSecond;
+        WVar8 = WVar8 + 1;
+        local_94 = lpSystemTime->wMilliseconds;
+        local_9a = lpSystemTime->wHour;
+        bVar4 = false;
+        local_9c = 1;
+        local_92 = 0;
+        local_a0 = WVar8;
+        local_9e = WVar2;
+        cVar6 = RtlTimeFieldsToTime(&local_a0,local_b0);
+      }
+    }
+  }
+  else {
+    BVar5 = SystemTimeToFileTime(lpSystemTime,param_2);
+    if ((BVar5 != 0) && ((longlong)*param_3 <= (longlong)*param_2)) {
+      return 1;
+    }
+  }
+  return 0;
 }
 

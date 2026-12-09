@@ -2,10 +2,34 @@
 
 // 082BE5090  XCOMPRESS::copy_data_to_output  (<external>/xenon/xdknov12/core/private/flash/corelibs/compression/codec/lzx/decoder/decout.cpp:12)
 
-void XCOMPRESS__copy_data_to_output(void)
+void XCOMPRESS__copy_data_to_output(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  bool bVar1;
+  int iVar2;
+  int iVar3;
+  
+  iVar2 = FUN_82c7e528();
+  iVar3 = *(int *)(iVar2 + 0x2b0c);
+  if (iVar3 == 0) {
+    return;
+  }
+  if ((*(int *)(iVar2 + 0x2ebc) == 0) || (bVar1 = true, 0x7fff < *(uint *)(iVar2 + 0x2ec4))) {
+    bVar1 = false;
+  }
+  if (*(char *)(iVar2 + 0x2fe4) != '\0') {
+    if (!bVar1) {
+      XMemCpyStreaming_WriteCombined(iVar3,param_3,param_2);
+      goto LAB_82be50f8;
+    }
+    iVar3 = *(int *)(iVar2 + 0x2fe8);
+  }
+  XMemCpy(iVar3);
+LAB_82be50f8:
+  if ((bVar1) &&
+     (XCOMPRESS__decoder_translate_e8(iVar2,iVar3,param_2), *(char *)(iVar2 + 0x2fe4) != '\0')) {
+    XMemCpyStreaming_WriteCombined(*(undefined4 *)(iVar2 + 0x2b0c),iVar3,param_2);
+  }
+  return;
 }
 

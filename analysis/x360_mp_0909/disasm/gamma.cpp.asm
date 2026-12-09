@@ -153,21 +153,284 @@ LAB_82bb6978:
   082BB699C  EBE1FFF0             ld r31,-0x10(r1)
   082BB69A0  4E800020             blr
 
+; 082BB69A8  D3D::GetCurrentGammaTable  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/gamma.cpp:104)
+  082BB69A8  7D8802A6             mfspr r12,LR
+  082BB69AC  480C7B7D             bl 0x82c7e528
+  082BB69B0  DBA1FFC0             stfd f29,-0x40(r1)
+  082BB69B4  DBC1FFC8             stfd f30,-0x38(r1)
+  082BB69B8  DBE1FFD0             stfd f31,-0x30(r1)
+  082BB69BC  9421FF50             stwu r1,-0xb0(r1)
+  082BB69C0  7C7E1B78             or r30,r3,r3
+  082BB69C4  7DAD6B78             or r13,r13,r13
+  082BB69C8  317EFFFF             subic r11,r30,0x1
+  082BB69CC  38810054             addi r4,r1,0x54
+  082BB69D0  38610050             addi r3,r1,0x50
+  082BB69D4  7FEBF110             subfe r31,r11,r30
+  082BB69D8  481034C5             bl 0x82cb9e9c
+  082BB69DC  3D4082E1             lis r10,-0x7d1f
+  082BB69E0  3D2084DA             lis r9,-0x7b26
+  082BB69E4  C0010054             lfs f0,0x54(r1)
+  082BB69E8  57EB103A             rlwinm r11,r31,0x2,0x0,0x1d
+  082BB69EC  394A9538             subi r10,r10,0x6ac8
+  082BB69F0  3929A888             subi r9,r9,0x5778
+  082BB69F4  57E85828             rlwinm r8,r31,0xb,0x0,0x14
+  082BB69F8  3CE084DA             lis r7,-0x7b26
+  082BB69FC  7F884A14             add r28,r8,r9
+  082BB6A00  3927A880             subi r9,r7,0x5780
+  082BB6A04  7CEB502E             lwzx r7,r11,r10
+  082BB6A08  81010050             lwz r8,0x50(r1)
+  082BB6A0C  7F074040             cmplw cr6,r7,r8
+  082BB6A10  409A0010             bne cr6,0x82bb6a20
+  082BB6A14  7DAB4C2E             lfsx f13,r11,r9
+  082BB6A18  FF0D0000             fcmpu cr6,f13,f0
+  082BB6A1C  419A00EC             beq cr6,0x82bb6b08
+LAB_82bb6a20:
+  082BB6A20  7C0B4D2E             stfsx f0,r11,r9
+  082BB6A24  7D0B512E             stwx r8,r11,r10
+  082BB6A28  3D608205             lis r11,-0x7dfb
+  082BB6A2C  3D408228             lis r10,-0x7dd8
+  082BB6A30  3D208228             lis r9,-0x7dd8
+  082BB6A34  3BE00000             li r31,0x0
+  082BB6A38  3BBCFFFE             subi r29,r28,0x2
+  082BB6A3C  CBCBC1B8             lfd f30,-0x3e48(r11)
+  082BB6A40  CBEA0188             lfd f31,0x188(r10)
+  082BB6A44  C3A90180             lfs f29,0x180(r9)
+  082BB6A48  48000008             b 0x82bb6a50
+LAB_82bb6a4c:
+  082BB6A4C  81010050             lwz r8,0x50(r1)
+LAB_82bb6a50:
+  082BB6A50  7FEB07B4             extsw r11,r31
+  082BB6A54  2F1E0000             cmpwi cr6,r30,0x0
+  082BB6A58  F9610058             std r11,0x58(r1)
+  082BB6A5C  C8010058             lfd f0,0x58(r1)
+  082BB6A60  FC00069C             fcfid f0,f0
+  082BB6A64  FC000018             frsp f0,f0
+  082BB6A68  EC200772             fmuls f1,f0,f29
+  082BB6A6C  409A0010             bne cr6,0x82bb6a7c
+  082BB6A70  38800001             li r4,0x1
+  082BB6A74  4BFFFD0D             bl 0x82bb6780
+  082BB6A78  81010050             lwz r8,0x50(r1)
+LAB_82bb6a7c:
+  082BB6A7C  2B080001             cmplwi cr6,r8,0x1
+  082BB6A80  419A0030             beq cr6,0x82bb6ab0
+  082BB6A84  2B080002             cmplwi cr6,r8,0x2
+  082BB6A88  419A001C             beq cr6,0x82bb6aa4
+  082BB6A8C  2B080003             cmplwi cr6,r8,0x3
+  082BB6A90  409A0014             bne cr6,0x82bb6aa4
+  082BB6A94  7FC5F378             or r5,r30,r30
+  082BB6A98  C0410054             lfs f2,0x54(r1)
+  082BB6A9C  4BFFFE95             bl 0x82bb6930
+  082BB6AA0  48000018             b 0x82bb6ab8
+LAB_82bb6aa4:
+  082BB6AA4  7FC4F378             or r4,r30,r30
+  082BB6AA8  4BFFFDB1             bl 0x82bb6858
+  082BB6AAC  4800000C             b 0x82bb6ab8
+LAB_82bb6ab0:
+  082BB6AB0  7FC4F378             or r4,r30,r30
+  082BB6AB4  4BFFFCCD             bl 0x82bb6780
+LAB_82bb6ab8:
+  082BB6AB8  2F1E0000             cmpwi cr6,r30,0x0
+  082BB6ABC  419A000C             beq cr6,0x82bb6ac8
+  082BB6AC0  38800000             li r4,0x0
+  082BB6AC4  4BFFFCBD             bl 0x82bb6780
+LAB_82bb6ac8:
+  082BB6AC8  FC01F7FA             fmadd f0,f1,f31,f30
+  082BB6ACC  FC00001E             fctiwz f0,f0
+  082BB6AD0  D8010060             stfd f0,0x60(r1)
+  082BB6AD4  81610064             lwz r11,0x64(r1)
+  082BB6AD8  2F0B0000             cmpwi cr6,r11,0x0
+  082BB6ADC  4098000C             bge cr6,0x82bb6ae8
+  082BB6AE0  39600000             li r11,0x0
+  082BB6AE4  48000010             b 0x82bb6af4
+LAB_82bb6ae8:
+  082BB6AE8  2F0B03FF             cmpwi cr6,r11,0x3ff
+  082BB6AEC  40990008             ble cr6,0x82bb6af4
+  082BB6AF0  396003FF             li r11,0x3ff
+LAB_82bb6af4:
+  082BB6AF4  556B043E             rlwinm r11,r11,0x0,0x10,0x1f
+  082BB6AF8  3BFF0001             addi r31,r31,0x1
+  082BB6AFC  B57D0002             sthu r11,0x2(r29)
+  082BB6B00  2F1F0400             cmpwi cr6,r31,0x400
+  082BB6B04  4198FF48             blt cr6,0x82bb6a4c
+LAB_82bb6b08:
+  082BB6B08  7DCE7378             or r14,r14,r14
+  082BB6B0C  7F83E378             or r3,r28,r28
+  082BB6B10  382100B0             addi r1,r1,0xb0
+  082BB6B14  CBA1FFC0             lfd f29,-0x40(r1)
+  082BB6B18  CBC1FFC8             lfd f30,-0x38(r1)
+  082BB6B1C  CBE1FFD0             lfd f31,-0x30(r1)
+  082BB6B20  480C7A58             b 0x82c7e578
+
 ; 082BB6B28  D3D::GammaRampCorrected  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/gamma.cpp:178)
   082BB6B28  7D8802A6             mfspr r12,LR
   082BB6B2C  480C7A01             bl 0x82c7e52c
+  082BB6B30  9421FF90             stwu r1,-0x70(r1)
+  082BB6B34  7C7E1B78             or r30,r3,r3
+  082BB6B38  7C9F2378             or r31,r4,r4
+  082BB6B3C  7CBD2B78             or r29,r5,r5
+  082BB6B40  7DAD6B78             or r13,r13,r13
+  082BB6B44  7FA3EB78             or r3,r29,r29
+  082BB6B48  4BFFFE61             bl 0x82bb69a8
+  082BB6B4C  39200100             li r9,0x100
+  082BB6B50  395F03FE             addi r10,r31,0x3fe
+  082BB6B54  397E0200             addi r11,r30,0x200
+  082BB6B58  7D1EF850             subf r8,r30,r31
+  082BB6B5C  7D2903A6             mtspr CTR,r9
+LAB_82bb6b60:
+  082BB6B60  A12AFC02             lhz r9,-0x3fe(r10)
+  082BB6B64  5529D97C             rlwinm r9,r9,0x1b,0x5,0x1e
+  082BB6B68  7D291A2E             lhzx r9,r9,r3
+  082BB6B6C  55293432             rlwinm r9,r9,0x6,0x10,0x19
+  082BB6B70  B12BFE00             sth r9,-0x200(r11)
+  082BB6B74  7D285A2E             lhzx r9,r8,r11
+  082BB6B78  5529D97C             rlwinm r9,r9,0x1b,0x5,0x1e
+  082BB6B7C  7D291A2E             lhzx r9,r9,r3
+  082BB6B80  55293432             rlwinm r9,r9,0x6,0x10,0x19
+  082BB6B84  B12B0000             sth r9,0x0(r11)
+  082BB6B88  A52A0002             lhzu r9,0x2(r10)
+  082BB6B8C  5529D97C             rlwinm r9,r9,0x1b,0x5,0x1e
+  082BB6B90  7D291A2E             lhzx r9,r9,r3
+  082BB6B94  55293432             rlwinm r9,r9,0x6,0x10,0x19
+  082BB6B98  B12B0200             sth r9,0x200(r11)
+  082BB6B9C  396B0002             addi r11,r11,0x2
+  082BB6BA0  4200FFC0             bdnz 0x82bb6b60
+  082BB6BA4  7DCE7378             or r14,r14,r14
+  082BB6BA8  38210070             addi r1,r1,0x70
+  082BB6BAC  480C79D0             b 0x82c7e57c
 
 ; 082BB6708  D3D::AdjustPWLGamma  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/gamma.cpp:214)
   082BB6708  7D8802A6             mfspr r12,LR
   082BB670C  480C7E21             bl 0x82c7e52c
+  082BB6710  9421FF90             stwu r1,-0x70(r1)
+  082BB6714  7C7E1B78             or r30,r3,r3
+  082BB6718  7C9D2378             or r29,r4,r4
+  082BB671C  7CBF2B78             or r31,r5,r5
+  082BB6720  7DAD6B78             or r13,r13,r13
+  082BB6724  A17D0000             lhz r11,0x0(r29)
+  082BB6728  A13D0002             lhz r9,0x2(r29)
+  082BB672C  556AD1BE             rlwinm r10,r11,0x1a,0x6,0x1f
+  082BB6730  552BD1BE             rlwinm r11,r9,0x1a,0x6,0x1f
+  082BB6734  7D6B5214             add r11,r11,r10
+  082BB6738  5569043E             rlwinm r9,r11,0x0,0x10,0x1f
+  082BB673C  2B0903FF             cmplwi cr6,r9,0x3ff
+  082BB6740  40990008             ble cr6,0x82bb6748
+  082BB6744  396003FF             li r11,0x3ff
+LAB_82bb6748:
+  082BB6748  554A0BFC             rlwinm r10,r10,0x1,0xf,0x1e
+  082BB674C  556B0BFC             rlwinm r11,r11,0x1,0xf,0x1e
+  082BB6750  7D2AFA2E             lhzx r9,r10,r31
+  082BB6754  55293432             rlwinm r9,r9,0x6,0x10,0x19
+  082BB6758  B13E0000             sth r9,0x0(r30)
+  082BB675C  7D6BFA2E             lhzx r11,r11,r31
+  082BB6760  7D4AFA2E             lhzx r10,r10,r31
+  082BB6764  7D6A5850             subf r11,r10,r11
+  082BB6768  556B3432             rlwinm r11,r11,0x6,0x10,0x19
+  082BB676C  B17E0002             sth r11,0x2(r30)
+  082BB6770  7DCE7378             or r14,r14,r14
+  082BB6774  38210070             addi r1,r1,0x70
+  082BB6778  480C7E04             b 0x82c7e57c
 
 ; 082BB6BB0  D3D::GammaPWLCorrected  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/gamma.cpp:234)
   082BB6BB0  7D8802A6             mfspr r12,LR
   082BB6BB4  480C7971             bl 0x82c7e524
+  082BB6BB8  9421FF80             stwu r1,-0x80(r1)
+  082BB6BBC  7C7D1B78             or r29,r3,r3
+  082BB6BC0  7C9E2378             or r30,r4,r4
+  082BB6BC4  7CBF2B78             or r31,r5,r5
+  082BB6BC8  7DAD6B78             or r13,r13,r13
+  082BB6BCC  7FE3FB78             or r3,r31,r31
+  082BB6BD0  4BFFFDD9             bl 0x82bb69a8
+  082BB6BD4  3BFD0200             addi r31,r29,0x200
+  082BB6BD8  7F7DF050             subf r27,r29,r30
+  082BB6BDC  7C7C1B78             or r28,r3,r3
+  082BB6BE0  3BA00080             li r29,0x80
+LAB_82bb6be4:
+  082BB6BE4  7F85E378             or r5,r28,r28
+  082BB6BE8  7FC4F378             or r4,r30,r30
+  082BB6BEC  387FFE00             subi r3,r31,0x200
+  082BB6BF0  4BFFFB19             bl 0x82bb6708
+  082BB6BF4  7F85E378             or r5,r28,r28
+  082BB6BF8  7C9BFA14             add r4,r27,r31
+  082BB6BFC  7FE3FB78             or r3,r31,r31
+  082BB6C00  4BFFFB09             bl 0x82bb6708
+  082BB6C04  7F85E378             or r5,r28,r28
+  082BB6C08  389E0400             addi r4,r30,0x400
+  082BB6C0C  387F0200             addi r3,r31,0x200
+  082BB6C10  4BFFFAF9             bl 0x82bb6708
+  082BB6C14  37BDFFFF             subic. r29,r29,0x1
+  082BB6C18  3BDE0004             addi r30,r30,0x4
+  082BB6C1C  3BFF0004             addi r31,r31,0x4
+  082BB6C20  4082FFC4             bne 0x82bb6be4
+  082BB6C24  7DCE7378             or r14,r14,r14
+  082BB6C28  38210080             addi r1,r1,0x80
+  082BB6C2C  480C7948             b 0x82c7e574
 
 ; 082BB6C30  D3D::SetRawGammaRamp  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/gamma.cpp:268)
   082BB6C30  7D8802A6             mfspr r12,LR
   082BB6C34  480C78F9             bl 0x82c7e52c
+  082BB6C38  9421FF90             stwu r1,-0x70(r1)
+  082BB6C3C  7C7F1B78             or r31,r3,r3
+  082BB6C40  7C9E2378             or r30,r4,r4
+  082BB6C44  7DAD6B78             or r13,r13,r13
+  082BB6C48  38800905             li r4,0x905
+  082BB6C4C  7FE3FB78             or r3,r31,r31
+  082BB6C50  4BFEDF29             bl 0x82ba4b78
+  082BB6C54  3D600001             lis r11,0x1
+  082BB6C58  39200000             li r9,0x0
+  082BB6C5C  616B1921             ori r11,r11,0x1921
+  082BB6C60  38E00000             li r7,0x0
+  082BB6C64  95630004             stwu r11,0x4(r3)
+  082BB6C68  39400100             li r10,0x100
+  082BB6C6C  38C01927             li r6,0x1927
+  082BB6C70  38A00007             li r5,0x7
+  082BB6C74  39000000             li r8,0x0
+  082BB6C78  397E0400             addi r11,r30,0x400
+  082BB6C7C  95230004             stwu r9,0x4(r3)
+  082BB6C80  7D4903A6             mtspr CTR,r10
+  082BB6C84  94E30004             stwu r7,0x4(r3)
+  082BB6C88  94C30004             stwu r6,0x4(r3)
+  082BB6C8C  7C6A1B78             or r10,r3,r3
+  082BB6C90  94AA0004             stwu r5,0x4(r10)
+LAB_82bb6c94:
+  082BB6C94  2B1E0000             cmplwi cr6,r30,0x0
+  082BB6C98  419A0024             beq cr6,0x82bb6cbc
+  082BB6C9C  A12BFC00             lhz r9,-0x400(r11)
+  082BB6CA0  A0EBFE00             lhz r7,-0x200(r11)
+  082BB6CA4  A0CB0000             lhz r6,0x0(r11)
+  082BB6CA8  5127519E             rlwimi r7,r9,0xa,0x6,0xf
+  082BB6CAC  54C9D1BE             rlwinm r9,r6,0x1a,0x6,0x1f
+  082BB6CB0  54E720AA             rlwinm r7,r7,0x4,0x2,0x15
+  082BB6CB4  7CE94B78             or r9,r7,r9
+  082BB6CB8  48000008             b 0x82bb6cc0
+LAB_82bb6cbc:
+  082BB6CBC  39200000             li r9,0x0
+LAB_82bb6cc0:
+  082BB6CC0  38E01925             li r7,0x1925
+  082BB6CC4  3CC0C005             lis r6,-0x3ffb
+  082BB6CC8  94EA0004             stwu r7,0x4(r10)
+  082BB6CCC  38A00007             li r5,0x7
+  082BB6CD0  60C64500             ori r6,r6,0x4500
+  082BB6CD4  7D435378             or r3,r10,r10
+  082BB6CD8  3880FFFF             li r4,-0x1
+  082BB6CDC  3BA01922             li r29,0x1922
+  082BB6CE0  39480001             addi r10,r8,0x1
+  082BB6CE4  396B0002             addi r11,r11,0x2
+  082BB6CE8  95230004             stwu r9,0x4(r3)
+  082BB6CEC  7D485378             or r8,r10,r10
+  082BB6CF0  94C30004             stwu r6,0x4(r3)
+  082BB6CF4  94A30004             stwu r5,0x4(r3)
+  082BB6CF8  94E30004             stwu r7,0x4(r3)
+  082BB6CFC  95230004             stwu r9,0x4(r3)
+  082BB6D00  94830004             stwu r4,0x4(r3)
+  082BB6D04  97A30004             stwu r29,0x4(r3)
+  082BB6D08  7C691B78             or r9,r3,r3
+  082BB6D0C  95490004             stwu r10,0x4(r9)
+  082BB6D10  7D2A4B78             or r10,r9,r9
+  082BB6D14  4200FF80             bdnz 0x82bb6c94
+  082BB6D18  913F0030             stw r9,0x30(r31)
+  082BB6D1C  7DCE7378             or r14,r14,r14
+  082BB6D20  38210070             addi r1,r1,0x70
+  082BB6D24  480C7858             b 0x82c7e57c
 
 ; 082BB6D28  D3D::SetRawPWLGamma  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/gamma.cpp:323)
   082BB6D28  7D8802A6             mfspr r12,LR

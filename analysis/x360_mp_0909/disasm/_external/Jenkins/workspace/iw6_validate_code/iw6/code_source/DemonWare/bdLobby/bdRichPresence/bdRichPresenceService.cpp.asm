@@ -10,6 +10,106 @@
 ; 082C68FF0  bdRichPresenceService::setInfo  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdRichPresence/bdRichPresenceService.cpp:27)
   082C68FF0  7D8802A6             mfspr r12,LR
   082C68FF4  48015531             bl 0x82c7e524
+  082C68FF8  3BE1FF70             subi r31,r1,0x90
+  082C68FFC  9421FF70             stwu r1,-0x90(r1)
+  082C69000  7C7D1B78             or r29,r3,r3
+  082C69004  907F00A4             stw r3,0xa4(r31)
+  082C69008  7C9B2378             or r27,r4,r4
+  082C6900C  7CBC2B78             or r28,r5,r5
+  082C69010  3BC00000             li r30,0x0
+  082C69014  38600030             li r3,0x30
+  082C69018  93DF0054             stw r30,0x54(r31)
+  082C6901C  4BFE407D             bl 0x82c4d098
+  082C69020  907F0058             stw r3,0x58(r31)
+  082C69024  28030000             cmplwi r3,0x0
+  082C69028  41820014             beq 0x82c6903c
+  082C6902C  38A00001             li r5,0x1
+  082C69030  3880006A             li r4,0x6a
+  082C69034  480022C5             bl 0x82c6b2f8
+  082C69038  48000008             b 0x82c69040
+LAB_82c6903c:
+  082C6903C  7FC3F378             or r3,r30,r30
+LAB_82c69040:
+  082C69040  907F0050             stw r3,0x50(r31)
+  082C69044  2B030000             cmplwi cr6,r3,0x0
+  082C69048  419A0024             beq cr6,0x82c6906c
+  082C6904C  39630004             addi r11,r3,0x4
+LAB_82c69050:
+  082C69050  7D2000A6             mfmsr r9
+  082C69054  7DA10164             mtmsrd r13,1
+  082C69058  7D405828             lwarx r10,0,r11
+  082C6905C  394A0001             addi r10,r10,0x1
+  082C69060  7D40592D             stwcx. r10,0,r11
+  082C69064  7D210164             mtmsrd r9,1
+  082C69068  4082FFE8             bne 0x82c69050
+LAB_82c6906c:
+  082C6906C  93DD0000             stw r30,0x0(r29)
+  082C69070  39600001             li r11,0x1
+  082C69074  38A00001             li r5,0x1
+  082C69078  917F0054             stw r11,0x54(r31)
+  082C6907C  38800044             li r4,0x44
+  082C69080  387F0050             addi r3,r31,0x50
+  082C69084  4BFF8ECD             bl 0x82c61f50
+  082C69088  38800000             li r4,0x0
+  082C6908C  807F0050             lwz r3,0x50(r31)
+  082C69090  4BFE4A11             bl 0x82c4daa0
+  082C69094  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  082C69098  314BFFFF             subic r10,r11,0x1
+  082C6909C  7D6A5910             subfe r11,r10,r11
+  082C690A0  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  082C690A4  41820020             beq 0x82c690c4
+  082C690A8  389C0005             addi r4,r28,0x5
+  082C690AC  807F0050             lwz r3,0x50(r31)
+  082C690B0  80BC0028             lwz r5,0x28(r28)
+  082C690B4  4BFE54DD             bl 0x82c4e590
+  082C690B8  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082C690BC  39600001             li r11,0x1
+  082C690C0  40820008             bne 0x82c690c8
+LAB_82c690c4:
+  082C690C4  7FCBF378             or r11,r30,r30
+LAB_82c690c8:
+  082C690C8  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  082C690CC  41820054             beq 0x82c69120
+  082C690D0  38BF0050             addi r5,r31,0x50
+  082C690D4  807B0000             lwz r3,0x0(r27)
+  082C690D8  7FA4EB78             or r4,r29,r29
+  082C690DC  4BFFA515             bl 0x82c635f0
+  082C690E0  7C6A1B79             or. r10,r3,r3
+  082C690E4  41820070             beq 0x82c69154
+  082C690E8  3D00822B             lis r8,-0x7dd5
+  082C690EC  3D60822B             lis r11,-0x7dd5
+  082C690F0  3CC0822B             lis r6,-0x7dd5
+  082C690F4  3CA0822B             lis r5,-0x7dd5
+  082C690F8  3C80822B             lis r4,-0x7dd5
+  082C690FC  38E87F9C             addi r7,r8,0x7f9c
+  082C69100  392B08DC             addi r9,r11,0x8dc
+  082C69104  38C67F28             addi r6,r6,0x7f28
+  082C69108  38A57F18             addi r5,r5,0x7f18
+  082C6910C  3884FA20             subi r4,r4,0x5e0
+  082C69110  39000030             li r8,0x30
+  082C69114  38600001             li r3,0x1
+  082C69118  48006B11             bl 0x82c6fc28
+  082C6911C  48000038             b 0x82c69154
+LAB_82c69120:
+  082C69120  3D00822B             lis r8,-0x7dd5
+  082C69124  3D60822B             lis r11,-0x7dd5
+  082C69128  3D40822B             lis r10,-0x7dd5
+  082C6912C  3CA0822B             lis r5,-0x7dd5
+  082C69130  3C80822B             lis r4,-0x7dd5
+  082C69134  38C87F28             addi r6,r8,0x7f28
+  082C69138  392B0AB0             addi r9,r11,0xab0
+  082C6913C  38EA7F9C             addi r7,r10,0x7f9c
+  082C69140  38A57F18             addi r5,r5,0x7f18
+  082C69144  3884FA20             subi r4,r4,0x5e0
+  082C69148  39000035             li r8,0x35
+  082C6914C  38600001             li r3,0x1
+  082C69150  48006AD9             bl 0x82c6fc28
+LAB_82c69154:
+  082C69154  387F0050             addi r3,r31,0x50
+  082C69158  4BFE7539             bl 0x82c50690
+  082C6915C  7FA3EB78             or r3,r29,r29
+  082C69160  383F0090             addi r1,r31,0x90
+  082C69164  48015410             b 0x82c7e574
 
 ; 082C69200  bdRichPresenceService::getInfo  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdRichPresence/bdRichPresenceService.cpp:59)
   082C69200  7D8802A6             mfspr r12,LR

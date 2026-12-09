@@ -67,10 +67,116 @@
 ; 082C11668  LEAPFX::CAudioClip::LockForProcess  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/effects/clipper.cpp:122)
   082C11668  7D8802A6             mfspr r12,LR
   082C1166C  4806CEB5             bl 0x82c7e520
+  082C11670  9421FF70             stwu r1,-0x90(r1)
+  082C11674  39600000             li r11,0x0
+  082C11678  38C00001             li r6,0x1
+  082C1167C  91630020             stw r11,0x20(r3)
+  082C11680  38800001             li r4,0x1
+  082C11684  81670000             lwz r11,0x0(r7)
+  082C11688  7C7F1B78             or r31,r3,r3
+  082C1168C  7CBD2B78             or r29,r5,r5
+  082C11690  7CFE3B78             or r30,r7,r7
+  082C11694  A38B000E             lhz r28,0xe(r11)
+  082C11698  7F9BE378             or r27,r28,r28
+  082C1169C  4BFEDEFD             bl 0x82bff598
+  082C116A0  7C7A1B79             or. r26,r3,r3
+  082C116A4  418000B4             blt 0x82c11758
+  082C116A8  817D0000             lwz r11,0x0(r29)
+  082C116AC  A16B0002             lhz r11,0x2(r11)
+  082C116B0  917F0028             stw r11,0x28(r31)
+  082C116B4  817E0000             lwz r11,0x0(r30)
+  082C116B8  A14B0000             lhz r10,0x0(r11)
+  082C116BC  2B0AFFFE             cmplwi cr6,r10,0xfffe
+  082C116C0  409A0008             bne cr6,0x82c116c8
+  082C116C4  A36B0012             lhz r27,0x12(r11)
+LAB_82c116c8:
+  082C116C8  48019A29             bl 0x82c2b0f0
+  082C116CC  907F0024             stw r3,0x24(r31)
+  082C116D0  807E0000             lwz r3,0x0(r30)
+  082C116D4  4BFF5F4D             bl 0x82c07620
+  082C116D8  546B043E             rlwinm r11,r3,0x0,0x10,0x1f
+  082C116DC  2B0B0001             cmplwi cr6,r11,0x1
+  082C116E0  409A006C             bne cr6,0x82c1174c
+  082C116E4  2B1C0020             cmplwi cr6,r28,0x20
+  082C116E8  409A002C             bne cr6,0x82c11714
+  082C116EC  2B1B0020             cmplwi cr6,r27,0x20
+  082C116F0  409A000C             bne cr6,0x82c116fc
+  082C116F4  38600006             li r3,0x6
+  082C116F8  48000058             b 0x82c11750
+LAB_82c116fc:
+  082C116FC  2B1B0018             cmplwi cr6,r27,0x18
+  082C11700  409A000C             bne cr6,0x82c1170c
+  082C11704  38600005             li r3,0x5
+  082C11708  48000048             b 0x82c11750
+LAB_82c1170c:
+  082C1170C  38600003             li r3,0x3
+  082C11710  48000040             b 0x82c11750
+LAB_82c11714:
+  082C11714  2B1C0018             cmplwi cr6,r28,0x18
+  082C11718  409A001C             bne cr6,0x82c11734
+  082C1171C  2B1B0018             cmplwi cr6,r27,0x18
+  082C11720  409A000C             bne cr6,0x82c1172c
+  082C11724  38600004             li r3,0x4
+  082C11728  48000028             b 0x82c11750
+LAB_82c1172c:
+  082C1172C  38600002             li r3,0x2
+  082C11730  48000020             b 0x82c11750
+LAB_82c11734:
+  082C11734  2B1C0010             cmplwi cr6,r28,0x10
+  082C11738  409A000C             bne cr6,0x82c11744
+  082C1173C  38600001             li r3,0x1
+  082C11740  48000010             b 0x82c11750
+LAB_82c11744:
+  082C11744  38600000             li r3,0x0
+  082C11748  48000008             b 0x82c11750
+LAB_82c1174c:
+  082C1174C  38600007             li r3,0x7
+LAB_82c11750:
+  082C11750  48019911             bl 0x82c2b060
+  082C11754  907F0020             stw r3,0x20(r31)
+LAB_82c11758:
+  082C11758  7F43D378             or r3,r26,r26
+  082C1175C  38210090             addi r1,r1,0x90
+  082C11760  4806CE10             b 0x82c7e570
 
 ; 082C11768  LEAPFX::CAudioClip::Process  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/effects/clipper.cpp:219)
   082C11768  7D8802A6             mfspr r12,LR
   082C1176C  4806CDB5             bl 0x82c7e520
+  082C11770  9421FF70             stwu r1,-0x90(r1)
+  082C11774  81650004             lwz r11,0x4(r5)
+  082C11778  7C7E1B78             or r30,r3,r3
+  082C1177C  7CBF2B78             or r31,r5,r5
+  082C11780  7CFD3B78             or r29,r7,r7
+  082C11784  2F0B0001             cmpwi cr6,r11,0x1
+  082C11788  409A0058             bne cr6,0x82c117e0
+  082C1178C  81630024             lwz r11,0x24(r3)
+  082C11790  38800001             li r4,0x1
+  082C11794  3860FFFF             li r3,-0x1
+  082C11798  83850000             lwz r28,0x0(r5)
+  082C1179C  83670000             lwz r27,0x0(r7)
+  082C117A0  7D6903A6             mtspr CTR,r11
+  082C117A4  4E800421             bctrl
+  082C117A8  817E0020             lwz r11,0x20(r30)
+  082C117AC  7C7A1B78             or r26,r3,r3
+  082C117B0  815F0008             lwz r10,0x8(r31)
+  082C117B4  7F84E378             or r4,r28,r28
+  082C117B8  813E0028             lwz r9,0x28(r30)
+  082C117BC  7F63DB78             or r3,r27,r27
+  082C117C0  7CAA49D6             mullw r5,r10,r9
+  082C117C4  7D6903A6             mtspr CTR,r11
+  082C117C8  4E800421             bctrl
+  082C117CC  817E0024             lwz r11,0x24(r30)
+  082C117D0  7D6903A6             mtspr CTR,r11
+  082C117D4  38800001             li r4,0x1
+  082C117D8  7F43D378             or r3,r26,r26
+  082C117DC  4E800421             bctrl
+LAB_82c117e0:
+  082C117E0  817F0008             lwz r11,0x8(r31)
+  082C117E4  917D0008             stw r11,0x8(r29)
+  082C117E8  817F0004             lwz r11,0x4(r31)
+  082C117EC  917D0004             stw r11,0x4(r29)
+  082C117F0  38210090             addi r1,r1,0x90
+  082C117F4  4806CD7C             b 0x82c7e570
 
 ; 082C11560  LEAPFX::CAudioClip::IsInputFormatSupported  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/effects/clipper.cpp:282)
   082C11560  38600000             li r3,0x0
@@ -83,6 +189,41 @@
 ; 082C115D0  operator_delete  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/shared/memhlp.h:889)
   082C115D0  7D8802A6             mfspr r12,LR
   082C115D4  4806CF51             bl 0x82c7e524
+  082C115D8  9421FF80             stwu r1,-0x80(r1)
+  082C115DC  8163FFFC             lwz r11,-0x4(r3)
+  082C115E0  3D4084DA             lis r10,-0x7b26
+  082C115E4  8363FFF8             lwz r27,-0x8(r3)
+  082C115E8  7FCB1850             subf r30,r11,r3
+  082C115EC  3BEA6CB0             addi r31,r10,0x6cb0
+  082C115F0  3BBEFFF8             subi r29,r30,0x8
+  082C115F4  387F0054             addi r3,r31,0x54
+  082C115F8  817EFFF8             lwz r11,-0x8(r30)
+  082C115FC  816B0004             lwz r11,0x4(r11)
+  082C11600  3B8BFFF8             subi r28,r11,0x8
+  082C11604  480A7EF9             bl 0x82cb94fc
+  082C11608  815EFFF8             lwz r10,-0x8(r30)
+  082C1160C  39600001             li r11,0x1
+  082C11610  387F0054             addi r3,r31,0x54
+  082C11614  812A0000             lwz r9,0x0(r10)
+  082C11618  810A0004             lwz r8,0x4(r10)
+  082C1161C  7D29E850             subf r9,r9,r29
+  082C11620  80EA0008             lwz r7,0x8(r10)
+  082C11624  0CC80000             twllei r8,0x0
+  082C11628  7D294396             divwu r9,r9,r8
+  082C1162C  7D6B4830             slw r11,r11,r9
+  082C11630  7D6B3A78             xor r11,r11,r7
+  082C11634  916A0008             stw r11,0x8(r10)
+  082C11638  480A7EB5             bl 0x82cb94ec
+  082C1163C  813F0010             lwz r9,0x10(r31)
+  082C11640  576A147A             rlwinm r10,r27,0x2,0x11,0x1d
+  082C11644  397F0014             addi r11,r31,0x14
+  082C11648  7D3C4850             subf r9,r28,r9
+  082C1164C  913F0010             stw r9,0x10(r31)
+  082C11650  7D2A582E             lwzx r9,r10,r11
+  082C11654  7D3C4850             subf r9,r28,r9
+  082C11658  7D2A592E             stwx r9,r10,r11
+  082C1165C  38210080             addi r1,r1,0x80
+  082C11660  4806CF14             b 0x82c7e574
 
 ; 082C117F8  LEAPFX::CAudioClip::`scalar_deleting_destructor'  (line unknown)
   082C117F8  7D8802A6             mfspr r12,LR

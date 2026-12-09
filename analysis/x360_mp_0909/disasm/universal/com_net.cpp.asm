@@ -391,6 +391,50 @@ LAB_82907068:
 ; 082907758  NET_CompareInAddrs  (universal/com_net.cpp:219)
   082907758  7D8802A6             mfspr r12,LR
   08290775C  48376DCD             bl 0x82c7e528
+  082907760  9421FF80             stwu r1,-0x80(r1)
+  082907764  3D608220             lis r11,-0x7de0
+  082907768  3D408200             lis r10,-0x7e00
+  08290776C  7C7F1B78             or r31,r3,r3
+  082907770  7C9C2378             or r28,r4,r4
+  082907774  2B030000             cmplwi cr6,r3,0x0
+  082907778  3BCB82F0             subi r30,r11,0x7d10
+  08290777C  3BAA0C0C             addi r29,r10,0xc0c
+  082907780  409A0020             bne cr6,0x829077a0
+  082907784  3D608220             lis r11,-0x7de0
+  082907788  7FA6EB78             or r6,r29,r29
+  08290778C  38EB8690             subi r7,r11,0x7970
+  082907790  7FC3F378             or r3,r30,r30
+  082907794  38A00000             li r5,0x0
+  082907798  388000DC             li r4,0xdc
+  08290779C  4BFE63C5             bl 0x828edb60
+LAB_829077a0:
+  0829077A0  2B1C0000             cmplwi cr6,r28,0x0
+  0829077A4  409A0020             bne cr6,0x829077c4
+  0829077A8  3D608220             lis r11,-0x7de0
+  0829077AC  7FA6EB78             or r6,r29,r29
+  0829077B0  38EB8680             subi r7,r11,0x7980
+  0829077B4  7FC3F378             or r3,r30,r30
+  0829077B8  38A00000             li r5,0x0
+  0829077BC  388000DD             li r4,0xdd
+  0829077C0  4BFE63A1             bl 0x828edb60
+LAB_829077c4:
+  0829077C4  7F8AE378             or r10,r28,r28
+  0829077C8  7FEBFB78             or r11,r31,r31
+  0829077CC  391F0004             addi r8,r31,0x4
+LAB_829077d0:
+  0829077D0  892B0000             lbz r9,0x0(r11)
+  0829077D4  88EA0000             lbz r7,0x0(r10)
+  0829077D8  7D274851             subf. r9,r7,r9
+  0829077DC  40820014             bne 0x829077f0
+  0829077E0  396B0001             addi r11,r11,0x1
+  0829077E4  394A0001             addi r10,r10,0x1
+  0829077E8  7F0B4000             cmpw cr6,r11,r8
+  0829077EC  409AFFE4             bne cr6,0x829077d0
+LAB_829077f0:
+  0829077F0  7D2B0034             cntlzw r11,r9
+  0829077F4  5563DFFE             rlwinm r3,r11,0x1b,0x1f,0x1f
+  0829077F8  38210080             addi r1,r1,0x80
+  0829077FC  48376D7C             b 0x82c7e578
 
 ; 082907800  NET_CompareIpAddrs  (universal/com_net.cpp:226)
   082907800  4BFFFF58             b 0x82907758
@@ -815,3 +859,29 @@ LAB_8290788c:
   082907898  7D8803A6             mtspr LR,r12
   08290789C  EBE1FFF0             ld r31,-0x10(r1)
   0829078A0  4E800020             blr
+
+; 0829078A8  Sys_StringToAdr  (universal/com_net.cpp:468)
+  0829078A8  7D8802A6             mfspr r12,LR
+  0829078AC  9181FFF8             stw r12,-0x8(r1)
+  0829078B0  FBE1FFF0             std r31,-0x10(r1)
+  0829078B4  9421FF20             stwu r1,-0xe0(r1)
+  0829078B8  7C9F2378             or r31,r4,r4
+  0829078BC  38810050             addi r4,r1,0x50
+  0829078C0  4BFFFF49             bl 0x82907808
+  0829078C4  2F030000             cmpwi cr6,r3,0x0
+  0829078C8  409A0018             bne cr6,0x829078e0
+  0829078CC  382100E0             addi r1,r1,0xe0
+  0829078D0  8181FFF8             lwz r12,-0x8(r1)
+  0829078D4  7D8803A6             mtspr LR,r12
+  0829078D8  EBE1FFF0             ld r31,-0x10(r1)
+  0829078DC  4E800020             blr
+LAB_829078e0:
+  0829078E0  7FE4FB78             or r4,r31,r31
+  0829078E4  38610050             addi r3,r1,0x50
+  0829078E8  4BFFF471             bl 0x82906d58
+  0829078EC  38600001             li r3,0x1
+  0829078F0  382100E0             addi r1,r1,0xe0
+  0829078F4  8181FFF8             lwz r12,-0x8(r1)
+  0829078F8  7D8803A6             mtspr LR,r12
+  0829078FC  EBE1FFF0             ld r31,-0x10(r1)
+  082907900  4E800020             blr

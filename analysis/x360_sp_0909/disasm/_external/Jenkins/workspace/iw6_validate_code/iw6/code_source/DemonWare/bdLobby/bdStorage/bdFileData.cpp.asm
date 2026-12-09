@@ -23,6 +23,19 @@
 ; 082A65910  bdFileData::bdFileData  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdStorage/bdFileData.cpp:20)
   082A65910  7D8802A6             mfspr r12,LR
   082A65914  480276C9             bl 0x82a8cfdc
+  082A65918  9421FF90             stwu r1,-0x70(r1)
+  082A6591C  7C7F1B78             or r31,r3,r3
+  082A65920  7C9E2378             or r30,r4,r4
+  082A65924  7CBD2B78             or r29,r5,r5
+  082A65928  48005E81             bl 0x82a6b7a8
+  082A6592C  3D608224             lis r11,-0x7ddc
+  082A65930  93DF0004             stw r30,0x4(r31)
+  082A65934  93BF0008             stw r29,0x8(r31)
+  082A65938  7FE3FB78             or r3,r31,r31
+  082A6593C  396B40E8             addi r11,r11,0x40e8
+  082A65940  917F0000             stw r11,0x0(r31)
+  082A65944  38210070             addi r1,r1,0x70
+  082A65948  480276E4             b 0x82a8d02c
 
 ; 082A65950  bdFileData::~bdFileData  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdStorage/bdFileData.cpp:24)
   082A65950  3D608224             lis r11,-0x7ddc
@@ -33,6 +46,21 @@
 ; 082A659C0  bdFileData::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdStorage/bdFileData.cpp:28)
   082A659C0  7D8802A6             mfspr r12,LR
   082A659C4  48027619             bl 0x82a8cfdc
+  082A659C8  3BE1FF90             subi r31,r1,0x70
+  082A659CC  9421FF90             stwu r1,-0x70(r1)
+  082A659D0  7C6B1B78             or r11,r3,r3
+  082A659D4  909F008C             stw r4,0x8c(r31)
+  082A659D8  7C9E2378             or r30,r4,r4
+  082A659DC  38A30008             addi r5,r3,0x8
+  082A659E0  80640000             lwz r3,0x0(r4)
+  082A659E4  808B0004             lwz r4,0x4(r11)
+  082A659E8  4BFFCFE9             bl 0x82a629d0
+  082A659EC  7C7D1B78             or r29,r3,r3
+  082A659F0  7FC3F378             or r3,r30,r30
+  082A659F4  4BE3B4ED             bl 0x828a0ee0
+  082A659F8  7FA3EB78             or r3,r29,r29
+  082A659FC  383F0070             addi r1,r31,0x70
+  082A65A00  4802762C             b 0x82a8d02c
 
 ; 082A65960  bdFileData::`scalar_deleting_destructor'  (line unknown)
   082A65960  7D8802A6             mfspr r12,LR

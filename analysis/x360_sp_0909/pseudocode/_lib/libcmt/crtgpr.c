@@ -134,12 +134,3 @@ void FUN_82a8cfdc(void)
   return;
 }
 
-
-// 082A8CFF4  FUN_82a8cff4  (line unknown)
-
-void FUN_82a8cff4(void)
-
-{
-  return;
-}
-

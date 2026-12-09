@@ -47,6 +47,45 @@
 ; 082C686A0  bdFacebookTag::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdFacebook/bdFacebookTag.cpp:25)
   082C686A0  7D8802A6             mfspr r12,LR
   082C686A4  48015E89             bl 0x82c7e52c
+  082C686A8  3BE1FF90             subi r31,r1,0x70
+  082C686AC  9421FF90             stwu r1,-0x70(r1)
+  082C686B0  7C7E1B78             or r30,r3,r3
+  082C686B4  909F008C             stw r4,0x8c(r31)
+  082C686B8  7C9D2378             or r29,r4,r4
+  082C686BC  38830008             addi r4,r3,0x8
+  082C686C0  807D0000             lwz r3,0x0(r29)
+  082C686C4  4BFE57D5             bl 0x82c4de98
+  082C686C8  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  082C686CC  314BFFFF             subic r10,r11,0x1
+  082C686D0  7D6A5910             subfe r11,r10,r11
+  082C686D4  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  082C686D8  4182001C             beq 0x82c686f4
+  082C686DC  389E0010             addi r4,r30,0x10
+  082C686E0  807D0000             lwz r3,0x0(r29)
+  082C686E4  4BFE5615             bl 0x82c4dcf8
+  082C686E8  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082C686EC  39600001             li r11,0x1
+  082C686F0  40820008             bne 0x82c686f8
+LAB_82c686f4:
+  082C686F4  39600000             li r11,0x0
+LAB_82c686f8:
+  082C686F8  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  082C686FC  4182001C             beq 0x82c68718
+  082C68700  389E0012             addi r4,r30,0x12
+  082C68704  807D0000             lwz r3,0x0(r29)
+  082C68708  4BFE55F1             bl 0x82c4dcf8
+  082C6870C  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082C68710  39600001             li r11,0x1
+  082C68714  40820008             bne 0x82c6871c
+LAB_82c68718:
+  082C68718  39600000             li r11,0x0
+LAB_82c6871c:
+  082C6871C  557E063E             rlwinm r30,r11,0x0,0x18,0x1f
+  082C68720  7FA3EB78             or r3,r29,r29
+  082C68724  4B6E8415             bl 0x82350b38
+  082C68728  7FC3F378             or r3,r30,r30
+  082C6872C  383F0070             addi r1,r31,0x70
+  082C68730  48015E4C             b 0x82c7e57c
 
 ; 082C68640  bdFacebookTag::sizeOf  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdFacebook/bdFacebookTag.cpp:36)
   082C68640  38600018             li r3,0x18

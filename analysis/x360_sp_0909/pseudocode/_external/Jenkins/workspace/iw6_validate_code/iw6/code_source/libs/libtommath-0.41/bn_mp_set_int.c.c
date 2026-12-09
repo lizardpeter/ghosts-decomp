@@ -2,10 +2,29 @@
 
 // 082A866B0  mp_set_int  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtommath-0.41/bn_mp_set_int.c:20)
 
-void mp_set_int(void)
+undefined8 mp_set_int(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  ulonglong uVar1;
+  int *piVar3;
+  undefined8 uVar2;
+  int iVar4;
+  
+  piVar3 = (int *)FUN_82a8cfdc();
+  mp_zero();
+  iVar4 = 0;
+  do {
+    uVar2 = mp_mul_2d(piVar3,4,piVar3);
+    if ((int)uVar2 != 0) {
+      return uVar2;
+    }
+    uVar1 = param_2 & 0xffffffff;
+    iVar4 = iVar4 + 1;
+    param_2 = (param_2 & 0xfffffff) << 4;
+    *(uint *)piVar3[3] = (uint)(uVar1 >> 0x1c) | *(uint *)piVar3[3];
+    *piVar3 = *piVar3 + 1;
+  } while (iVar4 < 8);
+  mp_clamp(piVar3);
+  return 0;
 }
 

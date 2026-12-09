@@ -2,11 +2,22 @@
 
 // 082A389F8  LEAPCORE::CVoiceSkin::CVoiceSkin  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/voiceskin.cpp:33)
 
-void LEAPCORE__CVoiceSkin__CVoiceSkin(void)
+undefined4 * LEAPCORE__CVoiceSkin__CVoiceSkin(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined4 *puVar1;
+  undefined4 in_r7;
+  
+  puVar1 = (undefined4 *)FUN_82a8cfdc();
+  LEAPCORE__CBaseSkin__CBaseSkin(puVar1 + 1);
+  puVar1[0x25] = in_r7;
+  *puVar1 = &PTR_LEAPCORE__CVoiceSkin__Start_82225e68;
+  puVar1[1] = &PTR_LEAPCORE__CVoiceSkin__ExecuteCommand_82225e2c;
+  memset(puVar1 + 7,0,0x3c);
+  memset(puVar1 + 0x16,0,0x3c);
+  puVar1[0x15] = puVar1 + 7;
+  puVar1[0x24] = puVar1 + 0x16;
+  return puVar1;
 }
 
 
@@ -41,11 +52,34 @@ undefined4 LEAPCORE__CVoiceSkin__GetGraphNode(int param_1)
 
 // 082A39268  LEAPCORE::CVoiceSkin::Create  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/voiceskin.cpp:106)
 
-void LEAPCORE__CVoiceSkin__Create(void)
+longlong LEAPCORE__CVoiceSkin__Create
+                   (undefined8 param_1,undefined8 param_2,undefined4 *param_3,undefined8 param_4,
+                   undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  undefined8 uVar1;
+  longlong lVar2;
+  undefined4 in_stack_00000054;
+  undefined4 in_stack_0000005c;
+  undefined4 in_stack_00000064;
+  undefined4 in_stack_0000006c;
+  undefined4 in_stack_00000074;
+  undefined4 local_30;
+  undefined4 local_2c [11];
+  
+  uVar1 = FUN_82a8cfd8();
+  local_30 = 0;
+  local_2c[0] = 0;
+  lVar2 = LEAPCORE__CSWVoice__CreateVoice
+                    (param_4,param_5,param_6,param_7,param_8,in_stack_00000054,&local_30);
+  if ((-1 < lVar2) &&
+     (lVar2 = LEAPCORE__CBaseSkin__CreateSkin<LEAPCORE::CVoiceSkin,LEAPCORE::CSWVoice>
+                        (uVar1,in_stack_0000006c,param_2,local_30,in_stack_0000005c,
+                         in_stack_00000074,local_2c), -1 < lVar2)) {
+    LEAPCORE__CSWVoice__RegisterCallback(local_30,in_stack_00000064);
+    *param_3 = local_2c[0];
+  }
+  return lVar2;
 }
 
 
@@ -104,11 +138,17 @@ undefined8 LEAPCORE__CVoiceSkin__Start(int param_1,undefined8 param_2)
 
 // 082A38240  LEAPCORE::CVoiceSkin::Stop  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/voiceskin.cpp:182)
 
-void LEAPCORE__CVoiceSkin__Stop(void)
+undefined8 LEAPCORE__CVoiceSkin__Stop(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar2;
+  undefined8 uVar1;
+  
+  iVar2 = FUN_82a8cfdc();
+  (**(code **)(**(int **)(iVar2 + 0xc) + 8))();
+  uVar1 = LEAPCORE__CBaseSkin__Stop(iVar2 + 4,param_2,param_3);
+  (**(code **)(**(int **)(iVar2 + 0xc) + 0x14))(*(int **)(iVar2 + 0xc));
+  return uVar1;
 }
 
 
@@ -134,31 +174,52 @@ void LEAPCORE__CVoiceSkin__GetEffectParameters(longlong param_1)
 
 // 082A38608  LEAPCORE::CVoiceSkin::EnableEffect  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/voiceskin.cpp:261)
 
-void LEAPCORE__CVoiceSkin__EnableEffect(void)
+undefined8
+LEAPCORE__CVoiceSkin__EnableEffect(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar2;
+  undefined8 uVar1;
+  
+  iVar2 = FUN_82a8cfdc();
+  (**(code **)(**(int **)(iVar2 + 0xc) + 8))();
+  uVar1 = LEAPCORE__CBaseSkin__EnableEffect(iVar2 + 4,param_2,param_3);
+  (**(code **)(**(int **)(iVar2 + 0xc) + 0x14))(*(int **)(iVar2 + 0xc));
+  return uVar1;
 }
 
 
 // 082A38670  LEAPCORE::CVoiceSkin::DisableEffect  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/voiceskin.cpp:289)
 
-void LEAPCORE__CVoiceSkin__DisableEffect(void)
+undefined8
+LEAPCORE__CVoiceSkin__DisableEffect(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar2;
+  undefined8 uVar1;
+  
+  iVar2 = FUN_82a8cfdc();
+  (**(code **)(**(int **)(iVar2 + 0xc) + 8))();
+  uVar1 = LEAPCORE__CBaseSkin__DisableEffect(iVar2 + 4,param_2,param_3);
+  (**(code **)(**(int **)(iVar2 + 0xc) + 0x14))(*(int **)(iVar2 + 0xc));
+  return uVar1;
 }
 
 
 // 082A38330  LEAPCORE::CVoiceSkin::SetChainLength  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/voiceskin.cpp:317)
 
-void LEAPCORE__CVoiceSkin__SetChainLength(void)
+undefined8
+LEAPCORE__CVoiceSkin__SetChainLength(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar2;
+  undefined8 uVar1;
+  
+  iVar2 = FUN_82a8cfdc();
+  (**(code **)(**(int **)(iVar2 + 0xc) + 8))();
+  uVar1 = LEAPCORE__CBaseSkin__SetChainLength(iVar2 + 4,param_2,param_3);
+  (**(code **)(**(int **)(iVar2 + 0xc) + 0x14))(*(int **)(iVar2 + 0xc));
+  return uVar1;
 }
 
 
@@ -269,61 +330,220 @@ LAB_82a38c4c:
 
 // 082A38C78  LEAPCORE::CVoiceSkin::CancelAllPendingPackets  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/voiceskin.cpp:507)
 
-void LEAPCORE__CVoiceSkin__CancelAllPendingPackets(void)
+longlong LEAPCORE__CVoiceSkin__CancelAllPendingPackets(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int iVar1;
+  uint *puVar2;
+  longlong lVar3;
+  
+  iVar1 = FUN_82a8cfd8();
+  (**(code **)(**(int **)(iVar1 + 0xc) + 8))();
+  lVar3 = 0;
+  if ((*(int *)(iVar1 + 0x18) == 0) && ((param_2 & 0xffffffff) == 0)) {
+    LEAPCORE__CSWVoice__CancelAllPendingPackets(*(undefined4 *)(iVar1 + 0x94));
+  }
+  else {
+    puVar2 = (uint *)CMemoryHelper__New(0xffffffff84839630,0x10,0x20970006,0);
+    if (puVar2 == (uint *)0x0) {
+      lVar3 = -0x7ff8fff2;
+    }
+    else {
+      puVar2[1] = (uint)param_2;
+      puVar2[2] = 8;
+      *puVar2 = (uint)(param_2 != 0);
+      puVar2[3] = iVar1 + 4;
+      lVar3 = LEAPCORE__CCommandManager__RegisterCommand(*(undefined4 *)(iVar1 + 0x14),puVar2);
+      if (lVar3 < 0) {
+        operator_delete(puVar2);
+      }
+    }
+  }
+  (**(code **)(**(int **)(iVar1 + 0xc) + 0x14))();
+  return lVar3;
 }
 
 
 // 082A38D50  LEAPCORE::CVoiceSkin::BreakLoop  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/voiceskin.cpp:562)
 
-void LEAPCORE__CVoiceSkin__BreakLoop(void)
+longlong LEAPCORE__CVoiceSkin__BreakLoop(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  int iVar1;
+  int iVar2;
+  uint *puVar3;
+  longlong lVar4;
+  
+  iVar1 = FUN_82a8cfd4();
+  (**(code **)(**(int **)(iVar1 + 0xc) + 8))();
+  lVar4 = 0;
+  iVar2 = LEAPCORE__CBaseSkin__CanExecuteNow(iVar1 + 4U,param_2);
+  if (iVar2 == 0) {
+    puVar3 = (uint *)CMemoryHelper__New(0xffffffff84839630,0x10,0x20970006,0);
+    if (puVar3 == (uint *)0x0) {
+      lVar4 = -0x7ff8fff2;
+    }
+    else {
+      puVar3[1] = (uint)param_2;
+      puVar3[3] = iVar1 + 4U;
+      puVar3[2] = 9;
+      *puVar3 = (uint)(param_2 != 0);
+      lVar4 = LEAPCORE__CCommandManager__RegisterCommand(*(undefined4 *)(iVar1 + 0x14),puVar3);
+      if (lVar4 < 0) {
+        operator_delete(puVar3);
+      }
+    }
+  }
+  else {
+    LEAPCORE__CSWVoice__BreakLoop(*(undefined4 *)(iVar1 + 0x94));
+  }
+  (**(code **)(**(int **)(iVar1 + 0xc) + 0x14))();
+  return lVar4;
 }
 
 
 // 082A38E28  LEAPCORE::CVoiceSkin::Discontinuity  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/voiceskin.cpp:612)
 
-void LEAPCORE__CVoiceSkin__Discontinuity(void)
+longlong LEAPCORE__CVoiceSkin__Discontinuity(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar1;
+  undefined4 *puVar2;
+  longlong lVar3;
+  
+  iVar1 = FUN_82a8cfdc();
+  (**(code **)(**(int **)(iVar1 + 0xc) + 8))();
+  lVar3 = 0;
+  if (*(int *)(iVar1 + 0x18) == 0) {
+    LEAPCORE__CSWVoice__Discontinuity(*(undefined4 *)(iVar1 + 0x94));
+  }
+  else {
+    puVar2 = (undefined4 *)CMemoryHelper__New(0xffffffff84839630,0x10,0x20970006,0);
+    if (puVar2 == (undefined4 *)0x0) {
+      lVar3 = -0x7ff8fff2;
+    }
+    else {
+      *puVar2 = 0;
+      puVar2[1] = 0;
+      puVar2[2] = 10;
+      puVar2[3] = iVar1 + 4;
+      lVar3 = LEAPCORE__CCommandManager__RegisterCommand(*(undefined4 *)(iVar1 + 0x14),puVar2);
+      if (lVar3 < 0) {
+        operator_delete(puVar2);
+      }
+    }
+  }
+  (**(code **)(**(int **)(iVar1 + 0xc) + 0x14))();
+  return lVar3;
 }
 
 
 // 082A38EF0  LEAPCORE::CVoiceSkin::RedirectOutput  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/voiceskin.cpp:665)
 
-void LEAPCORE__CVoiceSkin__RedirectOutput(void)
+longlong LEAPCORE__CVoiceSkin__RedirectOutput
+                   (undefined8 param_1,undefined8 param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int iVar2;
+  longlong lVar1;
+  uint *puVar3;
+  
+  iVar2 = FUN_82a8cfd8();
+  (**(code **)(**(int **)(iVar2 + 0xc) + 8))();
+  if ((*(int *)(iVar2 + 0x18) == 0) && ((param_3 & 0xffffffff) == 0)) {
+    lVar1 = LEAPCORE__CSWVoice__RedirectOutput(*(undefined4 *)(iVar2 + 0x94),param_2);
+  }
+  else {
+    puVar3 = (uint *)CMemoryHelper__New(0xffffffff84839630,0x14,0x20970006,0);
+    if (puVar3 == (uint *)0x0) {
+      lVar1 = -0x7ff8fff2;
+    }
+    else {
+      puVar3[1] = (uint)param_3;
+      puVar3[2] = 0xb;
+      *puVar3 = (uint)(param_3 != 0);
+      puVar3[3] = iVar2 + 4;
+      puVar3[4] = (uint)param_2;
+      lVar1 = LEAPCORE__CCommandManager__RegisterCommand(*(undefined4 *)(iVar2 + 0x14),puVar3);
+      if (lVar1 < 0) {
+        operator_delete(puVar3);
+      }
+    }
+  }
+  (**(code **)(**(int **)(iVar2 + 0xc) + 0x14))();
+  return lVar1;
 }
 
 
 // 082A38FD8  LEAPCORE::CVoiceSkin::SetInputSampleRate  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/voiceskin.cpp:725)
 
-void LEAPCORE__CVoiceSkin__SetInputSampleRate(void)
+longlong LEAPCORE__CVoiceSkin__SetInputSampleRate(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar2;
+  longlong lVar1;
+  undefined4 *puVar3;
+  
+  iVar2 = FUN_82a8cfdc();
+  (**(code **)(**(int **)(iVar2 + 0xc) + 8))();
+  if (*(int *)(iVar2 + 0x18) == 0) {
+    lVar1 = LEAPCORE__CSWVoice__SetInputSampleRate(*(undefined4 *)(iVar2 + 0x94),param_2);
+  }
+  else {
+    puVar3 = (undefined4 *)CMemoryHelper__New(0xffffffff84839630,0x14,0x20970006,0);
+    if (puVar3 == (undefined4 *)0x0) {
+      lVar1 = -0x7ff8fff2;
+    }
+    else {
+      *puVar3 = 0;
+      puVar3[1] = 0;
+      puVar3[2] = 0xc;
+      puVar3[3] = iVar2 + 4;
+      puVar3[4] = (int)param_2;
+      lVar1 = LEAPCORE__CCommandManager__RegisterCommand(*(undefined4 *)(iVar2 + 0x14),puVar3);
+      if (lVar1 < 0) {
+        operator_delete(puVar3);
+      }
+    }
+  }
+  (**(code **)(**(int **)(iVar2 + 0xc) + 0x14))();
+  return lVar1;
 }
 
 
 // 082A390B0  LEAPCORE::CVoiceSkin::SubmitMessage  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/voiceskin.cpp:778)
 
-void LEAPCORE__CVoiceSkin__SubmitMessage(void)
+longlong LEAPCORE__CVoiceSkin__SubmitMessage(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar2;
+  longlong lVar1;
+  undefined4 *puVar3;
+  
+  iVar2 = FUN_82a8cfdc();
+  (**(code **)(**(int **)(iVar2 + 0xc) + 8))();
+  if (*(int *)(iVar2 + 0x18) == 0) {
+    lVar1 = LEAPCORE__CSWVoice__SubmitMessage(*(undefined4 *)(iVar2 + 0x94),param_2);
+  }
+  else {
+    puVar3 = (undefined4 *)CMemoryHelper__New(0xffffffff84839630,0x14,0x20970006,0);
+    if (puVar3 == (undefined4 *)0x0) {
+      lVar1 = -0x7ff8fff2;
+    }
+    else {
+      *puVar3 = 0;
+      puVar3[1] = 0;
+      puVar3[2] = 0xd;
+      puVar3[3] = iVar2 + 4;
+      puVar3[4] = (int)param_2;
+      lVar1 = LEAPCORE__CCommandManager__RegisterCommand(*(undefined4 *)(iVar2 + 0x14),puVar3);
+      if (lVar1 < 0) {
+        operator_delete(puVar3);
+      }
+    }
+  }
+  (**(code **)(**(int **)(iVar2 + 0xc) + 0x14))();
+  return lVar1;
 }
 
 

@@ -192,11 +192,21 @@ void XAUDIO2__CX2SubmixVoice__DestroyVoice(longlong param_1)
 
 // 082A20B38  XAUDIO2::CX2SubmixVoice::CX2SubmixVoice  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/x2voicesubmix.cpp:44)
 
-void XAUDIO2__CX2SubmixVoice__CX2SubmixVoice(void)
+undefined4 *
+XAUDIO2__CX2SubmixVoice__CX2SubmixVoice
+          (undefined8 param_1,undefined8 param_2,undefined4 param_3,undefined4 param_4,
+          undefined8 param_5,undefined8 param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined4 *puVar1;
+  
+  puVar1 = (undefined4 *)FUN_82a8cfdc();
+  XAUDIO2__CX2Voice__CX2Voice(puVar1 + 1,param_2,param_5,param_6);
+  puVar1[0x2d] = param_4;
+  puVar1[0x2e] = param_3;
+  *puVar1 = &PTR_XAUDIO2__CX2SubmixVoice__GetVoiceDetails_82221ca8;
+  puVar1[1] = &PTR__thunk__XAUDIO2__CX2SubmixVoice__GetVoiceDetails_adjustor_4___82221cf8;
+  return puVar1;
 }
 
 
@@ -298,11 +308,34 @@ undefined8 XAUDIO2__CX2SubmixVoice__UpdateChainLength(int param_1)
 
 // 082A20A18  XAUDIO2::CX2SubmixVoice::Initialize  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/x2voicesubmix.cpp:66)
 
-void XAUDIO2__CX2SubmixVoice__Initialize(void)
+longlong XAUDIO2__CX2SubmixVoice__Initialize(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  undefined4 *puVar1;
+  int iVar3;
+  longlong lVar2;
+  int *piVar4;
+  
+  iVar3 = FUN_82a8cfd8();
+  piVar4 = (int *)(iVar3 + 4);
+  lVar2 = XAUDIO2__CX2Voice__Initialize(piVar4);
+  if ((-1 < lVar2) && (lVar2 = XAUDIO2__CX2Voice__StartBaseVoice(piVar4,0x1337f001), -1 < lVar2)) {
+    (**(code **)(*piVar4 + 0x5c))(piVar4,0);
+    puVar1 = *(undefined4 **)(iVar3 + 0xb0);
+    if (puVar1 != (undefined4 *)0x0) {
+      lVar2 = (**(code **)*puVar1)(puVar1,0x1337f001);
+    }
+    if (((-1 < (int)lVar2) && (lVar2 = (**(code **)(*piVar4 + 0x6c))(piVar4), -1 < lVar2)) &&
+       (piVar4 = *(int **)(*(int *)(iVar3 + 0x58) + 0xb4),
+       lVar2 = (**(code **)(*piVar4 + 0x48))(piVar4,0x1337f001), -1 < lVar2)) {
+      *(int *)(*(int *)(iVar3 + 0x58) + 0x18) = *(int *)(*(int *)(iVar3 + 0x58) + 0x18) + 1;
+      *(uint *)(*(int *)(iVar3 + 0x58) + 0x24) =
+           (uint)(*(int *)(iVar3 + 0xac) != 0) + *(int *)(*(int *)(iVar3 + 0x58) + 0x24);
+      *(int *)(*(int *)(iVar3 + 0x58) + 0x28) =
+           *(int *)(iVar3 + 0x50) + *(int *)(*(int *)(iVar3 + 0x58) + 0x28);
+    }
+  }
+  return lVar2;
 }
 
 

@@ -37,11 +37,17 @@ void bdSessionID__serialize(longlong param_1,undefined8 param_2)
 
 // 082A7D6F8  bdSessionID::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdAntiCheat/bdConsoleID.cpp:40)
 
-void bdSessionID__deserialize(void)
+undefined8 bdSessionID__deserialize(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  longlong lVar1;
+  undefined8 uVar2;
+  undefined1 local_30 [48];
+  
+  lVar1 = FUN_82a8cfdc();
+  uVar2 = bdByteBuffer__readBlob(*(undefined4 *)param_2,lVar1 + 4,local_30);
+  bdReference<bdRemoteTask>___bdReference<bdRemoteTask>(param_2);
+  return uVar2;
 }
 
 

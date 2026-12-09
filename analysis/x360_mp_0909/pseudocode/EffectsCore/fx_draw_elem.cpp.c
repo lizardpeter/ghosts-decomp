@@ -49,7 +49,6 @@ longlong FX_CullBasedOnAlphaThreshold(int param_1)
   uint uVar1;
   
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820a7b98,0x99,0,0xffffffff82000c0c,0xffffffff820a7bf0);
   }
   uVar1 = *(uint *)(DAT_83900a10 + 0x10);
@@ -69,8 +68,198 @@ longlong FX_CullBasedOnAlphaThreshold(int param_1)
 void FXIR_DrawElem_Flare(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  uint uVar1;
+  float *pfVar2;
+  float *pfVar3;
+  float fVar4;
+  float fVar5;
+  float fVar6;
+  float fVar7;
+  int iVar8;
+  int iVar9;
+  char cVar10;
+  uint uVar11;
+  byte *pbVar12;
+  float *pfVar13;
+  double dVar14;
+  double dVar15;
+  double dVar16;
+  double dVar17;
+  double dVar18;
+  double dVar19;
+  double dVar20;
+  double dVar21;
+  double dVar22;
+  double dVar23;
+  double dVar24;
+  float local_c0;
+  undefined8 local_b8;
+  float local_b0;
+  float local_a8;
+  float local_a4;
+  float local_a0;
+  float local_9c;
+  float local_98;
+  float local_94;
+  float local_90;
+  float local_8c;
+  float local_88;
+  undefined1 auStack_80 [8];
+  float local_78;
+  
   FUN_82c7e524();
+  iVar8 = FUN_82c7e97c();
+  iVar9 = FX_DrawElement_Setup_Time(iVar8,*(undefined4 *)(*(int *)(iVar8 + 8) + 4),0);
+  FX_GetOrientation(*(undefined4 *)(iVar9 + 0xc),(ulonglong)*(uint *)(iVar9 + 4),
+                    (ulonglong)*(uint *)(iVar9 + 4) + 0x54,*(undefined4 *)(iVar9 + 0x48),
+                    iVar9 + 0x14,*(undefined4 *)(iVar9 + 0x44));
+  pfVar13 = (float *)(iVar8 + 0x58);
+  FX_OrientationPosToWorldPos(iVar9 + 0x14,(ulonglong)*(uint *)(iVar8 + 8) + 0x14,pfVar13);
+  FX_SetupVisualState((double)*(float *)(iVar8 + 0x54),*(undefined4 *)(iVar8 + 0xc),
+                      *(undefined4 *)(iVar8 + 4),*(undefined4 *)(iVar8 + 0x48));
+  pbVar12 = (byte *)(iVar8 + 0x70);
+  FX_EvaluateSize(iVar8 + 0x88,pbVar12);
+  cVar10 = FX_CullBasedOnAlphaThreshold(iVar8);
+  if (cVar10 == '\0') {
+    uVar1 = *(uint *)(DAT_83900a10 + 0x10);
+    if (*(char *)(*(int *)(iVar8 + 0xc) + 0xfd) != '\0') {
+      FX_EvaluateVisualState_DoLighting(iVar8 + 0x88,pbVar12,*(int *)(iVar8 + 0xc),pfVar13);
+    }
+    pfVar2 = *(float **)(*(int *)(iVar8 + 0xc) + 0xf8);
+    if (pfVar2 == (float *)0x0) {
+      MyAssertHandler(0xffffffff820a7b98,0xe5,0,0xffffffff82000c0c,0xffffffff820a7c70);
+    }
+    pfVar3 = *(float **)(iVar8 + 0x44);
+    fVar4 = *pfVar13 - *pfVar3;
+    fVar5 = *(float *)(iVar8 + 0x5c) - pfVar3[1];
+    fVar6 = *(float *)(iVar8 + 0x60) - pfVar3[2];
+    dVar21 = 0.0;
+    local_b0 = pfVar3[0x1e] * fVar6 + pfVar3[0x1d] * fVar5 + pfVar3[0x1c] * fVar4;
+    dVar23 = (double)local_b0;
+    dVar20 = -(double)(pfVar3[0x21] * fVar6 + pfVar3[0x20] * fVar5 + pfVar3[0x1f] * fVar4);
+    fVar4 = pfVar3[0x24] * fVar6 + pfVar3[0x23] * fVar5 + pfVar3[0x22] * fVar4;
+    dVar19 = (double)fVar4;
+    local_b8 = CONCAT44((float)dVar20,fVar4);
+    if (0.0 < dVar23) {
+      dVar24 = 1.0;
+      dVar22 = dVar24;
+      dVar18 = dVar24;
+      if (((uint)pfVar2[2] & 2) != 0) {
+        Vec3NormalizeToFast(&local_b8,auStack_80);
+        dVar22 = (double)local_78;
+      }
+      if (((uint)pfVar2[2] & 0x18) == 8) {
+        pfVar3 = *(float **)(iVar8 + 0x44);
+        local_b0 = pfVar3[2] - *(float *)(iVar8 + 0x60);
+        local_b8 = CONCAT44(*pfVar3 - *pfVar13,pfVar3[1] - *(float *)(iVar8 + 0x5c));
+        Vec3NormalizeFast(&local_b8);
+        Vec3RotateTranspose(pfVar2 + 0xd,iVar8 + 0x20,&local_90);
+        dVar17 = (double)(local_88 * local_b0 +
+                         local_8c * local_b8._4_4_ + local_90 * local_b8._0_4_);
+        dVar14 = (double)FX_Sample1D(dVar17,pfVar2[0x16],pfVar2[0x12]);
+        dVar24 = dVar18;
+        if ((float)(dVar14 - dVar18) < 0.0) {
+          dVar24 = dVar14;
+        }
+        dVar15 = dVar21;
+        if (-dVar14 < 0.0) {
+          dVar15 = dVar24;
+        }
+        dVar22 = (double)(float)(dVar15 * dVar22);
+        dVar17 = (double)FX_Sample1D(dVar17,pfVar2[0x17],pfVar2[0x13]);
+        dVar14 = dVar18;
+        if ((float)(dVar17 - dVar18) < 0.0) {
+          dVar14 = dVar17;
+        }
+        dVar24 = dVar21;
+        if (-dVar17 < 0.0) {
+          dVar24 = dVar14;
+        }
+      }
+      dVar14 = 0.5;
+      local_a8 = *pfVar2 * (float)(dVar20 / (double)(float)((double)*(float *)(*(int *)(iVar8 + 0x44
+                                                                                       ) + 0xa4) *
+                                                           dVar23));
+      dVar20 = (double)local_a8;
+      local_a4 = *pfVar2 * (float)(dVar19 / (double)(float)((double)*(float *)(*(int *)(iVar8 + 0x44
+                                                                                       ) + 0xa8) *
+                                                           dVar23));
+      dVar19 = (double)local_a4;
+      dVar17 = (double)SQRT((float)(dVar19 * dVar19 + (double)(float)(dVar20 * dVar20)));
+      if (((uint)pfVar2[2] & 4) != 0) {
+        dVar15 = (double)FX_Sample1D((double)((float)(dVar20 + dVar18) * 0.5),pfVar2[0x14],
+                                     pfVar2[0x10]);
+        dVar20 = dVar18;
+        if ((float)(dVar15 - dVar18) < 0.0) {
+          dVar20 = dVar15;
+        }
+        dVar16 = (double)FX_Sample1D((double)(float)((double)(float)(dVar19 + dVar18) * dVar14),
+                                     pfVar2[0x15],pfVar2[0x11]);
+        dVar19 = dVar21;
+        if (-dVar15 < 0.0) {
+          dVar19 = dVar20;
+        }
+        if ((float)(dVar16 - dVar18) < 0.0) {
+          dVar18 = dVar16;
+        }
+        dVar20 = dVar21;
+        if (-dVar16 < 0.0) {
+          dVar20 = dVar18;
+        }
+        dVar22 = (double)(float)(dVar20 * (double)(float)(dVar19 * dVar22));
+      }
+      local_b8 = (ulonglong)*pbVar12;
+      dVar19 = floor((double)(float)((double)(float)((double)local_b8 * dVar22) + dVar14));
+      uVar11 = (uint)dVar19;
+      local_b8 = (ulonglong)(int)uVar11;
+      if ((int)uVar11 < 0xff) {
+        if ((int)uVar11 < 1) {
+          uVar11 = 0;
+        }
+      }
+      else {
+        uVar11 = 0xff;
+      }
+      *pbVar12 = (byte)uVar11;
+      if (uVar1 < (uVar11 & 0xff)) {
+        if ((double)pfVar2[4] != dVar21) {
+          dVar24 = (double)(float)((double)((float)((double)(float)(dVar23 - (double)pfVar2[3]) /
+                                                   (double)pfVar2[4]) * pfVar2[6] + pfVar2[5]) *
+                                  dVar24);
+        }
+        dVar19 = (double)*(float *)(iVar8 + 0x78);
+        if ((double)pfVar2[8] != dVar21) {
+          dVar19 = (double)(float)((double)(float)((double)pfVar2[8] * dVar17 + (double)pfVar2[7]) +
+                                  dVar19);
+        }
+        if (pfVar2[1] != 0.0) {
+          dVar20 = atan2((double)local_a4,(double)local_a8);
+          local_b8 = (ulonglong)(int)pfVar2[1];
+          dVar19 = (double)(float)((double)(longlong)local_b8 * (double)(float)dVar20 + dVar19);
+        }
+        FastSinCos(dVar19);
+        dVar20 = (double)(float)((double)pfVar2[10] * dVar17 + (double)pfVar2[9]);
+        dVar19 = dVar20;
+        if (((uint)pfVar2[2] & 1) != 0) {
+          dVar19 = (double)(float)((double)pfVar2[0xc] * dVar17 + (double)pfVar2[0xb]);
+        }
+        iVar9 = *(int *)(iVar8 + 0x44);
+        fVar4 = *(float *)(iVar8 + 0x7c) * (float)(dVar20 * dVar24);
+        fVar5 = *(float *)(iVar8 + 0x80) * (float)(dVar19 * dVar24);
+        fVar6 = fVar4 * local_c0;
+        fVar7 = fVar5 * local_b8._0_4_;
+        fVar5 = fVar5 * local_c0;
+        fVar4 = fVar4 * local_b8._0_4_;
+        local_a0 = (fVar6 - fVar7) / (float)((double)*(float *)(iVar9 + 0xa4) * dVar23);
+        local_9c = (fVar5 + fVar4) / (float)((double)*(float *)(iVar9 + 0xa8) * dVar23);
+        local_98 = (-fVar6 - fVar7) / (float)((double)*(float *)(iVar9 + 0xa4) * dVar23);
+        local_94 = (fVar5 - fVar4) / (float)((double)*(float *)(iVar9 + 0xa8) * dVar23);
+        FX_GenFlareVerts(iVar8,&local_a8,&local_a0,&local_98);
+      }
+    }
+  }
+  FUN_82c7e9c8();
+  return;
 }
 
 
@@ -89,21 +278,96 @@ void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)
 
 // 082639C60  FXIR_DrawElem_BillboardSprite  (EffectsCore/fx_draw_elem.cpp:326)
 
+/* WARNING: Control flow encountered bad instruction data */
+
 void FXIR_DrawElem_BillboardSprite(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined4 *puVar1;
+  int iVar2;
+  char cVar3;
+  byte *pbVar4;
+  undefined4 *puVar5;
+  undefined1 in_vs32 [16];
+  undefined1 in_vs61 [16];
+  
+  puVar1 = (undefined4 *)FUN_82c7e528();
+  iVar2 = FX_DrawElement_Setup_Time(puVar1,*(undefined4 *)(puVar1[2] + 4),0);
+  FX_GetOrientation(*(undefined4 *)(iVar2 + 0xc),(ulonglong)*(uint *)(iVar2 + 4),
+                    (ulonglong)*(uint *)(iVar2 + 4) + 0x54,*(undefined4 *)(iVar2 + 0x48),
+                    iVar2 + 0x14,*(undefined4 *)(iVar2 + 0x44));
+  puVar5 = puVar1 + 0x16;
+  FX_OrientationPosToWorldPos(iVar2 + 0x14,(ulonglong)(uint)puVar1[2] + 0x14,puVar5);
+  FX_SetupVisualState((double)(float)puVar1[0x15],puVar1[3],puVar1[1],puVar1[0x12]);
+  pbVar4 = (byte *)(puVar1 + 0x1c);
+  FX_EvaluateSize(puVar1 + 0x22,pbVar4);
+  cVar3 = FX_CullElementForDraw_Sprite(puVar1);
+  if ((cVar3 != '\0') || (cVar3 = FX_CullBasedOnAlphaThreshold(puVar1), cVar3 != '\0')) {
+    return;
+  }
+  if (*(char *)(puVar1[3] + 0xfd) != '\0') {
+    FX_EvaluateVisualState_DoLighting(puVar1 + 0x22,pbVar4,puVar1[3],puVar5);
+  }
+  if ((*(uint *)puVar1[3] & 0x1000) != 0) {
+    FX_AddVisBlocker((double)(float)puVar1[0x1f],(double)((float)*pbVar4 * 0.003921569),*puVar1,
+                     puVar5);
+  }
+  if ((*(char *)(puVar1[3] + 0xb4) == '\0') && ((*(uint *)(puVar1[3] + 4) & 2) != 0)) {
+    altv300_21(in_vs32,in_vs61);
+                    /* WARNING: Bad instruction - Truncating control flow here */
+    halt_baddata();
+  }
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
 }
 
 
 // 082639E78  FXIR_DrawElem_OrientedSprite  (EffectsCore/fx_draw_elem.cpp:428)
 
+/* WARNING: Control flow encountered bad instruction data */
+
 void FXIR_DrawElem_OrientedSprite(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined4 *puVar1;
+  int iVar2;
+  char cVar3;
+  byte *pbVar4;
+  undefined4 *puVar5;
+  undefined1 in_vs32 [16];
+  undefined1 in_vs40 [16];
+  undefined1 in_vs41 [16];
+  undefined1 in_vs42 [16];
+  undefined1 in_vs43 [16];
+  
+  puVar1 = (undefined4 *)FUN_82c7e528();
+  iVar2 = FX_DrawElement_Setup_Time(puVar1,*(undefined4 *)(puVar1[2] + 4),0);
+  FX_GetOrientation(*(undefined4 *)(iVar2 + 0xc),(ulonglong)*(uint *)(iVar2 + 4),
+                    (ulonglong)*(uint *)(iVar2 + 4) + 0x54,*(undefined4 *)(iVar2 + 0x48),
+                    iVar2 + 0x14,*(undefined4 *)(iVar2 + 0x44));
+  puVar5 = puVar1 + 0x16;
+  FX_OrientationPosToWorldPos(iVar2 + 0x14,(ulonglong)(uint)puVar1[2] + 0x14,puVar5);
+  FX_SetupVisualState((double)(float)puVar1[0x15],puVar1[3],puVar1[1],puVar1[0x12]);
+  pbVar4 = (byte *)(puVar1 + 0x1c);
+  FX_EvaluateSize(puVar1 + 0x22,pbVar4);
+  cVar3 = FX_CullElementForDraw_Sprite(puVar1);
+  if ((cVar3 == '\0') && (cVar3 = FX_CullBasedOnAlphaThreshold(puVar1), cVar3 == '\0')) {
+    if (*(char *)(puVar1[3] + 0xfd) != '\0') {
+      FX_EvaluateVisualState_DoLighting(puVar1 + 0x22,pbVar4,puVar1[3],puVar5);
+    }
+    if ((*(uint *)puVar1[3] & 0x1000) != 0) {
+      FX_AddVisBlocker((double)(float)puVar1[0x1f],(double)((float)*pbVar4 * 0.003921569),*puVar1,
+                       puVar5);
+    }
+    altv300_21(in_vs32,in_vs43);
+    altv300_21(in_vs32,in_vs42);
+    altv300_21(in_vs32,in_vs41);
+    altv300_23(in_vs40,in_vs43);
+    altv300_23(in_vs40,in_vs41);
+                    /* WARNING: Bad instruction - Truncating control flow here */
+    halt_baddata();
+  }
+  return;
 }
 
 
@@ -112,8 +376,86 @@ void FXIR_DrawElem_OrientedSprite(void)
 void FXIR_DrawElem_Tail(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  uint uVar5;
+  float *pfVar6;
+  int iVar7;
+  int iVar8;
+  char cVar9;
+  float *pfVar10;
+  float *pfVar11;
+  double dVar12;
+  double dVar13;
+  double dVar14;
+  float local_60;
+  float local_5c;
+  float local_58;
+  float local_50;
+  float local_4c;
+  float local_48;
+  undefined1 auStack_40 [64];
+  
+  iVar7 = FUN_82c7e528();
+  iVar8 = FX_DrawElement_Setup_Time(iVar7,*(undefined4 *)(*(int *)(iVar7 + 8) + 4),0);
+  uVar5 = *(uint *)(iVar8 + 8);
+  FX_GetOrientation(*(undefined4 *)(iVar8 + 0xc),(ulonglong)*(uint *)(iVar8 + 4),
+                    (ulonglong)*(uint *)(iVar8 + 4) + 0x54,*(undefined4 *)(iVar8 + 0x48),
+                    iVar8 + 0x14,*(undefined4 *)(iVar8 + 0x44));
+  pfVar10 = (float *)(iVar7 + 0x58);
+  FX_OrientationPosToWorldPos(iVar8 + 0x14,(ulonglong)uVar5 + 0x14,pfVar10);
+  FX_DrawElement_Setup_VisualState(iVar7);
+  pfVar11 = (float *)(iVar7 + 100);
+  FX_GetVelocityAtTime
+            ((double)*(float *)(iVar7 + 0x4c),(double)*(float *)(iVar7 + 0x50),
+             *(undefined4 *)(iVar7 + 0xc),*(undefined4 *)(iVar7 + 0x48));
+  fVar2 = *(float *)(iVar7 + 0x68);
+  fVar3 = *(float *)(iVar7 + 100);
+  fVar4 = *(float *)(iVar7 + 0x6c);
+  dVar14 = 1.0;
+  dVar13 = (double)SQRT(fVar4 * fVar4 + fVar3 * fVar3 + fVar2 * fVar2);
+  dVar12 = dVar14;
+  if (-dVar13 < 0.0) {
+    dVar12 = dVar13;
+  }
+  fVar1 = (float)(1.0 / dVar12);
+  *(float *)(iVar7 + 100) = fVar3 * fVar1;
+  *(float *)(iVar7 + 0x68) = fVar2 * fVar1;
+  *(float *)(iVar7 + 0x6c) = fVar4 * fVar1;
+  cVar9 = FX_CullElementForDraw_Tail(iVar7);
+  if ((cVar9 == '\0') && (cVar9 = FX_CullBasedOnAlphaThreshold(iVar7), cVar9 == '\0')) {
+    fVar2 = -*(float *)(iVar7 + 0x80);
+    local_50 = *pfVar11 * fVar2 + *pfVar10;
+    *pfVar10 = local_50;
+    fVar3 = *(float *)(iVar7 + 0x68) * fVar2 + *(float *)(iVar7 + 0x5c);
+    dVar13 = (double)fVar3;
+    *(float *)(iVar7 + 0x5c) = fVar3;
+    fVar2 = *(float *)(iVar7 + 0x6c) * fVar2 + *(float *)(iVar7 + 0x60);
+    dVar12 = (double)fVar2;
+    *(float *)(iVar7 + 0x60) = fVar2;
+    pfVar6 = *(float **)(iVar7 + 0x44);
+    local_50 = *pfVar6 - local_50;
+    local_48 = (float)((double)pfVar6[2] - dVar12);
+    local_4c = (float)((double)pfVar6[1] - dVar13);
+    Vec3Cross(dVar12,dVar13,pfVar11,&local_50,&local_60);
+    dVar13 = (double)SQRT(local_60 * local_60 + local_58 * local_58 + local_5c * local_5c);
+    dVar12 = dVar14;
+    if (-dVar13 < 0.0) {
+      dVar12 = dVar13;
+    }
+    fVar2 = (float)(dVar14 / dVar12);
+    local_60 = local_60 * fVar2;
+    local_5c = local_5c * fVar2;
+    local_58 = local_58 * fVar2;
+    Vec3Cross(&local_60,pfVar11,auStack_40);
+    if (*(char *)(*(int *)(iVar7 + 0xc) + 0xfd) != '\0') {
+      FX_EvaluateVisualState_DoLighting(iVar7 + 0x88,iVar7 + 0x70,*(int *)(iVar7 + 0xc),pfVar10);
+    }
+    FX_GenSpriteVerts(iVar7,&local_60,pfVar11,auStack_40);
+  }
+  return;
 }
 
 
@@ -122,8 +464,62 @@ void FXIR_DrawElem_Tail(void)
 void FXIR_DrawElem_Model(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  uint uVar1;
+  uint *puVar2;
+  bool bVar3;
+  int *piVar5;
+  int iVar6;
+  ulonglong uVar4;
+  undefined8 uVar7;
+  undefined1 auStack_50 [16];
+  undefined1 auStack_40 [64];
+  
+  piVar5 = (int *)FUN_82c7e524();
+  iVar6 = FX_DrawElement_Setup_Time(piVar5,*(undefined4 *)(piVar5[2] + 4),0);
+  uVar1 = *(uint *)(iVar6 + 8);
+  FX_GetOrientation(*(undefined4 *)(iVar6 + 0xc),(ulonglong)*(uint *)(iVar6 + 4),
+                    (ulonglong)*(uint *)(iVar6 + 4) + 0x54,*(undefined4 *)(iVar6 + 0x48),
+                    iVar6 + 0x14,*(undefined4 *)(iVar6 + 0x44));
+  FX_OrientationPosToWorldPos(iVar6 + 0x14,(ulonglong)uVar1 + 0x14,piVar5 + 0x16);
+  FX_DrawElement_Setup_VisualState(piVar5);
+  FX_EvaluateScale(piVar5 + 0x22,piVar5 + 0x1c);
+  if ((float)piVar5[0x21] != 0.0) {
+    FX_SetPlacement(piVar5,auStack_50);
+    if (*(char *)(piVar5[3] + 0xb4) != '\t') {
+      MyAssertHandler(0xffffffff820a7b98,0x23b,0,0xffffffff820a7d5c,0xffffffff820a7d80);
+    }
+    if ((*(uint *)piVar5[3] & 0x8000000) != 0) {
+      Phys_ObjGetInterpolatedState(1,*(undefined4 *)(piVar5[2] + 0x14),auStack_40,auStack_50);
+    }
+    uVar4 = FX_GetElemVisuals(piVar5[3],piVar5[0x12]);
+    if ((uVar4 & 0xffffffff) == 0) {
+      MyAssertHandler(0xffffffff820a7b98,0x242,0,0xffffffff82000c0c,0xffffffff820a7d4c);
+    }
+    puVar2 = (uint *)piVar5[3];
+    uVar7 = 0xd00;
+    if ((*puVar2 & 0x800) != 0) {
+      uVar7 = 0xd01;
+    }
+    if (((*puVar2 & 0x80000000) == 0) || (bVar3 = true, puVar2[0x39] == 0)) {
+      bVar3 = false;
+    }
+    if (bVar3) {
+      MyAssertHandler(0xffffffff820a7b98,0x246,0,0xffffffff82000c0c,0xffffffff820a7654);
+    }
+    iVar6 = FX_ElemFromHandle(*piVar5,*(undefined2 *)(piVar5 + 0x2b));
+    if (iVar6 != piVar5[2]) {
+      MyAssertHandler(0xffffffff820a7b98,0x247,0,0xffffffff82000c0c,0xffffffff820a7cf0);
+    }
+    if (0x7ff < *(ushort *)(piVar5 + 0x2b) >> 3) {
+      MyAssertHandler(0xffffffff820a7b98,0x248,0,0xffffffff820a7c80,*(ushort *)(piVar5 + 0x2b) >> 3,
+                      0x800);
+    }
+    R_FilterXModelIntoScene
+              (uVar4,auStack_50,uVar7,
+               ((ulonglong)(*(ushort *)(piVar5 + 0x2b) >> 2) & 0x3ffffffe) +
+               (ulonglong)*(uint *)(*piVar5 + 0x50));
+  }
+  return;
 }
 
 
@@ -148,8 +544,33 @@ void Vec3NormalizeToFast(float *param_1,float *param_2)
 void FXIR_DrawElem_Light(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  uint uVar1;
+  float fVar2;
+  int *piVar3;
+  int iVar4;
+  char cVar5;
+  
+  piVar3 = (int *)FUN_82c7e528();
+  if ((*(uint *)(*piVar3 + 0xc4) & 0x82) == 0) {
+    iVar4 = FX_DrawElement_Setup_Time(piVar3,*(undefined4 *)(piVar3[2] + 4),0);
+    uVar1 = *(uint *)(iVar4 + 8);
+    FX_GetOrientation(*(undefined4 *)(iVar4 + 0xc),(ulonglong)*(uint *)(iVar4 + 4),
+                      (ulonglong)*(uint *)(iVar4 + 4) + 0x54,*(undefined4 *)(iVar4 + 0x48),
+                      iVar4 + 0x14,*(undefined4 *)(iVar4 + 0x44));
+    FX_OrientationPosToWorldPos(iVar4 + 0x14,(ulonglong)uVar1 + 0x14,piVar3 + 0x16);
+    FX_DrawElement_Setup_VisualState(piVar3);
+    cVar5 = FX_CullElementForDraw_Light(piVar3);
+    if (cVar5 == '\0') {
+      FX_EvaluateVisualState((double)(float)piVar3[0x13],piVar3 + 0x22);
+      FX_EvaluateScale(piVar3 + 0x22,piVar3 + 0x1c);
+      fVar2 = (float)piVar3[0x21] * 0.003921569;
+      R_AddOmniLightToScene
+                ((double)(float)piVar3[0x1f],(double)((float)*(byte *)((int)piVar3 + 0x71) * fVar2),
+                 (double)((float)*(byte *)((int)piVar3 + 0x72) * fVar2),
+                 (double)((float)*(byte *)((int)piVar3 + 0x73) * fVar2),piVar3 + 0x16);
+    }
+  }
+  return;
 }
 
 
@@ -158,8 +579,40 @@ void FXIR_DrawElem_Light(void)
 void FXIR_DrawElem_SpotLight(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  uint uVar1;
+  float fVar2;
+  int iVar3;
+  int iVar4;
+  char cVar5;
+  double dVar6;
+  double dVar7;
+  double dVar8;
+  
+  iVar3 = FUN_82c7e528();
+  iVar4 = FX_DrawElement_Setup_Time(iVar3,*(undefined4 *)(*(int *)(iVar3 + 8) + 4),0);
+  uVar1 = *(uint *)(iVar4 + 8);
+  FX_GetOrientation(*(undefined4 *)(iVar4 + 0xc),(ulonglong)*(uint *)(iVar4 + 4),
+                    (ulonglong)*(uint *)(iVar4 + 4) + 0x54,*(undefined4 *)(iVar4 + 0x48),
+                    iVar4 + 0x14,*(undefined4 *)(iVar4 + 0x44));
+  FX_OrientationPosToWorldPos(iVar4 + 0x14,(ulonglong)uVar1 + 0x14,iVar3 + 0x58);
+  FX_DrawElement_Setup_VisualState(iVar3);
+  cVar5 = FX_CullElementForDraw_Light(iVar3);
+  if (cVar5 == '\0') {
+    FX_EvaluateVisualState((double)*(float *)(iVar3 + 0x4c),iVar3 + 0x88);
+    FX_EvaluateScale(iVar3 + 0x88,iVar3 + 0x70);
+    if (*(int *)(*(int *)(iVar3 + 0xc) + 0xf8) == 0) {
+      MyAssertHandler(0xffffffff820a7b98,0x284,0,0xffffffff82000c0c,0xffffffff820a7db0);
+    }
+    fVar2 = *(float *)(iVar3 + 0x84) * 0.003921569;
+    dVar8 = (double)((float)*(byte *)(iVar3 + 0x73) * fVar2);
+    dVar7 = (double)((float)*(byte *)(iVar3 + 0x72) * fVar2);
+    dVar6 = (double)((float)*(byte *)(iVar3 + 0x71) * fVar2);
+    FX_GetElemVisuals(*(undefined4 *)(iVar3 + 0xc),*(undefined4 *)(iVar3 + 0x48));
+    R_AddSpotLightToScene
+              ((double)*(float *)(iVar3 + 0x7c),dVar6,dVar7,dVar8,iVar3 + 0x58,iVar3 + 0x20,
+               iVar3 + 0x38);
+  }
+  return;
 }
 
 
@@ -197,11 +650,17 @@ void FX_DrawElement_Setup_Time(int param_1,int param_2,float *param_3)
 
 // 0826392C8  FX_DrawElement_Setup_Position  (EffectsCore/fx_draw_elem.cpp:728)
 
-void FX_DrawElement_Setup_Position(void)
+void FX_DrawElement_Setup_Position(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  
+  iVar1 = FUN_82c7e52c();
+  FX_GetOrientation(*(undefined4 *)(iVar1 + 0xc),(ulonglong)*(uint *)(iVar1 + 4),
+                    (ulonglong)*(uint *)(iVar1 + 4) + 0x54,*(undefined4 *)(iVar1 + 0x48),
+                    iVar1 + 0x14,*(undefined4 *)(iVar1 + 0x44));
+  FX_OrientationPosToWorldPos(iVar1 + 0x14,param_2,iVar1 + 0x58);
+  return;
 }
 
 
@@ -210,8 +669,26 @@ void FX_DrawElement_Setup_Position(void)
 void FX_DrawElement_Setup_VisualState(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined4 *puVar1;
+  byte *pbVar2;
+  
+  puVar1 = (undefined4 *)FUN_82c7e52c();
+  FX_SetupVisualState((double)(float)puVar1[0x15],puVar1[3],puVar1[1],puVar1[0x12]);
+  pbVar2 = (byte *)(puVar1 + 0x1c);
+  FX_EvaluateSize(puVar1 + 0x22,pbVar2);
+  if ((*(uint *)puVar1[3] & 0x1000) != 0) {
+    FX_EvaluateVisAlpha(puVar1 + 0x22,pbVar2);
+  }
+  FX_EvaluateDistanceFade(puVar1);
+  if ((*(uint *)puVar1[3] & 0x10000) != 0) {
+    FX_EvaluateVisStateOcclusionFadeAndScale(puVar1);
+  }
+  if ((*(uint *)puVar1[3] & 0x1000) != 0) {
+    FX_AddVisBlocker((double)(float)puVar1[0x1f],
+                     (double)((float)(uint)((int)((uint)*(ushort *)(puVar1 + 0x28) * (uint)*pbVar2)
+                                           >> 8) * 0.003921569),*puVar1,puVar1 + 0x16);
+  }
+  return;
 }
 
 
@@ -237,10 +714,43 @@ void FX_DrawElement_Setup_Camera(int *param_1,int param_2)
 
 // 0826393F8  FXIR_DrawElement  (EffectsCore/fx_draw_elem.cpp:776)
 
-void FXIR_DrawElement(void)
+void FXIR_DrawElement(undefined8 param_1,uint *param_2,int param_3,undefined2 param_4,
+                     undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
+  byte bVar1;
+  int iVar2;
+  ulonglong uVar3;
+  ulonglong uVar4;
+  
   FUN_82c7e524();
+  bVar1 = *(byte *)(param_2 + 0x2d);
+  if ((bVar1 != 0xc) && (bVar1 != 0xf)) {
+    if (0xb < bVar1) {
+      MyAssertHandler(0xffffffff820a7b98,0x310,0,0xffffffff820a7c20,bVar1,0xc);
+    }
+    if ((*(char *)((int)param_2 + 0xb5) != '\0') &&
+       (iVar2 = (int)param_5, *(int *)(param_3 + 4) <= *(int *)(iVar2 + 0xa8))) {
+      *(int *)(iVar2 + 8) = param_3;
+      *(undefined2 *)(iVar2 + 0xac) = param_4;
+      *(uint **)(iVar2 + 0xc) = param_2;
+      uVar4 = (ulonglong)*(byte *)(param_3 + 1) * 0x128 +
+              (ulonglong)*(ushort *)(*(int *)(iVar2 + 4) + 0x16) + (ulonglong)param_2[0x40] +
+              (ulonglong)*(uint *)(param_3 + 4);
+      uVar3 = (uVar4 & 0xffffffff) * 0x11a3019b >> 0x20;
+      *(uint *)(iVar2 + 0x48) =
+           (int)uVar4 + (int)(((uVar4 - uVar3 & 0xffffffff) >> 1) + uVar3 >> 8) * -0x1df & 0xffff;
+      if ((((*param_2 & 0x2000) == 0) || (*(char *)(*(int *)(iVar2 + 0x44) + 0x95) != '\0')) &&
+         (((*param_2 & 0x20000) == 0 || (*(char *)(*(int *)(iVar2 + 0x44) + 0x95) == '\0')))) {
+        if ((&PTR_FXIR_DrawElem_BillboardSprite_820a7b64)[*(byte *)(param_2 + 0x2d)] ==
+            (undefined *)0x0) {
+          MyAssertHandler(0xffffffff820a7b98,0x335,0,0xffffffff82000c0c,0xffffffff820a7bf8);
+        }
+        (*(code *)(&PTR_FXIR_DrawElem_BillboardSprite_820a7b64)[*(byte *)(param_2 + 0x2d)])(param_5)
+        ;
+      }
+    }
+  }
+  return;
 }
 

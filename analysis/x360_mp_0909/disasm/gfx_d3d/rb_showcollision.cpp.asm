@@ -12,6 +12,111 @@
 ; 082AF9C18  BuildFrustumPlanes  (gfx_d3d/rb_showcollision.cpp:60)
   082AF9C18  7D8802A6             mfspr r12,LR
   082AF9C1C  4818490D             bl 0x82c7e528
+  082AF9C20  DBC1FFC8             stfd f30,-0x38(r1)
+  082AF9C24  DBE1FFD0             stfd f31,-0x30(r1)
+  082AF9C28  9421FED0             stwu r1,-0x130(r1)
+  082AF9C2C  3D608227             lis r11,-0x7dd9
+  082AF9C30  3D408200             lis r10,-0x7e00
+  082AF9C34  7C7F1B78             or r31,r3,r3
+  082AF9C38  7C9C2378             or r28,r4,r4
+  082AF9C3C  2B030000             cmplwi cr6,r3,0x0
+  082AF9C40  3BCB8440             subi r30,r11,0x7bc0
+  082AF9C44  3BAA0C0C             addi r29,r10,0xc0c
+  082AF9C48  409A0020             bne cr6,0x82af9c68
+  082AF9C4C  3D608205             lis r11,-0x7dfb
+  082AF9C50  7FA6EB78             or r6,r29,r29
+  082AF9C54  38EB65E0             addi r7,r11,0x65e0
+  082AF9C58  7FC3F378             or r3,r30,r30
+  082AF9C5C  38A00000             li r5,0x0
+  082AF9C60  38800042             li r4,0x42
+  082AF9C64  4BDF3EFD             bl 0x828edb60
+LAB_82af9c68:
+  082AF9C68  2B1C0000             cmplwi cr6,r28,0x0
+  082AF9C6C  409A0020             bne cr6,0x82af9c8c
+  082AF9C70  3D60820E             lis r11,-0x7df2
+  082AF9C74  7FA6EB78             or r6,r29,r29
+  082AF9C78  38EB8984             subi r7,r11,0x767c
+  082AF9C7C  7FC3F378             or r3,r30,r30
+  082AF9C80  38A00000             li r5,0x0
+  082AF9C84  38800043             li r4,0x43
+  082AF9C88  4BDF3ED9             bl 0x828edb60
+LAB_82af9c8c:
+  082AF9C8C  39200008             li r9,0x8
+  082AF9C90  389F0080             addi r4,r31,0x80
+  082AF9C94  39410058             addi r10,r1,0x58
+  082AF9C98  3964FFF8             subi r11,r4,0x8
+  082AF9C9C  7D2903A6             mtspr CTR,r9
+LAB_82af9ca0:
+  082AF9CA0  E92B0009             ldu r9,0x8(r11)
+  082AF9CA4  F92A0009             stdu r9,0x8(r10)
+  082AF9CA8  4200FFF8             bdnz 0x82af9ca0
+  082AF9CAC  3D608200             lis r11,-0x7e00
+  082AF9CB0  C01F0100             lfs f0,0x100(r31)
+  082AF9CB4  C1BF0104             lfs f13,0x104(r31)
+  082AF9CB8  FD800050             fneg f12,f0
+  082AF9CBC  C17F0108             lfs f11,0x108(r31)
+  082AF9CC0  FD406850             fneg f10,f13
+  082AF9CC4  FD205850             fneg f9,f11
+  082AF9CC8  D1810050             stfs f12,0x50(r1)
+  082AF9CCC  D1410054             stfs f10,0x54(r1)
+  082AF9CD0  38A10090             addi r5,r1,0x90
+  082AF9CD4  C3EB1214             lfs f31,0x1214(r11)
+  082AF9CD8  38610050             addi r3,r1,0x50
+  082AF9CDC  D3E1005C             stfs f31,0x5c(r1)
+  082AF9CE0  D1210058             stfs f9,0x58(r1)
+  082AF9CE4  4BE038F5             bl 0x828fd5d8
+  082AF9CE8  3D408227             lis r10,-0x7dd9
+  082AF9CEC  38C100A0             addi r6,r1,0xa0
+  082AF9CF0  388A83D0             subi r4,r10,0x7c30
+  082AF9CF4  38A00005             li r5,0x5
+  082AF9CF8  38610060             addi r3,r1,0x60
+  082AF9CFC  4BF6A3F5             bl 0x82a640f0
+  082AF9D00  3D608200             lis r11,-0x7e00
+  082AF9D04  3BFC000C             addi r31,r28,0xc
+  082AF9D08  3BC100A8             addi r30,r1,0xa8
+  082AF9D0C  3BA00005             li r29,0x5
+  082AF9D10  C3CB1210             lfs f30,0x1210(r11)
+LAB_82af9d14:
+  082AF9D14  C17E0004             lfs f11,0x4(r30)
+  082AF9D18  387FFFF4             subi r3,r31,0xc
+  082AF9D1C  C01EFFF8             lfs f0,-0x8(r30)
+  082AF9D20  ED0B07B2             fmuls f8,f11,f30
+  082AF9D24  C1BEFFFC             lfs f13,-0x4(r30)
+  082AF9D28  FD400090             fmr f10,f0
+  082AF9D2C  C19E0000             lfs f12,0x0(r30)
+  082AF9D30  FD205890             fmr f9,f11
+  082AF9D34  D1BFFFF8             stfs f13,-0x8(r31)
+  082AF9D38  FF00F800             fcmpu cr6,f0,f31
+  082AF9D3C  D01FFFF4             stfs f0,-0xc(r31)
+  082AF9D40  D19FFFFC             stfs f12,-0x4(r31)
+  082AF9D44  D17F0000             stfs f11,0x0(r31)
+  082AF9D48  D11F0000             stfs f8,0x0(r31)
+  082AF9D4C  409A000C             bne cr6,0x82af9d58
+  082AF9D50  39600000             li r11,0x0
+  082AF9D54  4800002C             b 0x82af9d80
+LAB_82af9d58:
+  082AF9D58  C01FFFF8             lfs f0,-0x8(r31)
+  082AF9D5C  FF00F800             fcmpu cr6,f0,f31
+  082AF9D60  409A000C             bne cr6,0x82af9d6c
+  082AF9D64  39600001             li r11,0x1
+  082AF9D68  48000018             b 0x82af9d80
+LAB_82af9d6c:
+  082AF9D6C  C01FFFFC             lfs f0,-0x4(r31)
+  082AF9D70  39600002             li r11,0x2
+  082AF9D74  FF00F800             fcmpu cr6,f0,f31
+  082AF9D78  419A0008             beq cr6,0x82af9d80
+  082AF9D7C  39600003             li r11,0x3
+LAB_82af9d80:
+  082AF9D80  997F0004             stb r11,0x4(r31)
+  082AF9D84  4BE01085             bl 0x828fae08
+  082AF9D88  37BDFFFF             subic. r29,r29,0x1
+  082AF9D8C  3BDE0010             addi r30,r30,0x10
+  082AF9D90  3BFF0014             addi r31,r31,0x14
+  082AF9D94  4082FF80             bne 0x82af9d14
+  082AF9D98  38210130             addi r1,r1,0x130
+  082AF9D9C  CBC1FFC8             lfd f30,-0x38(r1)
+  082AF9DA0  CBE1FFD0             lfd f31,-0x30(r1)
+  082AF9DA4  481847D4             b 0x82c7e578
 
 ; 082AF9988  RB_DrawCollisionPoly  (gfx_d3d/rb_showcollision.cpp:90)
   082AF9988  7D8802A6             mfspr r12,LR

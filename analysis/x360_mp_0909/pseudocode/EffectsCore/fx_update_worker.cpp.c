@@ -5,17 +5,66 @@
 void FXW_UpdatePass0Worker(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int iVar1;
+  short *psVar2;
+  int *piVar4;
+  undefined8 uVar3;
+  
+  piVar4 = (int *)FUN_82c7e524();
+  if (*piVar4 == 0) {
+    MyAssertHandler(0xffffffff820b1a80,0x20,0,0xffffffff82000c0c,0xffffffff820b1a70);
+  }
+  if (piVar4[6] == 0) {
+    MyAssertHandler(0xffffffff820b1a80,0x21,0,0xffffffff82000c0c,0xffffffff820b1a5c);
+  }
+  iVar1 = *piVar4;
+  psVar2 = (short *)piVar4[6];
+  if ((*(uint *)(iVar1 + 0xc4) & 1) != 0) {
+    MyAssertHandler(0xffffffff820b1a80,0x26,0,0xffffffff82000c0c,0xffffffff820b1604);
+  }
+  if (psVar2 == (short *)0x0) {
+    MyAssertHandler(0xffffffff820b1a80,0x27,0,0xffffffff82000c0c,0xffffffff820b0b9c);
+  }
+  if (*psVar2 == -1) {
+    MyAssertHandler(0xffffffff820b1a80,0x35,0,0xffffffff82000c0c,0xffffffff820b1a28);
+  }
+  uVar3 = FXW_SystemUpdateEffect(iVar1,piVar4[8],psVar2,0,piVar4[7]);
+  if (0 < *(int *)(iVar1 + 0xe0)) {
+    FXW_SystemUpdateElement(iVar1);
+  }
+  FXW_SystemUpdateEffectFinalize(iVar1,psVar2,uVar3,piVar4[7]);
+  return;
 }
 
 
 // 082673AF0  FXW_UpdatePass0Internal  (EffectsCore/fx_update_worker.cpp:103)
 
-void FXW_UpdatePass0Internal(void)
+void FXW_UpdatePass0Internal(int param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 uVar1;
+  undefined8 in_MSR;
+  char in_RESERVE;
+  byte in_cr0;
+  
   Sys_ProfBeginNamedEvent(0xffffffffffffffff,0xffffffff820b1adc);
+  Profile2_UpdateEntry(0x45);
+  do {
+    if (in_RESERVE != '\0') {
+      DAT_845c033c = storeWordConditionalIndexed((ulonglong)DAT_845c033c + 1,0,0xffffffff845c033c);
+      in_cr0 = 2;
+    }
+  } while (!(bool)(in_cr0 >> 1 & 1));
+  FXW_UpdatePass0Worker(param_1);
+  uVar1 = Profile2_UpdateEntry(0x45);
+  do {
+    if (in_RESERVE != '\0') {
+      DAT_845c033c = storeWordConditionalIndexed((ulonglong)DAT_845c033c - 1,0,0xffffffff845c033c);
+      in_cr0 = 2;
+    }
+  } while (!(bool)(in_cr0 >> 1 & 1));
+  Sys_ProfEndNamedEvent(uVar1,0xffffffff845c033c,in_MSR);
+  FX_ExitWriteSystemLock(*(undefined4 *)(param_1 + 0xc));
+  return;
 }
 

@@ -3,6 +3,38 @@
 ; 082418FA8  CL_CopySoundInfoOrientation  (client/cl_server_culled_sounds.cpp:12)
   082418FA8  7D8802A6             mfspr r12,LR
   082418FAC  4867402D             bl 0x82a8cfd8
+  082418FB0  9421FF80             stwu r1,-0x80(r1)
+  082418FB4  7C7F1B78             or r31,r3,r3
+  082418FB8  7C9D2378             or r29,r4,r4
+  082418FBC  7CBC2B78             or r28,r5,r5
+  082418FC0  2B030401             cmplwi cr6,r3,0x401
+  082418FC4  41980028             blt cr6,0x82418fec
+  082418FC8  3D608204             lis r11,-0x7dfc
+  082418FCC  3D408204             lis r10,-0x7dfc
+  082418FD0  38CB5638             addi r6,r11,0x5638
+  082418FD4  386A5580             addi r3,r10,0x5580
+  082418FD8  39000401             li r8,0x401
+  082418FDC  7FE7FB78             or r7,r31,r31
+  082418FE0  38A00000             li r5,0x0
+  082418FE4  3880000D             li r4,0xd
+  082418FE8  48338121             bl 0x82751108
+LAB_82418fec:
+  082418FEC  3D6082E6             lis r11,-0x7d1a
+  082418FF0  1FDF001C             mulli r30,r31,0x1c
+  082418FF4  3BEB4850             addi r31,r11,0x4850
+  082418FF8  7F84E378             or r4,r28,r28
+  082418FFC  397F000C             addi r11,r31,0xc
+  082419000  7C7E5A14             add r3,r30,r11
+  082419004  4834C25D             bl 0x82765260
+  082419008  7D7EFA14             add r11,r30,r31
+  08241900C  7C1EFC2E             lfsx f0,r30,r31
+  082419010  D01D0000             stfs f0,0x0(r29)
+  082419014  C1AB0004             lfs f13,0x4(r11)
+  082419018  D1BD0004             stfs f13,0x4(r29)
+  08241901C  C18B0008             lfs f12,0x8(r11)
+  082419020  D19D0008             stfs f12,0x8(r29)
+  082419024  38210080             addi r1,r1,0x80
+  082419028  48674000             b 0x82a8d028
 
 ; 082418F40  CL_GetClientSoundInfo  (client/cl_server_culled_sounds.cpp:21)
   082418F40  7D8802A6             mfspr r12,LR

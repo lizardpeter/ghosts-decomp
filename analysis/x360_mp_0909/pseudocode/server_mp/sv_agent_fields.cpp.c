@@ -22,7 +22,6 @@ void AgentScr_SetMaxHealth(int param_1)
   int iVar1;
   
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821c62d0,0x4b,0,0xffffffff82000c0c,0xffffffff820b920c);
   }
   iVar1 = Scr_GetInt(0);
@@ -34,13 +33,12 @@ void AgentScr_SetMaxHealth(int param_1)
     *(int *)(param_1 + 0x1c8) = *(int *)(param_1 + 0x3014);
   }
   iVar1 = *(int *)(param_1 + 0x2e80);
-  if ((0xb < iVar1) && (iVar1 < 0x24)) {
-    (&DAT_83a15528)[*(int *)(param_1 + 0x2e80) * 0xa0] = *(undefined4 *)(param_1 + 0x1c8);
-    *(undefined4 *)(param_1 + 0x1d0) = *(undefined4 *)(param_1 + 0x3014);
-    return;
+  if ((iVar1 < 0xc) || (0x23 < iVar1)) {
+    MyAssertHandler(0xffffffff821c62d0,0x55,0,0xffffffff821c6270,iVar1,0xc,0x23);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff821c62d0,0x55,0,0xffffffff821c6270,iVar1,0xc,0x23);
+  (&DAT_83a15528)[*(int *)(param_1 + 0x2e80) * 0xa0] = *(undefined4 *)(param_1 + 0x1c8);
+  *(undefined4 *)(param_1 + 0x1d0) = *(undefined4 *)(param_1 + 0x3014);
+  return;
 }
 
 
@@ -55,7 +53,6 @@ void AgentScr_SetTeam(int param_1)
   undefined4 uVar4;
   
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821c62d0,100,0,0xffffffff82000c0c,0xffffffff820b920c);
   }
   sVar3 = Scr_GetConstString(0);
@@ -102,20 +99,57 @@ void AgentScr_GetTeam(int param_1)
   uint uVar1;
   undefined2 uVar2;
   
-  if (param_1 != 0) {
-    uVar1 = *(uint *)(param_1 + 0x2e84);
-    if (uVar1 < 4) {
-      uVar2 = DAT_83b7757e;
-      if (((uVar1 != 0) && (uVar2 = DAT_83b77512, uVar1 != 1)) && (uVar2 = DAT_83b77742, uVar1 == 2)
-         ) {
-        uVar2 = DAT_83b7750a;
-      }
-      Scr_AddConstString(uVar2);
+  if (param_1 == 0) {
+    MyAssertHandler(0xffffffff821c62d0,0x94,0,0xffffffff82000c0c,0xffffffff820b920c);
+  }
+  uVar1 = *(uint *)(param_1 + 0x2e84);
+  if (uVar1 < 4) {
+    uVar2 = DAT_83b7757e;
+    if (((uVar1 != 0) && (uVar2 = DAT_83b77512, uVar1 != 1)) && (uVar2 = DAT_83b77742, uVar1 == 2))
+    {
+      uVar2 = DAT_83b7750a;
     }
+    Scr_AddConstString(uVar2);
+  }
+  return;
+}
+
+
+// 0827F8E78  AgentScr_SetName  (server_mp/sv_agent_fields.cpp:172)
+
+void AgentScr_SetName(int param_1)
+
+{
+  int iVar1;
+  undefined4 uVar2;
+  
+  if (param_1 == 0) {
+    MyAssertHandler(0xffffffff821c62d0,0xad,0,0xffffffff82000c0c,0xffffffff820b920c);
+  }
+  iVar1 = (param_1 - DAT_83a126a0) / 0x3100;
+  if (0x17 < iVar1) {
+    Scr_Error(0xffffffff821c6348);
     return;
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff821c62d0,0x94,0,0xffffffff82000c0c,0xffffffff820b920c);
+  if (*(int *)(param_1 + 0x2e80) != iVar1 + 0xc) {
+    Scr_Error(0xffffffff821c632c);
+    return;
+  }
+  iVar1 = Scr_GetType(0);
+  if (iVar1 == 0) {
+    *(undefined4 *)(param_1 + 0x2f04) = 0;
+    return;
+  }
+  iVar1 = Scr_GetType(0);
+  if (iVar1 != 3) {
+    Scr_Error(0xffffffff821c6378);
+    return;
+  }
+  Scr_GetConstIString(0);
+  SL_ConvertToString();
+  uVar2 = G_LocalizedStringIndex();
+  *(undefined4 *)(param_1 + 0x2f04) = uVar2;
+  return;
 }
 
 
@@ -132,13 +166,84 @@ void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)
 }
 
 
+// 0827F8FB0  AgentScr_GetName  (server_mp/sv_agent_fields.cpp:207)
+
+void AgentScr_GetName(int param_1)
+
+{
+  int iVar1;
+  longlong lVar2;
+  undefined1 auStack_420 [1032];
+  
+  if (param_1 == 0) {
+    MyAssertHandler(0xffffffff821c62d0,0xd2,0,0xffffffff82000c0c,0xffffffff820b920c);
+  }
+  iVar1 = (param_1 - DAT_83a126a0) / 0x3100;
+  if (iVar1 < 0x18) {
+    if (*(int *)(param_1 + 0x2e80) == iVar1 + 0xc) {
+      if (*(uint *)(param_1 + 0x2f04) == 0) {
+        Scr_AddUndefined();
+      }
+      else {
+        lVar2 = (ulonglong)*(uint *)(param_1 + 0x2f04) + 0x198;
+        if (0xd71 < (int)lVar2) {
+          MyAssertHandler(0xffffffff820c6538,0x32b,0,0xffffffff82000c0c,0xffffffff82010228);
+        }
+        SV_GetConfigstring(lVar2,auStack_420,0x400);
+        Scr_AddIString(auStack_420);
+      }
+    }
+    else {
+      Scr_Error(0xffffffff821c632c);
+    }
+  }
+  else {
+    Scr_Error(0xffffffff821c6348);
+  }
+  return;
+}
+
+
 // 0827F90B8  AgentScr_SetTraverseSoonNotifyDist  (server_mp/sv_agent_fields.cpp:240)
 
 void AgentScr_SetTraverseSoonNotifyDist(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  uint uVar1;
+  int iVar2;
+  int iVar3;
+  double dVar4;
+  undefined2 uStack_3a;
+  
+  iVar2 = FUN_82c7e524();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff821c62d0,0xf1,0,0xffffffff82000c0c,0xffffffff820b920c);
+  }
+  if (*(int *)(iVar2 + 0x2e80) == (iVar2 - DAT_83a126a0) / 0x3100 + 0xc) {
+    iVar3 = Agent_IsScripted();
+    if (iVar3 == 0) {
+      return;
+    }
+    uVar1 = *(uint *)(iVar2 + 0x2e80);
+    if (uVar1 == (iVar2 - DAT_83a126a0) / 0x3100 + 0xcU) {
+      if (0x7ff < uVar1) {
+        MyAssertHandler(0xffffffff821c62d0,0xf3,0,0xffffffff821c63c0,uVar1,0x800);
+      }
+      iVar2 = Agent_GetScriptedAgentInfo
+                        (((ulonglong)*(uint *)(iVar2 + 0x2e80) +
+                          ((ulonglong)*(uint *)(iVar2 + 0x2e80) & 0x3fffffff) * 4 & 0x1ffffff) *
+                         0x80 + -0x7c5eac80);
+      dVar4 = (double)Scr_GetFloat(0);
+      if (65535.0 <= dVar4) {
+        MyAssertHandler(0xffffffff821c62d0,0xf8,0,0xffffffff82000c0c,0xffffffff821c63ac);
+      }
+      uStack_3a = (undefined2)(longlong)dVar4;
+      *(undefined2 *)(iVar2 + 0x12a2) = uStack_3a;
+      return;
+    }
+  }
+  Scr_Error(0xffffffff821c632c);
+  return;
 }
 
 
@@ -147,8 +252,34 @@ void AgentScr_SetTraverseSoonNotifyDist(void)
 void AgentScr_GetTraverseSoonNotifyDist(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  uint uVar1;
+  int iVar2;
+  int iVar3;
+  
+  iVar2 = FUN_82c7e528();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff821c62d0,0x103,0,0xffffffff82000c0c,0xffffffff820b920c);
+  }
+  if (*(int *)(iVar2 + 0x2e80) == (iVar2 - DAT_83a126a0) / 0x3100 + 0xc) {
+    iVar3 = Agent_IsScripted();
+    if (iVar3 == 0) {
+      return;
+    }
+    uVar1 = *(uint *)(iVar2 + 0x2e80);
+    if (uVar1 == (iVar2 - DAT_83a126a0) / 0x3100 + 0xcU) {
+      if (0x7ff < uVar1) {
+        MyAssertHandler(0xffffffff821c62d0,0x105,0,0xffffffff821c63c0,uVar1,0x800);
+      }
+      iVar2 = Agent_GetScriptedAgentInfo
+                        (((ulonglong)*(uint *)(iVar2 + 0x2e80) +
+                          ((ulonglong)*(uint *)(iVar2 + 0x2e80) & 0x3fffffff) * 4 & 0x1ffffff) *
+                         0x80 + -0x7c5eac80);
+      Scr_AddFloat((double)(longlong)*(short *)(iVar2 + 0x12a2));
+      return;
+    }
+  }
+  Scr_Error(0xffffffff821c632c);
+  return;
 }
 
 
@@ -157,8 +288,41 @@ void AgentScr_GetTraverseSoonNotifyDist(void)
 void AgentScr_SetStopSoonNotifyDist(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  uint uVar1;
+  int iVar2;
+  int iVar3;
+  double dVar4;
+  undefined2 uStack_3a;
+  
+  iVar2 = FUN_82c7e524();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff821c62d0,0x111,0,0xffffffff82000c0c,0xffffffff820b920c);
+  }
+  if (*(int *)(iVar2 + 0x2e80) == (iVar2 - DAT_83a126a0) / 0x3100 + 0xc) {
+    iVar3 = Agent_IsScripted();
+    if (iVar3 == 0) {
+      return;
+    }
+    uVar1 = *(uint *)(iVar2 + 0x2e80);
+    if (uVar1 == (iVar2 - DAT_83a126a0) / 0x3100 + 0xcU) {
+      if (0x7ff < uVar1) {
+        MyAssertHandler(0xffffffff821c62d0,0x113,0,0xffffffff821c63c0,uVar1,0x800);
+      }
+      iVar2 = Agent_GetScriptedAgentInfo
+                        (((ulonglong)*(uint *)(iVar2 + 0x2e80) +
+                          ((ulonglong)*(uint *)(iVar2 + 0x2e80) & 0x3fffffff) * 4 & 0x1ffffff) *
+                         0x80 + -0x7c5eac80);
+      dVar4 = (double)Scr_GetFloat(0);
+      if (65535.0 <= dVar4) {
+        MyAssertHandler(0xffffffff821c62d0,0x118,0,0xffffffff82000c0c,0xffffffff821c63ac);
+      }
+      uStack_3a = (undefined2)(longlong)dVar4;
+      *(undefined2 *)(iVar2 + 0x12a4) = uStack_3a;
+      return;
+    }
+  }
+  Scr_Error(0xffffffff821c632c);
+  return;
 }
 
 
@@ -167,8 +331,34 @@ void AgentScr_SetStopSoonNotifyDist(void)
 void AgentScr_GetStopSoonNotifyDist(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  uint uVar1;
+  int iVar2;
+  int iVar3;
+  
+  iVar2 = FUN_82c7e528();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff821c62d0,0x123,0,0xffffffff82000c0c,0xffffffff820b920c);
+  }
+  if (*(int *)(iVar2 + 0x2e80) == (iVar2 - DAT_83a126a0) / 0x3100 + 0xc) {
+    iVar3 = Agent_IsScripted();
+    if (iVar3 == 0) {
+      return;
+    }
+    uVar1 = *(uint *)(iVar2 + 0x2e80);
+    if (uVar1 == (iVar2 - DAT_83a126a0) / 0x3100 + 0xcU) {
+      if (0x7ff < uVar1) {
+        MyAssertHandler(0xffffffff821c62d0,0x125,0,0xffffffff821c63c0,uVar1,0x800);
+      }
+      iVar2 = Agent_GetScriptedAgentInfo
+                        (((ulonglong)*(uint *)(iVar2 + 0x2e80) +
+                          ((ulonglong)*(uint *)(iVar2 + 0x2e80) & 0x3fffffff) * 4 & 0x1ffffff) *
+                         0x80 + -0x7c5eac80);
+      Scr_AddFloat((double)(longlong)*(short *)(iVar2 + 0x12a4));
+      return;
+    }
+  }
+  Scr_Error(0xffffffff821c632c);
+  return;
 }
 
 
@@ -177,8 +367,41 @@ void AgentScr_GetStopSoonNotifyDist(void)
 void AgentScr_SetSharpTurnNotifyDist(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  uint uVar1;
+  int iVar2;
+  int iVar3;
+  double dVar4;
+  undefined2 uStack_3a;
+  
+  iVar2 = FUN_82c7e524();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff821c62d0,0x131,0,0xffffffff82000c0c,0xffffffff820b920c);
+  }
+  if (*(int *)(iVar2 + 0x2e80) == (iVar2 - DAT_83a126a0) / 0x3100 + 0xc) {
+    iVar3 = Agent_IsScripted();
+    if (iVar3 == 0) {
+      return;
+    }
+    uVar1 = *(uint *)(iVar2 + 0x2e80);
+    if (uVar1 == (iVar2 - DAT_83a126a0) / 0x3100 + 0xcU) {
+      if (0x7ff < uVar1) {
+        MyAssertHandler(0xffffffff821c62d0,0x133,0,0xffffffff821c63c0,uVar1,0x800);
+      }
+      iVar2 = Agent_GetScriptedAgentInfo
+                        (((ulonglong)*(uint *)(iVar2 + 0x2e80) +
+                          ((ulonglong)*(uint *)(iVar2 + 0x2e80) & 0x3fffffff) * 4 & 0x1ffffff) *
+                         0x80 + -0x7c5eac80);
+      dVar4 = (double)Scr_GetFloat(0);
+      if (65535.0 <= dVar4) {
+        MyAssertHandler(0xffffffff821c62d0,0x138,0,0xffffffff82000c0c,0xffffffff821c63ac);
+      }
+      uStack_3a = (undefined2)(longlong)dVar4;
+      *(undefined2 *)(iVar2 + 0x12a6) = uStack_3a;
+      return;
+    }
+  }
+  Scr_Error(0xffffffff821c632c);
+  return;
 }
 
 
@@ -187,8 +410,34 @@ void AgentScr_SetSharpTurnNotifyDist(void)
 void AgentScr_GetSharpTurnNotifyDist(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  uint uVar1;
+  int iVar2;
+  int iVar3;
+  
+  iVar2 = FUN_82c7e528();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff821c62d0,0x143,0,0xffffffff82000c0c,0xffffffff820b920c);
+  }
+  if (*(int *)(iVar2 + 0x2e80) == (iVar2 - DAT_83a126a0) / 0x3100 + 0xc) {
+    iVar3 = Agent_IsScripted();
+    if (iVar3 == 0) {
+      return;
+    }
+    uVar1 = *(uint *)(iVar2 + 0x2e80);
+    if (uVar1 == (iVar2 - DAT_83a126a0) / 0x3100 + 0xcU) {
+      if (0x7ff < uVar1) {
+        MyAssertHandler(0xffffffff821c62d0,0x145,0,0xffffffff821c63c0,uVar1,0x800);
+      }
+      iVar2 = Agent_GetScriptedAgentInfo
+                        (((ulonglong)*(uint *)(iVar2 + 0x2e80) +
+                          ((ulonglong)*(uint *)(iVar2 + 0x2e80) & 0x3fffffff) * 4 & 0x1ffffff) *
+                         0x80 + -0x7c5eac80);
+      Scr_AddFloat((double)(longlong)*(short *)(iVar2 + 0x12a6));
+      return;
+    }
+  }
+  Scr_Error(0xffffffff821c632c);
+  return;
 }
 
 
@@ -197,8 +446,39 @@ void AgentScr_GetSharpTurnNotifyDist(void)
 void AgentScr_SetAllowJump(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  uint uVar1;
+  int iVar2;
+  int iVar3;
+  
+  iVar2 = FUN_82c7e528();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff821c62d0,0x151,0,0xffffffff82000c0c,0xffffffff820b920c);
+  }
+  if (*(int *)(iVar2 + 0x2e80) == (iVar2 - DAT_83a126a0) / 0x3100 + 0xc) {
+    iVar3 = Agent_IsScripted();
+    if (iVar3 == 0) {
+      return;
+    }
+    uVar1 = *(uint *)(iVar2 + 0x2e80);
+    if (uVar1 == (iVar2 - DAT_83a126a0) / 0x3100 + 0xcU) {
+      if (0x7ff < uVar1) {
+        MyAssertHandler(0xffffffff821c62d0,0x153,0,0xffffffff821c63c0,uVar1,0x800);
+      }
+      iVar2 = Agent_GetScriptedAgentInfo
+                        (((ulonglong)*(uint *)(iVar2 + 0x2e80) +
+                          ((ulonglong)*(uint *)(iVar2 + 0x2e80) & 0x3fffffff) * 4 & 0x1ffffff) *
+                         0x80 + -0x7c5eac80);
+      iVar3 = Scr_GetInt(0);
+      if (iVar3 == 0) {
+        *(ushort *)(iVar2 + 0x12a8) = *(ushort *)(iVar2 + 0x12a8) & 0xfffe;
+        return;
+      }
+      *(ushort *)(iVar2 + 0x12a8) = *(ushort *)(iVar2 + 0x12a8) | 1;
+      return;
+    }
+  }
+  Scr_Error(0xffffffff821c632c);
+  return;
 }
 
 
@@ -207,8 +487,34 @@ void AgentScr_SetAllowJump(void)
 void AgentScr_GetAllowJump(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  uint uVar1;
+  int iVar2;
+  int iVar3;
+  
+  iVar2 = FUN_82c7e528();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff821c62d0,0x162,0,0xffffffff82000c0c,0xffffffff820b920c);
+  }
+  if (*(int *)(iVar2 + 0x2e80) == (iVar2 - DAT_83a126a0) / 0x3100 + 0xc) {
+    iVar3 = Agent_IsScripted();
+    if (iVar3 == 0) {
+      return;
+    }
+    uVar1 = *(uint *)(iVar2 + 0x2e80);
+    if (uVar1 == (iVar2 - DAT_83a126a0) / 0x3100 + 0xcU) {
+      if (0x7ff < uVar1) {
+        MyAssertHandler(0xffffffff821c62d0,0x164,0,0xffffffff821c63c0,uVar1,0x800);
+      }
+      iVar2 = Agent_GetScriptedAgentInfo
+                        (((ulonglong)*(uint *)(iVar2 + 0x2e80) +
+                          ((ulonglong)*(uint *)(iVar2 + 0x2e80) & 0x3fffffff) * 4 & 0x1ffffff) *
+                         0x80 + -0x7c5eac80);
+      Scr_AddBool(*(ushort *)(iVar2 + 0x12a8) & 1);
+      return;
+    }
+  }
+  Scr_Error(0xffffffff821c632c);
+  return;
 }
 
 
@@ -217,8 +523,39 @@ void AgentScr_GetAllowJump(void)
 void AgentScr_SetAllowLadders(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  uint uVar1;
+  int iVar2;
+  int iVar3;
+  
+  iVar2 = FUN_82c7e528();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff821c62d0,0x170,0,0xffffffff82000c0c,0xffffffff820b920c);
+  }
+  if (*(int *)(iVar2 + 0x2e80) == (iVar2 - DAT_83a126a0) / 0x3100 + 0xc) {
+    iVar3 = Agent_IsScripted();
+    if (iVar3 == 0) {
+      return;
+    }
+    uVar1 = *(uint *)(iVar2 + 0x2e80);
+    if (uVar1 == (iVar2 - DAT_83a126a0) / 0x3100 + 0xcU) {
+      if (0x7ff < uVar1) {
+        MyAssertHandler(0xffffffff821c62d0,0x172,0,0xffffffff821c63c0,uVar1,0x800);
+      }
+      iVar2 = Agent_GetScriptedAgentInfo
+                        (((ulonglong)*(uint *)(iVar2 + 0x2e80) +
+                          ((ulonglong)*(uint *)(iVar2 + 0x2e80) & 0x3fffffff) * 4 & 0x1ffffff) *
+                         0x80 + -0x7c5eac80);
+      iVar3 = Scr_GetInt(0);
+      if (iVar3 == 0) {
+        *(ushort *)(iVar2 + 0x12a8) = *(ushort *)(iVar2 + 0x12a8) & 0xfffd;
+        return;
+      }
+      *(ushort *)(iVar2 + 0x12a8) = *(ushort *)(iVar2 + 0x12a8) | 2;
+      return;
+    }
+  }
+  Scr_Error(0xffffffff821c632c);
+  return;
 }
 
 
@@ -227,8 +564,34 @@ void AgentScr_SetAllowLadders(void)
 void AgentScr_GetAllowLadders(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  uint uVar1;
+  int iVar2;
+  int iVar3;
+  
+  iVar2 = FUN_82c7e528();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff821c62d0,0x181,0,0xffffffff82000c0c,0xffffffff820b920c);
+  }
+  if (*(int *)(iVar2 + 0x2e80) == (iVar2 - DAT_83a126a0) / 0x3100 + 0xc) {
+    iVar3 = Agent_IsScripted();
+    if (iVar3 == 0) {
+      return;
+    }
+    uVar1 = *(uint *)(iVar2 + 0x2e80);
+    if (uVar1 == (iVar2 - DAT_83a126a0) / 0x3100 + 0xcU) {
+      if (0x7ff < uVar1) {
+        MyAssertHandler(0xffffffff821c62d0,0x183,0,0xffffffff821c63c0,uVar1,0x800);
+      }
+      iVar2 = Agent_GetScriptedAgentInfo
+                        (((ulonglong)*(uint *)(iVar2 + 0x2e80) +
+                          ((ulonglong)*(uint *)(iVar2 + 0x2e80) & 0x3fffffff) * 4 & 0x1ffffff) *
+                         0x80 + -0x7c5eac80);
+      Scr_AddBool((*(ushort *)(iVar2 + 0x12a8) & 2) != 0);
+      return;
+    }
+  }
+  Scr_Error(0xffffffff821c632c);
+  return;
 }
 
 
@@ -237,8 +600,39 @@ void AgentScr_GetAllowLadders(void)
 void AgentScr_SetAllowCrouch(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  uint uVar1;
+  int iVar2;
+  int iVar3;
+  
+  iVar2 = FUN_82c7e528();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff821c62d0,399,0,0xffffffff82000c0c,0xffffffff820b920c);
+  }
+  if (*(int *)(iVar2 + 0x2e80) == (iVar2 - DAT_83a126a0) / 0x3100 + 0xc) {
+    iVar3 = Agent_IsScripted();
+    if (iVar3 == 0) {
+      return;
+    }
+    uVar1 = *(uint *)(iVar2 + 0x2e80);
+    if (uVar1 == (iVar2 - DAT_83a126a0) / 0x3100 + 0xcU) {
+      if (0x7ff < uVar1) {
+        MyAssertHandler(0xffffffff821c62d0,0x191,0,0xffffffff821c63c0,uVar1,0x800);
+      }
+      iVar2 = Agent_GetScriptedAgentInfo
+                        (((ulonglong)*(uint *)(iVar2 + 0x2e80) +
+                          ((ulonglong)*(uint *)(iVar2 + 0x2e80) & 0x3fffffff) * 4 & 0x1ffffff) *
+                         0x80 + -0x7c5eac80);
+      iVar3 = Scr_GetInt(0);
+      if (iVar3 == 0) {
+        *(ushort *)(iVar2 + 0x12a8) = *(ushort *)(iVar2 + 0x12a8) & 0xfffb;
+        return;
+      }
+      *(ushort *)(iVar2 + 0x12a8) = *(ushort *)(iVar2 + 0x12a8) | 4;
+      return;
+    }
+  }
+  Scr_Error(0xffffffff821c632c);
+  return;
 }
 
 
@@ -247,8 +641,34 @@ void AgentScr_SetAllowCrouch(void)
 void AgentScr_GetAllowCrouch(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  uint uVar1;
+  int iVar2;
+  int iVar3;
+  
+  iVar2 = FUN_82c7e528();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff821c62d0,0x1a0,0,0xffffffff82000c0c,0xffffffff820b920c);
+  }
+  if (*(int *)(iVar2 + 0x2e80) == (iVar2 - DAT_83a126a0) / 0x3100 + 0xc) {
+    iVar3 = Agent_IsScripted();
+    if (iVar3 == 0) {
+      return;
+    }
+    uVar1 = *(uint *)(iVar2 + 0x2e80);
+    if (uVar1 == (iVar2 - DAT_83a126a0) / 0x3100 + 0xcU) {
+      if (0x7ff < uVar1) {
+        MyAssertHandler(0xffffffff821c62d0,0x1a2,0,0xffffffff821c63c0,uVar1,0x800);
+      }
+      iVar2 = Agent_GetScriptedAgentInfo
+                        (((ulonglong)*(uint *)(iVar2 + 0x2e80) +
+                          ((ulonglong)*(uint *)(iVar2 + 0x2e80) & 0x3fffffff) * 4 & 0x1ffffff) *
+                         0x80 + -0x7c5eac80);
+      Scr_AddBool((*(ushort *)(iVar2 + 0x12a8) & 4) != 0);
+      return;
+    }
+  }
+  Scr_Error(0xffffffff821c632c);
+  return;
 }
 
 
@@ -257,8 +677,39 @@ void AgentScr_GetAllowCrouch(void)
 void AgentScr_SetAllowProne(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  uint uVar1;
+  int iVar2;
+  int iVar3;
+  
+  iVar2 = FUN_82c7e528();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff821c62d0,0x1ae,0,0xffffffff82000c0c,0xffffffff820b920c);
+  }
+  if (*(int *)(iVar2 + 0x2e80) == (iVar2 - DAT_83a126a0) / 0x3100 + 0xc) {
+    iVar3 = Agent_IsScripted();
+    if (iVar3 == 0) {
+      return;
+    }
+    uVar1 = *(uint *)(iVar2 + 0x2e80);
+    if (uVar1 == (iVar2 - DAT_83a126a0) / 0x3100 + 0xcU) {
+      if (0x7ff < uVar1) {
+        MyAssertHandler(0xffffffff821c62d0,0x1b0,0,0xffffffff821c63c0,uVar1,0x800);
+      }
+      iVar2 = Agent_GetScriptedAgentInfo
+                        (((ulonglong)*(uint *)(iVar2 + 0x2e80) +
+                          ((ulonglong)*(uint *)(iVar2 + 0x2e80) & 0x3fffffff) * 4 & 0x1ffffff) *
+                         0x80 + -0x7c5eac80);
+      iVar3 = Scr_GetInt(0);
+      if (iVar3 == 0) {
+        *(ushort *)(iVar2 + 0x12a8) = *(ushort *)(iVar2 + 0x12a8) & 0xfff7;
+        return;
+      }
+      *(ushort *)(iVar2 + 0x12a8) = *(ushort *)(iVar2 + 0x12a8) | 8;
+      return;
+    }
+  }
+  Scr_Error(0xffffffff821c632c);
+  return;
 }
 
 
@@ -267,8 +718,34 @@ void AgentScr_SetAllowProne(void)
 void AgentScr_GetAllowProne(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  uint uVar1;
+  int iVar2;
+  int iVar3;
+  
+  iVar2 = FUN_82c7e528();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff821c62d0,0x1bf,0,0xffffffff82000c0c,0xffffffff820b920c);
+  }
+  if (*(int *)(iVar2 + 0x2e80) == (iVar2 - DAT_83a126a0) / 0x3100 + 0xc) {
+    iVar3 = Agent_IsScripted();
+    if (iVar3 == 0) {
+      return;
+    }
+    uVar1 = *(uint *)(iVar2 + 0x2e80);
+    if (uVar1 == (iVar2 - DAT_83a126a0) / 0x3100 + 0xcU) {
+      if (0x7ff < uVar1) {
+        MyAssertHandler(0xffffffff821c62d0,0x1c1,0,0xffffffff821c63c0,uVar1,0x800);
+      }
+      iVar2 = Agent_GetScriptedAgentInfo
+                        (((ulonglong)*(uint *)(iVar2 + 0x2e80) +
+                          ((ulonglong)*(uint *)(iVar2 + 0x2e80) & 0x3fffffff) * 4 & 0x1ffffff) *
+                         0x80 + -0x7c5eac80);
+      Scr_AddBool((*(ushort *)(iVar2 + 0x12a8) & 8) != 0);
+      return;
+    }
+  }
+  Scr_Error(0xffffffff821c632c);
+  return;
 }
 
 
@@ -277,8 +754,36 @@ void AgentScr_GetAllowProne(void)
 void AgentScr_SetStateLocked(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  uint uVar1;
+  int iVar3;
+  int iVar4;
+  longlong lVar2;
+  
+  iVar3 = FUN_82c7e528();
+  if (iVar3 == 0) {
+    MyAssertHandler(0xffffffff821c62d0,0x1cd,0,0xffffffff82000c0c,0xffffffff820b920c);
+  }
+  if (*(int *)(iVar3 + 0x2e80) == (iVar3 - DAT_83a126a0) / 0x3100 + 0xc) {
+    iVar4 = Agent_IsScripted();
+    if (iVar4 == 0) {
+      return;
+    }
+    uVar1 = *(uint *)(iVar3 + 0x2e80);
+    if (uVar1 == (iVar3 - DAT_83a126a0) / 0x3100 + 0xcU) {
+      if (0x7ff < uVar1) {
+        MyAssertHandler(0xffffffff821c62d0,0x1cf,0,0xffffffff821c63c0,uVar1,0x800);
+      }
+      iVar3 = Agent_GetScriptedAgentInfo
+                        (((ulonglong)*(uint *)(iVar3 + 0x2e80) +
+                          ((ulonglong)*(uint *)(iVar3 + 0x2e80) & 0x3fffffff) * 4 & 0x1ffffff) *
+                         0x80 + -0x7c5eac80);
+      lVar2 = Scr_GetInt(0);
+      (&DAT_000012b1)[iVar3] = '\x01' - (lVar2 == 0);
+      return;
+    }
+  }
+  Scr_Error(0xffffffff821c632c);
+  return;
 }
 
 
@@ -287,8 +792,34 @@ void AgentScr_SetStateLocked(void)
 void AgentScr_GetStateLocked(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  uint uVar1;
+  int iVar2;
+  int iVar3;
+  
+  iVar2 = FUN_82c7e528();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff821c62d0,0x1db,0,0xffffffff82000c0c,0xffffffff820b920c);
+  }
+  if (*(int *)(iVar2 + 0x2e80) == (iVar2 - DAT_83a126a0) / 0x3100 + 0xc) {
+    iVar3 = Agent_IsScripted();
+    if (iVar3 == 0) {
+      return;
+    }
+    uVar1 = *(uint *)(iVar2 + 0x2e80);
+    if (uVar1 == (iVar2 - DAT_83a126a0) / 0x3100 + 0xcU) {
+      if (0x7ff < uVar1) {
+        MyAssertHandler(0xffffffff821c62d0,0x1dd,0,0xffffffff821c63c0,uVar1,0x800);
+      }
+      iVar2 = Agent_GetScriptedAgentInfo
+                        (((ulonglong)*(uint *)(iVar2 + 0x2e80) +
+                          ((ulonglong)*(uint *)(iVar2 + 0x2e80) & 0x3fffffff) * 4 & 0x1ffffff) *
+                         0x80 + -0x7c5eac80);
+      Scr_AddBool((&DAT_000012b1)[iVar2]);
+      return;
+    }
+  }
+  Scr_Error(0xffffffff821c632c);
+  return;
 }
 
 
@@ -297,8 +828,36 @@ void AgentScr_GetStateLocked(void)
 void AgentScr_SetJumpCost(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  uint uVar1;
+  int iVar2;
+  int iVar3;
+  double dVar4;
+  
+  iVar2 = FUN_82c7e528();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff821c62d0,0x1e9,0,0xffffffff82000c0c,0xffffffff820b920c);
+  }
+  if (*(int *)(iVar2 + 0x2e80) == (iVar2 - DAT_83a126a0) / 0x3100 + 0xc) {
+    iVar3 = Agent_IsScripted();
+    if (iVar3 == 0) {
+      return;
+    }
+    uVar1 = *(uint *)(iVar2 + 0x2e80);
+    if (uVar1 == (iVar2 - DAT_83a126a0) / 0x3100 + 0xcU) {
+      if (0x7ff < uVar1) {
+        MyAssertHandler(0xffffffff821c62d0,0x1eb,0,0xffffffff821c63c0,uVar1,0x800);
+      }
+      iVar2 = Agent_GetScriptedAgentInfo
+                        (((ulonglong)*(uint *)(iVar2 + 0x2e80) +
+                          ((ulonglong)*(uint *)(iVar2 + 0x2e80) & 0x3fffffff) * 4 & 0x1ffffff) *
+                         0x80 + -0x7c5eac80);
+      dVar4 = (double)Scr_GetFloat(0);
+      *(float *)(&DAT_00001254 + iVar2) = (float)dVar4;
+      return;
+    }
+  }
+  Scr_Error(0xffffffff821c632c);
+  return;
 }
 
 
@@ -307,8 +866,34 @@ void AgentScr_SetJumpCost(void)
 void AgentScr_GetJumpCost(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  uint uVar1;
+  int iVar2;
+  int iVar3;
+  
+  iVar2 = FUN_82c7e528();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff821c62d0,0x1f7,0,0xffffffff82000c0c,0xffffffff820b920c);
+  }
+  if (*(int *)(iVar2 + 0x2e80) == (iVar2 - DAT_83a126a0) / 0x3100 + 0xc) {
+    iVar3 = Agent_IsScripted();
+    if (iVar3 == 0) {
+      return;
+    }
+    uVar1 = *(uint *)(iVar2 + 0x2e80);
+    if (uVar1 == (iVar2 - DAT_83a126a0) / 0x3100 + 0xcU) {
+      if (0x7ff < uVar1) {
+        MyAssertHandler(0xffffffff821c62d0,0x1f9,0,0xffffffff821c63c0,uVar1,0x800);
+      }
+      iVar2 = Agent_GetScriptedAgentInfo
+                        (((ulonglong)*(uint *)(iVar2 + 0x2e80) +
+                          ((ulonglong)*(uint *)(iVar2 + 0x2e80) & 0x3fffffff) * 4 & 0x1ffffff) *
+                         0x80 + -0x7c5eac80);
+      Scr_AddFloat((double)*(float *)(&DAT_00001254 + iVar2));
+      return;
+    }
+  }
+  Scr_Error(0xffffffff821c632c);
+  return;
 }
 
 
@@ -317,8 +902,36 @@ void AgentScr_GetJumpCost(void)
 void AgentScr_SetTraverseCost(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  uint uVar1;
+  int iVar2;
+  int iVar3;
+  double dVar4;
+  
+  iVar2 = FUN_82c7e528();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff821c62d0,0x205,0,0xffffffff82000c0c,0xffffffff820b920c);
+  }
+  if (*(int *)(iVar2 + 0x2e80) == (iVar2 - DAT_83a126a0) / 0x3100 + 0xc) {
+    iVar3 = Agent_IsScripted();
+    if (iVar3 == 0) {
+      return;
+    }
+    uVar1 = *(uint *)(iVar2 + 0x2e80);
+    if (uVar1 == (iVar2 - DAT_83a126a0) / 0x3100 + 0xcU) {
+      if (0x7ff < uVar1) {
+        MyAssertHandler(0xffffffff821c62d0,0x207,0,0xffffffff821c63c0,uVar1,0x800);
+      }
+      iVar2 = Agent_GetScriptedAgentInfo
+                        (((ulonglong)*(uint *)(iVar2 + 0x2e80) +
+                          ((ulonglong)*(uint *)(iVar2 + 0x2e80) & 0x3fffffff) * 4 & 0x1ffffff) *
+                         0x80 + -0x7c5eac80);
+      dVar4 = (double)Scr_GetFloat(0);
+      *(float *)(&DAT_00001258 + iVar2) = (float)dVar4;
+      return;
+    }
+  }
+  Scr_Error(0xffffffff821c632c);
+  return;
 }
 
 
@@ -327,8 +940,34 @@ void AgentScr_SetTraverseCost(void)
 void AgentScr_GetTraverseCost(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  uint uVar1;
+  int iVar2;
+  int iVar3;
+  
+  iVar2 = FUN_82c7e528();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff821c62d0,0x213,0,0xffffffff82000c0c,0xffffffff820b920c);
+  }
+  if (*(int *)(iVar2 + 0x2e80) == (iVar2 - DAT_83a126a0) / 0x3100 + 0xc) {
+    iVar3 = Agent_IsScripted();
+    if (iVar3 == 0) {
+      return;
+    }
+    uVar1 = *(uint *)(iVar2 + 0x2e80);
+    if (uVar1 == (iVar2 - DAT_83a126a0) / 0x3100 + 0xcU) {
+      if (0x7ff < uVar1) {
+        MyAssertHandler(0xffffffff821c62d0,0x215,0,0xffffffff821c63c0,uVar1,0x800);
+      }
+      iVar2 = Agent_GetScriptedAgentInfo
+                        (((ulonglong)*(uint *)(iVar2 + 0x2e80) +
+                          ((ulonglong)*(uint *)(iVar2 + 0x2e80) & 0x3fffffff) * 4 & 0x1ffffff) *
+                         0x80 + -0x7c5eac80);
+      Scr_AddFloat((double)*(float *)(&DAT_00001258 + iVar2));
+      return;
+    }
+  }
+  Scr_Error(0xffffffff821c632c);
+  return;
 }
 
 
@@ -337,8 +976,36 @@ void AgentScr_GetTraverseCost(void)
 void AgentScr_SetRunCost(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  uint uVar1;
+  int iVar2;
+  int iVar3;
+  double dVar4;
+  
+  iVar2 = FUN_82c7e528();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff821c62d0,0x221,0,0xffffffff82000c0c,0xffffffff820b920c);
+  }
+  if (*(int *)(iVar2 + 0x2e80) == (iVar2 - DAT_83a126a0) / 0x3100 + 0xc) {
+    iVar3 = Agent_IsScripted();
+    if (iVar3 == 0) {
+      return;
+    }
+    uVar1 = *(uint *)(iVar2 + 0x2e80);
+    if (uVar1 == (iVar2 - DAT_83a126a0) / 0x3100 + 0xcU) {
+      if (0x7ff < uVar1) {
+        MyAssertHandler(0xffffffff821c62d0,0x223,0,0xffffffff821c63c0,uVar1,0x800);
+      }
+      iVar2 = Agent_GetScriptedAgentInfo
+                        (((ulonglong)*(uint *)(iVar2 + 0x2e80) +
+                          ((ulonglong)*(uint *)(iVar2 + 0x2e80) & 0x3fffffff) * 4 & 0x1ffffff) *
+                         0x80 + -0x7c5eac80);
+      dVar4 = (double)Scr_GetFloat(0);
+      *(float *)(&DAT_0000125c + iVar2) = (float)dVar4;
+      return;
+    }
+  }
+  Scr_Error(0xffffffff821c632c);
+  return;
 }
 
 
@@ -347,8 +1014,34 @@ void AgentScr_SetRunCost(void)
 void AgentScr_GetRunCost(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  uint uVar1;
+  int iVar2;
+  int iVar3;
+  
+  iVar2 = FUN_82c7e528();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff821c62d0,0x22f,0,0xffffffff82000c0c,0xffffffff820b920c);
+  }
+  if (*(int *)(iVar2 + 0x2e80) == (iVar2 - DAT_83a126a0) / 0x3100 + 0xc) {
+    iVar3 = Agent_IsScripted();
+    if (iVar3 == 0) {
+      return;
+    }
+    uVar1 = *(uint *)(iVar2 + 0x2e80);
+    if (uVar1 == (iVar2 - DAT_83a126a0) / 0x3100 + 0xcU) {
+      if (0x7ff < uVar1) {
+        MyAssertHandler(0xffffffff821c62d0,0x231,0,0xffffffff821c63c0,uVar1,0x800);
+      }
+      iVar2 = Agent_GetScriptedAgentInfo
+                        (((ulonglong)*(uint *)(iVar2 + 0x2e80) +
+                          ((ulonglong)*(uint *)(iVar2 + 0x2e80) & 0x3fffffff) * 4 & 0x1ffffff) *
+                         0x80 + -0x7c5eac80);
+      Scr_AddFloat((double)*(float *)(&DAT_0000125c + iVar2));
+      return;
+    }
+  }
+  Scr_Error(0xffffffff821c632c);
+  return;
 }
 
 
@@ -357,8 +1050,36 @@ void AgentScr_GetRunCost(void)
 void AgentScr_SetOriented(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  uint uVar1;
+  int iVar3;
+  int iVar4;
+  longlong lVar2;
+  
+  iVar3 = FUN_82c7e528();
+  if (iVar3 == 0) {
+    MyAssertHandler(0xffffffff821c62d0,0x23d,0,0xffffffff82000c0c,0xffffffff820b920c);
+  }
+  if (*(int *)(iVar3 + 0x2e80) == (iVar3 - DAT_83a126a0) / 0x3100 + 0xc) {
+    iVar4 = Agent_IsScripted();
+    if (iVar4 == 0) {
+      return;
+    }
+    uVar1 = *(uint *)(iVar3 + 0x2e80);
+    if (uVar1 == (iVar3 - DAT_83a126a0) / 0x3100 + 0xcU) {
+      if (0x7ff < uVar1) {
+        MyAssertHandler(0xffffffff821c62d0,0x23f,0,0xffffffff821c63c0,uVar1,0x800);
+      }
+      iVar3 = Agent_GetScriptedAgentInfo
+                        (((ulonglong)*(uint *)(iVar3 + 0x2e80) +
+                          ((ulonglong)*(uint *)(iVar3 + 0x2e80) & 0x3fffffff) * 4 & 0x1ffffff) *
+                         0x80 + -0x7c5eac80);
+      lVar2 = Scr_GetInt(0);
+      *(char *)(iVar3 + 0x12af) = '\x01' - (lVar2 == 0);
+      return;
+    }
+  }
+  Scr_Error(0xffffffff821c632c);
+  return;
 }
 
 
@@ -367,8 +1088,34 @@ void AgentScr_SetOriented(void)
 void AgentScr_GetOriented(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  uint uVar1;
+  int iVar2;
+  int iVar3;
+  
+  iVar2 = FUN_82c7e528();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff821c62d0,0x24b,0,0xffffffff82000c0c,0xffffffff820b920c);
+  }
+  if (*(int *)(iVar2 + 0x2e80) == (iVar2 - DAT_83a126a0) / 0x3100 + 0xc) {
+    iVar3 = Agent_IsScripted();
+    if (iVar3 == 0) {
+      return;
+    }
+    uVar1 = *(uint *)(iVar2 + 0x2e80);
+    if (uVar1 == (iVar2 - DAT_83a126a0) / 0x3100 + 0xcU) {
+      if (0x7ff < uVar1) {
+        MyAssertHandler(0xffffffff821c62d0,0x24d,0,0xffffffff821c63c0,uVar1,0x800);
+      }
+      iVar2 = Agent_GetScriptedAgentInfo
+                        (((ulonglong)*(uint *)(iVar2 + 0x2e80) +
+                          ((ulonglong)*(uint *)(iVar2 + 0x2e80) & 0x3fffffff) * 4 & 0x1ffffff) *
+                         0x80 + -0x7c5eac80);
+      Scr_AddBool(*(undefined1 *)(iVar2 + 0x12af));
+      return;
+    }
+  }
+  Scr_Error(0xffffffff821c632c);
+  return;
 }
 
 
@@ -377,8 +1124,34 @@ void AgentScr_GetOriented(void)
 void AgentScr_GetInSolid(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  uint uVar1;
+  int iVar2;
+  int iVar3;
+  
+  iVar2 = FUN_82c7e528();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff821c62d0,0x259,0,0xffffffff82000c0c,0xffffffff820b920c);
+  }
+  if (*(int *)(iVar2 + 0x2e80) == (iVar2 - DAT_83a126a0) / 0x3100 + 0xc) {
+    iVar3 = Agent_IsScripted();
+    if (iVar3 == 0) {
+      return;
+    }
+    uVar1 = *(uint *)(iVar2 + 0x2e80);
+    if (uVar1 == (iVar2 - DAT_83a126a0) / 0x3100 + 0xcU) {
+      if (0x7ff < uVar1) {
+        MyAssertHandler(0xffffffff821c62d0,0x25b,0,0xffffffff821c63c0,uVar1,0x800);
+      }
+      iVar2 = Agent_GetScriptedAgentInfo
+                        (((ulonglong)*(uint *)(iVar2 + 0x2e80) +
+                          ((ulonglong)*(uint *)(iVar2 + 0x2e80) & 0x3fffffff) * 4 & 0x1ffffff) *
+                         0x80 + -0x7c5eac80);
+      Scr_AddBool(*(undefined1 *)(iVar2 + 0x12b0));
+      return;
+    }
+  }
+  Scr_Error(0xffffffff821c632c);
+  return;
 }
 
 
@@ -387,8 +1160,46 @@ void AgentScr_GetInSolid(void)
 void AgentScr_SetLookTarget(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  uint uVar1;
+  int iVar4;
+  int iVar5;
+  longlong lVar2;
+  undefined8 uVar3;
+  
+  iVar4 = FUN_82c7e524();
+  if (iVar4 == 0) {
+    MyAssertHandler(0xffffffff821c62d0,0x266,0,0xffffffff82000c0c,0xffffffff820b920c);
+  }
+  if (*(int *)(iVar4 + 0x2e80) == (iVar4 - DAT_83a126a0) / 0x3100 + 0xc) {
+    iVar5 = Agent_IsScripted();
+    if (iVar5 == 0) {
+      return;
+    }
+    uVar1 = *(uint *)(iVar4 + 0x2e80);
+    if (uVar1 == (iVar4 - DAT_83a126a0) / 0x3100 + 0xcU) {
+      if (0x7ff < uVar1) {
+        MyAssertHandler(0xffffffff821c62d0,0x268,0,0xffffffff821c63c0,uVar1,0x800);
+      }
+      lVar2 = Agent_GetScriptedAgentInfo
+                        (((ulonglong)*(uint *)(iVar4 + 0x2e80) +
+                          ((ulonglong)*(uint *)(iVar4 + 0x2e80) & 0x3fffffff) * 4 & 0x1ffffff) *
+                         0x80 + -0x7c5eac80);
+      iVar4 = Scr_GetType(0);
+      if (iVar4 != 0) {
+        iVar4 = Scr_GetType(0);
+        if ((iVar4 != 1) || (iVar4 = Scr_GetPointerType(0), iVar4 != 0x16)) {
+          MyAssertHandler(0xffffffff821c62d0,0x26f,0,0xffffffff82000c0c,0xffffffff821c6410);
+        }
+        uVar3 = Scr_GetEntity(0);
+        EntHandle__setEnt(lVar2 + 0x12b2,uVar3);
+        return;
+      }
+      EntHandle__setEnt(lVar2 + 0x12b2,0);
+      return;
+    }
+  }
+  Scr_Error(0xffffffff821c632c);
+  return;
 }
 
 
@@ -397,8 +1208,40 @@ void AgentScr_SetLookTarget(void)
 void AgentScr_GetLookTarget(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  uint uVar1;
+  int iVar3;
+  int iVar4;
+  longlong lVar2;
+  
+  iVar3 = FUN_82c7e528();
+  if (iVar3 == 0) {
+    MyAssertHandler(0xffffffff821c62d0,0x27a,0,0xffffffff82000c0c,0xffffffff820b920c);
+  }
+  if (*(int *)(iVar3 + 0x2e80) == (iVar3 - DAT_83a126a0) / 0x3100 + 0xc) {
+    iVar4 = Agent_IsScripted();
+    if (iVar4 == 0) {
+      return;
+    }
+    uVar1 = *(uint *)(iVar3 + 0x2e80);
+    if (uVar1 == (iVar3 - DAT_83a126a0) / 0x3100 + 0xcU) {
+      if (0x7ff < uVar1) {
+        MyAssertHandler(0xffffffff821c62d0,0x27c,0,0xffffffff821c63c0,uVar1,0x800);
+      }
+      lVar2 = Agent_GetScriptedAgentInfo
+                        (((ulonglong)*(uint *)(iVar3 + 0x2e80) +
+                          ((ulonglong)*(uint *)(iVar3 + 0x2e80) & 0x3fffffff) * 4 & 0x1ffffff) *
+                         0x80 + -0x7c5eac80);
+      iVar3 = EntHandle__isDefined(lVar2 + 0x12b2);
+      if (iVar3 == 0) {
+        return;
+      }
+      EntHandle__ent(lVar2 + 0x12b2);
+      Scr_AddEntity();
+      return;
+    }
+  }
+  Scr_Error(0xffffffff821c632c);
+  return;
 }
 
 
@@ -407,8 +1250,36 @@ void AgentScr_GetLookTarget(void)
 void AgentScr_SetHindLegsTraceOffset(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  uint uVar1;
+  int iVar2;
+  int iVar3;
+  double dVar4;
+  
+  iVar2 = FUN_82c7e528();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff821c62d0,0x289,0,0xffffffff82000c0c,0xffffffff820b920c);
+  }
+  if (*(int *)(iVar2 + 0x2e80) == (iVar2 - DAT_83a126a0) / 0x3100 + 0xc) {
+    iVar3 = Agent_IsScripted();
+    if (iVar3 == 0) {
+      return;
+    }
+    uVar1 = *(uint *)(iVar2 + 0x2e80);
+    if (uVar1 == (iVar2 - DAT_83a126a0) / 0x3100 + 0xcU) {
+      if (0x7ff < uVar1) {
+        MyAssertHandler(0xffffffff821c62d0,0x28b,0,0xffffffff821c63c0,uVar1,0x800);
+      }
+      iVar2 = Agent_GetScriptedAgentInfo
+                        (((ulonglong)*(uint *)(iVar2 + 0x2e80) +
+                          ((ulonglong)*(uint *)(iVar2 + 0x2e80) & 0x3fffffff) * 4 & 0x1ffffff) *
+                         0x80 + -0x7c5eac80);
+      dVar4 = (double)Scr_GetFloat(0);
+      *(float *)(iVar2 + 0x12b8) = (float)dVar4;
+      return;
+    }
+  }
+  Scr_Error(0xffffffff821c632c);
+  return;
 }
 
 
@@ -417,8 +1288,34 @@ void AgentScr_SetHindLegsTraceOffset(void)
 void AgentScr_GetHindLegsTraceOffset(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  uint uVar1;
+  int iVar2;
+  int iVar3;
+  
+  iVar2 = FUN_82c7e528();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff821c62d0,0x297,0,0xffffffff82000c0c,0xffffffff820b920c);
+  }
+  if (*(int *)(iVar2 + 0x2e80) == (iVar2 - DAT_83a126a0) / 0x3100 + 0xc) {
+    iVar3 = Agent_IsScripted();
+    if (iVar3 == 0) {
+      return;
+    }
+    uVar1 = *(uint *)(iVar2 + 0x2e80);
+    if (uVar1 == (iVar2 - DAT_83a126a0) / 0x3100 + 0xcU) {
+      if (0x7ff < uVar1) {
+        MyAssertHandler(0xffffffff821c62d0,0x299,0,0xffffffff821c63c0,uVar1,0x800);
+      }
+      iVar2 = Agent_GetScriptedAgentInfo
+                        (((ulonglong)*(uint *)(iVar2 + 0x2e80) +
+                          ((ulonglong)*(uint *)(iVar2 + 0x2e80) & 0x3fffffff) * 4 & 0x1ffffff) *
+                         0x80 + -0x7c5eac80);
+      Scr_AddFloat((double)*(float *)(iVar2 + 0x12b8));
+      return;
+    }
+  }
+  Scr_Error(0xffffffff821c632c);
+  return;
 }
 
 
@@ -427,8 +1324,36 @@ void AgentScr_GetHindLegsTraceOffset(void)
 void AgentScr_SetIgnoreCloseFoliage(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  uint uVar1;
+  int iVar3;
+  int iVar4;
+  longlong lVar2;
+  
+  iVar3 = FUN_82c7e528();
+  if (iVar3 == 0) {
+    MyAssertHandler(0xffffffff821c62d0,0x2a4,0,0xffffffff82000c0c,0xffffffff820b920c);
+  }
+  if (*(int *)(iVar3 + 0x2e80) == (iVar3 - DAT_83a126a0) / 0x3100 + 0xc) {
+    iVar4 = Agent_IsScripted();
+    if (iVar4 == 0) {
+      return;
+    }
+    uVar1 = *(uint *)(iVar3 + 0x2e80);
+    if (uVar1 == (iVar3 - DAT_83a126a0) / 0x3100 + 0xcU) {
+      if (0x7ff < uVar1) {
+        MyAssertHandler(0xffffffff821c62d0,0x2a6,0,0xffffffff821c63c0,uVar1,0x800);
+      }
+      iVar3 = Agent_GetScriptedAgentInfo
+                        (((ulonglong)*(uint *)(iVar3 + 0x2e80) +
+                          ((ulonglong)*(uint *)(iVar3 + 0x2e80) & 0x3fffffff) * 4 & 0x1ffffff) *
+                         0x80 + -0x7c5eac80);
+      lVar2 = Scr_GetInt(0);
+      *(char *)(iVar3 + 0xcb4) = '\x01' - (lVar2 == 0);
+      return;
+    }
+  }
+  Scr_Error(0xffffffff821c632c);
+  return;
 }
 
 
@@ -437,8 +1362,34 @@ void AgentScr_SetIgnoreCloseFoliage(void)
 void AgentScr_GetIgnoreCloseFoliage(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  uint uVar1;
+  int iVar2;
+  int iVar3;
+  
+  iVar2 = FUN_82c7e528();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff821c62d0,0x2b1,0,0xffffffff82000c0c,0xffffffff820b920c);
+  }
+  if (*(int *)(iVar2 + 0x2e80) == (iVar2 - DAT_83a126a0) / 0x3100 + 0xc) {
+    iVar3 = Agent_IsScripted();
+    if (iVar3 == 0) {
+      return;
+    }
+    uVar1 = *(uint *)(iVar2 + 0x2e80);
+    if (uVar1 == (iVar2 - DAT_83a126a0) / 0x3100 + 0xcU) {
+      if (0x7ff < uVar1) {
+        MyAssertHandler(0xffffffff821c62d0,0x2b3,0,0xffffffff821c63c0,uVar1,0x800);
+      }
+      iVar2 = Agent_GetScriptedAgentInfo
+                        (((ulonglong)*(uint *)(iVar2 + 0x2e80) +
+                          ((ulonglong)*(uint *)(iVar2 + 0x2e80) & 0x3fffffff) * 4 & 0x1ffffff) *
+                         0x80 + -0x7c5eac80);
+      Scr_AddBool(*(undefined1 *)(iVar2 + 0xcb4));
+      return;
+    }
+  }
+  Scr_Error(0xffffffff821c632c);
+  return;
 }
 
 
@@ -447,8 +1398,38 @@ void AgentScr_GetIgnoreCloseFoliage(void)
 void AgentScr_GetSurfaceType(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  uint uVar1;
+  int iVar2;
+  int iVar3;
+  
+  iVar2 = FUN_82c7e528();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff821c62d0,0x2be,0,0xffffffff82000c0c,0xffffffff820b920c);
+  }
+  if (*(int *)(iVar2 + 0x2e80) == (iVar2 - DAT_83a126a0) / 0x3100 + 0xc) {
+    iVar3 = Agent_IsScripted();
+    if (iVar3 == 0) {
+      return;
+    }
+    uVar1 = *(uint *)(iVar2 + 0x2e80);
+    if (uVar1 == (iVar2 - DAT_83a126a0) / 0x3100 + 0xcU) {
+      if (0x7ff < uVar1) {
+        MyAssertHandler(0xffffffff821c62d0,0x2c0,0,0xffffffff821c63c0,uVar1,0x800);
+      }
+      iVar2 = Agent_GetScriptedAgentInfo
+                        (((ulonglong)*(uint *)(iVar2 + 0x2e80) +
+                          ((ulonglong)*(uint *)(iVar2 + 0x2e80) & 0x3fffffff) * 4 & 0x1ffffff) *
+                         0x80 + -0x7c5eac80);
+      if (*(short *)(iVar2 + 0x12a0) == 0) {
+        return;
+      }
+      Com_SurfaceTypeToName();
+      Scr_AddString();
+      return;
+    }
+  }
+  Scr_Error(0xffffffff821c632c);
+  return;
 }
 
 
@@ -464,21 +1445,86 @@ void GScr_AddFieldsForAgent(void)
   FUN_82c7e514();
   ppuVar3 = &PTR_DAT_821c6058;
   iVar2 = 0;
-  while( true ) {
+  do {
     uVar1 = iVar2 / 0x18;
     if ((uVar1 & 0xe000) != 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff821c62d0,0x3cb,0,0xffffffff82000c0c,0xffffffff820b98d0);
     }
-    if (uVar1 != (uVar1 & 0xffff)) break;
+    if (uVar1 != (uVar1 & 0xffff)) {
+      MyAssertHandler(0xffffffff821c62d0,0x3cc,0,0xffffffff82000c0c,0xffffffff820b700c);
+    }
     Scr_AddClassField(0,*(undefined2 *)*ppuVar3,ppuVar3[1],uVar1 & 0xffff | 0xa000);
     ppuVar3 = ppuVar3 + 6;
     iVar2 = iVar2 + 0x18;
-    if (*ppuVar3 == (undefined *)0x0) {
-      return;
-    }
+  } while (*ppuVar3 != (undefined *)0x0);
+  return;
+}
+
+
+// 0827FB3B8  Scr_SetAgentField  (server_mp/sv_agent_fields.cpp:982)
+
+void Scr_SetAgentField(undefined8 param_1,ulonglong param_2)
+
+{
+  int iVar1;
+  ulonglong uVar2;
+  longlong lVar3;
+  
+  uVar2 = FUN_82c7e528();
+  if ((uVar2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821c62d0,0x3d9,0,0xffffffff82000c0c,0xffffffff820b4844);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff821c62d0,0x3cc,0,0xffffffff82000c0c,0xffffffff820b700c);
+  if (0x13 < (param_2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff821c62d0,0x3da,0,0xffffffff82000c0c,0xffffffff820ba9e0);
+  }
+  if ((int)param_2 < 0) {
+    MyAssertHandler(0xffffffff821c62d0,0x3db,0,0xffffffff82000c0c,0xffffffff820ba9d4);
+  }
+  lVar3 = (param_2 + (param_2 & 0x7fffffff) * 2 & 0x1fffffff) * 8 + -0x7de39fa8;
+  iVar1 = (int)lVar3;
+  if (*(code **)(iVar1 + 0x10) == (code *)0x0) {
+    if (*(int *)(iVar1 + 8) == 0) {
+      MyAssertHandler(0xffffffff821c62d0,0x3e5,0,0xffffffff82000c0c,0xffffffff820ba9cc);
+    }
+    Scr_SetGenericField(uVar2,*(undefined4 *)(iVar1 + 0xc),*(undefined4 *)(iVar1 + 8));
+  }
+  else {
+    (**(code **)(iVar1 + 0x10))(uVar2,lVar3);
+  }
+  return;
+}
+
+
+// 0827FB4C8  Scr_GetAgentField  (server_mp/sv_agent_fields.cpp:1006)
+
+void Scr_GetAgentField(undefined8 param_1,ulonglong param_2)
+
+{
+  int iVar1;
+  ulonglong uVar2;
+  longlong lVar3;
+  
+  uVar2 = FUN_82c7e528();
+  if ((uVar2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821c62d0,0x3f1,0,0xffffffff82000c0c,0xffffffff820b4844);
+  }
+  if (0x13 < (param_2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff821c62d0,0x3f2,0,0xffffffff82000c0c,0xffffffff820ba9e0);
+  }
+  if ((int)param_2 < 0) {
+    MyAssertHandler(0xffffffff821c62d0,0x3f3,0,0xffffffff82000c0c,0xffffffff820ba9d4);
+  }
+  lVar3 = (param_2 + (param_2 & 0x7fffffff) * 2 & 0x1fffffff) * 8 + -0x7de39fa8;
+  iVar1 = (int)lVar3;
+  if (*(code **)(iVar1 + 0x14) == (code *)0x0) {
+    if (*(int *)(iVar1 + 8) == 0) {
+      MyAssertHandler(0xffffffff821c62d0,0x3fd,0,0xffffffff82000c0c,0xffffffff820ba9cc);
+    }
+    Scr_GetGenericField(uVar2,*(undefined4 *)(iVar1 + 0xc),*(undefined4 *)(iVar1 + 8));
+  }
+  else {
+    (**(code **)(iVar1 + 0x14))(uVar2,lVar3);
+  }
+  return;
 }
 

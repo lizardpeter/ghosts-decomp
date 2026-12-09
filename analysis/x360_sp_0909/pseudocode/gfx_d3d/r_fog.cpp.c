@@ -63,30 +63,29 @@ void * R_SwitchFog(undefined8 param_1,undefined8 param_2,int param_3,int param_4
   
   iVar2 = FUN_82a8cfcc();
   iVar4 = (int)param_2;
-  if ((-1 < iVar4) && (iVar4 < 8)) {
-    iVar1 = iVar2 * 0x220;
-    (&DAT_84591bd4)[iVar2] = iVar4;
-    if (*(float *)(&DAT_84591a78 + iVar1) == 0.0) {
-      memcpy((void *)(iVar1 + -0x7ba6e580),&DAT_845919b4 + iVar4 * 0x44 + iVar1,0x44);
-      param_4 = 0;
-    }
-    else {
-      memcpy((void *)(iVar1 + -0x7ba6e580),(void *)(iVar1 + -0x7ba6e5c4),0x44);
-    }
-    pvVar3 = memcpy((void *)(iVar1 + -0x7ba6e53c),
-                    &DAT_845919b4 + (&DAT_84591bd4)[iVar2] * 0x44 + iVar1,0x44);
-    if (param_4 == 0) {
-      *(undefined4 *)(&DAT_84591af4 + iVar1) = 0;
-      *(undefined4 *)(&DAT_84591af8 + iVar1) = 0;
-    }
-    else {
-      *(int *)(&DAT_84591af4 + iVar1) = param_3;
-      *(int *)(&DAT_84591af8 + iVar1) = param_3 + param_4;
-    }
-    return pvVar3;
+  if ((iVar4 < 0) || (7 < iVar4)) {
+    MyAssertHandler(0xffffffff821ee2b8,0x38,0,0xffffffff821ee308,0xffffffff821ee31c,param_2);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff821ee2b8,0x38,0,0xffffffff821ee308,0xffffffff821ee31c,param_2);
+  iVar1 = iVar2 * 0x220;
+  (&DAT_84591bd4)[iVar2] = iVar4;
+  if (*(float *)(&DAT_84591a78 + iVar1) == 0.0) {
+    memcpy((void *)(iVar1 + -0x7ba6e580),&DAT_845919b4 + iVar4 * 0x44 + iVar1,0x44);
+    param_4 = 0;
+  }
+  else {
+    memcpy((void *)(iVar1 + -0x7ba6e580),(void *)(iVar1 + -0x7ba6e5c4),0x44);
+  }
+  pvVar3 = memcpy((void *)(iVar1 + -0x7ba6e53c),
+                  &DAT_845919b4 + (&DAT_84591bd4)[iVar2] * 0x44 + iVar1,0x44);
+  if (param_4 == 0) {
+    *(undefined4 *)(&DAT_84591af4 + iVar1) = 0;
+    *(undefined4 *)(&DAT_84591af8 + iVar1) = 0;
+  }
+  else {
+    *(int *)(&DAT_84591af4 + iVar1) = param_3;
+    *(int *)(&DAT_84591af8 + iVar1) = param_3 + param_4;
+  }
+  return pvVar3;
 }
 
 

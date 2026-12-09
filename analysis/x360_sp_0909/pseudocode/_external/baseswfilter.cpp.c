@@ -43,8 +43,31 @@ void LEAPCORE__CBaseSWFilter__CBaseSWFilter(undefined4 *param_1,undefined4 param
 void LEAPCORE__CBaseSWFilter___CBaseSWFilter(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined4 *puVar1;
+  
+  puVar1 = (undefined4 *)FUN_82a8cfdc();
+  *puVar1 = &PTR_purecall_8223eb60;
+  if ((int *)puVar1[2] != (int *)0x0) {
+    (**(code **)(*(int *)puVar1[2] + 0x24))();
+  }
+  if (puVar1[0xc] != 0) {
+    do {
+      CPointerList<unsigned_int,1,4294967295,0>__RemoveHead(puVar1 + 4);
+      LEAPCORE__CBuffer__DecrementUserCount();
+    } while (puVar1[0xc] != 0);
+  }
+  if (puVar1[0x16] != 0) {
+    do {
+      CPointerList<unsigned_int,1,4294967295,0>__RemoveHead(puVar1 + 0xe);
+      LEAPCORE__CBuffer__DecrementUserCount();
+    } while (puVar1[0x16] != 0);
+  }
+  RELEASE<IXAPOParameters>(puVar1 + 2);
+  RELEASE<IXAPOParameters>(puVar1 + 3);
+  *puVar1 = 0;
+  CPointerList<void,1,64,0>___CPointerList<void,1,64,0>(puVar1 + 0xe);
+  CPointerList<void,1,64,0>___CPointerList<void,1,64,0>(puVar1 + 4);
+  return;
 }
 
 

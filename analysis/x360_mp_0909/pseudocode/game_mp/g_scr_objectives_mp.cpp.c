@@ -87,11 +87,119 @@ void ClearObjective(undefined4 *param_1)
 
 // 082718998  SetObjectiveIcon  (game_mp/g_scr_objectives_mp.cpp:101)
 
-void SetObjectiveIcon(void)
+void SetObjectiveIcon(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
+  char cVar1;
+  int iVar3;
+  char *pcVar4;
+  undefined8 uVar2;
+  undefined4 uVar5;
+  int iVar6;
+  
+  iVar3 = FUN_82c7e528();
+  pcVar4 = (char *)Scr_GetString(param_2);
+  iVar6 = 0;
+  if (*pcVar4 != '\0') {
+    do {
+      cVar1 = pcVar4[iVar6];
+      if ((cVar1 < ' ') || ('~' < cVar1)) {
+        uVar2 = va(0xffffffff820d1584,cVar1,cVar1,pcVar4);
+        Scr_ParamError(3,uVar2);
+      }
+      iVar6 = iVar6 + 1;
+    } while (pcVar4[iVar6] != '\0');
+    if (0x3f < iVar6) {
+      uVar2 = va(0xffffffff820d1558,0x3f,pcVar4);
+      Scr_ParamError(3,uVar2);
+    }
+  }
+  uVar5 = G_MaterialIndex(pcVar4);
+  *(undefined4 *)(iVar3 + 0x24) = uVar5;
+  return;
+}
+
+
+// 082718A50  Scr_Objective_Add  (game_mp/g_scr_objectives_mp.cpp:132)
+
+void Scr_Objective_Add(void)
+
+{
+  int iVar2;
+  int iVar3;
+  undefined8 uVar1;
+  int iVar4;
+  longlong local_40;
+  longlong local_38;
+  
   FUN_82c7e528();
+  iVar2 = Scr_GetNumParam();
+  if (iVar2 < 2) {
+    Scr_Error(0xffffffff820d1670);
+  }
+  iVar3 = Scr_GetInt(0);
+  if ((iVar3 < 0) || (0x1f < iVar3)) {
+    uVar1 = va(0xffffffff820d1628,iVar3,0x1f);
+    Scr_ParamError(0,uVar1);
+  }
+  if ((&DAT_83a126c0)[iVar3 * 10] != 0x7ff) {
+    (&DAT_83a126c0)[iVar3 * 10] = 0x7ff;
+    (&DAT_83a126c4)[iVar3 * 10] = 0;
+  }
+  uVar1 = Scr_GetConstString(1);
+  iVar4 = ObjectiveStateIndexFromString(&local_40,uVar1);
+  if (iVar4 == 0) {
+    uVar1 = SL_ConvertToString(uVar1);
+    uVar1 = va(0xffffffff820d15c8,uVar1);
+    Scr_ParamError(1,uVar1);
+  }
+  (&DAT_83a126b0)[iVar3 * 10] = local_40._0_4_;
+  if (2 < iVar2) {
+    Scr_GetVector(2,&DAT_83a126b4 + iVar3 * 10);
+    local_40 = (longlong)(int)(float)(&DAT_83a126b8)[iVar3 * 10];
+    (&DAT_83a126c0)[iVar3 * 10] = 0x7ff;
+    local_38 = (longlong)(int)(float)(&DAT_83a126bc)[iVar3 * 10];
+    (&DAT_83a126bc)[iVar3 * 10] = (float)local_38;
+    (&DAT_83a126b8)[iVar3 * 10] = (float)(longlong)(int)(float)(&DAT_83a126b8)[iVar3 * 10];
+    (&DAT_83a126b4)[iVar3 * 10] = (float)(longlong)(int)(float)(&DAT_83a126b4)[iVar3 * 10];
+    if (3 < iVar2) {
+      SetObjectiveIcon(&DAT_83a126b0 + iVar3 * 10,3);
+    }
+  }
+  (&DAT_83a126cc)[iVar3 * 10] = 0;
+  (&DAT_83a126c8)[iVar3 * 10] = 1;
+  return;
+}
+
+
+// 0827197E0  Scr_Objective_Delete  (game_mp/g_scr_objectives_mp.cpp:182)
+
+void Scr_Objective_Delete(void)
+
+{
+  undefined8 uVar1;
+  int iVar2;
+  
+  uVar1 = Scr_GetInt(0);
+  iVar2 = (int)uVar1;
+  if ((iVar2 < 0) || (0x1f < iVar2)) {
+    uVar1 = va(0xffffffff820d1628,uVar1,0x1f);
+    Scr_ParamError(0,uVar1);
+  }
+  if ((&DAT_83a126c0)[iVar2 * 10] != 0x7ff) {
+    (&DAT_83a126c0)[iVar2 * 10] = 0x7ff;
+    (&DAT_83a126c4)[iVar2 * 10] = 0;
+  }
+  (&DAT_83a126b0)[iVar2 * 10] = 0;
+  (&DAT_83a126b4)[iVar2 * 10] = 0;
+  (&DAT_83a126b8)[iVar2 * 10] = 0;
+  (&DAT_83a126bc)[iVar2 * 10] = 0;
+  (&DAT_83a126c0)[iVar2 * 10] = 0x7ff;
+  (&DAT_83a126c4)[iVar2 * 10] = 0;
+  (&DAT_83a126c8)[iVar2 * 10] = 1;
+  (&DAT_83a126cc)[iVar2 * 10] = 0;
+  (&DAT_83a126d4)[iVar2 * 10] = 0;
+  return;
 }
 
 
@@ -244,8 +352,54 @@ void Scr_Objective_OnEntityWithRotation(void)
 void Scr_Objective_Current(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar2;
+  int iVar3;
+  undefined8 uVar1;
+  int *piVar4;
+  undefined8 *puVar5;
+  int *piVar6;
+  longlong lVar7;
+  undefined8 uStack_b8;
+  int local_b0 [44];
+  
   FUN_82c7e524();
+  iVar2 = Scr_GetNumParam();
+  puVar5 = &uStack_b8;
+  lVar7 = 0x10;
+  do {
+    puVar5 = puVar5 + 1;
+    *puVar5 = 0;
+    lVar7 = lVar7 + -1;
+  } while (lVar7 != 0);
+  lVar7 = 0;
+  if (0 < iVar2) {
+    do {
+      iVar3 = Scr_GetInt(lVar7);
+      if ((iVar3 < 0) || (0x1f < iVar3)) {
+        uVar1 = va(0xffffffff820d1628,iVar3,0x1f);
+        Scr_ParamError(lVar7,uVar1);
+      }
+      lVar7 = lVar7 + 1;
+      local_b0[iVar3] = 1;
+    } while ((int)lVar7 < iVar2);
+  }
+  piVar4 = local_b0;
+  lVar7 = 0x20;
+  piVar6 = &DAT_83a126b0;
+  do {
+    if (*piVar4 == 0) {
+      if (*piVar6 == 4) {
+        *piVar6 = 1;
+      }
+    }
+    else {
+      *piVar6 = 4;
+    }
+    piVar6 = piVar6 + 10;
+    piVar4 = piVar4 + 1;
+    lVar7 = lVar7 + -1;
+  } while (lVar7 != 0);
+  return;
 }
 
 
@@ -309,7 +463,7 @@ void GScr_Objective_Player(void)
   }
   (&DAT_83a126cc)[iVar2 * 10] = iVar3;
   (&DAT_83a126c8)[iVar2 * 10] = 0;
-  *(undefined4 *)(&DAT_83a126d0 + iVar2 * 0x28) = 0;
+  (&DAT_83a126d0)[iVar2 * 10] = 0;
   return;
 }
 
@@ -319,8 +473,34 @@ void GScr_Objective_Player(void)
 void GScr_Objective_PlayerTeam(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 uVar1;
+  int iVar2;
+  int iVar3;
+  
   FUN_82c7e52c();
+  uVar1 = Scr_GetInt(0);
+  iVar2 = (int)uVar1;
+  if ((iVar2 < 0) || (0x1f < iVar2)) {
+    uVar1 = va(0xffffffff820d1628,uVar1,0x1f);
+    Scr_ParamError(0,uVar1);
+  }
+  iVar3 = Scr_GetInt(1);
+  if ((iVar3 < 0) || (0xc < iVar3)) {
+    Scr_ParamError(1,0xffffffff820d16e8);
+  }
+  if ((&DAT_83a057a8)[iVar3 * 0x167] == 0) {
+    MyAssertHandler(0xffffffff820d1700,0x1d9,0,0xffffffff82000c0c,0xffffffff82067fa4);
+  }
+  if (*(int *)(&DAT_83a057b0 + iVar3 * 0x59c) == 0) {
+    (&DAT_83a126cc)[iVar2 * 10] = iVar3;
+    (&DAT_83a126c8)[iVar2 * 10] = 0;
+    (&DAT_83a126d0)[iVar2 * 10] = 0;
+  }
+  else {
+    (&DAT_83a126cc)[iVar2 * 10] = *(int *)(&DAT_83a057b0 + iVar3 * 0x59c);
+    (&DAT_83a126c8)[iVar2 * 10] = 1;
+  }
+  return;
 }
 
 
@@ -329,8 +509,36 @@ void GScr_Objective_PlayerTeam(void)
 void GScr_Objective_PlayerEnemyTeam(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 uVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  
   FUN_82c7e52c();
+  uVar1 = Scr_GetInt(0);
+  iVar2 = (int)uVar1;
+  if ((iVar2 < 0) || (0x1f < iVar2)) {
+    uVar1 = va(0xffffffff820d1628,uVar1,0x1f);
+    Scr_ParamError(0,uVar1);
+  }
+  iVar3 = Scr_GetInt(1);
+  if ((iVar3 < 0) || (0xc < iVar3)) {
+    Scr_ParamError(1,0xffffffff820d16e8);
+  }
+  if ((&DAT_83a057a8)[iVar3 * 0x167] == 0) {
+    MyAssertHandler(0xffffffff820d1700,0x209,0,0xffffffff82000c0c,0xffffffff82067fa4);
+  }
+  iVar4 = Com_EnemyTeam(*(undefined4 *)(&DAT_83a057b0 + iVar3 * 0x59c));
+  if (iVar4 == 0) {
+    (&DAT_83a126cc)[iVar2 * 10] = iVar3;
+    (&DAT_83a126c8)[iVar2 * 10] = 0;
+    (&DAT_83a126d0)[iVar2 * 10] = 1;
+  }
+  else {
+    (&DAT_83a126cc)[iVar2 * 10] = iVar4;
+    (&DAT_83a126c8)[iVar2 * 10] = 1;
+  }
+  return;
 }
 
 
@@ -429,10 +637,57 @@ void GScr_Objective_PlayerMask_ShowTo(void)
 
 // 0827196A0  Objectives_GetFunction  (game_mp/g_scr_objectives_mp.cpp:683)
 
-void Objectives_GetFunction(void)
+undefined4 Objectives_GetFunction(undefined8 param_1,undefined4 *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  char cVar1;
+  char cVar2;
+  undefined4 *puVar3;
+  undefined4 *puVar4;
+  undefined4 *puVar5;
+  int iVar6;
+  int *piVar7;
+  char *pcVar8;
+  char *pcVar9;
+  longlong lVar10;
+  ulonglong uVar11;
+  
+  puVar5 = (undefined4 *)FUN_82c7e52c();
+  if (puVar5 == (undefined4 *)0x0) {
+    lVar10 = 0x10;
+    puVar5 = (undefined4 *)0x82d0df44;
+    do {
+      puVar3 = puVar5 + 4;
+      puVar4 = puVar5 + 5;
+      puVar5 = puVar5 + 3;
+      Scr_RegisterFunction(*puVar3,*puVar4,*puVar5);
+      lVar10 = lVar10 + -1;
+    } while (lVar10 != 0);
+  }
+  else {
+    piVar7 = &DAT_82d0df50;
+    iVar6 = 0;
+    uVar11 = 0;
+    do {
+      pcVar8 = *(char **)(&DAT_82d33354 + *piVar7 * 4);
+      pcVar9 = (char *)*puVar5;
+      do {
+        cVar1 = *pcVar9;
+        cVar2 = *pcVar8;
+        if (cVar1 == '\0') break;
+        pcVar9 = pcVar9 + 1;
+        pcVar8 = pcVar8 + 1;
+      } while (cVar1 == cVar2);
+      if (cVar1 == cVar2) {
+        *puVar5 = *(undefined4 *)(&DAT_82d33354 + (&DAT_82d0df50)[iVar6 * 3] * 4);
+        *param_2 = (&DAT_82d0df58)[iVar6 * 3];
+        return (&DAT_82d0df50)[iVar6 * 3];
+      }
+      uVar11 = uVar11 + 0xc;
+      iVar6 = iVar6 + 1;
+      piVar7 = piVar7 + 3;
+    } while ((uVar11 & 0xffffffff) < 0xc0);
+  }
+  return 0;
 }
 

@@ -27,21 +27,46 @@ void bdUnreliableReceiveWindow___bdUnreliableReceiveWindow(undefined4 *param_1)
 
 // 082CA3520  bdUnreliableReceiveWindow::add  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdWindow/bdUnreliableReceiveWindow.cpp:24)
 
-void bdUnreliableReceiveWindow__add(void)
+undefined8 bdUnreliableReceiveWindow__add(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  undefined2 uVar2;
+  char cVar3;
+  undefined4 *puVar4;
+  undefined4 local_30 [12];
+  
+  iVar1 = FUN_82c7e528();
+  puVar4 = (undefined4 *)(iVar1 + 4);
+  uVar2 = bdDataChunk__getSequenceNumber(*(undefined4 *)param_2);
+  bdSequenceNumber__bdSequenceNumber(local_30,puVar4,uVar2,0x10);
+  cVar3 = bdSequenceNumber__operator>(local_30,puVar4);
+  if (cVar3 != '\0') {
+    bdLinkedList<bdReference<bdDataChunk>_>__insertAfter
+              (iVar1 + 8,*(undefined4 *)(iVar1 + 0xc),param_2);
+    *puVar4 = local_30[0];
+  }
+  bdReference<bdDataChunk>___bdReference<bdDataChunk>(param_2);
+  return 1;
 }
 
 
 // 082CA3350  bdUnreliableReceiveWindow::getNextToRead  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdWindow/bdUnreliableReceiveWindow.cpp:38)
 
-void bdUnreliableReceiveWindow__getNextToRead(void)
+undefined4 * bdUnreliableReceiveWindow__getNextToRead(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined4 *puVar2;
+  undefined8 uVar1;
+  
+  puVar2 = (undefined4 *)FUN_82c7e52c();
+  *puVar2 = 0;
+  if (*(int *)((int)param_2 + 0x10) != 0) {
+    uVar1 = bdQueue<bdReference<bdDataChunk>_>__peek(param_2 + 8);
+    bdReference<bdDataChunk>__operator_(puVar2,uVar1);
+    bdQueue<bdReference<bdDataChunk>_>__dequeue(param_2 + 8);
+  }
+  return puVar2;
 }
 
 

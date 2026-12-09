@@ -3,3 +3,20 @@
 ; 0829FD1B8  XapiFormatObjectAttributes  (<external>/xenon/xdknov12/core/private/flash/corelibs/xrtl/xapiformatobjectattributes.c:47)
   0829FD1B8  7D8802A6             mfspr r12,LR
   0829FD1BC  4808FE21             bl 0x82a8cfdc
+  0829FD1C0  9421FF90             stwu r1,-0x70(r1)
+  0829FD1C4  7C7F1B78             or r31,r3,r3
+  0829FD1C8  7C9E2378             or r30,r4,r4
+  0829FD1CC  7CBD2B78             or r29,r5,r5
+  0829FD1D0  7DAD6B78             or r13,r13,r13
+  0829FD1D4  7FA4EB78             or r4,r29,r29
+  0829FD1D8  7FC3F378             or r3,r30,r30
+  0829FD1DC  480C5671             bl 0x82ac284c
+  0829FD1E0  3960FFFC             li r11,-0x4
+  0829FD1E4  39400080             li r10,0x80
+  0829FD1E8  93DF0004             stw r30,0x4(r31)
+  0829FD1EC  917F0000             stw r11,0x0(r31)
+  0829FD1F0  915F0008             stw r10,0x8(r31)
+  0829FD1F4  7DCE7378             or r14,r14,r14
+  0829FD1F8  7FE3FB78             or r3,r31,r31
+  0829FD1FC  38210070             addi r1,r1,0x70
+  0829FD200  4808FE2C             b 0x82a8d02c

@@ -92,6 +92,16 @@ void XNetInAddrToString(undefined8 param_1,undefined8 param_2,undefined8 param_3
 }
 
 
+// 082A00B80  XNetUnregisterInAddr  (<external>/xenon/xdknov12/core/private/flash/xam/net/dll/xnetapi.cpp:157)
+
+void XNetUnregisterInAddr(undefined8 param_1)
+
+{
+  NetDll_XNetUnregisterInAddr(1,param_1);
+  return;
+}
+
+
 // 082A00B90  XNetXnAddrToMachineId  (<external>/xenon/xdknov12/core/private/flash/xam/net/dll/xnetapi.cpp:157)
 
 void XNetXnAddrToMachineId(undefined8 param_1,undefined8 param_2)
@@ -135,11 +145,25 @@ void XNetQosListen(undefined8 param_1,undefined8 param_2,undefined8 param_3,unde
 
 // 082A00BE0  XNetQosLookup  (<external>/xenon/xdknov12/core/private/flash/xam/net/dll/xnetapi.cpp:157)
 
-void XNetQosLookup(void)
+void XNetQosLookup(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+                  undefined8 param_5,undefined8 param_6,undefined8 param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  undefined8 uVar1;
+  
+  uVar1 = FUN_82a8cfd8();
+  NetDll_XNetQosLookup(1,uVar1,param_2,param_3,param_4,param_5,param_6,param_7);
+  return;
+}
+
+
+// 082A00C40  XNetQosServiceLookup  (<external>/xenon/xdknov12/core/private/flash/xam/net/dll/xnetapi.cpp:157)
+
+void XNetQosServiceLookup(undefined8 param_1,undefined8 param_2,undefined8 param_3)
+
+{
+  NetDll_XNetQosServiceLookup(1,param_1,param_2,param_3);
+  return;
 }
 
 

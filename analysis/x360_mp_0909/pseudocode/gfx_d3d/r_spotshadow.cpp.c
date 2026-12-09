@@ -2,11 +2,94 @@
 
 // 082AC4568  R_SetViewParmsForLight  (gfx_d3d/r_spotshadow.cpp:19)
 
-void R_SetViewParmsForLight(void)
+void R_SetViewParmsForLight(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  int iVar5;
+  int iVar7;
+  longlong lVar6;
+  longlong lVar8;
+  longlong lVar9;
+  longlong lVar10;
+  double extraout_f1;
+  double dVar11;
+  double dVar12;
+  double dVar13;
+  double dVar14;
+  double dVar15;
+  
+  iVar7 = FUN_82c7e528();
+  iVar5 = (int)param_2;
+  *(float *)(iVar5 + 0x10c) = -*(float *)(iVar7 + 0x10);
+  *(float *)(iVar5 + 0x110) = -*(float *)(iVar7 + 0x14);
+  *(float *)(iVar5 + 0x114) = -*(float *)(iVar7 + 0x18);
+  lVar10 = param_2 + 0x10c;
+  dVar15 = 1.0;
+  dVar13 = extraout_f1;
+  if (ABS(*(float *)(iVar7 + 0x24) * *(float *)(iVar7 + 0x18) +
+          *(float *)(iVar7 + 0x20) * *(float *)(iVar7 + 0x14) +
+          *(float *)(iVar7 + 0x1c) * *(float *)(iVar7 + 0x10)) <= 0.99) {
+    lVar9 = param_2 + 0x118;
+    Vec3Cross(iVar7 + 0x1c,lVar10,lVar9);
+    fVar2 = *(float *)(iVar5 + 0x11c);
+    fVar3 = *(float *)(iVar5 + 0x118);
+    fVar4 = *(float *)(iVar5 + 0x120);
+    lVar8 = param_2 + 0x124;
+    dVar11 = (double)SQRT(fVar4 * fVar4 + fVar3 * fVar3 + fVar2 * fVar2);
+    dVar14 = dVar15;
+    if (-dVar11 < 0.0) {
+      dVar14 = dVar11;
+    }
+    fVar1 = (float)(dVar15 / dVar14);
+    *(float *)(iVar5 + 0x118) = fVar3 * fVar1;
+    *(float *)(iVar5 + 0x11c) = fVar2 * fVar1;
+    *(float *)(iVar5 + 0x120) = fVar4 * fVar1;
+    lVar6 = lVar10;
+  }
+  else {
+    PerpendicularVector(lVar10,param_2 + 0x124);
+    lVar8 = param_2 + 0x118;
+    lVar6 = param_2 + 0x124;
+    lVar9 = lVar10;
+  }
+  Vec3Cross(lVar6,lVar9,lVar8);
+  *(undefined4 *)(iVar5 + 0x100) = *(undefined4 *)(iVar7 + 0x28);
+  *(undefined4 *)(iVar5 + 0x104) = *(undefined4 *)(iVar7 + 0x2c);
+  *(undefined4 *)(iVar5 + 0x108) = *(undefined4 *)(iVar7 + 0x30);
+  MatrixForViewerNoOrigin(lVar10,param_2);
+  dVar14 = 0.0;
+  *(undefined4 *)(iVar5 + 0x130) = 0;
+  *(undefined4 *)(iVar5 + 0x134) = 0;
+  *(float *)(iVar5 + 0x13c) = (float)dVar15;
+  *(float *)(iVar5 + 0x138) = (float)dVar15;
+  if (*(char *)(iVar7 + 1) == '\0') {
+    MyAssertHandler(0xffffffff8225f1e8,0x30,0,0xffffffff82000c0c,0xffffffff8225f314);
+  }
+  dVar11 = (double)*(float *)(iVar7 + 0x38);
+  if ((dVar11 <= dVar14) || (dVar15 <= dVar11)) {
+    MyAssertHandler(0xffffffff8225f1e8,0x31,0,0xffffffff8225f2a8,0xffffffff8225f2d0,dVar11);
+  }
+  dVar11 = (double)*(float *)(iVar7 + 0x38);
+  dVar14 = 0.9990000128746033;
+  if ((float)(dVar11 - 0.9990000128746033) < 0.0) {
+    dVar14 = dVar11;
+  }
+  dVar12 = 0.0010000000474974513;
+  if ((float)(0.0010000000474974513 - dVar11) < 0.0) {
+    dVar12 = dVar14;
+  }
+  dVar14 = (double)(float)((double)SQRT(-(float)(dVar12 * dVar12 - dVar15)) / dVar12);
+  FinitePerspectiveMatrix
+            (dVar14,dVar14,(double)(float)(dVar13 + dVar15),(double)*(float *)(iVar7 + 0x34));
+  R_SetupViewProjectionMatrices(param_2);
+  *(float *)(iVar5 + 0x140) = (float)dVar14;
+  *(float *)(iVar5 + 0x144) = (float)dVar14;
+  *(undefined4 *)(iVar5 + 0x14c) = *(undefined4 *)(iVar5 + 0x78);
+  return;
 }
 
 
@@ -21,11 +104,105 @@ double R_CalcSpotShadowTexcoordBase(uint param_1,uint param_2)
 
 // 082AC47A0  R_GetSpotShadowLookupMatrix  (gfx_d3d/r_spotshadow.cpp:67)
 
-void R_GetSpotShadowLookupMatrix(void)
+void R_GetSpotShadowLookupMatrix(undefined8 param_1,ulonglong param_2,uint param_3,float *param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  float fVar5;
+  float fVar6;
+  float fVar7;
+  float fVar8;
+  float fVar9;
+  float fVar10;
+  float fVar11;
+  float fVar12;
+  float fVar13;
+  float fVar14;
+  float fVar15;
+  float fVar16;
+  float fVar17;
+  float fVar18;
+  float fVar19;
+  float fVar20;
+  float fVar21;
+  int iVar22;
+  undefined8 *puVar23;
+  undefined8 *puVar24;
+  longlong lVar25;
+  undefined8 uStack_e8;
+  float local_e0;
+  float fStack_dc;
+  float local_d8;
+  float local_d4;
+  float local_d0;
+  float local_cc;
+  float local_c8;
+  float local_c4;
+  float local_c0;
+  float local_bc;
+  float local_b8;
+  float local_b4;
+  
   FUN_82c7e528();
+  iVar22 = FUN_82c7e960();
+  if (param_3 == 0) {
+    MyAssertHandler(0xffffffff8225f1e8,0x4f);
+  }
+  puVar23 = &uStack_e8;
+  puVar24 = (undefined8 *)(iVar22 + 0x78);
+  lVar25 = 8;
+  fVar17 = (float)(param_2 & 0xffffffff) * (1.0 / (float)param_3);
+  fVar1 = 1.0 / (float)param_3 + fVar17;
+  fVar21 = (fVar17 - fVar1) * 0.5;
+  fVar17 = (fVar1 + fVar17) * 0.5;
+  do {
+    puVar24 = puVar24 + 1;
+    puVar23 = puVar23 + 1;
+    *puVar23 = *puVar24;
+    lVar25 = lVar25 + -1;
+  } while (lVar25 != 0);
+  fVar18 = -*(float *)(iVar22 + 0x104);
+  fVar1 = *(float *)(iVar22 + 0x94);
+  fVar19 = -*(float *)(iVar22 + 0x108);
+  fVar2 = *(float *)(iVar22 + 0x90);
+  fVar3 = *(float *)(iVar22 + 0x9c);
+  fVar4 = *(float *)(iVar22 + 0x98);
+  fVar5 = *(float *)(iVar22 + 0xa4);
+  fVar20 = -*(float *)(iVar22 + 0x100);
+  fVar6 = *(float *)(iVar22 + 0xa0);
+  fVar7 = *(float *)(iVar22 + 0xac);
+  fVar8 = *(float *)(iVar22 + 0xa8);
+  fVar9 = *(float *)(iVar22 + 0x84);
+  fVar10 = *(float *)(iVar22 + 0x80);
+  fVar11 = *(float *)(iVar22 + 0x8c);
+  fVar12 = *(float *)(iVar22 + 0x88);
+  fVar13 = *(float *)(iVar22 + 0xb4);
+  fVar14 = *(float *)(iVar22 + 0xb0);
+  fVar15 = *(float *)(iVar22 + 0xbc);
+  fVar16 = *(float *)(iVar22 + 0xb8);
+  param_4[3] = local_d4;
+  param_4[7] = local_c4;
+  param_4[0xb] = local_b4;
+  param_4[1] = fStack_dc * fVar21 + local_d4 * fVar17;
+  param_4[5] = local_cc * fVar21 + local_c4 * fVar17;
+  param_4[4] = (local_c4 + local_d0) * 0.5;
+  *param_4 = (local_d4 + local_e0) * 0.5;
+  param_4[9] = local_bc * fVar21 + local_b4 * fVar17;
+  param_4[8] = (local_b4 + local_c0) * 0.5;
+  param_4[2] = local_d8;
+  param_4[6] = local_c8;
+  param_4[10] = local_b8;
+  fVar15 = fVar11 * fVar20 + fVar7 * fVar19 + fVar3 * fVar18 + fVar15;
+  param_4[0xf] = fVar15;
+  param_4[0xe] = fVar12 * fVar20 + fVar8 * fVar19 + fVar4 * fVar18 + fVar16;
+  param_4[0xd] = fVar15 * fVar17 +
+                 (fVar9 * fVar20 + fVar5 * fVar19 + fVar1 * fVar18 + fVar13) * fVar21;
+  param_4[0xc] = (fVar15 + fVar10 * fVar20 + fVar6 * fVar19 + fVar2 * fVar18 + fVar14) * 0.5;
+  FUN_82c7e9ac();
+  return;
 }
 
 
@@ -34,18 +211,109 @@ void R_GetSpotShadowLookupMatrix(void)
 void R_AddSpotShadowEntCmd(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  undefined4 uVar1;
+  int iVar2;
+  undefined4 *puVar4;
+  ulonglong uVar3;
+  undefined4 uVar5;
+  char cVar6;
+  int local_40;
+  undefined4 local_3c [15];
+  
+  puVar4 = (undefined4 *)FUN_82c7e524();
+  if (puVar4 == (undefined4 *)0x0) {
+    MyAssertHandler(0xffffffff8225f1e8,0x8a,0,0xffffffff82000c0c,0xffffffff82038aac);
+  }
+  uVar1 = *puVar4;
+  uVar3 = R_UpdateSceneEntBounds(uVar1,&local_40,local_3c,1);
+  if ((uVar3 & 0xffffffff) == 0) {
+    if (local_40 == 0) {
+      return;
+    }
+    uVar5 = *(undefined4 *)(local_40 + 0x74);
+  }
+  else {
+    if (local_40 == 0) {
+      MyAssertHandler(0xffffffff8225f1e8,0x96,0,0xffffffff82000c0c,0xffffffff82243688);
+    }
+    iVar2 = puVar4[1];
+    if (iVar2 == 0) {
+      MyAssertHandler(0xffffffff8225f1e8,0x99,0,0xffffffff82000c0c,0xffffffff8225f1d8);
+    }
+    sync(1);
+    cVar6 = CullBoxFromCone((double)*(float *)(iVar2 + 0x38),iVar2 + 0x28,iVar2 + 0x10);
+    uVar5 = *(undefined4 *)(local_40 + 0x74);
+    if (cVar6 == '\0') {
+      CG_CullIn(uVar5);
+      R_SkinSceneDObj(uVar1,local_40,local_3c[0],uVar3);
+      R_AddSceneDObj(*(ulonglong *)(local_40 + 0x68) >> 0x2d & 0xfff,
+                     (ulonglong)*(uint *)(iVar2 + 0x44) + 3);
+      return;
+    }
+  }
+  CG_UsedDObjCalcPose(uVar5);
+  return;
 }
 
 
 // 082AC42C8  R_AddSpotShadowModelEntities  (gfx_d3d/r_spotshadow.cpp:178)
 
-void R_AddSpotShadowModelEntities(void)
+void R_AddSpotShadowModelEntities(undefined8 param_1,undefined8 param_2,int param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e508();
+  ulonglong uVar1;
+  uint uVar2;
+  undefined8 uVar3;
+  int iVar4;
+  ulonglong *puVar5;
+  int iVar6;
+  uint *puVar7;
+  ulonglong *local_70;
+  int local_6c;
+  
+  uVar3 = FUN_82c7e508();
+  iVar6 = 0;
+  local_6c = param_3;
+  if (0 < DAT_84ce0608) {
+    puVar5 = &DAT_84ce0678;
+    do {
+      local_70 = puVar5 + -0xd;
+      if ((*puVar5 & 0x4100000000) == 0) {
+        uVar1 = *puVar5 >> 0x2d & 0xfff;
+        if (uVar1 == DAT_84aed410) {
+          MyAssertHandler(0xffffffff8225f1e8,0xc1,0,0xffffffff82000c0c,0xffffffff822438fc);
+        }
+        iVar4 = R_IsEntityVisibleToPrimaryLight(uVar3,uVar1,param_2);
+        if (iVar4 != 0) {
+          R_AddWorkerCmd(6,&local_70);
+        }
+      }
+      iVar6 = iVar6 + 1;
+      puVar5 = puVar5 + 0x10;
+    } while (iVar6 < DAT_84ce0608);
+  }
+  if (DAT_84d0e090 == 0) {
+    MyAssertHandler(0xffffffff8225f1e8,200,0,0xffffffff82000c0c,0xffffffff82244038);
+  }
+  iVar6 = 0;
+  if (0 < DAT_84cf162c) {
+    puVar7 = &DAT_84cf165c;
+    do {
+      if ((puVar7[1] & 0x2080000) == 0) {
+        uVar2 = *puVar7 >> 0xd & 0xfff;
+        if (uVar2 == DAT_84aed410) {
+          MyAssertHandler(0xffffffff8225f1e8,0xd3,0,0xffffffff82000c0c,0xffffffff822438fc);
+        }
+        iVar4 = R_IsEntityVisibleToPrimaryLight(uVar3,uVar2,param_2);
+        if (iVar4 != 0) {
+          *(undefined1 *)((&DAT_84d0e054)[*(int *)(param_3 + 0x44)] + uVar2) = 1;
+        }
+      }
+      iVar6 = iVar6 + 1;
+      puVar7 = puVar7 + 0x13;
+    } while (iVar6 < DAT_84cf162c);
+  }
+  return;
 }
 
 
@@ -67,111 +335,118 @@ void R_AddSpotShadowsForLight(undefined8 param_1,ulonglong param_2,ulonglong par
   double dVar10;
   
   iVar5 = FUN_82c7e510();
+  dVar10 = extraout_f1;
   if (DAT_84b4ba34 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8225f1e8,0x19e,0,0xffffffff82000c0c,0xffffffff82007584);
   }
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8225f1e8,0x1a0,0,0xffffffff82000c0c,0xffffffff820d1874);
   }
   pcVar8 = (char *)param_2;
   if ((*pcVar8 != '\x02') && (*pcVar8 != '\x03')) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8225f1e8,0x1a1,0,0xffffffff820da4b0,0xffffffff820da4c8);
   }
   if (DAT_84ae7988 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8225f1e8,0x1a2,0,0xffffffff82000c0c,0xffffffff8225d794);
   }
-  if (DAT_84ae798a != 0) {
-    uVar3 = *(uint *)(DAT_84b4ba34 + 0x2af0);
-    if (3 < uVar3) {
-                    /* WARNING: Subroutine does not return */
-      MyAssertHandler(0xffffffff8225f1e8,0x1a6,0,0xffffffff8225f380,uVar3,4);
-    }
-    *(int *)(DAT_84b4ba34 + 0x2af0) = *(int *)(DAT_84b4ba34 + 0x2af0) + 1;
-    *(uint *)(pcVar8 + 0x44) = uVar3;
-    iVar7 = uVar3 * 0x1d0 + DAT_84b4ba34;
-    dVar10 = extraout_f1;
-    if ((param_3 & 0xffffffff) != (param_3 & 0xff)) {
-      truncate_cast_assert(param_3);
-    }
-    *(float *)(iVar7 + 0x2b40) = (float)dVar10;
-    *(char *)(iVar7 + 0x2cb0) = (char)param_3;
-    *(char **)(iVar7 + 0x2cb4) = pcVar8;
-    if ((DAT_84aed3bc == 0) || (1 < uVar3)) {
-      iVar6 = 0x12;
-      uVar9 = 4;
-      uVar2 = DAT_84ae7988;
-    }
-    else {
-      iVar6 = 0x11;
-      uVar9 = 2;
-      uVar2 = DAT_84ae798a;
-    }
-    *(uint *)(iVar7 + 0x2b58) = (uint)uVar2;
-    *(uint *)(iVar7 + 0x2b5c) = (uint)uVar2;
-    *(undefined4 *)(iVar7 + 0x2b50) = 0;
-    *(uint *)(iVar7 + 0x2b54) = uVar2 * uVar3;
-    *(undefined4 *)(iVar7 + 0x2b4c) = (&DAT_84c75a80)[iVar6 * 5];
-    *(int *)(iVar7 + 0x2cb8) = iVar6;
-    dVar10 = 0.0;
-    if (*(char *)(DAT_84a7d4e4 + 0x10) == '\0') {
-      fVar4 = (float)((longlong)(int)uVar9 * (longlong)(int)(uint)uVar2);
-      fVar1 = *(float *)(DAT_84a7d4e0 + 0x10);
-      *(float *)(iVar7 + 0x2cbc) = fVar1 / (float)uVar2;
-      *(float *)(iVar7 + 0x2cc4) = (fVar1 * 2.0) / (float)uVar2;
-      *(float *)(iVar7 + 0x2cc8) = (fVar1 * -1.0) / fVar4;
-      *(float *)(iVar7 + 0x2cc0) = (fVar1 * 2.0) / fVar4;
-    }
-    else {
-      *(undefined4 *)(iVar7 + 0x2cbc) = 0;
-      *(undefined4 *)(iVar7 + 0x2cc0) = 0;
-      *(undefined4 *)(iVar7 + 0x2cc4) = 0;
-      *(undefined4 *)(iVar7 + 0x2cc8) = 0;
-    }
-    iVar6 = R_IsPrimaryLight(param_3);
-    if (iVar6 == 0) {
-      dVar10 = (double)DAT_84cd562c;
-    }
-    R_SetViewParmsForLight(dVar10,param_2,iVar7 + 0x2b60);
-    R_GetSpotShadowLookupMatrix(iVar7 + 0x2b60,uVar3,uVar9,iVar7 + 0x2b00);
-    *(uint *)(iVar7 + 0x2b48) = uVar9;
-    iVar6 = uVar3 * 0x1f8 + iVar5 + 0x39b8;
-    *(float *)(iVar7 + 0x2b44) = (1.0 / (float)uVar9) * (float)uVar3;
-    R_InitDrawList(iVar6,0,0xffffffff8225f374);
-    iVar7 = R_IsPrimaryLight(param_3);
-    if (iVar7 == 0) {
-      if (*(int *)(DAT_84b4ba34 + 0x26d0) != 0) {
-        if (*(int *)(DAT_84b4ba34 + 0x26d0) != 1) {
-                    /* WARNING: Subroutine does not return */
-          MyAssertHandler(0xffffffff8225f1e8,0x220,0,0xffffffff82000c0c,0xffffffff822523a8);
-        }
-        if (*(int *)(DAT_84b4ba34 + 0x26cc) != 0) {
-                    /* WARNING: Subroutine does not return */
-          MyAssertHandler(0xffffffff8225f1e8,0x222,0,0xffffffff82000c0c,0xffffffff8225f338);
-        }
-        *(int *)(DAT_84b4ba34 + 0x26cc) = iVar6;
-      }
-    }
-    else {
-      R_AddSpotShadowModelEntities(*(undefined4 *)(iVar5 + 0xca0),param_3,param_2);
-    }
-    return;
+  if (DAT_84ae798a == 0) {
+    MyAssertHandler(0xffffffff8225f1e8,0x1a3,0,0xffffffff82000c0c,0xffffffff8225d774);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff8225f1e8,0x1a3,0,0xffffffff82000c0c,0xffffffff8225d774);
+  uVar3 = *(uint *)(DAT_84b4ba34 + 0x2af0);
+  if (3 < uVar3) {
+    MyAssertHandler(0xffffffff8225f1e8,0x1a6,0,0xffffffff8225f380,uVar3,4);
+  }
+  *(int *)(DAT_84b4ba34 + 0x2af0) = *(int *)(DAT_84b4ba34 + 0x2af0) + 1;
+  *(uint *)(pcVar8 + 0x44) = uVar3;
+  iVar7 = uVar3 * 0x1d0 + DAT_84b4ba34;
+  if ((param_3 & 0xffffffff) != (param_3 & 0xff)) {
+    truncate_cast_assert(param_3);
+  }
+  *(float *)(iVar7 + 0x2b40) = (float)dVar10;
+  *(char *)(iVar7 + 0x2cb0) = (char)param_3;
+  *(char **)(iVar7 + 0x2cb4) = pcVar8;
+  if ((DAT_84aed3bc == 0) || (1 < uVar3)) {
+    iVar6 = 0x12;
+    uVar9 = 4;
+    uVar2 = DAT_84ae7988;
+  }
+  else {
+    iVar6 = 0x11;
+    uVar9 = 2;
+    uVar2 = DAT_84ae798a;
+  }
+  *(uint *)(iVar7 + 0x2b58) = (uint)uVar2;
+  *(uint *)(iVar7 + 0x2b5c) = (uint)uVar2;
+  *(undefined4 *)(iVar7 + 0x2b50) = 0;
+  *(uint *)(iVar7 + 0x2b54) = uVar2 * uVar3;
+  *(undefined4 *)(iVar7 + 0x2b4c) = (&DAT_84c75a80)[iVar6 * 5];
+  *(int *)(iVar7 + 0x2cb8) = iVar6;
+  dVar10 = 0.0;
+  if (*(char *)(DAT_84a7d4e4 + 0x10) == '\0') {
+    fVar4 = (float)((longlong)(int)uVar9 * (longlong)(int)(uint)uVar2);
+    fVar1 = *(float *)(DAT_84a7d4e0 + 0x10);
+    *(float *)(iVar7 + 0x2cbc) = fVar1 / (float)uVar2;
+    *(float *)(iVar7 + 0x2cc4) = (fVar1 * 2.0) / (float)uVar2;
+    *(float *)(iVar7 + 0x2cc8) = (fVar1 * -1.0) / fVar4;
+    *(float *)(iVar7 + 0x2cc0) = (fVar1 * 2.0) / fVar4;
+  }
+  else {
+    *(undefined4 *)(iVar7 + 0x2cbc) = 0;
+    *(undefined4 *)(iVar7 + 0x2cc0) = 0;
+    *(undefined4 *)(iVar7 + 0x2cc4) = 0;
+    *(undefined4 *)(iVar7 + 0x2cc8) = 0;
+  }
+  iVar6 = R_IsPrimaryLight(param_3);
+  if (iVar6 == 0) {
+    dVar10 = (double)DAT_84cd562c;
+  }
+  R_SetViewParmsForLight(dVar10,param_2,iVar7 + 0x2b60);
+  R_GetSpotShadowLookupMatrix(iVar7 + 0x2b60,uVar3,uVar9,iVar7 + 0x2b00);
+  *(uint *)(iVar7 + 0x2b48) = uVar9;
+  iVar6 = uVar3 * 0x1f8 + iVar5 + 0x39b8;
+  *(float *)(iVar7 + 0x2b44) = (1.0 / (float)uVar9) * (float)uVar3;
+  R_InitDrawList(iVar6,0,0xffffffff8225f374);
+  iVar7 = R_IsPrimaryLight(param_3);
+  if (iVar7 == 0) {
+    if (*(int *)(DAT_84b4ba34 + 0x26d0) != 0) {
+      if (*(int *)(DAT_84b4ba34 + 0x26d0) != 1) {
+        MyAssertHandler(0xffffffff8225f1e8,0x220,0,0xffffffff82000c0c,0xffffffff822523a8);
+      }
+      if (*(int *)(DAT_84b4ba34 + 0x26cc) != 0) {
+        MyAssertHandler(0xffffffff8225f1e8,0x222,0,0xffffffff82000c0c,0xffffffff8225f338);
+      }
+      *(int *)(DAT_84b4ba34 + 0x26cc) = iVar6;
+    }
+  }
+  else {
+    R_AddSpotShadowModelEntities(*(undefined4 *)(iVar5 + 0xca0),param_3,param_2);
+  }
+  return;
 }
 
 
 // 082AC44A0  R_GenerateSortedPrimarySpotShadowDrawSurfs  (gfx_d3d/r_spotshadow.cpp:554)
 
-void R_GenerateSortedPrimarySpotShadowDrawSurfs(void)
+void R_GenerateSortedPrimarySpotShadowDrawSurfs
+               (undefined8 param_1,undefined8 param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined8 uVar1;
+  
+  uVar1 = FUN_82c7e528();
+  if ((ulonglong)*(uint *)(DAT_84aefcf4 + 0x24) <= (param_3 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff8225f1e8,0x22b,0,0xffffffff8225f258,param_3);
+  }
+  Sys_ProfBeginNamedEvent(0xffffffffffffffff,0xffffffff8225ceec);
+  R_AddAllBspDrawSurfacesSpotShadow(uVar1,param_2,param_3);
+  Sys_ProfEndNamedEvent();
+  Sys_ProfBeginNamedEvent(0xffffffffffffffff,0xffffffff8225f23c);
+  R_AddAllStaticModelSurfacesSpotShadow(uVar1,param_2,param_3);
+  Sys_ProfEndNamedEvent();
+  Sys_ProfBeginNamedEvent(0xffffffffffffffff,0xffffffff8225cfd4);
+  R_AddAllSceneEntSurfacesSpotShadow(param_2,param_3);
+  Sys_ProfEndNamedEvent();
+  return;
 }
 
 
@@ -180,8 +455,87 @@ void R_GenerateSortedPrimarySpotShadowDrawSurfs(void)
 void R_EmitSpotShadowMapSurfs(void)
 
 {
-  FUN_82c7e50c();
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  undefined4 *puVar2;
+  int iVar3;
+  int iVar4;
+  undefined8 in_r8;
+  undefined8 in_r9;
+  undefined4 *puVar5;
+  ulonglong uVar6;
+  int iVar7;
+  undefined4 *puVar8;
+  
+  iVar4 = FUN_82c7e50c();
   Sys_ProfBeginNamedEvent(0xffffffffffffffff,0xffffffff8225f3dc);
+  if (DAT_84b4ba34 == 0) {
+    MyAssertHandler(0xffffffff8225f1e8,0x25c,0,0xffffffff82000c0c,0xffffffff82007584);
+  }
+  uVar6 = 0;
+  if (*(int *)(DAT_84b4ba34 + 0x2af0) != 0) {
+    iVar7 = 0;
+    puVar8 = (undefined4 *)(iVar4 + 0x3a18);
+    puVar5 = &DAT_84cd5544;
+    do {
+      Profile_Begin(0x47);
+      iVar3 = DAT_84b4ba34;
+      puVar8[-4] = 1;
+      puVar8[-3] = iVar4;
+      iVar1 = *(int *)(iVar7 + iVar3 + 0x2cb4);
+      puVar8[-2] = *(undefined4 *)(iVar1 + 0x28);
+      puVar8[-1] = *(undefined4 *)(iVar1 + 0x2c);
+      *puVar8 = *(undefined4 *)(iVar1 + 0x30);
+      if (puVar8[2] != 0) {
+        MyAssertHandler(0xffffffff8225f1e8,0x269,0,0xffffffff82000c0c,0xffffffff8225f3c4,in_r8,in_r9
+                        ,iVar7 + iVar3 + 0x2b00);
+      }
+      puVar2 = puVar5 + 0xc;
+      puVar5 = puVar5 + 1;
+      R_EmitDrawSurfListAndAddDrawCommands(*puVar2,*puVar5,puVar8 + -0x18,0);
+      R_DrawSurfs_SetupIteratorList_PrimarySortKey(puVar8 + -0x18,puVar8 + 6);
+      R_AddDrawCall(iVar4,uVar6 + 0x16,0x20);
+      Profile_EndInternal(0);
+      uVar6 = uVar6 + 1;
+      iVar7 = iVar7 + 0x1d0;
+      puVar8 = puVar8 + 0x7e;
+    } while ((uVar6 & 0xffffffff) < (ulonglong)*(uint *)(DAT_84b4ba34 + 0x2af0));
+  }
+  Sys_ProfEndNamedEvent();
+  return;
+}
+
+
+// 082AC4EF8  R_GenerateAllSortedSpotShadowDrawSurfs  (gfx_d3d/r_spotshadow.cpp:661)
+
+void R_GenerateAllSortedSpotShadowDrawSurfs(void)
+
+{
+  undefined1 uVar1;
+  undefined8 uVar2;
+  int iVar3;
+  int iVar4;
+  ulonglong uVar5;
+  
+  uVar2 = FUN_82c7e524();
+  if (DAT_84b4ba34 == 0) {
+    MyAssertHandler(0xffffffff8225f1e8,0x299,0,0xffffffff82000c0c,0xffffffff82007584);
+  }
+  uVar5 = 0;
+  if (*(int *)(DAT_84b4ba34 + 0x2af0) != 0) {
+    iVar4 = 0;
+    iVar3 = DAT_84b4ba34;
+    do {
+      uVar1 = *(undefined1 *)(iVar3 + 0x2cb0);
+      iVar3 = R_IsPrimaryLight(uVar1);
+      if (iVar3 != 0) {
+        R_GenerateSortedPrimarySpotShadowDrawSurfs(uVar2,uVar5,uVar1);
+      }
+      iVar4 = iVar4 + 0x1d0;
+      uVar5 = uVar5 + 1;
+      iVar3 = iVar4 + DAT_84b4ba34;
+    } while ((uVar5 & 0xffffffff) < (ulonglong)*(uint *)(DAT_84b4ba34 + 0x2af0));
+  }
+  R_EmitSpotShadowMapSurfs(uVar2);
+  return;
 }
 

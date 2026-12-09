@@ -44,8 +44,97 @@ void SND_InitMemory(void)
 void XA2_InitMemory(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 uVar1;
+  longlong lVar2;
+  longlong lVar3;
+  
   FUN_82c7e52c();
+  DAT_84359680 = 1;
+  DAT_84359684 = 0;
+  uVar1 = PMem_Alloc_NoDebug(0x500000,0x800,4);
+  DAT_84359688 = (int)uVar1;
+  track_static_alloc_internal(uVar1,0x500000,0xffffffff821e37fc,0xe);
+  if (DAT_84359688 == 0) {
+    MyAssertHandler(0xffffffff821e3468,0xb8,0,0xffffffff82000c0c,0xffffffff821e37fc);
+  }
+  RtlInitializeCriticalSection(0xffffffff84355640);
+  lVar3 = 0xb;
+  lVar2 = -0x7d2010e0;
+  do {
+    XA2_PoolTierInit(lVar2);
+    lVar3 = lVar3 + -1;
+    lVar2 = lVar2 + 0x28;
+  } while (lVar3 != 0);
+  RtlInitializeCriticalSection(0xffffffff8435565c);
+  Cmd_AddCommandInternal(0xffffffff821e37e8,0xffffffff82899d10,0xffffffff8435968c);
+  return;
+}
+
+
+// 08289A370  XA2_PoolTierInit  (snd/xenon_sd_snd_driver.cpp:202)
+
+void XA2_PoolTierInit(int *param_1)
+
+{
+  int iVar1;
+  int iVar2;
+  uint uVar3;
+  
+  iVar1 = XA_AllocMain((longlong)param_1[2] * (longlong)param_1[3],0x10);
+  param_1[6] = iVar1;
+  iVar1 = XA_AllocMain(param_1[2] << 2,0x10);
+  param_1[7] = iVar1;
+  iVar1 = XA_AllocMain(param_1[2] << 1,0x10);
+  param_1[8] = iVar1;
+  uVar3 = 0;
+  if (param_1[2] != 0) {
+    iVar1 = 0;
+    do {
+      iVar2 = uVar3 * param_1[3];
+      uVar3 = uVar3 + 1;
+      *(int *)(param_1[7] + iVar1) = iVar2 + param_1[6];
+      iVar1 = iVar1 + 4;
+    } while (uVar3 < (uint)param_1[2]);
+  }
+  *param_1 = param_1[6];
+  param_1[1] = param_1[2] * param_1[3] + param_1[6];
+  return;
+}
+
+
+// 082899FA0  XA_PoolTierAlloc  (snd/xenon_sd_snd_driver.cpp:218)
+
+int XA_PoolTierAlloc(undefined8 param_1,ulonglong param_2)
+
+{
+  int iVar1;
+  int *piVar2;
+  int iVar3;
+  uint uVar4;
+  ulonglong uVar5;
+  
+  piVar2 = (int *)FUN_82c7e524();
+  iVar3 = 0;
+  if ((uint)piVar2[5] < (uint)piVar2[2]) {
+    iVar1 = piVar2[5] * 4;
+    iVar3 = *(int *)(iVar1 + piVar2[7]);
+    *(undefined4 *)(iVar1 + piVar2[7]) = 0;
+    uVar5 = (ulonglong)(uint)(iVar3 - *piVar2) / (ulonglong)(uint)piVar2[3];
+    trapWord(6,(ulonglong)(uint)piVar2[3],0);
+    if ((uint)piVar2[2] < uVar5) {
+      MyAssertHandler(0xffffffff821e3468,0xe6,0,0xffffffff82000c0c,0xffffffff821e3740);
+    }
+    if ((param_2 & 0xffffffff) != (param_2 & 0xffff)) {
+      truncate_cast_assert(param_2);
+    }
+    *(short *)((int)(uVar5 << 1) + piVar2[8]) = (short)param_2;
+    uVar4 = piVar2[5] + 1;
+    piVar2[5] = uVar4;
+    if ((uint)piVar2[9] < uVar4) {
+      piVar2[9] = uVar4;
+    }
+  }
+  return iVar3;
 }
 
 
@@ -61,23 +150,125 @@ undefined8 XA_PoolTierOwns(uint *param_1,uint param_2)
 }
 
 
-// 082899A00  XA_PoolMemSize  (snd/xenon_sd_snd_driver.cpp:282)
+// 082899948  XA_PoolTierFree  (snd/xenon_sd_snd_driver.cpp:255)
 
-void XA_PoolMemSize(void)
+undefined8 XA_PoolTierFree(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  uint *puVar1;
+  uint uVar2;
+  
+  puVar1 = (uint *)FUN_82c7e52c();
+  if (((ulonglong)*puVar1 <= (param_2 & 0xffffffff)) &&
+     ((param_2 & 0xffffffff) < (ulonglong)puVar1[1])) {
+    if (puVar1[5] == 0) {
+      MyAssertHandler(0xffffffff821e3468,0x105,0,0xffffffff82000c0c,0xffffffff821e34c0);
+    }
+    if (puVar1[5] != 0) {
+      uVar2 = puVar1[5] - 1;
+      puVar1[5] = uVar2;
+      *(int *)(uVar2 * 4 + puVar1[7]) = (int)param_2;
+      trapWord(6,(ulonglong)puVar1[3],0);
+      *(undefined2 *)
+       ((int)((param_2 - *puVar1 & 0xffffffff) / (ulonglong)puVar1[3] << 1) + puVar1[8]) = 0;
+      return 1;
+    }
+  }
+  return 0;
+}
+
+
+// 082899A00  XA_PoolMemSize  (snd/xenon_sd_snd_driver.cpp:282)
+
+ulonglong XA_PoolMemSize(undefined8 param_1,ulonglong param_2)
+
+{
+  uint *puVar1;
+  ulonglong uVar2;
+  ulonglong uVar3;
+  
+  puVar1 = (uint *)FUN_82c7e528();
+  uVar3 = 0xffffffffffffffff;
+  RtlEnterCriticalSection(0xffffffff84355640);
+  if (((ulonglong)*puVar1 <= (param_2 & 0xffffffff)) &&
+     ((param_2 & 0xffffffff) < (ulonglong)puVar1[1])) {
+    trapWord(6,(ulonglong)puVar1[3],0);
+    uVar2 = (ulonglong)
+            *(ushort *)
+             ((int)((param_2 - *puVar1 & 0xffffffff) / (ulonglong)puVar1[3] << 1) + puVar1[8]);
+    if (uVar2 != 0) {
+      uVar3 = uVar2;
+    }
+  }
+  RtlLeaveCriticalSection(0xffffffff84355640);
+  return uVar3;
+}
+
+
+// 08289A438  XA_PoolAlloc  (snd/xenon_sd_snd_driver.cpp:306)
+
+ulonglong XA_PoolAlloc(undefined8 param_1,ulonglong param_2)
+
+{
+  ulonglong uVar1;
+  ulonglong uVar2;
+  uint uVar3;
+  undefined4 *puVar4;
+  
+  uVar1 = FUN_82c7e520();
+  if (0x10 < (param_2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff821e3468,0x135,0,0xffffffff82000c0c,0xffffffff821e37c4);
+  }
+  RtlEnterCriticalSection(0xffffffff84355640);
+  uVar3 = 0;
+  puVar4 = &DAT_82dfef20;
+  while (((ulonglong)(uint)puVar4[4] < (uVar1 & 0xffffffff) ||
+         (uVar2 = XA_PoolTierAlloc(puVar4,uVar1), (uVar2 & 0xffffffff) == 0))) {
+    uVar3 = uVar3 + 0x28;
+    puVar4 = puVar4 + 10;
+    if (0x1b7 < uVar3) {
+      RtlLeaveCriticalSection(0xffffffff84355640);
+      uVar1 = XA_AllocMain(uVar1,param_2);
+      return uVar1;
+    }
+  }
+  RtlLeaveCriticalSection(0xffffffff84355640);
+  return uVar2;
 }
 
 
 // 08289A068  XA_PoolFree  (snd/xenon_sd_snd_driver.cpp:338)
 
-void XA_PoolFree(void)
+undefined8 XA_PoolFree(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined8 uVar1;
+  int iVar2;
+  ulonglong uVar3;
+  longlong lVar4;
+  undefined1 auStack_60 [96];
+  
+  uVar1 = FUN_82c7e528();
+  RtlEnterCriticalSection(0xffffffff84355640);
+  uVar3 = 0;
+  lVar4 = -0x7d2010e0;
+  do {
+    iVar2 = XA_PoolTierFree(lVar4,uVar1);
+    if (iVar2 != 0) {
+      RtlLeaveCriticalSection(0xffffffff84355640);
+      return 1;
+    }
+    uVar3 = uVar3 + 0x28;
+    lVar4 = lVar4 + 0x28;
+  } while ((uVar3 & 0xffffffff) < 0x1b8);
+  RtlLeaveCriticalSection(0xffffffff84355640);
+  if (DAT_84359680 != 0) {
+    uVar1 = XA_MemSizeMain(uVar1);
+    XA_DumpMemInfo();
+    Com_sprintf(auStack_60,0x32,0xffffffff821e3764,uVar1);
+    MyAssertHandler(0xffffffff821e3468,0x169,0,auStack_60);
+  }
+  return 0;
 }
 
 
@@ -135,8 +326,8 @@ ulonglong XA_AllocMain(longlong param_1,ulonglong param_2)
   }
   XA_DumpMemInfo();
   Com_Printf(0,0xffffffff821e37ac,param_1);
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff821e3468,0x1ba,0,0xffffffff821e3784);
+  return 0;
 }
 
 
@@ -170,21 +361,83 @@ ulonglong XA_MemSizeMain(uint param_1)
 
 // 082899AF0  XA_TrackAlloc  (snd/xenon_sd_snd_driver.cpp:480)
 
-void XA_TrackAlloc(void)
+void XA_TrackAlloc(undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  int *piVar2;
+  int *piVar3;
+  
+  iVar1 = FUN_82c7e52c();
+  piVar3 = &DAT_84355678;
+  RtlEnterCriticalSection(0xffffffff8435565c);
+  piVar2 = piVar3;
+  if (iVar1 == 0) {
+    DAT_8435967c = DAT_8435967c + param_2;
+    if (DAT_84359678 < DAT_8435967c) {
+      DAT_84359678 = DAT_8435967c;
+    }
+  }
+  else {
+    MyAssertHandler(0xffffffff821e3468,0x1e4,0,0xffffffff821e3530);
+  }
+  while ((*piVar2 != param_2 || (piVar2[3] != iVar1))) {
+    piVar2 = piVar2 + 4;
+    if (-0x7bca6989 < (int)piVar2) {
+      do {
+        if (*piVar3 == 0) {
+          *piVar3 = param_2;
+          piVar3[3] = iVar1;
+          piVar3[1] = 1;
+          piVar3[2] = 1;
+          RtlLeaveCriticalSection(0xffffffff8435565c);
+          return;
+        }
+        piVar3 = piVar3 + 4;
+      } while ((int)piVar3 < -0x7bca6988);
+      RtlLeaveCriticalSection(0xffffffff8435565c);
+      Com_PrintWarning(0,0xffffffff821e34d8);
+      return;
+    }
+  }
+  iVar1 = piVar2[1] + 1;
+  piVar2[1] = iVar1;
+  if (piVar2[2] < iVar1) {
+    piVar2[2] = iVar1;
+  }
+  RtlLeaveCriticalSection(0xffffffff8435565c);
+  return;
 }
 
 
 // 082899C18  XA_TrackFree  (snd/xenon_sd_snd_driver.cpp:533)
 
-void XA_TrackFree(void)
+void XA_TrackFree(undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  int *piVar2;
+  
+  iVar1 = FUN_82c7e528();
+  piVar2 = &DAT_84355678;
+  RtlEnterCriticalSection(0xffffffff8435565c);
+  if (iVar1 == 0) {
+    DAT_8435967c = DAT_8435967c - param_2;
+  }
+  else {
+    MyAssertHandler(0xffffffff821e3468,0x219,0,0xffffffff821e3530);
+  }
+  while ((*piVar2 != param_2 || (piVar2[3] != iVar1))) {
+    piVar2 = piVar2 + 4;
+    if (-0x7bca6989 < (int)piVar2) {
+      RtlLeaveCriticalSection(0xffffffff8435565c);
+      MyAssertHandler(0xffffffff821e3468,0x22d,0,0xffffffff821e3548);
+      return;
+    }
+  }
+  piVar2[1] = piVar2[1] + -1;
+  RtlLeaveCriticalSection(0xffffffff8435565c);
+  return;
 }
 
 
@@ -208,32 +461,120 @@ undefined8 AllocBucketCompare(int *param_1,int *param_2)
 void XA_DumpMemInfo(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  undefined4 *puVar2;
+  undefined4 *puVar3;
+  undefined4 *puVar4;
+  undefined4 *puVar5;
+  longlong lVar6;
+  longlong lVar7;
+  int *piVar8;
+  undefined4 *puVar9;
+  
   FUN_82c7e524();
+  lVar6 = 0;
+  RtlEnterCriticalSection(0xffffffff8435565c);
+  qsort(&DAT_84355678,0x400,0x10,AllocBucketCompare);
+  Com_Printf(0,0xffffffff821e3714);
+  piVar8 = &DAT_8435567c;
+  do {
+    iVar1 = piVar8[-1];
+    if (iVar1 != 0) {
+      if (piVar8[2] == 0) {
+        Com_Printf(0,0xffffffff821e36f4,iVar1,*piVar8,piVar8[1]);
+        lVar6 = (longlong)piVar8[-1] * (longlong)*piVar8 + lVar6;
+      }
+      else {
+        Com_Printf(0,0xffffffff821e3700,iVar1,*piVar8,piVar8[1]);
+      }
+    }
+    piVar8 = piVar8 + 4;
+  } while ((int)piVar8 < -0x7bca6984);
+  Com_Printf(0,0xffffffff821e36bc);
+  lVar7 = 0xb;
+  puVar9 = (undefined4 *)0x82dfef00;
+  do {
+    puVar2 = puVar9 + 0xc;
+    puVar3 = puVar9 + 0xb;
+    puVar4 = puVar9 + 0xd;
+    puVar5 = puVar9 + 0x11;
+    puVar9 = puVar9 + 10;
+    Com_Printf(0,0xffffffff821e36ac,*puVar2,*puVar3,*puVar4,*puVar5,*puVar9);
+    lVar7 = lVar7 + -1;
+  } while (lVar7 != 0);
+  Com_Printf(0,0xffffffff821e3648,lVar6,DAT_84359684,0x500000 - (ulonglong)DAT_84359684,DAT_84359678
+            );
+  Com_Printf(0,0xffffffff821e3600,DAT_84359684,0x500000,DAT_84359678);
+  Com_Printf(0,0xffffffff820173ec);
+  Com_Printf(0,0xffffffff821e35dc,(double)((float)(longlong)DAT_84359678 * 1.9073487e-07));
+  Com_Printf(0,0xffffffff821e35b0,
+             (double)(float)((double)(longlong)DAT_84359678 / (double)(longlong)(int)DAT_84359684));
+  Com_Printf(0,0xffffffff821e3590,0x500000 - (ulonglong)DAT_84359684,0x500000);
+  Com_Printf(0,0xffffffff820173ec);
+  RtlLeaveCriticalSection(0xffffffff8435565c);
+  return;
 }
 
 
 // 08289A4F8  XA_XMemAlloc  (snd/xenon_sd_snd_driver.cpp:642)
 
-void XA_XMemAlloc(void)
+ulonglong XA_XMemAlloc(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined8 uVar1;
+  ulonglong uVar2;
+  
+  uVar1 = FUN_82c7e52c();
+  if ((param_2 & 0x80000000) == 0x80000000) {
+    XA_TrackAlloc(1,uVar1);
+    MyAssertHandler(0xffffffff821e3468,0x28e,0,0xffffffff821e3530);
+    uVar2 = 0;
+  }
+  else {
+    XA_TrackAlloc(0,uVar1);
+    uVar2 = XA_PoolAlloc(uVar1,1 << ((byte)(param_2 >> 0x18) & 0xf));
+    if (((uVar2 & 0xffffffff) != 0) && ((param_2 & 0x40000000) != 0)) {
+      Com_Memset(uVar2,0,uVar1);
+    }
+  }
+  return uVar2;
+}
+
+
+// 08289A2C0  XA_XMemFree  (snd/xenon_sd_snd_driver.cpp:677)
+
+void XA_XMemFree(undefined8 param_1,ulonglong param_2)
+
+{
+  undefined8 uVar1;
+  
+  if ((param_2 & 0x80000000) == 0x80000000) {
+    MyAssertHandler(0xffffffff821e3468,0x2c9,0,0xffffffff821e3530);
+    XA_TrackFree(1,0);
+    MyAssertHandler(0xffffffff821e3468,0x2b2,0,0xffffffff821e3530);
+  }
+  else {
+    uVar1 = XA_MemSizeMain(param_1);
+    XA_TrackFree(0,uVar1);
+    XA_PoolFree(param_1);
+  }
+  return;
 }
 
 
 // 082899F38  XA_XMemSize  (snd/xenon_sd_snd_driver.cpp:707)
 
-void XA_XMemSize(undefined8 param_1,ulonglong param_2)
+undefined8 XA_XMemSize(undefined8 param_1,ulonglong param_2)
 
 {
+  undefined8 uVar1;
+  
   if ((param_2 & 0x80000000) == 0x80000000) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821e3468,0x2c9,0,0xffffffff821e3530);
+    return 0;
   }
-  XA_MemSizeMain();
-  return;
+  uVar1 = XA_MemSizeMain();
+  return uVar1;
 }
 
 

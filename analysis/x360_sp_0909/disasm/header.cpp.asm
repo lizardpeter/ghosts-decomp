@@ -149,26 +149,194 @@ LAB_829f19cc:
 ; 0829F19D8  XGSetTextureHeader  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/xgraphics/misc/header.cpp:607)
   0829F19D8  7D8802A6             mfspr r12,LR
   0829F19DC  4809B5F9             bl 0x82a8cfd4
+  0829F19E0  9421FF40             stwu r1,-0xc0(r1)
+  0829F19E4  7D2B4B78             or r11,r9,r9
+  0829F19E8  8121012C             lwz r9,0x12c(r1)
+  0829F19EC  83E10124             lwz r31,0x124(r1)
+  0829F19F0  7CE83B78             or r8,r7,r7
+  0829F19F4  83C1011C             lwz r30,0x11c(r1)
+  0829F19F8  7CC73378             or r7,r6,r6
+  0829F19FC  83A10114             lwz r29,0x114(r1)
+  0829F1A00  7CA62B78             or r6,r5,r5
+  0829F1A04  91410064             stw r10,0x64(r1)
+  0829F1A08  3B800003             li r28,0x3
+  0829F1A0C  9121008C             stw r9,0x8c(r1)
+  0829F1A10  3B600000             li r27,0x0
+  0829F1A14  39400000             li r10,0x0
+  0829F1A18  93E10084             stw r31,0x84(r1)
+  0829F1A1C  39200002             li r9,0x2
+  0829F1A20  93C1007C             stw r30,0x7c(r1)
+  0829F1A24  38A00001             li r5,0x1
+  0829F1A28  93810074             stw r28,0x74(r1)
+  0829F1A2C  93A1006C             stw r29,0x6c(r1)
+  0829F1A30  9161005C             stw r11,0x5c(r1)
+  0829F1A34  93610054             stw r27,0x54(r1)
+  0829F1A38  4BFFFD99             bl 0x829f17d0
+  0829F1A3C  382100C0             addi r1,r1,0xc0
+  0829F1A40  4809B5E4             b 0x82a8d024
 
 ; 0829F1A48  XGSetLineTextureHeader  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/xgraphics/misc/header.cpp:681)
   0829F1A48  7D8802A6             mfspr r12,LR
   0829F1A4C  4809B591             bl 0x82a8cfdc
+  0829F1A50  9421FF50             stwu r1,-0xb0(r1)
+  0829F1A54  7D1F4378             or r31,r8,r8
+  0829F1A58  83C1010C             lwz r30,0x10c(r1)
+  0829F1A5C  7CC83378             or r8,r6,r6
+  0829F1A60  83A10104             lwz r29,0x104(r1)
+  0829F1A64  7C862378             or r6,r4,r4
+  0829F1A68  9141007C             stw r10,0x7c(r1)
+  0829F1A6C  38800014             li r4,0x14
+  0829F1A70  91210064             stw r9,0x64(r1)
+  0829F1A74  39600000             li r11,0x0
+  0829F1A78  93E1005C             stw r31,0x5c(r1)
+  0829F1A7C  7CA72B78             or r7,r5,r5
+  0829F1A80  90810074             stw r4,0x74(r1)
+  0829F1A84  39400000             li r10,0x0
+  0829F1A88  93C1008C             stw r30,0x8c(r1)
+  0829F1A8C  39200000             li r9,0x0
+  0829F1A90  93A10084             stw r29,0x84(r1)
+  0829F1A94  38A00001             li r5,0x1
+  0829F1A98  9161006C             stw r11,0x6c(r1)
+  0829F1A9C  38800001             li r4,0x1
+  0829F1AA0  91610054             stw r11,0x54(r1)
+  0829F1AA4  4BFFFD2D             bl 0x829f17d0
+  0829F1AA8  382100B0             addi r1,r1,0xb0
+  0829F1AAC  4809B580             b 0x82a8d02c
 
 ; 0829F1AB0  XGSetCubeTextureHeader  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/xgraphics/misc/header.cpp:731)
   0829F1AB0  7D8802A6             mfspr r12,LR
   0829F1AB4  4809B525             bl 0x82a8cfd8
+  0829F1AB8  9421FF40             stwu r1,-0xc0(r1)
+  0829F1ABC  7CA72B78             or r7,r5,r5
+  0829F1AC0  83A1011C             lwz r29,0x11c(r1)
+  0829F1AC4  83810114             lwz r28,0x114(r1)
+  0829F1AC8  38A00012             li r5,0x12
+  0829F1ACC  7C9F2378             or r31,r4,r4
+  0829F1AD0  9141007C             stw r10,0x7c(r1)
+  0829F1AD4  7D1E4378             or r30,r8,r8
+  0829F1AD8  91210064             stw r9,0x64(r1)
+  0829F1ADC  39600000             li r11,0x0
+  0829F1AE0  90A10074             stw r5,0x74(r1)
+  0829F1AE4  7CC83378             or r8,r6,r6
+  0829F1AE8  93C1005C             stw r30,0x5c(r1)
+  0829F1AEC  7C641B78             or r4,r3,r3
+  0829F1AF0  93A1008C             stw r29,0x8c(r1)
+  0829F1AF4  39400000             li r10,0x0
+  0829F1AF8  93810084             stw r28,0x84(r1)
+  0829F1AFC  39200002             li r9,0x2
+  0829F1B00  9161006C             stw r11,0x6c(r1)
+  0829F1B04  7FE6FB78             or r6,r31,r31
+  0829F1B08  91610054             stw r11,0x54(r1)
+  0829F1B0C  38A00006             li r5,0x6
+  0829F1B10  4BFFFCC1             bl 0x829f17d0
+  0829F1B14  382100C0             addi r1,r1,0xc0
+  0829F1B18  4809B510             b 0x82a8d028
 
 ; 0829F1B20  XGSetVolumeTextureHeader  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/xgraphics/misc/header.cpp:881)
   0829F1B20  7D8802A6             mfspr r12,LR
   0829F1B24  4809B4AD             bl 0x82a8cfd0
+  0829F1B28  9421FF30             stwu r1,-0xd0(r1)
+  0829F1B2C  83C1013C             lwz r30,0x13c(r1)
+  0829F1B30  7D5F5378             or r31,r10,r10
+  0829F1B34  83A10134             lwz r29,0x134(r1)
+  0829F1B38  39600000             li r11,0x0
+  0829F1B3C  8361012C             lwz r27,0x12c(r1)
+  0829F1B40  3B800011             li r28,0x11
+  0829F1B44  83410124             lwz r26,0x124(r1)
+  0829F1B48  39400000             li r10,0x0
+  0829F1B4C  39200002             li r9,0x2
+  0829F1B50  93810074             stw r28,0x74(r1)
+  0829F1B54  93C1008C             stw r30,0x8c(r1)
+  0829F1B58  93A10084             stw r29,0x84(r1)
+  0829F1B5C  9361007C             stw r27,0x7c(r1)
+  0829F1B60  9161006C             stw r11,0x6c(r1)
+  0829F1B64  93410064             stw r26,0x64(r1)
+  0829F1B68  93E1005C             stw r31,0x5c(r1)
+  0829F1B6C  91610054             stw r11,0x54(r1)
+  0829F1B70  4BFFFC61             bl 0x829f17d0
+  0829F1B74  382100D0             addi r1,r1,0xd0
+  0829F1B78  4809B4A8             b 0x82a8d020
 
 ; 0829F16A8  XGSetVertexBufferHeader  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/xgraphics/misc/header.cpp:918)
   0829F16A8  7D8802A6             mfspr r12,LR
   0829F16AC  4809B92D             bl 0x82a8cfd8
+  0829F16B0  9421FF80             stwu r1,-0x80(r1)
+  0829F16B4  7C7D1B78             or r29,r3,r3
+  0829F16B8  7C9E2378             or r30,r4,r4
+  0829F16BC  38A00020             li r5,0x20
+  0829F16C0  38800000             li r4,0x0
+  0829F16C4  7CE33B78             or r3,r7,r7
+  0829F16C8  7CDC3378             or r28,r6,r6
+  0829F16CC  7CFF3B78             or r31,r7,r7
+  0829F16D0  4809BDD1             bl 0x82a8d4a0
+  0829F16D4  39600001             li r11,0x1
+  0829F16D8  57CA077B             rlwinm. r10,r30,0x0,0x1d,0x1d
+  0829F16DC  917F0000             stw r11,0x0(r31)
+  0829F16E0  41820010             beq 0x829f16f0
+  0829F16E4  3D400020             lis r10,0x20
+  0829F16E8  614A0001             ori r10,r10,0x1
+  0829F16EC  915F0000             stw r10,0x0(r31)
+LAB_829f16f0:
+  0829F16F0  57CA05AD             rlwinm. r10,r30,0x0,0x16,0x16
+  0829F16F4  41820010             beq 0x829f1704
+  0829F16F8  815F0000             lwz r10,0x0(r31)
+  0829F16FC  654A0040             oris r10,r10,0x40
+  0829F1700  915F0000             stw r10,0x0(r31)
+LAB_829f1704:
+  0829F1704  815F001C             lwz r10,0x1c(r31)
+  0829F1708  57A901BA             rlwinm r9,r29,0x0,0x6,0x1d
+  0829F170C  917F0004             stw r11,0x4(r31)
+  0829F1710  3D00FFFF             lis r8,-0x1
+  0829F1714  554B0108             rlwinm r11,r10,0x0,0x4,0x4
+  0829F1718  638A0003             ori r10,r28,0x3
+  0829F171C  911F0014             stw r8,0x14(r31)
+  0829F1720  7D2B5B78             or r11,r9,r11
+  0829F1724  915F0018             stw r10,0x18(r31)
+  0829F1728  656B1000             oris r11,r11,0x1000
+  0829F172C  616B0002             ori r11,r11,0x2
+  0829F1730  917F001C             stw r11,0x1c(r31)
+  0829F1734  38210080             addi r1,r1,0x80
+  0829F1738  4809B8F0             b 0x82a8d028
 
 ; 0829F1740  XGSetIndexBufferHeader  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/xgraphics/misc/header.cpp:968)
   0829F1740  7D8802A6             mfspr r12,LR
   0829F1744  4809B891             bl 0x82a8cfd4
+  0829F1748  9421FF80             stwu r1,-0x80(r1)
+  0829F174C  7C7B1B78             or r27,r3,r3
+  0829F1750  7C9E2378             or r30,r4,r4
+  0829F1754  7CBD2B78             or r29,r5,r5
+  0829F1758  38A00020             li r5,0x20
+  0829F175C  38800000             li r4,0x0
+  0829F1760  7D034378             or r3,r8,r8
+  0829F1764  7CFC3B78             or r28,r7,r7
+  0829F1768  7D1F4378             or r31,r8,r8
+  0829F176C  4809BD35             bl 0x82a8d4a0
+  0829F1770  39600001             li r11,0x1
+  0829F1774  937F001C             stw r27,0x1c(r31)
+  0829F1778  39400002             li r10,0x2
+  0829F177C  57C9077B             rlwinm. r9,r30,0x0,0x1d,0x1d
+  0829F1780  917F0004             stw r11,0x4(r31)
+  0829F1784  915F0000             stw r10,0x0(r31)
+  0829F1788  41820010             beq 0x829f1798
+  0829F178C  3D600020             lis r11,0x20
+  0829F1790  616B0002             ori r11,r11,0x2
+  0829F1794  917F0000             stw r11,0x0(r31)
+LAB_829f1798:
+  0829F1798  57CB05AD             rlwinm. r11,r30,0x0,0x16,0x16
+  0829F179C  41820010             beq 0x829f17ac
+  0829F17A0  817F0000             lwz r11,0x0(r31)
+  0829F17A4  656B0040             oris r11,r11,0x40
+  0829F17A8  917F0000             stw r11,0x0(r31)
+LAB_829f17ac:
+  0829F17AC  817F0000             lwz r11,0x0(r31)
+  0829F17B0  57AAE804             rlwinm r10,r29,0x1d,0x0,0x2
+  0829F17B4  3D20FFFF             lis r9,-0x1
+  0829F17B8  939F0018             stw r28,0x18(r31)
+  0829F17BC  7D4B5B78             or r11,r10,r11
+  0829F17C0  913F0014             stw r9,0x14(r31)
+  0829F17C4  917F0000             stw r11,0x0(r31)
+  0829F17C8  38210080             addi r1,r1,0x80
+  0829F17CC  4809B858             b 0x82a8d024
 
 ; 0829F1BE8  XGOffsetResourceAddress  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/xgraphics/misc/header.cpp:1188)
   0829F1BE8  7D8802A6             mfspr r12,LR

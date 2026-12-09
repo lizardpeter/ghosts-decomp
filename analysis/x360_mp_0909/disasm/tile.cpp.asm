@@ -40,6 +40,93 @@ LAB_82bc179c:
 ; 082BC17B8  D3D::ConfigureForOnePassZPass  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/tile.cpp:62)
   082BC17B8  7D8802A6             mfspr r12,LR
   082BC17BC  480BCD6D             bl 0x82c7e528
+  082BC17C0  9421FF80             stwu r1,-0x80(r1)
+  082BC17C4  7C7F1B78             or r31,r3,r3
+  082BC17C8  7C9C2378             or r28,r4,r4
+  082BC17CC  7CBE2B78             or r30,r5,r5
+  082BC17D0  7CDD3378             or r29,r6,r6
+  082BC17D4  7DAD6B78             or r13,r13,r13
+  082BC17D8  897F2B3F             lbz r11,0x2b3f(r31)
+  082BC17DC  2F1C0000             cmpwi cr6,r28,0x0
+  082BC17E0  616B0020             ori r11,r11,0x20
+  082BC17E4  997F2B3F             stb r11,0x2b3f(r31)
+  082BC17E8  419A000C             beq cr6,0x82bc17f4
+  082BC17EC  616B0010             ori r11,r11,0x10
+  082BC17F0  997F2B3F             stb r11,0x2b3f(r31)
+LAB_82bc17f4:
+  082BC17F4  A17F2880             lhz r11,0x2880(r31)
+  082BC17F8  556B07BF             rlwinm. r11,r11,0x0,0x1e,0x1f
+  082BC17FC  4082000C             bne 0x82bc1808
+  082BC1800  38800010             li r4,0x10
+  082BC1804  48000010             b 0x82bc1814
+LAB_82bc1808:
+  082BC1808  2B0B0001             cmplwi cr6,r11,0x1
+  082BC180C  38800008             li r4,0x8
+  082BC1810  409A0010             bne cr6,0x82bc1820
+LAB_82bc1814:
+  082BC1814  39600020             li r11,0x20
+  082BC1818  38600050             li r3,0x50
+  082BC181C  4800000C             b 0x82bc1828
+LAB_82bc1820:
+  082BC1820  39600010             li r11,0x10
+  082BC1824  38600028             li r3,0x28
+LAB_82bc1828:
+  082BC1828  7D4BEA14             add r10,r11,r29
+  082BC182C  392BFFFF             subi r9,r11,0x1
+  082BC1830  394AFFFF             subi r10,r10,0x1
+  082BC1834  2B1E0000             cmplwi cr6,r30,0x0
+  082BC1838  7D454878             andc r5,r10,r9
+  082BC183C  0CCB0000             twllei r11,0x0
+  082BC1840  7CC55B96             divwu r6,r5,r11
+  082BC1844  419A0038             beq cr6,0x82bc187c
+  082BC1848  393F34AC             addi r9,r31,0x34ac
+  082BC184C  7FC903A6             mtspr CTR,r30
+  082BC1850  395F3434             addi r10,r31,0x3434
+LAB_82bc1854:
+  082BC1854  80EA0004             lwz r7,0x4(r10)
+  082BC1858  0CCB0000             twllei r11,0x0
+  082BC185C  850A0008             lwzu r8,0x8(r10)
+  082BC1860  0CC40000             twllei r4,0x0
+  082BC1864  7CE75B96             divwu r7,r7,r11
+  082BC1868  7D082396             divwu r8,r8,r4
+  082BC186C  7D0831D6             mullw r8,r8,r6
+  082BC1870  7D083A14             add r8,r8,r7
+  082BC1874  95090004             stwu r8,0x4(r9)
+  082BC1878  4200FFDC             bdnz 0x82bc1854
+LAB_82bc187c:
+  082BC187C  815F2880             lwz r10,0x2880(r31)
+  082BC1880  7D63EA14             add r11,r3,r29
+  082BC1884  90BF34EC             stw r5,0x34ec(r31)
+  082BC1888  0CC30000             twllei r3,0x0
+  082BC188C  50AA901A             rlwimi r10,r5,0x12,0x0,0xd
+  082BC1890  396BFFFF             subi r11,r11,0x1
+  082BC1894  915F2880             stw r10,0x2880(r31)
+  082BC1898  E95F0010             ld r10,0x10(r31)
+  082BC189C  7D6B1B96             divwu r11,r11,r3
+  082BC18A0  614A0100             ori r10,r10,0x100
+  082BC18A4  7D6B19D6             mullw r11,r11,r3
+  082BC18A8  F95F0010             std r10,0x10(r31)
+  082BC18AC  895F2B3F             lbz r10,0x2b3f(r31)
+  082BC18B0  917F34F0             stw r11,0x34f0(r31)
+  082BC18B4  554A06B5             rlwinm. r10,r10,0x0,0x1a,0x1a
+  082BC18B8  40820028             bne 0x82bc18e0
+  082BC18BC  817F2FFC             lwz r11,0x2ffc(r31)
+  082BC18C0  3D400004             lis r10,0x4
+  082BC18C4  556B031C             rlwinm r11,r11,0x0,0xc,0xe
+  082BC18C8  7F0B5040             cmplw cr6,r11,r10
+  082BC18CC  409A0014             bne cr6,0x82bc18e0
+  082BC18D0  E97F0028             ld r11,0x28(r31)
+  082BC18D4  3980FEFF             li r12,-0x101
+  082BC18D8  7D6B6038             and r11,r11,r12
+  082BC18DC  4800000C             b 0x82bc18e8
+LAB_82bc18e0:
+  082BC18E0  E97F0028             ld r11,0x28(r31)
+  082BC18E4  616B0100             ori r11,r11,0x100
+LAB_82bc18e8:
+  082BC18E8  F97F0028             std r11,0x28(r31)
+  082BC18EC  7DCE7378             or r14,r14,r14
+  082BC18F0  38210080             addi r1,r1,0x80
+  082BC18F4  480BCC84             b 0x82c7e578
 
 ; 082BC18F8  D3DDevice_SetPredication  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/tile.cpp:173)
   082BC18F8  7D8802A6             mfspr r12,LR

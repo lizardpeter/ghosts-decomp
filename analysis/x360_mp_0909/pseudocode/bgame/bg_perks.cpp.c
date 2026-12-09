@@ -2,11 +2,31 @@
 
 // 08243D448  BG_GetPerkCodeIndexForName  (bgame/bg_perks.cpp:116)
 
-void BG_GetPerkCodeIndexForName(void)
+ulonglong BG_GetPerkCodeIndexForName(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  ulonglong uVar1;
+  ulonglong uVar2;
+  int iVar3;
+  undefined **ppuVar4;
+  
+  uVar1 = FUN_82c7e52c();
+  if ((uVar1 & 0xffffffff) == 0) {
+    uVar2 = 0x35;
+  }
+  else {
+    uVar2 = 0;
+    ppuVar4 = &PTR_s_specialty_bulletaccuracy_82d09288;
+    do {
+      iVar3 = I_stricmp(uVar1,*ppuVar4);
+      if (iVar3 == 0) {
+        return uVar2;
+      }
+      uVar2 = uVar2 + 1;
+      ppuVar4 = ppuVar4 + 1;
+    } while ((uVar2 & 0xffffffff) < 0x35);
+  }
+  return uVar2;
 }
 
 
@@ -16,7 +36,6 @@ undefined * BG_GetPerkNameForCodeIndex(uint param_1)
 
 {
   if (0x34 < param_1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82040b40,0x89,0,0xffffffff82000ea4,param_1,0x35);
   }
   return (&PTR_s_specialty_bulletaccuracy_82d09288)[param_1];
@@ -103,11 +122,26 @@ void Perk_GetSlotIndexName(undefined8 param_1)
 
 // 08243DC20  Perk_GetSlotIndex  (bgame/bg_perks.cpp:199)
 
-void Perk_GetSlotIndex(void)
+longlong Perk_GetSlotIndex(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined8 uVar1;
+  int iVar2;
+  longlong lVar3;
+  undefined **ppuVar4;
+  
+  uVar1 = FUN_82c7e528();
+  ppuVar4 = &PTR_s_perk1_82d0935c;
+  lVar3 = 0;
+  do {
+    iVar2 = I_stricmp(uVar1,*ppuVar4);
+    if (iVar2 == 0) {
+      return lVar3;
+    }
+    ppuVar4 = ppuVar4 + 1;
+    lVar3 = lVar3 + 1;
+  } while ((int)ppuVar4 < -0x7d2f6c80);
+  return 9;
 }
 
 
@@ -122,7 +156,6 @@ bool Perk_GetIndex(undefined8 param_1,int *param_2)
   undefined4 local_20 [2];
   
   if (param_2 == (int *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82040b40,0xe5,0,0xffffffff82000c0c,0xffffffff8204167c);
   }
   StringTable_GetAsset(0xffffffff8203acc8,local_20);
@@ -149,7 +182,6 @@ bool Perk_GetName(ulonglong param_1,undefined4 *param_2)
   undefined1 auStack_120 [264];
   
   if ((param_1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82040b40,0x104,0,0xffffffff82000c0c,0xffffffff8204167c);
   }
   Com_sprintf(auStack_120,0x100,0xffffffff82004e64,param_1);

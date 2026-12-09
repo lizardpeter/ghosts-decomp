@@ -9,7 +9,6 @@ undefined8 FX_LoadWorld(undefined8 param_1)
   
   puVar1 = (undefined *)DB_FindXAssetHeader(0x14,param_1,1);
   if (puVar1 != &DAT_8390ec40) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820b1ae8,0x2ca,0,0xffffffff82000c0c,0xffffffff820b1b3c);
   }
   return 0xffffffff8390ec40;

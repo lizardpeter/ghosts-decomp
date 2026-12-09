@@ -27,7 +27,6 @@ longlong bdStreamSocket__create(int *param_1,undefined8 param_2)
   longlong lVar1;
   
   if (*param_1 != -1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff822c0f50,0x1c,0,0xffffffff82001044,0xffffffff822c0f10,
                     0xffffffff822c0f24);
   }
@@ -42,8 +41,26 @@ longlong bdStreamSocket__create(int *param_1,undefined8 param_2)
 int bdStreamSocket__connect(SOCKET s,sockaddr *name,int namelen)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528(s,name,namelen);
+  SOCKET *pSVar2;
+  undefined8 uVar1;
+  undefined8 *puVar3;
+  int iVar4;
+  longlong lVar5;
+  undefined4 uStack0000001c;
+  undefined1 auStack_108 [86];
+  undefined2 local_b2;
+  undefined1 auStack_b0 [176];
+  
+  lVar5 = (longlong)(int)name;
+  pSVar2 = (SOCKET *)FUN_82c7e528(s,lVar5,namelen);
+  uStack0000001c = (undefined4)lVar5;
+  uVar1 = bdAddr__getAddress(lVar5);
+  puVar3 = (undefined8 *)bdInetAddr__getInAddr(auStack_b0,uVar1);
+  local_b2 = bdAddr__getPort(lVar5);
+  memcpy(auStack_108,puVar3 + 7,0x4c);
+  iVar4 = bdPlatformStreamSocket__connect(*pSVar2,(sockaddr *)*puVar3,(int)puVar3[1]);
+  bdInetAddr___bdInetAddr(lVar5);
+  return iVar4;
 }
 
 

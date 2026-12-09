@@ -681,3 +681,49 @@ LAB_82b4fa10:
 ; 082B4FA68  vp8_recon_intra4x4mb  (WebM_atvi_opt/vpx/vp8/common/reconintra4x4.c:321)
   082B4FA68  7D8802A6             mfspr r12,LR
   082B4FA6C  4812EABD             bl 0x82c7e528
+  082B4FA70  9421FF80             stwu r1,-0x80(r1)
+  082B4FA74  81240B20             lwz r9,0xb20(r4)
+  082B4FA78  7C9E2378             or r30,r4,r4
+  082B4FA7C  81640B28             lwz r11,0xb28(r4)
+  082B4FA80  3BE40B20             addi r31,r4,0xb20
+  082B4FA84  80E40B24             lwz r7,0xb24(r4)
+  082B4FA88  7C7C1B78             or r28,r3,r3
+  082B4FA8C  5568083C             rlwinm r8,r11,0x1,0x0,0x1e
+  082B4FA90  7D4B3850             subf r10,r11,r7
+  082B4FA94  81290000             lwz r9,0x0(r9)
+  082B4FA98  7CCB4214             add r6,r11,r8
+  082B4FA9C  55681838             rlwinm r8,r11,0x3,0x0,0x1c
+  082B4FAA0  7D4A4A14             add r10,r10,r9
+  082B4FAA4  5565103A             rlwinm r5,r11,0x2,0x0,0x1d
+  082B4FAA8  396A0010             addi r11,r10,0x10
+  082B4FAAC  54C9103A             rlwinm r9,r6,0x2,0x0,0x1d
+  082B4FAB0  3BA00010             li r29,0x10
+  082B4FAB4  808A0010             lwz r4,0x10(r10)
+  082B4FAB8  7C85592E             stwx r4,r5,r11
+  082B4FABC  806A0010             lwz r3,0x10(r10)
+  082B4FAC0  7C68592E             stwx r3,r8,r11
+  082B4FAC4  814A0010             lwz r10,0x10(r10)
+  082B4FAC8  7D49592E             stwx r10,r9,r11
+LAB_82b4facc:
+  082B4FACC  387FFFDC             subi r3,r31,0x24
+  082B4FAD0  80BFFFE4             lwz r5,-0x1c(r31)
+  082B4FAD4  809F0010             lwz r4,0x10(r31)
+  082B4FAD8  4BFFF539             bl 0x82b4f010
+  082B4FADC  815F0000             lwz r10,0x0(r31)
+  082B4FAE0  813C000C             lwz r9,0xc(r28)
+  082B4FAE4  817F0004             lwz r11,0x4(r31)
+  082B4FAE8  80DF0008             lwz r6,0x8(r31)
+  082B4FAEC  809FFFE8             lwz r4,-0x18(r31)
+  082B4FAF0  807FFFE4             lwz r3,-0x1c(r31)
+  082B4FAF4  7D2903A6             mtspr CTR,r9
+  082B4FAF8  814A0000             lwz r10,0x0(r10)
+  082B4FAFC  7CAB5214             add r5,r11,r10
+  082B4FB00  4E800421             bctrl
+  082B4FB04  37BDFFFF             subic. r29,r29,0x1
+  082B4FB08  3BFF003C             addi r31,r31,0x3c
+  082B4FB0C  4082FFC0             bne 0x82b4facc
+  082B4FB10  7FC4F378             or r4,r30,r30
+  082B4FB14  7F83E378             or r3,r28,r28
+  082B4FB18  4BFFE331             bl 0x82b4de48
+  082B4FB1C  38210080             addi r1,r1,0x80
+  082B4FB20  4812EA58             b 0x82c7e578

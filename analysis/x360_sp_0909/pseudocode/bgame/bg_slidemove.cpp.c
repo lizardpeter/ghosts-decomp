@@ -2,21 +2,143 @@
 
 // 0828098D8  PM_VerifyPronePosition  (bgame/bg_slidemove.cpp:38)
 
-void PM_VerifyPronePosition(void)
+undefined8 PM_VerifyPronePosition(undefined8 param_1,undefined4 *param_2,undefined4 *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  int iVar4;
+  float fVar5;
+  float fVar6;
+  int *piVar8;
+  int iVar9;
+  ulonglong uVar7;
+  undefined4 *puVar10;
+  double dVar11;
+  double dVar12;
+  double dVar13;
+  float local_60;
+  float local_5c;
+  float local_58;
+  
+  piVar8 = (int *)FUN_82a8cfd0();
+  if (piVar8 == (int *)0x0) {
+    MyAssertHandler(0xffffffff821b7ea8,0x2f,0,0xffffffff82000bdc,0xffffffff82004408);
+  }
+  iVar4 = *piVar8;
+  if (iVar4 == 0) {
+    MyAssertHandler(0xffffffff821b7ea8,0x2f,0,0xffffffff82000bdc,0xffffffff82000f58);
+  }
+  if ((*(uint *)(iVar4 + 0xc) & 1) != 0) {
+    iVar9 = PM_GetProneFeetDirection(iVar4);
+    puVar10 = (undefined4 *)(iVar4 + 0x1c);
+    uVar7 = BG_CheckProne(0x402e000000000000,0x403e000000000000,(double)*(float *)(iVar4 + 0x1e4),
+                          0x4049000000000000,*(undefined4 *)(iVar4 + 0xe8),puVar10);
+    if ((uVar7 & 0xff) == 0) {
+      if (iVar9 == 0) {
+        fVar1 = *(float *)(iVar4 + 0x2c);
+        fVar2 = *(float *)(iVar4 + 0x28);
+        fVar3 = *(float *)(iVar4 + 0x30);
+        fVar6 = SQRT(fVar3 * fVar3 + fVar2 * fVar2 + fVar1 * fVar1);
+        fVar5 = 1.0;
+        if (-fVar6 < 0.0) {
+          fVar5 = fVar6;
+        }
+        fVar5 = 1.0 / fVar5;
+        dVar13 = (double)(fVar2 * fVar5);
+        dVar12 = (double)(fVar1 * fVar5);
+        dVar11 = (double)(fVar3 * fVar5);
+        if ((0.0 < fVar6) &&
+           (YawVectors((double)*(float *)(iVar4 + 0x1e4),uVar7,&local_60,0),
+           -0.5 < (float)((double)local_58 * dVar11 +
+                         (double)(float)((double)local_5c * dVar12 +
+                                        (double)(float)((double)local_60 * dVar13))))) {
+          *puVar10 = *param_2;
+          *(undefined4 *)(iVar4 + 0x20) = param_2[1];
+          *(undefined4 *)(iVar4 + 0x24) = param_2[2];
+          *(undefined4 *)(iVar4 + 0x28) = *param_3;
+          *(undefined4 *)(iVar4 + 0x2c) = param_3[1];
+          *(undefined4 *)(iVar4 + 0x30) = param_3[2];
+          return 0;
+        }
+      }
+      else {
+        *puVar10 = *param_2;
+        *(undefined4 *)(iVar4 + 0x20) = param_2[1];
+        *(undefined4 *)(iVar4 + 0x24) = param_2[2];
+        *(undefined4 *)(iVar4 + 0x28) = *param_3;
+        *(undefined4 *)(iVar4 + 0x2c) = param_3[1];
+        *(undefined4 *)(iVar4 + 0x30) = param_3[2];
+      }
+      return 0;
+    }
+  }
+  return 1;
 }
 
 
 // 082809B20  PM_PermuteRestrictiveClipPlanes  (bgame/bg_slidemove.cpp:114)
 
-void PM_PermuteRestrictiveClipPlanes(void)
+double PM_PermuteRestrictiveClipPlanes
+                 (undefined8 param_1,undefined8 param_2,ulonglong param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  int iVar1;
+  float *pfVar2;
+  float fVar3;
+  float *pfVar4;
+  longlong lVar5;
+  float *pfVar6;
+  longlong lVar7;
+  longlong lVar8;
+  int iVar9;
+  int iVar10;
+  int iVar11;
+  float local_60 [24];
+  
+  pfVar4 = (float *)FUN_82a8cfd0();
+  if (pfVar4 == (float *)0x0) {
+    MyAssertHandler(0xffffffff821b7ea8,0x77,0,0xffffffff82000bdc,0xffffffff820932ec);
+  }
+  iVar11 = (int)param_2;
+  if ((iVar11 < 1) || (8 < iVar11)) {
+    MyAssertHandler(0xffffffff821b7ea8,0x78,0,0xffffffff821b7f08,0xffffffff821b7f20,param_2);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821b7ea8,0x79,0,0xffffffff82000bdc,0xffffffff82097114);
+  }
+  if ((param_4 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821b7ea8,0x7a,0,0xffffffff82000bdc,0xffffffff821b7efc);
+  }
+  iVar10 = 0;
+  if (0 < iVar11) {
+    pfVar6 = local_60;
+    lVar5 = param_4 - 4;
+    lVar7 = param_3 + 8;
+    do {
+      pfVar2 = (float *)lVar7;
+      fVar3 = *pfVar2 * pfVar4[2] + pfVar4[1] * pfVar2[-1] + pfVar2[-2] * *pfVar4;
+      *pfVar6 = fVar3;
+      iVar9 = iVar10;
+      if (iVar10 != 0) {
+        lVar8 = lVar5 + 8;
+        do {
+          iVar1 = *(int *)((int)lVar8 + -8);
+          if (local_60[iVar1] < fVar3) break;
+          iVar9 = iVar9 + -1;
+          lVar8 = lVar8 + -4;
+          *(int *)lVar8 = iVar1;
+        } while (iVar9 != 0);
+      }
+      lVar7 = lVar7 + 0xc;
+      pfVar6 = pfVar6 + 1;
+      lVar5 = lVar5 + 4;
+      ((int *)param_4)[iVar9] = iVar10;
+      iVar10 = iVar10 + 1;
+    } while (iVar10 < iVar11);
+  }
+  return (double)local_60[*(int *)param_4];
 }
 
 
@@ -45,11 +167,287 @@ void PM_CalcEndPosStoreContact
 
 // 082809C98  PM_SlideMove  (bgame/bg_slidemove.cpp:178)
 
-void PM_SlideMove(void)
+/* WARNING: Type propagation algorithm not settling */
+
+void PM_SlideMove(undefined8 param_1,longlong param_2,int param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
+  bool bVar1;
+  float fVar2;
+  float fVar3;
+  int iVar4;
+  int iVar5;
+  float fVar6;
+  uint uVar7;
+  int *piVar8;
+  int iVar9;
+  undefined2 uVar10;
+  int iVar11;
+  int *piVar12;
+  float *pfVar13;
+  longlong lVar14;
+  float *pfVar15;
+  float *pfVar16;
+  int *piVar17;
+  int iVar18;
+  int iVar19;
+  float *pfVar20;
+  int iVar21;
+  double dVar22;
+  double dVar23;
+  double dVar24;
+  double dVar25;
+  double dVar26;
+  double dVar27;
+  double dVar28;
+  double dVar29;
+  double dVar30;
+  double dVar31;
+  float local_220;
+  float local_21c;
+  float local_218;
+  float local_210;
+  float local_20c;
+  float local_208;
+  undefined8 local_200;
+  float local_1f8;
+  float local_1f0;
+  float local_1ec;
+  float local_1e8;
+  float local_1e0;
+  float local_1dc;
+  float local_1d8;
+  float local_1d0;
+  float local_1cc;
+  float local_1c8;
+  float local_1c4;
+  int local_1b8;
+  ushort local_1b4;
+  char local_1a6;
+  int local_190;
+  int local_18c [6];
+  float fStack_174;
+  float local_170 [24];
+  undefined1 auStack_110 [43];
+  char local_e5;
+  
   __savegprlr();
+  piVar8 = (int *)FUN_82a8d428();
+  if (piVar8 == (int *)0x0) {
+    MyAssertHandler(0xffffffff821b7ea8,199,0,0xffffffff82000bdc,0xffffffff82004408);
+  }
+  iVar4 = *piVar8;
+  if (iVar4 == 0) {
+    MyAssertHandler(0xffffffff821b7ea8,199,0,0xffffffff82000bdc,0xffffffff82000f58);
+  }
+  local_210 = *(float *)(iVar4 + 0x28);
+  dVar25 = (double)local_210;
+  pfVar20 = (float *)(iVar4 + 0x28);
+  dVar24 = (double)*(float *)(iVar4 + 0x2c);
+  dVar26 = (double)*(float *)(iVar4 + 0x30);
+  local_20c = *(float *)(iVar4 + 0x2c);
+  local_208 = *(float *)(iVar4 + 0x30);
+  iVar5 = (int)param_2;
+  if (param_3 != 0) {
+    local_200 = (longlong)*(int *)(iVar4 + 0x60);
+    local_208 = -((float)local_200 * *(float *)(iVar5 + 0x24) - local_208);
+    *(float *)(iVar4 + 0x30) = (*(float *)(iVar4 + 0x30) + local_208) * 0.5;
+    dVar26 = (double)local_208;
+    if (*(int *)(iVar5 + 0x30) != 0) {
+      PM_ClipVelocity(pfVar20,param_2 + 0x38,pfVar20);
+    }
+  }
+  dVar27 = (double)*(float *)(iVar5 + 0x24);
+  bVar1 = *(int *)(iVar5 + 0x30) != 0;
+  if (bVar1) {
+    local_170[0] = *(float *)(iVar5 + 0x38);
+    local_170[1] = *(float *)(iVar5 + 0x3c);
+    local_170[2] = *(float *)(iVar5 + 0x40);
+  }
+  fVar3 = *pfVar20;
+  iVar19 = bVar1 + 1;
+  dVar31 = 1.0;
+  uVar7 = (uint)bVar1;
+  pfVar15 = &fStack_174 + iVar19 * 3;
+  dVar29 = 0.0;
+  pfVar16 = (float *)(iVar4 + 0x1c);
+  lVar14 = 0;
+  dVar28 = 0.9990000128746033;
+  dVar30 = 0.10000000149011612;
+  dVar23 = (double)SQRT(fVar3 * fVar3 +
+                        *(float *)(iVar4 + 0x2c) * *(float *)(iVar4 + 0x2c) +
+                        *(float *)(iVar4 + 0x30) * *(float *)(iVar4 + 0x30));
+  dVar22 = dVar31;
+  if (-dVar23 < 0.0) {
+    dVar22 = dVar23;
+  }
+  fVar2 = (float)(1.0 / dVar22);
+  *(float *)((int)local_170 + uVar7 * 0xc) = fVar2 * fVar3;
+  *(float *)((int)local_170 + (uVar7 * 3 + 1) * 4) = *(float *)(iVar4 + 0x2c) * fVar2;
+  *(float *)((int)local_170 + (uVar7 * 3 + 2) * 4) = *(float *)(iVar4 + 0x30) * fVar2;
+  do {
+    local_1e0 = (float)(dVar27 * (double)*pfVar20 + (double)*pfVar16);
+    local_1dc = (float)((double)*(float *)(iVar4 + 0x2c) * dVar27 + (double)*(float *)(iVar4 + 0x20)
+                       );
+    local_1d8 = (float)((double)*(float *)(iVar4 + 0x30) * dVar27 + (double)*(float *)(iVar4 + 0x24)
+                       );
+    PM_playerTrace(piVar8,&local_1d0,pfVar16,&local_1e0,piVar8 + 0x43,*(undefined4 *)(iVar4 + 0xe8),
+                   piVar8[0x21]);
+    if ((local_1a6 != '\0') &&
+       (iVar9 = BG_CorrectPlatformPenetration(piVar8,&local_1d0), iVar9 == 0)) {
+      *(float *)(iVar4 + 0x30) = (float)dVar29;
+      FUN_82a8d474(1);
+      __restgprlr();
+      return;
+    }
+    dVar22 = (double)local_1d0;
+    if (dVar29 < dVar22) {
+      *pfVar16 = (float)((double)(float)((double)local_1e0 - (double)*pfVar16) * dVar22 +
+                        (double)*pfVar16);
+      *(float *)(iVar4 + 0x20) =
+           (float)((double)(float)((double)local_1dc - (double)*(float *)(iVar4 + 0x20)) * dVar22 +
+                  (double)*(float *)(iVar4 + 0x20));
+      *(float *)(iVar4 + 0x24) =
+           (float)((double)(float)((double)local_1d8 - (double)*(float *)(iVar4 + 0x24)) * dVar22 +
+                  (double)*(float *)(iVar4 + 0x24));
+      if ((local_1b8 == 1) && (local_1b4 != 0x7fe)) {
+        piVar8[0x4a] = (uint)local_1b4;
+      }
+    }
+    if ((*(char *)(DAT_84238290 + 0x10) != '\0') &&
+       (G_TraceCapsule(auStack_110,pfVar16,pfVar16,piVar8 + 0x43,*(undefined4 *)(iVar4 + 0xe8),
+                       piVar8[0x21]), local_e5 != '\0')) {
+      MyAssertHandler(0xffffffff821b7ea8,0x10c,0,0xffffffff82000bdc,0xffffffff821b7f44);
+    }
+    if ((double)local_1d0 == dVar31) break;
+    uVar10 = Trace_GetEntityHitId(&local_1d0);
+    PM_AddTouchEnt(piVar8,uVar10);
+    dVar27 = -(double)(float)((double)local_1d0 * dVar27 - dVar27);
+    if (7 < iVar19) {
+LAB_8280a34c:
+      *pfVar20 = (float)dVar29;
+      *(float *)(iVar4 + 0x2c) = (float)dVar29;
+      *(float *)(iVar4 + 0x30) = (float)dVar29;
+      FUN_82a8d474(1);
+      __restgprlr();
+      return;
+    }
+    iVar9 = 0;
+    if (0 < iVar19) {
+      pfVar13 = local_170 + 2;
+      do {
+        if (dVar28 < (double)(*pfVar13 * local_1c4 +
+                             pfVar13[-2] * local_1cc + pfVar13[-1] * local_1c8)) {
+          PM_ClipVelocity(pfVar20,&local_1cc,pfVar20);
+          *pfVar20 = local_1cc + *pfVar20;
+          *(float *)(iVar4 + 0x2c) = *(float *)(iVar4 + 0x2c) + local_1c8;
+          *(float *)(iVar4 + 0x30) = local_1c4 + *(float *)(iVar4 + 0x30);
+          if (iVar9 < iVar19) goto LAB_8280a2d8;
+          break;
+        }
+        iVar9 = iVar9 + 1;
+        pfVar13 = pfVar13 + 3;
+      } while (iVar9 < iVar19);
+    }
+    pfVar15[1] = local_1cc;
+    iVar19 = iVar19 + 1;
+    pfVar15[2] = local_1c8;
+    pfVar15 = pfVar15 + 3;
+    *pfVar15 = local_1c4;
+    dVar22 = (double)PM_PermuteRestrictiveClipPlanes(pfVar20,iVar19,local_170,&local_190);
+    iVar9 = local_190;
+    if (dVar22 < dVar30) {
+      if ((double)*(float *)(iVar5 + 0x68) < -dVar22) {
+        *(float *)(iVar5 + 0x68) = (float)-dVar22;
+      }
+      pfVar13 = (float *)((int)local_170 + local_190 * 0xc);
+      PM_ClipVelocity(pfVar20,pfVar13,&local_220);
+      PM_ClipVelocity(&local_210,pfVar13,&local_1f0);
+      iVar18 = 1;
+      fVar3 = local_220;
+      if (1 < iVar19) {
+        piVar17 = local_18c;
+        fVar2 = local_218;
+        fVar6 = local_21c;
+        do {
+          iVar11 = *piVar17;
+          iVar21 = (int)local_170 + iVar11 * 0xc;
+          if ((double)(*(float *)((int)local_170 + (iVar11 * 3 + 2) * 4) * fVar2 +
+                      *(float *)((int)local_170 + (iVar11 * 3 + 1) * 4) * fVar6 +
+                      fVar3 * *(float *)((int)local_170 + iVar11 * 0xc)) < dVar30) {
+            PM_ClipVelocity(&local_220,iVar21,&local_220);
+            PM_ClipVelocity(&local_1f0,iVar21,&local_1f0);
+            fVar3 = local_220;
+            fVar2 = local_218;
+            fVar6 = local_21c;
+            if ((double)(*(float *)((int)local_170 + (iVar9 * 3 + 2) * 4) * local_218 +
+                        *(float *)((int)local_170 + (iVar9 * 3 + 1) * 4) * local_21c +
+                        local_220 * *pfVar13) < dVar29) {
+              Vec3Cross(pfVar13,iVar21,&local_200);
+              iVar11 = 1;
+              piVar12 = local_18c;
+              dVar23 = (double)SQRT(local_200._0_4_ * local_200._0_4_ +
+                                    local_1f8 * local_1f8 + local_200._4_4_ * local_200._4_4_);
+              dVar22 = dVar31;
+              if (-dVar23 < 0.0) {
+                dVar22 = dVar23;
+              }
+              fVar3 = (float)(dVar31 / dVar22);
+              local_200._0_4_ = local_200._0_4_ * fVar3;
+              local_200._4_4_ = local_200._4_4_ * fVar3;
+              local_1f8 = local_1f8 * fVar3;
+              fVar2 = local_1f8 * *(float *)(iVar4 + 0x30) +
+                      *(float *)(iVar4 + 0x2c) * local_200._4_4_ + local_200._0_4_ * *pfVar20;
+              local_1e8 = local_1f8 * local_208 +
+                          local_200._4_4_ * local_20c + local_200._0_4_ * local_210;
+              fVar3 = local_200._0_4_ * fVar2;
+              fVar6 = local_200._4_4_ * fVar2;
+              fVar2 = local_1f8 * fVar2;
+              local_1f0 = local_200._0_4_ * local_1e8;
+              local_1ec = local_200._4_4_ * local_1e8;
+              local_1e8 = local_1f8 * local_1e8;
+              do {
+                local_220 = fVar3;
+                local_21c = fVar6;
+                local_218 = fVar2;
+                if ((iVar11 != iVar18) &&
+                   (iVar21 = *piVar12,
+                   (double)(*(float *)((int)local_170 + (iVar21 * 3 + 2) * 4) * fVar2 +
+                           *(float *)((int)local_170 + (iVar21 * 3 + 1) * 4) * fVar6 +
+                           fVar3 * *(float *)((int)local_170 + iVar21 * 0xc)) < dVar30))
+                goto LAB_8280a34c;
+                iVar11 = iVar11 + 1;
+                piVar12 = piVar12 + 1;
+              } while (iVar11 < iVar19);
+            }
+          }
+          iVar18 = iVar18 + 1;
+          piVar17 = piVar17 + 1;
+        } while (iVar18 < iVar19);
+      }
+      *pfVar20 = fVar3;
+      *(float *)(iVar4 + 0x2c) = local_21c;
+      *(float *)(iVar4 + 0x30) = local_218;
+      local_210 = local_1f0;
+      local_20c = local_1ec;
+      local_208 = local_1e8;
+    }
+LAB_8280a2d8:
+    lVar14 = lVar14 + 1;
+  } while ((int)lVar14 < 4);
+  if (param_3 != 0) {
+    *pfVar20 = local_210;
+    *(float *)(iVar4 + 0x2c) = local_20c;
+    *(float *)(iVar4 + 0x30) = local_208;
+  }
+  if (*(int *)(iVar4 + 8) != 0) {
+    *pfVar20 = (float)dVar25;
+    *(float *)(iVar4 + 0x2c) = (float)dVar24;
+    *(float *)(iVar4 + 0x30) = (float)dVar26;
+  }
+  FUN_82a8d474(lVar14 != 0);
+  __restgprlr();
+  return;
 }
 
 
@@ -115,8 +513,8 @@ void PM_StepSlideMove(undefined8 param_1,undefined8 param_2,undefined8 param_3,i
   double dVar21;
   double dVar22;
   double dVar23;
-  undefined8 uVar24;
-  double dVar25;
+  double dVar24;
+  undefined8 uVar25;
   double dVar26;
   double dVar27;
   double dVar28;
@@ -149,19 +547,17 @@ void PM_StepSlideMove(undefined8 param_1,undefined8 param_2,undefined8 param_3,i
   
   FUN_82a8cfc0();
   piVar7 = (int *)FUN_82a8d40c();
-  dVar20 = 0.0;
+  dVar21 = 0.0;
+  dVar17 = dVar21;
   if (piVar7 == (int *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821b7ea8,0x1a3,0,0xffffffff82000bdc,0xffffffff82004408);
   }
   piVar1 = (int *)*piVar7;
   if (piVar1 == (int *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821b7ea8,0x1a3,0,0xffffffff82000bdc,0xffffffff82000f58);
   }
   bVar4 = false;
   iVar10 = (int)param_2;
-  dVar30 = dVar20;
   if ((piVar1[3] & 8U) == 0) {
     if (*(int *)(iVar10 + 0x30) == 0) {
       bVar3 = false;
@@ -182,11 +578,11 @@ LAB_8280a4d8:
   local_160 = (float)piVar1[9];
   pfVar13 = (float *)(piVar1 + 10);
   local_120 = (float)piVar1[0xc];
-  dVar21 = (double)local_120;
+  dVar22 = (double)local_120;
   local_128 = (float)piVar1[10];
-  dVar27 = (double)local_128;
+  dVar28 = (double)local_128;
   local_124 = (float)piVar1[0xb];
-  dVar26 = (double)local_124;
+  dVar27 = (double)local_124;
   iVar8 = PM_SlideMove(piVar7,param_2,param_3);
   if ((piVar1[3] & 1U) == 0) {
     local_180[0] = 18.0;
@@ -194,79 +590,79 @@ LAB_8280a4d8:
   else {
     local_180[0] = 10.0;
   }
-  dVar23 = 1.0;
+  dVar24 = 1.0;
   if (piVar1[0x1e] == 0x7ff) {
     if (((piVar1[3] & 0x2000U) != 0) && (piVar1[2] != 0)) {
       Jump_ClearState(piVar1);
     }
     if (((iVar8 == 0) || ((piVar1[3] & 0x2000U) == 0)) ||
        (cVar12 = Jump_GetStepHeight(piVar1,&local_168,local_180), cVar12 == '\0')) {
-      if (((piVar1[3] & 8U) == 0) || ((double)(float)piVar1[0xc] <= dVar20)) goto LAB_8280ac78;
+      if (((piVar1[3] & 8U) == 0) || ((double)(float)piVar1[0xc] <= dVar21)) goto LAB_8280ac78;
     }
     else {
-      if ((double)local_180[0] < dVar23) goto LAB_8280ac78;
+      if ((double)local_180[0] < dVar24) goto LAB_8280ac78;
       bVar4 = true;
     }
   }
   local_158 = *pfVar14;
   local_154 = (float)piVar1[8];
   local_150 = (float)piVar1[9];
-  dVar19 = (double)*pfVar13;
-  dVar18 = (double)(float)piVar1[0xb];
-  dVar17 = (double)(float)piVar1[0xc];
+  dVar20 = (double)*pfVar13;
+  dVar19 = (double)(float)piVar1[0xb];
+  dVar18 = (double)(float)piVar1[0xc];
   iVar9 = BG_IsOnMovingPlatform(*piVar7);
-  dVar29 = (double)(local_158 - local_168);
-  dVar28 = (double)(local_154 - local_164);
+  dVar30 = (double)(local_158 - local_168);
+  dVar29 = (double)(local_154 - local_164);
   fVar2 = local_120;
   if (iVar9 != 0) {
     fVar2 = local_150 - local_160;
   }
-  dVar25 = (double)fVar2;
-  dVar22 = 0.0010000000474974513;
+  dVar26 = (double)fVar2;
+  dVar23 = 0.0010000000474974513;
   if ((iVar8 != 0) ||
      ((*(int *)(iVar10 + 0x30) != 0 && (*(float *)(iVar10 + 0x40) < (float)0x3f666666)))) {
     local_138 = local_168;
     local_134 = local_164;
     local_130 = local_160;
     PM_AdjustSlideUpForMovingPlatform
-              ((double)(float)((double)local_180[0] + dVar23),piVar7,param_2,&local_138);
+              ((double)(float)((double)local_180[0] + dVar24),piVar7,param_2,&local_138);
     PM_playerTrace(piVar7,&local_110,&local_168,&local_138,piVar7 + 0x43,piVar1[0x3a],piVar7[0x21]);
-    dVar31 = (double)(float)((double)(float)((double)local_180[0] + dVar23) * (double)local_110 -
-                            dVar23);
+    dVar31 = (double)(float)((double)(float)((double)local_180[0] + dVar24) * (double)local_110 -
+                            dVar24);
     iVar10 = BG_IsOnMovingPlatform(*piVar7);
-    if ((iVar10 != 0) && ((double)local_110 < dVar22)) {
+    if ((iVar10 != 0) && ((double)local_110 < dVar23)) {
       local_138 = local_10c * 0.1 + local_168;
       local_134 = local_108 * 0.1 + local_164;
       local_130 = local_104 * 0.1 + local_160;
       PM_AdjustSlideUpForMovingPlatform
-                ((double)(float)((double)local_180[0] + dVar23),piVar7,param_2,&local_138);
+                ((double)(float)((double)local_180[0] + dVar24),piVar7,param_2,&local_138);
       PM_playerTrace(piVar7,&local_110,&local_168,&local_138,piVar7 + 0x43,piVar1[0x3a],piVar7[0x21]
                     );
-      dVar31 = (double)(float)((double)(float)((double)local_180[0] + dVar23) * (double)local_110 -
-                              dVar23);
+      dVar31 = (double)(float)((double)(float)((double)local_180[0] + dVar24) * (double)local_110 -
+                              dVar24);
     }
-    dVar30 = dVar20;
-    if (dVar23 <= dVar31) {
+    dVar17 = dVar21;
+    if (dVar24 <= dVar31) {
       *pfVar14 = local_168;
       piVar1[8] = (int)local_164;
       piVar1[9] = (int)local_160;
       PM_AdjustSlideUpForMovingPlatform(dVar31,piVar7,param_2,pfVar14);
-      *pfVar13 = (float)dVar27;
-      piVar1[0xb] = (int)(float)dVar26;
-      piVar1[0xc] = (int)(float)dVar21;
+      *pfVar13 = (float)dVar28;
+      piVar1[0xb] = (int)(float)dVar27;
+      piVar1[0xc] = (int)(float)dVar22;
       PM_SlideMove(piVar7,param_2,param_3);
-      dVar30 = dVar31;
+      dVar17 = dVar31;
     }
   }
-  uVar24 = 0xc022000000000000;
-  if ((bVar3) || (dVar30 != dVar20)) {
+  uVar25 = 0xc022000000000000;
+  if ((bVar3) || (dVar17 != dVar21)) {
     local_148 = *pfVar14;
-    dVar31 = -dVar30;
+    dVar31 = -dVar17;
     local_144 = piVar1[8];
     local_140 = piVar1[9];
     PM_AdjustSlideUpForMovingPlatform(dVar31,piVar7,param_2,&local_148);
     if (bVar3) {
-      PM_AdjustSlideUpForMovingPlatform(uVar24,piVar7,param_2,&local_148);
+      PM_AdjustSlideUpForMovingPlatform(uVar25,piVar7,param_2,&local_148);
     }
     PM_playerTrace(piVar7,&local_110,pfVar14,&local_148,piVar7 + 0x43,piVar1[0x3a],piVar7[0x21]);
     sVar11 = Trace_GetEntityHitId(&local_110);
@@ -275,21 +671,21 @@ LAB_8280a864:
       *pfVar14 = local_158;
       piVar1[8] = (int)local_154;
       piVar1[9] = (int)local_150;
-      *pfVar13 = (float)dVar19;
-      piVar1[0xb] = (int)(float)dVar18;
-      piVar1[0xc] = (int)(float)dVar17;
+      *pfVar13 = (float)dVar20;
+      piVar1[0xb] = (int)(float)dVar19;
+      piVar1[0xc] = (int)(float)dVar18;
       FUN_82a8d458();
       return;
     }
-    if (dVar23 <= (double)local_110) {
-      if (dVar30 != dVar20) {
+    if (dVar24 <= (double)local_110) {
+      if (dVar17 != dVar21) {
         PM_AdjustSlideUpForMovingPlatform(dVar31,piVar7,param_2,pfVar14);
       }
     }
     else {
       if ((local_e4 == '\0') && ((bVar4 || (local_104 < 0.3)))) goto LAB_8280a864;
       PM_CalcEndPosStoreContact(&local_110,piVar7,pfVar14,&local_148,pfVar14);
-      if (dVar30 != dVar20) {
+      if (dVar17 != dVar21) {
         fVar2 = local_150;
         if (local_150 - local_160 < 0.0) {
           fVar2 = local_160;
@@ -301,16 +697,16 @@ LAB_8280a864:
   }
   iVar10 = BG_IsOnMovingPlatform(*piVar7);
   if (iVar10 == 0) {
-    bVar16 = (float)((double)(float)(dVar28 * dVar26 + (double)(float)(dVar29 * dVar27)) + dVar22) <
-             (float)((double)((float)piVar1[8] - local_164) * dVar26 +
-                    (double)(float)((double)(*pfVar14 - local_168) * dVar27));
+    bVar16 = (float)((double)(float)(dVar29 * dVar27 + (double)(float)(dVar30 * dVar28)) + dVar23) <
+             (float)((double)((float)piVar1[8] - local_164) * dVar27 +
+                    (double)(float)((double)(*pfVar14 - local_168) * dVar28));
   }
   else {
-    bVar16 = (float)(dVar25 * dVar21 +
-                    (double)(float)(dVar28 * dVar26 + (double)(float)(dVar29 * dVar27))) <
-             (float)((double)((float)piVar1[9] - local_160) * dVar21 +
-                    (double)(float)((double)((float)piVar1[8] - local_164) * dVar26 +
-                                   (double)(float)((double)(*pfVar14 - local_168) * dVar27)));
+    bVar16 = (float)(dVar26 * dVar22 +
+                    (double)(float)(dVar29 * dVar27 + (double)(float)(dVar30 * dVar28))) <
+             (float)((double)((float)piVar1[9] - local_160) * dVar22 +
+                    (double)(float)((double)((float)piVar1[8] - local_164) * dVar27 +
+                                   (double)(float)((double)(*pfVar14 - local_168) * dVar28)));
   }
   if (bVar16) {
     if (bVar4) {
@@ -324,16 +720,16 @@ LAB_8280a9dc:
     *pfVar14 = local_158;
     piVar1[8] = (int)local_154;
     piVar1[9] = (int)local_150;
-    *pfVar13 = (float)dVar19;
-    piVar1[0xb] = (int)(float)dVar18;
-    piVar1[0xc] = (int)(float)dVar17;
+    *pfVar13 = (float)dVar20;
+    piVar1[0xb] = (int)(float)dVar19;
+    piVar1[0xc] = (int)(float)dVar18;
     if (bVar3) {
       local_148 = *pfVar14;
       local_144 = piVar1[8];
       local_140 = piVar1[9];
-      PM_AdjustSlideUpForMovingPlatform(uVar24,piVar7,param_2,&local_148);
+      PM_AdjustSlideUpForMovingPlatform(uVar25,piVar7,param_2,&local_148);
       PM_playerTrace(piVar7,&local_110,pfVar14,&local_148,piVar7 + 0x43,piVar1[0x3a],piVar7[0x21]);
-      if ((double)local_110 < dVar23) {
+      if ((double)local_110 < dVar24) {
         PM_CalcEndPosStoreContact(&local_110,piVar7,pfVar14,&local_148,&local_178);
         *pfVar14 = local_178._0_4_;
         piVar1[8] = local_178._4_4_;
@@ -349,8 +745,8 @@ LAB_8280aaa0:
   if ((((param_4 != 0) && (bVar3)) && (piVar1[1] < 5)) &&
      ((iVar10 = PM_VerifyPronePosition(piVar7,&local_168,&local_128), iVar10 != 0 &&
       (0.5 < ABS((float)piVar1[9] - local_150))))) {
-    dVar20 = floor((double)(((float)piVar1[9] - local_150) + 0.5));
-    uVar15 = (uint)dVar20;
+    dVar17 = floor((double)(((float)piVar1[9] - local_150) + 0.5));
+    uVar15 = (uint)dVar17;
     local_178 = (longlong)(int)uVar15;
     if (uVar15 != 0) {
       if (piVar7[0x4b] < *piVar1) {
@@ -358,7 +754,7 @@ LAB_8280aaa0:
         piVar7[0x4b] = *piVar1;
       }
       uVar15 = (uVar15 ^ (int)uVar15 >> 0x1f) - ((int)uVar15 >> 0x1f);
-      fVar6 = (float)(dVar23 - (double)(ABS((float)piVar1[9] - local_160) / local_180[0])) * 0.8 +
+      fVar6 = (float)(dVar24 - (double)(ABS((float)piVar1[9] - local_160) / local_180[0])) * 0.8 +
               0.19999999;
       fVar2 = fVar6 * *pfVar13;
       *pfVar13 = fVar2;
@@ -396,13 +792,13 @@ void PM_PlayerSwimSlideMove(undefined8 param_1,undefined8 param_2)
   bool bVar1;
   int iVar2;
   int iVar3;
-  int *piVar4;
-  int iVar5;
-  short sVar6;
-  int iVar7;
-  float *pfVar8;
+  int iVar4;
+  int *piVar5;
+  int iVar6;
+  short sVar7;
+  int iVar8;
   float *pfVar9;
-  double dVar10;
+  float *pfVar10;
   double dVar11;
   double dVar12;
   double dVar13;
@@ -417,6 +813,7 @@ void PM_PlayerSwimSlideMove(undefined8 param_1,undefined8 param_2)
   double dVar22;
   double dVar23;
   double dVar24;
+  double dVar25;
   float local_130;
   float local_12c;
   float local_128;
@@ -432,118 +829,115 @@ void PM_PlayerSwimSlideMove(undefined8 param_1,undefined8 param_2)
   char local_d4;
   
   FUN_82a8cfc0();
-  piVar4 = (int *)FUN_82a8d410();
-  if (piVar4 == (int *)0x0) {
-                    /* WARNING: Subroutine does not return */
+  piVar5 = (int *)FUN_82a8d410();
+  if (piVar5 == (int *)0x0) {
     MyAssertHandler(0xffffffff821b7ea8,0x2bf,0,0xffffffff82000bdc,0xffffffff82004408);
   }
-  iVar2 = *piVar4;
+  iVar2 = *piVar5;
   if (iVar2 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821b7ea8,0x2bf,0,0xffffffff82000bdc,0xffffffff82000f58);
   }
   if ((*(uint *)(iVar2 + 0xc) & 0x200000) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821b7ea8,0x2c1,0,0xffffffff82000bdc,0xffffffff821b7f60);
   }
   local_130 = *(float *)(iVar2 + 0x1c);
   local_12c = *(float *)(iVar2 + 0x20);
   local_128 = *(float *)(iVar2 + 0x24);
   iVar3 = (int)param_2;
-  iVar7 = *(int *)(iVar3 + 0x30);
-  pfVar9 = (float *)(iVar2 + 0x1c);
-  dVar17 = 0.0;
-  pfVar8 = (float *)(iVar2 + 0x28);
-  dVar13 = (double)*(float *)(iVar2 + 0x28);
-  dVar12 = (double)*(float *)(iVar2 + 0x2c);
-  dVar18 = (double)*(float *)(iVar2 + 0x30);
-  dVar23 = dVar17;
-  iVar5 = PM_SlideMove(piVar4,param_2,0);
+  iVar8 = *(int *)(iVar3 + 0x30);
+  pfVar10 = (float *)(iVar2 + 0x1c);
+  dVar18 = 0.0;
+  pfVar9 = (float *)(iVar2 + 0x28);
+  dVar14 = (double)*(float *)(iVar2 + 0x28);
+  dVar13 = (double)*(float *)(iVar2 + 0x2c);
+  dVar19 = (double)*(float *)(iVar2 + 0x30);
+  dVar24 = dVar18;
+  iVar6 = PM_SlideMove(piVar5,param_2,0);
+  iVar4 = DAT_842382a4;
   if (DAT_842382a4 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82000dc8,0x201,0,0xffffffff82000bdc,0xffffffff82000e24);
   }
-  bVar1 = *(char *)(DAT_842382a4 + 0x10) != '\0';
+  bVar1 = *(char *)(iVar4 + 0x10) != '\0';
   if (bVar1) {
-    iVar5 = 0;
-    iVar7 = 0;
+    iVar6 = 0;
+    iVar8 = 0;
   }
-  dVar21 = (double)*pfVar9;
-  dVar20 = (double)*(float *)(iVar2 + 0x20);
-  dVar11 = (double)(float)(dVar21 - (double)local_130);
-  dVar19 = (double)*(float *)(iVar2 + 0x24);
-  dVar10 = (double)(float)(dVar20 - (double)local_12c);
-  dVar16 = (double)*pfVar8;
-  dVar15 = (double)*(float *)(iVar2 + 0x2c);
-  dVar14 = (double)*(float *)(iVar2 + 0x30);
-  dVar22 = 1.0;
-  if (((iVar5 != 0) ||
+  dVar22 = (double)*pfVar10;
+  dVar21 = (double)*(float *)(iVar2 + 0x20);
+  dVar12 = (double)(float)(dVar22 - (double)local_130);
+  dVar20 = (double)*(float *)(iVar2 + 0x24);
+  dVar11 = (double)(float)(dVar21 - (double)local_12c);
+  dVar17 = (double)*pfVar9;
+  dVar16 = (double)*(float *)(iVar2 + 0x2c);
+  dVar15 = (double)*(float *)(iVar2 + 0x30);
+  dVar23 = 1.0;
+  if (((iVar6 != 0) ||
       ((*(int *)(iVar3 + 0x30) != 0 && (*(float *)(iVar3 + 0x40) < (float)0x3f666666)))) && (!bVar1)
      ) {
     local_11c = local_12c;
     local_120 = local_130;
-    dVar23 = 19.0;
+    dVar24 = 19.0;
     local_118 = local_128 + 19.0;
-    PM_playerTrace(piVar4,&local_100,&local_130,&local_120,piVar4 + 0x43,
-                   *(undefined4 *)(iVar2 + 0xe8),piVar4[0x21]);
-    dVar24 = (double)(float)((double)local_100 * dVar23 - dVar22);
-    dVar23 = dVar17;
-    if (dVar22 <= dVar24) {
-      *pfVar9 = local_120;
+    PM_playerTrace(piVar5,&local_100,&local_130,&local_120,piVar5 + 0x43,
+                   *(undefined4 *)(iVar2 + 0xe8),piVar5[0x21]);
+    dVar25 = (double)(float)((double)local_100 * dVar24 - dVar23);
+    dVar24 = dVar18;
+    if (dVar23 <= dVar25) {
+      *pfVar10 = local_120;
       *(float *)(iVar2 + 0x20) = local_11c;
-      *(float *)(iVar2 + 0x24) = (float)((double)local_128 + dVar24);
-      *pfVar8 = (float)dVar13;
-      *(float *)(iVar2 + 0x2c) = (float)dVar12;
-      *(float *)(iVar2 + 0x30) = (float)dVar18;
-      PM_SlideMove(piVar4,param_2,0);
-      dVar23 = dVar24;
+      *(float *)(iVar2 + 0x24) = (float)((double)local_128 + dVar25);
+      *pfVar9 = (float)dVar14;
+      *(float *)(iVar2 + 0x2c) = (float)dVar13;
+      *(float *)(iVar2 + 0x30) = (float)dVar19;
+      PM_SlideMove(piVar5,param_2,0);
+      dVar24 = dVar25;
     }
   }
-  if ((iVar7 == 0) && (dVar23 == dVar17)) {
+  if ((iVar8 == 0) && (dVar24 == dVar18)) {
 LAB_8280afcc:
-    if ((float)(dVar10 * dVar12 + (double)(float)(dVar11 * dVar13)) + 0.001 <
-        (float)((double)(*(float *)(iVar2 + 0x20) - local_12c) * dVar12 +
-               (double)(float)((double)(*pfVar9 - local_130) * dVar13))) goto LAB_8280b020;
+    if ((float)(dVar11 * dVar13 + (double)(float)(dVar12 * dVar14)) + 0.001 <
+        (float)((double)(*(float *)(iVar2 + 0x20) - local_12c) * dVar13 +
+               (double)(float)((double)(*pfVar10 - local_130) * dVar14))) goto LAB_8280b020;
   }
   else {
-    local_110 = *pfVar9;
+    local_110 = *pfVar10;
     local_10c = *(undefined4 *)(iVar2 + 0x20);
-    local_108 = (float)((double)*(float *)(iVar2 + 0x24) - dVar23);
-    if (iVar7 != 0) {
+    local_108 = (float)((double)*(float *)(iVar2 + 0x24) - dVar24);
+    if (iVar8 != 0) {
       local_108 = local_108 - 9.0;
     }
-    PM_playerTrace(piVar4,&local_100,pfVar9,&local_110,piVar4 + 0x43,*(undefined4 *)(iVar2 + 0xe8),
-                   piVar4[0x21]);
-    sVar6 = Trace_GetEntityHitId(&local_100);
-    if (sVar6 != 0) {
-      if (dVar22 <= (double)local_100) {
-        if (dVar23 != dVar17) {
-          *(float *)(iVar2 + 0x24) = (float)((double)*(float *)(iVar2 + 0x24) - dVar23);
+    PM_playerTrace(piVar5,&local_100,pfVar10,&local_110,piVar5 + 0x43,*(undefined4 *)(iVar2 + 0xe8),
+                   piVar5[0x21]);
+    sVar7 = Trace_GetEntityHitId(&local_100);
+    if (sVar7 != 0) {
+      if (dVar23 <= (double)local_100) {
+        if (dVar24 != dVar18) {
+          *(float *)(iVar2 + 0x24) = (float)((double)*(float *)(iVar2 + 0x24) - dVar24);
         }
       }
       else {
         if ((local_d4 == '\0') && (local_f4 < 0.3)) goto LAB_8280b008;
-        PM_CalcEndPosStoreContact(&local_100,piVar4,pfVar9,&local_110,pfVar9);
-        if (dVar23 != dVar17) {
-          dVar23 = dVar19;
-          if ((float)(dVar19 - (double)local_128) < 0.0) {
-            dVar23 = (double)local_128;
+        PM_CalcEndPosStoreContact(&local_100,piVar5,pfVar10,&local_110,pfVar10);
+        if (dVar24 != dVar18) {
+          dVar24 = dVar20;
+          if ((float)(dVar20 - (double)local_128) < 0.0) {
+            dVar24 = (double)local_128;
           }
-          if (local_f4 * 36.0 < (float)((double)*(float *)(iVar2 + 0x24) - dVar23))
+          if (local_f4 * 36.0 < (float)((double)*(float *)(iVar2 + 0x24) - dVar24))
           goto LAB_8280b008;
         }
-        PM_ProjectVelocity(pfVar8,auStack_fc,pfVar8);
+        PM_ProjectVelocity(pfVar9,auStack_fc,pfVar9);
       }
       goto LAB_8280afcc;
     }
   }
 LAB_8280b008:
-  *pfVar9 = (float)dVar21;
-  *(float *)(iVar2 + 0x20) = (float)dVar20;
-  *(float *)(iVar2 + 0x24) = (float)dVar19;
-  *(float *)(iVar2 + 0x30) = (float)dVar14;
-  *(float *)(iVar2 + 0x2c) = (float)dVar15;
-  *pfVar8 = (float)dVar16;
+  *pfVar10 = (float)dVar22;
+  *(float *)(iVar2 + 0x20) = (float)dVar21;
+  *(float *)(iVar2 + 0x24) = (float)dVar20;
+  *(float *)(iVar2 + 0x30) = (float)dVar15;
+  *(float *)(iVar2 + 0x2c) = (float)dVar16;
+  *pfVar9 = (float)dVar17;
 LAB_8280b020:
   FUN_82a8d45c();
   return;

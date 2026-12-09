@@ -9,3 +9,60 @@ void TRACK_g_memtrack(void)
   return;
 }
 
+
+// 082592D68  G_track_init  (game/g_mem_track.cpp:76)
+
+void G_track_init(void)
+
+{
+  DAT_83c282a4 = "g_main";
+  TRACK_g_main();
+  DAT_83c282a4 = "g_svcmds";
+  TRACK_g_svcmds();
+  DAT_83c282a4 = "g_utils";
+  TRACK_g_utils();
+  DAT_83c282a4 = "bg_weapons";
+  TRACK_bg_weapons();
+  DAT_83c282a4 = "bg_weapons_load_obj";
+  TRACK_bg_weapons_load_obj();
+  DAT_83c282a4 = "g_combat";
+  TRACK_g_combat();
+  DAT_83c282a4 = "g_scr_main";
+  TRACK_g_scr_main();
+  DAT_83c282a4 = "g_mover";
+  TRACK_g_mover();
+  DAT_83c282a4 = "g_hudelem";
+  TRACK_g_hudelem();
+  DAT_83c282a4 = "turret";
+  TRACK_turret();
+  DAT_83c282a4 = "vehicle";
+  TRACK_vehicle();
+  DAT_83c282a4 = "vehicle_path";
+  TRACK_vehicle_path();
+  DAT_83c282a4 = "pathnode";
+  TRACK_pathnode();
+  DAT_83c282a4 = "actor";
+  TRACK_actor();
+  DAT_83c282a4 = "actor_cover";
+  TRACK_actor_cover();
+  DAT_83c282a4 = "actor_grenade";
+  TRACK_actor_grenade();
+  DAT_83c282a4 = "actor_physics";
+  TRACK_actor_physics();
+  DAT_83c282a4 = "ai_badplace";
+  TRACK_ai_badplace();
+  DAT_83c282a4 = "actor_aim";
+  TRACK_actor_aim();
+  DAT_83c282a4 = "actor_event_listener";
+  TRACK_actor_event_listener();
+  DAT_83c282a4 = "enthandle";
+  TRACK_enthandle();
+  DAT_83c282a4 = "g_save";
+  TRACK_g_save();
+  DAT_83c282a4 = "sv_client_coop";
+  TRACK_sv_client_coop();
+  DAT_83c282a4 = "aim_target";
+  TRACK_aim_target();
+  return;
+}
+

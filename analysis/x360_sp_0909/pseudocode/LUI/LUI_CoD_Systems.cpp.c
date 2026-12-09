@@ -72,63 +72,60 @@ undefined8 LUI_CoD_UpdateGrammarsChangedSystem(void)
 
 // 08235BDD8  LUI_CoD_SystemNeedsUpdate  (LUI/LUI_CoD_Systems.cpp:121)
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
 void LUI_CoD_SystemNeedsUpdate(int param_1,int param_2)
 
 {
   if (param_1 != 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8201ee28,0x7a,0,0xffffffff8201ee80,param_1,1);
   }
-  _DAT_82c6a950 = 1L << ((longlong)param_2 & 0x7fU) | _DAT_82c6a950;
+  *(ulonglong *)(&DAT_82c6a950 + param_1 * 8) =
+       1L << ((longlong)param_2 & 0x7fU) | *(ulonglong *)(&DAT_82c6a950 + param_1 * 8);
   return;
 }
 
 
 // 08235BE60  LUI_CoD_SystemNeedsUpdate  (LUI/LUI_CoD_Systems.cpp:128)
 
-/* WARNING: Removing unreachable block (ram,0x8235bef4) */
-
 undefined8 LUI_CoD_SystemNeedsUpdate(undefined8 param_1,undefined8 param_2)
 
 {
   int iVar1;
   int iVar2;
-  undefined **ppuVar3;
+  int iVar3;
+  undefined **ppuVar4;
   
   iVar1 = FUN_82a8cfcc();
   if (iVar1 != 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8201ee28,0x81,0,0xffffffff8201ee80,iVar1,1);
   }
-  iVar1 = 0;
-  ppuVar3 = &PTR_s_weapon_change_82b08280;
+  iVar3 = 0;
+  ppuVar4 = &PTR_s_weapon_change_82b08280;
   do {
-    iVar2 = I_stricmp(param_2,*ppuVar3);
+    iVar2 = I_stricmp(param_2,*ppuVar4);
     if (iVar2 == 0) {
-      *(ulonglong *)&DAT_82c6a950 = 1L << ((longlong)iVar1 & 0x7fU) | *(ulonglong *)&DAT_82c6a950;
+      if (iVar1 != 0) {
+        MyAssertHandler(0xffffffff8201ee28,0x7a,0,0xffffffff8201ee80,iVar1,1);
+      }
+      *(ulonglong *)(&DAT_82c6a950 + iVar1 * 8) =
+           1L << ((longlong)iVar3 & 0x7fU) | *(ulonglong *)(&DAT_82c6a950 + iVar1 * 8);
       return 1;
     }
-    ppuVar3 = ppuVar3 + 1;
-    iVar1 = iVar1 + 1;
-  } while ((int)ppuVar3 < -0x7d4f7d70);
+    ppuVar4 = ppuVar4 + 1;
+    iVar3 = iVar3 + 1;
+  } while ((int)ppuVar4 < -0x7d4f7d70);
   return 0;
 }
 
 
 // 08235BF40  LUI_CoD_DoesSystemNeedUpdate  (LUI/LUI_CoD_Systems.cpp:145)
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
 bool LUI_CoD_DoesSystemNeedUpdate(int param_1,int param_2)
 
 {
   if (param_1 != 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8201ee28,0x92,0,0xffffffff8201ee80,param_1,1);
   }
-  return (_DAT_82c6a950 & 1L << ((longlong)param_2 & 0x7fU)) != 0;
+  return (*(ulonglong *)(&DAT_82c6a950 + param_1 * 8) & 1L << ((longlong)param_2 & 0x7fU)) != 0;
 }
 
 
@@ -138,10 +135,49 @@ void LUI_CoD_UpdateSystem(ulonglong param_1,int param_2)
 
 {
   if ((param_1 & 0xffffffff) != 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8201ee28,0xa0,0,0xffffffff8201ee80,param_1,1);
   }
   (*(code *)(&PTR_LUI_CoD_UpdateWeaponChangeSystem_82b08290)[param_2])(param_1);
+  return;
+}
+
+
+// 08235C050  LUI_CoD_UpdateSystems  (LUI/LUI_CoD_Systems.cpp:165)
+
+void LUI_CoD_UpdateSystems(void)
+
+{
+  int iVar1;
+  char cVar2;
+  undefined **ppuVar3;
+  int iVar4;
+  ulonglong uVar5;
+  ulonglong uVar6;
+  
+  iVar1 = FUN_82a8cfc0();
+  if (iVar1 != 0) {
+    MyAssertHandler(0xffffffff8201ee28,0xa6,0,0xffffffff8201ee80,iVar1,1);
+  }
+  ppuVar3 = &PTR_LUI_CoD_UpdateWeaponChangeSystem_82b08290;
+  iVar4 = iVar1 * 8;
+  uVar5 = 0;
+  do {
+    if (iVar1 != 0) {
+      MyAssertHandler(0xffffffff8201ee28,0x92,0,0xffffffff8201ee80,iVar1,1);
+    }
+    uVar6 = 1L << (uVar5 & 0x7f);
+    if ((*(ulonglong *)(&DAT_82c6a950 + iVar4) & uVar6) != 0) {
+      if (iVar1 != 0) {
+        MyAssertHandler(0xffffffff8201ee28,0xa0,0,0xffffffff8201ee80,iVar1,1);
+      }
+      cVar2 = (*(code *)*ppuVar3)(iVar1);
+      if (cVar2 != '\0') {
+        *(ulonglong *)(&DAT_82c6a950 + iVar4) = *(ulonglong *)(&DAT_82c6a950 + iVar4) & ~uVar6;
+      }
+    }
+    ppuVar3 = ppuVar3 + 1;
+    uVar5 = uVar5 + 1;
+  } while ((int)ppuVar3 < -0x7d4f7d60);
   return;
 }
 

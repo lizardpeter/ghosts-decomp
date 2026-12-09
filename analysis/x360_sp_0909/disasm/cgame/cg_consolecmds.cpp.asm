@@ -26,6 +26,209 @@ LAB_82371f58:
   082371F74  7D8803A6             mtspr LR,r12
   082371F78  4E800020             blr
 
+; 082371F80  CG_Viewpos_f  (cgame/cg_consolecmds.cpp:39)
+  082371F80  7D8802A6             mfspr r12,LR
+  082371F84  9181FFF8             stw r12,-0x8(r1)
+  082371F88  9421FFA0             stwu r1,-0x60(r1)
+  082371F8C  3D6082D6             lis r11,-0x7d2a
+  082371F90  816B0F10             lwz r11,0xf10(r11)
+  082371F94  814B0020             lwz r10,0x20(r11)
+  082371F98  2B0A0000             cmplwi cr6,r10,0x0
+  082371F9C  419A00B8             beq cr6,0x82372054
+  082371FA0  4831C4B1             bl 0x8268e450
+  082371FA4  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  082371FA8  2B0B0000             cmplwi cr6,r11,0x0
+  082371FAC  409A0028             bne cr6,0x82371fd4
+  082371FB0  3D608200             lis r11,-0x7e00
+  082371FB4  3D408200             lis r10,-0x7e00
+  082371FB8  3D208202             lis r9,-0x7dfe
+  082371FBC  38EB49CC             addi r7,r11,0x49cc
+  082371FC0  38CA0BDC             addi r6,r10,0xbdc
+  082371FC4  38692758             addi r3,r9,0x2758
+  082371FC8  38A00000             li r5,0x0
+  082371FCC  388000EF             li r4,0xef
+  082371FD0  483DF139             bl 0x82751108
+LAB_82371fd4:
+  082371FD4  38600000             li r3,0x0
+  082371FD8  4BF2E721             bl 0x822a06f8
+  082371FDC  3D600002             lis r11,0x2
+  082371FE0  3D400002             lis r10,0x2
+  082371FE4  3D200002             lis r9,0x2
+  082371FE8  3D000002             lis r8,0x2
+  082371FEC  3CE00002             lis r7,0x2
+  082371FF0  61656314             ori r5,r11,0x6314
+  082371FF4  61446318             ori r4,r10,0x6318
+  082371FF8  612B17AC             ori r11,r9,0x17ac
+  082371FFC  7C661B78             or r6,r3,r3
+  082372000  610A17A8             ori r10,r8,0x17a8
+  082372004  60E917A4             ori r9,r7,0x17a4
+  082372008  7CA32C2E             lfsx f5,r3,r5
+  08237200C  3D008202             lis r8,-0x7dfe
+  082372010  7C83242E             lfsx f4,r3,r4
+  082372014  D8A10040             stfd f5,0x40(r1)
+  082372018  38600000             li r3,0x0
+  08237201C  7C665C2E             lfsx f3,r6,r11
+  082372020  388827C4             addi r4,r8,0x27c4
+  082372024  7C46542E             lfsx f2,r6,r10
+  082372028  7C264C2E             lfsx f1,r6,r9
+  08237202C  E9210040             ld r9,0x40(r1)
+  082372030  D8810038             stfd f4,0x38(r1)
+  082372034  E9010038             ld r8,0x38(r1)
+  082372038  D8610030             stfd f3,0x30(r1)
+  08237203C  E8E10030             ld r7,0x30(r1)
+  082372040  D8410028             stfd f2,0x28(r1)
+  082372044  E8C10028             ld r6,0x28(r1)
+  082372048  D8210020             stfd f1,0x20(r1)
+  08237204C  E8A10020             ld r5,0x20(r1)
+  082372050  48307019             bl 0x82679068
+LAB_82372054:
+  082372054  38210060             addi r1,r1,0x60
+  082372058  8181FFF8             lwz r12,-0x8(r1)
+  08237205C  7D8803A6             mtspr LR,r12
+  082372060  4E800020             blr
+
+; 082372068  CG_Fade_f  (cgame/cg_consolecmds.cpp:72)
+  082372068  7D8802A6             mfspr r12,LR
+  08237206C  4871AF69             bl 0x82a8cfd4
+  082372070  9421FF80             stwu r1,-0x80(r1)
+  082372074  3D6082D6             lis r11,-0x7d2a
+  082372078  816B0F10             lwz r11,0xf10(r11)
+  08237207C  814B0020             lwz r10,0x20(r11)
+  082372080  2B0A0000             cmplwi cr6,r10,0x0
+  082372084  419A0088             beq cr6,0x8237210c
+  082372088  4BFD0C29             bl 0x82342cb0
+  08237208C  2F030006             cmpwi cr6,r3,0x6
+  082372090  4198007C             blt cr6,0x8237210c
+  082372094  38600001             li r3,0x1
+  082372098  4BFD0CC1             bl 0x82342d58
+  08237209C  487241A5             bl 0x82a96240
+  0823720A0  7C7F1B78             or r31,r3,r3
+  0823720A4  38600002             li r3,0x2
+  0823720A8  4BFD0CB1             bl 0x82342d58
+  0823720AC  48724195             bl 0x82a96240
+  0823720B0  7C7E1B78             or r30,r3,r3
+  0823720B4  38600003             li r3,0x3
+  0823720B8  4BFD0CA1             bl 0x82342d58
+  0823720BC  48724185             bl 0x82a96240
+  0823720C0  7C7D1B78             or r29,r3,r3
+  0823720C4  38600004             li r3,0x4
+  0823720C8  4BFD0C91             bl 0x82342d58
+  0823720CC  48724175             bl 0x82a96240
+  0823720D0  7C7C1B78             or r28,r3,r3
+  0823720D4  38600005             li r3,0x5
+  0823720D8  4BFD0C81             bl 0x82342d58
+  0823720DC  48724165             bl 0x82a96240
+  0823720E0  1F6303E8             mulli r27,r3,0x3e8
+  0823720E4  4BFD0D5D             bl 0x82342e40
+  0823720E8  3D6082C9             lis r11,-0x7d37
+  0823720EC  7F69DB78             or r9,r27,r27
+  0823720F0  394B6248             addi r10,r11,0x6248
+  0823720F4  7F87E378             or r7,r28,r28
+  0823720F8  7FA6EB78             or r6,r29,r29
+  0823720FC  7FC5F378             or r5,r30,r30
+  082372100  7FE4FB78             or r4,r31,r31
+  082372104  810A5034             lwz r8,0x5034(r10)
+  082372108  48002539             bl 0x82374640
+LAB_8237210c:
+  08237210C  38210080             addi r1,r1,0x80
+  082372110  4871AF14             b 0x82a8d024
+
+; 082372CA8  CG_ShellShock_f  (cgame/cg_consolecmds.cpp:100)
+  082372CA8  7D8802A6             mfspr r12,LR
+  082372CAC  9181FFF8             stw r12,-0x8(r1)
+  082372CB0  FBC1FFE8             std r30,-0x18(r1)
+  082372CB4  FBE1FFF0             std r31,-0x10(r1)
+  082372CB8  9421FF90             stwu r1,-0x70(r1)
+  082372CBC  3D6082D6             lis r11,-0x7d2a
+  082372CC0  816B0F10             lwz r11,0xf10(r11)
+  082372CC4  814B0020             lwz r10,0x20(r11)
+  082372CC8  2B0A0000             cmplwi cr6,r10,0x0
+  082372CCC  419A00B8             beq cr6,0x82372d84
+  082372CD0  4BFCFFE1             bl 0x82342cb0
+  082372CD4  2F030002             cmpwi cr6,r3,0x2
+  082372CD8  419A0034             beq cr6,0x82372d0c
+  082372CDC  2F030003             cmpwi cr6,r3,0x3
+  082372CE0  419A0018             beq cr6,0x82372cf8
+  082372CE4  3D608202             lis r11,-0x7dfe
+  082372CE8  38600000             li r3,0x0
+  082372CEC  388B2B10             addi r4,r11,0x2b10
+  082372CF0  48306379             bl 0x82679068
+  082372CF4  48000090             b 0x82372d84
+LAB_82372cf8:
+  082372CF8  38600002             li r3,0x2
+  082372CFC  4BFD005D             bl 0x82342d58
+  082372D00  48482C41             bl 0x827f5940
+  082372D04  2F030000             cmpwi cr6,r3,0x0
+  082372D08  419A007C             beq cr6,0x82372d84
+LAB_82372d0c:
+  082372D0C  38600001             li r3,0x1
+  082372D10  4BFD0049             bl 0x82342d58
+  082372D14  4872360D             bl 0x82a96320
+  082372D18  FD800818             frsp f12,f1
+  082372D1C  3D608200             lis r11,-0x7e00
+  082372D20  3D408200             lis r10,-0x7e00
+  082372D24  C00B3D74             lfs f0,0x3d74(r11)
+  082372D28  C1AA1C94             lfs f13,0x1c94(r10)
+  082372D2C  ED6C0032             fmuls f11,f12,f0
+  082372D30  EC2B682A             fadds f1,f11,f13
+  082372D34  4871A57D             bl 0x82a8d2b0
+  082372D38  FD400818             frsp f10,f1
+  082372D3C  FD20501E             fctiwz f9,f10
+  082372D40  D9210050             stfd f9,0x50(r1)
+  082372D44  83E10054             lwz r31,0x54(r1)
+  082372D48  4BFD00F9             bl 0x82342e40
+  082372D4C  4BF2D9AD             bl 0x822a06f8
+  082372D50  7C7E1B78             or r30,r3,r3
+  082372D54  38600000             li r3,0x0
+  082372D58  48482D31             bl 0x827f5a88
+  082372D5C  48488105             bl 0x827fae60
+  082372D60  3D200001             lis r9,0x1
+  082372D64  3D000003             lis r8,0x3
+  082372D68  612764C0             ori r7,r9,0x64c0
+  082372D6C  3CC00003             lis r6,0x3
+  082372D70  610591E8             ori r5,r8,0x91e8
+  082372D74  60C491EC             ori r4,r6,0x91ec
+  082372D78  7C7E382E             lwzx r3,r30,r7
+  082372D7C  7FFE212E             stwx r31,r30,r4
+  082372D80  7C7E292E             stwx r3,r30,r5
+LAB_82372d84:
+  082372D84  38210070             addi r1,r1,0x70
+  082372D88  8181FFF8             lwz r12,-0x8(r1)
+  082372D8C  7D8803A6             mtspr LR,r12
+  082372D90  EBC1FFE8             ld r30,-0x18(r1)
+  082372D94  EBE1FFF0             ld r31,-0x10(r1)
+  082372D98  4E800020             blr
+
+; 082372118  CG_ShellShock_Load_f  (cgame/cg_consolecmds.cpp:131)
+  082372118  7D8802A6             mfspr r12,LR
+  08237211C  9181FFF8             stw r12,-0x8(r1)
+  082372120  9421FFA0             stwu r1,-0x60(r1)
+  082372124  3D6082D6             lis r11,-0x7d2a
+  082372128  816B0F10             lwz r11,0xf10(r11)
+  08237212C  814B0020             lwz r10,0x20(r11)
+  082372130  2B0A0000             cmplwi cr6,r10,0x0
+  082372134  419A003C             beq cr6,0x82372170
+  082372138  4BFD0B79             bl 0x82342cb0
+  08237213C  2F030002             cmpwi cr6,r3,0x2
+  082372140  419A0024             beq cr6,0x82372164
+  082372144  3D608202             lis r11,-0x7dfe
+  082372148  38600000             li r3,0x0
+  08237214C  388B27E4             addi r4,r11,0x27e4
+  082372150  48306F19             bl 0x82679068
+  082372154  38210060             addi r1,r1,0x60
+  082372158  8181FFF8             lwz r12,-0x8(r1)
+  08237215C  7D8803A6             mtspr LR,r12
+  082372160  4E800020             blr
+LAB_82372164:
+  082372164  38600001             li r3,0x1
+  082372168  4BFD0BF1             bl 0x82342d58
+  08237216C  484837D5             bl 0x827f5940
+LAB_82372170:
+  082372170  38210060             addi r1,r1,0x60
+  082372174  8181FFF8             lwz r12,-0x8(r1)
+  082372178  7D8803A6             mtspr LR,r12
+  08237217C  4E800020             blr
+
 ; 082372180  CG_ShellShock_Save_f  (cgame/cg_consolecmds.cpp:149)
   082372180  7D8802A6             mfspr r12,LR
   082372184  9181FFF8             stw r12,-0x8(r1)
@@ -98,6 +301,14 @@ LAB_8237226c:
   082372274  7D8803A6             mtspr LR,r12
   082372278  4E800020             blr
 
+; 082372280  CG_ModelPreviewerPauseAnim_f  (cgame/cg_consolecmds.cpp:195)
+  082372280  3D6082D6             lis r11,-0x7d2a
+  082372284  816B0F10             lwz r11,0xf10(r11)
+  082372288  814B0020             lwz r10,0x20(r11)
+  08237228C  2B0A0000             cmplwi cr6,r10,0x0
+  082372290  4D9A0020             beqlr cr6
+  082372294  4802AED4             b 0x8239d168
+
 ; 082AB9D18  `dynamic_initializer_for_'COSINE_MELEE_ORIENT_ANGLE''  (bgame/bg_public.h:195)
   082AB9D18  7D8802A6             mfspr r12,LR
   082AB9D1C  9181FFF8             stw r12,-0x8(r1)
@@ -113,9 +324,139 @@ LAB_8237226c:
   082AB9D44  7D8803A6             mtspr LR,r12
   082AB9D48  4E800020             blr
 
+; 0823722A0  CG_Noclip_f  (cgame/cg_consolecmds.cpp:206)
+  0823722A0  7D8802A6             mfspr r12,LR
+  0823722A4  4871AD39             bl 0x82a8cfdc
+  0823722A8  9421FF90             stwu r1,-0x70(r1)
+  0823722AC  3D6082D6             lis r11,-0x7d2a
+  0823722B0  816B0F10             lwz r11,0xf10(r11)
+  0823722B4  814B0020             lwz r10,0x20(r11)
+  0823722B8  2B0A0000             cmplwi cr6,r10,0x0
+  0823722BC  419A00CC             beq cr6,0x82372388
+  0823722C0  3D60842F             lis r11,-0x7bd1
+  0823722C4  816B41BC             lwz r11,0x41bc(r11)
+  0823722C8  894B0010             lbz r10,0x10(r11)
+  0823722CC  2B0A0000             cmplwi cr6,r10,0x0
+  0823722D0  419A000C             beq cr6,0x823722dc
+  0823722D4  39600001             li r11,0x1
+  0823722D8  48000020             b 0x823722f8
+LAB_823722dc:
+  0823722DC  3D608202             lis r11,-0x7dfe
+  0823722E0  3D408202             lis r10,-0x7dfe
+  0823722E4  38AB289C             addi r5,r11,0x289c
+  0823722E8  388A27AC             addi r4,r10,0x27ac
+  0823722EC  38600010             li r3,0x10
+  0823722F0  48306D79             bl 0x82679068
+  0823722F4  39600000             li r11,0x0
+LAB_823722f8:
+  0823722F8  556B063E             rlwinm r11,r11,0x0,0x18,0x1f
+  0823722FC  2B0B0000             cmplwi cr6,r11,0x0
+  082372300  419A0088             beq cr6,0x82372388
+  082372304  3FA082DC             lis r29,-0x7d24
+  082372308  807DA88C             lwz r3,-0x5774(r29)
+  08237230C  81630010             lwz r11,0x10(r3)
+  082372310  2F0B0001             cmpwi cr6,r11,0x1
+  082372314  409A0038             bne cr6,0x8237234c
+  082372318  3D4082C8             lis r10,-0x7d38
+  08237231C  3D608202             lis r11,-0x7dfe
+  082372320  3BE00000             li r31,0x0
+  082372324  3BCB288C             addi r30,r11,0x288c
+  082372328  816AD5E4             lwz r11,-0x2a1c(r10)
+  08237232C  812B0010             lwz r9,0x10(r11)
+  082372330  2F090002             cmpwi cr6,r9,0x2
+  082372334  409A0024             bne cr6,0x82372358
+  082372338  38800001             li r4,0x1
+  08237233C  7D635B78             or r3,r11,r11
+  082372340  4841D949             bl 0x8278fc88
+  082372344  807DA88C             lwz r3,-0x5774(r29)
+  082372348  48000010             b 0x82372358
+LAB_8237234c:
+  08237234C  3D608202             lis r11,-0x7dfe
+  082372350  3BE00001             li r31,0x1
+  082372354  3BCB287C             addi r30,r11,0x287c
+LAB_82372358:
+  082372358  7FE4FB78             or r4,r31,r31
+  08237235C  4841D92D             bl 0x8278fc88
+  082372360  3D608202             lis r11,-0x7dfe
+  082372364  38A00000             li r5,0x0
+  082372368  388B286C             addi r4,r11,0x286c
+  08237236C  7FC3F378             or r3,r30,r30
+  082372370  483A97A1             bl 0x8271bb10
+  082372374  3D408201             lis r10,-0x7dff
+  082372378  7C651B78             or r5,r3,r3
+  08237237C  388A3EC8             addi r4,r10,0x3ec8
+  082372380  38600000             li r3,0x0
+  082372384  48306CE5             bl 0x82679068
+LAB_82372388:
+  082372388  38210070             addi r1,r1,0x70
+  08237238C  4871ACA0             b 0x82a8d02c
+
 ; 082372390  CG_UFO_f  (cgame/cg_consolecmds.cpp:242)
   082372390  7D8802A6             mfspr r12,LR
   082372394  4871AC49             bl 0x82a8cfdc
+  082372398  9421FF90             stwu r1,-0x70(r1)
+  08237239C  3D6082D6             lis r11,-0x7d2a
+  0823723A0  816B0F10             lwz r11,0xf10(r11)
+  0823723A4  814B0020             lwz r10,0x20(r11)
+  0823723A8  2B0A0000             cmplwi cr6,r10,0x0
+  0823723AC  419A00CC             beq cr6,0x82372478
+  0823723B0  3D60842F             lis r11,-0x7bd1
+  0823723B4  816B41BC             lwz r11,0x41bc(r11)
+  0823723B8  894B0010             lbz r10,0x10(r11)
+  0823723BC  2B0A0000             cmplwi cr6,r10,0x0
+  0823723C0  419A000C             beq cr6,0x823723cc
+  0823723C4  39600001             li r11,0x1
+  0823723C8  48000020             b 0x823723e8
+LAB_823723cc:
+  0823723CC  3D608202             lis r11,-0x7dfe
+  0823723D0  3D408202             lis r10,-0x7dfe
+  0823723D4  38AB28CC             addi r5,r11,0x28cc
+  0823723D8  388A27AC             addi r4,r10,0x27ac
+  0823723DC  38600010             li r3,0x10
+  0823723E0  48306C89             bl 0x82679068
+  0823723E4  39600000             li r11,0x0
+LAB_823723e8:
+  0823723E8  556B063E             rlwinm r11,r11,0x0,0x18,0x1f
+  0823723EC  2B0B0000             cmplwi cr6,r11,0x0
+  0823723F0  419A0088             beq cr6,0x82372478
+  0823723F4  3FA082DC             lis r29,-0x7d24
+  0823723F8  807DA88C             lwz r3,-0x5774(r29)
+  0823723FC  81630010             lwz r11,0x10(r3)
+  082372400  2F0B0002             cmpwi cr6,r11,0x2
+  082372404  409A0038             bne cr6,0x8237243c
+  082372408  3D4082C8             lis r10,-0x7d38
+  08237240C  3D608202             lis r11,-0x7dfe
+  082372410  3BE00000             li r31,0x0
+  082372414  3BCB28C0             addi r30,r11,0x28c0
+  082372418  816AD5E4             lwz r11,-0x2a1c(r10)
+  08237241C  812B0010             lwz r9,0x10(r11)
+  082372420  2F090002             cmpwi cr6,r9,0x2
+  082372424  409A0024             bne cr6,0x82372448
+  082372428  38800001             li r4,0x1
+  08237242C  7D635B78             or r3,r11,r11
+  082372430  4841D859             bl 0x8278fc88
+  082372434  807DA88C             lwz r3,-0x5774(r29)
+  082372438  48000010             b 0x82372448
+LAB_8237243c:
+  08237243C  3D608202             lis r11,-0x7dfe
+  082372440  3BE00002             li r31,0x2
+  082372444  3BCB28B4             addi r30,r11,0x28b4
+LAB_82372448:
+  082372448  7FE4FB78             or r4,r31,r31
+  08237244C  4841D83D             bl 0x8278fc88
+  082372450  3D608202             lis r11,-0x7dfe
+  082372454  38A00000             li r5,0x0
+  082372458  388B28A8             addi r4,r11,0x28a8
+  08237245C  7FC3F378             or r3,r30,r30
+  082372460  483A96B1             bl 0x8271bb10
+  082372464  3D408201             lis r10,-0x7dff
+  082372468  7C651B78             or r5,r3,r3
+  08237246C  388A3EC8             addi r4,r10,0x3ec8
+  082372470  38600000             li r3,0x0
+  082372474  48306BF5             bl 0x82679068
+LAB_82372478:
+  082372478  38210070             addi r1,r1,0x70
+  08237247C  4871ABB0             b 0x82a8d02c
 
 ; 082372480  CG_SetViewPos_f  (cgame/cg_consolecmds.cpp:282)
   082372480  7D8802A6             mfspr r12,LR
@@ -244,12 +585,243 @@ LAB_82372638:
   082372648  EBE1FFF0             ld r31,-0x10(r1)
   08237264C  4E800020             blr
 
+; 082372DA0  CG_SetViewEnt  (cgame/cg_consolecmds.cpp:333)
+  082372DA0  7D8802A6             mfspr r12,LR
+  082372DA4  9181FFF8             stw r12,-0x8(r1)
+  082372DA8  9421FF80             stwu r1,-0x80(r1)
+  082372DAC  3D6082D6             lis r11,-0x7d2a
+  082372DB0  816B0F10             lwz r11,0xf10(r11)
+  082372DB4  814B0020             lwz r10,0x20(r11)
+  082372DB8  2B0A0000             cmplwi cr6,r10,0x0
+  082372DBC  419A0110             beq cr6,0x82372ecc
+  082372DC0  4831B691             bl 0x8268e450
+  082372DC4  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  082372DC8  2B0B0000             cmplwi cr6,r11,0x0
+  082372DCC  409A0028             bne cr6,0x82372df4
+  082372DD0  3D608200             lis r11,-0x7e00
+  082372DD4  3D408200             lis r10,-0x7e00
+  082372DD8  3D208202             lis r9,-0x7dfe
+  082372DDC  38EB49CC             addi r7,r11,0x49cc
+  082372DE0  38CA0BDC             addi r6,r10,0xbdc
+  082372DE4  38692758             addi r3,r9,0x2758
+  082372DE8  38A00000             li r5,0x0
+  082372DEC  388000EF             li r4,0xef
+  082372DF0  483DE319             bl 0x82751108
+LAB_82372df4:
+  082372DF4  38600000             li r3,0x0
+  082372DF8  4BF2D901             bl 0x822a06f8
+  082372DFC  3D600001             lis r11,0x1
+  082372E00  616A64D8             ori r10,r11,0x64d8
+  082372E04  7D23502E             lwzx r9,r3,r10
+  082372E08  2F090000             cmpwi cr6,r9,0x0
+  082372E0C  409A0014             bne cr6,0x82372e20
+  082372E10  3D608202             lis r11,-0x7dfe
+  082372E14  38600000             li r3,0x0
+  082372E18  388B2B88             addi r4,r11,0x2b88
+  082372E1C  4830624D             bl 0x82679068
+LAB_82372e20:
+  082372E20  4BFCFE91             bl 0x82342cb0
+  082372E24  2F030002             cmpwi cr6,r3,0x2
+  082372E28  419A0024             beq cr6,0x82372e4c
+  082372E2C  3D608202             lis r11,-0x7dfe
+  082372E30  38600000             li r3,0x0
+  082372E34  388B2B5C             addi r4,r11,0x2b5c
+  082372E38  48306231             bl 0x82679068
+  082372E3C  38210080             addi r1,r1,0x80
+  082372E40  8181FFF8             lwz r12,-0x8(r1)
+  082372E44  7D8803A6             mtspr LR,r12
+  082372E48  4E800020             blr
+LAB_82372e4c:
+  082372E4C  38600001             li r3,0x1
+  082372E50  4BFCFF09             bl 0x82342d58
+  082372E54  487233ED             bl 0x82a96240
+  082372E58  7C641B78             or r4,r3,r3
+  082372E5C  38600000             li r3,0x0
+  082372E60  4BF2D959             bl 0x822a07b8
+  082372E64  7C6B1B78             or r11,r3,r3
+  082372E68  2B030000             cmplwi cr6,r3,0x0
+  082372E6C  409A0020             bne cr6,0x82372e8c
+  082372E70  3D608202             lis r11,-0x7dfe
+  082372E74  388B2B40             addi r4,r11,0x2b40
+  082372E78  483061F1             bl 0x82679068
+  082372E7C  38210080             addi r1,r1,0x80
+  082372E80  8181FFF8             lwz r12,-0x8(r1)
+  082372E84  7D8803A6             mtspr LR,r12
+  082372E88  4E800020             blr
+LAB_82372e8c:
+  082372E8C  C00B0064             lfs f0,0x64(r11)
+  082372E90  38610050             addi r3,r1,0x50
+  082372E94  D0010050             stfs f0,0x50(r1)
+  082372E98  C1AB0068             lfs f13,0x68(r11)
+  082372E9C  D1A10054             stfs f13,0x54(r1)
+  082372EA0  C18B006C             lfs f12,0x6c(r11)
+  082372EA4  D1810058             stfs f12,0x58(r1)
+  082372EA8  C16B0088             lfs f11,0x88(r11)
+  082372EAC  D1610060             stfs f11,0x60(r1)
+  082372EB0  C14B008C             lfs f10,0x8c(r11)
+  082372EB4  D1410064             stfs f10,0x64(r1)
+  082372EB8  C12B0090             lfs f9,0x90(r11)
+  082372EBC  D1210068             stfs f9,0x68(r1)
+  082372EC0  48067889             bl 0x823da748
+  082372EC4  38610060             addi r3,r1,0x60
+  082372EC8  480678E9             bl 0x823da7b0
+LAB_82372ecc:
+  082372ECC  38210080             addi r1,r1,0x80
+  082372ED0  8181FFF8             lwz r12,-0x8(r1)
+  082372ED4  7D8803A6             mtspr LR,r12
+  082372ED8  4E800020             blr
+
+; 082372EE0  SphereCoordsToPos  (cgame/cg_consolecmds.cpp:369)
+  082372EE0  7D8802A6             mfspr r12,LR
+  082372EE4  9181FFF8             stw r12,-0x8(r1)
+  082372EE8  FBE1FFF0             std r31,-0x10(r1)
+  082372EEC  3981FFF0             subi r12,r1,0x10
+  082372EF0  4871A541             bl 0x82a8d430
+  082372EF4  9421FF70             stwu r1,-0x90(r1)
+  082372EF8  3D608200             lis r11,-0x7e00
+  082372EFC  FFA00890             fmr f29,f1
+  082372F00  3D408200             lis r10,-0x7e00
+  082372F04  FF801090             fmr f28,f2
+  082372F08  7CDF3378             or r31,r6,r6
+  082372F0C  C3EB2064             lfs f31,0x2064(r11)
+  082372F10  EC1F1828             fsubs f0,f31,f3
+  082372F14  C3CA2220             lfs f30,0x2220(r10)
+  082372F18  EF6007B2             fmuls f27,f0,f30
+  082372F1C  FC20D890             fmr f1,f27
+  082372F20  4871A1D1             bl 0x82a8d0f0
+  082372F24  FF400818             frsp f26,f1
+  082372F28  FC20D890             fmr f1,f27
+  082372F2C  4871A2A5             bl 0x82a8d1d0
+  082372F30  EDBCF828             fsubs f13,f28,f31
+  082372F34  FFE00818             frsp f31,f1
+  082372F38  EFCD07B2             fmuls f30,f13,f30
+  082372F3C  FC20F090             fmr f1,f30
+  082372F40  4871A1B1             bl 0x82a8d0f0
+  082372F44  FF800818             frsp f28,f1
+  082372F48  FC20F090             fmr f1,f30
+  082372F4C  4871A285             bl 0x82a8d1d0
+  082372F50  FD800818             frsp f12,f1
+  082372F54  ED7C06B2             fmuls f11,f28,f26
+  082372F58  ED5F0772             fmuls f10,f31,f29
+  082372F5C  D15F0008             stfs f10,0x8(r31)
+  082372F60  ED2C06B2             fmuls f9,f12,f26
+  082372F64  ED0B0772             fmuls f8,f11,f29
+  082372F68  D11F0004             stfs f8,0x4(r31)
+  082372F6C  ECE90772             fmuls f7,f9,f29
+  082372F70  D0FF0000             stfs f7,0x0(r31)
+  082372F74  38210090             addi r1,r1,0x90
+  082372F78  3981FFF0             subi r12,r1,0x10
+  082372F7C  4871A501             bl 0x82a8d47c
+  082372F80  8181FFF8             lwz r12,-0x8(r1)
+  082372F84  7D8803A6             mtspr LR,r12
+  082372F88  EBE1FFF0             ld r31,-0x10(r1)
+  082372F8C  4E800020             blr
+
 ; 082372F90  CG_SetViewOrbit_f  (cgame/cg_consolecmds.cpp:385)
   082372F90  7D8802A6             mfspr r12,LR
   082372F94  9181FFF8             stw r12,-0x8(r1)
   082372F98  FBE1FFF0             std r31,-0x10(r1)
   082372F9C  3981FFF0             subi r12,r1,0x10
   082372FA0  4871A495             bl 0x82a8d434
+  082372FA4  9421FF40             stwu r1,-0xc0(r1)
+  082372FA8  3D6082D6             lis r11,-0x7d2a
+  082372FAC  816B0F10             lwz r11,0xf10(r11)
+  082372FB0  814B0020             lwz r10,0x20(r11)
+  082372FB4  2B0A0000             cmplwi cr6,r10,0x0
+  082372FB8  419A0154             beq cr6,0x8237310c
+  082372FBC  4BFCFCF5             bl 0x82342cb0
+  082372FC0  2F030007             cmpwi cr6,r3,0x7
+  082372FC4  419A0018             beq cr6,0x82372fdc
+  082372FC8  3D608202             lis r11,-0x7dfe
+  082372FCC  38600000             li r3,0x0
+  082372FD0  388B2BD8             addi r4,r11,0x2bd8
+  082372FD4  48306095             bl 0x82679068
+  082372FD8  48000134             b 0x8237310c
+LAB_82372fdc:
+  082372FDC  4BFCFE65             bl 0x82342e40
+  082372FE0  4BF2D719             bl 0x822a06f8
+  082372FE4  3D6082DC             lis r11,-0x7d24
+  082372FE8  3FE30001             addis r31,r3,0x1
+  082372FEC  38800002             li r4,0x2
+  082372FF0  3BFF64D4             addi r31,r31,0x64d4
+  082372FF4  806BA88C             lwz r3,-0x5774(r11)
+  082372FF8  4841CC91             bl 0x8278fc88
+  082372FFC  38600001             li r3,0x1
+  082373000  4BFCFD59             bl 0x82342d58
+  082373004  4872331D             bl 0x82a96320
+  082373008  38600002             li r3,0x2
+  08237300C  FFE00818             frsp f31,f1
+  082373010  4BFCFD49             bl 0x82342d58
+  082373014  4872330D             bl 0x82a96320
+  082373018  38600003             li r3,0x3
+  08237301C  FFC00818             frsp f30,f1
+  082373020  4BFCFD39             bl 0x82342d58
+  082373024  487232FD             bl 0x82a96320
+  082373028  38600004             li r3,0x4
+  08237302C  FFA00818             frsp f29,f1
+  082373030  4BFCFD29             bl 0x82342d58
+  082373034  487232ED             bl 0x82a96320
+  082373038  38600005             li r3,0x5
+  08237303C  FF800818             frsp f28,f1
+  082373040  4BFCFD19             bl 0x82342d58
+  082373044  487232DD             bl 0x82a96320
+  082373048  38600006             li r3,0x6
+  08237304C  FF600818             frsp f27,f1
+  082373050  4BFCFD09             bl 0x82342d58
+  082373054  487232CD             bl 0x82a96320
+  082373058  C01F0100             lfs f0,0x100(r31)
+  08237305C  38C10060             addi r6,r1,0x60
+  082373060  FC400818             frsp f2,f1
+  082373064  EFBD0028             fsubs f29,f29,f0
+  082373068  FC60D890             fmr f3,f27
+  08237306C  FC20E090             fmr f1,f28
+  082373070  4BFFFE71             bl 0x82372ee0
+  082373074  C1A10060             lfs f13,0x60(r1)
+  082373078  3D408202             lis r10,-0x7dfe
+  08237307C  ED4DF82A             fadds f10,f13,f31
+  082373080  C1610064             lfs f11,0x64(r1)
+  082373084  C1210068             lfs f9,0x68(r1)
+  082373088  ED0BF02A             fadds f8,f11,f30
+  08237308C  ECE9E82A             fadds f7,f9,f29
+  082373090  D15F001C             stfs f10,0x1c(r31)
+  082373094  D11F0020             stfs f8,0x20(r31)
+  082373098  38810070             addi r4,r1,0x70
+  08237309C  D0FF0024             stfs f7,0x24(r31)
+  0823730A0  38610050             addi r3,r1,0x50
+  0823730A4  C18A2004             lfs f12,0x2004(r10)
+  0823730A8  397F001C             addi r11,r31,0x1c
+  0823730AC  EC1F5028             fsubs f0,f31,f10
+  0823730B0  D0010050             stfs f0,0x50(r1)
+  0823730B4  C0BF0020             lfs f5,0x20(r31)
+  0823730B8  EDBE2828             fsubs f13,f30,f5
+  0823730BC  D1A10054             stfs f13,0x54(r1)
+  0823730C0  EC8D0372             fmuls f4,f13,f13
+  0823730C4  C07F0024             lfs f3,0x24(r31)
+  0823730C8  EC5D1828             fsubs f2,f29,f3
+  0823730CC  EC2220BA             fmadds f1,f2,f2,f4
+  0823730D0  FCC05090             fmr f6,f10
+  0823730D4  ED60083A             fmadds f11,f0,f0,f1
+  0823730D8  ED40582C             fsqrts f10,f11
+  0823730DC  FD205050             fneg f9,f10
+  0823730E0  FD09532E             fsel f8,f9,f12,f10
+  0823730E4  ECEC4024             fdivs f7,f12,f8
+  0823730E8  ECC70032             fmuls f6,f7,f0
+  0823730EC  D0C10050             stfs f6,0x50(r1)
+  0823730F0  ECAD01F2             fmuls f5,f13,f7
+  0823730F4  D0A10054             stfs f5,0x54(r1)
+  0823730F8  EC8201F2             fmuls f4,f2,f7
+  0823730FC  D0810058             stfs f4,0x58(r1)
+  082373100  483ECA21             bl 0x8275fb20
+  082373104  38610070             addi r3,r1,0x70
+  082373108  480676A9             bl 0x823da7b0
+LAB_8237310c:
+  08237310C  382100C0             addi r1,r1,0xc0
+  082373110  3981FFF0             subi r12,r1,0x10
+  082373114  4871A36D             bl 0x82a8d480
+  082373118  8181FFF8             lwz r12,-0x8(r1)
+  08237311C  7D8803A6             mtspr LR,r12
+  082373120  EBE1FFF0             ld r31,-0x10(r1)
+  082373124  4E800020             blr
 
 ; 082372650  CG_PlayRumble_f  (cgame/cg_consolecmds.cpp:435)
   082372650  7D8802A6             mfspr r12,LR
@@ -313,6 +885,139 @@ LAB_82372710:
   082372724  7D8803A6             mtspr LR,r12
   082372728  4E800020             blr
 
+; 082372730  CG_HideHud_f  (cgame/cg_consolecmds.cpp:457)
+  082372730  7D8802A6             mfspr r12,LR
+  082372734  9181FFF8             stw r12,-0x8(r1)
+  082372738  9421FFA0             stwu r1,-0x60(r1)
+  08237273C  4831BD15             bl 0x8268e450
+  082372740  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  082372744  2B0B0000             cmplwi cr6,r11,0x0
+  082372748  409A0028             bne cr6,0x82372770
+  08237274C  3D608200             lis r11,-0x7e00
+  082372750  3D408200             lis r10,-0x7e00
+  082372754  3D208202             lis r9,-0x7dfe
+  082372758  38EB49CC             addi r7,r11,0x49cc
+  08237275C  38CA0BDC             addi r6,r10,0xbdc
+  082372760  38692758             addi r3,r9,0x2758
+  082372764  38A00000             li r5,0x0
+  082372768  388000EF             li r4,0xef
+  08237276C  483DE99D             bl 0x82751108
+LAB_82372770:
+  082372770  38800000             li r4,0x0
+  082372774  38600000             li r3,0x0
+  082372778  48002411             bl 0x82374b88
+  08237277C  38210060             addi r1,r1,0x60
+  082372780  8181FFF8             lwz r12,-0x8(r1)
+  082372784  7D8803A6             mtspr LR,r12
+  082372788  4E800020             blr
+
+; 082372790  UpdateGlowTweaks_f  (cgame/cg_consolecmds.cpp:464)
+  082372790  7D8802A6             mfspr r12,LR
+  082372794  9181FFF8             stw r12,-0x8(r1)
+  082372798  9421FFA0             stwu r1,-0x60(r1)
+  08237279C  4831BCB5             bl 0x8268e450
+  0823727A0  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  0823727A4  2B0B0000             cmplwi cr6,r11,0x0
+  0823727A8  409A0028             bne cr6,0x823727d0
+  0823727AC  3D608200             lis r11,-0x7e00
+  0823727B0  3D408200             lis r10,-0x7e00
+  0823727B4  3D208202             lis r9,-0x7dfe
+  0823727B8  38EB49CC             addi r7,r11,0x49cc
+  0823727BC  38CA0BDC             addi r6,r10,0xbdc
+  0823727C0  38692758             addi r3,r9,0x2758
+  0823727C4  38A00000             li r5,0x0
+  0823727C8  388000EF             li r4,0xef
+  0823727CC  483DE93D             bl 0x82751108
+LAB_823727d0:
+  0823727D0  38600000             li r3,0x0
+  0823727D4  4805241D             bl 0x823c4bf0
+  0823727D8  4806CB61             bl 0x823df338
+  0823727DC  38210060             addi r1,r1,0x60
+  0823727E0  8181FFF8             lwz r12,-0x8(r1)
+  0823727E4  7D8803A6             mtspr LR,r12
+  0823727E8  4E800020             blr
+
+; 0823727F0  UpdateFilmTweaks_f  (cgame/cg_consolecmds.cpp:474)
+  0823727F0  7D8802A6             mfspr r12,LR
+  0823727F4  9181FFF8             stw r12,-0x8(r1)
+  0823727F8  9421FFA0             stwu r1,-0x60(r1)
+  0823727FC  4831BC55             bl 0x8268e450
+  082372800  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  082372804  2B0B0000             cmplwi cr6,r11,0x0
+  082372808  409A0028             bne cr6,0x82372830
+  08237280C  3D608200             lis r11,-0x7e00
+  082372810  3D408200             lis r10,-0x7e00
+  082372814  3D208202             lis r9,-0x7dfe
+  082372818  38EB49CC             addi r7,r11,0x49cc
+  08237281C  38CA0BDC             addi r6,r10,0xbdc
+  082372820  38692758             addi r3,r9,0x2758
+  082372824  38A00000             li r5,0x0
+  082372828  388000EF             li r4,0xef
+  08237282C  483DE8DD             bl 0x82751108
+LAB_82372830:
+  082372830  38600000             li r3,0x0
+  082372834  480523BD             bl 0x823c4bf0
+  082372838  4806CC01             bl 0x823df438
+  08237283C  38210060             addi r1,r1,0x60
+  082372840  8181FFF8             lwz r12,-0x8(r1)
+  082372844  7D8803A6             mtspr LR,r12
+  082372848  4E800020             blr
+
+; 082372850  UpdateCharPrimaryTweaks_f  (cgame/cg_consolecmds.cpp:484)
+  082372850  4806CCE0             b 0x823df530
+
+; 082372858  UpdateViewModelPrimaryTweaks_f  (cgame/cg_consolecmds.cpp:490)
+  082372858  4806CDB8             b 0x823df610
+
+; 082372860  UpdateMaterialBloomTweaks_f  (cgame/cg_consolecmds.cpp:496)
+  082372860  4806CE90             b 0x823df6f0
+
+; 082372868  UpdateVolumeLightScatterTweaks_f  (cgame/cg_consolecmds.cpp:502)
+  082372868  4806CFA0             b 0x823df808
+
+; 082372870  UpdateSSAOTweaks_f  (cgame/cg_consolecmds.cpp:508)
+  082372870  4806D090             b 0x823df900
+
+; 082372878  UpdateGlareTweaks_f  (cgame/cg_consolecmds.cpp:514)
+  082372878  4806D130             b 0x823df9a8
+
+; 082372880  UpdateRimLightTweaks_f  (cgame/cg_consolecmds.cpp:520)
+  082372880  4806D218             b 0x823dfa98
+
+; 082372888  UpdateSurfaceHDRTweaks_f  (cgame/cg_consolecmds.cpp:526)
+  082372888  4806D370             b 0x823dfbf8
+
+; 082372890  UpdateColorizationTweaks_f  (cgame/cg_consolecmds.cpp:532)
+  082372890  4806D410             b 0x823dfca0
+
+; 082372898  UpdateLastUsedTweaks_f  (cgame/cg_consolecmds.cpp:538)
+  082372898  4806D488             b 0x823dfd20
+
+; 0823728A0  DisableClientSideVisionSets  (cgame/cg_consolecmds.cpp:544)
+  0823728A0  7D8802A6             mfspr r12,LR
+  0823728A4  9181FFF8             stw r12,-0x8(r1)
+  0823728A8  9421FFA0             stwu r1,-0x60(r1)
+  0823728AC  4831BBA5             bl 0x8268e450
+  0823728B0  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  0823728B4  2B0B0000             cmplwi cr6,r11,0x0
+  0823728B8  409A0028             bne cr6,0x823728e0
+  0823728BC  3D608200             lis r11,-0x7e00
+  0823728C0  3D408200             lis r10,-0x7e00
+  0823728C4  3D208202             lis r9,-0x7dfe
+  0823728C8  38EB49CC             addi r7,r11,0x49cc
+  0823728CC  38CA0BDC             addi r6,r10,0xbdc
+  0823728D0  38692758             addi r3,r9,0x2758
+  0823728D4  38A00000             li r5,0x0
+  0823728D8  388000EF             li r4,0xef
+  0823728DC  483DE82D             bl 0x82751108
+LAB_823728e0:
+  0823728E0  38600000             li r3,0x0
+  0823728E4  4805230D             bl 0x823c4bf0
+  0823728E8  38210060             addi r1,r1,0x60
+  0823728EC  8181FFF8             lwz r12,-0x8(r1)
+  0823728F0  7D8803A6             mtspr LR,r12
+  0823728F4  4E800020             blr
+
 ; 0823728F8  EnableClientSideVisionSets  (cgame/cg_consolecmds.cpp:552)
   0823728F8  7D8802A6             mfspr r12,LR
   0823728FC  9181FFF8             stw r12,-0x8(r1)
@@ -338,6 +1043,56 @@ LAB_82372938:
   082372948  8181FFF8             lwz r12,-0x8(r1)
   08237294C  7D8803A6             mtspr LR,r12
   082372950  4E800020             blr
+
+; 082372958  R_Cmd_DebugLighting  (cgame/cg_consolecmds.cpp:562)
+  082372958  7D8802A6             mfspr r12,LR
+  08237295C  9181FFF8             stw r12,-0x8(r1)
+  082372960  FBC1FFE8             std r30,-0x18(r1)
+  082372964  FBE1FFF0             std r31,-0x10(r1)
+  082372968  9421FF90             stwu r1,-0x70(r1)
+  08237296C  3FC082D6             lis r30,-0x7d2a
+  082372970  3D608200             lis r11,-0x7e00
+  082372974  3BEB4420             addi r31,r11,0x4420
+  082372978  817E0F10             lwz r11,0xf10(r30)
+  08237297C  2B0B0000             cmplwi cr6,r11,0x0
+  082372980  409A0038             bne cr6,0x823729b8
+  082372984  3D608200             lis r11,-0x7e00
+  082372988  38800000             li r4,0x0
+  08237298C  386B0FE4             addi r3,r11,0xfe4
+  082372990  4842D611             bl 0x8279ffa0
+  082372994  3D408200             lis r10,-0x7e00
+  082372998  3D208200             lis r9,-0x7e00
+  08237299C  7C681B78             or r8,r3,r3
+  0823729A0  38EA0FDC             addi r7,r10,0xfdc
+  0823729A4  38C90FD4             addi r6,r9,0xfd4
+  0823729A8  38A00000             li r5,0x0
+  0823729AC  3880069C             li r4,0x69c
+  0823729B0  7FE3FB78             or r3,r31,r31
+  0823729B4  483DE755             bl 0x82751108
+LAB_823729b8:
+  0823729B8  3D6082D6             lis r11,-0x7d2a
+  0823729BC  810B0F0C             lwz r8,0xf0c(r11)
+  0823729C0  2B080000             cmplwi cr6,r8,0x0
+  0823729C4  409A0020             bne cr6,0x823729e4
+  0823729C8  3D608200             lis r11,-0x7e00
+  0823729CC  7FE3FB78             or r3,r31,r31
+  0823729D0  38CB0F90             addi r6,r11,0xf90
+  0823729D4  38E00000             li r7,0x0
+  0823729D8  38A00000             li r5,0x0
+  0823729DC  3880069D             li r4,0x69d
+  0823729E0  483DE729             bl 0x82751108
+LAB_823729e4:
+  0823729E4  817E0F10             lwz r11,0xf10(r30)
+  0823729E8  38800000             li r4,0x0
+  0823729EC  3C6B0002             addis r3,r11,0x2
+  0823729F0  386317A4             addi r3,r3,0x17a4
+  0823729F4  485E4A45             bl 0x82957438
+  0823729F8  38210070             addi r1,r1,0x70
+  0823729FC  8181FFF8             lwz r12,-0x8(r1)
+  082372A00  7D8803A6             mtspr LR,r12
+  082372A04  EBC1FFE8             ld r30,-0x18(r1)
+  082372A08  EBE1FFF0             ld r31,-0x10(r1)
+  082372A0C  4E800020             blr
 
 ; 082372A10  R_Cmd_DebugLightingBox  (cgame/cg_consolecmds.cpp:571)
   082372A10  7D8802A6             mfspr r12,LR
@@ -392,6 +1147,127 @@ LAB_82372a9c:
 ; 082372AC8  R_Cmd_LightGridCacheStatus  (cgame/cg_consolecmds.cpp:580)
   082372AC8  7D8802A6             mfspr r12,LR
   082372ACC  4871A50D             bl 0x82a8cfd8
+  082372AD0  DBE1FFD0             stfd f31,-0x30(r1)
+  082372AD4  9421FF70             stwu r1,-0x90(r1)
+  082372AD8  48598191             bl 0x8290ac68
+  082372ADC  7C7F1B78             or r31,r3,r3
+  082372AE0  48598179             bl 0x8290ac58
+  082372AE4  7C7E1B78             or r30,r3,r3
+  082372AE8  7FA3FA14             add r29,r3,r31
+  082372AEC  4859818D             bl 0x8290ac78
+  082372AF0  7C7C1B78             or r28,r3,r3
+  082372AF4  48598195             bl 0x8290ac88
+  082372AF8  3D608202             lis r11,-0x7dfe
+  082372AFC  3D408202             lis r10,-0x7dfe
+  082372B00  7C651B78             or r5,r3,r3
+  082372B04  388A2AC0             addi r4,r10,0x2ac0
+  082372B08  38600000             li r3,0x0
+  082372B0C  C82B2B08             lfd f1,0x2b08(r11)
+  082372B10  7F87E378             or r7,r28,r28
+  082372B14  D8210028             stfd f1,0x28(r1)
+  082372B18  E8C10028             ld r6,0x28(r1)
+  082372B1C  4830654D             bl 0x82679068
+  082372B20  3D208208             lis r9,-0x7df8
+  082372B24  2B1D0000             cmplwi cr6,r29,0x0
+  082372B28  38600000             li r3,0x0
+  082372B2C  C3E9DBDC             lfs f31,-0x2424(r9)
+  082372B30  419A0074             beq cr6,0x82372ba4
+  082372B34  7BEB0020             rldicl r11,r31,0x0,0x20
+  082372B38  7BCA0020             rldicl r10,r30,0x0,0x20
+  082372B3C  F9610050             std r11,0x50(r1)
+  082372B40  C8010050             lfd f0,0x50(r1)
+  082372B44  F9410050             std r10,0x50(r1)
+  082372B48  C9A10050             lfd f13,0x50(r1)
+  082372B4C  7BA90020             rldicl r9,r29,0x0,0x20
+  082372B50  FD20069C             fcfid f9,f0
+  082372B54  F9210050             std r9,0x50(r1)
+  082372B58  C9810050             lfd f12,0x50(r1)
+  082372B5C  FD60669C             fcfid f11,f12
+  082372B60  3D008202             lis r8,-0x7dfe
+  082372B64  FD405818             frsp f10,f11
+  082372B68  38882A80             addi r4,r8,0x2a80
+  082372B6C  FD006E9C             fcfid f8,f13
+  082372B70  7FC7F378             or r7,r30,r30
+  082372B74  FCC04818             frsp f6,f9
+  082372B78  7FE5FB78             or r5,r31,r31
+  082372B7C  ECEA07F2             fmuls f7,f10,f31
+  082372B80  FCA04018             frsp f5,f8
+  082372B84  EC263824             fdivs f1,f6,f7
+  082372B88  D8210028             stfd f1,0x28(r1)
+  082372B8C  EC453824             fdivs f2,f5,f7
+  082372B90  D8410038             stfd f2,0x38(r1)
+  082372B94  E8C10028             ld r6,0x28(r1)
+  082372B98  E9010038             ld r8,0x38(r1)
+  082372B9C  483064CD             bl 0x82679068
+  082372BA0  48000014             b 0x82372bb4
+LAB_82372ba4:
+  082372BA4  3D608202             lis r11,-0x7dfe
+  082372BA8  38A00000             li r5,0x0
+  082372BAC  388B2A58             addi r4,r11,0x2a58
+  082372BB0  483064B9             bl 0x82679068
+LAB_82372bb4:
+  082372BB4  48598105             bl 0x8290acb8
+  082372BB8  7C7F1B78             or r31,r3,r3
+  082372BBC  485980ED             bl 0x8290aca8
+  082372BC0  7C7E1B78             or r30,r3,r3
+  082372BC4  7FA3FA14             add r29,r3,r31
+  082372BC8  485980D1             bl 0x8290ac98
+  082372BCC  7C7C1B78             or r28,r3,r3
+  082372BD0  485980C1             bl 0x8290ac90
+  082372BD4  3D608202             lis r11,-0x7dfe
+  082372BD8  3D408202             lis r10,-0x7dfe
+  082372BDC  7C651B78             or r5,r3,r3
+  082372BE0  388A2A00             addi r4,r10,0x2a00
+  082372BE4  38600000             li r3,0x0
+  082372BE8  C82B2A50             lfd f1,0x2a50(r11)
+  082372BEC  7F87E378             or r7,r28,r28
+  082372BF0  D8210028             stfd f1,0x28(r1)
+  082372BF4  E8C10028             ld r6,0x28(r1)
+  082372BF8  48306471             bl 0x82679068
+  082372BFC  2B1D0000             cmplwi cr6,r29,0x0
+  082372C00  38600000             li r3,0x0
+  082372C04  419A007C             beq cr6,0x82372c80
+  082372C08  7BEB0020             rldicl r11,r31,0x0,0x20
+  082372C0C  7BA90020             rldicl r9,r29,0x0,0x20
+  082372C10  F9610050             std r11,0x50(r1)
+  082372C14  C8010050             lfd f0,0x50(r1)
+  082372C18  F9210050             std r9,0x50(r1)
+  082372C1C  C9A10050             lfd f13,0x50(r1)
+  082372C20  7BCA0020             rldicl r10,r30,0x0,0x20
+  082372C24  FD00069C             fcfid f8,f0
+  082372C28  FD806E9C             fcfid f12,f13
+  082372C2C  F9410058             std r10,0x58(r1)
+  082372C30  C9610058             lfd f11,0x58(r1)
+  082372C34  FD205E9C             fcfid f9,f11
+  082372C38  FD406018             frsp f10,f12
+  082372C3C  3D008202             lis r8,-0x7dfe
+  082372C40  FCC04818             frsp f6,f9
+  082372C44  7FC7F378             or r7,r30,r30
+  082372C48  388829B8             addi r4,r8,0x29b8
+  082372C4C  FCA04018             frsp f5,f8
+  082372C50  7FE5FB78             or r5,r31,r31
+  082372C54  ECEA07F2             fmuls f7,f10,f31
+  082372C58  EC463824             fdivs f2,f6,f7
+  082372C5C  D8410038             stfd f2,0x38(r1)
+  082372C60  E9010038             ld r8,0x38(r1)
+  082372C64  EC253824             fdivs f1,f5,f7
+  082372C68  D8210028             stfd f1,0x28(r1)
+  082372C6C  E8C10028             ld r6,0x28(r1)
+  082372C70  483063F9             bl 0x82679068
+  082372C74  38210090             addi r1,r1,0x90
+  082372C78  CBE1FFD0             lfd f31,-0x30(r1)
+  082372C7C  4871A3AC             b 0x82a8d028
+LAB_82372c80:
+  082372C80  3D608202             lis r11,-0x7dfe
+  082372C84  38A00000             li r5,0x0
+  082372C88  388B2988             addi r4,r11,0x2988
+  082372C8C  483063DD             bl 0x82679068
+  082372C90  38210090             addi r1,r1,0x90
+  082372C94  CBE1FFD0             lfd f31,-0x30(r1)
+  082372C98  4871A390             b 0x82a8d028
+
+; 082372CA0  R_Cmd_ResetLightGridCacheProfiler  (cgame/cg_consolecmds.cpp:632)
+  082372CA0  48597F90             b 0x8290ac30
 
 ; 082373128  CG_InitConsoleCommands  (cgame/cg_consolecmds.cpp:646)
   082373128  7D8802A6             mfspr r12,LR

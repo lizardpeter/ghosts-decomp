@@ -20,7 +20,6 @@ undefined2 Com_GetCSplinePointCount(uint param_1)
   uVar2 = (param_1 & 0xffff) + 0xffff;
   uVar1 = uVar2 & 0xffff;
   if (*(ushort *)(DAT_83b79f98 + 0x78) <= uVar1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f6840,0xe,0,0xffffffff82000c0c,0xffffffff821f6898);
   }
   return *(undefined2 *)((uVar1 + (uVar2 & 0xffff) * 2) * 4 + *(int *)(DAT_83b79f98 + 0x7c));
@@ -38,7 +37,6 @@ double Com_GetCSplineLength(uint param_1)
   uVar2 = (param_1 & 0xffff) + 0xffff;
   uVar1 = uVar2 & 0xffff;
   if (*(ushort *)(DAT_83b79f98 + 0x78) <= uVar1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f6840,0x16,0,0xffffffff82000c0c,0xffffffff821f6898);
   }
   return (double)*(float *)((uVar1 + (uVar2 & 0xffff) * 2) * 4 + *(int *)(DAT_83b79f98 + 0x7c) + 4);
@@ -47,31 +45,76 @@ double Com_GetCSplineLength(uint param_1)
 
 // 0828F5130  Com_GetCSplinePointId  (universal/com_cspline.cpp:28)
 
-void Com_GetCSplinePointId(void)
+undefined4 Com_GetCSplinePointId(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  ulonglong uVar1;
+  ulonglong uVar2;
+  ulonglong uVar3;
+  
+  uVar2 = FUN_82c7e520();
+  uVar3 = (uVar2 & 0xffff) + 0xffff;
+  uVar1 = uVar3 & 0xffff;
+  if (*(ushort *)(DAT_83b79f98 + 0x78) <= uVar1) {
+    MyAssertHandler(0xffffffff821f6840,0x1e,0,0xffffffff82000c0c,0xffffffff821f6898);
+  }
+  uVar2 = Com_GetCSplinePointCount(uVar2);
+  if ((uVar2 & 0xffff) <= (param_2 & 0xffff)) {
+    MyAssertHandler(0xffffffff821f6840,0x1f,0,0xffffffff82000c0c,0xffffffff821f68bc);
+  }
+  return *(undefined4 *)
+          (*(int *)(((int)uVar1 + ((uint)uVar3 & 0xffff) * 2) * 4 + *(int *)(DAT_83b79f98 + 0x7c) +
+                   8) + (int)(param_2 & 0xffff) * 0x3c + 4);
 }
 
 
 // 0828F5200  Com_GetCSplinePointLabel  (universal/com_cspline.cpp:37)
 
-void Com_GetCSplinePointLabel(void)
+undefined4 Com_GetCSplinePointLabel(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  ulonglong uVar1;
+  ulonglong uVar2;
+  ulonglong uVar3;
+  
+  uVar2 = FUN_82c7e520();
+  uVar3 = (uVar2 & 0xffff) + 0xffff;
+  uVar1 = uVar3 & 0xffff;
+  if (*(ushort *)(DAT_83b79f98 + 0x78) <= uVar1) {
+    MyAssertHandler(0xffffffff821f6840,0x27,0,0xffffffff82000c0c,0xffffffff821f6898);
+  }
+  uVar2 = Com_GetCSplinePointCount(uVar2);
+  if ((uVar2 & 0xffff) <= (param_2 & 0xffff)) {
+    MyAssertHandler(0xffffffff821f6840,0x28,0,0xffffffff82000c0c,0xffffffff821f68bc);
+  }
+  return *(undefined4 *)
+          (*(int *)(((int)uVar1 + ((uint)uVar3 & 0xffff) * 2) * 4 + *(int *)(DAT_83b79f98 + 0x7c) +
+                   8) + (int)(param_2 & 0xffff) * 0x3c + 8);
 }
 
 
 // 0828F52D0  Com_GetCSplinePointTension  (universal/com_cspline.cpp:46)
 
-void Com_GetCSplinePointTension(void)
+double Com_GetCSplinePointTension(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  ulonglong uVar1;
+  ulonglong uVar2;
+  ulonglong uVar3;
+  
+  uVar2 = FUN_82c7e520();
+  uVar3 = (uVar2 & 0xffff) + 0xffff;
+  uVar1 = uVar3 & 0xffff;
+  if (*(ushort *)(DAT_83b79f98 + 0x78) <= uVar1) {
+    MyAssertHandler(0xffffffff821f6840,0x30,0,0xffffffff82000c0c,0xffffffff821f6898);
+  }
+  uVar2 = Com_GetCSplinePointCount(uVar2);
+  if ((uVar2 & 0xffff) <= (param_2 & 0xffff)) {
+    MyAssertHandler(0xffffffff821f6840,0x31,0,0xffffffff82000c0c,0xffffffff821f68bc);
+  }
+  return (double)*(float *)(*(int *)(((int)uVar1 + ((uint)uVar3 & 0xffff) * 2) * 4 +
+                                     *(int *)(DAT_83b79f98 + 0x7c) + 8) +
+                            (int)(param_2 & 0xffff) * 0x3c + 0xc);
 }
 
 
@@ -89,12 +132,10 @@ void Com_GetCSplinePointPosition(undefined8 param_1,ulonglong param_2,undefined4
   uVar4 = (uVar3 & 0xffff) + 0xffff;
   uVar2 = uVar4 & 0xffff;
   if (*(ushort *)(DAT_83b79f98 + 0x78) <= uVar2) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f6840,0x39,0,0xffffffff82000c0c,0xffffffff821f6898);
   }
   uVar3 = Com_GetCSplinePointCount(uVar3);
   if ((uVar3 & 0xffff) <= (param_2 & 0xffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f6840,0x3a,0,0xffffffff82000c0c,0xffffffff821f68bc);
   }
   iVar1 = *(int *)(((int)uVar2 + ((uint)uVar4 & 0xffff) * 2) * 4 + *(int *)(DAT_83b79f98 + 0x7c) + 8
@@ -120,12 +161,10 @@ void Com_GetCSplinePointCorridorDims(undefined8 param_1,ulonglong param_2,undefi
   uVar4 = (uVar3 & 0xffff) + 0xffff;
   uVar2 = uVar4 & 0xffff;
   if (*(ushort *)(DAT_83b79f98 + 0x78) <= uVar2) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f6840,0x42,0,0xffffffff82000c0c,0xffffffff821f6898);
   }
   uVar3 = Com_GetCSplinePointCount(uVar3);
   if ((uVar3 & 0xffff) <= (param_2 & 0xffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f6840,0x43,0,0xffffffff82000c0c,0xffffffff821f68bc);
   }
   iVar1 = *(int *)(((int)uVar2 + ((uint)uVar4 & 0xffff) * 2) * 4 + *(int *)(DAT_83b79f98 + 0x7c) + 8
@@ -150,12 +189,10 @@ void Com_GetCSplinePointTangent(undefined8 param_1,ulonglong param_2,undefined4 
   uVar4 = (uVar3 & 0xffff) + 0xffff;
   uVar2 = uVar4 & 0xffff;
   if (*(ushort *)(DAT_83b79f98 + 0x78) <= uVar2) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f6840,0x4b,0,0xffffffff82000c0c,0xffffffff821f6898);
   }
   uVar3 = Com_GetCSplinePointCount(uVar3);
   if ((uVar3 & 0xffff) <= (param_2 & 0xffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f6840,0x4c,0,0xffffffff82000c0c,0xffffffff821f68bc);
   }
   iVar1 = *(int *)(((int)uVar2 + ((uint)uVar4 & 0xffff) * 2) * 4 + *(int *)(DAT_83b79f98 + 0x7c) + 8
@@ -169,11 +206,26 @@ void Com_GetCSplinePointTangent(undefined8 param_1,ulonglong param_2,undefined4 
 
 // 0828F53A0  Com_GetCSplinePointDistToNextPoint  (universal/com_cspline.cpp:82)
 
-void Com_GetCSplinePointDistToNextPoint(void)
+double Com_GetCSplinePointDistToNextPoint(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  ulonglong uVar1;
+  ulonglong uVar2;
+  ulonglong uVar3;
+  
+  uVar2 = FUN_82c7e520();
+  uVar3 = (uVar2 & 0xffff) + 0xffff;
+  uVar1 = uVar3 & 0xffff;
+  if (*(ushort *)(DAT_83b79f98 + 0x78) <= uVar1) {
+    MyAssertHandler(0xffffffff821f6840,0x54,0,0xffffffff82000c0c,0xffffffff821f6898);
+  }
+  uVar2 = Com_GetCSplinePointCount(uVar2);
+  if ((uVar2 & 0xffff) <= (param_2 & 0xffff)) {
+    MyAssertHandler(0xffffffff821f6840,0x55,0,0xffffffff82000c0c,0xffffffff821f68bc);
+  }
+  return (double)*(float *)(*(int *)(((int)uVar1 + ((uint)uVar3 & 0xffff) * 2) * 4 +
+                                     *(int *)(DAT_83b79f98 + 0x7c) + 8) +
+                            (int)(param_2 & 0xffff) * 0x3c + 0x30);
 }
 
 
@@ -201,51 +253,48 @@ double Com_CalcCSplinePosition(undefined8 param_1,uint param_2,undefined8 param_
   uVar9 = FUN_82c7e51c();
   uVar11 = (uVar9 & 0xffff) + 0xffff;
   uVar7 = uVar11 & 0xffff;
+  dVar13 = extraout_f1;
   if (*(ushort *)(DAT_83b79f98 + 0x78) <= uVar7) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f6840,0x60,0,0xffffffff82000c0c,0xffffffff821f6898);
   }
-  dVar13 = extraout_f1;
   uVar10 = Com_GetCSplinePointCount(uVar9);
   if ((int)((uVar10 & 0xffff) - 1) <= (int)(param_2 & 0xffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f6840,0x61,0,0xffffffff82000c0c,0xffffffff821f68f4);
   }
-  if ((0.0 <= dVar13) && (dVar13 <= 1.0)) {
-    iVar6 = (param_2 & 0xffff) * 0x3c;
-    dVar12 = (double)(float)(dVar13 * dVar13);
-    iVar8 = ((int)uVar7 + ((uint)uVar11 & 0xffff) * 2) * 4;
-    dVar14 = (double)(float)(dVar12 * dVar13);
-    iVar4 = *(int *)(*(int *)(*(int *)(DAT_83b79f98 + 0x7c) + iVar8 + 8) + iVar6 + 0x34);
-    fVar1 = *(float *)(iVar4 + 0x24);
-    *param_4 = fVar1;
-    fVar2 = *(float *)(iVar4 + 0x28);
-    param_4[1] = fVar2;
-    fVar3 = *(float *)(iVar4 + 0x2c);
-    param_4[2] = fVar3;
-    iVar4 = *(int *)(*(int *)(*(int *)(DAT_83b79f98 + 0x7c) + iVar8 + 8) + iVar6 + 0x34);
-    fVar1 = (float)((double)*(float *)(iVar4 + 0x18) * dVar13 + (double)fVar1);
-    *param_4 = fVar1;
-    fVar2 = (float)((double)*(float *)(iVar4 + 0x1c) * dVar13 + (double)fVar2);
-    param_4[1] = fVar2;
-    fVar3 = (float)((double)*(float *)(iVar4 + 0x20) * dVar13 + (double)fVar3);
-    param_4[2] = fVar3;
-    iVar4 = *(int *)(*(int *)(*(int *)(DAT_83b79f98 + 0x7c) + iVar8 + 8) + iVar6 + 0x34);
-    fVar1 = (float)((double)*(float *)(iVar4 + 0xc) * dVar12 + (double)fVar1);
-    *param_4 = fVar1;
-    fVar2 = (float)((double)*(float *)(iVar4 + 0x10) * dVar12 + (double)fVar2);
-    param_4[1] = fVar2;
-    fVar3 = (float)((double)*(float *)(iVar4 + 0x14) * dVar12 + (double)fVar3);
-    dVar13 = (double)fVar3;
-    param_4[2] = fVar3;
-    pfVar5 = *(float **)(*(int *)(*(int *)(DAT_83b79f98 + 0x7c) + iVar8 + 8) + iVar6 + 0x34);
-    *param_4 = (float)((double)*pfVar5 * dVar14 + (double)fVar1);
-    param_4[1] = (float)((double)pfVar5[1] * dVar14 + (double)fVar2);
-    param_4[2] = (float)((double)pfVar5[2] * dVar14 + dVar13);
-    return dVar13;
+  if ((dVar13 < 0.0) || (1.0 < dVar13)) {
+    MyAssertHandler(0xffffffff821f6840,0x62,0,0xffffffff82000c0c,0xffffffff821f6958);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff821f6840,0x62,0,0xffffffff82000c0c,0xffffffff821f6958);
+  iVar6 = (param_2 & 0xffff) * 0x3c;
+  dVar12 = (double)(float)(dVar13 * dVar13);
+  iVar8 = ((int)uVar7 + ((uint)uVar11 & 0xffff) * 2) * 4;
+  dVar14 = (double)(float)(dVar12 * dVar13);
+  iVar4 = *(int *)(*(int *)(*(int *)(DAT_83b79f98 + 0x7c) + iVar8 + 8) + iVar6 + 0x34);
+  fVar1 = *(float *)(iVar4 + 0x24);
+  *param_4 = fVar1;
+  fVar2 = *(float *)(iVar4 + 0x28);
+  param_4[1] = fVar2;
+  fVar3 = *(float *)(iVar4 + 0x2c);
+  param_4[2] = fVar3;
+  iVar4 = *(int *)(*(int *)(*(int *)(DAT_83b79f98 + 0x7c) + iVar8 + 8) + iVar6 + 0x34);
+  fVar1 = (float)((double)*(float *)(iVar4 + 0x18) * dVar13 + (double)fVar1);
+  *param_4 = fVar1;
+  fVar2 = (float)((double)*(float *)(iVar4 + 0x1c) * dVar13 + (double)fVar2);
+  param_4[1] = fVar2;
+  fVar3 = (float)((double)*(float *)(iVar4 + 0x20) * dVar13 + (double)fVar3);
+  param_4[2] = fVar3;
+  iVar4 = *(int *)(*(int *)(*(int *)(DAT_83b79f98 + 0x7c) + iVar8 + 8) + iVar6 + 0x34);
+  fVar1 = (float)((double)*(float *)(iVar4 + 0xc) * dVar12 + (double)fVar1);
+  *param_4 = fVar1;
+  fVar2 = (float)((double)*(float *)(iVar4 + 0x10) * dVar12 + (double)fVar2);
+  param_4[1] = fVar2;
+  fVar3 = (float)((double)*(float *)(iVar4 + 0x14) * dVar12 + (double)fVar3);
+  dVar13 = (double)fVar3;
+  param_4[2] = fVar3;
+  pfVar5 = *(float **)(*(int *)(*(int *)(DAT_83b79f98 + 0x7c) + iVar8 + 8) + iVar6 + 0x34);
+  *param_4 = (float)((double)*pfVar5 * dVar14 + (double)fVar1);
+  param_4[1] = (float)((double)pfVar5[1] * dVar14 + (double)fVar2);
+  param_4[2] = (float)((double)pfVar5[2] * dVar14 + dVar13);
+  return dVar13;
 }
 
 
@@ -273,43 +322,40 @@ double Com_CalcCSplineTangent(undefined8 param_1,uint param_2,undefined8 param_3
   uVar9 = FUN_82c7e51c();
   uVar11 = (uVar9 & 0xffff) + 0xffff;
   uVar7 = uVar11 & 0xffff;
+  dVar14 = extraout_f1;
   if (*(ushort *)(DAT_83b79f98 + 0x78) <= uVar7) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f6840,0x78,0,0xffffffff82000c0c,0xffffffff821f6898);
   }
-  dVar14 = extraout_f1;
   uVar10 = Com_GetCSplinePointCount(uVar9);
   if ((int)((uVar10 & 0xffff) - 1) <= (int)(param_2 & 0xffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f6840,0x79,0,0xffffffff82000c0c,0xffffffff821f68f4);
   }
-  if ((0.0 <= dVar14) && (dVar14 <= 1.0)) {
-    iVar6 = (param_2 & 0xffff) * 0x3c;
-    dVar12 = (double)(float)(dVar14 * dVar14);
-    iVar8 = ((int)uVar7 + ((uint)uVar11 & 0xffff) * 2) * 4;
-    iVar4 = *(int *)(*(int *)(*(int *)(DAT_83b79f98 + 0x7c) + iVar8 + 8) + iVar6 + 0x38);
-    fVar1 = *(float *)(iVar4 + 0x18);
-    *param_4 = fVar1;
-    fVar2 = *(float *)(iVar4 + 0x1c);
-    param_4[1] = fVar2;
-    fVar3 = *(float *)(iVar4 + 0x20);
-    param_4[2] = fVar3;
-    iVar4 = *(int *)(*(int *)(*(int *)(DAT_83b79f98 + 0x7c) + iVar8 + 8) + iVar6 + 0x38);
-    fVar1 = (float)((double)*(float *)(iVar4 + 0xc) * dVar14 + (double)fVar1);
-    dVar13 = (double)fVar1;
-    *param_4 = fVar1;
-    fVar1 = (float)((double)*(float *)(iVar4 + 0x10) * dVar14 + (double)fVar2);
-    param_4[1] = fVar1;
-    fVar2 = (float)((double)*(float *)(iVar4 + 0x14) * dVar14 + (double)fVar3);
-    param_4[2] = fVar2;
-    pfVar5 = *(float **)(*(int *)(*(int *)(DAT_83b79f98 + 0x7c) + iVar8 + 8) + iVar6 + 0x38);
-    *param_4 = (float)((double)*pfVar5 * dVar12 + dVar13);
-    param_4[1] = (float)((double)pfVar5[1] * dVar12 + (double)fVar1);
-    param_4[2] = (float)((double)pfVar5[2] * dVar12 + (double)fVar2);
-    return dVar13;
+  if ((dVar14 < 0.0) || (1.0 < dVar14)) {
+    MyAssertHandler(0xffffffff821f6840,0x7a,0,0xffffffff82000c0c,0xffffffff821f6958);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff821f6840,0x7a,0,0xffffffff82000c0c,0xffffffff821f6958);
+  iVar6 = (param_2 & 0xffff) * 0x3c;
+  dVar12 = (double)(float)(dVar14 * dVar14);
+  iVar8 = ((int)uVar7 + ((uint)uVar11 & 0xffff) * 2) * 4;
+  iVar4 = *(int *)(*(int *)(*(int *)(DAT_83b79f98 + 0x7c) + iVar8 + 8) + iVar6 + 0x38);
+  fVar1 = *(float *)(iVar4 + 0x18);
+  *param_4 = fVar1;
+  fVar2 = *(float *)(iVar4 + 0x1c);
+  param_4[1] = fVar2;
+  fVar3 = *(float *)(iVar4 + 0x20);
+  param_4[2] = fVar3;
+  iVar4 = *(int *)(*(int *)(*(int *)(DAT_83b79f98 + 0x7c) + iVar8 + 8) + iVar6 + 0x38);
+  fVar1 = (float)((double)*(float *)(iVar4 + 0xc) * dVar14 + (double)fVar1);
+  dVar13 = (double)fVar1;
+  *param_4 = fVar1;
+  fVar1 = (float)((double)*(float *)(iVar4 + 0x10) * dVar14 + (double)fVar2);
+  param_4[1] = fVar1;
+  fVar2 = (float)((double)*(float *)(iVar4 + 0x14) * dVar14 + (double)fVar3);
+  param_4[2] = fVar2;
+  pfVar5 = *(float **)(*(int *)(*(int *)(DAT_83b79f98 + 0x7c) + iVar8 + 8) + iVar6 + 0x38);
+  *param_4 = (float)((double)*pfVar5 * dVar12 + dVar13);
+  param_4[1] = (float)((double)pfVar5[1] * dVar12 + (double)fVar1);
+  param_4[2] = (float)((double)pfVar5[2] * dVar12 + (double)fVar2);
+  return dVar13;
 }
 
 
@@ -329,48 +375,165 @@ void Com_CalcCSplineCorridor(undefined8 param_1,uint param_2,undefined8 param_3,
   uVar3 = FUN_82c7e51c();
   uVar5 = (uVar3 & 0xffff) + 0xffff;
   uVar2 = uVar5 & 0xffff;
+  dVar6 = extraout_f1;
   if (*(ushort *)(DAT_83b79f98 + 0x78) <= uVar2) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f6840,0x8b,0,0xffffffff82000c0c,0xffffffff821f6898);
   }
-  dVar6 = extraout_f1;
   uVar4 = Com_GetCSplinePointCount(uVar3);
   if ((int)((uVar4 & 0xffff) - 1) <= (int)(param_2 & 0xffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f6840,0x8c,0,0xffffffff82000c0c,0xffffffff821f68f4);
   }
-  if ((0.0 <= dVar6) && (dVar6 <= 1.0)) {
-    iVar1 = *(int *)(((int)uVar2 + ((uint)uVar5 & 0xffff) * 2) * 4 + *(int *)(DAT_83b79f98 + 0x7c) +
-                    8) + (param_2 & 0xffff) * 0x3c;
-    *param_4 = (float)((double)(float)((double)*(float *)(iVar1 + 0x58) -
-                                      (double)*(float *)(iVar1 + 0x1c)) * dVar6 +
-                      (double)*(float *)(iVar1 + 0x1c));
-    param_4[1] = (float)((double)(float)((double)*(float *)(iVar1 + 0x5c) -
-                                        (double)*(float *)(iVar1 + 0x20)) * dVar6 +
-                        (double)*(float *)(iVar1 + 0x20));
-    return;
+  if ((dVar6 < 0.0) || (1.0 < dVar6)) {
+    MyAssertHandler(0xffffffff821f6840,0x8d,0,0xffffffff82000c0c,0xffffffff821f6958);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff821f6840,0x8d,0,0xffffffff82000c0c,0xffffffff821f6958);
+  iVar1 = *(int *)(((int)uVar2 + ((uint)uVar5 & 0xffff) * 2) * 4 + *(int *)(DAT_83b79f98 + 0x7c) + 8
+                  ) + (param_2 & 0xffff) * 0x3c;
+  *param_4 = (float)((double)(float)((double)*(float *)(iVar1 + 0x58) -
+                                    (double)*(float *)(iVar1 + 0x1c)) * dVar6 +
+                    (double)*(float *)(iVar1 + 0x1c));
+  param_4[1] = (float)((double)(float)((double)*(float *)(iVar1 + 0x5c) -
+                                      (double)*(float *)(iVar1 + 0x20)) * dVar6 +
+                      (double)*(float *)(iVar1 + 0x20));
+  return;
 }
 
 
 // 0828F5470  Com_CalcCSplinePointAlongSpline  (universal/com_cspline.cpp:148)
 
-void Com_CalcCSplinePointAlongSpline(void)
+void Com_CalcCSplinePointAlongSpline
+               (undefined8 param_1,double param_2,undefined8 param_3,undefined8 param_4,uint param_5
+               ,undefined8 param_6,ushort *param_7,float *param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
+  float fVar1;
+  float fVar2;
+  undefined8 uVar3;
+  uint uVar4;
+  ushort uVar5;
+  double dVar6;
+  double extraout_f1;
+  double dVar7;
+  double dVar8;
+  double dVar9;
+  double dVar10;
+  
   FUN_82c7e520();
+  uVar3 = FUN_82c7e988();
+  dVar8 = extraout_f1;
+  if ((int)(uint)*(ushort *)(DAT_83b79f98 + 0x78) <= (int)(((uint)uVar3 & 0xffff) - 1)) {
+    MyAssertHandler(0xffffffff821f6840,0x9a,0,0xffffffff82000c0c,0xffffffff821f6930);
+  }
+  uVar4 = Com_GetCSplinePointCount(uVar3);
+  if ((int)((uVar4 & 0xffff) - 1) <= (int)(param_5 & 0xffff)) {
+    MyAssertHandler(0xffffffff821f6840,0x9b,0,0xffffffff82000c0c,0xffffffff821f68f4);
+  }
+  *param_7 = (ushort)param_5;
+  *param_8 = (float)param_2;
+  dVar7 = (double)Com_GetCSplinePointDistToNextPoint(uVar3,*param_7);
+  dVar10 = (double)(float)(dVar8 / dVar7);
+  uVar5 = Com_GetCSplinePointCount(uVar3);
+  dVar8 = 0.0;
+  dVar9 = 1.0;
+  do {
+    while( true ) {
+      fVar2 = *param_8;
+      fVar1 = (float)((double)fVar2 + dVar10);
+      dVar6 = (double)fVar1;
+      if ((dVar6 <= dVar9) && (dVar8 <= dVar6)) {
+        *param_8 = fVar1;
+        FUN_82c7e9d4(1);
+        return;
+      }
+      if (dVar6 < dVar8) break;
+      if (dVar9 < dVar6) {
+        if ((int)(uVar5 - 2) <= (int)(uint)*param_7) {
+          *param_7 = uVar5 - 1;
+LAB_828f5634:
+          *param_8 = (float)dVar8;
+          FUN_82c7e9d4(0);
+          return;
+        }
+        *param_7 = *param_7 + 1;
+        dVar10 = (double)(float)((double)(float)((double)(float)(dVar10 - dVar9) + (double)fVar2) *
+                                dVar7);
+        dVar7 = (double)Com_GetCSplinePointDistToNextPoint(uVar3);
+        *param_8 = (float)dVar8;
+        dVar10 = (double)(float)(dVar10 / dVar7);
+      }
+    }
+    if (*param_7 == 0) {
+      *param_7 = 0;
+      goto LAB_828f5634;
+    }
+    dVar10 = (double)(float)(dVar6 * dVar7);
+    *param_7 = *param_7 - 1;
+    dVar7 = (double)Com_GetCSplinePointDistToNextPoint(uVar3);
+    *param_8 = (float)dVar9;
+    dVar10 = (double)(float)(dVar10 / dVar7);
+  } while( true );
 }
 
 
 // 0828F5E40  Com_CalcCSplineAccuratePointAlongSpline  (universal/com_cspline.cpp:218)
 
-void Com_CalcCSplineAccuratePointAlongSpline(void)
+void Com_CalcCSplineAccuratePointAlongSpline
+               (undefined8 param_1,double param_2,double param_3,undefined8 param_4,
+               undefined8 param_5,ulonglong param_6,undefined8 param_7,ushort *param_8,
+               float *param_9,int param_10)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 uVar1;
+  char cVar2;
+  int iVar3;
+  double extraout_f1;
+  double dVar4;
+  double dVar5;
+  double dVar6;
+  double dVar7;
+  double dVar8;
+  double dVar9;
+  float local_80;
+  float local_7c;
+  float local_78;
+  
   FUN_82c7e520();
+  uVar1 = FUN_82c7e97c();
+  iVar3 = 0;
+  dVar8 = extraout_f1;
+  dVar9 = extraout_f1;
+  Com_CalcCSplinePosition(param_2,uVar1,param_6);
+  dVar4 = param_2;
+  if (0 < param_10) {
+    dVar7 = (double)local_78;
+    dVar6 = (double)local_7c;
+    dVar5 = (double)local_80;
+    do {
+      if (ABS(dVar9) <= param_3) break;
+      cVar2 = Com_CalcCSplinePointAlongSpline(dVar9,param_2,uVar1);
+      if (cVar2 == '\0') {
+        FUN_82c7e9c8(0);
+        return;
+      }
+      iVar3 = iVar3 + 1;
+      Com_CalcCSplinePosition((double)*param_9,uVar1,*param_8);
+      param_2 = (double)*param_9;
+      dVar9 = (double)(float)(dVar8 - (double)SQRT((float)((double)local_7c - dVar6) *
+                                                   (float)((double)local_7c - dVar6) +
+                                                   (float)((double)local_78 - dVar7) *
+                                                   (float)((double)local_78 - dVar7) +
+                                                   (float)((double)local_80 - dVar5) *
+                                                   (float)((double)local_80 - dVar5)));
+    } while (iVar3 < param_10);
+  }
+  if (((0.0 < dVar8) && (((ulonglong)*param_8 < (param_6 & 0xffff) || ((double)*param_9 <= dVar4))))
+     || ((dVar8 < 0.0 && (((param_6 & 0xffff) < (ulonglong)*param_8 || (dVar4 <= (double)*param_9)))
+         ))) {
+    Com_CalcCSplinePointAlongSpline(dVar8,dVar4,uVar1);
+    FUN_82c7e9c8();
+  }
+  else {
+    FUN_82c7e9c8(1);
+  }
+  return;
 }
 

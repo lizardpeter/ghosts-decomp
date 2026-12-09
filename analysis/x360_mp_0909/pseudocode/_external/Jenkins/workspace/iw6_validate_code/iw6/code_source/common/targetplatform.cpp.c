@@ -2,11 +2,32 @@
 
 // 082320000  PlatformSelect  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/common/targetplatform.cpp:32)
 
-void PlatformSelect(void)
+undefined8 PlatformSelect(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  ulonglong uVar1;
+  int iVar2;
+  int iVar3;
+  int *piVar4;
+  
+  uVar1 = FUN_82c7e528();
+  if ((uVar1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82000bb8,0x23,0,0xffffffff82000c0c,0xffffffff82000c10);
+  }
+  iVar3 = 0;
+  piVar4 = &DAT_82d06b00;
+  while ((*piVar4 == 0 || (iVar2 = I_stricmp(uVar1), iVar2 != 0))) {
+    piVar4 = piVar4 + 1;
+    iVar3 = iVar3 + 1;
+    if (-0x7d2f94e5 < (int)piVar4) {
+      return 0;
+    }
+  }
+  if ((DAT_82e18d00 != 0) && (DAT_82e18d00 != iVar3)) {
+    Com_Error(0,0xffffffff82000b70,(&DAT_82d06b00)[DAT_82e18d00],(&DAT_82d06b00)[iVar3]);
+  }
+  DAT_82e18d00 = iVar3;
+  return 1;
 }
 
 
@@ -15,8 +36,17 @@ void PlatformSelect(void)
 void ListPlatformCmdLineOptions(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int *piVar1;
+  
   FUN_82c7e52c();
+  piVar1 = &DAT_82d06b00;
+  do {
+    if (*piVar1 != 0) {
+      Com_Printf(0x10,0xffffffff82000c18);
+    }
+    piVar1 = piVar1 + 1;
+  } while ((int)piVar1 < -0x7d2f94e4);
+  return;
 }
 
 
@@ -41,11 +71,11 @@ bool IsPlatformNextGen(void)
 {
   uint uVar1;
   
+  uVar1 = DAT_82e18d00;
   if (DAT_82e18d00 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82000bb8,0x7d,0,0xffffffff82000c0c,0xffffffff82000c70);
   }
-  uVar1 = 8 << (DAT_82e18d00 & 0x3f);
+  uVar1 = 8 << (uVar1 & 0x3f);
   return (uVar1 & 0x3f0) != 0 || (uVar1 & 0x310) != 0;
 }
 

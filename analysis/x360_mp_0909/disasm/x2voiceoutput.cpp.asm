@@ -685,6 +685,41 @@ LAB_82c08318:
 ; 082C07BF8  operator_delete  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/shared/memhlp.h:889)
   082C07BF8  7D8802A6             mfspr r12,LR
   082C07BFC  48076929             bl 0x82c7e524
+  082C07C00  9421FF80             stwu r1,-0x80(r1)
+  082C07C04  8163FFFC             lwz r11,-0x4(r3)
+  082C07C08  3D4084DA             lis r10,-0x7b26
+  082C07C0C  8363FFF8             lwz r27,-0x8(r3)
+  082C07C10  7FCB1850             subf r30,r11,r3
+  082C07C14  3BEA6CB0             addi r31,r10,0x6cb0
+  082C07C18  3BBEFFF8             subi r29,r30,0x8
+  082C07C1C  387F0054             addi r3,r31,0x54
+  082C07C20  817EFFF8             lwz r11,-0x8(r30)
+  082C07C24  816B0004             lwz r11,0x4(r11)
+  082C07C28  3B8BFFF8             subi r28,r11,0x8
+  082C07C2C  480B18D1             bl 0x82cb94fc
+  082C07C30  815EFFF8             lwz r10,-0x8(r30)
+  082C07C34  39600001             li r11,0x1
+  082C07C38  387F0054             addi r3,r31,0x54
+  082C07C3C  812A0000             lwz r9,0x0(r10)
+  082C07C40  810A0004             lwz r8,0x4(r10)
+  082C07C44  7D29E850             subf r9,r9,r29
+  082C07C48  80EA0008             lwz r7,0x8(r10)
+  082C07C4C  0CC80000             twllei r8,0x0
+  082C07C50  7D294396             divwu r9,r9,r8
+  082C07C54  7D6B4830             slw r11,r11,r9
+  082C07C58  7D6B3A78             xor r11,r11,r7
+  082C07C5C  916A0008             stw r11,0x8(r10)
+  082C07C60  480B188D             bl 0x82cb94ec
+  082C07C64  813F0010             lwz r9,0x10(r31)
+  082C07C68  576A147A             rlwinm r10,r27,0x2,0x11,0x1d
+  082C07C6C  397F0014             addi r11,r31,0x14
+  082C07C70  7D3C4850             subf r9,r28,r9
+  082C07C74  913F0010             stw r9,0x10(r31)
+  082C07C78  7D2A582E             lwzx r9,r10,r11
+  082C07C7C  7D3C4850             subf r9,r28,r9
+  082C07C80  7D2A592E             stwx r9,r10,r11
+  082C07C84  38210080             addi r1,r1,0x80
+  082C07C88  480768EC             b 0x82c7e574
 
 ; 082C08458  [thunk]:XAUDIO2::CX2OutputVoice::GetChannelVolumes`adjustor{4}'  (line unknown)
   082C08458  3863FFFC             subi r3,r3,0x4

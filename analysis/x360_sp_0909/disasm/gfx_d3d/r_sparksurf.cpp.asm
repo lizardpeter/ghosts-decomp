@@ -29,10 +29,94 @@ LAB_8292a308:
 ; 08292A328  R_ReserveSparkMeshVerts  (gfx_d3d/r_sparksurf.cpp:55)
   08292A328  7D8802A6             mfspr r12,LR
   08292A32C  48162CA9             bl 0x82a8cfd4
+  08292A330  9421FF80             stwu r1,-0x80(r1)
+  08292A334  3D20847A             lis r9,-0x7b86
+  08292A338  3D608220             lis r11,-0x7de0
+  08292A33C  3D408200             lis r10,-0x7e00
+  08292A340  7C7C1B78             or r28,r3,r3
+  08292A344  7C9B2378             or r27,r4,r4
+  08292A348  81091A70             lwz r8,0x1a70(r9)
+  08292A34C  3BEBED10             subi r31,r11,0x12f0
+  08292A350  3BCA0BDC             addi r30,r10,0xbdc
+  08292A354  2F080000             cmpwi cr6,r8,0x0
+  08292A358  409A0020             bne cr6,0x8292a378
+  08292A35C  3D608220             lis r11,-0x7de0
+  08292A360  7FC6F378             or r6,r30,r30
+  08292A364  38EBECF8             subi r7,r11,0x1308
+  08292A368  7FE3FB78             or r3,r31,r31
+  08292A36C  38A00000             li r5,0x0
+  08292A370  38800038             li r4,0x38
+  08292A374  4BE26D95             bl 0x82751108
+LAB_8292a378:
+  08292A378  3FA0845E             lis r29,-0x7ba2
+  08292A37C  817DFD34             lwz r11,-0x2cc(r29)
+  08292A380  2B0B0000             cmplwi cr6,r11,0x0
+  08292A384  409A0024             bne cr6,0x8292a3a8
+  08292A388  3D60821E             lis r11,-0x7de2
+  08292A38C  7FC6F378             or r6,r30,r30
+  08292A390  38EB2484             addi r7,r11,0x2484
+  08292A394  7FE3FB78             or r3,r31,r31
+  08292A398  38A00000             li r5,0x0
+  08292A39C  38800039             li r4,0x39
+  08292A3A0  4BE26D69             bl 0x82751108
+  08292A3A4  817DFD34             lwz r11,-0x2cc(r29)
+LAB_8292a3a8:
+  08292A3A8  7F65DB78             or r5,r27,r27
+  08292A3AC  7F84E378             or r4,r28,r28
+  08292A3B0  386B14B0             addi r3,r11,0x14b0
+  08292A3B4  4BFD529D             bl 0x828ff650
+  08292A3B8  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  08292A3BC  2B0B0000             cmplwi cr6,r11,0x0
+  08292A3C0  409A0018             bne cr6,0x8292a3d8
+  08292A3C4  38600030             li r3,0x30
+  08292A3C8  4800DF89             bl 0x82938350
+  08292A3CC  38600000             li r3,0x0
+  08292A3D0  38210080             addi r1,r1,0x80
+  08292A3D4  48162C50             b 0x82a8d024
+LAB_8292a3d8:
+  08292A3D8  38600001             li r3,0x1
+  08292A3DC  38210080             addi r1,r1,0x80
+  08292A3E0  48162C44             b 0x82a8d024
 
 ; 08292A3E8  R_GetSparkMeshVerts  (gfx_d3d/r_sparksurf.cpp:69)
   08292A3E8  7D8802A6             mfspr r12,LR
   08292A3EC  48162BED             bl 0x82a8cfd8
+  08292A3F0  9421FF80             stwu r1,-0x80(r1)
+  08292A3F4  3D20847A             lis r9,-0x7b86
+  08292A3F8  3D608220             lis r11,-0x7de0
+  08292A3FC  3D408200             lis r10,-0x7e00
+  08292A400  7C7C1B78             or r28,r3,r3
+  08292A404  3BEBED10             subi r31,r11,0x12f0
+  08292A408  81091A70             lwz r8,0x1a70(r9)
+  08292A40C  3BCA0BDC             addi r30,r10,0xbdc
+  08292A410  2F080000             cmpwi cr6,r8,0x0
+  08292A414  409A0020             bne cr6,0x8292a434
+  08292A418  3D608220             lis r11,-0x7de0
+  08292A41C  7FC6F378             or r6,r30,r30
+  08292A420  38EBECF8             subi r7,r11,0x1308
+  08292A424  7FE3FB78             or r3,r31,r31
+  08292A428  38A00000             li r5,0x0
+  08292A42C  38800046             li r4,0x46
+  08292A430  4BE26CD9             bl 0x82751108
+LAB_8292a434:
+  08292A434  3FA0845E             lis r29,-0x7ba2
+  08292A438  817DFD34             lwz r11,-0x2cc(r29)
+  08292A43C  2B0B0000             cmplwi cr6,r11,0x0
+  08292A440  409A0024             bne cr6,0x8292a464
+  08292A444  3D60821E             lis r11,-0x7de2
+  08292A448  7FC6F378             or r6,r30,r30
+  08292A44C  38EB2484             addi r7,r11,0x2484
+  08292A450  7FE3FB78             or r3,r31,r31
+  08292A454  38A00000             li r5,0x0
+  08292A458  38800047             li r4,0x47
+  08292A45C  4BE26CAD             bl 0x82751108
+  08292A460  817DFD34             lwz r11,-0x2cc(r29)
+LAB_8292a464:
+  08292A464  7F84E378             or r4,r28,r28
+  08292A468  386B14B0             addi r3,r11,0x14b0
+  08292A46C  4BFD52ED             bl 0x828ff758
+  08292A470  38210080             addi r1,r1,0x80
+  08292A474  48162BB4             b 0x82a8d028
 
 ; 08292A558  R_AddSparkSurf  (gfx_d3d/r_sparksurf.cpp:77)
   08292A558  7D8802A6             mfspr r12,LR
@@ -107,6 +191,7 @@ LAB_8292a610:
   08292A660  38A00000             li r5,0x0
   08292A664  38800064             li r4,0x64
   08292A668  4BE26AA1             bl 0x82751108
+  08292A66C  817EFD34             lwz r11,-0x2cc(r30)
 LAB_8292a670:
   08292A670  39400001             li r10,0x1
   08292A674  38CB156C             addi r6,r11,0x156c
@@ -174,6 +259,7 @@ LAB_8292a73c:
   08292A75C  38A00000             li r5,0x0
   08292A760  3880005B             li r4,0x5b
   08292A764  4BE269A5             bl 0x82751108
+  08292A768  817E243C             lwz r11,0x243c(r30)
 LAB_8292a76c:
   08292A76C  896B0010             lbz r11,0x10(r11)
   08292A770  2B0B0000             cmplwi cr6,r11,0x0
@@ -186,6 +272,48 @@ LAB_8292a76c:
 LAB_8292a78c:
   08292A78C  382100A0             addi r1,r1,0xa0
   08292A790  48162888             b 0x82a8d018
+
+; 08292A478  R_InsertSortSurfsInRange<GfxSortSparkSurfsInterface,GfxSparkSurf>  (gfx_d3d/r_sortsurfs.h:101)
+  08292A478  FBE1FFF8             std r31,-0x8(r1)
+  08292A47C  7C6A1B78             or r10,r3,r3
+  08292A480  7D034378             or r3,r8,r8
+  08292A484  2B040000             cmplwi cr6,r4,0x0
+  08292A488  419A0074             beq cr6,0x8292a4fc
+  08292A48C  550B103A             rlwinm r11,r8,0x2,0x0,0x1d
+  08292A490  7C8903A6             mtspr CTR,r4
+  08292A494  7D485378             or r8,r10,r10
+  08292A498  7D6B3A14             add r11,r11,r7
+  08292A49C  388BFFFC             subi r4,r11,0x4
+LAB_8292a4a0:
+  08292A4A0  A1280000             lhz r9,0x0(r8)
+  08292A4A4  7F092840             cmplw cr6,r9,r5
+  08292A4A8  4198004C             blt cr6,0x8292a4f4
+  08292A4AC  7F093040             cmplw cr6,r9,r6
+  08292A4B0  40980044             bge cr6,0x8292a4f4
+  08292A4B4  7C6A1B78             or r10,r3,r3
+  08292A4B8  2B030000             cmplwi cr6,r3,0x0
+  08292A4BC  419A0024             beq cr6,0x8292a4e0
+  08292A4C0  39640008             addi r11,r4,0x8
+LAB_8292a4c4:
+  08292A4C4  A3EBFFF8             lhz r31,-0x8(r11)
+  08292A4C8  7F09F840             cmplw cr6,r9,r31
+  08292A4CC  40980014             bge cr6,0x8292a4e0
+  08292A4D0  83EBFFF8             lwz r31,-0x8(r11)
+  08292A4D4  354AFFFF             subic. r10,r10,0x1
+  08292A4D8  97EBFFFC             stwu r31,-0x4(r11)
+  08292A4DC  4082FFE8             bne 0x8292a4c4
+LAB_8292a4e0:
+  08292A4E0  81680000             lwz r11,0x0(r8)
+  08292A4E4  554A103A             rlwinm r10,r10,0x2,0x0,0x1d
+  08292A4E8  38630001             addi r3,r3,0x1
+  08292A4EC  38840004             addi r4,r4,0x4
+  08292A4F0  7D6A392E             stwx r11,r10,r7
+LAB_8292a4f4:
+  08292A4F4  39080004             addi r8,r8,0x4
+  08292A4F8  4200FFA8             bdnz 0x8292a4a0
+LAB_8292a4fc:
+  08292A4FC  EBE1FFF8             ld r31,-0x8(r1)
+  08292A500  4E800020             blr
 
 ; 08292A508  R_CopySortSurfsInRange<GfxSortSparkSurfsInterface,GfxSparkSurf>  (gfx_d3d/r_sortsurfs.h:128)
   08292A508  7C6B1B78             or r11,r3,r3
@@ -214,7 +342,110 @@ LAB_8292a54c:
 ; 08292A798  R_EmitSparkSurfs  (gfx_d3d/r_sparksurf.cpp:137)
   08292A798  7D8802A6             mfspr r12,LR
   08292A79C  4816283D             bl 0x82a8cfd8
+  08292A7A0  9421FF80             stwu r1,-0x80(r1)
+  08292A7A4  81230004             lwz r9,0x4(r3)
+  08292A7A8  3D608220             lis r11,-0x7de0
+  08292A7AC  3D408200             lis r10,-0x7e00
+  08292A7B0  7C7E1B78             or r30,r3,r3
+  08292A7B4  7C9F2378             or r31,r4,r4
+  08292A7B8  3B8BED10             subi r28,r11,0x12f0
+  08292A7BC  3BAA0BDC             addi r29,r10,0xbdc
+  08292A7C0  2B090000             cmplwi cr6,r9,0x0
+  08292A7C4  419A0020             beq cr6,0x8292a7e4
+  08292A7C8  3D608220             lis r11,-0x7de0
+  08292A7CC  7FA6EB78             or r6,r29,r29
+  08292A7D0  38EBEDC0             subi r7,r11,0x1240
+  08292A7D4  7F83E378             or r3,r28,r28
+  08292A7D8  38A00000             li r5,0x0
+  08292A7DC  3880008C             li r4,0x8c
+  08292A7E0  4BE26929             bl 0x82751108
+LAB_8292a7e4:
+  08292A7E4  817E0000             lwz r11,0x0(r30)
+  08292A7E8  2B0B0000             cmplwi cr6,r11,0x0
+  08292A7EC  409A0020             bne cr6,0x8292a80c
+  08292A7F0  3D608220             lis r11,-0x7de0
+  08292A7F4  7FA6EB78             or r6,r29,r29
+  08292A7F8  38EBEDA0             subi r7,r11,0x1260
+  08292A7FC  7F83E378             or r3,r28,r28
+  08292A800  38A00000             li r5,0x0
+  08292A804  3880008D             li r4,0x8d
+  08292A808  4BE26901             bl 0x82751108
+LAB_8292a80c:
+  08292A80C  3D60845E             lis r11,-0x7ba2
+  08292A810  816BFD34             lwz r11,-0x2cc(r11)
+  08292A814  816B156C             lwz r11,0x156c(r11)
+  08292A818  7F1F5800             cmpw cr6,r31,r11
+  08292A81C  41980008             blt cr6,0x8292a824
+  08292A820  7D7F5B78             or r31,r11,r11
+LAB_8292a824:
+  08292A824  3D608459             lis r11,-0x7ba7
+  08292A828  80DE0000             lwz r6,0x0(r30)
+  08292A82C  3D408471             lis r10,-0x7b8f
+  08292A830  392B1D80             addi r9,r11,0x1d80
+  08292A834  390A9D00             subi r8,r10,0x6300
+  08292A838  7FE4FB78             or r4,r31,r31
+  08292A83C  3D480006             addis r10,r8,0x6
+  08292A840  81692874             lwz r11,0x2874(r9)
+  08292A844  386AF200             subi r3,r10,0xe00
+  08292A848  80AB0030             lwz r5,0x30(r11)
+  08292A84C  4800003D             bl 0x8292a888
+  08292A850  7C671B78             or r7,r3,r3
+  08292A854  907E0004             stw r3,0x4(r30)
+  08292A858  7F03F840             cmplw cr6,r3,r31
+  08292A85C  419A0020             beq cr6,0x8292a87c
+  08292A860  3D608220             lis r11,-0x7de0
+  08292A864  7F83E378             or r3,r28,r28
+  08292A868  38CBED70             subi r6,r11,0x1290
+  08292A86C  7FE8FB78             or r8,r31,r31
+  08292A870  38A00000             li r5,0x0
+  08292A874  38800091             li r4,0x91
+  08292A878  4BE26891             bl 0x82751108
+LAB_8292a87c:
+  08292A87C  38210080             addi r1,r1,0x80
+  08292A880  481627A8             b 0x82a8d028
 
 ; 08292A888  R_StableSortSurfs_ExcludeKey<GfxSortSparkSurfsInterface,GfxSparkSurf>  (gfx_d3d/r_sortsurfs.h:150)
   08292A888  7D8802A6             mfspr r12,LR
   08292A88C  48162751             bl 0x82a8cfdc
+  08292A890  9421FF90             stwu r1,-0x70(r1)
+  08292A894  3D608459             lis r11,-0x7ba7
+  08292A898  54AA083C             rlwinm r10,r5,0x1,0x0,0x1e
+  08292A89C  396B1D80             addi r11,r11,0x1d80
+  08292A8A0  7CC73378             or r7,r6,r6
+  08292A8A4  392B2780             addi r9,r11,0x2780
+  08292A8A8  396B2782             addi r11,r11,0x2782
+  08292A8AC  39000000             li r8,0x0
+  08292A8B0  38A00000             li r5,0x0
+  08292A8B4  7C7E1B78             or r30,r3,r3
+  08292A8B8  7CCA4A2E             lhzx r6,r10,r9
+  08292A8BC  7C9F2378             or r31,r4,r4
+  08292A8C0  7FAA5A2E             lhzx r29,r10,r11
+  08292A8C4  4BFFFBB5             bl 0x8292a478
+  08292A8C8  7C681B78             or r8,r3,r3
+  08292A8CC  2B1F0000             cmplwi cr6,r31,0x0
+  08292A8D0  419A0040             beq cr6,0x8292a910
+  08292A8D4  546A103A             rlwinm r10,r3,0x2,0x0,0x1d
+  08292A8D8  7FE903A6             mtspr CTR,r31
+  08292A8DC  7FCBF378             or r11,r30,r30
+  08292A8E0  7D4A3A14             add r10,r10,r7
+  08292A8E4  392AFFFC             subi r9,r10,0x4
+LAB_8292a8e8:
+  08292A8E8  A14B0000             lhz r10,0x0(r11)
+  08292A8EC  7F0A3040             cmplw cr6,r10,r6
+  08292A8F0  41980018             blt cr6,0x8292a908
+  08292A8F4  7F0AE840             cmplw cr6,r10,r29
+  08292A8F8  40980010             bge cr6,0x8292a908
+  08292A8FC  814B0000             lwz r10,0x0(r11)
+  08292A900  39080001             addi r8,r8,0x1
+  08292A904  95490004             stwu r10,0x4(r9)
+LAB_8292a908:
+  08292A908  396B0004             addi r11,r11,0x4
+  08292A90C  4200FFDC             bdnz 0x8292a8e8
+LAB_8292a910:
+  08292A910  38C013A0             li r6,0x13a0
+  08292A914  7FA5EB78             or r5,r29,r29
+  08292A918  7FE4FB78             or r4,r31,r31
+  08292A91C  7FC3F378             or r3,r30,r30
+  08292A920  4BFFFB59             bl 0x8292a478
+  08292A924  38210070             addi r1,r1,0x70
+  08292A928  48162704             b 0x82a8d02c

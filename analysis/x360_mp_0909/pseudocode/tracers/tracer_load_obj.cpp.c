@@ -6,7 +6,6 @@ void Tracer_Register_FastFile(ulonglong param_1)
 
 {
   if ((param_1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8222d3d8,0x10e,0,0xffffffff82000c0c,0xffffffff82000c10);
   }
   DB_FindXAssetHeader(0x2c,param_1,1);
@@ -19,7 +18,14 @@ void Tracer_Register_FastFile(ulonglong param_1)
 void Tracer_Register(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  ulonglong uVar1;
+  
+  uVar1 = FUN_82c7e528();
+  if ((uVar1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8222d3d8,0x11b,0,0xffffffff82000c0c,0xffffffff82000c10);
+    MyAssertHandler(0xffffffff8222d3d8,0x10e,0,0xffffffff82000c0c,0xffffffff82000c10);
+  }
+  DB_FindXAssetHeader(0x2c,uVar1,1);
+  return;
 }
 

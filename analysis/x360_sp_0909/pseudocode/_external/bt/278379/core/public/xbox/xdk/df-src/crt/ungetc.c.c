@@ -67,7 +67,27 @@ LAB_82a92034:
 int ungetc(int _Ch,FILE *_File)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc(_Ch,_File);
+  int iVar1;
+  int *piVar2;
+  longlong lVar3;
+  FILE *_File_00;
+  FILE *pFStack0000001c;
+  
+  lVar3 = (longlong)(int)_File;
+  iVar1 = FUN_82a8cfdc(_Ch);
+  _File_00 = (FILE *)lVar3;
+  pFStack0000001c = _File_00;
+  if (lVar3 == 0) {
+    piVar2 = _errno();
+    *piVar2 = 0x16;
+    _invalid_parameter_noinfo();
+    iVar1 = -1;
+  }
+  else {
+    _lock_file(_File_00);
+    iVar1 = _ungetc_nolock(iVar1,_File_00);
+    FUN_82a92194();
+  }
+  return iVar1;
 }
 

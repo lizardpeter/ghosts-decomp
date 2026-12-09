@@ -80,41 +80,202 @@ ulonglong XSessionCreate(undefined8 param_1,ulonglong param_2,undefined4 param_3
 
 // 082A02930  XSessionModify  (<external>/xenon/xdknov12/core/private/flash/xam/online/src/session.cpp:198)
 
-void XSessionModify(void)
+ulonglong XSessionModify(undefined8 param_1,ulonglong param_2,undefined4 param_3,undefined4 param_4,
+                        ulonglong param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  undefined8 uVar1;
+  int iVar3;
+  longlong lVar2;
+  ulonglong uVar4;
+  undefined4 local_50 [4];
+  undefined4 local_40;
+  undefined4 local_3c;
+  undefined4 local_38;
+  undefined4 local_34;
+  
+  uVar1 = FUN_82a8cfd4();
+  if (((param_2 & 0x200) == 0) || ((param_2 & 0x800) == 0)) {
+    uVar4 = XamSessionRefObjByHandle(uVar1,local_50);
+    if (uVar4 == 0) {
+      local_3c = (undefined4)param_2;
+      local_40 = local_50[0];
+      local_38 = param_3;
+      local_34 = param_4;
+      iVar3 = XMsgStartIORequest(0xfb,0xb0018,param_5,&local_40,0x10);
+      if (iVar3 < 0) {
+        uVar4 = 0x65b;
+      }
+      else if ((param_5 & 0xffffffff) == 0) {
+        lVar2 = RtlGetLastError();
+        uVar4 = -(ulonglong)(lVar2 != 0) & 0x65b;
+      }
+      else {
+        uVar4 = 0x3e5;
+      }
+      ObDereferenceObject(local_50[0]);
+    }
+  }
+  else {
+    uVar4 = 0x57;
+  }
+  return uVar4;
+}
+
+
+// 082A029F0  XSessionDelete  (<external>/xenon/xdknov12/core/private/flash/xam/online/src/session.cpp:261)
+
+ulonglong XSessionDelete(undefined8 param_1,ulonglong param_2)
+
+{
+  ulonglong uVar1;
+  int iVar3;
+  longlong lVar2;
+  undefined4 local_40 [4];
+  undefined4 local_30;
+  undefined4 local_2c;
+  undefined8 local_28;
+  
+  uVar1 = XamSessionRefObjByHandle(param_1,local_40);
+  if (uVar1 == 0) {
+    local_2c = 0;
+    local_28 = 0;
+    local_30 = local_40[0];
+    iVar3 = XMsgStartIORequest(0xfb,0xb0011,param_2,&local_30,0x10);
+    if (iVar3 < 0) {
+      uVar1 = 0x65b;
+    }
+    else if ((param_2 & 0xffffffff) == 0) {
+      lVar2 = RtlGetLastError();
+      uVar1 = -(ulonglong)(lVar2 != 0) & 0x65b;
+    }
+    else {
+      uVar1 = 0x3e5;
+    }
+    ObDereferenceObject(local_40[0]);
+  }
+  return uVar1;
 }
 
 
 // 082A02AA0  XSessionJoinRemote  (<external>/xenon/xdknov12/core/private/flash/xam/online/src/session.cpp:383)
 
-void XSessionJoinRemote(void)
+ulonglong XSessionJoinRemote(undefined8 param_1,undefined4 param_2,undefined4 param_3,
+                            undefined4 param_4,ulonglong param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  undefined8 uVar1;
+  ulonglong uVar2;
+  int iVar4;
+  longlong lVar3;
+  undefined4 local_60 [4];
+  undefined4 local_50;
+  undefined4 local_4c;
+  undefined4 local_48;
+  undefined4 local_44;
+  undefined4 local_40;
+  
+  uVar1 = FUN_82a8cfd4();
+  uVar2 = XamSessionRefObjByHandle(uVar1,local_60);
+  if (uVar2 == 0) {
+    local_44 = 0;
+    local_50 = local_60[0];
+    local_4c = param_2;
+    local_48 = param_3;
+    local_40 = param_4;
+    iVar4 = XMsgStartIORequest(0xfb,0xb0012,param_5,&local_50,0x14);
+    if (iVar4 < 0) {
+      uVar2 = 0x65b;
+    }
+    else if ((param_5 & 0xffffffff) == 0) {
+      lVar3 = RtlGetLastError();
+      uVar2 = -(ulonglong)(lVar3 != 0) & 0x65b;
+    }
+    else {
+      uVar2 = 0x3e5;
+    }
+    ObDereferenceObject(local_60[0]);
+  }
+  return uVar2;
 }
 
 
 // 082A02B50  XSessionLeaveRemote  (<external>/xenon/xdknov12/core/private/flash/xam/online/src/session.cpp:507)
 
-void XSessionLeaveRemote(void)
+ulonglong XSessionLeaveRemote(undefined8 param_1,undefined4 param_2,undefined4 param_3,
+                             ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  undefined8 uVar1;
+  ulonglong uVar2;
+  int iVar4;
+  longlong lVar3;
+  undefined4 local_50 [4];
+  undefined4 local_40;
+  undefined4 local_3c;
+  undefined4 local_38;
+  undefined4 local_34;
+  undefined4 local_30;
+  
+  uVar1 = FUN_82a8cfd8();
+  uVar2 = XamSessionRefObjByHandle(uVar1,local_50);
+  if (uVar2 == 0) {
+    local_34 = 0;
+    local_30 = 0;
+    local_40 = local_50[0];
+    local_3c = param_2;
+    local_38 = param_3;
+    iVar4 = XMsgStartIORequest(0xfb,0xb0013,param_4,&local_40,0x14);
+    if (iVar4 < 0) {
+      uVar2 = 0x65b;
+    }
+    else if ((param_4 & 0xffffffff) == 0) {
+      lVar3 = RtlGetLastError();
+      uVar2 = -(ulonglong)(lVar3 != 0) & 0x65b;
+    }
+    else {
+      uVar2 = 0x3e5;
+    }
+    ObDereferenceObject(local_50[0]);
+  }
+  return uVar2;
 }
 
 
 // 082A02BF8  XSessionStart  (<external>/xenon/xdknov12/core/private/flash/xam/online/src/session.cpp:638)
 
-void XSessionStart(void)
+ulonglong XSessionStart(undefined8 param_1,undefined4 param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined8 uVar1;
+  ulonglong uVar2;
+  int iVar4;
+  longlong lVar3;
+  undefined4 local_40 [4];
+  undefined4 local_30;
+  undefined4 local_2c;
+  undefined8 local_28;
+  
+  uVar1 = FUN_82a8cfdc();
+  uVar2 = XamSessionRefObjByHandle(uVar1,local_40);
+  if (uVar2 == 0) {
+    local_28 = 0;
+    local_30 = local_40[0];
+    local_2c = param_2;
+    iVar4 = XMsgStartIORequest(0xfb,0xb0014,param_3,&local_30,0x10);
+    if (iVar4 < 0) {
+      uVar2 = 0x65b;
+    }
+    else if ((param_3 & 0xffffffff) == 0) {
+      lVar3 = RtlGetLastError();
+      uVar2 = -(ulonglong)(lVar3 != 0) & 0x65b;
+    }
+    else {
+      uVar2 = 0x3e5;
+    }
+    ObDereferenceObject(local_40[0]);
+  }
+  return uVar2;
 }
 
 
@@ -155,11 +316,57 @@ ulonglong XSessionEnd(undefined8 param_1,ulonglong param_2)
 
 // 082A02D48  XSessionSearchEx  (<external>/xenon/xdknov12/core/private/flash/xam/online/src/session.cpp:860)
 
-void XSessionSearchEx(void)
+ulonglong XSessionSearchEx(undefined8 param_1,undefined4 param_2,longlong param_3,undefined4 param_4
+                          ,undefined2 param_5,undefined2 param_6,undefined4 param_7,
+                          undefined4 param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  int iVar2;
+  longlong lVar1;
+  ulonglong uVar3;
+  uint *in_stack_00000054;
+  undefined4 *in_stack_0000005c;
+  int in_stack_00000064;
+  undefined4 local_60;
+  undefined4 local_5c;
+  undefined4 local_58;
+  undefined2 local_54;
+  undefined2 local_52;
+  undefined4 local_50;
+  undefined4 local_4c;
+  uint local_48;
+  undefined4 *local_44;
+  undefined4 local_40;
+  
+  local_60 = FUN_82a8cfd4();
+  uVar3 = param_3 * 0x52e + 8;
+  if (((uVar3 & 0xffffffff) <= (ulonglong)*in_stack_00000054) &&
+     (in_stack_0000005c != (undefined4 *)0x0)) {
+    local_44 = in_stack_0000005c;
+    *in_stack_0000005c = 0;
+    in_stack_0000005c[1] = 0;
+    local_58 = (undefined4)param_3;
+    local_48 = *in_stack_00000054;
+    local_5c = param_2;
+    local_54 = param_5;
+    local_52 = param_6;
+    local_50 = param_7;
+    local_4c = param_8;
+    local_40 = param_4;
+    iVar2 = XMsgStartIORequest(0xfb,0xb001c,in_stack_00000064,&local_60,0x24);
+    if (-1 < iVar2) {
+      if (in_stack_00000064 == 0) {
+        lVar1 = RtlGetLastError();
+        return -(ulonglong)(lVar1 != 0) & 0x65b;
+      }
+      return 0x3e5;
+    }
+    if (iVar2 != -0x7feaadf9) {
+      return 0x65b;
+    }
+  }
+  *in_stack_00000054 = (uint)uVar3;
+  return 0x7a;
 }
 
 

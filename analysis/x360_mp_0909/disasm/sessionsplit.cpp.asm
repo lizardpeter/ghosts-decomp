@@ -3,3 +3,69 @@
 ; 082BE8978  XSessionMigrateHost  (<external>/xenon/xdknov12/core/private/flash/xam/online/src/sessionsplit.cpp:36)
   082BE8978  7D8802A6             mfspr r12,LR
   082BE897C  48095BA9             bl 0x82c7e524
+  082BE8980  9421FF50             stwu r1,-0xb0(r1)
+  082BE8984  3BE00000             li r31,0x0
+  082BE8988  7C7B1B78             or r27,r3,r3
+  082BE898C  93E10050             stw r31,0x50(r1)
+  082BE8990  7C9D2378             or r29,r4,r4
+  082BE8994  93E10054             stw r31,0x54(r1)
+  082BE8998  7CBC2B78             or r28,r5,r5
+  082BE899C  7CDE3378             or r30,r6,r6
+  082BE89A0  480D0C6D             bl 0x82cb960c
+  082BE89A4  3D60200C             lis r11,0x200c
+  082BE89A8  616BE900             ori r11,r11,0xe900
+  082BE89AC  7F035840             cmplw cr6,r3,r11
+  082BE89B0  4098001C             bge cr6,0x82be89cc
+  082BE89B4  7FC6F378             or r6,r30,r30
+  082BE89B8  38A10058             addi r5,r1,0x58
+  082BE89BC  38810050             addi r4,r1,0x50
+  082BE89C0  3860065B             li r3,0x65b
+  082BE89C4  4BFFFE25             bl 0x82be87e8
+  082BE89C8  4800008C             b 0x82be8a54
+LAB_82be89cc:
+  082BE89CC  38810054             addi r4,r1,0x54
+  082BE89D0  7F63DB78             or r3,r27,r27
+  082BE89D4  480D1299             bl 0x82cb9c6c
+  082BE89D8  90610050             stw r3,0x50(r1)
+  082BE89DC  28030000             cmplwi r3,0x0
+  082BE89E0  40820074             bne 0x82be8a54
+  082BE89E4  81610054             lwz r11,0x54(r1)
+  082BE89E8  3C80000B             lis r4,0xb
+  082BE89EC  93810064             stw r28,0x64(r1)
+  082BE89F0  38E00018             li r7,0x18
+  082BE89F4  93A10068             stw r29,0x68(r1)
+  082BE89F8  38C10060             addi r6,r1,0x60
+  082BE89FC  93E1006C             stw r31,0x6c(r1)
+  082BE8A00  7FC5F378             or r5,r30,r30
+  082BE8A04  93E10070             stw r31,0x70(r1)
+  082BE8A08  6084001E             ori r4,r4,0x1e
+  082BE8A0C  91610060             stw r11,0x60(r1)
+  082BE8A10  386000FB             li r3,0xfb
+  082BE8A14  93E10074             stw r31,0x74(r1)
+  082BE8A18  480D0BA5             bl 0x82cb95bc
+  082BE8A1C  90610058             stw r3,0x58(r1)
+  082BE8A20  2C030000             cmpwi r3,0x0
+  082BE8A24  4080000C             bge 0x82be8a30
+  082BE8A28  3960065B             li r11,0x65b
+  082BE8A2C  48000024             b 0x82be8a50
+LAB_82be8a30:
+  082BE8A30  2B1E0000             cmplwi cr6,r30,0x0
+  082BE8A34  409A0018             bne cr6,0x82be8a4c
+  082BE8A38  4BFF82A9             bl 0x82be0ce0
+  082BE8A3C  3960065B             li r11,0x65b
+  082BE8A40  7C6AFE70             srawi r10,r3,0x1f
+  082BE8A44  7D4B5838             and r11,r10,r11
+  082BE8A48  48000008             b 0x82be8a50
+LAB_82be8a4c:
+  082BE8A4C  396003E5             li r11,0x3e5
+LAB_82be8a50:
+  082BE8A50  91610050             stw r11,0x50(r1)
+LAB_82be8a54:
+  082BE8A54  80610054             lwz r3,0x54(r1)
+  082BE8A58  2B030000             cmplwi cr6,r3,0x0
+  082BE8A5C  419A0008             beq cr6,0x82be8a64
+  082BE8A60  480D15BD             bl 0x82cba01c
+LAB_82be8a64:
+  082BE8A64  80610050             lwz r3,0x50(r1)
+  082BE8A68  382100B0             addi r1,r1,0xb0
+  082BE8A6C  48095B08             b 0x82c7e574

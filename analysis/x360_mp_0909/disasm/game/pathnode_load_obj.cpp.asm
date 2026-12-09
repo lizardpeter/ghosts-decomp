@@ -15,6 +15,45 @@
   082CB1894  7D8803A6             mtspr LR,r12
   082CB1898  4E800020             blr
 
+; 0826A8700  Path_IsNegotiationLink  (game/pathnode_load_obj.cpp:200)
+  0826A8700  A1430000             lhz r10,0x0(r3)
+  0826A8704  39600001             li r11,0x1
+  0826A8708  3D806802             lis r12,0x6802
+  0826A870C  7D695030             slw r9,r11,r10
+  0826A8710  7D286038             and r8,r9,r12
+  0826A8714  2F080000             cmpwi cr6,r8,0x0
+  0826A8718  419A0030             beq cr6,0x826a8748
+  0826A871C  A1440000             lhz r10,0x0(r4)
+  0826A8720  7D695030             slw r9,r11,r10
+  0826A8724  5528005A             rlwinm r8,r9,0x0,0x1,0xd
+  0826A8728  55080346             rlwinm r8,r8,0x0,0xd,0x3
+  0826A872C  2F080000             cmpwi cr6,r8,0x0
+  0826A8730  419A0018             beq cr6,0x826a8748
+  0826A8734  A163000E             lhz r11,0xe(r3)
+  0826A8738  38600001             li r3,0x1
+  0826A873C  A1440008             lhz r10,0x8(r4)
+  0826A8740  7F0B5040             cmplw cr6,r11,r10
+  0826A8744  4D9A0020             beqlr cr6
+LAB_826a8748:
+  0826A8748  38600000             li r3,0x0
+  0826A874C  4E800020             blr
+
+; 0826A8750  Path_ExposureSizeNodes  (game/pathnode_load_obj.cpp:213)
+  0826A8750  3D608392             lis r11,-0x7c6e
+  0826A8754  394BD8F0             subi r10,r11,0x2710
+  0826A8758  816A0004             lwz r11,0x4(r10)
+  0826A875C  556A2834             rlwinm r10,r11,0x5,0x0,0x1a
+  0826A8760  7C6A5A14             add r3,r10,r11
+  0826A8764  4E800020             blr
+
+; 0826A8768  Path_ExposureSizeSky  (game/pathnode_load_obj.cpp:219)
+  0826A8768  3D608392             lis r11,-0x7c6e
+  0826A876C  394BD8F0             subi r10,r11,0x2710
+  0826A8770  816A0004             lwz r11,0x4(r10)
+  0826A8774  392B0007             addi r9,r11,0x7
+  0826A8778  5523E8FE             rlwinm r3,r9,0x1d,0x3,0x1f
+  0826A877C  4E800020             blr
+
 ; 0826A8780  Path_ExposureSizeBuffer  (game/pathnode_load_obj.cpp:225)
   0826A8780  3D608392             lis r11,-0x7c6e
   0826A8784  394BD8F0             subi r10,r11,0x2710

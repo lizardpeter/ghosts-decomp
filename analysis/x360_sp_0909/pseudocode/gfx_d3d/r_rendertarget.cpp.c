@@ -29,8 +29,28 @@ ulonglong XGSurfaceSize(ulonglong param_1,int param_2,uint param_3,int param_4)
 void AssertUninitializedRenderTarget(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int *piVar1;
+  
+  piVar1 = (int *)FUN_82a8cfdc();
+  if (piVar1 == (int *)0x0) {
+    MyAssertHandler(0xffffffff821fb420,0x144,0,0xffffffff82000bdc,0xffffffff821fb40c);
+  }
+  if (*piVar1 != 0) {
+    MyAssertHandler(0xffffffff821fb420,0x145,0,0xffffffff82000bdc,0xffffffff821fb3f0);
+  }
+  if (piVar1[1] != 0) {
+    MyAssertHandler(0xffffffff821fb420,0x147,0,0xffffffff82000bdc,0xffffffff821fb3cc);
+  }
+  if (piVar1[2] != 0) {
+    MyAssertHandler(0xffffffff821fb420,0x148,0,0xffffffff82000bdc,0xffffffff821fb3a0);
+  }
+  if (piVar1[3] != 0) {
+    MyAssertHandler(0xffffffff821fb420,0x14d,0,0xffffffff82000bdc,0xffffffff821fb384);
+  }
+  if (piVar1[4] != 0) {
+    MyAssertHandler(0xffffffff821fb420,0x14e,0,0xffffffff82000bdc,0xffffffff821fb368);
+  }
+  return;
 }
 
 
@@ -87,21 +107,58 @@ undefined8 R_GetFloatZFormat(void)
 
 // 082918C70  R_GetFullScreenRes  (gfx_d3d/r_rendertarget.cpp:917)
 
-void R_GetFullScreenRes(void)
+void R_GetFullScreenRes(undefined8 param_1,undefined4 *param_2,undefined4 *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined8 uVar1;
+  int iVar2;
+  undefined4 uVar3;
+  
+  uVar1 = FUN_82a8cfdc();
+  iVar2 = (int)uVar1;
+  uVar3 = DAT_8458c500;
+  if (((iVar2 != 0) && (uVar3 = DAT_8458c4f8, iVar2 != 1)) && (iVar2 != 2)) {
+    MyAssertHandler(0xffffffff821fb420,0x3b1,0,0xffffffff821fb478,0xffffffff821fb490,uVar1);
+    uVar3 = DAT_8458c4f8;
+  }
+  *param_2 = uVar3;
+  if (iVar2 == 2) {
+    *param_3 = DAT_8458c4fc;
+  }
+  else {
+    *param_3 = DAT_8458c504;
+  }
+  return;
 }
 
 
 // 082918D10  R_ShareRenderTargetInternal  (gfx_d3d/r_rendertarget.cpp:953)
 
-void R_ShareRenderTargetInternal(void)
+void R_ShareRenderTargetInternal(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int iVar1;
+  longlong lVar2;
+  undefined4 *puVar3;
+  longlong lVar4;
+  longlong lVar5;
+  
+  iVar1 = FUN_82a8cfd8();
+  lVar4 = (param_2 + (param_2 & 0x3fffffff) * 4 & 0x3fffffff) * 4;
+  AssertUninitializedRenderTarget(lVar4 + -0x7b8f6780);
+  lVar2 = lVar4 + -0x7b8f6784;
+  lVar5 = 5;
+  puVar3 = (undefined4 *)(iVar1 * 0x14 + -0x7b8f6784);
+  do {
+    puVar3 = puVar3 + 1;
+    lVar2 = lVar2 + 4;
+    *(undefined4 *)lVar2 = *puVar3;
+    lVar5 = lVar5 + -1;
+  } while (lVar5 != 0);
+  if (*(int *)((int)&DAT_84709884 + (int)lVar4) != 0) {
+    D3DResource_AddRef();
+  }
+  return;
 }
 
 
@@ -120,21 +177,80 @@ void R_ShareRenderTarget(undefined8 param_1,int param_2)
 
 // 082918DE0  R_AssignDepthStencilSurfaceByBase  (gfx_d3d/r_rendertarget.cpp:1153)
 
-void R_AssignDepthStencilSurfaceByBase(void)
+ulonglong R_AssignDepthStencilSurfaceByBase
+                    (undefined8 param_1,ulonglong param_2,undefined4 param_3,undefined4 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined2 uVar3;
+  ulonglong uVar1;
+  undefined8 uVar2;
+  undefined4 local_30;
+  undefined4 local_2c;
+  undefined4 local_28;
+  undefined4 local_24;
+  
+  uVar3 = FUN_82a8cfdc();
+  local_28 = 0;
+  local_24 = 0;
+  local_30 = param_3;
+  local_2c = param_4;
+  uVar1 = D3DDevice_CreateSurface(uVar3,param_2 & 0xffff,0x1a220197,0,&local_30);
+  if ((int)-(uint)(uVar1 == 0) < 0) {
+    uVar2 = R_ErrorDescription();
+    Com_Error(0,0xffffffff821fb4f8,uVar3,param_2 & 0xffff,uVar2);
+  }
+  if ((uVar1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821fb420,0x492,0,0xffffffff82000bdc,0xffffffff820cf998);
+  }
+  return uVar1;
 }
 
 
 // 0829190C0  R_AssignSingleSampleDepthStencilSurface  (gfx_d3d/r_rendertarget.cpp:1178)
 
-void R_AssignSingleSampleDepthStencilSurface(void)
+ulonglong R_AssignSingleSampleDepthStencilSurface(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined8 uVar1;
+  ulonglong uVar2;
+  ulonglong uVar3;
+  ulonglong uVar4;
+  int local_40;
+  uint local_3c [3];
+  int local_30;
+  int local_2c;
+  undefined4 local_28;
+  undefined4 local_24;
+  
+  uVar1 = FUN_82a8cfdc();
+  if (DAT_8459d320 == 0) {
+    R_GetFullScreenRes(uVar1,&local_40,local_3c);
+    local_28 = 0;
+    local_24 = 0;
+    uVar4 = (ulonglong)local_3c[0];
+    uVar2 = (uVar4 + 0xf & 0xffffffff) >> 4;
+    local_30 = 0x800 - (int)((((longlong)(int)(uVar2 << 4) *
+                               (longlong)(int)(((local_40 + 0x4fU) / 0x50) * 0x50) & 0x3fffffffU) <<
+                             2) / 0x1400);
+    local_2c = 0xe10 - ((local_40 + 0x1fU >> 5) * (int)uVar2 & 0x7fffff);
+    uVar2 = D3DDevice_CreateSurface(local_40,uVar4,0x1a220197,0);
+    DAT_8459d320 = (uint)uVar2;
+    uVar3 = -(ulonglong)(uVar2 == 0) & 0xffffffff8007000e;
+    if ((int)uVar3 < 0) {
+      uVar1 = R_ErrorDescription(uVar3);
+      Com_Error(0,0xffffffff821fb4f8,local_40,uVar4,uVar1);
+      uVar2 = (ulonglong)DAT_8459d320;
+    }
+    if ((uVar2 & 0xffffffff) == 0) {
+      MyAssertHandler(0xffffffff821fb420,0x4b7,0,0xffffffff82000bdc,0xffffffff821fb530);
+      uVar2 = (ulonglong)DAT_8459d320;
+    }
+  }
+  else {
+    D3DResource_AddRef(DAT_8459d320);
+    uVar2 = (ulonglong)DAT_8459d320;
+  }
+  return uVar2;
 }
 
 
@@ -166,23 +282,19 @@ void R_InitRenderTargetImage
   uVar3 = FUN_82a8cfc0();
   AssertUninitializedRenderTarget(param_6);
   if ((param_2 & 0xffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821fb420,0x79d,0,0xffffffff821e14d4,0xffffffff821faa60,0);
   }
   if ((param_3 & 0xffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821fb420,0x79e,0,0xffffffff821e14a4,0xffffffff821faa50,0);
   }
   piVar2 = (int *)param_6;
   uVar1 = (int)(piVar2 + 0x1ee3d9e0) / 0x14;
   if (0x10 < uVar1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821fb420,0x7a1,0,0xffffffff821fb568,uVar1,0x11);
   }
   iVar4 = Image_AllocProg(uVar3,6,0);
   *piVar2 = iVar4;
   if (iVar4 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821fb420,0x7a4,1,0xffffffff82000bdc,0xffffffff821fb554);
   }
   Image_SetupRenderTarget
@@ -229,20 +341,18 @@ void R_InitFullscreenRenderTargetImage
   }
   uVar7 = uVar7 & 0xffff;
   R_InitRenderTargetImage(uVar3,uVar6,uVar7,param_4,param_5,param_7);
-  iVar8 = DAT_847098b0;
   iVar1 = (int)param_7;
   if (param_6 == 2) {
     if (DAT_847098b0 == 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff821fb420,0x8a1,0,0xffffffff82000bdc,0xffffffff821fb700);
     }
+    iVar8 = DAT_847098b0;
     *(int *)(iVar1 + 8) = DAT_847098b0;
     D3DResource_AddRef(iVar8);
-    iVar8 = DAT_847098ac;
     if (DAT_847098ac == 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff821fb420,0x8a5,0,0xffffffff82000bdc,0xffffffff821fb6c8);
     }
+    iVar8 = DAT_847098ac;
     *(int *)(iVar1 + 4) = DAT_847098ac;
     D3DResource_AddRef(iVar8);
   }
@@ -270,16 +380,13 @@ void R_InitFullscreenRenderTargetImage
     *(int *)(iVar1 + 4) = (int)lVar4;
     if ((int)-(uint)(lVar4 == 0) < 0) {
       uVar3 = R_ErrorDescription();
-                    /* WARNING: Subroutine does not return */
       Sys_Error(0xffffffff821fb5d8,0x8bb,uVar3);
     }
     if (*(int *)(iVar1 + 4) == 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff821fb420,0x8bc,1,0xffffffff82000bdc,0xffffffff821fb5b8);
     }
     if (param_6 == 4) {
       if (param_3 == 0) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff821fb420,0x8c3,0,0xffffffff82000bdc,0xffffffff821fb5b0);
       }
       uVar2 = (uint)param_5 & 0x3f;
@@ -305,11 +412,45 @@ void R_InitFullscreenRenderTargetImage
 
 // 082919678  R_InitShadowmapRenderTarget  (gfx_d3d/r_rendertarget.cpp:2262)
 
-void R_InitShadowmapRenderTarget(void)
+void R_InitShadowmapRenderTarget
+               (undefined8 param_1,ulonglong param_2,uint param_3,uint param_4,undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  ulonglong uVar1;
+  ulonglong uVar2;
+  undefined8 uVar3;
+  longlong lVar4;
+  undefined4 local_40;
+  undefined4 local_3c;
+  undefined4 local_38;
+  undefined4 local_34;
+  
+  uVar3 = FUN_82a8cfd4();
+  param_2 = param_2 & 0xffff;
+  if (param_2 == 0) {
+    MyAssertHandler(0xffffffff821fb420,0x8dd,0,0xffffffff82000bdc,0xffffffff821fb954);
+  }
+  AssertUninitializedRenderTarget(param_5);
+  uVar1 = (longlong)(int)(param_4 & 0xffff) * (longlong)(int)param_2 & 0xffff;
+  uVar2 = (longlong)(int)(param_3 & 0xffff) * (longlong)(int)param_2 & 0xffff;
+  R_InitRenderTargetImage(uVar3,uVar2,uVar1,0,0x1a220197,param_5);
+  local_40 = 0;
+  local_3c = 0;
+  local_38 = 0;
+  local_34 = 0;
+  lVar4 = D3DDevice_CreateSurface(uVar2,uVar1,0x18280186,0,&local_40);
+  *(int *)((int)param_5 + 4) = (int)lVar4;
+  if ((int)-(uint)(lVar4 == 0) < 0) {
+    uVar3 = R_ErrorDescription();
+    Sys_Error(0xffffffff821fb850,0x8f4,uVar3);
+  }
+  lVar4 = D3DDevice_CreateSurface(param_2,param_2,0x1a220197,0,&local_40);
+  *(int *)((int)param_5 + 8) = (int)lVar4;
+  if ((int)-(uint)(lVar4 == 0) < 0) {
+    uVar3 = R_ErrorDescription();
+    Sys_Error(0xffffffff821fb740,0x8f5,uVar3);
+  }
+  return;
 }
 
 
@@ -361,11 +502,9 @@ void R_InitFrameBufferRenderTarget_Xbox360
   *(int *)(iVar3 + 8) = (int)lVar1;
   if ((int)-(uint)(lVar1 == 0) < 0) {
     uVar2 = R_ErrorDescription();
-                    /* WARNING: Subroutine does not return */
     Sys_Error(0xffffffff821fba90,0xb09,uVar2);
   }
   if (*(int *)(iVar3 + 8) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821fb420,0xb0a,1,0xffffffff82000bdc,0xffffffff821fba68);
   }
   uVar5 = param_3;
@@ -387,11 +526,9 @@ void R_InitFrameBufferRenderTarget_Xbox360
   *(int *)(iVar3 + 4) = (int)lVar1;
   if ((int)-(uint)(lVar1 == 0) < 0) {
     uVar2 = R_ErrorDescription();
-                    /* WARNING: Subroutine does not return */
     Sys_Error(0xffffffff821fb960,0xb10,uVar2);
   }
   if (*(int *)(iVar3 + 4) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821fb420,0xb11,1,0xffffffff82000bdc,0xffffffff821fb5b8);
   }
   return;
@@ -400,31 +537,157 @@ void R_InitFrameBufferRenderTarget_Xbox360
 
 // 082918ED8  R_ShareRenderTargetAsGamma  (gfx_d3d/r_rendertarget.cpp:2880)
 
-void R_ShareRenderTargetAsGamma(void)
+void R_ShareRenderTargetAsGamma(undefined8 param_1,ulonglong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int iVar1;
+  int iVar3;
+  undefined8 uVar2;
+  
+  iVar3 = FUN_82a8cfd8();
+  R_ShareRenderTargetInternal();
+  iVar1 = (int)((param_2 + (param_2 & 0x3fffffff) * 4 & 0xffffffff) << 2);
+  if (*(int *)((int)&DAT_84709888 + iVar1) != 0) {
+    D3DResource_AddRef();
+  }
+  uVar2 = Image_CopyProg((&DAT_84709880)[iVar3 * 5],param_3);
+  *(int *)((int)&DAT_84709880 + iVar1) = (int)uVar2;
+  Image_SetSrgbTexture(uVar2,1);
+  return;
 }
 
 
 // 0829199F0  R_InitFrameBufferRenderTarget  (gfx_d3d/r_rendertarget.cpp:3138)
 
-void R_InitFrameBufferRenderTarget(void)
+undefined8 R_InitFrameBufferRenderTarget(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 uVar1;
+  
   FUN_82a8cfd8();
+  R_InitFrameBufferRenderTarget_Xbox360(0xffffffff84709894,DAT_8458c500,DAT_8458c504,0);
+  R_InitFrameBufferRenderTarget_Xbox360(0xffffffff847098a8,DAT_8458c4f8,DAT_8458c4fc,DAT_8459d318);
+  R_InitFrameBufferRenderTarget_Xbox360(0xffffffff847098bc,DAT_8458c4f8,DAT_8458c4fc,DAT_8459d318);
+  R_InitFullscreenRenderTargetImage(0xc,2,0,0,0x18280186,2,0xffffffff847098e4);
+  R_ShareRenderTargetInternal(5,6);
+  if (DAT_84709900 != 0) {
+    D3DResource_AddRef();
+  }
+  uVar1 = Image_CopyProg(DAT_847098e4,0xd);
+  DAT_847098f8 = (undefined4)uVar1;
+  Image_SetSrgbTexture(uVar1,1);
+  if (DAT_847098b0 == 0) {
+    MyAssertHandler(0xffffffff821fb420,0xc4a,0,0xffffffff82000bdc,0xffffffff821fb700);
+  }
+  DAT_847098c4 = DAT_847098b0;
+  D3DResource_AddRef();
+  if ((*(ushort *)(DAT_847098c0 + 0x1c) & 0xf) != 0) {
+    MyAssertHandler(0xffffffff821fb420,0xc4e,0,0xffffffff82000bdc,0xffffffff821fbba8);
+  }
+  *(uint *)(DAT_847098c0 + 0x1c) = *(uint *)(DAT_847098c0 + 0x1c) & 0xfff0ffff | 0x10000;
+  return 0x18280186;
 }
 
 
 // 082919B40  R_GeneralInitRenderTargets  (gfx_d3d/r_rendertarget.cpp:3255)
 
-void R_GeneralInitRenderTargets(void)
+void R_GeneralInitRenderTargets(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfb0();
+  int iVar1;
+  ulonglong uVar2;
+  ulonglong uVar3;
+  int iVar4;
+  int *piVar7;
+  longlong lVar5;
+  undefined8 uVar6;
+  uint uVar9;
+  ulonglong uVar8;
+  uint uVar10;
+  ulonglong uVar11;
+  int local_90;
+  int local_8c;
+  undefined4 local_88;
+  undefined4 local_84;
+  
+  piVar7 = (int *)FUN_82a8cfb0();
+  iVar1 = *piVar7;
+  AssertUninitializedRenderTarget(&DAT_84709880 + iVar1 * 5);
+  uVar2 = param_2 & 0xffff;
+  if (uVar2 == 0) {
+    MyAssertHandler(0xffffffff821fb420,0xcd3,0,0xffffffff82000bdc,0xffffffff821fbe90);
+  }
+  uVar3 = param_3 & 0xffff;
+  uVar10 = (uint)uVar3;
+  if (uVar3 == 0) {
+    MyAssertHandler(0xffffffff821fb420,0xcd4,0,0xffffffff82000bdc,0xffffffff821fbe84);
+  }
+  if (((uint)uVar2 - 1 & (uint)uVar2) != 0) {
+    MyAssertHandler(0xffffffff821fb420,0xcd5,0,0xffffffff821e14d4,0xffffffff821fbe60,uVar2);
+  }
+  if ((uVar10 - 1 & uVar10) != 0) {
+    MyAssertHandler(0xffffffff821fb420,0xcd6,0,0xffffffff821e14a4,0xffffffff821fbe38,uVar3);
+  }
+  R_InitRenderTargetImage(piVar7[1],param_2,param_3,0,0x18280186,&DAT_84709880 + iVar1 * 5);
+  iVar4 = DAT_8459d318;
+  uVar9 = uVar10;
+  if (0 < DAT_8459d318) {
+    uVar9 = (uint)((param_3 & 0xffff) << 1);
+  }
+  uVar8 = uVar2;
+  if (DAT_8459d318 == 2) {
+    uVar8 = (param_2 & 0xffff) << 1;
+  }
+  local_90 = 0x800 - (int)((((longlong)(int)(uVar9 + 0xf & 0xfffffff0) *
+                             (longlong)((int)((uVar8 + 0x4f) / 0x50) * 0x50) & 0x3fffffffU) << 2) /
+                          0x1400);
+  uVar8 = uVar3;
+  if (0 < DAT_8459d318) {
+    uVar8 = (param_3 & 0xffff) << 1;
+  }
+  uVar11 = uVar2;
+  if (DAT_8459d318 == 2) {
+    uVar11 = (param_2 & 0xffff) << 1;
+  }
+  local_88 = 0;
+  local_84 = 0;
+  local_8c = 0xe10 - ((int)(uVar8 + 0xf >> 4) * ((int)uVar11 + 0x1fU >> 5) & 0x7fffff);
+  lVar5 = D3DDevice_CreateSurface(uVar2,uVar3,0x1a220197,DAT_8459d318,&local_90);
+  (&DAT_84709888)[iVar1 * 5] = (int)lVar5;
+  if ((int)-(uint)(lVar5 == 0) < 0) {
+    uVar6 = R_ErrorDescription();
+    Sys_Error(0xffffffff821fbd28,0xd09,uVar6);
+  }
+  if ((&DAT_84709888)[iVar1 * 5] == 0) {
+    MyAssertHandler(0xffffffff821fb420,0xd0a,1,0xffffffff82000bdc,0xffffffff821fba68);
+  }
+  if (0 < iVar4) {
+    uVar10 = (uint)((param_3 & 0xffff) << 1);
+  }
+  uVar8 = uVar2;
+  if (iVar4 == 2) {
+    uVar8 = (param_2 & 0xffff) << 1;
+  }
+  local_8c = 0;
+  local_88 = 0;
+  local_84 = 0;
+  local_90 = local_90 -
+             (int)((((longlong)(int)(uVar10 + 0xf & 0xfffffff0) *
+                     (longlong)((int)((uVar8 + 0x4f) / 0x50) * 0x50) & 0x3fffffffU) << 2) / 0x1400);
+  lVar5 = D3DDevice_CreateSurface(uVar2,uVar3,0x18280186,iVar4,&local_90);
+  (&DAT_84709884)[iVar1 * 5] = (int)lVar5;
+  if ((int)-(uint)(lVar5 == 0) < 0) {
+    uVar6 = R_ErrorDescription();
+    Sys_Error(0xffffffff821fbc20,0xd0f,uVar6);
+  }
+  if ((&DAT_84709884)[iVar1 * 5] == 0) {
+    MyAssertHandler(0xffffffff821fb420,0xd10,1,0xffffffff82000bdc,0xffffffff821fb5b8);
+  }
+  R_InitRenderTargetImage
+            (piVar7[3],param_2,param_3,0,0x1a220197,
+             ((ulonglong)(uint)piVar7[2] + ((ulonglong)(uint)piVar7[2] & 0x3fffffff) * 4 &
+             0x3fffffff) * 4 + -0x7b8f6780);
+  return;
 }
 
 
@@ -470,11 +733,23 @@ void R_InitBlurSceneRenderTargets(void)
 
 // 082918F48  R_InitFloatZStencilTexture  (gfx_d3d/r_rendertarget.cpp:3445)
 
-void R_InitFloatZStencilTexture(void)
+void * R_InitFloatZStencilTexture(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  void *_Dst;
+  void *pvVar1;
+  
   FUN_82a8cfd8();
+  XGSetTextureHeader(*(undefined2 *)(DAT_8470990c + 0x40),*(undefined2 *)(DAT_8470990c + 0x42),1,0,
+                     0x18280186,0,0,0);
+  XGOffsetBaseTextureAddress(0xffffffff8459d360,*(uint *)(DAT_8470990c + 0x20) & 0xfffff000,0);
+  _Dst = (void *)Image_AllocProg(3,4,0);
+  *(undefined2 *)((int)_Dst + 0x40) = *(undefined2 *)(DAT_8470990c + 0x40);
+  *(undefined2 *)((int)_Dst + 0x42) = *(undefined2 *)(DAT_8470990c + 0x42);
+  *(undefined4 *)((int)_Dst + 0x34) = 0x18280186;
+  pvVar1 = memcpy(_Dst,&DAT_8459d360,0x34);
+  DAT_8459d35c = _Dst;
+  return pvVar1;
 }
 
 
@@ -485,9 +760,10 @@ void R_InitRenderTargets_Xbox360(void)
 {
   undefined8 uVar1;
   ulonglong uVar2;
-  longlong lVar3;
-  uint uVar4;
+  undefined8 uVar3;
+  longlong lVar4;
   uint uVar5;
+  uint uVar6;
   undefined4 local_90;
   undefined4 local_8c;
   undefined4 local_88;
@@ -504,78 +780,76 @@ void R_InitRenderTargets_Xbox360(void)
   FUN_82a8cfbc();
   uVar1 = R_InitFrameBufferRenderTarget();
   if (DAT_8459d3b0 == '\0') {
-    uVar4 = DAT_8458c4f8;
+    uVar5 = DAT_8458c4f8;
     if ((int)DAT_8458c4f8 < 2) {
-      uVar4 = 1;
-    }
-    uVar5 = DAT_8458c4fc;
-    if ((int)DAT_8458c4fc < 2) {
       uVar5 = 1;
     }
-    R_InitRenderTargetImage(2,uVar4 & 0xffff,uVar5 & 0xffff,0,0x1a220197,0xffffffff8470990c);
+    uVar6 = DAT_8458c4fc;
+    if ((int)DAT_8458c4fc < 2) {
+      uVar6 = 1;
+    }
+    R_InitRenderTargetImage(2,uVar5 & 0xffff,uVar6 & 0xffff,0,0x1a220197,0xffffffff8470990c);
     R_InitFloatZStencilTexture();
     R_ShareRenderTargetInternal(5,4);
     if (DAT_847098d8 != 0) {
       D3DResource_AddRef();
     }
-    uVar4 = DAT_8458c500;
+    uVar5 = DAT_8458c500;
     if ((int)DAT_8458c500 < 2) {
-      uVar4 = 1;
-    }
-    uVar5 = DAT_8458c504;
-    if ((int)DAT_8458c504 < 2) {
       uVar5 = 1;
     }
-    R_InitRenderTargetImage(0xe,uVar4 & 0xffff,uVar5 & 0xffff,0,uVar1,0xffffffff84709880);
+    uVar6 = DAT_8458c504;
+    if ((int)DAT_8458c504 < 2) {
+      uVar6 = 1;
+    }
+    R_InitRenderTargetImage(0xe,uVar5 & 0xffff,uVar6 & 0xffff,0,uVar1,0xffffffff84709880);
     R_InitShadowmapRenderTarget(0,DAT_8458c50a,1,2,0xffffffff847099ac);
     R_InitShadowmapRenderTarget(1,DAT_8458c508,1,4,0xffffffff847099c0);
-    uVar4 = 1;
+    uVar5 = 1;
     if (1 < (int)DAT_8458c4f8 >> 2) {
-      uVar4 = (int)DAT_8458c4f8 >> 2;
+      uVar5 = (int)DAT_8458c4f8 >> 2;
     }
-    uVar5 = (int)DAT_8458c4fc >> 2;
-    if ((int)uVar5 < 2) {
-      uVar5 = 1;
+    uVar6 = (int)DAT_8458c4fc >> 2;
+    if ((int)uVar6 < 2) {
+      uVar6 = 1;
     }
-    R_InitRenderTargetImage(4,uVar4 & 0xffff,uVar5 & 0xffff,0,uVar1);
+    R_InitRenderTargetImage(4,uVar5 & 0xffff,uVar6 & 0xffff,0,uVar1);
     local_90 = 0;
     local_8c = 0;
     local_88 = 0;
     local_84 = 0;
-    uVar2 = D3DDevice_CreateSurface(uVar4 & 0xffff,uVar5 & 0xffff,uVar1,0,&local_90);
-    DAT_84709960 = (undefined4)uVar2;
+    uVar2 = D3DDevice_CreateSurface(uVar5 & 0xffff,uVar6 & 0xffff,uVar1,0,&local_90);
+    DAT_84709960 = (uint)uVar2;
     if ((int)-(uint)(uVar2 == 0) < 0) {
-      uVar1 = R_ErrorDescription();
-                    /* WARNING: Subroutine does not return */
-      Sys_Error(0xffffffff821fb5d8,0x8bb,uVar1);
+      uVar3 = R_ErrorDescription();
+      Sys_Error(0xffffffff821fb5d8,0x8bb,uVar3);
+      uVar2 = (ulonglong)DAT_84709960;
     }
     if ((uVar2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff821fb420,0x8bc,1,0xffffffff82000bdc,0xffffffff821fb5b8);
     }
     DAT_84709964 = R_AssignSingleSampleDepthStencilSurface(2);
-    uVar4 = 1;
+    uVar5 = 1;
     if (1 < (int)DAT_8458c4f8 >> 2) {
-      uVar4 = (int)DAT_8458c4f8 >> 2;
+      uVar5 = (int)DAT_8458c4f8 >> 2;
     }
-    uVar5 = (int)DAT_8458c4fc >> 2;
-    if ((int)uVar5 < 2) {
-      uVar5 = 1;
+    uVar6 = (int)DAT_8458c4fc >> 2;
+    if ((int)uVar6 < 2) {
+      uVar6 = 1;
     }
-    R_InitRenderTargetImage(5,uVar4 & 0xffff,uVar5 & 0xffff,0,uVar1,0xffffffff84709970);
+    R_InitRenderTargetImage(5,uVar5 & 0xffff,uVar6 & 0xffff,0,uVar1,0xffffffff84709970);
     local_80 = 0;
     local_7c = 0;
     local_78 = 0;
     local_74 = 0;
-    uVar2 = D3DDevice_CreateSurface(uVar4 & 0xffff,uVar5 & 0xffff,uVar1,0,&local_80);
-    DAT_84709974 = (undefined4)uVar2;
+    uVar2 = D3DDevice_CreateSurface(uVar5 & 0xffff,uVar6 & 0xffff,uVar1,0,&local_80);
+    DAT_84709974 = (uint)uVar2;
     if ((int)-(uint)(uVar2 == 0) < 0) {
       uVar1 = R_ErrorDescription();
-                    /* WARNING: Subroutine does not return */
       Sys_Error(0xffffffff821fb5d8,0x8bb,uVar1);
+      uVar2 = (ulonglong)DAT_84709974;
     }
     if ((uVar2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff821fb420,0x8bc,1,0xffffffff82000bdc,0xffffffff821fb5b8);
     }
     DAT_84709978 = R_AssignSingleSampleDepthStencilSurface(2);
@@ -586,31 +860,28 @@ void R_InitRenderTargets_Xbox360(void)
     local_68 = 9;
     local_64 = 10;
     R_GeneralInitRenderTargets(&local_70,0x100,0x100);
-    uVar4 = DAT_8458c4f8;
+    uVar5 = DAT_8458c4f8;
     if ((int)DAT_8458c4f8 < 2) {
-      uVar4 = 1;
-    }
-    uVar5 = DAT_8458c4fc;
-    if ((int)DAT_8458c4fc < 2) {
       uVar5 = 1;
     }
-    R_InitRenderTargetImage(0xb,uVar4 & 0xffff,uVar5 & 0xffff,0,0x18280186,0xffffffff84709948);
-    lVar3 = D3DDevice_CreateTexture(DAT_8458c500,DAT_8458c504,1,1,1,0x28280106,0,3);
-    DAT_8459d324 = (undefined4)lVar3;
-    if ((int)-(uint)(lVar3 == 0) < 0) {
+    uVar6 = DAT_8458c4fc;
+    if ((int)DAT_8458c4fc < 2) {
+      uVar6 = 1;
+    }
+    R_InitRenderTargetImage(0xb,uVar5 & 0xffff,uVar6 & 0xffff,0,0x18280186,0xffffffff84709948);
+    lVar4 = D3DDevice_CreateTexture(DAT_8458c500,DAT_8458c504,1,1,1,0x28280106,0,3);
+    DAT_8459d324 = (undefined4)lVar4;
+    if ((int)-(uint)(lVar4 == 0) < 0) {
       uVar1 = R_ErrorDescription();
-                    /* WARNING: Subroutine does not return */
       Sys_Error(0xffffffff821fbfa0,0xdb2,uVar1);
     }
-    lVar3 = D3DDevice_CreateTexture(DAT_8458c500,DAT_8458c504,1,1,1,0x28280106,0);
-    DAT_8459d328 = (undefined4)lVar3;
-    if ((int)-(uint)(lVar3 == 0) < 0) {
+    lVar4 = D3DDevice_CreateTexture(DAT_8458c500,DAT_8458c504,1,1,1,0x28280106,0);
+    DAT_8459d328 = (undefined4)lVar4;
+    if ((int)-(uint)(lVar4 == 0) < 0) {
       uVar1 = R_ErrorDescription();
-                    /* WARNING: Subroutine does not return */
       Sys_Error(0xffffffff821fbea0,0xdb4,uVar1);
     }
     if (DAT_8458c4c9 != '\0') {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff821fb420,0xdb8,0,0xffffffff82000bdc,0xffffffff821f1854);
     }
     R_DrawBlankScreenOnStartup();
@@ -655,5 +926,14 @@ void * R_ShutdownRenderTargets(void)
   pvVar1 = memset(&DAT_84709880,0,0x154);
   DAT_8459d320 = 0;
   return pvVar1;
+}
+
+
+// 0829190A8  R_RenderTargetName  (gfx_d3d/r_rendertarget.cpp:4408)
+
+undefined * R_RenderTargetName(int param_1)
+
+{
+  return (&PTR_s_R_RENDERTARGET_SAVED_SCREEN_82c031c0)[param_1];
 }
 

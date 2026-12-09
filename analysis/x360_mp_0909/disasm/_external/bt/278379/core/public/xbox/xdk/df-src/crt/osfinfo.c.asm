@@ -286,6 +286,57 @@ LAB_82c96d04:
 ; 082C96D20  __lock_fhandle  (<external>/bt/278379/core/public/xbox/xdk/df-src/crt/osfinfo.c:395)
   082C96D20  7D8802A6             mfspr r12,LR
   082C96D24  4BFE7809             bl 0x82c7e52c
+  082C96D28  3BE1FF80             subi r31,r1,0x80
+  082C96D2C  9421FF80             stwu r1,-0x80(r1)
+  082C96D30  907F0094             stw r3,0x94(r31)
+  082C96D34  3D6084DC             lis r11,-0x7b24
+  082C96D38  7C6A2E70             srawi r10,r3,0x5
+  082C96D3C  396BBEA0             subi r11,r11,0x4160
+  082C96D40  554A103A             rlwinm r10,r10,0x2,0x0,0x1d
+  082C96D44  546906FE             rlwinm r9,r3,0x0,0x1b,0x1f
+  082C96D48  3BA00001             li r29,0x1
+  082C96D4C  1D290048             mulli r9,r9,0x48
+  082C96D50  93BF0050             stw r29,0x50(r31)
+  082C96D54  7D4A582E             lwzx r10,r10,r11
+  082C96D58  7FCA4A14             add r30,r10,r9
+  082C96D5C  815E0008             lwz r10,0x8(r30)
+  082C96D60  2F0A0000             cmpwi cr6,r10,0x0
+  082C96D64  409A0050             bne cr6,0x82c96db4
+  082C96D68  3860000A             li r3,0xa
+  082C96D6C  4BFF68DD             bl 0x82c8d648
+  082C96D70  7D084378             or r8,r8,r8
+  082C96D74  817E0008             lwz r11,0x8(r30)
+  082C96D78  2F0B0000             cmpwi cr6,r11,0x0
+  082C96D7C  409A002C             bne cr6,0x82c96da8
+  082C96D80  38800FA0             li r4,0xfa0
+  082C96D84  387E000C             addi r3,r30,0xc
+  082C96D88  4BFF6661             bl 0x82c8d3e8
+  082C96D8C  21630000             subfic r11,r3,0x0
+  082C96D90  7D6B5910             subfe r11,r11,r11
+  082C96D94  7D6BE838             and r11,r11,r29
+  082C96D98  917F0050             stw r11,0x50(r31)
+  082C96D9C  817E0008             lwz r11,0x8(r30)
+  082C96DA0  396B0001             addi r11,r11,0x1
+  082C96DA4  917E0008             stw r11,0x8(r30)
+LAB_82c96da8:
+  082C96DA8  7D084378             or r8,r8,r8
+  082C96DAC  399F0080             addi r12,r31,0x80
+  082C96DB0  48000039             bl 0x82c96de8
+LAB_82c96db4:
+  082C96DB4  2F1D0000             cmpwi cr6,r29,0x0
+  082C96DB8  419A0024             beq cr6,0x82c96ddc
+  082C96DBC  7C6A2E70             srawi r10,r3,0x5
+  082C96DC0  546906FE             rlwinm r9,r3,0x0,0x1b,0x1f
+  082C96DC4  5548103A             rlwinm r8,r10,0x2,0x0,0x1d
+  082C96DC8  1D490048             mulli r10,r9,0x48
+  082C96DCC  7D68582E             lwzx r11,r8,r11
+  082C96DD0  7D6B5214             add r11,r11,r10
+  082C96DD4  386B000C             addi r3,r11,0xc
+  082C96DD8  48022725             bl 0x82cb94fc
+LAB_82c96ddc:
+  082C96DDC  7FA3EB78             or r3,r29,r29
+  082C96DE0  383F0080             addi r1,r31,0x80
+  082C96DE4  4BFE7798             b 0x82c7e57c
 
 ; 082C96E20  _unlock_fhandle  (<external>/bt/278379/core/public/xbox/xdk/df-src/crt/osfinfo.c:447)
   082C96E20  7C6B2E70             srawi r11,r3,0x5

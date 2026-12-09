@@ -109,6 +109,28 @@ LAB_82937780:
   082937794  4200FFEC             bdnz 0x82937780
   082937798  4E800020             blr
 
+; 0829377A0  R_AllocGlobalVariable  (gfx_d3d/r_utils.cpp:125)
+  0829377A0  7D8802A6             mfspr r12,LR
+  0829377A4  48155839             bl 0x82a8cfdc
+  0829377A8  9421FF90             stwu r1,-0x70(r1)
+  0829377AC  7C7F1B78             or r31,r3,r3
+  0829377B0  7C9E2378             or r30,r4,r4
+  0829377B4  4BE62215             bl 0x827999c8
+  0829377B8  7FE3FB78             or r3,r31,r31
+  0829377BC  38A00004             li r5,0x4
+  0829377C0  38800080             li r4,0x80
+  0829377C4  4BE62B7D             bl 0x8279a340
+  0829377C8  7C7D1B78             or r29,r3,r3
+  0829377CC  4BE6227D             bl 0x82799a48
+  0829377D0  7FA3EB78             or r3,r29,r29
+  0829377D4  38C00012             li r6,0x12
+  0829377D8  7FC5F378             or r5,r30,r30
+  0829377DC  7FE4FB78             or r4,r31,r31
+  0829377E0  4BD49DE9             bl 0x826815c8
+  0829377E4  7FA3EB78             or r3,r29,r29
+  0829377E8  38210070             addi r1,r1,0x70
+  0829377EC  48155840             b 0x82a8d02c
+
 ; 082937A58  R_CullPointAndRadius  (gfx_d3d/r_utils.cpp:163)
   082937A58  39400000             li r10,0x0
   082937A5C  2B060000             cmplwi cr6,r6,0x0
@@ -152,6 +174,55 @@ LAB_82937ad4:
 ; 0829377F0  R_LightEditTrace_SingleTriangle  (gfx_d3d/r_utils.cpp:197)
   0829377F0  7D8802A6             mfspr r12,LR
   0829377F4  481557E9             bl 0x82a8cfdc
+  0829377F8  9421FF80             stwu r1,-0x80(r1)
+  0829377FC  7D1F4378             or r31,r8,r8
+  082937800  7D3E4B78             or r30,r9,r9
+  082937804  7D5D5378             or r29,r10,r10
+  082937808  39410058             addi r10,r1,0x58
+  08293780C  39210054             addi r9,r1,0x54
+  082937810  39010050             addi r8,r1,0x50
+  082937814  4BD1EBF5             bl 0x82656408
+  082937818  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  08293781C  2B0B0000             cmplwi cr6,r11,0x0
+  082937820  419A008C             beq cr6,0x829378ac
+  082937824  3D608452             lis r11,-0x7bae
+  082937828  C0010050             lfs f0,0x50(r1)
+  08293782C  816B241C             lwz r11,0x241c(r11)
+  082937830  C1AB0010             lfs f13,0x10(r11)
+  082937834  FF006800             fcmpu cr6,f0,f13
+  082937838  40990074             ble cr6,0x829378ac
+  08293783C  816100D4             lwz r11,0xd4(r1)
+  082937840  C1AB0004             lfs f13,0x4(r11)
+  082937844  FF0D0000             fcmpu cr6,f13,f0
+  082937848  40990064             ble cr6,0x829378ac
+  08293784C  D00B0004             stfs f0,0x4(r11)
+  082937850  3D408202             lis r10,-0x7dfe
+  082937854  C17F0000             lfs f11,0x0(r31)
+  082937858  38600001             li r3,0x1
+  08293785C  C15D0000             lfs f10,0x0(r29)
+  082937860  C0010054             lfs f0,0x54(r1)
+  082937864  C1A10058             lfs f13,0x58(r1)
+  082937868  C18A2004             lfs f12,0x2004(r10)
+  08293786C  ED2C0028             fsubs f9,f12,f0
+  082937870  C11E0000             lfs f8,0x0(r30)
+  082937874  ECE80032             fmuls f7,f8,f0
+  082937878  ECC96828             fsubs f6,f9,f13
+  08293787C  ECAB39BA             fmadds f5,f11,f6,f7
+  082937880  EC8A2B7A             fmadds f4,f10,f13,f5
+  082937884  D08B0008             stfs f4,0x8(r11)
+  082937888  C07F0004             lfs f3,0x4(r31)
+  08293788C  C05D0004             lfs f2,0x4(r29)
+  082937890  C03E0004             lfs f1,0x4(r30)
+  082937894  EC010032             fmuls f0,f1,f0
+  082937898  ED8301BA             fmadds f12,f3,f6,f0
+  08293789C  ED62637A             fmadds f11,f2,f13,f12
+  0829378A0  D16B000C             stfs f11,0xc(r11)
+  0829378A4  38210080             addi r1,r1,0x80
+  0829378A8  48155784             b 0x82a8d02c
+LAB_829378ac:
+  0829378AC  38600000             li r3,0x0
+  0829378B0  38210080             addi r1,r1,0x80
+  0829378B4  48155778             b 0x82a8d02c
 
 ; 0829378B8  R_LightEditTrace_TriangleSurface  (gfx_d3d/r_utils.cpp:216)
   0829378B8  7D8802A6             mfspr r12,LR

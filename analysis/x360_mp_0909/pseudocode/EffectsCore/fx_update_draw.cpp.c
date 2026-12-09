@@ -22,11 +22,35 @@ double FX_IntegrateRotationFromZero
 
 // 08266C4F0  FX_SetupVisualState  (EffectsCore/fx_update_draw.cpp:65)
 
-void FX_SetupVisualState(void)
+void FX_SetupVisualState(undefined8 param_1,float param_2,float param_3,undefined8 param_4,
+                        float *param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  float fVar1;
+  int iVar2;
+  int iVar3;
+  double extraout_f1;
+  double dVar4;
+  double _X;
+  
+  fVar1 = (float)FUN_82c7e528();
+  _X = (double)(float)((double)*(byte *)((int)fVar1 + 0xb7) * extraout_f1);
+  dVar4 = floor(_X);
+  iVar2 = *(byte *)((int)fVar1 + 0xb7) - 1;
+  iVar3 = (int)dVar4;
+  if (iVar2 < (int)dVar4) {
+    iVar3 = iVar2;
+  }
+  param_5[3] = param_2;
+  param_5[2] = fVar1;
+  *param_5 = (float)(_X - (double)(longlong)iVar3);
+  param_5[1] = 1.0 - (float)(_X - (double)(longlong)iVar3);
+  iVar2 = *(int *)((int)fVar1 + 0xbc);
+  param_5[5] = param_3;
+  *(undefined2 *)(param_5 + 6) = 0xff;
+  *(undefined2 *)((int)param_5 + 0x1a) = 0xff;
+  param_5[4] = (float)(iVar2 + iVar3 * 0x30);
+  return;
 }
 
 
@@ -88,24 +112,130 @@ void FX_EvaluateScale(float *param_1,int param_2)
 }
 
 
-// 08266C690  FX_EvaluateVisualState_DoLighting  (EffectsCore/fx_update_draw.cpp:178)
+// 08266C5C0  FX_DoLighting_InfluenceCalculation  (EffectsCore/fx_update_draw.cpp:154)
 
-void FX_EvaluateVisualState_DoLighting(void)
+void FX_DoLighting_InfluenceCalculation(undefined8 param_1,int param_2,int param_3,int param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  uint uVar2;
+  int iVar3;
+  int *piVar4;
+  uint uVar5;
+  longlong lVar6;
+  
+  uVar2 = FUN_82c7e508();
+  piVar4 = &DAT_820b0594;
+  uVar5 = 0;
+  do {
+    iVar1 = *piVar4;
+    lVar6 = (longlong)
+            ((int)(((uint)*(byte *)(uVar5 + param_2) * 2 + -0xff) * (uVar2 & 0xff)) / 0xff) + 0xff;
+    if ((lVar6 < 0) || (0x1fe < (int)lVar6)) {
+      MyAssertHandler(0xffffffff820b04e0,0xa4,0,0xffffffff820b057c,0xffffffff820b0550,lVar6);
+    }
+    iVar3 = (int)((uint)*(byte *)(iVar1 + param_3) * (int)lVar6) / 0xff;
+    if (iVar3 < 0xff) {
+      if (iVar3 < 1) {
+        iVar3 = 0;
+      }
+    }
+    else {
+      iVar3 = 0xff;
+    }
+    uVar5 = uVar5 + 1;
+    *(char *)(iVar1 + param_4) = (char)iVar3;
+    piVar4 = piVar4 + 1;
+  } while (uVar5 < 3);
+  return;
+}
+
+
+// 08266C690  FX_EvaluateVisualState_DoLighting  (EffectsCore/fx_update_draw.cpp:178)
+
+void FX_EvaluateVisualState_DoLighting(undefined8 param_1,undefined8 param_2,int param_3)
+
+{
+  int iVar1;
+  
+  iVar1 = FUN_82c7e52c();
+  if (*(int *)(iVar1 + 0xc) == 0) {
+    MyAssertHandler(0xffffffff820b04e0,0xb9,0,0xffffffff82000c0c,0xffffffff820b05a0);
+  }
+  FX_DoLighting_InfluenceCalculation
+            (*(undefined1 *)(param_3 + 0xfd),(ulonglong)*(uint *)(iVar1 + 0xc) + 0x1a,param_2,
+             param_2);
+  return;
 }
 
 
 // 08266C6F8  FX_EvaluateVisualState  (EffectsCore/fx_update_draw.cpp:231)
 
-void FX_EvaluateVisualState(void)
+void FX_EvaluateVisualState(undefined8 param_1,undefined8 param_2,byte *param_3)
 
 {
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  float fVar5;
+  float *pfVar6;
+  byte bVar8;
+  int iVar7;
+  int iVar9;
+  double extraout_f1;
+  double dVar10;
+  double dVar11;
+  double dVar12;
+  double dVar13;
+  double dVar14;
+  
   FUN_82c7e51c();
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e984();
+  pfVar6 = (float *)FUN_82c7e984();
+  fVar2 = pfVar6[2];
+  dVar14 = extraout_f1;
+  if (fVar2 == 0.0) {
+    MyAssertHandler(0xffffffff820b04e0,0xf2,0,0xffffffff82000c0c,0xffffffff820a823c);
+  }
+  fVar3 = pfVar6[5];
+  fVar4 = pfVar6[4];
+  dVar13 = (double)*pfVar6;
+  iVar7 = (int)fVar3 * 4;
+  dVar12 = (double)pfVar6[1];
+  dVar11 = (double)*(float *)(&DAT_820ad37c + iVar7);
+  dVar10 = (double)(float)(1.0 - dVar11);
+  bVar8 = FX_InterpolateColor(dVar11,dVar10,dVar13,dVar12,fVar4);
+  *param_3 = bVar8;
+  bVar8 = FX_InterpolateColor(dVar11,dVar10,dVar13,dVar12,fVar4);
+  param_3[1] = bVar8;
+  bVar8 = FX_InterpolateColor(dVar11,dVar10,dVar13,dVar12,fVar4);
+  param_3[2] = bVar8;
+  bVar8 = FX_InterpolateColor(dVar11,dVar10,dVar13,dVar12,fVar4);
+  param_3[3] = bVar8;
+  fVar5 = *(float *)(&DAT_820ad380 + iVar7) * *(float *)((int)fVar2 + 0x98) +
+          *(float *)((int)fVar2 + 0x94);
+  *(float *)(param_3 + 8) = fVar5;
+  dVar10 = (double)((float)(dVar13 * dVar13) * 0.5);
+  fVar1 = *(float *)(&DAT_820ad384 + iVar7);
+  *(float *)(param_3 + 8) =
+       (float)((double)(float)((double)(*(float *)((int)fVar4 + 0x4c) * fVar1 +
+                                       *(float *)((int)fVar4 + 0x34)) * dVar10 +
+                              (double)((*(float *)((int)fVar4 + 0x1c) * fVar1 +
+                                       *(float *)((int)fVar4 + 4)) * (float)(dVar13 - dVar10) +
+                                      *(float *)((int)fVar4 + 0x20) * fVar1 +
+                                      *(float *)((int)fVar4 + 8))) * dVar14 + (double)fVar5);
+  iVar7 = FX_GetElemVisuals(fVar2,fVar3);
+  iVar9 = (uint)*(ushort *)((int)pfVar6 + 0x1a) * (uint)*(ushort *)(pfVar6 + 6);
+  *param_3 = (byte)((ulonglong)((longlong)(int)(uint)*param_3 * (longlong)iVar9) >> 0x10);
+  if (iVar7 != 0) {
+    if ((*(byte *)(iVar7 + 9) & 1) != 0) {
+      param_3[1] = (byte)((ulonglong)((longlong)(int)(uint)param_3[1] * (longlong)iVar9) >> 0x10);
+      param_3[2] = (byte)((ulonglong)((longlong)(int)(uint)param_3[2] * (longlong)iVar9) >> 0x10);
+      param_3[3] = (byte)((ulonglong)((longlong)(int)(uint)param_3[3] * (longlong)iVar9) >> 0x10);
+    }
+  }
+  FUN_82c7e9d0();
+  return;
 }
 
 
@@ -165,11 +295,39 @@ void FX_SetPlacement(int param_1,int param_2,undefined8 param_3,undefined8 param
 
 // 08266C9D0  FX_FillGenerateVertsCmd  (EffectsCore/fx_update_draw.cpp:343)
 
-void FX_FillGenerateVertsCmd(void)
+void FX_FillGenerateVertsCmd(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  uint uVar1;
+  uint *puVar2;
+  undefined4 uVar3;
+  undefined4 *puVar4;
+  
+  puVar2 = (uint *)FUN_82c7e528();
+  if (puVar2 == (uint *)0x0) {
+    MyAssertHandler(0xffffffff820b04e0,0x158,0,0xffffffff82000c0c,0xffffffff82038aac);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff820b04e0,0x159,0,0xffffffff82000c0c,0xffffffff820b05b4);
+  }
+  uVar3 = FX_GetSystem(puVar2[1]);
+  puVar4 = (undefined4 *)param_2;
+  *puVar4 = uVar3;
+  uVar3 = FX_Beam_GetInfo();
+  puVar4[1] = uVar3;
+  uVar3 = FX_PostLight_GetInfo();
+  puVar4[2] = uVar3;
+  uVar3 = FX_GetSpriteSet();
+  puVar4[3] = uVar3;
+  uVar3 = FX_GetMarksSystem(puVar2[1]);
+  puVar4[4] = uVar3;
+  puVar4[5] = puVar2[1];
+  uVar1 = *puVar2;
+  puVar4[6] = *(undefined4 *)(uVar1 + 0xe4);
+  puVar4[7] = *(undefined4 *)(uVar1 + 0xe8);
+  puVar4[8] = *(undefined4 *)(uVar1 + 0xec);
+  AxisCopy((ulonglong)*puVar2 + 0x154,param_2 + 0x24);
+  return;
 }
 
 
@@ -181,7 +339,6 @@ void FX_FillGenerateGlassVertsCmd(int param_1)
   undefined4 uVar1;
   
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820b04e0,0x167,0,0xffffffff82000c0c,0xffffffff820b053c);
   }
   *(undefined4 **)(param_1 + 0x28) = &DAT_8390ec44;

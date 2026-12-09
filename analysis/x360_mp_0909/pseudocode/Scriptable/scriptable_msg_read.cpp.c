@@ -2,50 +2,208 @@
 
 // 0827A0400  ScriptableMsg_ReadPartState  (Scriptable/scriptable_msg_read.cpp:14)
 
-void ScriptableMsg_ReadPartState(void)
+uint ScriptableMsg_ReadPartState(undefined8 param_1,uint *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined8 uVar1;
+  int iVar2;
+  undefined1 uVar3;
+  uint uVar4;
+  uint local_30 [12];
+  
+  uVar1 = FUN_82c7e52c();
+  uVar4 = 0;
+  do {
+    iVar2 = MSG_ReadBit(uVar1);
+    if (iVar2 == 0) {
+      uVar3 = 0;
+    }
+    else {
+      uVar3 = MSG_ReadByte(uVar1);
+    }
+    *(undefined1 *)((int)local_30 + uVar4) = uVar3;
+    uVar4 = uVar4 + 1;
+  } while (uVar4 < 4);
+  return *param_2 ^ local_30[0];
 }
 
 
 // 0827A0468  ScriptableMsg_ReadDeltaWorld_SetupBaseline  (Scriptable/scriptable_msg_read.cpp:30)
 
-void ScriptableMsg_ReadDeltaWorld_SetupBaseline(void)
+void ScriptableMsg_ReadDeltaWorld_SetupBaseline(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  ulonglong uVar1;
+  uint uVar2;
+  ulonglong uVar3;
+  ulonglong uVar4;
+  
+  uVar1 = FUN_82c7e528();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff820f63e0,0x1f,0,0xffffffff82000c0c,0xffffffff820012c8);
+  }
+  uVar2 = (uint)*(ushort *)param_2 * 4 - 4;
+  uVar3 = (longlong)((int)uVar2 >> 5) + (ulonglong)((int)uVar2 < 0 && (uVar2 & 0x1f) != 0) + 1;
+  if (0x7c < (uVar3 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff820f63e0,0x22,0,0xffffffff820f63a0,uVar3,0x7c);
+  }
+  uVar4 = (uVar3 & 0x3fffffff) << 2;
+  if (((uVar3 & 0x3fffffff) == 0) || (0x1f0 < uVar4)) {
+    MyAssertHandler(0xffffffff820f63e0,0x26,0,0xffffffff820f6358,uVar4,1,0x1f0);
+  }
+  if ((uVar1 & 0xffffffff) == 0) {
+    Com_Memset(param_2 + 4,0);
+  }
+  else {
+    Com_Memcpy(param_2 + 4,uVar1 + 4,uVar4);
+  }
+  return;
 }
 
 
 // 0827A0558  ScriptableMsg_ReadDeltaWorld_ReadChanges  (Scriptable/scriptable_msg_read.cpp:49)
 
-void ScriptableMsg_ReadDeltaWorld_ReadChanges(void)
+void ScriptableMsg_ReadDeltaWorld_ReadChanges(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  int *piVar2;
+  int iVar3;
+  ulonglong uVar1;
+  undefined4 uVar4;
+  uint uVar5;
+  ulonglong uVar6;
+  longlong lVar7;
+  
+  piVar2 = (int *)FUN_82c7e520();
+  if (piVar2 == (int *)0x0) {
+    MyAssertHandler(0xffffffff820f63e0,0x32,0,0xffffffff82000c0c,0xffffffff8200468c);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff820f63e0,0x33,0,0xffffffff82000c0c,0xffffffff820012c8);
+  }
+  uVar5 = (uint)*(ushort *)param_2 * 4 - 4;
+  uVar6 = (longlong)((int)uVar5 >> 5) + (ulonglong)((int)uVar5 < 0 && (uVar5 & 0x1f) != 0) + 1;
+  if (0x7c < (uVar6 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff820f63e0,0x36,0,0xffffffff820f63a0,uVar6,0x7c);
+  }
+  iVar3 = MSG_ReadBit(piVar2);
+  while( true ) {
+    if (iVar3 == 0) {
+      return;
+    }
+    uVar1 = MSG_ReadBits(piVar2,7);
+    if ((*piVar2 != 0) || ((uVar6 & 0xffffffff) < (uVar1 & 0xffffffff))) break;
+    if (0x7b < (uVar1 & 0xffffffff)) {
+      MyAssertHandler(0xffffffff820f63e0,0x42,0,0xffffffff820f6498,uVar1,0x7c);
+    }
+    lVar7 = (uVar1 + 1 & 0x3fffffff) * 4 + param_2;
+    uVar4 = ScriptableMsg_ReadPartState(piVar2,lVar7);
+    *(undefined4 *)lVar7 = uVar4;
+    iVar3 = MSG_ReadBit(piVar2);
+  }
+  Com_PrintError(0x19,0xffffffff820f6440,uVar1,uVar6);
+  MSG_Discard(piVar2);
+  return;
 }
 
 
 // 0827A06C0  ScriptableMsg_ReadTotalPartCount  (Scriptable/scriptable_msg_read.cpp:73)
 
-void ScriptableMsg_ReadTotalPartCount(void)
+void ScriptableMsg_ReadTotalPartCount(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int *piVar1;
+  int iVar2;
+  ushort uVar3;
+  ushort *puVar4;
+  
+  piVar1 = (int *)FUN_82c7e524();
+  if (piVar1 == (int *)0x0) {
+    MyAssertHandler(0xffffffff820f63e0,0x4a,0,0xffffffff82000c0c,0xffffffff8200468c);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff820f63e0,0x4b,0,0xffffffff82000c0c,0xffffffff820012c8);
+  }
+  iVar2 = MSG_ReadBit(piVar1);
+  puVar4 = (ushort *)param_3;
+  if (iVar2 == 0) {
+    if ((param_2 & 0xffffffff) == 0) {
+      Com_PrintError(0x19,0xffffffff820f6570);
+      MSG_Discard(piVar1);
+      return;
+    }
+    *puVar4 = *(ushort *)param_2;
+  }
+  else {
+    uVar3 = MSG_ReadShort(piVar1);
+    *puVar4 = uVar3;
+  }
+  if (*piVar1 == 0) {
+    if (0x3e0 < *puVar4) {
+      Com_PrintError(0x19,0xffffffff820f64e0,*puVar4,0x3e0);
+      MSG_Discard(piVar1);
+    }
+  }
+  else {
+    Com_PrintError(0x19,0xffffffff820f6528);
+  }
+  return;
 }
 
 
 // 0827A07D8  ScriptableMsg_ReadDeltaWorld  (Scriptable/scriptable_msg_read.cpp:108)
 
-void ScriptableMsg_ReadDeltaWorld(void)
+void ScriptableMsg_ReadDeltaWorld(undefined8 param_1,undefined8 param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int *piVar2;
+  int iVar3;
+  undefined8 uVar1;
+  ulonglong uVar4;
+  uint uVar5;
+  
+  piVar2 = (int *)FUN_82c7e524();
+  if (piVar2 == (int *)0x0) {
+    MyAssertHandler(0xffffffff820f63e0,0x71,0,0xffffffff82000c0c,0xffffffff8200468c);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff820f63e0,0x72,0,0xffffffff82000c0c,0xffffffff820012c8);
+  }
+  iVar3 = MSG_ReadBit(piVar2);
+  if (iVar3 != 0) {
+    ScriptableMsg_ReadTotalPartCount(piVar2,param_2,param_3);
+    if (*piVar2 == 0) {
+      if (*(ushort *)param_3 != 0) {
+        uVar1 = MSG_ReadByte(piVar2);
+        if ((int)uVar1 != 0xea) {
+          MyAssertHandler(0xffffffff820f63e0,0x87,0,0xffffffff820f6674,uVar1,0xea);
+        }
+        uVar1 = MSG_ReadBits(piVar2,5);
+        if ((int)uVar1 != 0xc) {
+          MyAssertHandler(0xffffffff820f63e0,0x89,0,0xffffffff820f665c,uVar1,0xc);
+        }
+        uVar5 = (uint)*(ushort *)param_3 * 4 - 4;
+        uVar4 = (longlong)((int)uVar5 >> 5) + (ulonglong)((int)uVar5 < 0 && (uVar5 & 0x1f) != 0) + 1
+        ;
+        if (0x7b < (uVar4 & 0xffffffff)) {
+          MyAssertHandler(0xffffffff820f63e0,0x8c,0,0xffffffff820f65f0,uVar4,0x7c);
+        }
+        ScriptableMsg_ReadDeltaWorld_SetupBaseline(param_2,param_3);
+        ScriptableMsg_ReadDeltaWorld_ReadChanges(piVar2,param_3);
+        uVar1 = MSG_ReadByte(piVar2);
+        if ((int)uVar1 != 0x7b) {
+          MyAssertHandler(0xffffffff820f63e0,0x93,0,0xffffffff820f65d4,uVar1,0x7b);
+        }
+        uVar1 = MSG_ReadBits(piVar2,3);
+        if ((int)uVar1 != 3) {
+          MyAssertHandler(0xffffffff820f63e0,0x95,0,0xffffffff820f65bc,uVar1,3);
+        }
+      }
+    }
+    else {
+      Com_PrintError(0x19,0xffffffff820f6690);
+    }
+  }
+  return;
 }
 

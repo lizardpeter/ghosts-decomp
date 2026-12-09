@@ -27,8 +27,8 @@ HANDLE bdPlatformMutex__createMutex(void)
     uVar3 = 0x2c;
     uVar4 = 0xffffffff8224c678;
   }
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff8224c600,uVar3,0,uVar4);
+  return pvVar1;
 }
 
 
@@ -63,8 +63,8 @@ void bdPlatformMutex__lock(undefined4 *param_1)
       uVar3 = 0xffffffff8224c6a8;
     }
   }
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff8224c600,uVar2,0,uVar3);
+  return;
 }
 
 
@@ -89,7 +89,6 @@ void bdPlatformMutex__unlock(undefined4 *param_1)
       uVar3 = 0x7d;
       uVar4 = 0xffffffff8224c6a8;
     }
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8224c600,uVar3,0,uVar4);
   }
   return;
@@ -105,7 +104,6 @@ void bdPlatformMutex__destroy(undefined4 *param_1)
   
   BVar1 = CloseHandle((HANDLE)*param_1);
   if (BVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8224c600,0x91,0,0xffffffff8224c6f4);
   }
   return;

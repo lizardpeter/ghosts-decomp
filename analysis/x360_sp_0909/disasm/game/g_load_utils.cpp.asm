@@ -26,13 +26,119 @@
   08258AF5C  806BE6EC             lwz r3,-0x1914(r11)
   08258AF60  4E800020             blr
 
+; 08258AF68  G_EntityParseToken  (game/g_load_utils.cpp:102)
+  08258AF68  7D8802A6             mfspr r12,LR
+  08258AF6C  48502071             bl 0x82a8cfdc
+  08258AF70  9421FF90             stwu r1,-0x70(r1)
+  08258AF74  3D60837F             lis r11,-0x7c81
+  08258AF78  7C7E1B78             or r30,r3,r3
+  08258AF7C  3BEBE6EC             subi r31,r11,0x1914
+  08258AF80  7C9D2378             or r29,r4,r4
+  08258AF84  387F0004             addi r3,r31,0x4
+  08258AF88  48213B41             bl 0x8279eac8
+  08258AF8C  7C641B78             or r4,r3,r3
+  08258AF90  7FA5EB78             or r5,r29,r29
+  08258AF94  7FC3F378             or r3,r30,r30
+  08258AF98  48214889             bl 0x8279f820
+  08258AF9C  817F0004             lwz r11,0x4(r31)
+  08258AFA0  2B0B0000             cmplwi cr6,r11,0x0
+  08258AFA4  419A0014             beq cr6,0x8258afb8
+  08258AFA8  38600001             li r3,0x1
+  08258AFAC  917F0000             stw r11,0x0(r31)
+  08258AFB0  38210070             addi r1,r1,0x70
+  08258AFB4  48502078             b 0x82a8d02c
+LAB_8258afb8:
+  08258AFB8  38600000             li r3,0x0
+  08258AFBC  38210070             addi r1,r1,0x70
+  08258AFC0  4850206C             b 0x82a8d02c
+
 ; 08258AFC8  G_GetEntityToken  (game/g_load_utils.cpp:123)
   08258AFC8  7D8802A6             mfspr r12,LR
   08258AFCC  48502011             bl 0x82a8cfdc
+  08258AFD0  9421FF90             stwu r1,-0x70(r1)
+  08258AFD4  3D60837F             lis r11,-0x7c81
+  08258AFD8  7C7E1B78             or r30,r3,r3
+  08258AFDC  3BEBE6EC             subi r31,r11,0x1914
+  08258AFE0  7C9D2378             or r29,r4,r4
+  08258AFE4  387F0004             addi r3,r31,0x4
+  08258AFE8  48213AE1             bl 0x8279eac8
+  08258AFEC  7C641B78             or r4,r3,r3
+  08258AFF0  7FA5EB78             or r5,r29,r29
+  08258AFF4  7FC3F378             or r3,r30,r30
+  08258AFF8  48214829             bl 0x8279f820
+  08258AFFC  817F0004             lwz r11,0x4(r31)
+  08258B000  2B0B0000             cmplwi cr6,r11,0x0
+  08258B004  419A0014             beq cr6,0x8258b018
+  08258B008  38600001             li r3,0x1
+  08258B00C  917F0000             stw r11,0x0(r31)
+  08258B010  38210070             addi r1,r1,0x70
+  08258B014  48502018             b 0x82a8d02c
+LAB_8258b018:
+  08258B018  3D6083B6             lis r11,-0x7c4a
+  08258B01C  816B8400             lwz r11,-0x7c00(r11)
+  08258B020  2B0B0000             cmplwi cr6,r11,0x0
+  08258B024  419A0044             beq cr6,0x8258b068
+  08258B028  814B0004             lwz r10,0x4(r11)
+  08258B02C  2B0A0000             cmplwi cr6,r10,0x0
+  08258B030  419A0038             beq cr6,0x8258b068
+  08258B034  815FFFFC             lwz r10,-0x4(r31)
+  08258B038  2F0A0000             cmpwi cr6,r10,0x0
+  08258B03C  409A002C             bne cr6,0x8258b068
+  08258B040  816B0004             lwz r11,0x4(r11)
+  08258B044  39400001             li r10,0x1
+  08258B048  7FA4EB78             or r4,r29,r29
+  08258B04C  915FFFFC             stw r10,-0x4(r31)
+  08258B050  7FC3F378             or r3,r30,r30
+  08258B054  917F0004             stw r11,0x4(r31)
+  08258B058  4BFFFF11             bl 0x8258af68
+  08258B05C  2F030000             cmpwi cr6,r3,0x0
+  08258B060  38600001             li r3,0x1
+  08258B064  409A0008             bne cr6,0x8258b06c
+LAB_8258b068:
+  08258B068  38600000             li r3,0x0
+LAB_8258b06c:
+  08258B06C  38210070             addi r1,r1,0x70
+  08258B070  48501FBC             b 0x82a8d02c
 
 ; 08258B140  G_AddSpawnVarToken  (game/g_load_utils.cpp:148)
   08258B140  7D8802A6             mfspr r12,LR
   08258B144  48501E99             bl 0x82a8cfdc
+  08258B148  9421FF90             stwu r1,-0x70(r1)
+  08258B14C  7C7D1B78             or r29,r3,r3
+  08258B150  7C9F2378             or r31,r4,r4
+  08258B154  7C6B1B78             or r11,r3,r3
+LAB_8258b158:
+  08258B158  894B0000             lbz r10,0x0(r11)
+  08258B15C  396B0001             addi r11,r11,0x1
+  08258B160  2B0A0000             cmplwi cr6,r10,0x0
+  08258B164  409AFFF4             bne cr6,0x8258b158
+  08258B168  7D7D5850             subf r11,r29,r11
+  08258B16C  394BFFFF             subi r10,r11,0x1
+  08258B170  817F0208             lwz r11,0x208(r31)
+  08258B174  555E003E             rlwinm r30,r10,0x0,0x0,0x1f
+  08258B178  7D7E5A14             add r11,r30,r11
+  08258B17C  392B0001             addi r9,r11,0x1
+  08258B180  2F090800             cmpwi cr6,r9,0x800
+  08258B184  40990014             ble cr6,0x8258b198
+  08258B188  3D608207             lis r11,-0x7df9
+  08258B18C  38600001             li r3,0x1
+  08258B190  388B7488             addi r4,r11,0x7488
+  08258B194  480EE73D             bl 0x826798d0
+LAB_8258b198:
+  08258B198  817F0208             lwz r11,0x208(r31)
+  08258B19C  7FA4EB78             or r4,r29,r29
+  08258B1A0  38BE0001             addi r5,r30,0x1
+  08258B1A4  7D7F5A14             add r11,r31,r11
+  08258B1A8  3BAB020C             addi r29,r11,0x20c
+  08258B1AC  7FA3EB78             or r3,r29,r29
+  08258B1B0  48502451             bl 0x82a8d600
+  08258B1B4  817F0208             lwz r11,0x208(r31)
+  08258B1B8  7FA3EB78             or r3,r29,r29
+  08258B1BC  7D7E5A14             add r11,r30,r11
+  08258B1C0  396B0001             addi r11,r11,0x1
+  08258B1C4  917F0208             stw r11,0x208(r31)
+  08258B1C8  38210070             addi r1,r1,0x70
+  08258B1CC  48501E60             b 0x82a8d02c
 
 ; 08258B6B0  G_ParseSpawnVarsFromText  (game/g_load_utils.cpp:177)
   08258B6B0  3D40837F             lis r10,-0x7c81
@@ -389,6 +495,56 @@ LAB_8258b698:
 ; 08258B078  G_SpawnString  (game/g_load_utils.cpp:332)
   08258B078  7D8802A6             mfspr r12,LR
   08258B07C  48501F55             bl 0x82a8cfd0
+  08258B080  9421FF70             stwu r1,-0x90(r1)
+  08258B084  89630000             lbz r11,0x0(r3)
+  08258B088  7C7E1B78             or r30,r3,r3
+  08258B08C  7C9F2378             or r31,r4,r4
+  08258B090  7CBA2B78             or r26,r5,r5
+  08258B094  7CDB3378             or r27,r6,r6
+  08258B098  2B0B0000             cmplwi cr6,r11,0x0
+  08258B09C  409A0028             bne cr6,0x8258b0c4
+  08258B0A0  3D608207             lis r11,-0x7df9
+  08258B0A4  3D408200             lis r10,-0x7e00
+  08258B0A8  3D208207             lis r9,-0x7df9
+  08258B0AC  38EB746C             addi r7,r11,0x746c
+  08258B0B0  38CA0BDC             addi r6,r10,0xbdc
+  08258B0B4  38697418             addi r3,r9,0x7418
+  08258B0B8  38A00000             li r5,0x0
+  08258B0BC  38800150             li r4,0x150
+  08258B0C0  481C6049             bl 0x82751108
+LAB_8258b0c4:
+  08258B0C4  7FE3FB78             or r3,r31,r31
+  08258B0C8  48121DB1             bl 0x826ace78
+  08258B0CC  817E0004             lwz r11,0x4(r30)
+  08258B0D0  7C7C1B78             or r28,r3,r3
+  08258B0D4  3BE00000             li r31,0x0
+  08258B0D8  2F0B0000             cmpwi cr6,r11,0x0
+  08258B0DC  40990030             ble cr6,0x8258b10c
+  08258B0E0  3BBE0008             addi r29,r30,0x8
+LAB_8258b0e4:
+  08258B0E4  7F83E378             or r3,r28,r28
+  08258B0E8  809D0000             lwz r4,0x0(r29)
+  08258B0EC  4821665D             bl 0x827a1748
+  08258B0F0  2F030000             cmpwi cr6,r3,0x0
+  08258B0F4  419A0028             beq cr6,0x8258b11c
+  08258B0F8  817E0004             lwz r11,0x4(r30)
+  08258B0FC  3BFF0001             addi r31,r31,0x1
+  08258B100  3BBD0008             addi r29,r29,0x8
+  08258B104  7F1F5800             cmpw cr6,r31,r11
+  08258B108  4198FFDC             blt cr6,0x8258b0e4
+LAB_8258b10c:
+  08258B10C  935B0000             stw r26,0x0(r27)
+  08258B110  38600000             li r3,0x0
+  08258B114  38210090             addi r1,r1,0x90
+  08258B118  48501F08             b 0x82a8d020
+LAB_8258b11c:
+  08258B11C  57EB1838             rlwinm r11,r31,0x3,0x0,0x1c
+  08258B120  38600001             li r3,0x1
+  08258B124  7D6BF214             add r11,r11,r30
+  08258B128  814B000C             lwz r10,0xc(r11)
+  08258B12C  915B0000             stw r10,0x0(r27)
+  08258B130  38210090             addi r1,r1,0x90
+  08258B134  48501EEC             b 0x82a8d020
 
 ; 08258B138  G_NewString  (game/g_load_utils.cpp:384)
   08258B138  38800000             li r4,0x0

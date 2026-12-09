@@ -3,22 +3,227 @@
 ; 0827A73C8  tom_game_mem_begin  (universal/tomcrypt_mem.cpp:52)
   0827A73C8  7D8802A6             mfspr r12,LR
   0827A73CC  482E5C09             bl 0x82a8cfd4
+  0827A73D0  9421FF80             stwu r1,-0x80(r1)
+  0827A73D4  816D0000             lwz r11,0x0(r13)
+  0827A73D8  392000F0             li r9,0xf0
+  0827A73DC  3D40821A             lis r10,-0x7de6
+  0827A73E0  7FE95A14             add r31,r9,r11
+  0827A73E4  3D608200             lis r11,-0x7e00
+  0827A73E8  7C7C1B78             or r28,r3,r3
+  0827A73EC  3BAB0BDC             addi r29,r11,0xbdc
+  0827A73F0  7C9B2378             or r27,r4,r4
+  0827A73F4  817F0000             lwz r11,0x0(r31)
+  0827A73F8  3BCA1E78             addi r30,r10,0x1e78
+  0827A73FC  2B0B0000             cmplwi cr6,r11,0x0
+  0827A7400  419A0020             beq cr6,0x827a7420
+  0827A7404  3D60821A             lis r11,-0x7de6
+  0827A7408  7FA6EB78             or r6,r29,r29
+  0827A740C  38EB1E5C             addi r7,r11,0x1e5c
+  0827A7410  7FC3F378             or r3,r30,r30
+  0827A7414  38A00000             li r5,0x0
+  0827A7418  38800039             li r4,0x39
+  0827A741C  4BFA9CED             bl 0x82751108
+LAB_827a7420:
+  0827A7420  817F0004             lwz r11,0x4(r31)
+  0827A7424  2B0B0000             cmplwi cr6,r11,0x0
+  0827A7428  419A0020             beq cr6,0x827a7448
+  0827A742C  3D60821A             lis r11,-0x7de6
+  0827A7430  7FA6EB78             or r6,r29,r29
+  0827A7434  38EB1E40             addi r7,r11,0x1e40
+  0827A7438  7FC3F378             or r3,r30,r30
+  0827A743C  38A00000             li r5,0x0
+  0827A7440  3880003A             li r4,0x3a
+  0827A7444  4BFA9CC5             bl 0x82751108
+LAB_827a7448:
+  0827A7448  7D7CDA14             add r11,r28,r27
+  0827A744C  939F0000             stw r28,0x0(r31)
+  0827A7450  917F0004             stw r11,0x4(r31)
+  0827A7454  38210080             addi r1,r1,0x80
+  0827A7458  482E5BCC             b 0x82a8d024
 
 ; 0827A7460  tom_game_mem_end  (universal/tomcrypt_mem.cpp:66)
   0827A7460  7D8802A6             mfspr r12,LR
   0827A7464  482E5B79             bl 0x82a8cfdc
+  0827A7468  9421FF90             stwu r1,-0x70(r1)
+  0827A746C  816D0000             lwz r11,0x0(r13)
+  0827A7470  392000F0             li r9,0xf0
+  0827A7474  3D40821A             lis r10,-0x7de6
+  0827A7478  7FE95A14             add r31,r9,r11
+  0827A747C  3D608200             lis r11,-0x7e00
+  0827A7480  3BCA1E78             addi r30,r10,0x1e78
+  0827A7484  3BAB0BDC             addi r29,r11,0xbdc
+  0827A7488  817F0000             lwz r11,0x0(r31)
+  0827A748C  2B0B0000             cmplwi cr6,r11,0x0
+  0827A7490  409A0020             bne cr6,0x827a74b0
+  0827A7494  3D60821A             lis r11,-0x7de6
+  0827A7498  7FA6EB78             or r6,r29,r29
+  0827A749C  38EB1EEC             addi r7,r11,0x1eec
+  0827A74A0  7FC3F378             or r3,r30,r30
+  0827A74A4  38A00000             li r5,0x0
+  0827A74A8  38800047             li r4,0x47
+  0827A74AC  4BFA9C5D             bl 0x82751108
+LAB_827a74b0:
+  0827A74B0  817F0004             lwz r11,0x4(r31)
+  0827A74B4  2B0B0000             cmplwi cr6,r11,0x0
+  0827A74B8  409A0020             bne cr6,0x827a74d8
+  0827A74BC  3D60821A             lis r11,-0x7de6
+  0827A74C0  7FA6EB78             or r6,r29,r29
+  0827A74C4  38EB1ED0             addi r7,r11,0x1ed0
+  0827A74C8  7FC3F378             or r3,r30,r30
+  0827A74CC  38A00000             li r5,0x0
+  0827A74D0  38800048             li r4,0x48
+  0827A74D4  4BFA9C35             bl 0x82751108
+LAB_827a74d8:
+  0827A74D8  39600000             li r11,0x0
+  0827A74DC  917F0000             stw r11,0x0(r31)
+  0827A74E0  917F0004             stw r11,0x4(r31)
+  0827A74E4  38210070             addi r1,r1,0x70
+  0827A74E8  482E5B44             b 0x82a8d02c
 
 ; 0827A74F0  tom_game_malloc  (universal/tomcrypt_mem.cpp:82)
   0827A74F0  7D8802A6             mfspr r12,LR
   0827A74F4  482E5AE9             bl 0x82a8cfdc
+  0827A74F8  9421FF90             stwu r1,-0x70(r1)
+  0827A74FC  816D0000             lwz r11,0x0(r13)
+  0827A7500  394000F0             li r10,0xf0
+  0827A7504  3D20821A             lis r9,-0x7de6
+  0827A7508  7FCA5A14             add r30,r10,r11
+  0827A750C  7C7F1B78             or r31,r3,r3
+  0827A7510  3BA91E78             addi r29,r9,0x1e78
+  0827A7514  7D6A582E             lwzx r11,r10,r11
+  0827A7518  2B0B0000             cmplwi cr6,r11,0x0
+  0827A751C  409A0024             bne cr6,0x827a7540
+  0827A7520  3D60821A             lis r11,-0x7de6
+  0827A7524  3D408200             lis r10,-0x7e00
+  0827A7528  38EB1F28             addi r7,r11,0x1f28
+  0827A752C  38CA0BDC             addi r6,r10,0xbdc
+  0827A7530  7FA3EB78             or r3,r29,r29
+  0827A7534  38A00000             li r5,0x0
+  0827A7538  38800058             li r4,0x58
+  0827A753C  4BFA9BCD             bl 0x82751108
+LAB_827a7540:
+  0827A7540  817E0000             lwz r11,0x0(r30)
+  0827A7544  813E0004             lwz r9,0x4(r30)
+  0827A7548  7D4BFA14             add r10,r11,r31
+  0827A754C  394A0004             addi r10,r10,0x4
+  0827A7550  7F0A4840             cmplw cr6,r10,r9
+  0827A7554  40990028             ble cr6,0x827a757c
+  0827A7558  3D60821A             lis r11,-0x7de6
+  0827A755C  7FA3EB78             or r3,r29,r29
+  0827A7560  38CB1F08             addi r6,r11,0x1f08
+  0827A7564  38A00000             li r5,0x0
+  0827A7568  3880005B             li r4,0x5b
+  0827A756C  4BFA9B9D             bl 0x82751108
+  0827A7570  38600000             li r3,0x0
+  0827A7574  38210070             addi r1,r1,0x70
+  0827A7578  482E5AB4             b 0x82a8d02c
+LAB_827a757c:
+  0827A757C  57E8C63E             rlwinm r8,r31,0x18,0x18,0x1f
+  0827A7580  915E0000             stw r10,0x0(r30)
+  0827A7584  57E7863E             rlwinm r7,r31,0x10,0x18,0x1f
+  0827A7588  9BEB0000             stb r31,0x0(r11)
+  0827A758C  57E6463E             rlwinm r6,r31,0x8,0x18,0x1f
+  0827A7590  990B0001             stb r8,0x1(r11)
+  0827A7594  98EB0002             stb r7,0x2(r11)
+  0827A7598  386B0004             addi r3,r11,0x4
+  0827A759C  98CB0003             stb r6,0x3(r11)
+  0827A75A0  38210070             addi r1,r1,0x70
+  0827A75A4  482E5A88             b 0x82a8d02c
 
 ; 0827A75A8  tom_game_free_internal  (universal/tomcrypt_mem.cpp:104)
   0827A75A8  7D8802A6             mfspr r12,LR
   0827A75AC  482E5A31             bl 0x82a8cfdc
+  0827A75B0  9421FF90             stwu r1,-0x70(r1)
+  0827A75B4  83CD0000             lwz r30,0x0(r13)
+  0827A75B8  3BA000F0             li r29,0xf0
+  0827A75BC  7C7F1B78             or r31,r3,r3
+  0827A75C0  7D7DF02E             lwzx r11,r29,r30
+  0827A75C4  2B0B0000             cmplwi cr6,r11,0x0
+  0827A75C8  409A0028             bne cr6,0x827a75f0
+  0827A75CC  3D60821A             lis r11,-0x7de6
+  0827A75D0  3D408200             lis r10,-0x7e00
+  0827A75D4  3D20821A             lis r9,-0x7de6
+  0827A75D8  38EB1F28             addi r7,r11,0x1f28
+  0827A75DC  38CA0BDC             addi r6,r10,0xbdc
+  0827A75E0  38691E78             addi r3,r9,0x1e78
+  0827A75E4  38A00000             li r5,0x0
+  0827A75E8  3880006F             li r4,0x6f
+  0827A75EC  4BFA9B1D             bl 0x82751108
+LAB_827a75f0:
+  0827A75F0  897FFFFF             lbz r11,-0x1(r31)
+  0827A75F4  895FFFFE             lbz r10,-0x2(r31)
+  0827A75F8  556B403E             rlwinm r11,r11,0x8,0x0,0x1f
+  0827A75FC  891FFFFD             lbz r8,-0x3(r31)
+  0827A7600  893FFFFC             lbz r9,-0x4(r31)
+  0827A7604  7D4B5214             add r10,r11,r10
+  0827A7608  7D7DF02E             lwzx r11,r29,r30
+  0827A760C  554A402E             rlwinm r10,r10,0x8,0x0,0x17
+  0827A7610  7D0A4214             add r8,r10,r8
+  0827A7614  550A402E             rlwinm r10,r8,0x8,0x0,0x17
+  0827A7618  7D4A4A14             add r10,r10,r9
+  0827A761C  7CEAFA14             add r7,r10,r31
+  0827A7620  7F075840             cmplw cr6,r7,r11
+  0827A7624  409A001C             bne cr6,0x827a7640
+  0827A7628  7D6A5850             subf r11,r10,r11
+  0827A762C  38600001             li r3,0x1
+  0827A7630  396BFFFC             subi r11,r11,0x4
+  0827A7634  7D7DF12E             stwx r11,r29,r30
+  0827A7638  38210070             addi r1,r1,0x70
+  0827A763C  482E59F0             b 0x82a8d02c
+LAB_827a7640:
+  0827A7640  38600000             li r3,0x0
+  0827A7644  38210070             addi r1,r1,0x70
+  0827A7648  482E59E4             b 0x82a8d02c
 
 ; 0827A7650  tom_game_realloc  (universal/tomcrypt_mem.cpp:125)
   0827A7650  7D8802A6             mfspr r12,LR
   0827A7654  482E5989             bl 0x82a8cfdc
+  0827A7658  9421FF90             stwu r1,-0x70(r1)
+  0827A765C  7C7F1B78             or r31,r3,r3
+  0827A7660  7C9E2378             or r30,r4,r4
+  0827A7664  4BFFFF45             bl 0x827a75a8
+  0827A7668  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  0827A766C  2B0B0000             cmplwi cr6,r11,0x0
+  0827A7670  419A0014             beq cr6,0x827a7684
+  0827A7674  7FC3F378             or r3,r30,r30
+  0827A7678  4BFFFE79             bl 0x827a74f0
+  0827A767C  38210070             addi r1,r1,0x70
+  0827A7680  482E59AC             b 0x82a8d02c
+LAB_827a7684:
+  0827A7684  816D0000             lwz r11,0x0(r13)
+  0827A7688  394000F0             li r10,0xf0
+  0827A768C  7D2A582E             lwzx r9,r10,r11
+  0827A7690  2B090000             cmplwi cr6,r9,0x0
+  0827A7694  409A0028             bne cr6,0x827a76bc
+  0827A7698  3D60821A             lis r11,-0x7de6
+  0827A769C  3D408200             lis r10,-0x7e00
+  0827A76A0  3D20821A             lis r9,-0x7de6
+  0827A76A4  38EB1F28             addi r7,r11,0x1f28
+  0827A76A8  38CA0BDC             addi r6,r10,0xbdc
+  0827A76AC  38691E78             addi r3,r9,0x1e78
+  0827A76B0  38A00000             li r5,0x0
+  0827A76B4  3880008B             li r4,0x8b
+  0827A76B8  4BFA9A51             bl 0x82751108
+LAB_827a76bc:
+  0827A76BC  895FFFFF             lbz r10,-0x1(r31)
+  0827A76C0  7FC3F378             or r3,r30,r30
+  0827A76C4  897FFFFE             lbz r11,-0x2(r31)
+  0827A76C8  5549403E             rlwinm r9,r10,0x8,0x0,0x1f
+  0827A76CC  891FFFFD             lbz r8,-0x3(r31)
+  0827A76D0  895FFFFC             lbz r10,-0x4(r31)
+  0827A76D4  7D295A14             add r9,r9,r11
+  0827A76D8  552B402E             rlwinm r11,r9,0x8,0x0,0x17
+  0827A76DC  7D0B4214             add r8,r11,r8
+  0827A76E0  550B402E             rlwinm r11,r8,0x8,0x0,0x17
+  0827A76E4  7FCB5214             add r30,r11,r10
+  0827A76E8  4BFFFE09             bl 0x827a74f0
+  0827A76EC  7FC5F378             or r5,r30,r30
+  0827A76F0  7FE4FB78             or r4,r31,r31
+  0827A76F4  7C7D1B78             or r29,r3,r3
+  0827A76F8  482E5F09             bl 0x82a8d600
+  0827A76FC  7FA3EB78             or r3,r29,r29
+  0827A7700  38210070             addi r1,r1,0x70
+  0827A7704  482E5928             b 0x82a8d02c
 
 ; 0827A7708  tom_game_calloc  (universal/tomcrypt_mem.cpp:149)
   0827A7708  7D8802A6             mfspr r12,LR

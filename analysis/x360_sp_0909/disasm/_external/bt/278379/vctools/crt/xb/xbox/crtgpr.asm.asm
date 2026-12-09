@@ -5,6 +5,41 @@
 
 ; 082A8CFF0  __restgprlr  (<external>/bt/278379/vctools/crt/xb/xbox/crtgpr.asm:30)
   082A8CFF0  E9C1FF68             ld r14,-0x98(r1)
+LAB_82a8cff4:
+  082A8CFF4  E9E1FF70             ld r15,-0x90(r1)
+LAB_82a8cff8:
+  082A8CFF8  EA01FF78             ld r16,-0x88(r1)
+LAB_82a8cffc:
+  082A8CFFC  EA21FF80             ld r17,-0x80(r1)
+LAB_82a8d000:
+  082A8D000  EA41FF88             ld r18,-0x78(r1)
+LAB_82a8d004:
+  082A8D004  EA61FF90             ld r19,-0x70(r1)
+LAB_82a8d008:
+  082A8D008  EA81FF98             ld r20,-0x68(r1)
+default:
+  082A8D00C  EAA1FFA0             ld r21,-0x60(r1)
+LAB_82a8d010:
+  082A8D010  EAC1FFA8             ld r22,-0x58(r1)
+LAB_82a8d014:
+  082A8D014  EAE1FFB0             ld r23,-0x50(r1)
+LAB_82a8d018:
+  082A8D018  EB01FFB8             ld r24,-0x48(r1)
+LAB_82a8d01c:
+  082A8D01C  EB21FFC0             ld r25,-0x40(r1)
+LAB_82a8d020:
+  082A8D020  EB41FFC8             ld r26,-0x38(r1)
+default:
+  082A8D024  EB61FFD0             ld r27,-0x30(r1)
+LAB_82a8d028:
+  082A8D028  EB81FFD8             ld r28,-0x28(r1)
+LAB_82a8d02c:
+  082A8D02C  EBA1FFE0             ld r29,-0x20(r1)
+  082A8D030  EBC1FFE8             ld r30,-0x18(r1)
+  082A8D034  EBE1FFF0             ld r31,-0x10(r1)
+  082A8D038  8181FFF8             lwz r12,-0x8(r1)
+  082A8D03C  7D8803A6             mtspr LR,r12
+  082A8D040  4E800020             blr
 
 ; 082A8D044  $$$00003  (<external>/bt/278379/vctools/crt/xb/xbox/crtgpr.asm:45)
   082A8D044  7C8903A6             mtspr CTR,r4

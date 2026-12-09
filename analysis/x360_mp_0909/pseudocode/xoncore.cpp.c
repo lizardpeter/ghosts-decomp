@@ -142,11 +142,45 @@ undefined8 XLookupSchemaIndexFromOrdinal(undefined2 param_1,uint *param_2)
 
 // 082BE7D28  XOnlinepGetContextSize  (<external>/xenon/xdknov12/core/private/flash/xam/online/common/xoncore.cpp:185)
 
-void XOnlinepGetContextSize(void)
+void XOnlinepGetContextSize
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3,int param_4,ulonglong param_5
+               ,ulonglong param_6,ulonglong param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  undefined8 uVar1;
+  int iVar2;
+  uint uVar3;
+  undefined1 auStack_50 [12];
+  uint local_44;
+  
+  uVar1 = FUN_82c7e520();
+  iVar2 = CSchemaData__GetSchemaEntry(0xffffffff84d9fa00,uVar1,auStack_50);
+  if (-1 < iVar2) {
+    if ((param_2 & 8) == 0) {
+      param_3 = (ulonglong)local_44;
+    }
+    if ((param_2 & 0x100) != 0) {
+      param_3 = (param_3 + 0x10 & 0xfffffff0) + 0x104;
+    }
+    uVar3 = (int)((param_3 * 0x78 & 0xffffffff) / 100) + 3U & 0xfffffffc;
+    if ((param_6 & 0xffffffff) != 0) {
+      *(uint *)param_6 = uVar3;
+    }
+    if ((param_7 & 0xffffffff) != 0) {
+      *(undefined4 *)param_7 = 0x1000;
+    }
+    if ((param_5 & 0xffffffff) != 0) {
+      iVar2 = 0x4c;
+      if ((param_2 & 2) != 0) {
+        iVar2 = 0x50;
+      }
+      if ((param_2 & 0x200) != 0) {
+        iVar2 = iVar2 + 4;
+      }
+      *(int *)param_5 = iVar2 + uVar3 + param_4 + 0x2e20;
+    }
+  }
+  return;
 }
 
 

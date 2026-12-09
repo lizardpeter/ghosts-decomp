@@ -9,6 +9,32 @@ double LUI_Vector3_DotProduct(float *param_1,float *param_2)
 }
 
 
+// 0824186B8  LUI_Vector3_DotProduct  (LUI/LUI_math.cpp:15)
+
+double LUI_Vector3_DotProduct(float *param_1,float *param_2)
+
+{
+  return (double)(*param_1 * *param_2 + param_1[2] * param_2[2] + param_1[1] * param_2[1]);
+}
+
+
+// 0824186E0  LUI_Vector_NormalizeInPlace  (LUI/LUI_math.cpp:20)
+
+void LUI_Vector_NormalizeInPlace(float *param_1,float *param_2,float *param_3)
+
+{
+  float fVar1;
+  float fVar2;
+  
+  fVar1 = *param_1;
+  fVar2 = 1.0 / SQRT(*param_2 * *param_2 + fVar1 * fVar1 + *param_3 * *param_3);
+  *param_1 = fVar2 * fVar1;
+  *param_2 = *param_2 * fVar2;
+  *param_3 = fVar2 * *param_3;
+  return;
+}
+
+
 // 082418730  LUI_Matrix_Copy  (LUI/LUI_math.cpp:28)
 
 void LUI_Matrix_Copy(undefined4 *param_1,undefined4 *param_2)
@@ -59,13 +85,86 @@ void LUI_Matrix_LoadIdentity(undefined4 *param_1)
 }
 
 
-// 082418930  LUI_Matrix_Multiply  (LUI/LUI_math.cpp:52)
+// 082418810  LUI_Matrix_MultiplyVector  (LUI/LUI_math.cpp:43)
 
-void LUI_Matrix_Multiply(void)
+void LUI_Matrix_MultiplyVector(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  float *pfVar1;
+  float *pfVar2;
+  float *pfVar3;
+  
+  pfVar2 = (float *)FUN_82c7e52c();
+  if ((param_3 & 0xffffffff) == (param_2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff8202fd00,0x2c,0,0xffffffff82000c0c,0xffffffff8202fd4c);
+  }
+  pfVar1 = (float *)param_2;
+  pfVar3 = (float *)param_3;
+  *pfVar3 = *pfVar2 * *pfVar1 +
+            pfVar2[3] * pfVar1[3] + pfVar2[2] * pfVar1[2] + pfVar2[1] * pfVar1[1];
+  pfVar3[1] = pfVar2[7] * pfVar1[3] +
+              pfVar2[4] * *pfVar1 + pfVar2[6] * pfVar1[2] + pfVar2[5] * pfVar1[1];
+  pfVar3[2] = pfVar2[0xb] * pfVar1[3] +
+              pfVar2[8] * *pfVar1 + pfVar2[10] * pfVar1[2] + pfVar2[9] * pfVar1[1];
+  pfVar3[3] = pfVar2[0xf] * pfVar1[3] +
+              pfVar2[0xc] * *pfVar1 + pfVar2[0xe] * pfVar1[2] + pfVar2[0xd] * pfVar1[1];
+  return;
+}
+
+
+// 082418930  LUI_Matrix_Multiply  (LUI/LUI_math.cpp:52)
+
+void LUI_Matrix_Multiply(undefined8 param_1,ulonglong param_2,ulonglong param_3)
+
+{
+  float *pfVar1;
+  float *pfVar2;
+  ulonglong uVar3;
+  float *pfVar4;
+  
+  uVar3 = FUN_82c7e524();
+  if ((param_3 & 0xffffffff) == (uVar3 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff8202fd00,0x35,0,0xffffffff82000c0c,0xffffffff8202fd70);
+  }
+  if ((param_3 & 0xffffffff) == (param_2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff8202fd00,0x36,0,0xffffffff82000c0c,0xffffffff8202fd5c);
+  }
+  pfVar1 = (float *)uVar3;
+  pfVar2 = (float *)param_2;
+  pfVar4 = (float *)param_3;
+  *pfVar4 = pfVar2[4] * pfVar1[1] +
+            pfVar1[2] * pfVar2[8] + *pfVar1 * *pfVar2 + pfVar1[3] * pfVar2[0xc];
+  pfVar4[1] = pfVar2[1] * *pfVar1 +
+              pfVar1[2] * pfVar2[9] + pfVar1[1] * pfVar2[5] + pfVar1[3] * pfVar2[0xd];
+  pfVar4[2] = pfVar2[6] * pfVar1[1] +
+              pfVar1[2] * pfVar2[10] + pfVar2[2] * *pfVar1 + pfVar1[3] * pfVar2[0xe];
+  pfVar4[3] = pfVar2[7] * pfVar1[1] +
+              *pfVar1 * pfVar2[3] + pfVar1[3] * pfVar2[0xf] + pfVar2[0xb] * pfVar1[2];
+  pfVar4[4] = pfVar1[6] * pfVar2[8] +
+              pfVar2[4] * pfVar1[5] + pfVar1[4] * *pfVar2 + pfVar1[7] * pfVar2[0xc];
+  pfVar4[5] = pfVar2[1] * pfVar1[4] +
+              pfVar2[5] * pfVar1[5] + pfVar1[6] * pfVar2[9] + pfVar1[7] * pfVar2[0xd];
+  pfVar4[6] = pfVar1[6] * pfVar2[10] +
+              pfVar2[2] * pfVar1[4] + pfVar2[6] * pfVar1[5] + pfVar1[7] * pfVar2[0xe];
+  pfVar4[7] = pfVar1[4] * pfVar2[3] +
+              pfVar1[6] * pfVar2[0xb] + pfVar2[7] * pfVar1[5] + pfVar1[7] * pfVar2[0xf];
+  pfVar4[8] = pfVar1[10] * pfVar2[8] +
+              pfVar2[4] * pfVar1[9] + pfVar1[0xb] * pfVar2[0xc] + pfVar1[8] * *pfVar2;
+  pfVar4[9] = pfVar2[1] * pfVar1[8] +
+              pfVar2[5] * pfVar1[9] + pfVar1[0xb] * pfVar2[0xd] + pfVar1[10] * pfVar2[9];
+  pfVar4[10] = pfVar1[10] * pfVar2[10] +
+               pfVar1[0xb] * pfVar2[0xe] + pfVar2[6] * pfVar1[9] + pfVar2[2] * pfVar1[8];
+  pfVar4[0xb] = pfVar1[8] * pfVar2[3] +
+                pfVar2[7] * pfVar1[9] + pfVar1[0xb] * pfVar2[0xf] + pfVar1[10] * pfVar2[0xb];
+  pfVar4[0xc] = pfVar1[0xe] * pfVar2[8] +
+                pfVar2[4] * pfVar1[0xd] + pfVar1[0xf] * pfVar2[0xc] + pfVar1[0xc] * *pfVar2;
+  pfVar4[0xd] = pfVar2[1] * pfVar1[0xc] +
+                pfVar2[5] * pfVar1[0xd] + pfVar1[0xf] * pfVar2[0xd] + pfVar1[0xe] * pfVar2[9];
+  pfVar4[0xe] = pfVar1[0xe] * pfVar2[10] +
+                pfVar1[0xf] * pfVar2[0xe] + pfVar2[6] * pfVar1[0xd] + pfVar2[2] * pfVar1[0xc];
+  pfVar4[0xf] = pfVar1[0xc] * pfVar2[3] +
+                pfVar2[7] * pfVar1[0xd] + pfVar1[0xf] * pfVar2[0xf] + pfVar1[0xe] * pfVar2[0xb];
+  return;
 }
 
 
@@ -337,10 +436,31 @@ void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)
 
 // 082419450  LUI_ApplyTransformsToPoint  (LUI/LUI_math.cpp:201)
 
-void LUI_ApplyTransformsToPoint(void)
+void LUI_ApplyTransformsToPoint(undefined8 param_1,undefined4 *param_2,undefined4 *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined4 *puVar1;
+  int iVar2;
+  undefined4 local_40;
+  undefined4 local_3c;
+  undefined4 local_38;
+  undefined4 local_34;
+  undefined4 local_30;
+  undefined4 local_2c;
+  undefined4 local_28;
+  
+  puVar1 = (undefined4 *)FUN_82c7e52c();
+  iVar2 = LUI_GetCurrentMenuTransform();
+  if (iVar2 != 0) {
+    local_40 = *puVar1;
+    local_3c = *param_2;
+    local_38 = *param_3;
+    local_34 = 0x3f800000;
+    LUI_Matrix_MultiplyVector(iVar2,&local_40,&local_30);
+    *puVar1 = local_30;
+    *param_2 = local_2c;
+    *param_3 = local_28;
+  }
+  return;
 }
 

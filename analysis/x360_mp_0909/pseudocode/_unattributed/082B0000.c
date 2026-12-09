@@ -24,22 +24,6 @@ void FUN_82b21d12(void)
 }
 
 
-// 082B3322A  FUN_82b3322a  (line unknown)
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void FUN_82b3322a(void)
-
-{
-  int unaff_r24;
-  undefined8 unaff_r27;
-  
-  *(undefined8 *)(unaff_r24 + 0x4be4) = unaff_r27;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
 // 082B3A3EA  FUN_82b3a3ea  (line unknown)
 
 /* WARNING: Control flow encountered bad instruction data */
@@ -207,59 +191,17 @@ void FUN_82b3db3a(void)
 }
 
 
-// 082B3DBB4  FUN_82b3dbb4  (line unknown)
+// 082B3DBDA  FUN_82b3dbda  (line unknown)
 
 /* WARNING: Control flow encountered bad instruction data */
 
-void FUN_82b3dbb4(void)
+void FUN_82b3dbda(void)
 
 {
-  undefined1 in_vs32 [16];
-  undefined1 in_vs42 [16];
-  short in_vr11_16_0;
-  short in_vr11_16_1;
-  short in_vr11_16_2;
-  short in_vr11_16_3;
-  short in_vr11_16_4;
-  short in_vr11_16_5;
-  short in_vr11_16_6;
-  short in_vr11_16_7;
-  short in_vr12_16_0;
-  short in_vr12_16_1;
-  short in_vr12_16_2;
-  short in_vr12_16_3;
-  short in_vr12_16_4;
-  short in_vr12_16_5;
-  short in_vr12_16_6;
-  short in_vr12_16_7;
-  undefined1 in_vs45 [16];
-  undefined1 auVar1 [16];
-  undefined1 auVar2 [16];
-  undefined1 auVar3 [16];
+  undefined2 in_r8;
+  int in_r12;
   
-  auVar3 = vectorMergeLowByte(in_vs32,in_vs42);
-  auVar2 = vectorMergeHighByte(in_vs32,in_vs42);
-  auVar1._0_2_ = in_vr12_16_0 * 3;
-  auVar1._2_2_ = in_vr12_16_1 * 3;
-  auVar1._4_2_ = in_vr12_16_2 * 3;
-  auVar1._6_2_ = in_vr12_16_3 * 3;
-  auVar1._8_2_ = in_vr12_16_4 * 3;
-  auVar1._10_2_ = in_vr12_16_5 * 3;
-  auVar1._12_2_ = in_vr12_16_6 * 3;
-  auVar1._14_2_ = in_vr12_16_7 * 3;
-  auVar1 = vectorAverageUnsignedHalfWord(auVar2,auVar1);
-  auVar2._0_2_ = in_vr11_16_0 * 3;
-  auVar2._2_2_ = in_vr11_16_1 * 3;
-  auVar2._4_2_ = in_vr11_16_2 * 3;
-  auVar2._6_2_ = in_vr11_16_3 * 3;
-  auVar2._8_2_ = in_vr11_16_4 * 3;
-  auVar2._10_2_ = in_vr11_16_5 * 3;
-  auVar2._12_2_ = in_vr11_16_6 * 3;
-  auVar2._14_2_ = in_vr11_16_7 * 3;
-  auVar2 = vectorAverageUnsignedHalfWord(auVar3,auVar2);
-  auVar1 = vectorShiftRightHalfWord(auVar1,in_vs45);
-  auVar2 = vectorShiftRightHalfWord(auVar2,in_vs45);
-  vectorMergeLowByte(auVar1,auVar2);
+  *(undefined2 *)(in_r12 + 0x12a0) = in_r8;
                     /* WARNING: Bad instruction - Truncating control flow here */
   halt_baddata();
 }
@@ -483,22 +425,6 @@ void FUN_82b4366a(void)
 }
 
 
-// 082BB35AE  FUN_82bb35ae  (line unknown)
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void FUN_82bb35ae(void)
-
-{
-  int unaff_r24;
-  undefined8 in_f27;
-  
-  *(undefined8 *)(unaff_r24 + 0x4bff) = in_f27;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
 // 082BDDCA8  FUN_82bddca8  (line unknown)
 
 void FUN_82bddca8(void)
@@ -514,61 +440,17 @@ void FUN_82bddca8(void)
 }
 
 
-// 082BE30C2  FUN_82be30c2  (line unknown)
+// 082BDDFA8  FUN_82bddfa8  (line unknown)
 
-/* WARNING: Control flow encountered bad instruction data */
-
-void FUN_82be30c2(void)
+void FUN_82bddfa8(void)
 
 {
-  int unaff_r24;
-  undefined8 unaff_r27;
-  undefined8 unaff_r28;
+  int unaff_r26;
+  int unaff_r30;
   
-  *(undefined8 *)(unaff_r24 + -0x7f84) = unaff_r27;
-  *(undefined8 *)(unaff_r24 + -0x7f7c) = unaff_r28;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-// 082BFC8BE  FUN_82bfc8be  (line unknown)
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void FUN_82bfc8be(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-// 082BFFB52  FUN_82bffb52  (line unknown)
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void FUN_82bffb52(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-// 082BFFF52  FUN_82bfff52  (line unknown)
-
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
-void FUN_82bfff52(void)
-
-{
-  undefined8 in_r0;
-  
-  uRam00004098 = in_r0;
-  _DAT_000040a0 = ZEXT48(&stack0x00000000);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (unaff_r26 != 0) {
+    RtlLeaveCriticalSection(*(undefined4 *)(unaff_r30 + 0x580));
+  }
+  return;
 }
 

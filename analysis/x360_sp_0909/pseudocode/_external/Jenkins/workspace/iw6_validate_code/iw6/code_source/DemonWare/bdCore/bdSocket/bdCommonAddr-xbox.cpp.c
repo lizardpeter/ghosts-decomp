@@ -2,11 +2,38 @@
 
 // 082AB4250  bdCommonAddr::bdCommonAddr  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdSocket/bdCommonAddr-xbox.cpp:39)
 
-void bdCommonAddr__bdCommonAddr(void)
+undefined4 *
+bdCommonAddr__bdCommonAddr(undefined8 param_1,undefined8 param_2,void *param_3,undefined2 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int iVar1;
+  undefined4 *puVar2;
+  uint uVar3;
+  int iVar4;
+  longlong lVar5;
+  
+  puVar2 = (undefined4 *)FUN_82a8cfd8();
+  puVar2[1] = 0;
+  *puVar2 = &PTR_bdCookie___scalar_deleting_destructor__82252328;
+  memcpy(puVar2 + 2,param_3,0x24);
+  *(undefined2 *)(puVar2 + 0xb) = param_4;
+  iVar4 = 0;
+  puVar2[0xc] = 0;
+  *(undefined1 *)(puVar2 + 0xe) = 0;
+  puVar2[0xd] = 0;
+  lVar5 = 6;
+  do {
+    iVar1 = iVar4 + 0x12;
+    iVar4 = iVar4 + 1;
+    uVar3 = (uint)*(byte *)((int)puVar2 + iVar1) ^ puVar2[0xd] * 0x1000193;
+    puVar2[0xd] = uVar3;
+    lVar5 = lVar5 + -1;
+  } while (lVar5 != 0);
+  if (*(uint *)(*(int *)param_2 + 0x34) == uVar3) {
+    *(undefined1 *)(puVar2 + 0xe) = 1;
+  }
+  bdReference<bdTaskByteBuffer>___bdReference<bdTaskByteBuffer>(param_2);
+  return puVar2;
 }
 
 

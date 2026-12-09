@@ -31,11 +31,34 @@ longlong jround_up(longlong param_1,ulonglong param_2)
 
 // 082983308  jcopy_sample_rows  (jpeg-6/jutils.c:119)
 
-void jcopy_sample_rows(void)
+longlong jcopy_sample_rows(undefined8 param_1,ulonglong param_2,longlong param_3,ulonglong param_4,
+                          undefined8 param_5,size_t param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  longlong lVar1;
+  void *pvVar2;
+  undefined4 uVar3;
+  int iVar4;
+  longlong lVar5;
+  longlong lVar6;
+  longlong lVar7;
+  
+  iVar4 = (int)param_5;
+  uVar3 = (undefined4)((ulonglong)param_5 >> 0x20);
+  lVar1 = FUN_82a8cfd8();
+  lVar7 = CONCAT44(uVar3,iVar4);
+  if (0 < iVar4) {
+    lVar6 = (param_2 & 0x3fffffff) * 4 + lVar1 + -4;
+    lVar5 = (param_4 & 0x3fffffff) * 4 + param_3 + -4;
+    do {
+      lVar6 = lVar6 + 4;
+      lVar5 = lVar5 + 4;
+      pvVar2 = memcpy((void *)*(undefined4 *)lVar5,(void *)*(undefined4 *)lVar6,param_6);
+      lVar1 = (longlong)(int)pvVar2;
+      lVar7 = lVar7 + -1;
+    } while (0 < lVar7);
+  }
+  return lVar1;
 }
 
 

@@ -42,11 +42,27 @@ void R_GetXModelRigidChildWorldMatrixInternal(void)
 
 // 0828DCD10  R_SetupXModelRigidModelSurfWithUpdate  (gfx_d3d/r_draw_xmodel.cpp:245)
 
-void R_SetupXModelRigidModelSurfWithUpdate(void)
+void R_SetupXModelRigidModelSurfWithUpdate(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  int iVar2;
+  undefined4 uVar3;
+  undefined8 uVar1;
+  
+  iVar2 = FUN_82a8cfd4();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821e66b0,0x103,0,0xffffffff82000bdc,0xffffffff821e5ed4);
+  }
+  if (param_2 + 0x38 == 0) {
+    MyAssertHandler(0xffffffff821e66b0,0x107,0,0xffffffff82000bdc,0xffffffff821e0da0);
+  }
+  R_SetIndices(iVar2 + 0xc0,param_2 + 0x38);
+  uVar3 = XSurfaceGetModelVertDecl(param_2);
+  *(undefined4 *)(iVar2 + 200) = uVar3;
+  R_UpdateVertexDecl(iVar2);
+  uVar1 = XSurfaceGetVert0Size(param_2);
+  R_SetStreamSource(iVar2 + 0xc0,param_2 + 0x18,0,uVar1,*(undefined2 *)((int)param_2 + 2));
+  return;
 }
 
 
@@ -65,41 +81,88 @@ void R_GetArgsForXModelRigidModelChildSurfInternal
 
 // 0828DCDF8  R_DrawXModelRigidModelChildSurf  (gfx_d3d/r_draw_xmodel.cpp:318)
 
-void R_DrawXModelRigidModelChildSurf(void)
+void R_DrawXModelRigidModelChildSurf(undefined8 param_1,int param_2,int param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  ulonglong uVar1;
+  longlong lVar2;
+  int iStack00000010;
+  undefined1 auStack_40 [64];
+  
+  uVar1 = FUN_82a8cfd8();
+  R_SetupPassPerPrimArgs();
+  iStack00000010 = (int)(uVar1 >> 0x20);
+  R_AssignDrawPrimArgsInternal
+            (auStack_40,*(undefined2 *)(param_3 + 2),*(undefined2 *)(param_2 + 0x1e),
+             (ulonglong)*(ushort *)(param_2 + 0x1c) * 3,
+             *(undefined4 *)(*(int *)(iStack00000010 + 0x1734) + 0x1c40),
+             *(undefined4 *)(iStack00000010 + 0x1b20),2,0);
+  R_DrawIndexedPrimitive((uVar1 & 0xffffffff) + 0xc0,auStack_40);
+  if (*(int *)(DAT_845221c8 + 0x10) != 0) {
+    lVar2 = R_GetActiveWorldMatrix(iStack00000010);
+    RB_ShowTess(uVar1,lVar2 + 0x30,0xffffffff821e671c,0xffffffff8219f5e0);
+  }
+  return;
 }
 
 
 // 0828DCEA8  R_DrawXModelRigidSurfLitInternal  (gfx_d3d/r_draw_xmodel.cpp:343)
 
+/* WARNING: Control flow encountered bad instruction data */
+
 void R_DrawXModelRigidSurfLitInternal(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined1 in_vs32 [16];
+  undefined1 in_vs43 [16];
+  undefined1 in_vs59 [16];
+  
   __savegprlr();
+  FUN_82a95f64();
+  altv300_23(in_vs59,in_vs43);
+  altv300_21(in_vs32,in_vs43);
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
 }
 
 
 // 0828DD250  R_DrawXModelRigidSurfCameraInternal  (gfx_d3d/r_draw_xmodel.cpp:456)
 
+/* WARNING: Control flow encountered bad instruction data */
+
 void R_DrawXModelRigidSurfCameraInternal(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined1 in_vs32 [16];
+  undefined1 in_vs43 [16];
+  undefined1 in_vs58 [16];
+  
   __savegprlr();
+  FUN_82a95f64();
+  altv300_23(in_vs58,in_vs43);
+  altv300_21(in_vs32,in_vs43);
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
 }
 
 
 // 0828DD5D8  R_DrawXModelRigidSurfInternal  (gfx_d3d/r_draw_xmodel.cpp:602)
 
+/* WARNING: Control flow encountered bad instruction data */
+
 void R_DrawXModelRigidSurfInternal(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined1 in_vs32 [16];
+  undefined1 in_vs43 [16];
+  undefined1 in_vs60 [16];
+  
   __savegprlr();
+  FUN_82a95f64();
+  altv300_23(in_vs60,in_vs43);
+  altv300_21(in_vs32,in_vs43);
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
 }
 
 
@@ -158,31 +221,73 @@ void D3DTagCollection_Clear(int param_1,int param_2,ulonglong param_3)
 
 // 0828DD888  R_DrawXModelUnlitNoPrepass  (gfx_d3d/r_draw_xmodel.cpp:1753)
 
+/* WARNING: Control flow encountered bad instruction data */
+
 void R_DrawXModelUnlitNoPrepass(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  undefined1 in_vs32 [16];
+  undefined1 in_vs43 [16];
+  undefined1 in_vs58 [16];
+  
   __savegprlr();
+  iVar1 = FUN_82a95f64();
+  if (*(int *)(iVar1 + 4) != 2) {
+    MyAssertHandler(0xffffffff821e66b0,0x705,0,0xffffffff821e60dc,0xffffffff821e6104);
+  }
+  altv300_21(in_vs32,in_vs43);
+  altv300_23(in_vs58,in_vs43);
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
 }
 
 
 // 0828DDD88  R_DrawXModelUnlitNoPrepassNoGfxEnt  (gfx_d3d/r_draw_xmodel.cpp:2079)
 
+/* WARNING: Control flow encountered bad instruction data */
+
 void R_DrawXModelUnlitNoPrepassNoGfxEnt(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  undefined1 in_vs32 [16];
+  undefined1 in_vs43 [16];
+  undefined1 in_vs59 [16];
+  
   __savegprlr();
+  iVar1 = FUN_82a95f64();
+  if (*(int *)(iVar1 + 4) != 2) {
+    MyAssertHandler(0xffffffff821e66b0,0x843,0,0xffffffff821e60dc,0xffffffff821e6104);
+  }
+  altv300_21(in_vs32,in_vs43);
+  altv300_23(in_vs59,in_vs43);
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
 }
 
 
 // 0828DE190  R_DrawXModelLitNoPrepass  (gfx_d3d/r_draw_xmodel.cpp:2463)
 
+/* WARNING: Control flow encountered bad instruction data */
+
 void R_DrawXModelLitNoPrepass(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  undefined1 in_vs32 [16];
+  undefined1 in_vs43 [16];
+  undefined1 in_vs55 [16];
+  
   __savegprlr();
+  iVar1 = FUN_82a95f64();
+  if (*(int *)(iVar1 + 4) != 1) {
+    MyAssertHandler(0xffffffff821e66b0,0x9cf,0,0xffffffff821e60dc,0xffffffff821e6394);
+  }
+  altv300_21(in_vs32,in_vs43);
+  altv300_23(in_vs55,in_vs43);
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
 }
 
 
@@ -208,11 +313,26 @@ void D3DDevice_SetTexture_Inline(void)
 
 // 0828DE830  R_DrawXModelAmbientNoPrepass  (gfx_d3d/r_draw_xmodel.cpp:2922)
 
-void R_DrawXModelAmbientNoPrepass(void)
+/* WARNING: Control flow encountered bad instruction data */
+
+void R_DrawXModelAmbientNoPrepass(undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  undefined1 in_vs32 [16];
+  undefined1 in_vs43 [16];
+  undefined1 in_vs57 [16];
+  
   __savegprlr();
+  iVar1 = FUN_82a95f64();
+  if (*(int *)(iVar1 + 4) != 3) {
+    MyAssertHandler(0xffffffff821e66b0,0xb96,0,0xffffffff821e60dc,0xffffffff821e63d0);
+  }
+  altv300_21(in_vs32,in_vs43);
+  altv300_23(in_vs57,in_vs43);
+  **(ulonglong **)(param_2 + 0xc0) = **(ulonglong **)(param_2 + 0xc0) & 0xbfffffffffffffff;
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
 }
 
 
@@ -258,30 +378,195 @@ void D3DDevice_GpuEndShaderConstantF4(void)
 
 // 0828DEE30  R_DrawXModelRigidSurfLit  (gfx_d3d/r_draw_xmodel.cpp:3522)
 
-void R_DrawXModelRigidSurfLit(void)
+void R_DrawXModelRigidSurfLit(undefined8 param_1,undefined4 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  byte bVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  int *piVar5;
+  DWORD DVar6;
+  undefined4 local_70;
+  uint local_6c;
+  int local_68;
+  uint local_64;
+  undefined4 local_60;
+  undefined4 local_5c;
+  undefined4 local_58;
+  undefined4 local_54;
+  undefined4 local_4c;
+  undefined4 local_44;
+  undefined4 local_40;
+  
+  piVar5 = (int *)FUN_82a8cfd4();
+  iVar2 = piVar5[1];
+  if (*(char *)(*(int *)(iVar2 + 0x104) + 0x78) == '\0') {
+    R_DrawXModelRigidSurfLitInternal();
+  }
+  else {
+    R_DirtyCodeConstantBlock(iVar2,8);
+    *(undefined8 *)(iVar2 + 0x138) = 0;
+    *(undefined8 *)(iVar2 + 0x140) = 0;
+    *(undefined8 *)(iVar2 + 0x148) = 0;
+    *(undefined8 *)(iVar2 + 0x150) = 0;
+    if (piVar5[2] == 0) {
+      MyAssertHandler(0xffffffff821e66b0,0x2ad,0,0xffffffff82000bdc,0xffffffff821e6708);
+    }
+    iVar3 = piVar5[2];
+    iVar4 = *(int *)(piVar5[1] + 0x104);
+    local_68 = *(int *)(piVar5[1] + 0x74);
+    local_54 = *(undefined4 *)(*piVar5 + 0x1734);
+    local_60 = *(undefined4 *)(iVar3 + 8);
+    local_5c = *(undefined4 *)(iVar3 + 0xc);
+    local_58 = *(undefined4 *)(iVar3 + 0x10);
+    bVar1 = *(byte *)(iVar4 + 0x78);
+    local_64 = (uint)*(byte *)(iVar4 + 0x77);
+    local_70 = param_2;
+    local_6c = (uint)bVar1;
+    DVar6 = GetCurrentProcessorNumber();
+    local_40 = *(undefined4 *)(*piVar5 + 0x1b20);
+    local_4c = *(undefined4 *)(&DAT_8459d2e8 + DVar6 * 4);
+    local_44 = *(undefined4 *)(*(int *)(*piVar5 + 0x1734) + 0x1c40);
+    if (bVar1 == 2) {
+      R_DrawXModelUnlitNoPrepass(&local_70,iVar2);
+      if (*(int *)(iVar2 + 0x74) != local_68) {
+        MyAssertHandler(0xffffffff821e66b0,0xdd9,0,0xffffffff82000bdc,0xffffffff821e6910);
+      }
+    }
+    else if (bVar1 == 1) {
+      if ((*(byte *)(*(int *)(iVar2 + 0x104) + 0x77) & 1) != 0) {
+        R_SetSamplerState(iVar2,1,(-(ulonglong)(*(char *)(DAT_8452244c + 0x10) != '\0') & 0xfffffff8
+                                  ) + 0x72);
+      }
+      R_DrawXModelLitNoPrepass(&local_70,iVar2);
+      *(int *)(iVar2 + 0x74) = local_68;
+    }
+    else {
+      if (bVar1 != 3) {
+        MyAssertHandler(0xffffffff821e66b0,0xdf4,0,0xffffffff82000bdc,0xffffffff821e68d4);
+      }
+      R_DrawXModelAmbientNoPrepass(&local_70,iVar2);
+    }
+  }
+  return;
 }
 
 
 // 0828DF020  R_DrawXModelRigidSurfCamera  (gfx_d3d/r_draw_xmodel.cpp:3580)
 
-void R_DrawXModelRigidSurfCamera(void)
+void R_DrawXModelRigidSurfCamera(undefined8 param_1,undefined4 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  int iVar1;
+  int iVar2;
+  int *piVar3;
+  DWORD DVar4;
+  uint uVar5;
+  int iStack_7c;
+  undefined4 local_70;
+  uint local_6c;
+  int local_68;
+  uint local_64;
+  undefined4 local_60;
+  undefined4 local_5c;
+  undefined4 local_58;
+  undefined4 local_54;
+  undefined4 local_4c;
+  undefined4 local_44;
+  undefined4 local_40;
+  
+  piVar3 = (int *)FUN_82a8cfd4();
+  iStack_7c = (int)*(undefined8 *)piVar3;
+  if (*(char *)(*(int *)(iStack_7c + 0x104) + 0x78) == '\0') {
+    R_DrawXModelRigidSurfCameraInternal();
+  }
+  else {
+    if (piVar3[2] == 0) {
+      MyAssertHandler(0xffffffff821e66b0,0x2ad,0,0xffffffff82000bdc,0xffffffff821e6708);
+    }
+    iVar1 = piVar3[2];
+    iVar2 = *(int *)(piVar3[1] + 0x104);
+    local_68 = *(int *)(piVar3[1] + 0x74);
+    local_54 = *(undefined4 *)(*piVar3 + 0x1734);
+    local_60 = *(undefined4 *)(iVar1 + 8);
+    local_5c = *(undefined4 *)(iVar1 + 0xc);
+    local_58 = *(undefined4 *)(iVar1 + 0x10);
+    local_64 = (uint)*(byte *)(iVar2 + 0x77);
+    uVar5 = (uint)*(byte *)(iVar2 + 0x78);
+    local_70 = param_2;
+    local_6c = uVar5;
+    DVar4 = GetCurrentProcessorNumber();
+    local_40 = *(undefined4 *)(*piVar3 + 0x1b20);
+    local_4c = *(undefined4 *)(&DAT_8459d2e8 + DVar4 * 4);
+    local_44 = *(undefined4 *)(*(int *)(*piVar3 + 0x1734) + 0x1c40);
+    if (uVar5 != 2) {
+      MyAssertHandler(0xffffffff821e66b0,0xe09,0,0xffffffff82000bdc,0xffffffff821e6970);
+    }
+    R_DrawXModelUnlitNoPrepass(&local_70,iStack_7c);
+    if (*(int *)(iStack_7c + 0x74) != local_68) {
+      MyAssertHandler(0xffffffff821e66b0,0xe0f,0,0xffffffff82000bdc,0xffffffff821e6448);
+    }
+  }
+  return;
 }
 
 
 // 0828DF178  R_DrawXModelRigidSurf  (gfx_d3d/r_draw_xmodel.cpp:3605)
 
-void R_DrawXModelRigidSurf(void)
+void R_DrawXModelRigidSurf(undefined8 param_1,undefined4 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int *piVar4;
+  DWORD DVar5;
+  uint uVar6;
+  undefined4 local_70;
+  uint local_6c;
+  int local_68;
+  uint local_64;
+  undefined4 local_60;
+  undefined4 local_5c;
+  undefined4 local_58;
+  undefined4 local_54;
+  undefined4 local_4c;
+  undefined4 local_44;
+  undefined4 local_40;
+  
+  piVar4 = (int *)FUN_82a8cfd4();
+  iVar1 = piVar4[1];
+  if (*(char *)(*(int *)(iVar1 + 0x104) + 0x78) == '\0') {
+    R_DrawXModelRigidSurfInternal();
+  }
+  else {
+    if (piVar4[2] == 0) {
+      MyAssertHandler(0xffffffff821e66b0,0x2ad,0,0xffffffff82000bdc,0xffffffff821e6708);
+    }
+    iVar2 = piVar4[2];
+    iVar3 = *(int *)(piVar4[1] + 0x104);
+    local_68 = *(int *)(piVar4[1] + 0x74);
+    local_54 = *(undefined4 *)(*piVar4 + 0x1734);
+    local_60 = *(undefined4 *)(iVar2 + 8);
+    local_5c = *(undefined4 *)(iVar2 + 0xc);
+    local_58 = *(undefined4 *)(iVar2 + 0x10);
+    local_64 = (uint)*(byte *)(iVar3 + 0x77);
+    uVar6 = (uint)*(byte *)(iVar3 + 0x78);
+    local_70 = param_2;
+    local_6c = uVar6;
+    DVar5 = GetCurrentProcessorNumber();
+    local_40 = *(undefined4 *)(*piVar4 + 0x1b20);
+    local_4c = *(undefined4 *)(&DAT_8459d2e8 + DVar5 * 4);
+    local_44 = *(undefined4 *)(*(int *)(*piVar4 + 0x1734) + 0x1c40);
+    if (uVar6 != 2) {
+      MyAssertHandler(0xffffffff821e66b0,0xe22,0,0xffffffff82000bdc,0xffffffff821e6970);
+    }
+    R_DrawXModelUnlitNoPrepassNoGfxEnt(&local_70,iVar1);
+    if (*(int *)(iVar1 + 0x74) != local_68) {
+      MyAssertHandler(0xffffffff821e66b0,0xe28,0,0xffffffff82000bdc,0xffffffff821e6910);
+    }
+  }
+  return;
 }
 

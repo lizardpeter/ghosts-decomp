@@ -44,6 +44,66 @@
 ; 0824C4C88  CreateClipMatrix  (EffectsCore/fx_beam.cpp:150)
   0824C4C88  7D8802A6             mfspr r12,LR
   0824C4C8C  485C8345             bl 0x82a8cfd0
+  0824C4C90  DBE1FFC0             stfd f31,-0x40(r1)
+  0824C4C94  9421FF10             stwu r1,-0xf0(r1)
+  0824C4C98  3FE082C8             lis r31,-0x7d38
+  0824C4C9C  3D608206             lis r11,-0x7dfa
+  0824C4CA0  3D208202             lis r9,-0x7dfe
+  0824C4CA4  3BAB9138             subi r29,r11,0x6ec8
+  0824C4CA8  3D408200             lis r10,-0x7e00
+  0824C4CAC  817FD7DC             lwz r11,-0x2824(r31)
+  0824C4CB0  7C7E1B78             or r30,r3,r3
+  0824C4CB4  7C9B2378             or r27,r4,r4
+  0824C4CB8  C3E96864             lfs f31,0x6864(r9)
+  0824C4CBC  7CBA2B78             or r26,r5,r5
+  0824C4CC0  3B8A0BDC             addi r28,r10,0xbdc
+  0824C4CC4  C00B0010             lfs f0,0x10(r11)
+  0824C4CC8  FF00F800             fcmpu cr6,f0,f31
+  0824C4CCC  41990024             bgt cr6,0x824c4cf0
+  0824C4CD0  3D608206             lis r11,-0x7dfa
+  0824C4CD4  7F86E378             or r6,r28,r28
+  0824C4CD8  38EB910C             subi r7,r11,0x6ef4
+  0824C4CDC  7FA3EB78             or r3,r29,r29
+  0824C4CE0  38A00000             li r5,0x0
+  0824C4CE4  3880009A             li r4,0x9a
+  0824C4CE8  4828C421             bl 0x82751108
+  0824C4CEC  817FD7DC             lwz r11,-0x2824(r31)
+LAB_824c4cf0:
+  0824C4CF0  C00B0014             lfs f0,0x14(r11)
+  0824C4CF4  FF00F800             fcmpu cr6,f0,f31
+  0824C4CF8  41990020             bgt cr6,0x824c4d18
+  0824C4CFC  3D608206             lis r11,-0x7dfa
+  0824C4D00  7F86E378             or r6,r28,r28
+  0824C4D04  38EB90E0             subi r7,r11,0x6f20
+  0824C4D08  7FA3EB78             or r3,r29,r29
+  0824C4D0C  38A00000             li r5,0x0
+  0824C4D10  3880009B             li r4,0x9b
+  0824C4D14  4828C3F5             bl 0x82751108
+LAB_824c4d18:
+  0824C4D18  7F45D378             or r5,r26,r26
+  0824C4D1C  7F64DB78             or r4,r27,r27
+  0824C4D20  38610070             addi r3,r1,0x70
+  0824C4D24  4BFFFE45             bl 0x824c4b68
+  0824C4D28  D3E10050             stfs f31,0x50(r1)
+  0824C4D2C  817FD7DC             lwz r11,-0x2824(r31)
+  0824C4D30  3D408202             lis r10,-0x7dfe
+  0824C4D34  39210050             addi r9,r1,0x50
+  0824C4D38  D3E10058             stfs f31,0x58(r1)
+  0824C4D3C  D3E1005C             stfs f31,0x5c(r1)
+  0824C4D40  39010070             addi r8,r1,0x70
+  0824C4D44  D3E10064             stfs f31,0x64(r1)
+  0824C4D48  38E10080             addi r7,r1,0x80
+  0824C4D4C  38C10090             addi r6,r1,0x90
+  0824C4D50  D3E10068             stfs f31,0x68(r1)
+  0824C4D54  C00A2004             lfs f0,0x2004(r10)
+  0824C4D58  38A100A0             addi r5,r1,0xa0
+  0824C4D5C  38810060             addi r4,r1,0x60
+  0824C4D60  D3E1006C             stfs f31,0x6c(r1)
+  0824C4D64  13E040C7             vcmpequd v31,v0,v8
+  0824C4D68  3C608206             lis r3,-0x7dfa
+  0824C4D6C  13C038C7             vcmpequd v30,v0,v7
+  0824C4D70  3D408206             lis r10,-0x7dfa
+  0824C4D74  13A030C7             vcmpequd v29,v0,v6
 
 ; 0824C4E58  Vec4HomogenousClipZW  (EffectsCore/fx_beam.cpp:164)
 
@@ -69,10 +129,67 @@
 ; 0824C4FE0  FX_GenerateBeam_GetFlatDelta  (EffectsCore/fx_beam.cpp:223)
   0824C4FE0  7D8802A6             mfspr r12,LR
   0824C4FE4  485C7FF1             bl 0x82a8cfd4
+  0824C4FE8  9421FF60             stwu r1,-0xa0(r1)
+  0824C4FEC  3B600020             li r27,0x20
+  0824C4FF0  13E018C7             vcmpequd v31,v0,v3
+  0824C4FF4  3D608219             lis r11,-0x7de7
+  0824C4FF8  3B800030             li r28,0x30
+  0824C4FFC  3BA00010             li r29,0x10
+  0824C5000  392B3870             addi r9,r11,0x3870
+  0824C5004  13C3D8C7             vcmpequd v30,v3,v27
+  0824C5008  39410050             addi r10,r1,0x50
+  0824C500C  39010060             addi r8,r1,0x60
+  0824C5010  13A3E0C7             vcmpequd v29,v3,v28
 
 ; 0824C51C0  FX_Beam_GenerateVerts  (EffectsCore/fx_beam.cpp:265)
   0824C51C0  7D8802A6             mfspr r12,LR
   0824C51C4  485C7DDD             bl 0x82a8cfa0
+  0824C51C8  3981FF68             subi r12,r1,0x98
+  0824C51CC  485C8255             bl 0x82a8d420
+  0824C51D0  3981FF10             subi r12,r1,0xf0
+  0824C51D4  485D0D89             bl 0x82a95f5c
+  0824C51D8  9421FC40             stwu r1,-0x3c0(r1)
+  0824C51DC  3D408200             lis r10,-0x7e00
+  0824C51E0  906103D4             stw r3,0x3d4(r1)
+  0824C51E4  3D608206             lis r11,-0x7dfa
+  0824C51E8  3B8A0BDC             addi r28,r10,0xbdc
+  0824C51EC  7C9F2378             or r31,r4,r4
+  0824C51F0  2B040000             cmplwi cr6,r4,0x0
+  0824C51F4  938100A0             stw r28,0xa0(r1)
+  0824C51F8  3A0B9138             subi r16,r11,0x6ec8
+  0824C51FC  409A0020             bne cr6,0x824c521c
+  0824C5200  3D608204             lis r11,-0x7dfc
+  0824C5204  7F86E378             or r6,r28,r28
+  0824C5208  38EB3094             addi r7,r11,0x3094
+  0824C520C  7E038378             or r3,r16,r16
+  0824C5210  38A00000             li r5,0x0
+  0824C5214  38800125             li r4,0x125
+  0824C5218  4828BEF1             bl 0x82751108
+LAB_824c521c:
+  0824C521C  817F0004             lwz r11,0x4(r31)
+  0824C5220  2B0B0000             cmplwi cr6,r11,0x0
+  0824C5224  409A0020             bne cr6,0x824c5244
+  0824C5228  3D608206             lis r11,-0x7dfa
+  0824C522C  7F86E378             or r6,r28,r28
+  0824C5230  38EB953C             subi r7,r11,0x6ac4
+  0824C5234  7E038378             or r3,r16,r16
+  0824C5238  38A00000             li r5,0x0
+  0824C523C  38800126             li r4,0x126
+  0824C5240  4828BEC9             bl 0x82751108
+LAB_824c5244:
+  0824C5244  3BDF0024             addi r30,r31,0x24
+  0824C5248  83BF0004             lwz r29,0x4(r31)
+  0824C524C  389F0018             addi r4,r31,0x18
+  0824C5250  7FC5F378             or r5,r30,r30
+  0824C5254  386101C0             addi r3,r1,0x1c0
+  0824C5258  4BFFFA31             bl 0x824c4c88
+  0824C525C  396101F0             addi r11,r1,0x1f0
+  0824C5260  394101A0             addi r10,r1,0x1a0
+  0824C5264  39210170             addi r9,r1,0x170
+  0824C5268  39010180             addi r8,r1,0x180
+  0824C526C  38E10190             addi r7,r1,0x190
+  0824C5270  13E058C7             vcmpequd v31,v0,v11
+  0824C5274  38C101C0             addi r6,r1,0x1c0
 
 ; 0824C5E50  XMMatrixInverse  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/xb2sdk/include/xbox/xnamathmatrix.inl:453)
   0824C5E50  F9410048             std r10,0x48(r1)
@@ -110,3 +227,8 @@ LAB_824c4b44:
   0824C4B4C  7D8803A6             mtspr LR,r12
   0824C4B50  EBE1FFF0             ld r31,-0x10(r1)
   0824C4B54  4E800020             blr
+
+; 0824C4B58  FX_Beam_GetInfo  (EffectsCore/fx_beam.cpp:600)
+  0824C4B58  3D608361             lis r11,-0x7c9f
+  0824C4B5C  386BF800             subi r3,r11,0x800
+  0824C4B60  4E800020             blr

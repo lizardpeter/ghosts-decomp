@@ -2,10 +2,41 @@
 
 // 082A18A88  LEAPCORE::LeapCreate  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/leaplib.cpp:23)
 
-void LEAPCORE__LeapCreate(void)
+longlong LEAPCORE__LeapCreate(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int *piVar1;
+  int iVar2;
+  longlong lVar3;
+  
+  piVar1 = (int *)FUN_82a8cfd8();
+  CMemoryHelper__AddRef(0xffffffff84839630);
+  if (piVar1 == (int *)0x0) {
+    lVar3 = -0x7fffbffd;
+  }
+  else {
+    iVar2 = CMemoryHelper__New(0xffffffff84839630,0x184,0x20970006,0);
+    if (iVar2 == 0) {
+      iVar2 = 0;
+    }
+    else {
+      iVar2 = LEAPCORE__CLeapSystem__CLeapSystem();
+    }
+    if (iVar2 == 0) {
+      lVar3 = -0x7ff8fff2;
+    }
+    else {
+      lVar3 = LEAPCORE__CLeapSystem__InitializeLock(iVar2);
+      if (lVar3 < 0) {
+        (**(code **)(*(int *)(iVar2 + 0x10) + 0xc))(iVar2 + 0x10,0);
+        operator_delete();
+      }
+      else {
+        *piVar1 = iVar2;
+      }
+    }
+  }
+  CMemoryHelper__Release(0xffffffff84839630);
+  return lVar3;
 }
 

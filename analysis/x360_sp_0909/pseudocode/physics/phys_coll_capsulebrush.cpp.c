@@ -2,21 +2,55 @@
 
 // 082615320  Phys_AddLocalContactData  (physics/phys_coll_capsulebrush.cpp:75)
 
-void Phys_AddLocalContactData(void)
+void Phys_AddLocalContactData
+               (undefined8 param_1,uint *param_2,undefined4 *param_3,undefined4 param_4,int param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int iVar1;
+  undefined4 *puVar2;
+  double dVar3;
+  
+  dVar3 = (double)FUN_82a8cfd8();
+  if (*(int *)(param_5 + 0x480) < 0x20) {
+    if ((((*param_2 & 0x7f800000) == 0x7f800000) || ((param_2[1] & 0x7f800000) == 0x7f800000)) ||
+       ((param_2[2] & 0x7f800000) == 0x7f800000)) {
+      MyAssertHandler(0xffffffff82097658,0x51,0,0xffffffff82000bdc,0xffffffff820968d8);
+    }
+    iVar1 = *(int *)(param_5 + 0x480);
+    *(int *)(param_5 + 0x480) = iVar1 + 1;
+    puVar2 = (undefined4 *)(iVar1 * 0x24 + param_5);
+    *puVar2 = *param_3;
+    puVar2[1] = param_3[1];
+    puVar2[2] = param_3[2];
+    puVar2[3] = *param_2;
+    puVar2[4] = param_2[1];
+    puVar2[5] = param_2[2];
+    puVar2[7] = param_4;
+    puVar2[6] = (float)dVar3;
+    puVar2[8] = 1;
+  }
+  return;
 }
 
 
 // 082615428  Phys_SimilarContacts  (physics/phys_coll_capsulebrush.cpp:93)
 
-void Phys_SimilarContacts(void)
+undefined8 Phys_SimilarContacts(undefined8 param_1,longlong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  longlong lVar1;
+  int iVar2;
+  int iVar3;
+  undefined8 uVar4;
+  
+  lVar1 = FUN_82a8cfdc();
+  uVar4 = 0x3f50624de0000000;
+  iVar2 = VecNCompareCustomEpsilon(0x3f50624de0000000);
+  iVar3 = VecNCompareCustomEpsilon(uVar4,lVar1 + 0xc,param_2 + 0xc,param_3,3);
+  if ((iVar2 == 0) || (uVar4 = 1, iVar3 == 0)) {
+    uVar4 = 0;
+  }
+  return uVar4;
 }
 
 
@@ -106,11 +140,12 @@ void Phys_CapsuleOptimizeLocalResults(undefined8 param_1,longlong param_2)
       if (puVar2[4] != 0) {
         if ((puVar2[-1] & 0x7f800000) == 0x7f800000) {
 LAB_82615630:
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff82097658,0x99,0,0xffffffff82000bdc,0xffffffff820976b8);
         }
-        if ((*puVar2 & 0x7f800000) == 0x7f800000) goto LAB_82615630;
-        if ((puVar2[1] & 0x7f800000) == 0x7f800000) goto LAB_82615630;
+        else {
+          if ((*puVar2 & 0x7f800000) == 0x7f800000) goto LAB_82615630;
+          if ((puVar2[1] & 0x7f800000) == 0x7f800000) goto LAB_82615630;
+        }
         Phys_AddContactData((double)(float)puVar2[2],uVar3);
       }
       uVar4 = uVar4 - 1;
@@ -185,17 +220,85 @@ LAB_82615708:
 
 // 082615758  Phys_TestAxis  (physics/phys_coll_capsulebrush.cpp:535)
 
-void Phys_TestAxis(void)
+void Phys_TestAxis(undefined8 param_1,int param_2,float *param_3,float *param_4,float *param_5,
+                  float *param_6,float param_7,ulonglong param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8d434();
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  float fVar5;
+  float fVar6;
+  float fVar7;
+  float fVar8;
+  float *pfVar9;
+  
+  pfVar9 = (float *)FUN_82a8d434();
+  fVar1 = *param_6;
+  fVar2 = *(float *)(param_2 + 0x30);
+  fVar6 = SQRT(param_6[2] * param_6[2] + fVar1 * fVar1 + param_6[1] * param_6[1]);
+  if (1e-06 <= fVar6) {
+    fVar3 = *(float *)(param_2 + 0x38);
+    if (*(float *)(param_2 + 0x38) - fVar2 < 0.0) {
+      fVar3 = fVar2;
+    }
+    if (fVar6 <= fVar3 * 15.0) {
+      fVar6 = 1.0 / fVar6;
+      fVar1 = fVar1 * fVar6;
+      fVar5 = param_6[1] * fVar6;
+      fVar6 = param_6[2] * fVar6;
+      fVar3 = param_3[2] * fVar6 + param_3[1] * fVar5 + *param_3 * fVar1;
+      fVar8 = param_4[2] * fVar6 + param_4[1] * fVar5 + *param_4 * fVar1;
+      fVar7 = param_5[2] * fVar6 + param_5[1] * fVar5 + *param_5 * fVar1;
+      fVar4 = fVar3;
+      if (fVar8 < fVar3) {
+        fVar4 = fVar8;
+      }
+      if (fVar3 < fVar8) {
+        fVar3 = fVar8;
+      }
+      if (fVar7 < fVar4) {
+        fVar4 = fVar7;
+      }
+      if (fVar3 < fVar7) {
+        fVar3 = fVar7;
+      }
+      fVar7 = (fVar3 + fVar4) * 0.5;
+      fVar3 = (fVar3 - fVar4) * 0.5;
+      fVar2 = fVar3 + ABS(*(float *)(param_2 + 0x2c) * fVar6 +
+                          *(float *)(param_2 + 0x28) * fVar5 + *(float *)(param_2 + 0x24) * fVar1) *
+                      *(float *)(param_2 + 0x3c) + fVar2;
+      if (fVar2 < ABS(fVar7)) {
+        FUN_82a8d480(0);
+        return;
+      }
+      fVar2 = ABS(fVar7) - fVar2;
+      if (*pfVar9 < fVar2) {
+        pfVar9[3] = fVar3;
+        *pfVar9 = fVar2;
+        pfVar9[1] = fVar7;
+        pfVar9[4] = fVar1;
+        pfVar9[5] = fVar5;
+        pfVar9[6] = fVar6;
+        pfVar9[2] = param_7;
+        if ((fVar7 < 0.0) && ((param_8 & 0xff) == 0)) {
+          pfVar9[4] = -pfVar9[4];
+          pfVar9[5] = -pfVar9[5];
+          pfVar9[6] = -pfVar9[6];
+          pfVar9[1] = -fVar7;
+        }
+      }
+    }
+  }
+  FUN_82a8d480(1);
+  return;
 }
 
 
 // 082615950  Phys_CalcAxis  (physics/phys_coll_capsulebrush.cpp:617)
 
-void Phys_CalcAxis(float *param_1,float *param_2,undefined8 param_3)
+void Phys_CalcAxis(float *param_1,float *param_2,undefined8 param_3,undefined8 param_4)
 
 {
   float local_40;
@@ -206,16 +309,17 @@ void Phys_CalcAxis(float *param_1,float *param_2,undefined8 param_3)
   local_40 = *param_1 - *param_2;
   local_3c = param_1[1] - param_2[1];
   local_38 = param_1[2] - param_2[2];
-                    /* WARNING: Subroutine does not return */
   Vec3Cross(&local_40,param_3,auStack_30);
+  Vec3Cross(auStack_30,param_3,param_4);
+  return;
 }
 
 
 // 0826159E0  Phys_CapsuleSeparatingAxisTest  (physics/phys_coll_capsulebrush.cpp:628)
 
 void Phys_CapsuleSeparatingAxisTest
-               (undefined8 param_1,undefined8 param_2,longlong param_3,undefined8 param_4,
-               float *param_5,float *param_6)
+               (undefined8 param_1,float *param_2,longlong param_3,undefined8 param_4,
+               undefined8 param_5,undefined8 param_6)
 
 {
   float fVar1;
@@ -223,11 +327,22 @@ void Phys_CapsuleSeparatingAxisTest
   float fVar3;
   float fVar4;
   int iVar5;
-  float fVar6;
-  undefined4 *puVar7;
-  char cVar8;
-  float *pfVar9;
-  undefined1 auStack_100 [16];
+  float *pfVar6;
+  float fVar7;
+  undefined4 *puVar8;
+  char cVar9;
+  float *pfVar10;
+  float *pfVar11;
+  longlong lVar12;
+  double dVar13;
+  double dVar14;
+  double dVar15;
+  double dVar16;
+  double dVar17;
+  double dVar18;
+  float local_100;
+  float local_fc;
+  float local_f8;
   float local_f0;
   float local_ec;
   float local_e8;
@@ -240,6 +355,12 @@ void Phys_CapsuleSeparatingAxisTest
   float local_c0;
   float local_bc;
   float local_b8;
+  float local_b0;
+  float local_ac;
+  float local_a8;
+  float local_a0;
+  float local_9c;
+  float local_98;
   float local_90;
   float local_8c;
   float local_88;
@@ -248,70 +369,434 @@ void Phys_CapsuleSeparatingAxisTest
   float local_78;
   
   FUN_82a8cfcc();
-  puVar7 = (undefined4 *)FUN_82a8d430();
+  puVar8 = (undefined4 *)FUN_82a8d430();
   iVar5 = (int)param_3;
   local_f0 = *(float *)(iVar5 + 0x18);
   local_ec = *(float *)(iVar5 + 0x1c);
   local_e8 = *(float *)(iVar5 + 0x20);
   fVar1 = *(float *)(iVar5 + 0x3c);
   fVar2 = *(float *)(iVar5 + 0x24);
-  fVar6 = -fVar1;
+  fVar7 = -fVar1;
   fVar3 = *(float *)(iVar5 + 0x28);
-  puVar7[2] = 0;
+  puVar8[2] = 0;
   fVar4 = *(float *)(iVar5 + 0x2c);
   local_c0 = fVar2 * fVar1 + local_f0;
+  dVar18 = (double)local_c0;
   local_bc = fVar1 * fVar3 + local_ec;
+  dVar17 = (double)local_bc;
   local_b8 = fVar4 * fVar1 + local_e8;
-  *puVar7 = 0xff7fffff;
-  puVar7[1] = 0;
-  puVar7[3] = 0;
-  puVar7[4] = 0;
-  puVar7[5] = 0;
-  puVar7[6] = 0;
-  local_78 = fVar4 * fVar6 + local_e8;
-  local_7c = fVar6 * fVar3 + local_ec;
-  local_80 = fVar2 * fVar6 + local_f0;
-  pfVar9 = (float *)param_4;
-  local_d0 = *pfVar9 - local_f0;
-  local_cc = pfVar9[1] - local_ec;
-  local_c8 = pfVar9[2] - local_e8;
-  local_dc = param_5[1] - local_ec;
-  local_e0 = *param_5 - local_f0;
-  local_f0 = *param_6 - local_f0;
-  local_ec = param_6[1] - local_ec;
-  local_d8 = param_5[2] - local_e8;
-  local_e8 = param_6[2] - local_e8;
-  Phys_CalcAxis(param_4,&local_c0,param_3 + 0x24,auStack_100);
-  cVar8 = Phys_TestAxis(puVar7,param_3,&local_d0,&local_e0,&local_f0,auStack_100,0xb,0);
-  if (cVar8 == '\0') {
-    FUN_82a8d47c(0);
-    return;
+  dVar16 = (double)local_b8;
+  *puVar8 = 0xff7fffff;
+  puVar8[1] = 0;
+  lVar12 = param_3 + 0x24;
+  puVar8[3] = 0;
+  puVar8[4] = 0;
+  puVar8[5] = 0;
+  puVar8[6] = 0;
+  local_78 = fVar4 * fVar7 + local_e8;
+  dVar13 = (double)local_78;
+  local_7c = fVar7 * fVar3 + local_ec;
+  dVar14 = (double)local_7c;
+  local_80 = fVar2 * fVar7 + local_f0;
+  dVar15 = (double)local_80;
+  pfVar10 = (float *)param_4;
+  local_d0 = *pfVar10 - local_f0;
+  local_cc = pfVar10[1] - local_ec;
+  pfVar6 = (float *)param_5;
+  local_c8 = pfVar10[2] - local_e8;
+  local_dc = pfVar6[1] - local_ec;
+  pfVar11 = (float *)param_6;
+  local_e0 = *pfVar6 - local_f0;
+  local_f0 = *pfVar11 - local_f0;
+  local_ec = pfVar11[1] - local_ec;
+  local_d8 = pfVar6[2] - local_e8;
+  local_e8 = pfVar11[2] - local_e8;
+  Phys_CalcAxis(param_4,&local_c0,lVar12,&local_100);
+  cVar9 = Phys_TestAxis(puVar8,param_3,&local_d0,&local_e0,&local_f0,&local_100,0xb,0);
+  if (cVar9 != '\0') {
+    local_90 = *pfVar6 - *pfVar10;
+    local_8c = pfVar6[1] - pfVar10[1];
+    local_88 = pfVar6[2] - pfVar10[2];
+    Vec3Cross(lVar12,&local_90,&local_100);
+    cVar9 = Phys_TestAxis(puVar8,param_3,&local_d0,&local_e0,&local_f0,&local_100,2,0);
+    if (cVar9 != '\0') {
+      local_a0 = *pfVar11 - *pfVar6;
+      local_9c = pfVar11[1] - pfVar6[1];
+      local_98 = pfVar11[2] - pfVar6[2];
+      Vec3Cross(lVar12,&local_a0,&local_100);
+      cVar9 = Phys_TestAxis(puVar8,param_3,&local_d0,&local_e0,&local_f0,&local_100,3,0);
+      if (cVar9 != '\0') {
+        local_b0 = *pfVar10 - *pfVar11;
+        local_ac = pfVar10[1] - pfVar11[1];
+        local_a8 = pfVar10[2] - pfVar11[2];
+        Vec3Cross(lVar12,&local_b0,&local_100);
+        cVar9 = Phys_TestAxis(puVar8,param_3,&local_d0,&local_e0,&local_f0,&local_100,4,0);
+        if (cVar9 != '\0') {
+          Phys_CalcAxis(&local_c0,param_4,&local_90,&local_100);
+          cVar9 = Phys_TestAxis(puVar8,param_3,&local_d0,&local_e0,&local_f0,&local_100,5,0);
+          if (cVar9 != '\0') {
+            Phys_CalcAxis(&local_c0,param_5,&local_a0,&local_100);
+            cVar9 = Phys_TestAxis(puVar8,param_3,&local_d0,&local_e0,&local_f0,&local_100,6,0);
+            if (cVar9 != '\0') {
+              Phys_CalcAxis(&local_c0,param_6,&local_b0,&local_100);
+              cVar9 = Phys_TestAxis(puVar8,param_3,&local_d0,&local_e0,&local_f0,&local_100,7,0);
+              if (cVar9 != '\0') {
+                Phys_CalcAxis(&local_80,param_6,&local_b0,&local_100);
+                cVar9 = Phys_TestAxis(puVar8,param_3,&local_d0,&local_e0,&local_f0,&local_100,10,0);
+                if (cVar9 != '\0') {
+                  Phys_CalcAxis(&local_80,param_5,&local_a0,&local_100);
+                  cVar9 = Phys_TestAxis(puVar8,param_3,&local_d0,&local_e0,&local_f0,&local_100,9,0)
+                  ;
+                  if (cVar9 != '\0') {
+                    Phys_CalcAxis(&local_80,param_4,&local_90,&local_100);
+                    cVar9 = Phys_TestAxis(puVar8,param_3,&local_d0,&local_e0,&local_f0,&local_100,8,
+                                          0);
+                    if (cVar9 != '\0') {
+                      Phys_CalcAxis(param_5,&local_c0,lVar12,&local_100);
+                      cVar9 = Phys_TestAxis(puVar8,param_3,&local_d0,&local_e0,&local_f0,&local_100,
+                                            0xc,0);
+                      if (cVar9 != '\0') {
+                        Phys_CalcAxis(param_6,&local_c0,lVar12,&local_100);
+                        cVar9 = Phys_TestAxis(puVar8,param_3,&local_d0,&local_e0,&local_f0,
+                                              &local_100,0xd,0);
+                        if (cVar9 != '\0') {
+                          local_100 = (float)((double)*pfVar10 - dVar18);
+                          local_fc = (float)((double)pfVar10[1] - dVar17);
+                          local_f8 = (float)((double)pfVar10[2] - dVar16);
+                          cVar9 = Phys_TestAxis(puVar8);
+                          if (cVar9 != '\0') {
+                            local_100 = (float)((double)*pfVar6 - dVar18);
+                            local_fc = (float)((double)pfVar6[1] - dVar17);
+                            local_f8 = (float)((double)pfVar6[2] - dVar16);
+                            cVar9 = Phys_TestAxis(puVar8);
+                            if (cVar9 != '\0') {
+                              local_100 = (float)((double)*pfVar11 - dVar18);
+                              local_fc = (float)((double)pfVar11[1] - dVar17);
+                              local_f8 = (float)((double)pfVar11[2] - dVar16);
+                              cVar9 = Phys_TestAxis(puVar8);
+                              if (cVar9 != '\0') {
+                                local_100 = (float)((double)*pfVar10 - dVar15);
+                                local_fc = (float)((double)pfVar10[1] - dVar14);
+                                local_f8 = (float)((double)pfVar10[2] - dVar13);
+                                cVar9 = Phys_TestAxis(puVar8);
+                                if (cVar9 != '\0') {
+                                  local_100 = (float)((double)*pfVar6 - dVar15);
+                                  local_fc = (float)((double)pfVar6[1] - dVar14);
+                                  local_f8 = (float)((double)pfVar6[2] - dVar13);
+                                  cVar9 = Phys_TestAxis(puVar8);
+                                  if (cVar9 != '\0') {
+                                    local_100 = (float)((double)*pfVar11 - dVar15);
+                                    local_fc = (float)((double)pfVar11[1] - dVar14);
+                                    local_f8 = (float)((double)pfVar11[2] - dVar13);
+                                    cVar9 = Phys_TestAxis(puVar8);
+                                    if (cVar9 != '\0') {
+                                      local_100 = -*param_2;
+                                      local_fc = -param_2[1];
+                                      local_f8 = -param_2[2];
+                                      cVar9 = Phys_TestAxis(puVar8);
+                                      FUN_82a8d47c(cVar9 != '\0');
+                                      return;
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
   }
-  local_90 = *param_5 - *pfVar9;
-  local_8c = param_5[1] - pfVar9[1];
-  local_88 = param_5[2] - pfVar9[2];
-                    /* WARNING: Subroutine does not return */
-  Vec3Cross(param_3 + 0x24,&local_90,auStack_100);
+  FUN_82a8d47c(0);
+  return;
 }
 
 
 // 082616108  Phys_CapsuleSeparatingAxisTestEndEdges  (physics/phys_coll_capsulebrush.cpp:765)
 
-void Phys_CapsuleSeparatingAxisTestEndEdges(void)
+void Phys_CapsuleSeparatingAxisTestEndEdges
+               (undefined8 param_1,float *param_2,longlong param_3,float *param_4,undefined8 param_5
+               ,undefined8 param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
+  float fVar1;
+  int iVar2;
+  float fVar3;
+  undefined4 *puVar4;
+  char cVar5;
+  float *pfVar6;
+  float *pfVar7;
+  longlong lVar8;
+  double dVar9;
+  double dVar10;
+  double dVar11;
+  double dVar12;
+  double dVar13;
+  double dVar14;
+  float local_f0;
+  float local_ec;
+  float local_e8;
+  float local_e0;
+  float local_dc;
+  float local_d8;
+  float local_d0;
+  float local_cc;
+  float local_c8;
+  float local_c0;
+  float local_bc;
+  float local_b8;
+  float local_b0;
+  float local_ac;
+  float local_a8;
+  float local_a0;
+  float local_9c;
+  float local_98;
+  float local_90;
+  float local_8c;
+  float local_88;
+  float local_80;
+  float local_7c;
+  float local_78;
+  
   FUN_82a8cfd0();
+  puVar4 = (undefined4 *)FUN_82a8d430();
+  local_f0 = -*param_2;
+  local_ec = -param_2[1];
+  iVar2 = (int)param_3;
+  local_b0 = *(float *)(iVar2 + 0x18);
+  puVar4[2] = 0;
+  *puVar4 = 0xff7fffff;
+  puVar4[1] = 0;
+  lVar8 = param_3 + 0x24;
+  puVar4[3] = 0;
+  puVar4[4] = 0;
+  puVar4[5] = 0;
+  puVar4[6] = 0;
+  fVar1 = *(float *)(iVar2 + 0x3c);
+  fVar3 = -fVar1;
+  pfVar6 = (float *)param_5;
+  local_c0 = *param_4 - local_b0;
+  local_ac = *(float *)(iVar2 + 0x1c);
+  local_d0 = *pfVar6 - local_b0;
+  local_bc = param_4[1] - local_ac;
+  pfVar7 = (float *)param_6;
+  local_cc = pfVar6[1] - local_ac;
+  local_78 = *(float *)(iVar2 + 0x20);
+  local_e0 = *pfVar7 - local_b0;
+  local_b8 = param_4[2] - local_78;
+  local_c8 = pfVar6[2] - local_78;
+  local_e8 = -param_2[2];
+  local_dc = pfVar7[1] - local_ac;
+  local_d8 = pfVar7[2] - local_78;
+  local_80 = *(float *)(iVar2 + 0x24) * fVar3 + local_b0;
+  dVar11 = (double)local_80;
+  local_7c = *(float *)(iVar2 + 0x28) * fVar3 + local_ac;
+  dVar10 = (double)local_7c;
+  local_ac = *(float *)(iVar2 + 0x28) * fVar1 + local_ac;
+  dVar13 = (double)local_ac;
+  local_a8 = *(float *)(iVar2 + 0x2c) * fVar1 + local_78;
+  dVar12 = (double)local_a8;
+  local_b0 = *(float *)(iVar2 + 0x24) * fVar1 + local_b0;
+  dVar14 = (double)local_b0;
+  local_78 = *(float *)(iVar2 + 0x2c) * fVar3 + local_78;
+  dVar9 = (double)local_78;
+  cVar5 = Phys_TestAxis(puVar4,param_3,&local_c0,&local_d0,&local_e0,&local_f0,1,1);
+  if (cVar5 != '\0') {
+    local_a0 = *pfVar7 - *pfVar6;
+    local_9c = pfVar7[1] - pfVar6[1];
+    local_98 = pfVar7[2] - pfVar6[2];
+    Vec3Cross(lVar8,&local_a0,&local_f0);
+    cVar5 = Phys_TestAxis(puVar4,param_3,&local_c0,&local_d0,&local_e0,&local_f0,3,0);
+    if (cVar5 != '\0') {
+      local_90 = *param_4 - *pfVar7;
+      local_8c = param_4[1] - pfVar7[1];
+      local_88 = param_4[2] - pfVar7[2];
+      Vec3Cross(lVar8,&local_90,&local_f0);
+      cVar5 = Phys_TestAxis(puVar4,param_3,&local_c0,&local_d0,&local_e0,&local_f0,4,0);
+      if (cVar5 != '\0') {
+        Phys_CalcAxis(&local_b0,param_5,&local_a0,&local_f0);
+        cVar5 = Phys_TestAxis(puVar4,param_3,&local_c0,&local_d0,&local_e0,&local_f0,6,0);
+        if (cVar5 != '\0') {
+          Phys_CalcAxis(&local_b0,param_6,&local_90,&local_f0);
+          cVar5 = Phys_TestAxis(puVar4,param_3,&local_c0,&local_d0,&local_e0,&local_f0,7,0);
+          if (cVar5 != '\0') {
+            Phys_CalcAxis(&local_80,param_5,&local_a0,&local_f0);
+            cVar5 = Phys_TestAxis(puVar4,param_3,&local_c0,&local_d0,&local_e0,&local_f0,9,0);
+            if (cVar5 != '\0') {
+              Phys_CalcAxis(&local_80,param_6,&local_90,&local_f0);
+              cVar5 = Phys_TestAxis(puVar4,param_3,&local_c0,&local_d0,&local_e0,&local_f0,10,0);
+              if (cVar5 != '\0') {
+                Phys_CalcAxis(param_5,&local_b0,lVar8,&local_f0);
+                cVar5 = Phys_TestAxis(puVar4,param_3,&local_c0,&local_d0,&local_e0,&local_f0,0xc,0);
+                if (cVar5 != '\0') {
+                  Phys_CalcAxis(param_6,&local_b0,lVar8,&local_f0);
+                  cVar5 = Phys_TestAxis(puVar4,param_3,&local_c0,&local_d0,&local_e0,&local_f0,0xd,0
+                                       );
+                  if (cVar5 != '\0') {
+                    local_f0 = (float)((double)*pfVar6 - dVar14);
+                    local_ec = (float)((double)pfVar6[1] - dVar13);
+                    local_e8 = (float)((double)pfVar6[2] - dVar12);
+                    cVar5 = Phys_TestAxis(puVar4);
+                    if (cVar5 != '\0') {
+                      local_f0 = (float)((double)*pfVar7 - dVar14);
+                      local_ec = (float)((double)pfVar7[1] - dVar13);
+                      local_e8 = (float)((double)pfVar7[2] - dVar12);
+                      cVar5 = Phys_TestAxis(puVar4);
+                      if (cVar5 != '\0') {
+                        local_f0 = (float)((double)*pfVar6 - dVar11);
+                        local_ec = (float)((double)pfVar6[1] - dVar10);
+                        local_e8 = (float)((double)pfVar6[2] - dVar9);
+                        cVar5 = Phys_TestAxis(puVar4);
+                        if (cVar5 != '\0') {
+                          local_f0 = (float)((double)*pfVar7 - dVar11);
+                          local_ec = (float)((double)pfVar7[1] - dVar10);
+                          local_e8 = (float)((double)pfVar7[2] - dVar9);
+                          cVar5 = Phys_TestAxis(puVar4);
+                          FUN_82a8d47c(cVar5 != '\0');
+                          return;
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  FUN_82a8d47c(0);
+  return;
 }
 
 
 // 082616650  Phys_CapsuleSeparatingAxisTestMiddleEdge  (physics/phys_coll_capsulebrush.cpp:869)
 
-void Phys_CapsuleSeparatingAxisTestMiddleEdge(void)
+void Phys_CapsuleSeparatingAxisTestMiddleEdge
+               (undefined8 param_1,float *param_2,longlong param_3,float *param_4,undefined8 param_5
+               ,float *param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
+  float fVar1;
+  int iVar2;
+  float *pfVar3;
+  float fVar4;
+  undefined4 *puVar5;
+  char cVar6;
+  double dVar7;
+  double dVar8;
+  double dVar9;
+  double dVar10;
+  double dVar11;
+  double dVar12;
+  float local_d0;
+  float local_cc;
+  float local_c8;
+  float local_c0;
+  float local_bc;
+  float local_b8;
+  float local_b0;
+  float local_ac;
+  float local_a8;
+  float local_a0;
+  float local_9c;
+  float local_98;
+  float local_90;
+  float local_8c;
+  float local_88;
+  float local_80;
+  float local_7c;
+  float local_78;
+  float local_70;
+  float local_6c;
+  float local_68;
+  
   FUN_82a8cfd4();
+  puVar5 = (undefined4 *)FUN_82a8d430();
+  iVar2 = (int)param_3;
+  local_68 = *(float *)(iVar2 + 0x20);
+  local_70 = *(float *)(iVar2 + 0x18);
+  local_98 = param_4[2] - local_68;
+  local_6c = *(float *)(iVar2 + 0x1c);
+  pfVar3 = (float *)param_5;
+  local_a0 = *param_4 - local_70;
+  local_ac = pfVar3[1] - local_6c;
+  local_9c = param_4[1] - local_6c;
+  local_b0 = *pfVar3 - local_70;
+  local_a8 = pfVar3[2] - local_68;
+  local_d0 = -*param_2;
+  local_c0 = *param_6;
+  local_cc = -param_2[1];
+  local_bc = param_6[1];
+  puVar5[2] = 0;
+  local_c0 = local_c0 - local_70;
+  local_bc = local_bc - local_6c;
+  local_b8 = param_6[2] - local_68;
+  local_c8 = -param_2[2];
+  *puVar5 = 0xff7fffff;
+  puVar5[1] = 0;
+  puVar5[3] = 0;
+  puVar5[4] = 0;
+  puVar5[5] = 0;
+  puVar5[6] = 0;
+  fVar1 = *(float *)(iVar2 + 0x3c);
+  fVar4 = -fVar1;
+  local_80 = *(float *)(iVar2 + 0x24) * fVar1 + local_70;
+  dVar12 = (double)local_80;
+  local_7c = *(float *)(iVar2 + 0x28) * fVar1 + local_6c;
+  dVar11 = (double)local_7c;
+  local_78 = *(float *)(iVar2 + 0x2c) * fVar1 + local_68;
+  dVar10 = (double)local_78;
+  local_70 = *(float *)(iVar2 + 0x24) * fVar4 + local_70;
+  dVar9 = (double)local_70;
+  local_6c = *(float *)(iVar2 + 0x28) * fVar4 + local_6c;
+  dVar8 = (double)local_6c;
+  local_68 = *(float *)(iVar2 + 0x2c) * fVar4 + local_68;
+  dVar7 = (double)local_68;
+  cVar6 = Phys_TestAxis(puVar5,param_3,&local_a0,&local_b0,&local_c0,&local_d0,1,1);
+  if (cVar6 != '\0') {
+    local_90 = *param_6 - *pfVar3;
+    local_8c = param_6[1] - pfVar3[1];
+    local_88 = param_6[2] - pfVar3[2];
+    Vec3Cross(param_3 + 0x24,&local_90,&local_d0);
+    cVar6 = Phys_TestAxis(puVar5,param_3,&local_a0,&local_b0,&local_c0,&local_d0,3,0);
+    if (cVar6 != '\0') {
+      Phys_CalcAxis(&local_80,param_5,&local_90,&local_d0);
+      cVar6 = Phys_TestAxis(puVar5,param_3,&local_a0,&local_b0,&local_c0,&local_d0,6,0);
+      if (cVar6 != '\0') {
+        Phys_CalcAxis(&local_70,param_5,&local_90,&local_d0);
+        cVar6 = Phys_TestAxis(puVar5,param_3,&local_a0,&local_b0,&local_c0,&local_d0,9,0);
+        if (cVar6 != '\0') {
+          Phys_CalcAxis(param_5,&local_80,param_3 + 0x24,&local_d0);
+          cVar6 = Phys_TestAxis(puVar5,param_3,&local_a0,&local_b0,&local_c0,&local_d0,0xc,0);
+          if (cVar6 != '\0') {
+            local_d0 = (float)((double)*pfVar3 - dVar12);
+            local_cc = (float)((double)pfVar3[1] - dVar11);
+            local_c8 = (float)((double)pfVar3[2] - dVar10);
+            cVar6 = Phys_TestAxis(puVar5);
+            if (cVar6 != '\0') {
+              local_d0 = (float)((double)*pfVar3 - dVar9);
+              local_cc = (float)((double)pfVar3[1] - dVar8);
+              local_c8 = (float)((double)pfVar3[2] - dVar7);
+              cVar6 = Phys_TestAxis(puVar5);
+              FUN_82a8d47c(cVar6 != '\0');
+              return;
+            }
+          }
+        }
+      }
+    }
+  }
+  FUN_82a8d47c(0);
+  return;
 }
 
 
@@ -345,7 +830,7 @@ void Phys_CapsuleCenterEdgePts(int param_1,int param_2,float *param_3,float *par
 
 void Phys_CapsuleBuildContactsForTri
                (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
-               undefined8 param_5)
+               undefined8 param_5,undefined8 param_6,undefined8 param_7)
 
 {
   float fVar1;
@@ -354,11 +839,21 @@ void Phys_CapsuleBuildContactsForTri
   float fVar4;
   int iVar5;
   float fVar6;
-  float *pfVar7;
-  char cVar8;
   float *pfVar9;
-  float *pfVar10;
-  double dVar11;
+  char cVar10;
+  ulonglong uVar7;
+  undefined8 uVar8;
+  float *pfVar11;
+  float *pfVar12;
+  float *pfVar13;
+  double dVar14;
+  double dVar15;
+  double dVar16;
+  double dVar17;
+  double dVar18;
+  double dVar19;
+  double dVar20;
+  double dVar21;
   float local_f0;
   float local_ec;
   float local_e8;
@@ -371,43 +866,101 @@ void Phys_CapsuleBuildContactsForTri
   float local_c0;
   float local_bc;
   float local_b8;
-  undefined4 local_b4;
-  undefined1 auStack_b0 [16];
+  float local_b4;
+  undefined1 auStack_b0 [4];
+  float local_ac;
+  float local_a4;
   float local_a0;
   float local_9c;
   float local_98;
   
   FUN_82a8cfc8();
-  pfVar7 = (float *)FUN_82a8d428();
-  cVar8 = Phys_CapsuleSeparatingAxisTest(auStack_b0,pfVar7,param_2,param_3,param_4,param_5);
-  if (cVar8 != '\0') {
+  pfVar9 = (float *)FUN_82a8d428();
+  cVar10 = Phys_CapsuleSeparatingAxisTest(auStack_b0,pfVar9,param_2,param_3,param_4,param_5);
+  if (cVar10 != '\0') {
     iVar5 = (int)param_2;
-    fVar1 = *(float *)(iVar5 + 0x30);
-    fVar2 = *(float *)(iVar5 + 0x3c);
-    fVar4 = local_a0 * fVar1 + *(float *)(iVar5 + 0x18);
-    fVar6 = -fVar2;
-    fVar3 = local_9c * fVar1 + *(float *)(iVar5 + 0x1c);
-    fVar1 = local_98 * fVar1 + *(float *)(iVar5 + 0x20);
-    local_c0 = -*pfVar7;
-    pfVar9 = (float *)param_3;
-    dVar11 = (double)*pfVar9;
-    local_b4 = 0;
-    local_bc = -pfVar7[1];
-    local_b8 = -pfVar7[2];
-    local_f0 = (float)((double)(*(float *)(iVar5 + 0x24) * fVar2 + fVar4) - dVar11);
-    local_e0 = (float)((double)(*(float *)(iVar5 + 0x24) * fVar6 + fVar4) - dVar11);
-    local_ec = (*(float *)(iVar5 + 0x28) * fVar2 + fVar3) - pfVar9[1];
-    local_dc = (*(float *)(iVar5 + 0x28) * fVar6 + fVar3) - pfVar9[1];
-    local_d8 = (*(float *)(iVar5 + 0x2c) * fVar6 + fVar1) - pfVar9[2];
-    local_e8 = (*(float *)(iVar5 + 0x2c) * fVar2 + fVar1) - pfVar9[2];
-    cVar8 = Phys_CapsuleClipEdgeToPlane(&local_f0,&local_e0,&local_c0);
-    if (cVar8 != '\0') {
-      pfVar10 = (float *)param_4;
-      local_d0 = (float)((double)*pfVar10 - dVar11);
-      local_cc = pfVar10[1] - pfVar9[1];
-      local_c8 = pfVar10[2] - pfVar9[2];
-                    /* WARNING: Subroutine does not return */
-      Vec3Cross(pfVar7,&local_d0,&local_c0);
+    dVar14 = (double)*(float *)(iVar5 + 0x30);
+    dVar20 = (double)local_a0;
+    fVar4 = *(float *)(iVar5 + 0x3c);
+    fVar1 = (float)(dVar20 * dVar14 + (double)*(float *)(iVar5 + 0x18));
+    fVar6 = -fVar4;
+    dVar19 = (double)local_9c;
+    fVar2 = (float)(dVar19 * dVar14 + (double)*(float *)(iVar5 + 0x1c));
+    dVar18 = (double)local_98;
+    fVar3 = (float)(dVar18 * dVar14 + (double)*(float *)(iVar5 + 0x20));
+    local_c0 = -*pfVar9;
+    pfVar11 = (float *)param_3;
+    dVar14 = (double)*pfVar11;
+    dVar21 = 0.0;
+    local_b4 = 0.0;
+    local_bc = -pfVar9[1];
+    local_b8 = -pfVar9[2];
+    local_f0 = (float)((double)(*(float *)(iVar5 + 0x24) * fVar4 + fVar1) - dVar14);
+    local_e0 = (float)((double)(*(float *)(iVar5 + 0x24) * fVar6 + fVar1) - dVar14);
+    local_ec = (*(float *)(iVar5 + 0x28) * fVar4 + fVar2) - pfVar11[1];
+    local_dc = (*(float *)(iVar5 + 0x28) * fVar6 + fVar2) - pfVar11[1];
+    local_d8 = (*(float *)(iVar5 + 0x2c) * fVar6 + fVar3) - pfVar11[2];
+    local_e8 = (*(float *)(iVar5 + 0x2c) * fVar4 + fVar3) - pfVar11[2];
+    cVar10 = Phys_CapsuleClipEdgeToPlane(&local_f0,&local_e0,&local_c0);
+    if (cVar10 != '\0') {
+      pfVar12 = (float *)param_4;
+      local_d0 = (float)((double)*pfVar12 - dVar14);
+      dVar17 = (double)local_d0;
+      local_cc = pfVar12[1] - pfVar11[1];
+      dVar16 = (double)local_cc;
+      local_c8 = pfVar12[2] - pfVar11[2];
+      dVar15 = (double)local_c8;
+      Vec3Cross(pfVar9,&local_d0,&local_c0);
+      dVar14 = 9.999999974752427e-07;
+      local_b4 = 1e-06;
+      cVar10 = Phys_CapsuleClipEdgeToPlane(&local_f0,&local_e0,&local_c0);
+      if (cVar10 != '\0') {
+        pfVar13 = (float *)param_5;
+        local_d0 = *pfVar13 - *pfVar12;
+        local_cc = pfVar13[1] - pfVar12[1];
+        local_c8 = pfVar13[2] - pfVar12[2];
+        Vec3Cross(pfVar9,&local_d0,&local_c0);
+        local_b4 = -((float)(dVar15 * (double)local_b8 +
+                            (double)(float)(dVar16 * (double)local_bc +
+                                           (double)(float)(dVar17 * (double)local_c0))) - 1e-06);
+        cVar10 = Phys_CapsuleClipEdgeToPlane(&local_f0,&local_e0,&local_c0);
+        if (cVar10 != '\0') {
+          local_d0 = *pfVar11 - *pfVar13;
+          local_cc = pfVar11[1] - pfVar13[1];
+          local_c8 = pfVar11[2] - pfVar13[2];
+          Vec3Cross(pfVar9,&local_d0,&local_c0);
+          local_b4 = (float)dVar14;
+          uVar7 = Phys_CapsuleClipEdgeToPlane(&local_f0,&local_e0,&local_c0);
+          if ((uVar7 & 0xff) != 0) {
+            local_f0 = *pfVar11 + local_f0;
+            local_ec = pfVar11[1] + local_ec;
+            local_e8 = pfVar11[2] + local_e8;
+            local_e0 = *pfVar11 + local_e0;
+            local_dc = pfVar11[1] + local_dc;
+            local_d8 = pfVar11[2] + local_d8;
+            dVar15 = (double)((float)(dVar18 * (double)(local_e8 - *(float *)(iVar5 + 0x20)) +
+                                     (double)(float)(dVar19 * (double)(local_ec -
+                                                                      *(float *)(iVar5 + 0x1c)) +
+                                                    (double)(float)(dVar20 * (double)(local_f0 -
+                                                                                     *(float *)(
+                                                  iVar5 + 0x18))))) - (local_ac - local_a4));
+            dVar14 = (double)((float)(dVar18 * (double)(local_d8 - *(float *)(iVar5 + 0x20)) +
+                                     (double)(float)(dVar19 * (double)(local_dc -
+                                                                      *(float *)(iVar5 + 0x1c)) +
+                                                    (double)(float)(dVar20 * (double)(local_e0 -
+                                                                                     *(float *)(
+                                                  iVar5 + 0x18))))) - (local_ac - local_a4));
+            if (dVar15 < 0.0) {
+              dVar15 = dVar21;
+            }
+            uVar8 = Phys_AddLocalContactData(dVar15,uVar7,&local_a0,&local_f0,param_6,param_7);
+            if (dVar14 < 0.0) {
+              dVar14 = dVar21;
+            }
+            Phys_AddLocalContactData(dVar14,uVar8,&local_a0,&local_e0,param_6,param_7);
+          }
+        }
+      }
     }
   }
   FUN_82a8d474();
@@ -419,7 +972,7 @@ void Phys_CapsuleBuildContactsForTri
 
 void Phys_CapsuleBuildContactsForTriEndEdges
                (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
-               undefined8 param_5)
+               undefined8 param_5,undefined8 param_6,undefined8 param_7)
 
 {
   float fVar1;
@@ -428,10 +981,20 @@ void Phys_CapsuleBuildContactsForTriEndEdges
   float fVar4;
   int iVar5;
   float fVar6;
-  float *pfVar7;
-  char cVar8;
   float *pfVar9;
-  float *pfVar10;
+  char cVar10;
+  ulonglong uVar7;
+  undefined8 uVar8;
+  float *pfVar11;
+  float *pfVar12;
+  float *pfVar13;
+  double dVar14;
+  double dVar15;
+  double dVar16;
+  double dVar17;
+  double dVar18;
+  double dVar19;
+  double dVar20;
   float local_e0;
   float local_dc;
   float local_d8;
@@ -444,43 +1007,93 @@ void Phys_CapsuleBuildContactsForTriEndEdges
   float local_b0;
   float local_ac;
   float local_a8;
-  undefined4 local_a4;
-  undefined1 auStack_a0 [16];
+  float local_a4;
+  undefined1 auStack_a0 [4];
+  float local_9c;
+  float local_94;
   float local_90;
   float local_8c;
   float local_88;
   
   FUN_82a8cfc8();
-  pfVar7 = (float *)FUN_82a8d42c();
-  cVar8 = Phys_CapsuleSeparatingAxisTestEndEdges(auStack_a0,pfVar7,param_2,param_3,param_4,param_5);
-  if (cVar8 != '\0') {
+  pfVar9 = (float *)FUN_82a8d42c();
+  cVar10 = Phys_CapsuleSeparatingAxisTestEndEdges(auStack_a0,pfVar9,param_2,param_3,param_4,param_5)
+  ;
+  if (cVar10 != '\0') {
     iVar5 = (int)param_2;
-    fVar1 = *(float *)(iVar5 + 0x30);
-    fVar2 = *(float *)(iVar5 + 0x3c);
-    fVar4 = local_90 * fVar1 + *(float *)(iVar5 + 0x18);
-    fVar6 = -fVar2;
-    fVar3 = local_8c * fVar1 + *(float *)(iVar5 + 0x1c);
-    fVar1 = local_88 * fVar1 + *(float *)(iVar5 + 0x20);
-    local_b0 = -*pfVar7;
-    pfVar9 = (float *)param_3;
-    local_a4 = 0;
-    local_ac = -pfVar7[1];
-    local_a8 = -pfVar7[2];
-    local_e0 = (*(float *)(iVar5 + 0x24) * fVar2 + fVar4) - *pfVar9;
-    local_d0 = (*(float *)(iVar5 + 0x24) * fVar6 + fVar4) - *pfVar9;
-    local_dc = (*(float *)(iVar5 + 0x28) * fVar2 + fVar3) - pfVar9[1];
-    local_cc = (*(float *)(iVar5 + 0x28) * fVar6 + fVar3) - pfVar9[1];
-    local_c8 = (*(float *)(iVar5 + 0x2c) * fVar6 + fVar1) - pfVar9[2];
-    local_d8 = (*(float *)(iVar5 + 0x2c) * fVar2 + fVar1) - pfVar9[2];
-    cVar8 = Phys_CapsuleClipEdgeToPlane(&local_e0,&local_d0,&local_b0);
-    if (cVar8 != '\0') {
-      pfVar9 = (float *)param_4;
-      pfVar10 = (float *)param_5;
-      local_c0 = *pfVar10 - *pfVar9;
-      local_bc = pfVar10[1] - pfVar9[1];
-      local_b8 = pfVar10[2] - pfVar9[2];
-                    /* WARNING: Subroutine does not return */
-      Vec3Cross(pfVar7,&local_c0,&local_b0);
+    dVar14 = (double)*(float *)(iVar5 + 0x30);
+    dVar19 = (double)local_90;
+    fVar4 = *(float *)(iVar5 + 0x3c);
+    fVar1 = (float)(dVar19 * dVar14 + (double)*(float *)(iVar5 + 0x18));
+    fVar6 = -fVar4;
+    dVar18 = (double)local_8c;
+    fVar2 = (float)(dVar18 * dVar14 + (double)*(float *)(iVar5 + 0x1c));
+    dVar17 = (double)local_88;
+    fVar3 = (float)(dVar17 * dVar14 + (double)*(float *)(iVar5 + 0x20));
+    local_b0 = -*pfVar9;
+    pfVar11 = (float *)param_3;
+    dVar14 = (double)*pfVar11;
+    dVar20 = 0.0;
+    local_a4 = 0.0;
+    local_ac = -pfVar9[1];
+    local_a8 = -pfVar9[2];
+    local_e0 = (float)((double)(*(float *)(iVar5 + 0x24) * fVar4 + fVar1) - dVar14);
+    local_d0 = (float)((double)(*(float *)(iVar5 + 0x24) * fVar6 + fVar1) - dVar14);
+    local_dc = (*(float *)(iVar5 + 0x28) * fVar4 + fVar2) - pfVar11[1];
+    local_cc = (*(float *)(iVar5 + 0x28) * fVar6 + fVar2) - pfVar11[1];
+    local_c8 = (*(float *)(iVar5 + 0x2c) * fVar6 + fVar3) - pfVar11[2];
+    local_d8 = (*(float *)(iVar5 + 0x2c) * fVar4 + fVar3) - pfVar11[2];
+    cVar10 = Phys_CapsuleClipEdgeToPlane(&local_e0,&local_d0,&local_b0);
+    if (cVar10 != '\0') {
+      pfVar12 = (float *)param_4;
+      pfVar13 = (float *)param_5;
+      dVar16 = (double)(float)((double)*pfVar12 - dVar14);
+      local_c0 = (float)((double)*pfVar13 - (double)*pfVar12);
+      local_bc = pfVar13[1] - pfVar12[1];
+      local_b8 = pfVar13[2] - pfVar12[2];
+      dVar15 = (double)(pfVar12[1] - pfVar11[1]);
+      dVar14 = (double)(pfVar12[2] - pfVar11[2]);
+      Vec3Cross(pfVar9,&local_c0,&local_b0);
+      local_a4 = -((float)(dVar14 * (double)local_a8 +
+                          (double)(float)(dVar15 * (double)local_ac +
+                                         (double)(float)(dVar16 * (double)local_b0))) - 1e-06);
+      cVar10 = Phys_CapsuleClipEdgeToPlane(&local_e0,&local_d0,&local_b0);
+      if (cVar10 != '\0') {
+        local_c0 = *pfVar11 - *pfVar13;
+        local_bc = pfVar11[1] - pfVar13[1];
+        local_b8 = pfVar11[2] - pfVar13[2];
+        Vec3Cross(pfVar9,&local_c0,&local_b0);
+        local_a4 = 1e-06;
+        uVar7 = Phys_CapsuleClipEdgeToPlane(&local_e0,&local_d0,&local_b0);
+        if ((uVar7 & 0xff) != 0) {
+          local_e0 = *pfVar11 + local_e0;
+          local_dc = pfVar11[1] + local_dc;
+          local_d8 = pfVar11[2] + local_d8;
+          local_d0 = *pfVar11 + local_d0;
+          local_cc = pfVar11[1] + local_cc;
+          local_c8 = pfVar11[2] + local_c8;
+          dVar15 = (double)((float)(dVar17 * (double)(local_d8 - *(float *)(iVar5 + 0x20)) +
+                                   (double)(float)(dVar18 * (double)(local_dc -
+                                                                    *(float *)(iVar5 + 0x1c)) +
+                                                  (double)(float)(dVar19 * (double)(local_e0 -
+                                                                                   *(float *)(iVar5 
+                                                  + 0x18))))) - (local_9c - local_94));
+          dVar14 = (double)((float)(dVar17 * (double)(local_c8 - *(float *)(iVar5 + 0x20)) +
+                                   (double)(float)(dVar18 * (double)(local_cc -
+                                                                    *(float *)(iVar5 + 0x1c)) +
+                                                  (double)(float)(dVar19 * (double)(local_d0 -
+                                                                                   *(float *)(iVar5 
+                                                  + 0x18))))) - (local_9c - local_94));
+          if (dVar15 < 0.0) {
+            dVar15 = dVar20;
+          }
+          uVar8 = Phys_AddLocalContactData(dVar15,uVar7,&local_90,&local_e0,param_6,param_7);
+          if (dVar14 < 0.0) {
+            dVar14 = dVar20;
+          }
+          Phys_AddLocalContactData(dVar14,uVar8,&local_90,&local_d0,param_6,param_7);
+        }
+      }
     }
   }
   FUN_82a8d478();
@@ -492,7 +1105,7 @@ void Phys_CapsuleBuildContactsForTriEndEdges
 
 void Phys_CapsuleBuildContactsForTriMiddleEdge
                (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
-               undefined8 param_5)
+               undefined8 param_5,undefined8 param_6,undefined8 param_7)
 
 {
   float fVar1;
@@ -501,10 +1114,20 @@ void Phys_CapsuleBuildContactsForTriMiddleEdge
   float fVar4;
   int iVar5;
   float fVar6;
-  float *pfVar7;
-  char cVar8;
   float *pfVar9;
-  float *pfVar10;
+  char cVar10;
+  ulonglong uVar7;
+  undefined8 uVar8;
+  float *pfVar11;
+  float *pfVar12;
+  float *pfVar13;
+  double dVar14;
+  double dVar15;
+  double dVar16;
+  double dVar17;
+  double dVar18;
+  double dVar19;
+  double dVar20;
   float local_e0;
   float local_dc;
   float local_d8;
@@ -517,44 +1140,85 @@ void Phys_CapsuleBuildContactsForTriMiddleEdge
   float local_b0;
   float local_ac;
   float local_a8;
-  undefined4 local_a4;
-  undefined1 auStack_a0 [16];
+  float local_a4;
+  undefined1 auStack_a0 [4];
+  float local_9c;
+  float local_94;
   float local_90;
   float local_8c;
   float local_88;
   
   FUN_82a8cfc8();
-  pfVar7 = (float *)FUN_82a8d42c();
-  cVar8 = Phys_CapsuleSeparatingAxisTestMiddleEdge
-                    (auStack_a0,pfVar7,param_2,param_3,param_4,param_5);
-  if (cVar8 != '\0') {
+  pfVar9 = (float *)FUN_82a8d42c();
+  cVar10 = Phys_CapsuleSeparatingAxisTestMiddleEdge
+                     (auStack_a0,pfVar9,param_2,param_3,param_4,param_5);
+  if (cVar10 != '\0') {
     iVar5 = (int)param_2;
-    fVar1 = *(float *)(iVar5 + 0x30);
-    fVar2 = *(float *)(iVar5 + 0x3c);
-    fVar4 = local_90 * fVar1 + *(float *)(iVar5 + 0x18);
-    fVar6 = -fVar2;
-    fVar3 = local_8c * fVar1 + *(float *)(iVar5 + 0x1c);
-    fVar1 = local_88 * fVar1 + *(float *)(iVar5 + 0x20);
-    local_b0 = -*pfVar7;
-    pfVar9 = (float *)param_3;
-    local_a4 = 0;
-    local_ac = -pfVar7[1];
-    local_a8 = -pfVar7[2];
-    local_e0 = (*(float *)(iVar5 + 0x24) * fVar2 + fVar4) - *pfVar9;
-    local_d0 = (*(float *)(iVar5 + 0x24) * fVar6 + fVar4) - *pfVar9;
-    local_dc = (*(float *)(iVar5 + 0x28) * fVar2 + fVar3) - pfVar9[1];
-    local_cc = (*(float *)(iVar5 + 0x28) * fVar6 + fVar3) - pfVar9[1];
-    local_c8 = (*(float *)(iVar5 + 0x2c) * fVar6 + fVar1) - pfVar9[2];
-    local_d8 = (*(float *)(iVar5 + 0x2c) * fVar2 + fVar1) - pfVar9[2];
-    cVar8 = Phys_CapsuleClipEdgeToPlane(&local_e0,&local_d0,&local_b0);
-    if (cVar8 != '\0') {
-      pfVar9 = (float *)param_4;
-      pfVar10 = (float *)param_5;
-      local_c0 = *pfVar10 - *pfVar9;
-      local_bc = pfVar10[1] - pfVar9[1];
-      local_b8 = pfVar10[2] - pfVar9[2];
-                    /* WARNING: Subroutine does not return */
-      Vec3Cross(pfVar7,&local_c0,&local_b0);
+    dVar14 = (double)*(float *)(iVar5 + 0x30);
+    dVar19 = (double)local_90;
+    fVar4 = *(float *)(iVar5 + 0x3c);
+    fVar1 = (float)(dVar19 * dVar14 + (double)*(float *)(iVar5 + 0x18));
+    fVar6 = -fVar4;
+    dVar18 = (double)local_8c;
+    fVar2 = (float)(dVar18 * dVar14 + (double)*(float *)(iVar5 + 0x1c));
+    dVar17 = (double)local_88;
+    fVar3 = (float)(dVar17 * dVar14 + (double)*(float *)(iVar5 + 0x20));
+    local_b0 = -*pfVar9;
+    pfVar11 = (float *)param_3;
+    dVar14 = (double)*pfVar11;
+    dVar20 = 0.0;
+    local_a4 = 0.0;
+    local_ac = -pfVar9[1];
+    local_a8 = -pfVar9[2];
+    local_e0 = (float)((double)(*(float *)(iVar5 + 0x24) * fVar4 + fVar1) - dVar14);
+    local_d0 = (float)((double)(*(float *)(iVar5 + 0x24) * fVar6 + fVar1) - dVar14);
+    local_dc = (*(float *)(iVar5 + 0x28) * fVar4 + fVar2) - pfVar11[1];
+    local_cc = (*(float *)(iVar5 + 0x28) * fVar6 + fVar2) - pfVar11[1];
+    local_c8 = (*(float *)(iVar5 + 0x2c) * fVar6 + fVar3) - pfVar11[2];
+    local_d8 = (*(float *)(iVar5 + 0x2c) * fVar4 + fVar3) - pfVar11[2];
+    cVar10 = Phys_CapsuleClipEdgeToPlane(&local_e0,&local_d0,&local_b0);
+    if (cVar10 != '\0') {
+      pfVar12 = (float *)param_4;
+      pfVar13 = (float *)param_5;
+      dVar16 = (double)(float)((double)*pfVar12 - dVar14);
+      local_c0 = (float)((double)*pfVar13 - (double)*pfVar12);
+      local_bc = pfVar13[1] - pfVar12[1];
+      local_b8 = pfVar13[2] - pfVar12[2];
+      dVar15 = (double)(pfVar12[1] - pfVar11[1]);
+      dVar14 = (double)(pfVar12[2] - pfVar11[2]);
+      Vec3Cross(pfVar9,&local_c0,&local_b0);
+      local_a4 = -((float)(dVar14 * (double)local_a8 +
+                          (double)(float)(dVar15 * (double)local_ac +
+                                         (double)(float)(dVar16 * (double)local_b0))) - 1e-06);
+      uVar7 = Phys_CapsuleClipEdgeToPlane(&local_e0,&local_d0,&local_b0);
+      if ((uVar7 & 0xff) != 0) {
+        local_e0 = *pfVar11 + local_e0;
+        local_dc = pfVar11[1] + local_dc;
+        local_d8 = pfVar11[2] + local_d8;
+        local_d0 = *pfVar11 + local_d0;
+        local_cc = pfVar11[1] + local_cc;
+        local_c8 = pfVar11[2] + local_c8;
+        dVar15 = (double)((float)(dVar17 * (double)(local_d8 - *(float *)(iVar5 + 0x20)) +
+                                 (double)(float)(dVar18 * (double)(local_dc -
+                                                                  *(float *)(iVar5 + 0x1c)) +
+                                                (double)(float)(dVar19 * (double)(local_e0 -
+                                                                                 *(float *)(iVar5 + 
+                                                  0x18))))) - (local_9c - local_94));
+        dVar14 = (double)((float)(dVar17 * (double)(local_c8 - *(float *)(iVar5 + 0x20)) +
+                                 (double)(float)(dVar18 * (double)(local_cc -
+                                                                  *(float *)(iVar5 + 0x1c)) +
+                                                (double)(float)(dVar19 * (double)(local_d0 -
+                                                                                 *(float *)(iVar5 + 
+                                                  0x18))))) - (local_9c - local_94));
+        if (dVar15 < 0.0) {
+          dVar15 = dVar20;
+        }
+        uVar8 = Phys_AddLocalContactData(dVar15,uVar7,&local_90,&local_e0,param_6,param_7);
+        if (dVar14 < 0.0) {
+          dVar14 = dVar20;
+        }
+        Phys_AddLocalContactData(dVar14,uVar8,&local_90,&local_d0,param_6,param_7);
+      }
     }
   }
   FUN_82a8d478();
@@ -589,11 +1253,45 @@ undefined8 Phys_TestCapsulePlane(float *param_1,float *param_2)
 
 // 082617420  Phys_InfoToCapsule  (physics/phys_coll_capsulebrush.cpp:1197)
 
-void Phys_InfoToCapsule(void)
+void Phys_InfoToCapsule(undefined8 param_1,float *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  float fVar1;
+  float fVar2;
+  uint uVar3;
+  int iVar4;
+  float *pfVar5;
+  longlong lVar6;
+  
+  iVar4 = FUN_82a8cfdc();
+  uVar3 = *(uint *)(iVar4 + 4);
+  lVar6 = (ulonglong)uVar3 - 1;
+  if ((lVar6 < 0) || (2 < (int)lVar6)) {
+    MyAssertHandler(0xffffffff82097658,0x4b1,0,0xffffffff8209772c,lVar6,0,2);
+  }
+  fVar1 = *(float *)(iVar4 + 0x84);
+  param_2[0xc] = fVar1;
+  fVar2 = *(float *)(iVar4 + 0x8c);
+  param_2[0xe] = fVar1 + fVar2;
+  param_2[0xd] = fVar1 * fVar1;
+  param_2[0xf] = fVar2;
+  param_2[6] = *(float *)(iVar4 + 0x30);
+  pfVar5 = (float *)((uVar3 + 4) * 0xc + iVar4);
+  param_2[7] = *(float *)(iVar4 + 0x34);
+  param_2[8] = *(float *)(iVar4 + 0x38);
+  fVar1 = *pfVar5;
+  param_2[9] = -fVar1;
+  param_2[10] = -pfVar5[1];
+  param_2[0xb] = -pfVar5[2];
+  fVar2 = -*(float *)(iVar4 + 0x8c);
+  *param_2 = -fVar1 * fVar2 + param_2[6];
+  param_2[1] = param_2[10] * fVar2 + param_2[7];
+  param_2[2] = param_2[0xb] * fVar2 + param_2[8];
+  fVar1 = *(float *)(iVar4 + 0x8c);
+  param_2[3] = param_2[9] * fVar1 + param_2[6];
+  param_2[4] = param_2[10] * fVar1 + param_2[7];
+  param_2[5] = param_2[0xb] * fVar1 + param_2[8];
+  return;
 }
 
 
@@ -618,6 +1316,169 @@ double Phys_DistanceOfCapsuleFromPlane(float *param_1,float *param_2)
     dVar3 = dVar2;
   }
   return dVar3;
+}
+
+
+// 082617740  Phys_CollideCapsuleWithBrush  (physics/phys_coll_capsulebrush.cpp:1232)
+
+void Phys_CollideCapsuleWithBrush
+               (undefined8 param_1,ulonglong param_2,undefined8 param_3,undefined8 param_4)
+
+{
+  ushort *puVar1;
+  undefined1 *puVar2;
+  uint uVar3;
+  undefined8 uVar4;
+  ulonglong uVar5;
+  int iVar6;
+  ulonglong uVar7;
+  longlong lVar8;
+  ulonglong uVar9;
+  float *pfVar10;
+  undefined1 *puVar11;
+  ulonglong uVar12;
+  double dVar13;
+  double dVar14;
+  double dVar15;
+  double dVar16;
+  double dVar17;
+  double dVar18;
+  double dVar19;
+  float local_1260;
+  float local_125c;
+  float local_1258;
+  float local_1254;
+  undefined1 *local_1250;
+  uint local_124c;
+  float local_1240;
+  float local_123c;
+  float local_1238;
+  float local_1234;
+  undefined1 auStack_1230 [64];
+  undefined1 auStack_11f0 [96];
+  undefined1 local_1190 [8];
+  float local_1188 [22];
+  undefined1 auStack_1130 [1152];
+  undefined4 local_cb0;
+  undefined1 auStack_ca0 [3232];
+  
+  FUN_82a8cfb8();
+  uVar4 = FUN_82a8d430();
+  if (*(int *)((int)param_4 + 8) <= *(int *)((int)param_4 + 4)) {
+    MyAssertHandler(0xffffffff82097658,0x4de,0,0xffffffff82000bdc,0xffffffff8209677c);
+  }
+  local_cb0 = 0;
+  Phys_InfoToCapsule(param_3,auStack_1230);
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82096698,0xbb,0,0xffffffff82000bdc,0xffffffff82097058);
+  }
+  uVar9 = 0xffffffffffffffff;
+  dVar14 = 0.0;
+  dVar15 = -3.4028234663852886e+38;
+  local_1260 = 0.0;
+  local_125c = 0.0;
+  local_1258 = 0.0;
+  local_1254 = 0.0;
+  CM_BuildAxialPlanes(uVar4,local_1190);
+  uVar12 = 0;
+  pfVar10 = local_1188;
+  do {
+    dVar13 = (double)Phys_DistanceOfCapsuleFromPlane(pfVar10 + -2,auStack_1230);
+    if (dVar14 <= dVar13) goto LAB_82617b1c;
+    if (5 < (uVar12 & 0xffffffff)) {
+      MyAssertHandler(0xffffffff82096698,0xa1,0,0xffffffff820966f0,uVar12,6);
+      MyAssertHandler(0xffffffff82096698,0xa8,0,0xffffffff820966f0,uVar12,6);
+    }
+    puVar1 = (ushort *)param_2;
+    if ((*(char *)((((uint)uVar12 & 1) + 10) * 3 + ((uint)uVar12 >> 1) + (int)puVar1) != '\0') &&
+       (dVar15 < dVar13)) {
+      local_1260 = pfVar10[-2];
+      local_125c = pfVar10[-1];
+      local_1258 = *pfVar10;
+      local_1254 = pfVar10[1];
+      uVar9 = uVar12;
+      dVar15 = dVar13;
+    }
+    uVar12 = uVar12 + 1;
+    pfVar10 = pfVar10 + 4;
+  } while ((uVar12 & 0xffffffff) < 6);
+  uVar12 = (ulonglong)*puVar1;
+  uVar7 = 0;
+  if (uVar12 != 0) {
+    uVar5 = (ulonglong)*(uint *)(puVar1 + 2);
+    lVar8 = 0;
+    do {
+      pfVar10 = *(float **)((int)lVar8 + (int)uVar5);
+      iVar6 = (int)lVar8 + (int)uVar5;
+      local_1240 = *pfVar10;
+      dVar19 = (double)local_1240;
+      local_123c = pfVar10[1];
+      dVar18 = (double)local_123c;
+      local_1238 = pfVar10[2];
+      dVar17 = (double)local_1238;
+      local_1234 = pfVar10[3];
+      dVar16 = (double)local_1234;
+      dVar13 = (double)Phys_DistanceOfCapsuleFromPlane(&local_1240,auStack_1230);
+      if (dVar14 <= dVar13) goto LAB_82617b1c;
+      if ((*(char *)(iVar6 + 7) != '\0') && (dVar15 < dVar13)) {
+        local_1260 = (float)dVar19;
+        local_125c = (float)dVar18;
+        uVar9 = uVar7 + 6;
+        local_1258 = (float)dVar17;
+        local_1254 = (float)dVar16;
+        dVar15 = dVar13;
+      }
+      uVar7 = uVar7 + 1;
+      lVar8 = lVar8 + 8;
+    } while ((uVar7 & 0xffffffff) < (uVar12 & 0xffffffff));
+  }
+  if (-1 < (int)uVar9) {
+    if ((uVar12 + 6 & 0xffffffff) <= (uVar9 & 0xffffffff)) {
+      MyAssertHandler(0xffffffff82097658,0x4ea,0,0xffffffff820971e8,uVar9);
+    }
+    iVar6 = Phys_TestCapsulePlane(&local_1260,auStack_1230);
+    if (iVar6 != 0) {
+      local_1250 = auStack_ca0;
+      local_124c = 0;
+      CM_BuildAxialPlanes(uVar4,auStack_11f0);
+      Phys_GetWindingForBrushFace2(uVar4,param_2,uVar9,&local_1250,0x100,auStack_11f0);
+      uVar3 = local_124c;
+      if (local_124c != 0) {
+        if (*(char *)(DAT_839967ac + 0x10) != '\0') {
+          Phys_DrawPoly(*(undefined4 *)((int)param_3 + 0xa0),&local_1250,0xffffffff8219f5a0);
+        }
+        if (uVar3 < 3) {
+          MyAssertHandler(0xffffffff82097658,0x4fe,0,0xffffffff82097754,0xffffffff82097768,uVar3);
+        }
+        puVar2 = local_1250;
+        uVar4 = Phys_GetSurfaceFlagsFromBrush(param_2,uVar9);
+        if (uVar3 == 3) {
+          Phys_CapsuleBuildContactsForTri();
+        }
+        else {
+          Phys_CapsuleBuildContactsForTriEndEdges
+                    (&local_1260,auStack_1230,puVar2,puVar2 + 0x18,puVar2 + 0xc,uVar4,auStack_1130);
+          if (1 < uVar3 - 3) {
+            puVar11 = puVar2 + 0x24;
+            iVar6 = uVar3 - 4;
+            do {
+              Phys_CapsuleBuildContactsForTriMiddleEdge
+                        (&local_1260,auStack_1230,puVar2,puVar11,puVar11 + -0xc,uVar4,auStack_1130);
+              iVar6 = iVar6 + -1;
+              puVar11 = puVar11 + 0xc;
+            } while (iVar6 != 0);
+          }
+          Phys_CapsuleBuildContactsForTriEndEdges
+                    (&local_1260,auStack_1230,puVar2,puVar2 + (uVar3 - 1) * 0xc,
+                     puVar2 + (uVar3 - 2) * 0xc,uVar4,auStack_1130);
+        }
+        Phys_CapsuleOptimizeLocalResults(param_4,auStack_1130);
+      }
+    }
+  }
+LAB_82617b1c:
+  FUN_82a8d47c();
+  return;
 }
 
 

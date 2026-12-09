@@ -2,10 +2,34 @@
 
 // 082A86D78  mp_add  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtommath-0.41/bn_mp_add.c:20)
 
-void mp_add(void)
+void mp_add(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  
+  iVar4 = FUN_82a8cfd4();
+  iVar1 = *(int *)(iVar4 + 8);
+  iVar2 = *(int *)((int)param_2 + 8);
+  iVar3 = (int)param_3;
+  if (iVar1 == iVar2) {
+    *(int *)(iVar3 + 8) = iVar1;
+    s_mp_add();
+  }
+  else {
+    iVar5 = mp_cmp_mag();
+    if (iVar5 == -1) {
+      *(int *)(iVar3 + 8) = iVar2;
+      s_mp_sub(param_2,iVar4,param_3);
+    }
+    else {
+      *(int *)(iVar3 + 8) = iVar1;
+      s_mp_sub(iVar4,param_2,param_3);
+    }
+  }
+  return;
 }
 

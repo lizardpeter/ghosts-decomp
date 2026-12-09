@@ -36,13 +36,130 @@ void ScrPlace_HiResScaleRect(void)
 }
 
 
-// 082430660  ScrPlace_CalcSafeAreaOffsets  (client/screen_placement.cpp:156)
+// 082430278  ScrPlace_CalcSpecificSafeAreaOffsets  (client/screen_placement.cpp:114)
 
-void ScrPlace_CalcSafeAreaOffsets(void)
+void ScrPlace_CalcSpecificSafeAreaOffsets
+               (undefined8 param_1,double param_2,double param_3,double param_4,double param_5,
+               double param_6,double param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
+  float *in_r10;
+  double dVar1;
+  double dVar2;
+  double dVar3;
+  double dVar4;
+  double dVar5;
+  undefined8 uVar6;
+  double dVar7;
+  undefined8 uVar8;
+  double dVar9;
+  double dVar10;
+  double dVar11;
+  float *in_stack_00000054;
+  float *in_stack_0000005c;
+  float *in_stack_00000064;
+  int in_stack_0000006c;
+  int in_stack_00000074;
+  
+  FUN_82a8cfd0();
+  dVar1 = (double)FUN_82a8d414();
+  dVar10 = 0.0;
+  dVar3 = 1.0;
+  uVar6 = 0x3ff0000000000000;
+  uVar8 = 0;
+  if ((param_6 < 0.0) || (1.0 < param_6)) {
+    MyAssertHandler(param_6,0,0x3ff0000000000000,0xffffffff8204be60,0x79,0,0xffffffff8204c36c,
+                    param_6,0,0x3ff0000000000000);
+  }
+  if ((param_7 < dVar10) || (dVar3 < param_7)) {
+    MyAssertHandler(param_7,uVar8,uVar6,0xffffffff8204be60,0x7a,0,0xffffffff8204c338,param_7,uVar8,
+                    uVar6);
+  }
+  if (in_stack_0000006c < 1) {
+    MyAssertHandler(0xffffffff8204be60,0x7b,0,0xffffffff8204c300,0xffffffff8204c320,
+                    in_stack_0000006c);
+  }
+  if (in_stack_00000074 < 1) {
+    MyAssertHandler(0xffffffff8204be60,0x7c,0,0xffffffff8204c2c4,0xffffffff8204c2e4,
+                    in_stack_00000074);
+  }
+  if (dVar1 < dVar10) {
+    MyAssertHandler(dVar1,0xffffffff8204be60,0x7d,0,0xffffffff8204c298,0xffffffff8204c2b0,dVar1);
+  }
+  if (param_2 < dVar10) {
+    MyAssertHandler(param_2,0xffffffff8204be60,0x7e,0,0xffffffff8204c26c,0xffffffff8204c284,param_2)
+    ;
+  }
+  if (param_3 <= dVar10) {
+    MyAssertHandler(param_3,0xffffffff8204be60,0x7f,0,0xffffffff8204c23c,0xffffffff8204c258,param_3)
+    ;
+  }
+  if (param_4 <= dVar10) {
+    MyAssertHandler(param_4,0xffffffff8204be60,0x80,0,0xffffffff8204c208,0xffffffff8204c224,param_4)
+    ;
+  }
+  dVar10 = (double)(float)(dVar1 + param_3);
+  dVar5 = (double)(longlong)in_stack_0000006c;
+  if (dVar5 < dVar10) {
+    uVar6 = va(dVar1,param_3,0xffffffff8204c1f8,dVar1,param_3,in_stack_0000006c);
+    MyAssertHandler(0xffffffff8204be60,0x81,0,0xffffffff82000fd4,0xffffffff8204c1c8,uVar6);
+  }
+  dVar9 = (double)(float)(param_2 + param_4);
+  dVar7 = (double)(longlong)in_stack_00000074;
+  if (dVar7 < dVar9) {
+    uVar6 = va(param_2,param_4,0xffffffff8204c1f8,param_2,param_4,in_stack_00000074);
+    MyAssertHandler(0xffffffff8204be60,0x82,0,0xffffffff82000fd4,0xffffffff8204c194,uVar6);
+  }
+  dVar11 = 0.5;
+  dVar4 = (double)((float)((double)(float)(dVar3 - param_7) * dVar7) * 0.5);
+  dVar3 = floor((double)((float)((double)(float)(dVar3 - param_6) * dVar5) * 0.5 + 0.5));
+  dVar2 = (double)(float)dVar3;
+  dVar3 = floor((double)(float)(dVar4 + dVar11));
+  dVar4 = (double)(float)dVar3;
+  dVar3 = dVar1;
+  if ((float)(dVar1 - dVar2) < 0.0) {
+    dVar3 = dVar2;
+  }
+  dVar11 = param_2;
+  if ((float)(param_2 - dVar4) < 0.0) {
+    dVar11 = dVar4;
+  }
+  if ((float)((double)(float)(dVar5 - dVar2) - dVar10) < 0.0) {
+    dVar10 = (double)(float)(dVar5 - dVar2);
+  }
+  *in_r10 = (float)(dVar3 - dVar1);
+  if ((float)((double)(float)(dVar7 - dVar4) - dVar9) < 0.0) {
+    dVar9 = (double)(float)(dVar7 - dVar4);
+  }
+  in_r10[1] = (float)(dVar11 - param_2);
+  *in_stack_00000054 = (float)(dVar10 - dVar1);
+  in_stack_00000054[1] = (float)(dVar9 - param_2);
+  *in_stack_0000005c = (float)((double)(*in_r10 * (float)(640.0 / param_3)) * param_5);
+  in_stack_0000005c[1] = (float)(480.0 / param_4) * in_r10[1];
+  *in_stack_00000064 = (float)((double)(*in_stack_00000054 * (float)(640.0 / param_3)) * param_5);
+  in_stack_00000064[1] = in_stack_00000054[1] * (float)(480.0 / param_4);
+  FUN_82a8d460();
+  return;
+}
+
+
+// 082430660  ScrPlace_CalcSafeAreaOffsets  (client/screen_placement.cpp:156)
+
+void ScrPlace_CalcSafeAreaOffsets
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5)
+
+{
+  undefined8 uVar1;
+  
   FUN_82a8cfdc();
+  uVar1 = FUN_82a8d434();
+  ScrPlace_CalcSpecificSafeAreaOffsets();
+  ScrPlace_CalcSpecificSafeAreaOffsets
+            (uVar1,param_2,param_3,param_4,param_5,(double)*(float *)(DAT_82e7cdb4 + 0x10),
+             (double)*(float *)(DAT_82e7cd44 + 0x10));
+  FUN_82a8d480();
+  return;
 }
 
 
@@ -69,28 +186,22 @@ void ScrPlace_SetupFloatRenderTargetViewport
   _Dst[6] = (float)dVar1;
   _Dst[7] = (float)param_2;
   if (((uint)DAT_82dbaa5c & 0x7f800000) == 0x7f800000) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8204be60,0xc9,0,0xffffffff82000bdc,0xffffffff8204c488);
   }
   dVar3 = 0.0;
   if (DAT_82dbaa5c == 0.0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8204be60,0xca,0,0xffffffff82000bdc,0xffffffff8204c460);
   }
   if (((uint)(float)param_3 & 0x7f800000) == 0x7f800000) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8204be60,0xcc,0,0xffffffff82000bdc,0xffffffff8204c448);
   }
-  if (param_3 == 0.0) {
-                    /* WARNING: Subroutine does not return */
+  if (param_3 == dVar3) {
     MyAssertHandler(0xffffffff8204be60,0xcd,0,0xffffffff82000bdc,0xffffffff8204c438);
   }
   if (((uint)(float)param_4 & 0x7f800000) == 0x7f800000) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8204be60,0xcf,0,0xffffffff82000bdc,0xffffffff8204c420);
   }
-  if (param_4 == 0.0) {
-                    /* WARNING: Subroutine does not return */
+  if (param_4 == dVar3) {
     MyAssertHandler(0xffffffff8204be60,0xd0,0,0xffffffff82000bdc,0xffffffff8204c410);
   }
   dVar5 = (double)((float)(param_4 / (double)DAT_82dbaa5c) * 1.3333334);
@@ -98,11 +209,9 @@ void ScrPlace_SetupFloatRenderTargetViewport
     dVar5 = param_3;
   }
   if (((uint)(float)dVar5 & 0x7f800000) == 0x7f800000) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8204be60,0xeb,0,0xffffffff82000bdc,0xffffffff8204c3f4);
   }
-  if (dVar5 == 0.0) {
-                    /* WARNING: Subroutine does not return */
+  if (dVar5 == dVar3) {
     MyAssertHandler(0xffffffff8204be60,0xec,0,0xffffffff82000bdc,0xffffffff8204c3e0);
   }
   dVar4 = (double)(float)(param_3 - dVar5);
@@ -115,7 +224,6 @@ void ScrPlace_SetupFloatRenderTargetViewport
   _Dst[4] = (float)(dVar2 * 640.0);
   _Dst[5] = (float)(480.0 / param_4);
   if (dVar4 < dVar3) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(dVar4,0xffffffff8204be60,0xf7,0,0xffffffff8204c3a0,0xffffffff8204c3c0,dVar4);
   }
   _Dst[0x1a] = (float)(dVar4 * 0.5);
@@ -174,12 +282,37 @@ void ScrPlace_SetupViewport(undefined8 param_1,int param_2,int param_3,int param
 
 // 082430B10  ScrPlace_SetupUnsafeViewport  (client/screen_placement.cpp:286)
 
-void ScrPlace_SetupUnsafeViewport(void)
+void ScrPlace_SetupUnsafeViewport
+               (undefined8 param_1,int param_2,int param_3,int param_4,int param_5)
 
 {
+  undefined8 uVar1;
+  double dVar2;
+  double dVar3;
+  double dVar4;
+  double dVar5;
+  undefined8 uVar6;
+  
   FUN_82a8cfc4();
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8d434();
+  uVar1 = FUN_82a8d434();
+  uVar6 = 0x3ff0000000000000;
+  dVar4 = (double)*(float *)(DAT_82e7cdbc + 0x10);
+  dVar5 = (double)*(float *)(DAT_82e7cdb8 + 0x10);
+  dVar3 = (double)*(float *)(DAT_82e7cdb4 + 0x10);
+  dVar2 = (double)*(float *)(DAT_82e7cd44 + 0x10);
+  Dvar_SetFloat(0x3ff0000000000000);
+  Dvar_SetFloat(uVar6,DAT_82e7cdb8);
+  Dvar_SetFloat(uVar6,DAT_82e7cdb4);
+  Dvar_SetFloat(uVar6,DAT_82e7cd44);
+  ScrPlace_SetupFloatRenderTargetViewport
+            ((double)(longlong)param_2,(double)(longlong)param_3,(double)(longlong)param_4,
+             (double)(longlong)param_5,uVar1);
+  Dvar_SetFloat(dVar4,DAT_82e7cdbc);
+  Dvar_SetFloat(dVar5,DAT_82e7cdb8);
+  Dvar_SetFloat(dVar3,DAT_82e7cdb4);
+  Dvar_SetFloat(dVar2,DAT_82e7cd44);
+  FUN_82a8d480();
+  return;
 }
 
 
@@ -223,7 +356,6 @@ double ScrPlace_ApplyXWithoutSplitScreenScaling
     goto LAB_8242f534;
   default:
     if (param_4 != 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff8204be60,0x149,0,0xffffffff8204beb8,0xffffffff8204bed0);
     }
     dVar1 = (double)param_2[0x1a];
@@ -297,7 +429,6 @@ double ScrPlace_ApplyYWithoutSplitScreenScaling
     break;
   default:
     if (param_4 != 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff8204be60,0x18b,0,0xffffffff8204bee4,0xffffffff8204befc);
     }
   case 0xd:
@@ -324,11 +455,32 @@ void ScrPlace_ApplyY(double param_1)
 
 // 08242F728  ApplySplitscreenScaling  (client/screen_placement.cpp:459)
 
-void ApplySplitscreenScaling(void)
+void ApplySplitscreenScaling
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  float *pfVar1;
+  
+  pfVar1 = (float *)FUN_82a8cfd0();
+  if (pfVar1 == (float *)0x0) {
+    MyAssertHandler(0xffffffff8204be60,0x1cc,0,0xffffffff82000bdc,0xffffffff820182f0);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8204be60,0x1cd,0,0xffffffff82000bdc,0xffffffff820182ec);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8204be60,0x1ce,0,0xffffffff82000bdc,0xffffffff8200b8b0);
+  }
+  if ((param_4 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8204be60,0x1cf,0,0xffffffff82000bdc,0xffffffff8202061c);
+  }
+  if (*(char *)(DAT_82e7cc64 + 0x10) != '\0') {
+    *pfVar1 = *pfVar1 * DAT_82e7cdc0;
+    *(float *)param_2 = *(float *)param_2 * DAT_82e7cdc0;
+  }
+  *(float *)param_3 = *(float *)param_3 * DAT_82e7cdc0;
+  *(float *)param_4 = *(float *)param_4 * DAT_82e7cdc0;
+  return;
 }
 
 
@@ -344,34 +496,28 @@ void ScrPlace_ApplyRectWithoutSplitScreenScaling
   float *pfVar3;
   float *pfVar4;
   float *pfVar5;
+  double dVar6;
   
   pfVar3 = (float *)FUN_82a8cfc4();
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8204be60,0x1df,0,0xffffffff82000bdc,0xffffffff820182f0);
   }
   if ((param_3 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8204be60,0x1e0,0,0xffffffff82000bdc,0xffffffff820182ec);
   }
   if ((param_4 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8204be60,0x1e1,0,0xffffffff82000bdc,0xffffffff8200b8b0);
   }
   if ((param_5 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8204be60,0x1e2,0,0xffffffff82000bdc,0xffffffff8202061c);
   }
+  dVar6 = 0.5;
   pfVar4 = (float *)param_2;
   pfVar5 = (float *)param_4;
   switch(param_6) {
-  case 0:
-    *pfVar4 = *pfVar3 * *pfVar4 + pfVar3[0x1a];
-    fVar1 = *pfVar3 * *pfVar5;
-    goto LAB_8242fb68;
   case 1:
     *pfVar4 = *pfVar3 * *pfVar4 + pfVar3[0xe];
-    fVar1 = *pfVar3 * *pfVar5;
+    fVar2 = *pfVar3 * *pfVar5;
     goto LAB_8242fb68;
   case 2:
     *pfVar4 = *pfVar3 * *pfVar4 + pfVar3[8] * 0.5;
@@ -379,7 +525,7 @@ void ScrPlace_ApplyRectWithoutSplitScreenScaling
     break;
   case 3:
     *pfVar4 = *pfVar3 * *pfVar4 + pfVar3[0x10];
-    fVar1 = *pfVar3 * *pfVar5;
+    fVar2 = *pfVar3 * *pfVar5;
     goto LAB_8242fb68;
   case 4:
     *pfVar4 = *pfVar4 * pfVar3[2];
@@ -397,7 +543,7 @@ void ScrPlace_ApplyRectWithoutSplitScreenScaling
     break;
   case 8:
     *pfVar4 = *pfVar3 * *pfVar4 + pfVar3[0x16];
-    fVar1 = *pfVar3 * *pfVar5;
+    fVar2 = *pfVar3 * *pfVar5;
     goto LAB_8242fb68;
   case 9:
     *pfVar4 = (pfVar3[0x18] + pfVar3[0x16]) * 0.5 + *pfVar3 * *pfVar4;
@@ -405,39 +551,37 @@ void ScrPlace_ApplyRectWithoutSplitScreenScaling
     break;
   case 10:
     *pfVar4 = *pfVar3 * *pfVar4 + pfVar3[0x18];
-    fVar1 = *pfVar3 * *pfVar5;
+    fVar2 = *pfVar3 * *pfVar5;
 LAB_8242fb68:
-    *pfVar5 = fVar1;
+    *pfVar5 = fVar2;
     break;
   case 0xb:
     *pfVar4 = *pfVar5 * 0.5 + *pfVar4;
-    fVar1 = *pfVar3;
-    fVar2 = *pfVar5;
-    *pfVar5 = fVar1 * fVar2;
-    *pfVar4 = -(fVar1 * fVar2 * 0.5 - *pfVar4);
+    fVar2 = *pfVar3;
+    fVar1 = *pfVar5;
+    *pfVar5 = fVar2 * fVar1;
+    *pfVar4 = -(fVar2 * fVar1 * 0.5 - *pfVar4);
     break;
   case 0xc:
     *pfVar4 = *pfVar3 * *pfVar4;
     *pfVar5 = *pfVar3 * *pfVar5;
     break;
   default:
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8204be60,0x1e7,0,0xffffffff8204bf30);
+  case 0:
+    *pfVar4 = *pfVar3 * *pfVar4 + pfVar3[0x1a];
+    fVar2 = *pfVar3 * *pfVar5;
+    goto LAB_8242fb68;
   }
   pfVar4 = (float *)param_3;
   pfVar5 = (float *)param_5;
   switch(param_7) {
-  case 0:
-  case 0xd:
-    *pfVar4 = *pfVar4 * pfVar3[1];
-    fVar1 = pfVar3[1];
-    goto LAB_8242fdd8;
   case 1:
     *pfVar4 = *pfVar4 * pfVar3[1] + pfVar3[0xf];
     *pfVar5 = pfVar3[1] * *pfVar5;
     break;
   case 2:
-    *pfVar4 = *pfVar4 * pfVar3[1] + pfVar3[9] * 0.5;
+    *pfVar4 = *pfVar4 * pfVar3[1] + (float)((double)pfVar3[9] * dVar6);
     *pfVar5 = pfVar3[1] * *pfVar5;
     break;
   case 3:
@@ -452,13 +596,13 @@ LAB_8242fb68:
     goto switchD_8242fb88_caseD_5;
   case 6:
     *pfVar4 = pfVar3[5] * *pfVar4;
-    fVar1 = pfVar3[5];
+    fVar2 = pfVar3[5];
 LAB_8242fdd8:
-    *pfVar5 = fVar1 * *pfVar5;
+    *pfVar5 = fVar2 * *pfVar5;
 switchD_8242fb88_caseD_5:
     break;
   case 7:
-    *pfVar4 = (pfVar3[0x11] + pfVar3[0xf]) * 0.5 + *pfVar4 * pfVar3[1];
+    *pfVar4 = (float)((double)(pfVar3[0x11] + pfVar3[0xf]) * dVar6 + (double)(*pfVar4 * pfVar3[1]));
     *pfVar5 = pfVar3[1] * *pfVar5;
     break;
   case 8:
@@ -466,7 +610,8 @@ switchD_8242fb88_caseD_5:
     *pfVar5 = pfVar3[1] * *pfVar5;
     break;
   case 9:
-    *pfVar4 = (pfVar3[0x19] + pfVar3[0x17]) * 0.5 + *pfVar4 * pfVar3[1];
+    *pfVar4 = (float)((double)(pfVar3[0x19] + pfVar3[0x17]) * dVar6 + (double)(*pfVar4 * pfVar3[1]))
+    ;
     *pfVar5 = pfVar3[1] * *pfVar5;
     break;
   case 10:
@@ -474,15 +619,19 @@ switchD_8242fb88_caseD_5:
     *pfVar5 = pfVar3[1] * *pfVar5;
     break;
   case 0xb:
-    *pfVar4 = *pfVar5 * 0.5 + *pfVar4;
-    fVar1 = pfVar3[1];
-    fVar2 = *pfVar5;
-    *pfVar5 = fVar1 * fVar2;
-    *pfVar4 = -(fVar1 * fVar2 * 0.5 - *pfVar4);
+    *pfVar4 = (float)((double)*pfVar5 * dVar6 + (double)*pfVar4);
+    fVar2 = pfVar3[1];
+    fVar1 = *pfVar5;
+    *pfVar5 = fVar2 * fVar1;
+    *pfVar4 = -(float)((double)(fVar2 * fVar1) * dVar6 - (double)*pfVar4);
     break;
   default:
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8204be60,0x220,0,0xffffffff8204bf10);
+  case 0:
+  case 0xd:
+    *pfVar4 = *pfVar4 * pfVar3[1];
+    fVar2 = pfVar3[1];
+    goto LAB_8242fdd8;
   }
   return;
 }
@@ -539,7 +688,6 @@ void ClampDimension(double param_1,double param_2,float *param_3,float *param_4)
   double dVar3;
   
   if (param_2 <= param_1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8204be60,0x271,0,0xffffffff82000bdc,0xffffffff8204c4b8);
   }
   dVar3 = (double)*param_3;
@@ -567,11 +715,18 @@ void ClampDimension(double param_1,double param_2,float *param_3,float *param_4)
 
 // 082430D28  ScrPlace_ApplyRectClamped  (client/screen_placement.cpp:644)
 
-void ScrPlace_ApplyRectClamped(void)
+void ScrPlace_ApplyRectClamped
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  int iVar1;
+  
+  iVar1 = FUN_82a8cfd4();
+  ScrPlace_ApplyRect();
+  ClampDimension((double)*(float *)(iVar1 + 0x38),(double)*(float *)(iVar1 + 0x40),param_2,param_4);
+  ClampDimension((double)*(float *)(iVar1 + 0x3c),(double)*(float *)(iVar1 + 0x44),param_3,param_5);
+  return;
 }
 
 
@@ -658,6 +813,16 @@ void ScrPlace_BeginDisplayView(void)
 }
 
 
+// 082430118  ScrPlace_BeginFullScreen  (client/screen_placement.cpp:740)
+
+void ScrPlace_BeginFullScreen(void)
+
+{
+  DAT_82e7cc60 = 0;
+  return;
+}
+
+
 // 082430128  ScrPlace_EndFrame  (client/screen_placement.cpp:746)
 
 void ScrPlace_EndFrame(void)
@@ -695,6 +860,15 @@ undefined8 ScrPlace_GetFullPlacement(void)
 }
 
 
+// 082430178  ScrPlace_GetUnsafeFullPlacement  (client/screen_placement.cpp:794)
+
+undefined8 ScrPlace_GetUnsafeFullPlacement(void)
+
+{
+  return 0xffffffff82e7cd48;
+}
+
+
 // 082430188  ScrPlace_IsDisplayViewActive  (client/screen_placement.cpp:800)
 
 bool ScrPlace_IsDisplayViewActive(void)
@@ -723,11 +897,11 @@ longlong ScrPlace_GetActivePlacement(longlong param_1)
   }
   if (DAT_82e7cc60 != 1) {
     if (2 < DAT_82e7cc60) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff8204be60,0x344,0,0xffffffff8204c16c);
+      return -0x7d183328;
     }
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8204be60,0x341,0,0xffffffff8204c120);
+    return -0x7d183328;
   }
   return param_1 * 0x6c + -0x7d183398;
 }

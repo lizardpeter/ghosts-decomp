@@ -68,11 +68,66 @@ undefined8 GameStateInfo_GetIndexForGamemode(void)
 
 // 082B304F0  GameStateInfo_InitAndGetIndex  (bgame/bg_gamestateinfo.cpp:134)
 
-void GameStateInfo_InitAndGetIndex(void)
+undefined4 * GameStateInfo_InitAndGetIndex(undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  int iVar2;
+  undefined4 uVar3;
+  undefined4 *puVar4;
+  
+  iVar2 = FUN_82c7e52c();
+  if (iVar2 == 0) {
+    puVar4 = &DAT_84d7e928;
+    if (((param_2 == 0) && (DAT_84d7e928 != 0)) &&
+       (iVar2 = Com_GetCurrentCoDPlayMode(), DAT_84d7e92c == iVar2)) {
+      return puVar4;
+    }
+    DAT_84d7e934 = &DAT_84d7d118;
+    InitializeMatchRules();
+    DAT_84d7e940 = &DAT_84d7cfc8;
+    PrivateMapRotation_ClearAll();
+  }
+  else {
+    if (iVar2 != 1) {
+      MyAssertHandler(0xffffffff8226cb00,0x9b,0,0xffffffff82000c0c,0xffffffff8226cb58);
+    }
+    puVar4 = &DAT_84d7e950;
+    if (((param_2 == 0) && (DAT_84d7e950 != 0)) &&
+       (iVar2 = Com_GetCurrentCoDPlayMode(), DAT_84d7e954 == iVar2)) {
+      return &DAT_84d7e950;
+    }
+    DAT_84d7e968 = 0;
+    DAT_84d7e95c = &DAT_84d7dd20;
+  }
+  puVar4[2] = 0;
+  puVar4[4] = 0;
+  puVar4[5] = 0;
+  puVar4[7] = 0;
+  iVar1 = DAT_8406efa0;
+  iVar2 = DAT_8406ef9c;
+  *(char *)(puVar4 + 8) = (char)*(undefined4 *)(DAT_8406efa0 + 0x10);
+  if (*(int *)(iVar2 + 0x10) < 5) {
+    *(char *)((int)puVar4 + 0x21) = (char)*(undefined4 *)(iVar2 + 0x10);
+    *(char *)((int)puVar4 + 0x22) = (char)*(undefined4 *)(iVar2 + 0x10);
+  }
+  else {
+    *(undefined1 *)((int)puVar4 + 0x21) = 4;
+    *(undefined1 *)((int)puVar4 + 0x22) = 4;
+  }
+  if (*(int *)(iVar1 + 0x10) == 1) {
+    *(undefined1 *)((int)puVar4 + 0x23) = 6;
+    *(undefined1 *)(puVar4 + 9) = 6;
+  }
+  else {
+    *(undefined1 *)((int)puVar4 + 0x23) = 0;
+    *(undefined1 *)(puVar4 + 9) = 0;
+  }
+  *(undefined1 *)((int)puVar4 + 0x25) = 0;
+  uVar3 = Com_GetCurrentCoDPlayMode();
+  puVar4[1] = uVar3;
+  *puVar4 = 1;
+  return puVar4;
 }
 
 
@@ -85,6 +140,19 @@ void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)
   
   dVar1 = cos(1.0471975803375244);
   DAT_84d7e978 = (float)dVar1;
+  return;
+}
+
+
+// 082B30680  GameStateInfo_ReInit  (bgame/bg_gamestateinfo.cpp:223)
+
+void GameStateInfo_ReInit(void)
+
+{
+  undefined8 uVar1;
+  
+  uVar1 = GameStateInfo_GetIndexForGamemode();
+  GameStateInfo_InitAndGetIndex(uVar1,1);
   return;
 }
 
@@ -120,7 +188,6 @@ undefined8 CL_ShouldRequestMatchRules(int param_1)
   int iVar1;
   
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8226cb00,0xf5,0,0xffffffff82000c0c,0xffffffff8206bc3c);
   }
   if ((*(char *)(DAT_8303f77c + 0x10) != '\0') &&
@@ -141,7 +208,6 @@ void CL_SetupConnectMatchRulesRequest(int param_1)
   undefined4 uVar2;
   
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8226cb00,0x105,0,0xffffffff82000c0c,0xffffffff8206bc3c);
   }
   iVar1 = CL_ShouldRequestMatchRules(param_1);
@@ -156,11 +222,27 @@ void CL_SetupConnectMatchRulesRequest(int param_1)
 
 // 082B307E0  CL_NeedsMatchRulesPackets  (bgame/bg_gamestateinfo.cpp:271)
 
-void CL_NeedsMatchRulesPackets(void)
+undefined8 CL_NeedsMatchRulesPackets(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar2;
+  undefined8 uVar1;
+  
+  iVar2 = FUN_82c7e52c();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff8226cb00,0x110,0,0xffffffff82000c0c,0xffffffff8206bc3c);
+  }
+  if (*(int *)(iVar2 + 0x515c8) == -1) {
+    uVar1 = 0;
+  }
+  else {
+    iVar2 = CL_ShouldRequestMatchRules(iVar2);
+    if (iVar2 == 0) {
+      MyAssertHandler(0xffffffff8226cb00,0x114,0,0xffffffff82000c0c,0xffffffff8226cb78);
+    }
+    uVar1 = 1;
+  }
+  return uVar1;
 }
 
 
@@ -241,8 +323,8 @@ CL_ReceiveGameStateInfoMessage(undefined8 param_1,undefined8 param_2,undefined8 
         uVar10 = MSG_ReadShort(param_3);
         if (0xbff < (int)(uVar5 & 0xffff) + (uVar10 & 0xffff)) {
           Com_PrintError(0x19,0xffffffff82079968);
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff8226cb00,0x177,0,0xffffffff82079968);
+          return 0xffffffffffffffff;
         }
         MSG_ReadData(param_3,(ulonglong)*(uint *)(iVar6 + 0xc) + (uVar5 & 0xffff),uVar10 & 0xffff);
       } while (piVar13[7] != piVar13[6] + piVar13[5]);
@@ -266,21 +348,20 @@ CL_ReceiveGameStateInfoMessage(undefined8 param_1,undefined8 param_2,undefined8 
         } while (uVar3 != 0);
       }
       *(uint *)(*(int *)(iVar6 + 0xc) + 0xc04) = ~uVar8;
-      if (*(int *)(*(int *)(iVar6 + 0xc) + 0xc04) == iVar7) {
-        uVar4 = BG_MatchRulesData_GetGameType();
-        uVar1 = BG_MatchRulesData_GetGameTypeFromIndex(uVar1);
-        iVar7 = I_strcmp(uVar1,uVar4);
-        if (iVar7 == 0) {
-          MatchRulesChanged(*(undefined4 *)(iVar6 + 0xc));
-          *puVar15 = 0xffffffff;
-          return 1;
-        }
-                    /* WARNING: Subroutine does not return */
+      if (*(int *)(*(int *)(iVar6 + 0xc) + 0xc04) != iVar7) {
+        Com_PrintError(0x19,0xffffffff8226cc20);
+        MyAssertHandler(0xffffffff8226cb00,0x188,0,0xffffffff8226cc20);
+        return 0xffffffffffffffff;
+      }
+      uVar4 = BG_MatchRulesData_GetGameType();
+      uVar1 = BG_MatchRulesData_GetGameTypeFromIndex(uVar1);
+      iVar7 = I_strcmp(uVar1,uVar4);
+      if (iVar7 != 0) {
         MyAssertHandler(0xffffffff8226cb00,0x18c,0,0xffffffff82000c0c,0xffffffff8226cba0);
       }
-      Com_PrintError(0x19,0xffffffff8226cc20);
-                    /* WARNING: Subroutine does not return */
-      MyAssertHandler(0xffffffff8226cb00,0x188,0,0xffffffff8226cc20);
+      MatchRulesChanged(*(undefined4 *)(iVar6 + 0xc));
+      *puVar15 = 0xffffffff;
+      return 1;
     }
   }
   else {
@@ -292,10 +373,77 @@ CL_ReceiveGameStateInfoMessage(undefined8 param_1,undefined8 param_2,undefined8 
 
 // 082B30C68  SV_SendGameStateInfoMessage  (bgame/bg_gamestateinfo.cpp:406)
 
-void SV_SendGameStateInfoMessage(void)
+void SV_SendGameStateInfoMessage(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  undefined8 uVar1;
+  undefined8 uVar2;
+  uint uVar4;
+  undefined8 uVar3;
+  int iVar5;
+  int iVar6;
+  int *piVar7;
+  undefined1 auStack_80 [16];
+  undefined1 auStack_70 [8];
+  undefined4 local_68;
+  uint local_5c;
+  
+  uVar1 = FUN_82c7e520();
+  LargeLocal__LargeLocal(auStack_80,0x10000);
+  uVar2 = LargeLocal__GetBuf(auStack_80);
+  uVar4 = MSG_ReadByte(param_3);
+  piVar7 = (int *)param_3;
+  if ((*piVar7 == 0) && (piVar7[7] == piVar7[6] + piVar7[5])) {
+    uVar3 = GameStateInfo_GetIndexForGamemode();
+    iVar5 = GameStateInfo_InitAndGetIndex(uVar3,0);
+    MSG_Init(auStack_70,uVar2,0x10000);
+    MSG_WriteString(auStack_70,0xffffffff820700a4);
+    MSG_WriteBool(auStack_70,*(int *)(iVar5 + 8) == 1);
+    MSG_WriteBool(auStack_70,*(int *)(iVar5 + 0x1c) == 1);
+    MSG_WriteByte(auStack_70,*(undefined1 *)(iVar5 + 0x20));
+    MSG_WriteByte(auStack_70,*(undefined1 *)(iVar5 + 0x21));
+    MSG_WriteByte(auStack_70,*(undefined1 *)(iVar5 + 0x22));
+    MSG_WriteByte(auStack_70,*(undefined1 *)(iVar5 + 0x23));
+    MSG_WriteByte(auStack_70,*(undefined1 *)(iVar5 + 0x24));
+    SV_AgentSetupAgentCount();
+    MSG_WriteByte(auStack_70,*(undefined1 *)(iVar5 + 0x25));
+    if (*(int *)(iVar5 + 8) == 0) {
+      if (0x20 < ((ulonglong)local_5c + 10 & 0xffffffff)) {
+        MyAssertHandler(0xffffffff8226cb00,0x1d4,0,0xffffffff8226ce20,(ulonglong)local_5c + 10,0x20)
+        ;
+      }
+      Com_Printf(0x19,0xffffffff8226cdec,uVar4,local_5c);
+    }
+    else {
+      iVar6 = PartyHost_GetMatchRulesSnapshotDeltaFromDefault();
+      if (iVar6 == 0) {
+        MyAssertHandler(0xffffffff8226cb00,0x1bf,0,0xffffffff82000c0c,0xffffffff820e61fc);
+      }
+      MSG_WriteLong(auStack_70,*(undefined4 *)(*(int *)(iVar5 + 0xc) + 0xc04));
+      uVar2 = BG_MatchRulesData_GetGameTypeIndex(*(undefined4 *)(iVar5 + 0xc));
+      MSG_WriteShort(auStack_70,uVar2);
+      MSG_WriteShort(auStack_70,*(undefined2 *)(iVar6 + 0xc));
+      MSG_WriteShort(auStack_70,uVar4);
+      if (0x20 < (int)local_5c) {
+        MyAssertHandler(0xffffffff8226cb00,0x1c6,0,0xffffffff8226cf08,local_5c,0x20);
+      }
+      if (uVar4 < *(ushort *)(iVar6 + 0xc)) {
+        iVar5 = uVar4 * 0x4d0 + iVar6;
+        if (0x4c9 < *(uint *)(iVar5 + 0x10)) {
+          MyAssertHandler(0xffffffff8226cb00,0x1ca,0,0xffffffff8226cec0,*(uint *)(iVar5 + 0x10),
+                          0x4c9);
+        }
+        MSG_WriteData(auStack_70,iVar5 + 0x14,*(undefined4 *)(iVar5 + 0x10));
+      }
+      Com_Printf(0x19,0xffffffff8226ce80,uVar4,*(undefined2 *)(iVar6 + 0xc),local_5c);
+    }
+    NET_OutOfBandData(2,uVar1,param_2,local_68,local_5c);
+    LargeLocal___LargeLocal(auStack_80);
+    return;
+  }
+  uVar1 = NET_AdrToString(uVar1,param_2);
+  Com_PrintError(0xf,0xffffffff8226cdac,uVar1);
+  LargeLocal___LargeLocal(auStack_80);
+  return;
 }
 

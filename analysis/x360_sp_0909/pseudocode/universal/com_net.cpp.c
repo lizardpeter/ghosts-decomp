@@ -36,7 +36,6 @@ void NetadrToSockadr(int *param_1,undefined4 *param_2)
   undefined2 uVar1;
   
   if ((*param_1 != 3) && (*param_1 != 4)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82191020,0x65,0,0xffffffff82000bdc,0xffffffff82191074);
   }
   *param_2 = 0;
@@ -67,7 +66,6 @@ void SockadrToNetadr(short *param_1,undefined4 *param_2)
 
 {
   if (*param_1 != 2) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82191020,0x73,0,0xffffffff82000bdc,0xffffffff821910a4);
   }
   if (*param_1 == 2) {
@@ -87,7 +85,6 @@ int NET_InAddrToString(byte *param_1,char *param_2)
   int iVar1;
   
   if (param_1 == (byte *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82191020,0x91,0,0xffffffff82000bdc,0xffffffff821910bc);
   }
   iVar1 = _snprintf(param_2,0x10,"%u.%u.%u.%u",(ulonglong)*param_1,(ulonglong)param_1[1],
@@ -104,7 +101,6 @@ void NET_InAddrPrint(ulonglong param_1)
   undefined1 auStack_20 [16];
   
   if ((param_1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82191020,0xa2,0,0xffffffff82000bdc,0xffffffff821910bc);
   }
   NET_InAddrToString(param_1,auStack_20);
@@ -147,7 +143,6 @@ void NET_InAddrIsLoopback(ulonglong param_1)
 
 {
   if ((param_1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82191020,0xb0,0,0xffffffff82000bdc,0xffffffff821910bc);
   }
   NET_CompareInAddrs(param_1,0xffffffff82bfdda0);
@@ -161,7 +156,6 @@ void NET_InAddrIsBroadcast(ulonglong param_1)
 
 {
   if ((param_1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82191020,0xb8,0,0xffffffff82000bdc,0xffffffff821910bc);
   }
   NET_CompareInAddrs(param_1,0xffffffff82bfdda4);
@@ -175,7 +169,6 @@ void NET_InAddrSetLoopback(ulonglong param_1)
 
 {
   if ((param_1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82191020,0xc0,0,0xffffffff82000bdc,0xffffffff821910bc);
   }
   Com_Memcpy(param_1,0xffffffff82bfdda0,4);
@@ -189,7 +182,6 @@ void NET_InAddrSetBroadcast(ulonglong param_1)
 
 {
   if ((param_1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82191020,199,0,0xffffffff82000bdc,0xffffffff821910bc);
   }
   Com_Memcpy(param_1,0xffffffff82bfdda4,4);
@@ -203,7 +195,6 @@ void NET_InAddrToIpAddr(ulonglong param_1,undefined8 param_2)
 
 {
   if ((param_1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82191020,0xce,0,0xffffffff82000bdc,0xffffffff821910dc);
   }
   Com_Memcpy(param_2,param_1,4);
@@ -217,7 +208,6 @@ void NET_IpAddrToInAddr(undefined8 param_1,ulonglong param_2)
 
 {
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82191020,0xd5,0,0xffffffff82000bdc,0xffffffff821910dc);
   }
   Com_Memcpy(param_2,param_1,4);
@@ -227,11 +217,28 @@ void NET_IpAddrToInAddr(undefined8 param_1,ulonglong param_2)
 
 // 08276B218  NET_CompareInAddrs  (universal/com_net.cpp:219)
 
-void NET_CompareInAddrs(void)
+bool NET_CompareInAddrs(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  byte *pbVar1;
+  byte *pbVar2;
+  longlong lVar3;
+  
+  pbVar1 = (byte *)FUN_82a8cfd8();
+  if (pbVar1 == (byte *)0x0) {
+    MyAssertHandler(0xffffffff82191020,0xdc,0,0xffffffff82000bdc,0xffffffff821913e4);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82191020,0xdd,0,0xffffffff82000bdc,0xffffffff821913d4);
+  }
+  pbVar2 = pbVar1 + 4;
+  do {
+    lVar3 = (ulonglong)*pbVar1 - (ulonglong)*(byte *)param_2;
+    if (lVar3 != 0) break;
+    pbVar1 = pbVar1 + 1;
+    param_2 = param_2 + 1;
+  } while (pbVar1 != pbVar2);
+  return (int)lVar3 == 0;
 }
 
 
@@ -391,13 +398,51 @@ undefined8 Sys_StringToSockaddr(char *param_1,undefined2 *param_2)
 }
 
 
-// 08276B000  GetChecksumPacket  (universal/com_net.cpp:561)
+// 08276B368  Sys_StringToAdr  (universal/com_net.cpp:468)
 
-void GetChecksumPacket(void)
+undefined8 Sys_StringToAdr(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  undefined8 uVar1;
+  undefined1 auStack_90 [128];
+  
+  uVar1 = Sys_StringToSockaddr(param_1,auStack_90);
+  if ((int)uVar1 == 0) {
+    return uVar1;
+  }
+  SockadrToNetadr(auStack_90,param_2);
+  return 1;
+}
+
+
+// 08276AFC0  Sys_InitChecksumSocket  (universal/com_net.cpp:554)
+
+longlong Sys_InitChecksumSocket(undefined8 param_1)
+
+{
+  longlong lVar1;
+  longlong lVar2;
+  
+  lVar1 = NET_IPSocket(param_1,0x3ed,0x11);
+  lVar2 = -lVar1 + -1;
+  DAT_82bfdda8 = (int)lVar1;
+  return lVar2 + (-(ulonglong)(lVar2 == 0) - (-lVar1 + -2));
+}
+
+
+// 08276B000  GetChecksumPacket  (universal/com_net.cpp:561)
+
+void GetChecksumPacket(undefined8 param_1,undefined8 param_2,undefined8 param_3)
+
+{
+  undefined8 uVar1;
+  
+  uVar1 = FUN_82a8cfd8();
+  if (DAT_82bfdda8 == -1) {
+    MyAssertHandler(0xffffffff82191020,0x234,0,0xffffffff82000bdc,0xffffffff821913b0);
+  }
+  NET_GetPacketFromSocket(DAT_82bfdda8,uVar1,param_2,param_3);
+  return;
 }
 
 
@@ -406,36 +451,52 @@ void GetChecksumPacket(void)
 undefined8 Sys_GetChecksumPacket(undefined8 param_1,int param_2)
 
 {
-  undefined8 uVar1;
-  undefined8 uVar2;
+  undefined4 uVar1;
+  undefined4 uVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
   undefined1 auStack_c0 [192];
   
-  uVar1 = FUN_82a8cfcc();
+  uVar3 = FUN_82a8cfcc();
   if (*(int *)(param_2 + 8) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82191020,0x241,0,0xffffffff82000bdc,0xffffffff820a79d4);
   }
+  uVar1 = *(undefined4 *)(param_2 + 8);
+  uVar2 = *(undefined4 *)(param_2 + 0xc);
   if (DAT_82bfdda8 == -1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82191020,0x234,0,0xffffffff82000bdc,0xffffffff821913b0);
   }
-  uVar2 = NET_GetPacketFromSocket
-                    (DAT_82bfdda8,*(undefined4 *)(param_2 + 8),*(undefined4 *)(param_2 + 0xc),
-                     auStack_c0);
-  if (0 < (int)uVar2) {
-    *(int *)(param_2 + 0x10) = (int)uVar2;
-    SockadrToNetadr(auStack_c0,uVar1);
+  uVar4 = NET_GetPacketFromSocket(DAT_82bfdda8,uVar1,uVar2,auStack_c0);
+  if (0 < (int)uVar4) {
+    *(int *)(param_2 + 0x10) = (int)uVar4;
+    SockadrToNetadr(auStack_c0,uVar3);
   }
-  return uVar2;
+  return uVar4;
 }
 
 
 // 08276B128  Sys_SendChecksumString  (universal/com_net.cpp:594)
 
-void Sys_SendChecksumString(void)
+void Sys_SendChecksumString(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined8 uVar1;
+  undefined1 auStack_1c0 [8];
+  undefined4 local_1b8;
+  undefined4 local_1b0;
+  undefined1 auStack_1a0 [128];
+  undefined1 auStack_120 [288];
+  
+  uVar1 = FUN_82a8cfdc();
+  if (DAT_82bfdda8 == -1) {
+    MyAssertHandler(0xffffffff82191020,599,0,0xffffffff82000bdc,0xffffffff821913b0);
+  }
+  *(undefined2 *)((int)param_2 + 8) = 0x3ed;
+  NetadrToSockadr(param_2,auStack_1a0);
+  MSG_Init(auStack_1c0,auStack_120,0x100);
+  MSG_WriteLong(auStack_1c0,0xffffffffffffffff);
+  MSG_WriteString(auStack_1c0,uVar1);
+  NET_SendPacketToSocket(DAT_82bfdda8,local_1b8,local_1b0,auStack_1a0);
+  return;
 }
 

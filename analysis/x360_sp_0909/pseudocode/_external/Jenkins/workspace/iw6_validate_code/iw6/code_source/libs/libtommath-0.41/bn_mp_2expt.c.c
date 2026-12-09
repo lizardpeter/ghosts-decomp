@@ -2,10 +2,21 @@
 
 // 082A868F0  mp_2expt  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtommath-0.41/bn_mp_2expt.c:25)
 
-void mp_2expt(void)
+void mp_2expt(undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  undefined4 *puVar1;
+  int iVar2;
+  longlong lVar3;
+  
+  puVar1 = (undefined4 *)FUN_82a8cfd8();
+  mp_zero();
+  lVar3 = (longlong)(param_2 / 0x1c) + 1;
+  iVar2 = mp_grow(puVar1,lVar3);
+  if (iVar2 == 0) {
+    *puVar1 = (int)lVar3;
+    *(int *)((param_2 / 0x1c) * 4 + puVar1[3]) = 1 << (param_2 % 0x1c & 0x3fU);
+  }
+  return;
 }
 

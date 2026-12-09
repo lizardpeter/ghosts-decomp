@@ -96,31 +96,78 @@ undefined4 * MemoryHashInfo__RequestHash(void)
 
 // 082A502F0  MemoryHashInfo::OpenAsCRC32  (online/memory_hash.cpp:247)
 
-void MemoryHashInfo__OpenAsCRC32(void)
+undefined8
+MemoryHashInfo__OpenAsCRC32(undefined8 param_1,int param_2,int param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined8 uVar1;
+  int *piVar2;
+  
+  piVar2 = (int *)FUN_82c7e528();
+  if (*piVar2 != 0) {
+    MyAssertHandler(0xffffffff8223f868,0xf9,0,0xffffffff82000c0c,0xffffffff8223f8bc);
+  }
+  uVar1 = TBLr;
+  piVar2[1] = param_2;
+  piVar2[7] = 0;
+  piVar2[6] = (int)uVar1;
+  *piVar2 = 1;
+  piVar2[3] = 0;
+  piVar2[2] = param_3;
+  piVar2[4] = 0x2000;
+  *(undefined8 *)(piVar2 + 8) = param_4;
+  return 1;
 }
 
 
 // 082A50378  MemoryHashInfo::OpenAsCRC32Split  (online/memory_hash.cpp:272)
 
-void MemoryHashInfo__OpenAsCRC32Split(void)
+undefined8
+MemoryHashInfo__OpenAsCRC32Split(undefined8 param_1,int param_2,int param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined8 uVar1;
+  int *piVar2;
+  
+  piVar2 = (int *)FUN_82c7e528();
+  if (*piVar2 != 0) {
+    MyAssertHandler(0xffffffff8223f868,0x112,0,0xffffffff82000c0c,0xffffffff8223f8bc);
+  }
+  uVar1 = TBLr;
+  piVar2[1] = param_2;
+  piVar2[7] = 0;
+  piVar2[6] = (int)uVar1;
+  *piVar2 = 5;
+  piVar2[3] = 0;
+  piVar2[2] = param_3;
+  piVar2[4] = 0x2000;
+  *(undefined8 *)(piVar2 + 8) = param_4;
+  return 1;
 }
 
 
 // 082A50400  MemoryHashInfo::OpenAsMD4  (online/memory_hash.cpp:297)
 
-void MemoryHashInfo__OpenAsMD4(void)
+undefined8 MemoryHashInfo__OpenAsMD4(undefined8 param_1,int param_2,int param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined8 uVar1;
+  int *piVar2;
+  
+  piVar2 = (int *)FUN_82c7e528();
+  if (*piVar2 != 0) {
+    MyAssertHandler(0xffffffff8223f868,299,0,0xffffffff82000c0c,0xffffffff8223f8bc);
+  }
+  uVar1 = TBLr;
+  piVar2[1] = param_2;
+  piVar2[7] = 0;
+  piVar2[6] = (int)uVar1;
+  *piVar2 = 2;
+  piVar2[3] = 0;
+  piVar2[2] = param_3;
+  piVar2[4] = 0x800;
+  *(undefined8 *)(piVar2 + 8) = param_4;
+  return 1;
 }
 
 
@@ -130,9 +177,9 @@ undefined8
 MemoryHashInfo__OpenAsSHATomCrypt(undefined8 param_1,int param_2,int param_3,undefined8 param_4)
 
 {
-  undefined8 uVar1;
   int *piVar2;
   int iVar3;
+  undefined8 uVar1;
   undefined8 in_stack_00000028;
   
   piVar2 = (int *)FUN_82c7e51c();
@@ -140,15 +187,13 @@ MemoryHashInfo__OpenAsSHATomCrypt(undefined8 param_1,int param_2,int param_3,und
   if (DAT_82e04840 < 0) {
     DAT_82e04840 = register_hash(0xffffffff822ba698);
     if (DAT_82e04840 < 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff8223f868,0x149,0,0xffffffff82000c0c,0xffffffff8223f8f0);
     }
   }
-  iVar3 = DAT_82e04840;
   if (*piVar2 != 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8223f868,0x14d,0,0xffffffff82000c0c,0xffffffff8223f8bc);
   }
+  iVar3 = DAT_82e04840;
   uVar1 = TBLr;
   piVar2[1] = param_2;
   piVar2[2] = param_3;
@@ -162,20 +207,44 @@ MemoryHashInfo__OpenAsSHATomCrypt(undefined8 param_1,int param_2,int param_3,und
   if ((iVar3 == 0) &&
      (iVar3 = (**(code **)(&DAT_84db22e8 + DAT_82e04840 * 0x68))(piVar2 + 10,&stack0x00000028,8),
      iVar3 == 0)) {
-    return 1;
+    uVar1 = 1;
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff8223f868,0x162,0,0xffffffff82000c0c,0xffffffff8223f8dc);
+  else {
+    MyAssertHandler(0xffffffff8223f868,0x162,0,0xffffffff82000c0c,0xffffffff8223f8dc);
+    uVar1 = 0;
+    *piVar2 = 0;
+  }
+  return uVar1;
 }
 
 
 // 082A505F0  MemoryHashInfo::OpenAs8WayProbe  (online/memory_hash.cpp:369)
 
-void MemoryHashInfo__OpenAs8WayProbe(void)
+undefined8
+MemoryHashInfo__OpenAs8WayProbe(undefined8 param_1,int param_2,uint param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined8 uVar1;
+  int *piVar2;
+  
+  piVar2 = (int *)FUN_82c7e528();
+  if (*piVar2 != 0) {
+    MyAssertHandler(0xffffffff8223f868,0x173,0,0xffffffff82000c0c,0xffffffff8223f8bc);
+  }
+  uVar1 = TBLr;
+  piVar2[1] = param_2;
+  piVar2[7] = 0;
+  piVar2[6] = (int)uVar1;
+  *piVar2 = 4;
+  piVar2[3] = 0;
+  piVar2[2] = param_3 >> 3;
+  piVar2[4] = 0x2000;
+  *(undefined8 *)(piVar2 + 8) = param_4;
+  *(undefined8 *)(piVar2 + 10) = param_4;
+  piVar2[0xc] = 0;
+  piVar2[0xd] = 0;
+  piVar2[5] = 0;
+  return 1;
 }
 
 
@@ -186,10 +255,10 @@ longlong MemoryHashInfo__Continue(void)
 {
   int iVar1;
   uint uVar2;
-  int *piVar6;
   undefined8 uVar3;
-  int iVar7;
+  int *piVar6;
   undefined8 uVar4;
+  int iVar7;
   longlong lVar5;
   byte *pbVar8;
   ulonglong uVar9;
@@ -198,118 +267,116 @@ longlong MemoryHashInfo__Continue(void)
   
   piVar6 = (int *)FUN_82c7e51c();
   if (*piVar6 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8223f868,0x195,0,0xffffffff82000c0c,0xffffffff8223f960);
   }
-  uVar4 = TBLr;
+  uVar3 = TBLr;
   if ((uint)piVar6[3] < (uint)piVar6[2]) {
     iVar11 = piVar6[2] - piVar6[3];
     if (piVar6[4] <= iVar11) {
       iVar11 = piVar6[4];
     }
     if (iVar11 == 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff8223f868,0x19f,0,0xffffffff82000c0c,0xffffffff8223f958);
     }
     iVar7 = *piVar6;
     iVar1 = piVar6[3];
     iVar10 = iVar1 + piVar6[1];
-    if (4 < iVar7 - 1U) {
-      uVar4 = va(0xffffffff8223f90c);
-                    /* WARNING: Subroutine does not return */
-      MyAssertHandler(0xffffffff8223f868,0x1de,0,uVar4);
-    }
-    if (iVar7 == 2) {
-      uVar9 = ~(*(ulonglong *)(piVar6 + 8) & 0xffffffff);
-      if (iVar11 != 0) {
-        pbVar8 = (byte *)(iVar10 + -1);
-        iVar7 = iVar11;
-        do {
-          pbVar8 = pbVar8 + 1;
-          uVar9 = (ulonglong)
-                  *(uint *)(&DAT_82e03df8 + (int)((uVar9 & 0xff ^ (ulonglong)*pbVar8) << 2)) ^
-                  (uVar9 & 0xffffffff) >> 8;
-          iVar7 = iVar7 + -1;
-        } while (iVar7 != 0);
+    if (iVar7 - 1U < 5) {
+      if (iVar7 == 2) {
+        uVar9 = ~(*(ulonglong *)(piVar6 + 8) & 0xffffffff);
+        if (iVar11 != 0) {
+          pbVar8 = (byte *)(iVar10 + -1);
+          iVar7 = iVar11;
+          do {
+            pbVar8 = pbVar8 + 1;
+            uVar9 = (ulonglong)
+                    *(uint *)(&DAT_82e03df8 + (int)((uVar9 & 0xff ^ (ulonglong)*pbVar8) << 2)) ^
+                    (uVar9 & 0xffffffff) >> 8;
+            iVar7 = iVar7 + -1;
+          } while (iVar7 != 0);
+        }
+        piVar6[3] = iVar1 + iVar11;
+        *(ulonglong *)(piVar6 + 8) = ~uVar9 & 0xffffffff;
       }
-      piVar6[3] = iVar1 + iVar11;
-      *(ulonglong *)(piVar6 + 8) = ~uVar9 & 0xffffffff;
-    }
-    else if (iVar7 == 3) {
-      if (DAT_82e04840 < 0) {
-                    /* WARNING: Subroutine does not return */
-        MyAssertHandler(0xffffffff8223f868,0x1b9,0,0xffffffff82000c0c,0xffffffff8223f8f0);
+      else if (iVar7 == 3) {
+        if (DAT_82e04840 < 0) {
+          MyAssertHandler(0xffffffff8223f868,0x1b9,0,0xffffffff82000c0c,0xffffffff8223f8f0);
+        }
+        iVar7 = (**(code **)(&DAT_84db22e8 + DAT_82e04840 * 0x68))(piVar6 + 10,iVar10,iVar11);
+        if (iVar7 != 0) {
+          MyAssertHandler(0xffffffff8223f868,0x1be,0,0xffffffff82000c0c,0xffffffff8223f920);
+          goto LAB_82a508b0;
+        }
+        piVar6[3] = iVar11 + piVar6[3];
       }
-      iVar7 = (**(code **)(&DAT_84db22e8 + DAT_82e04840 * 0x68))(piVar6 + 10,iVar10,iVar11);
-      if (iVar7 != 0) {
-                    /* WARNING: Subroutine does not return */
-        MyAssertHandler(0xffffffff8223f868,0x1be,0,0xffffffff82000c0c,0xffffffff8223f920);
-      }
-      piVar6[3] = iVar11 + piVar6[3];
-    }
-    else if (iVar7 == 4) {
-      uVar9 = *(ulonglong *)(piVar6 + 8) & 0xffffffff;
-      if (iVar11 != 0) {
-        pbVar8 = (byte *)(iVar10 + -1);
-        iVar7 = iVar11;
-        do {
-          pbVar8 = pbVar8 + 1;
-          uVar9 = (ulonglong)
-                  *(uint *)(&DAT_8223f468 + (int)((uVar9 & 0xff ^ (ulonglong)*pbVar8) << 2)) ^
-                  uVar9 >> 8;
-          iVar7 = iVar7 + -1;
-        } while (iVar7 != 0);
-      }
-      piVar6[3] = iVar1 + iVar11;
-      *(ulonglong *)(piVar6 + 8) = uVar9;
-      if ((uint)piVar6[2] < (uint)(iVar1 + iVar11)) {
-                    /* WARNING: Subroutine does not return */
-        MyAssertHandler(0xffffffff8223f868,0x1ca,0,0xffffffff82000c0c,0xffffffff8223f938);
-      }
-      if (piVar6[3] == piVar6[2]) {
-        uVar9 = *(ulonglong *)(piVar6 + 8);
-        uVar2 = piVar6[5];
-        *(ulonglong *)(piVar6 + 0xc) =
-             (uVar9 >> 0x18 & 0xff ^ uVar9 >> 0x10 & 0xff ^ uVar9 >> 8 & 0xff ^ uVar9 & 0xff) <<
-             (((ulonglong)uVar2 & 0xf) << 3) | *(ulonglong *)(piVar6 + 0xc);
-        if ((ulonglong)uVar2 < 7) {
-          piVar6[5] = uVar2 + 1;
-          piVar6[3] = 0;
-          piVar6[1] = piVar6[2] + piVar6[1];
-          *(undefined8 *)(piVar6 + 8) = *(undefined8 *)(piVar6 + 10);
+      else if (iVar7 == 4) {
+        uVar9 = *(ulonglong *)(piVar6 + 8) & 0xffffffff;
+        if (iVar11 != 0) {
+          pbVar8 = (byte *)(iVar10 + -1);
+          iVar7 = iVar11;
+          do {
+            pbVar8 = pbVar8 + 1;
+            uVar9 = (ulonglong)
+                    *(uint *)(&DAT_8223f468 + (int)((uVar9 & 0xff ^ (ulonglong)*pbVar8) << 2)) ^
+                    uVar9 >> 8;
+            iVar7 = iVar7 + -1;
+          } while (iVar7 != 0);
+        }
+        piVar6[3] = iVar1 + iVar11;
+        *(ulonglong *)(piVar6 + 8) = uVar9;
+        if ((uint)piVar6[2] < (uint)(iVar1 + iVar11)) {
+          MyAssertHandler(0xffffffff8223f868,0x1ca,0,0xffffffff82000c0c,0xffffffff8223f938);
+        }
+        if (piVar6[3] == piVar6[2]) {
+          uVar9 = *(ulonglong *)(piVar6 + 8);
+          uVar2 = piVar6[5];
+          *(ulonglong *)(piVar6 + 0xc) =
+               (uVar9 >> 0x18 & 0xff ^ uVar9 >> 0x10 & 0xff ^ uVar9 >> 8 & 0xff ^ uVar9 & 0xff) <<
+               (((ulonglong)uVar2 & 0xf) << 3) | *(ulonglong *)(piVar6 + 0xc);
+          if ((ulonglong)uVar2 < 7) {
+            piVar6[5] = uVar2 + 1;
+            piVar6[3] = 0;
+            piVar6[1] = piVar6[2] + piVar6[1];
+            *(undefined8 *)(piVar6 + 8) = *(undefined8 *)(piVar6 + 10);
+          }
         }
       }
-    }
-    else if (iVar7 == 1) {
-      uVar9 = *(ulonglong *)(piVar6 + 8) & 0xffffffff;
-      if (iVar11 != 0) {
-        pbVar8 = (byte *)(iVar10 + -1);
-        iVar7 = iVar11;
-        do {
-          pbVar8 = pbVar8 + 1;
-          uVar9 = (ulonglong)
-                  *(uint *)(&DAT_8223f468 + (int)((uVar9 & 0xff ^ (ulonglong)*pbVar8) << 2)) ^
-                  uVar9 >> 8;
-          iVar7 = iVar7 + -1;
-        } while (iVar7 != 0);
+      else if (iVar7 == 1) {
+        uVar9 = *(ulonglong *)(piVar6 + 8) & 0xffffffff;
+        if (iVar11 != 0) {
+          pbVar8 = (byte *)(iVar10 + -1);
+          iVar7 = iVar11;
+          do {
+            pbVar8 = pbVar8 + 1;
+            uVar9 = (ulonglong)
+                    *(uint *)(&DAT_8223f468 + (int)((uVar9 & 0xff ^ (ulonglong)*pbVar8) << 2)) ^
+                    uVar9 >> 8;
+            iVar7 = iVar7 + -1;
+          } while (iVar7 != 0);
+        }
+        *(ulonglong *)(piVar6 + 8) = uVar9;
+        piVar6[3] = iVar1 + iVar11;
       }
-      *(ulonglong *)(piVar6 + 8) = uVar9;
-      piVar6[3] = iVar1 + iVar11;
+      else {
+        uVar4 = MemoryHash_GenerateCRC32ChecksumSplitDual(iVar10,iVar11,*(undefined8 *)(piVar6 + 8))
+        ;
+        *(undefined8 *)(piVar6 + 8) = uVar4;
+        piVar6[3] = iVar1 + iVar11;
+      }
     }
     else {
-      uVar3 = MemoryHash_GenerateCRC32ChecksumSplitDual(iVar10,iVar11,*(undefined8 *)(piVar6 + 8));
-      *(undefined8 *)(piVar6 + 8) = uVar3;
-      piVar6[3] = iVar1 + iVar11;
+      uVar4 = va(0xffffffff8223f90c);
+      MyAssertHandler(0xffffffff8223f868,0x1de,0,uVar4);
     }
-    uVar3 = TBLr;
-    piVar6[7] = (piVar6[7] - (int)uVar4) + (int)uVar3;
+    uVar4 = TBLr;
+    piVar6[7] = (piVar6[7] - (int)uVar3) + (int)uVar4;
     if ((uint)piVar6[2] < (uint)piVar6[3]) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff8223f868,0x1e5,0,0xffffffff82000c0c,0xffffffff8223f938);
     }
     lVar5 = -((ulonglong)((uint)piVar6[3] < (uint)piVar6[2]) - 1);
   }
   else {
+LAB_82a508b0:
     lVar5 = 1;
   }
   return lVar5;
@@ -329,10 +396,50 @@ undefined8 MemoryHashInfo__Cancel(undefined4 *param_1)
 
 // 082A50A50  MemoryHashInfo::Complete  (online/memory_hash.cpp:510)
 
-void MemoryHashInfo__Complete(void)
+void MemoryHashInfo__Complete(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  undefined8 uVar1;
+  undefined8 uVar2;
+  int *piVar3;
+  int iVar4;
+  undefined1 auStack_50 [80];
+  
+  piVar3 = (int *)FUN_82c7e520();
+  if (*piVar3 == 0) {
+    MyAssertHandler(0xffffffff8223f868,0x204,0,0xffffffff82000c0c,0xffffffff8223f960);
+  }
+  uVar1 = TBLr;
+  iVar4 = *piVar3;
+  if (4 < iVar4 - 1U) goto LAB_82a50bb4;
+  if (iVar4 != 2) {
+    if (iVar4 == 3) {
+      if (*(int *)(&DAT_84db2298 + DAT_82e04840 * 0x68) != 0x14) {
+        MyAssertHandler(0xffffffff8223f868,0x216,0,0xffffffff82000c0c,0xffffffff8223f980);
+      }
+      Com_Memset(auStack_50,0,0x14);
+      if (DAT_82e04840 < 0) {
+        MyAssertHandler(0xffffffff8223f868,0x21a,0,0xffffffff82000c0c,0xffffffff8223f8f0);
+      }
+      iVar4 = (**(code **)(&DAT_84db22ec + DAT_82e04840 * 0x68))(piVar3 + 10,auStack_50);
+      if (iVar4 == 0) {
+        Com_Memcpy(param_2,auStack_50,8);
+      }
+      else {
+        MyAssertHandler(0xffffffff8223f868,0x222,0,0xffffffff82000c0c,0xffffffff8223f920);
+      }
+      goto LAB_82a50bb4;
+    }
+    if (iVar4 == 4) {
+      *(undefined8 *)param_2 = *(undefined8 *)(piVar3 + 0xc);
+      goto LAB_82a50bb4;
+    }
+  }
+  *(undefined8 *)param_2 = *(undefined8 *)(piVar3 + 8);
+LAB_82a50bb4:
+  uVar2 = TBLr;
+  *piVar3 = 0;
+  piVar3[7] = (piVar3[7] - (int)uVar1) + (int)uVar2;
+  return;
 }
 

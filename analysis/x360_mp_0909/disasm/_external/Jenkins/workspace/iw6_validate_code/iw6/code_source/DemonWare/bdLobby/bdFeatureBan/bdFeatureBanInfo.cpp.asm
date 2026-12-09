@@ -29,6 +29,31 @@
 ; 082C6DB18  bdFeatureBanInfo::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdFeatureBan/bdFeatureBanInfo.cpp:23)
   082C6DB18  7D8802A6             mfspr r12,LR
   082C6DB1C  48010A11             bl 0x82c7e52c
+  082C6DB20  3BE1FF90             subi r31,r1,0x70
+  082C6DB24  9421FF90             stwu r1,-0x70(r1)
+  082C6DB28  7C7E1B78             or r30,r3,r3
+  082C6DB2C  909F008C             stw r4,0x8c(r31)
+  082C6DB30  7C9D2378             or r29,r4,r4
+  082C6DB34  38830008             addi r4,r3,0x8
+  082C6DB38  807D0000             lwz r3,0x0(r29)
+  082C6DB3C  4BFE035D             bl 0x82c4de98
+  082C6DB40  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082C6DB44  4182001C             beq 0x82c6db60
+  082C6DB48  389E0010             addi r4,r30,0x10
+  082C6DB4C  807D0000             lwz r3,0x0(r29)
+  082C6DB50  4BFE0279             bl 0x82c4ddc8
+  082C6DB54  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082C6DB58  39600001             li r11,0x1
+  082C6DB5C  40820008             bne 0x82c6db64
+LAB_82c6db60:
+  082C6DB60  39600000             li r11,0x0
+LAB_82c6db64:
+  082C6DB64  557E063E             rlwinm r30,r11,0x0,0x18,0x1f
+  082C6DB68  7FA3EB78             or r3,r29,r29
+  082C6DB6C  4B6E2FCD             bl 0x82350b38
+  082C6DB70  7FC3F378             or r3,r30,r30
+  082C6DB74  383F0070             addi r1,r31,0x70
+  082C6DB78  48010A04             b 0x82c7e57c
 
 ; 082C6DAB0  bdFeatureBanInfo::sizeOf  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdFeatureBan/bdFeatureBanInfo.cpp:30)
   082C6DAB0  38600018             li r3,0x18

@@ -38,11 +38,27 @@ void R_EndSparkMeshVerts(void)
 
 // 082AC3AA0  R_ReserveSparkMeshVerts  (gfx_d3d/r_sparksurf.cpp:55)
 
-void R_ReserveSparkMeshVerts(void)
+bool R_ReserveSparkMeshVerts(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  undefined8 uVar1;
+  char cVar2;
+  ulonglong uVar3;
+  
+  uVar1 = FUN_82c7e524();
+  if (DAT_84d0e16c == 0) {
+    MyAssertHandler(0xffffffff8225efc8,0x38,0,0xffffffff82000c0c,0xffffffff8225efb0);
+  }
+  uVar3 = (ulonglong)DAT_84b4ba34;
+  if (uVar3 == 0) {
+    MyAssertHandler(0xffffffff8225efc8,0x39,0,0xffffffff82000c0c,0xffffffff822427bc);
+    uVar3 = (ulonglong)DAT_84b4ba34;
+  }
+  cVar2 = R_ReserveMeshVerts(uVar3 + 0x1750,uVar1,param_2);
+  if (cVar2 == '\0') {
+    R_WarnOncePerFrame(0x30);
+  }
+  return cVar2 != '\0';
 }
 
 
@@ -51,8 +67,20 @@ void R_ReserveSparkMeshVerts(void)
 void R_GetSparkMeshVerts(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined8 uVar1;
+  ulonglong uVar2;
+  
+  uVar1 = FUN_82c7e528();
+  if (DAT_84d0e16c == 0) {
+    MyAssertHandler(0xffffffff8225efc8,0x46,0,0xffffffff82000c0c,0xffffffff8225efb0);
+  }
+  uVar2 = (ulonglong)DAT_84b4ba34;
+  if (uVar2 == 0) {
+    MyAssertHandler(0xffffffff8225efc8,0x47,0,0xffffffff82000c0c,0xffffffff822427bc);
+    uVar2 = (ulonglong)DAT_84b4ba34;
+  }
+  R_GetMeshVerts(uVar2 + 0x1750,uVar1);
+  return;
 }
 
 
@@ -68,8 +96,8 @@ void R_AddSparkSurf(undefined8 param_1,undefined4 param_2,ulonglong param_3,unde
   undefined4 *puVar4;
   undefined4 *puVar5;
   char cVar6;
-  longlong lVar7;
-  uint *puVar8;
+  uint *puVar7;
+  ulonglong uVar8;
   ulonglong uVar9;
   char in_RESERVE;
   byte in_cr0;
@@ -77,62 +105,97 @@ void R_AddSparkSurf(undefined8 param_1,undefined4 param_2,ulonglong param_3,unde
   FUN_82c7e518();
   puVar4 = (undefined4 *)Material_FromHandle();
   if ((param_3 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8225efc8,0x54,0,0xffffffff82000c0c,0xffffffff82242b84);
   }
-  if (DAT_84d0e16c != 0) {
-    puVar5 = (undefined4 *)R_GetSortedMaterial(*(ulonglong *)(puVar4 + 4) >> 0x1d & 0xfff);
-    if (puVar5 != puVar4) {
-                    /* WARNING: Subroutine does not return */
-      MyAssertHandler(0xffffffff8225efc8,0x56,0,0xffffffff82000c0c,0xffffffff82242b28);
+  if (DAT_84d0e16c == 0) {
+    MyAssertHandler(0xffffffff8225efc8,0x55,0,0xffffffff82000c0c,0xffffffff8225efb0);
+  }
+  puVar5 = (undefined4 *)R_GetSortedMaterial(*(ulonglong *)(puVar4 + 4) >> 0x1d & 0xfff);
+  if (puVar5 != puVar4) {
+    MyAssertHandler(0xffffffff8225efc8,0x56,0,0xffffffff82000c0c,0xffffffff82242b28);
+  }
+  cVar6 = Material_HasTechnique(puVar4,DAT_84a7ce00);
+  if ((cVar6 == '\0') || ((*(byte *)(puVar4 + 1) & 2) != 0)) {
+    if (DAT_84a7d810 == 0) {
+      MyAssertHandler(0xffffffff8225efc8,0x5b,0,0xffffffff82000c0c,0xffffffff82242ae8);
     }
-    cVar6 = Material_HasTechnique(puVar4,DAT_84a7ce00);
-    if ((cVar6 == '\0') || ((*(byte *)(puVar4 + 1) & 2) != 0)) {
-      if (DAT_84a7d810 == 0) {
-                    /* WARNING: Subroutine does not return */
-        MyAssertHandler(0xffffffff8225efc8,0x5b,0,0xffffffff82000c0c,0xffffffff82242ae8);
+    if (*(char *)(DAT_84a7d810 + 0x10) == '\0') {
+      R_WarnOncePerFrame(0x1d,*puVar4,0xffffffff8225f01c);
+    }
+  }
+  else {
+    uVar9 = (ulonglong)DAT_84b4ba34;
+    if (uVar9 == 0) {
+      MyAssertHandler(0xffffffff8225efc8,100,0,0xffffffff82000c0c,0xffffffff822427bc);
+      uVar9 = (ulonglong)DAT_84b4ba34;
+    }
+    do {
+      puVar7 = (uint *)(uVar9 + 0x180c);
+      uVar1 = *puVar7;
+      uVar8 = (ulonglong)uVar1;
+      if (in_RESERVE != '\0') {
+        uVar2 = storeWordConditionalIndexed(uVar8 + 1,0,uVar9 + 0x180c);
+        *puVar7 = uVar2;
+        in_cr0 = 2;
       }
-      if (*(char *)(DAT_84a7d810 + 0x10) == '\0') {
-        R_WarnOncePerFrame(0x1d,*puVar4,0xffffffff8225f01c);
+    } while (!(bool)(in_cr0 >> 1 & 1));
+    if (uVar8 < 0x40) {
+      iVar3 = uVar1 * 0x50 + DAT_84b4ba34;
+      *(int *)(iVar3 + 0x6b000) = (int)((param_3 & 0xffffffff) / 3);
+      *(undefined4 *)(iVar3 + 0x6b004) = param_2;
+      *(undefined4 *)(iVar3 + 0x6b008) = param_4;
+      memcpy((void *)(iVar3 + 0x6b010),param_5,0x40);
+      *(ushort *)(&DAT_84cd5400 + uVar1 * 4) = (ushort)(*(ulonglong *)(puVar4 + 4) >> 0x1d) & 0xfff;
+      if (uVar8 != ((ulonglong)uVar1 & 0xffff)) {
+        truncate_cast_assert(uVar8);
       }
+      *(short *)(&DAT_84cd5402 + uVar1 * 4) = (short)uVar1;
     }
     else {
-      if ((ulonglong)DAT_84b4ba34 == 0) {
-                    /* WARNING: Subroutine does not return */
-        MyAssertHandler(0xffffffff8225efc8,100,0,0xffffffff82000c0c,0xffffffff822427bc);
-      }
-      lVar7 = (ulonglong)DAT_84b4ba34 + 0x180c;
-      do {
-        puVar8 = (uint *)lVar7;
-        uVar1 = *puVar8;
-        uVar9 = (ulonglong)uVar1;
-        if (in_RESERVE != '\0') {
-          uVar2 = storeWordConditionalIndexed(uVar9 + 1,0,lVar7);
-          *puVar8 = uVar2;
-          in_cr0 = 2;
-        }
-      } while (!(bool)(in_cr0 >> 1 & 1));
-      if (uVar9 < 0x40) {
-        iVar3 = uVar1 * 0x50 + DAT_84b4ba34;
-        *(int *)(iVar3 + 0x6b000) = (int)((param_3 & 0xffffffff) / 3);
-        *(undefined4 *)(iVar3 + 0x6b004) = param_2;
-        *(undefined4 *)(iVar3 + 0x6b008) = param_4;
-        memcpy((void *)(iVar3 + 0x6b010),param_5,0x40);
-        *(ushort *)(&DAT_84cd5400 + uVar1 * 4) =
-             (ushort)(*(ulonglong *)(puVar4 + 4) >> 0x1d) & 0xfff;
-        if (uVar9 != ((ulonglong)uVar1 & 0xffff)) {
-          truncate_cast_assert(uVar9);
-        }
-        *(short *)(&DAT_84cd5402 + uVar1 * 4) = (short)uVar1;
-      }
-      else {
-        R_WarnOncePerFrame(0x1a);
-      }
+      R_WarnOncePerFrame(0x1a);
     }
-    return;
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff8225efc8,0x55,0,0xffffffff82000c0c,0xffffffff8225efb0);
+  return;
+}
+
+
+// 082AC3BF0  R_InsertSortSurfsInRange<GfxSortSparkSurfsInterface,GfxSparkSurf>  (gfx_d3d/r_sortsurfs.h:101)
+
+void R_InsertSortSurfsInRange<GfxSortSparkSurfsInterface,GfxSparkSurf>
+               (ushort *param_1,ulonglong param_2,uint param_3,uint param_4,int param_5,int param_6)
+
+{
+  undefined4 *puVar1;
+  int iVar2;
+  uint uVar3;
+  int iVar4;
+  undefined4 *puVar5;
+  
+  if ((param_2 & 0xffffffff) != 0) {
+    iVar2 = param_6 * 4 + param_5 + -4;
+    do {
+      uVar3 = (uint)*param_1;
+      if ((param_3 <= uVar3) && (uVar3 < param_4)) {
+        iVar4 = param_6;
+        if (param_6 != 0) {
+          puVar5 = (undefined4 *)(iVar2 + 8);
+          do {
+            if (*(ushort *)(puVar5 + -2) <= uVar3) break;
+            puVar1 = puVar5 + -2;
+            iVar4 = iVar4 + -1;
+            puVar5 = puVar5 + -1;
+            *puVar5 = *puVar1;
+          } while (iVar4 != 0);
+        }
+        param_6 = param_6 + 1;
+        iVar2 = iVar2 + 4;
+        *(undefined4 *)(iVar4 * 4 + param_5) = *(undefined4 *)param_1;
+      }
+      param_1 = param_1 + 2;
+      param_2 = param_2 - 1;
+    } while (param_2 != 0);
+  }
+  return;
 }
 
 
@@ -162,20 +225,65 @@ int R_CopySortSurfsInRange<GfxSortSparkSurfsInterface,GfxSparkSurf>
 
 // 082AC3F10  R_EmitSparkSurfs  (gfx_d3d/r_sparksurf.cpp:137)
 
-void R_EmitSparkSurfs(void)
+void R_EmitSparkSurfs(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int *piVar2;
+  ulonglong uVar1;
+  
+  piVar2 = (int *)FUN_82c7e528();
+  if (piVar2[1] != 0) {
+    MyAssertHandler(0xffffffff8225efc8,0x8c,0,0xffffffff82000c0c,0xffffffff8225f078);
+  }
+  if (*piVar2 == 0) {
+    MyAssertHandler(0xffffffff8225efc8,0x8d,0,0xffffffff82000c0c,0xffffffff8225f058);
+  }
+  if ((int)*(uint *)(DAT_84b4ba34 + 0x180c) <= (int)param_2) {
+    param_2 = (ulonglong)*(uint *)(DAT_84b4ba34 + 0x180c);
+  }
+  uVar1 = R_StableSortSurfs_ExcludeKey<GfxSortSparkSurfsInterface,GfxSparkSurf>
+                    (0xffffffff84cd5400,param_2,*(undefined4 *)(DAT_84aefcf4 + 0x30),*piVar2);
+  piVar2[1] = (int)uVar1;
+  if ((uVar1 & 0xffffffff) != (param_2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff8225efc8,0x91,0,0xffffffff8225f028,uVar1,param_2);
+  }
+  return;
 }
 
 
 // 082AC4000  R_StableSortSurfs_ExcludeKey<GfxSortSparkSurfsInterface,GfxSparkSurf>  (gfx_d3d/r_sortsurfs.h:150)
 
-void R_StableSortSurfs_ExcludeKey<GfxSortSparkSurfsInterface,GfxSparkSurf>(void)
+void R_StableSortSurfs_ExcludeKey<GfxSortSparkSurfsInterface,GfxSparkSurf>
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3,longlong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  ushort *puVar3;
+  ulonglong uVar2;
+  ulonglong uVar4;
+  longlong lVar5;
+  ushort *puVar6;
+  ulonglong uVar7;
+  
+  puVar3 = (ushort *)FUN_82c7e52c();
+  iVar1 = (int)((param_3 & 0xffffffff) << 1);
+  uVar4 = (ulonglong)*(ushort *)((int)&DAT_84aefc00 + iVar1);
+  uVar7 = (ulonglong)*(ushort *)((int)&DAT_84aefc02 + iVar1);
+  uVar2 = R_InsertSortSurfsInRange<GfxSortSparkSurfsInterface,GfxSparkSurf>();
+  if ((param_2 & 0xffffffff) != 0) {
+    lVar5 = (uVar2 & 0x3fffffff) * 4 + param_4 + -4;
+    uVar2 = param_2;
+    puVar6 = puVar3;
+    do {
+      if (((uVar4 & 0xffffffff) <= (ulonglong)*puVar6) && (*puVar6 < uVar7)) {
+        lVar5 = lVar5 + 4;
+        *(undefined4 *)lVar5 = *(undefined4 *)puVar6;
+      }
+      puVar6 = puVar6 + 2;
+      uVar2 = uVar2 - 1;
+    } while (uVar2 != 0);
+  }
+  R_InsertSortSurfsInRange<GfxSortSparkSurfsInterface,GfxSparkSurf>(puVar3,param_2,uVar7,0x13a0);
+  return;
 }
 

@@ -2,11 +2,27 @@
 
 // 0824CF288  Glass_WriteActivePiece  (EffectsCore/fx_glass_archive.cpp:19)
 
-void Glass_WriteActivePiece(void)
+void Glass_WriteActivePiece(undefined8 param_1,undefined8 param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  uint uVar1;
+  int iVar2;
+  longlong lVar3;
+  longlong lVar4;
+  
+  iVar2 = FUN_82a8cfdc();
+  lVar3 = (param_3 & 0x7ffffff) * 0x20;
+  uVar1 = *(uint *)(iVar2 + 0x38);
+  lVar4 = (ulonglong)*(uint *)(iVar2 + 0x3c) +
+          (param_3 + (param_3 & 0x1fffffff) * 8 & 0x3fffffff) * 4;
+  MemFile_WriteData(param_2,0x20,(ulonglong)*(uint *)(iVar2 + 0x34) + lVar3);
+  MemFile_WriteData(param_2,0x20,(ulonglong)uVar1 + lVar3);
+  MemFile_WriteData(param_2,0x24,lVar4);
+  iVar2 = *(int *)((int)lVar4 + 4);
+  if (iVar2 != 0) {
+    Phys_ObjSave(iVar2,param_2);
+  }
+  return;
 }
 
 
@@ -21,7 +37,6 @@ void Glass_Save(undefined8 param_1)
   
   iVar1 = DB_AssetCount(0x14);
   if (iVar1 != 1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8205b960,0x2b,0,0xffffffff82000bdc,0xffffffff8203d004);
   }
   local_20[0] = 0x67;
@@ -71,32 +86,26 @@ void Glass_Restore(void)
   uVar2 = FUN_82a8cfb8();
   iVar3 = DB_AssetCount(0x14);
   if (iVar3 != 1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8205b960,0x4d,0,0xffffffff82000bdc,0xffffffff8203d004);
   }
   MemFile_ReadData(uVar2,1,&local_70);
   MemFile_ReadData(uVar2,1,local_6f);
   if ((local_70 != 'g') || (local_6f[0] != 'g')) {
     Com_PrintError(0xe,0xffffffff8205b8e8,0x67,0x67,local_70,local_6f[0]);
-                    /* WARNING: Subroutine does not return */
     Sys_Error(0xffffffff820476fc);
   }
   if (DAT_837a8790 != 0) {
     Glass_FreeAllPieces();
     if (DAT_837a8798 != 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff8205b960,0x5d,0,0xffffffff82000bdc,0xffffffff8205b8c8);
     }
     if (DAT_837a87b8 == 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff8205b960,0x61,0,0xffffffff82000bdc,0xffffffff8205b6ec);
     }
     if (DAT_837a87b4 == 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff8205b960,0x62,0,0xffffffff82000bdc,0xffffffff8205b6d4);
     }
     if (DAT_837a87b0 == 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff8205b960,99,0,0xffffffff82000bdc,0xffffffff8205b6bc);
     }
     puVar6 = (undefined4 *)(DAT_837a87b8 + -4);
@@ -129,8 +138,8 @@ void Glass_Restore(void)
     uVar5 = (ulonglong)DAT_837a8788;
     uVar7 = (ulonglong)local_6c[0];
     if (uVar5 < uVar7) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff8205b960,0x6e,0,0xffffffff8205b89c,uVar7);
+      uVar5 = (ulonglong)DAT_837a8788;
     }
     uVar12 = 0;
     if (uVar7 != 0) {

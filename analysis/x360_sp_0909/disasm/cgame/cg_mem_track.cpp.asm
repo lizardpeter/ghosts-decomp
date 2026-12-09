@@ -7,6 +7,74 @@
   08239AA84  916A82A4             stw r11,-0x7d5c(r10)
   08239AA88  4E800020             blr
 
+; 08239AA90  CG_track_init  (cgame/cg_mem_track.cpp:75)
+  08239AA90  7D8802A6             mfspr r12,LR
+  08239AA94  9181FFF8             stw r12,-0x8(r1)
+  08239AA98  FBE1FFF0             std r31,-0x10(r1)
+  08239AA9C  9421FFA0             stwu r1,-0x60(r1)
+  08239AAA0  3D608203             lis r11,-0x7dfd
+  08239AAA4  3FE083C3             lis r31,-0x7c3d
+  08239AAA8  396BCD04             subi r11,r11,0x32fc
+  08239AAAC  917F82A4             stw r11,-0x7d5c(r31)
+  08239AAB0  4BFFCA49             bl 0x823974f8
+  08239AAB4  3D608203             lis r11,-0x7dfd
+  08239AAB8  396BCCF4             subi r11,r11,0x330c
+  08239AABC  917F82A4             stw r11,-0x7d5c(r31)
+  08239AAC0  4BFCF599             bl 0x8236a058
+  08239AAC4  3D608203             lis r11,-0x7dfd
+  08239AAC8  396BCCEC             subi r11,r11,0x3314
+  08239AACC  917F82A4             stw r11,-0x7d5c(r31)
+  08239AAD0  4BFD8DB9             bl 0x82373888
+  08239AAD4  3D608203             lis r11,-0x7dfd
+  08239AAD8  396BCCD4             subi r11,r11,0x332c
+  08239AADC  917F82A4             stw r11,-0x7d5c(r31)
+  08239AAE0  4BFD5B71             bl 0x82370650
+  08239AAE4  3D608203             lis r11,-0x7dfd
+  08239AAE8  396BCCC8             subi r11,r11,0x3338
+  08239AAEC  917F82A4             stw r11,-0x7d5c(r31)
+  08239AAF0  48015B91             bl 0x823b0680
+  08239AAF4  3D608203             lis r11,-0x7dfd
+  08239AAF8  396BCCB8             subi r11,r11,0x3348
+  08239AAFC  917F82A4             stw r11,-0x7d5c(r31)
+  08239AB00  4BFD0489             bl 0x8236af88
+  08239AB04  3D608203             lis r11,-0x7dfd
+  08239AB08  396BCCB0             subi r11,r11,0x3350
+  08239AB0C  917F82A4             stw r11,-0x7d5c(r31)
+  08239AB10  4803A241             bl 0x823d4d50
+  08239AB14  3D608203             lis r11,-0x7dfd
+  08239AB18  396BCCA0             subi r11,r11,0x3360
+  08239AB1C  917F82A4             stw r11,-0x7d5c(r31)
+  08239AB20  4BFFA249             bl 0x82394d68
+  08239AB24  3D608203             lis r11,-0x7dfd
+  08239AB28  396BCC94             subi r11,r11,0x336c
+  08239AB2C  917F82A4             stw r11,-0x7d5c(r31)
+  08239AB30  4BFF3EC9             bl 0x8238e9f8
+  08239AB34  3D608203             lis r11,-0x7dfd
+  08239AB38  396BCC84             subi r11,r11,0x337c
+  08239AB3C  917F82A4             stw r11,-0x7d5c(r31)
+  08239AB40  484BE2F1             bl 0x82858e30
+  08239AB44  3D608203             lis r11,-0x7dfd
+  08239AB48  396BCC78             subi r11,r11,0x3388
+  08239AB4C  917F82A4             stw r11,-0x7d5c(r31)
+  08239AB50  484BC3C9             bl 0x82856f18
+  08239AB54  3D608203             lis r11,-0x7dfd
+  08239AB58  396BCC64             subi r11,r11,0x339c
+  08239AB5C  917F82A4             stw r11,-0x7d5c(r31)
+  08239AB60  48002589             bl 0x8239d0e8
+  08239AB64  3D608203             lis r11,-0x7dfd
+  08239AB68  396BCC58             subi r11,r11,0x33a8
+  08239AB6C  917F82A4             stw r11,-0x7d5c(r31)
+  08239AB70  4BF05DB9             bl 0x822a0928
+  08239AB74  3D608203             lis r11,-0x7dfd
+  08239AB78  396BCC48             subi r11,r11,0x33b8
+  08239AB7C  917F82A4             stw r11,-0x7d5c(r31)
+  08239AB80  4BF13151             bl 0x822adcd0
+  08239AB84  38210060             addi r1,r1,0x60
+  08239AB88  8181FFF8             lwz r12,-0x8(r1)
+  08239AB8C  7D8803A6             mtspr LR,r12
+  08239AB90  EBE1FFF0             ld r31,-0x10(r1)
+  08239AB94  4E800020             blr
+
 ; 082ABA098  `dynamic_initializer_for_'COSINE_MELEE_ORIENT_ANGLE''  (bgame/bg_public.h:195)
   082ABA098  7D8802A6             mfspr r12,LR
   082ABA09C  9181FFF8             stw r12,-0x8(r1)

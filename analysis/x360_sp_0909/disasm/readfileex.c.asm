@@ -3,3 +3,43 @@
 ; 0829F5778  ReadFileEx  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/readfileex.c:103)
   0829F5778  7D8802A6             mfspr r12,LR
   0829F577C  48097859             bl 0x82a8cfd4
+  0829F5780  9421FF70             stwu r1,-0x90(r1)
+  0829F5784  7C7F1B78             or r31,r3,r3
+  0829F5788  7C9E2378             or r30,r4,r4
+  0829F578C  7CBD2B78             or r29,r5,r5
+  0829F5790  7CDC3378             or r28,r6,r6
+  0829F5794  7CFB3B78             or r27,r7,r7
+  0829F5798  7DAD6B78             or r13,r13,r13
+  0829F579C  817C0008             lwz r11,0x8(r28)
+  0829F57A0  3CE082C0             lis r7,-0x7d40
+  0829F57A4  811C000C             lwz r8,0xc(r28)
+  0829F57A8  3D2082A0             lis r9,-0x7d60
+  0829F57AC  39410050             addi r10,r1,0x50
+  0829F57B0  38A9CC70             subi r5,r9,0x3390
+  0829F57B4  7FA9EB78             or r9,r29,r29
+  0829F57B8  91610054             stw r11,0x54(r1)
+  0829F57BC  7F66DB78             or r6,r27,r27
+  0829F57C0  91010050             stw r8,0x50(r1)
+  0829F57C4  7FC8F378             or r8,r30,r30
+  0829F57C8  81677620             lwz r11,0x7620(r7)
+  0829F57CC  7F87E378             or r7,r28,r28
+  0829F57D0  60A50001             ori r5,r5,0x1
+  0829F57D4  38800000             li r4,0x0
+  0829F57D8  7FE3FB78             or r3,r31,r31
+  0829F57DC  816B0010             lwz r11,0x10(r11)
+  0829F57E0  7D6903A6             mtspr CTR,r11
+  0829F57E4  4E800421             bctrl
+  0829F57E8  3D60C000             lis r11,-0x4000
+  0829F57EC  546A0002             rlwinm r10,r3,0x0,0x0,0x1
+  0829F57F0  7F0A5840             cmplw cr6,r10,r11
+  0829F57F4  409A0014             bne cr6,0x829f5808
+  0829F57F8  48007439             bl 0x829fcc30
+  0829F57FC  7DCE7378             or r14,r14,r14
+  0829F5800  38600000             li r3,0x0
+  0829F5804  4800000C             b 0x829f5810
+LAB_829f5808:
+  0829F5808  7DCE7378             or r14,r14,r14
+  0829F580C  38600001             li r3,0x1
+LAB_829f5810:
+  0829F5810  38210090             addi r1,r1,0x90
+  0829F5814  48097810             b 0x82a8d024

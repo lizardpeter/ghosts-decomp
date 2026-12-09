@@ -3,6 +3,35 @@
 ; 08268BA98  GetPairValue  (qcommon/radiant_remote.cpp:61)
   08268BA98  7D8802A6             mfspr r12,LR
   08268BA9C  4840153D             bl 0x82a8cfd8
+  08268BAA0  9421FF80             stwu r1,-0x80(r1)
+  08268BAA4  81630004             lwz r11,0x4(r3)
+  08268BAA8  7C7D1B78             or r29,r3,r3
+  08268BAAC  7C9C2378             or r28,r4,r4
+  08268BAB0  3BE00000             li r31,0x0
+  08268BAB4  2F0B0000             cmpwi cr6,r11,0x0
+  08268BAB8  40990030             ble cr6,0x8268bae8
+  08268BABC  3BC30008             addi r30,r3,0x8
+LAB_8268bac0:
+  08268BAC0  7F83E378             or r3,r28,r28
+  08268BAC4  809E0000             lwz r4,0x0(r30)
+  08268BAC8  48115C81             bl 0x827a1748
+  08268BACC  2F030000             cmpwi cr6,r3,0x0
+  08268BAD0  419A0024             beq cr6,0x8268baf4
+  08268BAD4  817D0004             lwz r11,0x4(r29)
+  08268BAD8  3BFF0001             addi r31,r31,0x1
+  08268BADC  3BDE0008             addi r30,r30,0x8
+  08268BAE0  7F1F5800             cmpw cr6,r31,r11
+  08268BAE4  4198FFDC             blt cr6,0x8268bac0
+LAB_8268bae8:
+  08268BAE8  38600000             li r3,0x0
+  08268BAEC  38210080             addi r1,r1,0x80
+  08268BAF0  48401538             b 0x82a8d028
+LAB_8268baf4:
+  08268BAF4  57EB1838             rlwinm r11,r31,0x3,0x0,0x1c
+  08268BAF8  7D6BEA14             add r11,r11,r29
+  08268BAFC  806B000C             lwz r3,0xc(r11)
+  08268BB00  38210080             addi r1,r1,0x80
+  08268BB04  48401524             b 0x82a8d028
 
 ; 08268BB08  RadiantLiveEnable  (qcommon/radiant_remote.cpp:90)
   08268BB08  3D6083C9             lis r11,-0x7c37
@@ -12,6 +41,46 @@
 ; 08268BB18  AddSavedCommand  (qcommon/radiant_remote.cpp:108)
   08268BB18  7D8802A6             mfspr r12,LR
   08268BB1C  484014C1             bl 0x82a8cfdc
+  08268BB20  9421FF90             stwu r1,-0x70(r1)
+  08268BB24  3D6083C9             lis r11,-0x7c37
+  08268BB28  7C7E1B78             or r30,r3,r3
+  08268BB2C  3BAB8E00             subi r29,r11,0x7200
+  08268BB30  897DFFFD             lbz r11,-0x3(r29)
+  08268BB34  2B0B0000             cmplwi cr6,r11,0x0
+  08268BB38  409A0078             bne cr6,0x8268bbb0
+  08268BB3C  817D0000             lwz r11,0x0(r29)
+  08268BB40  2F0B0080             cmpwi cr6,r11,0x80
+  08268BB44  4098005C             bge cr6,0x8268bba0
+  08268BB48  3D4083C7             lis r10,-0x7c39
+  08268BB4C  1D6B020C             mulli r11,r11,0x20c
+  08268BB50  3BEA21D0             addi r31,r10,0x21d0
+  08268BB54  38830008             addi r4,r3,0x8
+  08268BB58  395F0008             addi r10,r31,0x8
+  08268BB5C  38A00200             li r5,0x200
+  08268BB60  7C6B5214             add r3,r11,r10
+  08268BB64  48113CBD             bl 0x8279f820
+  08268BB68  817D0000             lwz r11,0x0(r29)
+  08268BB6C  80DE0004             lwz r6,0x4(r30)
+  08268BB70  393F0004             addi r9,r31,0x4
+  08268BB74  1D0B020C             mulli r8,r11,0x20c
+  08268BB78  7CC8492E             stwx r6,r8,r9
+  08268BB7C  80BE0208             lwz r5,0x208(r30)
+  08268BB80  38FF0208             addi r7,r31,0x208
+  08268BB84  396B0001             addi r11,r11,0x1
+  08268BB88  917D0000             stw r11,0x0(r29)
+  08268BB8C  7CA8392E             stwx r5,r8,r7
+  08268BB90  809E0000             lwz r4,0x0(r30)
+  08268BB94  7C88F92E             stwx r4,r8,r31
+  08268BB98  38210070             addi r1,r1,0x70
+  08268BB9C  48401490             b 0x82a8d02c
+LAB_8268bba0:
+  08268BBA0  3D60820B             lis r11,-0x7df5
+  08268BBA4  38600005             li r3,0x5
+  08268BBA8  388B9EF8             subi r4,r11,0x6108
+  08268BBAC  4BFED4BD             bl 0x82679068
+LAB_8268bbb0:
+  08268BBB0  38210070             addi r1,r1,0x70
+  08268BBB4  48401478             b 0x82a8d02c
 
 ; 08268C9C8  RunSavedRadiantCmds  (qcommon/radiant_remote.cpp:153)
   08268C9C8  7D8802A6             mfspr r12,LR
@@ -224,6 +293,76 @@ LAB_8268bd4c:
 ; 08268BDD8  G_ProcessCameraCommand  (qcommon/radiant_remote.cpp:486)
   08268BDD8  7D8802A6             mfspr r12,LR
   08268BDDC  484011FD             bl 0x82a8cfd8
+  08268BDE0  9421FF60             stwu r1,-0xa0(r1)
+  08268BDE4  3D6082DC             lis r11,-0x7d24
+  08268BDE8  7C7F1B78             or r31,r3,r3
+  08268BDEC  816BA88C             lwz r11,-0x5774(r11)
+  08268BDF0  814B0010             lwz r10,0x10(r11)
+  08268BDF4  2F0A0002             cmpwi cr6,r10,0x2
+  08268BDF8  409A00EC             bne cr6,0x8268bee4
+  08268BDFC  3D608203             lis r11,-0x7dfd
+  08268BE00  388BCAFC             subi r4,r11,0x3504
+  08268BE04  4BFFFC95             bl 0x8268ba98
+  08268BE08  3D408209             lis r10,-0x7df7
+  08268BE0C  7C7E1B78             or r30,r3,r3
+  08268BE10  388A09F0             addi r4,r10,0x9f0
+  08268BE14  7FE3FB78             or r3,r31,r31
+  08268BE18  4BFFFC81             bl 0x8268ba98
+  08268BE1C  7C7C1B78             or r28,r3,r3
+  08268BE20  4BDA6C69             bl 0x82432a88
+  08268BE24  4BC148D5             bl 0x822a06f8
+  08268BE28  7C7F1B78             or r31,r3,r3
+  08268BE2C  2B030000             cmplwi cr6,r3,0x0
+  08268BE30  419A00B4             beq cr6,0x8268bee4
+  08268BE34  3D608203             lis r11,-0x7dfd
+  08268BE38  2B1E0000             cmplwi cr6,r30,0x0
+  08268BE3C  3BAB13F4             addi r29,r11,0x13f4
+  08268BE40  419A001C             beq cr6,0x8268be5c
+  08268BE44  7FA4EB78             or r4,r29,r29
+  08268BE48  38E10068             addi r7,r1,0x68
+  08268BE4C  38C10064             addi r6,r1,0x64
+  08268BE50  38A10060             addi r5,r1,0x60
+  08268BE54  7FC3F378             or r3,r30,r30
+  08268BE58  4840A621             bl 0x82a96478
+LAB_8268be5c:
+  08268BE5C  2B1C0000             cmplwi cr6,r28,0x0
+  08268BE60  419A001C             beq cr6,0x8268be7c
+  08268BE64  7FA4EB78             or r4,r29,r29
+  08268BE68  38E10058             addi r7,r1,0x58
+  08268BE6C  38C10054             addi r6,r1,0x54
+  08268BE70  38A10050             addi r5,r1,0x50
+  08268BE74  7F83E378             or r3,r28,r28
+  08268BE78  4840A601             bl 0x82a96478
+LAB_8268be7c:
+  08268BE7C  3D5F0002             addis r10,r31,0x2
+  08268BE80  C0010050             lfs f0,0x50(r1)
+  08268BE84  FDA00050             fneg f13,f0
+  08268BE88  C1810060             lfs f12,0x60(r1)
+  08268BE8C  394A63A8             addi r10,r10,0x63a8
+  08268BE90  D1A10050             stfs f13,0x50(r1)
+  08268BE94  3D3F0002             addis r9,r31,0x2
+  08268BE98  3D000002             lis r8,0x2
+  08268BE9C  392963B4             addi r9,r9,0x63b4
+  08268BEA0  3CE00002             lis r7,0x2
+  08268BEA4  D18A0000             stfs f12,0x0(r10)
+  08268BEA8  610663CC             ori r6,r8,0x63cc
+  08268BEAC  C1610064             lfs f11,0x64(r1)
+  08268BEB0  60E563C0             ori r5,r7,0x63c0
+  08268BEB4  D16A0004             stfs f11,0x4(r10)
+  08268BEB8  39600001             li r11,0x1
+  08268BEBC  C1410068             lfs f10,0x68(r1)
+  08268BEC0  D14A0008             stfs f10,0x8(r10)
+  08268BEC4  C1210050             lfs f9,0x50(r1)
+  08268BEC8  D1290000             stfs f9,0x0(r9)
+  08268BECC  C1010054             lfs f8,0x54(r1)
+  08268BED0  D1090004             stfs f8,0x4(r9)
+  08268BED4  C0E10058             lfs f7,0x58(r1)
+  08268BED8  D0E90008             stfs f7,0x8(r9)
+  08268BEDC  7D7F312E             stwx r11,r31,r6
+  08268BEE0  7D7F292E             stwx r11,r31,r5
+LAB_8268bee4:
+  08268BEE4  382100A0             addi r1,r1,0xa0
+  08268BEE8  48401140             b 0x82a8d028
 
 ; 08268BD78  G_ProcessCameraOffCommand  (qcommon/radiant_remote.cpp:515)
   08268BD78  7D8802A6             mfspr r12,LR
@@ -715,6 +854,78 @@ LAB_8268c574:
   08268C580  EBC1FFE8             ld r30,-0x18(r1)
   08268C584  EBE1FFF0             ld r31,-0x10(r1)
   08268C588  4E800020             blr
+
+; 08268C590  G_ProcessRadiantCmds  (qcommon/radiant_remote.cpp:1580)
+  08268C590  7D8802A6             mfspr r12,LR
+  08268C594  48400A39             bl 0x82a8cfcc
+  08268C598  9421F560             stwu r1,-0xaa0(r1)
+  08268C59C  3D6083C9             lis r11,-0x7c37
+  08268C5A0  894B8DFC             lbz r10,-0x7204(r11)
+  08268C5A4  2B0A0000             cmplwi cr6,r10,0x0
+  08268C5A8  419A00D8             beq cr6,0x8268c680
+  08268C5AC  38600030             li r3,0x30
+  08268C5B0  4811B311             bl 0x827a78c0
+  08268C5B4  3D6083C9             lis r11,-0x7c37
+  08268C5B8  3B200000             li r25,0x0
+  08268C5BC  3B8B8DF4             subi r28,r11,0x720c
+  08268C5C0  7F3DCB78             or r29,r25,r25
+  08268C5C4  816B8DF4             lwz r11,-0x720c(r11)
+  08268C5C8  2F0B0000             cmpwi cr6,r11,0x0
+  08268C5CC  409900A8             ble cr6,0x8268c674
+  08268C5D0  3D400002             lis r10,0x2
+  08268C5D4  3D60820B             lis r11,-0x7df5
+  08268C5D8  3BDCCAFC             subi r30,r28,0x3504
+  08268C5DC  615B63C0             ori r27,r10,0x63c0
+  08268C5E0  3B4BA0B0             subi r26,r11,0x5f50
+LAB_8268c5e4:
+  08268C5E4  83FE0000             lwz r31,0x0(r30)
+  08268C5E8  2F1F0002             cmpwi cr6,r31,0x2
+  08268C5EC  419A0074             beq cr6,0x8268c660
+  08268C5F0  7F43D378             or r3,r26,r26
+  08268C5F4  48111495             bl 0x8279da88
+  08268C5F8  38810050             addi r4,r1,0x50
+  08268C5FC  387E0008             addi r3,r30,0x8
+  08268C600  4BEFF0B1             bl 0x8258b6b0
+  08268C604  48111565             bl 0x8279db68
+  08268C608  2F1F0000             cmpwi cr6,r31,0x0
+  08268C60C  409A0010             bne cr6,0x8268c61c
+  08268C610  38610050             addi r3,r1,0x50
+  08268C614  4BFFF7C5             bl 0x8268bdd8
+  08268C618  48000048             b 0x8268c660
+LAB_8268c61c:
+  08268C61C  2F1F0001             cmpwi cr6,r31,0x1
+  08268C620  409A001C             bne cr6,0x8268c63c
+  08268C624  4BDA6465             bl 0x82432a88
+  08268C628  4BC140D1             bl 0x822a06f8
+  08268C62C  2B030000             cmplwi cr6,r3,0x0
+  08268C630  419A0030             beq cr6,0x8268c660
+  08268C634  7F23D92E             stwx r25,r3,r27
+  08268C638  48000028             b 0x8268c660
+LAB_8268c63c:
+  08268C63C  2F1F0003             cmpwi cr6,r31,0x3
+  08268C640  419A0014             beq cr6,0x8268c654
+  08268C644  2F1F0004             cmpwi cr6,r31,0x4
+  08268C648  419A000C             beq cr6,0x8268c654
+  08268C64C  2F1F0005             cmpwi cr6,r31,0x5
+  08268C650  409A0010             bne cr6,0x8268c660
+LAB_8268c654:
+  08268C654  38810050             addi r4,r1,0x50
+  08268C658  7FE3FB78             or r3,r31,r31
+  08268C65C  4BFFF895             bl 0x8268bef0
+LAB_8268c660:
+  08268C660  817C0000             lwz r11,0x0(r28)
+  08268C664  3BBD0001             addi r29,r29,0x1
+  08268C668  3BDE020C             addi r30,r30,0x20c
+  08268C66C  7F1D5800             cmpw cr6,r29,r11
+  08268C670  4198FF74             blt cr6,0x8268c5e4
+LAB_8268c674:
+  08268C674  933C0000             stw r25,0x0(r28)
+  08268C678  38600030             li r3,0x30
+  08268C67C  4811B2AD             bl 0x827a7928
+LAB_8268c680:
+  08268C680  38600001             li r3,0x1
+  08268C684  38210AA0             addi r1,r1,0xaa0
+  08268C688  48400994             b 0x82a8d01c
 
 ; 08268C690  AddRadiantCmd  (qcommon/radiant_remote.cpp:1604)
   08268C690  7D8802A6             mfspr r12,LR

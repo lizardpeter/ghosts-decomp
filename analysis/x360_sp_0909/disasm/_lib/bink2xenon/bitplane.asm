@@ -7,3 +7,4 @@
 ; 082AF8648  FUN_82af8648  (line unknown)
   082AF8648  7D8802A6             mfspr r12,LR
   082AF864C  4BF94955             bl 0x82a8cfa0
+  082AF8650  9421FE70             stwu r1,-0x190(r1)

@@ -20,6 +20,48 @@ void DW_CheckAllocation(ulonglong param_1)
 }
 
 
+// 082A20678  DW_AlignedAllocate  (DW/dwMemory.cpp:55)
+
+ulonglong DW_AlignedAllocate(undefined8 param_1,undefined8 param_2)
+
+{
+  ulonglong uVar1;
+  uint uVar2;
+  
+  uVar1 = FUN_82c7e52c();
+  if ((uVar1 & 0xffffffff) == 0) {
+    uVar1 = 1;
+  }
+  Sys_EnterCriticalSection(0x23);
+  uVar1 = Heap_Allocate(0xffffffff84968988,uVar1,param_2,0);
+  if ((uVar1 & 0xffffffff) == 0) {
+    Com_Printf(uVar1,0xffffffff82230740);
+    Heap_DebugPrintBlocks(0xffffffff84968988);
+  }
+  else {
+    uVar2 = Heap_GetAllocationFootprint(uVar1);
+    if (DAT_849989c0 < uVar2) {
+      DAT_849989c0 = uVar2;
+    }
+  }
+  Sys_LeaveCriticalSection(0x23);
+  if ((uVar1 & 0xffffffff) == 0) {
+    Sys_OutOfMemErrorInternal(0xc,0xffffffff82230668,0x49);
+  }
+  return uVar1;
+}
+
+
+// 082A20730  DW_Allocate  (DW/dwMemory.cpp:81)
+
+void DW_Allocate(undefined8 param_1)
+
+{
+  DW_AlignedAllocate(param_1,4);
+  return;
+}
+
+
 // 082A204A0  DW_Deallocate  (DW/dwMemory.cpp:87)
 
 void DW_Deallocate(ulonglong param_1)
@@ -36,11 +78,44 @@ void DW_Deallocate(ulonglong param_1)
 
 // 082A20738  DW_AlignedReallocate  (DW/dwMemory.cpp:100)
 
-void DW_AlignedReallocate(void)
+ulonglong DW_AlignedReallocate(undefined8 param_1,ulonglong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined8 uVar1;
+  ulonglong uVar2;
+  uint uVar3;
+  
+  uVar1 = FUN_82c7e528();
+  if ((param_2 & 0xffffffff) == 0) {
+    param_2 = 1;
+  }
+  Sys_EnterCriticalSection(0x23);
+  uVar2 = Heap_Reallocate(0xffffffff84968988,uVar1,param_2,param_3,0);
+  if ((uVar2 & 0xffffffff) == 0) {
+    Com_Printf(uVar2,0xffffffff82230740);
+    Heap_DebugPrintBlocks(0xffffffff84968988);
+  }
+  else {
+    uVar3 = Heap_GetAllocationFootprint(uVar2);
+    if (DAT_849989c0 < uVar3) {
+      DAT_849989c0 = uVar3;
+    }
+  }
+  Sys_LeaveCriticalSection(0x23);
+  if ((uVar2 & 0xffffffff) == 0) {
+    Sys_OutOfMemErrorInternal(0xc,0xffffffff82230668,0x76);
+  }
+  return uVar2;
+}
+
+
+// 082A207F8  DW_Reallocate  (DW/dwMemory.cpp:126)
+
+void DW_Reallocate(undefined8 param_1,undefined8 param_2)
+
+{
+  DW_AlignedReallocate(param_1,param_2,4);
+  return;
 }
 
 
@@ -52,7 +127,6 @@ void DW_InitMemoryFuncs(void)
   if (DAT_849989c4 == '\0') {
     Sys_EnterCriticalSection(0x23);
     if (DAT_84db1c10 == '\0') {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82230668,0xaf,0,0xffffffff82000c0c,0xffffffff82230774);
     }
     bdMemory__setAllocateFunc(0xffffffff82a20730);
@@ -78,7 +152,6 @@ void DW_ShutdownMemoryFuncs(void)
   if (DAT_849989c4 != '\0') {
     Sys_EnterCriticalSection(0x23);
     if (DAT_84db1c10 != '\0') {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82230668,0xda,0,0xffffffff82000c0c,0xffffffff822306b4);
     }
     if ((DAT_8496899c != 0) || (DAT_84968998 != 0)) {
@@ -101,11 +174,31 @@ undefined1 Dw_MemoryIsInited(void)
 }
 
 
+// 082A205C0  DW_GetHeap  (DW/dwMemory.cpp:242)
+
+undefined8 DW_GetHeap(void)
+
+{
+  return 0xffffffff84968988;
+}
+
+
 // 082A205D0  DW_GetHeapRegion  (DW/dwMemory.cpp:249)
 
 undefined8 DW_GetHeapRegion(void)
 
 {
   return 0xffffffff849989b0;
+}
+
+
+// 082A205E0  DW_PrintOneLineMemStats  (DW/dwMemory.cpp:257)
+
+void DW_PrintOneLineMemStats(void)
+
+{
+  Com_Printf(0x10,0xffffffff822306d0,DAT_849689a8,DAT_849689a0,DAT_84968998,DAT_849989c0,
+             DAT_849689ac);
+  return;
 }
 

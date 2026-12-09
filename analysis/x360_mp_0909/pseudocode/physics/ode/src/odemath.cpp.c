@@ -13,7 +13,6 @@ void dNormalize3(float *param_1)
   float fVar6;
   
   if (param_1 == (float *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8221f288,0x27,0,0xffffffff82000c0c,0xffffffff820d524c);
   }
   fVar1 = *param_1;
@@ -75,12 +74,96 @@ LAB_829cd0c4:
 }
 
 
-// 0829CD1C8  dPlaneSpace  (physics/ode/src/odemath.cpp:138)
+// 0829CD0E0  dNormalize4  (physics/ode/src/odemath.cpp:110)
 
-void dPlaneSpace(void)
+void dNormalize4(float *param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  float fVar5;
+  double dVar6;
+  
+  if (param_1 == (float *)0x0) {
+    MyAssertHandler(0xffffffff8221f288,0x71,0,0xffffffff82000c0c,0xffffffff820d524c);
+  }
+  fVar1 = param_1[1];
+  fVar2 = *param_1;
+  fVar3 = param_1[2];
+  fVar4 = param_1[3];
+  dVar6 = 0.0;
+  fVar5 = fVar4 * fVar4 + fVar3 * fVar3 + fVar2 * fVar2 + fVar1 * fVar1;
+  if (fVar5 <= 0.0) {
+    Com_PrintWarning(0x14,0xffffffff8221f2e0);
+    param_1[1] = (float)dVar6;
+    param_1[2] = (float)dVar6;
+    param_1[3] = (float)dVar6;
+    *param_1 = 1.0;
+  }
+  else {
+    fVar5 = 1.0 / SQRT(fVar5);
+    *param_1 = fVar2 * fVar5;
+    param_1[1] = fVar1 * fVar5;
+    param_1[2] = fVar3 * fVar5;
+    param_1[3] = fVar4 * fVar5;
+  }
+  return;
+}
+
+
+// 0829CD1C8  dPlaneSpace  (physics/ode/src/odemath.cpp:138)
+
+void dPlaneSpace(undefined8 param_1,ulonglong param_2,ulonglong param_3)
+
+{
+  float fVar1;
+  float *pfVar2;
+  float *pfVar3;
+  float fVar4;
+  float *pfVar5;
+  double dVar6;
+  double dVar7;
+  double dVar8;
+  
+  pfVar5 = (float *)FUN_82c7e524();
+  if (((pfVar5 == (float *)0x0) || ((param_2 & 0xffffffff) == 0)) || ((param_3 & 0xffffffff) == 0))
+  {
+    MyAssertHandler(0xffffffff8221f288,0x8b,0,0xffffffff82000c0c,0xffffffff8221f320);
+  }
+  dVar6 = (double)pfVar5[2];
+  fVar1 = pfVar5[1];
+  pfVar2 = (float *)param_2;
+  pfVar3 = (float *)param_3;
+  if (ABS(dVar6) <= 0.7071067690849304) {
+    dVar7 = 0.0;
+    dVar8 = (double)(fVar1 * fVar1 + *pfVar5 * *pfVar5);
+    if (dVar8 <= 0.0) {
+      MyAssertHandler(0xffffffff8221f288,0x9b,0,0xffffffff8221f308,0xffffffff8221f318,dVar6);
+    }
+    dVar6 = (double)(1.0 / (float)SQRT(dVar8));
+    if (((uint)(1.0 / (float)SQRT(dVar8)) & 0x7f800000) == 0x7f800000) {
+      MyAssertHandler(0xffffffff8221f288,0x9d,0,0xffffffff82000c0c,0xffffffff8221f2fc);
+    }
+    *pfVar2 = -(float)((double)pfVar5[1] * dVar6);
+    fVar1 = *pfVar5;
+    pfVar2[1] = (float)((double)fVar1 * dVar6);
+    pfVar2[2] = (float)dVar7;
+    *pfVar3 = -(pfVar5[2] * (float)((double)fVar1 * dVar6));
+    pfVar3[1] = pfVar5[2] * *pfVar2;
+    pfVar3[2] = (float)(dVar6 * dVar8);
+  }
+  else {
+    *pfVar2 = 0.0;
+    fVar4 = fVar1 * fVar1 + (float)(dVar6 * dVar6);
+    fVar1 = 1.0 / SQRT(fVar4);
+    pfVar2[1] = -(pfVar5[2] * fVar1);
+    pfVar2[2] = pfVar5[1] * fVar1;
+    *pfVar3 = fVar1 * fVar4;
+    pfVar3[1] = -(pfVar2[2] * *pfVar5);
+    pfVar3[2] = *pfVar5 * pfVar2[1];
+  }
+  return;
 }
 

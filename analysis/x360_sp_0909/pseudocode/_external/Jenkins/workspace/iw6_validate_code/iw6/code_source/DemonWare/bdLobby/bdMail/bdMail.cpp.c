@@ -368,10 +368,170 @@ LAB_82a75590:
 
 // 082A756D0  bdMail::sendMail  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdMail/bdMail.cpp:287)
 
-void bdMail__sendMail(void)
+void bdMail__sendMail(undefined8 param_1,ulonglong param_2,undefined8 param_3,ulonglong param_4,
+                     undefined8 param_5,longlong param_6,ulonglong param_7,undefined8 param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr();
+  bool bVar1;
+  uint uVar2;
+  ulonglong uVar3;
+  undefined4 *puVar6;
+  longlong lVar4;
+  longlong lVar5;
+  char cVar7;
+  longlong lVar8;
+  uint *puVar9;
+  longlong lVar10;
+  ulonglong uVar11;
+  char in_RESERVE;
+  byte bVar12;
+  undefined1 local_b0 [8];
+  undefined1 local_a8 [168];
+  
+  puVar6 = (undefined4 *)__savegprlr();
+  *puVar6 = 0;
+  cVar7 = ((int)param_8 != 0) + '\x06';
+  if ((0x3ff < (param_4 & 0xffffffff)) &&
+     (uVar11 = param_4 & 0xffffffff, param_4 = 0x400, 0x400 < uVar11)) {
+    bdLogMessage(2,0xffffffff822430fc,0xffffffff82249304,0xffffffff82249310,0xffffffff82249528,0x126
+                 ,0xffffffff82247c80);
+  }
+  lVar10 = param_2 + 8;
+  if (lVar10 == 0) {
+    lVar8 = 0;
+  }
+  else {
+    lVar8 = bdStrnlen(lVar10,0x10);
+    lVar8 = lVar8 + 2;
+  }
+  lVar8 = param_7 * 9 + lVar8 + param_4 + 0x4d;
+  if (cVar7 == '\a') {
+    lVar4 = ContextSerialization__getUserIDSize(param_8);
+    lVar8 = lVar4 + lVar8;
+  }
+  lVar4 = param_6;
+  uVar11 = param_7;
+  if ((param_7 & 0xffffffff) != 0) {
+    do {
+      lVar5 = ContextSerialization__getUserIDSize(lVar4);
+      uVar11 = uVar11 - 1;
+      lVar8 = lVar5 + lVar8;
+      lVar4 = lVar4 + 0x20;
+    } while (uVar11 != 0);
+    param_2 = param_2 & 0xffffffff;
+  }
+  uVar11 = bdMemory__allocate(0x30);
+  bVar1 = (uVar11 & 0xffffffff) == 0;
+  bVar12 = bVar1 << 1;
+  if (bVar1) {
+    uVar11 = 0;
+  }
+  else {
+    uVar11 = bdTaskByteBuffer__bdTaskByteBuffer(uVar11,lVar8,1);
+  }
+  if ((uVar11 & 0xffffffff) != 0) {
+    do {
+      puVar9 = (uint *)(uVar11 + 4);
+      if (in_RESERVE != '\0') {
+        uVar2 = storeWordConditionalIndexed((ulonglong)*puVar9 + 1,0,uVar11 + 4);
+        *puVar9 = uVar2;
+        bVar12 = 2;
+      }
+    } while (!(bool)(bVar12 >> 1 & 1));
+  }
+  bdRemoteTaskManager__initTaskBuffer(local_b0,0x1d,cVar7);
+  bVar1 = true;
+  if (cVar7 == '\a') {
+    if ((uVar11 & 0xffffffff) != 0) {
+      lVar8 = (uVar11 & 0xffffffff) + 4;
+      do {
+        puVar9 = (uint *)lVar8;
+        if (in_RESERVE != '\0') {
+          uVar2 = storeWordConditionalIndexed((ulonglong)*puVar9 + 1,0,lVar8);
+          *puVar9 = uVar2;
+          bVar12 = 2;
+        }
+      } while (!(bool)(bVar12 >> 1 & 1));
+    }
+    cVar7 = ContextSerialization__writeUserID(local_a8,param_8);
+    bVar1 = cVar7 != '\0';
+  }
+  if (bVar1) {
+    cVar7 = bdByteBuffer__writeString(uVar11 & 0xffffffff,lVar10,0x10);
+    bVar1 = true;
+    if (cVar7 == '\0') goto LAB_82a758d8;
+  }
+  else {
+LAB_82a758d8:
+    bVar1 = false;
+  }
+  if (bVar1) {
+    cVar7 = bdByteBuffer__writeBlob(uVar11 & 0xffffffff,param_3,param_4);
+    bVar1 = true;
+    if (cVar7 == '\0') goto LAB_82a75900;
+  }
+  else {
+LAB_82a75900:
+    bVar1 = false;
+  }
+  if (bVar1) {
+    cVar7 = bdByteBuffer__writeUInt16(uVar11 & 0xffffffff,param_5);
+    bVar1 = true;
+    if (cVar7 == '\0') goto LAB_82a75924;
+  }
+  else {
+LAB_82a75924:
+    bVar1 = false;
+  }
+  if (bVar1) {
+    cVar7 = bdByteBuffer__writeUInt32(uVar11 & 0xffffffff,param_7);
+    bVar1 = true;
+    if (cVar7 != '\0') goto LAB_82a7594c;
+  }
+  bVar1 = false;
+LAB_82a7594c:
+  uVar3 = param_7 & 0xffffffff;
+  do {
+    if (uVar3 == 0) {
+      if (bVar1) {
+        lVar10 = bdRemoteTaskManager__startTask(*(undefined4 *)((int)param_2 + 4),puVar6,local_b0);
+        if (lVar10 != 0) {
+          bdLogMessage(1,0xffffffff82243090,0xffffffff82249304,0xffffffff82249310,0xffffffff82249528
+                       ,0x151,0xffffffff82246318);
+        }
+      }
+      else {
+        bdLogMessage(1,0xffffffff82243090,0xffffffff82249304,0xffffffff82249310,0xffffffff82249528,
+                     0x156,0xffffffff82246290);
+      }
+      bdReference<bdTaskByteBuffer>___bdReference<bdTaskByteBuffer>(local_b0);
+      __restgprlr(puVar6);
+      return;
+    }
+    if (bVar1) {
+      if ((uVar11 & 0xffffffff) != 0) {
+        lVar10 = (uVar11 & 0xffffffff) + 4;
+        bVar1 = false;
+        do {
+          puVar9 = (uint *)lVar10;
+          if (in_RESERVE != '\0') {
+            uVar2 = storeWordConditionalIndexed((ulonglong)*puVar9 + 1,0,lVar10);
+            *puVar9 = uVar2;
+            bVar1 = true;
+          }
+        } while (!bVar1);
+      }
+      cVar7 = ContextSerialization__writeUserID(local_a8,param_6);
+      bVar1 = true;
+      if (cVar7 == '\0') goto LAB_82a759b0;
+    }
+    else {
+LAB_82a759b0:
+      bVar1 = false;
+    }
+    param_7 = param_7 - 1;
+    param_6 = param_6 + 0x20;
+    uVar3 = param_7;
+  } while( true );
 }
 

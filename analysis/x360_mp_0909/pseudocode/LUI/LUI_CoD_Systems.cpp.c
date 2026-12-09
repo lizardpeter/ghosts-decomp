@@ -76,7 +76,6 @@ void LUI_CoD_SystemNeedsUpdate(uint param_1,int param_2)
 
 {
   if (1 < param_1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82029198,0x7a,0,0xffffffff820291f0,param_1,2);
   }
   *(ulonglong *)(&DAT_82f39800 + param_1 * 8) =
@@ -97,7 +96,6 @@ undefined8 LUI_CoD_SystemNeedsUpdate(undefined8 param_1,undefined8 param_2)
   
   uVar1 = FUN_82c7e51c();
   if (1 < uVar1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82029198,0x81,0,0xffffffff820291f0,uVar1,2);
   }
   iVar3 = 0;
@@ -105,13 +103,12 @@ undefined8 LUI_CoD_SystemNeedsUpdate(undefined8 param_1,undefined8 param_2)
   do {
     iVar2 = I_stricmp(param_2,*ppuVar4);
     if (iVar2 == 0) {
-      if (uVar1 < 2) {
-        *(ulonglong *)(&DAT_82f39800 + uVar1 * 8) =
-             1L << ((longlong)iVar3 & 0x7fU) | *(ulonglong *)(&DAT_82f39800 + uVar1 * 8);
-        return 1;
+      if (1 < uVar1) {
+        MyAssertHandler(0xffffffff82029198,0x7a,0,0xffffffff820291f0,uVar1,2);
       }
-                    /* WARNING: Subroutine does not return */
-      MyAssertHandler(0xffffffff82029198,0x7a,0,0xffffffff820291f0,uVar1,2);
+      *(ulonglong *)(&DAT_82f39800 + uVar1 * 8) =
+           1L << ((longlong)iVar3 & 0x7fU) | *(ulonglong *)(&DAT_82f39800 + uVar1 * 8);
+      return 1;
     }
     ppuVar4 = ppuVar4 + 1;
     iVar3 = iVar3 + 1;
@@ -126,7 +123,6 @@ bool LUI_CoD_DoesSystemNeedUpdate(uint param_1,int param_2)
 
 {
   if (1 < param_1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82029198,0x92,0,0xffffffff820291f0,param_1,2);
   }
   return (*(ulonglong *)(&DAT_82f39800 + param_1 * 8) & 1L << ((longlong)param_2 & 0x7fU)) != 0;
@@ -139,10 +135,49 @@ void LUI_CoD_UpdateSystem(ulonglong param_1,int param_2)
 
 {
   if (1 < (param_1 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82029198,0xa0,0,0xffffffff820291f0,param_1,2);
   }
   (*(code *)(&PTR_LUI_CoD_UpdateWeaponChangeSystem_82d08490)[param_2])(param_1);
+  return;
+}
+
+
+// 082400430  LUI_CoD_UpdateSystems  (LUI/LUI_CoD_Systems.cpp:165)
+
+void LUI_CoD_UpdateSystems(void)
+
+{
+  uint uVar1;
+  char cVar2;
+  undefined **ppuVar3;
+  int iVar4;
+  ulonglong uVar5;
+  ulonglong uVar6;
+  
+  uVar1 = FUN_82c7e510();
+  if (1 < uVar1) {
+    MyAssertHandler(0xffffffff82029198,0xa6,0,0xffffffff820291f0,uVar1,2);
+  }
+  ppuVar3 = &PTR_LUI_CoD_UpdateWeaponChangeSystem_82d08490;
+  iVar4 = uVar1 * 8;
+  uVar5 = 0;
+  do {
+    if (1 < uVar1) {
+      MyAssertHandler(0xffffffff82029198,0x92,0,0xffffffff820291f0,uVar1,2);
+    }
+    uVar6 = 1L << (uVar5 & 0x7f);
+    if ((*(ulonglong *)(&DAT_82f39800 + iVar4) & uVar6) != 0) {
+      if (1 < uVar1) {
+        MyAssertHandler(0xffffffff82029198,0xa0,0,0xffffffff820291f0,uVar1,2);
+      }
+      cVar2 = (*(code *)*ppuVar3)(uVar1);
+      if (cVar2 != '\0') {
+        *(ulonglong *)(&DAT_82f39800 + iVar4) = *(ulonglong *)(&DAT_82f39800 + iVar4) & ~uVar6;
+      }
+    }
+    ppuVar3 = ppuVar3 + 1;
+    uVar5 = uVar5 + 1;
+  } while ((int)ppuVar3 < -0x7d2f7b60);
   return;
 }
 

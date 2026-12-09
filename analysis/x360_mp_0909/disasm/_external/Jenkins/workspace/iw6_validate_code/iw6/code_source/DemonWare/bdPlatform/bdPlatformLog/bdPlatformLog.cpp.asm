@@ -30,6 +30,41 @@
 ; 082C6FA58  bdLogSubscriber::addChannel  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdPlatform/bdPlatformLog/bdPlatformLog.cpp:45)
   082C6FA58  7D8802A6             mfspr r12,LR
   082C6FA5C  4800EAD1             bl 0x82c7e52c
+  082C6FA60  9421FF90             stwu r1,-0x70(r1)
+  082C6FA64  7C7E1B78             or r30,r3,r3
+  082C6FA68  3BA00000             li r29,0x0
+  082C6FA6C  39400000             li r10,0x0
+  082C6FA70  39630010             addi r11,r3,0x10
+LAB_82c6fa74:
+  082C6FA74  2B0A0005             cmplwi cr6,r10,0x5
+  082C6FA78  40980028             bge cr6,0x82c6faa0
+  082C6FA7C  812B0000             lwz r9,0x0(r11)
+  082C6FA80  2B090000             cmplwi cr6,r9,0x0
+  082C6FA84  409A000C             bne cr6,0x82c6fa90
+  082C6FA88  3BA00001             li r29,0x1
+  082C6FA8C  908B0000             stw r4,0x0(r11)
+LAB_82c6fa90:
+  082C6FA90  57A9063F             rlwinm. r9,r29,0x0,0x18,0x1f
+  082C6FA94  394A0001             addi r10,r10,0x1
+  082C6FA98  396B0004             addi r11,r11,0x4
+  082C6FA9C  4182FFD8             beq 0x82c6fa74
+LAB_82c6faa0:
+  082C6FAA0  57AB063F             rlwinm. r11,r29,0x0,0x18,0x1f
+  082C6FAA4  4182002C             beq 0x82c6fad0
+  082C6FAA8  3D6084DB             lis r11,-0x7b25
+  082C6FAAC  7FC4F378             or r4,r30,r30
+  082C6FAB0  3BEB228C             addi r31,r11,0x228c
+  082C6FAB4  806B228C             lwz r3,0x228c(r11)
+  082C6FAB8  48000581             bl 0x82c70038
+  082C6FABC  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082C6FAC0  40820010             bne 0x82c6fad0
+  082C6FAC4  7FE4FB78             or r4,r31,r31
+  082C6FAC8  7FC3F378             or r3,r30,r30
+  082C6FACC  480005AD             bl 0x82c70078
+LAB_82c6fad0:
+  082C6FAD0  7FA3EB78             or r3,r29,r29
+  082C6FAD4  38210070             addi r1,r1,0x70
+  082C6FAD8  4800EAA4             b 0x82c7e57c
 
 ; 082C6FAE0  bdLogSubscriber::publish  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdPlatform/bdPlatformLog/bdPlatformLog.cpp:114)
   082C6FAE0  7CC53378             or r5,r6,r6

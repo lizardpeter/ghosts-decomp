@@ -31,6 +31,35 @@
 ; 082C669B0  bdProfileInfo::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdProfiles/bdProfileInfo.cpp:28)
   082C669B0  7D8802A6             mfspr r12,LR
   082C669B4  48017B79             bl 0x82c7e52c
+  082C669B8  3BE1FF90             subi r31,r1,0x70
+  082C669BC  9421FF90             stwu r1,-0x70(r1)
+  082C669C0  7C9E2378             or r30,r4,r4
+  082C669C4  909F008C             stw r4,0x8c(r31)
+  082C669C8  38830008             addi r4,r3,0x8
+  082C669CC  807E0000             lwz r3,0x0(r30)
+  082C669D0  4BFE74C9             bl 0x82c4de98
+  082C669D4  7C7D1B78             or r29,r3,r3
+  082C669D8  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082C669DC  40820038             bne 0x82c66a14
+  082C669E0  3D00822B             lis r8,-0x7dd5
+  082C669E4  3D60822B             lis r11,-0x7dd5
+  082C669E8  3D40822B             lis r10,-0x7dd5
+  082C669EC  3CA0822B             lis r5,-0x7dd5
+  082C669F0  3C80822B             lis r4,-0x7dd5
+  082C669F4  38C87340             addi r6,r8,0x7340
+  082C669F8  392B315C             addi r9,r11,0x315c
+  082C669FC  38EA7320             addi r7,r10,0x7320
+  082C66A00  38A57310             addi r5,r5,0x7310
+  082C66A04  3884FA8C             subi r4,r4,0x574
+  082C66A08  39000020             li r8,0x20
+  082C66A0C  38600002             li r3,0x2
+  082C66A10  48009219             bl 0x82c6fc28
+LAB_82c66a14:
+  082C66A14  7FC3F378             or r3,r30,r30
+  082C66A18  4B6EA121             bl 0x82350b38
+  082C66A1C  7FA3EB78             or r3,r29,r29
+  082C66A20  383F0070             addi r1,r31,0x70
+  082C66A24  48017B58             b 0x82c7e57c
 
 ; 082C669A0  bdProfileInfo::sizeOf  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdProfiles/bdProfileInfo.cpp:38)
   082C669A0  38600010             li r3,0x10

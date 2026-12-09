@@ -17,11 +17,73 @@ undefined4 * LEAPCORE__CFilterSkin__CFilterSkin(undefined4 *param_1)
 
 // 082A38570  LEAPCORE::CFilterSkin::Create  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/filterskin.cpp:95)
 
-void LEAPCORE__CFilterSkin__Create(void)
+void LEAPCORE__CFilterSkin__Create
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined4 *param_4,
+               undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined8 uVar1;
+  int iVar2;
+  undefined4 in_stack_00000054;
+  undefined4 in_stack_0000005c;
+  undefined4 in_stack_00000064;
+  undefined4 in_stack_0000006c;
+  undefined4 in_stack_00000074;
+  undefined4 local_30;
+  undefined4 local_2c [11];
+  
+  uVar1 = FUN_82a8cfdc();
+  local_30 = 0;
+  local_2c[0] = 0;
+  iVar2 = LEAPCORE__CSWFilter__CreateFilter
+                    (param_2,param_5,param_6,param_7,param_8,in_stack_00000054,in_stack_0000005c,
+                     &local_30);
+  if ((-1 < iVar2) &&
+     (iVar2 = LEAPCORE__CBaseSkin__CreateSkin<LEAPCORE::CFilterSkin,LEAPCORE::CSWFilter>
+                        (uVar1,in_stack_0000006c,param_3,local_30,in_stack_00000064,
+                         in_stack_00000074,local_2c), -1 < iVar2)) {
+    *param_4 = local_2c[0];
+  }
+  return;
+}
+
+
+// 082A38490  LEAPCORE::CBaseSkin::CreateSkin<LEAPCORE::CFilterSkin,LEAPCORE::CSWFilter>  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/baseskin.h:134)
+
+longlong LEAPCORE__CBaseSkin__CreateSkin<LEAPCORE::CFilterSkin,LEAPCORE::CSWFilter>
+                   (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+                   undefined8 param_5,undefined8 param_6,int *param_7)
+
+{
+  undefined4 *puVar2;
+  ulonglong uVar1;
+  int iVar3;
+  int *piVar4;
+  longlong lVar5;
+  
+  puVar2 = (undefined4 *)FUN_82a8cfcc();
+  uVar1 = CMemoryHelper__New(0xffffffff84839630,0x20,0x20970006,0);
+  if ((uVar1 & 0xffffffff) == 0) {
+    iVar3 = 0;
+  }
+  else {
+    iVar3 = LEAPCORE__CFilterSkin__CFilterSkin(uVar1,puVar2,param_5,param_2,param_4);
+  }
+  if (iVar3 == 0) {
+    lVar5 = -0x7ff8fff2;
+  }
+  else {
+    piVar4 = (int *)(iVar3 + 4);
+    lVar5 = (**(code **)*puVar2)(puVar2,param_3,piVar4,param_6);
+    if (lVar5 < 0) {
+      (**(code **)(*piVar4 + 4))(piVar4,0);
+      operator_delete();
+    }
+    else {
+      *param_7 = iVar3;
+    }
+  }
+  return lVar5;
 }
 
 

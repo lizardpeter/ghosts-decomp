@@ -2,21 +2,144 @@
 
 // 0824FBFC8  FXIW_LimitStabilizeTimeForEffectDef_Recurse  (EffectsCore/fx_update_effect_time.cpp:16)
 
-void FXIW_LimitStabilizeTimeForEffectDef_Recurse(void)
+undefined8 FXIW_LimitStabilizeTimeForEffectDef_Recurse(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  int iVar2;
+  undefined8 uVar1;
+  longlong lVar3;
+  int iVar4;
+  longlong lVar5;
+  undefined8 uVar6;
+  
+  iVar2 = FUN_82a8cfd0();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff82062fc8,0x1b,0,0xffffffff82000bdc,0xffffffff82062fb4);
+    MyAssertHandler(0xffffffff82062fc8,0x2a,0,0xffffffff82000bdc,0xffffffff82058bb0);
+  }
+  uVar6 = 0;
+  iVar4 = 0;
+  lVar3 = (ulonglong)*(uint *)(iVar2 + 0x18) + (ulonglong)*(uint *)(iVar2 + 0x14) +
+          (ulonglong)*(uint *)(iVar2 + 0x10);
+  if (lVar3 != 0) {
+    lVar5 = 0;
+    do {
+      uVar1 = FXIW_LimitStabilizeTimeForElemDef_Recurse
+                        ((ulonglong)*(uint *)(iVar2 + 0x30) + lVar5,1,param_2);
+      if ((int)uVar6 < (int)uVar1) {
+        uVar6 = uVar1;
+      }
+      if ((int)param_2 <= (int)uVar6) {
+        return param_2;
+      }
+      iVar4 = iVar4 + 1;
+      lVar5 = lVar5 + 0x104;
+    } while (iVar4 != (int)lVar3);
+  }
+  return uVar6;
+}
+
+
+// 0824FBF50  FXIW_LimitStabilizeTimeForElemDef_SelfOnly  (EffectsCore/fx_update_effect_time.cpp:79)
+
+longlong FXIW_LimitStabilizeTimeForElemDef_SelfOnly(int param_1,char param_2)
+
+{
+  int iVar1;
+  longlong lVar2;
+  
+  if (*(char *)(param_1 + 0xb4) == '\x03') {
+    return 0x7fffffff;
+  }
+  lVar2 = (ulonglong)*(uint *)(param_1 + 0x38) + (ulonglong)*(uint *)(param_1 + 0x34) +
+          (ulonglong)*(uint *)(param_1 + 0x30) + (ulonglong)*(uint *)(param_1 + 0x2c);
+  if ((param_2 != '\0') && (iVar1 = *(int *)(param_1 + 0xc), 0 < iVar1)) {
+    if (iVar1 == 0x7fffffff) {
+      return 0x7fffffff;
+    }
+    lVar2 = (longlong)(iVar1 + -1) * (longlong)*(int *)(param_1 + 8) + lVar2;
+  }
+  return lVar2;
 }
 
 
 // 0824FC0A0  FXIW_LimitStabilizeTimeForElemDef_Recurse  (EffectsCore/fx_update_effect_time.cpp:105)
 
-void FXIW_LimitStabilizeTimeForElemDef_Recurse(void)
+longlong FXIW_LimitStabilizeTimeForElemDef_Recurse
+                   (undefined8 param_1,undefined8 param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  int iVar4;
+  longlong lVar1;
+  longlong lVar2;
+  longlong lVar3;
+  int iVar5;
+  undefined4 *puVar6;
+  int iVar7;
+  
+  iVar4 = FUN_82a8cfd0();
+  if (iVar4 == 0) {
+    MyAssertHandler(0xffffffff82062fc8,0x73,0,0xffffffff82000bdc,0xffffffff8205a39c);
+  }
+  lVar1 = FXIW_LimitStabilizeTimeForElemDef_SelfOnly(iVar4,param_2);
+  iVar7 = (int)param_3;
+  lVar3 = param_3;
+  if ((int)lVar1 < iVar7) {
+    lVar3 = lVar1;
+    if (*(char *)(iVar4 + 0xb4) == '\x0e') {
+      if (*(char *)(iVar4 + 0xb5) == '\x01') {
+        lVar2 = FXIW_LimitStabilizeTimeForEffectDef_Recurse(*(undefined4 *)(iVar4 + 0xc0),param_3);
+        if ((int)lVar1 < (int)lVar2) {
+          lVar3 = lVar2;
+        }
+        if (iVar7 <= (int)lVar3) {
+          return param_3;
+        }
+      }
+      else {
+        puVar6 = *(undefined4 **)(iVar4 + 0xc0);
+        iVar5 = 0;
+        if (*(char *)(iVar4 + 0xb5) != '\0') {
+          do {
+            lVar2 = FXIW_LimitStabilizeTimeForEffectDef_Recurse(*puVar6,param_3);
+            if ((int)lVar3 < (int)lVar2) {
+              lVar3 = lVar2;
+            }
+            if (iVar7 <= (int)lVar3) {
+              return param_3;
+            }
+            iVar5 = iVar5 + 1;
+            puVar6 = puVar6 + 1;
+          } while (iVar5 < (int)(uint)*(byte *)(iVar4 + 0xb5));
+        }
+      }
+    }
+    if (*(int *)(iVar4 + 0xe0) != 0) {
+      lVar2 = FXIW_LimitStabilizeTimeForEffectDef_Recurse(*(int *)(iVar4 + 0xe0),param_3);
+      if ((int)lVar3 < (int)(lVar2 + lVar1)) {
+        lVar3 = lVar2 + lVar1;
+      }
+      if (iVar7 <= (int)lVar3) {
+        return param_3;
+      }
+    }
+    if (*(int *)(iVar4 + 0xdc) != 0) {
+      lVar2 = FXIW_LimitStabilizeTimeForEffectDef_Recurse(*(int *)(iVar4 + 0xdc),param_3);
+      if ((int)lVar3 < (int)(lVar2 + lVar1)) {
+        lVar3 = lVar2 + lVar1;
+      }
+      if (iVar7 <= (int)lVar3) {
+        return param_3;
+      }
+    }
+    if (*(int *)(iVar4 + 0xe4) != 0) {
+      lVar2 = FXIW_LimitStabilizeTimeForEffectDef_Recurse(*(int *)(iVar4 + 0xe4),param_3);
+      if ((int)lVar3 < (int)(lVar2 + lVar1)) {
+        lVar3 = lVar2 + lVar1;
+      }
+    }
+  }
+  return lVar3;
 }
 
 

@@ -321,10 +321,29 @@ bool XCOMPRESS__read_main_and_secondary_trees(int param_1)
 
 // 082A00310  XCOMPRESS::read_aligned_offset_tree  (<external>/xenon/xdknov12/core/private/flash/corelibs/compression/codec/lzx/decoder/dectree.cpp:356)
 
-void XCOMPRESS__read_aligned_offset_tree(void)
+bool XCOMPRESS__read_aligned_offset_tree(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar1;
+  undefined1 uVar2;
+  char cVar3;
+  bool bVar4;
+  int iVar5;
+  
+  iVar1 = FUN_82a8cfdc();
+  iVar5 = 0;
+  do {
+    uVar2 = XCOMPRESS__getbits(iVar1,3);
+    *(undefined1 *)(iVar1 + 0xe34 + iVar5) = uVar2;
+    iVar5 = iVar5 + 1;
+  } while (iVar5 < 8);
+  if (*(char *)(iVar1 + 0x2eb7) == '\0') {
+    cVar3 = XCOMPRESS__make_table_8bit(iVar1,iVar1 + 0xe34,iVar1 + 0xdb4);
+    bVar4 = cVar3 != '\0';
+  }
+  else {
+    bVar4 = false;
+  }
+  return bVar4;
 }
 

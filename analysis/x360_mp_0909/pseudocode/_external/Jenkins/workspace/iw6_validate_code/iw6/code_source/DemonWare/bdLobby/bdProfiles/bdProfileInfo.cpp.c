@@ -34,11 +34,20 @@ void bdProfileInfo__serialize(void)
 
 // 082C669B0  bdProfileInfo::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdProfiles/bdProfileInfo.cpp:28)
 
-void bdProfileInfo__deserialize(void)
+ulonglong bdProfileInfo__deserialize(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  longlong lVar1;
+  ulonglong uVar2;
+  
+  lVar1 = FUN_82c7e52c();
+  uVar2 = bdByteBuffer__readUInt64(*(undefined4 *)param_2,lVar1 + 8);
+  if ((uVar2 & 0xff) == 0) {
+    bdLogMessage(2,0xffffffff822afa8c,0xffffffff822b7310,0xffffffff822b7340,0xffffffff822b7320,0x20,
+                 0xffffffff822b315c);
+  }
+  bdReference<bdByteBuffer>___bdReference<bdByteBuffer>(param_2);
+  return uVar2;
 }
 
 

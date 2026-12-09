@@ -35,11 +35,40 @@ undefined8 yarrow_test(void)
 
 // 082AB5ED8  yarrow_add_entropy  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtomcrypt-1.17/src/prngs/yarrow.c:136)
 
-void yarrow_add_entropy(void)
+undefined8 yarrow_add_entropy(undefined8 param_1,undefined8 param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  int iVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  int iVar4;
+  undefined1 auStack_b0 [112];
+  uintptr_t local_40;
+  
+  uVar2 = FUN_82a8cfd0();
+  iVar1 = (int)param_3;
+  local_40 = DAT_82c14860;
+  uVar3 = hash_is_valid(*(undefined4 *)(iVar1 + 4));
+  if ((int)uVar3 == 0) {
+    uVar3 = (**(code **)(&DAT_84844c64 + *(int *)(iVar1 + 4) * 0x68))(auStack_b0);
+    if ((int)uVar3 == 0) {
+      iVar4 = *(int *)(iVar1 + 4) * 0x68;
+      uVar3 = (**(code **)(&DAT_84844c68 + iVar4))
+                        (auStack_b0,param_3 + 8,*(undefined4 *)(&DAT_84844c18 + iVar4));
+      if (((int)uVar3 == 0) &&
+         (uVar3 = (**(code **)(&DAT_84844c68 + *(int *)(iVar1 + 4) * 0x68))
+                            (auStack_b0,uVar2,param_2), (int)uVar3 == 0)) {
+        uVar3 = (**(code **)(&DAT_84844c6c + *(int *)(iVar1 + 4) * 0x68))(auStack_b0,param_3 + 8);
+        __security_check_cookie(local_40);
+        return uVar3;
+      }
+    }
+    __security_check_cookie(local_40);
+  }
+  else {
+    __security_check_cookie(local_40);
+  }
+  return uVar3;
 }
 
 
@@ -65,11 +94,16 @@ void yarrow_ready(int *param_1)
 
 // 082AB60C0  yarrow_read  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtomcrypt-1.17/src/prngs/yarrow.c:229)
 
-void yarrow_read(void)
+ulonglong yarrow_read(undefined8 param_1,ulonglong param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined8 uVar1;
+  longlong lVar2;
+  
+  uVar1 = FUN_82a8cfdc();
+  zeromem();
+  lVar2 = ctr_encrypt(uVar1,uVar1,param_2,param_3 + 0x88);
+  return -(ulonglong)(lVar2 == 0) & param_2;
 }
 
 
@@ -85,11 +119,29 @@ void yarrow_done(longlong param_1)
 
 // 082AB6110  yarrow_export  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtomcrypt-1.17/src/prngs/yarrow.c:276)
 
-void yarrow_export(void)
+undefined8 yarrow_export(undefined8 param_1,uint *param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined8 uVar1;
+  int iVar2;
+  
+  uVar1 = FUN_82a8cfdc();
+  if (*param_2 < 0x40) {
+    uVar1 = 6;
+    *param_2 = 0x40;
+  }
+  else {
+    zeromem(uVar1,0x40);
+    iVar2 = ctr_encrypt(uVar1,uVar1,0x40,param_3 + 0x88);
+    if (iVar2 == 0) {
+      uVar1 = 0;
+      *param_2 = 0x40;
+    }
+    else {
+      uVar1 = 9;
+    }
+  }
+  return uVar1;
 }
 
 

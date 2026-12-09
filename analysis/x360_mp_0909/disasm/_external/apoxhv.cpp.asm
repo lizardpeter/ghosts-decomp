@@ -3,6 +3,39 @@
 ; 082BF2170  CreateAPOXHV  (<external>/xenon/xdknov12/core/private/xdk/xtl/xhv2/apoxhv.cpp:22)
   082BF2170  7D8802A6             mfspr r12,LR
   082BF2174  4808C3B9             bl 0x82c7e52c
+  082BF2178  9421FF90             stwu r1,-0x70(r1)
+  082BF217C  7C7F1B78             or r31,r3,r3
+  082BF2180  7C9E2378             or r30,r4,r4
+  082BF2184  3BA00000             li r29,0x0
+  082BF2188  2B030000             cmplwi cr6,r3,0x0
+  082BF218C  409A0010             bne cr6,0x82bf219c
+  082BF2190  3FA08000             lis r29,-0x8000
+  082BF2194  63BD4003             ori r29,r29,0x4003
+  082BF2198  48000044             b 0x82bf21dc
+LAB_82bf219c:
+  082BF219C  3C80608A             lis r4,0x608a
+  082BF21A0  38600854             li r3,0x854
+  082BF21A4  60842002             ori r4,r4,0x2002
+  082BF21A8  4BD47811             bl 0x829399b8
+  082BF21AC  28030000             cmplwi r3,0x0
+  082BF21B0  4182000C             beq 0x82bf21bc
+  082BF21B4  4BFFF66D             bl 0x82bf1820
+  082BF21B8  48000008             b 0x82bf21c0
+LAB_82bf21bc:
+  082BF21BC  38600000             li r3,0x0
+LAB_82bf21c0:
+  082BF21C0  2B030000             cmplwi cr6,r3,0x0
+  082BF21C4  419A0010             beq cr6,0x82bf21d4
+  082BF21C8  93C30020             stw r30,0x20(r3)
+  082BF21CC  907F0000             stw r3,0x0(r31)
+  082BF21D0  4800000C             b 0x82bf21dc
+LAB_82bf21d4:
+  082BF21D4  3FA08007             lis r29,-0x7ff9
+  082BF21D8  63BD000E             ori r29,r29,0xe
+LAB_82bf21dc:
+  082BF21DC  7FA3EB78             or r3,r29,r29
+  082BF21E0  38210070             addi r1,r1,0x70
+  082BF21E4  4808C398             b 0x82c7e57c
 
 ; 082BF1810  ReleaseAPOXHV  (<external>/xenon/xdknov12/core/private/xdk/xtl/xhv2/apoxhv.cpp:42)
   082BF1810  81630000             lwz r11,0x0(r3)
@@ -257,6 +290,9 @@ LAB_82bf19f8:
 ; 082BF1AE0  CAPOXHV::Process  (<external>/xenon/xdknov12/core/private/xdk/xtl/xhv2/apoxhv.cpp:247)
   082BF1AE0  7D8802A6             mfspr r12,LR
   082BF1AE4  4808CA1D             bl 0x82c7e500
+  082BF1AE8  3981FF88             subi r12,r1,0x78
+  082BF1AEC  4808CE99             bl 0x82c7e984
+  082BF1AF0  3980FF50             li r12,-0xb0
 
 ; 082BF21E8  CAPOXHV::`scalar_deleting_destructor'  (line unknown)
   082BF21E8  7D8802A6             mfspr r12,LR

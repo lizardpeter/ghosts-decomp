@@ -33,6 +33,109 @@ void SV_DisplaySaveErrorUI(void)
 }
 
 
+// 0825FC1B0  BuildCleanSavePath  (game/savedevice_xenon.cpp:91)
+
+ulonglong BuildCleanSavePath(undefined8 param_1,ulonglong param_2,ulonglong param_3,int param_4)
+
+{
+  char cVar1;
+  bool bVar2;
+  bool bVar3;
+  int iVar5;
+  ulonglong uVar4;
+  int iVar6;
+  char *pcVar7;
+  char *pcVar8;
+  ulonglong uVar9;
+  char local_90 [144];
+  int iVar10;
+  
+  iVar5 = FUN_82a8cfc8();
+  if ((param_3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82091a60,0x61,0,0xffffffff82000bdc,0xffffffff82044a20);
+  }
+  if (iVar5 == 0) {
+    MyAssertHandler(0xffffffff82091a60,0x62,0,0xffffffff82000bdc,0xffffffff82091ccc);
+  }
+  uVar4 = param_3;
+  if (param_4 == 1) {
+    pcVar7 = (char *)(iVar5 + -1);
+    pcVar8 = PTR_s_savegame_svg_82b0d1e0 + -1;
+    do {
+      pcVar8 = pcVar8 + 1;
+      cVar1 = *pcVar8;
+      pcVar7 = pcVar7 + 1;
+      *pcVar7 = cVar1;
+    } while (cVar1 != '\0');
+    uVar4 = 1;
+  }
+  else {
+    do {
+      pcVar8 = (char *)uVar4;
+      uVar4 = uVar4 + 1;
+    } while (*pcVar8 != '\0');
+    uVar4 = (uVar4 - param_3) - 1 & 0xffffffff;
+    if ((uVar4 < (param_2 & 0xffffffff)) && (uVar4 < 0x40)) {
+      uVar9 = 0;
+      iVar10 = 0;
+      if (uVar4 != 0) {
+        do {
+          iVar10 = (int)uVar9;
+          cVar1 = *(char *)(iVar10 + (int)param_3);
+          if ((cVar1 == '/') || (cVar1 == '\\')) {
+            if ((param_4 == 0) ||
+               (((uVar9 & 0xffffffff) == 8 &&
+                (iVar6 = I_strnicmp(param_3,0xffffffff82091cc0,8), iVar6 == 0)))) {
+              local_90[iVar10] = '/';
+            }
+            else {
+              local_90[iVar10] = '-';
+            }
+          }
+          else {
+            if (((cVar1 < 'a') || ('z' < cVar1)) && ((cVar1 < 'A' || ('Z' < cVar1)))) {
+              bVar2 = false;
+            }
+            else {
+              bVar2 = true;
+            }
+            if (bVar2) {
+LAB_825fc320:
+              bVar3 = true;
+            }
+            else {
+              if ((cVar1 < '0') || (bVar2 = true, '9' < cVar1)) {
+                bVar2 = false;
+              }
+              bVar3 = false;
+              if (bVar2) goto LAB_825fc320;
+            }
+            if (((bVar3) || (cVar1 == '_')) || (bVar2 = false, cVar1 == '-')) {
+              bVar2 = true;
+            }
+            if (!bVar2) {
+              Com_Printf(10,0xffffffff82091c60,param_3);
+              return 0;
+            }
+            local_90[iVar10] = cVar1;
+          }
+          uVar9 = uVar9 + 1;
+          iVar10 = (int)uVar9;
+        } while ((uVar9 & 0xffffffff) < uVar4);
+      }
+      local_90[iVar10] = '\0';
+      uVar4 = Com_sprintf(iVar5,0x40,0xffffffff820915d4,local_90);
+      uVar4 = (uVar4 & 0xffffffff) >> 0x1f ^ 1;
+    }
+    else {
+      Com_Printf(10,0xffffffff82091c44,param_3);
+      uVar4 = 0;
+    }
+  }
+  return uVar4;
+}
+
+
 // 0825FBAF0  SaveDevice_IsAccessingDevice  (game/savedevice_xenon.cpp:141)
 
 undefined1 SaveDevice_IsAccessingDevice(void)
@@ -51,7 +154,6 @@ undefined8 WriteSaveToDevice(undefined8 param_1)
   
   DAT_839933d9 = 0;
   if (DAT_839933d8 != '\0') {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82091a60,0x98,0,0xffffffff82000bdc,0xffffffff82091d14);
   }
   DAT_839933d8 = 1;
@@ -103,7 +205,6 @@ undefined8 WriteSaveToDeviceInternal(void)
   Profile_Begin(0xf8);
   iVar1 = *(int *)(iVar9 + 0x500);
   if (iVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82091a60,0xc6,0,0xffffffff82000bdc,0xffffffff82007e24);
   }
   uVar2 = CL_ControllerIndexFromClientNum(0);
@@ -223,7 +324,6 @@ undefined8 OpenDevice(undefined8 param_1,int *param_2)
   
   cVar3 = Sys_IsMainThread();
   if (cVar3 == '\0') {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82091a60,0x14e,0,0xffffffff82000bdc,0xffffffff820049cc);
   }
   uVar1 = CL_ControllerIndexFromClientNum(0);
@@ -246,32 +346,95 @@ void CloseDevice(undefined8 param_1)
 {
   R_BeginRemoteScreenUpdate();
   CloseContextFile(param_1);
-                    /* WARNING: Subroutine does not return */
   R_EndRemoteScreenUpdate();
+  return;
 }
 
 
 // 0825FBF78  SaveExists_OpenContextFile  (game/savedevice_xenon.cpp:381)
 
-void SaveExists_OpenContextFile(undefined8 param_1)
+undefined8 SaveExists_OpenContextFile(undefined8 param_1)
 
 {
   undefined8 uVar1;
   
   R_BeginRemoteScreenUpdate();
   uVar1 = CL_ControllerIndexFromClientNum(0);
-  OpenContextFile(param_1,0xffffffff820918a4,0,uVar1);
-                    /* WARNING: Subroutine does not return */
+  uVar1 = OpenContextFile(param_1,0xffffffff820918a4,0,uVar1);
   R_EndRemoteScreenUpdate();
+  return uVar1;
 }
 
 
 // 0825FBFD0  SaveExists  (game/savedevice_xenon.cpp:393)
 
-void SaveExists(void)
+undefined8 SaveExists(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  char *pcVar4;
+  longlong lVar1;
+  undefined8 uVar2;
+  char *pcVar5;
+  int iVar6;
+  longlong lVar3;
+  char local_530 [16];
+  int local_520 [328];
+  
+  pcVar4 = (char *)FUN_82a8cfdc();
+  lVar1 = Sys_Milliseconds();
+  if (pcVar4 == (char *)0x0) {
+    MyAssertHandler(0xffffffff82091a60,0x192,0,0xffffffff82000bdc,0xffffffff82091c38);
+  }
+  if (*pcVar4 == '\0') {
+    Com_Printf(0,0xffffffff82091c04,pcVar4);
+    uVar2 = 0;
+  }
+  else {
+    R_Cinematic_PausePreload(1);
+    R_BeginRemoteScreenUpdate();
+    uVar2 = CL_ControllerIndexFromClientNum(0);
+    uVar2 = OpenContextFile(pcVar4,0xffffffff820918a4,0,uVar2);
+    R_EndRemoteScreenUpdate();
+    pcVar5 = (char *)Memcard_GetOpenError();
+    if (*pcVar5 == '\0') {
+      R_BeginRemoteScreenUpdate();
+      ReadFromMemoryCard(uVar2,local_520,0x500,local_530);
+      R_BeginRemoteScreenUpdate();
+      CloseContextFile(uVar2);
+      R_EndRemoteScreenUpdate();
+      R_EndRemoteScreenUpdate();
+      R_Cinematic_PausePreload(0);
+      lVar3 = Sys_Milliseconds();
+      Com_Printf(0x10,0xffffffff82091b90,lVar3 - lVar1);
+      if (local_530[0] == '\0') {
+        if (local_520[0] == 0x42c) {
+          uVar2 = 1;
+        }
+        else if (local_520[0] == 0) {
+          Com_Printf(0,0xffffffff82091b08,pcVar4,0);
+          uVar2 = 0;
+        }
+        else {
+          Com_Printf(0,0xffffffff82091ab8,pcVar4,local_520[0],0x42c);
+          uVar2 = 0;
+        }
+      }
+      else {
+        Com_Printf(0,0xffffffff82091b5c,pcVar4);
+        uVar2 = 0;
+      }
+    }
+    else {
+      R_BeginRemoteScreenUpdate();
+      CloseContextFile(uVar2);
+      R_EndRemoteScreenUpdate();
+      Com_Printf(0,0xffffffff82091bc0,pcVar4);
+      iVar6 = Memcard_GetOpenError();
+      Com_Printf(0,0xffffffff82091ba8,*(undefined4 *)(iVar6 + 8));
+      R_Cinematic_PausePreload(0);
+      uVar2 = 0;
+    }
+  }
+  return uVar2;
 }
 

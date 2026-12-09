@@ -3,6 +3,37 @@
 ; 082BEF318  RTpFindProcMode  (<external>/xenon/xdknov12/core/private/xdk/xtl/xhv2/remotetalker.c:34)
   082BEF318  7D8802A6             mfspr r12,LR
   082BEF31C  4808F20D             bl 0x82c7e528
+  082BEF320  9421FF80             stwu r1,-0x80(r1)
+  082BEF324  81630014             lwz r11,0x14(r3)
+  082BEF328  7C7F1B78             or r31,r3,r3
+  082BEF32C  7C9C2378             or r28,r4,r4
+  082BEF330  3BC00000             li r30,0x0
+  082BEF334  2B0B0000             cmplwi cr6,r11,0x0
+  082BEF338  40990038             ble cr6,0x82bef370
+  082BEF33C  3BA3000C             addi r29,r3,0xc
+LAB_82bef340:
+  082BEF340  807D0000             lwz r3,0x0(r29)
+  082BEF344  81630000             lwz r11,0x0(r3)
+  082BEF348  816B0018             lwz r11,0x18(r11)
+  082BEF34C  7D6903A6             mtspr CTR,r11
+  082BEF350  4E800421             bctrl
+  082BEF354  7F1C1840             cmplw cr6,r28,r3
+  082BEF358  419A0024             beq cr6,0x82bef37c
+  082BEF35C  817F0014             lwz r11,0x14(r31)
+  082BEF360  3BDE0001             addi r30,r30,0x1
+  082BEF364  3BBD0004             addi r29,r29,0x4
+  082BEF368  7F1E5840             cmplw cr6,r30,r11
+  082BEF36C  4198FFD4             blt cr6,0x82bef340
+LAB_82bef370:
+  082BEF370  38600000             li r3,0x0
+LAB_82bef374:
+  082BEF374  38210080             addi r1,r1,0x80
+  082BEF378  4808F200             b 0x82c7e578
+LAB_82bef37c:
+  082BEF37C  397E0003             addi r11,r30,0x3
+  082BEF380  556B103A             rlwinm r11,r11,0x2,0x0,0x1d
+  082BEF384  7C6BF82E             lwzx r3,r11,r31
+  082BEF388  4BFFFFEC             b 0x82bef374
 
 ; 082BEF390  RTpInitXAudio2  (<external>/xenon/xdknov12/core/private/xdk/xtl/xhv2/remotetalker.c:81)
   082BEF390  7D8802A6             mfspr r12,LR
@@ -222,6 +253,193 @@ LAB_82bef690:
 ; 082BEF6A8  RemoteTalkerSetOutputVolumes  (<external>/xenon/xdknov12/core/private/xdk/xtl/xhv2/remotetalker.c:268)
   082BEF6A8  7D8802A6             mfspr r12,LR
   082BEF6AC  4808EE5D             bl 0x82c7e508
+  082BEF6B0  DBC1FF88             stfd f30,-0x78(r1)
+  082BEF6B4  DBE1FF90             stfd f31,-0x70(r1)
+  082BEF6B8  9421FF00             stwu r1,-0x100(r1)
+  082BEF6BC  3D608200             lis r11,-0x7e00
+  082BEF6C0  8143004C             lwz r10,0x4c(r3)
+  082BEF6C4  39210074             addi r9,r1,0x74
+  082BEF6C8  3B200000             li r25,0x0
+  082BEF6CC  7C7E1B78             or r30,r3,r3
+  082BEF6D0  2B0A0000             cmplwi cr6,r10,0x0
+  082BEF6D4  C3CB12C4             lfs f30,0x12c4(r11)
+  082BEF6D8  7F23CB78             or r3,r25,r25
+  082BEF6DC  D3C10070             stfs f30,0x70(r1)
+  082BEF6E0  93290000             stw r25,0x0(r9)
+  082BEF6E4  93290004             stw r25,0x4(r9)
+  082BEF6E8  7F34CB78             or r20,r25,r25
+  082BEF6EC  93290008             stw r25,0x8(r9)
+  082BEF6F0  7F35CB78             or r21,r25,r25
+  082BEF6F4  409A0254             bne cr6,0x82bef948
+  082BEF6F8  3B600001             li r27,0x1
+  082BEF6FC  83BE0044             lwz r29,0x44(r30)
+  082BEF700  39610060             addi r11,r1,0x60
+  082BEF704  93610060             stw r27,0x60(r1)
+  082BEF708  7F76DB78             or r22,r27,r27
+  082BEF70C  93610064             stw r27,0x64(r1)
+  082BEF710  3BE00054             li r31,0x54
+  082BEF714  93610068             stw r27,0x68(r1)
+  082BEF718  3AFEFFD0             subi r23,r30,0x30
+  082BEF71C  9361006C             stw r27,0x6c(r1)
+  082BEF720  3B0BFFAC             subi r24,r11,0x54
+LAB_82bef724:
+  082BEF724  815E0008             lwz r10,0x8(r30)
+  082BEF728  7D7F502E             lwzx r11,r31,r10
+  082BEF72C  2B0B0000             cmplwi cr6,r11,0x0
+  082BEF730  419A0090             beq cr6,0x82bef7c0
+  082BEF734  5569003E             rlwinm r9,r11,0x0,0x0,0x1f
+  082BEF738  7D77F82E             lwzx r11,r23,r31
+  082BEF73C  3D000001             lis r8,0x1
+  082BEF740  2B0BFFFF             cmplwi cr6,r11,0xffff
+  082BEF744  816900D4             lwz r11,0xd4(r9)
+  082BEF748  556B031E             rlwinm r11,r11,0x0,0xc,0xf
+  082BEF74C  7D0B4050             subf r8,r11,r8
+  082BEF750  7D080034             cntlzw r8,r8
+  082BEF754  5508DFFE             rlwinm r8,r8,0x1b,0x1f,0x1f
+  082BEF758  40990008             ble cr6,0x82bef760
+  082BEF75C  7F74DB78             or r20,r27,r27
+LAB_82bef760:
+  082BEF760  2B0B0000             cmplwi cr6,r11,0x0
+  082BEF764  409A000C             bne cr6,0x82bef770
+  082BEF768  7F75DB78             or r21,r27,r27
+  082BEF76C  48000050             b 0x82bef7bc
+LAB_82bef770:
+  082BEF770  2F080000             cmpwi cr6,r8,0x0
+  082BEF774  409A0018             bne cr6,0x82bef78c
+  082BEF778  2F1D0000             cmpwi cr6,r29,0x0
+  082BEF77C  419A0044             beq cr6,0x82bef7c0
+  082BEF780  81690004             lwz r11,0x4(r9)
+  082BEF784  2F0B0000             cmpwi cr6,r11,0x0
+  082BEF788  409A0038             bne cr6,0x82bef7c0
+LAB_82bef78c:
+  082BEF78C  93210050             stw r25,0x50(r1)
+  082BEF790  38E00000             li r7,0x0
+  082BEF794  38C10050             addi r6,r1,0x50
+  082BEF798  7D7F502E             lwzx r11,r31,r10
+  082BEF79C  38A00001             li r5,0x1
+  082BEF7A0  806B0000             lwz r3,0x0(r11)
+  082BEF7A4  7FC4F378             or r4,r30,r30
+  082BEF7A8  480C9E45             bl 0x82cb95ec
+  082BEF7AC  81610050             lwz r11,0x50(r1)
+  082BEF7B0  2F0B0000             cmpwi cr6,r11,0x0
+  082BEF7B4  409A000C             bne cr6,0x82bef7c0
+  082BEF7B8  7F36CB78             or r22,r25,r25
+LAB_82bef7bc:
+  082BEF7BC  7F38F92E             stwx r25,r24,r31
+LAB_82bef7c0:
+  082BEF7C0  3BFF0004             addi r31,r31,0x4
+  082BEF7C4  2B1F0064             cmplwi cr6,r31,0x64
+  082BEF7C8  4198FF5C             blt cr6,0x82bef724
+  082BEF7CC  39610070             addi r11,r1,0x70
+  082BEF7D0  3BE00054             li r31,0x54
+  082BEF7D4  3B8BFFAC             subi r28,r11,0x54
+  082BEF7D8  3D608200             lis r11,-0x7e00
+  082BEF7DC  3F407000             lis r26,0x7000
+  082BEF7E0  C3EB1214             lfs f31,0x1214(r11)
+LAB_82bef7e4:
+  082BEF7E4  817E0008             lwz r11,0x8(r30)
+  082BEF7E8  7D5F582E             lwzx r10,r31,r11
+  082BEF7EC  2B0A0000             cmplwi cr6,r10,0x0
+  082BEF7F0  419A0024             beq cr6,0x82bef814
+  082BEF7F4  554B003E             rlwinm r11,r10,0x0,0x0,0x1f
+  082BEF7F8  814B0004             lwz r10,0x4(r11)
+  082BEF7FC  2F0A0000             cmpwi cr6,r10,0x0
+  082BEF800  409A0014             bne cr6,0x82bef814
+  082BEF804  816B00CC             lwz r11,0xcc(r11)
+  082BEF808  7F7DDB78             or r29,r27,r27
+  082BEF80C  2F0B0000             cmpwi cr6,r11,0x0
+  082BEF810  409A0008             bne cr6,0x82bef818
+LAB_82bef814:
+  082BEF814  7F3DCB78             or r29,r25,r25
+LAB_82bef818:
+  082BEF818  2F150000             cmpwi cr6,r21,0x0
+  082BEF81C  419A0024             beq cr6,0x82bef840
+  082BEF820  817E0008             lwz r11,0x8(r30)
+  082BEF824  7D7F582E             lwzx r11,r31,r11
+  082BEF828  814B00D4             lwz r10,0xd4(r11)
+  082BEF82C  554A07FA             rlwinm r10,r10,0x0,0x1f,0x1d
+  082BEF830  914B00D4             stw r10,0xd4(r11)
+  082BEF834  807E0008             lwz r3,0x8(r30)
+  082BEF838  7C9F182E             lwzx r4,r31,r3
+  082BEF83C  4BFFCF55             bl 0x82bec790
+LAB_82bef840:
+  082BEF840  2F160000             cmpwi cr6,r22,0x0
+  082BEF844  409A0048             bne cr6,0x82bef88c
+  082BEF848  817E0008             lwz r11,0x8(r30)
+  082BEF84C  7D5F582E             lwzx r10,r31,r11
+  082BEF850  2B0A0000             cmplwi cr6,r10,0x0
+  082BEF854  419A0038             beq cr6,0x82bef88c
+  082BEF858  5543003E             rlwinm r3,r10,0x0,0x0,0x1f
+  082BEF85C  81630004             lwz r11,0x4(r3)
+  082BEF860  2F0B0000             cmpwi cr6,r11,0x0
+  082BEF864  409A0028             bne cr6,0x82bef88c
+  082BEF868  816300D4             lwz r11,0xd4(r3)
+  082BEF86C  556B07BD             rlwinm. r11,r11,0x0,0x1e,0x1e
+  082BEF870  40820018             bne 0x82bef888
+  082BEF874  4BFFE0F5             bl 0x82bed968
+  082BEF878  7F03D040             cmplw cr6,r3,r26
+  082BEF87C  419A000C             beq cr6,0x82bef888
+  082BEF880  2F1D0000             cmpwi cr6,r29,0x0
+  082BEF884  409A0008             bne cr6,0x82bef88c
+LAB_82bef888:
+  082BEF888  7F3FC12E             stwx r25,r31,r24
+LAB_82bef88c:
+  082BEF88C  480CA411             bl 0x82cb9c9c
+  082BEF890  2C030000             cmpwi r3,0x0
+  082BEF894  41820080             beq 0x82bef914
+  082BEF898  7D7FC02E             lwzx r11,r31,r24
+  082BEF89C  2F0B0000             cmpwi cr6,r11,0x0
+  082BEF8A0  419A0034             beq cr6,0x82bef8d4
+  082BEF8A4  7D7FB82E             lwzx r11,r31,r23
+  082BEF8A8  2B0BFFFF             cmplwi cr6,r11,0xffff
+  082BEF8AC  41990028             bgt cr6,0x82bef8d4
+  082BEF8B0  817E0008             lwz r11,0x8(r30)
+  082BEF8B4  7D5F582E             lwzx r10,r31,r11
+  082BEF8B8  2B0A0000             cmplwi cr6,r10,0x0
+  082BEF8BC  419A0014             beq cr6,0x82bef8d0
+  082BEF8C0  554B003E             rlwinm r11,r10,0x0,0x0,0x1f
+  082BEF8C4  816B0004             lwz r11,0x4(r11)
+  082BEF8C8  2F0B0000             cmpwi cr6,r11,0x0
+  082BEF8CC  409A0008             bne cr6,0x82bef8d4
+LAB_82bef8d0:
+  082BEF8D0  7FFCFD2E             stfsx f31,r28,r31
+LAB_82bef8d4:
+  082BEF8D4  2F140000             cmpwi cr6,r20,0x0
+  082BEF8D8  419A003C             beq cr6,0x82bef914
+  082BEF8DC  817E0008             lwz r11,0x8(r30)
+  082BEF8E0  7D5F582E             lwzx r10,r31,r11
+  082BEF8E4  2B0A0000             cmplwi cr6,r10,0x0
+  082BEF8E8  419A002C             beq cr6,0x82bef914
+  082BEF8EC  5543003E             rlwinm r3,r10,0x0,0x0,0x1f
+  082BEF8F0  816300D4             lwz r11,0xd4(r3)
+  082BEF8F4  556B07BD             rlwinm. r11,r11,0x0,0x1e,0x1e
+  082BEF8F8  40820018             bne 0x82bef910
+  082BEF8FC  4BFFE06D             bl 0x82bed968
+  082BEF900  7F03D040             cmplw cr6,r3,r26
+  082BEF904  419A000C             beq cr6,0x82bef910
+  082BEF908  2F1D0000             cmpwi cr6,r29,0x0
+  082BEF90C  409A0008             bne cr6,0x82bef914
+LAB_82bef910:
+  082BEF910  7FDCFD2E             stfsx f30,r28,r31
+LAB_82bef914:
+  082BEF914  3BFF0004             addi r31,r31,0x4
+  082BEF918  2B1F0064             cmplwi cr6,r31,0x64
+  082BEF91C  4198FEC8             blt cr6,0x82bef7e4
+  082BEF920  807E0048             lwz r3,0x48(r30)
+  082BEF924  39000000             li r8,0x0
+  082BEF928  38E10070             addi r7,r1,0x70
+  082BEF92C  809E0050             lwz r4,0x50(r30)
+  082BEF930  38C00004             li r6,0x4
+  082BEF934  38A00001             li r5,0x1
+  082BEF938  81630000             lwz r11,0x0(r3)
+  082BEF93C  816B0040             lwz r11,0x40(r11)
+  082BEF940  7D6903A6             mtspr CTR,r11
+  082BEF944  4E800421             bctrl
+LAB_82bef948:
+  082BEF948  38210100             addi r1,r1,0x100
+  082BEF94C  CBC1FF88             lfd f30,-0x78(r1)
+  082BEF950  CBE1FF90             lfd f31,-0x70(r1)
+  082BEF954  4808EC04             b 0x82c7e558
 
 ; 082BF0048  RemoteTalkerCreate  (<external>/xenon/xdknov12/core/private/xdk/xtl/xhv2/remotetalker.c:439)
   082BF0048  7D8802A6             mfspr r12,LR
@@ -394,30 +612,379 @@ LAB_82bf02a0:
 ; 082BEF958  RemoteTalkerDestroy  (<external>/xenon/xdknov12/core/private/xdk/xtl/xhv2/remotetalker.c:647)
   082BEF958  7D8802A6             mfspr r12,LR
   082BEF95C  4808EBCD             bl 0x82c7e528
+  082BEF960  9421FF70             stwu r1,-0x90(r1)
+  082BEF964  39610054             addi r11,r1,0x54
+  082BEF968  3B800000             li r28,0x0
+  082BEF96C  39400001             li r10,0x1
+  082BEF970  39210050             addi r9,r1,0x50
+  082BEF974  93810050             stw r28,0x50(r1)
+  082BEF978  7C7F1B78             or r31,r3,r3
+  082BEF97C  91410058             stw r10,0x58(r1)
+  082BEF980  938B0000             stw r28,0x0(r11)
+  082BEF984  2B030000             cmplwi cr6,r3,0x0
+  082BEF988  9121005C             stw r9,0x5c(r1)
+  082BEF98C  419A0130             beq cr6,0x82befabc
+  082BEF990  81630020             lwz r11,0x20(r3)
+  082BEF994  7F9DE378             or r29,r28,r28
+  082BEF998  2B0B0000             cmplwi cr6,r11,0x0
+  082BEF99C  40990024             ble cr6,0x82bef9c0
+  082BEF9A0  3BC30014             addi r30,r3,0x14
+LAB_82bef9a4:
+  082BEF9A4  807E0004             lwz r3,0x4(r30)
+  082BEF9A8  4BFFF671             bl 0x82bef018
+  082BEF9AC  3BBD0001             addi r29,r29,0x1
+  082BEF9B0  979E0004             stwu r28,0x4(r30)
+  082BEF9B4  817F0020             lwz r11,0x20(r31)
+  082BEF9B8  7F1D5840             cmplw cr6,r29,r11
+  082BEF9BC  4198FFE8             blt cr6,0x82bef9a4
+LAB_82bef9c0:
+  082BEF9C0  817F0014             lwz r11,0x14(r31)
+  082BEF9C4  7F9DE378             or r29,r28,r28
+  082BEF9C8  2B0B0000             cmplwi cr6,r11,0x0
+  082BEF9CC  40990030             ble cr6,0x82bef9fc
+  082BEF9D0  3BDF0008             addi r30,r31,0x8
+LAB_82bef9d4:
+  082BEF9D4  807E0004             lwz r3,0x4(r30)
+  082BEF9D8  81630000             lwz r11,0x0(r3)
+  082BEF9DC  816B0004             lwz r11,0x4(r11)
+  082BEF9E0  7D6903A6             mtspr CTR,r11
+  082BEF9E4  4E800421             bctrl
+  082BEF9E8  3BBD0001             addi r29,r29,0x1
+  082BEF9EC  979E0004             stwu r28,0x4(r30)
+  082BEF9F0  817F0014             lwz r11,0x14(r31)
+  082BEF9F4  7F1D5840             cmplw cr6,r29,r11
+  082BEF9F8  4198FFDC             blt cr6,0x82bef9d4
+LAB_82bef9fc:
+  082BEF9FC  817F004C             lwz r11,0x4c(r31)
+  082BEFA00  2B0B0000             cmplwi cr6,r11,0x0
+  082BEFA04  419A0068             beq cr6,0x82befa6c
+  082BEFA08  807F0048             lwz r3,0x48(r31)
+  082BEFA0C  2B030000             cmplwi cr6,r3,0x0
+  082BEFA10  419A0058             beq cr6,0x82befa68
+  082BEFA14  81630000             lwz r11,0x0(r3)
+  082BEFA18  3D408200             lis r10,-0x7e00
+  082BEFA1C  38A00000             li r5,0x0
+  082BEFA20  816B0030             lwz r11,0x30(r11)
+  082BEFA24  C02A12C4             lfs f1,0x12c4(r10)
+  082BEFA28  7D6903A6             mtspr CTR,r11
+  082BEFA2C  4E800421             bctrl
+  082BEFA30  807F0048             lwz r3,0x48(r31)
+  082BEFA34  38800000             li r4,0x0
+  082BEFA38  81630000             lwz r11,0x0(r3)
+  082BEFA3C  816B0008             lwz r11,0x8(r11)
+  082BEFA40  7D6903A6             mtspr CTR,r11
+  082BEFA44  4E800421             bctrl
+  082BEFA48  817F0050             lwz r11,0x50(r31)
+  082BEFA4C  38810058             addi r4,r1,0x58
+  082BEFA50  807F0048             lwz r3,0x48(r31)
+  082BEFA54  91610054             stw r11,0x54(r1)
+  082BEFA58  81630000             lwz r11,0x0(r3)
+  082BEFA5C  816B0004             lwz r11,0x4(r11)
+  082BEFA60  7D6903A6             mtspr CTR,r11
+  082BEFA64  4E800421             bctrl
+LAB_82befa68:
+  082BEFA68  939F004C             stw r28,0x4c(r31)
+LAB_82befa6c:
+  082BEFA6C  807F0048             lwz r3,0x48(r31)
+  082BEFA70  2B030000             cmplwi cr6,r3,0x0
+  082BEFA74  419A0018             beq cr6,0x82befa8c
+  082BEFA78  81630000             lwz r11,0x0(r3)
+  082BEFA7C  816B0048             lwz r11,0x48(r11)
+  082BEFA80  7D6903A6             mtspr CTR,r11
+  082BEFA84  4E800421             bctrl
+  082BEFA88  939F0048             stw r28,0x48(r31)
+LAB_82befa8c:
+  082BEFA8C  807F0050             lwz r3,0x50(r31)
+  082BEFA90  2B030000             cmplwi cr6,r3,0x0
+  082BEFA94  419A0018             beq cr6,0x82befaac
+  082BEFA98  81630000             lwz r11,0x0(r3)
+  082BEFA9C  816B0048             lwz r11,0x48(r11)
+  082BEFAA0  7D6903A6             mtspr CTR,r11
+  082BEFAA4  4E800421             bctrl
+  082BEFAA8  939F0050             stw r28,0x50(r31)
+LAB_82befaac:
+  082BEFAAC  3C80618A             lis r4,0x618a
+  082BEFAB0  7FE3FB78             or r3,r31,r31
+  082BEFAB4  60848010             ori r4,r4,0x8010
+  082BEFAB8  4BD48D09             bl 0x829387c0
+LAB_82befabc:
+  082BEFABC  38210090             addi r1,r1,0x90
+  082BEFAC0  4808EAB8             b 0x82c7e578
 
 ; 082BEFAC8  RemoteTalkerProcess  (<external>/xenon/xdknov12/core/private/xdk/xtl/xhv2/remotetalker.c:724)
   082BEFAC8  7D8802A6             mfspr r12,LR
   082BEFACC  4808EA61             bl 0x82c7e52c
+  082BEFAD0  9421FF80             stwu r1,-0x80(r1)
+  082BEFAD4  81630020             lwz r11,0x20(r3)
+  082BEFAD8  7C7F1B78             or r31,r3,r3
+  082BEFADC  3BA00000             li r29,0x0
+  082BEFAE0  2B0B0000             cmplwi cr6,r11,0x0
+  082BEFAE4  40990044             ble cr6,0x82befb28
+  082BEFAE8  3BC30014             addi r30,r3,0x14
+LAB_82befaec:
+  082BEFAEC  817E0004             lwz r11,0x4(r30)
+  082BEFAF0  38E10050             addi r7,r1,0x50
+  082BEFAF4  38C10054             addi r6,r1,0x54
+  082BEFAF8  E89F0000             ld r4,0x0(r31)
+  082BEFAFC  807F0008             lwz r3,0x8(r31)
+  082BEFB00  80AB0018             lwz r5,0x18(r11)
+  082BEFB04  4BFFCD55             bl 0x82bec858
+  082BEFB08  847E0004             lwzu r3,0x4(r30)
+  082BEFB0C  80A10050             lwz r5,0x50(r1)
+  082BEFB10  80810054             lwz r4,0x54(r1)
+  082BEFB14  4BFFF2AD             bl 0x82beedc0
+  082BEFB18  817F0020             lwz r11,0x20(r31)
+  082BEFB1C  3BBD0001             addi r29,r29,0x1
+  082BEFB20  7F1D5840             cmplw cr6,r29,r11
+  082BEFB24  4198FFC8             blt cr6,0x82befaec
+LAB_82befb28:
+  082BEFB28  817F0014             lwz r11,0x14(r31)
+  082BEFB2C  3BC00000             li r30,0x0
+  082BEFB30  2B0B0000             cmplwi cr6,r11,0x0
+  082BEFB34  4099002C             ble cr6,0x82befb60
+  082BEFB38  3BBF0008             addi r29,r31,0x8
+LAB_82befb3c:
+  082BEFB3C  847D0004             lwzu r3,0x4(r29)
+  082BEFB40  81630000             lwz r11,0x0(r3)
+  082BEFB44  816B0010             lwz r11,0x10(r11)
+  082BEFB48  7D6903A6             mtspr CTR,r11
+  082BEFB4C  4E800421             bctrl
+  082BEFB50  817F0014             lwz r11,0x14(r31)
+  082BEFB54  3BDE0001             addi r30,r30,0x1
+  082BEFB58  7F1E5840             cmplw cr6,r30,r11
+  082BEFB5C  4198FFE0             blt cr6,0x82befb3c
+LAB_82befb60:
+  082BEFB60  38600000             li r3,0x0
+  082BEFB64  38210080             addi r1,r1,0x80
+  082BEFB68  4808EA14             b 0x82c7e57c
 
 ; 082BEFB70  RemoteTalkerStartModes  (<external>/xenon/xdknov12/core/private/xdk/xtl/xhv2/remotetalker.c:790)
   082BEFB70  7D8802A6             mfspr r12,LR
   082BEFB74  4808E9B1             bl 0x82c7e524
+  082BEFB78  9421FF80             stwu r1,-0x80(r1)
+  082BEFB7C  3F808007             lis r28,-0x7ff9
+  082BEFB80  7C7B1B78             or r27,r3,r3
+  082BEFB84  7CBD2B78             or r29,r5,r5
+  082BEFB88  3BC00000             li r30,0x0
+  082BEFB8C  639C0057             ori r28,r28,0x57
+  082BEFB90  2B050000             cmplwi cr6,r5,0x0
+  082BEFB94  419A0044             beq cr6,0x82befbd8
+  082BEFB98  7C9F2378             or r31,r4,r4
+LAB_82befb9c:
+  082BEFB9C  7F63DB78             or r3,r27,r27
+  082BEFBA0  809F0000             lwz r4,0x0(r31)
+  082BEFBA4  4BFFF775             bl 0x82bef318
+  082BEFBA8  28030000             cmplwi r3,0x0
+  082BEFBAC  4182002C             beq 0x82befbd8
+  082BEFBB0  81630000             lwz r11,0x0(r3)
+  082BEFBB4  816B0008             lwz r11,0x8(r11)
+  082BEFBB8  7D6903A6             mtspr CTR,r11
+  082BEFBBC  4E800421             bctrl
+  082BEFBC0  7C7C1B79             or. r28,r3,r3
+  082BEFBC4  41800014             blt 0x82befbd8
+  082BEFBC8  3BDE0001             addi r30,r30,0x1
+  082BEFBCC  3BFF0004             addi r31,r31,0x4
+  082BEFBD0  7F1EE840             cmplw cr6,r30,r29
+  082BEFBD4  4198FFC8             blt cr6,0x82befb9c
+LAB_82befbd8:
+  082BEFBD8  7F83E378             or r3,r28,r28
+  082BEFBDC  38210080             addi r1,r1,0x80
+  082BEFBE0  4808E994             b 0x82c7e574
 
 ; 082BEFBE8  RemoteTalkerStopModes  (<external>/xenon/xdknov12/core/private/xdk/xtl/xhv2/remotetalker.c:847)
   082BEFBE8  7D8802A6             mfspr r12,LR
   082BEFBEC  4808E939             bl 0x82c7e524
+  082BEFBF0  9421FF80             stwu r1,-0x80(r1)
+  082BEFBF4  3F808007             lis r28,-0x7ff9
+  082BEFBF8  7C7B1B78             or r27,r3,r3
+  082BEFBFC  7CBD2B78             or r29,r5,r5
+  082BEFC00  3BC00000             li r30,0x0
+  082BEFC04  639C0057             ori r28,r28,0x57
+  082BEFC08  2B050000             cmplwi cr6,r5,0x0
+  082BEFC0C  419A0044             beq cr6,0x82befc50
+  082BEFC10  7C9F2378             or r31,r4,r4
+LAB_82befc14:
+  082BEFC14  7F63DB78             or r3,r27,r27
+  082BEFC18  809F0000             lwz r4,0x0(r31)
+  082BEFC1C  4BFFF6FD             bl 0x82bef318
+  082BEFC20  28030000             cmplwi r3,0x0
+  082BEFC24  4182002C             beq 0x82befc50
+  082BEFC28  81630000             lwz r11,0x0(r3)
+  082BEFC2C  816B000C             lwz r11,0xc(r11)
+  082BEFC30  7D6903A6             mtspr CTR,r11
+  082BEFC34  4E800421             bctrl
+  082BEFC38  7C7C1B79             or. r28,r3,r3
+  082BEFC3C  41800014             blt 0x82befc50
+  082BEFC40  3BDE0001             addi r30,r30,0x1
+  082BEFC44  3BFF0004             addi r31,r31,0x4
+  082BEFC48  7F1EE840             cmplw cr6,r30,r29
+  082BEFC4C  4198FFC8             blt cr6,0x82befc14
+LAB_82befc50:
+  082BEFC50  7F83E378             or r3,r28,r28
+  082BEFC54  38210080             addi r1,r1,0x80
+  082BEFC58  4808E91C             b 0x82c7e574
 
 ; 082BEFC60  RemoteTalkerRegister  (<external>/xenon/xdknov12/core/private/xdk/xtl/xhv2/remotetalker.c:913)
   082BEFC60  7D8802A6             mfspr r12,LR
   082BEFC64  4808E8BD             bl 0x82c7e520
+  082BEFC68  9421FF70             stwu r1,-0x90(r1)
+  082BEFC6C  7C7F1B78             or r31,r3,r3
+  082BEFC70  7C9B2378             or r27,r4,r4
+  082BEFC74  7CBE2B78             or r30,r5,r5
+  082BEFC78  38A00010             li r5,0x10
+  082BEFC7C  38800000             li r4,0x0
+  082BEFC80  38630024             addi r3,r3,0x24
+  082BEFC84  7CDC3378             or r28,r6,r6
+  082BEFC88  7CFD3B78             or r29,r7,r7
+  082BEFC8C  7D1A4378             or r26,r8,r8
+  082BEFC90  4BFE9AC1             bl 0x82bd9750
+  082BEFC94  FB7F0000             std r27,0x0(r31)
+  082BEFC98  2B1E0000             cmplwi cr6,r30,0x0
+  082BEFC9C  9B5F0040             stb r26,0x40(r31)
+  082BEFCA0  409A002C             bne cr6,0x82befccc
+  082BEFCA4  2B1C0000             cmplwi cr6,r28,0x0
+  082BEFCA8  409A0024             bne cr6,0x82befccc
+  082BEFCAC  7FA4EB78             or r4,r29,r29
+  082BEFCB0  7FE3FB78             or r3,r31,r31
+  082BEFCB4  4BFFF4F5             bl 0x82bef1a8
+  082BEFCB8  2F030001             cmpwi cr6,r3,0x1
+  082BEFCBC  409A002C             bne cr6,0x82befce8
+  082BEFCC0  7FE3FB78             or r3,r31,r31
+  082BEFCC4  4BFFF9E5             bl 0x82bef6a8
+  082BEFCC8  48000020             b 0x82befce8
+LAB_82befccc:
+  082BEFCCC  7FA6EB78             or r6,r29,r29
+  082BEFCD0  7F85E378             or r5,r28,r28
+  082BEFCD4  7FC4F378             or r4,r30,r30
+  082BEFCD8  7FE3FB78             or r3,r31,r31
+  082BEFCDC  4BFFF6B5             bl 0x82bef390
+  082BEFCE0  2C030000             cmpwi r3,0x0
+  082BEFCE4  41800038             blt 0x82befd1c
+LAB_82befce8:
+  082BEFCE8  2F030000             cmpwi cr6,r3,0x0
+  082BEFCEC  41980024             blt cr6,0x82befd10
+  082BEFCF0  807F0048             lwz r3,0x48(r31)
+  082BEFCF4  3D608200             lis r11,-0x7e00
+  082BEFCF8  38A00000             li r5,0x0
+  082BEFCFC  81430000             lwz r10,0x0(r3)
+  082BEFD00  C02B1214             lfs f1,0x1214(r11)
+  082BEFD04  816A0030             lwz r11,0x30(r10)
+  082BEFD08  7D6903A6             mtspr CTR,r11
+  082BEFD0C  4E800421             bctrl
+LAB_82befd10:
+  082BEFD10  817F0008             lwz r11,0x8(r31)
+  082BEFD14  39400001             li r10,0x1
+  082BEFD18  914B0118             stw r10,0x118(r11)
+LAB_82befd1c:
+  082BEFD1C  38210090             addi r1,r1,0x90
+  082BEFD20  4808E850             b 0x82c7e570
 
 ; 082BEFD28  RemoteTalkerUnregister  (<external>/xenon/xdknov12/core/private/xdk/xtl/xhv2/remotetalker.c:996)
   082BEFD28  7D8802A6             mfspr r12,LR
   082BEFD2C  4808E7F5             bl 0x82c7e520
+  082BEFD30  9421FF60             stwu r1,-0xa0(r1)
+  082BEFD34  39610054             addi r11,r1,0x54
+  082BEFD38  3B600000             li r27,0x0
+  082BEFD3C  39410050             addi r10,r1,0x50
+  082BEFD40  3B400001             li r26,0x1
+  082BEFD44  93610050             stw r27,0x50(r1)
+  082BEFD48  9141005C             stw r10,0x5c(r1)
+  082BEFD4C  38A00008             li r5,0x8
+  082BEFD50  936B0000             stw r27,0x0(r11)
+  082BEFD54  93410058             stw r26,0x58(r1)
+  082BEFD58  38800000             li r4,0x0
+  082BEFD5C  7C7F1B78             or r31,r3,r3
+  082BEFD60  7F7CDB78             or r28,r27,r27
+  082BEFD64  4BFE99ED             bl 0x82bd9750
+  082BEFD68  817F0014             lwz r11,0x14(r31)
+  082BEFD6C  7F7EDB78             or r30,r27,r27
+  082BEFD70  2B0B0000             cmplwi cr6,r11,0x0
+  082BEFD74  4099002C             ble cr6,0x82befda0
+  082BEFD78  3BBF0008             addi r29,r31,0x8
+LAB_82befd7c:
+  082BEFD7C  847D0004             lwzu r3,0x4(r29)
+  082BEFD80  81630000             lwz r11,0x0(r3)
+  082BEFD84  816B000C             lwz r11,0xc(r11)
+  082BEFD88  7D6903A6             mtspr CTR,r11
+  082BEFD8C  4E800421             bctrl
+  082BEFD90  817F0014             lwz r11,0x14(r31)
+  082BEFD94  3BDE0001             addi r30,r30,0x1
+  082BEFD98  7F1E5840             cmplw cr6,r30,r11
+  082BEFD9C  4198FFE0             blt cr6,0x82befd7c
+LAB_82befda0:
+  082BEFDA0  817F004C             lwz r11,0x4c(r31)
+  082BEFDA4  2B0B0000             cmplwi cr6,r11,0x0
+  082BEFDA8  419A007C             beq cr6,0x82befe24
+  082BEFDAC  807F0048             lwz r3,0x48(r31)
+  082BEFDB0  2B030000             cmplwi cr6,r3,0x0
+  082BEFDB4  419A006C             beq cr6,0x82befe20
+  082BEFDB8  81630000             lwz r11,0x0(r3)
+  082BEFDBC  3D408200             lis r10,-0x7e00
+  082BEFDC0  38A00000             li r5,0x0
+  082BEFDC4  816B0030             lwz r11,0x30(r11)
+  082BEFDC8  C02A12C4             lfs f1,0x12c4(r10)
+  082BEFDCC  7D6903A6             mtspr CTR,r11
+  082BEFDD0  4E800421             bctrl
+  082BEFDD4  7C7C1B79             or. r28,r3,r3
+  082BEFDD8  41800048             blt 0x82befe20
+  082BEFDDC  807F0048             lwz r3,0x48(r31)
+  082BEFDE0  38800000             li r4,0x0
+  082BEFDE4  81630000             lwz r11,0x0(r3)
+  082BEFDE8  816B0008             lwz r11,0x8(r11)
+  082BEFDEC  7D6903A6             mtspr CTR,r11
+  082BEFDF0  4E800421             bctrl
+  082BEFDF4  7C7C1B79             or. r28,r3,r3
+  082BEFDF8  41800028             blt 0x82befe20
+  082BEFDFC  817F0050             lwz r11,0x50(r31)
+  082BEFE00  38810058             addi r4,r1,0x58
+  082BEFE04  807F0048             lwz r3,0x48(r31)
+  082BEFE08  91610054             stw r11,0x54(r1)
+  082BEFE0C  81630000             lwz r11,0x0(r3)
+  082BEFE10  816B0004             lwz r11,0x4(r11)
+  082BEFE14  7D6903A6             mtspr CTR,r11
+  082BEFE18  4E800421             bctrl
+  082BEFE1C  7C7C1B78             or r28,r3,r3
+LAB_82befe20:
+  082BEFE20  937F004C             stw r27,0x4c(r31)
+LAB_82befe24:
+  082BEFE24  817F0008             lwz r11,0x8(r31)
+  082BEFE28  7F83E378             or r3,r28,r28
+  082BEFE2C  934B0118             stw r26,0x118(r11)
+  082BEFE30  382100A0             addi r1,r1,0xa0
+  082BEFE34  4808E73C             b 0x82c7e570
 
 ; 082BEFE38  RemoteTalkerSubmitChatData  (<external>/xenon/xdknov12/core/private/xdk/xtl/xhv2/remotetalker.c:1063)
   082BEFE38  7D8802A6             mfspr r12,LR
   082BEFE3C  4808E6E9             bl 0x82c7e524
+  082BEFE40  9421FF80             stwu r1,-0x80(r1)
+  082BEFE44  3D608229             lis r11,-0x7dd7
+  082BEFE48  3FC08000             lis r30,-0x8000
+  082BEFE4C  7C9D2378             or r29,r4,r4
+  082BEFE50  7C7F1B78             or r31,r3,r3
+  082BEFE54  7CBB2B78             or r27,r5,r5
+  082BEFE58  808BDDF0             lwz r4,-0x2210(r11)
+  082BEFE5C  63DE4005             ori r30,r30,0x4005
+  082BEFE60  4BFFF4B9             bl 0x82bef318
+  082BEFE64  7C7C1B79             or. r28,r3,r3
+  082BEFE68  41820038             beq 0x82befea0
+  082BEFE6C  A17D0000             lhz r11,0x0(r29)
+  082BEFE70  815F0044             lwz r10,0x44(r31)
+  082BEFE74  556B07FE             rlwinm r11,r11,0x0,0x1f,0x1f
+  082BEFE78  7F0A5800             cmpw cr6,r10,r11
+  082BEFE7C  419A0010             beq cr6,0x82befe8c
+  082BEFE80  917F0044             stw r11,0x44(r31)
+  082BEFE84  7FE3FB78             or r3,r31,r31
+  082BEFE88  4BFFF821             bl 0x82bef6a8
+LAB_82befe8c:
+  082BEFE8C  7F65DB78             or r5,r27,r27
+  082BEFE90  7FA4EB78             or r4,r29,r29
+  082BEFE94  7F83E378             or r3,r28,r28
+  082BEFE98  4BFFB921             bl 0x82beb7b8
+  082BEFE9C  7C7E1B78             or r30,r3,r3
+LAB_82befea0:
+  082BEFEA0  7FC3F378             or r3,r30,r30
+  082BEFEA4  38210080             addi r1,r1,0x80
+  082BEFEA8  4808E6CC             b 0x82c7e574
 
 ; 082BEFEB0  RemoteTalkerSetPlaybackPriority  (<external>/xenon/xdknov12/core/private/xdk/xtl/xhv2/remotetalker.c:1182)
   082BEFEB0  39640009             addi r11,r4,0x9
@@ -541,7 +1108,106 @@ LAB_82bef304:
 ; 082BEFED8  RemoteTalkerIsTalking  (<external>/xenon/xdknov12/core/private/xdk/xtl/xhv2/remotetalker.c:1316)
   082BEFED8  7D8802A6             mfspr r12,LR
   082BEFEDC  4808E64D             bl 0x82c7e528
+  082BEFEE0  9421FF80             stwu r1,-0x80(r1)
+  082BEFEE4  81630014             lwz r11,0x14(r3)
+  082BEFEE8  3BC00000             li r30,0x0
+  082BEFEEC  7C7F1B78             or r31,r3,r3
+  082BEFEF0  3B800001             li r28,0x1
+  082BEFEF4  93C30034             stw r30,0x34(r3)
+  082BEFEF8  2B0B0000             cmplwi cr6,r11,0x0
+  082BEFEFC  4099003C             ble cr6,0x82beff38
+  082BEFF00  3BA3000C             addi r29,r3,0xc
+LAB_82beff04:
+  082BEFF04  807D0000             lwz r3,0x0(r29)
+  082BEFF08  81630000             lwz r11,0x0(r3)
+  082BEFF0C  816B0024             lwz r11,0x24(r11)
+  082BEFF10  7D6903A6             mtspr CTR,r11
+  082BEFF14  4E800421             bctrl
+  082BEFF18  2F030001             cmpwi cr6,r3,0x1
+  082BEFF1C  409A0008             bne cr6,0x82beff24
+  082BEFF20  939F0034             stw r28,0x34(r31)
+LAB_82beff24:
+  082BEFF24  817F0014             lwz r11,0x14(r31)
+  082BEFF28  3BDE0001             addi r30,r30,0x1
+  082BEFF2C  3BBD0004             addi r29,r29,0x4
+  082BEFF30  7F1E5840             cmplw cr6,r30,r11
+  082BEFF34  4198FFD0             blt cr6,0x82beff04
+LAB_82beff38:
+  082BEFF38  817F0034             lwz r11,0x34(r31)
+  082BEFF3C  2F0B0000             cmpwi cr6,r11,0x0
+  082BEFF40  419A0010             beq cr6,0x82beff50
+  082BEFF44  396000C8             li r11,0xc8
+  082BEFF48  917F0038             stw r11,0x38(r31)
+  082BEFF4C  48000038             b 0x82beff84
+LAB_82beff50:
+  082BEFF50  817F0038             lwz r11,0x38(r31)
+  082BEFF54  2F0B0000             cmpwi cr6,r11,0x0
+  082BEFF58  4099002C             ble cr6,0x82beff84
+  082BEFF5C  817F003C             lwz r11,0x3c(r31)
+  082BEFF60  2B0B0000             cmplwi cr6,r11,0x0
+  082BEFF64  419A001C             beq cr6,0x82beff80
+  082BEFF68  4BFEE169             bl 0x82bde0d0
+  082BEFF6C  815F003C             lwz r10,0x3c(r31)
+  082BEFF70  817F0038             lwz r11,0x38(r31)
+  082BEFF74  7D435050             subf r10,r3,r10
+  082BEFF78  7D6A5A14             add r11,r10,r11
+  082BEFF7C  917F0038             stw r11,0x38(r31)
+LAB_82beff80:
+  082BEFF80  939F0034             stw r28,0x34(r31)
+LAB_82beff84:
+  082BEFF84  4BFEE14D             bl 0x82bde0d0
+  082BEFF88  907F003C             stw r3,0x3c(r31)
+  082BEFF8C  807F0034             lwz r3,0x34(r31)
+  082BEFF90  38210080             addi r1,r1,0x80
+  082BEFF94  4808E5E4             b 0x82c7e578
 
 ; 082BEFF98  RemoteTalkerCodecWork  (<external>/xenon/xdknov12/core/private/xdk/xtl/xhv2/remotetalker.c:1373)
   082BEFF98  7D8802A6             mfspr r12,LR
   082BEFF9C  4808E589             bl 0x82c7e524
+  082BEFFA0  9421FF80             stwu r1,-0x80(r1)
+  082BEFFA4  7C9B2378             or r27,r4,r4
+  082BEFFA8  7C7C1B78             or r28,r3,r3
+  082BEFFAC  38A0000C             li r5,0xc
+  082BEFFB0  38800000             li r4,0x0
+  082BEFFB4  7F63DB78             or r3,r27,r27
+  082BEFFB8  4BFE9799             bl 0x82bd9750
+  082BEFFBC  817C0020             lwz r11,0x20(r28)
+  082BEFFC0  3BC00000             li r30,0x0
+  082BEFFC4  2B0B0000             cmplwi cr6,r11,0x0
+  082BEFFC8  40990064             ble cr6,0x82bf002c
+  082BEFFCC  3BFC0018             addi r31,r28,0x18
+LAB_82beffd0:
+  082BEFFD0  817F0000             lwz r11,0x0(r31)
+  082BEFFD4  39200000             li r9,0x0
+  082BEFFD8  394B0010             addi r10,r11,0x10
+  082BEFFDC  810B0018             lwz r8,0x18(r11)
+  082BEFFE0  83A8000C             lwz r29,0xc(r8)
+LAB_82beffe4:
+  082BEFFE4  810AFFF8             lwz r8,-0x8(r10)
+  082BEFFE8  2B080000             cmplwi cr6,r8,0x0
+  082BEFFEC  419A0010             beq cr6,0x82befffc
+  082BEFFF0  810A0000             lwz r8,0x0(r10)
+  082BEFFF4  2F080001             cmpwi cr6,r8,0x1
+  082BEFFF8  419A003C             beq cr6,0x82bf0034
+LAB_82befffc:
+  082BEFFFC  39290001             addi r9,r9,0x1
+  082BF0000  394A0004             addi r10,r10,0x4
+  082BF0004  2B090002             cmplwi cr6,r9,0x2
+  082BF0008  4198FFDC             blt cr6,0x82beffe4
+  082BF000C  38600000             li r3,0x0
+LAB_82bf0010:
+  082BF0010  57AB103A             rlwinm r11,r29,0x2,0x0,0x1d
+  082BF0014  3BDE0001             addi r30,r30,0x1
+  082BF0018  3BFF0004             addi r31,r31,0x4
+  082BF001C  7C6BD92E             stwx r3,r11,r27
+  082BF0020  817C0020             lwz r11,0x20(r28)
+  082BF0024  7F1E5840             cmplw cr6,r30,r11
+  082BF0028  4198FFA8             blt cr6,0x82beffd0
+LAB_82bf002c:
+  082BF002C  38210080             addi r1,r1,0x80
+  082BF0030  4808E544             b 0x82c7e574
+LAB_82bf0034:
+  082BF0034  816B0004             lwz r11,0x4(r11)
+  082BF0038  386B0008             addi r3,r11,0x8
+  082BF003C  480006CD             bl 0x82bf0708
+  082BF0040  4BFFFFD0             b 0x82bf0010

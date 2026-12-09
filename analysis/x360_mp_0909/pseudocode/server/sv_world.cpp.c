@@ -14,7 +14,6 @@ undefined8 SV_ContentsForEntity(int param_1)
   }
   if (bVar1 != 4) {
     if (bVar1 != 3) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff821df640,0x2a,0,0xffffffff821d3960,bVar1,3);
     }
     uVar2 = CM_ContentsOfTriggerModel(*(undefined4 *)(param_1 + 0x8c));
@@ -94,7 +93,6 @@ void SV_LinkEntity(void)
   
   iVar5 = FUN_82c7e51c();
   if (*(char *)(iVar5 + 0x103) == '\0') {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821df640,0x72,0,0xffffffff82000c0c,0xffffffff821df718);
   }
   uVar9 = (iVar5 + 0x7c5eac80) / 0x280;
@@ -167,14 +165,24 @@ LAB_8287cd84:
   if ((((*(uint *)(iVar5 + 0x144) & 0x7f800000) == 0x7f800000) ||
       ((*(uint *)(iVar5 + 0x148) & 0x7f800000) == 0x7f800000)) ||
      ((*(uint *)(iVar5 + 0x14c) & 0x7f800000) == 0x7f800000)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821df640,0xab,0,0xffffffff82000c0c,0xffffffff821df6d0);
   }
-  if (((((uint)*pfVar11 & 0x7f800000) != 0x7f800000) &&
-      ((*(uint *)(iVar5 + 0x13c) & 0x7f800000) != 0x7f800000)) &&
-     ((*(uint *)(iVar5 + 0x140) & 0x7f800000) != 0x7f800000)) {
-    SnapAngles((float *)(iVar5 + 0x144));
-    if (*(char *)(iVar5 + 0x101) == '\0') {
+  if (((((uint)*pfVar11 & 0x7f800000) == 0x7f800000) ||
+      ((*(uint *)(iVar5 + 0x13c) & 0x7f800000) == 0x7f800000)) ||
+     ((*(uint *)(iVar5 + 0x140) & 0x7f800000) == 0x7f800000)) {
+    MyAssertHandler(0xffffffff821df640,0xac,0,0xffffffff82000c0c,0xffffffff820c0f28);
+  }
+  SnapAngles((float *)(iVar5 + 0x144));
+  if (*(char *)(iVar5 + 0x101) == '\0') {
+    *(float *)(iVar5 + 0x120) = *pfVar11 + *(float *)(iVar5 + 0x104);
+    *(float *)(iVar5 + 0x124) = *(float *)(iVar5 + 0x108) + *(float *)(iVar5 + 0x13c);
+    *(float *)(iVar5 + 0x128) = *(float *)(iVar5 + 0x10c) + *(float *)(iVar5 + 0x140);
+    *(undefined4 *)(iVar5 + 300) = *(undefined4 *)(iVar5 + 0x110);
+    *(undefined4 *)(iVar5 + 0x130) = *(undefined4 *)(iVar5 + 0x114);
+    *(undefined4 *)(iVar5 + 0x134) = *(undefined4 *)(iVar5 + 0x118);
+  }
+  else if ((*(float *)(iVar5 + 0x144) == 0.0) && (*(float *)(iVar5 + 0x14c) == 0.0)) {
+    if (*(float *)(iVar5 + 0x148) == 0.0) {
       *(float *)(iVar5 + 0x120) = *pfVar11 + *(float *)(iVar5 + 0x104);
       *(float *)(iVar5 + 0x124) = *(float *)(iVar5 + 0x108) + *(float *)(iVar5 + 0x13c);
       *(float *)(iVar5 + 0x128) = *(float *)(iVar5 + 0x10c) + *(float *)(iVar5 + 0x140);
@@ -182,79 +190,67 @@ LAB_8287cd84:
       *(undefined4 *)(iVar5 + 0x130) = *(undefined4 *)(iVar5 + 0x114);
       *(undefined4 *)(iVar5 + 0x134) = *(undefined4 *)(iVar5 + 0x118);
     }
-    else if ((*(float *)(iVar5 + 0x144) == 0.0) && (*(float *)(iVar5 + 0x14c) == 0.0)) {
-      if (*(float *)(iVar5 + 0x148) == 0.0) {
-        *(float *)(iVar5 + 0x120) = *pfVar11 + *(float *)(iVar5 + 0x104);
-        *(float *)(iVar5 + 0x124) = *(float *)(iVar5 + 0x108) + *(float *)(iVar5 + 0x13c);
-        *(float *)(iVar5 + 0x128) = *(float *)(iVar5 + 0x10c) + *(float *)(iVar5 + 0x140);
-        *(undefined4 *)(iVar5 + 300) = *(undefined4 *)(iVar5 + 0x110);
-        *(undefined4 *)(iVar5 + 0x130) = *(undefined4 *)(iVar5 + 0x114);
-        *(undefined4 *)(iVar5 + 0x134) = *(undefined4 *)(iVar5 + 0x118);
-      }
-      else {
-        *(float *)(iVar5 + 0x120) = *pfVar11;
-        *(undefined4 *)(iVar5 + 0x124) = *(undefined4 *)(iVar5 + 0x13c);
-        fVar1 = ABS(*(float *)(iVar5 + 0x104)) + *(float *)(iVar5 + 0x110);
-        *(float *)(iVar5 + 0x128) = *(float *)(iVar5 + 0x10c) + *(float *)(iVar5 + 0x140);
-        *(undefined4 *)(iVar5 + 0x134) = *(undefined4 *)(iVar5 + 0x118);
-        fVar2 = ABS(*(float *)(iVar5 + 0x108)) + *(float *)(iVar5 + 0x114);
-        fVar1 = SQRT(fVar2 * fVar2 + fVar1 * fVar1);
-        *(float *)(iVar5 + 300) = fVar1;
-        *(float *)(iVar5 + 0x130) = fVar1;
-      }
-    }
     else {
       *(float *)(iVar5 + 0x120) = *pfVar11;
-      fVar1 = ABS(*(float *)(iVar5 + 0x108)) + *(float *)(iVar5 + 0x114);
-      fVar2 = ABS(*(float *)(iVar5 + 0x10c)) + *(float *)(iVar5 + 0x118);
-      fVar3 = ABS(*(float *)(iVar5 + 0x104)) + *(float *)(iVar5 + 0x110);
       *(undefined4 *)(iVar5 + 0x124) = *(undefined4 *)(iVar5 + 0x13c);
-      *(undefined4 *)(iVar5 + 0x128) = *(undefined4 *)(iVar5 + 0x140);
-      fVar1 = SQRT(fVar3 * fVar3 + fVar2 * fVar2 + fVar1 * fVar1);
+      fVar1 = ABS(*(float *)(iVar5 + 0x104)) + *(float *)(iVar5 + 0x110);
+      *(float *)(iVar5 + 0x128) = *(float *)(iVar5 + 0x10c) + *(float *)(iVar5 + 0x140);
+      *(undefined4 *)(iVar5 + 0x134) = *(undefined4 *)(iVar5 + 0x118);
+      fVar2 = ABS(*(float *)(iVar5 + 0x108)) + *(float *)(iVar5 + 0x114);
+      fVar1 = SQRT(fVar2 * fVar2 + fVar1 * fVar1);
       *(float *)(iVar5 + 300) = fVar1;
       *(float *)(iVar5 + 0x130) = fVar1;
-      *(float *)(iVar5 + 0x134) = fVar1;
     }
-    pfVar12 = (float *)(iVar5 + 300);
-    *pfVar12 = (float)((double)*pfVar12 + dVar13);
-    *(float *)(iVar5 + 0x130) = (float)((double)*(float *)(iVar5 + 0x130) + dVar13);
-    *(float *)(iVar5 + 0x134) = (float)((double)*(float *)(iVar5 + 0x134) + dVar13);
-    *(undefined1 *)(iVar5 + 0x100) = 1;
-    Profile_Begin(0x22);
-    if (*(int *)(iVar5 + 0x11c) == 0) {
-      CM_UnlinkEntity(lVar10);
-      Profile_EndInternal(0);
+  }
+  else {
+    *(float *)(iVar5 + 0x120) = *pfVar11;
+    fVar1 = ABS(*(float *)(iVar5 + 0x108)) + *(float *)(iVar5 + 0x114);
+    fVar2 = ABS(*(float *)(iVar5 + 0x10c)) + *(float *)(iVar5 + 0x118);
+    fVar3 = ABS(*(float *)(iVar5 + 0x104)) + *(float *)(iVar5 + 0x110);
+    *(undefined4 *)(iVar5 + 0x124) = *(undefined4 *)(iVar5 + 0x13c);
+    *(undefined4 *)(iVar5 + 0x128) = *(undefined4 *)(iVar5 + 0x140);
+    fVar1 = SQRT(fVar3 * fVar3 + fVar2 * fVar2 + fVar1 * fVar1);
+    *(float *)(iVar5 + 300) = fVar1;
+    *(float *)(iVar5 + 0x130) = fVar1;
+    *(float *)(iVar5 + 0x134) = fVar1;
+  }
+  pfVar12 = (float *)(iVar5 + 300);
+  *pfVar12 = (float)((double)*pfVar12 + dVar13);
+  *(float *)(iVar5 + 0x130) = (float)((double)*(float *)(iVar5 + 0x130) + dVar13);
+  *(float *)(iVar5 + 0x134) = (float)((double)*(float *)(iVar5 + 0x134) + dVar13);
+  *(undefined1 *)(iVar5 + 0x100) = 1;
+  Profile_Begin(0x22);
+  if (*(int *)(iVar5 + 0x11c) == 0) {
+    CM_UnlinkEntity(lVar10);
+    Profile_EndInternal(0);
+  }
+  else {
+    uVar4 = SV_ContentsForEntity(iVar5);
+    iVar6 = Com_GetServerDObjForEnt(iVar5);
+    if ((iVar6 == 0) || ((*(byte *)(iVar5 + 0x102) & 6) == 0)) {
+      local_50 = *pfVar12 + *(float *)(iVar5 + 0x120);
+      local_4c = *(float *)(iVar5 + 0x130) + *(float *)(iVar5 + 0x124);
+      local_58 = *(float *)(iVar5 + 0x120) - *pfVar12;
+      local_54 = *(float *)(iVar5 + 0x124) - *(float *)(iVar5 + 0x130);
+    }
+    else if ((*(byte *)(iVar5 + 0x102) & 2) == 0) {
+      dVar13 = (double)DObjGetRadius();
+      local_58 = (float)((double)*pfVar11 - dVar13);
+      local_54 = (float)((double)*(float *)(iVar5 + 0x13c) - dVar13);
+      local_50 = (float)((double)*pfVar11 + dVar13);
+      local_4c = (float)((double)*(float *)(iVar5 + 0x13c) + dVar13);
     }
     else {
-      uVar4 = SV_ContentsForEntity(iVar5);
-      iVar6 = Com_GetServerDObjForEnt(iVar5);
-      if ((iVar6 == 0) || ((*(byte *)(iVar5 + 0x102) & 6) == 0)) {
-        local_50 = *pfVar12 + *(float *)(iVar5 + 0x120);
-        local_4c = *(float *)(iVar5 + 0x130) + *(float *)(iVar5 + 0x124);
-        local_58 = *(float *)(iVar5 + 0x120) - *pfVar12;
-        local_54 = *(float *)(iVar5 + 0x124) - *(float *)(iVar5 + 0x130);
-      }
-      else if ((*(byte *)(iVar5 + 0x102) & 2) == 0) {
-        dVar13 = (double)DObjGetRadius();
-        local_58 = (float)((double)*pfVar11 - dVar13);
-        local_54 = (float)((double)*(float *)(iVar5 + 0x13c) - dVar13);
-        local_50 = (float)((double)*pfVar11 + dVar13);
-        local_4c = (float)((double)*(float *)(iVar5 + 0x13c) + dVar13);
-      }
-      else {
-        local_54 = *(float *)(iVar5 + 0x13c) + 0.0;
-        local_50 = *pfVar11 + 64.0;
-        local_58 = *pfVar11 - 64.0;
-        local_4c = local_54 + 64.0;
-        local_54 = local_54 - 64.0;
-      }
-      CM_LinkEntity(lVar10,&local_58,&local_50,uVar4);
-      Profile_EndInternal(0);
+      local_54 = *(float *)(iVar5 + 0x13c) + 0.0;
+      local_50 = *pfVar11 + 64.0;
+      local_58 = *pfVar11 - 64.0;
+      local_4c = local_54 + 64.0;
+      local_54 = local_54 - 64.0;
     }
-    return;
+    CM_LinkEntity(lVar10,&local_58,&local_50,uVar4);
+    Profile_EndInternal(0);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff821df640,0xac,0,0xffffffff82000c0c,0xffffffff820c0f28);
+  return;
 }
 
 
@@ -267,6 +263,85 @@ void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)
   
   dVar1 = cos(1.0471975803375244);
   DAT_84341b24 = (float)dVar1;
+  return;
+}
+
+
+// 08287D168  SV_ClipMoveToEntity  (server/sv_world.cpp:251)
+
+void SV_ClipMoveToEntity(undefined8 param_1,undefined8 param_2,ulonglong param_3,undefined8 param_4)
+
+{
+  undefined4 *puVar1;
+  float *pfVar3;
+  int iVar4;
+  float fVar5;
+  undefined8 uVar2;
+  float *pfVar6;
+  longlong lVar7;
+  longlong lVar8;
+  double dVar9;
+  float local_50;
+  float local_4c;
+  float local_48;
+  float local_44;
+  float local_40;
+  float local_3c;
+  
+  pfVar3 = (float *)FUN_82c7e528();
+  lVar8 = (param_3 + (param_3 & 0x3fffffff) * 4 & 0x1ffffff) * 0x80 + (ulonglong)DAT_840bf290;
+  puVar1 = (undefined4 *)lVar8;
+  if (((uint)pfVar3[0x26] & puVar1[0x47]) == 0) {
+    return;
+  }
+  if (pfVar3[0x24] != 2.86846e-42) {
+    if ((float)param_3 == pfVar3[0x24]) {
+      return;
+    }
+    lVar7 = lVar8 + 0x150;
+    iVar4 = EntHandle__isDefined(lVar7);
+    if (iVar4 != 0) {
+      fVar5 = (float)EntHandle__entnum(lVar7);
+      if (fVar5 == pfVar3[0x24]) {
+        return;
+      }
+      fVar5 = (float)EntHandle__entnum(lVar7);
+      if (fVar5 == pfVar3[0x25]) {
+        return;
+      }
+    }
+  }
+  local_50 = (float)puVar1[0x48] + *pfVar3;
+  local_4c = (float)puVar1[0x49] + pfVar3[1];
+  local_48 = (float)puVar1[0x4a] + pfVar3[2];
+  local_44 = (float)puVar1[0x4b] + pfVar3[3];
+  local_40 = (float)puVar1[0x4c] + pfVar3[4];
+  local_3c = (float)puVar1[0x4d] + pfVar3[5];
+  pfVar6 = (float *)param_4;
+  iVar4 = CM_TraceBox((double)*pfVar6,pfVar3 + 0xc,&local_50);
+  if (iVar4 == 0) {
+    dVar9 = (double)*pfVar6;
+    if (*(char *)((int)puVar1 + 0x101) == '\0') {
+      if (((uint)pfVar3[0x26] & puVar1[0x47]) != 0) {
+        CM_TransformedCapsuleTrace
+                  (param_4,pfVar3 + 0x1c,pfVar3 + 0x20,pfVar3,lVar8 + 0x104,puVar1[0x47],
+                   lVar8 + 0x138,0xffffffff821fbbe8);
+      }
+    }
+    else if (*(char *)((int)puVar1 + 0x101) == '\x04') {
+      CM_TransformedBrushModelTrace
+                (param_4,pfVar3 + 0x1c,pfVar3 + 0x20,pfVar3,puVar1[0x23],pfVar3[0x26],lVar8 + 0x138,
+                 lVar8 + 0x144);
+    }
+    else {
+      uVar2 = va(0xffffffff821df728);
+      MyAssertHandler(0xffffffff821df640,0x131,1,uVar2);
+    }
+    if (((double)*pfVar6 < dVar9) &&
+       (Trace_SetHitId(param_4,1,*puVar1), (puVar1[2] & 0x1000000) != 0)) {
+      pfVar6[4] = (float)((uint)pfVar6[4] | 0x1000);
+    }
+  }
   return;
 }
 
@@ -324,6 +399,7 @@ void SV_PointTraceToEntity(undefined8 param_1,int param_2,ulonglong param_3,long
   longlong lVar10;
   longlong lVar11;
   double dVar12;
+  double dVar13;
   undefined4 local_f0;
   float local_ec;
   float local_e8;
@@ -374,12 +450,43 @@ void SV_PointTraceToEntity(undefined8 param_1,int param_2,ulonglong param_3,long
     }
   }
   pfVar4 = (float *)param_4;
-  if ((((*(int *)(iVar7 + 0x68) != 0) && ((*(byte *)((int)puVar3 + 0x102) & 6) != 0)) &&
-      (((*(byte *)((int)puVar3 + 0x102) & 2) == 0 || (*(int *)(iVar7 + 0x70) != 0)))) &&
-     (uVar5 = Com_GetServerDObjForEntnum(param_3), (uVar5 & 0xffffffff) != 0)) {
+  if ((((*(int *)(iVar7 + 0x68) == 0) || ((*(byte *)((int)puVar3 + 0x102) & 6) == 0)) ||
+      (((*(byte *)((int)puVar3 + 0x102) & 2) != 0 && (*(int *)(iVar7 + 0x70) == 0)))) ||
+     (uVar5 = Com_GetServerDObjForEntnum(param_3), (uVar5 & 0xffffffff) == 0)) {
+    if ((*(uint *)(param_2 + 4) & *(uint *)(iVar7 + 100)) == 0) {
+      return;
+    }
+    iVar9 = CM_TraceBox((double)*pfVar4,iVar7,lVar11 + 0x120);
+    if (iVar9 != 0) {
+      return;
+    }
+    dVar12 = (double)*pfVar4;
+    if (*(char *)((int)puVar3 + 0x101) == '\0') {
+      if ((*(uint *)(iVar7 + 100) & puVar3[0x47]) != 0) {
+        CM_TransformedCapsuleTrace
+                  (param_4,iVar7 + 0x40,iVar7 + 0x50,0xffffffff821f627c,lVar11 + 0x104,puVar3[0x47],
+                   lVar11 + 0x138,0xffffffff821fbbe8);
+      }
+    }
+    else if (*(char *)((int)puVar3 + 0x101) == '\x04') {
+      CM_TransformedBrushModelTrace
+                (param_4,iVar7 + 0x40,iVar7 + 0x50,0xffffffff821f627c,puVar3[0x23],
+                 *(undefined4 *)(iVar7 + 100),lVar11 + 0x138,lVar11 + 0x144);
+    }
+    else {
+      uVar6 = va(0xffffffff821df754);
+      MyAssertHandler(0xffffffff821df640,0x238,1,uVar6);
+    }
+    if (dVar12 <= (double)*pfVar4) {
+      return;
+    }
+    *(undefined2 *)(pfVar4 + 9) = 0;
+    *(undefined2 *)((int)pfVar4 + 0x26) = 0;
+    *(undefined2 *)(pfVar4 + 10) = 0;
+  }
+  else {
     if ((*(byte *)((int)puVar3 + 0x102) & 4) == 0) {
       if (*(int *)(iVar7 + 0x70) == 0) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff821df640,0x1d7,0,0xffffffff82000c0c,0xffffffff821df840);
       }
       local_8c = puVar3[0x4e];
@@ -429,50 +536,33 @@ void SV_PointTraceToEntity(undefined8 param_1,int param_2,ulonglong param_3,long
     if ((double)*pfVar4 <= dVar12) {
       return;
     }
-    if ((dVar12 < 1.0) && (0.0 <= dVar12)) {
-      *pfVar4 = local_d0;
-      pfVar4[4] = local_cc;
-      *(undefined2 *)(pfVar4 + 9) = local_bc;
-      *(undefined2 *)((int)pfVar4 + 0x26) = local_ba;
-      *(undefined2 *)(pfVar4 + 10) = local_b8;
-                    /* WARNING: Subroutine does not return */
-      MatrixTransformVector(auStack_c8,auStack_b0,param_4 + 4);
+    dVar13 = 1.0;
+    if ((1.0 <= dVar12) || (dVar12 < 0.0)) {
+      MyAssertHandler(0xffffffff821df640,0x217,0,0xffffffff821df7e8,0xffffffff821df808,dVar12);
+      dVar12 = (double)local_d0;
     }
-                    /* WARNING: Subroutine does not return */
-    MyAssertHandler(0xffffffff821df640,0x217,0,0xffffffff821df7e8,0xffffffff821df808,dVar12);
+    *pfVar4 = (float)dVar12;
+    pfVar4[4] = local_cc;
+    *(undefined2 *)(pfVar4 + 9) = local_bc;
+    *(undefined2 *)((int)pfVar4 + 0x26) = local_ba;
+    *(undefined2 *)(pfVar4 + 10) = local_b8;
+    MatrixTransformVector(auStack_c8,auStack_b0,param_4 + 4);
+    fVar2 = pfVar4[1] * pfVar4[1];
+    if ((0.01 <= ABS((float)((double)SQRT(pfVar4[2] * pfVar4[2] + pfVar4[3] * pfVar4[3] + fVar2) -
+                            dVar13))) &&
+       (0.01 <= SQRT(pfVar4[2] * pfVar4[2] + pfVar4[3] * pfVar4[3] + fVar2))) {
+      uVar6 = va(0xffffffff8205be04,(double)*(float *)(param_4 + 4),(double)pfVar4[2],
+                 (double)pfVar4[3]);
+      MyAssertHandler(0xffffffff821df640,0x21f,0,0xffffffff82001044,0xffffffff821df788,uVar6);
+    }
+    *(bool *)(pfVar4 + 0xb) = 0.7 <= pfVar4[3];
   }
-  if (((*(uint *)(param_2 + 4) & *(uint *)(iVar7 + 100)) != 0) &&
-     (iVar9 = CM_TraceBox((double)*pfVar4,iVar7,lVar11 + 0x120), iVar9 == 0)) {
-    dVar12 = (double)*pfVar4;
-    if (*(char *)((int)puVar3 + 0x101) == '\0') {
-      if ((*(uint *)(iVar7 + 100) & puVar3[0x47]) != 0) {
-        CM_TransformedCapsuleTrace
-                  (param_4,iVar7 + 0x40,iVar7 + 0x50,0xffffffff821f627c,lVar11 + 0x104,puVar3[0x47],
-                   lVar11 + 0x138,0xffffffff821fbbe8);
-      }
-    }
-    else {
-      if (*(char *)((int)puVar3 + 0x101) != '\x04') {
-        uVar6 = va(0xffffffff821df754);
-                    /* WARNING: Subroutine does not return */
-        MyAssertHandler(0xffffffff821df640,0x238,1,uVar6);
-      }
-      CM_TransformedBrushModelTrace
-                (param_4,iVar7 + 0x40,iVar7 + 0x50,0xffffffff821f627c,puVar3[0x23],
-                 *(undefined4 *)(iVar7 + 100),lVar11 + 0x138,lVar11 + 0x144);
-    }
-    if ((double)*pfVar4 < dVar12) {
-      *(undefined2 *)(pfVar4 + 9) = 0;
-      *(undefined2 *)((int)pfVar4 + 0x26) = 0;
-      *(undefined2 *)(pfVar4 + 10) = 0;
-      Trace_SetHitId(param_4,1,*puVar3);
-      fVar2 = (float)puVar3[0x47];
-      pfVar4[0xc] = 0.0;
-      pfVar4[5] = fVar2;
-      if ((puVar3[2] & 0x1000000) != 0) {
-        pfVar4[4] = (float)((uint)pfVar4[4] | 0x1000);
-      }
-    }
+  Trace_SetHitId(param_4,1,*puVar3);
+  fVar2 = (float)puVar3[0x47];
+  pfVar4[0xc] = 0.0;
+  pfVar4[5] = fVar2;
+  if ((puVar3[2] & 0x1000000) != 0) {
+    pfVar4[4] = (float)((uint)pfVar4[4] | 0x1000);
   }
   return;
 }
@@ -496,31 +586,192 @@ ulonglong SV_EntityBlocksSightTrace
       uVar4 = CM_TransformedCapsuleSightTrace();
       return uVar4;
     }
-    return 0;
   }
-  if (cVar1 != '\x03') {
-    if (cVar1 != '\x04') {
-      uVar2 = va(0xffffffff821df690,cVar1);
-                    /* WARNING: Subroutine does not return */
-      MyAssertHandler(0xffffffff821df640,0x261,1,uVar2);
+  else {
+    if (cVar1 == '\x03') {
+      uVar4 = CM_TransformedTriggerModelSightTrace();
+      return uVar4;
     }
-    lVar3 = CM_TransformedBrushModelSightTrace
-                      (0,param_1,param_2,param_3,*(undefined4 *)(param_5 + 0x8c),param_4,
-                       param_5 + 0x138,param_5 + 0x144);
-    return (ulonglong)(lVar3 != 0);
+    if (cVar1 == '\x04') {
+      lVar3 = CM_TransformedBrushModelSightTrace
+                        (0,param_1,param_2,param_3,*(undefined4 *)(param_5 + 0x8c),param_4,
+                         param_5 + 0x138,param_5 + 0x144);
+      return (ulonglong)(lVar3 != 0);
+    }
+    uVar2 = va(0xffffffff821df690,cVar1);
+    MyAssertHandler(0xffffffff821df640,0x261,1,uVar2);
   }
-  uVar4 = CM_TransformedTriggerModelSightTrace();
-  return uVar4;
+  return 0;
 }
 
 
 // 08287D908  SV_ClipSightToEntity  (server/sv_world.cpp:622)
 
-void SV_ClipSightToEntity(void)
+longlong SV_ClipSightToEntity(undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  longlong lVar1;
+  int iVar5;
+  
+  iVar2 = FUN_82c7e528();
+  iVar4 = (param_2 + 0x7bf4cd74) / 0x18;
+  iVar5 = iVar4 * 0x280 + DAT_840bf290;
+  if ((*(uint *)(iVar5 + 0x11c) & *(uint *)(iVar2 + 0x44)) == 0) {
+    return 0;
+  }
+  if (*(int *)(iVar2 + 0x3c) != 0x7ff) {
+    if (iVar4 == *(int *)(iVar2 + 0x3c)) {
+      return 0;
+    }
+    iVar3 = EntHandle__isDefined(iVar5 + 0x150);
+    if ((iVar3 != 0) && (iVar3 = EntHandle__entnum(iVar5 + 0x150), iVar3 == *(int *)(iVar2 + 0x3c)))
+    {
+      return 0;
+    }
+  }
+  if (*(int *)(iVar2 + 0x40) == 0x7ff) {
+LAB_8287d9e4:
+    lVar1 = SV_EntityBlocksSightTrace
+                      (iVar2 + 0x24,iVar2 + 0x30,iVar2,*(undefined4 *)(iVar2 + 0x44),iVar5);
+    return -(ulonglong)(lVar1 != 0);
+  }
+  if (iVar4 != *(int *)(iVar2 + 0x40)) {
+    iVar4 = EntHandle__isDefined(iVar5 + 0x150);
+    if ((iVar4 == 0) || (iVar4 = EntHandle__entnum(iVar5 + 0x150), iVar4 != *(int *)(iVar2 + 0x40)))
+    goto LAB_8287d9e4;
+  }
+  return 0;
+}
+
+
+// 08287DA10  SV_PointSightTraceToEntity  (server/sv_world.cpp:668)
+
+undefined8 SV_PointSightTraceToEntity(undefined8 param_1,int param_2)
+
+{
+  undefined4 *puVar2;
+  int iVar3;
+  int iVar4;
+  ulonglong uVar1;
+  int iVar5;
+  int iVar6;
+  int *piVar7;
+  int iVar8;
+  double dVar9;
+  undefined4 local_150;
+  float local_14c;
+  float local_148;
+  float local_144;
+  float local_140;
+  float local_13c;
+  undefined1 auStack_138 [24];
+  undefined1 auStack_120 [36];
+  undefined4 local_fc;
+  float local_f8;
+  float local_f4;
+  undefined1 auStack_f0 [16];
+  undefined1 auStack_e0 [32];
+  float local_c0 [8];
+  undefined1 auStack_a0 [64];
+  undefined4 local_60;
+  undefined4 local_5c;
+  undefined4 local_58;
+  undefined4 local_50;
+  undefined4 local_4c;
+  undefined4 local_48;
+  
+  puVar2 = (undefined4 *)FUN_82c7e520();
+  iVar5 = (param_2 + 0x7bf4cd74) / 0x18;
+  iVar8 = iVar5 * 0x280 + DAT_840bf290;
+  if ((*(uint *)(iVar8 + 0x11c) & puVar2[8]) != 0) {
+    iVar6 = 0;
+    piVar7 = puVar2 + 6;
+    do {
+      if (*piVar7 != 0x7ff) {
+        if (iVar5 == *piVar7) {
+          return 0;
+        }
+        iVar3 = EntHandle__isDefined(iVar8 + 0x150);
+        if ((iVar3 != 0) &&
+           (iVar3 = *piVar7, iVar4 = EntHandle__entnum(iVar8 + 0x150), iVar4 == iVar3)) {
+          return 0;
+        }
+      }
+      iVar6 = iVar6 + 1;
+      piVar7 = piVar7 + 1;
+    } while (iVar6 < 2);
+    if ((((puVar2[9] == 0) || ((*(byte *)(iVar8 + 0x102) & 6) == 0)) ||
+        (((*(byte *)(iVar8 + 0x102) & 2) != 0 && (puVar2[10] == 0)))) ||
+       (uVar1 = Com_GetServerDObjForEnt(iVar8), (uVar1 & 0xffffffff) == 0)) {
+      iVar5 = SV_EntityBlocksSightTrace(puVar2,puVar2 + 3,0xffffffff821f627c,puVar2[8],iVar8);
+      if (iVar5 != 0) {
+        return 0xffffffffffffffff;
+      }
+    }
+    else {
+      if ((*(byte *)(iVar8 + 0x102) & 4) == 0) {
+        if (puVar2[10] == 0) {
+          MyAssertHandler(0xffffffff821df640,0x2cd,0,0xffffffff82000c0c,0xffffffff821df840);
+        }
+        local_fc = *(undefined4 *)(iVar8 + 0x138);
+        local_f8 = *(float *)(iVar8 + 0x13c);
+        local_14c = local_f8 + 0.0;
+        local_f4 = *(float *)(iVar8 + 0x140);
+        local_148 = local_f4 + 20.0;
+        local_144 = 64.0;
+        local_140 = 64.0;
+        local_13c = 52.0;
+      }
+      else {
+        iVar5 = DObjHasContents(uVar1,puVar2[8]);
+        if (iVar5 == 0) {
+          return 0;
+        }
+        local_fc = *(undefined4 *)(iVar8 + 0x138);
+        local_f8 = *(float *)(iVar8 + 0x13c);
+        local_f4 = *(float *)(iVar8 + 0x140);
+        dVar9 = (double)DObjGetRadius(uVar1);
+        local_14c = local_f8;
+        local_148 = local_f4;
+        local_144 = (float)dVar9;
+        local_140 = (float)dVar9;
+        local_13c = (float)dVar9;
+      }
+      local_60 = *puVar2;
+      local_5c = puVar2[1];
+      local_58 = puVar2[2];
+      local_50 = puVar2[3];
+      local_4c = puVar2[4];
+      local_48 = puVar2[5];
+      local_150 = local_fc;
+      CM_CalcTraceExtents(auStack_a0);
+      dVar9 = 1.0;
+      iVar5 = CM_TraceBox(0x3ff0000000000000,auStack_a0,&local_150);
+      if (iVar5 == 0) {
+        AnglesToAxis(iVar8 + 0x144,auStack_120);
+        MatrixTransposeTransformVector43(&local_60,auStack_120,auStack_138);
+        MatrixTransposeTransformVector43(&local_50,auStack_120,auStack_f0);
+        local_c0[0] = (float)dVar9;
+        if ((*(byte *)(iVar8 + 0x102) & 4) == 0) {
+          DObjTracelinePartBits(uVar1,auStack_e0);
+          G_DObjCalcPose(iVar8,auStack_e0);
+          DObjTraceline(uVar1,auStack_138,auStack_f0,puVar2[10],local_c0);
+        }
+        else {
+          DObjGeomTracelinePartBits(uVar1,puVar2[8],auStack_e0);
+          G_DObjCalcPose(iVar8,auStack_e0);
+          DObjGeomTraceline(uVar1,auStack_138,auStack_f0,puVar2[8],local_c0);
+        }
+        if ((double)local_c0[0] < dVar9) {
+          return 0xffffffffffffffff;
+        }
+      }
+    }
+  }
+  return 0;
 }
 
 
@@ -556,11 +807,22 @@ LAB_8287c994:
 
 // 08287C9C8  SV_WorldTrace  (server/sv_world.cpp:794)
 
-void SV_WorldTrace(void)
+void SV_WorldTrace(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+                  undefined8 param_5,undefined8 param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  undefined8 uVar1;
+  char cVar2;
+  code *local_40 [16];
+  
+  uVar1 = FUN_82c7e520();
+  cVar2 = Sys_IsServerThread();
+  if ((cVar2 == '\0') && (cVar2 = Sys_IsMainThread(), cVar2 == '\0')) {
+    MyAssertHandler(0xffffffff821df640,0x321,0,0xffffffff82000c0c,0xffffffff8203ac1c);
+  }
+  local_40[0] = G_Glass_IsPieceSolid;
+  CM_WorldTrace(uVar1,param_2,param_3,param_4,param_5,local_40,param_6);
+  return;
 }
 
 
@@ -616,75 +878,62 @@ void SV_Trace(undefined8 param_1,ulonglong param_2,ulonglong param_3,ulonglong p
   
   pfVar2 = (float *)FUN_82c7e504();
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821df640,0x32e,0,0xffffffff82000c0c,0xffffffff82009c7c);
   }
   if ((param_3 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821df640,0x32f,0,0xffffffff82000c0c,0xffffffff82008f74);
   }
   if ((param_4 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821df640,0x330,0,0xffffffff82000c0c,0xffffffff820020e8);
   }
   pfVar5 = (float *)param_2;
   if (((((uint)*pfVar5 & 0x7f800000) == 0x7f800000) ||
       (((uint)pfVar5[1] & 0x7f800000) == 0x7f800000)) ||
      (((uint)pfVar5[2] & 0x7f800000) == 0x7f800000)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821df640,0x331,0,0xffffffff82000c0c,0xffffffff82068750);
   }
   pfVar6 = (float *)param_3;
   if (((((uint)*pfVar6 & 0x7f800000) == 0x7f800000) ||
       (((uint)pfVar6[1] & 0x7f800000) == 0x7f800000)) ||
      (((uint)pfVar6[2] & 0x7f800000) == 0x7f800000)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821df640,0x332,0,0xffffffff82000c0c,0xffffffff82067578);
   }
   pfVar7 = (float *)param_4;
   if (((((uint)*pfVar7 & 0x7f800000) == 0x7f800000) ||
       (((uint)pfVar7[1] & 0x7f800000) == 0x7f800000)) ||
      (((uint)pfVar7[2] & 0x7f800000) == 0x7f800000)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821df640,0x333,0,0xffffffff82000c0c,0xffffffff820686e8);
   }
   if (((((uint)pfVar7[3] & 0x7f800000) == 0x7f800000) ||
       (((uint)pfVar7[4] & 0x7f800000) == 0x7f800000)) ||
      (((uint)pfVar7[5] & 0x7f800000) == 0x7f800000)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821df640,0x334,0,0xffffffff82000c0c,0xffffffff82068680);
   }
   Profile_Begin(0x1d);
   SV_WorldTrace(pfVar2,param_2,param_3,param_4,param_6,in_stack_0000005c);
   if (((uint)*pfVar2 & 0x7f800000) == 0x7f800000) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821df640,0x33b,0,0xffffffff82000c0c,0xffffffff82068660);
   }
   dVar9 = 1.0;
   if ((pfVar2[6] == 0.0) != (*pfVar2 == 1.0)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821df640,0x33d,0,0xffffffff82000c0c,0xffffffff82068618);
   }
   dVar10 = 0.0;
   if (*pfVar2 != 0.0) {
     if (pfVar7[3] < 0.0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff821df640,0x345,0,0xffffffff82000c0c,0xffffffff82041d5c);
     }
-    if (pfVar7[4] < 0.0) {
-                    /* WARNING: Subroutine does not return */
+    if ((double)pfVar7[4] < dVar10) {
       MyAssertHandler(0xffffffff821df640,0x346,0,0xffffffff82000c0c,0xffffffff82041d40);
     }
-    if (pfVar7[5] < 0.0) {
-                    /* WARNING: Subroutine does not return */
+    if ((double)pfVar7[5] < dVar10) {
       MyAssertHandler(0xffffffff821df640,0x347,0,0xffffffff82000c0c,0xffffffff82041d24);
     }
     uVar8 = (undefined4)param_6;
-    if (pfVar7[5] + pfVar7[4] + pfVar7[3] == 0.0) {
+    if ((double)(pfVar7[5] + pfVar7[4] + pfVar7[3]) == dVar10) {
       if (in_stack_00000054 != 0) {
         CM_PointTraceStaticModels(pfVar2,param_2,param_3,param_6);
         if (((uint)*pfVar2 & 0x7f800000) == 0x7f800000) {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff821df640,0x352,0,0xffffffff82000c0c,0xffffffff82068660);
         }
         if ((double)*pfVar2 == dVar10) goto LAB_8287e5d4;
@@ -720,18 +969,15 @@ void SV_Trace(undefined8 param_1,ulonglong param_2,ulonglong param_3,ulonglong p
                                     0x1ffffff) * 0x80 + (ulonglong)DAT_840bf290 + 0x150);
         }
         uVar1 = va(0xffffffff821dfa34,*param_5,param_5[1],uVar1);
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff821df640,0x364,0,0xffffffff82001044,0xffffffff821df928,uVar1);
       }
       CM_PointTraceToEntities(auStack_100,pfVar2);
     }
     else {
       if (in_stack_00000054 != 0) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff821df640,0x371,0,0xffffffff82000c0c,0xffffffff821df918);
       }
       if (param_7 != 0) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff821df640,0x372,0,0xffffffff82000c0c,0xffffffff820685fc);
       }
       local_110 = *param_5;
@@ -754,7 +1000,6 @@ void SV_Trace(undefined8 param_1,ulonglong param_2,ulonglong param_3,ulonglong p
                                     0x1ffffff) * 0x80 + (ulonglong)DAT_840bf290 + 0x150);
         }
         uVar1 = va(0xffffffff821dfa34,*param_5,param_5[1],uVar1);
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff821df640,0x377,0,0xffffffff82001044,0xffffffff821df928,uVar1);
       }
       local_10c = param_5[1];
@@ -780,7 +1025,6 @@ void SV_Trace(undefined8 param_1,ulonglong param_2,ulonglong param_3,ulonglong p
     if (((double)pfVar2[8] != dVar10) && (dVar10 != dVar9)) {
       uVar1 = va(0xffffffff821df858,(double)pfVar2[8],dVar10,pfVar2[6],*(undefined2 *)(pfVar2 + 7),
                  (double)*pfVar5,(double)pfVar5[1],(double)pfVar5[2]);
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff821df640,0x38e,0,0xffffffff82001044,0xffffffff820684d8,uVar1);
     }
   }
@@ -822,6 +1066,7 @@ SV_TracePassed(undefined8 param_1,ulonglong param_2,ulonglong param_3,undefined4
   undefined8 uVar1;
   float *pfVar4;
   float *pfVar5;
+  double dVar6;
   int in_stack_00000054;
   code *local_100 [4];
   float local_f0;
@@ -835,9 +1080,9 @@ SV_TracePassed(undefined8 param_1,ulonglong param_2,ulonglong param_3,undefined4
   undefined4 local_d0;
   int local_cc;
   undefined4 local_c8;
-  undefined4 local_c0;
-  undefined4 local_bc;
-  undefined4 local_b8;
+  float local_c0;
+  float local_bc;
+  float local_b8;
   float local_b4;
   float local_b0;
   float local_ac;
@@ -856,22 +1101,18 @@ SV_TracePassed(undefined8 param_1,ulonglong param_2,ulonglong param_3,undefined4
   
   pfVar2 = (float *)FUN_82c7e50c();
   if ((param_3 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821df640,0x3b2,0,0xffffffff82000c0c,0xffffffff820020e8);
   }
   if (pfVar2 == (float *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821df640,0x3b3,0,0xffffffff82000c0c,0xffffffff82009c7c);
   }
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821df640,0x3b4,0,0xffffffff82000c0c,0xffffffff82008f74);
   }
   local_100[0] = (code *)*pfVar2;
   if (((((uint)local_100[0] & 0x7f800000) == 0x7f800000) ||
       (local_100[0] = (code *)pfVar2[1], ((uint)local_100[0] & 0x7f800000) == 0x7f800000)) ||
      (local_100[0] = (code *)pfVar2[2], ((uint)local_100[0] & 0x7f800000) == 0x7f800000)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821df640,0x3b5,0,0xffffffff82000c0c,0xffffffff82068750);
   }
   pfVar4 = (float *)param_2;
@@ -879,7 +1120,6 @@ SV_TracePassed(undefined8 param_1,ulonglong param_2,ulonglong param_3,undefined4
   if (((((uint)local_100[0] & 0x7f800000) == 0x7f800000) ||
       (local_100[0] = (code *)pfVar4[1], ((uint)local_100[0] & 0x7f800000) == 0x7f800000)) ||
      (local_100[0] = (code *)pfVar4[2], ((uint)local_100[0] & 0x7f800000) == 0x7f800000)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821df640,0x3b6,0,0xffffffff82000c0c,0xffffffff82067578);
   }
   pfVar5 = (float *)param_3;
@@ -887,14 +1127,12 @@ SV_TracePassed(undefined8 param_1,ulonglong param_2,ulonglong param_3,undefined4
   if (((((uint)local_100[0] & 0x7f800000) == 0x7f800000) ||
       (local_100[0] = (code *)pfVar5[1], ((uint)local_100[0] & 0x7f800000) == 0x7f800000)) ||
      (local_100[0] = (code *)pfVar5[2], ((uint)local_100[0] & 0x7f800000) == 0x7f800000)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821df640,0x3b7,0,0xffffffff82000c0c,0xffffffff820686e8);
   }
   local_100[0] = (code *)pfVar5[3];
   if (((((uint)local_100[0] & 0x7f800000) == 0x7f800000) ||
       (local_100[0] = (code *)pfVar5[4], ((uint)local_100[0] & 0x7f800000) == 0x7f800000)) ||
      (local_100[0] = (code *)pfVar5[5], ((uint)local_100[0] & 0x7f800000) == 0x7f800000)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821df640,0x3b8,0,0xffffffff82000c0c,0xffffffff82068680);
   }
   Profile_Begin(0x1e);
@@ -903,19 +1141,17 @@ SV_TracePassed(undefined8 param_1,ulonglong param_2,ulonglong param_3,undefined4
   if ((iVar3 == 0) &&
      ((in_stack_00000054 == 0 ||
       (iVar3 = CM_PointTraceStaticModelsComplete(pfVar2,param_2,param_6), iVar3 != 0)))) {
+    dVar6 = 0.0;
     if (pfVar5[3] < 0.0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff821df640,0x3cd,0,0xffffffff82000c0c,0xffffffff82041d5c);
     }
-    if (pfVar5[4] < 0.0) {
-                    /* WARNING: Subroutine does not return */
+    if ((double)pfVar5[4] < dVar6) {
       MyAssertHandler(0xffffffff821df640,0x3ce,0,0xffffffff82000c0c,0xffffffff82041d40);
     }
-    if (pfVar5[5] < 0.0) {
-                    /* WARNING: Subroutine does not return */
+    if ((double)pfVar5[5] < dVar6) {
       MyAssertHandler(0xffffffff821df640,0x3cf,0,0xffffffff82000c0c,0xffffffff82041d24);
     }
-    if (pfVar5[5] + pfVar5[4] + pfVar5[3] == 0.0) {
+    if ((double)(pfVar5[5] + pfVar5[4] + pfVar5[3]) == dVar6) {
       local_f0 = *pfVar2;
       local_ec = pfVar2[1];
       local_e8 = pfVar2[2];
@@ -932,7 +1168,6 @@ SV_TracePassed(undefined8 param_1,ulonglong param_2,ulonglong param_3,undefined4
     }
     else {
       if (param_7 != 0) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff821df640,1000,0,0xffffffff82000c0c,0xffffffff820685fc);
       }
       local_b4 = pfVar5[3];
@@ -947,9 +1182,9 @@ SV_TracePassed(undefined8 param_1,ulonglong param_2,ulonglong param_3,undefined4
       local_8c = pfVar4[1] + pfVar5[1];
       local_94 = pfVar2[2] + pfVar5[2];
       local_88 = pfVar4[2] + pfVar5[2];
-      local_c0 = 0;
-      local_bc = 0;
-      local_b8 = 0;
+      local_c0 = (float)dVar6;
+      local_bc = (float)dVar6;
+      local_b8 = (float)dVar6;
       local_84 = param_4;
       local_80 = param_5;
       local_7c = (int)param_6;
@@ -983,6 +1218,7 @@ void SV_SightTrace(undefined8 param_1,ulonglong param_2,ulonglong param_3,ulongl
   float *pfVar4;
   float *pfVar5;
   float *pfVar6;
+  double dVar7;
   code *local_f0 [4];
   float local_e0;
   float local_dc;
@@ -994,9 +1230,9 @@ void SV_SightTrace(undefined8 param_1,ulonglong param_2,ulonglong param_3,ulongl
   undefined4 local_c4;
   undefined4 local_c0;
   undefined4 local_bc;
-  undefined4 local_b0;
-  undefined4 local_ac;
-  undefined4 local_a8;
+  float local_b0;
+  float local_ac;
+  float local_a8;
   float local_a4;
   float local_a0;
   float local_9c;
@@ -1016,124 +1252,113 @@ void SV_SightTrace(undefined8 param_1,ulonglong param_2,ulonglong param_3,ulongl
   piVar2 = (int *)FUN_82c7e510();
   Profile_Begin(0xeb);
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821df640,0x40e,0,0xffffffff82000c0c,0xffffffff82009c7c);
   }
   if ((param_3 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821df640,0x40f,0,0xffffffff82000c0c,0xffffffff82008f74);
   }
   if ((param_4 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821df640,0x410,0,0xffffffff82000c0c,0xffffffff820020e8);
   }
   pfVar4 = (float *)param_2;
   local_f0[0] = (code *)*pfVar4;
-  if (((uint)local_f0[0] & 0x7f800000) != 0x7f800000) {
+  if (((uint)local_f0[0] & 0x7f800000) == 0x7f800000) {
+LAB_8287ebb0:
+    MyAssertHandler(0xffffffff821df640,0x411,0,0xffffffff82000c0c,0xffffffff82068750);
+  }
+  else {
     local_f0[0] = (code *)pfVar4[1];
+    if (((uint)local_f0[0] & 0x7f800000) == 0x7f800000) goto LAB_8287ebb0;
+    local_f0[0] = (code *)pfVar4[2];
+    if (((uint)local_f0[0] & 0x7f800000) == 0x7f800000) goto LAB_8287ebb0;
+  }
+  pfVar5 = (float *)param_3;
+  local_f0[0] = (code *)*pfVar5;
+  if (((uint)local_f0[0] & 0x7f800000) == 0x7f800000) {
+LAB_8287ec14:
+    MyAssertHandler(0xffffffff821df640,0x412,0,0xffffffff82000c0c,0xffffffff82067578);
+  }
+  else {
+    local_f0[0] = (code *)pfVar5[1];
+    if (((uint)local_f0[0] & 0x7f800000) == 0x7f800000) goto LAB_8287ec14;
+    local_f0[0] = (code *)pfVar5[2];
+    if (((uint)local_f0[0] & 0x7f800000) == 0x7f800000) goto LAB_8287ec14;
+  }
+  pfVar6 = (float *)param_4;
+  local_f0[0] = (code *)*pfVar6;
+  if (((uint)local_f0[0] & 0x7f800000) == 0x7f800000) {
+LAB_8287ec78:
+    MyAssertHandler(0xffffffff821df640,0x413,0,0xffffffff82000c0c,0xffffffff820686e8);
+  }
+  else {
+    local_f0[0] = (code *)pfVar6[1];
+    if (((uint)local_f0[0] & 0x7f800000) == 0x7f800000) goto LAB_8287ec78;
+    local_f0[0] = (code *)pfVar6[2];
+    if (((uint)local_f0[0] & 0x7f800000) == 0x7f800000) goto LAB_8287ec78;
+  }
+  local_f0[0] = (code *)pfVar6[3];
+  if (((uint)local_f0[0] & 0x7f800000) != 0x7f800000) {
+    local_f0[0] = (code *)pfVar6[4];
     if (((uint)local_f0[0] & 0x7f800000) != 0x7f800000) {
-      local_f0[0] = (code *)pfVar4[2];
-      if (((uint)local_f0[0] & 0x7f800000) != 0x7f800000) {
-        pfVar5 = (float *)param_3;
-        local_f0[0] = (code *)*pfVar5;
-        if (((uint)local_f0[0] & 0x7f800000) != 0x7f800000) {
-          local_f0[0] = (code *)pfVar5[1];
-          if (((uint)local_f0[0] & 0x7f800000) != 0x7f800000) {
-            local_f0[0] = (code *)pfVar5[2];
-            if (((uint)local_f0[0] & 0x7f800000) != 0x7f800000) {
-              pfVar6 = (float *)param_4;
-              local_f0[0] = (code *)*pfVar6;
-              if (((uint)local_f0[0] & 0x7f800000) != 0x7f800000) {
-                local_f0[0] = (code *)pfVar6[1];
-                if (((uint)local_f0[0] & 0x7f800000) != 0x7f800000) {
-                  local_f0[0] = (code *)pfVar6[2];
-                  if (((uint)local_f0[0] & 0x7f800000) != 0x7f800000) {
-                    local_f0[0] = (code *)pfVar6[3];
-                    if (((uint)local_f0[0] & 0x7f800000) != 0x7f800000) {
-                      local_f0[0] = (code *)pfVar6[4];
-                      if (((uint)local_f0[0] & 0x7f800000) != 0x7f800000) {
-                        local_f0[0] = (code *)pfVar6[5];
-                        if (((uint)local_f0[0] & 0x7f800000) != 0x7f800000) {
-                          local_f0[0] = G_Glass_IsPieceSolid;
-                          iVar3 = CM_BrushModelSightTrace
-                                            (*piVar2,param_2,param_3,param_4,0,param_7,local_f0);
-                          *piVar2 = iVar3;
-                          if (iVar3 == 0) {
-                            if (pfVar6[3] < 0.0) {
-                    /* WARNING: Subroutine does not return */
-                              MyAssertHandler(0xffffffff821df640,0x41e,0,0xffffffff82000c0c,
-                                              0xffffffff82041d5c);
-                            }
-                            if (pfVar6[4] < 0.0) {
-                    /* WARNING: Subroutine does not return */
-                              MyAssertHandler(0xffffffff821df640,0x41f,0,0xffffffff82000c0c,
-                                              0xffffffff82041d40);
-                            }
-                            if (pfVar6[5] < 0.0) {
-                    /* WARNING: Subroutine does not return */
-                              MyAssertHandler(0xffffffff821df640,0x420,0,0xffffffff82000c0c,
-                                              0xffffffff82041d24);
-                            }
-                            fVar1 = pfVar6[3];
-                            if (pfVar6[5] + pfVar6[4] + fVar1 == 0.0) {
-                              local_e0 = *pfVar4;
-                              local_dc = pfVar4[1];
-                              local_d8 = pfVar4[2];
-                              local_d4 = *pfVar5;
-                              local_d0 = pfVar5[1];
-                              local_bc = 0;
-                              local_cc = pfVar5[2];
-                              local_c8 = param_5;
-                              local_c4 = param_6;
-                              local_c0 = (int)param_7;
-                              iVar3 = CM_PointSightTraceToEntities(&local_e0);
-                            }
-                            else {
-                              local_a0 = pfVar6[4];
-                              local_88 = pfVar4[1] + pfVar6[1];
-                              local_9c = pfVar6[5];
-                              local_94 = local_a0 + 1.0;
-                              local_90 = local_9c + 1.0;
-                              local_8c = *pfVar4 + *pfVar6;
-                              local_98 = fVar1 + 1.0;
-                              local_84 = pfVar4[2] + pfVar6[2];
-                              local_80 = *pfVar5 + *pfVar6;
-                              local_7c = pfVar5[1] + pfVar6[1];
-                              local_b0 = 0;
-                              local_78 = pfVar5[2] + pfVar6[2];
-                              local_ac = 0;
-                              local_a8 = 0;
-                              local_a4 = fVar1;
-                              local_74 = param_5;
-                              local_70 = param_6;
-                              local_6c = (int)param_7;
-                              iVar3 = CM_ClipSightTraceToEntities(&local_b0);
-                            }
-                            *piVar2 = iVar3;
-                          }
-                          Profile_EndInternal(0);
-                          return;
-                        }
-                      }
-                    }
-                    /* WARNING: Subroutine does not return */
-                    MyAssertHandler(0xffffffff821df640,0x414,0,0xffffffff82000c0c,0xffffffff82068680
-                                   );
-                  }
-                }
-              }
-                    /* WARNING: Subroutine does not return */
-              MyAssertHandler(0xffffffff821df640,0x413,0,0xffffffff82000c0c,0xffffffff820686e8);
-            }
-          }
-        }
-                    /* WARNING: Subroutine does not return */
-        MyAssertHandler(0xffffffff821df640,0x412,0,0xffffffff82000c0c,0xffffffff82067578);
-      }
+      local_f0[0] = (code *)pfVar6[5];
+      if (((uint)local_f0[0] & 0x7f800000) != 0x7f800000) goto LAB_8287ecf8;
     }
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff821df640,0x411,0,0xffffffff82000c0c,0xffffffff82068750);
+  MyAssertHandler(0xffffffff821df640,0x414,0,0xffffffff82000c0c,0xffffffff82068680);
+LAB_8287ecf8:
+  local_f0[0] = G_Glass_IsPieceSolid;
+  iVar3 = CM_BrushModelSightTrace(*piVar2,param_2,param_3,param_4,0,param_7,local_f0);
+  *piVar2 = iVar3;
+  if (iVar3 == 0) {
+    dVar7 = 0.0;
+    if (pfVar6[3] < 0.0) {
+      MyAssertHandler(0xffffffff821df640,0x41e,0,0xffffffff82000c0c,0xffffffff82041d5c);
+    }
+    if ((double)pfVar6[4] < dVar7) {
+      MyAssertHandler(0xffffffff821df640,0x41f,0,0xffffffff82000c0c,0xffffffff82041d40);
+    }
+    if ((double)pfVar6[5] < dVar7) {
+      MyAssertHandler(0xffffffff821df640,0x420,0,0xffffffff82000c0c,0xffffffff82041d24);
+    }
+    fVar1 = pfVar6[3];
+    if ((double)(pfVar6[5] + pfVar6[4] + fVar1) == dVar7) {
+      local_e0 = *pfVar4;
+      local_dc = pfVar4[1];
+      local_d8 = pfVar4[2];
+      local_d4 = *pfVar5;
+      local_d0 = pfVar5[1];
+      local_bc = 0;
+      local_cc = pfVar5[2];
+      local_c8 = param_5;
+      local_c4 = param_6;
+      local_c0 = (int)param_7;
+      iVar3 = CM_PointSightTraceToEntities(&local_e0);
+    }
+    else {
+      local_a0 = pfVar6[4];
+      local_88 = pfVar4[1] + pfVar6[1];
+      local_9c = pfVar6[5];
+      local_94 = local_a0 + 1.0;
+      local_90 = local_9c + 1.0;
+      local_8c = *pfVar4 + *pfVar6;
+      local_98 = fVar1 + 1.0;
+      local_84 = pfVar4[2] + pfVar6[2];
+      local_80 = *pfVar5 + *pfVar6;
+      local_7c = pfVar5[1] + pfVar6[1];
+      local_b0 = (float)dVar7;
+      local_78 = pfVar5[2] + pfVar6[2];
+      local_ac = (float)dVar7;
+      local_a8 = (float)dVar7;
+      local_a4 = fVar1;
+      local_74 = param_5;
+      local_70 = param_6;
+      local_6c = (int)param_7;
+      iVar3 = CM_ClipSightTraceToEntities(&local_b0);
+    }
+    *piVar2 = iVar3;
+  }
+  Profile_EndInternal(0);
+  return;
 }
 
 
@@ -1158,24 +1383,20 @@ longlong SV_SightTraceToEntity
   lVar4 = (param_3 + (param_3 & 0x3fffffff) * 4 & 0x1ffffff) * 0x80 + (ulonglong)DAT_840bf290;
   if ((*(uint *)((int)lVar4 + 0x11c) & (uint)param_4) != 0) {
     if (pfVar1 == (float *)0x0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff821df640,0x45a,0,0xffffffff82000c0c,0xffffffff82009c7c);
     }
     if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff821df640,0x45b,0,0xffffffff82000c0c,0xffffffff82008f74);
     }
     if (((((uint)*pfVar1 & 0x7f800000) == 0x7f800000) ||
         (((uint)pfVar1[1] & 0x7f800000) == 0x7f800000)) ||
        (((uint)pfVar1[2] & 0x7f800000) == 0x7f800000)) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff821df640,0x45c,0,0xffffffff82000c0c,0xffffffff82068750);
     }
     pfVar3 = (float *)param_2;
     if (((((uint)*pfVar3 & 0x7f800000) == 0x7f800000) ||
         (((uint)pfVar3[1] & 0x7f800000) == 0x7f800000)) ||
        (((uint)pfVar3[2] & 0x7f800000) == 0x7f800000)) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff821df640,0x45d,0,0xffffffff82000c0c,0xffffffff82067578);
     }
     local_60 = (*pfVar3 + *pfVar1) * 0.5;
@@ -1224,41 +1445,34 @@ longlong SV_SightTraceToEntityWithBounds
   lVar12 = (param_4 + (param_4 & 0x3fffffff) * 4 & 0x1ffffff) * 0x80 + (ulonglong)DAT_840bf290;
   if ((*(uint *)((int)lVar12 + 0x11c) & (uint)param_5) != 0) {
     if (pfVar8 == (float *)0x0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff821df640,0x483,0,0xffffffff82000c0c,0xffffffff82009c7c);
     }
     if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff821df640,0x484,0,0xffffffff82000c0c,0xffffffff82008f74);
     }
     if ((param_3 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff821df640,0x485,0,0xffffffff82000c0c,0xffffffff820020e8);
     }
     if (((((uint)*pfVar8 & 0x7f800000) == 0x7f800000) ||
         (((uint)pfVar8[1] & 0x7f800000) == 0x7f800000)) ||
        (((uint)pfVar8[2] & 0x7f800000) == 0x7f800000)) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff821df640,0x486,0,0xffffffff82000c0c,0xffffffff82068750);
     }
     pfVar10 = (float *)param_2;
     if (((((uint)*pfVar10 & 0x7f800000) == 0x7f800000) ||
         (((uint)pfVar10[1] & 0x7f800000) == 0x7f800000)) ||
        (((uint)pfVar10[2] & 0x7f800000) == 0x7f800000)) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff821df640,0x487,0,0xffffffff82000c0c,0xffffffff82067578);
     }
     pfVar11 = (float *)param_3;
     if (((((uint)*pfVar11 & 0x7f800000) == 0x7f800000) ||
         (((uint)pfVar11[1] & 0x7f800000) == 0x7f800000)) ||
        (((uint)pfVar11[2] & 0x7f800000) == 0x7f800000)) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff821df640,0x488,0,0xffffffff82000c0c,0xffffffff820686e8);
     }
     if (((((uint)pfVar11[3] & 0x7f800000) == 0x7f800000) ||
         (((uint)pfVar11[4] & 0x7f800000) == 0x7f800000)) ||
        (((uint)pfVar11[5] & 0x7f800000) == 0x7f800000)) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff821df640,0x489,0,0xffffffff82000c0c,0xffffffff82068680);
     }
     fVar1 = *pfVar10;
@@ -1328,32 +1542,25 @@ void SV_LocationalTraceToEntity
   
   _Dst = (undefined4 *)FUN_82c7e510();
   if (_Dst == (undefined4 *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821df640,0x4b5,0,0xffffffff82000c0c,0xffffffff82068360);
   }
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821df640,0x4b6,0,0xffffffff82000c0c,0xffffffff82009c7c);
   }
   if ((param_3 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821df640,0x4b7,0,0xffffffff82000c0c,0xffffffff82008f74);
   }
   if ((int)param_4 < 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821df640,0x4b8,0,0xffffffff82000c0c,0xffffffff821dfa80);
   }
   if (0x7ff < (int)param_4) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821df640,0x4b9,0,0xffffffff82000c0c,0xffffffff820d2bd0);
   }
   if ((param_6 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821df640,0x4ba,0,0xffffffff82000c0c,0xffffffff821dfa74);
   }
   iVar2 = (int)((param_4 + (param_4 & 0x3fffffff) * 4 & 0xffffffff) << 7) + DAT_840bf290;
   if (*(char *)(iVar2 + 0x100) == '\0') {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821df640,0x4bd,0,0xffffffff82000c0c,0xffffffff821dfa60);
   }
   memset(_Dst,0,0x34);
@@ -1429,13 +1636,14 @@ ulonglong SV_PointContents(undefined8 param_1,uint param_2,ulonglong param_3)
         else {
           if (cVar1 != '\x04') {
             uVar4 = va(0xffffffff821dfa90);
-                    /* WARNING: Subroutine does not return */
             MyAssertHandler(0xffffffff821df640,0x4ff,1,uVar4);
+            goto LAB_8287f810;
           }
           uVar5 = CM_BrushModelPointContents(*(undefined4 *)(iVar8 + 0x8c),auStack_1090);
         }
         uVar2 = uVar5 | uVar2;
       }
+LAB_8287f810:
       uVar3 = uVar3 - 1;
       puVar7 = puVar7 + 1;
     } while (uVar3 != 0);

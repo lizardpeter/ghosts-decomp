@@ -26,13 +26,98 @@ void dwMatchMakingSettings_Reset(void)
 }
 
 
-// 08234D308  dwMatchMakingSettings_AddTimeandCommand  (dwMatchMaking/dwMatchMakingSettings.cpp:106)
+// 08234D270  dwMatchMakingSettings_Init  (dwMatchMaking/dwMatchMakingSettings.cpp:96)
 
-void dwMatchMakingSettings_AddTimeandCommand(void)
+void dwMatchMakingSettings_Init(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  DAT_82e73318 = 0;
+  DAT_82e7331c = 0x32;
+  DAT_82e73320 = 8;
+  DAT_82e73328 = 0x10;
+  DAT_82e7332c = 100;
+  DAT_82e73324 = 0x4b;
+  DAT_82e73330 = 0x18;
+  DAT_82e73334 = 0x78;
+  DAT_82e73338 = 0x20;
+  DAT_82e73340 = 0x28;
+  DAT_82e73344 = 0xffffffff;
+  DAT_82e7333c = 0x96;
+  DAT_82e73368 = 6;
+  DAT_82e7336c = 0x10;
+  DAT_82e73370 = 5;
+  DAT_82e73374 = 0x96;
+  DAT_82e73378 = 4;
+  DAT_82e73310 = 0;
+  return;
+}
+
+
+// 08234D308  dwMatchMakingSettings_AddTimeandCommand  (dwMatchMaking/dwMatchMakingSettings.cpp:106)
+
+undefined8 dwMatchMakingSettings_AddTimeandCommand(undefined8 param_1,undefined8 param_2)
+
+{
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  char *pcVar5;
+  
+  iVar2 = FUN_82c7e52c();
+  pcVar5 = (char *)param_2;
+  if (((*pcVar5 != '\0') && (-1 < iVar2)) && (iVar2 < 0x5b)) {
+    iVar3 = I_strnicmp(0xffffffff8200f120);
+    if (iVar3 == 0) {
+      if ((DAT_82e73314 != 10) &&
+         (((iVar4 = atoi(pcVar5 + 1), iVar3 = DAT_82e73314, -1 < iVar4 && (iVar4 < 0xc9)) ||
+          (iVar4 == -1)))) {
+        iVar1 = DAT_82e73314 * 2;
+        DAT_82e73314 = DAT_82e73314 + 1;
+        (&DAT_82e73318)[iVar1] = iVar2;
+        (&DAT_82e7331c)[iVar3 * 2] = iVar4;
+        return 1;
+      }
+    }
+    else {
+      iVar3 = I_strnicmp(0xffffffff8200f11c,param_2,1);
+      if (iVar3 == 0) {
+        DAT_82e73368 = iVar2;
+        return 1;
+      }
+      iVar3 = I_strnicmp(0xffffffff8200f118,param_2,1);
+      if (iVar3 == 0) {
+        iVar2 = atoi(pcVar5 + 1);
+        if ((0 < iVar2) && (iVar2 < 0x33)) {
+          DAT_82e73370 = iVar2;
+          return 1;
+        }
+      }
+      else {
+        iVar3 = I_strnicmp(0xffffffff8200f114,param_2,1);
+        if (iVar3 == 0) {
+          DAT_82e7336c = iVar2;
+          return 1;
+        }
+        iVar3 = I_strnicmp(0xffffffff8200f110,param_2,1);
+        if (iVar3 == 0) {
+          iVar2 = atoi(pcVar5 + 1);
+          if ((0 < iVar2) && (iVar2 < 0xc9)) {
+            DAT_82e73374 = iVar2;
+            return 1;
+          }
+        }
+        else {
+          iVar3 = I_strnicmp(0xffffffff8200f10c,param_2,1);
+          if (iVar3 == 0) {
+            DAT_82e73378 = iVar2;
+            return 1;
+          }
+        }
+      }
+    }
+  }
+  return 0;
 }
 
 
@@ -143,6 +228,16 @@ longlong dwMatchMakingSettings_IgnoreSkill(ulonglong param_1)
 {
   return (ulonglong)(DAT_82e7336c >> 0x1f) + (longlong)((int)param_1 >> 0x1f) +
          (ulonglong)(DAT_82e7336c <= param_1);
+}
+
+
+// 08234D7B0  dwMatchMakingSettings_UseAnyGame  (dwMatchMaking/dwMatchMakingSettings.cpp:291)
+
+ulonglong dwMatchMakingSettings_UseAnyGame(ulonglong param_1)
+
+{
+  return ((~(DAT_82e73370 ^ param_1) & 0xffffffff) >> 0x1f) + (ulonglong)(DAT_82e73370 <= param_1) &
+         1;
 }
 
 

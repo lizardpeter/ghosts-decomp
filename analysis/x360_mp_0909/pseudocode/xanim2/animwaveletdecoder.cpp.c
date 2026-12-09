@@ -2,21 +2,132 @@
 
 // 082949300  IWT_97  (xanim2/animwaveletdecoder.cpp:11)
 
-void IWT_97(void)
+void IWT_97(undefined8 param_1,ulonglong param_2,ulonglong param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  float *pfVar1;
+  int iVar2;
+  float *pfVar3;
+  ulonglong uVar4;
+  int iVar5;
+  longlong lVar6;
+  longlong lVar7;
+  longlong lVar8;
+  int iVar10;
+  ulonglong uVar9;
+  ulonglong uVar11;
+  
+  iVar2 = FUN_82c7e520();
+  if ((param_3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8220acd0,0x14,0,0xffffffff82000c0c,0xffffffff82200aa8);
+  }
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff8220acd0,0x15,0,0xffffffff82000c0c,0xffffffff8220acc4);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8220acd0,0x16,0,0xffffffff82000c0c,0xffffffff8220acb8);
+  }
+  if ((param_4 & 1) != 0) {
+    MyAssertHandler(0xffffffff8220acd0,0x17,0,0xffffffff82000c0c,0xffffffff8220aca0);
+  }
+  uVar4 = param_4 - 2;
+  iVar5 = (int)uVar4;
+  if (-1 < iVar5) {
+    uVar11 = (param_4 & 0xffffffff) >> 1;
+    lVar7 = (param_4 + 1 & 0x3fffffff) * 4 + param_3;
+    uVar9 = uVar4;
+    do {
+      iVar10 = (int)uVar9;
+      uVar9 = uVar9 - 2;
+      iVar10 = (iVar10 >> 1) * 4;
+      *(float *)((int)lVar7 + -0xc) = *(float *)(iVar10 + iVar2) * 0.8698644;
+      lVar7 = lVar7 + -8;
+      *(float *)lVar7 = *(float *)(iVar10 + (int)param_2) * 1.1496044;
+      uVar11 = uVar11 - 1;
+    } while (uVar11 != 0);
+  }
+  iVar2 = (int)param_4;
+  if (2 < iVar2) {
+    lVar7 = ((param_4 - 3 & 0xffffffff) >> 1) + 1;
+    uVar11 = param_3;
+    do {
+      pfVar3 = (float *)(uVar11 + 8);
+      *pfVar3 = -((pfVar3[-1] + *(float *)((int)uVar11 + 0xc)) * 0.44350687 - *pfVar3);
+      lVar7 = lVar7 + -1;
+      uVar11 = uVar11 + 8;
+    } while (lVar7 != 0);
+  }
+  pfVar3 = (float *)param_3;
+  lVar7 = param_3 + 4;
+  *pfVar3 = -(pfVar3[1] * 0.88701373 - *pfVar3);
+  if (1 < iVar5) {
+    lVar6 = ((param_4 - 4 & 0xffffffff) >> 1) + 1;
+    lVar8 = lVar7;
+    do {
+      pfVar1 = (float *)lVar8;
+      *pfVar1 = -((pfVar1[-1] + pfVar1[1]) * 0.8829111 - *pfVar1);
+      lVar8 = lVar8 + 8;
+      lVar6 = lVar6 + -1;
+    } while (lVar6 != 0);
+  }
+  iVar10 = (int)((uVar4 & 0xffffffff) << 2);
+  pfVar3[iVar2 + -1] = -(*(float *)(iVar10 + (int)pfVar3) * 1.7658222 - pfVar3[iVar2 + -1]);
+  if (2 < iVar2) {
+    lVar8 = ((param_4 - 3 & 0xffffffff) >> 1) + 1;
+    do {
+      pfVar1 = (float *)(param_3 + 8);
+      *pfVar1 = (pfVar1[-1] + *(float *)((int)param_3 + 0xc)) * 0.052980117 + *pfVar1;
+      lVar8 = lVar8 + -1;
+      param_3 = param_3 + 8;
+    } while (lVar8 != 0);
+  }
+  *pfVar3 = *(float *)lVar7 * 0.105960235 + *pfVar3;
+  if (1 < iVar5) {
+    lVar8 = ((param_4 - 4 & 0xffffffff) >> 1) + 1;
+    do {
+      pfVar1 = (float *)lVar7;
+      *pfVar1 = (pfVar1[-1] + pfVar1[1]) * 1.5861343 + *pfVar1;
+      lVar7 = lVar7 + 8;
+      lVar8 = lVar8 + -1;
+    } while (lVar8 != 0);
+  }
+  pfVar3[iVar2 + -1] = *(float *)(iVar10 + (int)pfVar3) * 3.1722686 + pfVar3[iVar2 + -1];
+  return;
 }
 
 
 // 0829495A8  XAnim2_CreatePyramidDescriptor  (xanim2/animwaveletdecoder.cpp:55)
 
-void XAnim2_CreatePyramidDescriptor(void)
+void XAnim2_CreatePyramidDescriptor(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  int iVar2;
+  uint uVar3;
+  
+  uVar3 = FUN_82c7e528();
+  if ((int)uVar3 < 1) {
+    MyAssertHandler(0xffffffff8220acd0,0x38,0,0xffffffff82000c0c,0xffffffff8220ad2c);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8220acd0,0x39,0,0xffffffff82000c0c,0xffffffff821867c8);
+  }
+  iVar2 = (int)param_2;
+  *(uint *)(iVar2 + 0x84) = uVar3;
+  *(undefined4 *)(iVar2 + 0x80) = 0;
+  *(undefined4 *)(iVar2 + 0x88) = 0;
+  while (1 < (int)uVar3) {
+    if ((uVar3 & 1) != 0) {
+      *(uint *)(iVar2 + 0x84) = uVar3 + 1;
+    }
+    iVar1 = *(int *)(iVar2 + 0x84) >> 1;
+    *(int *)(iVar2 + 0x84) = iVar1;
+    *(int *)(*(int *)(iVar2 + 0x80) * 4 + iVar2) = iVar1;
+    uVar3 = *(uint *)(iVar2 + 0x84);
+    *(int *)(iVar2 + 0x80) = *(int *)(iVar2 + 0x80) + 1;
+    *(uint *)(iVar2 + 0x88) = *(int *)(iVar2 + 0x88) + uVar3;
+  }
+  return;
 }
 
 
@@ -45,26 +156,43 @@ void XAnim2_DecodeWaveletPyramid(undefined8 param_1,ulonglong param_2,ulonglong 
   ulonglong uVar16;
   longlong lVar17;
   ulonglong uVar18;
+  double dVar19;
+  double dVar20;
+  double dVar21;
+  double dVar22;
+  double dVar23;
+  double dVar24;
+  double dVar25;
+  double dVar26;
+  double dVar27;
+  double dVar28;
   
   FUN_82c7e504();
   uVar5 = FUN_82c7e970();
   if ((uVar5 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8220acd0,0x50,0,0xffffffff82000c0c,0xffffffff8220ad40);
   }
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8220acd0,0x51,0,0xffffffff82000c0c,0xffffffff821867c8);
   }
   if ((param_3 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8220acd0,0x52,0,0xffffffff82000c0c,0xffffffff82200aa8);
   }
   uVar15 = *(uint *)((int)param_2 + 0x80);
   uVar16 = ((ulonglong)*(uint *)((int)param_2 + 0x84) & 0x3fffffff) * 4 + uVar5;
   if (0 < (int)uVar15) {
     lVar13 = ((ulonglong)uVar15 & 0x3fffffff) * 4 + param_2;
+    dVar24 = 0.05298011749982834;
+    dVar19 = 3.1722686290740967;
+    dVar23 = 1.5861343145370483;
+    dVar20 = 0.10596023499965668;
+    dVar21 = 1.765822172164917;
+    dVar25 = 0.8829110860824585;
+    dVar22 = 0.8870137333869934;
+    dVar26 = 0.4435068666934967;
+    dVar27 = 1.1496044397354126;
     lVar14 = param_3 + 4;
+    dVar28 = 0.8698644042015076;
     do {
       lVar13 = lVar13 + -4;
       uVar1 = *(uint *)lVar13;
@@ -72,15 +200,12 @@ void XAnim2_DecodeWaveletPyramid(undefined8 param_1,ulonglong param_2,ulonglong 
       uVar3 = (ulonglong)uVar1 & 0x7fffffff;
       lVar17 = uVar3 * 2;
       if ((param_3 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff8220acd0,0x14,0,0xffffffff82000c0c,0xffffffff82200aa8);
       }
       if ((uVar5 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff8220acd0,0x15,0,0xffffffff82000c0c,0xffffffff8220acc4);
       }
       if ((uVar16 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff8220acd0,0x16,0,0xffffffff82000c0c,0xffffffff8220acb8);
       }
       uVar7 = lVar17 - 2;
@@ -93,9 +218,9 @@ void XAnim2_DecodeWaveletPyramid(undefined8 param_1,ulonglong param_2,ulonglong 
           iVar12 = (int)uVar11;
           uVar11 = uVar11 - 2;
           iVar12 = (iVar12 >> 1) * 4;
-          *(float *)((int)lVar9 + -0xc) = *(float *)(iVar12 + (int)uVar5) * 0.8698644;
+          *(float *)((int)lVar9 + -0xc) = (float)((double)*(float *)(iVar12 + (int)uVar5) * dVar28);
           lVar9 = lVar9 + -8;
-          *(float *)lVar9 = *(float *)(iVar12 + (int)uVar16) * 1.1496044;
+          *(float *)lVar9 = (float)((double)*(float *)(iVar12 + (int)uVar16) * dVar27);
           uVar18 = uVar18 - 1;
         } while (uVar18 != 0);
       }
@@ -104,19 +229,20 @@ void XAnim2_DecodeWaveletPyramid(undefined8 param_1,ulonglong param_2,ulonglong 
         uVar5 = param_3;
         do {
           pfVar6 = (float *)(uVar5 + 8);
-          *pfVar6 = -((pfVar6[-1] + *(float *)((int)uVar5 + 0xc)) * 0.44350687 - *pfVar6);
+          *pfVar6 = -(float)((double)(pfVar6[-1] + *(float *)((int)uVar5 + 0xc)) * dVar26 -
+                            (double)*pfVar6);
           lVar9 = lVar9 + -1;
           uVar5 = uVar5 + 8;
         } while (lVar9 != 0);
       }
       pfVar6 = (float *)param_3;
-      *pfVar6 = -(*(float *)lVar14 * 0.88701373 - *pfVar6);
+      *pfVar6 = -(float)((double)*(float *)lVar14 * dVar22 - (double)*pfVar6);
       if (1 < iVar8) {
         lVar10 = ((lVar17 - 4U & 0xffffffff) >> 1) + 1;
         lVar9 = lVar14;
         do {
           pfVar2 = (float *)lVar9;
-          *pfVar2 = -((pfVar2[-1] + pfVar2[1]) * 0.8829111 - *pfVar2);
+          *pfVar2 = -(float)((double)(pfVar2[-1] + pfVar2[1]) * dVar25 - (double)*pfVar2);
           lVar9 = lVar9 + 8;
           lVar10 = lVar10 + -1;
         } while (lVar10 != 0);
@@ -124,30 +250,33 @@ void XAnim2_DecodeWaveletPyramid(undefined8 param_1,ulonglong param_2,ulonglong 
       iVar4 = (int)uVar3;
       iVar12 = (int)((uVar7 & 0xffffffff) << 2);
       pfVar6[iVar4 * 2 + -1] =
-           -(*(float *)(iVar12 + (int)pfVar6) * 1.7658222 - pfVar6[iVar4 * 2 + -1]);
+           -(float)((double)*(float *)(iVar12 + (int)pfVar6) * dVar21 -
+                   (double)pfVar6[iVar4 * 2 + -1]);
       if (2 < (int)lVar17) {
         lVar9 = ((lVar17 - 3U & 0xffffffff) >> 1) + 1;
         uVar5 = param_3;
         do {
           pfVar2 = (float *)(uVar5 + 8);
-          *pfVar2 = (pfVar2[-1] + *(float *)((int)uVar5 + 0xc)) * 0.052980117 + *pfVar2;
+          *pfVar2 = (float)((double)(pfVar2[-1] + *(float *)((int)uVar5 + 0xc)) * dVar24 +
+                           (double)*pfVar2);
           lVar9 = lVar9 + -1;
           uVar5 = uVar5 + 8;
         } while (lVar9 != 0);
       }
-      *pfVar6 = *(float *)lVar14 * 0.105960235 + *pfVar6;
+      *pfVar6 = (float)((double)*(float *)lVar14 * dVar20 + (double)*pfVar6);
       if (1 < iVar8) {
         lVar9 = ((lVar17 - 4U & 0xffffffff) >> 1) + 1;
         lVar17 = lVar14;
         do {
           pfVar2 = (float *)lVar17;
-          *pfVar2 = (pfVar2[-1] + pfVar2[1]) * 1.5861343 + *pfVar2;
+          *pfVar2 = (float)((double)(pfVar2[-1] + pfVar2[1]) * dVar23 + (double)*pfVar2);
           lVar17 = lVar17 + 8;
           lVar9 = lVar9 + -1;
         } while (lVar9 != 0);
       }
-      pfVar6[iVar4 * 2 + -1] = *(float *)(iVar12 + (int)pfVar6) * 3.1722686 + pfVar6[iVar4 * 2 + -1]
-      ;
+      pfVar6[iVar4 * 2 + -1] =
+           (float)((double)*(float *)(iVar12 + (int)pfVar6) * dVar19 +
+                  (double)pfVar6[iVar4 * 2 + -1]);
       uVar16 = ((ulonglong)*(uint *)lVar13 & 0x3fffffff) * 4 + uVar16;
       uVar5 = param_3;
     } while (0 < (int)uVar15);

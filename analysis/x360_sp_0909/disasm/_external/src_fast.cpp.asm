@@ -701,6 +701,119 @@ LAB_82a27910:
 ; 082A27650  LEAPFX::CAudioSRC::Process  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/effects/src_fast.cpp:658)
   082A27650  7D8802A6             mfspr r12,LR
   082A27654  48065985             bl 0x82a8cfd8
+  082A27658  DBE1FFD0             stfd f31,-0x30(r1)
+  082A2765C  9421FF40             stwu r1,-0xc0(r1)
+  082A27660  81650004             lwz r11,0x4(r5)
+  082A27664  7C7F1B78             or r31,r3,r3
+  082A27668  81030040             lwz r8,0x40(r3)
+  082A2766C  7CBD2B78             or r29,r5,r5
+  082A27670  7CFC3B78             or r28,r7,r7
+  082A27674  2B0B0001             cmplwi cr6,r11,0x1
+  082A27678  41980144             blt cr6,0x82a277bc
+  082A2767C  81450000             lwz r10,0x0(r5)
+  082A27680  39630028             addi r11,r3,0x28
+  082A27684  80E30038             lwz r7,0x38(r3)
+  082A27688  3D208202             lis r9,-0x7dfe
+  082A2768C  3BC00001             li r30,0x1
+  082A27690  91430028             stw r10,0x28(r3)
+  082A27694  807C0000             lwz r3,0x0(r28)
+  082A27698  C3E92004             lfs f31,0x2004(r9)
+  082A2769C  90E10050             stw r7,0x50(r1)
+  082A276A0  C0010050             lfs f0,0x50(r1)
+  082A276A4  FF00F800             fcmpu cr6,f0,f31
+  082A276A8  907F002C             stw r3,0x2c(r31)
+  082A276AC  409A00C4             bne cr6,0x82a27770
+  082A276B0  813F003C             lwz r9,0x3c(r31)
+  082A276B4  2F090007             cmpwi cr6,r9,0x7
+  082A276B8  419A0054             beq cr6,0x82a2770c
+  082A276BC  80FF0048             lwz r7,0x48(r31)
+  082A276C0  39400000             li r10,0x0
+  082A276C4  816B0000             lwz r11,0x0(r11)
+  082A276C8  38C10050             addi r6,r1,0x50
+  082A276CC  90610064             stw r3,0x64(r1)
+  082A276D0  D3E10050             stfs f31,0x50(r1)
+  082A276D4  90C10068             stw r6,0x68(r1)
+  082A276D8  38610060             addi r3,r1,0x60
+  082A276DC  9141006C             stw r10,0x6c(r1)
+  082A276E0  91210070             stw r9,0x70(r1)
+  082A276E4  91610060             stw r11,0x60(r1)
+  082A276E8  91010074             stw r8,0x74(r1)
+  082A276EC  90E10078             stw r7,0x78(r1)
+  082A276F0  90E1007C             stw r7,0x7c(r1)
+  082A276F4  91410080             stw r10,0x80(r1)
+  082A276F8  93C10084             stw r30,0x84(r1)
+  082A276FC  817F0054             lwz r11,0x54(r31)
+  082A27700  7D6903A6             mtspr CTR,r11
+  082A27704  4E800421             bctrl
+  082A27708  48000010             b 0x82a27718
+LAB_82a2770c:
+  082A2770C  5505103A             rlwinm r5,r8,0x2,0x0,0x1d
+  082A27710  808B0000             lwz r4,0x0(r11)
+  082A27714  4BFCD23D             bl 0x829f4950
+LAB_82a27718:
+  082A27718  815F0044             lwz r10,0x44(r31)
+  082A2771C  2B0A0000             cmplwi cr6,r10,0x0
+  082A27720  419A0094             beq cr6,0x82a277b4
+  082A27724  813F0048             lwz r9,0x48(r31)
+  082A27728  817F002C             lwz r11,0x2c(r31)
+  082A2772C  7D495050             subf r10,r9,r10
+  082A27730  807F0030             lwz r3,0x30(r31)
+  082A27734  5525103A             rlwinm r5,r9,0x2,0x0,0x1d
+  082A27738  554A103A             rlwinm r10,r10,0x2,0x0,0x1d
+  082A2773C  7C8A5A14             add r4,r10,r11
+  082A27740  48065EC1             bl 0x82a8d600
+  082A27744  813F0048             lwz r9,0x48(r31)
+  082A27748  811F0044             lwz r8,0x44(r31)
+  082A2774C  5525103A             rlwinm r5,r9,0x2,0x0,0x1d
+  082A27750  815F002C             lwz r10,0x2c(r31)
+  082A27754  7D294050             subf r9,r9,r8
+  082A27758  817F0030             lwz r11,0x30(r31)
+  082A2775C  5529103A             rlwinm r9,r9,0x2,0x0,0x1d
+  082A27760  7C655A14             add r3,r5,r11
+  082A27764  7C895214             add r4,r9,r10
+  082A27768  48065E99             bl 0x82a8d600
+  082A2776C  48000048             b 0x82a277b4
+LAB_82a27770:
+  082A27770  815F0050             lwz r10,0x50(r31)
+  082A27774  7D635B78             or r3,r11,r11
+  082A27778  7D4903A6             mtspr CTR,r10
+  082A2777C  4E800421             bctrl
+  082A27780  C01F005C             lfs f0,0x5c(r31)
+  082A27784  FF00F800             fcmpu cr6,f0,f31
+  082A27788  409A002C             bne cr6,0x82a277b4
+  082A2778C  C01F0060             lfs f0,0x60(r31)
+  082A27790  FF00F800             fcmpu cr6,f0,f31
+  082A27794  409A0020             bne cr6,0x82a277b4
+  082A27798  3D608202             lis r11,-0x7dfe
+  082A2779C  39400000             li r10,0x0
+  082A277A0  915F004C             stw r10,0x4c(r31)
+  082A277A4  C00B6864             lfs f0,0x6864(r11)
+  082A277A8  D0010050             stfs f0,0x50(r1)
+  082A277AC  81610050             lwz r11,0x50(r1)
+  082A277B0  917F0034             stw r11,0x34(r31)
+LAB_82a277b4:
+  082A277B4  93DF0068             stw r30,0x68(r31)
+  082A277B8  48000024             b 0x82a277dc
+LAB_82a277bc:
+  082A277BC  817F0068             lwz r11,0x68(r31)
+  082A277C0  2F0B0000             cmpwi cr6,r11,0x0
+  082A277C4  419A0018             beq cr6,0x82a277dc
+  082A277C8  817F0000             lwz r11,0x0(r31)
+  082A277CC  7FE3FB78             or r3,r31,r31
+  082A277D0  816B001C             lwz r11,0x1c(r11)
+  082A277D4  7D6903A6             mtspr CTR,r11
+  082A277D8  4E800421             bctrl
+LAB_82a277dc:
+  082A277DC  815F0048             lwz r10,0x48(r31)
+  082A277E0  817F0044             lwz r11,0x44(r31)
+  082A277E4  0CCA0000             twllei r10,0x0
+  082A277E8  7D6B5396             divwu r11,r11,r10
+  082A277EC  917C0008             stw r11,0x8(r28)
+  082A277F0  817D0004             lwz r11,0x4(r29)
+  082A277F4  917C0004             stw r11,0x4(r28)
+  082A277F8  382100C0             addi r1,r1,0xc0
+  082A277FC  CBE1FFD0             lfd f31,-0x30(r1)
+  082A27800  48065828             b 0x82a8d028
 
 ; 082A279C8  [thunk]:LEAPFX::CAudioSRC::AddRef`adjustor{36}'  (line unknown)
   082A279C8  3863FFDC             subi r3,r3,0x24

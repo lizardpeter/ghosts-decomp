@@ -2,11 +2,42 @@
 
 // 082AEC360  RB_VirtualToSceneRadius  (gfx_d3d/rb_imagefilter.cpp:111)
 
-void RB_VirtualToSceneRadius(void)
+void RB_VirtualToSceneRadius(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  float fVar1;
+  double dVar2;
+  
+  dVar2 = (double)FUN_82c7e528();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff822664f8,0x70,0,0xffffffff82000c0c,0xffffffff822664f0);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff822664f8,0x71,0,0xffffffff82000c0c,0xffffffff822664e8);
+  }
+  fVar1 = (float)((double)DAT_84ae797c * dVar2) * 0.0020833334;
+  *(float *)param_3 = fVar1;
+  *(float *)param_2 = fVar1 / DAT_84ae79a8;
+  return;
+}
+
+
+// 082AEC420  RB_PickSymmetricFilterMaterial  (gfx_d3d/rb_imagefilter.cpp:121)
+
+longlong RB_PickSymmetricFilterMaterial(undefined8 param_1,ulonglong param_2,undefined4 *param_3)
+
+{
+  longlong lVar1;
+  
+  lVar1 = FUN_82c7e52c();
+  if (((int)lVar1 < 1) || (10 < (int)lVar1)) {
+    MyAssertHandler(0xffffffff822664f8,0x83,0,0xffffffff82266550,0xffffffff82266568,lVar1);
+  }
+  *param_3 = *(undefined4 *)
+              ((int)&DAT_84aeff60 +
+              (int)(((param_2 + (param_2 & 0x3fffffff) * 4 & 0x7fffffff) * 2 + lVar1 & 0xffffffff)
+                   << 2));
+  return lVar1;
 }
 
 
@@ -40,17 +71,14 @@ void RB_GaussianFilterPoints1DUnnormalized
   dVar9 = (double)FUN_82c7e974();
   dVar13 = 0.0;
   if (dVar9 <= 0.0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff822664f8,0x93,0,0xffffffff82266594,0xffffffff822665a8,dVar9);
   }
   iVar7 = (int)param_3;
   if (iVar7 < 1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff822664f8,0x94,0,0xffffffff82266610,0xffffffff82266624,param_3);
   }
   iVar6 = (int)param_2;
   if (iVar6 < iVar7) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff822664f8,0x95,0,0xffffffff822665f4,param_2,param_3);
   }
   dVar12 = 0.5;
@@ -61,7 +89,6 @@ void RB_GaussianFilterPoints1DUnnormalized
      (uVar5 = iVar6 - uVar2 * iVar7, uVar3 = (int)uVar5 >> 0x1f,
      (int)uVar2 <= (int)((uVar5 ^ uVar3) - uVar3))) {
     uVar4 = va(0xffffffff820ac090,param_2,param_3);
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff822664f8,0x9b,0,0xffffffff82001044,0xffffffff822665b8,uVar4);
   }
   dVar10 = dVar12;
@@ -121,7 +148,6 @@ ulonglong RB_GaussianFilterPoints1D(void)
   dVar7 = (double)RB_GaussianFilterPoints1DUnnormalized();
   if (0.0010000000474974513 < dVar7) {
     if (dVar7 <= 0.0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(dVar7,0xffffffff822664f8,0xca,0,0xffffffff82266634,0xffffffff8226664c,dVar7);
     }
     uVar5 = in_r6 - 1;
@@ -183,21 +209,146 @@ ulonglong RB_GaussianFilterPoints1D(void)
 
 // 082AECBA8  RB_GenerateGaussianFilter1D  (gfx_d3d/rb_imagefilter.cpp:268)
 
-void RB_GenerateGaussianFilter1D(void)
+void RB_GenerateGaussianFilter1D
+               (undefined8 param_1,int param_2,ulonglong param_3,undefined8 param_4,
+               undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  undefined8 uVar2;
+  undefined4 uVar3;
+  longlong lVar4;
+  undefined4 local_80;
+  undefined4 local_7c;
+  undefined4 local_78;
+  undefined4 local_74;
+  undefined4 local_70;
+  undefined4 local_6c;
+  undefined4 local_68;
+  undefined4 local_64;
+  undefined4 local_60;
+  undefined4 local_5c;
+  undefined4 local_50;
+  undefined4 local_4c;
+  undefined4 local_48;
+  undefined4 local_44;
+  undefined4 local_40;
+  undefined4 local_3c;
+  undefined4 local_38;
+  undefined4 local_34;
+  undefined4 local_30;
+  undefined4 local_2c;
+  
+  uVar2 = FUN_82c7e52c();
+  uVar3 = *(undefined4 *)((int)((param_3 & 0xffffffff) << 2) + param_2);
+  uVar2 = RB_GaussianFilterPoints1D(uVar2,uVar3,uVar3,10,&local_80,&local_50,0);
+  uVar3 = RB_PickSymmetricFilterMaterial(uVar2,param_4,param_5);
+  lVar4 = -param_3;
+  iVar1 = (int)param_5;
+  *(undefined4 *)(iVar1 + 4) = uVar3;
+  *(undefined4 *)((int)((param_3 + 2 & 0xffffffff) << 2) + iVar1) = local_80;
+  *(undefined4 *)((int)((lVar4 + 3U & 0xffffffff) << 2) + iVar1) = 0;
+  *(undefined4 *)(iVar1 + 0x10) = 0;
+  *(undefined4 *)(iVar1 + 0x14) = local_50;
+  *(undefined4 *)((int)((param_3 + 6 & 0xffffffff) << 2) + iVar1) = local_7c;
+  *(undefined4 *)((int)((lVar4 + 7U & 0xffffffff) << 2) + iVar1) = 0;
+  *(undefined4 *)(iVar1 + 0x20) = 0;
+  *(undefined4 *)(iVar1 + 0x24) = local_4c;
+  *(undefined4 *)((int)((param_3 + 10 & 0xffffffff) << 2) + iVar1) = local_78;
+  *(undefined4 *)((int)((lVar4 + 0xbU & 0xffffffff) << 2) + iVar1) = 0;
+  *(undefined4 *)(iVar1 + 0x30) = 0;
+  *(undefined4 *)(iVar1 + 0x34) = local_48;
+  *(undefined4 *)((int)((param_3 + 0xe & 0xffffffff) << 2) + iVar1) = local_74;
+  *(undefined4 *)((int)((lVar4 + 0xfU & 0xffffffff) << 2) + iVar1) = 0;
+  *(undefined4 *)(iVar1 + 0x40) = 0;
+  *(undefined4 *)(iVar1 + 0x44) = local_44;
+  *(undefined4 *)((int)((param_3 + 0x12 & 0xffffffff) << 2) + iVar1) = local_70;
+  *(undefined4 *)((int)((lVar4 + 0x13U & 0xffffffff) << 2) + iVar1) = 0;
+  *(undefined4 *)(iVar1 + 0x50) = 0;
+  *(undefined4 *)(iVar1 + 0x54) = local_40;
+  *(undefined4 *)((int)((param_3 + 0x16 & 0xffffffff) << 2) + iVar1) = local_6c;
+  *(undefined4 *)((int)((lVar4 + 0x17U & 0xffffffff) << 2) + iVar1) = 0;
+  *(undefined4 *)(iVar1 + 0x60) = 0;
+  *(undefined4 *)(iVar1 + 100) = local_3c;
+  *(undefined4 *)((int)((param_3 + 0x1a & 0xffffffff) << 2) + iVar1) = local_68;
+  *(undefined4 *)((int)((lVar4 + 0x1bU & 0xffffffff) << 2) + iVar1) = 0;
+  *(undefined4 *)(iVar1 + 0x70) = 0;
+  *(undefined4 *)(iVar1 + 0x74) = local_38;
+  *(undefined4 *)((int)((param_3 + 0x1e & 0xffffffff) << 2) + iVar1) = local_64;
+  *(undefined4 *)((int)((lVar4 + 0x1fU & 0xffffffff) << 2) + iVar1) = 0;
+  *(undefined4 *)(iVar1 + 0x80) = 0;
+  *(undefined4 *)(iVar1 + 0x84) = local_34;
+  *(undefined4 *)((int)((param_3 + 0x22 & 0xffffffff) << 2) + iVar1) = local_60;
+  *(undefined4 *)((int)((lVar4 + 0x23U & 0xffffffff) << 2) + iVar1) = 0;
+  *(undefined4 *)(iVar1 + 0x90) = 0;
+  *(undefined4 *)(iVar1 + 0x94) = local_30;
+  *(undefined4 *)((int)((param_3 + 0x26 & 0xffffffff) << 2) + iVar1) = local_5c;
+  *(undefined4 *)((int)((lVar4 + 0x27U & 0xffffffff) << 2) + iVar1) = 0;
+  *(undefined4 *)(iVar1 + 0xa0) = 0;
+  *(undefined4 *)(iVar1 + 0xa4) = local_2c;
+  *(undefined1 *)(iVar1 + 0xa8) = 7;
+  return;
 }
 
 
 // 082AECDA0  RB_GenerateGaussianFilter2D  (gfx_d3d/rb_imagefilter.cpp:289)
 
-void RB_GenerateGaussianFilter2D(void)
+void RB_GenerateGaussianFilter2D
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5,ulonglong param_6,undefined4 *param_7,undefined8 param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  undefined8 uVar1;
+  undefined8 uVar2;
+  float local_60;
+  float local_5c;
+  float local_58;
+  float local_54;
+  undefined4 local_50;
+  undefined4 local_4c;
+  float local_48;
+  float local_44;
+  
+  uVar2 = FUN_82c7e524();
+  uVar1 = RB_GaussianFilterPoints1D();
+  RB_GaussianFilterPoints1D(uVar2,uVar1,param_3,param_5,2,&local_50,&local_48,param_8);
+  param_7[2] = -local_60;
+  param_7[6] = local_60;
+  param_7[10] = -local_5c;
+  param_7[0xe] = local_5c;
+  param_7[4] = 0;
+  param_7[8] = 0;
+  param_7[0xc] = 0;
+  param_7[0x10] = 0;
+  param_7[3] = local_50;
+  param_7[5] = local_48 * local_58;
+  param_7[7] = local_50;
+  param_7[9] = local_48 * local_58;
+  param_7[0xb] = local_50;
+  param_7[0xd] = local_54 * local_48;
+  param_7[0xf] = local_50;
+  param_7[0x11] = local_54 * local_48;
+  param_7[0x12] = -local_60;
+  param_7[0x13] = local_4c;
+  param_7[0x14] = 0;
+  param_7[0x15] = local_44 * local_58;
+  param_7[0x16] = local_60;
+  param_7[0x17] = local_4c;
+  param_7[0x18] = 0;
+  param_7[0x19] = local_44 * local_58;
+  param_7[0x1a] = -local_5c;
+  param_7[0x1b] = local_4c;
+  param_7[0x1c] = 0;
+  param_7[0x1d] = local_44 * local_54;
+  param_7[0x1e] = local_5c;
+  param_7[0x1f] = local_4c;
+  param_7[0x20] = 0;
+  param_7[0x21] = local_44 * local_54;
+  *param_7 = *(undefined4 *)
+              (&DAT_84aeff80 + (int)((param_6 + (param_6 & 0x3fffffff) * 4 & 0xffffffff) << 3));
+  param_7[1] = 8;
+  *(undefined1 *)(param_7 + 0x2a) = 7;
+  return;
 }
 
 
@@ -254,8 +405,7 @@ void RB_GenerateGaussianFilterChain
     param_2 = (double)((SQRT((float)(param_2 * param_2 - (double)(float)(dVar8 * dVar8))) *
                        (float)(longlong)local_9c) / (float)local_98);
     if (param_9 < 1) {
-                    /* WARNING: Subroutine does not return */
-      MyAssertHandler(0xffffffff822664f8,0x179,0,0xffffffff82000c0c,0xffffffff82266664);
+      uVar3 = MyAssertHandler(0xffffffff822664f8,0x179,0,0xffffffff82000c0c,0xffffffff82266664);
     }
     uVar3 = RB_GenerateGaussianFilter2D
                       (dVar8,uVar3,param_5,param_6,param_7,param_8,param_10,uVar5,in_stack_00000054)
@@ -331,7 +481,6 @@ undefined8 R_GetGammaRenderTargetId(undefined8 param_1,char param_2)
   iVar1 = (int)param_1;
   if ((((iVar1 != 5) && (iVar1 != 0xd)) && (iVar1 != 0xe)) &&
      (((iVar1 != 6 && (iVar1 != 0xf)) && (iVar1 != 0x10)))) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82266350,0x1b2,0,0xffffffff82000c0c,0xffffffff822663a8);
   }
   if (param_2 == '\0') {
@@ -386,7 +535,6 @@ void RB_SetupFilterPass(void)
   iVar8 = FUN_82c7e518();
   uVar13 = (ulonglong)*(uint *)(iVar8 + 4);
   if (10 < uVar13) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff822664f8,0x1c5,0,0xffffffff82266680,uVar13,0xb);
   }
   puVar10 = &uStack_d8;
@@ -418,9 +566,8 @@ void RB_SetupFilterPass(void)
   iVar8 = 0;
   psVar12 = (short *)0x84d6ebe4;
   lVar14 = 8;
-  while( true ) {
+  do {
     if (0x87 < (uVar13 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82245108,0x501,0,0xffffffff82245610,uVar13,0x88);
     }
     uVar1 = *(undefined4 *)((int)local_d0 + iVar8 + 4);
@@ -430,19 +577,17 @@ void RB_SetupFilterPass(void)
     *(undefined4 *)((int)&DAT_84d6e1a4 + iVar8) = uVar1;
     *(undefined4 *)((int)&DAT_84d6e1a8 + iVar8) = uVar2;
     *(undefined4 *)((int)&DAT_84d6e1ac + iVar8) = uVar3;
-    if (0xbf < (uVar13 & 0xffffffff)) break;
+    if (0xbf < (uVar13 & 0xffffffff)) {
+      MyAssertHandler(0xffffffff82245108,0x42c,0,0xffffffff82245570,uVar13,0xc0);
+    }
     psVar5 = psVar12 + 1;
     lVar14 = lVar14 + -1;
     iVar8 = iVar8 + 0x10;
     uVar13 = uVar13 + 1;
     psVar12 = psVar12 + 1;
     *psVar12 = *psVar5 + 1;
-    if (lVar14 == 0) {
-      return;
-    }
-  }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff82245108,0x42c,0,0xffffffff82245570,uVar13,0xc0);
+  } while (lVar14 != 0);
+  return;
 }
 
 
@@ -510,15 +655,12 @@ void RB_FilterImage(undefined8 param_1,undefined8 param_2,ulonglong param_3)
   
   piVar2 = (int *)FUN_82c7e518();
   if (piVar2 == (int *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff822664f8,0x2b7,0,0xffffffff82000c0c,0xffffffff82176e88);
   }
   if (*piVar2 < 1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff822664f8,0x2b8,0,0xffffffff822666f8,0xffffffff82266718);
   }
   if (piVar2[0x2b1] == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff822664f8,0x2b9,0,0xffffffff82000c0c,0xffffffff822666e4);
   }
   RB_EndSurfaceIfNeeded();
@@ -634,11 +776,11 @@ void RB_CountGaussianSourceTaps(void)
   float local_44 [11];
   
   dVar4 = (double)FUN_82c7e988();
+  dVar9 = 0.0;
   if (dVar4 <= 0.0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff822664f8,0x362,0,0xffffffff82266594,0xffffffff822665a8,dVar4);
   }
-  local_80[0] = 0.0;
+  local_80[0] = (float)dVar9;
   uVar3 = 0;
   pfVar2 = local_80;
   dVar9 = 0.5;
@@ -698,12 +840,134 @@ void RB_GetGaussianFilterSourceTexelExtents(int *param_1,int *param_2)
 }
 
 
+// 082AED7F8  RB_ApplyGlowFilter  (gfx_d3d/rb_imagefilter.cpp:914)
+
+ulonglong RB_ApplyGlowFilter(undefined8 param_1,ulonglong param_2,ulonglong param_3,
+                            undefined8 param_4)
+
+{
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  undefined8 uVar4;
+  int iVar5;
+  uint uVar6;
+  double extraout_f1;
+  double dVar7;
+  double dVar8;
+  double dVar9;
+  double dVar10;
+  double dVar11;
+  double dVar12;
+  float local_b40;
+  float local_b3c [3];
+  int local_b30;
+  undefined4 local_b2c;
+  undefined4 local_b28;
+  undefined1 local_a84;
+  undefined1 auStack_a80 [2580];
+  undefined4 local_6c;
+  int local_68;
+  undefined4 local_64;
+  int local_60;
+  
+  uVar4 = FUN_82c7e518();
+  dVar9 = extraout_f1;
+  if (((int)param_2 < 0) || (0x12 < (int)param_2)) {
+    uVar4 = MyAssertHandler(0xffffffff822664f8,0x399,0,0xffffffff82266858,param_2,0,0x12);
+  }
+  iVar5 = (int)param_3;
+  if ((iVar5 < 0) || (0x12 < iVar5)) {
+    uVar4 = MyAssertHandler(0xffffffff822664f8,0x39a,0,0xffffffff82266808,param_3,0,0x12);
+  }
+  dVar12 = 0.0;
+  if (dVar9 < 0.0) {
+    uVar4 = MyAssertHandler(dVar9,0xffffffff822664f8,0x39b,0,0xffffffff820acbb8,0xffffffff822667f8,
+                            dVar9);
+  }
+  if (dVar9 != dVar12) {
+    iVar1 = (int)((param_2 + (param_2 & 0x3fffffff) * 4 & 0x3fffffff) << 2);
+    iVar2 = (int)((param_3 + (param_3 & 0x3fffffff) * 4 & 0x3fffffff) << 2);
+    if (*(uint *)(&DAT_84c75a8c + iVar2) != *(uint *)(&DAT_84c75a8c + iVar1) >> 2) {
+      uVar4 = MyAssertHandler(0xffffffff822664f8,0x39f,0,0xffffffff82266798);
+    }
+    if (*(uint *)(&DAT_84c75a90 + iVar2) != *(uint *)(&DAT_84c75a90 + iVar1) >> 2) {
+      uVar4 = MyAssertHandler(0xffffffff822664f8,0x3a0,0,0xffffffff82266730);
+    }
+    RB_VirtualToSceneRadius((double)(float)(dVar9 * 0.25),uVar4,local_b3c,&local_b40);
+    iVar3 = (int)param_4;
+    local_6c = *(undefined4 *)((int)&DAT_84c75a80 + iVar1);
+    dVar11 = (double)(1.0 - *(float *)(iVar3 + 0x278));
+    dVar10 = (double)(*(float *)(iVar3 + 0x278) + 1.0);
+    local_b28 = 0;
+    uVar6 = *(uint *)(DAT_84a7d43c + 0x10);
+    dVar9 = 1.0;
+    if ((float)(dVar11 - 1.0) < 0.0) {
+      dVar9 = dVar11;
+    }
+    dVar8 = 1.0;
+    if ((float)(dVar10 - 1.0) < 0.0) {
+      dVar8 = dVar10;
+    }
+    dVar7 = dVar12;
+    if (-dVar11 < 0.0) {
+      dVar7 = dVar9;
+    }
+    if (-dVar10 < 0.0) {
+      dVar12 = dVar8;
+    }
+    if (uVar6 == 0) {
+      uVar6 = (uint)(*(int *)(iVar3 + 0x1c0) != 0);
+    }
+    else if ((int)uVar6 < 3) {
+      uVar6 = 2;
+    }
+    if (*(char *)(iVar3 + 0x26d) != '\0') {
+      uVar6 = uVar6 + 5;
+    }
+    local_a84 = 1;
+    local_b30 = 1;
+    local_64 = 1;
+    local_b2c = *(undefined4 *)(&DAT_84aeffbc + uVar6 * 4);
+    local_68 = iVar5;
+    local_60 = iVar5;
+    iVar5 = RB_GenerateGaussianFilterChain
+                      ((double)(float)(dVar7 * (double)local_b3c[0]),
+                       (double)(float)(dVar12 * (double)local_b40),auStack_a80,1,
+                       *(undefined4 *)(&DAT_84c75a8c + iVar2),*(undefined4 *)(&DAT_84c75a90 + iVar2)
+                       ,*(undefined4 *)(&DAT_84c75a8c + iVar2),
+                       *(undefined4 *)(&DAT_84c75a90 + iVar2),0xf,1);
+    local_b30 = iVar5 + local_b30;
+    RB_FilterImage(&local_b30,param_4,0);
+    param_2 = param_3;
+  }
+  return param_2;
+}
+
+
 // 082AEDAA0  RB_GlowFilterImage  (gfx_d3d/rb_imagefilter.cpp:962)
 
 void RB_GlowFilterImage(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  int iVar2;
+  double dVar3;
+  
+  iVar1 = FUN_82c7e52c();
+  iVar2 = iVar1;
+  if (DAT_84d40690 != 0) {
+    iVar2 = MyAssertHandler(0xffffffff822664f8,0x3c6,0,0xffffffff822668e0,0xffffffff82266900);
+  }
+  dVar3 = (double)*(float *)(iVar1 + 0x280);
+  if (dVar3 != 0.0) {
+    if (*(int *)(iVar1 + 0xcd8) == 0x14) {
+      iVar2 = MyAssertHandler(0xffffffff822664f8,0x3cc,0,0xffffffff82000c0c,0xffffffff822668a4);
+    }
+    iVar2 = RB_ApplyGlowFilter(dVar3,iVar2,*(undefined4 *)(iVar1 + 0xcd8),0xd,iVar1);
+    DAT_84d40690 = 1;
+    DAT_84d40694 = (&DAT_84c75a80)[iVar2 * 5];
+  }
+  return;
 }
 

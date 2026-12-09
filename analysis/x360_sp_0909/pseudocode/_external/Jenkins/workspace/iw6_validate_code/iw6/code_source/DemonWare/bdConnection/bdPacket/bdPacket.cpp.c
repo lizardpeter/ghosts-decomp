@@ -51,11 +51,158 @@ void bdPacket___bdPacket(undefined4 *param_1)
 
 // 082AB21E8  bdPacket::serialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdPacket/bdPacket.cpp:51)
 
-void bdPacket__serialize(void)
+uint bdPacket__serialize(undefined8 param_1,longlong param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfb0();
+  uint *puVar1;
+  int *piVar2;
+  undefined4 *puVar3;
+  int iVar4;
+  undefined4 *puVar5;
+  int iVar7;
+  char cVar9;
+  ulonglong uVar6;
+  int iVar8;
+  int **ppiVar10;
+  undefined1 *puVar11;
+  uint *puVar12;
+  ulonglong uVar13;
+  ulonglong uVar14;
+  ulonglong uVar15;
+  uint uVar16;
+  char in_RESERVE;
+  byte in_cr0;
+  longlong lVar17;
+  undefined4 local_90;
+  undefined1 auStack_8c [2];
+  undefined1 auStack_8a [2];
+  uint local_88;
+  undefined1 auStack_84 [4];
+  int *local_80;
+  undefined4 local_7c [31];
+  
+  iVar7 = FUN_82a8cfb0();
+  local_88 = 2;
+  lVar17 = 4;
+  iVar8 = 0;
+  ppiVar10 = &local_80;
+  do {
+    puVar11 = (undefined1 *)(iVar8 + iVar7 + 0x14);
+    iVar8 = iVar8 + 1;
+    ppiVar10 = (int **)((int)ppiVar10 + -1);
+    *(undefined1 *)ppiVar10 = *puVar11;
+    lVar17 = lVar17 + -1;
+  } while (lVar17 != 0);
+  cVar9 = bdBytePacker__appendBuffer(param_2,param_3,2,&local_88,auStack_84,4);
+  uVar14 = param_3 - (ulonglong)local_88;
+  uVar13 = (ulonglong)local_88 - 2;
+  puVar12 = *(uint **)(iVar7 + 4);
+  while ((puVar12 != (uint *)0x0 && (in_cr0 = (cVar9 == '\0') << 1, cVar9 != '\0'))) {
+    puVar1 = (uint *)puVar12[1];
+    piVar2 = (int *)*puVar12;
+    uVar15 = ZEXT48(piVar2);
+    if (uVar15 != 0) {
+      do {
+        puVar12 = (uint *)(uVar15 + 4);
+        if (in_RESERVE != '\0') {
+          uVar16 = storeWordConditionalIndexed((ulonglong)*puVar12 + 1,0,uVar15 + 4);
+          *puVar12 = uVar16;
+          in_cr0 = 2;
+        }
+      } while (!(bool)(in_cr0 >> 1));
+    }
+    local_90 = piVar2;
+    uVar6 = (**(code **)(*piVar2 + 0x10))(uVar15);
+    if ((uVar14 & 0xffffffff) < (uVar6 & 0xffffffff)) {
+      cVar9 = '\0';
+      bdLogMessage(1,0xffffffff82243090,0xffffffff82252378,0xffffffff82252728,0xffffffff82252710,
+                   0x51,0xffffffff822526e8);
+    }
+    else {
+      uVar14 = uVar14 - uVar6;
+      lVar17 = (**(code **)(*piVar2 + 8))
+                         (uVar15,(ulonglong)local_88 + param_2,param_3 - (ulonglong)local_88);
+      uVar13 = lVar17 + uVar13;
+      local_88 = (int)lVar17 + local_88;
+    }
+    bdReference<bdTaskByteBuffer>___bdReference<bdTaskByteBuffer>(&local_90);
+    puVar12 = puVar1;
+  }
+  puVar5 = *(undefined4 **)(iVar7 + 4);
+  while ((puVar5 != (undefined4 *)0x0 && (cVar9 != '\0'))) {
+    puVar3 = (undefined4 *)puVar5[1];
+    piVar2 = (int *)*puVar5;
+    uVar14 = ZEXT48(piVar2);
+    if (uVar14 != 0) {
+      do {
+        puVar12 = (uint *)(uVar14 + 4);
+        if (in_RESERVE != '\0') {
+          uVar16 = storeWordConditionalIndexed((ulonglong)*puVar12 + 1,0,uVar14 + 4);
+          *puVar12 = uVar16;
+          in_cr0 = 2;
+        }
+      } while (!(bool)(in_cr0 >> 1 & 1));
+    }
+    local_80 = piVar2;
+    iVar8 = (**(code **)(*piVar2 + 4))(uVar14);
+    if (iVar8 == 2) {
+      lVar17 = uVar14 + 4;
+      do {
+        puVar12 = (uint *)lVar17;
+        if (in_RESERVE != '\0') {
+          uVar16 = storeWordConditionalIndexed((ulonglong)*puVar12 + 1,0,lVar17);
+          *puVar12 = uVar16;
+          in_cr0 = 2;
+        }
+      } while (!(bool)(in_cr0 >> 1 & 1));
+      local_90 = piVar2;
+      bdReference<bdTaskByteBuffer>___bdReference<bdTaskByteBuffer>(&local_90);
+      do {
+        if (in_RESERVE != '\0') {
+          uVar16 = storeWordConditionalIndexed((ulonglong)*puVar12 + 1,0,lVar17);
+          *puVar12 = uVar16;
+          in_cr0 = 2;
+        }
+      } while (!(bool)(in_cr0 >> 1 & 1));
+      local_90 = piVar2;
+      iVar8 = bdDataChunk__serializeUnencrypted
+                        (uVar14,(ulonglong)local_88 + param_2,param_3 - (ulonglong)local_88);
+      local_88 = iVar8 + local_88;
+      bdReference<bdTaskByteBuffer>___bdReference<bdTaskByteBuffer>(&local_90);
+    }
+    bdReference<bdTaskByteBuffer>___bdReference<bdTaskByteBuffer>(&local_80);
+    puVar5 = puVar3;
+  }
+  uVar16 = 0;
+  if (cVar9 != '\0') {
+    local_90 = (int *)CONCAT22((short)uVar13,SUB42(local_90,0));
+    if ((uVar13 & 0xffff) == (uVar13 & 0xffffffff)) {
+      iVar8 = 0;
+      local_7c[0] = 0;
+      puVar11 = auStack_8a;
+      lVar17 = 2;
+      do {
+        iVar4 = iVar8 + -4;
+        iVar8 = iVar8 + 1;
+        puVar11 = puVar11 + -1;
+        *puVar11 = auStack_8c[iVar4];
+        lVar17 = lVar17 + -1;
+      } while (lVar17 != 0);
+      cVar9 = bdBytePacker__appendBuffer(param_2,param_3,0,local_7c,auStack_8c,2);
+      if (cVar9 != '\0') {
+        uVar16 = local_88;
+      }
+    }
+    else {
+      bdLogMessage(2,0xffffffff822430fc,0xffffffff82252378,0xffffffff82252728,0xffffffff82252710,
+                   0x76,0xffffffff822526b0);
+    }
+  }
+  if (*(uint *)(iVar7 + 0x1c) != uVar16) {
+    MyAssertHandler(0xffffffff82252728,0x7a,0,0xffffffff82000fd4,0xffffffff82252670,
+                    0xffffffff82252694);
+  }
+  return uVar16;
 }
 
 
@@ -70,31 +217,163 @@ undefined4 bdPacket__getVerificationTag(int param_1)
 
 // 082AB2660  bdPacket::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdPacket/bdPacket.cpp:129)
 
-void bdPacket__deserialize(void)
+/* WARNING: Removing unreachable block (ram,0x82ab2738) */
+/* WARNING: Removing unreachable block (ram,0x82ab2a18) */
+/* WARNING: Removing unreachable block (ram,0x82ab2a20) */
+/* WARNING: Removing unreachable block (ram,0x82ab2ab0) */
+/* WARNING: Removing unreachable block (ram,0x82ab2a28) */
+/* WARNING: Removing unreachable block (ram,0x82ab2a30) */
+/* WARNING: Removing unreachable block (ram,0x82ab2a40) */
+/* WARNING: Removing unreachable block (ram,0x82ab2a44) */
+/* WARNING: Removing unreachable block (ram,0x82ab2a4c) */
+/* WARNING: Removing unreachable block (ram,0x82ab2a58) */
+/* WARNING: Removing unreachable block (ram,0x82ab2a68) */
+/* WARNING: Removing unreachable block (ram,0x82ab2a6c) */
+/* WARNING: Removing unreachable block (ram,0x82ab2a74) */
+/* WARNING: Removing unreachable block (ram,0x82ab2ae0) */
+/* WARNING: Removing unreachable block (ram,0x82ab2afc) */
+/* WARNING: Removing unreachable block (ram,0x82ab2ae8) */
+/* WARNING: Removing unreachable block (ram,0x82ab2b1c) */
+/* WARNING: Removing unreachable block (ram,0x82ab277c) */
+/* WARNING: Removing unreachable block (ram,0x82ab2780) */
+/* WARNING: Removing unreachable block (ram,0x82ab2788) */
+/* WARNING: Removing unreachable block (ram,0x82ab2790) */
+/* WARNING: Removing unreachable block (ram,0x82ab29e8) */
+/* WARNING: Removing unreachable block (ram,0x82ab27b0) */
+/* WARNING: Removing unreachable block (ram,0x82ab292c) */
+/* WARNING: Removing unreachable block (ram,0x82ab294c) */
+/* WARNING: Removing unreachable block (ram,0x82ab2940) */
+/* WARNING: Removing unreachable block (ram,0x82ab2950) */
+/* WARNING: Removing unreachable block (ram,0x82ab2900) */
+/* WARNING: Removing unreachable block (ram,0x82ab2920) */
+/* WARNING: Removing unreachable block (ram,0x82ab2914) */
+/* WARNING: Removing unreachable block (ram,0x82ab2924) */
+/* WARNING: Removing unreachable block (ram,0x82ab28f4) */
+/* WARNING: Removing unreachable block (ram,0x82ab29bc) */
+/* WARNING: Removing unreachable block (ram,0x82ab29dc) */
+/* WARNING: Removing unreachable block (ram,0x82ab29d0) */
+/* WARNING: Removing unreachable block (ram,0x82ab29e0) */
+/* WARNING: Removing unreachable block (ram,0x82ab2990) */
+/* WARNING: Removing unreachable block (ram,0x82ab29b0) */
+/* WARNING: Removing unreachable block (ram,0x82ab29a4) */
+/* WARNING: Removing unreachable block (ram,0x82ab29b4) */
+/* WARNING: Removing unreachable block (ram,0x82ab2964) */
+/* WARNING: Removing unreachable block (ram,0x82ab2984) */
+/* WARNING: Removing unreachable block (ram,0x82ab2978) */
+/* WARNING: Removing unreachable block (ram,0x82ab2988) */
+/* WARNING: Removing unreachable block (ram,0x82ab2958) */
+/* WARNING: Removing unreachable block (ram,0x82ab2b04) */
+/* WARNING: Removing unreachable block (ram,0x82ab2870) */
+/* WARNING: Removing unreachable block (ram,0x82ab2890) */
+/* WARNING: Removing unreachable block (ram,0x82ab2884) */
+/* WARNING: Removing unreachable block (ram,0x82ab2894) */
+/* WARNING: Removing unreachable block (ram,0x82ab2844) */
+/* WARNING: Removing unreachable block (ram,0x82ab2864) */
+/* WARNING: Removing unreachable block (ram,0x82ab2858) */
+/* WARNING: Removing unreachable block (ram,0x82ab2868) */
+/* WARNING: Removing unreachable block (ram,0x82ab2818) */
+/* WARNING: Removing unreachable block (ram,0x82ab2838) */
+/* WARNING: Removing unreachable block (ram,0x82ab282c) */
+/* WARNING: Removing unreachable block (ram,0x82ab283c) */
+/* WARNING: Removing unreachable block (ram,0x82ab28c8) */
+/* WARNING: Removing unreachable block (ram,0x82ab28e8) */
+/* WARNING: Removing unreachable block (ram,0x82ab28dc) */
+/* WARNING: Removing unreachable block (ram,0x82ab28ec) */
+/* WARNING: Removing unreachable block (ram,0x82ab289c) */
+/* WARNING: Removing unreachable block (ram,0x82ab28bc) */
+/* WARNING: Removing unreachable block (ram,0x82ab28b0) */
+/* WARNING: Removing unreachable block (ram,0x82ab28c0) */
+/* WARNING: Removing unreachable block (ram,0x82ab27e8) */
+/* WARNING: Removing unreachable block (ram,0x82ab2808) */
+/* WARNING: Removing unreachable block (ram,0x82ab27fc) */
+/* WARNING: Removing unreachable block (ram,0x82ab280c) */
+/* WARNING: Removing unreachable block (ram,0x82ab2810) */
+/* WARNING: Removing unreachable block (ram,0x82ab2a0c) */
+/* WARNING: Removing unreachable block (ram,0x82ab27d8) */
+/* WARNING: Recovered jumptable eliminated as dead code */
+
+void bdPacket__deserialize(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr();
+  bool bVar1;
+  longlong lVar2;
+  char cVar3;
+  undefined1 uVar4;
+  undefined1 local_b0 [4];
+  undefined1 local_ac [172];
+  
+  lVar2 = __savegprlr();
+  if (((param_2 & 0xffffffff) == 0) || (bVar1 = true, (param_3 & 0xffffffff) < 7)) {
+    bVar1 = false;
+  }
+  if (bVar1) {
+    cVar3 = bdBytePacker__removeBasicType<unsigned_short>(param_2,param_3,0,local_ac,local_b0);
+    bVar1 = true;
+    if (cVar3 == '\0') goto LAB_82ab26cc;
+  }
+  else {
+LAB_82ab26cc:
+    bVar1 = false;
+  }
+  if (bVar1) {
+    cVar3 = bdBytePacker__removeBasicType<unsigned_int>(param_2,0,0,local_ac,lVar2 + 0x14);
+    uVar4 = 1;
+    if (cVar3 != '\0') goto LAB_82ab2728;
+  }
+  uVar4 = 0;
+LAB_82ab2728:
+  __restgprlr(uVar4);
+  return;
 }
 
 
 // 082AB2D50  bdPacket::addChunk  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdPacket/bdPacket.cpp:252)
 
-void bdPacket__addChunk(void)
+bool bdPacket__addChunk(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  bool bVar1;
+  int iVar2;
+  int iVar3;
+  uint uVar4;
+  
+  iVar2 = FUN_82a8cfd4();
+  if (*(int *)param_2 == 0) {
+    MyAssertHandler(0xffffffff82252728,0xfd,0,0xffffffff82000fd4,0xffffffff8225176c,
+                    0xffffffff82251b9c);
+  }
+  iVar3 = (**(code **)(*(int *)*(int *)param_2 + 0x10))();
+  uVar4 = iVar3 + *(int *)(iVar2 + 0x1c);
+  bVar1 = uVar4 <= *(uint *)(iVar2 + 0x18);
+  if (bVar1) {
+    bdLinkedList<bdReference<bdRemoteTask>_>__insertAfter
+              (iVar2 + 4,*(undefined4 *)(iVar2 + 8),param_2);
+    *(uint *)(iVar2 + 0x1c) = uVar4;
+  }
+  bdReference<bdTaskByteBuffer>___bdReference<bdTaskByteBuffer>(param_2);
+  return bVar1;
 }
 
 
 // 082AB2F18  bdPacket::getNextChunk  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdPacket/bdPacket.cpp:273)
 
-void bdPacket__getNextChunk(void)
+bool bdPacket__getNextChunk(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  bool bVar1;
+  int iVar3;
+  undefined8 uVar2;
+  undefined4 local_30 [12];
+  
+  iVar3 = FUN_82a8cfdc();
+  bVar1 = *(int *)(iVar3 + 0xc) != 0;
+  if (bVar1) {
+    uVar2 = bdLinkedList<bdUnicastConnection::bdControlChunkStore>__getHead(iVar3 + 4);
+    bdReference<bdMessage>__operator_(param_2,uVar2);
+    local_30[0] = *(undefined4 *)(iVar3 + 4);
+    bdLinkedList<bdReference<bdDataChunk>_>__removeAt(iVar3 + 4,local_30);
+  }
+  return bVar1;
 }
 
 

@@ -46,11 +46,32 @@ undefined8 bdPerformanceValue__sizeOf(void)
 
 // 082A770F0  bdPerformanceValue::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdMatchMaking/bdPerformanceValue.cpp:31)
 
-void bdPerformanceValue__deserialize(void)
+longlong bdPerformanceValue__deserialize(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int iVar1;
+  char cVar2;
+  longlong lVar3;
+  undefined1 local_40 [8];
+  undefined1 local_38 [56];
+  
+  iVar1 = FUN_82a8cfd8();
+  cVar2 = bdByteBuffer__readUInt64(*(undefined4 *)param_2,local_40);
+  *(undefined8 *)(iVar1 + 8) = 0;
+  if (cVar2 != '\0') {
+    cVar2 = bdByteBuffer__readInt64(*(undefined4 *)param_2,local_38);
+    lVar3 = 1;
+    if (cVar2 != '\0') goto LAB_82a77150;
+  }
+  lVar3 = 0;
+LAB_82a77150:
+  *(undefined8 *)(iVar1 + 0x10) = 0;
+  if (lVar3 == 0) {
+    bdLogMessage(2,0xffffffff822430fc,0xffffffff821d7e54,0xffffffff82249c30,0xffffffff82249c0c,0x2a,
+                 0xffffffff82243efc);
+  }
+  bdReference<bdRemoteTask>___bdReference<bdRemoteTask>(param_2);
+  return lVar3;
 }
 
 

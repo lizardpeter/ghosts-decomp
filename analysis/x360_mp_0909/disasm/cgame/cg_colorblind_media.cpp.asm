@@ -4,6 +4,11 @@
   08247D630  38600000             li r3,0x0
   08247D634  4E800020             blr
 
+; 08247D638  Colorblind_GetMaterialByStringTable  (cgame/cg_colorblind_media.cpp:30)
+  08247D638  7C832378             or r3,r4,r4
+  08247D63C  38800007             li r4,0x7
+  08247D640  48616778             b 0x82a93db8
+
 ; 082CAFA70  `dynamic_initializer_for_'COSINE_MELEE_ORIENT_ANGLE''  (bgame/bg_public.h:195)
   082CAFA70  7D8802A6             mfspr r12,LR
   082CAFA74  9181FFF8             stw r12,-0x8(r1)

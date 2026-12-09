@@ -89,6 +89,49 @@ void CG_ToggleScores(undefined8 param_1)
 }
 
 
+// 0824885B8  CG_ShellShock_f  (cgame_mp/cg_consolecmds_mp.cpp:170)
+
+void CG_ShellShock_f(void)
+
+{
+  undefined8 uVar1;
+  int iVar2;
+  char *_String;
+  double dVar3;
+  
+  uVar1 = Cmd_LocalClientNum();
+  iVar2 = CL_IsCgameInitialized();
+  if (iVar2 == 0) {
+    return;
+  }
+  iVar2 = CG_GetLocalClientGlobals(uVar1);
+  if (*(int *)(iVar2 + 0x2edc) == 0) {
+    return;
+  }
+  iVar2 = Cmd_Argc();
+  if (iVar2 != 2) {
+    if (iVar2 != 3) {
+      Com_Printf(0,0xffffffff8204993c);
+      return;
+    }
+    Cmd_Argv(2);
+    iVar2 = BG_LoadShellShockDvars();
+    if (iVar2 == 0) {
+      return;
+    }
+  }
+  _String = (char *)Cmd_Argv(1);
+  dVar3 = atof(_String);
+  dVar3 = floor((double)((float)dVar3 * 1000.0 + 0.5));
+  iVar2 = CG_GetLocalClientGlobals(uVar1);
+  BG_GetShellshockParms(0);
+  BG_SetShellShockParmsFromDvars();
+  *(int *)(iVar2 + 0x7f744) = (int)dVar3;
+  *(undefined4 *)(iVar2 + 0x7f740) = *(undefined4 *)(iVar2 + 0x6d208);
+  return;
+}
+
+
 // 082CAFB30  `dynamic_initializer_for_'COSINE_MELEE_ORIENT_ANGLE''  (bgame/bg_public.h:195)
 
 void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)
@@ -98,6 +141,28 @@ void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)
   
   dVar1 = cos(1.0471975803375244);
   DAT_82fb8368 = (float)dVar1;
+  return;
+}
+
+
+// 082487FD0  CG_ShellShock_Load_f  (cgame_mp/cg_consolecmds_mp.cpp:209)
+
+void CG_ShellShock_Load_f(void)
+
+{
+  int iVar1;
+  
+  Cmd_LocalClientNum();
+  iVar1 = CG_GetLocalClientGlobals();
+  if (*(int *)(iVar1 + 0x2edc) != 0) {
+    iVar1 = Cmd_Argc();
+    if (iVar1 != 2) {
+      Com_Printf(0,0xffffffff8204977c);
+      return;
+    }
+    Cmd_Argv(1);
+    BG_LoadShellShockDvars();
+  }
   return;
 }
 
@@ -202,6 +267,37 @@ void CG_PlayRumble_f(void)
 }
 
 
+// 082488290  CG_ShowHud_f  (cgame_mp/cg_consolecmds_mp.cpp:329)
+
+void CG_ShowHud_f(void)
+
+{
+  return;
+}
+
+
+// 082488298  CG_HideHud_f  (cgame_mp/cg_consolecmds_mp.cpp:335)
+
+void CG_HideHud_f(void)
+
+{
+  return;
+}
+
+
+// 0824882A0  CG_RestartSmokeGrenades_f  (cgame_mp/cg_consolecmds_mp.cpp:342)
+
+void CG_RestartSmokeGrenades_f(void)
+
+{
+  undefined8 uVar1;
+  
+  uVar1 = Cmd_LocalClientNum();
+  CG_RewindKillcamEffects(uVar1,1);
+  return;
+}
+
+
 // 0824882C8  UpdateGlowTweaks_f  (cgame_mp/cg_consolecmds_mp.cpp:348)
 
 void UpdateGlowTweaks_f(void)
@@ -226,6 +322,30 @@ void UpdateFilmTweaks_f(void)
 }
 
 
+// 082488368  DisableClientSideVisionSets  (cgame_mp/cg_consolecmds_mp.cpp:428)
+
+void DisableClientSideVisionSets(void)
+
+{
+  Cmd_LocalClientNum();
+  CG_DisableClientSideVisionSets();
+  return;
+}
+
+
+// 082488390  EnableClientSideVisionSets  (cgame_mp/cg_consolecmds_mp.cpp:436)
+
+void EnableClientSideVisionSets(void)
+
+{
+  undefined8 uVar1;
+  
+  uVar1 = Cmd_LocalClientNum();
+  CG_EnableClientSideVisionSets(uVar1,0xffffffffffffffff);
+  return;
+}
+
+
 // 0824883B8  CG_ReplaySave_f  (cgame_mp/cg_consolecmds_mp.cpp:447)
 
 void CG_ReplaySave_f(void)
@@ -239,7 +359,6 @@ void CG_ReplaySave_f(void)
   
   uVar1 = Cmd_LocalClientNum();
   if (1 < (uVar1 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82000f98,0x54f,0,0xffffffff82000ff8,uVar1,2);
   }
   if ((int)(&DAT_830d7764)[(int)uVar1 * 0x77] < 0xb) {
@@ -256,6 +375,34 @@ void CG_ReplaySave_f(void)
     pcVar4 = acStack_50;
   }
   CL_AddReliableCommand(uVar1,pcVar4);
+  return;
+}
+
+
+// 082488498  R_Cmd_DebugLighting  (cgame_mp/cg_consolecmds_mp.cpp:474)
+
+void R_Cmd_DebugLighting(void)
+
+{
+  longlong lVar1;
+  
+  Cmd_LocalClientNum();
+  lVar1 = CG_GetLocalClientGlobals();
+  R_LightGridDebugToggle(lVar1 + 0x6d254,0);
+  return;
+}
+
+
+// 0824884D0  R_Cmd_DebugLightingBox  (cgame_mp/cg_consolecmds_mp.cpp:485)
+
+void R_Cmd_DebugLightingBox(void)
+
+{
+  longlong lVar1;
+  
+  Cmd_LocalClientNum();
+  lVar1 = CG_GetLocalClientGlobals();
+  R_LightGridDebugToggle(lVar1 + 0x6d254,1);
   return;
 }
 

@@ -31,8 +31,33 @@ void XAUDIO2__CX2EffectChain__CX2EffectChain(undefined4 *param_1,undefined4 para
 void XAUDIO2__CX2EffectChain___CX2EffectChain(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  uint *puVar1;
+  uint uVar2;
+  int iVar3;
+  undefined4 *puVar4;
+  char in_RESERVE;
+  
+  iVar3 = FUN_82c7e52c();
+  while( true ) {
+    puVar4 = (undefined4 *)
+             CPointerList<XAUDIO2::CX2EffectChain::EffectEntry,1,4294967295,0>__RemoveHead
+                       (iVar3 + 0x14);
+    if (puVar4 == (undefined4 *)0x0) break;
+    (**(code **)(*(int *)*puVar4 + 4))((int *)*puVar4,0,0x1337f001);
+    XAUDIO2__CX2Engine__AddToDestroyList(*(undefined4 *)(*(int *)(iVar3 + 0x10) + 0x54),*puVar4);
+    operator_delete(puVar4);
+  }
+  puVar1 = *(uint **)(iVar3 + 8);
+  if (ZEXT48(puVar1) != 0) {
+    if (in_RESERVE != '\0') {
+      uVar2 = storeWordConditionalIndexed((ulonglong)*puVar1 - 1,0,ZEXT48(puVar1));
+      *puVar1 = uVar2;
+    }
+    *(undefined4 *)(iVar3 + 8) = 0;
+  }
+  CPointerList<XAUDIO2::CX2EffectChain::EffectEntry,1,4294967295,0>___CPointerList<XAUDIO2::CX2EffectChain::EffectEntry,1,4294967295,0>
+            (iVar3 + 0x14);
+  return;
 }
 
 
@@ -216,8 +241,33 @@ void CPointerList<XAUDIO2::CX2EffectChain::EffectEntry,1,4294967295,0>___CPointe
                (void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  int *piVar2;
+  int iVar3;
+  int *piVar4;
+  
+  piVar4 = (int *)FUN_82c7e528();
+  while (piVar4[6] != 0) {
+    iVar3 = piVar4[6];
+    iVar1 = *(int *)(iVar3 + 4);
+    *(int *)(iVar3 + 4) = *piVar4;
+    *piVar4 = iVar3;
+    piVar4[6] = iVar1;
+  }
+  piVar4[8] = 0;
+  piVar4[7] = 0;
+  if (piVar4[1] != 0) {
+    do {
+      piVar2 = (int *)piVar4[1];
+      iVar3 = *piVar2;
+      if ((piVar2 != piVar4 + 2) && (piVar2 != (int *)0x0)) {
+        operator_delete();
+        piVar4[1] = 0;
+      }
+      piVar4[1] = iVar3;
+    } while (iVar3 != 0);
+  }
+  return;
 }
 
 
@@ -484,7 +534,23 @@ CPointerList<XAUDIO2::CX2EffectChain::EffectEntry,1,4294967295,0>__RemoveHead(in
 void operator_delete(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  uint uVar1;
+  int *piVar2;
+  int iVar3;
+  int iVar4;
+  
+  iVar3 = FUN_82c7e524();
+  uVar1 = *(uint *)(iVar3 + -8);
+  iVar3 = iVar3 - *(int *)(iVar3 + -4);
+  iVar4 = *(int *)(*(int *)(iVar3 + -8) + 4) + -8;
+  RtlEnterCriticalSection(0xffffffff84da6d04);
+  piVar2 = *(int **)(iVar3 + -8);
+  trapWord(6,(ulonglong)(uint)piVar2[1],0);
+  piVar2[2] = 1 << ((uint)((iVar3 + -8) - *piVar2) / (uint)piVar2[1] & 0x3f) ^ piVar2[2];
+  RtlLeaveCriticalSection(0xffffffff84da6d04);
+  iVar3 = (uVar1 & 0x1fff) * 4;
+  DAT_84da6cc0 = DAT_84da6cc0 - iVar4;
+  *(int *)(&DAT_84da6cc4 + iVar3) = *(int *)(&DAT_84da6cc4 + iVar3) - iVar4;
+  return;
 }
 

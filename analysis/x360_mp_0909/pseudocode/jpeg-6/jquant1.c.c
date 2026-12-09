@@ -2,11 +2,93 @@
 
 // 082B19F70  select_ncolors  (jpeg-6/jquant1.c:190)
 
-void select_ncolors(void)
+void select_ncolors(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  uint uVar1;
+  int iVar2;
+  uint uVar3;
+  bool bVar4;
+  int *piVar5;
+  uint uVar6;
+  int *piVar7;
+  int iVar8;
+  longlong lVar9;
+  int iVar10;
+  int iVar11;
+  int iVar12;
+  uint uVar13;
+  ulonglong uVar14;
+  ulonglong uVar15;
+  
+  piVar5 = (int *)FUN_82c7e524();
+  uVar1 = piVar5[0x1b];
+  uVar14 = (ulonglong)uVar1;
+  iVar2 = piVar5[0x17];
+  iVar12 = 1;
+  iVar8 = 1;
+  do {
+    iVar11 = iVar8;
+    iVar12 = iVar12 + 1;
+    iVar8 = iVar11 + 1;
+    iVar10 = iVar8;
+    if (1 < (int)uVar1) {
+      lVar9 = uVar14 - 1;
+      do {
+        iVar10 = iVar10 * iVar12;
+        lVar9 = lVar9 + -1;
+      } while (lVar9 != 0);
+    }
+  } while (iVar10 <= iVar2);
+  if (iVar11 < 2) {
+    *(undefined4 *)(*piVar5 + 0x14) = 0x38;
+    *(int *)(*piVar5 + 0x18) = iVar10;
+    (**(code **)*piVar5)(piVar5);
+  }
+  uVar6 = 1;
+  if (0 < (int)uVar1) {
+    lVar9 = param_2 + -4;
+    uVar15 = uVar14;
+    if (uVar1 != 0) {
+      do {
+        lVar9 = lVar9 + 4;
+        *(int *)lVar9 = iVar11;
+        uVar15 = uVar15 - 1;
+      } while (uVar15 != 0);
+    }
+    do {
+      uVar14 = uVar14 - 1;
+      uVar6 = uVar6 * iVar11;
+    } while (uVar14 != 0);
+  }
+  do {
+    bVar4 = false;
+    iVar8 = 0;
+    piVar7 = &DAT_8226bbc0;
+    if (0 < (int)uVar1) {
+      do {
+        iVar12 = iVar8;
+        if (piVar5[0xd] == 2) {
+          iVar12 = *piVar7;
+        }
+        uVar3 = *(uint *)(iVar12 * 4 + (int)param_2);
+        trapWord(6,(ulonglong)uVar3,0);
+        uVar13 = ((int)uVar6 / (int)uVar3) * (uVar3 + 1);
+        trapWord(5,(ulonglong)uVar3 &
+                   ~((((ulonglong)uVar6 & 0x7fffffff) << 1 | (ulonglong)(uVar6 >> 0x1f)) - 1),0xffff
+                );
+        if (iVar2 < (int)uVar13) break;
+        iVar8 = iVar8 + 1;
+        *(uint *)(iVar12 * 4 + (int)param_2) = uVar3 + 1;
+        bVar4 = true;
+        uVar6 = uVar13;
+        piVar7 = piVar7 + 1;
+      } while (iVar8 < (int)uVar1);
+    }
+    if (!bVar4) {
+      return;
+    }
+  } while( true );
 }
 
 
@@ -150,8 +232,95 @@ void create_colormap(void)
 void create_colorindex(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  bool bVar1;
+  int iVar2;
+  uint uVar3;
+  undefined1 *puVar4;
+  uint uVar5;
+  int iVar6;
+  undefined4 uVar7;
+  int iVar8;
+  ulonglong uVar9;
+  int iVar10;
+  int iVar11;
+  ulonglong uVar12;
+  longlong lVar13;
+  undefined1 *puVar14;
+  ulonglong uVar15;
+  longlong lVar16;
+  int iVar17;
+  int iVar18;
+  uint uVar19;
+  
+  iVar6 = FUN_82c7e520();
+  iVar2 = *(int *)(iVar6 + 0x1b0);
+  bVar1 = *(int *)(iVar6 + 0x54) != 1;
+  if (bVar1) {
+    iVar18 = 0;
+  }
+  else {
+    iVar18 = 0x1fe;
+  }
+  *(bool *)(iVar2 + 0x1c) = !bVar1;
+  uVar7 = (**(code **)(*(int *)(iVar6 + 4) + 8))
+                    (iVar6,1,iVar18 + 0x100,*(undefined4 *)(iVar6 + 0x6c));
+  *(undefined4 *)(iVar2 + 0x18) = uVar7;
+  iVar17 = 0;
+  uVar19 = *(uint *)(iVar2 + 0x14);
+  if (0 < *(int *)(iVar6 + 0x6c)) {
+    iVar8 = 0;
+    do {
+      uVar5 = uVar19 >> 0x1f;
+      uVar9 = (ulonglong)uVar19;
+      uVar3 = *(uint *)(iVar2 + 0x20 + iVar8);
+      uVar15 = (ulonglong)uVar3;
+      uVar19 = (int)uVar19 / (int)uVar3;
+      trapWord(6,uVar15,0);
+      trapWord(5,uVar15 & ~(((uVar9 & 0x7fffffff) << 1 | (ulonglong)uVar5) - 1),0xffff);
+      if (iVar18 != 0) {
+        *(int *)(*(int *)(iVar2 + 0x18) + iVar8) = *(int *)(*(int *)(iVar2 + 0x18) + iVar8) + 0xff;
+      }
+      lVar13 = 0;
+      uVar9 = uVar15 + 0xfe;
+      uVar12 = (uVar15 - 1 & 0x7fffffff) << 1;
+      puVar4 = *(undefined1 **)(*(int *)(iVar2 + 0x18) + iVar8);
+      iVar10 = (int)uVar9 / (int)uVar12;
+      trapWord(6,uVar12,0);
+      iVar11 = 0;
+      trapWord(5,uVar12 & ~(((uVar9 & 0x7fffffff) << 1 | (uVar9 & 0xffffffff) >> 0x1f) - 1),0xffff);
+      do {
+        if (iVar10 < iVar11) {
+          lVar16 = lVar13 * 0x1fe;
+          do {
+            lVar16 = lVar16 + 0x1fe;
+            lVar13 = lVar13 + 1;
+            trapWord(6,uVar12,0);
+            uVar9 = lVar16 + (uVar15 - 1) + 0xff;
+            iVar10 = (int)uVar9 / (int)uVar12;
+            trapWord(5,uVar12 & ~(((uVar9 & 0x7fffffff) << 1 | (uVar9 & 0xffffffff) >> 0x1f) - 1),
+                     0xffff);
+          } while (iVar10 < iVar11);
+        }
+        puVar4[iVar11] = (char)lVar13 * (char)uVar19;
+        iVar11 = iVar11 + 1;
+      } while (iVar11 < 0x100);
+      if (iVar18 != 0) {
+        iVar10 = 1;
+        lVar13 = 0xff;
+        puVar14 = puVar4;
+        do {
+          puVar14 = puVar14 + -1;
+          *puVar14 = *puVar4;
+          (puVar4 + 0xff)[iVar10] = puVar4[0xff];
+          iVar10 = iVar10 + 1;
+          lVar13 = lVar13 + -1;
+        } while (lVar13 != 0);
+      }
+      iVar17 = iVar17 + 1;
+      iVar8 = iVar8 + 4;
+    } while (iVar17 < *(int *)(iVar6 + 0x6c));
+  }
+  return;
 }
 
 
@@ -331,11 +500,51 @@ void color_quantize(undefined8 param_1,int param_2,longlong param_3,longlong par
 
 // 082B1A6E8  color_quantize3  (jpeg-6/jquant1.c:490)
 
-void color_quantize3(void)
+void color_quantize3(undefined8 param_1,int param_2,longlong param_3,longlong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  byte *pbVar1;
+  byte *pbVar2;
+  byte bVar3;
+  uint uVar4;
+  int *piVar5;
+  int iVar6;
+  int iVar7;
+  int iVar8;
+  int iVar9;
+  char *pcVar10;
+  byte *pbVar11;
+  ulonglong uVar12;
+  
+  iVar9 = FUN_82c7e528();
+  uVar4 = *(uint *)(iVar9 + 100);
+  piVar5 = *(int **)(*(int *)(iVar9 + 0x1b0) + 0x18);
+  iVar9 = *piVar5;
+  iVar6 = piVar5[1];
+  iVar7 = piVar5[2];
+  if (0 < (int)param_4) {
+    iVar8 = (int)param_3;
+    do {
+      pbVar11 = *(byte **)((param_2 - iVar8) + (int)(int *)param_3);
+      if ((ulonglong)uVar4 != 0) {
+        pcVar10 = (char *)(*(int *)param_3 + -1);
+        uVar12 = (ulonglong)uVar4;
+        do {
+          bVar3 = *pbVar11;
+          pbVar1 = pbVar11 + 1;
+          pbVar2 = pbVar11 + 2;
+          pbVar11 = pbVar11 + 3;
+          pcVar10 = pcVar10 + 1;
+          *pcVar10 = *(char *)((uint)*pbVar2 + iVar7) +
+                     *(char *)((uint)*pbVar1 + iVar6) + *(char *)((uint)bVar3 + iVar9);
+          uVar12 = uVar12 - 1;
+        } while (uVar12 != 0);
+      }
+      param_4 = param_4 + -1;
+      param_3 = param_3 + 4;
+    } while (param_4 != 0);
+  }
+  return;
 }
 
 
@@ -410,11 +619,70 @@ void quantize_ord_dither(undefined8 param_1,int param_2,longlong param_3,longlon
 
 // 082B1A860  quantize3_ord_dither  (jpeg-6/jquant1.c:568)
 
-void quantize3_ord_dither(void)
+void quantize3_ord_dither(undefined8 param_1,int param_2,longlong param_3,longlong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e500();
+  byte *pbVar1;
+  byte *pbVar2;
+  byte bVar3;
+  int iVar4;
+  uint uVar5;
+  int *piVar6;
+  int iVar7;
+  int iVar8;
+  int iVar9;
+  int iVar10;
+  int iVar11;
+  int iVar12;
+  int iVar13;
+  int iVar14;
+  int iVar15;
+  char *pcVar16;
+  uint uVar17;
+  byte *pbVar18;
+  int iVar19;
+  ulonglong uVar20;
+  
+  iVar15 = FUN_82c7e500();
+  iVar4 = *(int *)(iVar15 + 0x1b0);
+  uVar5 = *(uint *)(iVar15 + 100);
+  piVar6 = *(int **)(iVar4 + 0x18);
+  iVar15 = *piVar6;
+  iVar7 = piVar6[1];
+  iVar8 = piVar6[2];
+  if (0 < (int)param_4) {
+    iVar14 = (int)param_3;
+    do {
+      iVar9 = *(int *)(iVar4 + 0x30);
+      uVar17 = 0;
+      iVar10 = *(int *)(iVar4 + 0x34);
+      iVar13 = iVar9 * 0x40;
+      iVar11 = *(int *)(iVar4 + 0x38);
+      iVar12 = *(int *)(iVar4 + 0x3c);
+      pbVar18 = *(byte **)((param_2 - iVar14) + (int)(int *)param_3);
+      if ((ulonglong)uVar5 != 0) {
+        pcVar16 = (char *)(*(int *)param_3 + -1);
+        uVar20 = (ulonglong)uVar5;
+        do {
+          iVar19 = uVar17 * 4;
+          bVar3 = *pbVar18;
+          pbVar1 = pbVar18 + 1;
+          uVar17 = uVar17 + 1 & 0xf;
+          pbVar2 = pbVar18 + 2;
+          pbVar18 = pbVar18 + 3;
+          pcVar16 = pcVar16 + 1;
+          *pcVar16 = *(char *)(*(int *)(iVar19 + iVar12 + iVar13) + (uint)*pbVar2 + iVar8) +
+                     *(char *)(*(int *)(iVar19 + iVar11 + iVar13) + (uint)*pbVar1 + iVar7) +
+                     *(char *)(*(int *)(iVar19 + iVar10 + iVar13) + (uint)bVar3 + iVar15);
+          uVar20 = uVar20 - 1;
+        } while (uVar20 != 0);
+      }
+      param_4 = param_4 + -1;
+      param_3 = param_3 + 4;
+      *(uint *)(iVar4 + 0x30) = iVar9 + 1U & 0xf;
+    } while (param_4 != 0);
+  }
+  return;
 }
 
 
@@ -521,18 +789,26 @@ void quantize_fs_dither(undefined8 param_1,int param_2,longlong param_3,longlong
 void alloc_fs_workspace(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
-}
-
-
-// 082B1AB28  start_pass_1_quant  (jpeg-6/jquant1.c:742)
-
-void start_pass_1_quant(void)
-
-{
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  uint uVar1;
+  int iVar2;
+  undefined4 uVar3;
+  undefined4 *puVar4;
+  int iVar5;
+  
+  iVar2 = FUN_82c7e528();
+  uVar1 = *(uint *)(iVar2 + 100);
+  iVar5 = 0;
+  if (0 < *(int *)(iVar2 + 0x6c)) {
+    puVar4 = (undefined4 *)(*(int *)(iVar2 + 0x1b0) + 0x40);
+    do {
+      uVar3 = (**(code **)(*(int *)(iVar2 + 4) + 4))
+                        (iVar2,1,((ulonglong)uVar1 + 2 & 0x7fffffff) << 1);
+      iVar5 = iVar5 + 1;
+      puVar4 = puVar4 + 1;
+      *puVar4 = uVar3;
+    } while (iVar5 < *(int *)(iVar2 + 0x6c));
+  }
+  return;
 }
 
 
@@ -568,7 +844,7 @@ void jinit_1pass_quantizer(int *param_1)
   puVar1 = (undefined4 *)(**(code **)param_1[1])(param_1,1,0x58);
   param_1[0x6c] = (int)puVar1;
   puVar1[0x11] = 0;
-  *puVar1 = start_pass_1_quant;
+  *puVar1 = &DAT_82b1ab28;
   puVar1[2] = finish_pass_1_quant;
   puVar1[3] = new_color_map_1_quant;
   puVar1[0xd] = 0;

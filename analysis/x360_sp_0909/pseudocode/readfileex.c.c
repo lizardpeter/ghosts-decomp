@@ -6,7 +6,29 @@ BOOL ReadFileEx(HANDLE hFile,LPVOID lpBuffer,DWORD nNumberOfBytesToRead,LPOVERLA
                LPOVERLAPPED_COMPLETION_ROUTINE lpCompletionRoutine)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4(hFile,lpBuffer,nNumberOfBytesToRead,lpOverlapped,lpCompletionRoutine);
+  bool bVar1;
+  undefined8 uVar2;
+  ulonglong uVar3;
+  longlong lVar4;
+  longlong lVar5;
+  longlong lVar6;
+  longlong lVar7;
+  undefined4 local_40;
+  undefined4 local_3c;
+  
+  lVar7 = (longlong)(int)lpCompletionRoutine;
+  lVar6 = (longlong)(int)lpOverlapped;
+  lVar5 = (longlong)(int)nNumberOfBytesToRead;
+  lVar4 = (longlong)(int)lpBuffer;
+  uVar2 = FUN_82a8cfd4(hFile,lVar4,lVar5,lVar6,lVar7);
+  local_3c = *(undefined4 *)((int)lVar6 + 8);
+  local_40 = *(undefined4 *)((int)lVar6 + 0xc);
+  uVar3 = (**(code **)(PTR_DAT_82c07620 + 0x10))
+                    (uVar2,0,0xffffffff829fcc71,lVar7,lVar6,lVar4,lVar5,&local_40);
+  bVar1 = (uVar3 & 0xc0000000) != 0xc0000000;
+  if (!bVar1) {
+    XapiSetLastNTError();
+  }
+  return (BOOL)bVar1;
 }
 

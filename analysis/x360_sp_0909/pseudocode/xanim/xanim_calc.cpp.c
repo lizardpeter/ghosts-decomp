@@ -37,7 +37,6 @@ void XAnim_GetTimeIndex<unsigned_char>
     lVar6 = 0;
     do {
       if ((uVar9 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff821a5678,0x39,0,0xffffffff82000bdc,0xffffffff821a5668);
       }
       uVar7 = uVar9 - 1;
@@ -64,25 +63,22 @@ void XAnim_GetTimeIndex<unsigned_char>
   }
   pbVar8 = (byte *)(uVar5 + param_2);
   if ((uint)fVar3 < (uint)*pbVar8) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821a5678,0x6c,0,0xffffffff82000bdc,0xffffffff821a5648);
   }
-  if ((uint)fVar3 < (uint)pbVar8[1]) {
-    bVar1 = *pbVar8;
-    fVar3 = pfVar4[1];
-    bVar2 = pbVar8[1];
-    *param_4 = uVar5;
-    fVar3 = (fVar3 - (float)bVar1) / (float)(longlong)(int)((uint)bVar2 - (uint)bVar1);
-    dVar10 = (double)fVar3;
-    *param_5 = fVar3;
-    if ((0.0 <= dVar10) && (dVar10 <= 1.0)) {
-      return;
-    }
-                    /* WARNING: Subroutine does not return */
+  if ((uint)pbVar8[1] <= (uint)fVar3) {
+    MyAssertHandler(0xffffffff821a5678,0x6d,0,0xffffffff82000bdc,0xffffffff821a5628);
+  }
+  bVar1 = *pbVar8;
+  fVar3 = pfVar4[1];
+  bVar2 = pbVar8[1];
+  *param_4 = uVar5;
+  fVar3 = (fVar3 - (float)bVar1) / (float)(longlong)(int)((uint)bVar2 - (uint)bVar1);
+  dVar10 = (double)fVar3;
+  *param_5 = fVar3;
+  if ((dVar10 < 0.0) || (1.0 < dVar10)) {
     MyAssertHandler(0xffffffff821a5678,0x71,1,0xffffffff821a55ec,dVar10,0,0x3ff0000000000000);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff821a5678,0x6d,0,0xffffffff82000bdc,0xffffffff821a5628);
+  return;
 }
 
 
@@ -112,7 +108,6 @@ void XAnim_GetTimeIndex<unsigned_short>
     lVar6 = 0;
     do {
       if ((uVar9 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff821a5678,0x39,0,0xffffffff82000bdc,0xffffffff821a5668);
       }
       uVar7 = uVar9 - 1;
@@ -139,25 +134,22 @@ void XAnim_GetTimeIndex<unsigned_short>
   }
   puVar5 = (ushort *)(uVar8 * 2 + param_2);
   if ((uint)fVar3 < (uint)*puVar5) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821a5678,0x6c,0,0xffffffff82000bdc,0xffffffff821a5648);
   }
-  if ((uint)fVar3 < (uint)puVar5[1]) {
-    uVar1 = *puVar5;
-    fVar3 = pfVar4[1];
-    uVar2 = puVar5[1];
-    *param_4 = uVar8;
-    fVar3 = (fVar3 - (float)uVar1) / (float)(longlong)(int)((uint)uVar2 - (uint)uVar1);
-    dVar10 = (double)fVar3;
-    *param_5 = fVar3;
-    if ((0.0 <= dVar10) && (dVar10 <= 1.0)) {
-      return;
-    }
-                    /* WARNING: Subroutine does not return */
+  if ((uint)puVar5[1] <= (uint)fVar3) {
+    MyAssertHandler(0xffffffff821a5678,0x6d,0,0xffffffff82000bdc,0xffffffff821a5628);
+  }
+  uVar1 = *puVar5;
+  fVar3 = pfVar4[1];
+  uVar2 = puVar5[1];
+  *param_4 = uVar8;
+  fVar3 = (fVar3 - (float)uVar1) / (float)(longlong)(int)((uint)uVar2 - (uint)uVar1);
+  dVar10 = (double)fVar3;
+  *param_5 = fVar3;
+  if ((dVar10 < 0.0) || (1.0 < dVar10)) {
     MyAssertHandler(0xffffffff821a5678,0x71,1,0xffffffff821a55ec,dVar10,0,0x3ff0000000000000);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff821a5678,0x6d,0,0xffffffff82000bdc,0xffffffff821a5628);
+  return;
 }
 
 
@@ -190,29 +182,30 @@ void __stvx(void)
 void XAnimClearRotTransArray(undefined8 param_1,longlong param_2,int param_3)
 
 {
-  undefined4 *puVar1;
+  float *pfVar1;
   int iVar2;
   uint uVar3;
+  double dVar4;
   
   iVar2 = FUN_82a8cfc8();
   uVar3 = 0;
   if (*(char *)(iVar2 + 10) != '\0') {
+    dVar4 = 0.0;
     param_2 = param_2 + 0x18;
     do {
       if (0xbf < uVar3) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff821a3718,0x42,0,0xffffffff82000bdc,0xffffffff821a3770);
       }
       if ((*(uint *)(((uVar3 >> 5) + 0x2406) * 4 + param_3) & (&DAT_82bfd580)[uVar3 & 0x1f]) == 0) {
-        puVar1 = (undefined4 *)param_2;
-        puVar1[-6] = 0;
-        puVar1[-5] = 0;
-        puVar1[-4] = 0;
-        puVar1[-3] = 0;
-        puVar1[1] = 0;
-        puVar1[-2] = 0;
-        puVar1[-1] = 0;
-        *puVar1 = 0;
+        pfVar1 = (float *)param_2;
+        pfVar1[-6] = (float)dVar4;
+        pfVar1[-5] = (float)dVar4;
+        pfVar1[-4] = (float)dVar4;
+        pfVar1[-3] = (float)dVar4;
+        pfVar1[1] = (float)dVar4;
+        pfVar1[-2] = (float)dVar4;
+        pfVar1[-1] = (float)dVar4;
+        *pfVar1 = (float)dVar4;
       }
       uVar3 = uVar3 + 1;
       param_2 = param_2 + 0x20;
@@ -305,31 +298,117 @@ void XAnimMovePastFrameIndices(uint param_1,int *param_2,int *param_3,int param_
 
 // 0827C2350  XAnimCalcNonLoopEnd  (xanim/xanim_calc.cpp:272)
 
+/* WARNING: Control flow encountered bad instruction data */
+
 void XAnimCalcNonLoopEnd(void)
 
 {
-                    /* WARNING: Subroutine does not return */
   __savegprlr();
+  FUN_82a8d438();
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
 }
 
 
 // 0827C3FA0  XAnimCalcParts<unsigned_char>  (xanim/xanim_calc.cpp:738)
 
-void XAnimCalcParts<unsigned_char>(void)
+/* WARNING: Control flow encountered bad instruction data */
+
+void XAnimCalcParts<unsigned_char>
+               (undefined8 param_1,double param_2,undefined8 param_3,int param_4,undefined8 param_5,
+               undefined8 param_6,int param_7,int param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
+  byte bVar1;
+  byte bVar2;
+  int iVar3;
+  uint uVar4;
+  uint uVar5;
+  double extraout_f1;
+  double dVar6;
+  
   __savegprlr();
+  iVar3 = FUN_82a8d438();
+  dVar6 = extraout_f1;
+  if (*(short *)(iVar3 + 0xe) == 0) {
+    MyAssertHandler(0xffffffff821a5678,0x2f3,0,0xffffffff82000bdc,0xffffffff821a57d8);
+  }
+  if (dVar6 < 0.0) {
+    MyAssertHandler(dVar6,0xffffffff821a5678,0x2f4,0,0xffffffff821a3f9c,0xffffffff821a3f8c,dVar6);
+  }
+  if (1.0 <= dVar6) {
+    MyAssertHandler(dVar6,0xffffffff821a5678,0x2f5,0,0xffffffff821a3f9c,0xffffffff821a3f7c,dVar6);
+  }
+  bVar1 = *(byte *)(iVar3 + 0x11);
+  uVar4 = 0;
+  if (bVar1 != 0) {
+    do {
+      bVar2 = *(byte *)(uVar4 + param_4);
+      uVar5 = (uint)bVar2;
+      if (0xbf < uVar5) {
+        MyAssertHandler(0xffffffff821a5678,0x30f,0,0xffffffff821a572c,uVar5,0xc0);
+        MyAssertHandler(0xffffffff821a3718,0x42,0,0xffffffff82000bdc,0xffffffff821a3770);
+      }
+      if ((*(uint *)((bVar2 >> 3 & 0x1ffffffc) + param_8) & (&DAT_82bfd580)[uVar5 & 0x1f]) == 0) {
+        iVar3 = (uint)bVar2 * 0x20 + param_7;
+        *(float *)(iVar3 + 0xc) = (float)((double)*(float *)(iVar3 + 0xc) + param_2);
+      }
+      uVar4 = uVar4 + 1;
+    } while (uVar4 < bVar1);
+  }
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
 }
 
 
 // 0827C5800  XAnimCalcParts<unsigned_short>  (xanim/xanim_calc.cpp:738)
 
-void XAnimCalcParts<unsigned_short>(void)
+/* WARNING: Control flow encountered bad instruction data */
+
+void XAnimCalcParts<unsigned_short>
+               (undefined8 param_1,double param_2,undefined8 param_3,int param_4,undefined8 param_5,
+               undefined8 param_6,int param_7,int param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
+  byte bVar1;
+  byte bVar2;
+  int iVar3;
+  uint uVar4;
+  uint uVar5;
+  double extraout_f1;
+  double dVar6;
+  
   __savegprlr();
+  iVar3 = FUN_82a8d438();
+  dVar6 = extraout_f1;
+  if (*(short *)(iVar3 + 0xe) == 0) {
+    MyAssertHandler(0xffffffff821a5678,0x2f3,0,0xffffffff82000bdc,0xffffffff821a57d8);
+  }
+  if (dVar6 < 0.0) {
+    MyAssertHandler(dVar6,0xffffffff821a5678,0x2f4,0,0xffffffff821a3f9c,0xffffffff821a3f8c,dVar6);
+  }
+  if (1.0 <= dVar6) {
+    MyAssertHandler(dVar6,0xffffffff821a5678,0x2f5,0,0xffffffff821a3f9c,0xffffffff821a3f7c,dVar6);
+  }
+  uVar4 = 0;
+  bVar1 = *(byte *)(iVar3 + 0x11);
+  if (bVar1 != 0) {
+    do {
+      bVar2 = *(byte *)(uVar4 + param_4);
+      uVar5 = (uint)bVar2;
+      if (0xbf < uVar5) {
+        MyAssertHandler(0xffffffff821a5678,0x30f,0,0xffffffff821a572c,uVar5,0xc0);
+        MyAssertHandler(0xffffffff821a3718,0x42,0,0xffffffff82000bdc,0xffffffff821a3770);
+      }
+      if ((*(uint *)((bVar2 >> 3 & 0x1ffffffc) + param_8) & (&DAT_82bfd580)[uVar5 & 0x1f]) == 0) {
+        iVar3 = (uint)bVar2 * 0x20 + param_7;
+        *(float *)(iVar3 + 0xc) = (float)((double)*(float *)(iVar3 + 0xc) + param_2);
+      }
+      uVar4 = uVar4 + 1;
+    } while (uVar4 < bVar1);
+  }
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
 }
 
 
@@ -370,8 +449,76 @@ void Short4LerpAsVec4(double param_1,short *param_2,short *param_3,undefined8 pa
 void XAnimCalcLeaf(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr();
+  int iVar1;
+  uint uVar2;
+  uint uVar3;
+  uint uVar4;
+  uint uVar5;
+  uint uVar6;
+  int iVar8;
+  uint *puVar9;
+  undefined8 uVar7;
+  int in_r6;
+  undefined8 extraout_f1;
+  undefined8 uVar10;
+  double dVar11;
+  double dVar12;
+  
+  iVar8 = __savegprlr();
+  uVar10 = extraout_f1;
+  if (*(char *)(iVar8 + 0x14) == '\0') {
+    MyAssertHandler(0xffffffff821a5678,0x467,0,0xffffffff82000bdc,0xffffffff821a3e60);
+  }
+  iVar1 = *(int *)(iVar8 + 0x1c);
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff821a5678,0x46b,0,0xffffffff82000bdc,0xffffffff82023d30);
+  }
+  if (*(short *)(iVar8 + 0x12) == 0) {
+    MyAssertHandler(0xffffffff821a5678,0x46d,0,0xffffffff82000bdc,0xffffffff821a3e3c);
+  }
+  puVar9 = (uint *)SL_ConvertToString(*(undefined2 *)(iVar8 + 0x12));
+  if ((*(short *)(iVar8 + 0x12) != 0) && (puVar9 == (uint *)0x0)) {
+    MyAssertHandler(0xffffffff821a5678,0x471,0,0xffffffff82000bdc,0xffffffff821a57ec);
+  }
+  dVar12 = (double)*(float *)(iVar8 + 0x20);
+  uVar2 = puVar9[3];
+  uVar3 = puVar9[2];
+  uVar4 = puVar9[1];
+  uVar5 = puVar9[4];
+  uVar6 = puVar9[5];
+  *(uint *)(in_r6 + 0x9000) = *puVar9 & ~*(uint *)(in_r6 + 0x9018) | *(uint *)(in_r6 + 0x9000);
+  *(uint *)(in_r6 + 0x9004) = uVar4 & ~*(uint *)(in_r6 + 0x901c) | *(uint *)(in_r6 + 0x9004);
+  *(uint *)(in_r6 + 0x9008) = uVar3 & ~*(uint *)(in_r6 + 0x9020) | *(uint *)(in_r6 + 0x9008);
+  *(uint *)(in_r6 + 0x900c) = uVar2 & ~*(uint *)(in_r6 + 0x9024) | *(uint *)(in_r6 + 0x900c);
+  *(uint *)(in_r6 + 0x9010) = uVar5 & ~*(uint *)(in_r6 + 0x9028) | *(uint *)(in_r6 + 0x9010);
+  *(uint *)(in_r6 + 0x9014) = uVar6 & ~*(uint *)(in_r6 + 0x902c) | *(uint *)(in_r6 + 0x9014);
+  if (dVar12 < 0.0) {
+    MyAssertHandler(dVar12,0xffffffff821a5678,0x477,0,0xffffffff821a3f9c,0xffffffff821a3f8c,dVar12);
+  }
+  dVar11 = 1.0;
+  if ((*(byte *)(iVar1 + 0x10) & 1) == 0) {
+    if (dVar12 <= 1.0) goto LAB_827c7850;
+  }
+  else if (dVar12 < 1.0) goto LAB_827c7850;
+  uVar7 = va(dVar12,0xffffffff821a5098,dVar12);
+  MyAssertHandler(0xffffffff821a5678,0x479,0,0xffffffff82000fd4,0xffffffff821a505c,uVar7);
+LAB_827c7850:
+  if ((dVar12 != dVar11) && (*(ushort *)(iVar1 + 0xe) != 0)) {
+    if (0xff < *(ushort *)(iVar1 + 0xe)) {
+      XAnimCalcParts<unsigned_short>(dVar12,uVar10,iVar1,(int)puVar9 + 0x19);
+      __restgprlr();
+      return;
+    }
+    XAnimCalcParts<unsigned_char>();
+    __restgprlr();
+    return;
+  }
+  if ((*(byte *)(iVar1 + 0x10) & 1) != 0) {
+    MyAssertHandler(0xffffffff821a5678,0x47d,0,0xffffffff82000bdc,0xffffffff821a3fec);
+  }
+  XAnimCalcNonLoopEnd(uVar10,iVar1,(int)puVar9 + 0x19);
+  __restgprlr();
+  return;
 }
 
 
@@ -404,19 +551,22 @@ void XAnimScaleRotTransArray(undefined8 param_1,int param_2,longlong param_3)
   float *pfVar2;
   int iVar3;
   uint uVar4;
+  double dVar5;
+  double dVar6;
   
   iVar3 = FUN_82a8cfc8();
   uVar4 = 0;
   if (0 < iVar3) {
+    dVar5 = 1.0;
+    dVar6 = 0.0;
     param_3 = param_3 + 0x18;
     do {
       if (0xbf < uVar4) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff821a3718,0x42,0,0xffffffff82000bdc,0xffffffff821a3770);
       }
       if (((*(uint *)(((uVar4 >> 5) + 0x2406) * 4 + param_2) & (&DAT_82bfd580)[uVar4 & 0x1f]) == 0)
-         && (pfVar2 = (float *)param_3, pfVar2[1] != 0.0)) {
-        fVar1 = 1.0 / pfVar2[1];
+         && (pfVar2 = (float *)param_3, (double)pfVar2[1] != dVar6)) {
+        fVar1 = (float)(dVar5 / (double)pfVar2[1]);
         pfVar2[-6] = pfVar2[-6] * fVar1;
         pfVar2[-5] = pfVar2[-5] * fVar1;
         pfVar2[-4] = pfVar2[-4] * fVar1;
@@ -456,7 +606,6 @@ void XAnimNormalizeRotScaleTransArray
     dVar7 = extraout_f1;
     do {
       if (0xbf < uVar4) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff821a3718,0x42,0,0xffffffff82000bdc,0xffffffff821a3770);
       }
       if ((*(uint *)(((uVar4 >> 5) + 0x2406) * 4 + param_2) & (&DAT_82bfd580)[uVar4 & 0x1f]) == 0) {
@@ -521,7 +670,6 @@ void XAnimMadRotTransArray
     dVar16 = extraout_f1;
     do {
       if (0xbf < uVar12) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff821a3718,0x42,0,0xffffffff82000bdc,0xffffffff821a3770);
       }
       if ((*(uint *)(((uVar12 >> 5) + 0x2406) * 4 + param_2) & (&DAT_82bfd580)[uVar12 & 0x1f]) == 0)
@@ -565,80 +713,974 @@ void XAnimMadRotTransArray
 
 // 0827C3AD8  XAnimApplyAdditives  (xanim/xanim_calc.cpp:1246)
 
+/* WARNING: Control flow encountered bad instruction data */
+
 void XAnimApplyAdditives(void)
 
 {
-                    /* WARNING: Subroutine does not return */
   FUN_82a8cfb0();
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
 }
 
 
 // 0827C7910  XAnimCalc  (xanim/xanim_calc.cpp:1300)
 
-void XAnimCalc(void)
+void XAnimCalc(undefined8 param_1,undefined8 param_2,undefined8 param_3,ulonglong param_4,
+              ulonglong param_5,longlong param_6,ulonglong param_7,ulonglong param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int *piVar1;
+  bool bVar2;
+  bool bVar3;
+  int *piVar4;
+  int iVar5;
+  int iVar6;
+  ulonglong uVar7;
+  short sVar8;
+  undefined8 extraout_f1;
+  undefined8 uVar9;
+  double dVar10;
+  double dVar11;
+  double dVar12;
+  uint in_stack_00000044;
+  
   __savegprlr();
+  piVar4 = (int *)FUN_82a8d438();
+  piVar1 = (int *)*piVar4;
+  in_stack_00000044 = (uint)param_7;
+  uVar9 = extraout_f1;
+  if (piVar1 == (int *)0x0) {
+    MyAssertHandler(0xffffffff821a5678,0x52a,0,0xffffffff82000bdc,0xffffffff82023d80);
+  }
+  if (*piVar1 == 0) {
+    MyAssertHandler(0xffffffff821a5678,0x52b,0,0xffffffff82000bdc,0xffffffff82023d74);
+  }
+  iVar5 = (int)param_2;
+  if (*(int **)(iVar5 + 0x18) != piVar1) {
+    MyAssertHandler(0xffffffff821a5678,0x530,0,0xffffffff82000bdc,0xffffffff821a3e6c);
+  }
+  if (*(char *)(iVar5 + 0x14) == '\0') {
+    MyAssertHandler(0xffffffff821a5678,0x532,0,0xffffffff82000bdc,0xffffffff821a3e60);
+  }
+  if (*(short *)(iVar5 + 0x12) != 0) {
+    if ((param_4 & 0xff) != 0) {
+      XAnimClearRotTransArray(piVar4,param_8,param_6);
+    }
+    XAnimCalcLeaf(uVar9,param_2);
+    FUN_82a8d484();
+    __restgprlr();
+    return;
+  }
+  sVar8 = *(short *)(iVar5 + 0xc);
+  if (sVar8 != 0) {
+    dVar10 = 0.0;
+    do {
+      iVar5 = GetAnimInfo(sVar8);
+      if (iVar5 == 0) {
+        MyAssertHandler(0xffffffff821a5678,0x549,0,0xffffffff82000bdc,0xffffffff821a588c);
+      }
+      if (*(int **)(iVar5 + 0x18) != piVar1) {
+        MyAssertHandler(0xffffffff821a5678,0x54c,0,0xffffffff82000bdc,0xffffffff821a5898);
+      }
+      if (*(char *)(iVar5 + 0x14) == '\0') {
+        MyAssertHandler(0xffffffff821a5678,0x54e,0,0xffffffff82000bdc,0xffffffff821a58b0);
+      }
+      dVar11 = (double)*(float *)(iVar5 + 0x34);
+      if (dVar11 != dVar10) {
+        iVar6 = IsInfoAdditive(iVar5);
+        if ((iVar6 == 0) && (sVar8 != 0)) {
+          sVar8 = *(short *)(iVar5 + 10);
+          bVar2 = false;
+          uVar7 = 0;
+          bVar3 = false;
+          goto joined_r0x827c7b74;
+        }
+        break;
+      }
+      sVar8 = *(short *)(iVar5 + 10);
+    } while (sVar8 != 0);
+  }
+  if ((param_4 & 0xff) != 0) {
+    XAnimClearRotTransArray(piVar4,param_8,param_6);
+    FUN_82a8d484();
+    __restgprlr();
+    return;
+  }
+LAB_827c7f18:
+  FUN_82a8d484();
+  __restgprlr();
+  return;
+joined_r0x827c7b74:
+  if (sVar8 == 0) goto LAB_827c7cdc;
+  iVar6 = GetAnimInfo(sVar8);
+  if (iVar6 == 0) {
+    MyAssertHandler(0xffffffff821a5678,0x570,0,0xffffffff82000bdc,0xffffffff821a5850);
+  }
+  if (*(int **)(iVar6 + 0x18) != piVar1) {
+    MyAssertHandler(0xffffffff821a5678,0x573,0,0xffffffff82000bdc,0xffffffff821a585c);
+  }
+  if (*(char *)(iVar6 + 0x14) == '\0') {
+    MyAssertHandler(0xffffffff821a5678,0x575,0,0xffffffff82000bdc,0xffffffff821a5878);
+  }
+  dVar12 = (double)*(float *)(iVar6 + 0x34);
+  if (dVar12 != dVar10) {
+    if ((*(short *)(iVar6 + 0x12) == 0) && ((*(ushort *)(iVar6 + 0x1c) & 0x10) != 0))
+    goto LAB_827c7cdc;
+    if (!bVar2) {
+      bVar2 = true;
+      uVar7 = param_8;
+      if ((param_4 & 0xff) == 0) {
+        uVar7 = XAnimGetCalcBuffer(param_6,piVar4,&stack0x00000044);
+        if ((uVar7 & 0xffffffff) == 0) goto LAB_827c7f18;
+        param_7 = (ulonglong)in_stack_00000044;
+        bVar3 = true;
+      }
+      XAnimCalc(dVar11,piVar4,iVar5);
+    }
+    if ((uVar7 & 0xffffffff) == 0) {
+      MyAssertHandler(0xffffffff821a5678,0x59b,0,0xffffffff82000bdc,0xffffffff821a5844);
+    }
+    XAnimCalc(dVar12,piVar4,iVar6);
+  }
+  sVar8 = *(short *)(iVar6 + 10);
+  goto joined_r0x827c7b74;
+LAB_827c7cdc:
+  if (bVar2) {
+    if ((param_5 & 0xff) == 0) {
+      if ((param_4 & 0xff) == 0) {
+        MyAssertHandler(0xffffffff821a5678,0x5a2,0,0xffffffff82000bdc,0xffffffff821a5830);
+      }
+      XAnimScaleRotTransArray(*(undefined1 *)((int)piVar4 + 10),param_6,param_8);
+    }
+    else if ((param_4 & 0xff) == 0) {
+      XAnimMadRotTransArray(uVar9,*(undefined1 *)((int)piVar4 + 10),param_6);
+    }
+    else {
+      XAnimNormalizeRotScaleTransArray();
+    }
+  }
+  else {
+    XAnimCalc(uVar9,piVar4,iVar5);
+  }
+  if (sVar8 != 0) {
+    if (!bVar3) {
+      uVar7 = (param_7 & 0x7ffffff) * 0x20 + param_6;
+      if (0x480 < (int)((uint)*(byte *)((int)piVar4 + 10) + (int)param_7)) {
+        Com_PrintWarning(0x13,0xffffffff821a55c8);
+        DObjDisplayAnim(piVar4,0xffffffff82005e90);
+        FUN_82a8d484();
+        __restgprlr();
+        return;
+      }
+      if ((uVar7 & 0xffffffff) == 0) goto LAB_827c7f18;
+    }
+    bVar2 = false;
+    do {
+      iVar5 = GetAnimInfo(sVar8);
+      if (iVar5 == 0) {
+        MyAssertHandler(0xffffffff821a5678,0x5ca,0,0xffffffff82000bdc,0xffffffff821a5850);
+      }
+      if (*(int **)(iVar5 + 0x18) != piVar1) {
+        MyAssertHandler(0xffffffff821a5678,0x5cd,0,0xffffffff82000bdc,0xffffffff821a585c);
+      }
+      if (*(char *)(iVar5 + 0x14) == '\0') {
+        MyAssertHandler(0xffffffff821a5678,0x5cf,0,0xffffffff82000bdc,0xffffffff821a5878);
+      }
+      if ((*(short *)(iVar5 + 0x12) != 0) || ((*(ushort *)(iVar5 + 0x1c) & 0x10) == 0)) {
+        MyAssertHandler(0xffffffff821a5678,0x5d2,0,0xffffffff82000bdc,0xffffffff821a5810);
+      }
+      if ((double)*(float *)(iVar5 + 0x34) != dVar10) {
+        XAnimCalc(piVar4,iVar5);
+        bVar2 = true;
+      }
+      sVar8 = *(short *)(iVar5 + 10);
+    } while (sVar8 != 0);
+    if (bVar2) {
+      XAnimApplyAdditives(uVar9,param_8,uVar7);
+    }
+  }
+  goto LAB_827c7f18;
 }
 
 
 // 0827C7F28  DObjCalcAnim  (xanim/xanim_calc.cpp:1515)
 
-void DObjCalcAnim(void)
+/* WARNING: Control flow encountered bad instruction data */
+
+void DObjCalcAnim(undefined8 param_1,uint *param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr();
+  uint uVar1;
+  uint uVar2;
+  uint uVar3;
+  bool bVar4;
+  int iVar5;
+  uint *puVar8;
+  ulonglong uVar6;
+  undefined8 uVar7;
+  int iVar9;
+  uint *puVar10;
+  float *pfVar11;
+  uint uVar12;
+  int *piVar13;
+  longlong lVar14;
+  longlong lVar15;
+  uint uVar16;
+  uint *puVar17;
+  uint *puVar18;
+  float *pfVar19;
+  undefined8 in_MSR;
+  char in_RESERVE;
+  byte bVar20;
+  double dVar21;
+  double dVar22;
+  undefined1 in_vs32 [16];
+  undefined1 in_vs46 [16];
+  undefined1 in_vs60 [16];
+  
+  puVar8 = (uint *)__savegprlr();
+  Profile_Begin(0x144);
+  if (puVar8 == (uint *)0x0) {
+    MyAssertHandler(0xffffffff821a5678,0x600,0,0xffffffff82000bdc,0xffffffff8201ff60);
+  }
+  puVar10 = puVar8 + 5;
+  bVar20 = (puVar10 == (uint *)0x0) << 1;
+  if (puVar10 == (uint *)0x0) {
+    MyAssertHandler(0xffffffff821a5678,0x603,0,0xffffffff82000bdc,0xffffffff821a30a4);
+  }
+  iVar5 = (int)param_3;
+  param_3 = param_3 + 0x9000;
+  puVar18 = (uint *)param_3;
+  *puVar18 = *param_2;
+  *(uint *)(iVar5 + 0x9004) = param_2[1];
+  *(uint *)(iVar5 + 0x9008) = param_2[2];
+  iVar9 = 0;
+  *(uint *)(iVar5 + 0x900c) = param_2[3];
+  *(uint *)(iVar5 + 0x9010) = param_2[4];
+  *(uint *)(iVar5 + 0x9014) = param_2[5];
+  uVar12 = *(uint *)(iVar5 + 0x900c);
+  uVar16 = *(uint *)(iVar5 + 0x9010);
+  uVar1 = *(uint *)(iVar5 + 0x9014);
+  uVar2 = *puVar18;
+  uVar3 = *(uint *)(iVar5 + 0x9004);
+  *(uint *)(iVar5 + 0x9008) = ~*(uint *)(iVar5 + 0x9008);
+  *(uint *)(iVar5 + 0x900c) = ~uVar12;
+  *(uint *)(iVar5 + 0x9010) = ~uVar16;
+  *(uint *)(iVar5 + 0x9014) = ~uVar1;
+  *(uint *)(iVar5 + 0x9004) = ~uVar3;
+  *puVar18 = ~uVar2;
+  uVar2 = *(uint *)(iVar5 + 0x9008);
+  *puVar18 = *puVar18 | *puVar10;
+  *(uint *)(iVar5 + 0x9004) = puVar8[6] | ~uVar3;
+  *(uint *)(iVar5 + 0x9008) = puVar8[7] | uVar2;
+  *(uint *)(iVar5 + 0x900c) = ~uVar12 | puVar8[8];
+  *(uint *)(iVar5 + 0x9010) = puVar8[9] | ~uVar16;
+  *(uint *)(iVar5 + 0x9014) = ~uVar1 | puVar8[10];
+  do {
+    if (*(int *)param_3 != -1) {
+      bVar4 = false;
+      goto LAB_827c80e4;
+    }
+    iVar9 = iVar9 + 1;
+    param_3 = param_3 + 4;
+  } while (iVar9 < 6);
+  bVar4 = true;
+LAB_827c80e4:
+  if (!bVar4) {
+    uVar12 = puVar8[0x1e];
+    uVar16 = 0;
+    if (*(char *)((int)puVar8 + 10) != '\0') {
+      puVar17 = (uint *)(uVar12 + 8);
+      do {
+        if (0xbf < uVar16) {
+          MyAssertHandler(0xffffffff821a3718,0x42,0,&DAT_82000bdc,0xffffffff821a3770);
+        }
+        if ((*(uint *)((uVar16 >> 3 & 0x1ffffffc) + (int)puVar10) & (&DAT_82bfd580)[uVar16 & 0x1f])
+            != 0) {
+          if (((((puVar17[-2] & 0x7f800000) == 0x7f800000) ||
+               ((puVar17[-1] & 0x7f800000) == 0x7f800000)) ||
+              ((*puVar17 & 0x7f800000) == 0x7f800000)) || ((puVar17[1] & 0x7f800000) == 0x7f800000))
+          {
+            MyAssertHandler(0xffffffff821a5678,0x61c,0,&DAT_82000bdc,0xffffffff821a59e0);
+          }
+          if ((((puVar17[2] & 0x7f800000) == 0x7f800000) ||
+              ((puVar17[3] & 0x7f800000) == 0x7f800000)) ||
+             ((puVar17[4] & 0x7f800000) == 0x7f800000)) {
+            MyAssertHandler(0xffffffff821a5678,0x61d,0,&DAT_82000bdc,0xffffffff821a5a60);
+          }
+        }
+        uVar16 = uVar16 + 1;
+        puVar17 = puVar17 + 8;
+      } while ((int)uVar16 < (int)(uint)*(byte *)((int)puVar8 + 10));
+    }
+    if ((uVar12 & 0xf) != 0) {
+      MyAssertHandler(0xffffffff821a5678,0x623,0,&DAT_82000bdc,0xffffffff821a59b4);
+    }
+    *puVar10 = *puVar10 | *param_2;
+    dVar21 = 1.0;
+    puVar8[6] = puVar8[6] | param_2[1];
+    puVar8[7] = puVar8[7] | param_2[2];
+    puVar8[8] = param_2[3] | puVar8[8];
+    puVar8[9] = puVar8[9] | param_2[4];
+    puVar8[10] = puVar8[10] | param_2[5];
+    *(uint *)(iVar5 + 0x9024) = *(uint *)(iVar5 + 0x900c);
+    *(uint *)(iVar5 + 0x9018) = *puVar18;
+    *(uint *)(iVar5 + 0x901c) = *(uint *)(iVar5 + 0x9004);
+    *(uint *)(iVar5 + 0x9020) = *(uint *)(iVar5 + 0x9008);
+    *(uint *)(iVar5 + 0x9028) = *(uint *)(iVar5 + 0x9010);
+    *(uint *)(iVar5 + 0x902c) = *(uint *)(iVar5 + 0x9014);
+    uVar12 = *puVar8;
+    if (((ulonglong)uVar12 != 0) && (*(short *)(uVar12 + 0x10) != 0)) {
+      lVar14 = (ulonglong)uVar12 + 8;
+      do {
+        puVar18 = (uint *)lVar14;
+        if (in_RESERVE != '\0') {
+          uVar16 = storeWordConditionalIndexed((ulonglong)*puVar18 + 1,0,lVar14);
+          *puVar18 = uVar16;
+          bVar20 = 2;
+        }
+      } while (!(bool)(bVar20 >> 1 & 1));
+      if (*(int *)(uVar12 + 0xc) != 0) {
+        MyAssertHandler(0xffffffff821a5678,0x631,0,&DAT_82000bdc,0xffffffff821a599c,0x901c,
+                        *(int *)(uVar12 + 0xc),in_MSR);
+      }
+      *(uint *)(iVar5 + 0x902c) = *(uint *)(iVar5 + 0x902c) | DAT_82bfd5fc;
+      uVar6 = GetAnimInfo(*(undefined2 *)(uVar12 + 0x10));
+      if ((uVar6 & 0xffffffff) == 0) {
+        MyAssertHandler(0xffffffff821a5678,0x637,0,&DAT_82000bdc,0xffffffff82030c7c);
+      }
+      XAnimCalc(dVar21,puVar8,uVar6);
+      if (*(int *)(uVar12 + 0xc) != 0) {
+        MyAssertHandler(0xffffffff821a5678,0x63b,0,&DAT_82000bdc,0xffffffff821a599c);
+      }
+      do {
+        if (in_RESERVE != '\0') {
+          uVar12 = storeWordConditionalIndexed((ulonglong)*puVar18 - 1,0,lVar14);
+          *puVar18 = uVar12;
+          bVar20 = 2;
+        }
+      } while (!(bool)(bVar20 >> 1 & 1));
+    }
+    piVar13 = (int *)puVar8[0x26];
+    uVar12 = 0;
+    pfVar11 = (float *)puVar8[0x1e];
+    if (piVar13 == (int *)0x0) {
+      MyAssertHandler(0xffffffff821a5678,0x648,0,&DAT_82000bdc,0xffffffff821a3780);
+    }
+    lVar14 = 0;
+    if (*(char *)((int)puVar8 + 9) != '\0') {
+      dVar22 = 0.0;
+      do {
+        iVar9 = *piVar13;
+        uVar6 = (ulonglong)*(byte *)(iVar9 + 5);
+        if (*(byte *)(iVar9 + 5) != 0) {
+          pfVar19 = pfVar11 + 6;
+          do {
+            if (0xbf < uVar12) {
+              MyAssertHandler("e:\\jenkins\\workspace\\iw6_validate_code\\iw6\\code_source\\src\\xanim\\../qcommon/bitarray.h"
+                              ,0x42,0,&DAT_82000bdc,"pos < BIT_COUNT");
+            }
+            if ((*(uint *)(((uVar12 >> 5) + 0x2400) * 4 + iVar5) & (&DAT_82bfd580)[uVar12 & 0x1f])
+                == 0) {
+              *pfVar11 = (float)dVar22;
+              pfVar19[-5] = (float)dVar22;
+              pfVar19[-4] = (float)dVar22;
+              pfVar19[-3] = (float)dVar21;
+              pfVar19[-2] = (float)dVar22;
+              pfVar19[-1] = (float)dVar22;
+              *pfVar19 = (float)dVar22;
+              pfVar19[1] = (float)dVar22;
+            }
+            else {
+              if (0xbf < uVar12) {
+                MyAssertHandler("e:\\jenkins\\workspace\\iw6_validate_code\\iw6\\code_source\\src\\xanim\\../qcommon/bitarray.h"
+                                ,0x42,0,&DAT_82000bdc,"pos < BIT_COUNT");
+              }
+              if ((puVar10[uVar12 >> 5] & (&DAT_82bfd580)[uVar12 & 0x1f]) != 0) {
+                if ((int)(uint)*(byte *)((int)puVar8 + 10) <= (int)uVar12) {
+                  uVar7 = va(0xffffffff821a58c4,lVar14,*(undefined4 *)*piVar13);
+                  MyAssertHandler(0xffffffff821a5678,0x656,0,0xffffffff82000fd4,
+                                  "boneIndex < obj->numBones",uVar7);
+                }
+                if ((((((uint)*pfVar11 & 0x7f800000) == 0x7f800000) ||
+                     (((uint)pfVar19[-5] & 0x7f800000) == 0x7f800000)) ||
+                    (((uint)pfVar19[-4] & 0x7f800000) == 0x7f800000)) ||
+                   (((uint)pfVar19[-3] & 0x7f800000) == 0x7f800000)) {
+                  uVar7 = va(0xffffffff821a58c4,lVar14,*(undefined4 *)*piVar13);
+                  MyAssertHandler(0xffffffff821a5678,0x657,0,0xffffffff82000fd4,0xffffffff821a58d8,
+                                  uVar7);
+                }
+                if (((((uint)pfVar19[-2] & 0x7f800000) == 0x7f800000) ||
+                    (((uint)pfVar19[-1] & 0x7f800000) == 0x7f800000)) ||
+                   (((uint)*pfVar19 & 0x7f800000) == 0x7f800000)) {
+                  uVar7 = va(0xffffffff821a58c4,lVar14,*(undefined4 *)*piVar13);
+                  MyAssertHandler(0xffffffff821a5678,0x658,0,0xffffffff82000fd4,0xffffffff821a5948,
+                                  uVar7);
+                }
+              }
+            }
+            uVar6 = uVar6 - 1;
+            pfVar11 = pfVar11 + 8;
+            pfVar19 = pfVar19 + 8;
+            uVar12 = uVar12 + 1;
+          } while (uVar6 != 0);
+        }
+        lVar15 = (ulonglong)*(byte *)(iVar9 + 4) - (ulonglong)*(byte *)(iVar9 + 5);
+        if (lVar15 != 0) {
+          pfVar19 = pfVar11 + 6;
+          do {
+            if (0xbf < uVar12) {
+              MyAssertHandler("e:\\jenkins\\workspace\\iw6_validate_code\\iw6\\code_source\\src\\xanim\\../qcommon/bitarray.h"
+                              ,0x42,0,&DAT_82000bdc,"pos < BIT_COUNT");
+            }
+            if ((*(uint *)(((uVar12 >> 5) + 0x2400) * 4 + iVar5) & (&DAT_82bfd580)[uVar12 & 0x1f])
+                == 0) {
+              altv300_21(in_vs32,in_vs60);
+              altv300_21(in_vs32,in_vs46);
+                    /* WARNING: Bad instruction - Truncating control flow here */
+              halt_baddata();
+            }
+            if (0xbf < uVar12) {
+              MyAssertHandler("e:\\jenkins\\workspace\\iw6_validate_code\\iw6\\code_source\\src\\xanim\\../qcommon/bitarray.h"
+                              ,0x42,0,&DAT_82000bdc,"pos < BIT_COUNT");
+            }
+            if ((puVar10[uVar12 >> 5] & (&DAT_82bfd580)[uVar12 & 0x1f]) != 0) {
+              if (((((uint)*pfVar11 & 0x7f800000) == 0x7f800000) ||
+                  (((uint)pfVar19[-5] & 0x7f800000) == 0x7f800000)) ||
+                 ((((uint)pfVar19[-4] & 0x7f800000) == 0x7f800000 ||
+                  (((uint)pfVar19[-3] & 0x7f800000) == 0x7f800000)))) {
+                uVar7 = va(0xffffffff821a58c4,lVar14,*(undefined4 *)*piVar13);
+                MyAssertHandler(0xffffffff821a5678,0x671,0,0xffffffff82000fd4,0xffffffff821a58d8,
+                                uVar7);
+              }
+              if (((((uint)pfVar19[-2] & 0x7f800000) == 0x7f800000) ||
+                  (((uint)pfVar19[-1] & 0x7f800000) == 0x7f800000)) ||
+                 (((uint)*pfVar19 & 0x7f800000) == 0x7f800000)) {
+                uVar7 = va(0xffffffff821a58c4,lVar14,*(undefined4 *)*piVar13);
+                MyAssertHandler(0xffffffff821a5678,0x672,0,0xffffffff82000fd4,0xffffffff821a5948,
+                                uVar7);
+              }
+            }
+            lVar15 = lVar15 + -1;
+            pfVar11 = pfVar11 + 8;
+            pfVar19 = pfVar19 + 8;
+            uVar12 = uVar12 + 1;
+          } while (lVar15 != 0);
+        }
+        lVar14 = lVar14 + 1;
+        piVar13 = piVar13 + 1;
+      } while ((int)lVar14 < (int)(uint)*(byte *)((int)puVar8 + 9));
+    }
+  }
+  Profile_EndInternal(0);
+  __restgprlr();
+  return;
 }
 
 
 // 0827C1848  XAnim_CalcRotDeltaDuring<unsigned_char>  (xanim/xanim_calc.cpp:1680)
 
-void XAnim_CalcRotDeltaDuring<unsigned_char>(void)
+void XAnim_CalcRotDeltaDuring<unsigned_char>
+               (undefined8 param_1,undefined8 param_2,int param_3,float *param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  short *psVar1;
+  int iVar3;
+  longlong lVar2;
+  double extraout_f1;
+  double dVar4;
+  float local_50 [2];
+  ulonglong local_48;
+  float local_40;
+  float local_3c;
+  int local_38;
+  
+  iVar3 = FUN_82a8cfdc();
+  dVar4 = extraout_f1;
+  if ((param_3 == 0) || (extraout_f1 == 1.0)) {
+    MyAssertHandler(0xffffffff821a5678,0x693,0,0xffffffff82000bdc,0xffffffff821a56c8);
+  }
+  psVar1 = *(short **)(iVar3 + 4);
+  if (psVar1 == (short *)0x0) {
+    *param_4 = 0.0;
+    param_4[1] = 32767.0;
+  }
+  else if (*psVar1 == 0) {
+    *param_4 = (float)(longlong)psVar1[2];
+    param_4[1] = (float)(longlong)psVar1[3];
+  }
+  else {
+    local_40 = (float)dVar4;
+    local_3c = (float)((double)(longlong)param_3 * dVar4);
+    local_38 = (int)((double)(longlong)param_3 * dVar4);
+    local_48 = (ulonglong)local_38;
+    XAnim_GetTimeIndex<unsigned_char>(&local_40,psVar1 + 4,*psVar1,&local_48,local_50);
+    lVar2 = (local_48 >> 0x20 & 0x3fffffff) * 4 + (ulonglong)*(uint *)(psVar1 + 2);
+    Short2LerpAsVec2((double)local_50[0],lVar2,lVar2 + 4);
+  }
+  return;
 }
 
 
 // 0827C1BD0  XAnim_CalcRotDeltaDuring<unsigned_short>  (xanim/xanim_calc.cpp:1680)
 
-void XAnim_CalcRotDeltaDuring<unsigned_short>(void)
+void XAnim_CalcRotDeltaDuring<unsigned_short>
+               (undefined8 param_1,undefined8 param_2,int param_3,float *param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  short *psVar1;
+  int iVar3;
+  longlong lVar2;
+  double extraout_f1;
+  double dVar4;
+  float local_50 [2];
+  ulonglong local_48;
+  float local_40;
+  float local_3c;
+  int local_38;
+  
+  iVar3 = FUN_82a8cfdc();
+  dVar4 = extraout_f1;
+  if ((param_3 == 0) || (extraout_f1 == 1.0)) {
+    MyAssertHandler(0xffffffff821a5678,0x693,0,0xffffffff82000bdc,0xffffffff821a56c8);
+  }
+  psVar1 = *(short **)(iVar3 + 4);
+  if (psVar1 == (short *)0x0) {
+    *param_4 = 0.0;
+    param_4[1] = 32767.0;
+  }
+  else if (*psVar1 == 0) {
+    *param_4 = (float)(longlong)psVar1[2];
+    param_4[1] = (float)(longlong)psVar1[3];
+  }
+  else {
+    local_40 = (float)dVar4;
+    local_3c = (float)((double)(longlong)param_3 * dVar4);
+    local_38 = (int)((double)(longlong)param_3 * dVar4);
+    local_48 = (ulonglong)local_38;
+    XAnim_GetTimeIndex<unsigned_short>(&local_40,psVar1 + 4,*psVar1,&local_48,local_50);
+    lVar2 = (local_48 >> 0x20 & 0x3fffffff) * 4 + (ulonglong)*(uint *)(psVar1 + 2);
+    Short2LerpAsVec2((double)local_50[0],lVar2,lVar2 + 4);
+  }
+  return;
 }
 
 
 // 0827C1F58  XAnim_CalcRotDelta3DDuring<unsigned_char>  (xanim/xanim_calc.cpp:1716)
 
-void XAnim_CalcRotDelta3DDuring<unsigned_char>(void)
+void XAnim_CalcRotDelta3DDuring<unsigned_char>
+               (undefined8 param_1,undefined8 param_2,int param_3,float *param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  short *psVar1;
+  int iVar3;
+  longlong lVar2;
+  double extraout_f1;
+  double dVar4;
+  float local_50 [2];
+  ulonglong local_48;
+  float local_40;
+  float local_3c;
+  int local_38;
+  
+  iVar3 = FUN_82a8cfdc();
+  dVar4 = extraout_f1;
+  if ((param_3 == 0) || (extraout_f1 == 1.0)) {
+    MyAssertHandler(0xffffffff821a5678,0x6b7,0,0xffffffff82000bdc,0xffffffff821a56c8);
+  }
+  psVar1 = *(short **)(iVar3 + 8);
+  if (psVar1 == (short *)0x0) {
+    *param_4 = 0.0;
+    param_4[1] = 0.0;
+    param_4[2] = 0.0;
+    param_4[3] = 32767.0;
+  }
+  else if (*psVar1 == 0) {
+    *param_4 = (float)(longlong)psVar1[2];
+    param_4[1] = (float)(longlong)psVar1[3];
+    param_4[2] = (float)(longlong)psVar1[4];
+    param_4[3] = (float)(longlong)psVar1[5];
+  }
+  else {
+    local_40 = (float)dVar4;
+    local_3c = (float)((double)(longlong)param_3 * dVar4);
+    local_38 = (int)((double)(longlong)param_3 * dVar4);
+    local_48 = (ulonglong)local_38;
+    XAnim_GetTimeIndex<unsigned_char>(&local_40,psVar1 + 4,*psVar1,&local_48,local_50);
+    lVar2 = (local_48 >> 0x20 & 0x1fffffff) * 8 + (ulonglong)*(uint *)(psVar1 + 2);
+    Short4LerpAsVec4((double)local_50[0],lVar2,lVar2 + 8);
+  }
+  return;
+}
+
+
+// 0827C20E8  XAnim_CalcRotDelta3DDuring<unsigned_short>  (xanim/xanim_calc.cpp:1716)
+
+void XAnim_CalcRotDelta3DDuring<unsigned_short>
+               (undefined8 param_1,undefined8 param_2,int param_3,float *param_4)
+
+{
+  short *psVar1;
+  int iVar3;
+  longlong lVar2;
+  double extraout_f1;
+  double dVar4;
+  float local_50 [2];
+  ulonglong local_48;
+  float local_40;
+  float local_3c;
+  int local_38;
+  
+  iVar3 = FUN_82a8cfdc();
+  dVar4 = extraout_f1;
+  if ((param_3 == 0) || (extraout_f1 == 1.0)) {
+    MyAssertHandler(0xffffffff821a5678,0x6b7,0,0xffffffff82000bdc,0xffffffff821a56c8);
+  }
+  psVar1 = *(short **)(iVar3 + 8);
+  if (psVar1 == (short *)0x0) {
+    *param_4 = 0.0;
+    param_4[1] = 0.0;
+    param_4[2] = 0.0;
+    param_4[3] = 32767.0;
+  }
+  else if (*psVar1 == 0) {
+    *param_4 = (float)(longlong)psVar1[2];
+    param_4[1] = (float)(longlong)psVar1[3];
+    param_4[2] = (float)(longlong)psVar1[4];
+    param_4[3] = (float)(longlong)psVar1[5];
+  }
+  else {
+    local_40 = (float)dVar4;
+    local_3c = (float)((double)(longlong)param_3 * dVar4);
+    local_38 = (int)((double)(longlong)param_3 * dVar4);
+    local_48 = (ulonglong)local_38;
+    XAnim_GetTimeIndex<unsigned_short>(&local_40,psVar1 + 4,*psVar1,&local_48,local_50);
+    lVar2 = (local_48 >> 0x20 & 0x1fffffff) * 8 + (ulonglong)*(uint *)(psVar1 + 2);
+    Short4LerpAsVec4((double)local_50[0],lVar2,lVar2 + 8);
+  }
+  return;
+}
+
+
+// 0827C1998  XAnim_CalcPosDeltaDuring<unsigned_char>  (xanim/xanim_calc.cpp:1758)
+
+/* WARNING: Control flow encountered bad instruction data */
+
+void XAnim_CalcPosDeltaDuring<unsigned_char>(undefined8 param_1,undefined8 param_2,int param_3)
+
+{
+  short *psVar1;
+  undefined8 in_r0;
+  undefined4 *puVar2;
+  ulonglong uVar3;
+  double extraout_f1;
+  double dVar4;
+  undefined1 in_vs32 [16];
+  undefined1 auVar5 [16];
+  undefined1 in_vs38 [16];
+  undefined1 in_vs41 [16];
+  undefined1 in_vs42 [16];
+  undefined1 in_vs43 [16];
+  uint local_50 [2];
+  longlong local_48;
+  float local_40;
+  float local_3c;
+  int local_38;
+  
+  puVar2 = (undefined4 *)FUN_82a8cfdc();
+  dVar4 = extraout_f1;
+  if ((param_3 == 0) || (extraout_f1 == 1.0)) {
+    MyAssertHandler(0xffffffff821a5678,0x6e1,0,0xffffffff82000bdc,0xffffffff821a56e8);
+  }
+  psVar1 = (short *)*puVar2;
+  if (psVar1 == (short *)0x0) {
+                    /* WARNING: Bad instruction - Truncating control flow here */
+    halt_baddata();
+  }
+  if (*psVar1 == 0) {
+    altv300_21(in_vs32,in_vs43);
+    altv300_23(in_vs42,in_vs43);
+                    /* WARNING: Bad instruction - Truncating control flow here */
+    halt_baddata();
+  }
+  local_40 = (float)dVar4;
+  local_3c = (float)((double)(longlong)param_3 * dVar4);
+  local_38 = (int)((double)(longlong)param_3 * dVar4);
+  local_48 = (longlong)local_38;
+  XAnim_GetTimeIndex<unsigned_char>(&local_40,psVar1 + 0x10,*psVar1,local_50,&local_48);
+  auVar5 = ZEXT416(0);
+  auVar5 = auVar5 | auVar5 << 0x20 | auVar5 << 0x40 | auVar5 << 0x60;
+  uVar3 = (ulonglong)local_50[0] + 1;
+  if (*(char *)(psVar1 + 1) != '\0') {
+    altv207_13(auVar5,in_vs42);
+    altv207_13(auVar5,in_vs41);
+    altv207_13(in_vs42,in_vs38);
+    altv207_13(in_vs41,in_vs38);
+    loadVectorForShiftLeft
+              (in_r0,(ulonglong)local_50[0] + ((ulonglong)local_50[0] & 0x7fffffff) * 2 +
+                     (ulonglong)*(uint *)(psVar1 + 0xe));
+    loadVectorForShiftLeft
+              (in_r0,uVar3 + (uVar3 & 0x7fffffff) * 2 + (ulonglong)*(uint *)(psVar1 + 0xe));
+                    /* WARNING: Bad instruction - Truncating control flow here */
+    halt_baddata();
+  }
+  altv300_21(auVar5,in_vs42);
+  altv300_21(auVar5,in_vs41);
+  altv300_23(in_vs38,in_vs42);
+  altv300_23(in_vs38,in_vs41);
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
+}
+
+
+// 0827C1D20  XAnim_CalcPosDeltaDuring<unsigned_short>  (xanim/xanim_calc.cpp:1758)
+
+/* WARNING: Control flow encountered bad instruction data */
+
+void XAnim_CalcPosDeltaDuring<unsigned_short>(undefined8 param_1,undefined8 param_2,int param_3)
+
+{
+  short *psVar1;
+  undefined8 in_r0;
+  undefined4 *puVar2;
+  ulonglong uVar3;
+  double extraout_f1;
+  double dVar4;
+  undefined1 in_vs32 [16];
+  undefined1 auVar5 [16];
+  undefined1 in_vs38 [16];
+  undefined1 in_vs41 [16];
+  undefined1 in_vs42 [16];
+  undefined1 in_vs43 [16];
+  uint local_50 [2];
+  longlong local_48;
+  float local_40;
+  float local_3c;
+  int local_38;
+  
+  puVar2 = (undefined4 *)FUN_82a8cfdc();
+  dVar4 = extraout_f1;
+  if ((param_3 == 0) || (extraout_f1 == 1.0)) {
+    MyAssertHandler(0xffffffff821a5678,0x6e1,0,0xffffffff82000bdc,0xffffffff821a56e8);
+  }
+  psVar1 = (short *)*puVar2;
+  if (psVar1 == (short *)0x0) {
+                    /* WARNING: Bad instruction - Truncating control flow here */
+    halt_baddata();
+  }
+  if (*psVar1 == 0) {
+    altv300_21(in_vs32,in_vs43);
+    altv300_23(in_vs42,in_vs43);
+                    /* WARNING: Bad instruction - Truncating control flow here */
+    halt_baddata();
+  }
+  local_40 = (float)dVar4;
+  local_3c = (float)((double)(longlong)param_3 * dVar4);
+  local_38 = (int)((double)(longlong)param_3 * dVar4);
+  local_48 = (longlong)local_38;
+  XAnim_GetTimeIndex<unsigned_short>(&local_40,psVar1 + 0x10,*psVar1,local_50,&local_48);
+  auVar5 = ZEXT416(0);
+  auVar5 = auVar5 | auVar5 << 0x20 | auVar5 << 0x40 | auVar5 << 0x60;
+  uVar3 = (ulonglong)local_50[0] + 1;
+  if (*(char *)(psVar1 + 1) != '\0') {
+    altv207_13(auVar5,in_vs42);
+    altv207_13(auVar5,in_vs41);
+    altv207_13(in_vs42,in_vs38);
+    altv207_13(in_vs41,in_vs38);
+    loadVectorForShiftLeft
+              (in_r0,(ulonglong)local_50[0] + ((ulonglong)local_50[0] & 0x7fffffff) * 2 +
+                     (ulonglong)*(uint *)(psVar1 + 0xe));
+    loadVectorForShiftLeft
+              (in_r0,uVar3 + (uVar3 & 0x7fffffff) * 2 + (ulonglong)*(uint *)(psVar1 + 0xe));
+                    /* WARNING: Bad instruction - Truncating control flow here */
+    halt_baddata();
+  }
+  altv300_21(auVar5,in_vs42);
+  altv300_21(auVar5,in_vs41);
+  altv300_23(in_vs38,in_vs42);
+  altv300_23(in_vs38,in_vs41);
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
+}
+
+
+// 0827C15E0  XAnim_CalcRotDeltaEntire  (xanim/xanim_calc.cpp:1816)
+
+void XAnim_CalcRotDeltaEntire(int param_1,float *param_2)
+
+{
+  ushort *puVar1;
+  
+  puVar1 = *(ushort **)(param_1 + 4);
+  if (puVar1 != (ushort *)0x0) {
+    if (*puVar1 == 0) {
+      puVar1 = puVar1 + 2;
+    }
+    else {
+      puVar1 = (ushort *)((uint)*puVar1 * 4 + *(int *)(puVar1 + 2));
+    }
+    *param_2 = (float)(longlong)(short)*puVar1;
+    param_2[1] = (float)(longlong)(short)puVar1[1];
+    return;
+  }
+  *param_2 = 0.0;
+  param_2[1] = 32767.0;
+  return;
+}
+
+
+// 0827C1668  XAnim_CalcRotDelta3DEntire  (xanim/xanim_calc.cpp:1839)
+
+void XAnim_CalcRotDelta3DEntire(int param_1,float *param_2)
+
+{
+  ushort *puVar1;
+  
+  puVar1 = *(ushort **)(param_1 + 8);
+  if (puVar1 != (ushort *)0x0) {
+    if (*puVar1 == 0) {
+      puVar1 = puVar1 + 2;
+    }
+    else {
+      puVar1 = (ushort *)((uint)*puVar1 * 8 + *(int *)(puVar1 + 2));
+    }
+    *param_2 = (float)(longlong)(short)*puVar1;
+    param_2[1] = (float)(longlong)(short)puVar1[1];
+    param_2[2] = (float)(longlong)(short)puVar1[2];
+    param_2[3] = (float)(longlong)(short)puVar1[3];
+    return;
+  }
+  *param_2 = 0.0;
+  param_2[1] = 0.0;
+  param_2[2] = 0.0;
+  param_2[3] = 32767.0;
+  return;
+}
+
+
+// 0827C1730  XAnim_CalcPosDeltaEntire  (xanim/xanim_calc.cpp:1867)
+
+/* WARNING: Control flow encountered bad instruction data */
+
+void XAnim_CalcPosDeltaEntire(undefined4 *param_1)
+
+{
+  ushort *puVar1;
+  undefined8 in_r0;
+  undefined1 in_vs32 [16];
+  undefined1 auVar2 [16];
+  undefined1 in_vs38 [16];
+  undefined1 in_vs39 [16];
+  undefined1 in_vs41 [16];
+  undefined1 in_vs42 [16];
+  undefined1 in_vs43 [16];
+  
+  puVar1 = (ushort *)*param_1;
+  if (puVar1 == (ushort *)0x0) {
+                    /* WARNING: Bad instruction - Truncating control flow here */
+    halt_baddata();
+  }
+  if ((ulonglong)*puVar1 == 0) {
+    altv300_21(in_vs32,in_vs43);
+    altv300_23(in_vs42,in_vs43);
+                    /* WARNING: Bad instruction - Truncating control flow here */
+    halt_baddata();
+  }
+  auVar2 = ZEXT416(0);
+  auVar2 = auVar2 | auVar2 << 0x20 | auVar2 << 0x40 | auVar2 << 0x60;
+  if (*(char *)(puVar1 + 1) != '\0') {
+    altv207_13(in_vs41,in_vs38);
+    altv207_13(auVar2,in_vs41);
+    loadVectorForShiftLeft(in_r0,(ulonglong)*puVar1 * 3 + (ulonglong)*(uint *)(puVar1 + 0xe));
+    altv207_13(auVar2,in_vs42);
+                    /* WARNING: Bad instruction - Truncating control flow here */
+    halt_baddata();
+  }
+  altv300_23(in_vs39,in_vs41);
+  altv300_21(auVar2,in_vs41);
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
 }
 
 
 // 0827C3D18  XAnim_CalcDeltaForTime  (xanim/xanim_calc.cpp:1916)
 
-void XAnim_CalcDeltaForTime(void)
+void XAnim_CalcDeltaForTime
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  undefined4 uVar1;
+  bool bVar2;
+  int iVar4;
+  undefined8 uVar3;
+  double extraout_f1;
+  double dVar5;
+  double dVar6;
+  
+  iVar4 = FUN_82a8cfd8();
+  dVar5 = 1.0;
+  dVar6 = extraout_f1;
+  if ((extraout_f1 < 0.0) || (1.0 < extraout_f1)) {
+    MyAssertHandler(extraout_f1,0xffffffff821a5678,0x781,0,0xffffffff821a576c,extraout_f1,0,
+                    0x3ff0000000000000);
+  }
+  uVar1 = *(undefined4 *)(iVar4 + 0x54);
+  if ((dVar6 == dVar5) || (bVar2 = false, *(ushort *)(iVar4 + 0xe) == 0)) {
+    bVar2 = true;
+  }
+  if (bVar2) {
+    uVar3 = XAnim_CalcRotDeltaEntire(uVar1,param_3);
+    XAnim_CalcPosDeltaEntire(uVar3,param_4);
+  }
+  else if (*(ushort *)(iVar4 + 0xe) < 0x100) {
+    XAnim_CalcRotDeltaDuring<unsigned_char>();
+    XAnim_CalcPosDeltaDuring<unsigned_char>(dVar6,uVar1);
+  }
+  else {
+    XAnim_CalcRotDeltaDuring<unsigned_short>(dVar6,uVar1);
+    XAnim_CalcPosDeltaDuring<unsigned_short>(dVar6,uVar1);
+  }
+  return;
 }
 
 
 // 0827C3E58  XAnim_CalcDelta3DForTime  (xanim/xanim_calc.cpp:1949)
 
-void XAnim_CalcDelta3DForTime(void)
+void XAnim_CalcDelta3DForTime
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  undefined4 uVar1;
+  bool bVar2;
+  int iVar3;
+  double extraout_f1;
+  double dVar4;
+  double dVar5;
+  
+  iVar3 = FUN_82a8cfd8();
+  dVar4 = 1.0;
+  dVar5 = extraout_f1;
+  if ((extraout_f1 < 0.0) || (1.0 < extraout_f1)) {
+    MyAssertHandler(extraout_f1,0xffffffff821a5678,0x7a2,0,0xffffffff821a576c,extraout_f1,0,
+                    0x3ff0000000000000);
+  }
+  uVar1 = *(undefined4 *)(iVar3 + 0x54);
+  if ((dVar5 == dVar4) || (bVar2 = false, *(ushort *)(iVar3 + 0xe) == 0)) {
+    bVar2 = true;
+  }
+  if (bVar2) {
+    XAnim_CalcRotDelta3DEntire(uVar1,param_3);
+    XAnim_CalcPosDeltaEntire(uVar1,param_4);
+  }
+  else if (*(ushort *)(iVar3 + 0xe) < 0x100) {
+    XAnim_CalcRotDelta3DDuring<unsigned_char>();
+    XAnim_CalcPosDeltaDuring<unsigned_char>(dVar5,uVar1);
+  }
+  else {
+    XAnim_CalcRotDelta3DDuring<unsigned_short>(dVar5,uVar1);
+    XAnim_CalcPosDeltaDuring<unsigned_short>(dVar5,uVar1);
+  }
+  return;
 }
 

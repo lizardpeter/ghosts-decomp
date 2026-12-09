@@ -333,7 +333,134 @@ LAB_8296a790:
 ; 08296A7A8  XAnimReadSimpleAnimTree  (xanim/xanim_readwrite.cpp:109)
   08296A7A8  7D8802A6             mfspr r12,LR
   08296A7AC  48313D7D             bl 0x82c7e528
+  08296A7B0  9421FF80             stwu r1,-0x80(r1)
+  08296A7B4  3D608221             lis r11,-0x7ddf
+  08296A7B8  3D408200             lis r10,-0x7e00
+  08296A7BC  7C7F1B78             or r31,r3,r3
+  08296A7C0  7C9C2378             or r28,r4,r4
+  08296A7C4  2B030000             cmplwi cr6,r3,0x0
+  08296A7C8  3BCBEE68             subi r30,r11,0x1198
+  08296A7CC  3BAA0C0C             addi r29,r10,0xc0c
+  08296A7D0  409A0020             bne cr6,0x8296a7f0
+  08296A7D4  3D608200             lis r11,-0x7e00
+  08296A7D8  7FA6EB78             or r6,r29,r29
+  08296A7DC  38EB2E30             addi r7,r11,0x2e30
+  08296A7E0  7FC3F378             or r3,r30,r30
+  08296A7E4  38A00000             li r5,0x0
+  08296A7E8  38800071             li r4,0x71
+  08296A7EC  4BF83375             bl 0x828edb60
+LAB_8296a7f0:
+  08296A7F0  2B1C0000             cmplwi cr6,r28,0x0
+  08296A7F4  409A0020             bne cr6,0x8296a814
+  08296A7F8  3D608200             lis r11,-0x7e00
+  08296A7FC  7FA6EB78             or r6,r29,r29
+  08296A800  38EB11A8             addi r7,r11,0x11a8
+  08296A804  7FC3F378             or r3,r30,r30
+  08296A808  38A00000             li r5,0x0
+  08296A80C  38800072             li r4,0x72
+  08296A810  4BF83351             bl 0x828edb60
+LAB_8296a814:
+  08296A814  7F83E378             or r3,r28,r28
+  08296A818  4BFCA821             bl 0x82935038
+  08296A81C  4BFE8B4D             bl 0x82953368
+  08296A820  7C641B78             or r4,r3,r3
+  08296A824  7FE3FB78             or r3,r31,r31
+  08296A828  4BFDF339             bl 0x82949b60
+  08296A82C  38210080             addi r1,r1,0x80
+  08296A830  48313D48             b 0x82c7e578
 
 ; 08296A838  XAnimWriteSimpleAnimTree  (xanim/xanim_readwrite.cpp:125)
   08296A838  7D8802A6             mfspr r12,LR
   08296A83C  48313CED             bl 0x82c7e528
+  08296A840  9421FF80             stwu r1,-0x80(r1)
+  08296A844  3D608221             lis r11,-0x7ddf
+  08296A848  3D408200             lis r10,-0x7e00
+  08296A84C  7C7D1B78             or r29,r3,r3
+  08296A850  7C9C2378             or r28,r4,r4
+  08296A854  2B030000             cmplwi cr6,r3,0x0
+  08296A858  3BEBEE68             subi r31,r11,0x1198
+  08296A85C  3BCA0C0C             addi r30,r10,0xc0c
+  08296A860  409A0020             bne cr6,0x8296a880
+  08296A864  3D608200             lis r11,-0x7e00
+  08296A868  7FC6F378             or r6,r30,r30
+  08296A86C  38EB2E30             addi r7,r11,0x2e30
+  08296A870  7FE3FB78             or r3,r31,r31
+  08296A874  38A00000             li r5,0x0
+  08296A878  38800081             li r4,0x81
+  08296A87C  4BF832E5             bl 0x828edb60
+LAB_8296a880:
+  08296A880  2B1C0000             cmplwi cr6,r28,0x0
+  08296A884  409A0020             bne cr6,0x8296a8a4
+  08296A888  3D608200             lis r11,-0x7e00
+  08296A88C  7FC6F378             or r6,r30,r30
+  08296A890  38EB11A8             addi r7,r11,0x11a8
+  08296A894  7FE3FB78             or r3,r31,r31
+  08296A898  38A00000             li r5,0x0
+  08296A89C  38800082             li r4,0x82
+  08296A8A0  4BF832C1             bl 0x828edb60
+LAB_8296a8a4:
+  08296A8A4  83BD0000             lwz r29,0x0(r29)
+  08296A8A8  2B1D0000             cmplwi cr6,r29,0x0
+  08296A8AC  409A0020             bne cr6,0x8296a8cc
+  08296A8B0  3D608206             lis r11,-0x7dfa
+  08296A8B4  7FC6F378             or r6,r30,r30
+  08296A8B8  38EB9D5C             subi r7,r11,0x62a4
+  08296A8BC  7FE3FB78             or r3,r31,r31
+  08296A8C0  38A00000             li r5,0x0
+  08296A8C4  38800085             li r4,0x85
+  08296A8C8  4BF83299             bl 0x828edb60
+LAB_8296a8cc:
+  08296A8CC  817D0000             lwz r11,0x0(r29)
+  08296A8D0  2B0B0000             cmplwi cr6,r11,0x0
+  08296A8D4  409A0020             bne cr6,0x8296a8f4
+  08296A8D8  3D608221             lis r11,-0x7ddf
+  08296A8DC  7FC6F378             or r6,r30,r30
+  08296A8E0  38EBB67C             subi r7,r11,0x4984
+  08296A8E4  7FE3FB78             or r3,r31,r31
+  08296A8E8  38A00000             li r5,0x0
+  08296A8EC  38800087             li r4,0x87
+  08296A8F0  4BF83271             bl 0x828edb60
+LAB_8296a8f4:
+  08296A8F4  817D0000             lwz r11,0x0(r29)
+  08296A8F8  814B0000             lwz r10,0x0(r11)
+  08296A8FC  2B0A0002             cmplwi cr6,r10,0x2
+  08296A900  419A0020             beq cr6,0x8296a920
+  08296A904  3D608221             lis r11,-0x7ddf
+  08296A908  7FC6F378             or r6,r30,r30
+  08296A90C  38EBEEE8             subi r7,r11,0x1118
+  08296A910  7FE3FB78             or r3,r31,r31
+  08296A914  38A00000             li r5,0x0
+  08296A918  38800088             li r4,0x88
+  08296A91C  4BF83245             bl 0x828edb60
+LAB_8296a920:
+  08296A920  817D0000             lwz r11,0x0(r29)
+  08296A924  A14B000C             lhz r10,0xc(r11)
+  08296A928  2B0A0001             cmplwi cr6,r10,0x1
+  08296A92C  419A0020             beq cr6,0x8296a94c
+  08296A930  3D608221             lis r11,-0x7ddf
+  08296A934  7FC6F378             or r6,r30,r30
+  08296A938  38EBC66C             subi r7,r11,0x3994
+  08296A93C  7FE3FB78             or r3,r31,r31
+  08296A940  38A00000             li r5,0x0
+  08296A944  38800089             li r4,0x89
+  08296A948  4BF83219             bl 0x828edb60
+LAB_8296a94c:
+  08296A94C  817D0000             lwz r11,0x0(r29)
+  08296A950  A14B0014             lhz r10,0x14(r11)
+  08296A954  2B0A0000             cmplwi cr6,r10,0x0
+  08296A958  419A0020             beq cr6,0x8296a978
+  08296A95C  3D608221             lis r11,-0x7ddf
+  08296A960  7FC6F378             or r6,r30,r30
+  08296A964  38EBEEC0             subi r7,r11,0x1140
+  08296A968  7FE3FB78             or r3,r31,r31
+  08296A96C  38A00000             li r5,0x0
+  08296A970  3880008A             li r4,0x8a
+  08296A974  4BF831ED             bl 0x828edb60
+LAB_8296a978:
+  08296A978  817D0000             lwz r11,0x0(r29)
+  08296A97C  7F83E378             or r3,r28,r28
+  08296A980  814B0018             lwz r10,0x18(r11)
+  08296A984  808A0000             lwz r4,0x0(r10)
+  08296A988  4BFCA531             bl 0x82934eb8
+  08296A98C  38210080             addi r1,r1,0x80
+  08296A990  48313BE8             b 0x82c7e578

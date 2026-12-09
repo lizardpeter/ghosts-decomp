@@ -11,11 +11,53 @@ void TRACK_g_svcmds(void)
 
 // 08271D378  StringToFilter  (game/g_svcmds.cpp:73)
 
-void StringToFilter(void)
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
+
+undefined8 StringToFilter(undefined8 param_1,undefined4 *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int iVar1;
+  char *pcVar2;
+  uint uVar3;
+  int iVar4;
+  char cVar5;
+  int iVar6;
+  undefined4 local_c0;
+  undefined4 local_bc [3];
+  char acStack_b0 [176];
+  
+  pcVar2 = (char *)FUN_82c7e524();
+  iVar6 = 0;
+  local_bc[0] = 0;
+  local_c0 = 0;
+  do {
+    cVar5 = *pcVar2;
+    if ((cVar5 < '0') || ('9' < cVar5)) {
+      Com_Printf(0xf,0xffffffff820d2368,pcVar2);
+      return 0;
+    }
+    iVar4 = 0;
+    iVar1 = -(int)pcVar2;
+    do {
+      if ('9' < cVar5) break;
+      acStack_b0[(int)(pcVar2 + iVar1)] = cVar5;
+      iVar4 = iVar4 + 1;
+      pcVar2 = pcVar2 + 1;
+      cVar5 = *pcVar2;
+    } while ('/' < cVar5);
+    acStack_b0[iVar4] = '\0';
+    uVar3 = atoi(acStack_b0);
+    *(char *)((int)local_bc + iVar6 + -4) = (char)uVar3;
+    if ((uVar3 & 0xff) != 0) {
+      *(undefined1 *)((int)local_bc + iVar6) = 0xff;
+    }
+    if (*pcVar2 == '\0') break;
+    iVar6 = iVar6 + 1;
+    pcVar2 = pcVar2 + 1;
+  } while (iVar6 < 4);
+  *param_2 = local_bc[0];
+  param_2[1] = local_c0;
+  return 1;
 }
 
 
@@ -24,8 +66,47 @@ void StringToFilter(void)
 void UpdateIPBans(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  char cVar1;
+  int iVar2;
+  int iVar3;
+  char *pcVar4;
+  int iVar5;
+  int *piVar6;
+  undefined1 local_440;
+  undefined1 uStack_43f;
+  undefined1 uStack_43e;
+  undefined1 uStack_43d;
+  char local_430 [1072];
+  
   FUN_82c7e528();
+  iVar5 = 0;
+  local_430[0] = '\0';
+  if (0 < DAT_83b72f84) {
+    piVar6 = &DAT_83b72f8c;
+    iVar3 = DAT_83b72f84;
+    do {
+      iVar2 = *piVar6;
+      if (iVar2 != -1) {
+        pcVar4 = local_430;
+        do {
+          cVar1 = *pcVar4;
+          pcVar4 = pcVar4 + 1;
+        } while (cVar1 != '\0');
+        uStack_43f = (undefined1)((uint)iVar2 >> 0x10);
+        local_440 = (undefined1)((uint)iVar2 >> 0x18);
+        uStack_43d = (undefined1)iVar2;
+        uStack_43e = (undefined1)((uint)iVar2 >> 8);
+        Com_sprintf(local_430 + (int)(pcVar4 + (-1 - (int)local_430)),
+                    0x400 - (int)(pcVar4 + (-1 - (int)local_430)),0xffffffff820d2390,local_440,
+                    uStack_43f,uStack_43e,uStack_43d);
+        iVar3 = DAT_83b72f84;
+      }
+      iVar5 = iVar5 + 1;
+      piVar6 = piVar6 + 2;
+    } while (iVar5 < iVar3);
+  }
+  Dvar_SetString(DAT_8394c428,local_430);
+  return;
 }
 
 
@@ -141,7 +222,6 @@ void Svcmd_AddIP_f(void)
   undefined1 auStack_410 [1024];
   
   if (7 < DAT_83ba8a68) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820be228,0xd6,0,0xffffffff820be280,DAT_83ba8a68,8);
   }
   if (*(int *)(&DAT_83ba8aac + DAT_83ba8a68 * 4) < 2) {
@@ -166,7 +246,6 @@ void Svcmd_RemoveIP_f(void)
   undefined1 auStack_410 [1024];
   
   if (7 < DAT_83ba8a68) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820be228,0xd6,0,0xffffffff820be280,DAT_83ba8a68,8);
   }
   if (*(int *)(&DAT_83ba8aac + DAT_83ba8a68 * 4) < 2) {

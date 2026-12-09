@@ -23,6 +23,19 @@ LAB_822b8834:
 LAB_822b8858:
   0822B8858  486F75C8             b 0x829afe20
 
+; 0822B8860  R_ProfSetMarker  (gfx_d3d/r_profile.cpp:28)
+  0822B8860  3D60845A             lis r11,-0x7ba6
+  0822B8864  394BC180             subi r10,r11,0x3e80
+  0822B8868  816A0008             lwz r11,0x8(r10)
+  0822B886C  7F035840             cmplw cr6,r3,r11
+  0822B8870  409A000C             bne cr6,0x822b887c
+  0822B8874  3860FFFF             li r3,-0x1
+  0822B8878  4873BAE8             b 0x829f4360
+LAB_822b887c:
+  0822B887C  7C852378             or r5,r4,r4
+  0822B8880  3880FFFF             li r4,-0x1
+  0822B8884  4BFFFF4C             b 0x822b87d0
+
 ; 0822B8788  D3DDevice::PixBeginNamedEvent  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/xb2sdk/include/xbox/d3d9.h:4054)
   0822B8788  7D8802A6             mfspr r12,LR
   0822B878C  9181FFF8             stw r12,-0x8(r1)

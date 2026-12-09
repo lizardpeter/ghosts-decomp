@@ -22,7 +22,6 @@ void bdQueue<bdReference<bdDataChunk>_>__dequeue(undefined4 *param_1)
   undefined4 local_20 [4];
   
   if (param_1[2] == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff822b8ec0,0x14,0,0xffffffff82001044,0xffffffff822b8e80,
                     0xffffffff822b8f24);
   }
@@ -45,11 +44,20 @@ void bdUnreliableSendWindow___bdUnreliableSendWindow(undefined4 *param_1)
 
 // 082CA2308  bdUnreliableSendWindow::add  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdWindow/bdUnreliableSendWindow.cpp:24)
 
-void bdUnreliableSendWindow__add(void)
+void bdUnreliableSendWindow__add(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  
+  iVar1 = FUN_82c7e52c();
+  if (*(int *)param_2 == 0) {
+    MyAssertHandler(0xffffffff822bf8e0,0x19,0,0xffffffff82001044,0xffffffff822bf494,
+                    0xffffffff822bf8c4);
+  }
+  bdLinkedList<bdReference<bdDataChunk>_>__insertAfter
+            (iVar1 + 8,*(undefined4 *)(iVar1 + 0xc),param_2);
+  bdReference<bdDataChunk>___bdReference<bdDataChunk>(param_2);
+  return;
 }
 
 
@@ -59,7 +67,6 @@ void bdQueue<bdReference<bdDataChunk>_>__peek(int param_1)
 
 {
   if (*(int *)(param_1 + 8) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff822b8ec0,0x1b,0,0xffffffff82001044,0xffffffff822b8e80,
                     0xffffffff822b8e90);
   }
@@ -70,32 +77,39 @@ void bdQueue<bdReference<bdDataChunk>_>__peek(int param_1)
 
 // 082CA20D8  bdUnreliableSendWindow::getDataToSend  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdWindow/bdUnreliableSendWindow.cpp:30)
 
-/* WARNING: Removing unreachable block (ram,0x82ca2170) */
 /* WARNING: Removing unreachable block (ram,0x82ca2188) */
 /* WARNING: Removing unreachable block (ram,0x82ca218c) */
 /* WARNING: Removing unreachable block (ram,0x82ca219c) */
 /* WARNING: Removing unreachable block (ram,0x82ca21a0) */
-/* WARNING: Removing unreachable block (ram,0x82ca21a8) */
-/* WARNING: Removing unreachable block (ram,0x82ca21bc) */
-/* WARNING: Removing unreachable block (ram,0x82ca21d0) */
 
-void bdUnreliableSendWindow__getDataToSend(void)
+void bdUnreliableSendWindow__getDataToSend(undefined8 param_1,undefined8 param_2)
 
 {
   int iVar2;
   undefined8 uVar1;
-  undefined1 local_60 [96];
+  char cVar3;
+  undefined1 local_60 [4];
+  undefined1 local_5c [92];
   
   iVar2 = FUN_82c7e514();
-  if (*(int *)(iVar2 + 0x10) == 0) {
-    bdReference<bdDataChunk>___bdReference<bdDataChunk>(local_60);
-    return;
+  if (*(int *)(iVar2 + 0x10) != 0) {
+    cVar3 = '\x01';
+    do {
+      if (cVar3 == '\0') break;
+      uVar1 = bdQueue<bdReference<bdDataChunk>_>__peek(iVar2 + 8);
+      bdReference<bdDataChunk>__operator_(local_60,uVar1);
+      MyAssertHandler(0xffffffff822bf8e0,0x25,0,0xffffffff82001044,0xffffffff822bf494,
+                      0xffffffff822bf8c4);
+      bdDataChunk__setSequenceNumber(0,*(undefined2 *)(iVar2 + 4));
+      cVar3 = bdPacket__addChunk(param_2,local_5c);
+      if (cVar3 != '\0') {
+        *(short *)(iVar2 + 4) = *(short *)(iVar2 + 4) + 1;
+        bdQueue<bdReference<bdDataChunk>_>__dequeue(iVar2 + 8);
+      }
+    } while (*(int *)(iVar2 + 0x10) != 0);
   }
-  uVar1 = bdQueue<bdReference<bdDataChunk>_>__peek(iVar2 + 8);
-  bdReference<bdDataChunk>__operator_(local_60,uVar1);
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff822bf8e0,0x25,0,0xffffffff82001044,0xffffffff822bf494,0xffffffff822bf8c4
-                 );
+  bdReference<bdDataChunk>___bdReference<bdDataChunk>(local_60);
+  return;
 }
 
 
@@ -104,8 +118,24 @@ void bdUnreliableSendWindow__getDataToSend(void)
 void bdLinkedList<bdReference<bdDataChunk>_>__clear(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  int iVar2;
+  int *piVar3;
+  
+  piVar3 = (int *)FUN_82c7e52c();
+  while( true ) {
+    if (*piVar3 == 0) break;
+    iVar1 = *piVar3;
+    iVar2 = *(int *)(iVar1 + 4);
+    if (iVar1 != 0) {
+      bdReference<bdDataChunk>___bdReference<bdDataChunk>(iVar1);
+      bdMemory__deallocate(iVar1);
+    }
+    *piVar3 = iVar2;
+  }
+  piVar3[1] = 0;
+  piVar3[2] = 0;
+  return;
 }
 
 
@@ -130,7 +160,6 @@ int bdLinkedList<bdReference<bdDataChunk>_>__getHead(int *param_1)
 
 {
   if (*param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff822b5dd0,0x37,0,0xffffffff82001044,0xffffffff822b5d88,
                     0xffffffff822b5d98);
   }
@@ -170,11 +199,70 @@ void bdLinkedList<bdReference<bdDataChunk>_>__removeAt(int *param_1,int *param_2
 
 // 082CA1F30  bdLinkedList<bdReference<bdDataChunk>_>::insertAfter  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdlinkedlist.inl:346)
 
-void bdLinkedList<bdReference<bdDataChunk>_>__insertAfter(void)
+void bdLinkedList<bdReference<bdDataChunk>_>__insertAfter
+               (undefined8 param_1,ulonglong param_2,uint *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  uint uVar1;
+  uint uVar2;
+  bool bVar3;
+  undefined4 *puVar4;
+  uint *puVar5;
+  longlong lVar6;
+  uint *puVar7;
+  char in_RESERVE;
+  
+  puVar4 = (undefined4 *)FUN_82c7e52c();
+  puVar5 = (uint *)bdMemory__allocate(0xc);
+  if (puVar5 == (uint *)0x0) {
+    puVar5 = (uint *)0x0;
+  }
+  else {
+    uVar1 = *param_3;
+    *puVar5 = uVar1;
+    if ((ulonglong)uVar1 != 0) {
+      lVar6 = (ulonglong)uVar1 + 4;
+      bVar3 = false;
+      do {
+        puVar7 = (uint *)lVar6;
+        if (in_RESERVE != '\0') {
+          uVar1 = storeWordConditionalIndexed((ulonglong)*puVar7 + 1,0,lVar6);
+          *puVar7 = uVar1;
+          bVar3 = true;
+        }
+      } while (!bVar3);
+    }
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    puVar5[1] = 0;
+    puVar5[2] = puVar4[1];
+    if (puVar4[1] == 0) {
+      *puVar4 = puVar5;
+    }
+    else {
+      *(uint **)(puVar4[1] + 4) = puVar5;
+    }
+    puVar4[1] = puVar5;
+  }
+  else {
+    uVar2 = (uint)param_2;
+    uVar1 = *(uint *)(uVar2 + 4);
+    puVar5[2] = uVar2;
+    puVar5[1] = uVar1;
+    if (*(int *)(uVar2 + 4) == 0) {
+      if ((param_2 & 0xffffffff) != (ulonglong)(uint)puVar4[1]) {
+        MyAssertHandler(0xffffffff822b5dd0,0x16b,0,0xffffffff82001044,0xffffffff822b5e38,
+                        0xffffffff822b5e48);
+      }
+      puVar4[1] = puVar5;
+    }
+    else {
+      *(uint **)(*(int *)(uVar2 + 4) + 8) = puVar5;
+    }
+    *(uint **)(uVar2 + 4) = puVar5;
+  }
+  puVar4[2] = puVar4[2] + 1;
+  return;
 }
 
 

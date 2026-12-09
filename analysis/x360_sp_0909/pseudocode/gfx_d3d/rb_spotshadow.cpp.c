@@ -39,7 +39,6 @@ void R_DrawSpotShadowMapCallback(undefined8 param_1,undefined8 param_2)
   if (iVar5 == DAT_8459c188) {
     R_GPU_BeginTimer(uVar7 + 4);
     if (iVar5 != DAT_8459c188) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82208718,300,0,0xffffffff82000bdc,0xffffffff821e65d0);
     }
     R_ClearScreen(0,iStack0000001c,0xb0,0xffffffff821ff428);
@@ -48,7 +47,6 @@ void R_DrawSpotShadowMapCallback(undefined8 param_1,undefined8 param_2)
   }
   iStack00000018 = (int)((ulonglong)param_2 >> 0x20);
   if (*(int *)(iStack00000018 + 0x1b14) != 0x29) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821e4d80,0x597,0,0xffffffff82000bdc,0xffffffff821e5064);
   }
   *(uint *)(iStack00000018 + 0x1b14) = uVar1 + 0x16;
@@ -67,12 +65,39 @@ void R_DrawSpotShadowMapCallback(undefined8 param_1,undefined8 param_2)
 
 // 0829618D8  R_DrawSpotShadowMap  (gfx_d3d/rb_spotshadow.cpp:405)
 
-void R_DrawSpotShadowMap(void)
+void R_DrawSpotShadowMap(undefined8 param_1,undefined4 param_2,longlong param_3,undefined8 param_4)
 
 {
-  FUN_82a8cfcc();
-                    /* WARNING: Subroutine does not return */
+  uint uVar1;
+  int iVar2;
+  int iVar3;
+  longlong lVar4;
+  undefined4 local_1b80;
+  int local_1b7c;
+  undefined4 local_1b78;
+  uint local_1b74;
+  undefined1 auStack_1b70 [6804];
+  undefined1 local_dc;
+  undefined4 local_50;
+  
+  iVar3 = FUN_82a8cfcc();
   Sys_ProfBeginNamedEvent(0xffffffffffffffff,0xffffffff8220878c);
+  R_InitCmdBufSourceState(auStack_1b70,iVar3 + 0x350,0);
+  local_dc = 2;
+  uVar1 = *(uint *)(iVar3 + 0xc84);
+  lVar4 = param_3 * 0x1d0 + (ulonglong)uVar1;
+  iVar2 = (int)lVar4;
+  R_SetRenderTargetSize(auStack_1b70,*(undefined4 *)(iVar2 + 0x2a18));
+  R_SetViewportValues(auStack_1b70,0,0,*(undefined4 *)(iVar2 + 0x28b8),
+                      *(undefined4 *)(iVar2 + 0x28bc));
+  local_1b80 = (undefined4)param_3;
+  local_50 = 7;
+  local_1b7c = iVar2 + 0x2860;
+  local_1b78 = param_2;
+  local_1b74 = uVar1;
+  R_DrawCall(0xffffffff82961740,&local_1b80,auStack_1b70,iVar3 + 0x180,lVar4 + 0x28c0,param_4);
+  Sys_ProfEndNamedEvent();
+  return;
 }
 
 
@@ -91,11 +116,29 @@ void RB_SpotShadowMap(undefined8 param_1,longlong param_2,longlong param_3)
 
 // 0829619F0  RB_SpotShadowMaps  (gfx_d3d/rb_spotshadow.cpp:652)
 
-void RB_SpotShadowMaps(void)
+void RB_SpotShadowMaps(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int iVar1;
+  longlong lVar2;
+  ulonglong uVar3;
+  undefined1 auStack_40 [64];
+  
+  iVar1 = FUN_82a8cfd8();
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff82208718,0x28f,0,0xffffffff82000bdc,0xffffffff82007e24);
+  }
+  uVar3 = 0;
+  if (*(int *)(iVar1 + 0x2850) != 0) {
+    lVar2 = param_2 + 0x39b8;
+    do {
+      R_InitDrawCallOutput(iVar1,auStack_40);
+      R_DrawSpotShadowMap(param_2,lVar2,uVar3,auStack_40);
+      uVar3 = uVar3 + 1;
+      lVar2 = lVar2 + 0x1f8;
+    } while ((uVar3 & 0xffffffff) < (ulonglong)*(uint *)(iVar1 + 0x2850));
+  }
+  return;
 }
 
 

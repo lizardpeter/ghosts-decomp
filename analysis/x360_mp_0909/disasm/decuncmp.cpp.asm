@@ -3,6 +3,108 @@
 ; 082BE3F68  XCOMPRESS::decode_uncompressed_block  (<external>/xenon/xdknov12/core/private/flash/corelibs/compression/codec/lzx/decoder/decuncmp.cpp:11)
   082BE3F68  7D8802A6             mfspr r12,LR
   082BE3F6C  4809A59D             bl 0x82c7e508
+  082BE3F70  9421FF40             stwu r1,-0xc0(r1)
+  082BE3F74  83C32B04             lwz r30,0x2b04(r3)
+  082BE3F78  7C791B78             or r25,r3,r3
+  082BE3F7C  81632B08             lwz r11,0x2b08(r3)
+  082BE3F80  7C9B2378             or r27,r4,r4
+  082BE3F84  83030000             lwz r24,0x0(r3)
+  082BE3F88  3AA32B04             addi r21,r3,0x2b04
+  082BE3F8C  7D7E5850             subf r11,r30,r11
+  082BE3F90  82830004             lwz r20,0x4(r3)
+  082BE3F94  7EC42A14             add r22,r4,r5
+  082BE3F98  7F055800             cmpw cr6,r5,r11
+  082BE3F9C  41980008             blt cr6,0x82be3fa4
+  082BE3FA0  7D655B78             or r5,r11,r11
+LAB_82be3fa4:
+  082BE3FA4  7FB8DA14             add r29,r24,r27
+  082BE3FA8  39000010             li r8,0x10
+  082BE3FAC  7EF6C214             add r23,r22,r24
+  082BE3FB0  7F5D2A14             add r26,r29,r5
+  082BE3FB4  7FBFEB78             or r31,r29,r29
+  082BE3FB8  7F1DF040             cmplw cr6,r29,r30
+  082BE3FBC  41980028             blt cr6,0x82be3fe4
+  082BE3FC0  397E0040             addi r11,r30,0x40
+  082BE3FC4  7F1D5840             cmplw cr6,r29,r11
+  082BE3FC8  4098001C             bge cr6,0x82be3fe4
+  082BE3FCC  397E0010             addi r11,r30,0x10
+  082BE3FD0  7F1D5840             cmplw cr6,r29,r11
+  082BE3FD4  419800EC             blt cr6,0x82be40c0
+  082BE3FD8  54AB0036             rlwinm r11,r5,0x0,0x0,0x1b
+  082BE3FDC  7CEBEA14             add r7,r11,r29
+  082BE3FE0  480000A4             b 0x82be4084
+LAB_82be3fe4:
+  082BE3FE4  54AB0032             rlwinm r11,r5,0x0,0x0,0x19
+  082BE3FE8  54AA0036             rlwinm r10,r5,0x0,0x0,0x1b
+  082BE3FEC  7D6BEA14             add r11,r11,r29
+  082BE3FF0  7CEAEA14             add r7,r10,r29
+  082BE3FF4  7F1D5840             cmplw cr6,r29,r11
+  082BE3FF8  4098008C             bge cr6,0x82be4084
+  082BE3FFC  7D7D5850             subf r11,r29,r11
+  082BE4000  39400020             li r10,0x20
+  082BE4004  396BFFFF             subi r11,r11,0x1
+  082BE4008  39200040             li r9,0x40
+  082BE400C  556BD1BE             rlwinm r11,r11,0x1a,0x6,0x1f
+  082BE4010  396B0001             addi r11,r11,0x1
+  082BE4014  7D6903A6             mtspr CTR,r11
+  082BE4018  39600030             li r11,0x30
+  082BE401C  38C00080             li r6,0x80
+  082BE4020  7C06F22C             dcbt r6,r30
+  082BE4024  7C06FA2C             dcbt r6,r31
+  082BE4028  13C8F447             vcmpneh. v30,v8,v30
+  082BE402C  13E0F407             vcmpneb. v31,v0,v30
+LAB_82be4084:
+  082BE4084  7F1F3840             cmplw cr6,r31,r7
+  082BE4088  40980038             bge cr6,0x82be40c0
+  082BE408C  7D7F3850             subf r11,r31,r7
+  082BE4090  396BFFFF             subi r11,r11,0x1
+  082BE4094  556BE13E             rlwinm r11,r11,0x1c,0x4,0x1f
+  082BE4098  396B0001             addi r11,r11,0x1
+  082BE409C  7D6903A6             mtspr CTR,r11
+  082BE40A0  13E0F407             vcmpneb. v31,v0,v30
+  082BE40A4  13C8F447             vcmpneh. v30,v8,v30
+  082BE40A8  3BDE0010             addi r30,r30,0x10
+LAB_82be40c0:
+  082BE40C0  7F1FD040             cmplw cr6,r31,r26
+  082BE40C4  40980020             bge cr6,0x82be40e4
+  082BE40C8  7F9FD050             subf r28,r31,r26
+  082BE40CC  7FC4F378             or r4,r30,r30
+  082BE40D0  7F85E378             or r5,r28,r28
+  082BE40D4  7FE3FB78             or r3,r31,r31
+  082BE40D8  4809AF01             bl 0x82c7efd8
+  082BE40DC  7FDCF214             add r30,r28,r30
+  082BE40E0  7FFCFA14             add r31,r28,r31
+LAB_82be40e4:
+  082BE40E4  7D7DF850             subf r11,r29,r31
+  082BE40E8  7F1AB840             cmplw cr6,r26,r23
+  082BE40EC  7FEBDA14             add r31,r11,r27
+  082BE40F0  419A000C             beq cr6,0x82be40fc
+  082BE40F4  3860FFFF             li r3,-0x1
+  082BE40F8  4800004C             b 0x82be4144
+LAB_82be40fc:
+  082BE40FC  93D50000             stw r30,0x0(r21)
+  082BE4100  2F160101             cmpwi cr6,r22,0x101
+  082BE4104  39600101             li r11,0x101
+  082BE4108  41990008             bgt cr6,0x82be4110
+  082BE410C  7ECBB378             or r11,r22,r22
+LAB_82be4110:
+  082BE4110  7D5BA214             add r10,r27,r20
+  082BE4114  7D7B5850             subf r11,r27,r11
+  082BE4118  7C6AC214             add r3,r10,r24
+  082BE411C  7D6B1A14             add r11,r11,r3
+  082BE4120  7F035840             cmplw cr6,r3,r11
+  082BE4124  40980010             bge cr6,0x82be4134
+  082BE4128  7C941850             subf r4,r20,r3
+  082BE412C  7CA35850             subf r5,r3,r11
+  082BE4130  4809AEA9             bl 0x82c7efd8
+LAB_82be4134:
+  082BE4134  81790008             lwz r11,0x8(r25)
+  082BE4138  7C76F850             subf r3,r22,r31
+  082BE413C  7D6BF838             and r11,r11,r31
+  082BE4140  91792EB8             stw r11,0x2eb8(r25)
+LAB_82be4144:
+  082BE4144  382100C0             addi r1,r1,0xc0
+  082BE4148  4809A410             b 0x82c7e558
 
 ; 082BE4150  XCOMPRESS::handle_beginning_of_uncompressed_block  (<external>/xenon/xdknov12/core/private/flash/corelibs/compression/codec/lzx/decoder/decuncmp.cpp:202)
   082BE4150  81632B04             lwz r11,0x2b04(r3)

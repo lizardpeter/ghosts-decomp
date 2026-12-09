@@ -146,11 +146,58 @@ void vpx_codec_encode(int param_1,int param_2,undefined8 param_3,int param_4)
 
 // 082B72880  vpx_codec_get_cx_data  (WebM_atvi_opt/vpx/vpx/src/vpx_encoder.c:150)
 
-void vpx_codec_get_cx_data(void)
+int * vpx_codec_get_cx_data(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int iVar1;
+  void *pvVar2;
+  int iVar3;
+  int *_Src;
+  int *_Dst;
+  
+  iVar3 = FUN_82c7e524();
+  _Src = (int *)0x0;
+  if (iVar3 != 0) {
+    if ((param_2 & 0xffffffff) == 0) {
+      *(undefined4 *)(iVar3 + 8) = 8;
+    }
+    else {
+      iVar1 = *(int *)(iVar3 + 4);
+      if ((iVar1 == 0) || (*(int *)(iVar3 + 0x18) == 0)) {
+        *(undefined4 *)(iVar3 + 8) = 1;
+      }
+      else if ((*(uint *)(iVar1 + 8) & 2) == 0) {
+        *(undefined4 *)(iVar3 + 8) = 4;
+      }
+      else {
+        _Src = (int *)(**(code **)(iVar1 + 0x38))(*(undefined4 *)(*(int *)(iVar3 + 0x18) + 8));
+        if ((_Src != (int *)0x0) && (*_Src == 0)) {
+          iVar1 = *(int *)(iVar3 + 0x18);
+          pvVar2 = *(void **)(iVar1 + 0x2c);
+          _Dst = _Src;
+          if ((pvVar2 != (void *)0x0) && ((void *)_Src[2] != pvVar2)) {
+            if ((uint)(*(int *)(iVar1 + 0x38) + _Src[3] + *(int *)(iVar1 + 0x34)) <=
+                *(uint *)(iVar1 + 0x30)) {
+              _Dst = (int *)(iVar1 + 0x40);
+              memcpy((void *)(*(int *)(iVar1 + 0x34) + (int)pvVar2),(void *)_Src[2],_Src[3]);
+              memcpy(_Dst,_Src,0x88);
+              *(void **)(iVar1 + 0x48) = pvVar2;
+              *(int *)(iVar1 + 0x4c) =
+                   *(int *)(*(int *)(iVar3 + 0x18) + 0x38) + *(int *)(*(int *)(iVar3 + 0x18) + 0x34)
+                   + *(int *)(iVar1 + 0x4c);
+            }
+          }
+          _Src = _Dst;
+          if (pvVar2 == (void *)_Dst[2]) {
+            *(int *)(*(int *)(iVar3 + 0x18) + 0x2c) = _Dst[3] + (int)pvVar2;
+            *(int *)(*(int *)(iVar3 + 0x18) + 0x30) =
+                 *(int *)(*(int *)(iVar3 + 0x18) + 0x30) - _Dst[3];
+          }
+        }
+      }
+    }
+  }
+  return _Src;
 }
 
 

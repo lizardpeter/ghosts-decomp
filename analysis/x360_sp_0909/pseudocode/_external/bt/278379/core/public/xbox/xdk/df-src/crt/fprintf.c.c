@@ -5,7 +5,72 @@
 int fprintf(FILE *_File,char *_Format,...)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc(_File,_Format);
+  FILE *_File_00;
+  int *piVar1;
+  uint uVar2;
+  int iVar3;
+  longlong lVar4;
+  undefined8 in_r5;
+  undefined8 in_r6;
+  undefined8 in_r7;
+  undefined8 in_r8;
+  undefined8 in_r9;
+  undefined *puVar5;
+  undefined8 in_r10;
+  undefined *puVar6;
+  undefined8 in_stack_00000020;
+  undefined8 in_stack_00000028;
+  undefined8 in_stack_00000030;
+  undefined8 in_stack_00000038;
+  undefined8 in_stack_00000040;
+  undefined8 in_stack_00000048;
+  int local_30;
+  
+  lVar4 = (longlong)(int)_Format;
+  _File_00 = (FILE *)FUN_82a8cfdc(_File);
+  iVar3 = 0;
+  local_30 = 0;
+  in_stack_00000020 = in_r5;
+  in_stack_00000028 = in_r6;
+  in_stack_00000030 = in_r7;
+  in_stack_00000038 = in_r8;
+  in_stack_00000040 = in_r9;
+  in_stack_00000048 = in_r10;
+  if ((_File_00 == (FILE *)0x0) || (lVar4 == 0)) {
+    piVar1 = _errno();
+    *piVar1 = 0x16;
+    _invalid_parameter_noinfo();
+    return -1;
+  }
+  _lock_file(_File_00);
+  if ((_File_00->_flag & 0x40U) == 0) {
+    uVar2 = _fileno(_File_00);
+    if ((uVar2 == 0xffffffff) || (uVar2 == 0xfffffffe)) {
+      puVar5 = &DAT_82c14ad0;
+    }
+    else {
+      puVar5 = (undefined *)((&DAT_8484df40)[(int)uVar2 >> 5] + (uVar2 & 0x1f) * 0x48);
+    }
+    puVar6 = &DAT_82c14ad0;
+    if ((puVar5[0x28] & 0xfe) == 0) {
+      if ((uVar2 != 0xffffffff) && (uVar2 != 0xfffffffe)) {
+        puVar6 = (undefined *)((&DAT_8484df40)[(int)uVar2 >> 5] + (uVar2 & 0x1f) * 0x48);
+      }
+      if ((puVar6[0x28] & 1) == 0) goto LAB_82a90338;
+    }
+    piVar1 = _errno();
+    *piVar1 = 0x16;
+    _invalid_parameter_noinfo();
+    iVar3 = -1;
+    local_30 = -1;
+  }
+LAB_82a90338:
+  if (iVar3 == 0) {
+    iVar3 = _stbuf(_File_00);
+    local_30 = _output_l(_File_00,(char *)lVar4,(_locale_t)0x0,(va_list)&stack0x00000020);
+    _ftbuf(iVar3,_File_00);
+  }
+  FUN_82a90388();
+  return local_30;
 }
 

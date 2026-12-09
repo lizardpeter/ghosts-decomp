@@ -70,21 +70,95 @@ undefined8 R_CullBoxFromLightRegionHull(float *param_1,float *param_2,float *par
 
 // 082A58A40  R_CullBoxFromLightRegion  (gfx_d3d/r_primarylights_cull.h:187)
 
-void R_CullBoxFromLightRegion(void)
+undefined8 R_CullBoxFromLightRegion(undefined8 param_1,float *param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  uint uVar1;
+  uint uVar2;
+  uint *puVar4;
+  undefined8 uVar3;
+  char cVar5;
+  float *pfVar6;
+  uint uVar7;
+  longlong lVar8;
+  float local_40;
+  float local_3c;
+  float local_38;
+  
+  puVar4 = (uint *)FUN_82c7e524();
+  uVar1 = *puVar4;
+  if (uVar1 == 0) {
+LAB_82a58a58:
+    uVar3 = 0;
+  }
+  else {
+    pfVar6 = (float *)param_3;
+    uVar7 = 0;
+    local_40 = *pfVar6 - *param_2;
+    local_3c = pfVar6[1] - param_2[1];
+    local_38 = pfVar6[2] - param_2[2];
+    if (uVar1 != 0) {
+      uVar2 = puVar4[1];
+      lVar8 = 0;
+      do {
+        cVar5 = R_CullBoxFromLightRegionHull(lVar8 + (ulonglong)uVar2,&local_40,param_3 + 0xc);
+        if (cVar5 == '\0') goto LAB_82a58a58;
+        uVar7 = uVar7 + 1;
+        lVar8 = lVar8 + 0x50;
+      } while (uVar7 < uVar1);
+    }
+    uVar3 = 1;
+  }
+  return uVar3;
 }
 
 
 // 082A583B0  R_ApproximateSunLightParseParamsShadowedColor  (gfx_d3d/r_bsp_load_obj.cpp:9731)
 
-void R_ApproximateSunLightParseParamsShadowedColor(void)
+void R_ApproximateSunLightParseParamsShadowedColor(undefined8 param_1,float *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  int iVar4;
+  float *pfVar5;
+  double dVar6;
+  double dVar7;
+  double dVar8;
+  double dVar9;
+  
+  iVar4 = FUN_82c7e52c();
+  dVar8 = 0.0;
+  dVar7 = dVar8;
+  dVar9 = dVar8;
+  if (*(float *)(iVar4 + 0x40) != 0.0) {
+    pfVar5 = (float *)(iVar4 + 0x44);
+    dVar6 = (double)ColorNormalize(pfVar5,pfVar5);
+    dVar7 = dVar8;
+    dVar9 = dVar8;
+    if (dVar6 != dVar8) {
+      fVar1 = *(float *)(iVar4 + 0x40);
+      dVar8 = (double)(*(float *)(iVar4 + 0x48) * fVar1);
+      dVar7 = (double)(fVar1 * *pfVar5);
+      dVar9 = (double)(*(float *)(iVar4 + 0x4c) * fVar1);
+    }
+  }
+  if (*(char *)(iVar4 + 0x70) == '\0') {
+    fVar1 = *(float *)(iVar4 + 0x58);
+    fVar2 = *(float *)(iVar4 + 0x5c);
+    fVar3 = *(float *)(iVar4 + 0x60);
+  }
+  else {
+    fVar1 = *(float *)(iVar4 + 100);
+    fVar2 = *(float *)(iVar4 + 0x68);
+    fVar3 = *(float *)(iVar4 + 0x6c);
+  }
+  dVar6 = (double)*(float *)(iVar4 + 0x50);
+  *param_2 = (float)(dVar6 * (double)fVar1 + dVar7);
+  param_2[1] = (float)((double)fVar2 * dVar6 + dVar8);
+  param_2[2] = (float)((double)fVar3 * dVar6 + dVar9);
+  return;
 }
 
 
@@ -93,8 +167,68 @@ void R_ApproximateSunLightParseParamsShadowedColor(void)
 void R_InitPrimaryLights(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e500();
+  int iVar1;
+  undefined4 uVar2;
+  int iVar3;
+  ulonglong uVar4;
+  undefined4 *puVar5;
+  double dVar6;
+  double dVar7;
+  double dVar8;
+  
+  iVar1 = FUN_82c7e500();
+  if (DAT_84aefcf4 == 0) {
+    MyAssertHandler(0xffffffff82240da8,0x261b,0,0xffffffff82000c0c,0xffffffff82240bbc);
+  }
+  uVar4 = 0;
+  if (*(int *)(DAT_84aefcf4 + 0x24) != 0) {
+    dVar7 = 1.0;
+    dVar8 = 0.0;
+    iVar3 = 0;
+    puVar5 = (undefined4 *)(iVar1 + 0xc);
+    do {
+      if (DAT_83be8bd8 == 0) {
+        MyAssertHandler(0xffffffff822409d0,0x30,0,0xffffffff82000c0c,0xffffffff8200682c);
+      }
+      if ((ulonglong)DAT_83be8bdc <= (uVar4 & 0xffffffff)) {
+        MyAssertHandler(0xffffffff822409d0,0x31,0,0xffffffff8204d0c0,uVar4);
+      }
+      iVar1 = iVar3 + DAT_83be8be0;
+      *(undefined1 *)(puVar5 + -3) = *(undefined1 *)(iVar3 + DAT_83be8be0);
+      *(undefined1 *)((int)puVar5 + -0xb) = *(undefined1 *)(iVar1 + 1);
+      puVar5[-2] = *(undefined4 *)(iVar1 + 4);
+      puVar5[-1] = *(undefined4 *)(iVar1 + 8);
+      *puVar5 = *(undefined4 *)(iVar1 + 0xc);
+      puVar5[1] = *(undefined4 *)(iVar1 + 0x10);
+      puVar5[2] = *(undefined4 *)(iVar1 + 0x14);
+      puVar5[3] = *(undefined4 *)(iVar1 + 0x18);
+      puVar5[4] = *(undefined4 *)(iVar1 + 0x1c);
+      puVar5[5] = *(undefined4 *)(iVar1 + 0x20);
+      puVar5[6] = *(undefined4 *)(iVar1 + 0x24);
+      puVar5[7] = *(undefined4 *)(iVar1 + 0x28);
+      puVar5[8] = *(undefined4 *)(iVar1 + 0x2c);
+      puVar5[9] = *(undefined4 *)(iVar1 + 0x30);
+      puVar5[10] = *(undefined4 *)(iVar1 + 0x34);
+      if ((*(char *)(iVar1 + 1) != '\0') &&
+         ((dVar6 = (double)*(float *)(iVar1 + 0x38), dVar6 <= dVar8 || (dVar7 <= dVar6)))) {
+        MyAssertHandler(0xffffffff82240da8,0x262a,0,0xffffffff82240e54,0xffffffff82240e00,dVar6);
+      }
+      puVar5[0xb] = *(undefined4 *)(iVar1 + 0x38);
+      puVar5[0xc] = *(undefined4 *)(iVar1 + 0x3c);
+      puVar5[0xd] = (uint)*(byte *)(iVar1 + 2);
+      if (*(int *)(iVar1 + 0x4c) == 0) {
+        puVar5[0xf] = 0;
+      }
+      else {
+        uVar2 = R_RegisterLightDef();
+        puVar5[0xf] = uVar2;
+      }
+      uVar4 = uVar4 + 1;
+      iVar3 = iVar3 + 0x50;
+      puVar5 = puVar5 + 0x13;
+    } while ((uVar4 & 0xffffffff) < (ulonglong)*(uint *)(DAT_84aefcf4 + 0x24));
+  }
+  return;
 }
 
 
@@ -190,7 +324,6 @@ undefined4 R_GetMaterialStride_WorldLayerData(int param_1)
   undefined4 uVar2;
   
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82240da8,0x269e,0,0xffffffff82000c0c,0xffffffff82010338);
   }
   if (*(int *)(param_1 + 0x4c) == 0) {
@@ -199,7 +332,6 @@ undefined4 R_GetMaterialStride_WorldLayerData(int param_1)
   else {
     bVar1 = *(byte *)(*(int *)(param_1 + 0x4c) + 6);
     if (0xb < bVar1) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82240da8,0x26a2,0,0xffffffff82240d38,bVar1,0xc);
     }
     uVar2 = *(undefined4 *)(&DAT_82240d04 + (uint)*(byte *)(*(int *)(param_1 + 0x4c) + 6) * 4);
@@ -217,7 +349,6 @@ undefined4 R_GetMaterialStride_WorldStream1(int param_1)
   undefined4 uVar2;
   
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82240da8,0x26a9,0,0xffffffff82000c0c,0xffffffff82010338);
   }
   if (*(int *)(param_1 + 0x4c) == 0) {
@@ -226,7 +357,6 @@ undefined4 R_GetMaterialStride_WorldStream1(int param_1)
   else {
     bVar1 = *(byte *)(*(int *)(param_1 + 0x4c) + 6);
     if (0xb < bVar1) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82240da8,0x26ad,0,0xffffffff82240d38,bVar1,0xc);
     }
     uVar2 = *(undefined4 *)(&DAT_82240d04 + (uint)*(byte *)(*(int *)(param_1 + 0x4c) + 6) * 4);

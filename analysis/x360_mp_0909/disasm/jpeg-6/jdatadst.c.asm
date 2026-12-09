@@ -61,6 +61,45 @@ LAB_82b0c910:
 ; 082B0C940  term_destination  (jpeg-6/jdatadst.c:107)
   082B0C940  7D8802A6             mfspr r12,LR
   082B0C944  48171BE5             bl 0x82c7e528
+  082B0C948  9421FF80             stwu r1,-0x80(r1)
+  082B0C94C  83C30020             lwz r30,0x20(r3)
+  082B0C950  7C7F1B78             or r31,r3,r3
+  082B0C954  3B800025             li r28,0x25
+  082B0C958  817E0004             lwz r11,0x4(r30)
+  082B0C95C  23AB1000             subfic r29,r11,0x1000
+  082B0C960  2B1D0000             cmplwi cr6,r29,0x0
+  082B0C964  419A003C             beq cr6,0x82b0c9a0
+  082B0C968  7FA5EB78             or r5,r29,r29
+  082B0C96C  80DE0014             lwz r6,0x14(r30)
+  082B0C970  38800001             li r4,0x1
+  082B0C974  807E0018             lwz r3,0x18(r30)
+  082B0C978  48176D21             bl 0x82c83698
+  082B0C97C  7F03E840             cmplw cr6,r3,r29
+  082B0C980  419A0020             beq cr6,0x82b0c9a0
+  082B0C984  817F0000             lwz r11,0x0(r31)
+  082B0C988  7FE3FB78             or r3,r31,r31
+  082B0C98C  938B0014             stw r28,0x14(r11)
+  082B0C990  815F0000             lwz r10,0x0(r31)
+  082B0C994  812A0000             lwz r9,0x0(r10)
+  082B0C998  7D2903A6             mtspr CTR,r9
+  082B0C99C  4E800421             bctrl
+LAB_82b0c9a0:
+  082B0C9A0  807E0014             lwz r3,0x14(r30)
+  082B0C9A4  4817749D             bl 0x82c83e40
+  082B0C9A8  807E0014             lwz r3,0x14(r30)
+  082B0C9AC  481775DD             bl 0x82c83f88
+  082B0C9B0  2F030000             cmpwi cr6,r3,0x0
+  082B0C9B4  419A0020             beq cr6,0x82b0c9d4
+  082B0C9B8  817F0000             lwz r11,0x0(r31)
+  082B0C9BC  7FE3FB78             or r3,r31,r31
+  082B0C9C0  938B0014             stw r28,0x14(r11)
+  082B0C9C4  815F0000             lwz r10,0x0(r31)
+  082B0C9C8  812A0000             lwz r9,0x0(r10)
+  082B0C9CC  7D2903A6             mtspr CTR,r9
+  082B0C9D0  4E800421             bctrl
+LAB_82b0c9d4:
+  082B0C9D4  38210080             addi r1,r1,0x80
+  082B0C9D8  48171BA0             b 0x82c7e578
 
 ; 082B0C9E0  jpeg_stdio_dest  (jpeg-6/jdatadst.c:131)
   082B0C9E0  7D8802A6             mfspr r12,LR

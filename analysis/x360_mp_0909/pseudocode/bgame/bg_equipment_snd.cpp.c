@@ -8,26 +8,79 @@ ulonglong BG_FindEquipmentSoundTable_FastFile(ulonglong param_1)
   ulonglong uVar1;
   int iVar2;
   
-  if ((param_1 & 0xffffffff) != 0) {
-    uVar1 = DB_FindXAssetHeader(0x33,param_1,0);
-    if (((uVar1 & 0xffffffff) == 0) || (iVar2 = DB_IsXAssetDefault(0x33,param_1), iVar2 != 0)) {
-      Com_PrintError(10,0xffffffff8200529c,param_1);
-      uVar1 = 0;
-    }
-    return uVar1;
+  if ((param_1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff820052c8,0x4a,0,0xffffffff82000c0c,0xffffffff82000c10);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff820052c8,0x4a,0,0xffffffff82000c0c,0xffffffff82000c10);
+  uVar1 = DB_FindXAssetHeader(0x33,param_1,0);
+  if (((uVar1 & 0xffffffff) == 0) || (iVar2 = DB_IsXAssetDefault(0x33,param_1), iVar2 != 0)) {
+    Com_PrintError(10,0xffffffff8200529c,param_1);
+    uVar1 = 0;
+  }
+  return uVar1;
+}
+
+
+// 08232D300  BG_FindEquipmentSoundClothIndex  (bgame/bg_equipment_snd.cpp:96)
+
+ulonglong BG_FindEquipmentSoundClothIndex(void)
+
+{
+  undefined8 uVar1;
+  int iVar3;
+  ulonglong uVar2;
+  int iVar4;
+  int iVar5;
+  
+  uVar1 = FUN_82c7e528();
+  iVar3 = I_stricmp(uVar1,0xffffffff8200534c);
+  if (iVar3 == 0) {
+    uVar2 = 0xf;
+  }
+  else {
+    iVar3 = BG_FindEquipmentSoundTable_FastFile(0xffffffff8200532c);
+    if (iVar3 == 0) {
+      MyAssertHandler(0xffffffff820052c8,0x71,0,0xffffffff82000c0c,0xffffffff82005320);
+    }
+    uVar2 = 0;
+    if (*(int *)(iVar3 + 4) != 0) {
+      iVar5 = 0;
+      do {
+        iVar4 = I_stricmp(uVar1,*(undefined4 *)(*(int *)(iVar3 + 0x10) + iVar5));
+        if (iVar4 == 0) {
+          return uVar2;
+        }
+        uVar2 = uVar2 + 1;
+        iVar5 = iVar5 + 4;
+      } while ((uVar2 & 0xffffffff) < (ulonglong)*(uint *)(iVar3 + 4));
+    }
+    uVar2 = 0xffffffffffffffff;
+  }
+  return uVar2;
 }
 
 
 // 08232D3C8  BG_GetEquipmentMoveType  (bgame/bg_equipment_snd.cpp:126)
 
-void BG_GetEquipmentMoveType(void)
+ulonglong BG_GetEquipmentMoveType(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined8 uVar1;
+  int iVar2;
+  ulonglong uVar3;
+  undefined **ppuVar4;
+  
+  uVar1 = FUN_82c7e52c();
+  uVar3 = 0;
+  ppuVar4 = &PTR_DAT_82d06b40;
+  do {
+    iVar2 = I_stricmp(uVar1,*ppuVar4);
+    if (iVar2 == 0) {
+      return uVar3;
+    }
+    uVar3 = uVar3 + 1;
+    ppuVar4 = ppuVar4 + 1;
+  } while ((uVar3 & 0xffffffff) < 6);
+  return 0xffffffffffffffff;
 }
 
 
@@ -43,19 +96,15 @@ void BG_BuildClothMovementSound
   
   iVar1 = FUN_82c7e518();
   if (iVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820052c8,0x8f,0,0xffffffff82000c0c,0xffffffff82005320);
   }
   if ((ulonglong)*(uint *)(iVar1 + 4) <= (param_2 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820052c8,0x90,0,0xffffffff820053c8,param_2);
   }
   if (5 < (param_3 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820052c8,0x91,0,0xffffffff82005380,param_3,6);
   }
   if ((param_5 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820052c8,0x92,0,0xffffffff82000c0c,0xffffffff82005370);
   }
   if (param_4 == 0) {
@@ -83,19 +132,15 @@ void BG_BuildWeaponRattleSound
   
   iVar1 = FUN_82c7e518();
   if (iVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820052c8,0x9a,0,0xffffffff82000c0c,0xffffffff82005320);
   }
   if ((ulonglong)*(uint *)(iVar1 + 8) <= (param_2 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820052c8,0x9b,0,0xffffffff82005418,param_2);
   }
   if (5 < (param_3 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820052c8,0x9c,0,0xffffffff82005380,param_3,6);
   }
   if ((param_5 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820052c8,0x9d,0,0xffffffff82000c0c,0xffffffff82005370);
   }
   if (param_4 == 0) {
@@ -113,11 +158,28 @@ void BG_BuildWeaponRattleSound
 
 // 08232D670  BG_BuildWeaponAccentSound  (bgame/bg_equipment_snd.cpp:164)
 
-void BG_BuildWeaponAccentSound(void)
+void BG_BuildWeaponAccentSound(undefined8 param_1,int param_2,ulonglong param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  uint uVar1;
+  undefined8 uVar2;
+  
+  uVar1 = FUN_82c7e524();
+  if (5 < uVar1) {
+    MyAssertHandler(0xffffffff820052c8,0xa5,0,0xffffffff82005380,uVar1,6);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff820052c8,0xa6,0,0xffffffff82000c0c,0xffffffff82005370);
+  }
+  if (param_2 == 0) {
+    uVar2 = 0xffffffff82005368;
+  }
+  else {
+    uVar2 = 0xffffffff8200536c;
+  }
+  Com_sprintf(param_3,param_4,0xffffffff8200546c,0xffffffff82005478,uVar2,(&PTR_DAT_82d06b40)[uVar1]
+             );
+  return;
 }
 
 
@@ -133,19 +195,15 @@ void BG_BuildMantleSound(undefined8 param_1,ulonglong param_2,ulonglong param_3,
   
   iVar2 = FUN_82c7e518();
   if (iVar2 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820052c8,0xae,0,0xffffffff82000c0c,0xffffffff82005320);
   }
   if ((ulonglong)*(uint *)(iVar2 + 4) <= (param_2 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820052c8,0xaf,0,0xffffffff820053c8,param_2);
   }
   if (0xe < (param_3 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820052c8,0xb0,0,0xffffffff82005480,param_3,0xf);
   }
   if ((param_5 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820052c8,0xb1,0,0xffffffff82000c0c,0xffffffff82005370);
   }
   if (param_4 == 0) {
@@ -182,14 +240,13 @@ void BG_FindEquipmentSoundAliases(void)
   undefined1 auStack_a0 [160];
   
   FUN_82c7e510();
-  iVar1 = BG_FindEquipmentSoundTable_FastFile(0xffffffff8200532c);
-  DAT_82fc91f0 = iVar1;
-  if (iVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
+  DAT_82fc91f0 = BG_FindEquipmentSoundTable_FastFile(0xffffffff8200532c);
+  if (DAT_82fc91f0 == 0) {
     MyAssertHandler(0xffffffff820052c8,0xca,0,0xffffffff82000c0c,0xffffffff820054c0);
   }
+  iVar1 = DAT_82fc91f0;
   uVar6 = 0;
-  if (*(int *)(iVar1 + 4) != 0) {
+  if (*(int *)(DAT_82fc91f0 + 4) != 0) {
     iVar7 = 0;
     do {
       lVar4 = 0;
@@ -247,7 +304,6 @@ void BG_FindEquipmentSoundAliases(void)
     uVar2 = Com_FindSoundAlias(auStack_a0);
     *(undefined4 *)(iVar7 + *(int *)(iVar1 + 0x28) + 4) = uVar2;
     if (5 < (uVar8 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff820052c8,0xa5,0,0xffffffff82005380,uVar8,6);
     }
     ppuVar5 = ppuVar5 + 1;
@@ -276,31 +332,183 @@ void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)
 
 // 08232DB78  BG_GetClothMovementSound  (bgame/bg_equipment_snd.cpp:251)
 
-void BG_GetClothMovementSound(void)
+undefined4 BG_GetClothMovementSound(undefined8 param_1,ulonglong param_2,int param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int iVar1;
+  ulonglong uVar2;
+  undefined4 uVar3;
+  
+  uVar2 = FUN_82c7e524();
+  iVar1 = DAT_82fc91f0;
+  if (((uVar2 & 0xffffffff) == 0xf) || (DAT_82fc91f0 == 0)) {
+    uVar3 = 0;
+  }
+  else {
+    if ((ulonglong)*(uint *)(DAT_82fc91f0 + 4) <= (uVar2 & 0xffffffff)) {
+      MyAssertHandler(0xffffffff820052c8,0x105,0,0xffffffff820053c8,uVar2);
+    }
+    if (5 < (param_2 & 0xffffffff)) {
+      MyAssertHandler(0xffffffff820052c8,0x106,0,0xffffffff82005380,param_2,6);
+    }
+    if (param_3 == 0) {
+      uVar3 = *(undefined4 *)
+               (*(int *)(*(int *)(iVar1 + 0x20) + (int)((uVar2 & 0xffffffff) << 2)) +
+                (int)((param_2 & 0xffffffff) << 3) + 4);
+    }
+    else {
+      uVar3 = *(undefined4 *)
+               (*(int *)(*(int *)(iVar1 + 0x20) + (int)((uVar2 & 0xffffffff) << 2)) +
+               (int)((param_2 & 0xffffffff) << 3));
+    }
+  }
+  return uVar3;
+}
+
+
+// 08232DC58  BG_GetWeaponRattleSound  (bgame/bg_equipment_snd.cpp:269)
+
+undefined4 BG_GetWeaponRattleSound(undefined8 param_1,ulonglong param_2,int param_3)
+
+{
+  int iVar1;
+  ulonglong uVar2;
+  undefined4 uVar3;
+  
+  uVar2 = FUN_82c7e524();
+  iVar1 = DAT_82fc91f0;
+  if (((uVar2 & 0xffffffff) == 0xf) || (DAT_82fc91f0 == 0)) {
+    uVar3 = 0;
+  }
+  else {
+    if ((ulonglong)*(uint *)(DAT_82fc91f0 + 8) <= (uVar2 & 0xffffffff)) {
+      MyAssertHandler(0xffffffff820052c8,0x117,0,0xffffffff82005418,uVar2);
+    }
+    if (5 < (param_2 & 0xffffffff)) {
+      MyAssertHandler(0xffffffff820052c8,0x118,0,0xffffffff82005380,param_2,6);
+    }
+    if (param_3 == 0) {
+      uVar3 = *(undefined4 *)
+               (*(int *)(*(int *)(iVar1 + 0x24) + (int)((uVar2 & 0xffffffff) << 2)) +
+                (int)((param_2 & 0xffffffff) << 3) + 4);
+    }
+    else {
+      uVar3 = *(undefined4 *)
+               (*(int *)(*(int *)(iVar1 + 0x24) + (int)((uVar2 & 0xffffffff) << 2)) +
+               (int)((param_2 & 0xffffffff) << 3));
+    }
+  }
+  return uVar3;
+}
+
+
+// 08232DD38  BG_GetWeaponAccentSound  (bgame/bg_equipment_snd.cpp:287)
+
+undefined4 BG_GetWeaponAccentSound(undefined8 param_1,int param_2)
+
+{
+  int iVar1;
+  ulonglong uVar2;
+  undefined4 uVar3;
+  
+  uVar2 = FUN_82c7e52c();
+  iVar1 = DAT_82fc91f0;
+  if (DAT_82fc91f0 == 0) {
+    uVar3 = 0;
+  }
+  else {
+    if (5 < (uVar2 & 0xffffffff)) {
+      MyAssertHandler(0xffffffff820052c8,0x126,0,0xffffffff82005380,uVar2,6);
+    }
+    if (param_2 == 0) {
+      uVar3 = *(undefined4 *)(*(int *)(iVar1 + 0x28) + (int)((uVar2 & 0xffffffff) << 3) + 4);
+    }
+    else {
+      uVar3 = *(undefined4 *)(*(int *)(iVar1 + 0x28) + (int)((uVar2 & 0xffffffff) << 3));
+    }
+  }
+  return uVar3;
 }
 
 
 // 08232DDD0  BG_GetMantleSound  (bgame/bg_equipment_snd.cpp:301)
 
-void BG_GetMantleSound(void)
+undefined4 BG_GetMantleSound(undefined8 param_1,ulonglong param_2,int param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int iVar1;
+  ulonglong uVar2;
+  undefined4 uVar3;
+  
+  uVar2 = FUN_82c7e524();
+  iVar1 = DAT_82fc91f0;
+  if ((DAT_82fc91f0 == 0) || ((param_2 & 0xffffffff) == 0)) {
+    uVar3 = 0;
+  }
+  else {
+    if ((ulonglong)*(uint *)(DAT_82fc91f0 + 4) <= (uVar2 & 0xffffffff)) {
+      MyAssertHandler(0xffffffff820052c8,0x137,0,0xffffffff820053c8,uVar2);
+    }
+    if (0xe < (param_2 & 0xffffffff)) {
+      MyAssertHandler(0xffffffff820052c8,0x138,0,0xffffffff82005480,param_2,0xf);
+    }
+    if ((param_2 & 0xffffffff) == 0) {
+      MyAssertHandler(0xffffffff820052c8,0x13a,0,0xffffffff82000c0c,0xffffffff820054dc);
+    }
+    iVar1 = ((int)uVar2 * 0xe + (int)param_2) * 8 + *(int *)(iVar1 + 0x2c);
+    if (param_3 == 0) {
+      uVar3 = *(undefined4 *)(iVar1 + -4);
+    }
+    else {
+      uVar3 = *(undefined4 *)(iVar1 + -8);
+    }
+  }
+  return uVar3;
 }
 
 
 // 08232DEC8  BG_ChooseEquipmentSound  (bgame/bg_equipment_snd.cpp:321)
 
-void BG_ChooseEquipmentSound(void)
+undefined8
+BG_ChooseEquipmentSound(undefined8 param_1,ulonglong param_2,ulonglong param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  int iVar1;
+  uint uVar3;
+  undefined8 uVar2;
+  float *pfVar4;
+  double dVar5;
+  
+  uVar3 = FUN_82c7e520();
+  if (((param_2 & 0xffffffff) != 0xf) &&
+     (dVar5 = (double)BG_flrand(0,0x3ff0000000000000), iVar1 = DAT_82fc91f0, DAT_82fc91f0 != 0)) {
+    if (*(uint *)(DAT_82fc91f0 + 4) <= uVar3) {
+      MyAssertHandler(0xffffffff820052c8,0x14f,0,0xffffffff820053c8,uVar3);
+    }
+    if ((ulonglong)*(uint *)(iVar1 + 8) <= (param_2 & 0xffffffff)) {
+      MyAssertHandler(0xffffffff820052c8,0x150,0,0xffffffff82005418,param_2);
+    }
+    if (5 < (param_3 & 0xffffffff)) {
+      MyAssertHandler(0xffffffff820052c8,0x151,0,0xffffffff82005380,param_3,6);
+    }
+    if ((int)param_4 == 0) {
+      iVar1 = *(int *)(iVar1 + 0x1c);
+    }
+    else {
+      iVar1 = *(int *)(iVar1 + 0x18);
+    }
+    pfVar4 = (float *)(*(int *)(*(int *)(uVar3 * 4 + iVar1) + (int)((param_2 & 0xffffffff) << 2)) +
+                      (int)((param_3 + (param_3 & 0x7fffffff) * 2 & 0xffffffff) << 2));
+    if (dVar5 < (double)*pfVar4) {
+      uVar2 = BG_GetWeaponRattleSound(param_2,param_3,param_4);
+      return uVar2;
+    }
+    if (dVar5 < (double)pfVar4[1]) {
+      uVar2 = BG_GetWeaponAccentSound(param_3,param_4);
+      return uVar2;
+    }
+  }
+  return 0;
 }
 
 
@@ -347,30 +555,29 @@ byte BG_ChooseWeaponRattleTypeForEquipmentSound(void)
     bVar5 = 0;
   }
   else {
-    dVar9 = 0.0;
     puVar7 = (uint *)(iVar2 + 0x2e4);
     lVar6 = 0xf;
+    dVar8 = 0.0;
     do {
+      dVar9 = dVar8;
       if ((*puVar7 & 0xff) != 0) {
         uVar3 = BG_GetAlternateWeapon(*puVar7,0);
         if (DAT_82f8abc0 < (uVar3 & 0xff)) {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff820051e8,0x181,0,0xffffffff82005258,uVar3 & 0xff);
         }
         if ((&DAT_82f8a808)[uVar3 & 0xff] == 0) {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff820051e8,0x182,0,0xffffffff82000c0c,0xffffffff8200523c);
         }
         iVar2 = (&DAT_82f8a808)[uVar3 & 0xff];
+        dVar9 = dVar8;
         if (*(int *)(iVar2 + 0x44) != 2) {
           if (*(byte *)(iVar2 + 100) == 0xf) {
             bVar4 = 0xf;
-            dVar8 = dVar9;
           }
           else {
             if (*(uint *)(iVar1 + 8) <= (uint)*(byte *)(iVar2 + 100)) {
-                    /* WARNING: Subroutine does not return */
               MyAssertHandler(0xffffffff820052c8,0x187,0,0xffffffff820054f0);
+              dVar9 = dVar8;
             }
             bVar4 = *(byte *)(iVar2 + 100);
             dVar8 = (double)*(float *)((uint)bVar4 * 8 + *(int *)(iVar1 + 0x14) + 4);
@@ -383,6 +590,7 @@ byte BG_ChooseWeaponRattleTypeForEquipmentSound(void)
       }
       lVar6 = lVar6 + -1;
       puVar7 = puVar7 + 1;
+      dVar8 = dVar9;
     } while (lVar6 != 0);
   }
   return bVar5;
@@ -391,51 +599,118 @@ byte BG_ChooseWeaponRattleTypeForEquipmentSound(void)
 
 // 08232D0E8  BG_GetAlternateWeapon  (bgame/bg_weapons_util.h:367)
 
-void BG_GetAlternateWeapon(void)
+uint BG_GetAlternateWeapon(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  uint uVar1;
+  uint uVar2;
+  uint uVar3;
+  char cVar4;
+  
+  uVar3 = FUN_82c7e520();
+  if (DAT_82f8abc0 < (uVar3 & 0xff)) {
+    MyAssertHandler(0xffffffff820051e8,0x170,0,0xffffffff82005198,uVar3 & 0xff,DAT_82f8abc0);
+  }
+  uVar2 = DAT_82f8abc0;
+  if (((param_2 & 0xff) != 0) && (cVar4 = BG_IsIW5Weapon(uVar3), cVar4 == '\0')) {
+    uVar1 = *(uint *)((&DAT_82f8a450)[uVar3 & 0xff] + 0x78);
+    if (uVar2 < (uVar1 & 0xff)) {
+      MyAssertHandler(0xffffffff820051e8,0x176,0,0xffffffff82005148,uVar1 & 0xff,uVar2);
+    }
+    if ((uVar1 & 0xff) != 0) {
+      return uVar1;
+    }
+  }
+  return uVar3;
 }
 
 
 // 08232D1B8  BG_WeaponDef  (bgame/bg_weapons_util.h:383)
 
-void BG_WeaponDef(void)
+undefined4 BG_WeaponDef(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  uint uVar1;
+  
   FUN_82c7e52c();
+  uVar1 = BG_GetAlternateWeapon();
+  if (DAT_82f8abc0 < (uVar1 & 0xff)) {
+    MyAssertHandler(0xffffffff820051e8,0x181,0,0xffffffff82005258,uVar1 & 0xff);
+  }
+  if ((&DAT_82f8a808)[uVar1 & 0xff] == 0) {
+    MyAssertHandler(0xffffffff820051e8,0x182,0,0xffffffff82000c0c,0xffffffff8200523c);
+  }
+  return (&DAT_82f8a808)[uVar1 & 0xff];
 }
 
 
 // 08232E1B8  BG_PackFootstepEventParm  (bgame/bg_equipment_snd.cpp:417)
 
-void BG_PackFootstepEventParm(void)
+ulonglong BG_PackFootstepEventParm(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int iVar1;
+  byte bVar2;
+  
+  iVar1 = FUN_82c7e524();
+  bVar2 = BG_ChooseWeaponRattleTypeForEquipmentSound();
+  if (0xf < *(int *)(iVar1 + 0x2e48)) {
+    MyAssertHandler(0xffffffff820052c8,0x1a6,0,0xffffffff82000c0c,0xffffffff8200559c);
+  }
+  if (0xf < bVar2) {
+    MyAssertHandler(0xffffffff820052c8,0x1a7,0,0xffffffff82000c0c,0xffffffff82005578);
+  }
+  if (0x1e < (int)param_2) {
+    MyAssertHandler(0xffffffff820052c8,0x1a8,0,0xffffffff82000c0c,0xffffffff8200554c);
+  }
+  return ((ulonglong)bVar2 << 4 | (ulonglong)*(uint *)(iVar1 + 0x2e48) & 0x7ffffff) << 5 | param_2;
 }
 
 
 // 08232E270  BG_PackSoftLandingEventParm  (bgame/bg_equipment_snd.cpp:432)
 
-void BG_PackSoftLandingEventParm(void)
+ulonglong BG_PackSoftLandingEventParm(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int iVar1;
+  byte bVar2;
+  
+  iVar1 = FUN_82c7e524();
+  bVar2 = BG_ChooseWeaponRattleTypeForEquipmentSound();
+  if (0xf < *(int *)(iVar1 + 0x2e48)) {
+    MyAssertHandler(0xffffffff820052c8,0x1b5,0,0xffffffff82000c0c,0xffffffff8200559c);
+  }
+  if (0xf < bVar2) {
+    MyAssertHandler(0xffffffff820052c8,0x1b6,0,0xffffffff82000c0c,0xffffffff82005578);
+  }
+  if (0x1f < (int)param_2) {
+    MyAssertHandler(0xffffffff820052c8,0x1b7,0,0xffffffff82000c0c,0xffffffff820055bc);
+  }
+  return ((ulonglong)bVar2 << 4 | (ulonglong)*(uint *)(iVar1 + 0x2e48) & 0x7ffffff) << 5 | param_2;
 }
 
 
 // 08232E328  BG_PackHardLandingEventParm  (bgame/bg_equipment_snd.cpp:447)
 
-void BG_PackHardLandingEventParm(void)
+ulonglong BG_PackHardLandingEventParm(undefined8 param_1,ulonglong param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  int iVar1;
+  byte bVar2;
+  
+  iVar1 = FUN_82c7e520();
+  bVar2 = BG_ChooseWeaponRattleTypeForEquipmentSound();
+  if (0xf < *(int *)(iVar1 + 0x2e48)) {
+    MyAssertHandler(0xffffffff820052c8,0x1c6,0,0xffffffff82000c0c,0xffffffff8200559c);
+  }
+  if (0xf < bVar2) {
+    MyAssertHandler(0xffffffff820052c8,0x1c7,0,0xffffffff82000c0c,0xffffffff82005578);
+  }
+  if (0x7f < (int)param_2) {
+    MyAssertHandler(0xffffffff820052c8,0x1c8,0,0xffffffff82000c0c,0xffffffff820055d4);
+  }
+  return (((ulonglong)bVar2 << 4 | (ulonglong)*(uint *)(iVar1 + 0x2e48) & 0xffffff) << 1 |
+         (ulonglong)(param_3 != 0)) << 7 | param_2;
 }
 
 
@@ -451,23 +726,18 @@ ulonglong BG_PackMantleEventParm
   iVar2 = FUN_82c7e51c();
   uVar1 = BG_ChooseWeaponRattleTypeForEquipmentSound();
   if (0xf < *(int *)(iVar2 + 0x2e48)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820052c8,0x1d6,0,0xffffffff82000c0c,0xffffffff8200559c);
   }
   if (0xf < ((uint)uVar1 & 0xff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820052c8,0x1d7,0,0xffffffff82000c0c,0xffffffff82005578);
   }
   if (0xff < (int)param_2) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820052c8,0x1d8,0,0xffffffff82000c0c,0xffffffff82005638);
   }
   if (0xff < (int)param_3) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820052c8,0x1d9,0,0xffffffff82000c0c,0xffffffff82005610);
   }
   if (0xe < (int)param_4) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820052c8,0x1da,0,0xffffffff82000c0c,0xffffffff820055f0);
   }
   return ((((((uVar1 & 0xff) << 4 | (ulonglong)*(uint *)(iVar2 + 0x2e48) & 0xffffff) << 8 |
@@ -484,6 +754,18 @@ void BG_UnpackFootstepEventParm(uint param_1,uint *param_2,uint *param_3,uint *p
   *param_4 = param_1 & 0x1f;
   *param_2 = (int)param_1 >> 5 & 0xf;
   *param_3 = (int)param_1 >> 9 & 0xf;
+  return;
+}
+
+
+// 08232E538  BG_UnpackSoftLandingEventParm  (bgame/bg_equipment_snd.cpp:497)
+
+void BG_UnpackSoftLandingEventParm(uint param_1,uint *param_2,uint *param_3,uint *param_4)
+
+{
+  *param_2 = param_1 & 0x1f;
+  *param_3 = (int)param_1 >> 5 & 0xf;
+  *param_4 = (int)param_1 >> 9 & 0xf;
   return;
 }
 

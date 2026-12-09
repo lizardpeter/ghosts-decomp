@@ -5,7 +5,38 @@
 errno_t clearerr_s(FILE *_File)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8(_File);
+  FILE *_File_00;
+  int *piVar1;
+  errno_t eVar2;
+  int iVar3;
+  uint uVar4;
+  undefined *puVar5;
+  FILE *pFStack00000014;
+  
+  _File_00 = (FILE *)FUN_82a8cfd8(_File);
+  pFStack00000014 = _File_00;
+  if (_File_00 == (FILE *)0x0) {
+    piVar1 = _errno();
+    *piVar1 = 0x16;
+    _invalid_parameter_noinfo();
+    eVar2 = 0x16;
+  }
+  else {
+    _lock_file(_File_00);
+    _File_00->_flag = _File_00->_flag & 0xffffffcf;
+    iVar3 = _fileno(_File_00);
+    if ((iVar3 == -1) || (iVar3 = _fileno(_File_00), iVar3 == -2)) {
+      puVar5 = &DAT_82c14ad0;
+    }
+    else {
+      iVar3 = _fileno(_File_00);
+      uVar4 = _fileno(_File_00);
+      puVar5 = (undefined *)((uVar4 & 0x1f) * 0x48 + (&DAT_8484df40)[iVar3 >> 5]);
+    }
+    puVar5[4] = puVar5[4] & 0xfd;
+    FUN_82a91d50();
+    eVar2 = 0;
+  }
+  return eVar2;
 }
 

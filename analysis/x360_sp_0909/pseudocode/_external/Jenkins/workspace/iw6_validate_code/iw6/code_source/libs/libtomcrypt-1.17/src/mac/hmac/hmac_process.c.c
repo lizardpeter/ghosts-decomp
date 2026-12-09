@@ -2,10 +2,17 @@
 
 // 082AB61F8  hmac_process  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtomcrypt-1.17/src/mac/hmac/hmac_process.c:28)
 
-void hmac_process(void)
+void hmac_process(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar1;
+  int iVar2;
+  
+  iVar1 = FUN_82a8cfdc();
+  iVar2 = hash_is_valid(*(undefined4 *)(iVar1 + 0x70));
+  if (iVar2 == 0) {
+    (**(code **)(&DAT_84844c68 + *(int *)(iVar1 + 0x70) * 0x68))(iVar1,param_2,param_3);
+  }
+  return;
 }
 

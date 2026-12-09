@@ -14,11 +14,66 @@ void bdDispatcher__bdDispatcher(undefined4 *param_1)
 
 // 082C9B2C8  bdDispatcher::process  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdDispatch/bdDispatcher.cpp:24)
 
-void bdDispatcher__process(void)
+/* WARNING: Removing unreachable block (ram,0x82c9b344) */
+/* WARNING: Removing unreachable block (ram,0x82c9b348) */
+/* WARNING: Removing unreachable block (ram,0x82c9b358) */
+/* WARNING: Removing unreachable block (ram,0x82c9b35c) */
+
+void bdDispatcher__process(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int *piVar1;
+  uint uVar2;
+  bool bVar3;
+  int iVar4;
+  undefined4 *puVar5;
+  char cVar6;
+  uint *puVar7;
+  longlong lVar8;
+  uint *puVar9;
+  ulonglong uVar10;
+  char in_RESERVE;
+  code *pcVar11;
+  undefined1 local_40 [4];
+  undefined1 local_3c [4];
+  undefined1 local_38 [8];
+  undefined1 auStack_30 [48];
+  
+  iVar4 = FUN_82c7e528();
+  puVar7 = (uint *)param_2;
+  piVar1 = (int *)*puVar7;
+  pcVar11 = *(code **)(*piVar1 + 0xc);
+  do {
+    cVar6 = (*pcVar11)(piVar1,local_40);
+    if (cVar6 == '\0') {
+      bdReference<bdMessage>___bdReference<bdMessage>(local_40);
+      bdReference<bdConnection>___bdReference<bdConnection>(param_2);
+      return;
+    }
+    bVar3 = false;
+    if ((ulonglong)*puVar7 != 0) {
+      lVar8 = (ulonglong)*puVar7 + 4;
+      do {
+        puVar9 = (uint *)lVar8;
+        if (in_RESERVE != '\0') {
+          uVar2 = storeWordConditionalIndexed((ulonglong)*puVar9 + 1,0,lVar8);
+          *puVar9 = uVar2;
+          bVar3 = true;
+        }
+      } while (!bVar3);
+    }
+    bdReceivedMessage__bdReceivedMessage(auStack_30,local_38,local_3c);
+    uVar10 = 0;
+    do {
+      if ((ulonglong)*(uint *)(iVar4 + 8) <= (uVar10 & 0xffffffff)) break;
+      puVar5 = (undefined4 *)bdFastArray<bdDispatchInterceptor_*>__operator__(iVar4,uVar10);
+      cVar6 = (**(code **)(*(int *)*puVar5 + 4))((int *)*puVar5,auStack_30);
+      uVar10 = uVar10 + 1;
+    } while (cVar6 == '\0');
+    bdReceivedMessage___bdReceivedMessage(auStack_30);
+    piVar1 = (int *)*puVar7;
+    pcVar11 = *(code **)(*piVar1 + 0xc);
+  } while( true );
 }
 
 
@@ -77,7 +132,6 @@ longlong bdFastArray<bdDispatchInterceptor_*>__operator__(uint *param_1,ulonglon
 
 {
   if ((ulonglong)param_1[2] <= (param_2 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff822b01a8,0x50,0,0xffffffff82001044,0xffffffff8223d924,
                     0xffffffff822b0174);
   }

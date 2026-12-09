@@ -19,14 +19,261 @@ LAB_82ac0ee8:
 ; 082A65F98  convert_service_to_string  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdRemoteTaskManager/bdRemoteTask.cpp:50)
   082A65F98  7D8802A6             mfspr r12,LR
   082A65F9C  48027041             bl 0x82a8cfdc
+  082A65FA0  9421FF90             stwu r1,-0x70(r1)
+  082A65FA4  7C7D1B78             or r29,r3,r3
+  082A65FA8  7C9F2378             or r31,r4,r4
+  082A65FAC  7CBE2B78             or r30,r5,r5
+  082A65FB0  2B040000             cmplwi cr6,r4,0x0
+  082A65FB4  409A0028             bne cr6,0x82a65fdc
+  082A65FB8  3D608224             lis r11,-0x7ddc
+  082A65FBC  3D408200             lis r10,-0x7e00
+  082A65FC0  3D208224             lis r9,-0x7ddc
+  082A65FC4  38EB4660             addi r7,r11,0x4660
+  082A65FC8  38CA0BDC             addi r6,r10,0xbdc
+  082A65FCC  386945F0             addi r3,r9,0x45f0
+  082A65FD0  38A00000             li r5,0x0
+  082A65FD4  38800033             li r4,0x33
+  082A65FD8  4BCEB131             bl 0x82751108
+LAB_82a65fdc:
+  082A65FDC  57AB063E             rlwinm r11,r29,0x0,0x18,0x1f
+  082A65FE0  396BFFFD             subi r11,r11,0x3
+  082A65FE4  2B0B004D             cmplwi cr6,r11,0x4d
+  082A65FE8  419901D0             bgt cr6,0x82a661b8
+  082A65FEC  3D808224             lis r12,-0x7ddc
+  082A65FF0  398C4268             addi r12,r12,0x4268
+  082A65FF4  7C0C58AE             lbzx r0,r12,r11
+  082A65FF8  5400103A             rlwinm r0,r0,0x2,0x0,0x1d
+  082A65FFC  3D8082A6             lis r12,-0x7d5a
+  082A66000  60000000             ori r0,r0,0x0
+  082A66004  398C6014             addi r12,r12,0x6014
+  082A66008  7D8C0214             add r12,r12,r0
+  082A6600C  7D8903A6             mtspr CTR,r12
+switchD:
+  082A66010  4E800420             bctr
+caseD_0:
+  082A66014  3D608224             lis r11,-0x7ddc
+  082A66018  388B45D0             addi r4,r11,0x45d0
+  082A6601C  480001A4             b 0x82a661c0
+caseD_1:
+  082A66020  3D608224             lis r11,-0x7ddc
+  082A66024  388B45BC             addi r4,r11,0x45bc
+  082A66028  48000198             b 0x82a661c0
+caseD_3:
+  082A6602C  3D608224             lis r11,-0x7ddc
+  082A66030  388B45A4             addi r4,r11,0x45a4
+  082A66034  4800018C             b 0x82a661c0
+caseD_4:
+  082A66038  3D608224             lis r11,-0x7ddc
+  082A6603C  388B4590             addi r4,r11,0x4590
+  082A66040  48000180             b 0x82a661c0
+caseD_5:
+  082A66044  3D608224             lis r11,-0x7ddc
+  082A66048  388B4570             addi r4,r11,0x4570
+  082A6604C  48000174             b 0x82a661c0
+caseD_6:
+  082A66050  3D608224             lis r11,-0x7ddc
+  082A66054  388B4550             addi r4,r11,0x4550
+  082A66058  48000168             b 0x82a661c0
+caseD_7:
+  082A6605C  3D608224             lis r11,-0x7ddc
+  082A66060  388B453C             addi r4,r11,0x453c
+  082A66064  4800015C             b 0x82a661c0
+caseD_8:
+  082A66068  3D608224             lis r11,-0x7ddc
+  082A6606C  388B4524             addi r4,r11,0x4524
+  082A66070  48000150             b 0x82a661c0
+caseD_9:
+  082A66074  3D608224             lis r11,-0x7ddc
+  082A66078  388B4508             addi r4,r11,0x4508
+  082A6607C  48000144             b 0x82a661c0
+caseD_c:
+  082A66080  3D608224             lis r11,-0x7ddc
+  082A66084  388B44F0             addi r4,r11,0x44f0
+  082A66088  48000138             b 0x82a661c0
+caseD_f:
+  082A6608C  3D608224             lis r11,-0x7ddc
+  082A66090  388B44E0             addi r4,r11,0x44e0
+  082A66094  4800012C             b 0x82a661c0
+caseD_10:
+  082A66098  3D608224             lis r11,-0x7ddc
+  082A6609C  388B44C8             addi r4,r11,0x44c8
+  082A660A0  48000120             b 0x82a661c0
+caseD_12:
+  082A660A4  3D608224             lis r11,-0x7ddc
+  082A660A8  388B44B0             addi r4,r11,0x44b0
+  082A660AC  48000114             b 0x82a661c0
+caseD_13:
+  082A660B0  3D608224             lis r11,-0x7ddc
+  082A660B4  388B4498             addi r4,r11,0x4498
+  082A660B8  48000108             b 0x82a661c0
+caseD_14:
+  082A660BC  3D608224             lis r11,-0x7ddc
+  082A660C0  388B4484             addi r4,r11,0x4484
+  082A660C4  480000FC             b 0x82a661c0
+caseD_17:
+  082A660C8  3D608224             lis r11,-0x7ddc
+  082A660CC  388B4468             addi r4,r11,0x4468
+  082A660D0  480000F0             b 0x82a661c0
+caseD_18:
+  082A660D4  3D608224             lis r11,-0x7ddc
+  082A660D8  388B4458             addi r4,r11,0x4458
+  082A660DC  480000E4             b 0x82a661c0
+caseD_19:
+  082A660E0  3D608224             lis r11,-0x7ddc
+  082A660E4  388B4444             addi r4,r11,0x4444
+  082A660E8  480000D8             b 0x82a661c0
+caseD_1f:
+  082A660EC  3D608224             lis r11,-0x7ddc
+  082A660F0  388B4428             addi r4,r11,0x4428
+  082A660F4  480000CC             b 0x82a661c0
+caseD_20:
+  082A660F8  3D608224             lis r11,-0x7ddc
+  082A660FC  388B4414             addi r4,r11,0x4414
+  082A66100  480000C0             b 0x82a661c0
+caseD_21:
+  082A66104  3D608224             lis r11,-0x7ddc
+  082A66108  388B4400             addi r4,r11,0x4400
+  082A6610C  480000B4             b 0x82a661c0
+caseD_22:
+  082A66110  3D608224             lis r11,-0x7ddc
+  082A66114  388B43DC             addi r4,r11,0x43dc
+  082A66118  480000A8             b 0x82a661c0
+caseD_23:
+  082A6611C  3D608224             lis r11,-0x7ddc
+  082A66120  388B43C4             addi r4,r11,0x43c4
+  082A66124  4800009C             b 0x82a661c0
+caseD_24:
+  082A66128  3D608224             lis r11,-0x7ddc
+  082A6612C  388B43B4             addi r4,r11,0x43b4
+  082A66130  48000090             b 0x82a661c0
+caseD_2f:
+  082A66134  3D608224             lis r11,-0x7ddc
+  082A66138  388B439C             addi r4,r11,0x439c
+  082A6613C  48000084             b 0x82a661c0
+caseD_31:
+  082A66140  3D608224             lis r11,-0x7ddc
+  082A66144  388B438C             addi r4,r11,0x438c
+  082A66148  48000078             b 0x82a661c0
+caseD_32:
+  082A6614C  3D608224             lis r11,-0x7ddc
+  082A66150  388B4370             addi r4,r11,0x4370
+  082A66154  4800006C             b 0x82a661c0
+caseD_34:
+  082A66158  3D608224             lis r11,-0x7ddc
+  082A6615C  388B435C             addi r4,r11,0x435c
+  082A66160  48000060             b 0x82a661c0
+caseD_36:
+  082A66164  3D608224             lis r11,-0x7ddc
+  082A66168  388B4348             addi r4,r11,0x4348
+  082A6616C  48000054             b 0x82a661c0
+caseD_37:
+  082A66170  3D608224             lis r11,-0x7ddc
+  082A66174  388B432C             addi r4,r11,0x432c
+  082A66178  48000048             b 0x82a661c0
+caseD_3e:
+  082A6617C  3D608224             lis r11,-0x7ddc
+  082A66180  388B4314             addi r4,r11,0x4314
+  082A66184  4800003C             b 0x82a661c0
+caseD_3f:
+  082A66188  3D608224             lis r11,-0x7ddc
+  082A6618C  388B42FC             addi r4,r11,0x42fc
+  082A66190  48000030             b 0x82a661c0
+caseD_40:
+  082A66194  3D608224             lis r11,-0x7ddc
+  082A66198  388B42E8             addi r4,r11,0x42e8
+  082A6619C  48000024             b 0x82a661c0
+caseD_41:
+  082A661A0  3D608224             lis r11,-0x7ddc
+  082A661A4  388B42D0             addi r4,r11,0x42d0
+  082A661A8  48000018             b 0x82a661c0
+caseD_4d:
+  082A661AC  3D608224             lis r11,-0x7ddc
+  082A661B0  388B42B8             addi r4,r11,0x42b8
+  082A661B4  4800000C             b 0x82a661c0
+caseD_2:
+  082A661B8  3D608207             lis r11,-0x7df9
+  082A661BC  388B5794             addi r4,r11,0x5794
+LAB_82a661c0:
+  082A661C0  7FC5F378             or r5,r30,r30
+  082A661C4  7FE3FB78             or r3,r31,r31
+  082A661C8  480304F9             bl 0x82a966c0
+  082A661CC  38210070             addi r1,r1,0x70
+  082A661D0  48026E5C             b 0x82a8d02c
 
 ; 082A661D8  print_task_list  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdRemoteTaskManager/bdRemoteTask.cpp:167)
   082A661D8  7D8802A6             mfspr r12,LR
   082A661DC  48026DF9             bl 0x82a8cfd4
+  082A661E0  9421FF40             stwu r1,-0xc0(r1)
+  082A661E4  3D608484             lis r11,-0x7b7c
+  082A661E8  3D408224             lis r10,-0x7ddc
+  082A661EC  3B600064             li r27,0x64
+  082A661F0  3B8A466C             addi r28,r10,0x466c
+  082A661F4  83CB45B0             lwz r30,0x45b0(r11)
+  082A661F8  3D608484             lis r11,-0x7b7c
+  082A661FC  3BAB45B8             addi r29,r11,0x45b8
+LAB_82a66200:
+  082A66200  39600064             li r11,0x64
+  082A66204  7D7E5BD6             divw r11,r30,r11
+  082A66208  1D6B0064             mulli r11,r11,0x64
+  082A6620C  7D6BF050             subf r11,r11,r30
+  082A66210  556B2036             rlwinm r11,r11,0x4,0x0,0x1b
+  082A66214  7FEBEA14             add r31,r11,r29
+  082A66218  817F0008             lwz r11,0x8(r31)
+  082A6621C  2B0B0000             cmplwi cr6,r11,0x0
+  082A66220  40990030             ble cr6,0x82a66250
+  082A66224  38A00040             li r5,0x40
+  082A66228  887F000C             lbz r3,0xc(r31)
+  082A6622C  38810050             addi r4,r1,0x50
+  082A66230  4BFFFD69             bl 0x82a65f98
+  082A66234  7F83E378             or r3,r28,r28
+  082A66238  38E10050             addi r7,r1,0x50
+  082A6623C  891F000D             lbz r8,0xd(r31)
+  082A66240  88DF000C             lbz r6,0xc(r31)
+  082A66244  E8BF0000             ld r5,0x0(r31)
+  082A66248  809F0008             lwz r4,0x8(r31)
+  082A6624C  4802A4F5             bl 0x82a90740
+LAB_82a66250:
+  082A66250  377BFFFF             subic. r27,r27,0x1
+  082A66254  3BDE0001             addi r30,r30,0x1
+  082A66258  4082FFA8             bne 0x82a66200
+  082A6625C  382100C0             addi r1,r1,0xc0
+  082A66260  48026DC4             b 0x82a8d024
 
 ; 082A66388  bdRemoteTask::bdRemoteTask  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdRemoteTaskManager/bdRemoteTask.cpp:202)
   082A66388  7D8802A6             mfspr r12,LR
   082A6638C  48026C4D             bl 0x82a8cfd8
+  082A66390  3BE1FF80             subi r31,r1,0x80
+  082A66394  9421FF80             stwu r1,-0x80(r1)
+  082A66398  3BA00000             li r29,0x0
+  082A6639C  907F0094             stw r3,0x94(r31)
+  082A663A0  7C7E1B78             or r30,r3,r3
+  082A663A4  93A30004             stw r29,0x4(r3)
+  082A663A8  3D608224             lis r11,-0x7ddc
+  082A663AC  3B830008             addi r28,r3,0x8
+  082A663B0  396B46A4             addi r11,r11,0x46a4
+  082A663B4  7F83E378             or r3,r28,r28
+  082A663B8  917E0000             stw r11,0x0(r30)
+  082A663BC  4804D765             bl 0x82ab3b20
+  082A663C0  3D608202             lis r11,-0x7dfe
+  082A663C4  395E0018             addi r10,r30,0x18
+  082A663C8  93BE0014             stw r29,0x14(r30)
+  082A663CC  915F0050             stw r10,0x50(r31)
+  082A663D0  C00B6864             lfs f0,0x6864(r11)
+  082A663D4  D01E0010             stfs f0,0x10(r30)
+  082A663D8  93BE0018             stw r29,0x18(r30)
+  082A663DC  93BE001C             stw r29,0x1c(r30)
+  082A663E0  7F83E378             or r3,r28,r28
+  082A663E4  93BE0020             stw r29,0x20(r30)
+  082A663E8  93BE0024             stw r29,0x24(r30)
+  082A663EC  93BE0028             stw r29,0x28(r30)
+  082A663F0  93BE002C             stw r29,0x2c(r30)
+  082A663F4  FBBE0030             std r29,0x30(r30)
+  082A663F8  93BE0038             stw r29,0x38(r30)
+  082A663FC  93BE003C             stw r29,0x3c(r30)
+  082A66400  4804D721             bl 0x82ab3b20
+  082A66404  7FC3F378             or r3,r30,r30
+  082A66408  383F0080             addi r1,r31,0x80
+  082A6640C  48026C1C             b 0x82a8d028
 
 ; 082A66470  bdRemoteTask::~bdRemoteTask  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdRemoteTaskManager/bdRemoteTask.cpp:207)
   082A66470  7D8802A6             mfspr r12,LR
@@ -559,10 +806,62 @@ LAB_82a66c10:
 ; 082A66C50  bdRemoteTask::start  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdRemoteTaskManager/bdRemoteTask.cpp:473)
   082A66C50  7D8802A6             mfspr r12,LR
   082A66C54  48026389             bl 0x82a8cfdc
+  082A66C58  DBE1FFD8             stfd f31,-0x28(r1)
+  082A66C5C  9421FF80             stwu r1,-0x80(r1)
+  082A66C60  7C7F1B78             or r31,r3,r3
+  082A66C64  FFE00890             fmr f31,f1
+  082A66C68  38630008             addi r3,r3,0x8
+  082A66C6C  4804CE35             bl 0x82ab3aa0
+  082A66C70  39600001             li r11,0x1
+  082A66C74  D3FF0010             stfs f31,0x10(r31)
+  082A66C78  38800000             li r4,0x0
+  082A66C7C  917F0014             stw r11,0x14(r31)
+  082A66C80  387F0018             addi r3,r31,0x18
+  082A66C84  480469BD             bl 0x82aad640
+  082A66C88  8BDF0041             lbz r30,0x41(r31)
+  082A66C8C  8BBF0040             lbz r29,0x40(r31)
+  082A66C90  4BD7CC89             bl 0x827e3918
+  082A66C94  3D208484             lis r9,-0x7b7c
+  082A66C98  E91F0030             ld r8,0x30(r31)
+  082A66C9C  38E00064             li r7,0x64
+  082A66CA0  3D608484             lis r11,-0x7b7c
+  082A66CA4  396B45B8             addi r11,r11,0x45b8
+  082A66CA8  814945B0             lwz r10,0x45b0(r9)
+  082A66CAC  38CB0008             addi r6,r11,0x8
+  082A66CB0  7CEA3BD6             divw r7,r10,r7
+  082A66CB4  38AB000C             addi r5,r11,0xc
+  082A66CB8  1CE70064             mulli r7,r7,0x64
+  082A66CBC  7CE75050             subf r7,r7,r10
+  082A66CC0  388B000D             addi r4,r11,0xd
+  082A66CC4  54E72036             rlwinm r7,r7,0x4,0x0,0x1b
+  082A66CC8  394A0001             addi r10,r10,0x1
+  082A66CCC  914945B0             stw r10,0x45b0(r9)
+  082A66CD0  7C67312E             stwx r3,r7,r6
+  082A66CD4  7D07592A             stdx r8,r7,r11
+  082A66CD8  7FA729AE             stbx r29,r7,r5
+  082A66CDC  7FC721AE             stbx r30,r7,r4
+  082A66CE0  38210080             addi r1,r1,0x80
+  082A66CE4  CBE1FFD8             lfd f31,-0x28(r1)
+  082A66CE8  48026344             b 0x82a8d02c
 
 ; 082A66CF8  bdRemoteTask::stop  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdRemoteTaskManager/bdRemoteTask.cpp:488)
   082A66CF8  7D8802A6             mfspr r12,LR
   082A66CFC  480262DD             bl 0x82a8cfd8
+  082A66D00  3BE1FF80             subi r31,r1,0x80
+  082A66D04  9421FF80             stwu r1,-0x80(r1)
+  082A66D08  7C7E1B78             or r30,r3,r3
+  082A66D0C  909F009C             stw r4,0x9c(r31)
+  082A66D10  7C9D2378             or r29,r4,r4
+  082A66D14  7CBC2B78             or r28,r5,r5
+  082A66D18  39600002             li r11,0x2
+  082A66D1C  91630014             stw r11,0x14(r3)
+  082A66D20  38630018             addi r3,r3,0x18
+  082A66D24  4BFFF595             bl 0x82a662b8
+  082A66D28  FB9E0030             std r28,0x30(r30)
+  082A66D2C  7FA3EB78             or r3,r29,r29
+  082A66D30  4BE3A1B1             bl 0x828a0ee0
+  082A66D34  383F0080             addi r1,r31,0x80
+  082A66D38  480262F0             b 0x82a8d028
 
 ; 082A66D68  bdRemoteTask::`scalar_deleting_destructor'  (line unknown)
   082A66D68  7D8802A6             mfspr r12,LR

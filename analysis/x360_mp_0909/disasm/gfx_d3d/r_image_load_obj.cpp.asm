@@ -3,3 +3,45 @@
 ; 082A87A70  Image_GetSize  (gfx_d3d/r_image_load_obj.cpp:3102)
   082A87A70  7D8802A6             mfspr r12,LR
   082A87A74  481F6AB1             bl 0x82c7e524
+  082A87A78  9421FF80             stwu r1,-0x80(r1)
+  082A87A7C  89630047             lbz r11,0x47(r3)
+  082A87A80  7C7F1B78             or r31,r3,r3
+  082A87A84  7C9C2378             or r28,r4,r4
+  082A87A88  7CBB2B78             or r27,r5,r5
+  082A87A8C  2B0B0000             cmplwi cr6,r11,0x0
+  082A87A90  419A006C             beq cr6,0x82a87afc
+  082A87A94  89230039             lbz r9,0x39(r3)
+  082A87A98  3D608225             lis r11,-0x7ddb
+  082A87A9C  3D40820A             lis r10,-0x7df6
+  082A87AA0  2B090000             cmplwi cr6,r9,0x0
+  082A87AA4  3BCB0FB8             addi r30,r11,0xfb8
+  082A87AA8  3BAA22B0             addi r29,r10,0x22b0
+  082A87AAC  419A0024             beq cr6,0x82a87ad0
+  082A87AB0  3D608225             lis r11,-0x7ddb
+  082A87AB4  8103006C             lwz r8,0x6c(r3)
+  082A87AB8  7FA6EB78             or r6,r29,r29
+  082A87ABC  38EB0F9C             addi r7,r11,0xf9c
+  082A87AC0  7FC3F378             or r3,r30,r30
+  082A87AC4  38A00000             li r5,0x0
+  082A87AC8  38800C2F             li r4,0xc2f
+  082A87ACC  4BE66095             bl 0x828edb60
+LAB_82a87ad0:
+  082A87AD0  897F0046             lbz r11,0x46(r31)
+  082A87AD4  2B0B0001             cmplwi cr6,r11,0x1
+  082A87AD8  419A0024             beq cr6,0x82a87afc
+  082A87ADC  3D608225             lis r11,-0x7ddb
+  082A87AE0  811F006C             lwz r8,0x6c(r31)
+  082A87AE4  7FA6EB78             or r6,r29,r29
+  082A87AE8  38EB0F80             addi r7,r11,0xf80
+  082A87AEC  7FC3F378             or r3,r30,r30
+  082A87AF0  38A00000             li r5,0x0
+  082A87AF4  38800C30             li r4,0xc30
+  082A87AF8  4BE66069             bl 0x828edb60
+LAB_82a87afc:
+  082A87AFC  A17F0040             lhz r11,0x40(r31)
+  082A87B00  38600001             li r3,0x1
+  082A87B04  917C0000             stw r11,0x0(r28)
+  082A87B08  A15F0042             lhz r10,0x42(r31)
+  082A87B0C  915B0000             stw r10,0x0(r27)
+  082A87B10  38210080             addi r1,r1,0x80
+  082A87B14  481F6A60             b 0x82c7e574

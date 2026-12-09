@@ -57,11 +57,65 @@ LAB_82bb62f4:
 
 // 082BB63D0  D3D::MarkBits  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/allocate.cpp:122)
 
-void D3D__MarkBits(void)
+void D3D__MarkBits(undefined8 param_1,ulonglong param_2,ulonglong param_3,int param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  ulonglong uVar1;
+  uint uVar2;
+  longlong lVar3;
+  ulonglong uVar4;
+  longlong lVar5;
+  uint *puVar7;
+  ulonglong uVar6;
+  uint uVar8;
+  longlong lVar9;
+  
+  lVar3 = FUN_82c7e528();
+  uVar6 = (param_3 & 0xffffffff) >> 5;
+  uVar1 = (param_2 & 0xffffffff) >> 5;
+  uVar4 = (uVar6 + 8) * 4 + lVar3;
+  uVar2 = (uint)param_2;
+  uVar8 = (uint)param_3;
+  lVar3 = (uVar1 + 8) * 4 + lVar3;
+  puVar7 = (uint *)lVar3;
+  if (param_4 == 0) {
+    if (uVar1 == uVar6) {
+      uVar8 = *puVar7 & ~(0xffffffffU >> (uVar2 & 0x1f) & ~(0xffffffffU >> (uVar8 & 0x1f)));
+    }
+    else {
+      *puVar7 = *puVar7 & ~(0xffffffffU >> (uVar2 & 0x1f));
+      uVar6 = lVar3 + 4;
+      puVar7 = (uint *)uVar6;
+      if ((uVar6 & 0xffffffff) < (uVar4 & 0xffffffff)) {
+        lVar5 = (((uVar4 - uVar6) - 1 & 0xffffffff) >> 2) + 1;
+        for (lVar9 = lVar5; lVar9 != 0; lVar9 = lVar9 + -1) {
+          lVar3 = lVar3 + 4;
+          *(undefined4 *)lVar3 = 0;
+        }
+        puVar7 = puVar7 + (int)lVar5;
+      }
+      uVar8 = 0xffffffffU >> (uVar8 & 0x1f) & *puVar7;
+    }
+  }
+  else if (uVar1 == uVar6) {
+    uVar8 = 0xffffffffU >> (uVar2 & 0x1f) & ~(0xffffffffU >> (uVar8 & 0x1f)) | *puVar7;
+  }
+  else {
+    *puVar7 = 0xffffffffU >> (uVar2 & 0x1f) | *puVar7;
+    uVar6 = lVar3 + 4;
+    puVar7 = (uint *)uVar6;
+    if ((uVar6 & 0xffffffff) < (uVar4 & 0xffffffff)) {
+      lVar5 = (((uVar4 - uVar6) - 1 & 0xffffffff) >> 2) + 1;
+      for (lVar9 = lVar5; lVar9 != 0; lVar9 = lVar9 + -1) {
+        lVar3 = lVar3 + 4;
+        *(undefined4 *)lVar3 = 0xffffffff;
+      }
+      puVar7 = puVar7 + (int)lVar5;
+    }
+    uVar8 = *puVar7 | ~(0xffffffffU >> (uVar8 & 0x1f));
+  }
+  *puVar7 = uVar8;
+  return;
 }
 
 
@@ -146,10 +200,18 @@ longlong D3D__AllocateEdramMemory(undefined8 param_1,undefined4 *param_2)
 
 // 082BB6528  D3D::FreeEdramMemory  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/allocate.cpp:358)
 
-void D3D__FreeEdramMemory(void)
+void D3D__FreeEdramMemory(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  longlong lVar2;
+  
+  lVar2 = FUN_82c7e52c();
+  iVar1 = DAT_84d9a87c;
+  RtlEnterCriticalSection();
+  *(int *)(iVar1 + 0x1c) = (int)param_2 + *(int *)(iVar1 + 0x1c);
+  D3D__MarkBits(iVar1,lVar2,lVar2 + param_2,0);
+  RtlLeaveCriticalSection(iVar1);
+  return;
 }
 

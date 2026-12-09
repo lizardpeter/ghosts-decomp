@@ -71,6 +71,75 @@
 ; 082A73348  bdPresenceInfo::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdPresence/bdPresenceInfo.cpp:55)
   082A73348  7D8802A6             mfspr r12,LR
   082A7334C  48019C8D             bl 0x82a8cfd8
+  082A73350  3BE1FF80             subi r31,r1,0x80
+  082A73354  9421FF80             stwu r1,-0x80(r1)
+  082A73358  7C7E1B78             or r30,r3,r3
+  082A7335C  909F009C             stw r4,0x9c(r31)
+  082A73360  7C9D2378             or r29,r4,r4
+  082A73364  39600020             li r11,0x20
+  082A73368  38830032             addi r4,r3,0x32
+  082A7336C  91630054             stw r11,0x54(r3)
+  082A73370  3B830054             addi r28,r3,0x54
+  082A73374  807D0000             lwz r3,0x0(r29)
+  082A73378  4BFEF271             bl 0x82a625e8
+  082A7337C  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  082A73380  314BFFFF             subic r10,r11,0x1
+  082A73384  7D6A5910             subfe r11,r10,r11
+  082A73388  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  082A7338C  4182004C             beq 0x82a733d8
+  082A73390  817D0000             lwz r11,0x0(r29)
+  082A73394  2B0B0000             cmplwi cr6,r11,0x0
+  082A73398  917F0050             stw r11,0x50(r31)
+  082A7339C  419A0024             beq cr6,0x82a733c0
+  082A733A0  396B0004             addi r11,r11,0x4
+LAB_82a733a4:
+  082A733A4  7D2000A6             mfmsr r9
+  082A733A8  7DA10164             mtmsrd r13,1
+  082A733AC  7D405828             lwarx r10,0,r11
+  082A733B0  394A0001             addi r10,r10,0x1
+  082A733B4  7D40592D             stwcx. r10,0,r11
+  082A733B8  7D210164             mtmsrd r9,1
+  082A733BC  4082FFE8             bne 0x82a733a4
+LAB_82a733c0:
+  082A733C0  389E0008             addi r4,r30,0x8
+  082A733C4  387F0050             addi r3,r31,0x50
+  082A733C8  4BFF2461             bl 0x82a65828
+  082A733CC  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082A733D0  39600001             li r11,0x1
+  082A733D4  40820008             bne 0x82a733dc
+LAB_82a733d8:
+  082A733D8  39600000             li r11,0x0
+LAB_82a733dc:
+  082A733DC  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  082A733E0  41820020             beq 0x82a73400
+  082A733E4  38A0000A             li r5,0xa
+  082A733E8  807D0000             lwz r3,0x0(r29)
+  082A733EC  389E0028             addi r4,r30,0x28
+  082A733F0  4BFEF549             bl 0x82a62938
+  082A733F4  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082A733F8  39600001             li r11,0x1
+  082A733FC  40820008             bne 0x82a73404
+LAB_82a73400:
+  082A73400  39600000             li r11,0x0
+LAB_82a73404:
+  082A73404  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  082A73408  41820020             beq 0x82a73428
+  082A7340C  7F85E378             or r5,r28,r28
+  082A73410  807D0000             lwz r3,0x0(r29)
+  082A73414  389E0033             addi r4,r30,0x33
+  082A73418  4BFEF5B9             bl 0x82a629d0
+  082A7341C  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082A73420  39600001             li r11,0x1
+  082A73424  40820008             bne 0x82a7342c
+LAB_82a73428:
+  082A73428  39600000             li r11,0x0
+LAB_82a7342c:
+  082A7342C  557E063E             rlwinm r30,r11,0x0,0x18,0x1f
+  082A73430  7FA3EB78             or r3,r29,r29
+  082A73434  4BE2DAAD             bl 0x828a0ee0
+  082A73438  7FC3F378             or r3,r30,r30
+  082A7343C  383F0080             addi r1,r31,0x80
+  082A73440  48019BE8             b 0x82a8d028
 
 ; 082A732F0  bdPresenceInfo::`scalar_deleting_destructor'  (line unknown)
   082A732F0  7D8802A6             mfspr r12,LR

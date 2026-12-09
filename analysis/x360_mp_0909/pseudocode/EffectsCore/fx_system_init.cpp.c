@@ -187,28 +187,244 @@ void FXI_InitPool_Generic<FxTrail>(undefined4 *param_1,int param_2)
 void FX_ResetSystem(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int iVar1;
+  undefined2 uVar2;
+  int *piVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  int iVar7;
+  longlong lVar8;
+  
+  iVar1 = FUN_82c7e524();
+  memset(*(void **)(iVar1 + 0x20),0,0x90);
+  iVar7 = 0;
+  lVar8 = 0;
+  do {
+    uVar2 = FX_EffectToHandle(iVar1,lVar8 + (ulonglong)*(uint *)(iVar1 + 0x20));
+    lVar8 = lVar8 + 0x90;
+    *(undefined2 *)(iVar7 + *(int *)(iVar1 + 0x84)) = uVar2;
+    iVar7 = iVar7 + 2;
+  } while ((int)lVar8 < 0x24000);
+  iVar7 = *(int *)(iVar1 + 0x4c);
+  *(undefined4 *)(iVar1 + 0x78) = 0;
+  iVar4 = 0;
+  *(undefined4 *)(iVar1 + 0x7c) = 0;
+  piVar3 = (int *)(iVar7 + -0x20);
+  *(undefined4 *)(iVar1 + 0x80) = 0;
+  *(undefined4 *)(iVar1 + 0x5c) = 0;
+  lVar8 = 0x7ff;
+  do {
+    iVar4 = iVar4 + 1;
+    piVar3 = piVar3 + 8;
+    *piVar3 = iVar4;
+    lVar8 = lVar8 + -1;
+  } while (lVar8 != 0);
+  iVar5 = 0;
+  *(undefined4 *)(iVar4 * 0x20 + iVar7) = 0xffffffff;
+  iVar7 = *(int *)(iVar1 + 0x28);
+  lVar8 = 0xfe;
+  *(undefined4 *)(iVar1 + 0x38) = 0;
+  piVar3 = (int *)(iVar7 + -0x20);
+  do {
+    iVar5 = iVar5 + 1;
+    piVar3 = piVar3 + 8;
+    *piVar3 = iVar5;
+    lVar8 = lVar8 + -1;
+  } while (lVar8 != 0);
+  iVar4 = 0;
+  *(undefined4 *)(iVar5 * 0x20 + iVar7) = 0xffffffff;
+  iVar7 = *(int *)(iVar1 + 0x44);
+  lVar8 = 0x1f;
+  *(undefined4 *)(iVar1 + 0x60) = 0;
+  piVar3 = (int *)(iVar7 + -0x810);
+  do {
+    iVar4 = iVar4 + 1;
+    piVar3 = piVar3 + 0x204;
+    *piVar3 = iVar4;
+    lVar8 = lVar8 + -1;
+  } while (lVar8 != 0);
+  *(undefined4 *)(iVar4 * 0x810 + iVar7) = 0xffffffff;
+  iVar7 = *(int *)(iVar1 + 0x2c);
+  *(undefined4 *)(iVar1 + 0x3c) = 0;
+  iVar4 = 0;
+  lVar8 = 0x3f;
+  piVar3 = (int *)(iVar7 + -0x40);
+  do {
+    iVar4 = iVar4 + 1;
+    piVar3 = piVar3 + 0x10;
+    *piVar3 = iVar4;
+    lVar8 = lVar8 + -1;
+  } while (lVar8 != 0);
+  iVar5 = 0;
+  *(undefined4 *)(iVar4 * 0x40 + iVar7) = 0xffffffff;
+  lVar8 = 0x5f;
+  *(undefined4 *)(iVar1 + 0x40) = 0;
+  iVar7 = *(int *)(iVar1 + 0x30);
+  piVar3 = (int *)(iVar7 + -0x1c00);
+  do {
+    iVar5 = iVar5 + 1;
+    piVar3 = piVar3 + 0x700;
+    *piVar3 = iVar5;
+    lVar8 = lVar8 + -1;
+  } while (lVar8 != 0);
+  *(undefined4 *)(iVar5 * 0x1c00 + iVar7) = 0xffffffff;
+  iVar7 = *(int *)(iVar1 + 0x48);
+  *(undefined4 *)(iVar1 + 100) = 0;
+  iVar4 = 0;
+  lVar8 = 0x7ff;
+  piVar3 = (int *)(iVar7 + -0x20);
+  do {
+    iVar4 = iVar4 + 1;
+    piVar3 = piVar3 + 8;
+    *piVar3 = iVar4;
+    lVar8 = lVar8 + -1;
+  } while (lVar8 != 0);
+  iVar5 = 0;
+  *(undefined4 *)(iVar4 * 0x20 + iVar7) = 0xffffffff;
+  lVar8 = 0x7f;
+  *(undefined4 *)(iVar1 + 0x34) = 0;
+  iVar7 = *(int *)(iVar1 + 0x24);
+  piVar3 = (int *)(iVar7 + -0x18);
+  do {
+    iVar5 = iVar5 + 1;
+    piVar3 = piVar3 + 6;
+    *piVar3 = iVar5;
+    lVar8 = lVar8 + -1;
+  } while (lVar8 != 0);
+  iVar6 = 1;
+  iVar4 = 0;
+  *(undefined4 *)(iVar5 * 0x18 + iVar7) = 0xffffffff;
+  *(undefined4 *)(iVar1 + 600) = 0;
+  *(undefined4 *)(iVar1 + 0x24c) = 0;
+  *(undefined4 *)(iVar1 + 0x25c) = 0;
+  *(undefined4 *)(iVar1 + 0x250) = 0;
+  *(undefined4 *)(iVar1 + 0x254) = 0;
+  *(undefined4 *)(iVar1 + 0x260) = 0;
+  *(undefined4 *)(iVar1 + 0x244) = 0;
+  *(undefined4 *)(iVar1 + 0x264) = 0;
+  *(undefined4 *)(iVar1 + 0x268) = 0;
+  *(undefined4 *)(iVar1 + 0x26c) = 0;
+  *(undefined4 *)(iVar1 + 0x270) = 0;
+  *(undefined4 *)(iVar1 + 0x88) = 0;
+  *(undefined4 *)(iVar1 + 0x8c) = 0;
+  *(undefined4 *)(iVar1 + 0x68) = 0;
+  *(undefined4 *)(*(int *)(iVar1 + 0x6c) + 0x1000) = 0;
+  *(int *)(iVar1 + 0x74) = *(int *)(iVar1 + 0x6c) + 0x1010;
+  *(int *)(iVar1 + 0x70) = *(int *)(iVar1 + 0x6c);
+  do {
+    iVar7 = iVar4 + *(int *)(iVar1 + 0xb4);
+    iVar4 = iVar4 + 0x80;
+    *(int *)(iVar7 + 0x70) = iVar6;
+    iVar6 = iVar6 + 1;
+  } while (iVar6 < 0x400);
+  *(undefined4 *)(*(int *)(iVar1 + 0xb4) + 0x1fff0) = 0xffffffff;
+  **(undefined4 **)(iVar1 + 0xb8) = 0xffffffff;
+  **(undefined4 **)(iVar1 + 0xbc) = 0;
+  **(undefined4 **)(iVar1 + 0xc0) = 0;
+  *(undefined4 *)(iVar1 + 0xd0) = 0;
+  *(undefined4 *)(iVar1 + 0xd8) = 0;
+  *(undefined4 *)(iVar1 + 0xe0) = 0;
+  *(undefined4 *)(*(int *)(iVar1 + 200) + 0x34e3c) = 0;
+  *(undefined4 *)(*(int *)(iVar1 + 200) + 0x34e40) = 0;
+  *(undefined4 *)(*(int *)(iVar1 + 200) + 0x34e44) = 0;
+  *(undefined4 *)(*(int *)(iVar1 + 200) + 0x34e48) = 0;
+  *(undefined4 *)(*(int *)(iVar1 + 200) + 0x34d80) = 0;
+  return;
 }
 
 
 // 0826681A0  FX_InitSystem  (EffectsCore/fx_system_init.cpp:159)
 
-void FX_InitSystem(void)
+void * FX_InitSystem(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  undefined8 uVar1;
+  void *pvVar4;
+  ulonglong uVar2;
+  void *_Dst;
+  ulonglong uVar3;
+  
+  uVar1 = FUN_82c7e520();
+  pvVar4 = (void *)FX_GetSystem();
+  if (pvVar4 == (void *)0x0) {
+    MyAssertHandler(0xffffffff820afbd8,0xaa,0,0xffffffff82000c0c,0xffffffff82075a94);
+  }
+  memset(pvVar4,0,0x280);
+  uVar2 = FX_GetSystemBuffers(uVar1);
+  if ((uVar2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff820afbd8,0xad,0,0xffffffff82000c0c,0xffffffff820a6f6c);
+  }
+  _Dst = (void *)uVar2;
+  memset(_Dst,0,0x106680);
+  memset((void *)((int)_Dst + 0x35800),0xff,0x1000);
+  memset((void *)((int)_Dst + 0x36800),0xff,0x1000);
+  memset((void *)((int)_Dst + 0x34800),0xff,0x1000);
+  uVar3 = FX_GetSystemCommand(uVar1);
+  if ((uVar3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff820afbd8,0xb3,0,0xffffffff82000c0c,0xffffffff820a6f5c);
+  }
+  memset((void *)uVar3,0,0x34e80);
+  FX_LinkSystemBuffers(pvVar4,uVar2,uVar3);
+  FX_InitRandom();
+  FX_ResetSystem(pvVar4);
+  *(undefined4 *)((int)pvVar4 + 0x98) = 0;
+  *(undefined4 *)((int)pvVar4 + 0xa0) = 0xffffffff;
+  if (*(char *)((int)pvVar4 + 0x228) != '\0') {
+    MyAssertHandler(0xffffffff820afbd8,0xbe,0,0xffffffff82000c0c,0xffffffff820afd20);
+  }
+  *(undefined4 *)((int)pvVar4 + 0x1a0) = 0;
+  *(undefined4 *)((int)pvVar4 + 0xa4) = 1;
+  if (*(int *)((int)pvVar4 + 0x78) != 0) {
+    MyAssertHandler(0xffffffff820afbd8,0xc2,1,0xffffffff82000c0c,0xffffffff820afd00);
+  }
+  if (*(int *)((int)pvVar4 + 0x7c) != 0) {
+    MyAssertHandler(0xffffffff820afbd8,0xc3,1,0xffffffff82000c0c,0xffffffff820afce4);
+  }
+  if (*(int *)((int)pvVar4 + 0x80) != 0) {
+    MyAssertHandler(0xffffffff820afbd8,0xc4,1,0xffffffff82000c0c,0xffffffff820afcc4);
+  }
+  FX_InitMarksSystem(uVar1);
+  *(int *)((int)pvVar4 + 0xa8) = (int)uVar1;
+  *(undefined4 *)((int)pvVar4 + 0xc4) = 0x10;
+  pvVar4 = memset(&DAT_83907f00,0,0x4c10);
+  return pvVar4;
 }
 
 
 // 0826683C8  FX_ShutdownSystem  (EffectsCore/fx_system_init.cpp:215)
 
-void FX_ShutdownSystem(void)
+void * FX_ShutdownSystem(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  void *pvVar1;
+  void *_Dst;
+  
+  pvVar1 = (void *)FUN_82c7e528();
+  if (DAT_8390ebf4 != 0) {
+    _Dst = (void *)FX_GetSystem();
+    if (_Dst == (void *)0x0) {
+      MyAssertHandler(0xffffffff820afbd8,0xdf,0,0xffffffff82000c0c,0xffffffff82075a94);
+    }
+    pvVar1 = (void *)FX_GetSystemBuffers(pvVar1);
+    if (pvVar1 == (void *)0x0) {
+      MyAssertHandler(0xffffffff820afbd8,0xe1,0,0xffffffff82000c0c,0xffffffff820a6f6c);
+    }
+    if ((*(uint *)((int)_Dst + 0xc4) & 0x10) != 0) {
+      if (*(int *)((int)_Dst + 0xc0) == 0) {
+        MyAssertHandler(0xffffffff820afbd8,0xe5,0,0xffffffff82000c0c,0xffffffff820afdb8);
+      }
+      if (*(char *)(*(int *)((int)_Dst + 0xc0) + 2) != *(char *)(*(int *)((int)_Dst + 0xc0) + 1)) {
+        MyAssertHandler(0xffffffff820afbd8,0xe6,0,0xffffffff82000c0c,0xffffffff820afd88);
+      }
+      if (*(char *)(*(int *)((int)_Dst + 0xc0) + 2) != *(char *)(*(int *)((int)_Dst + 0xc0) + 3)) {
+        MyAssertHandler(0xffffffff820afbd8,0xe7,0,0xffffffff82000c0c,0xffffffff820afd58);
+      }
+    }
+    memset(_Dst,0,0x280);
+    pvVar1 = memset(pvVar1,0,0x106680);
+  }
+  return pvVar1;
 }
 
 
@@ -228,12 +444,10 @@ void FX_ErrorCleanup(void)
       iVar1 = 0;
       do {
         if ((ulonglong)DAT_8390ebf0 <= (uVar2 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff820afbd8,0x169,0,0xffffffff820afc38,uVar2);
         }
         iVar3 = iVar1 + DAT_8390ebf4;
         if (iVar3 == 0) {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff820afbd8,0x102,0,0xffffffff82000c0c,0xffffffff82075a94);
         }
         uVar2 = uVar2 + 1;
@@ -248,11 +462,23 @@ void FX_ErrorCleanup(void)
 
 // 082667978  FX_AllocateClientMemory  (EffectsCore/fx_system_init.cpp:269)
 
-void FX_AllocateClientMemory(void)
+void * FX_AllocateClientMemory(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int iVar1;
+  void *pvVar2;
+  
+  iVar1 = FUN_82c7e524();
+  DAT_8390ebf0 = iVar1;
+  PMem_TrackingPush(1);
+  DAT_8390ebf4 = (void *)PMem_AllocFromSource_NoDebug(iVar1 * 0x280,0x80,4,1);
+  DAT_8390ebf8 = (void *)PMem_AllocFromSource_NoDebug((longlong)iVar1 * 0x106680,0x80,4,1);
+  DAT_8390ebfc = (void *)PMem_AllocFromSource_NoDebug((longlong)iVar1 * 0x34e80,0x80,4,1);
+  PMem_TrackingPop(1);
+  memset(DAT_8390ebf4,0,iVar1 * 0x280);
+  memset(DAT_8390ebf8,0,(size_t)((longlong)iVar1 * 0x106680));
+  pvVar2 = memset(DAT_8390ebfc,0,(size_t)((longlong)iVar1 * 0x34e80));
+  return pvVar2;
 }
 
 
@@ -278,13 +504,43 @@ undefined8 FX_GetGlassVisInfo(void)
 }
 
 
+// 082667A88  FX_LinkSystemBuffers  (EffectsCore/fx_system_init.cpp:303)
+
+void FX_LinkSystemBuffers(int param_1,int param_2,int param_3)
+
+{
+  *(int *)(param_1 + 0x84) = param_2;
+  *(int *)(param_1 + 0xb4) = param_3;
+  *(int *)(param_1 + 200) = param_3;
+  *(int *)(param_1 + 0x24) = param_2 + 0x37800;
+  *(int *)(param_1 + 0x28) = param_2 + 0x48400;
+  *(int *)(param_1 + 0x44) = param_2 + 0x4a400;
+  *(int *)(param_1 + 0x30) = param_2 + 0x5b600;
+  *(int *)(param_1 + 0x4c) = param_2 + 0x24800;
+  *(int *)(param_1 + 0x20) = param_2 + 0x800;
+  *(int *)(param_1 + 0x2c) = param_2 + 0x5a600;
+  *(int *)(param_1 + 0x50) = param_2 + 0x34800;
+  *(int *)(param_1 + 0x54) = param_2 + 0x35800;
+  *(int *)(param_1 + 0x58) = param_2 + 0x36800;
+  *(int *)(param_1 + 0x6c) = param_2 + 0x103600;
+  *(int *)(param_1 + 0x48) = param_2 + 0x38400;
+  *(int *)(param_1 + 0xac) = param_2 + 0x105680;
+  *(int *)(param_1 + 0xb8) = param_3 + 0x20000;
+  *(int *)(param_1 + 0xbc) = param_3 + 0x20080;
+  *(int *)(param_1 + 0xc0) = param_3 + 0x20100;
+  *(int *)(param_1 + 0xcc) = param_3 + 0x21180;
+  *(int *)(param_1 + 0xd4) = param_3 + 0x25180;
+  *(int *)(param_1 + 0xdc) = param_3 + 0x2b180;
+  return;
+}
+
+
 // 082667B78  FX_GetSystemConst  (EffectsCore/fx_system_init.cpp:344)
 
 longlong FX_GetSystemConst(ulonglong param_1)
 
 {
   if ((ulonglong)DAT_8390ebf0 <= (param_1 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820afbd8,0x15d,0,0xffffffff820afc38,param_1);
   }
   return (param_1 + (param_1 & 0x3fffffff) * 4 & 0x1ffffff) * 0x80 + (ulonglong)DAT_8390ebf4;
@@ -297,7 +553,6 @@ longlong FX_GetSystem(ulonglong param_1)
 
 {
   if ((ulonglong)DAT_8390ebf0 <= (param_1 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820afbd8,0x169,0,0xffffffff820afc38,param_1);
   }
   return (param_1 + (param_1 & 0x3fffffff) * 4 & 0x1ffffff) * 0x80 + (ulonglong)DAT_8390ebf4;
@@ -310,7 +565,6 @@ longlong FX_GetSystemBuffers(ulonglong param_1)
 
 {
   if ((ulonglong)DAT_8390ebf0 <= (param_1 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820afbd8,0x175,0,0xffffffff820afc38,param_1);
   }
   return (longlong)(int)param_1 * 0x106680 + (ulonglong)DAT_8390ebf8;
@@ -323,7 +577,6 @@ longlong FX_GetSystemCommand(ulonglong param_1)
 
 {
   if ((ulonglong)DAT_8390ebf0 <= (param_1 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820afbd8,0x181,0,0xffffffff820afc38,param_1);
   }
   return (longlong)(int)param_1 * 0x34e80 + (ulonglong)DAT_8390ebfc;
@@ -336,7 +589,6 @@ longlong FX_GetMarksSystem(ulonglong param_1)
 
 {
   if (1 < (param_1 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820afbd8,0x18d,0,0xffffffff820afc80,param_1,2);
   }
   return param_1 * 0x1038 + -0x7c6f3480;

@@ -27,18 +27,168 @@ void __tzset(void)
 void __cdecl tzset_nolock(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  long lVar1;
+  int iVar2;
+  errno_t eVar3;
+  DWORD DVar4;
+  long *plVar5;
+  int *piVar6;
+  long local_30;
+  int local_2c;
+  long local_28 [10];
+  
   FUN_82c7e52c();
+  local_30 = 0;
+  local_2c = 0;
+  local_28[0] = 0;
+  _lock(7);
+  __tzname();
+  eVar3 = _get_timezone(&local_30);
+  if (eVar3 != 0) {
+                    /* WARNING: Subroutine does not return */
+    _invoke_watson((wchar_t *)0x0,(wchar_t *)0x0,(wchar_t *)0x0,0,0);
+  }
+  eVar3 = _get_daylight(&local_2c);
+  if (eVar3 == 0) {
+    eVar3 = _get_dstbias(local_28);
+    if (eVar3 == 0) {
+      ___lc_codepage_func();
+      DAT_84db3764 = 0;
+      DAT_82e183ec = 0xffffffff;
+      DAT_82e183e0 = 0xffffffff;
+      if (DAT_84db3768 != (void *)0x0) {
+        free(DAT_84db3768);
+        DAT_84db3768 = (void *)0x0;
+      }
+      DVar4 = GetTimeZoneInformation((LPTIME_ZONE_INFORMATION)&DAT_84db36b8);
+      if (DVar4 != 0xffffffff) {
+        local_30 = DAT_84db36b8 * 0x3c;
+        DAT_84db3764 = 1;
+        if (DAT_84db36fe != 0) {
+          local_30 = DAT_84db370c * 0x3c + local_30;
+        }
+        if ((DAT_84db3752 == 0) || (DAT_84db3760 == 0)) {
+          local_2c = 0;
+          local_28[0] = 0;
+        }
+        else {
+          local_28[0] = (DAT_84db3760 - DAT_84db370c) * 0x3c;
+          local_2c = 1;
+        }
+      }
+      lVar1 = local_30;
+      plVar5 = __timezone();
+      iVar2 = local_2c;
+      *plVar5 = lVar1;
+      piVar6 = __daylight();
+      lVar1 = local_28[0];
+      *piVar6 = iVar2;
+      plVar5 = __dstbias();
+      *plVar5 = lVar1;
+      FUN_82c8d8c4();
+      return;
+    }
+                    /* WARNING: Subroutine does not return */
+    _invoke_watson((wchar_t *)0x0,(wchar_t *)0x0,(wchar_t *)0x0,0,0);
+  }
+                    /* WARNING: Subroutine does not return */
+  _invoke_watson((wchar_t *)0x0,(wchar_t *)0x0,(wchar_t *)0x0,0,0);
 }
 
 
 // 082C8D8E8  cvtdate  (<external>/bt/278379/core/public/xbox/xdk/df-src/crt/tzset.c:283)
 
-void cvtdate(void)
+/* WARNING: Removing unreachable block (ram,0x82c8db00) */
+
+void cvtdate(undefined8 param_1,int param_2,ulonglong param_3,ulonglong param_4,int param_5,
+            int param_6,int param_7,int param_8)
 
 {
+  int iVar1;
+  errno_t eVar2;
+  int iVar3;
+  int iVar4;
+  undefined4 *puVar5;
+  uint uVar6;
+  longlong lVar7;
+  int iVar8;
+  int in_stack_00000054;
+  int in_stack_0000005c;
+  int in_stack_00000064;
+  long local_40 [16];
+  
+  iVar1 = FUN_82c7e520();
+  local_40[0] = 0;
+  iVar8 = (int)param_3;
+  if (param_2 == 1) {
+    lVar7 = param_3 + ((longlong)(iVar8 >> 2) + (ulonglong)(iVar8 < 0 && (param_3 & 3) != 0) &
+                      0x3fffffff) * -4;
+    iVar4 = (int)param_4;
+    if (((lVar7 == 0) && (param_3 != (longlong)(iVar8 / 100) * 100)) ||
+       (param_3 + 0x76c == (longlong)((int)(param_3 + 0x76c) / 400) * 400)) {
+      puVar5 = &DAT_82e18378 + iVar4;
+    }
+    else {
+      puVar5 = (undefined4 *)(&DAT_82e183ac + iVar4 * 4);
+    }
+    uVar6 = iVar8 - 1;
+    iVar3 = (int)(((iVar8 + 299) / 400 - (int)uVar6 / 100) +
+                  ((int)uVar6 >> 2) + (uint)((int)uVar6 < 0 && (uVar6 & 3) != 0) + iVar8 * 0x16d +
+                  puVar5[-1] + 1 + -0x63db) % 7;
+    param_7 = (param_5 * 7 - iVar3) + puVar5[-1] + 1 + param_6;
+    if (iVar3 <= param_6) {
+      param_7 = param_7 + -7;
+    }
+    if (param_5 == 5) {
+      if ((((int)lVar7 == 0) && (param_3 != (longlong)(iVar8 / 100) * 100)) ||
+         (param_3 + 0x76c == (longlong)((int)(param_3 + 0x76c) / 400) * 400)) {
+        iVar4 = (&DAT_82e18378)[iVar4];
+      }
+      else {
+        iVar4 = *(int *)(&DAT_82e183ac + iVar4 * 4);
+      }
+      if (iVar4 < param_7) {
+        param_7 = param_7 + -7;
+      }
+    }
+  }
+  else {
+    if (((param_3 ==
+          ((longlong)(iVar8 >> 2) + (ulonglong)(iVar8 < 0 && (param_3 & 3) != 0) & 0x3fffffff) << 2)
+        && (param_3 != (longlong)(iVar8 / 100) * 100)) ||
+       (param_3 + 0x76c == (longlong)((int)(param_3 + 0x76c) / 400) * 400)) {
+      puVar5 = &DAT_82e18378;
+    }
+    else {
+      puVar5 = (undefined4 *)&DAT_82e183ac;
+    }
+    param_7 = *(int *)((int)puVar5 + (int)((param_4 & 0xffffffff) << 2) + -4) + param_7;
+  }
+  in_stack_00000064 =
+       ((param_8 * 0x3c + in_stack_00000054) * 0x3c + in_stack_0000005c) * 1000 + in_stack_00000064;
+  iVar4 = iVar8;
+  if (iVar1 != 1) {
+    DAT_82e183f0 = param_7;
+    DAT_82e183f4 = in_stack_00000064;
+    eVar2 = _get_dstbias(local_40);
+    if (eVar2 != 0) {
                     /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+      _invoke_watson((wchar_t *)0x0,(wchar_t *)0x0,(wchar_t *)0x0,0,0);
+    }
+    DAT_82e183f4 = local_40[0] * 1000 + DAT_82e183f4;
+    iVar4 = DAT_82e183e0;
+    param_7 = DAT_82e183e4;
+    in_stack_00000064 = DAT_82e183e8;
+    DAT_82e183ec = iVar8;
+    if (86399999 < DAT_82e183f4) {
+      DAT_82e183f0 = DAT_82e183f0 + 1;
+      DAT_82e183f4 = DAT_82e183f4 + -86400000;
+    }
+  }
+  DAT_82e183e8 = in_stack_00000064;
+  DAT_82e183e4 = param_7;
+  DAT_82e183e0 = iVar4;
+  return;
 }
 
 
@@ -61,10 +211,85 @@ int _isindst(tm *_Time)
 /* WARNING: Unknown calling convention: __cdecl */
 /* isindst_nolock */
 
-void __cdecl isindst_nolock(void)
+ulonglong __cdecl isindst_nolock(void)
 
 {
+  uint uVar1;
+  uint *puVar2;
+  errno_t eVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  ulonglong uVar6;
+  undefined8 uVar7;
+  undefined8 uVar8;
+  int local_40 [16];
+  
+  puVar2 = (uint *)FUN_82c7e524();
+  local_40[0] = 0;
+  eVar3 = _get_daylight(local_40);
+  if (eVar3 != 0) {
                     /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+    _invoke_watson((wchar_t *)0x0,(wchar_t *)0x0,(wchar_t *)0x0,0,0);
+  }
+  if (local_40[0] != 0) {
+    uVar1 = puVar2[5];
+    if ((uVar1 != DAT_82e183e0) || (uVar1 != DAT_82e183ec)) {
+      if (DAT_84db3764 == 0) {
+        uVar4 = 3;
+        uVar5 = 2;
+        uVar8 = 0xb;
+        uVar7 = 1;
+        if ((int)uVar1 < 0x6b) {
+          uVar4 = 4;
+          uVar5 = 1;
+          uVar8 = 10;
+          uVar7 = 5;
+        }
+        cvtdate(1,1,uVar1,uVar4,uVar5,0,0,2);
+        cvtdate(0,1,puVar2[5],uVar8,uVar7,0,0,2);
+      }
+      else {
+        if (DAT_84db3750 == 0) {
+          cvtdate(1,1,uVar1,DAT_84db3752,DAT_84db3756,DAT_84db3754,0,DAT_84db3758);
+        }
+        else {
+          cvtdate(1,0,uVar1,DAT_84db3752,0,0,DAT_84db3756,DAT_84db3758);
+        }
+        if (DAT_84db36fc == 0) {
+          cvtdate(0,1,puVar2[5],DAT_84db36fe,DAT_84db3702,DAT_84db3700,0,DAT_84db3704);
+        }
+        else {
+          cvtdate(0,0,puVar2[5],DAT_84db36fe,0,0,DAT_84db3702,DAT_84db3704);
+        }
+      }
+    }
+    uVar1 = puVar2[7];
+    if ((int)DAT_82e183e4 < DAT_82e183f0) {
+      if (((int)DAT_82e183e4 <= (int)uVar1) && ((int)uVar1 <= DAT_82e183f0)) {
+        if (((int)DAT_82e183e4 < (int)uVar1) && ((int)uVar1 < DAT_82e183f0)) {
+          return 1;
+        }
+LAB_82c8ddc8:
+        uVar6 = (((ulonglong)puVar2[2] * 0x3c + (ulonglong)puVar2[1]) * 0x3c + (ulonglong)*puVar2) *
+                1000;
+        if (uVar1 != DAT_82e183e4) {
+          return ((~(DAT_82e183f4 ^ uVar6) & 0xffffffff) >> 0x1f) +
+                 (ulonglong)(DAT_82e183f4 <= uVar6) & 1;
+        }
+        return (ulonglong)(DAT_82e183e8 >> 0x1f) + (longlong)((int)uVar6 >> 0x1f) +
+               (ulonglong)(DAT_82e183e8 <= uVar6);
+      }
+    }
+    else {
+      if ((int)uVar1 < DAT_82e183f0) {
+        return 1;
+      }
+      if ((int)DAT_82e183e4 < (int)uVar1) {
+        return 1;
+      }
+      if (((int)uVar1 <= DAT_82e183f0) || ((int)DAT_82e183e4 <= (int)uVar1)) goto LAB_82c8ddc8;
+    }
+  }
+  return 0;
 }
 

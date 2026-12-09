@@ -34,6 +34,18 @@
 ; 0828CB8F0  GetLobbyMemberStat  (ui_mp/ui_party.cpp:29)
   0828CB8F0  7D8802A6             mfspr r12,LR
   0828CB8F4  483B2C39             bl 0x82c7e52c
+  0828CB8F8  9421FF90             stwu r1,-0x70(r1)
+  0828CB8FC  7C9F2378             or r31,r4,r4
+  0828CB900  7CBE2B78             or r30,r5,r5
+  0828CB904  4BCD136D             bl 0x8259cc70
+  0828CB908  7C7D1B78             or r29,r3,r3
+  0828CB90C  4BC8FCD5             bl 0x8255b5e0
+  0828CB910  7FA4EB78             or r4,r29,r29
+  0828CB914  7FE5FB78             or r5,r31,r31
+  0828CB918  7FC6F378             or r6,r30,r30
+  0828CB91C  4BCCEE05             bl 0x8259a720
+  0828CB920  38210070             addi r1,r1,0x70
+  0828CB924  483B2C58             b 0x82c7e57c
 
 ; 0828CB928  GetLobbyMemberSkill  (ui_mp/ui_party.cpp:35)
   0828CB928  7D8802A6             mfspr r12,LR
@@ -154,6 +166,29 @@ LAB_828cba98:
 ; 0828CBAD0  GetLobbyMemberPartyIcon  (ui_mp/ui_party.cpp:68)
   0828CBAD0  7D8802A6             mfspr r12,LR
   0828CBAD4  483B2A59             bl 0x82c7e52c
+  0828CBAD8  9421FF90             stwu r1,-0x70(r1)
+  0828CBADC  7C9E2378             or r30,r4,r4
+  0828CBAE0  7CBF2B78             or r31,r5,r5
+  0828CBAE4  4BCD118D             bl 0x8259cc70
+  0828CBAE8  7C7D1B78             or r29,r3,r3
+  0828CBAEC  4BC8FAF5             bl 0x8255b5e0
+  0828CBAF0  7FA4EB78             or r4,r29,r29
+  0828CBAF4  7FC5F378             or r5,r30,r30
+  0828CBAF8  4BCCE6B1             bl 0x8259a1a8
+  0828CBAFC  2F030000             cmpwi cr6,r3,0x0
+  0828CBB00  419A0020             beq cr6,0x828cbb20
+  0828CBB04  3D60821F             lis r11,-0x7de1
+  0828CBB08  38800007             li r4,0x7
+  0828CBB0C  386BE560             subi r3,r11,0x1aa0
+  0828CBB10  481C82A9             bl 0x82a93db8
+  0828CBB14  907F0000             stw r3,0x0(r31)
+  0828CBB18  38210070             addi r1,r1,0x70
+  0828CBB1C  483B2A60             b 0x82c7e57c
+LAB_828cbb20:
+  0828CBB20  39600000             li r11,0x0
+  0828CBB24  917F0000             stw r11,0x0(r31)
+  0828CBB28  38210070             addi r1,r1,0x70
+  0828CBB2C  483B2A50             b 0x82c7e57c
 
 ; 0828CBB30  IsHeadsetPresentForLobbyMember  (ui_mp/ui_party.cpp:89)
   0828CBB30  7D8802A6             mfspr r12,LR
@@ -178,6 +213,18 @@ LAB_828cba98:
 ; 0828CBB78  GetLobbyMemberRankIcon  (ui_mp/ui_party.cpp:96)
   0828CBB78  7D8802A6             mfspr r12,LR
   0828CBB7C  483B29B1             bl 0x82c7e52c
+  0828CBB80  9421FF90             stwu r1,-0x70(r1)
+  0828CBB84  7C9F2378             or r31,r4,r4
+  0828CBB88  7CBE2B78             or r30,r5,r5
+  0828CBB8C  4BCD10E5             bl 0x8259cc70
+  0828CBB90  7C7D1B78             or r29,r3,r3
+  0828CBB94  4BC8FA4D             bl 0x8255b5e0
+  0828CBB98  7FA4EB78             or r4,r29,r29
+  0828CBB9C  7FE5FB78             or r5,r31,r31
+  0828CBBA0  7FC6F378             or r6,r30,r30
+  0828CBBA4  4BCCD97D             bl 0x82599520
+  0828CBBA8  38210070             addi r1,r1,0x70
+  0828CBBAC  483B29D0             b 0x82c7e57c
 
 ; 0828CBBB0  GetLobbyMemberRank  (ui_mp/ui_party.cpp:101)
   0828CBBB0  7D8802A6             mfspr r12,LR
@@ -243,6 +290,32 @@ LAB_828cba98:
 ; 0828CBC88  IsPartyMemberAway  (ui_mp/ui_party.cpp:125)
   0828CBC88  7D8802A6             mfspr r12,LR
   0828CBC8C  483B28A1             bl 0x82c7e52c
+  0828CBC90  9421FF90             stwu r1,-0x70(r1)
+  0828CBC94  3D60830F             lis r11,-0x7cf1
+  0828CBC98  7C7E1B78             or r30,r3,r3
+  0828CBC9C  3BEB3F38             addi r31,r11,0x3f38
+  0828CBCA0  7C9D2378             or r29,r4,r4
+  0828CBCA4  817F16DC             lwz r11,0x16dc(r31)
+  0828CBCA8  2F0B0000             cmpwi cr6,r11,0x0
+  0828CBCAC  409A0028             bne cr6,0x828cbcd4
+  0828CBCB0  3D608208             lis r11,-0x7df8
+  0828CBCB4  3D408200             lis r10,-0x7e00
+  0828CBCB8  3D20821F             lis r9,-0x7de1
+  0828CBCBC  38EB9134             subi r7,r11,0x6ecc
+  0828CBCC0  38CA0C0C             addi r6,r10,0xc0c
+  0828CBCC4  3869E510             subi r3,r9,0x1af0
+  0828CBCC8  38A00000             li r5,0x0
+  0828CBCCC  3880007E             li r4,0x7e
+  0828CBCD0  48021E91             bl 0x828edb60
+LAB_828cbcd4:
+  0828CBCD4  7FC3F378             or r3,r30,r30
+  0828CBCD8  4BCD0F99             bl 0x8259cc70
+  0828CBCDC  7C641B78             or r4,r3,r3
+  0828CBCE0  7FE3FB78             or r3,r31,r31
+  0828CBCE4  7FA5EB78             or r5,r29,r29
+  0828CBCE8  4BCCD241             bl 0x82598f28
+  0828CBCEC  38210070             addi r1,r1,0x70
+  0828CBCF0  483B288C             b 0x82c7e57c
 
 ; 0828CBCF8  IsPartyMemberTalking  (ui_mp/ui_party.cpp:133)
   0828CBCF8  7D8802A6             mfspr r12,LR
@@ -477,42 +550,179 @@ LAB_828cbfac:
 ; 0828CC000  GetTeamMemberXuid  (ui_mp/ui_party.cpp:237)
   0828CC000  7D8802A6             mfspr r12,LR
   0828CC004  483B2529             bl 0x82c7e52c
+  0828CC008  9421FF90             stwu r1,-0x70(r1)
+  0828CC00C  7C9F2378             or r31,r4,r4
+  0828CC010  7CBE2B78             or r30,r5,r5
+  0828CC014  4BCD0C5D             bl 0x8259cc70
+  0828CC018  7C7D1B78             or r29,r3,r3
+  0828CC01C  4BC8F5C5             bl 0x8255b5e0
+  0828CC020  7FA4EB78             or r4,r29,r29
+  0828CC024  7FE5FB78             or r5,r31,r31
+  0828CC028  7FC6F378             or r6,r30,r30
+  0828CC02C  4BCCDB65             bl 0x82599b90
+  0828CC030  38210070             addi r1,r1,0x70
+  0828CC034  483B2548             b 0x82c7e57c
 
 ; 0828CC038  GetTeamMemberName  (ui_mp/ui_party.cpp:243)
   0828CC038  7D8802A6             mfspr r12,LR
   0828CC03C  483B24F1             bl 0x82c7e52c
+  0828CC040  9421FF90             stwu r1,-0x70(r1)
+  0828CC044  7C9F2378             or r31,r4,r4
+  0828CC048  7CBE2B78             or r30,r5,r5
+  0828CC04C  4BCD0C25             bl 0x8259cc70
+  0828CC050  7C7D1B78             or r29,r3,r3
+  0828CC054  4BC8F58D             bl 0x8255b5e0
+  0828CC058  7FA4EB78             or r4,r29,r29
+  0828CC05C  7FE5FB78             or r5,r31,r31
+  0828CC060  7FC6F378             or r6,r30,r30
+  0828CC064  4BCCD9BD             bl 0x82599a20
+  0828CC068  38210070             addi r1,r1,0x70
+  0828CC06C  483B2510             b 0x82c7e57c
 
 ; 0828CC070  GetTeamMemberStat  (ui_mp/ui_party.cpp:249)
   0828CC070  7D8802A6             mfspr r12,LR
   0828CC074  483B24B5             bl 0x82c7e528
+  0828CC078  9421FF80             stwu r1,-0x80(r1)
+  0828CC07C  7C9F2378             or r31,r4,r4
+  0828CC080  7CBE2B78             or r30,r5,r5
+  0828CC084  7CDD3378             or r29,r6,r6
+  0828CC088  4BCD0BE9             bl 0x8259cc70
+  0828CC08C  7C7C1B78             or r28,r3,r3
+  0828CC090  4BC8F551             bl 0x8255b5e0
+  0828CC094  7F84E378             or r4,r28,r28
+  0828CC098  7FE5FB78             or r5,r31,r31
+  0828CC09C  7FC6F378             or r6,r30,r30
+  0828CC0A0  7FA7EB78             or r7,r29,r29
+  0828CC0A4  4BCCE725             bl 0x8259a7c8
+  0828CC0A8  38210080             addi r1,r1,0x80
+  0828CC0AC  483B24CC             b 0x82c7e578
 
 ; 0828CC0B0  GetTeamMemberSkill  (ui_mp/ui_party.cpp:255)
   0828CC0B0  7D8802A6             mfspr r12,LR
   0828CC0B4  483B2479             bl 0x82c7e52c
+  0828CC0B8  9421FF90             stwu r1,-0x70(r1)
+  0828CC0BC  7C9F2378             or r31,r4,r4
+  0828CC0C0  7CBE2B78             or r30,r5,r5
+  0828CC0C4  4BCD0BAD             bl 0x8259cc70
+  0828CC0C8  7C7D1B78             or r29,r3,r3
+  0828CC0CC  4BC8F515             bl 0x8255b5e0
+  0828CC0D0  7FA4EB78             or r4,r29,r29
+  0828CC0D4  7FE5FB78             or r5,r31,r31
+  0828CC0D8  7FC6F378             or r6,r30,r30
+  0828CC0DC  4BCCD96D             bl 0x82599a48
+  0828CC0E0  38210070             addi r1,r1,0x70
+  0828CC0E4  483B2498             b 0x82c7e57c
 
 ; 0828CC0E8  IsTeamMemberTalking  (ui_mp/ui_party.cpp:262)
   0828CC0E8  7D8802A6             mfspr r12,LR
   0828CC0EC  483B2441             bl 0x82c7e52c
+  0828CC0F0  9421FF90             stwu r1,-0x70(r1)
+  0828CC0F4  7C9F2378             or r31,r4,r4
+  0828CC0F8  7CBE2B78             or r30,r5,r5
+  0828CC0FC  4BCD0B75             bl 0x8259cc70
+  0828CC100  7C7D1B78             or r29,r3,r3
+  0828CC104  4BC8F4DD             bl 0x8255b5e0
+  0828CC108  7FA4EB78             or r4,r29,r29
+  0828CC10C  7FE5FB78             or r5,r31,r31
+  0828CC110  7FC6F378             or r6,r30,r30
+  0828CC114  4BCCDABD             bl 0x82599bd0
+  0828CC118  38210070             addi r1,r1,0x70
+  0828CC11C  483B2460             b 0x82c7e57c
 
 ; 0828CC120  IsTeamMemberMuted  (ui_mp/ui_party.cpp:268)
   0828CC120  7D8802A6             mfspr r12,LR
   0828CC124  483B2409             bl 0x82c7e52c
+  0828CC128  9421FF90             stwu r1,-0x70(r1)
+  0828CC12C  7C9F2378             or r31,r4,r4
+  0828CC130  7CBE2B78             or r30,r5,r5
+  0828CC134  4BCD0B3D             bl 0x8259cc70
+  0828CC138  7C7D1B78             or r29,r3,r3
+  0828CC13C  4BC8F4A5             bl 0x8255b5e0
+  0828CC140  7FA4EB78             or r4,r29,r29
+  0828CC144  7FE5FB78             or r5,r31,r31
+  0828CC148  7FC6F378             or r6,r30,r30
+  0828CC14C  4BCCDAC5             bl 0x82599c10
+  0828CC150  38210070             addi r1,r1,0x70
+  0828CC154  483B2428             b 0x82c7e57c
 
 ; 0828CC158  IsHeadsetPresentForTeamMember  (ui_mp/ui_party.cpp:274)
   0828CC158  7D8802A6             mfspr r12,LR
   0828CC15C  483B23D1             bl 0x82c7e52c
+  0828CC160  9421FF90             stwu r1,-0x70(r1)
+  0828CC164  7C9F2378             or r31,r4,r4
+  0828CC168  7CBE2B78             or r30,r5,r5
+  0828CC16C  4BCD0B05             bl 0x8259cc70
+  0828CC170  7C7D1B78             or r29,r3,r3
+  0828CC174  4BC8F46D             bl 0x8255b5e0
+  0828CC178  7FA4EB78             or r4,r29,r29
+  0828CC17C  7FE5FB78             or r5,r31,r31
+  0828CC180  7FC6F378             or r6,r30,r30
+  0828CC184  4BCCDB0D             bl 0x82599c90
+  0828CC188  38210070             addi r1,r1,0x70
+  0828CC18C  483B23F0             b 0x82c7e57c
 
 ; 0828CC190  GetTeamMemberRankIcon  (ui_mp/ui_party.cpp:281)
   0828CC190  7D8802A6             mfspr r12,LR
   0828CC194  483B2395             bl 0x82c7e528
+  0828CC198  9421FF80             stwu r1,-0x80(r1)
+  0828CC19C  7C9F2378             or r31,r4,r4
+  0828CC1A0  7CBE2B78             or r30,r5,r5
+  0828CC1A4  7CDD3378             or r29,r6,r6
+  0828CC1A8  4BCD0AC9             bl 0x8259cc70
+  0828CC1AC  7C7C1B78             or r28,r3,r3
+  0828CC1B0  4BC8F431             bl 0x8255b5e0
+  0828CC1B4  7F84E378             or r4,r28,r28
+  0828CC1B8  7FE5FB78             or r5,r31,r31
+  0828CC1BC  7FC6F378             or r6,r30,r30
+  0828CC1C0  7FA7EB78             or r7,r29,r29
+  0828CC1C4  4BCCDB45             bl 0x82599d08
+  0828CC1C8  38210080             addi r1,r1,0x80
+  0828CC1CC  483B23AC             b 0x82c7e578
 
 ; 0828CC1D0  GetTeamMemberRank  (ui_mp/ui_party.cpp:287)
   0828CC1D0  7D8802A6             mfspr r12,LR
   0828CC1D4  483B2359             bl 0x82c7e52c
+  0828CC1D8  9421FF90             stwu r1,-0x70(r1)
+  0828CC1DC  7C9F2378             or r31,r4,r4
+  0828CC1E0  7CBE2B78             or r30,r5,r5
+  0828CC1E4  4BCD0A8D             bl 0x8259cc70
+  0828CC1E8  7C7D1B78             or r29,r3,r3
+  0828CC1EC  4BC8F3F5             bl 0x8255b5e0
+  0828CC1F0  7FA4EB78             or r4,r29,r29
+  0828CC1F4  7FE5FB78             or r5,r31,r31
+  0828CC1F8  7FC6F378             or r6,r30,r30
+  0828CC1FC  4BCCDB45             bl 0x82599d40
+  0828CC200  38210070             addi r1,r1,0x70
+  0828CC204  483B2378             b 0x82c7e57c
 
 ; 0828CC208  GetTeamMembersPartyIcon  (ui_mp/ui_party.cpp:293)
   0828CC208  7D8802A6             mfspr r12,LR
   0828CC20C  483B231D             bl 0x82c7e528
+  0828CC210  9421FF80             stwu r1,-0x80(r1)
+  0828CC214  7C9E2378             or r30,r4,r4
+  0828CC218  7CBD2B78             or r29,r5,r5
+  0828CC21C  7CDF3378             or r31,r6,r6
+  0828CC220  4BCD0A51             bl 0x8259cc70
+  0828CC224  7C7C1B78             or r28,r3,r3
+  0828CC228  4BC8F3B9             bl 0x8255b5e0
+  0828CC22C  7F84E378             or r4,r28,r28
+  0828CC230  7FC5F378             or r5,r30,r30
+  0828CC234  7FA6EB78             or r6,r29,r29
+  0828CC238  4BCCE009             bl 0x8259a240
+  0828CC23C  2F030000             cmpwi cr6,r3,0x0
+  0828CC240  419A0020             beq cr6,0x828cc260
+  0828CC244  3D60821F             lis r11,-0x7de1
+  0828CC248  38800007             li r4,0x7
+  0828CC24C  386BE560             subi r3,r11,0x1aa0
+  0828CC250  481C7B69             bl 0x82a93db8
+  0828CC254  907F0000             stw r3,0x0(r31)
+  0828CC258  38210080             addi r1,r1,0x80
+  0828CC25C  483B231C             b 0x82c7e578
+LAB_828cc260:
+  0828CC260  39600000             li r11,0x0
+  0828CC264  917F0000             stw r11,0x0(r31)
+  0828CC268  38210080             addi r1,r1,0x80
+  0828CC26C  483B230C             b 0x82c7e578
 
 ; 0828CC270  GetPrivateLobbyStatus  (ui_mp/ui_party.cpp:304)
   0828CC270  7D8802A6             mfspr r12,LR

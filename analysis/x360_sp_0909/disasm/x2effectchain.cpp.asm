@@ -27,6 +27,48 @@
 ; 082A2AFD8  XAUDIO2::CX2EffectChain::~CX2EffectChain  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/x2effectchain.cpp:168)
   082A2AFD8  7D8802A6             mfspr r12,LR
   082A2AFDC  48062001             bl 0x82a8cfdc
+  082A2AFE0  9421FF90             stwu r1,-0x70(r1)
+  082A2AFE4  7C7E1B78             or r30,r3,r3
+  082A2AFE8  3BA30014             addi r29,r3,0x14
+  082A2AFEC  4800003C             b 0x82a2b028
+LAB_82a2aff0:
+  082A2AFF0  807F0000             lwz r3,0x0(r31)
+  082A2AFF4  3CA01337             lis r5,0x1337
+  082A2AFF8  38800000             li r4,0x0
+  082A2AFFC  60A5F001             ori r5,r5,0xf001
+  082A2B000  81630000             lwz r11,0x0(r3)
+  082A2B004  816B0004             lwz r11,0x4(r11)
+  082A2B008  7D6903A6             mtspr CTR,r11
+  082A2B00C  4E800421             bctrl
+  082A2B010  817E0010             lwz r11,0x10(r30)
+  082A2B014  809F0000             lwz r4,0x0(r31)
+  082A2B018  806B0054             lwz r3,0x54(r11)
+  082A2B01C  4BFE955D             bl 0x82a14578
+  082A2B020  7FE3FB78             or r3,r31,r31
+  082A2B024  4BFFD2AD             bl 0x82a282d0
+LAB_82a2b028:
+  082A2B028  7FA3EB78             or r3,r29,r29
+  082A2B02C  4800B49D             bl 0x82a364c8
+  082A2B030  7C7F1B79             or. r31,r3,r3
+  082A2B034  4082FFBC             bne 0x82a2aff0
+  082A2B038  817E0008             lwz r11,0x8(r30)
+  082A2B03C  2B0B0000             cmplwi cr6,r11,0x0
+  082A2B040  419A0028             beq cr6,0x82a2b068
+LAB_82a2b044:
+  082A2B044  7D2000A6             mfmsr r9
+  082A2B048  7DA10164             mtmsrd r13,1
+  082A2B04C  7D405828             lwarx r10,0,r11
+  082A2B050  394AFFFF             subi r10,r10,0x1
+  082A2B054  7D40592D             stwcx. r10,0,r11
+  082A2B058  7D210164             mtmsrd r9,1
+  082A2B05C  4082FFE8             bne 0x82a2b044
+  082A2B060  39600000             li r11,0x0
+  082A2B064  917E0008             stw r11,0x8(r30)
+LAB_82a2b068:
+  082A2B068  7FA3EB78             or r3,r29,r29
+  082A2B06C  4BFEF52D             bl 0x82a1a598
+  082A2B070  38210070             addi r1,r1,0x70
+  082A2B074  48061FB8             b 0x82a8d02c
 
 ; 082A2B078  XAUDIO2::CX2EffectChain::Initialize  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/x2effectchain.cpp:199)
   082A2B078  7D8802A6             mfspr r12,LR
@@ -93,6 +135,29 @@ LAB_82a2b0f8:
   082A2B160  3C802097             lis r4,0x2097
   082A2B164  83830418             lwz r28,0x418(r3)
   082A2B168  4BD6E281             bl 0x827993e8
+  082A2B16C  578B06B5             rlwinm. r11,r28,0x0,0x1a,0x1a
+  082A2B170  40820018             bne 0x82a2b188
+  082A2B174  578B06F7             rlwinm. r11,r28,0x0,0x1b,0x1b
+  082A2B178  41820018             beq 0x82a2b190
+  082A2B17C  817F0008             lwz r11,0x8(r31)
+  082A2B180  7F185840             cmplw cr6,r24,r11
+  082A2B184  409A000C             bne cr6,0x82a2b190
+LAB_82a2b188:
+  082A2B188  7F5DD378             or r29,r26,r26
+  082A2B18C  48000034             b 0x82a2b1c0
+LAB_82a2b190:
+  082A2B190  815B0010             lwz r10,0x10(r27)
+  082A2B194  38C00000             li r6,0x0
+  082A2B198  38800000             li r4,0x0
+  082A2B19C  80BF0008             lwz r5,0x8(r31)
+  082A2B1A0  816A0054             lwz r11,0x54(r10)
+  082A2B1A4  80EA0068             lwz r7,0x68(r10)
+  082A2B1A8  386B025C             addi r3,r11,0x25c
+  082A2B1AC  4BFEDE6D             bl 0x82a19018
+  082A2B1B0  3163FFFF             subic r11,r3,0x1
+  082A2B1B4  7C7D1B78             or r29,r3,r3
+  082A2B1B8  7D6B5910             subfe r11,r11,r11
+  082A2B1BC  7D7EB038             and r30,r11,r22
 LAB_82a2b1c0:
   082A2B1C0  80610054             lwz r3,0x54(r1)
   082A2B1C4  81630000             lwz r11,0x0(r3)
@@ -299,6 +364,89 @@ LAB_82a2adbc:
   082A2ADC8  EBC1FFE8             ld r30,-0x18(r1)
   082A2ADCC  EBE1FFF0             ld r31,-0x10(r1)
   082A2ADD0  4E800020             blr
+
+; 082A2ADD8  XAUDIO2::CX2EffectChain::EnableEffect  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/x2effectchain.cpp:479)
+  082A2ADD8  81630034             lwz r11,0x34(r3)
+  082A2ADDC  7F045840             cmplw cr6,r4,r11
+  082A2ADE0  40980024             bge cr6,0x82a2ae04
+  082A2ADE4  8163002C             lwz r11,0x2c(r3)
+  082A2ADE8  2B040000             cmplwi cr6,r4,0x0
+  082A2ADEC  419A0010             beq cr6,0x82a2adfc
+  082A2ADF0  7C8903A6             mtspr CTR,r4
+LAB_82a2adf4:
+  082A2ADF4  816B0004             lwz r11,0x4(r11)
+  082A2ADF8  4200FFFC             bdnz 0x82a2adf4
+LAB_82a2adfc:
+  082A2ADFC  816B0000             lwz r11,0x0(r11)
+  082A2AE00  48000008             b 0x82a2ae08
+LAB_82a2ae04:
+  082A2AE04  39600000             li r11,0x0
+LAB_82a2ae08:
+  082A2AE08  806B0000             lwz r3,0x0(r11)
+  082A2AE0C  38800000             li r4,0x0
+  082A2AE10  81630000             lwz r11,0x0(r3)
+  082A2AE14  816B0010             lwz r11,0x10(r11)
+  082A2AE18  7D6903A6             mtspr CTR,r11
+  082A2AE1C  4E800420             bctr
+
+; 082A2AE20  XAUDIO2::CX2EffectChain::DisableEffect  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/x2effectchain.cpp:508)
+  082A2AE20  81630034             lwz r11,0x34(r3)
+  082A2AE24  7F045840             cmplw cr6,r4,r11
+  082A2AE28  40980024             bge cr6,0x82a2ae4c
+  082A2AE2C  8163002C             lwz r11,0x2c(r3)
+  082A2AE30  2B040000             cmplwi cr6,r4,0x0
+  082A2AE34  419A0010             beq cr6,0x82a2ae44
+  082A2AE38  7C8903A6             mtspr CTR,r4
+LAB_82a2ae3c:
+  082A2AE3C  816B0004             lwz r11,0x4(r11)
+  082A2AE40  4200FFFC             bdnz 0x82a2ae3c
+LAB_82a2ae44:
+  082A2AE44  816B0000             lwz r11,0x0(r11)
+  082A2AE48  48000008             b 0x82a2ae50
+LAB_82a2ae4c:
+  082A2AE4C  39600000             li r11,0x0
+LAB_82a2ae50:
+  082A2AE50  806B0000             lwz r3,0x0(r11)
+  082A2AE54  38800000             li r4,0x0
+  082A2AE58  81630000             lwz r11,0x0(r3)
+  082A2AE5C  816B0014             lwz r11,0x14(r11)
+  082A2AE60  7D6903A6             mtspr CTR,r11
+  082A2AE64  4E800420             bctr
+
+; 082A2AE68  XAUDIO2::CX2EffectChain::GetEffectState  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/x2effectchain.cpp:536)
+  082A2AE68  7D8802A6             mfspr r12,LR
+  082A2AE6C  9181FFF8             stw r12,-0x8(r1)
+  082A2AE70  FBE1FFF0             std r31,-0x10(r1)
+  082A2AE74  9421FFA0             stwu r1,-0x60(r1)
+  082A2AE78  81630034             lwz r11,0x34(r3)
+  082A2AE7C  7CBF2B78             or r31,r5,r5
+  082A2AE80  7F045840             cmplw cr6,r4,r11
+  082A2AE84  40980024             bge cr6,0x82a2aea8
+  082A2AE88  8163002C             lwz r11,0x2c(r3)
+  082A2AE8C  2B040000             cmplwi cr6,r4,0x0
+  082A2AE90  419A0010             beq cr6,0x82a2aea0
+  082A2AE94  7C8903A6             mtspr CTR,r4
+LAB_82a2ae98:
+  082A2AE98  816B0004             lwz r11,0x4(r11)
+  082A2AE9C  4200FFFC             bdnz 0x82a2ae98
+LAB_82a2aea0:
+  082A2AEA0  816B0000             lwz r11,0x0(r11)
+  082A2AEA4  48000008             b 0x82a2aeac
+LAB_82a2aea8:
+  082A2AEA8  39600000             li r11,0x0
+LAB_82a2aeac:
+  082A2AEAC  806B0000             lwz r3,0x0(r11)
+  082A2AEB0  38800000             li r4,0x0
+  082A2AEB4  81630000             lwz r11,0x0(r3)
+  082A2AEB8  816B0018             lwz r11,0x18(r11)
+  082A2AEBC  7D6903A6             mtspr CTR,r11
+  082A2AEC0  4E800421             bctrl
+  082A2AEC4  907F0000             stw r3,0x0(r31)
+  082A2AEC8  38210060             addi r1,r1,0x60
+  082A2AECC  8181FFF8             lwz r12,-0x8(r1)
+  082A2AED0  7D8803A6             mtspr LR,r12
+  082A2AED4  EBE1FFF0             ld r31,-0x10(r1)
+  082A2AED8  4E800020             blr
 
 ; 082A2AEE0  XAUDIO2::CX2EffectChain::SetEffectParameters  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/x2effectchain.cpp:564)
   082A2AEE0  81630034             lwz r11,0x34(r3)

@@ -2,10 +2,120 @@
 
 // 082C7BFD0  mp_invmod_slow  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtommath-0.41/bn_mp_invmod_slow.c:20)
 
-void mp_invmod_slow(void)
+undefined8 mp_invmod_slow(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined8 uVar1;
+  undefined8 uVar2;
+  int iVar3;
+  int *piVar4;
+  int *piVar5;
+  int *piVar6;
+  int local_b0 [3];
+  uint *local_a4;
+  int local_a0 [3];
+  uint *local_94;
+  int local_90 [3];
+  uint *local_84;
+  int local_80 [3];
+  uint *local_74;
+  int local_70 [3];
+  uint *local_64;
+  int local_60 [3];
+  uint *local_54;
+  int local_50 [3];
+  uint *local_44;
+  int local_40 [3];
+  uint *local_34;
+  
+  uVar1 = FUN_82c7e528();
+  if ((((int *)param_2)[2] == 1) || (*(int *)param_2 == 0)) {
+    return 0xfffffffffffffffd;
+  }
+  uVar2 = mp_init_multi(local_40,local_50,local_70,local_80,local_90,local_60,local_b0,local_a0);
+  if ((int)uVar2 != 0) {
+    return uVar2;
+  }
+  uVar1 = mp_mod(uVar1,param_2,local_40);
+  if (((int)uVar1 == 0) && (uVar1 = mp_copy(param_2,local_50), (int)uVar1 == 0)) {
+    if ((local_40[0] < 1) ||
+       ((((*local_34 & 1) != 0 || (local_50[0] < 1)) || ((*local_44 & 1) != 0)))) {
+      uVar1 = mp_copy(local_40,local_70);
+      if (((int)uVar1 == 0) && (uVar1 = mp_copy(local_50,local_80), (int)uVar1 == 0)) {
+        mp_set(local_90,1);
+        mp_set(local_a0,1);
+        do {
+          while ((0 < local_70[0] && ((*local_64 & 1) == 0))) {
+            uVar1 = mp_div_2(local_70,local_70);
+            if ((((int)uVar1 != 0) ||
+                ((((0 < local_90[0] && ((*local_84 & 1) == 1)) ||
+                  ((0 < local_60[0] && ((*local_54 & 1) == 1)))) &&
+                 ((uVar1 = mp_add(local_90,local_50,local_90), (int)uVar1 != 0 ||
+                  (uVar1 = mp_sub(local_60,local_40,local_60), (int)uVar1 != 0)))))) ||
+               ((uVar1 = mp_div_2(local_90,local_90), (int)uVar1 != 0 ||
+                (uVar1 = mp_div_2(local_60,local_60), (int)uVar1 != 0)))) goto LAB_82c7c428;
+          }
+          while ((0 < local_80[0] && ((*local_74 & 1) == 0))) {
+            uVar1 = mp_div_2(local_80,local_80);
+            if (((int)uVar1 != 0) ||
+               (((((0 < local_b0[0] && ((*local_a4 & 1) == 1)) ||
+                  ((0 < local_a0[0] && ((*local_94 & 1) == 1)))) &&
+                 ((uVar1 = mp_add(local_b0,local_50,local_b0), (int)uVar1 != 0 ||
+                  (uVar1 = mp_sub(local_a0,local_40,local_a0), (int)uVar1 != 0)))) ||
+                ((uVar1 = mp_div_2(local_b0,local_b0), (int)uVar1 != 0 ||
+                 (uVar1 = mp_div_2(local_a0,local_a0), (int)uVar1 != 0)))))) goto LAB_82c7c428;
+          }
+          iVar3 = mp_cmp(local_70,local_80);
+          if (iVar3 == -1) {
+            uVar1 = mp_sub(local_80,local_70,local_80);
+            if (((int)uVar1 != 0) || (uVar1 = mp_sub(local_b0,local_90,local_b0), (int)uVar1 != 0))
+            break;
+            piVar6 = local_a0;
+            piVar5 = local_60;
+            piVar4 = local_a0;
+          }
+          else {
+            uVar1 = mp_sub(local_70,local_80,local_70);
+            if (((int)uVar1 != 0) || (uVar1 = mp_sub(local_90,local_b0,local_90), (int)uVar1 != 0))
+            break;
+            piVar6 = local_60;
+            piVar5 = local_a0;
+            piVar4 = local_60;
+          }
+          uVar1 = mp_sub(piVar4,piVar5,piVar6);
+          if ((int)uVar1 != 0) break;
+          if (local_70[0] == 0) {
+            iVar3 = mp_cmp_d(local_80,1);
+            if (iVar3 != 0) goto LAB_82c7c388;
+            iVar3 = mp_cmp_d(local_b0,0);
+            goto joined_r0x82c7c3a0;
+          }
+        } while( true );
+      }
+    }
+    else {
+LAB_82c7c388:
+      uVar1 = 0xfffffffffffffffd;
+    }
+  }
+  goto LAB_82c7c428;
+joined_r0x82c7c3a0:
+  if (iVar3 != -1) goto LAB_82c7c3d4;
+  uVar1 = mp_add(local_b0,param_2,local_b0);
+  if ((int)uVar1 != 0) goto LAB_82c7c428;
+  iVar3 = mp_cmp_d(local_b0,0);
+  goto joined_r0x82c7c3a0;
+LAB_82c7c3d4:
+  iVar3 = mp_cmp_mag(local_b0,param_2);
+  while (iVar3 != -1) {
+    uVar1 = mp_sub(local_b0,param_2,local_b0);
+    if ((int)uVar1 != 0) goto LAB_82c7c428;
+    iVar3 = mp_cmp_mag(local_b0,param_2);
+  }
+  mp_exch(local_b0,param_3);
+  uVar1 = 0;
+LAB_82c7c428:
+  mp_clear_multi(local_40,local_50,local_70,local_80,local_90,local_60,local_b0,local_a0);
+  return uVar1;
 }
 

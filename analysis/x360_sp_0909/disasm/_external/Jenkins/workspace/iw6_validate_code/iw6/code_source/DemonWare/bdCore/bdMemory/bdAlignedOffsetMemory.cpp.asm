@@ -3,6 +3,56 @@
 ; 082A64E50  bdAlignedOffsetMalloc  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdMemory/bdAlignedOffsetMemory.cpp:17)
   082A64E50  7D8802A6             mfspr r12,LR
   082A64E54  48028189             bl 0x82a8cfdc
+  082A64E58  9421FF90             stwu r1,-0x70(r1)
+  082A64E5C  3BA4FFFF             subi r29,r4,0x1
+  082A64E60  7CBE2B78             or r30,r5,r5
+  082A64E64  7FAB2039             and. r11,r29,r4
+  082A64E68  41820038             beq 0x82a64ea0
+  082A64E6C  3CA08224             lis r5,-0x7ddc
+  082A64E70  3D608224             lis r11,-0x7ddc
+  082A64E74  3D408224             lis r10,-0x7ddc
+  082A64E78  3D208200             lis r9,-0x7e00
+  082A64E7C  38653E58             addi r3,r5,0x3e58
+  082A64E80  390B3E24             addi r8,r11,0x3e24
+  082A64E84  38EA3E04             addi r7,r10,0x3e04
+  082A64E88  38C90FD4             addi r6,r9,0xfd4
+  082A64E8C  38A00000             li r5,0x0
+  082A64E90  38800015             li r4,0x15
+  082A64E94  4BCEC275             bl 0x82751108
+LAB_82a64e98:
+  082A64E98  38600000             li r3,0x0
+  082A64E9C  4800006C             b 0x82a64f08
+LAB_82a64ea0:
+  082A64EA0  7D64F214             add r11,r4,r30
+  082A64EA4  3BEB0004             addi r31,r11,0x4
+  082A64EA8  7C7F1A14             add r3,r31,r3
+  082A64EAC  4BD6C1BD             bl 0x827d1068
+  082A64EB0  28030000             cmplwi r3,0x0
+  082A64EB4  4182FFE4             beq 0x82a64e98
+  082A64EB8  7D63FA14             add r11,r3,r31
+  082A64EBC  7D6BE878             andc r11,r11,r29
+  082A64EC0  7FFE5850             subf r31,r30,r11
+  082A64EC4  7FAB5839             and. r11,r29,r11
+  082A64EC8  907FFFFC             stw r3,-0x4(r31)
+  082A64ECC  41820038             beq 0x82a64f04
+  082A64ED0  7FABF839             and. r11,r29,r31
+  082A64ED4  41820030             beq 0x82a64f04
+  082A64ED8  3CA08224             lis r5,-0x7ddc
+  082A64EDC  3D608224             lis r11,-0x7ddc
+  082A64EE0  3D408224             lis r10,-0x7ddc
+  082A64EE4  3D208200             lis r9,-0x7e00
+  082A64EE8  38653E58             addi r3,r5,0x3e58
+  082A64EEC  390B3DD8             addi r8,r11,0x3dd8
+  082A64EF0  38EA3DB8             addi r7,r10,0x3db8
+  082A64EF4  38C90FD4             addi r6,r9,0xfd4
+  082A64EF8  38A00000             li r5,0x0
+  082A64EFC  3880002B             li r4,0x2b
+  082A64F00  4BCEC209             bl 0x82751108
+LAB_82a64f04:
+  082A64F04  7FE3FB78             or r3,r31,r31
+LAB_82a64f08:
+  082A64F08  38210070             addi r1,r1,0x70
+  082A64F0C  48028120             b 0x82a8d02c
 
 ; 082A64F10  bdAlignedOffsetFree  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdMemory/bdAlignedOffsetMemory.cpp:50)
   082A64F10  8063FFFC             lwz r3,-0x4(r3)
@@ -11,3 +61,25 @@
 ; 082A64F18  bdAlignedOffsetRealloc  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdMemory/bdAlignedOffsetMemory.cpp:64)
   082A64F18  7D8802A6             mfspr r12,LR
   082A64F1C  480280BD             bl 0x82a8cfd8
+  082A64F20  9421FF80             stwu r1,-0x80(r1)
+  082A64F24  7CBF2B78             or r31,r5,r5
+  082A64F28  7C7D1B78             or r29,r3,r3
+  082A64F2C  7C9E2378             or r30,r4,r4
+  082A64F30  7CE53B78             or r5,r7,r7
+  082A64F34  7CC43378             or r4,r6,r6
+  082A64F38  7FE3FB78             or r3,r31,r31
+  082A64F3C  4BFFFF15             bl 0x82a64e50
+  082A64F40  7C7C1B78             or r28,r3,r3
+  082A64F44  7F1FF040             cmplw cr6,r31,r30
+  082A64F48  7FE5FB78             or r5,r31,r31
+  082A64F4C  41980008             blt cr6,0x82a64f54
+  082A64F50  7FC5F378             or r5,r30,r30
+LAB_82a64f54:
+  082A64F54  7FA4EB78             or r4,r29,r29
+  082A64F58  7F83E378             or r3,r28,r28
+  082A64F5C  480286A5             bl 0x82a8d600
+  082A64F60  807DFFFC             lwz r3,-0x4(r29)
+  082A64F64  4BD6C0A5             bl 0x827d1008
+  082A64F68  7F83E378             or r3,r28,r28
+  082A64F6C  38210080             addi r1,r1,0x80
+  082A64F70  480280B8             b 0x82a8d028

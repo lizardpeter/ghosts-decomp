@@ -52,6 +52,64 @@ LAB_82ac5068:
 ; 082AC50D8  R_GetStageIndex  (gfx_d3d/r_stages.cpp:57)
   082AC50D8  7D8802A6             mfspr r12,LR
   082AC50DC  481B9445             bl 0x82c7e520
+  082AC50E0  9421FF60             stwu r1,-0xa0(r1)
+  082AC50E4  3D6083B8             lis r11,-0x7c48
+  082AC50E8  7C7E1B78             or r30,r3,r3
+  082AC50EC  3BAB9F00             subi r29,r11,0x6100
+  082AC50F0  3BE00001             li r31,0x1
+  082AC50F4  897D00A0             lbz r11,0xa0(r29)
+  082AC50F8  2B0B0001             cmplwi cr6,r11,0x1
+  082AC50FC  409900A4             ble cr6,0x82ac51a0
+  082AC5100  3D208226             lis r9,-0x7dda
+  082AC5104  3D408200             lis r10,-0x7e00
+  082AC5108  3D608226             lis r11,-0x7dda
+  082AC510C  3B89F568             subi r28,r9,0xa98
+  082AC5110  3B6A0C0C             addi r27,r10,0xc0c
+  082AC5114  3B4BF5F4             subi r26,r11,0xa0c
+LAB_82ac5118:
+  082AC5118  2B1F0000             cmplwi cr6,r31,0x0
+  082AC511C  409A001C             bne cr6,0x82ac5138
+  082AC5120  7F47D378             or r7,r26,r26
+  082AC5124  7F66DB78             or r6,r27,r27
+  082AC5128  7F83E378             or r3,r28,r28
+  082AC512C  38A00000             li r5,0x0
+  082AC5130  3880002F             li r4,0x2f
+  082AC5134  4BE28A2D             bl 0x828edb60
+LAB_82ac5138:
+  082AC5138  57EA103A             rlwinm r10,r31,0x2,0x0,0x1d
+  082AC513C  817D009C             lwz r11,0x9c(r29)
+  082AC5140  C01E0000             lfs f0,0x0(r30)
+  082AC5144  38810050             addi r4,r1,0x50
+  082AC5148  7D5F5214             add r10,r31,r10
+  082AC514C  C1BE0004             lfs f13,0x4(r30)
+  082AC5150  C19E0008             lfs f12,0x8(r30)
+  082AC5154  554A103A             rlwinm r10,r10,0x2,0x0,0x1d
+  082AC5158  7D6A5A14             add r11,r10,r11
+  082AC515C  C16B0004             lfs f11,0x4(r11)
+  082AC5160  ED405828             fsubs f10,f0,f11
+  082AC5164  D1410050             stfs f10,0x50(r1)
+  082AC5168  C12B0008             lfs f9,0x8(r11)
+  082AC516C  ED0D4828             fsubs f8,f13,f9
+  082AC5170  D1010054             stfs f8,0x54(r1)
+  082AC5174  C0EB000C             lfs f7,0xc(r11)
+  082AC5178  ECCC3828             fsubs f6,f12,f7
+  082AC517C  D0C10058             stfs f6,0x58(r1)
+  082AC5180  A06B0010             lhz r3,0x10(r11)
+  082AC5184  4BC8169D             bl 0x82746820
+  082AC5188  2F030000             cmpwi cr6,r3,0x0
+  082AC518C  409A0020             bne cr6,0x82ac51ac
+  082AC5190  897D00A0             lbz r11,0xa0(r29)
+  082AC5194  3BFF0001             addi r31,r31,0x1
+  082AC5198  7F1F5840             cmplw cr6,r31,r11
+  082AC519C  4198FF7C             blt cr6,0x82ac5118
+LAB_82ac51a0:
+  082AC51A0  38600000             li r3,0x0
+  082AC51A4  382100A0             addi r1,r1,0xa0
+  082AC51A8  481B93C8             b 0x82c7e570
+LAB_82ac51ac:
+  082AC51AC  7FE3FB78             or r3,r31,r31
+  082AC51B0  382100A0             addi r1,r1,0xa0
+  082AC51B4  481B93BC             b 0x82c7e570
 
 ; 082AC51B8  R_GetActiveStageIndex  (gfx_d3d/r_stages.cpp:142)
   082AC51B8  4BFFFF20             b 0x82ac50d8
@@ -92,3 +150,40 @@ LAB_82ac4ff4:
 ; 082AC51C0  R_UpdateActiveStage  (gfx_d3d/r_stages.cpp:158)
   082AC51C0  7D8802A6             mfspr r12,LR
   082AC51C4  481B9369             bl 0x82c7e52c
+  082AC51C8  9421FF90             stwu r1,-0x70(r1)
+  082AC51CC  3D6083B8             lis r11,-0x7c48
+  082AC51D0  39400001             li r10,0x1
+  082AC51D4  3BCB9F00             subi r30,r11,0x6100
+  082AC51D8  99430014             stb r10,0x14(r3)
+  082AC51DC  7C7F1B78             or r31,r3,r3
+  082AC51E0  7C9D2378             or r29,r4,r4
+  082AC51E4  893E00A0             lbz r9,0xa0(r30)
+  082AC51E8  2B090000             cmplwi cr6,r9,0x0
+  082AC51EC  409A0028             bne cr6,0x82ac5214
+  082AC51F0  3D608226             lis r11,-0x7dda
+  082AC51F4  3D408200             lis r10,-0x7e00
+  082AC51F8  3D208226             lis r9,-0x7dda
+  082AC51FC  38EBF610             subi r7,r11,0x9f0
+  082AC5200  38CA0C0C             addi r6,r10,0xc0c
+  082AC5204  3869F568             subi r3,r9,0xa98
+  082AC5208  38A00000             li r5,0x0
+  082AC520C  388000AD             li r4,0xad
+  082AC5210  4BE28951             bl 0x828edb60
+LAB_82ac5214:
+  082AC5214  7FA3EB78             or r3,r29,r29
+  082AC5218  4BFFFEC1             bl 0x82ac50d8
+  082AC521C  5469103A             rlwinm r9,r3,0x2,0x0,0x1d
+  082AC5220  39600005             li r11,0x5
+  082AC5224  815E009C             lwz r10,0x9c(r30)
+  082AC5228  7D234A14             add r9,r3,r9
+  082AC522C  391FFFFC             subi r8,r31,0x4
+  082AC5230  5529103A             rlwinm r9,r9,0x2,0x0,0x1d
+  082AC5234  7D6903A6             mtspr CTR,r11
+  082AC5238  7D695214             add r11,r9,r10
+  082AC523C  396BFFFC             subi r11,r11,0x4
+LAB_82ac5240:
+  082AC5240  854B0004             lwzu r10,0x4(r11)
+  082AC5244  95480004             stwu r10,0x4(r8)
+  082AC5248  4200FFF8             bdnz 0x82ac5240
+  082AC524C  38210070             addi r1,r1,0x70
+  082AC5250  481B932C             b 0x82c7e57c

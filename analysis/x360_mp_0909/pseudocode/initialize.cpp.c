@@ -214,8 +214,37 @@ LAB_82bc1358:
 void D3D__UninitializePresentationParameters(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  int iVar2;
+  ulonglong uVar3;
+  
+  iVar1 = FUN_82c7e52c();
+  iVar2 = KeGetCurrentProcessType();
+  if (iVar2 != 2) {
+    D3D__XBMEndCapture(iVar1);
+  }
+  if (*(int *)(iVar1 + 0x30) != 0) {
+    D3DDevice_SetDepthStencilSurface(iVar1,0);
+    uVar3 = 0;
+    do {
+      D3DDevice_SetRenderTarget(iVar1,uVar3,0);
+      uVar3 = uVar3 + 1;
+    } while ((uVar3 & 0xffffffff) < 4);
+    D3DDevice_BlockUntilIdle(iVar1);
+  }
+  if (*(int *)(iVar1 + 0x3b94) != 0) {
+    D3DResource_Release();
+    *(undefined4 *)(iVar1 + 0x3b94) = 0;
+  }
+  if (*(int *)(iVar1 + 0x3b98) != 0) {
+    D3DResource_Release();
+    *(undefined4 *)(iVar1 + 0x3b98) = 0;
+  }
+  if (*(int *)(iVar1 + 0x3b90) != 0) {
+    D3DResource_Release();
+    *(undefined4 *)(iVar1 + 0x3b90) = 0;
+  }
+  return;
 }
 
 
@@ -352,11 +381,80 @@ uint D3D__Set3DVideoFormat(undefined8 param_1)
 
 // 082BC0BA0  D3D::VideoModeInitialize  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/initialize.cpp:630)
 
-void D3D__VideoModeInitialize(void)
+void D3D__VideoModeInitialize(undefined8 param_1,int *param_2,int param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  float fVar1;
+  uint uVar2;
+  int iVar4;
+  undefined8 uVar3;
+  undefined8 uVar5;
+  undefined8 *puVar6;
+  uint uVar7;
+  longlong lVar8;
+  undefined8 uStack_b8;
+  int local_b0;
+  int iStack_ac;
+  undefined1 auStack_80 [72];
+  ushort local_38;
+  ushort local_36;
+  ushort local_2a;
+  
+  iVar4 = FUN_82c7e52c();
+  if (param_3 == 0) goto LAB_82bc0cec;
+  uVar7 = 0;
+  if (((param_2[0x10] & 0x3fU) == 7) || ((param_2[0x10] & 0x3fU) == 0x36)) {
+    uVar7 = 0x8000000;
+  }
+  uVar7 = (param_2[0x11] & 3U) << 0x1c | 0x40000000 | uVar7;
+  if ((*param_2 == 0x2d0) && ((param_2[1] == 0x1e0 || (param_2[1] == 0x240)))) {
+    uVar7 = uVar7 | 2;
+  }
+  uVar2 = param_2[0xb] & 0x30;
+  if ((param_2[0xb] & 0x30U) == 0) {
+    puVar6 = &uStack_b8;
+    lVar8 = 6;
+    do {
+      puVar6 = puVar6 + 1;
+      *puVar6 = 0;
+      lVar8 = lVar8 + -1;
+    } while (lVar8 != 0);
+    VdQueryVideoMode(&local_b0);
+    if (((local_b0 == 0x500) && (iStack_ac == 0x5be)) ||
+       ((local_b0 == 0x780 && (iStack_ac == 0x89d)))) {
+      VdSetDisplayModeOverride(0,0,0);
+      uVar3 = 0;
+      goto LAB_82bc0ce0;
+    }
+  }
+  else {
+    if (uVar2 == 0x20) {
+      fVar1 = 50.0;
+LAB_82bc0c5c:
+      uVar5 = 0x5be;
+      uVar3 = 0x500;
+    }
+    else {
+      if (uVar2 != 0x30) {
+        fVar1 = 59.94;
+        goto LAB_82bc0c5c;
+      }
+      uVar3 = 0x780;
+      uVar5 = 0x89d;
+      fVar1 = 24.0;
+    }
+    VdSetDisplayModeOverride((double)fVar1,uVar3,uVar5);
+    uVar3 = 3;
+LAB_82bc0ce0:
+    D3D__Set3DVideoFormat(uVar3);
+  }
+  VdSetDisplayMode(uVar7);
+LAB_82bc0cec:
+  VdGetCurrentDisplayInformation(auStack_80);
+  *(uint *)(iVar4 + 0x55d4) = (uint)local_38;
+  *(uint *)(iVar4 + 0x55d8) = (uint)local_36;
+  *(uint *)(iVar4 + 0x55dc) = (uint)local_2a;
+  return;
 }
 
 
@@ -460,11 +558,101 @@ bool D3D__InitializeCommonDeviceState(int param_1)
 
 // 082BC1498  D3D::InitializeHardwareDevice  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/initialize.cpp:932)
 
-void D3D__InitializeHardwareDevice(void)
+undefined8 D3D__InitializeHardwareDevice(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  code *pcVar1;
+  int iVar3;
+  int iVar4;
+  undefined8 uVar2;
+  void *pvVar5;
+  undefined4 uVar6;
+  uint *puVar7;
+  LARGE_INTEGER local_30 [6];
+  
+  iVar3 = FUN_82c7e528();
+  RtlInitializeCriticalSection(iVar3 + 0x3c08);
+  RtlInitializeCriticalSection(iVar3 + 0x3c24);
+  *(undefined1 *)(iVar3 + 0x5fe4) = 0;
+  *(undefined4 *)(iVar3 + 0x5fe8) = 0;
+  *(int *)(iVar3 + 0x5fec) = iVar3 + 0x5fec;
+  *(int *)(iVar3 + 0x5ff0) = iVar3 + 0x5fec;
+  *(byte *)(iVar3 + 0x2b3e) = *(byte *)(iVar3 + 0x2b3e) | 4;
+  iVar4 = D3D__DriverInitialize(iVar3);
+  if (iVar4 == 0) {
+LAB_82bc14f8:
+    uVar2 = 0;
+  }
+  else {
+    iVar4 = KeGetCurrentProcessType();
+    pcVar1 = Ordinal_447_exref;
+    if (iVar4 != 2) {
+      pcVar1 = Ordinal_446_exref;
+    }
+    *(int *)pcVar1 = iVar3;
+    DAT_84d9a7f8 = DAT_84d9a7f8 + 1;
+    pvVar5 = (void *)XMemAlloc(0x80,0xffffffffa5800000);
+    *(void **)(iVar3 + 0x2b10) = pvVar5;
+    if (pvVar5 != (void *)0x0) {
+      memset(pvVar5,0,0x80);
+      DAT_84d9a7f8 = DAT_84d9a7f8 + 1;
+      pvVar5 = (void *)XMemAlloc(0x20,0xffffffff95800000);
+      *(void **)(iVar3 + 0x2b14) = pvVar5;
+      if (pvVar5 != (void *)0x0) {
+        memset(pvVar5,0,0x20);
+        iVar4 = XConfigUserSettings__GetVideoFlags(iVar3 + 0x42f8);
+        if ((((-1 < iVar4) &&
+             (iVar4 = D3DDevice_SetRingBufferParameters(iVar3,param_2 + 0x48), iVar4 == 0)) &&
+            (iVar4 = D3D__InitializeAsyncResources(iVar3), iVar4 != 0)) &&
+           (((iVar4 = D3D__InitializeAsyncCommandBuffers(iVar3), iVar4 != 0 &&
+             (iVar4 = D3D__InitializeXps(iVar3), iVar4 != 0)) &&
+            (iVar4 = D3D__InitializeGprAllocation(iVar3), iVar4 != 0)))) {
+          *(undefined4 *)(iVar3 + 0x55e4) = 0xffffffff;
+          *(undefined4 *)(iVar3 + 0x55e8) = 0xffffffff;
+          D3D__XenonGpu_Initialize(iVar3);
+          iVar4 = D3D__InitializePresentationParameters(iVar3,param_2);
+          if (iVar4 != 0) {
+            D3D__InitializeApiState(iVar3);
+            *(undefined4 *)(iVar3 + 0x3670) = 0;
+            XMemFree(0,0xffffffffb1800000);
+            if (*(int *)Ordinal_89_exref == 0) {
+              puVar7 = (uint *)0x0;
+            }
+            else {
+              puVar7 = *(uint **)(*(int *)Ordinal_89_exref + 0x20);
+            }
+            if (puVar7 != (uint *)0x0) {
+              if (8 < *puVar7) {
+                puVar7[1] = iVar3 + 0x42fc;
+                puVar7[2] = iVar3 + 0x4300;
+              }
+              puVar7[6] = iVar3 + 0x425c;
+              puVar7[7] = iVar3 + 0x55f4;
+            }
+            D3D__CDevice__KickOff(iVar3);
+            QueryPerformanceFrequency(local_30);
+            *(float *)(iVar3 + 0x5600) = (float)(longlong)local_30[0];
+            *(float *)(iVar3 + 0x5604) = 1.0 / (float)(longlong)local_30[0];
+            D3D__InitXBDMInterface(iVar3);
+            D3D__TrainEDRAM(iVar3,1,1);
+            D3D__ResetAllState(iVar3,0);
+            if (DAT_84d9a838 == 0) {
+              uVar6 = VdIsHSIOTrainingSucceeded();
+              DAT_84d9a838 = (uint)LZCOUNT(uVar6) >> 5;
+            }
+            iVar4 = KeGetCurrentProcessType();
+            if (iVar4 != 2) {
+              D3D__XBMInitialize(iVar3);
+            }
+            return 1;
+          }
+        }
+        goto LAB_82bc14f8;
+      }
+    }
+    uVar2 = 0xffffffff8007000e;
+  }
+  return uVar2;
 }
 
 
@@ -483,13 +671,122 @@ undefined8 D3D__InitializeCommandBufferDevice(int param_1)
 }
 
 
+// 082BC0F48  D3D::FreePerfCounterMemory  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/initialize.cpp:1132)
+
+void D3D__FreePerfCounterMemory(int param_1)
+
+{
+  if (*(int *)(param_1 + 0x30) != 0) {
+    D3DDevice_BlockUntilIdle(param_1);
+  }
+  if (*(int *)(param_1 + 0x5630) != 0) {
+    XMemFree(*(int *)(param_1 + 0x5630),0x24800000);
+    *(undefined4 *)(param_1 + 0x5630) = 0;
+  }
+  if (*(int *)(param_1 + 0x562c) != 0) {
+    XMemFree(*(int *)(param_1 + 0x562c),0xffffffffb1800000);
+    *(undefined4 *)(param_1 + 0x562c) = 0;
+    *(undefined4 *)(param_1 + 0x5634) = 0;
+  }
+  *(undefined4 *)(param_1 + 0x5638) = 0;
+  return;
+}
+
+
 // 082BC0FD0  D3D::UninitializeDevice  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/initialize.cpp:1166)
 
 void D3D__UninitializeDevice(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  int iVar2;
+  uint *puVar3;
+  undefined4 local_40;
+  char local_3c;
+  undefined4 local_38;
+  int local_34;
+  undefined4 local_30;
+  
+  iVar1 = FUN_82c7e52c();
+  if (*(int *)(iVar1 + 0x30) != 0) {
+    D3DDevice_UnsetAll(iVar1);
+  }
+  if ((*(byte *)(iVar1 + 0x2b3c) & 0x80) == 0) {
+    D3DDevice_ResetLowPriorityQueues(iVar1,0,0,0);
+    iVar2 = *(int *)(iVar1 + 0x5690);
+    if (iVar2 != 0) {
+      local_38 = 0;
+      local_30 = 0;
+      local_34 = iVar2;
+      if (*(int *)Ordinal_89_exref != 0) {
+        (**(code **)(*(int *)Ordinal_89_exref + 0x18))(0x51,&local_38);
+      }
+    }
+    D3D__SetAllSignals(iVar1);
+    if (*(int *)(iVar1 + 0x30) != 0) {
+      D3D__CDevice__RTOnSwap(iVar1);
+      D3DDevice_BlockUntilIdle(iVar1);
+    }
+    D3D__AutoCriticalSection__AutoCriticalSection(&local_40,0xffffffff82e09814);
+    *(undefined1 *)(iVar1 + 0x3661) = 0;
+    D3D__FreePerfCounterMemory(iVar1);
+    iVar2 = KeGetCurrentProcessType();
+    if (iVar2 != 2) {
+      D3D__XBMUninitialize(iVar1);
+    }
+    D3D__UninitXBDMInterface(iVar1);
+    VdSetSystemCommandBufferGpuIdentifierAddress(0);
+    iVar2 = KeGetCurrentProcessType();
+    if (iVar2 != 2) {
+      D3D__DestroyStereo3DXamBuffer(iVar1);
+      D3D__Set3DVideoFormat(0);
+    }
+    D3D__UninitializePresentationParameters(iVar1);
+    D3D__UninitializeAsyncResources(iVar1);
+    D3D__UninitializeAsyncCommandBuffers(iVar1);
+    D3D__UninitializeXps(iVar1);
+    D3D__UninitializeGprAllocation(iVar1);
+    if (*(int *)Ordinal_89_exref == 0) {
+      puVar3 = (uint *)0x0;
+    }
+    else {
+      puVar3 = *(uint **)(*(int *)Ordinal_89_exref + 0x20);
+    }
+    if (puVar3 != (uint *)0x0) {
+      if (8 < *puVar3) {
+        puVar3[1] = 0;
+        puVar3[2] = 0;
+      }
+      puVar3[6] = 0;
+      puVar3[7] = 0;
+    }
+    VdSetGraphicsInterruptCallback(0,0);
+    D3DDevice_SetRingBufferParameters(iVar1,0);
+    XMemFree(*(undefined4 *)(iVar1 + 0x2b14),0xffffffffb1800000);
+    XMemFree(*(undefined4 *)(iVar1 + 0x2b10),0xffffffffb1800000);
+    *(undefined4 *)(iVar1 + 0x2b14) = 0;
+    *(undefined4 *)(iVar1 + 0x2b10) = 0;
+    iVar2 = KeGetCurrentProcessType();
+    if (iVar2 == 2) {
+      *(undefined4 *)Ordinal_447_exref = 0;
+    }
+    else {
+      *(undefined4 *)Ordinal_446_exref = 0;
+      ExRegisterTitleTerminateNotification(0xffffffff82e09ac0,0);
+      ExRegisterTitleTerminateNotification(0xffffffff82e09ad0,0);
+    }
+    VdShutdownEngines();
+    if (local_3c != '\0') {
+      RtlLeaveCriticalSection(local_40);
+    }
+  }
+  if (*(int *)(iVar1 + 0x4304) != 0) {
+    XMemFree(*(int *)(iVar1 + 0x4304),0xffffffffb1800000);
+  }
+  if (*(int *)(iVar1 + 22000) != 0) {
+    D3D__DeleteQueryBlock();
+  }
+  return;
 }
 
 

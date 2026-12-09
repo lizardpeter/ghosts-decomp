@@ -19,7 +19,6 @@ undefined * NetConstStrings_GetConfigStringTypeDevName(uint param_1)
 
 {
   if (0x17 < param_1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82031350,200,0,0xffffffff820313b0,param_1,0x18);
   }
   return (&PTR_s_model_82d08818)[param_1];
@@ -32,7 +31,6 @@ undefined4 NetConstStrings_GetActualAssetType(uint param_1)
 
 {
   if (0x15 < param_1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82031350,0xd5,0,0xffffffff82031410,param_1,0x16);
   }
   return *(undefined4 *)(&DAT_82d08718 + param_1 * 0xc);
@@ -45,20 +43,46 @@ undefined * NetConstStrings_GetParseString(uint param_1)
 
 {
   if (0x15 < param_1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82031350,0xdb,0,0xffffffff82031410,param_1,0x16);
   }
   return (&PTR_s_precache_xmodel_82d08710)[param_1 * 3];
 }
 
 
-// 08241BAB8  NetConstStrings_BuildAssetName  (NetConstStrings/NetConstStrings.cpp:232)
+// 08241BA48  NetConstStrings_GetTypeTagName  (NetConstStrings/NetConstStrings.cpp:225)
 
-void NetConstStrings_BuildAssetName(void)
+undefined * NetConstStrings_GetTypeTagName(uint param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  if (0x15 < param_1) {
+    MyAssertHandler(0xffffffff82031350,0xe2,0,0xffffffff82031410,param_1,0x16);
+  }
+  return (&PTR_DAT_82d08714)[param_1 * 3];
+}
+
+
+// 08241BAB8  NetConstStrings_BuildAssetName  (NetConstStrings/NetConstStrings.cpp:232)
+
+void NetConstStrings_BuildAssetName
+               (undefined8 param_1,ulonglong param_2,undefined8 param_3,ulonglong param_4)
+
+{
+  ulonglong uVar1;
+  undefined8 uVar2;
+  
+  uVar1 = FUN_82c7e520();
+  if ((uVar1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82031350,0xe9,0,0xffffffff82000c0c,0xffffffff8203149c);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82031350,0xea,0,0xffffffff82000c0c,0xffffffff82031490);
+  }
+  if ((param_4 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82031350,0xeb,0,0xffffffff82000c0c,0xffffffff82031480);
+  }
+  uVar2 = NetConstStrings_GetTypeTagName(param_3);
+  Com_sprintf(uVar1,param_2,0xffffffff82031474,uVar2,param_4);
+  return;
 }
 
 
@@ -108,11 +132,16 @@ void NetConstStrings_Clear(void)
 
 // 08241BC98  NetConstStrings_SyncError  (NetConstStrings/NetConstStrings.cpp:294)
 
-void NetConstStrings_SyncError(void)
+void NetConstStrings_SyncError(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined8 uVar1;
+  
+  uVar1 = FUN_82c7e52c();
+  Com_PrintError(0xe,0xffffffff82031518);
+  NetConstStrings_Clear();
+  Com_Error(1,0xffffffff820314a8,param_3,uVar1,param_2);
+  return;
 }
 
 
@@ -136,7 +165,6 @@ longlong NetConstStrings_HasConfigStringMap(uint param_1)
   longlong lVar1;
   
   if (0x17 < param_1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82031350,0x142,0,0xffffffff820315e0,param_1,0x18);
   }
   lVar1 = (ulonglong)(uint)(&DAT_82031290)[param_1 * 2] - 0xd72;
@@ -153,12 +181,10 @@ longlong NetConstStrings_GetConfigStringTypeMaxCount(uint param_1)
   int iVar1;
   
   if (0x17 < param_1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82031350,0x149,0,0xffffffff820315e0,param_1,0x18);
   }
   iVar1 = NetConstStrings_HasConfigStringMap(param_1);
   if (iVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82031350,0x14a,0,0xffffffff82000c0c,0xffffffff82031644);
   }
   return (ulonglong)*(uint *)(&DAT_82031294 + param_1 * 8) - 1;
@@ -173,12 +199,10 @@ longlong NetConstStrings_GetConfigStringTypeStartIndex(uint param_1)
   int iVar1;
   
   if (0x17 < param_1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82031350,0x151,0,0xffffffff820315e0,param_1,0x18);
   }
   iVar1 = NetConstStrings_HasConfigStringMap(param_1);
   if (iVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82031350,0x152,0,0xffffffff82000c0c,0xffffffff82031644);
   }
   return (ulonglong)(uint)(&DAT_82031290)[param_1 * 2] + 1;
@@ -199,40 +223,34 @@ void NetConstStrings_CallForStringsOfType(undefined8 param_1,ulonglong param_2,i
   
   pcVar3 = (code *)FUN_82c7e50c();
   if (pcVar3 == (code *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82031350,0x15c,0,0xffffffff82000c0c,0xffffffff820316fc);
   }
   iVar4 = NetConstStrings_HasConfigStringMap(param_2);
-  if (iVar4 != 0) {
-    lVar2 = NetConstStrings_GetConfigStringTypeStartIndex(param_2);
-    piVar1 = *(int **)(&DAT_82f69178 + (int)((param_2 & 0xffffffff) << 3));
-    while( true ) {
-      if (piVar1 == (int *)0x0) {
-        return;
-      }
-      iVar4 = *piVar1;
-      if (*(int *)(iVar4 + 0xc) == 0) break;
-      if (*(int *)(iVar4 + 0x10) == 0) {
-                    /* WARNING: Subroutine does not return */
-        MyAssertHandler(0xffffffff82031350,0x167,0,0xffffffff82000c0c,0xffffffff820316a4);
-      }
-      if (((param_3 == 3) || (*(int *)(iVar4 + 8) == param_3)) &&
-         (uVar6 = 0, *(int *)(iVar4 + 0xc) != 0)) {
-        iVar5 = 0;
-        do {
-          (*pcVar3)(uVar6 + lVar2,*(undefined4 *)(*(int *)(iVar4 + 0x10) + iVar5));
-          uVar6 = uVar6 + 1;
-          iVar5 = iVar5 + 4;
-        } while ((uVar6 & 0xffffffff) < (ulonglong)*(uint *)(iVar4 + 0xc));
-      }
-      piVar1 = (int *)piVar1[1];
-      lVar2 = (ulonglong)*(uint *)(iVar4 + 0xc) + lVar2;
-    }
-                    /* WARNING: Subroutine does not return */
-    MyAssertHandler(0xffffffff82031350,0x166,0,0xffffffff82000c0c,0xffffffff82031680);
+  if (iVar4 == 0) {
+    MyAssertHandler(0xffffffff82031350,0x15e,0,0xffffffff82000c0c,0xffffffff820316c8);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff82031350,0x15e,0,0xffffffff82000c0c,0xffffffff820316c8);
+  lVar2 = NetConstStrings_GetConfigStringTypeStartIndex(param_2);
+  for (piVar1 = *(int **)(&DAT_82f69178 + (int)((param_2 & 0xffffffff) << 3)); piVar1 != (int *)0x0;
+      piVar1 = (int *)piVar1[1]) {
+    iVar4 = *piVar1;
+    if (*(int *)(iVar4 + 0xc) == 0) {
+      MyAssertHandler(0xffffffff82031350,0x166,0,0xffffffff82000c0c,0xffffffff82031680);
+    }
+    if (*(int *)(iVar4 + 0x10) == 0) {
+      MyAssertHandler(0xffffffff82031350,0x167,0,0xffffffff82000c0c,0xffffffff820316a4);
+    }
+    if (((param_3 == 3) || (*(int *)(iVar4 + 8) == param_3)) &&
+       (uVar6 = 0, *(int *)(iVar4 + 0xc) != 0)) {
+      iVar5 = 0;
+      do {
+        (*pcVar3)(uVar6 + lVar2,*(undefined4 *)(*(int *)(iVar4 + 0x10) + iVar5));
+        uVar6 = uVar6 + 1;
+        iVar5 = iVar5 + 4;
+      } while ((uVar6 & 0xffffffff) < (ulonglong)*(uint *)(iVar4 + 0xc));
+    }
+    lVar2 = (ulonglong)*(uint *)(iVar4 + 0xc) + lVar2;
+  }
+  return;
 }
 
 
@@ -242,7 +260,6 @@ void NetConstStrings_CallForCommonModelStrings(ulonglong param_1)
 
 {
   if ((param_1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82031350,0x17d,0,0xffffffff82000c0c,0xffffffff820316fc);
   }
   NetConstStrings_CallForStringsOfType(param_1,0,2);
@@ -256,7 +273,6 @@ void NetConstStrings_CallForLevelModelStrings(ulonglong param_1)
 
 {
   if ((param_1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82031350,0x184,0,0xffffffff82000c0c,0xffffffff820316fc);
   }
   NetConstStrings_CallForStringsOfType(param_1,0,1);
@@ -271,7 +287,6 @@ void NetConstStrings_CallForCommonWeaponStrings(ulonglong param_1)
 
 {
   if ((param_1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82031350,0x18c,0,0xffffffff82000c0c,0xffffffff820316fc);
   }
   NetConstStrings_CallForStringsOfType(param_1,0x10,2);
@@ -285,7 +300,6 @@ void NetConstStrings_CallForLevelWeaponStrings(ulonglong param_1)
 
 {
   if ((param_1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82031350,0x193,0,0xffffffff82000c0c,0xffffffff820316fc);
   }
   NetConstStrings_CallForStringsOfType(param_1,0x10,1);
@@ -300,7 +314,6 @@ void NetConstStrings_CallForCommonShockStrings(ulonglong param_1)
 
 {
   if ((param_1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82031350,0x19b,0,0xffffffff82000c0c,0xffffffff820316fc);
   }
   NetConstStrings_CallForStringsOfType(param_1,8,2);
@@ -314,7 +327,6 @@ void NetConstStrings_CallForLevelShockStrings(ulonglong param_1)
 
 {
   if ((param_1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82031350,0x1a2,0,0xffffffff82000c0c,0xffffffff820316fc);
   }
   NetConstStrings_CallForStringsOfType(param_1,8,1);
@@ -329,7 +341,6 @@ void NetConstStrings_CallForAllVehicleStrings(ulonglong param_1)
 
 {
   if ((param_1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82031350,0x1aa,0,0xffffffff82000c0c,0xffffffff820316fc);
   }
   NetConstStrings_CallForStringsOfType(param_1,3,3);
@@ -339,11 +350,29 @@ void NetConstStrings_CallForAllVehicleStrings(ulonglong param_1)
 
 // 08241C378  NetConstStrings_CallForAllStrings  (NetConstStrings/NetConstStrings.cpp:432)
 
+/* WARNING: Removing unreachable block (ram,0x8241c3d4) */
+
 void NetConstStrings_CallForAllStrings(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  ulonglong uVar1;
+  int *piVar2;
+  ulonglong uVar3;
+  
+  uVar1 = FUN_82c7e524();
+  if ((uVar1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82031350,0x1b3,0,0xffffffff82000c0c,0xffffffff820316fc);
+  }
+  uVar3 = 0;
+  piVar2 = &DAT_82031290;
+  do {
+    if (*piVar2 != 0xd72) {
+      NetConstStrings_CallForStringsOfType(uVar1,uVar3,3);
+    }
+    uVar3 = uVar3 + 1;
+    piVar2 = piVar2 + 2;
+  } while ((uVar3 & 0xffffffff) < 0x18);
+  return;
 }
 
 
@@ -381,21 +410,17 @@ undefined8 NetConstStrings_ProcessNetConstStringMap(void)
   
   puVar9 = (undefined4 *)FUN_82c7e51c();
   if (puVar9 == (undefined4 *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82031350,0x1d4,0,0xffffffff82000c0c,0xffffffff82032468);
   }
   if ((puVar9[3] != 0) && (puVar9[1] != 0x13)) {
     if (puVar9[4] == 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82031350,0x1dc,0,0xffffffff82000c0c,0xffffffff82032444);
     }
     iVar10 = I_strcmp(*puVar9,0xffffffff8203243c);
     if (iVar10 == 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82031350,0x1dd,0,0xffffffff82000c0c,0xffffffff820323f8);
     }
     if (0x17 < (uint)puVar9[1]) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82031350,0x1df,0,0xffffffff82032390,puVar9[1],0x18);
     }
     uVar2 = puVar9[3];
@@ -404,7 +429,6 @@ undefined8 NetConstStrings_ProcessNetConstStringMap(void)
     uVar6 = NetConstStrings_GetConfigStringTypeDevName();
     Com_Printf(0x10,0xffffffff82032340,*puVar9,uVar6,uVar3,uVar2);
     if (0x80 < DAT_82f68d70) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82031350,0x1e4,0,0xffffffff820322f0,DAT_82f68d70,0x80);
     }
     iVar11 = DAT_82f68d70 * 8;
@@ -486,11 +510,49 @@ undefined8 NetConstStrings_ProcessNetConstStringMap(void)
 
 // 08241C438  NetConstStrings_BuildStringMap_SortCompare  (NetConstStrings/NetConstStrings.cpp:532)
 
-void NetConstStrings_BuildStringMap_SortCompare(void)
+longlong NetConstStrings_BuildStringMap_SortCompare(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined4 *puVar1;
+  undefined4 *puVar2;
+  int *piVar4;
+  longlong lVar3;
+  int *piVar5;
+  
+  piVar4 = (int *)FUN_82c7e528();
+  if (piVar4 == (int *)0x0) {
+    MyAssertHandler(0xffffffff82031350,0x218,0,0xffffffff82000c0c,0xffffffff82031780);
+  }
+  if (*piVar4 == 0) {
+    MyAssertHandler(0xffffffff82031350,0x219,0,0xffffffff82000c0c,0xffffffff82031768);
+  }
+  if (*(int *)*piVar4 == 0) {
+    MyAssertHandler(0xffffffff82031350,0x21a,0,0xffffffff82000c0c,0xffffffff82031748);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82031350,0x21b,0,0xffffffff82000c0c,0xffffffff82031740);
+  }
+  piVar5 = (int *)param_2;
+  if (*piVar5 == 0) {
+    MyAssertHandler(0xffffffff82031350,0x21c,0,0xffffffff82000c0c,0xffffffff82031728);
+  }
+  if (*(int *)*piVar5 == 0) {
+    MyAssertHandler(0xffffffff82031350,0x21d,0,0xffffffff82000c0c,0xffffffff82031708);
+  }
+  puVar1 = (undefined4 *)*piVar5;
+  puVar2 = (undefined4 *)*piVar4;
+  if (puVar2[2] == puVar1[2]) {
+    if (puVar2[1] == puVar1[1]) {
+      lVar3 = I_strcmp(*puVar2,*puVar1);
+    }
+    else {
+      lVar3 = (ulonglong)(uint)puVar2[1] - (ulonglong)(uint)puVar1[1];
+    }
+  }
+  else {
+    lVar3 = (ulonglong)(uint)puVar2[2] - (ulonglong)(uint)puVar1[2];
+  }
+  return lVar3;
 }
 
 
@@ -558,7 +620,6 @@ void NetConstStrings_BuildStringMap(void)
     lVar3 = 0x16;
     do {
       if (0x15 < (uVar6 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff82031350,0xe2,0,0xffffffff82031410,uVar6,0x16);
       }
       Com_sprintf(auStack_290,0x40,0xffffffff82031474,*ppuVar4,0xffffffff820324b0);
@@ -612,7 +673,6 @@ undefined4 NetConstStrings_GetChecksum(void)
 
 {
   if (DAT_82f68d68 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82031350,0x286,0,0xffffffff82001044,0xffffffff82031828,
                     0xffffffff82032588);
   }
@@ -639,13 +699,31 @@ void NetConstStrings_MarkStringsLoaded(void)
 }
 
 
-// 08241C660  NetConstStrings_GetStringCountForType  (NetConstStrings/NetConstStrings.cpp:670)
+// 08241C650  NetConstStrings_GetStringTotalCount  (NetConstStrings/NetConstStrings.cpp:664)
 
-void NetConstStrings_GetStringCountForType(void)
+undefined4 NetConstStrings_GetStringTotalCount(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  return DAT_82f602ec;
+}
+
+
+// 08241C660  NetConstStrings_GetStringCountForType  (NetConstStrings/NetConstStrings.cpp:670)
+
+undefined4 NetConstStrings_GetStringCountForType(void)
+
+{
+  uint uVar1;
+  
+  uVar1 = FUN_82c7e52c();
+  if (DAT_82f68d68 == 0) {
+    MyAssertHandler(0xffffffff82031350,0x29f,0,0xffffffff82001044,0xffffffff82031828,
+                    0xffffffff8202c738);
+  }
+  if (0x17 < uVar1) {
+    MyAssertHandler(0xffffffff82031350,0x2a0,0,0xffffffff820317e0,uVar1,0x18);
+  }
+  return *(undefined4 *)(&DAT_82f6917c + uVar1 * 8);
 }
 
 
@@ -663,20 +741,20 @@ undefined8 NetConstString_GetIndexForString(undefined8 param_1,undefined8 param_
   
   iVar2 = FUN_82c7e50c();
   if (DAT_82f68d68 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82031350,0x2ab,0,0xffffffff82001044,0xffffffff82031828,
                     0xffffffff8202c738);
   }
   iVar4 = 0;
   piVar1 = *(int **)(&DAT_82f69178 + iVar2 * 8);
-  while( true ) {
+  do {
     if (piVar1 == (int *)0x0) {
       return 0;
     }
     iVar2 = *piVar1;
-    if (*(int *)(iVar2 + 0xc) == 0) break;
+    if (*(int *)(iVar2 + 0xc) == 0) {
+      MyAssertHandler(0xffffffff82031350,0x2b4,0,0xffffffff82000c0c,0xffffffff82031680);
+    }
     if (*(int *)(iVar2 + 0x10) == 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82031350,0x2b5,0,0xffffffff82000c0c,0xffffffff820316a4);
     }
     uVar5 = 0;
@@ -694,9 +772,7 @@ undefined8 NetConstString_GetIndexForString(undefined8 param_1,undefined8 param_
       } while (uVar5 < *(uint *)(iVar2 + 0xc));
     }
     piVar1 = (int *)piVar1[1];
-  }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff82031350,0x2b4,0,0xffffffff82000c0c,0xffffffff82031680);
+  } while( true );
 }
 
 
@@ -713,7 +789,6 @@ NetConstStringMap_GetStringAtIndex(undefined8 param_1,ulonglong param_2,undefine
   
   iVar3 = FUN_82c7e514();
   if (DAT_82f68d68 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82031350,0x2ce,0,0xffffffff82001044,0xffffffff82031828,
                     0xffffffff820318a8);
   }
@@ -726,11 +801,9 @@ NetConstStringMap_GetStringAtIndex(undefined8 param_1,ulonglong param_2,undefine
     }
     iVar3 = *piVar1;
     if (*(int *)(iVar3 + 0xc) == 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82031350,0x2d6,0,0xffffffff82000c0c,0xffffffff82031680);
     }
     if (*(int *)(iVar3 + 0x10) == 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82031350,0x2d7,0,0xffffffff82000c0c,0xffffffff820316a4);
     }
     uVar4 = *(uint *)(iVar3 + 0xc) + uVar2;
@@ -739,12 +812,11 @@ NetConstStringMap_GetStringAtIndex(undefined8 param_1,ulonglong param_2,undefine
     uVar2 = uVar4;
   }
   param_2 = param_2 - uVar2;
-  if ((param_2 & 0xffffffff) < (ulonglong)*(uint *)(iVar3 + 0xc)) {
-    *param_3 = *(undefined4 *)((int)((param_2 & 0xffffffff) << 2) + *(int *)(iVar3 + 0x10));
-    return 1;
+  if ((ulonglong)*(uint *)(iVar3 + 0xc) <= (param_2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff82031350,0x2e1,0,0xffffffff82031850,param_2);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff82031350,0x2e1,0,0xffffffff82031850,param_2);
+  *param_3 = *(undefined4 *)((int)((param_2 & 0xffffffff) << 2) + *(int *)(iVar3 + 0x10));
+  return 1;
 }
 
 
@@ -753,48 +825,228 @@ NetConstStringMap_GetStringAtIndex(undefined8 param_1,ulonglong param_2,undefine
 void NetConstStrings_BuildSoundAliasHashMap(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  undefined4 uVar2;
+  int iVar3;
+  int iVar4;
+  short sVar5;
+  uint uVar6;
+  int iVar7;
+  int *piVar8;
+  ushort local_a0 [2];
+  int *local_9c;
+  
   __savegprlr();
+  if (DAT_82f68d68 == 0) {
+    MyAssertHandler(0xffffffff82031350,0x2f0,0,0xffffffff82001044,0xffffffff82031828,
+                    0xffffffff82031a20);
+  }
+  Com_Memset(0xffffffff82f61068,0,32000);
+  sVar5 = 0x100;
+  for (piVar8 = DAT_82f691a8; local_9c = piVar8, piVar8 != (int *)0x0; piVar8 = (int *)piVar8[1]) {
+    iVar1 = *piVar8;
+    if (*(int *)(iVar1 + 0xc) == 0) {
+      MyAssertHandler(0xffffffff82031350,0x2fd,0,0xffffffff82000c0c,0xffffffff82031680);
+    }
+    if (*(int *)(iVar1 + 0x10) == 0) {
+      MyAssertHandler(0xffffffff82031350,0x2fe,0,0xffffffff82000c0c,0xffffffff820316a4);
+    }
+    uVar6 = 0;
+    if (*(int *)(iVar1 + 0xc) != 0) {
+      iVar7 = 0;
+      do {
+        uVar2 = *(undefined4 *)(iVar7 + *(int *)(iVar1 + 0x10));
+        iVar4 = DB_GetSoundAliasIndexByName(uVar2,local_a0);
+        iVar3 = DAT_82f602e8;
+        if (iVar4 == 0) {
+          if (DAT_82f602e8 == 0) {
+            MyAssertHandler(0xffffffff82003000,0x192,0,0xffffffff82000c0c,0xffffffff82000ce4);
+          }
+          if (*(char *)(iVar3 + 0x10) == '\0') {
+            Com_Printf(0x19,0xffffffff82031938,uVar2);
+          }
+          else {
+            Com_PrintWarning();
+          }
+        }
+        else {
+          if (15999 < local_a0[0]) {
+            MyAssertHandler(0xffffffff82031350,0x310,0,0xffffffff82031980,local_a0[0],16000);
+          }
+          *(short *)(&DAT_82f61068 + (uint)local_a0[0] * 2) = sVar5;
+        }
+        if (sVar5 == -1) {
+          MyAssertHandler(0xffffffff82031350,0x314,0,0xffffffff820319e0,0xffff,0xffff);
+        }
+        sVar5 = sVar5 + 1;
+        uVar6 = uVar6 + 1;
+        iVar7 = iVar7 + 4;
+        piVar8 = local_9c;
+      } while (uVar6 < *(uint *)(iVar1 + 0xc));
+    }
+  }
+  __restgprlr();
+  return;
 }
 
 
 // 08241CBB0  NetConstStrings_SV_GetSoundAliasStringIndex  (NetConstStrings/NetConstStrings.cpp:796)
 
-void NetConstStrings_SV_GetSoundAliasStringIndex(void)
+undefined8 NetConstStrings_SV_GetSoundAliasStringIndex(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  ushort uVar1;
+  undefined8 uVar2;
+  int iVar3;
+  ushort local_30 [24];
+  
+  uVar2 = FUN_82c7e528();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82031350,800,0,0xffffffff82000c0c,0xffffffff82031a74);
+  }
+  if (DAT_82f68d68 == 0) {
+    MyAssertHandler(0xffffffff82031350,0x321,0,0xffffffff82001044,0xffffffff82031828,
+                    0xffffffff8202c738);
+  }
+  iVar3 = DB_GetSoundAliasIndexByName(uVar2,local_30);
+  if (iVar3 != 0) {
+    if (15999 < local_30[0]) {
+      MyAssertHandler(0xffffffff82031350,0x32f,0,0xffffffff82031980,local_30[0],16000);
+    }
+    uVar1 = *(ushort *)(&DAT_82f61068 + (uint)local_30[0] * 2);
+    if (0xff < uVar1) {
+      if (uVar1 == 0xffff) {
+        MyAssertHandler(0xffffffff82031350,0x337,0,0xffffffff820319e0,0xffff,0xffff);
+      }
+      *(ushort *)param_2 = uVar1;
+      return 1;
+    }
+  }
+  *(ushort *)param_2 = 0;
+  return 0;
 }
 
 
 // 08241CCD8  NetConstStrings_CL_GetSoundAliasString  (NetConstStrings/NetConstStrings.cpp:830)
 
-void NetConstStrings_CL_GetSoundAliasString(void)
+undefined8 NetConstStrings_CL_GetSoundAliasString(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  ulonglong uVar1;
+  undefined8 uVar2;
+  int iVar3;
+  
+  uVar1 = FUN_82c7e52c();
+  if (DAT_82f68d68 == 0) {
+    MyAssertHandler(0xffffffff82031350,0x33f,0,0xffffffff82001044,0xffffffff82031828,
+                    0xffffffff8202c738);
+  }
+  if (((uVar1 & 0xffff) < 0x100) ||
+     (iVar3 = NetConstStringMap_GetStringAtIndex(6,(uVar1 & 0xffff) - 0x100,param_2), iVar3 == 0)) {
+    uVar2 = 0;
+    *(int *)param_2 = 0;
+  }
+  else {
+    if (*(int *)param_2 == 0) {
+      MyAssertHandler(0xffffffff82031350,0x350,0,0xffffffff82000c0c,0xffffffff82031a84);
+    }
+    uVar2 = 1;
+  }
+  return uVar2;
+}
+
+
+// 08241CDA0  NetConstStrings_SV_GetAnimClassIndex  (NetConstStrings/NetConstStrings.cpp:860)
+
+undefined8 NetConstStrings_SV_GetAnimClassIndex(undefined8 param_1,int *param_2)
+
+{
+  int iVar1;
+  int *piVar2;
+  undefined8 uVar3;
+  int iVar4;
+  int iVar5;
+  uint uVar6;
+  int iVar7;
+  
+  uVar3 = FUN_82c7e50c();
+  if (DAT_82f68d68 == 0) {
+    MyAssertHandler(0xffffffff82031350,0x360,0,0xffffffff82001044,0xffffffff82031828,
+                    0xffffffff8202c738);
+  }
+  iVar5 = 0;
+  piVar2 = DAT_82f69218;
+  do {
+    if (piVar2 == (int *)0x0) {
+      return 0;
+    }
+    iVar1 = *piVar2;
+    if (*(int *)(iVar1 + 0xc) == 0) {
+      MyAssertHandler(0xffffffff82031350,0x36a,0,0xffffffff82000c0c,0xffffffff82031680);
+    }
+    if (*(int *)(iVar1 + 0x10) == 0) {
+      MyAssertHandler(0xffffffff82031350,0x36b,0,0xffffffff82000c0c,0xffffffff820316a4);
+    }
+    uVar6 = 0;
+    if (*(int *)(iVar1 + 0xc) != 0) {
+      iVar7 = 0;
+      do {
+        iVar4 = I_strcmp(*(undefined4 *)(iVar7 + *(int *)(iVar1 + 0x10)),uVar3);
+        if (iVar4 == 0) {
+          *param_2 = iVar5;
+          return 1;
+        }
+        uVar6 = uVar6 + 1;
+        iVar5 = iVar5 + 1;
+        iVar7 = iVar7 + 4;
+      } while (uVar6 < *(uint *)(iVar1 + 0xc));
+    }
+    piVar2 = (int *)piVar2[1];
+  } while( true );
 }
 
 
 // 08241CEE0  NetConstStrings_CL_GetAnimClassName  (NetConstStrings/NetConstStrings.cpp:898)
 
-void NetConstStrings_CL_GetAnimClassName(void)
+undefined8 NetConstStrings_CL_GetAnimClassName(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  ulonglong uVar1;
+  undefined8 uVar2;
+  
+  uVar1 = FUN_82c7e52c();
+  if (DAT_82f68d68 == 0) {
+    MyAssertHandler(0xffffffff82031350,899,0,0xffffffff82001044,0xffffffff82031828,
+                    0xffffffff8202c738);
+  }
+  if (7 < (uVar1 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff82031350,900,0,0xffffffff82010bb8,uVar1,8);
+  }
+  uVar2 = NetConstStringMap_GetStringAtIndex(0x14,uVar1,param_2);
+  if ((int)uVar2 == 0) {
+    *(undefined4 *)param_2 = 0;
+  }
+  else {
+    uVar2 = 1;
+  }
+  return uVar2;
 }
 
 
 // 08241CF90  NetConstStringMap_SetConfigStringConstantType  (NetConstStrings/NetConstStrings.cpp:919)
 
-void NetConstStringMap_SetConfigStringConstantType(void)
+void NetConstStringMap_SetConfigStringConstantType(undefined8 param_1,undefined1 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  uint uVar1;
+  
+  uVar1 = FUN_82c7e52c();
+  if (0xd71 < uVar1) {
+    MyAssertHandler(0xffffffff82031350,0x398,0,0xffffffff82031ae0,uVar1,0xd72);
+    MyAssertHandler(0xffffffff82031350,0x399,0,0xffffffff82031a98,uVar1,0xd72);
+  }
+  (&DAT_82f602f0)[uVar1] = param_2;
+  return;
 }
 
 
@@ -807,7 +1059,6 @@ undefined8 NetConstStrings_HasConfigStringIndex(uint param_1)
   
   if (DAT_82f68d68 == 0) {
     uVar1 = va(0xffffffff82031b40,param_1);
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82031350,0x3a1,0,0xffffffff82001044,0xffffffff82031828,uVar1);
   }
   if ((0xd71 < param_1) || (uVar1 = 1, 0x17 < (byte)(&DAT_82f602f0)[param_1])) {
@@ -819,31 +1070,92 @@ undefined8 NetConstStrings_HasConfigStringIndex(uint param_1)
 
 // 08241D0A0  NetConstStrings_GetNcsTypeForConfigStringIndex  (NetConstStrings/NetConstStrings.cpp:935)
 
-void NetConstStrings_GetNcsTypeForConfigStringIndex(void)
+undefined1 NetConstStrings_GetNcsTypeForConfigStringIndex(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  uint uVar2;
+  undefined8 uVar1;
+  int iVar3;
+  
+  uVar2 = FUN_82c7e52c();
+  if (0xd71 < uVar2) {
+    MyAssertHandler(0xffffffff82031350,0x3a8,0,0xffffffff82031c78,uVar2,0xd72);
+  }
+  if (DAT_82f68d68 == 0) {
+    uVar1 = va(0xffffffff82031b40,uVar2);
+    MyAssertHandler(0xffffffff82031350,0x3a9,0,0xffffffff82001044,0xffffffff82031828,uVar1);
+  }
+  if (0x17 < (byte)(&DAT_82f602f0)[uVar2]) {
+    MyAssertHandler(0xffffffff82031350,0x3aa,0,0xffffffff82031c18,(&DAT_82f602f0)[uVar2],0x18);
+  }
+  iVar3 = NetConstStrings_HasConfigStringMap((&DAT_82f602f0)[uVar2]);
+  if (iVar3 == 0) {
+    MyAssertHandler(0xffffffff82031350,0x3ab,0,0xffffffff82000c0c,0xffffffff82031bc8);
+  }
+  return (&DAT_82f602f0)[uVar2];
 }
 
 
 // 08241D190  NetConstStrings_GetConfigStringValueInternal  (NetConstStrings/NetConstStrings.cpp:945)
 
-void NetConstStrings_GetConfigStringValueInternal(void)
+undefined4 NetConstStrings_GetConfigStringValueInternal(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  byte bVar1;
+  uint uVar3;
+  int iVar4;
+  uint uVar5;
+  undefined8 uVar2;
+  undefined4 local_30 [12];
+  
+  uVar3 = FUN_82c7e528();
+  if (0xd71 < uVar3) {
+    MyAssertHandler(0xffffffff82031350,0x3b5,0,0xffffffff82031c78,uVar3,0xd72);
+  }
+  iVar4 = NetConstStrings_HasConfigStringIndex(uVar3);
+  if (iVar4 == 0) {
+    MyAssertHandler(0xffffffff82031350,0x3b6,0,0xffffffff82000c0c,0xffffffff82031da4);
+  }
+  bVar1 = (&DAT_82f602f0)[uVar3];
+  if (0x17 < bVar1) {
+    MyAssertHandler(0xffffffff82031350,0x3b9,0,0xffffffff82031d60,bVar1,0x18);
+  }
+  iVar4 = NetConstStrings_HasConfigStringMap(bVar1);
+  if (iVar4 == 0) {
+    MyAssertHandler(0xffffffff82031350,0x3ba,0,0xffffffff82000c0c,0xffffffff82031d2c);
+  }
+  iVar4 = NetConstStrings_GetConfigStringTypeStartIndex(bVar1);
+  uVar3 = uVar3 - iVar4;
+  uVar5 = NetConstStrings_GetConfigStringTypeMaxCount(bVar1);
+  if (uVar5 <= uVar3) {
+    uVar2 = NetConstStrings_GetConfigStringTypeMaxCount(bVar1);
+    MyAssertHandler(0xffffffff82031350,0x3bd,0,0xffffffff82031cc0,uVar3,uVar2);
+  }
+  iVar4 = NetConstStringMap_GetStringAtIndex(bVar1,uVar3,local_30);
+  if (iVar4 == 0) {
+    MyAssertHandler(0xffffffff82031350,0x3bf,0,0xffffffff82000c0c,0xffffffff82031cb4);
+  }
+  return local_30[0];
 }
 
 
 // 08241D2F8  NetConstStrings_IsPrecacheAllowed  (NetConstStrings/NetConstStrings.cpp:986)
 
-void NetConstStrings_IsPrecacheAllowed(void)
+undefined1 NetConstStrings_IsPrecacheAllowed(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  
   FUN_82c7e52c();
+  iVar1 = DAT_82f4cd14;
+  if (DAT_82f4cd14 == 0) {
+    MyAssertHandler(0xffffffff82031350,0x3de,0,0xffffffff82000c0c,0xffffffff82031dd4);
+    iVar1 = DAT_82f4cd14;
+    if (DAT_82f4cd14 == 0) {
+      MyAssertHandler(0xffffffff82003000,0x192,0,0xffffffff82000c0c,0xffffffff82000ce4);
+    }
+  }
+  return *(undefined1 *)(iVar1 + 0x10);
 }
 
 
@@ -860,37 +1172,34 @@ uint NetConstStrings_GetTypeForConfigStringIndex(undefined8 param_1,ulonglong pa
   
   uVar1 = FUN_82c7e51c();
   if (0xd71 < (uVar1 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82031350,0x3e9,0,0xffffffff82031c78,uVar1,0xd72);
   }
-  if ((param_2 & 0xffffffff) != 0) {
-    uVar5 = 0;
-    do {
-      if (uVar5 != 0x13) {
-        if (0x17 < uVar5) {
-                    /* WARNING: Subroutine does not return */
-          MyAssertHandler(0xffffffff82031350,0x142,0,0xffffffff820315e0,uVar5,0x18);
-        }
-        if ((&DAT_82031290)[uVar5 * 2] != 0xd72) {
-          lVar2 = NetConstStrings_GetConfigStringTypeStartIndex(uVar5);
-          uVar4 = uVar1 - lVar2;
-          if ((-1 < (longlong)uVar4) &&
-             (uVar3 = NetConstStrings_GetConfigStringTypeMaxCount(uVar5),
-             (uVar4 & 0xffffffff) < (uVar3 & 0xffffffff))) {
-            *(undefined4 *)param_2 = (int)uVar4;
-            return uVar5;
-          }
-        }
-      }
-      uVar5 = uVar5 + 1;
-      if (0x17 < uVar5) {
-        *(undefined4 *)param_2 = 0;
-        return 0x18;
-      }
-    } while( true );
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82031350,0x3ea,0,0xffffffff82000c0c,0xffffffff82031dfc);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff82031350,0x3ea,0,0xffffffff82000c0c,0xffffffff82031dfc);
+  uVar5 = 0;
+  do {
+    if (uVar5 != 0x13) {
+      if (0x17 < uVar5) {
+        MyAssertHandler(0xffffffff82031350,0x142,0,0xffffffff820315e0,uVar5,0x18);
+      }
+      if ((&DAT_82031290)[uVar5 * 2] != 0xd72) {
+        lVar2 = NetConstStrings_GetConfigStringTypeStartIndex(uVar5);
+        uVar4 = uVar1 - lVar2;
+        if ((-1 < (longlong)uVar4) &&
+           (uVar3 = NetConstStrings_GetConfigStringTypeMaxCount(uVar5),
+           (uVar4 & 0xffffffff) < (uVar3 & 0xffffffff))) {
+          *(undefined4 *)param_2 = (int)uVar4;
+          return uVar5;
+        }
+      }
+    }
+    uVar5 = uVar5 + 1;
+    if (0x17 < uVar5) {
+      *(undefined4 *)param_2 = 0;
+      return 0x18;
+    }
+  } while( true );
 }
 
 
@@ -911,21 +1220,17 @@ void NetConstStrings_RecordNonPrecachedConfigStringUpdate(undefined8 param_1,ulo
   
   uVar3 = FUN_82c7e514();
   if (0xd71 < uVar3) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82031350,0x408,0,0xffffffff820327f0,uVar3,0xd72);
   }
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82031350,0x409,0,0xffffffff82000c0c,0xffffffff82013a40);
   }
   if (DAT_82f68d68 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82031350,0x40a,0,0xffffffff82000c0c,0xffffffff82031828);
   }
   if (DAT_82f4cd18 == 0) {
     iVar4 = NetConstStrings_HasConfigStringIndex(uVar3);
     if (iVar4 != 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82031350,0x40f,0,0xffffffff82001044,0xffffffff82032784,
                       0xffffffff820327b4);
     }
@@ -934,7 +1239,6 @@ void NetConstStrings_RecordNonPrecachedConfigStringUpdate(undefined8 param_1,ulo
       iVar4 = NetConstStrings_IsPrecacheAllowed();
       uVar6 = param_2;
       if (iVar4 == 0) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff82031350,0x416,0,0xffffffff82000c0c,0xffffffff82032760);
       }
       do {
@@ -944,13 +1248,11 @@ void NetConstStrings_RecordNonPrecachedConfigStringUpdate(undefined8 param_1,ulo
       lVar8 = ((uVar6 - param_2) - 1 & 0xffffffff) + 1;
       if (((ulonglong)DAT_82f602e4 + lVar8 & 0xffffffff) < 0x10001) {
         if (*(int *)(&DAT_82f4cd1c + uVar3 * 4) != 0) {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff82031350,0x41d,0,0xffffffff82001044,0xffffffff820326f4,
                           0xffffffff82032728);
         }
         *(uint *)(&DAT_82f4cd1c + uVar3 * 4) = DAT_82f602e4;
         if ((&DAT_82f502e4)[DAT_82f602e4] != '\0') {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff82031350,0x420,0,0xffffffff82001044,0xffffffff82032670,
                           0xffffffff820326d0);
         }
@@ -1012,26 +1314,22 @@ void NetConstStrings_DumpNonPrecachedConfigStrings(void)
       if (((int)uVar6 != 0x13) && (iVar2 = NetConstStrings_HasConfigStringMap(uVar6), iVar2 != 0)) {
         uVar3 = NetConstStrings_GetConfigStringTypeStartIndex(uVar6);
         if (0xd71 < uVar3) {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff82031350,0x450,0,0xffffffff82031e70,uVar3,0xd72);
         }
         iVar2 = NetConstStrings_GetConfigStringTypeMaxCount(uVar6);
         uVar4 = iVar2 + uVar3;
         if ((uVar4 < uVar3) || (0xd72 < uVar4)) {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff82031350,0x453,0,0xffffffff82031eb8,uVar4,uVar3,0xd72);
         }
         if (uVar3 < uVar4) {
           puVar5 = (uint *)(&DAT_82f4cd1c + uVar3 * 4);
           do {
             if (0xd71 < uVar3) {
-                    /* WARNING: Subroutine does not return */
               MyAssertHandler(0xffffffff82031350,0x457,0,0xffffffff82031f08,uVar3,0xd72);
             }
             uVar7 = (ulonglong)*puVar5;
             if (uVar7 != 0) {
               if (0xffff < uVar7) {
-                    /* WARNING: Subroutine does not return */
                 MyAssertHandler(0xffffffff82031350,0x45d,0,0xffffffff82031f70,uVar7,0x10000);
               }
               uVar1 = NetConstStrings_GetConfigStringTypeDevName(uVar6);
@@ -1060,11 +1358,25 @@ void NetConstStrings_DumpNonPrecachedConfigStrings(void)
 
 // 08241D710  NetConstStrings_GetDialogMessageString  (NetConstStrings/NetConstStrings.cpp:1136)
 
-void NetConstStrings_GetDialogMessageString(void)
+bool NetConstStrings_GetDialogMessageString(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  bool bVar1;
+  ulonglong uVar2;
+  
+  uVar2 = FUN_82c7e528();
+  if ((uVar2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82031350,0x471,0,0xffffffff82000c0c,0xffffffff820320f0);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82031350,0x472,0,0xffffffff82000c0c,0xffffffff820320e0);
+  }
+  bVar1 = DAT_82f4cd10 != 0;
+  if (bVar1) {
+    Com_sprintf(uVar2,param_2,0xffffffff82032058,DAT_82f4cd10,0xffffffff82f4cbd0,0xffffffff82f4cc10,
+                0xffffffff82f4cc50,0xffffffff82f4cc90);
+  }
+  return bVar1;
 }
 
 
@@ -1074,7 +1386,6 @@ void NetConstStrings_ClearMessageDialogString(void)
 
 {
   if (DAT_82f4cd10 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82031350,0x480,0,0xffffffff82000c0c,0xffffffff820320fc);
   }
   DAT_82f4cd10 = 0;

@@ -2,11 +2,194 @@
 
 // 08276B500  inoise  (universal/com_perlin_noise.cpp:57)
 
-void inoise(void)
+void inoise(undefined8 param_1,double param_2,double param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
+  float fVar1;
+  float fVar2;
+  byte bVar3;
+  uint uVar4;
+  float fVar5;
+  float fVar6;
+  uint uVar7;
+  uint uVar8;
+  byte bVar9;
+  double dVar10;
+  double dVar11;
+  double dVar12;
+  double dVar13;
+  double dVar14;
+  double dVar15;
+  double dVar16;
+  double dVar17;
+  double dVar18;
+  double dVar19;
+  double dVar20;
+  double dVar21;
+  double dVar22;
+  double dVar23;
+  
   FUN_82a8cfdc();
+  dVar12 = (double)FUN_82a8d430();
+  dVar16 = dVar12;
+  dVar13 = floor(dVar12);
+  dVar14 = floor(param_2);
+  dVar15 = floor(param_3);
+  uVar4 = (int)dVar15 & 0xff;
+  dVar12 = floor(dVar12);
+  dVar23 = (double)(float)(dVar16 - (double)(float)dVar12);
+  dVar16 = floor(param_2);
+  dVar16 = (double)(float)(param_2 - (double)(float)dVar16);
+  dVar12 = floor(param_3);
+  dVar15 = (double)(float)(param_3 - (double)(float)dVar12);
+  uVar8 = (uint)(byte)(&DAT_821913f8)[(int)dVar13 & 0xffU] + ((int)dVar14 & 0xffU);
+  uVar7 = (uint)(byte)(&DAT_821913f8)[((int)dVar13 & 0xffU) + 1 & 0xff] + ((int)dVar14 & 0xffU);
+  dVar12 = (double)(float)(dVar16 - 1.0);
+  fVar1 = (float)((double)(float)((double)(float)((double)(float)((double)(float)(dVar23 * 6.0 -
+                                                                                 15.0) * dVar23 +
+                                                                 10.0) * dVar23) * dVar23) * dVar23)
+  ;
+  fVar2 = (float)((double)(float)((double)(float)((double)(float)((double)(float)(dVar16 * 6.0 -
+                                                                                 15.0) * dVar16 +
+                                                                 10.0) * dVar16) * dVar16) * dVar16)
+  ;
+  dVar14 = (double)(float)(dVar23 - 1.0);
+  bVar3 = (&DAT_821913f8)[(byte)(&DAT_821913f8)[uVar7 + 1 & 0xff] + uVar4 + 1 & 0xff];
+  bVar9 = bVar3 & 0xf;
+  dVar13 = dVar12;
+  if (bVar9 < 8) {
+    dVar13 = dVar14;
+  }
+  dVar22 = dVar12;
+  if (((3 < bVar9) && (dVar22 = dVar14, bVar9 != 0xc)) && (bVar9 != 0xe)) {
+    dVar22 = (double)(float)(dVar15 - 1.0);
+  }
+  if ((bVar3 & 1) != 0) {
+    dVar13 = -dVar13;
+  }
+  if ((bVar3 & 2) != 0) {
+    dVar22 = -dVar22;
+  }
+  bVar3 = (&DAT_821913f8)[(byte)(&DAT_821913f8)[uVar8 + 1 & 0xff] + uVar4 + 1 & 0xff];
+  bVar9 = bVar3 & 0xf;
+  dVar20 = dVar12;
+  if (bVar9 < 8) {
+    dVar20 = dVar23;
+  }
+  dVar10 = dVar12;
+  if (((3 < bVar9) && (dVar10 = dVar23, bVar9 != 0xc)) && (bVar9 != 0xe)) {
+    dVar10 = (double)(float)(dVar15 - 1.0);
+  }
+  if ((bVar3 & 1) != 0) {
+    dVar20 = -dVar20;
+  }
+  if ((bVar3 & 2) != 0) {
+    dVar10 = -dVar10;
+  }
+  bVar3 = (&DAT_821913f8)[(byte)(&DAT_821913f8)[uVar7 & 0xff] + uVar4 + 1 & 0xff];
+  bVar9 = bVar3 & 0xf;
+  dVar17 = dVar16;
+  if (bVar9 < 8) {
+    dVar17 = dVar14;
+  }
+  dVar18 = dVar16;
+  if (((3 < bVar9) && (dVar18 = dVar14, bVar9 != 0xc)) && (bVar9 != 0xe)) {
+    dVar18 = (double)(float)(dVar15 - 1.0);
+  }
+  if ((bVar3 & 1) != 0) {
+    dVar17 = -dVar17;
+  }
+  if ((bVar3 & 2) != 0) {
+    dVar18 = -dVar18;
+  }
+  bVar3 = (&DAT_821913f8)[(byte)(&DAT_821913f8)[uVar8 & 0xff] + uVar4 + 1 & 0xff];
+  bVar9 = bVar3 & 0xf;
+  dVar21 = dVar16;
+  if (bVar9 < 8) {
+    dVar21 = dVar23;
+  }
+  dVar11 = dVar16;
+  if (((3 < bVar9) && (dVar11 = dVar23, bVar9 != 0xc)) && (bVar9 != 0xe)) {
+    dVar11 = (double)(float)(dVar15 - 1.0);
+  }
+  if ((bVar3 & 1) != 0) {
+    dVar21 = -dVar21;
+  }
+  if ((bVar3 & 2) != 0) {
+    dVar11 = -dVar11;
+  }
+  bVar3 = (&DAT_821913f8)[(byte)(&DAT_821913f8)[uVar7 + 1 & 0xff] + uVar4 & 0xff];
+  bVar9 = bVar3 & 0xf;
+  fVar6 = ((float)(dVar18 + dVar17) - (float)(dVar11 + dVar21)) * fVar1 + (float)(dVar11 + dVar21);
+  dVar17 = dVar12;
+  if (bVar9 < 8) {
+    dVar17 = dVar14;
+  }
+  dVar18 = dVar12;
+  if (((3 < bVar9) && (dVar18 = dVar14, bVar9 != 0xc)) && (bVar9 != 0xe)) {
+    dVar18 = dVar15;
+  }
+  if ((bVar3 & 1) != 0) {
+    dVar17 = -dVar17;
+  }
+  if ((bVar3 & 2) != 0) {
+    dVar18 = -dVar18;
+  }
+  bVar3 = (&DAT_821913f8)[(byte)(&DAT_821913f8)[uVar8 + 1 & 0xff] + uVar4 & 0xff];
+  bVar9 = bVar3 & 0xf;
+  dVar21 = dVar12;
+  if (bVar9 < 8) {
+    dVar21 = dVar23;
+  }
+  if (((3 < bVar9) && (dVar12 = dVar23, bVar9 != 0xc)) && (bVar9 != 0xe)) {
+    dVar12 = dVar15;
+  }
+  if ((bVar3 & 1) != 0) {
+    dVar21 = -dVar21;
+  }
+  if ((bVar3 & 2) != 0) {
+    dVar12 = -dVar12;
+  }
+  bVar3 = (&DAT_821913f8)[(byte)(&DAT_821913f8)[uVar7 & 0xff] + uVar4 & 0xff];
+  bVar9 = bVar3 & 0xf;
+  dVar11 = dVar16;
+  if (bVar9 < 8) {
+    dVar11 = dVar14;
+  }
+  dVar19 = dVar16;
+  if (((3 < bVar9) && (dVar19 = dVar14, bVar9 != 0xc)) && (bVar9 != 0xe)) {
+    dVar19 = dVar15;
+  }
+  if ((bVar3 & 1) != 0) {
+    dVar11 = -dVar11;
+  }
+  if ((bVar3 & 2) != 0) {
+    dVar19 = -dVar19;
+  }
+  bVar3 = (&DAT_821913f8)[(byte)(&DAT_821913f8)[uVar8 & 0xff] + uVar4 & 0xff];
+  bVar9 = bVar3 & 0xf;
+  dVar14 = dVar16;
+  if (bVar9 < 8) {
+    dVar14 = dVar23;
+  }
+  if (((3 < bVar9) && (dVar16 = dVar23, bVar9 != 0xc)) && (bVar9 != 0xe)) {
+    dVar16 = dVar15;
+  }
+  if ((bVar3 & 1) != 0) {
+    dVar14 = -dVar14;
+  }
+  if ((bVar3 & 2) != 0) {
+    dVar16 = -dVar16;
+  }
+  fVar5 = ((float)(dVar19 + dVar11) - (float)(dVar16 + dVar14)) * fVar1 + (float)(dVar16 + dVar14);
+  fVar5 = ((((float)(dVar18 + dVar17) - (float)(dVar12 + dVar21)) * fVar1 + (float)(dVar12 + dVar21)
+           ) - fVar5) * fVar2 + fVar5;
+  FUN_82a8d47c((double)(((((((float)(dVar22 + dVar13) - (float)(dVar10 + dVar20)) * fVar1 +
+                           (float)(dVar10 + dVar20)) - fVar6) * fVar2 + fVar6) - fVar5) *
+                        (float)((double)(float)((double)(float)((double)(float)((double)(float)(
+                                                  dVar15 * 6.0 - 15.0) * dVar15 + 10.0) * dVar15) *
+                                               dVar15) * dVar15) + fVar5));
+  return;
 }
 
 

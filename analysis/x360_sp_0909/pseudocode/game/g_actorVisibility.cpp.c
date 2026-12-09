@@ -17,6 +17,108 @@ void G_RegisterActorVisibilityDvars(void)
 }
 
 
+// 0822B5040  G_ActorVisibility_Update  (game/g_actorVisibility.cpp:23)
+
+void G_ActorVisibility_Update(void)
+
+{
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  int *piVar5;
+  int iVar6;
+  int *piVar7;
+  double dVar8;
+  double dVar9;
+  double dVar10;
+  double dVar11;
+  double dVar12;
+  double dVar13;
+  double dVar14;
+  float local_f0;
+  float local_ec;
+  float local_e8;
+  float local_e0;
+  float local_dc;
+  float local_d8;
+  float local_d0;
+  float local_cc;
+  float local_c8;
+  undefined1 auStack_c0 [16];
+  undefined1 auStack_b0 [16];
+  undefined1 auStack_a0 [16];
+  float local_90 [6];
+  int local_78;
+  short local_74;
+  
+  FUN_82a8cfd4();
+  FUN_82a8d434();
+  if (DAT_8383403c != 0) {
+    G_GetPlayerViewOrigin(DAT_8383403c,&local_f0);
+    G_GetPlayerViewDirection(0xffffffff83833f30,&local_d0,auStack_a0,auStack_b0);
+    piVar7 = (int *)0x0;
+    piVar5 = (int *)Actor_FirstActor(0xffffffffffffffff);
+    if (piVar5 != (int *)0x0) {
+      dVar11 = 0.01745329238474369;
+      dVar12 = 90.0;
+      dVar14 = 1.0;
+      dVar13 = 0.0;
+      do {
+        if ((((piVar5[0x4da] != 0) && (*(char *)((int)piVar5 + 0x1066) == '\0')) && (piVar5[1] != 0)
+            ) && (piVar5[0x3cd] != 1)) {
+          Sentient_GetEyePosition(piVar5[1],&local_e0);
+          fVar2 = local_dc - local_ec;
+          fVar3 = local_d8 - local_e8;
+          fVar4 = local_e0 - local_f0;
+          dVar10 = (double)SQRT(fVar4 * fVar4 + fVar3 * fVar3 + fVar2 * fVar2);
+          dVar9 = (double)((float)(dVar10 - (double)*(float *)(DAT_82c190c4 + 0x10)) /
+                          (float)((double)*(float *)(DAT_82c190c0 + 0x10) -
+                                 (double)*(float *)(DAT_82c190c4 + 0x10)));
+          dVar8 = dVar14;
+          if (-dVar10 < 0.0) {
+            dVar8 = dVar10;
+          }
+          fVar1 = (float)(dVar14 / dVar8);
+          dVar8 = dVar14;
+          if ((float)(dVar9 - dVar14) < 0.0) {
+            dVar8 = dVar9;
+          }
+          dVar10 = dVar13;
+          if (-dVar9 < 0.0) {
+            dVar10 = dVar8;
+          }
+          dVar9 = (double)(local_c8 * fVar3 * fVar1 +
+                          local_cc * fVar2 * fVar1 + local_d0 * fVar1 * fVar4);
+          dVar8 = cos((double)(float)((double)(float)((double)*(float *)(DAT_82c190c8 + 0x10) *
+                                                      dVar10 + (double)(float)((double)(float)(
+                                                  dVar14 - dVar10) * dVar12)) * dVar11));
+          if (((double)(float)dVar8 <= dVar9) &&
+             ((piVar7 == (int *)0x0 || (piVar5[0x583] < piVar7[0x583])))) {
+            piVar7 = piVar5;
+          }
+        }
+        piVar5 = (int *)Actor_NextActor(piVar5,0xffffffffffffffff);
+      } while (piVar5 != (int *)0x0);
+      if (piVar7 != (int *)0x0) {
+        if ((*(char *)(DAT_837efdec + 0x10) == '\0') ||
+           (iVar6 = TraceScheduler_RequestTraceInternal(2,*piVar7), iVar6 != 0)) {
+          piVar7[0x583] = DAT_83828770;
+          Sentient_GetEyePosition(piVar7[1],auStack_c0);
+          G_LocationalTrace(local_90,&local_f0,auStack_c0,0,0x280ec21,0);
+          if ((dVar14 <= (double)local_90[0]) ||
+             ((local_78 == 1 && (local_74 == *(short *)(*piVar7 + 0x84))))) {
+            piVar7[0x584] = DAT_83828770;
+          }
+        }
+      }
+    }
+  }
+  FUN_82a8d480();
+  return;
+}
+
+
 // 0822B5010  ActorVisibility_HasBeenSeenByPlayerWithin  (game/g_actorVisibility.cpp:129)
 
 ulonglong ActorVisibility_HasBeenSeenByPlayerWithin(int param_1,longlong param_2)

@@ -5,8 +5,27 @@
 void NetConstStrings_InitNetworkDvars_Callback(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  uint uVar2;
+  
+  iVar1 = FUN_82c7e52c();
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff820d7980,0x3e,0,0xffffffff82000c0c,0xffffffff82000ce4);
+  }
+  if ((*(uint *)(iVar1 + 8) & 0x18) != 0) {
+    uVar2 = DAT_83b799d8;
+    if (0xff < DAT_83b799d8) {
+      Sys_Error(0xffffffff820d7928);
+      uVar2 = DAT_83b799d8;
+      if (0xff < DAT_83b799d8) {
+        MyAssertHandler(0xffffffff820d7980,0x46,0,0xffffffff820d78d0,DAT_83b799d8,0x100);
+        uVar2 = DAT_83b799d8;
+      }
+    }
+    DAT_83b799d8 = uVar2 + 1;
+    (&DAT_83b799e0)[uVar2] = iVar1;
+  }
+  return;
 }
 
 
@@ -15,8 +34,99 @@ void NetConstStrings_InitNetworkDvars_Callback(void)
 void NetConstStrings_RegisterScriptDvars(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  byte bVar1;
+  ulonglong uVar2;
+  undefined8 uVar3;
+  char cVar8;
+  int iVar5;
+  char *pcVar6;
+  byte *pbVar7;
+  undefined8 uVar4;
+  uint uVar9;
+  ulonglong uVar10;
+  undefined8 uVar11;
+  double dVar12;
+  undefined8 uVar13;
+  undefined8 uVar14;
+  int local_b0;
+  char *local_ac;
+  
   __savegprlr();
+  StringTable_GetAsset(0xffffffff8203ac58,&local_b0);
+  local_ac = 
+  "E:\\Jenkins\\workspace\\iw6_validate_code\\iw6\\code_source\\src\\NetConstStrings\\NetConstStrings_dvar.cpp"
+  ;
+  if (local_b0 == 0) {
+    MyAssertHandler(0xffffffff820d7980,0x54,0,0xffffffff82000c0c,0xffffffff820d7b7c);
+  }
+  uVar2 = StringTable_GetRowCount(local_b0);
+  uVar10 = 0;
+  if ((uVar2 & 0xffffffff) != 0) {
+    uVar13 = 0x47efffffe0000000;
+    uVar14 = 0xc7efffffe0000000;
+    do {
+      uVar3 = StringTable_GetColumnValueForRow(local_b0,uVar10,1);
+      cVar8 = Dvar_IsValidName();
+      if (cVar8 == '\0') {
+        Sys_Error(0xffffffff820d79e4,uVar3,uVar10);
+      }
+      iVar5 = Dvar_FindVar(uVar3);
+      if (iVar5 != 0) {
+        Sys_Error(0xffffffff820d7a18,uVar3);
+      }
+      if (DAT_83b799d8 == 0x100) {
+        Sys_Error(0xffffffff820d7928);
+      }
+      pcVar6 = (char *)StringTable_GetColumnValueForRow(local_b0,uVar10,0);
+      if (*pcVar6 == 'c') {
+        uVar11 = 0x114;
+      }
+      else if (*pcVar6 == 's') {
+        uVar11 = 0x18c;
+      }
+      else {
+        uVar11 = 0;
+        Sys_Error(0xffffffff820d7a50,pcVar6);
+      }
+      pbVar7 = (byte *)StringTable_GetColumnValueForRow(local_b0,uVar10,2);
+      uVar4 = StringTable_GetColumnValueForRow(local_b0,uVar10,3);
+      bVar1 = *pbVar7;
+      if (bVar1 < 0x6a) {
+        pcVar6 = (char *)uVar4;
+        if (bVar1 == 0x69) {
+          iVar5 = atoi(pcVar6);
+          iVar5 = Dvar_RegisterInt(uVar3,iVar5,0xffffffff80000000,0x7fffffff,uVar11,
+                                   0xffffffff820d7a9c);
+        }
+        else if (bVar1 == 0x62) {
+          iVar5 = atoi(pcVar6);
+          iVar5 = Dvar_RegisterBool(uVar3,iVar5 != 0,uVar11,0xffffffff820d7abc);
+        }
+        else {
+          if (bVar1 != 0x66) goto LAB_82737418;
+          dVar12 = atof(pcVar6);
+          iVar5 = Dvar_RegisterFloat((double)(float)dVar12,uVar14,uVar13,uVar3);
+        }
+      }
+      else if (bVar1 == 0x73) {
+        iVar5 = Dvar_RegisterString(uVar3,uVar4,uVar11,0xffffffff820d7b00);
+      }
+      else {
+LAB_82737418:
+        Sys_Error(0xffffffff820d7b28,pbVar7,uVar3);
+      }
+      uVar9 = DAT_83b799d8;
+      if (0xff < DAT_83b799d8) {
+        MyAssertHandler(local_ac,0x98,0,0xffffffff820d78d0,DAT_83b799d8,0x100);
+        uVar9 = DAT_83b799d8;
+      }
+      uVar10 = uVar10 + 1;
+      DAT_83b799d8 = uVar9 + 1;
+      (&DAT_83b799e0)[uVar9] = iVar5;
+    } while ((uVar10 & 0xffffffff) < (uVar2 & 0xffffffff));
+  }
+  __restgprlr();
+  return;
 }
 
 
@@ -68,6 +178,26 @@ void NetConstStrings_GenerateDvarChecksum(void)
 }
 
 
+// 082737A40  NetConstStrings_InitNetworkDvars  (NetConstStrings/NetConstStrings_dvar.cpp:174)
+
+void NetConstStrings_InitNetworkDvars(void)
+
+{
+  if (DAT_83b799d0 == 0) {
+    Dvar_EnableReplication();
+    Com_Memset(0xffffffff83b799e0,0,0x400);
+    DAT_83b799d8 = 0;
+    BG_RegisterNetworkDvars();
+    Dvar_ForEach(0xffffffff82737120,0);
+    NetConstStrings_RegisterScriptDvars();
+    Dvar_DisableReplication();
+    NetConstStrings_GenerateDvarChecksum();
+    DAT_83b799d0 = 1;
+  }
+  return;
+}
+
+
 // 082CB2160  `dynamic_initializer_for_'COSINE_MELEE_ORIENT_ANGLE''  (bgame/bg_public.h:195)
 
 void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)
@@ -87,8 +217,8 @@ undefined4 NetConstStrings_GetDvarChecksum(void)
 
 {
   if (DAT_83b799d0 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820d7980,0xc9,0,0xffffffff82000c0c,0xffffffff820d7b90);
+    return DAT_83b799d4;
   }
   return DAT_83b799d4;
 }
@@ -96,21 +226,79 @@ undefined4 NetConstStrings_GetDvarChecksum(void)
 
 // 082737508  NetConstStrings_SV_GetNetworkDvarIndex  (NetConstStrings/NetConstStrings_dvar.cpp:207)
 
-void NetConstStrings_SV_GetNetworkDvarIndex(void)
+undefined8 NetConstStrings_SV_GetNetworkDvarIndex(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  undefined4 *puVar1;
+  int iVar2;
+  int *piVar3;
+  ulonglong uVar4;
+  undefined4 local_40 [16];
+  
+  puVar1 = (undefined4 *)FUN_82c7e524();
+  if (DAT_83b799d0 == 0) {
+    MyAssertHandler(0xffffffff820d7980,0xd2,0,0xffffffff82000c0c,0xffffffff820d7b90);
+  }
+  if (puVar1 == (undefined4 *)0x0) {
+    MyAssertHandler(0xffffffff820d7980,0xd3,0,0xffffffff82000c0c,0xffffffff82000ce4);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff820d7980,0xd4,0,0xffffffff82000c0c,0xffffffff820bc310);
+  }
+  uVar4 = 0;
+  if ((ulonglong)DAT_83b799d8 != 0) {
+    piVar3 = &DAT_83b799e0;
+    do {
+      if ((undefined4 *)*piVar3 == puVar1) {
+        iVar2 = NetConstStringMap_GetStringAtIndex(0x17,uVar4,local_40);
+        if (iVar2 == 0) {
+          MyAssertHandler(0xffffffff820d7980,0xdc,0,0xffffffff82000c0c,0xffffffff82031cb4);
+        }
+        iVar2 = I_stricmp(local_40[0],*puVar1);
+        if (iVar2 != 0) {
+          MyAssertHandler(0xffffffff820d7980,0xdd,0,0xffffffff82001044,0xffffffff820d7bac,
+                          0xffffffff820d7bd8);
+        }
+        *(int *)param_2 = (int)uVar4 + 1;
+        return 1;
+      }
+      uVar4 = uVar4 + 1;
+      piVar3 = piVar3 + 1;
+    } while ((uVar4 & 0xffffffff) < (ulonglong)DAT_83b799d8);
+  }
+  *(int *)param_2 = 0;
+  return 0;
 }
 
 
 // 082737670  NetConstStrings_CL_GetNetworkDvarAtIndex  (NetConstStrings/NetConstStrings_dvar.cpp:235)
 
-void NetConstStrings_CL_GetNetworkDvarAtIndex(void)
+undefined8 NetConstStrings_CL_GetNetworkDvarAtIndex(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  longlong lVar1;
+  undefined8 uVar2;
+  int iVar3;
+  
+  lVar1 = FUN_82c7e528();
+  if (DAT_83b799d0 == 0) {
+    MyAssertHandler(0xffffffff820d7980,0xec,0,0xffffffff82000c0c,0xffffffff820d7b90);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff820d7980,0xed,0,0xffffffff82000c0c,0xffffffff820d7c34);
+  }
+  if (((lVar1 - 1U & 0xffffffff) < 0x100) &&
+     (iVar3 = NetConstStringMap_GetStringAtIndex(0x17,lVar1 - 1U,param_2), iVar3 != 0)) {
+    if (*(int *)param_2 == 0) {
+      MyAssertHandler(0xffffffff820d7980,0xff,1,0xffffffff82000c0c,0xffffffff820d7c24);
+    }
+    uVar2 = 1;
+  }
+  else {
+    uVar2 = 0;
+    *(int *)param_2 = 0;
+  }
+  return uVar2;
 }
 
 
@@ -119,8 +307,19 @@ void NetConstStrings_CL_GetNetworkDvarAtIndex(void)
 void NetConstStrings_ResetNetworkDvars(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined4 *puVar1;
+  uint uVar2;
+  
   FUN_82c7e52c();
+  if ((DAT_83b799d0 != 0) && (uVar2 = 0, DAT_83b799d8 != 0)) {
+    puVar1 = (undefined4 *)0x83b799dc;
+    do {
+      puVar1 = puVar1 + 1;
+      Dvar_Reset(*puVar1,0);
+      uVar2 = uVar2 + 1;
+    } while (uVar2 < DAT_83b799d8);
+  }
+  return;
 }
 
 
@@ -152,7 +351,6 @@ undefined8 NetConstStrings_BuildDvarMaps(void)
     do {
       puVar1 = (undefined4 *)*piVar4;
       if ((puVar1[2] & 0x18) == 0) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff820d7980,0x12a,0,0xffffffff82001044,0xffffffff820d7d70,
                         0xffffffff820d7d38);
       }

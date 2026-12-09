@@ -9,6 +9,16 @@ undefined8 Colorblind_MaterialAlternative(void)
 }
 
 
+// 08247D638  Colorblind_GetMaterialByStringTable  (cgame/cg_colorblind_media.cpp:30)
+
+void Colorblind_GetMaterialByStringTable(undefined8 param_1,undefined8 param_2)
+
+{
+  Material_RegisterHandle(param_2,7);
+  return;
+}
+
+
 // 082CAFA70  `dynamic_initializer_for_'COSINE_MELEE_ORIENT_ANGLE''  (bgame/bg_public.h:195)
 
 void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)

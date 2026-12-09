@@ -585,8 +585,24 @@ void XAUDIO2__CX2OutputVoice__Destroy(int param_1)
 void operator_delete(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  uint uVar1;
+  int *piVar2;
+  int iVar3;
+  int iVar4;
+  
+  iVar3 = FUN_82c7e524();
+  uVar1 = *(uint *)(iVar3 + -8);
+  iVar3 = iVar3 - *(int *)(iVar3 + -4);
+  iVar4 = *(int *)(*(int *)(iVar3 + -8) + 4) + -8;
+  RtlEnterCriticalSection(0xffffffff84da6d04);
+  piVar2 = *(int **)(iVar3 + -8);
+  trapWord(6,(ulonglong)(uint)piVar2[1],0);
+  piVar2[2] = 1 << ((uint)((iVar3 + -8) - *piVar2) / (uint)piVar2[1] & 0x3f) ^ piVar2[2];
+  RtlLeaveCriticalSection(0xffffffff84da6d04);
+  iVar3 = (uVar1 & 0x1fff) * 4;
+  DAT_84da6cc0 = DAT_84da6cc0 - iVar4;
+  *(int *)(&DAT_84da6cc4 + iVar3) = *(int *)(&DAT_84da6cc4 + iVar3) - iVar4;
+  return;
 }
 
 

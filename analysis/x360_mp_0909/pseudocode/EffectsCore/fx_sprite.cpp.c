@@ -103,21 +103,96 @@ double FX_GetClipSpaceW(float *param_1,float *param_2,float *param_3)
 
 // 082665468  FX_HeightScreenToWorld  (EffectsCore/fx_sprite.cpp:146)
 
-void FX_HeightScreenToWorld(void)
+undefined8
+FX_HeightScreenToWorld(undefined8 param_1,undefined8 param_2,ulonglong param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int iVar1;
+  float fVar2;
+  float *pfVar4;
+  undefined8 uVar3;
+  double dVar5;
+  double extraout_f1;
+  double dVar6;
+  double dVar7;
+  
+  pfVar4 = (float *)FUN_82c7e524();
+  dVar6 = extraout_f1;
+  if ((param_3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff820af100,0x96,0,0xffffffff82000c0c,0xffffffff820af1e0);
+  }
+  dVar7 = 0.0;
+  if (dVar6 <= 0.0) {
+    MyAssertHandler(dVar6,0xffffffff820af100,0x97,0,0xffffffff820af1b4,0xffffffff820af1cc,dVar6);
+  }
+  if ((param_4 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff820af100,0x98,0,0xffffffff82000c0c,0xffffffff82038aac);
+  }
+  iVar1 = (int)param_4;
+  dVar5 = (double)(*(float *)(iVar1 + 0x2c) * (pfVar4[2] - *(float *)(iVar1 + 0x20)) +
+                  *(float *)(iVar1 + 0x28) * (pfVar4[1] - *(float *)(iVar1 + 0x1c)) +
+                  *(float *)(iVar1 + 0x24) * (*pfVar4 - *(float *)(iVar1 + 0x18)));
+  if (1e-06 <= dVar5) {
+    fVar2 = (float)(dVar5 * dVar6) * 2.0 * *(float *)(DAT_82fc47a4 + 0x14);
+    dVar6 = (double)fVar2;
+    *(float *)param_3 = fVar2;
+    if (dVar6 <= dVar7) {
+      MyAssertHandler(0xffffffff820af100,0xa4,1,0xffffffff820af184,0xffffffff820af19c,dVar6);
+    }
+    uVar3 = 1;
+  }
+  else {
+    *(float *)param_3 = (float)dVar7;
+    uVar3 = 0;
+  }
+  return uVar3;
 }
 
 
 // 0826655F0  FX_HeightWorldToScreen  (EffectsCore/fx_sprite.cpp:171)
 
-void FX_HeightWorldToScreen(void)
+undefined8
+FX_HeightWorldToScreen(undefined8 param_1,undefined8 param_2,ulonglong param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int iVar1;
+  float fVar2;
+  float *pfVar4;
+  undefined8 uVar3;
+  double extraout_f1;
+  double dVar5;
+  double dVar6;
+  
+  pfVar4 = (float *)FUN_82c7e524();
+  dVar5 = extraout_f1;
+  if ((param_3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff820af100,0xaf,0,0xffffffff82000c0c,0xffffffff820af24c);
+  }
+  dVar6 = 0.0;
+  if (dVar5 <= 0.0) {
+    MyAssertHandler(dVar5,0xffffffff820af100,0xb0,0,0xffffffff820af220,0xffffffff820af238,dVar5);
+  }
+  if ((param_4 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff820af100,0xb1,0,0xffffffff82000c0c,0xffffffff82038aac);
+  }
+  iVar1 = (int)param_4;
+  fVar2 = *(float *)(iVar1 + 0x2c) * (pfVar4[2] - *(float *)(iVar1 + 0x20)) +
+          *(float *)(iVar1 + 0x28) * (pfVar4[1] - *(float *)(iVar1 + 0x1c)) +
+          *(float *)(iVar1 + 0x24) * (*pfVar4 - *(float *)(iVar1 + 0x18));
+  if (1e-06 <= fVar2) {
+    fVar2 = (float)(dVar5 / (double)*(float *)(DAT_82fc47a4 + 0x14)) / (fVar2 * 2.0);
+    dVar5 = (double)fVar2;
+    *(float *)param_3 = fVar2;
+    if (dVar5 <= dVar6) {
+      MyAssertHandler(0xffffffff820af100,0xbd,1,0xffffffff820af1ec,0xffffffff820af208,dVar5);
+    }
+    uVar3 = 1;
+  }
+  else {
+    *(float *)param_3 = (float)dVar6;
+    uVar3 = 0;
+  }
+  return uVar3;
 }
 
 
@@ -136,31 +211,85 @@ void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)
 
 // 082665778  FX_GenerateSpriteCodeMeshVertsFixedScreenSize  (EffectsCore/fx_sprite.cpp:196)
 
-void FX_GenerateSpriteCodeMeshVertsFixedScreenSize(void)
+void FX_GenerateSpriteCodeMeshVertsFixedScreenSize
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  undefined8 uVar1;
+  char cVar2;
+  float local_40;
+  
+  uVar1 = FUN_82c7e524();
+  cVar2 = FX_HeightScreenToWorld(param_3);
+  if (cVar2 != '\0') {
+    FX_BuildSpriteCodeMeshVerts((double)local_40,uVar1,param_2,param_3);
+  }
+  return;
 }
 
 
 // 0826657D8  FX_GenerateSpriteCodeMeshVertsFixedWorldSize  (EffectsCore/fx_sprite.cpp:209)
 
-void FX_GenerateSpriteCodeMeshVertsFixedWorldSize(void)
+void FX_GenerateSpriteCodeMeshVertsFixedWorldSize
+               (undefined8 param_1,double param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 uVar1;
+  char cVar2;
+  double extraout_f1;
+  double dVar3;
+  double dVar4;
+  double dVar5;
+  float local_60;
+  
   FUN_82c7e524();
+  uVar1 = FUN_82c7e988();
+  dVar4 = 0.0;
+  dVar3 = extraout_f1;
+  if (0.0 < param_2) {
+    cVar2 = FX_HeightWorldToScreen(param_5);
+    if (cVar2 == '\0') goto LAB_8266589c;
+    dVar5 = (double)local_60;
+    if (dVar5 <= dVar4) {
+      MyAssertHandler(dVar5,0xffffffff820af100,0xde,0,0xffffffff820af25c,0xffffffff820af274,dVar5);
+    }
+    if (dVar5 < param_2) {
+      dVar3 = (double)(float)((double)(float)(param_2 / dVar5) * dVar3);
+    }
+  }
+  FX_BuildSpriteCodeMeshVerts(dVar3,uVar1,param_4,param_5);
+LAB_8266589c:
+  FUN_82c7e9d4();
+  return;
 }
 
 
 // 0826658B0  FX_GenerateSpriteCodeMeshVerts  (EffectsCore/fx_sprite.cpp:235)
 
-void FX_GenerateSpriteCodeMeshVerts(void)
+void FX_GenerateSpriteCodeMeshVerts(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  undefined4 uVar1;
+  undefined4 *puVar2;
+  undefined8 uVar3;
+  char cVar4;
+  float local_40;
+  
+  uVar3 = FUN_82c7e524();
+  puVar2 = (undefined4 *)param_2;
+  if ((puVar2[7] & 2) == 0) {
+    FX_GenerateSpriteCodeMeshVertsFixedWorldSize
+              ((double)(float)puVar2[5],(double)(float)puVar2[6],uVar3,*puVar2,param_2 + 8);
+  }
+  else {
+    uVar1 = *puVar2;
+    cVar4 = FX_HeightScreenToWorld(param_2 + 8);
+    if (cVar4 != '\0') {
+      FX_BuildSpriteCodeMeshVerts((double)local_40,uVar3,uVar1,param_2 + 8);
+    }
+  }
+  return;
 }
 
 
@@ -172,87 +301,91 @@ void FX_SpriteGenerateVerts(undefined8 param_1,ulonglong param_2)
   int *piVar1;
   uint uVar2;
   undefined8 uVar3;
-  char cVar4;
-  int iVar5;
-  uint *puVar6;
-  double dVar7;
+  undefined8 uVar4;
+  char cVar5;
+  int iVar6;
+  uint *puVar7;
   double dVar8;
+  double dVar9;
+  double dVar10;
+  double dVar11;
   float local_60;
   
   uVar3 = FUN_82c7e518();
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820af100,0xf8,0,0xffffffff82000c0c,0xffffffff82038aac);
   }
   piVar1 = *(int **)((int)param_2 + 0xc);
   if (piVar1 == (int *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820af100,0xfd,0,0xffffffff82000c0c,0xffffffff820af324);
   }
-  dVar7 = (double)*(float *)(DAT_82fc47a4 + 0x2c);
-  if (0.002 <= ABS((float)(dVar7 * dVar7 +
+  dVar11 = 1.0;
+  dVar10 = 0.0020000000949949026;
+  dVar8 = (double)*(float *)(DAT_82fc47a4 + 0x2c);
+  if (0.002 <= ABS((float)(dVar8 * dVar8 +
                           (double)(*(float *)(DAT_82fc47a4 + 0x24) * *(float *)(DAT_82fc47a4 + 0x24)
                                   + *(float *)(DAT_82fc47a4 + 0x28) *
                                     *(float *)(DAT_82fc47a4 + 0x28))) - 1.0)) {
-    dVar8 = (double)*(float *)(DAT_82fc47a4 + 0x24);
-    uVar3 = va(dVar8,(double)*(float *)(DAT_82fc47a4 + 0x28),dVar7,0xffffffff8204daf4,dVar8,
-               (double)*(float *)(DAT_82fc47a4 + 0x28),dVar7,
+    dVar9 = (double)*(float *)(DAT_82fc47a4 + 0x24);
+    uVar4 = va(dVar9,(double)*(float *)(DAT_82fc47a4 + 0x28),dVar8,0xffffffff8204daf4,dVar9,
+               (double)*(float *)(DAT_82fc47a4 + 0x28),dVar8,
                (double)SQRT(*(float *)(DAT_82fc47a4 + 0x2c) * *(float *)(DAT_82fc47a4 + 0x2c) +
-                            (float)(dVar8 * dVar8 +
+                            (float)(dVar9 * dVar9 +
                                    (double)(*(float *)(DAT_82fc47a4 + 0x28) *
                                            *(float *)(DAT_82fc47a4 + 0x28)))));
-                    /* WARNING: Subroutine does not return */
-    MyAssertHandler(0xffffffff820af100,0xfe,0,0xffffffff82001044,0xffffffff820af2f0,uVar3);
+    MyAssertHandler(0xffffffff820af100,0xfe,0,0xffffffff82001044,0xffffffff820af2f0,uVar4);
   }
-  dVar7 = (double)*(float *)(DAT_82fc47a4 + 0x38);
-  if (0.002 <= ABS((float)(dVar7 * dVar7 +
-                          (double)(*(float *)(DAT_82fc47a4 + 0x30) * *(float *)(DAT_82fc47a4 + 0x30)
-                                  + *(float *)(DAT_82fc47a4 + 0x34) *
-                                    *(float *)(DAT_82fc47a4 + 0x34))) - 1.0)) {
-    dVar8 = (double)*(float *)(DAT_82fc47a4 + 0x30);
-    uVar3 = va(dVar8,(double)*(float *)(DAT_82fc47a4 + 0x34),dVar7,0xffffffff8204daf4,dVar8,
-               (double)*(float *)(DAT_82fc47a4 + 0x34),dVar7,
+  dVar8 = (double)*(float *)(DAT_82fc47a4 + 0x38);
+  if (dVar10 <= ABS((double)(float)((double)(float)(dVar8 * dVar8 +
+                                                   (double)(*(float *)(DAT_82fc47a4 + 0x30) *
+                                                            *(float *)(DAT_82fc47a4 + 0x30) +
+                                                           *(float *)(DAT_82fc47a4 + 0x34) *
+                                                           *(float *)(DAT_82fc47a4 + 0x34))) -
+                                   dVar11))) {
+    dVar9 = (double)*(float *)(DAT_82fc47a4 + 0x30);
+    uVar4 = va(dVar9,(double)*(float *)(DAT_82fc47a4 + 0x34),dVar8,0xffffffff8204daf4,dVar9,
+               (double)*(float *)(DAT_82fc47a4 + 0x34),dVar8,
                (double)SQRT(*(float *)(DAT_82fc47a4 + 0x38) * *(float *)(DAT_82fc47a4 + 0x38) +
-                            (float)(dVar8 * dVar8 +
+                            (float)(dVar9 * dVar9 +
                                    (double)(*(float *)(DAT_82fc47a4 + 0x34) *
                                            *(float *)(DAT_82fc47a4 + 0x34)))));
-                    /* WARNING: Subroutine does not return */
-    MyAssertHandler(0xffffffff820af100,0xff,0,0xffffffff82001044,0xffffffff820af2bc,uVar3);
+    MyAssertHandler(0xffffffff820af100,0xff,0,0xffffffff82001044,0xffffffff820af2bc,uVar4);
   }
-  dVar7 = (double)*(float *)(DAT_82fc47a4 + 0x44);
-  if (0.002 <= ABS((float)(dVar7 * dVar7 +
-                          (double)(*(float *)(DAT_82fc47a4 + 0x3c) * *(float *)(DAT_82fc47a4 + 0x3c)
-                                  + *(float *)(DAT_82fc47a4 + 0x40) *
-                                    *(float *)(DAT_82fc47a4 + 0x40))) - 1.0)) {
-    dVar8 = (double)*(float *)(DAT_82fc47a4 + 0x3c);
-    uVar3 = va(dVar8,(double)*(float *)(DAT_82fc47a4 + 0x40),dVar7,0xffffffff8204daf4,dVar8,
-               (double)*(float *)(DAT_82fc47a4 + 0x40),dVar7,
+  dVar8 = (double)*(float *)(DAT_82fc47a4 + 0x44);
+  if (dVar10 <= ABS((double)(float)((double)(float)(dVar8 * dVar8 +
+                                                   (double)(*(float *)(DAT_82fc47a4 + 0x3c) *
+                                                            *(float *)(DAT_82fc47a4 + 0x3c) +
+                                                           *(float *)(DAT_82fc47a4 + 0x40) *
+                                                           *(float *)(DAT_82fc47a4 + 0x40))) -
+                                   dVar11))) {
+    dVar10 = (double)*(float *)(DAT_82fc47a4 + 0x3c);
+    uVar4 = va(dVar10,(double)*(float *)(DAT_82fc47a4 + 0x40),dVar8,0xffffffff8204daf4,dVar10,
+               (double)*(float *)(DAT_82fc47a4 + 0x40),dVar8,
                (double)SQRT(*(float *)(DAT_82fc47a4 + 0x44) * *(float *)(DAT_82fc47a4 + 0x44) +
-                            (float)(dVar8 * dVar8 +
+                            (float)(dVar10 * dVar10 +
                                    (double)(*(float *)(DAT_82fc47a4 + 0x40) *
                                            *(float *)(DAT_82fc47a4 + 0x40)))));
-                    /* WARNING: Subroutine does not return */
-    MyAssertHandler(0xffffffff820af100,0x100,0,0xffffffff82001044,0xffffffff820af288,uVar3);
+    MyAssertHandler(0xffffffff820af100,0x100,0,0xffffffff82001044,0xffffffff820af288,uVar4);
   }
-  iVar5 = 0;
+  iVar6 = 0;
   if (0 < *piVar1) {
-    puVar6 = (uint *)(piVar1 + 0xb);
+    puVar7 = (uint *)(piVar1 + 0xb);
     do {
-      if ((*puVar6 & 2) == 0) {
+      if ((*puVar7 & 2) == 0) {
         FX_GenerateSpriteCodeMeshVertsFixedWorldSize
-                  ((double)(float)puVar6[-2],(double)(float)puVar6[-1],uVar3,puVar6[-7],puVar6 + -5)
+                  ((double)(float)puVar7[-2],(double)(float)puVar7[-1],uVar3,puVar7[-7],puVar7 + -5)
         ;
       }
       else {
-        uVar2 = puVar6[-7];
-        cVar4 = FX_HeightScreenToWorld(puVar6 + -5);
-        if (cVar4 != '\0') {
-          FX_BuildSpriteCodeMeshVerts((double)local_60,uVar3,uVar2,puVar6 + -5);
+        uVar2 = puVar7[-7];
+        cVar5 = FX_HeightScreenToWorld(puVar7 + -5);
+        if (cVar5 != '\0') {
+          FX_BuildSpriteCodeMeshVerts((double)local_60,uVar3,uVar2,puVar7 + -5);
         }
       }
-      iVar5 = iVar5 + 1;
-      puVar6 = puVar6 + 8;
-    } while (iVar5 < *piVar1);
+      iVar6 = iVar6 + 1;
+      puVar7 = puVar7 + 8;
+    } while (iVar6 < *piVar1);
   }
   return;
 }
@@ -285,5 +418,14 @@ void FX_SpriteAdd(undefined8 *param_1)
   *(undefined8 *)(&DAT_839078a8 + iVar1) = param_1[3];
   DAT_83907880 = DAT_83907880 + 1;
   return;
+}
+
+
+// 082664F60  FX_GetSpriteSet  (EffectsCore/fx_sprite.cpp:281)
+
+undefined8 FX_GetSpriteSet(void)
+
+{
+  return 0xffffffff83907880;
 }
 

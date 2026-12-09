@@ -6,6 +6,26 @@
   082A635D0  91630000             stw r11,0x0(r3)
   082A635D4  4E800020             blr
 
+; 082A63710  bdInetAddr::bdInetAddr  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdSocket/bdInetAddr.cpp:99)
+  082A63710  7D8802A6             mfspr r12,LR
+  082A63714  9181FFF8             stw r12,-0x8(r1)
+  082A63718  FBC1FFE8             std r30,-0x18(r1)
+  082A6371C  FBE1FFF0             std r31,-0x10(r1)
+  082A63720  9421FF90             stwu r1,-0x70(r1)
+  082A63724  7C7F1B78             or r31,r3,r3
+  082A63728  7C9E2378             or r30,r4,r4
+  082A6372C  4801B2B5             bl 0x82a7e9e0
+  082A63730  39600002             li r11,0x2
+  082A63734  93DF0000             stw r30,0x0(r31)
+  082A63738  7FE3FB78             or r3,r31,r31
+  082A6373C  B17F0080             sth r11,0x80(r31)
+  082A63740  38210070             addi r1,r1,0x70
+  082A63744  8181FFF8             lwz r12,-0x8(r1)
+  082A63748  7D8803A6             mtspr LR,r12
+  082A6374C  EBC1FFE8             ld r30,-0x18(r1)
+  082A63750  EBE1FFF0             ld r31,-0x10(r1)
+  082A63754  4E800020             blr
+
 ; 082A635D8  bdInetAddr::bdInetAddr  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdSocket/bdInetAddr.cpp:104)
   082A635D8  7D8802A6             mfspr r12,LR
   082A635DC  9181FFF8             stw r12,-0x8(r1)

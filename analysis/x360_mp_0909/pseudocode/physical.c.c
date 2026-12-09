@@ -2,21 +2,44 @@
 
 // 082BD8188  XPhysicalAlloc  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/physical.c:33)
 
-void XPhysicalAlloc(void)
+longlong XPhysicalAlloc(undefined8 param_1,longlong param_2,undefined8 param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  longlong lVar1;
+  longlong lVar2;
+  
+  lVar1 = FUN_82c7e528();
+  if (DAT_84d9f9d0 != 0) {
+    param_4 = param_4 << 0x20 | param_4 & 0xdfffffff;
+  }
+  if ((int)param_2 == -1) {
+    param_2 = 0;
+    lVar2 = -1;
+  }
+  else {
+    lVar2 = lVar1 + param_2 + -1;
+    param_3 = 0;
+  }
+  lVar1 = MmAllocatePhysicalMemoryEx(0,lVar1,param_4,param_2,lVar2,param_3);
+  if (lVar1 == 0) {
+    SetLastError(8);
+  }
+  return lVar1;
 }
 
 
 // 082BD8218  XPhysicalProtect  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/physical.c:131)
 
-void XPhysicalProtect(void)
+void XPhysicalProtect(undefined8 param_1,ulonglong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined8 uVar1;
+  
+  uVar1 = FUN_82c7e52c();
+  if ((param_2 & 0xffffffff) != 0) {
+    MmSetAddressProtect(uVar1,param_2,param_3);
+  }
+  return;
 }
 
 

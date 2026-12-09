@@ -161,8 +161,27 @@ intptr_t _get_osfhandle(int _FileHandle)
 int __lock_fhandle(int _Filehandle)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc(_Filehandle);
+  uint uVar1;
+  undefined4 *puVar2;
+  int iVar3;
+  uint uStack00000014;
+  
+  uStack00000014 = FUN_82a8cfdc(_Filehandle);
+  puVar2 = &DAT_8484df40;
+  iVar3 = (&DAT_8484df40)[(int)uStack00000014 >> 5] + (uStack00000014 & 0x1f) * 0x48;
+  uVar1 = uStack00000014;
+  if (*(int *)(iVar3 + 8) == 0) {
+    _lock(10);
+    puVar2 = *(undefined4 **)(iVar3 + 8);
+    if (puVar2 == (undefined4 *)0x0) {
+      __crtInitCritSecAndSpinCount(iVar3 + 0xc,4000);
+      puVar2 = (undefined4 *)(*(int *)(iVar3 + 8) + 1);
+      *(undefined4 **)(iVar3 + 8) = puVar2;
+    }
+    uVar1 = FUN_82aa3df0();
+  }
+  RtlEnterCriticalSection(puVar2[(int)uVar1 >> 5] + (uVar1 & 0x1f) * 0x48 + 0xc);
+  return 1;
 }
 
 

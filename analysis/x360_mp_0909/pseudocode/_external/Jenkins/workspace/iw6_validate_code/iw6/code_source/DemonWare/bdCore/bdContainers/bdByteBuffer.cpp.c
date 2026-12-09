@@ -10,7 +10,6 @@ void bdByteBuffer___bdByteBuffer(undefined4 *param_1)
   *param_1 = &PTR_bdByteBuffer___scalar_deleting_destructor__822afb20;
   puStack00000014 = param_1;
   if ((param_1[3] != 0) && (*(char *)((int)param_1 + 0x1a) == '\0')) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff822af980,0x11,0,0xffffffff82001044,0xffffffff822afacc,
                     0xffffffff822afaf0);
   }
@@ -65,6 +64,7 @@ int bdByteBuffer__write(int _Filehandle,void *_Buf,uint _MaxCharCount)
   ulonglong uVar2;
   int local_20 [2];
   
+  uVar1 = 0;
   if ((ulonglong)*(uint *)(_Filehandle + 0xc) == 0) {
     uVar1 = 1;
     *(uint *)(_Filehandle + 8) = _MaxCharCount + *(int *)(_Filehandle + 8);
@@ -73,12 +73,13 @@ int bdByteBuffer__write(int _Filehandle,void *_Buf,uint _MaxCharCount)
     uVar2 = ((ulonglong)*(uint *)(_Filehandle + 8) - (ulonglong)*(uint *)(_Filehandle + 0x14)) +
             (ulonglong)*(uint *)(_Filehandle + 0xc);
     if ((uVar2 & 0xffffffff) < (ulonglong)_MaxCharCount) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff822af980,0x44,0,0xffffffff822af9e8,_Buf);
     }
-    uVar1 = bdBytePacker__appendBuffer((ulonglong)*(uint *)(_Filehandle + 0x14),uVar2,0,local_20);
-    if ((uVar1 & 0xff) != 0) {
-      *(int *)(_Filehandle + 0x14) = local_20[0] + *(int *)(_Filehandle + 0x14);
+    else {
+      uVar1 = bdBytePacker__appendBuffer((ulonglong)*(uint *)(_Filehandle + 0x14),uVar2,0,local_20);
+      if ((uVar1 & 0xff) != 0) {
+        *(int *)(_Filehandle + 0x14) = local_20[0] + *(int *)(_Filehandle + 0x14);
+      }
     }
   }
   return uVar1;
@@ -104,11 +105,33 @@ longlong bdStrnlen(longlong param_1,longlong param_2)
 
 // 082C4E6A8  bdByteBuffer::writeArrayStart  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdByteBuffer.cpp:74)
 
-void bdByteBuffer__writeArrayStart(void)
+undefined8
+bdByteBuffer__writeArrayStart(undefined8 param_1,ulonglong param_2,undefined8 param_3,int param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined1 uVar1;
+  bool bVar2;
+  int iVar3;
+  char cVar4;
+  
+  iVar3 = FUN_82c7e528();
+  uVar1 = *(undefined1 *)(iVar3 + 0x18);
+  *(undefined1 *)(iVar3 + 0x18) = 0;
+  *(undefined1 *)(iVar3 + 0x19) = uVar1;
+  cVar4 = bdByteBuffer__writeUByte8(iVar3,(param_2 & 0xff) + 100 & 0xff);
+  *(undefined1 *)(iVar3 + 0x18) = 1;
+  if (cVar4 != '\0') {
+    cVar4 = bdByteBuffer__writeUInt32(iVar3,(longlong)(int)param_3 * (longlong)param_4);
+    bVar2 = true;
+    if (cVar4 != '\0') goto LAB_82c4e70c;
+  }
+  bVar2 = false;
+LAB_82c4e70c:
+  *(undefined1 *)(iVar3 + 0x18) = 0;
+  if ((bVar2) && (cVar4 = bdByteBuffer__writeUInt32(iVar3,param_3), cVar4 != '\0')) {
+    return 1;
+  }
+  return 0;
 }
 
 
@@ -124,11 +147,49 @@ void bdByteBuffer__writeArrayEnd(int param_1)
 
 // 082C4E740  bdByteBuffer::readArrayStart  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdByteBuffer.cpp:96)
 
-void bdByteBuffer__readArrayStart(void)
+ulonglong bdByteBuffer__readArrayStart(undefined8 param_1,uint param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  undefined1 uVar1;
+  bool bVar2;
+  int iVar4;
+  ulonglong uVar3;
+  char cVar5;
+  byte local_40 [4];
+  undefined1 auStack_3c [60];
+  
+  iVar4 = FUN_82c7e524();
+  uVar1 = *(undefined1 *)(iVar4 + 0x18);
+  *(undefined1 *)(iVar4 + 0x18) = 0;
+  *(undefined1 *)(iVar4 + 0x19) = uVar1;
+  uVar3 = bdByteBuffer__readUByte8(iVar4,local_40);
+  if ((uVar3 & 0xff) == 0) {
+    bdLogMessage(1,0xffffffff822afa20,0xffffffff82231a28,0xffffffff822af980,0xffffffff822afd28,0x6b,
+                 0xffffffff822afd48);
+    *(undefined4 *)param_3 = 0;
+    return uVar3;
+  }
+  if (local_40[0] - 100 != (param_2 & 0xff)) {
+    bdLogMessage(2,0xffffffff822afa8c,0xffffffff82231a24,0xffffffff822af980,0xffffffff822afd28,0x72,
+                 0xffffffff822afcf4);
+    uVar3 = 0;
+  }
+  if ((uVar3 & 0xff) == 0) {
+    return uVar3;
+  }
+  *(undefined1 *)(iVar4 + 0x18) = 0;
+  cVar5 = bdByteBuffer__readUByte8(iVar4,local_40);
+  if (cVar5 != '\0') {
+    cVar5 = bdByteBuffer__readUInt32(iVar4,auStack_3c);
+    bVar2 = true;
+    if (cVar5 != '\0') goto LAB_82c4e850;
+  }
+  bVar2 = false;
+LAB_82c4e850:
+  if ((bVar2) && (cVar5 = bdByteBuffer__readUInt32(iVar4,param_3), cVar5 != '\0')) {
+    return 1;
+  }
+  return 0;
 }
 
 
@@ -716,21 +777,88 @@ undefined8 bdByteBuffer__writeFloat32(double param_1,int param_2)
 
 // 082C4E468  bdByteBuffer::writeString  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdByteBuffer.cpp:303)
 
-void bdByteBuffer__writeString(void)
+longlong bdByteBuffer__writeString(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  bool bVar1;
+  int _Filehandle;
+  longlong lVar2;
+  uint uVar4;
+  ulonglong uVar3;
+  uint _MaxCharCount;
+  undefined1 local_40;
+  undefined1 local_3f [63];
+  
+  _Filehandle = FUN_82c7e524();
+  if ((param_2 & 0xffffffff) == 0) {
+    lVar2 = bdByteBuffer__writeNAN();
+    return lVar2;
+  }
+  uVar4 = 1;
+  local_40 = 0x10;
+  if (*(char *)(_Filehandle + 0x18) != '\0') {
+    uVar4 = bdByteBuffer__write(_Filehandle,&local_40,1);
+  }
+  uVar3 = bdStrnlen(param_2,param_3);
+  bVar1 = (param_3 & 0xffffffff) <= (uVar3 & 0xffffffff);
+  if (bVar1) {
+    _MaxCharCount = (int)param_3 - 1;
+    bdLogMessage(1,0xffffffff822afa20,0xffffffff822afa28,0xffffffff822af980,0xffffffff822afca0,0x14c
+                 ,0xffffffff822afcbc);
+  }
+  else {
+    _MaxCharCount = (int)uVar3 + 1;
+  }
+  if ((uVar4 & 0xff) != 0) {
+    uVar4 = bdByteBuffer__write(_Filehandle,(void *)param_2,_MaxCharCount);
+    lVar2 = 1;
+    if ((uVar4 & 0xff) != 0) goto LAB_82c4e540;
+  }
+  lVar2 = 0;
+LAB_82c4e540:
+  if (bVar1) {
+    if (lVar2 != 0) {
+      local_3f[0] = 0;
+      uVar4 = bdByteBuffer__write(_Filehandle,local_3f,1);
+      if ((uVar4 & 0xff) != 0) {
+        return 1;
+      }
+    }
+    lVar2 = 0;
+  }
+  return lVar2;
 }
 
 
 // 082C4E590  bdByteBuffer::writeBlob  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdByteBuffer.cpp:348)
 
-void bdByteBuffer__writeBlob(void)
+undefined8 bdByteBuffer__writeBlob(undefined8 param_1,void *param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  bool bVar1;
+  int _Filehandle;
+  uint uVar2;
+  char cVar3;
+  undefined1 local_30 [48];
+  
+  _Filehandle = FUN_82c7e52c();
+  local_30[0] = 0x13;
+  uVar2 = 1;
+  if (*(char *)(_Filehandle + 0x18) != '\0') {
+    uVar2 = bdByteBuffer__write(_Filehandle,local_30,1);
+  }
+  if ((uVar2 & 0xff) != 0) {
+    cVar3 = bdByteBuffer__writeUInt32(_Filehandle,param_3);
+    bVar1 = true;
+    if (cVar3 != '\0') goto LAB_82c4e5f4;
+  }
+  bVar1 = false;
+LAB_82c4e5f4:
+  if ((bVar1) &&
+     (uVar2 = bdByteBuffer__write(_Filehandle,param_2,(uint)param_3), (uVar2 & 0xff) != 0)) {
+    return 1;
+  }
+  return 0;
 }
 
 
@@ -739,8 +867,29 @@ void bdByteBuffer__writeBlob(void)
 int bdByteBuffer__read(int _FileHandle,void *_DstBuf,uint _MaxCharCount)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c(_FileHandle,_DstBuf,_MaxCharCount);
+  int iVar1;
+  int iVar2;
+  longlong lVar3;
+  ulonglong uVar4;
+  ulonglong uVar5;
+  undefined1 auStack_30 [48];
+  
+  uVar4 = (ulonglong)(int)_MaxCharCount;
+  lVar3 = (longlong)(int)_DstBuf;
+  iVar1 = FUN_82c7e52c(_FileHandle,lVar3);
+  iVar2 = 0;
+  uVar5 = ((ulonglong)*(uint *)(iVar1 + 0xc) + (ulonglong)*(uint *)(iVar1 + 8)) -
+          (ulonglong)*(uint *)(iVar1 + 0x10);
+  if ((uVar5 & 0xffffffff) < (uVar4 & 0xffffffff)) {
+    bdLogMessage(1,0xffffffff822afa20,0xffffffff822afa28,0xffffffff822af980,0xffffffff822afa38,0x170
+                 ,0xffffffff822afa4c);
+  }
+  else {
+    iVar2 = bdBytePacker__removeBuffer
+                      ((ulonglong)*(uint *)(iVar1 + 0x10),uVar5,0,auStack_30,lVar3,uVar4);
+    *(int *)(iVar1 + 0x10) = (int)uVar4 + *(int *)(iVar1 + 0x10);
+  }
+  return iVar2;
 }
 
 
@@ -898,21 +1047,67 @@ undefined8 bdByteBuffer__readFloat32(undefined8 param_1,undefined8 param_2)
 
 // 082C4DF68  bdByteBuffer::readString  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdByteBuffer.cpp:512)
 
-void bdByteBuffer__readString(void)
+void bdByteBuffer__readString(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  undefined8 uVar1;
+  char cVar3;
+  uint uVar2;
+  ulonglong uVar4;
+  char local_40 [64];
+  
+  uVar1 = FUN_82c7e524();
+  cVar3 = bdByteBuffer__readDataType(uVar1,0x10);
+  if ((cVar3 != '\0') && ((param_2 & 0xffffffff) != 0)) {
+    uVar4 = 0;
+    do {
+      local_40[0] = '\0';
+      uVar2 = bdByteBuffer__read((int)uVar1,local_40,1);
+      if ((uVar4 & 0xffffffff) < (param_3 & 0xffffffff)) {
+        *(char *)((int)uVar4 + (int)param_2) = local_40[0];
+      }
+      if (((uVar2 & 0xff) != 0) && (local_40[0] != '\0')) {
+        uVar4 = uVar4 + 1;
+      }
+    } while (((uVar2 & 0xff) != 0) && (local_40[0] != '\0'));
+    if ((param_3 & 0xffffffff) != 0) {
+      *(undefined1 *)((int)param_2 + (int)param_3 + -1) = 0;
+    }
+  }
+  return;
 }
 
 
 // 082C4E000  bdByteBuffer::readBlob  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdByteBuffer.cpp:553)
 
-void bdByteBuffer__readBlob(void)
+uint bdByteBuffer__readBlob(undefined8 param_1,ulonglong param_2,uint *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  uint uVar1;
+  undefined8 uVar2;
+  uint uVar3;
+  uint local_40 [16];
+  
+  uVar2 = FUN_82c7e524();
+  uVar3 = bdByteBuffer__readDataType(uVar2,0x13);
+  if ((uVar3 & 0xff) != 0) {
+    local_40[0] = 0;
+    uVar3 = bdByteBuffer__readUInt32(uVar2,local_40);
+    uVar1 = local_40[0];
+    if (((uVar3 & 0xff) != 0) && ((param_2 & 0xffffffff) != 0)) {
+      uVar3 = *param_3;
+      if (local_40[0] <= *param_3) {
+        uVar3 = local_40[0];
+      }
+      uVar3 = bdByteBuffer__read((int)uVar2,(void *)param_2,uVar3);
+      if (*param_3 < uVar1) {
+        bdLogMessage(1,0xffffffff822afa20,0xffffffff822afa28,0xffffffff822af980,0xffffffff822afc50,
+                     0x238,0xffffffff822afc68,uVar1);
+      }
+    }
+    *param_3 = uVar1;
+  }
+  return uVar3;
 }
 
 
@@ -951,11 +1146,33 @@ uint bdByteBuffer__readAndAllocateBlob(undefined8 param_1,undefined4 *param_2,ui
 
 // 082C4D310  bdByteBuffer::readDataType  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdByteBuffer.cpp:659)
 
-void bdByteBuffer__readDataType(void)
+uint bdByteBuffer__readDataType(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  byte bVar1;
+  int _FileHandle;
+  uint uVar2;
+  byte local_90 [16];
+  undefined1 auStack_80 [48];
+  undefined1 auStack_50 [80];
+  
+  _FileHandle = FUN_82c7e52c();
+  uVar2 = 1;
+  if (*(char *)(_FileHandle + 0x18) != '\0') {
+    local_90[0] = 0;
+    uVar2 = bdByteBuffer__read(_FileHandle,local_90,1);
+    bVar1 = local_90[0];
+    if ((uVar2 & 0xff) != 0) {
+      uVar2 = (uint)((uint)param_2 == (uint)local_90[0]);
+      if (uVar2 == 0) {
+        bdBitBuffer__typeToString(param_2,auStack_50,0x28);
+        bdBitBuffer__typeToString(bVar1,auStack_80,0x28);
+        bdLogMessage(2,0xffffffff822afa8c,0xffffffff822afa28,0xffffffff822af980,0xffffffff822afab0,
+                     0x2a5,0xffffffff822afa94,auStack_50);
+      }
+    }
+  }
+  return uVar2;
 }
 
 

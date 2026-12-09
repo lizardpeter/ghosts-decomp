@@ -115,130 +115,311 @@ void vp8_filter_block2d_second_pass
 
 // 082B46AA0  vp8_filter_block2d  (WebM_atvi_opt/vpx/vp8/common/filter_c.c:153)
 
-void vp8_filter_block2d(void)
+void vp8_filter_block2d(undefined8 param_1,undefined8 param_2,ulonglong param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  longlong lVar1;
+  undefined1 auStack_b0 [32];
+  undefined1 auStack_90 [144];
+  
+  lVar1 = FUN_82c7e52c();
+  vp8_filter_block2d_first_pass(lVar1 + (param_3 & 0x7fffffff) * -2,auStack_b0);
+  vp8_filter_block2d_second_pass(auStack_90,param_2,param_4,4,4);
+  return;
 }
 
 
 // 082B46B00  vp8_block_variation_c  (WebM_atvi_opt/vpx/vp8/common/filter_c.c:171)
 
-void vp8_block_variation_c(void)
+void vp8_block_variation_c(undefined8 param_1,longlong param_2,int *param_3,int *param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  uint uVar1;
+  byte *pbVar2;
+  int iVar3;
+  longlong lVar4;
+  longlong lVar5;
+  
+  lVar4 = FUN_82c7e52c();
+  lVar4 = lVar4 + 1;
+  iVar3 = (int)param_2;
+  lVar5 = 4;
+  do {
+    pbVar2 = (byte *)lVar4;
+    uVar1 = (int)((uint)pbVar2[-1] - (uint)*pbVar2) >> 0x1f;
+    *param_3 = (((uint)pbVar2[-1] - (uint)*pbVar2 ^ uVar1) - uVar1) + *param_3;
+    uVar1 = (int)((uint)pbVar2[-1] - (uint)pbVar2[iVar3 + -1]) >> 0x1f;
+    *param_4 = (((uint)pbVar2[-1] - (uint)pbVar2[iVar3 + -1] ^ uVar1) - uVar1) + *param_4;
+    uVar1 = (int)((uint)*pbVar2 - (uint)pbVar2[1]) >> 0x1f;
+    *param_3 = (((uint)*pbVar2 - (uint)pbVar2[1] ^ uVar1) - uVar1) + *param_3;
+    uVar1 = (int)((uint)*pbVar2 - (uint)pbVar2[iVar3]) >> 0x1f;
+    *param_4 = (((uint)*pbVar2 - (uint)pbVar2[iVar3] ^ uVar1) - uVar1) + *param_4;
+    uVar1 = (int)((uint)pbVar2[1] - (uint)pbVar2[2]) >> 0x1f;
+    *param_3 = (((uint)pbVar2[1] - (uint)pbVar2[2] ^ uVar1) - uVar1) + *param_3;
+    uVar1 = (int)((uint)pbVar2[1] - (uint)pbVar2[iVar3 + 1]) >> 0x1f;
+    *param_4 = (((uint)pbVar2[1] - (uint)pbVar2[iVar3 + 1] ^ uVar1) - uVar1) + *param_4;
+    uVar1 = (int)((uint)pbVar2[2] - (uint)pbVar2[3]) >> 0x1f;
+    *param_3 = (((uint)pbVar2[2] - (uint)pbVar2[3] ^ uVar1) - uVar1) + *param_3;
+    uVar1 = (int)((uint)pbVar2[2] - (uint)pbVar2[iVar3 + 2]) >> 0x1f;
+    lVar4 = lVar4 + param_2;
+    *param_4 = (((uint)pbVar2[2] - (uint)pbVar2[iVar3 + 2] ^ uVar1) - uVar1) + *param_4;
+    lVar5 = lVar5 + -1;
+  } while (lVar5 != 0);
+  return;
 }
 
 
 // 082B46C58  vp8_sixtap_predict_c  (WebM_atvi_opt/vpx/vp8/common/filter_c.c:199)
 
-void vp8_sixtap_predict_c(void)
+void vp8_sixtap_predict_c
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3,undefined8 param_4,
+               undefined8 param_5,undefined8 param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  longlong lVar1;
+  undefined1 auStack_c0 [32];
+  undefined1 auStack_a0 [160];
+  
+  lVar1 = FUN_82c7e524();
+  vp8_filter_block2d_first_pass
+            (lVar1 + (param_2 & 0x7fffffff) * -2,auStack_c0,param_2,1,9,4,
+             (param_3 + (param_3 & 0x7fffffff) * 2 & 0x3fffffff) * 4 + -0x7dd8c800);
+  vp8_filter_block2d_second_pass(auStack_a0,param_5,param_6,4,4);
+  return;
 }
 
 
 // 082B46CE0  vp8_sixtap_predict8x8_c  (WebM_atvi_opt/vpx/vp8/common/filter_c.c:217)
 
-void vp8_sixtap_predict8x8_c(void)
+void vp8_sixtap_predict8x8_c
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3,undefined8 param_4,
+               undefined8 param_5,undefined8 param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  longlong lVar1;
+  undefined1 auStack_370 [64];
+  undefined1 auStack_330 [816];
+  
+  lVar1 = FUN_82c7e524();
+  vp8_filter_block2d_first_pass
+            (lVar1 + (param_2 & 0x7fffffff) * -2,auStack_370,param_2,1,0xd,8,
+             (param_3 + (param_3 & 0x7fffffff) * 2 & 0x3fffffff) * 4 + -0x7dd8c800);
+  vp8_filter_block2d_second_pass(auStack_330,param_5,param_6,8,8);
+  return;
 }
 
 
 // 082B46D68  vp8_sixtap_predict8x4_c  (WebM_atvi_opt/vpx/vp8/common/filter_c.c:243)
 
-void vp8_sixtap_predict8x4_c(void)
+void vp8_sixtap_predict8x4_c
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3,ulonglong param_4,
+               undefined8 param_5,undefined8 param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  longlong lVar1;
+  undefined1 auStack_370 [64];
+  undefined1 auStack_330 [816];
+  
+  lVar1 = FUN_82c7e524();
+  vp8_filter_block2d_first_pass
+            (lVar1 + (param_2 & 0x7fffffff) * -2,auStack_370,param_2,1,9,8,
+             (param_3 + (param_3 & 0x7fffffff) * 2 & 0x3fffffff) * 4 + -0x7dd8c800);
+  vp8_filter_block2d_second_pass
+            (auStack_330,param_5,param_6,8,8,4,8,
+             (param_4 + (param_4 & 0x7fffffff) * 2 & 0x3fffffff) * 4 + -0x7dd8c800);
+  return;
 }
 
 
 // 082B46DF0  vp8_sixtap_predict16x16_c  (WebM_atvi_opt/vpx/vp8/common/filter_c.c:269)
 
-void vp8_sixtap_predict16x16_c(void)
+void vp8_sixtap_predict16x16_c
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3,undefined8 param_4,
+               undefined8 param_5,undefined8 param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  longlong lVar1;
+  undefined1 auStack_810 [128];
+  undefined1 auStack_790 [1936];
+  
+  lVar1 = FUN_82c7e524();
+  vp8_filter_block2d_first_pass
+            (lVar1 + (param_2 & 0x7fffffff) * -2,auStack_810,param_2,1,0x15,0x10,
+             (param_3 + (param_3 & 0x7fffffff) * 2 & 0x3fffffff) * 4 + -0x7dd8c800);
+  vp8_filter_block2d_second_pass(auStack_790,param_5,param_6,0x10,0x10);
+  return;
 }
 
 
 // 082B46E78  vp8_filter_block2d_bil_first_pass  (WebM_atvi_opt/vpx/vp8/common/filter_c.c:325)
 
-void vp8_filter_block2d_bil_first_pass(void)
+void vp8_filter_block2d_bil_first_pass
+               (undefined8 param_1,longlong param_2,longlong param_3,int param_4,ulonglong param_5,
+               undefined8 param_6,int *param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  byte *pbVar1;
+  longlong lVar2;
+  undefined4 uVar3;
+  uint uVar4;
+  longlong lVar5;
+  longlong lVar6;
+  
+  uVar4 = (uint)param_6;
+  uVar3 = (undefined4)((ulonglong)param_6 >> 0x20);
+  lVar2 = FUN_82c7e528();
+  if ((param_5 & 0xffffffff) != 0) {
+    do {
+      if (uVar4 != 0) {
+        lVar6 = CONCAT44(uVar3,uVar4);
+        lVar5 = param_2 + -2;
+        do {
+          pbVar1 = (byte *)lVar2;
+          lVar2 = lVar2 + 1;
+          lVar5 = lVar5 + 2;
+          *(undefined2 *)lVar5 =
+               (short)((int)((uint)pbVar1[param_4] * param_7[1] + (uint)*pbVar1 * *param_7 + 0x40)
+                      >> 7);
+          lVar6 = lVar6 + -1;
+        } while (lVar6 != 0);
+      }
+      param_5 = param_5 - 1;
+      lVar2 = (lVar2 - CONCAT44(uVar3,uVar4)) + param_3;
+      param_2 = ((ulonglong)uVar4 & 0x7fffffff) * 2 + param_2;
+    } while (param_5 != 0);
+  }
+  return;
 }
 
 
 // 082B46EF0  vp8_filter_block2d_bil_second_pass  (WebM_atvi_opt/vpx/vp8/common/filter_c.c:384)
 
-void vp8_filter_block2d_bil_second_pass(void)
+void vp8_filter_block2d_bil_second_pass
+               (undefined8 param_1,longlong param_2,longlong param_3,longlong param_4,
+               ulonglong param_5,ulonglong param_6,undefined8 param_7,int *param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  ushort *puVar1;
+  longlong lVar2;
+  undefined4 uVar3;
+  int iVar4;
+  int iVar5;
+  longlong lVar6;
+  
+  iVar4 = (int)param_7;
+  uVar3 = (undefined4)((ulonglong)param_7 >> 0x20);
+  lVar2 = FUN_82c7e524();
+  if ((param_6 & 0xffffffff) != 0) {
+    do {
+      iVar5 = 0;
+      if (iVar4 != 0) {
+        lVar6 = CONCAT44(uVar3,iVar4);
+        do {
+          puVar1 = (ushort *)lVar2;
+          lVar2 = lVar2 + 2;
+          *(char *)(iVar5 + (int)param_2) =
+               (char)((int)((uint)*(ushort *)((int)((param_5 & 0xffffffff) << 1) + (int)puVar1) *
+                            param_8[1] + (uint)*puVar1 * *param_8 + 0x40) >> 7);
+          iVar5 = iVar5 + 1;
+          lVar6 = lVar6 + -1;
+        } while (lVar6 != 0);
+      }
+      param_6 = param_6 - 1;
+      lVar2 = (param_4 - CONCAT44(uVar3,iVar4) & 0x7fffffffU) * 2 + lVar2;
+      param_2 = param_2 + param_3;
+    } while (param_6 != 0);
+  }
+  return;
 }
 
 
 // 082B46F70  vp8_filter_block2d_bil  (WebM_atvi_opt/vpx/vp8/common/filter_c.c:438)
 
-void vp8_filter_block2d_bil(void)
+void vp8_filter_block2d_bil
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  undefined8 uVar1;
+  undefined1 auStack_250 [592];
+  
+  uVar1 = FUN_82c7e524();
+  vp8_filter_block2d_bil_first_pass(uVar1,auStack_250);
+  vp8_filter_block2d_bil_second_pass
+            (auStack_250,param_2,param_4,param_7,param_7,param_8,param_7,param_6);
+  return;
 }
 
 
 // 082B46FD8  vp8_bilinear_predict4x4_c  (WebM_atvi_opt/vpx/vp8/common/filter_c.c:459)
 
-void vp8_bilinear_predict4x4_c(void)
+void vp8_bilinear_predict4x4_c
+               (undefined8 param_1,undefined8 param_2,ulonglong param_3,undefined8 param_4,
+               undefined8 param_5,undefined8 param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined8 uVar1;
+  undefined1 auStack_250 [592];
+  
+  uVar1 = FUN_82c7e528();
+  vp8_filter_block2d_bil_first_pass
+            (uVar1,auStack_250,param_2,1,5,4,(param_3 & 0x1fffffff) * 8 + -0x7dd8c840);
+  vp8_filter_block2d_bil_second_pass(auStack_250,param_5,param_6,4,4);
+  return;
 }
 
 
 // 082B47048  vp8_bilinear_predict8x8_c  (WebM_atvi_opt/vpx/vp8/common/filter_c.c:497)
 
-void vp8_bilinear_predict8x8_c(void)
+void vp8_bilinear_predict8x8_c
+               (undefined8 param_1,undefined8 param_2,ulonglong param_3,undefined8 param_4,
+               undefined8 param_5,undefined8 param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined8 uVar1;
+  undefined1 auStack_250 [592];
+  
+  uVar1 = FUN_82c7e528();
+  vp8_filter_block2d_bil_first_pass
+            (uVar1,auStack_250,param_2,1,9,8,(param_3 & 0x1fffffff) * 8 + -0x7dd8c840);
+  vp8_filter_block2d_bil_second_pass(auStack_250,param_5,param_6,8,8);
+  return;
 }
 
 
 // 082B470B8  vp8_bilinear_predict8x4_c  (WebM_atvi_opt/vpx/vp8/common/filter_c.c:517)
 
-void vp8_bilinear_predict8x4_c(void)
+void vp8_bilinear_predict8x4_c
+               (undefined8 param_1,undefined8 param_2,ulonglong param_3,ulonglong param_4,
+               undefined8 param_5,undefined8 param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined8 uVar1;
+  undefined1 auStack_250 [592];
+  
+  uVar1 = FUN_82c7e528();
+  vp8_filter_block2d_bil_first_pass
+            (uVar1,auStack_250,param_2,1,5,8,(param_3 & 0x1fffffff) * 8 + -0x7dd8c840);
+  vp8_filter_block2d_bil_second_pass
+            (auStack_250,param_5,param_6,8,8,4,8,(param_4 & 0x1fffffff) * 8 + -0x7dd8c840);
+  return;
 }
 
 
 // 082B47128  vp8_bilinear_predict16x16_c  (WebM_atvi_opt/vpx/vp8/common/filter_c.c:537)
 
-void vp8_bilinear_predict16x16_c(void)
+void vp8_bilinear_predict16x16_c
+               (undefined8 param_1,undefined8 param_2,ulonglong param_3,undefined8 param_4,
+               undefined8 param_5,undefined8 param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined8 uVar1;
+  undefined1 auStack_250 [592];
+  
+  uVar1 = FUN_82c7e528();
+  vp8_filter_block2d_bil_first_pass
+            (uVar1,auStack_250,param_2,1,0x11,0x10,(param_3 & 0x1fffffff) * 8 + -0x7dd8c840);
+  vp8_filter_block2d_bil_second_pass(auStack_250,param_5,param_6,0x10,0x10);
+  return;
 }
 

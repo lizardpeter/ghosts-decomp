@@ -36,11 +36,33 @@ void bdUCDPublicKeyInfo__setRequestingService(int param_1,undefined4 param_2)
 
 // 082C6E298  bdUCDPublicKeyInfo::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdUCD/bdUCDPublicKeyInfo.cpp:31)
 
-void bdUCDPublicKeyInfo__deserialize(void)
+ulonglong bdUCDPublicKeyInfo__deserialize(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int iVar2;
+  ulonglong uVar1;
+  undefined1 local_40 [64];
+  
+  iVar2 = FUN_82c7e524();
+  uVar1 = bdByteBuffer__readBlob(*(undefined4 *)param_2,iVar2 + 8,local_40);
+  if ((uVar1 & 0xff) == 0) {
+    bdLogMessage(2,0xffffffff822afa8c,0xffffffff822b9a54,0xffffffff822b9aa8,0xffffffff822b9a68,0x24,
+                 0xffffffff822b9a88);
+  }
+  else {
+    if (*(int *)(iVar2 + 4) == 0) {
+      MyAssertHandler(0xffffffff822b9aa8,0x28,0,0xffffffff82001044,0xffffffff822b99dc,
+                      0xffffffff822b9a00);
+    }
+    if (*(int *)(iVar2 + 4) == 0) {
+      uVar1 = 0;
+    }
+    else {
+      uVar1 = bdUCD__setPublicKey(*(int *)(iVar2 + 4),iVar2 + 8,0x8c);
+    }
+  }
+  bdReference<bdByteBuffer>___bdReference<bdByteBuffer>(param_2);
+  return uVar1;
 }
 
 

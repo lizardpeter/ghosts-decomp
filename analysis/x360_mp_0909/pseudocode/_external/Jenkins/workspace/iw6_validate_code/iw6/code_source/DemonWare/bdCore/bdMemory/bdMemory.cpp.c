@@ -69,7 +69,6 @@ longlong bdMemory__allocate(void)
   
   lVar1 = 0;
   if ((DAT_84db1bf4 != (code *)0x0) && (lVar1 = (*DAT_84db1bf4)(), lVar1 == 0)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff822af908,0x66,0,0xffffffff82000c0c,0xffffffff822af968);
   }
   return lVar1;

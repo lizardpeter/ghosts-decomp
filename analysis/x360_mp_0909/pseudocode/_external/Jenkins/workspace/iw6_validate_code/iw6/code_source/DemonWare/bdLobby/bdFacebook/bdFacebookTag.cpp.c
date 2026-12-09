@@ -27,11 +27,36 @@ void bdFacebookTag__serialize(int param_1,undefined8 param_2)
 
 // 082C686A0  bdFacebookTag::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdFacebook/bdFacebookTag.cpp:25)
 
-void bdFacebookTag__deserialize(void)
+undefined8 bdFacebookTag__deserialize(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  bool bVar1;
+  longlong lVar2;
+  char cVar3;
+  undefined4 *puVar4;
+  undefined8 uVar5;
+  
+  lVar2 = FUN_82c7e52c();
+  puVar4 = (undefined4 *)param_2;
+  cVar3 = bdByteBuffer__readUInt64(*puVar4,lVar2 + 8);
+  if (cVar3 == '\0') {
+LAB_82c686f4:
+    bVar1 = false;
+  }
+  else {
+    cVar3 = bdByteBuffer__readUInt16(*puVar4,lVar2 + 0x10);
+    bVar1 = true;
+    if (cVar3 == '\0') goto LAB_82c686f4;
+  }
+  if (bVar1) {
+    cVar3 = bdByteBuffer__readUInt16(*puVar4,lVar2 + 0x12);
+    uVar5 = 1;
+    if (cVar3 != '\0') goto LAB_82c6871c;
+  }
+  uVar5 = 0;
+LAB_82c6871c:
+  bdReference<bdByteBuffer>___bdReference<bdByteBuffer>(param_2);
+  return uVar5;
 }
 
 

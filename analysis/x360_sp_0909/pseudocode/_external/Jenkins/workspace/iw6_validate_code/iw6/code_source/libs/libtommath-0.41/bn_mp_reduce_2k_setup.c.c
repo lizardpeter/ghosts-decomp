@@ -2,10 +2,34 @@
 
 // 082A8C770  mp_reduce_2k_setup  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtommath-0.41/bn_mp_reduce_2k_setup.c:20)
 
-void mp_reduce_2k_setup(void)
+undefined8 mp_reduce_2k_setup(undefined8 param_1,undefined4 *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined8 uVar1;
+  undefined8 uVar2;
+  undefined1 auStack_30 [12];
+  undefined4 *local_24;
+  
+  uVar1 = FUN_82a8cfdc();
+  uVar2 = mp_init(auStack_30);
+  if ((int)uVar2 == 0) {
+    uVar2 = mp_count_bits(uVar1);
+    uVar2 = mp_2expt(auStack_30,uVar2);
+    if ((int)uVar2 == 0) {
+      uVar2 = s_mp_sub(auStack_30,uVar1,auStack_30);
+      if ((int)uVar2 == 0) {
+        *param_2 = *local_24;
+        mp_clear(auStack_30);
+        uVar2 = 0;
+      }
+      else {
+        mp_clear(auStack_30);
+      }
+    }
+    else {
+      mp_clear();
+    }
+  }
+  return uVar2;
 }
 

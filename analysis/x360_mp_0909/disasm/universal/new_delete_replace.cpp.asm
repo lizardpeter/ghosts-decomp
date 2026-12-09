@@ -13,6 +13,15 @@
   0829358AC  38A00000             li r5,0x0
   0829358B0  38800019             li r4,0x19
   0829358B4  4BFB82AD             bl 0x828edb60
+  0829358B8  7FE4FB78             or r4,r31,r31
+  0829358BC  38A0001A             li r5,0x1a
+  0829358C0  38600018             li r3,0x18
+  0829358C4  4804711D             bl 0x8297c9e0
+  0829358C8  38210060             addi r1,r1,0x60
+  0829358CC  8181FFF8             lwz r12,-0x8(r1)
+  0829358D0  7D8803A6             mtspr LR,r12
+  0829358D4  EBE1FFF0             ld r31,-0x10(r1)
+  0829358D8  4E800020             blr
 
 ; 0829358E0  operator_new  (universal/new_delete_replace.cpp:31)
   0829358E0  7D8802A6             mfspr r12,LR
@@ -27,6 +36,16 @@
   082935904  38A00000             li r5,0x0
   082935908  38800019             li r4,0x19
   08293590C  4BFB8255             bl 0x828edb60
+  082935910  7FE4FB78             or r4,r31,r31
+  082935914  38A0001A             li r5,0x1a
+  082935918  38600018             li r3,0x18
+  08293591C  480470C5             bl 0x8297c9e0
+  082935920  38600000             li r3,0x0
+  082935924  38210060             addi r1,r1,0x60
+  082935928  8181FFF8             lwz r12,-0x8(r1)
+  08293592C  7D8803A6             mtspr LR,r12
+  082935930  EBE1FFF0             ld r31,-0x10(r1)
+  082935934  4E800020             blr
 
 ; 082935938  operator_new[]  (universal/new_delete_replace.cpp:42)
   082935938  7D8802A6             mfspr r12,LR
@@ -41,6 +60,16 @@
   08293595C  38A00000             li r5,0x0
   082935960  38800019             li r4,0x19
   082935964  4BFB81FD             bl 0x828edb60
+  082935968  7FE4FB78             or r4,r31,r31
+  08293596C  38A0001A             li r5,0x1a
+  082935970  38600018             li r3,0x18
+  082935974  4804706D             bl 0x8297c9e0
+  082935978  38600000             li r3,0x0
+  08293597C  38210060             addi r1,r1,0x60
+  082935980  8181FFF8             lwz r12,-0x8(r1)
+  082935984  7D8803A6             mtspr LR,r12
+  082935988  EBE1FFF0             ld r31,-0x10(r1)
+  08293598C  4E800020             blr
 
 ; 082935990  operator_new  (universal/new_delete_replace.cpp:49)
   082935990  7D8802A6             mfspr r12,LR
@@ -55,6 +84,16 @@
   0829359B4  38A00000             li r5,0x0
   0829359B8  38800019             li r4,0x19
   0829359BC  4BFB81A5             bl 0x828edb60
+  0829359C0  7FE4FB78             or r4,r31,r31
+  0829359C4  38A0001A             li r5,0x1a
+  0829359C8  38600018             li r3,0x18
+  0829359CC  48047015             bl 0x8297c9e0
+  0829359D0  38600000             li r3,0x0
+  0829359D4  38210060             addi r1,r1,0x60
+  0829359D8  8181FFF8             lwz r12,-0x8(r1)
+  0829359DC  7D8803A6             mtspr LR,r12
+  0829359E0  EBE1FFF0             ld r31,-0x10(r1)
+  0829359E4  4E800020             blr
 
 ; 0829359E8  operator_new[]  (universal/new_delete_replace.cpp:56)
   0829359E8  7D8802A6             mfspr r12,LR
@@ -69,6 +108,16 @@
   082935A0C  38A00000             li r5,0x0
   082935A10  38800019             li r4,0x19
   082935A14  4BFB814D             bl 0x828edb60
+  082935A18  7FE4FB78             or r4,r31,r31
+  082935A1C  38A0001A             li r5,0x1a
+  082935A20  38600018             li r3,0x18
+  082935A24  48046FBD             bl 0x8297c9e0
+  082935A28  38600000             li r3,0x0
+  082935A2C  38210060             addi r1,r1,0x60
+  082935A30  8181FFF8             lwz r12,-0x8(r1)
+  082935A34  7D8803A6             mtspr LR,r12
+  082935A38  EBE1FFF0             ld r31,-0x10(r1)
+  082935A3C  4E800020             blr
 
 ; 082935A40  operator_new[]  (universal/new_delete_replace.cpp:63)
   082935A40  7D8802A6             mfspr r12,LR
@@ -83,6 +132,16 @@
   082935A64  38A00000             li r5,0x0
   082935A68  38800019             li r4,0x19
   082935A6C  4BFB80F5             bl 0x828edb60
+  082935A70  7FE4FB78             or r4,r31,r31
+  082935A74  38A0001A             li r5,0x1a
+  082935A78  38600018             li r3,0x18
+  082935A7C  48046F65             bl 0x8297c9e0
+  082935A80  38600000             li r3,0x0
+  082935A84  38210060             addi r1,r1,0x60
+  082935A88  8181FFF8             lwz r12,-0x8(r1)
+  082935A8C  7D8803A6             mtspr LR,r12
+  082935A90  EBE1FFF0             ld r31,-0x10(r1)
+  082935A94  4E800020             blr
 
 ; 082935A98  operator_new[]  (universal/new_delete_replace.cpp:70)
   082935A98  7D8802A6             mfspr r12,LR
@@ -97,6 +156,16 @@
   082935ABC  38A00000             li r5,0x0
   082935AC0  38800019             li r4,0x19
   082935AC4  4BFB809D             bl 0x828edb60
+  082935AC8  7FE4FB78             or r4,r31,r31
+  082935ACC  38A0001A             li r5,0x1a
+  082935AD0  38600018             li r3,0x18
+  082935AD4  48046F0D             bl 0x8297c9e0
+  082935AD8  38600000             li r3,0x0
+  082935ADC  38210060             addi r1,r1,0x60
+  082935AE0  8181FFF8             lwz r12,-0x8(r1)
+  082935AE4  7D8803A6             mtspr LR,r12
+  082935AE8  EBE1FFF0             ld r31,-0x10(r1)
+  082935AEC  4E800020             blr
 
 ; 082935AF0  operator_new  (universal/new_delete_replace.cpp:78)
   082935AF0  7D8802A6             mfspr r12,LR
@@ -111,6 +180,16 @@
   082935B14  38A00000             li r5,0x0
   082935B18  38800019             li r4,0x19
   082935B1C  4BFB8045             bl 0x828edb60
+  082935B20  7FE4FB78             or r4,r31,r31
+  082935B24  38A0001A             li r5,0x1a
+  082935B28  38600018             li r3,0x18
+  082935B2C  48046EB5             bl 0x8297c9e0
+  082935B30  38600000             li r3,0x0
+  082935B34  38210060             addi r1,r1,0x60
+  082935B38  8181FFF8             lwz r12,-0x8(r1)
+  082935B3C  7D8803A6             mtspr LR,r12
+  082935B40  EBE1FFF0             ld r31,-0x10(r1)
+  082935B44  4E800020             blr
 
 ; 082935B48  operator_new  (universal/new_delete_replace.cpp:85)
   082935B48  7D8802A6             mfspr r12,LR
@@ -125,6 +204,16 @@
   082935B6C  38A00000             li r5,0x0
   082935B70  38800019             li r4,0x19
   082935B74  4BFB7FED             bl 0x828edb60
+  082935B78  7FE4FB78             or r4,r31,r31
+  082935B7C  38A0001A             li r5,0x1a
+  082935B80  38600018             li r3,0x18
+  082935B84  48046E5D             bl 0x8297c9e0
+  082935B88  38600000             li r3,0x0
+  082935B8C  38210060             addi r1,r1,0x60
+  082935B90  8181FFF8             lwz r12,-0x8(r1)
+  082935B94  7D8803A6             mtspr LR,r12
+  082935B98  EBE1FFF0             ld r31,-0x10(r1)
+  082935B9C  4E800020             blr
 
 ; 082935BA0  operator_new[]  (universal/new_delete_replace.cpp:92)
   082935BA0  7D8802A6             mfspr r12,LR
@@ -139,6 +228,16 @@
   082935BC4  38A00000             li r5,0x0
   082935BC8  38800019             li r4,0x19
   082935BCC  4BFB7F95             bl 0x828edb60
+  082935BD0  7FE4FB78             or r4,r31,r31
+  082935BD4  38A0001A             li r5,0x1a
+  082935BD8  38600018             li r3,0x18
+  082935BDC  48046E05             bl 0x8297c9e0
+  082935BE0  38600000             li r3,0x0
+  082935BE4  38210060             addi r1,r1,0x60
+  082935BE8  8181FFF8             lwz r12,-0x8(r1)
+  082935BEC  7D8803A6             mtspr LR,r12
+  082935BF0  EBE1FFF0             ld r31,-0x10(r1)
+  082935BF4  4E800020             blr
 
 ; 082935BF8  operator_new  (universal/new_delete_replace.cpp:99)
   082935BF8  7D8802A6             mfspr r12,LR
@@ -153,6 +252,16 @@
   082935C1C  38A00000             li r5,0x0
   082935C20  38800019             li r4,0x19
   082935C24  4BFB7F3D             bl 0x828edb60
+  082935C28  7FE4FB78             or r4,r31,r31
+  082935C2C  38A0001A             li r5,0x1a
+  082935C30  38600018             li r3,0x18
+  082935C34  48046DAD             bl 0x8297c9e0
+  082935C38  38600000             li r3,0x0
+  082935C3C  38210060             addi r1,r1,0x60
+  082935C40  8181FFF8             lwz r12,-0x8(r1)
+  082935C44  7D8803A6             mtspr LR,r12
+  082935C48  EBE1FFF0             ld r31,-0x10(r1)
+  082935C4C  4E800020             blr
 
 ; 082935C50  operator_new[]  (universal/new_delete_replace.cpp:106)
   082935C50  7D8802A6             mfspr r12,LR
@@ -167,6 +276,16 @@
   082935C74  38A00000             li r5,0x0
   082935C78  38800019             li r4,0x19
   082935C7C  4BFB7EE5             bl 0x828edb60
+  082935C80  7FE4FB78             or r4,r31,r31
+  082935C84  38A0001A             li r5,0x1a
+  082935C88  38600018             li r3,0x18
+  082935C8C  48046D55             bl 0x8297c9e0
+  082935C90  38600000             li r3,0x0
+  082935C94  38210060             addi r1,r1,0x60
+  082935C98  8181FFF8             lwz r12,-0x8(r1)
+  082935C9C  7D8803A6             mtspr LR,r12
+  082935CA0  EBE1FFF0             ld r31,-0x10(r1)
+  082935CA4  4E800020             blr
 
 ; 082935CA8  operator_new  (universal/new_delete_replace.cpp:113)
   082935CA8  7D8802A6             mfspr r12,LR
@@ -181,6 +300,16 @@
   082935CCC  38A00000             li r5,0x0
   082935CD0  38800019             li r4,0x19
   082935CD4  4BFB7E8D             bl 0x828edb60
+  082935CD8  7FE4FB78             or r4,r31,r31
+  082935CDC  38A0001A             li r5,0x1a
+  082935CE0  38600018             li r3,0x18
+  082935CE4  48046CFD             bl 0x8297c9e0
+  082935CE8  38600000             li r3,0x0
+  082935CEC  38210060             addi r1,r1,0x60
+  082935CF0  8181FFF8             lwz r12,-0x8(r1)
+  082935CF4  7D8803A6             mtspr LR,r12
+  082935CF8  EBE1FFF0             ld r31,-0x10(r1)
+  082935CFC  4E800020             blr
 
 ; 082935D00  operator_delete  (universal/new_delete_replace.cpp:124)
   082935D00  7D8802A6             mfspr r12,LR
@@ -195,6 +324,15 @@
   082935D24  38A00000             li r5,0x0
   082935D28  38800019             li r4,0x19
   082935D2C  4BFB7E35             bl 0x828edb60
+  082935D30  7FE4FB78             or r4,r31,r31
+  082935D34  38A0001A             li r5,0x1a
+  082935D38  38600018             li r3,0x18
+  082935D3C  48046CA5             bl 0x8297c9e0
+  082935D40  38210060             addi r1,r1,0x60
+  082935D44  8181FFF8             lwz r12,-0x8(r1)
+  082935D48  7D8803A6             mtspr LR,r12
+  082935D4C  EBE1FFF0             ld r31,-0x10(r1)
+  082935D50  4E800020             blr
 
 ; 082935D58  operator_delete[]  (universal/new_delete_replace.cpp:130)
   082935D58  7D8802A6             mfspr r12,LR
@@ -209,6 +347,15 @@
   082935D7C  38A00000             li r5,0x0
   082935D80  38800019             li r4,0x19
   082935D84  4BFB7DDD             bl 0x828edb60
+  082935D88  7FE4FB78             or r4,r31,r31
+  082935D8C  38A0001A             li r5,0x1a
+  082935D90  38600018             li r3,0x18
+  082935D94  48046C4D             bl 0x8297c9e0
+  082935D98  38210060             addi r1,r1,0x60
+  082935D9C  8181FFF8             lwz r12,-0x8(r1)
+  082935DA0  7D8803A6             mtspr LR,r12
+  082935DA4  EBE1FFF0             ld r31,-0x10(r1)
+  082935DA8  4E800020             blr
 
 ; 082935DB0  operator_delete  (universal/new_delete_replace.cpp:136)
   082935DB0  7D8802A6             mfspr r12,LR
@@ -223,6 +370,15 @@
   082935DD4  38A00000             li r5,0x0
   082935DD8  38800019             li r4,0x19
   082935DDC  4BFB7D85             bl 0x828edb60
+  082935DE0  7FE4FB78             or r4,r31,r31
+  082935DE4  38A0001A             li r5,0x1a
+  082935DE8  38600018             li r3,0x18
+  082935DEC  48046BF5             bl 0x8297c9e0
+  082935DF0  38210060             addi r1,r1,0x60
+  082935DF4  8181FFF8             lwz r12,-0x8(r1)
+  082935DF8  7D8803A6             mtspr LR,r12
+  082935DFC  EBE1FFF0             ld r31,-0x10(r1)
+  082935E00  4E800020             blr
 
 ; 082935E08  operator_delete[]  (universal/new_delete_replace.cpp:142)
   082935E08  7D8802A6             mfspr r12,LR
@@ -237,6 +393,15 @@
   082935E2C  38A00000             li r5,0x0
   082935E30  38800019             li r4,0x19
   082935E34  4BFB7D2D             bl 0x828edb60
+  082935E38  7FE4FB78             or r4,r31,r31
+  082935E3C  38A0001A             li r5,0x1a
+  082935E40  38600018             li r3,0x18
+  082935E44  48046B9D             bl 0x8297c9e0
+  082935E48  38210060             addi r1,r1,0x60
+  082935E4C  8181FFF8             lwz r12,-0x8(r1)
+  082935E50  7D8803A6             mtspr LR,r12
+  082935E54  EBE1FFF0             ld r31,-0x10(r1)
+  082935E58  4E800020             blr
 
 ; 082935E60  operator_delete[]  (universal/new_delete_replace.cpp:148)
   082935E60  7D8802A6             mfspr r12,LR
@@ -251,6 +416,15 @@
   082935E84  38A00000             li r5,0x0
   082935E88  38800019             li r4,0x19
   082935E8C  4BFB7CD5             bl 0x828edb60
+  082935E90  7FE4FB78             or r4,r31,r31
+  082935E94  38A0001A             li r5,0x1a
+  082935E98  38600018             li r3,0x18
+  082935E9C  48046B45             bl 0x8297c9e0
+  082935EA0  38210060             addi r1,r1,0x60
+  082935EA4  8181FFF8             lwz r12,-0x8(r1)
+  082935EA8  7D8803A6             mtspr LR,r12
+  082935EAC  EBE1FFF0             ld r31,-0x10(r1)
+  082935EB0  4E800020             blr
 
 ; 082935EB8  operator_delete  (universal/new_delete_replace.cpp:154)
   082935EB8  7D8802A6             mfspr r12,LR
@@ -265,6 +439,15 @@
   082935EDC  38A00000             li r5,0x0
   082935EE0  38800019             li r4,0x19
   082935EE4  4BFB7C7D             bl 0x828edb60
+  082935EE8  7FE4FB78             or r4,r31,r31
+  082935EEC  38A0001A             li r5,0x1a
+  082935EF0  38600018             li r3,0x18
+  082935EF4  48046AED             bl 0x8297c9e0
+  082935EF8  38210060             addi r1,r1,0x60
+  082935EFC  8181FFF8             lwz r12,-0x8(r1)
+  082935F00  7D8803A6             mtspr LR,r12
+  082935F04  EBE1FFF0             ld r31,-0x10(r1)
+  082935F08  4E800020             blr
 
 ; 082935F10  operator_delete[]  (universal/new_delete_replace.cpp:160)
   082935F10  7D8802A6             mfspr r12,LR
@@ -279,6 +462,15 @@
   082935F34  38A00000             li r5,0x0
   082935F38  38800019             li r4,0x19
   082935F3C  4BFB7C25             bl 0x828edb60
+  082935F40  7FE4FB78             or r4,r31,r31
+  082935F44  38A0001A             li r5,0x1a
+  082935F48  38600018             li r3,0x18
+  082935F4C  48046A95             bl 0x8297c9e0
+  082935F50  38210060             addi r1,r1,0x60
+  082935F54  8181FFF8             lwz r12,-0x8(r1)
+  082935F58  7D8803A6             mtspr LR,r12
+  082935F5C  EBE1FFF0             ld r31,-0x10(r1)
+  082935F60  4E800020             blr
 
 ; 082935F68  operator_delete  (universal/new_delete_replace.cpp:166)
   082935F68  7D8802A6             mfspr r12,LR
@@ -293,6 +485,15 @@
   082935F8C  38A00000             li r5,0x0
   082935F90  38800019             li r4,0x19
   082935F94  4BFB7BCD             bl 0x828edb60
+  082935F98  7FE4FB78             or r4,r31,r31
+  082935F9C  38A0001A             li r5,0x1a
+  082935FA0  38600018             li r3,0x18
+  082935FA4  48046A3D             bl 0x8297c9e0
+  082935FA8  38210060             addi r1,r1,0x60
+  082935FAC  8181FFF8             lwz r12,-0x8(r1)
+  082935FB0  7D8803A6             mtspr LR,r12
+  082935FB4  EBE1FFF0             ld r31,-0x10(r1)
+  082935FB8  4E800020             blr
 
 ; 082935FC0  std::set_new_handler  (universal/new_delete_replace.cpp:181)
   082935FC0  7D8802A6             mfspr r12,LR
@@ -307,3 +508,13 @@
   082935FE4  38A00000             li r5,0x0
   082935FE8  38800019             li r4,0x19
   082935FEC  4BFB7B75             bl 0x828edb60
+  082935FF0  7FE4FB78             or r4,r31,r31
+  082935FF4  38A0001A             li r5,0x1a
+  082935FF8  38600018             li r3,0x18
+  082935FFC  480469E5             bl 0x8297c9e0
+  082936000  38600000             li r3,0x0
+  082936004  38210060             addi r1,r1,0x60
+  082936008  8181FFF8             lwz r12,-0x8(r1)
+  08293600C  7D8803A6             mtspr LR,r12
+  082936010  EBE1FFF0             ld r31,-0x10(r1)
+  082936014  4E800020             blr

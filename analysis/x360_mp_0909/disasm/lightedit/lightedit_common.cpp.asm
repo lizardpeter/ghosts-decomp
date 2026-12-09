@@ -25,6 +25,41 @@
 ; 082A151A8  LightEdit_SendMsg  (lightedit/lightedit_common.cpp:29)
   082A151A8  7D8802A6             mfspr r12,LR
   082A151AC  4826937D             bl 0x82c7e528
+  082A151B0  9421FF80             stwu r1,-0x80(r1)
+  082A151B4  3D608223             lis r11,-0x7ddd
+  082A151B8  3D408200             lis r10,-0x7e00
+  082A151BC  7C7C1B78             or r28,r3,r3
+  082A151C0  7C9F2378             or r31,r4,r4
+  082A151C4  2B040000             cmplwi cr6,r4,0x0
+  082A151C8  3BCBCA60             subi r30,r11,0x35a0
+  082A151CC  3BAA0C0C             addi r29,r10,0xc0c
+  082A151D0  409A0020             bne cr6,0x82a151f0
+  082A151D4  3D608200             lis r11,-0x7e00
+  082A151D8  7FA6EB78             or r6,r29,r29
+  082A151DC  38EB468C             addi r7,r11,0x468c
+  082A151E0  7FC3F378             or r3,r30,r30
+  082A151E4  38A00000             li r5,0x0
+  082A151E8  3880001E             li r4,0x1e
+  082A151EC  4BED8975             bl 0x828edb60
+LAB_82a151f0:
+  082A151F0  817F0000             lwz r11,0x0(r31)
+  082A151F4  2F0B0000             cmpwi cr6,r11,0x0
+  082A151F8  419A0020             beq cr6,0x82a15218
+  082A151FC  3D608208             lis r11,-0x7df8
+  082A15200  7FA6EB78             or r6,r29,r29
+  082A15204  38EBABC4             subi r7,r11,0x543c
+  082A15208  7FC3F378             or r3,r30,r30
+  082A1520C  38A00000             li r5,0x0
+  082A15210  3880001F             li r4,0x1f
+  082A15214  4BED894D             bl 0x828edb60
+LAB_82a15218:
+  082A15218  3880000A             li r4,0xa
+  082A1521C  80DF0014             lwz r6,0x14(r31)
+  082A15220  7F83E378             or r3,r28,r28
+  082A15224  80BF0008             lwz r5,0x8(r31)
+  082A15228  4BD6F979             bl 0x82784ba0
+  082A1522C  38210080             addi r1,r1,0x80
+  082A15230  48269348             b 0x82c7e578
 
 ; 082A15238  LightEdit_SendSimpleMsg  (lightedit/lightedit_common.cpp:45)
   082A15238  7D8802A6             mfspr r12,LR

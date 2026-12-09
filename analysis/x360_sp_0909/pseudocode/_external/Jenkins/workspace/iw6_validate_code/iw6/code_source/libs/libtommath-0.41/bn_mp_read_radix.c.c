@@ -2,10 +2,71 @@
 
 // 082A86970  mp_read_radix  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtommath-0.41/bn_mp_read_radix.c:20)
 
-void mp_read_radix(void)
+undefined8 mp_read_radix(undefined8 param_1,longlong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  bool bVar1;
+  int *piVar3;
+  int _C;
+  char cVar4;
+  undefined8 uVar2;
+  int iVar5;
+  int iVar6;
+  
+  piVar3 = (int *)FUN_82a8cfd0();
+  mp_zero();
+  iVar5 = (int)param_3;
+  if ((iVar5 < 2) || (0x40 < iVar5)) {
+    uVar2 = 0xfffffffffffffffd;
+  }
+  else {
+    bVar1 = *(char *)param_2 == '-';
+    if (bVar1) {
+      param_2 = param_2 + 1;
+    }
+    mp_zero(piVar3);
+    _C = (int)*(char *)param_2;
+    if (*(char *)param_2 != '\0') {
+      do {
+        if (iVar5 < 0x24) {
+          _C = toupper(_C);
+        }
+        iVar6 = 0;
+        cVar4 = (char)_C;
+        do {
+          if (cVar4 == PTR_s_0123456789ABCDEFGHIJKLMNOPQRSTUV_82c1418c[iVar6]) break;
+          if (cVar4 == PTR_s_0123456789ABCDEFGHIJKLMNOPQRSTUV_82c1418c[iVar6 + 1]) {
+            iVar6 = iVar6 + 1;
+            break;
+          }
+          if (cVar4 == PTR_s_0123456789ABCDEFGHIJKLMNOPQRSTUV_82c1418c[iVar6 + 2]) {
+            iVar6 = iVar6 + 2;
+            break;
+          }
+          if (cVar4 == PTR_s_0123456789ABCDEFGHIJKLMNOPQRSTUV_82c1418c[iVar6 + 3]) {
+            iVar6 = iVar6 + 3;
+            break;
+          }
+          iVar6 = iVar6 + 4;
+        } while (iVar6 < 0x40);
+        if (iVar5 <= iVar6) break;
+        uVar2 = mp_mul_d(piVar3,param_3,piVar3);
+        if ((int)uVar2 != 0) {
+          return uVar2;
+        }
+        uVar2 = mp_add_d(piVar3,iVar6,piVar3);
+        if ((int)uVar2 != 0) {
+          return uVar2;
+        }
+        param_2 = param_2 + 1;
+        _C = (int)*(char *)param_2;
+      } while (_C != 0);
+    }
+    if (*piVar3 != 0) {
+      piVar3[2] = (uint)bVar1;
+    }
+    uVar2 = 0;
+  }
+  return uVar2;
 }
 

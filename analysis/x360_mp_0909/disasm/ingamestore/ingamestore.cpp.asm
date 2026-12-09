@@ -17,6 +17,30 @@ LAB_82cae788:
 ; 08235B188  InGameStore_CreateOverlappedTask  (ingamestore/ingamestore.cpp:25)
   08235B188  7D8802A6             mfspr r12,LR
   08235B18C  489233A1             bl 0x82c7e52c
+  08235B190  9421FF90             stwu r1,-0x70(r1)
+  08235B194  7CBF2B78             or r31,r5,r5
+  08235B198  7C9D2378             or r29,r4,r4
+  08235B19C  7C852378             or r5,r4,r4
+  08235B1A0  7FE4FB78             or r4,r31,r31
+  08235B1A4  7C7E1B78             or r30,r3,r3
+  08235B1A8  484082E9             bl 0x82763490
+  08235B1AC  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  08235B1B0  7FE5FB78             or r5,r31,r31
+  08235B1B4  2B0B0000             cmplwi cr6,r11,0x0
+  08235B1B8  419A0020             beq cr6,0x8235b1d8
+  08235B1BC  3D608201             lis r11,-0x7dff
+  08235B1C0  38600010             li r3,0x10
+  08235B1C4  388B26F0             addi r4,r11,0x26f0
+  08235B1C8  4840ED21             bl 0x82769ee8
+  08235B1CC  38600000             li r3,0x0
+  08235B1D0  38210070             addi r1,r1,0x70
+  08235B1D4  489233A8             b 0x82c7e57c
+LAB_8235b1d8:
+  08235B1D8  7FA4EB78             or r4,r29,r29
+  08235B1DC  7FC3F378             or r3,r30,r30
+  08235B1E0  48408099             bl 0x82763278
+  08235B1E4  38210070             addi r1,r1,0x70
+  08235B1E8  48923394             b 0x82c7e57c
 
 ; 08235B1F0  InGameStore_CleanStringForRecordEvent  (ingamestore/ingamestore.cpp:40)
   08235B1F0  7D8802A6             mfspr r12,LR
@@ -155,6 +179,60 @@ LAB_8235b3d4:
 ; 08235B3E0  InGameStore_TrackCheckoutEventComplete  (ingamestore/ingamestore.cpp:88)
   08235B3E0  7D8802A6             mfspr r12,LR
   08235B3E4  48923149             bl 0x82c7e52c
+  08235B3E8  9421FF90             stwu r1,-0x70(r1)
+  08235B3EC  546B083C             rlwinm r11,r3,0x1,0x0,0x1e
+  08235B3F0  3D4082E8             lis r10,-0x7d18
+  08235B3F4  7D235A14             add r9,r3,r11
+  08235B3F8  396AAC08             subi r11,r10,0x53f8
+  08235B3FC  55292036             rlwinm r9,r9,0x4,0x0,0x1b
+  08235B400  396B0004             addi r11,r11,0x4
+  08235B404  3D408201             lis r10,-0x7dff
+  08235B408  7FE95A14             add r31,r9,r11
+  08235B40C  3D608200             lis r11,-0x7e00
+  08235B410  3BCA2728             addi r30,r10,0x2728
+  08235B414  3BAB0C0C             addi r29,r11,0xc0c
+  08235B418  891F0028             lbz r8,0x28(r31)
+  08235B41C  2B080000             cmplwi cr6,r8,0x0
+  08235B420  409A0020             bne cr6,0x8235b440
+  08235B424  3D608201             lis r11,-0x7dff
+  08235B428  7FA6EB78             or r6,r29,r29
+  08235B42C  38EBF760             subi r7,r11,0x8a0
+  08235B430  7FC3F378             or r3,r30,r30
+  08235B434  38A00000             li r5,0x0
+  08235B438  3880005F             li r4,0x5f
+  08235B43C  48592725             bl 0x828edb60
+LAB_8235b440:
+  08235B440  817F0024             lwz r11,0x24(r31)
+  08235B444  2F0B0000             cmpwi cr6,r11,0x0
+  08235B448  419A0020             beq cr6,0x8235b468
+  08235B44C  3D608201             lis r11,-0x7dff
+  08235B450  7FA6EB78             or r6,r29,r29
+  08235B454  38EB27D8             addi r7,r11,0x27d8
+  08235B458  7FC3F378             or r3,r30,r30
+  08235B45C  38A00000             li r5,0x0
+  08235B460  38800060             li r4,0x60
+  08235B464  485926FD             bl 0x828edb60
+LAB_8235b468:
+  08235B468  7FE3FB78             or r3,r31,r31
+  08235B46C  486C5E45             bl 0x82a212b0
+  08235B470  7C7E1B78             or r30,r3,r3
+  08235B474  2F030000             cmpwi cr6,r3,0x0
+  08235B478  409A000C             bne cr6,0x8235b484
+  08235B47C  38210070             addi r1,r1,0x70
+  08235B480  489230FC             b 0x82c7e57c
+LAB_8235b484:
+  08235B484  2F1E0002             cmpwi cr6,r30,0x2
+  08235B488  409A0014             bne cr6,0x8235b49c
+  08235B48C  3D608201             lis r11,-0x7dff
+  08235B490  38600010             li r3,0x10
+  08235B494  388B27B4             addi r4,r11,0x27b4
+  08235B498  4840EF99             bl 0x8276a430
+LAB_8235b49c:
+  08235B49C  7FE3FB78             or r3,r31,r31
+  08235B4A0  48407E99             bl 0x82763338
+  08235B4A4  7FC3F378             or r3,r30,r30
+  08235B4A8  38210070             addi r1,r1,0x70
+  08235B4AC  489230D0             b 0x82c7e57c
 
 ; 08235B4B0  InGameStore_Common_CheckOngoingStoreRecordEvents  (ingamestore/ingamestore.cpp:113)
   08235B4B0  7D8802A6             mfspr r12,LR
@@ -191,6 +269,7 @@ LAB_8235b500:
   08235B528  3880008A             li r4,0x8a
   08235B52C  7FA3EB78             or r3,r29,r29
   08235B530  48592631             bl 0x828edb60
+  08235B534  4800009C             b 0x8235b5d0
 LAB_8235b538:
   08235B538  897B0004             lbz r11,0x4(r27)
   08235B53C  2B0B0000             cmplwi cr6,r11,0x0
@@ -241,6 +320,13 @@ LAB_8235b5d0:
   08235B5DC  4198FF24             blt cr6,0x8235b500
   08235B5E0  382100B0             addi r1,r1,0xb0
   08235B5E4  48922F78             b 0x82c7e55c
+
+; 08235B5E8  InGameStore_Common_Init  (ingamestore/ingamestore.cpp:145)
+  08235B5E8  3D608201             lis r11,-0x7dff
+  08235B5EC  3D4082E8             lis r10,-0x7d18
+  08235B5F0  388B2858             addi r4,r11,0x2858
+  08235B5F4  386AAC08             subi r3,r10,0x53f8
+  08235B5F8  48408418             b 0x82763a10
 
 ; 082CAE738  `dynamic_initializer_for_'COSINE_MELEE_ORIENT_ANGLE''  (bgame/bg_public.h:195)
   082CAE738  7D8802A6             mfspr r12,LR

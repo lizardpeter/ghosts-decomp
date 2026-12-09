@@ -28,6 +28,101 @@
 ; 082A38570  LEAPCORE::CFilterSkin::Create  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/filterskin.cpp:95)
   082A38570  7D8802A6             mfspr r12,LR
   082A38574  48054A69             bl 0x82a8cfdc
+  082A38578  9421FF80             stwu r1,-0x80(r1)
+  082A3857C  39600000             li r11,0x0
+  082A38580  7C7F1B78             or r31,r3,r3
+  082A38584  91610050             stw r11,0x50(r1)
+  082A38588  7C832378             or r3,r4,r4
+  082A3858C  7CE43B78             or r4,r7,r7
+  082A38590  91610054             stw r11,0x54(r1)
+  082A38594  7CBE2B78             or r30,r5,r5
+  082A38598  7CDD3378             or r29,r6,r6
+  082A3859C  7D475378             or r7,r10,r10
+  082A385A0  7D054378             or r5,r8,r8
+  082A385A4  810100D4             lwz r8,0xd4(r1)
+  082A385A8  7D264B78             or r6,r9,r9
+  082A385AC  812100DC             lwz r9,0xdc(r1)
+  082A385B0  39410050             addi r10,r1,0x50
+  082A385B4  4801A735             bl 0x82a52ce8
+  082A385B8  2C030000             cmpwi r3,0x0
+  082A385BC  41800034             blt 0x82a385f0
+  082A385C0  39210054             addi r9,r1,0x54
+  082A385C4  810100F4             lwz r8,0xf4(r1)
+  082A385C8  7FC5F378             or r5,r30,r30
+  082A385CC  80E100E4             lwz r7,0xe4(r1)
+  082A385D0  7FE3FB78             or r3,r31,r31
+  082A385D4  80C10050             lwz r6,0x50(r1)
+  082A385D8  808100EC             lwz r4,0xec(r1)
+  082A385DC  4BFFFEB5             bl 0x82a38490
+  082A385E0  2C030000             cmpwi r3,0x0
+  082A385E4  4180000C             blt 0x82a385f0
+  082A385E8  81610054             lwz r11,0x54(r1)
+  082A385EC  917D0000             stw r11,0x0(r29)
+LAB_82a385f0:
+  082A385F0  38210080             addi r1,r1,0x80
+  082A385F4  48054A38             b 0x82a8d02c
+
+; 082A38490  LEAPCORE::CBaseSkin::CreateSkin<LEAPCORE::CFilterSkin,LEAPCORE::CSWFilter>  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/baseskin.h:134)
+  082A38490  7D8802A6             mfspr r12,LR
+  082A38494  48054B39             bl 0x82a8cfcc
+  082A38498  9421FF70             stwu r1,-0x90(r1)
+  082A3849C  7CBB2B78             or r27,r5,r5
+  082A384A0  3D608484             lis r11,-0x7b7c
+  082A384A4  3CA02097             lis r5,0x2097
+  082A384A8  7C7F1B78             or r31,r3,r3
+  082A384AC  7C9E2378             or r30,r4,r4
+  082A384B0  7CDD3378             or r29,r6,r6
+  082A384B4  38C00000             li r6,0x0
+  082A384B8  386B9630             subi r3,r11,0x69d0
+  082A384BC  60A50006             ori r5,r5,0x6
+  082A384C0  38800020             li r4,0x20
+  082A384C4  7CFC3B78             or r28,r7,r7
+  082A384C8  7D1A4378             or r26,r8,r8
+  082A384CC  7D394B78             or r25,r9,r9
+  082A384D0  4BFDBC01             bl 0x82a140d0
+  082A384D4  28030000             cmplwi r3,0x0
+  082A384D8  41820020             beq 0x82a384f8
+  082A384DC  7FA7EB78             or r7,r29,r29
+  082A384E0  7FC6F378             or r6,r30,r30
+  082A384E4  7F85E378             or r5,r28,r28
+  082A384E8  7FE4FB78             or r4,r31,r31
+  082A384EC  4BFFFEDD             bl 0x82a383c8
+  082A384F0  7C7D1B78             or r29,r3,r3
+  082A384F4  48000008             b 0x82a384fc
+LAB_82a384f8:
+  082A384F8  3BA00000             li r29,0x0
+LAB_82a384fc:
+  082A384FC  2B1D0000             cmplwi cr6,r29,0x0
+  082A38500  409A0010             bne cr6,0x82a38510
+  082A38504  3FE08007             lis r31,-0x7ff9
+  082A38508  63FF000E             ori r31,r31,0xe
+  082A3850C  48000054             b 0x82a38560
+LAB_82a38510:
+  082A38510  817F0000             lwz r11,0x0(r31)
+  082A38514  3BDD0004             addi r30,r29,0x4
+  082A38518  7F46D378             or r6,r26,r26
+  082A3851C  7FC5F378             or r5,r30,r30
+  082A38520  7F64DB78             or r4,r27,r27
+  082A38524  7FE3FB78             or r3,r31,r31
+  082A38528  816B0000             lwz r11,0x0(r11)
+  082A3852C  7D6903A6             mtspr CTR,r11
+  082A38530  4E800421             bctrl
+  082A38534  7C7F1B79             or. r31,r3,r3
+  082A38538  4180000C             blt 0x82a38544
+  082A3853C  93B90000             stw r29,0x0(r25)
+  082A38540  48000020             b 0x82a38560
+LAB_82a38544:
+  082A38544  817E0000             lwz r11,0x0(r30)
+  082A38548  38800000             li r4,0x0
+  082A3854C  7FC3F378             or r3,r30,r30
+  082A38550  816B0004             lwz r11,0x4(r11)
+  082A38554  7D6903A6             mtspr CTR,r11
+  082A38558  4E800421             bctrl
+  082A3855C  4BFEFD75             bl 0x82a282d0
+LAB_82a38560:
+  082A38560  7FE3FB78             or r3,r31,r31
+  082A38564  38210090             addi r1,r1,0x90
+  082A38568  48054AB4             b 0x82a8d01c
 
 ; 082A383B8  [thunk]:LEAPCORE::CFilterSkin::`vector_deleting_destructor'  (line unknown)
   082A383B8  3863FFFC             subi r3,r3,0x4

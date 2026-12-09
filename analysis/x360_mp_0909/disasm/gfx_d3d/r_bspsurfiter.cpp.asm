@@ -22,6 +22,7 @@
   082A58B30  38A00000             li r5,0x0
   082A58B34  388000A9             li r4,0xa9
   082A58B38  4BE95029             bl 0x828edb60
+  082A58B3C  817B7940             lwz r11,0x7940(r27)
 LAB_82a58b40:
   082A58B40  57E9083C             rlwinm r9,r31,0x1,0x0,0x1e
   082A58B44  814B0050             lwz r10,0x50(r11)
@@ -100,6 +101,7 @@ LAB_82a58c28:
   082A58C58  38A00000             li r5,0x0
   082A58C5C  388000A9             li r4,0xa9
   082A58C60  4BE94F01             bl 0x828edb60
+  082A58C64  817B7940             lwz r11,0x7940(r27)
 LAB_82a58c68:
   082A58C68  57E9083C             rlwinm r9,r31,0x1,0x0,0x1e
   082A58C6C  814B0050             lwz r10,0x50(r11)

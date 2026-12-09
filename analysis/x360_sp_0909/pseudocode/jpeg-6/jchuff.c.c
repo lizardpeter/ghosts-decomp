@@ -205,13 +205,81 @@ void * jpeg_make_c_derived_tbl(undefined8 param_1,ulonglong param_2,longlong par
 }
 
 
-// 08296A6E0  emit_bits  (jpeg-6/jchuff.c:304)
+// 08296A670  dump_buffer  (jpeg-6/jchuff.c:280)
 
-void emit_bits(void)
+bool dump_buffer(undefined4 *param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  undefined4 *puVar1;
+  char cVar2;
+  
+  puVar1 = *(undefined4 **)(param_1[8] + 0x20);
+  cVar2 = (*(code *)puVar1[3])();
+  if (cVar2 != '\0') {
+    *param_1 = *puVar1;
+    param_1[1] = puVar1[1];
+  }
+  return cVar2 != '\0';
+}
+
+
+// 08296A6E0  emit_bits  (jpeg-6/jchuff.c:304)
+
+undefined8 emit_bits(undefined8 param_1,uint param_2,uint param_3)
+
+{
+  uint uVar1;
+  int *piVar2;
+  int *piVar3;
+  char cVar4;
+  uint uVar5;
+  int iVar6;
+  
+  piVar3 = (int *)FUN_82a8cfd0();
+  iVar6 = piVar3[3];
+  if (param_3 == 0) {
+    *(undefined4 *)(*(int *)piVar3[8] + 0x14) = 0x28;
+    (*(code *)**(undefined4 **)piVar3[8])();
+  }
+  iVar6 = iVar6 + param_3;
+  uVar5 = ((1 << (param_3 & 0x3f)) - 1U & param_2) << (0x18U - iVar6 & 0x3f) | piVar3[2];
+  do {
+    if (iVar6 < 8) {
+      piVar3[2] = uVar5;
+      piVar3[3] = iVar6;
+      return 1;
+    }
+    *(char *)*piVar3 = (char)(uVar5 >> 0x10);
+    uVar1 = piVar3[1];
+    *piVar3 = *piVar3 + 1;
+    piVar3[1] = (int)((ulonglong)uVar1 - 1);
+    if ((ulonglong)uVar1 - 1 == 0) {
+      piVar2 = *(int **)(piVar3[8] + 0x20);
+      cVar4 = (*(code *)piVar2[3])();
+      if (cVar4 == '\0') {
+        return 0;
+      }
+      *piVar3 = *piVar2;
+      piVar3[1] = piVar2[1];
+    }
+    if (((int)uVar5 >> 0x10 & 0xffU) == 0xff) {
+      *(undefined1 *)*piVar3 = 0;
+      uVar1 = piVar3[1];
+      *piVar3 = *piVar3 + 1;
+      piVar3[1] = (int)((ulonglong)uVar1 - 1);
+      if ((ulonglong)uVar1 - 1 == 0) {
+        piVar2 = *(int **)(piVar3[8] + 0x20);
+        cVar4 = (*(code *)piVar2[3])();
+        if (cVar4 == '\0') {
+          return 0;
+        }
+        *piVar3 = *piVar2;
+        piVar3[1] = piVar2[1];
+      }
+    }
+    iVar6 = iVar6 + -8;
+    uVar5 = uVar5 << 8;
+  } while( true );
 }
 
 
@@ -325,11 +393,44 @@ LAB_8296a97c:
 
 // 08296AB00  emit_restart  (jpeg-6/jchuff.c:452)
 
-void emit_restart(void)
+undefined8 emit_restart(undefined8 param_1,char param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  uint uVar1;
+  int *piVar2;
+  char cVar3;
+  int *piVar4;
+  int iVar5;
+  
+  piVar2 = (int *)FUN_82a8cfdc();
+  cVar3 = emit_bits(piVar2,0x7f,7);
+  if (cVar3 != '\0') {
+    piVar2[2] = 0;
+    piVar2[3] = 0;
+    *(undefined1 *)*piVar2 = 0xff;
+    uVar1 = piVar2[1];
+    piVar2[1] = (int)((ulonglong)uVar1 - 1);
+    *piVar2 = *piVar2 + 1;
+    if (((ulonglong)uVar1 - 1 != 0) || (cVar3 = dump_buffer(piVar2), cVar3 != '\0')) {
+      *(char *)*piVar2 = param_2 + -0x30;
+      uVar1 = piVar2[1];
+      *piVar2 = *piVar2 + 1;
+      piVar2[1] = (int)((ulonglong)uVar1 - 1);
+      if (((ulonglong)uVar1 - 1 != 0) || (cVar3 = dump_buffer(piVar2), cVar3 != '\0')) {
+        iVar5 = 0;
+        if (0 < *(int *)(piVar2[8] + 0xec)) {
+          piVar4 = piVar2 + 3;
+          do {
+            piVar4 = piVar4 + 1;
+            *piVar4 = 0;
+            iVar5 = iVar5 + 1;
+          } while (iVar5 < *(int *)(piVar2[8] + 0xec));
+        }
+        return 1;
+      }
+    }
+  }
+  return 0;
 }
 
 

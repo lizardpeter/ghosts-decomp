@@ -14,11 +14,48 @@ undefined4 * bdCookieAckChunk__bdCookieAckChunk(undefined4 *param_1)
 
 // 082AB1DC8  bdCookieAckChunk::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdPacket/bdCookieAckChunk.cpp:51)
 
-void bdCookieAckChunk__deserialize(void)
+void bdCookieAckChunk__deserialize
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined4 *param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  bool bVar1;
+  int iVar2;
+  char cVar3;
+  uint uVar4;
+  byte local_40 [2];
+  undefined2 local_3e;
+  undefined4 local_3c [15];
+  
+  iVar2 = FUN_82a8cfd4();
+  local_3c[0] = *param_4;
+  cVar3 = bdChunk__deserialize();
+  uVar4 = 0;
+  if (cVar3 == '\0') {
+LAB_82ab1e40:
+    bVar1 = false;
+  }
+  else {
+    cVar3 = bdBytePacker__removeBuffer(param_2,param_3,local_3c[0],local_3c,local_40,1);
+    if (cVar3 != '\0') {
+      uVar4 = (uint)local_40[0];
+    }
+    bVar1 = true;
+    if (cVar3 == '\0') goto LAB_82ab1e40;
+  }
+  *(uint *)(iVar2 + 0x10) = uVar4;
+  local_3e = 0;
+  if (bVar1) {
+    cVar3 = bdBytePacker__removeBasicType<unsigned_short>
+                      (param_2,param_3,local_3c[0],local_3c,&local_3e);
+    bVar1 = true;
+    if (cVar3 != '\0') goto LAB_82ab1e84;
+  }
+  bVar1 = false;
+LAB_82ab1e84:
+  if (bVar1) {
+    *param_4 = local_3c[0];
+  }
+  return;
 }
 
 

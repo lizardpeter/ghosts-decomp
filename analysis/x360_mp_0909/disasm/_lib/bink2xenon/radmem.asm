@@ -7,6 +7,93 @@
   082C49A74  906AFFFC             stw r3,-0x4(r10)
   082C49A78  4E800020             blr
 
+; 082C49A80  FUN_82c49a80  (line unknown)
+  082C49A80  7D8802A6             mfspr r12,LR
+  082C49A84  48034A9D             bl 0x82c7e520
+  082C49A88  9421FF70             stwu r1,-0x90(r1)
+  082C49A8C  7C7C1B78             or r28,r3,r3
+  082C49A90  7C9B2378             or r27,r4,r4
+  082C49A94  7CBA2B78             or r26,r5,r5
+  082C49A98  2B030000             cmplwi cr6,r3,0x0
+  082C49A9C  419A0114             beq cr6,0x82c49bb0
+  082C49AA0  2F03FFFF             cmpwi cr6,r3,-0x1
+  082C49AA4  419A010C             beq cr6,0x82c49bb0
+  082C49AA8  3D6084DB             lis r11,-0x7b25
+  082C49AAC  3BCB1BDC             addi r30,r11,0x1bdc
+  082C49AB0  816B1BDC             lwz r11,0x1bdc(r11)
+  082C49AB4  2B0B0000             cmplwi cr6,r11,0x0
+  082C49AB8  419A002C             beq cr6,0x82c49ae4
+  082C49ABC  817E0000             lwz r11,0x0(r30)
+  082C49AC0  38630040             addi r3,r3,0x40
+  082C49AC4  7D6903A6             mtspr CTR,r11
+  082C49AC8  4E800421             bctrl
+  082C49ACC  2B030000             cmplwi cr6,r3,0x0
+  082C49AD0  419A0014             beq cr6,0x82c49ae4
+  082C49AD4  2F03FFFF             cmpwi cr6,r3,-0x1
+  082C49AD8  419A00D8             beq cr6,0x82c49bb0
+  082C49ADC  39400003             li r10,0x3
+  082C49AE0  48000040             b 0x82c49b20
+LAB_82c49ae4:
+  082C49AE4  807EFFFC             lwz r3,-0x4(r30)
+  082C49AE8  2B030000             cmplwi cr6,r3,0x0
+  082C49AEC  409A001C             bne cr6,0x82c49b08
+  082C49AF0  38A00000             li r5,0x0
+  082C49AF4  38800100             li r4,0x100
+  082C49AF8  4BF944F9             bl 0x82bddff0
+  082C49AFC  907EFFFC             stw r3,-0x4(r30)
+  082C49B00  2B030000             cmplwi cr6,r3,0x0
+  082C49B04  419A00AC             beq cr6,0x82c49bb0
+LAB_82c49b08:
+  082C49B08  38BC0040             addi r5,r28,0x40
+  082C49B0C  38800000             li r4,0x0
+  082C49B10  4BF938E9             bl 0x82bdd3f8
+  082C49B14  2B030000             cmplwi cr6,r3,0x0
+  082C49B18  419A0098             beq cr6,0x82c49bb0
+  082C49B1C  39400000             li r10,0x0
+LAB_82c49b20:
+  082C49B20  546B06FE             rlwinm r11,r3,0x0,0x1b,0x1f
+  082C49B24  5549063E             rlwinm r9,r10,0x0,0x18,0x1f
+  082C49B28  210B0040             subfic r8,r11,0x40
+  082C49B2C  2B090003             cmplwi cr6,r9,0x3
+  082C49B30  550B063E             rlwinm r11,r8,0x0,0x18,0x1f
+  082C49B34  7FEB1A14             add r31,r11,r3
+  082C49B38  997FFFFF             stb r11,-0x1(r31)
+  082C49B3C  995FFFFE             stb r10,-0x2(r31)
+  082C49B40  409A000C             bne cr6,0x82c49b4c
+  082C49B44  817E0004             lwz r11,0x4(r30)
+  082C49B48  917FFFF4             stw r11,-0xc(r31)
+LAB_82c49b4c:
+  082C49B4C  3FA084DB             lis r29,-0x7b25
+  082C49B50  807D1BCC             lwz r3,0x1bcc(r29)
+  082C49B54  2B030000             cmplwi cr6,r3,0x0
+  082C49B58  419A004C             beq cr6,0x82c49ba4
+  082C49B5C  816300A8             lwz r11,0xa8(r3)
+  082C49B60  38A00000             li r5,0x0
+  082C49B64  38800000             li r4,0x0
+  082C49B68  7D6903A6             mtspr CTR,r11
+  082C49B6C  4E800421             bctrl
+  082C49B70  817D1BCC             lwz r11,0x1bcc(r29)
+  082C49B74  391EFFF8             subi r8,r30,0x8
+  082C49B78  3D20822B             lis r9,-0x7dd5
+  082C49B7C  7C6A1B78             or r10,r3,r3
+  082C49B80  3929F790             subi r9,r9,0x870
+  082C49B84  7F47D378             or r7,r26,r26
+  082C49B88  83CB0070             lwz r30,0x70(r11)
+  082C49B8C  7F66DB78             or r6,r27,r27
+  082C49B90  7B850020             rldicl r5,r28,0x0,0x20
+  082C49B94  7FE4FB78             or r4,r31,r31
+  082C49B98  7D635B78             or r3,r11,r11
+  082C49B9C  7FC903A6             mtspr CTR,r30
+  082C49BA0  4E800421             bctrl
+LAB_82c49ba4:
+  082C49BA4  7FE3FB78             or r3,r31,r31
+  082C49BA8  38210090             addi r1,r1,0x90
+  082C49BAC  480349C4             b 0x82c7e570
+LAB_82c49bb0:
+  082C49BB0  38600000             li r3,0x0
+  082C49BB4  38210090             addi r1,r1,0x90
+  082C49BB8  480349B8             b 0x82c7e570
+
 ; 082C49BC0  FUN_82c49bc0  (line unknown)
   082C49BC0  7D8802A6             mfspr r12,LR
   082C49BC4  9181FFF8             stw r12,-0x8(r1)

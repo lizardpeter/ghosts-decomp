@@ -107,21 +107,70 @@ void LEAPCORE__CBaseSkin__OnSystemNotification(int *param_1,int param_2,int para
 
 // 082A39578  LEAPCORE::CBaseSkin::Start  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/baseskin.cpp:191)
 
-void LEAPCORE__CBaseSkin__Start(void)
+longlong LEAPCORE__CBaseSkin__Start(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  uint uVar1;
+  uint *puVar2;
+  longlong lVar3;
+  
+  uVar1 = FUN_82a8cfd8();
+  lVar3 = 0;
+  if ((*(int *)(uVar1 + 0x14) == 0) && ((param_2 & 0xffffffff) == 0)) {
+    (**(code **)(**(int **)(uVar1 + 4) + 0x14))();
+  }
+  else {
+    puVar2 = (uint *)CMemoryHelper__New(0xffffffff84839630,0x10,0x20970006,0);
+    if (puVar2 == (uint *)0x0) {
+      lVar3 = -0x7ff8fff2;
+    }
+    else {
+      puVar2[1] = (uint)param_2;
+      puVar2[3] = uVar1;
+      puVar2[2] = 0;
+      *puVar2 = (uint)(param_2 != 0);
+      lVar3 = LEAPCORE__CCommandManager__RegisterCommand(*(undefined4 *)(uVar1 + 0x10),puVar2);
+      if (lVar3 < 0) {
+        operator_delete(puVar2);
+      }
+    }
+  }
+  return lVar3;
 }
 
 
 // 082A39630  LEAPCORE::CBaseSkin::Stop  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/baseskin.cpp:243)
 
-void LEAPCORE__CBaseSkin__Stop(void)
+longlong LEAPCORE__CBaseSkin__Stop(undefined8 param_1,uint param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  uint uVar1;
+  uint *puVar2;
+  longlong lVar3;
+  
+  uVar1 = FUN_82a8cfd4();
+  lVar3 = 0;
+  if ((*(int *)(uVar1 + 0x14) == 0) && ((param_3 & 0xffffffff) == 0)) {
+    (**(code **)(**(int **)(uVar1 + 4) + 0x18))();
+  }
+  else {
+    puVar2 = (uint *)CMemoryHelper__New(0xffffffff84839630,0x14,0x20970006,0);
+    if (puVar2 == (uint *)0x0) {
+      lVar3 = -0x7ff8fff2;
+    }
+    else {
+      puVar2[1] = (uint)param_3;
+      puVar2[3] = uVar1;
+      puVar2[2] = 1;
+      *puVar2 = (uint)(param_3 != 0);
+      puVar2[4] = param_2;
+      lVar3 = LEAPCORE__CCommandManager__RegisterCommand(*(undefined4 *)(uVar1 + 0x10),puVar2);
+      if (lVar3 < 0) {
+        operator_delete(puVar2);
+      }
+    }
+  }
+  return lVar3;
 }
 
 
@@ -178,31 +227,112 @@ undefined8 LEAPCORE__CBaseSkin__GetEffectParameters(int param_1)
 
 // 082A397D8  LEAPCORE::CBaseSkin::EnableEffect  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/baseskin.cpp:394)
 
-void LEAPCORE__CBaseSkin__EnableEffect(void)
+longlong LEAPCORE__CBaseSkin__EnableEffect(undefined8 param_1,undefined8 param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  uint uVar1;
+  int iVar2;
+  uint *puVar3;
+  longlong lVar4;
+  
+  uVar1 = FUN_82a8cfd4();
+  lVar4 = 0;
+  iVar2 = LEAPCORE__CBaseSkin__CanExecuteNow(uVar1,param_3);
+  if (iVar2 == 0) {
+    puVar3 = (uint *)CMemoryHelper__New(0xffffffff84839630,0x14,0x20970006,0);
+    if (puVar3 == (uint *)0x0) {
+      lVar4 = -0x7ff8fff2;
+    }
+    else {
+      puVar3[1] = (uint)param_3;
+      puVar3[3] = uVar1;
+      puVar3[2] = 3;
+      *puVar3 = (uint)(param_3 != 0);
+      puVar3[4] = (uint)param_2;
+      lVar4 = LEAPCORE__CCommandManager__RegisterCommand(*(undefined4 *)(uVar1 + 0x10),puVar3);
+      if (lVar4 < 0) {
+        operator_delete(puVar3);
+      }
+    }
+  }
+  else {
+    (**(code **)(**(int **)(uVar1 + 4) + 0x24))(*(int **)(uVar1 + 4),param_2);
+  }
+  return lVar4;
 }
 
 
 // 082A39898  LEAPCORE::CBaseSkin::DisableEffect  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/baseskin.cpp:447)
 
-void LEAPCORE__CBaseSkin__DisableEffect(void)
+longlong LEAPCORE__CBaseSkin__DisableEffect(undefined8 param_1,undefined8 param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  uint uVar1;
+  int iVar2;
+  uint *puVar3;
+  longlong lVar4;
+  
+  uVar1 = FUN_82a8cfd4();
+  lVar4 = 0;
+  iVar2 = LEAPCORE__CBaseSkin__CanExecuteNow(uVar1,param_3);
+  if (iVar2 == 0) {
+    puVar3 = (uint *)CMemoryHelper__New(0xffffffff84839630,0x14,0x20970006,0);
+    if (puVar3 == (uint *)0x0) {
+      lVar4 = -0x7ff8fff2;
+    }
+    else {
+      puVar3[1] = (uint)param_3;
+      puVar3[3] = uVar1;
+      puVar3[2] = 4;
+      *puVar3 = (uint)(param_3 != 0);
+      puVar3[4] = (uint)param_2;
+      lVar4 = LEAPCORE__CCommandManager__RegisterCommand(*(undefined4 *)(uVar1 + 0x10),puVar3);
+      if (lVar4 < 0) {
+        operator_delete(puVar3);
+      }
+    }
+  }
+  else {
+    (**(code **)(**(int **)(uVar1 + 4) + 0x28))(*(int **)(uVar1 + 4),param_2);
+  }
+  return lVar4;
 }
 
 
 // 082A39958  LEAPCORE::CBaseSkin::SetChainLength  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/baseskin.cpp:500)
 
-void LEAPCORE__CBaseSkin__SetChainLength(void)
+longlong LEAPCORE__CBaseSkin__SetChainLength(undefined8 param_1,undefined8 param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  uint uVar1;
+  int iVar2;
+  uint *puVar3;
+  longlong lVar4;
+  
+  uVar1 = FUN_82a8cfd4();
+  lVar4 = 0;
+  iVar2 = LEAPCORE__CBaseSkin__CanExecuteNow(uVar1,param_3);
+  if (iVar2 == 0) {
+    puVar3 = (uint *)CMemoryHelper__New(0xffffffff84839630,0x14,0x20970006,0);
+    if (puVar3 == (uint *)0x0) {
+      lVar4 = -0x7ff8fff2;
+    }
+    else {
+      puVar3[1] = (uint)param_3;
+      puVar3[3] = uVar1;
+      puVar3[2] = 5;
+      *puVar3 = (uint)(param_3 != 0);
+      puVar3[4] = (uint)param_2;
+      lVar4 = LEAPCORE__CCommandManager__RegisterCommand(*(undefined4 *)(uVar1 + 0x10),puVar3);
+      if (lVar4 < 0) {
+        operator_delete(puVar3);
+      }
+    }
+  }
+  else {
+    LEAPCORE__CBaseSWFilter__SetChainLength(*(undefined4 *)(uVar1 + 4),param_2);
+  }
+  return lVar4;
 }
 
 

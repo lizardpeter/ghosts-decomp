@@ -23,3 +23,46 @@
 ; 0829BE670  D3DDevice_GpuBeginShaderConstantF4  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/gpu.cpp:618)
   0829BE670  7D8802A6             mfspr r12,LR
   0829BE674  480CE965             bl 0x82a8cfd8
+  0829BE678  9421FF80             stwu r1,-0x80(r1)
+  0829BE67C  7C7E1B78             or r30,r3,r3
+  0829BE680  7C9D2378             or r29,r4,r4
+  0829BE684  7CBC2B78             or r28,r5,r5
+  0829BE688  7CDF3378             or r31,r6,r6
+  0829BE68C  7DAD6B78             or r13,r13,r13
+  0829BE690  57FF103A             rlwinm r31,r31,0x2,0x0,0x1d
+  0829BE694  7FC3F378             or r3,r30,r30
+  0829BE698  389F0005             addi r4,r31,0x5
+  0829BE69C  480023CD             bl 0x829c0a68
+  0829BE6A0  28030000             cmplwi r3,0x0
+  0829BE6A4  40820010             bne 0x829be6b4
+  0829BE6A8  7DCE7378             or r14,r14,r14
+  0829BE6AC  38600000             li r3,0x0
+  0829BE6B0  48000064             b 0x829be714
+LAB_829be6b4:
+  0829BE6B4  3D608000             lis r11,-0x8000
+  0829BE6B8  393D0010             addi r9,r29,0x10
+  0829BE6BC  95630004             stwu r11,0x4(r3)
+  0829BE6C0  57EA801E             rlwinm r10,r31,0x10,0x0,0xf
+  0829BE6C4  2103FFF8             subfic r8,r3,-0x8
+  0829BE6C8  5508073E             rlwinm r8,r8,0x0,0x1c,0x1f
+  0829BE6CC  91630004             stw r11,0x4(r3)
+  0829BE6D0  91630008             stw r11,0x8(r3)
+  0829BE6D4  552B402E             rlwinm r11,r9,0x8,0x0,0x17
+  0829BE6D8  813E3324             lwz r9,0x3324(r30)
+  0829BE6DC  7D2A5378             or r10,r9,r10
+  0829BE6E0  654AC000             oris r10,r10,0xc000
+  0829BE6E4  7D2BE214             add r9,r11,r28
+  0829BE6E8  614A5600             ori r10,r10,0x5600
+  0829BE6EC  57EB103A             rlwinm r11,r31,0x2,0x0,0x1d
+  0829BE6F0  7D43416E             stwux r10,r3,r8
+  0829BE6F4  552A103A             rlwinm r10,r9,0x2,0x0,0x1d
+  0829BE6F8  3BE30008             addi r31,r3,0x8
+  0829BE6FC  7D6BFA14             add r11,r11,r31
+  0829BE700  91430004             stw r10,0x4(r3)
+  0829BE704  396BFFFC             subi r11,r11,0x4
+  0829BE708  917E0030             stw r11,0x30(r30)
+  0829BE70C  7DCE7378             or r14,r14,r14
+  0829BE710  7FE3FB78             or r3,r31,r31
+LAB_829be714:
+  0829BE714  38210080             addi r1,r1,0x80
+  0829BE718  480CE910             b 0x82a8d028

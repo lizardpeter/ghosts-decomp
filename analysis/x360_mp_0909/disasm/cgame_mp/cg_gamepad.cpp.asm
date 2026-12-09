@@ -228,6 +228,43 @@ LAB_824adc5c:
 ; 0824ADC68  CG_HandleSpecialStateInput  (cgame_mp/cg_gamepad.cpp:128)
   0824ADC68  7D8802A6             mfspr r12,LR
   0824ADC6C  487D08C1             bl 0x82c7e52c
+  0824ADC70  9421FF90             stwu r1,-0x70(r1)
+  0824ADC74  7C7F1B78             or r31,r3,r3
+  0824ADC78  7C9D2378             or r29,r4,r4
+  0824ADC7C  4BE72B55             bl 0x823207d0
+  0824ADC80  7C7E1B78             or r30,r3,r3
+  0824ADC84  7FE3FB78             or r3,r31,r31
+  0824ADC88  4800C2A1             bl 0x824b9f28
+  0824ADC8C  817E2ED8             lwz r11,0x2ed8(r30)
+  0824ADC90  2B0B0000             cmplwi cr6,r11,0x0
+  0824ADC94  419A0024             beq cr6,0x824adcb8
+  0824ADC98  1D4300F0             mulli r10,r3,0xf0
+  0824ADC9C  3D200003             lis r9,0x3
+  0824ADCA0  7D0A5A14             add r8,r10,r11
+  0824ADCA4  61273850             ori r7,r9,0x3850
+  0824ADCA8  39600001             li r11,0x1
+  0824ADCAC  7CC8382E             lwzx r6,r8,r7
+  0824ADCB0  2B060000             cmplwi cr6,r6,0x0
+  0824ADCB4  409A0008             bne cr6,0x824adcbc
+LAB_824adcb8:
+  0824ADCB8  39600000             li r11,0x0
+LAB_824adcbc:
+  0824ADCBC  815E0004             lwz r10,0x4(r30)
+  0824ADCC0  2F0A0005             cmpwi cr6,r10,0x5
+  0824ADCC4  419A0014             beq cr6,0x824adcd8
+  0824ADCC8  815E0010             lwz r10,0x10(r30)
+  0824ADCCC  554904A4             rlwinm r9,r10,0x0,0x12,0x12
+  0824ADCD0  2F090000             cmpwi cr6,r9,0x0
+  0824ADCD4  419A0018             beq cr6,0x824adcec
+LAB_824adcd8:
+  0824ADCD8  2F0B0000             cmpwi cr6,r11,0x0
+  0824ADCDC  409A0010             bne cr6,0x824adcec
+  0824ADCE0  7FA4EB78             or r4,r29,r29
+  0824ADCE4  7FE3FB78             or r3,r31,r31
+  0824ADCE8  4BFFFCC9             bl 0x824ad9b0
+LAB_824adcec:
+  0824ADCEC  38210070             addi r1,r1,0x70
+  0824ADCF0  487D088C             b 0x82c7e57c
 
 ; 0824ADCF8  CG_ShouldUpdateViewAngles  (cgame_mp/cg_gamepad.cpp:151)
   0824ADCF8  7D8802A6             mfspr r12,LR
@@ -322,6 +359,58 @@ LAB_824ade24:
 ; 0824ADE38  CG_GamepadSpectatorInput  (cgame_mp/cg_gamepad.cpp:194)
   0824ADE38  7D8802A6             mfspr r12,LR
   0824ADE3C  487D06F1             bl 0x82c7e52c
+  0824ADE40  9421FF90             stwu r1,-0x70(r1)
+  0824ADE44  7C7F1B78             or r31,r3,r3
+  0824ADE48  7C9E2378             or r30,r4,r4
+  0824ADE4C  7CBD2B78             or r29,r5,r5
+  0824ADE50  4BE72981             bl 0x823207d0
+  0824ADE54  81630004             lwz r11,0x4(r3)
+  0824ADE58  2F0B0005             cmpwi cr6,r11,0x5
+  0824ADE5C  419A0038             beq cr6,0x824ade94
+  0824ADE60  81630010             lwz r11,0x10(r3)
+  0824ADE64  556A04A4             rlwinm r10,r11,0x0,0x12,0x12
+  0824ADE68  2F0A0000             cmpwi cr6,r10,0x0
+  0824ADE6C  409A0028             bne cr6,0x824ade94
+  0824ADE70  3D608205             lis r11,-0x7dfb
+  0824ADE74  3D408200             lis r10,-0x7e00
+  0824ADE78  3D208205             lis r9,-0x7dfb
+  0824ADE7C  38EBEEC0             subi r7,r11,0x1140
+  0824ADE80  38CA0C0C             addi r6,r10,0xc0c
+  0824ADE84  3869EE68             subi r3,r9,0x1198
+  0824ADE88  38A00000             li r5,0x0
+  0824ADE8C  388000C7             li r4,0xc7
+  0824ADE90  4843FCD1             bl 0x828edb60
+LAB_824ade94:
+  0824ADE94  2F1E0001             cmpwi cr6,r30,0x1
+  0824ADE98  7FE3FB78             or r3,r31,r31
+  0824ADE9C  409A0018             bne cr6,0x824adeb4
+  0824ADEA0  38800001             li r4,0x1
+  0824ADEA4  48081BE5             bl 0x8252fa88
+  0824ADEA8  38600001             li r3,0x1
+  0824ADEAC  38210070             addi r1,r1,0x70
+  0824ADEB0  487D06CC             b 0x82c7e57c
+LAB_824adeb4:
+  0824ADEB4  2F1E0002             cmpwi cr6,r30,0x2
+  0824ADEB8  409A0018             bne cr6,0x824aded0
+  0824ADEBC  38800002             li r4,0x2
+  0824ADEC0  48081CB1             bl 0x8252fb70
+  0824ADEC4  38600001             li r3,0x1
+  0824ADEC8  38210070             addi r1,r1,0x70
+  0824ADECC  487D06B0             b 0x82c7e57c
+LAB_824aded0:
+  0824ADED0  2F1E0004             cmpwi cr6,r30,0x4
+  0824ADED4  409A0018             bne cr6,0x824adeec
+  0824ADED8  38800004             li r4,0x4
+  0824ADEDC  48081D7D             bl 0x8252fc58
+  0824ADEE0  38600001             li r3,0x1
+  0824ADEE4  38210070             addi r1,r1,0x70
+  0824ADEE8  487D0694             b 0x82c7e57c
+LAB_824adeec:
+  0824ADEEC  7FA5EB78             or r5,r29,r29
+  0824ADEF0  7FC4F378             or r4,r30,r30
+  0824ADEF4  4BFFFEBD             bl 0x824addb0
+  0824ADEF8  38210070             addi r1,r1,0x70
+  0824ADEFC  487D0680             b 0x82c7e57c
 
 ; 082CAFDD0  `dynamic_initializer_for_'COSINE_MELEE_ORIENT_ANGLE''  (bgame/bg_public.h:195)
   082CAFDD0  7D8802A6             mfspr r12,LR
@@ -360,3 +449,76 @@ LAB_824adf2c:
 ; 0824ADF40  CG_TranslateGamepadButton  (cgame_mp/cg_gamepad.cpp:234)
   0824ADF40  7D8802A6             mfspr r12,LR
   0824ADF44  487D05E1             bl 0x82c7e524
+  0824ADF48  9421FF80             stwu r1,-0x80(r1)
+  0824ADF4C  3D608205             lis r11,-0x7dfb
+  0824ADF50  3D408200             lis r10,-0x7e00
+  0824ADF54  7C7E1B78             or r30,r3,r3
+  0824ADF58  7C9F2378             or r31,r4,r4
+  0824ADF5C  7CBB2B78             or r27,r5,r5
+  0824ADF60  2F040000             cmpwi cr6,r4,0x0
+  0824ADF64  3BABEE68             subi r29,r11,0x1198
+  0824ADF68  3B8A0C0C             addi r28,r10,0xc0c
+  0824ADF6C  409A0020             bne cr6,0x824adf8c
+  0824ADF70  3D608202             lis r11,-0x7dfe
+  0824ADF74  7F86E378             or r6,r28,r28
+  0824ADF78  38EB38B0             addi r7,r11,0x38b0
+  0824ADF7C  7FA3EB78             or r3,r29,r29
+  0824ADF80  38A00000             li r5,0x0
+  0824ADF84  388000ED             li r4,0xed
+  0824ADF88  4843FBD9             bl 0x828edb60
+LAB_824adf8c:
+  0824ADF8C  2F1B0000             cmpwi cr6,r27,0x0
+  0824ADF90  409A0020             bne cr6,0x824adfb0
+  0824ADF94  3D608204             lis r11,-0x7dfc
+  0824ADF98  7F86E378             or r6,r28,r28
+  0824ADF9C  38EB8AAC             subi r7,r11,0x7554
+  0824ADFA0  7FA3EB78             or r3,r29,r29
+  0824ADFA4  38A00000             li r5,0x0
+  0824ADFA8  388000EE             li r4,0xee
+  0824ADFAC  4843FBB5             bl 0x828edb60
+LAB_824adfb0:
+  0824ADFB0  7FC3F378             or r3,r30,r30
+  0824ADFB4  480746CD             bl 0x82522680
+  0824ADFB8  2F030000             cmpwi cr6,r3,0x0
+  0824ADFBC  409A0010             bne cr6,0x824adfcc
+LAB_824adfc0:
+  0824ADFC0  38600000             li r3,0x0
+  0824ADFC4  38210080             addi r1,r1,0x80
+  0824ADFC8  487D05AC             b 0x82c7e574
+LAB_824adfcc:
+  0824ADFCC  7FC3F378             or r3,r30,r30
+  0824ADFD0  4BE72801             bl 0x823207d0
+  0824ADFD4  3D600008             lis r11,0x8
+  0824ADFD8  616A0998             ori r10,r11,0x998
+  0824ADFDC  7D23502E             lwzx r9,r3,r10
+  0824ADFE0  2F090000             cmpwi cr6,r9,0x0
+  0824ADFE4  419A0038             beq cr6,0x824ae01c
+  0824ADFE8  2F1F0003             cmpwi cr6,r31,0x3
+  0824ADFEC  7FC3F378             or r3,r30,r30
+  0824ADFF0  409A0018             bne cr6,0x824ae008
+  0824ADFF4  38800003             li r4,0x3
+  0824ADFF8  48081999             bl 0x8252f990
+  0824ADFFC  38600001             li r3,0x1
+  0824AE000  38210080             addi r1,r1,0x80
+  0824AE004  487D0570             b 0x82c7e574
+LAB_824ae008:
+  0824AE008  7F65DB78             or r5,r27,r27
+  0824AE00C  7FE4FB78             or r4,r31,r31
+  0824AE010  4BFFFDA1             bl 0x824addb0
+  0824AE014  38210080             addi r1,r1,0x80
+  0824AE018  487D055C             b 0x82c7e574
+LAB_824ae01c:
+  0824AE01C  81630004             lwz r11,0x4(r3)
+  0824AE020  2F0B0005             cmpwi cr6,r11,0x5
+  0824AE024  419A0014             beq cr6,0x824ae038
+  0824AE028  81630010             lwz r11,0x10(r3)
+  0824AE02C  556A04A4             rlwinm r10,r11,0x0,0x12,0x12
+  0824AE030  2F0A0000             cmpwi cr6,r10,0x0
+  0824AE034  419AFF8C             beq cr6,0x824adfc0
+LAB_824ae038:
+  0824AE038  7F65DB78             or r5,r27,r27
+  0824AE03C  7FE4FB78             or r4,r31,r31
+  0824AE040  7FC3F378             or r3,r30,r30
+  0824AE044  4BFFFDF5             bl 0x824ade38
+  0824AE048  38210080             addi r1,r1,0x80
+  0824AE04C  487D0528             b 0x82c7e574

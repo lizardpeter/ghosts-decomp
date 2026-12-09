@@ -9,7 +9,6 @@ void unitCheck(char param_1,undefined8 param_2,undefined8 param_3)
   
   if (param_1 == '\0') {
     uVar1 = va(0xffffffff82193fc8,param_3,param_2,DAT_83fac620);
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82193f68,0xf,0,uVar1);
   }
   return;
@@ -42,83 +41,192 @@ void __stvx(void)
 
 // 0827732C0  Float4LoadStoreTest  (universal/com_vector4_unittest.cpp:150)
 
+/* WARNING: Control flow encountered bad instruction data */
+
 void Float4LoadStoreTest(void)
 
 {
-                    /* WARNING: Subroutine does not return */
   __savegprlr();
+  __savefpr();
+  FUN_82a95f84();
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
 }
 
 
 // 082778678  Float4PackTest  (universal/com_vector4_unittest.cpp:545)
 
+/* WARNING: Control flow encountered bad instruction data */
+
 void Float4PackTest(void)
 
 {
+  undefined8 uVar1;
+  undefined8 uVar2;
+  undefined1 in_vs32 [16];
+  undefined1 in_vs41 [16];
+  
   FUN_82a8cfac();
-                    /* WARNING: Subroutine does not return */
   FUN_82a8d434();
+  FUN_82a95f84();
+  uVar2 = 0x4020000000000000;
+  uVar1 = 0xc020000000000000;
+  I_flrand(0xc020000000000000,0x4020000000000000);
+  I_flrand(uVar1,uVar2);
+  altv207_13(in_vs32,in_vs41);
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
 }
 
 
 // 082779D60  Float4MathTest  (universal/com_vector4_unittest.cpp:648)
 
+/* WARNING: Control flow encountered bad instruction data */
+
 void Float4MathTest(void)
 
 {
   undefined4 *puVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
   
   FUN_82a8cfb8();
   FUN_82a8d408();
   FUN_82a95f7c();
   puVar1 = (undefined4 *)GetRandSeed();
   DAT_83fac620 = *puVar1;
-                    /* WARNING: Subroutine does not return */
+  uVar3 = 0x4020000000000000;
+  uVar2 = 0xc020000000000000;
   I_flrand(0xc020000000000000,0x4020000000000000);
+  I_flrand(uVar2,uVar3);
+  I_flrand(uVar2,uVar3);
+  I_flrand(uVar2,uVar3);
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
 }
 
 
 // 08277DD70  Float4XFormTest  (universal/com_vector4_unittest.cpp:913)
 
+/* WARNING: Control flow encountered bad instruction data */
+
 void Float4XFormTest(void)
 
 {
   undefined4 *puVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  undefined1 in_vs32 [16];
+  undefined1 in_vs39 [16];
   
   FUN_82a8cfac();
   __savefpr();
   FUN_82a95f84();
   puVar1 = (undefined4 *)GetRandSeed();
   DAT_83fac620 = *puVar1;
-                    /* WARNING: Subroutine does not return */
+  uVar3 = 0x4020000000000000;
+  uVar2 = 0xc020000000000000;
   I_flrand(0xc020000000000000,0x4020000000000000);
+  I_flrand(uVar2,uVar3);
+  I_flrand(uVar2,uVar3);
+  I_flrand(uVar2,uVar3);
+  puVar1 = (undefined4 *)GetRandSeed();
+  DAT_83fac620 = *puVar1;
+  I_flrand(uVar2,uVar3);
+  I_flrand(uVar2,uVar3);
+  I_flrand(uVar2,uVar3);
+  I_flrand(uVar2,uVar3);
+  puVar1 = (undefined4 *)GetRandSeed();
+  DAT_83fac620 = *puVar1;
+  I_flrand(uVar2,uVar3);
+  I_flrand(uVar2,uVar3);
+  I_flrand(uVar2,uVar3);
+  I_flrand(uVar2,uVar3);
+  puVar1 = (undefined4 *)GetRandSeed();
+  DAT_83fac620 = *puVar1;
+  I_flrand(uVar2,uVar3);
+  I_flrand(uVar2,uVar3);
+  I_flrand(uVar2,uVar3);
+  I_flrand(uVar2,uVar3);
+  puVar1 = (undefined4 *)GetRandSeed();
+  DAT_83fac620 = *puVar1;
+  I_flrand(uVar2,uVar3);
+  I_flrand(uVar2,uVar3);
+  I_flrand(uVar2,uVar3);
+  I_flrand(uVar2,uVar3);
+  altv207_13(in_vs32,in_vs39);
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
 }
 
 
 // 082781A28  Float4LogicalTest  (universal/com_vector4_unittest.cpp:1175)
 
+/* WARNING: Control flow encountered bad instruction data */
+
 void Float4LogicalTest(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined4 *puVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  undefined1 in_vs32 [16];
+  undefined1 in_vs38 [16];
+  undefined1 in_vs40 [16];
+  
   FUN_82a8cfd4();
+  FUN_82a8d420();
+  puVar1 = (undefined4 *)GetRandSeed();
+  DAT_83fac620 = *puVar1;
+  uVar3 = 0x4020000000000000;
+  uVar2 = 0xc020000000000000;
+  I_flrand(0xc020000000000000,0x4020000000000000);
+  I_flrand(uVar2,uVar3);
+  I_flrand(uVar2,uVar3);
+  I_flrand(uVar2,uVar3);
+  puVar1 = (undefined4 *)GetRandSeed();
+  DAT_83fac620 = *puVar1;
+  I_flrand(uVar2,uVar3);
+  I_flrand(uVar2,uVar3);
+  I_flrand(uVar2,uVar3);
+  I_flrand(uVar2,uVar3);
+  altv207_13(in_vs32,in_vs40);
+  altv207_13(in_vs32,in_vs38);
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
 }
 
 
 // 082782660  Float4MiscTest  (universal/com_vector4_unittest.cpp:1274)
 
+/* WARNING: Control flow encountered bad instruction data */
+
 void Float4MiscTest(void)
 
 {
   undefined4 *puVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
   
   FUN_82a8cfac();
   FUN_82a8d420();
   FUN_82a95f6c();
   puVar1 = (undefined4 *)GetRandSeed();
   DAT_83fac620 = *puVar1;
-                    /* WARNING: Subroutine does not return */
+  uVar3 = 0x4020000000000000;
+  uVar2 = 0xc020000000000000;
   I_flrand(0xc020000000000000,0x4020000000000000);
+  I_flrand(uVar2,uVar3);
+  I_flrand(uVar2,uVar3);
+  I_flrand(uVar2,uVar3);
+  puVar1 = (undefined4 *)GetRandSeed();
+  DAT_83fac620 = *puVar1;
+  I_flrand(uVar2,uVar3);
+  I_flrand(uVar2,uVar3);
+  I_flrand(uVar2,uVar3);
+  I_flrand(uVar2,uVar3);
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
 }
 
 

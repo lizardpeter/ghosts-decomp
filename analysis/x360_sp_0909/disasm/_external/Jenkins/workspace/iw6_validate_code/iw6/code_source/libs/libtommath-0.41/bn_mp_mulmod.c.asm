@@ -3,3 +3,31 @@
 ; 082A87D90  mp_mulmod  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtommath-0.41/bn_mp_mulmod.c:20)
   082A87D90  7D8802A6             mfspr r12,LR
   082A87D94  48005245             bl 0x82a8cfd8
+  082A87D98  9421FF70             stwu r1,-0x90(r1)
+  082A87D9C  7C7F1B78             or r31,r3,r3
+  082A87DA0  38610050             addi r3,r1,0x50
+  082A87DA4  7C9E2378             or r30,r4,r4
+  082A87DA8  7CBD2B78             or r29,r5,r5
+  082A87DAC  7CDC3378             or r28,r6,r6
+  082A87DB0  4BFFE6A9             bl 0x82a86458
+  082A87DB4  2F030000             cmpwi cr6,r3,0x0
+  082A87DB8  409A0040             bne cr6,0x82a87df8
+  082A87DBC  38A10050             addi r5,r1,0x50
+  082A87DC0  7FC4F378             or r4,r30,r30
+  082A87DC4  7FE3FB78             or r3,r31,r31
+  082A87DC8  4BFFF401             bl 0x82a871c8
+  082A87DCC  7C7F1B78             or r31,r3,r3
+  082A87DD0  2F030000             cmpwi cr6,r3,0x0
+  082A87DD4  38610050             addi r3,r1,0x50
+  082A87DD8  409A0018             bne cr6,0x82a87df0
+  082A87DDC  7F85E378             or r5,r28,r28
+  082A87DE0  7FA4EB78             or r4,r29,r29
+  082A87DE4  48002BED             bl 0x82a8a9d0
+  082A87DE8  7C7F1B78             or r31,r3,r3
+  082A87DEC  38610050             addi r3,r1,0x50
+LAB_82a87df0:
+  082A87DF0  4BFFE6F1             bl 0x82a864e0
+  082A87DF4  7FE3FB78             or r3,r31,r31
+LAB_82a87df8:
+  082A87DF8  38210090             addi r1,r1,0x90
+  082A87DFC  4800522C             b 0x82a8d028

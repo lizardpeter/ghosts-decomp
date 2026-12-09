@@ -54,11 +54,228 @@ handle_qnan2(double param_1,double param_2,undefined8 param_3,undefined8 param_4
 /* WARNING: Unknown calling convention: __cdecl */
 /* except1 */
 
-void __cdecl except1(void)
+undefined8 __cdecl
+except1(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+       undefined8 param_5,undefined8 param_6,ulonglong param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined8 uVar1;
+  int iVar2;
+  undefined8 extraout_f1;
+  undefined8 uVar3;
+  undefined8 in_stack_00000020;
+  undefined8 in_stack_00000028;
+  uint in_stack_00000034;
+  undefined1 auStack_a0 [64];
+  uint local_60;
+  
+  uVar1 = FUN_82a8cfdc();
+  in_stack_00000034 = (uint)param_7;
+  uVar3 = extraout_f1;
+  in_stack_00000020 = extraout_f1;
+  in_stack_00000028 = param_2;
+  iVar2 = handle_exc(uVar1,&stack0x00000028,param_7);
+  if (iVar2 == 0) {
+    local_60 = local_60 & 0x7fffffff;
+    raise_exc_ex(auStack_a0,&stack0x00000034,uVar1,param_4,&stack0x00000020,&stack0x00000028,0);
+    param_7 = (ulonglong)in_stack_00000034;
+  }
+  uVar1 = errcode(uVar1);
+  if ((DAT_82c15060 == 0) && ((int)uVar1 != 0)) {
+    in_stack_00000028 = umatherr(uVar3,0,in_stack_00000028,uVar1,param_4);
+  }
+  else {
+    set_errno_from_matherr();
+    ctrlfp(param_7,0xffffffffc007feff);
+  }
+  return in_stack_00000028;
+}
+
+
+// 082A9A4A8  except2  (<external>/bt/278379/vctools/crt/src/fpw32/tran/fpexcept.c:302)
+
+/* WARNING: Unknown calling convention: __cdecl */
+/* except2 */
+
+undefined8 __cdecl
+except2(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+       undefined8 param_5)
+
+{
+  undefined8 uVar1;
+  int iVar2;
+  ulonglong in_r8;
+  undefined8 extraout_f1;
+  undefined8 uVar3;
+  undefined8 in_stack_00000020;
+  undefined8 in_stack_00000030;
+  uint in_stack_0000003c;
+  undefined1 auStack_a0 [48];
+  undefined8 local_70;
+  uint local_60;
+  
+  uVar1 = FUN_82a8cfdc();
+  in_stack_0000003c = (uint)in_r8;
+  uVar3 = extraout_f1;
+  in_stack_00000020 = extraout_f1;
+  in_stack_00000030 = param_3;
+  iVar2 = handle_exc(uVar1,&stack0x00000030,in_r8);
+  if (iVar2 == 0) {
+    local_60 = local_60 & 0x7ffffff | 0x88000000;
+    local_70 = param_2;
+    raise_exc_ex(auStack_a0,&stack0x0000003c,uVar1,param_5,&stack0x00000020,&stack0x00000030,0);
+    in_r8 = (ulonglong)in_stack_0000003c;
+  }
+  uVar1 = errcode(uVar1);
+  if ((DAT_82c15060 == 0) && ((int)uVar1 != 0)) {
+    in_stack_00000030 = umatherr(uVar3,param_2,in_stack_00000030,uVar1,param_5);
+  }
+  else {
+    set_errno_from_matherr();
+    ctrlfp(in_r8,0xffffffffc007feff);
+  }
+  return in_stack_00000030;
+}
+
+
+// 082A99AD0  raise_exc_ex  (<external>/bt/278379/vctools/crt/src/fpw32/tran/fpexcept.c:367)
+
+/* WARNING: Unknown calling convention: __cdecl */
+/* raise_exc_ex */
+
+void __cdecl
+raise_exc_ex(undefined8 param_1,uint *param_2,ulonglong param_3,ulonglong param_4,uint *param_5,
+            uint *param_6,int param_7)
+
+{
+  ulonglong uVar1;
+  uint uVar2;
+  uint *in_stack_00000014;
+  DWORD local_50;
+  
+  in_stack_00000014 = (uint *)FUN_82a8cfcc();
+  in_stack_00000014[1] = 0;
+  in_stack_00000014[2] = 0;
+  in_stack_00000014[3] = 0;
+  if ((param_3 & 0x10) != 0) {
+    local_50 = 0xc000008f;
+    in_stack_00000014[1] = in_stack_00000014[1] | 0x80000000;
+  }
+  if ((param_3 & 2) != 0) {
+    local_50 = 0xc0000093;
+    in_stack_00000014[1] = in_stack_00000014[1] | 0x40000000;
+  }
+  if ((param_3 & 1) != 0) {
+    local_50 = 0xc0000091;
+    in_stack_00000014[1] = in_stack_00000014[1] | 0x20000000;
+  }
+  if ((param_3 & 4) != 0) {
+    local_50 = 0xc000008e;
+    in_stack_00000014[1] = in_stack_00000014[1] | 0x10000000;
+  }
+  if ((param_3 & 8) != 0) {
+    local_50 = 0xc0000090;
+    in_stack_00000014[1] = in_stack_00000014[1] | 0x8000000;
+  }
+  in_stack_00000014[2] = (~*param_2 & 0x80) << 0x14 | in_stack_00000014[2] & 0xf7ffffff;
+  in_stack_00000014[2] = (~*param_2 & 0x10) << 0x18 | in_stack_00000014[2] & 0xefffffff;
+  in_stack_00000014[2] = (~*param_2 & 0x40) << 0x17 | in_stack_00000014[2] & 0xdfffffff;
+  in_stack_00000014[2] = (~*param_2 & 0x20) << 0x19 | in_stack_00000014[2] & 0xbfffffff;
+  in_stack_00000014[2] = (~*param_2 & 8) << 0x1c | in_stack_00000014[2] & 0x7fffffff;
+  uVar1 = statfp();
+  if ((uVar1 & 0x20000000) != 0) {
+    in_stack_00000014[3] = in_stack_00000014[3] | 0x8000000;
+  }
+  if ((uVar1 & 0x4000000) != 0) {
+    in_stack_00000014[3] = in_stack_00000014[3] | 0x10000000;
+  }
+  if ((uVar1 & 0x10000000) != 0) {
+    in_stack_00000014[3] = in_stack_00000014[3] | 0x20000000;
+  }
+  if ((uVar1 & 0x8000000) != 0) {
+    in_stack_00000014[3] = in_stack_00000014[3] | 0x40000000;
+  }
+  if ((uVar1 & 0x2000000) != 0) {
+    in_stack_00000014[3] = in_stack_00000014[3] | 0x80000000;
+  }
+  uVar2 = *param_2 & 3;
+  if ((*param_2 & 3) == 0) {
+    uVar2 = *in_stack_00000014 & 0x3fffffff;
+LAB_82a99d08:
+    *in_stack_00000014 = uVar2;
+  }
+  else {
+    if (uVar2 == 1) {
+      uVar2 = *in_stack_00000014 | 0xc0000000;
+      goto LAB_82a99d08;
+    }
+    if (uVar2 < 3) {
+      uVar2 = *in_stack_00000014 & 0x3fffffff | 0x80000000;
+      goto LAB_82a99d08;
+    }
+    if (uVar2 == 3) {
+      uVar2 = *in_stack_00000014 & 0x3fffffff | 0x40000000;
+      goto LAB_82a99d08;
+    }
+  }
+  *in_stack_00000014 = *in_stack_00000014 & 0xc7ffffff | 0x8000000;
+  *in_stack_00000014 =
+       (uint)((param_4 & 0xffffffff) << 0xf) & 0x7ff8000 | *in_stack_00000014 & 0xf8007fff;
+  in_stack_00000014[8] = in_stack_00000014[8] | 0x80000000;
+  if (param_7 == 0) {
+    in_stack_00000014[8] = in_stack_00000014[8] & 0x87ffffff | 0x8000000;
+    *(undefined8 *)(in_stack_00000014 + 4) = *(undefined8 *)param_5;
+    in_stack_00000014[0x18] = in_stack_00000014[0x18] | 0x80000000;
+    in_stack_00000014[0x18] = in_stack_00000014[0x18] & 0x87ffffff | 0x8000000;
+    *(undefined8 *)(in_stack_00000014 + 0x14) = *(undefined8 *)param_6;
+  }
+  else {
+    in_stack_00000014[8] = in_stack_00000014[8] & 0x87ffffff;
+    in_stack_00000014[4] = *param_5;
+    in_stack_00000014[0x18] = in_stack_00000014[0x18] | 0x80000000;
+    in_stack_00000014[0x18] = in_stack_00000014[0x18] & 0x87ffffff;
+    in_stack_00000014[0x14] = *param_6;
+  }
+  clrfp();
+  RaiseException(local_50,0,1,(ULONG_PTR *)&stack0x00000014);
+  if ((in_stack_00000014[2] & 0x8000000) != 0) {
+    *param_2 = *param_2 & 0xffffff7f;
+  }
+  if ((in_stack_00000014[2] & 0x10000000) != 0) {
+    *param_2 = *param_2 & 0xffffffef;
+  }
+  if ((in_stack_00000014[2] & 0x20000000) != 0) {
+    *param_2 = *param_2 & 0xffffffbf;
+  }
+  if ((in_stack_00000014[2] & 0x40000000) != 0) {
+    *param_2 = *param_2 & 0xffffffdf;
+  }
+  if ((in_stack_00000014[2] & 0x80000000) != 0) {
+    *param_2 = *param_2 & 0xfffffff7;
+  }
+  uVar2 = *in_stack_00000014 >> 0x1e;
+  if (uVar2 == 0) {
+    uVar2 = *param_2 & 0xfffffffc;
+  }
+  else if (uVar2 == 1) {
+    uVar2 = *param_2 | 3;
+  }
+  else if (uVar2 < 3) {
+    uVar2 = *param_2 & 0xfffffffc | 2;
+  }
+  else {
+    if (uVar2 != 3) goto LAB_82a99eb4;
+    uVar2 = *param_2 & 0xfffffffc | 1;
+  }
+  *param_2 = uVar2;
+LAB_82a99eb4:
+  if (param_7 == 0) {
+    *(undefined8 *)param_6 = *(undefined8 *)(in_stack_00000014 + 0x14);
+  }
+  else {
+    *param_6 = in_stack_00000014[0x14];
+  }
+  return;
 }
 
 
@@ -67,11 +284,121 @@ void __cdecl except1(void)
 /* WARNING: Unknown calling convention: __cdecl */
 /* handle_exc */
 
-void __cdecl handle_exc(void)
+bool __cdecl handle_exc(undefined8 param_1,double *param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  bool bVar1;
+  uint uVar2;
+  ulonglong uVar3;
+  ulonglong uVar4;
+  longlong lVar5;
+  int iVar7;
+  ulonglong uVar6;
+  uint uVar8;
+  double dVar9;
+  double dVar10;
+  double dVar11;
+  undefined8 local_40;
+  
+  uVar3 = FUN_82a8cfd4();
+  uVar2 = (uint)uVar3;
+  uVar8 = uVar2 & 0x1f;
+  if (((uVar3 & 8) != 0) && ((param_3 & 0x80) != 0)) {
+    set_statfp(0x20000000);
+    uVar8 = uVar2 & 0x17;
+    goto LAB_82a9a0fc;
+  }
+  if (((uVar3 & 4) != 0) && ((param_3 & 0x10) != 0)) {
+    set_statfp(0x4000000);
+    uVar8 = uVar2 & 0x1b;
+    goto LAB_82a9a0fc;
+  }
+  if (((uVar3 & 1) == 0) || ((param_3 & 0x40) == 0)) {
+    if (((uVar3 & 2) != 0) && ((param_3 & 0x20) != 0)) {
+      bVar1 = (uVar3 & 0x10) != 0;
+      dVar11 = 0.0;
+      if (*param_2 == 0.0) {
+        bVar1 = true;
+      }
+      else {
+        dVar9 = (double)decomp(uVar3,&local_40);
+        lVar5 = ((ulonglong)local_40 >> 0x20) - 0x600;
+        iVar7 = (int)lVar5;
+        if (iVar7 < -0x432) {
+          bVar1 = true;
+          dVar10 = dVar9 * dVar11;
+          local_40 = dVar9;
+        }
+        else {
+          local_40 = (double)((ulonglong)dVar9 & 0xfffffffffffff | 0x10000000000000);
+          if (iVar7 < -0x3fd) {
+            lVar5 = -0x3fd - lVar5;
+            uVar4 = (ulonglong)local_40 >> 0x20;
+            uVar6 = (ulonglong)dVar9 & 0xffffffff;
+            do {
+              if (((uVar6 & 1) != 0) && (!bVar1)) {
+                bVar1 = true;
+              }
+              uVar6 = uVar6 >> 1;
+              if ((uVar4 & 1) != 0) {
+                uVar6 = uVar6 | 0x80000000;
+              }
+              uVar4 = uVar4 >> 1;
+              lVar5 = lVar5 + -1;
+            } while (lVar5 != 0);
+            local_40 = (double)CONCAT44((int)uVar4,(int)uVar6);
+          }
+          dVar10 = local_40;
+          if (dVar9 < dVar11) {
+            dVar10 = -local_40;
+          }
+        }
+        *param_2 = dVar10;
+      }
+      if (bVar1) {
+        set_statfp(0x8000000);
+      }
+      uVar8 = uVar2 & 0x1d;
+    }
+    goto LAB_82a9a0fc;
+  }
+  set_statfp(0x10000000);
+  uVar6 = param_3 & 3;
+  dVar11 = DAT_82c14890;
+  if (uVar6 == 0) {
+    dVar10 = *param_2;
+    dVar9 = DAT_82c14890;
+joined_r0x82a99fc4:
+    if (dVar10 <= 0.0) {
+      dVar9 = -dVar11;
+    }
+    *param_2 = dVar9;
+  }
+  else {
+    dVar9 = DAT_82c148a0;
+    if (uVar6 == 1) {
+      dVar10 = *param_2;
+      dVar11 = DAT_82c148a0;
+      goto joined_r0x82a99fc4;
+    }
+    if (uVar6 < 3) {
+      dVar10 = *param_2;
+      dVar11 = DAT_82c148a0;
+      dVar9 = DAT_82c14890;
+      goto joined_r0x82a99fc4;
+    }
+    if (uVar6 == 3) {
+      dVar10 = *param_2;
+      goto joined_r0x82a99fc4;
+    }
+  }
+  uVar8 = uVar2 & 0x1e;
+LAB_82a9a0fc:
+  if (((uVar3 & 0x10) != 0) && ((param_3 & 8) != 0)) {
+    set_statfp(0x2000000);
+    uVar8 = uVar8 & 0xffffffef;
+  }
+  return uVar8 == 0;
 }
 
 
@@ -173,5 +500,29 @@ void __cdecl set_errno_from_matherr(int param_1)
   }
   *piVar1 = iVar2;
   return;
+}
+
+
+// 082A9A178  errcode  (<external>/bt/278379/vctools/crt/src/fpw32/tran/fpexcept.c:951)
+
+/* WARNING: Unknown calling convention: __cdecl */
+/* errcode */
+
+longlong __cdecl errcode(ulonglong param_1)
+
+{
+  if ((param_1 & 0x20) != 0) {
+    return 5;
+  }
+  if ((param_1 & 8) != 0) {
+    return 1;
+  }
+  if ((param_1 & 4) != 0) {
+    return 2;
+  }
+  if ((param_1 & 1) != 0) {
+    return 3;
+  }
+  return (param_1 & 2) << 1;
 }
 

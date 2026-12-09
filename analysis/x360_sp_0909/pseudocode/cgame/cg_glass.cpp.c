@@ -10,13 +10,24 @@ void TRACK_cg_glass(void)
 }
 
 
+// 08238EA18  CG_GlassPieceFromIndex  (cgame/cg_glass.cpp:41)
+
+longlong CG_GlassPieceFromIndex(ulonglong param_1)
+
+{
+  if (0x5ff < (param_1 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff82026de8,0x2a,0,0xffffffff82026e38,param_1,0x600);
+  }
+  return param_1 - 0x7d384b98;
+}
+
+
 // 08238EA78  CG_GlassPieceChangesFromIndex  (cgame/cg_glass.cpp:48)
 
 longlong CG_GlassPieceChangesFromIndex(ulonglong param_1)
 
 {
   if (0x5ff < (param_1 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82026de8,0x31,0,0xffffffff82026e90,param_1,0x600);
   }
   return (param_1 & 0x3fffffff) * 4 + -0x7d384598;
@@ -28,8 +39,23 @@ longlong CG_GlassPieceChangesFromIndex(ulonglong param_1)
 void CG_Glass_Enter(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  
   FUN_82a8cfdc();
+  Sys_EnterCriticalSection(0x2a);
+  if (DAT_82c7d271 != '\0') {
+    MyAssertHandler(0xffffffff82026de8,0x3f,0,0xffffffff82000bdc,0xffffffff82026f24);
+  }
+  if (DAT_82c7d274 != 0) {
+    MyAssertHandler(0xffffffff82026de8,0x40,0,0xffffffff82000bdc,0xffffffff82026f08);
+  }
+  DAT_82c7d271 = 1;
+  Sys_LeaveCriticalSection(0x2a);
+  iVar1 = R_UpdateGlassPending(0);
+  if (iVar1 != 0) {
+    MyAssertHandler(0xffffffff82026de8,0x46,0,0xffffffff82000bdc,0xffffffff82026ee8);
+  }
+  return;
 }
 
 
@@ -40,7 +66,6 @@ void CG_Glass_Exit(void)
 {
   Sys_EnterCriticalSection(0x2a);
   if (DAT_82c7d271 == '\0') {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82026de8,0x4f,0,0xffffffff82000bdc,0xffffffff82026f38);
   }
   DAT_82c7d271 = 0;
@@ -56,7 +81,6 @@ void CG_Glass_BeginRead(void)
 {
   Sys_EnterCriticalSection(0x2a);
   if (DAT_82c7d271 != '\0') {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82026de8,0x5a,0,0xffffffff82000bdc,0xffffffff82026f24);
   }
   DAT_82c7d274 = DAT_82c7d274 + 1;
@@ -72,7 +96,6 @@ void CG_Glass_EndRead(void)
 {
   Sys_EnterCriticalSection(0x2a);
   if (DAT_82c7d274 < 1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82026de8,0x65,0,0xffffffff82000bdc,0xffffffff82026f48);
   }
   DAT_82c7d274 = DAT_82c7d274 + -1;
@@ -116,7 +139,6 @@ void CG_Glass_Init(char param_1)
   
   CG_Glass_Enter();
   if (DAT_82c7d270 != '\0') {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82026de8,0x81,0,0xffffffff82000bdc,0xffffffff82026f60);
   }
   DAT_82c7d270 = 1;
@@ -149,7 +171,6 @@ void CG_Glass_PlaySoundAtPos(undefined8 param_1,ulonglong param_2)
 
 {
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82026de8,0x9a,0,0xffffffff82000bdc,0xffffffff82026f70);
   }
   if ((DAT_82c7d26c != '\0') && (DAT_82c7d268 != 4)) {
@@ -184,11 +205,82 @@ void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)
 
 // 08238F3D8  CG_Glass_ApplyChangesToPiece  (cgame/cg_glass.cpp:202)
 
-void CG_Glass_ApplyChangesToPiece(void)
+void CG_Glass_ApplyChangesToPiece(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  byte bVar1;
+  float fVar2;
+  float fVar3;
+  int iVar4;
+  uint uVar6;
+  ulonglong uVar5;
+  byte *pbVar7;
+  float local_98;
+  float local_94;
+  float local_90;
+  float local_88;
+  float local_84;
+  float local_80;
+  undefined4 local_78;
+  undefined4 local_74;
+  undefined4 local_70;
+  float local_60;
+  float local_5c;
+  float local_58;
+  float local_54;
+  float local_50;
+  float local_4c;
+  
+  uVar6 = FUN_82a8cfd4();
+  if (0x5ff < uVar6) {
+    MyAssertHandler(0xffffffff82026de8,0x2a,0,0xffffffff82026e38,uVar6,0x600);
+    MyAssertHandler(0xffffffff82026de8,0x31,0,0xffffffff82026e90,uVar6,0x600);
+  }
+  iVar4 = uVar6 * 4;
+  pbVar7 = &DAT_82c7ba68 + iVar4;
+  bVar1 = (&DAT_82c7ba68)[iVar4];
+  if ((byte)(&DAT_82c7b468)[uVar6] < bVar1) {
+    if (bVar1 == 3) {
+      Glass_DeleteInitialPiece(uVar6);
+      (&DAT_82c7b468)[uVar6] = *pbVar7;
+    }
+    else {
+      if ((((bVar1 != 0) && ((&DAT_82c7b468)[uVar6] == 0)) &&
+          (Glass_DamageInitialPiece(uVar6), *pbVar7 == 1)) &&
+         (uVar5 = Glass_GetDamagedSound(uVar6), (uVar5 & 0xffffffff) != 0)) {
+        Glass_GetInitialPieceCenter(uVar6,&local_98);
+        CG_Glass_PlaySoundAtPos(&local_98,uVar5);
+      }
+      if (1 < *pbVar7) {
+        Glass_GetInitialPieceCenter(uVar6,&local_98);
+        if ((&DAT_82c7ba69)[iVar4] == -1) {
+          uVar5 = Glass_GetDestroyedQuietSound();
+          local_88 = local_98;
+          local_78 = 0;
+          local_74 = 0;
+          local_70 = 0;
+          local_84 = local_94;
+          local_80 = local_90;
+        }
+        else {
+          uVar5 = Glass_GetDestroyedSound(uVar6);
+          Glass_GetInitialPieceAxis(uVar6,&local_60);
+          ByteToDir((&DAT_82c7ba69)[iVar4],&local_78);
+          fVar2 = ((float)(byte)(&DAT_82c7ba6a)[iVar4] - 31.5) * 8.126985;
+          fVar3 = ((float)(byte)(&DAT_82c7ba6b)[iVar4] - 31.5) * 8.126985;
+          local_88 = local_54 * fVar3 + local_60 * fVar2 + local_98;
+          local_84 = local_50 * fVar3 + local_5c * fVar2 + local_94;
+          local_80 = local_4c * fVar3 + local_58 * fVar2 + local_90;
+        }
+        if ((uVar5 & 0xffffffff) != 0) {
+          CG_Glass_PlaySoundAtPos(&local_98,uVar5);
+        }
+        Glass_DestroyInitialPiece(uVar6,&local_88,&local_78,param_2);
+      }
+      (&DAT_82c7b468)[uVar6] = *pbVar7;
+    }
+  }
+  return;
 }
 
 
@@ -198,7 +290,6 @@ undefined1 CG_Glass_GetPieceState(uint param_1)
 
 {
   if (0x5ff < param_1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82026de8,0x2a,0,0xffffffff82026e38,param_1,0x600);
   }
   return (&DAT_82c7b468)[param_1];
@@ -214,7 +305,6 @@ byte CG_Glass_IsPieceSolid(uint param_1)
   
   CG_Glass_BeginRead();
   if (0x5ff < param_1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82026de8,0x2a,0,0xffffffff82026e38,param_1,0x600);
   }
   bVar1 = (&DAT_82c7b468)[param_1];
@@ -225,11 +315,54 @@ byte CG_Glass_IsPieceSolid(uint param_1)
 
 // 08238F620  CG_Glass_MeleeEvent  (cgame/cg_glass.cpp:307)
 
-void CG_Glass_MeleeEvent(void)
+void CG_Glass_MeleeEvent(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int iVar1;
+  undefined8 uVar2;
+  char cVar4;
+  int iVar3;
+  double dVar5;
+  float local_60;
+  float local_5c;
+  float local_58;
+  float local_50;
+  float local_4c;
+  float local_48;
+  float local_40;
+  float local_3c;
+  float local_38;
+  
+  uVar2 = FUN_82a8cfd8();
+  if (0x7ff < (param_2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff82004420,0x6d2,0,0xffffffff8200107c,param_2,0x800);
+  }
+  iVar1 = (int)(param_2 * 0x188);
+  if ((&DAT_82c9b41f)[iVar1] != '\0') {
+    CG_CalcEyePoint(uVar2,param_2,&local_60);
+    cVar4 = CG_GetViewDirection(uVar2,param_2,&local_50,0,0);
+    if (cVar4 != '\0') {
+      if ((*(uint *)((int)&DAT_82c9b450 + iVar1) & 1) == 0) {
+        MyAssertHandler(0xffffffff82026de8,0x147,0,0xffffffff82000bdc,0xffffffff82027198);
+      }
+      iVar3 = BG_IsCharacterEntity(param_2 * 0x188 + -0x7d364c60);
+      if (iVar3 == 0) {
+        MyAssertHandler(0xffffffff82026de8,0x148,0,0xffffffff82000bdc,0xffffffff82027168);
+      }
+      local_60 = -(local_50 * 10.0 - local_60);
+      local_5c = -(local_4c * 10.0 - local_5c);
+      local_58 = -(local_48 * 10.0 - local_58);
+      iVar3 = CG_GetLocalClientGlobals(uVar2);
+      dVar5 = (double)BG_GetMeleeRange(*(undefined4 *)(iVar3 + 0x16e60),
+                                       *(undefined4 *)(&DAT_82c9b41c + iVar1),
+                                       *(int *)(&DAT_82c9b420 + iVar1) != 0);
+      local_40 = (float)((double)local_50 * dVar5 + (double)local_60);
+      local_3c = (float)((double)local_4c * dVar5 + (double)local_5c);
+      local_38 = (float)((double)local_48 * dVar5 + (double)local_58);
+      Glass_TraceLine(0xffffffff837a877c,&local_60,&local_40,iVar3 + 0x217a4);
+    }
+  }
+  return;
 }
 
 
@@ -274,7 +407,6 @@ void CG_Glass_ReadPieceChange(undefined8 param_1,ulonglong param_2)
   
   piVar3 = (int *)FUN_82a8cfcc();
   if (0x5ff < (param_2 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82026de8,0x31,0,0xffffffff82026e90,param_2,0x600);
   }
   lVar5 = (param_2 & 0x3fffffff) * 4;
@@ -285,18 +417,17 @@ void CG_Glass_ReadPieceChange(undefined8 param_1,ulonglong param_2)
   *pcVar7 = cVar4;
   if (*piVar3 != 0) {
     uVar2 = va(0xffffffff82026fd0,param_2);
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82026de8,0x178,0,0xffffffff82000fd4,0xffffffff82027024,uVar2);
   }
   if (*pcVar7 == '\x02') {
     CG_Glass_ReadImpactInfo(piVar3,lVar6);
-    if (*piVar3 != 0) {
-      uVar2 = va(0xffffffff82026f80,param_2);
-                    /* WARNING: Subroutine does not return */
-      MyAssertHandler(0xffffffff82026de8,0x17d,0,0xffffffff82000fd4,0xffffffff82027024,uVar2);
+    if (*piVar3 == 0) {
+      return;
     }
+    uVar2 = va(0xffffffff82026f80,param_2);
+    MyAssertHandler(0xffffffff82026de8,0x17d,0,0xffffffff82000fd4,0xffffffff82027024,uVar2);
   }
-  else if (*piVar3 != 0) {
+  if (*piVar3 != 0) {
     *(undefined4 *)pcVar7 = uVar1;
   }
   return;
@@ -308,11 +439,16 @@ void CG_Glass_ReadPieceChange(undefined8 param_1,ulonglong param_2)
 undefined1 MSG_GetByte(int param_1,uint param_2)
 
 {
-  if (*(uint *)(param_1 + 0xc) <= param_2) {
-                    /* WARNING: Subroutine does not return */
-    MyAssertHandler(0xffffffff82026d48,0x17a,0,0xffffffff82026d9c,param_2);
+  undefined1 uVar1;
+  
+  if (param_2 < *(uint *)(param_1 + 0xc)) {
+    uVar1 = *(undefined1 *)(*(int *)(param_1 + 8) + param_2);
   }
-  return *(undefined1 *)(*(int *)(param_1 + 8) + param_2);
+  else {
+    MyAssertHandler(0xffffffff82026d48,0x17a,0,0xffffffff82026d9c,param_2);
+    uVar1 = *(undefined1 *)(*(int *)(param_1 + 8) + param_2);
+  }
+  return uVar1;
 }
 
 
@@ -321,59 +457,54 @@ undefined1 MSG_GetByte(int param_1,uint param_2)
 void CG_Glass_ReadChanges(void)
 
 {
-  int *piVar3;
+  int *piVar4;
   longlong lVar1;
   undefined8 uVar2;
-  int iVar4;
+  undefined8 uVar3;
+  int iVar5;
   
-  piVar3 = (int *)FUN_82a8cfc8();
-  if (piVar3 == (int *)0x0) {
-                    /* WARNING: Subroutine does not return */
+  piVar4 = (int *)FUN_82a8cfc8();
+  if (piVar4 == (int *)0x0) {
     MyAssertHandler(0xffffffff82026de8,0x18e,0,0xffffffff82000bdc,0xffffffff82027164);
   }
-  if (*piVar3 == 0) {
-    lVar1 = MSG_ReadBit(piVar3);
-    if (*piVar3 != 0) {
-                    /* WARNING: Subroutine does not return */
+  if (*piVar4 == 0) {
+    lVar1 = MSG_ReadBit(piVar4);
+    if (*piVar4 != 0) {
       MyAssertHandler(0xffffffff82026de8,0x197,0,0xffffffff82000fd4,0xffffffff82027024,
                       0xffffffff8202712c);
     }
-    if ((int)lVar1 != (int)lVar1 + -1 + (uint)(lVar1 == 0)) {
-      lVar1 = MSG_ReadBit(piVar3);
-      if (*piVar3 != 0) {
-                    /* WARNING: Subroutine does not return */
+    if (lVar1 != 0) {
+      lVar1 = MSG_ReadBit(piVar4);
+      if (*piVar4 != 0) {
         MyAssertHandler(0xffffffff82026de8,0x19d,0,0xffffffff82000fd4,0xffffffff82027024,
                         0xffffffff820270f4);
       }
       if ((int)lVar1 == (int)lVar1 + -1 + (uint)(lVar1 == 0)) {
-        iVar4 = MSG_ReadBits(piVar3,0xb);
-        if (*piVar3 != 0) {
-                    /* WARNING: Subroutine does not return */
+        iVar5 = MSG_ReadBits(piVar4,0xb);
+        if (*piVar4 != 0) {
           MyAssertHandler(0xffffffff82026de8,0x1b3,0,0xffffffff82000fd4,0xffffffff82027024,
                           0xffffffff82027040);
         }
         lVar1 = 0;
-        if (0 < iVar4) {
+        if (0 < iVar5) {
           do {
-            CG_Glass_ReadPieceChange(piVar3,lVar1);
+            CG_Glass_ReadPieceChange(piVar4,lVar1);
             lVar1 = lVar1 + 1;
-          } while ((int)lVar1 < iVar4);
+          } while ((int)lVar1 < iVar5);
         }
       }
       else {
         while( true ) {
-          uVar2 = MSG_ReadBits(piVar3,0xb);
-          if (*piVar3 != 0) {
-            uVar2 = va(0xffffffff82027080,uVar2);
-                    /* WARNING: Subroutine does not return */
-            MyAssertHandler(0xffffffff82026de8,0x1a5,0,0xffffffff82000fd4,0xffffffff82027024,uVar2);
+          uVar2 = MSG_ReadBits(piVar4,0xb);
+          if (*piVar4 != 0) {
+            uVar3 = va(0xffffffff82027080,uVar2);
+            MyAssertHandler(0xffffffff82026de8,0x1a5,0,0xffffffff82000fd4,0xffffffff82027024,uVar3);
           }
           if (0x600 < (int)uVar2) {
-                    /* WARNING: Subroutine does not return */
             MyAssertHandler(0xffffffff82026de8,0x1a6,0,0xffffffff820270dc,0xffffffff820270c4,uVar2);
           }
           if ((int)uVar2 == 0x600) break;
-          CG_Glass_ReadPieceChange(piVar3,uVar2);
+          CG_Glass_ReadPieceChange(piVar4,uVar2);
         }
       }
     }
@@ -408,11 +539,59 @@ ulonglong MSG_ReadBit(undefined4 *param_1)
 
 // 08238F7D8  CG_Glass_ApplyChanges  (cgame/cg_glass.cpp:446)
 
+/* WARNING: Removing unreachable block (ram,0x8238f864) */
+/* WARNING: Removing unreachable block (ram,0x8238f8f4) */
+
 void CG_Glass_ApplyChanges(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  undefined8 uVar1;
+  int iVar2;
+  byte *pbVar3;
+  uint uVar4;
+  double dVar5;
+  int local_50;
+  float local_4c;
+  int local_48;
+  
+  uVar1 = FUN_82a8cfd0();
+  if ((DAT_82c7d270 != '\0') && (iVar2 = CL_GetFirstActiveLocalClient(), (int)uVar1 == iVar2)) {
+    DAT_82c7d268 = 0;
+    CG_Glass_Enter();
+    local_48 = CG_GetLocalClientGlobals(uVar1);
+    local_48 = local_48 + 0x217a4;
+    local_50 = 0;
+    uVar4 = 0;
+    local_4c = 0.0;
+    pbVar3 = &DAT_82c7ba68;
+    do {
+      if (((byte)(&DAT_82c7b468)[uVar4] < *pbVar3) && (*pbVar3 == 2)) {
+        local_50 = local_50 + 1;
+        dVar5 = (double)Glass_GetInitialPieceAreaX2(uVar4);
+        local_4c = (float)(dVar5 + (double)local_4c);
+      }
+      uVar4 = uVar4 + 1;
+      pbVar3 = pbVar3 + 4;
+    } while (uVar4 < 0x600);
+    uVar4 = 0;
+    pbVar3 = &DAT_82c7ba68;
+    do {
+      if ((byte)(&DAT_82c7b468)[uVar4] < *pbVar3) {
+        CG_Glass_ApplyChangesToPiece(uVar4,&local_50);
+      }
+      uVar4 = uVar4 + 1;
+      pbVar3 = pbVar3 + 4;
+    } while (uVar4 < 0x600);
+    memset(&DAT_82c7ba68,0,0x1800);
+    DAT_82c7d26c = 1;
+    Sys_EnterCriticalSection(0x2a);
+    if (DAT_82c7d271 == '\0') {
+      MyAssertHandler(0xffffffff82026de8,0x4f,0,0xffffffff82000bdc,0xffffffff82026f38);
+    }
+    DAT_82c7d271 = '\0';
+    Sys_LeaveCriticalSection(0x2a);
+  }
+  return;
 }
 
 

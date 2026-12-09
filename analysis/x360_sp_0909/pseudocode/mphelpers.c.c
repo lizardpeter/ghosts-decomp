@@ -2,10 +2,42 @@
 
 // 0829FA2E8  XMarketplaceGetDownloadStatus  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/mphelpers.c:48)
 
-void XMarketplaceGetDownloadStatus(void)
+undefined8 XMarketplaceGetDownloadStatus(undefined8 param_1,undefined8 param_2,int *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  undefined8 uVar1;
+  int iVar2;
+  int local_290;
+  int local_28c;
+  int local_288 [2];
+  undefined4 local_280;
+  undefined1 auStack_27c [44];
+  undefined8 local_250;
+  
+  uVar1 = FUN_82a8cfd8();
+  local_280 = 0;
+  memset(auStack_27c,0,0x24c);
+  local_288[0] = 0;
+  local_290 = 0;
+  local_28c = 0;
+  local_250 = param_2;
+  iVar2 = XamBackgroundDownloadItemGetStatus(uVar1,&local_280,0,1,local_288,&local_290,&local_28c);
+  if ((local_288[0] == 0) && (local_290 == 0)) {
+    if (local_28c != 0) {
+      *param_3 = iVar2;
+      return 0;
+    }
+    iVar2 = 0x490;
+  }
+  else {
+    iVar2 = XamBackgroundDownloadItemGetHistoryStatus(uVar1,&local_280,1);
+    *param_3 = iVar2;
+    if (iVar2 == 0x70) {
+      return 0;
+    }
+    iVar2 = 0x3e5;
+  }
+  *param_3 = iVar2;
+  return 0;
 }
 

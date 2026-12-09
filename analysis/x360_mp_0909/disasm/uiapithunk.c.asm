@@ -94,10 +94,48 @@
 ; 082BDA210  XShowMarketplaceUI  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/uiapithunk.c:196)
   082BDA210  7D8802A6             mfspr r12,LR
   082BDA214  480A4315             bl 0x82c7e528
+  082BDA218  9421FF80             stwu r1,-0x80(r1)
+  082BDA21C  7C7F1B78             or r31,r3,r3
+  082BDA220  7C9E2378             or r30,r4,r4
+  082BDA224  7CBD2B78             or r29,r5,r5
+  082BDA228  7CDC3378             or r28,r6,r6
+  082BDA22C  7DAD6B78             or r13,r13,r13
+  082BDA230  39000000             li r8,0x0
+  082BDA234  7F87E378             or r7,r28,r28
+  082BDA238  38C0FFFF             li r6,-0x1
+  082BDA23C  7FA5EB78             or r5,r29,r29
+  082BDA240  7FC4F378             or r4,r30,r30
+  082BDA244  7FE3FB78             or r3,r31,r31
+  082BDA248  480DF465             bl 0x82cb96ac
+  082BDA24C  7C7F1B78             or r31,r3,r3
+  082BDA250  7DCE7378             or r14,r14,r14
+  082BDA254  7FE3FB78             or r3,r31,r31
+  082BDA258  38210080             addi r1,r1,0x80
+  082BDA25C  480A431C             b 0x82c7e578
 
 ; 082BDA260  XShowDeviceSelectorUI  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/uiapithunk.c:246)
   082BDA260  7D8802A6             mfspr r12,LR
   082BDA264  480A42BD             bl 0x82c7e520
+  082BDA268  9421FF70             stwu r1,-0x90(r1)
+  082BDA26C  7C7F1B78             or r31,r3,r3
+  082BDA270  7C9E2378             or r30,r4,r4
+  082BDA274  7CBD2B78             or r29,r5,r5
+  082BDA278  7CDC3378             or r28,r6,r6
+  082BDA27C  7CFB3B78             or r27,r7,r7
+  082BDA280  7D1A4378             or r26,r8,r8
+  082BDA284  7DAD6B78             or r13,r13,r13
+  082BDA288  7F48D378             or r8,r26,r26
+  082BDA28C  7F67DB78             or r7,r27,r27
+  082BDA290  7F86E378             or r6,r28,r28
+  082BDA294  7FA5EB78             or r5,r29,r29
+  082BDA298  7FC4F378             or r4,r30,r30
+  082BDA29C  7FE3FB78             or r3,r31,r31
+  082BDA2A0  480DF41D             bl 0x82cb96bc
+  082BDA2A4  7C7F1B78             or r31,r3,r3
+  082BDA2A8  7DCE7378             or r14,r14,r14
+  082BDA2AC  7FE3FB78             or r3,r31,r31
+  082BDA2B0  38210090             addi r1,r1,0x90
+  082BDA2B4  480A42BC             b 0x82c7e570
 
 ; 082BDA2B8  XShowMessageBoxUI  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/uiapithunk.c:271)
   082BDA2B8  7D8802A6             mfspr r12,LR

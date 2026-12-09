@@ -3,6 +3,67 @@
 ; 0829852C0  Stream_Thread  (xenon/xenon_stream.cpp:22)
   0829852C0  7D8802A6             mfspr r12,LR
   0829852C4  482F9261             bl 0x82c7e524
+  0829852C8  9421FF80             stwu r1,-0x80(r1)
+  0829852CC  3D608221             lis r11,-0x7ddf
+  0829852D0  7C671B78             or r7,r3,r3
+  0829852D4  2B030009             cmplwi cr6,r3,0x9
+  0829852D8  3B8B5A28             addi r28,r11,0x5a28
+  0829852DC  419A0020             beq cr6,0x829852fc
+  0829852E0  3D608221             lis r11,-0x7ddf
+  0829852E4  7F83E378             or r3,r28,r28
+  0829852E8  38CB59F4             addi r6,r11,0x59f4
+  0829852EC  39000009             li r8,0x9
+  0829852F0  38A00000             li r5,0x0
+  0829852F4  38800019             li r4,0x19
+  0829852F8  4BF68869             bl 0x828edb60
+LAB_829852fc:
+  0829852FC  4BFFEC2D             bl 0x82983f28
+  082985300  483014C9             bl 0x82c867c8
+  082985304  38600002             li r3,0x2
+  082985308  4BE0BC91             bl 0x82790f98
+  08298530C  482FFC95             bl 0x82c84fa0
+  082985310  2F030000             cmpwi cr6,r3,0x0
+  082985314  419A0020             beq cr6,0x82985334
+LAB_82985318:
+  082985318  38600001             li r3,0x1
+  08298531C  4BFB5C95             bl 0x8293afb0
+  082985320  38600002             li r3,0x2
+  082985324  4BE0BC75             bl 0x82790f98
+  082985328  482FFC79             bl 0x82c84fa0
+  08298532C  2F030000             cmpwi cr6,r3,0x0
+  082985330  409AFFE8             bne cr6,0x82985318
+LAB_82985334:
+  082985334  38600001             li r3,0x1
+  082985338  4BC7CBC9             bl 0x82601f00
+  08298533C  3D608221             lis r11,-0x7ddf
+  082985340  3D408221             lis r10,-0x7ddf
+  082985344  3B60FFFF             li r27,-0x1
+  082985348  3BCB59DC             addi r30,r11,0x59dc
+  08298534C  3BAA5998             addi r29,r10,0x5998
+LAB_82985350:
+  082985350  4BE0C3C9             bl 0x82791718
+  082985354  7C7F1B78             or r31,r3,r3
+  082985358  2B03000E             cmplwi cr6,r3,0xe
+  08298535C  41980020             blt cr6,0x8298537c
+  082985360  7FA6EB78             or r6,r29,r29
+  082985364  7F83E378             or r3,r28,r28
+  082985368  3900000E             li r8,0xe
+  08298536C  7FE7FB78             or r7,r31,r31
+  082985370  38A00000             li r5,0x0
+  082985374  3880002A             li r4,0x2a
+  082985378  4BF687E9             bl 0x828edb60
+LAB_8298537c:
+  08298537C  7FC4F378             or r4,r30,r30
+  082985380  7F63DB78             or r3,r27,r27
+  082985384  4BE0A5BD             bl 0x8278f940
+  082985388  3860000A             li r3,0xa
+  08298538C  4BFC1B25             bl 0x82946eb0
+  082985390  7FE3FB78             or r3,r31,r31
+  082985394  4BEFE5A5             bl 0x82883938
+  082985398  3860000A             li r3,0xa
+  08298539C  4BFC1B7D             bl 0x82946f18
+  0829853A0  4BE0A5A9             bl 0x8278f948
+  0829853A4  4BFFFFAC             b 0x82985350
 
 ; 0829853A8  Stream_Init  (xenon/xenon_stream.cpp:54)
   0829853A8  7D8802A6             mfspr r12,LR

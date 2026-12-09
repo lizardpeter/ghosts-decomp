@@ -2,61 +2,248 @@
 
 // 0824194C8  GetCategory  (LUI/LUI_Store_Functions.cpp:41)
 
-void GetCategory(void)
+ulonglong GetCategory(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined8 uVar1;
+  int iVar3;
+  ulonglong uVar2;
+  
+  uVar1 = FUN_82c7e52c();
+  iVar3 = hksi_lua_isnumber();
+  if (iVar3 == 0) {
+    luaL_error(uVar1,0xffffffff8202fe4c,param_3,param_2);
+  }
+  uVar2 = hksi_lua_tointeger(uVar1,param_2);
+  if (2 < (uVar2 & 0xffffffff)) {
+    luaL_error(uVar1,0xffffffff8202fe28,3);
+  }
+  return uVar2;
 }
 
 
 // 082419540  GetItemIndex  (LUI/LUI_Store_Functions.cpp:49)
 
-void GetItemIndex(void)
+undefined8 GetItemIndex(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  undefined8 uVar1;
+  undefined8 uVar2;
+  int iVar4;
+  undefined8 uVar3;
+  
+  uVar1 = FUN_82c7e524();
+  uVar2 = CL_GetFirstActiveControllerIndex();
+  iVar4 = hksi_lua_isnumber(uVar1,param_2);
+  if (iVar4 == 0) {
+    luaL_error(uVar1,0xffffffff8202fea0,param_4,param_2);
+  }
+  uVar3 = hksi_lua_tointeger(uVar1,param_2);
+  uVar2 = InGameStore_GetNumItemsByCategory(uVar2,param_3);
+  if ((int)uVar2 <= (int)uVar3) {
+    luaL_error(uVar1,0xffffffff8202fe80,uVar2);
+  }
+  return uVar3;
 }
 
 
 // 0824195D8  LUI_LuaCall_Store_GetCategoryInfo  (LUI/LUI_Store_Functions.cpp:74)
 
-void LUI_LuaCall_Store_GetCategoryInfo(void)
+undefined8 LUI_LuaCall_Store_GetCategoryInfo(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  char cVar1;
+  char cVar2;
+  int iVar4;
+  undefined8 uVar3;
+  int iVar5;
+  uint uVar6;
+  double dVar7;
+  
+  iVar4 = FUN_82c7e52c();
+  if ((*(int *)(iVar4 + 0x24) - *(int *)(iVar4 + 0x28) & 0xfffffff8U) != 8) {
+    luaL_error(iVar4,0xffffffff8202fee4);
+  }
+  uVar3 = CL_GetFirstActiveControllerIndex();
+  if ((*(uint *)(iVar4 + 0x24) <= *(uint *)(iVar4 + 0x28)) ||
+     (iVar5 = hks_obj_isnumber(iVar4), iVar5 == 0)) {
+    luaL_error(iVar4,0xffffffff8202fe4c,0xffffffff8202fdc8,1);
+  }
+  if (*(uint *)(iVar4 + 0x28) < *(uint *)(iVar4 + 0x24)) {
+    dVar7 = (double)hks_obj_tonumber(iVar4);
+    uVar6 = (uint)dVar7;
+    if (2 < uVar6) {
+      luaL_error(iVar4,0xffffffff8202fe28,3);
+    }
+  }
+  else {
+    uVar6 = 0;
+  }
+  iVar5 = InGameStore_GetNumItemsByCategory(uVar3,uVar6);
+  cVar1 = (&DAT_8202fdf0)[uVar6 * 2];
+  cVar2 = (&DAT_8202fdf1)[uVar6 * 2];
+  if (iVar5 < 1) {
+    uVar3 = 0;
+  }
+  else {
+    lua_createtable(iVar4,0,0);
+    if (cVar1 != '\0') {
+      LUI_SetTableBool(0xffffffff8202fedc,1,iVar4);
+    }
+    if (cVar2 != '\0') {
+      LUI_SetTableBool(0xffffffff8202fed4,1,iVar4);
+    }
+    uVar3 = 1;
+  }
+  return uVar3;
 }
 
 
 // 082419730  LUI_LuaCall_Store_GetNumItemsInCategory  (LUI/LUI_Store_Functions.cpp:109)
 
-void LUI_LuaCall_Store_GetNumItemsInCategory(void)
+undefined8 LUI_LuaCall_Store_GetNumItemsInCategory(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  float *pfVar1;
+  int iVar3;
+  undefined8 uVar2;
+  int iVar4;
+  uint uVar5;
+  double dVar6;
+  
+  iVar3 = FUN_82c7e52c();
+  if ((*(int *)(iVar3 + 0x24) - *(int *)(iVar3 + 0x28) & 0xfffffff8U) != 8) {
+    luaL_error(iVar3,0xffffffff8202ff28);
+  }
+  uVar2 = CL_GetFirstActiveControllerIndex();
+  if ((*(uint *)(iVar3 + 0x24) <= *(uint *)(iVar3 + 0x28)) ||
+     (iVar4 = hks_obj_isnumber(iVar3), iVar4 == 0)) {
+    luaL_error(iVar3,0xffffffff8202fe4c,0xffffffff8202fdd8,1);
+  }
+  if (*(uint *)(iVar3 + 0x28) < *(uint *)(iVar3 + 0x24)) {
+    dVar6 = (double)hks_obj_tonumber(iVar3);
+    uVar5 = (uint)dVar6;
+    if (2 < uVar5) {
+      luaL_error(iVar3,0xffffffff8202fe28,3);
+    }
+  }
+  else {
+    uVar5 = 0;
+  }
+  iVar4 = InGameStore_GetNumItemsByCategory(uVar2,uVar5);
+  pfVar1 = *(float **)(iVar3 + 0x24);
+  *pfVar1 = (float)(longlong)iVar4;
+  pfVar1[1] = 4.2039e-45;
+  *(float **)(iVar3 + 0x24) = pfVar1 + 2;
+  return 1;
 }
 
 
 // 082419838  LUI_LuaCall_Store_GetItemInfoByCategory  (LUI/LUI_Store_Functions.cpp:136)
 
-void LUI_LuaCall_Store_GetItemInfoByCategory(void)
+undefined8 LUI_LuaCall_Store_GetItemInfoByCategory(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  int iVar4;
+  undefined8 uVar1;
+  int iVar5;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  uint uVar6;
+  double dVar7;
+  
+  iVar4 = FUN_82c7e520();
+  if ((*(int *)(iVar4 + 0x24) - *(int *)(iVar4 + 0x28) & 0xfffffff8U) != 0x10) {
+    luaL_error(iVar4,0xffffffff8202ffa8);
+  }
+  uVar1 = CL_GetFirstActiveControllerIndex();
+  if ((*(uint *)(iVar4 + 0x24) <= *(uint *)(iVar4 + 0x28)) ||
+     (iVar5 = hks_obj_isnumber(iVar4), iVar5 == 0)) {
+    luaL_error(iVar4,0xffffffff8202fe4c,0xffffffff8202fdb0,1);
+  }
+  if (*(uint *)(iVar4 + 0x28) < *(uint *)(iVar4 + 0x24)) {
+    dVar7 = (double)hks_obj_tonumber(iVar4);
+    uVar6 = (uint)dVar7;
+    if (2 < uVar6) {
+      luaL_error(iVar4,0xffffffff8202fe28,3);
+    }
+  }
+  else {
+    uVar6 = 0;
+  }
+  uVar2 = GetItemIndex(iVar4,2,uVar6,0xffffffff8202fdb0);
+  uVar3 = Material_RegisterHandle(0xffffffff8202ff94,3);
+  uVar1 = InGameStore_GetOfferIDByIndex(uVar1,uVar6,uVar2);
+  lua_createtable(iVar4,0,0);
+  uVar1 = va(0xffffffff8202ff8c,uVar1);
+  LUI_SetTableString(0xffffffff8202ff88,uVar1,iVar4);
+  LUI_SetTableMaterial(0xffffffff8202ff80,uVar3,iVar4);
+  if (uVar6 == (uint)uVar2) {
+    LUI_SetTableBool(0xffffffff8202ff78,1,iVar4);
+  }
+  if (5 - (uint)uVar2 == uVar6) {
+    LUI_SetTableBool(0xffffffff8202ff70,1,iVar4);
+  }
+  return 1;
 }
 
 
 // 0824199E0  LUI_LuaCall_Store_GetCompleteItemInfoById  (LUI/LUI_Store_Functions.cpp:174)
 
-void LUI_LuaCall_Store_GetCompleteItemInfoById(void)
+undefined8 LUI_LuaCall_Store_GetCompleteItemInfoById(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int iVar5;
+  undefined8 uVar1;
+  int iVar6;
+  undefined8 uVar2;
+  LPCWSTR pWVar7;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  uint uVar8;
+  double dVar9;
+  CHAR aCStack_8a0 [128];
+  CHAR aCStack_820 [2080];
+  
+  iVar5 = FUN_82c7e524();
+  if ((*(int *)(iVar5 + 0x24) - *(int *)(iVar5 + 0x28) & 0xfffffff8U) != 0x10) {
+    luaL_error(iVar5,0xffffffff82030020);
+  }
+  uVar1 = CL_GetFirstActiveControllerIndex();
+  if ((*(uint *)(iVar5 + 0x24) <= *(uint *)(iVar5 + 0x28)) ||
+     (iVar6 = hks_obj_isnumber(iVar5), iVar6 == 0)) {
+    luaL_error(iVar5,0xffffffff8202fe4c,0xffffffff8202fd98,1);
+  }
+  if (*(uint *)(iVar5 + 0x28) < *(uint *)(iVar5 + 0x24)) {
+    dVar9 = (double)hks_obj_tonumber(iVar5);
+    uVar8 = (uint)dVar9;
+    if (2 < uVar8) {
+      luaL_error(iVar5,0xffffffff8202fe28,3);
+    }
+  }
+  else {
+    uVar8 = 0;
+  }
+  uVar2 = GetItemIndex(iVar5,2,uVar8,0xffffffff8202fd98);
+  pWVar7 = (LPCWSTR)InGameStore_GetTitleByIndex(uVar1,uVar8,uVar2);
+  WideCharToMultiByte(0xfde9,0,pWVar7,-1,aCStack_8a0,0x80,(LPCSTR)0x0,(LPBOOL)0x0);
+  pWVar7 = (LPCWSTR)InGameStore_GetSellTextByIndex(uVar1,uVar8,uVar2);
+  WideCharToMultiByte(0xfde9,0,pWVar7,-1,aCStack_820,0x7ec,(LPCSTR)0x0,(LPBOOL)0x0);
+  uVar3 = Material_RegisterHandle(0xffffffff8202ff94,3);
+  uVar4 = InGameStore_GetCostByIndex(uVar1,uVar8,uVar2);
+  uVar1 = 600;
+  if ((int)uVar2 != 3) {
+    uVar1 = uVar4;
+  }
+  lua_createtable(iVar5,0,0);
+  LUI_SetTableString(0xffffffff82030018,aCStack_8a0,iVar5);
+  LUI_SetTableString(0xffffffff82030010,aCStack_820,iVar5);
+  LUI_SetTableMaterial(0xffffffff82030008,uVar3,iVar5);
+  LUI_SetTableInt(0xffffffff82030000,uVar4,iVar5);
+  if ((int)uVar1 < (int)uVar4) {
+    LUI_SetTableInt(0xffffffff8202fff8,uVar1,iVar5);
+  }
+  return 1;
 }
 
 
@@ -75,11 +262,44 @@ void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)
 
 // 082419BF0  LUI_LuaCall_Store_IsItemPurchasedById  (LUI/LUI_Store_Functions.cpp:219)
 
-void LUI_LuaCall_Store_IsItemPurchasedById(void)
+undefined8 LUI_LuaCall_Store_IsItemPurchasedById(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  uint *puVar1;
+  int iVar4;
+  int iVar5;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  char cVar6;
+  uint uVar7;
+  double dVar8;
+  
+  iVar4 = FUN_82c7e52c();
+  if ((*(int *)(iVar4 + 0x24) - *(int *)(iVar4 + 0x28) & 0xfffffff8U) != 0x10) {
+    luaL_error(iVar4,0xffffffff82030078);
+  }
+  if ((*(uint *)(iVar4 + 0x24) <= *(uint *)(iVar4 + 0x28)) ||
+     (iVar5 = hks_obj_isnumber(iVar4), iVar5 == 0)) {
+    luaL_error(iVar4,0xffffffff8202fe4c,0xffffffff8202fd84,1);
+  }
+  if (*(uint *)(iVar4 + 0x28) < *(uint *)(iVar4 + 0x24)) {
+    dVar8 = (double)hks_obj_tonumber(iVar4);
+    uVar7 = (uint)dVar8;
+    if (2 < uVar7) {
+      luaL_error(iVar4,0xffffffff8202fe28,3);
+    }
+  }
+  else {
+    uVar7 = 0;
+  }
+  uVar2 = GetItemIndex(iVar4,2,uVar7,0xffffffff8202fd84);
+  uVar3 = CL_GetFirstActiveControllerIndex();
+  cVar6 = InGameStore_IsItemPurchasedByIndex(uVar3,uVar7,uVar2);
+  puVar1 = *(uint **)(iVar4 + 0x24);
+  puVar1[1] = 1;
+  *puVar1 = (uint)(cVar6 != '\0');
+  *(uint **)(iVar4 + 0x24) = puVar1 + 2;
+  return 1;
 }
 
 

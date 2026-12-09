@@ -1,31 +1,33 @@
-2026-12-07 19:09:54 INFO  PrepAnalysis.java> JVM max heap: 13312 MB, processors: 4  
-2026-12-07 19:09:54 INFO  PrepAnalysis.java> option: PowerPC Constant Reference Analyzer.Require pointer param data type = false  
-2026-12-07 19:09:54 INFO  PrepAnalysis.java> option: PowerPC Constant Reference Analyzer.Stored Value Pointer analysis = true  
-2026-12-07 19:09:54 INFO  PrepAnalysis.java> option: PowerPC Constant Reference Analyzer.Restrict Address to same 256M page = false  
-2026-12-07 19:09:54 INFO  PrepAnalysis.java> option: Stack.Max Threads = 2  
-2026-12-07 19:09:54 INFO  PrepAnalysis.java> option: PowerPC Constant Reference Analyzer.Propagate r30 register value = false  
-2026-12-07 19:09:54 INFO  PrepAnalysis.java> option: PowerPC Constant Reference Analyzer.Switch Table Recovery = true  
-2026-12-07 19:09:54 INFO  PrepAnalysis.java> option: PowerPC Constant Reference Analyzer.Trust values read from writable memory = true  
-2026-12-07 19:09:54 INFO  PrepAnalysis.java> option: PowerPC Constant Reference Analyzer.Mark dual instruction references = false  
-2026-12-07 19:09:54 INFO  PrepAnalysis.java> option: Stack.Create Local Variables = true  
-2026-12-07 19:09:54 INFO  PrepAnalysis.java> option: PowerPC Constant Reference Analyzer.Speculative reference max = 256  
-2026-12-07 19:09:54 INFO  PrepAnalysis.java> option: Decompiler Switch Analysis.Analysis Decompiler Timeout (sec) = 60  
-2026-12-07 19:09:54 INFO  PrepAnalysis.java> option: PowerPC Constant Reference Analyzer.Create Data from pointer = false  
-2026-12-07 19:09:54 INFO  PrepAnalysis.java> option: Stack = true  
-2026-12-07 19:09:54 INFO  PrepAnalysis.java> option: PowerPC Constant Reference Analyzer = true  
-2026-12-07 19:09:54 INFO  PrepAnalysis.java> option: PowerPC Constant Reference Analyzer.Propagate r2 register value = false  
-2026-12-07 19:09:54 INFO  PrepAnalysis.java> option: PowerPC Constant Reference Analyzer.Max Threads = 2  
-2026-12-07 19:09:54 INFO  PrepAnalysis.java> set PowerPC Constant Reference Analyzer.Max Threads = 1  
-2026-12-07 19:09:54 INFO  PrepAnalysis.java> option: Decompiler Switch Analysis = true  
-2026-12-07 19:09:54 INFO  PrepAnalysis.java> option: PowerPC Constant Reference Analyzer.Min absolute reference = 4  
-2026-12-07 19:09:54 INFO  PrepAnalysis.java> option: PowerPC Constant Reference Analyzer.Function parameter/return Pointer analysis = true  
-2026-12-07 19:09:54 INFO  PrepAnalysis.java> option: PowerPC Constant Reference Analyzer.Speculative reference min = 1024  
-2026-12-07 19:09:54 INFO  PrepAnalysis.java> option: Stack.Create Param Variables = false  
-2026-12-07 19:57:57 INFO  SeedFunctions.java> seeded 36070 PDB functions: 19083 created, 16983 already present, 36066 named, 4 failed  
-2026-12-07 19:59:24 INFO  ExportAll.java> exported 5000 functions  
-2026-12-07 19:59:25 INFO  ExportAll.java> exported 10000 functions  
-2026-12-07 19:59:27 INFO  ExportAll.java> exported 15000 functions  
-2026-12-07 19:59:28 INFO  ExportAll.java> exported 20000 functions  
-2026-12-07 19:59:29 INFO  ExportAll.java> exported 25000 functions  
-2026-12-07 19:59:31 INFO  ExportAll.java> exported 30000 functions  
-2026-12-07 19:59:31 INFO  ExportAll.java> functions: 33127  
+2026-12-09 19:25:43 INFO  PrepAnalysis.java> JVM max heap: 13312 MB, processors: 4  
+2026-12-09 19:25:43 INFO  PrepAnalysis.java> disabled analyzer: Non-Returning Functions - Discovered  
+2026-12-09 19:25:43 INFO  PrepAnalysis.java> option: PowerPC Constant Reference Analyzer.Require pointer param data type = false  
+2026-12-09 19:25:43 INFO  PrepAnalysis.java> option: PowerPC Constant Reference Analyzer.Stored Value Pointer analysis = true  
+2026-12-09 19:25:43 INFO  PrepAnalysis.java> option: PowerPC Constant Reference Analyzer.Restrict Address to same 256M page = false  
+2026-12-09 19:25:43 INFO  PrepAnalysis.java> option: Stack.Max Threads = 2  
+2026-12-09 19:25:43 INFO  PrepAnalysis.java> option: PowerPC Constant Reference Analyzer.Propagate r30 register value = false  
+2026-12-09 19:25:43 INFO  PrepAnalysis.java> option: PowerPC Constant Reference Analyzer.Switch Table Recovery = true  
+2026-12-09 19:25:43 INFO  PrepAnalysis.java> option: PowerPC Constant Reference Analyzer.Trust values read from writable memory = true  
+2026-12-09 19:25:43 INFO  PrepAnalysis.java> option: PowerPC Constant Reference Analyzer.Mark dual instruction references = false  
+2026-12-09 19:25:43 INFO  PrepAnalysis.java> option: Stack.Create Local Variables = true  
+2026-12-09 19:25:43 INFO  PrepAnalysis.java> option: PowerPC Constant Reference Analyzer.Speculative reference max = 256  
+2026-12-09 19:25:43 INFO  PrepAnalysis.java> option: Decompiler Switch Analysis.Analysis Decompiler Timeout (sec) = 60  
+2026-12-09 19:25:43 INFO  PrepAnalysis.java> option: PowerPC Constant Reference Analyzer.Create Data from pointer = false  
+2026-12-09 19:25:43 INFO  PrepAnalysis.java> option: Stack = true  
+2026-12-09 19:25:43 INFO  PrepAnalysis.java> option: PowerPC Constant Reference Analyzer = true  
+2026-12-09 19:25:43 INFO  PrepAnalysis.java> option: PowerPC Constant Reference Analyzer.Propagate r2 register value = false  
+2026-12-09 19:25:43 INFO  PrepAnalysis.java> option: PowerPC Constant Reference Analyzer.Max Threads = 2  
+2026-12-09 19:25:43 INFO  PrepAnalysis.java> set PowerPC Constant Reference Analyzer.Max Threads = 1  
+2026-12-09 19:25:43 INFO  PrepAnalysis.java> option: Decompiler Switch Analysis = true  
+2026-12-09 19:25:43 INFO  PrepAnalysis.java> option: PowerPC Constant Reference Analyzer.Min absolute reference = 4  
+2026-12-09 19:25:43 INFO  PrepAnalysis.java> option: PowerPC Constant Reference Analyzer.Function parameter/return Pointer analysis = true  
+2026-12-09 19:25:43 INFO  PrepAnalysis.java> option: PowerPC Constant Reference Analyzer.Speculative reference min = 1024  
+2026-12-09 19:25:43 INFO  PrepAnalysis.java> option: Stack.Create Param Variables = false  
+2026-12-09 19:41:18 INFO  SeedFunctions.java> seeded 36070 PDB functions: 15571 created, 20496 already present, 36067 named, 3 failed  
+2026-12-09 19:42:51 INFO  ExportAll.java> exported 5000 functions  
+2026-12-09 19:42:52 INFO  ExportAll.java> exported 10000 functions  
+2026-12-09 19:42:56 INFO  ExportAll.java> exported 15000 functions  
+2026-12-09 19:42:59 INFO  ExportAll.java> exported 20000 functions  
+2026-12-09 19:43:02 INFO  ExportAll.java> exported 25000 functions  
+2026-12-09 19:43:06 INFO  ExportAll.java> exported 30000 functions  
+2026-12-09 19:43:08 INFO  ExportAll.java> exported 35000 functions  
+2026-12-09 19:43:09 INFO  ExportAll.java> functions: 35421  

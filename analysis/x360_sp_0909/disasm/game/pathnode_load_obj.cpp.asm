@@ -14,3 +14,26 @@
   082ABC430  8181FFF8             lwz r12,-0x8(r1)
   082ABC434  7D8803A6             mtspr LR,r12
   082ABC438  4E800020             blr
+
+; 0825F75E8  Path_IsNegotiationLink  (game/pathnode_load_obj.cpp:200)
+  0825F75E8  A1430000             lhz r10,0x0(r3)
+  0825F75EC  39600001             li r11,0x1
+  0825F75F0  3D806802             lis r12,0x6802
+  0825F75F4  7D695030             slw r9,r11,r10
+  0825F75F8  7D286038             and r8,r9,r12
+  0825F75FC  2F080000             cmpwi cr6,r8,0x0
+  0825F7600  419A0030             beq cr6,0x825f7630
+  0825F7604  A1440000             lhz r10,0x0(r4)
+  0825F7608  7D695030             slw r9,r11,r10
+  0825F760C  5528005A             rlwinm r8,r9,0x0,0x1,0xd
+  0825F7610  55080346             rlwinm r8,r8,0x0,0xd,0x3
+  0825F7614  2F080000             cmpwi cr6,r8,0x0
+  0825F7618  419A0018             beq cr6,0x825f7630
+  0825F761C  A163000E             lhz r11,0xe(r3)
+  0825F7620  38600001             li r3,0x1
+  0825F7624  A1440008             lhz r10,0x8(r4)
+  0825F7628  7F0B5040             cmplw cr6,r11,r10
+  0825F762C  4D9A0020             beqlr cr6
+LAB_825f7630:
+  0825F7630  38600000             li r3,0x0
+  0825F7634  4E800020             blr

@@ -3,3 +3,33 @@
 ; 082C77E38  mp_2expt  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtommath-0.41/bn_mp_2expt.c:25)
   082C77E38  7D8802A6             mfspr r12,LR
   082C77E3C  480066ED             bl 0x82c7e528
+  082C77E40  9421FF80             stwu r1,-0x80(r1)
+  082C77E44  7C7E1B78             or r30,r3,r3
+  082C77E48  7C9F2378             or r31,r4,r4
+  082C77E4C  48001D5D             bl 0x82c79ba8
+  082C77E50  3960001C             li r11,0x1c
+  082C77E54  7FC3F378             or r3,r30,r30
+  082C77E58  7FBF5BD6             divw r29,r31,r11
+  082C77E5C  3B9D0001             addi r28,r29,0x1
+  082C77E60  7F84E378             or r4,r28,r28
+  082C77E64  48001B15             bl 0x82c79978
+  082C77E68  2F030000             cmpwi cr6,r3,0x0
+  082C77E6C  409A0040             bne cr6,0x82c77eac
+  082C77E70  3D609249             lis r11,-0x6db7
+  082C77E74  813E000C             lwz r9,0xc(r30)
+  082C77E78  39000001             li r8,0x1
+  082C77E7C  939E0000             stw r28,0x0(r30)
+  082C77E80  61672493             ori r7,r11,0x2493
+  082C77E84  57A6103A             rlwinm r6,r29,0x2,0x0,0x1d
+  082C77E88  7D7F3896             mulhw r11,r31,r7
+  082C77E8C  7CABFA14             add r5,r11,r31
+  082C77E90  7CAB2670             srawi r11,r5,0x4
+  082C77E94  556A0FFE             rlwinm r10,r11,0x1,0x1f,0x1f
+  082C77E98  7C8B5214             add r4,r11,r10
+  082C77E9C  1D64001C             mulli r11,r4,0x1c
+  082C77EA0  7D4BF850             subf r10,r11,r31
+  082C77EA4  7D085030             slw r8,r8,r10
+  082C77EA8  7D06492E             stwx r8,r6,r9
+LAB_82c77eac:
+  082C77EAC  38210080             addi r1,r1,0x80
+  082C77EB0  480066C8             b 0x82c7e578

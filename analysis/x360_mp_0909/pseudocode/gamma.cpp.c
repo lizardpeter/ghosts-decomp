@@ -69,43 +69,211 @@ double D3D__Gamma_Standard(double param_1,double param_2,undefined8 param_3,unde
 }
 
 
-// 082BB6B28  D3D::GammaRampCorrected  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/gamma.cpp:178)
+// 082BB69A8  D3D::GetCurrentGammaTable  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/gamma.cpp:104)
 
-void D3D__GammaRampCorrected(void)
+undefined * D3D__GetCurrentGammaTable(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  longlong lVar2;
+  undefined8 uVar3;
+  int iVar4;
+  undefined2 *puVar5;
+  int iVar6;
+  double dVar7;
+  double extraout_f1;
+  double extraout_f1_00;
+  double extraout_f1_01;
+  double extraout_f1_02;
+  double extraout_f1_03;
+  double dVar8;
+  double dVar9;
+  double dVar10;
+  int local_60;
+  float local_5c;
+  longlong local_58;
+  longlong local_50;
+  
+  lVar2 = FUN_82c7e528();
+  uVar3 = VdGetCurrentDisplayGamma(&local_60,&local_5c);
+  iVar6 = (uint)(lVar2 != 0) * 4;
+  iVar1 = (uint)(lVar2 != 0) * 0x800;
+  if ((*(int *)(&DAT_82e09538 + iVar6) != local_60) ||
+     (*(float *)(&DAT_84d9a880 + iVar6) != local_5c)) {
+    *(float *)(&DAT_84d9a880 + iVar6) = local_5c;
+    *(int *)(&DAT_82e09538 + iVar6) = local_60;
+    iVar6 = 0;
+    puVar5 = (undefined2 *)(iVar1 + -0x7b26577a);
+    dVar9 = 0.5;
+    dVar10 = 1023.0;
+    dVar8 = 0.0009775171056389809;
+    do {
+      local_58 = (longlong)iVar6;
+      dVar7 = (double)(float)((double)local_58 * dVar8);
+      if ((int)lVar2 == 0) {
+        uVar3 = D3D__Gamma_sRGB(dVar7,uVar3,1);
+        dVar7 = extraout_f1;
+      }
+      if (local_60 == 1) {
+        uVar3 = D3D__Gamma_sRGB(dVar7,uVar3,lVar2);
+        dVar7 = extraout_f1_02;
+      }
+      else if ((local_60 == 2) || (local_60 != 3)) {
+        uVar3 = D3D__Gamma_TV(uVar3,lVar2);
+        dVar7 = extraout_f1_01;
+      }
+      else {
+        uVar3 = D3D__Gamma_Standard(dVar7,(double)local_5c);
+        dVar7 = extraout_f1_00;
+      }
+      if ((int)lVar2 != 0) {
+        uVar3 = D3D__Gamma_sRGB(uVar3,0);
+        dVar7 = extraout_f1_03;
+      }
+      iVar4 = (int)(dVar7 * dVar10 + dVar9);
+      local_50 = (longlong)iVar4;
+      if (iVar4 < 0) {
+        iVar4 = 0;
+      }
+      else if (0x3ff < iVar4) {
+        iVar4 = 0x3ff;
+      }
+      iVar6 = iVar6 + 1;
+      puVar5 = puVar5 + 1;
+      *puVar5 = (short)iVar4;
+    } while (iVar6 < 0x400);
+  }
+  return &DAT_84d9a888 + iVar1;
+}
+
+
+// 082BB6B28  D3D::GammaRampCorrected  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/gamma.cpp:178)
+
+void D3D__GammaRampCorrected(undefined8 param_1,longlong param_2,undefined8 param_3)
+
+{
+  int iVar1;
+  int iVar2;
+  longlong lVar3;
+  short *psVar4;
+  longlong lVar5;
+  
+  iVar1 = FUN_82c7e52c();
+  iVar2 = D3D__GetCurrentGammaTable(param_3);
+  lVar3 = param_2 + 0x3fe;
+  psVar4 = (short *)(iVar1 + 0x200);
+  lVar5 = 0x100;
+  do {
+    psVar4[-0x100] = *(short *)((*(ushort *)((int)lVar3 + -0x3fe) >> 5 & 0x7fffffe) + iVar2) << 6;
+    *psVar4 = *(short *)((*(ushort *)(((int)param_2 - iVar1) + (int)psVar4) >> 5 & 0x7fffffe) +
+                        iVar2) << 6;
+    lVar3 = lVar3 + 2;
+    psVar4[0x100] = *(short *)((*(ushort *)lVar3 >> 5 & 0x7fffffe) + iVar2) << 6;
+    psVar4 = psVar4 + 1;
+    lVar5 = lVar5 + -1;
+  } while (lVar5 != 0);
+  return;
 }
 
 
 // 082BB6708  D3D::AdjustPWLGamma  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/gamma.cpp:214)
 
-void D3D__AdjustPWLGamma(void)
+void D3D__AdjustPWLGamma(undefined8 param_1,ushort *param_2,int param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  short *psVar2;
+  uint uVar3;
+  
+  psVar2 = (short *)FUN_82c7e52c();
+  uVar3 = (uint)(param_2[1] >> 6) + (uint)(*param_2 >> 6);
+  if (0x3ff < uVar3) {
+    uVar3 = 0x3ff;
+  }
+  iVar1 = (uint)(*param_2 >> 6) * 2;
+  *psVar2 = *(short *)(iVar1 + param_3) << 6;
+  psVar2[1] = (*(short *)(uVar3 * 2 + param_3) - *(short *)(iVar1 + param_3)) * 0x40;
+  return;
 }
 
 
 // 082BB6BB0  D3D::GammaPWLCorrected  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/gamma.cpp:234)
 
-void D3D__GammaPWLCorrected(void)
+void D3D__GammaPWLCorrected(undefined8 param_1,longlong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  longlong lVar1;
+  undefined8 uVar2;
+  longlong lVar3;
+  longlong lVar4;
+  
+  lVar1 = FUN_82c7e524();
+  uVar2 = D3D__GetCurrentGammaTable(param_3);
+  lVar4 = lVar1 + 0x200;
+  lVar1 = param_2 - lVar1;
+  lVar3 = 0x80;
+  do {
+    D3D__AdjustPWLGamma(lVar4 + -0x200,param_2,uVar2);
+    D3D__AdjustPWLGamma(lVar4,lVar1 + lVar4,uVar2);
+    D3D__AdjustPWLGamma(lVar4 + 0x200,param_2 + 0x400,uVar2);
+    lVar3 = lVar3 + -1;
+    param_2 = param_2 + 4;
+    lVar4 = lVar4 + 4;
+  } while (lVar3 != 0);
+  return;
 }
 
 
 // 082BB6C30  D3D::SetRawGammaRamp  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/gamma.cpp:268)
 
-void D3D__SetRawGammaRamp(void)
+void D3D__SetRawGammaRamp(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  ushort *puVar1;
+  int iVar2;
+  int iVar3;
+  uint uVar4;
+  int *piVar5;
+  int iVar6;
+  longlong lVar7;
+  longlong lVar8;
+  
+  iVar2 = FUN_82c7e52c();
+  iVar3 = D3D__CDevice__BeginRingBig(iVar2,0x905);
+  *(undefined4 *)(iVar3 + 4) = 0x11921;
+  iVar6 = 0;
+  lVar7 = param_2 + 0x400;
+  *(undefined4 *)(iVar3 + 8) = 0;
+  lVar8 = 0x100;
+  *(undefined4 *)(iVar3 + 0xc) = 0;
+  *(undefined4 *)(iVar3 + 0x10) = 0x1927;
+  piVar5 = (int *)(iVar3 + 0x14);
+  *piVar5 = 7;
+  do {
+    if ((param_2 & 0xffffffff) == 0) {
+      uVar4 = 0;
+    }
+    else {
+      puVar1 = (ushort *)lVar7;
+      uVar4 = ((puVar1[-0x200] & 0xffc0) << 10 | puVar1[-0x100] & 0x3ffffc0) << 4 |
+              (uint)(*puVar1 >> 6);
+    }
+    piVar5[1] = 0x1925;
+    iVar6 = iVar6 + 1;
+    lVar7 = lVar7 + 2;
+    piVar5[2] = uVar4;
+    piVar5[3] = -0x3ffabb00;
+    piVar5[4] = 7;
+    piVar5[5] = 0x1925;
+    piVar5[6] = uVar4;
+    piVar5[7] = -1;
+    piVar5[8] = 0x1922;
+    piVar5 = piVar5 + 9;
+    *piVar5 = iVar6;
+    lVar8 = lVar8 + -1;
+  } while (lVar8 != 0);
+  *(int **)(iVar2 + 0x30) = piVar5;
+  return;
 }
 
 

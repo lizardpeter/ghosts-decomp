@@ -143,3 +143,72 @@ LAB_82b52d38:
 ; 082B52D50  vp8_encode_value  (WebM_atvi_opt/vpx/vp8/encoder/boolhuff.c:146)
   082B52D50  7D8802A6             mfspr r12,LR
   082B52D54  4812B7D9             bl 0x82c7e52c
+  082B52D58  34A5FFFF             subic. r5,r5,0x1
+  082B52D5C  418000F0             blt 0x82b52e4c
+  082B52D60  3D608227             lis r11,-0x7dd9
+  082B52D64  3BA00000             li r29,0x0
+  082B52D68  3BCB5A90             addi r30,r11,0x5a90
+LAB_82b52d6c:
+  082B52D6C  81630004             lwz r11,0x4(r3)
+  082B52D70  7C8A2E30             sraw r10,r4,r5
+  082B52D74  38EBFFFF             subi r7,r11,0x1
+  082B52D78  8123000C             lwz r9,0xc(r3)
+  082B52D7C  554607FE             rlwinm r6,r10,0x0,0x1f,0x1f
+  082B52D80  81030000             lwz r8,0x0(r3)
+  082B52D84  54EAFA3E             rlwinm r10,r7,0x1f,0x8,0x1f
+  082B52D88  2F060000             cmpwi cr6,r6,0x0
+  082B52D8C  394A0001             addi r10,r10,0x1
+  082B52D90  419A000C             beq cr6,0x82b52d9c
+  082B52D94  7D0A4214             add r8,r10,r8
+  082B52D98  7D4A5850             subf r10,r10,r11
+LAB_82b52d9c:
+  082B52D9C  554B103A             rlwinm r11,r10,0x2,0x0,0x1d
+  082B52DA0  7D6BF02E             lwzx r11,r11,r30
+  082B52DA4  7D2B4A15             add. r9,r11,r9
+  082B52DA8  7D5F5830             slw r31,r10,r11
+  082B52DAC  41800088             blt 0x82b52e34
+  082B52DB0  7CC95850             subf r6,r9,r11
+  082B52DB4  3966FFFF             subi r11,r6,0x1
+  082B52DB8  7D0A5830             slw r10,r8,r11
+  082B52DBC  55470000             rlwinm r7,r10,0x0,0x0,0x0
+  082B52DC0  2B070000             cmplwi cr6,r7,0x0
+  082B52DC4  419A0040             beq cr6,0x82b52e04
+  082B52DC8  81630010             lwz r11,0x10(r3)
+  082B52DCC  356BFFFF             subic. r11,r11,0x1
+  082B52DD0  41800024             blt 0x82b52df4
+LAB_82b52dd4:
+  082B52DD4  81430014             lwz r10,0x14(r3)
+  082B52DD8  7D4B5214             add r10,r11,r10
+  082B52DDC  88EA0000             lbz r7,0x0(r10)
+  082B52DE0  2B0700FF             cmplwi cr6,r7,0xff
+  082B52DE4  409A0010             bne cr6,0x82b52df4
+  082B52DE8  356BFFFF             subic. r11,r11,0x1
+  082B52DEC  9BAA0000             stb r29,0x0(r10)
+  082B52DF0  4080FFE4             bge 0x82b52dd4
+LAB_82b52df4:
+  082B52DF4  81430014             lwz r10,0x14(r3)
+  082B52DF8  7CEA58AE             lbzx r7,r10,r11
+  082B52DFC  38E70001             addi r7,r7,0x1
+  082B52E00  7CEA59AE             stbx r7,r10,r11
+LAB_82b52e04:
+  082B52E04  81430010             lwz r10,0x10(r3)
+  082B52E08  21660018             subfic r11,r6,0x18
+  082B52E0C  80E30014             lwz r7,0x14(r3)
+  082B52E10  7D063030             slw r6,r8,r6
+  082B52E14  7D085C30             srw r8,r8,r11
+  082B52E18  7D0751AE             stbx r8,r7,r10
+  082B52E1C  7D2B4B78             or r11,r9,r9
+  082B52E20  81430010             lwz r10,0x10(r3)
+  082B52E24  38EA0001             addi r7,r10,0x1
+  082B52E28  54C8023E             rlwinm r8,r6,0x0,0x8,0x1f
+  082B52E2C  90E30010             stw r7,0x10(r3)
+  082B52E30  3929FFF8             subi r9,r9,0x8
+LAB_82b52e34:
+  082B52E34  7D0B5830             slw r11,r8,r11
+  082B52E38  9123000C             stw r9,0xc(r3)
+  082B52E3C  34A5FFFF             subic. r5,r5,0x1
+  082B52E40  91630000             stw r11,0x0(r3)
+  082B52E44  93E30004             stw r31,0x4(r3)
+  082B52E48  4080FF24             bge 0x82b52d6c
+LAB_82b52e4c:
+  082B52E4C  4812B730             b 0x82c7e57c

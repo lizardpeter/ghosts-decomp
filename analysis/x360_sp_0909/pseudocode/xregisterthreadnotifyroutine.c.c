@@ -2,11 +2,28 @@
 
 // 0829FD850  XRegisterThreadNotifyRoutine  (<external>/xenon/xdknov12/core/private/flash/corelibs/xrtl/xregisterthreadnotifyroutine.c:57)
 
-void XRegisterThreadNotifyRoutine(void)
+void XRegisterThreadNotifyRoutine(undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar1;
+  int *piVar2;
+  
+  piVar2 = (int *)FUN_82a8cfdc();
+  RtlEnterCriticalSection(0xffffffff82c07624);
+  if (param_2 == 0) {
+    iVar1 = *piVar2;
+    piVar2 = (int *)piVar2[1];
+    *piVar2 = iVar1;
+    *(int **)(iVar1 + 4) = piVar2;
+  }
+  else {
+    *piVar2 = (int)&PTR_LOOP_82c07640;
+    piVar2[1] = (int)PTR_LOOP_82c07644;
+    *(int **)PTR_LOOP_82c07644 = piVar2;
+    PTR_LOOP_82c07644 = (undefined *)piVar2;
+  }
+  RtlLeaveCriticalSection(0xffffffff82c07624);
+  return;
 }
 
 
@@ -15,7 +32,19 @@ void XRegisterThreadNotifyRoutine(void)
 void XapiCallThreadNotifyRoutines(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  undefined **ppuVar1;
+  undefined **ppuVar2;
+  undefined8 uVar3;
+  
+  uVar3 = FUN_82a8cfd8();
+  RtlEnterCriticalSection(0xffffffff82c07624);
+  ppuVar2 = (undefined **)PTR_LOOP_82c07640;
+  while (ppuVar2 != &PTR_LOOP_82c07640) {
+    ppuVar1 = (undefined **)*ppuVar2;
+    (*(code *)ppuVar2[2])(uVar3);
+    ppuVar2 = ppuVar1;
+  }
+  RtlLeaveCriticalSection(0xffffffff82c07624);
+  return;
 }
 

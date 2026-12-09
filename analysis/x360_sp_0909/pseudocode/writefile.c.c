@@ -6,7 +6,58 @@ BOOL WriteFile(HANDLE hFile,LPCVOID lpBuffer,DWORD nNumberOfBytesToWrite,
               LPDWORD lpNumberOfBytesWritten,LPOVERLAPPED lpOverlapped)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4(hFile,lpBuffer,nNumberOfBytesToWrite,lpNumberOfBytesWritten,lpOverlapped);
+  undefined4 *puVar1;
+  undefined8 uVar2;
+  uint uVar3;
+  uint uVar4;
+  longlong lVar5;
+  longlong lVar6;
+  ulonglong uVar7;
+  undefined4 *puVar8;
+  ulonglong uVar9;
+  uint local_40;
+  undefined4 local_3c;
+  undefined4 local_38;
+  undefined4 local_34;
+  
+  uVar9 = (ulonglong)(int)lpOverlapped;
+  uVar7 = (ulonglong)(int)lpNumberOfBytesWritten;
+  lVar6 = (longlong)(int)nNumberOfBytesToWrite;
+  lVar5 = (longlong)(int)lpBuffer;
+  uVar2 = FUN_82a8cfd4(hFile,lVar5,lVar6);
+  puVar8 = (undefined4 *)uVar7;
+  if ((uVar7 & 0xffffffff) != 0) {
+    *puVar8 = 0;
+  }
+  if ((uVar9 & 0xffffffff) == 0) {
+    uVar3 = NtWriteFile(uVar2,0,0,0,&local_40,lVar5,lVar6,0);
+    if (((uVar3 == 0x103) &&
+        (uVar4 = NtWaitForSingleObjectEx(uVar2,1,0,0), uVar3 = local_40, (int)uVar4 < 0)) ||
+       (uVar4 = uVar3, (int)uVar3 < 0)) {
+      if ((uVar4 & 0xc0000000) == 0x80000000) {
+        *puVar8 = local_3c;
+      }
+      goto LAB_829f69a8;
+    }
+  }
+  else {
+    puVar1 = (undefined4 *)uVar9;
+    local_34 = puVar1[2];
+    local_38 = puVar1[3];
+    *puVar1 = 0x103;
+    uVar3 = NtWriteFile(uVar2,puVar1[4],0,-(ulonglong)((puVar1[4] & 1) == 0) & uVar9,uVar9,lVar5,
+                        lVar6,&local_38);
+    if (((uVar3 & 0xc0000000) == 0xc0000000) || (uVar3 == 0x103)) {
+LAB_829f69a8:
+      RtlSetLastNTError();
+      return 0;
+    }
+    if ((uVar7 & 0xffffffff) == 0) {
+      return 1;
+    }
+    local_3c = puVar1[1];
+  }
+  *puVar8 = local_3c;
+  return 1;
 }
 

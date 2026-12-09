@@ -45,18 +45,76 @@ void LEAPCORE__CBufferManager__CBufferManager
 void LEAPCORE__CBufferManager___CBufferManager(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int iVar1;
+  int *piVar2;
+  int *piVar4;
+  undefined8 uVar3;
+  longlong lVar5;
+  int *piVar6;
+  
+  piVar4 = (int *)FUN_82c7e524();
+  lVar5 = 0xd;
+  piVar2 = piVar4;
+  do {
+    piVar6 = piVar2 + 10;
+    iVar1 = *piVar6;
+    while (iVar1 != 0) {
+      uVar3 = CPointerList<LEAPCORE::CBuffer,1,4294967295,0>__RemoveHead(piVar2 + 2);
+      LEAPCORE__CBuffer___CBuffer();
+      operator_delete(uVar3);
+      iVar1 = *piVar6;
+    }
+    lVar5 = lVar5 + -1;
+    piVar2 = piVar6;
+  } while (lVar5 != 0);
+  if (piVar4[0x85] != 0) {
+    operator_delete();
+    piVar4[0x85] = 0;
+  }
+  if (piVar4[0x88] != 0) {
+    operator_delete();
+    piVar4[0x88] = 0;
+  }
+  piVar4 = piVar4 + 0x84;
+  lVar5 = 0xc;
+  do {
+    piVar4 = piVar4 + -10;
+    CPointerList<LEAPCORE::CBuffer,1,4294967295,0>___CPointerList<LEAPCORE::CBuffer,1,4294967295,0>
+              (piVar4);
+    lVar5 = lVar5 + -1;
+  } while (-1 < lVar5);
+  return;
 }
 
 
 // 082C20A08  LEAPCORE::CBufferManager::CreateBuffer  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/buffermgr.cpp:82)
 
-void LEAPCORE__CBufferManager__CreateBuffer(void)
+longlong LEAPCORE__CBufferManager__CreateBuffer
+                   (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined4 *param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined4 *puVar2;
+  longlong lVar1;
+  int iVar3;
+  int local_30 [12];
+  
+  puVar2 = (undefined4 *)FUN_82c7e52c();
+  local_30[0] = 0;
+  lVar1 = LEAPCORE__CBuffer__Create(param_2,*puVar2,puVar2[1],puVar2[0x8b],param_3,local_30);
+  if (-1 < lVar1) {
+    iVar3 = CPointerList<LEAPCORE::CBuffer,1,4294967295,0>__AddTail
+                      (puVar2 + (*(int *)(local_30[0] + 0x30) % 0xd) * 10 + 2);
+    if (iVar3 == 0) {
+      lVar1 = -0x7ff8fff2;
+      LEAPCORE__CBuffer__MarkDestroyed(local_30[0]);
+    }
+    else {
+      lVar1 = 0;
+      *param_4 = *(undefined4 *)(local_30[0] + 0x30);
+      puVar2[0x84] = puVar2[0x84] + 1;
+    }
+  }
+  return lVar1;
 }
 
 
@@ -92,11 +150,80 @@ void LEAPCORE__CBufferManager__DestroyBuffer(int param_1,int param_2)
 
 // 082C20368  LEAPCORE::CBufferManager::ResetAllBuffers  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/buffermgr.cpp:172)
 
-void LEAPCORE__CBufferManager__ResetAllBuffers(void)
+undefined8 LEAPCORE__CBufferManager__ResetAllBuffers(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  uint uVar5;
+  undefined4 *puVar6;
+  int *piVar7;
+  ulonglong uVar8;
+  int iVar9;
+  
+  iVar2 = FUN_82c7e524();
+  iVar4 = *(int *)(iVar2 + 0x210);
+  puVar6 = (undefined4 *)(iVar2 + 0x20);
+  uVar5 = 0;
+  do {
+    piVar7 = (int *)*puVar6;
+    while (piVar7 != (int *)0x0) {
+      if (piVar7 == (int *)0x0) {
+        iVar3 = 0;
+      }
+      else {
+        iVar3 = *piVar7;
+        piVar7 = (int *)piVar7[1];
+      }
+      uVar8 = (ulonglong)*(uint *)(iVar2 + 0x22c);
+      if (uVar8 != 0) {
+        iVar9 = 0;
+        do {
+          iVar1 = iVar9 + *(int *)(iVar3 + 0x38);
+          iVar9 = iVar9 + 0xc;
+          *(undefined4 *)(iVar1 + 4) = 0;
+          uVar8 = uVar8 - 1;
+        } while (uVar8 != 0);
+      }
+      iVar4 = iVar4 + -1;
+    }
+    if (iVar4 == 0) break;
+    uVar5 = uVar5 + 1;
+    puVar6 = puVar6 + 10;
+  } while (uVar5 < 0xd);
+  iVar4 = *(int *)(iVar2 + 0x21c);
+  uVar5 = *(uint *)(iVar2 + 0x228);
+  if (iVar4 != *(int *)(iVar2 + 0x218)) {
+    if (*(int *)(iVar2 + 0x214) != 0) {
+      operator_delete();
+      *(undefined4 *)(iVar2 + 0x214) = 0;
+    }
+    iVar3 = CMemoryHelper__New(0xffffffff84da6cb0,
+                               (longlong)*(int *)(iVar2 + 0x22c) * (longlong)iVar4,0x20970006,0x20);
+    *(int *)(iVar2 + 0x214) = iVar3;
+    if (iVar3 == 0) {
+      return 0xffffffff8007000e;
+    }
+    *(int *)(iVar2 + 0x218) = iVar4;
+  }
+  if (uVar5 <= *(uint *)(iVar2 + 0x224)) {
+    return 0;
+  }
+  if (*(int *)(iVar2 + 0x220) != 0) {
+    operator_delete();
+    *(undefined4 *)(iVar2 + 0x220) = 0;
+  }
+  iVar4 = CMemoryHelper__New(0xffffffff84da6cb0,
+                             (longlong)*(int *)(iVar2 + 0x22c) * (longlong)(int)uVar5,0x20970006,
+                             0x20);
+  *(int *)(iVar2 + 0x220) = iVar4;
+  if (iVar4 == 0) {
+    return 0xffffffff8007000e;
+  }
+  *(uint *)(iVar2 + 0x224) = uVar5;
+  return 0;
 }
 
 
@@ -138,8 +265,38 @@ int CPointerList<LEAPCORE::CBuffer,1,4294967295,0>__AcquireNode(int *param_1)
 void LEAPCORE__CBufferManager__MergeBuffers(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int iVar1;
+  undefined4 uVar2;
+  uint uVar3;
+  undefined4 *puVar4;
+  int iVar5;
+  undefined4 *puVar6;
+  
+  iVar1 = FUN_82c7e524();
+  iVar5 = *(int *)(iVar1 + 0x210);
+  uVar3 = 0;
+  puVar4 = (undefined4 *)(iVar1 + 0x20);
+  while( true ) {
+    puVar6 = (undefined4 *)*puVar4;
+    while (puVar6 != (undefined4 *)0x0) {
+      if (puVar6 == (undefined4 *)0x0) {
+        uVar2 = 0;
+      }
+      else {
+        uVar2 = *puVar6;
+        puVar6 = (undefined4 *)puVar6[1];
+      }
+      LEAPCORE__CBuffer__Merge(uVar2,*(undefined4 *)(iVar1 + 0x22c));
+      iVar5 = iVar5 + -1;
+    }
+    if (iVar5 == 0) break;
+    uVar3 = uVar3 + 1;
+    puVar4 = puVar4 + 10;
+    if (0xc < uVar3) {
+      return;
+    }
+  }
+  return;
 }
 
 
@@ -171,8 +328,33 @@ void CPointerList<LEAPCORE::CBuffer,1,4294967295,0>___CPointerList<LEAPCORE::CBu
                (void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  int *piVar2;
+  int iVar3;
+  int *piVar4;
+  
+  piVar4 = (int *)FUN_82c7e528();
+  while (piVar4[6] != 0) {
+    iVar3 = piVar4[6];
+    iVar1 = *(int *)(iVar3 + 4);
+    *(int *)(iVar3 + 4) = *piVar4;
+    *piVar4 = iVar3;
+    piVar4[6] = iVar1;
+  }
+  piVar4[8] = 0;
+  piVar4[7] = 0;
+  if (piVar4[1] != 0) {
+    do {
+      piVar2 = (int *)piVar4[1];
+      iVar3 = *piVar2;
+      if ((piVar2 != piVar4 + 2) && (piVar2 != (int *)0x0)) {
+        operator_delete();
+        piVar4[1] = 0;
+      }
+      piVar4[1] = iVar3;
+    } while (iVar3 != 0);
+  }
+  return;
 }
 
 
@@ -263,7 +445,23 @@ undefined4 CPointerList<LEAPCORE::CBuffer,1,4294967295,0>__RemoveHead(int *param
 void operator_delete(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  uint uVar1;
+  int *piVar2;
+  int iVar3;
+  int iVar4;
+  
+  iVar3 = FUN_82c7e524();
+  uVar1 = *(uint *)(iVar3 + -8);
+  iVar3 = iVar3 - *(int *)(iVar3 + -4);
+  iVar4 = *(int *)(*(int *)(iVar3 + -8) + 4) + -8;
+  RtlEnterCriticalSection(0xffffffff84da6d04);
+  piVar2 = *(int **)(iVar3 + -8);
+  trapWord(6,(ulonglong)(uint)piVar2[1],0);
+  piVar2[2] = 1 << ((uint)((iVar3 + -8) - *piVar2) / (uint)piVar2[1] & 0x3f) ^ piVar2[2];
+  RtlLeaveCriticalSection(0xffffffff84da6d04);
+  iVar3 = (uVar1 & 0x1fff) * 4;
+  DAT_84da6cc0 = DAT_84da6cc0 - iVar4;
+  *(int *)(&DAT_84da6cc4 + iVar3) = *(int *)(&DAT_84da6cc4 + iVar3) - iVar4;
+  return;
 }
 

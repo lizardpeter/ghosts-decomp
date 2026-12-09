@@ -20,8 +20,29 @@ void xWMA__ltrtDownmixZero(longlong param_1)
 void xWMA__ltrtDownmixFree(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  void *_Dst;
+  
+  _Dst = (void *)FUN_82a8cfd0();
+  xWMA__bufFiltFree();
+  xWMA__bufScaleDelayFree((int)_Dst + 0x18);
+  xWMA__bufScaleDelayFree((int)_Dst + 0x2c);
+  xWMA__bufScaleDelayFree((int)_Dst + 0x40);
+  xWMA__bufScaleDelayFree((int)_Dst + 0x54);
+  if (*(int *)((int)_Dst + 0x94) != 0) {
+    xWMA__auFree();
+    *(undefined4 *)((int)_Dst + 0x94) = 0;
+  }
+  if (*(int *)((int)_Dst + 0xa0) != 0) {
+    xWMA__auFree();
+    *(undefined4 *)((int)_Dst + 0xa0) = 0;
+  }
+  memset(_Dst,0,0xa8);
+  xWMA__bufFiltZero(_Dst);
+  xWMA__bufScaleDelayZero((int)_Dst + 0x18);
+  xWMA__bufScaleDelayZero((int)_Dst + 0x2c);
+  xWMA__bufScaleDelayZero((int)_Dst + 0x40);
+  xWMA__bufScaleDelayZero((int)_Dst + 0x54);
+  return;
 }
 
 

@@ -138,41 +138,213 @@ void xWMA__prvEncodeOptions
 
 // 082C1F208  xWMA::prvBytesPerPacket  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/wma/codecv10/wmaudio/encoder/config.cpp:1152)
 
-void xWMA__prvBytesPerPacket(void)
+ulonglong xWMA__prvBytesPerPacket
+                    (undefined8 param_1,ulonglong param_2,ulonglong param_3,int param_4,
+                    ulonglong param_5,undefined8 param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  longlong lVar1;
+  ulonglong uVar2;
+  ulonglong uVar3;
+  ulonglong uVar4;
+  int iVar5;
+  
+  uVar3 = FUN_82c7e524();
+  if ((param_3 & 0xffffffff) == 0x80) {
+    uVar4 = 1;
+  }
+  else {
+    iVar5 = xWMA__msaudioGetSamplePerFrame(uVar3,param_3,param_5,param_6);
+    uVar2 = (longlong)iVar5 * (longlong)param_4 & 0xffffffff;
+    uVar4 = (((longlong)((param_3 & 0xffffffff) * uVar2 + (uVar3 & 0xffffffff) + -1) /
+              (longlong)(uVar3 & 0xffffffff) & 0xffffffffU) + 7 & 0xffffffff) >> 3;
+    if (((((param_5 & 0xffffffff) == 2) && ((uVar3 & 0xffffffff) == 0xac44)) &&
+        ((param_2 & 0xffffffff) == 2)) && ((param_3 & 0xffffffff) == 32000)) {
+      uVar3 = uVar4 * 8;
+      lVar1 = uVar4 * 0x56220;
+      while (31999 < (((longlong)(lVar1 + uVar2 + -1) / (longlong)uVar2 & 0xffffffffU) + 7 &
+                     0xfffffff8)) {
+        uVar3 = uVar3 - 8;
+        uVar4 = uVar4 - 1;
+        lVar1 = (uVar3 & 0xffffffff) * 0xac44;
+      }
+    }
+    uVar4 = uVar4 & 0xffff;
+  }
+  return uVar4;
 }
 
 
 // 082C1F308  xWMA::prvBytesPerSec  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/wma/codecv10/wmaudio/encoder/config.cpp:1208)
 
-void xWMA__prvBytesPerSec(void)
+ulonglong xWMA__prvBytesPerSec
+                    (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+                    undefined8 param_5,undefined8 param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  ulonglong uVar1;
+  ulonglong uVar2;
+  int iVar4;
+  ulonglong uVar3;
+  
+  uVar2 = FUN_82c7e520();
+  iVar4 = xWMA__msaudioGetSamplePerFrame(uVar2,param_3,param_5,param_6);
+  uVar1 = (longlong)iVar4 * (longlong)(int)param_4 & 0xffffffff;
+  uVar3 = xWMA__prvBytesPerPacket(uVar2,param_2,param_3,param_4,param_5,param_6);
+  return (((longlong)((uVar3 & 0xffff) * 8 * (uVar2 & 0xffffffff) + uVar1 + -1) / (longlong)uVar1 &
+          0xffffffffU) + 7 & 0xffffffff) >> 3;
 }
 
 
 // 082C1F390  xWMA::prvFramesPerPacketAV  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/wma/codecv10/wmaudio/encoder/config.cpp:1243)
 
-void xWMA__prvFramesPerPacketAV(void)
+ulonglong xWMA__prvFramesPerPacketAV
+                    (undefined8 param_1,undefined8 param_2,uint *param_3,int param_4,
+                    undefined8 param_5,undefined8 param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  ulonglong uVar1;
+  ulonglong uVar2;
+  ulonglong uVar3;
+  
+  uVar1 = FUN_82c7e528();
+  uVar3 = (-(ulonglong)(*param_3 < 32000) & 0xfffffffe) + 5;
+  uVar2 = xWMA__msaudioGetSamplePerFrame(uVar1,*param_3,param_5,param_6);
+  if ((uVar2 & 0xffffffff) != 0) {
+    if ((param_4 == 0) &&
+       ((uVar1 & 0xffffffff) /
+        ((longlong)(int)(uint)*(byte *)((int)param_3 + 7) * (longlong)(int)uVar2 & 0xffffffffU) <
+        (uVar3 & 0xffffffff))) {
+      uVar2 = (uVar1 & 0xffffffff) / ((longlong)(int)uVar2 * (longlong)(int)uVar3 & 0xffffffffU);
+    }
+    else {
+      uVar2 = (ulonglong)*(byte *)((int)param_3 + 7);
+    }
+  }
+  return uVar2;
 }
 
 
 // 082C1FDC8  xWMA::prvInitializeFormat  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/wma/codecv10/wmaudio/encoder/config.cpp:1391)
 
-void xWMA__prvInitializeFormat(void)
+undefined8
+xWMA__prvInitializeFormat
+          (undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,undefined8 param_5,
+          undefined8 param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  float fVar1;
+  short *psVar2;
+  ulonglong uVar3;
+  undefined8 uVar4;
+  undefined4 uVar5;
+  short sVar6;
+  uint *puVar7;
+  int *piVar8;
+  undefined4 *puVar9;
+  uint uVar10;
+  
+  uVar3 = FUN_82c7e520();
+  piVar8 = (int *)param_4;
+  if (((*piVar8 != 0) && (piVar8[1] != 0)) && (piVar8[5] == 100)) {
+    return 0;
+  }
+  puVar7 = (uint *)param_3;
+  uVar4 = xWMA__prvEncodeOptions(*puVar7,puVar7[1],param_5,uVar3,param_4);
+  psVar2 = (short *)param_6;
+  psVar2[10] = (short)uVar4;
+  psVar2[0xb] = 0;
+  puVar9 = (undefined4 *)param_5;
+  uVar5 = *puVar9;
+  *(undefined4 *)(psVar2 + 0xc) = uVar5;
+  uVar5 = xWMA__msaudioGetSamplePerFrame(*puVar7,uVar5,uVar3,uVar4);
+  *(undefined4 *)(psVar2 + 0xe) = uVar5;
+  *(uint *)(psVar2 + 0x16) = (uint)*(byte *)(puVar9 + 1);
+  if ((*piVar8 == 0) && (piVar8[9] != 0)) {
+    psVar2[0x14] = 0;
+    psVar2[0x15] = 1;
+    psVar2[0x10] = 0;
+    psVar2[0x11] = 1;
+    psVar2[0x12] = 0;
+    psVar2[0x13] = 1;
+  }
+  else {
+    *(uint *)(psVar2 + 0x14) = (uint)*(ushort *)((int)puVar9 + 5);
+    *(uint *)(psVar2 + 0x10) = (uint)*(byte *)((int)puVar9 + 7);
+    if (piVar8[2] != 0) {
+      uVar5 = xWMA__prvFramesPerPacketAV(*puVar7,puVar7[1],param_5,*piVar8,uVar3,psVar2[10]);
+      *(undefined4 *)(psVar2 + 0x10) = uVar5;
+    }
+    if (((*piVar8 != 0) && (piVar8[1] == 0)) && ((piVar8[4] != 0 || (piVar8[3] != 0)))) {
+      uVar10 = *(uint *)(psVar2 + 0x10);
+      if (4 < uVar10) {
+        uVar10 = 4;
+      }
+      *(uint *)(psVar2 + 0x10) = uVar10;
+    }
+    if ((uVar3 & 0xffffffff) < 3) {
+      psVar2[0x12] = 0;
+      psVar2[0x13] = 0xf;
+    }
+    else {
+      fVar1 = 255.0;
+      if ((float)(longlong)(int)(2.0 / ((float)*(uint *)(psVar2 + 0xe) / (float)*puVar7)) - 1.0 <=
+          255.0) {
+        fVar1 = (float)(longlong)(int)(2.0 / ((float)*(uint *)(psVar2 + 0xe) / (float)*puVar7)) -
+                1.0;
+      }
+      *(int *)(psVar2 + 0x12) = (int)(longlong)fVar1;
+    }
+  }
+  if ((uVar3 & 0xffffffff) == 1) {
+    sVar6 = 0x160;
+  }
+  else if ((uVar3 & 0xffffffff) == 2) {
+    sVar6 = 0x161;
+  }
+  else {
+    if ((uVar3 & 0xffffffff) != 3) {
+      return 0;
+    }
+    if ((psVar2[10] & 1U) == 0) {
+      *psVar2 = (-(ushort)(piVar8[7] != 0) & 2) + 0x162;
+      goto LAB_82c20028;
+    }
+    sVar6 = 0x163;
+  }
+  *psVar2 = sVar6;
+LAB_82c20028:
+  if (param_2 != 0) {
+    *psVar2 = *psVar2 + 4;
+  }
+  *(uint *)(psVar2 + 2) = *puVar7;
+  psVar2[1] = (short)puVar7[1];
+  *(uint *)(psVar2 + 8) = puVar7[2];
+  psVar2[7] = (ushort)*(byte *)(puVar9 + 5);
+  uVar5 = xWMA__prvBytesPerSec
+                    (*puVar7,puVar7[1],*(undefined4 *)(psVar2 + 0xc),*(undefined4 *)(psVar2 + 0x10),
+                     uVar3,psVar2[10]);
+  *(undefined4 *)(psVar2 + 4) = uVar5;
+  sVar6 = xWMA__prvBytesPerPacket
+                    (*puVar7,puVar7[1],*(undefined4 *)(psVar2 + 0xc),*(undefined4 *)(psVar2 + 0x10),
+                     uVar3,psVar2[10]);
+  psVar2[6] = sVar6;
+  if (piVar8[7] != 0) {
+    sVar6 = (short)*(int *)(psVar2 + 0xe) << 2;
+    if (*(int *)(psVar2 + 0xe) == 0x1000) {
+      sVar6 = 0x2000;
+    }
+    psVar2[6] = sVar6;
+  }
+  *(uint *)(psVar2 + 0x18) = *(uint *)((int)puVar9 + 0x15) >> 2 & 1;
+  if (((*piVar8 != 0) && (piVar8[1] == 0)) && (piVar8[5] == 0)) {
+    piVar8[5] = puVar9[4];
+  }
+  *(int *)(psVar2 + 0x1a) = param_2;
+  *(uint *)(psVar2 + 0x14) =
+       (*(uint *)(psVar2 + 0x14) / *(uint *)(psVar2 + 0x10)) * *(uint *)(psVar2 + 0x10);
+  uVar4 = xWMA__prvUpdateFormatForLatency(uVar3,param_3,param_4,param_5,param_6);
+  return uVar4;
 }
 
 
@@ -702,10 +874,23 @@ int xWMA__NearestRateEntry(undefined8 param_1,int *param_2)
 
 // 082C20138  xWMA::GetFormat  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/wma/codecv10/wmaudio/encoder/config.cpp:2590)
 
-void xWMA__GetFormat(void)
+void xWMA__GetFormat(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  undefined2 *puVar4;
+  ulonglong uVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  undefined1 auStack_50 [80];
+  
+  puVar4 = (undefined2 *)FUN_82c7e524();
+  xWMA__WMAFormat2PCMFormat(puVar4,auStack_50);
+  uVar1 = xWMA__NearestRateEntry(puVar4,param_2);
+  if ((uVar1 & 0xffffffff) != 0) {
+    uVar2 = xWMA__prvIsElementaryStream(*puVar4);
+    uVar3 = xWMA__prvVersionFromFormatTag(*puVar4);
+    xWMA__prvInitializeFormat(uVar3,uVar2,auStack_50,param_2,uVar1,param_3);
+  }
+  return;
 }
 

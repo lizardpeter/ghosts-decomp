@@ -2,11 +2,33 @@
 
 // 0829B3B80  collideAABBs  (physics/ode/src/collision_space_internal.h:51)
 
-void collideAABBs(void)
+void collideAABBs(undefined8 param_1,undefined8 param_2,undefined8 param_3,code *param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  int *piVar1;
+  int *piVar2;
+  int iVar3;
+  
+  piVar2 = (int *)FUN_82c7e520();
+  if ((piVar2[2] & 2U) != 0) {
+    MyAssertHandler(0xffffffff8221c8e0,0x34,0,0xffffffff82000c0c,0xffffffff8221c8c0);
+  }
+  piVar1 = (int *)param_2;
+  if ((piVar1[2] & 2U) != 0) {
+    MyAssertHandler(0xffffffff8221c8e0,0x35,0,0xffffffff82000c0c,0xffffffff8221c8a0);
+  }
+  if ((piVar2[4] != piVar1[4]) &&
+     (((piVar2[0x11] & piVar1[0x12]) != 0 || ((piVar2[0x12] & piVar1[0x11]) != 0)))) {
+    if ((((float)piVar2[0xb] <= (float)piVar1[0xc]) &&
+        ((((float)piVar1[0xb] <= (float)piVar2[0xc] && ((float)piVar2[0xd] <= (float)piVar1[0xe]))
+         && ((float)piVar1[0xd] <= (float)piVar2[0xe])))) &&
+       ((((float)piVar2[0xf] <= (float)piVar1[0x10] && ((float)piVar1[0xf] <= (float)piVar2[0x10]))
+        && ((iVar3 = (**(code **)(*piVar2 + 8))(piVar2,param_2), iVar3 != 0 &&
+            (iVar3 = (**(code **)(*piVar1 + 8))(param_2,piVar2,piVar2 + 0xb), iVar3 != 0)))))) {
+      (*param_4)(param_3,piVar2,param_2);
+    }
+  }
+  return;
 }
 
 
@@ -15,8 +37,33 @@ void collideAABBs(void)
 void dGeomMoved(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  int *piVar1;
+  int *piVar2;
+  int *piVar3;
+  
+  piVar3 = (int *)FUN_82c7e520();
+  if (piVar3 == (int *)0x0) {
+    MyAssertHandler(0xffffffff8221c9d8,0x35,0,0xffffffff82000c0c,0xffffffff82218a10);
+  }
+  piVar2 = (int *)piVar3[10];
+  while ((piVar1 = piVar2, piVar1 != (int *)0x0 && ((piVar3[2] & 1U) == 0))) {
+    if ((piVar1 != (int *)0x0) && (piVar1[0x18] != 0)) {
+      MyAssertHandler(0xffffffff8221c9d8,0x3c,0,0xffffffff82001044,0xffffffff8221c988,
+                      0xffffffff8221c9b0);
+    }
+    piVar3[2] = piVar3[2] | 3;
+    (**(code **)(*piVar1 + 0x18))(piVar1,piVar3);
+    piVar2 = (int *)piVar1[10];
+    piVar3 = piVar1;
+  }
+  for (; piVar3 != (int *)0x0; piVar3 = (int *)piVar3[10]) {
+    piVar3[2] = piVar3[2] | 3;
+    if ((piVar3[10] != 0) && (*(int *)(piVar3[10] + 0x60) != 0)) {
+      MyAssertHandler(0xffffffff8221c9d8,0x47,0,0xffffffff82001044,0xffffffff8221c948,
+                      0xffffffff8221c9b0);
+    }
+  }
+  return;
 }
 
 
@@ -57,7 +104,6 @@ void dxSpace__clear(int *param_1)
   int iVar1;
   
   if ((param_1 != (int *)0x0) && (param_1[0x18] != 0)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8221c9d8,0x62,0,0xffffffff82001044,0xffffffff8221ca60,
                     0xffffffff8221c9b0);
   }
@@ -172,7 +218,6 @@ bool dxSpace__query(int param_1,int param_2)
 
 {
   if (param_2 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8221c9d8,0x9f,0,0xffffffff82000c0c,0xffffffff82218a10);
   }
   return param_1 == *(int *)(param_2 + 0x28);
@@ -196,41 +241,66 @@ int dxSpace__getGeom(int param_1,int param_2)
   int iVar1;
   int iVar2;
   
-  if ((-1 < param_2) && (param_2 < *(int *)(param_1 + 0x4c))) {
-    if ((*(int *)(param_1 + 0x5c) == 0) || (*(int *)(param_1 + 0x58) != param_2 + -1)) {
-      iVar1 = *(int *)(param_1 + 0x50);
-      iVar2 = 0;
-      if (0 < param_2) {
-        do {
-          if (iVar1 == 0) {
-            return 0;
-          }
-          iVar2 = iVar2 + 1;
-          iVar1 = *(int *)(iVar1 + 0x20);
-        } while (iVar2 < param_2);
-      }
-      *(int *)(param_1 + 0x5c) = iVar1;
-    }
-    else {
-      iVar1 = *(int *)(*(int *)(param_1 + 0x5c) + 0x20);
-      *(int *)(param_1 + 0x5c) = iVar1;
-    }
-    *(int *)(param_1 + 0x58) = param_2;
-    return iVar1;
+  if ((param_2 < 0) || (*(int *)(param_1 + 0x4c) <= param_2)) {
+    MyAssertHandler(0xffffffff8221c9d8,0xae,0,0xffffffff82001044,0xffffffff8221ca84,
+                    0xffffffff8221ca98);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff8221c9d8,0xae,0,0xffffffff82001044,0xffffffff8221ca84,0xffffffff8221ca98
-                 );
+  if ((*(int *)(param_1 + 0x5c) == 0) || (*(int *)(param_1 + 0x58) != param_2 + -1)) {
+    iVar1 = *(int *)(param_1 + 0x50);
+    iVar2 = 0;
+    if (0 < param_2) {
+      do {
+        if (iVar1 == 0) {
+          return 0;
+        }
+        iVar2 = iVar2 + 1;
+        iVar1 = *(int *)(iVar1 + 0x20);
+      } while (iVar2 < param_2);
+    }
+    *(int *)(param_1 + 0x5c) = iVar1;
+  }
+  else {
+    iVar1 = *(int *)(*(int *)(param_1 + 0x5c) + 0x20);
+    *(int *)(param_1 + 0x5c) = iVar1;
+  }
+  *(int *)(param_1 + 0x58) = param_2;
+  return iVar1;
 }
 
 
 // 0829B4220  dxSpace::add  (physics/ode/src/collision_space.cpp:193)
 
-void dxSpace__add(void)
+void dxSpace__add(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  int iVar2;
+  
+  iVar2 = FUN_82c7e528();
+  if ((iVar2 != 0) && (*(int *)(iVar2 + 0x60) != 0)) {
+    MyAssertHandler(0xffffffff8221c9d8,0xc2,0,0xffffffff82001044,0xffffffff8221ca60,
+                    0xffffffff8221c9b0);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8221c9d8,0xc3,0,0xffffffff82000c0c,0xffffffff82218a10);
+  }
+  iVar1 = (int)param_2;
+  if ((*(int *)(iVar1 + 0x28) != 0) || (*(int *)(iVar1 + 0x20) != 0)) {
+    MyAssertHandler(0xffffffff8221c9d8,0xc5,0,0xffffffff82001044,0xffffffff8221caac,
+                    0xffffffff8221cad8);
+  }
+  *(int *)(iVar1 + 0x28) = iVar2;
+  *(undefined4 *)(iVar1 + 0x20) = *(undefined4 *)(iVar2 + 0x50);
+  *(int **)(iVar1 + 0x24) = (int *)(iVar2 + 0x50);
+  if (*(int *)(iVar2 + 0x50) != 0) {
+    *(int *)(*(int *)(iVar2 + 0x50) + 0x24) = iVar1 + 0x20;
+  }
+  *(int *)(iVar2 + 0x50) = iVar1;
+  *(undefined4 *)(iVar2 + 0x5c) = 0;
+  *(int *)(iVar2 + 0x4c) = *(int *)(iVar2 + 0x4c) + 1;
+  *(uint *)(iVar1 + 8) = *(uint *)(iVar1 + 8) | 3;
+  dGeomMoved(iVar2);
+  return;
 }
 
 
@@ -239,8 +309,34 @@ void dxSpace__add(void)
 int dxSpace__remove(char *_Filename)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528(_Filename);
+  int iVar1;
+  int iVar2;
+  ulonglong in_r4;
+  
+  iVar2 = FUN_82c7e528(_Filename);
+  if ((iVar2 != 0) && (*(int *)(iVar2 + 0x60) != 0)) {
+    MyAssertHandler(0xffffffff8221c9d8,0xd9,0,0xffffffff82001044,0xffffffff8221ca60,
+                    0xffffffff8221c9b0);
+  }
+  if ((in_r4 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8221c9d8,0xda,0,0xffffffff82000c0c,0xffffffff82218a10);
+  }
+  iVar1 = (int)in_r4;
+  if (*(int *)(iVar1 + 0x28) != iVar2) {
+    MyAssertHandler(0xffffffff8221c9d8,0xdb,0,0xffffffff82001044,0xffffffff8221caf4,
+                    0xffffffff8221cb10);
+  }
+  if (*(int *)(iVar1 + 0x20) != 0) {
+    *(undefined4 *)(*(int *)(iVar1 + 0x20) + 0x24) = *(undefined4 *)(iVar1 + 0x24);
+  }
+  **(undefined4 **)(iVar1 + 0x24) = *(undefined4 *)(iVar1 + 0x20);
+  *(int *)(iVar2 + 0x4c) = *(int *)(iVar2 + 0x4c) + -1;
+  *(undefined4 *)(iVar1 + 0x20) = 0;
+  *(undefined4 *)(iVar1 + 0x24) = 0;
+  *(undefined4 *)(iVar1 + 0x28) = 0;
+  *(undefined4 *)(iVar2 + 0x5c) = 0;
+  iVar2 = dGeomMoved(iVar2);
+  return iVar2;
 }
 
 
@@ -272,7 +368,6 @@ void ODE_InitSimpleSpaceInternal(int param_1)
 
 {
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8221c9d8,0xfb,0,0xffffffff82000c0c,0xffffffff821b6f98);
   }
   *(undefined4 *)(param_1 + 0x4c) = 0;
@@ -323,8 +418,26 @@ undefined4 * dxSimpleSpace__dxSimpleSpace(undefined4 *param_1,undefined8 param_2
 void dxSimpleSpace__cleanGeoms(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int *piVar1;
+  int iVar2;
+  uint *puVar3;
+  
+  iVar2 = FUN_82c7e52c();
+  piVar1 = *(int **)(iVar2 + 0x50);
+  *(int *)(iVar2 + 0x60) = *(int *)(iVar2 + 0x60) + 1;
+  while ((piVar1 != (int *)0x0 && (puVar3 = (uint *)(piVar1 + 2), (piVar1[2] & 1U) != 0))) {
+    if ((1 < piVar1[1]) && (piVar1[1] < 3)) {
+      (**(code **)(*piVar1 + 0x1c))(piVar1);
+    }
+    if ((*puVar3 & 2) != 0) {
+      (**(code **)(*piVar1 + 4))(piVar1);
+      *puVar3 = *puVar3 & 0xfffffffd;
+    }
+    piVar1 = (int *)piVar1[8];
+    *puVar3 = *puVar3 & 0xfffffffc;
+  }
+  *(int *)(iVar2 + 0x60) = *(int *)(iVar2 + 0x60) + -1;
+  return;
 }
 
 
@@ -341,17 +454,11 @@ void dxSimpleSpace__collide(undefined8 param_1,undefined8 param_2,ulonglong para
   
   piVar4 = (int *)FUN_82c7e50c();
   if ((param_3 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8221c9d8,0x124,0,0xffffffff82000c0c,0xffffffff820316fc);
   }
   piVar4[0x18] = piVar4[0x18] + 1;
   (**(code **)(*piVar4 + 0x1c))(piVar4);
-  piVar1 = (int *)piVar4[0x14];
-  do {
-    if (piVar1 == (int *)0x0) {
-      piVar4[0x18] = piVar4[0x18] + -1;
-      return;
-    }
+  for (piVar1 = (int *)piVar4[0x14]; piVar1 != (int *)0x0; piVar1 = (int *)piVar1[8]) {
     if ((piVar1[2] & 8U) != 0) {
       if ((piVar1[4] == 0) || (bVar3 = true, (*(uint *)(piVar1[4] + 0x18) & 4) == 0)) {
         bVar3 = false;
@@ -360,11 +467,9 @@ void dxSimpleSpace__collide(undefined8 param_1,undefined8 param_2,ulonglong para
         if ((((!bVar3) || (piVar2[4] == 0)) || ((*(uint *)(piVar2[4] + 0x18) & 4) == 0)) &&
            ((piVar2[2] & 8U) != 0)) {
           if ((piVar1[2] & 2U) != 0) {
-                    /* WARNING: Subroutine does not return */
             MyAssertHandler(0xffffffff8221c8e0,0x34,0,0xffffffff82000c0c,0xffffffff8221c8c0);
           }
           if ((piVar2[2] & 2U) != 0) {
-                    /* WARNING: Subroutine does not return */
             MyAssertHandler(0xffffffff8221c8e0,0x35,0,0xffffffff82000c0c,0xffffffff8221c8a0);
           }
           if ((piVar1[4] != piVar2[4]) &&
@@ -383,38 +488,55 @@ void dxSimpleSpace__collide(undefined8 param_1,undefined8 param_2,ulonglong para
         }
       }
     }
-    piVar1 = (int *)piVar1[8];
-  } while( true );
+  }
+  piVar4[0x18] = piVar4[0x18] + -1;
+  return;
 }
 
 
 // 0829B4840  ODE_CollideSimpleSpaceWithGeomNoAABBTest  (physics/ode/src/collision_space.cpp:321)
 
-void ODE_CollideSimpleSpaceWithGeomNoAABBTest(undefined8 param_1,ulonglong param_2)
+void ODE_CollideSimpleSpaceWithGeomNoAABBTest
+               (undefined8 param_1,ulonglong param_2,undefined8 param_3)
 
 {
-  int iVar1;
+  uint uVar1;
+  int iVar2;
+  ulonglong uVar3;
+  int iVar4;
   
-  iVar1 = FUN_82c7e518();
+  iVar4 = FUN_82c7e518();
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8221c9d8,0x145,0,0xffffffff82000c0c,0xffffffff82218a10);
   }
-  if (iVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
+  if (iVar4 == 0) {
     MyAssertHandler(0xffffffff8221c9d8,0x146,0,0xffffffff82000c0c,0xffffffff821b6f98);
   }
-  iVar1 = *(int *)((int)param_2 + 0x10);
-  if ((iVar1 != 0) && ((*(uint *)(iVar1 + 0x18) & 4) != 0)) {
-                    /* WARNING: Subroutine does not return */
+  iVar2 = (int)param_2;
+  if ((*(int *)(iVar2 + 0x10) != 0) && ((*(uint *)(*(int *)(iVar2 + 0x10) + 0x18) & 4) != 0)) {
     MyAssertHandler(0xffffffff8221c9d8,0x147,0,0xffffffff82000c0c,0xffffffff8221cb70);
   }
-  if ((*(uint *)((int)param_2 + 8) & 8) == 0) {
-                    /* WARNING: Subroutine does not return */
+  if ((*(uint *)(iVar2 + 8) & 8) == 0) {
     MyAssertHandler(0xffffffff8221c9d8,0x148,0,0xffffffff82000c0c,0xffffffff8221cb58);
   }
-                    /* WARNING: Subroutine does not return */
   Sys_ProfBeginNamedEvent(0xffffffffffffffff,0xffffffff82218fe0);
+  *(int *)(iVar4 + 0x60) = *(int *)(iVar4 + 0x60) + 1;
+  for (uVar1 = *(uint *)(iVar4 + 0x50); uVar3 = (ulonglong)uVar1, uVar3 != 0;
+      uVar1 = *(uint *)(uVar1 + 0x20)) {
+    if (((*(int *)(uVar1 + 0x10) == 0) || ((*(uint *)(*(int *)(uVar1 + 0x10) + 0x18) & 4) == 0)) &&
+       ((*(uint *)(uVar1 + 8) & 8) != 0)) {
+      if ((param_2 & 0xffffffff) == uVar3) {
+        MyAssertHandler(0xffffffff8221c9d8,0x156,0,0xffffffff82000c0c,0xffffffff8221cb2c);
+      }
+      if (*(int *)(iVar2 + 0x10) == *(int *)(uVar1 + 0x10)) {
+        MyAssertHandler(0xffffffff8221c9d8,0x157,0,0xffffffff82000c0c,0xffffffff8221cb3c);
+      }
+      Phys_NearCallback(param_3,uVar3,param_2);
+    }
+  }
+  *(int *)(iVar4 + 0x60) = *(int *)(iVar4 + 0x60) + -1;
+  Sys_ProfEndNamedEvent();
+  return;
 }
 
 
@@ -432,57 +554,76 @@ void ODE_SpaceCheck(undefined8 param_1,ulonglong param_2)
   
   iVar4 = FUN_82c7e504();
   if (iVar4 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8221c9d8,0x16b,0,0xffffffff82000c0c,0xffffffff821b6f98);
   }
-  if ((param_2 & 0xffffffff) < 5) {
-    iVar1 = *(int *)(iVar4 + 0x50);
-    lVar6 = 0;
-    while( true ) {
-      if (iVar1 == 0) {
-        if ((int)lVar6 == *(int *)(iVar4 + 0x4c)) {
-          return;
-        }
-        uVar3 = va(0xffffffff8221cba8,lVar6,*(int *)(iVar4 + 0x4c),param_2);
-                    /* WARNING: Subroutine does not return */
-        MyAssertHandler(0xffffffff8221c9d8,0x17f,0,0xffffffff82001044,0xffffffff8221cb8c,uVar3);
-      }
-      lVar6 = lVar6 + 1;
-      if (*(int *)(iVar1 + 0x10) == 0) {
-        uVar3 = dGeomGetClass(iVar1);
-        uVar3 = va(0xffffffff8221cbf8,uVar3,param_2);
-                    /* WARNING: Subroutine does not return */
-        MyAssertHandler(0xffffffff8221c9d8,0x173,0,0xffffffff82001044,0xffffffff8221cc1c,uVar3);
-      }
-      bVar2 = false;
-      for (iVar5 = ODE_BodyGetFirstGeom(*(undefined4 *)(iVar1 + 0x10)); iVar5 != 0;
-          iVar5 = dGeomGetBodyNext(iVar5)) {
-        if (*(int *)(iVar5 + 0x10) != *(int *)(iVar1 + 0x10)) {
-                    /* WARNING: Subroutine does not return */
-          MyAssertHandler(0xffffffff8221c9d8,0x178,0,0xffffffff82000c0c,0xffffffff8221cc28);
-        }
-        if (iVar5 == iVar1) {
-          bVar2 = true;
-        }
-      }
-      if (!bVar2) break;
-      iVar1 = *(int *)(iVar1 + 0x20);
-    }
-                    /* WARNING: Subroutine does not return */
-    MyAssertHandler(0xffffffff8221c9d8,0x17d,0,0xffffffff82000c0c,0xffffffff8221cc44);
+  if (4 < (param_2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff8221c9d8,0x16c,0,0xffffffff82218c58,param_2,5);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff8221c9d8,0x16c,0,0xffffffff82218c58,param_2,5);
+  lVar6 = 0;
+  for (iVar1 = *(int *)(iVar4 + 0x50); iVar1 != 0; iVar1 = *(int *)(iVar1 + 0x20)) {
+    lVar6 = lVar6 + 1;
+    if (*(int *)(iVar1 + 0x10) == 0) {
+      uVar3 = dGeomGetClass(iVar1);
+      uVar3 = va(0xffffffff8221cbf8,uVar3,param_2);
+      MyAssertHandler(0xffffffff8221c9d8,0x173,0,0xffffffff82001044,0xffffffff8221cc1c,uVar3);
+    }
+    bVar2 = false;
+    for (iVar5 = ODE_BodyGetFirstGeom(*(undefined4 *)(iVar1 + 0x10)); iVar5 != 0;
+        iVar5 = dGeomGetBodyNext(iVar5)) {
+      if (*(int *)(iVar5 + 0x10) != *(int *)(iVar1 + 0x10)) {
+        MyAssertHandler(0xffffffff8221c9d8,0x178,0,0xffffffff82000c0c,0xffffffff8221cc28);
+      }
+      if (iVar5 == iVar1) {
+        bVar2 = true;
+      }
+    }
+    if (!bVar2) {
+      MyAssertHandler(0xffffffff8221c9d8,0x17d,0,0xffffffff82000c0c,0xffffffff8221cc44);
+    }
+  }
+  if ((int)lVar6 != *(int *)(iVar4 + 0x4c)) {
+    uVar3 = va(0xffffffff8221cba8,lVar6,*(int *)(iVar4 + 0x4c),param_2);
+    MyAssertHandler(0xffffffff8221c9d8,0x17f,0,0xffffffff82001044,0xffffffff8221cb8c,uVar3);
+  }
+  return;
 }
 
 
 // 0829B4BC0  dxSimpleSpace::collide2  (physics/ode/src/collision_space.cpp:389)
 
-void dxSimpleSpace__collide2(void)
+void dxSimpleSpace__collide2
+               (undefined8 param_1,undefined8 param_2,ulonglong param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  int iVar1;
+  int *piVar2;
+  int *piVar3;
+  
+  piVar3 = (int *)FUN_82c7e520();
+  if ((param_3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8221c9d8,0x188,0,0xffffffff82000c0c,0xffffffff82218a10);
+  }
+  if ((param_4 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8221c9d8,0x189,0,0xffffffff82000c0c,0xffffffff820316fc);
+  }
+  piVar2 = (int *)param_3;
+  if ((piVar2[4] != 0) && ((*(uint *)(piVar2[4] + 0x18) & 4) != 0)) {
+    MyAssertHandler(0xffffffff8221c9d8,0x18a,0,0xffffffff82000c0c,0xffffffff8221cb70);
+  }
+  piVar3[0x18] = piVar3[0x18] + 1;
+  (**(code **)(*piVar3 + 0x1c))(piVar3);
+  if ((piVar2[2] & 2U) != 0) {
+    (**(code **)(*piVar2 + 4))(param_3);
+    piVar2[2] = piVar2[2] & 0xfffffffd;
+  }
+  for (iVar1 = piVar3[0x14]; iVar1 != 0; iVar1 = *(int *)(iVar1 + 0x20)) {
+    if (((*(int *)(iVar1 + 0x10) == 0) || ((*(uint *)(*(int *)(iVar1 + 0x10) + 0x18) & 4) == 0)) &&
+       ((*(uint *)(iVar1 + 8) & 8) != 0)) {
+      collideAABBs(iVar1,param_3,param_2,param_4);
+    }
+  }
+  piVar3[0x18] = piVar3[0x18] + -1;
+  return;
 }
 
 
@@ -507,12 +648,10 @@ void ODE_SpaceDestroy(ulonglong param_1)
   int iVar1;
   
   if ((param_1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8221c9d8,0x1a7,0,0xffffffff82000c0c,0xffffffff821b6f98);
   }
   iVar1 = dGeomIsSpace(param_1);
   if (iVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8221c9d8,0x1a8,0,0xffffffff82001044,0xffffffff8221cc48,
                     0xffffffff8221cc5c);
   }
@@ -523,11 +662,23 @@ void ODE_SpaceDestroy(ulonglong param_1)
 
 // 0829B4DC8  dSpaceSetCleanup  (physics/ode/src/collision_space.cpp:430)
 
-void dSpaceSetCleanup(void)
+void dSpaceSetCleanup(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  int iVar2;
+  
+  iVar1 = FUN_82c7e52c();
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff8221c9d8,0x1af,0,0xffffffff82000c0c,0xffffffff821b6f98);
+  }
+  iVar2 = dGeomIsSpace(iVar1);
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff8221c9d8,0x1b0,0,0xffffffff82001044,0xffffffff8221cc48,
+                    0xffffffff8221cc5c);
+  }
+  *(uint *)(iVar1 + 0x54) = (uint)(param_2 != 0);
+  return;
 }
 
 
@@ -539,12 +690,10 @@ undefined4 dSpaceGetCleanup(int param_1)
   int iVar1;
   
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8221c9d8,0x1b7,0,0xffffffff82000c0c,0xffffffff821b6f98);
   }
   iVar1 = dGeomIsSpace(param_1);
   if (iVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8221c9d8,0x1b8,0,0xffffffff82001044,0xffffffff8221cc48,
                     0xffffffff8221cc5c);
   }
@@ -554,31 +703,77 @@ undefined4 dSpaceGetCleanup(int param_1)
 
 // 0829B4EF8  dSpaceAdd  (physics/ode/src/collision_space.cpp:446)
 
-void dSpaceAdd(void)
+void dSpaceAdd(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int *piVar1;
+  int iVar2;
+  
+  piVar1 = (int *)FUN_82c7e528();
+  if (piVar1 == (int *)0x0) {
+    MyAssertHandler(0xffffffff8221c9d8,0x1bf,0,0xffffffff82000c0c,0xffffffff821b6f98);
+  }
+  iVar2 = dGeomIsSpace(piVar1);
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff8221c9d8,0x1c0,0,0xffffffff82001044,0xffffffff8221cc48,
+                    0xffffffff8221cc5c);
+  }
+  if ((piVar1 != (int *)0x0) && (piVar1[0x18] != 0)) {
+    MyAssertHandler(0xffffffff8221c9d8,0x1c1,0,0xffffffff82001044,0xffffffff8221cc74,
+                    0xffffffff8221c9b0);
+  }
+  (**(code **)(*piVar1 + 0x10))(piVar1,param_2);
+  return;
 }
 
 
 // 0829B4FD0  dSpaceRemove  (physics/ode/src/collision_space.cpp:455)
 
-void dSpaceRemove(void)
+void dSpaceRemove(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int *piVar1;
+  int iVar2;
+  
+  piVar1 = (int *)FUN_82c7e528();
+  if (piVar1 == (int *)0x0) {
+    MyAssertHandler(0xffffffff8221c9d8,0x1c8,0,0xffffffff82000c0c,0xffffffff821b6f98);
+  }
+  iVar2 = dGeomIsSpace(piVar1);
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff8221c9d8,0x1c9,0,0xffffffff82001044,0xffffffff8221cc48,
+                    0xffffffff8221cc5c);
+  }
+  if ((piVar1 != (int *)0x0) && (piVar1[0x18] != 0)) {
+    MyAssertHandler(0xffffffff8221c9d8,0x1ca,0,0xffffffff82001044,0xffffffff8221cc74,
+                    0xffffffff8221c9b0);
+  }
+  (**(code **)(*piVar1 + 0x14))(piVar1,param_2);
+  return;
 }
 
 
 // 0829B50A8  dSpaceQuery  (physics/ode/src/collision_space.cpp:464)
 
-void dSpaceQuery(void)
+bool dSpaceQuery(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  ulonglong uVar1;
+  int iVar2;
+  
+  uVar1 = FUN_82c7e528();
+  if ((uVar1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8221c9d8,0x1d1,0,0xffffffff82000c0c,0xffffffff821b6f98);
+  }
+  iVar2 = dGeomIsSpace(uVar1);
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff8221c9d8,0x1d2,0,0xffffffff82001044,0xffffffff8221cc48,
+                    0xffffffff8221cc5c);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8221c9d8,0x9f,0,0xffffffff82000c0c,0xffffffff82218a10);
+  }
+  return (int)uVar1 == *(int *)((int)param_2 + 0x28);
 }
 
 
@@ -590,12 +785,10 @@ void dSpaceClean(int *param_1)
   int iVar1;
   
   if (param_1 == (int *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8221c9d8,0x1d7,0,0xffffffff82000c0c,0xffffffff821b6f98);
   }
   iVar1 = dGeomIsSpace(param_1);
   if (iVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8221c9d8,0x1d8,0,0xffffffff82001044,0xffffffff8221cc48,
                     0xffffffff8221cc5c);
   }
@@ -612,12 +805,10 @@ undefined4 dSpaceGetNumGeoms(int param_1)
   int iVar1;
   
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8221c9d8,0x1df,0,0xffffffff82000c0c,0xffffffff821b6f98);
   }
   iVar1 = dGeomIsSpace(param_1);
   if (iVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8221c9d8,0x1e0,0,0xffffffff82001044,0xffffffff8221cc48,
                     0xffffffff8221cc5c);
   }
@@ -627,31 +818,114 @@ undefined4 dSpaceGetNumGeoms(int param_1)
 
 // 0829B52B8  dSpaceGetGeom  (physics/ode/src/collision_space.cpp:486)
 
-void dSpaceGetGeom(void)
+void dSpaceGetGeom(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int *piVar1;
+  int iVar2;
+  
+  piVar1 = (int *)FUN_82c7e52c();
+  if (piVar1 == (int *)0x0) {
+    MyAssertHandler(0xffffffff8221c9d8,0x1e7,0,0xffffffff82000c0c,0xffffffff821b6f98);
+  }
+  iVar2 = dGeomIsSpace(piVar1);
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff8221c9d8,0x1e8,0,0xffffffff82001044,0xffffffff8221cc48,
+                    0xffffffff8221cc5c);
+  }
+  (**(code **)(*piVar1 + 0xc))(piVar1,param_2);
+  return;
 }
 
 
 // 0829B5358  dSpaceCollide  (physics/ode/src/collision_space.cpp:494)
 
-void dSpaceCollide(void)
+void dSpaceCollide(undefined8 param_1,undefined8 param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int *piVar1;
+  int iVar2;
+  
+  piVar1 = (int *)FUN_82c7e528();
+  if ((piVar1 == (int *)0x0) || ((param_3 & 0xffffffff) == 0)) {
+    MyAssertHandler(0xffffffff8221c9d8,0x1ef,0,0xffffffff82000c0c,0xffffffff8221cc9c);
+  }
+  iVar2 = dGeomIsSpace(piVar1);
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff8221c9d8,0x1f0,0,0xffffffff82001044,0xffffffff8221cc48,
+                    0xffffffff8221cc5c);
+  }
+  (**(code **)(*piVar1 + 0x20))(piVar1,param_2,param_3);
+  return;
 }
 
 
 // 0829B5408  dSpaceCollide2  (physics/ode/src/collision_space.cpp:503)
 
-void dSpaceCollide2(void)
+void dSpaceCollide2(undefined8 param_1,ulonglong param_2,undefined8 param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  int iVar1;
+  int *piVar2;
+  ulonglong uVar3;
+  ulonglong uVar4;
+  int *piVar5;
+  ulonglong uVar6;
+  
+  uVar3 = FUN_82c7e520();
+  if ((((uVar3 & 0xffffffff) == 0) || ((param_2 & 0xffffffff) == 0)) ||
+     ((param_4 & 0xffffffff) == 0)) {
+    MyAssertHandler(0xffffffff8221c9d8,0x1f8,0,0xffffffff82000c0c,0xffffffff8221ccb0);
+  }
+  iVar1 = *(int *)((int)uVar3 + 4);
+  if ((iVar1 < 2) || (uVar4 = uVar3, 2 < iVar1)) {
+    uVar4 = 0;
+  }
+  iVar1 = *(int *)((int)param_2 + 4);
+  if ((iVar1 < 2) || (uVar6 = param_2, 2 < iVar1)) {
+    uVar6 = 0;
+  }
+  piVar2 = (int *)uVar6;
+  if ((uVar4 & 0xffffffff) == 0) {
+    if ((uVar6 & 0xffffffff) == 0) {
+      (*(code *)param_4)(param_3,uVar3,param_2);
+    }
+    else {
+      iVar1 = *(int *)((int)uVar3 + 0x10);
+      if ((iVar1 == 0) || ((*(uint *)(iVar1 + 0x18) & 4) == 0)) {
+        (**(code **)(*piVar2 + 0x24))(uVar6,param_3,uVar3,param_4);
+      }
+    }
+  }
+  else {
+    piVar5 = (int *)uVar4;
+    if ((uVar6 & 0xffffffff) == 0) {
+      iVar1 = *(int *)((int)param_2 + 0x10);
+      if ((iVar1 == 0) || ((*(uint *)(iVar1 + 0x18) & 4) == 0)) {
+        (**(code **)(*piVar5 + 0x24))(uVar4,param_3,param_2,param_4);
+      }
+    }
+    else if ((uVar4 & 0xffffffff) == (uVar6 & 0xffffffff)) {
+      (**(code **)(*piVar5 + 0x20))(uVar4,param_3,param_4);
+    }
+    else if (piVar5[0x13] < piVar2[0x13]) {
+      for (iVar1 = piVar5[0x14]; iVar1 != 0; iVar1 = *(int *)(iVar1 + 0x20)) {
+        if ((*(int *)(iVar1 + 0x10) == 0) || ((*(uint *)(*(int *)(iVar1 + 0x10) + 0x18) & 4) == 0))
+        {
+          (**(code **)(*piVar2 + 0x24))(uVar6,param_3,iVar1,param_4);
+        }
+      }
+    }
+    else {
+      for (iVar1 = piVar2[0x14]; iVar1 != 0; iVar1 = *(int *)(iVar1 + 0x20)) {
+        if ((*(int *)(iVar1 + 0x10) == 0) || ((*(uint *)(*(int *)(iVar1 + 0x10) + 0x18) & 4) == 0))
+        {
+          (**(code **)(*piVar5 + 0x24))(uVar4,param_3,iVar1,param_4);
+        }
+      }
+    }
+  }
+  return;
 }
 
 
@@ -664,7 +938,6 @@ undefined4 * dxSpace___scalar_deleting_destructor_(undefined4 *param_1,ulonglong
   dxSpace__clear();
   *param_1 = &PTR_dxGeom___scalar_deleting_destructor__8221c368;
   if ((param_2 & 1) != 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8221c378,0x40,0,0xffffffff8221c3d0);
   }
   return param_1;
@@ -680,7 +953,6 @@ undefined4 * dxSimpleSpace___scalar_deleting_destructor_(undefined4 *param_1,ulo
   dxSpace__clear();
   *param_1 = &PTR_dxGeom___scalar_deleting_destructor__8221c368;
   if ((param_2 & 1) != 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8221c378,0x40,0,0xffffffff8221c3d0);
   }
   return param_1;

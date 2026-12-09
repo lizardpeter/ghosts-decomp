@@ -98,6 +98,23 @@ LAB_82a0f244:
   082A0F274  38810A50             addi r4,r1,0xa50
   082A0F278  38611450             addi r3,r1,0x1450
   082A0F27C  4800090D             bl 0x82a0fb88
+  082A0F280  39610060             addi r11,r1,0x60
+  082A0F284  39410050             addi r10,r1,0x50
+  082A0F288  39210080             addi r9,r1,0x80
+  082A0F28C  39010070             addi r8,r1,0x70
+  082A0F290  38E100A0             addi r7,r1,0xa0
+  082A0F294  38C10090             addi r6,r1,0x90
+  082A0F298  13E058C7             vcmpequd v31,v0,v11
+  082A0F29C  13C050C7             vcmpequd v30,v0,v10
+  082A0F2A0  38A100C0             addi r5,r1,0xc0
+  082A0F2A4  138048C7             vcmpequd v28,v0,v9
+  082A0F2A8  388100B0             addi r4,r1,0xb0
+  082A0F2AC  134040C7             vcmpequd v26,v0,v8
+  082A0F2B0  396100E0             addi r11,r1,0xe0
+  082A0F2B4  130038C7             vcmpequd v24,v0,v7
+  082A0F2B8  394100D0             addi r10,r1,0xd0
+  082A0F2BC  12C030C7             vcmpequd v22,v0,v6
+  082A0F2C0  39210100             addi r9,r1,0x100
 LAB_82a0f81c:
   082A0F81C  38211EC0             addi r1,r1,0x1ec0
   082A0F820  4807D7E4             b 0x82a8d004

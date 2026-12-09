@@ -3,10 +3,79 @@
 ; 082A18B48  XAUDIO2::CLeapBufferPool::Initialize  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/x2bufferpool.cpp:33)
   082A18B48  7D8802A6             mfspr r12,LR
   082A18B4C  48074491             bl 0x82a8cfdc
+  082A18B50  9421FF90             stwu r1,-0x70(r1)
+  082A18B54  81630004             lwz r11,0x4(r3)
+  082A18B58  7C7F1B78             or r31,r3,r3
+  082A18B5C  38630004             addi r3,r3,0x4
+  082A18B60  7C9E2378             or r30,r4,r4
+  082A18B64  816B0004             lwz r11,0x4(r11)
+  082A18B68  7D6903A6             mtspr CTR,r11
+  082A18B6C  4E800421             bctrl
+  082A18B70  7C7D1B79             or. r29,r3,r3
+  082A18B74  4180001C             blt 0x82a18b90
+  082A18B78  93DF0000             stw r30,0x0(r31)
+  082A18B7C  7FC3F378             or r3,r30,r30
+  082A18B80  817E0000             lwz r11,0x0(r30)
+  082A18B84  816B0004             lwz r11,0x4(r11)
+  082A18B88  7D6903A6             mtspr CTR,r11
+  082A18B8C  4E800421             bctrl
+LAB_82a18b90:
+  082A18B90  7FA3EB78             or r3,r29,r29
+  082A18B94  38210070             addi r1,r1,0x70
+  082A18B98  48074494             b 0x82a8d02c
 
 ; 082A18F60  XAUDIO2::CLeapBufferPool::Uninitialize  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/x2bufferpool.cpp:60)
   082A18F60  7D8802A6             mfspr r12,LR
   082A18F64  48074075             bl 0x82a8cfd8
+  082A18F68  9421FF80             stwu r1,-0x80(r1)
+  082A18F6C  81630000             lwz r11,0x0(r3)
+  082A18F70  7C7E1B78             or r30,r3,r3
+  082A18F74  2B0B0000             cmplwi cr6,r11,0x0
+  082A18F78  419A0098             beq cr6,0x82a19010
+  082A18F7C  3BA00008             li r29,0x8
+LAB_82a18f80:
+  082A18F80  3BE00000             li r31,0x0
+LAB_82a18f84:
+  082A18F84  7D7DFA14             add r11,r29,r31
+  082A18F88  7FC3F378             or r3,r30,r30
+  082A18F8C  1D6B00F0             mulli r11,r11,0xf0
+  082A18F90  7D6BF214             add r11,r11,r30
+  082A18F94  388BF8A8             subi r4,r11,0x758
+  082A18F98  4BFFFE29             bl 0x82a18dc0
+  082A18F9C  3BFF0001             addi r31,r31,0x1
+  082A18FA0  2B1F0008             cmplwi cr6,r31,0x8
+  082A18FA4  4198FFE0             blt cr6,0x82a18f84
+  082A18FA8  3BBD0008             addi r29,r29,0x8
+  082A18FAC  2B1D0040             cmplwi cr6,r29,0x40
+  082A18FB0  4099FFD0             ble cr6,0x82a18f80
+  082A18FB4  3B9E3C28             addi r28,r30,0x3c28
+  082A18FB8  4800002C             b 0x82a18fe4
+LAB_82a18fbc:
+  082A18FBC  3BBF000C             addi r29,r31,0xc
+  082A18FC0  7FC3F378             or r3,r30,r30
+  082A18FC4  7FA4EB78             or r4,r29,r29
+  082A18FC8  4BFFFDF9             bl 0x82a18dc0
+  082A18FCC  2B1F0000             cmplwi cr6,r31,0x0
+  082A18FD0  419A0014             beq cr6,0x82a18fe4
+  082A18FD4  387D0014             addi r3,r29,0x14
+  082A18FD8  4BFFC759             bl 0x82a15730
+  082A18FDC  7FE3FB78             or r3,r31,r31
+  082A18FE0  4800F2F1             bl 0x82a282d0
+LAB_82a18fe4:
+  082A18FE4  7F83E378             or r3,r28,r28
+  082A18FE8  4801D4E1             bl 0x82a364c8
+  082A18FEC  7C7F1B79             or. r31,r3,r3
+  082A18FF0  4082FFCC             bne 0x82a18fbc
+  082A18FF4  807E0000             lwz r3,0x0(r30)
+  082A18FF8  81630000             lwz r11,0x0(r3)
+  082A18FFC  816B0008             lwz r11,0x8(r11)
+  082A19000  7D6903A6             mtspr CTR,r11
+  082A19004  4E800421             bctrl
+  082A19008  39600000             li r11,0x0
+  082A1900C  917E0000             stw r11,0x0(r30)
+LAB_82a19010:
+  082A19010  38210080             addi r1,r1,0x80
+  082A19014  48074014             b 0x82a8d028
 
 ; 082A18BA0  XAUDIO2::CLeapBufferPool::SampleRateCode  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/x2bufferpool.h:61)
   082A18BA0  2B04566D             cmplwi cr6,r4,0x566d
@@ -54,6 +123,44 @@ LAB_82a18c10:
 ; 082A18DC0  XAUDIO2::CLeapBufferPool::DestroyBufferSet  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/x2bufferpool.cpp:100)
   082A18DC0  7D8802A6             mfspr r12,LR
   082A18DC4  48074215             bl 0x82a8cfd8
+  082A18DC8  9421FF80             stwu r1,-0x80(r1)
+  082A18DCC  7C7C1B78             or r28,r3,r3
+  082A18DD0  7C9D2378             or r29,r4,r4
+  082A18DD4  3BE40008             addi r31,r4,0x8
+  082A18DD8  3BC00002             li r30,0x2
+LAB_82a18ddc:
+  082A18DDC  3D607FFF             lis r11,0x7fff
+  082A18DE0  809F0000             lwz r4,0x0(r31)
+  082A18DE4  616BFFFF             ori r11,r11,0xffff
+  082A18DE8  7F045800             cmpw cr6,r4,r11
+  082A18DEC  419A0018             beq cr6,0x82a18e04
+  082A18DF0  807C0000             lwz r3,0x0(r28)
+  082A18DF4  81630000             lwz r11,0x0(r3)
+  082A18DF8  816B0024             lwz r11,0x24(r11)
+  082A18DFC  7D6903A6             mtspr CTR,r11
+  082A18E00  4E800421             bctrl
+LAB_82a18e04:
+  082A18E04  37DEFFFF             subic. r30,r30,0x1
+  082A18E08  3BFF0008             addi r31,r31,0x8
+  082A18E0C  4082FFD0             bne 0x82a18ddc
+  082A18E10  3BDD0014             addi r30,r29,0x14
+  082A18E14  48000024             b 0x82a18e38
+LAB_82a18e18:
+  082A18E18  807C0000             lwz r3,0x0(r28)
+  082A18E1C  809F0004             lwz r4,0x4(r31)
+  082A18E20  81630000             lwz r11,0x0(r3)
+  082A18E24  816B0024             lwz r11,0x24(r11)
+  082A18E28  7D6903A6             mtspr CTR,r11
+  082A18E2C  4E800421             bctrl
+  082A18E30  7FE3FB78             or r3,r31,r31
+  082A18E34  4800F49D             bl 0x82a282d0
+LAB_82a18e38:
+  082A18E38  7FC3F378             or r3,r30,r30
+  082A18E3C  4BFFC245             bl 0x82a15080
+  082A18E40  7C7F1B79             or. r31,r3,r3
+  082A18E44  4082FFD4             bne 0x82a18e18
+  082A18E48  38210080             addi r1,r1,0x80
+  082A18E4C  480741DC             b 0x82a8d028
 
 ; 082A19018  XAUDIO2::CLeapBufferPool::GetBuffer  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/x2bufferpool.cpp:144)
   082A19018  7D8802A6             mfspr r12,LR

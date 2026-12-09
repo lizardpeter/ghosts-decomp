@@ -42,11 +42,14 @@ XContentCreateEx(undefined8 param_1,undefined8 param_2,ulonglong param_3,ulonglo
 
 // 0829F9F88  XContentDelete  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/xcontent.c:116)
 
-void XContentDelete(void)
+undefined8 XContentDelete(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined8 uVar1;
+  
+  uVar1 = FUN_82a8cfdc();
+  uVar1 = XamContentDelete(uVar1,param_2,param_3);
+  return uVar1;
 }
 
 
@@ -104,11 +107,14 @@ undefined8 XContentGetDeviceData(undefined8 param_1,undefined8 param_2)
 
 // 0829FA118  XContentGetDeviceName  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/xcontent.c:305)
 
-void XContentGetDeviceName(void)
+undefined8 XContentGetDeviceName(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined8 uVar1;
+  
+  uVar1 = FUN_82a8cfdc();
+  uVar1 = XamContentGetDeviceName(uVar1,param_2,param_3);
+  return uVar1;
 }
 
 

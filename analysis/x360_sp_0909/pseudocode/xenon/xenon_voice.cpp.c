@@ -89,11 +89,16 @@ undefined8 Voice_Init(longlong param_1)
 undefined1 Voice_IsMicEnabled(int param_1,uint param_2)
 
 {
-  if (3 < param_2) {
-                    /* WARNING: Subroutine does not return */
-    MyAssertHandler(0xffffffff821ad130,0xe6,0,0xffffffff82049a50,param_2,4);
+  undefined1 uVar1;
+  
+  if (param_2 < 4) {
+    uVar1 = *(undefined1 *)(param_1 + param_2 + 0xa0);
   }
-  return *(undefined1 *)(param_1 + param_2 + 0xa0);
+  else {
+    MyAssertHandler(0xffffffff821ad130,0xe6,0,0xffffffff82049a50,param_2,4);
+    uVar1 = *(undefined1 *)(param_1 + param_2 + 0xa0);
+  }
+  return uVar1;
 }
 
 
@@ -109,21 +114,66 @@ void Voice_IsMicEnabledInAnySession(undefined8 param_1)
 
 // 0827E4E58  Voice_EnableMic  (xenon/xenon_voice.cpp:255)
 
-void Voice_EnableMic(void)
+undefined8 Voice_EnableMic(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  undefined4 *puVar2;
+  char cVar4;
+  int iVar3;
+  undefined8 uVar1;
+  
+  puVar2 = (undefined4 *)FUN_82a8cfd4();
+  if (puVar2[2] == 0) {
+    MyAssertHandler(0xffffffff821ad130,0x102,0,0xffffffff82000bdc,0xffffffff821ad1dc);
+  }
+  if (*(char *)((int)puVar2 + (int)param_2 + 0xa0) == '\0') {
+    cVar4 = Voice_IsMicEnabled(0xffffffff843e3088,param_2);
+    if (cVar4 != '\0') {
+      MyAssertHandler(0xffffffff821ad130,0x108,0,0xffffffff82000bdc,0xffffffff821ad1b4);
+    }
+    iVar3 = (**(code **)(*(int *)puVar2[2] + 0x20))((int *)puVar2[2],param_2);
+    if (-1 < iVar3) {
+      iVar3 = (**(code **)(*(int *)puVar2[2] + 0xc))((int *)puVar2[2],param_2,0xffffffff822214d0,1);
+      if (-1 < iVar3) {
+        *(undefined1 *)((int)puVar2 + (int)param_2 + 0xa0) = 1;
+        Com_Printf(0x10,0xffffffff821ad184,param_2,*puVar2);
+        goto LAB_827e4f7c;
+      }
+      (**(code **)(*(int *)puVar2[2] + 0x24))((int *)puVar2[2],param_2);
+    }
+    uVar1 = 0;
+  }
+  else {
+LAB_827e4f7c:
+    uVar1 = 1;
+  }
+  return uVar1;
 }
 
 
 // 0827E4F88  Voice_DisableMic  (xenon/xenon_voice.cpp:303)
 
-void Voice_DisableMic(void)
+undefined8 Voice_DisableMic(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined4 *puVar2;
+  undefined8 uVar1;
+  
+  puVar2 = (undefined4 *)FUN_82a8cfdc();
+  if (*(char *)((int)puVar2 + (int)param_2 + 0xa0) != '\0') {
+    Com_Printf(0xe,0xffffffff821ad258,param_2,*puVar2);
+    *(undefined1 *)((int)puVar2 + (int)param_2 + 0xa0) = 0;
+    uVar1 = (**(code **)(*(int *)puVar2[2] + 0x10))((int *)puVar2[2],param_2,0xffffffff822214d0,1);
+    if ((int)uVar1 < 0) {
+      Com_PrintError(0x10,0xffffffff821ad228,uVar1);
+    }
+    uVar1 = (**(code **)(*(int *)puVar2[2] + 0x24))((int *)puVar2[2],param_2);
+    if (-1 < (int)uVar1) {
+      return 1;
+    }
+    Com_PrintError(0x10,0xffffffff821ad1fc,uVar1);
+  }
+  return 0;
 }
 
 
@@ -162,11 +212,38 @@ void Voice_DisableLocalMics(void)
 
 // 0827E5140  Voice_SetFriendFlag  (xenon/xenon_voice.cpp:354)
 
-void Voice_SetFriendFlag(void)
+void Voice_SetFriendFlag(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar1;
+  ulonglong uVar2;
+  char cVar4;
+  int iVar3;
+  longlong lVar5;
+  ulonglong uVar6;
+  int local_30 [12];
+  
+  uVar2 = FUN_82a8cfdc();
+  if ((uVar2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821ad130,0x167,0,0xffffffff82000bdc,0xffffffff82045860);
+  }
+  if ((param_2 & 0xffffffff) != 0) {
+    MyAssertHandler(0xffffffff821ad130,0x168,0,0xffffffff82002c40,param_2,1);
+  }
+  uVar6 = 0;
+  lVar5 = (param_2 + (param_2 & 0x7fffffff) * 2 & 0xfffffff) * 0x10 + uVar2;
+  iVar1 = (int)lVar5;
+  *(undefined1 *)(iVar1 + 0x98) = 0;
+  while (((cVar4 = Live_IsSignedIn(uVar6), cVar4 == '\0' ||
+          (iVar3 = XUserAreUsersFriends(uVar6,lVar5 + 0x78,1,local_30,0), iVar3 != 0)) ||
+         (local_30[0] == 0))) {
+    uVar6 = uVar6 + 1;
+    if (3 < (uVar6 & 0xffffffff)) {
+      return;
+    }
+  }
+  *(undefined1 *)(iVar1 + 0x98) = 1;
+  return;
 }
 
 
@@ -206,29 +283,36 @@ undefined1 Live_IsClientAFriend(int param_1,int param_2)
   char cVar1;
   undefined1 uVar2;
   
-  if ((-1 < param_2) && (param_2 < 1)) {
-    Session_GetXuidEvenIfInactive(param_1,param_2);
-    cVar1 = Live_XUIDIsLocalPlayer();
-    if (cVar1 == '\0') {
-      uVar2 = *(undefined1 *)(param_2 * 0x30 + param_1 + 0x98);
-    }
-    else {
-      uVar2 = 1;
-    }
-    return uVar2;
+  if ((param_2 < 0) || (0 < param_2)) {
+    MyAssertHandler(0xffffffff821ad130,399,0,0xffffffff820461f8,0xffffffff820461d4,param_2);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff821ad130,399,0,0xffffffff820461f8,0xffffffff820461d4,param_2);
+  Session_GetXuidEvenIfInactive(param_1,param_2);
+  cVar1 = Live_XUIDIsLocalPlayer();
+  if (cVar1 == '\0') {
+    uVar2 = *(undefined1 *)(param_2 * 0x30 + param_1 + 0x98);
+  }
+  else {
+    uVar2 = 1;
+  }
+  return uVar2;
 }
 
 
 // 0827E5378  Voice_EnableMicIfAllowed  (xenon/xenon_voice.cpp:412)
 
-void Voice_EnableMicIfAllowed(void)
+void Voice_EnableMicIfAllowed(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined8 uVar1;
+  int iVar2;
+  
+  uVar1 = FUN_82a8cfdc();
+  iVar2 = Live_GetOurVoiceCommunicationSetting(param_2);
+  Voice_DisableMic(uVar1,param_2);
+  if (iVar2 != 2) {
+    Voice_EnableMic(uVar1,param_2);
+  }
+  return;
 }
 
 
@@ -253,7 +337,6 @@ undefined8 Voice_RegisterRemotePlayer(undefined8 param_1,longlong param_2,undefi
   lVar2 = Session_GetXuid(param_2,param_3);
   if (lVar2 == 0) {
     uVar3 = va(0xffffffff821ad508,0);
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821ad130,0x1b2,0,0xffffffff82000fd4,0xffffffff821ad4fc,uVar3);
   }
   lVar6 = param_2 + 0x78;
@@ -345,7 +428,6 @@ LAB_827e5520:
     if (*(char *)((int)puVar1 + iVar8 * 0x30 + 0x71) != '\0') {
       uVar3 = va(0xffffffff821ad2c0,lVar2,param_3,*(undefined8 *)(puVar1 + iVar8 * 0xc + 0x1e),
                  *(undefined8 *)(puVar1 + iVar8 * 0xc + 0x1e));
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff821ad130,0x21a,0,0xffffffff82000fd4,0xffffffff821ad28c,uVar3);
     }
     iVar4 = Session_HostNum(param_2);
@@ -400,7 +482,6 @@ undefined8 Voice_UnregisterRemotePlayer(undefined8 param_1,undefined8 param_2)
   }
   else {
     if (puVar4[4] == 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff821ad130,0x27c,0,0xffffffff82000bdc,0xffffffff821ad614);
     }
     lVar8 = *(longlong *)(puVar1 + 0x1e);
@@ -424,10 +505,9 @@ undefined8 Voice_UnregisterRemotePlayer(undefined8 param_1,undefined8 param_2)
         iVar5 = DAT_84238128._0_4_ + -1;
         DAT_84238128._0_4_ = iVar5;
         if (iVar5 < 0) {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff821ad130,0x290,0,0xffffffff82000bdc,0xffffffff821ad5d0);
         }
-        if (iVar5 == 0) {
+        if (DAT_84238128._0_4_ == 0) {
           DAT_84238120 = 0;
         }
         bVar2 = true;
@@ -475,7 +555,6 @@ void Voice_ClearRemoteTalkers(int param_1)
     Voice_UnregisterRemotePlayer(param_1,0);
   }
   if (*(char *)(param_1 + 0x71) != '\0') {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821ad130,0x2c8,0,0xffffffff82000bdc,0xffffffff821ad630);
   }
   Voice_DisableLocalMics(param_1);
@@ -510,31 +589,138 @@ undefined8 Voice_GetRegisteredPlayerCount(int param_1)
 
 // 0827E5B90  Voice_IncomingVoiceData  (xenon/xenon_voice.cpp:751)
 
-void Voice_IncomingVoiceData(void)
+ulonglong Voice_IncomingVoiceData
+                    (undefined8 param_1,undefined8 param_2,undefined8 param_3,longlong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  int iVar3;
+  ulonglong uVar1;
+  ulonglong uVar2;
+  int iVar4;
+  uint uVar5;
+  uint local_40 [16];
+  
+  iVar3 = FUN_82a8cfd0();
+  iVar4 = (int)param_2;
+  if (iVar4 < 0) {
+    MyAssertHandler(0xffffffff821ad130,0x2f6,0,0xffffffff82000bdc,0xffffffff821ad778);
+  }
+  if (0 < iVar4) {
+    MyAssertHandler(0xffffffff821ad130,0x2f7,0,0xffffffff82000bdc,0xffffffff8208e084);
+  }
+  uVar5 = (uint)param_4;
+  iVar4 = iVar4 * 0x30 + iVar3;
+  local_40[0] = uVar5;
+  if (*(char *)(iVar4 + 0x71) == '\0') {
+    Com_Printf(0x10,0xffffffff821ad728,param_2);
+    uVar1 = 0;
+  }
+  else if (*(longlong *)(iVar4 + 0x78) == 0) {
+    Com_Printf(0x10,0xffffffff821ad6ec);
+    uVar1 = 0;
+  }
+  else {
+    if (*(char *)(DAT_84214efc + 0x10) != '\0') {
+      Com_Printf(0x10,0xffffffff821ad6b0,param_4,param_2,*(longlong *)(iVar4 + 0x78),
+                 *(undefined2 *)param_3);
+    }
+    Profile_Begin(0x178);
+    uVar2 = (**(code **)(**(int **)(iVar3 + 8) + 0x58))
+                      (*(int **)(iVar3 + 8),*(undefined8 *)(iVar4 + 0x78),param_3,local_40);
+    Profile_EndInternal(0);
+    uVar1 = (ulonglong)local_40[0];
+    if ((*(char *)(DAT_84214efc + 0x10) != '\0') && (uVar5 != local_40[0])) {
+      Com_Printf(0x10,0xffffffff821ad684,param_4 - uVar1);
+      uVar1 = (ulonglong)local_40[0];
+    }
+    if ((int)((uVar2 & 0xffffffff) >> 0x1f) == 1) {
+      Com_PrintError(0x10,0xffffffff821ad658,uVar2);
+      uVar1 = 0;
+    }
+  }
+  return uVar1;
 }
 
 
 // 0827E5D48  Voice_GetLocalVoiceData  (xenon/xenon_voice.cpp:809)
 
-void Voice_GetLocalVoiceData(void)
+undefined4 Voice_GetLocalVoiceData(undefined8 param_1,undefined8 param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  int iVar2;
+  int iVar3;
+  char cVar5;
+  int iVar4;
+  undefined8 uVar1;
+  undefined4 local_40 [16];
+  
+  iVar2 = FUN_82a8cfd4();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff821ad130,0x331,0,0xffffffff82000bdc,0xffffffff82045860);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821ad130,0x332,0,0xffffffff82000bdc,0xffffffff821ad7c8);
+  }
+  iVar3 = CL_ControllerIndexFromClientNum(param_2);
+  if (*(char *)(iVar3 + iVar2 + 0xa0) != '\0') {
+    if (DAT_82b09bb0 == 0) {
+      if (DAT_82e7cdd8 != iVar3) {
+        return 0;
+      }
+    }
+    else {
+      cVar5 = CL_IsLocalClientActive(param_2);
+      if (cVar5 == '\0') {
+        return 0;
+      }
+    }
+    iVar4 = (**(code **)(**(int **)(iVar2 + 8) + 0x38))(*(int **)(iVar2 + 8),iVar3);
+    if (iVar4 != 0) {
+      local_40[0] = 0x2a;
+      Profile_Begin(0x179);
+      uVar1 = (**(code **)(**(int **)(iVar2 + 8) + 0x4c))
+                        (*(int **)(iVar2 + 8),iVar3,param_3,local_40,0);
+      Profile_EndInternal(0);
+      if (-1 < (int)uVar1) {
+        return local_40[0];
+      }
+      if ((int)uVar1 == -0x7ffffff6) {
+        return local_40[0];
+      }
+      Com_PrintError(0x10,0xffffffff821ad788,uVar1,iVar3);
+    }
+  }
+  return 0;
 }
 
 
 // 0827E5EC0  Voice_IsXuidTalking  (xenon/xenon_voice.cpp:869)
 
-void Voice_IsXuidTalking(void)
+bool Voice_IsXuidTalking(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar2;
+  undefined8 uVar1;
+  char cVar3;
+  bool bVar4;
+  
+  iVar2 = FUN_82a8cfdc();
+  uVar1 = Live_GetPortForLocalXUID(param_2);
+  if ((int)uVar1 < 0) {
+    iVar2 = (**(code **)(**(int **)(iVar2 + 8) + 0x3c))(*(int **)(iVar2 + 8),param_2);
+    bVar4 = iVar2 == 1;
+  }
+  else {
+    cVar3 = Live_IsSignedIn();
+    if (cVar3 == '\0') {
+      bVar4 = false;
+    }
+    else {
+      iVar2 = (**(code **)(**(int **)(iVar2 + 8) + 0x38))(*(int **)(iVar2 + 8),uVar1);
+      bVar4 = iVar2 == 1;
+    }
+  }
+  return bVar4;
 }
 
 
@@ -573,11 +759,21 @@ undefined8 Voice_GetTalkingCount(int param_1)
 
 // 0827E6028  Voice_IsHeadsetPresent  (xenon/xenon_voice.cpp:920)
 
-void Voice_IsHeadsetPresent(void)
+ulonglong Voice_IsHeadsetPresent(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int iVar2;
+  ulonglong uVar1;
+  
+  iVar2 = FUN_82a8cfd8();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff821ad130,0x399,0,0xffffffff82000bdc,0xffffffff82045860);
+  }
+  if (*(int *)(iVar2 + 8) == 0) {
+    MyAssertHandler(0xffffffff821ad130,0x39b,0,0xffffffff82000bdc,0xffffffff821ad1dc);
+  }
+  uVar1 = (**(code **)(**(int **)(iVar2 + 8) + 0x34))(*(int **)(iVar2 + 8),param_2);
+  return (-uVar1 & ~uVar1 & 0xffffffff) >> 0x1f;
 }
 
 
@@ -603,14 +799,14 @@ undefined8 Voice_IsPlayerGloballyMuted(undefined8 param_1,undefined8 param_2)
   int local_20 [4];
   
   iVar1 = XUserMuteListQuery(param_1,param_2,local_20);
-  if (iVar1 == 0) {
-    if (local_20[0] != 0) {
-      return 1;
+  if (iVar1 != 0) {
+    if (iVar1 == 0x4dd) {
+      return 0;
     }
-  }
-  else if (iVar1 != 0x4dd) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821ad130,0x3ba,0,0xffffffff82000bdc,0xffffffff821ad7d4);
+  }
+  if ((iVar1 != 0x4dd) && (local_20[0] != 0)) {
+    return 1;
   }
   return 0;
 }
@@ -618,11 +814,39 @@ undefined8 Voice_IsPlayerGloballyMuted(undefined8 param_1,undefined8 param_2)
 
 // 0827E6198  Voice_IsMemberMuted  (xenon/xenon_voice.cpp:970)
 
-void Voice_IsMemberMuted(void)
+undefined8 Voice_IsMemberMuted(undefined8 param_1,undefined8 param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar2;
+  char cVar3;
+  undefined8 uVar1;
+  longlong *plVar4;
+  int iVar5;
+  
+  iVar2 = FUN_82a8cfdc();
+  cVar3 = Voice_IsPlayerGloballyMuted(param_2,param_3);
+  if (cVar3 == '\0') {
+    iVar5 = 0;
+    plVar4 = (longlong *)(iVar2 + 0x78);
+    do {
+      if ((*(char *)((int)plVar4 + -7) != '\0') && (*plVar4 == param_3)) {
+        if (0 < iVar5) {
+          MyAssertHandler(0xffffffff821ad130,0x3d1,0,0xffffffff820461f8,0xffffffff821ad808,iVar5);
+        }
+        if ((-1 < iVar5) && (*(char *)(iVar5 * 0x30 + iVar2 + 0x99) != '\0')) {
+          return 1;
+        }
+        return 0;
+      }
+      iVar5 = iVar5 + 1;
+      plVar4 = plVar4 + 6;
+    } while (iVar5 < 1);
+    uVar1 = 0;
+  }
+  else {
+    uVar1 = 1;
+  }
+  return uVar1;
 }
 
 
@@ -651,8 +875,9 @@ void Voice_MuteMember(int param_1,int param_2)
     *(undefined1 *)(param_1 + 0x99) = 1;
     return;
   }
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff821ad130,0x3e5,0,0xffffffff82000bdc,0xffffffff821ad818);
+  *(undefined1 *)(param_1 + 0x99) = 1;
+  return;
 }
 
 
@@ -669,7 +894,8 @@ void Voice_UnmuteMember(int param_1,int param_2)
     *(undefined1 *)(param_1 + 0x99) = 0;
     return;
   }
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff821ad130,0x3f8,0,0xffffffff82000bdc,0xffffffff821ad818);
+  *(undefined1 *)(param_1 + 0x99) = 0;
+  return;
 }
 

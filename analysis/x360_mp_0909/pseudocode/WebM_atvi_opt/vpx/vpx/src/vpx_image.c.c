@@ -197,8 +197,22 @@ undefined8 vpx_img_set_rect(uint *param_1,uint param_2,uint param_3,uint param_4
 void vpx_img_flip(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  
+  iVar1 = FUN_82c7e528();
+  iVar3 = *(uint *)(iVar1 + 0x10) - 1;
+  iVar2 = (*(uint *)(iVar1 + 0x10) >> (*(uint *)(iVar1 + 0x18) & 0x3f)) - 1;
+  *(int *)(iVar1 + 0x1c) = *(int *)(iVar1 + 0x2c) * iVar3 + *(int *)(iVar1 + 0x1c);
+  *(int *)(iVar1 + 0x20) = *(int *)(iVar1 + 0x30) * iVar2 + *(int *)(iVar1 + 0x20);
+  *(int *)(iVar1 + 0x24) = *(int *)(iVar1 + 0x34) * iVar2 + *(int *)(iVar1 + 0x24);
+  *(int *)(iVar1 + 0x2c) = -*(int *)(iVar1 + 0x2c);
+  *(int *)(iVar1 + 0x30) = -*(int *)(iVar1 + 0x30);
+  *(int *)(iVar1 + 0x34) = -*(int *)(iVar1 + 0x34);
+  *(int *)(iVar1 + 0x28) = *(int *)(iVar1 + 0x38) * iVar3 + *(int *)(iVar1 + 0x28);
+  *(int *)(iVar1 + 0x38) = -*(int *)(iVar1 + 0x38);
+  return;
 }
 
 

@@ -2,51 +2,128 @@
 
 // 082BD82D8  XUserWriteAchievements  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/xuser.c:76)
 
-void XUserWriteAchievements(void)
+uint XUserWriteAchievements(undefined8 param_1,undefined4 param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  uint uVar2;
+  undefined4 local_30;
+  undefined4 local_2c;
+  
+  local_30 = FUN_82c7e52c();
+  local_2c = param_2;
+  iVar1 = XMsgStartIORequest(0xfb,0xb0008,param_3,&local_30,8);
+  if (iVar1 < 0) {
+    uVar2 = 0x65b;
+  }
+  else if ((param_3 & 0xffffffff) == 0) {
+    iVar1 = RtlGetLastError();
+    uVar2 = iVar1 >> 0x1f & 0x65b;
+  }
+  else {
+    uVar2 = 0x3e5;
+  }
+  return uVar2;
 }
 
 
 // 082BD8358  XUserSetContextEx  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/xuser.c:188)
 
-void XUserSetContextEx(void)
+ulonglong XUserSetContextEx(undefined8 param_1,undefined4 param_2,undefined4 param_3,
+                           ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar2;
+  longlong lVar1;
+  ulonglong uVar3;
+  undefined4 local_40 [2];
+  undefined8 local_38;
+  undefined4 local_30;
+  undefined4 local_2c;
+  
+  local_40[0] = FUN_82c7e528();
+  local_38 = 0;
+  local_30 = param_2;
+  local_2c = param_3;
+  iVar2 = XMsgStartIORequest(0xfb,0xb0006,param_4,local_40,0x18);
+  if (iVar2 < 0) {
+    uVar3 = 0x65b;
+  }
+  else if ((param_4 & 0xffffffff) == 0) {
+    lVar1 = RtlGetLastError();
+    uVar3 = -(ulonglong)(lVar1 != 0) & 0x65b;
+  }
+  else {
+    uVar3 = 0x3e5;
+  }
+  return uVar3;
 }
 
 
 // 082BD83F0  XUserSetContext  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/xuser.c:231)
 
-void XUserSetContext(void)
+void XUserSetContext(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined8 uVar1;
+  
+  uVar1 = FUN_82c7e52c();
+  XUserSetContextEx(uVar1,param_2,param_3,0);
+  return;
 }
 
 
 // 082BD8430  XUserSetPropertyEx  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/xuser.c:250)
 
-void XUserSetPropertyEx(void)
+ulonglong XUserSetPropertyEx(undefined8 param_1,ulonglong param_2,undefined4 param_3,
+                            undefined4 param_4,ulonglong param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int iVar3;
+  ulonglong uVar1;
+  longlong lVar2;
+  undefined4 local_50 [2];
+  undefined8 local_48;
+  undefined4 local_40;
+  undefined4 local_3c;
+  undefined4 local_38;
+  
+  local_50[0] = FUN_82c7e524();
+  local_40 = (undefined4)param_2;
+  local_48 = 0;
+  local_3c = param_3;
+  local_38 = param_4;
+  if (((param_2 & 0xf0000000) == 0x40000000) &&
+     (iVar3 = XexCheckExecutablePrivilege(0x24), iVar3 == 0)) {
+    uVar1 = 5;
+  }
+  else {
+    iVar3 = XMsgStartIORequest(0xfb,0xb0007,param_5,local_50,0x20);
+    if (iVar3 < 0) {
+      uVar1 = 0x65b;
+    }
+    else if ((param_5 & 0xffffffff) == 0) {
+      lVar2 = RtlGetLastError();
+      uVar1 = -(ulonglong)(lVar2 != 0) & 0x65b;
+    }
+    else {
+      uVar1 = 0x3e5;
+    }
+  }
+  return uVar1;
 }
 
 
 // 082BD84F8  XUserSetProperty  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/xuser.c:306)
 
-void XUserSetProperty(void)
+void XUserSetProperty(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined8 uVar1;
+  
+  uVar1 = FUN_82c7e528();
+  XUserSetPropertyEx(uVar1,param_2,param_3,param_4,0);
+  return;
 }
 
 
@@ -65,11 +142,14 @@ undefined8 XUserGetXUID(undefined8 param_1,undefined8 param_2)
 
 // 082BD8540  XUserGetName  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/xuser.c:339)
 
-void XUserGetName(void)
+undefined8 XUserGetName(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined8 uVar1;
+  
+  uVar1 = FUN_82c7e52c();
+  uVar1 = XamUserGetName(uVar1,param_2,param_3);
+  return uVar1;
 }
 
 
@@ -87,21 +167,53 @@ undefined8 XUserGetSigninState(undefined8 param_1)
 
 // 082BD85C0  XUserAreUsersFriends  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/xuser.c:368)
 
-void XUserAreUsersFriends(void)
+undefined8
+XUserAreUsersFriends
+          (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+          undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  undefined8 uVar1;
+  
+  uVar1 = FUN_82c7e524();
+  uVar1 = XamUserAreUsersFriends(uVar1,param_2,param_3,param_4,param_5);
+  return uVar1;
 }
 
 
 // 082BD8610  XUserCheckPrivilege  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/xuser.c:387)
 
-void XUserCheckPrivilege(void)
+undefined8 XUserCheckPrivilege(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  ulonglong uVar1;
+  uint uVar3;
+  int iVar4;
+  undefined8 uVar2;
+  ulonglong uVar5;
+  
+  uVar1 = FUN_82c7e528();
+  uVar3 = XamGetSystemVersion();
+  if (uVar3 < 0x20096b00) {
+    if ((uVar1 & 0xffffffff) == 0xff) {
+      uVar5 = 0;
+      do {
+        iVar4 = XamUserGetSigninState(uVar5);
+        if (iVar4 == 1) goto LAB_82bd866c;
+        uVar5 = uVar5 + 1;
+      } while ((uVar5 & 0xffffffff) < 4);
+    }
+    else {
+      iVar4 = XamUserGetSigninState(uVar1);
+      if (iVar4 == 1) {
+LAB_82bd866c:
+        *(undefined4 *)param_3 = 0;
+        return 0x4dd;
+      }
+    }
+  }
+  uVar2 = XamUserCheckPrivilege(uVar1,param_2,param_3);
+  return uVar2;
 }
 
 

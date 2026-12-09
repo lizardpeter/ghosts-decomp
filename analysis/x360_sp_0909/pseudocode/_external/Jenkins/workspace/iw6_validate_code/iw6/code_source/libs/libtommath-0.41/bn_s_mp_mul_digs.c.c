@@ -2,10 +2,81 @@
 
 // 082A88D50  s_mp_mul_digs  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtommath-0.41/bn_s_mp_mul_digs.c:23)
 
-void s_mp_mul_digs(void)
+undefined8 s_mp_mul_digs(undefined8 param_1,undefined8 param_2,undefined8 param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  uint uVar1;
+  uint *puVar3;
+  undefined8 uVar2;
+  uint *puVar4;
+  int iVar5;
+  ulonglong uVar6;
+  int iVar7;
+  ulonglong uVar8;
+  uint *puVar9;
+  ulonglong uVar10;
+  uint uVar11;
+  uint *puVar12;
+  int iVar13;
+  ulonglong uVar14;
+  int local_50 [3];
+  int local_44;
+  
+  puVar3 = (uint *)FUN_82a8cfd0();
+  iVar7 = (int)param_4;
+  puVar4 = (uint *)param_2;
+  if (iVar7 < 0x200) {
+    uVar11 = *puVar3;
+    if ((int)*puVar4 <= (int)*puVar3) {
+      uVar11 = *puVar4;
+    }
+    if ((int)uVar11 < 0x100) {
+      uVar2 = fast_s_mp_mul_digs(puVar3,param_2,param_3,param_4);
+      return uVar2;
+    }
+  }
+  uVar2 = mp_init_size(local_50,param_4);
+  if ((int)uVar2 == 0) {
+    uVar11 = *puVar3;
+    iVar13 = 0;
+    if (0 < (int)uVar11) {
+      iVar5 = 0;
+      do {
+        uVar8 = 0;
+        uVar10 = (ulonglong)*puVar4;
+        if ((int)param_4 <= (int)*puVar4) {
+          uVar10 = param_4;
+        }
+        puVar12 = (uint *)(iVar5 + local_44);
+        uVar1 = *(uint *)(puVar3[3] + iVar5);
+        uVar6 = 0;
+        if (0 < (int)uVar10) {
+          puVar9 = (uint *)(puVar4[3] - 4);
+          uVar14 = uVar10;
+          do {
+            puVar9 = puVar9 + 1;
+            uVar8 = (ulonglong)*puVar9 * (ulonglong)uVar1 + (ulonglong)*puVar12 + uVar8;
+            *puVar12 = (uint)uVar8 & 0xfffffff;
+            puVar12 = puVar12 + 1;
+            uVar8 = uVar8 >> 0x1c & 0xffffffff;
+            uVar14 = uVar14 - 1;
+            uVar6 = uVar10;
+          } while (uVar14 != 0);
+        }
+        if ((int)uVar6 + iVar13 < iVar7) {
+          *puVar12 = (uint)uVar8;
+        }
+        iVar13 = iVar13 + 1;
+        param_4 = param_4 - 1;
+        iVar5 = iVar5 + 4;
+      } while (iVar13 < (int)uVar11);
+    }
+    local_50[0] = iVar7;
+    mp_clamp(local_50);
+    mp_exch(local_50,param_3);
+    mp_clear(local_50);
+    uVar2 = 0;
+  }
+  return uVar2;
 }
 

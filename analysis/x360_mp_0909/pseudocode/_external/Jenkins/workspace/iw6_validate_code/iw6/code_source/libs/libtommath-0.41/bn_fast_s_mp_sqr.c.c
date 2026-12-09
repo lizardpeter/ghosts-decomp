@@ -2,10 +2,120 @@
 
 // 082C7B158  fast_s_mp_sqr  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtommath-0.41/bn_fast_s_mp_sqr.c:29)
 
-void fast_s_mp_sqr(void)
+undefined8 fast_s_mp_sqr(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e508();
+  uint uVar1;
+  uint uVar2;
+  uint *puVar3;
+  uint *puVar5;
+  undefined8 uVar4;
+  int iVar8;
+  longlong lVar6;
+  ulonglong uVar7;
+  longlong lVar9;
+  uint uVar10;
+  int iVar11;
+  uint *puVar12;
+  uint *puVar13;
+  uint *puVar14;
+  uint *puVar15;
+  uint uVar16;
+  longlong lVar17;
+  int iVar18;
+  ulonglong uVar19;
+  longlong lVar20;
+  uint uVar21;
+  uint auStack_874 [513];
+  uintptr_t local_70;
+  
+  puVar5 = (uint *)FUN_82c7e508();
+  puVar13 = (uint *)param_2;
+  lVar17 = ((ulonglong)*puVar5 & 0x7fffffff) << 1;
+  iVar18 = (int)lVar17;
+  local_70 = DAT_82e17f60;
+  if (((int)puVar13[1] < iVar18) && (uVar4 = mp_grow(param_2,lVar17), (int)uVar4 != 0)) {
+    __security_check_cookie(local_70);
+  }
+  else {
+    uVar19 = 0;
+    uVar21 = 0;
+    if (0 < iVar18) {
+      uVar1 = *puVar5;
+      uVar2 = puVar5[3];
+      uVar16 = uVar1 - 1;
+      puVar15 = auStack_874;
+      do {
+        lVar20 = 0;
+        uVar10 = uVar16;
+        if ((int)uVar21 <= (int)uVar16) {
+          uVar10 = uVar21;
+        }
+        iVar11 = uVar21 - uVar10;
+        iVar8 = uVar1 - iVar11;
+        puVar12 = (uint *)(iVar11 * 4 + uVar2);
+        puVar14 = (uint *)(uVar10 * 4 + uVar2);
+        if ((int)(uVar10 + 1) <= iVar8) {
+          iVar8 = uVar10 + 1;
+        }
+        iVar11 = (int)((uVar10 - iVar11) + 1) >> 1;
+        if (iVar11 <= iVar8) {
+          iVar8 = iVar11;
+        }
+        lVar9 = 0;
+        lVar6 = 0;
+        iVar11 = 0;
+        if (1 < iVar8) {
+          do {
+            uVar10 = *puVar14;
+            iVar11 = iVar11 + 2;
+            puVar3 = puVar14 + -1;
+            puVar14 = puVar14 + -2;
+            lVar9 = (ulonglong)uVar10 * (ulonglong)*puVar12 + lVar9;
+            lVar6 = (ulonglong)*puVar3 * (ulonglong)puVar12[1] + lVar6;
+            puVar12 = puVar12 + 2;
+          } while (iVar11 < iVar8 + -1);
+        }
+        if (iVar11 < iVar8) {
+          lVar20 = (ulonglong)*puVar14 * (ulonglong)*puVar12;
+        }
+        uVar19 = (lVar6 + lVar9 + lVar20) * 2 + uVar19;
+        if ((uVar21 & 1) == 0) {
+          uVar7 = (ulonglong)*(uint *)(((int)uVar21 >> 1) * 4 + puVar5[3]);
+          uVar19 = uVar7 * uVar7 + uVar19;
+        }
+        uVar21 = uVar21 + 1;
+        puVar15 = puVar15 + 1;
+        *puVar15 = (uint)uVar19 & 0xfffffff;
+        uVar19 = uVar19 >> 0x1c;
+      } while ((int)uVar21 < iVar18);
+    }
+    uVar21 = *puVar13;
+    puVar15 = (uint *)puVar13[3];
+    *puVar13 = *puVar5 << 1;
+    lVar20 = 0;
+    if (0 < iVar18) {
+      puVar13 = auStack_874;
+      lVar6 = lVar17;
+      do {
+        puVar13 = puVar13 + 1;
+        *puVar15 = *puVar13 & 0xfffffff;
+        puVar15 = puVar15 + 1;
+        lVar6 = lVar6 + -1;
+        lVar20 = lVar17;
+      } while (lVar6 != 0);
+    }
+    if ((int)lVar20 < (int)uVar21) {
+      puVar15 = puVar15 + -1;
+      for (lVar20 = (ulonglong)uVar21 - lVar20; lVar20 != 0; lVar20 = lVar20 + -1) {
+        puVar15 = puVar15 + 1;
+        *puVar15 = 0;
+      }
+    }
+    mp_clamp(param_2);
+    __security_check_cookie(local_70);
+    uVar4 = 0;
+  }
+  return uVar4;
 }
 

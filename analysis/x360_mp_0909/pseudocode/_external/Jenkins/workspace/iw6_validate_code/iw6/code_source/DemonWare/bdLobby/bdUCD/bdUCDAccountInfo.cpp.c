@@ -26,11 +26,30 @@ undefined4 * bdUCDAccountInfo__bdUCDAccountInfo(undefined4 *param_1)
 
 // 082C5D520  bdByteBuffer::bdByteBuffer  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdbytebuffer.inl:36)
 
-void bdByteBuffer__bdByteBuffer(void)
+undefined4 *
+bdByteBuffer__bdByteBuffer(undefined8 param_1,void *param_2,ulonglong param_3,undefined1 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined4 *puVar1;
+  void *_Dst;
+  
+  puVar1 = (undefined4 *)FUN_82c7e528();
+  puVar1[1] = 0;
+  puVar1[2] = (size_t)param_3;
+  *(undefined1 *)(puVar1 + 6) = param_4;
+  *(undefined1 *)((int)puVar1 + 0x19) = param_4;
+  puVar1[3] = 0;
+  *(undefined1 *)((int)puVar1 + 0x1a) = 0;
+  *puVar1 = &PTR_bdByteBuffer___scalar_deleting_destructor__822afb20;
+  if ((param_3 & 0xffffffff) != 0) {
+    _Dst = (void *)bdMemory__allocate(param_3);
+    puVar1[3] = _Dst;
+    *(undefined1 *)((int)puVar1 + 0x1a) = 1;
+    memcpy(_Dst,param_2,(size_t)param_3);
+  }
+  puVar1[5] = puVar1[3];
+  puVar1[4] = puVar1[3];
+  return puVar1;
 }
 
 
@@ -233,9 +252,9 @@ void * bdUCDAccountInfo__setAESKey(int param_1,void *param_2)
   void *pvVar1;
   
   if (param_2 == (void *)0x0) {
-                    /* WARNING: Subroutine does not return */
-    MyAssertHandler(0xffffffff822b4810,0x80,0,0xffffffff82001044,0xffffffff822b38fc,
-                    0xffffffff822b47f8);
+    pvVar1 = (void *)MyAssertHandler(0xffffffff822b4810,0x80,0,0xffffffff82001044,0xffffffff822b38fc
+                                     ,0xffffffff822b47f8);
+    return pvVar1;
   }
   pvVar1 = memcpy((void *)(param_1 + 0x3e1),param_2,0x18);
   return pvVar1;

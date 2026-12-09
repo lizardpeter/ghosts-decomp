@@ -5,7 +5,21 @@
 void GfxCloudSurfIter__SkipToNextDrawGroup(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  uint uVar1;
+  uint uVar2;
+  uint *puVar3;
+  uint *puVar4;
+  
+  puVar3 = (uint *)FUN_82c7e520();
+  uVar1 = *(uint *)*puVar3;
+  do {
+    if (puVar3[1] <= *puVar3) {
+      MyAssertHandler(0xffffffff82242200,0x4d,0,0xffffffff82000c0c,0xffffffff8224225c);
+    }
+    uVar2 = *puVar3;
+    puVar4 = (uint *)(uVar2 + 4);
+    *puVar3 = (uint)puVar4;
+  } while ((uVar2 + 4 != puVar3[1]) && ((*puVar4 & 0xffff00ff) == (uVar1 & 0xffff00ff)));
+  return;
 }
 

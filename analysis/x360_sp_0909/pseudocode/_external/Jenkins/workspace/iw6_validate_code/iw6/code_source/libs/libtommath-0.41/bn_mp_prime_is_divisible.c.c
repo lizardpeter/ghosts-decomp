@@ -2,10 +2,29 @@
 
 // 082A8C3E8  mp_prime_is_divisible  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtommath-0.41/bn_mp_prime_is_divisible.c:24)
 
-void mp_prime_is_divisible(void)
+undefined8 mp_prime_is_divisible(undefined8 param_1,undefined4 *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  undefined8 uVar1;
+  undefined8 uVar2;
+  undefined4 *puVar3;
+  int local_30 [12];
+  
+  uVar1 = FUN_82a8cfd8();
+  puVar3 = &DAT_8224d060;
+  *param_2 = 0;
+  while( true ) {
+    uVar2 = mp_mod_d(uVar1,*puVar3,local_30);
+    if ((int)uVar2 != 0) {
+      return uVar2;
+    }
+    if (local_30[0] == 0) break;
+    puVar3 = puVar3 + 1;
+    if (-0x7ddb2ba1 < (int)puVar3) {
+      return uVar2;
+    }
+  }
+  *param_2 = 1;
+  return 0;
 }
 

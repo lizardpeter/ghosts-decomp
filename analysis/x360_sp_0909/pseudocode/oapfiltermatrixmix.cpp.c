@@ -72,11 +72,25 @@ void OAPIPELINE__FilterMatrixMixFromFl32MonoToMonoVmx(void)
 
 // 082A40F20  OAPIPELINE::FilterMatrixMixFromFl32MonoToStereoVmx  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/oapipeline/source/core/oapfiltermatrixmix.cpp:476)
 
+/* WARNING: Control flow encountered bad instruction data */
+
 void OAPIPELINE__FilterMatrixMixFromFl32MonoToStereoVmx(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined1 in_vs32 [16];
+  undefined1 in_vs38 [16];
+  undefined1 in_vs39 [16];
+  undefined1 in_vs41 [16];
+  undefined1 in_vs42 [16];
+  undefined1 in_vs62 [16];
+  
   FUN_82a8cfdc();
+  altv300_23(in_vs39,in_vs38);
+  altv300_21(in_vs32,in_vs62);
+  altv300_21(in_vs32,in_vs41);
+  altv300_23(in_vs39,in_vs42);
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
 }
 
 

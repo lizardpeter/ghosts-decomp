@@ -17,8 +17,35 @@ void bdHashMap<bdString,bdArray<bdString>,bdHashingClass>___bdHashMap<bdString,b
 void bdHashMap<bdString,bdArray<bdString>,bdHashingClass>__clear(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  int iVar1;
+  int iVar2;
+  undefined4 *puVar3;
+  uint uVar4;
+  int iVar5;
+  
+  puVar3 = (undefined4 *)FUN_82c7e520();
+  if (puVar3[6] != 0) {
+    MyAssertHandler(0xffffffff822b19a0,0x31,0,0xffffffff82001044,0xffffffff822b2678,
+                    0xffffffff822b2bf8);
+  }
+  uVar4 = 0;
+  if (puVar3[1] != 0) {
+    iVar5 = 0;
+    do {
+      iVar2 = *(int *)(puVar3[4] + iVar5);
+      while (iVar2 != 0) {
+        iVar1 = *(int *)(iVar2 + 0x10);
+        bdHashMap<bdString,bdArray<bdString>,bdHashingClass>__Node___Node(iVar2);
+        bdMemory__deallocate(iVar2);
+        iVar2 = iVar1;
+      }
+      uVar4 = uVar4 + 1;
+      *(undefined4 *)(puVar3[4] + iVar5) = 0;
+      iVar5 = iVar5 + 4;
+    } while (uVar4 < (uint)puVar3[1]);
+  }
+  *puVar3 = 0;
+  return;
 }
 
 
@@ -33,11 +60,35 @@ void bdString__operator_delete(void)
 
 // 082C6B5F0  bdArray<bdString>::increaseCapacity  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdarray.inl:137)
 
-void bdArray<bdString>__increaseCapacity(void)
+void bdArray<bdString>__increaseCapacity(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  uint *puVar1;
+  ulonglong uVar2;
+  undefined8 uVar3;
+  ulonglong uVar4;
+  ulonglong uVar5;
+  
+  puVar1 = (uint *)FUN_82c7e524();
+  uVar2 = (ulonglong)puVar1[1];
+  if ((param_2 & 0xffffffff) <= uVar2) {
+    param_2 = uVar2;
+  }
+  uVar2 = uVar2 + param_2;
+  uVar3 = 0;
+  if (uVar2 != 0) {
+    uVar3 = bdMemory__allocate((uVar2 & 0x3fffffff) << 2);
+    bdArray<bdString>__copyConstructArrayArray(puVar1,uVar3,*puVar1,puVar1[2]);
+  }
+  uVar4 = (ulonglong)*puVar1;
+  for (uVar5 = (ulonglong)puVar1[2]; uVar5 != 0; uVar5 = uVar5 - 1) {
+    bdString___bdString(uVar4);
+    uVar4 = uVar4 + 4;
+  }
+  bdMemory__deallocate(*puVar1);
+  *puVar1 = (uint)uVar3;
+  puVar1[1] = (uint)uVar2;
+  return;
 }
 
 
@@ -46,8 +97,21 @@ void bdArray<bdString>__increaseCapacity(void)
 void bdArray<bdString>__clear(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  uint *puVar1;
+  ulonglong uVar2;
+  ulonglong uVar3;
+  
+  puVar1 = (uint *)FUN_82c7e52c();
+  uVar2 = (ulonglong)*puVar1;
+  for (uVar3 = (ulonglong)puVar1[2]; uVar3 != 0; uVar3 = uVar3 - 1) {
+    bdString___bdString(uVar2);
+    uVar2 = uVar2 + 4;
+  }
+  bdMemory__deallocate(*puVar1);
+  *puVar1 = 0;
+  puVar1[2] = 0;
+  puVar1[1] = 0;
+  return;
 }
 
 
@@ -71,18 +135,49 @@ void bdArray<bdString>__pushBack(uint *param_1,undefined8 param_2)
 void bdLSPEnumerator___bdLSPEnumerator(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  
+  iVar1 = FUN_82c7e52c();
+  if (*(int *)(iVar1 + 0x40) != 0) {
+    XCancelOverlapped(iVar1 + 0x1c);
+    CloseHandle(*(HANDLE *)(iVar1 + 0x40));
+    *(undefined4 *)(iVar1 + 0x40) = 0;
+  }
+  if (*(int *)(iVar1 + 0x38) != 0) {
+    bdMemory__deallocate();
+    *(undefined4 *)(iVar1 + 0x38) = 0;
+  }
+  bdHashMap<bdString,bdArray<bdString>,bdHashingClass>__clear(iVar1);
+  bdMemory__deallocate(*(undefined4 *)(iVar1 + 0x10));
+  return;
 }
 
 
 // 082C6B570  bdArray<bdString>::copyConstructArrayArray  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdarray.inl:466)
 
-void bdArray<bdString>__copyConstructArrayArray(void)
+void bdArray<bdString>__copyConstructArrayArray
+               (undefined8 param_1,ulonglong param_2,longlong param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined4 uVar1;
+  int iVar2;
+  longlong lVar3;
+  
+  iVar2 = (int)param_4;
+  uVar1 = (undefined4)((ulonglong)param_4 >> 0x20);
   FUN_82c7e528();
+  if (iVar2 != 0) {
+    param_3 = param_3 - param_2;
+    lVar3 = CONCAT44(uVar1,iVar2);
+    do {
+      if ((param_2 & 0xffffffff) != 0) {
+        bdString__bdString(param_2,param_3 + param_2);
+      }
+      lVar3 = lVar3 + -1;
+      param_2 = param_2 + 4;
+    } while (lVar3 != 0);
+  }
+  return;
 }
 
 

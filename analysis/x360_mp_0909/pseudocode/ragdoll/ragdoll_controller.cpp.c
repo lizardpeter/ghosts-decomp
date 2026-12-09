@@ -6,7 +6,6 @@ longlong Ragdoll_HandleBody(longlong param_1)
 
 {
   if (0x27 < (param_1 - 1U & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82221248,0x1f,0,0xffffffff822212a4,param_1 + -1,0x28);
   }
   return param_1 * 0xa2c + -0x7b718ff4;
@@ -19,11 +18,9 @@ int Ragdoll_BodyBoneOrientations(int param_1)
 
 {
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82221248,0x2a,0,0xffffffff82000c0c,0xffffffff82002f50);
   }
   if (1 < *(uint *)(param_1 + 0xdc)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82221248,0x2b,0,0xffffffff822212e8,*(uint *)(param_1 + 0xdc),2);
   }
   return *(int *)(param_1 + 0xdc) * 0x340 + param_1 + 0xe0;
@@ -36,11 +33,9 @@ int Ragdoll_BodyPrevBoneOrientations(int param_1)
 
 {
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82221248,0x32,0,0xffffffff82000c0c,0xffffffff82002f50);
   }
   if (1 < *(uint *)(param_1 + 0xdc)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82221248,0x33,0,0xffffffff822212e8,*(uint *)(param_1 + 0xdc),2);
   }
   return (*(uint *)(param_1 + 0xdc) ^ 1) * 0x340 + param_1 + 0xe0;
@@ -79,11 +74,9 @@ void Ragdoll_DoControllers(undefined8 param_1,ulonglong param_2,undefined8 param
   FUN_82c7e504();
   iVar6 = FUN_82c7e980();
   if (iVar6 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82221248,0x45,0,0xffffffff82000c0c,0xffffffff8204b630);
   }
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82221248,0x46,0,0xffffffff82000c0c,0xffffffff82002e30);
   }
   if ((*(char *)(iVar6 + 4) != '\0') && ((*(int *)(iVar6 + 8) != 0 || (*(int *)(iVar6 + 0xc) != 0)))
@@ -95,7 +88,6 @@ void Ragdoll_DoControllers(undefined8 param_1,ulonglong param_2,undefined8 param
     if (*(char *)((int)param_2 + 10) != '\0') {
       iVar6 = Ragdoll_HandleBody(iVar7);
       if (iVar6 == 0) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff82221248,0x5e,0,0xffffffff82000c0c,0xffffffff82002f50);
       }
       cVar9 = Ragdoll_BodyPoseValid(iVar6);
@@ -139,8 +131,8 @@ void Ragdoll_DoControllers(undefined8 param_1,ulonglong param_2,undefined8 param
                 pfVar5[7] = (float)(dVar16 / dVar13);
               }
               if (((uint)pfVar5[7] & 0x7f800000) == 0x7f800000) {
-                    /* WARNING: Subroutine does not return */
-                MyAssertHandler(0xffffffff82221330,0x3ce,0,0xffffffff82000c0c,0xffffffff8204d59c);
+                dVar14 = (double)MyAssertHandler(0xffffffff82221330,0x3ce,0,0xffffffff82000c0c,
+                                                 0xffffffff8204d59c);
               }
             }
             iVar10 = iVar10 + 1;
@@ -180,8 +172,8 @@ void Ragdoll_DoControllers(undefined8 param_1,ulonglong param_2,undefined8 param
                 pfVar12[7] = (float)(dVar16 / dVar13);
               }
               if (((uint)pfVar12[7] & 0x7f800000) == 0x7f800000) {
-                    /* WARNING: Subroutine does not return */
-                MyAssertHandler(0xffffffff82221330,0x3ce,0,0xffffffff82000c0c,0xffffffff8204d59c);
+                dVar14 = (double)MyAssertHandler(0xffffffff82221330,0x3ce,0,0xffffffff82000c0c,
+                                                 0xffffffff8204d59c);
               }
             }
             iVar10 = iVar10 + 1;

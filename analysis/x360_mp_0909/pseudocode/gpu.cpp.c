@@ -16,10 +16,33 @@ void D3DDevice_GpuDisownAll(undefined8 *param_1)
 
 // 082BA2780  D3DDevice_GpuBeginShaderConstantF4  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/gpu.cpp:618)
 
-void D3DDevice_GpuBeginShaderConstantF4(void)
+uint * D3DDevice_GpuBeginShaderConstantF4
+                 (undefined8 param_1,longlong param_2,longlong param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined4 *puVar1;
+  uint *puVar2;
+  int iVar3;
+  int iVar4;
+  uint *puVar5;
+  
+  iVar3 = FUN_82c7e528();
+  param_4 = param_4 & 0x3fffffff;
+  iVar4 = D3D__CDevice__BeginRingBig(iVar3,param_4 * 4 + 5);
+  if (iVar4 == 0) {
+    puVar5 = (uint *)0x0;
+  }
+  else {
+    puVar1 = (undefined4 *)(iVar4 + 4);
+    *puVar1 = 0x80000000;
+    *(undefined4 *)(iVar4 + 8) = 0x80000000;
+    *(undefined4 *)(iVar4 + 0xc) = 0x80000000;
+    puVar2 = (uint *)((int)puVar1 + (0xfffffff8U - (int)puVar1 & 0xf));
+    *puVar2 = *(uint *)(iVar3 + 0x3324) | (uint)(param_4 << 0x12) | 0xc0005600;
+    puVar5 = puVar2 + 2;
+    puVar2[1] = (uint)(((param_2 + 0x10U & 0xffffff) * 0x100 + param_3 & 0xffffffff) << 2);
+    *(int *)(iVar3 + 0x30) = (int)puVar5 + (int)(param_4 << 4) + -4;
+  }
+  return puVar5;
 }
 

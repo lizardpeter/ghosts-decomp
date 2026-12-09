@@ -81,6 +81,45 @@ LAB_8296f834:
 ; 08296F8E8  MallocHeapAlloc  (xenon/xenon_malloc_replace.cpp:105)
   08296F8E8  7D8802A6             mfspr r12,LR
   08296F8EC  4830EC41             bl 0x82c7e52c
+  08296F8F0  9421FF90             stwu r1,-0x70(r1)
+  08296F8F4  3D60846E             lis r11,-0x7b92
+  08296F8F8  7C7D1B78             or r29,r3,r3
+  08296F8FC  7C9F2378             or r31,r4,r4
+  08296F900  894BEE00             lbz r10,-0x1200(r11)
+  08296F904  2B0A0000             cmplwi cr6,r10,0x0
+  08296F908  409A0008             bne cr6,0x8296f910
+  08296F90C  4BFFFEDD             bl 0x8296f7e8
+LAB_8296f910:
+  08296F910  38600022             li r3,0x22
+  08296F914  4BFD759D             bl 0x82946eb0
+  08296F918  3D60846E             lis r11,-0x7b92
+  08296F91C  38C00000             li r6,0x0
+  08296F920  3BCBCDD8             subi r30,r11,0x3228
+  08296F924  7FE5FB78             or r5,r31,r31
+  08296F928  7FC3F378             or r3,r30,r30
+  08296F92C  7FA4EB78             or r4,r29,r29
+  08296F930  4BFC30E1             bl 0x82932a10
+  08296F934  7C7F1B78             or r31,r3,r3
+  08296F938  38600022             li r3,0x22
+  08296F93C  4BFD75DD             bl 0x82946f18
+  08296F940  2B1F0000             cmplwi cr6,r31,0x0
+  08296F944  409A0034             bne cr6,0x8296f978
+  08296F948  3D608221             lis r11,-0x7ddf
+  08296F94C  7FA5EB78             or r5,r29,r29
+  08296F950  388BF7C0             subi r4,r11,0x840
+  08296F954  38600000             li r3,0x0
+  08296F958  4BDFA591             bl 0x82769ee8
+  08296F95C  7FC3F378             or r3,r30,r30
+  08296F960  4BFC2E89             bl 0x829327e8
+  08296F964  3D408221             lis r10,-0x7ddf
+  08296F968  38A00064             li r5,0x64
+  08296F96C  388AF748             subi r4,r10,0x8b8
+  08296F970  38600011             li r3,0x11
+  08296F974  4800D06D             bl 0x8297c9e0
+LAB_8296f978:
+  08296F978  7FE3FB78             or r3,r31,r31
+  08296F97C  38210070             addi r1,r1,0x70
+  08296F980  4830EBFC             b 0x82c7e57c
 
 ; 08296F988  MallocHeapFree  (xenon/xenon_malloc_replace.cpp:125)
   08296F988  7D8802A6             mfspr r12,LR
@@ -111,6 +150,47 @@ LAB_8296f9b0:
 ; 08296F9E8  MallocHeapRealloc  (xenon/xenon_malloc_replace.cpp:137)
   08296F9E8  7D8802A6             mfspr r12,LR
   08296F9EC  4830EB3D             bl 0x82c7e528
+  08296F9F0  9421FF80             stwu r1,-0x80(r1)
+  08296F9F4  3D60846E             lis r11,-0x7b92
+  08296F9F8  7C7F1B78             or r31,r3,r3
+  08296F9FC  7C9D2378             or r29,r4,r4
+  08296FA00  7CBC2B78             or r28,r5,r5
+  08296FA04  894BEE00             lbz r10,-0x1200(r11)
+  08296FA08  2B0A0000             cmplwi cr6,r10,0x0
+  08296FA0C  409A0008             bne cr6,0x8296fa14
+  08296FA10  4BFFFDD9             bl 0x8296f7e8
+LAB_8296fa14:
+  08296FA14  38600022             li r3,0x22
+  08296FA18  4BFD7499             bl 0x82946eb0
+  08296FA1C  3D60846E             lis r11,-0x7b92
+  08296FA20  38E00000             li r7,0x0
+  08296FA24  3BCBCDD8             subi r30,r11,0x3228
+  08296FA28  7F86E378             or r6,r28,r28
+  08296FA2C  7FC3F378             or r3,r30,r30
+  08296FA30  7FA5EB78             or r5,r29,r29
+  08296FA34  7FE4FB78             or r4,r31,r31
+  08296FA38  4BFC3659             bl 0x82933090
+  08296FA3C  7C7F1B78             or r31,r3,r3
+  08296FA40  38600022             li r3,0x22
+  08296FA44  4BFD74D5             bl 0x82946f18
+  08296FA48  2B1F0000             cmplwi cr6,r31,0x0
+  08296FA4C  409A0034             bne cr6,0x8296fa80
+  08296FA50  3D608221             lis r11,-0x7ddf
+  08296FA54  7FA5EB78             or r5,r29,r29
+  08296FA58  388BF7C0             subi r4,r11,0x840
+  08296FA5C  38600000             li r3,0x0
+  08296FA60  4BDFA489             bl 0x82769ee8
+  08296FA64  7FC3F378             or r3,r30,r30
+  08296FA68  4BFC2D81             bl 0x829327e8
+  08296FA6C  3D408221             lis r10,-0x7ddf
+  08296FA70  38A00064             li r5,0x64
+  08296FA74  388AF748             subi r4,r10,0x8b8
+  08296FA78  38600011             li r3,0x11
+  08296FA7C  4800CF65             bl 0x8297c9e0
+LAB_8296fa80:
+  08296FA80  7FE3FB78             or r3,r31,r31
+  08296FA84  38210080             addi r1,r1,0x80
+  08296FA88  4830EAF0             b 0x82c7e578
 
 ; 08296FA90  MallocNotImplemented  (xenon/xenon_malloc_replace.cpp:157)
   08296FA90  7D8802A6             mfspr r12,LR
@@ -125,6 +205,15 @@ LAB_8296f9b0:
   08296FAB4  38A00000             li r5,0x0
   08296FAB8  3880009E             li r4,0x9e
   08296FABC  4BF7E0A5             bl 0x828edb60
+  08296FAC0  7FE4FB78             or r4,r31,r31
+  08296FAC4  38A000A1             li r5,0xa1
+  08296FAC8  38600013             li r3,0x13
+  08296FACC  4800CF15             bl 0x8297c9e0
+  08296FAD0  38210060             addi r1,r1,0x60
+  08296FAD4  8181FFF8             lwz r12,-0x8(r1)
+  08296FAD8  7D8803A6             mtspr LR,r12
+  08296FADC  EBE1FFF0             ld r31,-0x10(r1)
+  08296FAE0  4E800020             blr
 
 ; 08296FAE8  calloc  (xenon/xenon_malloc_replace.cpp:166)
   08296FAE8  7D8802A6             mfspr r12,LR
@@ -254,6 +343,16 @@ LAB_8296fc70:
   08296FCAC  38A00000             li r5,0x0
   08296FCB0  3880009E             li r4,0x9e
   08296FCB4  4BF7DEAD             bl 0x828edb60
+  08296FCB8  7FE4FB78             or r4,r31,r31
+  08296FCBC  38A000A1             li r5,0xa1
+  08296FCC0  38600013             li r3,0x13
+  08296FCC4  4800CD1D             bl 0x8297c9e0
+  08296FCC8  38600000             li r3,0x0
+  08296FCCC  38210060             addi r1,r1,0x60
+  08296FCD0  8181FFF8             lwz r12,-0x8(r1)
+  08296FCD4  7D8803A6             mtspr LR,r12
+  08296FCD8  EBE1FFF0             ld r31,-0x10(r1)
+  08296FCDC  4E800020             blr
 
 ; 08296FCE0  get_sbh_threshold  (xenon/xenon_malloc_replace.cpp:228)
   08296FCE0  7D8802A6             mfspr r12,LR
@@ -268,6 +367,16 @@ LAB_8296fc70:
   08296FD04  38A00000             li r5,0x0
   08296FD08  3880009E             li r4,0x9e
   08296FD0C  4BF7DE55             bl 0x828edb60
+  08296FD10  7FE4FB78             or r4,r31,r31
+  08296FD14  38A000A1             li r5,0xa1
+  08296FD18  38600013             li r3,0x13
+  08296FD1C  4800CCC5             bl 0x8297c9e0
+  08296FD20  38600000             li r3,0x0
+  08296FD24  38210060             addi r1,r1,0x60
+  08296FD28  8181FFF8             lwz r12,-0x8(r1)
+  08296FD2C  7D8803A6             mtspr LR,r12
+  08296FD30  EBE1FFF0             ld r31,-0x10(r1)
+  08296FD34  4E800020             blr
 
 ; 08296FD38  set_sbh_threshold  (xenon/xenon_malloc_replace.cpp:235)
   08296FD38  7D8802A6             mfspr r12,LR
@@ -282,6 +391,16 @@ LAB_8296fc70:
   08296FD5C  38A00000             li r5,0x0
   08296FD60  3880009E             li r4,0x9e
   08296FD64  4BF7DDFD             bl 0x828edb60
+  08296FD68  7FE4FB78             or r4,r31,r31
+  08296FD6C  38A000A1             li r5,0xa1
+  08296FD70  38600013             li r3,0x13
+  08296FD74  4800CC6D             bl 0x8297c9e0
+  08296FD78  38600000             li r3,0x0
+  08296FD7C  38210060             addi r1,r1,0x60
+  08296FD80  8181FFF8             lwz r12,-0x8(r1)
+  08296FD84  7D8803A6             mtspr LR,r12
+  08296FD88  EBE1FFF0             ld r31,-0x10(r1)
+  08296FD8C  4E800020             blr
 
 ; 08296FD90  set_amblksiz  (xenon/xenon_malloc_replace.cpp:242)
   08296FD90  7D8802A6             mfspr r12,LR
@@ -296,6 +415,16 @@ LAB_8296fc70:
   08296FDB4  38A00000             li r5,0x0
   08296FDB8  3880009E             li r4,0x9e
   08296FDBC  4BF7DDA5             bl 0x828edb60
+  08296FDC0  7FE4FB78             or r4,r31,r31
+  08296FDC4  38A000A1             li r5,0xa1
+  08296FDC8  38600013             li r3,0x13
+  08296FDCC  4800CC15             bl 0x8297c9e0
+  08296FDD0  38600000             li r3,0x0
+  08296FDD4  38210060             addi r1,r1,0x60
+  08296FDD8  8181FFF8             lwz r12,-0x8(r1)
+  08296FDDC  7D8803A6             mtspr LR,r12
+  08296FDE0  EBE1FFF0             ld r31,-0x10(r1)
+  08296FDE4  4E800020             blr
 
 ; 08296FDE8  get_amblksiz  (xenon/xenon_malloc_replace.cpp:249)
   08296FDE8  7D8802A6             mfspr r12,LR
@@ -310,6 +439,16 @@ LAB_8296fc70:
   08296FE0C  38A00000             li r5,0x0
   08296FE10  3880009E             li r4,0x9e
   08296FE14  4BF7DD4D             bl 0x828edb60
+  08296FE18  7FE4FB78             or r4,r31,r31
+  08296FE1C  38A000A1             li r5,0xa1
+  08296FE20  38600013             li r3,0x13
+  08296FE24  4800CBBD             bl 0x8297c9e0
+  08296FE28  38600000             li r3,0x0
+  08296FE2C  38210060             addi r1,r1,0x60
+  08296FE30  8181FFF8             lwz r12,-0x8(r1)
+  08296FE34  7D8803A6             mtspr LR,r12
+  08296FE38  EBE1FFF0             ld r31,-0x10(r1)
+  08296FE3C  4E800020             blr
 
 ; 08296FE40  _heapadd  (xenon/xenon_malloc_replace.cpp:256)
   08296FE40  7D8802A6             mfspr r12,LR
@@ -324,6 +463,16 @@ LAB_8296fc70:
   08296FE64  38A00000             li r5,0x0
   08296FE68  3880009E             li r4,0x9e
   08296FE6C  4BF7DCF5             bl 0x828edb60
+  08296FE70  7FE4FB78             or r4,r31,r31
+  08296FE74  38A000A1             li r5,0xa1
+  08296FE78  38600013             li r3,0x13
+  08296FE7C  4800CB65             bl 0x8297c9e0
+  08296FE80  38600000             li r3,0x0
+  08296FE84  38210060             addi r1,r1,0x60
+  08296FE88  8181FFF8             lwz r12,-0x8(r1)
+  08296FE8C  7D8803A6             mtspr LR,r12
+  08296FE90  EBE1FFF0             ld r31,-0x10(r1)
+  08296FE94  4E800020             blr
 
 ; 08296FE98  _heapchk  (xenon/xenon_malloc_replace.cpp:263)
   08296FE98  7D8802A6             mfspr r12,LR
@@ -338,6 +487,16 @@ LAB_8296fc70:
   08296FEBC  38A00000             li r5,0x0
   08296FEC0  3880009E             li r4,0x9e
   08296FEC4  4BF7DC9D             bl 0x828edb60
+  08296FEC8  7FE4FB78             or r4,r31,r31
+  08296FECC  38A000A1             li r5,0xa1
+  08296FED0  38600013             li r3,0x13
+  08296FED4  4800CB0D             bl 0x8297c9e0
+  08296FED8  38600000             li r3,0x0
+  08296FEDC  38210060             addi r1,r1,0x60
+  08296FEE0  8181FFF8             lwz r12,-0x8(r1)
+  08296FEE4  7D8803A6             mtspr LR,r12
+  08296FEE8  EBE1FFF0             ld r31,-0x10(r1)
+  08296FEEC  4E800020             blr
 
 ; 08296FEF0  _heapmin  (xenon/xenon_malloc_replace.cpp:270)
   08296FEF0  7D8802A6             mfspr r12,LR
@@ -352,6 +511,16 @@ LAB_8296fc70:
   08296FF14  38A00000             li r5,0x0
   08296FF18  3880009E             li r4,0x9e
   08296FF1C  4BF7DC45             bl 0x828edb60
+  08296FF20  7FE4FB78             or r4,r31,r31
+  08296FF24  38A000A1             li r5,0xa1
+  08296FF28  38600013             li r3,0x13
+  08296FF2C  4800CAB5             bl 0x8297c9e0
+  08296FF30  38600000             li r3,0x0
+  08296FF34  38210060             addi r1,r1,0x60
+  08296FF38  8181FFF8             lwz r12,-0x8(r1)
+  08296FF3C  7D8803A6             mtspr LR,r12
+  08296FF40  EBE1FFF0             ld r31,-0x10(r1)
+  08296FF44  4E800020             blr
 
 ; 08296FF48  _heapset  (xenon/xenon_malloc_replace.cpp:277)
   08296FF48  7D8802A6             mfspr r12,LR
@@ -366,6 +535,16 @@ LAB_8296fc70:
   08296FF6C  38A00000             li r5,0x0
   08296FF70  3880009E             li r4,0x9e
   08296FF74  4BF7DBED             bl 0x828edb60
+  08296FF78  7FE4FB78             or r4,r31,r31
+  08296FF7C  38A000A1             li r5,0xa1
+  08296FF80  38600013             li r3,0x13
+  08296FF84  4800CA5D             bl 0x8297c9e0
+  08296FF88  38600000             li r3,0x0
+  08296FF8C  38210060             addi r1,r1,0x60
+  08296FF90  8181FFF8             lwz r12,-0x8(r1)
+  08296FF94  7D8803A6             mtspr LR,r12
+  08296FF98  EBE1FFF0             ld r31,-0x10(r1)
+  08296FF9C  4E800020             blr
 
 ; 08296FFA0  _heapwalk  (xenon/xenon_malloc_replace.cpp:284)
   08296FFA0  7D8802A6             mfspr r12,LR
@@ -380,6 +559,16 @@ LAB_8296fc70:
   08296FFC4  38A00000             li r5,0x0
   08296FFC8  3880009E             li r4,0x9e
   08296FFCC  4BF7DB95             bl 0x828edb60
+  08296FFD0  7FE4FB78             or r4,r31,r31
+  08296FFD4  38A000A1             li r5,0xa1
+  08296FFD8  38600013             li r3,0x13
+  08296FFDC  4800CA05             bl 0x8297c9e0
+  08296FFE0  38600000             li r3,0x0
+  08296FFE4  38210060             addi r1,r1,0x60
+  08296FFE8  8181FFF8             lwz r12,-0x8(r1)
+  08296FFEC  7D8803A6             mtspr LR,r12
+  08296FFF0  EBE1FFF0             ld r31,-0x10(r1)
+  08296FFF4  4E800020             blr
 
 ; 08296FFF8  _heapused  (xenon/xenon_malloc_replace.cpp:291)
   08296FFF8  7D8802A6             mfspr r12,LR
@@ -394,6 +583,16 @@ LAB_8296fc70:
   08297001C  38A00000             li r5,0x0
   082970020  3880009E             li r4,0x9e
   082970024  4BF7DB3D             bl 0x828edb60
+  082970028  7FE4FB78             or r4,r31,r31
+  08297002C  38A000A1             li r5,0xa1
+  082970030  38600013             li r3,0x13
+  082970034  4800C9AD             bl 0x8297c9e0
+  082970038  38600000             li r3,0x0
+  08297003C  38210060             addi r1,r1,0x60
+  082970040  8181FFF8             lwz r12,-0x8(r1)
+  082970044  7D8803A6             mtspr LR,r12
+  082970048  EBE1FFF0             ld r31,-0x10(r1)
+  08297004C  4E800020             blr
 
 ; 082970050  _get_heap_handle  (xenon/xenon_malloc_replace.cpp:298)
   082970050  7D8802A6             mfspr r12,LR
@@ -408,6 +607,16 @@ LAB_8296fc70:
   082970074  38A00000             li r5,0x0
   082970078  3880009E             li r4,0x9e
   08297007C  4BF7DAE5             bl 0x828edb60
+  082970080  7FE4FB78             or r4,r31,r31
+  082970084  38A000A1             li r5,0xa1
+  082970088  38600013             li r3,0x13
+  08297008C  4800C955             bl 0x8297c9e0
+  082970090  38600000             li r3,0x0
+  082970094  38210060             addi r1,r1,0x60
+  082970098  8181FFF8             lwz r12,-0x8(r1)
+  08297009C  7D8803A6             mtspr LR,r12
+  0829700A0  EBE1FFF0             ld r31,-0x10(r1)
+  0829700A4  4E800020             blr
 
 ; 0829700A8  strdup  (xenon/xenon_malloc_replace.cpp:305)
   0829700A8  7D8802A6             mfspr r12,LR
@@ -422,6 +631,16 @@ LAB_8296fc70:
   0829700CC  38A00000             li r5,0x0
   0829700D0  3880009E             li r4,0x9e
   0829700D4  4BF7DA8D             bl 0x828edb60
+  0829700D8  7FE4FB78             or r4,r31,r31
+  0829700DC  38A000A1             li r5,0xa1
+  0829700E0  38600013             li r3,0x13
+  0829700E4  4800C8FD             bl 0x8297c9e0
+  0829700E8  38600000             li r3,0x0
+  0829700EC  38210060             addi r1,r1,0x60
+  0829700F0  8181FFF8             lwz r12,-0x8(r1)
+  0829700F4  7D8803A6             mtspr LR,r12
+  0829700F8  EBE1FFF0             ld r31,-0x10(r1)
+  0829700FC  4E800020             blr
 
 ; 082970100  _recalloc  (xenon/xenon_malloc_replace.cpp:318)
   082970100  7D8802A6             mfspr r12,LR
@@ -436,6 +655,16 @@ LAB_8296fc70:
   082970124  38A00000             li r5,0x0
   082970128  3880009E             li r4,0x9e
   08297012C  4BF7DA35             bl 0x828edb60
+  082970130  7FE4FB78             or r4,r31,r31
+  082970134  38A000A1             li r5,0xa1
+  082970138  38600013             li r3,0x13
+  08297013C  4800C8A5             bl 0x8297c9e0
+  082970140  38600000             li r3,0x0
+  082970144  38210060             addi r1,r1,0x60
+  082970148  8181FFF8             lwz r12,-0x8(r1)
+  08297014C  7D8803A6             mtspr LR,r12
+  082970150  EBE1FFF0             ld r31,-0x10(r1)
+  082970154  4E800020             blr
 
 ; 082970158  _aligned_free  (xenon/xenon_malloc_replace.cpp:325)
   082970158  7D8802A6             mfspr r12,LR
@@ -450,6 +679,15 @@ LAB_8296fc70:
   08297017C  38A00000             li r5,0x0
   082970180  3880009E             li r4,0x9e
   082970184  4BF7D9DD             bl 0x828edb60
+  082970188  7FE4FB78             or r4,r31,r31
+  08297018C  38A000A1             li r5,0xa1
+  082970190  38600013             li r3,0x13
+  082970194  4800C84D             bl 0x8297c9e0
+  082970198  38210060             addi r1,r1,0x60
+  08297019C  8181FFF8             lwz r12,-0x8(r1)
+  0829701A0  7D8803A6             mtspr LR,r12
+  0829701A4  EBE1FFF0             ld r31,-0x10(r1)
+  0829701A8  4E800020             blr
 
 ; 0829701B0  _aligned_malloc  (xenon/xenon_malloc_replace.cpp:331)
   0829701B0  7D8802A6             mfspr r12,LR
@@ -464,6 +702,16 @@ LAB_8296fc70:
   0829701D4  38A00000             li r5,0x0
   0829701D8  3880009E             li r4,0x9e
   0829701DC  4BF7D985             bl 0x828edb60
+  0829701E0  7FE4FB78             or r4,r31,r31
+  0829701E4  38A000A1             li r5,0xa1
+  0829701E8  38600013             li r3,0x13
+  0829701EC  4800C7F5             bl 0x8297c9e0
+  0829701F0  38600000             li r3,0x0
+  0829701F4  38210060             addi r1,r1,0x60
+  0829701F8  8181FFF8             lwz r12,-0x8(r1)
+  0829701FC  7D8803A6             mtspr LR,r12
+  082970200  EBE1FFF0             ld r31,-0x10(r1)
+  082970204  4E800020             blr
 
 ; 082970208  _aligned_offset_malloc  (xenon/xenon_malloc_replace.cpp:338)
   082970208  7D8802A6             mfspr r12,LR
@@ -478,6 +726,16 @@ LAB_8296fc70:
   08297022C  38A00000             li r5,0x0
   082970230  3880009E             li r4,0x9e
   082970234  4BF7D92D             bl 0x828edb60
+  082970238  7FE4FB78             or r4,r31,r31
+  08297023C  38A000A1             li r5,0xa1
+  082970240  38600013             li r3,0x13
+  082970244  4800C79D             bl 0x8297c9e0
+  082970248  38600000             li r3,0x0
+  08297024C  38210060             addi r1,r1,0x60
+  082970250  8181FFF8             lwz r12,-0x8(r1)
+  082970254  7D8803A6             mtspr LR,r12
+  082970258  EBE1FFF0             ld r31,-0x10(r1)
+  08297025C  4E800020             blr
 
 ; 082970260  _aligned_realloc  (xenon/xenon_malloc_replace.cpp:346)
   082970260  7D8802A6             mfspr r12,LR
@@ -492,6 +750,16 @@ LAB_8296fc70:
   082970284  38A00000             li r5,0x0
   082970288  3880009E             li r4,0x9e
   08297028C  4BF7D8D5             bl 0x828edb60
+  082970290  7FE4FB78             or r4,r31,r31
+  082970294  38A000A1             li r5,0xa1
+  082970298  38600013             li r3,0x13
+  08297029C  4800C745             bl 0x8297c9e0
+  0829702A0  38600000             li r3,0x0
+  0829702A4  38210060             addi r1,r1,0x60
+  0829702A8  8181FFF8             lwz r12,-0x8(r1)
+  0829702AC  7D8803A6             mtspr LR,r12
+  0829702B0  EBE1FFF0             ld r31,-0x10(r1)
+  0829702B4  4E800020             blr
 
 ; 0829702B8  _aligned_recalloc  (xenon/xenon_malloc_replace.cpp:354)
   0829702B8  7D8802A6             mfspr r12,LR
@@ -506,6 +774,16 @@ LAB_8296fc70:
   0829702DC  38A00000             li r5,0x0
   0829702E0  3880009E             li r4,0x9e
   0829702E4  4BF7D87D             bl 0x828edb60
+  0829702E8  7FE4FB78             or r4,r31,r31
+  0829702EC  38A000A1             li r5,0xa1
+  0829702F0  38600013             li r3,0x13
+  0829702F4  4800C6ED             bl 0x8297c9e0
+  0829702F8  38600000             li r3,0x0
+  0829702FC  38210060             addi r1,r1,0x60
+  082970300  8181FFF8             lwz r12,-0x8(r1)
+  082970304  7D8803A6             mtspr LR,r12
+  082970308  EBE1FFF0             ld r31,-0x10(r1)
+  08297030C  4E800020             blr
 
 ; 082970310  _aligned_offset_realloc  (xenon/xenon_malloc_replace.cpp:362)
   082970310  7D8802A6             mfspr r12,LR
@@ -520,6 +798,16 @@ LAB_8296fc70:
   082970334  38A00000             li r5,0x0
   082970338  3880009E             li r4,0x9e
   08297033C  4BF7D825             bl 0x828edb60
+  082970340  7FE4FB78             or r4,r31,r31
+  082970344  38A000A1             li r5,0xa1
+  082970348  38600013             li r3,0x13
+  08297034C  4800C695             bl 0x8297c9e0
+  082970350  38600000             li r3,0x0
+  082970354  38210060             addi r1,r1,0x60
+  082970358  8181FFF8             lwz r12,-0x8(r1)
+  08297035C  7D8803A6             mtspr LR,r12
+  082970360  EBE1FFF0             ld r31,-0x10(r1)
+  082970364  4E800020             blr
 
 ; 082970368  _aligned_offset_recalloc  (xenon/xenon_malloc_replace.cpp:370)
   082970368  7D8802A6             mfspr r12,LR
@@ -534,6 +822,16 @@ LAB_8296fc70:
   08297038C  38A00000             li r5,0x0
   082970390  3880009E             li r4,0x9e
   082970394  4BF7D7CD             bl 0x828edb60
+  082970398  7FE4FB78             or r4,r31,r31
+  08297039C  38A000A1             li r5,0xa1
+  0829703A0  38600013             li r3,0x13
+  0829703A4  4800C63D             bl 0x8297c9e0
+  0829703A8  38600000             li r3,0x0
+  0829703AC  38210060             addi r1,r1,0x60
+  0829703B0  8181FFF8             lwz r12,-0x8(r1)
+  0829703B4  7D8803A6             mtspr LR,r12
+  0829703B8  EBE1FFF0             ld r31,-0x10(r1)
+  0829703BC  4E800020             blr
 
 ; 0829703C0  _aligned_msize  (xenon/xenon_malloc_replace.cpp:377)
   0829703C0  7D8802A6             mfspr r12,LR
@@ -548,6 +846,16 @@ LAB_8296fc70:
   0829703E4  38A00000             li r5,0x0
   0829703E8  3880009E             li r4,0x9e
   0829703EC  4BF7D775             bl 0x828edb60
+  0829703F0  7FE4FB78             or r4,r31,r31
+  0829703F4  38A000A1             li r5,0xa1
+  0829703F8  38600013             li r3,0x13
+  0829703FC  4800C5E5             bl 0x8297c9e0
+  082970400  38600000             li r3,0x0
+  082970404  38210060             addi r1,r1,0x60
+  082970408  8181FFF8             lwz r12,-0x8(r1)
+  08297040C  7D8803A6             mtspr LR,r12
+  082970410  EBE1FFF0             ld r31,-0x10(r1)
+  082970414  4E800020             blr
 
 ; 082970418  _expand  (xenon/xenon_malloc_replace.cpp:384)
   082970418  7D8802A6             mfspr r12,LR
@@ -562,6 +870,16 @@ LAB_8296fc70:
   08297043C  38A00000             li r5,0x0
   082970440  3880009E             li r4,0x9e
   082970444  4BF7D71D             bl 0x828edb60
+  082970448  7FE4FB78             or r4,r31,r31
+  08297044C  38A000A1             li r5,0xa1
+  082970450  38600013             li r3,0x13
+  082970454  4800C58D             bl 0x8297c9e0
+  082970458  38600000             li r3,0x0
+  08297045C  38210060             addi r1,r1,0x60
+  082970460  8181FFF8             lwz r12,-0x8(r1)
+  082970464  7D8803A6             mtspr LR,r12
+  082970468  EBE1FFF0             ld r31,-0x10(r1)
+  08297046C  4E800020             blr
 
 ; 082970470  msize  (xenon/xenon_malloc_replace.cpp:391)
   082970470  4BFC11D0             b 0x82931640

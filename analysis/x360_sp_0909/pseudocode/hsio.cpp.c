@@ -2,10 +2,40 @@
 
 // 0829E6760  D3D::TrainEDRAM  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/hsio.cpp:2736)
 
-void D3D__TrainEDRAM(void)
+/* WARNING: Type propagation algorithm not settling */
+
+undefined8 D3D__TrainEDRAM(undefined8 param_1,undefined8 param_2,int param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int iVar1;
+  int iVar2;
+  int local_840 [4];
+  undefined1 auStack_830 [2096];
+  
+  iVar1 = FUN_82a8cfd8();
+  KeEnterCriticalRegion();
+  RtlEnterCriticalSection(Ordinal_449_exref);
+  if (param_3 != 0) {
+    VdRetrainEDRAMWorker(0);
+  }
+  local_840[1] = 0;
+  local_840[0] = 0;
+  iVar2 = VdRetrainEDRAM(param_2,local_840,0x1000,local_840 + 1,auStack_830,0x800);
+  if (iVar2 != 0) {
+    if (param_3 == 0) {
+      D3DDevice_BlockUntilIdle(iVar1);
+    }
+    do {
+      local_840[0] = D3D__CDevice__BeginRingBig(iVar1,0x1000);
+      local_840[0] = local_840[0] + 4;
+      iVar2 = VdRetrainEDRAM(param_2,local_840,0x1000,local_840 + 1,auStack_830,0x800);
+      local_840[0] = local_840[0] + -4;
+      *(int *)(iVar1 + 0x30) = local_840[0];
+      D3DDevice_BlockUntilIdle(iVar1);
+    } while (iVar2 != 0);
+  }
+  RtlLeaveCriticalSection(Ordinal_449_exref);
+  KeLeaveCriticalRegion();
+  return 1;
 }
 

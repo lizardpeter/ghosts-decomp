@@ -28,6 +28,27 @@
 ; 082B1C8A8  jcopy_sample_rows  (jpeg-6/jutils.c:119)
   082B1C8A8  7D8802A6             mfspr r12,LR
   082B1C8AC  48161C7D             bl 0x82c7e528
+  082B1C8B0  9421FF80             stwu r1,-0x80(r1)
+  082B1C8B4  548B103A             rlwinm r11,r4,0x2,0x0,0x1d
+  082B1C8B8  54CA103A             rlwinm r10,r6,0x2,0x0,0x1d
+  082B1C8BC  7D1C4378             or r28,r8,r8
+  082B1C8C0  7D6B1A14             add r11,r11,r3
+  082B1C8C4  7D4A2A14             add r10,r10,r5
+  082B1C8C8  7CFF3B78             or r31,r7,r7
+  082B1C8CC  2F070000             cmpwi cr6,r7,0x0
+  082B1C8D0  40990024             ble cr6,0x82b1c8f4
+  082B1C8D4  3BCBFFFC             subi r30,r11,0x4
+  082B1C8D8  3BAAFFFC             subi r29,r10,0x4
+LAB_82b1c8dc:
+  082B1C8DC  7F85E378             or r5,r28,r28
+  082B1C8E0  849E0004             lwzu r4,0x4(r30)
+  082B1C8E4  847D0004             lwzu r3,0x4(r29)
+  082B1C8E8  48162269             bl 0x82c7eb50
+  082B1C8EC  37FFFFFF             subic. r31,r31,0x1
+  082B1C8F0  4181FFEC             bgt 0x82b1c8dc
+LAB_82b1c8f4:
+  082B1C8F4  38210080             addi r1,r1,0x80
+  082B1C8F8  48161C80             b 0x82c7e578
 
 ; 082B1C900  jcopy_block_row  (jpeg-6/jutils.c:148)
   082B1C900  7C8B2378             or r11,r4,r4

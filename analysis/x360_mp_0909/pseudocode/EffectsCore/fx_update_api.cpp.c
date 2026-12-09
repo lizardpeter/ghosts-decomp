@@ -9,7 +9,6 @@ uint FXI_GetValidSystem(void)
   
   uVar1 = FX_GetSystem();
   if (uVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820b02d0,0x36,0,0xffffffff82000c0c,0xffffffff82075a94);
   }
   return -(uint)((*(uint *)(uVar1 + 0xc4) & 0x10) != 0) & uVar1;
@@ -18,11 +17,145 @@ uint FXI_GetValidSystem(void)
 
 // 08266B300  FXW_SystemFlush  (EffectsCore/fx_update_api.cpp:70)
 
-void FXW_SystemFlush(void)
+void FXW_SystemFlush(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  uint uVar1;
+  int iVar2;
+  undefined1 auStack_60 [96];
+  
+  iVar2 = FUN_82c7e52c();
+  uVar1 = *(uint *)(iVar2 + 0xc4);
+  *(uint *)(iVar2 + 0xc4) = uVar1 | 1;
+  FXI_UpdatePass0InitUpdateLists();
+  *(uint *)(iVar2 + 0xc4) = uVar1;
+  FXI_InitPass4Cmd(param_2,auStack_60);
+  FXI_ToggleSystemCommand(param_2);
+  FXW_CreateNewEffects(iVar2,0,0,0);
+  FXW_UpdatePass4ProcessCommands(iVar2,auStack_60);
+  FXW_SortEffects(iVar2);
+  return;
+}
+
+
+// 08266B370  FXI_RewindTo_Internal  (EffectsCore/fx_update_api.cpp:102)
+
+void FXI_RewindTo_Internal
+               (undefined8 param_1,undefined8 param_2,int param_3,undefined8 param_4,int param_5)
+
+{
+  short sVar1;
+  uint uVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  undefined1 auStack_a0 [160];
+  
+  iVar3 = FUN_82c7e510();
+  *(undefined4 *)(iVar3 + 0xb0) = 0;
+  if ((param_3 <= *(int *)(iVar3 + 0x98)) || (param_5 != 0)) {
+    uVar2 = *(uint *)(iVar3 + 0xc4);
+    *(int *)(iVar3 + 0x98) = param_3;
+    *(uint *)(iVar3 + 0xc4) = uVar2 | 1;
+    FXI_UpdatePass0InitUpdateLists(iVar3);
+    *(uint *)(iVar3 + 0xc4) = uVar2;
+    FXI_InitPass4Cmd(param_2,auStack_a0);
+    FXI_ToggleSystemCommand(param_2);
+    FXW_CreateNewEffects(iVar3,0,0,0);
+    FXW_UpdatePass4ProcessCommands(iVar3,auStack_a0);
+    FXW_SortEffects(iVar3);
+    iVar5 = *(int *)(iVar3 + 0x78);
+    if (iVar5 != *(int *)(iVar3 + 0x7c)) {
+      uVar2 = iVar5 << 1;
+      do {
+        sVar1 = *(short *)((uVar2 & 0x7fe) + *(int *)(iVar3 + 0x84));
+        iVar4 = FX_EffectFromHandle(iVar3,sVar1);
+        if ((*(ushort *)(iVar4 + 0x24) & 0x1000) == 0) {
+          if ((((*(uint *)(iVar4 + 4) & 0x1fff) != 0) && (*(short *)(iVar4 + 0x18) == sVar1)) &&
+             (((int)param_4 != 0 || (*(int *)(iVar4 + 0x2c) < param_3)))) {
+            if ((*(uint *)(iVar4 + 4) & 0x4000000) == 0) {
+              MyAssertHandler(0xffffffff820b02d0,0x86,0,0xffffffff82000c0c,0xffffffff820b0420);
+            }
+            *(int *)(*(int *)(iVar3 + 0xac) + *(int *)(iVar3 + 0xb0) * 4) = iVar4;
+            *(int *)(iVar3 + 0xb0) = *(int *)(iVar3 + 0xb0) + 1;
+            FX_AddRefToEffect(iVar3,iVar4);
+            goto LAB_8266b504;
+          }
+        }
+        else if ((((int)param_4 != 0) && (*(char *)(DAT_83900a18 + 0x10) != '\0')) &&
+                (*(short *)(iVar4 + 0x18) == sVar1)) {
+LAB_8266b504:
+          FXW_KillEffect(iVar3,iVar4,sVar1,param_4);
+        }
+        iVar5 = iVar5 + 1;
+        uVar2 = iVar5 * 2;
+      } while (iVar5 != *(int *)(iVar3 + 0x7c));
+    }
+  }
+  return;
+}
+
+
+// 08266A438  FX_RewindFinish_Internal  (EffectsCore/fx_update_api.cpp:148)
+
+void FX_RewindFinish_Internal(undefined8 param_1,int param_2,int param_3)
+
+{
+  int iVar1;
+  int *piVar2;
+  int *piVar3;
+  int iVar5;
+  undefined8 uVar4;
+  uint uVar6;
+  int iVar7;
+  uint uVar8;
+  int iVar9;
+  
+  iVar5 = FUN_82c7e500();
+  if (DAT_83907e14 != 0) {
+    MyAssertHandler(0xffffffff820b02d0,0x98,0,0xffffffff82000c0c,0xffffffff820b0340);
+  }
+  uVar8 = 0;
+  DAT_83907e14 = 1;
+  if (*(int *)(iVar5 + 0xb0) != 0) {
+    iVar9 = 0;
+    do {
+      piVar3 = *(int **)(iVar9 + *(int *)(iVar5 + 0xac));
+      iVar1 = *piVar3;
+      piVar3[0xc] = piVar3[0xb];
+      if (iVar1 != 0) {
+        if (*(int *)(iVar1 + 0x10) == 0) {
+          iVar7 = piVar3[0xb] - param_3;
+          piVar3[0xb] = iVar7;
+          piVar3[0xc] = iVar7;
+        }
+        if (*(int *)(iVar1 + 0xc) != 0) {
+          FX_EffectRestartLooping(iVar5,piVar3);
+        }
+        if (param_2 != 0) {
+          FXW_SpawnEffect_AllocTrailsAndFountains(iVar5,piVar3,*piVar3);
+        }
+        piVar2 = *(int **)(iVar5 + 0x20);
+        if ((piVar3 < piVar2) || (piVar2 + 0x9000 <= piVar3)) {
+          uVar4 = va(0xffffffff820a31e4,piVar2,piVar3);
+          MyAssertHandler(0xffffffff820a6960,0x12,0,0xffffffff82001044,0xffffffff820ae408,uVar4);
+        }
+        uVar6 = (int)piVar3 - *(int *)(iVar5 + 0x20);
+        FXW_StartNewEffect(iVar5,0,piVar3,
+                           (longlong)((int)uVar6 >> 2) +
+                           (ulonglong)((int)uVar6 < 0 && (uVar6 & 3) != 0) & 0xffff);
+      }
+      FXW_DelRefToEffect(iVar5,piVar3);
+      uVar8 = uVar8 + 1;
+      iVar9 = iVar9 + 4;
+    } while (uVar8 < *(uint *)(iVar5 + 0xb0));
+  }
+  *(undefined4 *)(iVar5 + 0xb0) = 0;
+  if (DAT_83907e14 == 0) {
+    MyAssertHandler(0xffffffff820b02d0,0xbd,0,0xffffffff82000c0c,0xffffffff820b032c);
+  }
+  DAT_83907e14 = 0;
+  return;
 }
 
 
@@ -41,11 +174,62 @@ void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)
 
 // 08266B538  FX_RewindTo  (EffectsCore/fx_update_api.cpp:202)
 
-void FX_RewindTo(void)
+void FX_RewindTo(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined8 uVar1;
+  int iVar2;
+  
+  uVar1 = FUN_82c7e528();
+  iVar2 = FX_GetSystem();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff820b02d0,0x36,0,0xffffffff82000c0c,0xffffffff82075a94);
+  }
+  if ((*(uint *)(iVar2 + 0xc4) & 0x10) != 0) {
+    FX_WaitEnterWriteSystemLock(*(undefined4 *)(iVar2 + 0xc0));
+    FXI_RewindTo_Internal(iVar2,uVar1,param_2,0,param_3);
+    FX_RewindFinish_Internal(iVar2,0,param_3);
+    FX_ExitWriteSystemLock(*(undefined4 *)(iVar2 + 0xc0));
+  }
+  return;
+}
+
+
+// 08266B5D8  DB_FlushEffects  (EffectsCore/fx_update_api.cpp:220)
+
+void DB_FlushEffects(void)
+
+{
+  uint uVar1;
+  int iVar2;
+  longlong lVar3;
+  undefined1 auStack_80 [128];
+  
+  FUN_82c7e51c();
+  lVar3 = 0;
+  if (0 < DAT_8390ebf0) {
+    do {
+      iVar2 = FX_GetSystem(lVar3);
+      if (iVar2 == 0) {
+        MyAssertHandler(0xffffffff820b02d0,0x36,0,0xffffffff82000c0c,0xffffffff82075a94);
+      }
+      if ((*(uint *)(iVar2 + 0xc4) & 0x10) != 0) {
+        FX_WaitEnterWriteSystemLock(*(undefined4 *)(iVar2 + 0xc0));
+        uVar1 = *(uint *)(iVar2 + 0xc4);
+        *(uint *)(iVar2 + 0xc4) = uVar1 | 1;
+        FXI_UpdatePass0InitUpdateLists(iVar2);
+        *(uint *)(iVar2 + 0xc4) = uVar1;
+        FXI_InitPass4Cmd(lVar3,auStack_80);
+        FXI_ToggleSystemCommand(lVar3);
+        FXW_CreateNewEffects(iVar2,0,0,0);
+        FXW_UpdatePass4ProcessCommands(iVar2,auStack_80);
+        FXW_SortEffects(iVar2);
+        FX_ExitWriteSystemLock(*(undefined4 *)(iVar2 + 0xc0));
+      }
+      lVar3 = lVar3 + 1;
+    } while ((int)lVar3 < DAT_8390ebf0);
+  }
+  return;
 }
 
 
@@ -54,8 +238,66 @@ void FX_RewindTo(void)
 void DB_RestartEffects_Begin(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  short sVar1;
+  uint uVar2;
+  int iVar3;
+  int iVar4;
+  longlong lVar5;
+  int iVar6;
+  undefined1 auStack_b0 [176];
+  
   FUN_82c7e508();
+  lVar5 = 0;
+  if (0 < DAT_8390ebf0) {
+    do {
+      iVar3 = FX_GetSystem(lVar5);
+      if (iVar3 == 0) {
+        MyAssertHandler(0xffffffff820b02d0,0x36,0,0xffffffff82000c0c,0xffffffff82075a94);
+      }
+      if ((*(uint *)(iVar3 + 0xc4) & 0x10) != 0) {
+        FX_WaitEnterWriteSystemLock(*(undefined4 *)(iVar3 + 0xc0));
+        *(undefined4 *)(iVar3 + 0xb0) = 0;
+        uVar2 = *(uint *)(iVar3 + 0xc4);
+        *(uint *)(iVar3 + 0xc4) = uVar2 | 1;
+        FXI_UpdatePass0InitUpdateLists(iVar3);
+        *(uint *)(iVar3 + 0xc4) = uVar2;
+        FXI_InitPass4Cmd(lVar5,auStack_b0);
+        FXI_ToggleSystemCommand(lVar5);
+        FXW_CreateNewEffects(iVar3,0,0,0);
+        FXW_UpdatePass4ProcessCommands(iVar3,auStack_b0);
+        FXW_SortEffects(iVar3);
+        iVar6 = *(int *)(iVar3 + 0x78);
+        if (iVar6 != *(int *)(iVar3 + 0x7c)) {
+          uVar2 = iVar6 << 1;
+          do {
+            sVar1 = *(short *)((uVar2 & 0x7fe) + *(int *)(iVar3 + 0x84));
+            iVar4 = FX_EffectFromHandle(iVar3,sVar1);
+            if ((*(ushort *)(iVar4 + 0x24) & 0x1000) == 0) {
+              if (((*(uint *)(iVar4 + 4) & 0x1fff) != 0) && (*(short *)(iVar4 + 0x18) == sVar1)) {
+                if ((*(uint *)(iVar4 + 4) & 0x4000000) == 0) {
+                  MyAssertHandler(0xffffffff820b02d0,0x86,0,0xffffffff82000c0c,0xffffffff820b0420);
+                }
+                *(int *)(*(int *)(iVar3 + 0xb0) * 4 + *(int *)(iVar3 + 0xac)) = iVar4;
+                *(int *)(iVar3 + 0xb0) = *(int *)(iVar3 + 0xb0) + 1;
+                FX_AddRefToEffect(iVar3,iVar4);
+                goto LAB_8266b878;
+              }
+            }
+            else if ((*(char *)(DAT_83900a18 + 0x10) != '\0') && (*(short *)(iVar4 + 0x18) == sVar1)
+                    ) {
+LAB_8266b878:
+              FXW_KillEffect(iVar3,iVar4,sVar1,1);
+            }
+            iVar6 = iVar6 + 1;
+            uVar2 = iVar6 * 2;
+          } while (iVar6 != *(int *)(iVar3 + 0x7c));
+        }
+        FX_ExitWriteSystemLock(*(undefined4 *)(iVar3 + 0xc0));
+      }
+      lVar5 = lVar5 + 1;
+    } while ((int)lVar5 < DAT_8390ebf0);
+  }
+  return;
 }
 
 
@@ -86,8 +328,38 @@ uint FX_RequestLock(undefined8 param_1)
 void DB_RestartEffects_Finish(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  longlong lVar2;
+  
   FUN_82c7e520();
+  lVar2 = 0;
+  if (0 < DAT_8390ebf0) {
+    do {
+      iVar1 = FX_GetSystem(lVar2);
+      if (iVar1 == 0) {
+        MyAssertHandler(0xffffffff820b02d0,0x36,0,0xffffffff82000c0c,0xffffffff82075a94);
+      }
+      if ((*(uint *)(iVar1 + 0xc4) & 0x10) != 0) {
+        FX_WaitEnterWriteSystemLock(*(undefined4 *)(iVar1 + 0xc0));
+        FX_RewindFinish_Internal(iVar1,1,0);
+        FX_ExitWriteSystemLock(*(undefined4 *)(iVar1 + 0xc0));
+      }
+      lVar2 = lVar2 + 1;
+    } while ((int)lVar2 < DAT_8390ebf0);
+  }
+  return;
+}
+
+
+// 08266A6A8  FX_BeginUpdateView  (EffectsCore/fx_update_api.cpp:273)
+
+void FX_BeginUpdateView(void)
+
+{
+  FX_Beam_Begin();
+  FX_PostLight_Begin();
+  FX_SpriteBegin();
+  return;
 }
 
 
@@ -103,7 +375,6 @@ void FX_RunPhysicsDelayed(undefined8 param_1)
   
   iVar1 = DB_AssetCount(0x14);
   if (iVar1 != 1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820b02d0,0x121,0,0xffffffff82000c0c,0xffffffff8206783c);
   }
   iVar1 = FX_GetSystem(param_1);
@@ -125,6 +396,50 @@ undefined8 FX_EnterWriteLock(int param_1,char param_2)
   }
   sync(1);
   return 1;
+}
+
+
+// 08266A760  FX_RetriggerEffect  (EffectsCore/fx_update_api.cpp:303)
+
+void FX_RetriggerEffect(undefined8 param_1,ulonglong param_2,undefined4 param_3)
+
+{
+  int iVar1;
+  uint uVar2;
+  int iVar3;
+  undefined2 uVar4;
+  uint *puVar5;
+  
+  FUN_82c7e51c();
+  iVar3 = FX_GetSystem();
+  if (iVar3 == 0) {
+    MyAssertHandler(0xffffffff820b02d0,0x146,0,0xffffffff82000c0c,0xffffffff82075a94);
+  }
+  if (((*(uint *)(iVar3 + 0xc4) & 0x10) != 0) && ((param_2 & 0xffffffff) != 0)) {
+    iVar1 = *(int *)(iVar3 + 200);
+    if (iVar1 == 0) {
+      MyAssertHandler(0xffffffff820b02d0,0x14c,0,0xffffffff82000c0c,0xffffffff8205d284);
+    }
+    puVar5 = (uint *)(iVar1 + 0x34d80);
+    if ((*puVar5 != 0) && (*puVar5 != 1)) {
+      MyAssertHandler(0xffffffff820b02d0,0x14d,0,0xffffffff82000c0c,0xffffffff820af7bc);
+    }
+    uVar2 = *(uint *)(iVar1 + 0x34e48);
+    if ((int)uVar2 < 0x400) {
+      *(uint *)(iVar1 + 0x34e48) = uVar2 + 1;
+      *(undefined4 *)
+       ((int)((((ulonglong)*puVar5 & 0x3fffff) * 0x400 + (ulonglong)uVar2 & 0xffffffff) << 3) +
+        iVar1 + 0x30d84) = param_3;
+      uVar4 = FX_EffectToHandle(iVar3,param_2);
+      *(undefined2 *)
+       ((int)((((ulonglong)*puVar5 & 0x3fffff) * 0x400 + (ulonglong)uVar2 + 0x61b0 & 0xffffffff) <<
+             3) + iVar1) = uVar4;
+    }
+    else {
+      R_WarnOncePerFrame(0x4e);
+    }
+  }
+  return;
 }
 
 
@@ -212,21 +527,99 @@ bool FX_SystemIsNotInPass4(int param_1)
 
 // 08266AA80  FXI_InitCmd  (EffectsCore/fx_update_api.cpp:410)
 
-void FXI_InitCmd(void)
+int FXI_InitCmd(undefined8 param_1,int *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  int iVar2;
+  
+  iVar1 = FUN_82c7e52c();
+  iVar2 = FX_GetSystem();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff820b02d0,0x19e,0,0xffffffff82000c0c,0xffffffff82075a94);
+  }
+  *param_2 = iVar2;
+  param_2[1] = iVar1;
+  param_2[2] = DAT_82fc47a8;
+  param_2[3] = *(int *)(iVar2 + 0xc0);
+  param_2[4] = 0;
+  *(undefined1 *)(param_2 + 5) = 0xff;
+  return iVar2;
 }
 
 
 // 08266AB00  FX_UpdatePass0SystemUpdate  (EffectsCore/fx_update_api.cpp:428)
 
-void FX_UpdatePass0SystemUpdate(void)
+void FX_UpdatePass0SystemUpdate(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int iVar1;
+  int iVar2;
+  uint uVar4;
+  longlong lVar3;
+  int iVar5;
+  
+  iVar2 = FUN_82c7e524();
+  if (*(char *)(DAT_83900a70 + 0x10) == '\0') {
+    uVar4 = *(uint *)(iVar2 + 0xc4) | 1;
+  }
+  else {
+    uVar4 = *(uint *)(iVar2 + 0xc4) & 0xfffffffe;
+  }
+  *(uint *)(iVar2 + 0xc4) = uVar4;
+  if (*(char *)(DAT_83900a6c + 0x10) == '\0') {
+    uVar4 = uVar4 | 2;
+  }
+  else {
+    uVar4 = uVar4 & 0xfffffffd;
+  }
+  *(uint *)(iVar2 + 0xc4) = uVar4;
+  if (*(char *)(DAT_83900a68 + 0x10) == '\0') {
+    uVar4 = uVar4 | 4;
+  }
+  else {
+    uVar4 = uVar4 & 0xfffffffb;
+  }
+  *(uint *)(iVar2 + 0xc4) = uVar4;
+  if (*(char *)(DAT_83900a1c + 0x10) == '\0') {
+    uVar4 = uVar4 & 0xffffffbf;
+  }
+  else {
+    uVar4 = uVar4 | 0x40;
+  }
+  *(uint *)(iVar2 + 0xc4) = uVar4;
+  if (*(char *)(DAT_83900a64 + 0x10) == '\0') {
+    uVar4 = uVar4 | 0x80;
+  }
+  else {
+    uVar4 = uVar4 & 0xffffff7f;
+  }
+  *(uint *)(iVar2 + 0xc4) = uVar4;
+  *(undefined4 *)(iVar2 + 0x264) = 0;
+  *(undefined4 *)(iVar2 + 0x268) = 0;
+  iVar5 = (int)param_2;
+  *(undefined4 *)(iVar2 + 0x26c) = 0;
+  *(undefined4 *)(iVar2 + 0x270) = 0;
+  if (iVar5 < *(int *)(iVar2 + 0x98)) {
+    MyAssertHandler(0xffffffff820b02d0,0x1c4,0,0xffffffff820b0398,param_2);
+  }
+  if (*(int *)(iVar2 + 0xd8) != 0) {
+    MyAssertHandler(0xffffffff820b02d0,0x1c7,0,0xffffffff82000c0c,0xffffffff820b0374);
+  }
+  if (*(int *)(iVar2 + 0xe0) != 0) {
+    MyAssertHandler(0xffffffff820b02d0,0x1c8,0,0xffffffff82000c0c,0xffffffff820b0354);
+  }
+  iVar1 = *(int *)(iVar2 + 0x98);
+  *(int *)(iVar2 + 0xa0) = iVar5;
+  lVar3 = (ulonglong)*(uint *)(iVar2 + 0xa4) + 1;
+  *(int *)(iVar2 + 0x98) = iVar5;
+  *(undefined4 *)(iVar2 + 0xf0) = 0;
+  *(int *)(iVar2 + 0x9c) = iVar5 - iVar1;
+  *(int *)(iVar2 + 0xa4) = (int)lVar3;
+  if (lVar3 == 0) {
+    *(undefined4 *)(iVar2 + 0xa4) = 1;
+  }
+  return;
 }
 
 
@@ -235,38 +628,276 @@ void FX_UpdatePass0SystemUpdate(void)
 void FXI_UpdatePass0InitUpdateLists(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e508();
+  int iVar1;
+  undefined4 uVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  undefined2 uVar7;
+  uint uVar8;
+  int *piVar9;
+  int *piVar10;
+  
+  iVar4 = FUN_82c7e508();
+  iVar1 = *(int *)(iVar4 + 200);
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff820b02d0,0x1df,0,0xffffffff82000c0c,0xffffffff8205d284);
+  }
+  uVar2 = *(undefined4 *)(iVar4 + 0xa4);
+  piVar10 = (int *)(iVar1 + 0x34e34);
+  piVar9 = (int *)(iVar1 + 0x34e38);
+  *piVar10 = 0;
+  *piVar9 = 0;
+  *(undefined2 *)(iVar1 + 0x20180) = 0xffff;
+  *(undefined2 *)(iVar1 + 0x20980) = 0xffff;
+  if ((*(uint *)(iVar4 + 0xc4) & 1) == 0) {
+    if (*(int *)(iVar4 + 0x88) < 1) {
+      iVar5 = 0;
+    }
+    else {
+      iVar5 = FX_EffectFromHandle(iVar4,*(undefined2 *)(iVar4 + 0x90));
+    }
+    uVar8 = *(uint *)(iVar4 + 0x78);
+    if (uVar8 != *(uint *)(iVar4 + 0x7c)) {
+      do {
+        iVar6 = FX_EffectFromHandle(iVar4,*(undefined2 *)
+                                           ((uVar8 & 0x3ff) * 2 + *(int *)(iVar4 + 0x84)));
+        iVar3 = *(int *)(iVar6 + 0x28);
+        *(undefined4 *)(iVar6 + 0x28) = uVar2;
+        if (((iVar3 != *(int *)(iVar4 + 0xa4)) && (*(int *)(iVar6 + 0x30) <= *(int *)(iVar4 + 0x98))
+            ) && (iVar6 != iVar5)) {
+          if (*(char *)(iVar6 + 0x26) == -1) {
+            uVar7 = FX_EffectToHandle(iVar4,iVar6);
+            *(undefined2 *)((*piVar10 + 0x100c0) * 2 + iVar1) = uVar7;
+            *piVar10 = *piVar10 + 1;
+          }
+          else {
+            uVar7 = FX_EffectToHandle(iVar4,iVar6);
+            *(undefined2 *)((*piVar9 + 0x104c0) * 2 + iVar1) = uVar7;
+            *piVar9 = *piVar9 + 1;
+          }
+        }
+        uVar8 = uVar8 + 1;
+      } while (uVar8 != *(uint *)(iVar4 + 0x7c));
+    }
+    if (0x400 < *piVar10) {
+      MyAssertHandler(0xffffffff820b02d0,0x211,0,0xffffffff82000c0c,0xffffffff820b03e4);
+    }
+    if (*piVar10 < 0x400) {
+      *(undefined2 *)((*piVar10 + 0x100c0) * 2 + iVar1) = 0xffff;
+    }
+    if (0x400 < *piVar9) {
+      MyAssertHandler(0xffffffff820b02d0,0x215,0,0xffffffff82000c0c,0xffffffff820b03b8);
+    }
+    if (*piVar9 < 0x400) {
+      *(undefined2 *)((*piVar9 + 0x104c0) * 2 + iVar1) = 0xffff;
+    }
+  }
+  return;
+}
+
+
+// 08266AEB8  FXI_InitPass0Cmd  (EffectsCore/fx_update_api.cpp:540)
+
+int FXI_InitPass0Cmd(undefined8 param_1,int param_2)
+
+{
+  int iVar1;
+  int iVar2;
+  
+  FUN_82c7e52c();
+  iVar2 = FXI_InitCmd();
+  iVar1 = *(int *)(iVar2 + 200);
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff820b02d0,0x222,0,0xffffffff82000c0c,0xffffffff8205d284);
+  }
+  *(undefined4 *)(param_2 + 0x1c) = 1;
+  *(int *)(param_2 + 0x18) = iVar1 + 0x20180;
+  *(uint *)(param_2 + 0x20) = *(uint *)(iVar2 + 0xc4) >> 6 & 1;
+  return iVar2;
 }
 
 
 // 08266B8C0  FX_Update0  (EffectsCore/fx_update_api.cpp:568)
 
-void FX_Update0(void)
+void FX_Update0(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  uint uVar1;
+  uint uVar2;
+  undefined8 uVar3;
+  int iVar4;
+  char in_RESERVE;
+  byte in_cr0;
+  undefined1 auStack_60 [12];
+  uint *local_54;
+  undefined1 local_4c;
+  
+  uVar3 = FUN_82c7e524();
+  Sys_ProfBeginNamedEvent(0xffffffffffffffff,0xffffffff820b0448);
+  iVar4 = FX_GetSystem(uVar3);
+  if (iVar4 == 0) {
+    MyAssertHandler(0xffffffff820b02d0,0x245,0,0xffffffff82000c0c,0xffffffff82075a94);
+  }
+  FX_WaitEnterWriteSystemLock(*(undefined4 *)(iVar4 + 0xc0));
+  if (*(int *)(iVar4 + 0xd8) != 0) {
+    MyAssertHandler(0xffffffff820b02d0,0x248,0,0xffffffff82000c0c,0xffffffff820b0374);
+  }
+  FX_UpdatePass0SystemUpdate(iVar4,param_2);
+  FXI_UpdatePass0InitUpdateLists(iVar4);
+  FX_ExitWriteSystemLock(*(undefined4 *)(iVar4 + 0xc0));
+  FXI_InitPass0Cmd(uVar3,auStack_60);
+  if (0 < *(int *)(*(int *)(iVar4 + 200) + 0x34e34)) {
+    do {
+      uVar1 = *local_54;
+      if (in_RESERVE != '\0') {
+        uVar2 = storeWordConditionalIndexed((ulonglong)uVar1 + 0x10000,0,ZEXT48(local_54));
+        *local_54 = uVar2;
+        in_cr0 = 2;
+      }
+    } while (!(bool)(in_cr0 >> 1 & 1));
+    local_4c = (undefined1)(uVar1 >> 0x10);
+    R_AddWorkerCmd(9,auStack_60);
+  }
+  Sys_ProfEndNamedEvent();
+  return;
+}
+
+
+// 08266AF30  FX_Update1  (EffectsCore/fx_update_api.cpp:626)
+
+void FX_Update1(void)
+
+{
+  undefined8 uVar1;
+  int iVar2;
+  undefined1 auStack_50 [4];
+  undefined1 auStack_4c [76];
+  
+  uVar1 = FUN_82c7e52c();
+  iVar2 = FXI_InitPass0Cmd(uVar1,auStack_50);
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff820b02d0,0x27e,0,0xffffffff82000c0c,0xffffffff82075a94);
+  }
+  if (*(int *)(iVar2 + 200) == 0) {
+    MyAssertHandler(0xffffffff820b02d0,0x27f,0,0xffffffff82000c0c,0xffffffff820b0410);
+  }
+  R_AddWorkerCmd(0xb,auStack_4c);
+  return;
 }
 
 
 // 08266AFB8  FXI_InitPass2Cmd  (EffectsCore/fx_update_api.cpp:675)
 
-void FXI_InitPass2Cmd(void)
+int FXI_InitPass2Cmd(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  int iVar2;
+  undefined8 uVar3;
+  int iVar4;
+  
+  uVar3 = FUN_82c7e528();
+  iVar4 = FXI_InitCmd();
+  iVar1 = *(int *)(iVar4 + 200);
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff820b02d0,0x2a9,0,0xffffffff82000c0c,0xffffffff8205d284);
+  }
+  iVar2 = (int)param_2;
+  *(int *)(iVar2 + 0x18) = iVar1 + 0x20980;
+  FXI_InitPass0Cmd(uVar3,param_2 + 0x1c);
+  *(undefined4 *)(iVar2 + 0x38) = 0;
+  *(undefined4 *)(iVar2 + 0x3c) = 0;
+  return iVar4;
+}
+
+
+// 08266B9E0  FX_Update2  (EffectsCore/fx_update_api.cpp:695)
+
+void FX_Update2(undefined8 param_1,longlong param_2)
+
+{
+  uint uVar1;
+  uint uVar2;
+  undefined8 uVar3;
+  int iVar4;
+  char in_RESERVE;
+  byte in_cr0;
+  undefined1 auStack_80 [12];
+  uint *local_74;
+  undefined1 local_6c;
+  undefined1 local_50;
+  
+  uVar3 = FUN_82c7e520();
+  iVar4 = FX_GetSystem();
+  if (iVar4 == 0) {
+    MyAssertHandler(0xffffffff820b02d0,700,0,0xffffffff82000c0c,0xffffffff82075a94);
+  }
+  R_GetFarPlaneDist();
+  FX_SetUpdateCamera(param_2,param_2 + 0x10);
+  if ((*(uint *)(iVar4 + 0xc4) & 1) == 0) {
+    FXW_UpdateSpotLightForDraw(iVar4);
+    if ((*(uint *)(iVar4 + 0xc4) & 6) == 0) {
+      FXW_DrawSpotLight(iVar4,(ulonglong)*(uint *)(iVar4 + 200) + 0x34d84);
+    }
+  }
+  FXI_InitPass2Cmd(uVar3,auStack_80);
+  do {
+    uVar1 = *local_74;
+    if (in_RESERVE != '\0') {
+      uVar2 = storeWordConditionalIndexed((ulonglong)uVar1 + 0x10000,0,ZEXT48(local_74));
+      *local_74 = uVar2;
+      in_cr0 = 2;
+    }
+  } while (!(bool)(in_cr0 >> 1 & 1));
+  local_6c = (undefined1)(uVar1 >> 0x10);
+  do {
+    uVar1 = *local_74;
+    if (in_RESERVE != '\0') {
+      uVar2 = storeWordConditionalIndexed((ulonglong)uVar1 + 0x10000,0,ZEXT48(local_74));
+      *local_74 = uVar2;
+      in_cr0 = 2;
+    }
+  } while (!(bool)(in_cr0 >> 1 & 1));
+  local_50 = (undefined1)(uVar1 >> 0x10);
+  R_AddWorkerCmd(10,auStack_80);
+  return;
 }
 
 
 // 08266B038  FXI_InitPass4Cmd  (EffectsCore/fx_update_api.cpp:745)
 
-void FXI_InitPass4Cmd(void)
+int FXI_InitPass4Cmd(undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int *piVar4;
+  
   FUN_82c7e524();
+  iVar3 = FXI_InitCmd();
+  if (iVar3 == 0) {
+    MyAssertHandler(0xffffffff820b02d0,0x2f3,0,0xffffffff82000c0c,0xffffffff82075a94);
+  }
+  iVar1 = *(int *)(iVar3 + 200);
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff820b02d0,0x2f5,0,0xffffffff82000c0c,0xffffffff8205d284);
+  }
+  piVar4 = (int *)(iVar1 + 0x34d80);
+  *(int *)(param_2 + 0x18) = iVar1 + 0x20180;
+  *(int *)(param_2 + 0x1c) = *piVar4 * 0xc00 + iVar1 + 0x2d180;
+  *(int *)(param_2 + 0x20) = *piVar4 * 0x1000 + iVar1 + 0x2e980;
+  *(int *)(param_2 + 0x24) = *piVar4 * 0x200 + iVar1 + 0x30980;
+  iVar2 = *piVar4;
+  *(int *)(param_2 + 0x2c) = iVar1 + 0x34e4c;
+  *(int *)(param_2 + 0x28) = iVar2 * 0x2000 + iVar1 + 0x30d80;
+  *(undefined4 *)(param_2 + 0x30) = *(undefined4 *)(iVar1 + 0x34e3c);
+  *(undefined4 *)(param_2 + 0x34) = *(undefined4 *)(iVar1 + 0x34e40);
+  *(undefined4 *)(param_2 + 0x38) = *(undefined4 *)(iVar1 + 0x34e44);
+  *(undefined4 *)(param_2 + 0x3c) = *(undefined4 *)(iVar1 + 0x34e48);
+  return iVar3;
 }
 
 
@@ -275,17 +906,89 @@ void FXI_InitPass4Cmd(void)
 void FXI_ToggleSystemCommand(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  
   FUN_82c7e52c();
+  iVar1 = FX_GetSystem();
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff820b02d0,0x312,0,0xffffffff82000c0c,0xffffffff82075a94);
+  }
+  iVar1 = *(int *)(iVar1 + 200);
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff820b02d0,0x314,0,0xffffffff82000c0c,0xffffffff8205d284);
+  }
+  *(undefined4 *)(iVar1 + 0x34e3c) = 0;
+  *(undefined4 *)(iVar1 + 0x34e40) = 0;
+  *(undefined4 *)(iVar1 + 0x34e44) = 0;
+  *(undefined4 *)(iVar1 + 0x34e48) = 0;
+  *(undefined4 *)(iVar1 + 0x34e34) = 0;
+  *(undefined4 *)(iVar1 + 0x34e38) = 0;
+  *(uint *)(iVar1 + 0x34d80) = *(uint *)(iVar1 + 0x34d80) ^ 1;
+  return;
 }
 
 
 // 08266B258  FXI_InitPass5Cmd  (EffectsCore/fx_update_api.cpp:803)
 
-void FXI_InitPass5Cmd(void)
+int FXI_InitPass5Cmd(undefined8 param_1,undefined4 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  int iVar1;
+  undefined8 uVar2;
+  int iVar3;
+  
+  uVar2 = FUN_82c7e520();
+  iVar3 = FXI_InitCmd(uVar2,param_3);
+  if (iVar3 == 0) {
+    MyAssertHandler(0xffffffff820b02d0,0x328,0,0xffffffff82000c0c,0xffffffff82075a94);
+  }
+  iVar1 = *(int *)(iVar3 + 200);
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff820b02d0,0x32a,0,0xffffffff82000c0c,0xffffffff8205d284);
+  }
+  *(undefined4 **)((int)param_3 + 0x1c) = (undefined4 *)(iVar1 + 0x34e50);
+  *(int *)((int)param_3 + 0x18) = iVar1 + 0x34e4c;
+  *(undefined4 *)(iVar1 + 0x34e50) = param_2;
+  return iVar3;
+}
+
+
+// 08266BB08  FX_Update3  (EffectsCore/fx_update_api.cpp:821)
+
+void FX_Update3(undefined8 param_1)
+
+{
+  uint uVar1;
+  uint uVar2;
+  longlong lVar3;
+  char in_RESERVE;
+  byte in_cr0;
+  undefined1 auStack_c0 [12];
+  uint *local_b4;
+  undefined1 local_ac;
+  undefined1 auStack_80 [32];
+  undefined1 auStack_60 [80];
+  
+  FXI_InitPass4Cmd(param_1,auStack_c0);
+  FXI_ToggleSystemCommand(param_1);
+  FXI_InitPass5Cmd(param_1,4,auStack_80);
+  do {
+    uVar1 = *local_b4;
+    if (in_RESERVE != '\0') {
+      uVar2 = storeWordConditionalIndexed((ulonglong)uVar1 + 0x10000,0,ZEXT48(local_b4));
+      *local_b4 = uVar2;
+      in_cr0 = 2;
+    }
+  } while (!(bool)(in_cr0 >> 1 & 1));
+  local_ac = (undefined1)(uVar1 >> 0x10);
+  R_AddWorkerCmd(0xc,auStack_c0);
+  lVar3 = 4;
+  do {
+    R_AddWorkerCmd(0xd,auStack_80);
+    lVar3 = lVar3 + -1;
+  } while (lVar3 != 0);
+  FX_FillGenerateVertsCmd(auStack_c0,auStack_60);
+  R_AddWorkerCmd(0x19,auStack_60);
+  return;
 }
 

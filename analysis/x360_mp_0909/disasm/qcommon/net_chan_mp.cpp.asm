@@ -18,6 +18,78 @@
 ; 08277E320  NET_AdrToString  (qcommon/net_chan_mp.cpp:215)
   08277E320  7D8802A6             mfspr r12,LR
   08277E324  48500209             bl 0x82c7e52c
+  08277E328  9421FF80             stwu r1,-0x80(r1)
+  08277E32C  83ED0000             lwz r31,0x0(r13)
+  08277E330  3BC000D8             li r30,0xd8
+  08277E334  F8610090             std r3,0x90(r1)
+  08277E338  F8810098             std r4,0x98(r1)
+  08277E33C  7CFFF02E             lwzx r7,r31,r30
+  08277E340  2B070003             cmplwi cr6,r7,0x3
+  08277E344  41980024             blt cr6,0x8277e368
+  08277E348  3D60820E             lis r11,-0x7df2
+  08277E34C  3D40820E             lis r10,-0x7df2
+  08277E350  38CB6BE0             addi r6,r11,0x6be0
+  08277E354  386A6B88             addi r3,r10,0x6b88
+  08277E358  39000003             li r8,0x3
+  08277E35C  38A00000             li r5,0x0
+  08277E360  388000DB             li r4,0xdb
+  08277E364  4816F7FD             bl 0x828edb60
+LAB_8277e368:
+  08277E368  7D5FF02E             lwzx r10,r31,r30
+  08277E36C  3D205555             lis r9,0x5555
+  08277E370  38E00018             li r7,0x18
+  08277E374  61285556             ori r8,r9,0x5556
+  08277E378  396A0001             addi r11,r10,0x1
+  08277E37C  55493032             rlwinm r9,r10,0x6,0x0,0x19
+  08277E380  7D4B4096             mulhw r10,r11,r8
+  08277E384  55480FFE             rlwinm r8,r10,0x1,0x1f,0x1f
+  08277E388  7D29FA14             add r9,r9,r31
+  08277E38C  7D4A4214             add r10,r10,r8
+  08277E390  7FA93A14             add r29,r9,r7
+  08277E394  5549083C             rlwinm r9,r10,0x1,0x0,0x1e
+  08277E398  3CE08201             lis r7,-0x7dff
+  08277E39C  7CCA4A14             add r6,r10,r9
+  08277E3A0  38A7ADC4             subi r5,r7,0x523c
+  08277E3A4  7C665850             subf r3,r6,r11
+  08277E3A8  38800040             li r4,0x40
+  08277E3AC  7C7FF12E             stwx r3,r31,r30
+  08277E3B0  7FA3EB78             or r3,r29,r29
+  08277E3B4  481C0DF5             bl 0x8293f1a8
+  08277E3B8  81610090             lwz r11,0x90(r1)
+  08277E3BC  2F0B0002             cmpwi cr6,r11,0x2
+  08277E3C0  409A0024             bne cr6,0x8277e3e4
+  08277E3C4  3D608208             lis r11,-0x7df8
+  08277E3C8  38800040             li r4,0x40
+  08277E3CC  38AB2510             addi r5,r11,0x2510
+  08277E3D0  7FA3EB78             or r3,r29,r29
+  08277E3D4  481C0DD5             bl 0x8293f1a8
+  08277E3D8  7FA3EB78             or r3,r29,r29
+  08277E3DC  38210080             addi r1,r1,0x80
+  08277E3E0  4850019C             b 0x82c7e57c
+LAB_8277e3e4:
+  08277E3E4  2F0B0004             cmpwi cr6,r11,0x4
+  08277E3E8  419A000C             beq cr6,0x8277e3f4
+  08277E3EC  2F0B0003             cmpwi cr6,r11,0x3
+  08277E3F0  409A003C             bne cr6,0x8277e42c
+LAB_8277e3f4:
+  08277E3F4  38810050             addi r4,r1,0x50
+  08277E3F8  38610094             addi r3,r1,0x94
+  08277E3FC  481889E5             bl 0x82906de0
+  08277E400  A0610098             lhz r3,0x98(r1)
+  08277E404  83E1009C             lwz r31,0x9c(r1)
+  08277E408  481C0529             bl 0x8293e930
+  08277E40C  3D60820E             lis r11,-0x7df2
+  08277E410  7C670734             extsh r7,r3
+  08277E414  38AB6B7C             addi r5,r11,0x6b7c
+  08277E418  38C10050             addi r6,r1,0x50
+  08277E41C  38800040             li r4,0x40
+  08277E420  7FA3EB78             or r3,r29,r29
+  08277E424  7FE8FB78             or r8,r31,r31
+  08277E428  481C0D81             bl 0x8293f1a8
+LAB_8277e42c:
+  08277E42C  7FA3EB78             or r3,r29,r29
+  08277E430  38210080             addi r1,r1,0x80
+  08277E434  48500148             b 0x82c7e57c
 
 ; 08277E438  NetProf_PrepProfiling  (qcommon/net_chan_mp.cpp:265)
   08277E438  7D8802A6             mfspr r12,LR
@@ -92,18 +164,335 @@ LAB_8277e518:
 ; 08277E530  NetProf_AddPacket  (qcommon/net_chan_mp.cpp:304)
   08277E530  7D8802A6             mfspr r12,LR
   08277E534  484FFFF9             bl 0x82c7e52c
+  08277E538  9421FF90             stwu r1,-0x70(r1)
+  08277E53C  3D6083D2             lis r11,-0x7c2e
+  08277E540  7C7F1B78             or r31,r3,r3
+  08277E544  7C9E2378             or r30,r4,r4
+  08277E548  7CBD2B78             or r29,r5,r5
+  08277E54C  816B11FC             lwz r11,0x11fc(r11)
+  08277E550  2F0B0000             cmpwi cr6,r11,0x0
+  08277E554  409A0028             bne cr6,0x8277e57c
+  08277E558  3D60820E             lis r11,-0x7df2
+  08277E55C  3D408200             lis r10,-0x7e00
+  08277E560  3D20820E             lis r9,-0x7df2
+  08277E564  38EB6C74             addi r7,r11,0x6c74
+  08277E568  38CA0C0C             addi r6,r10,0xc0c
+  08277E56C  38696B88             addi r3,r9,0x6b88
+  08277E570  38A00000             li r5,0x0
+  08277E574  38800133             li r4,0x133
+  08277E578  4816F5E9             bl 0x828edb60
+LAB_8277e57c:
+  08277E57C  817F02D0             lwz r11,0x2d0(r31)
+  08277E580  3D408888             lis r10,-0x7778
+  08277E584  396B0001             addi r11,r11,0x1
+  08277E588  61498889             ori r9,r10,0x8889
+  08277E58C  7D4B4896             mulhw r10,r11,r9
+  08277E590  7D0A5A14             add r8,r10,r11
+  08277E594  7D0A2E70             srawi r10,r8,0x5
+  08277E598  55490FFE             rlwinm r9,r10,0x1,0x1f,0x1f
+  08277E59C  7CEA4A14             add r7,r10,r9
+  08277E5A0  1CC7003C             mulli r6,r7,0x3c
+  08277E5A4  7D665850             subf r11,r6,r11
+  08277E5A8  917F02D0             stw r11,0x2d0(r31)
+  08277E5AC  556A083C             rlwinm r10,r11,0x1,0x0,0x1e
+  08277E5B0  7CAB5214             add r5,r11,r10
+  08277E5B4  54AB103A             rlwinm r11,r5,0x2,0x0,0x1d
+  08277E5B8  7FEBFA14             add r31,r11,r31
+  08277E5BC  48205885             bl 0x82983e40
+  08277E5C0  907F0000             stw r3,0x0(r31)
+  08277E5C4  93DF0004             stw r30,0x4(r31)
+  08277E5C8  93BF0008             stw r29,0x8(r31)
+  08277E5CC  38210070             addi r1,r1,0x70
+  08277E5D0  484FFFAC             b 0x82c7e57c
 
 ; 08277E5D8  NetProf_NewSendPacket  (qcommon/net_chan_mp.cpp:326)
   08277E5D8  7D8802A6             mfspr r12,LR
   08277E5DC  484FFF51             bl 0x82c7e52c
+  08277E5E0  9421FF90             stwu r1,-0x70(r1)
+  08277E5E4  3D6083D2             lis r11,-0x7c2e
+  08277E5E8  7C7E1B78             or r30,r3,r3
+  08277E5EC  7C9D2378             or r29,r4,r4
+  08277E5F0  7CBF2B78             or r31,r5,r5
+  08277E5F4  816B11FC             lwz r11,0x11fc(r11)
+  08277E5F8  2F0B0000             cmpwi cr6,r11,0x0
+  08277E5FC  419A0068             beq cr6,0x8277e664
+  08277E600  38630044             addi r3,r3,0x44
+  08277E604  4BFFFF2D             bl 0x8277e530
+  08277E608  3D6083D2             lis r11,-0x7c2e
+  08277E60C  816B11E0             lwz r11,0x11e0(r11)
+  08277E610  814B0010             lwz r10,0x10(r11)
+  08277E614  554907BC             rlwinm r9,r10,0x0,0x1e,0x1e
+  08277E618  2F090000             cmpwi cr6,r9,0x0
+  08277E61C  419A0048             beq cr6,0x8277e664
+  08277E620  2F1F0000             cmpwi cr6,r31,0x0
+  08277E624  419A0010             beq cr6,0x8277e634
+  08277E628  3D60820E             lis r11,-0x7df2
+  08277E62C  38CB6C9C             addi r6,r11,0x6c9c
+  08277E630  4800000C             b 0x8277e63c
+LAB_8277e634:
+  08277E634  3D608200             lis r11,-0x7e00
+  08277E638  38CB2EE0             addi r6,r11,0x2ee0
+LAB_8277e63c:
+  08277E63C  817E0004             lwz r11,0x4(r30)
+  08277E640  3D4082D1             lis r10,-0x7d2f
+  08277E644  3D20820E             lis r9,-0x7df2
+  08277E648  390AF120             subi r8,r10,0xee0
+  08277E64C  5565103A             rlwinm r5,r11,0x2,0x0,0x1d
+  08277E650  38896C88             addi r4,r9,0x6c88
+  08277E654  7FA7EB78             or r7,r29,r29
+  08277E658  38600019             li r3,0x19
+  08277E65C  7CA5402E             lwzx r5,r5,r8
+  08277E660  4BFEB889             bl 0x82769ee8
+LAB_8277e664:
+  08277E664  38210070             addi r1,r1,0x70
+  08277E668  484FFF14             b 0x82c7e57c
 
 ; 08277E670  NetProf_NewRecievePacket  (qcommon/net_chan_mp.cpp:345)
   08277E670  7D8802A6             mfspr r12,LR
   08277E674  484FFEB9             bl 0x82c7e52c
+  08277E678  9421FF90             stwu r1,-0x70(r1)
+  08277E67C  3D6083D2             lis r11,-0x7c2e
+  08277E680  7C7E1B78             or r30,r3,r3
+  08277E684  7C9D2378             or r29,r4,r4
+  08277E688  7CBF2B78             or r31,r5,r5
+  08277E68C  816B11FC             lwz r11,0x11fc(r11)
+  08277E690  2F0B0000             cmpwi cr6,r11,0x0
+  08277E694  419A0068             beq cr6,0x8277e6fc
+  08277E698  38630334             addi r3,r3,0x334
+  08277E69C  4BFFFE95             bl 0x8277e530
+  08277E6A0  3D6083D2             lis r11,-0x7c2e
+  08277E6A4  816B11E0             lwz r11,0x11e0(r11)
+  08277E6A8  814B0010             lwz r10,0x10(r11)
+  08277E6AC  554907BC             rlwinm r9,r10,0x0,0x1e,0x1e
+  08277E6B0  2F090000             cmpwi cr6,r9,0x0
+  08277E6B4  419A0048             beq cr6,0x8277e6fc
+  08277E6B8  2F1F0000             cmpwi cr6,r31,0x0
+  08277E6BC  419A0010             beq cr6,0x8277e6cc
+  08277E6C0  3D60820E             lis r11,-0x7df2
+  08277E6C4  38CB6C9C             addi r6,r11,0x6c9c
+  08277E6C8  4800000C             b 0x8277e6d4
+LAB_8277e6cc:
+  08277E6CC  3D608200             lis r11,-0x7e00
+  08277E6D0  38CB2EE0             addi r6,r11,0x2ee0
+LAB_8277e6d4:
+  08277E6D4  817E0004             lwz r11,0x4(r30)
+  08277E6D8  3D4082D1             lis r10,-0x7d2f
+  08277E6DC  3D20820E             lis r9,-0x7df2
+  08277E6E0  390AF120             subi r8,r10,0xee0
+  08277E6E4  5565103A             rlwinm r5,r11,0x2,0x0,0x1d
+  08277E6E8  38896CA8             addi r4,r9,0x6ca8
+  08277E6EC  7FA7EB78             or r7,r29,r29
+  08277E6F0  38600019             li r3,0x19
+  08277E6F4  7CA5402E             lwzx r5,r5,r8
+  08277E6F8  4BFEB7F1             bl 0x82769ee8
+LAB_8277e6fc:
+  08277E6FC  38210070             addi r1,r1,0x70
+  08277E700  484FFE7C             b 0x82c7e57c
 
 ; 08277E708  NetProf_UpdateStatistics  (qcommon/net_chan_mp.cpp:368)
   08277E708  7D8802A6             mfspr r12,LR
   08277E70C  484FFDFD             bl 0x82c7e508
+  08277E710  9421FF40             stwu r1,-0xc0(r1)
+  08277E714  3D60820E             lis r11,-0x7df2
+  08277E718  3D408200             lis r10,-0x7e00
+  08277E71C  7C7D1B78             or r29,r3,r3
+  08277E720  2B030000             cmplwi cr6,r3,0x0
+  08277E724  3BEB6B88             addi r31,r11,0x6b88
+  08277E728  3BCA0C0C             addi r30,r10,0xc0c
+  08277E72C  409A0020             bne cr6,0x8277e74c
+  08277E730  3D60820E             lis r11,-0x7df2
+  08277E734  7FC6F378             or r6,r30,r30
+  08277E738  38EB6CBC             addi r7,r11,0x6cbc
+  08277E73C  7FE3FB78             or r3,r31,r31
+  08277E740  38A00000             li r5,0x0
+  08277E744  3880017F             li r4,0x17f
+  08277E748  4816F419             bl 0x828edb60
+LAB_8277e74c:
+  08277E74C  3D6083D2             lis r11,-0x7c2e
+  08277E750  816B11FC             lwz r11,0x11fc(r11)
+  08277E754  2F0B0000             cmpwi cr6,r11,0x0
+  08277E758  409A0020             bne cr6,0x8277e778
+  08277E75C  3D60820E             lis r11,-0x7df2
+  08277E760  7FC6F378             or r6,r30,r30
+  08277E764  38EB6C74             addi r7,r11,0x6c74
+  08277E768  7FE3FB78             or r3,r31,r31
+  08277E76C  38A00000             li r5,0x0
+  08277E770  38800180             li r4,0x180
+  08277E774  4816F3ED             bl 0x828edb60
+LAB_8277e778:
+  08277E778  3A800000             li r20,0x0
+  08277E77C  3B40FFFF             li r26,-0x1
+  08277E780  7E98A378             or r24,r20,r20
+  08277E784  7E95A378             or r21,r20,r20
+  08277E788  482056B9             bl 0x82983e40
+  08277E78C  7E9BA378             or r27,r20,r20
+  08277E790  7E97A378             or r23,r20,r20
+  08277E794  7C761B78             or r22,r3,r3
+  08277E798  3B20270F             li r25,0x270f
+  08277E79C  7E9CA378             or r28,r20,r20
+  08277E7A0  3BFD0004             addi r31,r29,0x4
+LAB_8277e7a4:
+  08277E7A4  817FFFFC             lwz r11,-0x4(r31)
+  08277E7A8  2F0B0000             cmpwi cr6,r11,0x0
+  08277E7AC  419A0060             beq cr6,0x8277e80c
+  08277E7B0  557E003E             rlwinm r30,r11,0x0,0x0,0x1f
+  08277E7B4  4820568D             bl 0x82983e40
+  08277E7B8  397E03E8             addi r11,r30,0x3e8
+  08277E7BC  7F035800             cmpw cr6,r3,r11
+  08277E7C0  4199004C             bgt cr6,0x8277e80c
+  08277E7C4  817F0004             lwz r11,0x4(r31)
+  08277E7C8  3B180001             addi r24,r24,0x1
+  08277E7CC  2F0B0000             cmpwi cr6,r11,0x0
+  08277E7D0  419A0008             beq cr6,0x8277e7d8
+  08277E7D4  3AB50001             addi r21,r21,0x1
+LAB_8277e7d8:
+  08277E7D8  7F1EB000             cmpw cr6,r30,r22
+  08277E7DC  4098000C             bge cr6,0x8277e7e8
+  08277E7E0  7F9AE378             or r26,r28,r28
+  08277E7E4  7FD6F378             or r22,r30,r30
+LAB_8277e7e8:
+  08277E7E8  817F0000             lwz r11,0x0(r31)
+  08277E7EC  7F6BDA14             add r27,r11,r27
+  08277E7F0  7F0BC800             cmpw cr6,r11,r25
+  08277E7F4  40980008             bge cr6,0x8277e7fc
+  08277E7F8  5579003E             rlwinm r25,r11,0x0,0x0,0x1f
+LAB_8277e7fc:
+  08277E7FC  817F0000             lwz r11,0x0(r31)
+  08277E800  7F0BB800             cmpw cr6,r11,r23
+  08277E804  40990008             ble cr6,0x8277e80c
+  08277E808  7D775B78             or r23,r11,r11
+LAB_8277e80c:
+  08277E80C  3B9C0001             addi r28,r28,0x1
+  08277E810  3BFF000C             addi r31,r31,0xc
+  08277E814  2F1C003C             cmpwi cr6,r28,0x3c
+  08277E818  4198FF8C             blt cr6,0x8277e7a4
+  08277E81C  2F180000             cmpwi cr6,r24,0x0
+  08277E820  409A0028             bne cr6,0x8277e848
+  08277E824  929D02D4             stw r20,0x2d4(r29)
+  08277E828  929D02D8             stw r20,0x2d8(r29)
+  08277E82C  929D02DC             stw r20,0x2dc(r29)
+  08277E830  929D02E0             stw r20,0x2e0(r29)
+  08277E834  929D02E4             stw r20,0x2e4(r29)
+  08277E838  929D02E8             stw r20,0x2e8(r29)
+  08277E83C  929D02EC             stw r20,0x2ec(r29)
+  08277E840  382100C0             addi r1,r1,0xc0
+  08277E844  484FFD14             b 0x82c7e558
+LAB_8277e848:
+  08277E848  2F150000             cmpwi cr6,r21,0x0
+  08277E84C  419A0028             beq cr6,0x8277e874
+  08277E850  1D550064             mulli r10,r21,0x64
+  08277E854  554B083E             rlwinm r11,r10,0x1,0x0,0x1f
+  08277E858  7D2AC3D6             divw r9,r10,r24
+  08277E85C  390BFFFF             subi r8,r11,0x1
+  08277E860  0CD80000             twllei r24,0x0
+  08277E864  913D02E4             stw r9,0x2e4(r29)
+  08277E868  7F074078             andc r7,r24,r8
+  08277E86C  0CA7FFFF             twlgei r7,-0x1
+  08277E870  48000008             b 0x8277e878
+LAB_8277e874:
+  08277E874  929D02E4             stw r20,0x2e4(r29)
+LAB_8277e878:
+  08277E878  92FD02E8             stw r23,0x2e8(r29)
+  08277E87C  933D02EC             stw r25,0x2ec(r29)
+  08277E880  482055C1             bl 0x82983e40
+  08277E884  817D02D8             lwz r11,0x2d8(r29)
+  08277E888  396B0064             addi r11,r11,0x64
+  08277E88C  7F0B1800             cmpw cr6,r11,r3
+  08277E890  409800D4             bge cr6,0x8277e964
+  08277E894  482055AD             bl 0x82983e40
+  08277E898  7D561850             subf r10,r22,r3
+  08277E89C  2F1AFFFF             cmpwi cr6,r26,-0x1
+  08277E8A0  419A0030             beq cr6,0x8277e8d0
+  08277E8A4  574B083C             rlwinm r11,r26,0x1,0x0,0x1e
+  08277E8A8  3B18FFFF             subi r24,r24,0x1
+  08277E8AC  7D7A5A14             add r11,r26,r11
+  08277E8B0  556B103A             rlwinm r11,r11,0x2,0x0,0x1d
+  08277E8B4  7D6BEA14             add r11,r11,r29
+  08277E8B8  812B0004             lwz r9,0x4(r11)
+  08277E8BC  810B0008             lwz r8,0x8(r11)
+  08277E8C0  7F69D850             subf r27,r9,r27
+  08277E8C4  2F080000             cmpwi cr6,r8,0x0
+  08277E8C8  419A0008             beq cr6,0x8277e8d0
+  08277E8CC  3AB5FFFF             subi r21,r21,0x1
+LAB_8277e8d0:
+  08277E8D0  2F0A0001             cmpwi cr6,r10,0x1
+  08277E8D4  4198008C             blt cr6,0x8277e960
+  08277E8D8  2F180000             cmpwi cr6,r24,0x0
+  08277E8DC  419A0084             beq cr6,0x8277e960
+  08277E8E0  2F1B0000             cmpwi cr6,r27,0x0
+  08277E8E4  409A0020             bne cr6,0x8277e904
+  08277E8E8  929D02D4             stw r20,0x2d4(r29)
+  08277E8EC  48205555             bl 0x82983e40
+  08277E8F0  907D02D8             stw r3,0x2d8(r29)
+  08277E8F4  931D02DC             stw r24,0x2dc(r29)
+  08277E8F8  92BD02E0             stw r21,0x2e0(r29)
+  08277E8FC  382100C0             addi r1,r1,0xc0
+  08277E900  484FFC58             b 0x82c7e558
+LAB_8277e904:
+  08277E904  7F6B07B4             extsw r11,r27
+  08277E908  7D4A07B4             extsw r10,r10
+  08277E90C  F9610050             std r11,0x50(r1)
+  08277E910  C8010050             lfd f0,0x50(r1)
+  08277E914  F9410050             std r10,0x50(r1)
+  08277E918  C9A10050             lfd f13,0x50(r1)
+  08277E91C  FD60069C             fcfid f11,f0
+  08277E920  3D208200             lis r9,-0x7e00
+  08277E924  FD806E9C             fcfid f12,f13
+  08277E928  C00920CC             lfs f0,0x20cc(r9)
+  08277E92C  FD205818             frsp f9,f11
+  08277E930  390002D4             li r8,0x2d4
+  08277E934  FD406018             frsp f10,f12
+  08277E938  ED0A0032             fmuls f8,f10,f0
+  08277E93C  ECE94024             fdivs f7,f9,f8
+  08277E940  FCC0381E             fctiwz f6,f7
+  08277E944  7CDD47AE             stfiwx f6,r29,r8
+  08277E948  482054F9             bl 0x82983e40
+  08277E94C  907D02D8             stw r3,0x2d8(r29)
+  08277E950  931D02DC             stw r24,0x2dc(r29)
+  08277E954  92BD02E0             stw r21,0x2e0(r29)
+  08277E958  382100C0             addi r1,r1,0xc0
+  08277E95C  484FFBFC             b 0x82c7e558
+LAB_8277e960:
+  08277E960  929D02D4             stw r20,0x2d4(r29)
+LAB_8277e964:
+  08277E964  931D02DC             stw r24,0x2dc(r29)
+  08277E968  92BD02E0             stw r21,0x2e0(r29)
+  08277E96C  382100C0             addi r1,r1,0xc0
+  08277E970  484FFBE8             b 0x82c7e558
+
+; 08277E978  Net_DumpProfile_f  (qcommon/net_chan_mp.cpp:492)
+  08277E978  7D8802A6             mfspr r12,LR
+  08277E97C  9181FFF8             stw r12,-0x8(r1)
+  08277E980  9421FFA0             stwu r1,-0x60(r1)
+  08277E984  3D6083D2             lis r11,-0x7c2e
+  08277E988  816B11FC             lwz r11,0x11fc(r11)
+  08277E98C  2F0B0000             cmpwi cr6,r11,0x0
+  08277E990  409A0024             bne cr6,0x8277e9b4
+  08277E994  3D60820E             lis r11,-0x7df2
+  08277E998  38600000             li r3,0x0
+  08277E99C  388B6CC8             addi r4,r11,0x6cc8
+  08277E9A0  4BFEB549             bl 0x82769ee8
+  08277E9A4  38210060             addi r1,r1,0x60
+  08277E9A8  8181FFF8             lwz r12,-0x8(r1)
+  08277E9AC  7D8803A6             mtspr LR,r12
+  08277E9B0  4E800020             blr
+LAB_8277e9b4:
+  08277E9B4  2F0B0001             cmpwi cr6,r11,0x1
+  08277E9B8  409A0020             bne cr6,0x8277e9d8
+  08277E9BC  4BBBB795             bl 0x8233a150
+  08277E9C0  38800001             li r4,0x1
+  08277E9C4  4BDC8CED             bl 0x825476b0
+  08277E9C8  38210060             addi r1,r1,0x60
+  08277E9CC  8181FFF8             lwz r12,-0x8(r1)
+  08277E9D0  7D8803A6             mtspr LR,r12
+  08277E9D4  4E800020             blr
+LAB_8277e9d8:
+  08277E9D8  38600001             li r3,0x1
+  08277E9DC  480F7645             bl 0x82876020
+  08277E9E0  38210060             addi r1,r1,0x60
+  08277E9E4  8181FFF8             lwz r12,-0x8(r1)
+  08277E9E8  7D8803A6             mtspr LR,r12
+  08277E9EC  4E800020             blr
 
 ; 08277E9F0  Net_DisplayProfile  (qcommon/net_chan_mp.cpp:555)
   08277E9F0  3D6083D2             lis r11,-0x7c2e
@@ -149,21 +538,537 @@ LAB_8277ea10:
   08277EA8C  7D8803A6             mtspr LR,r12
   08277EA90  4E800020             blr
 
+; 08277EA98  Netchan_Init  (qcommon/net_chan_mp.cpp:601)
+  08277EA98  7D8802A6             mfspr r12,LR
+  08277EA9C  9181FFF8             stw r12,-0x8(r1)
+  08277EAA0  9421FFA0             stwu r1,-0x60(r1)
+  08277EAA4  3D60820E             lis r11,-0x7df2
+  08277EAA8  3D40820E             lis r10,-0x7df2
+  08277EAAC  390B6F6C             addi r8,r11,0x6f6c
+  08277EAB0  386A6F60             addi r3,r10,0x6f60
+  08277EAB4  38E00000             li r7,0x0
+  08277EAB8  38C00002             li r6,0x2
+  08277EABC  38A00000             li r5,0x0
+  08277EAC0  38800000             li r4,0x0
+  08277EAC4  481ADC25             bl 0x8292c6e8
+  08277EAC8  3D2083D2             lis r9,-0x7c2e
+  08277EACC  3D00820E             lis r8,-0x7df2
+  08277EAD0  3CE0820E             lis r7,-0x7df2
+  08277EAD4  38C86F48             addi r6,r8,0x6f48
+  08277EAD8  38A00000             li r5,0x0
+  08277EADC  906911F4             stw r3,0x11f4(r9)
+  08277EAE0  38676F3C             addi r3,r7,0x6f3c
+  08277EAE4  38800000             li r4,0x0
+  08277EAE8  481ADBB9             bl 0x8292c6a0
+  08277EAEC  3CA083D2             lis r5,-0x7c2e
+  08277EAF0  3C80820E             lis r4,-0x7df2
+  08277EAF4  3D60820E             lis r11,-0x7df2
+  08277EAF8  38C46F18             addi r6,r4,0x6f18
+  08277EAFC  38800000             li r4,0x0
+  08277EB00  906511F0             stw r3,0x11f0(r5)
+  08277EB04  386B6F0C             addi r3,r11,0x6f0c
+  08277EB08  38A00000             li r5,0x0
+  08277EB0C  481ADB95             bl 0x8292c6a0
+  08277EB10  3D4083D2             lis r10,-0x7c2e
+  08277EB14  3D20820E             lis r9,-0x7df2
+  08277EB18  3D00820E             lis r8,-0x7df2
+  08277EB1C  38C96EDC             addi r6,r9,0x6edc
+  08277EB20  38A00000             li r5,0x0
+  08277EB24  906A11EC             stw r3,0x11ec(r10)
+  08277EB28  38686EC8             addi r3,r8,0x6ec8
+  08277EB2C  38800000             li r4,0x0
+  08277EB30  481ADB71             bl 0x8292c6a0
+  08277EB34  3CE083D2             lis r7,-0x7c2e
+  08277EB38  3CC0820E             lis r6,-0x7df2
+  08277EB3C  3CA0820E             lis r5,-0x7df2
+  08277EB40  39066E90             addi r8,r6,0x6e90
+  08277EB44  38C00002             li r6,0x2
+  08277EB48  906711E8             stw r3,0x11e8(r7)
+  08277EB4C  38656E84             addi r3,r5,0x6e84
+  08277EB50  38E00000             li r7,0x0
+  08277EB54  38A00000             li r5,0x0
+  08277EB58  38800001             li r4,0x1
+  08277EB5C  481ADB8D             bl 0x8292c6e8
+  08277EB60  3C8083D2             lis r4,-0x7c2e
+  08277EB64  3D60820E             lis r11,-0x7df2
+  08277EB68  3D40820E             lis r10,-0x7df2
+  08277EB6C  390B6E64             addi r8,r11,0x6e64
+  08277EB70  38E00000             li r7,0x0
+  08277EB74  906411E4             stw r3,0x11e4(r4)
+  08277EB78  386A6E54             addi r3,r10,0x6e54
+  08277EB7C  38C00003             li r6,0x3
+  08277EB80  38A00000             li r5,0x0
+  08277EB84  38800000             li r4,0x0
+  08277EB88  481ADB61             bl 0x8292c6e8
+  08277EB8C  3D2083D2             lis r9,-0x7c2e
+  08277EB90  3D00820E             lis r8,-0x7df2
+  08277EB94  3CE0820E             lis r7,-0x7df2
+  08277EB98  38C86E3C             addi r6,r8,0x6e3c
+  08277EB9C  38A00000             li r5,0x0
+  08277EBA0  906911E0             stw r3,0x11e0(r9)
+  08277EBA4  38676E28             addi r3,r7,0x6e28
+  08277EBA8  38800000             li r4,0x0
+  08277EBAC  481ADAF5             bl 0x8292c6a0
+  08277EBB0  3CA083D2             lis r5,-0x7c2e
+  08277EBB4  3C80820E             lis r4,-0x7df2
+  08277EBB8  3D60820E             lis r11,-0x7df2
+  08277EBBC  38C46E0C             addi r6,r4,0x6e0c
+  08277EBC0  38800000             li r4,0x0
+  08277EBC4  906511DC             stw r3,0x11dc(r5)
+  08277EBC8  386B6DFC             addi r3,r11,0x6dfc
+  08277EBCC  38A00000             li r5,0x0
+  08277EBD0  481ADAD1             bl 0x8292c6a0
+  08277EBD4  3D4083D2             lis r10,-0x7c2e
+  08277EBD8  3D20820E             lis r9,-0x7df2
+  08277EBDC  3D00820E             lis r8,-0x7df2
+  08277EBE0  38C96DDC             addi r6,r9,0x6ddc
+  08277EBE4  906A11D8             stw r3,0x11d8(r10)
+  08277EBE8  38686DCC             addi r3,r8,0x6dcc
+  08277EBEC  38A00000             li r5,0x0
+  08277EBF0  38800000             li r4,0x0
+  08277EBF4  481ADAAD             bl 0x8292c6a0
+  08277EBF8  3CE083D2             lis r7,-0x7c2e
+  08277EBFC  3CC08200             lis r6,-0x7e00
+  08277EC00  3CA08204             lis r5,-0x7dfc
+  08277EC04  3C80820E             lis r4,-0x7df2
+  08277EC08  906711D4             stw r3,0x11d4(r7)
+  08277EC0C  3C60820E             lis r3,-0x7df2
+  08277EC10  C04612C4             lfs f2,0x12c4(r6)
+  08277EC14  39046D88             addi r8,r4,0x6d88
+  08277EC18  38E00000             li r7,0x0
+  08277EC1C  C065E154             lfs f3,-0x1eac(r5)
+  08277EC20  38636D68             addi r3,r3,0x6d68
+  08277EC24  FC201090             fmr f1,f2
+  08277EC28  481ADB51             bl 0x8292c778
+  08277EC2C  3D6083D2             lis r11,-0x7c2e
+  08277EC30  906B11D0             stw r3,0x11d0(r11)
+  08277EC34  4BFF2675             bl 0x827712a8
+  08277EC38  3D4083D2             lis r10,-0x7c2e
+  08277EC3C  3D208278             lis r9,-0x7d88
+  08277EC40  3D00820E             lis r8,-0x7df2
+  08277EC44  38AA1218             addi r5,r10,0x1218
+  08277EC48  38686D58             addi r3,r8,0x6d58
+  08277EC4C  3889E978             subi r4,r9,0x1688
+  08277EC50  4BFCC079             bl 0x8274acc8
+  08277EC54  3C80820E             lis r4,-0x7df2
+  08277EC58  3CE083D2             lis r7,-0x7c2e
+  08277EC5C  3CC08278             lis r6,-0x7d88
+  08277EC60  38646D40             addi r3,r4,0x6d40
+  08277EC64  38A71204             addi r5,r7,0x1204
+  08277EC68  38868BF0             subi r4,r6,0x7410
+  08277EC6C  4BFCC05D             bl 0x8274acc8
+  08277EC70  38210060             addi r1,r1,0x60
+  08277EC74  8181FFF8             lwz r12,-0x8(r1)
+  08277EC78  7D8803A6             mtspr LR,r12
+  08277EC7C  4E800020             blr
+
 ; 08277EC80  NET_GetMaxFragmentLength  (qcommon/net_chan_mp.cpp:664)
   08277EC80  386004E1             li r3,0x4e1
   08277EC84  4E800020             blr
 
+; 08277EC88  Netchan_SetUpBuffers  (qcommon/net_chan_mp.cpp:673)
+  08277EC88  9083003C             stw r4,0x3c(r3)
+  08277EC8C  90A30040             stw r5,0x40(r3)
+  08277EC90  90C30028             stw r6,0x28(r3)
+  08277EC94  90E3002C             stw r7,0x2c(r3)
+  08277EC98  4E800020             blr
+
 ; 08277ECA0  Netchan_Setup  (qcommon/net_chan_mp.cpp:689)
   08277ECA0  7D8802A6             mfspr r12,LR
   08277ECA4  484FF881             bl 0x82c7e524
+  08277ECA8  9421FF80             stwu r1,-0x80(r1)
+  08277ECAC  7C9F2378             or r31,r4,r4
+  08277ECB0  F8A100A0             std r5,0xa0(r1)
+  08277ECB4  7C7E1B78             or r30,r3,r3
+  08277ECB8  F8C100A8             std r6,0xa8(r1)
+  08277ECBC  38A00624             li r5,0x624
+  08277ECC0  38800000             li r4,0x0
+  08277ECC4  7FE3FB78             or r3,r31,r31
+  08277ECC8  7D1D4378             or r29,r8,r8
+  08277ECCC  7D3C4B78             or r28,r9,r9
+  08277ECD0  7D5B5378             or r27,r10,r10
+  08277ECD4  484FFD1D             bl 0x82c7e9f0
+  08277ECD8  396100A0             addi r11,r1,0xa0
+  08277ECDC  814100D4             lwz r10,0xd4(r1)
+  08277ECE0  39200000             li r9,0x0
+  08277ECE4  93DF0004             stw r30,0x4(r31)
+  08277ECE8  39000001             li r8,0x1
+  08277ECEC  93BF003C             stw r29,0x3c(r31)
+  08277ECF0  939F0040             stw r28,0x40(r31)
+  08277ECF4  387F0044             addi r3,r31,0x44
+  08277ECF8  913F000C             stw r9,0xc(r31)
+  08277ECFC  80EB0000             lwz r7,0x0(r11)
+  08277ED00  80CB0004             lwz r6,0x4(r11)
+  08277ED04  80AB0008             lwz r5,0x8(r11)
+  08277ED08  808B000C             lwz r4,0xc(r11)
+  08277ED0C  911F0000             stw r8,0x0(r31)
+  08277ED10  90FF0010             stw r7,0x10(r31)
+  08277ED14  90DF0014             stw r6,0x14(r31)
+  08277ED18  90BF0018             stw r5,0x18(r31)
+  08277ED1C  909F001C             stw r4,0x1c(r31)
+  08277ED20  937F0028             stw r27,0x28(r31)
+  08277ED24  915F002C             stw r10,0x2c(r31)
+  08277ED28  4BFFF711             bl 0x8277e438
+  08277ED2C  38210080             addi r1,r1,0x80
+  08277ED30  484FF844             b 0x82c7e574
 
 ; 08277ED38  Netchan_TransmitNextFragment  (qcommon/net_chan_mp.cpp:715)
   08277ED38  7D8802A6             mfspr r12,LR
   08277ED3C  484FF7E5             bl 0x82c7e520
+  08277ED40  9421FA50             stwu r1,-0x5b0(r1)
+  08277ED44  7C7F1B78             or r31,r3,r3
+  08277ED48  38600135             li r3,0x135
+  08277ED4C  4BBA15A5             bl 0x823202f0
+  08277ED50  3B7F0044             addi r27,r31,0x44
+  08277ED54  7F63DB78             or r3,r27,r27
+  08277ED58  4BFFF6E1             bl 0x8277e438
+  08277ED5C  38A004F0             li r5,0x4f0
+  08277ED60  38810080             addi r4,r1,0x80
+  08277ED64  38610050             addi r3,r1,0x50
+  08277ED68  4BFF6409             bl 0x82775170
+  08277ED6C  817F0000             lwz r11,0x0(r31)
+  08277ED70  38610050             addi r3,r1,0x50
+  08277ED74  65648000             oris r4,r11,0x8000
+  08277ED78  4BFF7201             bl 0x82775f78
+  08277ED7C  809F0034             lwz r4,0x34(r31)
+  08277ED80  817F0038             lwz r11,0x38(r31)
+  08277ED84  3B8004E1             li r28,0x4e1
+  08277ED88  394404E1             addi r10,r4,0x4e1
+  08277ED8C  7F0A5800             cmpw cr6,r10,r11
+  08277ED90  40990008             ble cr6,0x8277ed98
+  08277ED94  7F845850             subf r28,r4,r11
+LAB_8277ed98:
+  08277ED98  38610050             addi r3,r1,0x50
+  08277ED9C  4BFF71DD             bl 0x82775f78
+  08277EDA0  7F84E378             or r4,r28,r28
+  08277EDA4  38610050             addi r3,r1,0x50
+  08277EDA8  4BFF7141             bl 0x82775ee8
+  08277EDAC  815F003C             lwz r10,0x3c(r31)
+  08277EDB0  817F0034             lwz r11,0x34(r31)
+  08277EDB4  7F85E378             or r5,r28,r28
+  08277EDB8  38610050             addi r3,r1,0x50
+  08277EDBC  7C8A5A14             add r4,r10,r11
+  08277EDC0  4BFF69B1             bl 0x82775770
+  08277EDC4  81610050             lwz r11,0x50(r1)
+  08277EDC8  2F0B0000             cmpwi cr6,r11,0x0
+  08277EDCC  419A0028             beq cr6,0x8277edf4
+  08277EDD0  3D60820E             lis r11,-0x7df2
+  08277EDD4  3D408200             lis r10,-0x7e00
+  08277EDD8  3D20820E             lis r9,-0x7df2
+  08277EDDC  38EB6FA4             addi r7,r11,0x6fa4
+  08277EDE0  38CA0C0C             addi r6,r10,0xc0c
+  08277EDE4  38696B88             addi r3,r9,0x6b88
+  08277EDE8  38A00000             li r5,0x0
+  08277EDEC  388002F2             li r4,0x2f2
+  08277EDF0  4816ED71             bl 0x828edb60
+LAB_8277edf4:
+  08277EDF4  E8DF0010             ld r6,0x10(r31)
+  08277EDF8  80A10058             lwz r5,0x58(r1)
+  08277EDFC  E8FF0018             ld r7,0x18(r31)
+  08277EE00  80810064             lwz r4,0x64(r1)
+  08277EE04  807F0004             lwz r3,0x4(r31)
+  08277EE08  4BFF2EF1             bl 0x82771cf8
+  08277EE0C  3D4083D2             lis r10,-0x7c2e
+  08277EE10  80810064             lwz r4,0x64(r1)
+  08277EE14  3960FFFF             li r11,-0x1
+  08277EE18  7C69FE70             srawi r9,r3,0x1f
+  08277EE1C  55680FFE             rlwinm r8,r11,0x1,0x1f,0x1f
+  08277EE20  7CEB1810             subfc r7,r11,r3
+  08277EE24  814A11FC             lwz r10,0x11fc(r10)
+  08277EE28  3D6082D1             lis r11,-0x7d2f
+  08277EE2C  7C9E2378             or r30,r4,r4
+  08277EE30  7F484914             adde r26,r8,r9
+  08277EE34  2F0A0000             cmpwi cr6,r10,0x0
+  08277EE38  3BABF120             subi r29,r11,0xee0
+  08277EE3C  419A0050             beq cr6,0x8277ee8c
+  08277EE40  38A00001             li r5,0x1
+  08277EE44  7F63DB78             or r3,r27,r27
+  08277EE48  4BFFF6E9             bl 0x8277e530
+  08277EE4C  3D6083D2             lis r11,-0x7c2e
+  08277EE50  816B11E0             lwz r11,0x11e0(r11)
+  08277EE54  814B0010             lwz r10,0x10(r11)
+  08277EE58  554907BC             rlwinm r9,r10,0x0,0x1e,0x1e
+  08277EE5C  2F090000             cmpwi cr6,r9,0x0
+  08277EE60  419A002C             beq cr6,0x8277ee8c
+  08277EE64  817F0004             lwz r11,0x4(r31)
+  08277EE68  3D40820E             lis r10,-0x7df2
+  08277EE6C  3D20820E             lis r9,-0x7df2
+  08277EE70  5568103A             rlwinm r8,r11,0x2,0x0,0x1d
+  08277EE74  38CA6C9C             addi r6,r10,0x6c9c
+  08277EE78  38896C88             addi r4,r9,0x6c88
+  08277EE7C  7FC7F378             or r7,r30,r30
+  08277EE80  38600019             li r3,0x19
+  08277EE84  7CA8E82E             lwzx r5,r8,r29
+  08277EE88  4BFEB061             bl 0x82769ee8
+LAB_8277ee8c:
+  08277EE8C  3D6083D2             lis r11,-0x7c2e
+  08277EE90  816B11F4             lwz r11,0x11f4(r11)
+  08277EE94  816B0010             lwz r11,0x10(r11)
+  08277EE98  2F0B0000             cmpwi cr6,r11,0x0
+  08277EE9C  419A0048             beq cr6,0x8277eee4
+  08277EEA0  2F0B0001             cmpwi cr6,r11,0x1
+  08277EEA4  41990010             bgt cr6,0x8277eeb4
+  08277EEA8  817F0010             lwz r11,0x10(r31)
+  08277EEAC  2F0B0002             cmpwi cr6,r11,0x2
+  08277EEB0  419A0034             beq cr6,0x8277eee4
+LAB_8277eeb4:
+  08277EEB4  815F0004             lwz r10,0x4(r31)
+  08277EEB8  3CE0820E             lis r7,-0x7df2
+  08277EEBC  817F0000             lwz r11,0x0(r31)
+  08277EEC0  7F89E378             or r9,r28,r28
+  08277EEC4  5545103A             rlwinm r5,r10,0x2,0x0,0x1d
+  08277EEC8  811F0034             lwz r8,0x34(r31)
+  08277EECC  38876F7C             addi r4,r7,0x6f7c
+  08277EED0  80C10064             lwz r6,0x64(r1)
+  08277EED4  38EBFFFF             subi r7,r11,0x1
+  08277EED8  38600019             li r3,0x19
+  08277EEDC  7CA5E82E             lwzx r5,r5,r29
+  08277EEE0  4BFEB009             bl 0x82769ee8
+LAB_8277eee4:
+  08277EEE4  817F0034             lwz r11,0x34(r31)
+  08277EEE8  815F0038             lwz r10,0x38(r31)
+  08277EEEC  7D7C5A14             add r11,r28,r11
+  08277EEF0  917F0034             stw r11,0x34(r31)
+  08277EEF4  7F0B5000             cmpw cr6,r11,r10
+  08277EEF8  409A0020             bne cr6,0x8277ef18
+  08277EEFC  2F1C04E1             cmpwi cr6,r28,0x4e1
+  08277EF00  419A0018             beq cr6,0x8277ef18
+  08277EF04  817F0000             lwz r11,0x0(r31)
+  08277EF08  39400000             li r10,0x0
+  08277EF0C  392B0001             addi r9,r11,0x1
+  08277EF10  915F0030             stw r10,0x30(r31)
+  08277EF14  913F0000             stw r9,0x0(r31)
+LAB_8277ef18:
+  08277EF18  38600000             li r3,0x0
+  08277EF1C  4BBA14FD             bl 0x82320418
+  08277EF20  7D7A00D0             neg r11,r26
+  08277EF24  7D6AD078             andc r10,r11,r26
+  08277EF28  55430FFE             rlwinm r3,r10,0x1,0x1f,0x1f
+  08277EF2C  382105B0             addi r1,r1,0x5b0
+  08277EF30  484FF640             b 0x82c7e570
 
 ; 08277EF38  Netchan_Transmit  (qcommon/net_chan_mp.cpp:801)
   08277EF38  7D8802A6             mfspr r12,LR
   08277EF3C  484FF5E9             bl 0x82c7e524
+  08277EF40  9421FA50             stwu r1,-0x5b0(r1)
+  08277EF44  7C7F1B78             or r31,r3,r3
+  08277EF48  38600135             li r3,0x135
+  08277EF4C  7C9E2378             or r30,r4,r4
+  08277EF50  7CBB2B78             or r27,r5,r5
+  08277EF54  4BBA139D             bl 0x823202f0
+  08277EF58  3D600001             lis r11,0x1
+  08277EF5C  7F1E5800             cmpw cr6,r30,r11
+  08277EF60  40990048             ble cr6,0x8277efa8
+  08277EF64  3D608207             lis r11,-0x7df9
+  08277EF68  386BF484             subi r3,r11,0xb7c
+  08277EF6C  48178735             bl 0x828f76a0
+  08277EF70  7C7D1B78             or r29,r3,r3
+  08277EF74  2B030000             cmplwi cr6,r3,0x0
+  08277EF78  419A001C             beq cr6,0x8277ef94
+  08277EF7C  7C651B78             or r5,r3,r3
+  08277EF80  7FC4F378             or r4,r30,r30
+  08277EF84  7F63DB78             or r3,r27,r27
+  08277EF88  48177FF1             bl 0x828f6f78
+  08277EF8C  7FA3EB78             or r3,r29,r29
+  08277EF90  48177FC1             bl 0x828f6f50
+LAB_8277ef94:
+  08277EF94  3D60820E             lis r11,-0x7df2
+  08277EF98  7FC5F378             or r5,r30,r30
+  08277EF9C  388B7140             addi r4,r11,0x7140
+  08277EFA0  38600001             li r3,0x1
+  08277EFA4  4BFEB7BD             bl 0x8276a760
+LAB_8277efa8:
+  08277EFA8  39600000             li r11,0x0
+  08277EFAC  2F1E04E1             cmpwi cr6,r30,0x4e1
+  08277EFB0  917F0034             stw r11,0x34(r31)
+  08277EFB4  419800E4             blt cr6,0x8277f098
+  08277EFB8  3D6083D2             lis r11,-0x7c2e
+  08277EFBC  816B11EC             lwz r11,0x11ec(r11)
+  08277EFC0  894B0010             lbz r10,0x10(r11)
+  08277EFC4  2B0A0000             cmplwi cr6,r10,0x0
+  08277EFC8  409A0018             bne cr6,0x8277efe0
+  08277EFCC  3D6083D2             lis r11,-0x7c2e
+  08277EFD0  816B11E8             lwz r11,0x11e8(r11)
+  08277EFD4  894B0010             lbz r10,0x10(r11)
+  08277EFD8  2B0A0000             cmplwi cr6,r10,0x0
+  08277EFDC  419A002C             beq cr6,0x8277f008
+LAB_8277efe0:
+  08277EFE0  E87F0010             ld r3,0x10(r31)
+  08277EFE4  E89F0018             ld r4,0x18(r31)
+  08277EFE8  4BFFF339             bl 0x8277e320
+  08277EFEC  3D60820E             lis r11,-0x7df2
+  08277EFF0  7C671B78             or r7,r3,r3
+  08277EFF4  388B70E8             addi r4,r11,0x70e8
+  08277EFF8  38C004E1             li r6,0x4e1
+  08277EFFC  7FC5F378             or r5,r30,r30
+  08277F000  38600019             li r3,0x19
+  08277F004  4BFEB42D             bl 0x8276a430
+LAB_8277f008:
+  08277F008  817F0030             lwz r11,0x30(r31)
+  08277F00C  2F0B0000             cmpwi cr6,r11,0x0
+  08277F010  419A001C             beq cr6,0x8277f02c
+  08277F014  3D60820E             lis r11,-0x7df2
+  08277F018  80DF0038             lwz r6,0x38(r31)
+  08277F01C  38600019             li r3,0x19
+  08277F020  80BF0034             lwz r5,0x34(r31)
+  08277F024  388B7078             addi r4,r11,0x7078
+  08277F028  4BFEB2E1             bl 0x8276a308
+LAB_8277f02c:
+  08277F02C  80DF0040             lwz r6,0x40(r31)
+  08277F030  39600001             li r11,0x1
+  08277F034  93DF0038             stw r30,0x38(r31)
+  08277F038  7FC5F378             or r5,r30,r30
+  08277F03C  917F0030             stw r11,0x30(r31)
+  08277F040  7F06F000             cmpw cr6,r6,r30
+  08277F044  40980028             bge cr6,0x8277f06c
+  08277F048  3D60820E             lis r11,-0x7df2
+  08277F04C  38600019             li r3,0x19
+  08277F050  388B7028             addi r4,r11,0x7028
+  08277F054  4BFEB2B5             bl 0x8276a308
+  08277F058  38600000             li r3,0x0
+  08277F05C  4BBA13BD             bl 0x82320418
+  08277F060  38600000             li r3,0x0
+  08277F064  382105B0             addi r1,r1,0x5b0
+  08277F068  484FF50C             b 0x82c7e574
+LAB_8277f06c:
+  08277F06C  7F64DB78             or r4,r27,r27
+  08277F070  807F003C             lwz r3,0x3c(r31)
+  08277F074  48188E7D             bl 0x82907ef0
+  08277F078  7FE3FB78             or r3,r31,r31
+  08277F07C  4BFFFCBD             bl 0x8277ed38
+  08277F080  7C7F1B78             or r31,r3,r3
+  08277F084  38600000             li r3,0x0
+  08277F088  4BBA1391             bl 0x82320418
+  08277F08C  7FE3FB78             or r3,r31,r31
+  08277F090  382105B0             addi r1,r1,0x5b0
+  08277F094  484FF4E0             b 0x82c7e574
+LAB_8277f098:
+  08277F098  3B9F0044             addi r28,r31,0x44
+  08277F09C  7F83E378             or r3,r28,r28
+  08277F0A0  4BFFF399             bl 0x8277e438
+  08277F0A4  38A004F0             li r5,0x4f0
+  08277F0A8  38810090             addi r4,r1,0x90
+  08277F0AC  38610060             addi r3,r1,0x60
+  08277F0B0  4BFF60C1             bl 0x82775170
+  08277F0B4  38610060             addi r3,r1,0x60
+  08277F0B8  809F0000             lwz r4,0x0(r31)
+  08277F0BC  4BFF6EBD             bl 0x82775f78
+  08277F0C0  817F0000             lwz r11,0x0(r31)
+  08277F0C4  3FA083D2             lis r29,-0x7c2e
+  08277F0C8  396B0001             addi r11,r11,0x1
+  08277F0CC  917F0000             stw r11,0x0(r31)
+  08277F0D0  817D11EC             lwz r11,0x11ec(r29)
+  08277F0D4  894B0010             lbz r10,0x10(r11)
+  08277F0D8  2B0A0000             cmplwi cr6,r10,0x0
+  08277F0DC  419A0018             beq cr6,0x8277f0f4
+  08277F0E0  3D60820E             lis r11,-0x7df2
+  08277F0E4  7FC5F378             or r5,r30,r30
+  08277F0E8  388B7004             addi r4,r11,0x7004
+  08277F0EC  38600019             li r3,0x19
+  08277F0F0  4BFEADF9             bl 0x82769ee8
+LAB_8277f0f4:
+  08277F0F4  7FC5F378             or r5,r30,r30
+  08277F0F8  7F64DB78             or r4,r27,r27
+  08277F0FC  38610060             addi r3,r1,0x60
+  08277F100  4BFF6671             bl 0x82775770
+  08277F104  81610060             lwz r11,0x60(r1)
+  08277F108  2F0B0000             cmpwi cr6,r11,0x0
+  08277F10C  419A0028             beq cr6,0x8277f134
+  08277F110  3D60820E             lis r11,-0x7df2
+  08277F114  3D408200             lis r10,-0x7e00
+  08277F118  3D20820E             lis r9,-0x7df2
+  08277F11C  38EB6FA4             addi r7,r11,0x6fa4
+  08277F120  38CA0C0C             addi r6,r10,0xc0c
+  08277F124  38696B88             addi r3,r9,0x6b88
+  08277F128  38A00000             li r5,0x0
+  08277F12C  3880037C             li r4,0x37c
+  08277F130  4816EA31             bl 0x828edb60
+LAB_8277f134:
+  08277F134  817D11EC             lwz r11,0x11ec(r29)
+  08277F138  896B0010             lbz r11,0x10(r11)
+  08277F13C  2B0B0000             cmplwi cr6,r11,0x0
+  08277F140  419A0018             beq cr6,0x8277f158
+  08277F144  3D60820E             lis r11,-0x7df2
+  08277F148  80A10074             lwz r5,0x74(r1)
+  08277F14C  38600019             li r3,0x19
+  08277F150  388B6FEC             addi r4,r11,0x6fec
+  08277F154  4BFEAD95             bl 0x82769ee8
+LAB_8277f158:
+  08277F158  E8DF0010             ld r6,0x10(r31)
+  08277F15C  80A10068             lwz r5,0x68(r1)
+  08277F160  E8FF0018             ld r7,0x18(r31)
+  08277F164  80810074             lwz r4,0x74(r1)
+  08277F168  807F0004             lwz r3,0x4(r31)
+  08277F16C  4BFF2B8D             bl 0x82771cf8
+  08277F170  3D4083D2             lis r10,-0x7c2e
+  08277F174  80810074             lwz r4,0x74(r1)
+  08277F178  3960FFFF             li r11,-0x1
+  08277F17C  7C69FE70             srawi r9,r3,0x1f
+  08277F180  55680FFE             rlwinm r8,r11,0x1,0x1f,0x1f
+  08277F184  7CEB1810             subfc r7,r11,r3
+  08277F188  814A11FC             lwz r10,0x11fc(r10)
+  08277F18C  3D6082D1             lis r11,-0x7d2f
+  08277F190  7C9E2378             or r30,r4,r4
+  08277F194  7F684914             adde r27,r8,r9
+  08277F198  2F0A0000             cmpwi cr6,r10,0x0
+  08277F19C  3BABF120             subi r29,r11,0xee0
+  08277F1A0  419A0050             beq cr6,0x8277f1f0
+  08277F1A4  38A00000             li r5,0x0
+  08277F1A8  7F83E378             or r3,r28,r28
+  08277F1AC  4BFFF385             bl 0x8277e530
+  08277F1B0  3D6083D2             lis r11,-0x7c2e
+  08277F1B4  816B11E0             lwz r11,0x11e0(r11)
+  08277F1B8  814B0010             lwz r10,0x10(r11)
+  08277F1BC  554907BC             rlwinm r9,r10,0x0,0x1e,0x1e
+  08277F1C0  2F090000             cmpwi cr6,r9,0x0
+  08277F1C4  419A002C             beq cr6,0x8277f1f0
+  08277F1C8  817F0004             lwz r11,0x4(r31)
+  08277F1CC  3D408200             lis r10,-0x7e00
+  08277F1D0  3D20820E             lis r9,-0x7df2
+  08277F1D4  5568103A             rlwinm r8,r11,0x2,0x0,0x1d
+  08277F1D8  38CA2EE0             addi r6,r10,0x2ee0
+  08277F1DC  38896C88             addi r4,r9,0x6c88
+  08277F1E0  7FC7F378             or r7,r30,r30
+  08277F1E4  38600019             li r3,0x19
+  08277F1E8  7CA8E82E             lwzx r5,r8,r29
+  08277F1EC  4BFEACFD             bl 0x82769ee8
+LAB_8277f1f0:
+  08277F1F0  3D6083D2             lis r11,-0x7c2e
+  08277F1F4  816B11F4             lwz r11,0x11f4(r11)
+  08277F1F8  816B0010             lwz r11,0x10(r11)
+  08277F1FC  2F0B0000             cmpwi cr6,r11,0x0
+  08277F200  419A005C             beq cr6,0x8277f25c
+  08277F204  2F0B0001             cmpwi cr6,r11,0x1
+  08277F208  41990010             bgt cr6,0x8277f218
+  08277F20C  817F0010             lwz r11,0x10(r31)
+  08277F210  2F0B0002             cmpwi cr6,r11,0x2
+  08277F214  419A0048             beq cr6,0x8277f25c
+LAB_8277f218:
+  08277F218  80DF0004             lwz r6,0x4(r31)
+  08277F21C  3CE0820E             lis r7,-0x7df2
+  08277F220  811F000C             lwz r8,0xc(r31)
+  08277F224  38600019             li r3,0x19
+  08277F228  817F0000             lwz r11,0x0(r31)
+  08277F22C  54C5103A             rlwinm r5,r6,0x2,0x0,0x1d
+  08277F230  38876FB8             addi r4,r7,0x6fb8
+  08277F234  81410074             lwz r10,0x74(r1)
+  08277F238  396BFFFF             subi r11,r11,0x1
+  08277F23C  893F0017             lbz r9,0x17(r31)
+  08277F240  88FF0015             lbz r7,0x15(r31)
+  08277F244  9101005C             stw r8,0x5c(r1)
+  08277F248  891F0016             lbz r8,0x16(r31)
+  08277F24C  88DF0014             lbz r6,0x14(r31)
+  08277F250  7CA5E82E             lwzx r5,r5,r29
+  08277F254  91610054             stw r11,0x54(r1)
+  08277F258  4BFEAC91             bl 0x82769ee8
+LAB_8277f25c:
+  08277F25C  38600000             li r3,0x0
+  08277F260  4BBA11B9             bl 0x82320418
+  08277F264  7D7B00D0             neg r11,r27
+  08277F268  7D6AD878             andc r10,r11,r27
+  08277F26C  55430FFE             rlwinm r3,r10,0x1,0x1f,0x1f
+  08277F270  382105B0             addi r1,r1,0x5b0
+  08277F274  484FF300             b 0x82c7e574
 
 ; 08277F278  Netchan_Process  (qcommon/net_chan_mp.cpp:936)
   08277F278  7D8802A6             mfspr r12,LR
@@ -579,6 +1484,25 @@ LAB_82780e88:
   082780ED4  7D8803A6             mtspr LR,r12
   082780ED8  4E800020             blr
 
+; 082780EE0  NET_CompareBaseAdr  (qcommon/net_chan_mp.cpp:1179)
+  082780EE0  7D8802A6             mfspr r12,LR
+  082780EE4  9181FFF8             stw r12,-0x8(r1)
+  082780EE8  9421FFA0             stwu r1,-0x60(r1)
+  082780EEC  F8610070             std r3,0x70(r1)
+  082780EF0  38610070             addi r3,r1,0x70
+  082780EF4  F8810078             std r4,0x78(r1)
+  082780EF8  38810080             addi r4,r1,0x80
+  082780EFC  F8A10080             std r5,0x80(r1)
+  082780F00  38A00000             li r5,0x0
+  082780F04  F8C10088             std r6,0x88(r1)
+  082780F08  4BFFFE99             bl 0x82780da0
+  082780F0C  7C6B0034             cntlzw r11,r3
+  082780F10  5563DFFE             rlwinm r3,r11,0x1b,0x1f,0x1f
+  082780F14  38210060             addi r1,r1,0x60
+  082780F18  8181FFF8             lwz r12,-0x8(r1)
+  082780F1C  7D8803A6             mtspr LR,r12
+  082780F20  4E800020             blr
+
 ; 082780F28  NET_CompareAdrSigned  (qcommon/net_chan_mp.cpp:1185)
   082780F28  7D8802A6             mfspr r12,LR
   082780F2C  9181FFF8             stw r12,-0x8(r1)
@@ -758,13 +1682,243 @@ LAB_8277f808:
   08277F818  EBE1FFF0             ld r31,-0x10(r1)
   08277F81C  4E800020             blr
 
+; 08277F820  NET_GetServerPacket  (qcommon/net_chan_mp.cpp:1398)
+  08277F820  48200370             b 0x8297fb90
+
 ; 08277F828  NET_GetServerLoopPacket_Real  (qcommon/net_chan_mp.cpp:1404)
   08277F828  7D8802A6             mfspr r12,LR
   08277F82C  484FECF9             bl 0x82c7e524
+  08277F830  9421FF80             stwu r1,-0x80(r1)
+  08277F834  3D6083D1             lis r11,-0x7c2f
+  08277F838  3D400001             lis r10,0x1
+  08277F83C  3D200001             lis r9,0x1
+  08277F840  3BEBD3C8             subi r31,r11,0x2c38
+  08277F844  615E3E00             ori r30,r10,0x3e00
+  08277F848  613D3E04             ori r29,r9,0x3e04
+  08277F84C  7C7C1B78             or r28,r3,r3
+  08277F850  7C9B2378             or r27,r4,r4
+  08277F854  7D1FF02E             lwzx r8,r31,r30
+  08277F858  7CFFE82E             lwzx r7,r31,r29
+  08277F85C  7CC83850             subf r6,r8,r7
+  08277F860  2F060040             cmpwi cr6,r6,0x40
+  08277F864  40990024             ble cr6,0x8277f888
+  08277F868  3D60820E             lis r11,-0x7df2
+  08277F86C  38A00040             li r5,0x40
+  08277F870  388B73B0             addi r4,r11,0x73b0
+  08277F874  38600019             li r3,0x19
+  08277F878  4BFEABB9             bl 0x8276a430
+  08277F87C  7D7FE82E             lwzx r11,r31,r29
+  08277F880  394BFFC0             subi r10,r11,0x40
+  08277F884  7D5FF12E             stwx r10,r31,r30
+LAB_8277f888:
+  08277F888  7D7FF02E             lwzx r11,r31,r30
+  08277F88C  7D5FE82E             lwzx r10,r31,r29
+  08277F890  7F0B5000             cmpw cr6,r11,r10
+  08277F894  41980010             blt cr6,0x8277f8a4
+  08277F898  38600000             li r3,0x0
+  08277F89C  38210080             addi r1,r1,0x80
+  08277F8A0  484FECD4             b 0x82c7e574
+LAB_8277f8a4:
+  08277F8A4  7D5FF02E             lwzx r10,r31,r30
+  08277F8A8  3D7F0001             addis r11,r31,0x1
+  08277F8AC  38EB3E00             addi r7,r11,0x3e00
+  08277F8B0  554606BE             rlwinm r6,r10,0x0,0x1a,0x1f
+LAB_8277f8b4:
+  08277F8B4  7D0000A6             mfmsr r8
+  08277F8B8  7DA10164             mtmsrd r13,1
+  08277F8BC  7D203828             lwarx r9,0,r7
+  08277F8C0  39290001             addi r9,r9,0x1
+  08277F8C4  7D20392D             stwcx. r9,0,r7
+  08277F8C8  7D010164             mtmsrd r8,1
+  08277F8CC  4082FFE8             bne 0x8277f8b4
+  08277F8D0  7C2004AC             sync 0x1
+  08277F8D4  1D6604F8             mulli r11,r6,0x4f8
+  08277F8D8  7FEBFA14             add r31,r11,r31
+  08277F8DC  3D60820E             lis r11,-0x7df2
+  08277F8E0  3BCB6B88             addi r30,r11,0x6b88
+  08277F8E4  80FF04F0             lwz r7,0x4f0(r31)
+  08277F8E8  2B0704F0             cmplwi cr6,r7,0x4f0
+  08277F8EC  41980020             blt cr6,0x8277f90c
+  08277F8F0  3D60820E             lis r11,-0x7df2
+  08277F8F4  7FC3F378             or r3,r30,r30
+  08277F8F8  38CB7360             addi r6,r11,0x7360
+  08277F8FC  390004F0             li r8,0x4f0
+  08277F900  38A00000             li r5,0x0
+  08277F904  38800593             li r4,0x593
+  08277F908  4816E259             bl 0x828edb60
+LAB_8277f90c:
+  08277F90C  817B0010             lwz r11,0x10(r27)
+  08277F910  815F04F0             lwz r10,0x4f0(r31)
+  08277F914  7F0B5000             cmpw cr6,r11,r10
+  08277F918  40980024             bge cr6,0x8277f93c
+  08277F91C  3D60820E             lis r11,-0x7df2
+  08277F920  3D408200             lis r10,-0x7e00
+  08277F924  38EB732C             addi r7,r11,0x732c
+  08277F928  38CA0C0C             addi r6,r10,0xc0c
+  08277F92C  7FC3F378             or r3,r30,r30
+  08277F930  38A00000             li r5,0x0
+  08277F934  38800594             li r4,0x594
+  08277F938  4816E229             bl 0x828edb60
+LAB_8277f93c:
+  08277F93C  7FE4FB78             or r4,r31,r31
+  08277F940  80BF04F0             lwz r5,0x4f0(r31)
+  08277F944  807B0008             lwz r3,0x8(r27)
+  08277F948  484FF209             bl 0x82c7eb50
+  08277F94C  815F04F0             lwz r10,0x4f0(r31)
+  08277F950  39600000             li r11,0x0
+  08277F954  38800002             li r4,0x2
+  08277F958  7F83E378             or r3,r28,r28
+  08277F95C  915B0014             stw r10,0x14(r27)
+  08277F960  917C0000             stw r11,0x0(r28)
+  08277F964  917C0004             stw r11,0x4(r28)
+  08277F968  917C0008             stw r11,0x8(r28)
+  08277F96C  917C000C             stw r11,0xc(r28)
+  08277F970  4BFEA151             bl 0x82769ac0
+  08277F974  813F04F4             lwz r9,0x4f4(r31)
+  08277F978  552B043E             rlwinm r11,r9,0x0,0x10,0x1f
+  08277F97C  B17C0008             sth r11,0x8(r28)
+  08277F980  7D675B78             or r7,r11,r11
+  08277F984  2B0B0002             cmplwi cr6,r11,0x2
+  08277F988  41980020             blt cr6,0x8277f9a8
+  08277F98C  3D60820E             lis r11,-0x7df2
+  08277F990  7FC3F378             or r3,r30,r30
+  08277F994  38CB72EC             addi r6,r11,0x72ec
+  08277F998  39000002             li r8,0x2
+  08277F99C  38A00000             li r5,0x0
+  08277F9A0  3880059D             li r4,0x59d
+  08277F9A4  4816E1BD             bl 0x828edb60
+LAB_8277f9a8:
+  08277F9A8  A17C0008             lhz r11,0x8(r28)
+  08277F9AC  39400002             li r10,0x2
+  08277F9B0  38600001             li r3,0x1
+  08277F9B4  917C000C             stw r11,0xc(r28)
+  08277F9B8  915B0028             stw r10,0x28(r27)
+  08277F9BC  38210080             addi r1,r1,0x80
+  08277F9C0  484FEBB4             b 0x82c7e574
 
 ; 08277F9C8  NET_GetClientLoopPacket_Real  (qcommon/net_chan_mp.cpp:1450)
   08277F9C8  7D8802A6             mfspr r12,LR
   08277F9CC  484FEB5D             bl 0x82c7e528
+  08277F9D0  9421FF80             stwu r1,-0x80(r1)
+  08277F9D4  7C9D2378             or r29,r4,r4
+  08277F9D8  7CBC2B78             or r28,r5,r5
+  08277F9DC  2F030002             cmpwi cr6,r3,0x2
+  08277F9E0  41980010             blt cr6,0x8277f9f0
+LAB_8277f9e4:
+  08277F9E4  38600000             li r3,0x0
+  08277F9E8  38210080             addi r1,r1,0x80
+  08277F9EC  484FEB8C             b 0x82c7e578
+LAB_8277f9f0:
+  08277F9F0  3D6083D0             lis r11,-0x7c30
+  08277F9F4  1D433BA8             mulli r10,r3,0x3ba8
+  08277F9F8  396B5C78             addi r11,r11,0x5c78
+  08277F9FC  7FCA5A14             add r30,r10,r11
+  08277FA00  3BFE3BA0             addi r31,r30,0x3ba0
+  08277FA04  815E3BA4             lwz r10,0x3ba4(r30)
+  08277FA08  813E3BA0             lwz r9,0x3ba0(r30)
+  08277FA0C  7D095050             subf r8,r9,r10
+  08277FA10  2F08000C             cmpwi cr6,r8,0xc
+  08277FA14  40990034             ble cr6,0x8277fa48
+  08277FA18  815F0000             lwz r10,0x0(r31)
+  08277FA1C  3D20820E             lis r9,-0x7df2
+  08277FA20  817E3BA4             lwz r11,0x3ba4(r30)
+  08277FA24  38A0000C             li r5,0xc
+  08277FA28  214AFFF4             subfic r10,r10,-0xc
+  08277FA2C  38897420             addi r4,r9,0x7420
+  08277FA30  7CCA5A14             add r6,r10,r11
+  08277FA34  38600019             li r3,0x19
+  08277FA38  4BFEA9F9             bl 0x8276a430
+  08277FA3C  817E3BA4             lwz r11,0x3ba4(r30)
+  08277FA40  390BFFF4             subi r8,r11,0xc
+  08277FA44  911F0000             stw r8,0x0(r31)
+LAB_8277fa48:
+  08277FA48  817E3BA4             lwz r11,0x3ba4(r30)
+  08277FA4C  815F0000             lwz r10,0x0(r31)
+  08277FA50  7F0A5800             cmpw cr6,r10,r11
+  08277FA54  4098FF90             bge cr6,0x8277f9e4
+  08277FA58  3D602AAA             lis r11,0x2aaa
+  08277FA5C  813F0000             lwz r9,0x0(r31)
+  08277FA60  6166AAAB             ori r6,r11,0xaaab
+  08277FA64  7CA93096             mulhw r5,r9,r6
+  08277FA68  7CAB0E70             srawi r11,r5,0x1
+  08277FA6C  556A0FFE             rlwinm r10,r11,0x1,0x1f,0x1f
+  08277FA70  7D6B5214             add r11,r11,r10
+  08277FA74  556A083C             rlwinm r10,r11,0x1,0x0,0x1e
+  08277FA78  7C8B5214             add r4,r11,r10
+  08277FA7C  5483103A             rlwinm r3,r4,0x2,0x0,0x1d
+  08277FA80  7D634850             subf r11,r3,r9
+LAB_8277fa84:
+  08277FA84  7CE000A6             mfmsr r7
+  08277FA88  7DA10164             mtmsrd r13,1
+  08277FA8C  7D00F828             lwarx r8,0,r31
+  08277FA90  39080001             addi r8,r8,0x1
+  08277FA94  7D00F92D             stwcx. r8,0,r31
+  08277FA98  7CE10164             mtmsrd r7,1
+  08277FA9C  4082FFE8             bne 0x8277fa84
+  08277FAA0  7C2004AC             sync 0x1
+  08277FAA4  1D6B04F8             mulli r11,r11,0x4f8
+  08277FAA8  7FEBF214             add r31,r11,r30
+  08277FAAC  3D60820E             lis r11,-0x7df2
+  08277FAB0  3BCB6B88             addi r30,r11,0x6b88
+  08277FAB4  80FF04F0             lwz r7,0x4f0(r31)
+  08277FAB8  2B0704F0             cmplwi cr6,r7,0x4f0
+  08277FABC  41980020             blt cr6,0x8277fadc
+  08277FAC0  3D60820E             lis r11,-0x7df2
+  08277FAC4  7FC3F378             or r3,r30,r30
+  08277FAC8  38CB7360             addi r6,r11,0x7360
+  08277FACC  390004F0             li r8,0x4f0
+  08277FAD0  38A00000             li r5,0x0
+  08277FAD4  388005C4             li r4,0x5c4
+  08277FAD8  4816E089             bl 0x828edb60
+LAB_8277fadc:
+  08277FADC  817C0010             lwz r11,0x10(r28)
+  08277FAE0  815F04F0             lwz r10,0x4f0(r31)
+  08277FAE4  7F0B5000             cmpw cr6,r11,r10
+  08277FAE8  40980024             bge cr6,0x8277fb0c
+  08277FAEC  3D60820E             lis r11,-0x7df2
+  08277FAF0  3D408200             lis r10,-0x7e00
+  08277FAF4  38EB732C             addi r7,r11,0x732c
+  08277FAF8  38CA0C0C             addi r6,r10,0xc0c
+  08277FAFC  7FC3F378             or r3,r30,r30
+  08277FB00  38A00000             li r5,0x0
+  08277FB04  388005C5             li r4,0x5c5
+  08277FB08  4816E059             bl 0x828edb60
+LAB_8277fb0c:
+  08277FB0C  7FE4FB78             or r4,r31,r31
+  08277FB10  80BF04F0             lwz r5,0x4f0(r31)
+  08277FB14  807C0008             lwz r3,0x8(r28)
+  08277FB18  484FF039             bl 0x82c7eb50
+  08277FB1C  815F04F0             lwz r10,0x4f0(r31)
+  08277FB20  39600000             li r11,0x0
+  08277FB24  38800002             li r4,0x2
+  08277FB28  7FA3EB78             or r3,r29,r29
+  08277FB2C  915C0014             stw r10,0x14(r28)
+  08277FB30  917D0000             stw r11,0x0(r29)
+  08277FB34  917D0004             stw r11,0x4(r29)
+  08277FB38  917D0008             stw r11,0x8(r29)
+  08277FB3C  917D000C             stw r11,0xc(r29)
+  08277FB40  4BFE9F81             bl 0x82769ac0
+  08277FB44  813F04F4             lwz r9,0x4f4(r31)
+  08277FB48  552B043E             rlwinm r11,r9,0x0,0x10,0x1f
+  08277FB4C  B17D0008             sth r11,0x8(r29)
+  08277FB50  7D675B78             or r7,r11,r11
+  08277FB54  2B0B0002             cmplwi cr6,r11,0x2
+  08277FB58  41980020             blt cr6,0x8277fb78
+  08277FB5C  3D60820E             lis r11,-0x7df2
+  08277FB60  7FC3F378             or r3,r30,r30
+  08277FB64  38CB72EC             addi r6,r11,0x72ec
+  08277FB68  39000002             li r8,0x2
+  08277FB6C  38A00000             li r5,0x0
+  08277FB70  388005CE             li r4,0x5ce
+  08277FB74  4816DFED             bl 0x828edb60
+LAB_8277fb78:
+  08277FB78  A17D0008             lhz r11,0x8(r29)
+  08277FB7C  39400002             li r10,0x2
+  08277FB80  38600001             li r3,0x1
+  08277FB84  915D000C             stw r10,0xc(r29)
+  08277FB88  917C0028             stw r11,0x28(r28)
+  08277FB8C  38210080             addi r1,r1,0x80
+  08277FB90  484FE9E8             b 0x82c7e578
 
 ; 08277FB98  NET_GetLoopPacket_Real  (qcommon/net_chan_mp.cpp:1499)
   08277FB98  7C8B2378             or r11,r4,r4
@@ -780,26 +1934,460 @@ LAB_8277fbb0:
 ; 08277FBB8  NET_GetLoopPacket  (qcommon/net_chan_mp.cpp:1508)
   08277FBB8  7D8802A6             mfspr r12,LR
   08277FBBC  484FE971             bl 0x82c7e52c
+  08277FBC0  9421FF90             stwu r1,-0x70(r1)
+  08277FBC4  3D6083CF             lis r11,-0x7c31
+  08277FBC8  7C7D1B78             or r29,r3,r3
+  08277FBCC  7C9F2378             or r31,r4,r4
+  08277FBD0  7CBE2B78             or r30,r5,r5
+  08277FBD4  894BB9FC             lbz r10,-0x4604(r11)
+  08277FBD8  2B0A0000             cmplwi cr6,r10,0x0
+  08277FBDC  419A004C             beq cr6,0x8277fc28
+  08277FBE0  7CA62B78             or r6,r5,r5
+  08277FBE4  7C852378             or r5,r4,r4
+  08277FBE8  7C641B78             or r4,r3,r3
+  08277FBEC  38600001             li r3,0x1
+  08277FBF0  4BFF1C99             bl 0x82771888
+  08277FBF4  2F030000             cmpwi cr6,r3,0x0
+  08277FBF8  419A0010             beq cr6,0x8277fc08
+  08277FBFC  38600001             li r3,0x1
+  08277FC00  38210070             addi r1,r1,0x70
+  08277FC04  484FE978             b 0x82c7e57c
+LAB_8277fc08:
+  08277FC08  3D6083CF             lis r11,-0x7c31
+  08277FC0C  816BB9F8             lwz r11,-0x4608(r11)
+  08277FC10  814B0010             lwz r10,0x10(r11)
+  08277FC14  2F0A0000             cmpwi cr6,r10,0x0
+  08277FC18  419A0010             beq cr6,0x8277fc28
+  08277FC1C  38600000             li r3,0x0
+  08277FC20  38210070             addi r1,r1,0x70
+  08277FC24  484FE958             b 0x82c7e57c
+LAB_8277fc28:
+  08277FC28  2F1D0002             cmpwi cr6,r29,0x2
+  08277FC2C  409A0018             bne cr6,0x8277fc44
+  08277FC30  7FC4F378             or r4,r30,r30
+  08277FC34  7FE3FB78             or r3,r31,r31
+  08277FC38  4BFFFBF1             bl 0x8277f828
+  08277FC3C  38210070             addi r1,r1,0x70
+  08277FC40  484FE93C             b 0x82c7e57c
+LAB_8277fc44:
+  08277FC44  7FC5F378             or r5,r30,r30
+  08277FC48  7FE4FB78             or r4,r31,r31
+  08277FC4C  7FA3EB78             or r3,r29,r29
+  08277FC50  4BFFFD79             bl 0x8277f9c8
+  08277FC54  38210070             addi r1,r1,0x70
+  08277FC58  484FE924             b 0x82c7e57c
+
+; 08277FC60  NET_SendServerLoopPacket  (qcommon/net_chan_mp.cpp:1525)
+  08277FC60  7D8802A6             mfspr r12,LR
+  08277FC64  484FE8C1             bl 0x82c7e524
+  08277FC68  9421FF80             stwu r1,-0x80(r1)
+  08277FC6C  3D60820E             lis r11,-0x7df2
+  08277FC70  F8C100B0             std r6,0xb0(r1)
+  08277FC74  7C7D1B78             or r29,r3,r3
+  08277FC78  F8E100B8             std r7,0xb8(r1)
+  08277FC7C  7C9C2378             or r28,r4,r4
+  08277FC80  7CBF2B78             or r31,r5,r5
+  08277FC84  2B030002             cmplwi cr6,r3,0x2
+  08277FC88  3B6B6B88             addi r27,r11,0x6b88
+  08277FC8C  41980024             blt cr6,0x8277fcb0
+  08277FC90  3D60820E             lis r11,-0x7df2
+  08277FC94  7F63DB78             or r3,r27,r27
+  08277FC98  38CB74B8             addi r6,r11,0x74b8
+  08277FC9C  39000002             li r8,0x2
+  08277FCA0  7FA7EB78             or r7,r29,r29
+  08277FCA4  38A00000             li r5,0x0
+  08277FCA8  388005FC             li r4,0x5fc
+  08277FCAC  4816DEB5             bl 0x828edb60
+LAB_8277fcb0:
+  08277FCB0  3D6083D1             lis r11,-0x7c2f
+  08277FCB4  3D400001             lis r10,0x1
+  08277FCB8  3BCBD3C8             subi r30,r11,0x2c38
+  08277FCBC  61493E04             ori r9,r10,0x3e04
+  08277FCC0  7FE4FB78             or r4,r31,r31
+  08277FCC4  7F85E378             or r5,r28,r28
+  08277FCC8  7D1E482E             lwzx r8,r30,r9
+  08277FCCC  550706BE             rlwinm r7,r8,0x0,0x1a,0x1f
+  08277FCD0  1D6704F8             mulli r11,r7,0x4f8
+  08277FCD4  7FEBF214             add r31,r11,r30
+  08277FCD8  7FE3FB78             or r3,r31,r31
+  08277FCDC  484FEE75             bl 0x82c7eb50
+  08277FCE0  80E100BC             lwz r7,0xbc(r1)
+  08277FCE4  939F04F0             stw r28,0x4f0(r31)
+  08277FCE8  93BF04F4             stw r29,0x4f4(r31)
+  08277FCEC  2F070002             cmpwi cr6,r7,0x2
+  08277FCF0  419A0020             beq cr6,0x8277fd10
+  08277FCF4  3D60820E             lis r11,-0x7df2
+  08277FCF8  7F63DB78             or r3,r27,r27
+  08277FCFC  38CB7494             addi r6,r11,0x7494
+  08277FD00  39000002             li r8,0x2
+  08277FD04  38A00000             li r5,0x0
+  08277FD08  38800607             li r4,0x607
+  08277FD0C  4816DE55             bl 0x828edb60
+LAB_8277fd10:
+  08277FD10  7C2004AC             sync 0x1
+  08277FD14  3D7E0001             addis r11,r30,0x1
+  08277FD18  390B3E04             addi r8,r11,0x3e04
+LAB_8277fd1c:
+  08277FD1C  7D2000A6             mfmsr r9
+  08277FD20  7DA10164             mtmsrd r13,1
+  08277FD24  7D404028             lwarx r10,0,r8
+  08277FD28  394A0001             addi r10,r10,0x1
+  08277FD2C  7D40412D             stwcx. r10,0,r8
+  08277FD30  7D210164             mtmsrd r9,1
+  08277FD34  4082FFE8             bne 0x8277fd1c
+  08277FD38  38210080             addi r1,r1,0x80
+  08277FD3C  484FE838             b 0x82c7e574
 
 ; 08277FD40  NET_SendClientLoopPacket  (qcommon/net_chan_mp.cpp:1560)
   08277FD40  7D8802A6             mfspr r12,LR
   08277FD44  484FE7E1             bl 0x82c7e524
+  08277FD48  9421FF80             stwu r1,-0x80(r1)
+  08277FD4C  3D60820E             lis r11,-0x7df2
+  08277FD50  F8C100B0             std r6,0xb0(r1)
+  08277FD54  7C7E1B78             or r30,r3,r3
+  08277FD58  F8E100B8             std r7,0xb8(r1)
+  08277FD5C  7C9C2378             or r28,r4,r4
+  08277FD60  7CBF2B78             or r31,r5,r5
+  08277FD64  2B030002             cmplwi cr6,r3,0x2
+  08277FD68  3B6B6B88             addi r27,r11,0x6b88
+  08277FD6C  41980024             blt cr6,0x8277fd90
+  08277FD70  3D60820E             lis r11,-0x7df2
+  08277FD74  7F63DB78             or r3,r27,r27
+  08277FD78  38CB7510             addi r6,r11,0x7510
+  08277FD7C  39000002             li r8,0x2
+  08277FD80  7FC7F378             or r7,r30,r30
+  08277FD84  38A00000             li r5,0x0
+  08277FD88  3880061E             li r4,0x61e
+  08277FD8C  4816DDD5             bl 0x828edb60
+LAB_8277fd90:
+  08277FD90  3D6083D0             lis r11,-0x7c30
+  08277FD94  1D5E3BA8             mulli r10,r30,0x3ba8
+  08277FD98  396B5C78             addi r11,r11,0x5c78
+  08277FD9C  3D202AAA             lis r9,0x2aaa
+  08277FDA0  7D6A5A14             add r11,r10,r11
+  08277FDA4  6128AAAB             ori r8,r9,0xaaab
+  08277FDA8  7FE4FB78             or r4,r31,r31
+  08277FDAC  7F85E378             or r5,r28,r28
+  08277FDB0  3BAB3BA4             addi r29,r11,0x3ba4
+  08277FDB4  80EB3BA4             lwz r7,0x3ba4(r11)
+  08277FDB8  7CC74096             mulhw r6,r7,r8
+  08277FDBC  7CCA0E70             srawi r10,r6,0x1
+  08277FDC0  55490FFE             rlwinm r9,r10,0x1,0x1f,0x1f
+  08277FDC4  7D4A4A14             add r10,r10,r9
+  08277FDC8  5549083C             rlwinm r9,r10,0x1,0x0,0x1e
+  08277FDCC  7C6A4A14             add r3,r10,r9
+  08277FDD0  546A103A             rlwinm r10,r3,0x2,0x0,0x1d
+  08277FDD4  7D2A3850             subf r9,r10,r7
+  08277FDD8  1D4904F8             mulli r10,r9,0x4f8
+  08277FDDC  7FEA5A14             add r31,r10,r11
+  08277FDE0  7FE3FB78             or r3,r31,r31
+  08277FDE4  484FED6D             bl 0x82c7eb50
+  08277FDE8  810100BC             lwz r8,0xbc(r1)
+  08277FDEC  939F04F0             stw r28,0x4f0(r31)
+  08277FDF0  93DF04F4             stw r30,0x4f4(r31)
+  08277FDF4  2F080002             cmpwi cr6,r8,0x2
+  08277FDF8  409A0048             bne cr6,0x8277fe40
+  08277FDFC  3D60820E             lis r11,-0x7df2
+  08277FE00  7F63DB78             or r3,r27,r27
+  08277FE04  38CB74EC             addi r6,r11,0x74ec
+  08277FE08  38E00002             li r7,0x2
+  08277FE0C  38A00000             li r5,0x0
+  08277FE10  38800629             li r4,0x629
+  08277FE14  4816DD4D             bl 0x828edb60
+  08277FE18  7C2004AC             sync 0x1
+LAB_8277fe1c:
+  08277FE1C  7D2000A6             mfmsr r9
+  08277FE20  7DA10164             mtmsrd r13,1
+  08277FE24  7D40E828             lwarx r10,0,r29
+  08277FE28  394A0001             addi r10,r10,0x1
+  08277FE2C  7D40E92D             stwcx. r10,0,r29
+  08277FE30  7D210164             mtmsrd r9,1
+  08277FE34  4082FFE8             bne 0x8277fe1c
+  08277FE38  38210080             addi r1,r1,0x80
+  08277FE3C  484FE738             b 0x82c7e574
+LAB_8277fe40:
+  08277FE40  7C2004AC             sync 0x1
+LAB_8277fe44:
+  08277FE44  7D4000A6             mfmsr r10
+  08277FE48  7DA10164             mtmsrd r13,1
+  08277FE4C  7D60E828             lwarx r11,0,r29
+  08277FE50  396B0001             addi r11,r11,0x1
+  08277FE54  7D60E92D             stwcx. r11,0,r29
+  08277FE58  7D410164             mtmsrd r10,1
+  08277FE5C  4082FFE8             bne 0x8277fe44
+  08277FE60  38210080             addi r1,r1,0x80
+  08277FE64  484FE710             b 0x82c7e574
 
 ; 08277FE68  NET_SendLoopPacket  (qcommon/net_chan_mp.cpp:1594)
   08277FE68  7D8802A6             mfspr r12,LR
   08277FE6C  484FE6BD             bl 0x82c7e528
+  08277FE70  9421FF80             stwu r1,-0x80(r1)
+  08277FE74  F8E100B8             std r7,0xb8(r1)
+  08277FE78  7C681B78             or r8,r3,r3
+  08277FE7C  816100BC             lwz r11,0xbc(r1)
+  08277FE80  7C9F2378             or r31,r4,r4
+  08277FE84  7CBE2B78             or r30,r5,r5
+  08277FE88  7CDD3378             or r29,r6,r6
+  08277FE8C  7CFC3B78             or r28,r7,r7
+  08277FE90  2F0B0002             cmpwi cr6,r11,0x2
+  08277FE94  409A0018             bne cr6,0x8277feac
+  08277FE98  2F030002             cmpwi cr6,r3,0x2
+  08277FE9C  40980014             bge cr6,0x8277feb0
+  08277FEA0  4BFFFDC1             bl 0x8277fc60
+  08277FEA4  38210080             addi r1,r1,0x80
+  08277FEA8  484FE6D0             b 0x82c7e578
+LAB_8277feac:
+  08277FEAC  2F080002             cmpwi cr6,r8,0x2
+LAB_8277feb0:
+  08277FEB0  419A0028             beq cr6,0x8277fed8
+  08277FEB4  3D60820E             lis r11,-0x7df2
+  08277FEB8  3D40820E             lis r10,-0x7df2
+  08277FEBC  3D20820E             lis r9,-0x7df2
+  08277FEC0  38EB7554             addi r7,r11,0x7554
+  08277FEC4  38CA7544             addi r6,r10,0x7544
+  08277FEC8  38696B88             addi r3,r9,0x6b88
+  08277FECC  38A00000             li r5,0x0
+  08277FED0  38800647             li r4,0x647
+  08277FED4  4816DC8D             bl 0x828edb60
+LAB_8277fed8:
+  08277FED8  7FA6EB78             or r6,r29,r29
+  08277FEDC  A06100B8             lhz r3,0xb8(r1)
+  08277FEE0  7F87E378             or r7,r28,r28
+  08277FEE4  7FC5F378             or r5,r30,r30
+  08277FEE8  7FE4FB78             or r4,r31,r31
+  08277FEEC  4BFFFE55             bl 0x8277fd40
+  08277FEF0  38210080             addi r1,r1,0x80
+  08277FEF4  484FE684             b 0x82c7e578
 
 ; 08277FEF8  NET_DeferPacketToClient  (qcommon/net_chan_mp.cpp:1615)
   08277FEF8  7D8802A6             mfspr r12,LR
   08277FEFC  484FE629             bl 0x82c7e524
+  08277FF00  9421FF80             stwu r1,-0x80(r1)
+  08277FF04  7C7C1B78             or r28,r3,r3
+  08277FF08  7C9E2378             or r30,r4,r4
+  08277FF0C  480109FD             bl 0x82790908
+  08277FF10  546A063E             rlwinm r10,r3,0x0,0x18,0x1f
+  08277FF14  3D60820E             lis r11,-0x7df2
+  08277FF18  2B0A0000             cmplwi cr6,r10,0x0
+  08277FF1C  3B6B6B88             addi r27,r11,0x6b88
+  08277FF20  409A0024             bne cr6,0x8277ff44
+  08277FF24  3D60820C             lis r11,-0x7df4
+  08277FF28  3D408200             lis r10,-0x7e00
+  08277FF2C  38EBA42C             subi r7,r11,0x5bd4
+  08277FF30  38CA0C0C             addi r6,r10,0xc0c
+  08277FF34  7F63DB78             or r3,r27,r27
+  08277FF38  38A00000             li r5,0x0
+  08277FF3C  38800654             li r4,0x654
+  08277FF40  4816DC21             bl 0x828edb60
+LAB_8277ff44:
+  08277FF44  3D6083D0             lis r11,-0x7c30
+  08277FF48  80BE0014             lwz r5,0x14(r30)
+  08277FF4C  809E0008             lwz r4,0x8(r30)
+  08277FF50  3BAB0BF0             addi r29,r11,0xbf0
+  08277FF54  817D5084             lwz r11,0x5084(r29)
+  08277FF58  556A073E             rlwinm r10,r11,0x0,0x1c,0x1f
+  08277FF5C  1D6A0508             mulli r11,r10,0x508
+  08277FF60  7FEBEA14             add r31,r11,r29
+  08277FF64  387F0010             addi r3,r31,0x10
+  08277FF68  484FEBE9             bl 0x82c7eb50
+  08277FF6C  813E0014             lwz r9,0x14(r30)
+  08277FF70  913F0500             stw r9,0x500(r31)
+  08277FF74  80FE0028             lwz r7,0x28(r30)
+  08277FF78  2B070004             cmplwi cr6,r7,0x4
+  08277FF7C  41980020             blt cr6,0x8277ff9c
+  08277FF80  3D60820E             lis r11,-0x7df2
+  08277FF84  7F63DB78             or r3,r27,r27
+  08277FF88  38CB7568             addi r6,r11,0x7568
+  08277FF8C  39000004             li r8,0x4
+  08277FF90  38A00000             li r5,0x0
+  08277FF94  3880065D             li r4,0x65d
+  08277FF98  4816DBC9             bl 0x828edb60
+LAB_8277ff9c:
+  08277FF9C  817E0028             lwz r11,0x28(r30)
+  08277FFA0  917F0504             stw r11,0x504(r31)
+  08277FFA4  815C0000             lwz r10,0x0(r28)
+  08277FFA8  915F0000             stw r10,0x0(r31)
+  08277FFAC  813C0004             lwz r9,0x4(r28)
+  08277FFB0  913F0004             stw r9,0x4(r31)
+  08277FFB4  811C0008             lwz r8,0x8(r28)
+  08277FFB8  911F0008             stw r8,0x8(r31)
+  08277FFBC  80FC000C             lwz r7,0xc(r28)
+  08277FFC0  90FF000C             stw r7,0xc(r31)
+  08277FFC4  7C2004AC             sync 0x1
+  08277FFC8  389D5084             addi r4,r29,0x5084
+LAB_8277ffcc:
+  08277FFCC  7CA000A6             mfmsr r5
+  08277FFD0  7DA10164             mtmsrd r13,1
+  08277FFD4  7CC02028             lwarx r6,0,r4
+  08277FFD8  38C60001             addi r6,r6,0x1
+  08277FFDC  7CC0212D             stwcx. r6,0,r4
+  08277FFE0  7CA10164             mtmsrd r5,1
+  08277FFE4  4082FFE8             bne 0x8277ffcc
+  08277FFE8  38210080             addi r1,r1,0x80
+  08277FFEC  484FE588             b 0x82c7e574
 
 ; 08277FFF0  NET_GetDeferredClientPacket  (qcommon/net_chan_mp.cpp:1643)
   08277FFF0  7D8802A6             mfspr r12,LR
   08277FFF4  484FE531             bl 0x82c7e524
+  08277FFF8  9421FF80             stwu r1,-0x80(r1)
+  08277FFFC  7C7D1B78             or r29,r3,r3
+  082780000  7C9C2378             or r28,r4,r4
+  082780004  48010E75             bl 0x82790e78
+  082780008  5469063E             rlwinm r9,r3,0x0,0x18,0x1f
+  08278000C  3D60820E             lis r11,-0x7df2
+  082780010  3D408200             lis r10,-0x7e00
+  082780014  2B090000             cmplwi cr6,r9,0x0
+  082780018  3B6B6B88             addi r27,r11,0x6b88
+  08278001C  3BEA0C0C             addi r31,r10,0xc0c
+  082780020  409A0020             bne cr6,0x82780040
+  082780024  3D608200             lis r11,-0x7e00
+  082780028  7FE6FB78             or r6,r31,r31
+  08278002C  38EB649C             addi r7,r11,0x649c
+  082780030  7F63DB78             or r3,r27,r27
+  082780034  38A00000             li r5,0x0
+  082780038  3880066F             li r4,0x66f
+  08278003C  4816DB25             bl 0x828edb60
+LAB_82780040:
+  082780040  2B1D0000             cmplwi cr6,r29,0x0
+  082780044  409A0020             bne cr6,0x82780064
+  082780048  3D60820E             lis r11,-0x7df2
+  08278004C  7FE6FB78             or r6,r31,r31
+  082780050  38EB7618             addi r7,r11,0x7618
+  082780054  7F63DB78             or r3,r27,r27
+  082780058  38A00000             li r5,0x0
+  08278005C  38800670             li r4,0x670
+  082780060  4816DB01             bl 0x828edb60
+LAB_82780064:
+  082780064  2B1C0000             cmplwi cr6,r28,0x0
+  082780068  409A0020             bne cr6,0x82780088
+  08278006C  3D60820E             lis r11,-0x7df2
+  082780070  7FE6FB78             or r6,r31,r31
+  082780074  38EB760C             addi r7,r11,0x760c
+  082780078  7F63DB78             or r3,r27,r27
+  08278007C  38A00000             li r5,0x0
+  082780080  38800671             li r4,0x671
+  082780084  4816DADD             bl 0x828edb60
+LAB_82780088:
+  082780088  3D6083D0             lis r11,-0x7c30
+  08278008C  3BCB0BF0             addi r30,r11,0xbf0
+  082780090  817E5080             lwz r11,0x5080(r30)
+  082780094  815E5084             lwz r10,0x5084(r30)
+  082780098  7D2B5050             subf r9,r11,r10
+  08278009C  2F090010             cmpwi cr6,r9,0x10
+  0827800A0  40990010             ble cr6,0x827800b0
+  0827800A4  817E5084             lwz r11,0x5084(r30)
+  0827800A8  396BFFF0             subi r11,r11,0x10
+  0827800AC  917E5080             stw r11,0x5080(r30)
+LAB_827800b0:
+  0827800B0  817E5080             lwz r11,0x5080(r30)
+  0827800B4  815E5084             lwz r10,0x5084(r30)
+  0827800B8  7F0B5000             cmpw cr6,r11,r10
+  0827800BC  41980010             blt cr6,0x827800cc
+  0827800C0  38600000             li r3,0x0
+  0827800C4  38210080             addi r1,r1,0x80
+  0827800C8  484FE4AC             b 0x82c7e574
+LAB_827800cc:
+  0827800CC  817E5080             lwz r11,0x5080(r30)
+  0827800D0  556A073E             rlwinm r10,r11,0x0,0x1c,0x1f
+  0827800D4  1D6A0508             mulli r11,r10,0x508
+  0827800D8  7FEBF214             add r31,r11,r30
+  0827800DC  7C2004AC             sync 0x1
+  0827800E0  389F0010             addi r4,r31,0x10
+  0827800E4  80BF0500             lwz r5,0x500(r31)
+  0827800E8  807C0008             lwz r3,0x8(r28)
+  0827800EC  484FEA65             bl 0x82c7eb50
+  0827800F0  813F0500             lwz r9,0x500(r31)
+  0827800F4  913C0014             stw r9,0x14(r28)
+  0827800F8  80FF0504             lwz r7,0x504(r31)
+  0827800FC  2B070004             cmplwi cr6,r7,0x4
+  082780100  41980020             blt cr6,0x82780120
+  082780104  3D60820E             lis r11,-0x7df2
+  082780108  7F63DB78             or r3,r27,r27
+  08278010C  38CB75C0             addi r6,r11,0x75c0
+  082780110  39000004             li r8,0x4
+  082780114  38A00000             li r5,0x0
+  082780118  38800683             li r4,0x683
+  08278011C  4816DA45             bl 0x828edb60
+LAB_82780120:
+  082780120  817F0504             lwz r11,0x504(r31)
+  082780124  391E5080             addi r8,r30,0x5080
+  082780128  917C0028             stw r11,0x28(r28)
+  08278012C  80FF0000             lwz r7,0x0(r31)
+  082780130  90FD0000             stw r7,0x0(r29)
+  082780134  80DF0004             lwz r6,0x4(r31)
+  082780138  90DD0004             stw r6,0x4(r29)
+  08278013C  80BF0008             lwz r5,0x8(r31)
+  082780140  90BD0008             stw r5,0x8(r29)
+  082780144  809F000C             lwz r4,0xc(r31)
+  082780148  909D000C             stw r4,0xc(r29)
+LAB_8278014c:
+  08278014C  7D2000A6             mfmsr r9
+  082780150  7DA10164             mtmsrd r13,1
+  082780154  7D404028             lwarx r10,0,r8
+  082780158  394A0001             addi r10,r10,0x1
+  08278015C  7D40412D             stwcx. r10,0,r8
+  082780160  7D210164             mtmsrd r9,1
+  082780164  4082FFE8             bne 0x8278014c
+  082780168  38600001             li r3,0x1
+  08278016C  38210080             addi r1,r1,0x80
+  082780170  484FE404             b 0x82c7e574
 
 ; 082780178  NET_SendPacket  (qcommon/net_chan_mp.cpp:1685)
   082780178  7D8802A6             mfspr r12,LR
   08278017C  484FE3A9             bl 0x82c7e524
+  082780180  9421FF80             stwu r1,-0x80(r1)
+  082780184  3D6083D2             lis r11,-0x7c2e
+  082780188  F8C100B0             std r6,0xb0(r1)
+  08278018C  7C7F1B78             or r31,r3,r3
+  082780190  7C9E2378             or r30,r4,r4
+  082780194  7CBB2B78             or r27,r5,r5
+  082780198  7CDD3378             or r29,r6,r6
+  08278019C  816B11F4             lwz r11,0x11f4(r11)
+  0827801A0  7CFC3B78             or r28,r7,r7
+  0827801A4  814B0010             lwz r10,0x10(r11)
+  0827801A8  2F0A0000             cmpwi cr6,r10,0x0
+  0827801AC  419A0044             beq cr6,0x827801f0
+  0827801B0  81650000             lwz r11,0x0(r5)
+  0827801B4  2F0BFFFF             cmpwi cr6,r11,-0x1
+  0827801B8  409A0038             bne cr6,0x827801f0
+  0827801BC  7CC33378             or r3,r6,r6
+  0827801C0  7CE43B78             or r4,r7,r7
+  0827801C4  4BFFE15D             bl 0x8277e320
+  0827801C8  3D6082D1             lis r11,-0x7d2f
+  0827801CC  57EA103A             rlwinm r10,r31,0x2,0x0,0x1d
+  0827801D0  392BF120             subi r9,r11,0xee0
+  0827801D4  3D00820E             lis r8,-0x7df2
+  0827801D8  7C671B78             or r7,r3,r3
+  0827801DC  38887624             addi r4,r8,0x7624
+  0827801E0  7FC6F378             or r6,r30,r30
+  0827801E4  38600019             li r3,0x19
+  0827801E8  7CAA482E             lwzx r5,r10,r9
+  0827801EC  4BFE9CFD             bl 0x82769ee8
+LAB_827801f0:
+  0827801F0  816100B0             lwz r11,0xb0(r1)
+  0827801F4  2F0B0000             cmpwi cr6,r11,0x0
+  0827801F8  419A0044             beq cr6,0x8278023c
+  0827801FC  2F0B0001             cmpwi cr6,r11,0x1
+  082780200  419A003C             beq cr6,0x8278023c
+  082780204  2F0B0002             cmpwi cr6,r11,0x2
+  082780208  7FA6EB78             or r6,r29,r29
+  08278020C  7F87E378             or r7,r28,r28
+  082780210  7F65DB78             or r5,r27,r27
+  082780214  7FC4F378             or r4,r30,r30
+  082780218  7FE3FB78             or r3,r31,r31
+  08278021C  409A0014             bne cr6,0x82780230
+  082780220  4BFFFC49             bl 0x8277fe68
+  082780224  38600001             li r3,0x1
+  082780228  38210080             addi r1,r1,0x80
+  08278022C  484FE348             b 0x82c7e574
+LAB_82780230:
+  082780230  481FFC69             bl 0x8297fe98
+  082780234  38210080             addi r1,r1,0x80
+  082780238  484FE33C             b 0x82c7e574
+LAB_8278023c:
+  08278023C  38600000             li r3,0x0
+  082780240  38210080             addi r1,r1,0x80
+  082780244  484FE330             b 0x82c7e574
 
 ; 082780248  NET_SendVoiceDataPackets  (qcommon/net_chan_mp.cpp:1722)
   082780248  7D8802A6             mfspr r12,LR
@@ -901,6 +2489,7 @@ LAB_82780354:
   0827803A0  38A00000             li r5,0x0
   0827803A4  388006DF             li r4,0x6df
   0827803A8  4816D7B9             bl 0x828edb60
+  0827803AC  0FE00016             twi r0,0x16
 LAB_827803b0:
   0827803B0  57EB0FFE             rlwinm r11,r31,0x1,0x1f,0x1f
   0827803B4  69630001             xori r3,r11,0x1
@@ -976,6 +2565,11 @@ LAB_82781134:
   082781190  38A00000             li r5,0x0
   082781194  38800709             li r4,0x709
   082781198  4816C9C9             bl 0x828edb60
+  08278119C  38610050             addi r3,r1,0x50
+  0827811A0  481823D1             bl 0x82903570
+  0827811A4  38600000             li r3,0x0
+  0827811A8  382100A0             addi r1,r1,0xa0
+  0827811AC  484FD3C0             b 0x82c7e56c
 LAB_827811b0:
   0827811B0  7FC4F378             or r4,r30,r30
   0827811B4  387F0004             addi r3,r31,0x4
@@ -1180,6 +2774,118 @@ LAB_82780608:
 ; 082780628  NET_StringToAdr  (qcommon/net_chan_mp.cpp:1954)
   082780628  7D8802A6             mfspr r12,LR
   08278062C  484FDEFD             bl 0x82c7e528
+  082780630  9421FB80             stwu r1,-0x480(r1)
+  082780634  3D60820E             lis r11,-0x7df2
+  082780638  3D408200             lis r10,-0x7e00
+  08278063C  7C7C1B78             or r28,r3,r3
+  082780640  7C9D2378             or r29,r4,r4
+  082780644  2B030000             cmplwi cr6,r3,0x0
+  082780648  3BEB6B88             addi r31,r11,0x6b88
+  08278064C  3BCA0C0C             addi r30,r10,0xc0c
+  082780650  409A0020             bne cr6,0x82780670
+  082780654  3D608204             lis r11,-0x7dfc
+  082780658  7FC6F378             or r6,r30,r30
+  08278065C  38EB305C             addi r7,r11,0x305c
+  082780660  7FE3FB78             or r3,r31,r31
+  082780664  38A00000             li r5,0x0
+  082780668  388007A7             li r4,0x7a7
+  08278066C  4816D4F5             bl 0x828edb60
+LAB_82780670:
+  082780670  2B1D0000             cmplwi cr6,r29,0x0
+  082780674  409A0020             bne cr6,0x82780694
+  082780678  3D60820D             lis r11,-0x7df3
+  08278067C  7FC6F378             or r6,r30,r30
+  082780680  38EB524C             addi r7,r11,0x524c
+  082780684  7FE3FB78             or r3,r31,r31
+  082780688  38A00000             li r5,0x0
+  08278068C  388007A8             li r4,0x7a8
+  082780690  4816D4D1             bl 0x828edb60
+LAB_82780694:
+  082780694  3D408207             lis r10,-0x7df9
+  082780698  7F8BE378             or r11,r28,r28
+  08278069C  394A9128             subi r10,r10,0x6ed8
+LAB_827806a0:
+  0827806A0  892B0000             lbz r9,0x0(r11)
+  0827806A4  890A0000             lbz r8,0x0(r10)
+  0827806A8  2F090000             cmpwi cr6,r9,0x0
+  0827806AC  7D284850             subf r9,r8,r9
+  0827806B0  419A0014             beq cr6,0x827806c4
+  0827806B4  396B0001             addi r11,r11,0x1
+  0827806B8  394A0001             addi r10,r10,0x1
+  0827806BC  2F090000             cmpwi cr6,r9,0x0
+  0827806C0  419AFFE0             beq cr6,0x827806a0
+LAB_827806c4:
+  0827806C4  2F090000             cmpwi cr6,r9,0x0
+  0827806C8  409A0030             bne cr6,0x827806f8
+  0827806CC  39600000             li r11,0x0
+  0827806D0  38800002             li r4,0x2
+  0827806D4  917D0000             stw r11,0x0(r29)
+  0827806D8  7FA3EB78             or r3,r29,r29
+  0827806DC  917D0004             stw r11,0x4(r29)
+  0827806E0  917D0008             stw r11,0x8(r29)
+  0827806E4  917D000C             stw r11,0xc(r29)
+  0827806E8  4BFE93D9             bl 0x82769ac0
+  0827806EC  38600001             li r3,0x1
+  0827806F0  38210480             addi r1,r1,0x480
+  0827806F4  484FDE84             b 0x82c7e578
+LAB_827806f8:
+  0827806F8  38A00400             li r5,0x400
+  0827806FC  7F84E378             or r4,r28,r28
+  082780700  38610050             addi r3,r1,0x50
+  082780704  481BE4E5             bl 0x8293ebe8
+  082780708  3D60820E             lis r11,-0x7df2
+  08278070C  38610050             addi r3,r1,0x50
+  082780710  388B0E40             addi r4,r11,0xe40
+  082780714  484FE96D             bl 0x82c7f080
+  082780718  7C7F1B78             or r31,r3,r3
+  08278071C  2B030000             cmplwi cr6,r3,0x0
+  082780720  419A0010             beq cr6,0x82780730
+  082780724  39600000             li r11,0x0
+  082780728  3BFF0001             addi r31,r31,0x1
+  08278072C  99630000             stb r11,0x0(r3)
+LAB_82780730:
+  082780730  7FA4EB78             or r4,r29,r29
+  082780734  38610050             addi r3,r1,0x50
+  082780738  48187171             bl 0x829078a8
+  08278073C  2F030000             cmpwi cr6,r3,0x0
+  082780740  409A0018             bne cr6,0x82780758
+LAB_82780744:
+  082780744  39600001             li r11,0x1
+  082780748  38600000             li r3,0x0
+  08278074C  917D0000             stw r11,0x0(r29)
+  082780750  38210480             addi r1,r1,0x480
+  082780754  484FDE24             b 0x82c7e578
+LAB_82780758:
+  082780758  897D0004             lbz r11,0x4(r29)
+  08278075C  2B0B00FF             cmplwi cr6,r11,0xff
+  082780760  409A0028             bne cr6,0x82780788
+  082780764  897D0005             lbz r11,0x5(r29)
+  082780768  2B0B00FF             cmplwi cr6,r11,0xff
+  08278076C  409A001C             bne cr6,0x82780788
+  082780770  897D0006             lbz r11,0x6(r29)
+  082780774  2B0B00FF             cmplwi cr6,r11,0xff
+  082780778  409A0010             bne cr6,0x82780788
+  08278077C  897D0007             lbz r11,0x7(r29)
+  082780780  2B0B00FF             cmplwi cr6,r11,0xff
+  082780784  419AFFC0             beq cr6,0x82780744
+LAB_82780788:
+  082780788  2B1F0000             cmplwi cr6,r31,0x0
+  08278078C  419A0024             beq cr6,0x827807b0
+  082780790  7FE3FB78             or r3,r31,r31
+  082780794  484FEED5             bl 0x82c7f668
+  082780798  7C630734             extsh r3,r3
+  08278079C  481BE195             bl 0x8293e930
+  0827807A0  B07D0008             sth r3,0x8(r29)
+  0827807A4  38600001             li r3,0x1
+  0827807A8  38210480             addi r1,r1,0x480
+  0827807AC  484FDDCC             b 0x82c7e578
+LAB_827807b0:
+  0827807B0  386003E8             li r3,0x3e8
+  0827807B4  481BE17D             bl 0x8293e930
+  0827807B8  B07D0008             sth r3,0x8(r29)
+  0827807BC  38600001             li r3,0x1
+  0827807C0  38210480             addi r1,r1,0x480
+  0827807C4  484FDDB4             b 0x82c7e578
 
 ; 0827807C8  Int64ToString  (qcommon/net_chan_mp.cpp:2013)
   0827807C8  7D8802A6             mfspr r12,LR
@@ -1216,34 +2922,431 @@ LAB_8278080c:
 ; 082780840  Int128ToString  (qcommon/net_chan_mp.cpp:2023)
   082780840  7D8802A6             mfspr r12,LR
   082780844  484FDCE5             bl 0x82c7e528
+  082780848  9421FF80             stwu r1,-0x80(r1)
+  08278084C  3D60820E             lis r11,-0x7df2
+  082780850  3D408200             lis r10,-0x7e00
+  082780854  7C7F1B78             or r31,r3,r3
+  082780858  7C9C2378             or r28,r4,r4
+  08278085C  2B030000             cmplwi cr6,r3,0x0
+  082780860  3BCB6B88             addi r30,r11,0x6b88
+  082780864  3BAA0C0C             addi r29,r10,0xc0c
+  082780868  409A0020             bne cr6,0x82780888
+  08278086C  3D608201             lis r11,-0x7dff
+  082780870  7FA6EB78             or r6,r29,r29
+  082780874  38EBAED8             subi r7,r11,0x5128
+  082780878  7FC3F378             or r3,r30,r30
+  08278087C  38A00000             li r5,0x0
+  082780880  388007EA             li r4,0x7ea
+  082780884  4816D2DD             bl 0x828edb60
+LAB_82780888:
+  082780888  2B1C0000             cmplwi cr6,r28,0x0
+  08278088C  409A0020             bne cr6,0x827808ac
+  082780890  3D608207             lis r11,-0x7df9
+  082780894  7FA6EB78             or r6,r29,r29
+  082780898  38EB9D74             subi r7,r11,0x628c
+  08278089C  7FC3F378             or r3,r30,r30
+  0827808A0  38A00000             li r5,0x0
+  0827808A4  388007EB             li r4,0x7eb
+  0827808A8  4816D2B9             bl 0x828edb60
+LAB_827808ac:
+  0827808AC  3D60820E             lis r11,-0x7df2
+  0827808B0  813F000C             lwz r9,0xc(r31)
+  0827808B4  38800021             li r4,0x21
+  0827808B8  811F0008             lwz r8,0x8(r31)
+  0827808BC  38AB7720             addi r5,r11,0x7720
+  0827808C0  80FF0004             lwz r7,0x4(r31)
+  0827808C4  7F83E378             or r3,r28,r28
+  0827808C8  80DF0000             lwz r6,0x0(r31)
+  0827808CC  484FFB45             bl 0x82c80410
+  0827808D0  38210080             addi r1,r1,0x80
+  0827808D4  484FDCA4             b 0x82c7e578
 
 ; 082781228  StringToInt64  (qcommon/net_chan_mp.cpp:2034)
   082781228  7D8802A6             mfspr r12,LR
   08278122C  484FD301             bl 0x82c7e52c
+  082781230  9421FF80             stwu r1,-0x80(r1)
+  082781234  3D60820E             lis r11,-0x7df2
+  082781238  3D408200             lis r10,-0x7e00
+  08278123C  7C7F1B78             or r31,r3,r3
+  082781240  2B030000             cmplwi cr6,r3,0x0
+  082781244  3BCB6B88             addi r30,r11,0x6b88
+  082781248  3BAA0C0C             addi r29,r10,0xc0c
+  08278124C  409A0020             bne cr6,0x8278126c
+  082781250  3D608207             lis r11,-0x7df9
+  082781254  7FA6EB78             or r6,r29,r29
+  082781258  38EB9D74             subi r7,r11,0x628c
+  08278125C  7FC3F378             or r3,r30,r30
+  082781260  38A00000             li r5,0x0
+  082781264  388007F6             li r4,0x7f6
+  082781268  4816C8F9             bl 0x828edb60
+LAB_8278126c:
+  08278126C  897F0000             lbz r11,0x0(r31)
+  082781270  2B0B0000             cmplwi cr6,r11,0x0
+  082781274  409A0010             bne cr6,0x82781284
+  082781278  38600000             li r3,0x0
+  08278127C  38210080             addi r1,r1,0x80
+  082781280  484FD2FC             b 0x82c7e57c
+LAB_82781284:
+  082781284  7FEBFB78             or r11,r31,r31
+LAB_82781288:
+  082781288  894B0000             lbz r10,0x0(r11)
+  08278128C  396B0001             addi r11,r11,0x1
+  082781290  2B0A0000             cmplwi cr6,r10,0x0
+  082781294  409AFFF4             bne cr6,0x82781288
+  082781298  7D7F5850             subf r11,r31,r11
+  08278129C  396BFFFF             subi r11,r11,0x1
+  0827812A0  556A003E             rlwinm r10,r11,0x0,0x0,0x1f
+  0827812A4  2B0A0010             cmplwi cr6,r10,0x10
+  0827812A8  419A0020             beq cr6,0x827812c8
+  0827812AC  3D60820E             lis r11,-0x7df2
+  0827812B0  7FA6EB78             or r6,r29,r29
+  0827812B4  38EB7874             addi r7,r11,0x7874
+  0827812B8  7FC3F378             or r3,r30,r30
+  0827812BC  38A00000             li r5,0x0
+  0827812C0  388007FC             li r4,0x7fc
+  0827812C4  4816C89D             bl 0x828edb60
+LAB_827812c8:
+  0827812C8  3D60820E             lis r11,-0x7df2
+  0827812CC  38C10054             addi r6,r1,0x54
+  0827812D0  388B7744             addi r4,r11,0x7744
+  0827812D4  38A10050             addi r5,r1,0x50
+  0827812D8  7FE3FB78             or r3,r31,r31
+  0827812DC  48506B75             bl 0x82c87e50
+  0827812E0  E8610050             ld r3,0x50(r1)
+  0827812E4  38210080             addi r1,r1,0x80
+  0827812E8  484FD294             b 0x82c7e57c
 
 ; 0827808D8  StringToInt128  (qcommon/net_chan_mp.cpp:2052)
   0827808D8  7D8802A6             mfspr r12,LR
   0827808DC  484FDC4D             bl 0x82c7e528
+  0827808E0  9421FF80             stwu r1,-0x80(r1)
+  0827808E4  3D60820E             lis r11,-0x7df2
+  0827808E8  3D408200             lis r10,-0x7e00
+  0827808EC  7C7C1B78             or r28,r3,r3
+  0827808F0  7C9F2378             or r31,r4,r4
+  0827808F4  2B040000             cmplwi cr6,r4,0x0
+  0827808F8  3BCB6B88             addi r30,r11,0x6b88
+  0827808FC  3BAA0C0C             addi r29,r10,0xc0c
+  082780900  409A0020             bne cr6,0x82780920
+  082780904  3D608201             lis r11,-0x7dff
+  082780908  7FA6EB78             or r6,r29,r29
+  08278090C  38EBAED8             subi r7,r11,0x5128
+  082780910  7FC3F378             or r3,r30,r30
+  082780914  38A00000             li r5,0x0
+  082780918  38800807             li r4,0x807
+  08278091C  4816D245             bl 0x828edb60
+LAB_82780920:
+  082780920  2B1C0000             cmplwi cr6,r28,0x0
+  082780924  409A0020             bne cr6,0x82780944
+  082780928  3D608207             lis r11,-0x7df9
+  08278092C  7FA6EB78             or r6,r29,r29
+  082780930  38EB9D74             subi r7,r11,0x628c
+  082780934  7FC3F378             or r3,r30,r30
+  082780938  38A00000             li r5,0x0
+  08278093C  38800808             li r4,0x808
+  082780940  4816D221             bl 0x828edb60
+LAB_82780944:
+  082780944  3D60820E             lis r11,-0x7df2
+  082780948  391F000C             addi r8,r31,0xc
+  08278094C  388B7734             addi r4,r11,0x7734
+  082780950  38FF0008             addi r7,r31,0x8
+  082780954  38DF0004             addi r6,r31,0x4
+  082780958  7FE5FB78             or r5,r31,r31
+  08278095C  7F83E378             or r3,r28,r28
+  082780960  485074F1             bl 0x82c87e50
+  082780964  38210080             addi r1,r1,0x80
+  082780968  484FDC10             b 0x82c7e578
 
 ; 082780970  XUIDToString  (qcommon/net_chan_mp.cpp:2066)
   082780970  7D8802A6             mfspr r12,LR
   082780974  484FDBB5             bl 0x82c7e528
+  082780978  9421FF80             stwu r1,-0x80(r1)
+  08278097C  3D60820E             lis r11,-0x7df2
+  082780980  3D408200             lis r10,-0x7e00
+  082780984  7C7F1B78             or r31,r3,r3
+  082780988  7C9C2378             or r28,r4,r4
+  08278098C  2B030000             cmplwi cr6,r3,0x0
+  082780990  3BCB6B88             addi r30,r11,0x6b88
+  082780994  3BAA0C0C             addi r29,r10,0xc0c
+  082780998  409A0020             bne cr6,0x827809b8
+  08278099C  3D608207             lis r11,-0x7df9
+  0827809A0  7FA6EB78             or r6,r29,r29
+  0827809A4  38EBFCC0             subi r7,r11,0x340
+  0827809A8  7FC3F378             or r3,r30,r30
+  0827809AC  38A00000             li r5,0x0
+  0827809B0  38800815             li r4,0x815
+  0827809B4  4816D1AD             bl 0x828edb60
+LAB_827809b8:
+  0827809B8  2B1C0000             cmplwi cr6,r28,0x0
+  0827809BC  409A0020             bne cr6,0x827809dc
+  0827809C0  3D608207             lis r11,-0x7df9
+  0827809C4  7FA6EB78             or r6,r29,r29
+  0827809C8  38EB9D74             subi r7,r11,0x628c
+  0827809CC  7FC3F378             or r3,r30,r30
+  0827809D0  38A00000             li r5,0x0
+  0827809D4  38800816             li r4,0x816
+  0827809D8  4816D189             bl 0x828edb60
+LAB_827809dc:
+  0827809DC  3D60820E             lis r11,-0x7df2
+  0827809E0  80FF0004             lwz r7,0x4(r31)
+  0827809E4  38800011             li r4,0x11
+  0827809E8  80DF0000             lwz r6,0x0(r31)
+  0827809EC  38AB7714             addi r5,r11,0x7714
+  0827809F0  7F83E378             or r3,r28,r28
+  0827809F4  484FFA1D             bl 0x82c80410
+  0827809F8  38210080             addi r1,r1,0x80
+  0827809FC  484FDB7C             b 0x82c7e578
 
 ; 082780A00  StringToXUID  (qcommon/net_chan_mp.cpp:2083)
   082780A00  7D8802A6             mfspr r12,LR
   082780A04  484FDB25             bl 0x82c7e528
+  082780A08  9421FF80             stwu r1,-0x80(r1)
+  082780A0C  3D60820E             lis r11,-0x7df2
+  082780A10  3D408200             lis r10,-0x7e00
+  082780A14  7C7C1B78             or r28,r3,r3
+  082780A18  7C9F2378             or r31,r4,r4
+  082780A1C  2B040000             cmplwi cr6,r4,0x0
+  082780A20  3BCB6B88             addi r30,r11,0x6b88
+  082780A24  3BAA0C0C             addi r29,r10,0xc0c
+  082780A28  409A0020             bne cr6,0x82780a48
+  082780A2C  3D608207             lis r11,-0x7df9
+  082780A30  7FA6EB78             or r6,r29,r29
+  082780A34  38EBFCC0             subi r7,r11,0x340
+  082780A38  7FC3F378             or r3,r30,r30
+  082780A3C  38A00000             li r5,0x0
+  082780A40  38800828             li r4,0x828
+  082780A44  4816D11D             bl 0x828edb60
+LAB_82780a48:
+  082780A48  2B1C0000             cmplwi cr6,r28,0x0
+  082780A4C  409A0020             bne cr6,0x82780a6c
+  082780A50  3D608207             lis r11,-0x7df9
+  082780A54  7FA6EB78             or r6,r29,r29
+  082780A58  38EB9D74             subi r7,r11,0x628c
+  082780A5C  7FC3F378             or r3,r30,r30
+  082780A60  38A00000             li r5,0x0
+  082780A64  38800829             li r4,0x829
+  082780A68  4816D0F9             bl 0x828edb60
+LAB_82780a6c:
+  082780A6C  897C0000             lbz r11,0x0(r28)
+  082780A70  2B0B0000             cmplwi cr6,r11,0x0
+  082780A74  409A0010             bne cr6,0x82780a84
+  082780A78  F97F0000             std r11,0x0(r31)
+  082780A7C  38210080             addi r1,r1,0x80
+  082780A80  484FDAF8             b 0x82c7e578
+LAB_82780a84:
+  082780A84  3D60820E             lis r11,-0x7df2
+  082780A88  38DF0004             addi r6,r31,0x4
+  082780A8C  388B7744             addi r4,r11,0x7744
+  082780A90  7FE5FB78             or r5,r31,r31
+  082780A94  7F83E378             or r3,r28,r28
+  082780A98  485073B9             bl 0x82c87e50
+  082780A9C  38210080             addi r1,r1,0x80
+  082780AA0  484FDAD8             b 0x82c7e578
 
 ; 082780AA8  XNKIDToString  (qcommon/net_chan_mp.cpp:2110)
   082780AA8  7D8802A6             mfspr r12,LR
   082780AAC  484FDA79             bl 0x82c7e524
+  082780AB0  9421FF80             stwu r1,-0x80(r1)
+  082780AB4  3D60820E             lis r11,-0x7df2
+  082780AB8  3D408200             lis r10,-0x7e00
+  082780ABC  7C7F1B78             or r31,r3,r3
+  082780AC0  7C9B2378             or r27,r4,r4
+  082780AC4  7CBC2B78             or r28,r5,r5
+  082780AC8  2B030000             cmplwi cr6,r3,0x0
+  082780ACC  3BCB6B88             addi r30,r11,0x6b88
+  082780AD0  3BAA0C0C             addi r29,r10,0xc0c
+  082780AD4  409A0020             bne cr6,0x82780af4
+  082780AD8  3D608207             lis r11,-0x7df9
+  082780ADC  7FA6EB78             or r6,r29,r29
+  082780AE0  38EB18FC             addi r7,r11,0x18fc
+  082780AE4  7FC3F378             or r3,r30,r30
+  082780AE8  38A00000             li r5,0x0
+  082780AEC  38800841             li r4,0x841
+  082780AF0  4816D071             bl 0x828edb60
+LAB_82780af4:
+  082780AF4  2B1B0000             cmplwi cr6,r27,0x0
+  082780AF8  409A0020             bne cr6,0x82780b18
+  082780AFC  3D608207             lis r11,-0x7df9
+  082780B00  7FA6EB78             or r6,r29,r29
+  082780B04  38EB9D74             subi r7,r11,0x628c
+  082780B08  7FC3F378             or r3,r30,r30
+  082780B0C  38A00000             li r5,0x0
+  082780B10  38800842             li r4,0x842
+  082780B14  4816D04D             bl 0x828edb60
+LAB_82780b18:
+  082780B18  2F1C0011             cmpwi cr6,r28,0x11
+  082780B1C  4098001C             bge cr6,0x82780b38
+  082780B20  3D60820E             lis r11,-0x7df2
+  082780B24  38C00011             li r6,0x11
+  082780B28  388B7750             addi r4,r11,0x7750
+  082780B2C  7F85E378             or r5,r28,r28
+  082780B30  38600010             li r3,0x10
+  082780B34  4BFE98FD             bl 0x8276a430
+LAB_82780b38:
+  082780B38  3D60820E             lis r11,-0x7df2
+  082780B3C  80FF0004             lwz r7,0x4(r31)
+  082780B40  7F84E378             or r4,r28,r28
+  082780B44  80DF0000             lwz r6,0x0(r31)
+  082780B48  38AB7714             addi r5,r11,0x7714
+  082780B4C  7F63DB78             or r3,r27,r27
+  082780B50  481BE659             bl 0x8293f1a8
+  082780B54  38210080             addi r1,r1,0x80
+  082780B58  484FDA1C             b 0x82c7e574
+
+; 082780B60  StringToXNKID  (qcommon/net_chan_mp.cpp:2145)
+  082780B60  7D8802A6             mfspr r12,LR
+  082780B64  484FD9C5             bl 0x82c7e528
+  082780B68  9421FF80             stwu r1,-0x80(r1)
+  082780B6C  3D60820E             lis r11,-0x7df2
+  082780B70  3D408200             lis r10,-0x7e00
+  082780B74  7C7C1B78             or r28,r3,r3
+  082780B78  7C9F2378             or r31,r4,r4
+  082780B7C  2B040000             cmplwi cr6,r4,0x0
+  082780B80  3BCB6B88             addi r30,r11,0x6b88
+  082780B84  3BAA0C0C             addi r29,r10,0xc0c
+  082780B88  409A0020             bne cr6,0x82780ba8
+  082780B8C  3D608207             lis r11,-0x7df9
+  082780B90  7FA6EB78             or r6,r29,r29
+  082780B94  38EB18FC             addi r7,r11,0x18fc
+  082780B98  7FC3F378             or r3,r30,r30
+  082780B9C  38A00000             li r5,0x0
+  082780BA0  38800866             li r4,0x866
+  082780BA4  4816CFBD             bl 0x828edb60
+LAB_82780ba8:
+  082780BA8  2B1C0000             cmplwi cr6,r28,0x0
+  082780BAC  409A0020             bne cr6,0x82780bcc
+  082780BB0  3D608207             lis r11,-0x7df9
+  082780BB4  7FA6EB78             or r6,r29,r29
+  082780BB8  38EB9D74             subi r7,r11,0x628c
+  082780BBC  7FC3F378             or r3,r30,r30
+  082780BC0  38A00000             li r5,0x0
+  082780BC4  38800867             li r4,0x867
+  082780BC8  4816CF99             bl 0x828edb60
+LAB_82780bcc:
+  082780BCC  897C0000             lbz r11,0x0(r28)
+  082780BD0  2B0B0000             cmplwi cr6,r11,0x0
+  082780BD4  409A0024             bne cr6,0x82780bf8
+  082780BD8  39400008             li r10,0x8
+  082780BDC  397FFFFF             subi r11,r31,0x1
+  082780BE0  39200000             li r9,0x0
+  082780BE4  7D4903A6             mtspr CTR,r10
+LAB_82780be8:
+  082780BE8  9D2B0001             stbu r9,0x1(r11)
+  082780BEC  4200FFFC             bdnz 0x82780be8
+  082780BF0  38210080             addi r1,r1,0x80
+  082780BF4  484FD984             b 0x82c7e578
+LAB_82780bf8:
+  082780BF8  3D60820E             lis r11,-0x7df2
+  082780BFC  38DF0004             addi r6,r31,0x4
+  082780C00  388B7744             addi r4,r11,0x7744
+  082780C04  7FE5FB78             or r5,r31,r31
+  082780C08  7F83E378             or r3,r28,r28
+  082780C0C  48507245             bl 0x82c87e50
+  082780C10  38210080             addi r1,r1,0x80
+  082780C14  484FD964             b 0x82c7e578
 
 ; 082780C18  XNAddrToString  (qcommon/net_chan_mp.cpp:2186)
   082780C18  7D8802A6             mfspr r12,LR
   082780C1C  484FD909             bl 0x82c7e524
+  082780C20  9421FF60             stwu r1,-0xa0(r1)
+  082780C24  3D60820E             lis r11,-0x7df2
+  082780C28  3D408200             lis r10,-0x7e00
+  082780C2C  7C7F1B78             or r31,r3,r3
+  082780C30  7C9C2378             or r28,r4,r4
+  082780C34  2B030000             cmplwi cr6,r3,0x0
+  082780C38  3BCB6B88             addi r30,r11,0x6b88
+  082780C3C  3BAA0C0C             addi r29,r10,0xc0c
+  082780C40  409A0020             bne cr6,0x82780c60
+  082780C44  3D608207             lis r11,-0x7df9
+  082780C48  7FA6EB78             or r6,r29,r29
+  082780C4C  38EB18EC             addi r7,r11,0x18ec
+  082780C50  7FC3F378             or r3,r30,r30
+  082780C54  38A00000             li r5,0x0
+  082780C58  3880088D             li r4,0x88d
+  082780C5C  4816CF05             bl 0x828edb60
+LAB_82780c60:
+  082780C60  2B1C0000             cmplwi cr6,r28,0x0
+  082780C64  409A0020             bne cr6,0x82780c84
+  082780C68  3D608207             lis r11,-0x7df9
+  082780C6C  7FA6EB78             or r6,r29,r29
+  082780C70  38EB9D74             subi r7,r11,0x628c
+  082780C74  7FC3F378             or r3,r30,r30
+  082780C78  38A00000             li r5,0x0
+  082780C7C  3880088E             li r4,0x88e
+  082780C80  4816CEE1             bl 0x828edb60
+LAB_82780c84:
+  082780C84  817F0020             lwz r11,0x20(r31)
+  082780C88  3D40820E             lis r10,-0x7df2
+  082780C8C  83DF001C             lwz r30,0x1c(r31)
+  082780C90  38800049             li r4,0x49
+  082780C94  83BF0018             lwz r29,0x18(r31)
+  082780C98  38AA779C             addi r5,r10,0x779c
+  082780C9C  837F0014             lwz r27,0x14(r31)
+  082780CA0  7F83E378             or r3,r28,r28
+  082780CA4  815F0010             lwz r10,0x10(r31)
+  082780CA8  813F000C             lwz r9,0xc(r31)
+  082780CAC  811F0008             lwz r8,0x8(r31)
+  082780CB0  80FF0004             lwz r7,0x4(r31)
+  082780CB4  80DF0000             lwz r6,0x0(r31)
+  082780CB8  9161006C             stw r11,0x6c(r1)
+  082780CBC  93C10064             stw r30,0x64(r1)
+  082780CC0  93A1005C             stw r29,0x5c(r1)
+  082780CC4  93610054             stw r27,0x54(r1)
+  082780CC8  484FF749             bl 0x82c80410
+  082780CCC  382100A0             addi r1,r1,0xa0
+  082780CD0  484FD8A4             b 0x82c7e574
 
 ; 082780CD8  StringToXNAddr  (qcommon/net_chan_mp.cpp:2197)
   082780CD8  7D8802A6             mfspr r12,LR
   082780CDC  484FD84D             bl 0x82c7e528
+  082780CE0  9421FF70             stwu r1,-0x90(r1)
+  082780CE4  3D60820E             lis r11,-0x7df2
+  082780CE8  3D408200             lis r10,-0x7e00
+  082780CEC  7C7C1B78             or r28,r3,r3
+  082780CF0  7C9F2378             or r31,r4,r4
+  082780CF4  2B040000             cmplwi cr6,r4,0x0
+  082780CF8  3BCB6B88             addi r30,r11,0x6b88
+  082780CFC  3BAA0C0C             addi r29,r10,0xc0c
+  082780D00  409A0020             bne cr6,0x82780d20
+  082780D04  3D608207             lis r11,-0x7df9
+  082780D08  7FA6EB78             or r6,r29,r29
+  082780D0C  38EB18EC             addi r7,r11,0x18ec
+  082780D10  7FC3F378             or r3,r30,r30
+  082780D14  38A00000             li r5,0x0
+  082780D18  38800898             li r4,0x898
+  082780D1C  4816CE45             bl 0x828edb60
+LAB_82780d20:
+  082780D20  2B1C0000             cmplwi cr6,r28,0x0
+  082780D24  409A0020             bne cr6,0x82780d44
+  082780D28  3D608207             lis r11,-0x7df9
+  082780D2C  7FA6EB78             or r6,r29,r29
+  082780D30  38EB9D74             subi r7,r11,0x628c
+  082780D34  7FC3F378             or r3,r30,r30
+  082780D38  38A00000             li r5,0x0
+  082780D3C  38800899             li r4,0x899
+  082780D40  4816CE21             bl 0x828edb60
+LAB_82780d44:
+  082780D44  395F0020             addi r10,r31,0x20
+  082780D48  393F001C             addi r9,r31,0x1c
+  082780D4C  391F0018             addi r8,r31,0x18
+  082780D50  91410064             stw r10,0x64(r1)
+  082780D54  3D60820E             lis r11,-0x7df2
+  082780D58  9121005C             stw r9,0x5c(r1)
+  082780D5C  91010054             stw r8,0x54(r1)
+  082780D60  395F0014             addi r10,r31,0x14
+  082780D64  388B77C4             addi r4,r11,0x77c4
+  082780D68  393F0010             addi r9,r31,0x10
+  082780D6C  391F000C             addi r8,r31,0xc
+  082780D70  38FF0008             addi r7,r31,0x8
+  082780D74  38DF0004             addi r6,r31,0x4
+  082780D78  7FE5FB78             or r5,r31,r31
+  082780D7C  7F83E378             or r3,r28,r28
+  082780D80  485070D1             bl 0x82c87e50
+  082780D84  38210090             addi r1,r1,0x90
+  082780D88  484FD7F0             b 0x82c7e578
 
 ; 082780D90  NET_GetLocalNetIDFromLocalClientNum  (qcommon/net_chan_mp.cpp:2367)
   082780D90  4E800020             blr
+
+; 082780D98  NET_GetLocalNetIDFromControllerIndex  (qcommon/net_chan_mp.cpp:2372)
+  082780D98  4BE1BD48             b 0x8259cae0

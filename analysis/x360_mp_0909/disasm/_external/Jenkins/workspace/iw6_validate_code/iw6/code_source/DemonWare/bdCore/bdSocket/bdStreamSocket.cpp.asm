@@ -47,6 +47,39 @@ LAB_82ca8414:
 ; 082CA8450  bdStreamSocket::connect  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdSocket/bdStreamSocket.cpp:52)
   082CA8450  7D8802A6             mfspr r12,LR
   082CA8454  4BFD60D5             bl 0x82c7e528
+  082CA8458  3BE1FEA0             subi r31,r1,0x160
+  082CA845C  9421FEA0             stwu r1,-0x160(r1)
+  082CA8460  7C7C1B78             or r28,r3,r3
+  082CA8464  909F017C             stw r4,0x17c(r31)
+  082CA8468  7C9D2378             or r29,r4,r4
+  082CA846C  7C832378             or r3,r4,r4
+  082CA8470  4BFA69E9             bl 0x82c4ee58
+  082CA8474  7C641B78             or r4,r3,r3
+  082CA8478  387F00B0             addi r3,r31,0xb0
+  082CA847C  4BFA689D             bl 0x82c4ed18
+  082CA8480  7C7E1B78             or r30,r3,r3
+  082CA8484  7FA3EB78             or r3,r29,r29
+  082CA8488  4BFA69E1             bl 0x82c4ee68
+  082CA848C  B06100AE             sth r3,0xae(r1)
+  082CA8490  38610058             addi r3,r1,0x58
+  082CA8494  389E0038             addi r4,r30,0x38
+  082CA8498  38A0004C             li r5,0x4c
+  082CA849C  4BFD66B5             bl 0x82c7eb50
+  082CA84A0  E89E0000             ld r4,0x0(r30)
+  082CA84A4  E8BE0008             ld r5,0x8(r30)
+  082CA84A8  E8DE0010             ld r6,0x10(r30)
+  082CA84AC  E8FE0018             ld r7,0x18(r30)
+  082CA84B0  E91E0020             ld r8,0x20(r30)
+  082CA84B4  E93E0028             ld r9,0x28(r30)
+  082CA84B8  E95E0030             ld r10,0x30(r30)
+  082CA84BC  807C0000             lwz r3,0x0(r28)
+  082CA84C0  48000BE9             bl 0x82ca90a8
+  082CA84C4  7C7E1B78             or r30,r3,r3
+  082CA84C8  7FA3EB78             or r3,r29,r29
+  082CA84CC  4BFA673D             bl 0x82c4ec08
+  082CA84D0  7FC3F378             or r3,r30,r30
+  082CA84D4  383F0160             addi r1,r31,0x160
+  082CA84D8  4BFD60A0             b 0x82c7e578
 
 ; 082CA8508  bdStreamSocket::isWritable  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdSocket/bdStreamSocket.cpp:67)
   082CA8508  39600001             li r11,0x1

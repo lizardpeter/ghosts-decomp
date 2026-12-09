@@ -41,21 +41,222 @@ void VCpSubmitCodecPacket(int param_1,int *param_2)
 
 // 082BEAE50  VCpProcessLocal  (<external>/xenon/xdknov12/core/private/xdk/xtl/xhv2/voicechat.c:215)
 
-void VCpProcessLocal(void)
+undefined8 VCpProcessLocal(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  char cVar1;
+  ushort uVar2;
+  undefined4 *puVar3;
+  int iVar4;
+  int *piVar5;
+  int *piVar6;
+  int iVar7;
+  ushort uVar8;
+  int iVar9;
+  int *piVar10;
+  int *piVar11;
+  
+  iVar9 = FUN_82c7e528();
+  piVar11 = (int *)(iVar9 + 0x34);
+  puVar3 = *(undefined4 **)(iVar9 + 0x34);
+  while ((puVar3 != (undefined4 *)0x0 && (*(int *)*puVar3 != 0x103))) {
+    iVar4 = *piVar11;
+    if (iVar4 != 0) {
+      if (iVar4 == *(int *)(iVar9 + 0x38)) {
+        *(undefined4 *)(iVar9 + 0x38) = 0;
+      }
+      *piVar11 = *(int *)(iVar4 + 4);
+      *(undefined4 *)(iVar4 + 4) = 0;
+    }
+    VCpSubmitCodecPacket(iVar9);
+    puVar3 = (undefined4 *)*piVar11;
+  }
+  piVar5 = *(int **)(iVar9 + 0x2c);
+  piVar10 = (int *)(iVar9 + 0x2c);
+  while( true ) {
+    if (piVar5 == (int *)0x0) {
+      return 0;
+    }
+    piVar6 = (int *)*piVar5;
+    if (*piVar6 == 0x103) break;
+    iVar4 = *piVar10;
+    iVar7 = piVar6[2];
+    if (iVar4 != 0) {
+      if (iVar4 == *(int *)(iVar9 + 0x30)) {
+        *(undefined4 *)(iVar9 + 0x30) = 0;
+      }
+      *piVar10 = *(int *)(iVar4 + 4);
+      *(undefined4 *)(iVar4 + 4) = 0;
+    }
+    if (*piVar6 == 0) {
+      cVar1 = *(char *)(*(int *)(*(int *)(iVar9 + 4) + 8) + 0x8c);
+      if (*(char *)(iVar9 + 0x3c) != cVar1) {
+        *(char *)(iVar9 + 0x3c) = cVar1;
+      }
+      if (0x7ff < *(ushort *)(iVar9 + 0x3e)) {
+        *(undefined2 *)(iVar9 + 0x3e) = 0;
+      }
+      uVar2 = *(ushort *)(iVar7 + -2);
+      uVar8 = (ushort)*(byte *)(iVar9 + 0x3c) << 0xc;
+      *(ushort *)(iVar7 + -2) = uVar8 | uVar2 & 0xfff;
+      *(ushort *)(iVar7 + -2) = (*(ushort *)(iVar9 + 0x3e) & 0x7ff) << 1 | uVar8 | uVar2 & 1;
+      *(short *)(iVar9 + 0x3e) = *(short *)(iVar9 + 0x3e) + 1;
+      *(ushort *)(iVar7 + -2) =
+           (ushort)((*(uint *)(*(int *)(iVar9 + 4) + 0xd4) & 0xf0000) == 0x10000) |
+           *(ushort *)(iVar7 + -2) & 0xfffe;
+      *(undefined4 *)*piVar5 = 0x103;
+      *(undefined4 *)(*piVar5 + 4) = 0;
+      piVar5[1] = 0;
+      if (*(int *)(iVar9 + 0x38) == 0) {
+        *piVar11 = (int)piVar5;
+      }
+      else {
+        *(int **)(*(int *)(iVar9 + 0x38) + 4) = piVar5;
+      }
+      *(int **)(iVar9 + 0x38) = piVar5;
+      *(uint *)(*(int *)(iVar9 + 0x20) + 0xf0) =
+           1 << (**(uint **)(iVar9 + 4) & 0x3f) | *(uint *)(*(int *)(iVar9 + 0x20) + 0xf0);
+    }
+    else {
+      VCpSubmitCodecPacket(iVar9);
+    }
+    piVar5 = (int *)*piVar10;
+  }
+  return 0;
 }
 
 
 // 082BEB010  VCpProcessRemote  (<external>/xenon/xdknov12/core/private/xdk/xtl/xhv2/voicechat.c:400)
 
-void VCpProcessRemote(void)
+longlong VCpProcessRemote(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e508();
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  uint uVar5;
+  uint uVar6;
+  longlong lVar7;
+  int *piVar8;
+  int *piVar9;
+  undefined4 *puVar10;
+  int *piVar11;
+  undefined8 uVar12;
+  undefined8 uVar13;
+  undefined4 local_a0;
+  int local_9c;
+  int local_98;
+  undefined4 *local_80;
+  
+  iVar4 = FUN_82c7e508();
+  local_a0 = 0;
+  lVar7 = 0;
+  uVar6 = 0;
+  memset(&local_9c,0,0x20);
+  iVar1 = *(int *)(iVar4 + 0x44);
+  iVar2 = *(int *)(iVar4 + 0x48);
+  JitterBufProcess(*(undefined4 *)(iVar4 + 0x4c));
+  puVar10 = *(undefined4 **)(iVar4 + 0x34);
+  piVar9 = (int *)(iVar4 + 0x34);
+  while( true ) {
+    if ((puVar10 == (undefined4 *)0x0) || (*(int *)*puVar10 == 0x103)) break;
+    iVar3 = *piVar9;
+    if (iVar3 != 0) {
+      if (iVar3 == *(int *)(iVar4 + 0x38)) {
+        *(undefined4 *)(iVar4 + 0x38) = 0;
+      }
+      *piVar9 = *(int *)(iVar3 + 4);
+      *(undefined4 *)(iVar3 + 4) = 0;
+    }
+    VCpSubmitCodecPacket(iVar4);
+    puVar10 = (undefined4 *)*piVar9;
+  }
+  puVar10 = *(undefined4 **)(iVar4 + 0x2c);
+  piVar8 = (int *)(iVar4 + 0x2c);
+  piVar11 = (int *)0x0;
+  if (puVar10 != (undefined4 *)0x0) {
+    piVar11 = (int *)*puVar10;
+  }
+  uVar5 = PacketQueueLength(piVar9);
+  if ((((piVar11 == (int *)0x0) || (*piVar11 == 0x103)) && (uVar5 < 2)) &&
+     (*(int *)(iVar4 + 0x44) == 0)) {
+    *(undefined4 *)(iVar4 + 0x44) = 1;
+    (**(code **)(**(int **)(iVar4 + 0x3c) + 0x5c))();
+    lVar7 = (**(code **)(**(int **)(iVar4 + 0x3c) + 0x50))(*(int **)(iVar4 + 0x3c),0,0);
+    if (-1 < lVar7) {
+      *(undefined4 *)(iVar4 + 0x40) = 0;
+    }
+  }
+  uVar13 = 0x3ff0000000000000;
+  if (*(int *)(iVar4 + 0x44) == 0) {
+    if (uVar5 < 3) {
+      *(undefined4 *)(iVar4 + 0x48) = 0;
+      uVar12 = 0x3fefae1480000000;
+    }
+    else if (uVar5 < 9) {
+      *(undefined4 *)(iVar4 + 0x48) = 1;
+      uVar12 = uVar13;
+    }
+    else {
+      *(undefined4 *)(iVar4 + 0x48) = 2;
+      uVar12 = 0x3ff028f5c0000000;
+    }
+    if (iVar2 != *(int *)(iVar4 + 0x48)) {
+      (**(code **)(**(int **)(iVar4 + 0x3c) + 0x68))(uVar12);
+    }
+  }
+  if (puVar10 != (undefined4 *)0x0) {
+    while( true ) {
+      if (((*piVar11 == 0x103) || (*(uint *)(iVar4 + 0x14) <= uVar6)) ||
+         (uVar5 = PacketQueueLength(piVar9), *(uint *)(iVar4 + 0x14) <= uVar5)) goto LAB_82beb290;
+      *piVar11 = 0x103;
+      local_a0 = 0;
+      local_98 = piVar11[2];
+      local_9c = piVar11[3];
+      local_80 = puVar10;
+      lVar7 = (**(code **)(**(int **)(iVar4 + 0x3c) + 0x54))(*(int **)(iVar4 + 0x3c),&local_a0,0);
+      if (lVar7 < 0) break;
+      iVar2 = *piVar8;
+      if (iVar2 != 0) {
+        if (iVar2 == *(int *)(iVar4 + 0x30)) {
+          *(undefined4 *)(iVar4 + 0x30) = 0;
+        }
+        *piVar8 = *(int *)(iVar2 + 4);
+        *(undefined4 *)(iVar2 + 4) = 0;
+      }
+      puVar10[1] = 0;
+      if (*(int *)(iVar4 + 0x38) == 0) {
+        *piVar9 = (int)puVar10;
+      }
+      else {
+        *(undefined4 **)(*(int *)(iVar4 + 0x38) + 4) = puVar10;
+      }
+      *(undefined4 **)(iVar4 + 0x38) = puVar10;
+      uVar6 = uVar6 + 1;
+      puVar10 = (undefined4 *)*piVar8;
+      if (puVar10 == (undefined4 *)0x0) goto LAB_82beb290;
+      piVar11 = (int *)*puVar10;
+    }
+    lVar7 = 0;
+    *piVar11 = 0;
+  }
+LAB_82beb290:
+  if (((*(int *)(iVar4 + 0x44) == 1) && (iVar1 == 1)) &&
+     (uVar6 = PacketQueueLength(piVar9), 2 < uVar6)) {
+    if (*(int *)(iVar4 + 0x40) == 0) {
+      lVar7 = (**(code **)(**(int **)(iVar4 + 0x3c) + 0x68))(uVar13);
+      if (-1 < lVar7) {
+        *(undefined4 *)(iVar4 + 0x48) = 1;
+        lVar7 = (**(code **)(**(int **)(iVar4 + 0x3c) + 0x4c))(*(int **)(iVar4 + 0x3c),0,0);
+        if (-1 < lVar7) {
+          *(undefined4 *)(iVar4 + 0x40) = 1;
+        }
+      }
+    }
+    *(undefined4 *)(iVar4 + 0x44) = 0;
+  }
+  return lVar7;
 }
 
 
@@ -193,11 +394,40 @@ LAB_82beb998:
 
 // 082BEB408  VoiceChatInitialize  (<external>/xenon/xdknov12/core/private/xdk/xtl/xhv2/voicechat.c:1000)
 
-void VoiceChatInitialize(void)
+longlong VoiceChatInitialize(undefined8 param_1,undefined8 param_2,int param_3,undefined4 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int iVar1;
+  int iVar3;
+  longlong lVar2;
+  ulonglong uVar4;
+  uint uVar5;
+  int iVar6;
+  
+  iVar3 = FUN_82c7e524();
+  *(undefined4 *)(iVar3 + 0xc) = param_4;
+  *(int *)(iVar3 + 8) = param_3;
+  uVar4 = -(ulonglong)(*(int *)(iVar3 + 0x24) != 1) & 2;
+  lVar2 = PacketBufferCreate(*(uint *)(*(int *)(param_3 + 0x18) + 0x1c) + uVar4,0x18,
+                             *(undefined4 *)(iVar3 + 0x14),uVar4,(int *)(iVar3 + 0x10));
+  if (-1 < lVar2) {
+    uVar5 = 0;
+    if (*(int *)(iVar3 + 0x14) != 0) {
+      iVar6 = 0;
+      do {
+        iVar1 = *(int *)(iVar3 + 0x10);
+        *(uint *)(iVar6 + *(int *)(iVar3 + 0x28)) =
+             *(int *)(iVar1 + 8) * uVar5 + *(int *)(iVar1 + 4);
+        VCpSubmitCodecPacket(iVar3,iVar6 + *(int *)(iVar3 + 0x28));
+        uVar5 = uVar5 + 1;
+        iVar6 = iVar6 + 8;
+      } while (uVar5 < *(uint *)(iVar3 + 0x14));
+    }
+    if (*(int *)(iVar3 + 0x24) == 1) {
+      lVar2 = JitterBufCreate(*(undefined4 *)(iVar3 + 8),iVar3 + 0x4c);
+    }
+  }
+  return lVar2;
 }
 
 
@@ -291,20 +521,97 @@ LAB_82beb664:
 
 // 082BEB6B8  VoiceChatSetOutputVoice  (<external>/xenon/xdknov12/core/private/xdk/xtl/xhv2/voicechat.c:1289)
 
-void VoiceChatSetOutputVoice(void)
+undefined8 VoiceChatSetOutputVoice(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int *piVar1;
+  int iVar2;
+  code *pcVar3;
+  int iVar5;
+  undefined8 uVar4;
+  void *pvVar6;
+  undefined4 local_60 [2];
+  undefined4 local_58;
+  undefined4 *local_54;
+  undefined2 local_50;
+  undefined2 local_4e;
+  undefined4 local_4c;
+  undefined4 local_48;
+  undefined2 local_44;
+  undefined2 local_42;
+  
+  iVar5 = FUN_82c7e524();
+  uVar4 = 0xffffffff80004001;
+  local_60[0] = 0;
+  local_54 = local_60;
+  local_58 = 1;
+  if (*(int *)(iVar5 + 0x24) != 0) {
+    piVar1 = *(int **)(iVar5 + 0x3c);
+    if (piVar1 == (int *)0x0) {
+      pvVar6 = memset(&local_4e,0,0x10);
+      local_4c = 16000;
+      local_50 = 1;
+      local_4e = 1;
+      local_42 = 0x10;
+      local_44 = 2;
+      local_48 = 32000;
+      piVar1 = *(int **)(*(int *)(iVar5 + 0x20) + 0x3c);
+      iVar2 = *piVar1;
+      uVar4 = GetXAudio2VoiceCallbackPtr(pvVar6);
+      pcVar3 = *(code **)(iVar2 + 0x20);
+      uVar4 = (*pcVar3)(0x3ff19999a0000000,piVar1,iVar5 + 0x3c,&local_50,0,pcVar3,uVar4,&local_58,0)
+      ;
+    }
+    else if ((param_2 & 0xffffffff) != 0) {
+      uVar4 = (**(code **)(*piVar1 + 4))(piVar1,&local_58);
+    }
+    *(undefined4 *)(iVar5 + 0x44) = 1;
+  }
+  return uVar4;
 }
 
 
 // 082BEB7B8  VoiceChatSubmitPackets  (<external>/xenon/xdknov12/core/private/xdk/xtl/xhv2/voicechat.c:1365)
 
-void VoiceChatSubmitPackets(void)
+undefined8 VoiceChatSubmitPackets(undefined8 param_1,longlong param_2,uint *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  uint uVar1;
+  uint uVar2;
+  int iVar4;
+  undefined8 uVar3;
+  ulonglong uVar5;
+  ulonglong uVar6;
+  ulonglong uVar7;
+  
+  iVar4 = FUN_82c7e520();
+  uVar6 = 0;
+  uVar3 = 0;
+  if (*(int *)(iVar4 + 0x24) == 0) {
+    uVar3 = 0xffffffff80004001;
+  }
+  else {
+    uVar1 = *param_3;
+    uVar2 = *(uint *)(*(int *)(*(int *)(iVar4 + 8) + 0x18) + 0x18);
+    *param_3 = 0;
+    uVar7 = (ulonglong)uVar2 + 2;
+    uVar5 = (ulonglong)uVar1 / (uVar7 & 0xffffffff);
+    trapWord(6,uVar7,0);
+    if ((int)uVar5 != 0) {
+      do {
+        uVar3 = JitterBufSubmitPacket(*(undefined4 *)(iVar4 + 0x4c),param_2,uVar7);
+        if ((int)uVar3 < 0) {
+          return uVar3;
+        }
+        if ((int)uVar3 == 1) {
+          return uVar3;
+        }
+        uVar6 = uVar6 + 1;
+        param_2 = param_2 + uVar7;
+        *param_3 = *param_3 + (int)uVar7;
+      } while ((uVar6 & 0xffffffff) < uVar5);
+    }
+  }
+  return uVar3;
 }
 

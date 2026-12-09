@@ -5,8 +5,39 @@
 void CG_LaserRegisterDvars(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 uVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  
   FUN_82a8cfd8();
+  FUN_82a8d438();
+  DAT_82c7d49c = Dvar_RegisterBool(0xffffffff82028788,0,4,0xffffffff82028798);
+  uVar4 = 0x47efffffe0000000;
+  uVar1 = 0x3ff0000000000000;
+  uVar2 = 0x4097700000000000;
+  DAT_82c7d498 = Dvar_RegisterFloat(0x4097700000000000,0x3ff0000000000000,0x47efffffe0000000,
+                                    0xffffffff82028754);
+  DAT_82c7d494 = Dvar_RegisterFloat(uVar2,uVar1,uVar4,0xffffffff82028710);
+  uVar3 = 0x3f50624de0000000;
+  DAT_82c7d490 = Dvar_RegisterFloat(0x3fe99999a0000000,0x3f50624de0000000,uVar4,0xffffffff820286e0);
+  DAT_82c7d48c = Dvar_RegisterBool(0xffffffff8202868c,1,0,0xffffffff82028698);
+  DAT_82c7d488 = Dvar_RegisterBool(0xffffffff8202866c,0,0,0xffffffff820285f0);
+  uVar2 = 0xc7efffffe0000000;
+  DAT_82c7d484 = Dvar_RegisterFloat(0x402e000000000000,0xc7efffffe0000000,uVar4,0xffffffff82028584);
+  DAT_82c7d480 = Dvar_RegisterFloat(0x4008000000000000,uVar3,uVar4,0xffffffff82028538);
+  DAT_82c7d47c = Dvar_RegisterFloat(0x402a000000000000,uVar2,uVar4,0xffffffff820284cc);
+  DAT_82c7d478 = Dvar_RegisterFloat(0xc008000000000000,uVar2,uVar4,0xffffffff820284b4);
+  DAT_82c7d474 = Dvar_RegisterFloat(0x3fe0000000000000,uVar2,uVar4,0xffffffff82028428);
+  uVar2 = 0;
+  DAT_82c7d470 = Dvar_RegisterFloat(0x3fc99999a0000000,0,uVar4,0xffffffff820283e4);
+  DAT_82c7d46c = Dvar_RegisterBool(0xffffffff820283ac,0,4,0xffffffff820283b8);
+  DAT_82c7d468 = Dvar_RegisterFloat(0x40b3880000000000,uVar1,uVar4,0xffffffff8202839c);
+  DAT_82c7d464 = Dvar_RegisterFloat(0x403e000000000000,uVar3,uVar4,0xffffffff8202838c);
+  DAT_82c7d460 = Dvar_RegisterFloat(0x4059000000000000,uVar3,uVar4,0xffffffff82028374);
+  DAT_82c7d45c = Dvar_RegisterFloat(uVar2,uVar2,uVar4,0xffffffff82028360);
+  FUN_82a8d484();
+  return;
 }
 
 
@@ -99,7 +130,6 @@ void AddCore(undefined8 param_1,int param_2,float *param_3,float *param_4,undefi
   iVar6 = DAT_82c7d494;
   if ((int)param_5 != 1) {
     if ((int)param_5 != 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff820287e0,0x8c,0,0xffffffff82028858,0xffffffff82028870,param_5);
     }
     iVar6 = DAT_82c7d498;
@@ -129,18 +159,18 @@ void AddCore(undefined8 param_1,int param_2,float *param_3,float *param_4,undefi
     local_12c = param_3[4] * fVar1 + param_3[1];
     local_128 = fVar1 * param_3[5] + param_3[2];
     if (1.000100016593933 < dVar8) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff820287e0,0xa7,0,0xffffffff82000bdc,0xffffffff82028830);
+      dVar8 = (double)local_a0[0];
     }
     dVar10 = 1.0;
     local_dc = local_120;
     local_d8 = local_11c;
     local_d4 = local_118;
-    iVar6 = (int)((float)(1.0 - dVar8) * 255.0);
-    local_e8 = (longlong)iVar6;
     local_d0 = local_130;
     local_cc = local_12c;
     local_c8 = local_128;
+    iVar6 = (int)((float)(1.0 - dVar8) * 255.0);
+    local_e8 = (longlong)iVar6;
     iVar6 = ClampInt(iVar6,0,0xff);
     local_c0 = iVar6 << 0x18 | 0xffffff;
     local_c4 = 0xffffffff;
@@ -243,36 +273,35 @@ CG_GetActiveWeaponBoneIndex
     bVar9 = false;
   }
   iVar3 = BG_WeaponDef(uVar6,bVar9);
-  if (iVar3 != 0) {
-    if (bVar8) {
-      iVar3 = *(int *)(iVar3 + 0x208);
-    }
-    else {
-      iVar3 = *(int *)(iVar3 + 4);
-    }
-    iVar3 = *(int *)((uVar6 >> 6 & 0xfc) + iVar3);
-    if (iVar3 != 0) {
-      bVar1 = *(byte *)(iVar2 + 9);
-      lVar7 = 0;
-      uVar6 = 0;
-      if (bVar1 != 0) {
-        piVar5 = (int *)(*(int *)(iVar2 + 0x98) + -4);
-        do {
-          if ((iVar3 == piVar5[1]) &&
-             (iVar2 = XModelGetBoneIndex(iVar3,param_4,lVar7,param_5), iVar2 != 0)) {
-            return 1;
-          }
-          piVar5 = piVar5 + 1;
-          uVar6 = uVar6 + 1;
-          lVar7 = (ulonglong)*(byte *)(*piVar5 + 4) + lVar7;
-        } while (uVar6 < bVar1);
-      }
-    }
-    *(undefined1 *)param_5 = 0xff;
-    return 0;
+  if (iVar3 == 0) {
+    MyAssertHandler(0xffffffff820287e0,0xfe,0,0xffffffff82000bdc,0xffffffff8201eb38);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff820287e0,0xfe,0,0xffffffff82000bdc,0xffffffff8201eb38);
+  if (bVar8) {
+    iVar3 = *(int *)(iVar3 + 0x208);
+  }
+  else {
+    iVar3 = *(int *)(iVar3 + 4);
+  }
+  iVar3 = *(int *)((uVar6 >> 6 & 0xfc) + iVar3);
+  if (iVar3 != 0) {
+    bVar1 = *(byte *)(iVar2 + 9);
+    lVar7 = 0;
+    uVar6 = 0;
+    if (bVar1 != 0) {
+      piVar5 = (int *)(*(int *)(iVar2 + 0x98) + -4);
+      do {
+        if ((iVar3 == piVar5[1]) &&
+           (iVar2 = XModelGetBoneIndex(iVar3,param_4,lVar7,param_5), iVar2 != 0)) {
+          return 1;
+        }
+        piVar5 = piVar5 + 1;
+        uVar6 = uVar6 + 1;
+        lVar7 = (ulonglong)*(byte *)(*piVar5 + 4) + lVar7;
+      } while (uVar6 < bVar1);
+    }
+  }
+  *(undefined1 *)param_5 = 0xff;
+  return 0;
 }
 
 
@@ -317,6 +346,16 @@ void CG_LaserDraw(undefined8 param_1,undefined8 param_2,longlong param_3,undefin
 }
 
 
+// 0823945B8  CG_LaserClearAll  (cgame/cg_laser.cpp:317)
+
+void CG_LaserClearAll(void)
+
+{
+  DAT_82c7d458 = 0;
+  return;
+}
+
+
 // 0823945C8  CG_LaserAdd  (cgame/cg_laser.cpp:323)
 
 void CG_LaserAdd(undefined8 param_1,undefined2 param_2)
@@ -334,12 +373,74 @@ void CG_LaserAdd(undefined8 param_1,undefined2 param_2)
 }
 
 
-// 082394CF8  ClampInt  (universal/com_math.h:833)
+// 082394BC0  CG_LaserDrawAll  (cgame/cg_laser.cpp:344)
 
-void ClampInt(void)
+void CG_LaserDrawAll(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  ushort uVar1;
+  undefined8 uVar2;
+  char cVar6;
+  int iVar4;
+  uint uVar5;
+  undefined8 uVar3;
+  undefined8 uVar7;
+  ushort *puVar8;
+  int iVar9;
+  longlong lVar10;
+  ulonglong uVar11;
+  undefined4 local_70;
+  undefined4 local_6c;
+  undefined4 local_68;
+  
+  uVar2 = FUN_82a8cfbc();
+  cVar6 = CG_LookingThroughNightVision();
+  if ((cVar6 != '\0') || (uVar7 = 0, *(char *)(DAT_82c7d488 + 0x10) != '\0')) {
+    uVar7 = 1;
+  }
+  iVar4 = CG_GetLocalClientGlobals(uVar2);
+  iVar9 = 0;
+  local_70 = *(undefined4 *)(iVar4 + 0x217d8);
+  local_6c = *(undefined4 *)(iVar4 + 0x217dc);
+  local_68 = *(undefined4 *)(iVar4 + 0x217e0);
+  if (0 < DAT_82c7d458) {
+    puVar8 = &DAT_82c7d398;
+    do {
+      uVar1 = *puVar8;
+      uVar11 = (ulonglong)uVar1;
+      uVar5 = CoOp_GetMyServerClientNum(uVar2);
+      if (uVar1 != uVar5) {
+        if (0x7ff < uVar1) {
+          MyAssertHandler(0xffffffff82004420,0x6d2,0,0xffffffff8200107c,uVar11,0x800);
+        }
+        lVar10 = uVar11 * 0x188 + -0x7d364d20;
+        if ((cVar6 != '\0') || ((&DAT_82c7d338)[iVar9] != '\0')) {
+          uVar3 = Com_GetClientDObj(uVar11,uVar2);
+          CG_LaserDraw(uVar2,0,lVar10,uVar3,lVar10,&local_70,0,uVar7);
+        }
+      }
+      iVar9 = iVar9 + 1;
+      puVar8 = puVar8 + 1;
+    } while (iVar9 < DAT_82c7d458);
+  }
+  return;
+}
+
+
+// 082394CF8  ClampInt  (universal/com_math.h:833)
+
+undefined8 ClampInt(undefined8 param_1,undefined8 param_2,undefined8 param_3)
+
+{
+  undefined8 uVar1;
+  
+  uVar1 = FUN_82a8cfdc();
+  if ((int)param_3 <= (int)param_2) {
+    MyAssertHandler(0xffffffff82002408,0x342,0,0xffffffff82000bdc,0xffffffff82004590);
+  }
+  if (((int)param_2 <= (int)uVar1) && (param_2 = param_3, (int)uVar1 <= (int)param_3)) {
+    param_2 = uVar1;
+  }
+  return param_2;
 }
 

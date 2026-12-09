@@ -3,3 +3,63 @@
 ; 082BCAA68  D3D::TrainEDRAM  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/hsio.cpp:2736)
   082BCAA68  7D8802A6             mfspr r12,LR
   082BCAA6C  480B3ABD             bl 0x82c7e528
+  082BCAA70  9421F770             stwu r1,-0x890(r1)
+  082BCAA74  7C7F1B78             or r31,r3,r3
+  082BCAA78  7C9E2378             or r30,r4,r4
+  082BCAA7C  7CBD2B78             or r29,r5,r5
+  082BCAA80  7DAD6B78             or r13,r13,r13
+  082BCAA84  480EF609             bl 0x82cba08c
+  082BCAA88  3F808200             lis r28,-0x7e00
+  082BCAA8C  807C0900             lwz r3,0x900(r28)
+  082BCAA90  480EEA6D             bl 0x82cb94fc
+  082BCAA94  2F1D0000             cmpwi cr6,r29,0x0
+  082BCAA98  419A000C             beq cr6,0x82bcaaa4
+  082BCAA9C  38600000             li r3,0x0
+  082BCAAA0  480EF5DD             bl 0x82cba07c
+LAB_82bcaaa4:
+  082BCAAA4  39600000             li r11,0x0
+  082BCAAA8  39000800             li r8,0x800
+  082BCAAAC  91610054             stw r11,0x54(r1)
+  082BCAAB0  38E10060             addi r7,r1,0x60
+  082BCAAB4  91610050             stw r11,0x50(r1)
+  082BCAAB8  38C10054             addi r6,r1,0x54
+  082BCAABC  38A01000             li r5,0x1000
+  082BCAAC0  38810050             addi r4,r1,0x50
+  082BCAAC4  7FC3F378             or r3,r30,r30
+  082BCAAC8  480EF5A5             bl 0x82cba06c
+  082BCAACC  2C030000             cmpwi r3,0x0
+  082BCAAD0  41820068             beq 0x82bcab38
+  082BCAAD4  2F1D0000             cmpwi cr6,r29,0x0
+  082BCAAD8  409A000C             bne cr6,0x82bcaae4
+  082BCAADC  7FE3FB78             or r3,r31,r31
+  082BCAAE0  4BFDA129             bl 0x82ba4c08
+LAB_82bcaae4:
+  082BCAAE4  38801000             li r4,0x1000
+  082BCAAE8  7FE3FB78             or r3,r31,r31
+  082BCAAEC  4BFDA08D             bl 0x82ba4b78
+  082BCAAF0  39630004             addi r11,r3,0x4
+  082BCAAF4  39000800             li r8,0x800
+  082BCAAF8  91610050             stw r11,0x50(r1)
+  082BCAAFC  38E10060             addi r7,r1,0x60
+  082BCAB00  38C10054             addi r6,r1,0x54
+  082BCAB04  38A01000             li r5,0x1000
+  082BCAB08  38810050             addi r4,r1,0x50
+  082BCAB0C  7FC3F378             or r3,r30,r30
+  082BCAB10  480EF55D             bl 0x82cba06c
+  082BCAB14  81610050             lwz r11,0x50(r1)
+  082BCAB18  7C7D1B78             or r29,r3,r3
+  082BCAB1C  396BFFFC             subi r11,r11,0x4
+  082BCAB20  7FE3FB78             or r3,r31,r31
+  082BCAB24  91610050             stw r11,0x50(r1)
+  082BCAB28  917F0030             stw r11,0x30(r31)
+  082BCAB2C  4BFDA0DD             bl 0x82ba4c08
+  082BCAB30  2F1D0000             cmpwi cr6,r29,0x0
+  082BCAB34  409AFFB0             bne cr6,0x82bcaae4
+LAB_82bcab38:
+  082BCAB38  807C0900             lwz r3,0x900(r28)
+  082BCAB3C  480EE9B1             bl 0x82cb94ec
+  082BCAB40  480EF51D             bl 0x82cba05c
+  082BCAB44  7DCE7378             or r14,r14,r14
+  082BCAB48  38600001             li r3,0x1
+  082BCAB4C  38210890             addi r1,r1,0x890
+  082BCAB50  480B3A28             b 0x82c7e578

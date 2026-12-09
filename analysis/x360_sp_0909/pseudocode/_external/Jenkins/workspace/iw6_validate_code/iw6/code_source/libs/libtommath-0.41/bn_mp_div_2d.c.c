@@ -2,10 +2,72 @@
 
 // 082A88958  mp_div_2d  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtommath-0.41/bn_mp_div_2d.c:20)
 
-void mp_div_2d(void)
+undefined8 mp_div_2d(undefined8 param_1,longlong param_2,undefined8 param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  uint uVar1;
+  uint *puVar2;
+  uint uVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  uint uVar6;
+  ulonglong uVar7;
+  uint *puVar8;
+  undefined1 auStack_40 [64];
+  
+  uVar4 = FUN_82a8cfd4();
+  uVar6 = (uint)param_2;
+  if ((int)uVar6 < 1) {
+    uVar5 = mp_copy(uVar4,param_3);
+    if ((param_4 & 0xffffffff) != 0) {
+      mp_zero(param_4);
+    }
+  }
+  else {
+    uVar5 = mp_init(auStack_40);
+    if ((int)uVar5 == 0) {
+      if (((param_4 & 0xffffffff) == 0) ||
+         (uVar5 = mp_mod_2d(uVar4,param_2,auStack_40), (int)uVar5 == 0)) {
+        uVar5 = mp_copy(uVar4,param_3);
+        if ((int)uVar5 == 0) {
+          if (0x1b < (int)uVar6) {
+            mp_rshd(param_3,(int)uVar6 / 0x1c);
+          }
+          param_2 = param_2 + ((longlong)((int)uVar6 / 0x1c + ((int)uVar6 >> 0x1f)) +
+                              (ulonglong)(uVar6 >> 0x1f)) * -0x1c;
+          if (param_2 != 0) {
+            uVar6 = *(uint *)param_3;
+            uVar7 = (ulonglong)uVar6;
+            uVar3 = (uint)param_2;
+            puVar8 = (uint *)(uVar6 * 4 + ((uint *)param_3)[3]);
+            uVar6 = 0;
+            if (-1 < (longlong)(uVar7 - 1)) {
+              do {
+                puVar2 = puVar8 + -1;
+                uVar1 = uVar6 << (0x1c - uVar3 & 0x3f);
+                uVar6 = *puVar2 & (1 << (uVar3 & 0x3f)) - 1U;
+                puVar8 = puVar8 + -1;
+                *puVar8 = *puVar2 >> (uVar3 & 0x3f) | uVar1;
+                uVar7 = uVar7 - 1;
+              } while (uVar7 != 0);
+            }
+          }
+          mp_clamp(param_3);
+          if ((param_4 & 0xffffffff) != 0) {
+            mp_exch(auStack_40,param_4);
+          }
+          mp_clear(auStack_40);
+          uVar5 = 0;
+        }
+        else {
+          mp_clear(auStack_40);
+        }
+      }
+      else {
+        mp_clear(auStack_40);
+      }
+    }
+  }
+  return uVar5;
 }
 

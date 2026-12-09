@@ -16,11 +16,85 @@ undefined4 * bdDataChunk__bdDataChunk(undefined4 *param_1)
 
 // 082CA24D8  bdDataChunk::bdDataChunk  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdPacket/bdDataChunk.cpp:26)
 
-void bdDataChunk__bdDataChunk(void)
+undefined4 * bdDataChunk__bdDataChunk(undefined8 param_1,undefined8 param_2,undefined1 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  uint uVar1;
+  int iVar2;
+  bool bVar3;
+  bool bVar4;
+  undefined4 *puVar5;
+  char cVar8;
+  int *piVar6;
+  int *piVar7;
+  longlong lVar9;
+  uint *puVar10;
+  char in_RESERVE;
+  byte in_cr0;
+  undefined1 local_40 [64];
+  
+  puVar5 = (undefined4 *)FUN_82c7e520();
+  bVar4 = false;
+  bdChunk__bdChunk(puVar5,2);
+  piVar7 = puVar5 + 4;
+  *puVar5 = &PTR_bdDataChunk___scalar_deleting_destructor__822bf9e8;
+  uVar1 = *(uint *)param_2;
+  puVar5[4] = uVar1;
+  if ((ulonglong)uVar1 != 0) {
+    lVar9 = (ulonglong)uVar1 + 4;
+    do {
+      puVar10 = (uint *)lVar9;
+      if (in_RESERVE != '\0') {
+        uVar1 = storeWordConditionalIndexed((ulonglong)*puVar10 + 1,0,lVar9);
+        *puVar10 = uVar1;
+        in_cr0 = 2;
+      }
+    } while (!(bool)(in_cr0 >> 1 & 1));
+  }
+  *(undefined1 *)(puVar5 + 5) = param_3;
+  *(undefined2 *)((int)puVar5 + 0x16) = 0;
+  if (*piVar7 == 0) goto LAB_82ca2644;
+  cVar8 = bdMessage__hasPayload();
+  if (cVar8 == '\0') {
+LAB_82ca25a8:
+    bVar3 = false;
+  }
+  else {
+    piVar6 = (int *)bdMessage__getPayload(local_40,*piVar7);
+    bVar4 = true;
+    if (*(int *)(*piVar6 + 0x18) == 0) goto LAB_82ca25a8;
+    bVar3 = true;
+    if (*(int *)(*piVar6 + 0x18) == 1) goto LAB_82ca25a8;
+  }
+  if (bVar4) {
+    bdReference<bdBitBuffer>___bdReference<bdBitBuffer>(local_40);
+  }
+  bVar4 = false;
+  if (bVar3) {
+    *(byte *)(puVar5 + 5) = *(byte *)(puVar5 + 5) | 2;
+  }
+  cVar8 = bdMessage__hasUnencryptedPayload(*piVar7);
+  if (cVar8 == '\0') {
+LAB_82ca2618:
+    bVar3 = false;
+  }
+  else {
+    piVar7 = (int *)bdMessage__getUnencryptedPayload(local_40,*piVar7);
+    iVar2 = *piVar7;
+    bVar4 = true;
+    bVar3 = true;
+    if (((ulonglong)*(uint *)(iVar2 + 0xc) - (ulonglong)*(uint *)(iVar2 + 0x10)) +
+        (ulonglong)*(uint *)(iVar2 + 8) == 0) goto LAB_82ca2618;
+  }
+  if (bVar4) {
+    bdReference<bdByteBuffer>___bdReference<bdByteBuffer>(local_40);
+  }
+  if (bVar3) {
+    *(byte *)(puVar5 + 5) = *(byte *)(puVar5 + 5) | 4;
+  }
+LAB_82ca2644:
+  bdReference<bdMessage>___bdReference<bdMessage>(param_2);
+  return puVar5;
 }
 
 
@@ -144,11 +218,33 @@ void bdReference<bdMessage>__operator_(uint *param_1,ulonglong param_2)
 
 // 082CA27A0  bdDataChunk::serializeUnencrypted  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdPacket/bdDataChunk.cpp:72)
 
-void bdDataChunk__serializeUnencrypted(void)
+undefined4
+bdDataChunk__serializeUnencrypted(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  undefined4 uVar1;
+  int iVar3;
+  char cVar4;
+  undefined8 uVar2;
+  undefined1 local_40 [4];
+  int local_3c [15];
+  
+  iVar3 = FUN_82c7e524();
+  if ((*(byte *)(iVar3 + 0x14) & 4) != 0) {
+    cVar4 = bdMessage__hasUnencryptedPayload(*(undefined4 *)(iVar3 + 0x10));
+    if (cVar4 == '\0') {
+      MyAssertHandler(0xffffffff822bfb00,0x4c,0,0xffffffff82001044,0xffffffff822bfaa0,
+                      0xffffffff822bfac4);
+    }
+    bdMessage__getUnencryptedPayload(local_3c,*(undefined4 *)(iVar3 + 0x10));
+    if (local_3c[0] != 0) {
+      uVar1 = *(undefined4 *)(local_3c[0] + 0xc);
+      uVar2 = bdByteBuffer__getDataSize();
+      bdBytePacker__appendBuffer(param_2,param_3,0,local_40,uVar1,uVar2);
+    }
+    bdReference<bdByteBuffer>___bdReference<bdByteBuffer>(local_3c);
+  }
+  return 0;
 }
 
 
@@ -236,7 +332,6 @@ LAB_82ca2a4c:
   if ((*pbVar12 & 2) != 0) {
     cVar8 = bdMessage__hasPayload(*(undefined4 *)(iVar5 + 0x10));
     if (cVar8 == '\0') {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff822bfb00,0x83,0,0xffffffff82001044,0xffffffff822bfbb0,
                       0xffffffff822bfbc8);
     }
@@ -265,7 +360,6 @@ LAB_82ca2b10:
   if ((*pbVar12 & 4) != 0) {
     cVar8 = bdMessage__hasUnencryptedPayload(*(undefined4 *)(iVar5 + 0x10));
     if (cVar8 == '\0') {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff822bfb00,0x95,0,0xffffffff82001044,0xffffffff822bfaa0,
                       0xffffffff822bfac4);
     }

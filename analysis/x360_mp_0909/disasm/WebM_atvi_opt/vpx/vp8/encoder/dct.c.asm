@@ -296,6 +296,17 @@
 ; 082B533C8  vp8_short_fdct8x4_c  (WebM_atvi_opt/vpx/vp8/encoder/dct.c:64)
   082B533C8  7D8802A6             mfspr r12,LR
   082B533CC  4812B161             bl 0x82c7e52c
+  082B533D0  9421FF90             stwu r1,-0x70(r1)
+  082B533D4  7C7E1B78             or r30,r3,r3
+  082B533D8  7C9F2378             or r31,r4,r4
+  082B533DC  7CBD2B78             or r29,r5,r5
+  082B533E0  4BFFFB59             bl 0x82b52f38
+  082B533E4  7FA5EB78             or r5,r29,r29
+  082B533E8  389F0020             addi r4,r31,0x20
+  082B533EC  387E0008             addi r3,r30,0x8
+  082B533F0  4BFFFB49             bl 0x82b52f38
+  082B533F4  38210070             addi r1,r1,0x70
+  082B533F8  4812B184             b 0x82c7e57c
 
 ; 082B53400  vp8_short_walsh4x4_c  (WebM_atvi_opt/vpx/vp8/encoder/dct.c:70)
   082B53400  FBC1FFF0             std r30,-0x10(r1)

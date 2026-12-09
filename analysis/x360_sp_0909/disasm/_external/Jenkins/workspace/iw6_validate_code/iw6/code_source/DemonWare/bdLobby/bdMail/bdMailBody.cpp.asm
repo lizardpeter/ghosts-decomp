@@ -21,9 +21,41 @@
   082A75B24  EBE1FFF0             ld r31,-0x10(r1)
   082A75B28  4E800020             blr
 
+; 082A75B30  bdMailBody::~bdMailBody  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdMail/bdMailBody.cpp:27)
+  082A75B30  3D608225             lis r11,-0x7ddb
+  082A75B34  396B95D0             subi r11,r11,0x6a30
+  082A75B38  91630000             stw r11,0x0(r3)
+  082A75B3C  4BFF5C6C             b 0x82a6b7a8
+
 ; 082A75BA0  bdMailBody::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdMail/bdMailBody.cpp:31)
   082A75BA0  7D8802A6             mfspr r12,LR
   082A75BA4  48017439             bl 0x82a8cfdc
+  082A75BA8  3BE1FF90             subi r31,r1,0x70
+  082A75BAC  9421FF90             stwu r1,-0x70(r1)
+  082A75BB0  7C7E1B78             or r30,r3,r3
+  082A75BB4  909F008C             stw r4,0x8c(r31)
+  082A75BB8  7C9D2378             or r29,r4,r4
+  082A75BBC  38830010             addi r4,r3,0x10
+  082A75BC0  807D0000             lwz r3,0x0(r29)
+  082A75BC4  4BFECCA5             bl 0x82a62868
+  082A75BC8  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082A75BCC  41820020             beq 0x82a75bec
+  082A75BD0  38BE0008             addi r5,r30,0x8
+  082A75BD4  807D0000             lwz r3,0x0(r29)
+  082A75BD8  809E0004             lwz r4,0x4(r30)
+  082A75BDC  4BFECDF5             bl 0x82a629d0
+  082A75BE0  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082A75BE4  39600001             li r11,0x1
+  082A75BE8  40820008             bne 0x82a75bf0
+LAB_82a75bec:
+  082A75BEC  39600000             li r11,0x0
+LAB_82a75bf0:
+  082A75BF0  557E063E             rlwinm r30,r11,0x0,0x18,0x1f
+  082A75BF4  7FA3EB78             or r3,r29,r29
+  082A75BF8  4BE2B2E9             bl 0x828a0ee0
+  082A75BFC  7FC3F378             or r3,r30,r30
+  082A75C00  383F0070             addi r1,r31,0x70
+  082A75C04  48017428             b 0x82a8d02c
 
 ; 082A75B40  bdMailBody::`scalar_deleting_destructor'  (line unknown)
   082A75B40  7D8802A6             mfspr r12,LR

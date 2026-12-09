@@ -2,10 +2,15 @@
 
 // 082BD9658  XEnumerate  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/xenum.c:27)
 
-void XEnumerate(void)
+undefined8
+XEnumerate(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+          undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  undefined8 uVar1;
+  
+  uVar1 = FUN_82c7e524();
+  uVar1 = XamEnumerate(uVar1,0,param_2,param_3,param_4,param_5);
+  return uVar1;
 }
 

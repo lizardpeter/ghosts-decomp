@@ -26,7 +26,6 @@ void StructuredData_GetDataVersion(int param_1)
   undefined4 local_20 [4];
   
   if (*(uint *)(param_1 + 4) < 8) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82191e10,0x4c,0,0xffffffff82191e70,*(uint *)(param_1 + 4),8);
   }
   local_20[0] = 0;
@@ -43,7 +42,6 @@ void StructuredData_GetDataFormatChecksum(int param_1)
   undefined4 local_20 [4];
   
   if (*(uint *)(param_1 + 4) < 8) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82191e10,0x56,0,0xffffffff82191e70,*(uint *)(param_1 + 4),8);
   }
   local_20[0] = 0;
@@ -58,7 +56,6 @@ void StructuredData_SetDataVersion(undefined4 *param_1,int *param_2)
 
 {
   if ((uint)param_2[1] < 8) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82191e10,0x5e,0,0xffffffff82191e70,param_2[1],8);
   }
   *(char *)*param_2 = (char)*param_1;
@@ -79,7 +76,6 @@ ulonglong StructuredData_GetByteOffset(ulonglong param_1,int *param_2)
 
 {
   if (param_2 == (int *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82191d98,0x66,0,0xffffffff82000bdc,0xffffffff82191e04);
   }
   if (*param_2 == 2) {
@@ -91,31 +87,168 @@ ulonglong StructuredData_GetByteOffset(ulonglong param_1,int *param_2)
 
 // 08276DA38  StructuredData_InitializeLookup  (universal/com_structureddatadef.cpp:111)
 
-void StructuredData_InitializeLookup(void)
+void StructuredData_InitializeLookup(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int iVar1;
+  int *piVar2;
+  
+  iVar1 = FUN_82a8cfd8();
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff82191e10,0x70,0,0xffffffff82000bdc,0xffffffff820063f8);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82191e10,0x71,0,0xffffffff82000bdc,0xffffffff82081014);
+  }
+  piVar2 = (int *)param_2;
+  *piVar2 = iVar1;
+  piVar2[2] = 0;
+  piVar2[1] = iVar1 + 0x28;
+  piVar2[3] = 0;
+  return;
+}
+
+
+// 08276D900  StructuredData_ByteOffset  (universal/com_structureddatadef.h:114)
+
+void StructuredData_ByteOffset(int param_1)
+
+{
+  if (param_1 == 0) {
+    MyAssertHandler(0xffffffff82191d98,0x73,0,0xffffffff82000bdc,0xffffffff820f415c);
+  }
+  StructuredData_GetByteOffset(*(undefined4 *)(param_1 + 0xc),param_1 + 4);
+  return;
 }
 
 
 // 08276DAC8  StructuredData_LookupWithInt  (universal/com_structureddatadef.cpp:123)
 
-void StructuredData_LookupWithInt(void)
+void StructuredData_LookupWithInt(undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int iVar1;
+  int *piVar2;
+  int *piVar3;
+  
+  piVar2 = (int *)FUN_82a8cfd8();
+  if (piVar2 == (int *)0x0) {
+    MyAssertHandler(0xffffffff82191e10,0x7e,0,0xffffffff82000bdc,0xffffffff82081014);
+  }
+  if (piVar2[3] != 0) {
+    MyAssertHandler(0xffffffff82191e10,0x7f,0,0xffffffff82000bdc,0xffffffff82191f58);
+  }
+  if (piVar2[1] == 0) {
+    MyAssertHandler(0xffffffff82191e10,0x80,0,0xffffffff82000bdc,0xffffffff82191f48);
+  }
+  switch(*(undefined4 *)piVar2[1]) {
+  case 0:
+  case 1:
+  case 2:
+  case 3:
+  case 4:
+  case 8:
+  case 9:
+    MyAssertHandler(0xffffffff82191e10,0x8b,0,0xffffffff82191f0c);
+  case 5:
+  case 7:
+    piVar2[3] = 1;
+    break;
+  case 6:
+    if (*(uint *)(*piVar2 + 0x18) <= (uint)((undefined4 *)piVar2[1])[1]) {
+      MyAssertHandler(0xffffffff82191e10,0x92,0,0xffffffff82191ea8);
+    }
+    piVar3 = (int *)(*(int *)(piVar2[1] + 4) * 0x10 + *(int *)(*piVar2 + 0x1c));
+    if ((param_2 < 0) || (*piVar3 <= param_2)) {
+      piVar2[3] = 2;
+    }
+    else {
+      iVar1 = piVar3[3];
+      if (piVar3[1] == 2) {
+        piVar2[1] = (int)(piVar3 + 1);
+        piVar2[2] = iVar1 * param_2 + piVar2[2] * 8;
+      }
+      else {
+        piVar2[1] = (int)(piVar3 + 1);
+        piVar2[2] = iVar1 * param_2 + piVar2[2];
+      }
+    }
+    break;
+  default:
+    MyAssertHandler(0xffffffff82191e10,0xa5,0,0xffffffff82191e9c);
+  }
+  return;
 }
 
 
 // 08276DCB0  LookupStructProperty  (universal/com_structureddatadef.cpp:171)
 
-void LookupStructProperty(void)
+void LookupStructProperty(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int *piVar1;
+  int iVar2;
+  int iVar3;
+  longlong lVar4;
+  int iVar5;
+  int iVar6;
+  uint uVar7;
+  int iVar8;
+  int *piVar9;
+  
+  piVar1 = (int *)FUN_82a8cfd8();
+  if (piVar1 == (int *)0x0) {
+    MyAssertHandler(0xffffffff82191e10,0xb1,0,0xffffffff82000bdc,0xffffffff82081014);
+  }
+  if (piVar1[3] != 0) {
+    MyAssertHandler(0xffffffff82191e10,0xb2,0,0xffffffff82000bdc,0xffffffff82191f58);
+  }
+  if (piVar1[1] == 0) {
+    MyAssertHandler(0xffffffff82191e10,0xb3,0,0xffffffff82000bdc,0xffffffff82191f48);
+  }
+  if (*(int *)piVar1[1] != 5) {
+    MyAssertHandler(0xffffffff82191e10,0xb4,0,0xffffffff82000bdc,0xffffffff82192000);
+  }
+  if ((param_2 & 0xffff) == 0) {
+    MyAssertHandler(0xffffffff82191e10,0xb5,0,0xffffffff82000bdc,0xffffffff8200247c);
+  }
+  if (*(uint *)(*piVar1 + 0x10) <= *(uint *)(piVar1[1] + 4)) {
+    MyAssertHandler(0xffffffff82191e10,0xb7,0,0xffffffff82191fa8);
+  }
+  iVar2 = *(int *)(piVar1[1] + 4) * 0x10;
+  piVar9 = (int *)(iVar2 + *(int *)(*piVar1 + 0x14));
+  iVar2 = *(int *)(iVar2 + *(int *)(*piVar1 + 0x14));
+  if (iVar2 < 0) {
+    MyAssertHandler(0xffffffff82191e10,0xba,0,0xffffffff82191f7c,iVar2,0);
+  }
+  iVar2 = 0;
+  if (0 < *piVar9) {
+    iVar3 = *piVar9;
+    do {
+      uVar7 = iVar3 + iVar2;
+      iVar8 = ((int)uVar7 >> 1) + (uint)((int)uVar7 < 0 && (uVar7 & 1) != 0);
+      iVar6 = iVar8 * 0x14;
+      iVar5 = piVar9[1] + iVar6;
+      lVar4 = (param_2 & 0xffff) - (ulonglong)*(ushort *)(piVar9[1] + iVar6);
+      if (-1 < lVar4) {
+        if ((int)lVar4 < 1) {
+          piVar1[1] = iVar5 + 4;
+          if (*(int *)(iVar5 + 4) == 2) {
+            piVar1[2] = *(int *)(piVar9[1] + iVar6 + 0xc) + piVar1[2] * 8;
+            return;
+          }
+          iVar2 = StructuredData_ByteOffset(piVar9[1] + iVar6);
+          piVar1[2] = iVar2 + piVar1[2];
+          return;
+        }
+        iVar2 = iVar8 + 1;
+        iVar8 = iVar3;
+      }
+      iVar3 = iVar8;
+    } while (iVar2 < iVar8);
+  }
+  piVar1[3] = 3;
+  return;
 }
 
 
@@ -134,21 +267,102 @@ void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)
 
 // 08276DEC8  LookupStructPropertyByIndex  (universal/com_structureddatadef.cpp:220)
 
-void LookupStructPropertyByIndex(void)
+void LookupStructPropertyByIndex(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int iVar1;
+  int *piVar2;
+  int iVar3;
+  longlong lVar4;
+  int *piVar5;
+  
+  piVar2 = (int *)FUN_82a8cfd8();
+  if (piVar2 == (int *)0x0) {
+    MyAssertHandler(0xffffffff82191e10,0xdf,0,0xffffffff82000bdc,0xffffffff82081014);
+  }
+  if (piVar2[3] != 0) {
+    MyAssertHandler(0xffffffff82191e10,0xe0,0,0xffffffff82000bdc,0xffffffff82191f58);
+  }
+  if (piVar2[1] == 0) {
+    MyAssertHandler(0xffffffff82191e10,0xe1,0,0xffffffff82000bdc,0xffffffff82191f48);
+  }
+  if (*(int *)piVar2[1] != 5) {
+    MyAssertHandler(0xffffffff82191e10,0xe2,0,0xffffffff82000bdc,0xffffffff82192000);
+  }
+  if (*(uint *)(*piVar2 + 0x10) <= *(uint *)(piVar2[1] + 4)) {
+    MyAssertHandler(0xffffffff82191e10,0xe4,0,0xffffffff82191fa8);
+  }
+  iVar3 = *(int *)(piVar2[1] + 4) * 0x10;
+  piVar5 = (int *)(iVar3 + *(int *)(*piVar2 + 0x14));
+  iVar3 = *(int *)(iVar3 + *(int *)(*piVar2 + 0x14));
+  if (iVar3 < 0) {
+    MyAssertHandler(0xffffffff82191e10,0xe7,0,0xffffffff82191f7c,iVar3,0);
+  }
+  if (((int)param_2 < 0) || (*piVar5 <= (int)param_2)) {
+    piVar2[3] = 3;
+  }
+  else {
+    lVar4 = (param_2 + (param_2 & 0x3fffffff) * 4 & 0x3fffffff) * 4;
+    iVar1 = (int)lVar4;
+    iVar3 = piVar5[1] + iVar1;
+    piVar2[1] = iVar3 + 4;
+    if (*(int *)(iVar3 + 4) == 2) {
+      piVar2[2] = *(int *)(piVar5[1] + iVar1 + 0xc) + piVar2[2] * 8;
+    }
+    else {
+      iVar3 = StructuredData_ByteOffset((ulonglong)(uint)piVar5[1] + lVar4);
+      piVar2[2] = iVar3 + piVar2[2];
+    }
+  }
+  return;
 }
 
 
 // 08276E088  LookupEnumEntryFromString  (universal/com_structureddatadef.cpp:248)
 
-void LookupEnumEntryFromString(void)
+undefined8 LookupEnumEntryFromString(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  int *piVar1;
+  int iVar2;
+  int iVar3;
+  longlong lVar4;
+  uint uVar5;
+  int iVar6;
+  
+  piVar1 = (int *)FUN_82a8cfd4();
+  if (piVar1 == (int *)0x0) {
+    MyAssertHandler(0xffffffff82191e10,0xfd,0,0xffffffff82000bdc,0xffffffff82192048);
+  }
+  if ((param_2 & 0xffff) == 0) {
+    MyAssertHandler(0xffffffff82191e10,0xfe,0,0xffffffff82000bdc,0xffffffff8200247c);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82191e10,0xff,0,0xffffffff82000bdc,0xffffffff8201af24);
+  }
+  if (*piVar1 < 0) {
+    MyAssertHandler(0xffffffff82191e10,0x101,0,0xffffffff82192024,*piVar1,0);
+  }
+  iVar3 = *piVar1;
+  iVar2 = 0;
+  if (0 < iVar3) {
+    do {
+      uVar5 = iVar3 + iVar2;
+      iVar6 = ((int)uVar5 >> 1) + (uint)((int)uVar5 < 0 && (uVar5 & 1) != 0);
+      lVar4 = (param_2 & 0xffff) - (ulonglong)*(ushort *)(iVar6 * 4 + piVar1[2]);
+      if (-1 < lVar4) {
+        if ((int)lVar4 < 1) {
+          *(int *)param_3 = iVar6;
+          return 1;
+        }
+        iVar2 = iVar6 + 1;
+        iVar6 = iVar3;
+      }
+      iVar3 = iVar6;
+    } while (iVar2 < iVar3);
+  }
+  *(int *)param_3 = 0;
+  return 0;
 }
 
 
@@ -180,51 +394,258 @@ longlong LookupEnumEntryFromIndex(int *param_1,uint param_2)
 
 // 08276E208  LookupEnumArray  (universal/com_structureddatadef.cpp:305)
 
-void LookupEnumArray(void)
+void LookupEnumArray(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  ushort uVar1;
+  int iVar2;
+  int iVar3;
+  int *piVar4;
+  char cVar5;
+  uint *puVar6;
+  int *piVar7;
+  uint local_40 [16];
+  
+  piVar4 = (int *)FUN_82a8cfd4();
+  if (piVar4 == (int *)0x0) {
+    MyAssertHandler(0xffffffff82191e10,0x137,0,0xffffffff82000bdc,0xffffffff82081014);
+  }
+  if (piVar4[3] != 0) {
+    MyAssertHandler(0xffffffff82191e10,0x138,0,0xffffffff82000bdc,0xffffffff82191f58);
+  }
+  if (piVar4[1] == 0) {
+    MyAssertHandler(0xffffffff82191e10,0x139,0,0xffffffff82000bdc,0xffffffff82191f48);
+  }
+  if (*(int *)piVar4[1] != 7) {
+    MyAssertHandler(0xffffffff82191e10,0x13a,0,0xffffffff82000bdc,0xffffffff82192150);
+  }
+  if (*(uint *)(*piVar4 + 0x20) <= *(uint *)(piVar4[1] + 4)) {
+    MyAssertHandler(0xffffffff82191e10,0x13c,0,0xffffffff821920f0);
+  }
+  iVar2 = *(int *)(*piVar4 + 0x24);
+  iVar3 = *(int *)(piVar4[1] + 4) * 0x10;
+  piVar7 = (int *)(iVar3 + iVar2);
+  if (*(uint *)(*piVar4 + 8) <= *(uint *)(iVar3 + iVar2)) {
+    MyAssertHandler(0xffffffff82191e10,0x13f,0,0xffffffff82192098);
+  }
+  puVar6 = (uint *)(*piVar7 * 0xc + *(int *)(*piVar4 + 0xc));
+  cVar5 = LookupEnumEntryFromString(puVar6,param_2,local_40);
+  if (cVar5 == '\0') {
+    piVar4[3] = 4;
+  }
+  else {
+    if (*puVar6 <= local_40[0]) {
+      MyAssertHandler(0xffffffff82191e10,0x148,0,0xffffffff82192050,local_40[0]);
+    }
+    uVar1 = *(ushort *)(local_40[0] * 4 + puVar6[2] + 2);
+    if (piVar7[1] == 2) {
+      iVar2 = piVar7[3];
+      piVar4[1] = (int)(piVar7 + 1);
+      piVar4[2] = iVar2 * (uint)uVar1 + piVar4[2] * 8;
+    }
+    else {
+      iVar2 = piVar7[3];
+      piVar4[1] = (int)(piVar7 + 1);
+      piVar4[2] = iVar2 * (uint)uVar1 + piVar4[2];
+    }
+  }
+  return;
 }
 
 
 // 08276E420  LookupEnumArrayByIndex  (universal/com_structureddatadef.cpp:340)
 
-void LookupEnumArrayByIndex(void)
+void LookupEnumArrayByIndex(undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int iVar1;
+  int iVar2;
+  int *piVar3;
+  int *piVar4;
+  
+  piVar3 = (int *)FUN_82a8cfd8();
+  if (piVar3 == (int *)0x0) {
+    MyAssertHandler(0xffffffff82191e10,0x158,0,0xffffffff82000bdc,0xffffffff82081014);
+  }
+  if (piVar3[3] != 0) {
+    MyAssertHandler(0xffffffff82191e10,0x159,0,0xffffffff82000bdc,0xffffffff82191f58);
+  }
+  if (piVar3[1] == 0) {
+    MyAssertHandler(0xffffffff82191e10,0x15a,0,0xffffffff82000bdc,0xffffffff82191f48);
+  }
+  if (*(int *)piVar3[1] != 7) {
+    MyAssertHandler(0xffffffff82191e10,0x15b,0,0xffffffff82000bdc,0xffffffff82192150);
+  }
+  if (*(uint *)(*piVar3 + 0x20) <= *(uint *)(piVar3[1] + 4)) {
+    MyAssertHandler(0xffffffff82191e10,0x15d,0,0xffffffff821920f0);
+  }
+  iVar1 = *(int *)(*piVar3 + 0x24);
+  iVar2 = *(int *)(piVar3[1] + 4) * 0x10;
+  piVar4 = (int *)(iVar2 + iVar1);
+  if (*(uint *)(*piVar3 + 8) <= *(uint *)(iVar2 + iVar1)) {
+    MyAssertHandler(0xffffffff82191e10,0x160,0,0xffffffff82192098);
+  }
+  if ((-1 < param_2) && (param_2 < *(int *)(*piVar4 * 0xc + *(int *)(*piVar3 + 0xc)))) {
+    iVar1 = piVar4[3];
+    if (piVar4[1] == 2) {
+      piVar3[1] = (int)(piVar4 + 1);
+      piVar3[2] = iVar1 * param_2 + piVar3[2] * 8;
+      return;
+    }
+    piVar3[1] = (int)(piVar4 + 1);
+    piVar3[2] = iVar1 * param_2 + piVar3[2];
+    return;
+  }
+  piVar3[3] = 2;
+  return;
 }
 
 
 // 08276E5E0  StructuredData_LookupWithString  (universal/com_structureddatadef.cpp:370)
 
-void StructuredData_LookupWithString(void)
+void StructuredData_LookupWithString(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int iVar1;
+  int *piVar2;
+  char *_Str;
+  long lVar3;
+  int *piVar4;
+  
+  piVar2 = (int *)FUN_82a8cfd8();
+  if (piVar2 == (int *)0x0) {
+    MyAssertHandler(0xffffffff82191e10,0x176,0,0xffffffff82000bdc,0xffffffff82081014);
+  }
+  if (piVar2[3] != 0) {
+    MyAssertHandler(0xffffffff82191e10,0x177,0,0xffffffff82000bdc,0xffffffff82191f58);
+  }
+  if (piVar2[1] == 0) {
+    MyAssertHandler(0xffffffff82191e10,0x178,0,0xffffffff82000bdc,0xffffffff82191f48);
+  }
+  switch(*(undefined4 *)piVar2[1]) {
+  case 0:
+  case 1:
+  case 2:
+  case 3:
+  case 4:
+  case 8:
+  case 9:
+    MyAssertHandler(0xffffffff82191e10,0x183,0,0xffffffff82192178);
+  case 5:
+    LookupStructProperty(piVar2,param_2);
+    break;
+  case 6:
+    if (*(uint *)(*piVar2 + 0x18) <= (uint)((undefined4 *)piVar2[1])[1]) {
+      MyAssertHandler(0xffffffff82191e10,0x18c,0,0xffffffff82191ea8);
+    }
+    piVar4 = (int *)(*(int *)(piVar2[1] + 4) * 0x10 + *(int *)(*piVar2 + 0x1c));
+    _Str = (char *)SL_ConvertToString(param_2);
+    lVar3 = atol(_Str);
+    if ((lVar3 < 0) || (*piVar4 <= lVar3)) {
+      piVar2[3] = 2;
+    }
+    else {
+      iVar1 = piVar4[3];
+      if (piVar4[1] == 2) {
+        piVar2[1] = (int)(piVar4 + 1);
+        piVar2[2] = iVar1 * lVar3 + piVar2[2] * 8;
+      }
+      else {
+        piVar2[1] = (int)(piVar4 + 1);
+        piVar2[2] = iVar1 * lVar3 + piVar2[2];
+      }
+    }
+    break;
+  case 7:
+    LookupEnumArray(piVar2,param_2);
+    break;
+  default:
+    MyAssertHandler(0xffffffff82191e10,0x1a0,0,0xffffffff82191e9c);
+  }
+  return;
 }
 
 
 // 08276E7F0  StructuredData_LookupWithIntStringType  (universal/com_structureddatadef.cpp:422)
 
-void StructuredData_LookupWithIntStringType(void)
+void StructuredData_LookupWithIntStringType(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int iVar1;
+  
+  iVar1 = FUN_82a8cfd8();
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff82191e10,0x1a7,0,0xffffffff82000bdc,0xffffffff82081014);
+  }
+  if (*(int *)(iVar1 + 0xc) != 0) {
+    MyAssertHandler(0xffffffff82191e10,0x1a8,0,0xffffffff82000bdc,0xffffffff82191f58);
+  }
+  if (*(int *)(iVar1 + 4) == 0) {
+    MyAssertHandler(0xffffffff82191e10,0x1a9,0,0xffffffff82000bdc,0xffffffff82191f48);
+  }
+  switch(**(undefined4 **)(iVar1 + 4)) {
+  case 0:
+  case 1:
+  case 2:
+  case 3:
+  case 4:
+  case 8:
+  case 9:
+    MyAssertHandler(0xffffffff82191e10,0x1b4,0,0xffffffff82192178);
+  case 5:
+    LookupStructPropertyByIndex(iVar1,param_2);
+    break;
+  case 6:
+    *(undefined4 *)(iVar1 + 0xc) = 1;
+    break;
+  case 7:
+    LookupEnumArrayByIndex(iVar1,param_2);
+    break;
+  default:
+    MyAssertHandler(0xffffffff82191e10,0x1c4,0,0xffffffff82191e9c);
+  }
+  return;
 }
 
 
 // 08276E948  StructuredData_GetLookupState  (universal/com_structureddatadef.cpp:458)
 
-void StructuredData_GetLookupState(void)
+undefined8 StructuredData_GetLookupState(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar2;
+  undefined8 uVar1;
+  
+  iVar2 = FUN_82a8cfdc();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff82191e10,0x1cb,0,0xffffffff82000bdc,0xffffffff82081014);
+  }
+  if (*(int *)(iVar2 + 0xc) == 0) {
+    if (*(int *)(iVar2 + 4) == 0) {
+      MyAssertHandler(0xffffffff82191e10,0x1cf,0,0xffffffff82000bdc,0xffffffff82191f48);
+    }
+    switch(**(undefined4 **)(iVar2 + 4)) {
+    case 5:
+    case 6:
+    case 7:
+      uVar1 = 0;
+      break;
+    default:
+      MyAssertHandler(0xffffffff82191e10,0x1e3,0,0xffffffff82191e9c);
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    case 8:
+    case 9:
+      uVar1 = 1;
+    }
+  }
+  else {
+    uVar1 = 2;
+  }
+  return uVar1;
 }
 
 
@@ -234,7 +655,6 @@ undefined4 StructuredData_GetLookupError(int param_1)
 
 {
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82191e10,0x1ea,0,0xffffffff82000bdc,0xffffffff82081014);
   }
   return *(undefined4 *)(param_1 + 0xc);
@@ -243,21 +663,87 @@ undefined4 StructuredData_GetLookupError(int param_1)
 
 // 08276EAA8  StructuredData_GetLookupExpectedType  (universal/com_structureddatadef.cpp:496)
 
-void StructuredData_GetLookupExpectedType(void)
+undefined8 StructuredData_GetLookupExpectedType(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar2;
+  undefined8 uVar1;
+  
+  iVar2 = FUN_82a8cfdc();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff82191e10,0x1f1,0,0xffffffff82000bdc,0xffffffff82081014);
+  }
+  if (*(int *)(iVar2 + 0xc) != 0) {
+    MyAssertHandler(0xffffffff82191e10,0x1f2,0,0xffffffff82000bdc,0xffffffff82191f58);
+  }
+  if (*(int *)(iVar2 + 4) == 0) {
+    MyAssertHandler(0xffffffff82191e10,499,0,0xffffffff82000bdc,0xffffffff82191f48);
+  }
+  switch(**(undefined4 **)(iVar2 + 4)) {
+  case 0:
+  case 1:
+  case 2:
+  case 3:
+  case 4:
+  case 8:
+  case 9:
+    MyAssertHandler(0xffffffff82191e10,0x1fe,0,0xffffffff821921b8);
+  case 5:
+  case 7:
+    uVar1 = 1;
+    break;
+  default:
+    MyAssertHandler(0xffffffff82191e10,0x208,0,0xffffffff82191e9c);
+  case 6:
+    uVar1 = 0;
+  }
+  return uVar1;
 }
 
 
 // 08276EBD8  StructuredData_GetLookupResultType  (universal/com_structureddatadef.cpp:525)
 
-void StructuredData_GetLookupResultType(void)
+undefined8 StructuredData_GetLookupResultType(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar2;
+  undefined8 uVar1;
+  
+  iVar2 = FUN_82a8cfdc();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff82191e10,0x20e,0,0xffffffff82000bdc,0xffffffff82081014);
+  }
+  if (*(int *)(iVar2 + 0xc) != 0) {
+    MyAssertHandler(0xffffffff82191e10,0x20f,0,0xffffffff82000bdc,0xffffffff82191f58);
+  }
+  if (*(int *)(iVar2 + 4) == 0) {
+    MyAssertHandler(0xffffffff82191e10,0x210,0,0xffffffff82000bdc,0xffffffff82191f48);
+  }
+  switch(**(undefined4 **)(iVar2 + 4)) {
+  case 2:
+    uVar1 = 1;
+    break;
+  case 3:
+  case 4:
+    uVar1 = 2;
+    break;
+  case 5:
+  case 6:
+  case 7:
+    MyAssertHandler(0xffffffff82191e10,0x228,0,0xffffffff82192218);
+  default:
+    MyAssertHandler(0xffffffff82191e10,0x22b,0,0xffffffff821921fc);
+  case 0:
+  case 1:
+    uVar1 = 0;
+    break;
+  case 8:
+    uVar1 = 3;
+    break;
+  case 9:
+    uVar1 = 4;
+  }
+  return uVar1;
 }
 
 
@@ -272,43 +758,118 @@ void LookupStructuredDataByValist(undefined8 param_1,longlong param_2)
   int iVar4;
   
   uVar3 = FUN_82a8cfcc();
-  while( true ) {
+  do {
     iVar4 = StructuredData_GetLookupState(uVar3);
     if (iVar4 == 2) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82191e10,0x237,0,0xffffffff82000bdc,0xffffffff82192260);
     }
-    if (iVar4 == 1) break;
+    else if (iVar4 == 1) {
+      return;
+    }
     uVar2 = param_2 + 7U & 0xfffffff8;
     param_2 = uVar2 + 8;
     uVar1 = *(uint *)((int)uVar2 + 4);
     if ((uVar1 & 0xffff) == 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82191e10,0x23c,0,0xffffffff82000bdc,0xffffffff82192278);
     }
     StructuredData_LookupWithString(uVar3,uVar1 & 0xffff);
-  }
-  return;
+  } while( true );
 }
 
 
 // 082771B08  StructuredData_VardicGetLookupByVaList  (universal/com_structureddatadef.cpp:579)
 
-void StructuredData_VardicGetLookupByVaList(void)
+void StructuredData_VardicGetLookupByVaList
+               (undefined8 param_1,undefined8 param_2,float *param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  bool bVar1;
+  undefined8 uVar2;
+  ulonglong uVar3;
+  float fVar4;
+  undefined1 uVar6;
+  undefined2 uVar5;
+  double dVar7;
+  undefined1 auStack_30 [48];
+  
+  uVar2 = FUN_82a8cfdc();
+  StructuredData_InitializeLookup(uVar2,auStack_30);
+  LookupStructuredDataByValist(auStack_30,param_4);
+  uVar3 = StructuredData_GetLookupResultType(auStack_30);
+  if ((uVar3 & 0xffffffff) < 5) {
+    bVar1 = (int)uVar3 != 0;
+    if (uVar3 == 1 && bVar1) {
+      uVar6 = StructuredData_GetBool(auStack_30,param_2);
+      *(undefined1 *)param_3 = uVar6;
+    }
+    else if (uVar3 == 2 && bVar1) {
+      fVar4 = (float)StructuredData_GetString(auStack_30,param_2);
+      *param_3 = fVar4;
+    }
+    else if (uVar3 == 3 && bVar1) {
+      dVar7 = (double)StructuredData_GetFloat(auStack_30,param_2);
+      *param_3 = (float)dVar7;
+    }
+    else if (bVar1) {
+      uVar5 = StructuredData_GetShort(auStack_30,param_2);
+      *(undefined2 *)param_3 = uVar5;
+    }
+    else {
+      fVar4 = (float)StructuredData_GetInt(auStack_30,param_2);
+      *param_3 = fVar4;
+    }
+  }
+  else {
+    MyAssertHandler(0xffffffff82191e10,0x25c,0,0xffffffff82192e1c);
+  }
+  return;
 }
 
 
 // 082772BD8  StructuredData_VardicSetLookupByVaList  (universal/com_structureddatadef.cpp:611)
 
-void StructuredData_VardicSetLookupByVaList(void)
+undefined8
+StructuredData_VardicSetLookupByVaList
+          (undefined8 param_1,undefined8 param_2,float *param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  bool bVar1;
+  undefined8 uVar2;
+  ulonglong uVar3;
+  undefined1 auStack_30 [48];
+  
+  uVar2 = FUN_82a8cfdc();
+  StructuredData_InitializeLookup(uVar2,auStack_30);
+  LookupStructuredDataByValist(auStack_30,param_4);
+  uVar3 = StructuredData_GetLookupResultType(auStack_30);
+  if ((uVar3 & 0xffffffff) < 5) {
+    bVar1 = (int)uVar3 != 0;
+    if (uVar3 == 1 && bVar1) {
+      StructuredData_SetBool_FlagModified(auStack_30,param_2,0,*(undefined1 *)param_3);
+      uVar2 = 1;
+    }
+    else if (uVar3 == 2 && bVar1) {
+      StructuredData_SetString_FlagModified(auStack_30,param_2,0,*param_3);
+      uVar2 = 1;
+    }
+    else if (uVar3 == 3 && bVar1) {
+      StructuredData_SetFloat_FlagModified((double)*param_3,auStack_30,param_2,0);
+      uVar2 = 1;
+    }
+    else if (bVar1) {
+      StructuredData_SetShort_FlagModified(auStack_30,param_2,0,*(undefined2 *)param_3);
+      uVar2 = 1;
+    }
+    else {
+      StructuredData_SetInt_FlagModified(auStack_30,param_2,0,*param_3);
+      uVar2 = 1;
+    }
+  }
+  else {
+    MyAssertHandler(0xffffffff82191e10,0x27c,0,0xffffffff821936ec);
+    uVar2 = 0;
+  }
+  return uVar2;
 }
 
 
@@ -322,19 +883,16 @@ longlong StructuredData_GetMaxStringSize(int param_1)
   longlong lVar2;
   
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82191e10,0x284,0,0xffffffff82000bdc,0xffffffff82081014);
   }
   iVar3 = StructuredData_GetLookupState(param_1);
   if (iVar3 != 1) {
     uVar1 = StructuredData_GetLookupState(param_1);
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82191e10,0x285,0,0xffffffff821922e8,uVar1,1);
   }
   iVar3 = StructuredData_GetLookupResultType(param_1);
   if (iVar3 != 2) {
     uVar1 = StructuredData_GetLookupResultType(param_1);
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82191e10,0x286,0,0xffffffff82192298,uVar1,2);
   }
   if (**(int **)(param_1 + 4) == 3) {
@@ -349,31 +907,67 @@ longlong StructuredData_GetMaxStringSize(int param_1)
 
 // 08276EED0  StructuredData_GetIntAtOffset  (universal/com_structureddatadef.cpp:658)
 
-void StructuredData_GetIntAtOffset(void)
+undefined4 StructuredData_GetIntAtOffset(undefined8 param_1,ulonglong param_2,int *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined1 *puVar1;
+  int *piVar2;
+  
+  piVar2 = (int *)FUN_82a8cfdc();
+  if (*piVar2 != 0) {
+    MyAssertHandler(0xffffffff82191e10,0x295,0,0xffffffff82000bdc,0xffffffff8219235c);
+  }
+  if (((ulonglong)(uint)param_3[1] - 4 & 0xffffffff) < (param_2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff82191e10,0x296,0,0xffffffff8219232c,param_2,
+                    (ulonglong)(uint)param_3[1] - 4);
+  }
+  puVar1 = (undefined1 *)(*param_3 + (int)param_2);
+  return CONCAT31(CONCAT21(CONCAT11(puVar1[3],puVar1[2]),puVar1[1]),*puVar1);
 }
 
 
 // 08276EF80  StructuredData_GetByteAtOffset  (universal/com_structureddatadef.cpp:675)
 
-void StructuredData_GetByteAtOffset(void)
+undefined1 StructuredData_GetByteAtOffset(undefined8 param_1,ulonglong param_2,int *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined1 uVar1;
+  int *piVar2;
+  
+  piVar2 = (int *)FUN_82a8cfdc();
+  if (*piVar2 != 1) {
+    MyAssertHandler(0xffffffff82191e10,0x2a4,0,0xffffffff82000bdc,0xffffffff82192398);
+  }
+  if (((ulonglong)(uint)param_3[1] - 1 & 0xffffffff) < (param_2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff82191e10,0x2a5,0,0xffffffff82192374,param_2,
+                    (ulonglong)(uint)param_3[1] - 1);
+    uVar1 = *(undefined1 *)(*param_3 + (int)param_2);
+  }
+  else {
+    uVar1 = *(undefined1 *)(*param_3 + (int)param_2);
+  }
+  return uVar1;
 }
 
 
 // 08276F018  StructuredData_GetBoolAtOffset  (universal/com_structureddatadef.cpp:684)
 
-void StructuredData_GetBoolAtOffset(void)
+bool StructuredData_GetBoolAtOffset(undefined8 param_1,ulonglong param_2,int *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  ulonglong uVar1;
+  int *piVar2;
+  
+  piVar2 = (int *)FUN_82a8cfd8();
+  if (*piVar2 != 2) {
+    MyAssertHandler(0xffffffff82191e10,0x2ad,0,0xffffffff82000bdc,0xffffffff821923d8);
+  }
+  uVar1 = (param_2 & 0xffffffff) >> 3;
+  if (((ulonglong)(uint)param_3[1] - 1 & 0xffffffff) < uVar1) {
+    MyAssertHandler(0xffffffff82191e10,0x2b5,0,0xffffffff821923b0,uVar1,
+                    (ulonglong)(uint)param_3[1] - 1);
+  }
+  return ((uint)*(byte *)(*param_3 + (int)uVar1) & 1 << ((uint)param_2 & 7)) != 0;
 }
 
 
@@ -403,21 +997,40 @@ longlong StructuredData_GetEnumEntryAtIndex(uint *param_1,uint param_2)
   Com_PrintWarning(1,0xffffffff821923f0);
   uVar2 = LookupEnumEntryFromIndex(param_1,0);
 LAB_8276f148:
-  if ((uVar2 & 0xffffffff) < (ulonglong)*param_1) {
-    return (uVar2 & 0x3fffffff) * 4 + (ulonglong)param_1[2];
+  if ((ulonglong)*param_1 <= (uVar2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff82191e10,0x2c6,0,0xffffffff82192050,uVar2);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff82191e10,0x2c6,0,0xffffffff82192050,uVar2);
+  return (uVar2 & 0x3fffffff) * 4 + (ulonglong)param_1[2];
 }
 
 
 // 08276F198  StructuredData_GetEnumEntryAtOffset  (universal/com_structureddatadef.cpp:716)
 
-void StructuredData_GetEnumEntryAtOffset(void)
+void StructuredData_GetEnumEntryAtOffset
+               (undefined8 param_1,int param_2,ulonglong param_3,int *param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  undefined1 uVar1;
+  undefined1 uVar2;
+  undefined1 *puVar3;
+  int iVar4;
+  
+  iVar4 = FUN_82a8cfd4();
+  if (((ulonglong)(uint)param_4[1] - 2 & 0xffffffff) < (param_3 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff82191e10,0x2d1,0,0xffffffff82192484,param_3,
+                    (ulonglong)(uint)param_4[1] - 2);
+  }
+  puVar3 = (undefined1 *)(*param_4 + (int)param_3);
+  uVar1 = puVar3[1];
+  uVar2 = *puVar3;
+  if (*(uint *)(iVar4 + 8) <= *(uint *)(param_2 + 4)) {
+    MyAssertHandler(0xffffffff82191e10,0x2d7,0,0xffffffff82192440);
+  }
+  StructuredData_GetEnumEntryAtIndex
+            (((ulonglong)*(uint *)(param_2 + 4) +
+              ((ulonglong)*(uint *)(param_2 + 4) & 0x7fffffff) * 2 & 0x3fffffff) * 4 +
+             (ulonglong)*(uint *)(iVar4 + 0xc),CONCAT11(uVar1,uVar2));
+  return;
 }
 
 
@@ -436,81 +1049,273 @@ void StructuredData_GetEnumValueAtOffset(void)
 
 // 08276F280  StructuredData_GetStringAtOffset  (universal/com_structureddatadef.cpp:747)
 
-void StructuredData_GetStringAtOffset(void)
+longlong StructuredData_GetStringAtOffset(undefined8 param_1,ulonglong param_2,uint *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int *piVar1;
+  uint uVar2;
+  
+  piVar1 = (int *)FUN_82a8cfd8();
+  if (*piVar1 != 3) {
+    MyAssertHandler(0xffffffff82191e10,0x2ef,0,0xffffffff82000bdc,0xffffffff82192560);
+  }
+  if (((ulonglong)param_3[1] - (ulonglong)(uint)piVar1[1] & 0xffffffff) < (param_2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff82191e10,0x2f0,0,0xffffffff82192524,param_2);
+  }
+  uVar2 = 0;
+  if (piVar1[1] != 0) {
+    do {
+      if (*(char *)(uVar2 + (int)(*param_3 + param_2)) == '\0') {
+        return *param_3 + param_2;
+      }
+      uVar2 = uVar2 + 1;
+    } while (uVar2 < (uint)piVar1[1]);
+  }
+  Com_PrintWarning(1,0xffffffff821924c0,param_2);
+  return -0x7dffa170;
 }
 
 
 // 08276F350  StructuredData_GetFloatAtOffset  (universal/com_structureddatadef.cpp:767)
 
-void StructuredData_GetFloatAtOffset(void)
+double StructuredData_GetFloatAtOffset(undefined8 param_1,ulonglong param_2,int *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined1 *puVar1;
+  int *piVar2;
+  
+  piVar2 = (int *)FUN_82a8cfdc();
+  if (*piVar2 != 8) {
+    MyAssertHandler(0xffffffff82191e10,0x302,0,0xffffffff82000bdc,0xffffffff821925b0);
+  }
+  if (((ulonglong)(uint)param_3[1] - 4 & 0xffffffff) < (param_2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff82191e10,0x303,0,0xffffffff8219257c,param_2,
+                    (ulonglong)(uint)param_3[1] - 4);
+  }
+  puVar1 = (undefined1 *)(*param_3 + (int)param_2);
+  return (double)(float)CONCAT31(CONCAT21(CONCAT11(puVar1[3],puVar1[2]),puVar1[1]),*puVar1);
 }
 
 
 // 08276F408  StructuredData_GetShortAtOffset  (universal/com_structureddatadef.cpp:784)
 
-void StructuredData_GetShortAtOffset(void)
+undefined2 StructuredData_GetShortAtOffset(undefined8 param_1,ulonglong param_2,int *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined1 *puVar1;
+  int *piVar2;
+  
+  piVar2 = (int *)FUN_82a8cfdc();
+  if (*piVar2 != 9) {
+    MyAssertHandler(0xffffffff82191e10,0x313,0,0xffffffff82000bdc,0xffffffff82192600);
+  }
+  if (((ulonglong)(uint)param_3[1] - 2 & 0xffffffff) < (param_2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff82191e10,0x314,0,0xffffffff821925cc,param_2,
+                    (ulonglong)(uint)param_3[1] - 2);
+  }
+  puVar1 = (undefined1 *)(*param_3 + (int)param_2);
+  return CONCAT11(puVar1[1],*puVar1);
 }
 
 
 // 08276F4A8  StructuredData_GetInt  (universal/com_structureddatadef.cpp:799)
 
-void StructuredData_GetInt(void)
+ulonglong StructuredData_GetInt(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int *piVar3;
+  int iVar4;
+  undefined8 uVar1;
+  ulonglong uVar2;
+  
+  piVar3 = (int *)FUN_82a8cfd8();
+  if (piVar3 == (int *)0x0) {
+    MyAssertHandler(0xffffffff82191e10,800,0,0xffffffff82000bdc,0xffffffff82081014);
+  }
+  iVar4 = StructuredData_GetLookupState(piVar3);
+  if (iVar4 != 1) {
+    uVar1 = StructuredData_GetLookupState(piVar3);
+    MyAssertHandler(0xffffffff82191e10,0x321,0,0xffffffff821922e8,uVar1,1);
+  }
+  iVar4 = StructuredData_GetLookupResultType(piVar3);
+  if (iVar4 != 0) {
+    uVar1 = StructuredData_GetLookupResultType(piVar3);
+    MyAssertHandler(0xffffffff82191e10,0x322,0,0xffffffff82192648,uVar1,0);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82191e10,0x323,0,0xffffffff82000bdc,0xffffffff8200a880);
+  }
+  if (*(int *)param_2 == 0) {
+    MyAssertHandler(0xffffffff82191e10,0x324,0,0xffffffff82000bdc,0xffffffff821822a0);
+  }
+  if ((uint)((int *)param_2)[1] < *(uint *)(*piVar3 + 0x30)) {
+    MyAssertHandler(0xffffffff82191e10,0x325,0,0xffffffff8219261c);
+  }
+  if (*(int *)piVar3[1] == 0) {
+    uVar2 = StructuredData_GetIntAtOffset();
+  }
+  else {
+    uVar2 = StructuredData_GetByteAtOffset((int *)piVar3[1],piVar3[2],param_2);
+    uVar2 = uVar2 & 0xff;
+  }
+  return uVar2;
 }
 
 
 // 08276F610  StructuredData_GetBool  (universal/com_structureddatadef.cpp:815)
 
-void StructuredData_GetBool(void)
+void StructuredData_GetBool(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int *piVar2;
+  int iVar3;
+  undefined8 uVar1;
+  
+  piVar2 = (int *)FUN_82a8cfd8();
+  if (piVar2 == (int *)0x0) {
+    MyAssertHandler(0xffffffff82191e10,0x330,0,0xffffffff82000bdc,0xffffffff82081014);
+  }
+  iVar3 = StructuredData_GetLookupState(piVar2);
+  if (iVar3 != 1) {
+    uVar1 = StructuredData_GetLookupState(piVar2);
+    MyAssertHandler(0xffffffff82191e10,0x331,0,0xffffffff821922e8,uVar1,1);
+  }
+  iVar3 = StructuredData_GetLookupResultType(piVar2);
+  if (iVar3 != 1) {
+    uVar1 = StructuredData_GetLookupResultType(piVar2);
+    MyAssertHandler(0xffffffff82191e10,0x332,0,0xffffffff82192698,uVar1,1);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82191e10,0x333,0,0xffffffff82000bdc,0xffffffff8200a880);
+  }
+  if (*(int *)param_2 == 0) {
+    MyAssertHandler(0xffffffff82191e10,0x334,0,0xffffffff82000bdc,0xffffffff821822a0);
+  }
+  if ((uint)((int *)param_2)[1] < *(uint *)(*piVar2 + 0x30)) {
+    MyAssertHandler(0xffffffff82191e10,0x335,0,0xffffffff8219261c);
+  }
+  StructuredData_GetBoolAtOffset(piVar2[1],piVar2[2],param_2);
+  return;
 }
 
 
 // 08276F758  StructuredData_GetString  (universal/com_structureddatadef.cpp:828)
 
-void StructuredData_GetString(void)
+void StructuredData_GetString(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int *piVar1;
+  int *piVar3;
+  int iVar4;
+  undefined8 uVar2;
+  undefined2 *puVar5;
+  
+  piVar3 = (int *)FUN_82a8cfd8();
+  if (piVar3 == (int *)0x0) {
+    MyAssertHandler(0xffffffff82191e10,0x33d,0,0xffffffff82000bdc,0xffffffff82081014);
+  }
+  iVar4 = StructuredData_GetLookupState(piVar3);
+  if (iVar4 != 1) {
+    uVar2 = StructuredData_GetLookupState(piVar3);
+    MyAssertHandler(0xffffffff82191e10,0x33e,0,0xffffffff821922e8,uVar2,1);
+  }
+  iVar4 = StructuredData_GetLookupResultType(piVar3);
+  if (iVar4 != 2) {
+    uVar2 = StructuredData_GetLookupResultType(piVar3);
+    MyAssertHandler(0xffffffff82191e10,0x33f,0,0xffffffff82192298,uVar2,2);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82191e10,0x340,0,0xffffffff82000bdc,0xffffffff8200a880);
+  }
+  if (*(int *)param_2 == 0) {
+    MyAssertHandler(0xffffffff82191e10,0x341,0,0xffffffff82000bdc,0xffffffff821822a0);
+  }
+  if ((uint)((int *)param_2)[1] < *(uint *)(*piVar3 + 0x30)) {
+    MyAssertHandler(0xffffffff82191e10,0x342,0,0xffffffff8219261c);
+  }
+  piVar1 = (int *)piVar3[1];
+  if (*piVar1 == 4) {
+    puVar5 = (undefined2 *)StructuredData_GetEnumEntryAtOffset(*piVar3,piVar1,piVar3[2],param_2);
+    SL_ConvertToString(*puVar5);
+  }
+  else {
+    StructuredData_GetStringAtOffset(piVar1,piVar3[2],param_2);
+  }
+  return;
 }
 
 
 // 08276F8D0  StructuredData_GetFloat  (universal/com_structureddatadef.cpp:844)
 
-void StructuredData_GetFloat(void)
+void StructuredData_GetFloat(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int *piVar2;
+  int iVar3;
+  undefined8 uVar1;
+  
+  piVar2 = (int *)FUN_82a8cfd8();
+  if (piVar2 == (int *)0x0) {
+    MyAssertHandler(0xffffffff82191e10,0x34d,0,0xffffffff82000bdc,0xffffffff82081014);
+  }
+  iVar3 = StructuredData_GetLookupState(piVar2);
+  if (iVar3 != 1) {
+    uVar1 = StructuredData_GetLookupState(piVar2);
+    MyAssertHandler(0xffffffff82191e10,0x34e,0,0xffffffff821922e8,uVar1,1);
+  }
+  iVar3 = StructuredData_GetLookupResultType(piVar2);
+  if (iVar3 != 3) {
+    uVar1 = StructuredData_GetLookupResultType(piVar2);
+    MyAssertHandler(0xffffffff82191e10,0x34f,0,0xffffffff821926e8,uVar1,3);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82191e10,0x350,0,0xffffffff82000bdc,0xffffffff8200a880);
+  }
+  if (*(int *)param_2 == 0) {
+    MyAssertHandler(0xffffffff82191e10,0x351,0,0xffffffff82000bdc,0xffffffff821822a0);
+  }
+  if ((uint)((int *)param_2)[1] < *(uint *)(*piVar2 + 0x30)) {
+    MyAssertHandler(0xffffffff82191e10,0x352,0,0xffffffff8219261c);
+  }
+  StructuredData_GetFloatAtOffset(piVar2[1],piVar2[2],param_2);
+  return;
 }
 
 
 // 08276FA18  StructuredData_GetShort  (universal/com_structureddatadef.cpp:857)
 
-void StructuredData_GetShort(void)
+void StructuredData_GetShort(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int *piVar2;
+  int iVar3;
+  undefined8 uVar1;
+  
+  piVar2 = (int *)FUN_82a8cfd8();
+  if (piVar2 == (int *)0x0) {
+    MyAssertHandler(0xffffffff82191e10,0x35a,0,0xffffffff82000bdc,0xffffffff82081014);
+  }
+  iVar3 = StructuredData_GetLookupState(piVar2);
+  if (iVar3 != 1) {
+    uVar1 = StructuredData_GetLookupState(piVar2);
+    MyAssertHandler(0xffffffff82191e10,0x35b,0,0xffffffff821922e8,uVar1,1);
+  }
+  iVar3 = StructuredData_GetLookupResultType(piVar2);
+  if (iVar3 != 4) {
+    uVar1 = StructuredData_GetLookupResultType(piVar2);
+    MyAssertHandler(0xffffffff82191e10,0x35c,0,0xffffffff82192738,uVar1,4);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82191e10,0x35d,0,0xffffffff82000bdc,0xffffffff8200a880);
+  }
+  if (*(int *)param_2 == 0) {
+    MyAssertHandler(0xffffffff82191e10,0x35e,0,0xffffffff82000bdc,0xffffffff821822a0);
+  }
+  if ((uint)((int *)param_2)[1] < *(uint *)(*piVar2 + 0x30)) {
+    MyAssertHandler(0xffffffff82191e10,0x35f,0,0xffffffff8219261c);
+  }
+  StructuredData_GetShortAtOffset(piVar2[1],piVar2[2],param_2);
+  return;
 }
 
 
@@ -555,23 +1360,19 @@ StructuredData_SetInt_FlagModified
   
   piVar2 = (int *)FUN_82a8cfcc();
   if (piVar2 == (int *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82191e10,0x376,0,0xffffffff82000bdc,0xffffffff82081014);
   }
   iVar3 = StructuredData_GetLookupState(piVar2);
   if (iVar3 != 1) {
     uVar1 = StructuredData_GetLookupState(piVar2);
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82191e10,0x377,0,0xffffffff821922e8,uVar1,1);
   }
   piVar9 = (int *)param_2;
   if ((param_2 & 0xffffffff) != 0) {
     if (*piVar9 == 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82191e10,0x37b,0,0xffffffff82000bdc,0xffffffff821822a0);
     }
     if ((uint)piVar9[1] < *(uint *)(*piVar2 + 0x30)) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82191e10,0x37c,0,0xffffffff8219261c);
     }
   }
@@ -580,21 +1381,19 @@ StructuredData_SetInt_FlagModified
     cVar4 = '\0';
     if (*(int *)piVar2[1] == 0) {
       if ((param_2 & 0xffffffff) != 0) {
-        if ((ulonglong)(uint)piVar2[2] <= ((ulonglong)(uint)piVar9[1] - 4 & 0xffffffff)) {
-          cVar4 = ModifyByte(*piVar9,param_3,piVar2[2],param_4 & 0xff);
-          cVar5 = ModifyByte(*piVar9);
-          cVar6 = ModifyByte(*piVar9);
-          cVar7 = ModifyByte(*piVar9);
-          return cVar7 == '\0' && (cVar6 == '\0' && (cVar5 == '\0' && cVar4 == '\0'));
+        if (((ulonglong)(uint)piVar9[1] - 4 & 0xffffffff) < (ulonglong)(uint)piVar2[2]) {
+          MyAssertHandler(0xffffffff82191e10,0x388,0,0xffffffff821927d0,(ulonglong)(uint)piVar2[2],
+                          (ulonglong)(uint)piVar9[1] - 4);
         }
-                    /* WARNING: Subroutine does not return */
-        MyAssertHandler(0xffffffff82191e10,0x388,0,0xffffffff821927d0,(ulonglong)(uint)piVar2[2],
-                        (ulonglong)(uint)piVar9[1] - 4);
+        cVar4 = ModifyByte(*piVar9,param_3,piVar2[2],param_4 & 0xff);
+        cVar5 = ModifyByte(*piVar9);
+        cVar6 = ModifyByte(*piVar9);
+        cVar7 = ModifyByte(*piVar9);
+        return cVar7 == '\0' && (cVar6 == '\0' && (cVar5 == '\0' && cVar4 == '\0'));
       }
     }
     else {
       if (*(int *)piVar2[1] != 1) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff82191e10,0x393,0,0xffffffff82000bdc,0xffffffff821927b0);
       }
       if (((int)param_4 < 0) || (0xff < (int)param_4)) {
@@ -602,7 +1401,6 @@ StructuredData_SetInt_FlagModified
       }
       if ((param_2 & 0xffffffff) != 0) {
         if (((ulonglong)(uint)piVar9[1] - 1 & 0xffffffff) < (ulonglong)(uint)piVar2[2]) {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff82191e10,0x39a,0,0xffffffff82192784,(ulonglong)(uint)piVar2[2],
                           (ulonglong)(uint)piVar9[1] - 1);
         }
@@ -620,11 +1418,68 @@ StructuredData_SetInt_FlagModified
 
 // 08276FE40  StructuredData_SetBool_FlagModified  (universal/com_structureddatadef.cpp:932)
 
-void StructuredData_SetBool_FlagModified(void)
+undefined8
+StructuredData_SetBool_FlagModified
+          (undefined8 param_1,ulonglong param_2,ulonglong param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  uint uVar1;
+  int *piVar3;
+  int iVar4;
+  undefined8 uVar2;
+  int *piVar5;
+  uint uVar6;
+  
+  piVar3 = (int *)FUN_82a8cfd0();
+  if (piVar3 == (int *)0x0) {
+    MyAssertHandler(0xffffffff82191e10,0x3a9,0,0xffffffff82000bdc,0xffffffff82081014);
+  }
+  iVar4 = StructuredData_GetLookupState(piVar3);
+  if (iVar4 != 1) {
+    uVar2 = StructuredData_GetLookupState(piVar3);
+    MyAssertHandler(0xffffffff82191e10,0x3aa,0,0xffffffff821922e8,uVar2,1);
+  }
+  piVar5 = (int *)param_2;
+  if ((param_2 & 0xffffffff) != 0) {
+    if (*piVar5 == 0) {
+      MyAssertHandler(0xffffffff82191e10,0x3ae,0,0xffffffff82000bdc,0xffffffff821822a0);
+    }
+    if ((uint)piVar5[1] < *(uint *)(*piVar3 + 0x30)) {
+      MyAssertHandler(0xffffffff82191e10,0x3af,0,0xffffffff8219261c);
+    }
+  }
+  iVar4 = StructuredData_GetLookupResultType(piVar3);
+  if (iVar4 == 1) {
+    if ((param_2 & 0xffffffff) != 0) {
+      uVar6 = piVar3[2];
+      uVar1 = uVar6 >> 3;
+      if (piVar5[1] - 1U < uVar1) {
+        MyAssertHandler(0xffffffff82191e10,0x3bc,0,0xffffffff821923b0,uVar1,piVar5[1] + -1);
+      }
+      iVar4 = *piVar5;
+      uVar6 = 1 << (uVar6 & 7);
+      if ((param_4 & 0xff) == 0) {
+        uVar6 = ~uVar6 & 0xff & (uint)*(byte *)(iVar4 + uVar1);
+      }
+      else {
+        uVar6 = (uint)*(byte *)(iVar4 + uVar1) | uVar6 & 0xff;
+      }
+      if (*(byte *)(iVar4 + uVar1) != uVar6) {
+        *(char *)(iVar4 + uVar1) = (char)uVar6;
+        if ((param_3 & 0xffffffff) != 0) {
+          iVar4 = (int)uVar1 >> 3;
+          *(byte *)(iVar4 + (int)param_3) =
+               (byte)(1 << (uVar1 + iVar4 * -8 & 0x3f)) | *(byte *)(iVar4 + (int)param_3);
+        }
+        return 0;
+      }
+    }
+    uVar2 = 1;
+  }
+  else {
+    uVar2 = 2;
+  }
+  return uVar2;
 }
 
 
@@ -634,157 +1489,323 @@ bool StructuredData_SetString_FlagModified
                (undefined8 param_1,ulonglong param_2,ulonglong param_3,longlong param_4)
 
 {
-  bool bVar1;
-  byte bVar2;
-  ulonglong uVar3;
-  int *piVar5;
-  int iVar6;
-  undefined8 uVar4;
-  char cVar7;
+  ushort uVar1;
+  bool bVar2;
+  byte bVar3;
+  ulonglong uVar4;
+  int *piVar6;
+  int iVar7;
+  undefined8 uVar5;
   char cVar8;
-  int *piVar9;
-  int iVar10;
+  char cVar9;
+  int *piVar10;
   int iVar11;
-  char *pcVar13;
-  longlong lVar12;
-  uint uVar14;
-  uint *puVar16;
-  ulonglong uVar15;
+  int iVar12;
+  char *pcVar14;
+  longlong lVar13;
+  uint uVar15;
+  uint *puVar17;
+  ulonglong uVar16;
   uint local_50 [20];
   
-  piVar5 = (int *)FUN_82a8cfc8();
-  if (piVar5 == (int *)0x0) {
-                    /* WARNING: Subroutine does not return */
+  piVar6 = (int *)FUN_82a8cfc8();
+  if (piVar6 == (int *)0x0) {
     MyAssertHandler(0xffffffff82191e10,0x3ca,0,0xffffffff82000bdc,0xffffffff82081014);
   }
-  iVar6 = StructuredData_GetLookupState(piVar5);
-  if (iVar6 != 1) {
-    uVar4 = StructuredData_GetLookupState(piVar5);
-                    /* WARNING: Subroutine does not return */
-    MyAssertHandler(0xffffffff82191e10,0x3cb,0,0xffffffff821922e8,uVar4,1);
+  iVar7 = StructuredData_GetLookupState(piVar6);
+  if (iVar7 != 1) {
+    uVar5 = StructuredData_GetLookupState(piVar6);
+    MyAssertHandler(0xffffffff82191e10,0x3cb,0,0xffffffff821922e8,uVar5,1);
   }
-  piVar9 = (int *)param_2;
+  piVar10 = (int *)param_2;
   if ((param_2 & 0xffffffff) != 0) {
-    if (*piVar9 == 0) {
-                    /* WARNING: Subroutine does not return */
+    if (*piVar10 == 0) {
       MyAssertHandler(0xffffffff82191e10,0x3cf,0,0xffffffff82000bdc,0xffffffff821822a0);
     }
-    if ((uint)piVar9[1] < *(uint *)(*piVar5 + 0x30)) {
-                    /* WARNING: Subroutine does not return */
+    if ((uint)piVar10[1] < *(uint *)(*piVar6 + 0x30)) {
       MyAssertHandler(0xffffffff82191e10,0x3d0,0,0xffffffff8219261c);
     }
   }
-  iVar6 = StructuredData_GetLookupResultType(piVar5);
-  if (iVar6 != 2) {
-    return (bool)2;
-  }
-  bVar1 = false;
-  iVar6 = *(int *)piVar5[1];
-  if (iVar6 == 4) {
-    if (*(uint *)(*piVar5 + 8) <= (uint)((int *)piVar5[1])[1]) {
-                    /* WARNING: Subroutine does not return */
-      MyAssertHandler(0xffffffff82191e10,0x3de,0,0xffffffff82192f48);
-    }
-    puVar16 = (uint *)(*(int *)(piVar5[1] + 4) * 0xc + *(int *)(*piVar5 + 0xc));
-    uVar4 = SL_GetString(param_4,0);
-    cVar7 = LookupEnumEntryFromString(puVar16,uVar4,local_50);
-    SL_RemoveRefToString(uVar4);
-    if (cVar7 == '\0') {
-      return (bool)5;
-    }
-    if ((param_2 & 0xffffffff) != 0) {
-      if (*puVar16 <= local_50[0]) {
-                    /* WARNING: Subroutine does not return */
-        MyAssertHandler(0xffffffff82191e10,1000,0,0xffffffff82192050,local_50[0]);
+  iVar7 = StructuredData_GetLookupResultType(piVar6);
+  if (iVar7 == 2) {
+    bVar2 = false;
+    iVar7 = *(int *)piVar6[1];
+    if (iVar7 == 4) {
+      if (*(uint *)(*piVar6 + 8) <= (uint)((int *)piVar6[1])[1]) {
+        MyAssertHandler(0xffffffff82191e10,0x3de,0,0xffffffff82192f48);
       }
-      if ((ulonglong)(uint)piVar5[2] <= ((ulonglong)(uint)piVar9[1] - 2 & 0xffffffff)) {
-        cVar7 = ModifyByte(*piVar9,param_3,piVar5[2],
-                           *(ushort *)(local_50[0] * 4 + puVar16[2] + 2) & 0xff);
-        cVar8 = ModifyByte(*piVar9);
-        return cVar8 == '\0' && cVar7 == '\0';
+      puVar17 = (uint *)(*(int *)(piVar6[1] + 4) * 0xc + *(int *)(*piVar6 + 0xc));
+      uVar5 = SL_GetString(param_4,0);
+      cVar8 = LookupEnumEntryFromString(puVar17,uVar5,local_50);
+      SL_RemoveRefToString(uVar5);
+      if (cVar8 == '\0') {
+        return (bool)5;
       }
-                    /* WARNING: Subroutine does not return */
-      MyAssertHandler(0xffffffff82191e10,0x3eb,0,0xffffffff82192f00,(ulonglong)(uint)piVar5[2],
-                      (ulonglong)(uint)piVar9[1] - 2);
-    }
-  }
-  else {
-    lVar12 = param_4;
-    if (iVar6 != 3) {
-                    /* WARNING: Subroutine does not return */
-      MyAssertHandler(0xffffffff82191e10,0x3f7,0,0xffffffff82000bdc,0xffffffff82192edc);
-    }
-    do {
-      pcVar13 = (char *)lVar12;
-      lVar12 = lVar12 + 1;
-    } while (*pcVar13 != '\0');
-    uVar15 = ((lVar12 - param_4) - 1U & 0xffffffff) + 1;
-    iVar6 = (int)uVar15;
-    if (*(char *)(iVar6 + (int)param_4 + -1) != '\0') {
-                    /* WARNING: Subroutine does not return */
-      MyAssertHandler(0xffffffff82191e10,0x3fa,0,0xffffffff82000bdc,0xffffffff82192ebc);
-    }
-    if ((ulonglong)*(uint *)(piVar5[1] + 4) < (uVar15 & 0xffffffff)) {
-      return (bool)4;
-    }
-    if ((param_2 & 0xffffffff) != 0) {
-      if (((ulonglong)(uint)piVar9[1] - (ulonglong)*(uint *)(piVar5[1] + 4) & 0xffffffff) <
-          (ulonglong)(uint)piVar5[2]) {
-                    /* WARNING: Subroutine does not return */
-        MyAssertHandler(0xffffffff82191e10,0x407,0,0xffffffff82192e70);
-      }
-      iVar10 = 0;
-      bVar1 = false;
-      uVar3 = uVar15 & 0xffffffff;
-      while (uVar3 != 0) {
-        uVar14 = iVar10 + piVar5[2];
-        cVar7 = *(char *)(iVar10 + (int)param_4);
-        if (*(char *)(*piVar9 + uVar14) == cVar7) {
-          bVar2 = 0;
+      if ((param_2 & 0xffffffff) != 0) {
+        if (*puVar17 <= local_50[0]) {
+          MyAssertHandler(0xffffffff82191e10,1000,0,0xffffffff82192050,local_50[0]);
         }
-        else {
-          *(char *)(*piVar9 + uVar14) = cVar7;
-          if ((param_3 & 0xffffffff) != 0) {
-            iVar11 = ((int)uVar14 >> 3) + (uint)((int)uVar14 < 0 && (uVar14 & 7) != 0);
-            *(byte *)(iVar11 + (int)param_3) =
-                 (byte)(1 << (uVar14 + (((int)uVar14 >> 3) +
-                                       (uint)((int)uVar14 < 0 && (uVar14 & 7) != 0)) * -8 & 0x3f)) |
-                 *(byte *)(iVar11 + (int)param_3);
+        uVar1 = *(ushort *)(local_50[0] * 4 + puVar17[2] + 2);
+        if (((ulonglong)(uint)piVar10[1] - 2 & 0xffffffff) < (ulonglong)(uint)piVar6[2]) {
+          MyAssertHandler(0xffffffff82191e10,0x3eb,0,0xffffffff82192f00,(ulonglong)(uint)piVar6[2],
+                          (ulonglong)(uint)piVar10[1] - 2);
+        }
+        cVar8 = ModifyByte(*piVar10,param_3,piVar6[2],uVar1 & 0xff);
+        cVar9 = ModifyByte(*piVar10);
+        return cVar9 == '\0' && cVar8 == '\0';
+      }
+    }
+    else {
+      lVar13 = param_4;
+      if (iVar7 != 3) {
+        MyAssertHandler(0xffffffff82191e10,0x3f7,0,0xffffffff82000bdc,0xffffffff82192edc);
+      }
+      do {
+        pcVar14 = (char *)lVar13;
+        lVar13 = lVar13 + 1;
+      } while (*pcVar14 != '\0');
+      uVar16 = ((lVar13 - param_4) - 1U & 0xffffffff) + 1;
+      iVar7 = (int)uVar16;
+      if (*(char *)(iVar7 + (int)param_4 + -1) != '\0') {
+        MyAssertHandler(0xffffffff82191e10,0x3fa,0,0xffffffff82000bdc,0xffffffff82192ebc);
+      }
+      if ((ulonglong)*(uint *)(piVar6[1] + 4) < (uVar16 & 0xffffffff)) {
+        return (bool)4;
+      }
+      if ((param_2 & 0xffffffff) != 0) {
+        if (((ulonglong)(uint)piVar10[1] - (ulonglong)*(uint *)(piVar6[1] + 4) & 0xffffffff) <
+            (ulonglong)(uint)piVar6[2]) {
+          MyAssertHandler(0xffffffff82191e10,0x407,0,0xffffffff82192e70);
+        }
+        iVar11 = 0;
+        bVar2 = false;
+        uVar4 = uVar16 & 0xffffffff;
+        while (uVar4 != 0) {
+          uVar15 = iVar11 + piVar6[2];
+          cVar8 = *(char *)(iVar11 + (int)param_4);
+          if (*(char *)(*piVar10 + uVar15) == cVar8) {
+            bVar3 = 0;
           }
-          bVar2 = 1;
+          else {
+            *(char *)(*piVar10 + uVar15) = cVar8;
+            if ((param_3 & 0xffffffff) != 0) {
+              iVar12 = ((int)uVar15 >> 3) + (uint)((int)uVar15 < 0 && (uVar15 & 7) != 0);
+              *(byte *)(iVar12 + (int)param_3) =
+                   (byte)(1 << (uVar15 + (((int)uVar15 >> 3) +
+                                         (uint)((int)uVar15 < 0 && (uVar15 & 7) != 0)) * -8 & 0x3f))
+                   | *(byte *)(iVar12 + (int)param_3);
+            }
+            bVar3 = 1;
+          }
+          iVar11 = iVar11 + 1;
+          bVar2 = (bool)(bVar3 | bVar2);
+          uVar16 = uVar16 - 1;
+          uVar4 = uVar16;
         }
-        iVar10 = iVar10 + 1;
-        bVar1 = (bool)(bVar2 | bVar1);
-        uVar15 = uVar15 - 1;
-        uVar3 = uVar15;
-      }
-      if (*(char *)(*piVar9 + iVar6 + piVar5[2] + -1) != '\0') {
-                    /* WARNING: Subroutine does not return */
-        MyAssertHandler(0xffffffff82191e10,0x410,0,0xffffffff82000bdc,0xffffffff82192e3c);
+        if (*(char *)(*piVar10 + iVar7 + piVar6[2] + -1) != '\0') {
+          MyAssertHandler(0xffffffff82191e10,0x410,0,0xffffffff82000bdc,0xffffffff82192e3c);
+        }
       }
     }
+    return !bVar2;
   }
-  return !bVar1;
+  return (bool)2;
 }
 
 
 // 082770038  StructuredData_SetFloat_FlagModified  (universal/com_structureddatadef.cpp:1049)
 
-void StructuredData_SetFloat_FlagModified(void)
+undefined1
+StructuredData_SetFloat_FlagModified(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  float fVar1;
+  int *piVar2;
+  bool bVar3;
+  byte bVar4;
+  byte bVar5;
+  byte bVar6;
+  byte bVar7;
+  int iVar9;
+  int iVar10;
+  undefined8 uVar8;
+  undefined1 uVar11;
+  int iVar12;
+  uint uVar13;
+  double extraout_f1;
+  
+  iVar9 = FUN_82a8cfd4();
+  fVar1 = (float)extraout_f1;
+  if (iVar9 == 0) {
+    MyAssertHandler(0xffffffff82191e10,0x41d,0,0xffffffff82000bdc,0xffffffff82081014);
+  }
+  iVar10 = StructuredData_GetLookupState(iVar9);
+  if (iVar10 != 1) {
+    uVar8 = StructuredData_GetLookupState(iVar9);
+    MyAssertHandler(0xffffffff82191e10,0x41e,0,0xffffffff821922e8,uVar8,1);
+  }
+  if (**(int **)(iVar9 + 4) != 8) {
+    MyAssertHandler(0xffffffff82191e10,0x41f,0,0xffffffff82000bdc,0xffffffff82192844);
+  }
+  iVar10 = StructuredData_GetLookupResultType(iVar9);
+  if (iVar10 == 3) {
+    bVar3 = false;
+    if ((param_2 & 0xffffffff) != 0) {
+      piVar2 = (int *)param_2;
+      if (((ulonglong)(uint)piVar2[1] - 4 & 0xffffffff) < (ulonglong)*(uint *)(iVar9 + 8)) {
+        MyAssertHandler(0xffffffff82191e10,0x427,0,0xffffffff82192808,
+                        (ulonglong)*(uint *)(iVar9 + 8),(ulonglong)(uint)piVar2[1] - 4);
+      }
+      uVar13 = *(uint *)(iVar9 + 8);
+      iVar10 = (int)param_3;
+      if ((uint)*(byte *)(*piVar2 + uVar13) == ((uint)fVar1 & 0xff)) {
+        bVar4 = 0;
+      }
+      else {
+        *(char *)(*piVar2 + uVar13) = SUB41(fVar1,0);
+        if ((param_3 & 0xffffffff) != 0) {
+          iVar12 = ((int)uVar13 >> 3) + (uint)((int)uVar13 < 0 && (uVar13 & 7) != 0);
+          *(byte *)(iVar12 + iVar10) =
+               (byte)(1 << (uVar13 + (((int)uVar13 >> 3) +
+                                     (uint)((int)uVar13 < 0 && (uVar13 & 7) != 0)) * -8 & 0x3f)) |
+               *(byte *)(iVar12 + iVar10);
+        }
+        bVar4 = 1;
+      }
+      uVar13 = *(int *)(iVar9 + 8) + 1;
+      if ((uint)*(byte *)(*piVar2 + uVar13) == ((int)fVar1 >> 8 & 0xffU)) {
+        bVar5 = 0;
+      }
+      else {
+        *(char *)(*piVar2 + uVar13) = (char)((uint)fVar1 >> 8);
+        if ((param_3 & 0xffffffff) != 0) {
+          iVar12 = ((int)uVar13 >> 3) + (uint)((int)uVar13 < 0 && (uVar13 & 7) != 0);
+          *(byte *)(iVar12 + iVar10) =
+               (byte)(1 << (uVar13 + (((int)uVar13 >> 3) +
+                                     (uint)((int)uVar13 < 0 && (uVar13 & 7) != 0)) * -8 & 0x3f)) |
+               *(byte *)(iVar12 + iVar10);
+        }
+        bVar5 = 1;
+      }
+      uVar13 = *(int *)(iVar9 + 8) + 2;
+      if ((uint)*(byte *)(*piVar2 + uVar13) == ((int)fVar1 >> 0x10 & 0xffU)) {
+        bVar6 = 0;
+      }
+      else {
+        *(char *)(*piVar2 + uVar13) = (char)((uint)fVar1 >> 0x10);
+        if ((param_3 & 0xffffffff) != 0) {
+          iVar12 = ((int)uVar13 >> 3) + (uint)((int)uVar13 < 0 && (uVar13 & 7) != 0);
+          *(byte *)(iVar12 + iVar10) =
+               (byte)(1 << (uVar13 + (((int)uVar13 >> 3) +
+                                     (uint)((int)uVar13 < 0 && (uVar13 & 7) != 0)) * -8 & 0x3f)) |
+               *(byte *)(iVar12 + iVar10);
+        }
+        bVar6 = 1;
+      }
+      uVar13 = *(int *)(iVar9 + 8) + 3;
+      if ((uint)*(byte *)(*piVar2 + uVar13) == ((int)fVar1 >> 0x18 & 0xffU)) {
+        bVar7 = 0;
+      }
+      else {
+        *(char *)(*piVar2 + uVar13) = (char)((uint)fVar1 >> 0x18);
+        if ((param_3 & 0xffffffff) != 0) {
+          iVar9 = ((int)uVar13 >> 3) + (uint)((int)uVar13 < 0 && (uVar13 & 7) != 0);
+          *(byte *)(iVar9 + iVar10) =
+               (byte)(1 << (uVar13 + (((int)uVar13 >> 3) +
+                                     (uint)((int)uVar13 < 0 && (uVar13 & 7) != 0)) * -8 & 0x3f)) |
+               *(byte *)(iVar9 + iVar10);
+        }
+        bVar7 = 1;
+      }
+      bVar3 = (bool)(bVar7 | bVar6 | bVar5 | bVar4);
+    }
+    uVar11 = !bVar3;
+  }
+  else {
+    uVar11 = 2;
+  }
+  return uVar11;
 }
 
 
 // 082770300  StructuredData_SetShort_FlagModified  (universal/com_structureddatadef.cpp:1080)
 
-void StructuredData_SetShort_FlagModified(void)
+undefined1
+StructuredData_SetShort_FlagModified
+          (undefined8 param_1,ulonglong param_2,ulonglong param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  int *piVar1;
+  bool bVar2;
+  byte bVar3;
+  byte bVar4;
+  int iVar6;
+  int iVar7;
+  undefined8 uVar5;
+  undefined1 uVar8;
+  int iVar9;
+  uint uVar10;
+  
+  iVar6 = FUN_82a8cfd0();
+  if (iVar6 == 0) {
+    MyAssertHandler(0xffffffff82191e10,0x43b,0,0xffffffff82000bdc,0xffffffff82081014);
+  }
+  iVar7 = StructuredData_GetLookupState(iVar6);
+  if (iVar7 != 1) {
+    uVar5 = StructuredData_GetLookupState(iVar6);
+    MyAssertHandler(0xffffffff82191e10,0x43c,0,0xffffffff821922e8,uVar5,1);
+  }
+  if (**(int **)(iVar6 + 4) != 9) {
+    MyAssertHandler(0xffffffff82191e10,0x43d,0,0xffffffff82000bdc,0xffffffff821928a4);
+  }
+  iVar7 = StructuredData_GetLookupResultType(iVar6);
+  if (iVar7 == 4) {
+    bVar2 = false;
+    if ((param_2 & 0xffffffff) != 0) {
+      piVar1 = (int *)param_2;
+      if (((ulonglong)(uint)piVar1[1] - 2 & 0xffffffff) < (ulonglong)*(uint *)(iVar6 + 8)) {
+        MyAssertHandler(0xffffffff82191e10,0x445,0,0xffffffff82192868,
+                        (ulonglong)*(uint *)(iVar6 + 8),(ulonglong)(uint)piVar1[1] - 2);
+      }
+      uVar10 = *(uint *)(iVar6 + 8);
+      iVar7 = (int)param_3;
+      if ((ulonglong)*(byte *)(*piVar1 + uVar10) == (param_4 & 0xff)) {
+        bVar3 = 0;
+      }
+      else {
+        *(char *)(*piVar1 + uVar10) = (char)param_4;
+        if ((param_3 & 0xffffffff) != 0) {
+          iVar9 = ((int)uVar10 >> 3) + (uint)((int)uVar10 < 0 && (uVar10 & 7) != 0);
+          *(byte *)(iVar9 + iVar7) =
+               (byte)(1 << (uVar10 + (((int)uVar10 >> 3) +
+                                     (uint)((int)uVar10 < 0 && (uVar10 & 7) != 0)) * -8 & 0x3f)) |
+               *(byte *)(iVar9 + iVar7);
+        }
+        bVar3 = 1;
+      }
+      uVar10 = *(int *)(iVar6 + 8) + 1;
+      if ((ushort)*(byte *)(*piVar1 + uVar10) == ((short)param_4 >> 8 & 0xffU)) {
+        bVar4 = 0;
+      }
+      else {
+        *(char *)(*piVar1 + uVar10) = (char)(param_4 >> 8);
+        if ((param_3 & 0xffffffff) != 0) {
+          iVar6 = ((int)uVar10 >> 3) + (uint)((int)uVar10 < 0 && (uVar10 & 7) != 0);
+          *(byte *)(iVar6 + iVar7) =
+               (byte)(1 << (uVar10 + (((int)uVar10 >> 3) +
+                                     (uint)((int)uVar10 < 0 && (uVar10 & 7) != 0)) * -8 & 0x3f)) |
+               *(byte *)(iVar6 + iVar7);
+        }
+        bVar4 = 1;
+      }
+      bVar2 = (bool)(bVar4 | bVar3);
+    }
+    uVar8 = !bVar2;
+  }
+  else {
+    uVar8 = 2;
+  }
+  return uVar8;
 }
 
 
@@ -808,6 +1829,26 @@ void StructuredData_SetBool(undefined8 param_1,undefined8 param_2,undefined8 par
 }
 
 
+// 082771FF8  StructuredData_SetString  (universal/com_structureddatadef.cpp:1117)
+
+void StructuredData_SetString(undefined8 param_1,undefined8 param_2,undefined8 param_3)
+
+{
+  StructuredData_SetString_FlagModified(param_1,param_2,0,param_3);
+  return;
+}
+
+
+// 082770510  StructuredData_SetFloat  (universal/com_structureddatadef.cpp:1123)
+
+void StructuredData_SetFloat(undefined8 param_1,undefined8 param_2)
+
+{
+  StructuredData_SetFloat_FlagModified(param_1,param_2,0);
+  return;
+}
+
+
 // 082770518  StructuredData_SetShort  (universal/com_structureddatadef.cpp:1129)
 
 void StructuredData_SetShort(undefined8 param_1,undefined8 param_2,undefined8 param_3)
@@ -820,21 +1861,80 @@ void StructuredData_SetShort(undefined8 param_1,undefined8 param_2,undefined8 pa
 
 // 082770528  StructuredData_GetLookupDataSize  (universal/com_structureddatadef.cpp:1135)
 
-void StructuredData_GetLookupDataSize(void)
+ulonglong StructuredData_GetLookupDataSize(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  uint uVar1;
+  int *piVar4;
+  ulonglong uVar2;
+  longlong lVar3;
+  
+  piVar4 = (int *)FUN_82a8cfd8();
+  if (piVar4 == (int *)0x0) {
+    MyAssertHandler(0xffffffff82191e10,0x472,0,0xffffffff82000bdc,0xffffffff82081014);
+  }
+  uVar2 = StructuredData_GetTypeSize(*piVar4,piVar4[1]);
+  if ((uVar2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82191e10,0x474,0,0xffffffff82000bdc,0xffffffff82192930);
+  }
+  uVar1 = *(uint *)(*piVar4 + 0x30);
+  lVar3 = StructuredData_GetByteOffset(piVar4[2],piVar4[1]);
+  if ((ulonglong)uVar1 < (lVar3 + uVar2 & 0xffffffff)) {
+    lVar3 = StructuredData_GetByteOffset(piVar4[2],piVar4[1]);
+    MyAssertHandler(0xffffffff82191e10,0x475,0,0xffffffff821928c8,lVar3 + uVar2,(ulonglong)uVar1);
+  }
+  return uVar2;
 }
 
 
 // 0827705F8  StructuredData_ClearStructOrArray  (universal/com_structureddatadef.cpp:1148)
 
-void StructuredData_ClearStructOrArray(void)
+void StructuredData_ClearStructOrArray(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  int *piVar2;
+  int iVar3;
+  undefined8 uVar1;
+  int *piVar4;
+  int iVar5;
+  uint uVar6;
+  
+  piVar2 = (int *)FUN_82a8cfd4();
+  if (piVar2 == (int *)0x0) {
+    MyAssertHandler(0xffffffff82191e10,0x481,0,0xffffffff82000bdc,0xffffffff82081014);
+  }
+  iVar3 = StructuredData_GetLookupState(piVar2);
+  if (iVar3 == 1) {
+    uVar1 = StructuredData_GetLookupState(piVar2);
+    MyAssertHandler(0xffffffff82191e10,0x482,0,0xffffffff82192940,uVar1,1);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82191e10,0x483,0,0xffffffff82000bdc,0xffffffff8200a880);
+  }
+  piVar4 = (int *)param_2;
+  if (*piVar4 == 0) {
+    MyAssertHandler(0xffffffff82191e10,0x484,0,0xffffffff82000bdc,0xffffffff821822a0);
+  }
+  if ((uint)piVar4[1] < *(uint *)(*piVar2 + 0x30)) {
+    MyAssertHandler(0xffffffff82191e10,0x485,0,0xffffffff8219261c);
+  }
+  iVar3 = StructuredData_GetLookupDataSize(piVar2);
+  uVar6 = piVar2[2];
+  if ((int)uVar6 < (int)(uVar6 + iVar3)) {
+    iVar3 = (uVar6 + iVar3) - uVar6;
+    do {
+      if ((*(char *)(*piVar4 + uVar6) != '\0') &&
+         (*(undefined1 *)(*piVar4 + uVar6) = 0, (param_3 & 0xffffffff) != 0)) {
+        iVar5 = ((int)uVar6 >> 3) + (uint)((int)uVar6 < 0 && (uVar6 & 7) != 0);
+        *(byte *)(iVar5 + (int)param_3) =
+             (byte)(1 << (uVar6 + (((int)uVar6 >> 3) + (uint)((int)uVar6 < 0 && (uVar6 & 7) != 0)) *
+                                  -8 & 0x3f)) | *(byte *)(iVar5 + (int)param_3);
+      }
+      uVar6 = uVar6 + 1;
+      iVar3 = iVar3 + -1;
+    } while (iVar3 != 0);
+  }
+  return;
 }
 
 
@@ -856,26 +1956,21 @@ StructuredData_AnyBoolTrueInArray_r
   
   iVar3 = FUN_82a8cfc8();
   if (iVar3 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82191e10,0x498,0,0xffffffff82000bdc,0xffffffff820063f8);
   }
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82191e10,0x499,0,0xffffffff82000bdc,0xffffffff820088ac);
   }
   if ((param_4 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82191e10,0x49a,0,0xffffffff82000bdc,0xffffffff8200a880);
   }
   if (*(int *)param_4 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82191e10,0x49b,0,0xffffffff82000bdc,0xffffffff821822a0);
   }
   piVar5 = (int *)param_2;
   iVar6 = *piVar5;
   if (iVar6 == 6) {
     if (*(uint *)(iVar3 + 0x18) <= (uint)piVar5[1]) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82191e10,0x49f,0,0xffffffff82192a48);
     }
     piVar5 = (int *)(piVar5[1] * 0x10 + *(int *)(iVar3 + 0x1c));
@@ -898,19 +1993,16 @@ StructuredData_AnyBoolTrueInArray_r
   else {
     if (iVar6 != 7) {
       if (iVar6 != 2) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff82191e10,0x4c0,0,0xffffffff82192984,iVar6,2);
       }
       uVar2 = StructuredData_GetBoolAtOffset(param_2,param_3,param_4);
       return uVar2;
     }
     if (*(uint *)(iVar3 + 0x20) <= (uint)piVar5[1]) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82191e10,0x4ae,0,0xffffffff821929f8);
     }
     piVar7 = (int *)(piVar5[1] * 0x10 + *(int *)(iVar3 + 0x24));
     if (*(uint *)(iVar3 + 8) <= *(uint *)(piVar5[1] * 0x10 + *(int *)(iVar3 + 0x24))) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82191e10,0x4b1,0,0xffffffff821929a8);
     }
     iVar6 = *piVar7;
@@ -949,52 +2041,44 @@ bool StructuredData_AnyBoolTrueInArray(undefined8 param_1,ulonglong param_2,ulon
   
   piVar2 = (int *)FUN_82a8cfcc();
   if (piVar2 == (int *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82191e10,0x4cc,0,0xffffffff82000bdc,0xffffffff82081014);
   }
   iVar3 = StructuredData_GetLookupState(piVar2);
   if (iVar3 == 2) {
     uVar1 = StructuredData_GetLookupState(piVar2);
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82191e10,0x4cd,0,0xffffffff82192b58,uVar1,2);
   }
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82191e10,0x4ce,0,0xffffffff82000bdc,0xffffffff8200a880);
   }
-  if (*(int *)param_2 != 0) {
-    if ((uint)((int *)param_2)[1] < *(uint *)(*piVar2 + 0x30)) {
-                    /* WARNING: Subroutine does not return */
-      MyAssertHandler(0xffffffff82191e10,0x4d0,0,0xffffffff8219261c);
-    }
-    if ((param_3 & 0xffffffff) != 0) {
-      piVar5 = (int *)piVar2[1];
-      while( true ) {
-        for (; iVar3 = *piVar5, iVar3 == 6;
-            piVar5 = (int *)(piVar5[1] * 0x10 + *(int *)(*piVar2 + 0x1c) + 4)) {
-          if (*(uint *)(*piVar2 + 0x18) <= (uint)piVar5[1]) {
-                    /* WARNING: Subroutine does not return */
-            MyAssertHandler(0xffffffff82191e10,0x4d9,0,0xffffffff82192aa0);
-          }
-        }
-        if (iVar3 != 7) {
-          if (iVar3 == 2) {
-            uVar4 = StructuredData_AnyBoolTrueInArray_r(*piVar2,piVar2[1],piVar2[2],param_2);
-            *(undefined1 *)param_3 = uVar4;
-          }
-          return iVar3 == 2;
-        }
-        if (*(uint *)(*piVar2 + 0x20) <= (uint)piVar5[1]) break;
-        piVar5 = (int *)(piVar5[1] * 0x10 + *(int *)(*piVar2 + 0x24) + 4);
-      }
-                    /* WARNING: Subroutine does not return */
-      MyAssertHandler(0xffffffff82191e10,0x4df,0,0xffffffff82192b00);
-    }
-                    /* WARNING: Subroutine does not return */
+  if (*(int *)param_2 == 0) {
+    MyAssertHandler(0xffffffff82191e10,0x4cf,0,0xffffffff82000bdc,0xffffffff821822a0);
+  }
+  if ((uint)((int *)param_2)[1] < *(uint *)(*piVar2 + 0x30)) {
+    MyAssertHandler(0xffffffff82191e10,0x4d0,0,0xffffffff8219261c);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
     MyAssertHandler(0xffffffff82191e10,0x4d1,0,0xffffffff82000bdc,0xffffffff8201af24);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff82191e10,0x4cf,0,0xffffffff82000bdc,0xffffffff821822a0);
+  piVar5 = (int *)piVar2[1];
+  while( true ) {
+    for (; iVar3 = *piVar5, iVar3 == 6;
+        piVar5 = (int *)(piVar5[1] * 0x10 + *(int *)(*piVar2 + 0x1c) + 4)) {
+      if (*(uint *)(*piVar2 + 0x18) <= (uint)piVar5[1]) {
+        MyAssertHandler(0xffffffff82191e10,0x4d9,0,0xffffffff82192aa0);
+      }
+    }
+    if (iVar3 != 7) break;
+    if (*(uint *)(*piVar2 + 0x20) <= (uint)piVar5[1]) {
+      MyAssertHandler(0xffffffff82191e10,0x4df,0,0xffffffff82192b00);
+    }
+    piVar5 = (int *)(piVar5[1] * 0x10 + *(int *)(*piVar2 + 0x24) + 4);
+  }
+  if (iVar3 == 2) {
+    uVar4 = StructuredData_AnyBoolTrueInArray_r(*piVar2,piVar2[1],piVar2[2],param_2);
+    *(undefined1 *)param_3 = uVar4;
+  }
+  return iVar3 == 2;
 }
 
 
@@ -1029,7 +2113,6 @@ void StructuredData_TranslateDefinition_r
   
   lVar5 = FUN_82a8cfc0();
   if (*(int *)((int)param_5 + 4) != *(int *)((int)param_6 + 4)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82191e10,0x506,0,0xffffffff82193214);
   }
   iVar8 = StructuredData_GetLookupState(param_3);
@@ -1037,7 +2120,6 @@ void StructuredData_TranslateDefinition_r
     uVar6 = StructuredData_GetLookupState(param_4);
     iVar9 = (int)uVar6;
     if (iVar9 == 2) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82191e10,0x51d,0,0xffffffff82000bdc,0xffffffff821931f4);
     }
     if (iVar8 == iVar9) {
@@ -1067,7 +2149,6 @@ void StructuredData_TranslateDefinition_r
           }
           else {
             if (iVar9 != 4) {
-                    /* WARNING: Subroutine does not return */
               MyAssertHandler(0xffffffff82191e10,0x564,0,0xffffffff821931c0,uVar7,4);
             }
             uVar6 = StructuredData_GetShort(param_3,param_5);
@@ -1077,7 +2158,6 @@ void StructuredData_TranslateDefinition_r
       }
       else {
         if (iVar9 != 0) {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff82191e10,0x57a,0,0xffffffff82193190,uVar6,0);
         }
         piVar3 = (int *)param_3;
@@ -1087,7 +2167,6 @@ void StructuredData_TranslateDefinition_r
         if (iVar8 == *(int *)piVar3[1]) {
           if (iVar8 == 5) {
             if (*(uint *)(*piVar4 + 0x10) <= (uint)piVar2[1]) {
-                    /* WARNING: Subroutine does not return */
               MyAssertHandler(0xffffffff82191e10,0x58e,0,0xffffffff82192fa0);
             }
             uVar10 = 0;
@@ -1116,14 +2195,14 @@ void StructuredData_TranslateDefinition_r
           }
           else if (iVar8 == 6) {
             if (*(uint *)(*piVar4 + 0x18) <= (uint)piVar2[1]) {
-                    /* WARNING: Subroutine does not return */
               MyAssertHandler(0xffffffff82191e10,0x5a3,0,0xffffffff82193068);
             }
+            iVar8 = *(int *)(piVar4[1] + 4);
+            iVar9 = *(int *)(*piVar4 + 0x1c);
             if (*(uint *)(*piVar3 + 0x18) <= *(uint *)(piVar3[1] + 4)) {
-                    /* WARNING: Subroutine does not return */
               MyAssertHandler(0xffffffff82191e10,0x5a6,0,0xffffffff82193000);
             }
-            uVar10 = *(uint *)(*(int *)(piVar4[1] + 4) * 0x10 + *(int *)(*piVar4 + 0x1c));
+            uVar10 = *(uint *)(iVar8 * 0x10 + iVar9);
             uVar11 = *(uint *)(*(int *)(piVar3[1] + 4) * 0x10 + *(int *)(*piVar3 + 0x1c));
             if ((int)uVar10 < (int)uVar11) {
               uVar11 = uVar10;
@@ -1147,19 +2226,13 @@ void StructuredData_TranslateDefinition_r
               } while ((uVar7 & 0xffffffff) < (ulonglong)uVar11);
             }
           }
-          else {
-            if (iVar8 != 7) {
-                    /* WARNING: Subroutine does not return */
-              MyAssertHandler(0xffffffff82191e10,0x5eb,0,0xffffffff82191e9c);
-            }
+          else if (iVar8 == 7) {
             if (*(uint *)(*piVar4 + 0x20) <= (uint)piVar2[1]) {
-                    /* WARNING: Subroutine does not return */
               MyAssertHandler(0xffffffff82191e10,0x5d2,0,0xffffffff82193128);
             }
             iVar8 = *(int *)(*piVar4 + 0x24);
             iVar9 = *(int *)(piVar4[1] + 4) * 0x10;
             if (*(uint *)(*piVar4 + 8) <= *(uint *)(iVar9 + iVar8)) {
-                    /* WARNING: Subroutine does not return */
               MyAssertHandler(0xffffffff82191e10,0x5d5,0,0xffffffff821930d0);
             }
             uVar10 = 0;
@@ -1185,6 +2258,9 @@ void StructuredData_TranslateDefinition_r
               } while (uVar10 < *puVar12);
             }
           }
+          else {
+            MyAssertHandler(0xffffffff82191e10,0x5eb,0,0xffffffff82191e9c);
+          }
         }
       }
     }
@@ -1195,11 +2271,107 @@ void StructuredData_TranslateDefinition_r
 
 // 0827725C8  StructuredData_TranslateDefinition  (universal/com_structureddatadef.cpp:1526)
 
-void StructuredData_TranslateDefinition(void)
+bool StructuredData_TranslateDefinition(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  uint uVar1;
+  undefined4 *puVar2;
+  undefined4 *puVar4;
+  undefined8 uVar3;
+  undefined1 auStack_60 [8];
+  undefined1 auStack_58 [8];
+  undefined1 auStack_50 [16];
+  undefined1 auStack_40 [64];
+  
+  puVar4 = (undefined4 *)FUN_82a8cfd8();
+  LargeLocal__LargeLocal(auStack_60,0x1ffc);
+  uVar3 = LargeLocal__GetBuf(auStack_60);
+  puVar2 = (undefined4 *)param_3;
+  uVar1 = puVar2[1];
+  if (uVar1 < 0x1ffd) {
+    Com_Printf(0xe,0xffffffff82193240,*puVar4,*(undefined4 *)param_2);
+    memcpy((void *)uVar3,(void *)*puVar2,puVar2[1]);
+    memset((void *)*puVar2,0,puVar2[1]);
+    StructuredData_MakeBuffer(auStack_58,uVar3,puVar2[1]);
+    StructuredData_InitializeLookup(puVar4,auStack_40);
+    StructuredData_InitializeLookup(param_2,auStack_50);
+    StructuredData_TranslateDefinition_r
+              (0,0xffffffff82192c30,auStack_40,auStack_50,auStack_58,param_3);
+    LargeLocal___LargeLocal(auStack_60);
+  }
+  else {
+    Com_PrintError(0xe,0xffffffff82193278,uVar1,0x1ffc);
+    LargeLocal___LargeLocal(auStack_60);
+  }
+  return uVar1 < 0x1ffd;
+}
+
+
+// 082770C10  StructuredData_EnumEntryCompareName  (universal/com_structureddatadef.cpp:1556)
+
+longlong StructuredData_EnumEntryCompareName(ushort *param_1,ushort *param_2)
+
+{
+  return (-(ulonglong)(*param_1 < *param_2) & 0xfffffffe) + 1;
+}
+
+
+// 082770C30  StructuredData_SortEnumEntries  (universal/com_structureddatadef.cpp:1562)
+
+void StructuredData_SortEnumEntries(void)
+
+{
+  int iVar1;
+  size_t *psVar2;
+  int iVar3;
+  int iVar4;
+  
+  iVar1 = FUN_82a8cfdc();
+  iVar3 = 0;
+  if (0 < *(int *)(iVar1 + 8)) {
+    iVar4 = 0;
+    do {
+      psVar2 = (size_t *)(*(int *)(iVar1 + 0xc) + iVar4);
+      qsort((void *)psVar2[2],*psVar2,4,StructuredData_EnumEntryCompareName);
+      iVar3 = iVar3 + 1;
+      iVar4 = iVar4 + 0xc;
+    } while (iVar3 < *(int *)(iVar1 + 8));
+  }
+  return;
+}
+
+
+// 082770C90  StructuredData_StructPropertyCompareName  (universal/com_structureddatadef.cpp:1575)
+
+longlong StructuredData_StructPropertyCompareName(ushort *param_1,ushort *param_2)
+
+{
+  return (-(ulonglong)(*param_1 < *param_2) & 0xfffffffe) + 1;
+}
+
+
+// 082770CB0  StructuredData_SortStructProperties  (universal/com_structureddatadef.cpp:1581)
+
+void StructuredData_SortStructProperties(void)
+
+{
+  int iVar1;
+  size_t *psVar2;
+  int iVar3;
+  int iVar4;
+  
+  iVar1 = FUN_82a8cfdc();
+  iVar3 = 0;
+  if (0 < *(int *)(iVar1 + 0x10)) {
+    iVar4 = 0;
+    do {
+      psVar2 = (size_t *)(*(int *)(iVar1 + 0x14) + iVar4);
+      qsort((void *)psVar2[1],*psVar2,0x14,StructuredData_StructPropertyCompareName);
+      iVar3 = iVar3 + 1;
+      iVar4 = iVar4 + 0x10;
+    } while (iVar3 < *(int *)(iVar1 + 0x10));
+  }
+  return;
 }
 
 
@@ -1208,8 +2380,25 @@ void StructuredData_TranslateDefinition(void)
 void StructuredData_PostLoad(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar1;
+  uint uVar2;
+  longlong lVar3;
+  
+  iVar1 = FUN_82a8cfdc();
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff82191e10,0x63c,0,0xffffffff82000bdc,0xffffffff820a3694);
+  }
+  uVar2 = 0;
+  if (*(int *)(iVar1 + 4) != 0) {
+    lVar3 = 0;
+    do {
+      StructuredData_SortStructProperties((ulonglong)*(uint *)(iVar1 + 8) + lVar3);
+      StructuredData_SortEnumEntries((ulonglong)*(uint *)(iVar1 + 8) + lVar3);
+      uVar2 = uVar2 + 1;
+      lVar3 = lVar3 + 0x34;
+    } while (uVar2 < *(uint *)(iVar1 + 4));
+  }
+  return;
 }
 
 
@@ -1225,48 +2414,45 @@ undefined8 StructuredData_UpdateVersion(undefined8 param_1,ulonglong param_2,ulo
   undefined8 uVar4;
   int iVar6;
   char cVar7;
-  int *piVar8;
-  undefined8 uVar9;
-  int iVar10;
-  ulonglong uVar11;
-  int iVar12;
-  bool bVar13;
+  undefined8 uVar8;
+  int *piVar9;
+  undefined8 uVar10;
+  int iVar11;
+  ulonglong uVar12;
+  int iVar13;
+  bool bVar14;
   undefined4 local_70 [28];
   
   puVar5 = (undefined4 *)FUN_82a8cfbc();
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82191e10,0x650,0,0xffffffff82000bdc,0xffffffff8200a880);
   }
   if (puVar5[1] == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82191e10,0x651,0,0xffffffff82000bdc,0xffffffff821936a8);
   }
   puVar3 = (undefined4 *)param_2;
   piVar1 = (int *)puVar5[2];
   if ((uint)puVar3[1] < 8) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82191e10,0x4c,0,0xffffffff82191e70,puVar3[1],8);
   }
   local_70[0] = 0;
   uVar4 = StructuredData_GetIntAtOffset(local_70,0,param_2);
   if ((uint)puVar3[1] < 8) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82191e10,0x56,0,0xffffffff82191e70,puVar3[1],8);
   }
   local_70[0] = 0;
   iVar6 = StructuredData_GetIntAtOffset(local_70,4,param_2);
+  iVar11 = DAT_83bc0114;
   if (DAT_83bc0114 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8218f820,0x19f,0,0xffffffff82000bdc,0xffffffff82000e24);
   }
-  bVar13 = *(int *)(DAT_83bc0114 + 0x10) != 0;
+  bVar14 = *(int *)(iVar11 + 0x10) != 0;
   if ((uint)puVar3[1] < (uint)piVar1[0xc]) {
     Com_Error(1,0xffffffff82192c60,*puVar5);
   }
-  iVar10 = (int)uVar4;
-  if (iVar10 == *piVar1) {
-    if ((bVar13) && (iVar6 != piVar1[1])) {
+  iVar11 = (int)uVar4;
+  if (iVar11 == *piVar1) {
+    if ((bVar14) && (iVar6 != piVar1[1])) {
       Com_PrintError(0xe,0xffffffff82193640);
       goto LAB_82772850;
     }
@@ -1276,20 +2462,20 @@ LAB_82772a34:
   else {
 LAB_82772850:
     if ((param_3 & 0xffffffff) != 0) {
-      piVar8 = (int *)param_3;
-      if (iVar10 == *piVar8) {
-        if (bVar13) {
-          if (iVar6 != piVar8[1]) {
+      piVar9 = (int *)param_3;
+      if (iVar11 == *piVar9) {
+        if (bVar14) {
+          if (iVar6 != piVar9[1]) {
             Com_PrintError(0xe,0xffffffff82193598,uVar4);
-            if (iVar6 != piVar8[1]) {
-              uVar4 = 0x680;
-              uVar9 = 0xffffffff82193564;
+            if (iVar6 != piVar9[1]) {
+              uVar8 = 0x680;
+              uVar10 = 0xffffffff82193564;
               goto LAB_827728d8;
             }
             goto LAB_827728e8;
           }
 LAB_827729a4:
-          if (!bVar13) goto LAB_827729ac;
+          if (!bVar14) goto LAB_827729ac;
         }
         else {
 LAB_827729ac:
@@ -1307,32 +2493,31 @@ LAB_827729ac:
         StructuredData_SetDataVersion(piVar1,param_2);
         goto LAB_82772a34;
       }
-      Com_PrintError(0xe,0xffffffff821934d0,*piVar8,uVar4);
-      if (iVar10 != *piVar8) {
-        uVar4 = 0x687;
-        uVar9 = 0xffffffff821934a8;
+      Com_PrintError(0xe,0xffffffff821934d0,*piVar9,uVar4);
+      if (iVar11 != *piVar9) {
+        uVar8 = 0x687;
+        uVar10 = 0xffffffff821934a8;
 LAB_827728d8:
-                    /* WARNING: Subroutine does not return */
-        MyAssertHandler(0xffffffff82191e10,uVar4,0,0xffffffff82000bdc,uVar9);
+        MyAssertHandler(0xffffffff82191e10,uVar8,0,0xffffffff82000bdc,uVar10);
       }
     }
 LAB_827728e8:
-    uVar11 = 1;
+    uVar12 = 1;
     if (1 < (uint)puVar5[1]) {
-      iVar12 = 0x34;
+      iVar13 = 0x34;
       do {
         uVar2 = puVar5[2];
-        if (*(int *)(iVar12 + uVar2) == iVar10) {
-          if ((!bVar13) || (*(int *)(iVar12 + uVar2 + 4) == iVar6)) {
-            param_3 = uVar11 * 0x34 + (ulonglong)uVar2;
+        if (*(int *)(iVar13 + uVar2) == iVar11) {
+          if ((!bVar14) || (*(int *)(iVar13 + uVar2 + 4) == iVar6)) {
+            param_3 = uVar12 * 0x34 + (ulonglong)uVar2;
             if (param_3 != 0) goto LAB_827729a4;
             break;
           }
           Com_PrintError(0xe,0xffffffff82193448,uVar4);
         }
-        uVar11 = uVar11 + 1;
-        iVar12 = iVar12 + 0x34;
-      } while ((uVar11 & 0xffffffff) < (ulonglong)(uint)puVar5[1]);
+        uVar12 = uVar12 + 1;
+        iVar13 = iVar13 + 0x34;
+      } while ((uVar12 & 0xffffffff) < (ulonglong)(uint)puVar5[1]);
     }
     Com_PrintWarning(0xe,0xffffffff821933d8,uVar4,*piVar1);
     memset((void *)*puVar3,0,puVar3[1]);
@@ -1417,7 +2602,6 @@ void StructuredData_PrintAllData_r
   case 5:
     Com_Printf(0xe,0xffffffff82189acc,local_90,param_3);
     if (*(uint *)(iVar2 + 0x10) <= (uint)puVar7[1]) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82191e10,0x6e3,0,0xffffffff82192ba8);
     }
     iVar9 = 0;
@@ -1433,7 +2617,6 @@ void StructuredData_PrintAllData_r
         }
         else {
           if (iVar10 == 0) {
-                    /* WARNING: Subroutine does not return */
             MyAssertHandler(0xffffffff82191d98,0x73,0,0xffffffff82000bdc,0xffffffff820f415c);
           }
           lVar14 = StructuredData_GetByteOffset(*(undefined4 *)(iVar10 + 0xc),iVar10 + 4);
@@ -1450,7 +2633,6 @@ void StructuredData_PrintAllData_r
   case 6:
     Com_Printf(0xe,0xffffffff82189acc,local_90,param_3);
     if (*(uint *)(iVar2 + 0x18) <= (uint)puVar7[1]) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82191e10,0x6f5,0,0xffffffff82192a48);
     }
     piVar11 = (int *)(*(int *)(iVar2 + 0x1c) + puVar7[1] * 0x10);
@@ -1471,12 +2653,10 @@ void StructuredData_PrintAllData_r
   case 7:
     Com_Printf(0xe,0xffffffff82189acc,local_90,param_3);
     if (*(uint *)(iVar2 + 0x20) <= (uint)puVar7[1]) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82191e10,0x709,0,0xffffffff821929f8);
     }
     piVar11 = (int *)(*(int *)(iVar2 + 0x24) + puVar7[1] * 0x10);
     if (*(uint *)(iVar2 + 8) <= *(uint *)(*(int *)(iVar2 + 0x24) + puVar7[1] * 0x10)) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82191e10,0x70c,0,0xffffffff821929a8);
     }
     piVar12 = (int *)(*piVar11 * 0xc + *(int *)(iVar2 + 0xc));
@@ -1512,21 +2692,52 @@ void StructuredData_PrintAllData_r
 
 // 082771320  StructuredData_PrintAllData  (universal/com_structureddatadef.cpp:1822)
 
-void StructuredData_PrintAllData(void)
+void StructuredData_PrintAllData(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int iVar1;
+  
+  iVar1 = FUN_82a8cfd8();
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff82191e10,0x71f,0,0xffffffff82000bdc,0xffffffff820063f8);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82191e10,0x720,0,0xffffffff82000bdc,0xffffffff8200a880);
+  }
+  if (*(int *)param_2 == 0) {
+    MyAssertHandler(0xffffffff82191e10,0x721,0,0xffffffff82000bdc,0xffffffff821822a0);
+  }
+  if ((uint)((int *)param_2)[1] < *(uint *)(iVar1 + 0x30)) {
+    MyAssertHandler(0xffffffff82191e10,0x722,0,0xffffffff82192c38);
+  }
+  StructuredData_PrintAllData_r(iVar1,iVar1 + 0x28,0xffffffff82192c30,1,0,param_2);
+  return;
 }
 
 
 // 082771410  StructuredDataDef_GetAsset  (universal/com_structureddatadef.cpp:1840)
 
-void StructuredDataDef_GetAsset(void)
+int StructuredDataDef_GetAsset(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  undefined8 uVar1;
+  int iVar2;
+  ulonglong uVar3;
+  
+  uVar1 = FUN_82a8cfd4();
+  iVar2 = StructuredDataDef_LoadDef();
+  if (*(int *)(iVar2 + 4) == 0) {
+    MyAssertHandler(0xffffffff82191e10,0x735,0,0xffffffff82000bdc,0xffffffff82192cb4);
+  }
+  if (*(int *)(iVar2 + 8) == 0) {
+    MyAssertHandler(0xffffffff82191e10,0x736,0,0xffffffff82000bdc,0xffffffff82192ca4);
+  }
+  iVar2 = *(int *)(iVar2 + 8);
+  uVar3 = (ulonglong)*(uint *)(iVar2 + 0x30);
+  if ((param_2 & 0xffffffff) < uVar3) {
+    Com_Error(1,0xffffffff82192c60,uVar1,uVar3,param_2);
+  }
+  return iVar2;
 }
 
 
@@ -1566,53 +2777,50 @@ StructuredData_NavigateFromCmd
   
   uVar1 = FUN_82a8cfcc();
   if ((uVar1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82191e10,0x756,0,0xffffffff82000bdc,0xffffffff820063f8);
   }
-  if ((param_4 & 0xffffffff) != 0) {
-    if ((param_5 & 0xffffffff) != 0) {
-      iVar3 = (*param_2)();
-      if (iVar3 + -1 < 0x11) {
-        lVar6 = 1;
-        iVar3 = (*param_2)();
-        if (1 < iVar3) {
-          puVar5 = &uStack_62;
-          do {
-            uVar2 = (*param_3)(lVar6);
-            uVar4 = SL_GetString(uVar2,0);
-            lVar6 = lVar6 + 1;
-            puVar5 = puVar5 + 1;
-            *puVar5 = uVar4;
-            iVar3 = (*param_2)();
-          } while ((int)lVar6 < iVar3);
-        }
-        StructuredData_InitializeLookup(uVar1,param_4);
-        lVar6 = (*param_2)();
-        uVar2 = StructuredData_NavigateByStrings(param_4,local_60,lVar6 + -1,param_5);
-        iVar7 = 1;
-        *(int *)param_5 = *(int *)param_5 + 1;
-        iVar3 = (*param_2)();
-        if (1 < iVar3) {
-          puVar5 = &uStack_62;
-          do {
-            puVar5 = puVar5 + 1;
-            SL_RemoveRefToString(*puVar5);
-            iVar7 = iVar7 + 1;
-            iVar3 = (*param_2)();
-          } while (iVar7 < iVar3);
-        }
-      }
-      else {
-        Com_Printf(0x10,0xffffffff821936c0,0x10);
-        uVar2 = 0;
-      }
-      return uVar2;
-    }
-                    /* WARNING: Subroutine does not return */
+  if ((param_4 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82191e10,0x757,0,0xffffffff82000bdc,0xffffffff82081014);
+  }
+  if ((param_5 & 0xffffffff) == 0) {
     MyAssertHandler(0xffffffff82191e10,0x758,0,0xffffffff82000bdc,0xffffffff821936dc);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff82191e10,0x757,0,0xffffffff82000bdc,0xffffffff82081014);
+  iVar3 = (*param_2)();
+  if (iVar3 + -1 < 0x11) {
+    lVar6 = 1;
+    iVar3 = (*param_2)();
+    if (1 < iVar3) {
+      puVar5 = &uStack_62;
+      do {
+        uVar2 = (*param_3)(lVar6);
+        uVar4 = SL_GetString(uVar2,0);
+        lVar6 = lVar6 + 1;
+        puVar5 = puVar5 + 1;
+        *puVar5 = uVar4;
+        iVar3 = (*param_2)();
+      } while ((int)lVar6 < iVar3);
+    }
+    StructuredData_InitializeLookup(uVar1,param_4);
+    lVar6 = (*param_2)();
+    uVar2 = StructuredData_NavigateByStrings(param_4,local_60,lVar6 + -1,param_5);
+    iVar7 = 1;
+    *(int *)param_5 = *(int *)param_5 + 1;
+    iVar3 = (*param_2)();
+    if (1 < iVar3) {
+      puVar5 = &uStack_62;
+      do {
+        puVar5 = puVar5 + 1;
+        SL_RemoveRefToString(*puVar5);
+        iVar7 = iVar7 + 1;
+        iVar3 = (*param_2)();
+      } while (iVar7 < iVar3);
+    }
+  }
+  else {
+    Com_Printf(0x10,0xffffffff821936c0,0x10);
+    uVar2 = 0;
+  }
+  return uVar2;
 }
 
 
@@ -1629,11 +2837,9 @@ StructuredData_NavigateByStrings(undefined8 param_1,longlong param_2,int param_3
   
   uVar1 = FUN_82a8cfc8();
   if ((uVar1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82191e10,0x777,0,0xffffffff82000bdc,0xffffffff82081014);
   }
   if ((param_4 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82191e10,0x778,0,0xffffffff82000bdc,0xffffffff82192d18);
   }
   lVar4 = -1;
@@ -1647,7 +2853,6 @@ StructuredData_NavigateByStrings(undefined8 param_1,longlong param_2,int param_3
         return 1;
       }
       if (iVar2 != 0) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff82191e10,0x787,0,0xffffffff82000bdc,0xffffffff82080f30);
       }
       lVar4 = lVar4 + 1;
@@ -1670,20 +2875,124 @@ StructuredData_NavigateByStrings(undefined8 param_1,longlong param_2,int param_3
 
 // 082771678  StructuredData_PrintLookup  (universal/com_structureddatadef.cpp:1950)
 
-void StructuredData_PrintLookup(void)
+void StructuredData_PrintLookup(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  undefined4 *puVar2;
+  int iVar3;
+  ulonglong uVar1;
+  char cVar5;
+  undefined2 uVar4;
+  undefined8 uVar6;
+  
+  puVar2 = (undefined4 *)FUN_82a8cfd8();
+  if (puVar2 == (undefined4 *)0x0) {
+    MyAssertHandler(0xffffffff82191e10,0x7a1,0,0xffffffff82000bdc,0xffffffff82081014);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82191e10,0x7a2,0,0xffffffff82000bdc,0xffffffff8200a880);
+  }
+  if (*(int *)param_2 == 0) {
+    MyAssertHandler(0xffffffff82191e10,0x7a3,0,0xffffffff82000bdc,0xffffffff821822a0);
+  }
+  iVar3 = StructuredData_GetLookupState(puVar2);
+  if (iVar3 == 2) {
+    MyAssertHandler(0xffffffff82191e10,0x7a5,0,0xffffffff82000bdc,0xffffffff82192d98);
+  }
+  iVar3 = StructuredData_GetLookupState(puVar2);
+  if (iVar3 == 0) {
+    StructuredData_PrintAllData_r(*puVar2,puVar2[1],0xffffffff82192c30,1,puVar2[2],param_2);
+  }
+  else {
+    iVar3 = StructuredData_GetLookupState(puVar2);
+    if (iVar3 != 1) {
+      MyAssertHandler(0xffffffff82191e10,0x7ad,0,0xffffffff82000bdc,0xffffffff82192d5c);
+    }
+    uVar1 = StructuredData_GetLookupResultType(puVar2);
+    if ((uVar1 & 0xffffffff) < 5) {
+      if ((int)uVar1 == 0) {
+        uVar6 = StructuredData_GetInt(puVar2,param_2);
+        Com_Printf(0x10,0xffffffff82192d58,uVar6);
+      }
+      else if (uVar1 == 1) {
+        cVar5 = StructuredData_GetBool(puVar2,param_2);
+        if (cVar5 == '\0') {
+          Com_Printf(0x10,0xffffffff82013ec8,0xffffffff82008a18);
+        }
+        else {
+          Com_Printf(0x10,0xffffffff82013ec8,0xffffffff820089d0);
+        }
+      }
+      else if (uVar1 == 2) {
+        uVar6 = StructuredData_GetString(puVar2,param_2);
+        Com_Printf(0x10,0xffffffff82192d50,uVar6);
+      }
+      else if (uVar1 == 3) {
+        uVar6 = StructuredData_GetFloat(puVar2,param_2);
+        Com_Printf(0x10,0xffffffff82192d48,uVar6);
+      }
+      else {
+        uVar4 = StructuredData_GetShort(puVar2,param_2);
+        Com_Printf(0x10,0xffffffff82192d48,uVar4);
+      }
+    }
+    else {
+      Com_PrintError(0x10,0xffffffff82192d2c);
+    }
+  }
+  return;
 }
 
 
 // 0827718E0  StructuredData_ParseNavStrings  (universal/com_structureddatadef.cpp:1997)
 
-void StructuredData_ParseNavStrings(void)
+bool StructuredData_ParseNavStrings
+               (undefined8 param_1,ulonglong param_2,int param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  char cVar1;
+  char *pcVar2;
+  int *piVar3;
+  bool bVar4;
+  char *pcVar5;
+  
+  pcVar2 = (char *)FUN_82a8cfd8();
+  if ((((pcVar2 == (char *)0x0) || ((param_2 & 0xffffffff) == 0)) || (param_3 == 0)) ||
+     ((param_4 & 0xffffffff) == 0)) {
+    MyAssertHandler(0xffffffff82191e10,0x7d2,0,0xffffffff82000bdc,0xffffffff82192de4);
+  }
+  piVar3 = (int *)param_4;
+  *piVar3 = 0;
+  pcVar5 = (char *)0x0;
+  bVar4 = false;
+  do {
+    if (pcVar2 == (char *)0x0) break;
+    if (pcVar5 == (char *)0x0) {
+      if (*pcVar2 != '[') {
+        pcVar5 = pcVar2;
+      }
+    }
+    else {
+      cVar1 = *pcVar2;
+      if (cVar1 == ']') {
+        *pcVar2 = '\0';
+      }
+      else if (((cVar1 == '.') || (cVar1 == ' ')) || (cVar1 == '\0')) {
+        if (cVar1 == '\0') {
+          bVar4 = true;
+        }
+        *pcVar2 = '\0';
+        if (*piVar3 == param_3) {
+          Com_Error(0,0xffffffff82192dd0);
+          return false;
+        }
+        *(char **)(*piVar3 * 4 + (int)param_2) = pcVar5;
+        *piVar3 = *piVar3 + 1;
+        pcVar5 = (char *)0x0;
+      }
+    }
+    pcVar2 = pcVar2 + 1;
+  } while (!bVar4);
+  return *piVar3 != 0;
 }
 

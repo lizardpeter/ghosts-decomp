@@ -22,6 +22,7 @@ LAB_829c6f6c:
   0829C6F84  38A00000             li r5,0x0
   0829C6F88  3880001F             li r4,0x1f
   0829C6F8C  4BF26BD5             bl 0x828edb60
+  0829C6F90  2F1F0000             cmpwi cr6,r31,0x0
 LAB_829c6f94:
   0829C6F94  40990020             ble cr6,0x829c6fb4
   0829C6F98  397EFFFC             subi r11,r30,0x4
@@ -39,6 +40,49 @@ LAB_829c6fb4:
   0829C6FC0  EBC1FFE8             ld r30,-0x18(r1)
   0829C6FC4  EBE1FFF0             ld r31,-0x10(r1)
   0829C6FC8  4E800020             blr
+
+; 0829C6FD0  dSetValue  (physics/ode/src/matrix.cpp:40)
+  0829C6FD0  7D8802A6             mfspr r12,LR
+  0829C6FD4  9181FFF8             stw r12,-0x8(r1)
+  0829C6FD8  FBC1FFE8             std r30,-0x18(r1)
+  0829C6FDC  FBE1FFF0             std r31,-0x10(r1)
+  0829C6FE0  DBE1FFE0             stfd f31,-0x20(r1)
+  0829C6FE4  9421FF90             stwu r1,-0x70(r1)
+  0829C6FE8  7C7F1B78             or r31,r3,r3
+  0829C6FEC  FFE00890             fmr f31,f1
+  0829C6FF0  7C9E2378             or r30,r4,r4
+  0829C6FF4  2B030000             cmplwi cr6,r3,0x0
+  0829C6FF8  419A000C             beq cr6,0x829c7004
+  0829C6FFC  2F040000             cmpwi cr6,r4,0x0
+  0829C7000  4098002C             bge cr6,0x829c702c
+LAB_829c7004:
+  0829C7004  3D608222             lis r11,-0x7dde
+  0829C7008  3D408200             lis r10,-0x7e00
+  0829C700C  3D208222             lis r9,-0x7dde
+  0829C7010  38EBEA90             subi r7,r11,0x1570
+  0829C7014  38CA0C0C             addi r6,r10,0xc0c
+  0829C7018  3869EA38             subi r3,r9,0x15c8
+  0829C701C  38A00000             li r5,0x0
+  0829C7020  38800029             li r4,0x29
+  0829C7024  4BF26B3D             bl 0x828edb60
+  0829C7028  2F1E0000             cmpwi cr6,r30,0x0
+LAB_829c702c:
+  0829C702C  40990020             ble cr6,0x829c704c
+  0829C7030  D3FF0000             stfs f31,0x0(r31)
+  0829C7034  57CB103A             rlwinm r11,r30,0x2,0x0,0x1d
+  0829C7038  7FE4FB78             or r4,r31,r31
+  0829C703C  396BFFFF             subi r11,r11,0x1
+  0829C7040  387F0004             addi r3,r31,0x4
+  0829C7044  5565003A             rlwinm r5,r11,0x0,0x0,0x1d
+  0829C7048  482B7F91             bl 0x82c7efd8
+LAB_829c704c:
+  0829C704C  38210070             addi r1,r1,0x70
+  0829C7050  8181FFF8             lwz r12,-0x8(r1)
+  0829C7054  7D8803A6             mtspr LR,r12
+  0829C7058  CBE1FFE0             lfd f31,-0x20(r1)
+  0829C705C  EBC1FFE8             ld r30,-0x18(r1)
+  0829C7060  EBE1FFF0             ld r31,-0x10(r1)
+  0829C7064  4E800020             blr
 
 ; 0829C72C8  dFactorCholesky3  (physics/ode/src/matrix.cpp:58)
   0829C72C8  7D8802A6             mfspr r12,LR
@@ -317,6 +361,68 @@ LAB_829c7290:
 ; 0829C7448  dInvertPDMatrix3  (physics/ode/src/matrix.cpp:135)
   0829C7448  7D8802A6             mfspr r12,LR
   0829C744C  482B70DD             bl 0x82c7e528
+  0829C7450  DBE1FFD0             stfd f31,-0x30(r1)
+  0829C7454  9421FF40             stwu r1,-0xc0(r1)
+  0829C7458  7C7E1B78             or r30,r3,r3
+  0829C745C  7C9F2378             or r31,r4,r4
+  0829C7460  2B030000             cmplwi cr6,r3,0x0
+  0829C7464  419A000C             beq cr6,0x829c7470
+  0829C7468  2B040000             cmplwi cr6,r4,0x0
+  0829C746C  409A0028             bne cr6,0x829c7494
+LAB_829c7470:
+  0829C7470  3D608222             lis r11,-0x7dde
+  0829C7474  3D408200             lis r10,-0x7e00
+  0829C7478  3D208222             lis r9,-0x7dde
+  0829C747C  38EBEADC             subi r7,r11,0x1524
+  0829C7480  38CA0C0C             addi r6,r10,0xc0c
+  0829C7484  3869EA38             subi r3,r9,0x15c8
+  0829C7488  38A00000             li r5,0x0
+  0829C748C  3880008F             li r4,0x8f
+  0829C7490  4BF266D1             bl 0x828edb60
+LAB_829c7494:
+  0829C7494  38A00030             li r5,0x30
+  0829C7498  7FC4F378             or r4,r30,r30
+  0829C749C  38610060             addi r3,r1,0x60
+  0829C74A0  482B76B1             bl 0x82c7eb50
+  0829C74A4  38610060             addi r3,r1,0x60
+  0829C74A8  4BFFFE21             bl 0x829c72c8
+  0829C74AC  2F030000             cmpwi cr6,r3,0x0
+  0829C74B0  409A0010             bne cr6,0x829c74c0
+  0829C74B4  382100C0             addi r1,r1,0xc0
+  0829C74B8  CBE1FFD0             lfd f31,-0x30(r1)
+  0829C74BC  482B70BC             b 0x82c7e578
+LAB_829c74c0:
+  0829C74C0  3880000C             li r4,0xc
+  0829C74C4  7FE3FB78             or r3,r31,r31
+  0829C74C8  4BFFFA79             bl 0x829c6f40
+  0829C74CC  39610050             addi r11,r1,0x50
+  0829C74D0  3BFF001C             addi r31,r31,0x1c
+  0829C74D4  3B8BFFFC             subi r28,r11,0x4
+  0829C74D8  3D608200             lis r11,-0x7e00
+  0829C74DC  3BC00003             li r30,0x3
+  0829C74E0  3BA00000             li r29,0x0
+  0829C74E4  C3EB1214             lfs f31,0x1214(r11)
+LAB_829c74e8:
+  0829C74E8  39610050             addi r11,r1,0x50
+  0829C74EC  38810050             addi r4,r1,0x50
+  0829C74F0  38610060             addi r3,r1,0x60
+  0829C74F4  93AB0000             stw r29,0x0(r11)
+  0829C74F8  93AB0004             stw r29,0x4(r11)
+  0829C74FC  93AB0008             stw r29,0x8(r11)
+  0829C7500  D7FC0004             stfsu f31,0x4(r28)
+  0829C7504  4BFFFB65             bl 0x829c7068
+  0829C7508  C0010050             lfs f0,0x50(r1)
+  0829C750C  C1A10054             lfs f13,0x54(r1)
+  0829C7510  37DEFFFF             subic. r30,r30,0x1
+  0829C7514  D01FFFE4             stfs f0,-0x1c(r31)
+  0829C7518  C1810058             lfs f12,0x58(r1)
+  0829C751C  D1BFFFF4             stfs f13,-0xc(r31)
+  0829C7520  D59F0004             stfsu f12,0x4(r31)
+  0829C7524  4082FFC4             bne 0x829c74e8
+  0829C7528  38600001             li r3,0x1
+  0829C752C  382100C0             addi r1,r1,0xc0
+  0829C7530  CBE1FFD0             lfd f31,-0x30(r1)
+  0829C7534  482B7044             b 0x82c7e578
 
 ; 0829C7538  dIsPositiveDefinite3  (physics/ode/src/matrix.cpp:164)
   0829C7538  7D8802A6             mfspr r12,LR

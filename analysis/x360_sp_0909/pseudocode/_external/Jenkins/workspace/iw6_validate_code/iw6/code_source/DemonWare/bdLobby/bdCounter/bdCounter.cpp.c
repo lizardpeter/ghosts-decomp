@@ -69,3 +69,81 @@ bdCounter__incrementCounters
   return puVar5;
 }
 
+
+// 082A74368  bdCounter::getCounterTotals  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdCounter/bdCounter.cpp:63)
+
+undefined4 *
+bdCounter__getCounterTotals
+          (undefined8 param_1,undefined4 *param_2,longlong param_3,ulonglong param_4)
+
+{
+  bool bVar1;
+  uint uVar2;
+  undefined4 *puVar4;
+  ulonglong uVar3;
+  char cVar5;
+  uint *puVar6;
+  longlong lVar7;
+  ulonglong uVar8;
+  char in_RESERVE;
+  byte bVar9;
+  undefined1 local_60 [96];
+  
+  puVar4 = (undefined4 *)FUN_82a8cfc8();
+  uVar3 = bdMemory__allocate(0x30);
+  bVar1 = (uVar3 & 0xffffffff) == 0;
+  bVar9 = bVar1 << 1;
+  if (bVar1) {
+    uVar3 = 0;
+  }
+  else {
+    uVar3 = bdTaskByteBuffer__bdTaskByteBuffer(uVar3,param_4 * 5 + 0x40,1);
+  }
+  if ((uVar3 & 0xffffffff) != 0) {
+    do {
+      puVar6 = (uint *)(uVar3 + 4);
+      if (in_RESERVE != '\0') {
+        uVar2 = storeWordConditionalIndexed((ulonglong)*puVar6 + 1,0,uVar3 + 4);
+        *puVar6 = uVar2;
+        bVar9 = 2;
+      }
+    } while (!(bool)(bVar9 >> 1 & 1));
+  }
+  *puVar4 = 0;
+  bdRemoteTaskManager__initTaskBuffer(local_60,0x17,2);
+  bVar1 = true;
+  if ((param_4 & 0xffffffff) != 0) {
+    lVar7 = param_3 + 4;
+    uVar8 = param_4;
+    do {
+      if (bVar1) {
+        cVar5 = bdByteBuffer__writeUInt32((int)uVar3,*(undefined4 *)lVar7);
+        bVar1 = true;
+        if (cVar5 == '\0') goto LAB_82a74440;
+      }
+      else {
+LAB_82a74440:
+        bVar1 = false;
+      }
+      uVar8 = uVar8 - 1;
+      lVar7 = lVar7 + 0x10;
+    } while (uVar8 != 0);
+  }
+  if (bVar1) {
+    lVar7 = bdRemoteTaskManager__startTask(*param_2,puVar4,local_60);
+    if (lVar7 == 0) {
+      bdRemoteTask__setTaskResult(*puVar4,param_3,param_4);
+    }
+    else {
+      bdLogMessage(1,0xffffffff82243090,0xffffffff82248fa0,0xffffffff82248fb0,0xffffffff822490a8,
+                   0x54,0xffffffff82246318);
+    }
+  }
+  else {
+    bdLogMessage(1,0xffffffff82243090,0xffffffff82248fa0,0xffffffff82248fb0,0xffffffff822490a8,0x5d,
+                 0xffffffff82246290);
+  }
+  bdReference<bdTaskByteBuffer>___bdReference<bdTaskByteBuffer>(local_60);
+  return puVar4;
+}
+

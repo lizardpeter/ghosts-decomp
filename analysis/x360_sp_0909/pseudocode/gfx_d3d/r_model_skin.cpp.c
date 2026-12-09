@@ -173,56 +173,51 @@ void R_SkinXSurfaceWeight0
   
   uVar1 = FUN_82a8cfcc();
   if ((uVar1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f8620,0xba3,0,0xffffffff82000bdc,0xffffffff821f8618);
   }
   if ((param_5 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f8620,0xba4,0,0xffffffff82000bdc,0xffffffff821f860c);
   }
   if ((uVar1 & 0xf) != 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f8620,0xba5,0,0xffffffff82000bdc,0xffffffff821f85d8);
   }
-  if ((param_5 & 0xf) == 0) {
-    if ((param_4 & 0xf) != 0) {
-                    /* WARNING: Subroutine does not return */
-      MyAssertHandler(0xffffffff821f8620,0xba7,0,0xffffffff82000bdc,0xffffffff821f8570);
-    }
-    lVar3 = (param_3 & 0x7ffffff) << 5;
-    if (0x200 < (int)lVar3) {
-      lVar3 = 0x200;
-    }
-    lVar2 = 0;
-    if (0 < (int)lVar3) {
-      lVar3 = ((lVar3 - 1U & 0xffffffff) >> 7) + 1;
-      do {
-        dataCacheBlockTouch(lVar2 + uVar1);
-        lVar2 = lVar2 + 0x80;
-        lVar3 = lVar3 + -1;
-      } while (lVar3 != 0);
-    }
-    lVar3 = (param_3 & 0x7fffffff) << 1;
-    if (0x200 < (int)lVar3) {
-      lVar3 = 0x200;
-    }
-    lVar2 = 0;
-    if (0 < (int)lVar3) {
-      lVar3 = ((lVar3 - 1U & 0xffffffff) >> 7) + 1;
-      do {
-        dataCacheBlockTouch(lVar2 + param_2);
-        lVar2 = lVar2 + 0x80;
-        lVar3 = lVar3 + -1;
-      } while (lVar3 != 0);
-    }
-    if ((param_3 & 0xffffffff) == 0) {
-      return;
-    }
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if ((param_5 & 0xf) != 0) {
+    MyAssertHandler(0xffffffff821f8620,0xba6,0,0xffffffff82000bdc,0xffffffff821f85a4);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff821f8620,0xba6,0,0xffffffff82000bdc,0xffffffff821f85a4);
+  if ((param_4 & 0xf) != 0) {
+    MyAssertHandler(0xffffffff821f8620,0xba7,0,0xffffffff82000bdc,0xffffffff821f8570);
+  }
+  lVar3 = (param_3 & 0x7ffffff) << 5;
+  if (0x200 < (int)lVar3) {
+    lVar3 = 0x200;
+  }
+  lVar2 = 0;
+  if (0 < (int)lVar3) {
+    lVar3 = ((lVar3 - 1U & 0xffffffff) >> 7) + 1;
+    do {
+      dataCacheBlockTouch(lVar2 + uVar1);
+      lVar2 = lVar2 + 0x80;
+      lVar3 = lVar3 + -1;
+    } while (lVar3 != 0);
+  }
+  lVar3 = (param_3 & 0x7fffffff) << 1;
+  if (0x200 < (int)lVar3) {
+    lVar3 = 0x200;
+  }
+  lVar2 = 0;
+  if (0 < (int)lVar3) {
+    lVar3 = ((lVar3 - 1U & 0xffffffff) >> 7) + 1;
+    do {
+      dataCacheBlockTouch(lVar2 + param_2);
+      lVar2 = lVar2 + 0x80;
+      lVar3 = lVar3 + -1;
+    } while (lVar3 != 0);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    return;
+  }
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
 }
 
 
@@ -241,52 +236,48 @@ void R_SkinXSurfaceWeight1DQB
   
   uVar1 = FUN_82a8cfc4();
   if ((uVar1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f8620,0xbd3,0,0xffffffff82000bdc,0xffffffff821f8618);
   }
   if ((param_6 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f8620,0xbd4,0,0xffffffff82000bdc,0xffffffff821f860c);
   }
   if ((param_6 & 0xf) != 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f8620,0xbd5,0,0xffffffff82000bdc,0xffffffff821f86ac);
   }
-  if ((param_4 & 0xf) == 0) {
-    lVar3 = (param_3 & 0x7ffffff) << 5;
-    if (0x200 < (int)lVar3) {
-      lVar3 = 0x200;
-    }
-    lVar2 = 0;
-    if (0 < (int)lVar3) {
-      lVar3 = ((lVar3 - 1U & 0xffffffff) >> 7) + 1;
-      do {
-        dataCacheBlockTouch(lVar2 + uVar1);
-        lVar2 = lVar2 + 0x80;
-        lVar3 = lVar3 + -1;
-      } while (lVar3 != 0);
-    }
-    lVar3 = (param_3 & 0x7fffffff) << 1;
-    if (0x200 < (int)lVar3) {
-      lVar3 = 0x200;
-    }
-    lVar2 = 0;
-    if (0 < (int)lVar3) {
-      lVar3 = ((lVar3 - 1U & 0xffffffff) >> 7) + 1;
-      do {
-        dataCacheBlockTouch(lVar2 + param_2);
-        lVar2 = lVar2 + 0x80;
-        lVar3 = lVar3 + -1;
-      } while (lVar3 != 0);
-    }
-    if ((param_3 & 0xffffffff) == 0) {
-      return;
-    }
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if ((param_4 & 0xf) != 0) {
+    MyAssertHandler(0xffffffff821f8620,0xbd6,0,0xffffffff82000bdc,0xffffffff821f8674);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff821f8620,0xbd6,0,0xffffffff82000bdc,0xffffffff821f8674);
+  lVar3 = (param_3 & 0x7ffffff) << 5;
+  if (0x200 < (int)lVar3) {
+    lVar3 = 0x200;
+  }
+  lVar2 = 0;
+  if (0 < (int)lVar3) {
+    lVar3 = ((lVar3 - 1U & 0xffffffff) >> 7) + 1;
+    do {
+      dataCacheBlockTouch(lVar2 + uVar1);
+      lVar2 = lVar2 + 0x80;
+      lVar3 = lVar3 + -1;
+    } while (lVar3 != 0);
+  }
+  lVar3 = (param_3 & 0x7fffffff) << 1;
+  if (0x200 < (int)lVar3) {
+    lVar3 = 0x200;
+  }
+  lVar2 = 0;
+  if (0 < (int)lVar3) {
+    lVar3 = ((lVar3 - 1U & 0xffffffff) >> 7) + 1;
+    do {
+      dataCacheBlockTouch(lVar2 + param_2);
+      lVar2 = lVar2 + 0x80;
+      lVar3 = lVar3 + -1;
+    } while (lVar3 != 0);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    return;
+  }
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
 }
 
 
@@ -307,56 +298,52 @@ R_SkinXSurfaceWeight2DQB
   
   uVar1 = FUN_82a8cfc4();
   if ((uVar1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f8620,0xc19,0,0xffffffff82000bdc,0xffffffff821f8618);
   }
   if ((param_6 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f8620,0xc1a,0,0xffffffff82000bdc,0xffffffff821f860c);
   }
   if ((param_6 & 0xf) != 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f8620,0xc1b,0,0xffffffff82000bdc,0xffffffff821f86ac);
   }
-  if ((param_4 & 0xf) == 0) {
-    lVar4 = (param_3 & 0x7ffffff) << 5;
-    if (0x200 < (int)lVar4) {
-      lVar4 = 0x200;
-    }
-    lVar3 = 0;
-    if (0 < (int)lVar4) {
-      lVar4 = ((lVar4 - 1U & 0xffffffff) >> 7) + 1;
-      do {
-        dataCacheBlockTouch(lVar3 + uVar1);
-        lVar3 = lVar3 + 0x80;
-        lVar4 = lVar4 + -1;
-      } while (lVar4 != 0);
-    }
-    lVar4 = (param_3 & 0x7fffffff) << 1;
-    if ((int)lVar4 < 0x201) {
-      uVar2 = 0;
-    }
-    else {
-      lVar4 = 0x200;
-      uVar2 = 0x200;
-    }
-    lVar3 = 0;
-    if (0 < (int)lVar4) {
-      lVar4 = ((lVar4 - 1U & 0xffffffff) >> 7) + 1;
-      do {
-        dataCacheBlockTouch(lVar3 + param_2);
-        lVar3 = lVar3 + 0x80;
-        lVar4 = lVar4 + -1;
-      } while (lVar4 != 0);
-    }
-    if ((param_3 & 0xffffffff) == 0) {
-      return uVar2;
-    }
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if ((param_4 & 0xf) != 0) {
+    MyAssertHandler(0xffffffff821f8620,0xc1c,0,0xffffffff82000bdc,0xffffffff821f8674);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff821f8620,0xc1c,0,0xffffffff82000bdc,0xffffffff821f8674);
+  lVar4 = (param_3 & 0x7ffffff) << 5;
+  if (0x200 < (int)lVar4) {
+    lVar4 = 0x200;
+  }
+  lVar3 = 0;
+  if (0 < (int)lVar4) {
+    lVar4 = ((lVar4 - 1U & 0xffffffff) >> 7) + 1;
+    do {
+      dataCacheBlockTouch(lVar3 + uVar1);
+      lVar3 = lVar3 + 0x80;
+      lVar4 = lVar4 + -1;
+    } while (lVar4 != 0);
+  }
+  lVar4 = (param_3 & 0x7fffffff) << 1;
+  if ((int)lVar4 < 0x201) {
+    uVar2 = 0;
+  }
+  else {
+    lVar4 = 0x200;
+    uVar2 = 0x200;
+  }
+  lVar3 = 0;
+  if (0 < (int)lVar4) {
+    lVar4 = ((lVar4 - 1U & 0xffffffff) >> 7) + 1;
+    do {
+      dataCacheBlockTouch(lVar3 + param_2);
+      lVar3 = lVar3 + 0x80;
+      lVar4 = lVar4 + -1;
+    } while (lVar4 != 0);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    return uVar2;
+  }
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
 }
 
 
@@ -375,52 +362,48 @@ void R_SkinXSurfaceWeight3DQB
   
   uVar1 = FUN_82a8cfc4();
   if ((uVar1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f8620,0xc72,0,0xffffffff82000bdc,0xffffffff821f8618);
   }
   if ((param_6 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f8620,0xc73,0,0xffffffff82000bdc,0xffffffff821f860c);
   }
   if ((param_6 & 0xf) != 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f8620,0xc74,0,0xffffffff82000bdc,0xffffffff821f86ac);
   }
-  if ((param_4 & 0xf) == 0) {
-    lVar3 = (param_3 & 0x7ffffff) << 5;
-    if (0x200 < (int)lVar3) {
-      lVar3 = 0x200;
-    }
-    lVar2 = 0;
-    if (0 < (int)lVar3) {
-      lVar3 = ((lVar3 - 1U & 0xffffffff) >> 7) + 1;
-      do {
-        dataCacheBlockTouch(lVar2 + uVar1);
-        lVar2 = lVar2 + 0x80;
-        lVar3 = lVar3 + -1;
-      } while (lVar3 != 0);
-    }
-    lVar3 = (param_3 & 0x7fffffff) << 1;
-    if (0x200 < (int)lVar3) {
-      lVar3 = 0x200;
-    }
-    lVar2 = 0;
-    if (0 < (int)lVar3) {
-      lVar3 = ((lVar3 - 1U & 0xffffffff) >> 7) + 1;
-      do {
-        dataCacheBlockTouch(lVar2 + param_2);
-        lVar2 = lVar2 + 0x80;
-        lVar3 = lVar3 + -1;
-      } while (lVar3 != 0);
-    }
-    if ((param_3 & 0xffffffff) == 0) {
-      return;
-    }
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if ((param_4 & 0xf) != 0) {
+    MyAssertHandler(0xffffffff821f8620,0xc75,0,0xffffffff82000bdc,0xffffffff821f8674);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff821f8620,0xc75,0,0xffffffff82000bdc,0xffffffff821f8674);
+  lVar3 = (param_3 & 0x7ffffff) << 5;
+  if (0x200 < (int)lVar3) {
+    lVar3 = 0x200;
+  }
+  lVar2 = 0;
+  if (0 < (int)lVar3) {
+    lVar3 = ((lVar3 - 1U & 0xffffffff) >> 7) + 1;
+    do {
+      dataCacheBlockTouch(lVar2 + uVar1);
+      lVar2 = lVar2 + 0x80;
+      lVar3 = lVar3 + -1;
+    } while (lVar3 != 0);
+  }
+  lVar3 = (param_3 & 0x7fffffff) << 1;
+  if (0x200 < (int)lVar3) {
+    lVar3 = 0x200;
+  }
+  lVar2 = 0;
+  if (0 < (int)lVar3) {
+    lVar3 = ((lVar3 - 1U & 0xffffffff) >> 7) + 1;
+    do {
+      dataCacheBlockTouch(lVar2 + param_2);
+      lVar2 = lVar2 + 0x80;
+      lVar3 = lVar3 + -1;
+    } while (lVar3 != 0);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    return;
+  }
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
 }
 
 
@@ -446,23 +429,18 @@ void R_SkinXSurfaceWeight0Quantized
   
   uVar1 = FUN_82a8cfa8();
   if ((uVar1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f8620,0x1162,0,0xffffffff82000bdc,0xffffffff821f8738);
   }
   if ((param_7 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f8620,0x1163,0,0xffffffff82000bdc,0xffffffff821f872c);
   }
   if ((param_7 & 0xf) != 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f8620,0x1164,0,0xffffffff82000bdc,0xffffffff821f86f8);
   }
   if ((param_6 & 0xf) != 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f8620,0x1165,0,0xffffffff82000bdc,0xffffffff821f8570);
   }
   if ((param_4 & 1) != 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f8620,0x1166,0,0xffffffff82000bdc,0xffffffff821f86e0);
   }
   param_2 = param_2 * (int)param_4;
@@ -529,64 +507,115 @@ void R_SkinXSurfaceWeight1QuantizedDQB
   
   uVar1 = FUN_82a8cfac();
   if ((uVar1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f8620,0x11aa,0,0xffffffff82000bdc,0xffffffff821f8738);
   }
   if ((param_8 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f8620,0x11ab,0,0xffffffff82000bdc,0xffffffff821f872c);
   }
   if ((param_8 & 0xf) != 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f8620,0x11ac,0,0xffffffff82000bdc,0xffffffff821f875c);
   }
-  if ((param_6 & 0xf) == 0) {
-    if ((param_4 & 1) == 0) {
-      param_2 = param_2 * (int)param_4;
-      if (0x200 < param_2) {
-        param_2 = 0x200;
-      }
-      lVar2 = 0;
-      if (0 < param_2) {
-        lVar3 = (ulonglong)(param_2 - 1U >> 7) + 1;
-        do {
-          dataCacheBlockTouch(lVar2 + uVar1);
-          lVar2 = lVar2 + 0x80;
-          lVar3 = lVar3 + -1;
-        } while (lVar3 != 0);
-      }
-      lVar2 = (param_4 & 0x7fffffff) << 1;
-      if (0x200 < (int)lVar2) {
-        lVar2 = 0x200;
-      }
-      lVar3 = 0;
-      if (0 < (int)lVar2) {
-        lVar2 = ((lVar2 - 1U & 0xffffffff) >> 7) + 1;
-        do {
-          dataCacheBlockTouch(lVar3 + param_3);
-          lVar3 = lVar3 + 0x80;
-          lVar2 = lVar2 + -1;
-        } while (lVar2 != 0);
-      }
-      altv207_13(in_vs32,in_vs43);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-      halt_baddata();
-    }
-                    /* WARNING: Subroutine does not return */
+  if ((param_6 & 0xf) != 0) {
+    MyAssertHandler(0xffffffff821f8620,0x11ad,0,0xffffffff82000bdc,0xffffffff821f8674);
+  }
+  if ((param_4 & 1) != 0) {
     MyAssertHandler(0xffffffff821f8620,0x11ae,0,0xffffffff82000bdc,0xffffffff821f8744);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff821f8620,0x11ad,0,0xffffffff82000bdc,0xffffffff821f8674);
+  param_2 = param_2 * (int)param_4;
+  if (0x200 < param_2) {
+    param_2 = 0x200;
+  }
+  lVar2 = 0;
+  if (0 < param_2) {
+    lVar3 = (ulonglong)(param_2 - 1U >> 7) + 1;
+    do {
+      dataCacheBlockTouch(lVar2 + uVar1);
+      lVar2 = lVar2 + 0x80;
+      lVar3 = lVar3 + -1;
+    } while (lVar3 != 0);
+  }
+  lVar2 = (param_4 & 0x7fffffff) << 1;
+  if (0x200 < (int)lVar2) {
+    lVar2 = 0x200;
+  }
+  lVar3 = 0;
+  if (0 < (int)lVar2) {
+    lVar2 = ((lVar2 - 1U & 0xffffffff) >> 7) + 1;
+    do {
+      dataCacheBlockTouch(lVar3 + param_3);
+      lVar3 = lVar3 + 0x80;
+      lVar2 = lVar2 + -1;
+    } while (lVar2 != 0);
+  }
+  altv207_13(in_vs32,in_vs43);
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
 }
 
 
 // 082906E50  R_SkinXSurfaceWeight2QuantizedDQB  (gfx_d3d/r_model_skin.cpp:4779)
 
-void R_SkinXSurfaceWeight2QuantizedDQB(void)
+/* WARNING: Control flow encountered bad instruction data */
+
+void R_SkinXSurfaceWeight2QuantizedDQB
+               (undefined8 param_1,int param_2,longlong param_3,ulonglong param_4,undefined8 param_5
+               ,ulonglong param_6,undefined8 param_7,ulonglong param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfb0();
+  ulonglong uVar1;
+  longlong lVar2;
+  longlong lVar3;
+  undefined1 in_vs32 [16];
+  undefined1 in_vs53 [16];
+  
+  uVar1 = FUN_82a8cfb0();
+  if ((uVar1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821f8620,0x12bc,0,0xffffffff82000bdc,0xffffffff821f8738);
+  }
+  if ((param_8 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821f8620,0x12bd,0,0xffffffff82000bdc,0xffffffff821f872c);
+  }
+  if ((param_8 & 0xf) != 0) {
+    MyAssertHandler(0xffffffff821f8620,0x12be,0,0xffffffff82000bdc,0xffffffff821f875c);
+  }
+  if ((param_6 & 0xf) != 0) {
+    MyAssertHandler(0xffffffff821f8620,0x12bf,0,0xffffffff82000bdc,0xffffffff821f8674);
+  }
+  if ((param_4 & 1) != 0) {
+    MyAssertHandler(0xffffffff821f8620,0x12c0,0,0xffffffff82000bdc,0xffffffff821f8744);
+  }
+  param_2 = param_2 * (int)param_4;
+  if (0x200 < param_2) {
+    param_2 = 0x200;
+  }
+  lVar2 = 0;
+  if (0 < param_2) {
+    lVar3 = (ulonglong)(param_2 - 1U >> 7) + 1;
+    do {
+      dataCacheBlockTouch(lVar2 + uVar1);
+      lVar2 = lVar2 + 0x80;
+      lVar3 = lVar3 + -1;
+    } while (lVar3 != 0);
+  }
+  lVar2 = (param_4 & 0x7fffffff) << 1;
+  if (0x200 < (int)lVar2) {
+    lVar2 = 0x200;
+  }
+  lVar3 = 0;
+  if (0 < (int)lVar2) {
+    lVar2 = ((lVar2 - 1U & 0xffffffff) >> 7) + 1;
+    do {
+      dataCacheBlockTouch(lVar3 + param_3);
+      lVar3 = lVar3 + 0x80;
+      lVar2 = lVar2 + -1;
+    } while (lVar2 != 0);
+  }
+  if ((param_4 & 0xffffffff) == 0) {
+    return;
+  }
+  altv207_13(in_vs32,in_vs53);
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
 }
 
 
@@ -607,57 +636,52 @@ void R_SkinXSurfaceWeight3QuantizedDQB
   
   uVar1 = FUN_82a8cfac();
   if ((uVar1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f8620,0x134e,0,0xffffffff82000bdc,0xffffffff821f8738);
   }
   if ((param_8 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f8620,0x134f,0,0xffffffff82000bdc,0xffffffff821f872c);
   }
   if ((param_8 & 0xf) != 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f8620,0x1350,0,0xffffffff82000bdc,0xffffffff821f875c);
   }
-  if ((param_6 & 0xf) == 0) {
-    if ((param_4 & 1) != 0) {
-                    /* WARNING: Subroutine does not return */
-      MyAssertHandler(0xffffffff821f8620,0x1352,0,0xffffffff82000bdc,0xffffffff821f8744);
-    }
-    param_2 = param_2 * (int)param_4;
-    if (0x200 < param_2) {
-      param_2 = 0x200;
-    }
-    lVar2 = 0;
-    if (0 < param_2) {
-      lVar3 = (ulonglong)(param_2 - 1U >> 7) + 1;
-      do {
-        dataCacheBlockTouch(lVar2 + uVar1);
-        lVar2 = lVar2 + 0x80;
-        lVar3 = lVar3 + -1;
-      } while (lVar3 != 0);
-    }
-    lVar2 = (param_4 & 0x7fffffff) << 1;
-    if (0x200 < (int)lVar2) {
-      lVar2 = 0x200;
-    }
-    lVar3 = 0;
-    if (0 < (int)lVar2) {
-      lVar2 = ((lVar2 - 1U & 0xffffffff) >> 7) + 1;
-      do {
-        dataCacheBlockTouch(lVar3 + param_3);
-        lVar3 = lVar3 + 0x80;
-        lVar2 = lVar2 + -1;
-      } while (lVar2 != 0);
-    }
-    if ((param_4 & 0xffffffff) == 0) {
-      return;
-    }
-    altv207_13(in_vs32,in_vs52);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if ((param_6 & 0xf) != 0) {
+    MyAssertHandler(0xffffffff821f8620,0x1351,0,0xffffffff82000bdc,0xffffffff821f8674);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff821f8620,0x1351,0,0xffffffff82000bdc,0xffffffff821f8674);
+  if ((param_4 & 1) != 0) {
+    MyAssertHandler(0xffffffff821f8620,0x1352,0,0xffffffff82000bdc,0xffffffff821f8744);
+  }
+  param_2 = param_2 * (int)param_4;
+  if (0x200 < param_2) {
+    param_2 = 0x200;
+  }
+  lVar2 = 0;
+  if (0 < param_2) {
+    lVar3 = (ulonglong)(param_2 - 1U >> 7) + 1;
+    do {
+      dataCacheBlockTouch(lVar2 + uVar1);
+      lVar2 = lVar2 + 0x80;
+      lVar3 = lVar3 + -1;
+    } while (lVar3 != 0);
+  }
+  lVar2 = (param_4 & 0x7fffffff) << 1;
+  if (0x200 < (int)lVar2) {
+    lVar2 = 0x200;
+  }
+  lVar3 = 0;
+  if (0 < (int)lVar2) {
+    lVar2 = ((lVar2 - 1U & 0xffffffff) >> 7) + 1;
+    do {
+      dataCacheBlockTouch(lVar3 + param_3);
+      lVar3 = lVar3 + 0x80;
+      lVar2 = lVar2 + -1;
+    } while (lVar2 != 0);
+  }
+  if ((param_4 & 0xffffffff) == 0) {
+    return;
+  }
+  altv207_13(in_vs32,in_vs52);
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
 }
 
 
@@ -775,11 +799,23 @@ void R_SkinXSurfaceWeightQuantizedDQB
 
 // 082907EB0  R_SkinXSurfaceSkinnedDQB  (gfx_d3d/r_model_skin.cpp:6135)
 
-void R_SkinXSurfaceSkinnedDQB(void)
+void R_SkinXSurfaceSkinnedDQB
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  ushort *puVar1;
+  
+  puVar1 = (ushort *)FUN_82a8cfd8();
+  if ((*puVar1 >> 3 & 1) == 0) {
+    MyAssertHandler(0xffffffff821f8620,0x17f8,0,0xffffffff82000bdc,0xffffffff821f8794);
+  }
+  if ((*puVar1 >> 2 & 1) == 0) {
+    R_SkinXSurfaceWeightDQB(*(undefined4 *)(puVar1 + 8),puVar1,param_2,param_3,param_4);
+  }
+  else {
+    R_SkinXSurfaceWeightQuantizedDQB(puVar1,param_2,param_3,param_4);
+  }
+  return;
 }
 
 
@@ -812,7 +848,183 @@ void R_MultiplySkelMat(float *param_1,float *param_2,float *param_3)
 void R_SkinXModelCmd(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  byte bVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  ushort uVar5;
+  uint uVar6;
+  uint uVar7;
+  uint *puVar8;
+  uint *puVar9;
+  float *pfVar10;
+  ulonglong uVar11;
+  undefined4 *puVar12;
+  int iVar13;
+  longlong lVar14;
+  uint uVar16;
+  ulonglong uVar15;
+  uint uVar17;
+  uint uVar18;
+  longlong lVar19;
+  char *pcVar20;
+  longlong lVar21;
+  longlong lVar22;
+  longlong lVar23;
+  double dVar24;
+  double dVar25;
+  double dVar26;
+  double dVar27;
+  uint *local_49bc;
+  uint local_49ac;
+  float local_4960;
+  float local_495c;
+  float local_4958;
+  float local_4954;
+  float afStack_48d0 [4660];
+  
+  uVar11 = ZEXT48(&stack0x00000000);
   __savegprlr();
+  puVar12 = (undefined4 *)FUN_82a8d42c();
+  Profile_Begin(0x57);
+  if (puVar12 == (undefined4 *)0x0) {
+    MyAssertHandler(0xffffffff821f8620,0x198e,0,0xffffffff82000bdc,0xffffffff821f8804);
+  }
+  uVar5 = *(ushort *)(puVar12 + 8);
+  if (uVar5 == 0) {
+    MyAssertHandler(0xffffffff821f8620,0x198f,0,0xffffffff82000bdc,0xffffffff821f87f0);
+  }
+  local_49bc = (uint *)*puVar12;
+  uVar18 = 0xffffffff;
+  uVar6 = puVar12[1];
+  if (uVar5 != 0) {
+    local_49ac = (uint)uVar5;
+    dVar25 = 0.5;
+    dVar24 = -0.5;
+    dVar26 = 0.0;
+    dVar27 = 1.0;
+    do {
+      if (*local_49bc == 0xfffffffd) {
+        local_49bc = local_49bc + 1;
+      }
+      else {
+        bVar1 = *(byte *)(local_49bc + 3);
+        uVar16 = (uint)bVar1;
+        if (uVar18 != bVar1) {
+          uVar15 = (ulonglong)CONCAT14(bVar1,uVar16) & 0x7ffffff;
+          lVar23 = uVar15 * 0x20;
+          uVar17 = *(byte *)((int)local_49bc + 0xd) + uVar16;
+          lVar14 = (ulonglong)local_49bc[2] + uVar15 * -0x20;
+          uVar18 = uVar16;
+          if (bVar1 < uVar17) {
+            iVar13 = -(int)lVar14;
+            lVar19 = lVar23 + (uVar11 - 0x48d0);
+            lVar22 = ((ulonglong)CONCAT14(bVar1,uVar16) & 0x3ffffff) * 0x40 + (uVar11 - 0x3098);
+            lVar21 = lVar23 + (ulonglong)uVar6 + 8;
+            lVar23 = lVar23 + lVar14 + 4;
+            uVar7 = uVar16 << 2;
+            do {
+              if ((puVar12[((int)uVar16 >> 5) + 2] & *(uint *)((int)&DAT_82bfd580 + (uVar7 & 0x7c)))
+                  != 0) {
+                puVar8 = (uint *)lVar23;
+                if (((((puVar8[-1] & 0x7f800000) == 0x7f800000) ||
+                     ((*puVar8 & 0x7f800000) == 0x7f800000)) ||
+                    ((puVar8[1] & 0x7f800000) == 0x7f800000)) ||
+                   ((puVar8[2] & 0x7f800000) == 0x7f800000)) {
+                  MyAssertHandler("e:\\jenkins\\workspace\\iw6_validate_code\\iw6\\code_source\\src\\renderer\\../xanim/xanim_public.h"
+                                  ,0x36e,0,&DAT_82000bdc,
+                                  "!IS_NAN((mat->quat)[0]) && !IS_NAN((mat->quat)[1]) && !IS_NAN((mat->quat)[2]) && !IS_NAN((mat->quat)[3])"
+                                 );
+                }
+                if ((puVar8[6] & 0x7f800000) == 0x7f800000) {
+                  MyAssertHandler("e:\\jenkins\\workspace\\iw6_validate_code\\iw6\\code_source\\src\\renderer\\../xanim/xanim_public.h"
+                                  ,0x36f,0,&DAT_82000bdc,"!IS_NAN(mat->transWeight)");
+                }
+                puVar9 = (uint *)lVar21;
+                if ((((puVar9[-2] & 0x7f800000) == 0x7f800000) ||
+                    ((*(uint *)(iVar13 + uVar6 + (int)puVar8) & 0x7f800000) == 0x7f800000)) ||
+                   (((*puVar9 & 0x7f800000) == 0x7f800000 ||
+                    ((puVar9[1] & 0x7f800000) == 0x7f800000)))) {
+                  MyAssertHandler("e:\\jenkins\\workspace\\iw6_validate_code\\iw6\\code_source\\src\\renderer\\../xanim/xanim_public.h"
+                                  ,0x302,0,&DAT_82000bdc,
+                                  "!IS_NAN((mat->quat)[0]) && !IS_NAN((mat->quat)[1]) && !IS_NAN((mat->quat)[2]) && !IS_NAN((mat->quat)[3])"
+                                 );
+                }
+                if ((puVar9[5] & 0x7f800000) == 0x7f800000) {
+                  MyAssertHandler("e:\\jenkins\\workspace\\iw6_validate_code\\iw6\\code_source\\src\\renderer\\../xanim/xanim_public.h"
+                                  ,0x303,0,&DAT_82000bdc,"!IS_NAN(mat->transWeight)");
+                }
+                lVar14 = lVar22 + -0x38;
+                R_MultiplySkelMat(uVar11 - 0x4910,uVar11 - 0x4950,lVar14);
+                pfVar10 = (float *)lVar22;
+                pfVar10[-0xb] = (float)dVar26;
+                pfVar10[-7] = (float)dVar26;
+                pfVar10[-3] = (float)dVar26;
+                pfVar10[1] = (float)dVar27;
+                Axis4ToQuat(lVar14,uVar11 - 0x4960);
+                fVar2 = pfVar10[-1];
+                fVar3 = pfVar10[-2];
+                fVar4 = *pfVar10;
+                *(float *)((int)afStack_48d0 + iVar13 + (int)puVar8) = local_495c;
+                *(float *)lVar19 = local_4960;
+                *(float *)((int)afStack_48d0 + iVar13 + 4 + (int)puVar8) = local_4958;
+                *(float *)((int)afStack_48d0 + iVar13 + 8 + (int)puVar8) = local_4954;
+                *(float *)((int)afStack_48d0 + iVar13 + 0x18 + (int)puVar8) =
+                     (float)((double)(fVar4 * local_4958 + fVar3 * local_4960 + local_495c * fVar2)
+                            * dVar24);
+                *(float *)((int)afStack_48d0 + iVar13 + 0xc + (int)puVar8) =
+                     (float)(-(double)(fVar4 * local_495c -
+                                      (local_4958 * fVar2 + fVar3 * local_4954)) * dVar25);
+                *(float *)((int)afStack_48d0 + iVar13 + 0x10 + (int)puVar8) =
+                     (float)((double)(fVar4 * local_4960 + (local_4954 * fVar2 - fVar3 * local_4958)
+                                     ) * dVar25);
+                *(float *)((int)afStack_48d0 + iVar13 + 0x14 + (int)puVar8) =
+                     (float)((double)(fVar4 * local_4954 + (fVar3 * local_495c - local_4960 * fVar2)
+                                     ) * dVar25);
+              }
+              uVar16 = uVar16 + 1;
+              lVar23 = lVar23 + 0x20;
+              lVar21 = lVar21 + 0x20;
+              lVar19 = lVar19 + 0x20;
+              lVar22 = lVar22 + 0x40;
+              uVar7 = uVar16 * 4;
+            } while ((int)uVar16 < (int)uVar17);
+          }
+        }
+        pcVar20 = 
+        "E:\\Jenkins\\workspace\\iw6_validate_code\\iw6\\code_source\\src\\gfx_d3d\\r_model_skin.cpp"
+        ;
+        if ((int)*local_49bc < -3) {
+          iVar13 = R_GetModelRigidSurfaceSize(local_49bc);
+          local_49bc = (uint *)(iVar13 + (int)local_49bc);
+        }
+        else {
+          uVar16 = local_49bc[5];
+          if (uVar16 == 0) {
+            MyAssertHandler(pcVar20,0x19e5,0,&DAT_82000bdc,"xsurf");
+          }
+          uVar17 = *local_49bc;
+          if ((int)uVar17 < 0) {
+            MyAssertHandler(pcVar20,0x1a0e,0,&DAT_82000bdc,"baseSurf->skinnedCachedOffset >= 0");
+          }
+          uVar15 = (ulonglong)DAT_84515dac;
+          if (uVar15 == 0) {
+            MyAssertHandler(pcVar20,0x1a12,0,&DAT_82000bdc,"gfxBuf.skinnedCacheLockAddr");
+            uVar15 = (ulonglong)DAT_84515dac;
+          }
+          R_SkinXSurfaceSkinnedDQB
+                    (uVar16,((ulonglong)uVar18 & 0x3ffffff) * 0x40 + (uVar11 - 0x30d0),
+                     ((ulonglong)uVar18 & 0x7ffffff) * 0x20 + (uVar11 - 0x48d0),uVar17 + uVar15);
+          local_49bc = local_49bc + 6;
+        }
+      }
+      uVar15 = (ulonglong)local_49ac;
+      local_49ac = (uint)(uVar15 - 1);
+    } while (uVar15 - 1 != 0);
+  }
+  Profile_EndInternal(0);
+  FUN_82a8d478();
+  __restgprlr();
+  return;
 }
 

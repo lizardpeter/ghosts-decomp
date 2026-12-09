@@ -100,7 +100,6 @@ ulonglong Sys_GetTimeAsSeconds(void)
   uVar2 = (ulonglong)(local_50 - lVar1) / 10000000;
   local_50._0_4_ = (int)(uVar2 >> 0x20);
   if (local_50._0_4_ != 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82215118,0x90,0,0xffffffff82000c0c,0xffffffff8221516c);
   }
   return uVar2 & 0xffffffff;

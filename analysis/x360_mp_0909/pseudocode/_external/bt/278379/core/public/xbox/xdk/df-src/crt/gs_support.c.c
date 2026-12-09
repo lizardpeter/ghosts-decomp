@@ -7,7 +7,26 @@
 void __security_init_cookie(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  DWORD DVar1;
+  DWORD DVar2;
+  uint uVar3;
+  undefined8 local_30;
+  LARGE_INTEGER local_28 [5];
+  
   FUN_82c7e52c();
+  local_30 = 0;
+  if (DAT_82e17f60 == 0xbb40e64e) {
+    GetSystemTimeAsFileTime(&local_30);
+    uVar3 = local_30._0_4_ ^ local_30._4_4_;
+    DVar1 = GetCurrentThreadId();
+    DVar2 = GetTickCount();
+    QueryPerformanceCounter(local_28);
+    DAT_82e17f60 = local_28[0].s.LowPart ^ local_28[0].s.HighPart ^ DVar2 ^ DVar1 ^ uVar3;
+    if (DAT_82e17f60 == 0xbb40e64e) {
+      DAT_82e17f60 = 0xbb40e64f;
+    }
+  }
+  DAT_82e17f64 = ~DAT_82e17f60;
+  return;
 }
 

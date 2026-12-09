@@ -50,6 +50,53 @@
 ; 082C61C98  bdPerformanceValue::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdMatchMaking/bdPerformanceValue.cpp:31)
   082C61C98  7D8802A6             mfspr r12,LR
   082C61C9C  4801C88D             bl 0x82c7e528
+  082C61CA0  3BE1FF70             subi r31,r1,0x90
+  082C61CA4  9421FF70             stwu r1,-0x90(r1)
+  082C61CA8  7C7D1B78             or r29,r3,r3
+  082C61CAC  909F00AC             stw r4,0xac(r31)
+  082C61CB0  7C9C2378             or r28,r4,r4
+  082C61CB4  3BC00000             li r30,0x0
+  082C61CB8  80640000             lwz r3,0x0(r4)
+  082C61CBC  389F0050             addi r4,r31,0x50
+  082C61CC0  FBDF0050             std r30,0x50(r31)
+  082C61CC4  4BFEC1D5             bl 0x82c4de98
+  082C61CC8  E97F0050             ld r11,0x50(r31)
+  082C61CCC  546A063F             rlwinm. r10,r3,0x0,0x18,0x1f
+  082C61CD0  FBDF0058             std r30,0x58(r31)
+  082C61CD4  F97D0008             std r11,0x8(r29)
+  082C61CD8  4182001C             beq 0x82c61cf4
+  082C61CDC  389F0058             addi r4,r31,0x58
+  082C61CE0  807C0000             lwz r3,0x0(r28)
+  082C61CE4  4BFEC14D             bl 0x82c4de30
+  082C61CE8  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082C61CEC  39600001             li r11,0x1
+  082C61CF0  40820008             bne 0x82c61cf8
+LAB_82c61cf4:
+  082C61CF4  7FCBF378             or r11,r30,r30
+LAB_82c61cf8:
+  082C61CF8  E95F0058             ld r10,0x58(r31)
+  082C61CFC  557E063F             rlwinm. r30,r11,0x0,0x18,0x1f
+  082C61D00  F95D0010             std r10,0x10(r29)
+  082C61D04  40820038             bne 0x82c61d3c
+  082C61D08  3D00822B             lis r8,-0x7dd5
+  082C61D0C  3D60822B             lis r11,-0x7dd5
+  082C61D10  3D40822B             lis r10,-0x7dd5
+  082C61D14  3CA08223             lis r5,-0x7ddd
+  082C61D18  3C80822B             lis r4,-0x7dd5
+  082C61D1C  38C85CD0             addi r6,r8,0x5cd0
+  082C61D20  392B315C             addi r9,r11,0x315c
+  082C61D24  38EA5CAC             addi r7,r10,0x5cac
+  082C61D28  38A51A24             addi r5,r5,0x1a24
+  082C61D2C  3884FA8C             subi r4,r4,0x574
+  082C61D30  3900002A             li r8,0x2a
+  082C61D34  38600002             li r3,0x2
+  082C61D38  4800DEF1             bl 0x82c6fc28
+LAB_82c61d3c:
+  082C61D3C  7F83E378             or r3,r28,r28
+  082C61D40  4B6EEDF9             bl 0x82350b38
+  082C61D44  7FC3F378             or r3,r30,r30
+  082C61D48  383F0090             addi r1,r31,0x90
+  082C61D4C  4801C82C             b 0x82c7e578
 
 ; 082C61C30  bdPerformanceValue::sizeOf  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdMatchMaking/bdPerformanceValue.cpp:48)
   082C61C30  38600018             li r3,0x18

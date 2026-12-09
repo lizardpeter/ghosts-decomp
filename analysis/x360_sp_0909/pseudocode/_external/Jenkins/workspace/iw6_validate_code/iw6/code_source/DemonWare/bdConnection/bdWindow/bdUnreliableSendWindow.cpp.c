@@ -22,7 +22,6 @@ void bdQueue<bdReference<bdDataChunk>_>__dequeue(undefined4 *param_1)
   undefined4 local_20 [4];
   
   if (param_1[2] == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8224b038,0x14,0,0xffffffff82000fd4,0xffffffff8224aff8,
                     0xffffffff8224b0e0);
   }
@@ -45,42 +44,58 @@ void bdUnreliableSendWindow___bdUnreliableSendWindow(undefined4 *param_1)
 
 // 082AAF518  bdUnreliableSendWindow::add  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdWindow/bdUnreliableSendWindow.cpp:24)
 
-void bdUnreliableSendWindow__add(void)
+void bdUnreliableSendWindow__add(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar1;
+  
+  iVar1 = FUN_82a8cfdc();
+  if (*(int *)param_2 == 0) {
+    MyAssertHandler(0xffffffff82251bb8,0x19,0,0xffffffff82000fd4,0xffffffff8225176c,
+                    0xffffffff82251b9c);
+  }
+  bdLinkedList<bdReference<bdRemoteTask>_>__insertAfter
+            (iVar1 + 8,*(undefined4 *)(iVar1 + 0xc),param_2);
+  bdReference<bdTaskByteBuffer>___bdReference<bdTaskByteBuffer>(param_2);
+  return;
 }
 
 
 // 082AAF2E8  bdUnreliableSendWindow::getDataToSend  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdWindow/bdUnreliableSendWindow.cpp:30)
 
-/* WARNING: Removing unreachable block (ram,0x82aaf380) */
 /* WARNING: Removing unreachable block (ram,0x82aaf398) */
 /* WARNING: Removing unreachable block (ram,0x82aaf39c) */
 /* WARNING: Removing unreachable block (ram,0x82aaf3ac) */
 /* WARNING: Removing unreachable block (ram,0x82aaf3b0) */
-/* WARNING: Removing unreachable block (ram,0x82aaf3b8) */
-/* WARNING: Removing unreachable block (ram,0x82aaf3cc) */
-/* WARNING: Removing unreachable block (ram,0x82aaf3e0) */
 
-void bdUnreliableSendWindow__getDataToSend(void)
+void bdUnreliableSendWindow__getDataToSend(undefined8 param_1,undefined8 param_2)
 
 {
   int iVar2;
   undefined8 uVar1;
-  undefined1 local_60 [96];
+  char cVar3;
+  undefined1 local_60 [4];
+  undefined1 local_5c [92];
   
   iVar2 = FUN_82a8cfc4();
-  if (*(int *)(iVar2 + 0x10) == 0) {
-    bdReference<bdTaskByteBuffer>___bdReference<bdTaskByteBuffer>(local_60);
-    return;
+  if (*(int *)(iVar2 + 0x10) != 0) {
+    cVar3 = '\x01';
+    do {
+      if (cVar3 == '\0') break;
+      uVar1 = bdQueue<bdUnicastConnection::bdControlChunkStore>__peek(iVar2 + 8);
+      bdReference<bdMessage>__operator_(local_60,uVar1);
+      MyAssertHandler(0xffffffff82251bb8,0x25,0,0xffffffff82000fd4,0xffffffff8225176c,
+                      0xffffffff82251b9c);
+      bdDataChunk__setSequenceNumber(0,*(undefined2 *)(iVar2 + 4));
+      cVar3 = bdPacket__addChunk(param_2,local_5c);
+      if (cVar3 != '\0') {
+        *(short *)(iVar2 + 4) = *(short *)(iVar2 + 4) + 1;
+        bdQueue<bdReference<bdDataChunk>_>__dequeue(iVar2 + 8);
+      }
+    } while (*(int *)(iVar2 + 0x10) != 0);
   }
-  uVar1 = bdQueue<bdUnicastConnection::bdControlChunkStore>__peek(iVar2 + 8);
-  bdReference<bdMessage>__operator_(local_60,uVar1);
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff82251bb8,0x25,0,0xffffffff82000fd4,0xffffffff8225176c,0xffffffff82251b9c
-                 );
+  bdReference<bdTaskByteBuffer>___bdReference<bdTaskByteBuffer>(local_60);
+  return;
 }
 
 
@@ -89,8 +104,39 @@ void bdUnreliableSendWindow__getDataToSend(void)
 void bdLinkedList<bdReference<bdDataChunk>_>__clear(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar1;
+  int iVar2;
+  int *piVar3;
+  
+  piVar3 = (int *)FUN_82a8cfdc();
+  while( true ) {
+    if (*piVar3 == 0) break;
+    iVar1 = *piVar3;
+    iVar2 = *(int *)(iVar1 + 4);
+    if (iVar1 != 0) {
+      bdReference<bdTaskByteBuffer>___bdReference<bdTaskByteBuffer>(iVar1);
+      bdMemory__deallocate(iVar1);
+    }
+    *piVar3 = iVar2;
+  }
+  piVar3[1] = 0;
+  piVar3[2] = 0;
+  return;
+}
+
+
+// 082AAF428  bdUnreliableSendWindow::reset  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdWindow/bdUnreliableSendWindow.cpp:50)
+
+void bdUnreliableSendWindow__reset(int param_1)
+
+{
+  *(undefined2 *)(param_1 + 4) = 0;
+  if (*(int *)(param_1 + 0x10) != 0) {
+    do {
+      bdQueue<bdReference<bdDataChunk>_>__dequeue(param_1 + 8);
+    } while (*(int *)(param_1 + 0x10) != 0);
+  }
+  return;
 }
 
 

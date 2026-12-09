@@ -5,8 +5,87 @@
 void GScr_SpawnLoopingSound(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar3;
+  undefined8 uVar1;
+  uint uVar4;
+  undefined8 uVar2;
+  char cVar6;
+  undefined2 uVar5;
+  double dVar7;
+  double dVar8;
+  double dVar9;
+  undefined4 local_60;
+  undefined4 local_5c;
+  undefined4 local_58;
+  undefined4 local_50;
+  undefined4 local_4c;
+  undefined4 local_48;
+  
   FUN_82a8cfdc();
+  if (DAT_8430adb4 < 0x400) {
+    iVar3 = Scr_GetNumParam();
+    if (((iVar3 == 4) || (iVar3 = Scr_GetNumParam(), iVar3 == 3)) ||
+       (iVar3 = Scr_GetNumParam(), iVar3 == 2)) {
+      if (DAT_83828760 == 0) {
+        Scr_Error(0xffffffff821c0400);
+      }
+      else {
+        uVar1 = Scr_GetString(0);
+        Scr_GetVector(1,&local_50);
+        uVar4 = Scr_GetNumParam();
+        dVar7 = 0.0;
+        if (uVar4 < 3) {
+          local_60 = 0;
+          local_5c = 0;
+          local_58 = 0;
+        }
+        else {
+          Scr_GetVector(2,&local_60);
+        }
+        iVar3 = Com_FindSoundAlias(uVar1);
+        if (iVar3 == 0) {
+          uVar2 = va(0xffffffff82073458,uVar1);
+          Scr_ParamError(0,uVar2);
+        }
+        cVar6 = Com_IsSoundAliasLooping(iVar3);
+        if (cVar6 == '\0') {
+          uVar2 = va(0xffffffff821c03c4,uVar1);
+          Scr_ParamError(0,uVar2);
+        }
+        iVar3 = *(int *)(iVar3 + 4);
+        dVar9 = (double)*(float *)(iVar3 + 0x30);
+        dVar8 = (double)*(float *)(iVar3 + 0x34);
+        cVar6 = SND_IsAliasChannel3D(*(int *)(iVar3 + 0x3c) >> 9 & 0x7f);
+        if ((cVar6 == '\0') && ((*(uint *)(iVar3 + 0x3c) & 0x40) == 0)) {
+          dVar8 = 1.0000000150474662e+30;
+          dVar9 = dVar7;
+        }
+        if ((*(uint *)(iVar3 + 0x3c) & 0x40) == 0) {
+          dVar9 = dVar7;
+        }
+        iVar3 = DAT_8430adb4 * 0x24;
+        *(undefined4 *)(&DAT_8430adb8 + iVar3) = local_50;
+        *(undefined4 *)(&DAT_8430adbc + iVar3) = local_4c;
+        *(undefined4 *)(&DAT_8430adc0 + iVar3) = local_48;
+        *(undefined4 *)(&DAT_8430adc4 + iVar3) = local_60;
+        *(undefined4 *)(&DAT_8430adc8 + iVar3) = local_5c;
+        *(undefined4 *)(&DAT_8430adcc + iVar3) = local_58;
+        *(float *)(&DAT_8430add0 + iVar3) = (float)(dVar9 * dVar9);
+        *(float *)(&DAT_8430add4 + iVar3) = (float)(dVar8 * dVar8);
+        uVar5 = G_SoundAliasIndexPermanent(uVar1);
+        iVar3 = DAT_8430adb4 * 0x24;
+        DAT_8430adb4 = DAT_8430adb4 + 1;
+        *(undefined2 *)(&DAT_8430add8 + iVar3) = uVar5;
+      }
+    }
+    else {
+      Scr_Error(0xffffffff821c0444);
+    }
+  }
+  else {
+    Scr_Error(0xffffffff821c0478);
+  }
+  return;
 }
 
 
@@ -30,13 +109,21 @@ void SV_ClearServerCulledSounds(void)
 }
 
 
+// 082843060  SV_GetMaxSoundInfo  (server/sv_server_culled_sounds.cpp:114)
+
+undefined4 SV_GetMaxSoundInfo(void)
+
+{
+  return DAT_8430adb4;
+}
+
+
 // 082843070  SV_GetServerSoundInfo  (server/sv_server_culled_sounds.cpp:120)
 
 longlong SV_GetServerSoundInfo(ulonglong param_1)
 
 {
   if (0x3ff < (param_1 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821c0320,0x79,0,0xffffffff821c0380,param_1,0x400);
   }
   return (param_1 + (param_1 & 0x1fffffff) * 8 & 0x3fffffff) * 4 + -0x7bcf5248;

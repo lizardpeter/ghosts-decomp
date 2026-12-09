@@ -13,13 +13,38 @@ void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)
 }
 
 
-// 08256C800  ClientScr_ReadOnly  (game/g_client_fields.cpp:553)
+// 08256C7A0  ClientScr_GetName  (game/g_client_fields.cpp:517)
 
-void ClientScr_ReadOnly(void)
+void ClientScr_GetName(ulonglong param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  if ((param_1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82071d50,0x206,0,0xffffffff82000bdc,0xffffffff82069994);
+  }
+  Scr_AddString(param_1 + 0xb2d4);
+  return;
+}
+
+
+// 08256C800  ClientScr_ReadOnly  (game/g_client_fields.cpp:553)
+
+void ClientScr_ReadOnly(undefined8 param_1,ulonglong param_2)
+
+{
+  int iVar2;
+  undefined8 uVar1;
+  
+  iVar2 = FUN_82a8cfdc();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff82071d50,0x22a,0,0xffffffff82000bdc,0xffffffff82069994);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82071d50,0x22b,0,0xffffffff82000bdc,0xffffffff82069a2c);
+  }
+  uVar1 = SL_ConvertToString(*(undefined2 *)*(undefined4 *)param_2);
+  va(0xffffffff82071da4,uVar1);
+  Scr_Error();
+  return;
 }
 
 
@@ -35,41 +60,86 @@ void GScr_AddFieldsForClient(void)
   FUN_82a8cfc4();
   ppuVar3 = &PTR_DAT_82071c78;
   iVar2 = 0;
-  while( true ) {
+  do {
     uVar1 = iVar2 / 0x18;
     if ((uVar1 & 0xe000) != 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82071d50,0x3fd,0,0xffffffff82000bdc,0xffffffff82071dc4);
     }
-    if (uVar1 != (uVar1 & 0xffff)) break;
+    if (uVar1 != (uVar1 & 0xffff)) {
+      MyAssertHandler(0xffffffff82071d50,0x3fe,0,0xffffffff82000bdc,0xffffffff82071de4);
+    }
     Scr_AddClassField(0,*(undefined2 *)*ppuVar3,ppuVar3[1],uVar1 & 0xffff | 0x6000);
     ppuVar3 = ppuVar3 + 6;
     iVar2 = iVar2 + 0x18;
-    if (*ppuVar3 == (undefined *)0x0) {
-      return;
-    }
-  }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff82071d50,0x3fe,0,0xffffffff82000bdc,0xffffffff82071de4);
+  } while (*ppuVar3 != (undefined *)0x0);
+  return;
 }
 
 
 // 08256C958  Scr_SetClientField  (game/g_client_fields.cpp:1034)
 
-void Scr_SetClientField(void)
+void Scr_SetClientField(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int iVar1;
+  ulonglong uVar2;
+  longlong lVar3;
+  
+  uVar2 = FUN_82a8cfd8();
+  if ((uVar2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82071d50,0x40d,0,0xffffffff82000bdc,0xffffffff8203147c);
+  }
+  if (7 < (param_2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff82071d50,0x40e,0,0xffffffff82000bdc,0xffffffff82071e28);
+  }
+  if ((int)param_2 < 0) {
+    MyAssertHandler(0xffffffff82071d50,0x40f,0,0xffffffff82000bdc,0xffffffff82071e1c);
+  }
+  lVar3 = (param_2 + (param_2 & 0x7fffffff) * 2 & 0x1fffffff) * 8 + -0x7df8e388;
+  iVar1 = (int)lVar3;
+  if (*(code **)(iVar1 + 0x10) == (code *)0x0) {
+    if (*(int *)(iVar1 + 8) == 0) {
+      MyAssertHandler(0xffffffff82071d50,0x419,0,0xffffffff82000bdc,0xffffffff82071e14);
+    }
+    Scr_SetGenericField(uVar2,*(undefined4 *)(iVar1 + 0xc),*(undefined4 *)(iVar1 + 8));
+  }
+  else {
+    (**(code **)(iVar1 + 0x10))(uVar2,lVar3);
+  }
+  return;
 }
 
 
 // 08256CA68  Scr_GetClientField  (game/g_client_fields.cpp:1060)
 
-void Scr_GetClientField(void)
+void Scr_GetClientField(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int iVar1;
+  ulonglong uVar2;
+  longlong lVar3;
+  
+  uVar2 = FUN_82a8cfd8();
+  if ((uVar2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82071d50,0x427,0,0xffffffff82000bdc,0xffffffff8203147c);
+  }
+  if (7 < (param_2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff82071d50,0x428,0,0xffffffff82000bdc,0xffffffff82071e28);
+  }
+  if ((int)param_2 < 0) {
+    MyAssertHandler(0xffffffff82071d50,0x429,0,0xffffffff82000bdc,0xffffffff82071e1c);
+  }
+  lVar3 = (param_2 + (param_2 & 0x7fffffff) * 2 & 0x1fffffff) * 8 + -0x7df8e388;
+  iVar1 = (int)lVar3;
+  if (*(code **)(iVar1 + 0x14) == (code *)0x0) {
+    if (*(int *)(iVar1 + 8) == 0) {
+      MyAssertHandler(0xffffffff82071d50,0x433,0,0xffffffff82000bdc,0xffffffff82071e14);
+    }
+    Scr_GetGenericField(uVar2,*(undefined4 *)(iVar1 + 0xc),*(undefined4 *)(iVar1 + 8));
+  }
+  else {
+    (**(code **)(iVar1 + 0x14))(uVar2,lVar3);
+  }
+  return;
 }
 

@@ -6,7 +6,6 @@ uint CastScriptString(uint param_1)
 
 {
   if ((param_1 & 0xffff) != param_1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820564d0,0x17,0,0xffffffff82000bdc,0xffffffff8205652c);
   }
   return param_1 & 0xffff;
@@ -18,8 +17,19 @@ uint CastScriptString(uint param_1)
 void Load_ScriptStringCustom(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  uint uVar1;
+  ushort *puVar2;
+  
+  puVar2 = (ushort *)FUN_82a8cfdc();
+  if (*DAT_82fe60a8 <= (uint)*puVar2) {
+    MyAssertHandler(0xffffffff820564d0,0x1e,0,0xffffffff82056560);
+  }
+  uVar1 = *(uint *)((uint)*puVar2 * 4 + DAT_82fe60a8[1]);
+  if ((uVar1 & 0xffff) != uVar1) {
+    MyAssertHandler(0xffffffff820564d0,0x17,0,0xffffffff82000bdc,0xffffffff8205652c);
+  }
+  *puVar2 = (ushort)uVar1;
+  return;
 }
 
 

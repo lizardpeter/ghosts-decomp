@@ -3,3 +3,34 @@
 ; 082C7D930  mp_prime_is_divisible  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtommath-0.41/bn_mp_prime_is_divisible.c:24)
   082C7D930  7D8802A6             mfspr r12,LR
   082C7D934  48000BF5             bl 0x82c7e528
+  082C7D938  9421FF80             stwu r1,-0x80(r1)
+  082C7D93C  3D60822C             lis r11,-0x7dd4
+  082C7D940  39400000             li r10,0x0
+  082C7D944  3BCBAD08             subi r30,r11,0x52f8
+  082C7D948  7C7D1B78             or r29,r3,r3
+  082C7D94C  91440000             stw r10,0x0(r4)
+  082C7D950  7C9C2378             or r28,r4,r4
+  082C7D954  7FDFF378             or r31,r30,r30
+LAB_82c7d958:
+  082C7D958  38A10050             addi r5,r1,0x50
+  082C7D95C  809F0000             lwz r4,0x0(r31)
+  082C7D960  7FA3EB78             or r3,r29,r29
+  082C7D964  4BFFB685             bl 0x82c78fe8
+  082C7D968  2F030000             cmpwi cr6,r3,0x0
+  082C7D96C  409A0034             bne cr6,0x82c7d9a0
+  082C7D970  81610050             lwz r11,0x50(r1)
+  082C7D974  2B0B0000             cmplwi cr6,r11,0x0
+  082C7D978  419A001C             beq cr6,0x82c7d994
+  082C7D97C  3BFF0004             addi r31,r31,0x4
+  082C7D980  397E0400             addi r11,r30,0x400
+  082C7D984  7F1F5800             cmpw cr6,r31,r11
+  082C7D988  4198FFD0             blt cr6,0x82c7d958
+  082C7D98C  38210080             addi r1,r1,0x80
+  082C7D990  48000BE8             b 0x82c7e578
+LAB_82c7d994:
+  082C7D994  39600001             li r11,0x1
+  082C7D998  38600000             li r3,0x0
+  082C7D99C  917C0000             stw r11,0x0(r28)
+LAB_82c7d9a0:
+  082C7D9A0  38210080             addi r1,r1,0x80
+  082C7D9A4  48000BD4             b 0x82c7e578

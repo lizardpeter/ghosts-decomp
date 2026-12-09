@@ -25,7 +25,6 @@ void DB_SetAlwaysLoadedMaterialBase(ulonglong param_1)
   ulonglong uVar2;
   
   if ((param_1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82099e58,0x4b,0,0xffffffff82000c0c,0xffffffff82010338);
   }
   uVar2 = DB_GetMaterialIndex(param_1);
@@ -46,7 +45,6 @@ void DB_SetAlwaysLoadedMaterialLow(ulonglong param_1)
   ulonglong uVar2;
   
   if ((param_1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82099e58,0x56,0,0xffffffff82000c0c,0xffffffff82010338);
   }
   uVar2 = DB_GetMaterialIndex(param_1);
@@ -67,7 +65,6 @@ void DB_SetAlwaysLoadedMaterialMiddle(ulonglong param_1)
   ulonglong uVar2;
   
   if ((param_1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82099e58,0x61,0,0xffffffff82000c0c,0xffffffff82010338);
   }
   uVar2 = DB_GetMaterialIndex(param_1);
@@ -88,7 +85,6 @@ void DB_SetAlwaysLoadedMaterialHigh(ulonglong param_1)
   ulonglong uVar2;
   
   if ((param_1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82099e58,0x6c,0,0xffffffff82000c0c,0xffffffff82010338);
   }
   uVar2 = DB_GetMaterialIndex(param_1);
@@ -118,8 +114,46 @@ void DB_SetAlwaysLoadedMaterialAll(undefined8 param_1)
 void DB_SetAlwaysLoadedDecal(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  uint uVar1;
+  int iVar3;
+  ulonglong uVar2;
+  ulonglong uVar4;
+  longlong lVar5;
+  int *piVar6;
+  
+  iVar3 = FUN_82c7e520();
+  piVar6 = *(int **)(iVar3 + 0xc0);
+  for (uVar4 = (ulonglong)*(byte *)(iVar3 + 0xb5); uVar4 != 0; uVar4 = uVar4 - 1) {
+    lVar5 = 2;
+    do {
+      iVar3 = *piVar6;
+      if (iVar3 != 0) {
+        uVar2 = DB_GetMaterialIndex(iVar3);
+        uVar1 = (uint)((uVar2 & 0xffffffff) >> 3) & 0x1ffffffc;
+        *(uint *)((int)&DAT_83854300 + uVar1) =
+             *(uint *)((int)&DAT_82dffc80 + ((uint)((uVar2 & 0xffffffff) << 2) & 0x7c)) |
+             *(uint *)((int)&DAT_83854300 + uVar1);
+        uVar2 = DB_GetMaterialIndex(iVar3);
+        uVar1 = (uint)((uVar2 & 0xffffffff) >> 3) & 0x1ffffffc;
+        *(uint *)((int)&DAT_83854580 + uVar1) =
+             *(uint *)((int)&DAT_82dffc80 + ((uint)((uVar2 & 0xffffffff) << 2) & 0x7c)) |
+             *(uint *)((int)&DAT_83854580 + uVar1);
+        uVar2 = DB_GetMaterialIndex(iVar3);
+        uVar1 = (uint)((uVar2 & 0xffffffff) >> 3) & 0x1ffffffc;
+        *(uint *)(&DAT_83854800 + uVar1) =
+             *(uint *)((int)&DAT_82dffc80 + ((uint)((uVar2 & 0xffffffff) << 2) & 0x7c)) |
+             *(uint *)(&DAT_83854800 + uVar1);
+        uVar2 = DB_GetMaterialIndex(iVar3);
+        uVar1 = (uint)((uVar2 & 0xffffffff) >> 3) & 0x1ffffffc;
+        *(uint *)(&DAT_83854a80 + uVar1) =
+             *(uint *)((int)&DAT_82dffc80 + ((uint)((uVar2 & 0xffffffff) << 2) & 0x7c)) |
+             *(uint *)(&DAT_83854a80 + uVar1);
+      }
+      lVar5 = lVar5 + -1;
+      piVar6 = piVar6 + 1;
+    } while (lVar5 != 0);
+  }
+  return;
 }
 
 
@@ -169,7 +203,6 @@ void DB_SetAlwaysLoadedFX(void)
         if (uVar5 < 2) {
           if (uVar5 == 0) {
             if (*piVar6 != 0) {
-                    /* WARNING: Subroutine does not return */
               MyAssertHandler(0xffffffff82099e58,0xd5,0,0xffffffff82000c0c,0xffffffff82099eb0);
             }
           }
@@ -224,68 +257,113 @@ void DB_SetAlwaysLoadedTracer(int param_1)
 void DB_SetAlwaysLoadedMaterials(undefined8 param_1,int param_2)
 
 {
-  uint uVar1;
-  int iVar2;
-  uint *puVar3;
-  ulonglong uVar4;
-  uint uVar5;
-  ushort *puVar6;
-  ulonglong uVar7;
-  uint uVar8;
+  ushort uVar1;
+  uint uVar2;
+  int iVar3;
+  uint *puVar4;
+  ulonglong uVar5;
+  uint uVar6;
+  ushort *puVar7;
+  ulonglong uVar8;
   
-  puVar3 = (uint *)FUN_82c7e4f4();
-  uVar4 = 0;
+  puVar4 = (uint *)FUN_82c7e4f4();
+  uVar5 = 0;
   do {
-    uVar5 = *puVar3;
-    while (uVar7 = LZCOUNT(uVar5), uVar7 < 0x20) {
-      if (0x20 < uVar7) {
-                    /* WARNING: Subroutine does not return */
-        MyAssertHandler(0xffffffff82005fb8,0x5e9,0,0xffffffff82099e28,uVar7,0x21);
+    uVar6 = *puVar4;
+    while (uVar8 = LZCOUNT(uVar6), uVar8 < 0x20) {
+      if (0x20 < uVar8) {
+        MyAssertHandler(0xffffffff82005fb8,0x5e9,0,0xffffffff82099e28,uVar8,0x21);
       }
-      uVar8 = *(uint *)((int)&DAT_82dffc80 + (int)(uVar7 << 2));
-      if ((uVar8 & uVar5) == 0) {
-                    /* WARNING: Subroutine does not return */
+      uVar2 = *(uint *)((int)&DAT_82dffc80 + (int)(uVar8 << 2));
+      if ((uVar2 & uVar6) == 0) {
         MyAssertHandler(0xffffffff82099e58,0x101,0,0xffffffff82000c0c,0xffffffff82099ed8);
       }
-      uVar5 = uVar5 & ~uVar8;
-      iVar2 = (int)((uVar4 + uVar7 + (uVar4 + uVar7 & 0x7fffffff) * 2 & 0xffffffff) << 2);
-      uVar7 = (ulonglong)*(uint *)(&DAT_8383fa00 + iVar2);
-      if (uVar7 == 0) {
-                    /* WARNING: Subroutine does not return */
+      uVar6 = uVar6 & ~uVar2;
+      iVar3 = (int)((uVar5 + uVar8 + (uVar5 + uVar8 & 0x7fffffff) * 2 & 0xffffffff) << 2);
+      uVar8 = (ulonglong)*(uint *)(&DAT_8383fa00 + iVar3);
+      if (uVar8 == 0) {
         MyAssertHandler(0xffffffff82099e58,0x107,0,0xffffffff82000c0c,0xffffffff82099ee4);
       }
-      puVar6 = *(ushort **)(&DAT_8383fa04 + iVar2);
-      if (puVar6 == (ushort *)0x0) {
-                    /* WARNING: Subroutine does not return */
+      puVar7 = *(ushort **)(&DAT_8383fa04 + iVar3);
+      if (puVar7 == (ushort *)0x0) {
         MyAssertHandler(0xffffffff82099e58,0x10a,0,0xffffffff82000c0c,0xffffffff82099ef4);
       }
-      for (; uVar7 != 0; uVar7 = uVar7 - 1) {
-        uVar8 = (uint)*puVar6;
-        if (0x139f < uVar8) {
-                    /* WARNING: Subroutine does not return */
-          MyAssertHandler(0xffffffff82099e58,0x10f,0,0xffffffff82099f00,uVar8,0x13a0);
+      for (; uVar8 != 0; uVar8 = uVar8 - 1) {
+        uVar1 = *puVar7;
+        if (0x139f < uVar1) {
+          MyAssertHandler(0xffffffff82099e58,0x10f,0,0xffffffff82099f00,uVar1,0x13a0);
         }
-        uVar1 = *puVar6 >> 3 & 0x1ffffffc;
-        puVar6 = puVar6 + 2;
-        *(uint *)(uVar1 + param_2) = (&DAT_82dffc80)[uVar8 & 0x1f] | *(uint *)(uVar1 + param_2);
+        uVar2 = uVar1 >> 3 & 0x1ffffffc;
+        puVar7 = puVar7 + 2;
+        *(uint *)(uVar2 + param_2) = (&DAT_82dffc80)[uVar1 & 0x1f] | *(uint *)(uVar2 + param_2);
       }
     }
-    uVar4 = uVar4 + 0x20;
-    puVar3 = puVar3 + 1;
-    if (0x91f < (uVar4 & 0xffffffff)) {
-      return;
-    }
-  } while( true );
+    uVar5 = uVar5 + 0x20;
+    puVar4 = puVar4 + 1;
+  } while ((uVar5 & 0xffffffff) < 0x920);
+  return;
 }
 
 
 // 0825A1040  DB_SetAlwaysLoadedImagesForMaterial  (database/db_alwaysloaded.cpp:281)
 
-void DB_SetAlwaysLoadedImagesForMaterial(void)
+void DB_SetAlwaysLoadedImagesForMaterial(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e500();
+  uint uVar1;
+  int iVar2;
+  uint *puVar4;
+  ulonglong uVar3;
+  uint uVar5;
+  uint uVar6;
+  ushort *puVar7;
+  ulonglong uVar8;
+  
+  puVar4 = (uint *)FUN_82c7e500();
+  uVar5 = 0;
+  do {
+    uVar6 = *puVar4;
+    while (uVar8 = LZCOUNT(uVar6), uVar8 < 0x20) {
+      if (0x20 < uVar8) {
+        MyAssertHandler(0xffffffff82005fb8,0x5e9,0,0xffffffff82099e28,uVar8,0x21);
+      }
+      uVar1 = *(uint *)((int)&DAT_82dffc80 + (int)(uVar8 << 2));
+      if ((uVar1 & uVar6) == 0) {
+        MyAssertHandler(0xffffffff82099e58,0x134,0,0xffffffff82000c0c,0xffffffff82099ed8);
+      }
+      iVar2 = (uVar5 + (int)uVar8) * 0x1c;
+      uVar6 = uVar6 & ~uVar1;
+      uVar8 = (ulonglong)*(ushort *)(&DAT_8381d488 + iVar2);
+      if (uVar8 != 0) {
+        puVar7 = *(ushort **)(&DAT_8381d494 + iVar2);
+        if (puVar7 == (ushort *)0x0) {
+          MyAssertHandler(0xffffffff82099e58,0x13d,0,0xffffffff82000c0c,0xffffffff82099f3c);
+        }
+        for (; uVar8 != 0; uVar8 = uVar8 - 1) {
+          uVar3 = (ulonglong)*puVar7;
+          if (uVar3 < 0x1680) {
+            if (uVar3 < 0x14c0) {
+              uVar3 = param_2 * 0x14c0 + uVar3;
+              uVar1 = (uint)((uVar3 & 0xffffffff) >> 3) & 0x1ffffffc;
+              *(uint *)((int)&DAT_83869f80 + uVar1) =
+                   *(uint *)((int)&DAT_82dffc80 + ((uint)((uVar3 & 0xffffffff) << 2) & 0x7c)) |
+                   *(uint *)((int)&DAT_83869f80 + uVar1);
+            }
+            else {
+              CheckTransientImageIndexIsUnmapped();
+            }
+          }
+          else {
+            DB_CheckPermanentImageIndex();
+          }
+          puVar7 = puVar7 + 1;
+        }
+      }
+    }
+    uVar5 = uVar5 + 0x20;
+    puVar4 = puVar4 + 1;
+  } while (uVar5 < 0x13a0);
+  return;
 }
 
 
@@ -305,6 +383,95 @@ void * DB_InitAlwaysLoadedAssets(void)
 }
 
 
+// 0825A11C8  DB_SetAlwaysLoadedImagesGlobal  (database/db_alwaysloaded.cpp:360)
+
+void DB_SetAlwaysLoadedImagesGlobal(void)
+
+{
+  ushort uVar1;
+  undefined4 *puVar2;
+  uint uVar3;
+  byte bVar4;
+  int *piVar6;
+  ulonglong uVar5;
+  int iVar7;
+  int iVar8;
+  byte bVar9;
+  ushort *puVar10;
+  uint uVar11;
+  ulonglong uVar12;
+  longlong lVar13;
+  ulonglong uVar14;
+  
+  piVar6 = (int *)FUN_82c7e4fc();
+  uVar5 = DB_GetAllXAssetOfType(5,piVar6,0x17a0);
+  uVar12 = uVar5 & 0xffffffff;
+  do {
+    if (uVar12 == 0) {
+      return;
+    }
+    puVar2 = (undefined4 *)*piVar6;
+    iVar7 = DB_IsInPermanentMaterialPool(puVar2);
+    if (iVar7 == 0) {
+      iVar7 = DB_GetMaterialIndex(puVar2);
+      uVar12 = (ulonglong)*(ushort *)(&DAT_8381d488 + iVar7 * 0x1c);
+      if (uVar12 != 0) {
+        bVar4 = *(byte *)((int)puVar2 + 0x47) >> 4;
+        bVar9 = bVar4 & 1;
+        if ((bVar4 & 1) != 0) {
+          iVar8 = strncmp((char *)*puVar2,"headicon",8);
+          bVar9 = -(iVar8 != 0) & bVar9;
+        }
+        puVar10 = *(ushort **)(&DAT_8381d494 + iVar7 * 0x1c);
+        if (puVar10 == (ushort *)0x0) {
+          MyAssertHandler(0xffffffff82099e58,399,0,0xffffffff82000c0c,0xffffffff82099f3c);
+        }
+        for (; uVar12 != 0; uVar12 = uVar12 - 1) {
+          lVar13 = 0;
+          uVar11 = 0;
+          do {
+            uVar1 = *puVar10;
+            uVar14 = (ulonglong)uVar1;
+            if (uVar14 < 0x1680) {
+              if (uVar14 < 0x14c0) {
+                iVar7 = DB_GetGfxImageAtIndex(uVar14);
+                if (*(char *)(iVar7 + 0x47) == '\0') {
+                  uVar3 = uVar1 >> 3 & 0x1ffffffc;
+                  *(uint *)((int)&DAT_84ac7b00 + uVar3) =
+                       (&DAT_82dffc80)[uVar1 & 0x1f] | *(uint *)((int)&DAT_84ac7b00 + uVar3);
+                }
+                else if ((((bVar9 != 0) && (*(char *)(iVar7 + 0x39) != '\0')) ||
+                         (*(char *)(iVar7 + 0x47) == '\x02')) &&
+                        (*(int *)(&DAT_8386aa08 + (uint)uVar1 * 0x40 + uVar11) != 0))
+                goto LAB_825a1380;
+                uVar3 = (uint)((lVar13 + uVar14 & 0xffffffff) >> 3) & 0x1ffffffc;
+                *(uint *)((int)&DAT_83869f80 + uVar3) =
+                     *(uint *)((int)&DAT_82dffc80 +
+                              ((uint)((lVar13 + uVar14 & 0xffffffff) << 2) & 0x7c)) |
+                     *(uint *)((int)&DAT_83869f80 + uVar3);
+              }
+              else {
+                CheckTransientImageIndexIsUnmapped();
+              }
+            }
+            else {
+              DB_CheckPermanentImageIndex(uVar14);
+            }
+LAB_825a1380:
+            uVar11 = uVar11 + 0xc;
+            lVar13 = lVar13 + 0x14c0;
+          } while (uVar11 < 0x30);
+          puVar10 = puVar10 + 1;
+        }
+      }
+    }
+    uVar5 = uVar5 - 1;
+    piVar6 = piVar6 + 1;
+    uVar12 = uVar5;
+  } while( true );
+}
+
+
 // 0825A13B0  DB_SetAlwaysLoadedCharacterSceneXModel  (database/db_alwaysloaded.cpp:442)
 
 void DB_SetAlwaysLoadedCharacterSceneXModel(void)
@@ -319,31 +486,26 @@ void DB_SetAlwaysLoadedCharacterSceneXModel(void)
   
   iVar3 = FUN_82c7e518();
   if (iVar3 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82099e58,0x1c0,0,0xffffffff82000c0c,0xffffffff8201039c);
   }
   iVar4 = DB_IsCharacterSceneXModel(iVar3);
   if (iVar4 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82099e58,0x1c1,0,0xffffffff82000c0c,0xffffffff82099f44);
   }
-  uVar6 = (ulonglong)*(byte *)(iVar3 + 6);
   piVar5 = *(int **)(iVar3 + 0x40);
-  while( true ) {
-    if (uVar6 == 0) {
-      return;
+  for (uVar6 = (ulonglong)*(byte *)(iVar3 + 6); uVar6 != 0; uVar6 = uVar6 - 1) {
+    iVar3 = *piVar5;
+    if (iVar3 == 0) {
+      MyAssertHandler(0xffffffff82099e58,0x4b,0,0xffffffff82000c0c,0xffffffff82010338);
     }
-    if (*piVar5 == 0) break;
-    uVar2 = DB_GetMaterialIndex(*piVar5);
+    uVar2 = DB_GetMaterialIndex(iVar3);
     uVar1 = (uint)((uVar2 & 0xffffffff) >> 3) & 0x1ffffffc;
-    uVar6 = uVar6 - 1;
     piVar5 = piVar5 + 1;
     *(uint *)((int)&DAT_83854300 + uVar1) =
          *(uint *)((int)&DAT_82dffc80 + ((uint)((uVar2 & 0xffffffff) << 2) & 0x7c)) |
          *(uint *)((int)&DAT_83854300 + uVar1);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff82099e58,0x4b,0,0xffffffff82000c0c,0xffffffff82010338);
+  return;
 }
 
 
@@ -386,13 +548,622 @@ void DB_SetAlwaysLoadedMaterialAllChecked(undefined8 param_1)
 }
 
 
-// 0825A2C30  DB_ImageCompare  (database/db_alwaysloaded.cpp:805)
+// 0825A1578  DB_SetAlwaysLoadedAssets3D  (database/db_alwaysloaded.cpp:491)
 
-void DB_ImageCompare(void)
+void DB_SetAlwaysLoadedAssets3D(undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined4 *puVar1;
+  int *piVar4;
+  ulonglong uVar2;
+  ulonglong uVar3;
+  int iVar5;
+  int iVar6;
+  int iVar7;
+  float *pfVar8;
+  uint uVar9;
+  uint uVar10;
+  uint uVar11;
+  int *piVar12;
+  ulonglong uVar13;
+  int *piVar14;
+  double dVar15;
+  
+  piVar4 = (int *)FUN_82c7e500();
+  uVar2 = DB_GetAllXAssetOfType(0x15,piVar4,0x17a0);
+  dVar15 = 1000000.0;
+  piVar14 = piVar4;
+  uVar13 = uVar2 & 0xffffffff;
+  while (uVar13 != 0) {
+    iVar7 = *piVar14;
+    uVar13 = (ulonglong)*(uint *)(iVar7 + 0x14);
+    if (uVar13 != 0) {
+      piVar12 = (int *)(*(int *)(iVar7 + 0x444) + 0x10);
+      do {
+        iVar6 = *piVar12;
+        if (iVar6 == 0) {
+          MyAssertHandler(0xffffffff82099e58,0x4b,0,0xffffffff82000c0c,0xffffffff82010338);
+        }
+        uVar3 = DB_GetMaterialIndex(iVar6);
+        uVar9 = (uint)((uVar3 & 0xffffffff) >> 3) & 0x1ffffffc;
+        uVar13 = uVar13 - 1;
+        piVar12 = piVar12 + 6;
+        *(uint *)((int)&DAT_83854300 + uVar9) =
+             *(uint *)((int)&DAT_82dffc80 + ((uint)((uVar3 & 0xffffffff) << 2) & 0x7c)) |
+             *(uint *)((int)&DAT_83854300 + uVar9);
+      } while (uVar13 != 0);
+    }
+    uVar13 = (ulonglong)*(uint *)(iVar7 + 0x2f8);
+    if (uVar13 != 0) {
+      pfVar8 = (float *)0x8384d1fc;
+      do {
+        pfVar8[-0x7ff] = (float)dVar15;
+        pfVar8 = pfVar8 + 1;
+        *pfVar8 = (float)dVar15;
+        uVar13 = uVar13 - 1;
+      } while (uVar13 != 0);
+    }
+    if (*(char *)(iVar7 + 0x324) != '\0') {
+      iVar6 = *(int *)(iVar7 + 0x328);
+      if ((iVar6 != 0) && (iVar5 = DB_IsInPermanentMaterialPool(iVar6), iVar5 == 0)) {
+        if (iVar6 == 0) {
+          MyAssertHandler(0xffffffff82099e58,0x4b,0,0xffffffff82000c0c,0xffffffff82010338);
+        }
+        uVar13 = DB_GetMaterialIndex(iVar6);
+        uVar9 = (uint)((uVar13 & 0xffffffff) >> 3) & 0x1ffffffc;
+        *(uint *)((int)&DAT_83854300 + uVar9) =
+             *(uint *)((int)&DAT_82dffc80 + ((uint)((uVar13 & 0xffffffff) << 2) & 0x7c)) |
+             *(uint *)((int)&DAT_83854300 + uVar9);
+        if (iVar6 == 0) {
+          MyAssertHandler(0xffffffff82099e58,0x56,0,0xffffffff82000c0c,0xffffffff82010338);
+        }
+        uVar13 = DB_GetMaterialIndex(iVar6);
+        uVar9 = (uint)((uVar13 & 0xffffffff) >> 3) & 0x1ffffffc;
+        *(uint *)((int)&DAT_83854580 + uVar9) =
+             *(uint *)((int)&DAT_82dffc80 + ((uint)((uVar13 & 0xffffffff) << 2) & 0x7c)) |
+             *(uint *)((int)&DAT_83854580 + uVar9);
+        if (iVar6 == 0) {
+          MyAssertHandler(0xffffffff82099e58,0x61,0,0xffffffff82000c0c,0xffffffff82010338);
+        }
+        uVar13 = DB_GetMaterialIndex(iVar6);
+        uVar9 = (uint)((uVar13 & 0xffffffff) >> 3) & 0x1ffffffc;
+        *(uint *)(&DAT_83854800 + uVar9) =
+             *(uint *)((int)&DAT_82dffc80 + ((uint)((uVar13 & 0xffffffff) << 2) & 0x7c)) |
+             *(uint *)(&DAT_83854800 + uVar9);
+        if (iVar6 == 0) {
+          MyAssertHandler(0xffffffff82099e58,0x6c,0,0xffffffff82000c0c,0xffffffff82010338);
+        }
+        uVar13 = DB_GetMaterialIndex(iVar6);
+        uVar9 = (uint)((uVar13 & 0xffffffff) >> 3) & 0x1ffffffc;
+        *(uint *)(&DAT_83854a80 + uVar9) =
+             *(uint *)((int)&DAT_82dffc80 + ((uint)((uVar13 & 0xffffffff) << 2) & 0x7c)) |
+             *(uint *)(&DAT_83854a80 + uVar9);
+      }
+      iVar7 = *(int *)(iVar7 + 0x32c);
+      if ((iVar7 != 0) && (iVar6 = DB_IsInPermanentMaterialPool(iVar7), iVar6 == 0)) {
+        if (iVar7 == 0) {
+          MyAssertHandler(0xffffffff82099e58,0x4b,0,0xffffffff82000c0c,0xffffffff82010338);
+        }
+        uVar13 = DB_GetMaterialIndex(iVar7);
+        uVar9 = (uint)((uVar13 & 0xffffffff) >> 3) & 0x1ffffffc;
+        *(uint *)((int)&DAT_83854300 + uVar9) =
+             *(uint *)((int)&DAT_82dffc80 + ((uint)((uVar13 & 0xffffffff) << 2) & 0x7c)) |
+             *(uint *)((int)&DAT_83854300 + uVar9);
+        if (iVar7 == 0) {
+          MyAssertHandler(0xffffffff82099e58,0x56,0,0xffffffff82000c0c,0xffffffff82010338);
+        }
+        uVar13 = DB_GetMaterialIndex(iVar7);
+        uVar9 = (uint)((uVar13 & 0xffffffff) >> 3) & 0x1ffffffc;
+        *(uint *)((int)&DAT_83854580 + uVar9) =
+             *(uint *)((int)&DAT_82dffc80 + ((uint)((uVar13 & 0xffffffff) << 2) & 0x7c)) |
+             *(uint *)((int)&DAT_83854580 + uVar9);
+        if (iVar7 == 0) {
+          MyAssertHandler(0xffffffff82099e58,0x61,0,0xffffffff82000c0c,0xffffffff82010338);
+        }
+        uVar13 = DB_GetMaterialIndex(iVar7);
+        uVar9 = (uint)((uVar13 & 0xffffffff) >> 3) & 0x1ffffffc;
+        *(uint *)(&DAT_83854800 + uVar9) =
+             *(uint *)((int)&DAT_82dffc80 + ((uint)((uVar13 & 0xffffffff) << 2) & 0x7c)) |
+             *(uint *)(&DAT_83854800 + uVar9);
+        if (iVar7 == 0) {
+          MyAssertHandler(0xffffffff82099e58,0x6c,0,0xffffffff82000c0c,0xffffffff82010338);
+        }
+        uVar13 = DB_GetMaterialIndex(iVar7);
+        uVar9 = (uint)((uVar13 & 0xffffffff) >> 3) & 0x1ffffffc;
+        *(uint *)(&DAT_83854a80 + uVar9) =
+             *(uint *)((int)&DAT_82dffc80 + ((uint)((uVar13 & 0xffffffff) << 2) & 0x7c)) |
+             *(uint *)(&DAT_83854a80 + uVar9);
+      }
+    }
+    piVar14 = piVar14 + 1;
+    uVar2 = uVar2 - 1;
+    uVar13 = uVar2;
+  }
+  uVar2 = DB_GetAllXAssetOfType(0x20,piVar4,0x17a0);
+  if ((uVar2 & 0xffffffff) != 0) {
+    piVar14 = piVar4 + -1;
+    do {
+      piVar14 = piVar14 + 1;
+      DB_SetAlwaysLoadedFX(*piVar14);
+      uVar2 = uVar2 - 1;
+    } while (uVar2 != 0);
+  }
+  uVar2 = DB_GetAllXAssetOfType(0x2c,piVar4,0x17a0);
+  piVar14 = piVar4;
+  uVar13 = uVar2 & 0xffffffff;
+  while (uVar13 != 0) {
+    iVar7 = *(int *)(*piVar14 + 4);
+    if (iVar7 == 0) {
+      MyAssertHandler(0xffffffff82099e58,0x4b,0,0xffffffff82000c0c,0xffffffff82010338);
+    }
+    uVar13 = DB_GetMaterialIndex(iVar7);
+    uVar9 = (uint)((uVar13 & 0xffffffff) >> 3) & 0x1ffffffc;
+    *(uint *)((int)&DAT_83854300 + uVar9) =
+         *(uint *)((int)&DAT_82dffc80 + ((uint)((uVar13 & 0xffffffff) << 2) & 0x7c)) |
+         *(uint *)((int)&DAT_83854300 + uVar9);
+    if (iVar7 == 0) {
+      MyAssertHandler(0xffffffff82099e58,0x56,0,0xffffffff82000c0c,0xffffffff82010338);
+    }
+    uVar13 = DB_GetMaterialIndex(iVar7);
+    uVar9 = (uint)((uVar13 & 0xffffffff) >> 3) & 0x1ffffffc;
+    *(uint *)((int)&DAT_83854580 + uVar9) =
+         *(uint *)((int)&DAT_82dffc80 + ((uint)((uVar13 & 0xffffffff) << 2) & 0x7c)) |
+         *(uint *)((int)&DAT_83854580 + uVar9);
+    if (iVar7 == 0) {
+      MyAssertHandler(0xffffffff82099e58,0x61,0,0xffffffff82000c0c,0xffffffff82010338);
+    }
+    uVar13 = DB_GetMaterialIndex(iVar7);
+    uVar9 = (uint)((uVar13 & 0xffffffff) >> 3) & 0x1ffffffc;
+    *(uint *)(&DAT_83854800 + uVar9) =
+         *(uint *)((int)&DAT_82dffc80 + ((uint)((uVar13 & 0xffffffff) << 2) & 0x7c)) |
+         *(uint *)(&DAT_83854800 + uVar9);
+    if (iVar7 == 0) {
+      MyAssertHandler(0xffffffff82099e58,0x6c,0,0xffffffff82000c0c,0xffffffff82010338);
+    }
+    uVar13 = DB_GetMaterialIndex(iVar7);
+    uVar9 = (uint)((uVar13 & 0xffffffff) >> 3) & 0x1ffffffc;
+    piVar14 = piVar14 + 1;
+    *(uint *)(&DAT_83854a80 + uVar9) =
+         *(uint *)((int)&DAT_82dffc80 + ((uint)((uVar13 & 0xffffffff) << 2) & 0x7c)) |
+         *(uint *)(&DAT_83854a80 + uVar9);
+    uVar2 = uVar2 - 1;
+    uVar13 = uVar2;
+  }
+  uVar2 = DB_GetAllXAssetOfType(0x14,piVar4,0x17a0);
+  if (1 < (uVar2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff82099e58,0x22a,0,0xffffffff82099fa8,0xffffffff82099fc0,uVar2);
+  }
+  if ((uVar2 & 0xffffffff) != 0) {
+    uVar2 = (ulonglong)*(uint *)(*piVar4 + 0xc);
+    iVar7 = *(int *)(*piVar4 + 0x34);
+    if (0x100 < uVar2) {
+      MyAssertHandler(0xffffffff82099e58,0x230,0,0xffffffff82099f74,0xffffffff82099f90,uVar2);
+    }
+    if (uVar2 != 0) {
+      piVar14 = (int *)(iVar7 + 0x1c);
+      pfVar8 = (float *)0x83853efc;
+      do {
+        iVar7 = piVar14[-1];
+        if (iVar7 == 0) {
+          MyAssertHandler(0xffffffff82099e58,0x4b,0,0xffffffff82000c0c,0xffffffff82010338);
+        }
+        uVar13 = DB_GetMaterialIndex(iVar7);
+        uVar9 = (uint)((uVar13 & 0xffffffff) >> 3) & 0x1ffffffc;
+        *(uint *)((int)&DAT_83854300 + uVar9) =
+             *(uint *)((int)&DAT_82dffc80 + ((uint)((uVar13 & 0xffffffff) << 2) & 0x7c)) |
+             *(uint *)((int)&DAT_83854300 + uVar9);
+        iVar7 = *piVar14;
+        if (iVar7 == 0) {
+          MyAssertHandler(0xffffffff82099e58,0x4b,0,0xffffffff82000c0c,0xffffffff82010338);
+        }
+        uVar13 = DB_GetMaterialIndex(iVar7);
+        uVar9 = (uint)((uVar13 & 0xffffffff) >> 3) & 0x1ffffffc;
+        uVar2 = uVar2 - 1;
+        piVar14 = piVar14 + 0x14;
+        *(uint *)((int)&DAT_83854300 + uVar9) =
+             *(uint *)((int)&DAT_82dffc80 + ((uint)((uVar13 & 0xffffffff) << 2) & 0x7c)) |
+             *(uint *)((int)&DAT_83854300 + uVar9);
+        pfVar8[-0xff] = (float)dVar15;
+        pfVar8 = pfVar8 + 1;
+        *pfVar8 = (float)dVar15;
+      } while (uVar2 != 0);
+    }
+  }
+  uVar2 = DB_GetAllXAssetOfType(4,piVar4,0x17a0);
+  piVar14 = piVar4;
+  uVar13 = uVar2 & 0xffffffff;
+  while (uVar13 != 0) {
+    puVar1 = (undefined4 *)*piVar14;
+    if (puVar1 == (undefined4 *)0x0) {
+      MyAssertHandler(0xffffffff82099e58,0x240,0,0xffffffff82000c0c,0xffffffff8201039c);
+    }
+    iVar7 = DB_IsCharacterSceneXModel(puVar1);
+    if (iVar7 == 0) {
+      uVar13 = DB_GetXModelIndex(puVar1);
+      if ((*(int *)(&DAT_8383fa08 + (int)((uVar13 + (uVar13 & 0x7fffffff) * 2 & 0xffffffff) << 2))
+           == 0) && (iVar7 = CL_CanUseTransientAssetTextures(*puVar1,4), iVar7 != 0)) {
+        uVar9 = (uint)((uVar13 & 0xffffffff) >> 3) & 0x1ffffffc;
+        *(uint *)(&DAT_830f9900 + uVar9) =
+             *(uint *)((int)&DAT_82dffc80 + ((uint)((uVar13 & 0xffffffff) << 2) & 0x7c)) |
+             *(uint *)(&DAT_830f9900 + uVar9);
+      }
+    }
+    else {
+      DB_SetAlwaysLoadedCharacterSceneXModel();
+    }
+    piVar14 = piVar14 + 1;
+    uVar2 = uVar2 - 1;
+    uVar13 = uVar2;
+  }
+  if (param_2 == 0) {
+    uVar2 = DB_GetAllXAssetOfType(4,piVar4,0x17a0);
+    piVar14 = piVar4;
+    uVar13 = uVar2 & 0xffffffff;
+    while (uVar13 != 0) {
+      piVar12 = (int *)*piVar14;
+      iVar7 = DB_IsCharacterSceneXModel(piVar12);
+      if ((iVar7 == 0) && (iVar7 = XModelNumBones(piVar12), 1 < iVar7)) {
+        iVar7 = *piVar12;
+        iVar6 = I_stristr(iVar7,0xffffffff82099f68);
+        if ((iVar6 == iVar7) && (iVar7 = CL_CanUseTransientAssetTextures(iVar7,4), iVar7 != 0)) {
+          uVar13 = DB_GetXModelIndex(piVar12);
+          uVar9 = (uint)((uVar13 & 0xffffffff) >> 3) & 0x1ffffffc;
+          *(uint *)(&DAT_830f9900 + uVar9) =
+               *(uint *)((int)&DAT_82dffc80 + ((uint)((uVar13 & 0xffffffff) << 2) & 0x7c)) |
+               *(uint *)(&DAT_830f9900 + uVar9);
+        }
+      }
+      piVar14 = piVar14 + 1;
+      uVar2 = uVar2 - 1;
+      uVar13 = uVar2;
+    }
+  }
+  else {
+    uVar2 = DB_GetAllXAssetOfType(0x1d,piVar4,0x17a0);
+    piVar14 = piVar4;
+    uVar13 = uVar2 & 0xffffffff;
+    while (uVar13 != 0) {
+      iVar7 = *piVar14;
+      uVar9 = 0;
+      do {
+        if ((((*(int *)(iVar7 + 0x14) != 0) &&
+             (puVar1 = *(undefined4 **)(*(int *)(iVar7 + 0x14) + uVar9), puVar1 != (undefined4 *)0x0
+             )) && (puVar1 != (undefined4 *)0x0)) &&
+           (iVar6 = CL_CanUseTransientAssetTextures(*puVar1,4), iVar6 != 0)) {
+          uVar13 = DB_GetXModelIndex(puVar1);
+          uVar10 = (uint)((uVar13 & 0xffffffff) >> 3) & 0x1ffffffc;
+          *(uint *)(&DAT_830f9900 + uVar10) =
+               *(uint *)((int)&DAT_82dffc80 + ((uint)((uVar13 & 0xffffffff) << 2) & 0x7c)) |
+               *(uint *)(&DAT_830f9900 + uVar10);
+        }
+        if (((*(int *)(iVar7 + 0x18) != 0) &&
+            (puVar1 = *(undefined4 **)(*(int *)(iVar7 + 0x18) + uVar9), puVar1 != (undefined4 *)0x0)
+            ) && ((puVar1 != (undefined4 *)0x0 &&
+                  (iVar6 = CL_CanUseTransientAssetTextures(*puVar1,4), iVar6 != 0)))) {
+          uVar13 = DB_GetXModelIndex(puVar1);
+          uVar10 = (uint)((uVar13 & 0xffffffff) >> 3) & 0x1ffffffc;
+          *(uint *)(&DAT_830f9900 + uVar10) =
+               *(uint *)((int)&DAT_82dffc80 + ((uint)((uVar13 & 0xffffffff) << 2) & 0x7c)) |
+               *(uint *)(&DAT_830f9900 + uVar10);
+        }
+        uVar9 = uVar9 + 4;
+      } while (uVar9 < 0x100);
+      uVar9 = 0;
+      do {
+        if (((*(int *)(iVar7 + 0x1c) != 0) &&
+            (puVar1 = *(undefined4 **)(*(int *)(iVar7 + 0x1c) + uVar9), puVar1 != (undefined4 *)0x0)
+            ) && ((puVar1 != (undefined4 *)0x0 &&
+                  (iVar6 = CL_CanUseTransientAssetTextures(*puVar1,4), iVar6 != 0)))) {
+          uVar13 = DB_GetXModelIndex(puVar1);
+          uVar10 = (uint)((uVar13 & 0xffffffff) >> 3) & 0x1ffffffc;
+          *(uint *)(&DAT_830f9900 + uVar10) =
+               *(uint *)((int)&DAT_82dffc80 + ((uint)((uVar13 & 0xffffffff) << 2) & 0x7c)) |
+               *(uint *)(&DAT_830f9900 + uVar10);
+        }
+        uVar9 = uVar9 + 4;
+      } while (uVar9 < 0x40);
+      if (((*(int *)(iVar7 + 0x70) != 0) &&
+          (puVar1 = *(undefined4 **)(*(int *)(iVar7 + 0x70) + 0x24), puVar1 != (undefined4 *)0x0))
+         && (iVar7 = CL_CanUseTransientAssetTextures(*puVar1,4), iVar7 != 0)) {
+        uVar13 = DB_GetXModelIndex(puVar1);
+        uVar9 = (uint)((uVar13 & 0xffffffff) >> 3) & 0x1ffffffc;
+        *(uint *)(&DAT_830f9900 + uVar9) =
+             *(uint *)((int)&DAT_82dffc80 + ((uint)((uVar13 & 0xffffffff) << 2) & 0x7c)) |
+             *(uint *)(&DAT_830f9900 + uVar9);
+      }
+      piVar14 = piVar14 + 1;
+      uVar2 = uVar2 - 1;
+      uVar13 = uVar2;
+    }
+    uVar2 = DB_GetAllXAssetOfType(0x1e,piVar4,0x17a0);
+    piVar14 = piVar4;
+    uVar13 = uVar2 & 0xffffffff;
+    while (uVar13 != 0) {
+      iVar7 = *(int *)(*piVar14 + 4);
+      if (iVar7 == 0) {
+        MyAssertHandler(0xffffffff82099e58,0x281,0,0xffffffff82000c0c,0xffffffff82025a54);
+      }
+      uVar9 = 0;
+      do {
+        puVar1 = *(undefined4 **)(*(int *)(iVar7 + 4) + uVar9);
+        if ((puVar1 != (undefined4 *)0x0) &&
+           (iVar6 = CL_CanUseTransientAssetTextures(*puVar1,4), iVar6 != 0)) {
+          uVar13 = DB_GetXModelIndex(puVar1);
+          uVar10 = (uint)((uVar13 & 0xffffffff) >> 3) & 0x1ffffffc;
+          *(uint *)(&DAT_830f9900 + uVar10) =
+               *(uint *)((int)&DAT_82dffc80 + ((uint)((uVar13 & 0xffffffff) << 2) & 0x7c)) |
+               *(uint *)(&DAT_830f9900 + uVar10);
+        }
+        puVar1 = *(undefined4 **)(uVar9 + *(int *)(iVar7 + 0x208));
+        if ((puVar1 != (undefined4 *)0x0) &&
+           (iVar6 = CL_CanUseTransientAssetTextures(*puVar1,4), iVar6 != 0)) {
+          uVar13 = DB_GetXModelIndex(puVar1);
+          uVar10 = (uint)((uVar13 & 0xffffffff) >> 3) & 0x1ffffffc;
+          *(uint *)(&DAT_830f9900 + uVar10) =
+               *(uint *)((int)&DAT_82dffc80 + ((uint)((uVar13 & 0xffffffff) << 2) & 0x7c)) |
+               *(uint *)(&DAT_830f9900 + uVar10);
+        }
+        uVar9 = uVar9 + 4;
+      } while (uVar9 < 0x100);
+      puVar1 = *(undefined4 **)(iVar7 + 8);
+      if ((puVar1 != (undefined4 *)0x0) &&
+         (iVar6 = CL_CanUseTransientAssetTextures(*puVar1,4), iVar6 != 0)) {
+        uVar13 = DB_GetXModelIndex(puVar1);
+        uVar9 = (uint)((uVar13 & 0xffffffff) >> 3) & 0x1ffffffc;
+        *(uint *)(&DAT_830f9900 + uVar9) =
+             *(uint *)((int)&DAT_82dffc80 + ((uint)((uVar13 & 0xffffffff) << 2) & 0x7c)) |
+             *(uint *)(&DAT_830f9900 + uVar9);
+      }
+      puVar1 = *(undefined4 **)(iVar7 + 0x210);
+      if ((puVar1 != (undefined4 *)0x0) &&
+         (iVar6 = CL_CanUseTransientAssetTextures(*puVar1,4), iVar6 != 0)) {
+        uVar13 = DB_GetXModelIndex(puVar1);
+        uVar9 = (uint)((uVar13 & 0xffffffff) >> 3) & 0x1ffffffc;
+        *(uint *)(&DAT_830f9900 + uVar9) =
+             *(uint *)((int)&DAT_82dffc80 + ((uint)((uVar13 & 0xffffffff) << 2) & 0x7c)) |
+             *(uint *)(&DAT_830f9900 + uVar9);
+      }
+      puVar1 = *(undefined4 **)(iVar7 + 0x214);
+      if ((puVar1 != (undefined4 *)0x0) &&
+         (iVar6 = CL_CanUseTransientAssetTextures(*puVar1,4), iVar6 != 0)) {
+        uVar13 = DB_GetXModelIndex(puVar1);
+        uVar9 = (uint)((uVar13 & 0xffffffff) >> 3) & 0x1ffffffc;
+        *(uint *)(&DAT_830f9900 + uVar9) =
+             *(uint *)((int)&DAT_82dffc80 + ((uint)((uVar13 & 0xffffffff) << 2) & 0x7c)) |
+             *(uint *)(&DAT_830f9900 + uVar9);
+      }
+      puVar1 = *(undefined4 **)(iVar7 + 0x218);
+      if ((puVar1 != (undefined4 *)0x0) &&
+         (iVar6 = CL_CanUseTransientAssetTextures(*puVar1,4), iVar6 != 0)) {
+        uVar13 = DB_GetXModelIndex(puVar1);
+        uVar9 = (uint)((uVar13 & 0xffffffff) >> 3) & 0x1ffffffc;
+        *(uint *)(&DAT_830f9900 + uVar9) =
+             *(uint *)((int)&DAT_82dffc80 + ((uint)((uVar13 & 0xffffffff) << 2) & 0x7c)) |
+             *(uint *)(&DAT_830f9900 + uVar9);
+      }
+      puVar1 = *(undefined4 **)(iVar7 + 0x574);
+      if ((puVar1 != (undefined4 *)0x0) &&
+         (iVar7 = CL_CanUseTransientAssetTextures(*puVar1,4), iVar7 != 0)) {
+        uVar13 = DB_GetXModelIndex(puVar1);
+        uVar9 = (uint)((uVar13 & 0xffffffff) >> 3) & 0x1ffffffc;
+        *(uint *)(&DAT_830f9900 + uVar9) =
+             *(uint *)((int)&DAT_82dffc80 + ((uint)((uVar13 & 0xffffffff) << 2) & 0x7c)) |
+             *(uint *)(&DAT_830f9900 + uVar9);
+      }
+      piVar14 = piVar14 + 1;
+      uVar2 = uVar2 - 1;
+      uVar13 = uVar2;
+    }
+    uVar2 = DB_GetAllXAssetOfType(4,piVar4,0x17a0);
+    piVar14 = piVar4;
+    uVar13 = uVar2 & 0xffffffff;
+    while (uVar13 != 0) {
+      puVar1 = (undefined4 *)*piVar14;
+      iVar7 = DB_IsCharacterSceneXModel(puVar1);
+      if ((((iVar7 == 0) && (iVar7 = XModelNumBones(puVar1), 1 < iVar7)) &&
+          (puVar1 != (undefined4 *)0x0)) &&
+         (iVar7 = CL_CanUseTransientAssetTextures(*puVar1,4), iVar7 != 0)) {
+        uVar13 = DB_GetXModelIndex(puVar1);
+        uVar9 = (uint)((uVar13 & 0xffffffff) >> 3) & 0x1ffffffc;
+        *(uint *)(&DAT_830f9900 + uVar9) =
+             *(uint *)((int)&DAT_82dffc80 + ((uint)((uVar13 & 0xffffffff) << 2) & 0x7c)) |
+             *(uint *)(&DAT_830f9900 + uVar9);
+      }
+      piVar14 = piVar14 + 1;
+      uVar2 = uVar2 - 1;
+      uVar13 = uVar2;
+    }
+  }
+  uVar2 = DB_GetAllXAssetOfType(5,piVar4,0x17a0);
+  uVar13 = uVar2 & 0xffffffff;
+  while (uVar13 != 0) {
+    iVar7 = *piVar4;
+    if (iVar7 == 0) {
+      MyAssertHandler(0xffffffff82099e58,0x2c6,0,0xffffffff82000c0c,0xffffffff82031264);
+    }
+    iVar6 = DB_IsInPermanentMaterialPool(iVar7);
+    if (iVar6 == 0) {
+      uVar10 = 0;
+      uVar11 = 0;
+      uVar9 = 0;
+      if (*(char *)(iVar7 + 0x44) != '\0') {
+        iVar6 = 0;
+        do {
+          if ((*(int *)(iVar6 + *(int *)(iVar7 + 0x50) + 8) != 0) &&
+             (iVar5 = DB_ShouldImageBePermanent(), iVar5 != 0)) {
+            uVar10 = uVar10 + 1;
+          }
+          uVar9 = (uint)*(byte *)(iVar7 + 0x44);
+          uVar11 = uVar11 + 1;
+          iVar6 = iVar6 + 0xc;
+        } while (uVar11 < uVar9);
+      }
+      if (uVar10 == uVar9) {
+        uVar13 = DB_GetMaterialIndex(iVar7);
+        uVar9 = (uint)((uVar13 & 0xffffffff) >> 3) & 0x1ffffffc;
+        *(uint *)((int)&DAT_83854300 + uVar9) =
+             *(uint *)((int)&DAT_82dffc80 + ((uint)((uVar13 & 0xffffffff) << 2) & 0x7c)) |
+             *(uint *)((int)&DAT_83854300 + uVar9);
+        uVar13 = DB_GetMaterialIndex(iVar7);
+        uVar9 = (uint)((uVar13 & 0xffffffff) >> 3) & 0x1ffffffc;
+        *(uint *)((int)&DAT_83854580 + uVar9) =
+             *(uint *)((int)&DAT_82dffc80 + ((uint)((uVar13 & 0xffffffff) << 2) & 0x7c)) |
+             *(uint *)((int)&DAT_83854580 + uVar9);
+        uVar13 = DB_GetMaterialIndex(iVar7);
+        uVar9 = (uint)((uVar13 & 0xffffffff) >> 3) & 0x1ffffffc;
+        *(uint *)(&DAT_83854800 + uVar9) =
+             *(uint *)((int)&DAT_82dffc80 + ((uint)((uVar13 & 0xffffffff) << 2) & 0x7c)) |
+             *(uint *)(&DAT_83854800 + uVar9);
+        uVar13 = DB_GetMaterialIndex(iVar7);
+        uVar9 = (uint)((uVar13 & 0xffffffff) >> 3) & 0x1ffffffc;
+        *(uint *)(&DAT_83854a80 + uVar9) =
+             *(uint *)((int)&DAT_82dffc80 + ((uint)((uVar13 & 0xffffffff) << 2) & 0x7c)) |
+             *(uint *)(&DAT_83854a80 + uVar9);
+      }
+    }
+    piVar4 = piVar4 + 1;
+    uVar2 = uVar2 - 1;
+    uVar13 = uVar2;
+  }
+  DB_SetAlwaysLoadedMaterials(0xffffffff830f9900,0xffffffff83854300);
+  DB_SetAlwaysLoadedImagesForMaterial(0xffffffff83854300,0);
+  DB_SetAlwaysLoadedImagesForMaterial(0xffffffff83854580,1);
+  DB_SetAlwaysLoadedImagesForMaterial(0xffffffff83854800,2);
+  DB_SetAlwaysLoadedImagesForMaterial(0xffffffff83854a80,3);
+  return;
+}
+
+
+// 0825A2360  DB_ImageOrder  (database/db_alwaysloaded.cpp:763)
+
+undefined1 DB_ImageOrder(uint param_1)
+
+{
+  uint uVar1;
+  
+  uVar1 = (uint)((*(uint *)((int)&DAT_83869f80 + (param_1 >> 3 & 0x1ffffffc)) &
+                 (&DAT_82dffc80)[param_1 & 0x1f]) != 0);
+  if ((*(uint *)((int)&DAT_83869f80 + (param_1 + 0x14c0 >> 3 & 0x1ffffffc)) &
+      *(uint *)((int)&DAT_82dffc80 + ((param_1 + 0x14c0) * 4 & 0x7c))) != 0) {
+    uVar1 = uVar1 | 2;
+  }
+  return *(undefined1 *)(uVar1 + 0x82d0b06c);
+}
+
+
+// 0825A23D8  DB_HimipImageOrder  (database/db_alwaysloaded.cpp:784)
+
+undefined1 DB_HimipImageOrder(int param_1)
+
+{
+  uint uVar1;
+  
+  uVar1 = (uint)((*(uint *)((int)&DAT_83869f80 + (param_1 + 0x2980U >> 3 & 0x1ffffffc)) &
+                 *(uint *)((int)&DAT_82dffc80 + ((param_1 + 0x2980U) * 4 & 0x7c))) != 0);
+  if ((*(uint *)((int)&DAT_83869f80 + (param_1 + 0x3e40U >> 3 & 0x1ffffffc)) &
+      *(uint *)((int)&DAT_82dffc80 + ((param_1 + 0x3e40U) * 4 & 0x7c))) != 0) {
+    uVar1 = uVar1 | 2;
+  }
+  return *(undefined1 *)(uVar1 + 0x82d0b06c);
+}
+
+
+// 0825A2C30  DB_ImageCompare  (database/db_alwaysloaded.cpp:805)
+
+ulonglong DB_ImageCompare(undefined8 param_1,ulonglong param_2)
+
+{
+  ulonglong uVar1;
+  longlong lVar2;
+  longlong lVar3;
+  
+  uVar1 = FUN_82c7e52c();
+  lVar2 = DB_ImageOrder();
+  lVar3 = DB_ImageOrder(param_2);
+  if (lVar2 - lVar3 == 0) {
+    uVar1 = -(ulonglong)(uVar1 < param_2) & 0xffffffff;
+  }
+  else {
+    uVar1 = (lVar2 - lVar3 & 0xffffffffU) >> 0x1f;
+  }
+  return uVar1 & 1;
+}
+
+
+// 0825A2C80  DB_HimipImageCompare  (database/db_alwaysloaded.cpp:817)
+
+ulonglong DB_HimipImageCompare(undefined8 param_1,ulonglong param_2)
+
+{
+  ulonglong uVar1;
+  longlong lVar2;
+  longlong lVar3;
+  
+  uVar1 = FUN_82c7e52c();
+  lVar2 = DB_HimipImageOrder();
+  lVar3 = DB_HimipImageOrder(param_2);
+  if (lVar2 - lVar3 == 0) {
+    uVar1 = -(ulonglong)(uVar1 < param_2) & 0xffffffff;
+  }
+  else {
+    uVar1 = (lVar2 - lVar3 & 0xffffffffU) >> 0x1f;
+  }
+  return uVar1 & 1;
+}
+
+
+// 0825A2458  DB_SetPermanentMaterialStreamedInUse  (database/db_alwaysloaded.cpp:830)
+
+void DB_SetPermanentMaterialStreamedInUse(void)
+
+{
+  int iVar1;
+  uint uVar2;
+  uint uVar3;
+  int iVar5;
+  int iVar6;
+  ulonglong uVar4;
+  uint uVar7;
+  
+  iVar5 = FUN_82c7e500();
+  if (iVar5 == 0) {
+    MyAssertHandler(0xffffffff82099e58,0x342,0,0xffffffff82000c0c,0xffffffff82010338);
+  }
+  iVar6 = DB_IsMaterial2DPermanentStreamed(iVar5);
+  if ((iVar6 != 0) && (uVar7 = 0, *(char *)(iVar5 + 0x44) != '\0')) {
+    iVar6 = 0;
+    do {
+      if (*(char *)(*(int *)(iVar5 + 0x50) + iVar6 + 7) != '\0') {
+        MyAssertHandler(0xffffffff82099e58,0x349,0,0xffffffff82001044,0xffffffff8209a004,
+                        0xffffffff82099fd4);
+      }
+      iVar1 = *(int *)(*(int *)(iVar5 + 0x50) + iVar6 + 8);
+      if ((iVar1 != 0) && (*(char *)(iVar1 + 0x47) == '\x02')) {
+        uVar4 = DB_GetGfxImageIndex();
+        if ((uVar4 & 0xffffffff) < 0x1680) {
+          if (0x14bf < (uVar4 & 0xffffffff)) {
+            CheckTransientImageIndexIsUnmapped(uVar4);
+            goto LAB_825a2570;
+          }
+        }
+        else {
+          DB_CheckPermanentImageIndex();
+LAB_825a2570:
+          MyAssertHandler(0xffffffff82099e58,0x351,0,0xffffffff82000c0c,0xffffffff8209a03c);
+        }
+        uVar2 = (uint)((uVar4 & 0xffffffff) << 2) & 0x7c;
+        uVar3 = (uint)((uVar4 & 0xffffffff) >> 3) & 0x1ffffffc;
+        if ((*(uint *)((int)&DAT_83869f80 + uVar3) & *(uint *)((int)&DAT_82dffc80 + uVar2)) != 0) {
+          MyAssertHandler(0xffffffff82099e58,0x352,0,0xffffffff82000c0c,0xffffffff8209a068);
+        }
+        *(uint *)((int)&DAT_8385ac00 + uVar3) =
+             *(uint *)((int)&DAT_8385ac00 + uVar3) | *(uint *)((int)&DAT_82dffc80 + uVar2);
+      }
+      uVar7 = uVar7 + 1;
+      iVar6 = iVar6 + 0xc;
+    } while (uVar7 < *(byte *)(iVar5 + 0x44));
+  }
+  return;
 }
 
 
@@ -401,8 +1172,261 @@ void DB_ImageCompare(void)
 void DB_SetMaterialsInuse(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  ushort uVar1;
+  undefined4 uVar2;
+  bool bVar3;
+  int iVar4;
+  int iVar5;
+  ushort *puVar6;
+  uint uVar7;
+  ulonglong uVar8;
+  ushort *_Dst;
+  longlong lVar9;
+  uint uVar10;
+  longlong lVar11;
+  uint uVar12;
+  short *psVar13;
+  ulonglong uVar14;
+  uint uVar15;
+  ushort *puVar16;
+  double dVar17;
+  double dVar18;
+  double dVar19;
+  double dVar20;
+  double dVar21;
+  double dVar22;
+  undefined4 *local_f0;
+  uint local_e8;
+  
   __savegprlr();
+  local_f0 = (undefined4 *)FUN_82c7e980();
+  local_e8 = DB_GetAllXAssetOfType(5,local_f0,0x17a0);
+  if (local_e8 == 0) {
+LAB_825a29cc:
+    FUN_82c7e9cc();
+    __restgprlr();
+    return;
+  }
+  dVar17 = 1.0;
+  dVar19 = 0.0;
+  dVar18 = 3.4028234663852886e+38;
+LAB_825a26a8:
+  uVar2 = *local_f0;
+  iVar4 = DB_IsInPermanentMaterialPool(uVar2);
+  if (iVar4 == 0) {
+    uVar8 = DB_GetMaterialIndex(uVar2);
+    lVar9 = uVar8 * 0x1c + -0x7c7e2b80;
+    iVar4 = (int)lVar9;
+    uVar1 = *(ushort *)(iVar4 + 8);
+    uVar10 = (uint)uVar1;
+    if (uVar10 != 0) {
+      puVar6 = *(ushort **)(iVar4 + 0x14);
+      if (puVar6 == (ushort *)0x0) {
+        MyAssertHandler(0xffffffff82099e58,900,0,0xffffffff82000c0c,"images");
+      }
+      _Dst = puVar6 + uVar10;
+      memcpy(_Dst,puVar6,uVar10 * 2);
+      std___Sort<unsigned_short_*,int,int_(__cdecl*)(unsigned_int,unsigned_int)>
+                (puVar6,_Dst,(int)_Dst - (int)puVar6 >> 1,0xffffffff825a2c30);
+      std___Sort<unsigned_short_*,int,int_(__cdecl*)(unsigned_int,unsigned_int)>
+                (_Dst,puVar6 + uVar10 * 2,(int)(puVar6 + uVar10 * 2) - (int)_Dst >> 1,
+                 0xffffffff825a2c80);
+      dVar20 = dVar18;
+      uVar15 = uVar10;
+      puVar16 = puVar6;
+      if (uVar10 != 0) {
+        do {
+          if (*puVar16 < 0x1680) {
+            if (*puVar16 < 0x14c0) {
+              iVar5 = DB_GetGfxImageAtIndex();
+              if (*(char *)(iVar5 + 0x47) != '\0') {
+                dVar21 = (double)*(ushort *)(iVar5 + 0x4c);
+                dVar22 = (double)*(ushort *)(iVar5 + 0x4e);
+                if (dVar21 == dVar19) {
+                  MyAssertHandler(0xffffffff82099e58,0x398,0,0xffffffff82000c0c,"texSize[0]");
+                }
+                if (dVar22 == dVar19) {
+                  MyAssertHandler(0xffffffff82099e58,0x399,0,0xffffffff82000c0c,"texSize[1]");
+                }
+                dVar21 = (double)SQRT((float)(dVar22 * dVar22 + (double)(float)(dVar21 * dVar21)));
+                if ((float)(dVar21 - dVar20) < 0.0) {
+                  dVar20 = dVar21;
+                }
+              }
+            }
+            else {
+              CheckTransientImageIndexIsUnmapped();
+            }
+          }
+          else {
+            DB_CheckPermanentImageIndex();
+          }
+          uVar15 = uVar15 - 1;
+          puVar16 = puVar16 + 1;
+        } while (uVar15 != 0);
+        if (dVar20 != dVar18) {
+          *(float *)(iVar4 + 0x18) = (float)(dVar17 / dVar20);
+          bVar3 = false;
+          lVar11 = 0;
+          uVar14 = 0;
+LAB_825a2864:
+          uVar15 = 0;
+          puVar16 = puVar6;
+          do {
+            psVar13 = (short *)lVar9;
+            if ((*(uint *)((int)&DAT_83869f80 + ((uint)(*puVar16 + uVar14) >> 3 & 0x1ffffffc)) &
+                *(uint *)((int)&DAT_82dffc80 +
+                         ((uint)((*puVar16 + uVar14 & 0xffffffff) << 2) & 0x7c))) == 0) {
+              if (uVar15 < uVar10) {
+                puVar16 = puVar6 + uVar15;
+                uVar7 = uVar15;
+                uVar12 = 0;
+                goto LAB_825a29f0;
+              }
+              break;
+            }
+            uVar15 = uVar15 + 1;
+            puVar16 = puVar16 + 1;
+          } while (uVar15 < uVar10);
+          goto LAB_825a28ac;
+        }
+      }
+      *(float *)(iVar4 + 0x18) = (float)dVar19;
+    }
+  }
+  else {
+    DB_SetPermanentMaterialStreamedInUse();
+  }
+  goto LAB_825a29b0;
+  while( true ) {
+    uVar7 = uVar7 + 1;
+    puVar16 = puVar16 + 1;
+    uVar12 = uVar7;
+    if (uVar10 <= uVar7) break;
+LAB_825a29f0:
+    if ((*(uint *)((int)&DAT_83869f80 + ((uint)(*puVar16 + uVar14) >> 3 & 0x1ffffffc)) &
+        *(uint *)((int)&DAT_82dffc80 + ((uint)((*puVar16 + uVar14 & 0xffffffff) << 2) & 0x7c))) != 0
+       ) {
+      if (uVar7 < uVar10) {
+        iVar4 = uVar10 - uVar7;
+        puVar16 = puVar6 + uVar7;
+        do {
+          if ((*(uint *)((int)&DAT_83869f80 +
+                        ((uint)((*puVar16 + uVar14 & 0xffffffff) >> 3) & 0x1ffffffc)) &
+              *(uint *)((int)&DAT_82dffc80 + ((uint)((*puVar16 + uVar14 & 0xffffffff) << 2) & 0x7c))
+              ) == 0) {
+            MyAssertHandler(0xffffffff82099e58,0x3c4,0,0xffffffff82000c0c,
+                            "g_stream.alwaysLoaded[index >> 5] & BitShiftMasked( index )");
+          }
+          iVar4 = iVar4 + -1;
+          puVar16 = puVar16 + 1;
+        } while (iVar4 != 0);
+      }
+      break;
+    }
+  }
+  if (uVar15 < uVar12) {
+    psVar13[5] = (short)uVar15;
+    bVar3 = true;
+    *psVar13 = (short)uVar12 - (short)uVar15;
+  }
+  else {
+LAB_825a28ac:
+    *psVar13 = 0;
+    psVar13[5] = 0;
+    iVar4 = (int)((((uVar8 & 0xffffffff) >> 5) + lVar11 & 0xffffffff) << 2);
+    *(uint *)((int)&DAT_83854300 + iVar4) =
+         *(uint *)((int)&DAT_82dffc80 + ((uint)((uVar8 & 0xffffffff) << 2) & 0x7c)) |
+         *(uint *)((int)&DAT_83854300 + iVar4);
+  }
+  uVar14 = uVar14 + 0x14c0;
+  lVar9 = lVar9 + 2;
+  lVar11 = lVar11 + 0xa0;
+  if (0x14c0 < (uVar14 & 0xffffffff)) goto code_r0x825a28f0;
+  goto LAB_825a2864;
+code_r0x825a28f0:
+  lVar9 = 0x140;
+  uVar14 = 0x2980;
+  lVar11 = uVar8 * 0x1c + -0x7c7e2b7c;
+LAB_825a28fc:
+  uVar15 = 0;
+  puVar6 = _Dst;
+  do {
+    psVar13 = (short *)lVar11;
+    if ((*(uint *)((int)&DAT_83869f80 + ((uint)(*puVar6 + uVar14) >> 3 & 0x1ffffffc)) &
+        *(uint *)((int)&DAT_82dffc80 + ((uint)((*puVar6 + uVar14 & 0xffffffff) << 2) & 0x7c))) == 0)
+    {
+      if (uVar15 < uVar10) {
+        puVar6 = _Dst + uVar15;
+        uVar7 = uVar15;
+        uVar12 = 0;
+        goto LAB_825a2ad4;
+      }
+      break;
+    }
+    uVar15 = uVar15 + 1;
+    puVar6 = puVar6 + 1;
+  } while (uVar15 < uVar10);
+  goto LAB_825a2944;
+  while( true ) {
+    uVar7 = uVar7 + 1;
+    puVar6 = puVar6 + 1;
+    uVar12 = uVar7;
+    if (uVar10 <= uVar7) break;
+LAB_825a2ad4:
+    if ((*(uint *)((int)&DAT_83869f80 + ((uint)(*puVar6 + uVar14) >> 3 & 0x1ffffffc)) &
+        *(uint *)((int)&DAT_82dffc80 + ((uint)((*puVar6 + uVar14 & 0xffffffff) << 2) & 0x7c))) != 0)
+    {
+      if (uVar7 < uVar10) {
+        iVar4 = uVar10 - uVar7;
+        puVar6 = _Dst + uVar7;
+        do {
+          if ((*(uint *)((int)&DAT_83869f80 +
+                        ((uint)((*puVar6 + uVar14 & 0xffffffff) >> 3) & 0x1ffffffc)) &
+              *(uint *)((int)&DAT_82dffc80 + ((uint)((*puVar6 + uVar14 & 0xffffffff) << 2) & 0x7c)))
+              == 0) {
+            MyAssertHandler(0xffffffff82099e58,0x3f5,0,0xffffffff82000c0c,
+                            "g_stream.alwaysLoaded[index >> 5] & BitShiftMasked( index )");
+          }
+          iVar4 = iVar4 + -1;
+          puVar6 = puVar6 + 1;
+        } while (iVar4 != 0);
+      }
+      break;
+    }
+  }
+  if (uVar15 < uVar12) {
+    *psVar13 = (short)uVar12 - (short)uVar15;
+    bVar3 = true;
+    psVar13[5] = (short)uVar15 + uVar1;
+  }
+  else {
+LAB_825a2944:
+    *psVar13 = 0;
+    psVar13[5] = 0;
+    iVar4 = (int)((((uVar8 & 0xffffffff) >> 5) + lVar9 & 0xffffffff) << 2);
+    *(uint *)((int)&DAT_83854300 + iVar4) =
+         *(uint *)((int)&DAT_82dffc80 + ((uint)((uVar8 & 0xffffffff) << 2) & 0x7c)) |
+         *(uint *)((int)&DAT_83854300 + iVar4);
+  }
+  uVar14 = uVar14 + 0x14c0;
+  lVar11 = lVar11 + 2;
+  lVar9 = lVar9 + 0xa0;
+  if (0x3e40 < (uVar14 & 0xffffffff)) goto code_r0x825a2988;
+  goto LAB_825a28fc;
+code_r0x825a2988:
+  if (bVar3) {
+    uVar10 = (uint)((uVar8 & 0xffffffff) >> 3) & 0x1ffffffc;
+    *(uint *)((int)&DAT_83854d00 + uVar10) =
+         *(uint *)((int)&DAT_82dffc80 + ((uint)((uVar8 & 0xffffffff) << 2) & 0x7c)) |
+         *(uint *)((int)&DAT_83854d00 + uVar10);
+  }
+LAB_825a29b0:
+  uVar8 = (ulonglong)local_e8;
+  local_f0 = local_f0 + 1;
+  local_e8 = (uint)(uVar8 - 1);
+  if (uVar8 - 1 == 0) goto LAB_825a29cc;
+  goto LAB_825a26a8;
 }
 
 
@@ -434,6 +1458,145 @@ void std___Push_heap<unsigned_short_*,int,unsigned_short,int_(__cdecl*)(unsigned
     param_2 = uVar2;
   }
   *(undefined2 *)((int)((param_2 & 0xffffffff) << 1) + iVar4) = *param_4;
+  return;
+}
+
+
+// 0825A2CD0  std::_Adjust_heap<unsigned_short_*,int,unsigned_short,int_(__cdecl*)(unsigned_int,unsigned_int)>  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/xb2sdk/include/xbox/algorithm:2565)
+
+void std___Adjust_heap<unsigned_short_*,int,unsigned_short,int_(__cdecl*)(unsigned_int,unsigned_int)>
+               (undefined8 param_1,ulonglong param_2,uint param_3,undefined2 *param_4,code *param_5)
+
+{
+  undefined2 *puVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  longlong lVar5;
+  uint uVar6;
+  ulonglong uVar7;
+  ulonglong uVar8;
+  ulonglong uVar9;
+  
+  iVar3 = FUN_82c7e51c();
+  uVar8 = (param_2 + 1 & 0x7fffffff) << 1;
+  uVar6 = (uint)uVar8;
+  uVar7 = param_2;
+  while (uVar9 = uVar8, (int)uVar6 < (int)param_3) {
+    puVar1 = (undefined2 *)((int)((uVar9 & 0xffffffff) << 1) + iVar3);
+    iVar4 = (*param_5)(*puVar1,puVar1[-1]);
+    if (iVar4 != 0) {
+      uVar9 = uVar9 - 1;
+    }
+    lVar5 = (uVar9 & 0x7fffffff) * 2;
+    uVar8 = lVar5 + 2;
+    *(undefined2 *)((int)((uVar7 & 0xffffffff) << 1) + iVar3) = *(undefined2 *)((int)lVar5 + iVar3);
+    uVar6 = (uint)uVar8;
+    uVar7 = uVar9;
+  }
+  if (uVar6 == param_3) {
+    uVar8 = uVar7 & 0xffffffff;
+    uVar7 = (ulonglong)param_3 - 1;
+    *(undefined2 *)((int)(uVar8 << 1) + iVar3) = *(undefined2 *)(param_3 * 2 + iVar3 + -2);
+  }
+  iVar4 = (int)uVar7;
+  uVar6 = iVar4 - 1;
+  uVar8 = (longlong)((int)uVar6 >> 1) + (ulonglong)((int)uVar6 < 0 && (uVar6 & 1) != 0);
+  while (uVar9 = uVar8, (int)param_2 < iVar4) {
+    iVar2 = (int)((uVar9 & 0xffffffff) << 1);
+    iVar4 = (*param_5)(*(undefined2 *)(iVar2 + iVar3),*param_4);
+    if (iVar4 == 0) break;
+    iVar4 = (int)uVar9;
+    uVar6 = iVar4 - 1;
+    *(undefined2 *)((int)((uVar7 & 0xffffffff) << 1) + iVar3) = *(undefined2 *)(iVar2 + iVar3);
+    uVar8 = (longlong)((int)uVar6 >> 1) + (ulonglong)((int)uVar6 < 0 && (uVar6 & 1) != 0);
+    uVar7 = uVar9;
+  }
+  *(undefined2 *)((int)((uVar7 & 0xffffffff) << 1) + iVar3) = *param_4;
+  return;
+}
+
+
+// 0825A2DD8  std::_Make_heap<unsigned_short_*,int,unsigned_short,int_(__cdecl*)(unsigned_int,unsigned_int)>  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/xb2sdk/include/xbox/algorithm:2658)
+
+void std___Make_heap<unsigned_short_*,int,unsigned_short,int_(__cdecl*)(unsigned_int,unsigned_int)>
+               (undefined8 param_1,int param_2,undefined8 param_3)
+
+{
+  uint uVar1;
+  undefined2 *puVar2;
+  int iVar3;
+  int iVar4;
+  longlong lVar5;
+  ulonglong uVar6;
+  ulonglong uVar7;
+  ulonglong uVar8;
+  ulonglong uVar9;
+  ulonglong uVar10;
+  undefined2 local_50 [40];
+  
+  iVar3 = FUN_82c7e518();
+  uVar1 = param_2 - iVar3 >> 1;
+  uVar7 = (longlong)(param_2 - iVar3 >> 2) + (ulonglong)((int)uVar1 < 0 && (uVar1 & 1) != 0);
+  if (0 < (longlong)uVar7) {
+    uVar6 = (uVar7 + 1 & 0x7fffffff) << 1;
+    do {
+      uVar6 = uVar6 - 2;
+      uVar7 = uVar7 - 1;
+      iVar4 = (int)uVar6;
+      local_50[0] = *(undefined2 *)(iVar3 + -2 + iVar4);
+      uVar10 = uVar6;
+      uVar8 = uVar7;
+      while (uVar9 = uVar10, iVar4 < (int)uVar1) {
+        puVar2 = (undefined2 *)((int)((uVar9 & 0xffffffff) << 1) + iVar3);
+        iVar4 = (*(code *)param_3)(*puVar2,puVar2[-1]);
+        if (iVar4 != 0) {
+          uVar9 = uVar9 - 1;
+        }
+        lVar5 = (uVar9 & 0x7fffffff) * 2;
+        uVar10 = lVar5 + 2;
+        *(undefined2 *)((int)((uVar8 & 0xffffffff) << 1) + iVar3) =
+             *(undefined2 *)((int)lVar5 + iVar3);
+        iVar4 = (int)uVar10;
+        uVar8 = uVar9;
+      }
+      if ((uint)uVar9 == uVar1) {
+        uVar10 = uVar8 & 0xffffffff;
+        uVar8 = (longlong)(int)uVar1 - 1;
+        *(undefined2 *)((int)(uVar10 << 1) + iVar3) = *(undefined2 *)(uVar1 * 2 + iVar3 + -2);
+      }
+      std___Push_heap<unsigned_short_*,int,unsigned_short,int_(__cdecl*)(unsigned_int,unsigned_int)>
+                (iVar3,uVar8,uVar7,local_50,param_3);
+    } while (0 < (int)uVar7);
+  }
+  return;
+}
+
+
+// 0825A3328  std::_Sort_heap<unsigned_short_*,int_(__cdecl*)(unsigned_int,unsigned_int)>  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/xb2sdk/include/xbox/algorithm:2700)
+
+void std___Sort_heap<unsigned_short_*,int_(__cdecl*)(unsigned_int,unsigned_int)>
+               (undefined8 param_1,longlong param_2,undefined8 param_3)
+
+{
+  int iVar1;
+  undefined2 *puVar2;
+  longlong lVar3;
+  undefined2 local_30 [24];
+  
+  lVar3 = FUN_82c7e528();
+  param_2 = param_2 - lVar3;
+  if (2 < (int)((uint)param_2 & 0xfffffffe)) {
+    puVar2 = (undefined2 *)lVar3;
+    do {
+      iVar1 = (int)param_2;
+      local_30[0] = *(undefined2 *)((int)puVar2 + iVar1 + -2);
+      param_2 = param_2 + -2;
+      *(undefined2 *)((int)puVar2 + iVar1 + -2) = *puVar2;
+      std___Adjust_heap<unsigned_short_*,int,unsigned_short,int_(__cdecl*)(unsigned_int,unsigned_int)>
+                (lVar3,0,(int)(uint)param_2 >> 1,local_30,param_3);
+    } while (2 < (int)((uint)param_2 & 0xfffffffe));
+  }
   return;
 }
 
@@ -491,13 +1654,74 @@ ulonglong std___Insertion_sort1<unsigned_short_*,int_(__cdecl*)(unsigned_int,uns
 }
 
 
-// 0825A3030  std::_Median<unsigned_short_*,int_(__cdecl*)(unsigned_int,unsigned_int)>  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/xb2sdk/include/xbox/algorithm:3695)
+// 0825A2F90  std::_Med3<unsigned_short_*,int_(__cdecl*)(unsigned_int,unsigned_int)>  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/xb2sdk/include/xbox/algorithm:3683)
 
-void std___Median<unsigned_short_*,int_(__cdecl*)(unsigned_int,unsigned_int)>(void)
+void std___Med3<unsigned_short_*,int_(__cdecl*)(unsigned_int,unsigned_int)>
+               (undefined8 param_1,undefined2 *param_2,undefined2 *param_3,code *param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  undefined2 uVar1;
+  undefined2 *puVar2;
+  int iVar3;
+  
+  puVar2 = (undefined2 *)FUN_82c7e528();
+  iVar3 = (*param_4)(*param_2,*puVar2);
+  if (iVar3 != 0) {
+    uVar1 = *param_2;
+    *param_2 = *puVar2;
+    *puVar2 = uVar1;
+  }
+  iVar3 = (*param_4)(*param_3,*param_2);
+  if (iVar3 != 0) {
+    uVar1 = *param_3;
+    *param_3 = *param_2;
+    *param_2 = uVar1;
+  }
+  iVar3 = (*param_4)(*param_2,*puVar2);
+  if (iVar3 != 0) {
+    uVar1 = *param_2;
+    *param_2 = *puVar2;
+    *puVar2 = uVar1;
+  }
+  return;
+}
+
+
+// 0825A3030  std::_Median<unsigned_short_*,int_(__cdecl*)(unsigned_int,unsigned_int)>  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/xb2sdk/include/xbox/algorithm:3695)
+
+void std___Median<unsigned_short_*,int_(__cdecl*)(unsigned_int,unsigned_int)>
+               (undefined8 param_1,longlong param_2,longlong param_3,undefined8 param_4)
+
+{
+  int iVar1;
+  ulonglong uVar2;
+  longlong lVar3;
+  uint uVar5;
+  ulonglong uVar4;
+  longlong lVar6;
+  
+  lVar3 = FUN_82c7e520();
+  iVar1 = (int)param_3 - (int)lVar3 >> 1;
+  if (iVar1 < 0x29) {
+    std___Med3<unsigned_short_*,int_(__cdecl*)(unsigned_int,unsigned_int)>(lVar3,param_2,param_3);
+  }
+  else {
+    uVar5 = iVar1 + 1;
+    uVar4 = (longlong)((int)uVar5 >> 3) + (ulonglong)((int)uVar5 < 0 && (uVar5 & 7) != 0);
+    uVar2 = uVar4 & 0x7fffffff;
+    uVar4 = uVar4 & 0x3fffffff;
+    lVar6 = uVar2 * 2 + lVar3;
+    std___Med3<unsigned_short_*,int_(__cdecl*)(unsigned_int,unsigned_int)>
+              (lVar3,lVar6,uVar4 * 4 + lVar3);
+    std___Med3<unsigned_short_*,int_(__cdecl*)(unsigned_int,unsigned_int)>
+              (param_2 + uVar2 * -2,param_2,uVar2 * 2 + param_2,param_4);
+    lVar3 = param_3 + uVar2 * -2;
+    std___Med3<unsigned_short_*,int_(__cdecl*)(unsigned_int,unsigned_int)>
+              (param_3 + uVar4 * -4,lVar3,param_3,param_4);
+    std___Med3<unsigned_short_*,int_(__cdecl*)(unsigned_int,unsigned_int)>
+              (lVar6,param_2,lVar3,param_4);
+  }
+  return;
 }
 
 
@@ -632,6 +1856,68 @@ std___Unguarded_partition<unsigned_short_*,int_(__cdecl*)(unsigned_int,unsigned_
         uVar8 = uVar8 + 2;
       }
     }
+  } while( true );
+}
+
+
+// 0825A3398  std::_Sort<unsigned_short_*,int,int_(__cdecl*)(unsigned_int,unsigned_int)>  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/xb2sdk/include/xbox/algorithm:3771)
+
+void std___Sort<unsigned_short_*,int,int_(__cdecl*)(unsigned_int,unsigned_int)>
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3,undefined8 param_4)
+
+{
+  ulonglong uVar1;
+  int iVar2;
+  ulonglong uVar3;
+  ulonglong uVar4;
+  int iVar5;
+  uint local_40;
+  uint local_3c;
+  
+  uVar1 = FUN_82c7e520();
+  iVar2 = (int)param_2 - (int)uVar1;
+  do {
+    iVar2 = iVar2 >> 1;
+    if (iVar2 < 0x21) {
+LAB_825a3450:
+      if (1 < iVar2) {
+        std___Insertion_sort1<unsigned_short_*,int_(__cdecl*)(unsigned_int,unsigned_int),unsigned_short>
+                  (uVar1,param_2,param_4,0);
+      }
+      return;
+    }
+    iVar5 = (int)param_3;
+    if (iVar5 < 1) {
+      if (0x20 < iVar2) {
+        if (1 < iVar2) {
+          std___Make_heap<unsigned_short_*,int,unsigned_short,int_(__cdecl*)(unsigned_int,unsigned_int)>
+                    (uVar1,param_2,param_4,0,0);
+        }
+        std___Sort_heap<unsigned_short_*,int_(__cdecl*)(unsigned_int,unsigned_int)>
+                  (uVar1,param_2,param_4);
+        return;
+      }
+      goto LAB_825a3450;
+    }
+    std___Unguarded_partition<unsigned_short_*,int_(__cdecl*)(unsigned_int,unsigned_int)>
+              (&local_40,uVar1,param_2,param_4);
+    param_3 = (longlong)(iVar5 >> 1) + (ulonglong)(iVar5 < 0 && (param_3 & 1) != 0);
+    param_3 = (longlong)((int)param_3 >> 1) + (ulonglong)((int)param_3 < 0 && (param_3 & 1) != 0) +
+              param_3;
+    uVar4 = (ulonglong)local_3c;
+    uVar3 = (ulonglong)local_40;
+    if ((int)(local_40 - (int)uVar1 & 0xfffffffe) < (int)((int)param_2 - local_3c & 0xfffffffe)) {
+      std___Sort<unsigned_short_*,int,int_(__cdecl*)(unsigned_int,unsigned_int)>
+                (uVar1,uVar3,param_3,param_4);
+      uVar1 = uVar4;
+      uVar3 = param_2;
+    }
+    else {
+      std___Sort<unsigned_short_*,int,int_(__cdecl*)(unsigned_int,unsigned_int)>
+                (uVar4,param_2,param_3,param_4);
+    }
+    iVar2 = (int)uVar3 - (int)uVar1;
+    param_2 = uVar3;
   } while( true );
 }
 

@@ -20,20 +20,35 @@ undefined8 zlibVersion(void)
 
 // 0827ED2E0  zError  (zlib/zutil.c:87)
 
-undefined * zError(int param_1)
+undefined4 zError(int param_1)
 
 {
-  return (&PTR_DAT_82c013d8)[-param_1];
+  return *(undefined4 *)(param_1 * -4 + -0x7d3fec28);
 }
 
 
 // 0827ED5F8  Zip_InitThreadMemory  (zlib/zutil.c:93)
 
-void Zip_InitThreadMemory(void)
+void Zip_InitThreadMemory(undefined8 param_1,undefined4 *param_2,int param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  int iVar1;
+  
+  iVar1 = FUN_82a8cfd4();
+  if (*(int *)(iVar1 + 0x28) != 0) {
+    MyAssertHandler(0xffffffff821ae7d8,0x60,0,0xffffffff82000bdc,0xffffffff820567a8);
+  }
+  if ((param_3 != 0x10000) && (param_3 != 0x60000)) {
+    MyAssertHandler(0xffffffff821ae7d8,0x61,0,0xffffffff82000bdc,0xffffffff821ae820);
+  }
+  *param_2 = 0;
+  param_2[0x81] = param_3 + -0x20c;
+  param_2[0x82] = param_2 + 0x83;
+  param_2[1] = 0;
+  *(code **)(iVar1 + 0x20) = zcalloc;
+  *(code **)(iVar1 + 0x24) = zcfree;
+  *(undefined4 **)(iVar1 + 0x28) = param_2;
+  return;
 }
 
 
@@ -43,7 +58,6 @@ void Zip_ShutdownThreadMemory(int param_1)
 
 {
   if (*(int *)(param_1 + 0x28) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821ae7d8,0x71,0,0xffffffff82000bdc,0xffffffff82056678);
   }
   *(undefined4 *)(param_1 + 0x28) = 0;
@@ -55,31 +69,76 @@ void Zip_ShutdownThreadMemory(int param_1)
 
 // 0827ED368  Zip_Alloc  (zlib/zutil.c:121)
 
-void Zip_Alloc(void)
+longlong Zip_Alloc(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  uint uVar1;
+  uint uVar2;
+  uint uVar3;
+  uint *puVar4;
+  uint uVar5;
+  
+  puVar4 = (uint *)FUN_82a8cfd8();
+  if (puVar4 == (uint *)0x0) {
+    MyAssertHandler(0xffffffff821ae7d8,0x7d,0,0xffffffff82000bdc,0xffffffff820566e0);
+  }
+  if ((int)param_2 == 0) {
+    MyAssertHandler(0xffffffff821ae7d8,0x7e,0,0xffffffff82000bdc,0xffffffff820445cc);
+  }
+  if (0x7e < *puVar4) {
+    MyAssertHandler(0xffffffff821ae7d8,0x7f,0,0xffffffff82000bdc,0xffffffff820566a4);
+  }
+  uVar1 = puVar4[0x82];
+  uVar3 = puVar4[*puVar4 + 1];
+  param_2 = (ulonglong)uVar3 + param_2;
+  uVar5 = (uint)param_2;
+  if ((int)puVar4[0x81] < (int)uVar5) {
+    MyAssertHandler(0xffffffff821ae7d8,0x85,0,0xffffffff82006a04,0xffffffff82056688,param_2);
+  }
+  uVar2 = *puVar4;
+  *puVar4 = uVar2 + 1;
+  puVar4[uVar2 + 2] = uVar5;
+  return (ulonglong)uVar1 + (ulonglong)uVar3;
 }
 
 
 // 0827ED470  Zip_Free  (zlib/zutil.c:142)
 
-void Zip_Free(void)
+void Zip_Free(undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int iVar1;
+  int *piVar2;
+  
+  piVar2 = (int *)FUN_82a8cfd8();
+  if (piVar2 == (int *)0x0) {
+    MyAssertHandler(0xffffffff821ae7d8,0x8f,0,0xffffffff82000bdc,0xffffffff820566e0);
+  }
+  if (*piVar2 < 1) {
+    MyAssertHandler(0xffffffff821ae7d8,0x90,0,0xffffffff82056730,0xffffffff82056750);
+  }
+  iVar1 = *piVar2;
+  *piVar2 = iVar1 + -1;
+  if (param_2 - piVar2[0x82] != piVar2[iVar1]) {
+    MyAssertHandler(0xffffffff821ae7d8,0x92,0,0xffffffff82000bdc,0xffffffff820566e8);
+  }
+  return;
 }
 
 
 // 0827ED530  zcalloc  (zlib/zutil.c:154)
 
-void zcalloc(void)
+void zcalloc(undefined8 param_1,int param_2,int param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  ulonglong uVar1;
+  
+  uVar1 = FUN_82a8cfdc();
+  if ((uVar1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821ae7d8,0xa0,0,0xffffffff82000bdc,0xffffffff820566e0);
+  }
+  Zip_Alloc(uVar1,(longlong)param_2 * (longlong)param_3);
+  return;
 }
 
 
@@ -89,7 +148,6 @@ void zcfree(ulonglong param_1,undefined8 param_2)
 
 {
   if ((param_1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821ae7d8,0xb3,0,0xffffffff82000bdc,0xffffffff820566e0);
   }
   Zip_Free(param_1,param_2);

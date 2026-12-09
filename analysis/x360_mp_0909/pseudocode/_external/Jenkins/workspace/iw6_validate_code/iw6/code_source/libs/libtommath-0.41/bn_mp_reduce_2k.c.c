@@ -2,10 +2,32 @@
 
 // 082C7DBC8  mp_reduce_2k  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtommath-0.41/bn_mp_reduce_2k.c:20)
 
-void mp_reduce_2k(void)
+undefined8 mp_reduce_2k(undefined8 param_1,undefined8 param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  undefined8 uVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  int iVar4;
+  undefined1 auStack_40 [64];
+  
+  uVar1 = FUN_82c7e524();
+  uVar2 = mp_init(auStack_40);
+  if ((int)uVar2 == 0) {
+    uVar3 = mp_count_bits(param_2);
+    uVar2 = mp_div_2d(uVar1,uVar3,auStack_40,uVar1);
+    iVar4 = (int)uVar2;
+    while (((iVar4 == 0 &&
+            ((((param_3 & 0xffffffff) == 1 ||
+              (uVar2 = mp_mul_d(auStack_40,param_3,auStack_40), (int)uVar2 == 0)) &&
+             (uVar2 = s_mp_add(uVar1,auStack_40,uVar1), (int)uVar2 == 0)))) &&
+           (iVar4 = mp_cmp_mag(uVar1,param_2), iVar4 != -1))) {
+      s_mp_sub(uVar1,param_2,uVar1);
+      uVar2 = mp_div_2d(uVar1,uVar3,auStack_40,uVar1);
+      iVar4 = (int)uVar2;
+    }
+    mp_clear(auStack_40);
+  }
+  return uVar2;
 }
 

@@ -3,6 +3,9 @@
 ; 082A95F0C  FUN_82a95f0c  (line unknown)
   082A95F0C  3960FED0             li r11,-0x130
 
+; 082A95F5C  FUN_82a95f5c  (line unknown)
+  082A95F5C  3960FF70             li r11,-0x90
+
 ; 082A95F64  FUN_82a95f64  (line unknown)
   082A95F64  3960FF80             li r11,-0x80
 
@@ -20,9 +23,6 @@
 
 ; 082A961A4  FUN_82a961a4  (line unknown)
   082A961A4  3960FED0             li r11,-0x130
-
-; 082A961F4  FUN_82a961f4  (line unknown)
-  082A961F4  3960FF70             li r11,-0x90
 
 ; 082A961FC  FUN_82a961fc  (line unknown)
   082A961FC  3960FF80             li r11,-0x80

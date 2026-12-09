@@ -39,11 +39,21 @@ void tiger_round(undefined8 param_1,longlong *param_2,ulonglong *param_3,ulonglo
 
 // 082AB5428  pass  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtomcrypt-1.17/src/hashes/tiger.c:580)
 
-void pass(void)
+void pass(undefined8 param_1,undefined8 param_2,undefined8 param_3,int param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  undefined8 uVar1;
+  
+  uVar1 = FUN_82a8cfd4();
+  tiger_round();
+  tiger_round(param_2,param_3,uVar1,*(undefined8 *)(param_4 + 8));
+  tiger_round(param_3,uVar1,param_2,*(undefined8 *)(param_4 + 0x10));
+  tiger_round(uVar1,param_2,param_3,*(undefined8 *)(param_4 + 0x18));
+  tiger_round(param_2,param_3,uVar1,*(undefined8 *)(param_4 + 0x20));
+  tiger_round(param_3,uVar1,param_2,*(undefined8 *)(param_4 + 0x28));
+  tiger_round(uVar1,param_2,param_3,*(undefined8 *)(param_4 + 0x30));
+  tiger_round(param_2,param_3,uVar1,*(undefined8 *)(param_4 + 0x38));
+  return;
 }
 
 
@@ -95,11 +105,108 @@ void key_schedule(ulonglong *param_1)
 
 // 082AB5638  tiger_compress  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtomcrypt-1.17/src/hashes/tiger.c:617)
 
-void tiger_compress(void)
+undefined8 tiger_compress(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfb0();
+  undefined1 uVar1;
+  undefined1 uVar2;
+  undefined1 uVar3;
+  undefined1 uVar4;
+  undefined1 uVar5;
+  undefined1 uVar6;
+  undefined1 uVar7;
+  undefined1 uVar8;
+  undefined1 uVar9;
+  undefined1 uVar10;
+  undefined1 uVar11;
+  undefined1 uVar12;
+  undefined1 uVar13;
+  undefined1 uVar14;
+  undefined1 uVar15;
+  undefined1 uVar16;
+  undefined1 uVar17;
+  undefined1 uVar18;
+  undefined1 uVar19;
+  undefined1 uVar20;
+  undefined1 uVar21;
+  undefined1 *puVar22;
+  int iVar23;
+  ulonglong *puVar24;
+  ulonglong *puVar25;
+  ulonglong uVar26;
+  ulonglong uVar27;
+  ulonglong uVar28;
+  longlong lVar29;
+  ulonglong local_e0;
+  ulonglong local_d8;
+  ulonglong local_d0 [2];
+  undefined1 local_c0 [2];
+  undefined8 auStack_be [7];
+  uintptr_t local_80;
+  
+  puVar24 = (ulonglong *)FUN_82a8cfb0();
+  puVar25 = &local_e0;
+  iVar23 = (int)param_2;
+  lVar29 = 2;
+  param_2 = param_2 + 6;
+  local_80 = DAT_82c14860;
+  do {
+    puVar22 = (undefined1 *)param_2;
+    uVar1 = puVar22[9];
+    uVar2 = puVar22[0x11];
+    uVar3 = puVar22[8];
+    uVar4 = puVar22[0x10];
+    uVar5 = puVar22[7];
+    uVar6 = puVar22[0xf];
+    uVar7 = puVar22[6];
+    uVar8 = puVar22[0xe];
+    uVar9 = puVar22[5];
+    uVar10 = puVar22[0xd];
+    uVar11 = puVar22[0x19];
+    uVar12 = puVar22[4];
+    uVar13 = puVar22[0x18];
+    uVar14 = puVar22[0xc];
+    uVar15 = puVar22[3];
+    uVar16 = puVar22[0xb];
+    uVar17 = puVar22[0x17];
+    uVar18 = puVar22[2];
+    uVar19 = puVar22[10];
+    uVar20 = puVar22[0x16];
+    uVar21 = puVar22[0x15];
+    puVar25 = puVar25 + 4;
+    *puVar25 = CONCAT71(CONCAT61(CONCAT51(CONCAT41(CONCAT31(CONCAT21(CONCAT11(puVar22[1],*puVar22),
+                                                                     puVar22[-1]),puVar22[-2]),
+                                                   puVar22[-3]),puVar22[-4]),puVar22[-5]),
+                        puVar22[-6]);
+    *(ulonglong *)(puVar22 + ((int)auStack_be - iVar23)) =
+         CONCAT71(CONCAT61(CONCAT51(CONCAT41(CONCAT31(CONCAT21(CONCAT11(uVar1,uVar3),uVar5),uVar7),
+                                             uVar9),uVar12),uVar15),uVar18);
+    *(ulonglong *)(puVar22 + (int)auStack_be + (8 - iVar23)) =
+         CONCAT71(CONCAT61(CONCAT51(CONCAT41(CONCAT31(CONCAT21(CONCAT11(uVar2,uVar4),uVar6),uVar8),
+                                             uVar10),uVar14),uVar16),uVar19);
+    *(ulonglong *)(puVar22 + (int)auStack_be + (0x10 - iVar23)) =
+         CONCAT71(CONCAT61(CONCAT51(CONCAT41(CONCAT31(CONCAT21(CONCAT11(uVar11,uVar13),uVar17),
+                                                      uVar20),uVar21),puVar22[0x14]),puVar22[0x13]),
+                  puVar22[0x12]);
+    param_2 = param_2 + 0x20;
+    lVar29 = lVar29 + -1;
+  } while (lVar29 != 0);
+  uVar27 = *puVar24;
+  uVar26 = puVar24[1];
+  uVar28 = puVar24[2];
+  local_e0 = uVar27;
+  local_d8 = uVar26;
+  local_d0[0] = uVar28;
+  pass(&local_e0,&local_d8,local_d0,local_c0,5);
+  key_schedule(local_c0);
+  pass(local_d0,&local_e0,&local_d8,local_c0,7);
+  key_schedule(local_c0);
+  pass(&local_d8,local_d0,&local_e0,local_c0,9);
+  *puVar24 = uVar27 ^ local_e0;
+  puVar24[1] = local_d8 - uVar26;
+  puVar24[2] = uVar28 + local_d0[0];
+  __security_check_cookie(local_80);
+  return 0;
 }
 
 
@@ -119,7 +226,7 @@ undefined8 tiger_init(undefined8 *param_1)
 
 // 082AB5900  tiger_process  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtomcrypt-1.17/src/hashes/tiger.c:676)
 
-void tiger_process(undefined8 param_1,longlong param_2,ulonglong param_3)
+undefined8 tiger_process(undefined8 param_1,longlong param_2,ulonglong param_3)
 
 {
   undefined1 uVar1;
@@ -163,21 +270,10 @@ void tiger_process(undefined8 param_1,longlong param_2,ulonglong param_3)
   
   puVar25 = (ulonglong *)FUN_82a8cfa4();
   local_a0 = DAT_82c14860;
-  if (0x40 < *(uint *)(puVar25 + 4)) {
-    __security_check_cookie(DAT_82c14860);
-    FUN_82a8cff4(0x10);
-    return;
-  }
-  while( true ) {
-    do {
-      while( true ) {
-        if ((param_3 & 0xffffffff) == 0) {
-          __security_check_cookie(local_a0);
-          FUN_82a8cff4(0);
-          return;
-        }
-        uVar22 = *(uint *)(puVar25 + 4);
-        if (((ulonglong)uVar22 != 0) || ((param_3 & 0xffffffff) < 0x40)) break;
+  if (*(uint *)(puVar25 + 4) < 0x41) {
+    while ((param_3 & 0xffffffff) != 0) {
+      uVar22 = *(uint *)(puVar25 + 4);
+      if (((ulonglong)uVar22 == 0) && (0x3f < (param_3 & 0xffffffff))) {
         iVar28 = -(int)(void *)param_2;
         puVar26 = &local_100;
         lVar32 = 2;
@@ -242,33 +338,109 @@ void tiger_process(undefined8 param_1,longlong param_2,ulonglong param_3)
         puVar25[1] = local_100 - uVar29;
         puVar25[2] = uVar31 + local_f8;
       }
-      uVar29 = 0x40 - (ulonglong)uVar22;
-      if ((param_3 & 0xffffffff) < (uVar29 & 0xffffffff)) {
-        uVar29 = param_3;
+      else {
+        uVar29 = 0x40 - (ulonglong)uVar22;
+        if ((param_3 & 0xffffffff) < (uVar29 & 0xffffffff)) {
+          uVar29 = param_3;
+        }
+        memcpy((void *)((int)puVar25 + uVar22 + 0x24),(void *)param_2,(size_t)uVar29);
+        param_2 = uVar29 + param_2;
+        iVar28 = (size_t)uVar29 + *(int *)(puVar25 + 4);
+        param_3 = param_3 - uVar29;
+        *(int *)(puVar25 + 4) = iVar28;
+        if (iVar28 == 0x40) {
+          uVar24 = tiger_compress(puVar25,(int)puVar25 + 0x24);
+          if ((int)uVar24 != 0) {
+            __security_check_cookie(local_a0);
+            return uVar24;
+          }
+          *(undefined4 *)(puVar25 + 4) = 0;
+          puVar25[3] = puVar25[3] + 0x200;
+        }
       }
-      memcpy((void *)((int)puVar25 + uVar22 + 0x24),(void *)param_2,(size_t)uVar29);
-      param_2 = uVar29 + param_2;
-      iVar28 = (size_t)uVar29 + *(int *)(puVar25 + 4);
-      param_3 = param_3 - uVar29;
-      *(int *)(puVar25 + 4) = iVar28;
-    } while (iVar28 != 0x40);
-    uVar24 = tiger_compress(puVar25,(int)puVar25 + 0x24);
-    if ((int)uVar24 != 0) break;
-    *(undefined4 *)(puVar25 + 4) = 0;
-    puVar25[3] = puVar25[3] + 0x200;
+    }
+    __security_check_cookie(local_a0);
+    uVar24 = 0;
   }
-  __security_check_cookie(local_a0);
-  FUN_82a8cff4(uVar24);
-  return;
+  else {
+    __security_check_cookie(DAT_82c14860);
+    uVar24 = 0x10;
+  }
+  return uVar24;
 }
 
 
 // 082AB5C50  tiger_done  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtomcrypt-1.17/src/hashes/tiger.c:685)
 
-void tiger_done(void)
+undefined8 tiger_done(undefined8 param_1,undefined1 *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar1;
+  undefined8 *puVar3;
+  undefined8 uVar2;
+  uint uVar4;
+  
+  puVar3 = (undefined8 *)FUN_82a8cfdc();
+  uVar4 = *(uint *)(puVar3 + 4);
+  if (uVar4 < 0x40) {
+    puVar3[3] = ((ulonglong)uVar4 & 0x1fffffff) * 8 + puVar3[3];
+    ((undefined1 *)(uVar4 + (int)puVar3))[0x24] = 1;
+    uVar4 = *(int *)(puVar3 + 4) + 1;
+    *(uint *)(puVar3 + 4) = uVar4;
+    if (0x38 < uVar4) {
+      while (uVar4 < 0x40) {
+        ((undefined1 *)((int)puVar3 + *(int *)(puVar3 + 4)))[0x24] = 0;
+        iVar1 = *(int *)(puVar3 + 4);
+        *(int *)(puVar3 + 4) = iVar1 + 1;
+        uVar4 = iVar1 + 1;
+      }
+      tiger_compress(puVar3,(undefined1 *)((int)puVar3 + 0x24));
+      *(undefined4 *)(puVar3 + 4) = 0;
+    }
+    uVar4 = *(uint *)(puVar3 + 4);
+    while (uVar4 < 0x38) {
+      ((undefined1 *)((int)puVar3 + *(int *)(puVar3 + 4)))[0x24] = 0;
+      uVar4 = *(int *)(puVar3 + 4) + 1;
+      *(uint *)(puVar3 + 4) = uVar4;
+    }
+    *(undefined1 *)((int)puVar3 + 99) = *(undefined1 *)(puVar3 + 3);
+    *(undefined1 *)((int)puVar3 + 0x62) = *(undefined1 *)((int)puVar3 + 0x19);
+    *(undefined1 *)((int)puVar3 + 0x61) = *(undefined1 *)((int)puVar3 + 0x1a);
+    *(undefined1 *)(puVar3 + 0xc) = *(undefined1 *)((int)puVar3 + 0x1b);
+    *(undefined1 *)((int)puVar3 + 0x5f) = *(undefined1 *)((int)puVar3 + 0x1c);
+    *(undefined1 *)((int)puVar3 + 0x5e) = *(undefined1 *)((int)puVar3 + 0x1d);
+    *(undefined1 *)((int)puVar3 + 0x5d) = *(undefined1 *)((int)puVar3 + 0x1e);
+    *(char *)((int)puVar3 + 0x5c) = (char)puVar3[3];
+    tiger_compress(puVar3,(undefined1 *)((int)puVar3 + 0x24));
+    uVar2 = 0;
+    param_2[7] = *(undefined1 *)puVar3;
+    param_2[6] = *(undefined1 *)((int)puVar3 + 1);
+    param_2[5] = *(undefined1 *)((int)puVar3 + 2);
+    param_2[4] = *(undefined1 *)((int)puVar3 + 3);
+    param_2[3] = *(undefined1 *)((int)puVar3 + 4);
+    param_2[2] = *(undefined1 *)((int)puVar3 + 5);
+    param_2[1] = *(undefined1 *)((int)puVar3 + 6);
+    *param_2 = (char)*puVar3;
+    param_2[0xf] = *(undefined1 *)(puVar3 + 1);
+    param_2[0xe] = *(undefined1 *)((int)puVar3 + 9);
+    param_2[0xd] = *(undefined1 *)((int)puVar3 + 10);
+    param_2[0xc] = *(undefined1 *)((int)puVar3 + 0xb);
+    param_2[0xb] = *(undefined1 *)((int)puVar3 + 0xc);
+    param_2[10] = *(undefined1 *)((int)puVar3 + 0xd);
+    param_2[9] = *(undefined1 *)((int)puVar3 + 0xe);
+    param_2[8] = (char)puVar3[1];
+    param_2[0x17] = *(undefined1 *)(puVar3 + 2);
+    param_2[0x16] = *(undefined1 *)((int)puVar3 + 0x11);
+    param_2[0x15] = *(undefined1 *)((int)puVar3 + 0x12);
+    param_2[0x14] = *(undefined1 *)((int)puVar3 + 0x13);
+    param_2[0x13] = *(undefined1 *)((int)puVar3 + 0x14);
+    param_2[0x12] = *(undefined1 *)((int)puVar3 + 0x15);
+    param_2[0x11] = *(undefined1 *)((int)puVar3 + 0x16);
+    param_2[0x10] = (char)puVar3[2];
+  }
+  else {
+    uVar2 = 0x10;
+  }
+  return uVar2;
 }
 

@@ -2,21 +2,100 @@
 
 // 0825AB220  GScr_LoadScriptAndLabel  (game/g_scr_load_obj.cpp:27)
 
-void GScr_LoadScriptAndLabel(void)
+undefined8 GScr_LoadScriptAndLabel(undefined8 param_1,undefined8 param_2,int *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined8 uVar1;
+  char cVar3;
+  int iVar2;
+  
+  uVar1 = FUN_82a8cfdc();
+  cVar3 = G_ShouldLoadScripts();
+  if (cVar3 != '\0') {
+    if (param_3[1] < *param_3) {
+      iVar2 = Scr_LoadScript(uVar1);
+      if (iVar2 == 0) {
+        *(undefined4 *)(param_3[1] * 4 + param_3[2]) = 0;
+        param_3[1] = param_3[1] + 1;
+        Com_Printf(0xf,0xffffffff8207fc9c,uVar1);
+        return 0;
+      }
+      iVar2 = Scr_GetFunctionHandle(uVar1,param_2);
+      *(int *)(param_3[1] * 4 + param_3[2]) = iVar2;
+      param_3[1] = param_3[1] + 1;
+      if (iVar2 == 0) {
+        Com_Printf(0xf,0xffffffff8207fc70,param_2,uVar1);
+        return 0;
+      }
+      return 1;
+    }
+    Com_PrintError(0xf,0xffffffff8207fcb8);
+  }
+  return 0;
 }
 
 
 // 0825AB328  GScr_LoadSingleAnimScript  (game/g_scr_load_obj.cpp:67)
 
-void GScr_LoadSingleAnimScript(void)
+void GScr_LoadSingleAnimScript(undefined8 param_1,ulonglong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  ulonglong uVar1;
+  int iVar2;
+  undefined4 uVar3;
+  undefined1 auStack_60 [96];
+  
+  uVar1 = FUN_82a8cfdc();
+  if ((uVar1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8207fd30,0x47,0,0xffffffff82000bdc,0xffffffff82000be0);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    Com_sprintf(auStack_60,0x40,0xffffffff8207fd08,uVar1);
+  }
+  else {
+    Com_sprintf(auStack_60,0x40,0xffffffff8207fd18,param_2,uVar1);
+  }
+  iVar2 = GScr_LoadScriptAndLabel(auStack_60,0xffffffff8200e890,param_3);
+  if (iVar2 != 0) {
+    uVar3 = Scr_GetFunctionHandle(auStack_60,0xffffffff8207fcfc);
+    iVar2 = (int)param_3;
+    *(undefined4 *)(*(int *)(iVar2 + 4) * 4 + *(int *)(iVar2 + 8)) = uVar3;
+    *(int *)(iVar2 + 4) = *(int *)(iVar2 + 4) + 1;
+  }
+  return;
+}
+
+
+// 0825AB3F8  GScr_LoadAnimScripts  (game/g_scr_load_obj.cpp:97)
+
+void GScr_LoadAnimScripts(undefined8 param_1)
+
+{
+  ProfLoad_Begin(0xffffffff8207fe64);
+  GScr_LoadSingleAnimScript(0xffffffff820641ac,0,param_1);
+  GScr_LoadSingleAnimScript(0xffffffff82067bd0,0,param_1);
+  GScr_LoadSingleAnimScript(0xffffffff8207fe54,0,param_1);
+  GScr_LoadSingleAnimScript(0xffffffff8207fe48,0,param_1);
+  GScr_LoadSingleAnimScript(0xffffffff8207fe3c,0,param_1);
+  GScr_LoadSingleAnimScript(0xffffffff8207fe30,0,param_1);
+  GScr_LoadSingleAnimScript(0xffffffff8207fe24,0,param_1);
+  GScr_LoadSingleAnimScript(0xffffffff8207fe18,0,param_1);
+  GScr_LoadSingleAnimScript(0xffffffff8207fe08,0,param_1);
+  GScr_LoadSingleAnimScript(0xffffffff8207fdf4,0,param_1);
+  GScr_LoadSingleAnimScript(0xffffffff8207fde4,0,param_1);
+  GScr_LoadSingleAnimScript(0xffffffff82067c84,0,param_1);
+  GScr_LoadSingleAnimScript(0xffffffff8207fdcc,0,param_1);
+  GScr_LoadSingleAnimScript(0xffffffff8207fdc4,0,param_1);
+  GScr_LoadSingleAnimScript(0xffffffff82068168,0,param_1);
+  GScr_LoadSingleAnimScript(0xffffffff8207fdbc,0,param_1);
+  GScr_LoadSingleAnimScript(0xffffffff8207fdb0,0,param_1);
+  GScr_LoadSingleAnimScript(0xffffffff820114ac,0,param_1);
+  GScr_LoadSingleAnimScript(0xffffffff8206adcc,0,param_1);
+  GScr_LoadSingleAnimScript(0xffffffff8207fda8,0,param_1);
+  GScr_LoadSingleAnimScript(0xffffffff8207fd9c,0,param_1);
+  GScr_LoadScriptAndLabel(0xffffffff8207fd84,0xffffffff8207fdc4,param_1);
+  ProfLoad_End();
+  return;
 }
 
 
@@ -97,11 +176,49 @@ void GScr_LoadLevelScript(undefined8 param_1,undefined8 param_2)
 
 // 0825AB9B8  GScr_LoadScriptsForPathNode  (game/g_scr_load_obj.cpp:193)
 
-void GScr_LoadScriptsForPathNode(void)
+void GScr_LoadScriptsForPathNode(undefined8 param_1,int *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  int iVar1;
+  int iVar2;
+  ushort *puVar4;
+  ulonglong uVar3;
+  char cVar5;
+  float local_80;
+  float local_7c;
+  float local_78;
+  undefined1 auStack_70 [112];
+  
+  puVar4 = (ushort *)FUN_82a8cfd4();
+  iVar1 = *param_2;
+  iVar2 = param_2[1];
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff8207fd30,0xcc,0,0xffffffff82000bdc,0xffffffff82080164);
+  }
+  if (*puVar4 != 0) {
+    if ((1 << (*puVar4 & 0x3f) & 0x68020000U) == 0) {
+      if (puVar4[8] != 0) {
+        MyAssertHandler(0xffffffff8207fd30,0xd3,0,0xffffffff82000bdc,0xffffffff82080144);
+      }
+    }
+    else if (puVar4[8] == 0) {
+      pathnode_t__GetPos(puVar4,&local_80);
+      Com_PrintError(1,0xffffffff82080100,(double)local_80,(double)local_7c,(double)local_78);
+      Path_SetNodeTypeError(puVar4);
+    }
+    else {
+      uVar3 = SL_ConvertToString();
+      if ((uVar3 & 0xffffffff) == 0) {
+        MyAssertHandler(0xffffffff8207fd30,0xe2,0,0xffffffff82000bdc,0xffffffff8206b1c4);
+      }
+      cVar5 = Scr_AddStringSet(iVar2,uVar3);
+      if (cVar5 != '\0') {
+        Com_sprintf(auStack_70,0x40,0xffffffff820800e4,uVar3);
+        GScr_LoadScriptAndLabel(auStack_70,0xffffffff8200e890,iVar1);
+      }
+    }
+  }
+  return;
 }
 
 
@@ -134,12 +251,128 @@ void GScr_LoadScriptsForPathNodes(undefined4 param_1)
 }
 
 
-// 0825ABE20  GScr_LoadScripts  (game/g_scr_load_obj.cpp:382)
+// 0825ABB80  GScr_LoadScriptsForEntities  (game/g_scr_load_obj.cpp:262)
 
-void GScr_LoadScripts(void)
+void GScr_LoadScriptsForEntities(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  bool bVar1;
+  bool bVar2;
+  bool bVar3;
+  undefined8 uVar4;
+  int iVar6;
+  char cVar8;
+  ulonglong uVar5;
+  int iVar7;
+  int local_b00;
+  undefined4 local_afc;
+  undefined4 local_af8;
+  undefined1 auStack_af0 [64];
+  undefined1 auStack_ab0 [2736];
+  
+  uVar4 = __savegprlr();
+  bVar1 = false;
+  bVar2 = false;
+  bVar3 = false;
+  iVar6 = G_ParseSpawnVars2(auStack_ab0);
+  if (iVar6 == 0) {
+    Com_Error(1,0xffffffff82080224);
+  }
+  local_af8 = Scr_InitStringSet();
+  iVar6 = G_ParseSpawnVars2(auStack_ab0);
+  while (iVar6 != 0) {
+    G_SpawnString(auStack_ab0,0x61,0xffffffff82005e90,&local_b00);
+    iVar6 = IsActorClassname(local_b00);
+    if (iVar6 == 0) {
+      iVar6 = IsParentClassname(local_b00,0xffffffff8208019c);
+      if ((iVar6 != 0) || (iVar6 = IsParentClassname(local_b00,0xffffffff820801a8), iVar6 != 0)) {
+        G_SpawnString(auStack_ab0,0x2ff,0xffffffff82005e90,&local_afc);
+        uVar5 = G_GetWeaponForName(local_afc);
+        if ((uVar5 & 0xff) == 0) {
+          Com_PrintError(0x17,0xffffffff820801b4,local_afc,local_b00);
+        }
+        else {
+          iVar6 = BG_WeaponDef(uVar5,0);
+          iVar7 = BG_GetWeaponClass(uVar5,0);
+          if (iVar7 == 8) {
+            if (**(char **)(iVar6 + 0x700) != '\0') {
+              GScr_LoadSingleAnimScript(*(char **)(iVar6 + 0x700),0,uVar4);
+            }
+          }
+          else {
+            Com_PrintError(0x17,0xffffffff820801e4,local_afc,local_b00);
+          }
+        }
+      }
+    }
+    else {
+      local_b00 = local_b00 + 6;
+      cVar8 = Scr_AddStringSet(local_af8);
+      if (cVar8 != '\0') {
+        if ((!bVar1) && (iVar6 = I_stristr(local_b00,0xffffffff8207ff04), iVar6 != 0)) {
+          bVar1 = true;
+          GScr_LoadDogAnimScripts(uVar4);
+        }
+        if ((!bVar2) && (iVar6 = I_stristr(local_b00,0xffffffff82080170), iVar6 != 0)) {
+          bVar2 = true;
+          GScr_LoadCivilianAnimScripts(uVar4);
+        }
+        if ((!bVar3) && (iVar6 = I_stristr(local_b00,0xffffffff820800d4), iVar6 != 0)) {
+          bVar3 = true;
+          GScr_LoadAlienAnimScripts(uVar4);
+        }
+        Com_sprintf(auStack_af0,0x40,0xffffffff8208017c,local_b00);
+        GScr_LoadScriptAndLabel(auStack_af0,0xffffffff8200e890,uVar4);
+        GScr_LoadScriptAndLabel(auStack_af0,0xffffffff82080188,uVar4);
+        GScr_LoadScriptAndLabel(auStack_af0,0xffffffff82080194,uVar4);
+      }
+    }
+    iVar6 = G_ParseSpawnVars2(auStack_ab0);
+  }
+  Scr_ShutdownStringSet(local_af8);
+  G_ResetEntityParsePoint();
+  __restgprlr();
+  return;
+}
+
+
+// 0825ABE20  GScr_LoadScripts  (game/g_scr_load_obj.cpp:382)
+
+void GScr_LoadScripts(undefined8 param_1,undefined8 param_2,int param_3)
+
+{
+  undefined8 uVar1;
+  undefined4 local_80;
+  undefined4 local_7c;
+  undefined1 auStack_70 [112];
+  
+  uVar1 = FUN_82a8cfd8();
+  ProfLoad_Begin(0xffffffff820802ec);
+  Scr_BeginLoadScripts();
+  if (param_3 != 0) {
+    G_LoadCanonicalStrings();
+  }
+  ProfLoad_Begin(0xffffffff820802d8);
+  GScr_LoadScriptAndLabel(0xffffffff820802c4,0xffffffff8200e890,param_2);
+  GScr_LoadScriptAndLabel(0xffffffff820802b0,0xffffffff820802a4,param_2);
+  GScr_LoadScriptAndLabel(0xffffffff820802b0,0xffffffff82080294,param_2);
+  ProfLoad_End();
+  ProfLoad_Begin(0xffffffff82080280);
+  GScr_LoadAnimScripts(param_2);
+  ProfLoad_End();
+  ProfLoad_Begin(0xffffffff8208026c);
+  Com_sprintf(auStack_70,0x40,0xffffffff820800dc,uVar1);
+  GScr_LoadScriptAndLabel(auStack_70,0xffffffff8200e890,param_2);
+  ProfLoad_End();
+  ProfLoad_Begin(0xffffffff82080258);
+  GScr_LoadScriptsForEntities(param_2);
+  ProfLoad_End();
+  local_7c = Scr_InitStringSet();
+  local_80 = (undefined4)param_2;
+  Path_CallFunctionForNodes(0xffffffff825ab9b8,&local_80);
+  Scr_ShutdownStringSet(local_7c);
+  Scr_PostCompileScripts();
+  ProfLoad_End();
+  return;
 }
 

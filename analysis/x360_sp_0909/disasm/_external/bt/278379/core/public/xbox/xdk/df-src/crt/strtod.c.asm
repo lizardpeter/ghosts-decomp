@@ -3,6 +3,105 @@
 ; 082A93398  _strtod_l  (<external>/bt/278379/core/public/xbox/xdk/df-src/crt/strtod.c:53)
   082A93398  7D8802A6             mfspr r12,LR
   082A9339C  4BFF9C3D             bl 0x82a8cfd8
+  082A933A0  DBE1FFD0             stfd f31,-0x30(r1)
+  082A933A4  9421FF60             stwu r1,-0xa0(r1)
+  082A933A8  7C7C1B78             or r28,r3,r3
+  082A933AC  7C9D2378             or r29,r4,r4
+  082A933B0  7C7E1B78             or r30,r3,r3
+  082A933B4  2B040000             cmplwi cr6,r4,0x0
+  082A933B8  419A0008             beq cr6,0x82a933c0
+  082A933BC  90640000             stw r3,0x0(r4)
+LAB_82a933c0:
+  082A933C0  2B1C0000             cmplwi cr6,r28,0x0
+  082A933C4  409A0020             bne cr6,0x82a933e4
+  082A933C8  48000E51             bl 0x82a94218
+  082A933CC  39600016             li r11,0x16
+  082A933D0  91630000             stw r11,0x0(r3)
+  082A933D4  48005C0D             bl 0x82a98fe0
+  082A933D8  3D608200             lis r11,-0x7e00
+  082A933DC  C82B2630             lfd f1,0x2630(r11)
+  082A933E0  48000108             b 0x82a934e8
+LAB_82a933e4:
+  082A933E4  3D6082C1             lis r11,-0x7d3f
+  082A933E8  3BEB4E80             addi r31,r11,0x4e80
+  082A933EC  816B4E80             lwz r11,0x4e80(r11)
+LAB_82a933f0:
+  082A933F0  814B00AC             lwz r10,0xac(r11)
+  082A933F4  2F0A0001             cmpwi cr6,r10,0x1
+  082A933F8  4099001C             ble cr6,0x82a93414
+  082A933FC  7FE5FB78             or r5,r31,r31
+  082A93400  887E0000             lbz r3,0x0(r30)
+  082A93404  38800008             li r4,0x8
+  082A93408  480086F1             bl 0x82a9baf8
+  082A9340C  817F0000             lwz r11,0x0(r31)
+  082A93410  48000018             b 0x82a93428
+LAB_82a93414:
+  082A93414  895E0000             lbz r10,0x0(r30)
+  082A93418  812B00C8             lwz r9,0xc8(r11)
+  082A9341C  554A083E             rlwinm r10,r10,0x1,0x0,0x1f
+  082A93420  7D4A4A2E             lhzx r10,r10,r9
+  082A93424  55430738             rlwinm r3,r10,0x0,0x1c,0x1c
+LAB_82a93428:
+  082A93428  2F030000             cmpwi cr6,r3,0x0
+  082A9342C  419A000C             beq cr6,0x82a93438
+  082A93430  3BDE0001             addi r30,r30,0x1
+  082A93434  4BFFFFBC             b 0x82a933f0
+LAB_82a93438:
+  082A93438  7FE5FB78             or r5,r31,r31
+  082A9343C  7FC4F378             or r4,r30,r30
+  082A93440  38610050             addi r3,r1,0x50
+  082A93444  4800CFFD             bl 0x82aa0440
+  082A93448  2B1D0000             cmplwi cr6,r29,0x0
+  082A9344C  419A0010             beq cr6,0x82a9345c
+  082A93450  81630004             lwz r11,0x4(r3)
+  082A93454  7D6BF214             add r11,r11,r30
+  082A93458  917D0000             stw r11,0x0(r29)
+LAB_82a9345c:
+  082A9345C  81630000             lwz r11,0x0(r3)
+  082A93460  716A0240             andi. r10,r11,0x240
+  082A93464  280A0000             cmplwi r10,0x0
+  082A93468  4182001C             beq 0x82a93484
+  082A9346C  3D608200             lis r11,-0x7e00
+  082A93470  2B1D0000             cmplwi cr6,r29,0x0
+  082A93474  CBEB2630             lfd f31,0x2630(r11)
+  082A93478  419A006C             beq cr6,0x82a934e4
+  082A9347C  939D0000             stw r28,0x0(r29)
+  082A93480  48000064             b 0x82a934e4
+LAB_82a93484:
+  082A93484  716A0081             andi. r10,r11,0x81
+  082A93488  280A0000             cmplwi r10,0x0
+  082A9348C  41820028             beq 0x82a934b4
+  082A93490  897E0000             lbz r11,0x0(r30)
+  082A93494  2B0B002D             cmplwi cr6,r11,0x2d
+  082A93498  3D608225             lis r11,-0x7ddb
+  082A9349C  409A0010             bne cr6,0x82a934ac
+  082A934A0  C80BD7C0             lfd f0,-0x2840(r11)
+  082A934A4  FFE00050             fneg f31,f0
+  082A934A8  48000028             b 0x82a934d0
+LAB_82a934ac:
+  082A934AC  CBEBD7C0             lfd f31,-0x2840(r11)
+  082A934B0  48000020             b 0x82a934d0
+LAB_82a934b4:
+  082A934B4  556B05EF             rlwinm. r11,r11,0x0,0x17,0x17
+  082A934B8  41820028             beq 0x82a934e0
+  082A934BC  3D608200             lis r11,-0x7e00
+  082A934C0  C8030010             lfd f0,0x10(r3)
+  082A934C4  CBEB2630             lfd f31,0x2630(r11)
+  082A934C8  FF00F800             fcmpu cr6,f0,f31
+  082A934CC  409A0014             bne cr6,0x82a934e0
+LAB_82a934d0:
+  082A934D0  48000D49             bl 0x82a94218
+  082A934D4  39600022             li r11,0x22
+  082A934D8  91630000             stw r11,0x0(r3)
+  082A934DC  48000008             b 0x82a934e4
+LAB_82a934e0:
+  082A934E0  CBE30010             lfd f31,0x10(r3)
+LAB_82a934e4:
+  082A934E4  FC20F890             fmr f1,f31
+LAB_82a934e8:
+  082A934E8  382100A0             addi r1,r1,0xa0
+  082A934EC  CBE1FFD0             lfd f31,-0x30(r1)
+  082A934F0  4BFF9B38             b 0x82a8d028
 
 ; 082A934F8  strtod  (<external>/bt/278379/core/public/xbox/xdk/df-src/crt/strtod.c:112)
   082A934F8  38A00000             li r5,0x0

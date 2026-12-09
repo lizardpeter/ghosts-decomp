@@ -33,7 +33,7 @@ undefined8 fast_mp_montgomery_reduce(undefined8 param_1,undefined8 param_2,int p
   uVar1 = *puVar10;
   uVar2 = puVar7[1];
   uVar3 = *puVar7;
-  *(undefined4 *)(&DAT_00001050 + iVar4) = DAT_82e17f60;
+  *(undefined4 *)(iVar4 + 0x1050) = DAT_82e17f60;
   if (((int)(uVar1 + 1) <= (int)uVar2) || (uVar6 = mp_grow(), (int)uVar6 == 0)) {
     uVar1 = *puVar7;
     lVar13 = uVar5 - 0x1050;
@@ -120,12 +120,12 @@ undefined8 fast_mp_montgomery_reduce(undefined8 param_1,undefined8 param_2,int p
     mp_clamp(puVar7);
     iVar8 = mp_cmp_mag(puVar7,param_2);
     if (iVar8 == -1) {
-      __security_check_cookie(*(uintptr_t *)(&DAT_00001050 + iVar4));
+      __security_check_cookie(*(uintptr_t *)(iVar4 + 0x1050));
       return 0;
     }
     uVar6 = s_mp_sub(puVar7,param_2,puVar7);
   }
-  __security_check_cookie(*(uintptr_t *)(&DAT_00001050 + iVar4));
+  __security_check_cookie(*(uintptr_t *)(iVar4 + 0x1050));
   return uVar6;
 }
 

@@ -3,6 +3,27 @@
 ; 082A7F080  bdAddrHandle::getRealAddr  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdSocket/bdAddrHandle-xbox.cpp:19)
   082A7F080  7D8802A6             mfspr r12,LR
   082A7F084  4800DF59             bl 0x82a8cfdc
+  082A7F088  3BE1FEF0             subi r31,r1,0x110
+  082A7F08C  9421FEF0             stwu r1,-0x110(r1)
+  082A7F090  7C7E1B78             or r30,r3,r3
+  082A7F094  907F0124             stw r3,0x124(r31)
+  082A7F098  7C9D2378             or r29,r4,r4
+  082A7F09C  39600000             li r11,0x0
+  082A7F0A0  387F0060             addi r3,r31,0x60
+  082A7F0A4  917F0050             stw r11,0x50(r31)
+  082A7F0A8  80840014             lwz r4,0x14(r4)
+  082A7F0AC  4BFE4665             bl 0x82a63710
+  082A7F0B0  7FC3F378             or r3,r30,r30
+  082A7F0B4  389F0060             addi r4,r31,0x60
+  082A7F0B8  A0BD0018             lhz r5,0x18(r29)
+  082A7F0BC  4BFE471D             bl 0x82a637d8
+  082A7F0C0  39600001             li r11,0x1
+  082A7F0C4  917F0050             stw r11,0x50(r31)
+  082A7F0C8  387F0060             addi r3,r31,0x60
+  082A7F0CC  4BFE44FD             bl 0x82a635c8
+  082A7F0D0  7FC3F378             or r3,r30,r30
+  082A7F0D4  383F0110             addi r1,r31,0x110
+  082A7F0D8  4800DF54             b 0x82a8d02c
 
 ; 082A7F068  bdAddrHandle::operator==  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdSocket/bdAddrHandle-xbox.cpp:26)
   082A7F068  38840008             addi r4,r4,0x8

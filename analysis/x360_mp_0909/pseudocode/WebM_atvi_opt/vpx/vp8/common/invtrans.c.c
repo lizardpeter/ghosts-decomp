@@ -47,22 +47,115 @@ void vp8_inverse_transform_b(undefined4 *param_1,int param_2)
 }
 
 
-// 082B48098  vp8_inverse_transform_mbuv  (WebM_atvi_opt/vpx/vp8/common/invtrans.c:57)
+// 082B48020  vp8_inverse_transform_mby  (WebM_atvi_opt/vpx/vp8/common/invtrans.c:42)
 
-void vp8_inverse_transform_mbuv(void)
+void vp8_inverse_transform_mby(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  code *pcVar1;
+  undefined4 *puVar2;
+  undefined4 *puVar3;
+  longlong lVar4;
+  
+  puVar3 = (undefined4 *)FUN_82c7e52c();
+  (*(code *)puVar3[4])
+            (*(undefined4 *)(&SUB_000010a0 + (int)param_2),
+             *(undefined4 *)(&SUB_000010a8 + (int)param_2));
+  recon_dcblock(param_2);
+  param_2 = param_2 + 0xb08;
+  lVar4 = 0x10;
+  do {
+    puVar2 = (undefined4 *)param_2;
+    if ((int)puVar2[9] < 2) {
+      pcVar1 = (code *)*puVar3;
+    }
+    else {
+      pcVar1 = (code *)puVar3[1];
+    }
+    (*pcVar1)(puVar2[-2],*puVar2,0x20);
+    lVar4 = lVar4 + -1;
+    param_2 = param_2 + 0x3c;
+  } while (lVar4 != 0);
+  return;
+}
+
+
+// 082B48098  vp8_inverse_transform_mbuv  (WebM_atvi_opt/vpx/vp8/common/invtrans.c:57)
+
+void vp8_inverse_transform_mbuv(undefined8 param_1,longlong param_2)
+
+{
+  code *pcVar1;
+  undefined4 *puVar2;
+  undefined4 *puVar3;
+  longlong lVar4;
+  
+  puVar3 = (undefined4 *)FUN_82c7e52c();
+  param_2 = param_2 + 0xec8;
+  lVar4 = 8;
+  do {
+    puVar2 = (undefined4 *)param_2;
+    if ((int)puVar2[9] < 2) {
+      pcVar1 = (code *)*puVar3;
+    }
+    else {
+      pcVar1 = (code *)puVar3[1];
+    }
+    (*pcVar1)(puVar2[-2],*puVar2,0x10);
+    lVar4 = lVar4 + -1;
+    param_2 = param_2 + 0x3c;
+  } while (lVar4 != 0);
+  return;
 }
 
 
 // 082B480F0  vp8_inverse_transform_mb  (WebM_atvi_opt/vpx/vp8/common/invtrans.c:69)
 
-void vp8_inverse_transform_mb(void)
+void vp8_inverse_transform_mb(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  code *pcVar1;
+  int iVar2;
+  undefined4 *puVar3;
+  undefined4 *puVar4;
+  longlong lVar5;
+  longlong lVar6;
+  
+  puVar4 = (undefined4 *)FUN_82c7e528();
+  iVar2 = (int)param_2;
+  if ((**(int **)(iVar2 + 0x1140) != 4) && (**(int **)(iVar2 + 0x1140) != 9)) {
+    (*(code *)puVar4[4])
+              (*(undefined4 *)(&SUB_000010a0 + iVar2),*(undefined4 *)(&SUB_000010a8 + iVar2));
+    recon_dcblock(param_2);
+  }
+  lVar6 = param_2 + 0xb08;
+  lVar5 = 0x10;
+  do {
+    puVar3 = (undefined4 *)lVar6;
+    if ((int)puVar3[9] < 2) {
+      pcVar1 = (code *)*puVar4;
+    }
+    else {
+      pcVar1 = (code *)puVar4[1];
+    }
+    (*pcVar1)(puVar3[-2],*puVar3,0x20);
+    lVar5 = lVar5 + -1;
+    lVar6 = lVar6 + 0x3c;
+  } while (lVar5 != 0);
+  param_2 = param_2 + 0xec8;
+  lVar5 = 8;
+  do {
+    puVar3 = (undefined4 *)param_2;
+    if ((int)puVar3[9] < 2) {
+      pcVar1 = (code *)*puVar4;
+    }
+    else {
+      pcVar1 = (code *)puVar4[1];
+    }
+    (*pcVar1)(puVar3[-2],*puVar3,0x10);
+    lVar5 = lVar5 + -1;
+    param_2 = param_2 + 0x3c;
+  } while (lVar5 != 0);
+  return;
 }
 

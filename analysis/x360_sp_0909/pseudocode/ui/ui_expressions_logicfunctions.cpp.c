@@ -2,51 +2,105 @@
 
 // 08272D2B0  compare_doesStringEqualString  (ui/ui_expressions_logicfunctions.cpp:12)
 
-void compare_doesStringEqualString(void)
+void compare_doesStringEqualString(undefined8 param_1,undefined4 *param_2,uint *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  undefined4 *puVar1;
+  undefined4 uVar2;
+  
+  puVar1 = (undefined4 *)FUN_82a8cfd8();
+  if (puVar1[1] != 2) {
+    MyAssertHandler(0xffffffff82186d00,0xd,0,0xffffffff82186cbc,0xffffffff82186cdc);
+  }
+  if (param_2[1] != 2) {
+    MyAssertHandler(0xffffffff82186d00,0xe,0,0xffffffff82186c78,0xffffffff82186c98);
+  }
+  param_3[1] = 0;
+  uVar2 = I_stricmp(*puVar1,*param_2);
+  *param_3 = (uint)LZCOUNT(uVar2) >> 5;
+  return;
 }
 
 
 // 08272D350  compare_doesStringNotEqualString  (ui/ui_expressions_logicfunctions.cpp:21)
 
-void compare_doesStringNotEqualString(void)
+void compare_doesStringNotEqualString(undefined8 param_1,undefined4 *param_2,uint *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  undefined4 *puVar2;
+  longlong lVar1;
+  
+  puVar2 = (undefined4 *)FUN_82a8cfd8();
+  if (puVar2[1] != 2) {
+    MyAssertHandler(0xffffffff82186d00,0x16,0,0xffffffff82186cbc,0xffffffff82186cdc);
+  }
+  if (param_2[1] != 2) {
+    MyAssertHandler(0xffffffff82186d00,0x17,0,0xffffffff82186c78,0xffffffff82186c98);
+  }
+  param_3[1] = 0;
+  lVar1 = I_stricmp(*puVar2,*param_2);
+  *param_3 = (uint)(lVar1 != 0);
+  return;
 }
 
 
 // 08272D3F0  compare_doesIntEqualInt  (ui/ui_expressions_logicfunctions.cpp:30)
 
-void compare_doesIntEqualInt(void)
+void compare_doesIntEqualInt(undefined8 param_1,int *param_2,uint *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int *piVar1;
+  
+  piVar1 = (int *)FUN_82a8cfd8();
+  if (piVar1[1] != 0) {
+    MyAssertHandler(0xffffffff82186d00,0x1f,0,0xffffffff82186cbc,0xffffffff82186d84);
+  }
+  if (param_2[1] != 0) {
+    MyAssertHandler(0xffffffff82186d00,0x20,0,0xffffffff82186c78,0xffffffff82186d60);
+  }
+  param_3[1] = 0;
+  *param_3 = (uint)LZCOUNT(*param_2 - *piVar1) >> 5;
+  return;
 }
 
 
 // 08272D490  compare_doesIntNotEqualInt  (ui/ui_expressions_logicfunctions.cpp:38)
 
-void compare_doesIntNotEqualInt(void)
+void compare_doesIntNotEqualInt(undefined8 param_1,int *param_2,uint *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int *piVar1;
+  
+  piVar1 = (int *)FUN_82a8cfd8();
+  if (piVar1[1] != 0) {
+    MyAssertHandler(0xffffffff82186d00,0x27,0,0xffffffff82186cbc,0xffffffff82186d84);
+  }
+  if (param_2[1] != 0) {
+    MyAssertHandler(0xffffffff82186d00,0x28,0,0xffffffff82186c78,0xffffffff82186d60);
+  }
+  param_3[1] = 0;
+  *param_3 = (uint)(*param_2 != *piVar1);
+  return;
 }
 
 
 // 08272D530  compare_doesIntEqualFloat  (ui/ui_expressions_logicfunctions.cpp:46)
 
-void compare_doesIntEqualFloat(void)
+void compare_doesIntEqualFloat(undefined8 param_1,float *param_2,uint *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int *piVar1;
+  
+  piVar1 = (int *)FUN_82a8cfd8();
+  if (piVar1[1] != 0) {
+    MyAssertHandler(0xffffffff82186d00,0x2f,0,0xffffffff82186cbc,0xffffffff82186d84);
+  }
+  if (param_2[1] != 1.4013e-45) {
+    MyAssertHandler(0xffffffff82186d00,0x30,0,0xffffffff82186c78,0xffffffff82186da4);
+  }
+  param_3[1] = 0;
+  *param_3 = (uint)((float)(longlong)*piVar1 == *param_2);
+  return;
 }
 
 
@@ -62,21 +116,41 @@ void compare_doesFloatEqualInt(undefined8 param_1,undefined8 param_2)
 
 // 08272D5F8  compare_doesFloatEqualFloat  (ui/ui_expressions_logicfunctions.cpp:59)
 
-void compare_doesFloatEqualFloat(void)
+void compare_doesFloatEqualFloat(undefined8 param_1,float *param_2,uint *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  float *pfVar1;
+  
+  pfVar1 = (float *)FUN_82a8cfd8();
+  if (pfVar1[1] != 1.4013e-45) {
+    MyAssertHandler(0xffffffff82186d00,0x3c,0,0xffffffff82186cbc,0xffffffff82186dc8);
+  }
+  if (param_2[1] != 1.4013e-45) {
+    MyAssertHandler(0xffffffff82186d00,0x3d,0,0xffffffff82186c78,0xffffffff82186da4);
+  }
+  param_3[1] = 0;
+  *param_3 = (uint)(*pfVar1 == *param_2);
+  return;
 }
 
 
 // 08272D698  compare_doesIntNotEqualFloat  (ui/ui_expressions_logicfunctions.cpp:67)
 
-void compare_doesIntNotEqualFloat(void)
+void compare_doesIntNotEqualFloat(undefined8 param_1,float *param_2,uint *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int *piVar1;
+  
+  piVar1 = (int *)FUN_82a8cfd8();
+  if (piVar1[1] != 0) {
+    MyAssertHandler(0xffffffff82186d00,0x44,0,0xffffffff82186cbc,0xffffffff82186d84);
+  }
+  if (param_2[1] != 1.4013e-45) {
+    MyAssertHandler(0xffffffff82186d00,0x45,0,0xffffffff82186c78,0xffffffff82186da4);
+  }
+  param_3[1] = 0;
+  *param_3 = (uint)((float)(longlong)*piVar1 != *param_2);
+  return;
 }
 
 
@@ -92,71 +166,142 @@ void compare_doesFloatNotEqualInt(undefined8 param_1,undefined8 param_2)
 
 // 08272D760  compare_doesFloatNotEqualFloat  (ui/ui_expressions_logicfunctions.cpp:80)
 
-void compare_doesFloatNotEqualFloat(void)
+void compare_doesFloatNotEqualFloat(undefined8 param_1,float *param_2,uint *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  float *pfVar1;
+  
+  pfVar1 = (float *)FUN_82a8cfd8();
+  if (pfVar1[1] != 1.4013e-45) {
+    MyAssertHandler(0xffffffff82186d00,0x51,0,0xffffffff82186cbc,0xffffffff82186dc8);
+  }
+  if (param_2[1] != 1.4013e-45) {
+    MyAssertHandler(0xffffffff82186d00,0x52,0,0xffffffff82186c78,0xffffffff82186da4);
+  }
+  param_3[1] = 0;
+  *param_3 = (uint)(*pfVar1 != *param_2);
+  return;
 }
 
 
 // 08272D800  compare_isIntLessThanInt  (ui/ui_expressions_logicfunctions.cpp:88)
 
-void compare_isIntLessThanInt(void)
+void compare_isIntLessThanInt(undefined8 param_1,uint *param_2,uint *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  uint *puVar1;
+  
+  puVar1 = (uint *)FUN_82a8cfd8();
+  if (puVar1[1] != 0) {
+    MyAssertHandler(0xffffffff82186d00,0x59,0,0xffffffff82186cbc,0xffffffff82186d84);
+  }
+  if (param_2[1] != 0) {
+    MyAssertHandler(0xffffffff82186d00,0x5a,0,0xffffffff82186c78,0xffffffff82186d60);
+  }
+  param_3[1] = 0;
+  *param_3 = (int)((~(ulonglong)(*param_2 ^ *puVar1) & 0xffffffff) >> 0x1f) +
+             (uint)(*param_2 <= *puVar1) & 1;
+  return;
 }
 
 
 // 08272D8A8  compare_isIntLessThanFloat  (ui/ui_expressions_logicfunctions.cpp:96)
 
-void compare_isIntLessThanFloat(void)
+void compare_isIntLessThanFloat(undefined8 param_1,float *param_2,uint *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int *piVar1;
+  
+  piVar1 = (int *)FUN_82a8cfd8();
+  if (piVar1[1] != 0) {
+    MyAssertHandler(0xffffffff82186d00,0x61,0,0xffffffff82186cbc,0xffffffff82186d84);
+  }
+  if (param_2[1] != 1.4013e-45) {
+    MyAssertHandler(0xffffffff82186d00,0x62,0,0xffffffff82186c78,0xffffffff82186da4);
+  }
+  param_3[1] = 0;
+  *param_3 = (uint)((float)(longlong)*piVar1 < *param_2);
+  return;
 }
 
 
 // 08272D960  compare_isFloatLessThanInt  (ui/ui_expressions_logicfunctions.cpp:104)
 
-void compare_isFloatLessThanInt(void)
+void compare_isFloatLessThanInt(undefined8 param_1,int *param_2,uint *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  float *pfVar1;
+  
+  pfVar1 = (float *)FUN_82a8cfd8();
+  if (pfVar1[1] != 1.4013e-45) {
+    MyAssertHandler(0xffffffff82186d00,0x69,0,0xffffffff82186cbc,0xffffffff82186dc8);
+  }
+  if (param_2[1] != 0) {
+    MyAssertHandler(0xffffffff82186d00,0x6a,0,0xffffffff82186c78,0xffffffff82186d60);
+  }
+  param_3[1] = 0;
+  *param_3 = (uint)(*pfVar1 < (float)(longlong)*param_2);
+  return;
 }
 
 
 // 08272DA18  compare_isFloatLessThanFloat  (ui/ui_expressions_logicfunctions.cpp:112)
 
-void compare_isFloatLessThanFloat(void)
+void compare_isFloatLessThanFloat(undefined8 param_1,float *param_2,uint *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  float *pfVar1;
+  
+  pfVar1 = (float *)FUN_82a8cfd8();
+  if (pfVar1[1] != 1.4013e-45) {
+    MyAssertHandler(0xffffffff82186d00,0x71,0,0xffffffff82186cbc,0xffffffff82186dc8);
+  }
+  if (param_2[1] != 1.4013e-45) {
+    MyAssertHandler(0xffffffff82186d00,0x72,0,0xffffffff82186c78,0xffffffff82186da4);
+  }
+  param_3[1] = 0;
+  *param_3 = (uint)(*pfVar1 < *param_2);
+  return;
 }
 
 
 // 08272DAB8  compare_isIntLessThanEqualToInt  (ui/ui_expressions_logicfunctions.cpp:120)
 
-void compare_isIntLessThanEqualToInt(void)
+void compare_isIntLessThanEqualToInt(undefined8 param_1,uint *param_2,int *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  uint *puVar1;
+  
+  puVar1 = (uint *)FUN_82a8cfd8();
+  if (puVar1[1] != 0) {
+    MyAssertHandler(0xffffffff82186d00,0x79,0,0xffffffff82186cbc,0xffffffff82186d84);
+  }
+  if (param_2[1] != 0) {
+    MyAssertHandler(0xffffffff82186d00,0x7a,0,0xffffffff82186c78,0xffffffff82186d60);
+  }
+  param_3[1] = 0;
+  *param_3 = (((int)*param_2 >> 0x1f) - ((int)*puVar1 >> 0x1f)) + (uint)(*puVar1 <= *param_2);
+  return;
 }
 
 
 // 08272DB60  compare_isFloatGreaterThanEqualToInt  (ui/ui_expressions_logicfunctions.cpp:128)
 
-void compare_isFloatGreaterThanEqualToInt(void)
+void compare_isFloatGreaterThanEqualToInt(undefined8 param_1,int *param_2,uint *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  float *pfVar1;
+  
+  pfVar1 = (float *)FUN_82a8cfd8();
+  if (pfVar1[1] != 1.4013e-45) {
+    MyAssertHandler(0xffffffff82186d00,0x81,0,0xffffffff82186cbc,0xffffffff82186dc8);
+  }
+  if (param_2[1] != 0) {
+    MyAssertHandler(0xffffffff82186d00,0x82,0,0xffffffff82186c78,0xffffffff82186d60);
+  }
+  param_3[1] = 0;
+  *param_3 = (uint)((float)(longlong)*param_2 <= *pfVar1);
+  return;
 }
 
 
@@ -172,21 +317,41 @@ void compare_isIntLessThanEqualToFloat(undefined8 param_1,undefined8 param_2)
 
 // 08272DC28  compare_isFloatLessThanEqualToInt  (ui/ui_expressions_logicfunctions.cpp:141)
 
-void compare_isFloatLessThanEqualToInt(void)
+void compare_isFloatLessThanEqualToInt(undefined8 param_1,int *param_2,uint *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  float *pfVar1;
+  
+  pfVar1 = (float *)FUN_82a8cfd8();
+  if (pfVar1[1] != 1.4013e-45) {
+    MyAssertHandler(0xffffffff82186d00,0x8e,0,0xffffffff82186cbc,0xffffffff82186dc8);
+  }
+  if (param_2[1] != 0) {
+    MyAssertHandler(0xffffffff82186d00,0x8f,0,0xffffffff82186c78,0xffffffff82186d60);
+  }
+  param_3[1] = 0;
+  *param_3 = (uint)(*pfVar1 <= (float)(longlong)*param_2);
+  return;
 }
 
 
 // 08272DCE0  compare_isFloatLessThanEqualToFloat  (ui/ui_expressions_logicfunctions.cpp:149)
 
-void compare_isFloatLessThanEqualToFloat(void)
+void compare_isFloatLessThanEqualToFloat(undefined8 param_1,float *param_2,uint *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  float *pfVar1;
+  
+  pfVar1 = (float *)FUN_82a8cfd8();
+  if (pfVar1[1] != 1.4013e-45) {
+    MyAssertHandler(0xffffffff82186d00,0x96,0,0xffffffff82186cbc,0xffffffff82186dc8);
+  }
+  if (param_2[1] != 1.4013e-45) {
+    MyAssertHandler(0xffffffff82186d00,0x97,0,0xffffffff82186c78,0xffffffff82186da4);
+  }
+  param_3[1] = 0;
+  *param_3 = (uint)(*pfVar1 <= *param_2);
+  return;
 }
 
 
@@ -212,71 +377,141 @@ void compare_isIntGreaterThanFloat(undefined8 param_1,undefined8 param_2)
 
 // 08272DDA0  compare_isFloatGreaterThanInt  (ui/ui_expressions_logicfunctions.cpp:167)
 
-void compare_isFloatGreaterThanInt(void)
+void compare_isFloatGreaterThanInt(undefined8 param_1,int *param_2,uint *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  float *pfVar1;
+  
+  pfVar1 = (float *)FUN_82a8cfd8();
+  if (pfVar1[1] != 1.4013e-45) {
+    MyAssertHandler(0xffffffff82186d00,0xa8,0,0xffffffff82186cbc,0xffffffff82186dc8);
+  }
+  if (param_2[1] != 0) {
+    MyAssertHandler(0xffffffff82186d00,0xa9,0,0xffffffff82186c78,0xffffffff82186d60);
+  }
+  param_3[1] = 0;
+  *param_3 = (uint)((float)(longlong)*param_2 < *pfVar1);
+  return;
 }
 
 
 // 08272DE58  compare_isFloatGreaterThanFloat  (ui/ui_expressions_logicfunctions.cpp:175)
 
-void compare_isFloatGreaterThanFloat(void)
+void compare_isFloatGreaterThanFloat(undefined8 param_1,float *param_2,uint *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  float *pfVar1;
+  
+  pfVar1 = (float *)FUN_82a8cfd8();
+  if (pfVar1[1] != 1.4013e-45) {
+    MyAssertHandler(0xffffffff82186d00,0xb0,0,0xffffffff82186cbc,0xffffffff82186dc8);
+  }
+  if (param_2[1] != 1.4013e-45) {
+    MyAssertHandler(0xffffffff82186d00,0xb1,0,0xffffffff82186c78,0xffffffff82186da4);
+  }
+  param_3[1] = 0;
+  *param_3 = (uint)(*param_2 < *pfVar1);
+  return;
 }
 
 
 // 08272DEF8  compare_isIntGreaterThanEqualToInt  (ui/ui_expressions_logicfunctions.cpp:183)
 
-void compare_isIntGreaterThanEqualToInt(void)
+void compare_isIntGreaterThanEqualToInt(undefined8 param_1,uint *param_2,int *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  uint *puVar1;
+  
+  puVar1 = (uint *)FUN_82a8cfd8();
+  if (puVar1[1] != 0) {
+    MyAssertHandler(0xffffffff82186d00,0xb8,0,0xffffffff82186cbc,0xffffffff82186d84);
+  }
+  if (param_2[1] != 0) {
+    MyAssertHandler(0xffffffff82186d00,0xb9,0,0xffffffff82186c78,0xffffffff82186d60);
+  }
+  param_3[1] = 0;
+  *param_3 = (((int)*puVar1 >> 0x1f) - ((int)*param_2 >> 0x1f)) + (uint)(*param_2 <= *puVar1);
+  return;
 }
 
 
 // 08272DFA0  compare_isIntGreaterThanEqualToFloat  (ui/ui_expressions_logicfunctions.cpp:191)
 
-void compare_isIntGreaterThanEqualToFloat(void)
+void compare_isIntGreaterThanEqualToFloat(undefined8 param_1,float *param_2,uint *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int *piVar1;
+  
+  piVar1 = (int *)FUN_82a8cfd8();
+  if (piVar1[1] != 0) {
+    MyAssertHandler(0xffffffff82186d00,0xc0,0,0xffffffff82186cbc,0xffffffff82186d84);
+  }
+  if (param_2[1] != 1.4013e-45) {
+    MyAssertHandler(0xffffffff82186d00,0xc1,0,0xffffffff82186c78,0xffffffff82186da4);
+  }
+  param_3[1] = 0;
+  *param_3 = (uint)(*param_2 <= (float)(longlong)*piVar1);
+  return;
 }
 
 
 // 08272E058  compare_isFloatGreaterThanEqualToFloat  (ui/ui_expressions_logicfunctions.cpp:199)
 
-void compare_isFloatGreaterThanEqualToFloat(void)
+void compare_isFloatGreaterThanEqualToFloat(undefined8 param_1,float *param_2,uint *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  float *pfVar1;
+  
+  pfVar1 = (float *)FUN_82a8cfd8();
+  if (pfVar1[1] != 1.4013e-45) {
+    MyAssertHandler(0xffffffff82186d00,200,0,0xffffffff82186cbc,0xffffffff82186dc8);
+  }
+  if (param_2[1] != 1.4013e-45) {
+    MyAssertHandler(0xffffffff82186d00,0xc9,0,0xffffffff82186c78,0xffffffff82186da4);
+  }
+  param_3[1] = 0;
+  *param_3 = (uint)(*param_2 <= *pfVar1);
+  return;
 }
 
 
 // 08272E0F8  add_IntWithInt  (ui/ui_expressions_logicfunctions.cpp:207)
 
-void add_IntWithInt(void)
+void add_IntWithInt(undefined8 param_1,int *param_2,int *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int *piVar1;
+  
+  piVar1 = (int *)FUN_82a8cfd8();
+  if (piVar1[1] != 0) {
+    MyAssertHandler(0xffffffff82186d00,0xd0,0,0xffffffff82186cbc,0xffffffff82186d84);
+  }
+  if (param_2[1] != 0) {
+    MyAssertHandler(0xffffffff82186d00,0xd1,0,0xffffffff82186c78,0xffffffff82186d60);
+  }
+  param_3[1] = 0;
+  *param_3 = *piVar1 + *param_2;
+  return;
 }
 
 
 // 08272E190  add_IntWithFloat  (ui/ui_expressions_logicfunctions.cpp:215)
 
-void add_IntWithFloat(void)
+void add_IntWithFloat(undefined8 param_1,float *param_2,float *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int *piVar1;
+  
+  piVar1 = (int *)FUN_82a8cfd8();
+  if (piVar1[1] != 0) {
+    MyAssertHandler(0xffffffff82186d00,0xd8,0,0xffffffff82186cbc,0xffffffff82186d84);
+  }
+  if (param_2[1] != 1.4013e-45) {
+    MyAssertHandler(0xffffffff82186d00,0xd9,0,0xffffffff82186c78,0xffffffff82186da4);
+  }
+  param_3[1] = 1.4013e-45;
+  *param_3 = (float)(longlong)*piVar1 + *param_2;
+  return;
 }
 
 
@@ -292,121 +527,268 @@ void add_FloatWithInt(undefined8 param_1,undefined8 param_2)
 
 // 08272E250  add_FloatWithFloat  (ui/ui_expressions_logicfunctions.cpp:228)
 
-void add_FloatWithFloat(void)
+void add_FloatWithFloat(undefined8 param_1,float *param_2,float *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  float *pfVar1;
+  
+  pfVar1 = (float *)FUN_82a8cfd8();
+  if (pfVar1[1] != 1.4013e-45) {
+    MyAssertHandler(0xffffffff82186d00,0xe5,0,0xffffffff82186cbc,0xffffffff82186dc8);
+  }
+  if (param_2[1] != 1.4013e-45) {
+    MyAssertHandler(0xffffffff82186d00,0xe6,0,0xffffffff82186c78,0xffffffff82186da4);
+  }
+  param_3[1] = 1.4013e-45;
+  *param_3 = *pfVar1 + *param_2;
+  return;
 }
 
 
 // 08272E2E8  add_StringWithString  (ui/ui_expressions_logicfunctions.cpp:236)
 
-void add_StringWithString(void)
+void add_StringWithString(undefined8 param_1,undefined4 *param_2,undefined4 *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  undefined4 *puVar2;
+  undefined8 uVar1;
+  undefined1 auStack_230 [256];
+  undefined1 auStack_130 [304];
+  
+  puVar2 = (undefined4 *)FUN_82a8cfd8();
+  if (puVar2[1] != 2) {
+    MyAssertHandler(0xffffffff82186d00,0xf1,0,0xffffffff82186cbc,0xffffffff82186cdc);
+  }
+  if (param_2[1] != 2) {
+    MyAssertHandler(0xffffffff82186d00,0xf2,0,0xffffffff82186c78,0xffffffff82186c98);
+  }
+  param_3[1] = 2;
+  I_strncpyz(auStack_130,*puVar2,0x100);
+  I_strncpyz(auStack_230,*param_2,0x100);
+  uVar1 = GetAvailableOperandString();
+  Com_sprintf(uVar1,0x100,0xffffffff8200a488,auStack_130,auStack_230);
+  *param_3 = (int)uVar1;
+  return;
 }
 
 
 // 08272E3B8  add_StringWithInt  (ui/ui_expressions_logicfunctions.cpp:254)
 
-void add_StringWithInt(void)
+void add_StringWithInt(undefined8 param_1,undefined4 *param_2,undefined4 *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  undefined4 *puVar2;
+  undefined8 uVar1;
+  undefined1 auStack_130 [304];
+  
+  puVar2 = (undefined4 *)FUN_82a8cfd8();
+  if (puVar2[1] != 2) {
+    MyAssertHandler(0xffffffff82186d00,0x102,0,0xffffffff82186cbc,0xffffffff82186cdc);
+  }
+  if (param_2[1] != 0) {
+    MyAssertHandler(0xffffffff82186d00,0x103,0,0xffffffff82186c78,0xffffffff82186d60);
+  }
+  param_3[1] = 2;
+  I_strncpyz(auStack_130,*puVar2,0x100);
+  uVar1 = GetAvailableOperandString();
+  Com_sprintf(uVar1,0x100,0xffffffff820915cc,auStack_130,*param_2);
+  *param_3 = (int)uVar1;
+  return;
 }
 
 
 // 08272E478  add_IntWithString  (ui/ui_expressions_logicfunctions.cpp:271)
 
-void add_IntWithString(void)
+void add_IntWithString(undefined8 param_1,undefined4 *param_2,undefined4 *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  undefined4 *puVar2;
+  undefined8 uVar1;
+  undefined1 auStack_130 [304];
+  
+  puVar2 = (undefined4 *)FUN_82a8cfd8();
+  if (puVar2[1] != 0) {
+    MyAssertHandler(0xffffffff82186d00,0x113,0,0xffffffff82186c78,0xffffffff82186d84,param_2[1]);
+  }
+  if (param_2[1] != 2) {
+    MyAssertHandler(0xffffffff82186d00,0x114,0,0xffffffff82186cbc,0xffffffff82186c98,puVar2[1]);
+  }
+  param_3[1] = 2;
+  I_strncpyz(auStack_130,*param_2,0x100);
+  uVar1 = GetAvailableOperandString();
+  Com_sprintf(uVar1,0x100,0xffffffff82186dec,*puVar2,auStack_130);
+  *param_3 = (int)uVar1;
+  return;
 }
 
 
 // 08272E540  add_FloatWithString  (ui/ui_expressions_logicfunctions.cpp:287)
 
-void add_FloatWithString(void)
+void add_FloatWithString(undefined8 param_1,undefined4 *param_2,undefined4 *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  float *pfVar2;
+  undefined8 uVar1;
+  undefined1 auStack_130 [304];
+  
+  pfVar2 = (float *)FUN_82a8cfd8();
+  if (pfVar2[1] != 1.4013e-45) {
+    MyAssertHandler(0xffffffff82186d00,0x123,0,0xffffffff82186c78,0xffffffff82186dc8,param_2[1]);
+  }
+  if (param_2[1] != 2) {
+    MyAssertHandler(0xffffffff82186d00,0x124,0,0xffffffff82186cbc,0xffffffff82186c98,pfVar2[1]);
+  }
+  param_3[1] = 2;
+  I_strncpyz(auStack_130,*param_2,0x100);
+  uVar1 = GetAvailableOperandString();
+  Com_sprintf(uVar1,0x100,0xffffffff82186df4,(double)*pfVar2,auStack_130);
+  *param_3 = (int)uVar1;
+  return;
 }
 
 
 // 08272E610  add_StringWithFloat  (ui/ui_expressions_logicfunctions.cpp:304)
 
-void add_StringWithFloat(void)
+void add_StringWithFloat(undefined8 param_1,float *param_2,undefined4 *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  undefined4 *puVar2;
+  undefined8 uVar1;
+  undefined1 auStack_130 [304];
+  
+  puVar2 = (undefined4 *)FUN_82a8cfd8();
+  if (puVar2[1] != 2) {
+    MyAssertHandler(0xffffffff82186d00,0x134,0,0xffffffff82186cbc,0xffffffff82186cdc);
+  }
+  if (param_2[1] != 1.4013e-45) {
+    MyAssertHandler(0xffffffff82186d00,0x135,0,0xffffffff82186c78,0xffffffff82186da4);
+  }
+  param_3[1] = 2;
+  I_strncpyz(auStack_130,*puVar2,0x100);
+  uVar1 = GetAvailableOperandString();
+  Com_sprintf(uVar1,0x100,0xffffffff82186dfc,auStack_130,(double)*param_2);
+  *param_3 = (int)uVar1;
+  return;
 }
 
 
 // 08272E6D8  subtract_IntFromInt  (ui/ui_expressions_logicfunctions.cpp:323)
 
-void subtract_IntFromInt(void)
+void subtract_IntFromInt(undefined8 param_1,int *param_2,int *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int *piVar1;
+  
+  piVar1 = (int *)FUN_82a8cfd8();
+  if (piVar1[1] != 0) {
+    MyAssertHandler(0xffffffff82186d00,0x144,0,0xffffffff82186cbc,0xffffffff82186d84);
+  }
+  if (param_2[1] != 0) {
+    MyAssertHandler(0xffffffff82186d00,0x145,0,0xffffffff82186c78,0xffffffff82186d60);
+  }
+  param_3[1] = 0;
+  *param_3 = *piVar1 - *param_2;
+  return;
 }
 
 
 // 08272E770  subtract_FloatFromInt  (ui/ui_expressions_logicfunctions.cpp:331)
 
-void subtract_FloatFromInt(void)
+void subtract_FloatFromInt(undefined8 param_1,float *param_2,float *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int *piVar1;
+  
+  piVar1 = (int *)FUN_82a8cfd8();
+  if (piVar1[1] != 0) {
+    MyAssertHandler(0xffffffff82186d00,0x14c,0,0xffffffff82186cbc,0xffffffff82186d84);
+  }
+  if (param_2[1] != 1.4013e-45) {
+    MyAssertHandler(0xffffffff82186d00,0x14d,0,0xffffffff82186c78,0xffffffff82186da4);
+  }
+  param_3[1] = 1.4013e-45;
+  *param_3 = (float)(longlong)*piVar1 - *param_2;
+  return;
 }
 
 
 // 08272E820  subtract_IntFromFloat  (ui/ui_expressions_logicfunctions.cpp:339)
 
-void subtract_IntFromFloat(void)
+void subtract_IntFromFloat(undefined8 param_1,int *param_2,float *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  float *pfVar1;
+  
+  pfVar1 = (float *)FUN_82a8cfd8();
+  if (pfVar1[1] != 1.4013e-45) {
+    MyAssertHandler(0xffffffff82186d00,0x154,0,0xffffffff82186cbc,0xffffffff82186dc8);
+  }
+  if (param_2[1] != 0) {
+    MyAssertHandler(0xffffffff82186d00,0x155,0,0xffffffff82186c78,0xffffffff82186d60);
+  }
+  param_3[1] = 1.4013e-45;
+  *param_3 = *pfVar1 - (float)(longlong)*param_2;
+  return;
 }
 
 
 // 08272E8D0  subtract_FloatFromFloat  (ui/ui_expressions_logicfunctions.cpp:347)
 
-void subtract_FloatFromFloat(void)
+void subtract_FloatFromFloat(undefined8 param_1,float *param_2,float *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  float *pfVar1;
+  
+  pfVar1 = (float *)FUN_82a8cfd8();
+  if (pfVar1[1] != 1.4013e-45) {
+    MyAssertHandler(0xffffffff82186d00,0x15c,0,0xffffffff82186cbc,0xffffffff82186dc8);
+  }
+  if (param_2[1] != 1.4013e-45) {
+    MyAssertHandler(0xffffffff82186d00,0x15d,0,0xffffffff82186c78,0xffffffff82186da4);
+  }
+  param_3[1] = 1.4013e-45;
+  *param_3 = *pfVar1 - *param_2;
+  return;
 }
 
 
 // 08272E968  multiply_IntByInt  (ui/ui_expressions_logicfunctions.cpp:357)
 
-void multiply_IntByInt(void)
+void multiply_IntByInt(undefined8 param_1,int *param_2,int *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int *piVar1;
+  
+  piVar1 = (int *)FUN_82a8cfd8();
+  if (piVar1[1] != 0) {
+    MyAssertHandler(0xffffffff82186d00,0x166,0,0xffffffff82186cbc,0xffffffff82186d84);
+  }
+  if (param_2[1] != 0) {
+    MyAssertHandler(0xffffffff82186d00,0x167,0,0xffffffff82186c78,0xffffffff82186d60);
+  }
+  param_3[1] = 0;
+  *param_3 = *piVar1 * *param_2;
+  return;
 }
 
 
 // 08272EA00  multiply_IntByFloat  (ui/ui_expressions_logicfunctions.cpp:365)
 
-void multiply_IntByFloat(void)
+void multiply_IntByFloat(undefined8 param_1,float *param_2,float *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int *piVar1;
+  
+  piVar1 = (int *)FUN_82a8cfd8();
+  if (piVar1[1] != 0) {
+    MyAssertHandler(0xffffffff82186d00,0x16e,0,0xffffffff82186cbc,0xffffffff82186d84);
+  }
+  if (param_2[1] != 1.4013e-45) {
+    MyAssertHandler(0xffffffff82186d00,0x16f,0,0xffffffff82186c78,0xffffffff82186da4);
+  }
+  param_3[1] = 1.4013e-45;
+  *param_3 = (float)(longlong)*piVar1 * *param_2;
+  return;
 }
 
 
@@ -422,111 +804,293 @@ void multiply_FloatByInt(undefined8 param_1,undefined8 param_2)
 
 // 08272EAC0  multiply_FloatByFloat  (ui/ui_expressions_logicfunctions.cpp:378)
 
-void multiply_FloatByFloat(void)
+void multiply_FloatByFloat(undefined8 param_1,float *param_2,float *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  float *pfVar1;
+  
+  pfVar1 = (float *)FUN_82a8cfd8();
+  if (pfVar1[1] != 1.4013e-45) {
+    MyAssertHandler(0xffffffff82186d00,0x17b,0,0xffffffff82186cbc,0xffffffff82186dc8);
+  }
+  if (param_2[1] != 1.4013e-45) {
+    MyAssertHandler(0xffffffff82186d00,0x17c,0,0xffffffff82186c78,0xffffffff82186da4);
+  }
+  param_3[1] = 1.4013e-45;
+  *param_3 = *pfVar1 * *param_2;
+  return;
 }
 
 
 // 08272EB58  divide_IntByInt  (ui/ui_expressions_logicfunctions.cpp:388)
 
-void divide_IntByInt(void)
+void divide_IntByInt(undefined8 param_1,int *param_2,float *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int *piVar1;
+  
+  piVar1 = (int *)FUN_82a8cfd8();
+  if (piVar1[1] != 0) {
+    MyAssertHandler(0xffffffff82186d00,0x185,0,0xffffffff82186cbc,0xffffffff82186d84);
+  }
+  if (param_2[1] != 0) {
+    MyAssertHandler(0xffffffff82186d00,0x186,0,0xffffffff82186c78,0xffffffff82186d60);
+  }
+  param_3[1] = 1.4013e-45;
+  if (*param_2 == 0) {
+    *param_3 = 0.0;
+  }
+  else {
+    *param_3 = (float)(longlong)*piVar1 / (float)(longlong)*param_2;
+  }
+  return;
 }
 
 
 // 08272EC38  divide_IntByFloat  (ui/ui_expressions_logicfunctions.cpp:399)
 
-void divide_IntByFloat(void)
+void divide_IntByFloat(undefined8 param_1,float *param_2,float *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int *piVar1;
+  
+  piVar1 = (int *)FUN_82a8cfd8();
+  if (piVar1[1] != 0) {
+    MyAssertHandler(0xffffffff82186d00,400,0,0xffffffff82186cbc,0xffffffff82186d84);
+  }
+  if (param_2[1] != 1.4013e-45) {
+    MyAssertHandler(0xffffffff82186d00,0x191,0,0xffffffff82186c78,0xffffffff82186da4);
+  }
+  param_3[1] = 1.4013e-45;
+  if (*param_2 == 0.0) {
+    *param_3 = 0.0;
+  }
+  else {
+    *param_3 = (float)(longlong)*piVar1 / *param_2;
+  }
+  return;
 }
 
 
 // 08272ED00  divide_FloatByInt  (ui/ui_expressions_logicfunctions.cpp:410)
 
-void divide_FloatByInt(void)
+void divide_FloatByInt(undefined8 param_1,int *param_2,float *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  float *pfVar1;
+  
+  pfVar1 = (float *)FUN_82a8cfd8();
+  if (pfVar1[1] != 1.4013e-45) {
+    MyAssertHandler(0xffffffff82186d00,0x19b,0,0xffffffff82186cbc,0xffffffff82186dc8);
+  }
+  if (param_2[1] != 0) {
+    MyAssertHandler(0xffffffff82186d00,0x19c,0,0xffffffff82186c78,0xffffffff82186d60);
+  }
+  param_3[1] = 1.4013e-45;
+  if (*param_2 == 0) {
+    *param_3 = 0.0;
+  }
+  else {
+    *param_3 = *pfVar1 / (float)(longlong)*param_2;
+  }
+  return;
 }
 
 
 // 08272EDC8  divide_FloatByFloat  (ui/ui_expressions_logicfunctions.cpp:421)
 
-void divide_FloatByFloat(void)
+void divide_FloatByFloat(undefined8 param_1,float *param_2,float *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  float *pfVar1;
+  
+  pfVar1 = (float *)FUN_82a8cfd8();
+  if (pfVar1[1] != 1.4013e-45) {
+    MyAssertHandler(0xffffffff82186d00,0x1a6,0,0xffffffff82186cbc,0xffffffff82186dc8);
+  }
+  if (param_2[1] != 1.4013e-45) {
+    MyAssertHandler(0xffffffff82186d00,0x1a7,0,0xffffffff82186c78,0xffffffff82186da4);
+  }
+  param_3[1] = 1.4013e-45;
+  if (*param_2 == 0.0) {
+    *param_3 = 0.0;
+  }
+  else {
+    *param_3 = *pfVar1 / *param_2;
+  }
+  return;
 }
 
 
 // 08272EE80  mod_IntByInt  (ui/ui_expressions_logicfunctions.cpp:434)
 
-void mod_IntByInt(void)
+void mod_IntByInt(undefined8 param_1,uint *param_2,uint *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  uint uVar1;
+  uint uVar2;
+  uint *puVar3;
+  
+  puVar3 = (uint *)FUN_82a8cfd8();
+  if (puVar3[1] != 0) {
+    MyAssertHandler(0xffffffff82186d00,0x1b3,0,0xffffffff82186cbc,0xffffffff82186d84);
+  }
+  if (param_2[1] != 0) {
+    MyAssertHandler(0xffffffff82186d00,0x1b4,0,0xffffffff82186c78,0xffffffff82186d60);
+  }
+  param_3[1] = 0;
+  uVar1 = *param_2;
+  if (uVar1 == 0) {
+    *param_3 = *puVar3;
+  }
+  else {
+    uVar2 = *puVar3;
+    trapWord(6,(ulonglong)uVar1,0);
+    *param_3 = uVar2 - ((int)uVar2 / (int)uVar1) * uVar1;
+    trapWord(5,(ulonglong)uVar1 &
+               ~((((ulonglong)uVar2 & 0x7fffffff) << 1 | (ulonglong)(uVar2 >> 0x1f)) - 1),0xffff);
+  }
+  return;
 }
 
 
 // 08272F048  mod_FloatByInt  (ui/ui_expressions_logicfunctions.cpp:445)
 
-void mod_FloatByInt(void)
+void mod_FloatByInt(undefined8 param_1,uint *param_2,float *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  uint uVar1;
+  uint uVar2;
+  float *pfVar3;
+  double dVar4;
+  
+  pfVar3 = (float *)FUN_82a8cfd8();
+  if (pfVar3[1] != 1.4013e-45) {
+    MyAssertHandler(0xffffffff82186d00,0x1be,0,0xffffffff82186cbc,0xffffffff82186dc8);
+  }
+  if (param_2[1] != 0) {
+    MyAssertHandler(0xffffffff82186d00,0x1bf,0,0xffffffff82186c78,0xffffffff82186d60);
+  }
+  param_3[1] = 0.0;
+  if (*param_2 == 0) {
+    *param_3 = *pfVar3;
+  }
+  else {
+    dVar4 = floor((double)(*pfVar3 + 0.5));
+    uVar2 = *param_2;
+    trapWord(6,(ulonglong)uVar2,0);
+    uVar1 = (uint)dVar4;
+    *param_3 = (float)(uVar1 - ((int)uVar1 / (int)uVar2) * uVar2);
+    trapWord(5,(ulonglong)uVar2 &
+               ~((((ulonglong)uVar1 & 0x7fffffff) << 1 | (ulonglong)(uVar1 >> 0x1f)) - 1),0xffff);
+  }
+  return;
 }
 
 
 // 08272F138  mod_IntByFloat  (ui/ui_expressions_logicfunctions.cpp:456)
 
-void mod_IntByFloat(void)
+void mod_IntByFloat(undefined8 param_1,float *param_2,uint *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  uint uVar1;
+  uint uVar2;
+  uint *puVar3;
+  double dVar4;
+  
+  puVar3 = (uint *)FUN_82a8cfd8();
+  if (puVar3[1] != 0) {
+    MyAssertHandler(0xffffffff82186d00,0x1ca,0,0xffffffff82186cbc,0xffffffff82186d84);
+  }
+  if (param_2[1] != 1.4013e-45) {
+    MyAssertHandler(0xffffffff82186d00,0x1cb,0,0xffffffff82186c78,0xffffffff82186da4);
+  }
+  param_3[1] = 0;
+  dVar4 = floor((double)(*param_2 + 0.5));
+  uVar1 = (uint)dVar4;
+  if (uVar1 == 0) {
+    *param_3 = *puVar3;
+  }
+  else {
+    uVar2 = *puVar3;
+    trapWord(6,(ulonglong)uVar1,0);
+    *param_3 = uVar2 - ((int)uVar2 / (int)uVar1) * uVar1;
+    trapWord(5,(ulonglong)uVar1 &
+               ~((((ulonglong)uVar2 & 0x7fffffff) << 1 | (ulonglong)(uVar2 >> 0x1f)) - 1),0xffff);
+  }
+  return;
 }
 
 
 // 08272F228  mod_FloatByFloat  (ui/ui_expressions_logicfunctions.cpp:469)
 
-void mod_FloatByFloat(void)
+void mod_FloatByFloat(undefined8 param_1,float *param_2,int *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  uint uVar1;
+  uint uVar2;
+  float *pfVar3;
+  double dVar4;
+  double dVar5;
+  
+  pfVar3 = (float *)FUN_82a8cfd8();
+  if (pfVar3[1] != 1.4013e-45) {
+    MyAssertHandler(0xffffffff82186d00,0x1d7,0,0xffffffff82186cbc,0xffffffff82186dc8);
+  }
+  if (param_2[1] != 1.4013e-45) {
+    MyAssertHandler(0xffffffff82186d00,0x1d8,0,0xffffffff82186c78,0xffffffff82186da4);
+  }
+  param_3[1] = 0;
+  dVar5 = 0.5;
+  dVar4 = floor((double)(*param_2 + 0.5));
+  uVar1 = (uint)dVar4;
+  if (uVar1 == 0) {
+    dVar4 = floor((double)(float)((double)*pfVar3 + dVar5));
+    *param_3 = (int)dVar4;
+  }
+  else {
+    dVar4 = floor((double)(float)((double)*pfVar3 + dVar5));
+    trapWord(6,(ulonglong)uVar1,0);
+    uVar2 = (uint)dVar4;
+    *param_3 = uVar2 - ((int)uVar2 / (int)uVar1) * uVar1;
+    trapWord(5,(ulonglong)uVar1 &
+               ~((((ulonglong)uVar2 & 0x7fffffff) << 1 | (ulonglong)(uVar2 >> 0x1f)) - 1),0xffff);
+  }
+  return;
 }
 
 
 // 08272EF50  bitwiseAnd  (ui/ui_expressions_logicfunctions.cpp:482)
 
-void bitwiseAnd(void)
+void bitwiseAnd(undefined8 param_1,undefined8 param_2,uint *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
+  uint uVar1;
+  uint uVar2;
+  
   FUN_82a8cfdc();
+  param_3[1] = 0;
+  uVar1 = GetSourceInt();
+  uVar2 = GetSourceInt(param_2);
+  *param_3 = uVar1 & uVar2;
+  return;
 }
 
 
 // 08272EF90  bitwiseOr  (ui/ui_expressions_logicfunctions.cpp:488)
 
-void bitwiseOr(void)
+void bitwiseOr(undefined8 param_1,undefined8 param_2,uint *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
+  uint uVar1;
+  uint uVar2;
+  
   FUN_82a8cfdc();
+  param_3[1] = 0;
+  uVar1 = GetSourceInt();
+  uVar2 = GetSourceInt(param_2);
+  *param_3 = uVar1 | uVar2;
+  return;
 }
 
 

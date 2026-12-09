@@ -11,6 +11,58 @@ void FUN_82c49a68(undefined4 param_1,undefined4 param_2)
 }
 
 
+// 082C49A80  FUN_82c49a80  (line unknown)
+
+int FUN_82c49a80(undefined8 param_1,undefined8 param_2,undefined8 param_3)
+
+{
+  ulonglong uVar1;
+  uint uVar4;
+  ulonglong uVar2;
+  undefined8 uVar3;
+  uint uVar5;
+  char cVar6;
+  int iVar7;
+  
+  uVar1 = FUN_82c7e520();
+  if (((uVar1 & 0xffffffff) == 0) || ((int)uVar1 == -1)) {
+LAB_82c49bb0:
+    iVar7 = 0;
+  }
+  else {
+    if ((DAT_84db1bdc == (code *)0x0) || (uVar4 = (*DAT_84db1bdc)(uVar1 + 0x40), uVar4 == 0)) {
+      uVar2 = ZEXT48(DAT_84db1bd8);
+      if (uVar2 == 0) {
+        DAT_84db1bd8 = HeapCreate((DWORD)DAT_84db1bd8,0x100,0);
+        uVar2 = (ulonglong)(int)DAT_84db1bd8;
+        if (DAT_84db1bd8 == (HANDLE)0x0) goto LAB_82c49bb0;
+      }
+      uVar4 = RtlAllocateHeap(uVar2,0,uVar1 + 0x40);
+      if (uVar4 == 0) goto LAB_82c49bb0;
+      cVar6 = '\0';
+    }
+    else {
+      if (uVar4 == 0xffffffff) goto LAB_82c49bb0;
+      cVar6 = '\x03';
+    }
+    uVar5 = 0x40 - (uVar4 & 0x1f);
+    iVar7 = (uVar5 & 0xff) + uVar4;
+    *(char *)(iVar7 + -1) = (char)uVar5;
+    *(char *)(iVar7 + -2) = cVar6;
+    if (cVar6 == '\x03') {
+      *(undefined4 *)(iVar7 + -0xc) = DAT_84db1be0;
+    }
+    if (DAT_84db1bcc != 0) {
+      uVar3 = (**(code **)(DAT_84db1bcc + 0xa8))(DAT_84db1bcc,0,0);
+      (**(code **)(DAT_84db1bcc + 0x70))
+                (DAT_84db1bcc,iVar7,uVar1 & 0xffffffff,param_2,param_3,0xffffffff84db1bd4,
+                 0xffffffff822af790,uVar3);
+    }
+  }
+  return iVar7;
+}
+
+
 // 082C49BC0  FUN_82c49bc0  (line unknown)
 
 void FUN_82c49bc0(int param_1)

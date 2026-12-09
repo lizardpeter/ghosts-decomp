@@ -3,7 +3,7 @@
 ; 082A8D0E8  fpmath  (<external>/bt/278379/vctools/crt/src/fpw32/conv/fpinit.c:77)
   082A8D0E8  4BFFFF68             b 0x82a8d050
 
-; 082A8D050  _cfltcvt_init  (<external>/bt/278379/vctools/crt/src/fpw32/conv/fpinit.c:105)
+; 082A8D050  cfltcvt_init  (<external>/bt/278379/vctools/crt/src/fpw32/conv/fpinit.c:105)
   082A8D050  FBC1FFF0             std r30,-0x10(r1)
   082A8D054  FBE1FFF8             std r31,-0x8(r1)
   082A8D058  3D0082C1             lis r8,-0x7d3f

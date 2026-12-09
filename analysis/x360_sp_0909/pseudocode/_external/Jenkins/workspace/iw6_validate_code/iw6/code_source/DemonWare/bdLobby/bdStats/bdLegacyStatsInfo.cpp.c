@@ -24,11 +24,50 @@ void bdLegacyStatsInfo___bdLegacyStatsInfo(undefined4 *param_1)
 
 // 082A6D830  bdLegacyStatsInfo::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdStats/bdLegacyStatsInfo.cpp:30)
 
-void bdLegacyStatsInfo__deserialize(void)
+longlong bdLegacyStatsInfo__deserialize(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  bool bVar1;
+  int iVar2;
+  char cVar3;
+  undefined4 *puVar4;
+  longlong lVar5;
+  
+  iVar2 = FUN_82a8cfd8();
+  puVar4 = (undefined4 *)param_2;
+  cVar3 = bdByteBuffer__readUInt64(*puVar4,iVar2 + 8);
+  if (cVar3 == '\0') {
+LAB_82a6d878:
+    bVar1 = false;
+  }
+  else {
+    cVar3 = bdByteBuffer__readInt64(*puVar4,iVar2 + 0x18);
+    bVar1 = true;
+    if (cVar3 == '\0') goto LAB_82a6d878;
+  }
+  if (bVar1) {
+    cVar3 = bdByteBuffer__readUInt64(*puVar4,iVar2 + 0x20);
+    bVar1 = true;
+    if (cVar3 == '\0') goto LAB_82a6d89c;
+  }
+  else {
+LAB_82a6d89c:
+    bVar1 = false;
+  }
+  if (bVar1) {
+    cVar3 = bdByteBuffer__readString(*puVar4,iVar2 + 0x28,0x40);
+    lVar5 = 1;
+    if (cVar3 != '\0') goto LAB_82a6d8c8;
+  }
+  lVar5 = 0;
+LAB_82a6d8c8:
+  if (lVar5 == 0) {
+    bdLogMessage(2,0xffffffff822430fc,0xffffffff82246e18,0xffffffff82246e50,0xffffffff82246e2c,0x25,
+                 0xffffffff82243efc);
+  }
+  *(undefined4 *)(iVar2 + 0x6c) = 0;
+  bdReference<bdRemoteTask>___bdReference<bdRemoteTask>(param_2);
+  return lVar5;
 }
 
 

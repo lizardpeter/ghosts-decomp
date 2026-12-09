@@ -2,10 +2,75 @@
 
 // 082A87FE8  mp_montgomery_reduce  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtommath-0.41/bn_mp_montgomery_reduce.c:21)
 
-void mp_montgomery_reduce(void)
+undefined8 mp_montgomery_reduce(undefined8 param_1,undefined8 param_2,int param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  uint uVar1;
+  uint *puVar2;
+  int *piVar4;
+  undefined8 uVar3;
+  int iVar5;
+  int iVar6;
+  int *piVar7;
+  int iVar8;
+  uint *puVar9;
+  ulonglong uVar10;
+  int iVar11;
+  uint uVar12;
+  uint *puVar13;
+  
+  piVar4 = (int *)FUN_82a8cfd8();
+  piVar7 = (int *)param_2;
+  iVar6 = *piVar7 * 2 + 1;
+  if ((iVar6 < 0x200) && (*piVar7 < 0x100)) {
+    uVar3 = fast_mp_montgomery_reduce();
+  }
+  else if ((iVar6 <= piVar4[1]) || (uVar3 = mp_grow(piVar4,iVar6), (int)uVar3 == 0)) {
+    *piVar4 = iVar6;
+    iVar5 = 0;
+    iVar6 = *piVar7;
+    if (0 < iVar6) {
+      iVar8 = 0;
+      do {
+        uVar10 = 0;
+        iVar11 = 0;
+        uVar1 = *(uint *)(iVar8 + piVar4[3]);
+        if (0 < iVar6) {
+          puVar9 = (uint *)(piVar7[3] + -4);
+          puVar2 = (uint *)(iVar8 + piVar4[3]);
+          do {
+            puVar13 = puVar2;
+            puVar9 = puVar9 + 1;
+            iVar11 = iVar11 + 1;
+            uVar10 = (ulonglong)*puVar9 * ((longlong)(int)uVar1 * (longlong)param_3 & 0xfffffffU) +
+                     (ulonglong)*puVar13 + uVar10;
+            *puVar13 = (uint)uVar10 & 0xfffffff;
+            uVar10 = uVar10 >> 0x1c & 0xffffffff;
+            puVar2 = puVar13 + 1;
+          } while (iVar11 < *piVar7);
+          for (; uVar10 != 0; uVar10 = (uVar1 + uVar10 & 0xffffffff) >> 0x1c) {
+            uVar1 = puVar13[1];
+            uVar12 = (uint)(uVar1 + uVar10);
+            puVar13[1] = uVar12;
+            puVar13 = puVar13 + 1;
+            *puVar13 = uVar12 & 0xfffffff;
+          }
+        }
+        iVar6 = *piVar7;
+        iVar5 = iVar5 + 1;
+        iVar8 = iVar8 + 4;
+      } while (iVar5 < iVar6);
+    }
+    mp_clamp(piVar4);
+    mp_rshd(piVar4,*piVar7);
+    iVar6 = mp_cmp_mag(piVar4,param_2);
+    if (iVar6 == -1) {
+      uVar3 = 0;
+    }
+    else {
+      uVar3 = s_mp_sub(piVar4,param_2,piVar4);
+    }
+  }
+  return uVar3;
 }
 

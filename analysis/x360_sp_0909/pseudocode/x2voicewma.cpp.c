@@ -2,11 +2,35 @@
 
 // 082A1C2F8  XAUDIO2::GetWMAInputData  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/x2voicewma.cpp:66)
 
-void XAUDIO2__GetWMAInputData(void)
+undefined8 XAUDIO2__GetWMAInputData(undefined8 param_1,undefined4 *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  undefined4 *puVar1;
+  
+  puVar1 = (undefined4 *)FUN_82a8cfd8();
+  XAUDIO2__CX2SourceVoiceWMA__CompleteDispatchedBuffer(*puVar1);
+  *param_2 = puVar1[1];
+  if (puVar1[1] == 0) {
+    param_2[1] = 0;
+    param_2[3] = 1;
+  }
+  else if ((uint)puVar1[3] < (uint)puVar1[2]) {
+    param_2[1] = puVar1[3];
+    puVar1[1] = puVar1[3] + puVar1[1];
+    puVar1[2] = puVar1[2] - puVar1[3];
+    param_2[3] = 0;
+  }
+  else {
+    param_2[1] = puVar1[2];
+    param_2[3] = puVar1[4];
+    XAUDIO2__CX2SourceVoiceWMA__DispatchCurrentBuffer(*puVar1);
+  }
+  param_2[2] = 1;
+  param_2[4] = 0;
+  *(undefined8 *)(param_2 + 6) = 0;
+  param_2[8] = 0;
+  param_2[9] = 0;
+  return 0;
 }
 
 
@@ -319,11 +343,56 @@ ulonglong OAPIPELINE__GetResampleMaxSourceFramesRequired
 
 // 082A1BB60  XAUDIO2::CX2SourceVoiceWMA::SubmitSourceBuffer  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/x2voicewma.cpp:458)
 
-void XAUDIO2__CX2SourceVoiceWMA__SubmitSourceBuffer(void)
+longlong XAUDIO2__CX2SourceVoiceWMA__SubmitSourceBuffer
+                   (undefined8 param_1,undefined4 *param_2,int *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int iVar2;
+  undefined4 *puVar3;
+  longlong lVar1;
+  int iVar4;
+  
+  iVar2 = FUN_82a8cfd8();
+  (**(code **)(*(int *)(*(int *)(iVar2 + 0x58) + 0x2c) + 8))(*(int *)(iVar2 + 0x58) + 0x2c);
+  XAUDIO2__CX2SourceVoice__CommitContextListRemovals(iVar2);
+  puVar3 = (undefined4 *)CMemoryHelper__New(0xffffffff84839630,0x24,0x20970002,0);
+  if (puVar3 != (undefined4 *)0x0) {
+    *puVar3 = *param_2;
+    puVar3[1] = param_2[1];
+    puVar3[2] = param_2[2];
+    iVar4 = param_2[3] * *(int *)(iVar2 + 0x68);
+    puVar3[3] = iVar4 * 2;
+    if (param_2[4] == 0) {
+      if (param_2[7] == 0) {
+        iVar4 = *(int *)(param_3[1] * 4 + *param_3 + -4) + iVar4 * -2;
+      }
+      else {
+        iVar4 = *(int *)(param_3[1] * 4 + *param_3 + -4);
+      }
+    }
+    else {
+      iVar4 = param_2[4] * *(int *)(iVar2 + 0x68) * 2;
+    }
+    puVar3[4] = iVar4;
+    puVar3[5] = param_2[7];
+    puVar3[6] = param_2[8];
+    puVar3[7] = *param_3;
+    puVar3[8] = param_3[1];
+    lVar1 = XLFQueueAdd(*(undefined4 *)(iVar2 + 0x28c),puVar3);
+    if (lVar1 < 0) {
+      operator_delete(puVar3);
+      goto LAB_82a1bcc0;
+    }
+    iVar4 = CPointerList<void,1,64,0>__AddTail(iVar2 + 0xbc,param_2[8]);
+    if (iVar4 != 0) {
+      lVar1 = (**(code **)(**(int **)(iVar2 + 0xb8) + 0x38))(*(int **)(iVar2 + 0xb8),0x100);
+      goto LAB_82a1bcc0;
+    }
+  }
+  lVar1 = -0x7ff8fff2;
+LAB_82a1bcc0:
+  (**(code **)(*(int *)(*(int *)(iVar2 + 0x58) + 0x2c) + 0x14))(*(int *)(iVar2 + 0x58) + 0x2c);
+  return lVar1;
 }
 
 
@@ -354,11 +423,31 @@ void CPointerList<unsigned_int,1,4294967295,0>__AddTail(int param_1,undefined4 p
 
 // 082A1B7A8  XAUDIO2::CX2SourceVoiceWMA::GetState  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/x2voicewma.cpp:612)
 
-void XAUDIO2__CX2SourceVoiceWMA__GetState(void)
+void XAUDIO2__CX2SourceVoiceWMA__GetState(undefined8 param_1,undefined4 *param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar1;
+  undefined4 uVar3;
+  ulonglong uVar2;
+  
+  iVar1 = FUN_82a8cfdc();
+  (**(code **)(*(int *)(*(int *)(iVar1 + 0x58) + 0x2c) + 8))(*(int *)(iVar1 + 0x58) + 0x2c);
+  XAUDIO2__CX2SourceVoice__CommitContextListRemovals(iVar1);
+  if ((*(int *)(iVar1 + 0xdc) == 0) || (*(undefined4 **)(iVar1 + 0xd4) == (undefined4 *)0x0)) {
+    uVar3 = 0;
+  }
+  else {
+    uVar3 = **(undefined4 **)(iVar1 + 0xd4);
+  }
+  *param_2 = uVar3;
+  param_2[1] = *(undefined4 *)(iVar1 + 0xdc);
+  if ((param_3 & 0x100) == 0) {
+    uVar2 = ((ulonglong)*(uint *)(iVar1 + 0x68) & 0x7fffffff) << 1;
+    trapDoubleWordImmediate(6,uVar2,0);
+    *(ulonglong *)(param_2 + 2) = *(ulonglong *)(iVar1 + 0x218) / uVar2;
+  }
+  (**(code **)(*(int *)(*(int *)(iVar1 + 0x58) + 0x2c) + 0x14))(*(int *)(iVar1 + 0x58) + 0x2c);
+  return;
 }
 
 
@@ -445,11 +534,31 @@ void XAUDIO2__CX2SourceVoiceWMA__CompleteDispatchedBuffer(int param_1)
 
 // 082A1B628  XAUDIO2::CX2SourceVoiceWMA::SubmitLEAPPacket  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/x2voicewma.cpp:722)
 
-void XAUDIO2__CX2SourceVoiceWMA__SubmitLEAPPacket(void)
+void XAUDIO2__CX2SourceVoiceWMA__SubmitLEAPPacket
+               (undefined8 param_1,undefined4 param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar1;
+  int iVar2;
+  undefined4 local_50;
+  undefined4 local_4c;
+  undefined4 local_48;
+  int local_44 [2];
+  int local_3c;
+  
+  iVar1 = FUN_82a8cfdc();
+  local_4c = 0;
+  local_48 = 0x40;
+  memset(local_44,0,0x1c);
+  iVar2 = (int)param_3;
+  local_50 = param_2;
+  local_44[0] = iVar2;
+  local_3c = iVar2;
+  (**(code **)(**(int **)(iVar1 + 0xb8) + 0x20))
+            (*(int **)(iVar1 + 0xb8),&local_50,0xfffffffffffffffe);
+  *(int *)(iVar1 + 0x220) = iVar2 + *(int *)(iVar1 + 0x220);
+  *(ulonglong *)(iVar1 + 0x218) = (param_3 & 0xffffffff) + *(longlong *)(iVar1 + 0x218);
+  return;
 }
 
 
@@ -769,11 +878,47 @@ void XAUDIO2__CX2SourceVoiceWMA__OnCancelAllPendingPackets(int param_1)
 
 // 082A1C238  XAUDIO2::CX2SourceVoiceWMA::OnSubmitMessage  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/x2voicewma.cpp:1292)
 
-void XAUDIO2__CX2SourceVoiceWMA__OnSubmitMessage(void)
+undefined8 XAUDIO2__CX2SourceVoiceWMA__OnSubmitMessage(undefined8 param_1,int *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar1;
+  int iVar2;
+  uint *puVar3;
+  int iVar4;
+  undefined8 uVar5;
+  uint local_30 [12];
+  
+  iVar2 = FUN_82a8cfdc();
+  iVar1 = *param_2;
+  iVar4 = 0;
+  uVar5 = 0;
+  local_30[0] = 0;
+  if (iVar1 == 0x100) {
+    uVar5 = XAUDIO2__CX2SourceVoiceWMA__Async_CommitInputStagingBuffers(iVar2 + -0xb4);
+  }
+  else if (iVar1 == 0x200) {
+    if (*(int *)(iVar2 + 0x200) == 0) {
+      *(undefined4 *)(iVar2 + 0x148) = 1;
+    }
+    else {
+      if (*(undefined4 **)(iVar2 + 0x1fc) == (undefined4 *)0x0) {
+        puVar3 = (uint *)0x0;
+      }
+      else {
+        puVar3 = (uint *)**(undefined4 **)(iVar2 + 0x1fc);
+      }
+      *puVar3 = *puVar3 | 0x40;
+    }
+  }
+  else {
+    local_30[0] = (uint)(iVar1 == 0x400);
+    XAUDIO2__CX2SourceVoiceWMA__Async_FlushSourceBuffers(iVar2 + -0xb4,local_30);
+    if (local_30[0] == 1) {
+      iVar4 = 0x1000;
+    }
+  }
+  *param_2 = iVar4;
+  return uVar5;
 }
 
 

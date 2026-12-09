@@ -21,10 +21,16 @@ void XUserReadProfileSettings
 
 // 082BE66A8  XUserWriteProfileSettings  (<external>/xenon/xdknov12/core/private/flash/xam/online/src/profile.cpp:110)
 
-void XUserWriteProfileSettings(void)
+void XUserWriteProfileSettings
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined8 uVar1;
+  undefined1 auStack_30 [48];
+  
+  uVar1 = FUN_82c7e528();
+  XamUserGetXUID(uVar1,3,auStack_30);
+  XamUserWriteProfileSettings(0,uVar1,param_2,param_3,param_4);
+  return;
 }
 

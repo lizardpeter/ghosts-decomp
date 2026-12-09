@@ -2,21 +2,77 @@
 
 // 0829FADE0  XapiShowErrorAndWait  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/xapi0.c:27)
 
-void XapiShowErrorAndWait(void)
+void XapiShowErrorAndWait(undefined8 param_1,undefined4 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined8 uVar1;
+  int iVar2;
+  undefined4 in_stack_0000001c;
+  int local_50 [2];
+  undefined4 local_48;
+  undefined4 local_40;
+  undefined1 auStack_3c [8];
+  undefined4 local_34 [13];
+  
+  uVar1 = FUN_82a8cfdc();
+  local_40 = 0;
+  in_stack_0000001c = param_2;
+  memset(auStack_3c,0,0x18);
+  local_48 = 0;
+  iVar2 = NtCreateEvent(local_34,0,1,0);
+  if (-1 < iVar2) {
+    local_50[0] = XamShowMessageBoxUIEx(0xff,0,uVar1,1,&stack0x0000001c,0,1,param_3);
+    if (local_50[0] == 0x3e5) {
+      XGetOverlappedResult(&local_40,local_50,1);
+    }
+    NtClose(local_34[0]);
+  }
+  return;
 }
 
 
 // 0829FAEA0  XapiLookupString  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/xapi0.c:67)
 
-void XapiLookupString(void)
+void XapiLookupString(undefined8 param_1,longlong param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  ushort uVar1;
+  uint uVar2;
+  uint uVar3;
+  longlong lVar4;
+  uint uVar5;
+  uint uVar6;
+  ushort *puVar7;
+  
+  uVar2 = FUN_82a8cfdc();
+  uVar3 = 0;
+  puVar7 = &DAT_82220170;
+  do {
+    uVar5 = (uint)*puVar7;
+    puVar7 = puVar7 + 1;
+    if (uVar3 == uVar2) {
+      uVar6 = 0;
+      if (uVar5 != 0) {
+        lVar4 = param_2 + -2;
+        do {
+          if ((param_3 - 1U & 0xffffffff) <= (ulonglong)uVar6) break;
+          uVar1 = *puVar7;
+          uVar6 = uVar6 + 1;
+          puVar7 = puVar7 + 1;
+          lVar4 = lVar4 + 2;
+          *(ushort *)lVar4 = uVar1;
+        } while (uVar6 < uVar5);
+      }
+      *(undefined2 *)(uVar6 * 2 + (int)param_2) = 0;
+    }
+    else {
+      puVar7 = puVar7 + uVar5;
+    }
+    uVar3 = uVar3 + 1;
+    if (uVar2 < uVar3) {
+      return;
+    }
+  } while( true );
 }
 
 
@@ -104,10 +160,83 @@ undefined8 XapiPAL50Incompatible(void)
 
 // 0829FB1A8  mainCRTStartup  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/xapi0.c:228)
 
-void mainCRTStartup(void)
+LONG mainCRTStartup(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  bool bVar1;
+  int iVar2;
+  _EXCEPTION_POINTERS *ExceptionInfo;
+  LONG LVar3;
+  char **ppcVar4;
+  char cVar5;
+  char *pcVar6;
+  longlong lVar7;
+  char *local_198;
+  char *local_180 [20];
+  char local_130 [304];
+  
   FUN_82a8cfd8();
+  DAT_8484e040 = 0xffffffff;
+  DAT_8484e044 = 0xffffffff;
+  XapiInitProcess();
+  XapiCallThreadNotifyRoutines(1);
+  iVar2 = XapiPAL50Incompatible();
+  if (iVar2 != 0) {
+    XamTerminateTitle();
+  }
+  iVar2 = _mtinit();
+  rtinit(iVar2);
+  _cinit(1);
+  if (DAT_84832354 == 0) {
+    ppcVar4 = (char **)0x0;
+    iVar2 = 0;
+  }
+  else {
+    ppcVar4 = local_180;
+    iVar2 = 0;
+    local_198 = GetCommandLineA();
+    if (local_198 != (LPSTR)0x0) {
+      pcVar6 = local_130;
+      while( true ) {
+        cVar5 = *local_198;
+        while( true ) {
+          lVar7 = (longlong)cVar5;
+          if ((lVar7 == 0) || ((cVar5 != ' ' && (cVar5 != '\t')))) break;
+          *pcVar6 = '\0';
+          pcVar6 = pcVar6 + 1;
+          local_198 = local_198 + 1;
+          cVar5 = *local_198;
+        }
+        if (cVar5 == '\0') break;
+        *ppcVar4 = pcVar6;
+        iVar2 = iVar2 + 1;
+        ppcVar4 = ppcVar4 + 1;
+        bVar1 = false;
+        do {
+          if ((int)lVar7 == 0x22) {
+            bVar1 = !bVar1;
+          }
+          else {
+            *pcVar6 = cVar5;
+            pcVar6 = pcVar6 + 1;
+          }
+          local_198 = local_198 + 1;
+          cVar5 = *local_198;
+          lVar7 = (longlong)cVar5;
+        } while ((lVar7 != 0) && ((bVar1 || ((cVar5 != ' ' && (cVar5 != '\t'))))));
+        if ((cVar5 == '\0') || (0x10 < iVar2)) break;
+      }
+      *pcVar6 = '\0';
+    }
+    *ppcVar4 = (char *)0x0;
+    ppcVar4[1] = (char *)0x0;
+    ppcVar4 = local_180;
+  }
+  iVar2 = main(iVar2,ppcVar4,(char **)0x0);
+  _cexit();
+  DbgPrint(0xffffffff8222143c,iVar2);
+  ExceptionInfo = (_EXCEPTION_POINTERS *)XamTerminateTitle();
+  LVar3 = UnhandledExceptionFilter(ExceptionInfo);
+  return LVar3;
 }
 

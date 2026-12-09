@@ -3,3 +3,25 @@
 ; 0829FA288  XShowMarketplaceDownloadItemsUI  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/uiapithunk2.c:146)
   0829FA288  7D8802A6             mfspr r12,LR
   0829FA28C  48092D45             bl 0x82a8cfd0
+  0829FA290  9421FF70             stwu r1,-0x90(r1)
+  0829FA294  7C7F1B78             or r31,r3,r3
+  0829FA298  7C9E2378             or r30,r4,r4
+  0829FA29C  7CBD2B78             or r29,r5,r5
+  0829FA2A0  7CDC3378             or r28,r6,r6
+  0829FA2A4  7CFB3B78             or r27,r7,r7
+  0829FA2A8  7D1A4378             or r26,r8,r8
+  0829FA2AC  7DAD6B78             or r13,r13,r13
+  0829FA2B0  39400000             li r10,0x0
+  0829FA2B4  7F49D378             or r9,r26,r26
+  0829FA2B8  7F68DB78             or r8,r27,r27
+  0829FA2BC  38E00000             li r7,0x0
+  0829FA2C0  7F86E378             or r6,r28,r28
+  0829FA2C4  7FA5EB78             or r5,r29,r29
+  0829FA2C8  7FC4F378             or r4,r30,r30
+  0829FA2CC  7FE3FB78             or r3,r31,r31
+  0829FA2D0  480C818D             bl 0x82ac245c
+  0829FA2D4  7C7F1B78             or r31,r3,r3
+  0829FA2D8  7DCE7378             or r14,r14,r14
+  0829FA2DC  7FE3FB78             or r3,r31,r31
+  0829FA2E0  38210090             addi r1,r1,0x90
+  0829FA2E4  48092D3C             b 0x82a8d020

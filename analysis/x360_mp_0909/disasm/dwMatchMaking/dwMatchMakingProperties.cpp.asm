@@ -83,6 +83,158 @@ LAB_8234ce1c:
 ; 08234CE38  Live_SetPlaylistNum  (dwMatchMaking/dwMatchMakingProperties.cpp:81)
   08234CE38  7D8802A6             mfspr r12,LR
   08234CE3C  489316F1             bl 0x82c7e52c
+  08234CE40  9421FF90             stwu r1,-0x70(r1)
+  08234CE44  3D608470             lis r11,-0x7b90
+  08234CE48  7C7F1B78             or r31,r3,r3
+  08234CE4C  7C9E2378             or r30,r4,r4
+  08234CE50  816B6D6C             lwz r11,0x6d6c(r11)
+  08234CE54  2B0B0000             cmplwi cr6,r11,0x0
+  08234CE58  419A00E4             beq cr6,0x8234cf3c
+  08234CE5C  896B0010             lbz r11,0x10(r11)
+  08234CE60  2B0B0000             cmplwi cr6,r11,0x0
+  08234CE64  419A00D8             beq cr6,0x8234cf3c
+  08234CE68  48584469             bl 0x828d12d0
+  08234CE6C  3D608201             lis r11,-0x7dff
+  08234CE70  7C7D1B78             or r29,r3,r3
+  08234CE74  7C641B78             or r4,r3,r3
+  08234CE78  386BF0C4             subi r3,r11,0xf3c
+  08234CE7C  485F259D             bl 0x8293f418
+  08234CE80  7C641B78             or r4,r3,r3
+  08234CE84  7FE3FB78             or r3,r31,r31
+  08234CE88  48402381             bl 0x8274f208
+  08234CE8C  3D408201             lis r10,-0x7dff
+  08234CE90  7FA5EB78             or r5,r29,r29
+  08234CE94  388AF098             subi r4,r10,0xf68
+  08234CE98  7FE6FB78             or r6,r31,r31
+  08234CE9C  38600010             li r3,0x10
+  08234CEA0  4841D049             bl 0x82769ee8
+  08234CEA4  7FA5EB78             or r5,r29,r29
+  08234CEA8  38800006             li r4,0x6
+  08234CEAC  7FE3FB78             or r3,r31,r31
+  08234CEB0  4888B541             bl 0x82bd83f0
+  08234CEB4  2B1E0028             cmplwi cr6,r30,0x28
+  08234CEB8  41980028             blt cr6,0x8234cee0
+  08234CEBC  3D608201             lis r11,-0x7dff
+  08234CEC0  3D408201             lis r10,-0x7dff
+  08234CEC4  38CBF048             subi r6,r11,0xfb8
+  08234CEC8  386AEF60             subi r3,r10,0x10a0
+  08234CECC  39000028             li r8,0x28
+  08234CED0  7FC7F378             or r7,r30,r30
+  08234CED4  38A00000             li r5,0x0
+  08234CED8  38800060             li r4,0x60
+  08234CEDC  485A0C85             bl 0x828edb60
+LAB_8234cee0:
+  08234CEE0  7FC4F378             or r4,r30,r30
+  08234CEE4  7FE3FB78             or r3,r31,r31
+  08234CEE8  4BFFFEF1             bl 0x8234cdd8
+  08234CEEC  3D608201             lis r11,-0x7dff
+  08234CEF0  7C651B78             or r5,r3,r3
+  08234CEF4  388BF018             subi r4,r11,0xfe8
+  08234CEF8  38600010             li r3,0x10
+  08234CEFC  7FE6FB78             or r6,r31,r31
+  08234CF00  4841CFE9             bl 0x82769ee8
+  08234CF04  7FC4F378             or r4,r30,r30
+  08234CF08  7FE3FB78             or r3,r31,r31
+  08234CF0C  4BFFFECD             bl 0x8234cdd8
+  08234CF10  3C800000             lis r4,0x0
+  08234CF14  7C651B78             or r5,r3,r3
+  08234CF18  6084800B             ori r4,r4,0x800b
+  08234CF1C  7FE3FB78             or r3,r31,r31
+  08234CF20  4888B4D1             bl 0x82bd83f0
+  08234CF24  3D408434             lis r10,-0x7bcc
+  08234CF28  7FA4EB78             or r4,r29,r29
+  08234CF2C  386A2D54             addi r3,r10,0x2d54
+  08234CF30  48003519             bl 0x82350448
+  08234CF34  3D208304             lis r9,-0x7cfc
+  08234CF38  93C9F7D4             stw r30,-0x82c(r9)
+LAB_8234cf3c:
+  08234CF3C  38210070             addi r1,r1,0x70
+  08234CF40  4893163C             b 0x82c7e57c
+
+; 08234CF48  Live_SetCountryCode  (dwMatchMaking/dwMatchMakingProperties.cpp:110)
+  08234CF48  7D8802A6             mfspr r12,LR
+  08234CF4C  9181FFF8             stw r12,-0x8(r1)
+  08234CF50  FBC1FFE8             std r30,-0x18(r1)
+  08234CF54  FBE1FFF0             std r31,-0x10(r1)
+  08234CF58  9421FF90             stwu r1,-0x70(r1)
+  08234CF5C  3D608470             lis r11,-0x7b90
+  08234CF60  7C7E1B78             or r30,r3,r3
+  08234CF64  816B6D6C             lwz r11,0x6d6c(r11)
+  08234CF68  2B0B0000             cmplwi cr6,r11,0x0
+  08234CF6C  419A0040             beq cr6,0x8234cfac
+  08234CF70  896B0010             lbz r11,0x10(r11)
+  08234CF74  2B0B0000             cmplwi cr6,r11,0x0
+  08234CF78  419A0034             beq cr6,0x8234cfac
+  08234CF7C  3D608434             lis r11,-0x7bcc
+  08234CF80  3BEB2D54             addi r31,r11,0x2d54
+  08234CF84  387F0134             addi r3,r31,0x134
+  08234CF88  486D4899             bl 0x82a21820
+  08234CF8C  3C801000             lis r4,0x1000
+  08234CF90  38A00004             li r5,0x4
+  08234CF94  60840042             ori r4,r4,0x42
+  08234CF98  38DF0134             addi r6,r31,0x134
+  08234CF9C  7FC3F378             or r3,r30,r30
+  08234CFA0  4888B559             bl 0x82bd84f8
+  08234CFA4  39600001             li r11,0x1
+  08234CFA8  997F0175             stb r11,0x175(r31)
+LAB_8234cfac:
+  08234CFAC  38210070             addi r1,r1,0x70
+  08234CFB0  8181FFF8             lwz r12,-0x8(r1)
+  08234CFB4  7D8803A6             mtspr LR,r12
+  08234CFB8  EBC1FFE8             ld r30,-0x18(r1)
+  08234CFBC  EBE1FFF0             ld r31,-0x10(r1)
+  08234CFC0  4E800020             blr
+
+; 08234CFC8  Live_SetLatLong  (dwMatchMaking/dwMatchMakingProperties.cpp:128)
+  08234CFC8  7D8802A6             mfspr r12,LR
+  08234CFCC  9181FFF8             stw r12,-0x8(r1)
+  08234CFD0  FBE1FFF0             std r31,-0x10(r1)
+  08234CFD4  9421FFA0             stwu r1,-0x60(r1)
+  08234CFD8  3D608470             lis r11,-0x7b90
+  08234CFDC  816B6D6C             lwz r11,0x6d6c(r11)
+  08234CFE0  2B0B0000             cmplwi cr6,r11,0x0
+  08234CFE4  419A002C             beq cr6,0x8234d010
+  08234CFE8  896B0010             lbz r11,0x10(r11)
+  08234CFEC  2B0B0000             cmplwi cr6,r11,0x0
+  08234CFF0  419A0020             beq cr6,0x8234d010
+  08234CFF4  3D608434             lis r11,-0x7bcc
+  08234CFF8  3BEB2D54             addi r31,r11,0x2d54
+  08234CFFC  389F0140             addi r4,r31,0x140
+  08234D000  387F013C             addi r3,r31,0x13c
+  08234D004  486D49B5             bl 0x82a219b8
+  08234D008  39600001             li r11,0x1
+  08234D00C  997F0175             stb r11,0x175(r31)
+LAB_8234d010:
+  08234D010  38210060             addi r1,r1,0x60
+  08234D014  8181FFF8             lwz r12,-0x8(r1)
+  08234D018  7D8803A6             mtspr LR,r12
+  08234D01C  EBE1FFF0             ld r31,-0x10(r1)
+  08234D020  4E800020             blr
+
+; 08234D028  Live_SetASN  (dwMatchMaking/dwMatchMakingProperties.cpp:141)
+  08234D028  7D8802A6             mfspr r12,LR
+  08234D02C  9181FFF8             stw r12,-0x8(r1)
+  08234D030  FBE1FFF0             std r31,-0x10(r1)
+  08234D034  9421FFA0             stwu r1,-0x60(r1)
+  08234D038  3D608470             lis r11,-0x7b90
+  08234D03C  816B6D6C             lwz r11,0x6d6c(r11)
+  08234D040  2B0B0000             cmplwi cr6,r11,0x0
+  08234D044  419A0028             beq cr6,0x8234d06c
+  08234D048  896B0010             lbz r11,0x10(r11)
+  08234D04C  2B0B0000             cmplwi cr6,r11,0x0
+  08234D050  419A001C             beq cr6,0x8234d06c
+  08234D054  3D608434             lis r11,-0x7bcc
+  08234D058  3BEB2D54             addi r31,r11,0x2d54
+  08234D05C  387F0138             addi r3,r31,0x138
+  08234D060  486D4A31             bl 0x82a21a90
+  08234D064  39600001             li r11,0x1
+  08234D068  997F0175             stb r11,0x175(r31)
+LAB_8234d06c:
+  08234D06C  38210060             addi r1,r1,0x60
+  08234D070  8181FFF8             lwz r12,-0x8(r1)
+  08234D074  7D8803A6             mtspr LR,r12
+  08234D078  EBE1FFF0             ld r31,-0x10(r1)
+  08234D07C  4E800020             blr
 
 ; 08234D080  Live_SetDLCProperties  (dwMatchMaking/dwMatchMakingProperties.cpp:156)
   08234D080  90640128             stw r3,0x128(r4)
@@ -108,6 +260,7 @@ LAB_8234ce1c:
   08234D0CC  38A00000             li r5,0x0
   08234D0D0  388000AB             li r4,0xab
   08234D0D4  485A0A8D             bl 0x828edb60
+  08234D0D8  80A10094             lwz r5,0x94(r1)
 LAB_8234d0dc:
   08234D0DC  3D6082E7             lis r11,-0x7d19
   08234D0E0  3D408201             lis r10,-0x7dff

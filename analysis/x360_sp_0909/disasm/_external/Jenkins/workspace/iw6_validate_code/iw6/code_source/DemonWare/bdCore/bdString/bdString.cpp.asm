@@ -11,6 +11,43 @@
 ; 082AB3BF0  bdString::bdString  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdString/bdString.cpp:66)
   082AB3BF0  7D8802A6             mfspr r12,LR
   082AB3BF4  4BFD93E9             bl 0x82a8cfdc
+  082AB3BF8  9421FF90             stwu r1,-0x70(r1)
+  082AB3BFC  7C7D1B78             or r29,r3,r3
+  082AB3C00  7C9E2378             or r30,r4,r4
+  082AB3C04  7C8B2378             or r11,r4,r4
+LAB_82ab3c08:
+  082AB3C08  894B0000             lbz r10,0x0(r11)
+  082AB3C0C  396B0001             addi r11,r11,0x1
+  082AB3C10  2B0A0000             cmplwi cr6,r10,0x0
+  082AB3C14  409AFFF4             bne cr6,0x82ab3c08
+  082AB3C18  7D7E5850             subf r11,r30,r11
+  082AB3C1C  396BFFFF             subi r11,r11,0x1
+  082AB3C20  557F003F             rlwinm. r31,r11,0x0,0x0,0x1f
+  082AB3C24  41820024             beq 0x82ab3c48
+  082AB3C28  7FE4FB78             or r4,r31,r31
+  082AB3C2C  7FA3EB78             or r3,r29,r29
+  082AB3C30  4BFFFF69             bl 0x82ab3b98
+  082AB3C34  38BF0001             addi r5,r31,0x1
+  082AB3C38  7FC4F378             or r4,r30,r30
+  082AB3C3C  807D0000             lwz r3,0x0(r29)
+  082AB3C40  4BFD99C1             bl 0x82a8d600
+  082AB3C44  48000030             b 0x82ab3c74
+LAB_82ab3c48:
+  082AB3C48  3D6082C1             lis r11,-0x7d3f
+  082AB3C4C  3D2082C1             lis r9,-0x7d3f
+  082AB3C50  39000000             li r8,0x0
+  082AB3C54  39495574             addi r10,r9,0x5574
+  082AB3C58  816B5570             lwz r11,0x5570(r11)
+  082AB3C5C  394A000C             addi r10,r10,0xc
+  082AB3C60  990B0000             stb r8,0x0(r11)
+  082AB3C64  915D0000             stw r10,0x0(r29)
+  082AB3C68  81695574             lwz r11,0x5574(r9)
+  082AB3C6C  396B0001             addi r11,r11,0x1
+  082AB3C70  91695574             stw r11,0x5574(r9)
+LAB_82ab3c74:
+  082AB3C74  7FA3EB78             or r3,r29,r29
+  082AB3C78  38210070             addi r1,r1,0x70
+  082AB3C7C  4BFD93B0             b 0x82a8d02c
 
 ; 082AB3C80  bdString::~bdString  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdString/bdString.cpp:80)
   082AB3C80  81630000             lwz r11,0x0(r3)
@@ -43,3 +80,27 @@ LAB_82ab3b5c:
   082AB3B88  81630000             lwz r11,0x0(r3)
   082AB3B8C  806BFFF8             lwz r3,-0x8(r11)
   082AB3B90  4E800020             blr
+
+; 082AB3B98  bdString::allocateBuffer  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdString/bdString.cpp:331)
+  082AB3B98  7D8802A6             mfspr r12,LR
+  082AB3B9C  4BFD9441             bl 0x82a8cfdc
+  082AB3BA0  9421FF90             stwu r1,-0x70(r1)
+  082AB3BA4  39640001             addi r11,r4,0x1
+  082AB3BA8  7C7D1B78             or r29,r3,r3
+  082AB3BAC  556A06BF             rlwinm. r10,r11,0x0,0x1a,0x1f
+  082AB3BB0  7C9E2378             or r30,r4,r4
+  082AB3BB4  556BD1BE             rlwinm r11,r11,0x1a,0x6,0x1f
+  082AB3BB8  41820008             beq 0x82ab3bc0
+  082AB3BBC  396B0001             addi r11,r11,0x1
+LAB_82ab3bc0:
+  082AB3BC0  557F3032             rlwinm r31,r11,0x6,0x0,0x19
+  082AB3BC4  387F000C             addi r3,r31,0xc
+  082AB3BC8  4BFAE119             bl 0x82a61ce0
+  082AB3BCC  39600001             li r11,0x1
+  082AB3BD0  3943000C             addi r10,r3,0xc
+  082AB3BD4  93E30008             stw r31,0x8(r3)
+  082AB3BD8  91630000             stw r11,0x0(r3)
+  082AB3BDC  93C30004             stw r30,0x4(r3)
+  082AB3BE0  915D0000             stw r10,0x0(r29)
+  082AB3BE4  38210070             addi r1,r1,0x70
+  082AB3BE8  4BFD9444             b 0x82a8d02c

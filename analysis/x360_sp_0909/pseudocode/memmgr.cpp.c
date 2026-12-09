@@ -18,7 +18,7 @@ XAUDIO__CXMemMemoryManager__XMemAlloc(undefined8 param_1,undefined8 param_2,unde
 void XAUDIO__CXMemMemoryManager__XMemFree(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
   XMemFree(param_2,param_3);
+  return;
 }
 

@@ -4,32 +4,6 @@
 
 ; 08437C4EA  FUN_8437c4ea  (line unknown)
 
-; 084383556  FUN_84383556  (line unknown)
-
-; 084383C3A  FUN_84383c3a  (line unknown)
-
-; 084383C62  FUN_84383c62  (line unknown)
-
-; 084384146  FUN_84384146  (line unknown)
-
-; 084385B62  FUN_84385b62  (line unknown)
-
-; 084385B8A  FUN_84385b8a  (line unknown)
-
-; 084385BB2  FUN_84385bb2  (line unknown)
-
-; 084385BD2  FUN_84385bd2  (line unknown)
-
-; 084385BE6  FUN_84385be6  (line unknown)
-
-; 084385BEE  FUN_84385bee  (line unknown)
-
-; 084385BF6  FUN_84385bf6  (line unknown)
-
-; 084385BFE  FUN_84385bfe  (line unknown)
-
-; 084385C06  FUN_84385c06  (line unknown)
-
-; 084385C22  FUN_84385c22  (line unknown)
-
 ; 08438842E  FUN_8438842e  (line unknown)
+
+; 08438D2BA  FUN_8438d2ba  (line unknown)

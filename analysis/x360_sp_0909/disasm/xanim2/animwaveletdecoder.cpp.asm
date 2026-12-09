@@ -3,10 +3,251 @@
 ; 0827A9D10  IWT_97  (xanim2/animwaveletdecoder.cpp:11)
   0827A9D10  7D8802A6             mfspr r12,LR
   0827A9D14  482E32BD             bl 0x82a8cfd0
+  0827A9D18  9421FF70             stwu r1,-0x90(r1)
+  0827A9D1C  3D60821A             lis r11,-0x7de6
+  0827A9D20  3D408200             lis r10,-0x7e00
+  0827A9D24  7C7B1B78             or r27,r3,r3
+  0827A9D28  7C9A2378             or r26,r4,r4
+  0827A9D2C  7CBF2B78             or r31,r5,r5
+  0827A9D30  7CDC3378             or r28,r6,r6
+  0827A9D34  2B050000             cmplwi cr6,r5,0x0
+  0827A9D38  3BCB23B8             addi r30,r11,0x23b8
+  0827A9D3C  3BAA0BDC             addi r29,r10,0xbdc
+  0827A9D40  409A0020             bne cr6,0x827a9d60
+  0827A9D44  3D60821A             lis r11,-0x7de6
+  0827A9D48  7FA6EB78             or r6,r29,r29
+  0827A9D4C  38EB8738             subi r7,r11,0x78c8
+  0827A9D50  7FC3F378             or r3,r30,r30
+  0827A9D54  38A00000             li r5,0x0
+  0827A9D58  38800014             li r4,0x14
+  0827A9D5C  4BFA73AD             bl 0x82751108
+LAB_827a9d60:
+  0827A9D60  2B1B0000             cmplwi cr6,r27,0x0
+  0827A9D64  409A0020             bne cr6,0x827a9d84
+  0827A9D68  3D60821A             lis r11,-0x7de6
+  0827A9D6C  7FA6EB78             or r6,r29,r29
+  0827A9D70  38EB23AC             addi r7,r11,0x23ac
+  0827A9D74  7FC3F378             or r3,r30,r30
+  0827A9D78  38A00000             li r5,0x0
+  0827A9D7C  38800015             li r4,0x15
+  0827A9D80  4BFA7389             bl 0x82751108
+LAB_827a9d84:
+  0827A9D84  2B1A0000             cmplwi cr6,r26,0x0
+  0827A9D88  409A0020             bne cr6,0x827a9da8
+  0827A9D8C  3D60821A             lis r11,-0x7de6
+  0827A9D90  7FA6EB78             or r6,r29,r29
+  0827A9D94  38EB23A0             addi r7,r11,0x23a0
+  0827A9D98  7FC3F378             or r3,r30,r30
+  0827A9D9C  38A00000             li r5,0x0
+  0827A9DA0  38800016             li r4,0x16
+  0827A9DA4  4BFA7365             bl 0x82751108
+LAB_827a9da8:
+  0827A9DA8  578B07FE             rlwinm r11,r28,0x0,0x1f,0x1f
+  0827A9DAC  2F0B0000             cmpwi cr6,r11,0x0
+  0827A9DB0  419A0020             beq cr6,0x827a9dd0
+  0827A9DB4  3D60821A             lis r11,-0x7de6
+  0827A9DB8  7FA6EB78             or r6,r29,r29
+  0827A9DBC  38EB2388             addi r7,r11,0x2388
+  0827A9DC0  7FC3F378             or r3,r30,r30
+  0827A9DC4  38A00000             li r5,0x0
+  0827A9DC8  38800017             li r4,0x17
+  0827A9DCC  4BFA733D             bl 0x82751108
+LAB_827a9dd0:
+  0827A9DD0  38FCFFFE             subi r7,r28,0x2
+  0827A9DD4  7CEB3B78             or r11,r7,r7
+  0827A9DD8  2F070000             cmpwi cr6,r7,0x0
+  0827A9DDC  41980054             blt cr6,0x827a9e30
+  0827A9DE0  39470002             addi r10,r7,0x2
+  0827A9DE4  39270003             addi r9,r7,0x3
+  0827A9DE8  5548F87E             rlwinm r8,r10,0x1f,0x1,0x1f
+  0827A9DEC  552A103A             rlwinm r10,r9,0x2,0x0,0x1d
+  0827A9DF0  3D20821A             lis r9,-0x7de6
+  0827A9DF4  7D4AFA14             add r10,r10,r31
+  0827A9DF8  7D0903A6             mtspr CTR,r8
+  0827A9DFC  3D00821A             lis r8,-0x7de6
+  0827A9E00  C1A92384             lfs f13,0x2384(r9)
+  0827A9E04  C0082380             lfs f0,0x2380(r8)
+LAB_827a9e08:
+  0827A9E08  7D690E70             srawi r9,r11,0x1
+  0827A9E0C  396BFFFE             subi r11,r11,0x2
+  0827A9E10  5528103A             rlwinm r8,r9,0x2,0x0,0x1d
+  0827A9E14  7D88DC2E             lfsx f12,r8,r27
+  0827A9E18  ED6C0032             fmuls f11,f12,f0
+  0827A9E1C  D16AFFF4             stfs f11,-0xc(r10)
+  0827A9E20  7D48D42E             lfsx f10,r8,r26
+  0827A9E24  ED2A0372             fmuls f9,f10,f13
+  0827A9E28  D52AFFF8             stfsu f9,-0x8(r10)
+  0827A9E2C  4200FFDC             bdnz 0x827a9e08
+LAB_827a9e30:
+  0827A9E30  2F1C0002             cmpwi cr6,r28,0x2
+  0827A9E34  40990040             ble cr6,0x827a9e74
+  0827A9E38  395CFFFD             subi r10,r28,0x3
+  0827A9E3C  397F0008             addi r11,r31,0x8
+  0827A9E40  554AF87E             rlwinm r10,r10,0x1f,0x1,0x1f
+  0827A9E44  394A0001             addi r10,r10,0x1
+  0827A9E48  7D4903A6             mtspr CTR,r10
+  0827A9E4C  3D40821A             lis r10,-0x7de6
+  0827A9E50  C00A237C             lfs f0,0x237c(r10)
+LAB_827a9e54:
+  0827A9E54  C1ABFFFC             lfs f13,-0x4(r11)
+  0827A9E58  C18B0004             lfs f12,0x4(r11)
+  0827A9E5C  ED6D602A             fadds f11,f13,f12
+  0827A9E60  C14B0000             lfs f10,0x0(r11)
+  0827A9E64  ED2B503C             fnmsubs f9,f11,f0,f10
+  0827A9E68  D12B0000             stfs f9,0x0(r11)
+  0827A9E6C  396B0008             addi r11,r11,0x8
+  0827A9E70  4200FFE4             bdnz 0x827a9e54
+LAB_827a9e74:
+  0827A9E74  3D40821A             lis r10,-0x7de6
+  0827A9E78  C1BF0000             lfs f13,0x0(r31)
+  0827A9E7C  C19F0004             lfs f12,0x4(r31)
+  0827A9E80  397F0004             addi r11,r31,0x4
+  0827A9E84  2F070001             cmpwi cr6,r7,0x1
+  0827A9E88  C00A2378             lfs f0,0x2378(r10)
+  0827A9E8C  ED6C683C             fnmsubs f11,f12,f0,f13
+  0827A9E90  D17F0000             stfs f11,0x0(r31)
+  0827A9E94  40990040             ble cr6,0x827a9ed4
+  0827A9E98  3927FFFE             subi r9,r7,0x2
+  0827A9E9C  7D6A5B78             or r10,r11,r11
+  0827A9EA0  5529F87E             rlwinm r9,r9,0x1f,0x1,0x1f
+  0827A9EA4  39290001             addi r9,r9,0x1
+  0827A9EA8  7D2903A6             mtspr CTR,r9
+  0827A9EAC  3D20821A             lis r9,-0x7de6
+  0827A9EB0  C0092374             lfs f0,0x2374(r9)
+LAB_827a9eb4:
+  0827A9EB4  C1AAFFFC             lfs f13,-0x4(r10)
+  0827A9EB8  C18A0004             lfs f12,0x4(r10)
+  0827A9EBC  ED6D602A             fadds f11,f13,f12
+  0827A9EC0  C14A0000             lfs f10,0x0(r10)
+  0827A9EC4  ED2B503C             fnmsubs f9,f11,f0,f10
+  0827A9EC8  D12A0000             stfs f9,0x0(r10)
+  0827A9ECC  394A0008             addi r10,r10,0x8
+  0827A9ED0  4200FFE4             bdnz 0x827a9eb4
+LAB_827a9ed4:
+  0827A9ED4  578A103A             rlwinm r10,r28,0x2,0x0,0x1d
+  0827A9ED8  54E6103A             rlwinm r6,r7,0x2,0x0,0x1d
+  0827A9EDC  7D0AFA14             add r8,r10,r31
+  0827A9EE0  3D40821A             lis r10,-0x7de6
+  0827A9EE4  2F1C0002             cmpwi cr6,r28,0x2
+  0827A9EE8  7DA6FC2E             lfsx f13,r6,r31
+  0827A9EEC  C188FFFC             lfs f12,-0x4(r8)
+  0827A9EF0  C00A2370             lfs f0,0x2370(r10)
+  0827A9EF4  ED6D603C             fnmsubs f11,f13,f0,f12
+  0827A9EF8  D168FFFC             stfs f11,-0x4(r8)
+  0827A9EFC  40990040             ble cr6,0x827a9f3c
+  0827A9F00  393CFFFD             subi r9,r28,0x3
+  0827A9F04  395F0008             addi r10,r31,0x8
+  0827A9F08  5529F87E             rlwinm r9,r9,0x1f,0x1,0x1f
+  0827A9F0C  39290001             addi r9,r9,0x1
+  0827A9F10  7D2903A6             mtspr CTR,r9
+  0827A9F14  3D20821A             lis r9,-0x7de6
+  0827A9F18  C009236C             lfs f0,0x236c(r9)
+LAB_827a9f1c:
+  0827A9F1C  C1AAFFFC             lfs f13,-0x4(r10)
+  0827A9F20  C18A0004             lfs f12,0x4(r10)
+  0827A9F24  ED6D602A             fadds f11,f13,f12
+  0827A9F28  C14A0000             lfs f10,0x0(r10)
+  0827A9F2C  ED2B503A             fmadds f9,f11,f0,f10
+  0827A9F30  D12A0000             stfs f9,0x0(r10)
+  0827A9F34  394A0008             addi r10,r10,0x8
+  0827A9F38  4200FFE4             bdnz 0x827a9f1c
+LAB_827a9f3c:
+  0827A9F3C  3D40821A             lis r10,-0x7de6
+  0827A9F40  C1BF0000             lfs f13,0x0(r31)
+  0827A9F44  C18B0000             lfs f12,0x0(r11)
+  0827A9F48  2F070001             cmpwi cr6,r7,0x1
+  0827A9F4C  C00A2368             lfs f0,0x2368(r10)
+  0827A9F50  ED6C683A             fmadds f11,f12,f0,f13
+  0827A9F54  D17F0000             stfs f11,0x0(r31)
+  0827A9F58  4099003C             ble cr6,0x827a9f94
+  0827A9F5C  3947FFFE             subi r10,r7,0x2
+  0827A9F60  554AF87E             rlwinm r10,r10,0x1f,0x1,0x1f
+  0827A9F64  394A0001             addi r10,r10,0x1
+  0827A9F68  7D4903A6             mtspr CTR,r10
+  0827A9F6C  3D40821A             lis r10,-0x7de6
+  0827A9F70  C00A2364             lfs f0,0x2364(r10)
+LAB_827a9f74:
+  0827A9F74  C1ABFFFC             lfs f13,-0x4(r11)
+  0827A9F78  C18B0004             lfs f12,0x4(r11)
+  0827A9F7C  ED6D602A             fadds f11,f13,f12
+  0827A9F80  C14B0000             lfs f10,0x0(r11)
+  0827A9F84  ED2B503A             fmadds f9,f11,f0,f10
+  0827A9F88  D12B0000             stfs f9,0x0(r11)
+  0827A9F8C  396B0008             addi r11,r11,0x8
+  0827A9F90  4200FFE4             bdnz 0x827a9f74
+LAB_827a9f94:
+  0827A9F94  3D60821A             lis r11,-0x7de6
+  0827A9F98  C1A8FFFC             lfs f13,-0x4(r8)
+  0827A9F9C  7D86FC2E             lfsx f12,r6,r31
+  0827A9FA0  C00B2360             lfs f0,0x2360(r11)
+  0827A9FA4  ED6C683A             fmadds f11,f12,f0,f13
+  0827A9FA8  D168FFFC             stfs f11,-0x4(r8)
+  0827A9FAC  38210090             addi r1,r1,0x90
+  0827A9FB0  482E3070             b 0x82a8d020
 
 ; 0827A9FB8  XAnim2_CreatePyramidDescriptor  (xanim2/animwaveletdecoder.cpp:55)
   0827A9FB8  7D8802A6             mfspr r12,LR
   0827A9FBC  482E301D             bl 0x82a8cfd8
+  0827A9FC0  9421FF80             stwu r1,-0x80(r1)
+  0827A9FC4  3D60821A             lis r11,-0x7de6
+  0827A9FC8  3D408200             lis r10,-0x7e00
+  0827A9FCC  7C7E1B78             or r30,r3,r3
+  0827A9FD0  7C9F2378             or r31,r4,r4
+  0827A9FD4  2F030000             cmpwi cr6,r3,0x0
+  0827A9FD8  3BAB23B8             addi r29,r11,0x23b8
+  0827A9FDC  3B8A0BDC             addi r28,r10,0xbdc
+  0827A9FE0  41990020             bgt cr6,0x827aa000
+  0827A9FE4  3D60821A             lis r11,-0x7de6
+  0827A9FE8  7F86E378             or r6,r28,r28
+  0827A9FEC  38EB2414             addi r7,r11,0x2414
+  0827A9FF0  7FA3EB78             or r3,r29,r29
+  0827A9FF4  38A00000             li r5,0x0
+  0827A9FF8  38800038             li r4,0x38
+  0827A9FFC  4BFA710D             bl 0x82751108
+LAB_827aa000:
+  0827AA000  2B1F0000             cmplwi cr6,r31,0x0
+  0827AA004  409A0020             bne cr6,0x827aa024
+  0827AA008  3D608214             lis r11,-0x7dec
+  0827AA00C  7F86E378             or r6,r28,r28
+  0827AA010  38EBFEC8             subi r7,r11,0x138
+  0827AA014  7FA3EB78             or r3,r29,r29
+  0827AA018  38A00000             li r5,0x0
+  0827AA01C  38800039             li r4,0x39
+  0827AA020  4BFA70E9             bl 0x82751108
+LAB_827aa024:
+  0827AA024  39400000             li r10,0x0
+  0827AA028  93DF0084             stw r30,0x84(r31)
+  0827AA02C  7FCBF378             or r11,r30,r30
+  0827AA030  915F0080             stw r10,0x80(r31)
+  0827AA034  2F1E0002             cmpwi cr6,r30,0x2
+  0827AA038  915F0088             stw r10,0x88(r31)
+  0827AA03C  41980058             blt cr6,0x827aa094
+LAB_827aa040:
+  0827AA040  556A07FE             rlwinm r10,r11,0x0,0x1f,0x1f
+  0827AA044  2F0A0000             cmpwi cr6,r10,0x0
+  0827AA048  419A000C             beq cr6,0x827aa054
+  0827AA04C  396B0001             addi r11,r11,0x1
+  0827AA050  917F0084             stw r11,0x84(r31)
+LAB_827aa054:
+  0827AA054  817F0080             lwz r11,0x80(r31)
+  0827AA058  815F0084             lwz r10,0x84(r31)
+  0827AA05C  5569103A             rlwinm r9,r11,0x2,0x0,0x1d
+  0827AA060  7D4B0E70             srawi r11,r10,0x1
+  0827AA064  917F0084             stw r11,0x84(r31)
+  0827AA068  7D69F92E             stwx r11,r9,r31
+  0827AA06C  813F0088             lwz r9,0x88(r31)
+  0827AA070  815F0080             lwz r10,0x80(r31)
+  0827AA074  817F0084             lwz r11,0x84(r31)
+  0827AA078  7D665B78             or r6,r11,r11
+  0827AA07C  390A0001             addi r8,r10,0x1
+  0827AA080  7CE95A14             add r7,r9,r11
+  0827AA084  911F0080             stw r8,0x80(r31)
+  0827AA088  2F0B0002             cmpwi cr6,r11,0x2
+  0827AA08C  90FF0088             stw r7,0x88(r31)
+  0827AA090  4098FFB0             bge cr6,0x827aa040
+LAB_827aa094:
+  0827AA094  38210080             addi r1,r1,0x80
+  0827AA098  482E2F90             b 0x82a8d028
 
 ; 0827AA0A0  XAnim2_DecodeWaveletPyramid  (xanim2/animwaveletdecoder.cpp:75)
   0827AA0A0  7D8802A6             mfspr r12,LR

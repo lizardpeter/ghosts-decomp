@@ -3,6 +3,44 @@
 ; 082A91318  fwrite  (<external>/bt/278379/core/public/xbox/xdk/df-src/crt/fwrite.c:69)
   082A91318  7D8802A6             mfspr r12,LR
   082A9131C  4BFFBCB9             bl 0x82a8cfd4
+  082A91320  3BE1FF70             subi r31,r1,0x90
+  082A91324  9421FF70             stwu r1,-0x90(r1)
+  082A91328  7C7B1B78             or r27,r3,r3
+  082A9132C  7C9D2378             or r29,r4,r4
+  082A91330  7CBC2B78             or r28,r5,r5
+  082A91334  7CDE3378             or r30,r6,r6
+  082A91338  90DF00BC             stw r6,0xbc(r31)
+  082A9133C  2B040000             cmplwi cr6,r4,0x0
+  082A91340  419A0028             beq cr6,0x82a91368
+  082A91344  2B050000             cmplwi cr6,r5,0x0
+  082A91348  419A0020             beq cr6,0x82a91368
+  082A9134C  3166FFFF             subic r11,r6,0x1
+  082A91350  7D6B3111             subfe. r11,r11,r6
+  082A91354  40820020             bne 0x82a91374
+  082A91358  48002EC1             bl 0x82a94218
+  082A9135C  39600016             li r11,0x16
+  082A91360  91630000             stw r11,0x0(r3)
+  082A91364  48007C7D             bl 0x82a98fe0
+LAB_82a91368:
+  082A91368  38600000             li r3,0x0
+LAB_82a9136c:
+  082A9136C  383F0090             addi r1,r31,0x90
+  082A91370  4BFFBCB4             b 0x82a8d024
+LAB_82a91374:
+  082A91374  7FC3F378             or r3,r30,r30
+  082A91378  4BFFF1B9             bl 0x82a90530
+  082A9137C  7D084378             or r8,r8,r8
+  082A91380  7FC6F378             or r6,r30,r30
+  082A91384  7F85E378             or r5,r28,r28
+  082A91388  7FA4EB78             or r4,r29,r29
+  082A9138C  7F63DB78             or r3,r27,r27
+  082A91390  4BFFFD19             bl 0x82a910a8
+  082A91394  907F0050             stw r3,0x50(r31)
+  082A91398  7D084378             or r8,r8,r8
+  082A9139C  399F0090             addi r12,r31,0x90
+  082A913A0  4800002D             bl 0x82a913cc
+  082A913A4  807F0050             lwz r3,0x50(r31)
+  082A913A8  4BFFFFC4             b 0x82a9136c
 
 ; 082A910A8  _fwrite_nolock  (<external>/bt/278379/core/public/xbox/xdk/df-src/crt/fwrite.c:99)
   082A910A8  7D8802A6             mfspr r12,LR

@@ -2,11 +2,35 @@
 
 // 082BF2170  CreateAPOXHV  (<external>/xenon/xdknov12/core/private/xdk/xtl/xhv2/apoxhv.cpp:22)
 
-void CreateAPOXHV(void)
+undefined8 CreateAPOXHV(undefined8 param_1,undefined4 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int *piVar1;
+  int iVar2;
+  undefined8 uVar3;
+  
+  piVar1 = (int *)FUN_82c7e52c();
+  uVar3 = 0;
+  if (piVar1 == (int *)0x0) {
+    uVar3 = 0xffffffff80004003;
+  }
+  else {
+    iVar2 = XMemAlloc(0x854,0x608a2002);
+    if (iVar2 == 0) {
+      iVar2 = 0;
+    }
+    else {
+      iVar2 = CAPOXHV__CAPOXHV();
+    }
+    if (iVar2 == 0) {
+      uVar3 = 0xffffffff8007000e;
+    }
+    else {
+      *(undefined4 *)(iVar2 + 0x20) = param_2;
+      *piVar1 = iVar2;
+    }
+  }
+  return uVar3;
 }
 
 
@@ -220,11 +244,15 @@ undefined8 CXAPOBase__CalcOutputFrames(undefined8 param_1,undefined8 param_2)
 
 // 082BF1AE0  CAPOXHV::Process  (<external>/xenon/xdknov12/core/private/xdk/xtl/xhv2/apoxhv.cpp:247)
 
+/* WARNING: Control flow encountered bad instruction data */
+
 void CAPOXHV__Process(void)
 
 {
-                    /* WARNING: Subroutine does not return */
   FUN_82c7e500();
+  FUN_82c7e984();
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
 }
 
 

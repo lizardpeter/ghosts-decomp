@@ -3,6 +3,83 @@
 ; 082A72C68  bdProfiles::setPublicInfo  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdProfiles/bdProfiles.cpp:28)
   082A72C68  7D8802A6             mfspr r12,LR
   082A72C6C  4801A365             bl 0x82a8cfd0
+  082A72C70  3BE1FF60             subi r31,r1,0xa0
+  082A72C74  9421FF60             stwu r1,-0xa0(r1)
+  082A72C78  7C7C1B78             or r28,r3,r3
+  082A72C7C  907F00B4             stw r3,0xb4(r31)
+  082A72C80  7C9A2378             or r26,r4,r4
+  082A72C84  7CBE2B78             or r30,r5,r5
+  082A72C88  3BA00000             li r29,0x0
+  082A72C8C  93BF0054             stw r29,0x54(r31)
+  082A72C90  93A30000             stw r29,0x0(r3)
+  082A72C94  39600001             li r11,0x1
+  082A72C98  81450000             lwz r10,0x0(r5)
+  082A72C9C  7CA32B78             or r3,r5,r5
+  082A72CA0  917F0054             stw r11,0x54(r31)
+  082A72CA4  816A0008             lwz r11,0x8(r10)
+  082A72CA8  7D6903A6             mtspr CTR,r11
+  082A72CAC  4E800421             bctrl
+  082A72CB0  3B630041             addi r27,r3,0x41
+  082A72CB4  38600030             li r3,0x30
+  082A72CB8  4BFEF029             bl 0x82a61ce0
+  082A72CBC  907F0058             stw r3,0x58(r31)
+  082A72CC0  28030000             cmplwi r3,0x0
+  082A72CC4  41820014             beq 0x82a72cd8
+  082A72CC8  38A00001             li r5,0x1
+  082A72CCC  7F64DB78             or r4,r27,r27
+  082A72CD0  48009F61             bl 0x82a7cc30
+  082A72CD4  48000008             b 0x82a72cdc
+LAB_82a72cd8:
+  082A72CD8  7FA3EB78             or r3,r29,r29
+LAB_82a72cdc:
+  082A72CDC  907F0050             stw r3,0x50(r31)
+  082A72CE0  2B030000             cmplwi cr6,r3,0x0
+  082A72CE4  419A0024             beq cr6,0x82a72d08
+  082A72CE8  39630004             addi r11,r3,0x4
+LAB_82a72cec:
+  082A72CEC  7D2000A6             mfmsr r9
+  082A72CF0  7DA10164             mtmsrd r13,1
+  082A72CF4  7D405828             lwarx r10,0,r11
+  082A72CF8  394A0001             addi r10,r10,0x1
+  082A72CFC  7D40592D             stwcx. r10,0,r11
+  082A72D00  7D210164             mtmsrd r9,1
+  082A72D04  4082FFE8             bne 0x82a72cec
+LAB_82a72d08:
+  082A72D08  38A00003             li r5,0x3
+  082A72D0C  38800008             li r4,0x8
+  082A72D10  387F0050             addi r3,r31,0x50
+  082A72D14  4800453D             bl 0x82a77250
+  082A72D18  817E0000             lwz r11,0x0(r30)
+  082A72D1C  7FC3F378             or r3,r30,r30
+  082A72D20  809F0050             lwz r4,0x50(r31)
+  082A72D24  816B000C             lwz r11,0xc(r11)
+  082A72D28  7D6903A6             mtspr CTR,r11
+  082A72D2C  4E800421             bctrl
+  082A72D30  38BF0050             addi r5,r31,0x50
+  082A72D34  807A0000             lwz r3,0x0(r26)
+  082A72D38  7F84E378             or r4,r28,r28
+  082A72D3C  480056B5             bl 0x82a783f0
+  082A72D40  7C6A1B79             or. r10,r3,r3
+  082A72D44  41820038             beq 0x82a72d7c
+  082A72D48  3D008225             lis r8,-0x7ddb
+  082A72D4C  3D608224             lis r11,-0x7ddc
+  082A72D50  3CC08225             lis r6,-0x7ddb
+  082A72D54  3CA08225             lis r5,-0x7ddb
+  082A72D58  3C808224             lis r4,-0x7ddc
+  082A72D5C  38E887FC             subi r7,r8,0x7804
+  082A72D60  392B6318             addi r9,r11,0x6318
+  082A72D64  38C68798             subi r6,r6,0x7868
+  082A72D68  38A58788             subi r5,r5,0x7878
+  082A72D6C  38843090             addi r4,r4,0x3090
+  082A72D70  39000027             li r8,0x27
+  082A72D74  38600001             li r3,0x1
+  082A72D78  4800BAD9             bl 0x82a7e850
+LAB_82a72d7c:
+  082A72D7C  387F0050             addi r3,r31,0x50
+  082A72D80  48036B51             bl 0x82aa98d0
+  082A72D84  7F83E378             or r3,r28,r28
+  082A72D88  383F00A0             addi r1,r31,0xa0
+  082A72D8C  4801A294             b 0x82a8d020
 
 ; 082A72E28  bdProfiles::getPublicInfos  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdProfiles/bdProfiles.cpp:66)
   082A72E28  7D8802A6             mfspr r12,LR

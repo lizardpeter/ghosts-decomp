@@ -6,7 +6,6 @@ undefined * VertexDecl_GetName(uint param_1)
 
 {
   if (0x19 < param_1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82262158,0x7b,0,0xffffffff822621b0,param_1,0x1a);
   }
   return (&PTR_s_generic_82e06238)[param_1];
@@ -26,7 +25,6 @@ longlong VertexDecl_GetType(char *param_1)
   char *pcVar6;
   
   if (param_1 == (char *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82262158,0x83,0,0xffffffff82000c0c,0xffffffff822621ec);
   }
   lVar3 = 0;

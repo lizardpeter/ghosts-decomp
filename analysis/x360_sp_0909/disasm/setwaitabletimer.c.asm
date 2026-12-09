@@ -3,3 +3,40 @@
 ; 082AA6558  SetWaitableTimer  (<external>/xenon/xdknov12/core/private/flash/corelibs/xrtl/setwaitabletimer.c:25)
   082AA6558  7D8802A6             mfspr r12,LR
   082AA655C  4BFE6A75             bl 0x82a8cfd0
+  082AA6560  9421FF70             stwu r1,-0x90(r1)
+  082AA6564  7C7F1B78             or r31,r3,r3
+  082AA6568  7C9E2378             or r30,r4,r4
+  082AA656C  7CBD2B78             or r29,r5,r5
+  082AA6570  7CDC3378             or r28,r6,r6
+  082AA6574  7CFB3B78             or r27,r7,r7
+  082AA6578  7D1A4378             or r26,r8,r8
+  082AA657C  7DAD6B78             or r13,r13,r13
+  082AA6580  39400000             li r10,0x0
+  082AA6584  7FA9EB78             or r9,r29,r29
+  082AA6588  5748063E             rlwinm r8,r26,0x0,0x18,0x1f
+  082AA658C  7F67DB78             or r7,r27,r27
+  082AA6590  38C00001             li r6,0x1
+  082AA6594  7F85E378             or r5,r28,r28
+  082AA6598  7FC4F378             or r4,r30,r30
+  082AA659C  7FE3FB78             or r3,r31,r31
+  082AA65A0  4801CC2D             bl 0x82ac31cc
+  082AA65A4  2C030000             cmpwi r3,0x0
+  082AA65A8  40800014             bge 0x82aa65bc
+  082AA65AC  4BF5645D             bl 0x829fca08
+  082AA65B0  7DCE7378             or r14,r14,r14
+  082AA65B4  38600000             li r3,0x0
+  082AA65B8  48000028             b 0x82aa65e0
+LAB_82aa65bc:
+  082AA65BC  3D604000             lis r11,0x4000
+  082AA65C0  616B0025             ori r11,r11,0x25
+  082AA65C4  7F035800             cmpw cr6,r3,r11
+  082AA65C8  38600032             li r3,0x32
+  082AA65CC  419A0008             beq cr6,0x82aa65d4
+  082AA65D0  38600000             li r3,0x0
+LAB_82aa65d4:
+  082AA65D4  4BF5670D             bl 0x829fcce0
+  082AA65D8  7DCE7378             or r14,r14,r14
+  082AA65DC  38600001             li r3,0x1
+LAB_82aa65e0:
+  082AA65E0  38210090             addi r1,r1,0x90
+  082AA65E4  4BFE6A3C             b 0x82a8d020

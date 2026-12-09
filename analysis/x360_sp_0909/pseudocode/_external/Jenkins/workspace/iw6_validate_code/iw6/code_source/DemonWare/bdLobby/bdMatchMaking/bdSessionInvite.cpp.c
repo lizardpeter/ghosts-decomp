@@ -2,11 +2,18 @@
 
 // 082A7C808  bdSessionInvite::bdSessionInvite  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdMatchMaking/bdSessionInvite.cpp:16)
 
-void bdSessionInvite__bdSessionInvite(void)
+undefined4 * bdSessionInvite__bdSessionInvite(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined4 *puVar1;
+  
+  puVar1 = (undefined4 *)FUN_82a8cfdc();
+  bdTaskResult___bdTaskResult();
+  *(undefined8 *)(puVar1 + 2) = 0;
+  *puVar1 = &PTR_bdSessionInvite___scalar_deleting_destructor__8224ba20;
+  bdSessionID__bdSessionID(puVar1 + 0x14);
+  puVar1[0x117] = 0;
+  return puVar1;
 }
 
 
@@ -27,11 +34,51 @@ void bdSessionInvite___bdSessionInvite(undefined4 *param_1)
 
 // 082A7C8D0  bdSessionInvite::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdMatchMaking/bdSessionInvite.cpp:24)
 
-void bdSessionInvite__deserialize(void)
+longlong bdSessionInvite__deserialize(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  bool bVar1;
+  int iVar2;
+  char cVar3;
+  undefined4 *puVar4;
+  longlong lVar5;
+  undefined1 local_30 [48];
+  
+  iVar2 = FUN_82a8cfdc();
+  puVar4 = (undefined4 *)param_2;
+  cVar3 = bdByteBuffer__readUInt64(*puVar4,iVar2 + 8);
+  if (cVar3 == '\0') {
+LAB_82a7c928:
+    bVar1 = false;
+  }
+  else {
+    cVar3 = bdByteBuffer__readString(*puVar4,iVar2 + 0x10,0x40);
+    bVar1 = true;
+    if (cVar3 == '\0') goto LAB_82a7c928;
+  }
+  if (bVar1) {
+    cVar3 = bdByteBuffer__readBlob(*puVar4,iVar2 + 0x54,local_30);
+    bVar1 = true;
+    if (cVar3 == '\0') goto LAB_82a7c958;
+  }
+  else {
+LAB_82a7c958:
+    bVar1 = false;
+  }
+  *(undefined4 *)(iVar2 + 0x45c) = 0x400;
+  if (bVar1) {
+    cVar3 = bdByteBuffer__readBlob(*puVar4,iVar2 + 0x5c,iVar2 + 0x45c);
+    lVar5 = 1;
+    if (cVar3 != '\0') goto LAB_82a7c98c;
+  }
+  lVar5 = 0;
+LAB_82a7c98c:
+  if (lVar5 == 0) {
+    bdLogMessage(2,0xffffffff822430fc,0xffffffff8224baa8,0xffffffff8224bad8,0xffffffff8224bab8,0x27,
+                 0xffffffff82243efc);
+  }
+  bdReference<bdRemoteTask>___bdReference<bdRemoteTask>(param_2);
+  return lVar5;
 }
 
 

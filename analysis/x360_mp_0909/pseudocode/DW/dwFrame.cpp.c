@@ -15,7 +15,60 @@ void DW_SetDisableLogonRetry(undefined1 param_1)
 void DW_Frame(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined8 uVar1;
+  int iVar2;
+  uint uVar3;
+  uint uVar4;
+  
+  uVar1 = FUN_82c7e52c();
+  iVar2 = Live_IsOfflineTool();
+  if (iVar2 == 0) {
+    uVar3 = dwGetLogOnStatus(uVar1);
+    if (uVar3 == 0) {
+      if (((DAT_84a5bcd4 == 0) ||
+          ((*(int *)(DAT_84a5bcd4 + 0x10) != 3 && (*(int *)(DAT_84a5bcd4 + 0x10) != (int)uVar1 + 1))
+          )) && (DAT_8496515c == '\0')) {
+        dwLogOnStart(uVar1);
+      }
+    }
+    else if (uVar3 == 1) {
+      dwLogOnComplete(uVar1);
+    }
+    else if (uVar3 < 3) {
+      dwLobbyPump(uVar1);
+      Live_HistoryPump(uVar1);
+    }
+    uVar4 = dwGetLogOnStatus(uVar1);
+    if (uVar4 != uVar3) {
+      if (uVar4 == 0) {
+        if (uVar3 == 1) {
+          Com_PrintWarning(0x19,0xffffffff8222e614);
+        }
+        else if (uVar3 == 2) {
+          Com_Printf(0x19,0xffffffff8222e638);
+        }
+      }
+      else if (uVar4 == 2) {
+        if ((DAT_84a5bcd0 == 0) || (*(char *)(DAT_84a5bcd0 + 0x10) == '\0')) {
+          dwResetLogonAttempts(uVar1);
+        }
+        else {
+          iVar2 = dwGetLobbyService(uVar1);
+          if (iVar2 != 0) {
+            bdLobbyService__disconnect();
+            dwSetLogonStatus(uVar1,0);
+          }
+        }
+      }
+    }
+    iVar2 = Sys_Milliseconds();
+    if (DAT_84a5bccc != 0) {
+      if (*(int *)(DAT_84a5bccc + 0x10) * 1000 <= iVar2 - DAT_84965160) {
+        DAT_84965160 = iVar2;
+        DW_PrintOneLineMemStats();
+      }
+    }
+  }
+  return;
 }
 

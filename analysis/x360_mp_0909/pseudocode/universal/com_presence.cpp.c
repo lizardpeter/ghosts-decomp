@@ -32,7 +32,7 @@ ulonglong Live_GetFirstMapForSource(int param_1)
   piVar3 = &DAT_821f8748;
   do {
     if (*piVar3 == param_1) {
-      return (ulonglong)*(uint *)(&UNK_821f8740 + iVar1 * 0xc);
+      return ZEXT48((&PTR_s_mp_chasm_821f8740)[iVar1 * 3]);
     }
     uVar2 = uVar2 + 0xc;
     iVar1 = iVar1 + 1;
@@ -44,11 +44,26 @@ ulonglong Live_GetFirstMapForSource(int param_1)
 
 // 082907AA8  Live_GetMapIndex  (universal/com_presence.cpp:211)
 
-void Live_GetMapIndex(void)
+int Live_GetMapIndex(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined8 uVar1;
+  int iVar2;
+  undefined **ppuVar3;
+  int iVar4;
+  
+  uVar1 = FUN_82c7e52c();
+  ppuVar3 = &PTR_s_mp_chasm_821f8740;
+  iVar4 = 0;
+  do {
+    iVar2 = I_stricmp(uVar1,*ppuVar3);
+    if (iVar2 == 0) {
+      return iVar4;
+    }
+    iVar4 = iVar4 + 1;
+    ppuVar3 = &PTR_s_mp_chasm_821f8740 + iVar4 * 3;
+  } while (**ppuVar3 != '\0');
+  return -1;
 }
 
 
@@ -59,7 +74,6 @@ undefined4 Live_GetMapSource(int param_1)
 {
   if ((-1 < param_1) && (*(char *)(DAT_8449d39c + 0x10) == '\0')) {
     if (0xf < param_1) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff821f8ab0,0xff,0,0xffffffff82085cb8,0xffffffff821f8b08,param_1);
     }
     return (&DAT_821f8748)[param_1 * 3];

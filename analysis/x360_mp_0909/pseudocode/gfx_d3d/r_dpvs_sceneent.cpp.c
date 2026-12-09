@@ -7,22 +7,24 @@ void R_AddCellSceneEntSurfacesInFrustumCmd(void)
 {
   byte bVar1;
   byte bVar2;
-  int iVar3;
-  int iVar4;
-  uint uVar5;
-  int iVar6;
+  ushort uVar3;
+  uint uVar4;
+  int iVar5;
+  uint uVar6;
   int iVar7;
-  int *piVar8;
+  int iVar8;
   int iVar9;
-  int iVar10;
-  float *pfVar11;
-  float *pfVar12;
-  uint uVar13;
-  uint *puVar14;
-  int iVar15;
-  ulonglong uVar16;
+  int *piVar10;
+  int iVar11;
+  int iVar12;
+  float *pfVar13;
+  float *pfVar14;
+  uint uVar15;
+  uint *puVar16;
   int iVar17;
-  double dVar18;
+  ulonglong uVar18;
+  int iVar19;
+  double dVar20;
   undefined *local_b0;
   int local_ac;
   ushort local_a8;
@@ -34,114 +36,113 @@ void R_AddCellSceneEntSurfacesInFrustumCmd(void)
   undefined4 *local_94;
   undefined4 local_90;
   
-  piVar8 = (int *)FUN_82c7e4fc();
-  iVar7 = DAT_84d0e068;
-  iVar6 = DAT_84d0e064;
-  iVar10 = DAT_84aefcf4;
-  uVar5 = DAT_84aed40c >> 5;
-  puVar14 = (uint *)(DAT_84aefcf4 + 0x38);
+  piVar10 = (int *)FUN_82c7e4fc();
+  uVar15 = DAT_84d0e044;
+  iVar12 = DAT_84aefcf4;
+  uVar6 = DAT_84aed40c >> 5;
+  puVar16 = (uint *)(DAT_84aefcf4 + 0x38);
   if (DAT_84aed404 <= DAT_84d0e044) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82244ce0,0x8f,0,0xffffffff82244218,DAT_84d0e044);
   }
-  uVar13 = piVar8[1];
-  local_ac = *piVar8;
-  bVar1 = *(byte *)(piVar8 + 2);
-  bVar2 = *(byte *)((int)piVar8 + 9);
-  iVar3 = (&DAT_84d0e06c)[DAT_84d0e044];
-  if (*puVar14 <= uVar13) {
-                    /* WARNING: Subroutine does not return */
-    MyAssertHandler(0xffffffff82244ce0,0x9b,0,0xffffffff82244c98,uVar13);
+  iVar8 = DAT_84d0e068;
+  iVar7 = DAT_84d0e064;
+  uVar4 = piVar10[1];
+  uVar3 = *(ushort *)((int)piVar10 + 10);
+  iVar17 = *piVar10;
+  bVar1 = *(byte *)(piVar10 + 2);
+  bVar2 = *(byte *)((int)piVar10 + 9);
+  iVar5 = (&DAT_84d0e06c)[uVar15];
+  if (*puVar16 <= uVar4) {
+    MyAssertHandler(0xffffffff82244ce0,0x9b,0,0xffffffff82244c98,uVar4);
   }
   local_a8 = (ushort)bVar1;
-  local_a6 = (undefined2)uVar13;
-  uVar16 = (longlong)(int)uVar5 * (longlong)(int)DAT_84d0e044;
-  iVar4 = (&DAT_84d0e048)[*(ushort *)((int)piVar8 + 10)];
-  local_a4 = iVar4;
-  if (0xff < (uVar16 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
-    MyAssertHandler(0xffffffff82244ce0,0xa4,0,0xffffffff822439f0,uVar16,0x100);
+  local_a6 = (undefined2)uVar4;
+  uVar18 = (longlong)(int)uVar6 * (longlong)(int)uVar15;
+  local_a4 = (&DAT_84d0e048)[uVar3];
+  local_ac = iVar17;
+  if (0xff < (uVar18 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff82244ce0,0xa4,0,0xffffffff822439f0,uVar18,0x100);
   }
-  uVar16 = ((ulonglong)uVar13 & 0xffffff) * 0x100 + uVar16;
+  iVar9 = local_a4;
+  uVar18 = ((ulonglong)uVar4 & 0xffffff) * 0x100 + uVar18;
   local_98 = 0;
   local_90 = 0;
-  local_94 = (undefined4 *)((int)((uVar16 & 0xffffffff) << 2) + *(int *)(DAT_84aefcf4 + 0x44));
-  if (uVar5 != 0) {
+  local_94 = (undefined4 *)((int)((uVar18 & 0xffffffff) << 2) + *(int *)(iVar12 + 0x44));
+  if (uVar6 != 0) {
     local_90 = *local_94;
   }
-  local_9c = uVar5;
+  local_9c = uVar6;
   if (bVar1 < bVar2) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82244ce0,0xbb,0,0xffffffff82000c0c,0xffffffff82244c78);
   }
-  iVar17 = (uint)bVar1 - (uint)bVar2;
-  iVar15 = (uint)bVar2 * 0x10 + local_ac;
-  dVar18 = 0.0;
+  iVar19 = (uint)bVar1 - (uint)bVar2;
+  iVar17 = (uint)bVar2 * 0x10 + iVar17;
+  dVar20 = 0.0;
 LAB_82a6e044:
   do {
     do {
-      iVar9 = SpuBitArrayIterator__Advance(&local_a0);
-      if (iVar9 == 0) {
+      iVar11 = SpuBitArrayIterator__Advance(&local_a0);
+      if (iVar11 == 0) {
         local_98 = 0;
         local_90 = 0;
         local_94 = (undefined4 *)
-                   ((int)((((ulonglong)*puVar14 & 0xffffff) * 0x100 + uVar16 & 0xffffffff) << 2) +
-                   *(int *)(iVar10 + 0x44));
-        local_9c = uVar5;
-        if (uVar5 != 0) {
+                   ((int)((((ulonglong)*puVar16 & 0xffffff) * 0x100 + uVar18 & 0xffffffff) << 2) +
+                   *(int *)(iVar12 + 0x44));
+        local_9c = uVar6;
+        if (uVar6 != 0) {
           local_90 = *local_94;
         }
 LAB_82a6e188:
         do {
           do {
-            iVar10 = SpuBitArrayIterator__Advance(&local_a0);
-            if (iVar10 == 0) {
+            iVar12 = SpuBitArrayIterator__Advance(&local_a0);
+            if (iVar12 == 0) {
               return;
             }
-          } while (*(char *)(local_a0 + iVar4) != '\0');
-          iVar10 = 0;
-          pfVar11 = *(float **)(local_a0 * 4 + iVar3);
-          if (0 < iVar17) {
-            pfVar12 = (float *)(iVar15 + 4);
+          } while (*(char *)(local_a0 + iVar9) != '\0');
+          iVar12 = 0;
+          pfVar13 = *(float **)(local_a0 * 4 + iVar5);
+          if (0 < iVar19) {
+            pfVar14 = (float *)(iVar17 + 4);
             do {
-              if ((double)(*pfVar12 * pfVar11[1] +
-                           pfVar12[1] * pfVar11[2] +
-                           pfVar12[-1] * *pfVar11 +
-                           ABS(*pfVar12) * pfVar11[4] +
-                           ABS(pfVar12[-1]) * pfVar11[3] + ABS(pfVar12[1]) * pfVar11[5] + pfVar12[2]
-                          ) <= dVar18) goto LAB_82a6e188;
-              iVar10 = iVar10 + 1;
-              pfVar12 = pfVar12 + 4;
-            } while (iVar10 < iVar17);
+              if ((double)(*pfVar14 * pfVar13[1] +
+                           pfVar14[1] * pfVar13[2] +
+                           pfVar14[-1] * *pfVar13 +
+                           ABS(*pfVar14) * pfVar13[4] +
+                           ABS(pfVar14[-1]) * pfVar13[3] + ABS(pfVar14[1]) * pfVar13[5] + pfVar14[2]
+                          ) <= dVar20) goto LAB_82a6e188;
+              iVar12 = iVar12 + 1;
+              pfVar14 = pfVar14 + 4;
+            } while (iVar12 < iVar19);
           }
           *(undefined1 *)(local_a0 + local_a4) = 1;
         } while( true );
       }
-    } while (*(char *)(local_a0 + iVar4) != '\0');
-    uVar13 = (uint)*(ushort *)(local_a0 * 2 + iVar7);
-    if (uVar13 == 0xffff) {
-      uVar13 = (uint)*(ushort *)(local_a0 * 2 + iVar6);
-      if (uVar13 != 0xffff) {
-        iVar9 = 0;
-        if (0 < iVar17) {
-          pfVar11 = (float *)(iVar15 + 8);
+    } while (*(char *)(local_a0 + iVar9) != '\0');
+    uVar15 = (uint)*(ushort *)(local_a0 * 2 + iVar8);
+    if (uVar15 == 0xffff) {
+      uVar15 = (uint)*(ushort *)(local_a0 * 2 + iVar7);
+      if (uVar15 != 0xffff) {
+        iVar11 = 0;
+        if (0 < iVar19) {
+          pfVar13 = (float *)(iVar17 + 8);
           do {
-            if ((double)(*pfVar11 * (float)(&DAT_84cf1654)[uVar13 * 0x13] +
-                         pfVar11[-2] * (float)(&DAT_84cf164c)[uVar13 * 0x13] +
-                         pfVar11[-1] * (float)(&DAT_84cf1650)[uVar13 * 0x13] +
-                         *(float *)(local_a0 * 4 + iVar3) + pfVar11[1]) <= dVar18)
+            if ((double)(*pfVar13 * (float)(&DAT_84cf1654)[uVar15 * 0x13] +
+                         pfVar13[-2] * (float)(&DAT_84cf164c)[uVar15 * 0x13] +
+                         pfVar13[-1] * (float)(&DAT_84cf1650)[uVar15 * 0x13] +
+                         *(float *)(local_a0 * 4 + iVar5) + pfVar13[1]) <= dVar20)
             goto LAB_82a6e044;
-            iVar9 = iVar9 + 1;
-            pfVar11 = pfVar11 + 4;
-          } while (iVar9 < iVar17);
+            iVar11 = iVar11 + 1;
+            pfVar13 = pfVar13 + 4;
+          } while (iVar11 < iVar19);
         }
         *(undefined1 *)(local_a0 + local_a4) = 1;
       }
       goto LAB_82a6e044;
     }
-    if ((&DAT_84ce0680)[uVar13 * 0x20] != 0) {
-      local_b0 = &DAT_84ce0610 + uVar13 * 0x80;
-      if ((uint)(&DAT_84ce0638)[uVar13 * 0x20] < 2) {
+    if ((&DAT_84ce0680)[uVar15 * 0x20] != 0) {
+      local_b0 = &DAT_84ce0610 + uVar15 * 0x80;
+      if ((uint)(&DAT_84ce0638)[uVar15 * 0x20] < 2) {
         R_AddWorkerCmd(4,&local_b0);
       }
       else {

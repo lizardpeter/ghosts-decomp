@@ -13,6 +13,37 @@ void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)
 }
 
 
+// 0826A8700  Path_IsNegotiationLink  (game/pathnode_load_obj.cpp:200)
+
+undefined8 Path_IsNegotiationLink(ushort *param_1,ushort *param_2)
+
+{
+  if ((((1 << (*param_1 & 0x3f) & 0x68020000U) != 0) &&
+      ((1 << (*param_2 & 0x3f) & 0x70040000U) != 0)) && (param_1[7] == param_2[4])) {
+    return 1;
+  }
+  return 0;
+}
+
+
+// 0826A8750  Path_ExposureSizeNodes  (game/pathnode_load_obj.cpp:213)
+
+longlong Path_ExposureSizeNodes(void)
+
+{
+  return ((ulonglong)DAT_8391d8f4 & 0x7ffffff) * 0x20 + (ulonglong)DAT_8391d8f4;
+}
+
+
+// 0826A8768  Path_ExposureSizeSky  (game/pathnode_load_obj.cpp:219)
+
+ulonglong Path_ExposureSizeSky(void)
+
+{
+  return ((ulonglong)DAT_8391d8f4 + 7 & 0xffffffff) >> 3;
+}
+
+
 // 0826A8780  Path_ExposureSizeBuffer  (game/pathnode_load_obj.cpp:225)
 
 longlong Path_ExposureSizeBuffer(void)

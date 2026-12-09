@@ -2,11 +2,45 @@
 
 // 08254B270  CL_AllocSkelMemory  (client_mp/cl_pose_mp.cpp:27)
 
-void CL_AllocSkelMemory(void)
+ulonglong CL_AllocSkelMemory(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  ulonglong uVar1;
+  ulonglong uVar2;
+  ulonglong uVar3;
+  undefined8 in_MSR;
+  char in_RESERVE;
+  byte in_cr0;
+  
+  uVar1 = FUN_82c7e524();
+  if ((uVar1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82073880,0x1f,0,0xffffffff82000c0c,0xffffffff8200cfdc);
+  }
+  uVar1 = uVar1 + 0xf & 0xfffffff0;
+  if (0x3fff0 < uVar1) {
+    MyAssertHandler(0xffffffff82073880,0x22,0,0xffffffff82000c0c,0xffffffff82073848);
+  }
+  if (DAT_83080ec8 == 0) {
+    MyAssertHandler(0xffffffff82073880,0x24,0,0xffffffff82000c0c,0xffffffff8207382c);
+  }
+  do {
+    uVar2 = (ulonglong)DAT_83040ec4;
+    if (in_RESERVE != '\0') {
+      DAT_83040ec4 = storeWordConditionalIndexed(uVar1 + uVar2,0,0xffffffff83040ec4);
+      in_cr0 = 2;
+    }
+  } while (!(bool)(in_cr0 >> 1 & 1));
+  uVar3 = DAT_83080ec8 + uVar2;
+  if ((uVar2 + uVar1 & 0xffffffff) < 0x3fff1) {
+    if ((uVar3 & 0xffffffff) == 0) {
+      MyAssertHandler(0xffffffff82073880,0x2f,0,0xffffffff82000c0c,0xffffffff82009c2c,
+                      0xffffffff83040ec4,in_MSR);
+    }
+  }
+  else {
+    uVar3 = 0;
+  }
+  return uVar3;
 }
 
 
@@ -16,7 +50,6 @@ undefined4 CL_GetSkelTimeStamp(void)
 
 {
   if (DAT_83040eb8 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82073880,0x38,0,0xffffffff82000c0c,0xffffffff820738d4);
   }
   return DAT_83040ec0;
@@ -25,11 +58,51 @@ undefined4 CL_GetSkelTimeStamp(void)
 
 // 08254B400  CL_DObjCreateSkelForBones  (client_mp/cl_pose_mp.cpp:69)
 
-void CL_DObjCreateSkelForBones(void)
+undefined8 CL_DObjCreateSkelForBones(undefined8 param_1,undefined8 param_2,int *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  undefined4 uVar1;
+  ulonglong uVar2;
+  int iVar5;
+  undefined8 uVar3;
+  ulonglong uVar4;
+  
+  uVar2 = FUN_82c7e520();
+  if ((uVar2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82073880,0x4a,0,0xffffffff82000c0c,0xffffffff82002e30);
+  }
+  iVar5 = DObjNumBones(uVar2);
+  if (iVar5 < 1) {
+    MyAssertHandler(0xffffffff82073880,0x4b,0,0xffffffff82000c0c,0xffffffff82068e44);
+  }
+  if (DAT_83040eb8 == 0) {
+    MyAssertHandler(0xffffffff82073880,0x38,0,0xffffffff82000c0c,0xffffffff820738d4);
+  }
+  uVar1 = DAT_83040ec0;
+  iVar5 = DObjSkelExists(uVar2,DAT_83040ec0);
+  if (iVar5 == 0) {
+    DObjGetAllocSkelSize(uVar2);
+    uVar4 = CL_AllocSkelMemory();
+    if ((uVar4 & 0xffffffff) == 0) {
+      *param_3 = 0;
+      Sys_Error(0xffffffff82068df8,uVar4);
+      uVar3 = 1;
+    }
+    else {
+      *param_3 = (int)uVar4;
+      DObjCreateSkel(uVar2,uVar4,uVar1);
+      uVar3 = 0;
+    }
+  }
+  else {
+    iVar5 = I_dmaGetDObjSkel();
+    *param_3 = iVar5;
+    if (iVar5 == 0) {
+      MyAssertHandler(0xffffffff82073880,0x52,0,0xffffffff82000c0c,0xffffffff820738ec);
+    }
+    uVar3 = DObjSkelAreBonesUpToDate(uVar2,param_2);
+  }
+  return uVar3;
 }
 
 

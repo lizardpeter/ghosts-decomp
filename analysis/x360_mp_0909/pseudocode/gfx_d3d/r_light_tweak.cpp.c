@@ -26,37 +26,39 @@ void R_GetVec3FromByteArray(int param_1,int param_2)
 
 // 082A8DA18  R_SetSunLightFromDvars  (gfx_d3d/r_light_tweak.cpp:35)
 
-void R_SetSunLightFromDvars(char *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void R_SetSunLightFromDvars(char *param_1)
 
 {
-  byte bVar1;
-  int iVar2;
-  float *pfVar3;
-  int iVar4;
-  longlong lVar5;
+  byte *pbVar1;
+  char *pcVar2;
+  int iVar3;
+  float *pfVar4;
+  int iVar5;
+  longlong lVar6;
   undefined4 local_38;
   undefined4 local_34;
   undefined4 local_30;
   float fStack_2c;
   undefined1 local_28 [16];
   
+  pcVar2 = param_1;
   if (*param_1 != '\x01') {
-                    /* WARNING: Subroutine does not return */
-    MyAssertHandler(0xffffffff82252478,0x26,0,0xffffffff82000c0c,0xffffffff82244614);
+    pcVar2 = (char *)MyAssertHandler(0xffffffff82252478,0x26,0,0xffffffff82000c0c,0xffffffff82244614
+                                    );
   }
-  pfVar3 = &fStack_2c;
-  iVar4 = 0;
-  lVar5 = 3;
-  iVar2 = DAT_84af893c + 0x10;
+  pfVar4 = &fStack_2c;
+  iVar5 = 0;
+  lVar6 = 3;
+  iVar3 = DAT_84af893c + 0x10;
   do {
-    bVar1 = *(byte *)(iVar4 + iVar2);
-    iVar4 = iVar4 + 1;
-    pfVar3 = pfVar3 + 1;
-    *pfVar3 = (float)bVar1;
-    lVar5 = lVar5 + -1;
-  } while (lVar5 != 0);
+    pbVar1 = (byte *)(iVar5 + iVar3);
+    iVar5 = iVar5 + 1;
+    pfVar4 = pfVar4 + 1;
+    *pfVar4 = (float)*pbVar1;
+    lVar6 = lVar6 + -1;
+  } while (lVar6 != 0);
   R_GetSunColorFromLightAndColor
-            ((double)*(float *)(DAT_84af8940 + 0x10),param_1,local_28,param_1 + 4,param_4,bVar1);
+            ((double)*(float *)(DAT_84af8940 + 0x10),pcVar2,local_28,param_1 + 4);
   local_34 = *(undefined4 *)(DAT_84af8934 + 0x10);
   local_38 = *(undefined4 *)(DAT_84af8938 + 0x10);
   local_30 = 0;
@@ -67,38 +69,39 @@ void R_SetSunLightFromDvars(char *param_1,undefined8 param_2,undefined8 param_3,
 
 // 082A8DB08  R_ResetSunLightFromDvars  (gfx_d3d/r_light_tweak.cpp:47)
 
-void R_ResetSunLightFromDvars
-               (char *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void R_ResetSunLightFromDvars(char *param_1)
 
 {
-  byte bVar1;
-  int iVar2;
-  float *pfVar3;
-  int iVar4;
-  longlong lVar5;
+  byte *pbVar1;
+  char *pcVar2;
+  int iVar3;
+  float *pfVar4;
+  int iVar5;
+  longlong lVar6;
   undefined4 local_38;
   undefined4 local_34;
   undefined4 local_30;
   float fStack_2c;
   undefined1 local_28 [16];
   
+  pcVar2 = param_1;
   if (*param_1 != '\x01') {
-                    /* WARNING: Subroutine does not return */
-    MyAssertHandler(0xffffffff82252478,0x32,0,0xffffffff82000c0c,0xffffffff82244614);
+    pcVar2 = (char *)MyAssertHandler(0xffffffff82252478,0x32,0,0xffffffff82000c0c,0xffffffff82244614
+                                    );
   }
-  pfVar3 = &fStack_2c;
-  iVar4 = 0;
-  lVar5 = 3;
-  iVar2 = DAT_84af893c + 0x30;
+  pfVar4 = &fStack_2c;
+  iVar5 = 0;
+  lVar6 = 3;
+  iVar3 = DAT_84af893c + 0x30;
   do {
-    bVar1 = *(byte *)(iVar4 + iVar2);
-    iVar4 = iVar4 + 1;
-    pfVar3 = pfVar3 + 1;
-    *pfVar3 = (float)bVar1;
-    lVar5 = lVar5 + -1;
-  } while (lVar5 != 0);
+    pbVar1 = (byte *)(iVar5 + iVar3);
+    iVar5 = iVar5 + 1;
+    pfVar4 = pfVar4 + 1;
+    *pfVar4 = (float)*pbVar1;
+    lVar6 = lVar6 + -1;
+  } while (lVar6 != 0);
   R_GetSunColorFromLightAndColor
-            ((double)*(float *)(DAT_84af8940 + 0x30),param_1,local_28,param_1 + 4,param_4,bVar1);
+            ((double)*(float *)(DAT_84af8940 + 0x30),pcVar2,local_28,param_1 + 4);
   local_34 = *(undefined4 *)(DAT_84af8934 + 0x30);
   local_38 = *(undefined4 *)(DAT_84af8938 + 0x30);
   local_30 = 0;
@@ -109,11 +112,35 @@ void R_ResetSunLightFromDvars
 
 // 082A8D600  R_LightTweaksModified  (gfx_d3d/r_light_tweak.cpp:59)
 
-void R_LightTweaksModified(void)
+byte R_LightTweaksModified(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  byte bVar1;
+  byte bVar2;
+  byte bVar3;
+  byte bVar4;
+  
   FUN_82c7e52c();
+  if (DAT_84af8944 == 0) {
+    MyAssertHandler(0xffffffff82252478,0x3e,0,0xffffffff82000c0c,0xffffffff82252464);
+  }
+  if (DAT_84af8940 == 0) {
+    MyAssertHandler(0xffffffff82252478,0x3f,0,0xffffffff82000c0c,0xffffffff8225244c);
+  }
+  if (DAT_84af893c == 0) {
+    MyAssertHandler(0xffffffff82252478,0x40,0,0xffffffff82000c0c,0xffffffff82252434);
+  }
+  if (DAT_84af8938 == 0) {
+    MyAssertHandler(0xffffffff82252478,0x41,0,0xffffffff82000c0c,0xffffffff8225241c);
+  }
+  if (DAT_84af8934 == 0) {
+    MyAssertHandler(0xffffffff82252478,0x42,0,0xffffffff82000c0c,0xffffffff82252404);
+  }
+  bVar1 = R_CheckDvarModified(DAT_84af8940);
+  bVar2 = R_CheckDvarModified(DAT_84af893c);
+  bVar3 = R_CheckDvarModified(DAT_84af8938);
+  bVar4 = R_CheckDvarModified(DAT_84af8934);
+  return bVar4 | bVar3 | bVar2 | bVar1;
 }
 
 
@@ -151,7 +178,6 @@ void R_UpdateLightTweaks(undefined8 param_1,ulonglong param_2)
   if (uVar4 != (param_2 & 0xffffffff)) {
     if (uVar4 != 0) {
       if (*(char *)((int)(uVar4 * 0x4c) + (int)lVar2) != '\x01') {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff82252478,0x61,0,0xffffffff82000c0c,0xffffffff82244614);
       }
       Dvar_Reset(DAT_84af8940,0);
@@ -163,7 +189,6 @@ void R_UpdateLightTweaks(undefined8 param_1,ulonglong param_2)
     if ((param_2 & 0xffffffff) != 0) {
       lVar5 = param_2 * 0x4c + lVar2;
       if (*(char *)((int)(param_2 * 0x4c) + (int)lVar2) != '\x01') {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff82252478,0x6f,0,0xffffffff82000c0c,0xffffffff82244614);
       }
       Dvar_SetBool(DAT_84af8944,0);

@@ -2,21 +2,109 @@
 
 // 08262F5D0  Phys_GetSurfaceFlagsFromBrush  (physics/phys_world_collision.cpp:66)
 
-void Phys_GetSurfaceFlagsFromBrush(void)
+undefined4 Phys_GetSurfaceFlagsFromBrush(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  undefined4 uVar1;
+  ushort *puVar2;
+  
+  puVar2 = (ushort *)FUN_82a8cfd8();
+  if (puVar2 == (ushort *)0x0) {
+    MyAssertHandler(0xffffffff8209b110,0x49,0,0xffffffff82000bdc,0xffffffff82097058);
+  }
+  if ((ulonglong)*puVar2 + 6 <= (param_2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff8209b110,0x4a,0,0xffffffff8209b0c8,param_2);
+  }
+  if ((int)(uint)param_2 < 6) {
+    if (5 < (param_2 & 0xffffffff)) {
+      MyAssertHandler(0xffffffff82096698,0xa1,0,0xffffffff820966f0,param_2,6);
+      MyAssertHandler(0xffffffff82096698,0xa8,0,0xffffffff820966f0,param_2,6);
+    }
+    uVar1 = *(undefined4 *)
+             ((short)puVar2[(((uint)param_2 & 1) + 2) * 3 + (int)((param_2 & 0xffffffff) >> 1)] *
+              0xc + DAT_83b58294 + 4);
+  }
+  else {
+    uVar1 = *(undefined4 *)
+             ((uint)*(ushort *)(*(int *)(puVar2 + 2) + (int)((param_2 & 0xffffffff) << 3) + -0x2c) *
+              0xc + DAT_83b58294 + 4);
+  }
+  return uVar1;
 }
 
 
 // 08262F720  Phys_TestGeomInBrush  (physics/phys_world_collision.cpp:94)
 
-void Phys_TestGeomInBrush(void)
+void Phys_TestGeomInBrush(undefined8 param_1,int *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  ulonglong uVar4;
+  undefined8 uVar5;
+  longlong lVar6;
+  longlong lVar7;
+  
+  uVar4 = FUN_82a8cfd8();
+  iVar1 = param_2[1];
+  if (*(int *)(iVar1 + 8) <= *(int *)(iVar1 + 4)) {
+    return;
+  }
+  iVar2 = *param_2;
+  iVar3 = *(int *)(iVar2 + 0x2c);
+  lVar7 = (uVar4 + (uVar4 & 0x7fffffff) * 2 & 0x1fffffff) * 8 + (ulonglong)DAT_83b582c0;
+  lVar6 = (uVar4 + (uVar4 & 0x1fffffff) * 8 & 0x3fffffff) * 4 + (ulonglong)DAT_83b582bc;
+  if (iVar3 - 1U < 7) {
+    if (iVar3 == 2) {
+      uVar5 = 0x180;
+      if (*(int *)(iVar2 + 0xa0) < 3) {
+        uVar5 = 0x193;
+      }
+      Profile_Begin(uVar5);
+      Phys_CollideOrientedBrushModelWithBrush(lVar7,lVar6,*param_2,iVar1);
+      Profile_EndInternal(0);
+      return;
+    }
+    if (iVar3 == 3) {
+      uVar5 = 0x180;
+      if (*(int *)(iVar2 + 0xa0) < 3) {
+        uVar5 = 0x193;
+      }
+      Profile_Begin(uVar5);
+      uVar4 = (ulonglong)*(uint *)(*param_2 + 0x84);
+      Phys_CollideOrientedBrushWithBrush(uVar4,uVar4 + 0x18,lVar7,lVar6,*param_2,iVar1);
+      Profile_EndInternal(0);
+      return;
+    }
+    if (iVar3 != 4) {
+      if (iVar3 == 5) {
+        Profile_Begin(0x195);
+        Phys_CollideCylinderWithBrush(lVar7,lVar6,*param_2,iVar1);
+        Profile_EndInternal(0);
+        return;
+      }
+      if (iVar3 != 6) {
+        if (iVar3 == 1) {
+          Profile_Begin(0x192);
+          Phys_CollideBoxWithBrush(lVar7,lVar6,*param_2,iVar1);
+          Profile_EndInternal(0);
+          return;
+        }
+        Profile_Begin(0x199);
+        Phys_CollideGlassWithBrush(lVar7,lVar6,*param_2,iVar1);
+        Profile_EndInternal(0);
+        return;
+      }
+      Profile_Begin(0x197);
+      Phys_CollideCapsuleWithBrush(lVar7,lVar6,*param_2,iVar1);
+      Profile_EndInternal(0);
+      return;
+    }
+  }
+  uVar5 = va(0xffffffff8209b16c);
+  MyAssertHandler(0xffffffff8209b110,0xad,0,uVar5);
+  return;
 }
 
 
@@ -40,7 +128,6 @@ void CM_ForEachBrushInLeafBrushNode_r
   
   uVar5 = FUN_82a8cfbc();
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8209b110,199,0,0xffffffff82000bdc,0xffffffff82065378);
   }
   do {
@@ -134,16 +221,13 @@ void CM_TestGeomInLeafBrushNode(undefined8 param_1,longlong param_2,undefined4 p
   
   iVar4 = FUN_82a8cfcc();
   if (*(int *)(iVar4 + 0x24) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8209b110,0x11d,0,0xffffffff82000bdc,0xffffffff8209b1ac);
   }
   lVar5 = param_2 + 0x10;
   if (lVar5 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82098810,0x225,0,0xffffffff82000bdc,0xffffffff82035940);
   }
   if ((float *)(iVar4 + 0xc) == (float *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82098810,0x226,0,0xffffffff82000bdc,0xffffffff8203593c);
   }
   local_50 = (undefined4 *)param_2;
@@ -192,11 +276,25 @@ undefined8 CM_CullBox2(int param_1,float *param_2,float *param_3)
 
 // 08262F908  CM_PartitionChecked  (physics/phys_world_collision.cpp:341)
 
-void CM_PartitionChecked(void)
+bool CM_PartitionChecked(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  bool bVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  
+  iVar4 = FUN_82a8cfdc();
+  iVar2 = *(int *)(iVar4 + 8);
+  if (*(int *)(iVar4 + 0xc) == 0) {
+    MyAssertHandler(0xffffffff8209b110,0x15a,0,0xffffffff82000bdc,0xffffffff8209b184);
+  }
+  iVar3 = (int)((param_2 & 0xffffffff) << 2);
+  bVar1 = *(int *)(iVar3 + *(int *)(iVar4 + 0xc)) != iVar2;
+  if (bVar1) {
+    *(int *)(iVar3 + *(int *)(iVar4 + 0xc)) = iVar2;
+  }
+  return !bVar1;
 }
 
 
@@ -222,19 +320,16 @@ void CM_PositionGeomTestInAabbTree_Hit(undefined8 param_1,undefined8 param_2,und
   iVar4 = FUN_82a8cfc4();
   iVar12 = *(int *)(iVar4 + 0x1c);
   cVar5 = CM_PartitionChecked(param_2,iVar12);
-  if (cVar5 == '\0') {
-    iVar2 = (int)param_2;
-    iVar10 = *(int *)(iVar2 + 0x2c);
-    pbVar8 = (byte *)(iVar12 * 0xc + DAT_83b58304);
-    uVar1 = *(undefined4 *)((uint)*(ushort *)(iVar4 + 0xc) * 0xc + DAT_83b58294 + 4);
-    lVar13 = (ulonglong)pbVar8[2] * 0x3000 + (ulonglong)DAT_83b582e8;
-    iVar12 = *(int *)(pbVar8 + 4) * 6 + DAT_83b582f0;
-    if (6 < iVar10 - 1U) {
-LAB_8262fb94:
-      uVar3 = va(0xffffffff8209b16c);
-                    /* WARNING: Subroutine does not return */
-      MyAssertHandler(0xffffffff8209b110,0x1d1,0,uVar3);
-    }
+  if (cVar5 != '\0') {
+    return;
+  }
+  iVar2 = (int)param_2;
+  iVar10 = *(int *)(iVar2 + 0x2c);
+  pbVar8 = (byte *)(iVar12 * 0xc + DAT_83b58304);
+  uVar1 = *(undefined4 *)((uint)*(ushort *)(iVar4 + 0xc) * 0xc + DAT_83b58294 + 4);
+  lVar13 = (ulonglong)pbVar8[2] * 0x3000 + (ulonglong)DAT_83b582e8;
+  iVar12 = *(int *)(pbVar8 + 4) * 6 + DAT_83b582f0;
+  if (iVar10 - 1U < 7) {
     if (iVar10 == 2) {
       uVar3 = 0x181;
       if (*(int *)(iVar2 + 0xa0) < 3) {
@@ -243,8 +338,9 @@ LAB_8262fb94:
       Profile_Begin(uVar3);
       Phys_CollideOrientedBrushModelWithTriangleList(iVar12,lVar13,*pbVar8,param_2,uVar1,param_3);
       Profile_EndInternal(0);
+      goto LAB_8262fbb8;
     }
-    else if (iVar10 == 3) {
+    if (iVar10 == 3) {
       uVar3 = 0x181;
       if (*(int *)(iVar2 + 0xa0) < 3) {
         uVar3 = 0x194;
@@ -254,9 +350,9 @@ LAB_8262fb94:
                 ((ulonglong)*(uint *)(iVar2 + 0x84),(ulonglong)*(uint *)(iVar2 + 0x84) + 0x18,iVar12
                  ,lVar13,*pbVar8,param_2,uVar1,param_3);
       Profile_EndInternal(0);
+      goto LAB_8262fbb8;
     }
-    else {
-      if (iVar10 == 4) goto LAB_8262fb94;
+    if (iVar10 != 4) {
       if (iVar10 == 5) {
         Profile_Begin(0x196);
         Phys_CollideCylinderWithTriangleList(iVar12,lVar13,*pbVar8,param_2,uVar1,param_3);
@@ -277,39 +373,38 @@ LAB_8262fb94:
         Phys_CollideGlassWithTriangleList(iVar12,lVar13,*pbVar8,param_2,uVar1,param_3);
         Profile_EndInternal(0);
       }
+      goto LAB_8262fbb8;
     }
-    if (*(char *)(DAT_839967ac + 0x10) != '\0') {
-      iVar4 = 0;
-      if (*pbVar8 != 0) {
-        lVar11 = 0;
-        do {
-          lVar7 = 0;
-          do {
-            lVar9 = lVar7 + 1;
-            iVar10 = (int)lVar9;
-            uVar6 = (longlong)iVar10 / 3 + ((longlong)iVar10 >> 0x3f);
-            uVar6 = (uVar6 & 0xffffffff) + ((uVar6 & 0xffffffff) >> 0x1f);
-            uVar6 = (ulonglong)
-                    *(ushort *)
-                     ((int)((lVar11 + (lVar9 - (uVar6 + (uVar6 & 0x7fffffff) * 2)) & 0xffffffff) <<
-                           1) + iVar12);
-            if (*(int *)(iVar2 + 0xa0) < 3) {
-              CG_DebugLine((ulonglong)
-                           *(ushort *)((int)((lVar11 + lVar7 & 0xffffffffU) << 1) + iVar12) * 0xc +
-                           lVar13,uVar6 * 0xc + lVar13,0xffffffff8219f520,0,2);
-            }
-            else {
-              G_DebugLine((ulonglong)
-                          *(ushort *)((int)((lVar11 + lVar7 & 0xffffffffU) << 1) + iVar12) * 0xc +
-                          lVar13,uVar6 * 0xc + lVar13);
-            }
-            lVar7 = lVar9;
-          } while (iVar10 < 3);
-          iVar4 = iVar4 + 1;
-          lVar11 = lVar11 + 3;
-        } while (iVar4 < (int)(uint)*pbVar8);
-      }
-    }
+  }
+  uVar3 = va(0xffffffff8209b16c);
+  MyAssertHandler(0xffffffff8209b110,0x1d1,0,uVar3);
+LAB_8262fbb8:
+  if ((*(char *)(DAT_839967ac + 0x10) != '\0') && (iVar4 = 0, *pbVar8 != 0)) {
+    lVar11 = 0;
+    do {
+      lVar7 = 0;
+      do {
+        lVar9 = lVar7 + 1;
+        iVar10 = (int)lVar9;
+        uVar6 = (longlong)iVar10 / 3 + ((longlong)iVar10 >> 0x3f);
+        uVar6 = (uVar6 & 0xffffffff) + ((uVar6 & 0xffffffff) >> 0x1f);
+        uVar6 = (ulonglong)
+                *(ushort *)
+                 ((int)((lVar11 + (lVar9 - (uVar6 + (uVar6 & 0x7fffffff) * 2)) & 0xffffffff) << 1) +
+                 iVar12);
+        if (*(int *)(iVar2 + 0xa0) < 3) {
+          CG_DebugLine((ulonglong)*(ushort *)((int)((lVar11 + lVar7 & 0xffffffffU) << 1) + iVar12) *
+                       0xc + lVar13,uVar6 * 0xc + lVar13,0xffffffff8219f520,0,2);
+        }
+        else {
+          G_DebugLine((ulonglong)*(ushort *)((int)((lVar11 + lVar7 & 0xffffffffU) << 1) + iVar12) *
+                      0xc + lVar13,uVar6 * 0xc + lVar13);
+        }
+        lVar7 = lVar9;
+      } while (iVar10 < 3);
+      iVar4 = iVar4 + 1;
+      lVar11 = lVar11 + 3;
+    } while (iVar4 < (int)(uint)*pbVar8);
   }
   return;
 }
@@ -353,7 +448,6 @@ void CM_PositionGeomTestInAabbTree_Iterate(undefined8 param_1,undefined8 param_2
           }
           else {
             if (0x2f < iVar9) {
-                    /* WARNING: Subroutine does not return */
               MyAssertHandler(0xffffffff8209b110,0x205,0,0xffffffff8209b1e4,0xffffffff8209b1c0,iVar9
                              );
             }
@@ -380,31 +474,231 @@ void CM_PositionGeomTestInAabbTree_Iterate(undefined8 param_1,undefined8 param_2
 
 // 082630498  CM_MeshTestGeomInLeaf  (physics/phys_world_collision.cpp:542)
 
-void CM_MeshTestGeomInLeaf(void)
+void CM_MeshTestGeomInLeaf(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfb0();
+  ushort uVar1;
+  bool bVar2;
+  ushort *puVar3;
+  uint *puVar4;
+  float *pfVar5;
+  int iVar6;
+  float *pfVar7;
+  int iVar8;
+  float *pfVar9;
+  int *piVar10;
+  int iVar11;
+  int aiStack_284 [161];
+  
+  puVar3 = (ushort *)FUN_82a8cfb0();
+  iVar8 = 0;
+  if (puVar3[1] != 0) {
+    do {
+      puVar4 = (uint *)param_2;
+      pfVar5 = (float *)(((uint)*puVar3 + iVar8) * 0x20 + DAT_83b5830c);
+      if ((*(uint *)((uint)*(ushort *)(pfVar5 + 3) * 0xc + DAT_83b58294 + 8) & *puVar4) != 0) {
+        iVar11 = 0;
+        pfVar9 = pfVar5 + 8;
+        while( true ) {
+          if (pfVar5 != pfVar9) {
+            piVar10 = aiStack_284 + iVar11 * 2;
+            pfVar5 = pfVar5 + 6;
+            do {
+              bVar2 = true;
+              if (((ABS((float)puVar4[4] - pfVar5[-6]) <= pfVar5[-2] + (float)puVar4[7]) &&
+                  (ABS((float)puVar4[5] - pfVar5[-5]) <= pfVar5[-1] + (float)puVar4[8])) &&
+                 (ABS((float)puVar4[6] - pfVar5[-4]) <= (float)puVar4[9] + *pfVar5)) {
+                bVar2 = false;
+              }
+              if (!bVar2) {
+                if (*(short *)((int)pfVar5 + -10) == 0) {
+                  CM_PositionGeomTestInAabbTree_Hit(pfVar5 + -6,param_2,param_3);
+                }
+                else {
+                  if (0x2f < iVar11) {
+                    MyAssertHandler(0xffffffff8209b110,0x205,0,0xffffffff8209b1e4,0xffffffff8209b1c0
+                                    ,iVar11);
+                  }
+                  iVar11 = iVar11 + 1;
+                  uVar1 = *(ushort *)((int)pfVar5 + -10);
+                  iVar6 = (int)pfVar5[1] * 0x20 + DAT_83b5830c;
+                  piVar10[1] = iVar6;
+                  piVar10 = piVar10 + 2;
+                  *piVar10 = (uint)uVar1 * 0x20 + iVar6;
+                }
+              }
+              pfVar7 = pfVar5 + 2;
+              pfVar5 = pfVar5 + 8;
+            } while (pfVar7 != pfVar9);
+          }
+          if (iVar11 == 0) break;
+          iVar11 = iVar11 + -1;
+          pfVar5 = (float *)aiStack_284[iVar11 * 2 + 1];
+          pfVar9 = (float *)aiStack_284[iVar11 * 2 + 2];
+        }
+      }
+      iVar8 = iVar8 + 1;
+    } while (iVar8 < (int)(uint)puVar3[1]);
+  }
+  return;
 }
 
 
 // 082630688  CM_TestGeomInLeaf  (physics/phys_world_collision.cpp:567)
 
-void CM_TestGeomInLeaf(void)
+void CM_TestGeomInLeaf(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar1;
+  
+  iVar1 = FUN_82a8cfdc();
+  if ((*(uint *)(iVar1 + 4) & *(uint *)param_2) != 0) {
+    CM_TestGeomInLeafBrushNode();
+  }
+  if ((*(uint *)(iVar1 + 8) & *(uint *)param_2) != 0) {
+    CM_MeshTestGeomInLeaf(iVar1,param_2,param_3);
+  }
+  return;
+}
+
+
+// 0826306E8  Phys_TestAgainstEntities  (physics/phys_world_collision.cpp:578)
+
+void Phys_TestAgainstEntities(undefined8 param_1,int param_2)
+
+{
+  undefined4 *puVar2;
+  ulonglong uVar1;
+  int iVar3;
+  uint uVar4;
+  ushort *puVar5;
+  double dVar6;
+  double dVar7;
+  double dVar8;
+  undefined4 local_1110;
+  undefined4 local_110c;
+  undefined4 local_1108;
+  float local_1100;
+  float local_10fc;
+  float local_10f8;
+  undefined1 auStack_10f0 [48];
+  undefined1 auStack_10c0 [48];
+  undefined1 auStack_1090 [46];
+  ushort uStack_1062;
+  undefined1 local_1060 [4192];
+  
+  puVar2 = (undefined4 *)FUN_82a8cfc8();
+  uVar1 = CM_AreaEntities(puVar2 + 4,local_1060,0x800,*puVar2);
+  MatrixIdentity33(auStack_10f0);
+  if ((uVar1 & 0xffffffff) != 0) {
+    puVar5 = &uStack_1062;
+    dVar8 = 2.0;
+    do {
+      puVar5 = puVar5 + 1;
+      uVar4 = (uint)*puVar5;
+      local_1100 = (float)((double)(float)puVar2[0x21] * dVar8);
+      local_10fc = (float)((double)(float)puVar2[0x22] * dVar8);
+      local_10f8 = (float)((double)(float)puVar2[0x23] * dVar8);
+      local_1110 = (&DAT_83834004)[uVar4 * 0x9c];
+      local_110c = (&DAT_83834008)[uVar4 * 0x9c];
+      local_1108 = (&DAT_8383400c)[uVar4 * 0x9c];
+      dVar7 = (double)(float)(&DAT_83834010)[uVar4 * 0x9c];
+      dVar6 = (double)(float)((double)(float)((double)(float)(&DAT_83834018)[uVar4 * 0x9c] - dVar7)
+                             * dVar8);
+      Phys_AxisToOdeMatrix3(auStack_10f0,auStack_1090);
+      Phys_AxisToOdeMatrix3(puVar2 + 0xf,auStack_10c0);
+      iVar3 = ODE_CollideCapsuleBox
+                        (dVar7,dVar6,puVar2 + 0xc,auStack_10c0,&local_1100,&local_1110,auStack_1090,
+                         *(undefined4 *)(param_2 + 0xc),(ulonglong)*(uint *)(param_2 + 4),
+                         (ulonglong)*(uint *)(param_2 + 8) - (ulonglong)*(uint *)(param_2 + 4));
+      uVar1 = uVar1 - 1;
+      *(int *)(param_2 + 4) = iVar3 + *(int *)(param_2 + 4);
+    } while (uVar1 != 0);
+  }
+  return;
 }
 
 
 // 082630838  Phys_CollideWorldGeomWithInfo  (physics/phys_world_collision.cpp:619)
 
-void Phys_CollideWorldGeomWithInfo(void)
+undefined4 Phys_CollideWorldGeomWithInfo(undefined8 param_1,undefined8 param_2,undefined4 *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  uint *puVar1;
+  undefined4 uVar2;
+  uint *puVar3;
+  ushort **ppuVar4;
+  int iVar5;
+  ushort *puVar6;
+  int iVar7;
+  longlong lVar8;
+  int local_870 [3];
+  ushort *local_864;
+  undefined4 local_860;
+  undefined4 local_85c;
+  undefined4 local_858;
+  float local_854;
+  float local_850;
+  float local_84c;
+  ushort local_840 [1056];
+  
+  puVar1 = (uint *)FUN_82a8cfd0();
+  MatrixTranspose(puVar1 + 0xf,puVar1 + 0x18);
+  ppuVar4 = &local_864;
+  local_860 = *param_3;
+  puVar3 = puVar1 + 3;
+  local_85c = param_3[1];
+  local_854 = (float)param_3[3] + 1.0;
+  local_858 = param_3[2];
+  local_850 = (float)param_3[4] + 1.0;
+  local_84c = (float)param_3[5] + 1.0;
+  lVar8 = 6;
+  do {
+    ppuVar4 = ppuVar4 + 1;
+    puVar3 = puVar3 + 1;
+    *puVar3 = (uint)*ppuVar4;
+    lVar8 = lVar8 + -1;
+  } while (lVar8 != 0);
+  local_864 = local_840;
+  local_870[0] = 0;
+  local_870[1] = 0x400;
+  local_870[2] = 0;
+  puVar1[10] = (uint)SQRT(((float)puVar1[7] + 0.0) * ((float)puVar1[7] + 0.0) +
+                          ((float)puVar1[9] + 0.0) * ((float)puVar1[9] + 0.0) +
+                          ((float)puVar1[8] + 0.0) * ((float)puVar1[8] + 0.0));
+  CM_BoxLeafnums_r(local_870,0);
+  if (local_870[0] == 0) {
+    uVar2 = 0;
+  }
+  else {
+    CM_GetTraceThreadInfo(puVar1 + 2);
+    if ((int)puVar1[0x28] < 3) {
+      Profile_Begin(0x18e);
+    }
+    iVar5 = 0;
+    if (0 < local_870[0]) {
+      puVar6 = local_840;
+      do {
+        iVar7 = (uint)*puVar6 * 0x28 + DAT_83b582e0;
+        if ((*(uint *)(iVar7 + 4) & *puVar1) != 0) {
+          CM_TestGeomInLeafBrushNode(iVar7,puVar1,param_2);
+        }
+        if ((*(uint *)(iVar7 + 8) & *puVar1) != 0) {
+          CM_MeshTestGeomInLeaf(iVar7,puVar1,param_2);
+        }
+        iVar5 = iVar5 + 1;
+        puVar6 = puVar6 + 1;
+      } while (iVar5 < local_870[0]);
+    }
+    if (*(char *)(DAT_83996784 + 0x10) != '\0') {
+      Phys_TestAgainstEntities(puVar1,param_2);
+    }
+    if ((int)puVar1[0x28] < 3) {
+      Profile_EndInternal(0);
+    }
+    uVar2 = *(undefined4 *)((int)param_2 + 4);
+  }
+  return uVar2;
 }
 
 
@@ -430,11 +724,57 @@ bool Phys_IsHalfSizeTooNarrow(float *param_1)
 
 // 082630A78  Phys_GetTransformedBounds  (physics/phys_world_collision.cpp:687)
 
-void Phys_GetTransformedBounds(void)
+void Phys_GetTransformedBounds
+               (undefined8 param_1,undefined8 param_2,float *param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  float fVar1;
+  float fVar2;
+  ulonglong uVar3;
+  int iVar4;
+  float *pfVar5;
+  double dVar6;
+  double dVar7;
+  double dVar8;
+  float local_70;
+  float local_6c;
+  float local_68;
+  
+  uVar3 = ZEXT48(&stack0x00000000);
+  iVar4 = FUN_82a8cfd8();
+  dVar8 = (double)*param_3;
+  dVar7 = (double)param_3[1];
+  dVar6 = (double)param_3[2];
+  if ((param_4 & 0xffffffff) == (uVar3 - 0x60 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff82098810,200,0,0xffffffff82000bdc,0xffffffff82075468);
+  }
+  MatrixTransformVector(uVar3 - 0x60,(float *)(iVar4 + 0x3c),uVar3 - 0x70);
+  pfVar5 = (float *)param_4;
+  *pfVar5 = *(float *)(iVar4 + 0x30) + local_70;
+  pfVar5[1] = *(float *)(iVar4 + 0x34) + local_6c;
+  pfVar5[2] = *(float *)(iVar4 + 0x38) + local_68;
+  pfVar5[3] = (float)(ABS((double)*(float *)(iVar4 + 0x3c)) * dVar8 +
+                     (double)(float)(ABS((double)*(float *)(iVar4 + 0x54)) * dVar6 +
+                                    (double)(float)(ABS((double)*(float *)(iVar4 + 0x48)) * dVar7)))
+  ;
+  pfVar5[4] = (float)(ABS((double)*(float *)(iVar4 + 0x4c)) * dVar7 +
+                     (double)(float)(ABS((double)*(float *)(iVar4 + 0x58)) * dVar6 +
+                                    (double)(float)(ABS((double)*(float *)(iVar4 + 0x40)) * dVar8)))
+  ;
+  pfVar5[5] = (float)(ABS((double)*(float *)(iVar4 + 0x50)) * dVar7 +
+                     (double)(float)(ABS((double)*(float *)(iVar4 + 0x5c)) * dVar6 +
+                                    (double)(float)(ABS((double)*(float *)(iVar4 + 0x44)) * dVar8)))
+  ;
+  fVar2 = param_3[1];
+  if (param_3[2] - param_3[1] < 0.0) {
+    fVar2 = param_3[2];
+  }
+  fVar1 = *param_3;
+  if (fVar2 - *param_3 < 0.0) {
+    fVar1 = fVar2;
+  }
+  *(bool *)(iVar4 + 0x9c) = fVar1 * 2.0 < 4.0;
+  return;
 }
 
 
@@ -443,6 +783,8 @@ void Phys_GetTransformedBounds(void)
 void Phys_GetBoundsBox(int param_1,undefined4 *param_2)
 
 {
+  float fVar1;
+  float fVar2;
   float local_40;
   float local_3c;
   float local_38;
@@ -465,8 +807,17 @@ void Phys_GetBoundsBox(int param_1,undefined4 *param_2)
   local_40 = ABS(*(float *)(param_1 + 0x3c));
   local_24 = ABS(*(float *)(param_1 + 0x58));
   local_20 = ABS(*(float *)(param_1 + 0x5c));
-                    /* WARNING: Subroutine does not return */
   MatrixTransformVector(param_1 + 0x84,&local_40,param_2 + 3);
+  fVar1 = *(float *)(param_1 + 0x88);
+  if (*(float *)(param_1 + 0x8c) - *(float *)(param_1 + 0x88) < 0.0) {
+    fVar1 = *(float *)(param_1 + 0x8c);
+  }
+  fVar2 = *(float *)(param_1 + 0x84);
+  if (fVar1 - *(float *)(param_1 + 0x84) < 0.0) {
+    fVar2 = fVar1;
+  }
+  *(bool *)(param_1 + 0x9c) = fVar2 * 2.0 < 4.0;
+  return;
 }
 
 
@@ -500,11 +851,356 @@ void Phys_GetBoundsCylinder(int param_1,undefined4 *param_2)
 
 // 082630D88  Phys_CollideWorldWithCollmap  (physics/phys_world_collision.cpp:736)
 
-void Phys_CollideWorldWithCollmap(void)
+void Phys_CollideWorldWithCollmap(undefined8 param_1,longlong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  undefined8 uVar2;
+  int iVar3;
+  int iVar4;
+  int *piVar5;
+  uint uVar6;
+  int *piVar7;
+  float *pfVar8;
+  float *pfVar9;
+  double dVar10;
+  double dVar11;
+  double dVar12;
+  double dVar13;
+  double dVar14;
+  double dVar15;
+  double dVar16;
+  double dVar17;
+  double dVar18;
+  float local_128;
+  float local_124;
+  float local_120;
+  float local_110;
+  undefined4 local_10c;
+  undefined4 local_108;
+  float local_104;
+  float local_100;
+  float local_fc;
+  undefined1 auStack_f0 [240];
+  
   __savegprlr();
+  uVar2 = FUN_82a8d430();
+  iVar3 = dGeomGetClass();
+  if (iVar3 != 4) {
+    MyAssertHandler(0xffffffff8209b110,0x2f2,0,0xffffffff82000bdc,0xffffffff8209b304);
+  }
+  iVar4 = dGeomGetBody(uVar2);
+  piVar5 = (int *)ODE_GeomGetClassData(uVar2);
+  iVar3 = *piVar5;
+  Phys_OdeMatrix3ToAxis(iVar4 + 0x100,auStack_f0,1);
+  MatrixTransformVector(piVar5 + 1,auStack_f0,&local_128);
+  dVar15 = (double)local_128;
+  dVar14 = (double)local_120;
+  dVar13 = (double)local_124;
+  if (((((uint)local_128 & 0x7f800000) == 0x7f800000) ||
+      (((uint)local_124 & 0x7f800000) == 0x7f800000)) ||
+     (((uint)local_120 & 0x7f800000) == 0x7f800000)) {
+    MyAssertHandler(0xffffffff8209b110,0x2fd,0,0xffffffff82000bdc,0xffffffff8209b298);
+  }
+  uVar6 = 0;
+  piVar7 = *(int **)(iVar3 + 8);
+  if (*(int *)(iVar3 + 4) != 0) {
+    dVar16 = 4.0;
+    dVar17 = 2.0;
+    dVar18 = 1.414214015007019;
+    pfVar8 = (float *)(piVar7 + 0xd);
+    do {
+      pfVar9 = (float *)(param_2 + 0x30);
+      iVar1 = (int)param_2;
+      if (*piVar7 == 0) {
+        MatrixMultiply(pfVar8 + -0xb,auStack_f0,param_2 + 0x3c);
+        local_128 = pfVar8[-2] - (float)piVar5[1];
+        local_124 = pfVar8[-1] - (float)piVar5[2];
+        local_120 = *pfVar8 - (float)piVar5[3];
+        MatrixTransformVector(&local_128,auStack_f0,param_2 + 0x30);
+        *pfVar9 = *(float *)(iVar4 + 0xe0) + *pfVar9;
+        *(float *)(iVar1 + 0x34) = *(float *)(iVar4 + 0xe4) + *(float *)(iVar1 + 0x34);
+        *(float *)(iVar1 + 0x38) = *(float *)(iVar1 + 0x38) + *(float *)(iVar4 + 0xe8);
+        *(float *)(iVar1 + 0x84) = pfVar8[1];
+        *(float *)(iVar1 + 0x88) = pfVar8[2];
+        *(float *)(iVar1 + 0x8c) = pfVar8[3];
+        if (pfVar8[-0xc] == 1.4013e-45) {
+          *(undefined4 *)(iVar1 + 0x2c) = 1;
+          Phys_GetBoundsBox(param_2,&local_110);
+        }
+        else {
+          if (pfVar8[-0xc] != 7.00649e-45) {
+            MyAssertHandler(0xffffffff8209b110,799,0,&DAT_82000bdc,0xffffffff8209b268);
+          }
+          *(undefined4 *)(iVar1 + 0x2c) = 5;
+          dVar10 = (double)*(float *)(iVar1 + 0x84);
+          *(undefined4 *)(iVar1 + 4) = 1;
+          local_110 = *pfVar9;
+          local_108 = *(undefined4 *)(iVar1 + 0x38);
+          dVar12 = (double)*(float *)(iVar1 + 0x8c);
+          local_10c = *(undefined4 *)(iVar1 + 0x34);
+          dVar11 = dVar10;
+          if ((float)(dVar10 - dVar12) < 0.0) {
+            dVar11 = dVar12;
+            dVar12 = dVar10;
+          }
+          local_104 = (float)(dVar11 * dVar18);
+          *(bool *)(iVar1 + 0x9c) = (double)(float)(dVar12 * dVar17) < dVar16;
+          local_100 = local_104;
+          local_fc = local_104;
+        }
+      }
+      else {
+        *(undefined4 *)(iVar1 + 0x2c) = 3;
+        *(int *)(iVar1 + 0x84) = *piVar7;
+        *pfVar9 = (float)((double)*(float *)(iVar4 + 0xe0) - dVar15);
+        *(float *)(iVar1 + 0x34) = (float)((double)*(float *)(iVar4 + 0xe4) - dVar13);
+        *(float *)(iVar1 + 0x38) = (float)((double)*(float *)(iVar4 + 0xe8) - dVar14);
+        Phys_OdeMatrix3ToAxis(iVar4 + 0x100,param_2 + 0x3c,1);
+        Phys_GetTransformedBounds
+                  (param_2,(ulonglong)*(uint *)(iVar1 + 0x84),
+                   (ulonglong)*(uint *)(iVar1 + 0x84) + 0xc,&local_110);
+      }
+      Phys_CollideWorldGeomWithInfo(param_2,param_3,&local_110);
+      uVar6 = uVar6 + 1;
+      piVar7 = piVar7 + 0x11;
+      pfVar8 = pfVar8 + 0x11;
+    } while (uVar6 < *(uint *)(iVar3 + 4));
+  }
+  if ((((*(uint *)(iVar4 + 0xe0) & 0x7f800000) == 0x7f800000) ||
+      ((*(uint *)(iVar4 + 0xe4) & 0x7f800000) == 0x7f800000)) ||
+     ((*(uint *)(iVar4 + 0xe8) & 0x7f800000) == 0x7f800000)) {
+    MyAssertHandler(0xffffffff8209b110,0x329,0,&DAT_82000bdc,0xffffffff8209b208);
+  }
+  FUN_82a8d47c(*(undefined4 *)((int)param_3 + 4));
+  __restgprlr();
+  return;
+}
+
+
+// 082631120  Phys_CollideWorldGeom  (physics/phys_world_collision.cpp:816)
+
+undefined4
+Phys_CollideWorldGeom
+          (undefined8 param_1,undefined8 param_2,uint param_3,ulonglong param_4,int param_5)
+
+{
+  bool bVar1;
+  float fVar2;
+  float fVar3;
+  undefined8 uVar4;
+  int iVar6;
+  ulonglong uVar5;
+  float *pfVar7;
+  short *psVar8;
+  undefined4 *puVar9;
+  float local_140;
+  float local_13c;
+  float local_138;
+  float local_134;
+  float local_130;
+  float local_12c;
+  undefined4 local_120;
+  undefined4 local_11c;
+  uint local_118;
+  int local_114;
+  float local_110;
+  float local_10c;
+  float local_108;
+  undefined4 local_100;
+  undefined4 local_fc;
+  undefined4 local_d4;
+  float local_d0;
+  float local_cc;
+  float local_c8;
+  undefined1 auStack_c4 [72];
+  int *local_7c;
+  float local_78;
+  float local_74;
+  undefined4 local_70;
+  undefined4 local_6c;
+  undefined4 local_68;
+  undefined1 local_64;
+  uint local_60;
+  float local_50;
+  float local_4c;
+  float local_48;
+  
+  uVar4 = FUN_82a8cfcc();
+  if (param_5 < 0x20) {
+    MyAssertHandler(0xffffffff8209b110,0x34a,0,0xffffffff82000bdc,0xffffffff8209b3d0);
+  }
+  iVar6 = dGeomGetClass(uVar4);
+  if (iVar6 != 8) {
+    MyAssertHandler(0xffffffff8209b110,0x34b,0,0xffffffff82000bdc,0xffffffff8209b3a8);
+  }
+  if ((param_4 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8209b110,0x34c,0,0xffffffff82000bdc,0xffffffff82092ed8);
+  }
+  if (param_5 == 0) {
+    MyAssertHandler(0xffffffff8209b110,0x34d,0,0xffffffff82000bdc,0xffffffff8209b39c);
+  }
+  uVar5 = dGeomGetBody(param_2);
+  if ((uVar5 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8209b110,0x350,0,0xffffffff82000bdc,0xffffffff82025c18);
+    return 0;
+  }
+  local_60 = (int)param_3 >> 0x10;
+  if (4 < local_60) {
+    MyAssertHandler(0xffffffff8209b110,0x358,0,0xffffffff8209b358,local_60,5);
+  }
+  uVar4 = 0x17f;
+  if ((int)local_60 < 3) {
+    uVar4 = 0x18d;
+  }
+  Profile_Begin(uVar4);
+  iVar6 = Phys_GetWorldData(local_60);
+  local_100 = *(undefined4 *)(iVar6 + 0xe4);
+  iVar6 = dBodyGetData(uVar5);
+  local_118 = param_3 & 0xffff;
+  local_70 = *(undefined4 *)(iVar6 + 0x40);
+  local_6c = *(undefined4 *)(iVar6 + 0x44);
+  local_68 = *(undefined4 *)(iVar6 + 0x48);
+  local_120 = (undefined4)param_4;
+  local_11c = 0;
+  local_114 = param_5;
+  uVar5 = dGeomGetClass(param_2);
+  if ((int)uVar5 == 4) {
+    Phys_CollideWorldWithCollmap(param_2,&local_100,&local_120);
+    Profile_EndInternal(0);
+    return local_11c;
+  }
+  pfVar7 = (float *)dGeomGetPosition(param_2);
+  uVar4 = dGeomGetRotation(param_2);
+  local_d0 = *pfVar7;
+  local_cc = pfVar7[1];
+  local_c8 = pfVar7[2];
+  Phys_OdeMatrix3ToAxis(uVar4,auStack_c4,1);
+  if (((7 < (uVar5 & 0xffffffff)) || (bVar1 = (int)uVar5 != 0, uVar5 == 1 && bVar1)) ||
+     (uVar5 == 2 && bVar1)) {
+LAB_8263163c:
+    uVar4 = va(0xffffffff8209b16c,uVar5);
+    MyAssertHandler(0xffffffff8209b110,0x3c7,0,uVar4);
+    Profile_EndInternal(0);
+    local_11c = 0;
+  }
+  else {
+    if (uVar5 == 3 && bVar1) {
+      local_d4 = 2;
+      psVar8 = (short *)ODE_GeomGetClassData(param_2);
+      if (psVar8 == (short *)0x0) {
+        MyAssertHandler(0xffffffff8209b110,0x38c,0,0xffffffff82000bdc,0xffffffff8209b34c);
+      }
+      if (*psVar8 == 0) {
+        MyAssertHandler(0xffffffff8209b110,0x38d,0,0xffffffff82000bdc,0xffffffff8209b334);
+      }
+      local_7c = (int *)CM_GetBrushModel(*psVar8);
+      MatrixTransformVector(psVar8 + 2,auStack_c4,&local_110);
+      local_d0 = local_d0 - local_110;
+      local_cc = local_cc - local_10c;
+      local_c8 = local_c8 - local_108;
+      Phys_GetTransformedBounds(&local_100,ZEXT48(local_7c),ZEXT48(local_7c) + 0xc,&local_140);
+    }
+    else {
+      if (uVar5 == 4 && bVar1) goto LAB_8263163c;
+      if (uVar5 == 5 && bVar1) {
+        local_d4 = 5;
+        puVar9 = (undefined4 *)ODE_GeomGetClassData(param_2);
+        if (puVar9 == (undefined4 *)0x0) {
+          MyAssertHandler(0xffffffff8209b110,0x39b,0,0xffffffff82000bdc,0xffffffff8209b330);
+        }
+        local_fc = *puVar9;
+        local_7c = (int *)puVar9[1];
+        local_78 = (float)puVar9[1];
+        local_74 = (float)puVar9[2];
+        Phys_GetBoundsCylinder(&local_100,&local_140);
+      }
+      else if (uVar5 == 6 && bVar1) {
+        local_d4 = 6;
+        puVar9 = (undefined4 *)ODE_GeomGetClassData(param_2);
+        if (puVar9 == (undefined4 *)0x0) {
+          MyAssertHandler(0xffffffff8209b110,0x3a8,0,0xffffffff82000bdc,0xffffffff8209b330);
+        }
+        local_fc = *puVar9;
+        local_140 = local_d0;
+        local_13c = local_cc;
+        local_138 = local_c8;
+        local_7c = (int *)puVar9[1];
+        local_78 = (float)puVar9[1];
+        local_74 = (float)puVar9[2];
+        fVar2 = (float)puVar9[2];
+        local_134 = (float)puVar9[1];
+        fVar3 = fVar2;
+        if (local_134 - fVar2 < 0.0) {
+          fVar3 = local_134;
+        }
+        if (local_134 - (fVar2 + local_134) < 0.0) {
+          local_134 = fVar2 + local_134;
+        }
+        local_64 = fVar3 * 2.0 < 4.0;
+        local_130 = local_134;
+        local_12c = local_134;
+      }
+      else if (bVar1) {
+        local_d4 = 7;
+        local_7c = (int *)ODE_GeomGetClassData(param_2);
+        if (local_7c == (int *)0x0) {
+          MyAssertHandler(0xffffffff8209b110,0x3ba,0,0xffffffff82000bdc,0xffffffff8205eef8);
+        }
+        local_140 = local_d0;
+        local_13c = local_cc;
+        local_138 = local_c8;
+        local_134 = *(float *)(local_7c[1] * 0x20 + *(int *)(*local_7c + 0x34) + 0x1c);
+        local_64 = 1;
+        local_130 = local_134;
+        local_12c = local_134;
+      }
+      else {
+        local_d4 = 1;
+        dGeomBoxGetLengths(param_2,&local_50);
+        local_7c = (int *)(local_50 * 0.5);
+        local_78 = local_4c * 0.5;
+        local_74 = local_48 * 0.5;
+        Phys_GetBoundsBox(&local_100,&local_140);
+      }
+    }
+    Phys_CollideWorldGeomWithInfo(&local_100,&local_120,&local_140);
+    Profile_EndInternal(0);
+  }
+  return local_11c;
+}
+
+
+// 082631678  Phys_GetColliderWorld  (physics/phys_world_collision.cpp:980)
+
+undefined8 Phys_GetColliderWorld(int param_1)
+
+{
+  if ((((param_1 != 0) && (param_1 != 3)) && (param_1 != 4)) &&
+     (((param_1 != 5 && (param_1 != 6)) && (param_1 != 7)))) {
+    return 0;
+  }
+  return 0xffffffff82631120;
+}
+
+
+// 0826316C0  Phys_InitWorldGeomClass  (physics/phys_world_collision.cpp:993)
+
+void Phys_InitWorldGeomClass(void)
+
+{
+  undefined8 uVar1;
+  ulonglong local_20 [2];
+  undefined4 local_10;
+  
+  local_20[0] = ZEXT48(Phys_GetColliderWorld);
+  local_20[1] = 0x8263cab000000000;
+  local_10 = 0;
+  uVar1 = dCreateGeomClass(local_20);
+  if ((int)uVar1 != 8) {
+    MyAssertHandler(0xffffffff8209b110,0x3f0,0,0xffffffff8209b408,0xffffffff8209b41c,uVar1);
+  }
+  return;
 }
 
 
@@ -519,13 +1215,233 @@ void Phys_InitWorldCollision(void)
 }
 
 
-// 082631A28  Phys_GetCapsuleAABB  (physics/phys_world_collision.cpp:1082)
+// 082631748  Phys_GetBrushmodelAABB  (physics/phys_world_collision.cpp:1020)
 
-void Phys_GetCapsuleAABB(void)
+void Phys_GetBrushmodelAABB(undefined8 param_1,float *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  float fVar1;
+  ulonglong uVar2;
+  int iVar3;
+  short *psVar4;
+  
+  uVar2 = FUN_82a8cfd8();
+  if ((uVar2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8209b110,0x400,0,0xffffffff82000bdc,0xffffffff82097cd0);
+  }
+  iVar3 = dGeomGetClass(uVar2);
+  if (iVar3 != 3) {
+    MyAssertHandler(0xffffffff8209b110,0x401,0,0xffffffff82000bdc,0xffffffff8209b43c);
+  }
+  psVar4 = (short *)ODE_GeomGetClassData(uVar2);
+  if (*psVar4 == 0) {
+    MyAssertHandler(0xffffffff8209b110,0x404,0,0xffffffff82000bdc,0xffffffff8209b334);
+  }
+  iVar3 = CM_GetBrushModel(*psVar4);
+  fVar1 = -*(float *)(iVar3 + 0x18);
+  *param_2 = fVar1;
+  param_2[1] = fVar1;
+  param_2[2] = fVar1;
+  fVar1 = *(float *)(iVar3 + 0x18);
+  param_2[3] = fVar1;
+  param_2[4] = fVar1;
+  param_2[5] = fVar1;
+  return;
+}
+
+
+// 082631828  Phys_GetCollmapAABB  (physics/phys_world_collision.cpp:1039)
+
+void Phys_GetCollmapAABB(undefined8 param_1,undefined4 *param_2)
+
+{
+  ulonglong uVar1;
+  int iVar2;
+  
+  uVar1 = FUN_82a8cfd8();
+  if ((uVar1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8209b110,0x410,0,0xffffffff82000bdc,0xffffffff82097cd0);
+  }
+  iVar2 = dGeomGetClass(uVar1);
+  if (iVar2 != 4) {
+    MyAssertHandler(0xffffffff8209b110,0x411,0,0xffffffff82000bdc,0xffffffff82098fe4);
+  }
+  *param_2 = 0xff7fffff;
+  param_2[1] = 0xff7fffff;
+  param_2[2] = 0xff7fffff;
+  param_2[3] = 0x7f7fffff;
+  param_2[4] = 0x7f7fffff;
+  param_2[5] = 0x7f7fffff;
+  return;
+}
+
+
+// 0826318D0  Phys_GetCylinderAABB  (physics/phys_world_collision.cpp:1049)
+
+void Phys_GetCylinderAABB(undefined8 param_1,longlong param_2)
+
+{
+  float fVar1;
+  uint uVar2;
+  float fVar3;
+  ulonglong uVar4;
+  ulonglong uVar5;
+  int iVar7;
+  uint *puVar8;
+  undefined8 uVar6;
+  longlong lVar9;
+  longlong lVar10;
+  longlong lVar11;
+  
+  uVar4 = ZEXT48(&stack0x00000000);
+  uVar5 = FUN_82a8cfd8();
+  if ((uVar5 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8209b110,0x423,0,0xffffffff82000bdc,0xffffffff82097cd0);
+  }
+  iVar7 = dGeomGetClass(uVar5);
+  if (iVar7 != 5) {
+    MyAssertHandler(0xffffffff8209b110,0x424,0,0xffffffff82000bdc,0xffffffff8209b498);
+  }
+  puVar8 = (uint *)ODE_GeomGetClassData(uVar5);
+  uVar6 = dGeomGetRotation(uVar5);
+  Phys_OdeMatrix3ToAxis(uVar6,uVar4 - 0x50,1);
+  dGeomGetPosition(uVar5);
+  uVar2 = *puVar8;
+  lVar10 = (ulonglong)uVar2 - 1;
+  if ((lVar10 < 0) || (2 < (int)lVar10)) {
+    MyAssertHandler(0xffffffff8209b110,0x42c,0,0xffffffff8209b46c,lVar10,0,2);
+  }
+  lVar9 = uVar4 - 100;
+  lVar10 = ((ulonglong)uVar2 - 4 & 0x3fffffff) * 4 + (uVar4 - 0x50);
+  lVar11 = 3;
+  param_2 = param_2 + -4;
+  do {
+    lVar10 = lVar10 + 0xc;
+    fVar3 = ABS(*(float *)lVar10);
+    lVar9 = lVar9 + 4;
+    fVar1 = *(float *)lVar9;
+    fVar3 = SQRT(-(fVar3 * fVar3 - 1.0)) * (float)puVar8[1] + (float)puVar8[2] * fVar3;
+    *(float *)((int)param_2 + 4) = fVar1 - fVar3;
+    param_2 = param_2 + 8;
+    *(float *)param_2 = fVar1 + fVar3;
+    lVar11 = lVar11 + -1;
+  } while (lVar11 != 0);
+  return;
+}
+
+
+// 082631A28  Phys_GetCapsuleAABB  (physics/phys_world_collision.cpp:1082)
+
+void Phys_GetCapsuleAABB(undefined8 param_1,float *param_2)
+
+{
+  float fVar1;
+  float fVar2;
+  ulonglong uVar3;
+  int iVar5;
+  uint *puVar6;
+  undefined8 uVar4;
+  float *pfVar7;
+  double dVar8;
+  double dVar9;
+  double dVar10;
+  double dVar11;
+  float afStack_70 [28];
+  
+  uVar3 = FUN_82a8cfd8();
+  if ((uVar3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8209b110,0x443,0,0xffffffff82000bdc,0xffffffff82097cd0);
+  }
+  iVar5 = dGeomGetClass(uVar3);
+  if (iVar5 != 6) {
+    MyAssertHandler(0xffffffff8209b110,0x444,0,0xffffffff82000bdc,0xffffffff8209b4c8);
+  }
+  puVar6 = (uint *)ODE_GeomGetClassData(uVar3);
+  uVar4 = dGeomGetRotation(uVar3);
+  Phys_OdeMatrix3ToAxis(uVar4,afStack_70,1);
+  pfVar7 = (float *)dGeomGetPosition(uVar3);
+  dVar11 = (double)*pfVar7;
+  dVar10 = (double)pfVar7[1];
+  uVar3 = (ulonglong)*puVar6 - 1;
+  dVar9 = (double)pfVar7[2];
+  if (((longlong)uVar3 < 0) || (2 < (int)uVar3)) {
+    MyAssertHandler(0xffffffff8209b110,0x44c,0,0xffffffff8209b46c,uVar3,0,2);
+  }
+  iVar5 = (int)((uVar3 & 0x3fffffff) << 2);
+  fVar1 = *(float *)((int)afStack_70 + iVar5 + 0xc);
+  fVar2 = *(float *)((int)afStack_70 + iVar5 + 0x18);
+  dVar8 = (double)(ABS(*(float *)((int)afStack_70 + iVar5)) * (float)puVar6[2] + (float)puVar6[1]);
+  *param_2 = (float)(dVar11 - dVar8);
+  param_2[1] = (float)(dVar11 + dVar8);
+  dVar11 = (double)(ABS(fVar1) * (float)puVar6[2] + (float)puVar6[1]);
+  param_2[2] = (float)(dVar10 - dVar11);
+  param_2[3] = (float)(dVar10 + dVar11);
+  dVar10 = (double)(ABS(fVar2) * (float)puVar6[2] + (float)puVar6[1]);
+  param_2[4] = (float)(dVar9 - dVar10);
+  param_2[5] = (float)(dVar9 + dVar10);
+  return;
+}
+
+
+// 082631BA8  Phys_GetGlassAABB  (physics/phys_world_collision.cpp:1113)
+
+void Phys_GetGlassAABB(undefined8 param_1,longlong param_2)
+
+{
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  ulonglong uVar5;
+  int iVar7;
+  int *piVar8;
+  undefined8 uVar6;
+  float *pfVar9;
+  float *pfVar10;
+  longlong lVar11;
+  float afStack_64 [4];
+  float fStack_54;
+  undefined1 auStack_50 [80];
+  
+  uVar5 = FUN_82a8cfd8();
+  if ((uVar5 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8209b110,0x464,0,0xffffffff82000bdc,0xffffffff82097cd0);
+  }
+  iVar7 = dGeomGetClass(uVar5);
+  if (iVar7 != 7) {
+    MyAssertHandler(0xffffffff8209b110,0x465,0,0xffffffff82000bdc,0xffffffff8209b4f4);
+  }
+  piVar8 = (int *)ODE_GeomGetClassData(uVar5);
+  uVar6 = dGeomGetRotation(uVar5);
+  Phys_OdeMatrix3ToAxis(uVar6,auStack_50,1);
+  dGeomGetPosition(uVar5);
+  lVar11 = 3;
+  fVar1 = (float)piVar8[2];
+  param_2 = param_2 + -4;
+  pfVar9 = afStack_64;
+  pfVar10 = &fStack_54;
+  fVar2 = *(float *)(piVar8[1] * 0x20 + *(int *)(*piVar8 + 0x34) + 0x1c);
+  do {
+    pfVar10 = pfVar10 + 3;
+    fVar4 = ABS(*pfVar10);
+    pfVar9 = pfVar9 + 1;
+    fVar3 = *pfVar9;
+    fVar4 = SQRT(-(fVar4 * fVar4 - 1.0)) * fVar2 + fVar4 * fVar1;
+    *(float *)((int)param_2 + 4) = fVar3 - fVar4;
+    param_2 = param_2 + 8;
+    *(float *)param_2 = fVar3 + fVar4;
+    lVar11 = lVar11 + -1;
+  } while (lVar11 != 0);
+  return;
+}
+
+
+// 08262FD00  Phys_GetColliderNull  (physics/phys_world_collision.cpp:1146)
+
+undefined8 Phys_GetColliderNull(void)
+
+{
+  return 0;
 }
 
 
@@ -679,6 +1595,36 @@ Phys_CollideCapsuleCapsuleGeom
 }
 
 
+// 0826320B0  Phys_GetColliderCapsule  (physics/phys_world_collision.cpp:1275)
+
+ulonglong Phys_GetColliderCapsule(longlong param_1)
+
+{
+  return -(ulonglong)(param_1 == 6) & 0xffffffff82631cd8;
+}
+
+
+// 0826320D0  Phys_InitBrushmodelGeomClass  (physics/phys_world_collision.cpp:1287)
+
+void Phys_InitBrushmodelGeomClass(void)
+
+{
+  undefined8 uVar1;
+  undefined8 local_20;
+  undefined8 local_18;
+  undefined4 local_10;
+  
+  local_18 = 0x8263174800000000;
+  local_10 = 0x1000000;
+  local_20 = 0x108262fd00;
+  uVar1 = dCreateGeomClass(&local_20);
+  if ((int)uVar1 != 3) {
+    MyAssertHandler(0xffffffff8209b110,0x51b,0,0xffffffff8209b408,0xffffffff8209b520,uVar1);
+  }
+  return;
+}
+
+
 // 082632160  Phys_InitCollmapGeomClass  (physics/phys_world_collision.cpp:1312)
 
 void Phys_InitCollmapGeomClass(void)
@@ -694,7 +1640,6 @@ void Phys_InitCollmapGeomClass(void)
   local_20 = 0x108262fd00;
   uVar1 = dCreateGeomClass(&local_20);
   if ((int)uVar1 != 4) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8209b110,0x52f,0,0xffffffff8209b408,0xffffffff8209b544,uVar1);
   }
   return;
@@ -716,7 +1661,6 @@ void Phys_InitCylinderGeomClass(void)
   local_20 = 0xc8262fd00;
   uVar1 = dCreateGeomClass(&local_20);
   if ((int)uVar1 != 5) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8209b110,0x543,0,0xffffffff8209b408,0xffffffff8209b564,uVar1);
   }
   return;
@@ -738,7 +1682,6 @@ void Phys_InitCapsuleGeomClass(void)
   local_20 = 0xc826320b0;
   uVar1 = dCreateGeomClass(&local_20);
   if ((int)uVar1 != 6) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8209b110,0x558,0,0xffffffff8209b408,0xffffffff8209b588,uVar1);
   }
   return;
@@ -760,7 +1703,6 @@ void Phys_InitGlassGeomClass(void)
   local_20 = 0x108262fd00;
   uVar1 = dCreateGeomClass(&local_20);
   if ((int)uVar1 != 7) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8209b110,0x56d,0,0xffffffff8209b408,0xffffffff8209b5a8,uVar1);
   }
   return;
@@ -778,87 +1720,147 @@ ulonglong Phys_CreateBrushmodelGeom
   ulonglong uVar2;
   undefined2 *puVar4;
   undefined4 *puVar5;
+  double dVar6;
   
   uVar1 = FUN_82a8cfcc();
   if ((uVar1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8209b110,0x576,0,0xffffffff82000bdc,0xffffffff82092f7c);
   }
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8209b110,0x577,0,0xffffffff82000bdc,0xffffffff82025c18);
   }
   if ((param_3 & 0xffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8209b110,0x578,0,0xffffffff82000bdc,0xffffffff820555fc);
   }
-  if ((param_4 & 0xffffffff) != 0) {
-    iVar3 = CM_GetBrushModel(param_3 & 0xffff);
-    if (*(float *)(iVar3 + 0xc) < 0.0) {
-                    /* WARNING: Subroutine does not return */
-      MyAssertHandler(0xffffffff8209b110,0x57e,0,0xffffffff82000bdc,0xffffffff8209b610);
-    }
-    if (0.0 <= *(float *)(iVar3 + 0x10)) {
-      if (0.0 <= *(float *)(iVar3 + 0x14)) {
-        uVar2 = Phys_GeomAlloc(*(undefined4 *)(*(int *)((int)param_2 + 0x10) + 0x5c));
-        if ((uVar2 & 0xffffffff) != 0) {
-          ODE_GeomCustomInit(uVar2,3,uVar1,param_2);
-          puVar4 = (undefined2 *)ODE_GeomGetClassData(uVar2);
-          *puVar4 = (short)param_3;
-          puVar5 = (undefined4 *)param_4;
-          *(undefined4 *)(puVar4 + 2) = *puVar5;
-          *(undefined4 *)(puVar4 + 4) = puVar5[1];
-          *(undefined4 *)(puVar4 + 6) = puVar5[2];
-        }
-        return uVar2;
-      }
-                    /* WARNING: Subroutine does not return */
-      MyAssertHandler(0xffffffff8209b110,0x580,0,0xffffffff82000bdc,0xffffffff8209b5c8);
-    }
-                    /* WARNING: Subroutine does not return */
+  if ((param_4 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8209b110,0x579,0,0xffffffff82000bdc,0xffffffff8209b634);
+  }
+  iVar3 = CM_GetBrushModel(param_3 & 0xffff);
+  dVar6 = 0.0;
+  if (*(float *)(iVar3 + 0xc) < 0.0) {
+    MyAssertHandler(0xffffffff8209b110,0x57e,0,0xffffffff82000bdc,0xffffffff8209b610);
+  }
+  if ((double)*(float *)(iVar3 + 0x10) < dVar6) {
     MyAssertHandler(0xffffffff8209b110,0x57f,0,0xffffffff82000bdc,0xffffffff8209b5ec);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff8209b110,0x579,0,0xffffffff82000bdc,0xffffffff8209b634);
+  if ((double)*(float *)(iVar3 + 0x14) < dVar6) {
+    MyAssertHandler(0xffffffff8209b110,0x580,0,0xffffffff82000bdc,0xffffffff8209b5c8);
+  }
+  uVar2 = Phys_GeomAlloc(*(undefined4 *)(*(int *)((int)param_2 + 0x10) + 0x5c));
+  if ((uVar2 & 0xffffffff) != 0) {
+    ODE_GeomCustomInit(uVar2,3,uVar1,param_2);
+    puVar4 = (undefined2 *)ODE_GeomGetClassData(uVar2);
+    *puVar4 = (short)param_3;
+    puVar5 = (undefined4 *)param_4;
+    *(undefined4 *)(puVar4 + 2) = *puVar5;
+    *(undefined4 *)(puVar4 + 4) = puVar5[1];
+    *(undefined4 *)(puVar4 + 6) = puVar5[2];
+  }
+  return uVar2;
 }
 
 
 // 082632560  Phys_CreateCollmapGeom  (physics/phys_world_collision.cpp:1425)
 
-void Phys_CreateCollmapGeom(void)
+ulonglong Phys_CreateCollmapGeom
+                    (undefined8 param_1,ulonglong param_2,ulonglong param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  ulonglong uVar1;
+  ulonglong uVar2;
+  undefined4 *puVar3;
+  undefined4 *puVar4;
+  
+  uVar1 = FUN_82a8cfd0();
+  if ((uVar1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8209b110,0x595,0,0xffffffff82000bdc,0xffffffff82092f7c);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8209b110,0x596,0,0xffffffff82000bdc,0xffffffff82025c18);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8209b110,0x597,0,0xffffffff82000bdc,0xffffffff82098dec);
+  }
+  if ((param_4 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8209b110,0x598,0,0xffffffff82000bdc,0xffffffff8209b634);
+  }
+  uVar2 = Phys_GeomAlloc(*(undefined4 *)(*(int *)((int)param_2 + 0x10) + 0x5c));
+  if ((uVar2 & 0xffffffff) != 0) {
+    ODE_GeomCustomInit(uVar2,4,uVar1,param_2);
+    puVar3 = (undefined4 *)ODE_GeomGetClassData(uVar2);
+    puVar4 = (undefined4 *)param_4;
+    puVar3[1] = *puVar4;
+    *puVar3 = (int)param_3;
+    puVar3[2] = puVar4[1];
+    puVar3[3] = puVar4[2];
+  }
+  return uVar2;
 }
 
 
 // 08262FD08  Phys_CreateCylinderGeom  (physics/phys_world_collision.cpp:1447)
 
-void Phys_CreateCylinderGeom(void)
+ulonglong Phys_CreateCylinderGeom(undefined8 param_1,undefined8 param_2,undefined4 *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  undefined8 uVar1;
+  ulonglong uVar2;
+  undefined4 *puVar3;
+  
+  uVar1 = FUN_82a8cfd8();
+  uVar2 = Phys_GeomAlloc(*(undefined4 *)(*(int *)((int)param_2 + 0x10) + 0x5c));
+  if ((uVar2 & 0xffffffff) != 0) {
+    ODE_GeomCustomInit(uVar2,5,uVar1,param_2);
+    puVar3 = (undefined4 *)ODE_GeomGetClassData(uVar2);
+    *puVar3 = *param_3;
+    puVar3[1] = param_3[1];
+    puVar3[2] = param_3[2];
+  }
+  return uVar2;
 }
 
 
 // 08262FD88  Phys_CreateCapsuleGeom  (physics/phys_world_collision.cpp:1466)
 
-void Phys_CreateCapsuleGeom(void)
+ulonglong Phys_CreateCapsuleGeom(undefined8 param_1,undefined8 param_2,undefined4 *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  undefined8 uVar1;
+  ulonglong uVar2;
+  undefined4 *puVar3;
+  
+  uVar1 = FUN_82a8cfd8();
+  uVar2 = Phys_GeomAlloc(*(undefined4 *)(*(int *)((int)param_2 + 0x10) + 0x5c));
+  if ((uVar2 & 0xffffffff) != 0) {
+    ODE_GeomCustomInit(uVar2,6,uVar1,param_2);
+    puVar3 = (undefined4 *)ODE_GeomGetClassData(uVar2);
+    *puVar3 = *param_3;
+    puVar3[1] = param_3[1];
+    puVar3[2] = param_3[2];
+  }
+  return uVar2;
 }
 
 
 // 08262FE08  Phys_CreateGlassGeom  (physics/phys_world_collision.cpp:1485)
 
-void Phys_CreateGlassGeom(void)
+ulonglong Phys_CreateGlassGeom(undefined8 param_1,undefined8 param_2,undefined4 *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  undefined8 uVar1;
+  ulonglong uVar2;
+  undefined4 *puVar3;
+  
+  uVar1 = FUN_82a8cfd8();
+  uVar2 = Phys_GeomAlloc(*(undefined4 *)(*(int *)((int)param_2 + 0x10) + 0x5c));
+  if ((uVar2 & 0xffffffff) != 0) {
+    ODE_GeomCustomInit(uVar2,7,uVar1,param_2);
+    puVar3 = (undefined4 *)ODE_GeomGetClassData(uVar2);
+    *puVar3 = *param_3;
+    puVar3[1] = param_3[1];
+    puVar3[2] = param_3[2];
+    puVar3[3] = param_3[3];
+  }
+  return uVar2;
 }
 

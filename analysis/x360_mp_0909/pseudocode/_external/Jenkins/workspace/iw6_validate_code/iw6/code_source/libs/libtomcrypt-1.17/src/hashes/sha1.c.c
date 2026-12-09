@@ -2,11 +2,219 @@
 
 // 082C73ED0  sha1_compress  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtomcrypt-1.17/src/hashes/sha1.c:49)
 
-void sha1_compress(void)
+undefined8 sha1_compress(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e508();
+  undefined1 uVar1;
+  undefined1 uVar2;
+  uint uVar3;
+  uint uVar4;
+  uint uVar5;
+  uint uVar6;
+  uint uVar7;
+  undefined1 *puVar8;
+  uint *puVar9;
+  uint *puVar10;
+  uint *puVar11;
+  uint *puVar12;
+  undefined2 uVar13;
+  undefined4 uVar14;
+  undefined4 uVar15;
+  uintptr_t _StackCookie;
+  int iVar16;
+  uint *puVar17;
+  uint uVar18;
+  ulonglong uVar19;
+  int iVar20;
+  ulonglong uVar21;
+  int iVar22;
+  uint uVar23;
+  undefined4 *puVar24;
+  uint uVar25;
+  uint uVar26;
+  ulonglong uVar27;
+  ulonglong uVar28;
+  ulonglong uVar29;
+  ulonglong uVar30;
+  ulonglong uVar31;
+  ulonglong uVar32;
+  longlong lVar33;
+  undefined4 auStack_1c0 [4];
+  undefined1 local_1b0 [6];
+  undefined4 auStack_1aa [13];
+  uint local_174 [65];
+  uintptr_t local_70;
+  
+  iVar16 = FUN_82c7e508();
+  _StackCookie = DAT_82e17f60;
+  puVar24 = auStack_1c0;
+  iVar20 = (int)param_2;
+  lVar33 = 4;
+  param_2 = param_2 + 2;
+  local_70 = DAT_82e17f60;
+  do {
+    puVar8 = (undefined1 *)param_2;
+    uVar13 = *(undefined2 *)(puVar8 + -2);
+    uVar1 = *puVar8;
+    uVar14 = *(undefined4 *)(puVar8 + 6);
+    uVar15 = *(undefined4 *)(puVar8 + 10);
+    uVar2 = puVar8[1];
+    *(undefined4 *)(puVar8 + (int)(local_1b0 + (2 - iVar20))) = *(undefined4 *)(puVar8 + 2);
+    *(undefined4 *)(puVar8 + ((int)auStack_1aa - iVar20)) = uVar14;
+    *(undefined4 *)(puVar8 + (int)auStack_1aa + (4 - iVar20)) = uVar15;
+    param_2 = param_2 + 0x10;
+    puVar24 = puVar24 + 4;
+    *puVar24 = CONCAT31(CONCAT21(uVar13,uVar1),uVar2);
+    lVar33 = lVar33 + -1;
+  } while (lVar33 != 0);
+  uVar3 = *(uint *)(iVar16 + 8);
+  uVar31 = (ulonglong)uVar3;
+  uVar4 = *(uint *)(iVar16 + 0xc);
+  uVar30 = (ulonglong)uVar4;
+  puVar17 = local_174;
+  uVar5 = *(uint *)(iVar16 + 0x10);
+  uVar29 = (ulonglong)uVar5;
+  uVar6 = *(uint *)(iVar16 + 0x14);
+  uVar28 = (ulonglong)uVar6;
+  uVar7 = *(uint *)(iVar16 + 0x18);
+  uVar27 = (ulonglong)uVar7;
+  lVar33 = 0x10;
+  do {
+    uVar18 = puVar17[-0xd] ^ puVar17[-7] ^ puVar17[-2] ^ puVar17[-0xf];
+    puVar17[1] = uVar18 << 1 | uVar18 >> 0x1f;
+    uVar23 = puVar17[-0xc] ^ puVar17[-6] ^ puVar17[-1] ^ puVar17[-0xe];
+    uVar25 = puVar17[-0xd] ^ puVar17[-5] ^ puVar17[-0xb] ^ *puVar17;
+    uVar18 = (uVar18 << 1 | uVar18 >> 0x1f) ^ puVar17[-0xc] ^ puVar17[-4] ^ puVar17[-10];
+    puVar17[2] = uVar23 << 1 | uVar23 >> 0x1f;
+    puVar17[3] = uVar25 << 1 | uVar25 >> 0x1f;
+    puVar17 = puVar17 + 4;
+    *puVar17 = uVar18 << 1 | uVar18 >> 0x1f;
+    lVar33 = lVar33 + -1;
+  } while (lVar33 != 0);
+  uVar18 = 0;
+  puVar17 = (uint *)local_1b0;
+  do {
+    puVar9 = puVar17 + 1;
+    uVar21 = (uVar30 & 3) << 0x1e | (uVar30 & 0xffffffff) >> 2;
+    puVar10 = puVar17 + 2;
+    uVar19 = (uVar31 & 3) << 0x1e | (uVar31 & 0xffffffff) >> 2;
+    puVar11 = puVar17 + 3;
+    uVar30 = ((uVar31 & 0x7ffffff) << 5 | (uVar31 & 0xffffffff) >> 0x1b) +
+             ((uVar28 ^ uVar29) & uVar30 ^ uVar28) + (ulonglong)*puVar17 + uVar27 + 0x5a827999;
+    puVar12 = puVar17 + 4;
+    uVar18 = uVar18 + 5;
+    puVar17 = puVar17 + 5;
+    uVar31 = ((uVar30 & 0x7ffffff) << 5 | (uVar30 & 0xffffffff) >> 0x1b) +
+             ((uVar29 ^ uVar21) & uVar31 ^ uVar29) + (ulonglong)*puVar9 + uVar28 + 0x5a827999;
+    uVar27 = (uVar30 & 3) << 0x1e | (uVar30 & 0xffffffff) >> 2;
+    uVar32 = ((uVar31 & 0x7ffffff) << 5 | (uVar31 & 0xffffffff) >> 0x1b) +
+             ((uVar21 ^ uVar19) & uVar30 ^ uVar21) + (ulonglong)*puVar10 + uVar29 + 0x5a827999;
+    uVar28 = (uVar31 & 3) << 0x1e | (uVar31 & 0xffffffff) >> 2;
+    uVar30 = ((uVar32 & 0x7ffffff) << 5 | (uVar32 & 0xffffffff) >> 0x1b) +
+             ((uVar27 ^ uVar19) & uVar31 ^ uVar19) + (ulonglong)*puVar11 + uVar21 + 0x5a827999;
+    uVar29 = (uVar32 & 3) << 0x1e | (uVar32 & 0xffffffff) >> 2;
+    uVar31 = ((uVar30 & 0x7ffffff) << 5 | (uVar30 & 0xffffffff) >> 0x1b) +
+             ((uVar27 ^ uVar28) & uVar32 ^ uVar27) + (ulonglong)*puVar12 + uVar19 + 0x5a827999;
+  } while (uVar18 < 0x14);
+  if (uVar18 < 0x28) {
+    puVar17 = (uint *)(local_1b0 + uVar18 * 4);
+    do {
+      uVar21 = (uVar30 & 3) << 0x1e | (uVar30 & 0xffffffff) >> 2;
+      puVar9 = puVar17 + 2;
+      uVar18 = uVar18 + 5;
+      uVar30 = ((uVar31 & 0x7ffffff) << 5 | (uVar31 & 0xffffffff) >> 0x1b) +
+               (uVar28 ^ uVar29 ^ uVar30) + (ulonglong)*puVar17 + uVar27 + 0x6ed9eba1;
+      uVar19 = (uVar31 & 3) << 0x1e | (uVar31 & 0xffffffff) >> 2;
+      puVar10 = puVar17 + 3;
+      puVar11 = puVar17 + 4;
+      uVar27 = (uVar30 & 3) << 0x1e | (uVar30 & 0xffffffff) >> 2;
+      uVar31 = ((uVar30 & 0x7ffffff) << 5 | (uVar30 & 0xffffffff) >> 0x1b) +
+               (uVar29 ^ uVar21 ^ uVar31) + (ulonglong)puVar17[1] + uVar28 + 0x6ed9eba1;
+      puVar17 = puVar17 + 5;
+      uVar28 = (uVar31 & 3) << 0x1e | (uVar31 & 0xffffffff) >> 2;
+      uVar32 = ((uVar31 & 0x7ffffff) << 5 | (uVar31 & 0xffffffff) >> 0x1b) +
+               (uVar30 ^ uVar21 ^ uVar19) + (ulonglong)*puVar9 + uVar29 + 0x6ed9eba1;
+      uVar29 = (uVar32 & 3) << 0x1e | (uVar32 & 0xffffffff) >> 2;
+      uVar30 = ((uVar32 & 0x7ffffff) << 5 | (uVar32 & 0xffffffff) >> 0x1b) +
+               (uVar27 ^ uVar31 ^ uVar19) + (ulonglong)*puVar10 + uVar21 + 0x6ed9eba1;
+      uVar31 = ((uVar30 & 0x7ffffff) << 5 | (uVar30 & 0xffffffff) >> 0x1b) +
+               (uVar27 ^ uVar28 ^ uVar32) + (ulonglong)*puVar11 + uVar19 + 0x6ed9eba1;
+    } while (uVar18 < 0x28);
+  }
+  if (uVar18 < 0x3c) {
+    puVar17 = (uint *)(local_1b0 + uVar18 * 4);
+    do {
+      uVar21 = (uVar30 & 3) << 0x1e | (uVar30 & 0xffffffff) >> 2;
+      uVar19 = (uVar31 & 3) << 0x1e | (uVar31 & 0xffffffff) >> 2;
+      uVar30 = ((uVar31 & 0x7ffffff) << 5 | (uVar31 & 0xffffffff) >> 0x1b) +
+               ((uVar29 | uVar30) & uVar28 | uVar29 & uVar30) + (ulonglong)*puVar17 + uVar27 +
+               -0x70e44324;
+      puVar9 = puVar17 + 4;
+      uVar31 = ((uVar30 & 0x7ffffff) << 5 | (uVar30 & 0xffffffff) >> 0x1b) +
+               ((uVar21 | uVar31) & uVar29 | uVar21 & uVar31) + (ulonglong)puVar17[1] + uVar28 +
+               -0x70e44324;
+      uVar27 = (uVar30 & 3) << 0x1e | (uVar30 & 0xffffffff) >> 2;
+      uVar29 = ((uVar31 & 0x7ffffff) << 5 | (uVar31 & 0xffffffff) >> 0x1b) +
+               ((uVar30 | uVar19) & uVar21 | uVar30 & uVar19) + (ulonglong)puVar17[2] + uVar29 +
+               -0x70e44324;
+      uVar28 = (uVar31 & 3) << 0x1e | (uVar31 & 0xffffffff) >> 2;
+      uVar30 = ((uVar29 & 0x7ffffff) << 5 | (uVar29 & 0xffffffff) >> 0x1b) +
+               ((uVar27 | uVar31) & uVar19 | uVar27 & uVar31) + (ulonglong)puVar17[3] + uVar21 +
+               -0x70e44324;
+      uVar18 = uVar18 + 5;
+      puVar17 = puVar17 + 5;
+      uVar31 = ((uVar30 & 0x7ffffff) << 5 | (uVar30 & 0xffffffff) >> 0x1b) +
+               ((uVar28 | uVar29) & uVar27 | uVar28 & uVar29) + (ulonglong)*puVar9 + uVar19 +
+               -0x70e44324;
+      uVar29 = (uVar29 & 3) << 0x1e | (uVar29 & 0xffffffff) >> 2;
+    } while (uVar18 < 0x3c);
+  }
+  uVar26 = (uint)uVar27;
+  uVar25 = (uint)uVar28;
+  uVar23 = (uint)uVar29;
+  iVar22 = (int)uVar30;
+  iVar20 = (int)uVar31;
+  if (uVar18 < 0x50) {
+    puVar17 = (uint *)(local_1b0 + uVar18 * 4);
+    do {
+      uVar19 = (uVar30 & 3) << 0x1e | (uVar30 & 0xffffffff) >> 2;
+      uVar32 = ((uVar31 & 0x7ffffff) << 5 | (uVar31 & 0xffffffff) >> 0x1b) +
+               (uVar28 ^ uVar29 ^ uVar30) + (ulonglong)*puVar17 + uVar27 + -0x359d3e2a;
+      uVar21 = (uVar31 & 3) << 0x1e | (uVar31 & 0xffffffff) >> 2;
+      puVar9 = puVar17 + 4;
+      uVar30 = ((uVar32 & 0x7ffffff) << 5 | (uVar32 & 0xffffffff) >> 0x1b) +
+               (uVar29 ^ uVar19 ^ uVar31) + (ulonglong)puVar17[1] + uVar28 + -0x359d3e2a;
+      uVar28 = (uVar32 & 0xffffffff) << 0x1e;
+      uVar27 = (uVar32 & 0xffffffff) >> 2;
+      uVar26 = (uint)uVar28 | (uint)uVar27;
+      uVar27 = uVar28 & 0xffffffff | uVar27;
+      uVar31 = (uVar30 & 0xffffffff) << 0x1e;
+      uVar28 = (uVar30 & 0xffffffff) >> 2;
+      uVar25 = (uint)uVar31 | (uint)uVar28;
+      uVar28 = uVar31 & 0xffffffff | uVar28;
+      uVar29 = ((uVar30 & 0x7ffffff) << 5 | (uVar30 & 0xffffffff) >> 0x1b) +
+               (uVar32 ^ uVar19 ^ uVar21) + (ulonglong)puVar17[2] + uVar29 + -0x359d3e2a;
+      uVar30 = ((uVar29 & 0x7ffffff) << 5 | (uVar29 & 0xffffffff) >> 0x1b) +
+               (uVar27 ^ uVar30 ^ uVar21) + (ulonglong)puVar17[3] + uVar19 + -0x359d3e2a;
+      iVar22 = (int)uVar30;
+      uVar18 = uVar18 + 5;
+      puVar17 = puVar17 + 5;
+      uVar31 = ((uVar30 & 0x7ffffff) << 5 | (uVar30 & 0xffffffff) >> 0x1b) +
+               (uVar27 ^ uVar28 ^ uVar29) + (ulonglong)*puVar9 + uVar21 + -0x359d3e2a;
+      iVar20 = (int)uVar31;
+      uVar19 = (uVar29 & 0xffffffff) << 0x1e;
+      uVar29 = (uVar29 & 0xffffffff) >> 2;
+      uVar23 = (uint)uVar19 | (uint)uVar29;
+      uVar29 = uVar19 & 0xffffffff | uVar29;
+    } while (uVar18 < 0x50);
+  }
+  *(uint *)(iVar16 + 8) = uVar3 + iVar20;
+  *(uint *)(iVar16 + 0xc) = uVar4 + iVar22;
+  *(uint *)(iVar16 + 0x10) = uVar5 + uVar23;
+  *(uint *)(iVar16 + 0x14) = uVar6 + uVar25;
+  *(uint *)(iVar16 + 0x18) = uVar7 + uVar26;
+  __security_check_cookie(_StackCookie);
+  return 0;
 }
 
 
@@ -28,21 +236,123 @@ undefined8 sha1_init(undefined8 *param_1)
 
 // 082C744D0  sha1_process  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtomcrypt-1.17/src/hashes/sha1.c:185)
 
-void sha1_process(void)
+undefined8 sha1_process(undefined8 param_1,longlong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  uint uVar1;
+  longlong *plVar3;
+  undefined8 uVar2;
+  int iVar4;
+  ulonglong uVar5;
+  
+  plVar3 = (longlong *)FUN_82c7e524();
+  if (0x40 < *(uint *)((int)plVar3 + 0x1c)) {
+    return 0x10;
+  }
+joined_r0x82c74504:
+  if ((param_3 & 0xffffffff) == 0) {
+    return 0;
+  }
+  uVar1 = *(uint *)((int)plVar3 + 0x1c);
+  if (((ulonglong)uVar1 != 0) || ((param_3 & 0xffffffff) < 0x40)) goto LAB_82c74540;
+  uVar2 = sha1_compress(plVar3,param_2);
+  if ((int)uVar2 != 0) {
+    return uVar2;
+  }
+  param_2 = param_2 + 0x40;
+  param_3 = param_3 - 0x40;
+  goto LAB_82c74598;
+LAB_82c74540:
+  uVar5 = 0x40 - (ulonglong)uVar1;
+  if ((param_3 & 0xffffffff) < (uVar5 & 0xffffffff)) {
+    uVar5 = param_3;
+  }
+  memcpy((void *)((int)plVar3 + uVar1 + 0x20),(void *)param_2,(size_t)uVar5);
+  param_2 = uVar5 + param_2;
+  iVar4 = (size_t)uVar5 + *(int *)((int)plVar3 + 0x1c);
+  param_3 = param_3 - uVar5;
+  *(int *)((int)plVar3 + 0x1c) = iVar4;
+  if (iVar4 == 0x40) {
+    uVar2 = sha1_compress(plVar3,plVar3 + 4);
+    if ((int)uVar2 != 0) {
+      return uVar2;
+    }
+    *(undefined4 *)((int)plVar3 + 0x1c) = 0;
+LAB_82c74598:
+    *plVar3 = *plVar3 + 0x200;
+  }
+  goto joined_r0x82c74504;
 }
 
 
 // 082C745B8  sha1_done  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtomcrypt-1.17/src/hashes/sha1.c:194)
 
-void sha1_done(void)
+undefined8 sha1_done(undefined8 param_1,undefined1 *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  longlong *plVar3;
+  undefined8 uVar2;
+  uint uVar4;
+  
+  plVar3 = (longlong *)FUN_82c7e52c();
+  uVar4 = *(uint *)((int)plVar3 + 0x1c);
+  if (uVar4 < 0x40) {
+    *plVar3 = ((ulonglong)uVar4 & 0x1fffffff) * 8 + *plVar3;
+    ((undefined1 *)(uVar4 + (int)plVar3))[0x20] = 0x80;
+    uVar4 = *(int *)((int)plVar3 + 0x1c) + 1;
+    *(uint *)((int)plVar3 + 0x1c) = uVar4;
+    if (0x38 < uVar4) {
+      while (uVar4 < 0x40) {
+        ((undefined1 *)((int)plVar3 + *(int *)((int)plVar3 + 0x1c)))[0x20] = 0;
+        iVar1 = *(int *)((int)plVar3 + 0x1c);
+        *(int *)((int)plVar3 + 0x1c) = iVar1 + 1;
+        uVar4 = iVar1 + 1;
+      }
+      sha1_compress(plVar3,plVar3 + 4);
+      *(undefined4 *)((int)plVar3 + 0x1c) = 0;
+    }
+    uVar4 = *(uint *)((int)plVar3 + 0x1c);
+    while (uVar4 < 0x38) {
+      ((undefined1 *)((int)plVar3 + *(int *)((int)plVar3 + 0x1c)))[0x20] = 0;
+      uVar4 = *(int *)((int)plVar3 + 0x1c) + 1;
+      *(uint *)((int)plVar3 + 0x1c) = uVar4;
+    }
+    *(undefined1 *)(plVar3 + 0xb) = *(undefined1 *)plVar3;
+    *(undefined1 *)((int)plVar3 + 0x59) = *(undefined1 *)((int)plVar3 + 1);
+    *(undefined1 *)((int)plVar3 + 0x5a) = *(undefined1 *)((int)plVar3 + 2);
+    *(undefined1 *)((int)plVar3 + 0x5b) = *(undefined1 *)((int)plVar3 + 3);
+    *(undefined1 *)((int)plVar3 + 0x5c) = *(undefined1 *)((int)plVar3 + 4);
+    *(undefined1 *)((int)plVar3 + 0x5d) = *(undefined1 *)((int)plVar3 + 5);
+    *(undefined1 *)((int)plVar3 + 0x5e) = *(undefined1 *)((int)plVar3 + 6);
+    *(char *)((int)plVar3 + 0x5f) = (char)*plVar3;
+    sha1_compress(plVar3,plVar3 + 4);
+    uVar2 = 0;
+    *param_2 = *(undefined1 *)(plVar3 + 1);
+    param_2[1] = *(undefined1 *)((int)plVar3 + 9);
+    param_2[2] = *(undefined1 *)((int)plVar3 + 10);
+    param_2[3] = (char)*(undefined4 *)(plVar3 + 1);
+    param_2[4] = *(undefined1 *)((int)plVar3 + 0xc);
+    param_2[5] = *(undefined1 *)((int)plVar3 + 0xd);
+    param_2[6] = *(undefined1 *)((int)plVar3 + 0xe);
+    param_2[7] = (char)*(undefined4 *)((int)plVar3 + 0xc);
+    param_2[8] = *(undefined1 *)(plVar3 + 2);
+    param_2[9] = *(undefined1 *)((int)plVar3 + 0x11);
+    param_2[10] = *(undefined1 *)((int)plVar3 + 0x12);
+    param_2[0xb] = (char)*(undefined4 *)(plVar3 + 2);
+    param_2[0xc] = *(undefined1 *)((int)plVar3 + 0x14);
+    param_2[0xd] = *(undefined1 *)((int)plVar3 + 0x15);
+    param_2[0xe] = *(undefined1 *)((int)plVar3 + 0x16);
+    param_2[0xf] = (char)*(undefined4 *)((int)plVar3 + 0x14);
+    param_2[0x10] = *(undefined1 *)(plVar3 + 3);
+    param_2[0x11] = *(undefined1 *)((int)plVar3 + 0x19);
+    param_2[0x12] = *(undefined1 *)((int)plVar3 + 0x1a);
+    param_2[0x13] = (char)*(undefined4 *)(plVar3 + 3);
+  }
+  else {
+    uVar2 = 0x10;
+  }
+  return uVar2;
 }
 
 

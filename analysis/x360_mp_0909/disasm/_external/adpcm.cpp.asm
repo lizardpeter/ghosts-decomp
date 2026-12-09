@@ -174,6 +174,52 @@ LAB_82c1417c:
 ; 082C14198  LEAPFX::CAudioADPCM::LockForProcess  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/effects/adpcm.cpp:389)
   082C14198  7D8802A6             mfspr r12,LR
   082C1419C  4806A38D             bl 0x82c7e528
+  082C141A0  9421FF80             stwu r1,-0x80(r1)
+  082C141A4  38C00001             li r6,0x1
+  082C141A8  38800001             li r4,0x1
+  082C141AC  7C7F1B78             or r31,r3,r3
+  082C141B0  7CBE2B78             or r30,r5,r5
+  082C141B4  7CFD3B78             or r29,r7,r7
+  082C141B8  4BFEB3E1             bl 0x82bff598
+  082C141BC  7C7C1B79             or. r28,r3,r3
+  082C141C0  41800078             blt 0x82c14238
+  082C141C4  817E0000             lwz r11,0x0(r30)
+  082C141C8  83DD0000             lwz r30,0x0(r29)
+  082C141CC  A14B0002             lhz r10,0x2(r11)
+  082C141D0  5544043E             rlwinm r4,r10,0x0,0x10,0x1f
+  082C141D4  B15F0024             sth r10,0x24(r31)
+  082C141D8  A16B000C             lhz r11,0xc(r11)
+  082C141DC  5563043E             rlwinm r3,r11,0x0,0x10,0x1f
+  082C141E0  B17F0026             sth r11,0x26(r31)
+  082C141E4  A17E000C             lhz r11,0xc(r30)
+  082C141E8  B17F0028             sth r11,0x28(r31)
+  082C141EC  4801889D             bl 0x82c2ca88
+  082C141F0  A17F0028             lhz r11,0x28(r31)
+  082C141F4  546A043E             rlwinm r10,r3,0x0,0x10,0x1f
+  082C141F8  3D2084DA             lis r9,-0x7b26
+  082C141FC  7C8B51D6             mullw r4,r11,r10
+  082C14200  909F0030             stw r4,0x30(r31)
+  082C14204  3CA02097             lis r5,0x2097
+  082C14208  38696CB0             addi r3,r9,0x6cb0
+  082C1420C  38C00000             li r6,0x0
+  082C14210  60A5000A             ori r5,r5,0xa
+  082C14214  4BFE5B2D             bl 0x82bf9d40
+  082C14218  907F002C             stw r3,0x2c(r31)
+  082C1421C  28030000             cmplwi r3,0x0
+  082C14220  41820024             beq 0x82c14244
+  082C14224  A09E000E             lhz r4,0xe(r30)
+  082C14228  3B800000             li r28,0x0
+  082C1422C  A07F0024             lhz r3,0x24(r31)
+  082C14230  480187F1             bl 0x82c2ca20
+  082C14234  907F0038             stw r3,0x38(r31)
+LAB_82c14238:
+  082C14238  7F83E378             or r3,r28,r28
+  082C1423C  38210080             addi r1,r1,0x80
+  082C14240  4806A338             b 0x82c7e578
+LAB_82c14244:
+  082C14244  3F808007             lis r28,-0x7ff9
+  082C14248  639C000E             ori r28,r28,0xe
+  082C1424C  4BFFFFEC             b 0x82c14238
 
 ; 082C14008  LEAPFX::CAudioADPCM::CalcMaxInputFrames  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/effects/adpcm.cpp:459)
   082C14008  7C852378             or r5,r4,r4
@@ -343,6 +389,41 @@ LAB_82c143e4:
 ; 082C14068  operator_delete  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/shared/memhlp.h:889)
   082C14068  7D8802A6             mfspr r12,LR
   082C1406C  4806A4B9             bl 0x82c7e524
+  082C14070  9421FF80             stwu r1,-0x80(r1)
+  082C14074  8163FFFC             lwz r11,-0x4(r3)
+  082C14078  3D4084DA             lis r10,-0x7b26
+  082C1407C  8363FFF8             lwz r27,-0x8(r3)
+  082C14080  7FCB1850             subf r30,r11,r3
+  082C14084  3BEA6CB0             addi r31,r10,0x6cb0
+  082C14088  3BBEFFF8             subi r29,r30,0x8
+  082C1408C  387F0054             addi r3,r31,0x54
+  082C14090  817EFFF8             lwz r11,-0x8(r30)
+  082C14094  816B0004             lwz r11,0x4(r11)
+  082C14098  3B8BFFF8             subi r28,r11,0x8
+  082C1409C  480A5461             bl 0x82cb94fc
+  082C140A0  815EFFF8             lwz r10,-0x8(r30)
+  082C140A4  39600001             li r11,0x1
+  082C140A8  387F0054             addi r3,r31,0x54
+  082C140AC  812A0000             lwz r9,0x0(r10)
+  082C140B0  810A0004             lwz r8,0x4(r10)
+  082C140B4  7D29E850             subf r9,r9,r29
+  082C140B8  80EA0008             lwz r7,0x8(r10)
+  082C140BC  0CC80000             twllei r8,0x0
+  082C140C0  7D294396             divwu r9,r9,r8
+  082C140C4  7D6B4830             slw r11,r11,r9
+  082C140C8  7D6B3A78             xor r11,r11,r7
+  082C140CC  916A0008             stw r11,0x8(r10)
+  082C140D0  480A541D             bl 0x82cb94ec
+  082C140D4  813F0010             lwz r9,0x10(r31)
+  082C140D8  576A147A             rlwinm r10,r27,0x2,0x11,0x1d
+  082C140DC  397F0014             addi r11,r31,0x14
+  082C140E0  7D3C4850             subf r9,r28,r9
+  082C140E4  913F0010             stw r9,0x10(r31)
+  082C140E8  7D2A582E             lwzx r9,r10,r11
+  082C140EC  7D3C4850             subf r9,r28,r9
+  082C140F0  7D2A592E             stwx r9,r10,r11
+  082C140F4  38210080             addi r1,r1,0x80
+  082C140F8  4806A47C             b 0x82c7e574
 
 ; 082C14500  [thunk]:LEAPFX::CAudioADPCM::AddRef`adjustor{32}'  (line unknown)
   082C14500  3863FFE0             subi r3,r3,0x20

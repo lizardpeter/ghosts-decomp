@@ -26,11 +26,55 @@ void bdFacebookFriend___bdFacebookFriend(undefined4 *param_1)
 
 // 082C68488  bdFacebookFriend::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdFacebook/bdFacebookFriend.cpp:22)
 
-void bdFacebookFriend__deserialize(void)
+undefined8 bdFacebookFriend__deserialize(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  bool bVar1;
+  int iVar2;
+  char cVar3;
+  undefined4 *puVar4;
+  undefined8 uVar5;
+  
+  iVar2 = FUN_82c7e52c();
+  puVar4 = (undefined4 *)param_2;
+  cVar3 = bdByteBuffer__readUInt64(*puVar4,iVar2 + 8);
+  if (cVar3 == '\0') {
+LAB_82c684e0:
+    bVar1 = false;
+  }
+  else {
+    cVar3 = bdByteBuffer__readString(*puVar4,iVar2 + 0x10,0x80);
+    bVar1 = true;
+    if (cVar3 == '\0') goto LAB_82c684e0;
+  }
+  if (bVar1) {
+    cVar3 = bdByteBuffer__readUInt64(*puVar4,iVar2 + 0x90);
+    bVar1 = true;
+    if (cVar3 == '\0') goto LAB_82c68504;
+  }
+  else {
+LAB_82c68504:
+    bVar1 = false;
+  }
+  if (bVar1) {
+    cVar3 = bdByteBuffer__readString(*puVar4,iVar2 + 0x98,0x40);
+    bVar1 = true;
+    if (cVar3 == '\0') goto LAB_82c6852c;
+  }
+  else {
+LAB_82c6852c:
+    bVar1 = false;
+  }
+  *(undefined4 *)(iVar2 + 0x118) = 0x40;
+  if (bVar1) {
+    cVar3 = bdByteBuffer__readBlob(*puVar4,iVar2 + 0xd8,iVar2 + 0x118);
+    uVar5 = 1;
+    if (cVar3 != '\0') goto LAB_82c68560;
+  }
+  uVar5 = 0;
+LAB_82c68560:
+  bdReference<bdByteBuffer>___bdReference<bdByteBuffer>(param_2);
+  return uVar5;
 }
 
 

@@ -16,6 +16,39 @@ double CubicInterpolate(double param_1,double param_2,double param_3,double para
 }
 
 
+// 0823BF8A8  PerturbationPoint  (cgame/cg_shellshock.cpp:179)
+
+void PerturbationPoint(undefined8 param_1,undefined8 param_2)
+
+{
+  undefined8 uVar1;
+  double extraout_f1;
+  double dVar2;
+  double dVar3;
+  double dVar4;
+  double dVar5;
+  double dVar6;
+  
+  uVar1 = FUN_82a8d438();
+  dVar5 = (double)(float)(extraout_f1 * extraout_f1);
+  dVar6 = 3.1415927410125732;
+  do {
+    dVar2 = (double)I_crandom();
+    dVar4 = (double)(float)(dVar2 * dVar6);
+    dVar2 = sin(dVar4);
+    dVar3 = (double)(float)dVar2;
+    dVar2 = cos(dVar4);
+    dVar4 = (double)(float)dVar2;
+    dVar2 = (double)I_random();
+    *(float *)param_2 = (float)(dVar2 * dVar4);
+    ((float *)param_2)[1] = (float)(dVar2 * dVar3);
+    dVar2 = (double)Vec2DistanceSq(uVar1,param_2);
+  } while (dVar2 < dVar5);
+  FUN_82a8d484();
+  return;
+}
+
+
 // 082ABA370  `dynamic_initializer_for_'COSINE_MELEE_ORIENT_ANGLE''  (bgame/bg_public.h:195)
 
 void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)
@@ -34,8 +67,51 @@ void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)
 void CG_PrintPerturbationPoints(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  longlong lVar1;
+  float *pfVar2;
+  float *pfVar3;
+  double dVar4;
+  double dVar5;
+  double dVar6;
+  double dVar7;
+  double dVar8;
+  float fStack_444;
+  float local_440 [272];
+  
   FUN_82a8cfdc();
+  FUN_82a8d438();
+  PerturbationPoint(0x3fe0000000000000,0xffffffff82193808,local_440);
+  lVar1 = 0x7f;
+  dVar7 = 0.25;
+  dVar8 = 3.1415927410125732;
+  pfVar3 = local_440;
+  do {
+    pfVar2 = pfVar3 + 2;
+    do {
+      dVar4 = (double)I_crandom();
+      dVar6 = (double)(float)(dVar4 * dVar8);
+      dVar4 = sin(dVar6);
+      dVar5 = (double)(float)dVar4;
+      dVar4 = cos(dVar6);
+      dVar6 = (double)(float)dVar4;
+      dVar4 = (double)I_random();
+      *pfVar2 = (float)(dVar4 * dVar6);
+      pfVar3[3] = (float)(dVar4 * dVar5);
+      dVar4 = (double)Vec2DistanceSq(pfVar3,pfVar2);
+    } while (dVar4 < dVar7);
+    lVar1 = lVar1 + -1;
+    pfVar3 = pfVar2;
+  } while (lVar1 != 0);
+  lVar1 = 0x80;
+  pfVar3 = &fStack_444;
+  do {
+    pfVar2 = pfVar3 + 1;
+    pfVar3 = pfVar3 + 2;
+    Com_Printf(0x11,0xffffffff820338e4,(double)*pfVar2,(double)*pfVar3);
+    lVar1 = lVar1 + -1;
+  } while (lVar1 != 0);
+  FUN_82a8d484();
+  return;
 }
 
 
@@ -45,32 +121,50 @@ void CG_PerturbCamera(int param_1)
 
 {
   float fVar1;
+  double dVar2;
+  double dVar3;
+  double dVar4;
   float local_70;
   float local_6c;
   float local_68;
-  undefined1 auStack_64 [12];
+  float local_64;
+  float local_60;
+  float local_5c;
   undefined4 local_58;
   undefined4 local_54;
   undefined4 local_50;
+  undefined1 auStack_40 [48];
   
   local_6c = *(float *)(param_1 + 0x391d0);
-  if ((local_6c == 0.0) && (*(float *)(param_1 + 0x391d4) == 0.0)) {
-    return;
+  if ((local_6c != 0.0) || (*(float *)(param_1 + 0x391d4) != 0.0)) {
+    local_68 = *(float *)(param_1 + 0x391d4);
+    local_58 = 0;
+    local_54 = 0;
+    dVar4 = 1.0;
+    local_50 = 0x3f800000;
+    dVar3 = (double)SQRT(local_68 * local_68 + local_6c * local_6c + 1.0);
+    dVar2 = dVar4;
+    if (-dVar3 < 0.0) {
+      dVar2 = dVar3;
+    }
+    local_70 = (float)(1.0 / dVar2);
+    local_6c = local_70 * local_6c;
+    local_68 = local_70 * local_68;
+    Vec3Cross(&local_58,&local_70,&local_64);
+    dVar3 = (double)SQRT(local_5c * local_5c + local_64 * local_64 + local_60 * local_60);
+    dVar2 = dVar4;
+    if (-dVar3 < 0.0) {
+      dVar2 = dVar3;
+    }
+    fVar1 = (float)(dVar4 / dVar2);
+    local_64 = local_64 * fVar1;
+    local_60 = local_60 * fVar1;
+    local_5c = local_5c * fVar1;
+    Vec3Cross(&local_70,&local_64,&local_58);
+    AxisCopy(param_1 + 0x217b0,auStack_40);
+    MatrixMultiply(&local_70,auStack_40,param_1 + 0x217b0);
   }
-  local_68 = *(float *)(param_1 + 0x391d4);
-  local_58 = 0;
-  local_54 = 0;
-  local_50 = 0x3f800000;
-  fVar1 = SQRT(local_68 * local_68 + local_6c * local_6c + 1.0);
-  local_70 = 1.0;
-  if (-fVar1 < 0.0) {
-    local_70 = fVar1;
-  }
-  local_70 = 1.0 / local_70;
-  local_6c = local_70 * local_6c;
-  local_68 = local_70 * local_68;
-                    /* WARNING: Subroutine does not return */
-  Vec3Cross(&local_58,&local_70,auStack_64);
+  return;
 }
 
 
@@ -126,11 +220,52 @@ int CG_GetShellShockBlendTime(void)
 
 // 0823BF008  CG_DrawShellShockSavedScreenBlendBlurred  (cgame/cg_shellshock.cpp:284)
 
-void CG_DrawShellShockSavedScreenBlendBlurred(void)
+void CG_DrawShellShockSavedScreenBlendBlurred(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  undefined8 uVar1;
+  int iVar2;
+  float *pfVar3;
+  
+  uVar1 = FUN_82a8cfd8();
+  iVar2 = CG_GetLocalClientGlobals();
+  if ((int)param_2 < 1) {
+    *(undefined4 *)(iVar2 + 0x391dc) = 0;
+    *(undefined4 *)(iVar2 + 0x391d8) = 0;
+  }
+  else {
+    if (*(int *)(iVar2 + 0x391dc) != 0) {
+      pfVar3 = (float *)CG_GetLocalClientViewParams(uVar1);
+      R_AddCmdBlendSavedScreenShockBlurred
+                ((double)*pfVar3,(double)pfVar3[1],(double)pfVar3[2],(double)pfVar3[3],param_2);
+    }
+    if (*(int *)(iVar2 + 0x391e0) == 0) {
+      SaveScreenToBuffer(uVar1);
+      *(int *)(iVar2 + 0x391dc) = 1;
+    }
+    else {
+      *(undefined4 *)(iVar2 + 0x391d8) = 1;
+    }
+  }
+  return;
+}
+
+
+// 0823BFC58  BlendSmooth  (cgame/cg_shellshock.cpp:319)
+
+double BlendSmooth(double param_1)
+
+{
+  double dVar1;
+  double _X;
+  double dVar2;
+  
+  dVar2 = 0.5;
+  _X = (double)((float)(param_1 - 0.5) * 3.1415927);
+  dVar1 = sin(_X);
+  dVar1 = (double)(float)dVar1;
+  cos(_X);
+  return (double)(float)((double)(float)(dVar1 + 1.0) * dVar2);
 }
 
 
@@ -139,8 +274,57 @@ void CG_DrawShellShockSavedScreenBlendBlurred(void)
 void CG_DrawShellShockSavedScreenBlendFlashed(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined8 uVar1;
+  int iVar2;
+  float *pfVar3;
+  longlong lVar4;
+  double dVar5;
+  double dVar6;
+  undefined8 uVar7;
+  undefined8 uVar8;
+  double dVar9;
+  double dVar10;
+  double dVar11;
+  
+  uVar1 = FUN_82a8cfdc();
+  iVar2 = CG_GetLocalClientGlobals();
+  if (((*(uint *)(iVar2 + 0x391c4) == 0) || ((int)*(uint *)(iVar2 + 0x391c8) < 1)) ||
+     (lVar4 = ((ulonglong)*(uint *)(iVar2 + 0x391c8) - (ulonglong)*(uint *)(iVar2 + 0x164c0)) +
+              (ulonglong)*(uint *)(iVar2 + 0x391c4), lVar4 < 1)) {
+    *(undefined4 *)(iVar2 + 0x391dc) = 0;
+    *(undefined4 *)(iVar2 + 0x391d8) = 0;
+  }
+  else {
+    dVar11 = 1.0;
+    dVar5 = (double)(longlong)(int)lVar4;
+    dVar10 = (double)(longlong)*(int *)(*(int *)(iVar2 + 0x391c0) + 8);
+    dVar9 = (double)(longlong)*(int *)(*(int *)(iVar2 + 0x391c0) + 0xc);
+    dVar6 = dVar11;
+    if (dVar5 < dVar10) {
+      dVar6 = (double)(float)(dVar5 / dVar10);
+    }
+    if (dVar5 < dVar9) {
+      dVar11 = (double)(float)(dVar5 / dVar9);
+    }
+    uVar7 = BlendSmooth(dVar6);
+    uVar8 = BlendSmooth(dVar11);
+    if (*(int *)(iVar2 + 0x391dc) == 0) {
+      if (*(int *)(iVar2 + 0x391e0) == 0) {
+        SaveScreenToBuffer(uVar1);
+        *(int *)(iVar2 + 0x391dc) = 1;
+      }
+      else {
+        *(undefined4 *)(iVar2 + 0x391d8) = 1;
+      }
+    }
+    else {
+      CG_EndSceneCmds();
+      pfVar3 = (float *)CG_GetLocalClientViewParams(uVar1);
+      R_AddCmdBlendSavedScreenShockFlashed
+                (uVar7,uVar8,(double)*pfVar3,(double)pfVar3[1],(double)pfVar3[2],(double)pfVar3[3]);
+    }
+  }
+  return;
 }
 
 
@@ -233,33 +417,251 @@ void EndShellShock(undefined8 param_1)
 }
 
 
-// 0823BF5A8  UpdateShellShockLookControl  (cgame/cg_shellshock.cpp:567)
+// 0823BF308  UpdateShellShockSound  (cgame/cg_shellshock.cpp:479)
 
-void UpdateShellShockLookControl(void)
+void UpdateShellShockSound(undefined8 param_1,ulonglong param_2,longlong param_3,longlong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  float fVar1;
+  uint uVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  int iVar6;
+  int iVar7;
+  longlong lVar8;
+  int iVar9;
+  
+  uVar3 = FUN_82a8cfcc();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82033890,0x1e7,0,0xffffffff82000bdc,0xffffffff82033888);
+  }
+  if ((int)param_3 < 0) {
+    MyAssertHandler(0xffffffff82033890,0x1e8,0,0xffffffff82000bdc,0xffffffff820208b0);
+  }
+  if ((int)param_4 < 0) {
+    MyAssertHandler(0xffffffff82033890,0x1e9,0,0xffffffff82000bdc,0xffffffff82033878);
+  }
+  iVar7 = (int)param_2;
+  if (*(char *)(iVar7 + 0x20) == '\0') {
+    EndShellShockSound(uVar3);
+  }
+  else {
+    uVar2 = *(uint *)(iVar7 + 0x128);
+    lVar8 = ((ulonglong)*(uint *)(iVar7 + 0x344) - param_3) + (ulonglong)uVar2 + param_4;
+    if ((int)param_3 < *(int *)(iVar7 + 0x124)) {
+      SND_SetEnvironmentEffects
+                ((double)*(float *)(iVar7 + 300),(double)*(float *)(iVar7 + 0x130),3,param_2 + 0x134
+                );
+      SND_SetChannelVolumes(4,param_2 + 0x144,(ulonglong)*(uint *)(iVar7 + 0x124) - param_3);
+    }
+    else {
+      iVar6 = (int)lVar8;
+      if ((int)uVar2 < iVar6) {
+        SND_SetEnvironmentEffects
+                  ((double)*(float *)(iVar7 + 300),(double)*(float *)(iVar7 + 0x130),3,
+                   param_2 + 0x134);
+        SND_SetChannelVolumes(4,param_2 + 0x144,0);
+      }
+      else if ((-1 < iVar6) && (iVar6 < (int)uVar2)) {
+        SND_DeactivateEnvironmentEffects(3,lVar8);
+        SND_DeactivateChannelVolumes(4,lVar8);
+      }
+    }
+    lVar8 = ((ulonglong)*(uint *)(iVar7 + 0x348) - param_3) + (ulonglong)*(uint *)(iVar7 + 0x34c) +
+            param_4;
+    if (0 < lVar8) {
+      uVar4 = CL_PickSoundAlias(param_2 + 0x21);
+      uVar5 = CL_PickSoundAlias(param_2 + 0x61);
+      iVar6 = *(int *)(iVar7 + 0x348);
+      if ((iVar6 == 0) || (iVar9 = (int)lVar8, iVar6 < iVar9)) {
+        fVar1 = 0.0;
+      }
+      else {
+        fVar1 = 1.0 - (float)(longlong)iVar9 / (float)(longlong)iVar6;
+      }
+      SND_PlayBlendedSoundAliases((double)fVar1,uVar4,uVar5);
+    }
+    iVar6 = CG_GetLocalClientGlobals(uVar3);
+    uVar2 = *(uint *)(iVar6 + 0x164c0);
+    param_4 = ((ulonglong)uVar2 - param_3) + (ulonglong)*(uint *)(iVar7 + 0x34c) + param_4;
+    iVar7 = (int)param_4;
+    if ((int)uVar2 < iVar7) {
+      if (*(int *)(iVar6 + 0x391e4) == 0) {
+        return;
+      }
+      param_4 = 0;
+      lVar8 = param_2 + 0xe1;
+      *(int *)(iVar6 + 0x391e4) = 0;
+    }
+    else {
+      if (iVar7 == *(int *)(iVar6 + 0x391e4)) {
+        return;
+      }
+      *(int *)(iVar6 + 0x391e4) = iVar7;
+      lVar8 = param_2 + 0xa1;
+      param_4 = (ulonglong)uVar2 - param_4;
+    }
+    uVar3 = CL_PickSoundAlias(lVar8);
+    SND_PlaySoundAlias(uVar3,0x7ff,0xffffffff82193808,param_4,1);
+  }
+  return;
+}
+
+
+// 0823BF5A8  UpdateShellShockLookControl  (cgame/cg_shellshock.cpp:567)
+
+void UpdateShellShockLookControl(undefined8 param_1,ulonglong param_2,int param_3,int param_4)
+
+{
+  undefined8 uVar1;
+  int iVar2;
+  int iVar3;
+  double dVar4;
+  double dVar5;
+  
+  uVar1 = FUN_82a8cfd0();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82033890,0x23b,0,0xffffffff82000bdc,0xffffffff82033888);
+  }
+  if (param_3 < 0) {
+    MyAssertHandler(0xffffffff82033890,0x23c,0,0xffffffff82000bdc,0xffffffff820208b0);
+  }
+  if (param_4 < 0) {
+    MyAssertHandler(0xffffffff82033890,0x23d,0,0xffffffff82000bdc,0xffffffff82033878);
+  }
+  iVar2 = (int)param_2;
+  if (*(char *)(iVar2 + 0x350) == '\0') {
+    iVar2 = CG_GetLocalClientGlobals(uVar1);
+    *(undefined4 *)(iVar2 + 0x391cc) = 0x3f800000;
+    CL_CapTurnRate(0,uVar1);
+  }
+  else {
+    param_4 = param_4 - param_3;
+    dVar5 = 1.0;
+    dVar4 = dVar5;
+    if (param_4 < *(int *)(iVar2 + 0x354)) {
+      if (param_4 < 1) {
+        EndShellShockLookControl(uVar1);
+        return;
+      }
+      dVar4 = (double)((float)(longlong)param_4 / (float)(longlong)*(int *)(iVar2 + 0x354));
+    }
+    iVar3 = CG_GetLocalClientGlobals(uVar1);
+    if (dVar4 == dVar5) {
+      *(float *)(iVar3 + 0x391cc) = *(float *)(iVar2 + 0x358);
+      CL_CapTurnRate((double)*(float *)(iVar2 + 0x35c),(double)*(float *)(iVar2 + 0x360),uVar1);
+    }
+    else {
+      *(float *)(iVar3 + 0x391cc) =
+           (float)((double)(float)((double)*(float *)(iVar2 + 0x358) - dVar5) * dVar4 + dVar5);
+      CL_CapTurnRate((double)(*(float *)(iVar2 + 0x35c) * (float)(dVar5 / dVar4)),
+                     (double)(*(float *)(iVar2 + 0x360) * (float)(dVar5 / dVar4)),uVar1);
+    }
+  }
+  return;
 }
 
 
 // 0823BFE80  UpdateShellShockCamera  (cgame/cg_shellshock.cpp:610)
 
-void UpdateShellShockCamera(void)
+void UpdateShellShockCamera(undefined8 param_1,ulonglong param_2,longlong param_3,longlong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  float fVar1;
+  undefined8 uVar2;
+  int iVar3;
+  int iVar4;
+  double dVar5;
+  double dVar6;
+  double dVar7;
+  double dVar8;
+  double dVar9;
+  
+  uVar2 = FUN_82a8cfd4();
+  if (param_4 - param_3 < 1) {
+    iVar3 = CG_GetLocalClientGlobals();
+    *(undefined4 *)(iVar3 + 0x391d0) = 0;
+    *(undefined4 *)(iVar3 + 0x391d4) = 0;
+  }
+  else if (*(int *)(DAT_82dba88c + 0x10) != 2) {
+    if ((param_2 & 0xffffffff) == 0) {
+      MyAssertHandler(0xffffffff82033890,0x27b,0,0xffffffff82000bdc,0xffffffff82033888);
+    }
+    iVar3 = (int)param_2;
+    iVar4 = (int)(param_4 - param_3);
+    fVar1 = 1.0;
+    if (iVar4 < *(int *)(iVar3 + 0x14)) {
+      fVar1 = (float)(longlong)iVar4 / (float)(longlong)*(int *)(iVar3 + 0x14);
+    }
+    dVar7 = (double)(*(float *)(iVar3 + 0x18) * (float)(longlong)(int)param_3);
+    dVar9 = (double)(-(fVar1 * 2.0 - 3.0) * fVar1 * fVar1 * *(float *)(iVar3 + 0x1c));
+    dVar5 = floor(dVar7);
+    iVar3 = ((int)param_4 * 0x3d + (int)dVar5 & 0x7fU) * 8;
+    dVar8 = (double)(float)(dVar7 - (double)(longlong)(int)dVar5);
+    iVar4 = CG_GetLocalClientGlobals(uVar2);
+    dVar6 = (double)*(float *)(&DAT_82033450 + iVar3);
+    dVar7 = (double)*(float *)(&DAT_82033448 + iVar3);
+    dVar5 = (double)(float)((double)(float)((double)(float)((double)*(float *)(&DAT_82033460 + iVar3
+                                                                              ) -
+                                                           (double)*(float *)(&DAT_82033458 + iVar3)
+                                                           ) + dVar6) - dVar7);
+    *(float *)(iVar4 + 0x391d0) =
+         (float)((double)(float)((double)(float)((double)(float)(dVar5 * dVar8 +
+                                                                (double)(float)((double)(float)(
+                                                  dVar7 - dVar6) - dVar5)) * dVar8 +
+                                                (double)(float)((double)*(float *)(&DAT_82033458 +
+                                                                                  iVar3) - dVar7)) *
+                                 dVar8 + dVar6) * dVar9);
+    dVar6 = (double)*(float *)(&DAT_82033454 + iVar3);
+    dVar7 = (double)*(float *)(&DAT_8203344c + iVar3);
+    dVar5 = (double)(float)((double)(float)((double)(float)((double)*(float *)(&DAT_82033464 + iVar3
+                                                                              ) -
+                                                           (double)*(float *)(&DAT_8203345c + iVar3)
+                                                           ) + dVar6) - dVar7);
+    *(float *)(iVar4 + 0x391d4) =
+         (float)((double)(float)((double)(float)((double)(float)(dVar5 * dVar8 +
+                                                                (double)(float)((double)(float)(
+                                                  dVar7 - dVar6) - dVar5)) * dVar8 +
+                                                (double)(float)((double)*(float *)(&DAT_8203345c +
+                                                                                  iVar3) - dVar7)) *
+                                 dVar8 + dVar6) * dVar9);
+  }
+  return;
 }
 
 
 // 0823C0088  CG_UpdateShellShock  (cgame/cg_shellshock.cpp:656)
 
-void CG_UpdateShellShock(void)
+void CG_UpdateShellShock(undefined8 param_1,undefined8 param_2,longlong param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  undefined8 uVar1;
+  longlong lVar2;
+  
+  uVar1 = FUN_82a8cfd8();
+  lVar2 = (ulonglong)DAT_82c9b27c - param_3;
+  if (((int)param_3 == 0) || ((int)lVar2 < 0)) {
+    EndShellShock(uVar1);
+  }
+  else {
+    UpdateShellShockSound();
+    UpdateShellShockLookControl(uVar1,param_2,lVar2,param_4);
+    UpdateShellShockCamera(uVar1,param_2,lVar2,param_4);
+  }
+  return;
+}
+
+
+// 0823BF778  CG_StartShellShock  (cgame/cg_shellshock.cpp:683)
+
+void CG_StartShellShock(int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+
+{
+  *(undefined4 *)(param_1 + 0x391c0) = param_2;
+  *(undefined4 *)(param_1 + 0x391c4) = param_3;
+  *(undefined4 *)(param_1 + 0x391c8) = param_4;
+  return;
 }
 
 
@@ -278,5 +680,21 @@ ulonglong CG_GetFlashbangedRemainingTime(void)
     return 0;
   }
   return -(ulonglong)(*(int *)(*(int *)(iVar1 + 0x391c0) + 0x10) == 1) & uVar2;
+}
+
+
+// 0823BF828  CG_ArchiveShellShock  (cgame/cg_shellshock.cpp:709)
+
+void CG_ArchiveShellShock(undefined8 param_1,ulonglong param_2)
+
+{
+  longlong lVar1;
+  
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82033890,0x2c8,0,0xffffffff82000bdc,0xffffffff82001174);
+  }
+  lVar1 = CG_GetLocalClientGlobals(param_1);
+  MemFile_ArchiveData(param_2,4,lVar1 + 0x391e4);
+  return;
 }
 

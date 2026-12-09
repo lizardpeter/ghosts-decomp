@@ -10,3 +10,9 @@
   0829079F8  13E058C7             vcmpequd v31,v0,v11
 
 ; 0829079D8  __lvx  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/xb2sdk/include/xbox/vectorintrinsics.h:98)
+
+; 082907A10  Vec2UnpackTexCoords  (universal/com_pack.cpp:101)
+  082907A10  3961FFF0             subi r11,r1,0x10
+  082907A14  9061FFF0             stw r3,-0x10(r1)
+  082907A18  39400004             li r10,0x4
+  082907A1C  13E05C07             vcmpneb. v31,v0,v11

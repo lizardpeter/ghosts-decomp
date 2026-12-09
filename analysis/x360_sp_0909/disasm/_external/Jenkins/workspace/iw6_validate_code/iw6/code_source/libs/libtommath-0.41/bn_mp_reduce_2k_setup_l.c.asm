@@ -3,3 +3,30 @@
 ; 082A8CA18  mp_reduce_2k_setup_l  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtommath-0.41/bn_mp_reduce_2k_setup_l.c:20)
   082A8CA18  7D8802A6             mfspr r12,LR
   082A8CA1C  480005C1             bl 0x82a8cfdc
+  082A8CA20  9421FF80             stwu r1,-0x80(r1)
+  082A8CA24  7C7E1B78             or r30,r3,r3
+  082A8CA28  38610050             addi r3,r1,0x50
+  082A8CA2C  7C9D2378             or r29,r4,r4
+  082A8CA30  4BFF9A29             bl 0x82a86458
+  082A8CA34  2F030000             cmpwi cr6,r3,0x0
+  082A8CA38  409A0044             bne cr6,0x82a8ca7c
+  082A8CA3C  7FC3F378             or r3,r30,r30
+  082A8CA40  4BFF9DD9             bl 0x82a86818
+  082A8CA44  7C641B78             or r4,r3,r3
+  082A8CA48  38610050             addi r3,r1,0x50
+  082A8CA4C  4BFF9EA5             bl 0x82a868f0
+  082A8CA50  7C7F1B78             or r31,r3,r3
+  082A8CA54  2F030000             cmpwi cr6,r3,0x0
+  082A8CA58  409A0018             bne cr6,0x82a8ca70
+  082A8CA5C  7FA5EB78             or r5,r29,r29
+  082A8CA60  7FC4F378             or r4,r30,r30
+  082A8CA64  38610050             addi r3,r1,0x50
+  082A8CA68  4BFFC079             bl 0x82a88ae0
+  082A8CA6C  7C7F1B78             or r31,r3,r3
+LAB_82a8ca70:
+  082A8CA70  38610050             addi r3,r1,0x50
+  082A8CA74  4BFF9A6D             bl 0x82a864e0
+  082A8CA78  7FE3FB78             or r3,r31,r31
+LAB_82a8ca7c:
+  082A8CA7C  38210080             addi r1,r1,0x80
+  082A8CA80  480005AC             b 0x82a8d02c

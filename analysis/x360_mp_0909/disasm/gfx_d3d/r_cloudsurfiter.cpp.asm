@@ -3,3 +3,44 @@
 ; 082A5D350  GfxCloudSurfIter::SkipToNextDrawGroup  (gfx_d3d/r_cloudsurfiter.cpp:6)
   082A5D350  7D8802A6             mfspr r12,LR
   082A5D354  482211CD             bl 0x82c7e520
+  082A5D358  9421FF70             stwu r1,-0x90(r1)
+  082A5D35C  81630000             lwz r11,0x0(r3)
+  082A5D360  3940FFFF             li r10,-0x1
+  082A5D364  39200000             li r9,0x0
+  082A5D368  91410050             stw r10,0x50(r1)
+  082A5D36C  3D408200             lis r10,-0x7e00
+  082A5D370  99210052             stb r9,0x52(r1)
+  082A5D374  3D208224             lis r9,-0x7ddc
+  082A5D378  83610050             lwz r27,0x50(r1)
+  082A5D37C  7C7F1B78             or r31,r3,r3
+  082A5D380  810B0000             lwz r8,0x0(r11)
+  082A5D384  3D608224             lis r11,-0x7ddc
+  082A5D388  3BAA0C0C             addi r29,r10,0xc0c
+  082A5D38C  7F7A4038             and r26,r27,r8
+  082A5D390  3BCB2200             addi r30,r11,0x2200
+  082A5D394  3B89225C             addi r28,r9,0x225c
+LAB_82a5d398:
+  082A5D398  817F0000             lwz r11,0x0(r31)
+  082A5D39C  815F0004             lwz r10,0x4(r31)
+  082A5D3A0  7F0B5040             cmplw cr6,r11,r10
+  082A5D3A4  4198001C             blt cr6,0x82a5d3c0
+  082A5D3A8  7F87E378             or r7,r28,r28
+  082A5D3AC  7FA6EB78             or r6,r29,r29
+  082A5D3B0  7FC3F378             or r3,r30,r30
+  082A5D3B4  38A00000             li r5,0x0
+  082A5D3B8  3880004D             li r4,0x4d
+  082A5D3BC  4BE907A5             bl 0x828edb60
+LAB_82a5d3c0:
+  082A5D3C0  817F0000             lwz r11,0x0(r31)
+  082A5D3C4  815F0004             lwz r10,0x4(r31)
+  082A5D3C8  396B0004             addi r11,r11,0x4
+  082A5D3CC  917F0000             stw r11,0x0(r31)
+  082A5D3D0  7F0B5040             cmplw cr6,r11,r10
+  082A5D3D4  419A0014             beq cr6,0x82a5d3e8
+  082A5D3D8  816B0000             lwz r11,0x0(r11)
+  082A5D3DC  7D6AD838             and r10,r11,r27
+  082A5D3E0  7F0AD040             cmplw cr6,r10,r26
+  082A5D3E4  419AFFB4             beq cr6,0x82a5d398
+LAB_82a5d3e8:
+  082A5D3E8  38210090             addi r1,r1,0x90
+  082A5D3EC  48221184             b 0x82c7e570

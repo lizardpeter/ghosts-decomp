@@ -15,8 +15,33 @@ void TRACK_xenon_gamepad(void)
 void GPad_Check(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  char cVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  char *pcVar5;
+  
+  iVar2 = FUN_82a8cfd4();
+  if ((iVar2 < 0) || (3 < iVar2)) {
+    MyAssertHandler(0xffffffff821a7520,0x68,0,0xffffffff82000bdc,0xffffffff821a757c);
+  }
+  iVar4 = iVar2 * 0xac;
+  pcVar5 = &DAT_842144e0 + iVar4;
+  cVar1 = (&DAT_842144e0)[iVar4];
+  iVar3 = XInputGetCapabilities(iVar2,1,&DAT_84214564 + iVar4);
+  *pcVar5 = iVar3 == 0;
+  iVar3 = XInputGetCapabilities(iVar2,2,&DAT_84214578 + iVar4);
+  (&DAT_842144e1)[iVar4] = iVar3 == 0;
+  if (((DAT_842144d8 == (code *)0x0) || (cVar1 == '\0')) || (*pcVar5 != '\0')) {
+    if (((DAT_842144d4 != (code *)0x0) && (cVar1 == '\0')) && (*pcVar5 != '\0')) {
+      (*DAT_842144d4)(iVar2);
+    }
+  }
+  else {
+    GPad_ResetState(iVar2);
+    (*DAT_842144d8)(iVar2);
+  }
+  return;
 }
 
 
@@ -39,7 +64,6 @@ void GPad_RefreshAll(void)
   pcVar4 = &DAT_842144e0;
   do {
     if (((int)lVar5 < 0) || (3 < (int)lVar5)) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff821a7520,0x68,0,0xffffffff82000bdc,0xffffffff821a757c);
     }
     cVar2 = *pcVar4;
@@ -72,31 +96,113 @@ LAB_827d4094:
 
 // 0827D3B80  GPad_UpdateDigitals  (xenon/xenon_gamepad.cpp:149)
 
-void GPad_UpdateDigitals(void)
+void GPad_UpdateDigitals(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  float fVar1;
+  undefined8 uVar2;
+  int iVar3;
+  int iVar4;
+  
+  uVar2 = FUN_82a8cfd8();
+  iVar3 = (int)uVar2;
+  if ((iVar3 < 0) || (3 < iVar3)) {
+    MyAssertHandler(0xffffffff821a7520,0x9b,0,0xffffffff82000bdc,0xffffffff821a757c);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821a7520,0x9c,0,0xffffffff82000bdc,0xffffffff821a7574);
+  }
+  iVar3 = iVar3 * 0xac;
+  *(undefined2 *)(&DAT_842144e4 + iVar3) = *(undefined2 *)(&DAT_842144e2 + iVar3);
+  *(undefined2 *)(&DAT_842144e2 + iVar3) = *(undefined2 *)param_2;
+  iVar4 = GamerProfile_GetProfileSettings(uVar2);
+  fVar1 = *(float *)(iVar4 + 0x14);
+  if (fVar1 < ABS(*(float *)(&DAT_84214530 + iVar3))) {
+    *(ushort *)(&DAT_842144e2 + iVar3) = *(ushort *)(&DAT_842144e2 + iVar3) & 0xff7f;
+  }
+  if (fVar1 < ABS(*(float *)(&DAT_84214534 + iVar3))) {
+    *(ushort *)(&DAT_842144e2 + iVar3) = *(ushort *)(&DAT_842144e2 + iVar3) & 0xff7f;
+  }
+  iVar4 = GamerProfile_GetProfileSettings(uVar2);
+  fVar1 = *(float *)(iVar4 + 0x10);
+  if (fVar1 < ABS(*(float *)(&DAT_84214528 + iVar3))) {
+    *(ushort *)(&DAT_842144e2 + iVar3) = *(ushort *)(&DAT_842144e2 + iVar3) & 0xffbf;
+  }
+  if (fVar1 < ABS(*(float *)(&DAT_8421452c + iVar3))) {
+    *(ushort *)(&DAT_842144e2 + iVar3) = *(ushort *)(&DAT_842144e2 + iVar3) & 0xffbf;
+  }
+  return;
 }
 
 
 // 0827D3CB8  GPad_UpdateAnalogs  (xenon/xenon_gamepad.cpp:191)
 
-void GPad_UpdateAnalogs(void)
+void GPad_UpdateAnalogs(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  float fVar1;
+  float fVar2;
+  int iVar3;
+  int iVar4;
+  
+  iVar4 = FUN_82a8cfd8();
+  if ((iVar4 < 0) || (3 < iVar4)) {
+    MyAssertHandler(0xffffffff821a7520,0xc4,0,0xffffffff82000bdc,0xffffffff821a757c);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821a7520,0xc5,0,0xffffffff82000bdc,0xffffffff821a7574);
+  }
+  iVar3 = DAT_842144cc;
+  iVar4 = iVar4 * 0xac;
+  *(undefined4 *)(&DAT_84214508 + iVar4) = *(undefined4 *)(&DAT_842144e8 + iVar4);
+  fVar1 = *(float *)(iVar3 + 0x10);
+  fVar1 = ((float)*(byte *)((int)param_2 + 2) * 0.003921569 - fVar1) / (1.0 - fVar1);
+  fVar2 = 0.0;
+  if (-fVar1 < 0.0) {
+    fVar2 = fVar1;
+  }
+  *(float *)(&DAT_842144e8 + iVar4) = fVar2;
+  *(undefined4 *)(&DAT_8421450c + iVar4) = *(undefined4 *)(&DAT_842144ec + iVar4);
+  fVar1 = *(float *)(iVar3 + 0x10);
+  fVar2 = ((float)*(byte *)((int)param_2 + 3) * 0.003921569 - fVar1) / (1.0 - fVar1);
+  fVar1 = 0.0;
+  if (-fVar2 < 0.0) {
+    fVar1 = fVar2;
+  }
+  *(float *)(&DAT_842144ec + iVar4) = fVar1;
+  return;
 }
 
 
 // 0827D2AE8  GPad_ConvertStickToFloat  (xenon/xenon_gamepad.cpp:219)
 
-void GPad_ConvertStickToFloat(void)
+void GPad_ConvertStickToFloat(undefined8 param_1,short param_2,float *param_3,float *param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  float fVar1;
+  short sVar2;
+  double dVar3;
+  double dVar4;
+  float local_40;
+  float fStack_3c;
+  
+  sVar2 = FUN_82a8cfd8();
+  fStack_3c = (float)(longlong)param_2 * 3.0517578e-05;
+  local_40 = (float)(longlong)sVar2 * 3.0517578e-05;
+  dVar4 = (double)(*(float *)(DAT_842144c4 + 0x10) + *(float *)(DAT_842144c8 + 0x10));
+  dVar3 = (double)Vec2Normalize(&local_40);
+  if ((double)*(float *)(DAT_842144c8 + 0x10) <= dVar3) {
+    fVar1 = 1.0;
+    if (dVar3 <= (double)(1.0 - *(float *)(DAT_842144c4 + 0x10))) {
+      fVar1 = (float)(dVar3 - (double)*(float *)(DAT_842144c8 + 0x10)) / (float)(1.0 - dVar4);
+    }
+  }
+  else {
+    fVar1 = 0.0;
+  }
+  *param_3 = fVar1 * local_40;
+  *param_4 = fVar1 * fStack_3c;
+  return;
 }
 
 
@@ -110,6 +216,7 @@ void GPad_UpdateSticksDown(void)
   longlong lVar3;
   float *pfVar4;
   int iVar5;
+  double dVar6;
   
   iVar2 = FUN_82a8cfc0();
   iVar5 = iVar2 + 0x68;
@@ -126,15 +233,15 @@ void GPad_UpdateSticksDown(void)
       else {
         fVar1 = fVar1 - *(float *)(DAT_842144bc + 0x10);
       }
+      dVar6 = (double)fVar1;
       if (iVar2 == 0) {
-        *(bool *)iVar5 = fVar1 < *pfVar4;
+        *(bool *)iVar5 = dVar6 < (double)*pfVar4;
       }
       else {
         if (iVar2 != 1) {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff821a7520,0x10b,0,0xffffffff82000bdc,0xffffffff821a7508);
         }
-        *(bool *)(iVar5 + 1) = *pfVar4 < -fVar1;
+        *(bool *)(iVar5 + iVar2) = (double)*pfVar4 < -dVar6;
       }
       iVar2 = iVar2 + 1;
     } while (iVar2 != 2);
@@ -148,11 +255,39 @@ void GPad_UpdateSticksDown(void)
 
 // 0827D2CD0  GPad_UpdateSticks  (xenon/xenon_gamepad.cpp:276)
 
-void GPad_UpdateSticks(void)
+void GPad_UpdateSticks(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int iVar1;
+  int iVar2;
+  undefined4 local_40;
+  undefined4 local_3c;
+  undefined4 local_38;
+  undefined4 local_34 [13];
+  
+  iVar2 = FUN_82a8cfd8();
+  if ((iVar2 < 0) || (3 < iVar2)) {
+    MyAssertHandler(0xffffffff821a7520,0x11a,0,0xffffffff82000bdc,0xffffffff821a757c);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821a7520,0x11b,0,0xffffffff82000bdc,0xffffffff821a7574);
+  }
+  iVar1 = (int)param_2;
+  iVar2 = iVar2 * 0xac;
+  GPad_ConvertStickToFloat
+            (*(undefined2 *)(iVar1 + 4),*(undefined2 *)(iVar1 + 6),&local_40,&local_3c);
+  GPad_ConvertStickToFloat
+            (*(undefined2 *)(iVar1 + 8),*(undefined2 *)(iVar1 + 10),&local_38,local_34);
+  *(undefined4 *)(&DAT_84214538 + iVar2) = *(undefined4 *)(&DAT_84214528 + iVar2);
+  *(undefined4 *)(&DAT_84214528 + iVar2) = local_40;
+  *(undefined4 *)(&DAT_8421453c + iVar2) = *(undefined4 *)(&DAT_8421452c + iVar2);
+  *(undefined4 *)(&DAT_8421452c + iVar2) = local_3c;
+  *(undefined4 *)(&DAT_84214540 + iVar2) = *(undefined4 *)(&DAT_84214530 + iVar2);
+  *(undefined4 *)(&DAT_84214530 + iVar2) = local_38;
+  *(undefined4 *)(&DAT_84214544 + iVar2) = *(undefined4 *)(&DAT_84214534 + iVar2);
+  *(undefined4 *)(&DAT_84214534 + iVar2) = local_34[0];
+  GPad_UpdateSticksDown(&DAT_842144e0 + iVar2);
+  return;
 }
 
 
@@ -162,7 +297,6 @@ void GPad_StopRumbles(uint param_1)
 
 {
   if (3 < param_1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821a7520,0x13e,0,0xffffffff821a75b0,param_1,4);
   }
   if (((&DAT_84214560)[param_1 * 0x56] != 0) || ((&DAT_84214562)[param_1 * 0x56] != 0)) {
@@ -184,7 +318,6 @@ void GPad_UpdateRumbles(uint param_1)
   undefined2 uStack_1a;
   
   if (3 < param_1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821a7520,0x158,0,0xffffffff821a75b0,param_1,4);
   }
   iVar2 = GamerProfile_GetProfileSettings(param_1);
@@ -207,8 +340,37 @@ void GPad_UpdateRumbles(uint param_1)
 void GPad_InitAll(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  longlong lVar1;
+  undefined2 *puVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  
   FUN_82a8cfd8();
+  DAT_842144d0 = Dvar_RegisterInt(0xffffffff821a7920,0,0xffffffff80000000,0x7fffffff,0,
+                                  0xffffffff821a792c);
+  uVar4 = 0x3ff0000000000000;
+  uVar3 = 0;
+  DAT_842144cc = Dvar_RegisterFloat(0x3fc0a3d700000000,0,0x3ff0000000000000,0xffffffff821a78e4);
+  DAT_842144c8 = Dvar_RegisterFloat(0x3fc99999a0000000,uVar3,uVar4,0xffffffff821a78cc);
+  DAT_842144c4 = Dvar_RegisterFloat(0x3f847ae140000000,uVar3,uVar4,0xffffffff821a7874);
+  DAT_842144c0 = Dvar_RegisterFloat(0x3fd99999a0000000,uVar3,uVar4,0xffffffff821a7860);
+  DAT_842144bc = Dvar_RegisterFloat(0x3fb99999a0000000,uVar3,uVar4,0xffffffff821a77c4);
+  DAT_842144b8 = Dvar_RegisterInt(0xffffffff82040a24,0x1a4,0,1000,0,0xffffffff821a7780);
+  DAT_842144b4 = Dvar_RegisterInt(0xffffffff82040b90,0xd2,0,1000,0,0xffffffff821a7728);
+  DAT_842144b0 = Dvar_RegisterInt(0xffffffff82040b70,0x32,0,1000,0,0xffffffff821a76d8);
+  DAT_842144ac = Dvar_RegisterInt(0xffffffff82040b4c,2,0,1000,0,0xffffffff821a7660);
+  DAT_842144a8 = Dvar_RegisterInt(0xffffffff821a7644,500,0,0x7fffffff,4,0xffffffff82005e90);
+  DAT_84214464 = Dvar_RegisterBool(0xffffffff821a75ec,0,4,0xffffffff821a7600);
+  lVar1 = 0;
+  puVar2 = &DAT_84214560;
+  do {
+    *puVar2 = 0;
+    puVar2[1] = 0;
+    XInputSetState(lVar1,puVar2);
+    puVar2 = puVar2 + 0x56;
+    lVar1 = lVar1 + 1;
+  } while ((int)puVar2 < -0x7bdeb7f0);
+  return;
 }
 
 
@@ -225,11 +387,11 @@ void GPad_UpdateAll(void)
   byte local_49;
   
   FUN_82a8cfcc();
+  iVar2 = DAT_842144d0;
   if (DAT_842144d0 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821a74a0,0x19f,0,0xffffffff82000bdc,0xffffffff82000e24);
   }
-  if (*(int *)(DAT_842144d0 + 0x10) < 0) {
+  if (*(int *)(iVar2 + 0x10) < 0) {
     if (DAT_84214790 == 0) {
       iVar2 = 0;
       lVar3 = -0x7bdebb94;
@@ -243,12 +405,12 @@ void GPad_UpdateAll(void)
         iVar2 = iVar2 + 1;
       } while ((int)lVar3 < -0x7bdebb54);
     }
+    iVar2 = DAT_842144d0;
     DAT_84214790 = DAT_84214790 + -1;
     if (DAT_842144d0 == 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff821a74a0,0x19f,0,0xffffffff82000bdc,0xffffffff82000e24);
     }
-    if (DAT_84214790 <= *(int *)(DAT_842144d0 + 0x10)) {
+    if (DAT_84214790 <= *(int *)(iVar2 + 0x10)) {
       GPad_RefreshAll();
       lVar3 = -0x7bdebb98;
       iVar2 = 0;
@@ -306,8 +468,9 @@ void GPad_SetRemovedCB(int param_1)
 
 {
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821a7520,0x1e2,0,0xffffffff82000bdc,0xffffffff821a793c);
+    DAT_842144d8 = param_1;
+    return;
   }
   DAT_842144d8 = param_1;
   return;
@@ -320,8 +483,9 @@ void GPad_SetInsertedCB(int param_1)
 
 {
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821a7520,0x1ec,0,0xffffffff82000bdc,0xffffffff821a793c);
+    DAT_842144d4 = param_1;
+    return;
   }
   DAT_842144d4 = param_1;
   return;
@@ -333,11 +497,10 @@ void GPad_SetInsertedCB(int param_1)
 undefined1 GPad_IsActive(int param_1)
 
 {
-  if ((-1 < param_1) && (param_1 < 4)) {
-    return (&DAT_842144e0)[param_1 * 0xac];
+  if ((param_1 < 0) || (3 < param_1)) {
+    MyAssertHandler(0xffffffff821a7520,0x1f8,0,0xffffffff82000bdc,0xffffffff821a757c);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff821a7520,0x1f8,0,0xffffffff82000bdc,0xffffffff821a757c);
+  return (&DAT_842144e0)[param_1 * 0xac];
 }
 
 
@@ -348,55 +511,145 @@ undefined8 GPad_HasKeyboard(int param_1)
 {
   undefined8 uVar1;
   
-  if ((-1 < param_1) && (param_1 < 4)) {
-    if (((&DAT_842144e0)[param_1 * 0xac] == '\0') ||
-       (uVar1 = 1, (&DAT_842144e1)[param_1 * 0xac] == '\0')) {
-      uVar1 = 0;
-    }
-    return uVar1;
+  if ((param_1 < 0) || (3 < param_1)) {
+    MyAssertHandler(0xffffffff821a7520,0x207,0,0xffffffff82000bdc,0xffffffff821a757c);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff821a7520,0x207,0,0xffffffff82000bdc,0xffffffff821a757c);
+  if (((&DAT_842144e0)[param_1 * 0xac] == '\0') ||
+     (uVar1 = 1, (&DAT_842144e1)[param_1 * 0xac] == '\0')) {
+    uVar1 = 0;
+  }
+  return uVar1;
 }
 
 
 // 0827D33C8  GPad_GetButton  (xenon/xenon_gamepad.cpp:531)
 
-void GPad_GetButton(void)
+double GPad_GetButton(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int iVar1;
+  double dVar2;
+  
+  iVar1 = FUN_82a8cfd8();
+  dVar2 = 0.0;
+  if ((iVar1 < 0) || (3 < iVar1)) {
+    MyAssertHandler(0xffffffff821a7520,0x218,0,0xffffffff82000bdc,0xffffffff821a757c);
+  }
+  if ((param_2 & 0x30000000) == 0) {
+    MyAssertHandler(0xffffffff821a7520,0x219,0,0xffffffff82000bdc,0xffffffff821a7940);
+  }
+  if ((param_2 & 0x10000000) == 0) {
+    if ((param_2 & 0x20000000) != 0) {
+      dVar2 = (double)*(float *)(&DAT_842144e0 +
+                                (int)(((param_2 & 0xdfffffff) + 2 & 0xffffffff) << 2) + iVar1 * 0xac
+                                );
+    }
+  }
+  else if (((int)*(short *)(&DAT_842144e2 + iVar1 * 0xac) & (uint)param_2 & 0xefffffff) != 0) {
+    dVar2 = 1.0;
+  }
+  return dVar2;
 }
 
 
 // 0827D34D0  GPad_IsButtonPressed  (xenon/xenon_gamepad.cpp:560)
 
-void GPad_IsButtonPressed(void)
+undefined8 GPad_IsButtonPressed(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  ulonglong uVar1;
+  int iVar2;
+  undefined8 uVar3;
+  bool bVar4;
+  bool bVar5;
+  
+  iVar2 = FUN_82a8cfd0();
+  bVar4 = false;
+  bVar5 = false;
+  if ((iVar2 < 0) || (3 < iVar2)) {
+    MyAssertHandler(0xffffffff821a7520,0x236,0,0xffffffff82000bdc,0xffffffff821a757c);
+  }
+  if ((param_2 & 0x30000000) == 0) {
+    MyAssertHandler(0xffffffff821a7520,0x237,0,0xffffffff82000bdc,0xffffffff821a7940);
+  }
+  iVar2 = iVar2 * 0xac;
+  if ((param_2 & 0x10000000) == 0) {
+    if ((param_2 & 0x20000000) != 0) {
+      bVar4 = 0.0 < *(float *)(&DAT_842144e0 +
+                              (int)(((param_2 & 0xdfffffff) + 2 & 0xffffffff) << 2) + iVar2);
+      bVar5 = 0.0 < *(float *)(&DAT_842144e0 +
+                              (int)(((param_2 & 0xdfffffff) + 10 & 0xffffffff) << 2) + iVar2);
+    }
+  }
+  else {
+    uVar1 = param_2 << 0x20 | param_2 & 0xefffffff;
+    bVar4 = ((longlong)*(short *)(&DAT_842144e2 + iVar2) & uVar1) != 0;
+    bVar5 = ((longlong)*(short *)(&DAT_842144e4 + iVar2) & uVar1) != 0;
+  }
+  if ((!bVar4) || (uVar3 = 1, bVar5)) {
+    uVar3 = 0;
+  }
+  return uVar3;
 }
 
 
 // 0827D3620  GPad_IsButtonReleased  (xenon/xenon_gamepad.cpp:592)
 
-void GPad_IsButtonReleased(void)
+undefined8 GPad_IsButtonReleased(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  ulonglong uVar1;
+  int iVar2;
+  undefined8 uVar3;
+  bool bVar4;
+  bool bVar5;
+  
+  iVar2 = FUN_82a8cfd0();
+  bVar4 = false;
+  bVar5 = false;
+  if ((iVar2 < 0) || (3 < iVar2)) {
+    MyAssertHandler(0xffffffff821a7520,0x256,0,0xffffffff82000bdc,0xffffffff821a757c);
+  }
+  if ((param_2 & 0x30000000) == 0) {
+    MyAssertHandler(0xffffffff821a7520,599,0,0xffffffff82000bdc,0xffffffff821a7940);
+  }
+  iVar2 = iVar2 * 0xac;
+  if ((param_2 & 0x10000000) == 0) {
+    if ((param_2 & 0x20000000) != 0) {
+      bVar4 = 0.0 < *(float *)(&DAT_842144e0 +
+                              (int)(((param_2 & 0xdfffffff) + 2 & 0xffffffff) << 2) + iVar2);
+      bVar5 = 0.0 < *(float *)(&DAT_842144e0 +
+                              (int)(((param_2 & 0xdfffffff) + 10 & 0xffffffff) << 2) + iVar2);
+    }
+  }
+  else {
+    uVar1 = param_2 << 0x20 | param_2 & 0xefffffff;
+    bVar4 = ((longlong)*(short *)(&DAT_842144e2 + iVar2) & uVar1) != 0;
+    bVar5 = ((longlong)*(short *)(&DAT_842144e4 + iVar2) & uVar1) != 0;
+  }
+  if ((bVar4) || (uVar3 = 1, !bVar5)) {
+    uVar3 = 0;
+  }
+  return uVar3;
 }
 
 
 // 0827D3770  GPad_GetStick  (xenon/xenon_gamepad.cpp:624)
 
-void GPad_GetStick(void)
+double GPad_GetStick(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  longlong lVar1;
+  
+  lVar1 = FUN_82a8cfd8();
+  if (((int)lVar1 < 0) || (3 < (int)lVar1)) {
+    MyAssertHandler(0xffffffff821a7520,0x274,0,0xffffffff82000bdc,0xffffffff821a757c);
+  }
+  if ((param_2 & 0x40000000) == 0) {
+    MyAssertHandler(0xffffffff821a7520,0x275,0,0xffffffff82000bdc,0xffffffff821a7970);
+  }
+  return (double)*(float *)(&DAT_84214528 +
+                           (int)(((param_2 & 0xbfffffff) + lVar1 * 0x2b & 0xffffffff) << 2));
 }
 
 
@@ -406,16 +659,14 @@ void GPad_SetLowRumble(double param_1,int param_2)
 
 {
   if ((param_2 < 0) || (3 < param_2)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821a7520,0x286,0,0xffffffff82000bdc,0xffffffff821a757c);
   }
-  if ((0.0 <= param_1) && (param_1 <= 1.0)) {
-    *(float *)(&DAT_84214558 + param_2 * 0xac) = (float)param_1;
-    return;
+  if ((param_1 < 0.0) || (1.0 < param_1)) {
+    MyAssertHandler(param_1,0xffffffff821a7520,0x287,0,0xffffffff821a7988,param_1,0,
+                    0x3ff0000000000000);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(param_1,0xffffffff821a7520,0x287,0,0xffffffff821a7988,param_1,0,0x3ff0000000000000
-                 );
+  *(float *)(&DAT_84214558 + param_2 * 0xac) = (float)param_1;
+  return;
 }
 
 
@@ -425,26 +676,50 @@ void GPad_SetHighRumble(double param_1,int param_2)
 
 {
   if ((param_2 < 0) || (3 < param_2)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821a7520,0x295,0,0xffffffff82000bdc,0xffffffff821a757c);
   }
-  if ((0.0 <= param_1) && (param_1 <= 1.0)) {
-    *(float *)(&DAT_8421455c + param_2 * 0xac) = (float)param_1;
-    return;
+  if ((param_1 < 0.0) || (1.0 < param_1)) {
+    MyAssertHandler(param_1,0xffffffff821a7520,0x296,0,0xffffffff821a7988,param_1,0,
+                    0x3ff0000000000000);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(param_1,0xffffffff821a7520,0x296,0,0xffffffff821a7988,param_1,0,0x3ff0000000000000
-                 );
+  *(float *)(&DAT_8421455c + param_2 * 0xac) = (float)param_1;
+  return;
 }
 
 
 // 0827D39F0  GPad_GetStickChangedToPressedState  (xenon/xenon_gamepad.cpp:670)
 
-void GPad_GetStickChangedToPressedState(void)
+undefined8
+GPad_GetStickChangedToPressedState
+          (undefined8 param_1,ulonglong param_2,int param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  int iVar1;
+  ulonglong uVar2;
+  undefined8 uVar3;
+  
+  iVar1 = FUN_82a8cfd0();
+  if ((iVar1 < 0) || (3 < iVar1)) {
+    MyAssertHandler(0xffffffff821a7520,0x2a4,0,0xffffffff82000bdc,0xffffffff821a7a24);
+  }
+  if ((param_2 & 0x40000000) == 0) {
+    MyAssertHandler(0xffffffff821a7520,0x2a5,0,0xffffffff82000bdc,0xffffffff821a7970);
+  }
+  if ((param_3 != 0) && (param_3 != 1)) {
+    MyAssertHandler(0xffffffff821a7520,0x2a6,0,0xffffffff82000bdc,0xffffffff821a79e0);
+  }
+  if (3 < (param_2 & 0xbfffffff)) {
+    MyAssertHandler(0xffffffff821a7520,0x2aa,0,0xffffffff82000bdc,0xffffffff821a79b8);
+  }
+  uVar2 = (ulonglong)
+          (byte)(&DAT_842144e0)
+                [param_3 + (int)(((param_2 & 0xbfffffff) + 0x34 & 0xffffffff) << 1) + iVar1 * 0xac];
+  if ((uVar2 == (byte)(&DAT_842144e0)
+                      [param_3 + (int)(((param_2 & 0xbfffffff) + 0x38 & 0xffffffff) << 1) +
+                                 iVar1 * 0xac]) || (uVar3 = 1, uVar2 != (param_4 & 0xff))) {
+    uVar3 = 0;
+  }
+  return uVar3;
 }
 
 

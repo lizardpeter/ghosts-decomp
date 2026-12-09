@@ -14,7 +14,6 @@ ulonglong StringTable_LookupRowNumForValue(undefined8 param_1,longlong param_2,u
   puVar2 = (undefined4 *)FUN_82a8cfcc();
   iVar3 = StringTable_HashString(param_3);
   if (puVar2 == (undefined4 *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82191b20,0x15,0,0xffffffff82000bdc,0xffffffff82007b24);
   }
   if (puVar2[1] == 0) {
@@ -30,7 +29,6 @@ LAB_8276d3e4:
       uVar5 = uVar5 - 1;
       if ((longlong)uVar5 < 0) {
         if (DAT_83bc00b0 == 0) {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff82191b20,0x25,0,0xffffffff82000bdc,0xffffffff820a53f8);
         }
         if (*(int *)(DAT_83bc00b0 + 0x10) != 0) {
@@ -59,7 +57,6 @@ char * StringTable_GetColumnValueForRow(undefined8 param_1,undefined8 param_2,lo
   
   puVar2 = (undefined4 *)FUN_82a8cfcc();
   if (puVar2 == (undefined4 *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82191b20,0x2f,0,0xffffffff82000bdc,0xffffffff82007b24);
   }
   if (((((int)param_3 < (int)puVar2[1]) && (iVar5 = (int)param_2, iVar5 < (int)puVar2[2])) &&
@@ -69,7 +66,6 @@ char * StringTable_GetColumnValueForRow(undefined8 param_1,undefined8 param_2,lo
                                  ) << 3) + puVar2[3]), pcVar3 != (char *)0x0)))) {
     if (*pcVar3 == '\0') {
       if (DAT_83bc00b0 == 0) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff82191b20,0x3a,0,0xffffffff82000bdc,0xffffffff820a53f8);
       }
       if (*(int *)(DAT_83bc00b0 + 0x10) != 0) {
@@ -87,7 +83,6 @@ char * StringTable_GetColumnValueForRow(undefined8 param_1,undefined8 param_2,lo
   }
   else {
     if (DAT_83bc00b0 == 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82191b20,0x32,0,0xffffffff82000bdc,0xffffffff820a53f8);
     }
     if (*(int *)(DAT_83bc00b0 + 0x10) != 0) {
@@ -125,7 +120,6 @@ undefined4 StringTable_GetRowCount(int param_1)
 
 {
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82191b20,0x4e,0,0xffffffff82000bdc,0xffffffff82007b24);
   }
   return *(undefined4 *)(param_1 + 8);
@@ -137,8 +131,48 @@ undefined4 StringTable_GetRowCount(int param_1)
 void StringTable_Checksum(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  char cVar1;
+  uint uVar2;
+  undefined4 *puVar3;
+  int iVar4;
+  ulonglong uVar5;
+  undefined4 *puVar6;
+  char *pcVar7;
+  ulonglong uVar8;
+  
+  puVar3 = (undefined4 *)FUN_82a8cfd8();
+  pcVar7 = (char *)*puVar3;
+  do {
+    cVar1 = *pcVar7;
+    pcVar7 = pcVar7 + 1;
+  } while (cVar1 != '\0');
+  for (pcVar7 = pcVar7 + (-1 - (int)*puVar3); pcVar7 != (char *)0x0; pcVar7 = pcVar7 + -1) {
+  }
+  uVar2 = puVar3[1];
+  uVar8 = (ulonglong)uVar2;
+  if (0 < (int)uVar2) {
+    iVar4 = 0;
+    do {
+      if (0 < (int)puVar3[2]) {
+        puVar6 = (undefined4 *)(puVar3[3] + iVar4);
+        uVar5 = (ulonglong)(uint)puVar3[2];
+        do {
+          pcVar7 = (char *)*puVar6;
+          do {
+            cVar1 = *pcVar7;
+            pcVar7 = pcVar7 + 1;
+          } while (cVar1 != '\0');
+          for (pcVar7 = pcVar7 + (-1 - (int)*puVar6); pcVar7 != (char *)0x0; pcVar7 = pcVar7 + -1) {
+          }
+          uVar5 = uVar5 - 1;
+          puVar6 = puVar6 + uVar2 * 2;
+        } while (uVar5 != 0);
+      }
+      uVar8 = uVar8 - 1;
+      iVar4 = iVar4 + 8;
+    } while (uVar8 != 0);
+  }
+  return;
 }
 
 

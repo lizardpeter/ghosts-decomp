@@ -2,41 +2,163 @@
 
 // 08252C4C0  CreateDebugStringsIfNeeded  (client/cl_debugdata.cpp:18)
 
-void CreateDebugStringsIfNeeded(void)
+undefined8 CreateDebugStringsIfNeeded(void)
 
 {
-                    /* WARNING: Subroutine does not return */
   FUN_82c7e528();
+  if (DAT_830407b0 == 0) {
+    if (DAT_830407d0 != 0) {
+      MyAssertHandler(0xffffffff8206b098,0x21,0,0xffffffff82000c0c,0xffffffff8206b074);
+    }
+    if (DAT_830407c0 != 0) {
+      MyAssertHandler(0xffffffff8206b098,0x22,0,0xffffffff82000c0c,0xffffffff8206b048);
+    }
+    DAT_830407a8 = 0x400;
+    DAT_830407c8 = 0x400;
+    DAT_830407b8 = 0x400;
+    DAT_830407ac = 0;
+    DAT_830407cc = 0;
+    DAT_830407bc = 0;
+    R_DebugAlloc(0xffffffff830407b0,0x4b000,0xffffffff8206b030);
+    if (DAT_830407b0 == 0) {
+      return 0;
+    }
+    DAT_830407b4 = DAT_830407a8 * 0x60 + DAT_830407b0;
+    DAT_830407d0 = DAT_830407a8 * 4 + DAT_830407b4;
+    DAT_830407d4 = DAT_830407c8 * 0x60 + DAT_830407d0;
+    DAT_830407c0 = DAT_830407c8 * 4 + DAT_830407d4;
+    DAT_830407c4 = DAT_830407b8 * 0x60 + DAT_830407c0;
+    if (DAT_830407b8 * 4 + DAT_830407c4 != DAT_830407b0 + 0x4b000) {
+      MyAssertHandler(0xffffffff8206b098,0x38,0,0xffffffff82000c0c,0xffffffff8206af90);
+    }
+  }
+  return 1;
+}
+
+
+// 08252CB90  AddDebugStringInternal  (client/cl_debugdata.cpp:66)
+
+char * AddDebugStringInternal
+                 (undefined8 param_1,undefined8 param_2,undefined8 param_3,char *param_4,
+                 undefined4 param_5,int *param_6)
+
+{
+  char *pcVar1;
+  int iVar2;
+  int iVar3;
+  double extraout_f1;
+  double dVar4;
+  
+  pcVar1 = (char *)FUN_82c7e528();
+  if (param_6[1] + 1 <= *param_6) {
+    iVar2 = param_6[1] * 0x60;
+    iVar3 = iVar2 + param_6[2];
+    *(undefined4 *)(iVar2 + param_6[2]) = *(undefined4 *)pcVar1;
+    *(undefined4 *)(iVar3 + 4) = *(undefined4 *)(pcVar1 + 4);
+    *(undefined4 *)(iVar3 + 8) = *(undefined4 *)(pcVar1 + 8);
+    dVar4 = extraout_f1;
+    Byte4PackVertexColor(param_2,iVar3 + 0xc);
+    *(float *)(iVar3 + 0x10) = (float)dVar4;
+    pcVar1 = strncpy((char *)(iVar3 + 0x14),param_4,0x4b);
+    *(undefined1 *)(iVar3 + 0x5f) = 0;
+    *(undefined4 *)(param_6[3] + param_6[1] * 4) = param_5;
+    param_6[1] = param_6[1] + 1;
+  }
+  return pcVar1;
 }
 
 
 // 08252CC48  CL_AddDebugString  (client/cl_debugdata.cpp:85)
 
-void CL_AddDebugString(void)
+void CL_AddDebugString(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+                      int param_5,undefined8 param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  undefined8 uVar1;
+  char cVar2;
+  undefined8 uVar3;
+  undefined8 extraout_f1;
+  undefined8 uVar4;
+  
+  uVar1 = FUN_82c7e520();
+  if ((DAT_8303f988 != 0) &&
+     (uVar4 = extraout_f1, cVar2 = CreateDebugStringsIfNeeded(), cVar2 != '\0')) {
+    uVar3 = 0xffffffff830407c8;
+    if (param_5 == 0) {
+      uVar3 = 0xffffffff830407a8;
+    }
+    AddDebugStringInternal(uVar4,uVar1,param_2,param_3,param_4,param_6,uVar3);
+    if (param_5 != 0) {
+      DAT_830407a4 = 1;
+    }
+  }
+  return;
 }
 
 
 // 08252C640  CreateDebugLinesIfNeeded  (client/cl_debugdata.cpp:107)
 
-void CreateDebugLinesIfNeeded(void)
+undefined8 CreateDebugLinesIfNeeded(void)
 
 {
-                    /* WARNING: Subroutine does not return */
   FUN_82c7e528();
+  if (DAT_830407e0 == 0) {
+    if (DAT_83040800 != 0) {
+      MyAssertHandler(0xffffffff8206b098,0x75,0,0xffffffff82000c0c,0xffffffff8206b1c4);
+    }
+    if (DAT_830407f0 != 0) {
+      MyAssertHandler(0xffffffff8206b098,0x76,0,0xffffffff82000c0c,0xffffffff8206b19c);
+    }
+    DAT_830407d8 = 0x800;
+    DAT_830407f8 = 0x800;
+    DAT_830407e8 = 0x800;
+    DAT_830407dc = 0;
+    DAT_830407fc = 0;
+    DAT_830407ec = 0;
+    R_DebugAlloc(0xffffffff830407e0,0x36000,0xffffffff8206b188);
+    if (DAT_830407e0 == 0) {
+      return 0;
+    }
+    DAT_830407e4 = DAT_830407d8 * 0x20 + DAT_830407e0;
+    DAT_83040800 = DAT_830407d8 * 4 + DAT_830407e4;
+    DAT_83040804 = DAT_830407f8 * 0x20 + DAT_83040800;
+    DAT_830407f0 = DAT_830407f8 * 4 + DAT_83040804;
+    DAT_830407f4 = DAT_830407e8 * 0x20 + DAT_830407f0;
+    if (DAT_830407e8 * 4 + DAT_830407f4 != DAT_830407e0 + 0x36000) {
+      MyAssertHandler(0xffffffff8206b098,0x8c,0,0xffffffff82000c0c,0xffffffff8206b0f0);
+    }
+  }
+  return 1;
 }
 
 
 // 08252CCD8  AddDebugLineInternal  (client/cl_debugdata.cpp:150)
 
-void AddDebugLineInternal(void)
+void AddDebugLineInternal
+               (undefined8 param_1,undefined4 *param_2,undefined8 param_3,undefined4 param_4,
+               undefined4 param_5,int *param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  undefined4 *puVar2;
+  int iVar3;
+  
+  puVar2 = (undefined4 *)FUN_82c7e528();
+  if (param_6[1] + 1 <= *param_6) {
+    iVar1 = param_6[1] * 0x20;
+    iVar3 = iVar1 + param_6[2];
+    *(undefined4 *)(iVar1 + param_6[2]) = *puVar2;
+    *(undefined4 *)(iVar3 + 4) = puVar2[1];
+    *(undefined4 *)(iVar3 + 8) = puVar2[2];
+    *(undefined4 *)(iVar3 + 0xc) = *param_2;
+    *(undefined4 *)(iVar3 + 0x10) = param_2[1];
+    *(undefined4 *)(iVar3 + 0x14) = param_2[2];
+    Byte4PackVertexColor(param_3,iVar3 + 0x18);
+    *(undefined4 *)(iVar3 + 0x1c) = param_4;
+    *(undefined4 *)(param_6[3] + param_6[1] * 4) = param_5;
+    param_6[1] = param_6[1] + 1;
+  }
+  return;
 }
 
 
@@ -67,11 +189,60 @@ void CL_AddDebugLine(undefined8 param_1,undefined8 param_2,undefined8 param_3,un
 
 // 08252CE08  CL_AddDebugStarWithText  (client/cl_debugdata.cpp:189)
 
-void CL_AddDebugStarWithText(void)
+void CL_AddDebugStarWithText
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,ulonglong param_4,
+               undefined8 param_5,undefined8 param_6,undefined8 param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
+  float *pfVar1;
+  double dVar2;
+  double extraout_f1;
+  double dVar3;
+  double dVar4;
+  double dVar5;
+  double dVar6;
+  double dVar7;
+  double dVar8;
+  float local_a0;
+  float local_9c;
+  float local_98;
+  float local_90;
+  float local_8c;
+  float local_88;
+  
   FUN_82c7e520();
+  pfVar1 = (float *)FUN_82c7e978();
+  local_9c = pfVar1[1];
+  dVar2 = (double)local_9c;
+  local_98 = pfVar1[2];
+  dVar3 = (double)local_98;
+  dVar4 = (double)(float)(extraout_f1 * 5.0);
+  local_90 = (float)((double)*pfVar1 + dVar4);
+  dVar6 = (double)local_90;
+  local_a0 = (float)((double)*pfVar1 - dVar4);
+  dVar5 = (double)local_a0;
+  dVar7 = dVar2;
+  dVar8 = extraout_f1;
+  local_8c = local_9c;
+  local_88 = local_98;
+  CL_AddDebugLine(&local_90,&local_a0,param_2,0,param_6,param_7);
+  local_90 = (float)(dVar6 - dVar4);
+  local_a0 = (float)(dVar5 + dVar4);
+  local_8c = (float)(dVar7 + dVar4);
+  dVar5 = (double)local_8c;
+  local_9c = (float)(dVar2 - dVar4);
+  dVar7 = (double)local_9c;
+  CL_AddDebugLine(&local_90,&local_a0,param_2,0,param_6,param_7);
+  local_8c = (float)(dVar5 - dVar4);
+  local_9c = (float)(dVar7 + dVar4);
+  local_88 = (float)(dVar3 + dVar4);
+  local_98 = (float)(dVar3 - dVar4);
+  CL_AddDebugLine(&local_90,&local_a0,param_2,0,param_6,param_7);
+  if (((param_4 & 0xffffffff) != 0) && (*(char *)param_4 != '\0')) {
+    CL_AddDebugString(dVar8,pfVar1,param_3);
+  }
+  FUN_82c7e9c4();
+  return;
 }
 
 
@@ -102,21 +273,74 @@ void CL_AddDebugStar(undefined8 param_1,undefined8 param_2,undefined8 param_3,un
 
 // 08252CF78  CL_AddOrientedDebugStar  (client/cl_debugdata.cpp:230)
 
-void CL_AddOrientedDebugStar(void)
+void CL_AddOrientedDebugStar
+               (undefined8 param_1,float *param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5,undefined8 param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  float *pfVar1;
+  double extraout_f1;
+  double dVar2;
+  double dVar3;
+  double dVar4;
+  float local_60;
+  float local_5c;
+  float local_58;
+  float local_50;
+  float local_4c;
+  float local_48;
+  float local_44;
+  
+  pfVar1 = (float *)FUN_82c7e528();
+  dVar2 = (double)(float)(extraout_f1 * 25.0);
+  dVar4 = 0.0;
+  dVar3 = 1.0;
+  local_50 = 1.0;
+  local_4c = 0.0;
+  local_48 = 0.0;
+  local_44 = 0.0;
+  local_60 = (float)((double)*param_2 * dVar2 + (double)*pfVar1);
+  local_5c = (float)((double)param_2[1] * dVar2 + (double)pfVar1[1]);
+  local_58 = (float)((double)param_2[2] * dVar2 + (double)pfVar1[2]);
+  CL_AddDebugLine(pfVar1,&local_60,&local_50,0);
+  local_60 = (float)((double)param_2[3] * dVar2 + (double)*pfVar1);
+  local_5c = (float)((double)param_2[4] * dVar2 + (double)pfVar1[1]);
+  local_58 = (float)((double)param_2[5] * dVar2 + (double)pfVar1[2]);
+  local_50 = (float)dVar4;
+  local_4c = (float)dVar3;
+  local_48 = (float)dVar4;
+  local_44 = (float)dVar4;
+  CL_AddDebugLine(pfVar1,&local_60,&local_50,0,param_5,param_6);
+  local_60 = (float)((double)param_2[6] * dVar2 + (double)*pfVar1);
+  local_5c = (float)((double)param_2[7] * dVar2 + (double)pfVar1[1]);
+  local_58 = (float)((double)param_2[8] * dVar2 + (double)pfVar1[2]);
+  local_50 = (float)dVar4;
+  local_4c = (float)dVar4;
+  local_48 = (float)dVar3;
+  local_44 = (float)dVar4;
+  CL_AddDebugLine(pfVar1,&local_60,&local_50,0,param_5,param_6);
+  return;
 }
 
 
 // 08252D0D8  CL_AddOrientedDebugStarWithText  (client/cl_debugdata.cpp:252)
 
-void CL_AddOrientedDebugStarWithText(void)
+void CL_AddOrientedDebugStarWithText
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               ulonglong param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  undefined8 uVar1;
+  undefined8 extraout_f1;
+  undefined8 uVar2;
+  
+  uVar1 = FUN_82c7e524();
+  uVar2 = extraout_f1;
+  CL_AddOrientedDebugStar();
+  if (((param_5 & 0xffffffff) != 0) && (*(char *)param_5 != '\0')) {
+    CL_AddDebugString(uVar2,uVar1,param_3);
+  }
+  return;
 }
 
 
@@ -308,11 +532,48 @@ void CL_RecordServerDebugData(void)
 
 // 08252C7C8  FlushDebugStrings  (client/cl_debugdata.cpp:313)
 
-void FlushDebugStrings(void)
+void * FlushDebugStrings(undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  int iVar1;
+  void *pvVar2;
+  void *pvVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  int iVar7;
+  
+  pvVar2 = (void *)FUN_82c7e520();
+  pvVar3 = pvVar2;
+  if (*(int *)((int)pvVar2 + 8) != 0) {
+    iVar5 = 0;
+    if (0 < *(int *)((int)pvVar2 + 4)) {
+      iVar6 = 0;
+      iVar7 = 0;
+      do {
+        *(int *)(*(int *)((int)pvVar2 + 0xc) + iVar7) =
+             *(int *)(*(int *)((int)pvVar2 + 0xc) + iVar7) + -1;
+        iVar1 = *(int *)((int)pvVar2 + 0xc);
+        if (*(int *)(iVar7 + iVar1) < 1) {
+          iVar4 = *(int *)((int)pvVar2 + 4) + -1;
+          *(int *)((int)pvVar2 + 4) = iVar4;
+          *(undefined4 *)(iVar7 + iVar1) = *(undefined4 *)(iVar4 * 4 + iVar1);
+          pvVar3 = memcpy((void *)(iVar6 + *(int *)((int)pvVar2 + 8)),
+                          (void *)(*(int *)((int)pvVar2 + 4) * 0x60 + *(int *)((int)pvVar2 + 8)),
+                          0x60);
+        }
+        else {
+          if (param_2 != 0) {
+            DAT_830407a4 = 1;
+          }
+          iVar5 = iVar5 + 1;
+          iVar7 = iVar7 + 4;
+          iVar6 = iVar6 + 0x60;
+        }
+      } while (iVar5 < *(int *)((int)pvVar2 + 4));
+    }
+  }
+  return pvVar3;
 }
 
 
@@ -364,6 +625,19 @@ void FlushDebugLines(int param_1,int param_2)
       }
     } while (iVar2 < *(int *)(param_1 + 4));
     return;
+  }
+  return;
+}
+
+
+// 08252C960  CL_FlushDebugClientData  (client/cl_debugdata.cpp:370)
+
+void CL_FlushDebugClientData(void)
+
+{
+  if (DAT_8303f988 != 0) {
+    FlushDebugStrings(0xffffffff830407a8,0);
+    FlushDebugLines(0xffffffff830407d8,0);
   }
   return;
 }

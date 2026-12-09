@@ -67,6 +67,15 @@ MatchMaking_DoJoinGame(undefined8 param_1,ulonglong param_2,undefined8 param_3,u
 }
 
 
+// 0828B8628  MatchMaking_GetClientSessionFlags  (match_making/match_making_gamemode_specific.cpp:155)
+
+undefined8 MatchMaking_GetClientSessionFlags(void)
+
+{
+  return 0x622;
+}
+
+
 // 0828B8638  MatchMaking_GetMapPackFlagsForSearch  (match_making/match_making_gamemode_specific.cpp:185)
 
 undefined8 MatchMaking_GetMapPackFlagsForSearch(void)

@@ -83,6 +83,44 @@ LAB_82c83c44:
 ; 082C83B48  _flush  (<external>/bt/278379/core/public/xbox/xdk/df-src/crt/fflush.c:145)
   082C83B48  7D8802A6             mfspr r12,LR
   082C83B4C  4BFFA9DD             bl 0x82c7e528
+  082C83B50  9421FF80             stwu r1,-0x80(r1)
+  082C83B54  8163000C             lwz r11,0xc(r3)
+  082C83B58  7C7F1B78             or r31,r3,r3
+  082C83B5C  3B800000             li r28,0x0
+  082C83B60  556A07BE             rlwinm r10,r11,0x0,0x1e,0x1f
+  082C83B64  2F0A0002             cmpwi cr6,r10,0x2
+  082C83B68  409A0058             bne cr6,0x82c83bc0
+  082C83B6C  716B0108             andi. r11,r11,0x108
+  082C83B70  2C0B0000             cmpwi r11,0x0
+  082C83B74  4182004C             beq 0x82c83bc0
+  082C83B78  83A30008             lwz r29,0x8(r3)
+  082C83B7C  81630000             lwz r11,0x0(r3)
+  082C83B80  7FDD5851             subf. r30,r29,r11
+  082C83B84  4081003C             ble 0x82c83bc0
+  082C83B88  480089F1             bl 0x82c8c578
+  082C83B8C  7FA4EB78             or r4,r29,r29
+  082C83B90  7FC5F378             or r5,r30,r30
+  082C83B94  4800B8FD             bl 0x82c8f490
+  082C83B98  817F000C             lwz r11,0xc(r31)
+  082C83B9C  7F03F000             cmpw cr6,r3,r30
+  082C83BA0  409A0014             bne cr6,0x82c83bb4
+  082C83BA4  556A0631             rlwinm. r10,r11,0x0,0x18,0x18
+  082C83BA8  41820018             beq 0x82c83bc0
+  082C83BAC  556B07FA             rlwinm r11,r11,0x0,0x1f,0x1d
+  082C83BB0  4800000C             b 0x82c83bbc
+LAB_82c83bb4:
+  082C83BB4  3B80FFFF             li r28,-0x1
+  082C83BB8  616B0020             ori r11,r11,0x20
+LAB_82c83bbc:
+  082C83BBC  917F000C             stw r11,0xc(r31)
+LAB_82c83bc0:
+  082C83BC0  817F0008             lwz r11,0x8(r31)
+  082C83BC4  39400000             li r10,0x0
+  082C83BC8  7F83E378             or r3,r28,r28
+  082C83BCC  915F0004             stw r10,0x4(r31)
+  082C83BD0  917F0000             stw r11,0x0(r31)
+  082C83BD4  38210080             addi r1,r1,0x80
+  082C83BD8  4BFFA9A0             b 0x82c7e578
 
 ; 082C83F38  _flushall  (<external>/bt/278379/core/public/xbox/xdk/df-src/crt/fflush.c:196)
   082C83F38  38600001             li r3,0x1
@@ -91,3 +129,80 @@ LAB_82c83c44:
 ; 082C83C60  flsall  (<external>/bt/278379/core/public/xbox/xdk/df-src/crt/fflush.c:231)
   082C83C60  7D8802A6             mfspr r12,LR
   082C83C64  4BFFA8C1             bl 0x82c7e524
+  082C83C68  3BE1FF70             subi r31,r1,0x90
+  082C83C6C  9421FF70             stwu r1,-0x90(r1)
+  082C83C70  7C7B1B78             or r27,r3,r3
+  082C83C74  907F00A4             stw r3,0xa4(r31)
+  082C83C78  3B800000             li r28,0x0
+  082C83C7C  38600001             li r3,0x1
+  082C83C80  939F0054             stw r28,0x54(r31)
+  082C83C84  939F0058             stw r28,0x58(r31)
+  082C83C88  480099C1             bl 0x82c8d648
+  082C83C8C  7D084378             or r8,r8,r8
+  082C83C90  3D6084DC             lis r11,-0x7b24
+  082C83C94  3D4084DC             lis r10,-0x7b24
+  082C83C98  3BABBFB0             subi r29,r11,0x4050
+  082C83C9C  394ABFB4             subi r10,r10,0x404c
+LAB_82c83ca0:
+  082C83CA0  939F0050             stw r28,0x50(r31)
+  082C83CA4  816A0000             lwz r11,0x0(r10)
+  082C83CA8  7F1C5800             cmpw cr6,r28,r11
+  082C83CAC  409800B0             bge cr6,0x82c83d5c
+  082C83CB0  817D0000             lwz r11,0x0(r29)
+  082C83CB4  579E103A             rlwinm r30,r28,0x2,0x0,0x1d
+  082C83CB8  7D3E582E             lwzx r9,r30,r11
+  082C83CBC  2B090000             cmplwi cr6,r9,0x0
+  082C83CC0  419A0090             beq cr6,0x82c83d50
+  082C83CC4  5524003E             rlwinm r4,r9,0x0,0x0,0x1f
+  082C83CC8  8164000C             lwz r11,0xc(r4)
+  082C83CCC  716B0083             andi. r11,r11,0x83
+  082C83CD0  2C0B0000             cmpwi r11,0x0
+  082C83CD4  4182007C             beq 0x82c83d50
+  082C83CD8  7F83E378             or r3,r28,r28
+  082C83CDC  4BFFBE35             bl 0x82c7fb10
+  082C83CE0  7D084378             or r8,r8,r8
+  082C83CE4  817D0000             lwz r11,0x0(r29)
+  082C83CE8  7C7E582E             lwzx r3,r30,r11
+  082C83CEC  8163000C             lwz r11,0xc(r3)
+  082C83CF0  716A0083             andi. r10,r11,0x83
+  082C83CF4  2C0A0000             cmpwi r10,0x0
+  082C83CF8  4182004C             beq 0x82c83d44
+  082C83CFC  2F1B0001             cmpwi cr6,r27,0x1
+  082C83D00  409A0020             bne cr6,0x82c83d20
+  082C83D04  4BFFFEDD             bl 0x82c83be0
+  082C83D08  2F03FFFF             cmpwi cr6,r3,-0x1
+  082C83D0C  419A0038             beq cr6,0x82c83d44
+  082C83D10  817F0054             lwz r11,0x54(r31)
+  082C83D14  396B0001             addi r11,r11,0x1
+  082C83D18  917F0054             stw r11,0x54(r31)
+  082C83D1C  48000028             b 0x82c83d44
+LAB_82c83d20:
+  082C83D20  2F1B0000             cmpwi cr6,r27,0x0
+  082C83D24  409A0020             bne cr6,0x82c83d44
+  082C83D28  556B07BD             rlwinm. r11,r11,0x0,0x1e,0x1e
+  082C83D2C  41820018             beq 0x82c83d44
+  082C83D30  4BFFFEB1             bl 0x82c83be0
+  082C83D34  2F03FFFF             cmpwi cr6,r3,-0x1
+  082C83D38  409A000C             bne cr6,0x82c83d44
+  082C83D3C  3960FFFF             li r11,-0x1
+  082C83D40  917F0058             stw r11,0x58(r31)
+LAB_82c83d44:
+  082C83D44  7D084378             or r8,r8,r8
+  082C83D48  399F0090             addi r12,r31,0x90
+  082C83D4C  48000089             bl 0x82c83dd4
+LAB_82c83d50:
+  082C83D50  7D084378             or r8,r8,r8
+  082C83D54  3B9C0001             addi r28,r28,0x1
+  082C83D58  4BFFFF48             b 0x82c83ca0
+LAB_82c83d5c:
+  082C83D5C  7D084378             or r8,r8,r8
+  082C83D60  399F0090             addi r12,r31,0x90
+  082C83D64  48000021             bl 0x82c83d84
+  082C83D68  817F00A4             lwz r11,0xa4(r31)
+  082C83D6C  2F0B0001             cmpwi cr6,r11,0x1
+  082C83D70  807F0054             lwz r3,0x54(r31)
+  082C83D74  419A0008             beq cr6,0x82c83d7c
+  082C83D78  807F0058             lwz r3,0x58(r31)
+LAB_82c83d7c:
+  082C83D7C  383F0090             addi r1,r31,0x90
+  082C83D80  4BFFA7F4             b 0x82c7e574

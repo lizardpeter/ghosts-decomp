@@ -6,7 +6,6 @@ undefined4 G_DialogQueueSize(ulonglong param_1)
 
 {
   if (0x23 < (param_1 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820111f0,0x25,0,0xffffffff82011244,param_1,0x24);
   }
   return *(undefined4 *)(&DAT_82e75f14 + (int)param_1 * 0x1c8);
@@ -15,51 +14,152 @@ undefined4 G_DialogQueueSize(ulonglong param_1)
 
 // 082356A30  G_PeekDialogQueue  (game_mp/g_dialog_mp.cpp:44)
 
-void G_PeekDialogQueue(void)
+undefined * G_PeekDialogQueue(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  uint uVar1;
+  undefined *puVar2;
+  int iVar3;
+  
+  uVar1 = FUN_82c7e528();
+  if (0x23 < uVar1) {
+    MyAssertHandler(0xffffffff820111f0,0x2d,0,0xffffffff82011244,uVar1,0x24);
+    MyAssertHandler(0xffffffff820111f0,0x25,0,0xffffffff82011244,uVar1,0x24);
+  }
+  iVar3 = uVar1 * 0x1c8;
+  if (*(int *)(&DAT_82e75f14 + iVar3) == 0) {
+    puVar2 = (undefined *)0x0;
+  }
+  else {
+    uVar1 = *(uint *)(&DAT_82e75f10 + iVar3);
+    if (0xf < uVar1) {
+      MyAssertHandler(0xffffffff820111f0,0x33,0,0xffffffff82011284,uVar1,0x10);
+    }
+    puVar2 = &DAT_82e75d50 + uVar1 * 0x1c + iVar3;
+  }
+  return puVar2;
 }
 
 
 // 082356B00  G_PopDialogQueue  (game_mp/g_dialog_mp.cpp:58)
 
-void G_PopDialogQueue(void)
+undefined * G_PopDialogQueue(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  uint uVar1;
+  undefined *puVar2;
+  uint uVar3;
+  int iVar4;
+  
+  uVar1 = FUN_82c7e520();
+  if (0x23 < uVar1) {
+    MyAssertHandler(0xffffffff820111f0,0x3e,0,0xffffffff82011244,uVar1,0x24);
+    MyAssertHandler(0xffffffff820111f0,0x25,0,0xffffffff82011244,uVar1,0x24);
+  }
+  iVar4 = uVar1 * 0x1c8;
+  if (*(int *)(&DAT_82e75f14 + iVar4) == 0) {
+    puVar2 = (undefined *)0x0;
+  }
+  else {
+    uVar1 = *(uint *)(&DAT_82e75f10 + iVar4);
+    if (0xf < uVar1) {
+      MyAssertHandler(0xffffffff820111f0,0x44,0,0xffffffff82011284,uVar1,0x10);
+    }
+    uVar3 = uVar1 + 1;
+    *(int *)(&DAT_82e75f14 + iVar4) = *(int *)(&DAT_82e75f14 + iVar4) + -1;
+    puVar2 = &DAT_82e75d50 + uVar1 * 0x1c + iVar4;
+    *(uint *)(&DAT_82e75f10 + iVar4) =
+         uVar3 + (((int)uVar3 >> 4) + (uint)((int)uVar3 < 0 && (uVar3 & 0xf) != 0)) * -0x10;
+  }
+  return puVar2;
 }
 
 
 // 082356BF0  G_PushDialogQueue  (game_mp/g_dialog_mp.cpp:81)
 
-void G_PushDialogQueue(void)
+undefined * G_PushDialogQueue(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  uint uVar2;
+  undefined *puVar3;
+  int iVar4;
+  
+  uVar2 = FUN_82c7e52c();
+  if (0x23 < uVar2) {
+    MyAssertHandler(0xffffffff820111f0,0x55,0,0xffffffff82011244,uVar2,0x24);
+    MyAssertHandler(0xffffffff820111f0,0x25,0,0xffffffff82011244,uVar2,0x24);
+  }
+  iVar4 = uVar2 * 0x1c8;
+  iVar1 = *(int *)(&DAT_82e75f14 + iVar4);
+  if (iVar1 == 0x10) {
+    puVar3 = (undefined *)0x0;
+  }
+  else {
+    *(int *)(&DAT_82e75f14 + iVar4) = iVar1 + 1;
+    uVar2 = *(int *)(&DAT_82e75f10 + iVar4) + iVar1;
+    puVar3 = &DAT_82e75d50 +
+             (uVar2 + (((int)uVar2 >> 4) + (uint)((int)uVar2 < 0 && (uVar2 & 0xf) != 0) & 0xfffffff)
+                      * -0x10) * 0x1c + iVar4;
+  }
+  return puVar3;
 }
 
 
 // 082356CB0  G_FindDialogGroupItem  (game_mp/g_dialog_mp.cpp:101)
 
-void G_FindDialogGroupItem(void)
+undefined * G_FindDialogGroupItem(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int iVar1;
+  uint uVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  
+  uVar2 = FUN_82c7e524();
+  if (0x23 < uVar2) {
+    MyAssertHandler(0xffffffff820111f0,0x6a,0,0xffffffff82011244,uVar2,0x24);
+    MyAssertHandler(0xffffffff820111f0,0x25,0,0xffffffff82011244,uVar2,0x24);
+  }
+  iVar5 = uVar2 * 0x1c8;
+  iVar1 = *(int *)(&DAT_82e75f14 + iVar5);
+  if ((iVar1 < 0) || (0x10 < iVar1)) {
+    MyAssertHandler(0xffffffff820111f0,0x6d,0,0xffffffff820112c8,iVar1,0,0x10);
+  }
+  iVar3 = 0;
+  if (0 < iVar1) {
+    do {
+      uVar2 = *(int *)(&DAT_82e75f10 + iVar5) + iVar3;
+      iVar4 = (uVar2 + (((int)uVar2 >> 4) + (uint)((int)uVar2 < 0 && (uVar2 & 0xf) != 0) & 0xfffffff
+                       ) * -0x10) * 0x1c + iVar5;
+      if ((ulonglong)*(ushort *)(&DAT_82e75d52 + iVar4) == (param_2 & 0xffff)) {
+        return &DAT_82e75d50 + iVar4;
+      }
+      iVar3 = iVar3 + 1;
+    } while (iVar3 < iVar1);
+  }
+  return (undefined *)0x0;
 }
 
 
 // 082356DB8  G_ScriptDialogHandler  (game_mp/g_dialog_mp.cpp:127)
 
-void G_ScriptDialogHandler(void)
+void G_ScriptDialogHandler(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  int iVar2;
+  
+  iVar1 = FUN_82c7e52c();
+  if (*(char *)(iVar1 + 0x103) == '\0') {
+    MyAssertHandler(0xffffffff820111f0,0x80,0,0xffffffff82000c0c,0xffffffff8201130c);
+  }
+  iVar2 = SV_BotIsBotEnt(iVar1);
+  if ((iVar2 != 0) || (iVar2 = SV_IsAgentEntity(iVar1), iVar2 != 0)) {
+    Scr_LeaderDialog(iVar1,param_2,param_3);
+  }
+  return;
 }
 
 
@@ -68,8 +168,35 @@ void G_ScriptDialogHandler(void)
 void G_PlayDialogQueue(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  ulonglong uVar2;
+  short *psVar3;
+  int iVar4;
+  undefined1 auStack_60 [96];
+  
+  uVar2 = FUN_82c7e52c();
+  if (0x23 < (uVar2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff820111f0,0x96,0,0xffffffff82011244,uVar2,0x24);
+    MyAssertHandler(0xffffffff820111f0,0x25,0,0xffffffff82011244,uVar2,0x24);
+  }
+  iVar1 = (int)uVar2;
+  if (0 < *(int *)(&DAT_82e75f14 + iVar1 * 0x1c8)) {
+    psVar3 = (short *)G_PeekDialogQueue(uVar2);
+    if (psVar3 == (short *)0x0) {
+      MyAssertHandler(0xffffffff820111f0,0x9b,0,0xffffffff82000c0c,0xffffffff82011328);
+    }
+    *(undefined4 *)(psVar3 + 10) = DAT_83a12bbc;
+    G_ScriptDialogHandler
+              ((uVar2 + (uVar2 & 0x3fffffff) * 4 & 0x1ffffff) * 0x80 + -0x7c5eac80,psVar3[2],
+               psVar3 + 4);
+    if ((((*(char *)(DAT_8303f784 + 0x10) != '\0') || (*(char *)(DAT_8303f77c + 0x10) != '\0')) ||
+        (iVar4 = CL_GetLocalClientActiveCount(), iVar4 < 2)) &&
+       (((iVar1 < 0xc && (4 < *(int *)(iVar1 * 0x6c680 + DAT_842fdc94))) && (*psVar3 != 0)))) {
+      Com_sprintf(auStack_60,0x40,0xffffffff82011320,0x6e);
+      SV_GameSendServerCommand(uVar2,0,auStack_60);
+    }
+  }
+  return;
 }
 
 
@@ -78,8 +205,30 @@ void G_PlayDialogQueue(void)
 void G_StopDialogQueue(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  ulonglong uVar2;
+  int iVar3;
+  short *psVar4;
+  undefined1 auStack_60 [96];
+  
+  uVar2 = FUN_82c7e52c();
+  if (0x23 < (uVar2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff820111f0,0xbd,0,0xffffffff82011244,uVar2,0x24);
+    MyAssertHandler(0xffffffff820111f0,0x25,0,0xffffffff82011244,uVar2,0x24);
+  }
+  iVar1 = (int)uVar2;
+  if (((0 < *(int *)(&DAT_82e75f14 + iVar1 * 0x1c8)) &&
+      (((*(char *)(DAT_8303f784 + 0x10) != '\0' || (*(char *)(DAT_8303f77c + 0x10) != '\0')) ||
+       (iVar3 = CL_GetLocalClientActiveCount(), iVar3 < 2)))) && (iVar1 < 0xc)) {
+    if (4 < *(int *)(iVar1 * 0x6c680 + DAT_842fdc94)) {
+      psVar4 = (short *)G_PeekDialogQueue(uVar2);
+      if (*psVar4 != 0) {
+        Com_sprintf(auStack_60,0x40,0xffffffff82011320,0x68);
+        SV_GameSendServerCommand(uVar2,0,auStack_60);
+      }
+    }
+  }
+  return;
 }
 
 
@@ -132,43 +281,38 @@ void G_QueueDialogForPlayer
   
   puVar3 = (uint *)FUN_82c7e514();
   if (puVar3 == (uint *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820111f0,0xf2,0,0xffffffff82000c0c,0xffffffff82011374);
   }
-  if (-1 < param_5) {
-    uVar1 = *puVar3;
-    if (uVar1 < 0x24) {
-      if (((param_6 & 0xffff) == 0) ||
-         (puVar4 = (undefined2 *)G_FindDialogGroupItem(uVar1,param_6), puVar4 == (undefined2 *)0x0))
-      {
-        puVar4 = (undefined2 *)G_PushDialogQueue(uVar1);
-      }
-      else if ((param_7 != 0) && (puVar5 = (undefined2 *)G_PeekDialogQueue(uVar1), puVar4 == puVar5)
-              ) {
-        G_StopDialogQueue(uVar1);
-      }
-      if (puVar4 == (undefined2 *)0x0) {
-        uVar2 = SL_ConvertToString(param_2);
-        Com_PrintWarning(0xf,0xffffffff8201137c,uVar2);
-      }
-      else {
-        *puVar4 = param_3;
-        puVar4[1] = (short)param_6;
-        puVar4[2] = (short)param_2;
-        *(undefined4 *)(puVar4 + 10) = 0;
-        *(int *)(puVar4 + 0xc) = param_5;
-        *(undefined4 *)(puVar4 + 4) = *param_4;
-        *(undefined4 *)(puVar4 + 6) = param_4[1];
-        *(undefined4 *)(puVar4 + 8) = param_4[2];
-        G_UpdateDialogQueueForPlayer(uVar1);
-      }
-      return;
-    }
-                    /* WARNING: Subroutine does not return */
+  if (param_5 < 0) {
+    MyAssertHandler(0xffffffff820111f0,0xf3,0,0xffffffff82000c0c,0xffffffff820113b0);
+  }
+  uVar1 = *puVar3;
+  if (0x23 < uVar1) {
     MyAssertHandler(0xffffffff820111f0,0xf7,0,0xffffffff82011244,uVar1,0x24);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff820111f0,0xf3,0,0xffffffff82000c0c,0xffffffff820113b0);
+  if (((param_6 & 0xffff) == 0) ||
+     (puVar4 = (undefined2 *)G_FindDialogGroupItem(uVar1,param_6), puVar4 == (undefined2 *)0x0)) {
+    puVar4 = (undefined2 *)G_PushDialogQueue(uVar1);
+  }
+  else if ((param_7 != 0) && (puVar5 = (undefined2 *)G_PeekDialogQueue(uVar1), puVar4 == puVar5)) {
+    G_StopDialogQueue(uVar1);
+  }
+  if (puVar4 == (undefined2 *)0x0) {
+    uVar2 = SL_ConvertToString(param_2);
+    Com_PrintWarning(0xf,0xffffffff8201137c,uVar2);
+  }
+  else {
+    *puVar4 = param_3;
+    puVar4[1] = (short)param_6;
+    puVar4[2] = (short)param_2;
+    *(undefined4 *)(puVar4 + 10) = 0;
+    *(int *)(puVar4 + 0xc) = param_5;
+    *(undefined4 *)(puVar4 + 4) = *param_4;
+    *(undefined4 *)(puVar4 + 6) = param_4[1];
+    *(undefined4 *)(puVar4 + 8) = param_4[2];
+    G_UpdateDialogQueueForPlayer(uVar1);
+  }
+  return;
 }
 
 
@@ -178,11 +322,9 @@ void G_ClearDialogQueue(uint *param_1)
 
 {
   if (param_1 == (uint *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820111f0,0x122,0,0xffffffff82000c0c,0xffffffff82011374);
   }
   if (0x23 < *param_1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820111f0,0x123,0,0xffffffff82011330,*param_1,0x24);
   }
   Com_Memset((ulonglong)*param_1 * 0x1c8 + -0x7d18a2b0,0,0x1c8);
@@ -196,6 +338,50 @@ void G_InitDialogQueues(void)
 
 {
   Com_Memset(0xffffffff82e75d50,0,0x4020);
+  return;
+}
+
+
+// 082357218  G_UpdateDialogQueues  (game_mp/g_dialog_mp.cpp:303)
+
+void G_UpdateDialogQueues(void)
+
+{
+  int iVar1;
+  longlong lVar2;
+  
+  FUN_82c7e52c();
+  lVar2 = 0;
+  if (0 < DAT_842fdc90) {
+    do {
+      iVar1 = G_PeekDialogQueue(lVar2);
+      if (iVar1 != 0) {
+        if (*(int *)(iVar1 + 0x14) != 0) {
+          if (DAT_83a12bbc <= *(int *)(iVar1 + 0x18) + *(int *)(iVar1 + 0x14)) goto LAB_8235728c;
+          G_PopDialogQueue(lVar2);
+        }
+        G_PlayDialogQueue(lVar2);
+      }
+LAB_8235728c:
+      lVar2 = lVar2 + 1;
+    } while ((int)lVar2 < DAT_842fdc90);
+  }
+  if (0 < DAT_8430ac60) {
+    lVar2 = 0xc;
+    do {
+      iVar1 = G_PeekDialogQueue(lVar2);
+      if (iVar1 != 0) {
+        if (*(int *)(iVar1 + 0x14) != 0) {
+          if (DAT_83a12bbc <= *(int *)(iVar1 + 0x18) + *(int *)(iVar1 + 0x14)) goto LAB_823572fc;
+          G_PopDialogQueue(lVar2);
+        }
+        G_PlayDialogQueue(lVar2);
+      }
+LAB_823572fc:
+      iVar1 = (int)lVar2;
+      lVar2 = lVar2 + 1;
+    } while (iVar1 + -0xb < DAT_8430ac60);
+  }
   return;
 }
 

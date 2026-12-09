@@ -53,21 +53,31 @@ undefined8 XShowGamerCardUI(undefined8 param_1,undefined8 param_2)
 
 // 082BDA210  XShowMarketplaceUI  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/uiapithunk.c:196)
 
-void XShowMarketplaceUI(void)
+undefined8
+XShowMarketplaceUI(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined8 uVar1;
+  
+  uVar1 = FUN_82c7e528();
+  uVar1 = XamShowMarketplaceUI(uVar1,param_2,param_3,0xffffffffffffffff,param_4,0);
+  return uVar1;
 }
 
 
 // 082BDA260  XShowDeviceSelectorUI  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/uiapithunk.c:246)
 
-void XShowDeviceSelectorUI(void)
+undefined8
+XShowDeviceSelectorUI
+          (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+          undefined8 param_5,undefined8 param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  undefined8 uVar1;
+  
+  uVar1 = FUN_82c7e520();
+  uVar1 = XamShowDeviceSelectorUI(uVar1,param_2,param_3,param_4,param_5,param_6);
+  return uVar1;
 }
 
 
@@ -100,11 +110,14 @@ undefined8 XShowFriendRequestUI(undefined8 param_1,undefined8 param_2)
 
 // 082BDA378  XShowDirtyDiscErrorUI  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/uiapithunk.c:336)
 
+/* WARNING: Control flow encountered bad instruction data */
+
 void XShowDirtyDiscErrorUI(undefined8 param_1)
 
 {
   XamShowDirtyDiscErrorUI(param_1);
-                    /* WARNING: Subroutine does not return */
   XLaunchNewImage(0,0);
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
 }
 

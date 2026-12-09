@@ -121,6 +121,48 @@ LAB_82553988:
 ; 082553C60  Player_CanCouldSeeSpawn  (game/actor_spawner.cpp:82)
   082553C60  7D8802A6             mfspr r12,LR
   082553C64  48539375             bl 0x82a8cfd8
+  082553C68  9421FF70             stwu r1,-0x90(r1)
+  082553C6C  3D408399             lis r10,-0x7c67
+  082553C70  A1230128             lhz r9,0x128(r3)
+  082553C74  3D608207             lis r11,-0x7df9
+  082553C78  390A4088             addi r8,r10,0x4088
+  082553C7C  3D408200             lis r10,-0x7e00
+  082553C80  7C7F1B78             or r31,r3,r3
+  082553C84  7C9C2378             or r28,r4,r4
+  082553C88  3BCBDEC8             subi r30,r11,0x2138
+  082553C8C  A0E80086             lhz r7,0x86(r8)
+  082553C90  3BAA0BDC             addi r29,r10,0xbdc
+  082553C94  7F093840             cmplw cr6,r9,r7
+  082553C98  419A0020             beq cr6,0x82553cb8
+  082553C9C  3D608206             lis r11,-0x7dfa
+  082553CA0  7FA6EB78             or r6,r29,r29
+  082553CA4  38EB4C8C             addi r7,r11,0x4c8c
+  082553CA8  7FC3F378             or r3,r30,r30
+  082553CAC  38A00000             li r5,0x0
+  082553CB0  38800055             li r4,0x55
+  082553CB4  481FD455             bl 0x82751108
+LAB_82553cb8:
+  082553CB8  817F0114             lwz r11,0x114(r31)
+  082553CBC  2B0B0000             cmplwi cr6,r11,0x0
+  082553CC0  409A0020             bne cr6,0x82553ce0
+  082553CC4  3D608206             lis r11,-0x7dfa
+  082553CC8  7FA6EB78             or r6,r29,r29
+  082553CCC  38EB4C78             addi r7,r11,0x4c78
+  082553CD0  7FC3F378             or r3,r30,r30
+  082553CD4  38A00000             li r5,0x0
+  082553CD8  38800056             li r4,0x56
+  082553CDC  481FD42D             bl 0x82751108
+LAB_82553ce0:
+  082553CE0  38810050             addi r4,r1,0x50
+  082553CE4  807F0114             lwz r3,0x114(r31)
+  082553CE8  480AE371             bl 0x82602058
+  082553CEC  389C00EC             addi r4,r28,0xec
+  082553CF0  38610050             addi r3,r1,0x50
+  082553CF4  A0DC0084             lhz r6,0x84(r28)
+  082553CF8  A0BF0084             lhz r5,0x84(r31)
+  082553CFC  4BFFFE2D             bl 0x82553b28
+  082553D00  38210090             addi r1,r1,0x90
+  082553D04  48539324             b 0x82a8d028
 
 ; 082553D08  SpawnActor  (game/actor_spawner.cpp:99)
   082553D08  7D8802A6             mfspr r12,LR
@@ -417,6 +459,62 @@ LAB_825540f4:
 ; 082554100  SpawnDrone  (game/actor_spawner.cpp:210)
   082554100  7D8802A6             mfspr r12,LR
   082554104  48538ED9             bl 0x82a8cfdc
+  082554108  9421FF90             stwu r1,-0x70(r1)
+  08255410C  7C7E1B78             or r30,r3,r3
+  082554110  7C9D2378             or r29,r4,r4
+  082554114  4808D91D             bl 0x825e1a30
+  082554118  7FC4F378             or r4,r30,r30
+  08255411C  7C7F1B78             or r31,r3,r3
+  082554120  48083471             bl 0x825d7590
+  082554124  7FE3FB78             or r3,r31,r31
+  082554128  7FC4F378             or r4,r30,r30
+  08255412C  48081595             bl 0x825d56c0
+  082554130  387F0132             addi r3,r31,0x132
+  082554134  7FA4EB78             or r4,r29,r29
+  082554138  48187D29             bl 0x826dbe60
+  08255413C  811F0138             lwz r8,0x138(r31)
+  082554140  3960000B             li r11,0xb
+  082554144  39400005             li r10,0x5
+  082554148  392007FF             li r9,0x7ff
+  08255414C  997F0127             stb r11,0x127(r31)
+  082554150  5507003C             rlwinm r7,r8,0x0,0x0,0x1e
+  082554154  995F0000             stb r10,0x0(r31)
+  082554158  B13F0060             sth r9,0x60(r31)
+  08255415C  7FE3FB78             or r3,r31,r31
+  082554160  90FF0138             stw r7,0x138(r31)
+  082554164  4BFFF83D             bl 0x825539a0
+  082554168  C01F00EC             lfs f0,0xec(r31)
+  08255416C  D01F001C             stfs f0,0x1c(r31)
+  082554170  39600000             li r11,0x0
+  082554174  C1BF00F0             lfs f13,0xf0(r31)
+  082554178  7FE3FB78             or r3,r31,r31
+  08255417C  D1BF0020             stfs f13,0x20(r31)
+  082554180  C19F00F4             lfs f12,0xf4(r31)
+  082554184  D19F0024             stfs f12,0x24(r31)
+  082554188  917F0010             stw r11,0x10(r31)
+  08255418C  C17F00F8             lfs f11,0xf8(r31)
+  082554190  D17F0040             stfs f11,0x40(r31)
+  082554194  C15F00FC             lfs f10,0xfc(r31)
+  082554198  D15F0044             stfs f10,0x44(r31)
+  08255419C  C13F0100             lfs f9,0x100(r31)
+  0825541A0  D13F0048             stfs f9,0x48(r31)
+  0825541A4  917F0034             stw r11,0x34(r31)
+  0825541A8  4BFAE021             bl 0x825021c8
+  0825541AC  3CC08399             lis r6,-0x7c67
+  0825541B0  387F0128             addi r3,r31,0x128
+  0825541B4  3BC64088             addi r30,r6,0x4088
+  0825541B8  A09E00A6             lhz r4,0xa6(r30)
+  0825541BC  48187CA5             bl 0x826dbe60
+  0825541C0  387F012A             addi r3,r31,0x12a
+  0825541C4  A09E00A6             lhz r4,0xa6(r30)
+  0825541C8  48187C99             bl 0x826dbe60
+  0825541CC  7FE3FB78             or r3,r31,r31
+  0825541D0  4800D261             bl 0x82561430
+  0825541D4  7FE3FB78             or r3,r31,r31
+  0825541D8  482F06C9             bl 0x828448a0
+  0825541DC  7FE3FB78             or r3,r31,r31
+  0825541E0  38210070             addi r1,r1,0x70
+  0825541E4  48538E48             b 0x82a8d02c
 
 ; 0825539A0  InitDroneEntity  (game/actor_spawner.cpp:248)
   0825539A0  7D8802A6             mfspr r12,LR
@@ -619,3 +717,61 @@ LAB_82554400:
 ; 082553A48  SP_actor_spawner  (game/actor_spawner.cpp:319)
   082553A48  7D8802A6             mfspr r12,LR
   082553A4C  48539585             bl 0x82a8cfd0
+  082553A50  9421FF70             stwu r1,-0x90(r1)
+  082553A54  3D608383             lis r11,-0x7c7d
+  082553A58  7C7D1B78             or r29,r3,r3
+  082553A5C  3B8B8738             subi r28,r11,0x78c8
+  082553A60  897C0054             lbz r11,0x54(r28)
+  082553A64  2B0B0000             cmplwi cr6,r11,0x0
+  082553A68  409A0028             bne cr6,0x82553a90
+  082553A6C  3D608207             lis r11,-0x7df9
+  082553A70  3D408200             lis r10,-0x7e00
+  082553A74  3D208207             lis r9,-0x7df9
+  082553A78  38EBDF1C             subi r7,r11,0x20e4
+  082553A7C  38CA0BDC             addi r6,r10,0xbdc
+  082553A80  3869DEC8             subi r3,r9,0x2138
+  082553A84  38A00000             li r5,0x0
+  082553A88  38800142             li r4,0x142
+  082553A8C  481FD67D             bl 0x82751108
+LAB_82553a90:
+  082553A90  815D016C             lwz r10,0x16c(r29)
+  082553A94  3B400000             li r26,0x0
+  082553A98  39600001             li r11,0x1
+  082553A9C  3920000E             li r9,0xe
+  082553AA0  935D0140             stw r26,0x140(r29)
+  082553AA4  3900FFFF             li r8,-0x1
+  082553AA8  935D00D0             stw r26,0xd0(r29)
+  082553AAC  997D00B2             stb r11,0xb2(r29)
+  082553AB0  2F0A0000             cmpwi cr6,r10,0x0
+  082553AB4  993D0000             stb r9,0x0(r29)
+  082553AB8  911D0164             stw r8,0x164(r29)
+  082553ABC  935D0160             stw r26,0x160(r29)
+  082553AC0  409A005C             bne cr6,0x82553b1c
+  082553AC4  917D016C             stw r11,0x16c(r29)
+  082553AC8  7F5FD378             or r31,r26,r26
+  082553ACC  817C0058             lwz r11,0x58(r28)
+  082553AD0  2F0B0000             cmpwi cr6,r11,0x0
+  082553AD4  40990048             ble cr6,0x82553b1c
+  082553AD8  3D608201             lis r11,-0x7dff
+  082553ADC  3BDC005C             addi r30,r28,0x5c
+  082553AE0  3B6B2270             addi r27,r11,0x2270
+LAB_82553ae4:
+  082553AE4  7F64DB78             or r4,r27,r27
+  082553AE8  807E0000             lwz r3,0x0(r30)
+  082553AEC  4824DC5D             bl 0x827a1748
+  082553AF0  2F030000             cmpwi cr6,r3,0x0
+  082553AF4  419A0024             beq cr6,0x82553b18
+  082553AF8  817C0058             lwz r11,0x58(r28)
+  082553AFC  3BFF0001             addi r31,r31,0x1
+  082553B00  3BDE0008             addi r30,r30,0x8
+  082553B04  7F1F5800             cmpw cr6,r31,r11
+  082553B08  4198FFDC             blt cr6,0x82553ae4
+  082553B0C  38600001             li r3,0x1
+  082553B10  38210090             addi r1,r1,0x90
+  082553B14  4853950C             b 0x82a8d020
+LAB_82553b18:
+  082553B18  935D016C             stw r26,0x16c(r29)
+LAB_82553b1c:
+  082553B1C  38600001             li r3,0x1
+  082553B20  38210090             addi r1,r1,0x90
+  082553B24  485394FC             b 0x82a8d020

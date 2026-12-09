@@ -42,8 +42,42 @@ int _dynamic_initializer_for__s_FacebookAccounts__(void)
 void Facebook_Shutdown(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  uint uVar1;
+  undefined4 *puVar2;
+  uint uVar3;
+  longlong lVar4;
+  uint *puVar5;
+  uint *puVar6;
+  char in_RESERVE;
+  byte in_cr0;
+  
   FUN_82c7e52c();
+  puVar6 = &DAT_849d7a94;
+  do {
+    uVar1 = *puVar6;
+    if (uVar1 != 0) {
+      if (uVar1 != 0) {
+        do {
+          puVar5 = (uint *)((ulonglong)uVar1 + 4);
+          lVar4 = (ulonglong)*puVar5 - 1;
+          if (in_RESERVE != '\0') {
+            uVar3 = storeWordConditionalIndexed(lVar4,0,(ulonglong)uVar1 + 4);
+            *puVar5 = uVar3;
+            in_cr0 = 2;
+          }
+        } while (!(bool)(in_cr0 >> 1 & 1));
+        if ((int)lVar4 == 0) {
+          puVar2 = (undefined4 *)*puVar6;
+          if (puVar2 != (undefined4 *)0x0) {
+            (**(code **)*puVar2)(puVar2,1);
+          }
+        }
+      }
+      *puVar6 = 0;
+    }
+    puVar6 = puVar6 + 1;
+  } while ((int)puVar6 < -0x7b62855c);
+  return;
 }
 
 
@@ -52,8 +86,53 @@ void Facebook_Shutdown(void)
 void Facebook_UserSignedOut(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  int iVar3;
+  int iVar4;
+  char cVar5;
+  ulonglong uVar1;
+  undefined8 uVar2;
+  undefined4 local_40 [16];
+  
+  iVar3 = FUN_82c7e520();
+  if ((int *)(&DAT_849d7a94)[iVar3] != (int *)0x0) {
+    iVar4 = (**(code **)(*(int *)(&DAT_849d7a94)[iVar3] + 4))();
+    if (iVar4 == 1) {
+      bdRemoteTask__cancelTask((&DAT_849d7a94)[iVar3]);
+      cVar5 = CL_DoesControllerIndexHaveALocalClientNum(iVar3,local_40);
+      if ((cVar5 != '\0') && (uVar1 = UI_GetClientDC(local_40[0]), (uVar1 & 0xffffffff) != 0)) {
+        if ((&DAT_849d6284)[iVar3] == 1) {
+          Menus_CloseByName(uVar1,0xffffffff82236374);
+          Menus_CloseByName(uVar1,0xffffffff82236564);
+          uVar2 = UI_SafeTranslateString(0xffffffff82236548);
+          Dvar_SetString(DAT_849d623c,uVar2);
+        }
+        else {
+          if ((&DAT_849d6284)[iVar3] != 2) goto LAB_82a34544;
+          Menus_CloseByName(uVar1,0xffffffff82236528);
+          uVar2 = UI_SafeTranslateString(0xffffffff82236548);
+          Dvar_SetString(DAT_849d623c,uVar2);
+        }
+        Menus_OpenByName(uVar1,0xffffffff82236350);
+      }
+    }
+  }
+LAB_82a34544:
+  (&DAT_849d62a0)[iVar3] = 0;
+  (&DAT_849d629c)[iVar3] = 0;
+  (&DAT_849d6298)[iVar3] = 0;
+  (&DAT_849d6260)[iVar3] = 0;
+  (&DAT_849d6274)[iVar3] = 0;
+  (&DAT_849d6250)[iVar3] = 0;
+  *(undefined4 *)(&DAT_849d6264 + iVar3 * 4) = 0;
+  (&DAT_849d6284)[iVar3] = 0;
+  (&DAT_849d6240)[iVar3] = 0;
+  DAT_84706c48 = 0;
+  DAT_84706bc8 = 0;
+  DAT_84706b48 = 0;
+  Dvar_SetString(DAT_849d6238,0xffffffff82002ee0);
+  Dvar_SetString(DAT_849d6234,0xffffffff82002ee0);
+  Dvar_SetString(DAT_849d6230,0xffffffff82002ee0);
+  return;
 }
 
 
@@ -84,6 +163,38 @@ void Facebook_CreatePassword_Asterisks(void)
     } while ((int)uVar4 < (int)(pcVar3 + (-1 - (int)pcVar2)));
   }
   Dvar_SetString(DAT_849d6230,local_110);
+  return;
+}
+
+
+// 082A337E8  Facebook_UserKeyboard  (social/fb_authenticate.cpp:180)
+
+void Facebook_UserKeyboard(void)
+
+{
+  undefined8 uVar1;
+  LPCSTR lpMultiByteStr;
+  int iVar2;
+  CHAR aCStack_a0 [160];
+  
+  FUN_82c7e52c();
+  Cmd_LocalClientNum();
+  uVar1 = CL_ControllerIndexFromClientNum();
+  lpMultiByteStr = (LPCSTR)UI_SafeTranslateString(0xffffffff82236214);
+  MultiByteToWideChar(0xfde9,0,lpMultiByteStr,-1,&DAT_84706bc8,0x40);
+  DAT_84706c46 = 0;
+  I_strncpyz(0xffffffff84706b48,*(undefined4 *)(DAT_849d6238 + 0x10),0x80);
+  I_strncpyz(aCStack_a0,*(undefined4 *)(DAT_849d6238 + 0x10),0x80);
+  MultiByteToWideChar(0xfde9,0,aCStack_a0,-1,(LPWSTR)&DAT_849d7ce8,0x80);
+  DAT_849d7de6 = 0;
+  iVar2 = XShowKeyboardUI(uVar1,2,0xffffffff849d7ce8,0xffffffff84706bc8,0,0xffffffff84706c48,0x7f,
+                          0xffffffff847069f4);
+  if (iVar2 == 0x3e5) {
+    DAT_849d6295 = 1;
+  }
+  else {
+    Com_Printf(0x10,0xffffffff822361f0);
+  }
   return;
 }
 
@@ -133,8 +244,32 @@ void Facebook_UserKeyboardComplete(void)
 void Facebook_PasswordKeyboard(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 uVar1;
+  LPCSTR lpMultiByteStr;
+  int iVar3;
+  longlong lVar2;
+  CHAR aCStack_a0 [160];
+  
   FUN_82c7e52c();
+  Cmd_LocalClientNum();
+  uVar1 = CL_ControllerIndexFromClientNum();
+  lpMultiByteStr = (LPCSTR)UI_SafeTranslateString(0xffffffff8223627c);
+  MultiByteToWideChar(0xfde9,0,lpMultiByteStr,-1,&DAT_84706bc8,0x40);
+  DAT_84706c46 = 0;
+  I_strncpyz(0xffffffff84706b48,*(undefined4 *)(DAT_849d6234 + 0x10),0x80);
+  I_strncpyz(aCStack_a0,*(undefined4 *)(DAT_849d6234 + 0x10),0x80);
+  iVar3 = MultiByteToWideChar(0xfde9,0,aCStack_a0,-1,(LPWSTR)&DAT_849d7de8,0x80);
+  DAT_849d7ee6 = 0;
+  lVar2 = Language_IsAsian(iVar3);
+  iVar3 = XShowKeyboardUI(uVar1,(-(ulonglong)(lVar2 != 0) & 0xffffffc0) + 0x80,0xffffffff849d7de8,
+                          0xffffffff84706bc8,0,0xffffffff84706c48,0x7f,0xffffffff847069f4);
+  if (iVar3 == 0x3e5) {
+    DAT_849d6294 = 1;
+  }
+  else {
+    Com_Printf(0x10,0xffffffff822361f0);
+  }
+  return;
 }
 
 
@@ -162,6 +297,36 @@ void Facebook_PasswordKeyboardComplete(void)
     }
     DAT_849d6294 = 0;
   }
+  return;
+}
+
+
+// 082A33AF0  Facebook_SocialConfigComplete_Callback  (social/fb_authenticate.cpp:352)
+
+void Facebook_SocialConfigComplete_Callback(void)
+
+{
+  int iVar1;
+  int iVar2;
+  int *piVar3;
+  int *piVar4;
+  
+  FUN_82c7e528();
+  piVar4 = &DAT_849d6250;
+  piVar3 = (int *)(DAT_849ffbc8 + 0x10);
+  iVar2 = DAT_849ffbc8;
+  do {
+    if (*piVar3 < 0) {
+      *piVar4 = *piVar3;
+    }
+    else {
+      piVar3 = (int *)(iVar2 + 0x10);
+      iVar1 = Sys_Milliseconds();
+      iVar2 = DAT_849ffbc8;
+      *piVar4 = iVar1 + *piVar3;
+    }
+    piVar4 = piVar4 + 1;
+  } while ((int)piVar4 < -0x7b629da0);
   return;
 }
 
@@ -232,6 +397,75 @@ void Facebook_Error(undefined8 param_1)
 }
 
 
+// 082A34760  Facebook_Authenticate  (social/fb_authenticate.cpp:406)
+
+void Facebook_Authenticate(void)
+
+{
+  char cVar1;
+  char *pcVar2;
+  char *pcVar3;
+  int iVar6;
+  ulonglong uVar4;
+  undefined8 uVar5;
+  int iVar7;
+  char *pcVar8;
+  char *pcVar9;
+  int *piVar10;
+  undefined1 auStack_20 [8];
+  
+  Cmd_LocalClientNum();
+  iVar6 = CL_ControllerIndexFromClientNum();
+  uVar4 = dwGetFacebook();
+  if ((uVar4 & 0xffffffff) == 0) {
+    Facebook_Error(0xffffffff82236548);
+    Com_PrintError(0xd,0xffffffff822365b4);
+  }
+  else {
+    pcVar2 = *(char **)(DAT_849d6238 + 0x10);
+    pcVar3 = *(char **)(DAT_849d6234 + 0x10);
+    pcVar8 = pcVar2;
+    do {
+      cVar1 = *pcVar8;
+      pcVar8 = pcVar8 + 1;
+    } while (cVar1 != '\0');
+    pcVar9 = pcVar3;
+    if ((int)pcVar8 - (int)pcVar2 == 1) {
+      uVar5 = 0xffffffff82236594;
+    }
+    else {
+      do {
+        cVar1 = *pcVar9;
+        pcVar9 = pcVar9 + 1;
+      } while (cVar1 != '\0');
+      if ((int)pcVar9 - (int)pcVar3 == 1) {
+        uVar5 = 0xffffffff82236574;
+      }
+      else {
+        piVar10 = &DAT_849d7a94 + iVar6;
+        uVar5 = bdFacebook__registerAccount
+                          (auStack_20,uVar4,pcVar2,pcVar3,&DAT_849d7aa8 + iVar6 * 0x90);
+        bdReference<bdRemoteTask>__operator_(piVar10,uVar5);
+        bdReference<bdRemoteTask>___bdReference<bdRemoteTask>(auStack_20);
+        if (((int *)*piVar10 != (int *)0x0) &&
+           (iVar7 = (**(code **)(*(int *)*piVar10 + 4))(), iVar7 == 1)) {
+          bdRemoteTask__setTimeout(0x4034000000000000,*piVar10);
+          (&DAT_849d6284)[iVar6] = 1;
+          (&DAT_849d6274)[iVar6] = 1;
+          return;
+        }
+        dwConnectionErrorHandler(0x12);
+        (&DAT_849d6284)[iVar6] = 3;
+        uVar5 = 0xffffffff82236548;
+        (&DAT_849d6274)[iVar6] = 0;
+      }
+    }
+    Facebook_Error(uVar5);
+  }
+  return;
+}
+
+
 // 082A33D28  Facebook_IsRegistered  (social/fb_authenticate.cpp:452)
 
 undefined8 Facebook_IsRegistered(int param_1)
@@ -262,8 +496,23 @@ ulonglong Facebook_IsChecking(int param_1)
 void Facebook_RetryCheckingIfRegistered(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  
+  iVar2 = FUN_82c7e52c();
+  iVar1 = DAT_849ffbc0;
+  iVar4 = DAT_849ffbbc;
+  iVar3 = (&DAT_849d6240)[iVar2];
+  (&DAT_849d6240)[iVar2] = iVar3 + 1;
+  iVar3 = Live_GenerateTimeToRetryInSeconds
+                    ((longlong)(*(int *)(iVar4 + 0x10) / 1000) * (longlong)(iVar3 + 1),
+                     *(int *)(iVar1 + 0x10) / 1000);
+  iVar4 = Sys_Milliseconds();
+  (&DAT_849d6274)[iVar2] = 0;
+  (&DAT_849d6250)[iVar2] = iVar4 + iVar3 * 1000;
+  return;
 }
 
 
@@ -512,11 +761,52 @@ LAB_82a34e00:
 
 // 082A33DF8  Facebook_XenonAgeVerification_Update  (social/fb_authenticate.cpp:738)
 
-void Facebook_XenonAgeVerification_Update(void)
+void * Facebook_XenonAgeVerification_Update(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  int iVar1;
+  void *pvVar2;
+  int iVar3;
+  void *pvVar4;
+  undefined4 *puVar5;
+  longlong lVar6;
+  
+  pvVar2 = (void *)FUN_82c7e520();
+  pvVar4 = pvVar2;
+  if ((&DAT_849d6298)[(int)pvVar2] == '\0') {
+    if ((&DAT_849d629c)[(int)pvVar2] == '\0') {
+      puVar5 = (undefined4 *)((int)pvVar2 * 0x1c + -0x7b6285e4);
+      lVar6 = 7;
+      do {
+        puVar5 = puVar5 + 1;
+        *puVar5 = 0;
+        lVar6 = lVar6 + -1;
+      } while (lVar6 != 0);
+      memset(&DAT_849d62a8 + (int)pvVar2 * 0x5de,0,0x5de);
+      pvVar4 = (void *)_XAccountGetUserInfo
+                                 (pvVar2,0x5de,&DAT_849d62a8 + (int)pvVar2 * 0x5de,
+                                  &DAT_849d7a20 + (int)pvVar2 * 0x1c);
+      if (pvVar4 == (void *)0x3e5) {
+        (&DAT_849d629c)[(int)pvVar2] = 1;
+      }
+    }
+    else if (*(int *)(&DAT_849d7a20 + (int)pvVar2 * 0x1c) != 0x3e5) {
+      iVar1 = (int)pvVar2 * 0x5de;
+      if (*(int *)(&DAT_849d7a38 + (int)pvVar2 * 0x1c) == 0) {
+        iVar3 = XTLGetLocaleV2();
+        if ((((iVar3 == 0x15) || (iVar3 = XTLGetLocaleV2(), iVar3 == 0x1f)) &&
+            (0xd < (byte)(&DAT_849d62e3)[iVar1])) || (0xc < (byte)(&DAT_849d62e3)[iVar1])) {
+          (&DAT_849d62a0)[(int)pvVar2] = 1;
+        }
+        (&DAT_849d6298)[(int)pvVar2] = 1;
+        pvVar4 = memset(&DAT_849d62a8 + iVar1,0,0x5de);
+      }
+      else {
+        (&DAT_849d629c)[(int)pvVar2] = 0;
+      }
+    }
+  }
+  return pvVar4;
 }
 
 
@@ -584,6 +874,66 @@ undefined8 Facebook_IsAllowed(int param_1,ulonglong param_2)
     uVar1 = 1;
   }
   return uVar1;
+}
+
+
+// 082A34038  Facebook_Start  (social/fb_authenticate.cpp:861)
+
+void Facebook_Start(void)
+
+{
+  int iVar1;
+  
+  Cmd_LocalClientNum();
+  iVar1 = CL_ControllerIndexFromClientNum();
+  if (*(int *)(DAT_849ffbc4 + 0x10) != 0) {
+    if ((int)(&DAT_849d6250)[iVar1] < 0) {
+      Dvar_SetInt(DAT_849ffbc8,0);
+      (&DAT_849d6250)[iVar1] = 0;
+    }
+  }
+  return;
+}
+
+
+// 082A34F68  Facebook_UnRegister  (social/fb_authenticate.cpp:873)
+
+void Facebook_UnRegister(void)
+
+{
+  int iVar3;
+  ulonglong uVar1;
+  undefined8 uVar2;
+  int iVar4;
+  int *piVar5;
+  undefined1 auStack_20 [8];
+  
+  Cmd_LocalClientNum();
+  iVar3 = CL_ControllerIndexFromClientNum();
+  uVar1 = dwGetFacebook();
+  if ((uVar1 & 0xffffffff) == 0) {
+    Facebook_Error(0xffffffff82236548);
+    Com_PrintError(0xd,0xffffffff822365b4);
+  }
+  else {
+    piVar5 = &DAT_849d7a94 + iVar3;
+    uVar2 = bdFacebook__unregisterAccount(auStack_20,uVar1);
+    bdReference<bdRemoteTask>__operator_(piVar5,uVar2);
+    bdReference<bdRemoteTask>___bdReference<bdRemoteTask>(auStack_20);
+    if (((int *)*piVar5 == (int *)0x0) || (iVar4 = (**(code **)(*(int *)*piVar5 + 4))(), iVar4 != 1)
+       ) {
+      dwConnectionErrorHandler(0x12);
+      (&DAT_849d6274)[iVar3] = 0;
+      (&DAT_849d6284)[iVar3] = 3;
+      Facebook_Error(0xffffffff82236548);
+    }
+    else {
+      bdRemoteTask__setTimeout(0x4034000000000000,*piVar5);
+      (&DAT_849d6274)[iVar3] = 1;
+      (&DAT_849d6284)[iVar3] = 2;
+    }
+  }
+  return;
 }
 
 
@@ -675,7 +1025,6 @@ undefined1 * Facebook_GetUsersName(uint param_1)
 
 {
   if (3 < param_1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff822364d0,0x3d7,0,0xffffffff8206f5b8,param_1,4);
   }
   if (*(int *)(&DAT_849d6264 + param_1 * 4) == 2) {
@@ -691,7 +1040,6 @@ undefined8 Facebook_GetUsersID(ulonglong param_1)
 
 {
   if (3 < (param_1 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff822364d0,0x3e2,0,0xffffffff8206f5b8,param_1,4);
   }
   if (*(int *)(&DAT_849d6264 + (int)((param_1 & 0xffffffff) << 2)) == 2) {
@@ -726,7 +1074,43 @@ void _dynamic_atexit_destructor_for__s_FacebookAccounts__(void)
 void _dynamic_atexit_destructor_for__g_DWFacebookTask__(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined4 *puVar1;
+  uint uVar2;
+  longlong lVar3;
+  longlong lVar4;
+  uint *puVar5;
+  longlong lVar6;
+  uint *puVar7;
+  char in_RESERVE;
+  byte in_cr0;
+  
   FUN_82c7e52c();
+  lVar6 = 3;
+  puVar7 = (uint *)0x849d7aa4;
+  do {
+    puVar7 = puVar7 + -1;
+    if ((ulonglong)*puVar7 != 0) {
+      lVar4 = (ulonglong)*puVar7 + 4;
+      do {
+        puVar5 = (uint *)lVar4;
+        lVar3 = (ulonglong)*puVar5 - 1;
+        if (in_RESERVE != '\0') {
+          uVar2 = storeWordConditionalIndexed(lVar3,0,lVar4);
+          *puVar5 = uVar2;
+          in_cr0 = 2;
+        }
+      } while (!(bool)(in_cr0 >> 1 & 1));
+      if ((int)lVar3 == 0) {
+        puVar1 = (undefined4 *)*puVar7;
+        if (puVar1 != (undefined4 *)0x0) {
+          (**(code **)*puVar1)(puVar1,1);
+        }
+        *puVar7 = 0;
+      }
+    }
+    lVar6 = lVar6 + -1;
+    in_cr0 = (lVar6 == 0) << 1;
+  } while (-1 < lVar6);
+  return;
 }
 

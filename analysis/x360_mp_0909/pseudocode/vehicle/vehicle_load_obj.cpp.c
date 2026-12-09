@@ -6,7 +6,6 @@ void Vehicle_Register_FastFile(ulonglong param_1)
 
 {
   if ((param_1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82226610,799,0,0xffffffff82000c0c,0xffffffff82000c10);
   }
   DB_FindXAssetHeader(0x2d,param_1,1);
@@ -19,7 +18,14 @@ void Vehicle_Register_FastFile(ulonglong param_1)
 void Vehicle_Register(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  ulonglong uVar1;
+  
+  uVar1 = FUN_82c7e528();
+  if ((uVar1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82226610,0x328,0,0xffffffff82000c0c,0xffffffff82000c10);
+    MyAssertHandler(0xffffffff82226610,799,0,0xffffffff82000c0c,0xffffffff82000c10);
+  }
+  DB_FindXAssetHeader(0x2d,uVar1,1);
+  return;
 }
 

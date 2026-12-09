@@ -15,9 +15,72 @@
   082ABBD34  7D8803A6             mtspr LR,r12
   082ABBD38  4E800020             blr
 
+; 08256C7A0  ClientScr_GetName  (game/g_client_fields.cpp:517)
+  08256C7A0  7D8802A6             mfspr r12,LR
+  08256C7A4  9181FFF8             stw r12,-0x8(r1)
+  08256C7A8  FBE1FFF0             std r31,-0x10(r1)
+  08256C7AC  9421FFA0             stwu r1,-0x60(r1)
+  08256C7B0  7C7F1B78             or r31,r3,r3
+  08256C7B4  2B030000             cmplwi cr6,r3,0x0
+  08256C7B8  409A0028             bne cr6,0x8256c7e0
+  08256C7BC  3D608207             lis r11,-0x7df9
+  08256C7C0  3D408200             lis r10,-0x7e00
+  08256C7C4  3D208207             lis r9,-0x7df9
+  08256C7C8  38EB9994             subi r7,r11,0x666c
+  08256C7CC  38CA0BDC             addi r6,r10,0xbdc
+  08256C7D0  38691D50             addi r3,r9,0x1d50
+  08256C7D4  38A00000             li r5,0x0
+  08256C7D8  38800206             li r4,0x206
+  08256C7DC  481E492D             bl 0x82751108
+LAB_8256c7e0:
+  08256C7E0  3C7F0001             addis r3,r31,0x1
+  08256C7E4  3863B2D4             subi r3,r3,0x4d2c
+  08256C7E8  48182399             bl 0x826eeb80
+  08256C7EC  38210060             addi r1,r1,0x60
+  08256C7F0  8181FFF8             lwz r12,-0x8(r1)
+  08256C7F4  7D8803A6             mtspr LR,r12
+  08256C7F8  EBE1FFF0             ld r31,-0x10(r1)
+  08256C7FC  4E800020             blr
+
 ; 08256C800  ClientScr_ReadOnly  (game/g_client_fields.cpp:553)
   08256C800  7D8802A6             mfspr r12,LR
   08256C804  485207D9             bl 0x82a8cfdc
+  08256C808  9421FF90             stwu r1,-0x70(r1)
+  08256C80C  3D608207             lis r11,-0x7df9
+  08256C810  3D408200             lis r10,-0x7e00
+  08256C814  7C9D2378             or r29,r4,r4
+  08256C818  2B030000             cmplwi cr6,r3,0x0
+  08256C81C  3BEB1D50             addi r31,r11,0x1d50
+  08256C820  3BCA0BDC             addi r30,r10,0xbdc
+  08256C824  409A0020             bne cr6,0x8256c844
+  08256C828  3D608207             lis r11,-0x7df9
+  08256C82C  7FC6F378             or r6,r30,r30
+  08256C830  38EB9994             subi r7,r11,0x666c
+  08256C834  7FE3FB78             or r3,r31,r31
+  08256C838  38A00000             li r5,0x0
+  08256C83C  3880022A             li r4,0x22a
+  08256C840  481E48C9             bl 0x82751108
+LAB_8256c844:
+  08256C844  2B1D0000             cmplwi cr6,r29,0x0
+  08256C848  409A0020             bne cr6,0x8256c868
+  08256C84C  3D608207             lis r11,-0x7df9
+  08256C850  7FC6F378             or r6,r30,r30
+  08256C854  38EB9A2C             subi r7,r11,0x65d4
+  08256C858  7FE3FB78             or r3,r31,r31
+  08256C85C  38A00000             li r5,0x0
+  08256C860  3880022B             li r4,0x22b
+  08256C864  481E48A5             bl 0x82751108
+LAB_8256c868:
+  08256C868  817D0000             lwz r11,0x0(r29)
+  08256C86C  A06B0000             lhz r3,0x0(r11)
+  08256C870  4816E281             bl 0x826daaf0
+  08256C874  3D408207             lis r10,-0x7df9
+  08256C878  7C641B78             or r4,r3,r3
+  08256C87C  386A1DA4             addi r3,r10,0x1da4
+  08256C880  48233721             bl 0x8279ffa0
+  08256C884  4818288D             bl 0x826ef110
+  08256C888  38210070             addi r1,r1,0x70
+  08256C88C  485207A0             b 0x82a8d02c
 
 ; 08256C890  GScr_AddFieldsForClient  (game/g_client_fields.cpp:1016)
   08256C890  7D8802A6             mfspr r12,LR
@@ -77,7 +140,147 @@ LAB_8256c94c:
 ; 08256C958  Scr_SetClientField  (game/g_client_fields.cpp:1034)
   08256C958  7D8802A6             mfspr r12,LR
   08256C95C  4852067D             bl 0x82a8cfd8
+  08256C960  9421FF80             stwu r1,-0x80(r1)
+  08256C964  3D608207             lis r11,-0x7df9
+  08256C968  3D408200             lis r10,-0x7e00
+  08256C96C  7C7C1B78             or r28,r3,r3
+  08256C970  7C9F2378             or r31,r4,r4
+  08256C974  2B030000             cmplwi cr6,r3,0x0
+  08256C978  3BCB1D50             addi r30,r11,0x1d50
+  08256C97C  3BAA0BDC             addi r29,r10,0xbdc
+  08256C980  409A0020             bne cr6,0x8256c9a0
+  08256C984  3D608203             lis r11,-0x7dfd
+  08256C988  7FA6EB78             or r6,r29,r29
+  08256C98C  38EB147C             addi r7,r11,0x147c
+  08256C990  7FC3F378             or r3,r30,r30
+  08256C994  38A00000             li r5,0x0
+  08256C998  3880040D             li r4,0x40d
+  08256C99C  481E476D             bl 0x82751108
+LAB_8256c9a0:
+  08256C9A0  2B1F0008             cmplwi cr6,r31,0x8
+  08256C9A4  41980020             blt cr6,0x8256c9c4
+  08256C9A8  3D608207             lis r11,-0x7df9
+  08256C9AC  7FA6EB78             or r6,r29,r29
+  08256C9B0  38EB1E28             addi r7,r11,0x1e28
+  08256C9B4  7FC3F378             or r3,r30,r30
+  08256C9B8  38A00000             li r5,0x0
+  08256C9BC  3880040E             li r4,0x40e
+  08256C9C0  481E4749             bl 0x82751108
+LAB_8256c9c4:
+  08256C9C4  2F1F0000             cmpwi cr6,r31,0x0
+  08256C9C8  40980020             bge cr6,0x8256c9e8
+  08256C9CC  3D608207             lis r11,-0x7df9
+  08256C9D0  7FA6EB78             or r6,r29,r29
+  08256C9D4  38EB1E1C             addi r7,r11,0x1e1c
+  08256C9D8  7FC3F378             or r3,r30,r30
+  08256C9DC  38A00000             li r5,0x0
+  08256C9E0  3880040F             li r4,0x40f
+  08256C9E4  481E4725             bl 0x82751108
+LAB_8256c9e8:
+  08256C9E8  57EB083C             rlwinm r11,r31,0x1,0x0,0x1e
+  08256C9EC  3D408207             lis r10,-0x7df9
+  08256C9F0  7D3F5A14             add r9,r31,r11
+  08256C9F4  396A1C78             addi r11,r10,0x1c78
+  08256C9F8  552A1838             rlwinm r10,r9,0x3,0x0,0x1c
+  08256C9FC  7FEA5A14             add r31,r10,r11
+  08256CA00  817F0010             lwz r11,0x10(r31)
+  08256CA04  2B0B0000             cmplwi cr6,r11,0x0
+  08256CA08  419A001C             beq cr6,0x8256ca24
+  08256CA0C  7FE4FB78             or r4,r31,r31
+  08256CA10  7D6903A6             mtspr CTR,r11
+  08256CA14  7F83E378             or r3,r28,r28
+  08256CA18  4E800421             bctrl
+  08256CA1C  38210080             addi r1,r1,0x80
+  08256CA20  48520608             b 0x82a8d028
+LAB_8256ca24:
+  08256CA24  817F0008             lwz r11,0x8(r31)
+  08256CA28  2F0B0000             cmpwi cr6,r11,0x0
+  08256CA2C  409A0020             bne cr6,0x8256ca4c
+  08256CA30  3D608207             lis r11,-0x7df9
+  08256CA34  7FA6EB78             or r6,r29,r29
+  08256CA38  38EB1E14             addi r7,r11,0x1e14
+  08256CA3C  7FC3F378             or r3,r30,r30
+  08256CA40  38A00000             li r5,0x0
+  08256CA44  38800419             li r4,0x419
+  08256CA48  481E46C1             bl 0x82751108
+LAB_8256ca4c:
+  08256CA4C  7F83E378             or r3,r28,r28
+  08256CA50  80BF0008             lwz r5,0x8(r31)
+  08256CA54  809F000C             lwz r4,0xc(r31)
+  08256CA58  4806AF61             bl 0x825d79b8
+  08256CA5C  38210080             addi r1,r1,0x80
+  08256CA60  485205C8             b 0x82a8d028
 
 ; 08256CA68  Scr_GetClientField  (game/g_client_fields.cpp:1060)
   08256CA68  7D8802A6             mfspr r12,LR
   08256CA6C  4852056D             bl 0x82a8cfd8
+  08256CA70  9421FF80             stwu r1,-0x80(r1)
+  08256CA74  3D608207             lis r11,-0x7df9
+  08256CA78  3D408200             lis r10,-0x7e00
+  08256CA7C  7C7C1B78             or r28,r3,r3
+  08256CA80  7C9F2378             or r31,r4,r4
+  08256CA84  2B030000             cmplwi cr6,r3,0x0
+  08256CA88  3BCB1D50             addi r30,r11,0x1d50
+  08256CA8C  3BAA0BDC             addi r29,r10,0xbdc
+  08256CA90  409A0020             bne cr6,0x8256cab0
+  08256CA94  3D608203             lis r11,-0x7dfd
+  08256CA98  7FA6EB78             or r6,r29,r29
+  08256CA9C  38EB147C             addi r7,r11,0x147c
+  08256CAA0  7FC3F378             or r3,r30,r30
+  08256CAA4  38A00000             li r5,0x0
+  08256CAA8  38800427             li r4,0x427
+  08256CAAC  481E465D             bl 0x82751108
+LAB_8256cab0:
+  08256CAB0  2B1F0008             cmplwi cr6,r31,0x8
+  08256CAB4  41980020             blt cr6,0x8256cad4
+  08256CAB8  3D608207             lis r11,-0x7df9
+  08256CABC  7FA6EB78             or r6,r29,r29
+  08256CAC0  38EB1E28             addi r7,r11,0x1e28
+  08256CAC4  7FC3F378             or r3,r30,r30
+  08256CAC8  38A00000             li r5,0x0
+  08256CACC  38800428             li r4,0x428
+  08256CAD0  481E4639             bl 0x82751108
+LAB_8256cad4:
+  08256CAD4  2F1F0000             cmpwi cr6,r31,0x0
+  08256CAD8  40980020             bge cr6,0x8256caf8
+  08256CADC  3D608207             lis r11,-0x7df9
+  08256CAE0  7FA6EB78             or r6,r29,r29
+  08256CAE4  38EB1E1C             addi r7,r11,0x1e1c
+  08256CAE8  7FC3F378             or r3,r30,r30
+  08256CAEC  38A00000             li r5,0x0
+  08256CAF0  38800429             li r4,0x429
+  08256CAF4  481E4615             bl 0x82751108
+LAB_8256caf8:
+  08256CAF8  57EB083C             rlwinm r11,r31,0x1,0x0,0x1e
+  08256CAFC  3D408207             lis r10,-0x7df9
+  08256CB00  7D3F5A14             add r9,r31,r11
+  08256CB04  396A1C78             addi r11,r10,0x1c78
+  08256CB08  552A1838             rlwinm r10,r9,0x3,0x0,0x1c
+  08256CB0C  7FEA5A14             add r31,r10,r11
+  08256CB10  817F0014             lwz r11,0x14(r31)
+  08256CB14  2B0B0000             cmplwi cr6,r11,0x0
+  08256CB18  419A001C             beq cr6,0x8256cb34
+  08256CB1C  7FE4FB78             or r4,r31,r31
+  08256CB20  7D6903A6             mtspr CTR,r11
+  08256CB24  7F83E378             or r3,r28,r28
+  08256CB28  4E800421             bctrl
+  08256CB2C  38210080             addi r1,r1,0x80
+  08256CB30  485204F8             b 0x82a8d028
+LAB_8256cb34:
+  08256CB34  817F0008             lwz r11,0x8(r31)
+  08256CB38  2F0B0000             cmpwi cr6,r11,0x0
+  08256CB3C  409A0020             bne cr6,0x8256cb5c
+  08256CB40  3D608207             lis r11,-0x7df9
+  08256CB44  7FA6EB78             or r6,r29,r29
+  08256CB48  38EB1E14             addi r7,r11,0x1e14
+  08256CB4C  7FC3F378             or r3,r30,r30
+  08256CB50  38A00000             li r5,0x0
+  08256CB54  38800433             li r4,0x433
+  08256CB58  481E45B1             bl 0x82751108
+LAB_8256cb5c:
+  08256CB5C  7F83E378             or r3,r28,r28
+  08256CB60  80BF0008             lwz r5,0x8(r31)
+  08256CB64  809F000C             lwz r4,0xc(r31)
+  08256CB68  4806B021             bl 0x825d7b88
+  08256CB6C  38210080             addi r1,r1,0x80
+  08256CB70  485204B8             b 0x82a8d028

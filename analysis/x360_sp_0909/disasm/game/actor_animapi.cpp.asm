@@ -3,6 +3,47 @@
 ; 082516670  Actor_InitAnim  (game/actor_animapi.cpp:15)
   082516670  7D8802A6             mfspr r12,LR
   082516674  48576969             bl 0x82a8cfdc
+  082516678  9421FF90             stwu r1,-0x70(r1)
+  08251667C  A12312CC             lhz r9,0x12cc(r3)
+  082516680  3D608206             lis r11,-0x7dfa
+  082516684  3D408200             lis r10,-0x7e00
+  082516688  7C7D1B78             or r29,r3,r3
+  08251668C  2B090000             cmplwi cr6,r9,0x0
+  082516690  3BEB6F28             addi r31,r11,0x6f28
+  082516694  3BCA0BDC             addi r30,r10,0xbdc
+  082516698  419A0020             beq cr6,0x825166b8
+  08251669C  3D608206             lis r11,-0x7dfa
+  0825166A0  7FC6F378             or r6,r30,r30
+  0825166A4  38EB6F0C             addi r7,r11,0x6f0c
+  0825166A8  7FE3FB78             or r3,r31,r31
+  0825166AC  38A00000             li r5,0x0
+  0825166B0  38800012             li r4,0x12
+  0825166B4  4823AA55             bl 0x82751108
+LAB_825166b8:
+  0825166B8  817D12D0             lwz r11,0x12d0(r29)
+  0825166BC  2B0B0000             cmplwi cr6,r11,0x0
+  0825166C0  419A0020             beq cr6,0x825166e0
+  0825166C4  3D608206             lis r11,-0x7dfa
+  0825166C8  7FC6F378             or r6,r30,r30
+  0825166CC  38EB6EEC             addi r7,r11,0x6eec
+  0825166D0  7FE3FB78             or r3,r31,r31
+  0825166D4  38A00000             li r5,0x0
+  0825166D8  38800013             li r4,0x13
+  0825166DC  4823AA2D             bl 0x82751108
+LAB_825166e0:
+  0825166E0  817D12F8             lwz r11,0x12f8(r29)
+  0825166E4  2F0B0000             cmpwi cr6,r11,0x0
+  0825166E8  419A0020             beq cr6,0x82516708
+  0825166EC  3D608206             lis r11,-0x7dfa
+  0825166F0  7FC6F378             or r6,r30,r30
+  0825166F4  38EB6EC8             addi r7,r11,0x6ec8
+  0825166F8  7FE3FB78             or r3,r31,r31
+  0825166FC  38A00000             li r5,0x0
+  082516700  38800014             li r4,0x14
+  082516704  4823AA05             bl 0x82751108
+LAB_82516708:
+  082516708  38210070             addi r1,r1,0x70
+  08251670C  48576920             b 0x82a8d02c
 
 ; 082516710  Actor_IsAnimScriptAlive  (game/actor_animapi.cpp:30)
   082516710  A06312CC             lhz r3,0x12cc(r3)
@@ -65,6 +106,47 @@ LAB_825167c4:
 ; 0825167E0  Actor_SetMoveMode  (game/actor_animapi.cpp:73)
   0825167E0  7D8802A6             mfspr r12,LR
   0825167E4  485767F5             bl 0x82a8cfd8
+  0825167E8  9421FF80             stwu r1,-0x80(r1)
+  0825167EC  3D608206             lis r11,-0x7dfa
+  0825167F0  7C7F1B78             or r31,r3,r3
+  0825167F4  7C9C2378             or r28,r4,r4
+  0825167F8  2B030000             cmplwi cr6,r3,0x0
+  0825167FC  3BAB6F28             addi r29,r11,0x6f28
+  082516800  409A0024             bne cr6,0x82516824
+  082516804  3D608200             lis r11,-0x7e00
+  082516808  3D408200             lis r10,-0x7e00
+  08251680C  38EB2AD4             addi r7,r11,0x2ad4
+  082516810  38CA0BDC             addi r6,r10,0xbdc
+  082516814  7FA3EB78             or r3,r29,r29
+  082516818  38A00000             li r5,0x0
+  08251681C  3880004A             li r4,0x4a
+  082516820  4823A8E9             bl 0x82751108
+LAB_82516824:
+  082516824  579E063E             rlwinm r30,r28,0x0,0x18,0x1f
+  082516828  2B1E0004             cmplwi cr6,r30,0x4
+  08251682C  41980024             blt cr6,0x82516850
+  082516830  3D608206             lis r11,-0x7dfa
+  082516834  7FA3EB78             or r3,r29,r29
+  082516838  38CB6FA0             addi r6,r11,0x6fa0
+  08251683C  39000004             li r8,0x4
+  082516840  7FC7F378             or r7,r30,r30
+  082516844  38A00000             li r5,0x0
+  082516848  3880004B             li r4,0x4b
+  08251684C  4823A8BD             bl 0x82751108
+LAB_82516850:
+  082516850  897F12F0             lbz r11,0x12f0(r31)
+  082516854  7F0BF040             cmplw cr6,r11,r30
+  082516858  419A0020             beq cr6,0x82516878
+  08251685C  9B9F12F0             stb r28,0x12f0(r31)
+  082516860  3D608399             lis r11,-0x7c67
+  082516864  38A00000             li r5,0x0
+  082516868  807F0000             lwz r3,0x0(r31)
+  08251686C  394B4088             addi r10,r11,0x4088
+  082516870  A08A027C             lhz r4,0x27c(r10)
+  082516874  480BFCBD             bl 0x825d6530
+LAB_82516878:
+  082516878  38210080             addi r1,r1,0x80
+  08251687C  485767AC             b 0x82a8d028
 
 ; 082516880  Actor_SetAnimScript  (game/actor_animapi.cpp:91)
   082516880  7D8802A6             mfspr r12,LR
@@ -272,6 +354,54 @@ LAB_825172f8:
 ; 082517310  Actor_AnimStop  (game/actor_animapi.cpp:181)
   082517310  7D8802A6             mfspr r12,LR
   082517314  48575CC1             bl 0x82a8cfd4
+  082517318  9421FF80             stwu r1,-0x80(r1)
+  08251731C  3D208206             lis r9,-0x7dfa
+  082517320  3D408200             lis r10,-0x7e00
+  082517324  3D608206             lis r11,-0x7dfa
+  082517328  7C7B1B78             or r27,r3,r3
+  08251732C  7C9F2378             or r31,r4,r4
+  082517330  2B040000             cmplwi cr6,r4,0x0
+  082517334  3BC96F28             addi r30,r9,0x6f28
+  082517338  3BAA0BDC             addi r29,r10,0xbdc
+  08251733C  3B8B6FF4             addi r28,r11,0x6ff4
+  082517340  409A001C             bne cr6,0x8251735c
+  082517344  7F87E378             or r7,r28,r28
+  082517348  7FA6EB78             or r6,r29,r29
+  08251734C  7FC3F378             or r3,r30,r30
+  082517350  38A00000             li r5,0x0
+  082517354  388000B8             li r4,0xb8
+  082517358  48239DB1             bl 0x82751108
+LAB_8251735c:
+  08251735C  7F63DB78             or r3,r27,r27
+  082517360  4BFF3809             bl 0x8250ab68
+  082517364  387B149C             addi r3,r27,0x149c
+  082517368  4BD9CB39             bl 0x822b3ea0
+  08251736C  2F030000             cmpwi cr6,r3,0x0
+  082517370  409A0048             bne cr6,0x825173b8
+  082517374  2B1F0000             cmplwi cr6,r31,0x0
+  082517378  409A001C             bne cr6,0x82517394
+  08251737C  7F87E378             or r7,r28,r28
+  082517380  7FA6EB78             or r6,r29,r29
+  082517384  7FC3F378             or r3,r30,r30
+  082517388  38A00000             li r5,0x0
+  08251738C  388000BE             li r4,0xbe
+  082517390  48239D79             bl 0x82751108
+LAB_82517394:
+  082517394  38C00001             li r6,0x1
+  082517398  38A00000             li r5,0x0
+  08251739C  7FE4FB78             or r4,r31,r31
+  0825173A0  7F63DB78             or r3,r27,r27
+  0825173A4  4BFFF4DD             bl 0x82516880
+  0825173A8  39600000             li r11,0x0
+  0825173AC  997B12F4             stb r11,0x12f4(r27)
+  0825173B0  38210080             addi r1,r1,0x80
+  0825173B4  48575C70             b 0x82a8d024
+LAB_825173b8:
+  0825173B8  7FE4FB78             or r4,r31,r31
+  0825173BC  7F63DB78             or r3,r27,r27
+  0825173C0  4BFFFE89             bl 0x82517248
+  0825173C4  38210080             addi r1,r1,0x80
+  0825173C8  48575C5C             b 0x82a8d024
 
 ; 082ABB3F8  `dynamic_initializer_for_'COSINE_MELEE_ORIENT_ANGLE''  (bgame/bg_public.h:195)
   082ABB3F8  7D8802A6             mfspr r12,LR
@@ -330,6 +460,68 @@ LAB_82517440:
 ; 082516A98  Actor_AnimWalk  (game/actor_animapi.cpp:226)
   082516A98  7D8802A6             mfspr r12,LR
   082516A9C  4857653D             bl 0x82a8cfd8
+  082516AA0  9421FF80             stwu r1,-0x80(r1)
+  082516AA4  7C7F1B78             or r31,r3,r3
+  082516AA8  7C9C2378             or r28,r4,r4
+  082516AAC  4BFECE4D             bl 0x825038f8
+  082516AB0  5469063E             rlwinm r9,r3,0x0,0x18,0x1f
+  082516AB4  3D608206             lis r11,-0x7dfa
+  082516AB8  3D408200             lis r10,-0x7e00
+  082516ABC  2B090000             cmplwi cr6,r9,0x0
+  082516AC0  3BCB6F28             addi r30,r11,0x6f28
+  082516AC4  3BAA0BDC             addi r29,r10,0xbdc
+  082516AC8  409A0020             bne cr6,0x82516ae8
+  082516ACC  3D608200             lis r11,-0x7e00
+  082516AD0  7FA6EB78             or r6,r29,r29
+  082516AD4  38EB658C             addi r7,r11,0x658c
+  082516AD8  7FC3F378             or r3,r30,r30
+  082516ADC  38A00000             li r5,0x0
+  082516AE0  388000E5             li r4,0xe5
+  082516AE4  4823A625             bl 0x82751108
+LAB_82516ae8:
+  082516AE8  2B1C0000             cmplwi cr6,r28,0x0
+  082516AEC  409A0020             bne cr6,0x82516b0c
+  082516AF0  3D608206             lis r11,-0x7dfa
+  082516AF4  7FA6EB78             or r6,r29,r29
+  082516AF8  38EB7004             addi r7,r11,0x7004
+  082516AFC  7FC3F378             or r3,r30,r30
+  082516B00  38A00000             li r5,0x0
+  082516B04  388000E6             li r4,0xe6
+  082516B08  4823A601             bl 0x82751108
+LAB_82516b0c:
+  082516B0C  817F0F10             lwz r11,0xf10(r31)
+  082516B10  2F0B0000             cmpwi cr6,r11,0x0
+  082516B14  419A0040             beq cr6,0x82516b54
+  082516B18  3D408383             lis r10,-0x7c7d
+  082516B1C  392A8738             subi r9,r10,0x78c8
+  082516B20  81490038             lwz r10,0x38(r9)
+  082516B24  7D0A5850             subf r8,r10,r11
+  082516B28  2F0800C8             cmpwi cr6,r8,0xc8
+  082516B2C  40980028             bge cr6,0x82516b54
+  082516B30  38C00001             li r6,0x1
+  082516B34  38A00001             li r5,0x1
+  082516B38  7F84E378             or r4,r28,r28
+  082516B3C  7FE3FB78             or r3,r31,r31
+  082516B40  4BFFFD41             bl 0x82516880
+  082516B44  39600000             li r11,0x0
+  082516B48  997F12F4             stb r11,0x12f4(r31)
+  082516B4C  38210080             addi r1,r1,0x80
+  082516B50  485764D8             b 0x82a8d028
+LAB_82516b54:
+  082516B54  817F0F34             lwz r11,0xf34(r31)
+  082516B58  3D40837B             lis r10,-0x7c85
+  082516B5C  38C00001             li r6,0x1
+  082516B60  392A8C80             subi r9,r10,0x7380
+  082516B64  5568103A             rlwinm r8,r11,0x2,0x0,0x1d
+  082516B68  38A00002             li r5,0x2
+  082516B6C  7FE3FB78             or r3,r31,r31
+  082516B70  7D68482E             lwzx r11,r8,r9
+  082516B74  388B00B4             addi r4,r11,0xb4
+  082516B78  4BFFFD09             bl 0x82516880
+  082516B7C  38E00000             li r7,0x0
+  082516B80  98FF12F4             stb r7,0x12f4(r31)
+  082516B84  38210080             addi r1,r1,0x80
+  082516B88  485764A0             b 0x82a8d028
 
 ; 082516B90  Actor_GetNodeToUseForAnimscript  (game/actor_animapi.cpp:246)
   082516B90  7D8802A6             mfspr r12,LR
@@ -524,6 +716,68 @@ LAB_82517538:
 ; 082516D38  Actor_AnimRun  (game/actor_animapi.cpp:334)
   082516D38  7D8802A6             mfspr r12,LR
   082516D3C  4857629D             bl 0x82a8cfd8
+  082516D40  9421FF80             stwu r1,-0x80(r1)
+  082516D44  7C7F1B78             or r31,r3,r3
+  082516D48  7C9C2378             or r28,r4,r4
+  082516D4C  4BFECBAD             bl 0x825038f8
+  082516D50  5469063E             rlwinm r9,r3,0x0,0x18,0x1f
+  082516D54  3D608206             lis r11,-0x7dfa
+  082516D58  3D408200             lis r10,-0x7e00
+  082516D5C  2B090000             cmplwi cr6,r9,0x0
+  082516D60  3BCB6F28             addi r30,r11,0x6f28
+  082516D64  3BAA0BDC             addi r29,r10,0xbdc
+  082516D68  409A0020             bne cr6,0x82516d88
+  082516D6C  3D608200             lis r11,-0x7e00
+  082516D70  7FA6EB78             or r6,r29,r29
+  082516D74  38EB658C             addi r7,r11,0x658c
+  082516D78  7FC3F378             or r3,r30,r30
+  082516D7C  38A00000             li r5,0x0
+  082516D80  38800151             li r4,0x151
+  082516D84  4823A385             bl 0x82751108
+LAB_82516d88:
+  082516D88  2B1C0000             cmplwi cr6,r28,0x0
+  082516D8C  409A0020             bne cr6,0x82516dac
+  082516D90  3D608206             lis r11,-0x7dfa
+  082516D94  7FA6EB78             or r6,r29,r29
+  082516D98  38EB7004             addi r7,r11,0x7004
+  082516D9C  7FC3F378             or r3,r30,r30
+  082516DA0  38A00000             li r5,0x0
+  082516DA4  38800152             li r4,0x152
+  082516DA8  4823A361             bl 0x82751108
+LAB_82516dac:
+  082516DAC  817F0F10             lwz r11,0xf10(r31)
+  082516DB0  2F0B0000             cmpwi cr6,r11,0x0
+  082516DB4  419A0040             beq cr6,0x82516df4
+  082516DB8  3D408383             lis r10,-0x7c7d
+  082516DBC  392A8738             subi r9,r10,0x78c8
+  082516DC0  81490038             lwz r10,0x38(r9)
+  082516DC4  7D0A5850             subf r8,r10,r11
+  082516DC8  2F0800C8             cmpwi cr6,r8,0xc8
+  082516DCC  40980028             bge cr6,0x82516df4
+  082516DD0  38C00001             li r6,0x1
+  082516DD4  38A00001             li r5,0x1
+  082516DD8  7F84E378             or r4,r28,r28
+  082516DDC  7FE3FB78             or r3,r31,r31
+  082516DE0  4BFFFAA1             bl 0x82516880
+  082516DE4  39600000             li r11,0x0
+  082516DE8  997F12F4             stb r11,0x12f4(r31)
+  082516DEC  38210080             addi r1,r1,0x80
+  082516DF0  48576238             b 0x82a8d028
+LAB_82516df4:
+  082516DF4  817F0F34             lwz r11,0xf34(r31)
+  082516DF8  3D40837B             lis r10,-0x7c85
+  082516DFC  38C00001             li r6,0x1
+  082516E00  392A8C80             subi r9,r10,0x7380
+  082516E04  5568103A             rlwinm r8,r11,0x2,0x0,0x1d
+  082516E08  38A00003             li r5,0x3
+  082516E0C  7FE3FB78             or r3,r31,r31
+  082516E10  7D68482E             lwzx r11,r8,r9
+  082516E14  388B00B4             addi r4,r11,0xb4
+  082516E18  4BFFFA69             bl 0x82516880
+  082516E1C  38E00000             li r7,0x0
+  082516E20  98FF12F4             stb r7,0x12f4(r31)
+  082516E24  38210080             addi r1,r1,0x80
+  082516E28  48576200             b 0x82a8d028
 
 ; 082517570  Actor_AnimTryRun  (game/actor_animapi.cpp:354)
   082517570  7D8802A6             mfspr r12,LR
@@ -763,6 +1017,40 @@ LAB_82517068:
   082517084  EBE1FFF0             ld r31,-0x10(r1)
   082517088  4E800020             blr
 
+; 082517090  Actor_AnimPain  (game/actor_animapi.cpp:468)
+  082517090  7D8802A6             mfspr r12,LR
+  082517094  9181FFF8             stw r12,-0x8(r1)
+  082517098  FBE1FFF0             std r31,-0x10(r1)
+  08251709C  9421FFA0             stwu r1,-0x60(r1)
+  0825170A0  81630F34             lwz r11,0xf34(r3)
+  0825170A4  3D40837B             lis r10,-0x7c85
+  0825170A8  38C00004             li r6,0x4
+  0825170AC  392A8C80             subi r9,r10,0x7380
+  0825170B0  5568103A             rlwinm r8,r11,0x2,0x0,0x1d
+  0825170B4  38A00000             li r5,0x0
+  0825170B8  7C7F1B78             or r31,r3,r3
+  0825170BC  7D68482E             lwzx r11,r8,r9
+  0825170C0  388B00A8             addi r4,r11,0xa8
+  0825170C4  4BFFF7BD             bl 0x82516880
+  0825170C8  38E00000             li r7,0x0
+  0825170CC  98FF12F4             stb r7,0x12f4(r31)
+  0825170D0  38210060             addi r1,r1,0x60
+  0825170D4  8181FFF8             lwz r12,-0x8(r1)
+  0825170D8  7D8803A6             mtspr LR,r12
+  0825170DC  EBE1FFF0             ld r31,-0x10(r1)
+  0825170E0  4E800020             blr
+
+; 0825170E8  Actor_AnimFlashBanged  (game/actor_animapi.cpp:482)
+  0825170E8  81630F34             lwz r11,0xf34(r3)
+  0825170EC  3D40837B             lis r10,-0x7c85
+  0825170F0  38C00004             li r6,0x4
+  0825170F4  392A8C80             subi r9,r10,0x7380
+  0825170F8  5568103A             rlwinm r8,r11,0x2,0x0,0x1d
+  0825170FC  38A00000             li r5,0x0
+  082517100  7D68482E             lwzx r11,r8,r9
+  082517104  388B00E4             addi r4,r11,0xe4
+  082517108  4BFFF778             b 0x82516880
+
 ; 082517110  Actor_AnimDeath  (game/actor_animapi.cpp:495)
   082517110  7D8802A6             mfspr r12,LR
   082517114  9181FFF8             stw r12,-0x8(r1)
@@ -794,6 +1082,35 @@ LAB_82517134:
 ; 082517178  Actor_AnimSpecific  (game/actor_animapi.cpp:514)
   082517178  7D8802A6             mfspr r12,LR
   08251717C  48575E5D             bl 0x82a8cfd8
+  082517180  9421FF80             stwu r1,-0x80(r1)
+  082517184  7C7F1B78             or r31,r3,r3
+  082517188  7C9E2378             or r30,r4,r4
+  08251718C  7CBD2B78             or r29,r5,r5
+  082517190  7CDC3378             or r28,r6,r6
+  082517194  2B040000             cmplwi cr6,r4,0x0
+  082517198  409A0028             bne cr6,0x825171c0
+  08251719C  3D608201             lis r11,-0x7dff
+  0825171A0  3D408200             lis r10,-0x7e00
+  0825171A4  3D208206             lis r9,-0x7dfa
+  0825171A8  38EB0C24             addi r7,r11,0xc24
+  0825171AC  38CA0BDC             addi r6,r10,0xbdc
+  0825171B0  38696F28             addi r3,r9,0x6f28
+  0825171B4  38A00000             li r5,0x0
+  0825171B8  38800205             li r4,0x205
+  0825171BC  48239F4D             bl 0x82751108
+LAB_825171c0:
+  0825171C0  80DF12FC             lwz r6,0x12fc(r31)
+  0825171C4  2F060000             cmpwi cr6,r6,0x0
+  0825171C8  409A0008             bne cr6,0x825171d0
+  0825171CC  7FA6EB78             or r6,r29,r29
+LAB_825171d0:
+  0825171D0  38A00000             li r5,0x0
+  0825171D4  7FC4F378             or r4,r30,r30
+  0825171D8  7FE3FB78             or r3,r31,r31
+  0825171DC  4BFFF6A5             bl 0x82516880
+  0825171E0  9B9F12F4             stb r28,0x12f4(r31)
+  0825171E4  38210080             addi r1,r1,0x80
+  0825171E8  48575E40             b 0x82a8d028
 
 ; 0825171F0  Actor_AnimScripted  (game/actor_animapi.cpp:535)
   0825171F0  7D8802A6             mfspr r12,LR

@@ -117,6 +117,99 @@ LAB_8270d364:
   08270DFF4  7CBC2B78             or r28,r5,r5
   08270DFF8  7CDF3378             or r31,r6,r6
   08270DFFC  4BF7EC1D             bl 0x8268cc18
+  08270E000  3BC00000             li r30,0x0
+  08270E004  3BA00001             li r29,0x1
+  08270E008  7FD9F378             or r25,r30,r30
+LAB_8270e00c:
+  08270E00C  7FCAF378             or r10,r30,r30
+  08270E010  2B1F0000             cmplwi cr6,r31,0x0
+  08270E014  419A005C             beq cr6,0x8270e070
+  08270E018  7F8BE378             or r11,r28,r28
+LAB_8270e01c:
+  08270E01C  812B0000             lwz r9,0x0(r11)
+  08270E020  2F090000             cmpwi cr6,r9,0x0
+  08270E024  409A003C             bne cr6,0x8270e060
+LAB_8270e028:
+  08270E028  7D0000A6             mfmsr r8
+  08270E02C  7DA10164             mtmsrd r13,1
+  08270E030  7D205828             lwarx r9,0,r11
+  08270E034  7F09F000             cmpw cr6,r9,r30
+  08270E038  409A0014             bne cr6,0x8270e04c
+  08270E03C  7FA0592D             stwcx. r29,0,r11
+  08270E040  7D010164             mtmsrd r8,1
+  08270E044  4082FFE4             bne 0x8270e028
+  08270E048  4800000C             b 0x8270e054
+LAB_8270e04c:
+  08270E04C  7D20592D             stwcx. r9,0,r11
+  08270E050  7D010164             mtmsrd r8,1
+LAB_8270e054:
+  08270E054  7D294B78             or r9,r9,r9
+  08270E058  2F090000             cmpwi cr6,r9,0x0
+  08270E05C  419A003C             beq cr6,0x8270e098
+LAB_8270e060:
+  08270E060  394A0001             addi r10,r10,0x1
+  08270E064  396B0030             addi r11,r11,0x30
+  08270E068  7F0AF840             cmplw cr6,r10,r31
+  08270E06C  4198FFB0             blt cr6,0x8270e01c
+LAB_8270e070:
+  08270E070  480058B9             bl 0x82713928
+  08270E074  38600001             li r3,0x1
+  08270E078  4BF7EBD9             bl 0x8268cc50
+  08270E07C  3B390001             addi r25,r25,0x1
+  08270E080  2B190004             cmplwi cr6,r25,0x4
+  08270E084  4198FF88             blt cr6,0x8270e00c
+  08270E088  4BF7EB99             bl 0x8268cc20
+  08270E08C  38600000             li r3,0x0
+  08270E090  38210090             addi r1,r1,0x90
+  08270E094  4837EF88             b 0x82a8d01c
+LAB_8270e098:
+  08270E098  554B083C             rlwinm r11,r10,0x1,0x0,0x1e
+  08270E09C  7D6A5A14             add r11,r10,r11
+  08270E0A0  556B2036             rlwinm r11,r11,0x4,0x0,0x1b
+  08270E0A4  7FEBE214             add r31,r11,r28
+  08270E0A8  3D6082B3             lis r11,-0x7d4d
+  08270E0AC  3BAB4900             addi r29,r11,0x4900
+  08270E0B0  935F0008             stw r26,0x8(r31)
+  08270E0B4  393D0038             addi r9,r29,0x38
+  08270E0B8  93DF0014             stw r30,0x14(r31)
+  08270E0BC  93DF000C             stw r30,0xc(r31)
+  08270E0C0  93DF0010             stw r30,0x10(r31)
+  08270E0C4  93DF0018             stw r30,0x18(r31)
+  08270E0C8  891B002C             lbz r8,0x2c(r27)
+  08270E0CC  7D0B0774             extsb r11,r8
+  08270E0D0  556A083C             rlwinm r10,r11,0x1,0x0,0x1e
+  08270E0D4  917F0020             stw r11,0x20(r31)
+  08270E0D8  7CEB5214             add r7,r11,r10
+  08270E0DC  54E62036             rlwinm r6,r7,0x4,0x0,0x1b
+  08270E0E0  7CA6482E             lwzx r5,r6,r9
+  08270E0E4  2B050000             cmplwi cr6,r5,0x0
+  08270E0E8  409A0024             bne cr6,0x8270e10c
+  08270E0EC  3D608218             lis r11,-0x7de8
+  08270E0F0  3D408200             lis r10,-0x7e00
+  08270E0F4  3D208218             lis r9,-0x7de8
+  08270E0F8  38EB1268             addi r7,r11,0x1268
+  08270E0FC  38CA0BDC             addi r6,r10,0xbdc
+  08270E100  38691058             addi r3,r9,0x1058
+  08270E104  3880013C             li r4,0x13c
+  08270E108  48043001             bl 0x82751108
+LAB_8270e10c:
+  08270E10C  817F0020             lwz r11,0x20(r31)
+  08270E110  393D0038             addi r9,r29,0x38
+  08270E114  7F64DB78             or r4,r27,r27
+  08270E118  556A083C             rlwinm r10,r11,0x1,0x0,0x1e
+  08270E11C  7FE3FB78             or r3,r31,r31
+  08270E120  7D0B5214             add r8,r11,r10
+  08270E124  55072036             rlwinm r7,r8,0x4,0x0,0x1b
+  08270E128  7CC7482E             lwzx r6,r7,r9
+  08270E12C  7CC903A6             mtspr CTR,r6
+  08270E130  4E800421             bctrl
+  08270E134  7C2004AC             sync 0x1
+  08270E138  38A00002             li r5,0x2
+  08270E13C  90BF0000             stw r5,0x0(r31)
+  08270E140  4BF7EAE1             bl 0x8268cc20
+  08270E144  7FE3FB78             or r3,r31,r31
+  08270E148  38210090             addi r1,r1,0x90
+  08270E14C  4837EED0             b 0x82a8d01c
 
 ; 08270E150  SD_DecoderAllocate  (snd/sd_decode.cpp:187)
   08270E150  7D8802A6             mfspr r12,LR
@@ -170,6 +263,49 @@ LAB_8270e1c4:
   08270D450  388B10D8             addi r4,r11,0x10d8
   08270D454  6063FF00             ori r3,r3,0xff00
   08270D458  4BF7F7C1             bl 0x8268cc18
+  08270D45C  3D6082B3             lis r11,-0x7d4d
+  08270D460  3BCB4900             addi r30,r11,0x4900
+  08270D464  393E0034             addi r9,r30,0x34
+  08270D468  817F0020             lwz r11,0x20(r31)
+  08270D46C  556A083C             rlwinm r10,r11,0x1,0x0,0x1e
+  08270D470  7D0B5214             add r8,r11,r10
+  08270D474  55072036             rlwinm r7,r8,0x4,0x0,0x1b
+  08270D478  7CC7482E             lwzx r6,r7,r9
+  08270D47C  2B060000             cmplwi cr6,r6,0x0
+  08270D480  409A0028             bne cr6,0x8270d4a8
+  08270D484  3D608218             lis r11,-0x7de8
+  08270D488  3D408200             lis r10,-0x7e00
+  08270D48C  3D208218             lis r9,-0x7de8
+  08270D490  38EB10A8             addi r7,r11,0x10a8
+  08270D494  38CA0BDC             addi r6,r10,0xbdc
+  08270D498  38691058             addi r3,r9,0x1058
+  08270D49C  38A00000             li r5,0x0
+  08270D4A0  388000FE             li r4,0xfe
+  08270D4A4  48043C65             bl 0x82751108
+LAB_8270d4a8:
+  08270D4A8  817F0020             lwz r11,0x20(r31)
+  08270D4AC  393E0034             addi r9,r30,0x34
+  08270D4B0  7FE3FB78             or r3,r31,r31
+  08270D4B4  556A083C             rlwinm r10,r11,0x1,0x0,0x1e
+  08270D4B8  7D0B5214             add r8,r11,r10
+  08270D4BC  55072036             rlwinm r7,r8,0x4,0x0,0x1b
+  08270D4C0  7CC7482E             lwzx r6,r7,r9
+  08270D4C4  7CC903A6             mtspr CTR,r6
+  08270D4C8  4E800421             bctrl
+  08270D4CC  39600000             li r11,0x0
+  08270D4D0  38A00001             li r5,0x1
+  08270D4D4  917F0008             stw r11,0x8(r31)
+  08270D4D8  917F000C             stw r11,0xc(r31)
+  08270D4DC  90BF0014             stw r5,0x14(r31)
+  08270D4E0  7C2004AC             sync 0x1
+  08270D4E4  907F0000             stw r3,0x0(r31)
+  08270D4E8  4BF7F739             bl 0x8268cc20
+  08270D4EC  38210070             addi r1,r1,0x70
+  08270D4F0  8181FFF8             lwz r12,-0x8(r1)
+  08270D4F4  7D8803A6             mtspr LR,r12
+  08270D4F8  EBC1FFE8             ld r30,-0x18(r1)
+  08270D4FC  EBE1FFF0             ld r31,-0x10(r1)
+  08270D500  4E800020             blr
 
 ; 08270D508  SD_DecoderLock  (snd/sd_decode.cpp:271)
   08270D508  7D8802A6             mfspr r12,LR
@@ -183,6 +319,42 @@ LAB_8270e1c4:
   08270D528  388B1118             addi r4,r11,0x1118
   08270D52C  6063FF00             ori r3,r3,0xff00
   08270D530  4BF7F6E9             bl 0x8268cc18
+  08270D534  3D6082B3             lis r11,-0x7d4d
+  08270D538  3BCB4900             addi r30,r11,0x4900
+  08270D53C  393E0018             addi r9,r30,0x18
+  08270D540  817F0020             lwz r11,0x20(r31)
+  08270D544  556A083C             rlwinm r10,r11,0x1,0x0,0x1e
+  08270D548  7D0B5214             add r8,r11,r10
+  08270D54C  55072036             rlwinm r7,r8,0x4,0x0,0x1b
+  08270D550  7CC7482E             lwzx r6,r7,r9
+  08270D554  2B060000             cmplwi cr6,r6,0x0
+  08270D558  409A0028             bne cr6,0x8270d580
+  08270D55C  3D608218             lis r11,-0x7de8
+  08270D560  3D408200             lis r10,-0x7e00
+  08270D564  3D208218             lis r9,-0x7de8
+  08270D568  38EB10E8             addi r7,r11,0x10e8
+  08270D56C  38CA0BDC             addi r6,r10,0xbdc
+  08270D570  38691058             addi r3,r9,0x1058
+  08270D574  38A00000             li r5,0x0
+  08270D578  38800111             li r4,0x111
+  08270D57C  48043B8D             bl 0x82751108
+LAB_8270d580:
+  08270D580  817F0020             lwz r11,0x20(r31)
+  08270D584  393E0018             addi r9,r30,0x18
+  08270D588  7FE3FB78             or r3,r31,r31
+  08270D58C  556A083C             rlwinm r10,r11,0x1,0x0,0x1e
+  08270D590  7D0B5214             add r8,r11,r10
+  08270D594  55072036             rlwinm r7,r8,0x4,0x0,0x1b
+  08270D598  7CC7482E             lwzx r6,r7,r9
+  08270D59C  7CC903A6             mtspr CTR,r6
+  08270D5A0  4E800421             bctrl
+  08270D5A4  4BF7F67D             bl 0x8268cc20
+  08270D5A8  38210070             addi r1,r1,0x70
+  08270D5AC  8181FFF8             lwz r12,-0x8(r1)
+  08270D5B0  7D8803A6             mtspr LR,r12
+  08270D5B4  EBC1FFE8             ld r30,-0x18(r1)
+  08270D5B8  EBE1FFF0             ld r31,-0x10(r1)
+  08270D5BC  4E800020             blr
 
 ; 08270D5C0  SD_DecoderUnlock  (snd/sd_decode.cpp:279)
   08270D5C0  7D8802A6             mfspr r12,LR
@@ -230,10 +402,80 @@ LAB_8270d624:
 ; 08270D660  SD_DecoderQueryAvailableData  (snd/sd_decode.cpp:285)
   08270D660  7D8802A6             mfspr r12,LR
   08270D664  4837F979             bl 0x82a8cfdc
+  08270D668  9421FF90             stwu r1,-0x70(r1)
+  08270D66C  3D6082B3             lis r11,-0x7d4d
+  08270D670  7C7F1B78             or r31,r3,r3
+  08270D674  3BCB4900             addi r30,r11,0x4900
+  08270D678  81630020             lwz r11,0x20(r3)
+  08270D67C  7C9D2378             or r29,r4,r4
+  08270D680  556A083C             rlwinm r10,r11,0x1,0x0,0x1e
+  08270D684  393E0020             addi r9,r30,0x20
+  08270D688  7D0B5214             add r8,r11,r10
+  08270D68C  55072036             rlwinm r7,r8,0x4,0x0,0x1b
+  08270D690  7CC7482E             lwzx r6,r7,r9
+  08270D694  2B060000             cmplwi cr6,r6,0x0
+  08270D698  409A0028             bne cr6,0x8270d6c0
+  08270D69C  3D608218             lis r11,-0x7de8
+  08270D6A0  3D408200             lis r10,-0x7e00
+  08270D6A4  3D208218             lis r9,-0x7de8
+  08270D6A8  38EB1158             addi r7,r11,0x1158
+  08270D6AC  38CA0BDC             addi r6,r10,0xbdc
+  08270D6B0  38691058             addi r3,r9,0x1058
+  08270D6B4  38A00000             li r5,0x0
+  08270D6B8  3880011E             li r4,0x11e
+  08270D6BC  48043A4D             bl 0x82751108
+LAB_8270d6c0:
+  08270D6C0  817F0020             lwz r11,0x20(r31)
+  08270D6C4  393E0020             addi r9,r30,0x20
+  08270D6C8  7FA4EB78             or r4,r29,r29
+  08270D6CC  556A083C             rlwinm r10,r11,0x1,0x0,0x1e
+  08270D6D0  7FE3FB78             or r3,r31,r31
+  08270D6D4  7D0B5214             add r8,r11,r10
+  08270D6D8  55072036             rlwinm r7,r8,0x4,0x0,0x1b
+  08270D6DC  7CC7482E             lwzx r6,r7,r9
+  08270D6E0  7CC903A6             mtspr CTR,r6
+  08270D6E4  4E800421             bctrl
+  08270D6E8  38210070             addi r1,r1,0x70
+  08270D6EC  4837F940             b 0x82a8d02c
 
 ; 08270D6F0  SD_DecoderBufferComplete  (snd/sd_decode.cpp:291)
   08270D6F0  7D8802A6             mfspr r12,LR
   08270D6F4  4837F8E9             bl 0x82a8cfdc
+  08270D6F8  9421FF90             stwu r1,-0x70(r1)
+  08270D6FC  3D6082B3             lis r11,-0x7d4d
+  08270D700  7C7F1B78             or r31,r3,r3
+  08270D704  3BCB4900             addi r30,r11,0x4900
+  08270D708  81630020             lwz r11,0x20(r3)
+  08270D70C  7C9D2378             or r29,r4,r4
+  08270D710  556A083C             rlwinm r10,r11,0x1,0x0,0x1e
+  08270D714  393E0024             addi r9,r30,0x24
+  08270D718  7D0B5214             add r8,r11,r10
+  08270D71C  55072036             rlwinm r7,r8,0x4,0x0,0x1b
+  08270D720  7CC7482E             lwzx r6,r7,r9
+  08270D724  2B060000             cmplwi cr6,r6,0x0
+  08270D728  409A0028             bne cr6,0x8270d750
+  08270D72C  3D608218             lis r11,-0x7de8
+  08270D730  3D408200             lis r10,-0x7e00
+  08270D734  3D208218             lis r9,-0x7de8
+  08270D738  38EB1194             addi r7,r11,0x1194
+  08270D73C  38CA0BDC             addi r6,r10,0xbdc
+  08270D740  38691058             addi r3,r9,0x1058
+  08270D744  38A00000             li r5,0x0
+  08270D748  38800124             li r4,0x124
+  08270D74C  480439BD             bl 0x82751108
+LAB_8270d750:
+  08270D750  817F0020             lwz r11,0x20(r31)
+  08270D754  393E0024             addi r9,r30,0x24
+  08270D758  7FA4EB78             or r4,r29,r29
+  08270D75C  556A083C             rlwinm r10,r11,0x1,0x0,0x1e
+  08270D760  7FE3FB78             or r3,r31,r31
+  08270D764  7D0B5214             add r8,r11,r10
+  08270D768  55072036             rlwinm r7,r8,0x4,0x0,0x1b
+  08270D76C  7CC7482E             lwzx r6,r7,r9
+  08270D770  7CC903A6             mtspr CTR,r6
+  08270D774  4E800421             bctrl
+  08270D778  38210070             addi r1,r1,0x70
+  08270D77C  4837F8B0             b 0x82a8d02c
 
 ; 08270D780  SD_DecoderBufferReady  (snd/sd_decode.cpp:297)
   08270D780  7D8802A6             mfspr r12,LR
@@ -276,14 +518,146 @@ LAB_8270d7e4:
 ; 08270D820  SD_DecoderBufferSubmit  (snd/sd_decode.cpp:303)
   08270D820  7D8802A6             mfspr r12,LR
   08270D824  4837F7AD             bl 0x82a8cfd0
+  08270D828  9421FF70             stwu r1,-0x90(r1)
+  08270D82C  3D6082B3             lis r11,-0x7d4d
+  08270D830  7CFA3B78             or r26,r7,r7
+  08270D834  3BCB4900             addi r30,r11,0x4900
+  08270D838  81630020             lwz r11,0x20(r3)
+  08270D83C  7CDB3378             or r27,r6,r6
+  08270D840  556A083C             rlwinm r10,r11,0x1,0x0,0x1e
+  08270D844  393E002C             addi r9,r30,0x2c
+  08270D848  7D0B5214             add r8,r11,r10
+  08270D84C  7C7F1B78             or r31,r3,r3
+  08270D850  55072036             rlwinm r7,r8,0x4,0x0,0x1b
+  08270D854  7C9D2378             or r29,r4,r4
+  08270D858  7CBC2B78             or r28,r5,r5
+  08270D85C  7CC7482E             lwzx r6,r7,r9
+  08270D860  2B060000             cmplwi cr6,r6,0x0
+  08270D864  409A0028             bne cr6,0x8270d88c
+  08270D868  3D608218             lis r11,-0x7de8
+  08270D86C  3D408200             lis r10,-0x7e00
+  08270D870  3D208218             lis r9,-0x7de8
+  08270D874  38EB1200             addi r7,r11,0x1200
+  08270D878  38CA0BDC             addi r6,r10,0xbdc
+  08270D87C  38691058             addi r3,r9,0x1058
+  08270D880  38A00000             li r5,0x0
+  08270D884  38800130             li r4,0x130
+  08270D888  48043881             bl 0x82751108
+LAB_8270d88c:
+  08270D88C  817F0020             lwz r11,0x20(r31)
+  08270D890  393E002C             addi r9,r30,0x2c
+  08270D894  7F47D378             or r7,r26,r26
+  08270D898  556A083C             rlwinm r10,r11,0x1,0x0,0x1e
+  08270D89C  7F66DB78             or r6,r27,r27
+  08270D8A0  7D0B5214             add r8,r11,r10
+  08270D8A4  7F85E378             or r5,r28,r28
+  08270D8A8  550B2036             rlwinm r11,r8,0x4,0x0,0x1b
+  08270D8AC  7FA4EB78             or r4,r29,r29
+  08270D8B0  7FE3FB78             or r3,r31,r31
+  08270D8B4  7D4B482E             lwzx r10,r11,r9
+  08270D8B8  7D4903A6             mtspr CTR,r10
+  08270D8BC  4E800421             bctrl
+  08270D8C0  38210090             addi r1,r1,0x90
+  08270D8C4  4837F75C             b 0x82a8d020
 
 ; 08270D8C8  SD_DecoderConsume  (snd/sd_decode.cpp:309)
   08270D8C8  7D8802A6             mfspr r12,LR
   08270D8CC  4837F709             bl 0x82a8cfd4
+  08270D8D0  9421FF80             stwu r1,-0x80(r1)
+  08270D8D4  3D6082B3             lis r11,-0x7d4d
+  08270D8D8  7CDB3378             or r27,r6,r6
+  08270D8DC  3BCB4900             addi r30,r11,0x4900
+  08270D8E0  81630020             lwz r11,0x20(r3)
+  08270D8E4  7C7F1B78             or r31,r3,r3
+  08270D8E8  556A083C             rlwinm r10,r11,0x1,0x0,0x1e
+  08270D8EC  393E0030             addi r9,r30,0x30
+  08270D8F0  7D0B5214             add r8,r11,r10
+  08270D8F4  7C9D2378             or r29,r4,r4
+  08270D8F8  55072036             rlwinm r7,r8,0x4,0x0,0x1b
+  08270D8FC  7CBC2B78             or r28,r5,r5
+  08270D900  7CC7482E             lwzx r6,r7,r9
+  08270D904  2B060000             cmplwi cr6,r6,0x0
+  08270D908  409A0028             bne cr6,0x8270d930
+  08270D90C  3D608218             lis r11,-0x7de8
+  08270D910  3D408200             lis r10,-0x7e00
+  08270D914  3D208218             lis r9,-0x7de8
+  08270D918  38EB1238             addi r7,r11,0x1238
+  08270D91C  38CA0BDC             addi r6,r10,0xbdc
+  08270D920  38691058             addi r3,r9,0x1058
+  08270D924  38A00000             li r5,0x0
+  08270D928  38800136             li r4,0x136
+  08270D92C  480437DD             bl 0x82751108
+LAB_8270d930:
+  08270D930  817F0020             lwz r11,0x20(r31)
+  08270D934  393E0030             addi r9,r30,0x30
+  08270D938  7F66DB78             or r6,r27,r27
+  08270D93C  556A083C             rlwinm r10,r11,0x1,0x0,0x1e
+  08270D940  7F85E378             or r5,r28,r28
+  08270D944  7D0B5214             add r8,r11,r10
+  08270D948  7FA4EB78             or r4,r29,r29
+  08270D94C  55072036             rlwinm r7,r8,0x4,0x0,0x1b
+  08270D950  7FE3FB78             or r3,r31,r31
+  08270D954  7D67482E             lwzx r11,r7,r9
+  08270D958  7D6903A6             mtspr CTR,r11
+  08270D95C  4E800421             bctrl
+  08270D960  38210080             addi r1,r1,0x80
+  08270D964  4837F6C0             b 0x82a8d024
 
 ; 08270D968  SD_DecoderCreate  (snd/sd_decode.cpp:315)
   08270D968  7D8802A6             mfspr r12,LR
   08270D96C  4837F671             bl 0x82a8cfdc
+  08270D970  9421FF90             stwu r1,-0x70(r1)
+  08270D974  3D6082B3             lis r11,-0x7d4d
+  08270D978  7C7F1B78             or r31,r3,r3
+  08270D97C  3BCB4900             addi r30,r11,0x4900
+  08270D980  81630020             lwz r11,0x20(r3)
+  08270D984  7C9D2378             or r29,r4,r4
+  08270D988  556A083C             rlwinm r10,r11,0x1,0x0,0x1e
+  08270D98C  393E0038             addi r9,r30,0x38
+  08270D990  7D0B5214             add r8,r11,r10
+  08270D994  55072036             rlwinm r7,r8,0x4,0x0,0x1b
+  08270D998  7CC7482E             lwzx r6,r7,r9
+  08270D99C  2B060000             cmplwi cr6,r6,0x0
+  08270D9A0  409A0028             bne cr6,0x8270d9c8
+  08270D9A4  3D608218             lis r11,-0x7de8
+  08270D9A8  3D408200             lis r10,-0x7e00
+  08270D9AC  3D208218             lis r9,-0x7de8
+  08270D9B0  38EB1268             addi r7,r11,0x1268
+  08270D9B4  38CA0BDC             addi r6,r10,0xbdc
+  08270D9B8  38691058             addi r3,r9,0x1058
+  08270D9BC  38A00000             li r5,0x0
+  08270D9C0  3880013C             li r4,0x13c
+  08270D9C4  48043745             bl 0x82751108
+LAB_8270d9c8:
+  08270D9C8  817F0020             lwz r11,0x20(r31)
+  08270D9CC  393E0038             addi r9,r30,0x38
+  08270D9D0  7FA4EB78             or r4,r29,r29
+  08270D9D4  556A083C             rlwinm r10,r11,0x1,0x0,0x1e
+  08270D9D8  7FE3FB78             or r3,r31,r31
+  08270D9DC  7D0B5214             add r8,r11,r10
+  08270D9E0  55072036             rlwinm r7,r8,0x4,0x0,0x1b
+  08270D9E4  7CC7482E             lwzx r6,r7,r9
+  08270D9E8  7CC903A6             mtspr CTR,r6
+  08270D9EC  4E800421             bctrl
+  08270D9F0  38210070             addi r1,r1,0x70
+  08270D9F4  4837F638             b 0x82a8d02c
+
+; 08270D9F8  SD_DecoderMixThreadInit  (snd/sd_decode.cpp:321)
+  08270D9F8  81630020             lwz r11,0x20(r3)
+  08270D9FC  3D4082B3             lis r10,-0x7d4d
+  08270DA00  5569083C             rlwinm r9,r11,0x1,0x0,0x1e
+  08270DA04  394A4900             addi r10,r10,0x4900
+  08270DA08  7D2B4A14             add r9,r11,r9
+  08270DA0C  390A003C             addi r8,r10,0x3c
+  08270DA10  55272036             rlwinm r7,r9,0x4,0x0,0x1b
+  08270DA14  7D67402E             lwzx r11,r7,r8
+  08270DA18  2B0B0000             cmplwi cr6,r11,0x0
+  08270DA1C  419A000C             beq cr6,0x8270da28
+  08270DA20  7D6903A6             mtspr CTR,r11
+  08270DA24  4E800420             bctr
+LAB_8270da28:
+  08270DA28  38600000             li r3,0x0
+  08270DA2C  4E800020             blr
 
 ; 08270DA30  SD_DecoderOutputPump  (snd/sd_decode.cpp:333)
   08270DA30  7D8802A6             mfspr r12,LR

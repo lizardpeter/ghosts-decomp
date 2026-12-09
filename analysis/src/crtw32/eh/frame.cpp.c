@@ -2,21 +2,184 @@
 
 // 082AA2EA8  __InternalCxxFrameHandler  (<external>/bt/278379/vctools/crt/src/crtw32/eh/frame.cpp:469)
 
-void __InternalCxxFrameHandler(void)
+undefined8
+__InternalCxxFrameHandler
+          (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  uint uVar1;
+  int iVar2;
+  undefined4 *puVar3;
+  uint *puVar4;
+  int *piVar6;
+  int iVar7;
+  _ptiddata p_Var8;
+  undefined8 uVar5;
+  
+  piVar6 = (int *)FUN_82a8cfd4();
+  iVar2 = (int)param_5;
+  if ((piVar6[1] & 0x66U) == 0) {
+    if (*(int *)(iVar2 + 0xc) != 0) {
+      if ((((*piVar6 == -0x1f928c9d) && (2 < (uint)piVar6[4])) && (0x19930522 < (uint)piVar6[5])) &&
+         (*(code **)(piVar6[7] + 8) != (code *)0x0)) {
+        uVar5 = (**(code **)(piVar6[7] + 8))(piVar6,param_2,param_3,param_4,param_5);
+        return uVar5;
+      }
+      FindHandler(piVar6,param_2,param_3,param_4,param_5,param_8,param_6,param_7);
+    }
+  }
+  else if ((*(int *)(iVar2 + 4) != 0) && ((int)param_6 == 0)) {
+    puVar4 = (uint *)param_4;
+    if (((piVar6[1] & 0x20U) == 0) || (iVar7 = _GetUnwindContext(), iVar7 == 0)) {
+      __FrameUnwindToEmptyState(param_2,param_4,param_5);
+      if (((*(int *)(iVar2 + 0xc) != 0) && (iVar2 = *(int *)(puVar4[2] + 4), iVar2 != 0)) &&
+         (puVar3 = *(undefined4 **)(iVar2 + 8), puVar3 != (undefined4 *)0x0)) {
+        _FindAndUnlinkFrame(puVar3);
+        iVar7 = _IsExceptionObjectToBeDestroyed(*puVar3);
+        if ((iVar7 != 0) && ((code *)puVar3[1] != (code *)0x0)) {
+          (*(code *)puVar3[1])(*puVar3);
+          *puVar3 = 0;
+        }
+        *(undefined4 *)(iVar2 + 8) = 0;
+      }
+    }
+    else {
+      p_Var8 = _getptd();
+      if (p_Var8->_curcontext == (void *)0x0) {
+        inconsistency();
+      }
+      p_Var8 = _getptd();
+      _MoveContext(p_Var8->_curcontext,param_3);
+      uVar1 = *puVar4;
+      p_Var8 = _getptd();
+      *(ulonglong *)((int)p_Var8->_curcontext + 0x30) = (ulonglong)uVar1;
+      uVar1 = puVar4[1];
+      p_Var8 = _getptd();
+      *(ulonglong *)((int)p_Var8->_curcontext + 0x38) = (ulonglong)uVar1;
+      uVar1 = puVar4[2];
+      p_Var8 = _getptd();
+      *(ulonglong *)((int)p_Var8->_curcontext + 0x40) = (ulonglong)uVar1;
+      uVar5 = _GetUnwindContext();
+      _MoveContext(param_3,uVar5);
+    }
+  }
+  return 1;
 }
 
 
 // 082AA2BF0  FindHandler  (<external>/bt/278379/vctools/crt/src/crtw32/eh/frame.cpp:715)
 
-void FindHandler(void)
+void FindHandler(undefined8 param_1,undefined8 param_2,ulonglong param_3,undefined8 param_4,
+                undefined8 param_5,ulonglong param_6,undefined8 param_7,undefined8 param_8)
 
 {
+  uint *puVar1;
+  uint uVar2;
+  int *piVar4;
+  undefined8 uVar3;
+  int iVar5;
+  _ptiddata p_Var6;
+  int iVar7;
+  int iVar8;
+  ulonglong uVar9;
+  ulonglong uVar10;
+  ulonglong uVar11;
+  uint uVar12;
+  uint *puVar13;
+  ulonglong uVar14;
+  ulonglong uVar15;
+  uint local_80;
+  uint local_7c [31];
+  
+  piVar4 = (int *)FUN_82a8cfb0();
+  uVar3 = GetCurrentState(param_2,param_4,param_5);
+  iVar5 = (int)uVar3;
+  iVar8 = (int)param_5;
+  if ((iVar5 < -1) || (*(int *)(iVar8 + 4) <= iVar5)) {
+    inconsistency();
+  }
+  if (*piVar4 == -0x1f928c9d) {
+    if ((piVar4[4] == 3) &&
+       ((((iVar7 = piVar4[5], iVar7 == 0x19930520 || (iVar7 == 0x19930521)) || (iVar7 == 0x19930522)
+         ) && (piVar4[7] == 0)))) {
+      p_Var6 = _getptd();
+      if (p_Var6->_unexpected == (void *)0x0) {
+        return;
+      }
+      p_Var6 = _getptd();
+      piVar4 = p_Var6->_unexpected;
+      p_Var6 = _getptd();
+      param_3 = ZEXT48(p_Var6->_translator);
+      iVar7 = _ValidateWrite(piVar4,1);
+      if (iVar7 == 0) {
+        inconsistency();
+      }
+      if (*piVar4 != -0x1f928c9d) goto LAB_82aa2e60;
+      if ((piVar4[4] == 3) &&
+         ((((iVar7 = piVar4[5], iVar7 == 0x19930520 || (iVar7 == 0x19930521)) ||
+           (iVar7 == 0x19930522)) && (piVar4[7] == 0)))) {
+        inconsistency();
+      }
+    }
+    if (((*piVar4 == -0x1f928c9d) && (piVar4[4] == 3)) &&
+       ((iVar7 = piVar4[5], iVar7 == 0x19930520 || ((iVar7 == 0x19930521 || (iVar7 == 0x19930522))))
+       )) {
+      if (*(int *)(iVar8 + 0xc) == 0) {
+        return;
+      }
+      iVar8 = _GetRangeOfTrysToCheck(param_2,param_5,uVar3,&local_80,local_7c,param_4);
+      if (local_7c[0] <= local_80) {
+        return;
+      }
+      puVar13 = (uint *)(iVar8 + 0x10);
+      do {
+        uVar12 = local_80;
+        if (((int)puVar13[-4] <= iVar5) && (iVar5 <= (int)puVar13[-3])) {
+          uVar14 = (ulonglong)puVar13[-1];
+          uVar11 = (ulonglong)*puVar13;
+          if (0 < (int)puVar13[-1]) {
+            puVar1 = *(uint **)(piVar4[7] + 0xc);
+            uVar2 = *puVar1;
+            do {
+              uVar15 = (ulonglong)uVar2;
+              uVar10 = ZEXT48(puVar1);
+              if (0 < (int)uVar2) {
+                do {
+                  uVar10 = uVar10 + 4;
+                  uVar9 = (ulonglong)*(uint *)uVar10;
+                  iVar8 = __TypeMatch(uVar11,uVar9);
+                  if (iVar8 != 0) {
+                    CatchIt(piVar4,param_2,param_3,param_4,param_5,uVar11,uVar9,puVar13 + -4);
+                    uVar12 = local_80;
+                    goto LAB_82aa2e40;
+                  }
+                  uVar15 = uVar15 - 1;
+                } while (0 < (longlong)uVar15);
+              }
+              uVar14 = uVar14 - 1;
+              uVar11 = uVar11 + 0x10;
+            } while (0 < (longlong)uVar14);
+          }
+        }
+LAB_82aa2e40:
+        local_80 = uVar12 + 1;
+        puVar13 = puVar13 + 5;
+        if (local_7c[0] <= local_80) {
+          return;
+        }
+      } while( true );
+    }
+  }
+LAB_82aa2e60:
+  if (*(int *)(iVar8 + 0xc) != 0) {
+    if ((param_6 & 0xff) != 0) {
                     /* WARNING: Subroutine does not return */
-  FUN_82a8cfb0();
+      terminate();
+    }
+    FindHandlerForForeignException(piVar4,param_2,param_3,param_4,param_5,uVar3,param_7,param_8);
+  }
+  return;
 }
 
 
@@ -316,21 +479,111 @@ undefined8 SkipUnwoundFrames(int param_1,undefined4 *param_2,int param_3)
 
 // 082AA2570  __BuildCatchObjectHelper  (<external>/bt/278379/vctools/crt/src/crtw32/eh/frame.cpp:1943)
 
-void __BuildCatchObjectHelper(void)
+int __BuildCatchObjectHelper(undefined8 param_1,longlong param_2,uint *param_3,uint *param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  undefined4 uVar1;
+  int iVar2;
+  int iVar3;
+  void *_Src;
+  int *_Dst;
+  
+  iVar2 = FUN_82a8cfd8();
+  if (((param_3[1] != 0) && (*(char *)(param_3[1] + 8) != '\0')) &&
+     ((param_3[2] != 0 || ((*param_3 & 0x80000000) != 0)))) {
+    if ((*param_3 & 0x80000000) == 0) {
+      param_2 = (ulonglong)param_3[2] + param_2;
+    }
+    uVar1 = *(undefined4 *)(iVar2 + 0x18);
+    _Dst = (int *)param_2;
+    if ((*param_3 & 8) == 0) {
+      if ((*param_4 & 1) == 0) {
+        if (param_4[6] == 0) {
+          iVar3 = _ValidateWrite(uVar1,1);
+          if ((iVar3 != 0) && (iVar3 = _ValidateWrite(param_2,1), iVar3 != 0)) {
+            _Src = (void *)(param_4[2] + *(int *)(iVar2 + 0x18));
+            if (-1 < (int)param_4[3]) {
+              _Src = (void *)((int)_Src +
+                             param_4[3] +
+                             *(int *)(*(int *)(param_4[3] + *(int *)(iVar2 + 0x18)) + param_4[4]));
+            }
+            memmove(_Dst,_Src,param_4[5]);
+            return 0;
+          }
+        }
+        else {
+          iVar2 = _ValidateWrite(uVar1,1);
+          if (((iVar2 != 0) && (iVar2 = _ValidateWrite(param_2,1), iVar2 != 0)) &&
+             (iVar2 = _ValidateWrite(param_4[6]), iVar2 != 0)) {
+            return ((uint)LZCOUNT(*param_4 & 4) >> 5 ^ 1) + 1;
+          }
+        }
+      }
+      else {
+        iVar3 = _ValidateWrite(uVar1,1);
+        if ((iVar3 != 0) && (iVar3 = _ValidateWrite(param_2,1), iVar3 != 0)) {
+          memmove(_Dst,*(void **)(iVar2 + 0x18),param_4[5]);
+          if (param_4[5] != 4) {
+            return 0;
+          }
+          iVar2 = *_Dst;
+          if (iVar2 != 0) {
+            iVar3 = param_4[2] + iVar2;
+            if (-1 < (int)param_4[3]) {
+              iVar3 = param_4[3] + *(int *)(*(int *)(param_4[3] + iVar2) + param_4[4]) + iVar3;
+            }
+            *_Dst = iVar3;
+            return 0;
+          }
+          return 0;
+        }
+      }
+    }
+    else {
+      iVar3 = _ValidateWrite(uVar1,1);
+      if ((iVar3 != 0) && (iVar3 = _ValidateWrite(param_2,1), iVar3 != 0)) {
+        iVar2 = *(int *)(iVar2 + 0x18);
+        *_Dst = iVar2;
+        iVar3 = param_4[2] + iVar2;
+        if (-1 < (int)param_4[3]) {
+          iVar3 = param_4[3] + *(int *)(*(int *)(param_4[3] + iVar2) + param_4[4]) + iVar3;
+        }
+        *_Dst = iVar3;
+        return 0;
+      }
+    }
+    inconsistency();
+  }
+  return 0;
 }
 
 
 // 082AA2800  __BuildCatchObject  (<external>/bt/278379/vctools/crt/src/crtw32/eh/frame.cpp:2080)
 
-void __BuildCatchObject(void)
+void __BuildCatchObject(undefined8 param_1,longlong param_2,uint *param_3,int param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int iVar1;
+  int iVar2;
+  
+  iVar1 = FUN_82a8cfd8();
+  if ((*param_3 & 0x80000000) == 0) {
+    param_2 = (ulonglong)param_3[2] + param_2;
+  }
+  iVar2 = __BuildCatchObjectHelper(iVar1);
+  if (iVar2 == 1) {
+    (**(code **)(param_4 + 0x18))(param_2);
+  }
+  else if (iVar2 == 2) {
+    iVar2 = *(int *)(param_4 + 8) + *(int *)(iVar1 + 0x18);
+    if (-1 < *(int *)(param_4 + 0xc)) {
+      iVar2 = *(int *)(param_4 + 0xc) +
+              *(int *)(*(int *)(*(int *)(param_4 + 0xc) + *(int *)(iVar1 + 0x18)) +
+                      *(int *)(param_4 + 0x10)) + iVar2;
+    }
+    (**(code **)(param_4 + 0x18))(param_2,iVar2,1);
+  }
+  return;
 }
 
 

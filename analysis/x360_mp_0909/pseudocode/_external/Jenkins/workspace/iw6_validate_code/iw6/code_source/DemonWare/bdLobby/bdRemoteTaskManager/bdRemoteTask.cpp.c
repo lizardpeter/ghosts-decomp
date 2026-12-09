@@ -24,11 +24,127 @@ void _dynamic_initializer_for__s_last_n_transactions__(void)
 
 // 082C51540  convert_service_to_string  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdRemoteTaskManager/bdRemoteTask.cpp:50)
 
-void convert_service_to_string(void)
+char * convert_service_to_string(undefined8 param_1,ulonglong param_2,size_t param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  uint uVar1;
+  char *pcVar2;
+  
+  uVar1 = FUN_82c7e52c();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff822b1078,0x33,0,0xffffffff82000c0c,0xffffffff822b10e8);
+  }
+  switch((uVar1 & 0xff) - 3) {
+  case 0:
+    pcVar2 = "BD_TEAM_MANAGEMENT_SERVICE";
+    break;
+  case 1:
+    pcVar2 = "BD_STATS_SERVICE";
+    break;
+  default:
+    pcVar2 = "UNKNOWN";
+    break;
+  case 3:
+    pcVar2 = "BD_MESSAGING_SERVICE";
+    break;
+  case 4:
+    pcVar2 = "BD_AUTH_SERVICE_ID";
+    break;
+  case 5:
+    pcVar2 = "BD_PROFILE_MANAGEMENT_SERVICE";
+    break;
+  case 6:
+    pcVar2 = "BD_FRIENDS_MANAGEMENT_SERVICE";
+    break;
+  case 7:
+    pcVar2 = "BD_STORAGE_SERVICE";
+    break;
+  case 8:
+    pcVar2 = "BD_CHANNEL_CHAT_SERVICE";
+    break;
+  case 9:
+    pcVar2 = "BD_TITLE_UTILITIES_SERVICE";
+    break;
+  case 0xc:
+    pcVar2 = "BD_KEY_ARCHIVE_SERVICE";
+    break;
+  case 0xf:
+    pcVar2 = "BD_LSG_SERVICE";
+    break;
+  case 0x10:
+    pcVar2 = "BD_ARBITRATION_SERVICE";
+    break;
+  case 0x12:
+    pcVar2 = "BD_MATCHMAKING_SERVICE";
+    break;
+  case 0x13:
+    pcVar2 = "BD_FILE_STATS_SERVICE";
+    break;
+  case 0x14:
+    pcVar2 = "BD_COUNTER_SERVICE";
+    break;
+  case 0x17:
+    pcVar2 = "BD_CONTENT_UNLOCK_SERVICE";
+    break;
+  case 0x18:
+    pcVar2 = "BD_DML_SERVICE";
+    break;
+  case 0x19:
+    pcVar2 = "BD_GROUP_SERVICE";
+    break;
+  case 0x1f:
+    pcVar2 = "BD_FACEBOOK_LITE_SERVICE";
+    break;
+  case 0x20:
+    pcVar2 = "BD_TWITTER_SERVICE";
+    break;
+  case 0x21:
+    pcVar2 = "BD_FACEBOOK_SERVICE";
+    break;
+  case 0x22:
+    pcVar2 = "BD_APPLE_PUSH_NOTIFICATION_SERVICE";
+    break;
+  case 0x23:
+    pcVar2 = "BD_ANTICHEAT_SERVICE";
+    break;
+  case 0x24:
+    pcVar2 = "BD_CRUX_SERVICE";
+    break;
+  case 0x2f:
+    pcVar2 = "BD_STREAMING_SERVICE2";
+    break;
+  case 0x31:
+    pcVar2 = "BD_TAG_SERVICE";
+    break;
+  case 0x32:
+    pcVar2 = "BD_REPORT_CONTENT_SERVICE";
+    break;
+  case 0x34:
+    pcVar2 = "BD_VOTERANK_SERVICE";
+    break;
+  case 0x36:
+    pcVar2 = "BD_LINKCODE_SERVICE";
+    break;
+  case 0x37:
+    pcVar2 = "BD_POOLED_STORAGE_SERVICE";
+    break;
+  case 0x3e:
+    pcVar2 = "BD_USERGROUP_SERVICE";
+    break;
+  case 0x3f:
+    pcVar2 = "BD_SUBSCRIPTION_SERVICE";
+    break;
+  case 0x40:
+    pcVar2 = "BD_EVENTLOG_SERVICE";
+    break;
+  case 0x41:
+    pcVar2 = "BD_RICHPRESENCE_SERVICE";
+    break;
+  case 0x4d:
+    pcVar2 = "BD_MARKETPLACE_SERVICE";
+  }
+  pcVar2 = strncpy((char *)param_2,pcVar2,param_3);
+  return pcVar2;
 }
 
 
@@ -130,21 +246,60 @@ uint * bdReference<bdByteBuffer>__operator_(uint *param_1,uint *param_2)
 
 // 082C51780  print_task_list  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdRemoteTaskManager/bdRemoteTask.cpp:167)
 
-void print_task_list(void)
+int print_task_list(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  longlong lVar4;
+  int iVar5;
+  undefined1 auStack_70 [112];
+  
+  iVar1 = FUN_82c7e524();
+  lVar4 = 100;
+  iVar5 = DAT_84db1c30;
+  do {
+    iVar2 = iVar5 % 100;
+    iVar3 = iVar2 * 0x10;
+    if ((&DAT_84db1c40)[iVar2 * 4] != 0) {
+      convert_service_to_string((&DAT_84db1c44)[iVar3],auStack_70,0x40);
+      iVar1 = printf("\t%d transactionid : %llx serviceid : %d (%s) taskid %d\n",
+                     (ulonglong)(uint)(&DAT_84db1c40)[iVar2 * 4],(&DAT_84db1c38)[iVar2 * 2],
+                     (ulonglong)(byte)(&DAT_84db1c44)[iVar3],auStack_70,
+                     (ulonglong)(byte)(&DAT_84db1c45)[iVar3]);
+    }
+    lVar4 = lVar4 + -1;
+    iVar5 = iVar5 + 1;
+  } while (lVar4 != 0);
+  return iVar1;
 }
 
 
 // 082C519F8  bdRemoteTask::bdRemoteTask  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdRemoteTaskManager/bdRemoteTask.cpp:202)
 
-void bdRemoteTask__bdRemoteTask(void)
+undefined4 * bdRemoteTask__bdRemoteTask(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined4 *puVar1;
+  
+  puVar1 = (undefined4 *)FUN_82c7e528();
+  puVar1[1] = 0;
+  *puVar1 = &PTR_bdRemoteTask___scalar_deleting_destructor__822b112c;
+  bdStopwatch__bdStopwatch(puVar1 + 2);
+  puVar1[5] = 0;
+  puVar1[4] = 0;
+  puVar1[6] = 0;
+  puVar1[7] = 0;
+  puVar1[8] = 0;
+  puVar1[9] = 0;
+  puVar1[10] = 0;
+  puVar1[0xb] = 0;
+  *(undefined8 *)(puVar1 + 0xc) = 0;
+  puVar1[0xe] = 0;
+  puVar1[0xf] = 0;
+  bdStopwatch__reset(puVar1 + 2);
+  return puVar1;
 }
 
 
@@ -484,18 +639,51 @@ LAB_82c52254:
 void bdRemoteTask__start(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined1 uVar1;
+  undefined1 uVar2;
+  int iVar3;
+  undefined4 uVar4;
+  undefined8 uVar5;
+  double extraout_f1;
+  double dVar6;
+  
+  iVar3 = FUN_82c7e52c();
+  dVar6 = extraout_f1;
+  bdStopwatch__start(iVar3 + 8);
+  *(float *)(iVar3 + 0x10) = (float)dVar6;
+  *(undefined4 *)(iVar3 + 0x14) = 1;
+  bdReference<bdByteBuffer>__operator_(iVar3 + 0x18,0);
+  uVar1 = *(undefined1 *)(iVar3 + 0x41);
+  uVar2 = *(undefined1 *)(iVar3 + 0x40);
+  uVar4 = Sys_Milliseconds();
+  uVar5 = *(undefined8 *)(iVar3 + 0x30);
+  iVar3 = DAT_84db1c30 % 100;
+  DAT_84db1c30 = DAT_84db1c30 + 1;
+  (&DAT_84db1c40)[iVar3 * 4] = uVar4;
+  (&DAT_84db1c38)[iVar3 * 2] = uVar5;
+  (&DAT_84db1c44)[iVar3 * 0x10] = uVar2;
+  (&DAT_84db1c45)[iVar3 * 0x10] = uVar1;
+  return;
 }
 
 
 // 082C52370  bdRemoteTask::stop  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdRemoteTaskManager/bdRemoteTask.cpp:488)
 
-void bdRemoteTask__stop(void)
+void bdRemoteTask__stop(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  undefined4 uVar2;
+  undefined4 uVar3;
+  
+  uVar3 = (undefined4)param_2;
+  uVar2 = (undefined4)((ulonglong)param_2 >> 0x20);
+  iVar1 = FUN_82c7e528();
+  *(undefined4 *)(iVar1 + 0x14) = 2;
+  bdReference<bdByteBuffer>__operator_(iVar1 + 0x18);
+  *(undefined8 *)(iVar1 + 0x30) = param_3;
+  bdReference<bdByteBuffer>___bdReference<bdByteBuffer>(CONCAT44(uVar2,uVar3));
+  return;
 }
 
 

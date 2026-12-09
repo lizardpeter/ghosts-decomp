@@ -3,6 +3,85 @@
 ; 082765128  AngleVectors  (universal/com_math_anglevectors.cpp:12)
   082765128  7D8802A6             mfspr r12,LR
   08276512C  48327EAD             bl 0x82a8cfd8
+  082765130  3981FFD8             subi r12,r1,0x28
+  082765134  483282FD             bl 0x82a8d430
+  082765138  9421FF50             stwu r1,-0xb0(r1)
+  08276513C  3D608200             lis r11,-0x7e00
+  082765140  C0030004             lfs f0,0x4(r3)
+  082765144  7C7F1B78             or r31,r3,r3
+  082765148  7C9E2378             or r30,r4,r4
+  08276514C  7CBD2B78             or r29,r5,r5
+  082765150  7CDC3378             or r28,r6,r6
+  082765154  C3AB2220             lfs f29,0x2220(r11)
+  082765158  EFC00772             fmuls f30,f0,f29
+  08276515C  FC20F090             fmr f1,f30
+  082765160  48327F91             bl 0x82a8d0f0
+  082765164  FFE00818             frsp f31,f1
+  082765168  FC20F090             fmr f1,f30
+  08276516C  48328065             bl 0x82a8d1d0
+  082765170  C1BF0000             lfs f13,0x0(r31)
+  082765174  FFC00818             frsp f30,f1
+  082765178  EF8D0772             fmuls f28,f13,f29
+  08276517C  FC20E090             fmr f1,f28
+  082765180  48327F71             bl 0x82a8d0f0
+  082765184  FF600818             frsp f27,f1
+  082765188  FC20E090             fmr f1,f28
+  08276518C  48328045             bl 0x82a8d1d0
+  082765190  FF800818             frsp f28,f1
+  082765194  2B1E0000             cmplwi cr6,r30,0x0
+  082765198  419A001C             beq cr6,0x827651b4
+  08276519C  EC1C07B2             fmuls f0,f28,f30
+  0827651A0  D01E0000             stfs f0,0x0(r30)
+  0827651A4  EDBC07F2             fmuls f13,f28,f31
+  0827651A8  D1BE0004             stfs f13,0x4(r30)
+  0827651AC  FD80D850             fneg f12,f27
+  0827651B0  D19E0008             stfs f12,0x8(r30)
+LAB_827651b4:
+  0827651B4  2B1D0000             cmplwi cr6,r29,0x0
+  0827651B8  409A000C             bne cr6,0x827651c4
+  0827651BC  2B1C0000             cmplwi cr6,r28,0x0
+  0827651C0  419A008C             beq cr6,0x8276524c
+LAB_827651c4:
+  0827651C4  C01F0008             lfs f0,0x8(r31)
+  0827651C8  EF400772             fmuls f26,f0,f29
+  0827651CC  FC20D090             fmr f1,f26
+  0827651D0  48327F21             bl 0x82a8d0f0
+  0827651D4  FFA00818             frsp f29,f1
+  0827651D8  FC20D090             fmr f1,f26
+  0827651DC  48327FF5             bl 0x82a8d1d0
+  0827651E0  FC000818             frsp f0,f1
+  0827651E4  2B1D0000             cmplwi cr6,r29,0x0
+  0827651E8  419A0038             beq cr6,0x82765220
+  0827651EC  ED9D06F2             fmuls f12,f29,f27
+  0827651F0  3D608200             lis r11,-0x7e00
+  0827651F4  ED6007B2             fmuls f11,f0,f30
+  0827651F8  ED5D0732             fmuls f10,f29,f28
+  0827651FC  C1AB11E0             lfs f13,0x11e0(r11)
+  082765200  ED2C07B2             fmuls f9,f12,f30
+  082765204  ED0C07F2             fmuls f8,f12,f31
+  082765208  ECEA0372             fmuls f7,f10,f13
+  08276520C  D0FD0008             stfs f7,0x8(r29)
+  082765210  ECC04FF8             fmsubs f6,f0,f31,f9
+  082765214  D0DD0000             stfs f6,0x0(r29)
+  082765218  ECAB4378             fmsubs f5,f11,f13,f8
+  08276521C  D0BD0004             stfs f5,0x4(r29)
+LAB_82765220:
+  082765220  2B1C0000             cmplwi cr6,r28,0x0
+  082765224  419A0028             beq cr6,0x8276524c
+  082765228  EDA006F2             fmuls f13,f0,f27
+  08276522C  ED9D07F2             fmuls f12,f29,f31
+  082765230  ED7D07B2             fmuls f11,f29,f30
+  082765234  ED400732             fmuls f10,f0,f28
+  082765238  D15C0008             stfs f10,0x8(r28)
+  08276523C  ED2D67BA             fmadds f9,f13,f30,f12
+  082765240  D13C0000             stfs f9,0x0(r28)
+  082765244  ED0D5FF8             fmsubs f8,f13,f31,f11
+  082765248  D11C0004             stfs f8,0x4(r28)
+LAB_8276524c:
+  08276524C  382100B0             addi r1,r1,0xb0
+  082765250  3981FFD8             subi r12,r1,0x28
+  082765254  48328229             bl 0x82a8d47c
+  082765258  48327DD0             b 0x82a8d028
 
 ; 082765260  AnglesToAxis  (universal/com_math_anglevectors.cpp:54)
   082765260  7D8802A6             mfspr r12,LR

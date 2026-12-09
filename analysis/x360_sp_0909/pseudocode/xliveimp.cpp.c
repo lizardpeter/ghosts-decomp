@@ -2,21 +2,87 @@
 
 // 082A00D60  XFriendsCreateEnumerator  (<external>/xenon/xdknov12/core/private/flash/xam/online/codegen/xliveimp.cpp:36)
 
-void XFriendsCreateEnumerator(void)
+undefined8
+XFriendsCreateEnumerator
+          (undefined8 param_1,undefined4 param_2,undefined4 param_3,undefined8 param_4,
+          undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  longlong lVar1;
+  undefined4 in_stack_00000014;
+  undefined4 in_stack_0000001c;
+  undefined4 in_stack_00000024;
+  int local_250;
+  undefined4 local_24c;
+  undefined4 local_248;
+  undefined4 local_244;
+  undefined1 auStack_230 [512];
+  undefined4 local_30;
+  
+  in_stack_00000014 = FUN_82a8cfd8();
+  local_30 = 0;
+  local_250 = 0;
+  local_24c = 0;
+  in_stack_0000001c = param_2;
+  in_stack_00000024 = param_3;
+  lVar1 = XLookupSchemaIndexFromOrdinal(0x206,&local_248);
+  if ((((-1 < lVar1) && (lVar1 = XOnlinepGetContextSize(local_248,0,0,0,&local_24c,0,0), -1 < lVar1)
+       ) && (lVar1 = XamAlloc(0,local_24c,&local_250), -1 < lVar1)) &&
+     (lVar1 = XOnlineSetupUserBuffer(0x206,local_248,0,0,local_250,local_24c,0,0), -1 < lVar1)) {
+    CArgumentList__AddArgument(auStack_230,&stack0x00000014);
+    CArgumentList__AddArgument(auStack_230,&stack0x0000001c);
+    CArgumentList__AddArgument(auStack_230,&stack0x00000024);
+    CArgumentList__AddArgument(auStack_230,param_4);
+    CArgumentList__AddArgument(auStack_230,param_5);
+    lVar1 = XMsgInProcessCall(0xfc,0x58020,local_244,auStack_230);
+    if (-1 < lVar1) {
+      XamFree(local_250);
+      return 0;
+    }
+  }
+  if (local_250 != 0) {
+    XamFree();
+  }
+  SetLastError((DWORD)lVar1);
+  return 0x65b;
 }
 
 
 // 082A00EC0  XInviteGetAcceptedInfo  (<external>/xenon/xdknov12/core/private/flash/xam/online/codegen/xliveimp.cpp:110)
 
-void XInviteGetAcceptedInfo(void)
+undefined8 XInviteGetAcceptedInfo(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  longlong lVar1;
+  undefined4 in_stack_00000014;
+  int local_250;
+  undefined4 local_24c;
+  undefined4 local_248;
+  undefined4 local_244;
+  undefined1 auStack_230 [512];
+  undefined4 local_30;
+  
+  in_stack_00000014 = FUN_82a8cfdc();
+  local_30 = 0;
+  local_250 = 0;
+  local_24c = 0;
+  lVar1 = XLookupSchemaIndexFromOrdinal(0x586,&local_248);
+  if ((((-1 < lVar1) && (lVar1 = XOnlinepGetContextSize(local_248,0,0,0,&local_24c,0,0), -1 < lVar1)
+       ) && (lVar1 = XamAlloc(0,local_24c,&local_250), -1 < lVar1)) &&
+     (lVar1 = XOnlineSetupUserBuffer(0x586,local_248,0,0,local_250,local_24c,0,0), -1 < lVar1)) {
+    CArgumentList__AddArgument(auStack_230,&stack0x00000014);
+    CArgumentList__AddArgument(auStack_230,param_2);
+    lVar1 = XMsgInProcessCall(0xfc,0x58023,local_244,auStack_230);
+    if (-1 < lVar1) {
+      XamFree(local_250);
+      return 0;
+    }
+  }
+  if (local_250 != 0) {
+    XamFree();
+  }
+  SetLastError((DWORD)lVar1);
+  return 0x65b;
 }
 
 
@@ -135,11 +201,53 @@ void CArgumentList__AddArgument(int param_1,ulonglong param_2)
 
 // 082A012E0  XPresenceCreateEnumerator  (<external>/xenon/xdknov12/core/private/flash/xam/online/codegen/xliveimp.cpp:485)
 
-void XPresenceCreateEnumerator(void)
+undefined8
+XPresenceCreateEnumerator
+          (undefined8 param_1,undefined4 param_2,undefined8 param_3,undefined4 param_4,
+          undefined4 param_5,undefined8 param_6,undefined8 param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  longlong lVar1;
+  undefined4 in_stack_00000014;
+  undefined4 in_stack_0000001c;
+  undefined4 in_stack_0000002c;
+  undefined4 in_stack_00000034;
+  int local_260;
+  undefined4 local_25c;
+  undefined4 local_258;
+  undefined4 local_254;
+  undefined1 auStack_240 [512];
+  undefined4 local_40;
+  
+  in_stack_00000014 = FUN_82a8cfd4();
+  local_40 = 0;
+  local_260 = 0;
+  local_25c = 0;
+  in_stack_0000001c = param_2;
+  in_stack_0000002c = param_4;
+  in_stack_00000034 = param_5;
+  lVar1 = XLookupSchemaIndexFromOrdinal(0xb,&local_258);
+  if ((((-1 < lVar1) && (lVar1 = XOnlinepGetContextSize(local_258,0,0,0,&local_25c,0,0), -1 < lVar1)
+       ) && (lVar1 = XamAlloc(0,local_25c,&local_260), -1 < lVar1)) &&
+     (lVar1 = XOnlineSetupUserBuffer(0xb,local_258,0,0,local_260,local_25c,0,0), -1 < lVar1)) {
+    CArgumentList__AddArgument(auStack_240,&stack0x00000014);
+    CArgumentList__AddArgument(auStack_240,&stack0x0000001c);
+    CArgumentList__AddArgument(auStack_240,param_3);
+    CArgumentList__AddArgument(auStack_240,&stack0x0000002c);
+    CArgumentList__AddArgument(auStack_240,&stack0x00000034);
+    CArgumentList__AddArgument(auStack_240,param_6);
+    CArgumentList__AddArgument(auStack_240,param_7);
+    lVar1 = XMsgInProcessCall(0xfc,0x58019,local_254,auStack_240);
+    if (-1 < lVar1) {
+      XamFree(local_260);
+      return 0;
+    }
+  }
+  if (local_260 != 0) {
+    XamFree();
+  }
+  SetLastError((DWORD)lVar1);
+  return 0x65b;
 }
 
 
@@ -182,21 +290,83 @@ undefined8 XPresenceInitialize(undefined4 param_1)
 
 // 082A01598  XPresenceSubscribe  (<external>/xenon/xdknov12/core/private/flash/xam/online/codegen/xliveimp.cpp:631)
 
-void XPresenceSubscribe(void)
+undefined8 XPresenceSubscribe(undefined8 param_1,undefined4 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  longlong lVar1;
+  undefined4 in_stack_00000014;
+  undefined4 in_stack_0000001c;
+  int local_250;
+  undefined4 local_24c;
+  undefined4 local_248;
+  undefined4 local_244;
+  undefined1 auStack_230 [512];
+  undefined4 local_30;
+  
+  in_stack_00000014 = FUN_82a8cfdc();
+  local_30 = 0;
+  local_250 = 0;
+  local_24c = 0;
+  in_stack_0000001c = param_2;
+  lVar1 = XLookupSchemaIndexFromOrdinal(0xd,&local_248);
+  if ((((-1 < lVar1) && (lVar1 = XOnlinepGetContextSize(local_248,0,0,0,&local_24c,0,0), -1 < lVar1)
+       ) && (lVar1 = XamAlloc(0,local_24c,&local_250), -1 < lVar1)) &&
+     (lVar1 = XOnlineSetupUserBuffer(0xd,local_248,0,0,local_250,local_24c,0,0), -1 < lVar1)) {
+    CArgumentList__AddArgument(auStack_230,&stack0x00000014);
+    CArgumentList__AddArgument(auStack_230,&stack0x0000001c);
+    CArgumentList__AddArgument(auStack_230,param_3);
+    lVar1 = XMsgInProcessCall(0xfc,0x5801e,local_244,auStack_230);
+    if (-1 < lVar1) {
+      XamFree(local_250);
+      return 0;
+    }
+  }
+  if (local_250 != 0) {
+    XamFree();
+  }
+  SetLastError((DWORD)lVar1);
+  return 0x65b;
 }
 
 
 // 082A016D8  XPresenceUnsubscribe  (<external>/xenon/xdknov12/core/private/flash/xam/online/codegen/xliveimp.cpp:704)
 
-void XPresenceUnsubscribe(void)
+undefined8 XPresenceUnsubscribe(undefined8 param_1,undefined4 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  longlong lVar1;
+  undefined4 in_stack_00000014;
+  undefined4 in_stack_0000001c;
+  int local_250;
+  undefined4 local_24c;
+  undefined4 local_248;
+  undefined4 local_244;
+  undefined1 auStack_230 [512];
+  undefined4 local_30;
+  
+  in_stack_00000014 = FUN_82a8cfdc();
+  local_30 = 0;
+  local_250 = 0;
+  local_24c = 0;
+  in_stack_0000001c = param_2;
+  lVar1 = XLookupSchemaIndexFromOrdinal(0xe,&local_248);
+  if ((((-1 < lVar1) && (lVar1 = XOnlinepGetContextSize(local_248,0,0,0,&local_24c,0,0), -1 < lVar1)
+       ) && (lVar1 = XamAlloc(0,local_24c,&local_250), -1 < lVar1)) &&
+     (lVar1 = XOnlineSetupUserBuffer(0xe,local_248,0,0,local_250,local_24c,0,0), -1 < lVar1)) {
+    CArgumentList__AddArgument(auStack_230,&stack0x00000014);
+    CArgumentList__AddArgument(auStack_230,&stack0x0000001c);
+    CArgumentList__AddArgument(auStack_230,param_3);
+    lVar1 = XMsgInProcessCall(0xfc,0x58044,local_244,auStack_230);
+    if (-1 < lVar1) {
+      XamFree(local_250);
+      return 0;
+    }
+  }
+  if (local_250 != 0) {
+    XamFree();
+  }
+  SetLastError((DWORD)lVar1);
+  return 0x65b;
 }
 
 
@@ -296,11 +466,82 @@ ulonglong XStorageDownloadToMemory
 
 // 082A01AF8  XStringVerify  (<external>/xenon/xdknov12/core/private/flash/xam/online/codegen/xliveimp.cpp:1399)
 
-void XStringVerify(void)
+ulonglong XStringVerify(undefined8 param_1,longlong param_2,undefined4 param_3,undefined8 param_4,
+                       undefined8 param_5,undefined8 param_6,ulonglong param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  int iVar1;
+  char *pcVar3;
+  longlong lVar2;
+  undefined4 in_stack_00000014;
+  undefined4 in_stack_00000024;
+  uint local_2a0;
+  short local_29c [2];
+  undefined4 local_298;
+  undefined2 local_294 [2];
+  int local_290;
+  undefined4 local_28c;
+  uint local_288;
+  undefined4 local_284;
+  undefined4 local_280 [4];
+  longlong local_270 [6];
+  undefined1 auStack_240 [512];
+  undefined4 local_40;
+  
+  in_stack_00000014 = FUN_82a8cfd0();
+  local_40 = 0;
+  local_290 = 0;
+  local_298 = 0;
+  in_stack_00000024 = param_3;
+  iVar1 = XLookupSchemaIndexFromOrdinal(0x801,&local_2a0);
+  if (((-1 < iVar1) && (iVar1 = XOnlinepGetContextSize(local_2a0,0,0,0,&local_298,0,0), -1 < iVar1))
+     && (iVar1 = XamAlloc(0,local_298,&local_290), -1 < iVar1)) {
+    local_280[0] = XNetLogonGetTitleID(2);
+    lVar2 = param_2;
+    do {
+      pcVar3 = (char *)lVar2;
+      lVar2 = lVar2 + 1;
+    } while (*pcVar3 != '\0');
+    local_29c[0] = ((short)lVar2 - (short)param_2) + -1;
+    local_294[0] = (undefined2)in_stack_00000024;
+    iVar1 = XOnlineSetupUserBuffer(0x801,local_2a0,0,0,local_290,local_298,param_6,param_5);
+    if (-1 < iVar1) {
+      CArgumentList__AddArgument(auStack_240,&stack0x00000014);
+      CArgumentList__AddArgument(auStack_240,param_2);
+      CArgumentList__AddArgument(auStack_240,&stack0x00000024);
+      CArgumentList__AddArgument(auStack_240,param_4);
+      CArgumentList__AddArgument(auStack_240,local_280);
+      CArgumentList__AddArgument(auStack_240,local_29c);
+      CArgumentList__AddArgument(auStack_240,local_294);
+      iVar1 = XOnlineMarshalArguments(0,0,local_2a0,0,0,auStack_240,local_284,&local_28c);
+      if (-1 < iVar1) {
+        *(undefined4 *)(local_288 + 0x1c) = local_28c;
+        local_270[1] = 0;
+        local_270[2] = 0;
+        local_270[3] = 0;
+        local_270[4] = 0;
+        local_270[0] = (ulonglong)local_288 << 0x20;
+        iVar1 = XMsgStartIORequest(0xfc,local_2a0 & 0xffff | 0x50000,param_7,local_270,0x28);
+        if (-1 < iVar1) {
+          if ((param_7 & 0xffffffff) != 0) {
+            return 0x3e5;
+          }
+          lVar2 = RtlGetLastError();
+          return -(ulonglong)(lVar2 != 0) & 0x65b;
+        }
+      }
+    }
+  }
+  if ((param_7 & 0xffffffff) == 0) {
+    RtlSetLastError();
+  }
+  else {
+    *(int *)((int)param_7 + 0x18) = iVar1;
+  }
+  if (local_290 != 0) {
+    XamFree();
+  }
+  return 0x65b;
 }
 
 
@@ -385,10 +626,73 @@ ulonglong XUserFindUsers(undefined8 param_1,int param_2,undefined8 param_3,undef
 
 // 082A01F80  _XAccountGetUserInfo  (<external>/xenon/xdknov12/core/private/flash/xam/online/codegen/xliveimp.cpp:1765)
 
-void _XAccountGetUserInfo(void)
+ulonglong _XAccountGetUserInfo
+                    (undefined8 param_1,undefined8 param_2,undefined8 param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  int iVar2;
+  longlong lVar1;
+  undefined4 in_stack_00000014;
+  uint local_2b0;
+  int local_2ac;
+  undefined4 local_2a8;
+  undefined4 local_2a4;
+  uint local_2a0;
+  undefined4 local_29c;
+  undefined4 local_298;
+  undefined1 auStack_290 [8];
+  undefined1 auStack_288 [8];
+  undefined1 auStack_280 [16];
+  longlong local_270 [6];
+  undefined1 auStack_240 [512];
+  undefined4 local_40;
+  
+  in_stack_00000014 = FUN_82a8cfd4();
+  local_40 = 0;
+  local_2ac = 0;
+  local_2a8 = 0;
+  iVar2 = XLookupSchemaIndexFromOrdinal(0x604,&local_2b0);
+  if (((-1 < iVar2) && (iVar2 = XOnlinepGetContextSize(local_2b0,0,0,0,&local_2a8,0,0), -1 < iVar2))
+     && (iVar2 = XamAlloc(0,local_2a8,&local_2ac), -1 < iVar2)) {
+    local_29c = XNetLogonGetTitleID(5);
+    iVar2 = XamUserGetXUID(in_stack_00000014,2,auStack_290);
+    if (((-1 < iVar2) && (iVar2 = XNetLogonGetMachineID(auStack_288), -1 < iVar2)) &&
+       ((iVar2 = _XAccountGetUserInfoCheck(), -1 < iVar2 &&
+        (iVar2 = XOnlineSetupUserBuffer(0x604,local_2b0,0,0,local_2ac,local_2a8,param_3,param_2),
+        -1 < iVar2)))) {
+      CArgumentList__AddArgument(auStack_240,&stack0x00000014);
+      CArgumentList__AddArgument(auStack_240,auStack_290);
+      CArgumentList__AddArgument(auStack_240,auStack_288);
+      CArgumentList__AddArgument(auStack_240,&local_29c);
+      CArgumentList__AddArgument(auStack_240,auStack_280);
+      iVar2 = XOnlineMarshalArguments(0,0,local_2b0,0,0,auStack_240,local_298,&local_2a4);
+      if (-1 < iVar2) {
+        *(undefined4 *)(local_2a0 + 0x1c) = local_2a4;
+        local_270[1] = 0;
+        local_270[2] = 0;
+        local_270[3] = 0;
+        local_270[4] = 0;
+        local_270[0] = (ulonglong)local_2a0 << 0x20;
+        iVar2 = XMsgStartIORequest(0xfc,local_2b0 & 0xffff | 0x50000,param_4,local_270,0x28);
+        if (-1 < iVar2) {
+          if ((param_4 & 0xffffffff) != 0) {
+            return 0x3e5;
+          }
+          lVar1 = RtlGetLastError();
+          return -(ulonglong)(lVar1 != 0) & 0x65b;
+        }
+      }
+    }
+  }
+  if ((param_4 & 0xffffffff) == 0) {
+    RtlSetLastError();
+  }
+  else {
+    *(int *)((int)param_4 + 0x18) = iVar2;
+  }
+  if (local_2ac != 0) {
+    XamFree();
+  }
+  return 0x65b;
 }
 

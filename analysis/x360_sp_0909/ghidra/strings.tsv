@@ -264,6 +264,7 @@ va	type	value
 082003500	string	unknown movement type '%s' in file [%s]. 
 082003534	string	can't find weapon rattle type name '%s' in file [%s]. 
 08200356C	string	can't find cloth type name '%s' in file [%s]. 
+08200359C	string	*src == '\\0'
 0820035AC	string	%s  (destsize) = %i
 0820035C0	string	(destsize >= 1)
 0820035E0	string	e:\\jenkins\\workspace\\iw6_validate_code\\iw6\\code_source\\src\\universal/q_shared.h
@@ -1732,6 +1733,7 @@ va	type	value
 0820119CC	string	too many nested functions
 0820119E8	string	=(load)
 0820119F0	string	tostring did not return a string to print
+082011A30	string	, R(%d)
 082011A38	string	debug_inspect
 082011A48	string	bytecode
 082011A54	string	disassembly
@@ -5175,7 +5177,7 @@ va	type	value
 082030034	string	PLATFORM_HOLD_BREATH
 08203004C	string	+holdbreath
 082030058	string	PLATFORM_HYBRID_TOGGLE
-082030070	string	+melee
+082030071	string	melee
 082030078	string	PLATFORM_THERMAL_TOGGLE
 082030090	string	cgameGlob->invalidCmdHintType == INVALID_CMD_NONE
 0820300C4	string	blinkInterval > 0
@@ -6842,6 +6844,7 @@ va	type	value
 08203FB30	string	(Obituary) 
 08203FB3C	string	I_strlen( colorCoded ) > 0
 08203FB5C	string	I_strlen( query ) > 0
+08203FB74	string	^2%s 
 08203FB7C	string	dvar->description
 08203FB90	string	  default
 08203FB9C	string	  latched value
@@ -6960,6 +6963,7 @@ va	type	value
 082040C08	string	Discarding input from controller %i since the mapped client (%i) isn't active 
 082040C58	string	savegame_error_mp
 082040C6C	string	menu_resetstats_warning
+082040C84	string	devgui 
 082040C8C	string	devgui
 082040C94	string	physicalAxis >= 0 && physicalAxis < GPAD_PHYSAXIS_COUNT
 082040CCD	string	CL_GamepadEvent: bad axis %i
@@ -7475,6 +7479,7 @@ va	type	value
 0820443CC	string	%d:(%d) %s 
 0820443D8	string	%d Bones in %d allocations 
 0820443F4	string	CL_DObjDumpBoneInfo
+082044408	string	%d,%s,%d 
 082044414	string	index,name,bone count 
 082044430	string	Dumping Skel Memory Data for %d allocations. Max total bone count %d 
 082044478	string	ERROR: TOO MANY ANIMATED BONES - check if the total game bone count can be reduced. See console log for info. 
@@ -8767,7 +8772,6 @@ va	type	value
 082052060	string	levelLoad->numZones doesn't index ARRAY_COUNT( levelLoad->info )  %i not in [0, %i)
 0820520B4	string	common_survival
 0820520C4	string	common_specialops
-0820520D8	string	ffotd
 0820520E0	string	LiveStorage_DoWeHaveFFotD()
 0820520FC	string	!coOpEnabled || LiveStorage_DoWeHaveFFotD()
 08205212C	string	g_zones[g_zoneHandles[zoneIter]].loadComplete
@@ -10577,6 +10581,7 @@ va	type	value
 0820653A0	string	path->lookaheadNextNode < path->wPathLen
 0820653CC	string	path->lookaheadNextNode >= 0
 0820653EC	string	path->wPathLen > 0
+082065400	string	prevDir
 082065408	string	vGoalPos
 082065414	string	pGoalEnt
 082065420	string	vBadPos
@@ -12785,6 +12790,7 @@ va	type	value
 08207D4E0	string	Javelin: *** Exceeded climb angle *** 
 08207D508	string	dot:%.2f frac:%.2f =%.0f/%.0f 
 08207D528	string	dot:%.2f (%.0f > %.0f) 
+08207D540	string	dot:%.2f 
 08207D54F	string	aent->missile.nonGrenade.stage == MISSILESTAGE_DESCENT
 08207D588	string	targetPos
 08207D594	string	Jav:%s h:%.0f/%.0f dist 2d:%.0f 3d:%.0f 
@@ -14333,6 +14339,8 @@ va	type	value
 08208FB20	string	entry >> 3 doesn't index pathData.visBytes  %i not in [0, %i)
 08208FB60	string	nodeIndex1 doesn't index g_path.actualNodeCount  %i not in [0, %i)
 08208FBA8	string	nodeIndex0 doesn't index g_path.actualNodeCount  %i not in [0, %i)
+08208FBEC	string	node1
+08208FBF4	string	node0
 08208FC00	string	overlapIndex doesn't index MAX_OVERLAP_NODES  %i not in [0, %i)
 08208FC40	string	ownerIndex doesn't index MAX_PATH_NODE_OWNERS  %i not in [0, %i)
 08208FC84	string	!node->dynamic.pOwner.isDefined()
@@ -14622,6 +14630,7 @@ va	type	value
 0820927BC	string	blackops2prestige
 0820927D0	string	mw3prestige
 0820927DC	string	playedblackops2
+0820927EC	string	playedmw3
 0820927F8	string	pastTitleData
 082092808	string	cardNameplate
 082092818	string	unlockedReticles
@@ -15875,6 +15884,8 @@ va	type	value
 08209B8F8	string	contactArray
 08209B910	string	g->body || dGeomIsSpace( g )
 08209B930	string	geomClass not in [dFirstUserClass, dLastUserClass]  %i not in [%i, %i]
+08209B978	string	!newBody
+08209B984	string	newBody
 08209B98C	string	sizeof( this->user_data ) >= size  %i, %i
 08209B9B8	string	class_num not in [dFirstUserClass, dLastUserClass]  %i not in [%i, %i]
 08209BA10	string	sizeof( ( reinterpret_cast< dxUserGeom * >( 0 ) )->user_data ) >= c->bytes  %i, %i
@@ -15916,6 +15927,13 @@ va	type	value
 08209BF98	string	g1 && g2 && callback
 08209BFD8	string	E:\\Jenkins\\workspace\\iw6_validate_code\\iw6\\code_source\\src\\physics\\ode\\src\\collision_std.cpp
 08209C038	string	lx >= 0 && ly >= 0 && lz >= 0
+08209C064	string	%s  (lz) = %g
+08209C074	string	(lz > 0)
+08209C080	string	%s  (ly) = %g
+08209C090	string	(ly > 0)
+08209C09C	string	%s  (lx) = %g
+08209C0AC	string	(lx > 0)
+08209C0B8	string	newBox
 08209C0C0	string	lx > 0 && ly > 0 && lz > 0
 08209C0DC	string	g->type == dBoxClass
 08209C0F4	string	maxc > 0
@@ -16111,12 +16129,17 @@ va	type	value
 08209E440	string	!IS_NAN((R + 8)[0]) && !IS_NAN((R + 8)[1]) && !IS_NAN((R + 8)[2])
 08209E488	string	!IS_NAN((R + 4)[0]) && !IS_NAN((R + 4)[1]) && !IS_NAN((R + 4)[2])
 08209E4CC	string	!IS_NAN((R)[0]) && !IS_NAN((R)[1]) && !IS_NAN((R)[2])
+08209E504	string	b && R
 08209E510	string	!IS_NAN((quat)[0]) && !IS_NAN((quat)[1]) && !IS_NAN((quat)[2]) && !IS_NAN((quat)[3])
 08209E568	string	!IS_NAN(pz)
 08209E574	string	!IS_NAN(py)
 08209E580	string	!IS_NAN(px)
 08209E590	string	E:\\Jenkins\\workspace\\iw6_validate_code\\iw6\\code_source\\src\\physics\\ode\\src\\odemath.cpp
 08209E5EC	string	ODE: vector has zero size
+08209E608	string	!IS_NAN(k)
+08209E614	string	%s  (n[2]) = %g
+08209E624	string	(a > 0)
+08209E62C	string	n && p && q
 08209E638	string	E:\\Jenkins\\workspace\\iw6_validate_code\\iw6\\code_source\\src\\physics\\ode\\src\\quickstep.cpp
 08209E69C	string	Orientation
 08209E6B0	string	Hinge
@@ -16376,6 +16399,7 @@ va	type	value
 0820A0EE0	string	Cmd_AddServerCommand: %s already defined 
 0820A0F0C	string	cmd == allocedCmd
 0820A0F20	string	cmdName
+0820A0F28	string	^3%s 
 0820A0F30	string	bufLength >= 2
 0820A0F40	string	start >= 0
 0820A0F4C	string	letter != '\\0'
@@ -16433,6 +16457,7 @@ va	type	value
 0820A1848	string	E:\\Jenkins\\workspace\\iw6_validate_code\\iw6\\code_source\\src\\qcommon\\com_ffotd.cpp
 0820A18A0	string	!TaskManager_TaskIsInProgress( &storageTasks, TASK_GETTINGFFOTD )
 0820A18E4	string	Unable to retrieve FFotD: %d 
+0820A1904	string	No FFotD 
 0820A1910	string	Fetched FFotD 
 0820A1920	string	Insufficient space for FFotD 
 0820A1940	string	FFotD segment was %i bytes of %i bytes 
@@ -16750,6 +16775,7 @@ va	type	value
 0820A4768	string	status,code,plat,exe,stamp
 0820A4788	string	Success
 0820A4790	string	Failure
+0820A47A4	string	%s,%d,
 0820A47B0	string	whitelistlog_failure.csv
 0820A47CC	string	whitelistlog_success.csv
 0820A47E8	string	Couldn't acquire lobby service for whitelist logging 
@@ -16924,6 +16950,7 @@ va	type	value
 0820A5DF0	string	Com_SyncThreads
 0820A5E00	string	begin <= end
 0820A5E10	string	 [log blk T%.2f (C%.2f) ms] 
+0820A5E30	string	[%10i] 
 0820A5E38	string	!Con_IsNotifyChannel( channel )
 0820A5E58	string	0123456789ABCDEF
 0820A5E6C	string	^1Error: 
@@ -17199,6 +17226,8 @@ va	type	value
 0820A7F8C	string	virtual memory leak of %d bytes
 0820A7FAC	string	Comparing two equal pointers
 0820A7FCC	string	%*s%-*s %*s%*.1f 
+0820A7FE0	string	%-*s %*s%*.1f%*s%*.1f 
+0820A7FF8	string	%*s %*s%*.6s 
 0820A8008	string	------------------------------
 0820A8028	string	name[0]
 0820A8030	string	g_mem_track_count < MAX_MEM_TRACK
@@ -18573,7 +18602,6 @@ va	type	value
 0820B3EB4	string	clearanim
 0820B3EC0	string	animrelative
 0820B3ED0	string	animscriptedthirdperson
-0820B3EE8	string	isbadguy
 0820B3EF4	string	getdroptofloorposition
 0820B3F0C	string	freeentitysentient
 0820B3F20	string	makeentitysentient
@@ -55872,6 +55900,7 @@ va	type	value
 082175F48	string	servertimeavg %0.2f, serverttimemax %0.2f, servertimeexceededcount %d, servertimeexceededavg %0.2f, servertimethreshold %0.1f, matchframecount %u
 082175FDC	string	scr_usage
 082175FE8	string	Scr_ScriptProfilePrintUsageReport: Script Usage Summary only available when hosting a game.  
+082176048	string	{%d} %s:  
 082176058	string	   (%d)  Avg:%1.3f  (Scr:%1.3f Blt-in:%1.3f)  Max:%1.3f  TimeAtSpike:%1.3f  SpikeOps:%*d  Calls:%d  '%s' 
 0821760C4	string	      [%d]  Avg:%1.3f  Max:%1.3f  Calls:%d  '%s' 
 0821760F8	string	 Avg:%1.3f (Script:%1.3f Built-In:%1.3f)  OpCountMax:%d [%1.1f%%] 
@@ -55983,6 +56012,8 @@ va	type	value
 082176EC8	string	( toStartPos - toBuf ) <= UINT_MAX
 082176EEC	string	( toEndPos - toBuf ) <= UINT_MAX
 082176F10	string	newSourcePos >= 0
+082176F24	string	%s   
+082176F2C	string	toBuf
 082176F34	string	toInfo >= scrParserPub.sourceBufferLookup
 082176F60	string	!(startToBufferCodeOffset & 31)
 082176F80	string	!(startBufferCodeOffset & 31)
@@ -56630,6 +56661,7 @@ va	type	value
 08218047C	string	alias0
 082180488	string	(i >= ((0 + 14) + 32) && i < ((0 + 14) + 32) + (SND_TRACK_COUNT + 8))
 0821804D0	string	SDI_CreateVoiceEngine : hr = %08x error = %d (%08x) 
+082180508	string	%s  (hr) = %i
 082180518	string	(((HRESULT)(hr) >= 0))
 082180530	string	maxLocalTalkers + maxRemoteTalkers <= 8
 082180558	string	Increasing the number of talkers requires more XAudio2 memory
@@ -57781,6 +57813,7 @@ va	type	value
 0821897F4	string	survival_solo_level
 082189808	string	lb_type
 082189810	string	LB_%s_TEAM
+08218981C	string	LB_%s
 082189824	string	ui_selectedFeederMapDirty
 082189840	string	UI_GetFeederIndexForMapLoadName_SO_Survival( ui_selectedFeederMap->current.string ) == feederIndex  %i, %i
 0821898B0	string	UI_GetFeederIndexForMapLoadName_SO_Mission( ui_selectedFeederMap->current.string ) == feederIndex  %i, %i
@@ -59297,6 +59330,7 @@ va	type	value
 082197294	string	z >= 0.0f && z <= max
 0821972AC	string	y >= 0.0f && y <= max
 0821972C4	string	x >= 0.0f && x <= max
+0821972DC	string	max > 0.0f
 0821972E8	string	w >= min && w <= max
 082197300	string	((flags & (1 << 8)) || CanKeepStringPointer( value ))
 082197338	string	Dvar_RegisterString null value for '%s' 
@@ -62749,9 +62783,6 @@ va	type	value
 0821B9284	string	weapon.scopeVariation < MAX_SCOPE_VARIATIONS
 0821B92B4	string	weapon.weaponVariation < NUM_WEAP_ALTMODELS
 0821B92E0	string	attachment4 == NULL
-0821B92F4	string	+camo
-0821B92FC	string	_camo
-0821B9304	string	+scope
 0821B930C	string	_scope
 0821B9318	string	Weapon %s shares ammo with weapon %s - both are using ammo type '%s' 
 0821B9361	string	Shared ammo cap mismatch for "%s" shared ammo cap: '%s" set it to %i, but "%s" already set it to %i. 
@@ -71580,6 +71611,10 @@ va	type	value
 08224EA0C	string	No such file or directory
 08224EA28	string	Operation not permitted
 08224EA40	string	No error
+08224F3F8	string	1#QNAN
+08224F400	string	1#INF
+08224F408	string	1#IND
+08224F410	string	1#SNAN
 08224F418	string	bdConnection/connectionstore
 08224F438	string	E:\\Jenkins\\workspace\\iw6_validate_code\\iw6\\code_source\\DemonWare\\bdConnection\\bdConnectionStore.cpp
 08224F49C	string	bdConnectionStore::flush
@@ -71740,6 +71775,7 @@ va	type	value
 082252D64	string	bdHashTiger192::bdHashTiger192
 082252D84	string	Unable to register hash.
 082252DD8	string	rsa_import %s
+082252DE8	string	rsakey
 082252DF0	string	E:\\Jenkins\\workspace\\iw6_validate_code\\iw6\\code_source\\DemonWare\\bdCore\\bdCrypto\\bdRSAKey.cpp
 082252E50	string	bdRSAKey::importKey
 082252E64	string	Importing into initialized public key.
@@ -71810,8 +71846,6 @@ va	type	value
 082255904	string	Invalid error code.
 08225E30C	string	rijndael
 082262C00	string	0123456789
-082398AE7	string	pHoED
-082677FB7	string	pHAPt
 082BFD510	string	<unknown>
 082BFF6E0	string	LEVEL_1
 082BFF703	string	xLEVEL_1A
@@ -71849,6 +71883,7 @@ va	type	value
 082C029D4	string	streamConstant
 082C02C2B	string	uc:\\Program Files\\Microsoft Xbox 360 SDK\\Source\\Samples\\Graphics\\GPUMemoryMove\\Release_LTCG\\VS_MemoryMove_DummyPS.updb
 082C054E8	string	XXXX chunk not known
+082C05518	string	SND-db
 082C0D77A	string	/xbos/AssetConsume.ashx
 082C0D792	string	/msgserver/vetstring2.ashx
 082C0D7AD	string	/xstats/xstatestimaterankforratings.ashx

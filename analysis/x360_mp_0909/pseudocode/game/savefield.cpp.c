@@ -2,21 +2,84 @@
 
 // 08272CD68  WriteCStyleString  (game/savefield.cpp:69)
 
-void WriteCStyleString(void)
+void WriteCStyleString(undefined8 param_1,undefined8 param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  char cVar1;
+  char *pcVar2;
+  undefined8 uVar3;
+  undefined2 *puVar4;
+  char *pcVar5;
+  int iVar6;
+  undefined1 local_40 [2];
+  undefined2 local_3e [31];
+  
+  pcVar2 = (char *)FUN_82c7e524();
+  if ((param_3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff820d4948,0x4a,0,0xffffffff82000c0c,0xffffffff820011a8);
+  }
+  if (pcVar2 == (char *)0x0) {
+    MyAssertHandler(0xffffffff820d4948,0x4b,0,0xffffffff82000c0c,0xffffffff820d4aa0);
+  }
+  iVar6 = (int)param_2;
+  pcVar5 = pcVar2;
+  if (0x10000 < iVar6) {
+    MyAssertHandler(0xffffffff820d4948,0x4c,0,0xffffffff820d4998,0xffffffff820d49ac,param_2);
+  }
+  do {
+    cVar1 = *pcVar5;
+    pcVar5 = pcVar5 + 1;
+  } while (cVar1 != '\0');
+  pcVar5 = pcVar5 + (-1 - (int)pcVar2);
+  if (iVar6 <= (int)pcVar5) {
+    MyAssertHandler(0xffffffff820d4948,0x4e,0,0xffffffff820d4a88,pcVar5,param_2);
+  }
+  if (iVar6 < 0x101) {
+    puVar4 = (undefined2 *)local_40;
+    local_40[0] = SUB41(pcVar5,0);
+    uVar3 = 1;
+  }
+  else {
+    puVar4 = local_3e;
+    local_3e[0] = SUB42(pcVar5,0);
+    uVar3 = 2;
+  }
+  MemFile_WriteData(param_3,uVar3,puVar4);
+  MemFile_WriteData(param_3,pcVar5,pcVar2);
+  return;
 }
 
 
 // 08272C530  ReadCStyleString  (game/savefield.cpp:99)
 
-void ReadCStyleString(void)
+void ReadCStyleString(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  int iVar2;
+  uint uVar3;
+  byte local_30 [2];
+  ushort local_2e [23];
+  
+  iVar1 = FUN_82c7e528();
+  iVar2 = (int)param_2;
+  if (0x10000 < iVar2) {
+    MyAssertHandler(0xffffffff820d4948,0x68,0,0xffffffff820d4998,0xffffffff820d49ac,param_2);
+  }
+  if (iVar2 < 0x101) {
+    MemFile_ReadData(param_3,1,local_30);
+    uVar3 = (uint)local_30[0];
+  }
+  else {
+    MemFile_ReadData(param_3,2,local_2e);
+    uVar3 = (uint)local_2e[0];
+  }
+  if (iVar2 <= (int)uVar3) {
+    Sys_Error(0xffffffff82075e8c);
+  }
+  MemFile_ReadData(param_3,uVar3,iVar1);
+  *(undefined1 *)(uVar3 + iVar1) = 0;
+  return;
 }
 
 
@@ -42,6 +105,191 @@ void Scr_FreeFields(uint *param_1,longlong param_2)
 }
 
 
+// 08272CE98  WriteField1  (game/savefield.cpp:157)
+
+void WriteField1(undefined8 param_1,longlong param_2)
+
+{
+  uint *puVar2;
+  short sVar5;
+  int iVar3;
+  ulonglong uVar1;
+  uint uVar4;
+  uint *puVar6;
+  longlong lVar7;
+  
+  puVar2 = (uint *)FUN_82c7e528();
+  param_2 = (ulonglong)*puVar2 + param_2;
+  puVar6 = (uint *)param_2;
+  switch(puVar2[1]) {
+  case 1:
+    if (*(short *)puVar6 != 0) {
+      *(short *)puVar6 = 1;
+      return;
+    }
+  case 0x10:
+switchD_8272ced0_caseD_10:
+    break;
+  case 2:
+    if (*puVar6 != 0) {
+      *puVar6 = 1;
+      return;
+    }
+    goto switchD_8272ced0_caseD_10;
+  case 3:
+    if (*puVar6 == 0) {
+      *puVar6 = 0;
+    }
+    else {
+      lVar7 = (longlong)((int)(*puVar6 + 0x7c5eac80) / 0x280) + 1;
+      uVar4 = (uint)lVar7;
+      if ((0x800 < (int)uVar4) || ((int)uVar4 < 0)) {
+        Com_Error(1,0xffffffff820d4be0,lVar7);
+      }
+      *puVar6 = uVar4;
+    }
+    break;
+  case 4:
+    iVar3 = EntHandle__isDefined(param_2);
+    if (iVar3 == 0) {
+      *puVar6 = 0;
+    }
+    else {
+      lVar7 = EntHandle__entnum(param_2);
+      uVar4 = (uint)(lVar7 + 1);
+      if ((0x800 < (int)uVar4) || ((int)uVar4 < 0)) {
+        Com_Error(1,0xffffffff820d4be0,lVar7 + 1);
+      }
+      *puVar6 = uVar4;
+    }
+    break;
+  case 5:
+    if (*puVar6 == 0) {
+      *puVar6 = 0;
+    }
+    else {
+      lVar7 = (longlong)((int)(*puVar6 - DAT_83a12678) / 0x3600) + 1;
+      uVar4 = (uint)lVar7;
+      if ((0xc < (int)uVar4) || ((int)uVar4 < 0)) {
+        Com_Error(1,0xffffffff820d4bb8,lVar7);
+      }
+      *puVar6 = uVar4;
+    }
+    break;
+  case 6:
+    if (*puVar6 == 0) {
+      *puVar6 = 0;
+    }
+    else {
+      lVar7 = (longlong)((int)(*puVar6 - DAT_83a126a0) / 0x3100) + 1;
+      uVar4 = (uint)lVar7;
+      if ((0x18 < (int)uVar4) || ((int)uVar4 < 0)) {
+        Com_Error(1,0xffffffff820d4af4,lVar7);
+      }
+      *puVar6 = uVar4;
+    }
+    break;
+  case 7:
+    if (*puVar6 == 0) {
+      *puVar6 = 0;
+    }
+    else {
+      lVar7 = (longlong)((int)(*puVar6 - DAT_83a14f70) / 0x65c) + 1;
+      uVar4 = (uint)lVar7;
+      if ((8 < (int)uVar4) || ((int)uVar4 < 0)) {
+        Com_Error(1,0xffffffff820d4b90,lVar7);
+      }
+      *puVar6 = uVar4;
+    }
+    break;
+  case 8:
+    if (*puVar6 == 0) {
+      *puVar6 = 0;
+    }
+    else {
+      uVar1 = (longlong)((int)(*puVar6 - DAT_83a12694) / 200) + 1;
+      if (0x20 < (uVar1 & 0xffffffff)) {
+        Com_Error(1,0xffffffff820d4b68,uVar1);
+      }
+      *puVar6 = (uint)uVar1;
+    }
+    break;
+  case 9:
+    sVar5 = Scr_ConvertThreadToSave(*(short *)puVar6);
+    *(short *)puVar6 = sVar5;
+    break;
+  case 10:
+    if (*puVar6 == 0) {
+      *puVar6 = 0;
+    }
+    else {
+      iVar3 = Phys_ObjGetWorld();
+      if (iVar3 != 4) {
+        MyAssertHandler(0xffffffff820d4948,0xf0,0,0xffffffff82000c0c,0xffffffff820d4b20);
+      }
+      iVar3 = Phys_ObjGetSaveIndex(*puVar6);
+      *puVar6 = iVar3 + 1;
+    }
+    break;
+  case 0xb:
+    if (*puVar6 == 0) {
+      *puVar6 = 0;
+    }
+    else {
+      lVar7 = (longlong)((int)(*puVar6 - DAT_83a12698) / 0x78) + 1;
+      uVar4 = (uint)lVar7;
+      if ((0x3c < (int)uVar4) || ((int)uVar4 < 0)) {
+        Com_Error(1,0xffffffff820d4ac8,lVar7);
+      }
+      *puVar6 = uVar4;
+    }
+    break;
+  case 0xc:
+    iVar3 = SentientHandle__isDefined(param_2);
+    if (iVar3 == 0) {
+      *puVar6 = 0;
+    }
+    else {
+      iVar3 = SentientHandle__sentient(param_2);
+      lVar7 = (longlong)((iVar3 - DAT_83a12698) / 0x78) + 1;
+      uVar4 = (uint)lVar7;
+      if ((0x3c < (int)uVar4) || ((int)uVar4 < 0)) {
+        Com_Error(1,0xffffffff820d4ac8,lVar7);
+      }
+      *puVar6 = uVar4;
+    }
+    break;
+  case 0xd:
+    uVar4 = Path_SaveIndex(*puVar6);
+    *puVar6 = uVar4;
+    break;
+  case 0xe:
+    if (*puVar6 == 0) {
+      *puVar6 = 0;
+    }
+    else {
+      uVar1 = XAnimGetAnims();
+      if ((uVar1 & 0xffffffff) == 0) {
+        MyAssertHandler(0xffffffff820d4948,0x140,0,0xffffffff82000c0c,0xffffffff82038140);
+      }
+      uVar4 = Scr_GetAnimsIndex(uVar1,1);
+      if (uVar4 == 0) {
+        MyAssertHandler(0xffffffff820d4948,0x142,0,0xffffffff82000c0c,0xffffffff82020ea8);
+      }
+      *puVar6 = uVar4;
+    }
+    break;
+  case 0xf:
+    *puVar6 = (uint)(*puVar6 != 0);
+    break;
+  default:
+    Com_Error(1,0xffffffff820d4aa4);
+    goto switchD_8272ced0_caseD_10;
+  }
+  return;
+}
+
+
 // 082CB2048  `dynamic_initializer_for_'COSINE_MELEE_ORIENT_ANGLE''  (bgame/bg_public.h:195)
 
 void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)
@@ -57,40 +305,364 @@ void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)
 
 // 08272D3D0  WriteField2  (game/savefield.cpp:357)
 
-void WriteField2(void)
+void WriteField2(undefined8 param_1,int param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  int *piVar3;
+  undefined8 uVar2;
+  undefined1 auStack_190 [112];
+  undefined1 auStack_120 [288];
+  
+  piVar3 = (int *)FUN_82c7e52c();
+  if ((param_3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff820d4948,0x168);
+  }
+  iVar1 = *piVar3;
+  switch(piVar3[1]) {
+  case 1:
+    uVar2 = MemFile_GetUsedSize(param_3);
+    ProfMem_Begin(0xffffffff8201111c,uVar2);
+    if (*(short *)(iVar1 + param_2) != 0) {
+      uVar2 = SL_ConvertToString();
+      MemFile_WriteCString(param_3,uVar2);
+      MemFile_GetUsedSize(param_3);
+      ProfMem_End();
+      return;
+    }
+    break;
+  case 2:
+    uVar2 = MemFile_GetUsedSize(param_3);
+    ProfMem_Begin(0xffffffff8201111c,uVar2);
+    if (*(int *)(iVar1 + param_2) != 0) {
+      uVar2 = XModelGetName();
+      MemFile_WriteCString(param_3,uVar2);
+      MemFile_GetUsedSize(param_3);
+      ProfMem_End();
+      return;
+    }
+    break;
+  default:
+    goto LAB_82c7e57c;
+  case 0xf:
+    if (*(void **)(iVar1 + param_2) == (void *)0x0) {
+      return;
+    }
+    memcpy(auStack_190,*(void **)(iVar1 + param_2),0x70);
+    uVar2 = MemFile_GetUsedSize(param_3);
+    ProfMem_Begin(0xffffffff820d3f7c,uVar2);
+    G_WriteStruct(0xffffffff820d48c4,*(undefined4 *)(iVar1 + param_2),auStack_190,0x70,param_3);
+    break;
+  case 0x10:
+    if ((*(uint *)(iVar1 + param_2) & 0xff) == 0) {
+      WriteCStyleString(0xffffffff82002ee0,0x100,param_3);
+      return;
+    }
+    uVar2 = BG_GetWeaponName(*(uint *)(iVar1 + param_2),auStack_120,0x100);
+    WriteCStyleString(uVar2,0x100,param_3);
+    return;
+  }
+  MemFile_GetUsedSize(param_3);
+  ProfMem_End();
+LAB_82c7e57c:
+  return;
 }
 
 
 // 08272C670  ReadField  (game/savefield.cpp:441)
 
-void ReadField(void)
+/* WARNING: Removing unreachable block (ram,0x8272c7b0) */
+
+undefined8 ReadField(undefined8 param_1,longlong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  uint *puVar3;
+  undefined8 uVar1;
+  uint uVar4;
+  short sVar5;
+  ulonglong uVar2;
+  uint *puVar6;
+  char in_RESERVE;
+  byte in_cr0;
+  byte local_140 [16];
+  char local_130 [304];
+  
+  puVar3 = (uint *)FUN_82c7e524();
+  if ((param_3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff820d4948,0x1be,0,0xffffffff82000c0c,0xffffffff820b7fc4);
+  }
+  param_2 = (ulonglong)*puVar3 + param_2;
+  puVar6 = (uint *)param_2;
+  switch(puVar3[1]) {
+  case 1:
+    if (*(short *)puVar6 == 0) {
+      return 0;
+    }
+    SaveMemory_GetMemoryFile(param_3);
+    uVar1 = MemFile_ReadCString();
+    sVar5 = SL_GetString(uVar1,0);
+    *(short *)puVar6 = sVar5;
+    return 0;
+  case 2:
+    if (*puVar6 == 0) {
+      return 0;
+    }
+    SaveMemory_GetMemoryFile(param_3);
+    MemFile_ReadCString();
+    uVar4 = SV_XModelGet();
+    *puVar6 = uVar4;
+    return 0;
+  case 3:
+    uVar4 = *puVar6;
+    if ((0x800 < (int)uVar4) || ((int)uVar4 < 0)) goto LAB_8272c840;
+    if (uVar4 != 0) {
+      *puVar6 = uVar4 * 0x280 + 0x83a15100;
+      return 0;
+    }
+    break;
+  case 4:
+    uVar4 = *puVar6;
+    if (((int)uVar4 < 0x801) && (-1 < (int)uVar4)) {
+      *puVar6 = 0;
+      if (uVar4 == 0) {
+        return 0;
+      }
+      EntHandle__setEnt(param_2,((ulonglong)uVar4 + ((ulonglong)uVar4 & 0x3fffffff) * 4 & 0x1ffffff)
+                                * 0x80 + -0x7c5eaf00);
+      return 0;
+    }
+LAB_8272c840:
+    uVar1 = va(0xffffffff820d4a5c);
+    return uVar1;
+  case 5:
+    uVar4 = *puVar6;
+    if ((0xc < (int)uVar4) || ((int)uVar4 < 0)) {
+      uVar1 = va(0xffffffff820d4a40);
+      return uVar1;
+    }
+    if (uVar4 != 0) {
+      *puVar6 = (uVar4 * 0x3600 + DAT_83a12678) - 0x3600;
+      return 0;
+    }
+    break;
+  case 6:
+    uVar4 = *puVar6;
+    if ((0x18 < (int)uVar4) || ((int)uVar4 < 0)) {
+      uVar1 = va(0xffffffff820d49f0);
+      return uVar1;
+    }
+    if (uVar4 != 0) {
+      *puVar6 = (uVar4 * 0x3100 + DAT_83a126a0) - 0x3100;
+      return 0;
+    }
+    break;
+  case 7:
+    uVar4 = *puVar6;
+    if ((8 < (int)uVar4) || ((int)uVar4 < 0)) {
+      uVar1 = va(0xffffffff820d4a24);
+      return uVar1;
+    }
+    if (uVar4 != 0) {
+      *puVar6 = (uVar4 * 0x65c + DAT_83a14f70) - 0x65c;
+      return 0;
+    }
+    break;
+  case 8:
+    uVar4 = *puVar6;
+    if (0x20 < uVar4) {
+      uVar1 = va(0xffffffff820d4a08);
+      return uVar1;
+    }
+    if (uVar4 != 0) {
+      *puVar6 = (uVar4 * 200 + DAT_83a12694) - 200;
+      return 0;
+    }
+    break;
+  case 9:
+    sVar5 = Scr_ConvertThreadFromLoad(*(short *)puVar6);
+    *(short *)puVar6 = sVar5;
+    return 0;
+  case 10:
+    if (*puVar6 != 0) {
+      uVar4 = Phys_ObjFromSaveIndex(4,(ulonglong)*puVar6 - 1);
+      *puVar6 = uVar4;
+      do {
+        if (in_RESERVE != '\0') {
+          DAT_8472a084 = storeWordConditionalIndexed
+                                   ((ulonglong)DAT_8472a084 + 1,0,0xffffffff8472a084);
+          in_cr0 = 2;
+        }
+      } while (!(bool)(in_cr0 >> 1 & 1));
+      return 0;
+    }
+    break;
+  case 0xb:
+    uVar4 = *puVar6;
+    if ((0x3c < (int)uVar4) || ((int)uVar4 < 0)) goto LAB_8272ca94;
+    if (uVar4 != 0) {
+      *puVar6 = (uVar4 * 0x78 + DAT_83a12698) - 0x78;
+      return 0;
+    }
+    break;
+  case 0xc:
+    uVar4 = *puVar6;
+    if (((int)uVar4 < 0x3d) && (-1 < (int)uVar4)) {
+      *puVar6 = 0;
+      if (uVar4 == 0) {
+        return 0;
+      }
+      SentientHandle__setSentient(param_2,(ulonglong)uVar4 * 0x78 + (ulonglong)DAT_83a12698 + -0x78)
+      ;
+      return 0;
+    }
+LAB_8272ca94:
+    uVar1 = va(0xffffffff820d49d4);
+    return uVar1;
+  case 0xd:
+    uVar4 = Path_LoadNode(*puVar6);
+    *puVar6 = uVar4;
+    return 0;
+  case 0xe:
+    if (*puVar6 != 0) {
+      uVar2 = Scr_GetAnims();
+      if ((uVar2 & 0xffffffff) == 0) {
+        MyAssertHandler(0xffffffff820d4948,0x26d,0,0xffffffff82000c0c,0xffffffff82038140);
+      }
+      uVar4 = Com_XAnimCreateSmallTree(uVar2);
+      *puVar6 = uVar4;
+      return 0;
+    }
+    break;
+  case 0xf:
+    if (*puVar6 == 0) {
+      return 0;
+    }
+    uVar1 = MT_Alloc(0x70,0x12);
+    *puVar6 = (uint)uVar1;
+    G_ReadStruct(0xffffffff820d48c4,uVar1,0x70,param_3);
+    return 0;
+  case 0x10:
+    uVar4 = 0;
+    uVar1 = SaveMemory_GetMemoryFile(param_3);
+    MemFile_ReadData(uVar1,1,local_140);
+    MemFile_ReadData(uVar1,local_140[0],local_130);
+    local_130[local_140[0]] = '\0';
+    if (local_130[0] != '\0') {
+      uVar4 = G_GetWeaponForName(local_130);
+    }
+    *puVar6 = uVar4;
+    return 0;
+  default:
+    MyAssertHandler(0xffffffff820d4948,0x290,0,0xffffffff820d49c0);
+    return 0;
+  }
+  *puVar6 = 0;
+  return 0;
+}
+
+
+// 08272CBE0  ClearField  (game/savefield.cpp:670)
+
+void ClearField(int *param_1,int param_2)
+
+{
+  switch(param_1[1]) {
+  case 1:
+  case 9:
+    *(undefined2 *)(*param_1 + param_2) = 0;
+    return;
+  case 2:
+  case 3:
+  case 4:
+  case 5:
+  case 6:
+  case 7:
+  case 8:
+  case 10:
+  case 0xb:
+  case 0xc:
+  case 0xd:
+  case 0xe:
+  case 0xf:
+  case 0x10:
+    *(undefined4 *)(*param_1 + param_2) = 0;
+    return;
+  default:
+    MyAssertHandler(0xffffffff820d4948,0x2c9,0,0xffffffff820d49c0);
+    return;
+  }
 }
 
 
 // 08272D5B8  G_WriteStruct  (game/savefield.cpp:725)
 
-void G_WriteStruct(void)
+void G_WriteStruct(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+                  ulonglong param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  int iVar1;
+  int iVar2;
+  int iVar4;
+  undefined8 uVar3;
+  
+  iVar4 = FUN_82c7e520();
+  if ((param_5 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff820d4948,0x2d8,0,0xffffffff82000c0c,0xffffffff820011a8);
+  }
+  iVar1 = *(int *)(iVar4 + 4);
+  iVar2 = iVar4;
+  while (iVar1 != 0) {
+    WriteField1(iVar2,param_3,param_2);
+    iVar1 = *(int *)(iVar2 + 0xc);
+    iVar2 = iVar2 + 8;
+  }
+  uVar3 = MemFile_GetUsedSize(param_5);
+  ProfMem_Begin(0xffffffff820d4c08,uVar3);
+  MemFile_WriteData(param_5,param_4,param_3);
+  MemFile_GetUsedSize(param_5);
+  ProfMem_End();
+  iVar1 = *(int *)(iVar4 + 4);
+  while (iVar1 != 0) {
+    WriteField2(iVar4,param_2,param_5);
+    iVar1 = *(int *)(iVar4 + 0xc);
+    iVar4 = iVar4 + 8;
+  }
+  return;
 }
 
 
 // 08272CC80  G_ReadStruct  (game/savefield.cpp:749)
 
-void G_ReadStruct(void)
+void G_ReadStruct(undefined8 param_1,undefined8 param_2,undefined8 param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  int iVar1;
+  int iVar3;
+  ulonglong uVar2;
+  int *piVar4;
+  
+  iVar3 = FUN_82c7e520();
+  if ((param_4 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff820d4948,0x2f1,0,0xffffffff82000c0c,0xffffffff820b7fc4);
+  }
+  SaveMemory_LoadRead(param_2,param_3,param_4);
+  piVar4 = (int *)(iVar3 + 4);
+  iVar1 = *piVar4;
+  while (iVar1 != 0) {
+    uVar2 = ReadField(iVar3,param_2,param_4);
+    if ((uVar2 & 0xffffffff) != 0) {
+      iVar1 = *piVar4;
+      while (iVar1 != 0) {
+        ClearField(iVar3,param_2);
+        iVar1 = *(int *)(iVar3 + 0xc);
+        iVar3 = iVar3 + 8;
+      }
+      Com_Error(1,0xffffffff820d4a78,uVar2);
+    }
+    piVar4 = (int *)(iVar3 + 0xc);
+    iVar1 = *(int *)(iVar3 + 0xc);
+    iVar3 = iVar3 + 8;
+  }
+  return;
 }
 

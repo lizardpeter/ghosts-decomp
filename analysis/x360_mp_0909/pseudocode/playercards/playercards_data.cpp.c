@@ -9,7 +9,6 @@ void PlayerCards_GetRowCount(undefined8 param_1)
   
   StringTable_GetAsset(param_1,local_10);
   if (local_10[0] == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8222e0d0,0x17,1,0xffffffff82000c0c,0xffffffff820130b4);
   }
   StringTable_GetRowCount(local_10[0]);
@@ -19,11 +18,35 @@ void PlayerCards_GetRowCount(undefined8 param_1)
 
 // 082A1B390  PlayerCards_GetTableStringByRef  (playercards/playercards_data.cpp:31)
 
-void PlayerCards_GetTableStringByRef(void)
+ulonglong PlayerCards_GetTableStringByRef
+                    (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  ulonglong uVar1;
+  int iVar2;
+  int local_60 [4];
+  undefined1 auStack_50 [80];
+  
+  uVar1 = FUN_82c7e520();
+  if ((uVar1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8222e0d0,0x24,0,0xffffffff82000c0c,0xffffffff8222e17c);
+  }
+  iVar2 = Com_sprintf(auStack_50,0x10,0xffffffff820048dc,param_2);
+  if (iVar2 < 0) {
+    Com_PrintWarning(1,0xffffffff8222e130,param_2);
+    uVar1 = 0xffffffff82002ee0;
+  }
+  else {
+    StringTable_GetAsset(uVar1,local_60);
+    if (local_60[0] == 0) {
+      MyAssertHandler(0xffffffff8222e0d0,0x2d,1,0xffffffff82000c0c,0xffffffff820130b4);
+    }
+    uVar1 = StringTable_Lookup(local_60[0],param_3,auStack_50,param_4);
+    if ((uVar1 & 0xffffffff) == 0) {
+      MyAssertHandler(0xffffffff8222e0d0,0x30,1,0xffffffff82000c0c,0xffffffff8201111c);
+    }
+  }
+  return uVar1;
 }
 
 
@@ -146,7 +169,6 @@ void PlayerCards_GetPatchCount(void)
   
   StringTable_GetAsset(0xffffffff8222e188,local_10);
   if (local_10[0] == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8222e0d0,0x17,1,0xffffffff82000c0c,0xffffffff820130b4);
   }
   StringTable_GetRowCount(local_10[0]);
@@ -186,7 +208,6 @@ void PlayerCards_GetBackgroundCount(void)
   
   StringTable_GetAsset(0xffffffff8222e19c,local_10);
   if (local_10[0] == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8222e0d0,0x17,1,0xffffffff82000c0c,0xffffffff820130b4);
   }
   StringTable_GetRowCount(local_10[0]);

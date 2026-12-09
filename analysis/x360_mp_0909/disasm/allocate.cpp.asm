@@ -83,6 +83,100 @@ LAB_82bb63b4:
 ; 082BB63D0  D3D::MarkBits  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/allocate.cpp:122)
   082BB63D0  7D8802A6             mfspr r12,LR
   082BB63D4  480C8155             bl 0x82c7e528
+  082BB63D8  9421FF80             stwu r1,-0x80(r1)
+  082BB63DC  7C7F1B78             or r31,r3,r3
+  082BB63E0  7C9E2378             or r30,r4,r4
+  082BB63E4  7CBD2B78             or r29,r5,r5
+  082BB63E8  7CDC3378             or r28,r6,r6
+  082BB63EC  7DAD6B78             or r13,r13,r13
+  082BB63F0  57A7D97E             rlwinm r7,r29,0x1b,0x5,0x1f
+  082BB63F4  57CBD97E             rlwinm r11,r30,0x1b,0x5,0x1f
+  082BB63F8  39470008             addi r10,r7,0x8
+  082BB63FC  392B0008             addi r9,r11,0x8
+  082BB6400  554A103A             rlwinm r10,r10,0x2,0x0,0x1d
+  082BB6404  5526103A             rlwinm r6,r9,0x2,0x0,0x1d
+  082BB6408  7D2AFA14             add r9,r10,r31
+  082BB640C  57C806FE             rlwinm r8,r30,0x0,0x1b,0x1f
+  082BB6410  57A506FE             rlwinm r5,r29,0x0,0x1b,0x1f
+  082BB6414  7D46FA14             add r10,r6,r31
+  082BB6418  2F1C0000             cmpwi cr6,r28,0x0
+  082BB641C  419A0080             beq cr6,0x82bb649c
+  082BB6420  7F0B3840             cmplw cr6,r11,r7
+  082BB6424  3960FFFF             li r11,-0x1
+  082BB6428  409A001C             bne cr6,0x82bb6444
+  082BB642C  7D672C30             srw r7,r11,r5
+  082BB6430  812A0000             lwz r9,0x0(r10)
+  082BB6434  7D6B4430             srw r11,r11,r8
+  082BB6438  7D6B3878             andc r11,r11,r7
+  082BB643C  7D6B4B78             or r11,r11,r9
+  082BB6440  480000D8             b 0x82bb6518
+LAB_82bb6444:
+  082BB6444  80EA0000             lwz r7,0x0(r10)
+  082BB6448  7D684430             srw r8,r11,r8
+  082BB644C  7D083B78             or r8,r8,r7
+  082BB6450  910A0000             stw r8,0x0(r10)
+  082BB6454  394A0004             addi r10,r10,0x4
+  082BB6458  7F0A4840             cmplw cr6,r10,r9
+  082BB645C  40980030             bge cr6,0x82bb648c
+  082BB6460  7D2A4850             subf r9,r10,r9
+  082BB6464  390AFFFC             subi r8,r10,0x4
+  082BB6468  3929FFFF             subi r9,r9,0x1
+  082BB646C  5529F0BE             rlwinm r9,r9,0x1e,0x2,0x1f
+  082BB6470  35290001             addic. r9,r9,0x1
+  082BB6474  41820010             beq 0x82bb6484
+  082BB6478  7D2903A6             mtspr CTR,r9
+LAB_82bb647c:
+  082BB647C  95680004             stwu r11,0x4(r8)
+  082BB6480  4200FFFC             bdnz 0x82bb647c
+LAB_82bb6484:
+  082BB6484  5529103A             rlwinm r9,r9,0x2,0x0,0x1d
+  082BB6488  7D495214             add r10,r9,r10
+LAB_82bb648c:
+  082BB648C  812A0000             lwz r9,0x0(r10)
+  082BB6490  7D6B2C30             srw r11,r11,r5
+  082BB6494  7D2B5B38             orc r11,r9,r11
+  082BB6498  48000080             b 0x82bb6518
+LAB_82bb649c:
+  082BB649C  7F0B3840             cmplw cr6,r11,r7
+  082BB64A0  3960FFFF             li r11,-0x1
+  082BB64A4  409A001C             bne cr6,0x82bb64c0
+  082BB64A8  7D672C30             srw r7,r11,r5
+  082BB64AC  812A0000             lwz r9,0x0(r10)
+  082BB64B0  7D6B4430             srw r11,r11,r8
+  082BB64B4  7D6B3878             andc r11,r11,r7
+  082BB64B8  7D2B5878             andc r11,r9,r11
+  082BB64BC  4800005C             b 0x82bb6518
+LAB_82bb64c0:
+  082BB64C0  80EA0000             lwz r7,0x0(r10)
+  082BB64C4  7D684430             srw r8,r11,r8
+  082BB64C8  7CE84078             andc r8,r7,r8
+  082BB64CC  910A0000             stw r8,0x0(r10)
+  082BB64D0  394A0004             addi r10,r10,0x4
+  082BB64D4  7F0A4840             cmplw cr6,r10,r9
+  082BB64D8  40980034             bge cr6,0x82bb650c
+  082BB64DC  7D2A4850             subf r9,r10,r9
+  082BB64E0  390AFFFC             subi r8,r10,0x4
+  082BB64E4  3929FFFF             subi r9,r9,0x1
+  082BB64E8  38E00000             li r7,0x0
+  082BB64EC  5529F0BE             rlwinm r9,r9,0x1e,0x2,0x1f
+  082BB64F0  35290001             addic. r9,r9,0x1
+  082BB64F4  41820010             beq 0x82bb6504
+  082BB64F8  7D2903A6             mtspr CTR,r9
+LAB_82bb64fc:
+  082BB64FC  94E80004             stwu r7,0x4(r8)
+  082BB6500  4200FFFC             bdnz 0x82bb64fc
+LAB_82bb6504:
+  082BB6504  5529103A             rlwinm r9,r9,0x2,0x0,0x1d
+  082BB6508  7D495214             add r10,r9,r10
+LAB_82bb650c:
+  082BB650C  812A0000             lwz r9,0x0(r10)
+  082BB6510  7D6B2C30             srw r11,r11,r5
+  082BB6514  7D6B4838             and r11,r11,r9
+LAB_82bb6518:
+  082BB6518  916A0000             stw r11,0x0(r10)
+  082BB651C  7DCE7378             or r14,r14,r14
+  082BB6520  38210080             addi r1,r1,0x80
+  082BB6524  480C8054             b 0x82c7e578
 
 ; 082BB6588  D3D::AllocateEdramMemory  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/allocate.cpp:230)
   082BB6588  7D8802A6             mfspr r12,LR
@@ -194,3 +288,24 @@ LAB_82bb6700:
 ; 082BB6528  D3D::FreeEdramMemory  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/allocate.cpp:358)
   082BB6528  7D8802A6             mfspr r12,LR
   082BB652C  480C8001             bl 0x82c7e52c
+  082BB6530  9421FF90             stwu r1,-0x70(r1)
+  082BB6534  7C7E1B78             or r30,r3,r3
+  082BB6538  7C9F2378             or r31,r4,r4
+  082BB653C  7DAD6B78             or r13,r13,r13
+  082BB6540  3D6084DA             lis r11,-0x7b26
+  082BB6544  806BA87C             lwz r3,-0x5784(r11)
+  082BB6548  7C7D1B78             or r29,r3,r3
+  082BB654C  48102FB1             bl 0x82cb94fc
+  082BB6550  817D001C             lwz r11,0x1c(r29)
+  082BB6554  7CBEFA14             add r5,r30,r31
+  082BB6558  7FA3EB78             or r3,r29,r29
+  082BB655C  7D7F5A14             add r11,r31,r11
+  082BB6560  38C00000             li r6,0x0
+  082BB6564  917D001C             stw r11,0x1c(r29)
+  082BB6568  7FC4F378             or r4,r30,r30
+  082BB656C  4BFFFE65             bl 0x82bb63d0
+  082BB6570  7FA3EB78             or r3,r29,r29
+  082BB6574  48102F79             bl 0x82cb94ec
+  082BB6578  7DCE7378             or r14,r14,r14
+  082BB657C  38210070             addi r1,r1,0x70
+  082BB6580  480C7FFC             b 0x82c7e57c

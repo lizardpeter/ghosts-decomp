@@ -3,6 +3,40 @@
 ; 082A9B8D0  _mtinitlocks  (<external>/bt/278379/core/public/xbox/xdk/df-src/crt/mlock.c:143)
   082A9B8D0  7D8802A6             mfspr r12,LR
   082A9B8D4  4BFF1705             bl 0x82a8cfd8
+  082A9B8D8  9421FF80             stwu r1,-0x80(r1)
+  082A9B8DC  3D4082C1             lis r10,-0x7d3f
+  082A9B8E0  3D608484             lis r11,-0x7b7c
+  082A9B8E4  3BCA4B18             addi r30,r10,0x4b18
+  082A9B8E8  3B8B5F70             addi r28,r11,0x5f70
+  082A9B8EC  7FDFF378             or r31,r30,r30
+  082A9B8F0  3BA00000             li r29,0x0
+LAB_82a9b8f4:
+  082A9B8F4  817F0004             lwz r11,0x4(r31)
+  082A9B8F8  2F0B0001             cmpwi cr6,r11,0x1
+  082A9B8FC  409A0020             bne cr6,0x82a9b91c
+  082A9B900  939F0000             stw r28,0x0(r31)
+  082A9B904  5783003E             rlwinm r3,r28,0x0,0x0,0x1f
+  082A9B908  38800FA0             li r4,0xfa0
+  082A9B90C  3B9C001C             addi r28,r28,0x1c
+  082A9B910  4BFFFF29             bl 0x82a9b838
+  082A9B914  2C030000             cmpwi r3,0x0
+  082A9B918  41820024             beq 0x82a9b93c
+LAB_82a9b91c:
+  082A9B91C  3BFF0008             addi r31,r31,0x8
+  082A9B920  397E0120             addi r11,r30,0x120
+  082A9B924  3BBD0001             addi r29,r29,0x1
+  082A9B928  7F1F5800             cmpw cr6,r31,r11
+  082A9B92C  4198FFC8             blt cr6,0x82a9b8f4
+  082A9B930  38600001             li r3,0x1
+LAB_82a9b934:
+  082A9B934  38210080             addi r1,r1,0x80
+  082A9B938  4BFF16F0             b 0x82a8d028
+LAB_82a9b93c:
+  082A9B93C  57AB1838             rlwinm r11,r29,0x3,0x0,0x1c
+  082A9B940  39400000             li r10,0x0
+  082A9B944  38600000             li r3,0x0
+  082A9B948  7D4BF12E             stwx r10,r11,r30
+  082A9B94C  4BFFFFE8             b 0x82a9b934
 
 ; 082A9B7A8  _mtdeletelocks  (<external>/bt/278379/core/public/xbox/xdk/df-src/crt/mlock.c:194)
   082A9B7A8  7D8802A6             mfspr r12,LR
@@ -38,6 +72,72 @@ LAB_82a9b7ec:
 ; 082A9B958  _mtinitlocknum  (<external>/bt/278379/core/public/xbox/xdk/df-src/crt/mlock.c:265)
   082A9B958  7D8802A6             mfspr r12,LR
   082A9B95C  4BFF167D             bl 0x82a8cfd8
+  082A9B960  3BE1FF80             subi r31,r1,0x80
+  082A9B964  9421FF80             stwu r1,-0x80(r1)
+  082A9B968  7C7E1B78             or r30,r3,r3
+  082A9B96C  39600001             li r11,0x1
+  082A9B970  917F0050             stw r11,0x50(r31)
+  082A9B974  4BF61815             bl 0x829fd188
+  082A9B978  28030000             cmplwi r3,0x0
+  082A9B97C  40820018             bne 0x82a9b994
+  082A9B980  4BFFEE21             bl 0x82a9a7a0
+  082A9B984  3860001E             li r3,0x1e
+  082A9B988  4BFFEDE9             bl 0x82a9a770
+  082A9B98C  386000FF             li r3,0xff
+  082A9B990  4BFF8E89             bl 0x82a94818
+LAB_82a9b994:
+  082A9B994  3D6082C1             lis r11,-0x7d3f
+  082A9B998  57DD1838             rlwinm r29,r30,0x3,0x0,0x1c
+  082A9B99C  3BCB4B18             addi r30,r11,0x4b18
+  082A9B9A0  7D7DF02E             lwzx r11,r29,r30
+  082A9B9A4  2B0B0000             cmplwi cr6,r11,0x0
+  082A9B9A8  419A000C             beq cr6,0x82a9b9b4
+  082A9B9AC  38600001             li r3,0x1
+  082A9B9B0  48000094             b 0x82a9ba44
+LAB_82a9b9b4:
+  082A9B9B4  3860001C             li r3,0x1c
+  082A9B9B8  4BD356B1             bl 0x827d1068
+  082A9B9BC  7C7C1B79             or. r28,r3,r3
+  082A9B9C0  4082001C             bne 0x82a9b9dc
+  082A9B9C4  4BFF8855             bl 0x82a94218
+  082A9B9C8  7C6B1B78             or r11,r3,r3
+  082A9B9CC  3940000C             li r10,0xc
+  082A9B9D0  38600000             li r3,0x0
+  082A9B9D4  914B0000             stw r10,0x0(r11)
+  082A9B9D8  4800006C             b 0x82a9ba44
+LAB_82a9b9dc:
+  082A9B9DC  3860000A             li r3,0xa
+  082A9B9E0  480000B9             bl 0x82a9ba98
+  082A9B9E4  7D084378             or r8,r8,r8
+  082A9B9E8  7D7DF02E             lwzx r11,r29,r30
+  082A9B9EC  2B0B0000             cmplwi cr6,r11,0x0
+  082A9B9F0  7F83E378             or r3,r28,r28
+  082A9B9F4  409A003C             bne cr6,0x82a9ba30
+  082A9B9F8  38800FA0             li r4,0xfa0
+  082A9B9FC  4BFFFE3D             bl 0x82a9b838
+  082A9BA00  2C030000             cmpwi r3,0x0
+  082A9BA04  40820024             bne 0x82a9ba28
+  082A9BA08  7F83E378             or r3,r28,r28
+  082A9BA0C  4BD355FD             bl 0x827d1008
+  082A9BA10  4BFF8809             bl 0x82a94218
+  082A9BA14  3960000C             li r11,0xc
+  082A9BA18  39400000             li r10,0x0
+  082A9BA1C  91630000             stw r11,0x0(r3)
+  082A9BA20  915F0050             stw r10,0x50(r31)
+  082A9BA24  48000010             b 0x82a9ba34
+LAB_82a9ba28:
+  082A9BA28  7F9DF12E             stwx r28,r29,r30
+  082A9BA2C  48000008             b 0x82a9ba34
+LAB_82a9ba30:
+  082A9BA30  4BD355D9             bl 0x827d1008
+LAB_82a9ba34:
+  082A9BA34  7D084378             or r8,r8,r8
+  082A9BA38  399F0080             addi r12,r31,0x80
+  082A9BA3C  4800002D             bl 0x82a9ba68
+  082A9BA40  807F0050             lwz r3,0x50(r31)
+LAB_82a9ba44:
+  082A9BA44  383F0080             addi r1,r31,0x80
+  082A9BA48  4BFF15E0             b 0x82a8d028
 
 ; 082A9BA98  _lock  (<external>/bt/278379/core/public/xbox/xdk/df-src/crt/mlock.c:339)
   082A9BA98  7D8802A6             mfspr r12,LR

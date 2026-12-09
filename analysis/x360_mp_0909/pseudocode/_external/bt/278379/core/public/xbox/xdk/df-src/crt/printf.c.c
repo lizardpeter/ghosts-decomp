@@ -5,8 +5,52 @@
 int printf(char *_Format,...)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c(_Format);
+  longlong lVar1;
+  int *piVar2;
+  FILE *pFVar3;
+  int _Flag;
+  int iVar4;
+  undefined8 in_r4;
+  undefined8 in_r5;
+  undefined8 in_r6;
+  undefined8 in_r7;
+  undefined8 in_r8;
+  undefined8 in_r9;
+  undefined8 in_r10;
+  undefined8 in_stack_00000018;
+  undefined8 in_stack_00000020;
+  undefined8 in_stack_00000028;
+  undefined8 in_stack_00000030;
+  undefined8 in_stack_00000038;
+  undefined8 in_stack_00000040;
+  undefined8 in_stack_00000048;
+  
+  lVar1 = FUN_82c7e52c(_Format);
+  in_stack_00000018 = in_r4;
+  in_stack_00000020 = in_r5;
+  in_stack_00000028 = in_r6;
+  in_stack_00000030 = in_r7;
+  in_stack_00000038 = in_r8;
+  in_stack_00000040 = in_r9;
+  in_stack_00000048 = in_r10;
+  if (lVar1 == 0) {
+    piVar2 = _errno();
+    *piVar2 = 0x16;
+    _invalid_parameter_noinfo();
+    iVar4 = -1;
+  }
+  else {
+    pFVar3 = __iob_func();
+    _lock_file2(1,pFVar3 + 1);
+    pFVar3 = __iob_func();
+    _Flag = _stbuf(pFVar3 + 1);
+    pFVar3 = __iob_func();
+    iVar4 = _output_l(pFVar3 + 1,(char *)lVar1,(_locale_t)0x0,(va_list)&stack0x00000018);
+    pFVar3 = __iob_func();
+    _ftbuf(_Flag,pFVar3 + 1);
+    FUN_82c82d64();
+  }
+  return iVar4;
 }
 
 

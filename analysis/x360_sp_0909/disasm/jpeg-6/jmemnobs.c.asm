@@ -5,3 +5,45 @@
   08298094C  7C832378             or r3,r4,r4
   082980950  7D6903A6             mtspr CTR,r11
   082980954  4E800420             bctr
+
+; 082980958  jpeg_free_small  (jpeg-6/jmemnobs.c:42)
+  082980958  8143001C             lwz r10,0x1c(r3)
+  08298095C  7C8B2378             or r11,r4,r4
+  082980960  7CA42B78             or r4,r5,r5
+  082980964  7D635B78             or r3,r11,r11
+  082980968  7D4903A6             mtspr CTR,r10
+  08298096C  4E800420             bctr
+
+; 082980970  jpeg_get_large  (jpeg-6/jmemnobs.c:56)
+  082980970  81630018             lwz r11,0x18(r3)
+  082980974  7C832378             or r3,r4,r4
+  082980978  7D6903A6             mtspr CTR,r11
+  08298097C  4E800420             bctr
+
+; 082980980  jpeg_free_large  (jpeg-6/jmemnobs.c:62)
+  082980980  8143001C             lwz r10,0x1c(r3)
+  082980984  7C8B2378             or r11,r4,r4
+  082980988  7CA42B78             or r4,r5,r5
+  08298098C  7D635B78             or r3,r11,r11
+  082980990  7D4903A6             mtspr CTR,r10
+  082980994  4E800420             bctr
+
+; 082980998  jpeg_mem_available  (jpeg-6/jmemnobs.c:75)
+  082980998  7CA32B78             or r3,r5,r5
+  08298099C  4E800020             blr
+
+; 0829809A0  jpeg_open_backing_store  (jpeg-6/jmemnobs.c:89)
+  0829809A0  81630000             lwz r11,0x0(r3)
+  0829809A4  39400031             li r10,0x31
+  0829809A8  914B0014             stw r10,0x14(r11)
+  0829809AC  81230000             lwz r9,0x0(r3)
+  0829809B0  81090000             lwz r8,0x0(r9)
+  0829809B4  7D0903A6             mtspr CTR,r8
+  0829809B8  4E800420             bctr
+
+; 0829809C0  jpeg_mem_init  (jpeg-6/jmemnobs.c:101)
+  0829809C0  38600000             li r3,0x0
+  0829809C4  4E800020             blr
+
+; 0829809C8  jpeg_mem_term  (jpeg-6/jmemnobs.c:107)
+  0829809C8  4E800020             blr

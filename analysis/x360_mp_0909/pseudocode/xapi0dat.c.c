@@ -5,8 +5,36 @@
 int _cinit(int param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c(param_1);
+  code *pcVar1;
+  undefined8 uVar2;
+  int iVar3;
+  undefined4 *puVar4;
+  
+  uVar2 = FUN_82c7e52c(param_1);
+  fpmath(uVar2);
+  puVar4 = &DAT_82d06a84;
+  iVar3 = 0;
+  do {
+    if (iVar3 != 0) {
+      return iVar3;
+    }
+    if ((code *)*puVar4 != (code *)0x0) {
+      iVar3 = (*(code *)*puVar4)();
+    }
+    puVar4 = puVar4 + 1;
+  } while (puVar4 < (undefined4 *)0x82d06a94);
+  if (iVar3 == 0) {
+    puVar4 = &DAT_82d06010;
+    do {
+      pcVar1 = (code *)*puVar4;
+      if ((pcVar1 != (code *)0x0) && (pcVar1 != (code *)0xffffffff)) {
+        (*pcVar1)();
+      }
+      puVar4 = puVar4 + 1;
+    } while (puVar4 < (undefined4 *)0x82d06a80);
+    iVar3 = 0;
+  }
+  return iVar3;
 }
 
 
@@ -15,10 +43,24 @@ int _cinit(int param_1)
 /* WARNING: Unknown calling convention: __cdecl */
 /* rtinit */
 
-void __cdecl rtinit(void)
+undefined8 __cdecl rtinit(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 uVar1;
+  undefined4 *puVar2;
+  
   FUN_82c7e52c();
+  puVar2 = &DAT_82d06000;
+  uVar1 = 0;
+  do {
+    if ((int)uVar1 != 0) {
+      return uVar1;
+    }
+    if ((code *)*puVar2 != (code *)0x0) {
+      uVar1 = (*(code *)*puVar2)();
+    }
+    puVar2 = puVar2 + 1;
+  } while (puVar2 < (undefined4 *)0x82d0600c);
+  return uVar1;
 }
 

@@ -68,7 +68,6 @@ void UILocalVar_FreeString(int *param_1)
 
 {
   if (param_1 == (int *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821eb5a0,0x40,0,0xffffffff82000c0c,0xffffffff821eb5f0);
   }
   if (*param_1 == 2) {
@@ -86,18 +85,41 @@ void UILocalVar_Init(int param_1)
   if (param_1 != 0) {
     return;
   }
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff821eb5a0,0x49,0,0xffffffff82000c0c,0xffffffff820a9930);
+  return;
 }
 
 
 // 0828BB6D0  UILocalVar_Shutdown  (ui/ui_localvars.cpp:78)
 
-void UILocalVar_Shutdown(void)
+void * UILocalVar_Shutdown(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  void *pvVar1;
+  longlong lVar2;
+  int *piVar3;
+  
+  pvVar1 = (void *)FUN_82c7e520();
+  if (pvVar1 == (void *)0x0) {
+    MyAssertHandler(0xffffffff821eb5a0,0x51,0,0xffffffff82000c0c,0xffffffff820a9930);
+  }
+  piVar3 = (int *)((int)pvVar1 + 4);
+  lVar2 = 0x200;
+  do {
+    if (*piVar3 != 0) {
+      if (piVar3 == (int *)0x4) {
+        MyAssertHandler(0xffffffff821eb5a0,0x40,0,0xffffffff82000c0c,0xffffffff821eb5f0);
+      }
+      if (piVar3[-1] == 2) {
+        FreeString(piVar3[1],0x23);
+      }
+      FreeString(*piVar3,0x23);
+    }
+    lVar2 = lVar2 + -1;
+    piVar3 = piVar3 + 3;
+  } while (lVar2 != 0);
+  pvVar1 = memset(pvVar1,0,0x1800);
+  return pvVar1;
 }
 
 
@@ -113,7 +135,6 @@ ulonglong UILocalVar_HashName(char *param_1)
   int iVar5;
   
   if (param_1 == (char *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821eb5a0,0x65,0,0xffffffff82000c0c,0xffffffff82000c10);
   }
   uVar4 = 0;
@@ -134,31 +155,110 @@ ulonglong UILocalVar_HashName(char *param_1)
 
 // 0828BB798  UILocalVar_FindLocation  (ui/ui_localvars.cpp:113)
 
-void UILocalVar_FindLocation(void)
+undefined8 UILocalVar_FindLocation(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  char cVar1;
+  int iVar2;
+  uint uVar3;
+  uint uVar4;
+  ulonglong uVar5;
+  char *pcVar6;
+  char *pcVar7;
+  
+  iVar2 = FUN_82c7e524();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff821eb5a0,0x75,0,0xffffffff82000c0c,0xffffffff820a9930);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821eb5a0,0x76,0,0xffffffff82000c0c,0xffffffff82000c10);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821eb5a0,0x77,0,0xffffffff82000c0c,0xffffffff821eb5f4);
+  }
+  uVar3 = UILocalVar_HashName(param_2);
+  uVar4 = uVar3;
+  do {
+    pcVar7 = *(char **)(uVar4 * 0xc + iVar2 + 4);
+    uVar5 = param_2;
+    if (pcVar7 == (char *)0x0) break;
+    do {
+      cVar1 = *pcVar7;
+      pcVar6 = (char *)uVar5;
+      if (cVar1 == '\0') break;
+      pcVar7 = pcVar7 + 1;
+      uVar5 = uVar5 + 1;
+    } while (cVar1 == *pcVar6);
+    if (cVar1 == *pcVar6) {
+      *(uint *)param_3 = uVar4;
+      return 1;
+    }
+    uVar4 = uVar4 + 1 & 0x1ff;
+  } while (uVar4 != uVar3);
+  *(uint *)param_3 = uVar4;
+  return 0;
 }
 
 
 // 0828BB8B8  UILocalVar_Find  (ui/ui_localvars.cpp:143)
 
-void UILocalVar_Find(void)
+longlong UILocalVar_Find(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  ulonglong uVar1;
+  char cVar3;
+  longlong lVar2;
+  uint local_30 [12];
+  
+  uVar1 = FUN_82c7e528();
+  if ((uVar1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821eb5a0,0x92,0,0xffffffff82000c0c,0xffffffff820a9930);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821eb5a0,0x93,0,0xffffffff82000c0c,0xffffffff82000c10);
+  }
+  cVar3 = UILocalVar_FindLocation(uVar1,param_2,local_30);
+  if (cVar3 == '\0') {
+    lVar2 = 0;
+  }
+  else {
+    lVar2 = ((ulonglong)local_30[0] + ((ulonglong)local_30[0] & 0x7fffffff) * 2 & 0x3fffffff) * 4 +
+            uVar1;
+  }
+  return lVar2;
 }
 
 
 // 0828BB968  UILocalVar_FindOrCreate  (ui/ui_localvars.cpp:156)
 
-void UILocalVar_FindOrCreate(void)
+undefined4 * UILocalVar_FindOrCreate(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  char cVar3;
+  undefined4 uVar2;
+  undefined4 *puVar4;
+  uint local_30 [12];
+  
+  iVar1 = FUN_82c7e528();
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff821eb5a0,0xa0,0,0xffffffff82000c0c,0xffffffff820a9930);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821eb5a0,0xa1,0,0xffffffff82000c0c,0xffffffff82000c10);
+  }
+  cVar3 = UILocalVar_FindLocation(iVar1,param_2,local_30);
+  if (cVar3 == '\0') {
+    puVar4 = (undefined4 *)(local_30[0] * 0xc + iVar1);
+    uVar2 = CopyString(param_2,0xffffffff821eb600,0x23);
+    puVar4[1] = uVar2;
+    *puVar4 = 0;
+    puVar4[2] = 0;
+  }
+  else {
+    puVar4 = (undefined4 *)(local_30[0] * 0xc + iVar1);
+  }
+  return puVar4;
 }
 
 
@@ -171,7 +271,6 @@ bool UILocalVar_GetBool(int *param_1)
   bool bVar2;
   
   if (param_1 == (int *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821eb5a0,0xb0,0,0xffffffff82000c0c,0xffffffff821eb5f0);
   }
   iVar1 = *param_1;
@@ -183,7 +282,6 @@ bool UILocalVar_GetBool(int *param_1)
   }
   else {
     if (iVar1 != 2) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff821eb5a0,0xbb,0,0xffffffff821eb618,iVar1,2);
     }
     iVar1 = atoi((char *)param_1[2]);
@@ -202,7 +300,6 @@ ulonglong UILocalVar_GetInt(int *param_1)
   ulonglong uVar1;
   
   if (param_1 == (int *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821eb5a0,0xc3,0,0xffffffff82000c0c,0xffffffff821eb5f0);
   }
   iVar2 = *param_1;
@@ -214,7 +311,6 @@ ulonglong UILocalVar_GetInt(int *param_1)
   }
   else {
     if (iVar2 != 2) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff821eb5a0,0xce,0,0xffffffff821eb618,iVar2,2);
     }
     iVar2 = atoi((char *)param_1[2]);
@@ -246,7 +342,6 @@ double UILocalVar_GetFloat(int *param_1)
   double dVar2;
   
   if (param_1 == (int *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821eb5a0,0xd6,0,0xffffffff82000c0c,0xffffffff821eb5f0);
   }
   iVar1 = *param_1;
@@ -258,7 +353,6 @@ double UILocalVar_GetFloat(int *param_1)
   }
   else {
     if (iVar1 != 2) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff821eb5a0,0xe1,0,0xffffffff821eb618,iVar1,2);
     }
     dVar2 = atof((char *)param_1[2]);
@@ -270,41 +364,106 @@ double UILocalVar_GetFloat(int *param_1)
 
 // 0828BBCA0  UILocalVar_GetString  (ui/ui_localvars.cpp:232)
 
-void UILocalVar_GetString(void)
+ulonglong UILocalVar_GetString(undefined8 param_1,ulonglong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  int *piVar2;
+  
+  piVar2 = (int *)FUN_82c7e528();
+  if (piVar2 == (int *)0x0) {
+    MyAssertHandler(0xffffffff821eb5a0,0xe9,0,0xffffffff82000c0c,0xffffffff821eb5f0);
+  }
+  iVar1 = *piVar2;
+  if (iVar1 == 0) {
+    Com_sprintf(param_2,param_3,0xffffffff82004e64,piVar2[2]);
+  }
+  else if (iVar1 == 1) {
+    Com_sprintf(param_2,param_3,0xffffffff8202c6c0,(double)(float)piVar2[2]);
+  }
+  else {
+    if (iVar1 != 2) {
+      MyAssertHandler(0xffffffff821eb5a0,0xf6,0,0xffffffff821eb618,iVar1,2);
+    }
+    param_2 = (ulonglong)(uint)piVar2[2];
+  }
+  return param_2;
 }
 
 
 // 0828BBD78  UILocalVar_GetStringByName  (ui/ui_localvars.cpp:253)
 
-void UILocalVar_GetStringByName(void)
+undefined8
+UILocalVar_GetStringByName
+          (undefined8 param_1,ulonglong param_2,ulonglong param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  ulonglong uVar1;
+  undefined8 uVar2;
+  
+  uVar1 = FUN_82c7e520();
+  if ((uVar1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821eb5a0,0x100,0,0xffffffff82000c0c,0xffffffff820a9930);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821eb5a0,0x101,0,0xffffffff82000c0c,0xffffffff821eb694);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821eb5a0,0x102,0,0xffffffff82000c0c,0xffffffff821eb688);
+  }
+  uVar1 = UILocalVar_Find(uVar1,param_2);
+  if ((uVar1 & 0xffffffff) == 0) {
+    Com_PrintWarning(0xd,0xffffffff821eb640,param_2);
+    uVar2 = 0xffffffff82002ee0;
+  }
+  else {
+    uVar2 = UILocalVar_GetString(uVar1,param_3,param_4);
+  }
+  return uVar2;
 }
 
 
 // 0828BBE60  UILocalVar_SetBool  (ui/ui_localvars.cpp:272)
 
-void UILocalVar_SetBool(void)
+void UILocalVar_SetBool(undefined8 param_1,uint param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int *piVar1;
+  
+  piVar1 = (int *)FUN_82c7e524();
+  if (piVar1 == (int *)0x0) {
+    MyAssertHandler(0xffffffff821eb5a0,0x113,0,0xffffffff82000c0c,0xffffffff821eb5f0);
+    MyAssertHandler(0xffffffff821eb5a0,0x40,0,0xffffffff82000c0c,0xffffffff821eb5f0);
+  }
+  if (*piVar1 == 2) {
+    FreeString(piVar1[2],0x23);
+  }
+  *piVar1 = 0;
+  piVar1[2] = param_2 & 0xff;
+  UI_IncExpressionExecuteTime();
+  return;
 }
 
 
 // 0828BBEF8  UILocalVar_SetInt  (ui/ui_localvars.cpp:288)
 
-void UILocalVar_SetInt(void)
+void UILocalVar_SetInt(undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int *piVar1;
+  
+  piVar1 = (int *)FUN_82c7e524();
+  if (piVar1 == (int *)0x0) {
+    MyAssertHandler(0xffffffff821eb5a0,0x123,0,0xffffffff82000c0c,0xffffffff821eb5f0);
+    MyAssertHandler(0xffffffff821eb5a0,0x40,0,0xffffffff82000c0c,0xffffffff821eb5f0);
+  }
+  if (*piVar1 == 2) {
+    FreeString(piVar1[2],0x23);
+  }
+  piVar1[2] = param_2;
+  *piVar1 = 0;
+  UI_IncExpressionExecuteTime();
+  return;
 }
 
 
@@ -313,17 +472,46 @@ void UILocalVar_SetInt(void)
 void UILocalVar_SetFloat(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int *piVar1;
+  double extraout_f1;
+  double dVar2;
+  
+  piVar1 = (int *)FUN_82c7e528();
+  dVar2 = extraout_f1;
+  if (piVar1 == (int *)0x0) {
+    MyAssertHandler(0xffffffff821eb5a0,0x133,0,0xffffffff82000c0c,0xffffffff821eb5f0);
+    MyAssertHandler(0xffffffff821eb5a0,0x40,0,0xffffffff82000c0c,0xffffffff821eb5f0);
+  }
+  if (*piVar1 == 2) {
+    FreeString(piVar1[2],0x23);
+  }
+  piVar1[2] = (int)(float)dVar2;
+  *piVar1 = 1;
+  UI_IncExpressionExecuteTime();
+  return;
 }
 
 
 // 0828BC030  UILocalVar_SetString  (ui/ui_localvars.cpp:320)
 
-void UILocalVar_SetString(void)
+void UILocalVar_SetString(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int *piVar1;
+  int iVar2;
+  
+  piVar1 = (int *)FUN_82c7e524();
+  if (piVar1 == (int *)0x0) {
+    MyAssertHandler(0xffffffff821eb5a0,0x143,0,0xffffffff82000c0c,0xffffffff821eb5f0);
+    MyAssertHandler(0xffffffff821eb5a0,0x40,0,0xffffffff82000c0c,0xffffffff821eb5f0);
+  }
+  if (*piVar1 == 2) {
+    FreeString(piVar1[2],0x23);
+  }
+  *piVar1 = 2;
+  iVar2 = CopyString(param_2,0xffffffff821eb69c,0x23);
+  piVar1[2] = iVar2;
+  UI_IncExpressionExecuteTime();
+  return;
 }
 

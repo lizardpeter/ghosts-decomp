@@ -34,31 +34,115 @@ void bdCypherAES___bdCypherAES(undefined4 *param_1)
 
 // 082CA8C18  bdCypherAES::init  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdCrypto/bdCypherAES.cpp:28)
 
-void bdCypherAES__init(void)
+undefined8 bdCypherAES__init(undefined8 param_1,undefined8 param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int iVar1;
+  int iVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  undefined1 local_40;
+  undefined1 auStack_3f [63];
+  
+  iVar1 = FUN_82c7e524();
+  if ((((param_3 & 0xffffffff) == 0x10) || ((param_3 & 0xffffffff) == 0x18)) ||
+     ((param_3 & 0xffffffff) == 0x20)) {
+    uVar3 = find_cipher_id(6);
+    if ((int)uVar3 == -1) {
+      bdLogMessage(2,0xffffffff822afa8c,0xffffffff822c13f0,0xffffffff822c1450,0xffffffff822c14b4,
+                   0x39,0xffffffff822c13d4);
+      return 0;
+    }
+    local_40 = 0;
+    memset(auStack_3f,0,0xf);
+    iVar2 = cbc_start(uVar3,&local_40,param_2,param_3,0,iVar1 + 8);
+    if (iVar2 == 0) {
+      *(int *)(iVar1 + 4) = (int)param_3;
+      return 1;
+    }
+    param_3 = error_to_string();
+    uVar4 = 0xffffffff822c1374;
+    uVar3 = 0x34;
+  }
+  else {
+    uVar4 = 0xffffffff822c1400;
+    uVar3 = 0x3e;
+  }
+  bdLogMessage(2,0xffffffff822afa8c,0xffffffff822c13f0,0xffffffff822c1450,0xffffffff822c14b4,uVar3,
+               uVar4,param_3);
+  return 0;
 }
 
 
 // 082CA8D50  bdCypherAES::encrypt  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdCrypto/bdCypherAES.cpp:71)
 
-void bdCypherAES__encrypt(void)
+undefined8
+bdCypherAES__encrypt
+          (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+          undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  longlong lVar1;
+  int iVar3;
+  undefined8 uVar2;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  
+  lVar1 = FUN_82c7e524();
+  iVar3 = cbc_setiv(param_2,0x10,lVar1 + 8);
+  if (iVar3 == 0) {
+    iVar3 = cbc_encrypt(param_3,param_4,param_5,lVar1 + 8);
+    if (iVar3 == 0) {
+      return 1;
+    }
+    uVar2 = error_to_string();
+    uVar5 = 0xffffffff822c13ac;
+    uVar4 = 0x58;
+  }
+  else {
+    uVar2 = error_to_string();
+    uVar5 = 0xffffffff822c1390;
+    uVar4 = 0x5d;
+  }
+  bdLogMessage(2,0xffffffff822afa8c,0xffffffff822c13f0,0xffffffff822c1450,0xffffffff822c14c8,uVar4,
+               uVar5,uVar2);
+  return 0;
 }
 
 
 // 082CA8E18  bdCypherAES::decrypt  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdCrypto/bdCypherAES.cpp:102)
 
-void bdCypherAES__decrypt(void)
+undefined8
+bdCypherAES__decrypt
+          (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+          undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  longlong lVar1;
+  int iVar3;
+  undefined8 uVar2;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  
+  lVar1 = FUN_82c7e524();
+  iVar3 = cbc_setiv(param_2,0x10,lVar1 + 8);
+  if (iVar3 == 0) {
+    iVar3 = cbc_decrypt(param_3,param_4,param_5,lVar1 + 8);
+    if (iVar3 == 0) {
+      return 1;
+    }
+    uVar2 = error_to_string();
+    uVar5 = 0xffffffff822c14e0;
+    uVar4 = 0x77;
+  }
+  else {
+    uVar2 = error_to_string();
+    uVar5 = 0xffffffff822c1390;
+    uVar4 = 0x7c;
+  }
+  bdLogMessage(2,0xffffffff822afa8c,0xffffffff822c13f0,0xffffffff822c1450,0xffffffff822c14f8,uVar4,
+               uVar5,uVar2);
+  return 0;
 }
 
 

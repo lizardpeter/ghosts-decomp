@@ -24,6 +24,12 @@
   0827D6090  806BA884             lwz r3,-0x577c(r11)
   0827D6094  4812FF84             b 0x82906018
 
+; 0827D6098  TempMallocAlignStrict  (script/scr_tempmemory.cpp:53)
+  0827D6098  3D6083F8             lis r11,-0x7c08
+  0827D609C  7C641B78             or r4,r3,r3
+  0827D60A0  806BA884             lwz r3,-0x577c(r11)
+  0827D60A4  4812FFFC             b 0x829060a0
+
 ; 0827D60A8  TempMemorySetPos  (script/scr_tempmemory.cpp:75)
   0827D60A8  3D6083F8             lis r11,-0x7c08
   0827D60AC  7C641B78             or r4,r3,r3

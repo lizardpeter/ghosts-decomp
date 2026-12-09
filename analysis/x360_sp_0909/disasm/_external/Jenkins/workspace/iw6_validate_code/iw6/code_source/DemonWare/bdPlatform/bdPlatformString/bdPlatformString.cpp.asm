@@ -41,3 +41,57 @@ LAB_82a7edac:
 ; 082A7EDB8  bdDelimSubstr  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdPlatform/bdPlatformString/bdPlatformString.cpp:44)
   082A7EDB8  7D8802A6             mfspr r12,LR
   082A7EDBC  4800E221             bl 0x82a8cfdc
+  082A7EDC0  9421FF10             stwu r1,-0xf0(r1)
+  082A7EDC4  90610104             stw r3,0x104(r1)
+  082A7EDC8  7CBE2B78             or r30,r5,r5
+  082A7EDCC  9081010C             stw r4,0x10c(r1)
+  082A7EDD0  3BA00001             li r29,0x1
+LAB_82a7edd4:
+  082A7EDD4  39600008             li r11,0x8
+  082A7EDD8  39410088             addi r10,r1,0x88
+  082A7EDDC  39200000             li r9,0x0
+  082A7EDE0  7D6903A6             mtspr CTR,r11
+LAB_82a7ede4:
+  082A7EDE4  F92A0009             stdu r9,0x8(r10)
+  082A7EDE8  4200FFFC             bdnz 0x82a7ede4
+  082A7EDEC  38E1010C             addi r7,r1,0x10c
+  082A7EDF0  8061010C             lwz r3,0x10c(r1)
+  082A7EDF4  38C00040             li r6,0x40
+  082A7EDF8  38A10090             addi r5,r1,0x90
+  082A7EDFC  7FC4F378             or r4,r30,r30
+  082A7EE00  4BFFFF31             bl 0x82a7ed30
+  082A7EE04  3163FFFF             subic r11,r3,0x1
+  082A7EE08  2B030040             cmplwi cr6,r3,0x40
+  082A7EE0C  7FEB1910             subfe r31,r11,r3
+  082A7EE10  40980058             bge cr6,0x82a7ee68
+  082A7EE14  57EB063F             rlwinm. r11,r31,0x0,0x18,0x1f
+  082A7EE18  41820050             beq 0x82a7ee68
+  082A7EE1C  39600008             li r11,0x8
+  082A7EE20  39410048             addi r10,r1,0x48
+  082A7EE24  39200000             li r9,0x0
+  082A7EE28  7D6903A6             mtspr CTR,r11
+LAB_82a7ee2c:
+  082A7EE2C  F92A0009             stdu r9,0x8(r10)
+  082A7EE30  4200FFFC             bdnz 0x82a7ee2c
+  082A7EE34  38E10104             addi r7,r1,0x104
+  082A7EE38  80610104             lwz r3,0x104(r1)
+  082A7EE3C  38C00040             li r6,0x40
+  082A7EE40  38A10050             addi r5,r1,0x50
+  082A7EE44  7FC4F378             or r4,r30,r30
+  082A7EE48  4BFFFEE9             bl 0x82a7ed30
+  082A7EE4C  2B030040             cmplwi cr6,r3,0x40
+  082A7EE50  40980018             bge cr6,0x82a7ee68
+  082A7EE54  38810050             addi r4,r1,0x50
+  082A7EE58  38610090             addi r3,r1,0x90
+  082A7EE5C  480190A5             bl 0x82a97f00
+  082A7EE60  7C6B0034             cntlzw r11,r3
+  082A7EE64  557DDFFE             rlwinm r29,r11,0x1b,0x1f,0x1f
+LAB_82a7ee68:
+  082A7EE68  57AB063F             rlwinm. r11,r29,0x0,0x18,0x1f
+  082A7EE6C  4182000C             beq 0x82a7ee78
+  082A7EE70  57EB063F             rlwinm. r11,r31,0x0,0x18,0x1f
+  082A7EE74  4082FF60             bne 0x82a7edd4
+LAB_82a7ee78:
+  082A7EE78  7FA3EB78             or r3,r29,r29
+  082A7EE7C  382100F0             addi r1,r1,0xf0
+  082A7EE80  4800E1AC             b 0x82a8d02c

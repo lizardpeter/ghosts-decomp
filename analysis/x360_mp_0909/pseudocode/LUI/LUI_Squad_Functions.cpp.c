@@ -181,11 +181,63 @@ undefined8 LUI_LuaCall_Squad_GetEnemySquadOwnerName(int param_1)
 
 // 08241A250  LUI_LuaCall_Squad_PostMatchUpdate  (LUI/LUI_Squad_Functions.cpp:103)
 
-void LUI_LuaCall_Squad_PostMatchUpdate(void)
+undefined8 LUI_LuaCall_Squad_PostMatchUpdate(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int iVar1;
+  int iVar2;
+  double dVar3;
+  double dVar4;
+  double dVar5;
+  double dVar6;
+  double dVar7;
+  
+  iVar1 = FUN_82c7e524();
+  if ((*(int *)(iVar1 + 0x24) - *(int *)(iVar1 + 0x28) & 0xfffffff8U) != 0x28) {
+    luaL_error(iVar1,0xffffffff82030578);
+  }
+  if ((*(uint *)(iVar1 + 0x24) <= *(uint *)(iVar1 + 0x28)) ||
+     (iVar2 = hks_obj_isnumber(iVar1), iVar2 == 0)) {
+    luaL_error(iVar1,0xffffffff82030530);
+  }
+  if ((*(uint *)(iVar1 + 0x24) <= *(int *)(iVar1 + 0x28) + 8U) ||
+     (iVar2 = hks_obj_isnumber(iVar1), iVar2 == 0)) {
+    luaL_error(iVar1,0xffffffff820304f0);
+  }
+  if ((*(uint *)(iVar1 + 0x24) <= *(int *)(iVar1 + 0x28) + 0x10U) ||
+     (iVar2 = hks_obj_isnumber(iVar1), iVar2 == 0)) {
+    luaL_error(iVar1,0xffffffff820304b4);
+  }
+  if ((*(uint *)(iVar1 + 0x24) <= *(int *)(iVar1 + 0x28) + 0x18U) ||
+     (iVar2 = hks_obj_isnumber(iVar1), iVar2 == 0)) {
+    luaL_error(iVar1,0xffffffff8203047c);
+  }
+  if ((*(uint *)(iVar1 + 0x24) <= *(int *)(iVar1 + 0x28) + 0x20U) ||
+     (iVar2 = hks_obj_isnumber(iVar1), iVar2 == 0)) {
+    luaL_error(iVar1,0xffffffff82030440);
+  }
+  dVar7 = 0.0;
+  dVar3 = dVar7;
+  if (*(uint *)(iVar1 + 0x28) < *(uint *)(iVar1 + 0x24)) {
+    dVar7 = (double)hks_obj_tonumber(iVar1);
+  }
+  dVar4 = dVar3;
+  if (*(int *)(iVar1 + 0x28) + 8U < *(uint *)(iVar1 + 0x24)) {
+    dVar3 = (double)hks_obj_tonumber(iVar1);
+  }
+  dVar5 = dVar4;
+  if (*(int *)(iVar1 + 0x28) + 0x10U < *(uint *)(iVar1 + 0x24)) {
+    dVar4 = (double)hks_obj_tonumber(iVar1);
+  }
+  dVar6 = dVar5;
+  if (*(int *)(iVar1 + 0x28) + 0x18U < *(uint *)(iVar1 + 0x24)) {
+    dVar5 = (double)hks_obj_tonumber(iVar1);
+  }
+  if (*(int *)(iVar1 + 0x28) + 0x20U < *(uint *)(iVar1 + 0x24)) {
+    dVar6 = (double)hks_obj_tonumber(iVar1);
+  }
+  Squads_StartPostMatchUpdate((int)dVar7,(int)dVar3,(int)dVar4,(int)dVar5,(int)dVar6);
+  return 0;
 }
 
 
@@ -255,21 +307,135 @@ undefined8 LUI_LuaCall_Squad_ChangeName(int param_1)
 
 // 08241A6B8  LUI_LuaCall_Squad_ChangeMemberName  (LUI/LUI_Squad_Functions.cpp:149)
 
-void LUI_LuaCall_Squad_ChangeMemberName(void)
+undefined8 LUI_LuaCall_Squad_ChangeMemberName(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  uint uVar1;
+  uint uVar2;
+  int iVar3;
+  int iVar4;
+  ulonglong uVar5;
+  double dVar6;
+  double dVar7;
+  
+  iVar3 = FUN_82c7e52c();
+  if ((*(int *)(iVar3 + 0x24) - *(int *)(iVar3 + 0x28) & 0xfffffff8U) != 0x18) {
+    luaL_error(iVar3,0xffffffff82030878);
+  }
+  if ((*(uint *)(iVar3 + 0x24) <= *(uint *)(iVar3 + 0x28)) ||
+     (iVar4 = hks_obj_isnumber(iVar3), iVar4 == 0)) {
+    luaL_error(iVar3,0xffffffff82030830);
+  }
+  if ((*(uint *)(iVar3 + 0x24) <= *(int *)(iVar3 + 0x28) + 8U) ||
+     (iVar4 = hks_obj_isnumber(iVar3), iVar4 == 0)) {
+    luaL_error(iVar3,0xffffffff820307ec);
+  }
+  if ((*(uint *)(iVar3 + 0x24) <= *(int *)(iVar3 + 0x28) + 0x10U) ||
+     ((uVar1 = *(uint *)(*(int *)(iVar3 + 0x28) + 0x14) & 0xf, uVar1 != 4 && (uVar1 != 3)))) {
+    luaL_error(iVar3,0xffffffff820307a8);
+  }
+  if (((((*(uint *)(iVar3 + 0x24) - *(uint *)(iVar3 + 0x28) & 0xfffffff8) == 0x18) &&
+       (*(uint *)(iVar3 + 0x28) < *(uint *)(iVar3 + 0x24))) &&
+      (iVar4 = hks_obj_isnumber(iVar3), iVar4 != 0)) &&
+     ((*(int *)(iVar3 + 0x28) + 8U < *(uint *)(iVar3 + 0x24) &&
+      (iVar4 = hks_obj_isnumber(iVar3), iVar4 != 0)))) {
+    uVar1 = *(uint *)(iVar3 + 0x28);
+    if ((uVar1 + 0x10 < *(uint *)(iVar3 + 0x24)) &&
+       ((uVar2 = *(uint *)(uVar1 + 0x14) & 0xf, uVar2 == 4 || (uVar2 == 3)))) {
+      dVar7 = 0.0;
+      dVar6 = dVar7;
+      if (uVar1 < *(uint *)(iVar3 + 0x24)) {
+        dVar7 = (double)hks_obj_tonumber(iVar3);
+      }
+      if (*(int *)(iVar3 + 0x28) + 8U < *(uint *)(iVar3 + 0x24)) {
+        dVar6 = (double)hks_obj_tonumber(iVar3);
+      }
+      uVar5 = (ulonglong)*(uint *)(iVar3 + 0x28) + 0x10;
+      if (((uVar5 & 0xffffffff) < (ulonglong)*(uint *)(iVar3 + 0x24)) &&
+         (uVar5 = hks_obj_tolstring(iVar3,uVar5,0), (uVar5 & 0xffffffff) != 0)) {
+        Squads_ChangeMemberName((int)dVar7,(int)dVar6,uVar5);
+      }
+      else {
+        MyAssertHandler(0xffffffff82030740,0xa3,0,0xffffffff82000c0c,0xffffffff82030798);
+      }
+    }
+  }
+  return 0;
 }
 
 
 // 08241A8E8  LUI_LuaCall_Squad_GetBaseKey  (LUI/LUI_Squad_Functions.cpp:173)
 
-void LUI_LuaCall_Squad_GetBaseKey(void)
+undefined8 LUI_LuaCall_Squad_GetBaseKey(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  char cVar1;
+  uint uVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  ulonglong uVar6;
+  char *pcVar7;
+  char *pcVar8;
+  undefined8 uVar9;
+  undefined *puVar10;
+  int iVar11;
+  double dVar12;
+  
+  iVar3 = FUN_82c7e520();
+  if ((*(int *)(iVar3 + 0x24) - *(int *)(iVar3 + 0x28) & 0xfffffff8U) != 0x10) {
+    luaL_error(iVar3,0xffffffff82030948);
+  }
+  if ((*(uint *)(iVar3 + 0x24) <= *(uint *)(iVar3 + 0x28)) ||
+     (iVar4 = hks_obj_isnumber(iVar3), iVar4 == 0)) {
+    luaL_error(iVar3,0xffffffff82030908);
+  }
+  if ((*(uint *)(iVar3 + 0x24) <= *(int *)(iVar3 + 0x28) + 8U) ||
+     ((uVar2 = *(uint *)(*(int *)(iVar3 + 0x28) + 0xc) & 0xf, uVar2 != 4 && (uVar2 != 3)))) {
+    luaL_error(iVar3,0xffffffff820308d0);
+  }
+  if (*(uint *)(iVar3 + 0x28) < *(uint *)(iVar3 + 0x24)) {
+    dVar12 = (double)hks_obj_tonumber(iVar3);
+  }
+  else {
+    dVar12 = 0.0;
+  }
+  iVar4 = (int)dVar12;
+  uVar6 = (ulonglong)*(uint *)(iVar3 + 0x28) + 8;
+  if ((uVar6 & 0xffffffff) < (ulonglong)*(uint *)(iVar3 + 0x24)) {
+    uVar9 = hks_obj_tolstring(iVar3,uVar6,0);
+  }
+  else {
+    uVar9 = 0;
+  }
+  if ((-1 < iVar4) && (iVar4 < DAT_8439aebc)) {
+    iVar11 = 0;
+    if (0 < (int)(&DAT_8439b930)[iVar4 * 0x467]) {
+      puVar10 = &DAT_8439af30 + iVar4 * 0x119c;
+      do {
+        iVar5 = I_stricmp(uVar9,puVar10);
+        if (iVar5 == 0) {
+          pcVar7 = &DAT_8439b130 + iVar11 * 0x40 + iVar4 * 0x119c;
+          pcVar8 = pcVar7;
+          if (pcVar7 != (char *)0x0) {
+            do {
+              cVar1 = *pcVar8;
+              pcVar8 = pcVar8 + 1;
+            } while (cVar1 != '\0');
+            hksi_lua_pushlstring(iVar3,pcVar7,pcVar8 + (-1 - (int)pcVar7));
+            return 1;
+          }
+          break;
+        }
+        iVar11 = iVar11 + 1;
+        puVar10 = puVar10 + 0x10;
+      } while (iVar11 < (int)(&DAT_8439b930)[iVar4 * 0x467]);
+    }
+  }
+  iVar4 = *(int *)(iVar3 + 0x24);
+  *(undefined4 *)(iVar4 + 4) = 0;
+  *(int *)(iVar3 + 0x24) = iVar4 + 8;
+  return 1;
 }
 
 
@@ -288,21 +454,106 @@ void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)
 
 // 08241AAB0  LUI_LuaCall_Squad_GetEnemyBase  (LUI/LUI_Squad_Functions.cpp:200)
 
-void LUI_LuaCall_Squad_GetEnemyBase(void)
+undefined8 LUI_LuaCall_Squad_GetEnemyBase(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  char cVar1;
+  int iVar3;
+  undefined8 uVar2;
+  int iVar4;
+  char *pcVar5;
+  char *pcVar6;
+  longlong lVar7;
+  longlong lVar8;
+  
+  iVar3 = FUN_82c7e524();
+  uVar2 = Squads_GetEnemySquadBase();
+  lVar8 = 0;
+  if (0 < DAT_8439aebc) {
+    lVar7 = -0x7bc65120;
+    do {
+      iVar4 = I_stricmp(uVar2,lVar7);
+      if (iVar4 == 0) {
+        pcVar5 = (char *)UI_SafeTranslateString(lVar8 * 0x119c + -0x7bc65140);
+        pcVar6 = pcVar5;
+        if (pcVar5 == (char *)0x0) {
+          iVar4 = *(int *)(iVar3 + 0x24);
+          *(undefined4 *)(iVar4 + 4) = 0;
+          *(int *)(iVar3 + 0x24) = iVar4 + 8;
+          return 1;
+        }
+        do {
+          cVar1 = *pcVar6;
+          pcVar6 = pcVar6 + 1;
+        } while (cVar1 != '\0');
+        hksi_lua_pushlstring(iVar3,pcVar5,pcVar6 + (-1 - (int)pcVar5));
+        return 1;
+      }
+      lVar8 = lVar8 + 1;
+      lVar7 = lVar7 + 0x119c;
+    } while ((int)lVar8 < DAT_8439aebc);
+  }
+  hksi_lua_pushlstring(iVar3,0xffffffff82029560,7);
+  return 1;
 }
 
 
 // 08241ABA0  LUI_LuaCall_Squad_GetRealBaseNameFromLoadName  (LUI/LUI_Squad_Functions.cpp:218)
 
-void LUI_LuaCall_Squad_GetRealBaseNameFromLoadName(void)
+undefined8 LUI_LuaCall_Squad_GetRealBaseNameFromLoadName(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  char cVar1;
+  uint uVar2;
+  int iVar3;
+  int iVar4;
+  char *pcVar5;
+  char *pcVar6;
+  undefined8 uVar7;
+  longlong lVar8;
+  longlong lVar9;
+  
+  iVar3 = FUN_82c7e524();
+  if ((*(int *)(iVar3 + 0x24) - *(int *)(iVar3 + 0x28) & 0xfffffff8U) != 8) {
+    luaL_error(iVar3,0xffffffff820309e0);
+  }
+  if ((*(uint *)(iVar3 + 0x24) <= *(uint *)(iVar3 + 0x28)) ||
+     ((uVar2 = *(uint *)(*(uint *)(iVar3 + 0x28) + 4) & 0xf, uVar2 != 4 && (uVar2 != 3)))) {
+    luaL_error(iVar3,0xffffffff82030998);
+  }
+  if (*(uint *)(iVar3 + 0x28) < *(uint *)(iVar3 + 0x24)) {
+    uVar7 = hks_obj_tolstring(iVar3,*(uint *)(iVar3 + 0x28),0);
+  }
+  else {
+    uVar7 = 0;
+  }
+  lVar9 = 0;
+  if (0 < DAT_8439aebc) {
+    lVar8 = -0x7bc65120;
+    do {
+      iVar4 = I_stricmp(uVar7,lVar8);
+      if (iVar4 == 0) {
+        pcVar5 = (char *)UI_SafeTranslateString(lVar9 * 0x119c + -0x7bc65140);
+        pcVar6 = pcVar5;
+        if (pcVar5 == (char *)0x0) {
+          iVar4 = *(int *)(iVar3 + 0x24);
+          *(undefined4 *)(iVar4 + 4) = 0;
+          *(int *)(iVar3 + 0x24) = iVar4 + 8;
+          return 1;
+        }
+        do {
+          cVar1 = *pcVar6;
+          pcVar6 = pcVar6 + 1;
+        } while (cVar1 != '\0');
+        hksi_lua_pushlstring(iVar3,pcVar5,pcVar6 + (-1 - (int)pcVar5));
+        return 1;
+      }
+      lVar9 = lVar9 + 1;
+      lVar8 = lVar8 + 0x119c;
+    } while ((int)lVar9 < DAT_8439aebc);
+  }
+  hksi_lua_pushlstring(iVar3,0xffffffff82029560,7);
+  return 1;
 }
 
 
@@ -351,41 +602,228 @@ undefined8 LUI_LuaCall_Squad_GetWeaponNameFromIndex(int param_1)
 
 // 08241AE08  LUI_LuaCall_Squad_ChallengePlayer  (LUI/LUI_Squad_Functions.cpp:252)
 
-void LUI_LuaCall_Squad_ChallengePlayer(void)
+undefined8 LUI_LuaCall_Squad_ChallengePlayer(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  float *pfVar1;
+  int iVar2;
+  int iVar3;
+  char cVar4;
+  int iVar5;
+  double dVar6;
+  int local_30;
+  int local_2c;
+  longlong local_28;
+  
+  iVar2 = FUN_82c7e52c();
+  if ((*(int *)(iVar2 + 0x24) - *(int *)(iVar2 + 0x28) & 0xfffffff8U) != 0x10) {
+    luaL_error(iVar2,0xffffffff82030b40);
+  }
+  if ((*(uint *)(iVar2 + 0x24) <= *(uint *)(iVar2 + 0x28)) ||
+     (iVar3 = hks_obj_isnumber(iVar2), iVar3 == 0)) {
+    luaL_error(iVar2,0xffffffff82030b00);
+  }
+  if ((*(uint *)(iVar2 + 0x24) <= *(int *)(iVar2 + 0x28) + 8U) ||
+     (iVar3 = hks_obj_isnumber(iVar2), iVar3 == 0)) {
+    luaL_error(iVar2,0xffffffff82030ab8);
+  }
+  if (*(uint *)(iVar2 + 0x28) < *(uint *)(iVar2 + 0x24)) {
+    dVar6 = (double)hks_obj_tonumber(iVar2);
+    iVar3 = (int)dVar6;
+    local_28 = (longlong)iVar3;
+  }
+  else {
+    iVar3 = 0;
+  }
+  if (*(int *)(iVar2 + 0x28) + 8U < *(uint *)(iVar2 + 0x24)) {
+    dVar6 = (double)hks_obj_tonumber(iVar2);
+    iVar5 = (int)dVar6;
+    local_28 = (longlong)iVar5;
+  }
+  else {
+    iVar5 = 0;
+  }
+  cVar4 = Playlist_FindSquadAssaultCategoryAndIndex(iVar3,&local_30,&local_2c);
+  pfVar1 = *(float **)(iVar2 + 0x24);
+  if (cVar4 == '\0') {
+    pfVar1[1] = 4.2039e-45;
+    *pfVar1 = -1.0;
+    pfVar1[3] = 4.2039e-45;
+    pfVar1[2] = -1.0;
+    *(float **)(iVar2 + 0x24) = pfVar1 + 4;
+  }
+  else {
+    pfVar1[1] = 4.2039e-45;
+    *pfVar1 = (float)(longlong)local_30;
+    local_28 = (longlong)local_2c;
+    pfVar1[3] = 4.2039e-45;
+    pfVar1[2] = (float)local_28;
+    *(float **)(iVar2 + 0x24) = pfVar1 + 4;
+    Squad_ChallengePlayer(iVar3,iVar5);
+  }
+  return 2;
 }
 
 
 // 08241AFB8  LUI_LuaCall_Squad_FightLivePartyPlayer  (LUI/LUI_Squad_Functions.cpp:281)
 
-void LUI_LuaCall_Squad_FightLivePartyPlayer(void)
+undefined8 LUI_LuaCall_Squad_FightLivePartyPlayer(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  float *pfVar1;
+  int iVar3;
+  int iVar4;
+  undefined8 uVar2;
+  char cVar5;
+  double dVar6;
+  int local_30;
+  int local_2c;
+  longlong local_28;
+  
+  iVar3 = FUN_82c7e52c();
+  if ((*(int *)(iVar3 + 0x24) - *(int *)(iVar3 + 0x28) & 0xfffffff8U) != 8) {
+    luaL_error(iVar3,0xffffffff82030be0);
+  }
+  if ((*(uint *)(iVar3 + 0x24) <= *(uint *)(iVar3 + 0x28)) ||
+     (iVar4 = hks_obj_isnumber(iVar3), iVar4 == 0)) {
+    luaL_error(iVar3,0xffffffff82030b90);
+  }
+  if (*(uint *)(iVar3 + 0x28) < *(uint *)(iVar3 + 0x24)) {
+    dVar6 = (double)hks_obj_tonumber(iVar3);
+  }
+  else {
+    dVar6 = 0.0;
+  }
+  iVar4 = (int)dVar6;
+  local_28 = (longlong)iVar4;
+  uVar2 = LiveParty_GetStoredXUID(iVar4);
+  cVar5 = Playlist_FindSquadAssaultCategoryAndIndex(iVar4,&local_30,&local_2c);
+  pfVar1 = *(float **)(iVar3 + 0x24);
+  if (cVar5 == '\0') {
+    pfVar1[1] = 4.2039e-45;
+    *pfVar1 = -1.0;
+    pfVar1[3] = 4.2039e-45;
+    pfVar1[2] = -1.0;
+    *(float **)(iVar3 + 0x24) = pfVar1 + 4;
+  }
+  else {
+    pfVar1[1] = 4.2039e-45;
+    *pfVar1 = (float)(longlong)local_30;
+    local_28 = (longlong)local_2c;
+    pfVar1[3] = 4.2039e-45;
+    pfVar1[2] = (float)local_28;
+    *(float **)(iVar3 + 0x24) = pfVar1 + 4;
+    Squad_FightXUID(iVar4,uVar2);
+  }
+  return 2;
 }
 
 
 // 08241B110  LUI_LuaCall_Squad_FightFriend  (LUI/LUI_Squad_Functions.cpp:314)
 
-void LUI_LuaCall_Squad_FightFriend(void)
+undefined8 LUI_LuaCall_Squad_FightFriend(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  float *pfVar1;
+  int iVar3;
+  int iVar4;
+  undefined8 uVar2;
+  char cVar5;
+  double dVar6;
+  int local_30;
+  int local_2c;
+  longlong local_28;
+  
+  iVar3 = FUN_82c7e52c();
+  if ((*(int *)(iVar3 + 0x24) - *(int *)(iVar3 + 0x28) & 0xfffffff8U) != 8) {
+    luaL_error(iVar3,0xffffffff82030c78);
+  }
+  if ((*(uint *)(iVar3 + 0x24) <= *(uint *)(iVar3 + 0x28)) ||
+     (iVar4 = hks_obj_isnumber(iVar3), iVar4 == 0)) {
+    luaL_error(iVar3,0xffffffff82030c30);
+  }
+  if (*(uint *)(iVar3 + 0x28) < *(uint *)(iVar3 + 0x24)) {
+    dVar6 = (double)hks_obj_tonumber(iVar3);
+  }
+  else {
+    dVar6 = 0.0;
+  }
+  iVar4 = (int)dVar6;
+  local_28 = (longlong)iVar4;
+  uVar2 = FriendsMenu_GetStoredXUID(iVar4);
+  cVar5 = Playlist_FindSquadAssaultCategoryAndIndex(iVar4,&local_30,&local_2c);
+  pfVar1 = *(float **)(iVar3 + 0x24);
+  if (cVar5 == '\0') {
+    pfVar1[1] = 4.2039e-45;
+    *pfVar1 = -1.0;
+    pfVar1[3] = 4.2039e-45;
+    pfVar1[2] = -1.0;
+    *(float **)(iVar3 + 0x24) = pfVar1 + 4;
+  }
+  else {
+    pfVar1[1] = 4.2039e-45;
+    *pfVar1 = (float)(longlong)local_30;
+    local_28 = (longlong)local_2c;
+    pfVar1[3] = 4.2039e-45;
+    pfVar1[2] = (float)local_28;
+    *(float **)(iVar3 + 0x24) = pfVar1 + 4;
+    Squad_FightXUID(iVar4,uVar2);
+  }
+  return 2;
 }
 
 
 // 08241B268  LUI_LuaCall_Squad_FightRecentPlayer  (LUI/LUI_Squad_Functions.cpp:342)
 
-void LUI_LuaCall_Squad_FightRecentPlayer(void)
+undefined8 LUI_LuaCall_Squad_FightRecentPlayer(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  float *pfVar1;
+  int iVar3;
+  int iVar4;
+  undefined8 uVar2;
+  char cVar5;
+  double dVar6;
+  int local_30;
+  int local_2c;
+  longlong local_28;
+  
+  iVar3 = FUN_82c7e52c();
+  if ((*(int *)(iVar3 + 0x24) - *(int *)(iVar3 + 0x28) & 0xfffffff8U) != 8) {
+    luaL_error(iVar3,0xffffffff82030d10);
+  }
+  if ((*(uint *)(iVar3 + 0x24) <= *(uint *)(iVar3 + 0x28)) ||
+     (iVar4 = hks_obj_isnumber(iVar3), iVar4 == 0)) {
+    luaL_error(iVar3,0xffffffff82030cc0);
+  }
+  if (*(uint *)(iVar3 + 0x28) < *(uint *)(iVar3 + 0x24)) {
+    dVar6 = (double)hks_obj_tonumber(iVar3);
+  }
+  else {
+    dVar6 = 0.0;
+  }
+  iVar4 = (int)dVar6;
+  local_28 = (longlong)iVar4;
+  uVar2 = MeetPlayer_GetStoredXUID(iVar4);
+  cVar5 = Playlist_FindSquadAssaultCategoryAndIndex(iVar4,&local_30,&local_2c);
+  pfVar1 = *(float **)(iVar3 + 0x24);
+  if (cVar5 == '\0') {
+    pfVar1[1] = 4.2039e-45;
+    *pfVar1 = -1.0;
+    pfVar1[3] = 4.2039e-45;
+    pfVar1[2] = -1.0;
+    *(float **)(iVar3 + 0x24) = pfVar1 + 4;
+  }
+  else {
+    pfVar1[1] = 4.2039e-45;
+    *pfVar1 = (float)(longlong)local_30;
+    local_28 = (longlong)local_2c;
+    pfVar1[3] = 4.2039e-45;
+    pfVar1[2] = (float)local_28;
+    *(float **)(iVar3 + 0x24) = pfVar1 + 4;
+    Squad_FightXUID(iVar4,uVar2);
+  }
+  return 2;
 }
 
 
@@ -394,8 +832,31 @@ void LUI_LuaCall_Squad_FightRecentPlayer(void)
 void LUI_LuaCall_Squad_GetEnemySquadPlayerData(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  int iVar2;
+  int iVar4;
+  char cVar5;
+  undefined8 uVar3;
+  uint local_30 [12];
+  
+  iVar4 = FUN_82c7e52c();
+  if ((int)(*(int *)(iVar4 + 0x24) - *(int *)(iVar4 + 0x28) & 0xfffffff8U) < 1) {
+    luaL_error(iVar4,0xffffffff82030e04);
+  }
+  cVar5 = Squads_HasEnemyStats();
+  if (cVar5 == '\0') {
+    luaL_error(iVar4,0xffffffff82030d60);
+  }
+  iVar1 = *(int *)(iVar4 + 0x24);
+  iVar2 = *(int *)(iVar4 + 0x28);
+  local_30[0] = Squads_GetEnemyStats();
+  if (local_30[0] == 0) {
+    MyAssertHandler(0xffffffff8202b7f0,0x58,0,0xffffffff82000c0c,0xffffffff8202b7d8);
+  }
+  local_30[1] = 0x93fc;
+  uVar3 = StructuredDataDef_GetAsset(0xffffffff8202bfdc);
+  LUI_GetStructuredData(iVar4,iVar1 - iVar2 >> 3,uVar3,local_30,0);
+  return;
 }
 
 

@@ -22,7 +22,6 @@ void Actor_CheckCoverLeave(undefined8 param_1,undefined8 param_2)
   FUN_82a8cfc8();
   puVar1 = (uint *)FUN_82a8d438();
   if (puVar1 == (uint *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82067b60,0x19,0,0xffffffff82000bdc,0xffffffff82002ad4);
   }
   cVar2 = Actor_HasPath(puVar1);
@@ -49,7 +48,6 @@ LAB_8251d9d0:
       do {
         cVar2 = Actor_HasPath(puVar1);
         if (cVar2 == '\0') {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff820064b8,0x2ca,0,0xffffffff82000bdc,0xffffffff82006500);
         }
         Path_GetPoint(puVar1 + 0x2ca,lVar5,&local_80);
@@ -75,11 +73,63 @@ LAB_8251d9d0:
 
 // 08251DB50  Actor_CheckCoverApproach  (game/actor_cover_arrival.cpp:76)
 
-void Actor_CheckCoverApproach(void)
+bool Actor_CheckCoverApproach(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int iVar1;
+  ushort *puVar2;
+  int *piVar4;
+  char cVar5;
+  char cVar6;
+  longlong lVar3;
+  float local_60;
+  float local_5c;
+  float local_58;
+  float local_50;
+  float local_4c;
+  float local_48;
+  float local_40;
+  float local_3c;
+  float local_38;
+  
+  piVar4 = (int *)FUN_82a8cfd8();
+  cVar5 = Actor_HasPath();
+  if (piVar4 == (int *)0x0) {
+    MyAssertHandler(0xffffffff82067b60,0x53,0,0xffffffff82000bdc,0xffffffff82002ad4);
+  }
+  if (piVar4[1] == 0) {
+    MyAssertHandler(0xffffffff82067b60,0x54,0,0xffffffff82000bdc,0xffffffff82006570);
+  }
+  if ((*(int *)(&SUB_00001188 + (int)piVar4) != 0) ||
+     (4 < (int)*(char *)(piVar4 + 0x3aa) - (int)*(char *)((int)piVar4 + 0xeab))) {
+    return false;
+  }
+  if (cVar5 != '\0') {
+    Actor_GetPathPoint(piVar4,*(char *)((int)piVar4 + 0xeab),&local_60);
+    iVar1 = *piVar4;
+    local_60 = *(float *)(iVar1 + 0xec) - local_60;
+    local_58 = *(float *)(iVar1 + 0xf4) - local_58;
+    local_5c = *(float *)(iVar1 + 0xf0) - local_5c;
+    if (147456.0 < local_5c * local_5c + local_58 * local_58 + local_60 * local_60) {
+      return false;
+    }
+  }
+  piVar4[0x461] = 0;
+  cVar6 = Path_HasNegotiationNode(piVar4 + 0x2ca);
+  if (cVar6 == '\0') {
+    puVar2 = *(ushort **)(piVar4[1] + 0x60);
+    if (((puVar2 != (ushort *)0x0) && ((1 << (*puVar2 & 0x3f) & 0x3c83dfcU) != 0)) &&
+       (cVar5 != '\0')) {
+      Actor_GetPathFinalGoal(piVar4,&local_50);
+      pathnode_t__GetPos(puVar2,&local_40);
+      if (((local_50 == local_40) && (local_4c == local_3c)) && (local_48 == local_38)) {
+        return true;
+      }
+    }
+    lVar3 = EntHandle__isDefined(piVar4 + 0x46d);
+    return lVar3 != 0;
+  }
+  return true;
 }
 
 
@@ -138,7 +188,6 @@ void Actor_CoverApproachNotify(void)
   piVar4 = (int *)FUN_82a8d438();
   cVar6 = Actor_HasPath();
   if (cVar6 == '\0') {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82067b60,0x8f,0,0xffffffff82000bdc,0xffffffff8200658c);
   }
   piVar9 = piVar4 + 0x2ca;
@@ -152,7 +201,6 @@ void Actor_CoverApproachNotify(void)
     }
     uVar3 = Path_GetNegotiationNode(piVar9);
     if ((uVar3 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82067b60,0x9c,0,0xffffffff82000bdc,0xffffffff82067bbc);
     }
     pathnode_t__GetForward(uVar3,&local_120);
@@ -191,7 +239,6 @@ LAB_8251de20:
         while( true ) {
           cVar6 = Actor_HasPath(piVar4);
           if (cVar6 == '\0') {
-                    /* WARNING: Subroutine does not return */
             MyAssertHandler(0xffffffff820064b8,0x2ca,0,0xffffffff82000bdc,0xffffffff82006500);
           }
           Path_GetPoint(piVar9,lVar10,&local_108);
@@ -228,7 +275,6 @@ LAB_8251e038:
       }
       cVar6 = Actor_HasPath(piVar4);
       if (cVar6 == '\0') {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff820064b8,0x2ca,0,0xffffffff82000bdc,0xffffffff82006500);
       }
       Path_GetPoint(piVar9,lVar10 + -1,&local_c8);
@@ -279,6 +325,112 @@ void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)
 }
 
 
+// 08251E1D0  Actor_CheckPathAroundCornerToArrivalPos  (game/actor_cover_arrival.cpp:269)
+
+void Actor_CheckPathAroundCornerToArrivalPos(void)
+
+{
+  ushort *puVar1;
+  int iVar2;
+  char cVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  uint *puVar7;
+  longlong lVar8;
+  double dVar9;
+  double dVar10;
+  double dVar11;
+  double dVar12;
+  double dVar13;
+  double dVar14;
+  double dVar15;
+  double dVar16;
+  float local_b0;
+  float local_ac;
+  float local_a8;
+  float local_a4;
+  float local_a0;
+  float local_9c;
+  float local_90;
+  float local_8c;
+  
+  FUN_82a8cfc8();
+  iVar2 = FUN_82a8d42c();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff82067b60,0x116,0,0xffffffff82000bdc,0xffffffff82002ad4);
+  }
+  cVar3 = Actor_HasPath(iVar2);
+  if (cVar3 == '\0') {
+    MyAssertHandler(0xffffffff82067b60,0x117,0,0xffffffff82000bdc,0xffffffff8200658c);
+  }
+  puVar1 = *(ushort **)(*(int *)(iVar2 + 4) + 0x60);
+  if (puVar1 != (ushort *)0x0) {
+    lVar8 = 1;
+    if ((1 << (*puVar1 & 0x3f) & 0x18000c0U) != 0) {
+      pathnode_t__GetPos(puVar1,&local_a0);
+      pathnode_t__GetForward(puVar1,&local_a8);
+      local_b0 = local_a0 - *(float *)(iVar2 + 0x118c);
+      dVar9 = (double)local_a8;
+      local_ac = local_9c - *(float *)(iVar2 + 0x1190);
+      dVar11 = (double)local_a4;
+      dVar13 = -0.009999999776482582;
+      if ((float)((double)local_ac * dVar11 + (double)(float)((double)local_b0 * dVar9)) <= -0.01) {
+        if ((1 << (*puVar1 & 0x3f) & 0x1000080U) == 0) {
+          dVar9 = -dVar9;
+        }
+        else {
+          dVar11 = -dVar11;
+        }
+        dVar15 = 0.0;
+        if ('\x01' < *(char *)(iVar2 + 0xea8)) {
+          dVar14 = 256.0;
+          puVar7 = (uint *)(iVar2 + 0xb5c);
+          dVar12 = 65536.0;
+          dVar16 = dVar15;
+          do {
+            cVar3 = Actor_HasPath(iVar2);
+            if (cVar3 == '\0') {
+              MyAssertHandler(0xffffffff820064b8,0x2ca,0,0xffffffff82000bdc,0xffffffff82006500);
+            }
+            Path_GetPoint(iVar2 + 0xb28,lVar8,&local_90);
+            dVar10 = (double)Vec2DistanceSq(&local_a0,&local_90);
+            if ((dVar12 < dVar10) || (dVar14 < dVar15)) break;
+            if (-1 < (int)*puVar7) {
+              local_b0 = local_a0 - local_90;
+              local_ac = local_9c - local_8c;
+              Vec2Normalize(&local_b0);
+              if ((dVar13 < (double)(float)((double)local_ac * (double)local_a4 +
+                                           (double)(float)((double)local_b0 * (double)local_a8))) &&
+                 (dVar16 < (double)(float)(dVar9 * (double)local_ac +
+                                          (double)(float)(dVar11 * (double)local_b0)))) {
+                iVar5 = 0;
+                if (puVar1[0x1e] != 0) {
+                  iVar6 = 0;
+                  iVar4 = *(int *)(puVar1 + 0x20);
+                  do {
+                    if (*puVar7 == (uint)*(ushort *)(iVar4 + 4)) goto LAB_8251e45c;
+                    iVar5 = iVar5 + 1;
+                    iVar6 = iVar6 + 0xc;
+                    iVar4 = iVar6 + *(int *)(puVar1 + 0x20);
+                  } while (iVar5 < (int)(uint)puVar1[0x1e]);
+                }
+              }
+              dVar15 = (double)(float)((double)(float)puVar7[-1] + dVar15);
+            }
+            lVar8 = lVar8 + 1;
+            puVar7 = puVar7 + 7;
+          } while ((int)lVar8 < (int)*(char *)(iVar2 + 0xea8));
+        }
+      }
+    }
+  }
+LAB_8251e45c:
+  FUN_82a8d478(1);
+  return;
+}
+
+
 // 08251D8F0  Actor_CoverArrival_Start  (game/actor_cover_arrival.cpp:346)
 
 undefined8 Actor_CoverArrival_Start(int param_1)
@@ -318,7 +470,6 @@ undefined8 Actor_CoverArrival_Think(int *param_1)
   double dVar6;
   
   if (*(char *)(param_1 + 0x4bd) == '\0') {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82067b60,0x182,0,0xffffffff82000bdc,0xffffffff82067be0);
   }
   Actor_SetAnimScript(param_1,(ulonglong)(uint)(&DAT_837a8c80)[param_1[0x3cd]] + 0xc,0,

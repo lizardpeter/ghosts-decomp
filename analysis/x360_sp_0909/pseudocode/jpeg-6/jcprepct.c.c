@@ -24,11 +24,21 @@ void start_pass_prep(int *param_1,int param_2)
 
 // 0829709A8  expand_bottom_edge  (jpeg-6/jcprepct.c:108)
 
-void expand_bottom_edge(void)
+void expand_bottom_edge(undefined8 param_1,undefined8 param_2,longlong param_3,int param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  undefined8 uVar1;
+  longlong lVar2;
+  
+  uVar1 = FUN_82a8cfd4();
+  if ((int)param_3 < param_4) {
+    lVar2 = param_3 + -1;
+    do {
+      jcopy_sample_rows(uVar1,lVar2,uVar1,param_3,1,param_2);
+      param_3 = param_3 + 1;
+    } while ((int)param_3 < param_4);
+  }
+  return;
 }
 
 
@@ -297,10 +307,52 @@ ulonglong create_context_buffer(void)
 
 // 082970F78  jinit_c_prep_controller  (jpeg-6/jcprepct.c:316)
 
-void jinit_c_prep_controller(void)
+void jinit_c_prep_controller(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  uint uVar1;
+  int *piVar2;
+  undefined4 *puVar3;
+  undefined4 uVar4;
+  ulonglong uVar5;
+  ulonglong uVar6;
+  int iVar7;
+  int *piVar8;
+  
+  piVar2 = (int *)FUN_82a8cfd8();
+  if ((param_2 & 0xff) != 0) {
+    *(undefined4 *)(*piVar2 + 0x14) = 4;
+    (**(code **)*piVar2)();
+  }
+  puVar3 = (undefined4 *)(**(code **)piVar2[1])(piVar2,1,0x40);
+  piVar2[0x53] = (int)puVar3;
+  *puVar3 = start_pass_prep;
+  if (*(char *)(piVar2[0x57] + 8) == '\0') {
+    iVar7 = 0;
+    puVar3[1] = pre_process_data;
+    if (0 < piVar2[0x11]) {
+      piVar8 = (int *)(piVar2[0x13] + -0x38);
+      puVar3 = puVar3 + 1;
+      do {
+        uVar1 = piVar8[0x10];
+        piVar8 = piVar8 + 0x15;
+        trapWord(6,(ulonglong)uVar1,0);
+        uVar6 = ((longlong)piVar2[0x38] * (longlong)*piVar8 & 0x1fffffffU) << 3;
+        uVar5 = (ulonglong)uVar1 &
+                ~(((uVar6 & 0x7fffffff) << 1 |
+                  ((longlong)piVar2[0x38] * (longlong)*piVar8 & 0x1fffffffU) >> 0x1c) - 1);
+        trapWord(5,uVar5,0xffff);
+        uVar4 = (**(code **)(piVar2[1] + 8))(piVar2,1,(int)uVar6 / (int)uVar1,piVar2[0x39],uVar5);
+        iVar7 = iVar7 + 1;
+        puVar3 = puVar3 + 1;
+        *puVar3 = uVar4;
+      } while (iVar7 < piVar2[0x11]);
+    }
+  }
+  else {
+    puVar3[1] = pre_process_context;
+    create_context_buffer(piVar2);
+  }
+  return;
 }
 

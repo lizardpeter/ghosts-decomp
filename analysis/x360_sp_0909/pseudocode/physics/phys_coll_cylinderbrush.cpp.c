@@ -16,41 +16,203 @@ void Phys_AddContactForPlane(undefined8 param_1,float *param_2,float *param_3,un
 
 // 082617B80  Phys_ClipLineSegmentAgainstCylinderRadius  (physics/phys_coll_cylinderbrush.cpp:30)
 
-void Phys_ClipLineSegmentAgainstCylinderRadius(void)
+undefined8
+Phys_ClipLineSegmentAgainstCylinderRadius
+          (undefined8 param_1,float *param_2,longlong param_3,float *param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  int iVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  float fVar5;
+  float *pfVar6;
+  ulonglong uVar7;
+  float local_60;
+  float local_5c;
+  float local_58;
+  float local_50;
+  float local_4c;
+  float local_48;
+  float local_40;
+  float local_3c;
+  float local_38;
+  
+  pfVar6 = (float *)FUN_82a8cfd4();
+  iVar1 = (int)param_3;
+  uVar7 = (ulonglong)*(uint *)(iVar1 + 4) + 4;
+  local_60 = *pfVar6 - *(float *)(iVar1 + 0x30);
+  local_5c = pfVar6[1] - *(float *)(iVar1 + 0x34);
+  local_58 = pfVar6[2] - *(float *)(iVar1 + 0x38);
+  local_50 = *param_2 - *pfVar6;
+  local_4c = param_2[1] - pfVar6[1];
+  param_3 = (uVar7 + (uVar7 & 0x7fffffff) * 2 & 0x3fffffff) * 4 + param_3;
+  local_48 = param_2[2] - pfVar6[2];
+  Vec3Cross(param_3,&local_60,&local_40);
+  Vec3Cross(param_3,&local_50,&local_60);
+  fVar2 = local_60 * local_60 + local_5c * local_5c + local_58 * local_58;
+  if (0.001 <= fVar2) {
+    fVar3 = (local_38 * local_58 + local_3c * local_5c + local_40 * local_60) * 2.0;
+    fVar4 = fVar3 * fVar3 -
+            -(*(float *)(iVar1 + 0x84) * *(float *)(iVar1 + 0x84) -
+             (local_40 * local_40 + local_3c * local_3c + local_38 * local_38)) * fVar2 * 4.0;
+    if (0.0 <= fVar4) {
+      fVar4 = SQRT(fVar4);
+      fVar5 = (fVar4 - fVar3) * (0.5 / fVar2);
+      fVar2 = (-fVar3 - fVar4) * (0.5 / fVar2);
+      if ((fVar2 <= 1.0) && (0.0 <= fVar5)) {
+        if (fVar2 <= 0.0) {
+          *param_4 = *pfVar6;
+          param_4[1] = pfVar6[1];
+          param_4[2] = pfVar6[2];
+        }
+        else {
+          *param_4 = (*param_2 - *pfVar6) * fVar2 + *pfVar6;
+          param_4[1] = (param_2[1] - pfVar6[1]) * fVar2 + pfVar6[1];
+          param_4[2] = (param_2[2] - pfVar6[2]) * fVar2 + pfVar6[2];
+        }
+        if (fVar5 < 1.0) {
+          param_4[3] = (*param_2 - *pfVar6) * fVar5 + *pfVar6;
+          param_4[4] = (param_2[1] - pfVar6[1]) * fVar5 + pfVar6[1];
+          param_4[5] = (param_2[2] - pfVar6[2]) * fVar5 + pfVar6[2];
+          return 2;
+        }
+        param_4[3] = *param_2;
+        param_4[4] = param_2[1];
+        param_4[5] = param_2[2];
+        return 2;
+      }
+    }
+  }
+  return 0;
 }
 
 
 // 082617DD0  Phys_ClipPolygonAgainstCylinderRadius  (physics/phys_coll_cylinderbrush.cpp:85)
 
-void Phys_ClipPolygonAgainstCylinderRadius(undefined8 param_1,longlong param_2)
+ulonglong Phys_ClipPolygonAgainstCylinderRadius
+                    (undefined8 param_1,longlong param_2,longlong param_3,ulonglong param_4)
 
 {
   int iVar1;
-  int *piVar2;
-  ulonglong uVar3;
-  int iVar4;
+  int iVar2;
+  bool bVar3;
+  int *piVar4;
+  int iVar5;
+  int iVar6;
+  ulonglong uVar7;
+  float *pfVar8;
+  undefined4 *puVar9;
+  longlong lVar10;
+  uint uVar11;
+  int iVar12;
+  bool bVar13;
+  double dVar14;
   float local_a0;
   float local_9c;
   float local_98;
-  undefined1 auStack_90 [144];
+  float local_90;
+  float local_8c;
+  float local_88;
+  undefined4 local_80;
+  undefined4 local_7c;
+  undefined4 local_78;
+  undefined4 local_74;
+  undefined4 local_70;
+  undefined4 local_6c;
   
-  piVar2 = (int *)FUN_82a8cfbc();
-  if ((uint)piVar2[1] < 3) {
-                    /* WARNING: Subroutine does not return */
+  piVar4 = (int *)FUN_82a8cfbc();
+  if ((uint)piVar4[1] < 3) {
     MyAssertHandler(0xffffffff82097778,0x61,0,0xffffffff82000bdc,0xffffffff820977d8);
   }
+  iVar5 = piVar4[1];
   iVar1 = (int)param_2;
-  uVar3 = (ulonglong)*(uint *)(iVar1 + 4) + 4;
-  iVar4 = piVar2[1] * 0xc + *piVar2;
-  local_a0 = *(float *)(iVar4 + -0xc) - *(float *)(iVar1 + 0x30);
-  local_9c = *(float *)(iVar4 + -8) - *(float *)(iVar1 + 0x34);
-  local_98 = *(float *)(iVar4 + -4) - *(float *)(iVar1 + 0x38);
-                    /* WARNING: Subroutine does not return */
-  Vec3Cross((uVar3 + (uVar3 & 0x7fffffff) * 2 & 0x3fffffff) * 4 + param_2,&local_a0,auStack_90);
+  dVar14 = (double)(*(float *)(iVar1 + 0x84) * *(float *)(iVar1 + 0x84));
+  uVar7 = (ulonglong)*(uint *)(iVar1 + 4) + 4;
+  iVar2 = iVar5 * 0xc + *piVar4;
+  local_a0 = *(float *)(iVar2 + -0xc) - *(float *)(iVar1 + 0x30);
+  local_9c = *(float *)(iVar2 + -8) - *(float *)(iVar1 + 0x34);
+  local_98 = *(float *)(iVar2 + -4) - *(float *)(iVar1 + 0x38);
+  lVar10 = (uVar7 + (uVar7 & 0x7fffffff) * 2 & 0x3fffffff) * 4 + param_2;
+  uVar7 = 0;
+  Vec3Cross(lVar10,&local_a0,&local_90);
+  uVar11 = 0;
+  if (piVar4[1] != 0) {
+    param_3 = param_3 + -4;
+    iVar2 = 0;
+    iVar5 = (iVar5 + -1) * 0xc;
+    bVar3 = (double)(local_90 * local_90 + local_8c * local_8c + local_88 * local_88) <= dVar14;
+    do {
+      iVar12 = iVar2;
+      if ((param_4 & 0xffffffff) <= (uVar7 & 0xffffffff)) {
+        return uVar7;
+      }
+      pfVar8 = (float *)(iVar12 + *piVar4);
+      local_a0 = *pfVar8 - *(float *)(iVar1 + 0x30);
+      local_9c = pfVar8[1] - *(float *)(iVar1 + 0x34);
+      local_98 = pfVar8[2] - *(float *)(iVar1 + 0x38);
+      Vec3Cross(lVar10,&local_a0,&local_90);
+      bVar13 = (double)(local_90 * local_90 + local_8c * local_8c + local_88 * local_88) <= dVar14;
+      iVar2 = (int)param_3;
+      if (bVar3) {
+        iVar6 = *piVar4;
+        if (bVar13) {
+          puVar9 = (undefined4 *)(iVar12 + iVar6);
+          uVar7 = uVar7 + 1;
+          *(undefined4 *)(iVar2 + 4) = *puVar9;
+          *(undefined4 *)(iVar2 + 8) = puVar9[1];
+          *(undefined4 *)(iVar2 + 0xc) = puVar9[2];
+          param_3 = param_3 + 0xc;
+        }
+        else {
+          Phys_ClipLineSegmentAgainstCylinderRadius(iVar5 + iVar6,iVar12 + iVar6,param_2,&local_80);
+          uVar7 = uVar7 + 1;
+          *(undefined4 *)(iVar2 + 4) = local_74;
+          *(undefined4 *)(iVar2 + 8) = local_70;
+          *(undefined4 *)(iVar2 + 0xc) = local_6c;
+          param_3 = param_3 + 0xc;
+        }
+      }
+      else {
+        iVar6 = iVar12 + *piVar4;
+        iVar5 = iVar5 + *piVar4;
+        if (bVar13) {
+          Phys_ClipLineSegmentAgainstCylinderRadius(iVar5,iVar6,param_2,&local_80);
+          *(undefined4 *)(iVar2 + 4) = local_80;
+          *(undefined4 *)(iVar2 + 8) = local_7c;
+          *(undefined4 *)(iVar2 + 0xc) = local_78;
+          if ((param_4 & 0xffffffff) <= (uVar7 + 1 & 0xffffffff)) {
+            return uVar7 + 1;
+          }
+          puVar9 = (undefined4 *)(iVar12 + *piVar4);
+          *(undefined4 *)(iVar2 + 0x10) = *puVar9;
+          *(undefined4 *)(iVar2 + 0x14) = puVar9[1];
+          *(undefined4 *)(iVar2 + 0x18) = puVar9[2];
+        }
+        else {
+          iVar5 = Phys_ClipLineSegmentAgainstCylinderRadius(iVar5,iVar6,param_2,&local_80);
+          if (iVar5 == 0) goto LAB_826180b4;
+          *(undefined4 *)(iVar2 + 4) = local_80;
+          *(undefined4 *)(iVar2 + 8) = local_7c;
+          *(undefined4 *)(iVar2 + 0xc) = local_78;
+          if ((param_4 & 0xffffffff) <= (uVar7 + 1 & 0xffffffff)) {
+            return uVar7 + 1;
+          }
+          *(undefined4 *)(iVar2 + 0x10) = local_74;
+          *(undefined4 *)(iVar2 + 0x14) = local_70;
+          *(undefined4 *)(iVar2 + 0x18) = local_6c;
+        }
+        param_3 = param_3 + 0x18;
+        uVar7 = uVar7 + 2;
+      }
+LAB_826180b4:
+      uVar11 = uVar11 + 1;
+      iVar2 = iVar12 + 0xc;
+      iVar5 = iVar12;
+      bVar3 = bVar13;
+    } while (uVar11 < (uint)piVar4[1]);
+  }
+  return uVar7;
 }
 
 
@@ -146,161 +308,222 @@ void Phys_CylinderFaceTestAxis
   int iVar20;
   ulonglong uVar21;
   double extraout_f1;
+  double dVar22;
+  double dVar23;
+  double dVar24;
   
   FUN_82a8cfc4();
   pfVar13 = (float *)FUN_82a8d42c();
+  dVar24 = 1.0;
+  dVar23 = extraout_f1;
   if (0.002 <= ABS((param_4[2] * param_4[2] + *param_4 * *param_4 + param_4[1] * param_4[1]) - 1.0))
   {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82097778,0x10e,0,0xffffffff82000bdc,0xffffffff8209781c);
   }
-  uVar21 = (ulonglong)*(uint *)(param_3 + 4) - 1;
-  if ((uVar21 & 0xffffffff) < 3) {
-    fVar1 = *param_4;
-    fVar2 = param_4[1];
-    fVar3 = param_4[2];
-    pfVar19 = (float *)((*(uint *)(param_3 + 4) + 4) * 0xc + param_3);
-    uVar4 = param_2[1];
-    uVar17 = 0;
-    fVar7 = 3.4028235e+38;
-    fVar8 = -3.4028235e+38;
-    if (-(pfVar13[2] * fVar3 + pfVar13[1] * fVar2 + fVar1 * *pfVar13) < 0.0) {
-      fVar1 = -fVar1;
-      fVar2 = -fVar2;
-      fVar3 = -fVar3;
-    }
-    fVar6 = *(float *)(param_3 + 0x38) * fVar3 +
-            *(float *)(param_3 + 0x34) * fVar2 + *(float *)(param_3 + 0x30) * fVar1;
-    fVar5 = ABS(pfVar19[2] * fVar3 + pfVar19[1] * fVar2 + *pfVar19 * fVar1);
-    if (1.0 - fVar5 < 0.0) {
-      fVar5 = 1.0;
-    }
-    fVar5 = SQRT(-(fVar5 * fVar5 - 1.0)) * *(float *)(param_3 + 0x84) +
-            *(float *)(param_3 + 0x8c) * fVar5;
-    if (3 < (int)uVar4) {
-      iVar16 = *param_2;
-      iVar18 = 0;
-      do {
-        pfVar13 = (float *)(iVar18 + iVar16);
-        iVar20 = iVar18 + iVar16;
-        iVar14 = iVar18 + 0x24;
-        uVar17 = uVar17 + 4;
-        iVar15 = iVar14 + iVar16;
-        iVar18 = iVar18 + 0x30;
-        fVar9 = (*(float *)(iVar20 + 8) * fVar3 + *(float *)(iVar20 + 4) * fVar2 + *pfVar13 * fVar1)
-                - fVar6;
-        fVar10 = (*(float *)(iVar20 + 0x14) * fVar3 +
-                 *(float *)(iVar20 + 0x10) * fVar2 + *(float *)(iVar20 + 0xc) * fVar1) - fVar6;
-        fVar11 = (*(float *)(iVar15 + -4) * fVar3 +
-                 *(float *)(iVar15 + -8) * fVar2 + *(float *)(iVar15 + -0xc) * fVar1) - fVar6;
-        fVar12 = (*(float *)(iVar14 + iVar16 + 8) * fVar3 +
-                 *(float *)(iVar14 + iVar16 + 4) * fVar2 + *(float *)(iVar14 + iVar16) * fVar1) -
-                 fVar6;
-        if (fVar9 - fVar7 < 0.0) {
-          fVar7 = fVar9;
-        }
-        if (fVar8 - fVar9 < 0.0) {
-          fVar8 = fVar9;
-        }
-        if (fVar10 - fVar7 < 0.0) {
-          fVar7 = fVar10;
-        }
-        if (fVar8 - fVar10 < 0.0) {
-          fVar8 = fVar10;
-        }
-        if (fVar11 - fVar7 < 0.0) {
-          fVar7 = fVar11;
-        }
-        if (fVar8 - fVar11 < 0.0) {
-          fVar8 = fVar11;
-        }
-        if (fVar12 - fVar7 < 0.0) {
-          fVar7 = fVar12;
-        }
-        if (fVar8 - fVar12 < 0.0) {
-          fVar8 = fVar12;
-        }
-      } while (uVar17 < uVar4 - 3);
-    }
-    if (uVar17 < uVar4) {
-      iVar16 = uVar4 - uVar17;
-      iVar18 = uVar17 * 0xc;
-      do {
-        pfVar13 = (float *)(iVar18 + *param_2);
-        iVar18 = iVar18 + 0xc;
-        fVar9 = (pfVar13[2] * fVar3 + pfVar13[1] * fVar2 + *pfVar13 * fVar1) - fVar6;
-        if (fVar9 - fVar7 < 0.0) {
-          fVar7 = fVar9;
-        }
-        if (fVar8 - fVar9 < 0.0) {
-          fVar8 = fVar9;
-        }
-        iVar16 = iVar16 + -1;
-      } while (iVar16 != 0);
-    }
-    if ((fVar5 < fVar7) || (fVar8 < -fVar5)) {
-      FUN_82a8d478(0);
-    }
-    else {
-      if (((param_8 & 0xff) == 0) && ((float)((double)(fVar5 - fVar7) + extraout_f1) < *param_6)) {
-        *param_6 = fVar5 - fVar7;
-        param_6[2] = fVar1;
-        param_6[3] = fVar2;
-        param_6[4] = fVar3;
-        param_6[1] = param_7;
-      }
-      FUN_82a8d478(1);
-    }
-    return;
+  uVar4 = *(uint *)(param_3 + 4);
+  uVar21 = (ulonglong)uVar4 - 1;
+  if (2 < (uVar21 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff82097778,0x111,0,0xffffffff820977ec,uVar21,3);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff82097778,0x111,0,0xffffffff820977ec,uVar21,3);
+  fVar1 = *param_4;
+  fVar2 = param_4[1];
+  fVar3 = param_4[2];
+  pfVar19 = (float *)((uVar4 + 4) * 0xc + param_3);
+  uVar4 = param_2[1];
+  uVar17 = 0;
+  fVar7 = 3.4028235e+38;
+  fVar8 = -3.4028235e+38;
+  if (-(pfVar13[2] * fVar3 + pfVar13[1] * fVar2 + fVar1 * *pfVar13) < 0.0) {
+    fVar1 = -fVar1;
+    fVar2 = -fVar2;
+    fVar3 = -fVar3;
+  }
+  fVar5 = *(float *)(param_3 + 0x38) * fVar3 +
+          *(float *)(param_3 + 0x34) * fVar2 + *(float *)(param_3 + 0x30) * fVar1;
+  dVar22 = ABS((double)(pfVar19[2] * fVar3 + pfVar19[1] * fVar2 + *pfVar19 * fVar1));
+  if ((float)(dVar24 - dVar22) < 0.0) {
+    dVar22 = dVar24;
+  }
+  fVar6 = SQRT(-(float)(dVar22 * dVar22 - dVar24)) * *(float *)(param_3 + 0x84) +
+          (float)((double)*(float *)(param_3 + 0x8c) * dVar22);
+  if (3 < (int)uVar4) {
+    iVar16 = *param_2;
+    iVar18 = 0;
+    do {
+      pfVar13 = (float *)(iVar18 + iVar16);
+      iVar20 = iVar18 + iVar16;
+      iVar14 = iVar18 + 0x24;
+      uVar17 = uVar17 + 4;
+      iVar15 = iVar14 + iVar16;
+      iVar18 = iVar18 + 0x30;
+      fVar9 = (*(float *)(iVar20 + 8) * fVar3 + *(float *)(iVar20 + 4) * fVar2 + *pfVar13 * fVar1) -
+              fVar5;
+      fVar10 = (*(float *)(iVar20 + 0x14) * fVar3 +
+               *(float *)(iVar20 + 0x10) * fVar2 + *(float *)(iVar20 + 0xc) * fVar1) - fVar5;
+      fVar11 = (*(float *)(iVar15 + -4) * fVar3 +
+               *(float *)(iVar15 + -8) * fVar2 + *(float *)(iVar15 + -0xc) * fVar1) - fVar5;
+      fVar12 = (*(float *)(iVar14 + iVar16 + 8) * fVar3 +
+               *(float *)(iVar14 + iVar16 + 4) * fVar2 + *(float *)(iVar14 + iVar16) * fVar1) -
+               fVar5;
+      if (fVar9 - fVar7 < 0.0) {
+        fVar7 = fVar9;
+      }
+      if (fVar8 - fVar9 < 0.0) {
+        fVar8 = fVar9;
+      }
+      if (fVar10 - fVar7 < 0.0) {
+        fVar7 = fVar10;
+      }
+      if (fVar8 - fVar10 < 0.0) {
+        fVar8 = fVar10;
+      }
+      if (fVar11 - fVar7 < 0.0) {
+        fVar7 = fVar11;
+      }
+      if (fVar8 - fVar11 < 0.0) {
+        fVar8 = fVar11;
+      }
+      if (fVar12 - fVar7 < 0.0) {
+        fVar7 = fVar12;
+      }
+      if (fVar8 - fVar12 < 0.0) {
+        fVar8 = fVar12;
+      }
+    } while (uVar17 < uVar4 - 3);
+  }
+  if (uVar17 < uVar4) {
+    iVar16 = uVar4 - uVar17;
+    iVar18 = uVar17 * 0xc;
+    do {
+      pfVar13 = (float *)(iVar18 + *param_2);
+      iVar18 = iVar18 + 0xc;
+      fVar9 = (pfVar13[2] * fVar3 + pfVar13[1] * fVar2 + *pfVar13 * fVar1) - fVar5;
+      if (fVar9 - fVar7 < 0.0) {
+        fVar7 = fVar9;
+      }
+      if (fVar8 - fVar9 < 0.0) {
+        fVar8 = fVar9;
+      }
+      iVar16 = iVar16 + -1;
+    } while (iVar16 != 0);
+  }
+  if ((fVar6 < fVar7) || (fVar8 < -fVar6)) {
+    FUN_82a8d478(0);
+  }
+  else {
+    if (((param_8 & 0xff) == 0) && ((float)((double)(fVar6 - fVar7) + dVar23) < *param_6)) {
+      *param_6 = fVar6 - fVar7;
+      param_6[2] = fVar1;
+      param_6[3] = fVar2;
+      param_6[4] = fVar3;
+      param_6[1] = param_7;
+    }
+    FUN_82a8d478(1);
+  }
+  return;
 }
 
 
 // 082618570  Phys_TestCircleToEdgeAxis  (physics/phys_coll_cylinderbrush.cpp:320)
 
-void Phys_TestCircleToEdgeAxis(void)
+void Phys_TestCircleToEdgeAxis
+               (undefined8 param_1,undefined8 param_2,float *param_3,float *param_4,longlong param_5
+               ,float *param_6)
 
 {
-  int iVar1;
-  float fVar2;
-  float fVar3;
-  undefined8 uVar4;
-  float *in_r6;
-  int in_r7;
-  int iVar5;
-  undefined1 auStack_b0 [16];
+  float fVar1;
+  uint uVar2;
+  int iVar3;
+  float *pfVar4;
+  undefined8 uVar5;
+  longlong lVar6;
+  ulonglong uVar7;
+  longlong lVar8;
+  double dVar9;
+  double dVar10;
+  double dVar11;
+  double dVar12;
+  double dVar13;
+  double dVar14;
+  double dVar15;
+  double dVar16;
+  float local_b0;
+  float local_ac;
+  float local_a8;
   float local_a0;
   float local_9c;
   float local_98;
+  undefined1 auStack_90 [144];
   
   FUN_82a8cfc4();
-  uVar4 = FUN_82a8d430();
-  iVar1 = *(int *)(in_r7 + 4);
-  if (2 < iVar1 - 1U) {
-                    /* WARNING: Subroutine does not return */
-    MyAssertHandler(0xffffffff82097778,0x14c,0,0xffffffff820977ec,iVar1 + -1,3);
+  uVar5 = FUN_82a8d430();
+  iVar3 = (int)param_5;
+  uVar2 = *(uint *)(iVar3 + 4);
+  uVar7 = (ulonglong)uVar2 - 1;
+  if (2 < (uVar7 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff82097778,0x14c,0,0xffffffff820977ec,uVar7,3);
   }
-  local_9c = in_r6[1];
-  local_a0 = *in_r6;
-  local_98 = in_r6[2];
-  fVar3 = SQRT(local_98 * local_98 + local_a0 * local_a0 + local_9c * local_9c);
-  fVar2 = 1.0;
-  if (-fVar3 < 0.0) {
-    fVar2 = fVar3;
+  local_9c = param_4[1];
+  local_a0 = *param_4;
+  local_98 = param_4[2];
+  dVar16 = 1.0;
+  dVar15 = 9.999999747378752e-06;
+  dVar10 = (double)SQRT(local_98 * local_98 + local_a0 * local_a0 + local_9c * local_9c);
+  dVar12 = dVar16;
+  if (-dVar10 < 0.0) {
+    dVar12 = dVar10;
   }
-  fVar2 = 1.0 / fVar2;
-  local_a0 = local_a0 * fVar2;
-  local_9c = local_9c * fVar2;
-  local_98 = local_98 * fVar2;
-  if (1e-05 <= fVar3) {
-    iVar5 = (iVar1 * 3 + 0xc) * 4;
-    iVar1 = iVar5 + in_r7;
-    if (1e-05 <= ABS(local_98 * *(float *)(iVar1 + 8) +
-                     *(float *)(iVar1 + 4) * local_9c + *(float *)(iVar5 + in_r7) * local_a0)) {
-                    /* WARNING: Subroutine does not return */
-      Vec3Cross(&local_a0,uVar4,auStack_b0);
+  fVar1 = (float)(1.0 / dVar12);
+  local_a0 = local_a0 * fVar1;
+  dVar14 = (double)local_a0;
+  local_9c = local_9c * fVar1;
+  dVar13 = (double)local_9c;
+  local_98 = local_98 * fVar1;
+  dVar12 = (double)local_98;
+  if (9.999999747378752e-06 <= dVar10) {
+    uVar7 = (ulonglong)uVar2 + 4;
+    lVar6 = (uVar7 + (uVar7 & 0x7fffffff) * 2 & 0x3fffffff) * 4;
+    lVar8 = lVar6 + param_5;
+    pfVar4 = (float *)lVar8;
+    dVar10 = (double)(float)(dVar12 * (double)pfVar4[2] +
+                            (double)(float)((double)pfVar4[1] * dVar13 +
+                                           (double)(float)((double)*(float *)((int)lVar6 + iVar3) *
+                                                          dVar14)));
+    if (9.999999747378752e-06 <= ABS(dVar10)) {
+      Vec3Cross(&local_a0,uVar5,&local_b0);
+      dVar11 = (double)local_b0;
+      dVar9 = (double)*param_3;
+      if ((*(float *)(iVar3 + 0x38) * local_a8 +
+           *(float *)(iVar3 + 0x34) * local_ac + (float)(dVar11 * (double)*(float *)(iVar3 + 0x30))
+           <= param_3[2] * local_a8 + (float)(dVar9 * dVar11 + (double)(local_ac * param_3[1]))) ||
+         (local_a8 * pfVar4[2] + pfVar4[1] * local_ac + (float)((double)*pfVar4 * dVar11) <= 0.0)) {
+        dVar10 = (double)(float)((double)((float)((double)param_6[2] - (double)param_3[2]) *
+                                          pfVar4[2] +
+                                         pfVar4[1] *
+                                         (float)((double)param_6[1] - (double)param_3[1]) +
+                                         *pfVar4 * (float)((double)*param_6 - dVar9)) / dVar10);
+        local_b0 = (float)((double)*param_6 - (double)(float)(dVar10 * dVar14 + dVar9));
+        local_ac = (float)((double)param_6[1] -
+                          (double)(float)(dVar10 * dVar13 + (double)param_3[1]));
+        local_a8 = (float)((double)param_6[2] -
+                          (double)(float)(dVar12 * dVar10 + (double)param_3[2]));
+        Vec3Cross(&local_b0,lVar8,auStack_90);
+        Vec3Cross(auStack_90,&local_a0,&local_b0);
+        dVar10 = (double)SQRT(local_b0 * local_b0 + local_a8 * local_a8 + local_ac * local_ac);
+        dVar12 = dVar16;
+        if (-dVar10 < 0.0) {
+          dVar12 = dVar10;
+        }
+        fVar1 = (float)(dVar16 / dVar12);
+        local_b0 = local_b0 * fVar1;
+        local_ac = local_ac * fVar1;
+        local_a8 = local_a8 * fVar1;
+        if (dVar15 <= dVar10) {
+          Phys_CylinderFaceTestAxis(dVar16,uVar5,param_2,param_5,&local_b0);
+          FUN_82a8d47c();
+          return;
+        }
+      }
     }
   }
   FUN_82a8d47c(1);
@@ -348,9 +571,12 @@ void Phys_CylinderFaceTestSeparatingAxes
   int iVar32;
   double dVar33;
   double dVar34;
-  undefined8 uVar35;
+  double dVar35;
   double dVar36;
   double dVar37;
+  double dVar38;
+  double dVar39;
+  double dVar40;
   float local_cb0;
   float local_cac;
   float local_ca8;
@@ -363,14 +589,12 @@ void Phys_CylinderFaceTestSeparatingAxes
   pfVar15 = (float *)FUN_82a8d430();
   piVar12 = (int *)param_2;
   if (0x100 < (uint)piVar12[1]) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82097778,0x177,0,0xffffffff82000bdc,0xffffffff820978b4);
   }
   iVar32 = (int)param_3;
   uVar27 = *(uint *)(iVar32 + 4);
   uVar30 = (ulonglong)uVar27 - 1;
   if (2 < (uVar30 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82097778,0x17a,0,0xffffffff820977ec,uVar30,3);
   }
   ((undefined4 *)param_4)[1] = 0;
@@ -378,13 +602,13 @@ void Phys_CylinderFaceTestSeparatingAxes
   local_ca8 = -pfVar15[2];
   local_cac = -pfVar15[1];
   local_cb0 = -*pfVar15;
-  uVar35 = 0;
+  dVar35 = 0.0;
   cVar16 = Phys_CylinderFaceTestAxis
                      (0,pfVar15,param_2,param_3,&local_cb0,0xffffffff82020000,param_4,1);
   if (cVar16 != '\0') {
     uVar30 = (ulonglong)uVar27 + 4;
     lVar28 = (uVar30 + (uVar30 & 0x7fffffff) * 2 & 0x3fffffff) * 4 + param_3;
-    cVar16 = Phys_CylinderFaceTestAxis(uVar35,pfVar15,param_2,param_3,lVar28);
+    cVar16 = Phys_CylinderFaceTestAxis(dVar35,pfVar15,param_2,param_3,lVar28);
     if (cVar16 != '\0') {
       uVar27 = piVar12[1];
       uVar21 = (ulonglong)uVar27;
@@ -469,12 +693,45 @@ void Phys_CylinderFaceTestSeparatingAxes
       else {
         uVar30 = 3;
         if (uVar21 != 0) {
-                    /* WARNING: Subroutine does not return */
-          Vec3Cross(lVar28,local_c90,&local_cb0);
+          pfVar20 = local_c90;
+          uVar17 = uVar30;
+          do {
+            Vec3Cross(lVar28,pfVar20,&local_cb0);
+            dVar40 = (double)local_cb0;
+            dVar39 = (double)local_cac;
+            dVar38 = (double)local_ca8;
+            if (dVar35 < (double)(float)((double)pfVar15[2] * dVar38 +
+                                        (double)(float)((double)pfVar15[1] * dVar39 +
+                                                       (double)(float)((double)*pfVar15 * dVar40))))
+            {
+              dVar40 = -dVar40;
+              dVar39 = -dVar39;
+              dVar38 = -dVar38;
+            }
+            Vec3Cross(pfVar20,pfVar15,&local_ca0);
+            dVar34 = (double)SQRT((float)(dVar40 * dVar40 +
+                                         (double)(float)(dVar38 * dVar38 +
+                                                        (double)(float)(dVar39 * dVar39))));
+            dVar33 = dVar37;
+            if (-dVar34 < 0.0) {
+              dVar33 = dVar34;
+            }
+            dVar33 = (double)(float)(dVar37 / dVar33);
+            local_cb0 = (float)(dVar33 * dVar40);
+            local_cac = (float)(dVar39 * dVar33);
+            local_ca8 = (float)(dVar38 * dVar33);
+            if ((dVar36 < dVar34) &&
+               (cVar16 = Phys_CylinderFaceTestAxis(dVar35,pfVar15,param_2,param_3,&local_cb0),
+               cVar16 == '\0')) goto LAB_826188f8;
+            uVar30 = uVar17 + 1;
+            uVar21 = (ulonglong)(uint)piVar12[1];
+            pfVar20 = pfVar20 + 3;
+            uVar19 = uVar17 - 2;
+            uVar17 = uVar30;
+          } while ((uVar19 & 0xffffffff) < uVar21);
         }
       }
       if ((uVar30 & 0xffffffff) != (uVar21 + 3 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff82097778,0x1ab,0,0xffffffff82000bdc,0xffffffff82097890);
       }
       uVar29 = 0;
@@ -490,18 +747,18 @@ void Phys_CylinderFaceTestSeparatingAxes
           local_cac = pfVar18[1] * fVar1 + local_cac;
           local_ca8 = pfVar18[2] * fVar1 + local_ca8;
           local_cb0 = *pfVar18 * fVar1 + local_cb0;
-          dVar34 = (double)SQRT(local_cb0 * local_cb0 +
+          dVar39 = (double)SQRT(local_cb0 * local_cb0 +
                                 local_ca8 * local_ca8 + local_cac * local_cac);
-          dVar33 = dVar37;
-          if (-dVar34 < 0.0) {
-            dVar33 = dVar34;
+          dVar38 = dVar37;
+          if (-dVar39 < 0.0) {
+            dVar38 = dVar39;
           }
-          fVar1 = (float)(dVar37 / dVar33);
+          fVar1 = (float)(dVar37 / dVar38);
           local_cb0 = fVar1 * local_cb0;
           local_cac = fVar1 * local_cac;
           local_ca8 = local_ca8 * fVar1;
-          if ((dVar36 < dVar34) &&
-             (cVar16 = Phys_CylinderFaceTestAxis(uVar35,pfVar15,param_2,param_3,&local_cb0),
+          if ((dVar36 < dVar39) &&
+             (cVar16 = Phys_CylinderFaceTestAxis(dVar35,pfVar15,param_2,param_3,&local_cb0),
              cVar16 == '\0')) goto LAB_826188f8;
           uVar27 = piVar12[1];
           uVar29 = uVar29 + 1;
@@ -510,7 +767,6 @@ void Phys_CylinderFaceTestSeparatingAxes
         } while (uVar29 < uVar27);
       }
       if ((uVar30 & 0xffffffff) != (((ulonglong)uVar27 & 0x7fffffff) * 2 + 3 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff82097778,0x1bc,0,0xffffffff82000bdc,0xffffffff82097864);
       }
       fVar1 = *(float *)(iVar32 + 0x8c);
@@ -540,12 +796,11 @@ void Phys_CylinderFaceTestSeparatingAxes
           iVar32 = iVar32 + 0xc;
         } while (uVar29 < uVar27);
       }
-      if ((uVar30 & 0xffffffff) == ((ulonglong)uVar27 & 0x3fffffff) * 4 + 3) {
-        FUN_82a8d47c(1);
-        return;
+      if ((uVar30 & 0xffffffff) != ((ulonglong)uVar27 & 0x3fffffff) * 4 + 3) {
+        MyAssertHandler(0xffffffff82097778,0x1ca,0,0xffffffff82000bdc,0xffffffff82097838);
       }
-                    /* WARNING: Subroutine does not return */
-      MyAssertHandler(0xffffffff82097778,0x1ca,0,0xffffffff82000bdc,0xffffffff82097838);
+      FUN_82a8d47c(1);
+      return;
     }
   }
 LAB_826188f8:
@@ -556,52 +811,472 @@ LAB_826188f8:
 
 // 082618F50  Phys_ClipCylinderEdgeToPoly  (physics/phys_coll_cylinderbrush.cpp:464)
 
-void Phys_ClipCylinderEdgeToPoly(void)
+void Phys_ClipCylinderEdgeToPoly
+               (undefined8 param_1,undefined8 param_2,undefined4 *param_3,int param_4,
+               undefined8 param_5,undefined8 param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  float fVar5;
+  float fVar6;
+  int iVar7;
+  float *pfVar8;
+  double dVar9;
+  float local_50;
+  float local_4c;
+  float local_48;
+  float local_40;
+  float local_3c;
+  float local_38;
+  
+  iVar7 = FUN_82a8cfd8();
+  pfVar8 = (float *)((*(int *)(param_4 + 4) + 4) * 0xc + param_4);
+  fVar1 = *pfVar8;
+  fVar2 = -(pfVar8[2] * *(float *)(iVar7 + 0x10) +
+           pfVar8[1] * *(float *)(iVar7 + 0xc) + fVar1 * *(float *)(iVar7 + 8));
+  fVar3 = fVar1 * fVar2 + *(float *)(iVar7 + 8);
+  fVar5 = pfVar8[2] * fVar2 + *(float *)(iVar7 + 0x10);
+  fVar4 = pfVar8[1] * fVar2 + *(float *)(iVar7 + 0xc);
+  fVar2 = SQRT(fVar4 * fVar4 + fVar5 * fVar5 + fVar3 * fVar3);
+  fVar6 = 1.0;
+  if (-fVar2 < 0.0) {
+    fVar6 = fVar2;
+  }
+  fVar6 = 1.0 / fVar6;
+  if (1e-05 <= fVar2) {
+    fVar2 = *(float *)(param_4 + 0x84);
+    local_40 = fVar2 * fVar6 * fVar3 + *(float *)(param_4 + 0x30);
+    local_3c = fVar2 * fVar6 * fVar4 + *(float *)(param_4 + 0x34);
+    local_38 = fVar5 * fVar6 * fVar2 + *(float *)(param_4 + 0x38);
+    fVar2 = *(float *)(param_4 + 0x8c);
+    fVar3 = -fVar2;
+    local_50 = fVar1 * fVar2 + local_40;
+    local_4c = pfVar8[1] * fVar2 + local_3c;
+    local_48 = pfVar8[2] * fVar2 + local_38;
+    local_40 = *pfVar8 * fVar3 + local_40;
+    local_3c = pfVar8[1] * fVar3 + local_3c;
+    local_38 = pfVar8[2] * fVar3 + local_38;
+    iVar7 = Phys_ClipLineSegmentAgainstPoly(param_2,*param_3,param_3[1],&local_50,&local_40);
+    if (iVar7 != 0) {
+      pfVar8 = (float *)param_2;
+      dVar9 = -0.5;
+      if (-0.5 <= pfVar8[3] - (pfVar8[2] * local_48 + pfVar8[1] * local_4c + *pfVar8 * local_50)) {
+        Phys_AddContactData(param_6);
+      }
+      if (dVar9 <= (double)(pfVar8[3] -
+                           (pfVar8[2] * local_38 + *pfVar8 * local_40 + pfVar8[1] * local_3c))) {
+        Phys_AddContactData(param_6);
+      }
+    }
+  }
+  return;
 }
 
 
 // 082619130  Phys_IntersectionOfCircleWithPlane  (physics/phys_coll_cylinderbrush.cpp:493)
 
-void Phys_IntersectionOfCircleWithPlane(void)
+void Phys_IntersectionOfCircleWithPlane
+               (undefined8 param_1,float *param_2,float *param_3,undefined8 param_4,float *param_5,
+               float *param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  float fVar5;
+  float *pfVar6;
+  double dVar7;
+  double extraout_f1;
+  double dVar8;
+  double dVar9;
+  double dVar10;
+  double dVar11;
+  double dVar12;
+  double dVar13;
+  float local_90;
+  float local_8c;
+  float local_88;
+  float local_80;
+  float local_7c;
+  float local_78;
+  float local_70;
+  float local_6c;
+  float local_68;
+  
   FUN_82a8cfdc();
+  pfVar6 = (float *)FUN_82a8d42c();
+  dVar11 = (double)param_3[1];
+  dVar9 = (double)*pfVar6;
+  dVar10 = (double)*param_3;
+  dVar8 = (double)param_3[2];
+  dVar12 = 0.0;
+  dVar7 = (double)(float)(dVar8 * (double)pfVar6[2] +
+                         (double)(float)(dVar10 * dVar9 +
+                                        (double)(float)(dVar11 * (double)pfVar6[1])));
+  if (0.0 < dVar7) {
+    dVar10 = -dVar10;
+    dVar11 = -dVar11;
+    dVar8 = -dVar8;
+    dVar7 = -dVar7;
+  }
+  local_8c = (float)dVar11;
+  local_88 = (float)dVar8;
+  local_90 = (float)dVar10;
+  fVar1 = (float)(dVar11 * dVar7 + -(double)pfVar6[1]);
+  fVar2 = (float)(dVar8 * dVar7 + -(double)pfVar6[2]);
+  fVar3 = (float)(dVar10 * dVar7 + -dVar9);
+  fVar4 = fVar3 * fVar3 + fVar2 * fVar2 + fVar1 * fVar1;
+  if (1e-10 <= fVar4) {
+    local_78 = 1.0 / SQRT(fVar4);
+    local_80 = fVar3 * local_78;
+    dVar11 = (double)local_80;
+    local_7c = fVar1 * local_78;
+    dVar8 = (double)local_7c;
+    local_78 = fVar2 * local_78;
+    dVar10 = (double)local_78;
+    dVar13 = (double)((float)((double)pfVar6[2] * (double)param_2[2] +
+                             (double)(float)((double)pfVar6[1] * (double)param_2[1] +
+                                            (double)(float)((double)*param_2 * dVar9))) - pfVar6[3])
+    ;
+    dVar9 = (double)((float)((double)pfVar6[2] *
+                             (double)(float)(dVar10 * extraout_f1 + (double)param_2[2]) +
+                            (double)(float)((double)pfVar6[1] *
+                                            (double)(float)(dVar8 * extraout_f1 + (double)param_2[1]
+                                                           ) +
+                                           (double)(float)(dVar9 * (double)(float)(dVar11 * 
+                                                  extraout_f1 + (double)*param_2)))) - pfVar6[3]);
+    dVar7 = extraout_f1;
+    Vec3Cross(&local_80,&local_90,&local_70);
+    if (dVar9 < dVar13) {
+      dVar9 = (double)((float)(dVar13 * dVar7) / (float)(dVar13 - dVar9));
+      dVar7 = (double)(float)(dVar7 * dVar7 - (double)(float)(dVar9 * dVar9));
+      if (dVar12 < dVar7) {
+        fVar4 = (float)SQRT(dVar7);
+        fVar1 = (float)(dVar11 * dVar9 + (double)*param_2);
+        fVar2 = (float)(dVar8 * dVar9 + (double)param_2[1]);
+        fVar3 = (float)(dVar10 * dVar9 + (double)param_2[2]);
+        fVar5 = -fVar4;
+        *param_5 = local_70 * fVar4 + fVar1;
+        param_5[1] = local_6c * fVar4 + fVar2;
+        param_5[2] = local_68 * fVar4 + fVar3;
+        *param_6 = local_70 * fVar5 + fVar1;
+        param_6[1] = local_6c * fVar5 + fVar2;
+        param_6[2] = local_68 * fVar5 + fVar3;
+        FUN_82a8d478(2);
+        return;
+      }
+    }
+  }
+  FUN_82a8d478(0);
+  return;
 }
 
 
 // 082619308  Phys_PushEdgeAwayFromCylinderCircle  (physics/phys_coll_cylinderbrush.cpp:553)
 
-void Phys_PushEdgeAwayFromCylinderCircle(void)
+void Phys_PushEdgeAwayFromCylinderCircle
+               (undefined8 param_1,float *param_2,float *param_3,undefined8 param_4,int param_5,
+               undefined8 param_6,undefined8 param_7)
 
 {
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  float *pfVar5;
+  float *pfVar7;
+  ulonglong uVar6;
+  int iVar8;
+  int iVar9;
+  double dVar10;
+  double dVar11;
+  double dVar12;
+  double dVar13;
+  double dVar14;
+  double dVar15;
+  float local_b0;
+  float local_ac;
+  float local_a8;
+  float local_a0;
+  float local_9c;
+  float local_98;
+  float local_94;
+  float local_90 [3];
+  undefined1 auStack_84 [132];
+  
   FUN_82a8cfc4();
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8d434();
+  pfVar7 = (float *)FUN_82a8d434();
+  iVar8 = *(int *)(param_5 + 4);
+  if (2 < iVar8 - 1U) {
+    MyAssertHandler(0xffffffff82097778,0x237,0,0xffffffff820977ec,iVar8 + -1,3);
+  }
+  local_ac = param_3[1];
+  local_b0 = *param_3;
+  local_a8 = param_3[2];
+  dVar15 = 1.0;
+  dVar10 = (double)SQRT(local_a8 * local_a8 + local_b0 * local_b0 + local_ac * local_ac);
+  dVar12 = dVar15;
+  if (-dVar10 < 0.0) {
+    dVar12 = dVar10;
+  }
+  fVar1 = (float)(1.0 / dVar12);
+  local_b0 = local_b0 * fVar1;
+  dVar14 = (double)local_b0;
+  local_ac = local_ac * fVar1;
+  dVar13 = (double)local_ac;
+  local_a8 = local_a8 * fVar1;
+  dVar12 = (double)local_a8;
+  if (9.999999747378752e-06 <= dVar10) {
+    Vec3Cross(&local_b0,param_4,&local_a0);
+    dVar11 = (double)SQRT(local_a0 * local_a0 + local_98 * local_98 + local_9c * local_9c);
+    dVar10 = dVar15;
+    if (-dVar11 < 0.0) {
+      dVar10 = dVar11;
+    }
+    fVar1 = (float)(dVar15 / dVar10);
+    local_a0 = local_a0 * fVar1;
+    local_9c = local_9c * fVar1;
+    local_98 = local_98 * fVar1;
+    if (dVar11 <= 0.0010000000474974513) {
+      MyAssertHandler(0xffffffff82097778,0x23f,0,0xffffffff82000bdc,0xffffffff820978e8);
+    }
+    pfVar5 = (float *)param_4;
+    iVar9 = (iVar8 * 3 + 0xc) * 4;
+    iVar8 = iVar9 + param_5;
+    dVar10 = 0.0;
+    local_94 = local_98 * pfVar7[2] + *pfVar7 * local_a0 + pfVar7[1] * local_9c;
+    fVar4 = *(float *)(iVar9 + param_5);
+    fVar1 = *(float *)(iVar8 + 8);
+    fVar2 = *(float *)(iVar8 + 4);
+    fVar3 = *(float *)(param_5 + 0x8c);
+    if (0.0 <= fVar1 * pfVar5[2] + fVar4 * *pfVar5 + pfVar5[1] * fVar2) {
+      local_b0 = fVar4 * fVar3 + *(float *)(param_5 + 0x30);
+      local_ac = fVar2 * fVar3 + *(float *)(param_5 + 0x34);
+    }
+    else {
+      fVar3 = -fVar3;
+      local_b0 = fVar4 * fVar3 + *(float *)(param_5 + 0x30);
+      local_ac = fVar2 * fVar3 + *(float *)(param_5 + 0x34);
+    }
+    local_a8 = fVar1 * fVar3 + *(float *)(param_5 + 0x38);
+    uVar6 = Phys_IntersectionOfCircleWithPlane
+                      ((double)*(float *)(param_5 + 0x84),&local_a0,&local_b0);
+    if ((uVar6 & 0xffffffff) != 0) {
+      local_a0 = (float)dVar14;
+      local_9c = (float)dVar13;
+      local_98 = (float)dVar12;
+      local_94 = (float)((double)param_2[2] * dVar12 +
+                        (double)(float)((double)param_2[1] * dVar13 +
+                                       (double)(float)((double)*param_2 * dVar14)));
+      dVar15 = (double)(pfVar5[2] * pfVar7[2] + *pfVar7 * *pfVar5 + pfVar7[1] * pfVar5[1]);
+      iVar8 = Phys_ClipLineSegmentAgainstPlane(local_90,auStack_84,&local_a0);
+      if (iVar8 != 0) {
+        local_9c = (float)-dVar13;
+        local_a0 = (float)-dVar14;
+        local_98 = (float)-dVar12;
+        local_94 = (float)(-dVar12 * (double)pfVar7[2] +
+                          (double)(float)((double)*pfVar7 * -dVar14 +
+                                         (double)(float)((double)pfVar7[1] * -dVar13)));
+        iVar8 = Phys_ClipLineSegmentAgainstPlane(local_90,auStack_84,&local_a0);
+        if ((iVar8 != 0) && ((uVar6 & 0xffffffff) != 0)) {
+          pfVar7 = local_90;
+          do {
+            if (dVar10 <= (double)(float)((double)(pfVar7[2] * pfVar5[2] +
+                                                  pfVar7[1] * pfVar5[1] + *pfVar5 * *pfVar7) -
+                                         dVar15)) {
+              Phys_AddContactData(param_7);
+            }
+            uVar6 = uVar6 - 1;
+            pfVar7 = pfVar7 + 3;
+          } while (uVar6 != 0);
+        }
+      }
+    }
+  }
+  FUN_82a8d480();
+  return;
 }
 
 
 // 082619650  Phys_ClipCylinderEndcapToPoly  (physics/phys_coll_cylinderbrush.cpp:610)
 
-void Phys_ClipCylinderEndcapToPoly(void)
+void Phys_ClipCylinderEndcapToPoly
+               (undefined8 param_1,undefined8 param_2,int param_3,undefined8 param_4,
+               undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
+  uint uVar1;
+  float fVar2;
+  float *pfVar3;
+  float *pfVar4;
+  double dVar5;
+  double dVar6;
+  double dVar7;
+  double dVar8;
+  double dVar9;
+  double dVar10;
+  double dVar11;
+  double dVar12;
+  double dVar13;
+  double dVar14;
+  double dVar15;
+  double dVar16;
+  double dVar17;
+  float local_170;
+  float local_16c;
+  float local_168;
+  float local_160;
+  float local_15c;
+  float local_158;
+  float *local_150;
+  undefined4 local_14c;
+  float local_148;
+  float local_144;
+  float local_140;
+  float local_138;
+  float local_134;
+  float local_130;
+  float local_120;
+  float local_11c;
+  float local_118;
+  float local_114;
+  float local_110;
+  float local_10c;
+  float local_108;
+  float local_104;
+  float local_100;
+  float local_fc;
+  float local_f8;
+  float local_f4;
+  float local_f0;
+  float local_ec;
+  float local_e8;
+  float local_e4;
+  float local_e0;
+  float local_dc;
+  float local_d8;
+  float local_d4;
+  float local_d0;
+  float local_cc;
+  float local_c8;
+  float local_c4;
+  
   FUN_82a8cfd0();
+  pfVar3 = (float *)FUN_82a8d408();
+  uVar1 = *(uint *)(param_3 + 4);
+  if (2 < ((ulonglong)uVar1 - 1 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff82097778,0x27f,0,0xffffffff820977ec,(ulonglong)uVar1 - 1,3);
+  }
+  dVar11 = 0.0;
+  pfVar4 = (float *)((uVar1 + 4) * 0xc + param_3);
+  dVar13 = (double)pfVar4[1];
+  dVar14 = (double)*pfVar4;
+  dVar12 = (double)pfVar4[2];
+  dVar5 = (double)(float)(dVar12 * (double)pfVar3[2] +
+                         (double)(float)(dVar14 * (double)*pfVar3 +
+                                        (double)(float)(dVar13 * (double)pfVar3[1])));
+  if (0.0 < dVar5) {
+    dVar14 = -dVar14;
+    dVar13 = -dVar13;
+    dVar12 = -dVar12;
+    dVar5 = -dVar5;
+  }
+  dVar9 = -(double)pfVar3[1];
+  local_134 = (float)dVar9;
+  dVar7 = -(double)pfVar3[2];
+  local_130 = (float)dVar7;
+  dVar6 = -(double)*pfVar3;
+  local_138 = (float)dVar6;
+  local_158 = (float)dVar12;
+  local_15c = (float)dVar13;
+  local_160 = (float)dVar14;
+  local_16c = (float)(dVar13 * dVar5 + dVar9);
+  local_168 = (float)(dVar12 * dVar5 + dVar7);
+  local_170 = (float)(dVar14 * dVar5 + dVar6);
+  fVar2 = local_170 * local_170 + local_168 * local_168 + local_16c * local_16c;
+  if (1e-10 <= fVar2) {
+    fVar2 = 1.0 / SQRT(fVar2);
+    local_170 = local_170 * fVar2;
+    local_16c = local_16c * fVar2;
+    local_168 = local_168 * fVar2;
+  }
+  else {
+    pfVar4 = (float *)((uVar1 % 3 + 5) * 0xc + param_3);
+    local_170 = *pfVar4;
+    local_16c = pfVar4[1];
+    local_168 = pfVar4[2];
+  }
+  dVar17 = (double)local_170;
+  dVar16 = (double)local_16c;
+  dVar15 = (double)local_168;
+  Vec3Cross(&local_170,&local_160,&local_148);
+  dVar9 = (double)*(float *)(param_3 + 0x84);
+  dVar7 = (double)(float)(dVar9 * dVar11);
+  dVar6 = (double)*(float *)(param_3 + 0x8c);
+  local_cc = (float)(dVar6 * dVar14 + (double)*(float *)(param_3 + 0x30));
+  local_c8 = (float)(dVar6 * dVar13 + (double)*(float *)(param_3 + 0x34));
+  dVar13 = (double)(float)(dVar9 * 0.7071067690849304);
+  dVar11 = (double)(float)(dVar9 * -0.7071067690849304);
+  dVar5 = (double)local_148;
+  dVar10 = (double)local_144;
+  dVar8 = (double)local_140;
+  dVar14 = (double)(float)(dVar9 * -1.0);
+  local_c4 = (float)(dVar12 * dVar6 + (double)*(float *)(param_3 + 0x38));
+  local_108 = (float)(dVar5 * dVar7 + (double)(float)(dVar9 * dVar17)) + local_cc;
+  local_104 = (float)(dVar10 * dVar7 + (double)(float)(dVar16 * dVar9)) + local_c8;
+  local_120 = (float)(dVar5 * dVar9 + (double)(float)(dVar7 * dVar17)) + local_cc;
+  local_11c = (float)(dVar10 * dVar9 + (double)(float)(dVar16 * dVar7)) + local_c8;
+  local_118 = (float)(dVar8 * dVar9 + (double)(float)(dVar15 * dVar7)) + local_c4;
+  local_114 = (float)(dVar5 * dVar13 + (double)(float)(dVar13 * dVar17)) + local_cc;
+  local_110 = (float)(dVar10 * dVar13 + (double)(float)(dVar16 * dVar13)) + local_c8;
+  local_10c = (float)(dVar8 * dVar13 + (double)(float)(dVar15 * dVar13)) + local_c4;
+  local_100 = (float)(dVar8 * dVar7 + (double)(float)(dVar15 * dVar9)) + local_c4;
+  local_fc = (float)(dVar5 * dVar11 + (double)(float)(dVar13 * dVar17)) + local_cc;
+  local_150 = &local_120;
+  local_14c = 8;
+  local_f4 = (float)(dVar8 * dVar11 + (double)(float)(dVar15 * dVar13)) + local_c4;
+  local_f0 = (float)(dVar5 * dVar14 + (double)(float)(dVar7 * dVar17)) + local_cc;
+  local_ec = (float)(dVar10 * dVar14 + (double)(float)(dVar16 * dVar7)) + local_c8;
+  local_e8 = (float)(dVar8 * dVar14 + (double)(float)(dVar15 * dVar7)) + local_c4;
+  local_e4 = (float)(dVar5 * dVar11 + (double)(float)(dVar11 * dVar17)) + local_cc;
+  local_e0 = (float)(dVar10 * dVar11 + (double)(float)(dVar16 * dVar11)) + local_c8;
+  local_f8 = (float)(dVar10 * dVar11 + (double)(float)(dVar16 * dVar13)) + local_c8;
+  local_dc = (float)(dVar8 * dVar11 + (double)(float)(dVar15 * dVar11)) + local_c4;
+  local_d8 = (float)(dVar5 * dVar7 + (double)(float)(dVar14 * dVar17)) + local_cc;
+  local_d0 = (float)(dVar8 * dVar7 + (double)(float)(dVar15 * dVar14)) + local_c4;
+  local_d4 = (float)(dVar10 * dVar7 + (double)(float)(dVar16 * dVar14)) + local_c8;
+  local_cc = (float)(dVar5 * dVar13 + (double)(float)(dVar11 * dVar17)) + local_cc;
+  local_c8 = (float)(dVar10 * dVar13 + (double)(float)(dVar16 * dVar11)) + local_c8;
+  local_c4 = (float)(dVar8 * dVar13 + (double)(float)(dVar15 * dVar11)) + local_c4;
+  Phys_ProjectFaceOntoFaceAndClip(pfVar3,param_2,&local_150,param_4,param_5,&local_138);
+  FUN_82a8d454();
+  return;
 }
 
 
 // 0826199E0  Phys_PushLinesAway  (physics/phys_coll_cylinderbrush.cpp:676)
 
-void Phys_PushLinesAway(void)
+void Phys_PushLinesAway(undefined8 param_1,undefined8 param_2,float *param_3,float *param_4,
+                       undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  undefined8 uVar1;
+  float local_50;
+  float local_48;
+  float local_44;
+  float local_40;
+  
+  uVar1 = FUN_82a8cfd4();
+  ClosestApproachOfTwoLines();
+  local_48 = *param_4 * local_50 + *param_3;
+  local_44 = param_4[1] * local_50 + param_3[1];
+  local_40 = param_4[2] * local_50 + param_3[2];
+  Phys_AddContactData(uVar1,param_7,param_2,param_5,&local_48,param_8);
+  return;
 }
 
 
@@ -643,8 +1318,8 @@ void Phys_CollideCylinderWithFace
   {
     uVar8 = (ulonglong)local_6c;
     if (uVar8 == 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82097778,0x2c3,0,0xffffffff82000bdc,0xffffffff82097928);
+      uVar8 = (ulonglong)local_6c;
     }
     if (uVar8 == 1) {
       pfVar10 = (float *)((uVar1 + 4) * 0xc + iVar2);
@@ -685,8 +1360,8 @@ void Phys_CollideCylinderWithFace
           uVar9 = uVar9 - puVar3[1];
           local_6c = (uint)uVar9;
           if (((ulonglong)puVar3[1] & 0x7fffffff) << 1 <= (uVar9 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
             MyAssertHandler(0xffffffff82097778,0x2ee,0,0xffffffff82000bdc,0xffffffff820978f8);
+            uVar9 = (ulonglong)local_6c;
           }
           uVar8 = (uVar9 & 0xffffffff) >> 1;
           local_6c = (uint)uVar8;
@@ -734,6 +1409,209 @@ double Phys_DistanceOfCylinderFromPlane(float *param_1,int param_2)
   }
   return -(double)(SQRT(-(fVar1 * fVar1 - 1.0)) * *(float *)(param_2 + 0x84) -
                   -(*(float *)(param_2 + 0x8c) * fVar1 - fVar2));
+}
+
+
+// 082619FF8  Phys_CollideCylinderWithBrush  (physics/phys_coll_cylinderbrush.cpp:792)
+
+void Phys_CollideCylinderWithBrush
+               (undefined8 param_1,ulonglong param_2,longlong param_3,undefined8 param_4)
+
+{
+  ushort uVar1;
+  ushort *puVar2;
+  float fVar3;
+  int iVar5;
+  undefined8 uVar4;
+  undefined1 *puVar6;
+  int iVar7;
+  longlong lVar8;
+  ulonglong uVar9;
+  int iVar10;
+  undefined1 *puVar11;
+  undefined1 *puVar12;
+  int iVar13;
+  float *pfVar15;
+  longlong lVar14;
+  ulonglong uVar16;
+  double dVar17;
+  double dVar18;
+  double dVar19;
+  double dVar20;
+  double dVar21;
+  double dVar22;
+  double dVar23;
+  undefined1 *local_db0;
+  int local_dac;
+  float local_da0;
+  float local_d9c;
+  float local_d98;
+  float local_d94;
+  float local_d90;
+  float local_d8c;
+  float local_d88;
+  float local_d84;
+  float local_d80;
+  float local_d7c;
+  float local_d78;
+  float local_d74;
+  undefined1 auStack_d70 [16];
+  undefined1 auStack_d60 [80];
+  undefined1 local_d10 [8];
+  float local_d08 [22];
+  undefined1 auStack_cb0 [3248];
+  
+  FUN_82a8cfb0();
+  iVar5 = FUN_82a8d430();
+  if (*(int *)((int)param_4 + 8) <= *(int *)((int)param_4 + 4)) {
+    MyAssertHandler(0xffffffff82097778,0x329,0,0xffffffff82000bdc,0xffffffff8209677c);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82096698,0xbb,0,0xffffffff82000bdc,0xffffffff82097058);
+  }
+  uVar9 = 0xffffffffffffffff;
+  dVar18 = 0.0;
+  dVar19 = -3.4028234663852886e+38;
+  local_da0 = 0.0;
+  local_d9c = 0.0;
+  local_d98 = 0.0;
+  local_d94 = 0.0;
+  CM_BuildAxialPlanes(iVar5,local_d10);
+  uVar16 = 0;
+  pfVar15 = local_d08;
+  do {
+    dVar17 = (double)Phys_DistanceOfCylinderFromPlane(pfVar15 + -2,param_3);
+    if (dVar18 <= dVar17) goto LAB_8261a504;
+    if (5 < (uVar16 & 0xffffffff)) {
+      MyAssertHandler(0xffffffff82096698,0xa1,0,0xffffffff820966f0,uVar16,6);
+      MyAssertHandler(0xffffffff82096698,0xa8,0,0xffffffff820966f0,uVar16,6);
+    }
+    puVar2 = (ushort *)param_2;
+    if ((*(char *)((((uint)uVar16 & 1) + 10) * 3 + ((uint)uVar16 >> 1) + (int)puVar2) != '\0') &&
+       (dVar19 < dVar17)) {
+      local_da0 = pfVar15[-2];
+      local_d9c = pfVar15[-1];
+      local_d98 = *pfVar15;
+      local_d94 = pfVar15[1];
+      uVar9 = uVar16;
+      dVar19 = dVar17;
+    }
+    uVar16 = uVar16 + 1;
+    pfVar15 = pfVar15 + 4;
+  } while ((uVar16 & 0xffffffff) < 6);
+  uVar1 = *puVar2;
+  uVar16 = 0;
+  if ((ulonglong)uVar1 != 0) {
+    iVar10 = *(int *)(puVar2 + 2);
+    lVar8 = 0;
+    do {
+      pfVar15 = *(float **)((int)lVar8 + iVar10);
+      iVar7 = (int)lVar8 + iVar10;
+      local_d80 = *pfVar15;
+      dVar23 = (double)local_d80;
+      local_d7c = pfVar15[1];
+      dVar22 = (double)local_d7c;
+      local_d78 = pfVar15[2];
+      dVar21 = (double)local_d78;
+      local_d74 = pfVar15[3];
+      dVar20 = (double)local_d74;
+      dVar17 = (double)Phys_DistanceOfCylinderFromPlane(&local_d80,param_3);
+      if (dVar18 <= dVar17) goto LAB_8261a504;
+      if ((*(char *)(iVar7 + 7) != '\0') && (dVar19 < dVar17)) {
+        local_da0 = (float)dVar23;
+        local_d9c = (float)dVar22;
+        uVar9 = uVar16 + 6;
+        local_d98 = (float)dVar21;
+        local_d94 = (float)dVar20;
+        dVar19 = dVar17;
+      }
+      uVar16 = uVar16 + 1;
+      lVar8 = lVar8 + 8;
+    } while ((uVar16 & 0xffffffff) < (ulonglong)uVar1);
+  }
+  iVar10 = (int)uVar9;
+  if (-1 < iVar10) {
+    CM_BuildAxialPlanes(iVar5,auStack_d70);
+    local_db0 = auStack_cb0;
+    Phys_GetWindingForBrushFace2(iVar5,param_2,uVar9,&local_db0,0x100,auStack_d70);
+    iVar7 = (int)param_3;
+    if (*(char *)(DAT_839967ac + 0x10) != '\0') {
+      Phys_DrawPoly(*(undefined4 *)(iVar7 + 0xa0),&local_db0,0xffffffff8219f5a0);
+    }
+    if ((ulonglong)*puVar2 + 6 <= (uVar9 & 0xffffffff)) {
+      MyAssertHandler(0xffffffff82097778,0x33a,0,0xffffffff820971e8,uVar9);
+    }
+    uVar4 = Phys_GetSurfaceFlagsFromBrush(param_2,uVar9);
+    Phys_CollideCylinderWithFace(&local_da0,&local_db0,param_3,uVar4,param_4);
+    if (*(char *)(iVar7 + 0x9c) != '\0') {
+      uVar9 = 0;
+      puVar12 = auStack_d70;
+      pfVar15 = (float *)(iVar5 + 0xc);
+      puVar11 = auStack_d60;
+      lVar8 = param_3 + 0x30;
+      do {
+        fVar3 = *(float *)lVar8 - pfVar15[-3];
+        if (-*pfVar15 <= fVar3) {
+          if (((*pfVar15 < fVar3) && (lVar14 = uVar9 + 1, (int)lVar14 != iVar10)) &&
+             (Phys_GetWindingForBrushFace2(iVar5,param_2,lVar14,&local_db0,0x100,auStack_d70),
+             local_dac != 0)) {
+            if (*(char *)(DAT_839967ac + 0x10) != '\0') {
+              Phys_DrawPoly(*(undefined4 *)(iVar7 + 0xa0),&local_db0,0xffffffff8219f5a0);
+            }
+            uVar4 = Phys_GetSurfaceFlagsFromBrush(param_2,lVar14);
+            puVar6 = puVar11;
+            goto LAB_8261a3e0;
+          }
+        }
+        else if (((int)uVar9 != iVar10) &&
+                (Phys_GetWindingForBrushFace2(iVar5,param_2,uVar9,&local_db0,0x100,auStack_d70),
+                local_dac != 0)) {
+          if (*(char *)(DAT_839967ac + 0x10) != '\0') {
+            Phys_DrawPoly(*(undefined4 *)(iVar7 + 0xa0),&local_db0,0xffffffff8219f5a0);
+          }
+          uVar4 = Phys_GetSurfaceFlagsFromBrush(param_2,uVar9);
+          puVar6 = puVar12;
+LAB_8261a3e0:
+          Phys_CollideCylinderWithFace(puVar6,&local_db0,param_3,uVar4,param_4);
+        }
+        uVar9 = uVar9 + 2;
+        lVar8 = lVar8 + 4;
+        pfVar15 = pfVar15 + 1;
+        puVar12 = puVar12 + 0x20;
+        puVar11 = puVar11 + 0x20;
+      } while ((uVar9 & 0xffffffff) < 6);
+      if (*puVar2 != 0) {
+        iVar13 = 0;
+        lVar8 = 6;
+        do {
+          if (iVar10 != (int)lVar8) {
+            pfVar15 = *(float **)(*(int *)(puVar2 + 2) + iVar13);
+            if ((pfVar15[3] <
+                 *(float *)(iVar7 + 0x38) * pfVar15[2] +
+                 *(float *)(iVar7 + 0x34) * pfVar15[1] + *pfVar15 * *(float *)(param_3 + 0x30)) &&
+               (Phys_GetWindingForBrushFace2(iVar5,param_2,lVar8,&local_db0,0x100,auStack_d70),
+               local_dac != 0)) {
+              if (*(char *)(DAT_839967ac + 0x10) != '\0') {
+                Phys_DrawPoly(*(undefined4 *)(iVar7 + 0xa0),&local_db0,0xffffffff8219f5a0);
+              }
+              local_d90 = *pfVar15;
+              local_d8c = pfVar15[1];
+              local_d88 = pfVar15[2];
+              local_d84 = pfVar15[3];
+              uVar4 = Phys_GetSurfaceFlagsFromBrush(param_2,lVar8);
+              Phys_CollideCylinderWithFace(&local_d90,&local_db0,param_3,uVar4,param_4);
+            }
+          }
+          iVar13 = iVar13 + 8;
+          uVar9 = lVar8 - 5;
+          lVar8 = lVar8 + 1;
+        } while ((uVar9 & 0xffffffff) < (ulonglong)*puVar2);
+      }
+    }
+  }
+LAB_8261a504:
+  FUN_82a8d47c();
+  return;
 }
 
 

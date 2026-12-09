@@ -2,11 +2,82 @@
 
 // 082BE3F68  XCOMPRESS::decode_uncompressed_block  (<external>/xenon/xdknov12/core/private/flash/corelibs/compression/codec/lzx/decoder/decuncmp.cpp:11)
 
-void XCOMPRESS__decode_uncompressed_block(void)
+/* WARNING: Control flow encountered bad instruction data */
+
+longlong XCOMPRESS__decode_uncompressed_block(undefined8 param_1,longlong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e508();
+  uint uVar1;
+  uint *puVar2;
+  longlong lVar3;
+  longlong lVar4;
+  ulonglong uVar5;
+  ulonglong uVar6;
+  longlong lVar7;
+  ulonglong uVar8;
+  ulonglong uVar9;
+  uint uVar10;
+  ulonglong uVar11;
+  undefined1 in_vs32 [16];
+  undefined1 in_vs40 [16];
+  undefined1 in_vs62 [16];
+  undefined1 auVar12 [16];
+  
+  puVar2 = (uint *)FUN_82c7e508();
+  uVar10 = puVar2[0xac1];
+  uVar9 = (ulonglong)uVar10;
+  uVar5 = (ulonglong)*puVar2;
+  uVar1 = puVar2[1];
+  lVar4 = param_2 + param_3;
+  if ((int)(puVar2[0xac2] - uVar9) <= (int)param_3) {
+    param_3 = puVar2[0xac2] - uVar9;
+  }
+  uVar8 = uVar5 + param_2;
+  uVar6 = uVar8 + param_3;
+  if (((uVar8 & 0xffffffff) < uVar9) || ((uVar9 + 0x40 & 0xffffffff) <= (uVar8 & 0xffffffff))) {
+    if ((uVar8 & 0xffffffff) < ((param_3 & 0xffffffc0) + uVar8 & 0xffffffff)) {
+      dataCacheBlockTouch(uVar9 + 0x80);
+      dataCacheBlockTouch(uVar8 + 0x80);
+      auVar12 = altv300_23(in_vs40,in_vs62);
+      altv300_21(in_vs32,auVar12);
+                    /* WARNING: Bad instruction - Truncating control flow here */
+      halt_baddata();
+    }
+  }
+  else if ((uVar8 & 0xffffffff) < (uVar9 + 0x10 & 0xffffffff)) goto LAB_82be40c0;
+  if ((uVar8 & 0xffffffff) < ((param_3 & 0xfffffff0) + uVar8 & 0xffffffff)) {
+    altv300_21(in_vs32,in_vs62);
+    altv300_23(in_vs40,in_vs62);
+                    /* WARNING: Bad instruction - Truncating control flow here */
+    halt_baddata();
+  }
+LAB_82be40c0:
+  uVar11 = uVar8;
+  if ((uVar8 & 0xffffffff) < (uVar6 & 0xffffffff)) {
+    lVar7 = uVar6 - uVar8;
+    blkmov(uVar8,uVar9,lVar7);
+    uVar10 = (int)lVar7 + uVar10;
+    uVar11 = lVar7 + uVar8;
+  }
+  lVar7 = (uVar11 - uVar8) + param_2;
+  if ((uVar6 & 0xffffffff) == (lVar4 + uVar5 & 0xffffffff)) {
+    puVar2[0xac1] = uVar10;
+    lVar3 = 0x101;
+    if ((int)lVar4 < 0x102) {
+      lVar3 = lVar4;
+    }
+    uVar5 = param_2 + (ulonglong)uVar1 + uVar5;
+    uVar9 = (lVar3 - param_2) + uVar5;
+    if ((uVar5 & 0xffffffff) < (uVar9 & 0xffffffff)) {
+      blkmov(uVar5,uVar5 - uVar1,uVar9 - uVar5);
+    }
+    lVar4 = lVar7 - lVar4;
+    puVar2[0xbae] = puVar2[2] & (uint)lVar7;
+  }
+  else {
+    lVar4 = -1;
+  }
+  return lVar4;
 }
 
 

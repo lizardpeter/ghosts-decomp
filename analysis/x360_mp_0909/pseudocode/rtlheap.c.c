@@ -2,31 +2,339 @@
 
 // 082BDB910  NtAllocateVirtualMemoryWrapper  (<external>/xenon/xdknov12/core/private/flash/corelibs/xrtl/rtlheap.c:180)
 
-void NtAllocateVirtualMemoryWrapper(void)
+undefined8
+NtAllocateVirtualMemoryWrapper
+          (undefined8 param_1,undefined8 param_2,ulonglong param_3,undefined8 param_4,
+          undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  undefined8 uVar1;
+  
+  uVar1 = FUN_82c7e524();
+  uVar1 = NtAllocateVirtualMemory(uVar1,param_2,param_3 | 0x20000000,param_4,param_5);
+  return uVar1;
 }
 
 
 // 082BDCE10  RtlCreateHeap  (<external>/xenon/xdknov12/core/private/flash/corelibs/xrtl/rtlheap.c:342)
 
-void RtlCreateHeap(void)
+/* WARNING: Removing unreachable block (ram,0x82bdd120) */
+
+undefined2 *
+RtlCreateHeap(undefined8 param_1,ulonglong param_2,ulonglong param_3,ulonglong param_4,
+             ulonglong param_5,ulonglong param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e508();
+  bool bVar1;
+  ulonglong uVar2;
+  void *pvVar4;
+  int iVar5;
+  ulonglong uVar3;
+  undefined1 uVar6;
+  undefined2 *puVar7;
+  longlong lVar8;
+  undefined8 *puVar11;
+  ulonglong uVar9;
+  ulonglong uVar10;
+  undefined4 *puVar13;
+  ulonglong uVar12;
+  undefined8 uVar14;
+  undefined4 uVar15;
+  ulonglong uVar16;
+  longlong lVar17;
+  longlong lVar18;
+  uint uStack00000024;
+  uint uStack0000002c;
+  undefined2 *local_d0;
+  undefined2 *local_cc [3];
+  undefined2 *local_c0 [3];
+  uint local_b4;
+  int local_b0;
+  undefined8 uStack_a8;
+  undefined1 local_a0 [4];
+  int iStack_9c;
+  int local_98;
+  uint local_94;
+  uint local_90;
+  int local_8c;
+  uint local_88;
+  uint local_84;
+  uint local_80;
+  int local_7c;
+  
+  uVar2 = FUN_82c7e508();
+  puVar7 = (undefined2 *)param_2;
+  puVar11 = &uStack_a8;
+  local_d0 = (undefined2 *)0x0;
+  lVar17 = 6;
+  do {
+    puVar11 = puVar11 + 1;
+    *puVar11 = 0;
+    lVar17 = lVar17 + -1;
+  } while (lVar17 != 0);
+  uVar3 = uVar2;
+  if ((param_6 & 0xffffffff) != 0) {
+    if (*(int *)param_6 == 0x30) {
+      pvVar4 = memmove(local_a0,(int *)param_6,0x30);
+      uVar3 = (ulonglong)(int)pvVar4;
+      param_3 = param_3 & 0xffffffff;
+    }
+    param_4 = param_4 & 0xffffffff;
+  }
+  if ((DAT_84dbb8b4 & 0x200000) != 0) {
+    uVar2 = uVar2 | 0x80;
+  }
+  if (iStack_9c == 0) {
+    iStack_9c = DAT_82e0acd8;
+  }
+  if (local_98 == 0) {
+    local_98 = DAT_82e0acdc;
+  }
+  if (local_94 == 0) {
+    local_94 = DAT_82e0ace4;
+  }
+  if (local_90 == 0) {
+    local_90 = DAT_82e0ace0;
+  }
+  if (local_8c == 0) {
+    local_8c = 0x7ffcffff;
+  }
+  if ((local_88 == 0) || (0xf0000 < local_88)) {
+    local_88 = 0xf0000;
+  }
+  if ((param_4 & 0xffffffff) == 0) {
+    uStack0000002c = 0x10000;
+    if ((param_3 & 0xffffffff) == 0) {
+      uStack00000024 = 0x400000;
+    }
+    else {
+LAB_82bdcfc0:
+      uStack00000024 = (int)param_3 + 0xffffU & 0xffff0000;
+    }
+  }
+  else {
+    uStack0000002c = (int)param_4 + 0xffffU & 0xffff0000;
+    if ((param_3 & 0xffffffff) != 0) goto LAB_82bdcfc0;
+    uStack00000024 = uStack0000002c + 0xfffff & 0xfff00000;
+  }
+  lVar17 = 0x598;
+  bVar1 = (param_5 & 0xffffffff) == 0;
+  if ((uVar2 & 1) == 0) {
+    if (bVar1) {
+      lVar17 = 0x5b4;
+      param_5 = 0xffffffffffffffff;
+    }
+    else {
+      uVar2 = uVar2 | 0x80000000;
+    }
+  }
+  else if (!bVar1) {
+    return (undefined2 *)0x0;
+  }
+  if ((uVar2 & 0x80000) != 0) {
+    iVar5 = KeGetCurrentProcessType(uVar3);
+    uVar15 = 3;
+    if (iVar5 == 1) goto LAB_82bdd040;
+  }
+  uVar15 = 0;
+LAB_82bdd040:
+  if ((param_2 & 0xffffffff) == 0) {
+    if (local_7c != 0) {
+      return (undefined2 *)0x0;
+    }
+    uVar3 = NtAllocateVirtualMemory(&local_d0,&stack0x00000024,0x60002000,4,uVar15);
+    if ((int)uVar3 < 0) {
+      return (undefined2 *)0x0;
+    }
+    uVar14 = 0;
+    if (uStack0000002c == 0) {
+      uStack0000002c = 0x10000;
+    }
+    uVar9 = 0;
+    local_cc[0] = (undefined2 *)0x0;
+    uVar16 = uVar9;
+  }
+  else {
+    if (local_7c == 0) {
+      iVar5 = NtQueryVirtualMemory(param_2,local_c0,uVar15);
+      if (iVar5 < 0) {
+        return (undefined2 *)0x0;
+      }
+      uVar3 = ZEXT48(local_c0[0]);
+      if (uVar3 != (param_2 & 0xffffffff)) {
+        return (undefined2 *)0x0;
+      }
+      if (local_b0 == 0x10000) {
+        return (undefined2 *)0x0;
+      }
+      local_cc[0] = local_c0[0];
+      if (local_b0 == 0x1000) {
+        memset(local_c0[0],0,0x10000);
+        uVar16 = (ulonglong)local_b4 + ZEXT48(local_c0[0]);
+        uStack0000002c = local_b4;
+        uVar3 = NtQueryVirtualMemory(uVar16,local_c0,uVar15);
+        uStack00000024 = local_b4;
+      }
+      else {
+        uStack0000002c = 0x10000;
+        uVar16 = uVar3;
+      }
+    }
+    else {
+      uVar9 = (ulonglong)local_84;
+      if (uVar9 == 0) {
+        return (undefined2 *)0x0;
+      }
+      if (local_80 == 0) {
+        return (undefined2 *)0x0;
+      }
+      if (local_80 < uVar9) {
+        return (undefined2 *)0x0;
+      }
+      if ((uVar2 & 2) != 0) {
+        return (undefined2 *)0x0;
+      }
+      uStack00000024 = local_80;
+      pvVar4 = memset(puVar7,0,0x10000);
+      uVar3 = (ulonglong)(int)pvVar4;
+      uVar16 = uVar9 + param_2;
+      local_cc[0] = puVar7;
+    }
+    uVar14 = 1;
+    uVar9 = param_2;
+    local_d0 = puVar7;
+  }
+  if (ZEXT48(local_cc[0]) == (uVar16 & 0xffffffff)) {
+    uVar3 = NtAllocateVirtualMemory(local_cc,&stack0x0000002c,0x60001000,4,uVar15);
+    if ((int)uVar3 < 0) {
+      if ((param_2 & 0xffffffff) != 0) {
+        return (undefined2 *)0x0;
+      }
+      NtFreeVirtualMemory(&local_d0,&stack0x00000024,0x8000,uVar15);
+      return (undefined2 *)0x0;
+    }
+    uVar9 = ZEXT48(local_d0);
+    uVar16 = uVar16 + uStack0000002c;
+  }
+  lVar8 = lVar17 + 0x80;
+  lVar18 = 8;
+  uVar10 = uVar9 + 0x4c;
+  uVar9 = uVar9 + 0x59f & 0xfffffff8;
+  do {
+    puVar13 = (undefined4 *)uVar9;
+    *(undefined4 *)uVar10 = puVar13;
+    uVar12 = uVar9 + 0x10;
+    lVar18 = lVar18 + -1;
+    uVar10 = uVar9;
+    uVar9 = uVar12;
+  } while (lVar18 != 0);
+  *puVar13 = 0;
+  if ((DAT_84dbb8b4 & 0x800) != 0) {
+    lVar8 = lVar17 + 0x68c;
+    *(undefined4 **)(local_d0 + 0xbe) = puVar13 + 4;
+    uVar12 = (ulonglong)*(uint *)(local_d0 + 0xbe) + 0x60c;
+  }
+  *local_d0 = (short)(lVar8 + 0xfU >> 4);
+  *(undefined1 *)((int)local_d0 + 5) = 1;
+  *(undefined4 *)(local_d0 + 8) = 0xeeffeeff;
+  *(uint *)(local_d0 + 10) = (uint)uVar2;
+  *(uint *)(local_d0 + 0xc) = (uint)uVar2 & 0x6001007d;
+  local_d0[0xb8] = 0xffff;
+  local_d0[0x1d] = (short)uVar12 - (short)local_d0;
+  *(undefined4 *)(local_d0 + 0x1e) = 0;
+  uVar6 = KeGetCurrentProcessType(uVar3);
+  *(undefined1 *)((int)local_d0 + 0x17b) = uVar6;
+  lVar17 = 0x80;
+  *(undefined4 *)(local_d0 + 0x2c8) = uVar15;
+  puVar7 = local_d0 + 0xc0;
+  do {
+    *(undefined2 **)puVar7 = puVar7;
+    *(undefined2 **)(puVar7 + 2) = puVar7;
+    puVar7 = puVar7 + 4;
+    lVar17 = lVar17 + -1;
+  } while (lVar17 != 0);
+  *(undefined2 **)(local_d0 + 0x2c) = local_d0 + 0x2c;
+  *(undefined2 **)(local_d0 + 0x2e) = local_d0 + 0x2c;
+  if ((int)param_5 == -1) {
+    RtlInitializeCriticalSection(uVar12);
+    param_5 = uVar12;
+  }
+  *(int *)(local_d0 + 0x2c0) = (int)param_5;
+  iVar5 = RtlpInitializeHeapSegment
+                    (ZEXT48(local_d0),(lVar8 + 0xfU & 0xfffffff0) + ZEXT48(local_d0),0,uVar14,
+                     ZEXT48(local_cc[0]),uVar16,ZEXT48(local_cc[0]) + (ulonglong)uStack00000024);
+  if (iVar5 == 0) {
+    return (undefined2 *)0x0;
+  }
+  local_d0[0x1c] = 0;
+  *(int *)(local_d0 + 0x10) = iStack_9c;
+  *(int *)(local_d0 + 0x12) = local_98;
+  *(uint *)(local_d0 + 0x14) = local_94 >> 4;
+  *(uint *)(local_d0 + 0x16) = local_90 >> 4;
+  *(int *)(local_d0 + 0x1a) = local_8c;
+  *(uint *)(local_d0 + 0xe) = local_88 + 0xf >> 4;
+  *(int *)(local_d0 + 0x2c2) = local_7c;
+  *(undefined4 *)(local_d0 + 0x28) = 0x1f;
+  *(undefined4 *)(local_d0 + 0x2a) = 0xfffffff0;
+  return local_d0;
 }
 
 
 // 082BDC500  RtlDestroyHeap  (<external>/xenon/xdknov12/core/private/flash/corelibs/xrtl/rtlheap.c:1275)
 
-void RtlDestroyHeap(void)
+undefined8 RtlDestroyHeap(void)
 
 {
+  uint *puVar1;
+  uint *puVar2;
+  undefined4 uVar3;
+  int iVar4;
+  int iVar5;
+  uint uVar6;
+  uint *local_30;
+  undefined4 local_2c [9];
+  undefined4 local_8;
+  
+  iVar5 = FUN_82c7e528();
+  if (iVar5 != 0) {
+    if ((*(uint *)(iVar5 + 0x14) & 0x40000) != 0) {
+      uVar6 = KeGetCurrentProcessType();
+      if (*(byte *)(iVar5 + 0x17b) != uVar6) {
                     /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+        KeBugCheckEx(0xf4,iVar5,local_8,0x520,0);
+      }
+    }
+    puVar1 = *(uint **)(iVar5 + 0x58);
+    while ((uint *)(iVar5 + 0x58) != puVar1) {
+      puVar2 = (uint *)*puVar1;
+      local_2c[0] = 0;
+      local_30 = puVar1;
+      NtFreeVirtualMemory(&local_30,local_2c,0x8000,*(undefined4 *)(iVar5 + 0x590));
+      puVar1 = puVar2;
+    }
+    if ((*(uint *)(iVar5 + 0x14) & 1) == 0) {
+      *(undefined4 *)(iVar5 + 0x580) = 0;
+    }
+    puVar1 = *(uint **)(iVar5 + 0x48);
+    *(undefined4 *)(iVar5 + 0x48) = 0;
+    while (puVar1 != (uint *)0x0) {
+      puVar2 = (uint *)*puVar1;
+      local_2c[0] = 0;
+      local_30 = puVar1;
+      NtFreeVirtualMemory(&local_30,local_2c,0x8000,*(undefined4 *)(iVar5 + 0x590));
+      puVar1 = puVar2;
+    }
+    uVar3 = *(undefined4 *)(iVar5 + 0x590);
+    uVar6 = 0x40;
+    do {
+      uVar6 = uVar6 + 0xff & 0xff;
+      iVar4 = *(int *)((uVar6 + 0x18) * 4 + iVar5);
+      if (iVar4 != 0) {
+        RtlpDestroyHeapSegment(iVar4,uVar3);
+      }
+    } while (uVar6 != 0);
+  }
+  return 0;
 }
 
 
@@ -361,11 +669,91 @@ LAB_82bddc64:
 
 // 082BDDCF8  RtlFreeHeap  (<external>/xenon/xdknov12/core/private/flash/corelibs/xrtl/rtlheap.c:4422)
 
-void RtlFreeHeap(void)
+uint RtlFreeHeap(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
+  undefined4 *puVar1;
+  int iVar2;
+  int iVar3;
+  bool bVar4;
+  int iVar5;
+  uint uVar6;
+  ushort *puVar7;
+  int *piVar8;
+  undefined1 local_50 [8];
+  uint local_48;
+  undefined1 local_40 [56];
+  undefined4 local_8;
+  
+  iVar5 = FUN_82c7e520();
+  local_48 = 1;
+  if (((*(uint *)(iVar5 + 0x14) & 0x40000) != 0) &&
+     (uVar6 = KeGetCurrentProcessType(), *(byte *)(iVar5 + 0x17b) != uVar6)) {
                     /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+    KeBugCheckEx(0xf4,iVar5,local_8,&DAT_00001160,param_3);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    return 1;
+  }
+  bVar4 = (((ulonglong)*(uint *)(iVar5 + 0x18) | param_2 & 0xffffffff) & 1) == 0;
+  if (bVar4) {
+    RtlEnterCriticalSection(*(undefined4 *)(iVar5 + 0x580));
+  }
+  iVar2 = (int)param_3;
+  if ((*(byte *)(iVar2 + -0xb) & 8) != 0) {
+    iVar3 = *(int *)(iVar2 + -0x30);
+    piVar8 = *(int **)(iVar2 + -0x2c);
+    *piVar8 = iVar3;
+    *(int **)(iVar3 + 4) = piVar8;
+    if (bVar4) {
+      RtlLeaveCriticalSection(*(undefined4 *)(iVar5 + 0x580));
+    }
+    iVar5 = NtFreeVirtualMemory(local_40,local_50,0x8000,*(undefined4 *)(iVar5 + 0x590));
+    local_48 = -(iVar5 >> 0x1f) - 1U & 1;
+    goto LAB_82bddf64;
+  }
+  uVar6 = (uint)*(ushort *)(param_3 - 0x10);
+  puVar7 = (ushort *)RtlpCoalesceFreeBlocks(iVar5,param_3 - 0x10,local_50,0);
+  if (uVar6 < 0x80) {
+    *(byte *)((int)puVar7 + 5) = *(byte *)((int)puVar7 + 5) & 0x10;
+    piVar8 = (int *)((uVar6 + 0x30) * 8 + iVar5);
+    if ((int *)*piVar8 == piVar8) {
+      iVar2 = ((*puVar7 >> 5) + 0x58) * 4;
+      *(uint *)(iVar2 + iVar5) = 1 << (*puVar7 & 0x1f) | *(uint *)(iVar2 + iVar5);
+    }
+    puVar1 = (undefined4 *)piVar8[1];
+    *(int **)(puVar7 + 4) = piVar8;
+    *(undefined4 **)(puVar7 + 6) = puVar1;
+    *puVar1 = puVar7 + 4;
+    piVar8[1] = (int)(puVar7 + 4);
+    iVar2 = *(int *)(iVar5 + 0x30);
+  }
+  else {
+    if ((*(uint *)(iVar5 + 0x28) <= uVar6) &&
+       (*(uint *)(iVar5 + 0x2c) <= *(int *)(iVar5 + 0x30) + uVar6)) {
+      RtlpDeCommitFreeBlock(iVar5);
+      goto LAB_82bddf64;
+    }
+    if (0xf000 < uVar6) {
+      RtlpInsertFreeBlock(iVar5);
+      goto LAB_82bddf64;
+    }
+    *(byte *)((int)puVar7 + 5) = *(byte *)((int)puVar7 + 5) & 0x10;
+    for (piVar8 = *(int **)(iVar5 + 0x180);
+        ((int *)(iVar5 + 0x180) != piVar8 && (*(ushort *)(piVar8 + -2) < uVar6));
+        piVar8 = (int *)*piVar8) {
+    }
+    puVar1 = (undefined4 *)piVar8[1];
+    *(int **)(puVar7 + 4) = piVar8;
+    *(undefined4 **)(puVar7 + 6) = puVar1;
+    *puVar1 = puVar7 + 4;
+    piVar8[1] = (int)(puVar7 + 4);
+    iVar2 = *(int *)(iVar5 + 0x30);
+  }
+  *(uint *)(iVar5 + 0x30) = iVar2 + uVar6;
+LAB_82bddf64:
+  FUN_82bddfa8();
+  return local_48;
 }
 
 
@@ -477,11 +865,75 @@ LAB_82bdbb1c:
 
 // 082BDBB48  RtlpInsertUnCommittedPages  (<external>/xenon/xdknov12/core/private/flash/corelibs/xrtl/rtlheap.c:5789)
 
-void RtlpInsertUnCommittedPages(void)
+void RtlpInsertUnCommittedPages(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined4 *puVar1;
+  int iVar2;
+  undefined4 *puVar3;
+  uint uVar4;
+  ulonglong uVar5;
+  undefined4 uVar6;
+  undefined4 *puVar7;
+  
+  iVar2 = FUN_82c7e528();
+  uVar6 = (undefined4)param_2;
+  uVar4 = (uint)param_3;
+  puVar3 = *(undefined4 **)(iVar2 + 0x38);
+  puVar1 = (undefined4 *)(iVar2 + 0x38);
+  do {
+    puVar7 = puVar3;
+    if (puVar7 == (undefined4 *)0x0) {
+LAB_82bdbbf0:
+      puVar3 = (undefined4 *)RtlpCreateUnCommittedRange(iVar2);
+      if (puVar3 != (undefined4 *)0x0) {
+        puVar3[2] = uVar4;
+        puVar3[1] = uVar6;
+        *puVar3 = *puVar1;
+        *puVar1 = puVar3;
+        *(int *)(iVar2 + 0x34) = *(int *)(iVar2 + 0x34) + 1;
+        if (*(uint *)(iVar2 + 0x1c) <= uVar4) {
+          *(uint *)(iVar2 + 0x1c) = uVar4;
+        }
+      }
+      return;
+    }
+    uVar6 = (undefined4)param_2;
+    uVar4 = (uint)param_3;
+    uVar5 = (ulonglong)(uint)puVar7[1];
+    if ((param_2 & 0xffffffff) < uVar5) {
+      if ((param_2 + param_3 & 0xffffffff) == uVar5) {
+        uVar4 = puVar7[2];
+        puVar7[1] = uVar6;
+        uVar6 = (undefined4)(param_3 + uVar4);
+        puVar7[2] = uVar6;
+        if ((param_3 + uVar4 & 0xffffffff) <= (ulonglong)*(uint *)(iVar2 + 0x1c)) {
+          return;
+        }
+        *(undefined4 *)(iVar2 + 0x1c) = uVar6;
+        return;
+      }
+      goto LAB_82bdbbf0;
+    }
+    if (((uint)puVar7[2] + uVar5 & 0xffffffff) == (param_2 & 0xffffffff)) {
+      param_3 = (uint)puVar7[2] + param_3;
+      *puVar1 = *puVar7;
+      *puVar7 = *(undefined4 *)(*(int *)(iVar2 + 0x18) + 0x4c);
+      *(undefined4 **)(*(int *)(iVar2 + 0x18) + 0x4c) = puVar7;
+      puVar7[1] = 0;
+      puVar7[2] = 0;
+      *(int *)(iVar2 + 0x34) = *(int *)(iVar2 + 0x34) + -1;
+      param_2 = uVar5;
+      puVar7 = puVar1;
+      if ((ulonglong)*(uint *)(iVar2 + 0x1c) < (param_3 & 0xffffffff)) {
+        *(int *)(iVar2 + 0x1c) = (int)param_3;
+      }
+    }
+    uVar6 = (undefined4)param_2;
+    uVar4 = (uint)param_3;
+    puVar3 = (undefined4 *)*puVar7;
+    puVar1 = puVar7;
+  } while( true );
 }
 
 
@@ -612,6 +1064,91 @@ LAB_82bdbe04:
 }
 
 
+// 082BDC6D8  RtlpInitializeHeapSegment  (<external>/xenon/xdknov12/core/private/flash/corelibs/xrtl/rtlheap.c:6308)
+
+undefined8
+RtlpInitializeHeapSegment
+          (undefined8 param_1,longlong param_2,uint param_3,undefined4 param_4,ulonglong param_5,
+          ulonglong param_6,ulonglong param_7)
+
+{
+  int iVar1;
+  undefined2 *puVar2;
+  int iVar3;
+  ulonglong uVar4;
+  ulonglong uVar5;
+  undefined2 *puVar7;
+  undefined8 uVar6;
+  int iVar8;
+  uint uVar10;
+  ulonglong uVar9;
+  undefined2 uVar11;
+  int iVar12;
+  uint in_stack_0000003c;
+  uint local_70 [28];
+  
+  uVar5 = FUN_82c7e50c();
+  in_stack_0000003c = (uint)param_6;
+  iVar3 = (int)param_5;
+  uVar10 = (int)param_7 - iVar3;
+  uVar4 = param_2 + 0x57U & 0xfffffff0;
+  iVar12 = ((int)uVar10 >> 0x10) + (uint)((int)uVar10 < 0 && (uVar10 & 0xffff) != 0);
+  puVar7 = (undefined2 *)uVar5;
+  if ((uVar5 & 0xffffffff) == (param_5 & 0xffffffff)) {
+    uVar11 = *puVar7;
+  }
+  else {
+    uVar11 = 0;
+  }
+  puVar2 = (undefined2 *)param_2;
+  iVar1 = (int)uVar4;
+  if ((uVar4 + 0x10 & 0xffffffff) < (param_6 & 0xffffffff)) {
+LAB_82bdc79c:
+    uVar10 = (int)param_7 - (int)param_6;
+    puVar2[1] = uVar11;
+    *puVar2 = (short)(iVar1 - (int)puVar2 >> 4);
+    *(char *)(puVar2 + 2) = (char)param_3;
+    *(undefined4 *)(puVar2 + 10) = param_4;
+    uVar9 = (longlong)((int)uVar10 >> 0x10) + (ulonglong)((int)uVar10 < 0 && (uVar10 & 0xffff) != 0)
+    ;
+    *(undefined2 **)(puVar2 + 0xc) = puVar7;
+    *(int *)(puVar2 + 0x10) = iVar3;
+    *(int *)(puVar2 + 0x14) = iVar1;
+    *(undefined1 *)((int)puVar2 + 5) = 1;
+    *(undefined4 *)(puVar2 + 8) = 0xffeeffee;
+    *(int *)(puVar2 + 0x16) = iVar12 * 0x10000 + iVar3;
+    *(int *)(puVar2 + 0x12) = iVar12;
+    *(int *)(puVar2 + 0x18) = (int)uVar9;
+    if (uVar9 != 0) {
+      RtlpInsertUnCommittedPages(param_2,param_6,(uVar9 & 0xffff) << 0x10);
+      param_6 = (ulonglong)in_stack_0000003c;
+    }
+    *(undefined2 **)(puVar7 + ((param_3 & 0xff) + 0x18) * 2) = puVar2;
+    uVar11 = *puVar2;
+    *(undefined1 *)(iVar1 + 5) = 0x10;
+    *(int *)(puVar2 + 0x20) = iVar1;
+    *(char *)(iVar1 + 4) = (char)param_3;
+    *(undefined2 *)(iVar1 + 2) = uVar11;
+    RtlpInsertFreeBlock(uVar5,uVar4,(int)param_6 - iVar1 >> 4);
+    uVar6 = 1;
+  }
+  else {
+    if ((uVar4 + 0x10 & 0xffffffff) < (param_7 & 0xffffffff)) {
+      local_70[0] = (iVar1 - in_stack_0000003c) + 0x10;
+      iVar8 = NtAllocateVirtualMemory
+                        (&stack0x0000003c,local_70,0x60001000,4,*(undefined4 *)(puVar7 + 0x2c8));
+      if (-1 < iVar8) {
+        param_6 = (ulonglong)local_70[0] + (ulonglong)in_stack_0000003c;
+        in_stack_0000003c = (uint)param_6;
+        goto LAB_82bdc79c;
+      }
+    }
+    uVar6 = 0;
+  }
+  return uVar6;
+}
+
+
 // 082BDBF18  RtlpDestroyHeapSegment  (<external>/xenon/xdknov12/core/private/flash/corelibs/xrtl/rtlheap.c:6511)
 
 undefined8 RtlpDestroyHeapSegment(int param_1,undefined8 param_2)
@@ -635,11 +1172,85 @@ undefined8 RtlpDestroyHeapSegment(int param_1,undefined8 param_2)
 
 // 082BDC850  RtlpExtendHeap  (<external>/xenon/xdknov12/core/private/flash/corelibs/xrtl/rtlheap.c:6580)
 
-void RtlpExtendHeap(void)
+ulonglong RtlpExtendHeap(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int iVar3;
+  longlong lVar1;
+  ulonglong uVar2;
+  int iVar4;
+  uint uVar5;
+  uint uVar6;
+  uint local_40;
+  int local_3c;
+  uint local_38;
+  uint local_34 [13];
+  
+  iVar3 = FUN_82c7e524();
+  uVar5 = 0x40;
+  uVar6 = 0;
+  uVar2 = (param_2 + 0xffffU & 0xffffffff) >> 0x10;
+  local_38 = (uint)(uVar2 << 0x10);
+  do {
+    local_3c = *(int *)((uVar6 + 0x18) * 4 + iVar3);
+    if (local_3c == 0) {
+      if (uVar5 == 0x40) {
+        uVar5 = uVar6;
+      }
+    }
+    else if (((uVar2 <= *(uint *)(local_3c + 0x30)) && (local_38 <= *(uint *)(local_3c + 0x1c))) &&
+            (lVar1 = RtlpFindAndCommitPages(iVar3,local_3c,&local_38,0), lVar1 != 0)) {
+      local_38 = local_38 >> 4;
+      uVar2 = RtlpCoalesceFreeBlocks(iVar3,lVar1,&local_38,0);
+      RtlpInsertFreeBlock(iVar3,uVar2,local_38);
+      return uVar2;
+    }
+    uVar6 = uVar6 + 1 & 0xff;
+  } while (uVar6 < 0x40);
+  if ((uVar5 != 0x40) && ((*(uint *)(iVar3 + 0x14) & 2) != 0)) {
+    uVar2 = param_2 + 0x10000;
+    uVar6 = (uint)uVar2;
+    local_3c = 0;
+    local_40 = uVar6;
+    if ((uVar2 & 0xffffffff) <= (ulonglong)*(uint *)(iVar3 + 0x20)) {
+      local_40 = *(uint *)(iVar3 + 0x20);
+    }
+    iVar4 = NtAllocateVirtualMemory(&local_3c,&local_40,0x60002000,4,*(undefined4 *)(iVar3 + 0x590))
+    ;
+    if (iVar4 < 0) {
+      do {
+        if ((ulonglong)local_40 == (uVar2 & 0xffffffff)) break;
+        local_40 = local_40 >> 1;
+        if ((ulonglong)local_40 < (uVar2 & 0xffffffff)) {
+          local_40 = uVar6;
+        }
+        iVar4 = NtAllocateVirtualMemory
+                          (&local_3c,&local_40,0x60002000,4,*(undefined4 *)(iVar3 + 0x590));
+      } while (iVar4 < 0);
+      if (iVar4 < 0) {
+        return 0;
+      }
+    }
+    *(uint *)(iVar3 + 0x20) = *(int *)(iVar3 + 0x20) + local_40;
+    local_34[0] = uVar6;
+    if ((uVar2 & 0xffffffff) <= (ulonglong)*(uint *)(iVar3 + 0x24)) {
+      local_34[0] = *(uint *)(iVar3 + 0x24);
+    }
+    lVar1 = NtAllocateVirtualMemory(&local_3c,local_34,0x60001000,4,*(undefined4 *)(iVar3 + 0x590));
+    if (-1 < lVar1) {
+      iVar4 = RtlpInitializeHeapSegment
+                        (iVar3,local_3c,uVar5,0,local_3c,local_34[0] + local_3c,local_40 + local_3c)
+      ;
+      if (iVar4 == 0) {
+        lVar1 = -0x3fffffe9;
+      }
+      if (-1 < (int)lVar1) {
+        return (ulonglong)*(uint *)(local_3c + 0x28);
+      }
+    }
+    NtFreeVirtualMemory(&local_3c,&local_40,0x8000,*(undefined4 *)(iVar3 + 0x590));
+  }
+  return 0;
 }
 
 
@@ -943,10 +1554,79 @@ void RtlpDeCommitFreeBlock(undefined8 param_1,ulonglong param_2,ulonglong param_
 
 // 082BDC3B0  RtlpInsertFreeBlock  (<external>/xenon/xdknov12/core/private/flash/corelibs/xrtl/rtlheap.c:7407)
 
-void RtlpInsertFreeBlock(void)
+void RtlpInsertFreeBlock(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  byte bVar1;
+  byte bVar2;
+  uint *puVar3;
+  int iVar4;
+  int iVar5;
+  undefined2 *puVar6;
+  ulonglong uVar7;
+  int iVar8;
+  longlong lVar9;
+  ulonglong uVar10;
+  undefined2 uVar11;
+  ulonglong uVar12;
+  uint *puVar13;
+  
+  lVar9 = FUN_82c7e528();
+  iVar4 = (int)param_2;
+  bVar1 = *(byte *)(iVar4 + 4);
+  iVar5 = (int)lVar9;
+  uVar10 = (ulonglong)*(ushort *)(iVar4 + 2);
+  bVar2 = *(byte *)(iVar4 + 5);
+  iVar4 = *(int *)((bVar1 + 0x18) * 4 + iVar5);
+  *(int *)(iVar5 + 0x30) = *(int *)(iVar5 + 0x30) + (int)param_3;
+  do {
+    uVar11 = (undefined2)uVar10;
+    puVar6 = (undefined2 *)param_2;
+    if ((param_3 & 0xffffffff) == 0) {
+      if ((bVar2 & 0x10) != 0) {
+        return;
+      }
+      puVar6[1] = uVar11;
+      return;
+    }
+    if ((param_3 & 0xffffffff) < 0xf001) {
+      uVar10 = param_3 & 0xffff;
+      *(byte *)((int)puVar6 + 5) = bVar2;
+    }
+    else {
+      uVar10 = 0xfffffffffffff000;
+      if ((param_3 & 0xffffffff) == 0xf001) {
+        uVar10 = 0xffffffffffffeff0;
+      }
+      *(undefined1 *)((int)puVar6 + 5) = 0;
+    }
+    uVar7 = uVar10 & 0xffff;
+    puVar6[1] = uVar11;
+    *(byte *)(puVar6 + 2) = bVar1;
+    *puVar6 = (short)uVar10;
+    *(byte *)((int)puVar6 + 5) = *(byte *)((int)puVar6 + 5) & 0xf8;
+    if (uVar7 < 0x80) {
+      uVar12 = (uVar7 + 0x30) * 8 + lVar9;
+      puVar13 = (uint *)uVar12;
+      if ((ulonglong)*puVar13 == (uVar12 & 0xffffffff)) {
+        iVar8 = ((int)(uVar7 >> 5) + 0x58) * 4;
+        *(uint *)(iVar8 + iVar5) = 1 << ((uint)uVar7 & 0x1f) | *(uint *)(iVar8 + iVar5);
+      }
+    }
+    else {
+      for (puVar13 = *(uint **)(iVar5 + 0x180);
+          ((lVar9 + 0x180U & 0xffffffff) != ZEXT48(puVar13) && (*(ushort *)(puVar13 + -2) < uVar7));
+          puVar13 = (uint *)*puVar13) {
+      }
+    }
+    puVar3 = (uint *)puVar13[1];
+    *(uint **)(puVar6 + 4) = puVar13;
+    param_3 = param_3 - uVar7;
+    *(uint **)(puVar6 + 6) = puVar3;
+    param_2 = (uVar10 & 0xffff) * 0x10 + param_2;
+    *puVar3 = (uint)(puVar6 + 4);
+    puVar13[1] = (uint)(puVar6 + 4);
+  } while ((param_2 & 0xffffffff) < (ulonglong)*(uint *)(iVar4 + 0x2c));
+  return;
 }
 

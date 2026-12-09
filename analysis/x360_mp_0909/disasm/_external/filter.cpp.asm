@@ -466,10 +466,129 @@ LAB_82c11928:
 ; 082C11B10  LEAPFX::CAudioFilter::Process  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/effects/filter.cpp:407)
   082C11B10  7D8802A6             mfspr r12,LR
   082C11B14  4806CA15             bl 0x82c7e528
+  082C11B18  9421FF80             stwu r1,-0x80(r1)
+  082C11B1C  81630064             lwz r11,0x64(r3)
+  082C11B20  7C7F1B78             or r31,r3,r3
+  082C11B24  7CFD3B78             or r29,r7,r7
+  082C11B28  3BC00001             li r30,0x1
+  082C11B2C  3B800000             li r28,0x0
+  082C11B30  2B0B0000             cmplwi cr6,r11,0x0
+  082C11B34  419A0018             beq cr6,0x82c11b4c
+  082C11B38  7C2004AC             sync 0x1
+  082C11B3C  556B003E             rlwinm r11,r11,0x0,0x0,0x1f
+  082C11B40  93C30070             stw r30,0x70(r3)
+  082C11B44  93830064             stw r28,0x64(r3)
+  082C11B48  91630060             stw r11,0x60(r3)
+LAB_82c11b4c:
+  082C11B4C  81650004             lwz r11,0x4(r5)
+  082C11B50  2B0B0001             cmplwi cr6,r11,0x1
+  082C11B54  419800C8             blt cr6,0x82c11c1c
+  082C11B58  2F080000             cmpwi cr6,r8,0x0
+  082C11B5C  419A00C0             beq cr6,0x82c11c1c
+  082C11B60  817F003C             lwz r11,0x3c(r31)
+  082C11B64  2F0B0000             cmpwi cr6,r11,0x0
+  082C11B68  419A000C             beq cr6,0x82c11b74
+  082C11B6C  2F0B0004             cmpwi cr6,r11,0x4
+  082C11B70  409A0020             bne cr6,0x82c11b90
+LAB_82c11b74:
+  082C11B74  815F0040             lwz r10,0x40(r31)
+  082C11B78  3D208200             lis r9,-0x7e00
+  082C11B7C  C00912C4             lfs f0,0x12c4(r9)
+  082C11B80  91410050             stw r10,0x50(r1)
+  082C11B84  C1A10050             lfs f13,0x50(r1)
+  082C11B88  FF0D0000             fcmpu cr6,f13,f0
+  082C11B8C  419A0068             beq cr6,0x82c11bf4
+LAB_82c11b90:
+  082C11B90  2F0B0002             cmpwi cr6,r11,0x2
+  082C11B94  419A000C             beq cr6,0x82c11ba0
+  082C11B98  2F0B0005             cmpwi cr6,r11,0x5
+  082C11B9C  409A0020             bne cr6,0x82c11bbc
+LAB_82c11ba0:
+  082C11BA0  817F0040             lwz r11,0x40(r31)
+  082C11BA4  3D408200             lis r10,-0x7e00
+  082C11BA8  91610050             stw r11,0x50(r1)
+  082C11BAC  C00A1214             lfs f0,0x1214(r10)
+  082C11BB0  C1A10050             lfs f13,0x50(r1)
+  082C11BB4  FF0D0000             fcmpu cr6,f13,f0
+  082C11BB8  419A003C             beq cr6,0x82c11bf4
+LAB_82c11bbc:
+  082C11BBC  81650000             lwz r11,0x0(r5)
+  082C11BC0  387F0024             addi r3,r31,0x24
+  082C11BC4  815F0038             lwz r10,0x38(r31)
+  082C11BC8  813F006C             lwz r9,0x6c(r31)
+  082C11BCC  917F0024             stw r11,0x24(r31)
+  082C11BD0  81650000             lwz r11,0x0(r5)
+  082C11BD4  917F0028             stw r11,0x28(r31)
+  082C11BD8  7D2903A6             mtspr CTR,r9
+  082C11BDC  81650008             lwz r11,0x8(r5)
+  082C11BE0  7D6B51D6             mullw r11,r11,r10
+  082C11BE4  917F0034             stw r11,0x34(r31)
+  082C11BE8  4E800421             bctrl
+  082C11BEC  93DF0074             stw r30,0x74(r31)
+  082C11BF0  4800004C             b 0x82c11c3c
+LAB_82c11bf4:
+  082C11BF4  817F0074             lwz r11,0x74(r31)
+  082C11BF8  2F0B0000             cmpwi cr6,r11,0x0
+  082C11BFC  419A0018             beq cr6,0x82c11c14
+  082C11C00  817F0000             lwz r11,0x0(r31)
+  082C11C04  7FE3FB78             or r3,r31,r31
+  082C11C08  816B001C             lwz r11,0x1c(r11)
+  082C11C0C  7D6903A6             mtspr CTR,r11
+  082C11C10  4E800421             bctrl
+LAB_82c11c14:
+  082C11C14  939D0004             stw r28,0x4(r29)
+  082C11C18  48000024             b 0x82c11c3c
+LAB_82c11c1c:
+  082C11C1C  817F0074             lwz r11,0x74(r31)
+  082C11C20  2F0B0000             cmpwi cr6,r11,0x0
+  082C11C24  419A0018             beq cr6,0x82c11c3c
+  082C11C28  817F0000             lwz r11,0x0(r31)
+  082C11C2C  7FE3FB78             or r3,r31,r31
+  082C11C30  816B001C             lwz r11,0x1c(r11)
+  082C11C34  7D6903A6             mtspr CTR,r11
+  082C11C38  4E800421             bctrl
+LAB_82c11c3c:
+  082C11C3C  38210080             addi r1,r1,0x80
+  082C11C40  4806C938             b 0x82c7e578
 
 ; 082C11960  operator_delete  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/shared/memhlp.h:889)
   082C11960  7D8802A6             mfspr r12,LR
   082C11964  4806CBC1             bl 0x82c7e524
+  082C11968  9421FF80             stwu r1,-0x80(r1)
+  082C1196C  8163FFFC             lwz r11,-0x4(r3)
+  082C11970  3D4084DA             lis r10,-0x7b26
+  082C11974  8363FFF8             lwz r27,-0x8(r3)
+  082C11978  7FCB1850             subf r30,r11,r3
+  082C1197C  3BEA6CB0             addi r31,r10,0x6cb0
+  082C11980  3BBEFFF8             subi r29,r30,0x8
+  082C11984  387F0054             addi r3,r31,0x54
+  082C11988  817EFFF8             lwz r11,-0x8(r30)
+  082C1198C  816B0004             lwz r11,0x4(r11)
+  082C11990  3B8BFFF8             subi r28,r11,0x8
+  082C11994  480A7B69             bl 0x82cb94fc
+  082C11998  815EFFF8             lwz r10,-0x8(r30)
+  082C1199C  39600001             li r11,0x1
+  082C119A0  387F0054             addi r3,r31,0x54
+  082C119A4  812A0000             lwz r9,0x0(r10)
+  082C119A8  810A0004             lwz r8,0x4(r10)
+  082C119AC  7D29E850             subf r9,r9,r29
+  082C119B0  80EA0008             lwz r7,0x8(r10)
+  082C119B4  0CC80000             twllei r8,0x0
+  082C119B8  7D294396             divwu r9,r9,r8
+  082C119BC  7D6B4830             slw r11,r11,r9
+  082C119C0  7D6B3A78             xor r11,r11,r7
+  082C119C4  916A0008             stw r11,0x8(r10)
+  082C119C8  480A7B25             bl 0x82cb94ec
+  082C119CC  813F0010             lwz r9,0x10(r31)
+  082C119D0  576A147A             rlwinm r10,r27,0x2,0x11,0x1d
+  082C119D4  397F0014             addi r11,r31,0x14
+  082C119D8  7D3C4850             subf r9,r28,r9
+  082C119DC  913F0010             stw r9,0x10(r31)
+  082C119E0  7D2A582E             lwzx r9,r10,r11
+  082C119E4  7D3C4850             subf r9,r28,r9
+  082C119E8  7D2A592E             stwx r9,r10,r11
+  082C119EC  38210080             addi r1,r1,0x80
+  082C119F0  4806CB84             b 0x82c7e574
 
 ; 082C11D08  [thunk]:LEAPFX::CAudioFilter::QueryInterface`adjustor{32}'  (line unknown)
   082C11D08  3863FFE0             subi r3,r3,0x20

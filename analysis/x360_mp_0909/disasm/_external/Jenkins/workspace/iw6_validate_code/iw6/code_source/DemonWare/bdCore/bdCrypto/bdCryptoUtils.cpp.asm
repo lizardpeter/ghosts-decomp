@@ -33,6 +33,70 @@
 ; 082CA7F90  bdCryptoUtils::calculateInitialVector  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdCrypto/bdCryptoUtils.cpp:37)
   082CA7F90  7D8802A6             mfspr r12,LR
   082CA7F94  4BFD6591             bl 0x82c7e524
+  082CA7F98  3BE1FF60             subi r31,r1,0xa0
+  082CA7F9C  9421FF60             stwu r1,-0xa0(r1)
+  082CA7FA0  907F00B4             stw r3,0xb4(r31)
+  082CA7FA4  387F0050             addi r3,r31,0x50
+  082CA7FA8  7C9B2378             or r27,r4,r4
+  082CA7FAC  480002ED             bl 0x82ca8298
+  082CA7FB0  39400004             li r10,0x4
+  082CA7FB4  39200018             li r9,0x18
+  082CA7FB8  39600000             li r11,0x0
+  082CA7FBC  913F005C             stw r9,0x5c(r31)
+  082CA7FC0  393F0058             addi r9,r31,0x58
+  082CA7FC4  917F0058             stw r11,0x58(r31)
+  082CA7FC8  7D4903A6             mtspr CTR,r10
+LAB_82ca7fcc:
+  082CA7FCC  395F00B4             addi r10,r31,0xb4
+  082CA7FD0  7D4B50AE             lbzx r10,r11,r10
+  082CA7FD4  396B0001             addi r11,r11,0x1
+  082CA7FD8  9D49FFFF             stbu r10,-0x1(r9)
+  082CA7FDC  4200FFF0             bdnz 0x82ca7fcc
+  082CA7FE0  39000004             li r8,0x4
+  082CA7FE4  38FF0054             addi r7,r31,0x54
+  082CA7FE8  38DF0058             addi r6,r31,0x58
+  082CA7FEC  38A00000             li r5,0x0
+  082CA7FF0  38800004             li r4,0x4
+  082CA7FF4  387F0060             addi r3,r31,0x60
+  082CA7FF8  4BFA6F59             bl 0x82c4ef50
+  082CA7FFC  3D60822C             lis r11,-0x7dd4
+  082CA8000  3D408200             lis r10,-0x7e00
+  082CA8004  3D208203             lis r9,-0x7dfd
+  082CA8008  5468063F             rlwinm. r8,r3,0x0,0x18,0x1f
+  082CA800C  3BCB0B50             addi r30,r11,0xb50
+  082CA8010  3BAA1044             addi r29,r10,0x1044
+  082CA8014  3B891CB4             addi r28,r9,0x1cb4
+  082CA8018  40820024             bne 0x82ca803c
+  082CA801C  3D60822C             lis r11,-0x7dd4
+  082CA8020  7F87E378             or r7,r28,r28
+  082CA8024  390B0CE0             addi r8,r11,0xce0
+  082CA8028  7FA6EB78             or r6,r29,r29
+  082CA802C  7FC3F378             or r3,r30,r30
+  082CA8030  38A00000             li r5,0x0
+  082CA8034  3880002D             li r4,0x2d
+  082CA8038  4BC45B29             bl 0x828edb60
+LAB_82ca803c:
+  082CA803C  38FF005C             addi r7,r31,0x5c
+  082CA8040  7F66DB78             or r6,r27,r27
+  082CA8044  38A00004             li r5,0x4
+  082CA8048  389F0060             addi r4,r31,0x60
+  082CA804C  387F0050             addi r3,r31,0x50
+  082CA8050  48000139             bl 0x82ca8188
+  082CA8054  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082CA8058  40820024             bne 0x82ca807c
+  082CA805C  3D60822C             lis r11,-0x7dd4
+  082CA8060  7F87E378             or r7,r28,r28
+  082CA8064  390B9D94             subi r8,r11,0x626c
+  082CA8068  7FA6EB78             or r6,r29,r29
+  082CA806C  7FC3F378             or r3,r30,r30
+  082CA8070  38A00000             li r5,0x0
+  082CA8074  3880002F             li r4,0x2f
+  082CA8078  4BC45AE9             bl 0x828edb60
+LAB_82ca807c:
+  082CA807C  387F0050             addi r3,r31,0x50
+  082CA8080  480000F9             bl 0x82ca8178
+  082CA8084  383F00A0             addi r1,r31,0xa0
+  082CA8088  4BFD64EC             b 0x82c7e574
 
 ; 082CA7D60  bdCryptoUtils::encryptAES  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdCrypto/bdCryptoUtils.cpp:112)
   082CA7D60  7D8802A6             mfspr r12,LR

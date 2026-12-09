@@ -109,6 +109,49 @@ LAB_82ab0170:
 ; 082AB0310  bdMessage::getPayload  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdMessage/bdMessage.cpp:51)
   082AB0310  7D8802A6             mfspr r12,LR
   082AB0314  4BFDCCC5             bl 0x82a8cfd8
+  082AB0318  3BE1FF80             subi r31,r1,0x80
+  082AB031C  9421FF80             stwu r1,-0x80(r1)
+  082AB0320  8164000C             lwz r11,0xc(r4)
+  082AB0324  39400000             li r10,0x0
+  082AB0328  7C7C1B78             or r28,r3,r3
+  082AB032C  7C9E2378             or r30,r4,r4
+  082AB0330  915F0050             stw r10,0x50(r31)
+  082AB0334  3BA4000C             addi r29,r4,0xc
+  082AB0338  2B0B0000             cmplwi cr6,r11,0x0
+  082AB033C  409A0038             bne cr6,0x82ab0374
+  082AB0340  38600024             li r3,0x24
+  082AB0344  4BFB199D             bl 0x82a61ce0
+  082AB0348  907F0050             stw r3,0x50(r31)
+  082AB034C  28030000             cmplwi r3,0x0
+  082AB0350  41820018             beq 0x82ab0368
+  082AB0354  38800000             li r4,0x0
+  082AB0358  88BE0010             lbz r5,0x10(r30)
+  082AB035C  4BFB413D             bl 0x82a64498
+  082AB0360  7C641B78             or r4,r3,r3
+  082AB0364  48000008             b 0x82ab036c
+LAB_82ab0368:
+  082AB0368  38800000             li r4,0x0
+LAB_82ab036c:
+  082AB036C  7FA3EB78             or r3,r29,r29
+  082AB0370  4BFFD2D1             bl 0x82aad640
+LAB_82ab0374:
+  082AB0374  817D0000             lwz r11,0x0(r29)
+  082AB0378  2B0B0000             cmplwi cr6,r11,0x0
+  082AB037C  917C0000             stw r11,0x0(r28)
+  082AB0380  419A0024             beq cr6,0x82ab03a4
+  082AB0384  396B0004             addi r11,r11,0x4
+LAB_82ab0388:
+  082AB0388  7D2000A6             mfmsr r9
+  082AB038C  7DA10164             mtmsrd r13,1
+  082AB0390  7D405828             lwarx r10,0,r11
+  082AB0394  394A0001             addi r10,r10,0x1
+  082AB0398  7D40592D             stwcx. r10,0,r11
+  082AB039C  7D210164             mtmsrd r9,1
+  082AB03A0  4082FFE8             bne 0x82ab0388
+LAB_82ab03a4:
+  082AB03A4  7F83E378             or r3,r28,r28
+  082AB03A8  383F0080             addi r1,r31,0x80
+  082AB03AC  4BFDCC7C             b 0x82a8d028
 
 ; 082AB03D8  bdMessage::hasPayload  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdMessage/bdMessage.cpp:61)
   082AB03D8  8163000C             lwz r11,0xc(r3)

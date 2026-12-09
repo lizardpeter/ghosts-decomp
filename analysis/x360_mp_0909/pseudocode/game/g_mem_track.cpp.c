@@ -9,3 +9,38 @@ void TRACK_g_memtrack(void)
   return;
 }
 
+
+// 0826DC828  G_track_init  (game/g_mem_track.cpp:76)
+
+void G_track_init(void)
+
+{
+  DAT_83cf5ae4 = "g_main";
+  TRACK_g_main();
+  DAT_83cf5ae4 = "g_svcmds";
+  TRACK_g_svcmds();
+  DAT_83cf5ae4 = "g_utils";
+  TRACK_g_utils();
+  DAT_83cf5ae4 = "bg_weapons";
+  TRACK_bg_weapons();
+  DAT_83cf5ae4 = "bg_weapons_load_obj";
+  TRACK_bg_weapons_load_obj();
+  DAT_83cf5ae4 = "g_combat";
+  TRACK_g_combat();
+  DAT_83cf5ae4 = "g_scr_main";
+  TRACK_g_scr_main();
+  DAT_83cf5ae4 = "g_mover";
+  TRACK_g_mover();
+  DAT_83cf5ae4 = "g_hudelem";
+  TRACK_g_hudelem();
+  DAT_83cf5ae4 = "turret";
+  TRACK_turret();
+  DAT_83cf5ae4 = "vehicle";
+  TRACK_vehicle();
+  DAT_83cf5ae4 = "vehicle_path";
+  TRACK_vehicle_path();
+  DAT_83cf5ae4 = "bg_animation_mp";
+  TRACK_bg_animation_mp();
+  return;
+}
+

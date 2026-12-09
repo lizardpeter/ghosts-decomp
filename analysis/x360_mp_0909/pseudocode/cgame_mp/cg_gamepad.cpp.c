@@ -41,7 +41,6 @@ void CG_HandleSpectatorInput(undefined8 param_1,undefined8 param_2)
   uVar4 = FUN_82c7e51c();
   iVar5 = CG_GetLocalClientGlobals();
   if ((*(int *)(iVar5 + 4) != 5) && ((*(uint *)(iVar5 + 0x10) & 0x2000) == 0)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8204ee68,0x3c,0,0xffffffff82000c0c,0xffffffff8204eec0);
   }
   *(uint *)param_2 = *(uint *)param_2 & 0xffffdff9;
@@ -121,11 +120,25 @@ LAB_824adb14:
 
 // 0824ADC68  CG_HandleSpecialStateInput  (cgame_mp/cg_gamepad.cpp:128)
 
-void CG_HandleSpecialStateInput(void)
+void CG_HandleSpecialStateInput(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  bool bVar1;
+  undefined8 uVar2;
+  int iVar3;
+  int iVar4;
+  
+  uVar2 = FUN_82c7e52c();
+  iVar3 = CG_GetLocalClientGlobals();
+  iVar4 = CG_GetClientNum(uVar2);
+  if ((*(int *)(iVar3 + 0x2ed8) == 0) ||
+     (bVar1 = true, *(int *)(iVar4 * 0xf0 + *(int *)(iVar3 + 0x2ed8) + 0x33850) == 0)) {
+    bVar1 = false;
+  }
+  if (((*(int *)(iVar3 + 4) == 5) || ((*(uint *)(iVar3 + 0x10) & 0x2000) != 0)) && (!bVar1)) {
+    CG_HandleSpectatorInput(uVar2,param_2);
+  }
+  return;
 }
 
 
@@ -172,11 +185,34 @@ undefined8 CG_GamepadCheckStartAndBack(undefined8 param_1,int param_2,undefined8
 
 // 0824ADE38  CG_GamepadSpectatorInput  (cgame_mp/cg_gamepad.cpp:194)
 
-void CG_GamepadSpectatorInput(void)
+undefined8 CG_GamepadSpectatorInput(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined8 uVar1;
+  int iVar2;
+  
+  uVar1 = FUN_82c7e52c();
+  iVar2 = CG_GetLocalClientGlobals();
+  if ((*(int *)(iVar2 + 4) != 5) && ((*(uint *)(iVar2 + 0x10) & 0x2000) == 0)) {
+    MyAssertHandler(0xffffffff8204ee68,199,0,0xffffffff82000c0c,0xffffffff8204eec0);
+  }
+  iVar2 = (int)param_2;
+  if (iVar2 == 1) {
+    CL_SpecPrev(uVar1,1);
+    uVar1 = 1;
+  }
+  else if (iVar2 == 2) {
+    CL_SpecNext(uVar1,2);
+    uVar1 = 1;
+  }
+  else if (iVar2 == 4) {
+    CL_ToggleSpec(uVar1,4);
+    uVar1 = 1;
+  }
+  else {
+    uVar1 = CG_GamepadCheckStartAndBack(uVar1,param_2,param_3);
+  }
+  return uVar1;
 }
 
 
@@ -211,10 +247,35 @@ undefined8 CG_GamepadKillCamInput(undefined8 param_1,int param_2)
 
 // 0824ADF40  CG_TranslateGamepadButton  (cgame_mp/cg_gamepad.cpp:234)
 
-void CG_TranslateGamepadButton(void)
+undefined8 CG_TranslateGamepadButton(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  undefined8 uVar1;
+  int iVar2;
+  
+  uVar1 = FUN_82c7e524();
+  if ((int)param_2 == 0) {
+    MyAssertHandler(0xffffffff8204ee68,0xed,0,0xffffffff82000c0c,0xffffffff820238b0);
+  }
+  if ((int)param_3 == 0) {
+    MyAssertHandler(0xffffffff8204ee68,0xee,0,0xffffffff82000c0c,0xffffffff82038aac);
+  }
+  iVar2 = CL_IsCgameInitialized(uVar1);
+  if (iVar2 != 0) {
+    iVar2 = CG_GetLocalClientGlobals(uVar1);
+    if (*(int *)(iVar2 + 0x80998) != 0) {
+      if ((int)param_2 == 3) {
+        CL_UseReload(uVar1,3);
+        return 1;
+      }
+      uVar1 = CG_GamepadCheckStartAndBack(uVar1,param_2,param_3);
+      return uVar1;
+    }
+    if ((*(int *)(iVar2 + 4) == 5) || ((*(uint *)(iVar2 + 0x10) & 0x2000) != 0)) {
+      uVar1 = CG_GamepadSpectatorInput(uVar1,param_2,param_3);
+      return uVar1;
+    }
+  }
+  return 0;
 }
 

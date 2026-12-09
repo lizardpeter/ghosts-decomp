@@ -24,6 +24,80 @@ void ReverseAdjacencyWinding(int *param_1)
 }
 
 
+// 082947CE8  RepresentativeTriangleFromWinding  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/common/brush_edges.cpp:86)
+
+double RepresentativeTriangleFromWinding
+                 (undefined8 param_1,int param_2,float *param_3,int *param_4,int *param_5,
+                 int *param_6)
+
+{
+  int iVar1;
+  float *pfVar2;
+  int iVar3;
+  float *pfVar4;
+  float *pfVar5;
+  int iVar6;
+  int iVar7;
+  double dVar8;
+  double dVar9;
+  float local_a0;
+  float local_9c;
+  float local_98;
+  float local_90;
+  float local_8c;
+  float local_88;
+  float local_80;
+  float local_7c;
+  float local_78;
+  
+  iVar1 = FUN_82c7e508();
+  iVar3 = 2;
+  *param_4 = 0;
+  *param_5 = 1;
+  dVar9 = 0.0;
+  *param_6 = 2;
+  if (2 < param_2) {
+    pfVar2 = (float *)(iVar1 + 0x20);
+    do {
+      iVar6 = 1;
+      if (1 < iVar3) {
+        pfVar5 = (float *)(iVar1 + 0x14);
+        do {
+          iVar7 = 0;
+          local_9c = pfVar2[-1] - pfVar5[-1];
+          local_98 = *pfVar2 - *pfVar5;
+          local_a0 = pfVar2[-2] - pfVar5[-2];
+          if (0 < iVar6) {
+            pfVar4 = (float *)(iVar1 + 8);
+            do {
+              local_90 = pfVar4[-2] - pfVar5[-2];
+              local_8c = pfVar4[-1] - pfVar5[-1];
+              local_88 = *pfVar4 - *pfVar5;
+              Vec3Cross(&local_90,&local_a0,&local_80);
+              dVar8 = ABS((double)(param_3[2] * local_78 +
+                                  param_3[1] * local_7c + *param_3 * local_80));
+              if (dVar9 < dVar8) {
+                *param_4 = iVar7;
+                *param_5 = iVar6;
+                *param_6 = iVar3;
+                dVar9 = dVar8;
+              }
+              iVar7 = iVar7 + 1;
+              pfVar4 = pfVar4 + 3;
+            } while (iVar7 < iVar6);
+          }
+          iVar6 = iVar6 + 1;
+          pfVar5 = pfVar5 + 3;
+        } while (iVar6 < iVar3);
+      }
+      iVar3 = iVar3 + 1;
+      pfVar2 = pfVar2 + 3;
+    } while (iVar3 < param_2);
+  }
+  return dVar9;
+}
+
+
 // 082947038  IntAlreadyInList  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/common/brush_edges.cpp:128)
 
 undefined8 IntAlreadyInList(int *param_1,int param_2,int param_3)
@@ -45,6 +119,38 @@ undefined8 IntAlreadyInList(int *param_1,int param_2,int param_3)
 }
 
 
+// 082947078  GetPointListAllowDupes  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/common/brush_edges.cpp:140)
+
+longlong GetPointListAllowDupes(int param_1,int param_2,int param_3,int param_4,int param_5)
+
+{
+  undefined4 *puVar1;
+  int iVar2;
+  longlong lVar3;
+  int *piVar4;
+  
+  lVar3 = 0;
+  iVar2 = 0;
+  if (0 < param_3) {
+    puVar1 = (undefined4 *)(param_4 + -4);
+    piVar4 = (int *)(param_2 + 0x10);
+    do {
+      if (((param_1 == piVar4[-1]) || (param_1 == *piVar4)) || (param_1 == piVar4[1])) {
+        if ((int)lVar3 == param_5) {
+          return 0;
+        }
+        lVar3 = lVar3 + 1;
+        puVar1 = puVar1 + 1;
+        *puVar1 = piVar4 + -4;
+      }
+      iVar2 = iVar2 + 1;
+      piVar4 = piVar4 + 6;
+    } while (iVar2 < param_3);
+  }
+  return lVar3;
+}
+
+
 // 0829470E8  IsPtFormedByThisPlane  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/common/brush_edges.cpp:162)
 
 bool IsPtFormedByThisPlane(int param_1,int param_2)
@@ -54,6 +160,82 @@ bool IsPtFormedByThisPlane(int param_1,int param_2)
     return param_1 == *(int *)(param_2 + 0x14);
   }
   return true;
+}
+
+
+// 082947120  PlaneInCommonExcluding  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/common/brush_edges.cpp:175)
+
+undefined8 PlaneInCommonExcluding(int param_1,int param_2,int param_3,undefined4 *param_4)
+
+{
+  int iVar1;
+  int *piVar2;
+  int iVar3;
+  int *piVar4;
+  
+  iVar1 = 0;
+  piVar2 = (int *)(param_1 + 0xc);
+  do {
+    iVar3 = 0;
+    piVar4 = (int *)(param_2 + 0xc);
+    do {
+      if ((*piVar2 == *piVar4) && (*piVar2 != param_3)) {
+        *param_4 = *(undefined4 *)((iVar1 + 3) * 4 + param_1);
+        return 1;
+      }
+      iVar3 = iVar3 + 1;
+      piVar4 = piVar4 + 1;
+    } while (iVar3 < 3);
+    iVar1 = iVar1 + 1;
+    piVar2 = piVar2 + 1;
+    if (2 < iVar1) {
+      return 0;
+    }
+  } while( true );
+}
+
+
+// 0829471A0  SecondPlane  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/common/brush_edges.cpp:191)
+
+ulonglong SecondPlane(int param_1,int param_2)
+
+{
+  int iVar1;
+  int *piVar2;
+  
+  iVar1 = 0;
+  piVar2 = (int *)(param_1 + 0xc);
+  do {
+    if (*piVar2 != param_2) {
+      return (ulonglong)*(uint *)((iVar1 + 3) * 4 + param_1);
+    }
+    iVar1 = iVar1 + 1;
+    piVar2 = piVar2 + 1;
+  } while (iVar1 < 3);
+  MyAssertHandler(0xffffffff8220a8f0,0xc6,0,0xffffffff8220a940);
+  return 0xffffffffffffffff;
+}
+
+
+// 082947220  ThirdPlane  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/common/brush_edges.cpp:205)
+
+ulonglong ThirdPlane(int param_1,int param_2,int param_3)
+
+{
+  int iVar1;
+  int *piVar2;
+  
+  iVar1 = 0;
+  piVar2 = (int *)(param_1 + 0xc);
+  while ((*piVar2 == param_2 || (*piVar2 == param_3))) {
+    iVar1 = iVar1 + 1;
+    piVar2 = piVar2 + 1;
+    if (2 < iVar1) {
+      MyAssertHandler(0xffffffff8220a8f0,0xd4,0,0xffffffff8220a958);
+      return 0xffffffffffffffff;
+    }
+  }
+  return (ulonglong)*(uint *)((iVar1 + 3) * 4 + param_1);
 }
 
 
@@ -91,21 +273,232 @@ void NextPointFormedByThisPlane(int param_1,int *param_2,int *param_3)
 
 // 082947310  NumberOfOccurancesOfPlane  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/common/brush_edges.cpp:228)
 
-void NumberOfOccurancesOfPlane(void)
+longlong NumberOfOccurancesOfPlane(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  bool bVar2;
+  undefined8 uVar3;
+  longlong lVar4;
+  ulonglong uVar5;
+  ulonglong uVar6;
+  int iVar7;
+  
+  uVar3 = FUN_82c7e52c();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8220a8f0,0xe8,0,0xffffffff82000c0c,0xffffffff820d8a34);
+  }
+  if ((int)param_3 == 0) {
+    lVar4 = 0;
+  }
+  else {
+    uVar6 = (param_3 & 0x3fffffff) * 4 + param_2;
+    lVar4 = 0;
+    uVar5 = NextPointFormedByThisPlane(uVar3,param_2);
+    if ((uVar5 & 0xffffffff) != (uVar6 & 0xffffffff)) {
+      do {
+        uVar5 = uVar5 + 4;
+        lVar4 = lVar4 + 1;
+        if ((uVar5 & 0xffffffff) == (uVar6 & 0xffffffff)) {
+          return lVar4;
+        }
+        do {
+          iVar1 = *(int *)uVar5;
+          iVar7 = (int)uVar3;
+          if (*(int *)(iVar1 + 0xc) == iVar7) {
+            bVar2 = true;
+          }
+          else if (*(int *)(iVar1 + 0x10) == iVar7) {
+            bVar2 = true;
+          }
+          else {
+            bVar2 = iVar7 == *(int *)(iVar1 + 0x14);
+          }
+        } while ((!bVar2) && (uVar5 = uVar5 + 4, (uVar5 & 0xffffffff) != (uVar6 & 0xffffffff)));
+      } while ((uVar5 & 0xffffffff) != (uVar6 & 0xffffffff));
+    }
+  }
+  return lVar4;
 }
 
 
 // 082947400  FindCycleBFS  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/common/brush_edges.cpp:254)
 
-void FindCycleBFS(void)
+void FindCycleBFS(undefined8 param_1,longlong param_2,ulonglong param_3,undefined8 param_4,
+                 undefined8 param_5,undefined8 param_6,int *param_7,int *param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr();
+  int iVar1;
+  bool bVar2;
+  undefined8 uVar3;
+  int iVar5;
+  ulonglong uVar4;
+  int iVar6;
+  int iVar7;
+  int *piVar8;
+  int iVar9;
+  int iVar10;
+  ulonglong uVar11;
+  int iVar12;
+  uint uVar13;
+  int *piVar14;
+  int aiStack_40b0 [4];
+  int local_40a0;
+  int local_409c [4135];
+  
+  uVar3 = __savegprlr();
+  iVar5 = (int)param_4;
+  iVar7 = (int)param_6;
+  if (*(int *)(iVar5 + 0xc) == iVar7) {
+    bVar2 = true;
+  }
+  else if (*(int *)(iVar5 + 0x10) == iVar7) {
+    bVar2 = true;
+  }
+  else {
+    bVar2 = iVar7 == *(int *)(iVar5 + 0x14);
+  }
+  if (!bVar2) {
+    MyAssertHandler(0xffffffff8220a8f0,0x10a,0,0xffffffff82000c0c,0xffffffff8220aa08);
+  }
+  iVar1 = (int)param_5;
+  if (*(int *)(iVar1 + 0xc) == iVar7) {
+    bVar2 = true;
+  }
+  else if (*(int *)(iVar1 + 0x10) == iVar7) {
+    bVar2 = true;
+  }
+  else {
+    bVar2 = iVar7 == *(int *)(iVar1 + 0x14);
+  }
+  if (!bVar2) {
+    MyAssertHandler(0xffffffff8220a8f0,0x10b,0,0xffffffff82000c0c,0xffffffff8220a9d8);
+  }
+  local_40a0 = iVar5;
+  local_409c[0] = ThirdPlane(param_4,uVar3,param_6);
+  local_409c[2] = 0;
+  local_409c[1] = 1;
+  iVar10 = 0;
+  uVar13 = 1;
+  iVar5 = ThirdPlane(param_5,uVar3,param_6);
+  uVar11 = (param_3 & 0x3fffffff) * 4 + param_2;
+  iVar12 = 0;
+  do {
+    uVar4 = NextPointFormedByThisPlane(*(undefined4 *)((int)local_409c + iVar12),param_2,uVar11);
+    if ((uVar4 & 0xffffffff) != (uVar11 & 0xffffffff)) {
+      piVar14 = aiStack_40b0 + uVar13 * 4 + 3;
+      do {
+        iVar6 = ThirdPlane(*(int *)uVar4,uVar3,*(undefined4 *)((int)local_409c + iVar12));
+        if (iVar6 != iVar7) {
+          iVar9 = 0;
+          if (0 < (int)uVar13) {
+            piVar8 = local_409c;
+            do {
+              if (*piVar8 == iVar6) {
+                if (iVar9 < (int)uVar13) goto LAB_82947640;
+                break;
+              }
+              iVar9 = iVar9 + 1;
+              piVar8 = piVar8 + 4;
+            } while (iVar9 < (int)uVar13);
+          }
+          if (0x3ff < uVar13) {
+            MyAssertHandler(0xffffffff8220a8f0,299,0,0xffffffff8220a998,uVar13,0x400);
+          }
+          iVar9 = *(int *)uVar4;
+          piVar14[2] = iVar6;
+          uVar13 = uVar13 + 1;
+          piVar14[1] = iVar9;
+          piVar14[3] = *(int *)((int)local_409c + iVar12 + 4) + 1;
+          piVar14 = piVar14 + 4;
+          *piVar14 = (int)&local_40a0 + iVar12;
+          if (iVar6 == iVar5) {
+            piVar14 = aiStack_40b0 + uVar13 * 4;
+            if (aiStack_40b0[uVar13 * 4 + 1] != iVar5) {
+              MyAssertHandler(0xffffffff8220a8f0,0x13e,1,0xffffffff82000c0c,0xffffffff8220a978);
+            }
+            iVar5 = aiStack_40b0[uVar13 * 4 + 2];
+            *param_8 = iVar5 + 1;
+            piVar8 = param_7 + iVar5 + 1;
+            do {
+              iVar5 = iVar5 + -1;
+              piVar8 = piVar8 + -1;
+              *piVar8 = *piVar14;
+              piVar14 = (int *)piVar14[3];
+            } while (piVar14 != (int *)0x0);
+            if (iVar5 != 0) {
+              MyAssertHandler(0xffffffff8220a8f0,0x146,1,0xffffffff82000c0c,0xffffffff8220a968);
+            }
+            *param_7 = iVar1;
+            __restgprlr(1);
+            return;
+          }
+        }
+LAB_82947640:
+        uVar4 = NextPointFormedByThisPlane
+                          (*(undefined4 *)((int)local_409c + iVar12),uVar4 + 4,uVar11);
+      } while ((uVar4 & 0xffffffff) != (uVar11 & 0xffffffff));
+    }
+    iVar10 = iVar10 + 1;
+    iVar12 = iVar12 + 0x10;
+    if ((int)uVar13 <= iVar10) {
+      *param_8 = 0;
+      __restgprlr(0);
+      return;
+    }
+  } while( true );
+}
+
+
+// 082947720  RemovePtsWithPlanesThatOccurLessThanTwice  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/common/brush_edges.cpp:333)
+
+ulonglong RemovePtsWithPlanesThatOccurLessThanTwice(undefined8 param_1,ulonglong param_2)
+
+{
+  undefined4 uVar1;
+  ulonglong uVar2;
+  ulonglong uVar3;
+  int iVar4;
+  ulonglong uVar5;
+  longlong lVar6;
+  ulonglong uVar7;
+  int *_Dst;
+  
+  uVar2 = FUN_82c7e518();
+  uVar7 = 0;
+  if (0 < (int)param_2) {
+    do {
+      iVar4 = (int)((uVar7 & 0x3fffffff) << 2);
+      _Dst = (int *)(iVar4 + (int)uVar2);
+      uVar1 = *(undefined4 *)(*(int *)(iVar4 + (int)uVar2) + 0xc);
+      if ((uVar2 & 0xffffffff) == 0) {
+        MyAssertHandler(0xffffffff8220a8f0,0xe8,0,0xffffffff82000c0c,0xffffffff820d8a34);
+      }
+      if ((int)param_2 == 0) {
+LAB_82947810:
+        memmove(_Dst,_Dst + 1,(size_t)(((param_2 - uVar7) - 1 & 0xffffffff) << 2));
+        param_2 = param_2 - 1;
+        uVar7 = 0;
+      }
+      else {
+        uVar5 = (param_2 & 0x3fffffff) * 4 + uVar2;
+        lVar6 = 0;
+        uVar3 = NextPointFormedByThisPlane(uVar1,uVar2);
+        if ((uVar3 & 0xffffffff) == (uVar5 & 0xffffffff)) goto LAB_82947810;
+        do {
+          lVar6 = lVar6 + 1;
+          uVar3 = NextPointFormedByThisPlane(uVar1,uVar3 + 4);
+        } while ((uVar3 & 0xffffffff) != (uVar5 & 0xffffffff));
+        if ((((int)lVar6 < 2) ||
+            (iVar4 = NumberOfOccurancesOfPlane(*(undefined4 *)(*_Dst + 0x10),uVar2,param_2),
+            iVar4 < 2)) ||
+           (iVar4 = NumberOfOccurancesOfPlane(*(undefined4 *)(*_Dst + 0x14),uVar2,param_2),
+           iVar4 < 2)) goto LAB_82947810;
+        uVar7 = uVar7 + 1;
+      }
+    } while ((int)uVar7 < (int)param_2);
+  }
+  return uVar7;
 }
 
 
@@ -147,51 +540,48 @@ longlong GetPtsFormedByPlane(undefined8 param_1,ulonglong param_2,ulonglong para
   
   uVar3 = FUN_82c7e514();
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8220a8f0,0x177,0,0xffffffff82000c0c,0xffffffff820d8a34);
   }
-  if ((param_4 & 0xffffffff) != 0) {
-    if ((int)param_3 == 0) {
-      lVar4 = 0;
-    }
-    else {
-      uVar8 = (param_3 & 0x3fffffff) * 4 + param_2;
-      lVar4 = 0;
-      uVar5 = NextPointFormedByThisPlane(uVar3,param_2,uVar8);
-      if ((uVar5 & 0xffffffff) != (uVar8 & 0xffffffff)) {
-        lVar7 = param_4 - 4;
-        do {
-          if (param_5 <= (int)lVar4) {
-                    /* WARNING: Subroutine does not return */
-            MyAssertHandler(0xffffffff8220a8f0,0x183,0,0xffffffff82000c0c,0xffffffff8220aa38);
-          }
-          puVar9 = (undefined4 *)uVar5;
-          uVar5 = uVar5 + 4;
-          lVar4 = lVar4 + 1;
-          lVar7 = lVar7 + 4;
-          *(undefined4 *)lVar7 = *puVar9;
-          if ((uVar5 & 0xffffffff) != (uVar8 & 0xffffffff)) {
-            do {
-              iVar1 = *(int *)uVar5;
-              iVar6 = (int)uVar3;
-              if (*(int *)(iVar1 + 0xc) == iVar6) {
-                bVar2 = true;
-              }
-              else if (*(int *)(iVar1 + 0x10) == iVar6) {
-                bVar2 = true;
-              }
-              else {
-                bVar2 = iVar6 == *(int *)(iVar1 + 0x14);
-              }
-            } while ((!bVar2) && (uVar5 = uVar5 + 4, (uVar5 & 0xffffffff) != (uVar8 & 0xffffffff)));
-          }
-        } while ((uVar5 & 0xffffffff) != (uVar8 & 0xffffffff));
-      }
-    }
-    return lVar4;
+  if ((param_4 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8220a8f0,0x178,0,0xffffffff82000c0c,0xffffffff82009c2c);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff8220a8f0,0x178,0,0xffffffff82000c0c,0xffffffff82009c2c);
+  if ((int)param_3 == 0) {
+    lVar4 = 0;
+  }
+  else {
+    uVar8 = (param_3 & 0x3fffffff) * 4 + param_2;
+    lVar4 = 0;
+    uVar5 = NextPointFormedByThisPlane(uVar3,param_2,uVar8);
+    if ((uVar5 & 0xffffffff) != (uVar8 & 0xffffffff)) {
+      lVar7 = param_4 - 4;
+      do {
+        if (param_5 <= (int)lVar4) {
+          MyAssertHandler(0xffffffff8220a8f0,0x183,0,0xffffffff82000c0c,0xffffffff8220aa38);
+        }
+        puVar9 = (undefined4 *)uVar5;
+        uVar5 = uVar5 + 4;
+        lVar4 = lVar4 + 1;
+        lVar7 = lVar7 + 4;
+        *(undefined4 *)lVar7 = *puVar9;
+        if ((uVar5 & 0xffffffff) != (uVar8 & 0xffffffff)) {
+          do {
+            iVar1 = *(int *)uVar5;
+            iVar6 = (int)uVar3;
+            if (*(int *)(iVar1 + 0xc) == iVar6) {
+              bVar2 = true;
+            }
+            else if (*(int *)(iVar1 + 0x10) == iVar6) {
+              bVar2 = true;
+            }
+            else {
+              bVar2 = iVar6 == *(int *)(iVar1 + 0x14);
+            }
+          } while ((!bVar2) && (uVar5 = uVar5 + 4, (uVar5 & 0xffffffff) != (uVar8 & 0xffffffff)));
+        }
+      } while ((uVar5 & 0xffffffff) != (uVar8 & 0xffffffff));
+    }
+  }
+  return lVar4;
 }
 
 
@@ -205,7 +595,6 @@ double CyclePerimiter(undefined4 *param_1,int param_2)
   double dVar3;
   
   if (param_2 < 3) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8220a8f0,0x193,0,0xffffffff82000c0c,0xffffffff8220aa50);
   }
   pfVar1 = (float *)*param_1;
@@ -230,13 +619,305 @@ double CyclePerimiter(undefined4 *param_1,int param_2)
 }
 
 
-// 082948308  TestConvexWithoutNearPoints  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/common/brush_edges.cpp:480)
+// 082947F50  IsConvex  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/common/brush_edges.cpp:414)
 
-void TestConvexWithoutNearPoints(void)
+void IsConvex(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  float fVar1;
+  int iVar2;
+  float *pfVar3;
+  int iVar4;
+  int iVar5;
+  longlong lVar6;
+  longlong lVar7;
+  ulonglong uVar8;
+  ulonglong uVar9;
+  longlong lVar10;
+  longlong lVar11;
+  ulonglong uVar12;
+  longlong lVar13;
+  bool bVar14;
+  double dVar15;
+  double dVar16;
+  double dVar17;
+  double dVar18;
+  double dVar19;
+  double dVar20;
+  double dVar21;
+  double dVar22;
+  double dVar23;
+  double dVar24;
+  double dVar25;
+  double dVar26;
+  double dVar27;
+  double dVar28;
+  double dVar29;
+  float local_100;
+  float local_fc;
+  float local_f8;
+  float local_f0;
+  float local_ec;
+  float local_e8;
+  float local_e0;
+  float local_dc;
+  float local_d8;
+  
+  FUN_82c7e50c();
+  lVar6 = FUN_82c7e964();
+  if ((param_2 & 0xffffffff) < 3) {
+    MyAssertHandler(0xffffffff8220a8f0,0x1a8,0,0xffffffff82000c0c,0xffffffff8220aa98);
+  }
+  uVar8 = param_2 - 1;
+  dVar18 = 0.01;
+  dVar22 = 1.0;
+  uVar9 = 0;
+  dVar23 = 0.0;
+  iVar2 = (int)lVar6;
+  if ((param_2 & 0xffffffff) == 0) {
+    dVar21 = (double)local_f8;
+    dVar20 = (double)local_fc;
+    dVar19 = (double)local_100;
+  }
+  else {
+    lVar13 = lVar6 + 8;
+    lVar7 = ((param_2 - 2) + (param_2 - 2 & 0x7fffffff) * 2 & 0x3fffffff) << 2;
+    uVar12 = uVar9;
+    lVar10 = (uVar8 + (uVar8 & 0x7fffffff) * 2 & 0x3fffffff) << 2;
+    do {
+      local_f0 = *(float *)((int)lVar10 + iVar2);
+      iVar4 = (int)lVar7 + iVar2;
+      iVar5 = (int)lVar10 + iVar2;
+      local_e0 = local_f0 - *(float *)((int)lVar7 + iVar2);
+      dVar29 = (double)local_e0;
+      pfVar3 = (float *)lVar13;
+      local_f0 = pfVar3[-2] - local_f0;
+      dVar26 = (double)local_f0;
+      local_e8 = *(float *)(iVar5 + 8);
+      local_d8 = local_e8 - *(float *)(iVar4 + 8);
+      dVar28 = (double)local_d8;
+      local_dc = *(float *)(iVar5 + 4);
+      local_ec = pfVar3[-1] - local_dc;
+      dVar25 = (double)local_ec;
+      local_dc = local_dc - *(float *)(iVar4 + 4);
+      dVar27 = (double)local_dc;
+      local_e8 = *pfVar3 - local_e8;
+      dVar24 = (double)local_e8;
+      if ((double)(float)(dVar27 * dVar27 +
+                         (double)(float)(dVar28 * dVar28 + (double)(float)(dVar29 * dVar29))) <=
+          dVar23) {
+        MyAssertHandler(0xffffffff8220a8f0,0x1b2,0,0xffffffff82000c0c,0xffffffff8220aa60);
+      }
+      if ((double)(float)(dVar26 * dVar26 +
+                         (double)(float)(dVar24 * dVar24 + (double)(float)(dVar25 * dVar25))) <=
+          dVar23) {
+        MyAssertHandler(0xffffffff8220a8f0,0x1b3,0,0xffffffff82000c0c,0xffffffff8220aa7c);
+      }
+      Vec3Cross(&local_e0,&local_f0,&local_100);
+      dVar16 = (double)SQRT(local_100 * local_100 + local_f8 * local_f8 + local_fc * local_fc);
+      dVar19 = dVar22;
+      if (-dVar16 < 0.0) {
+        dVar19 = dVar16;
+      }
+      fVar1 = (float)(dVar22 / dVar19);
+      local_100 = local_100 * fVar1;
+      dVar19 = (double)local_100;
+      local_fc = local_fc * fVar1;
+      dVar20 = (double)local_fc;
+      local_f8 = local_f8 * fVar1;
+      dVar21 = (double)local_f8;
+      uVar9 = uVar12;
+      if (dVar18 <= dVar16) break;
+      if ((double)(float)(dVar24 * dVar28 +
+                         (double)(float)(dVar25 * dVar27 + (double)(float)(dVar26 * dVar29))) <
+          dVar23) goto LAB_8294813c;
+      uVar9 = uVar12 + 1;
+      lVar11 = (-8 - lVar6) + lVar13;
+      lVar13 = lVar13 + 0xc;
+      lVar7 = lVar10;
+      uVar8 = uVar12;
+      uVar12 = uVar9;
+      lVar10 = lVar11;
+    } while ((uVar9 & 0xffffffff) < (param_2 & 0xffffffff));
+  }
+  uVar12 = uVar9 + 1;
+  if ((uVar12 & 0xffffffff) < (param_2 & 0xffffffff)) {
+    lVar13 = (uVar12 + (uVar12 & 0x7fffffff) * 2 & 0x3fffffff) * 4 + lVar6 + 8;
+    dVar24 = 0.5;
+    lVar7 = (uVar8 + (uVar8 & 0x7fffffff) * 2 & 0x3fffffff) << 2;
+    lVar10 = (uVar9 + (uVar9 & 0x7fffffff) * 2 & 0x3fffffff) << 2;
+    do {
+      local_f0 = *(float *)((int)lVar10 + iVar2);
+      iVar4 = (int)lVar7 + iVar2;
+      iVar5 = (int)lVar10 + iVar2;
+      local_e0 = local_f0 - *(float *)((int)lVar7 + iVar2);
+      dVar16 = (double)local_e0;
+      pfVar3 = (float *)lVar13;
+      local_f0 = pfVar3[-2] - local_f0;
+      dVar27 = (double)local_f0;
+      local_e8 = *(float *)(iVar5 + 8);
+      local_d8 = local_e8 - *(float *)(iVar4 + 8);
+      dVar29 = (double)local_d8;
+      local_dc = *(float *)(iVar5 + 4);
+      local_ec = pfVar3[-1] - local_dc;
+      dVar26 = (double)local_ec;
+      local_dc = local_dc - *(float *)(iVar4 + 4);
+      dVar28 = (double)local_dc;
+      local_e8 = *pfVar3 - local_e8;
+      dVar25 = (double)local_e8;
+      if ((double)(float)(dVar28 * dVar28 +
+                         (double)(float)(dVar29 * dVar29 + (double)(float)(dVar16 * dVar16))) <=
+          dVar23) {
+        MyAssertHandler(0xffffffff8220a8f0,0x1ca,0,0xffffffff82000c0c,0xffffffff8220aa60);
+      }
+      if ((double)(float)(dVar27 * dVar27 +
+                         (double)(float)(dVar25 * dVar25 + (double)(float)(dVar26 * dVar26))) <=
+          dVar23) {
+        MyAssertHandler(0xffffffff8220a8f0,0x1cb,0,0xffffffff82000c0c,0xffffffff8220aa7c);
+      }
+      Vec3Cross(&local_e0,&local_f0,&local_100);
+      dVar17 = (double)SQRT(local_100 * local_100 + local_f8 * local_f8 + local_fc * local_fc);
+      dVar15 = dVar22;
+      if (-dVar17 < 0.0) {
+        dVar15 = dVar17;
+      }
+      fVar1 = (float)(dVar22 / dVar15);
+      local_100 = local_100 * fVar1;
+      local_fc = local_fc * fVar1;
+      local_f8 = local_f8 * fVar1;
+      if (dVar18 <= dVar17) {
+        bVar14 = (double)(float)((double)local_f8 * dVar21 +
+                                (double)(float)((double)local_fc * dVar20 +
+                                               (double)(float)((double)local_100 * dVar19))) <
+                 dVar24;
+      }
+      else {
+        bVar14 = (double)(float)(dVar25 * dVar29 +
+                                (double)(float)(dVar26 * dVar28 + (double)(float)(dVar27 * dVar16)))
+                 < dVar23;
+      }
+      if (bVar14) {
+LAB_8294813c:
+        FUN_82c7e9b0(0);
+        return;
+      }
+      uVar12 = uVar12 + 1;
+      lVar11 = lVar13 + (-8 - lVar6);
+      lVar13 = lVar13 + 0xc;
+      lVar7 = lVar10;
+      lVar10 = lVar11;
+    } while ((uVar12 & 0xffffffff) < (param_2 & 0xffffffff));
+  }
+  FUN_82c7e9b0(1);
+  return;
+}
+
+
+// 082948308  TestConvexWithoutNearPoints  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/common/brush_edges.cpp:480)
+
+undefined8 TestConvexWithoutNearPoints(undefined8 param_1,ulonglong param_2)
+
+{
+  undefined4 *puVar1;
+  undefined4 *puVar2;
+  undefined4 *puVar3;
+  undefined4 *puVar4;
+  int iVar5;
+  int iVar6;
+  float *pfVar7;
+  float fVar8;
+  float fVar9;
+  float fVar10;
+  ulonglong uVar11;
+  longlong lVar12;
+  undefined8 uVar13;
+  longlong lVar14;
+  ulonglong uVar15;
+  longlong lVar16;
+  ulonglong uVar17;
+  double dVar18;
+  float afStack_303c [3087];
+  
+  uVar11 = ZEXT48(&stack0x00000000);
+  lVar12 = FUN_82c7e52c();
+  iVar5 = (int)(uVar11 - 0x3080);
+  *(BADSPACEBASE **)iVar5 = register0x0000000c;
+  uVar15 = 0;
+  if (3 < (int)param_2) {
+    lVar16 = uVar11 - 0x3034;
+    lVar14 = lVar12 + -4;
+    do {
+      iVar6 = (int)lVar14;
+      puVar1 = *(undefined4 **)(iVar6 + 4);
+      uVar15 = uVar15 + 4;
+      puVar2 = *(undefined4 **)(iVar6 + 8);
+      puVar3 = *(undefined4 **)(iVar6 + 0xc);
+      lVar14 = lVar14 + 0x10;
+      puVar4 = (undefined4 *)*(undefined4 *)lVar14;
+      iVar6 = (int)lVar16;
+      *(undefined4 *)(iVar6 + 4) = *puVar1;
+      *(undefined4 *)(iVar6 + 8) = puVar1[1];
+      *(undefined4 *)(iVar6 + 0xc) = puVar1[2];
+      *(undefined4 *)(iVar6 + 0x10) = *puVar2;
+      *(undefined4 *)(iVar6 + 0x14) = puVar2[1];
+      *(undefined4 *)(iVar6 + 0x18) = puVar2[2];
+      *(undefined4 *)(iVar6 + 0x1c) = *puVar3;
+      *(undefined4 *)(iVar6 + 0x20) = puVar3[1];
+      *(undefined4 *)(iVar6 + 0x24) = puVar3[2];
+      *(undefined4 *)(iVar6 + 0x28) = *puVar4;
+      *(undefined4 *)(iVar6 + 0x2c) = puVar4[1];
+      lVar16 = lVar16 + 0x30;
+      *(undefined4 *)lVar16 = puVar4[2];
+    } while ((uVar15 & 0xffffffff) < (param_2 - 3 & 0xffffffff));
+  }
+  if ((uVar15 & 0xffffffff) < (param_2 & 0xffffffff)) {
+    lVar16 = param_2 - uVar15;
+    lVar12 = (uVar15 & 0x3fffffff) * 4 + lVar12 + -4;
+    lVar14 = (uVar15 + (uVar15 & 0x7fffffff) * 2 & 0x3fffffff) * 4 + (uVar11 - 0x3080) + 0x4c;
+    do {
+      lVar12 = lVar12 + 4;
+      puVar1 = (undefined4 *)*(undefined4 *)lVar12;
+      *(undefined4 *)((int)lVar14 + 4) = *puVar1;
+      *(undefined4 *)((int)lVar14 + 8) = puVar1[1];
+      lVar14 = lVar14 + 0xc;
+      *(undefined4 *)lVar14 = puVar1[2];
+      lVar16 = lVar16 + -1;
+    } while (lVar16 != 0);
+  }
+  uVar15 = 1;
+  dVar18 = 1.0;
+  if (1 < (param_2 & 0xffffffff)) {
+    lVar12 = uVar11 - 0x3028;
+    do {
+      pfVar7 = (float *)lVar12;
+      if (dVar18 <= (double)((pfVar7[-1] - pfVar7[2]) * (pfVar7[-1] - pfVar7[2]) +
+                            (*pfVar7 - pfVar7[3]) * (*pfVar7 - pfVar7[3]) +
+                            (pfVar7[-2] - pfVar7[1]) * (pfVar7[-2] - pfVar7[1]))) {
+        uVar15 = uVar15 + 1;
+        lVar12 = lVar12 + 0xc;
+      }
+      else {
+        uVar17 = (param_2 - uVar15) - 1;
+        memmove(pfVar7 + 1,pfVar7 + 4,
+                (size_t)((uVar17 + (uVar17 & 0x7fffffff) * 2 & 0xffffffff) << 2));
+        param_2 = param_2 - 1;
+      }
+    } while ((uVar15 & 0xffffffff) < (param_2 & 0xffffffff));
+  }
+  iVar6 = (int)param_2;
+  fVar8 = afStack_303c[iVar6 * 3] - *(float *)(iVar5 + 0x50);
+  fVar9 = afStack_303c[iVar6 * 3 + 2] - *(float *)(iVar5 + 0x58);
+  fVar10 = afStack_303c[iVar6 * 3 + 1] - *(float *)(iVar5 + 0x54);
+  if ((double)(fVar10 * fVar10 + fVar9 * fVar9 + fVar8 * fVar8) < dVar18) {
+    param_2 = param_2 - 1;
+  }
+  if ((param_2 & 0xffffffff) < 3) {
+    uVar13 = 0;
+  }
+  else {
+    uVar13 = IsConvex(uVar11 - 0x3030,param_2);
+  }
+  return uVar13;
 }
 
 
@@ -261,6 +942,108 @@ ulonglong CycleLess(double param_1,double param_2,char param_3,char param_4,unde
     return ((~(param_7 ^ param_8) & 0xffffffff) >> 0x1f) + (ulonglong)(param_7 <= param_8) & 1;
   }
   return 1;
+}
+
+
+// 082948520  ChooseEdgeToRemove  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/common/brush_edges.cpp:537)
+
+/* WARNING: Type propagation algorithm not settling */
+
+int ChooseEdgeToRemove(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+                      undefined4 *param_5)
+
+{
+  uint uVar1;
+  int iVar2;
+  undefined8 uVar3;
+  char cVar4;
+  char cVar5;
+  char cVar6;
+  byte bVar7;
+  ulonglong uVar8;
+  double dVar9;
+  double dVar10;
+  double dVar11;
+  byte local_3090 [8];
+  uint local_3088 [4];
+  float local_3078 [6];
+  undefined1 auStack_3060 [4096];
+  undefined1 auStack_2060 [4096];
+  undefined1 auStack_1060 [4192];
+  
+  uVar3 = FUN_82c7e51c();
+  cVar4 = FindCycleBFS(uVar3,param_3,param_4,*param_5,param_5[1],param_2,auStack_3060,local_3088);
+  cVar5 = FindCycleBFS(uVar3,param_3,param_4,*param_5,param_5[2],param_2,auStack_2060,local_3088 + 1
+                      );
+  cVar6 = FindCycleBFS(uVar3,param_3,param_4,param_5[1],param_5[2],param_2,auStack_1060,
+                       local_3088 + 2);
+  if (((cVar4 == '\0') || (cVar5 == '\0')) || (cVar6 == '\0')) {
+    MyAssertHandler(0xffffffff8220a8f0,0x230,0,0xffffffff82000c0c,0xffffffff8220aaa4);
+  }
+  dVar9 = (double)CyclePerimiter(auStack_3060,local_3088[0]);
+  local_3078[0] = (float)dVar9;
+  dVar10 = (double)CyclePerimiter(auStack_2060,local_3088[1]);
+  local_3078[1] = (float)dVar10;
+  dVar11 = (double)CyclePerimiter(auStack_1060,local_3088[2]);
+  local_3078[2] = (float)dVar11;
+  bVar7 = TestConvexWithoutNearPoints(auStack_3060,local_3088[0]);
+  local_3090[0] = bVar7;
+  cVar4 = TestConvexWithoutNearPoints(auStack_2060,local_3088[1]);
+  local_3090[1] = cVar4;
+  cVar5 = TestConvexWithoutNearPoints(auStack_1060,local_3088[2]);
+  if (bVar7 == 0) {
+    if (cVar4 == '\0') goto LAB_829486c4;
+    uVar8 = 1;
+  }
+  else if (cVar4 == '\0') {
+    uVar8 = 0;
+  }
+  else {
+LAB_829486c4:
+    if ((double)(float)(dVar10 - 1.0) <= dVar9) {
+      if ((double)(float)(dVar9 - 1.0) <= dVar10) {
+        uVar8 = ((~(ulonglong)(local_3088[0] ^ local_3088[1]) & 0xffffffff) >> 0x1f) +
+                (ulonglong)(local_3088[0] <= local_3088[1]) & 1;
+      }
+      else {
+        uVar8 = 0;
+      }
+    }
+    else {
+      uVar8 = 1;
+    }
+  }
+  uVar1 = (uint)(uVar8 != 0);
+  if (local_3090[uVar8 != 0] == 0) {
+    if (cVar5 != '\0') {
+      uVar8 = 1;
+      goto LAB_82948790;
+    }
+  }
+  else if (cVar5 == '\0') {
+    uVar8 = 0;
+    goto LAB_82948790;
+  }
+  if ((float)(dVar11 - 1.0) <= local_3078[uVar1]) {
+    if ((double)(local_3078[uVar1] - 1.0) <= dVar11) {
+      uVar8 = ((~(ulonglong)(local_3088[uVar1] ^ local_3088[2]) & 0xffffffff) >> 0x1f) +
+              (ulonglong)(local_3088[uVar1] <= local_3088[2]) & 1;
+    }
+    else {
+      uVar8 = 0;
+    }
+  }
+  else {
+    uVar8 = 1;
+  }
+LAB_82948790:
+  if (uVar8 == 0) {
+    iVar2 = -uVar1;
+  }
+  else {
+    iVar2 = -2;
+  }
+  return iVar2 + 2;
 }
 
 
@@ -349,30 +1132,518 @@ code_r0x82947b18:
 
 // 082947BC0  Remove  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/common/brush_edges.cpp:635)
 
-void Remove(void)
+ulonglong Remove(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  void *_Dst;
+  uint *puVar1;
+  int iVar2;
+  uint *puVar3;
+  ulonglong uVar4;
+  int *_Dst_00;
+  
+  puVar1 = (uint *)FUN_82c7e528();
+  uVar4 = 0;
+  iVar2 = (int)param_2;
+  puVar3 = puVar1;
+  if (0 < iVar2) {
+    do {
+      if ((ulonglong)*puVar3 == (param_3 & 0xffffffff)) break;
+      uVar4 = uVar4 + 1;
+      puVar3 = puVar3 + 1;
+    } while ((int)uVar4 < iVar2);
+  }
+  if ((int)uVar4 != iVar2) {
+    _Dst = (void *)((int)((uVar4 & 0xffffffff) << 2) + (int)puVar1);
+    memmove(_Dst,(void *)((int)_Dst + 4),(size_t)(((param_2 - uVar4) - 1 & 0xffffffff) << 2));
+    uVar4 = param_2 - 1;
+    param_2 = uVar4;
+    if ((2 < (int)uVar4) && (param_2 = 0, 0 < (int)uVar4)) {
+      do {
+        iVar2 = (int)((param_2 & 0x3fffffff) << 2);
+        _Dst_00 = (int *)(iVar2 + (int)puVar1);
+        iVar2 = NumberOfOccurancesOfPlane
+                          (*(undefined4 *)(*(int *)(iVar2 + (int)puVar1) + 0xc),puVar1,uVar4);
+        if ((iVar2 < 2) ||
+           ((iVar2 = NumberOfOccurancesOfPlane(*(undefined4 *)(*_Dst_00 + 0x10),puVar1,uVar4),
+            iVar2 < 2 ||
+            (iVar2 = NumberOfOccurancesOfPlane(*(undefined4 *)(*_Dst_00 + 0x14),puVar1,uVar4),
+            iVar2 < 2)))) {
+          memmove(_Dst_00,_Dst_00 + 1,(size_t)(((uVar4 - param_2) - 1 & 0xffffffff) << 2));
+          uVar4 = uVar4 - 1;
+          param_2 = 0;
+        }
+        else {
+          param_2 = param_2 + 1;
+        }
+      } while ((int)param_2 < (int)uVar4);
+    }
+  }
+  return param_2;
 }
 
 
 // 0829487D0  ReduceToACycle  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/common/brush_edges.cpp:655)
 
-void ReduceToACycle(void)
+void ReduceToACycle(undefined8 param_1,longlong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined4 uVar1;
+  uint uVar2;
+  undefined4 uVar3;
+  uint uVar4;
+  int iVar5;
+  bool bVar6;
+  undefined8 uVar7;
+  longlong lVar8;
+  undefined8 uVar9;
+  int iVar10;
+  char cVar11;
+  char cVar12;
+  longlong lVar13;
+  ulonglong uVar14;
+  longlong lVar15;
+  int iVar16;
+  ulonglong uVar17;
+  longlong lVar18;
+  int iVar19;
+  int iVar20;
+  longlong lVar21;
+  longlong lVar22;
+  double dVar23;
+  double dVar24;
+  double dVar25;
+  
   __savegprlr();
+  lVar15 = -0x5110;
+  uVar7 = FUN_82c87fa4();
+  lVar15 = ZEXT48(&stack0x00000000) + lVar15;
+  iVar5 = (int)lVar15;
+  *(BADSPACEBASE **)iVar5 = register0x0000000c;
+  lVar8 = RemovePtsWithPlanesThatOccurLessThanTwice(param_2,param_3);
+  if ((int)lVar8 < 3) goto LAB_82948c44;
+  uVar17 = 0;
+  *(undefined **)(iVar5 + 0x50) = &DAT_82000c0c;
+  lVar18 = lVar8;
+  lVar22 = param_2;
+  if ((int)lVar8 < 1) {
+LAB_829488f4:
+    MyAssertHandler(0xffffffff8220a8f0,0x2ba,1,0xffffffff82000c0c,0xffffffff8220ab24);
+  }
+  else {
+    do {
+      iVar16 = 0xc;
+      lVar21 = (uVar17 & 0x3fffffff) * 4 + lVar15 + 0x105c;
+      do {
+        iVar10 = *(int *)(*(int *)lVar22 + iVar16);
+        if ((int)uVar7 != iVar10) {
+          iVar19 = 0;
+          if (0 < (int)uVar17) {
+            lVar13 = lVar15 + 0x1060;
+            do {
+              if (*(int *)lVar13 == iVar10) {
+                bVar6 = true;
+                goto LAB_82948894;
+              }
+              iVar19 = iVar19 + 1;
+              lVar13 = lVar13 + 4;
+            } while (iVar19 < (int)uVar17);
+          }
+          bVar6 = false;
+LAB_82948894:
+          if (!bVar6) {
+            if (0x3ff < (uVar17 & 0xffffffff)) {
+              MyAssertHandler(0xffffffff8220a8f0,0x2b3,0,0xffffffff8220ab38,uVar17,0x400);
+            }
+            uVar17 = uVar17 + 1;
+            lVar21 = lVar21 + 4;
+            *(undefined4 *)lVar21 = *(undefined4 *)(*(int *)lVar22 + iVar16);
+          }
+        }
+        iVar16 = iVar16 + 4;
+      } while (iVar16 < 0x18);
+      lVar18 = lVar18 + -1;
+      lVar22 = lVar22 + 4;
+    } while (lVar18 != 0);
+    if ((int)uVar17 < 3) goto LAB_829488f4;
+  }
+  iVar16 = 0;
+  if (0 < (int)uVar17) {
+    dVar25 = 1.0;
+    lVar18 = lVar15 + 0x1060;
+    do {
+      uVar1 = *(undefined4 *)lVar18;
+      uVar9 = GetPtsFormedByPlane(uVar1,param_2,lVar8,lVar15 + 0x60,0x400);
+      iVar10 = (int)uVar9;
+      while (2 < iVar10) {
+        iVar10 = PartitionEdges(uVar7,uVar1,param_2,lVar8,lVar15 + 0x60,uVar9,lVar15 + 0x2060);
+        iVar19 = 0;
+        if (0 < iVar10) {
+          lVar22 = lVar15 + 0x2060;
+          uVar14 = 0;
+          do {
+            if (1 < iVar19) break;
+            uVar2 = *(uint *)lVar22;
+            lVar21 = uVar2 - uVar14;
+            if (lVar21 < 1) {
+              MyAssertHandler(0xffffffff8220a8f0,0x2c8,0,*(undefined4 *)(iVar5 + 0x50),
+                              0xffffffff8220aacc);
+            }
+            iVar20 = (int)lVar21;
+            if (iVar20 == 1) {
+              uVar3 = *(undefined4 *)((int)(uVar14 << 2) + iVar5 + 0x60);
+LAB_82948a40:
+              lVar8 = Remove(param_2,lVar8,uVar3);
+              break;
+            }
+            if (2 < iVar20) {
+              lVar22 = ChooseEdgeToRemove(uVar7,uVar1,param_2,lVar8,
+                                          (uVar14 & 0x3fffffff) * 4 + lVar15 + 0x60);
+              uVar3 = *(undefined4 *)((int)((lVar22 + uVar14 & 0xffffffff) << 2) + iVar5 + 0x60);
+              goto LAB_82948a40;
+            }
+            iVar19 = iVar19 + 1;
+            lVar22 = lVar22 + 4;
+            uVar14 = (ulonglong)uVar2;
+          } while (iVar19 < iVar10);
+          if (iVar19 == 2) {
+            uVar3 = *(undefined4 *)(iVar5 + 0x50);
+            if (*(int *)(iVar5 + 0x2060) != 2) {
+              MyAssertHandler(0xffffffff8220a8f0,0x2dd,0,uVar3,0xffffffff8220aae0);
+            }
+            if (*(int *)(iVar5 + 0x2064) != 4) {
+              MyAssertHandler(0xffffffff8220a8f0,0x2de,0,uVar3,0xffffffff8220aaf4);
+            }
+            cVar11 = FindCycleBFS(uVar7,param_2,lVar8,*(undefined4 *)(iVar5 + 0x60),
+                                  *(undefined4 *)(iVar5 + 100),uVar1,lVar15 + 0x3060,lVar15 + 0x58);
+            cVar12 = FindCycleBFS(uVar7,param_2,lVar8,*(undefined4 *)(iVar5 + 0x68),
+                                  *(undefined4 *)(iVar5 + 0x6c),uVar1,lVar15 + 0x4060,lVar15 + 0x5c)
+            ;
+            if ((cVar11 == '\0') || (cVar12 == '\0')) {
+              MyAssertHandler(0xffffffff8220a8f0,0x2e8,0,uVar3,0xffffffff8220ab08);
+            }
+            uVar2 = *(uint *)(iVar5 + 0x58);
+            dVar23 = (double)CyclePerimiter(lVar15 + 0x3060,uVar2);
+            uVar4 = *(uint *)(iVar5 + 0x5c);
+            dVar24 = (double)CyclePerimiter(lVar15 + 0x4060,uVar4);
+            cVar11 = TestConvexWithoutNearPoints(lVar15 + 0x3060,uVar2);
+            cVar12 = TestConvexWithoutNearPoints(lVar15 + 0x4060,uVar4);
+            if (cVar11 == '\0') {
+              if (cVar12 == '\0') goto LAB_82948b90;
+              uVar14 = 1;
+            }
+            else if (cVar12 == '\0') {
+              uVar14 = 0;
+            }
+            else {
+LAB_82948b90:
+              if ((double)(float)(dVar24 - dVar25) <= dVar23) {
+                if ((double)(float)(dVar23 - dVar25) <= dVar24) {
+                  uVar14 = ((~(ulonglong)(uVar2 ^ uVar4) & 0xffffffff) >> 0x1f) +
+                           (ulonglong)(uVar2 <= uVar4) & 1;
+                }
+                else {
+                  uVar14 = 0;
+                }
+              }
+              else {
+                uVar14 = 1;
+              }
+            }
+            if (uVar14 == 0) {
+              uVar9 = Remove(param_2,lVar8,*(undefined4 *)(iVar5 + 0x68));
+              uVar3 = *(undefined4 *)(iVar5 + 0x6c);
+            }
+            else {
+              uVar9 = Remove(param_2,lVar8,*(undefined4 *)(iVar5 + 0x60));
+              uVar3 = *(undefined4 *)(iVar5 + 100);
+            }
+            lVar8 = Remove(param_2,uVar9,uVar3);
+          }
+        }
+        if ((int)lVar8 < 3) goto LAB_82948c44;
+        uVar9 = GetPtsFormedByPlane(uVar1,param_2,lVar8,lVar15 + 0x60,0x400);
+        iVar10 = (int)uVar9;
+      }
+      iVar16 = iVar16 + 1;
+      lVar18 = lVar18 + 4;
+    } while (iVar16 < (int)uVar17);
+  }
+LAB_82948c44:
+  __restgprlr(lVar8);
+  return;
+}
+
+
+// 082948C60  NumberOfUniquePoints  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/common/brush_edges.cpp:776)
+
+longlong NumberOfUniquePoints(undefined8 param_1,longlong param_2)
+
+{
+  undefined4 *puVar1;
+  int iVar2;
+  undefined4 *puVar3;
+  longlong lVar4;
+  int iVar5;
+  undefined4 *puVar6;
+  int iVar7;
+  undefined8 uVar8;
+  undefined4 uStack_1044;
+  undefined4 local_1040 [1040];
+  
+  puVar1 = (undefined4 *)FUN_82c7e520();
+  if (puVar1 == (undefined4 *)0x0) {
+    MyAssertHandler(0xffffffff8220a8f0,0x30e,0,0xffffffff82000c0c,0xffffffff820d8a34);
+  }
+  if ((int)param_2 < 3) {
+    MyAssertHandler(0xffffffff8220a8f0,0x30f,0,0xffffffff82000c0c,0xffffffff8220aa50);
+  }
+  lVar4 = 0;
+  if (0 < (int)param_2) {
+    puVar3 = &uStack_1044;
+    uVar8 = 0x3f847ae140000000;
+    do {
+      iVar7 = 0;
+      iVar5 = (int)lVar4;
+      if (0 < iVar5) {
+        puVar6 = local_1040;
+        do {
+          iVar2 = VecNCompareCustomEpsilon(uVar8,*puVar1,*puVar6);
+          if (iVar2 != 0) break;
+          iVar7 = iVar7 + 1;
+          puVar6 = puVar6 + 1;
+        } while (iVar7 < iVar5);
+      }
+      if (iVar7 == iVar5) {
+        lVar4 = lVar4 + 1;
+        puVar3 = puVar3 + 1;
+        *puVar3 = *puVar1;
+      }
+      param_2 = param_2 + -1;
+      puVar1 = puVar1 + 1;
+    } while (param_2 != 0);
+  }
+  return lVar4;
 }
 
 
 // 082948D68  BuildBrushdAdjacencyWindingForSide  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/common/brush_edges.cpp:802)
 
-void BuildBrushdAdjacencyWindingForSide(void)
+void BuildBrushdAdjacencyWindingForSide
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               ulonglong param_5,int param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined4 uVar1;
+  undefined4 *puVar2;
+  undefined4 uVar3;
+  int iVar4;
+  int *_Dst;
+  bool bVar5;
+  int iVar6;
+  float *pfVar10;
+  undefined8 uVar7;
+  int iVar11;
+  ulonglong uVar8;
+  ulonglong uVar9;
+  int iVar12;
+  char cVar14;
+  char cVar15;
+  uint uVar13;
+  longlong lVar16;
+  undefined4 *puVar17;
+  longlong lVar18;
+  longlong lVar19;
+  int iVar20;
+  uint uVar21;
+  ulonglong uVar22;
+  uint *puVar23;
+  double dVar24;
+  double dVar25;
+  double dVar26;
+  
   __savegprlr();
+  lVar18 = -0x6120;
+  pfVar10 = (float *)FUN_82c87fa4();
+  lVar18 = ZEXT48(&stack0x00000000) + lVar18;
+  iVar4 = (int)lVar18;
+  *(BADSPACEBASE **)iVar4 = register0x0000000c;
+  uVar7 = GetPointListAllowDupes(param_2,param_3,param_4,lVar18 + 0x2070,0x400);
+  if ((2 < (int)uVar7) && (iVar11 = NumberOfUniquePoints(lVar18 + 0x2070,uVar7), 2 < iVar11)) {
+    uVar8 = ReduceToACycle(param_2,lVar18 + 0x2070,uVar7);
+    if (2 < (int)uVar8) {
+      lVar19 = 0;
+      if ((int)uVar8 == 0) {
+        uVar21 = *(uint *)(iVar4 + 0x50);
+      }
+      else {
+        dVar26 = 1.0;
+        do {
+          uVar8 = uVar8 - 1;
+          lVar16 = (uVar8 & 0x3fffffff) * 4;
+          iVar6 = (int)(lVar19 << 0xc);
+          iVar20 = iVar4 + 0x50;
+          uVar3 = *(undefined4 *)((int)lVar16 + (int)(lVar18 + 0x2070));
+          uVar22 = lVar16 + lVar18 + 0x2070;
+          iVar11 = (int)(lVar19 << 2);
+          *(undefined4 *)(iVar11 + iVar20) = 1;
+          *(undefined4 *)(iVar6 + iVar4 + 0x70) = uVar3;
+          uVar7 = SecondPlane(uVar3,param_2);
+          if ((int)uVar8 != 0) {
+            do {
+              uVar9 = NextPointFormedByThisPlane(uVar7,lVar18 + 0x2070,uVar22);
+              if ((uVar9 & 0xffffffff) == (uVar22 & 0xffffffff)) {
+                iVar12 = 0;
+              }
+              else {
+                _Dst = (int *)uVar9;
+                iVar12 = *_Dst;
+                memmove(_Dst,_Dst + 1,(((int)uVar22 - (int)_Dst) + -4 >> 2) << 2);
+              }
+              uVar21 = *(uint *)(iVar11 + iVar20);
+              *(int *)((int)(((ulonglong)uVar21 + lVar19 * 0x400 & 0xffffffff) << 2) + iVar4 + 0x70)
+                   = iVar12;
+              if (iVar12 == 0) break;
+              uVar7 = ThirdPlane(iVar12,param_2,uVar7);
+              uVar8 = uVar8 - 1;
+              *(uint *)(iVar11 + iVar20) = uVar21 + 1;
+              uVar22 = uVar22 - 4;
+            } while (uVar8 != 0);
+          }
+          iVar11 = *(int *)(iVar6 + iVar4 + 0x70);
+          iVar20 = (int)uVar7;
+          if (*(int *)(iVar11 + 0xc) == iVar20) {
+            bVar5 = true;
+          }
+          else if (*(int *)(iVar11 + 0x10) == iVar20) {
+            bVar5 = true;
+          }
+          else {
+            bVar5 = iVar20 == *(int *)(iVar11 + 0x14);
+          }
+          if (!bVar5) {
+            MyAssertHandler(0xffffffff8220a8f0,0x355,1,0xffffffff82000c0c,0xffffffff8220ac3c);
+          }
+          uVar21 = *(uint *)(iVar4 + 0x50);
+          if ((int)lVar19 == 0) {
+            lVar19 = 1;
+          }
+          else {
+            dVar24 = (double)CyclePerimiter(lVar18 + 0x70,uVar21);
+            uVar13 = *(uint *)(iVar4 + 0x54);
+            dVar25 = (double)CyclePerimiter(lVar18 + 0x1070,uVar13);
+            cVar14 = TestConvexWithoutNearPoints(lVar18 + 0x70,uVar21);
+            cVar15 = TestConvexWithoutNearPoints(lVar18 + 0x1070,uVar13);
+            if (cVar14 == '\0') {
+              if (cVar15 == '\0') goto LAB_82948fb8;
+              uVar22 = 1;
+            }
+            else if (cVar15 == '\0') {
+              uVar22 = 0;
+            }
+            else {
+LAB_82948fb8:
+              if ((double)(float)(dVar25 - dVar26) <= dVar24) {
+                if ((double)(float)(dVar24 - dVar26) <= dVar25) {
+                  uVar22 = ((~(ulonglong)(uVar21 ^ uVar13) & 0xffffffff) >> 0x1f) +
+                           (ulonglong)(uVar21 <= uVar13) & 1;
+                }
+                else {
+                  uVar22 = 0;
+                }
+              }
+              else {
+                uVar22 = 1;
+              }
+            }
+            if (uVar22 != 0) {
+              memcpy((void *)(iVar4 + 0x70),(void *)(iVar4 + 0x1070),uVar13 << 2);
+              *(uint *)(iVar4 + 0x50) = uVar13;
+              uVar21 = uVar13;
+            }
+          }
+        } while ((int)uVar8 != 0);
+      }
+      if ((int)uVar21 < 3) {
+        MyAssertHandler(0xffffffff8220a8f0,0x367,1,0xffffffff82000c0c,0xffffffff8220ac28);
+      }
+      uVar8 = 0;
+      if ((param_5 & 0xffffffff) == 0) {
+        MyAssertHandler(0xffffffff8220a8f0,0x37a,0,0xffffffff8220abf8);
+        MyAssertHandler(0xffffffff8220a8f0,0x37e,0,0xffffffff82000c0c,0xffffffff820d8af0);
+      }
+      else {
+        uVar8 = param_5;
+        if (param_6 < (int)uVar21) {
+          Com_PrintError(1,0xffffffff8220ac08);
+          goto LAB_8294907c;
+        }
+      }
+      puVar2 = *(undefined4 **)(iVar4 + 0x70);
+      uVar22 = uVar8 + 4;
+      uVar3 = *(undefined4 *)(uVar21 * 4 + iVar4 + 0x6c);
+      cVar14 = PlaneInCommonExcluding(puVar2,uVar3,param_2,uVar22);
+      if (cVar14 == '\0') {
+        MyAssertHandler(0xffffffff8220a8f0,899,1,0xffffffff82000c0c,0xffffffff8220abf4);
+      }
+      *(undefined4 *)(iVar4 + 0x3070) = *puVar2;
+      *(undefined4 *)(iVar4 + 0x3074) = puVar2[1];
+      uVar1 = puVar2[2];
+      puVar23 = (uint *)uVar8;
+      *puVar23 = 1;
+      *(undefined4 *)(iVar4 + 0x3078) = uVar1;
+      if (1 < (int)uVar21) {
+        do {
+          uVar13 = ThirdPlane(*(undefined4 *)(*puVar23 * 4 + iVar4 + 0x6c),param_2,puVar23[*puVar23]
+                             );
+          puVar23[*puVar23 + 1] = uVar13;
+          uVar13 = *puVar23;
+          puVar2 = *(undefined4 **)(uVar13 * 4 + iVar4 + 0x70);
+          puVar17 = (undefined4 *)(uVar13 * 0xc + iVar4 + 0x3070);
+          *puVar17 = *puVar2;
+          puVar17[1] = puVar2[1];
+          uVar1 = puVar2[2];
+          *puVar23 = uVar13 + 1;
+          puVar17[2] = uVar1;
+        } while ((int)(uVar13 + 1) < (int)uVar21);
+      }
+      iVar11 = ThirdPlane(uVar3,param_2,puVar23[*puVar23]);
+      if (*(int *)uVar22 != iVar11) {
+        MyAssertHandler(0xffffffff8220a8f0,0x38c,1,0xffffffff82000c0c,0xffffffff8220ab80);
+      }
+      dVar26 = (double)RepresentativeTriangleFromWinding
+                                 (lVar18 + 0x3070,*puVar23,pfVar10,lVar18 + 0x50,lVar18 + 0x58,
+                                  lVar18 + 0x5c);
+      if (0.0010000000474974513 <= dVar26) {
+        PlaneFromPoints(lVar18 + 0x60,
+                        ((ulonglong)*(uint *)(iVar4 + 0x50) +
+                         ((ulonglong)*(uint *)(iVar4 + 0x50) & 0x7fffffff) * 2 & 0x3fffffff) * 4 +
+                        lVar18 + 0x3070,
+                        ((ulonglong)*(uint *)(iVar4 + 0x58) +
+                         ((ulonglong)*(uint *)(iVar4 + 0x58) & 0x7fffffff) * 2 & 0x3fffffff) * 4 +
+                        lVar18 + 0x3070,
+                        ((ulonglong)*(uint *)(iVar4 + 0x5c) +
+                         ((ulonglong)*(uint *)(iVar4 + 0x5c) & 0x7fffffff) * 2 & 0x3fffffff) * 4 +
+                        lVar18 + 0x3070);
+        if ((pfVar10[2] * *(float *)(iVar4 + 0x68) +
+             pfVar10[1] * *(float *)(iVar4 + 100) + *pfVar10 * *(float *)(iVar4 + 0x60) < 0.0) &&
+           (uVar9 = ((ulonglong)*puVar23 & 0x3fffffff) * 4 + uVar8,
+           (uVar22 & 0xffffffff) < (uVar9 & 0xffffffff))) {
+          do {
+            uVar3 = *(undefined4 *)uVar22;
+            *(undefined4 *)uVar22 = *(undefined4 *)uVar9;
+            uVar22 = uVar22 + 4;
+            *(undefined4 *)uVar9 = uVar3;
+            uVar9 = uVar9 - 4;
+          } while ((uVar22 & 0xffffffff) < (uVar9 & 0xffffffff));
+        }
+        __restgprlr(uVar8);
+        return;
+      }
+    }
+  }
+LAB_8294907c:
+  __restgprlr(0);
+  return;
 }
 

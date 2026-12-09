@@ -2,11 +2,34 @@
 
 // 0829D2670  Ragdoll_QuatMul  (ragdoll/ragdoll_quat.h:13)
 
-void Ragdoll_QuatMul(void)
+void Ragdoll_QuatMul(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  float fVar1;
+  float fVar2;
+  float *pfVar3;
+  ulonglong uVar4;
+  float *pfVar5;
+  float *pfVar6;
+  
+  uVar4 = FUN_82c7e52c();
+  if (((uVar4 & 0xffffffff) == (param_3 & 0xffffffff)) ||
+     ((param_2 & 0xffffffff) == (param_3 & 0xffffffff))) {
+    MyAssertHandler(0xffffffff82220200,0x11,0,0xffffffff82000c0c,0xffffffff82220254);
+  }
+  pfVar3 = (float *)uVar4;
+  fVar1 = pfVar3[3];
+  pfVar5 = (float *)param_2;
+  fVar2 = pfVar5[3];
+  pfVar6 = (float *)param_3;
+  *pfVar6 = -(pfVar3[2] * pfVar5[1] - (pfVar5[2] * pfVar3[1] + *pfVar3 * fVar2 + *pfVar5 * fVar1));
+  pfVar6[1] = -(*pfVar3 * pfVar5[2] - (fVar1 * pfVar5[1] + pfVar3[2] * *pfVar5 + fVar2 * pfVar3[1]))
+  ;
+  pfVar6[2] = -(*pfVar5 * pfVar3[1] - (pfVar5[2] * fVar1 + pfVar3[2] * fVar2 + *pfVar3 * pfVar5[1]))
+  ;
+  pfVar6[3] = -(pfVar3[2] * pfVar5[2] -
+               -(pfVar3[1] * pfVar5[1] - (fVar2 * fVar1 - *pfVar3 * *pfVar5)));
+  return;
 }
 
 
@@ -80,11 +103,561 @@ void Ragdoll_DrawAxisOrigin(undefined8 param_1,undefined8 param_2)
 
 // 0829D3AA8  Ragdoll_DebugDraw  (ragdoll/ragdoll.cpp:112)
 
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
+
 void Ragdoll_DebugDraw(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  byte bVar1;
+  float fVar2;
+  uint uVar3;
+  bool bVar4;
+  undefined4 uVar7;
+  char cVar10;
+  undefined8 uVar5;
+  int iVar8;
+  int iVar9;
+  longlong lVar6;
+  undefined8 uVar11;
+  undefined1 uVar12;
+  int iVar13;
+  int iVar14;
+  longlong lVar15;
+  uint *puVar16;
+  int *piVar17;
+  int iVar18;
+  uint *puVar19;
+  float *pfVar20;
+  int iVar21;
+  uint *puVar22;
+  int *piVar23;
+  float *pfVar24;
+  int *piVar25;
+  undefined4 *puVar26;
+  float *pfVar27;
+  double dVar28;
+  double dVar29;
+  double dVar30;
+  double dVar31;
+  double dVar32;
+  double dVar33;
+  double dVar34;
+  double dVar35;
+  undefined8 uVar36;
+  float local_440;
+  float local_43c;
+  float local_438;
+  float local_430;
+  float local_42c;
+  float local_428;
+  float local_420;
+  float local_41c;
+  float local_418;
+  float local_410;
+  float local_40c;
+  float local_408;
+  float local_400;
+  float local_3fc;
+  float local_3f8;
+  int local_3f4;
+  int local_3f0;
+  int local_3ec;
+  float local_3e8;
+  float local_3e4;
+  float local_3e0;
+  float local_3d0;
+  float local_3cc;
+  float local_3c8;
+  float local_3c4;
+  float local_3c0;
+  float local_3bc;
+  float local_3b8;
+  float local_3b4;
+  float local_3b0;
+  float local_3ac;
+  float local_3a8;
+  float local_3a4;
+  int local_3a0;
+  char *local_39c;
+  float local_398;
+  int local_394;
+  undefined4 *local_390;
+  int local_38c;
+  int *local_388;
+  float local_380;
+  float local_37c;
+  float local_378;
+  char *local_374;
+  char *local_370;
+  undefined *local_36c;
+  char *local_368;
+  undefined *local_364;
+  undefined1 local_360 [8];
+  undefined8 local_358;
+  undefined8 local_350;
+  undefined8 local_348;
+  undefined8 local_340;
+  undefined1 auStack_330 [48];
+  undefined4 local_300;
+  undefined4 local_2fc;
+  undefined4 local_2f8;
+  undefined4 local_2f4;
+  undefined4 local_2f0;
+  undefined4 local_2ec;
+  undefined4 local_2e8;
+  undefined4 local_2e4;
+  int local_2e0 [8];
+  undefined4 local_2c0;
+  undefined4 local_2bc;
+  undefined4 local_2b8;
+  undefined4 local_2b4;
+  undefined4 local_2b0;
+  undefined4 local_2ac;
+  undefined4 local_2a8;
+  undefined4 local_2a4;
+  float local_2a0;
+  float local_29c;
+  float local_298;
+  float local_270 [3];
+  undefined1 auStack_264 [12];
+  undefined1 auStack_258 [24];
+  float local_240;
+  float local_23c;
+  float local_238;
+  float local_218 [6];
+  float local_200 [3];
+  undefined1 auStack_1f4 [12];
+  undefined1 auStack_1e8 [24];
+  undefined1 auStack_1d0 [16];
+  undefined1 auStack_1c0 [16];
+  float local_1b0;
+  float local_1ac;
+  float local_1a8;
+  undefined1 auStack_180 [12];
+  undefined1 auStack_174 [36];
+  undefined1 auStack_150 [32];
+  undefined1 auStack_130 [48];
+  undefined1 auStack_100 [256];
+  
   __savegprlr();
+  uVar7 = FUN_82c7e97c();
+  dVar33 = 1.0;
+  dVar30 = 0.5;
+  dVar34 = 0.0;
+  local_2f0 = 0x3f800000;
+  local_2ec = 0x3f000000;
+  local_2e8 = 0;
+  local_2e4 = 0x3f800000;
+  local_2b0 = 0;
+  local_2ac = 0x3f800000;
+  local_2a8 = 0;
+  local_2a4 = 0x3f800000;
+  local_2c0 = 0;
+  local_2bc = 0;
+  local_2b8 = 0x3f800000;
+  local_2b4 = 0;
+  if (*(int *)(DAT_849036bc + 0x10) != 0) {
+    local_3f4 = 0;
+    piVar17 = &DAT_848e7a38;
+    local_358 = 0;
+    local_2e0[2] = 0;
+    local_2e0[3] = 0;
+    local_350 = 0;
+    local_2e0[4] = 0;
+    local_2e0[5] = 0;
+    local_348 = 0;
+    local_340 = 0;
+    local_2e0[6] = 0;
+    local_388 = &DAT_848e7a38;
+    local_3ec = 0;
+    local_3f0 = 0;
+    local_38c = 0;
+    iVar8 = 0;
+    local_3a0 = 0;
+    iVar14 = 0;
+    local_394 = 0;
+    iVar13 = 0;
+    local_368 = 
+    "e:\\jenkins\\workspace\\iw6_validate_code\\iw6\\code_source\\src\\ragdoll\\ragdoll.h";
+    lVar15 = 0;
+    local_364 = &DAT_82000c0c;
+    local_36c = &DAT_82002f50;
+    iVar18 = 0;
+    local_390 = &DAT_82207de0;
+    local_39c = 
+    "E:\\Jenkins\\workspace\\iw6_validate_code\\iw6\\code_source\\src\\ragdoll\\ragdoll.cpp";
+    local_370 = "(int)body->state.state doesn\'t index RAGDOLL_NUM_STATES\n\t%i not in [0, %i)";
+    piVar25 = piVar17;
+    do {
+      if ((*(int *)(DAT_849036b8 + 0x10) < 0) || (*(int *)(DAT_849036b8 + 0x10) == iVar18)) {
+        if (piVar25 == (int *)0x0) {
+          MyAssertHandler(0xffffffff822201b0,0x154,0,0xffffffff82000c0c,0xffffffff82002f50);
+        }
+        if (0 < *piVar25) {
+          if (6 < (uint)piVar25[0x2a]) {
+            MyAssertHandler(0xffffffff82220290,0xde,0,0xffffffff82220d38,piVar25[0x2a],7);
+          }
+          iVar9 = *piVar25;
+          local_2e0[piVar25[0x2a]] = local_2e0[piVar25[0x2a]] + 1;
+          if (iVar9 < 1) {
+LAB_829d3c80:
+            uVar12 = 0;
+          }
+          else {
+            cVar10 = Ragdoll_BodyHasPhysics(piVar25);
+            uVar12 = 1;
+            if (cVar10 == '\0') goto LAB_829d3c80;
+          }
+          iVar9 = *piVar25;
+          iVar8 = iVar8 + 1;
+          local_360[iVar18] = uVar12;
+          if (0 < iVar9) {
+            uVar5 = Ragdoll_BodyBoneOrientations(piVar25);
+            va(0xffffffff82220d2c,iVar18);
+            CL_AddDebugString(dVar33,uVar5,0xffffffff82207de0);
+          }
+        }
+      }
+      piVar25 = piVar25 + 0x28b;
+      iVar18 = iVar18 + 1;
+    } while ((int)piVar25 < -0x7b6feee8);
+    iVar18 = *(int *)(DAT_849036bc + 0x10);
+    local_38c = iVar8;
+    if (((iVar18 == 1) || (iVar18 == 2)) || (iVar8 = local_3a0, iVar9 = local_394, iVar18 == 4)) {
+      iVar18 = 0;
+      puVar19 = &DAT_848e7ae0;
+      do {
+        if ((*(int *)(DAT_849036b8 + 0x10) < 0) || (*(int *)(DAT_849036b8 + 0x10) == iVar18)) {
+          if (puVar19 == (uint *)0xa8) {
+            MyAssertHandler(0xffffffff822201b0,0x154,0,0xffffffff82000c0c,0xffffffff82002f50);
+          }
+          if (0 < (int)puVar19[-0x2a]) {
+            if (6 < *puVar19) {
+              MyAssertHandler(0xffffffff82220290,0xff,0,0xffffffff82220d38,*puVar19,7);
+            }
+            iVar8 = Ragdoll_BodyDef(puVar19 + -0x2a);
+            iVar9 = Ragdoll_BodyBoneOrientations(puVar19 + -0x2a);
+            iVar21 = 0;
+            if (0 < (int)puVar19[-0x23]) {
+              pfVar20 = (float *)(iVar8 + 0x34);
+              puVar22 = puVar19 + 0x1fa;
+              puVar26 = (undefined4 *)(iVar9 + 0x18);
+              do {
+                if ((puVar22[-2] != 0) &&
+                   ((*(int *)(DAT_849036b4 + 0x10) < 0 || (*(int *)(DAT_849036b4 + 0x10) == iVar21))
+                   )) {
+                  if (*(char *)(pfVar20 + 1) == '\0') {
+                    local_300 = puVar26[-2];
+                    local_2fc = puVar26[-1];
+                    local_2f8 = *puVar26;
+                    local_2f4 = puVar26[1];
+                  }
+                  else {
+                    Ragdoll_QuatMul(puVar26 + -2,&local_2c0,&local_300);
+                  }
+                  QuatToAxis(&local_300,&local_1b0);
+                  local_3e8 = (float)puVar26[-6];
+                  local_3e4 = (float)puVar26[-5];
+                  iVar13 = iVar13 + 1;
+                  local_3e0 = (float)puVar26[-4];
+                  fVar2 = (float)puVar22[-1];
+                  local_400 = local_1b0 * fVar2 + (float)puVar26[-6];
+                  local_3fc = local_1ac * fVar2 + (float)puVar26[-5];
+                  local_3f8 = local_1a8 * fVar2 + (float)puVar26[-4];
+                  local_3c0 = (float)dVar33;
+                  local_3bc = (float)dVar33;
+                  local_3b8 = (float)dVar33;
+                  local_3b4 = (float)dVar33;
+                  if (*(char *)puVar22 == '\0') {
+                    iVar8 = Phys_ObjIsKinematic(puVar22[-2]);
+                    dVar31 = dVar30;
+                    if (iVar8 != 0) goto LAB_829d3ebc;
+                  }
+                  else {
+                    iVar14 = iVar14 + 1;
+                    *(char *)puVar22 = '\0';
+                    dVar31 = dVar34;
+LAB_829d3ebc:
+                    local_3bc = (float)dVar31;
+                    local_3b4 = (float)dVar33;
+                    local_3b8 = (float)dVar30;
+                    local_3c0 = (float)dVar30;
+                  }
+                  if (*(int *)(DAT_849036bc + 0x10) == 1) {
+                    CG_DebugLine(&local_3e8,&local_400,&local_3c0,0);
+                  }
+                  else {
+                    CG_DebugCapsule((double)*pfVar20,&local_3e8,&local_400);
+                  }
+                }
+                iVar21 = iVar21 + 1;
+                puVar22 = puVar22 + 5;
+                pfVar20 = pfVar20 + 0x14;
+                puVar26 = puVar26 + 8;
+              } while (iVar21 < (int)puVar19[-0x23]);
+            }
+          }
+        }
+        puVar19 = puVar19 + 0x28b;
+        iVar18 = iVar18 + 1;
+        iVar8 = iVar14;
+        iVar9 = iVar13;
+      } while ((int)puVar19 < -0x7b6fee40);
+    }
+    local_394 = iVar9;
+    local_3a0 = iVar8;
+    if ((*(int *)(DAT_849036bc + 0x10) == 3) || (*(int *)(DAT_849036bc + 0x10) == 4)) {
+      dVar31 = 2.0;
+      dVar32 = 0.20000000298023224;
+      iVar13 = 0;
+      dVar35 = 4.0;
+      puVar19 = &DAT_848e7a3c;
+      local_374 = "body->ragdollDef doesn\'t index RAGDOLL_MAX_DEFS\n\t%i not in [0, %i)";
+      do {
+        puVar22 = puVar19 + -1;
+        if ((*(int *)(DAT_849036b8 + 0x10) < 0) || (*(int *)(DAT_849036b8 + 0x10) == iVar13)) {
+          if (puVar19 == (uint *)0x4) {
+            MyAssertHandler(local_368,0x154,0,local_364,local_36c);
+          }
+          if (0 < (int)*puVar22) {
+            if (6 < puVar19[0x29]) {
+              MyAssertHandler(local_39c,0x14d,0,local_370,puVar19[0x29],7);
+            }
+            if (2 < *puVar19) {
+              MyAssertHandler(local_39c,600,0,local_374,*puVar19,3);
+            }
+            uVar3 = *puVar19;
+            puVar16 = puVar19 + 9;
+            lVar6 = Ragdoll_BodyBoneOrientations(puVar22);
+            iVar14 = 0;
+            if (0 < (int)puVar19[8]) {
+              piVar25 = (int *)(&DAT_849017a0 + uVar3 * 0xc6c);
+              do {
+                bVar1 = *(byte *)(piVar25 + -2);
+                piVar23 = piVar17;
+                if ((puVar22[(uint)bVar1 * 5 + 0x222] != 0) &&
+                   ((*(int *)(DAT_849036b0 + 0x10) < 0 || (*(int *)(DAT_849036b0 + 0x10) == iVar14))
+                   )) {
+                  Phys_ObjGetPosition(puVar22[(uint)bVar1 * 5 + 0x222],&local_440,auStack_100,0);
+                  AxisTranspose(auStack_100,auStack_130);
+                  iVar8 = 0;
+                  if (0 < *piVar25) {
+                    pfVar20 = &local_2a0;
+                    piVar23 = piVar25 + 1;
+                    do {
+                      Vec3Rotate(piVar23,auStack_130,pfVar20);
+                      iVar8 = iVar8 + 1;
+                      pfVar20 = pfVar20 + 3;
+                      piVar23 = piVar23 + 3;
+                    } while (iVar8 < *piVar25);
+                  }
+                  piVar23 = local_388;
+                  if (piVar25[-1] == 1) {
+                    if (*puVar16 != 0) {
+                      Phys_HingeGetQRel(2,*puVar16,auStack_1c0);
+                      QuatMultiply(auStack_1c0,
+                                   ((ulonglong)puVar22[(uint)bVar1 * 5 + 0x220] & 0x7ffffff) * 0x20
+                                   + lVar6 + 0x10,auStack_1d0);
+                      QuatToAxis(auStack_1d0,&local_240);
+                      local_3e8 = (float)((double)local_2a0 * dVar35 + (double)local_440);
+                      local_400 = -(float)((double)local_2a0 * dVar35 - (double)local_440);
+                      local_3e4 = (float)((double)local_29c * dVar35 + (double)local_43c);
+                      local_3fc = -(float)((double)local_29c * dVar35 - (double)local_43c);
+                      local_3e0 = (float)((double)local_298 * dVar35 + (double)local_438);
+                      local_3f8 = -(float)((double)local_298 * dVar35 - (double)local_438);
+                      CG_DebugLine(&local_3e8,&local_400,&local_2f0,0,0);
+                      local_400 = (float)((double)local_240 * dVar35 + (double)local_440);
+                      local_3fc = (float)((double)local_23c * dVar35 + (double)local_43c);
+                      local_3f8 = (float)((double)local_238 * dVar35 + (double)local_438);
+                      CG_DebugLine(&local_440,&local_400,&local_2f0,0,0);
+                      local_380 = local_240;
+                      local_37c = local_23c;
+                      local_378 = local_238;
+                      RotationMatrix((double)(float)piVar25[10],&local_2a0);
+                      Vec3Rotate(&local_380,auStack_330,&local_420);
+                      RotationMatrix((double)(float)piVar25[0xd],&local_2a0);
+                      Vec3Rotate(&local_380,auStack_330,&local_430);
+                      local_420 = (float)((double)local_420 * dVar35 + (double)local_440);
+                      local_41c = (float)((double)local_41c * dVar35 + (double)local_43c);
+                      local_418 = (float)((double)local_418 * dVar35 + (double)local_438);
+                      local_430 = (float)((double)local_430 * dVar35 + (double)local_440);
+                      local_42c = (float)((double)local_42c * dVar35 + (double)local_43c);
+                      local_428 = (float)((double)local_428 * dVar35 + (double)local_438);
+                      Phys_HingeGetAngle(2,*puVar16,&local_398);
+                      lVar15 = lVar15 + 1;
+                      local_3ec = local_3ec + 1;
+                      if ((local_398 < (float)piVar25[10]) ||
+                         (dVar28 = dVar30, dVar29 = dVar30, (float)piVar25[0xd] < local_398)) {
+                        local_3f0 = local_3f0 + 1;
+                        local_3f4 = local_3f4 + 1;
+                        dVar28 = dVar33;
+                        dVar29 = dVar34;
+                      }
+                      local_3a4 = (float)dVar33;
+                      local_3a8 = (float)dVar34;
+                      local_3ac = (float)dVar29;
+                      local_3b0 = (float)dVar28;
+                      CG_DebugLine(&local_440,&local_420,&local_3b0,0,0);
+                      CG_DebugLine(&local_440,&local_430,&local_3b0,0,0);
+                      dVar28 = (double)(float)piVar25[10];
+                      if (dVar28 <= (double)(float)piVar25[0xd]) {
+                        do {
+                          RotationMatrix(dVar28,&local_2a0);
+                          Vec3Rotate(&local_380,auStack_330,&local_410);
+                          local_410 = (float)((double)local_410 * dVar35 + (double)local_440);
+                          local_40c = (float)((double)local_40c * dVar35 + (double)local_43c);
+                          local_408 = (float)((double)local_408 * dVar35 + (double)local_438);
+                          CG_DebugLine(&local_420,&local_410,&local_3b0,0,0);
+                          dVar28 = (double)(float)(dVar28 + dVar32);
+                          local_420 = local_410;
+                          local_41c = local_40c;
+                          local_418 = local_408;
+                        } while (dVar28 <= (double)(float)piVar25[0xd]);
+                      }
+                      CG_DebugLine(&local_420,&local_430,&local_3b0,0,0);
+                      RotationMatrix((double)local_398,&local_2a0);
+                      Vec3Rotate(&local_380,auStack_330,&local_430);
+                      local_430 = (float)((double)local_430 * dVar31 + (double)local_440);
+                      local_42c = (float)((double)local_42c * dVar31 + (double)local_43c);
+                      local_428 = (float)((double)local_428 * dVar31 + (double)local_438);
+                      CG_DebugLine(&local_440,&local_430,&local_3b0,0,0);
+                      piVar23 = piVar17;
+                    }
+                  }
+                  else if ((piVar25[-1] == 2) && (puVar16[1] != 0)) {
+                    Phys_AMotorGetAxesAndAngles
+                              (2,puVar16[1],auStack_150,auStack_180,local_270,local_218);
+                    Vec3Cross(auStack_150,local_270,local_200);
+                    Vec3Cross(auStack_264,auStack_180,auStack_1f4);
+                    Vec3Cross(auStack_258,auStack_174,auStack_1e8);
+                    bVar4 = false;
+                    iVar8 = 0;
+                    pfVar20 = local_218;
+                    pfVar27 = (float *)(piVar25 + 0xd);
+                    iVar18 = 0;
+                    do {
+                      if ((*(int *)(DAT_849036ac + 0x10) < 0) ||
+                         (*(int *)(DAT_849036ac + 0x10) == iVar8)) {
+                        pfVar24 = (float *)((int)local_200 + iVar18);
+                        dVar29 = (double)*(float *)((int)local_200 + iVar18 + 8);
+                        local_3e0 = (float)(dVar29 * dVar35 + (double)local_438);
+                        dVar28 = (double)*(float *)((int)local_200 + iVar18 + 4);
+                        local_3e8 = (float)((double)*pfVar24 * dVar35 + (double)local_440);
+                        local_3e4 = (float)(dVar28 * dVar35 + (double)local_43c);
+                        local_400 = -(float)((double)*pfVar24 * dVar35 - (double)local_440);
+                        local_3fc = -(float)(dVar28 * dVar35 - (double)local_43c);
+                        local_3f8 = -(float)(dVar29 * dVar35 - (double)local_438);
+                        CG_DebugLine(&local_3e8,&local_400,&local_2b0,0,0);
+                        lVar15 = lVar15 + 1;
+                        if ((*pfVar20 < pfVar27[-3]) ||
+                           (dVar28 = dVar34, dVar29 = dVar33, *pfVar27 < *pfVar20)) {
+                          bVar4 = true;
+                          local_3f0 = local_3f0 + 1;
+                          dVar28 = dVar33;
+                          dVar29 = dVar34;
+                        }
+                        local_3c4 = (float)dVar33;
+                        local_3c8 = (float)dVar29;
+                        local_3cc = (float)dVar29;
+                        local_3d0 = (float)dVar28;
+                        local_400 = (float)((double)*(float *)((int)local_270 + iVar18) * dVar35 +
+                                           (double)local_440);
+                        local_3fc = (float)((double)*(float *)((int)local_270 + iVar18 + 4) * dVar35
+                                           + (double)local_43c);
+                        local_3f8 = (float)((double)*(float *)((int)local_270 + iVar18 + 8) * dVar35
+                                           + (double)local_438);
+                        iVar9 = (int)local_270 + iVar18;
+                        CG_DebugLine(&local_440,&local_400,&local_3d0,0,0);
+                        RotationMatrix((double)pfVar27[-3],pfVar24);
+                        Vec3Rotate(iVar9,auStack_330,&local_420);
+                        RotationMatrix((double)*pfVar27,pfVar24);
+                        Vec3Rotate(iVar9,auStack_330,&local_430);
+                        local_420 = (float)((double)local_420 * dVar35 + (double)local_440);
+                        local_41c = (float)((double)local_41c * dVar35 + (double)local_43c);
+                        local_418 = (float)((double)local_418 * dVar35 + (double)local_438);
+                        CG_DebugLine(&local_440,&local_420,&local_3d0,0,0);
+                        local_430 = (float)((double)local_430 * dVar35 + (double)local_440);
+                        local_42c = (float)((double)local_42c * dVar35 + (double)local_43c);
+                        local_428 = (float)((double)local_428 * dVar35 + (double)local_438);
+                        CG_DebugLine(&local_440,&local_430,&local_3d0,0,0);
+                        dVar28 = (double)pfVar27[-3];
+                        if (dVar28 <= (double)*pfVar27) {
+                          do {
+                            RotationMatrix(dVar28,pfVar24);
+                            Vec3Rotate(iVar9,auStack_330,&local_410);
+                            local_410 = (float)((double)local_410 * dVar35 + (double)local_440);
+                            local_40c = (float)((double)local_40c * dVar35 + (double)local_43c);
+                            local_408 = (float)((double)local_408 * dVar35 + (double)local_438);
+                            CG_DebugLine(&local_420,&local_410,&local_3d0,0,0);
+                            dVar28 = (double)(float)(dVar28 + dVar32);
+                            local_420 = local_410;
+                            local_41c = local_40c;
+                            local_418 = local_408;
+                          } while (dVar28 <= (double)*pfVar27);
+                        }
+                        CG_DebugLine(&local_420,&local_430,&local_3d0,0,0);
+                        RotationMatrix((double)*pfVar20,pfVar24);
+                        Vec3Rotate(iVar9,auStack_330,&local_430);
+                        local_430 = (float)((double)local_430 * dVar31 + (double)local_440);
+                        local_42c = (float)((double)local_42c * dVar31 + (double)local_43c);
+                        local_428 = (float)((double)local_428 * dVar31 + (double)local_438);
+                        CG_DebugLine(&local_440,&local_430,&local_3d0,0,0);
+                      }
+                      iVar18 = iVar18 + 0xc;
+                      iVar8 = iVar8 + 1;
+                      pfVar27 = pfVar27 + 1;
+                      pfVar20 = pfVar20 + 1;
+                    } while (iVar18 < 0x24);
+                    local_3ec = local_3ec + 1;
+                    piVar23 = local_388;
+                    if (bVar4) {
+                      local_3f4 = local_3f4 + 1;
+                    }
+                  }
+                }
+                piVar17 = piVar23;
+                iVar14 = iVar14 + 1;
+                puVar16 = puVar16 + 2;
+                piVar25 = piVar25 + 0x15;
+              } while (iVar14 < (int)puVar19[8]);
+            }
+          }
+        }
+        puVar19 = puVar19 + 0x28b;
+        iVar13 = iVar13 + 1;
+      } while ((int)puVar19 < (int)(piVar17 + 0x65b9));
+    }
+    uVar5 = ScrPlace_GetActivePlacement(uVar7);
+    va(0xffffffff82220d1c,*(undefined4 *)(DAT_849036bc + 0x10));
+    uVar36 = 0x4028000000000000;
+    CG_DrawStringExt(dVar34,0x4048000000000000,0x4028000000000000,uVar5);
+    if (*(char *)(DAT_849036c0 + 0x10) == '\0') {
+      uVar11 = 0xffffffff82220d08;
+    }
+    else {
+      uVar11 = 0xffffffff82220d14;
+    }
+    va(0xffffffff82220cfc,uVar11);
+    CG_DrawStringExt(dVar34,0x404e000000000000,uVar36,uVar5);
+    va(0xffffffff82220cd0,*(undefined4 *)(DAT_849036b8 + 0x10),*(undefined4 *)(DAT_849036b4 + 0x10),
+       *(undefined4 *)(DAT_849036b0 + 0x10),*(undefined4 *)(DAT_849036ac + 0x10));
+    CG_DrawStringExt(dVar34,0x4052000000000000,uVar36,uVar5);
+    va(0xffffffff82220cbc,local_38c,*(undefined4 *)(DAT_849036a0 + 0x10));
+    CG_DrawStringExt(dVar34,0x4055000000000000,uVar36,uVar5);
+    va(0xffffffff82220c9c,0,0,local_2e0[2],local_2e0[3],local_2e0[4],local_2e0[5],local_2e0[6]);
+    CG_DrawStringExt(dVar34,0x4058000000000000,uVar36,uVar5);
+    va(0xffffffff82220c6c,0,0,0,0,0,0,0);
+    CG_DrawStringExt(dVar34,0x405b000000000000,uVar36,uVar5);
+    va(0xffffffff82220c4c,local_3a0,local_394);
+    CG_DrawStringExt(dVar34,0x405e000000000000,uVar36,uVar5);
+    va(0xffffffff82220c2c,local_3f4,local_3ec);
+    CG_DrawStringExt(dVar34,0x4060800000000000,uVar36,uVar5);
+    va(0xffffffff82220c0c,local_3f0,lVar15);
+    CG_DrawStringExt(dVar34,0x4062000000000000,uVar36,uVar5);
+  }
+  FUN_82c7e9c8();
+  __restgprlr();
+  return;
 }
 
 
@@ -94,7 +667,6 @@ ulonglong Ragdoll_BodyPoseValid(int param_1)
 
 {
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff822201b0,0x146,0,0xffffffff82000c0c,0xffffffff82002f50);
   }
   return (longlong)((int)*(uint *)(param_1 + 0xa8) >> 0x1f) +
@@ -108,7 +680,6 @@ ulonglong Ragdoll_BodyInUse(uint *param_1)
 
 {
   if (param_1 == (uint *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff822201b0,0x154,0,0xffffffff82000c0c,0xffffffff82002f50);
   }
   return (-(ulonglong)*param_1 & ~(ulonglong)*param_1 & 0xffffffff) >> 0x1f;
@@ -123,7 +694,6 @@ undefined8 Ragdoll_BodyHasPhysics(int param_1)
   undefined8 uVar1;
   
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff822201b0,0x15b,0,0xffffffff82000c0c,0xffffffff82002f50);
   }
   if ((*(int *)(param_1 + 0xa8) < 3) || (uVar1 = 1, 4 < *(int *)(param_1 + 0xa8))) {
@@ -141,7 +711,6 @@ void * Ragdoll_InitBody(void *param_1)
   void *pvVar1;
   
   if (param_1 == (void *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82220290,0x219,0,0xffffffff82000c0c,0xffffffff82002f50);
   }
   pvVar1 = memset(param_1,0,0xa2c);
@@ -151,21 +720,58 @@ void * Ragdoll_InitBody(void *param_1)
 
 // 0829D2840  Ragdoll_GetUnusedBody  (ragdoll/ragdoll.cpp:544)
 
-void Ragdoll_GetUnusedBody(void)
+int Ragdoll_GetUnusedBody(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  int *_Dst;
+  
   FUN_82c7e520();
+  _Dst = &DAT_848e7a38;
+  iVar1 = 0;
+  while( true ) {
+    if (_Dst == (int *)0x0) {
+      MyAssertHandler(0xffffffff822201b0,0x154,0,0xffffffff82000c0c,0xffffffff82002f50);
+    }
+    if (*_Dst < 1) break;
+    iVar1 = iVar1 + 1;
+    _Dst = _Dst + 0x28b;
+    if (0x27 < iVar1) {
+      return 0;
+    }
+  }
+  memset(_Dst,0,0xa2c);
+  Ragdoll_BodyNewState(_Dst,0);
+  (&DAT_848e7a38)[iVar1 * 0x28b] = (&DAT_848e7a38)[iVar1 * 0x28b] + 1;
+  return iVar1 + 1;
 }
 
 
 // 0829D28F8  Ragdoll_ReferenceDObjBody  (ragdoll/ragdoll.cpp:566)
 
-void Ragdoll_ReferenceDObjBody(void)
+longlong Ragdoll_ReferenceDObjBody(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  int iVar1;
+  longlong lVar2;
+  int *piVar3;
+  
+  iVar1 = FUN_82c7e520();
+  piVar3 = &DAT_848e7a38;
+  lVar2 = 0;
+  while( true ) {
+    if (piVar3 == (int *)0x0) {
+      MyAssertHandler(0xffffffff822201b0,0x154,0,0xffffffff82000c0c,0xffffffff82002f50);
+    }
+    if ((0 < *piVar3) && (piVar3[2] == iVar1)) break;
+    lVar2 = lVar2 + 1;
+    piVar3 = piVar3 + 0x28b;
+    if (0x27 < (int)lVar2) {
+      return 0;
+    }
+  }
+  *piVar3 = *piVar3 + 1;
+  return lVar2 + 1;
 }
 
 
@@ -179,7 +785,6 @@ void * Ragdoll_FreeBody(void)
   
   uVar1 = Ragdoll_HandleBody();
   if ((uVar1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82220290,0x24e,0,0xffffffff82000c0c,0xffffffff82002f50);
   }
   Ragdoll_BodyNewState(uVar1,0);
@@ -194,11 +799,9 @@ longlong Ragdoll_BodyDef(int param_1)
 
 {
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82220290,599,0,0xffffffff82000c0c,0xffffffff82002f50);
   }
   if (2 < *(uint *)(param_1 + 4)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82220290,600,0,0xffffffff822202e0,*(uint *)(param_1 + 4),3);
   }
   return (ulonglong)*(uint *)(param_1 + 4) * 0xc6c + -0x7b6feee8;
@@ -210,8 +813,19 @@ longlong Ragdoll_BodyDef(int param_1)
 void Ragdoll_BodyDObj(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  
+  iVar1 = FUN_82c7e52c();
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff82220290,0x260,0,0xffffffff82000c0c,0xffffffff82002f50);
+  }
+  if (*(int *)(iVar1 + 0xc) == 0) {
+    if (*(int *)(iVar1 + 8) == -1) {
+      MyAssertHandler(0xffffffff82220290,0x26a,0,0xffffffff82000c0c,0xffffffff82220324);
+    }
+    Com_GetClientDObj(*(undefined4 *)(iVar1 + 8),*(undefined4 *)(iVar1 + 0x14));
+  }
+  return;
 }
 
 
@@ -220,8 +834,19 @@ void Ragdoll_BodyDObj(void)
 void Ragdoll_BodyPose(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  
+  iVar1 = FUN_82c7e52c();
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff82220290,0x272,0,0xffffffff82000c0c,0xffffffff82002f50);
+  }
+  if (*(int *)(iVar1 + 0x10) == 0) {
+    if (*(int *)(iVar1 + 8) == -1) {
+      MyAssertHandler(0xffffffff82220290,0x27c,0,0xffffffff82000c0c,0xffffffff82220324);
+    }
+    CG_GetPose(*(undefined4 *)(iVar1 + 0x14),*(undefined4 *)(iVar1 + 8));
+  }
+  return;
 }
 
 
@@ -253,15 +878,14 @@ void Ragdoll_GetRootOrigin(undefined8 param_1,undefined8 param_2)
   char cVar2;
   
   uVar1 = Ragdoll_HandleBody();
-  if (((uVar1 & 0xffffffff) != 0) && (cVar2 = Ragdoll_BodyInUse(), cVar2 != '\0')) {
-    cVar2 = Ragdoll_BodyPoseValid(uVar1);
-    if (cVar2 != '\0') {
-      Ragdoll_BodyRootOrigin(uVar1,param_2);
-    }
-    return;
+  if (((uVar1 & 0xffffffff) == 0) || (cVar2 = Ragdoll_BodyInUse(), cVar2 == '\0')) {
+    MyAssertHandler(0xffffffff82220290,0x298,0,0xffffffff82000c0c,0xffffffff82220d84);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff82220290,0x298,0,0xffffffff82000c0c,0xffffffff82220d84);
+  cVar2 = Ragdoll_BodyPoseValid(uVar1);
+  if (cVar2 != '\0') {
+    Ragdoll_BodyRootOrigin(uVar1,param_2);
+  }
+  return;
 }
 
 
@@ -271,7 +895,6 @@ bool Ragdoll_ValidateDef(ulonglong param_1)
 
 {
   if (2 < (param_1 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82220290,0x2a5,0,0xffffffff82220344,param_1,3);
   }
   return *(int *)(&DAT_8490111c + (int)param_1 * 0xc6c) != 0;
@@ -363,11 +986,31 @@ LAB_829d2c60:
 
 // 0829D2DB8  Ragdoll_CountPhysicsBodies  (ragdoll/ragdoll.cpp:757)
 
-void Ragdoll_CountPhysicsBodies(void)
+longlong Ragdoll_CountPhysicsBodies(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  bool bVar1;
+  longlong lVar2;
+  int *piVar3;
+  
   FUN_82c7e520();
+  piVar3 = &DAT_848e7a38;
+  lVar2 = 0;
+  do {
+    if (piVar3 == (int *)0x0) {
+      MyAssertHandler(0xffffffff822201b0,0x154,0,0xffffffff82000c0c,0xffffffff82002f50);
+    }
+    if (0 < *piVar3) {
+      if ((piVar3[0x2a] < 3) || (bVar1 = true, 4 < piVar3[0x2a])) {
+        bVar1 = false;
+      }
+      if (bVar1) {
+        lVar2 = lVar2 + 1;
+      }
+    }
+    piVar3 = piVar3 + 0x28b;
+  } while ((int)piVar3 < -0x7b6feee8);
+  return lVar2;
 }
 
 
@@ -387,7 +1030,6 @@ Ragdoll_CreateRagdollForDObj
   
   uVar2 = FUN_82c7e510();
   if ((int)param_2 == -1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82220290,0x30c,0,0xffffffff82000c0c,0xffffffff82220da8);
   }
   cVar5 = Ragdoll_BindDef(param_3);
@@ -415,35 +1057,33 @@ LAB_829d4d94:
     return 0;
   }
   iVar3 = Ragdoll_HandleBody(uVar1);
-  if (iVar3 != 0) {
-    if ((param_4 & 0xff) != 0) {
-      Ragdoll_BodyNewState(iVar3,0);
+  if (iVar3 == 0) {
+    MyAssertHandler(0xffffffff82220290,0x33c,0,0xffffffff82000c0c,0xffffffff82002f50);
+  }
+  if ((param_4 & 0xff) != 0) {
+    Ragdoll_BodyNewState(iVar3,0);
+  }
+  if (*(int *)(iVar3 + 0xa8) == 0) {
+    *(int *)(iVar3 + 8) = (int)param_2;
+    *(undefined4 *)(iVar3 + 0x14) = uVar2;
+    *(int *)(iVar3 + 4) = (int)param_3;
+    iVar4 = Ragdoll_BodyDef(iVar3);
+    if (iVar4 == 0) {
+      MyAssertHandler(0xffffffff82220290,0x348,0,0xffffffff82000c0c,0xffffffff8200aed4);
     }
-    if (*(int *)(iVar3 + 0xa8) == 0) {
-      *(int *)(iVar3 + 8) = (int)param_2;
-      *(undefined4 *)(iVar3 + 0x14) = uVar2;
-      *(int *)(iVar3 + 4) = (int)param_3;
-      iVar4 = Ragdoll_BodyDef(iVar3);
-      if (iVar4 == 0) {
-                    /* WARNING: Subroutine does not return */
-        MyAssertHandler(0xffffffff82220290,0x348,0,0xffffffff82000c0c,0xffffffff8200aed4);
-      }
-      if (*(int *)((int)((param_6 + 0x305U & 0xffffffff) << 2) + iVar4) < 0) {
-        *(undefined4 *)(iVar3 + 0xa1c) = 0;
-      }
-      else {
-        *(int *)(iVar3 + 0xa1c) = (int)param_6;
-        *(undefined4 *)(iVar3 + 0xa20) = *param_7;
-        *(undefined4 *)(iVar3 + 0xa24) = param_7[1];
-        *(undefined4 *)(iVar3 + 0xa28) = param_7[2];
-      }
-      Ragdoll_BodyNewState(iVar3,1);
-      return uVar1;
+    if (*(int *)((int)((param_6 + 0x305U & 0xffffffff) << 2) + iVar4) < 0) {
+      *(undefined4 *)(iVar3 + 0xa1c) = 0;
     }
+    else {
+      *(int *)(iVar3 + 0xa1c) = (int)param_6;
+      *(undefined4 *)(iVar3 + 0xa20) = *param_7;
+      *(undefined4 *)(iVar3 + 0xa24) = param_7[1];
+      *(undefined4 *)(iVar3 + 0xa28) = param_7[2];
+    }
+    Ragdoll_BodyNewState(iVar3,1);
     return uVar1;
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff82220290,0x33c,0,0xffffffff82000c0c,0xffffffff82002f50);
+  return uVar1;
 }
 
 
@@ -461,11 +1101,9 @@ Ragdoll_CreateRagdollForDObjRaw
   
   uVar2 = FUN_82c7e518();
   if ((param_4 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82220290,0x361,0,0xffffffff82000c0c,0xffffffff8200270c);
   }
   if ((param_3 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82220290,0x362,0,0xffffffff82000c0c,0xffffffff8204b630);
   }
   cVar4 = Ragdoll_BindDef(param_2);
@@ -475,7 +1113,6 @@ Ragdoll_CreateRagdollForDObjRaw
   else {
     iVar3 = Ragdoll_HandleBody();
     if (iVar3 == 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82220290,0x36d,0,0xffffffff82000c0c,0xffffffff82002f50);
     }
     *(int *)(iVar3 + 0xc) = (int)param_4;
@@ -494,18 +1131,47 @@ Ragdoll_CreateRagdollForDObjRaw
 void Ragdoll_Remove(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  undefined8 uVar1;
+  int *piVar2;
+  
+  uVar1 = FUN_82c7e524();
+  piVar2 = (int *)Ragdoll_HandleBody();
+  if (piVar2 == (int *)0x0) {
+    MyAssertHandler(0xffffffff82220290,0x380,0,0xffffffff82000c0c,0xffffffff82002f50);
+    MyAssertHandler(0xffffffff822201b0,0x154,0,0xffffffff82000c0c,0xffffffff82002f50);
+  }
+  if (*piVar2 < 1) {
+    MyAssertHandler(0xffffffff82220290,0x382,0,0xffffffff82000c0c,0xffffffff82220384);
+  }
+  if (*piVar2 == 1) {
+    Ragdoll_BodyNewState(piVar2,0);
+    Ragdoll_FreeBody(uVar1);
+  }
+  else {
+    *piVar2 = *piVar2 + -1;
+  }
+  return;
 }
 
 
 // 0829D3038  Ragdoll_IsActive  (ragdoll/ragdoll.cpp:915)
 
-void Ragdoll_IsActive(void)
+undefined8 Ragdoll_IsActive(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int *piVar1;
+  undefined8 uVar2;
+  
   FUN_82c7e52c();
+  piVar1 = (int *)Ragdoll_HandleBody();
+  if (piVar1 == (int *)0x0) {
+    MyAssertHandler(0xffffffff82220290,0x397,0,0xffffffff82000c0c,0xffffffff82002f50);
+    MyAssertHandler(0xffffffff822201b0,0x154,0,0xffffffff82000c0c,0xffffffff82002f50);
+  }
+  if (((*piVar1 < 1) || (piVar1[0x2a] < 1)) || (uVar2 = 1, piVar1[0x2a] == 5)) {
+    uVar2 = 0;
+  }
+  return uVar2;
 }
 
 
@@ -531,8 +1197,7 @@ void Ragdoll_InitDvars(void)
   DAT_849036ac = Dvar_RegisterInt(0xffffffff82220a34,0xffffffffffffffff,0xffffffffffffffff,3,4,
                                   0xffffffff82220a4c);
   DAT_849036a8 = Dvar_RegisterInt(0xffffffff82220a28,0x14,0,100,4,0xffffffff82220a04);
-  DAT_849036a4 = Dvar_RegisterInt(0xffffffff822209c4,&DAT_00001194,0,0x7fffffff,4,0xffffffff822209d8
-                                 );
+  DAT_849036a4 = Dvar_RegisterInt(0xffffffff822209c4,0x1194,0,0x7fffffff,4,0xffffffff822209d8);
   DAT_849036a0 = Dvar_RegisterInt(0xffffffff82220968,0x14,0,0x28,0,0xffffffff82220980);
   DAT_8490369c = Dvar_RegisterInt(0xffffffff82220900,0x14,0,0x28,0,0xffffffff82220918);
   DAT_84903698 = Dvar_RegisterInt(0xffffffff82220880,3000,0,100000,0,0xffffffff822208a8);
@@ -569,18 +1234,64 @@ void Ragdoll_InitDvars(void)
 void Ragdoll_Register(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  char cVar2;
+  undefined8 uVar1;
+  
   FUN_82c7e52c();
+  cVar2 = Sys_IsMainThread();
+  if (cVar2 == '\0') {
+    MyAssertHandler(0xffffffff82220290,0x3c4,0,0xffffffff82000c0c,0xffffffff8200649c);
+  }
+  if (DAT_849036c8 != '\0') {
+    MyAssertHandler(0xffffffff82220290,0x3c5,0,0xffffffff82000c0c,0xffffffff82220b6c);
+  }
+  Ragdoll_InitDvars();
+  Ragdoll_InitCommands();
+  memset(&DAT_848e7a38,0,0x196e0);
+  uVar1 = CL_ControllerIndexFromClientNum(0);
+  Cmd_ExecuteSingleCommand(0,uVar1,0xffffffff82220b58);
+  DAT_849036c8 = 1;
+  return;
 }
 
 
 // 0829D3690  Ragdoll_Init  (ragdoll/ragdoll.cpp:979)
 
-void Ragdoll_Init(void)
+void * Ragdoll_Init(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  uint uVar1;
+  uint uVar2;
+  void *pvVar3;
+  
+  uVar2 = FUN_82c7e52c();
+  pvVar3 = (void *)Sys_IsMainThread();
+  if (((uint)pvVar3 & 0xff) == 0) {
+    pvVar3 = (void *)MyAssertHandler(0xffffffff82220290,0x3d6,0,0xffffffff82000c0c,
+                                     0xffffffff8200649c);
+  }
+  if (DAT_849036c8 == '\0') {
+    pvVar3 = (void *)MyAssertHandler(0xffffffff82220290,0x3d7,0,0xffffffff82000c0c,
+                                     0xffffffff82220b80);
+  }
+  uVar2 = 1 << (uVar2 & 0x3f);
+  if ((uVar2 & DAT_849036c4) == 0) {
+    if (*(char *)(DAT_849036c0 + 0x10) != '\0') {
+      if (*(int *)(DAT_849036a0 + 0x10) < 8) {
+        Dvar_SetInt(DAT_849036a0,8);
+      }
+    }
+    uVar1 = DAT_849036c4;
+    pvVar3 = memset(&DAT_848e7a38,0,0x196e0);
+    DAT_84901118 = 0;
+    DAT_84901119 = 0;
+    DAT_849036c4 = uVar2 | uVar1;
+    DAT_84901d85 = 0;
+    DAT_84901d84 = 0;
+    DAT_849029f1 = 0;
+    DAT_849029f0 = 0;
+  }
+  return pvVar3;
 }
 
 
@@ -589,7 +1300,35 @@ void Ragdoll_Init(void)
 void Ragdoll_Shutdown(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  uint uVar1;
+  char cVar2;
+  longlong lVar3;
+  uint *puVar5;
+  longlong lVar4;
+  
+  uVar1 = FUN_82c7e520();
+  cVar2 = Sys_IsMainThread();
+  if (cVar2 == '\0') {
+    MyAssertHandler(0xffffffff82220290,0x3fe,0,0xffffffff82000c0c,0xffffffff8200649c);
+  }
+  puVar5 = &DAT_848e7a4c;
+  do {
+    if (((puVar5[-5] != 0) && (*puVar5 == uVar1)) && (*(char *)(puVar5 + 1) == '\0')) {
+      MyAssertHandler(0xffffffff82220290,0x403,0,0xffffffff82000c0c,0xffffffff82220b98);
+    }
+    puVar5 = puVar5 + 0x28b;
+  } while ((int)puVar5 < -0x7b6feed4);
+  lVar3 = 0;
+  do {
+    lVar4 = 0;
+    do {
+      Scr_SetString(lVar3 + lVar4 + -0x7b6feeb8,0);
+      Scr_SetString(lVar3 + lVar4 + -0x7b6feeb6,0);
+      lVar4 = lVar4 + 0x50;
+    } while ((int)lVar4 < 0x550);
+    lVar3 = lVar3 + 0xc6c;
+  } while ((int)lVar3 < 0x2544);
+  DAT_849036c4 = DAT_849036c4 & ~(1 << (uVar1 & 0x3f));
+  return;
 }
 

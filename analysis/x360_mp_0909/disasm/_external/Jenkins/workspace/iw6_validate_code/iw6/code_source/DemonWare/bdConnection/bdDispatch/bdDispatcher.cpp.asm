@@ -10,6 +10,87 @@
 ; 082C9B2C8  bdDispatcher::process  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdDispatch/bdDispatcher.cpp:24)
   082C9B2C8  7D8802A6             mfspr r12,LR
   082C9B2CC  4BFE325D             bl 0x82c7e528
+  082C9B2D0  3BE1FF70             subi r31,r1,0x90
+  082C9B2D4  9421FF70             stwu r1,-0x90(r1)
+  082C9B2D8  7C7C1B78             or r28,r3,r3
+  082C9B2DC  909F00AC             stw r4,0xac(r31)
+  082C9B2E0  7C9D2378             or r29,r4,r4
+  082C9B2E4  39600000             li r11,0x0
+  082C9B2E8  917F0050             stw r11,0x50(r31)
+  082C9B2EC  807D0000             lwz r3,0x0(r29)
+  082C9B2F0  389F0050             addi r4,r31,0x50
+  082C9B2F4  81630000             lwz r11,0x0(r3)
+  082C9B2F8  816B000C             lwz r11,0xc(r11)
+  082C9B2FC  7D6903A6             mtspr CTR,r11
+  082C9B300  480000D0             b 0x82c9b3d0
+LAB_82c9b304:
+  082C9B304  817D0000             lwz r11,0x0(r29)
+  082C9B308  2B0B0000             cmplwi cr6,r11,0x0
+  082C9B30C  917F0054             stw r11,0x54(r31)
+  082C9B310  419A0024             beq cr6,0x82c9b334
+  082C9B314  396B0004             addi r11,r11,0x4
+LAB_82c9b318:
+  082C9B318  7D2000A6             mfmsr r9
+  082C9B31C  7DA10164             mtmsrd r13,1
+  082C9B320  7D405828             lwarx r10,0,r11
+  082C9B324  394A0001             addi r10,r10,0x1
+  082C9B328  7D40592D             stwcx. r10,0,r11
+  082C9B32C  7D210164             mtmsrd r9,1
+  082C9B330  4082FFE8             bne 0x82c9b318
+LAB_82c9b334:
+  082C9B334  817F0050             lwz r11,0x50(r31)
+  082C9B338  2B0B0000             cmplwi cr6,r11,0x0
+  082C9B33C  917F0058             stw r11,0x58(r31)
+  082C9B340  419A0024             beq cr6,0x82c9b364
+  082C9B344  396B0004             addi r11,r11,0x4
+LAB_82c9b348:
+  082C9B348  7D2000A6             mfmsr r9
+  082C9B34C  7DA10164             mtmsrd r13,1
+  082C9B350  7D405828             lwarx r10,0,r11
+  082C9B354  394A0001             addi r10,r10,0x1
+  082C9B358  7D40592D             stwcx. r10,0,r11
+  082C9B35C  7D210164             mtmsrd r9,1
+  082C9B360  4082FFE8             bne 0x82c9b348
+LAB_82c9b364:
+  082C9B364  38BF0054             addi r5,r31,0x54
+  082C9B368  389F0058             addi r4,r31,0x58
+  082C9B36C  387F0060             addi r3,r31,0x60
+  082C9B370  48004A89             bl 0x82c9fdf8
+  082C9B374  3BC00000             li r30,0x0
+LAB_82c9b378:
+  082C9B378  817C0008             lwz r11,0x8(r28)
+  082C9B37C  7F1E5840             cmplw cr6,r30,r11
+  082C9B380  40980034             bge cr6,0x82c9b3b4
+  082C9B384  7FC4F378             or r4,r30,r30
+  082C9B388  7F83E378             or r3,r28,r28
+  082C9B38C  4BFFFEBD             bl 0x82c9b248
+  082C9B390  80630000             lwz r3,0x0(r3)
+  082C9B394  389F0060             addi r4,r31,0x60
+  082C9B398  81630000             lwz r11,0x0(r3)
+  082C9B39C  816B0004             lwz r11,0x4(r11)
+  082C9B3A0  7D6903A6             mtspr CTR,r11
+  082C9B3A4  4E800421             bctrl
+  082C9B3A8  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082C9B3AC  3BDE0001             addi r30,r30,0x1
+  082C9B3B0  4182FFC8             beq 0x82c9b378
+LAB_82c9b3b4:
+  082C9B3B4  387F0060             addi r3,r31,0x60
+  082C9B3B8  48004B19             bl 0x82c9fed0
+  082C9B3BC  807D0000             lwz r3,0x0(r29)
+  082C9B3C0  389F0050             addi r4,r31,0x50
+  082C9B3C4  81630000             lwz r11,0x0(r3)
+  082C9B3C8  816B000C             lwz r11,0xc(r11)
+  082C9B3CC  7D6903A6             mtspr CTR,r11
+LAB_82c9b3d0:
+  082C9B3D0  4E800421             bctrl
+  082C9B3D4  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082C9B3D8  4082FF2C             bne 0x82c9b304
+  082C9B3DC  387F0050             addi r3,r31,0x50
+  082C9B3E0  4BFFFDE1             bl 0x82c9b1c0
+  082C9B3E4  7FA3EB78             or r3,r29,r29
+  082C9B3E8  4BFFD911             bl 0x82c98cf8
+  082C9B3EC  383F0090             addi r1,r31,0x90
+  082C9B3F0  4BFE3188             b 0x82c7e578
 
 ; 082C9B1C0  bdReference<bdMessage>::~bdReference<bdMessage>  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdReference/bdreference.inl:55)
   082C9B1C0  7D8802A6             mfspr r12,LR

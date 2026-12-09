@@ -82,8 +82,26 @@ void CODAnywhere_Init(void)
 void CODAnywhere_Retry(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  uint uVar1;
+  int iVar3;
+  longlong lVar2;
+  int iVar4;
+  int iVar5;
+  
+  iVar3 = FUN_82a8cfd4();
+  iVar5 = iVar3 * 4;
+  uVar1 = *(uint *)(&DAT_83f5dd24 + iVar5);
+  lVar2 = Sys_Milliseconds();
+  iVar4 = uVar1 + 1;
+  lVar2 = lVar2 + (ulonglong)(uint)(1 << (uVar1 & 0x3f)) * 1000;
+  *(int *)(&DAT_83f5dd24 + iVar5) = iVar4;
+  *(int *)(&DAT_83f5dd34 + iVar5) = (int)lVar2;
+  (&DAT_83f5dd44)[iVar3] = 3;
+  if (6 < iVar4) {
+    *(undefined4 *)(&DAT_83f5dd24 + iVar5) = 6;
+  }
+  Com_Printf(0x10,0xffffffff821830f8,iVar3,lVar2,*(undefined4 *)(&DAT_83f5dd24 + iVar5));
+  return;
 }
 
 
@@ -103,13 +121,140 @@ undefined8 CODAnywhere_RetryFrame(int param_1)
 }
 
 
+// 08271AA70  CODAnywhere_GetPlatformAccountType  (social/cod_anywhere_sp.cpp:87)
+
+undefined8 CODAnywhere_GetPlatformAccountType(void)
+
+{
+  return 0xffffffff82183138;
+}
+
+
 // 08271AB98  CODAnywhere_ControllerFrame  (social/cod_anywhere_sp.cpp:108)
 
 void CODAnywhere_ControllerFrame(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr();
+  uint uVar1;
+  ulonglong uVar2;
+  char cVar5;
+  int iVar3;
+  int iVar4;
+  undefined8 uVar6;
+  undefined4 *puVar7;
+  longlong lVar8;
+  longlong lVar9;
+  undefined *puVar10;
+  ulonglong uVar11;
+  longlong lVar12;
+  uint uVar13;
+  int local_e0;
+  undefined *local_dc;
+  char *local_d8;
+  undefined8 local_d0 [2];
+  undefined1 auStack_c0 [192];
+  
+  uVar2 = __savegprlr();
+  cVar5 = Live_IsUserSignedInToLive();
+  if (cVar5 != '\0') {
+    iVar3 = dwGetLobbyService(uVar2);
+    if (iVar3 != 0) {
+      dwGetLobbyService(uVar2);
+      iVar3 = bdLobbyService__getStatus();
+      if (iVar3 != 2) goto LAB_8271aebc;
+    }
+    iVar4 = (int)((uVar2 & 0xffffffff) << 2);
+    iVar3 = *(int *)((int)&DAT_83f5dd44 + iVar4);
+    if (iVar3 == 1) {
+      uVar11 = dwGetLinkedAccounts(uVar2);
+      if ((uVar11 & 0xffffffff) != 0) {
+        lVar8 = TaskManager_GetOpenTaskSlot(0xffffffff83f5e698,uVar2,0);
+        local_d0[0] = Live_GetXuid(uVar2);
+        bdUserAccountID__bdUserAccountID(auStack_c0,local_d0,0xffffffff82183138);
+        bdLinkedAccounts__getLinkedAccounts
+                  (&local_e0,uVar11,auStack_c0,uVar2 * 0x230 + -0x7c0a22a8,1);
+        if (local_e0 == 0) {
+          CODAnywhere_Retry(uVar2);
+          TaskManager_ClearTask(lVar8);
+        }
+        else {
+          bdReference<bdRemoteTask>__operator_(lVar8 + 4,&local_e0);
+          *(undefined4 *)((int)&DAT_83f5dd44 + iVar4) = 2;
+        }
+        bdReference<bdRemoteTask>___bdReference<bdRemoteTask>(&local_e0);
+        bdUserAccountID___bdUserAccountID(auStack_c0);
+      }
+    }
+    else {
+      if (iVar3 == 2) {
+        puVar10 = &DAT_83f5e698;
+        local_dc = &DAT_83f5e698;
+        puVar7 = &DAT_83f5e6a0;
+        local_d8 = "(%d) CODAnywhere - Error - Get Identifiers - Retrying\n";
+        do {
+          if (((puVar7[8] == 0) && (*(char *)(puVar7 + 9) != '\0')) &&
+             (uVar13 = (uint)uVar2, *(byte *)((int)puVar7 + 0x25) == uVar13)) {
+            iVar3 = (**(code **)(*(int *)*puVar7 + 4))();
+            if (iVar3 == 1) goto LAB_8271aebc;
+            iVar4 = bdRemoteTask__getErrorCode(*puVar7);
+            if ((iVar3 == 2) && (iVar4 == 0)) {
+              (&DAT_83f5dd20)[uVar13] = 0;
+              *(undefined4 *)((int)&DAT_83f5dd44 + (int)((uVar2 & 0xffffffff) << 2)) = 4;
+              uVar1 = *(uint *)(&DAT_83f5df80 + (int)(uVar2 * 0x230));
+              uVar11 = (ulonglong)uVar1;
+              Com_Printf(0x10,0xffffffff82183140,uVar2,uVar11);
+              if (0 < (int)uVar1) {
+                lVar8 = 0;
+                do {
+                  lVar12 = lVar8 + uVar2 * 0x230;
+                  lVar9 = lVar12 + -0x7c0a2278;
+                  iVar3 = (int)lVar12;
+                  Com_Printf(0x10,0xffffffff82183178,uVar2,*(undefined8 *)(&DAT_83f5dd98 + iVar3),
+                             lVar9);
+                  iVar4 = I_strcmp(lVar9,0xffffffff821831ac);
+                  if (iVar4 == 0) {
+                    uVar6 = *(undefined8 *)(&DAT_83f5dd98 + iVar3);
+                    lVar9 = (uVar2 & 0x7ffffff) * 0x20;
+                    (&DAT_83f5dd20)[uVar13] = 1;
+                    *(undefined8 *)(&DAT_83f5e630 + (int)lVar9) = uVar6;
+                    I_strncpyz(lVar9 + -0x7c0a19e0,0xffffffff821831ac,10);
+                  }
+                  uVar11 = uVar11 - 1;
+                  lVar8 = lVar8 + 0x20;
+                  puVar10 = local_dc;
+                } while (uVar11 != 0);
+              }
+              if ((&DAT_83f5dd20)[uVar13] == '\0') {
+                Com_Printf(0x10,0xffffffff821831b0,uVar2);
+                lVar8 = (uVar2 & 0x7ffffff) * 0x20;
+                uVar6 = Live_GetXuid(uVar2);
+                *(undefined8 *)(&DAT_83f5e630 + (int)lVar8) = uVar6;
+                I_strncpyz(lVar8 + -0x7c0a19e0,0xffffffff82183138,10);
+              }
+            }
+            else {
+              Com_Printf(0x10,local_d8,uVar2);
+              CODAnywhere_Retry(uVar2);
+            }
+            TaskManager_ClearTask(puVar7 + -1);
+          }
+          puVar7 = puVar7 + 0xc;
+          if ((int)(puVar10 + 0x608) <= (int)puVar7) {
+            __restgprlr();
+            return;
+          }
+        } while( true );
+      }
+      if (iVar3 == 3) {
+        CODAnywhere_RetryFrame(uVar2);
+        __restgprlr();
+        return;
+      }
+    }
+  }
+LAB_8271aebc:
+  __restgprlr();
+  return;
 }
 
 
@@ -143,8 +288,19 @@ undefined8 CODAnywhere_GetUserAccount(undefined8 param_1,ulonglong param_2)
 void CODAnywhere_UserSignedOut(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  uint uVar1;
+  byte *pbVar2;
+  
+  uVar1 = FUN_82a8cfdc();
+  pbVar2 = &DAT_83f5e6c5;
+  do {
+    if ((pbVar2[-1] != 0) && (*pbVar2 == uVar1)) {
+      TaskManager_ClearTask(pbVar2 + -0x29);
+    }
+    pbVar2 = pbVar2 + 0x30;
+  } while ((int)pbVar2 < -0x7c0a133b);
+  (&DAT_83f5dd44)[uVar1] = 0;
+  return;
 }
 
 

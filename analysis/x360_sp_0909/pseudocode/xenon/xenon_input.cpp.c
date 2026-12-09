@@ -112,8 +112,27 @@ LAB_827d44d4:
 void IN_GamepadsReset(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  undefined8 uVar1;
+  undefined8 uVar2;
+  undefined4 *puVar3;
+  longlong lVar4;
+  
+  uVar1 = FUN_82a8cfd8();
+  uVar2 = Sys_Milliseconds();
+  CL_GamepadEvent(uVar1,0,0,uVar2);
+  CL_GamepadEvent(uVar1,1,0,uVar2);
+  CL_GamepadEvent(uVar1,2,0,uVar2);
+  CL_GamepadEvent(uVar1,3,0,uVar2);
+  CL_GamepadEvent(uVar1,5,0,uVar2);
+  CL_GamepadEvent(uVar1,4,0,uVar2);
+  lVar4 = 0x10;
+  puVar3 = (undefined4 *)0x82bff64c;
+  do {
+    puVar3 = puVar3 + 2;
+    CL_GamepadButtonEventForPort(uVar1,*puVar3,0,uVar2);
+    lVar4 = lVar4 + -1;
+  } while (lVar4 != 0);
+  return;
 }
 
 
@@ -178,11 +197,10 @@ uint IN_XenonDevKeyboardConvertKey(ulonglong param_1)
   }
   if ((0xb9 < iVar1) && (iVar1 < 0xdf)) {
     param_1 = param_1 - 0xba;
-    if ((-1 < (longlong)param_1) && ((param_1 & 0xffffffff) < 0x25)) {
-      return (uint)(byte)(&UNK_821a7b9c)[(int)param_1];
+    if (((longlong)param_1 < 0) || (0x24 < (param_1 & 0xffffffff))) {
+      MyAssertHandler(0xffffffff821a7bc8,0x1a8,0,0xffffffff82000bdc,0xffffffff821a7c20);
     }
-                    /* WARNING: Subroutine does not return */
-    MyAssertHandler(0xffffffff821a7bc8,0x1a8,0,0xffffffff82000bdc,0xffffffff821a7c20);
+    return (uint)(byte)(&UNK_821a7b9c)[(int)param_1];
   }
   return 0;
 }
@@ -190,21 +208,40 @@ uint IN_XenonDevKeyboardConvertKey(ulonglong param_1)
 
 // 0827D4770  IN_XenonDevKeyboardProcessKeyDown  (xenon/xenon_input.cpp:433)
 
-void IN_XenonDevKeyboardProcessKeyDown(void)
+void IN_XenonDevKeyboardProcessKeyDown
+               (undefined8 param_1,int param_2,char param_3,undefined8 param_4,undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined8 uVar1;
+  
+  uVar1 = FUN_82a8cfdc();
+  (&DAT_842147a8)[param_2] = 1;
+  if ((int)param_4 != 0) {
+    CL_GamepadButtonEventForPort(uVar1,param_4,1,param_5);
+  }
+  if (param_3 != '\0') {
+    Sys_QueEvent(param_5,1,param_3,0,uVar1,0,0);
+  }
+  return;
 }
 
 
 // 0827D47E8  IN_XenonDevKeyboardProcessKeyRepeat  (xenon/xenon_input.cpp:445)
 
-void IN_XenonDevKeyboardProcessKeyRepeat(void)
+void IN_XenonDevKeyboardProcessKeyRepeat
+               (undefined8 param_1,char param_2,undefined8 param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined8 uVar1;
+  
+  uVar1 = FUN_82a8cfdc();
+  if ((int)param_3 != 0) {
+    CL_GamepadButtonEventForPort(uVar1,param_3,1);
+  }
+  if (param_2 != '\0') {
+    Sys_QueEvent(param_4,1,param_2,0,uVar1,0,0);
+  }
+  return;
 }
 
 
@@ -252,11 +289,75 @@ void IN_XenonGenerateFakeKeyPress
 
 // 0827D4940  IN_XenonChatpadGenerateFakeKeys  (xenon/xenon_input.cpp:474)
 
-void IN_XenonChatpadGenerateFakeKeys(void)
+undefined8
+IN_XenonChatpadGenerateFakeKeys
+          (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  ushort uVar1;
+  int iVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  undefined1 auStack_140 [320];
+  
+  iVar2 = FUN_82a8cfd8();
+  memcpy(auStack_140,
+         "XBox 360 Messenger Kit Chatpad Help:\nORANGE+. (upside down questionmark) - This help (and toggle console output window)\nORANGE+Q - Toggle console\nORANGE+A - Toggle console output window\nORANGE+W - Up\nORANGE+S - Down\nORANGE+E - PageUp\nORANGE+D - PageDown\nORANGE+Z - Tab\n\n"
+         ,0x10f);
+  if ((*(ushort *)(iVar2 + 4) & 0x1000) == 0) {
+    return 0;
+  }
+  uVar1 = *(ushort *)(iVar2 + 2);
+  if (uVar1 < 0xe6) {
+    if (uVar1 == 0xe5) {
+      uVar4 = 0x9a;
+      goto LAB_827d4a48;
+    }
+    if (0xdf < uVar1) {
+      if (uVar1 != 0xe1) {
+        return 0;
+      }
+      uVar5 = 1;
+      uVar4 = 0x60;
+      uVar3 = 0x7e;
+      goto LAB_827d4a50;
+    }
+    if (uVar1 == 0xdf) {
+      uVar4 = 0x9b;
+      goto LAB_827d4a48;
+    }
+    if (uVar1 != 0xa1) {
+      if (uVar1 != 0xbf) {
+        return 0;
+      }
+      IN_XenonGenerateFakeKeyPress(param_2,param_3,0x60,0x60,param_4,1);
+      Com_Printf_NoFilter(auStack_140);
+      return 1;
+    }
+    uVar4 = 0x60;
+    uVar3 = 0x60;
+  }
+  else {
+    if (uVar1 == 0xe6) {
+      uVar4 = 9;
+    }
+    else if (uVar1 == 0xe9) {
+      uVar4 = 0xa4;
+    }
+    else {
+      if (uVar1 != 0xf0) {
+        return 0;
+      }
+      uVar4 = 0xa3;
+    }
+LAB_827d4a48:
+    uVar3 = 0;
+  }
+  uVar5 = 0;
+LAB_827d4a50:
+  IN_XenonGenerateFakeKeyPress(param_2,param_3,uVar3,uVar4,param_4,uVar5);
+  return 1;
 }
 
 

@@ -24,11 +24,16 @@ void bdTeamProfile___bdTeamProfile(undefined4 *param_1)
 
 // 082A6D9F8  bdTeamProfile::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdTeams/bdTeamProfile.cpp:26)
 
-void bdTeamProfile__deserialize(void)
+undefined8 bdTeamProfile__deserialize(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  longlong lVar1;
+  undefined8 uVar2;
+  
+  lVar1 = FUN_82a8cfdc();
+  uVar2 = bdByteBuffer__readUInt64(*(undefined4 *)param_2,lVar1 + 8);
+  bdReference<bdRemoteTask>___bdReference<bdRemoteTask>(param_2);
+  return uVar2;
 }
 
 

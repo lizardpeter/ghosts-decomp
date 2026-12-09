@@ -105,6 +105,82 @@ LAB_82547068:
 ; 0825470B8  Actor_Pain_Think  (game/actor_pain.cpp:67)
   0825470B8  7D8802A6             mfspr r12,LR
   0825470BC  48545F21             bl 0x82a8cfdc
+  0825470C0  9421FF90             stwu r1,-0x70(r1)
+  0825470C4  3D608207             lis r11,-0x7df9
+  0825470C8  3D408200             lis r10,-0x7e00
+  0825470CC  7C7F1B78             or r31,r3,r3
+  0825470D0  2B030000             cmplwi cr6,r3,0x0
+  0825470D4  3BCBC570             subi r30,r11,0x3a90
+  0825470D8  3BAA0BDC             addi r29,r10,0xbdc
+  0825470DC  409A0020             bne cr6,0x825470fc
+  0825470E0  3D608200             lis r11,-0x7e00
+  0825470E4  7FA6EB78             or r6,r29,r29
+  0825470E8  38EB2AD4             addi r7,r11,0x2ad4
+  0825470EC  7FC3F378             or r3,r30,r30
+  0825470F0  38A00000             li r5,0x0
+  0825470F4  38800046             li r4,0x46
+  0825470F8  4820A011             bl 0x82751108
+LAB_825470fc:
+  0825470FC  817F0000             lwz r11,0x0(r31)
+  082547100  2B0B0000             cmplwi cr6,r11,0x0
+  082547104  409A0020             bne cr6,0x82547124
+  082547108  3D608200             lis r11,-0x7e00
+  08254710C  7FA6EB78             or r6,r29,r29
+  082547110  38EB6580             addi r7,r11,0x6580
+  082547114  7FC3F378             or r3,r30,r30
+  082547118  38A00000             li r5,0x0
+  08254711C  38800047             li r4,0x47
+  082547120  48209FE9             bl 0x82751108
+LAB_82547124:
+  082547124  3D608383             lis r11,-0x7c7d
+  082547128  815F105C             lwz r10,0x105c(r31)
+  08254712C  3D208207             lis r9,-0x7df9
+  082547130  3BCB8738             subi r30,r11,0x78c8
+  082547134  39098168             subi r8,r9,0x7e98
+  082547138  911F1614             stw r8,0x1614(r31)
+  08254713C  817E0038             lwz r11,0x38(r30)
+  082547140  7F0B5000             cmpw cr6,r11,r10
+  082547144  40990028             ble cr6,0x8254716c
+  082547148  7FE3FB78             or r3,r31,r31
+  08254714C  4BFCF5C5             bl 0x82516710
+  082547150  2F030000             cmpwi cr6,r3,0x0
+  082547154  409A0018             bne cr6,0x8254716c
+  082547158  7FE3FB78             or r3,r31,r31
+  08254715C  4800E0E5             bl 0x82555240
+  082547160  38600001             li r3,0x1
+  082547164  38210070             addi r1,r1,0x70
+  082547168  48545EC4             b 0x82a8d02c
+LAB_8254716c:
+  08254716C  817F0004             lwz r11,0x4(r31)
+  082547170  386B0034             addi r3,r11,0x34
+  082547174  4BD6CD2D             bl 0x822b3ea0
+  082547178  2F030000             cmpwi cr6,r3,0x0
+  08254717C  419A0034             beq cr6,0x825471b0
+  082547180  815F105C             lwz r10,0x105c(r31)
+  082547184  817E0038             lwz r11,0x38(r30)
+  082547188  7D2A5850             subf r9,r10,r11
+  08254718C  2F0901F4             cmpwi cr6,r9,0x1f4
+  082547190  41980020             blt cr6,0x825471b0
+  082547194  38800006             li r4,0x6
+  082547198  807F0004             lwz r3,0x4(r31)
+  08254719C  4BFDFC9D             bl 0x82526e38
+  0825471A0  817F0004             lwz r11,0x4(r31)
+  0825471A4  38800000             li r4,0x0
+  0825471A8  386B0034             addi r3,r11,0x34
+  0825471AC  4801FB35             bl 0x82566ce0
+LAB_825471b0:
+  0825471B0  7FE3FB78             or r3,r31,r31
+  0825471B4  4BFBB9FD             bl 0x82502bb0
+  0825471B8  38800002             li r4,0x2
+  0825471BC  7FE3FB78             or r3,r31,r31
+  0825471C0  4BFFDB21             bl 0x82544ce0
+  0825471C4  7FE3FB78             or r3,r31,r31
+  0825471C8  4BFCFEC9             bl 0x82517090
+  0825471CC  7FE3FB78             or r3,r31,r31
+  0825471D0  4BFCA5A9             bl 0x82511778
+  0825471D4  38600000             li r3,0x0
+  0825471D8  38210070             addi r1,r1,0x70
+  0825471DC  48545E50             b 0x82a8d02c
 
 ; 0825471E0  Actor_Flashbanged_Start  (game/actor_pain.cpp:102)
   0825471E0  7D8802A6             mfspr r12,LR
@@ -136,6 +212,55 @@ LAB_82547220:
 ; 082547240  Actor_Flashbanged_Think  (game/actor_pain.cpp:118)
   082547240  7D8802A6             mfspr r12,LR
   082547244  48545D99             bl 0x82a8cfdc
+  082547248  9421FF90             stwu r1,-0x70(r1)
+  08254724C  3D608207             lis r11,-0x7df9
+  082547250  3D408200             lis r10,-0x7e00
+  082547254  7C7F1B78             or r31,r3,r3
+  082547258  2B030000             cmplwi cr6,r3,0x0
+  08254725C  3BCBC570             subi r30,r11,0x3a90
+  082547260  3BAA0BDC             addi r29,r10,0xbdc
+  082547264  409A0020             bne cr6,0x82547284
+  082547268  3D608200             lis r11,-0x7e00
+  08254726C  7FA6EB78             or r6,r29,r29
+  082547270  38EB2AD4             addi r7,r11,0x2ad4
+  082547274  7FC3F378             or r3,r30,r30
+  082547278  38A00000             li r5,0x0
+  08254727C  38800079             li r4,0x79
+  082547280  48209E89             bl 0x82751108
+LAB_82547284:
+  082547284  817F0000             lwz r11,0x0(r31)
+  082547288  2B0B0000             cmplwi cr6,r11,0x0
+  08254728C  409A0020             bne cr6,0x825472ac
+  082547290  3D608200             lis r11,-0x7e00
+  082547294  7FA6EB78             or r6,r29,r29
+  082547298  38EB6580             addi r7,r11,0x6580
+  08254729C  7FC3F378             or r3,r30,r30
+  0825472A0  38A00000             li r5,0x0
+  0825472A4  3880007A             li r4,0x7a
+  0825472A8  48209E61             bl 0x82751108
+LAB_825472ac:
+  0825472AC  3D608207             lis r11,-0x7df9
+  0825472B0  7FE3FB78             or r3,r31,r31
+  0825472B4  394BC5C0             subi r10,r11,0x3a40
+  0825472B8  915F1614             stw r10,0x1614(r31)
+  0825472BC  4BFCF455             bl 0x82516710
+  0825472C0  2F030000             cmpwi cr6,r3,0x0
+  0825472C4  7FE3FB78             or r3,r31,r31
+  0825472C8  409A0014             bne cr6,0x825472dc
+  0825472CC  4800DF75             bl 0x82555240
+  0825472D0  38600001             li r3,0x1
+  0825472D4  38210070             addi r1,r1,0x70
+  0825472D8  48545D54             b 0x82a8d02c
+LAB_825472dc:
+  0825472DC  38800002             li r4,0x2
+  0825472E0  4BFFDA01             bl 0x82544ce0
+  0825472E4  7FE3FB78             or r3,r31,r31
+  0825472E8  4BFCFE01             bl 0x825170e8
+  0825472EC  7FE3FB78             or r3,r31,r31
+  0825472F0  4BFCA489             bl 0x82511778
+  0825472F4  38600000             li r3,0x0
+  0825472F8  38210070             addi r1,r1,0x70
+  0825472FC  48545D30             b 0x82a8d02c
 
 ; 082ABB8E0  `dynamic_initializer_for_'COSINE_MELEE_ORIENT_ANGLE''  (bgame/bg_public.h:195)
   082ABB8E0  7D8802A6             mfspr r12,LR

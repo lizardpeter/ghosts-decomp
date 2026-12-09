@@ -14,11 +14,16 @@ undefined4 * bdTimeStamp__bdTimeStamp(undefined4 *param_1)
 
 // 082A6BDF8  bdTimeStamp::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdTitleUtilities/bdTimeStamp.cpp:18)
 
-void bdTimeStamp__deserialize(void)
+bool bdTimeStamp__deserialize(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  longlong lVar1;
+  char cVar2;
+  
+  lVar1 = FUN_82a8cfdc();
+  cVar2 = bdByteBuffer__readUInt32(*(undefined4 *)param_2,lVar1 + 4);
+  bdReference<bdRemoteTask>___bdReference<bdRemoteTask>(param_2);
+  return cVar2 != '\0';
 }
 
 

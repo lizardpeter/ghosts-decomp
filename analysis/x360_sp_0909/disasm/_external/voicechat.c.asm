@@ -55,6 +55,129 @@ LAB_82a053d0:
 ; 082A053F0  VCpProcessLocal  (<external>/xenon/xdknov12/core/private/xdk/xtl/xhv2/voicechat.c:215)
   082A053F0  7D8802A6             mfspr r12,LR
   082A053F4  48087BE5             bl 0x82a8cfd8
+  082A053F8  9421FF80             stwu r1,-0x80(r1)
+  082A053FC  80830034             lwz r4,0x34(r3)
+  082A05400  7C7F1B78             or r31,r3,r3
+  082A05404  3BC30034             addi r30,r3,0x34
+  082A05408  3B800000             li r28,0x0
+LAB_82a0540c:
+  082A0540C  2B040000             cmplwi cr6,r4,0x0
+  082A05410  419A004C             beq cr6,0x82a0545c
+  082A05414  81640000             lwz r11,0x0(r4)
+  082A05418  816B0000             lwz r11,0x0(r11)
+  082A0541C  2F0B0103             cmpwi cr6,r11,0x103
+  082A05420  419A003C             beq cr6,0x82a0545c
+  082A05424  817E0000             lwz r11,0x0(r30)
+  082A05428  2B0B0000             cmplwi cr6,r11,0x0
+  082A0542C  419A0020             beq cr6,0x82a0544c
+  082A05430  815E0004             lwz r10,0x4(r30)
+  082A05434  7F0B5040             cmplw cr6,r11,r10
+  082A05438  409A0008             bne cr6,0x82a05440
+  082A0543C  939E0004             stw r28,0x4(r30)
+LAB_82a05440:
+  082A05440  814B0004             lwz r10,0x4(r11)
+  082A05444  915E0000             stw r10,0x0(r30)
+  082A05448  938B0004             stw r28,0x4(r11)
+LAB_82a0544c:
+  082A0544C  7FE3FB78             or r3,r31,r31
+  082A05450  4BFFFF01             bl 0x82a05350
+  082A05454  809E0000             lwz r4,0x0(r30)
+  082A05458  4BFFFFB4             b 0x82a0540c
+LAB_82a0545c:
+  082A0545C  809F002C             lwz r4,0x2c(r31)
+  082A05460  3BBF002C             addi r29,r31,0x2c
+LAB_82a05464:
+  082A05464  2B040000             cmplwi cr6,r4,0x0
+  082A05468  419A0138             beq cr6,0x82a055a0
+  082A0546C  81240000             lwz r9,0x0(r4)
+  082A05470  81690000             lwz r11,0x0(r9)
+  082A05474  2F0B0103             cmpwi cr6,r11,0x103
+  082A05478  419A0128             beq cr6,0x82a055a0
+  082A0547C  815D0000             lwz r10,0x0(r29)
+  082A05480  81690008             lwz r11,0x8(r9)
+  082A05484  2B0A0000             cmplwi cr6,r10,0x0
+  082A05488  419A0020             beq cr6,0x82a054a8
+  082A0548C  811D0004             lwz r8,0x4(r29)
+  082A05490  7F0A4040             cmplw cr6,r10,r8
+  082A05494  409A0008             bne cr6,0x82a0549c
+  082A05498  939D0004             stw r28,0x4(r29)
+LAB_82a0549c:
+  082A0549C  810A0004             lwz r8,0x4(r10)
+  082A054A0  911D0000             stw r8,0x0(r29)
+  082A054A4  938A0004             stw r28,0x4(r10)
+LAB_82a054a8:
+  082A054A8  81490000             lwz r10,0x0(r9)
+  082A054AC  2F0A0000             cmpwi cr6,r10,0x0
+  082A054B0  409A00E0             bne cr6,0x82a05590
+  082A054B4  815F0004             lwz r10,0x4(r31)
+  082A054B8  893F003C             lbz r9,0x3c(r31)
+  082A054BC  814A0008             lwz r10,0x8(r10)
+  082A054C0  894A008C             lbz r10,0x8c(r10)
+  082A054C4  7D485378             or r8,r10,r10
+  082A054C8  7F095040             cmplw cr6,r9,r10
+  082A054CC  419A0008             beq cr6,0x82a054d4
+  082A054D0  995F003C             stb r10,0x3c(r31)
+LAB_82a054d4:
+  082A054D4  A15F003E             lhz r10,0x3e(r31)
+  082A054D8  2B0A0800             cmplwi cr6,r10,0x800
+  082A054DC  41980008             blt cr6,0x82a054e4
+  082A054E0  B39F003E             sth r28,0x3e(r31)
+LAB_82a054e4:
+  082A054E4  A14BFFFE             lhz r10,-0x2(r11)
+  082A054E8  3D200001             lis r9,0x1
+  082A054EC  891F003C             lbz r8,0x3c(r31)
+  082A054F0  38E00103             li r7,0x103
+  082A054F4  510A6026             rlwimi r10,r8,0xc,0x0,0x13
+  082A054F8  554A043E             rlwinm r10,r10,0x0,0x10,0x1f
+  082A054FC  7D485378             or r8,r10,r10
+  082A05500  B14BFFFE             sth r10,-0x2(r11)
+  082A05504  A15F003E             lhz r10,0x3e(r31)
+  082A05508  51480D3C             rlwimi r8,r10,0x1,0x14,0x1e
+  082A0550C  B10BFFFE             sth r8,-0x2(r11)
+  082A05510  811F0004             lwz r8,0x4(r31)
+  082A05514  A15F003E             lhz r10,0x3e(r31)
+  082A05518  394A0001             addi r10,r10,0x1
+  082A0551C  B15F003E             sth r10,0x3e(r31)
+  082A05520  A14BFFFE             lhz r10,-0x2(r11)
+  082A05524  810800D4             lwz r8,0xd4(r8)
+  082A05528  5508031E             rlwinm r8,r8,0x0,0xc,0xf
+  082A0552C  7D284850             subf r9,r8,r9
+  082A05530  7D290034             cntlzw r9,r9
+  082A05534  512ADFFE             rlwimi r10,r9,0x1b,0x1f,0x1f
+  082A05538  B14BFFFE             sth r10,-0x2(r11)
+  082A0553C  81640000             lwz r11,0x0(r4)
+  082A05540  90EB0000             stw r7,0x0(r11)
+  082A05544  81640000             lwz r11,0x0(r4)
+  082A05548  938B0004             stw r28,0x4(r11)
+  082A0554C  93840004             stw r28,0x4(r4)
+  082A05550  817E0004             lwz r11,0x4(r30)
+  082A05554  2B0B0000             cmplwi cr6,r11,0x0
+  082A05558  419A000C             beq cr6,0x82a05564
+  082A0555C  908B0004             stw r4,0x4(r11)
+  082A05560  48000008             b 0x82a05568
+LAB_82a05564:
+  082A05564  909E0000             stw r4,0x0(r30)
+LAB_82a05568:
+  082A05568  909E0004             stw r4,0x4(r30)
+  082A0556C  39400001             li r10,0x1
+  082A05570  817F0020             lwz r11,0x20(r31)
+  082A05574  813F0004             lwz r9,0x4(r31)
+  082A05578  810B00F0             lwz r8,0xf0(r11)
+  082A0557C  81290000             lwz r9,0x0(r9)
+  082A05580  7D4A4830             slw r10,r10,r9
+  082A05584  7D4A4378             or r10,r10,r8
+  082A05588  914B00F0             stw r10,0xf0(r11)
+  082A0558C  4800000C             b 0x82a05598
+LAB_82a05590:
+  082A05590  7FE3FB78             or r3,r31,r31
+  082A05594  4BFFFDBD             bl 0x82a05350
+LAB_82a05598:
+  082A05598  809D0000             lwz r4,0x0(r29)
+  082A0559C  4BFFFEC8             b 0x82a05464
+LAB_82a055a0:
+  082A055A0  38600000             li r3,0x0
+  082A055A4  38210080             addi r1,r1,0x80
+  082A055A8  48087A80             b 0x82a8d028
 
 ; 082A055B0  VCpProcessRemote  (<external>/xenon/xdknov12/core/private/xdk/xtl/xhv2/voicechat.c:400)
   082A055B0  7D8802A6             mfspr r12,LR
@@ -457,6 +580,60 @@ LAB_82a05f38:
 ; 082A059A8  VoiceChatInitialize  (<external>/xenon/xdknov12/core/private/xdk/xtl/xhv2/voicechat.c:1000)
   082A059A8  7D8802A6             mfspr r12,LR
   082A059AC  48087629             bl 0x82a8cfd4
+  082A059B0  9421FF80             stwu r1,-0x80(r1)
+  082A059B4  90C3000C             stw r6,0xc(r3)
+  082A059B8  39400002             li r10,0x2
+  082A059BC  90A30008             stw r5,0x8(r3)
+  082A059C0  3B830010             addi r28,r3,0x10
+  082A059C4  81250018             lwz r9,0x18(r5)
+  082A059C8  7C7F1B78             or r31,r3,r3
+  082A059CC  81630024             lwz r11,0x24(r3)
+  082A059D0  38800018             li r4,0x18
+  082A059D4  80A30014             lwz r5,0x14(r3)
+  082A059D8  7F87E378             or r7,r28,r28
+  082A059DC  396BFFFF             subi r11,r11,0x1
+  082A059E0  216B0000             subfic r11,r11,0x0
+  082A059E4  7D6B5910             subfe r11,r11,r11
+  082A059E8  7D665038             and r6,r11,r10
+  082A059EC  8149001C             lwz r10,0x1c(r9)
+  082A059F0  7C6A3214             add r3,r10,r6
+  082A059F4  4800555D             bl 0x82a0af50
+  082A059F8  7C7B1B79             or. r27,r3,r3
+  082A059FC  41800074             blt 0x82a05a70
+  082A05A00  817F0014             lwz r11,0x14(r31)
+  082A05A04  3BA00000             li r29,0x0
+  082A05A08  2B0B0000             cmplwi cr6,r11,0x0
+  082A05A0C  40990048             ble cr6,0x82a05a54
+  082A05A10  3BC00000             li r30,0x0
+LAB_82a05a14:
+  082A05A14  817C0000             lwz r11,0x0(r28)
+  082A05A18  7FE3FB78             or r3,r31,r31
+  082A05A1C  813F0028             lwz r9,0x28(r31)
+  082A05A20  814B0008             lwz r10,0x8(r11)
+  082A05A24  816B0004             lwz r11,0x4(r11)
+  082A05A28  7D4AE9D6             mullw r10,r10,r29
+  082A05A2C  7D6A5A14             add r11,r10,r11
+  082A05A30  7D7E492E             stwx r11,r30,r9
+  082A05A34  817F0028             lwz r11,0x28(r31)
+  082A05A38  7C9E5A14             add r4,r30,r11
+  082A05A3C  4BFFF915             bl 0x82a05350
+  082A05A40  817F0014             lwz r11,0x14(r31)
+  082A05A44  3BBD0001             addi r29,r29,0x1
+  082A05A48  3BDE0008             addi r30,r30,0x8
+  082A05A4C  7F1D5840             cmplw cr6,r29,r11
+  082A05A50  4198FFC4             blt cr6,0x82a05a14
+LAB_82a05a54:
+  082A05A54  817F0024             lwz r11,0x24(r31)
+  082A05A58  2F0B0001             cmpwi cr6,r11,0x1
+  082A05A5C  409A0014             bne cr6,0x82a05a70
+  082A05A60  389F004C             addi r4,r31,0x4c
+  082A05A64  807F0008             lwz r3,0x8(r31)
+  082A05A68  48006139             bl 0x82a0bba0
+  082A05A6C  7C7B1B78             or r27,r3,r3
+LAB_82a05a70:
+  082A05A70  7F63DB78             or r3,r27,r27
+  082A05A74  38210080             addi r1,r1,0x80
+  082A05A78  480875AC             b 0x82a8d024
 
 ; 082A05A80  VoiceChatDestroy  (<external>/xenon/xdknov12/core/private/xdk/xtl/xhv2/voicechat.c:1086)
   082A05A80  7D8802A6             mfspr r12,LR
@@ -489,6 +666,7 @@ LAB_82a05ad8:
   082A05AE4  3C80618A             lis r4,0x618a
   082A05AE8  60840003             ori r4,r4,0x3
   082A05AEC  4BD938FD             bl 0x827993e8
+  082A05AF0  93DF0028             stw r30,0x28(r31)
 LAB_82a05af4:
   082A05AF4  807F0010             lwz r3,0x10(r31)
   082A05AF8  48005311             bl 0x82a0ae08
@@ -592,7 +770,113 @@ LAB_82a05c3c:
 ; 082A05C58  VoiceChatSetOutputVoice  (<external>/xenon/xdknov12/core/private/xdk/xtl/xhv2/voicechat.c:1289)
   082A05C58  7D8802A6             mfspr r12,LR
   082A05C5C  48087379             bl 0x82a8cfd4
+  082A05C60  9421FF50             stwu r1,-0xb0(r1)
+  082A05C64  39410054             addi r10,r1,0x54
+  082A05C68  81230024             lwz r9,0x24(r3)
+  082A05C6C  3D008000             lis r8,-0x8000
+  082A05C70  39600000             li r11,0x0
+  082A05C74  7C7F1B78             or r31,r3,r3
+  082A05C78  61034001             ori r3,r8,0x4001
+  082A05C7C  91610050             stw r11,0x50(r1)
+  082A05C80  3BC00001             li r30,0x1
+  082A05C84  916A0000             stw r11,0x0(r10)
+  082A05C88  39010050             addi r8,r1,0x50
+  082A05C8C  93C10058             stw r30,0x58(r1)
+  082A05C90  2F090000             cmpwi cr6,r9,0x0
+  082A05C94  9101005C             stw r8,0x5c(r1)
+  082A05C98  90810054             stw r4,0x54(r1)
+  082A05C9C  419A00B4             beq cr6,0x82a05d50
+  082A05CA0  817F003C             lwz r11,0x3c(r31)
+  082A05CA4  3BBF003C             addi r29,r31,0x3c
+  082A05CA8  2B0B0000             cmplwi cr6,r11,0x0
+  082A05CAC  419A0028             beq cr6,0x82a05cd4
+  082A05CB0  2B040000             cmplwi cr6,r4,0x0
+  082A05CB4  419A0098             beq cr6,0x82a05d4c
+  082A05CB8  814B0000             lwz r10,0x0(r11)
+  082A05CBC  7D635B78             or r3,r11,r11
+  082A05CC0  38810058             addi r4,r1,0x58
+  082A05CC4  816A0004             lwz r11,0x4(r10)
+  082A05CC8  7D6903A6             mtspr CTR,r11
+  082A05CCC  4E800421             bctrl
+  082A05CD0  4800007C             b 0x82a05d4c
+LAB_82a05cd4:
+  082A05CD4  38A00010             li r5,0x10
+  082A05CD8  38800000             li r4,0x0
+  082A05CDC  38610062             addi r3,r1,0x62
+  082A05CE0  480877C1             bl 0x82a8d4a0
+  082A05CE4  39403E80             li r10,0x3e80
+  082A05CE8  817F0020             lwz r11,0x20(r31)
+  082A05CEC  39200010             li r9,0x10
+  082A05CF0  91410064             stw r10,0x64(r1)
+  082A05CF4  39000002             li r8,0x2
+  082A05CF8  39407D00             li r10,0x7d00
+  082A05CFC  B3C10060             sth r30,0x60(r1)
+  082A05D00  B3C10062             sth r30,0x62(r1)
+  082A05D04  B121006E             sth r9,0x6e(r1)
+  082A05D08  B101006C             sth r8,0x6c(r1)
+  082A05D0C  91410068             stw r10,0x68(r1)
+  082A05D10  836B003C             lwz r27,0x3c(r11)
+  082A05D14  839B0000             lwz r28,0x0(r27)
+  082A05D18  48006009             bl 0x82a0bd20
+  082A05D1C  80FC0020             lwz r7,0x20(r28)
+  082A05D20  3D608200             lis r11,-0x7e00
+  082A05D24  7C681B78             or r8,r3,r3
+  082A05D28  38C00000             li r6,0x0
+  082A05D2C  38A10060             addi r5,r1,0x60
+  082A05D30  7FA4EB78             or r4,r29,r29
+  082A05D34  7F63DB78             or r3,r27,r27
+  082A05D38  C02B407C             lfs f1,0x407c(r11)
+  082A05D3C  39210058             addi r9,r1,0x58
+  082A05D40  7CE903A6             mtspr CTR,r7
+  082A05D44  39400000             li r10,0x0
+  082A05D48  4E800421             bctrl
+LAB_82a05d4c:
+  082A05D4C  93DF0044             stw r30,0x44(r31)
+LAB_82a05d50:
+  082A05D50  382100B0             addi r1,r1,0xb0
+  082A05D54  480872D0             b 0x82a8d024
 
 ; 082A05D58  VoiceChatSubmitPackets  (<external>/xenon/xdknov12/core/private/xdk/xtl/xhv2/voicechat.c:1365)
   082A05D58  7D8802A6             mfspr r12,LR
   082A05D5C  48087275             bl 0x82a8cfd0
+  082A05D60  9421FF70             stwu r1,-0x90(r1)
+  082A05D64  81630024             lwz r11,0x24(r3)
+  082A05D68  3BA00000             li r29,0x0
+  082A05D6C  7C7A1B78             or r26,r3,r3
+  082A05D70  7CBE2B78             or r30,r5,r5
+  082A05D74  7FA3EB78             or r3,r29,r29
+  082A05D78  2F0B0000             cmpwi cr6,r11,0x0
+  082A05D7C  409A0010             bne cr6,0x82a05d8c
+  082A05D80  3C608000             lis r3,-0x8000
+  082A05D84  60634001             ori r3,r3,0x4001
+  082A05D88  48000068             b 0x82a05df0
+LAB_82a05d8c:
+  082A05D8C  817A0008             lwz r11,0x8(r26)
+  082A05D90  815E0000             lwz r10,0x0(r30)
+  082A05D94  816B0018             lwz r11,0x18(r11)
+  082A05D98  816B0018             lwz r11,0x18(r11)
+  082A05D9C  93BE0000             stw r29,0x0(r30)
+  082A05DA0  3BEB0002             addi r31,r11,0x2
+  082A05DA4  7F6AFB97             divwu. r27,r10,r31
+  082A05DA8  0CDF0000             twllei r31,0x0
+  082A05DAC  41820044             beq 0x82a05df0
+  082A05DB0  7C9C2378             or r28,r4,r4
+LAB_82a05db4:
+  082A05DB4  7FE5FB78             or r5,r31,r31
+  082A05DB8  807A004C             lwz r3,0x4c(r26)
+  082A05DBC  7F84E378             or r4,r28,r28
+  082A05DC0  48005B99             bl 0x82a0b958
+  082A05DC4  2C030000             cmpwi r3,0x0
+  082A05DC8  41800028             blt 0x82a05df0
+  082A05DCC  2F030001             cmpwi cr6,r3,0x1
+  082A05DD0  419A0020             beq cr6,0x82a05df0
+  082A05DD4  817E0000             lwz r11,0x0(r30)
+  082A05DD8  3BBD0001             addi r29,r29,0x1
+  082A05DDC  7F9CFA14             add r28,r28,r31
+  082A05DE0  7D6BFA14             add r11,r11,r31
+  082A05DE4  7F1DD840             cmplw cr6,r29,r27
+  082A05DE8  917E0000             stw r11,0x0(r30)
+  082A05DEC  4198FFC8             blt cr6,0x82a05db4
+LAB_82a05df0:
+  082A05DF0  38210090             addi r1,r1,0x90
+  082A05DF4  4808722C             b 0x82a8d020

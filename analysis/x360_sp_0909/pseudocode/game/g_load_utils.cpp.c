@@ -30,23 +30,82 @@ undefined4 G_GetEntityParsePoint(void)
 }
 
 
-// 08258AFC8  G_GetEntityToken  (game/g_load_utils.cpp:123)
+// 08258AF68  G_EntityParseToken  (game/g_load_utils.cpp:102)
 
-void G_GetEntityToken(void)
+bool G_EntityParseToken(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined8 uVar1;
+  undefined8 uVar2;
+  
+  uVar1 = FUN_82a8cfdc();
+  uVar2 = Com_Parse(0xffffffff837ee6f0);
+  I_strncpyz(uVar1,uVar2,param_2);
+  if (DAT_837ee6f0 != 0) {
+    DAT_837ee6ec = DAT_837ee6f0;
+  }
+  return DAT_837ee6f0 != 0;
+}
+
+
+// 08258AFC8  G_GetEntityToken  (game/g_load_utils.cpp:123)
+
+undefined8 G_GetEntityToken(undefined8 param_1,undefined8 param_2)
+
+{
+  undefined8 uVar1;
+  undefined8 uVar2;
+  int iVar3;
+  
+  uVar1 = FUN_82a8cfdc();
+  uVar2 = Com_Parse(0xffffffff837ee6f0);
+  I_strncpyz(uVar1,uVar2,param_2);
+  if (DAT_837ee6f0 == 0) {
+    if (((DAT_83b58400 != 0) && (*(int *)(DAT_83b58400 + 4) != 0)) && (DAT_837ee6e8 == 0)) {
+      DAT_837ee6f0 = *(int *)(DAT_83b58400 + 4);
+      DAT_837ee6e8 = 1;
+      iVar3 = G_EntityParseToken(uVar1,param_2);
+      if (iVar3 != 0) {
+        return 1;
+      }
+    }
+    uVar1 = 0;
+  }
+  else {
+    uVar1 = 1;
+    DAT_837ee6ec = DAT_837ee6f0;
+  }
+  return uVar1;
 }
 
 
 // 08258B140  G_AddSpawnVarToken  (game/g_load_utils.cpp:148)
 
-void G_AddSpawnVarToken(void)
+longlong G_AddSpawnVarToken(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  char cVar1;
+  int iVar2;
+  int iVar3;
+  char *_Src;
+  char *pcVar4;
+  longlong lVar5;
+  
+  _Src = (char *)FUN_82a8cfdc();
+  pcVar4 = _Src;
+  do {
+    cVar1 = *pcVar4;
+    pcVar4 = pcVar4 + 1;
+  } while (cVar1 != '\0');
+  iVar3 = ((int)pcVar4 - (int)_Src) - 1;
+  iVar2 = (int)param_2;
+  if (0x800 < iVar3 + *(int *)(iVar2 + 0x208) + 1) {
+    Com_Error(1,0xffffffff82077488);
+  }
+  lVar5 = param_2 + (ulonglong)*(uint *)(iVar2 + 0x208) + 0x20c;
+  memcpy((void *)lVar5,_Src,(int)pcVar4 - (int)_Src);
+  *(int *)(iVar2 + 0x208) = iVar3 + *(int *)(iVar2 + 0x208) + 1;
+  return lVar5;
 }
 
 
@@ -245,11 +304,36 @@ undefined8 G_ParseSpawnVars2(void)
 
 // 08258B078  G_SpawnString  (game/g_load_utils.cpp:332)
 
-void G_SpawnString(void)
+undefined8
+G_SpawnString(undefined8 param_1,undefined8 param_2,undefined4 param_3,undefined4 *param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  char *pcVar1;
+  char *pcVar3;
+  undefined8 uVar2;
+  int iVar4;
+  int iVar5;
+  
+  pcVar3 = (char *)FUN_82a8cfd0();
+  if (*pcVar3 == '\0') {
+    MyAssertHandler(0xffffffff82077418,0x150,0,0xffffffff82000bdc,0xffffffff8207746c);
+  }
+  uVar2 = Scr_GetCanonicalStringAtIndex(param_2);
+  iVar5 = 0;
+  pcVar1 = pcVar3;
+  if (0 < *(int *)(pcVar3 + 4)) {
+    do {
+      iVar4 = I_stricmp(uVar2,*(undefined4 *)(pcVar1 + 8));
+      if (iVar4 == 0) {
+        *param_4 = *(undefined4 *)(pcVar3 + iVar5 * 8 + 0xc);
+        return 1;
+      }
+      iVar5 = iVar5 + 1;
+      pcVar1 = pcVar1 + 8;
+    } while (iVar5 < *(int *)(pcVar3 + 4));
+  }
+  *param_4 = param_3;
+  return 0;
 }
 
 

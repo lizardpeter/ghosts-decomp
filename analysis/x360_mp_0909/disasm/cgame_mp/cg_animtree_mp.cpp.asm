@@ -7,18 +7,180 @@
 ; 0824789B8  CG_SetDObjInfo  (cgame_mp/cg_animtree_mp.cpp:36)
   0824789B8  7D8802A6             mfspr r12,LR
   0824789BC  48805B6D             bl 0x82c7e528
+  0824789C0  9421FF80             stwu r1,-0x80(r1)
+  0824789C4  7C7E1B78             or r30,r3,r3
+  0824789C8  7C9F2378             or r31,r4,r4
+  0824789CC  7CBD2B78             or r29,r5,r5
+  0824789D0  7CDC3378             or r28,r6,r6
+  0824789D4  2F040000             cmpwi cr6,r4,0x0
+  0824789D8  4198000C             blt cr6,0x824789e4
+  0824789DC  2F040800             cmpwi cr6,r4,0x800
+  0824789E0  41980028             blt cr6,0x82478a08
+LAB_824789e4:
+  0824789E4  3D608204             lis r11,-0x7dfc
+  0824789E8  3D408200             lis r10,-0x7e00
+  0824789EC  3D208204             lis r9,-0x7dfc
+  0824789F0  38EB6418             addi r7,r11,0x6418
+  0824789F4  38CA0C0C             addi r6,r10,0xc0c
+  0824789F8  386963C0             addi r3,r9,0x63c0
+  0824789FC  38A00000             li r5,0x0
+  082478A00  38800027             li r4,0x27
+  082478A04  4847515D             bl 0x828edb60
+LAB_82478a08:
+  082478A08  7FC3F378             or r3,r30,r30
+  082478A0C  4BEA7DC5             bl 0x823207d0
+  082478A10  3D7F0002             addis r11,r31,0x2
+  082478A14  3D5F0002             addis r10,r31,0x2
+  082478A18  396BC799             subi r11,r11,0x3867
+  082478A1C  394ACF99             subi r10,r10,0x3067
+  082478A20  5569103A             rlwinm r9,r11,0x2,0x0,0x1d
+  082478A24  5548103A             rlwinm r8,r10,0x2,0x0,0x1d
+  082478A28  7FA9192E             stwx r29,r9,r3
+  082478A2C  7F88192E             stwx r28,r8,r3
+  082478A30  38210080             addi r1,r1,0x80
+  082478A34  48805B44             b 0x82c7e578
 
 ; 082478A38  CG_CheckDObjInfoMatches  (cgame_mp/cg_animtree_mp.cpp:56)
   082478A38  7D8802A6             mfspr r12,LR
   082478A3C  48805AED             bl 0x82c7e528
+  082478A40  9421FF80             stwu r1,-0x80(r1)
+  082478A44  7C7E1B78             or r30,r3,r3
+  082478A48  7C9F2378             or r31,r4,r4
+  082478A4C  7CBD2B78             or r29,r5,r5
+  082478A50  7CDC3378             or r28,r6,r6
+  082478A54  2F040000             cmpwi cr6,r4,0x0
+  082478A58  4198000C             blt cr6,0x82478a64
+  082478A5C  2F040800             cmpwi cr6,r4,0x800
+  082478A60  41980028             blt cr6,0x82478a88
+LAB_82478a64:
+  082478A64  3D608204             lis r11,-0x7dfc
+  082478A68  3D408200             lis r10,-0x7e00
+  082478A6C  3D208204             lis r9,-0x7dfc
+  082478A70  38EB6418             addi r7,r11,0x6418
+  082478A74  38CA0C0C             addi r6,r10,0xc0c
+  082478A78  386963C0             addi r3,r9,0x63c0
+  082478A7C  38A00000             li r5,0x0
+  082478A80  3880003B             li r4,0x3b
+  082478A84  484750DD             bl 0x828edb60
+LAB_82478a88:
+  082478A88  7FC3F378             or r3,r30,r30
+  082478A8C  4BEA7D45             bl 0x823207d0
+  082478A90  3D7F0002             addis r11,r31,0x2
+  082478A94  396BC799             subi r11,r11,0x3867
+  082478A98  556A103A             rlwinm r10,r11,0x2,0x0,0x1d
+  082478A9C  7D2A182E             lwzx r9,r10,r3
+  082478AA0  7F09E800             cmpw cr6,r9,r29
+  082478AA4  409A0020             bne cr6,0x82478ac4
+  082478AA8  3D7F0002             addis r11,r31,0x2
+  082478AAC  396BCF99             subi r11,r11,0x3067
+  082478AB0  556A103A             rlwinm r10,r11,0x2,0x0,0x1d
+  082478AB4  7D2A182E             lwzx r9,r10,r3
+  082478AB8  38600001             li r3,0x1
+  082478ABC  7F09E040             cmplw cr6,r9,r28
+  082478AC0  419A0008             beq cr6,0x82478ac8
+LAB_82478ac4:
+  082478AC4  38600000             li r3,0x0
+LAB_82478ac8:
+  082478AC8  38210080             addi r1,r1,0x80
+  082478ACC  48805AAC             b 0x82c7e578
 
 ; 082478AD0  CG_SetDObjWeaponID  (cgame_mp/cg_animtree_mp.cpp:77)
   082478AD0  7D8802A6             mfspr r12,LR
   082478AD4  48805A59             bl 0x82c7e52c
+  082478AD8  9421FF90             stwu r1,-0x70(r1)
+  082478ADC  7C7E1B78             or r30,r3,r3
+  082478AE0  7C9F2378             or r31,r4,r4
+  082478AE4  7CBD2B78             or r29,r5,r5
+  082478AE8  2F040000             cmpwi cr6,r4,0x0
+  082478AEC  4198000C             blt cr6,0x82478af8
+  082478AF0  2F040800             cmpwi cr6,r4,0x800
+  082478AF4  41980028             blt cr6,0x82478b1c
+LAB_82478af8:
+  082478AF8  3D608204             lis r11,-0x7dfc
+  082478AFC  3D408200             lis r10,-0x7e00
+  082478B00  3D208204             lis r9,-0x7dfc
+  082478B04  38EB6418             addi r7,r11,0x6418
+  082478B08  38CA0C0C             addi r6,r10,0xc0c
+  082478B0C  386963C0             addi r3,r9,0x63c0
+  082478B10  38A00000             li r5,0x0
+  082478B14  38800050             li r4,0x50
+  082478B18  48475049             bl 0x828edb60
+LAB_82478b1c:
+  082478B1C  7FC3F378             or r3,r30,r30
+  082478B20  4BEA7CB1             bl 0x823207d0
+  082478B24  3D7F0002             addis r11,r31,0x2
+  082478B28  396BD799             subi r11,r11,0x2867
+  082478B2C  556A103A             rlwinm r10,r11,0x2,0x0,0x1d
+  082478B30  7FA3512E             stwx r29,r3,r10
+  082478B34  38210070             addi r1,r1,0x70
+  082478B38  48805A44             b 0x82c7e57c
+
+; 082478B40  CG_CheckDObjWeaponID  (cgame_mp/cg_animtree_mp.cpp:95)
+  082478B40  7D8802A6             mfspr r12,LR
+  082478B44  488059E9             bl 0x82c7e52c
+  082478B48  9421FF90             stwu r1,-0x70(r1)
+  082478B4C  7C7E1B78             or r30,r3,r3
+  082478B50  7C9F2378             or r31,r4,r4
+  082478B54  7CBD2B78             or r29,r5,r5
+  082478B58  2F040000             cmpwi cr6,r4,0x0
+  082478B5C  4198000C             blt cr6,0x82478b68
+  082478B60  2F040800             cmpwi cr6,r4,0x800
+  082478B64  41980028             blt cr6,0x82478b8c
+LAB_82478b68:
+  082478B68  3D608204             lis r11,-0x7dfc
+  082478B6C  3D408200             lis r10,-0x7e00
+  082478B70  3D208204             lis r9,-0x7dfc
+  082478B74  38EB6418             addi r7,r11,0x6418
+  082478B78  38CA0C0C             addi r6,r10,0xc0c
+  082478B7C  386963C0             addi r3,r9,0x63c0
+  082478B80  38A00000             li r5,0x0
+  082478B84  38800062             li r4,0x62
+  082478B88  48474FD9             bl 0x828edb60
+LAB_82478b8c:
+  082478B8C  7FC3F378             or r3,r30,r30
+  082478B90  4BEA7C41             bl 0x823207d0
+  082478B94  3D7F0002             addis r11,r31,0x2
+  082478B98  396BD799             subi r11,r11,0x2867
+  082478B9C  556A103A             rlwinm r10,r11,0x2,0x0,0x1d
+  082478BA0  7D2A182E             lwzx r9,r10,r3
+  082478BA4  7D09E850             subf r8,r9,r29
+  082478BA8  7D070034             cntlzw r7,r8
+  082478BAC  54E3DFFE             rlwinm r3,r7,0x1b,0x1f,0x1f
+  082478BB0  38210070             addi r1,r1,0x70
+  082478BB4  488059C8             b 0x82c7e57c
 
 ; 082479090  CG_SafeDObjFree  (cgame_mp/cg_animtree_mp.cpp:118)
   082479090  7D8802A6             mfspr r12,LR
   082479094  48805499             bl 0x82c7e52c
+  082479098  9421FF90             stwu r1,-0x70(r1)
+  08247909C  7C7F1B78             or r31,r3,r3
+  0824790A0  7C9D2378             or r29,r4,r4
+  0824790A4  4BEA77D5             bl 0x82320878
+  0824790A8  816300C8             lwz r11,0xc8(r3)
+  0824790AC  7C7E1B78             or r30,r3,r3
+  0824790B0  2F0B0006             cmpwi cr6,r11,0x6
+  0824790B4  409A0010             bne cr6,0x824790c4
+  0824790B8  7FE3FB78             or r3,r31,r31
+  0824790BC  809E00C4             lwz r4,0xc4(r30)
+  0824790C0  4BFFFAF9             bl 0x82478bb8
+LAB_824790c4:
+  0824790C4  7FE4FB78             or r4,r31,r31
+  0824790C8  7FA3EB78             or r3,r29,r29
+  0824790CC  482F4F15             bl 0x8276dfe0
+  0824790D0  38C00000             li r6,0x0
+  0824790D4  38A00000             li r5,0x0
+  0824790D8  7FA4EB78             or r4,r29,r29
+  0824790DC  7FE3FB78             or r3,r31,r31
+  0824790E0  4BFFF8D9             bl 0x824789b8
+  0824790E4  807E01E0             lwz r3,0x1e0(r30)
+  0824790E8  2B030000             cmplwi cr6,r3,0x0
+  0824790EC  419A0010             beq cr6,0x824790fc
+  0824790F0  482F05F1             bl 0x827696e0
+  0824790F4  39600000             li r11,0x0
+  0824790F8  917E01E0             stw r11,0x1e0(r30)
+LAB_824790fc:
+  0824790FC  38210070             addi r1,r1,0x70
+  082479100  4880547C             b 0x82c7e57c
 
 ; 082479108  CG_FreeEntityDObjInfo  (cgame_mp/cg_animtree_mp.cpp:147)
   082479108  7D8802A6             mfspr r12,LR
@@ -114,10 +276,98 @@ LAB_82479238:
 ; 082478BB8  CG_FreeScriptModelAnim  (cgame_mp/cg_animtree_mp.cpp:156)
   082478BB8  7D8802A6             mfspr r12,LR
   082478BBC  4880596D             bl 0x82c7e528
+  082478BC0  9421FF80             stwu r1,-0x80(r1)
+  082478BC4  7C9C2378             or r28,r4,r4
+  082478BC8  7C7D1B78             or r29,r3,r3
+  082478BCC  7C641B78             or r4,r3,r3
+  082478BD0  7F83E378             or r3,r28,r28
+  082478BD4  482F4E35             bl 0x8276da08
+  082478BD8  7C7F1B78             or r31,r3,r3
+  082478BDC  2B030000             cmplwi cr6,r3,0x0
+  082478BE0  419A0098             beq cr6,0x82478c78
+  082478BE4  484D1CBD             bl 0x8294a8a0
+  082478BE8  7C7E1B78             or r30,r3,r3
+  082478BEC  2B030000             cmplwi cr6,r3,0x0
+  082478BF0  419A0088             beq cr6,0x82478c78
+  082478BF4  38800000             li r4,0x0
+  082478BF8  7FE3FB78             or r3,r31,r31
+  082478BFC  484D0F65             bl 0x82949b60
+  082478C00  7F84E378             or r4,r28,r28
+  082478C04  7FA3EB78             or r3,r29,r29
+  082478C08  4BEA7C71             bl 0x82320878
+  082478C0C  816301E0             lwz r11,0x1e0(r3)
+  082478C10  7C7F1B78             or r31,r3,r3
+  082478C14  7F1E5840             cmplw cr6,r30,r11
+  082478C18  419A0060             beq cr6,0x82478c78
+  082478C1C  2B0B0000             cmplwi cr6,r11,0x0
+  082478C20  419A0028             beq cr6,0x82478c48
+  082478C24  3D608204             lis r11,-0x7dfc
+  082478C28  3D408200             lis r10,-0x7e00
+  082478C2C  3D208204             lis r9,-0x7dfc
+  082478C30  38EB6440             addi r7,r11,0x6440
+  082478C34  38CA0C0C             addi r6,r10,0xc0c
+  082478C38  386963C0             addi r3,r9,0x63c0
+  082478C3C  38A00000             li r5,0x0
+  082478C40  388000B0             li r4,0xb0
+  082478C44  48474F1D             bl 0x828edb60
+LAB_82478c48:
+  082478C48  897F0002             lbz r11,0x2(r31)
+  082478C4C  2B0B0006             cmplwi cr6,r11,0x6
+  082478C50  409A0028             bne cr6,0x82478c78
+  082478C54  7FC3F378             or r3,r30,r30
+  082478C58  484DACB9             bl 0x82953910
+  082478C5C  2F030000             cmpwi cr6,r3,0x0
+  082478C60  7FC3F378             or r3,r30,r30
+  082478C64  419A0010             beq cr6,0x82478c74
+  082478C68  484DFAD1             bl 0x82958738
+  082478C6C  38210080             addi r1,r1,0x80
+  082478C70  48805908             b 0x82c7e578
+LAB_82478c74:
+  082478C74  484DF9DD             bl 0x82958650
+LAB_82478c78:
+  082478C78  38210080             addi r1,r1,0x80
+  082478C7C  488058FC             b 0x82c7e578
 
 ; 082478C80  CG_ClearScriptModelAnims  (cgame_mp/cg_animtree_mp.cpp:189)
   082478C80  7D8802A6             mfspr r12,LR
   082478C84  488058A5             bl 0x82c7e528
+  082478C88  9421FF80             stwu r1,-0x80(r1)
+  082478C8C  7C7C1B78             or r28,r3,r3
+  082478C90  4BEA7B41             bl 0x823207d0
+  082478C94  83A32EDC             lwz r29,0x2edc(r3)
+  082478C98  2B1D0000             cmplwi cr6,r29,0x0
+  082478C9C  409A0028             bne cr6,0x82478cc4
+  082478CA0  3D608204             lis r11,-0x7dfc
+  082478CA4  3D408200             lis r10,-0x7e00
+  082478CA8  3D208204             lis r9,-0x7dfc
+  082478CAC  38EB644C             addi r7,r11,0x644c
+  082478CB0  38CA0C0C             addi r6,r10,0xc0c
+  082478CB4  386963C0             addi r3,r9,0x63c0
+  082478CB8  38A00000             li r5,0x0
+  082478CBC  388000C5             li r4,0xc5
+  082478CC0  48474EA1             bl 0x828edb60
+LAB_82478cc4:
+  082478CC4  817D376C             lwz r11,0x376c(r29)
+  082478CC8  3BC00000             li r30,0x0
+  082478CCC  2F0B0000             cmpwi cr6,r11,0x0
+  082478CD0  40990034             ble cr6,0x82478d04
+  082478CD4  3BFD3774             addi r31,r29,0x3774
+LAB_82478cd8:
+  082478CD8  817F0004             lwz r11,0x4(r31)
+  082478CDC  2F0B0006             cmpwi cr6,r11,0x6
+  082478CE0  409A0010             bne cr6,0x82478cf0
+  082478CE4  7F83E378             or r3,r28,r28
+  082478CE8  809F0000             lwz r4,0x0(r31)
+  082478CEC  4BFFFECD             bl 0x82478bb8
+LAB_82478cf0:
+  082478CF0  817D376C             lwz r11,0x376c(r29)
+  082478CF4  3BDE0001             addi r30,r30,0x1
+  082478CF8  3BFF0100             addi r31,r31,0x100
+  082478CFC  7F1E5800             cmpw cr6,r30,r11
+  082478D00  4198FFD8             blt cr6,0x82478cd8
+LAB_82478d04:
+  082478D04  38210080             addi r1,r1,0x80
+  082478D08  48805870             b 0x82c7e578
 
 ; 082CAF958  `dynamic_initializer_for_'COSINE_MELEE_ORIENT_ANGLE''  (bgame/bg_public.h:195)
   082CAF958  7D8802A6             mfspr r12,LR

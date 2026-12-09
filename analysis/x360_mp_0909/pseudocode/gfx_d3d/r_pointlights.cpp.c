@@ -79,12 +79,10 @@ uint Com_BitStreamRead(undefined8 param_1,longlong param_2)
   iVar2 = FUN_82c7e51c();
   iVar3 = (int)param_2;
   if (0x20 < iVar3) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82011528,0x70,0,0xffffffff82000c0c,0xffffffff8225948c);
   }
   iVar6 = *(int *)(iVar2 + 0xc) + iVar3;
   if (*(int *)(iVar2 + 8) < iVar6) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82011528,0x73,0,0xffffffff82000c0c,0xffffffff82259468);
   }
   uVar10 = *(uint *)(iVar2 + 0xc);
@@ -110,7 +108,6 @@ uint Com_BitStreamRead(undefined8 param_1,longlong param_2)
     } while ((int)uVar10 < iVar6);
   }
   if (iVar3 != 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82011528,0x91,0,0xffffffff82000c0c,0xffffffff82259454);
   }
   *(int *)(iVar2 + 4) = iVar7;
@@ -141,21 +138,93 @@ void R_AddAmbientLightToSH(void)
 
 // 082AA4090  R_CalculateCoefficientsPerLight  (gfx_d3d/r_pointlights.cpp:135)
 
+/* WARNING: Control flow encountered bad instruction data */
+
 void R_CalculateCoefficientsPerLight(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined1 in_vs32 [16];
+  undefined1 in_vs36 [16];
+  undefined1 in_vs37 [16];
+  undefined1 in_vs41 [16];
+  
   FUN_82c7e524();
+  altv300_21(in_vs32,in_vs41);
+  altv300_23(in_vs36,in_vs37);
+  altv300_21(in_vs32,in_vs37);
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
 }
 
 
 // 082AA8728  Com_BitStreamReadArray  (universal/com_bitops.h:155)
 
-void Com_BitStreamReadArray(void)
+void Com_BitStreamReadArray(undefined8 param_1,longlong param_2,longlong param_3,longlong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e500();
+  ulonglong uVar1;
+  int iVar2;
+  int iVar3;
+  longlong lVar4;
+  longlong lVar5;
+  longlong lVar7;
+  int iVar8;
+  int iVar9;
+  uint uVar10;
+  ulonglong uVar11;
+  uint uVar12;
+  int iVar6;
+  
+  iVar2 = FUN_82c7e500();
+  iVar3 = (int)param_2;
+  if (0x20 < iVar3) {
+    MyAssertHandler(0xffffffff82011528,0x9c,0,0xffffffff82000c0c,0xffffffff8225948c);
+  }
+  if (0 < (int)param_3) {
+    param_4 = param_4 + -4;
+    do {
+      if (0x20 < iVar3) {
+        MyAssertHandler(0xffffffff82011528,0x70,0,0xffffffff82000c0c,0xffffffff8225948c);
+      }
+      iVar8 = *(int *)(iVar2 + 0xc) + iVar3;
+      if (*(int *)(iVar2 + 8) < iVar8) {
+        MyAssertHandler(0xffffffff82011528,0x73,0,0xffffffff82000c0c,0xffffffff82259468);
+      }
+      uVar12 = *(uint *)(iVar2 + 0xc);
+      uVar11 = (ulonglong)uVar12;
+      iVar9 = *(int *)(iVar2 + 4);
+      lVar4 = 0;
+      uVar10 = 0;
+      iVar6 = iVar3;
+      if ((int)uVar12 < iVar8) {
+        lVar5 = param_2;
+        do {
+          uVar1 = uVar11 & 7;
+          lVar7 = 8 - uVar1;
+          if ((int)lVar5 < (int)lVar7) {
+            lVar7 = lVar5;
+          }
+          uVar11 = lVar7 + uVar11;
+          lVar5 = lVar5 - lVar7;
+          iVar6 = (int)lVar5;
+          uVar10 = ((uint)(*(byte *)(*(int *)(iVar2 + 0x10) + iVar9) >> (int)uVar1) &
+                   (1 << ((uint)lVar7 & 0x3f)) - 1U) << ((uint)lVar4 & 0x3f) | uVar10;
+          lVar4 = lVar7 + lVar4;
+          uVar12 = (uint)uVar11;
+          iVar9 = (int)uVar12 >> 3;
+        } while ((int)uVar12 < iVar8);
+      }
+      if (iVar6 != 0) {
+        MyAssertHandler(0xffffffff82011528,0x91,0,0xffffffff82000c0c,0xffffffff82259454);
+      }
+      *(int *)(iVar2 + 4) = iVar9;
+      param_3 = param_3 + -1;
+      *(uint *)(iVar2 + 0xc) = uVar12;
+      param_4 = param_4 + 4;
+      *(uint *)param_4 = uVar10;
+    } while (param_3 != 0);
+  }
+  return;
 }
 
 
@@ -166,20 +235,19 @@ undefined8 SphericalHarmonicsEncodingBitsCount(char *param_1,char param_2)
 {
   undefined8 uVar1;
   
-  if ((-9 < param_2) && (param_2 < '\x18')) {
-    if (*param_1 < param_2) {
-      uVar1 = 0xc;
-      if (param_1[1] < param_2) {
-        uVar1 = 0x10;
-      }
-    }
-    else {
-      uVar1 = 8;
-    }
-    return uVar1;
+  if ((param_2 < -8) || ('\x17' < param_2)) {
+    MyAssertHandler(0xffffffff82259030,0xc5,0,0xffffffff82000c0c,0xffffffff82259088);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff82259030,0xc5,0,0xffffffff82000c0c,0xffffffff82259088);
+  if (*param_1 < param_2) {
+    uVar1 = 0xc;
+    if (param_1[1] < param_2) {
+      uVar1 = 0x10;
+    }
+  }
+  else {
+    uVar1 = 8;
+  }
+  return uVar1;
 }
 
 
@@ -202,64 +270,60 @@ void EncodeSphericalHarmonicsCoeff8Bits
   
   FUN_82c7e514();
   uVar2 = FUN_82c7e988();
+  dVar8 = 0.0;
+  dVar7 = extraout_f1;
   if (extraout_f1 <= 0.0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82259030,0xdb,0,0xffffffff82000c0c,0xffffffff82259164);
   }
   iVar4 = (int)((uVar2 & 0xffffffff) << 2);
   dVar5 = (double)*(float *)(iVar4 + (int)param_2);
-  if ((0.0 <= dVar5) && (dVar5 < extraout_f1)) {
-    dVar8 = 256.0;
-    dVar5 = 0.5;
-    uVar1 = (uint)((float)(256.0 / extraout_f1) * *(float *)(iVar4 + (int)param_2) + 0.5);
-    uVar3 = (ulonglong)uVar1;
+  if ((dVar5 < dVar8) || (dVar7 <= dVar5)) {
+    MyAssertHandler(0xffffffff82259030,0xe2,0,0xffffffff82000c0c,0xffffffff82259128);
+  }
+  dVar5 = 256.0;
+  dVar8 = 0.5;
+  uVar1 = (uint)((float)(256.0 / dVar7) * *(float *)(iVar4 + (int)param_2) + 0.5);
+  uVar3 = (ulonglong)uVar1;
+  if ((int)uVar1 < 0x100) {
+    if (0xff < (int)uVar1) {
+      MyAssertHandler(0xffffffff82259030,0xe6,0,0xffffffff82000c0c,0xffffffff8225952c);
+    }
+  }
+  else {
+    uVar3 = 0xff;
+  }
+  if ((longlong)(int)uVar3 != (uVar3 & 0xff)) {
+    truncate_cast_assert(uVar3);
+  }
+  dVar9 = -dVar7;
+  *param_4 = (char)uVar3;
+  iVar4 = 1;
+  param_2 = (uVar2 + 4 & 0x3fffffff) * 4 + param_2;
+  dVar5 = (double)(float)(dVar5 / (double)(float)(dVar7 * 2.0));
+  do {
+    dVar6 = (double)*(float *)param_2;
+    if ((dVar6 <= dVar9) || (dVar7 <= dVar6)) {
+      MyAssertHandler(0xffffffff82259030,0xf0,0,0xffffffff82000c0c,0xffffffff822594e8);
+    }
+    uVar1 = (uint)((double)(float)((double)*(float *)param_2 - dVar9) * dVar5 + dVar8);
+    uVar2 = (ulonglong)uVar1;
     if ((int)uVar1 < 0x100) {
       if (0xff < (int)uVar1) {
-                    /* WARNING: Subroutine does not return */
-        MyAssertHandler(0xffffffff82259030,0xe6,0,0xffffffff82000c0c,0xffffffff8225952c);
+        MyAssertHandler(0xffffffff82259030,0xf3,0,0xffffffff82000c0c,0xffffffff8225952c);
       }
     }
     else {
-      uVar3 = 0xff;
+      uVar2 = 0xff;
     }
-    dVar7 = extraout_f1;
-    if ((longlong)(int)uVar3 != (uVar3 & 0xff)) {
-      truncate_cast_assert(uVar3);
+    if ((longlong)(int)uVar2 != (uVar2 & 0xff)) {
+      truncate_cast_assert(uVar2);
     }
-    dVar9 = -dVar7;
-    *param_4 = (char)uVar3;
-    iVar4 = 1;
-    param_2 = (uVar2 + 4 & 0x3fffffff) * 4 + param_2;
-    dVar8 = (double)(float)(dVar8 / (double)(float)(dVar7 * 2.0));
-    do {
-      dVar6 = (double)*(float *)param_2;
-      if ((dVar6 <= dVar9) || (dVar7 <= dVar6)) {
-                    /* WARNING: Subroutine does not return */
-        MyAssertHandler(0xffffffff82259030,0xf0,0,0xffffffff82000c0c,0xffffffff822594e8);
-      }
-      uVar1 = (uint)((double)(float)((double)*(float *)param_2 - dVar9) * dVar8 + dVar5);
-      uVar2 = (ulonglong)uVar1;
-      if ((int)uVar1 < 0x100) {
-        if (0xff < (int)uVar1) {
-                    /* WARNING: Subroutine does not return */
-          MyAssertHandler(0xffffffff82259030,0xf3,0,0xffffffff82000c0c,0xffffffff8225952c);
-        }
-      }
-      else {
-        uVar2 = 0xff;
-      }
-      if ((longlong)(int)uVar2 != (uVar2 & 0xff)) {
-        truncate_cast_assert(uVar2);
-      }
-      param_4[iVar4] = (char)uVar2;
-      iVar4 = iVar4 + 1;
-      param_2 = param_2 + 0x10;
-    } while (iVar4 < 9);
-    FUN_82c7e9d4(9);
-    return;
-  }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff82259030,0xe2,0,0xffffffff82000c0c,0xffffffff82259128);
+    param_4[iVar4] = (char)uVar2;
+    iVar4 = iVar4 + 1;
+    param_2 = param_2 + 0x10;
+  } while (iVar4 < 9);
+  FUN_82c7e9d4(9);
+  return;
 }
 
 
@@ -276,33 +340,35 @@ void DecodeSphericalHarmonicsCoeff8Bits
   int iVar2;
   double dVar3;
   double extraout_f1;
-  undefined1 auVar4 [16];
-  undefined1 auVar5 [16];
+  double dVar4;
+  double dVar5;
+  undefined1 auVar6 [16];
+  undefined1 auVar7 [16];
   undefined1 in_vs40 [16];
   undefined1 in_vs42 [16];
   undefined1 in_vs43 [16];
   
   iVar2 = FUN_82c7e50c();
+  dVar4 = 0.0;
+  dVar5 = extraout_f1;
   if (extraout_f1 <= 0.0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82259030,0x101,0,0xffffffff82000c0c,0xffffffff82259164);
   }
-  fVar1 = (float)(extraout_f1 * 0.00390625) * (float)*(byte *)param_2;
+  fVar1 = (float)(dVar5 * 0.00390625) * (float)*(byte *)param_2;
   dVar3 = (double)fVar1;
   *(float *)(iVar2 * 4 + param_4) = fVar1;
-  if ((0.0 <= dVar3) && (dVar3 < extraout_f1)) {
-    auVar4 = ZEXT416(0);
-    auVar4 = auVar4 | auVar4 << 0x20 | auVar4 << 0x40 | auVar4 << 0x60;
-    altv300_21(auVar4,in_vs40);
-    altv207_13(auVar4,in_vs43);
-    altv207_13(in_vs43,in_vs42);
-    auVar5 = loadVectorForShiftLeft(in_r0,param_2 + 1);
-    altv300_21(auVar4,auVar5);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if ((dVar3 < dVar4) || (dVar5 <= dVar3)) {
+    MyAssertHandler(0xffffffff82259030,0x109,0,0xffffffff82000c0c,0xffffffff82259128);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff82259030,0x109,0,0xffffffff82000c0c,0xffffffff82259128);
+  auVar6 = ZEXT416(0);
+  auVar6 = auVar6 | auVar6 << 0x20 | auVar6 << 0x40 | auVar6 << 0x60;
+  altv300_21(auVar6,in_vs40);
+  altv207_13(auVar6,in_vs43);
+  altv207_13(in_vs43,in_vs42);
+  auVar7 = loadVectorForShiftLeft(in_r0,param_2 + 1);
+  altv300_21(auVar6,auVar7);
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
 }
 
 
@@ -324,33 +390,30 @@ void EncodeSpheriaclHarmonicsCoeff12Bits
   double extraout_f1;
   double dVar9;
   double dVar10;
+  double dVar11;
   
   FUN_82c7e514();
   uVar3 = FUN_82c7e988();
+  dVar11 = extraout_f1;
   if ((param_4 & 1) != 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82259030,0x133,0,0xffffffff82000c0c,0xffffffff82259174);
   }
-  if (extraout_f1 <= 0.0) {
-                    /* WARNING: Subroutine does not return */
+  if (dVar11 <= 0.0) {
     MyAssertHandler(0xffffffff82259030,0x134,0,0xffffffff82000c0c,0xffffffff82259164);
   }
   _Dst = (undefined2 *)param_4;
-  dVar10 = extraout_f1;
   memset(_Dst,0,0xe);
-  dVar9 = -dVar10;
+  dVar10 = -dVar11;
   iVar6 = (int)((uVar3 & 0xffffffff) << 2);
   dVar7 = (double)*(float *)(iVar6 + (int)param_2);
-  if ((dVar7 <= dVar9) || (dVar10 <= dVar7)) {
-                    /* WARNING: Subroutine does not return */
+  if ((dVar7 <= dVar10) || (dVar11 <= dVar7)) {
     MyAssertHandler(0xffffffff82259030,0x13d,0,0xffffffff82000c0c,0xffffffff82259548);
   }
   dVar7 = 0.5;
-  uVar5 = (uint)((float)(65536.0 / dVar10) * *(float *)(iVar6 + (int)param_2) + 0.5);
+  uVar5 = (uint)((float)(65536.0 / dVar11) * *(float *)(iVar6 + (int)param_2) + 0.5);
   uVar4 = (ulonglong)uVar5;
   if ((int)uVar5 < 0x10000) {
     if (0xffff < (int)uVar5) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82259030,0x143,0,0xffffffff82000c0c,0xffffffff8225952c);
     }
   }
@@ -363,14 +426,13 @@ void EncodeSpheriaclHarmonicsCoeff12Bits
   *_Dst = (short)uVar4;
   uVar5 = 1;
   param_2 = (uVar3 + 4 & 0x3fffffff) * 4 + param_2;
+  dVar9 = (double)(4096.0 / (float)(dVar11 * 2.0));
   do {
     dVar8 = (double)*(float *)param_2;
-    if ((dVar8 <= dVar9) || (dVar10 <= dVar8)) {
-                    /* WARNING: Subroutine does not return */
+    if ((dVar8 <= dVar10) || (dVar11 <= dVar8)) {
       MyAssertHandler(0xffffffff82259030,0x151,0,0xffffffff82000c0c,0xffffffff822594e8);
     }
-    iVar6 = (int)((double)(float)((double)*(float *)param_2 - dVar9) *
-                  (double)(4096.0 / (float)(dVar10 * 2.0)) + dVar7);
+    iVar6 = (int)((double)(float)((double)*(float *)param_2 - dVar10) * dVar9 + dVar7);
     if (0xfff < iVar6) {
       iVar6 = 0xfff;
     }
@@ -405,46 +467,48 @@ DecodeSpheriaclHarmonicsCoeff12Bits
   uint uVar5;
   uint uVar6;
   double dVar7;
+  double dVar8;
   double extraout_f1;
+  double dVar9;
+  double dVar10;
   
   uVar3 = FUN_82c7e51c();
+  dVar10 = extraout_f1;
   if ((param_2 & 1) != 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82259030,0x16b,0,0xffffffff82000c0c,0xffffffff82259174);
   }
-  if (extraout_f1 <= 0.0) {
-                    /* WARNING: Subroutine does not return */
+  dVar9 = 0.0;
+  if (dVar10 <= 0.0) {
     MyAssertHandler(0xffffffff82259030,0x16c,0,0xffffffff82000c0c,0xffffffff82259164);
   }
   puVar4 = (ushort *)param_2;
-  fVar1 = (float)(extraout_f1 * 1.52587890625e-05) * (float)*puVar4;
+  fVar1 = (float)(dVar10 * 1.52587890625e-05) * (float)*puVar4;
   dVar7 = (double)fVar1;
   *(float *)((int)((uVar3 & 0xffffffff) << 2) + (int)param_4) = fVar1;
-  if ((0.0 <= dVar7) && (dVar7 < extraout_f1)) {
-    param_4 = (uVar3 + 4 & 0x3fffffff) * 4 + param_4;
-    uVar6 = 1;
-    while( true ) {
-      bVar2 = *(byte *)((int)puVar4 + ((int)uVar6 >> 1) + 9);
-      uVar5 = (uint)(bVar2 >> 4);
-      if ((uVar6 & 1) == 0) {
-        uVar5 = bVar2 & 0xf;
-      }
-      fVar1 = (float)((double)(longlong)(int)(uVar5 | (uint)*(byte *)((int)puVar4 + uVar6 + 1) << 4)
-                      * (double)(float)(extraout_f1 * 0.00048828125) + -extraout_f1);
-      dVar7 = (double)fVar1;
-      *(float *)param_4 = fVar1;
-      if ((dVar7 < -extraout_f1) || (extraout_f1 <= dVar7)) break;
-      uVar6 = uVar6 + 1;
-      param_4 = param_4 + 0x10;
-      if (8 < (int)uVar6) {
-        return 0xe;
-      }
-    }
-                    /* WARNING: Subroutine does not return */
-    MyAssertHandler(0xffffffff82259030,399,0,0xffffffff82000c0c,0xffffffff822590e0);
+  if ((dVar7 < dVar9) || (dVar10 <= dVar7)) {
+    MyAssertHandler(0xffffffff82259030,0x175,0,0xffffffff82000c0c,0xffffffff82259128);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff82259030,0x175,0,0xffffffff82000c0c,0xffffffff82259128);
+  dVar7 = -dVar10;
+  param_4 = (uVar3 + 4 & 0x3fffffff) * 4 + param_4;
+  uVar6 = 1;
+  dVar9 = (double)(float)(dVar10 * 0.00048828125);
+  do {
+    bVar2 = *(byte *)((int)puVar4 + ((int)uVar6 >> 1) + 9);
+    uVar5 = (uint)(bVar2 >> 4);
+    if ((uVar6 & 1) == 0) {
+      uVar5 = bVar2 & 0xf;
+    }
+    fVar1 = (float)((double)(longlong)(int)(uVar5 | (uint)*(byte *)((int)puVar4 + uVar6 + 1) << 4) *
+                    dVar9 + dVar7);
+    dVar8 = (double)fVar1;
+    *(float *)param_4 = fVar1;
+    if ((dVar8 < dVar7) || (dVar10 <= dVar8)) {
+      MyAssertHandler(0xffffffff82259030,399,0,0xffffffff82000c0c,0xffffffff822590e0);
+    }
+    uVar6 = uVar6 + 1;
+    param_4 = param_4 + 0x10;
+  } while ((int)uVar6 < 9);
+  return 0xe;
 }
 
 
@@ -468,34 +532,31 @@ void EncodeSpheriaclHarmonicsCoeff16Bits
   
   FUN_82c7e510();
   uVar3 = FUN_82c7e988();
+  dVar8 = extraout_f1;
   if ((param_4 & 1) != 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82259030,0x19a,0,0xffffffff82000c0c,0xffffffff82259174);
   }
-  if (extraout_f1 <= 0.0) {
-                    /* WARNING: Subroutine does not return */
+  dVar9 = 0.0;
+  if (dVar8 <= 0.0) {
     MyAssertHandler(0xffffffff82259030,0x19b,0,0xffffffff82000c0c,0xffffffff82259164);
   }
   iVar2 = (int)((uVar3 & 0xffffffff) << 2);
   dVar6 = (double)*(float *)(iVar2 + (int)param_2);
-  if ((dVar6 < 0.0) || (extraout_f1 <= dVar6)) {
-                    /* WARNING: Subroutine does not return */
+  if ((dVar6 < dVar9) || (dVar8 <= dVar6)) {
     MyAssertHandler(0xffffffff82259030,0x1a4,0,0xffffffff82000c0c,0xffffffff822591ac);
   }
-  dVar9 = 65536.0;
-  dVar6 = 0.5;
-  uVar1 = (uint)((float)(65536.0 / extraout_f1) * *(float *)(iVar2 + (int)param_2) + 0.5);
+  dVar6 = 65536.0;
+  dVar9 = 0.5;
+  uVar1 = (uint)((float)(65536.0 / dVar8) * *(float *)(iVar2 + (int)param_2) + 0.5);
   uVar4 = (ulonglong)uVar1;
   if ((int)uVar1 < 0x10000) {
     if (0xffff < (int)uVar1) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82259030,0x1a8,0,0xffffffff82000c0c,0xffffffff8225952c);
     }
   }
   else {
     uVar4 = 0xffff;
   }
-  dVar8 = extraout_f1;
   if ((longlong)(int)uVar4 != (uVar4 & 0xffff)) {
     truncate_cast_assert(uVar4);
   }
@@ -503,18 +564,16 @@ void EncodeSpheriaclHarmonicsCoeff16Bits
   dVar10 = -dVar8;
   lVar5 = 8;
   param_2 = (uVar3 + 4 & 0x3fffffff) * 4 + param_2;
-  dVar9 = (double)(float)(dVar9 / (double)(float)(dVar8 * 2.0));
+  dVar6 = (double)(float)(dVar6 / (double)(float)(dVar8 * 2.0));
   do {
     dVar7 = (double)*(float *)param_2;
     if ((dVar7 < dVar10) || (dVar8 <= dVar7)) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82259030,0x1b2,0,0xffffffff82000c0c,0xffffffff822590e0);
     }
-    uVar1 = (uint)((double)(float)((double)*(float *)param_2 - dVar10) * dVar9 + dVar6);
+    uVar1 = (uint)((double)(float)((double)*(float *)param_2 - dVar10) * dVar6 + dVar9);
     uVar3 = (ulonglong)uVar1;
     if ((int)uVar1 < 0x10000) {
       if (0xffff < (int)uVar1) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff82259030,0x1b5,0,0xffffffff82000c0c,0xffffffff8225952c);
       }
     }
@@ -536,11 +595,51 @@ void EncodeSpheriaclHarmonicsCoeff16Bits
 
 // 082AA26B0  DecodeSpheriaclHarmonicsCoeff16Bits  (gfx_d3d/r_pointlights.cpp:447)
 
-void DecodeSpheriaclHarmonicsCoeff16Bits(void)
+undefined8
+DecodeSpheriaclHarmonicsCoeff16Bits
+          (undefined8 param_1,ulonglong param_2,undefined8 param_3,longlong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  float fVar1;
+  ulonglong uVar2;
+  longlong lVar3;
+  double dVar4;
+  double dVar5;
+  double extraout_f1;
+  double dVar6;
+  double dVar7;
+  
+  uVar2 = FUN_82c7e520();
+  dVar7 = extraout_f1;
+  if ((param_2 & 1) != 0) {
+    MyAssertHandler(0xffffffff82259030,0x1c0,0,0xffffffff82000c0c,0xffffffff82259174);
+  }
+  dVar6 = 0.0;
+  if (dVar7 <= 0.0) {
+    MyAssertHandler(0xffffffff82259030,0x1c1,0,0xffffffff82000c0c,0xffffffff82259164);
+  }
+  fVar1 = (float)(dVar7 * 1.52587890625e-05) * (float)*(ushort *)param_2;
+  dVar4 = (double)fVar1;
+  *(float *)((int)((uVar2 & 0xffffffff) << 2) + (int)param_4) = fVar1;
+  if ((dVar4 < dVar6) || (dVar7 <= dVar4)) {
+    MyAssertHandler(0xffffffff82259030,0x1cc,0,0xffffffff82000c0c,0xffffffff822591ac);
+  }
+  dVar4 = -dVar7;
+  param_4 = (uVar2 + 4 & 0x3fffffff) * 4 + param_4;
+  lVar3 = 8;
+  dVar6 = (double)(float)(dVar7 * 3.0517578125e-05);
+  do {
+    param_2 = param_2 + 2;
+    fVar1 = (float)((double)*(ushort *)param_2 * dVar6 + dVar4);
+    dVar5 = (double)fVar1;
+    *(float *)param_4 = fVar1;
+    if ((dVar5 < dVar4) || (dVar7 <= dVar5)) {
+      MyAssertHandler(0xffffffff82259030,0x1d7,0,0xffffffff82000c0c,0xffffffff822590e0);
+    }
+    lVar3 = lVar3 + -1;
+    param_4 = param_4 + 0x10;
+  } while (lVar3 != 0);
+  return 0x12;
 }
 
 
@@ -573,7 +672,6 @@ longlong R_EncodeLightGridIndexUsingDeltaPlusOne(longlong param_1,longlong param
   }
   else {
     if ((int)param_2 < (int)param_1) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82258f48,0x1e1,0,0xffffffff82000c0c,0xffffffff82258f9c);
     }
     lVar1 = (param_2 - param_1) + 1;
@@ -590,7 +688,6 @@ longlong R_DecodeLightGridIndexUsingDeltaPlusOne(longlong param_1,longlong param
   longlong lVar1;
   
   if ((int)param_2 < 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82258f48,0x1e8,0,0xffffffff82000c0c,0xffffffff82258fbc);
   }
   if ((int)param_2 == 0) {
@@ -617,22 +714,42 @@ void DecodeLightGridSphericalHarmonicsRange(uint param_1,int *param_2)
 
 // 082AA8578  R_DecodeLightGridIndexUsingIndexTable  (gfx_d3d/r_pointlights.h:494)
 
-void R_DecodeLightGridIndexUsingIndexTable(void)
+undefined4 R_DecodeLightGridIndexUsingIndexTable(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  
+  iVar1 = FUN_82c7e528();
+  if (((int)param_2 < 0) || ((int)(uint)*(byte *)(iVar1 + 1) <= (int)param_2)) {
+    MyAssertHandler(0xffffffff82258f48,0x1ef,0,0xffffffff82000c0c,0xffffffff82258ff0);
+  }
+  if (*(int *)(iVar1 + 0xc) != 0) {
+    MyAssertHandler(0xffffffff82258f48,0x1f0,0,0xffffffff82000c0c,0xffffffff82258fd0);
+  }
+  return *(undefined4 *)((int)((param_2 + 3U & 0xffffffff) << 2) + iVar1);
 }
 
 
 // 082AA4B48  R_EncodeLightGridSphericalHarmonics  (gfx_d3d/r_pointlights.cpp:498)
 
-void R_EncodeLightGridSphericalHarmonics(void)
+/* WARNING: Control flow encountered bad instruction data */
+
+void R_EncodeLightGridSphericalHarmonics(undefined8 param_1,undefined8 param_2,ulonglong param_3)
 
 {
+  undefined1 in_vs32 [16];
+  undefined1 in_vs41 [16];
+  undefined1 in_vs63 [16];
+  
   FUN_82c7e514();
-                    /* WARNING: Subroutine does not return */
   FUN_82c7e984();
+  if ((param_3 & 1) != 0) {
+    MyAssertHandler(0xffffffff82259030,499,0,0xffffffff82000c0c,0xffffffff82259174);
+  }
+  altv207_13(in_vs32,in_vs63);
+  altv207_13(in_vs32,in_vs41);
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
 }
 
 
@@ -642,7 +759,6 @@ longlong R_LightGridDecoderAllocateBitsForSize(int param_1)
 
 {
   if (param_1 < 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82258f48,0x1fe,0,0xffffffff82000c0c,0xffffffff8209aa34);
   }
   if (param_1 == 0) {
@@ -681,9 +797,9 @@ longlong R_DecodeLightGridSphericalHarmonics(undefined8 param_1,ulonglong param_
   
   uVar3 = FUN_82c7e518();
   local_50 = in_f31;
+  dVar9 = extraout_f1;
   if ((param_2 & 1) != 0) {
-                    /* WARNING: Subroutine does not return */
-    MyAssertHandler(0xffffffff82259030,600,0,0xffffffff82000c0c,0xffffffff82259174);
+    dVar9 = (double)MyAssertHandler(0xffffffff82259030,600,0,0xffffffff82000c0c,0xffffffff82259174);
   }
   uVar1 = *(ushort *)param_2;
   uVar8 = 2;
@@ -693,7 +809,6 @@ longlong R_DecodeLightGridSphericalHarmonics(undefined8 param_1,ulonglong param_
   puVar6 = local_60;
   local_60[2] = (uVar1 & 0x1f) - 8;
   dVar10 = 1.0;
-  dVar9 = extraout_f1;
   do {
     uVar2 = *puVar6;
     iVar5 = SphericalHarmonicsEncodingBitsCount(dVar9,uVar3,uVar2);
@@ -792,21 +907,39 @@ void R_SphericalHarmonicsToLinearColor(void)
 
 // 082AA5310  AdjustLightGridContrast  (gfx_d3d/r_pointlights.cpp:796)
 
+/* WARNING: Control flow encountered bad instruction data */
+
 void AdjustLightGridContrast(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined1 in_vs32 [16];
+  undefined1 in_vs38 [16];
+  undefined1 in_vs43 [16];
+  
   FUN_82c7e984();
+  altv207_13(in_vs32,in_vs38);
+  altv207_13(in_vs32,in_vs43);
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
 }
 
 
 // 082AA5598  R_SphericalHarmonicsToColorsHDR  (gfx_d3d/r_pointlights.cpp:846)
 
+/* WARNING: Control flow encountered bad instruction data */
+
 void R_SphericalHarmonicsToColorsHDR(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined1 in_vs32 [16];
+  undefined1 in_vs38 [16];
+  undefined1 in_vs42 [16];
+  
   FUN_82c7e520();
+  altv207_13(in_vs32,in_vs38);
+  altv207_13(in_vs32,in_vs42);
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
 }
 
 
@@ -949,12 +1082,13 @@ void R_AddHeroOnlyLightsToGridColors
   
   iVar11 = FUN_82c7e518();
   if ((param_4 & 0xffffffff) == 0) {
+LAB_82aa6424:
     if ((param_3 & 0xffffffff) == 0) goto LAB_82aa642c;
   }
   else {
     if ((param_3 & 0xffffffff) != 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82259030,0x464,0,0xffffffff82000c0c,0xffffffff82259668);
+      goto LAB_82aa6424;
     }
 LAB_82aa642c:
     param_3 = param_4;
@@ -1095,21 +1229,107 @@ LAB_82aa686c:
 
 // 082AA6880  R_AddHeroOnlyLightsToGridSH  (gfx_d3d/r_pointlights.cpp:1223)
 
-void R_AddHeroOnlyLightsToGridSH(void)
+/* WARNING: Control flow encountered bad instruction data */
+
+void R_AddHeroOnlyLightsToGridSH
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  undefined8 uVar1;
+  int iVar2;
+  uint uVar3;
+  longlong lVar4;
+  undefined1 in_vs32 [16];
+  undefined1 in_vs42 [16];
+  undefined1 in_vs43 [16];
+  undefined1 in_vs59 [16];
+  undefined1 auStack_50 [16];
+  undefined1 auStack_40 [64];
+  
+  uVar1 = FUN_82c7e524();
+  if ((*(char *)(DAT_84a7d668 + 0x10) == '\0') && ((param_4 & 0xffffffff) == 0)) {
+    return;
+  }
+  Profile_Begin(0x53);
+  if ((param_4 & 0xffffffff) == 0) {
+LAB_82aa68f4:
+    if ((param_3 & 0xffffffff) != 0) goto LAB_82aa6904;
+  }
+  else if ((param_3 & 0xffffffff) != 0) {
+    MyAssertHandler(0xffffffff82259030,0x4d8,0,0xffffffff82000c0c,0xffffffff82259668);
+    goto LAB_82aa68f4;
+  }
+  param_3 = param_4;
+LAB_82aa6904:
+  if ((param_3 & 0xffffffff) == 0) {
+    if (((*(char *)(DAT_84a7d668 + 0x10) != '\0') && ((param_2 & 0xffffffff) != 0)) &&
+       (uVar3 = 0, *(int *)(DAT_84aefcf4 + 0x49c) != 0)) {
+      lVar4 = 0;
+      do {
+        iVar2 = EvaluateHeroOnlyLightForGrid
+                          ((ulonglong)*(uint *)(DAT_84aefcf4 + 0x4a0) + lVar4,param_2,auStack_40,
+                           auStack_50);
+        if (iVar2 == 2) {
+          R_CalculateCoefficientsPerLight(uVar1,auStack_40,auStack_50);
+        }
+        uVar3 = uVar3 + 1;
+        lVar4 = lVar4 + 0x44;
+      } while (uVar3 < *(uint *)(DAT_84aefcf4 + 0x49c));
+    }
+    Profile_EndInternal(0);
+    return;
+  }
+  altv300_21(in_vs32,in_vs43);
+  altv207_13(in_vs32,in_vs59);
+  altv300_23(in_vs42,in_vs43);
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
 }
 
 
 // 082AA2858  R_ComputeLightGridCoord  (gfx_d3d/r_pointlights.cpp:1279)
 
-void R_ComputeLightGridCoord(void)
+undefined4 R_ComputeLightGridCoord(undefined8 param_1,ushort *param_2,int *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int *piVar1;
+  uint uVar2;
+  undefined4 local_70 [28];
+  
+  piVar1 = (int *)FUN_82c7e524();
+  local_70[0] = 0;
+  local_70[1] = 1;
+  local_70[5] = 3;
+  local_70[6] = 6;
+  local_70[2] = 4;
+  local_70[3] = 5;
+  local_70[4] = 2;
+  local_70[7] = 7;
+  local_70[8] = 8;
+  local_70[0xc] = 10;
+  local_70[0xd] = 0xb;
+  local_70[9] = 9;
+  local_70[10] = 0xc;
+  local_70[0xb] = 0xd;
+  local_70[0xe] = 0xe;
+  local_70[0xf] = 0xf;
+  if ((int)(uint)*param_2 < *piVar1) {
+    MyAssertHandler(0xffffffff82259030,0x510,0,0xffffffff82000c0c,0xffffffff822592a0);
+  }
+  if ((int)(uint)param_2[1] < piVar1[1]) {
+    MyAssertHandler(0xffffffff82259030,0x511,0,0xffffffff82000c0c,0xffffffff8225927c);
+  }
+  if ((int)(uint)param_2[2] < piVar1[2]) {
+    MyAssertHandler(0xffffffff82259030,0x512,0,0xffffffff82000c0c,0xffffffff82259258);
+  }
+  *param_3 = (int)((uint)*param_2 - *piVar1) >> 2;
+  param_3[1] = (int)((uint)param_2[1] - piVar1[1]) >> 2;
+  param_3[2] = (uint)param_2[2] - piVar1[2];
+  uVar2 = (param_2[1] & 3) * 4 + (*param_2 & 3);
+  if ((0xf < uVar2) || (0xf < uVar2)) {
+    MyAssertHandler(0xffffffff82259030,0x520,0,0xffffffff82000c0c,0xffffffff822591e8);
+  }
+  return local_70[uVar2];
 }
 
 
@@ -1137,7 +1357,6 @@ void R_ExecLeafIndexEncodedCommand
     do {
       puVar3 = (undefined4 *)param_2;
       if (puVar3[-2] == 0) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff82259030,0x535,0,0xffffffff82000c0c,0xffffffff822598cc);
       }
       if ((int)puVar3[-2] < 2) {
@@ -1205,15 +1424,12 @@ void R_DecodeLeafIndexRaw(undefined8 param_1,longlong param_2,longlong param_3)
     do {
       iVar4 = *(int *)param_2;
       if (iVar4 < 0) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff82258f48,0x1e8,0,0xffffffff82000c0c,0xffffffff82258fbc);
       }
       lVar6 = lVar6 + -1;
       param_2 = param_2 + 4;
       param_3 = param_3 + 4;
-      *(uint *)param_3 =
-           (int)&IMAGE_DOS_HEADER_82000000 - (int)(IMAGE_DOS_HEADER_82000000.e_magic + (iVar4 != 0))
-           & (int)uVar3 + -1 + iVar4;
+      *(uint *)param_3 = -(uint)(iVar4 != 0) & (int)uVar3 + -1 + iVar4;
     } while (lVar6 != 0);
   }
   return;
@@ -1222,11 +1438,17 @@ void R_DecodeLeafIndexRaw(undefined8 param_1,longlong param_2,longlong param_3)
 
 // 082AA2B28  R_DecodeLeafRaw  (gfx_d3d/r_pointlights.cpp:1446)
 
-void R_DecodeLeafRaw(void)
+void R_DecodeLeafRaw(undefined8 param_1,longlong param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  longlong lVar1;
+  
+  lVar1 = FUN_82c7e52c();
+  Com_Memset(param_3,0,0xa0);
+  R_DecodeLeafIndexRaw(lVar1,param_2 + 4,param_3 + 4);
+  R_DecodeLeafIndexRaw(lVar1 + 0x48,param_2 + 0x50,param_3 + 0x50);
+  *(undefined4 *)((int)param_3 + 0x9c) = *(undefined4 *)((int)param_2 + 0x9c);
+  return;
 }
 
 
@@ -1237,68 +1459,62 @@ void R_DecodeNodeRawIndex(undefined8 param_1,undefined8 param_2)
 {
   int iVar1;
   int iVar2;
-  byte *pbVar3;
+  int iVar3;
   byte *pbVar4;
-  byte bVar6;
-  undefined4 uVar5;
-  uint uVar7;
-  int iVar8;
+  byte *pbVar5;
+  byte bVar7;
+  undefined4 uVar6;
+  uint uVar8;
   int iVar9;
-  byte *pbVar10;
+  int iVar10;
+  byte *pbVar11;
   
-  pbVar4 = (byte *)FUN_82c7e4fc();
-  bVar6 = *pbVar4;
-  iVar1 = *(int *)(pbVar4 + 4);
-  pbVar3 = (byte *)param_2;
-  *(int *)(pbVar3 + 4) = iVar1;
-  iVar8 = (1 << (bVar6 & 0x3f)) + -1;
-  *pbVar3 = *pbVar4;
-  pbVar3[1] = pbVar4[1];
-  if ((ulonglong)pbVar4[1] == 0) {
-    pbVar3[2] = 0;
-    uVar5 = R_DecodeLightGridIndexUsingDeltaPlusOne
-                      (*(undefined4 *)(pbVar3 + 4),*(undefined4 *)(pbVar4 + 8));
-    *(undefined4 *)(pbVar3 + 8) = uVar5;
+  pbVar5 = (byte *)FUN_82c7e4fc();
+  bVar7 = *pbVar5;
+  iVar1 = *(int *)(pbVar5 + 4);
+  pbVar4 = (byte *)param_2;
+  *(int *)(pbVar4 + 4) = iVar1;
+  iVar9 = (1 << (bVar7 & 0x3f)) + -1;
+  *pbVar4 = *pbVar5;
+  pbVar4[1] = pbVar5[1];
+  if ((ulonglong)pbVar5[1] == 0) {
+    pbVar4[2] = 0;
+    uVar6 = R_DecodeLightGridIndexUsingDeltaPlusOne
+                      (*(undefined4 *)(pbVar4 + 4),*(undefined4 *)(pbVar5 + 8));
+    *(undefined4 *)(pbVar4 + 8) = uVar6;
   }
   else {
-    if ((longlong)((ulonglong)pbVar4[1] - 1) < 1) {
-                    /* WARNING: Subroutine does not return */
+    if ((longlong)((ulonglong)pbVar5[1] - 1) < 1) {
       MyAssertHandler(0xffffffff82259030,0x5c2,0,0xffffffff82000c0c,0xffffffff82259774);
     }
-    bVar6 = R_LightGridDecoderAllocateBitsForSize(pbVar4[1]);
-    pbVar3[2] = bVar6;
-    if (*pbVar4 <= bVar6) {
-                    /* WARNING: Subroutine does not return */
+    bVar7 = R_LightGridDecoderAllocateBitsForSize(pbVar5[1]);
+    pbVar4[2] = bVar7;
+    if (*pbVar5 <= bVar7) {
       MyAssertHandler(0xffffffff82259030,0x5c4,0,0xffffffff82000c0c,0xffffffff82259730);
     }
-    iVar9 = 0;
-    if (pbVar4[1] != 0) {
-      pbVar10 = pbVar4 + 0xc;
+    iVar10 = 0;
+    if (pbVar5[1] != 0) {
+      pbVar11 = pbVar5 + 0xc;
       do {
-        if ((*(int *)pbVar10 < 0) || (iVar8 < *(int *)pbVar10)) {
-                    /* WARNING: Subroutine does not return */
+        if ((*(int *)pbVar11 < 0) || (iVar9 < *(int *)pbVar11)) {
           MyAssertHandler(0xffffffff82259030,0x5c9,0,0xffffffff82000c0c,0xffffffff82259690);
         }
-        iVar2 = *(int *)pbVar10;
+        iVar2 = *(int *)pbVar11;
+        iVar3 = *(int *)(pbVar5 + 4);
         if (iVar2 < 0) {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff82258f48,0x1e8,0,0xffffffff82000c0c,0xffffffff82258fbc);
         }
-        uVar7 = (uint)("newTargetId not in [0, R_RENDERTARGET_COUNT - 1]\n\t%i not in [%i, %i]" +
-                      (0x30 - (int)(
-                                   "newTargetId not in [0, R_RENDERTARGET_COUNT - 1]\n\t%i not in [%i, %i]"
-                                   + (iVar2 != 0) + 0x30))) & (*(int *)(pbVar4 + 4) + iVar2) - 1U;
-        *(uint *)(pbVar3 + ((int)pbVar10 - (int)pbVar4)) = uVar7;
-        if (iVar1 + iVar8 < (int)uVar7) {
-                    /* WARNING: Subroutine does not return */
+        uVar8 = -(uint)(iVar2 != 0) & (iVar3 + iVar2) - 1U;
+        *(uint *)(pbVar4 + ((int)pbVar11 - (int)pbVar5)) = uVar8;
+        if (iVar1 + iVar9 < (int)uVar8) {
           MyAssertHandler(0xffffffff82259030,0x5cb,0,0xffffffff82000c0c,0xffffffff82259700);
         }
-        iVar9 = iVar9 + 1;
-        pbVar10 = pbVar10 + 4;
-      } while (iVar9 < (int)(uint)pbVar4[1]);
+        iVar10 = iVar10 + 1;
+        pbVar11 = pbVar11 + 4;
+      } while (iVar10 < (int)(uint)pbVar5[1]);
     }
-    uVar5 = R_DecodeLightGridIndexUsingIndexTable(param_2,*(undefined4 *)(pbVar4 + 8));
-    *(undefined4 *)(pbVar3 + 8) = uVar5;
+    uVar6 = R_DecodeLightGridIndexUsingIndexTable(param_2,*(undefined4 *)(pbVar5 + 8));
+    *(undefined4 *)(pbVar4 + 8) = uVar6;
   }
   return;
 }
@@ -1375,7 +1591,6 @@ LAB_82aa7a04:
           *puVar1 = uVar3;
           iVar4 = CountBitsEnabled();
           if (iVar4 < 2) {
-                    /* WARNING: Subroutine does not return */
             MyAssertHandler(0xffffffff82259030,0x63a,0,0xffffffff82000c0c,0xffffffff822598e0);
           }
           goto LAB_82aa7a04;
@@ -1388,7 +1603,6 @@ LAB_82aa7a04:
     lVar6 = lVar6 + 1;
     param_3 = param_3 + 0x4c;
     if (8 < (int)lVar6) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82259030,0x648,0,0xffffffff82000c0c,0xffffffff82259904);
     }
     if (iVar4 == 0) {
@@ -1425,7 +1639,6 @@ int R_LoadLightGridBlockBitStream
   iVar3 = (((int)uVar8 >> 3) + (uint)((int)uVar8 < 0 && (uVar8 & 7) != 0)) * 8;
   *(int *)(iVar2 + 0xc) = iVar3;
   if (*(int *)(iVar2 + 8) < iVar3) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82011528,0x68,0,0xffffffff82000c0c,0xffffffff82259424);
   }
   iVar3 = *(int *)(iVar2 + 0xc);
@@ -1542,13 +1755,11 @@ LAB_82aa7cf4:
   iVar6 = (((int)uVar8 >> 3) + (uint)((int)uVar8 < 0 && (uVar8 & 7) != 0)) * 8;
   *(int *)(iVar2 + 0xc) = iVar6;
   if (*(int *)(iVar2 + 8) < iVar6) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82011528,0x68,0,0xffffffff82000c0c,0xffffffff82259424);
   }
   iVar3 = *(int *)(iVar2 + 0xc) - iVar3 >> 3;
   *(int *)(iVar2 + 4) = *(int *)(iVar2 + 0xc) >> 3;
   if (param_6 != iVar3) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82259030,0x6f1,0,0xffffffff82000c0c,0xffffffff82259930);
   }
   return iVar3;
@@ -1580,7 +1791,6 @@ int R_LoadLightGridNodeBitStream
   iVar3 = (((int)uVar8 >> 3) + (uint)((int)uVar8 < 0 && (uVar8 & 7) != 0)) * 8;
   *(int *)(iVar2 + 0xc) = iVar3;
   if (*(int *)(iVar2 + 8) < iVar3) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82011528,0x68,0,0xffffffff82000c0c,0xffffffff82259424);
   }
   iVar3 = *(int *)(iVar2 + 0xc);
@@ -1600,7 +1810,6 @@ int R_LoadLightGridNodeBitStream
   }
   else {
     if (1 << ((uint)param_2 & 0x3f) <= *(int *)(pbVar9 + 0x28)) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82259030,0x70e,0,0xffffffff82000c0c,0xffffffff82259810);
     }
     uVar4 = R_LightGridDecoderAllocateBitsForSize(param_2);
@@ -1625,7 +1834,6 @@ int R_LoadLightGridNodeBitStream
     bVar6 = R_LightGridDecoderAllocateBitsForSize();
     pbVar9[0x26] = bVar6;
     if (pbVar9[0x25] < 2) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82259030,0x727,0,0xffffffff82000c0c,0xffffffff822597e4);
     }
     Com_BitStreamReadArray(param_5,*pbVar10,(ulonglong)pbVar9[0x25] - 1,param_4 + 0x34);
@@ -1644,7 +1852,6 @@ int R_LoadLightGridNodeBitStream
   }
   else {
     if (1 << ((uint)param_3 & 0x3f) <= *(int *)(pbVar9 + 0x70)) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82259030,0x733,0,0xffffffff82000c0c,0xffffffff822597a0);
     }
     uVar4 = R_LightGridDecoderAllocateBitsForSize(param_3);
@@ -1669,7 +1876,6 @@ int R_LoadLightGridNodeBitStream
     bVar6 = R_LightGridDecoderAllocateBitsForSize();
     pbVar9[0x6e] = bVar6;
     if (pbVar9[0x6d] < 2) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82259030,0x74c,0,0xffffffff82000c0c,0xffffffff822597e4);
     }
     Com_BitStreamReadArray(param_5,*pbVar10,(ulonglong)pbVar9[0x6d] - 1,param_4 + 0x7c);
@@ -1682,7 +1888,6 @@ int R_LoadLightGridNodeBitStream
   iVar1 = (((int)uVar8 >> 3) + (uint)((int)uVar8 < 0 && (uVar8 & 7) != 0)) * 8;
   *(int *)(iVar2 + 0xc) = iVar1;
   if (*(int *)(iVar2 + 8) < iVar1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82011528,0x68,0,0xffffffff82000c0c,0xffffffff82259424);
   }
   *(int *)(iVar2 + 4) = *(int *)(iVar2 + 0xc) >> 3;
@@ -1759,7 +1964,6 @@ void R_DecodeLightGridBlock
   Com_Memset(&local_510,0,0x4c8);
   iVar2 = CountBitsEnabled(param_2 & ~(ulonglong)(uint)(-1 << (param_3 & 0x3f)));
   if ((iVar2 < 0) || (7 < iVar2)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82259030,0x779,0,0xffffffff82000c0c,0xffffffff82259948);
   }
   iVar6 = 0;
@@ -1780,13 +1984,12 @@ void R_DecodeLightGridBlock
     iVar3 = local_5cc[iVar8];
   }
   local_684 = (iVar6 + iVar5 + iVar3) * 8 + local_684;
-  local_68c = local_684 >> 3;
+  iVar3 = local_684 >> 3;
+  local_68c = iVar3;
   if (local_688 < local_684) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82011528,0x5f,0,0xffffffff82000c0c,0xffffffff82259424);
   }
-  if (local_690 < local_68c) {
-                    /* WARNING: Subroutine does not return */
+  if (local_690 < iVar3) {
     MyAssertHandler(0xffffffff82011528,0x60,0,0xffffffff82000c0c,0xffffffff822593f0);
   }
   R_LoadLightGridBlockBitStream
@@ -1813,11 +2016,114 @@ ulonglong R_LightGridBlockHashFunction(uint *param_1)
 
 // 082AA2BB8  R_CheckLightGridBlockCache  (gfx_d3d/r_pointlights.cpp:1979)
 
-void R_CheckLightGridBlockCache(void)
+longlong R_CheckLightGridBlockCache
+                   (undefined8 param_1,uint *param_2,longlong param_3,undefined4 *param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e508();
+  uint uVar1;
+  uint uVar2;
+  undefined4 uVar3;
+  int iVar4;
+  longlong lVar5;
+  uint *puVar6;
+  uint *puVar7;
+  longlong lVar8;
+  longlong lVar9;
+  uint *puVar10;
+  ulonglong uVar11;
+  char in_RESERVE;
+  byte in_cr0;
+  
+  lVar5 = FUN_82c7e508();
+  uVar11 = (((ulonglong)*param_2 & 0x3ff) << 0x16 ^
+           ((ulonglong)param_2[1] & 0x1fffff) << 0xb ^ (ulonglong)param_2[2]) % 0x1fd;
+  lVar8 = 0;
+  lVar9 = (uVar11 + 3) * 4 + lVar5;
+  do {
+    puVar10 = (uint *)lVar9;
+    uVar1 = *puVar10;
+    if (uVar1 != 0) {
+      if (in_RESERVE != '\0') {
+        uVar2 = storeWordConditionalIndexed((ulonglong)uVar1,0,lVar9);
+        *puVar10 = uVar2;
+        in_cr0 = 2;
+      }
+      break;
+    }
+    if (in_RESERVE != '\0') {
+      uVar2 = storeWordConditionalIndexed(1,0,lVar9);
+      *puVar10 = uVar2;
+      in_cr0 = 2;
+    }
+  } while (!(bool)(in_cr0 >> 1 & 1));
+  puVar6 = (uint *)lVar5;
+  if (uVar1 == 0) {
+    if (*puVar10 != 1) {
+      MyAssertHandler(0xffffffff82259030,0x7cb,0,0xffffffff82000c0c,0xffffffff822592c8);
+    }
+    iVar4 = (int)uVar11;
+    puVar7 = puVar6 + iVar4 * 0x18 + 0x200;
+    if ((((*(char *)(puVar6 + iVar4 * 0x18 + 0x217) != '\0') &&
+         ((uint)*(ushort *)puVar7 == *param_2)) &&
+        ((uint)*(ushort *)((int)puVar6 + iVar4 * 0x60 + 0x802) == param_2[1])) &&
+       ((uint)*(ushort *)(puVar6 + iVar4 * 0x18 + 0x201) == param_2[2])) {
+      uVar1 = 1 << ((uint)param_3 & 0x3f);
+      lVar8 = 1;
+      *(byte *)((int)param_4 + 5) =
+           -((*(ushort *)(puVar6 + iVar4 * 0x18 + 0x202) & uVar1) != 0) & 2U |
+           1U - ((*(ushort *)((int)puVar6 + iVar4 * 0x60 + 0x806) & uVar1) == 0);
+      *param_4 = *(undefined4 *)((int)((param_3 + 3U & 0xffffffff) << 2) + (int)puVar7);
+      *(undefined1 *)(param_4 + 1) = *(undefined1 *)((int)puVar7 + (uint)param_3 + 0x4c);
+    }
+    if (*puVar10 != 1) {
+      MyAssertHandler(0xffffffff82259030,0x7e0,0,0xffffffff82000c0c,0xffffffff822592c8);
+    }
+    do {
+      if (in_RESERVE != '\0') {
+        uVar1 = storeWordConditionalIndexed(0,0,lVar9);
+        *puVar10 = uVar1;
+        in_cr0 = 2;
+      }
+    } while (!(bool)(in_cr0 >> 1 & 1));
+  }
+  if ((0x3fffffff < (int)*puVar6) || (0x3fffffff < (int)puVar6[1])) {
+    uVar1 = *puVar6;
+    do {
+      if (in_RESERVE != '\0') {
+        uVar2 = storeWordConditionalIndexed((longlong)((int)uVar1 >> 0x10),0,lVar5);
+        *puVar6 = uVar2;
+        in_cr0 = 2;
+      }
+    } while (!(bool)(in_cr0 >> 1 & 1));
+    uVar1 = puVar6[1];
+    do {
+      if (in_RESERVE != '\0') {
+        uVar3 = storeWordConditionalIndexed((longlong)((int)uVar1 >> 0x10),0,lVar5 + 4);
+        *(undefined4 *)(lVar5 + 4) = uVar3;
+        in_cr0 = 2;
+      }
+    } while (!(bool)(in_cr0 >> 1 & 1));
+  }
+  if (lVar8 == 0) {
+    do {
+      puVar10 = (uint *)(lVar5 + 4);
+      if (in_RESERVE != '\0') {
+        uVar1 = storeWordConditionalIndexed((ulonglong)*puVar10 + 1,0,lVar5 + 4);
+        *puVar10 = uVar1;
+        in_cr0 = 2;
+      }
+    } while (!(bool)(in_cr0 >> 1 & 1));
+  }
+  else {
+    do {
+      if (in_RESERVE != '\0') {
+        uVar1 = storeWordConditionalIndexed((ulonglong)*puVar6 + 1,0,lVar5);
+        *puVar6 = uVar1;
+        in_cr0 = 2;
+      }
+    } while (!(bool)(in_cr0 >> 1 & 1));
+  }
+  return lVar8;
 }
 
 
@@ -1862,7 +2168,6 @@ void R_UpdateLightGridBlockCache(undefined8 param_1,uint *param_2,longlong param
   } while (!(bool)(in_cr0 >> 1 & 1));
   if (uVar1 == 0) {
     if (*puVar8 != 2) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82259030,0x80b,0,0xffffffff82000c0c,0xffffffff82259310);
     }
     lVar6 = uVar9 * 0x60 + lVar4;
@@ -1889,7 +2194,6 @@ void R_UpdateLightGridBlockCache(undefined8 param_1,uint *param_2,longlong param
       lVar10 = lVar10 + -1;
     } while (lVar10 != 0);
     if (*puVar8 != 2) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82259030,0x825,0,0xffffffff82000c0c,0xffffffff82259310);
     }
     do {
@@ -1923,7 +2227,6 @@ void R_DecodeLightGrid(undefined8 param_1,ulonglong param_2,undefined8 param_3,u
   
   uVar5 = FUN_82c7e510();
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82259030,0x833,0,0xffffffff82000c0c,0xffffffff82259984);
   }
   if (((uint)(1 << ((uint)param_5 & 0x3f)) & param_4) == 0) {
@@ -1948,31 +2251,206 @@ void R_DecodeLightGrid(undefined8 param_1,ulonglong param_2,undefined8 param_3,u
 
 // 082AA81D8  R_GetLightGrid  (gfx_d3d/r_pointlights.cpp:2130)
 
-void R_GetLightGrid(void)
+void R_GetLightGrid(undefined8 param_1,undefined8 param_2,ulonglong param_3,char param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr();
+  byte bVar1;
+  uint uVar2;
+  uint uVar3;
+  byte *pbVar4;
+  undefined4 uVar5;
+  char cVar7;
+  int iVar6;
+  ushort *puVar8;
+  int iVar9;
+  ulonglong uVar10;
+  uint uVar11;
+  uint uVar12;
+  uint local_c0;
+  uint local_b0;
+  uint local_ac;
+  uint local_a8;
+  
+  pbVar4 = (byte *)__savegprlr();
+  Com_Memset(param_3,0,8);
+  puVar8 = (ushort *)param_2;
+  uVar10 = param_3;
+  if (((((*(int *)(pbVar4 + 0xc) <= (int)(uint)*puVar8) &&
+        ((int)(uint)*puVar8 <= *(int *)(pbVar4 + 0x18))) &&
+       (*(int *)(pbVar4 + 0x10) <= (int)(uint)puVar8[1])) &&
+      (((int)(uint)puVar8[1] <= *(int *)(pbVar4 + 0x1c) &&
+       (*(int *)(pbVar4 + 0x14) <= (int)(uint)puVar8[2])))) &&
+     ((int)(uint)puVar8[2] <= *(int *)(pbVar4 + 0x20))) {
+    iVar6 = 0;
+    uVar12 = 1 << (*pbVar4 & 0x3f);
+    uVar5 = R_ComputeLightGridCoord(pbVar4 + 0xc,param_2,&local_b0);
+    cVar7 = R_CheckLightGridBlockCache(0xffffffff84b0adc8,&local_b0);
+    if (cVar7 == '\0') {
+      bVar1 = *pbVar4;
+      iVar9 = 0;
+      local_c0 = 0xffffffff;
+      do {
+        uVar11 = -(uint)((local_a8 & uVar12) != 0) & 4 | -(uint)((local_ac & uVar12) != 0) & 2 |
+                 (uint)((local_b0 & uVar12) != 0);
+        uVar2 = *(uint *)(iVar6 * 4 + *(int *)(pbVar4 + 0x38));
+        uVar3 = uVar2 >> 0x18;
+        if ((1 << uVar11 & uVar3) == 0) break;
+        if (iVar9 < (int)(uint)bVar1) {
+          iVar6 = CountBitsEnabled(uVar3 & ~(-1 << uVar11));
+          if ((iVar6 < 0) || (7 < iVar6)) {
+            MyAssertHandler(0xffffffff82259030,0x87d,0,0xffffffff82000c0c,
+                            "childNodeOrder >= 0 && childNodeOrder < LIGHTGRIDTREE_CHILDNODE_COUNT")
+            ;
+          }
+          iVar6 = iVar6 + (uVar2 & 0xffffff);
+          if (*(int *)(pbVar4 + 4) <= iVar6) {
+            MyAssertHandler(0xffffffff82259030,0x881,0,0xffffffff82000c0c,0xffffffff8225999c);
+          }
+          uVar10 = param_3 & 0xffffffff;
+        }
+        else {
+          local_c0 = uVar2 & 0xffffff;
+          if (*(int *)(pbVar4 + 0x3c) <= (int)local_c0) {
+            MyAssertHandler(0xffffffff82259030,0x887,0,0xffffffff82000c0c,0xffffffff822599bc);
+          }
+        }
+        bVar1 = *pbVar4;
+        iVar9 = iVar9 + 1;
+        uVar12 = (int)uVar12 >> 1;
+      } while (iVar9 <= (int)(uint)bVar1);
+      if (-1 < (int)local_c0) {
+        R_DecodeLightGrid(pbVar4,&DAT_84b0adc8,local_c0,uVar3,uVar11,&local_b0,uVar5,uVar10);
+        __restgprlr(*(int *)uVar10 != 0);
+        return;
+      }
+      if (param_4 == '\0') {
+        MyAssertHandler(0xffffffff82259030,0x899,0,0xffffffff82000c0c,0xffffffff8225998c);
+      }
+    }
+  }
+  __restgprlr(*(int *)uVar10 != 0);
+  return;
 }
 
 
 // 082AA2FE0  R_LightGridDecoderMaskedSplat  (gfx_d3d/r_pointlights.cpp:2211)
 
-void R_LightGridDecoderMaskedSplat(void)
+void R_LightGridDecoderMaskedSplat(undefined8 param_1,uint param_2,undefined4 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  int iVar2;
+  undefined4 *puVar3;
+  ulonglong uVar4;
+  int iVar5;
+  longlong lVar6;
+  
+  puVar3 = (undefined4 *)FUN_82c7e52c();
+  if (0xffff < (int)param_2) {
+    MyAssertHandler(0xffffffff82259030,0x8a4,0,0xffffffff82000c0c,0xffffffff82259358);
+  }
+  if (DAT_84b18828 == '\0') {
+    uVar4 = 1;
+    lVar6 = 0x10;
+    do {
+      if (((uint)uVar4 & param_2) != 0) {
+        *puVar3 = param_3;
+      }
+      puVar3 = puVar3 + 1;
+      uVar4 = (uVar4 & 0x7fffffff) << 1 | uVar4 >> 0x1f;
+      lVar6 = lVar6 + -1;
+    } while (lVar6 != 0);
+  }
+  else {
+    iVar1 = (param_2 & 0xff) * 0x10;
+    iVar5 = 0;
+    if ((&DAT_84b174ac)[iVar1] != '\0') {
+      do {
+        iVar2 = iVar5 + iVar1;
+        iVar5 = iVar5 + 1;
+        puVar3[(byte)(&DAT_84b174ad)[iVar2]] = param_3;
+      } while (iVar5 < (int)(uint)(byte)(&DAT_84b174ac)[iVar1]);
+    }
+    iVar5 = 0;
+    iVar1 = ((int)param_2 >> 8) * 0x10;
+    if ((&DAT_84b174ac)[iVar1] != '\0') {
+      do {
+        iVar2 = iVar5 + iVar1;
+        iVar5 = iVar5 + 1;
+        puVar3[(byte)(&DAT_84b174ad)[iVar2] + 8] = param_3;
+      } while (iVar5 < (int)(uint)(byte)(&DAT_84b174ac)[iVar1]);
+    }
+  }
+  return;
 }
 
 
 // 082AA6F50  R_LightGridDecoderMaskedList  (gfx_d3d/r_pointlights.cpp:2252)
 
-void R_LightGridDecoderMaskedList(void)
+void R_LightGridDecoderMaskedList(undefined8 param_1,ulonglong param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int iVar1;
+  int iVar2;
+  undefined4 *puVar4;
+  ulonglong uVar3;
+  uint uVar5;
+  longlong lVar6;
+  int iVar7;
+  uint uVar8;
+  
+  puVar4 = (undefined4 *)FUN_82c7e524();
+  uVar5 = (uint)param_2;
+  if (0xffff < (int)uVar5) {
+    MyAssertHandler(0xffffffff82259030,0x8cd,0,0xffffffff82000c0c,0xffffffff82259358);
+  }
+  if (DAT_84b18828 == '\0') {
+    uVar3 = 1;
+    param_3 = param_3 + -4;
+    lVar6 = 0x10;
+    do {
+      if (((uint)uVar3 & uVar5) != 0) {
+        param_3 = param_3 + 4;
+        *puVar4 = *(undefined4 *)param_3;
+      }
+      puVar4 = puVar4 + 1;
+      uVar3 = (uVar3 & 0x7fffffff) << 1 | uVar3 >> 0x1f;
+      lVar6 = lVar6 + -1;
+    } while (lVar6 != 0);
+  }
+  else {
+    iVar1 = (uVar5 & 0xff) * 0x10;
+    uVar8 = 0;
+    iVar7 = 0;
+    if ((&DAT_84b174ac)[iVar1] != '\0') {
+      lVar6 = param_3 + -4;
+      do {
+        iVar2 = iVar7 + iVar1;
+        iVar7 = iVar7 + 1;
+        lVar6 = lVar6 + 4;
+        uVar8 = uVar8 + 1;
+        puVar4[(byte)(&DAT_84b174ad)[iVar2]] = *(undefined4 *)lVar6;
+      } while (iVar7 < (int)(uint)(byte)(&DAT_84b174ac)[iVar1]);
+    }
+    iVar7 = 0;
+    iVar1 = ((int)uVar5 >> 8) * 0x10;
+    if ((&DAT_84b174ac)[iVar1] != '\0') {
+      lVar6 = ((ulonglong)uVar8 & 0x3fffffff) * 4 + param_3 + -4;
+      do {
+        iVar2 = iVar7 + iVar1;
+        iVar7 = iVar7 + 1;
+        lVar6 = lVar6 + 4;
+        uVar8 = uVar8 + 1;
+        puVar4[(byte)(&DAT_84b174ad)[iVar2] + 8] = *(undefined4 *)lVar6;
+      } while (iVar7 < (int)(uint)(byte)(&DAT_84b174ac)[iVar1]);
+    }
+    uVar3 = (((param_2 >> 0x10 & 0xffff) * 0x8000400020001 >> 3 & 0x1111111111111111) +
+            ((param_2 & 0xffff) * 0x8000400020001 >> 3 & 0x1111111111111111)) % 0xfff;
+    if (uVar8 != ((uint)((longlong)uVar3 >> 4) & 0xf) + ((uint)uVar3 & 0xf) + (int)(uVar3 >> 8)) {
+      MyAssertHandler(0xffffffff82259030,0x8e9,0,0xffffffff82000c0c,0xffffffff82259854);
+    }
+  }
+  return;
 }
 
 
@@ -2283,53 +2761,263 @@ void R_LightGridDecoderInit(void)
 }
 
 
-// 082AA3958  R_SearchLightGridIndexMaskTable  (gfx_d3d/r_pointlights.cpp:2507)
+// 082AA38C8  R_GetLightGridIndexMaskTable  (gfx_d3d/r_pointlights.cpp:2499)
 
-void R_SearchLightGridIndexMaskTable(void)
+longlong R_GetLightGridIndexMaskTable(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  ulonglong uVar1;
+  
+  uVar1 = FUN_82c7e528();
+  if (DAT_84b18828 == '\0') {
+    MyAssertHandler(0xffffffff82259030,0x9c4,0,0xffffffff82000c0c,0xffffffff82259398);
+  }
+  if (((int)uVar1 < 0) || (0xf < (uVar1 & 0xffffffff))) {
+    MyAssertHandler(0xffffffff82259030,0x9c5,0,0xffffffff82000c0c,0xffffffff82259368);
+  }
+  return uVar1 * 0x1c + -0x7b4e7b58;
+}
+
+
+// 082AA3958  R_SearchLightGridIndexMaskTable  (gfx_d3d/r_pointlights.cpp:2507)
+
+int R_SearchLightGridIndexMaskTable(undefined8 param_1,uint *param_2)
+
+{
+  uint uVar1;
+  int iVar2;
+  uint *puVar3;
+  int iVar4;
+  uint uVar5;
+  
+  uVar1 = FUN_82c7e52c();
+  if (DAT_84b18828 == '\0') {
+    MyAssertHandler(0xffffffff82259030,0x9cc,0,0xffffffff82000c0c,0xffffffff82259398);
+  }
+  iVar2 = 0;
+  puVar3 = &DAT_84b184ac;
+  uVar5 = 0;
+  while ((uVar1 & ~*puVar3) != 0) {
+    uVar5 = uVar5 + 0x1c;
+    iVar2 = iVar2 + 1;
+    puVar3 = puVar3 + 7;
+    if (0x1bf < uVar5) {
+      return -1;
+    }
+  }
+  if (iVar2 == -1) {
+    return -1;
+  }
+  iVar4 = iVar2 * 0x1c;
+  uVar5 = 0;
+  *(int *)(&DAT_84b184a8 + iVar4) = *(int *)(&DAT_84b184a8 + iVar4) + 1;
+  *param_2 = 0;
+  if (*(char *)(iVar4 + -0x7b4e7b50) == '\0') {
+    return iVar2;
+  }
+  do {
+    if ((1 << (*(byte *)(iVar4 + -0x7b4e7b4f + uVar5) & 0x3f) & uVar1) != 0) {
+      *param_2 = 1 << (uVar5 & 0x3f) | *param_2;
+    }
+    uVar5 = uVar5 + 1;
+  } while ((int)uVar5 < (int)(uint)*(byte *)(iVar4 + -0x7b4e7b50));
+  return iVar2;
 }
 
 
 // 082AA7180  R_DecodeLightGridIndexMask  (gfx_d3d/r_pointlights.cpp:2547)
 
-void R_DecodeLightGridIndexMask(void)
+ulonglong R_DecodeLightGridIndexMask(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined8 uVar1;
+  int iVar2;
+  int iVar3;
+  uint uVar4;
+  ulonglong uVar5;
+  ulonglong uVar6;
+  int iVar7;
+  ulonglong uVar8;
+  
+  uVar1 = FUN_82c7e52c();
+  if (DAT_84b18828 == '\0') {
+    MyAssertHandler(0xffffffff82259030,0x9f5,0,0xffffffff82000c0c,0xffffffff82259398);
+  }
+  iVar2 = Com_BitStreamRead(uVar1,1);
+  if (iVar2 == 0) {
+    uVar6 = Com_BitStreamRead(uVar1,0x10);
+  }
+  else if (iVar2 == 1) {
+    Com_BitStreamRead(uVar1,4);
+    iVar2 = R_GetLightGridIndexMaskTable();
+    iVar3 = Com_BitStreamRead(uVar1,1);
+    uVar4 = Com_BitStreamRead(uVar1,*(undefined1 *)(iVar2 + 8));
+    uVar8 = (ulonglong)*(byte *)(iVar2 + 8);
+    uVar6 = 0;
+    iVar7 = 0;
+    uVar5 = 1;
+    if (*(byte *)(iVar2 + 8) != 0) {
+      do {
+        if (((uint)uVar5 & uVar4) != 0) {
+          uVar6 = (uint)(1 << (*(byte *)(iVar7 + iVar2 + 9) & 0x3f)) | uVar6;
+        }
+        iVar7 = iVar7 + 1;
+        uVar5 = (uVar5 & 0x7fffffff) << 1 | uVar5 >> 0x1f;
+        uVar8 = uVar8 - 1;
+      } while (uVar8 != 0);
+    }
+    if (iVar3 != 0) {
+      uVar6 = ~uVar6 & 0xffff;
+    }
+  }
+  else {
+    uVar6 = 0;
+  }
+  return uVar6;
 }
 
 
 // 082AA3A60  R_GetLightGridVoxelMaskTable  (gfx_d3d/r_pointlights.cpp:2610)
 
-void R_GetLightGridVoxelMaskTable(void)
+longlong R_GetLightGridVoxelMaskTable(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  ulonglong uVar1;
+  
+  uVar1 = FUN_82c7e528();
+  if (DAT_84b18828 == '\0') {
+    MyAssertHandler(0xffffffff82259030,0xa33,0,0xffffffff82000c0c,0xffffffff82259398);
+  }
+  if (((int)uVar1 < 0) || (0xf < (uVar1 & 0xffffffff))) {
+    MyAssertHandler(0xffffffff82259030,0xa34,0,0xffffffff82000c0c,0xffffffff822593c0);
+  }
+  return uVar1 * 0x1c + -0x7b4e7998;
 }
 
 
 // 082AA3AF0  R_SearchLightGridVoxelMaskTable  (gfx_d3d/r_pointlights.cpp:2618)
 
-void R_SearchLightGridVoxelMaskTable(void)
+int R_SearchLightGridVoxelMaskTable(undefined8 param_1,uint *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  uint uVar1;
+  int iVar2;
+  uint *puVar3;
+  int iVar4;
+  uint uVar5;
+  
+  uVar1 = FUN_82c7e52c();
+  if (DAT_84b18828 == '\0') {
+    MyAssertHandler(0xffffffff82259030,0xa3b,0,0xffffffff82000c0c,0xffffffff82259398);
+  }
+  iVar2 = 0;
+  puVar3 = &DAT_84b1866c;
+  uVar5 = 0;
+  while ((uVar1 & ~*puVar3) != 0) {
+    uVar5 = uVar5 + 0x1c;
+    iVar2 = iVar2 + 1;
+    puVar3 = puVar3 + 7;
+    if (0x1bf < uVar5) {
+      return -1;
+    }
+  }
+  if (iVar2 == -1) {
+    return -1;
+  }
+  iVar4 = iVar2 * 0x1c;
+  uVar5 = 0;
+  *(int *)(&DAT_84b18668 + iVar4) = *(int *)(&DAT_84b18668 + iVar4) + 1;
+  *param_2 = 0;
+  if ((&DAT_84b18670)[iVar4] == '\0') {
+    return iVar2;
+  }
+  do {
+    if ((1 << ((byte)(&DAT_84b18671)[uVar5 + iVar4] & 0x3f) & uVar1) != 0) {
+      *param_2 = 1 << (uVar5 & 0x3f) | *param_2;
+    }
+    uVar5 = uVar5 + 1;
+  } while ((int)uVar5 < (int)(uint)(byte)(&DAT_84b18670)[iVar4]);
+  return iVar2;
 }
 
 
 // 082AA72A0  R_DecodeLightGridVoxelMask  (gfx_d3d/r_pointlights.cpp:2658)
 
-void R_DecodeLightGridVoxelMask(void)
+ulonglong R_DecodeLightGridVoxelMask(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  bool bVar1;
+  undefined8 uVar2;
+  ulonglong uVar3;
+  ulonglong uVar4;
+  int iVar5;
+  uint uVar6;
+  ulonglong uVar7;
+  int iVar8;
+  ulonglong uVar9;
+  
+  uVar2 = FUN_82c7e52c();
+  if (DAT_84b18828 == '\0') {
+    MyAssertHandler(0xffffffff82259030,0xa64,0,0xffffffff82000c0c,0xffffffff82259398);
+  }
+  uVar3 = Com_BitStreamRead(uVar2,2);
+  uVar4 = 0;
+  if ((uVar3 & 0xffffffff) < 4) {
+    bVar1 = (int)uVar3 != 0;
+    if (uVar3 == 1 && bVar1) {
+      uVar4 = 0xffff;
+    }
+    else if ((uVar3 == 2 && bVar1) || (bVar1)) {
+      iVar5 = Com_BitStreamRead(uVar2,4);
+      iVar5 = iVar5 * 0x1c;
+      uVar6 = Com_BitStreamRead(uVar2,(&DAT_84b18670)[iVar5]);
+      uVar9 = (ulonglong)(byte)(&DAT_84b18670)[iVar5];
+      uVar4 = 0;
+      iVar8 = 0;
+      uVar7 = 1;
+      if ((&DAT_84b18670)[iVar5] != 0) {
+        do {
+          if (((uint)uVar7 & uVar6) != 0) {
+            uVar4 = (uint)(1 << ((byte)(&DAT_84b18671)[iVar8 + iVar5] & 0x3f)) | uVar4;
+          }
+          iVar8 = iVar8 + 1;
+          uVar7 = (uVar7 & 0x7fffffff) << 1 | uVar7 >> 0x1f;
+          uVar9 = uVar9 - 1;
+        } while (uVar9 != 0);
+      }
+      if ((int)uVar3 == 3) {
+        uVar4 = ~uVar4 & 0xffff;
+      }
+    }
+    else {
+      uVar4 = Com_BitStreamRead(uVar2,0x10);
+    }
+  }
+  return uVar4;
+}
+
+
+// 082AA3BF8  R_LightGridCacheFlush  (gfx_d3d/r_pointlights.cpp:2724)
+
+void R_LightGridCacheFlush(void)
+
+{
+  Com_Memset(0xffffffff84b0adc8,0,0xc6e0);
+  Com_Memset(0xffffffff84b095e0,0,0x17e8);
+  return;
+}
+
+
+// 082AA3C40  R_ResetLightGridCacheProfiler  (gfx_d3d/r_pointlights.cpp:2732)
+
+void R_ResetLightGridCacheProfiler(void)
+
+{
+  DAT_84b0adc8 = 0;
+  DAT_84b0adcc = 0;
+  DAT_84b095e0 = 0;
+  DAT_84b095e4 = 0;
+  return;
 }
 
 
@@ -2393,17 +3081,14 @@ ulonglong R_LightGridSuppressionHash(undefined8 param_1,undefined2 *param_2)
   uVar1 = uVar1 >> 3;
   uStack_4c = (uint)(longlong)dVar4;
   if (0xffff < (ulonglong)uVar1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82259030,0xae5,0,0xffffffff82000c0c,0xffffffff822598b0);
   }
   uVar2 = uVar2 >> 3;
   if (0xffff < (ulonglong)uVar2) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82259030,0xae6,0,0xffffffff82000c0c,0xffffffff82259894);
   }
   uStack_4c = uStack_4c >> 3;
   if (0xffff < (ulonglong)uStack_4c) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82259030,0xae7,0,0xffffffff82000c0c,0xffffffff82259878);
   }
   *param_2 = (short)uVar1;
@@ -2416,11 +3101,95 @@ ulonglong R_LightGridSuppressionHash(undefined8 param_1,undefined2 *param_2)
 
 // 082AA7500  R_CheckLightGridSuppressionCache  (gfx_d3d/r_pointlights.cpp:2813)
 
-void R_CheckLightGridSuppressionCache(void)
+longlong R_CheckLightGridSuppressionCache(undefined8 param_1,undefined1 *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  uint uVar1;
+  uint uVar2;
+  int iVar3;
+  undefined8 uVar4;
+  ulonglong uVar5;
+  longlong lVar6;
+  uint *puVar7;
+  longlong lVar8;
+  char in_RESERVE;
+  byte in_cr0;
+  short local_30;
+  short local_2e;
+  short local_2c;
+  
+  uVar4 = FUN_82c7e52c();
+  lVar8 = 0;
+  uVar5 = R_LightGridSuppressionHash(uVar4,&local_30);
+  lVar6 = (uVar5 & 0x3fffffff) * 4 + -0x7b4f6a14;
+  do {
+    puVar7 = (uint *)lVar6;
+    uVar1 = *puVar7;
+    if (uVar1 != 0) {
+      if (in_RESERVE != '\0') {
+        uVar2 = storeWordConditionalIndexed((ulonglong)uVar1,0,lVar6);
+        *puVar7 = uVar2;
+        in_cr0 = 2;
+      }
+      break;
+    }
+    if (in_RESERVE != '\0') {
+      uVar2 = storeWordConditionalIndexed(1,0,lVar6);
+      *puVar7 = uVar2;
+      in_cr0 = 2;
+    }
+  } while (!(bool)(in_cr0 >> 1 & 1));
+  if (uVar1 == 0) {
+    iVar3 = (int)uVar5 * 8;
+    if (((((&DAT_84b09de7)[iVar3] != '\0') && (*(short *)(&DAT_84b09de0 + iVar3) == local_30)) &&
+        (*(short *)(&DAT_84b09de2 + iVar3) == local_2e)) &&
+       (*(short *)(&DAT_84b09de4 + iVar3) == local_2c)) {
+      lVar8 = 1;
+      *param_2 = (&DAT_84b09de6)[iVar3];
+    }
+    do {
+      if (in_RESERVE != '\0') {
+        uVar1 = storeWordConditionalIndexed(0,0,lVar6);
+        *puVar7 = uVar1;
+        in_cr0 = 2;
+      }
+    } while (!(bool)(in_cr0 >> 1 & 1));
+  }
+  if ((0x3fffffff < (int)DAT_84b095e0) || (0x3fffffff < (int)DAT_84b095e4)) {
+    iVar3 = (int)DAT_84b095e0 >> 0x10;
+    do {
+      if (in_RESERVE != '\0') {
+        DAT_84b095e0 = storeWordConditionalIndexed((longlong)iVar3,0,0xffffffff84b095e0);
+        in_cr0 = 2;
+      }
+    } while (!(bool)(in_cr0 >> 1 & 1));
+    iVar3 = (int)DAT_84b095e4 >> 0x10;
+    do {
+      if (in_RESERVE != '\0') {
+        DAT_84b095e4 = storeWordConditionalIndexed((longlong)iVar3,0,0xffffffff84b095e4);
+        in_cr0 = 2;
+      }
+    } while (!(bool)(in_cr0 >> 1 & 1));
+  }
+  if (lVar8 == 0) {
+    do {
+      if (in_RESERVE != '\0') {
+        DAT_84b095e4 = storeWordConditionalIndexed((ulonglong)DAT_84b095e4 + 1,0,0xffffffff84b095e4)
+        ;
+        in_cr0 = 2;
+      }
+    } while (!(bool)(in_cr0 >> 1 & 1));
+  }
+  else {
+    do {
+      if (in_RESERVE != '\0') {
+        DAT_84b095e0 = storeWordConditionalIndexed((ulonglong)DAT_84b095e0 + 1,0,0xffffffff84b095e0)
+        ;
+        in_cr0 = 2;
+      }
+    } while (!(bool)(in_cr0 >> 1 & 1));
+  }
+  return lVar8;
 }
 
 

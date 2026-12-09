@@ -89,11 +89,114 @@ void FXI_PutSpawnCmdRead(int param_1,ulonglong param_2)
 
 // 0824EC918  FX_InitSpawnCmd  (EffectsCore/fx_spawn.cpp:70)
 
-void FX_InitSpawnCmd(void)
+void FX_InitSpawnCmd(undefined8 param_1,uint param_2,undefined2 param_3,undefined2 param_4,
+                    undefined4 param_5,undefined4 param_6,undefined4 param_7,undefined4 param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr();
+  int iVar1;
+  int iVar4;
+  int iVar5;
+  undefined8 uVar2;
+  ulonglong uVar3;
+  float *pfVar6;
+  float *pfVar7;
+  int iVar8;
+  undefined4 in_stack_00000054;
+  undefined4 in_stack_0000005c;
+  undefined4 *in_stack_00000064;
+  undefined4 in_stack_0000006c;
+  int in_stack_00000074;
+  int in_stack_0000007c;
+  short in_stack_00000086;
+  undefined4 in_stack_0000008c;
+  char in_stack_00000097;
+  char in_stack_0000009f;
+  undefined4 in_stack_000000a4;
+  ushort in_stack_000000ae;
+  int local_d0 [4];
+  undefined1 auStack_c0 [192];
+  
+  iVar4 = __savegprlr();
+  local_d0[0] = -1;
+  if (iVar4 == 0) {
+    MyAssertHandler(0xffffffff82060410,0x4d,0,0xffffffff82000bdc,0xffffffff82059cc4);
+  }
+  if (((*(uint *)(iVar4 + 0xc4) & 1) == 0) &&
+     (iVar5 = FXI_GetSpawnCmdWrite(iVar4,local_d0), iVar1 = local_d0[0], iVar5 != 0)) {
+    if (local_d0[0] == -1) {
+      MyAssertHandler(0xffffffff82060410,0x53,0,0xffffffff82000bdc,0xffffffff820603f4);
+    }
+    iVar5 = iVar1 * 0x80;
+    iVar8 = *(int *)(iVar4 + 0xb4) + iVar5;
+    pfVar6 = (float *)(iVar8 + 4);
+    *(undefined4 *)(*(int *)(iVar4 + 0xb4) + iVar5) = in_stack_00000054;
+    *(undefined4 *)(iVar8 + 0x3c) = in_stack_0000005c;
+    *(undefined2 *)(iVar8 + 0x5c) = 0;
+    *(undefined4 *)(iVar8 + 0x14) = *in_stack_00000064;
+    *(undefined4 *)(iVar8 + 0x18) = in_stack_00000064[1];
+    *(undefined4 *)(iVar8 + 0x1c) = in_stack_00000064[2];
+    AxisToQuat(in_stack_0000006c,pfVar6);
+    if ((*(char *)(DAT_83618c84 + 0x10) != '\0') && (iVar5 = Vec4IsNormalized(pfVar6), iVar5 == 0))
+    {
+      uVar2 = va(0xffffffff8205c3a8,(double)*pfVar6,(double)*(float *)(iVar8 + 8),
+                 (double)*(float *)(iVar8 + 0xc),(double)*(float *)(iVar8 + 0x10));
+      MyAssertHandler(0xffffffff82060410,0x5d,0,0xffffffff82000fd4,0xffffffff820604b8,uVar2);
+    }
+    *(undefined4 *)(iVar8 + 0x48) = 0xff;
+    *(int *)(iVar8 + 0x40) = in_stack_00000074;
+    *(int *)(iVar8 + 0x44) = in_stack_0000007c;
+    *(undefined4 *)(iVar8 + 0x50) = in_stack_0000008c;
+    *(short *)(iVar8 + 0x4c) = in_stack_00000086;
+    if (in_stack_0000009f != '\0') {
+      *(ushort *)(iVar8 + 0x5c) = *(ushort *)(iVar8 + 0x5c) | 0x100;
+    }
+    if (in_stack_00000097 != '\0') {
+      *(ushort *)(iVar8 + 0x5c) = *(ushort *)(iVar8 + 0x5c) | 0x80;
+    }
+    *(undefined4 *)(iVar8 + 0x60) = param_8;
+    *(uint *)(iVar8 + 0x58) = param_2 & 0xf0000000;
+    *(undefined2 *)(iVar8 + 100) = param_3;
+    *(ushort *)(iVar8 + 0x5c) = *(ushort *)(iVar8 + 0x5c) | in_stack_000000ae;
+    *(undefined4 *)(iVar8 + 0x54) = in_stack_000000a4;
+    *(undefined2 *)(iVar8 + 0x66) = param_4;
+    *(undefined4 *)(iVar8 + 0x68) = param_5;
+    *(undefined4 *)(iVar8 + 0x6c) = param_6;
+    *(undefined4 *)(iVar8 + 0x70) = param_7;
+    if (in_stack_00000074 != 0xfff) {
+      if (in_stack_0000007c == 0x3ff) {
+        if (0x7ff < in_stack_00000074) {
+          MyAssertHandler(0xffffffff82060410,0x89,0,0xffffffff82000bdc,0xffffffff8206049c);
+        }
+        iVar5 = CG_GetPose(*(undefined4 *)(iVar4 + 0xa8),in_stack_00000074);
+        pfVar7 = (float *)(iVar8 + 0x20);
+        AnglesToQuat(iVar5 + 0x1c,pfVar7);
+        *(undefined4 *)(iVar8 + 0x30) = *(undefined4 *)(iVar5 + 0x10);
+        *(undefined4 *)(iVar8 + 0x34) = *(undefined4 *)(iVar5 + 0x14);
+        *(undefined4 *)(iVar8 + 0x38) = *(undefined4 *)(iVar5 + 0x18);
+        FX_SpatialFrameInvert(pfVar7,auStack_c0);
+        FX_SpatialFrameMultiply(pfVar6,auStack_c0,pfVar7);
+        if ((*(char *)(DAT_83618c84 + 0x10) != '\0') &&
+           (iVar5 = Vec4IsNormalized(pfVar7), iVar5 == 0)) {
+          uVar2 = va(0xffffffff8205c3a8,(double)*pfVar7,(double)*(float *)(iVar8 + 0x24),
+                     (double)*(float *)(iVar8 + 0x28),(double)*(float *)(iVar8 + 0x2c));
+          MyAssertHandler(0xffffffff82060410,0x93,0,0xffffffff82000fd4,0xffffffff82060464,uVar2);
+        }
+      }
+      else {
+        FX_SpatialFrameSetIdentity(iVar8 + 0x20);
+      }
+    }
+    if (in_stack_00000086 != -1) {
+      uVar3 = FX_EffectFromHandle(iVar4,in_stack_00000086);
+      if ((uVar3 & 0xffffffff) == 0) {
+        MyAssertHandler(0xffffffff82060410,0xa4,0,0xffffffff82000bdc,0xffffffff820603e0);
+      }
+      FX_AddRefToEffect(iVar4,uVar3);
+    }
+    FXI_PutSpawnCmdRead(iVar4,iVar1);
+  }
+  __restgprlr();
+  return;
 }
 
 
@@ -110,21 +213,38 @@ void FXW_PlayEffectWithParent(undefined8 param_1)
 
 // 0824ECD28  FXW_ElemEmitEffect  (EffectsCore/fx_spawn.cpp:183)
 
-void FXW_ElemEmitEffect(void)
+void FXW_ElemEmitEffect(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined8 uVar1;
+  
+  uVar1 = FUN_82a8cfdc();
+  FX_InitSpawnCmd(uVar1,0xfffffffff0000000,param_2,param_3,param_4,0xffffffffffffffff,
+                  0xffffffffffffffff,1);
+  return;
 }
 
 
 // 0824EC650  FX_AddRefToEffect  (EffectsCore/fx_system.h:187)
 
-void FX_AddRefToEffect(void)
+void FX_AddRefToEffect(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  ulonglong uVar1;
+  undefined8 uVar2;
+  ulonglong uVar3;
+  
+  uVar2 = FUN_82a8cfd0();
+  uVar3 = FXW_GetEffectStatus();
+  uVar1 = uVar3 & 0x1fff;
+  if (uVar1 == 0) {
+    MyAssertHandler(0xffffffff82058b20,0xc9,0,0xffffffff820603b0,0xffffffff82060384,0);
+  }
+  if (0x1ffe < uVar1) {
+    MyAssertHandler(0xffffffff82058b20,0xca,0,0xffffffff820603b0,0xffffffff82060340,uVar1);
+  }
+  FXW_PutEffectStatus(uVar2,param_2,uVar3 + 1);
+  return;
 }
 
 
@@ -144,36 +264,30 @@ void FXW_SpawnEffect(undefined8 param_1,void *param_2)
   iVar4 = FUN_82a8cfcc();
   local_50[0] = -1;
   if (iVar4 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82060410,200,0,0xffffffff82000bdc,0xffffffff82059cc4);
   }
-  if ((*(uint *)(iVar4 + 0xc4) & 1) == 0) {
-    iVar5 = FXI_GetSpawnCmdWrite(iVar4,local_50);
-    iVar2 = local_50[0];
-    if (iVar5 != 0) {
-      if (local_50[0] == -1) {
-                    /* WARNING: Subroutine does not return */
-        MyAssertHandler(0xffffffff82060410,0xce,0,0xffffffff82000bdc,0xffffffff820603f4);
-      }
-      _Dst = (void *)(*(int *)(iVar4 + 0xb4) + local_50[0] * 0x80);
-      memcpy(_Dst,param_2,0x60);
-      sVar1 = *(short *)((int)param_2 + 0x4c);
-      *(undefined4 *)((int)_Dst + 0x68) = 0xffffffff;
-      *(undefined4 *)((int)_Dst + 0x6c) = 0xffffffff;
-      *(undefined2 *)((int)_Dst + 100) = 0xffff;
-      *(undefined4 *)((int)_Dst + 0x60) = 1;
-      *(undefined2 *)((int)_Dst + 0x66) = 0xffff;
-      *(undefined4 *)((int)_Dst + 0x70) = 0xffffffff;
-      if (sVar1 != -1) {
-        uVar3 = FX_EffectFromHandle(iVar4);
-        if ((uVar3 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
-          MyAssertHandler(0xffffffff82060410,0xe5,0,0xffffffff82000bdc,0xffffffff820603e0);
-        }
-        FX_AddRefToEffect(iVar4,uVar3);
-      }
-      FXI_PutSpawnCmdRead(iVar4,iVar2);
+  if (((*(uint *)(iVar4 + 0xc4) & 1) == 0) &&
+     (iVar5 = FXI_GetSpawnCmdWrite(iVar4,local_50), iVar2 = local_50[0], iVar5 != 0)) {
+    if (local_50[0] == -1) {
+      MyAssertHandler(0xffffffff82060410,0xce,0,0xffffffff82000bdc,0xffffffff820603f4);
     }
+    _Dst = (void *)(*(int *)(iVar4 + 0xb4) + iVar2 * 0x80);
+    memcpy(_Dst,param_2,0x60);
+    sVar1 = *(short *)((int)param_2 + 0x4c);
+    *(undefined4 *)((int)_Dst + 0x68) = 0xffffffff;
+    *(undefined4 *)((int)_Dst + 0x6c) = 0xffffffff;
+    *(undefined2 *)((int)_Dst + 100) = 0xffff;
+    *(undefined4 *)((int)_Dst + 0x60) = 1;
+    *(undefined2 *)((int)_Dst + 0x66) = 0xffff;
+    *(undefined4 *)((int)_Dst + 0x70) = 0xffffffff;
+    if (sVar1 != -1) {
+      uVar3 = FX_EffectFromHandle(iVar4);
+      if ((uVar3 & 0xffffffff) == 0) {
+        MyAssertHandler(0xffffffff82060410,0xe5,0,0xffffffff82000bdc,0xffffffff820603e0);
+      }
+      FX_AddRefToEffect(iVar4,uVar3);
+    }
+    FXI_PutSpawnCmdRead(iVar4,iVar2);
   }
   return;
 }

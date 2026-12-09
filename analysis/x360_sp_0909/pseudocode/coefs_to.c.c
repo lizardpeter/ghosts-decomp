@@ -5,7 +5,135 @@
 void si_rmlt_coefs_to_samples(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  float fVar5;
+  float fVar6;
+  float fVar7;
+  float fVar8;
+  float fVar9;
+  float fVar10;
+  float fVar11;
+  float fVar12;
+  float fVar13;
+  float fVar14;
+  float fVar15;
+  float fVar16;
+  float fVar17;
+  float fVar18;
+  undefined4 uVar19;
+  int iVar20;
+  float *pfVar21;
+  int iVar22;
+  float *pfVar23;
+  float *pfVar24;
+  int iVar25;
+  float fVar26;
+  float fVar27;
+  float fVar28;
+  float fVar29;
+  float fVar30;
+  float fVar31;
+  float fVar32;
+  float *pfVar33;
+  float *pfVar34;
+  longlong in_r6;
+  ulonglong in_r7;
+  longlong lVar35;
+  longlong in_r8;
+  float *pfVar36;
+  longlong lVar37;
+  longlong lVar38;
+  longlong lVar39;
+  float *pfVar40;
+  longlong lVar41;
+  
   FUN_82a8cfd0();
+  FUN_82a8d41c();
+  if (((in_r7 & 7) == 0) && ((int)in_r7 == 0x140)) {
+    si_dct_type_iv_vmx();
+    lVar35 = in_r8 + 0x4fc;
+    lVar41 = 0x28;
+    lVar39 = in_r6 + -8;
+    lVar38 = in_r8 + 4;
+    iVar22 = (int)in_r6 - (int)in_r8;
+    pfVar36 = (float *)&DAT_84832488;
+    pfVar34 = &DAT_848326f8;
+    pfVar33 = &DAT_84832704;
+    pfVar40 = &DAT_84832978;
+    lVar37 = in_r8 + 0x278;
+    iVar25 = (int)in_r8 + 0x7b7cddf8;
+    iVar20 = ((int)in_r6 - (int)lVar35) + 0x27c;
+    fVar10 = DAT_84832484;
+    fVar11 = DAT_84832480;
+    fVar12 = DAT_8483297c;
+    fVar15 = DAT_84832978;
+    fVar8 = DAT_848326fc;
+    fVar9 = DAT_84832700;
+    fVar13 = DAT_848326f8;
+    fVar14 = DAT_84832704;
+    do {
+      pfVar21 = (float *)lVar35;
+      fVar16 = *(float *)(iVar20 + (int)pfVar21);
+      pfVar23 = (float *)lVar37;
+      fVar17 = *(float *)(iVar22 + (int)pfVar23);
+      fVar30 = fVar16 * fVar8;
+      pfVar24 = (float *)lVar38;
+      fVar18 = *(float *)(iVar22 + (int)pfVar24);
+      fVar31 = pfVar24[-1] * fVar8;
+      fVar1 = *(float *)((int)lVar39 + 8);
+      fVar27 = fVar1 * fVar12;
+      fVar2 = *pfVar24;
+      fVar3 = pfVar23[1];
+      fVar1 = fVar1 * fVar11;
+      fVar4 = *pfVar23;
+      fVar28 = fVar18 * fVar10;
+      uVar19 = *(undefined4 *)(iVar25 + (int)pfVar36);
+      fVar5 = pfVar24[0xa0];
+      fVar6 = *pfVar21;
+      fVar32 = pfVar24[-1] * fVar9;
+      fVar7 = pfVar23[0xa0];
+      fVar8 = pfVar34[-1];
+      fVar16 = fVar16 * fVar9;
+      fVar9 = pfVar33[1];
+      fVar29 = fVar4 * fVar10;
+      fVar10 = pfVar36[1];
+      fVar26 = fVar3 * fVar11;
+      fVar11 = *pfVar36;
+      pfVar23[1] = fVar16 + fVar31;
+      fVar3 = fVar3 * fVar12;
+      fVar12 = pfVar40[-1];
+      *pfVar21 = fVar3 - fVar1;
+      pfVar23[0xa0] = fVar4 * fVar15 - fVar28;
+      *(float *)(iVar22 + (int)pfVar24) = fVar5;
+      *(float *)(iVar20 + (int)pfVar21) = fVar6;
+      lVar35 = lVar35 + -8;
+      *(float *)(iVar22 + (int)pfVar23) = fVar7;
+      pfVar24[-1] = fVar26 + fVar27;
+      *pfVar24 = fVar29 + fVar18 * fVar15;
+      *pfVar23 = fVar2 * fVar13 + fVar17 * fVar14;
+      lVar37 = lVar37 + -8;
+      *(float *)(iVar25 + (int)pfVar36) = fVar32 - fVar30;
+      pfVar36 = pfVar36 + 2;
+      pfVar24[0xa0] = fVar2 * fVar14 - fVar17 * fVar13;
+      lVar38 = lVar38 + 8;
+      pfVar34 = pfVar34 + -2;
+      fVar13 = *pfVar34;
+      pfVar33 = pfVar33 + 2;
+      fVar14 = *pfVar33;
+      pfVar40 = pfVar40 + -2;
+      fVar15 = *pfVar40;
+      lVar39 = lVar39 + 8;
+      *(undefined4 *)lVar39 = uVar19;
+      lVar41 = lVar41 + -1;
+    } while (lVar41 != 0);
+    FUN_82a8d468(0);
+  }
+  else {
+    FUN_82a8d468(4);
+  }
+  return;
 }
 

@@ -130,17 +130,95 @@ char * tmpnam(char *_Buffer)
 void init_namebuf(void)
 
 {
+  uint uVar1;
+  errno_t eVar2;
+  DWORD _Val;
+  char cVar3;
+  char *pcVar4;
+  rsize_t _SizeInBytes;
+  char *local_30;
+  
+  uVar1 = FUN_82c7e528();
+  _SizeInBytes = 0;
+  if (uVar1 == 0) {
+    _SizeInBytes = 0x10;
+    local_30 = &DAT_84db34b0;
+  }
+  else if (uVar1 == 1) {
+    _SizeInBytes = 0x14;
+    local_30 = &DAT_84db34c0;
+  }
+  else if (uVar1 < 3) {
+    _SizeInBytes = 0x14;
+    local_30 = &DAT_84db34d4;
+  }
+  eVar2 = strcpy_s(local_30,_SizeInBytes,"D:\\");
+  if (eVar2 != 0) {
                     /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+    _invoke_watson((wchar_t *)0x0,(wchar_t *)0x0,(wchar_t *)0x0,0,0);
+  }
+  pcVar4 = local_30 + 3;
+  if ((local_30[2] != '\\') && (local_30[2] != '/')) {
+    *pcVar4 = '\\';
+    pcVar4 = local_30 + 4;
+  }
+  cVar3 = 't';
+  if (uVar1 != 1) {
+    cVar3 = 's';
+  }
+  *pcVar4 = cVar3;
+  _Val = GetCurrentThreadId();
+  eVar2 = _ultoa_s(_Val,pcVar4 + 1,(size_t)(local_30 + (_SizeInBytes - (int)(pcVar4 + 1))),0x20);
+  if (eVar2 != 0) {
+                    /* WARNING: Subroutine does not return */
+    _invoke_watson((wchar_t *)0x0,(wchar_t *)0x0,(wchar_t *)0x0,0,0);
+  }
+  eVar2 = strcat_s(local_30,_SizeInBytes,".");
+  if (eVar2 == 0) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  _invoke_watson((wchar_t *)0x0,(wchar_t *)0x0,(wchar_t *)0x0,0,0);
 }
 
 
 // 082C86468  genfname  (<external>/bt/278379/core/public/xbox/xdk/df-src/crt/tmpfile.c:544)
 
-void genfname(void)
+undefined8 genfname(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
+  ulonglong uVar1;
+  longlong lVar2;
+  ulong uVar3;
+  errno_t eVar4;
+  ulonglong uVar5;
+  char acStack_30 [48];
+  char *_Str;
+  
+  uVar1 = FUN_82c7e528();
+  lVar2 = mbsrchr(uVar1,0x2e);
+  uVar5 = lVar2 + 1;
+  if (((uVar5 & 0xffffffff) < (uVar1 & 0xffffffff)) ||
+     ((param_2 & 0xffffffff) <= (uVar5 - uVar1 & 0xffffffff))) {
+    _invalid_parameter_noinfo();
+  }
+  else {
+    _Str = (char *)uVar5;
+    uVar3 = strtoul(_Str,(char **)0x0,0x20);
+    if ((ulonglong)(uVar3 + 1) < (param_3 & 0xffffffff)) {
+      eVar4 = _ultoa_s(uVar3 + 1,acStack_30,8,0x20);
+      if (eVar4 != 0) {
                     /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+        _invoke_watson((wchar_t *)0x0,(wchar_t *)0x0,(wchar_t *)0x0,0,0);
+      }
+      eVar4 = strcpy_s(_Str,((int)uVar1 - (int)_Str) + (int)param_2,acStack_30);
+      if (eVar4 == 0) {
+        return 0;
+      }
+                    /* WARNING: Subroutine does not return */
+      _invoke_watson((wchar_t *)0x0,(wchar_t *)0x0,(wchar_t *)0x0,0,0);
+    }
+  }
+  return 0xffffffffffffffff;
 }
 

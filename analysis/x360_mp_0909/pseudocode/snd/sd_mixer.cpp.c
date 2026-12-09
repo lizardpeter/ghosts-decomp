@@ -37,11 +37,68 @@ void SD_MixShutdown(void)
 
 // 08288F098  SD_MixParamAllocate  (snd/sd_mixer.cpp:41)
 
-void SD_MixParamAllocate(void)
+longlong SD_MixParamAllocate(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  Sys_ProfBeginNamedEvent(0xff00,0xffffffff821e2194);
+  uint uVar1;
+  uint uVar2;
+  undefined8 uVar3;
+  uint uVar4;
+  longlong lVar5;
+  uint *puVar6;
+  undefined8 in_MSR;
+  char in_RESERVE;
+  byte in_cr0;
+  
+  uVar3 = Sys_ProfBeginNamedEvent(0xff00,0xffffffff821e2194);
+  uVar4 = 0;
+  lVar5 = -0x7d20ed90;
+  do {
+    puVar6 = (uint *)lVar5;
+    if (*puVar6 == 0) {
+      do {
+        uVar1 = *puVar6;
+        if (uVar1 != 0) {
+          if (in_RESERVE != '\0') {
+            uVar2 = storeWordConditionalIndexed((ulonglong)uVar1,0,lVar5);
+            *puVar6 = uVar2;
+            in_cr0 = 2;
+          }
+          break;
+        }
+        if (in_RESERVE != '\0') {
+          uVar2 = storeWordConditionalIndexed(1,0,lVar5);
+          *puVar6 = uVar2;
+          in_cr0 = 2;
+        }
+      } while (!(bool)(in_cr0 >> 1 & 1));
+      if (uVar1 == 0) {
+        do {
+          if (in_RESERVE != '\0') {
+            DAT_82df5d18 = storeWordConditionalIndexed
+                                     ((ulonglong)DAT_82df5d18 + 1,0,0xffffffff82df5d18);
+            in_cr0 = 2;
+          }
+        } while (!(bool)(in_cr0 >> 1 & 1));
+        do {
+          if (in_RESERVE != '\0') {
+            DAT_82df5d1c = storeWordConditionalIndexed
+                                     ((ulonglong)DAT_82df5d1c + 1,0,0xffffffff82df5d1c);
+            in_cr0 = 2;
+          }
+        } while (!(bool)(in_cr0 >> 1 & 1));
+        Sys_ProfEndNamedEvent(uVar3,0xffffffff82df5d1c,in_MSR);
+        return lVar5 + -0x70;
+      }
+    }
+    uVar4 = uVar4 + 0x74;
+    lVar5 = lVar5 + 0x74;
+    if (0x1cf < uVar4) {
+      Sys_ProfEndNamedEvent();
+      MyAssertHandler(0xffffffff821e2120,0x3c,0,0xffffffff821e216c);
+      return 0;
+    }
+  } while( true );
 }
 
 
@@ -54,7 +111,6 @@ void SD_MixParamFree(int param_1)
   byte in_cr0;
   
   if (*(int *)(param_1 + 0x70) != 1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821e2120,0x44,0,0xffffffff82000c0c,0xffffffff821e21a8);
   }
   *(undefined4 *)(param_1 + 0x70) = 0;
@@ -70,12 +126,44 @@ void SD_MixParamFree(int param_1)
 
 // 08288F260  SD_MixSetParam  (snd/sd_mixer.cpp:75)
 
-void SD_MixSetParam(int param_1)
+void SD_MixSetParam(ulonglong param_1)
 
 {
-  if (param_1 != 0) {
-                    /* WARNING: Subroutine does not return */
+  uint uVar1;
+  uint uVar2;
+  uint uVar3;
+  char in_RESERVE;
+  byte in_cr0;
+  
+  if ((param_1 & 0xffffffff) != 0) {
     Sys_ProfBeginNamedEvent(0xff00,0xffffffff821e21d0);
+    uVar3 = DAT_82df11ac;
+    if (*(int *)((int)param_1 + 0x70) != 1) {
+      MyAssertHandler(0xffffffff821e2120,0x53,0,0xffffffff82000c0c,0xffffffff821e21a8);
+      uVar3 = DAT_82df11ac;
+    }
+LAB_8288f2dc:
+    do {
+      uVar1 = uVar3;
+      uVar2 = DAT_82df11ac;
+      if (DAT_82df11ac == uVar1) {
+        if (in_RESERVE != '\0') {
+          DAT_82df11ac = storeWordConditionalIndexed(param_1,0,0xffffffff82df11ac);
+          in_cr0 = 2;
+        }
+        uVar3 = uVar1;
+        if (!(bool)(in_cr0 >> 1 & 1)) goto LAB_8288f2dc;
+      }
+      else if (in_RESERVE != '\0') {
+        DAT_82df11ac = storeWordConditionalIndexed((ulonglong)DAT_82df11ac,0,0xffffffff82df11ac);
+        in_cr0 = 2;
+      }
+      uVar3 = DAT_82df11ac;
+    } while (uVar2 != uVar1);
+    if (uVar1 != 0) {
+      SD_MixParamFree();
+    }
+    Sys_ProfEndNamedEvent();
   }
   return;
 }
@@ -120,7 +208,6 @@ LAB_8288f384:
   }
   DAT_82df11b0 = uVar3;
   if (DAT_82df11b0 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821e2120,0x79,0,0xffffffff82000c0c,0xffffffff821e21e0);
   }
   return;
@@ -132,6 +219,78 @@ LAB_8288f384:
 void SD_MjpegCapture(void)
 
 {
+  return;
+}
+
+
+// 08288F448  SD_VoiceStarvePrint  (snd/sd_mixer.cpp:207)
+
+void SD_VoiceStarvePrint(undefined8 param_1,longlong param_2)
+
+{
+  int iVar1;
+  uint uVar2;
+  int *piVar3;
+  ulonglong uVar4;
+  char cVar6;
+  undefined8 uVar5;
+  int *piVar7;
+  ulonglong uVar8;
+  undefined1 auStack_e8 [56];
+  undefined8 local_b0;
+  undefined8 local_a8;
+  undefined8 local_a0;
+  undefined1 auStack_98 [152];
+  
+  uVar4 = FUN_82c7e508();
+  uVar8 = 0;
+  if ((uVar4 & 0xffffffff) != 0) {
+    param_2 = param_2 + 100;
+    piVar7 = &DAT_82d50e00;
+    do {
+      piVar3 = (int *)param_2;
+      if (piVar3[-0x19] != 0) {
+        if (piVar3[0xd6] == 0) {
+LAB_8288f5a8:
+          if (*piVar3 != 0) {
+            *(undefined4 *)(*piVar3 + 0x1c) = 0xffffffff;
+          }
+        }
+        else {
+          iVar1 = *piVar3;
+          if (iVar1 != 0) {
+            if (((*(int *)(iVar1 + 0x10) == 0) || (*(int *)(iVar1 + 0x14) != 0)) || (*piVar7 == 0))
+            goto LAB_8288f5a8;
+            *(int *)(iVar1 + 0x1c) = (int)uVar8;
+            piVar3[0xd6] = 0;
+            DAT_82df5d3c = DAT_82df5d3c + 1;
+            if (piVar3[0xd5] != 0) {
+              cVar6 = Com_ErrorEntered();
+              if (cVar6 == '\0') {
+                uVar2 = piVar3[-10];
+                if ((ulonglong)uVar2 != 0) {
+                  memcpy(&local_b0,(void *)(uVar2 + 4),0x44);
+                  uVar5 = SDI_GetSampleCount((ulonglong)uVar2 + 0x4c);
+                  memcpy(auStack_e8,auStack_98,0x2c);
+                  Com_Printf(9,0xffffffff821e21f0,uVar8,*piVar3,uVar5,local_b0,local_a8,local_a0);
+                  piVar3[0xd5] = 0;
+                  piVar3[-0x18] = 1;
+                  goto LAB_8288f5b8;
+                }
+                Com_Printf(9,0xffffffff821e2214,uVar8,*piVar3);
+              }
+              piVar3[0xd5] = 0;
+              piVar3[-0x18] = 1;
+            }
+          }
+        }
+      }
+LAB_8288f5b8:
+      uVar8 = uVar8 + 1;
+      param_2 = param_2 + 0x430;
+      piVar7 = piVar7 + 1;
+    } while ((uVar8 & 0xffffffff) < (uVar4 & 0xffffffff));
+  }
   return;
 }
 
@@ -150,6 +309,45 @@ void SD_AuxProcess(void)
 void SD_VcsProcess(void)
 
 {
+  return;
+}
+
+
+// 08288F5E8  SD_MixFrame  (snd/sd_mixer.cpp:316)
+
+void SD_MixFrame(undefined8 param_1,undefined8 param_2)
+
+{
+  undefined8 uVar1;
+  longlong lVar2;
+  longlong lVar3;
+  longlong lVar4;
+  double dVar5;
+  
+  uVar1 = FUN_82c7e524();
+  lVar2 = Sys_Microseconds();
+  SD_MixUpdateParam();
+  lVar3 = Sys_Microseconds();
+  SD_MixVoices(0x40,0xffffffff82d40000,0xffffffff82d50e00,0xffffffff82df1400,0xffffffff82d50f00,
+               0xffffffff82df5d48,0xffffffff82df5d4c,0xffffffff82dfed8c);
+  lVar4 = Sys_Microseconds();
+  dVar5 = (double)__u64tod(lVar4 - lVar3);
+  DAT_82df5d28 = (float)dVar5;
+  if (DAT_82df11b0 != 0) {
+    lVar3 = Sys_Microseconds();
+    SD_MixReverb();
+    lVar4 = Sys_Microseconds();
+    dVar5 = (double)__u64tod(lVar4 - lVar3);
+    DAT_82df5d2c = (float)dVar5;
+    lVar3 = Sys_Microseconds();
+    SD_MixMaster(uVar1,param_2,0xffffffff82dfed94);
+    lVar4 = Sys_Microseconds();
+    dVar5 = (double)__u64tod(lVar4 - lVar3);
+    DAT_82df5d30 = (float)dVar5;
+  }
+  lVar3 = Sys_Microseconds();
+  dVar5 = (double)__u64tod(lVar3 - lVar2);
+  DAT_82df5d20 = (float)dVar5;
   return;
 }
 

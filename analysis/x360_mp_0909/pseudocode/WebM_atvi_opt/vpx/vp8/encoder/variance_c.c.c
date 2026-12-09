@@ -2,21 +2,116 @@
 
 // 082B70E40  vp8_variance  (WebM_atvi_opt/vpx/vp8/encoder/variance_c.c:76)
 
-void vp8_variance(void)
+void vp8_variance(undefined8 param_1,longlong param_2,longlong param_3,longlong param_4,
+                 undefined8 param_5,longlong param_6,int *param_7,int *param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  byte *pbVar1;
+  int iVar2;
+  longlong lVar3;
+  undefined4 uVar4;
+  int iVar5;
+  longlong lVar6;
+  longlong lVar7;
+  
+  iVar5 = (int)param_5;
+  uVar4 = (undefined4)((ulonglong)param_5 >> 0x20);
+  lVar3 = FUN_82c7e528();
+  *param_8 = 0;
+  *param_7 = 0;
+  if (0 < (int)param_6) {
+    do {
+      if (0 < iVar5) {
+        lVar7 = CONCAT44(uVar4,iVar5);
+        lVar6 = param_3;
+        do {
+          pbVar1 = (byte *)lVar6;
+          lVar6 = lVar6 + 1;
+          iVar2 = (uint)pbVar1[(int)lVar3 - (int)param_3] - (uint)*pbVar1;
+          *param_8 = *param_8 + iVar2;
+          *param_7 = iVar2 * iVar2 + *param_7;
+          lVar7 = lVar7 + -1;
+        } while (lVar7 != 0);
+      }
+      param_6 = param_6 + -1;
+      lVar3 = lVar3 + param_2;
+      param_3 = param_3 + param_4;
+    } while (param_6 != 0);
+  }
+  return;
 }
 
 
 // 082B70EB8  vp8_variance16x16_c  (WebM_atvi_opt/vpx/vp8/encoder/variance_c.c:140)
 
-void vp8_variance16x16_c(void)
+void vp8_variance16x16_c(undefined8 param_1,longlong param_2,longlong param_3,uint param_4,
+                        undefined4 *param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr();
+  byte *pbVar1;
+  int iVar2;
+  byte *pbVar3;
+  int iVar4;
+  longlong lVar5;
+  int iVar6;
+  longlong lVar7;
+  int iVar8;
+  int iVar9;
+  int iVar10;
+  int iVar11;
+  int iVar12;
+  longlong lVar13;
+  longlong lVar14;
+  int iVar15;
+  longlong lVar16;
+  int iVar17;
+  longlong lVar18;
+  int iVar19;
+  longlong lVar20;
+  
+  lVar5 = __savegprlr();
+  iVar12 = 0;
+  lVar13 = 0;
+  lVar5 = lVar5 + 2;
+  lVar7 = 0x10;
+  do {
+    iVar2 = (int)param_3;
+    iVar4 = (int)lVar5;
+    iVar11 = 0;
+    iVar15 = 0;
+    iVar17 = 0;
+    lVar20 = 4;
+    iVar19 = 0;
+    lVar14 = 0;
+    lVar16 = 0;
+    lVar18 = 0;
+    do {
+      iVar6 = (uint)*(byte *)(iVar4 + -1 + iVar11) - (uint)*(byte *)(iVar2 + 1 + iVar11);
+      pbVar1 = (byte *)(iVar4 + 1 + iVar11);
+      pbVar3 = (byte *)(iVar2 + 3 + iVar11);
+      iVar9 = (uint)*(byte *)(iVar4 + iVar11) - (uint)*(byte *)(iVar2 + 2 + iVar11);
+      iVar8 = (uint)*(byte *)(iVar4 + -2 + iVar11) - (uint)*(byte *)(iVar11 + iVar2);
+      iVar11 = iVar11 + 4;
+      iVar12 = iVar8 + iVar12;
+      iVar19 = iVar19 + iVar6;
+      iVar10 = (uint)*pbVar1 - (uint)*pbVar3;
+      lVar13 = (longlong)iVar8 * (longlong)iVar8 + lVar13;
+      lVar18 = (longlong)iVar6 * (longlong)iVar6 + lVar18;
+      iVar17 = iVar17 + iVar9;
+      lVar16 = (longlong)iVar9 * (longlong)iVar9 + lVar16;
+      iVar15 = iVar15 + iVar10;
+      lVar14 = (longlong)iVar10 * (longlong)iVar10 + lVar14;
+      lVar20 = lVar20 + -1;
+    } while (lVar20 != 0);
+    lVar7 = lVar7 + -1;
+    lVar13 = lVar14 + lVar16 + lVar18 + lVar13;
+    iVar12 = iVar15 + iVar17 + iVar19 + iVar12;
+    lVar5 = lVar5 + param_2;
+    param_3 = param_3 + (ulonglong)param_4;
+  } while (lVar7 != 0);
+  *param_5 = (int)lVar13;
+  __restgprlr(lVar13 - (iVar12 * iVar12 >> 8));
+  return;
 }
 
 
@@ -77,21 +172,83 @@ void vp8_mse16x16_c(undefined8 param_1,longlong param_2,longlong param_3,longlon
 
 // 082B710A8  vp8e_filter_block2d_bil_first_pass  (WebM_atvi_opt/vpx/vp8/encoder/variance_c.c:271)
 
-void vp8e_filter_block2d_bil_first_pass(void)
+void vp8e_filter_block2d_bil_first_pass
+               (undefined8 param_1,longlong param_2,longlong param_3,int param_4,ulonglong param_5,
+               undefined8 param_6,int *param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  byte *pbVar1;
+  longlong lVar2;
+  undefined4 uVar3;
+  uint uVar4;
+  longlong lVar5;
+  longlong lVar6;
+  
+  uVar4 = (uint)param_6;
+  uVar3 = (undefined4)((ulonglong)param_6 >> 0x20);
+  lVar2 = FUN_82c7e528();
+  if ((param_5 & 0xffffffff) != 0) {
+    do {
+      if (uVar4 != 0) {
+        lVar6 = CONCAT44(uVar3,uVar4);
+        lVar5 = param_2 + -2;
+        do {
+          pbVar1 = (byte *)lVar2;
+          lVar2 = lVar2 + 1;
+          lVar5 = lVar5 + 2;
+          *(undefined2 *)lVar5 =
+               (short)((int)((uint)pbVar1[param_4] * param_7[1] + (uint)*pbVar1 * *param_7 + 0x40)
+                      >> 7);
+          lVar6 = lVar6 + -1;
+        } while (lVar6 != 0);
+      }
+      param_5 = param_5 - 1;
+      lVar2 = (lVar2 - CONCAT44(uVar3,uVar4)) + param_3;
+      param_2 = ((ulonglong)uVar4 & 0x7fffffff) * 2 + param_2;
+    } while (param_5 != 0);
+  }
+  return;
 }
 
 
 // 082B71120  vp8e_filter_block2d_bil_second_pass  (WebM_atvi_opt/vpx/vp8/encoder/variance_c.c:329)
 
-void vp8e_filter_block2d_bil_second_pass(void)
+void vp8e_filter_block2d_bil_second_pass
+               (undefined8 param_1,longlong param_2,longlong param_3,ulonglong param_4,
+               ulonglong param_5,undefined8 param_6,int *param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  ushort *puVar1;
+  longlong lVar2;
+  undefined4 uVar3;
+  int iVar4;
+  int iVar5;
+  longlong lVar6;
+  
+  iVar4 = (int)param_6;
+  uVar3 = (undefined4)((ulonglong)param_6 >> 0x20);
+  lVar2 = FUN_82c7e528();
+  if ((param_5 & 0xffffffff) != 0) {
+    do {
+      iVar5 = 0;
+      if (iVar4 != 0) {
+        lVar6 = CONCAT44(uVar3,iVar4);
+        do {
+          puVar1 = (ushort *)lVar2;
+          lVar2 = lVar2 + 2;
+          *(char *)(iVar5 + (int)param_2) =
+               (char)((int)((uint)*(ushort *)((int)((param_4 & 0xffffffff) << 1) + (int)puVar1) *
+                            param_7[1] + (uint)*puVar1 * *param_7 + 0x40) >> 7);
+          iVar5 = iVar5 + 1;
+          lVar6 = lVar6 + -1;
+        } while (lVar6 != 0);
+      }
+      param_5 = param_5 - 1;
+      lVar2 = (param_3 - CONCAT44(uVar3,iVar4) & 0x7fffffffU) * 2 + lVar2;
+      param_2 = param_2 + CONCAT44(uVar3,iVar4);
+    } while (param_5 != 0);
+  }
+  return;
 }
 
 

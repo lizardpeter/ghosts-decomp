@@ -12,6 +12,37 @@ undefined4 CG_GetDamageMaterial(int param_1)
 }
 
 
+// 08237E458  CG_DrawFlashDamage  (cgame/cg_draw_indicators.cpp:41)
+
+void CG_DrawFlashDamage(int param_1)
+
+{
+  float fVar1;
+  float fVar2;
+  int iVar3;
+  
+  if (*(int *)(param_1 + 0x20) != 0) {
+    iVar3 = *(int *)(param_1 + 0x164c0);
+    fVar1 = 0.0;
+    fVar2 = fVar1;
+    if ((iVar3 < *(int *)(param_1 + 0x2d3e8)) && (*(char *)(DAT_82c7d6c8 + 0x10) != '\0')) {
+      fVar2 = ABS((float)(longlong)(*(int *)(param_1 + 0x2d3e8) - iVar3) *
+                  *(float *)(param_1 + 0x2d3f0) * 0.002);
+    }
+    if (iVar3 < *(int *)(param_1 + 0x2d3ec)) {
+      fVar1 = ABS((float)(longlong)(*(int *)(param_1 + 0x2d3ec) - iVar3) *
+                  *(float *)(param_1 + 0x2d3f0) * 0.002);
+    }
+    if ((fVar2 != 0.0) || (fVar1 != 0.0)) {
+      iVar3 = ScrPlace_GetActivePlacement(*(undefined4 *)(param_1 + 4));
+      UI_FillRectPhysical((double)*(float *)(iVar3 + 0x18),(double)*(float *)(iVar3 + 0x1c),
+                          (double)*(float *)(iVar3 + 0x20),(double)*(float *)(iVar3 + 0x24));
+    }
+  }
+  return;
+}
+
+
 // 08237E398  CG_ShouldDrawDamageDirectionIndicators  (cgame/cg_draw_indicators.cpp:94)
 
 undefined8 CG_ShouldDrawDamageDirectionIndicators(undefined8 param_1,int param_2)
@@ -34,6 +65,113 @@ undefined8 CG_ShouldDrawDamageDirectionIndicators(undefined8 param_1,int param_2
 }
 
 
+// 08237E5D8  CG_DrawDamageDirectionIndicators  (cgame/cg_draw_indicators.cpp:124)
+
+void CG_DrawDamageDirectionIndicators(void)
+
+{
+  uint uVar1;
+  undefined8 uVar2;
+  int iVar3;
+  char cVar5;
+  float *pfVar4;
+  longlong lVar6;
+  longlong lVar7;
+  int iVar8;
+  uint *puVar9;
+  double dVar10;
+  double dVar11;
+  double dVar12;
+  double dVar13;
+  double dVar14;
+  float local_c0;
+  float local_bc;
+  longlong local_b8;
+  longlong local_b0;
+  undefined4 local_a0;
+  undefined4 local_9c;
+  undefined4 local_98;
+  float local_94;
+  float local_90;
+  float local_8c;
+  float local_88;
+  float local_84;
+  float local_80;
+  float local_7c;
+  float local_78;
+  float local_74;
+  
+  uVar2 = FUN_82a8cfc0();
+  iVar3 = CG_GetLocalClientGlobals();
+  cVar5 = CG_ShouldDrawDamageDirectionIndicators(uVar2,iVar3);
+  if (cVar5 != '\0') {
+    pfVar4 = (float *)ScrPlace_GetActivePlacement(uVar2);
+    cVar5 = CG_GetWeapReticleZoom(iVar3,0);
+    if (cVar5 == '\0') {
+      dVar11 = 0.0;
+      dVar10 = (double)ScrPlace_ApplyX(0,pfVar4);
+    }
+    else {
+      if (*(char *)(DAT_82c7d764 + 0x10) == '\0') {
+        MyAssertHandler(0xffffffff820251f0,0x97,0,0xffffffff82000bdc,0xffffffff82025248);
+      }
+      CG_CalcCrosshairPosition(iVar3,&local_bc,&local_c0);
+      dVar10 = (double)ScrPlace_ApplyX((double)local_bc,pfVar4);
+      dVar11 = (double)local_c0;
+    }
+    local_bc = (float)dVar10;
+    dVar10 = (double)ScrPlace_ApplyY(dVar11,pfVar4);
+    local_c0 = (float)dVar10;
+    dVar11 = (double)(*(float *)(DAT_82c7d774 + 0x10) * DAT_82e7cdc0);
+    dVar10 = (double)ScrPlace_HiResGetScaleX();
+    dVar14 = (double)(*(float *)(DAT_82c7d770 + 0x10) * DAT_82e7cdc0);
+    dVar13 = (double)(*pfVar4 * (float)(dVar10 * dVar11) * 0.5);
+    dVar10 = (double)ScrPlace_HiResGetScaleY();
+    dVar14 = (double)(pfVar4[1] * (float)(dVar10 * dVar14));
+    dVar11 = (double)(*(float *)(DAT_82c7d76c + 0x10) * DAT_82e7cdc0);
+    dVar10 = (double)ScrPlace_HiResGetScaleY();
+    local_90 = (float)dVar13;
+    local_78 = (float)dVar13;
+    local_88 = (float)-dVar13;
+    local_80 = (float)-dVar13;
+    local_a0 = 0x3f800000;
+    local_7c = pfVar4[1] * (float)(dVar10 * dVar11);
+    dVar10 = 1.0;
+    puVar9 = (uint *)(iVar3 + 0x2d0a8);
+    local_9c = 0x3f800000;
+    lVar6 = 0xc;
+    local_98 = 0x3f800000;
+    local_94 = 1.0;
+    local_8c = (float)((double)local_7c + dVar14);
+    dVar11 = 2.0;
+    local_84 = local_8c;
+    local_74 = local_7c;
+    do {
+      uVar1 = puVar9[1];
+      lVar7 = (ulonglong)*(uint *)(iVar3 + 0x164c0) - (ulonglong)*puVar9;
+      if ((0 < lVar7) && (iVar8 = (int)lVar7, iVar8 < (int)uVar1)) {
+        dVar14 = (double)vectoyaw(iVar3 + 0x217b0);
+        local_b8 = (longlong)(int)uVar1;
+        local_b0 = (longlong)iVar8;
+        dVar12 = (double)(float)(dVar11 - (double)((float)((double)local_b0 * dVar11) /
+                                                  (float)local_b8));
+        dVar13 = dVar10;
+        if ((float)(dVar12 - dVar10) < 0.0) {
+          dVar13 = dVar12;
+        }
+        local_94 = (float)dVar13;
+        CG_DrawRotatedQuadPic
+                  ((double)local_bc,(double)local_c0,
+                   (double)(float)(dVar14 - (double)(float)puVar9[5]),pfVar4);
+      }
+      lVar6 = lVar6 + -1;
+      puVar9 = puVar9 + 0x11;
+    } while (lVar6 != 0);
+  }
+  return;
+}
+
+
 // 082AB9DC0  `dynamic_initializer_for_'COSINE_MELEE_ORIENT_ANGLE''  (bgame/bg_public.h:195)
 
 void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)
@@ -49,21 +187,129 @@ void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)
 
 // 08237E888  DrawGrenadePointer  (cgame/cg_draw_indicators.cpp:210)
 
-void DrawGrenadePointer(void)
+void DrawGrenadePointer(undefined8 param_1,double param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 uVar1;
+  int iVar2;
+  float *pfVar3;
+  undefined8 in_r6;
+  double extraout_f1;
+  double dVar4;
+  double dVar5;
+  double dVar6;
+  double dVar7;
+  double dVar8;
+  double dVar9;
+  
   FUN_82a8cfd8();
+  uVar1 = FUN_82a8d420();
+  dVar6 = extraout_f1;
+  iVar2 = CG_GetLocalClientGlobals();
+  pfVar3 = (float *)ScrPlace_GetActivePlacement(uVar1);
+  dVar9 = (double)*(float *)(DAT_82c7d750 + 0x10);
+  dVar4 = (double)vectoyaw(in_r6);
+  dVar4 = (double)AngleNormalize360((double)(float)(dVar4 - (double)*(float *)(iVar2 + 0x165c8)));
+  dVar8 = (double)(float)(dVar4 * 0.01745329238474369);
+  dVar5 = sin(dVar8);
+  dVar7 = (double)(float)dVar5;
+  dVar5 = cos(dVar8);
+  dVar8 = (double)(float)dVar5;
+  dVar7 = (double)((float)(dVar7 * dVar9) * DAT_82e7cdc0);
+  dVar5 = (double)ScrPlace_HiResGetScaleX();
+  dVar7 = -(double)(float)((double)*pfVar3 * (double)(float)(dVar5 * dVar7) - dVar6);
+  dVar5 = (double)((float)(dVar8 * dVar9) * DAT_82e7cdc0);
+  dVar6 = (double)ScrPlace_HiResGetScaleY();
+  dVar6 = -(double)(float)((double)pfVar3[1] * (double)(float)(dVar6 * dVar5) - param_2);
+  ScrPlace_HiResGetScaleX();
+  ScrPlace_HiResGetScaleX();
+  ScrPlace_HiResGetScaleY();
+  ScrPlace_HiResGetScaleY();
+  CG_DrawRotatedQuadPic(dVar7,dVar6,-dVar4,pfVar3);
+  FUN_82a8d46c();
+  return;
 }
 
 
 // 08237EA40  DrawGrenadeIcon  (cgame/cg_draw_indicators.cpp:250)
 
-void DrawGrenadeIcon(void)
+void DrawGrenadeIcon(undefined8 param_1,double param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 uVar1;
+  int iVar2;
+  float *pfVar3;
+  undefined8 in_r6;
+  undefined8 in_r7;
+  undefined8 in_r8;
+  double extraout_f1;
+  double dVar4;
+  double dVar5;
+  double dVar6;
+  double dVar7;
+  double dVar8;
+  double dVar9;
+  double dVar10;
+  double dVar11;
+  double dVar12;
+  float local_a0;
+  float local_9c;
+  float local_98;
+  float local_94;
+  float local_90;
+  float local_8c;
+  float local_88;
+  float local_84;
+  
   FUN_82a8cfd4();
+  uVar1 = FUN_82a8d424();
+  dVar5 = extraout_f1;
+  iVar2 = CG_GetLocalClientGlobals();
+  pfVar3 = (float *)ScrPlace_GetActivePlacement(uVar1);
+  dVar10 = (double)*(float *)(DAT_82c7d748 + 0x10);
+  dVar9 = (double)*(float *)(DAT_82c7d74c + 0x10);
+  dVar8 = (double)*(float *)(DAT_82c7d750 + 0x10);
+  dVar4 = (double)vectoyaw(in_r6);
+  dVar4 = (double)AngleNormalize360((double)(float)(dVar4 - (double)*(float *)(iVar2 + 0x165c8)));
+  dVar11 = (double)(float)(dVar4 * 0.01745329238474369);
+  dVar4 = sin(dVar11);
+  dVar6 = (double)(float)dVar4;
+  dVar4 = cos(dVar11);
+  dVar7 = (double)(float)(dVar6 * dVar8);
+  dVar11 = (double)(float)dVar4;
+  dVar12 = 0.5;
+  dVar10 = (double)(float)(dVar10 * 0.5);
+  dVar6 = (double)((float)(-dVar10 - dVar7) * DAT_82e7cdc0);
+  dVar4 = (double)ScrPlace_HiResGetScaleX();
+  local_a0 = (float)((double)(float)(dVar4 * dVar6) * (double)*pfVar3 + dVar5);
+  dVar6 = (double)((float)(dVar10 - dVar7) * DAT_82e7cdc0);
+  local_88 = local_a0;
+  dVar4 = (double)ScrPlace_HiResGetScaleX();
+  dVar7 = (double)(float)(dVar9 * dVar12);
+  dVar11 = (double)(float)(dVar11 * dVar8);
+  local_98 = (float)((double)(float)(dVar4 * dVar6) * (double)*pfVar3 + dVar5);
+  dVar4 = (double)((float)(-dVar7 - dVar11) * DAT_82e7cdc0);
+  local_90 = local_98;
+  dVar5 = (double)ScrPlace_HiResGetScaleY();
+  local_9c = (float)((double)pfVar3[1] * (double)(float)(dVar5 * dVar4) + param_2);
+  dVar4 = (double)((float)(dVar7 - dVar11) * DAT_82e7cdc0);
+  local_94 = local_9c;
+  dVar5 = (double)ScrPlace_HiResGetScaleY();
+  local_8c = (float)((double)pfVar3[1] * (double)(float)(dVar5 * dVar4) + param_2);
+  local_84 = local_8c;
+  R_AddCmdDrawQuadPic(&local_a0,in_r7,in_r8);
+  FUN_82a8d470();
+  return;
+}
+
+
+// 08237E440  CG_ClearHudGrenades  (cgame/cg_draw_indicators.cpp:281)
+
+void CG_ClearHudGrenades(int param_1)
+
+{
+  *(undefined4 *)(param_1 + 0x40f94) = 0;
+  return;
 }
 
 
@@ -88,7 +334,6 @@ void CG_AddHudGrenade_PositionCheck
   FUN_82a8cfc8();
   iVar3 = FUN_82a8d438();
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820251f0,0x12e,0,0xffffffff82000bdc,0xffffffff820252a4);
   }
   iVar4 = (int)param_2;
@@ -98,48 +343,128 @@ void CG_AddHudGrenade_PositionCheck
   iVar4 = BG_WeaponDef(param_3,param_4);
   iVar5 = BG_ProjExplosionType(param_3,param_4);
   dVar7 = 0.0;
+  dVar6 = dVar7;
   if ((iVar5 == 0) || (iVar5 == 6)) {
-    dVar6 = dVar7;
     if (*(float *)(DAT_82c7d75c + 0x10) != 0.0) {
       iVar5 = BG_ExplosionRadius(param_3,param_4);
       fVar1 = *(float *)(DAT_82c7d75c + 0x10);
       if (*(float *)(DAT_82c7d75c + 0x10) - (float)(longlong)iVar5 < 0.0) {
         fVar1 = (float)(longlong)iVar5;
       }
-      dVar6 = (double)(fVar1 + 23.0);
+      dVar7 = (double)(fVar1 + 23.0);
     }
   }
   else {
     if (iVar5 != 2) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff820251f0,0x143,0,0xffffffff82000bdc,0xffffffff82025278);
+      dVar6 = dVar7;
     }
-    dVar6 = (double)*(float *)(DAT_82c7d758 + 0x10);
+    dVar7 = (double)*(float *)(DAT_82c7d758 + 0x10);
   }
   if ((param_5 & 0xffffffff) != 0) {
-    *(float *)param_5 = (float)dVar6;
+    *(float *)param_5 = (float)dVar7;
   }
-  if ((float)(dVar6 * dVar6) <
+  if ((float)(dVar7 * dVar7) <
       (float)(dVar10 * dVar10 + (double)(float)(dVar8 * dVar8 + (double)(float)(dVar9 * dVar9)))) {
 LAB_8237ed44:
     FUN_82a8d484(0);
     return;
   }
-  if (dVar7 <= dVar10) {
+  if (dVar6 <= dVar10) {
     iVar4 = *(int *)(iVar4 + 0x58c);
     if (((iVar4 != 1) && (iVar4 != 2)) && (iVar4 != 5)) {
       uVar2 = 0;
-      dVar7 = (double)(*(float *)(iVar3 + 0x165d4) + *(float *)(DAT_82c7d754 + 0x10));
-      if ((float)((double)*(float *)(iVar3 + 0x21788) - dVar7) < 0.0) {
-        dVar7 = (double)*(float *)(iVar3 + 0x21788);
+      dVar6 = (double)(*(float *)(iVar3 + 0x165d4) + *(float *)(DAT_82c7d754 + 0x10));
+      if ((float)((double)*(float *)(iVar3 + 0x21788) - dVar6) < 0.0) {
+        dVar6 = (double)*(float *)(iVar3 + 0x21788);
       }
-      if (dVar7 < dVar10) goto LAB_8237edb4;
+      if (dVar6 < dVar10) goto LAB_8237edb4;
     }
   }
   else if (dVar10 < -(double)*(float *)(DAT_82c7d754 + 0x10)) goto LAB_8237ed44;
   uVar2 = 1;
 LAB_8237edb4:
   FUN_82a8d484(uVar2);
+  return;
+}
+
+
+// 08237EDC8  CG_AddHudGrenade  (cgame/cg_draw_indicators.cpp:394)
+
+void CG_AddHudGrenade(undefined8 param_1,undefined8 param_2)
+
+{
+  float fVar1;
+  int iVar2;
+  int iVar4;
+  int iVar5;
+  undefined8 uVar3;
+  int iVar6;
+  char cVar7;
+  undefined4 uVar8;
+  uint *puVar9;
+  double dVar10;
+  double dVar11;
+  undefined8 uVar12;
+  uint local_50 [20];
+  
+  iVar4 = FUN_82a8cfd0();
+  iVar2 = (int)param_2;
+  if (*(char *)(iVar2 + 0xc0) != '\x03') {
+    MyAssertHandler(0xffffffff820251f0,0x197,0,0xffffffff82025378,0xffffffff82025390);
+  }
+  local_50[0] = *(uint *)(iVar2 + 0xe8);
+  if ((((local_50[0] & 0x7f800000) == 0x7f800000) ||
+      (local_50[0] = *(uint *)(iVar2 + 0xec), (local_50[0] & 0x7f800000) == 0x7f800000)) ||
+     (local_50[0] = *(uint *)(iVar2 + 0xf0), (local_50[0] & 0x7f800000) == 0x7f800000)) {
+    MyAssertHandler(0xffffffff820251f0,0x199,0,0xffffffff82000bdc,0xffffffff82025300);
+  }
+  iVar5 = BG_WeaponDef(*(undefined4 *)(iVar2 + 0x13c),*(int *)(iVar2 + 0x140) != 0);
+  uVar3 = BG_ProjExplosionType(*(undefined4 *)(iVar2 + 0x13c),*(int *)(iVar2 + 0x140) != 0);
+  iVar6 = BG_GetWeaponType(*(undefined4 *)(iVar2 + 0x13c),*(int *)(iVar2 + 0x140) != 0);
+  if ((iVar6 == 2) &&
+     ((((iVar6 = (int)uVar3, iVar6 == 0 || (iVar6 == 2)) || (iVar6 == 6)) &&
+      ((*(char *)(iVar5 + 0x827) != '\0' &&
+       (cVar7 = CG_AddHudGrenade_PositionCheck
+                          (iVar4,param_2,*(undefined4 *)(iVar2 + 0x13c),*(int *)(iVar2 + 0x140) != 0
+                           ,local_50), cVar7 != '\0')))))) {
+    if ((iVar6 == 0) || (iVar6 == 6)) {
+      uVar12 = 0x4059000000000000;
+      dVar10 = (double)DevDvar_GetFloat(0x4059000000000000,DAT_84238364);
+      dVar11 = (double)DevDvar_GetFloat(uVar12,DAT_84238364);
+      fVar1 = (float)(dVar10 * dVar11);
+    }
+    else {
+      fVar1 = 1.0;
+    }
+    if ((*(float *)(iVar2 + 0xf0) * *(float *)(iVar2 + 0xf0) +
+         *(float *)(iVar2 + 0xe8) * *(float *)(iVar2 + 0xe8) +
+         *(float *)(iVar2 + 0xec) * *(float *)(iVar2 + 0xec) <= fVar1) &&
+       (puVar9 = (uint *)(iVar4 + 0x40f94), *puVar9 < 0x20)) {
+      if ((iVar6 == 0) || (iVar6 == 6)) {
+        uVar8 = DAT_82c87e98;
+        if ((*(int *)(iVar4 + 0x166fc) == 5) &&
+           (*(uint *)(iVar4 + 0x16704) == (uint)*(ushort *)(iVar2 + 0x144))) {
+          uVar8 = DAT_82c87ea0;
+        }
+      }
+      else {
+        if (iVar6 != 2) {
+          MyAssertHandler(0xffffffff820251f0,0x1c8,0,0xffffffff820252b0,0xffffffff820252d0,uVar3);
+        }
+        uVar8 = DAT_82c87e9c;
+        if (*(char *)(DAT_82c7d744 + 0x10) == '\0') {
+          return;
+        }
+      }
+      iVar5 = *puVar9 * 0x10 + iVar4;
+      *(undefined4 *)(iVar5 + 0x40d94) = *(undefined4 *)(iVar2 + 0x10);
+      *(undefined4 *)(iVar5 + 0x40d98) = *(undefined4 *)(iVar2 + 0x14);
+      *(undefined4 *)(iVar5 + 0x40d9c) = *(undefined4 *)(iVar2 + 0x18);
+      *(undefined4 *)((*puVar9 + 0x40da) * 0x10 + iVar4) = uVar8;
+      *puVar9 = *puVar9 + 1;
+    }
+  }
   return;
 }
 

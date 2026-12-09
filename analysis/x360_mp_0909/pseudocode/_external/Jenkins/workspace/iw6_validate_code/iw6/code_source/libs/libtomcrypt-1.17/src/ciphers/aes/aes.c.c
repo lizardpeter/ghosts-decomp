@@ -2,31 +2,443 @@
 
 // 082CAC2D8  rijndael_setup  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtomcrypt-1.17/src/ciphers/aes/aes.c:122)
 
-void rijndael_setup(void)
+undefined8 rijndael_setup(undefined8 param_1,ulonglong param_2,int param_3,longlong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e508();
+  uint *puVar1;
+  uint *puVar3;
+  undefined8 uVar2;
+  uint uVar4;
+  int iVar6;
+  longlong lVar5;
+  uint uVar7;
+  uint *puVar8;
+  uint *puVar9;
+  uint uVar10;
+  longlong lVar11;
+  longlong lVar12;
+  
+  puVar3 = (uint *)FUN_82c7e508();
+  iVar6 = (int)param_2;
+  if (((iVar6 == 0x10) || (iVar6 == 0x18)) || (iVar6 == 0x20)) {
+    if ((param_3 == 0) ||
+       (param_3 == ((iVar6 >> 3) + (uint)(iVar6 < 0 && (param_2 & 7) != 0) + 3) * 2)) {
+      puVar1 = (uint *)param_4;
+      puVar1[0x78] = ((iVar6 >> 3) + (uint)(iVar6 < 0 && (param_2 & 7) != 0) + 3) * 2;
+      *puVar1 = *puVar3;
+      puVar1[1] = puVar3[1];
+      puVar1[2] = puVar3[2];
+      puVar1[3] = puVar3[3];
+      puVar9 = (uint *)(param_4 + 4);
+      if (iVar6 == 0x10) {
+        uVar10 = puVar1[3];
+        lVar12 = 9;
+        puVar3 = (uint *)&UNK_822d0e70;
+        lVar5 = 0x2c;
+        uVar4 = *(uint *)(&DAT_822ce270 + (uVar10 >> 0x16 & 0x3fc)) ^
+                *(uint *)(&DAT_822cee70 + (uVar10 >> 0xe & 0x3fc)) ^
+                *(uint *)(&DAT_822cea70 + (uVar10 >> 6 & 0x3fc)) ^
+                *(uint *)(&DAT_822ce670 + (uVar10 & 0xff) * 4) ^ *puVar1 ^ 0x1000000;
+        uVar7 = uVar4 ^ *puVar9;
+        puVar1[4] = uVar4;
+        uVar4 = uVar7 ^ puVar1[2];
+        puVar1[5] = uVar7;
+        puVar1[6] = uVar4;
+        puVar1[7] = uVar10 ^ uVar4;
+        lVar11 = param_4 + 4;
+        do {
+          puVar3 = puVar3 + 1;
+          iVar6 = (int)lVar11;
+          uVar10 = *(uint *)(iVar6 + 0x18);
+          uVar10 = *(uint *)(&DAT_822ce270 + (uVar10 >> 0x16 & 0x3fc)) ^
+                   *(uint *)(&DAT_822cee70 + (uVar10 >> 0xe & 0x3fc)) ^
+                   *(uint *)(&DAT_822cea70 + (uVar10 >> 6 & 0x3fc)) ^
+                   *(uint *)(&DAT_822ce670 + (uVar10 & 0xff) * 4) ^ *puVar3 ^ *(uint *)(iVar6 + 0xc)
+          ;
+          *(uint *)(iVar6 + 0x1c) = uVar10;
+          uVar10 = uVar10 ^ *(uint *)(lVar11 + 0x10);
+          *(uint *)(iVar6 + 0x20) = uVar10;
+          uVar10 = uVar10 ^ *(uint *)(iVar6 + 0x14);
+          *(uint *)(iVar6 + 0x24) = uVar10;
+          *(uint *)(iVar6 + 0x28) = uVar10 ^ *(uint *)(iVar6 + 0x18);
+          lVar12 = lVar12 + -1;
+          lVar11 = lVar11 + 0x10;
+        } while (lVar12 != 0);
+      }
+      else if (iVar6 == 0x18) {
+        lVar12 = 7;
+        puVar8 = (uint *)&UNK_822d0e70;
+        lVar5 = 0x34;
+        puVar1[4] = puVar3[4];
+        lVar11 = param_4 + 0x28;
+        puVar1[5] = puVar3[5];
+        uVar10 = puVar1[5];
+        uVar4 = *(uint *)(&DAT_822ce270 + (uVar10 >> 0x16 & 0x3fc)) ^
+                *(uint *)(&DAT_822cee70 + (uVar10 >> 0xe & 0x3fc)) ^
+                *(uint *)(&DAT_822cea70 + (uVar10 >> 6 & 0x3fc)) ^
+                *(uint *)(&DAT_822ce670 + (uVar10 & 0xff) * 4) ^ *puVar1 ^ 0x1000000;
+        uVar10 = uVar4 ^ *puVar9;
+        puVar1[6] = uVar4;
+        uVar4 = uVar10 ^ puVar1[2];
+        puVar1[7] = uVar10;
+        puVar1[8] = uVar4;
+        puVar1[9] = uVar4 ^ puVar1[3];
+        do {
+          puVar3 = (uint *)lVar11;
+          *puVar3 = puVar3[-6] ^ puVar3[-1];
+          puVar3[1] = puVar3[-5] ^ puVar3[-6] ^ puVar3[-1];
+          lVar11 = lVar11 + 0x18;
+          puVar8 = puVar8 + 1;
+          uVar10 = puVar1[((int)lVar11 + (-0x28 - (int)puVar1) >> 2) + 5];
+          uVar10 = *(uint *)(&DAT_822ce270 + (uVar10 >> 0x16 & 0x3fc)) ^
+                   *(uint *)(&DAT_822cee70 + (uVar10 >> 0xe & 0x3fc)) ^
+                   *(uint *)(&DAT_822cea70 + (uVar10 >> 6 & 0x3fc)) ^
+                   *(uint *)(&DAT_822ce670 + (uVar10 & 0xff) * 4) ^ puVar3[-4] ^ *puVar8;
+          puVar3[2] = uVar10;
+          uVar10 = puVar3[-3] ^ uVar10;
+          puVar3[3] = uVar10;
+          uVar10 = puVar3[-2] ^ uVar10;
+          puVar3[4] = uVar10;
+          puVar3[5] = puVar3[-1] ^ uVar10;
+          lVar12 = lVar12 + -1;
+        } while (lVar12 != 0);
+      }
+      else {
+        if (iVar6 != 0x20) {
+          return 1;
+        }
+        lVar12 = 6;
+        lVar5 = 0x3c;
+        lVar11 = param_4 + 0x30;
+        puVar1[4] = puVar3[4];
+        puVar8 = (uint *)&UNK_822d0e70;
+        puVar1[5] = puVar3[5];
+        puVar1[6] = puVar3[6];
+        puVar1[7] = puVar3[7];
+        uVar10 = puVar1[7];
+        uVar4 = *(uint *)(&DAT_822ce270 + (uVar10 >> 0x16 & 0x3fc)) ^
+                *(uint *)(&DAT_822cee70 + (uVar10 >> 0xe & 0x3fc)) ^
+                *(uint *)(&DAT_822cea70 + (uVar10 >> 6 & 0x3fc)) ^
+                *(uint *)(&DAT_822ce670 + (uVar10 & 0xff) * 4) ^ *puVar1 ^ 0x1000000;
+        uVar10 = uVar4 ^ *puVar9;
+        puVar1[8] = uVar4;
+        uVar4 = uVar10 ^ puVar1[2];
+        puVar1[9] = uVar10;
+        puVar1[10] = uVar4;
+        puVar1[0xb] = uVar4 ^ puVar1[3];
+        do {
+          puVar3 = (uint *)lVar11;
+          uVar10 = puVar3[-1];
+          uVar10 = *(uint *)(&DAT_822ce270 + (uVar10 & 0xff) * 4) ^
+                   *(uint *)(&DAT_822cee70 + (uVar10 >> 0x16 & 0x3fc)) ^
+                   *(uint *)(&DAT_822cea70 + (uVar10 >> 0xe & 0x3fc)) ^
+                   *(uint *)(&DAT_822ce670 + (uVar10 >> 8 & 0xff) * 4) ^ puVar3[-8];
+          uVar4 = puVar3[-7] ^ uVar10;
+          *puVar3 = uVar10;
+          uVar10 = puVar3[-6] ^ uVar4;
+          puVar3[1] = uVar4;
+          puVar3[2] = uVar10;
+          puVar3[3] = puVar3[-5] ^ uVar10;
+          lVar11 = lVar11 + 0x20;
+          uVar10 = puVar1[((-0x30 - (int)puVar1) + (int)lVar11 >> 2) + 7];
+          puVar8 = puVar8 + 1;
+          uVar10 = *(uint *)(&DAT_822ce270 + (uVar10 >> 0x16 & 0x3fc)) ^
+                   *(uint *)(&DAT_822cee70 + (uVar10 >> 0xe & 0x3fc)) ^
+                   *(uint *)(&DAT_822cea70 + (uVar10 >> 6 & 0x3fc)) ^
+                   *(uint *)(&DAT_822ce670 + (uVar10 & 0xff) * 4) ^ puVar3[-4] ^ *puVar8;
+          puVar3[4] = uVar10;
+          uVar10 = puVar3[-3] ^ uVar10;
+          puVar3[5] = uVar10;
+          uVar10 = puVar3[-2] ^ uVar10;
+          puVar3[6] = uVar10;
+          puVar3[7] = puVar3[-1] ^ uVar10;
+          lVar12 = lVar12 + -1;
+        } while (lVar12 != 0);
+      }
+      iVar6 = 1;
+      lVar5 = (lVar5 - 4U & 0x3fffffff) * 4 + param_4;
+      puVar3 = (uint *)lVar5;
+      puVar1[0x3c] = *puVar3;
+      puVar1[0x3d] = puVar3[1];
+      puVar1[0x3e] = puVar3[2];
+      puVar1[0x3f] = puVar3[3];
+      param_4 = param_4 + 0xf0;
+      puVar9 = (uint *)param_4;
+      if (1 < (int)puVar1[0x78]) {
+        do {
+          lVar5 = lVar5 + -0x10;
+          puVar3 = (uint *)lVar5;
+          uVar10 = *puVar3;
+          param_4 = param_4 + 0x10;
+          puVar9 = (uint *)param_4;
+          *puVar9 = *(uint *)(&DAT_822cfe70 + (uVar10 >> 0x16 & 0x3fc)) ^
+                    *(uint *)(&DAT_822d0270 + (uVar10 >> 0xe & 0x3fc)) ^
+                    *(uint *)(&DAT_822d0670 + (uVar10 >> 6 & 0x3fc)) ^
+                    *(uint *)(&DAT_822d0a70 + (uVar10 & 0xff) * 4);
+          uVar10 = puVar3[1];
+          puVar9[1] = *(uint *)(&DAT_822cfe70 + (uVar10 >> 0x16 & 0x3fc)) ^
+                      *(uint *)(&DAT_822d0270 + (uVar10 >> 0xe & 0x3fc)) ^
+                      *(uint *)(&DAT_822d0670 + (uVar10 >> 6 & 0x3fc)) ^
+                      *(uint *)(&DAT_822d0a70 + (uVar10 & 0xff) * 4);
+          iVar6 = iVar6 + 1;
+          uVar10 = puVar3[2];
+          puVar9[2] = *(uint *)(&DAT_822cfe70 + (uVar10 >> 0x16 & 0x3fc)) ^
+                      *(uint *)(&DAT_822d0270 + (uVar10 >> 0xe & 0x3fc)) ^
+                      *(uint *)(&DAT_822d0670 + (uVar10 >> 6 & 0x3fc)) ^
+                      *(uint *)(&DAT_822d0a70 + (uVar10 & 0xff) * 4);
+          uVar10 = puVar3[3];
+          puVar9[3] = *(uint *)(&DAT_822cfe70 + (uVar10 >> 0x16 & 0x3fc)) ^
+                      *(uint *)(&DAT_822d0270 + (uVar10 >> 0xe & 0x3fc)) ^
+                      *(uint *)(&DAT_822d0670 + (uVar10 >> 6 & 0x3fc)) ^
+                      *(uint *)(&DAT_822d0a70 + (uVar10 & 0xff) * 4);
+        } while (iVar6 < (int)puVar1[0x78]);
+      }
+      uVar2 = 0;
+      puVar9[4] = puVar3[-4];
+      puVar9[5] = puVar3[-3];
+      puVar9[6] = puVar3[-2];
+      puVar9[7] = puVar3[-1];
+    }
+    else {
+      uVar2 = 4;
+    }
+  }
+  else {
+    uVar2 = 3;
+  }
+  return uVar2;
 }
 
 
 // 082CACA78  rijndael_ecb_encrypt  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtomcrypt-1.17/src/ciphers/aes/aes.c:291)
 
-void rijndael_ecb_encrypt(void)
+void rijndael_ecb_encrypt(undefined8 param_1,undefined1 *param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr();
+  uint uVar1;
+  uint uVar2;
+  uint uVar3;
+  uint *puVar4;
+  uint uVar5;
+  uint uVar6;
+  longlong lVar7;
+  uint *puVar8;
+  uint uVar9;
+  uint uVar10;
+  uint local_a0;
+  
+  puVar4 = (uint *)__savegprlr();
+  puVar8 = (uint *)param_3;
+  uVar10 = puVar4[1] ^ puVar8[1];
+  uVar5 = puVar4[2] ^ puVar8[2];
+  uVar6 = *puVar4 ^ *puVar8;
+  uVar9 = puVar4[3] ^ puVar8[3];
+  uVar1 = *(uint *)(&DAT_822cda70 + (uVar5 >> 6 & 0x3fc)) ^
+          *(uint *)(&DAT_822cd670 + (uVar10 >> 0xe & 0x3fc)) ^
+          *(uint *)(&DAT_822cc670 + (uVar6 >> 0x16 & 0x3fc)) ^
+          *(uint *)(&DAT_822cde70 + (uVar9 & 0xff) * 4) ^ puVar8[4];
+  lVar7 = (longlong)((int)puVar8[0x78] >> 1);
+  uVar2 = *(uint *)(&DAT_822cda70 + (uVar9 >> 6 & 0x3fc)) ^
+          *(uint *)(&DAT_822cd670 + (uVar5 >> 0xe & 0x3fc)) ^
+          *(uint *)(&DAT_822cc670 + (uVar10 >> 0x16 & 0x3fc)) ^
+          *(uint *)(&DAT_822cde70 + (uVar6 & 0xff) * 4) ^ puVar8[5];
+  uVar3 = *(uint *)(&DAT_822cd670 + (uVar9 >> 0xe & 0x3fc)) ^
+          *(uint *)(&DAT_822cc670 + (uVar5 >> 0x16 & 0x3fc)) ^
+          *(uint *)(&DAT_822cda70 + (uVar6 >> 6 & 0x3fc)) ^
+          *(uint *)(&DAT_822cde70 + (uVar10 & 0xff) * 4) ^ puVar8[6];
+  uVar6 = *(uint *)(&DAT_822cc670 + (uVar9 >> 0x16 & 0x3fc)) ^
+          *(uint *)(&DAT_822cda70 + (uVar10 >> 6 & 0x3fc)) ^
+          *(uint *)(&DAT_822cd670 + (uVar6 >> 0xe & 0x3fc)) ^
+          *(uint *)(&DAT_822cde70 + (uVar5 & 0xff) * 4) ^ puVar8[7];
+  param_3 = param_3 + 0x20;
+  puVar8 = (uint *)param_3;
+  while (lVar7 = lVar7 + -1, lVar7 != 0) {
+    local_a0 = uVar2 >> 0xe & 0x3fc;
+    puVar4 = (uint *)param_3;
+    uVar5 = *(uint *)(&DAT_822cd670 + (uVar6 >> 0xe & 0x3fc)) ^
+            *(uint *)(&DAT_822cc670 + (uVar3 >> 0x16 & 0x3fc)) ^
+            *(uint *)(&DAT_822cda70 + (uVar1 >> 6 & 0x3fc)) ^
+            *(uint *)(&DAT_822cde70 + ((uVar2 & 0xff) << 2)) ^ puVar4[2];
+    uVar9 = *(uint *)(&DAT_822cda70 + (uVar6 >> 6 & 0x3fc)) ^
+            *(uint *)(&DAT_822cd670 + (uVar3 >> 0xe & 0x3fc)) ^
+            *(uint *)(&DAT_822cc670 + (uVar2 >> 0x16 & 0x3fc)) ^
+            *(uint *)(&DAT_822cde70 + ((uVar1 & 0xff) << 2)) ^ puVar4[1];
+    uVar10 = *(uint *)(&DAT_822cc670 + (uVar6 >> 0x16 & 0x3fc)) ^
+             *(uint *)(&DAT_822cda70 + (uVar2 >> 6 & 0x3fc)) ^
+             *(uint *)(&DAT_822cd670 + (uVar1 >> 0xe & 0x3fc)) ^
+             *(uint *)(&DAT_822cde70 + ((uVar3 & 0xff) << 2)) ^ puVar4[3];
+    uVar6 = *(uint *)(&DAT_822cda70 + (uVar3 >> 6 & 0x3fc)) ^ *(uint *)(&DAT_822cd670 + local_a0) ^
+            *(uint *)(&DAT_822cc670 + (uVar1 >> 0x16 & 0x3fc)) ^
+            *(uint *)(&DAT_822cde70 + ((uVar6 & 0xff) << 2)) ^ *puVar4;
+    uVar2 = *(uint *)(&DAT_822cda70 + (uVar10 >> 6 & 0x3fc)) ^
+            *(uint *)(&DAT_822cd670 + (uVar5 >> 0xe & 0x3fc)) ^
+            *(uint *)(&DAT_822cc670 + (uVar9 >> 0x16 & 0x3fc)) ^
+            *(uint *)(&DAT_822cde70 + (uVar6 & 0xff) * 4) ^ puVar4[5];
+    uVar3 = *(uint *)(&DAT_822cd670 + (uVar10 >> 0xe & 0x3fc)) ^
+            *(uint *)(&DAT_822cc670 + (uVar5 >> 0x16 & 0x3fc)) ^
+            *(uint *)(&DAT_822cda70 + (uVar6 >> 6 & 0x3fc)) ^
+            *(uint *)(&DAT_822cde70 + (uVar9 & 0xff) * 4) ^ puVar4[6];
+    uVar1 = *(uint *)(&DAT_822cda70 + (uVar5 >> 6 & 0x3fc)) ^
+            *(uint *)(&DAT_822cd670 + (uVar9 >> 0xe & 0x3fc)) ^
+            *(uint *)(&DAT_822cc670 + (uVar6 >> 0x16 & 0x3fc)) ^
+            *(uint *)(&DAT_822cde70 + (uVar10 & 0xff) * 4) ^ puVar4[4];
+    param_3 = param_3 + 0x20;
+    puVar8 = (uint *)param_3;
+    uVar6 = *(uint *)(&DAT_822cc670 + (uVar10 >> 0x16 & 0x3fc)) ^
+            *(uint *)(&DAT_822cda70 + (uVar9 >> 6 & 0x3fc)) ^
+            *(uint *)(&DAT_822cd670 + (uVar6 >> 0xe & 0x3fc)) ^
+            *(uint *)(&DAT_822cde70 + (uVar5 & 0xff) * 4) ^ puVar4[7];
+  }
+  uVar5 = *(uint *)(&DAT_822ce670 + (uVar3 >> 6 & 0x3fc)) ^
+          *(uint *)(&DAT_822cea70 + (uVar2 >> 0xe & 0x3fc)) ^
+          *(uint *)(&DAT_822cee70 + (uVar1 >> 0x16 & 0x3fc)) ^
+          *(uint *)(&DAT_822ce270 + ((uVar6 & 0xff) << 2)) ^ *puVar8;
+  param_2[3] = (char)uVar5;
+  *param_2 = (char)(uVar5 >> 0x18);
+  param_2[1] = (char)(uVar5 >> 0x10);
+  param_2[2] = (char)(uVar5 >> 8);
+  uVar5 = *(uint *)(&DAT_822ce670 + (uVar6 >> 6 & 0x3fc)) ^
+          *(uint *)(&DAT_822cea70 + (uVar3 >> 0xe & 0x3fc)) ^
+          *(uint *)(&DAT_822cee70 + (uVar2 >> 0x16 & 0x3fc)) ^
+          *(uint *)(&DAT_822ce270 + ((uVar1 & 0xff) << 2)) ^ puVar8[1];
+  param_2[7] = (char)uVar5;
+  param_2[4] = (char)(uVar5 >> 0x18);
+  param_2[5] = (char)(uVar5 >> 0x10);
+  param_2[6] = (char)(uVar5 >> 8);
+  uVar5 = *(uint *)(&DAT_822cea70 + (uVar6 >> 0xe & 0x3fc)) ^
+          *(uint *)(&DAT_822cee70 + (uVar3 >> 0x16 & 0x3fc)) ^
+          *(uint *)(&DAT_822ce670 + (uVar1 >> 6 & 0x3fc)) ^
+          *(uint *)(&DAT_822ce270 + ((uVar2 & 0xff) << 2)) ^ puVar8[2];
+  param_2[0xb] = (char)uVar5;
+  param_2[8] = (char)(uVar5 >> 0x18);
+  param_2[9] = (char)(uVar5 >> 0x10);
+  param_2[10] = (char)(uVar5 >> 8);
+  uVar1 = *(uint *)(&DAT_822cee70 + (uVar6 >> 0x16 & 0x3fc)) ^
+          *(uint *)(&DAT_822ce670 + (uVar2 >> 6 & 0x3fc)) ^
+          *(uint *)(&DAT_822cea70 + (uVar1 >> 0xe & 0x3fc)) ^
+          *(uint *)(&DAT_822ce270 + ((uVar3 & 0xff) << 2)) ^ puVar8[3];
+  param_2[0xf] = (char)uVar1;
+  param_2[0xc] = (char)(uVar1 >> 0x18);
+  param_2[0xd] = (char)(uVar1 >> 0x10);
+  param_2[0xe] = (char)(uVar1 >> 8);
+  __restgprlr(0);
+  return;
 }
 
 
 // 082CAD030  rijndael_ecb_decrypt  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtomcrypt-1.17/src/ciphers/aes/aes.c:470)
 
-void rijndael_ecb_decrypt(void)
+void rijndael_ecb_decrypt(undefined8 param_1,undefined1 *param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr();
+  int iVar1;
+  uint uVar2;
+  uint uVar3;
+  uint *puVar5;
+  uint uVar6;
+  ulonglong uVar4;
+  uint uVar7;
+  uint uVar8;
+  uint uVar9;
+  uint uVar10;
+  longlong lVar11;
+  
+  puVar5 = (uint *)__savegprlr();
+  iVar1 = (int)param_3;
+  uVar9 = puVar5[3] ^ *(uint *)(iVar1 + 0xfc);
+  uVar7 = puVar5[2] ^ *(uint *)(iVar1 + 0xf8);
+  uVar10 = *puVar5 ^ *(uint *)(iVar1 + 0xf0);
+  uVar6 = puVar5[1] ^ *(uint *)(iVar1 + 0xf4);
+  uVar2 = *(uint *)(&DAT_822cf270 + (uVar9 >> 0xe & 0x3fc)) ^
+          *(uint *)(&DAT_822cf670 + (uVar7 >> 6 & 0x3fc)) ^
+          *(uint *)(&DAT_822cce70 + (uVar10 >> 0x16 & 0x3fc)) ^
+          *(uint *)(&DAT_822cfa70 + (uVar6 & 0xff) * 4) ^ *(uint *)(iVar1 + 0x100);
+  uVar8 = *(uint *)(&DAT_822cf670 + (uVar9 >> 6 & 0x3fc)) ^
+          *(uint *)(&DAT_822cce70 + (uVar6 >> 0x16 & 0x3fc)) ^
+          *(uint *)(&DAT_822cf270 + (uVar10 >> 0xe & 0x3fc)) ^
+          *(uint *)(&DAT_822cfa70 + (uVar7 & 0xff) * 4) ^ *(uint *)(iVar1 + 0x104);
+  lVar11 = (longlong)(*(int *)(iVar1 + 0x1e0) >> 1);
+  uVar3 = *(uint *)(&DAT_822cce70 + (uVar7 >> 0x16 & 0x3fc)) ^
+          *(uint *)(&DAT_822cf270 + (uVar6 >> 0xe & 0x3fc)) ^
+          *(uint *)(&DAT_822cf670 + (uVar10 >> 6 & 0x3fc)) ^
+          *(uint *)(&DAT_822cfa70 + (uVar9 & 0xff) * 4) ^ *(uint *)(iVar1 + 0x108);
+  uVar6 = *(uint *)(&DAT_822cce70 + (uVar9 >> 0x16 & 0x3fc)) ^
+          *(uint *)(&DAT_822cf270 + (uVar7 >> 0xe & 0x3fc)) ^
+          *(uint *)(&DAT_822cf670 + (uVar6 >> 6 & 0x3fc)) ^
+          *(uint *)(&DAT_822cfa70 + (uVar10 & 0xff) * 4) ^ *(uint *)(iVar1 + 0x10c);
+  param_3 = param_3 + 0x110;
+  puVar5 = (uint *)param_3;
+  while (lVar11 = lVar11 + -1, lVar11 != 0) {
+    puVar5 = (uint *)param_3;
+    uVar7 = *(uint *)(&DAT_822cce70 + (uVar6 >> 0x16 & 0x3fc)) ^
+            *(uint *)(&DAT_822cf270 + (uVar3 >> 0xe & 0x3fc)) ^
+            *(uint *)(&DAT_822cf670 + (uVar8 >> 6 & 0x3fc)) ^
+            *(uint *)(&DAT_822cfa70 + ((uVar2 & 0xff) << 2)) ^ puVar5[3];
+    uVar9 = *(uint *)(&DAT_822cce70 + (uVar3 >> 0x16 & 0x3fc)) ^
+            *(uint *)(&DAT_822cf270 + (uVar8 >> 0xe & 0x3fc)) ^
+            *(uint *)(&DAT_822cf670 + (uVar2 >> 6 & 0x3fc)) ^
+            *(uint *)(&DAT_822cfa70 + ((uVar6 & 0xff) << 2)) ^ puVar5[2];
+    uVar10 = *(uint *)(&DAT_822cf670 + (uVar6 >> 6 & 0x3fc)) ^
+             *(uint *)(&DAT_822cce70 + (uVar8 >> 0x16 & 0x3fc)) ^
+             *(uint *)(&DAT_822cf270 + (uVar2 >> 0xe & 0x3fc)) ^
+             *(uint *)(&DAT_822cfa70 + ((uVar3 & 0xff) << 2)) ^ puVar5[1];
+    uVar2 = *(uint *)(&DAT_822cf270 + (uVar6 >> 0xe & 0x3fc)) ^
+            *(uint *)(&DAT_822cf670 + (uVar3 >> 6 & 0x3fc)) ^
+            *(uint *)(&DAT_822cce70 + (uVar2 >> 0x16 & 0x3fc)) ^
+            *(uint *)(&DAT_822cfa70 + (uVar8 & 0xff) * 4) ^ *puVar5;
+    uVar6 = *(uint *)(&DAT_822cce70 + (uVar7 >> 0x16 & 0x3fc)) ^
+            *(uint *)(&DAT_822cf270 + (uVar9 >> 0xe & 0x3fc)) ^
+            *(uint *)(&DAT_822cf670 + (uVar10 >> 6 & 0x3fc)) ^
+            *(uint *)(&DAT_822cfa70 + (uVar2 & 0xff) * 4) ^ puVar5[7];
+    uVar8 = *(uint *)(&DAT_822cf670 + (uVar7 >> 6 & 0x3fc)) ^
+            *(uint *)(&DAT_822cce70 + (uVar10 >> 0x16 & 0x3fc)) ^
+            *(uint *)(&DAT_822cf270 + (uVar2 >> 0xe & 0x3fc)) ^
+            *(uint *)(&DAT_822cfa70 + (uVar9 & 0xff) * 4) ^ puVar5[5];
+    uVar3 = *(uint *)(&DAT_822cce70 + (uVar9 >> 0x16 & 0x3fc)) ^
+            *(uint *)(&DAT_822cf270 + (uVar10 >> 0xe & 0x3fc)) ^
+            *(uint *)(&DAT_822cf670 + (uVar2 >> 6 & 0x3fc)) ^
+            *(uint *)(&DAT_822cfa70 + (uVar7 & 0xff) * 4) ^ puVar5[6];
+    uVar2 = *(uint *)(&DAT_822cf270 + (uVar7 >> 0xe & 0x3fc)) ^
+            *(uint *)(&DAT_822cf670 + (uVar9 >> 6 & 0x3fc)) ^
+            *(uint *)(&DAT_822cce70 + (uVar2 >> 0x16 & 0x3fc)) ^
+            *(uint *)(&DAT_822cfa70 + (uVar10 & 0xff) * 4) ^ puVar5[4];
+    param_3 = param_3 + 0x20;
+    puVar5 = (uint *)param_3;
+  }
+  uVar4 = ((ulonglong)*(uint *)(&DAT_822cd270 + (uVar2 >> 0x16 & 0x3fc)) & 0xff000000 |
+          (ulonglong)*(uint *)(&DAT_822cd270 + (uVar3 >> 6 & 0x3fc)) & 0xff00 |
+          (ulonglong)*(uint *)(&DAT_822cd270 + (uVar6 >> 0xe & 0x3fc)) & 0xff0000) ^
+          (ulonglong)(byte)(&DAT_822cd273)[(uVar8 & 0xff) * 4] ^ (ulonglong)*puVar5;
+  param_2[3] = (char)uVar4;
+  *param_2 = (char)(uVar4 >> 0x18);
+  param_2[1] = (char)(uVar4 >> 0x10);
+  param_2[2] = (char)(uVar4 >> 8);
+  uVar4 = ((ulonglong)*(uint *)(&DAT_822cd270 + (uVar8 >> 0x16 & 0x3fc)) & 0xff000000 |
+          (ulonglong)*(uint *)(&DAT_822cd270 + (uVar6 >> 6 & 0x3fc)) & 0xff00 |
+          (ulonglong)*(uint *)(&DAT_822cd270 + (uVar2 >> 0xe & 0x3fc)) & 0xff0000) ^
+          (ulonglong)(byte)(&DAT_822cd273)[(uVar3 & 0xff) << 2] ^ (ulonglong)puVar5[1];
+  param_2[7] = (char)uVar4;
+  param_2[4] = (char)(uVar4 >> 0x18);
+  param_2[5] = (char)(uVar4 >> 0x10);
+  param_2[6] = (char)(uVar4 >> 8);
+  uVar4 = ((ulonglong)*(uint *)(&DAT_822cd270 + (uVar2 >> 6 & 0x3fc)) & 0xff00 |
+          (ulonglong)*(uint *)(&DAT_822cd270 + (uVar3 >> 0x16 & 0x3fc)) & 0xff000000 |
+          (ulonglong)*(uint *)(&DAT_822cd270 + (uVar8 >> 0xe & 0x3fc)) & 0xff0000) ^
+          (ulonglong)(byte)(&DAT_822cd273)[(uVar6 & 0xff) << 2] ^ (ulonglong)puVar5[2];
+  param_2[0xb] = (char)uVar4;
+  param_2[8] = (char)(uVar4 >> 0x18);
+  param_2[9] = (char)(uVar4 >> 0x10);
+  param_2[10] = (char)(uVar4 >> 8);
+  uVar4 = ((ulonglong)*(uint *)(&DAT_822cd270 + (uVar8 >> 6 & 0x3fc)) & 0xff00 |
+          (ulonglong)*(uint *)(&DAT_822cd270 + (uVar6 >> 0x16 & 0x3fc)) & 0xff000000 |
+          (ulonglong)*(uint *)(&DAT_822cd270 + (uVar3 >> 0xe & 0x3fc)) & 0xff0000) ^
+          (ulonglong)(byte)(&DAT_822cd273)[(uVar2 & 0xff) << 2] ^ (ulonglong)puVar5[3];
+  param_2[0xf] = (char)uVar4;
+  param_2[0xc] = (char)(uVar4 >> 0x18);
+  param_2[0xd] = (char)(uVar4 >> 0x10);
+  param_2[0xe] = (char)(uVar4 >> 8);
+  __restgprlr(0);
+  return;
 }
 
 

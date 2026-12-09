@@ -17,8 +17,18 @@ void bdAntiCheatChallenges__bdAntiCheatChallenges(undefined4 *param_1)
 void bdAntiCheatChallenges___bdAntiCheatChallenges(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  undefined4 *puVar2;
+  
+  puVar2 = (undefined4 *)FUN_82c7e52c();
+  *puVar2 = &PTR_bdAntiCheatChallenges___scalar_deleting_destructor__822b8640;
+  iVar1 = puVar2[2];
+  if (iVar1 != 0) {
+    bdArray<bdAntiCheatChallenge>__clear(iVar1);
+    bdMemory__deallocate(iVar1);
+  }
+  bdReferencable___bdReferencable(puVar2);
+  return;
 }
 
 
@@ -33,11 +43,49 @@ void bdAntiCheatChallenge__operator_delete(void)
 
 // 082C6A8C0  bdAntiCheatChallenges::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdAntiCheat/bdAntiCheatChallenges.cpp:27)
 
-void bdAntiCheatChallenges__deserialize(void)
+/* WARNING: Removing unreachable block (ram,0x82c6a960) */
+/* WARNING: Removing unreachable block (ram,0x82c6a968) */
+/* WARNING: Removing unreachable block (ram,0x82c6a988) */
+/* WARNING: Removing unreachable block (ram,0x82c6a98c) */
+/* WARNING: Removing unreachable block (ram,0x82c6a99c) */
+/* WARNING: Removing unreachable block (ram,0x82c6a9a0) */
+/* WARNING: Removing unreachable block (ram,0x82c6a9a8) */
+
+char bdAntiCheatChallenges__deserialize(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  int iVar3;
+  char cVar5;
+  ulonglong uVar2;
+  undefined4 uVar4;
+  char cVar6;
+  undefined1 local_60 [16];
+  undefined1 auStack_50 [80];
+  
+  iVar3 = FUN_82c7e528();
+  iVar1 = *(int *)(iVar3 + 8);
+  bdAntiCheatChallenge__bdAntiCheatChallenge(auStack_50);
+  if (iVar1 == 0) {
+    cVar5 = bdByteBuffer__readUInt16(*(undefined4 *)param_2,local_60);
+    cVar6 = '\x01';
+    if (cVar5 != '\0') goto LAB_82c6a91c;
+  }
+  cVar6 = '\0';
+LAB_82c6a91c:
+  if (cVar6 != '\0') {
+    uVar2 = bdMemory__allocate(0xc);
+    if ((uVar2 & 0xffffffff) == 0) {
+      uVar4 = 0;
+    }
+    else {
+      uVar4 = bdArray<bdAntiCheatChallenge>__bdArray<bdAntiCheatChallenge>(uVar2,0,auStack_50);
+    }
+    *(undefined4 *)(iVar3 + 8) = uVar4;
+  }
+  bdAntiCheatChallenge___bdAntiCheatChallenge(auStack_50);
+  bdReference<bdByteBuffer>___bdReference<bdByteBuffer>(param_2);
+  return cVar6;
 }
 
 
@@ -87,7 +135,6 @@ longlong bdArray<bdAntiCheatChallenge>__operator__(uint *param_1,ulonglong param
 
 {
   if ((ulonglong)param_1[2] <= (param_2 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8223d960,0x68,0,0xffffffff82001044,0xffffffff8223d924,
                     0xffffffff8223d934);
   }
@@ -111,11 +158,25 @@ void bdArray<bdAntiCheatChallenge>__clear(undefined4 *param_1)
 
 // 082C6A678  bdArray<bdAntiCheatChallenge>::copyConstructArrayObject  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdarray.inl:479)
 
-void bdArray<bdAntiCheatChallenge>__copyConstructArrayObject(void)
+void bdArray<bdAntiCheatChallenge>__copyConstructArrayObject
+               (undefined8 param_1,longlong param_2,undefined8 param_3,uint param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
+  longlong lVar1;
+  ulonglong uVar2;
+  
   FUN_82c7e524();
+  uVar2 = 0;
+  if (param_4 != 0) {
+    do {
+      lVar1 = uVar2 * 0x28 + param_2;
+      if (lVar1 != 0) {
+        bdAntiCheatChallenge__bdAntiCheatChallenge(lVar1,param_3);
+      }
+      uVar2 = uVar2 + 1;
+    } while ((uVar2 & 0xffffffff) < (ulonglong)param_4);
+  }
+  return;
 }
 
 

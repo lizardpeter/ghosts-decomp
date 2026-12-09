@@ -21,12 +21,56 @@ void SentientScr_ReadOnly(int param_1,undefined4 *param_2)
   undefined8 uVar1;
   
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820953c8,0x114,0,0xffffffff82000bdc,0xffffffff82069994);
   }
   uVar1 = SL_ConvertToString(*(undefined2 *)*param_2);
   va(0xffffffff820953a0,uVar1);
   Scr_Error();
+  return;
+}
+
+
+// 082604CC0  SentientScr_SetTeam  (game/sentient_fields.cpp:287)
+
+void SentientScr_SetTeam(ulonglong param_1)
+
+{
+  undefined8 uVar1;
+  
+  if ((param_1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff820953c8,0x120,0,0xffffffff82000bdc,0xffffffff82069994);
+  }
+  Scr_GetConstString(0);
+  uVar1 = Com_TeamFromString();
+  Sentient_SetTeam(param_1,uVar1);
+  return;
+}
+
+
+// 082604D30  SentientScr_GetTeam  (game/sentient_fields.cpp:300)
+
+void SentientScr_GetTeam(void)
+
+{
+  int iVar1;
+  undefined2 *local_40 [4];
+  undefined2 *local_30;
+  undefined2 *local_2c;
+  
+  iVar1 = FUN_82a8cfdc();
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff820953c8,0x12d,0,0xffffffff82000bdc,0xffffffff82069994);
+  }
+  if ((*(int *)(iVar1 + 8) < 1) || (5 < *(int *)(iVar1 + 8))) {
+    MyAssertHandler(0xffffffff820953c8,0x134,0,0xffffffff82000bdc,0xffffffff8209541c);
+  }
+  local_2c = &DAT_839940b4;
+  local_40[1] = &DAT_8399409a;
+  local_40[2] = &DAT_83994092;
+  local_40[3] = &DAT_83994402;
+  local_30 = &DAT_839943ec;
+  local_40[0] = (undefined2 *)0x0;
+  Scr_AddConstString(*local_40[*(int *)(iVar1 + 8)]);
   return;
 }
 
@@ -43,41 +87,72 @@ void GScr_AddFieldsForSentient(void)
   FUN_82a8cfc4();
   ppuVar3 = &PTR_DAT_820951f0;
   iVar2 = 0;
-  while( true ) {
+  do {
     uVar1 = iVar2 / 0x18;
     if ((uVar1 & 0xe000) != 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff820953c8,0x17a,0,0xffffffff82000bdc,0xffffffff82071dc4);
     }
-    if (uVar1 != (uVar1 & 0xffff)) break;
+    if (uVar1 != (uVar1 & 0xffff)) {
+      MyAssertHandler(0xffffffff820953c8,0x17b,0,0xffffffff82000bdc,0xffffffff82071de4);
+    }
     Scr_AddClassField(0,*(undefined2 *)*ppuVar3,ppuVar3[1],uVar1 & 0xffff | 0x2000);
     ppuVar3 = ppuVar3 + 6;
     iVar2 = iVar2 + 0x18;
-    if (*ppuVar3 == (undefined *)0x0) {
-      return;
-    }
-  }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff820953c8,0x17b,0,0xffffffff82000bdc,0xffffffff82071de4);
+  } while (*ppuVar3 != (undefined *)0x0);
+  return;
 }
 
 
 // 082604EC8  Scr_SetSentientField  (game/sentient_fields.cpp:391)
 
-void Scr_SetSentientField(void)
+void Scr_SetSentientField(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int iVar1;
+  ulonglong uVar2;
+  
+  uVar2 = FUN_82a8cfd8();
+  if ((uVar2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff820953c8,0x18a,0,0xffffffff82000bdc,0xffffffff82068874);
+  }
+  if (0x10 < (param_2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff820953c8,0x18b,0,0xffffffff82000bdc,0xffffffff820766f0);
+  }
+  iVar1 = (int)param_2 * 0x18;
+  if ((code *)(&PTR_SentientScr_SetTeam_82095200)[(int)param_2 * 6] == (code *)0x0) {
+    Scr_SetGenericField(uVar2,*(undefined4 *)(&DAT_820951fc + iVar1),
+                        *(undefined4 *)(&DAT_820951f8 + iVar1));
+  }
+  else {
+    (*(code *)(&PTR_SentientScr_SetTeam_82095200)[(int)param_2 * 6])();
+  }
+  return;
 }
 
 
 // 082604F80  Scr_GetSentientField  (game/sentient_fields.cpp:415)
 
-void Scr_GetSentientField(void)
+void Scr_GetSentientField(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int iVar1;
+  ulonglong uVar2;
+  
+  uVar2 = FUN_82a8cfd8();
+  if ((uVar2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff820953c8,0x1a2,0,0xffffffff82000bdc,0xffffffff82068874);
+  }
+  if (0x10 < (param_2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff820953c8,0x1a3,0,0xffffffff82000bdc,0xffffffff820766f0);
+  }
+  iVar1 = (int)param_2 * 0x18;
+  if ((code *)(&PTR_SentientScr_GetTeam_82095204)[(int)param_2 * 6] == (code *)0x0) {
+    Scr_GetGenericField(uVar2,*(undefined4 *)(&DAT_820951fc + iVar1),
+                        *(undefined4 *)(&DAT_820951f8 + iVar1));
+  }
+  else {
+    (*(code *)(&PTR_SentientScr_GetTeam_82095204)[(int)param_2 * 6])();
+  }
+  return;
 }
 

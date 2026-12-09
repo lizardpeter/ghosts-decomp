@@ -3,3 +3,78 @@
 ; 082A85408  der_decode_printable_string  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtomcrypt-1.17/src/pk/asn1/der/printable_string/der_decode_printable_string.c:31)
   082A85408  7D8802A6             mfspr r12,LR
   082A8540C  48007BC9             bl 0x82a8cfd4
+  082A85410  9421FF80             stwu r1,-0x80(r1)
+  082A85414  7CBC2B78             or r28,r5,r5
+  082A85418  7CDB3378             or r27,r6,r6
+  082A8541C  2B040002             cmplwi cr6,r4,0x2
+  082A85420  40980010             bge cr6,0x82a85430
+LAB_82a85424:
+  082A85424  38600007             li r3,0x7
+  082A85428  38210080             addi r1,r1,0x80
+  082A8542C  48007BF8             b 0x82a8d024
+LAB_82a85430:
+  082A85430  89630000             lbz r11,0x0(r3)
+  082A85434  556A06FE             rlwinm r10,r11,0x0,0x1b,0x1f
+  082A85438  2B0A0013             cmplwi cr6,r10,0x13
+  082A8543C  409AFFE8             bne cr6,0x82a85424
+  082A85440  89630001             lbz r11,0x1(r3)
+  082A85444  556A0030             rlwinm r10,r11,0x0,0x0,0x18
+  082A85448  2B0A0000             cmplwi cr6,r10,0x0
+  082A8544C  419A0048             beq cr6,0x82a85494
+  082A85450  556B067E             rlwinm r11,r11,0x0,0x19,0x1f
+  082A85454  2B0B0000             cmplwi cr6,r11,0x0
+  082A85458  419AFFCC             beq cr6,0x82a85424
+  082A8545C  2B0B0003             cmplwi cr6,r11,0x3
+  082A85460  4199FFC4             bgt cr6,0x82a85424
+  082A85464  394B0001             addi r10,r11,0x1
+  082A85468  7F0A2040             cmplw cr6,r10,r4
+  082A8546C  4199FFB8             bgt cr6,0x82a85424
+  082A85470  7D6903A6             mtspr CTR,r11
+  082A85474  3BC00000             li r30,0x0
+  082A85478  39600002             li r11,0x2
+LAB_82a8547c:
+  082A8547C  7D4B18AE             lbzx r10,r11,r3
+  082A85480  57C9402E             rlwinm r9,r30,0x8,0x0,0x17
+  082A85484  396B0001             addi r11,r11,0x1
+  082A85488  7D5E4B78             or r30,r10,r9
+  082A8548C  4200FFF0             bdnz 0x82a8547c
+  082A85490  4800000C             b 0x82a8549c
+LAB_82a85494:
+  082A85494  557E067E             rlwinm r30,r11,0x0,0x19,0x1f
+  082A85498  39600002             li r11,0x2
+LAB_82a8549c:
+  082A8549C  815B0000             lwz r10,0x0(r27)
+  082A854A0  7F1E5040             cmplw cr6,r30,r10
+  082A854A4  40990014             ble cr6,0x82a854b8
+  082A854A8  93DB0000             stw r30,0x0(r27)
+  082A854AC  38600006             li r3,0x6
+  082A854B0  38210080             addi r1,r1,0x80
+  082A854B4  48007B70             b 0x82a8d024
+LAB_82a854b8:
+  082A854B8  7D5E5A14             add r10,r30,r11
+  082A854BC  7F0A2040             cmplw cr6,r10,r4
+  082A854C0  4199FF64             bgt cr6,0x82a85424
+  082A854C4  3BE00000             li r31,0x0
+  082A854C8  2B1E0000             cmplwi cr6,r30,0x0
+  082A854CC  419A0030             beq cr6,0x82a854fc
+  082A854D0  7D6B1A14             add r11,r11,r3
+  082A854D4  3BABFFFF             subi r29,r11,0x1
+LAB_82a854d8:
+  082A854D8  8C7D0001             lbzu r3,0x1(r29)
+  082A854DC  4BFFFE15             bl 0x82a852f0
+  082A854E0  2F03FFFF             cmpwi cr6,r3,-0x1
+  082A854E4  419A0028             beq cr6,0x82a8550c
+  082A854E8  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  082A854EC  7D7FE1AE             stbx r11,r31,r28
+  082A854F0  3BFF0001             addi r31,r31,0x1
+  082A854F4  7F1FF040             cmplw cr6,r31,r30
+  082A854F8  4198FFE0             blt cr6,0x82a854d8
+LAB_82a854fc:
+  082A854FC  93FB0000             stw r31,0x0(r27)
+  082A85500  38600000             li r3,0x0
+  082A85504  38210080             addi r1,r1,0x80
+  082A85508  48007B1C             b 0x82a8d024
+LAB_82a8550c:
+  082A8550C  38600010             li r3,0x10
+  082A85510  38210080             addi r1,r1,0x80
+  082A85514  48007B10             b 0x82a8d024

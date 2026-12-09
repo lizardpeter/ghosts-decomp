@@ -3,10 +3,113 @@
 ; 082B70E40  vp8_variance  (WebM_atvi_opt/vpx/vp8/encoder/variance_c.c:76)
   082B70E40  7D8802A6             mfspr r12,LR
   082B70E44  4810D6E5             bl 0x82c7e528
+  082B70E48  39600000             li r11,0x0
+  082B70E4C  2F080000             cmpwi cr6,r8,0x0
+  082B70E50  916A0000             stw r11,0x0(r10)
+  082B70E54  91690000             stw r11,0x0(r9)
+  082B70E58  4099005C             ble cr6,0x82b70eb4
+  082B70E5C  7D1D4378             or r29,r8,r8
+LAB_82b70e60:
+  082B70E60  2F070000             cmpwi cr6,r7,0x0
+  082B70E64  40990040             ble cr6,0x82b70ea4
+  082B70E68  7CAB2B78             or r11,r5,r5
+  082B70E6C  7CE903A6             mtspr CTR,r7
+  082B70E70  7FC51850             subf r30,r5,r3
+LAB_82b70e74:
+  082B70E74  7D1E58AE             lbzx r8,r30,r11
+  082B70E78  8B8B0000             lbz r28,0x0(r11)
+  082B70E7C  396B0001             addi r11,r11,0x1
+  082B70E80  83EA0000             lwz r31,0x0(r10)
+  082B70E84  7D1C4050             subf r8,r28,r8
+  082B70E88  7FFF4214             add r31,r31,r8
+  082B70E8C  7D0841D6             mullw r8,r8,r8
+  082B70E90  93EA0000             stw r31,0x0(r10)
+  082B70E94  83E90000             lwz r31,0x0(r9)
+  082B70E98  7D08FA14             add r8,r8,r31
+  082B70E9C  91090000             stw r8,0x0(r9)
+  082B70EA0  4200FFD4             bdnz 0x82b70e74
+LAB_82b70ea4:
+  082B70EA4  37BDFFFF             subic. r29,r29,0x1
+  082B70EA8  7C632214             add r3,r3,r4
+  082B70EAC  7CA53214             add r5,r5,r6
+  082B70EB0  4082FFB0             bne 0x82b70e60
+LAB_82b70eb4:
+  082B70EB4  4810D6C4             b 0x82c7e578
 
 ; 082B70EB8  vp8_variance16x16_c  (WebM_atvi_opt/vpx/vp8/encoder/variance_c.c:140)
   082B70EB8  7D8802A6             mfspr r12,LR
   082B70EBC  4810D635             bl 0x82c7e4f0
+  082B70EC0  90C1002C             stw r6,0x2c(r1)
+  082B70EC4  7CBF2B78             or r31,r5,r5
+  082B70EC8  90E10034             stw r7,0x34(r1)
+  082B70ECC  3AE00000             li r23,0x0
+  082B70ED0  3B000000             li r24,0x0
+  082B70ED4  38630002             addi r3,r3,0x2
+  082B70ED8  38C00010             li r6,0x10
+LAB_82b70edc:
+  082B70EDC  39400004             li r10,0x4
+  082B70EE0  3ADF0002             addi r22,r31,0x2
+  082B70EE4  7D3F1850             subf r9,r31,r3
+  082B70EE8  39600000             li r11,0x0
+  082B70EEC  3B400000             li r26,0x0
+  082B70EF0  3B800000             li r28,0x0
+  082B70EF4  7D4903A6             mtspr CTR,r10
+  082B70EF8  3BC00000             li r30,0x0
+  082B70EFC  3B200000             li r25,0x0
+  082B70F00  3B600000             li r27,0x0
+  082B70F04  3BA00000             li r29,0x0
+  082B70F08  3A23FFFF             subi r17,r3,0x1
+  082B70F0C  3A16FFFF             subi r16,r22,0x1
+  082B70F10  39E30001             addi r15,r3,0x1
+  082B70F14  39D60001             addi r14,r22,0x1
+  082B70F18  38E9FFFE             subi r7,r9,0x2
+LAB_82b70f1c:
+  082B70F1C  7D3158AE             lbzx r9,r17,r11
+  082B70F20  7D4BFA14             add r10,r11,r31
+  082B70F24  7CB058AE             lbzx r5,r16,r11
+  082B70F28  7EA358AE             lbzx r21,r3,r11
+  082B70F2C  7CA54850             subf r5,r5,r9
+  082B70F30  7D2F58AE             lbzx r9,r15,r11
+  082B70F34  7E9658AE             lbzx r20,r22,r11
+  082B70F38  7D0BF8AE             lbzx r8,r11,r31
+  082B70F3C  7E4529D6             mullw r18,r5,r5
+  082B70F40  7D4750AE             lbzx r10,r7,r10
+  082B70F44  7E6E58AE             lbzx r19,r14,r11
+  082B70F48  9121FF60             stw r9,-0xa0(r1)
+  082B70F4C  7D34A850             subf r9,r20,r21
+  082B70F50  7D085050             subf r8,r8,r10
+  082B70F54  7E8949D6             mullw r20,r9,r9
+  082B70F58  396B0004             addi r11,r11,0x4
+  082B70F5C  82A1FF60             lwz r21,-0xa0(r1)
+  082B70F60  7EE8BA14             add r23,r8,r23
+  082B70F64  7FDE2A14             add r30,r30,r5
+  082B70F68  7D53A850             subf r10,r19,r21
+  082B70F6C  7E6841D6             mullw r19,r8,r8
+  082B70F70  7EAA51D6             mullw r21,r10,r10
+  082B70F74  7F13C214             add r24,r19,r24
+  082B70F78  7FB2EA14             add r29,r18,r29
+  082B70F7C  7F9C4A14             add r28,r28,r9
+  082B70F80  7F74DA14             add r27,r20,r27
+  082B70F84  7F5A5214             add r26,r26,r10
+  082B70F88  7F35CA14             add r25,r21,r25
+  082B70F8C  4200FF90             bdnz 0x82b70f1c
+  082B70F90  7D59DA14             add r10,r25,r27
+  082B70F94  8121002C             lwz r9,0x2c(r1)
+  082B70F98  7D7AE214             add r11,r26,r28
+  082B70F9C  7D4AEA14             add r10,r10,r29
+  082B70FA0  7D6BF214             add r11,r11,r30
+  082B70FA4  34C6FFFF             subic. r6,r6,0x1
+  082B70FA8  7F0AC214             add r24,r10,r24
+  082B70FAC  7EEBBA14             add r23,r11,r23
+  082B70FB0  7C632214             add r3,r3,r4
+  082B70FB4  7FFF4A14             add r31,r31,r9
+  082B70FB8  4082FF24             bne 0x82b70edc
+  082B70FBC  81610034             lwz r11,0x34(r1)
+  082B70FC0  7D57B9D6             mullw r10,r23,r23
+  082B70FC4  930B0000             stw r24,0x0(r11)
+  082B70FC8  7D494670             srawi r9,r10,0x8
+  082B70FCC  7C69C050             subf r3,r9,r24
+  082B70FD0  4810D570             b 0x82c7e540
 
 ; 082B70FD8  vp8_mse16x16_c  (WebM_atvi_opt/vpx/vp8/encoder/variance_c.c:223)
   082B70FD8  7D8802A6             mfspr r12,LR
@@ -67,10 +170,74 @@ LAB_82b71028:
 ; 082B710A8  vp8e_filter_block2d_bil_first_pass  (WebM_atvi_opt/vpx/vp8/encoder/variance_c.c:271)
   082B710A8  7D8802A6             mfspr r12,LR
   082B710AC  4810D47D             bl 0x82c7e528
+  082B710B0  2B070000             cmplwi cr6,r7,0x0
+  082B710B4  419A0064             beq cr6,0x82b71118
+  082B710B8  551E083C             rlwinm r30,r8,0x1,0x0,0x1e
+  082B710BC  7CFF3B78             or r31,r7,r7
+LAB_82b710c0:
+  082B710C0  2B080000             cmplwi cr6,r8,0x0
+  082B710C4  419A0040             beq cr6,0x82b71104
+  082B710C8  7D0903A6             mtspr CTR,r8
+  082B710CC  3964FFFE             subi r11,r4,0x2
+LAB_82b710d0:
+  082B710D0  7D4330AE             lbzx r10,r3,r6
+  082B710D4  88E30000             lbz r7,0x0(r3)
+  082B710D8  38630001             addi r3,r3,0x1
+  082B710DC  83A90004             lwz r29,0x4(r9)
+  082B710E0  83890000             lwz r28,0x0(r9)
+  082B710E4  7D4AE9D6             mullw r10,r10,r29
+  082B710E8  7CE7E1D6             mullw r7,r7,r28
+  082B710EC  7D4A3A14             add r10,r10,r7
+  082B710F0  394A0040             addi r10,r10,0x40
+  082B710F4  7D473E70             srawi r7,r10,0x7
+  082B710F8  54EA043E             rlwinm r10,r7,0x0,0x10,0x1f
+  082B710FC  B54B0002             sthu r10,0x2(r11)
+  082B71100  4200FFD0             bdnz 0x82b710d0
+LAB_82b71104:
+  082B71104  7D681850             subf r11,r8,r3
+  082B71108  37FFFFFF             subic. r31,r31,0x1
+  082B7110C  7C6B2A14             add r3,r11,r5
+  082B71110  7C9E2214             add r4,r30,r4
+  082B71114  4082FFAC             bne 0x82b710c0
+LAB_82b71118:
+  082B71118  4810D460             b 0x82c7e578
 
 ; 082B71120  vp8e_filter_block2d_bil_second_pass  (WebM_atvi_opt/vpx/vp8/encoder/variance_c.c:329)
   082B71120  7D8802A6             mfspr r12,LR
   082B71124  4810D405             bl 0x82c7e528
+  082B71128  2B070000             cmplwi cr6,r7,0x0
+  082B7112C  419A006C             beq cr6,0x82b71198
+  082B71130  7D682850             subf r11,r8,r5
+  082B71134  7CFF3B78             or r31,r7,r7
+  082B71138  557E083C             rlwinm r30,r11,0x1,0x0,0x1e
+LAB_82b7113c:
+  082B7113C  39600000             li r11,0x0
+  082B71140  2B080000             cmplwi cr6,r8,0x0
+  082B71144  419A0044             beq cr6,0x82b71188
+  082B71148  54C5083C             rlwinm r5,r6,0x1,0x0,0x1e
+  082B7114C  7D0903A6             mtspr CTR,r8
+LAB_82b71150:
+  082B71150  7D451A2E             lhzx r10,r5,r3
+  082B71154  A0E30000             lhz r7,0x0(r3)
+  082B71158  38630002             addi r3,r3,0x2
+  082B7115C  83A90004             lwz r29,0x4(r9)
+  082B71160  83890000             lwz r28,0x0(r9)
+  082B71164  7D4AE9D6             mullw r10,r10,r29
+  082B71168  7CE7E1D6             mullw r7,r7,r28
+  082B7116C  7D4A3A14             add r10,r10,r7
+  082B71170  394A0040             addi r10,r10,0x40
+  082B71174  7D473E70             srawi r7,r10,0x7
+  082B71178  54EA063E             rlwinm r10,r7,0x0,0x18,0x1f
+  082B7117C  7D4B21AE             stbx r10,r11,r4
+  082B71180  396B0001             addi r11,r11,0x1
+  082B71184  4200FFCC             bdnz 0x82b71150
+LAB_82b71188:
+  082B71188  37FFFFFF             subic. r31,r31,0x1
+  082B7118C  7C7E1A14             add r3,r30,r3
+  082B71190  7C844214             add r4,r4,r8
+  082B71194  4082FFA8             bne 0x82b7113c
+LAB_82b71198:
+  082B71198  4810D3E0             b 0x82c7e578
 
 ; 082B711A0  vp8e_filter_block2d_bil  (WebM_atvi_opt/vpx/vp8/encoder/variance_c.c:385)
   082B711A0  7D8802A6             mfspr r12,LR

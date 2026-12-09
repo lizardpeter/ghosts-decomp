@@ -2,11 +2,45 @@
 
 // 082B56BF8  encode_mvcomponent  (WebM_atvi_opt/vpx/vp8/encoder/encodemv.c:32)
 
-void encode_mvcomponent(void)
+void encode_mvcomponent(undefined8 param_1,ulonglong param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  undefined8 uVar1;
+  undefined1 *puVar2;
+  ulonglong uVar3;
+  int iVar4;
+  uint uVar5;
+  
+  uVar1 = FUN_82c7e520();
+  uVar3 = (ulonglong)((int)param_2 >> 0x1f);
+  puVar2 = (undefined1 *)param_3;
+  uVar3 = (param_2 ^ uVar3) - uVar3;
+  iVar4 = (int)uVar3;
+  if (iVar4 < 8) {
+    vp8_encode_bool(uVar1,0,*puVar2);
+    vp8_treed_write(uVar1,0xffffffff8227375c,param_3 + 2,uVar3,3);
+    if (iVar4 == 0) {
+      return;
+    }
+  }
+  else {
+    uVar5 = 0;
+    vp8_encode_bool(uVar1,1,*puVar2);
+    do {
+      vp8_encode_bool(uVar1,iVar4 >> (uVar5 & 0x3f) & 1,puVar2[uVar5 + 9]);
+      uVar5 = uVar5 + 1;
+    } while ((int)uVar5 < 3);
+    uVar5 = 9;
+    do {
+      vp8_encode_bool(uVar1,iVar4 >> (uVar5 & 0x3f) & 1,puVar2[uVar5 + 9]);
+      uVar5 = uVar5 - 1;
+    } while (3 < (int)uVar5);
+    if ((uVar3 & 0xfff0) != 0) {
+      vp8_encode_bool(uVar1,iVar4 >> 3 & 1,puVar2[0xc]);
+    }
+  }
+  vp8_encode_bool(uVar1,(param_2 & 0xffffffff) >> 0x1f,puVar2[1]);
+  return;
 }
 
 
@@ -43,11 +77,15 @@ void vp8_treed_write(undefined8 param_1,int param_2,int param_3,int param_4,long
 
 // 082B56CE8  vp8_encode_motion_vector  (WebM_atvi_opt/vpx/vp8/encoder/encodemv.c:73)
 
-void vp8_encode_motion_vector(void)
+void vp8_encode_motion_vector(undefined8 param_1,short *param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined8 uVar1;
+  
+  uVar1 = FUN_82c7e52c();
+  encode_mvcomponent(uVar1,*param_2 >> 1);
+  encode_mvcomponent(uVar1,param_2[1] >> 1,param_3 + 0x13);
+  return;
 }
 
 
@@ -202,11 +240,33 @@ void calc_prob(undefined1 *param_1,uint *param_2)
 
 // 082B57008  update  (WebM_atvi_opt/vpx/vp8/encoder/encodemv.c:239)
 
-void update(void)
+void update(undefined8 param_1,int *param_2,byte *param_3,byte param_4,ulonglong param_5,
+           undefined4 *param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  uint uVar1;
+  undefined8 uVar2;
+  
+  uVar2 = FUN_82c7e520();
+  uVar1 = (uint)((param_5 & 0xffffffff) << 2) & 0x3fc;
+  if ((int)(((*(int *)((int)&DAT_82275a8c - uVar1) - *(int *)((int)&DAT_82275690 + uVar1)) + 0x80U
+            >> 8) + 6) <
+      (int)(((uint)((ulonglong)
+                    ((longlong)(int)(&DAT_82275a8c)[-(uint)*param_3] * (longlong)param_2[1] +
+                    (longlong)(int)(&DAT_82275690)[*param_3] * (longlong)*param_2) >> 8) & 0xffffff)
+           - ((uint)((ulonglong)
+                     ((longlong)(int)(&DAT_82275a8c)[-(uint)param_4] * (longlong)param_2[1] +
+                     (longlong)(int)(&DAT_82275690)[param_4] * (longlong)*param_2) >> 8) & 0xffffff)
+           )) {
+    *param_3 = param_4;
+    vp8_encode_bool(uVar2,1,param_5 & 0xff);
+    vp8_encode_value(uVar2,param_4 >> 1,7);
+    *param_6 = 1;
+  }
+  else {
+    vp8_encode_bool(uVar2,0,param_5 & 0xff);
+  }
+  return;
 }
 
 
@@ -389,7 +449,22 @@ void write_component_probs
 void vp8_write_mvprobs(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  longlong lVar1;
+  int local_40;
+  int local_3c [15];
+  
+  lVar1 = FUN_82c7e524();
+  local_40 = 0;
+  local_3c[0] = 0;
+  write_component_probs
+            (lVar1 + 0x22940,lVar1 + 0x21bee,0xffffffff82273794,0xffffffff8227376c,lVar1 + 0x27004,
+             &local_40);
+  write_component_probs
+            (lVar1 + 0x22940,lVar1 + 0x21c01,0xffffffff822737a7,0xffffffff8227377f,lVar1 + 0x29000,
+             local_3c);
+  if ((local_40 != 0) || (local_3c[0] != 0)) {
+    vp8_build_component_cost_table(lVar1 + 0x14d10,lVar1 + 0x18d18,lVar1 + 0x21bee,&local_40);
+  }
+  return;
 }
 

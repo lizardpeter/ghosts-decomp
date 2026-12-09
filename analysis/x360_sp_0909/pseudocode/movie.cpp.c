@@ -292,11 +292,33 @@ LAB_829d525c:
 
 // 0829D52B0  D3D::XBMAllocateFrameMemory  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/movie.cpp:228)
 
-void D3D__XBMAllocateFrameMemory(void)
+void D3D__XBMAllocateFrameMemory
+               (undefined8 param_1,ulonglong param_2,int *param_3,undefined4 *param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  undefined8 uVar1;
+  int iVar2;
+  undefined4 uVar3;
+  
+  uVar1 = FUN_82a8cfd4();
+  uVar3 = 0;
+  iVar2 = MmAllocatePhysicalMemoryEx(2,uVar1,0x404,0,0xffffffffffffffff,0x1000);
+  if (iVar2 == 0) {
+    DAT_8482d170 = DAT_8482d170 + 1;
+    iVar2 = XMemAlloc(uVar1,0xffffffffb9800000);
+    if (iVar2 == 0) {
+      if ((param_2 & 0xffffffff) != 0) {
+        iVar2 = (int)param_2;
+        uVar3 = 2;
+      }
+    }
+    else {
+      uVar3 = 1;
+    }
+  }
+  *param_3 = iVar2;
+  *param_4 = uVar3;
+  return;
 }
 
 
@@ -309,7 +331,6 @@ void D3D__XBMFreeFrameMemory(undefined8 param_1,int param_2)
     MmFreePhysicalMemory(2,param_1);
   }
   else if (param_2 == 1) {
-                    /* WARNING: Subroutine does not return */
     XMemFree(param_1,0xffffffffb1800000);
   }
   return;
@@ -329,11 +350,12 @@ void * D3D__XBMDestroyContext(int param_1)
   
   iVar1 = *(int *)(param_1 + 0x5f84);
   if (iVar1 != 0) {
-    if ((*(uint *)(param_1 + 0x5f98) & 0x8000000) != 0) {
-                    /* WARNING: Subroutine does not return */
+    if ((*(uint *)(param_1 + 0x5f98) & 0x8000000) == 0) {
+      MmFreePhysicalMemory(2,iVar1);
+    }
+    else {
       XMemFree(iVar1,0x24800000);
     }
-    MmFreePhysicalMemory(2,iVar1);
   }
   iVar1 = *(int *)(param_1 + 0x5d34);
   if (iVar1 != 0) {
@@ -361,11 +383,68 @@ void * D3D__XBMDestroyContext(int param_1)
 
 // 0829D5488  D3D::XBMCreateContext  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/movie.cpp:320)
 
-void D3D__XBMCreateContext(void)
+/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Removing unreachable block (ram,0x829d5828) */
+/* WARNING: Removing unreachable block (ram,0x829d5688) */
+/* WARNING: Removing unreachable block (ram,0x829d5820) */
+/* WARNING: Removing unreachable block (ram,0x829d596c) */
+/* WARNING: Removing unreachable block (ram,0x829d59c4) */
+/* WARNING: Removing unreachable block (ram,0x829d59d4) */
+/* WARNING: Removing unreachable block (ram,0x829d59f8) */
+/* WARNING: Removing unreachable block (ram,0x829d5a04) */
+/* WARNING: Removing unreachable block (ram,0x829d5a14) */
+/* WARNING: Removing unreachable block (ram,0x829d5a34) */
+/* WARNING: Removing unreachable block (ram,0x829d5a48) */
+/* WARNING: Removing unreachable block (ram,0x829d5a5c) */
+/* WARNING: Removing unreachable block (ram,0x829d5a50) */
+/* WARNING: Removing unreachable block (ram,0x829d5a60) */
+/* WARNING: Removing unreachable block (ram,0x829d5a80) */
+/* WARNING: Removing unreachable block (ram,0x829d5ac8) */
+/* WARNING: Removing unreachable block (ram,0x829d5ad0) */
+/* WARNING: Removing unreachable block (ram,0x829d5ae4) */
+/* WARNING: Removing unreachable block (ram,0x829d5ae8) */
+/* WARNING: Removing unreachable block (ram,0x829d5b0c) */
+/* WARNING: Removing unreachable block (ram,0x829d5b24) */
+/* WARNING: Removing unreachable block (ram,0x829d5b1c) */
+/* WARNING: Removing unreachable block (ram,0x829d5b28) */
+/* WARNING: Removing unreachable block (ram,0x829d5b38) */
+/* WARNING: Removing unreachable block (ram,0x829d5b6c) */
+/* WARNING: Removing unreachable block (ram,0x829d5ba8) */
+/* WARNING: Removing unreachable block (ram,0x829d5b84) */
+/* WARNING: Removing unreachable block (ram,0x829d5b60) */
+/* WARNING: Removing unreachable block (ram,0x829d5b8c) */
+/* WARNING: Removing unreachable block (ram,0x829d5a70) */
+/* WARNING: Removing unreachable block (ram,0x829d5bb4) */
+/* WARNING: Removing unreachable block (ram,0x829d5690) */
+
+void D3D__XBMCreateContext(undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfb0();
+  short sVar1;
+  short sVar2;
+  int iVar3;
+  undefined1 in_vs32 [16];
+  undefined1 in_vs36 [16];
+  undefined1 in_vs40 [16];
+  undefined1 in_vs41 [16];
+  undefined1 in_vs43 [16];
+  
+  iVar3 = FUN_82a8cfb0();
+  *(uint *)(iVar3 + 0x5f90) = *(uint *)(iVar3 + 0x5f90) & 0x1fffffff;
+  sVar2 = ((ushort)((uint)*(undefined4 *)(param_2 + 0x28) >> 0x1e) & 2) + 1;
+  sVar1 = ((ushort)*(uint *)(param_2 + 0x24) & 0x1fff) + sVar2;
+  sVar2 = ((ushort)(*(uint *)(param_2 + 0x24) >> 0xd) & 0x1fff) + sVar2;
+  *(short *)(iVar3 + 0x5ea4) = sVar1;
+  *(short *)(iVar3 + 0x5ea6) = sVar2;
+  *(ushort *)(iVar3 + 0x5ea8) = sVar1 + 0x1fU & 0xffe0;
+  *(ushort *)(iVar3 + 0x5eaa) = sVar2 + 0x1fU & 0xffe0;
+  altv207_13(in_vs32,in_vs36);
+  altv300_27(in_vs32,in_vs40);
+  altv300_29(in_vs40,in_vs43);
+  altv300_21(in_vs32,in_vs41);
+  altv300_23(in_vs43,in_vs41);
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
 }
 
 

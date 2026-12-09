@@ -21,6 +21,26 @@ void * _dynamic_initializer_for__LEAPFX__CAudioADPCM__sm_RegistrationProperties_
 }
 
 
+// 082A2AB88  LEAPFX::CAudioADPCM::CAudioADPCM  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/effects/adpcm.cpp:40)
+
+undefined4 * LEAPFX__CAudioADPCM__CAudioADPCM(undefined4 *param_1)
+
+{
+  CXAPOBase__CXAPOBase(param_1,0xffffffff82c13280);
+  *(undefined2 *)(param_1 + 9) = 0;
+  *param_1 = &PTR_LEAPFX__CAudioADPCM__QueryInterface_82221fac;
+  param_1[8] = &PTR__thunk__LEAPFX__CAudioADPCM__QueryInterface_adjustor_32___82221f98;
+  *(undefined2 *)((int)param_1 + 0x26) = 0;
+  *(undefined2 *)(param_1 + 10) = 0;
+  param_1[0xb] = 0;
+  param_1[0xc] = 0;
+  param_1[0xd] = 0;
+  param_1[0xe] = 0;
+  CMemoryHelper__AddRef(0xffffffff84839630);
+  return param_1;
+}
+
+
 // 082A2AC10  LEAPFX::CAudioADPCM::~CAudioADPCM  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/effects/adpcm.cpp:53)
 
 void LEAPFX__CAudioADPCM___CAudioADPCM(undefined4 *param_1)
@@ -86,11 +106,45 @@ void LEAPFX__CAudioADPCM__Reset(int param_1)
 
 // 082A2A8C8  LEAPFX::CAudioADPCM::LockForProcess  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/effects/adpcm.cpp:389)
 
-void LEAPFX__CAudioADPCM__LockForProcess(void)
+longlong LEAPFX__CAudioADPCM__LockForProcess
+                   (undefined8 param_1,undefined8 param_2,int *param_3,undefined8 param_4,
+                   int *param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  undefined2 uVar1;
+  undefined2 uVar2;
+  int iVar3;
+  int iVar5;
+  longlong lVar4;
+  uint uVar6;
+  int iVar7;
+  undefined4 uVar8;
+  
+  iVar5 = FUN_82a8cfd8();
+  lVar4 = CXAPOBase__LockForProcess(iVar5,1);
+  if (-1 < lVar4) {
+    iVar7 = *param_3;
+    iVar3 = *param_5;
+    uVar1 = *(undefined2 *)(iVar7 + 2);
+    *(undefined2 *)(iVar5 + 0x24) = uVar1;
+    uVar2 = *(undefined2 *)(iVar7 + 0xc);
+    *(undefined2 *)(iVar5 + 0x26) = uVar2;
+    *(undefined2 *)(iVar5 + 0x28) = *(undefined2 *)(iVar3 + 0xc);
+    uVar6 = PcmFramesFromAdpcmBlockSize(uVar2,uVar1);
+    iVar7 = (uint)*(ushort *)(iVar5 + 0x28) * (uVar6 & 0xffff);
+    *(int *)(iVar5 + 0x30) = iVar7;
+    iVar7 = CMemoryHelper__New(0xffffffff84839630,iVar7,0x2097000a,0);
+    *(int *)(iVar5 + 0x2c) = iVar7;
+    if (iVar7 == 0) {
+      lVar4 = -0x7ff8fff2;
+    }
+    else {
+      lVar4 = 0;
+      uVar8 = GetAdpcmDecodeFunction(*(undefined2 *)(iVar5 + 0x24),*(undefined2 *)(iVar3 + 0xe));
+      *(undefined4 *)(iVar5 + 0x38) = uVar8;
+    }
+  }
+  return lVar4;
 }
 
 

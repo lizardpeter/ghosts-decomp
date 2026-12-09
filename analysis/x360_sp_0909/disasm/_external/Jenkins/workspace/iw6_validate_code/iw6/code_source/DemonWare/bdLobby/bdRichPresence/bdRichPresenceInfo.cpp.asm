@@ -3,6 +3,31 @@
 ; 082A73060  bdRichPresenceInfo::bdRichPresenceInfo  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdRichPresence/bdRichPresenceInfo.cpp:13)
   082A73060  7D8802A6             mfspr r12,LR
   082A73064  48019F79             bl 0x82a8cfdc
+  082A73068  9421FF90             stwu r1,-0x70(r1)
+  082A7306C  7C7F1B78             or r31,r3,r3
+  082A73070  7C9D2378             or r29,r4,r4
+  082A73074  7CBE2B78             or r30,r5,r5
+  082A73078  4BFF8731             bl 0x82a6b7a8
+  082A7307C  3D608225             lis r11,-0x7ddb
+  082A73080  39400000             li r10,0x0
+  082A73084  396B8918             subi r11,r11,0x76e8
+  082A73088  995F0004             stb r10,0x4(r31)
+  082A7308C  2B1E0020             cmplwi cr6,r30,0x20
+  082A73090  917F0000             stw r11,0x0(r31)
+  082A73094  7FC5F378             or r5,r30,r30
+  082A73098  41980008             blt cr6,0x82a730a0
+  082A7309C  38A00020             li r5,0x20
+LAB_82a730a0:
+  082A730A0  90BF0028             stw r5,0x28(r31)
+  082A730A4  2B1D0000             cmplwi cr6,r29,0x0
+  082A730A8  419A0010             beq cr6,0x82a730b8
+  082A730AC  7FA4EB78             or r4,r29,r29
+  082A730B0  387F0005             addi r3,r31,0x5
+  082A730B4  4801A54D             bl 0x82a8d600
+LAB_82a730b8:
+  082A730B8  7FE3FB78             or r3,r31,r31
+  082A730BC  38210070             addi r1,r1,0x70
+  082A730C0  48019F6C             b 0x82a8d02c
 
 ; 082A730C8  bdRichPresenceInfo::sizeOf  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdRichPresence/bdRichPresenceInfo.cpp:20)
   082A730C8  3860002C             li r3,0x2c
@@ -18,3 +43,35 @@
 ; 082A730F0  bdRichPresenceInfo::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdRichPresence/bdRichPresenceInfo.cpp:30)
   082A730F0  7D8802A6             mfspr r12,LR
   082A730F4  48019EE5             bl 0x82a8cfd8
+  082A730F8  3BE1FF80             subi r31,r1,0x80
+  082A730FC  9421FF80             stwu r1,-0x80(r1)
+  082A73100  7C7E1B78             or r30,r3,r3
+  082A73104  909F009C             stw r4,0x9c(r31)
+  082A73108  7C9D2378             or r29,r4,r4
+  082A7310C  39600020             li r11,0x20
+  082A73110  38830004             addi r4,r3,0x4
+  082A73114  91630028             stw r11,0x28(r3)
+  082A73118  3B830028             addi r28,r3,0x28
+  082A7311C  807D0000             lwz r3,0x0(r29)
+  082A73120  4BFEF4C9             bl 0x82a625e8
+  082A73124  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  082A73128  314BFFFF             subic r10,r11,0x1
+  082A7312C  7D6A5910             subfe r11,r10,r11
+  082A73130  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  082A73134  41820020             beq 0x82a73154
+  082A73138  7F85E378             or r5,r28,r28
+  082A7313C  807D0000             lwz r3,0x0(r29)
+  082A73140  389E0005             addi r4,r30,0x5
+  082A73144  4BFEF88D             bl 0x82a629d0
+  082A73148  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082A7314C  39600001             li r11,0x1
+  082A73150  40820008             bne 0x82a73158
+LAB_82a73154:
+  082A73154  39600000             li r11,0x0
+LAB_82a73158:
+  082A73158  557E063E             rlwinm r30,r11,0x0,0x18,0x1f
+  082A7315C  7FA3EB78             or r3,r29,r29
+  082A73160  4BE2DD81             bl 0x828a0ee0
+  082A73164  7FC3F378             or r3,r30,r30
+  082A73168  383F0080             addi r1,r31,0x80
+  082A7316C  48019EBC             b 0x82a8d028

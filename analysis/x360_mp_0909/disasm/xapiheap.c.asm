@@ -3,6 +3,42 @@
 ; 082BDDFF0  HeapCreate  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/xapiheap.c:130)
   082BDDFF0  7D8802A6             mfspr r12,LR
   082BDDFF4  480A0539             bl 0x82c7e52c
+  082BDDFF8  9421FF90             stwu r1,-0x70(r1)
+  082BDDFFC  7C7D1B78             or r29,r3,r3
+  082BDE000  7C9E2378             or r30,r4,r4
+  082BDE004  7CBF2B78             or r31,r5,r5
+  082BDE008  7DAD6B78             or r13,r13,r13
+  082BDE00C  73AB0005             andi. r11,r29,0x5
+  082BDE010  3D400001             lis r10,0x1
+  082BDE014  61631000             ori r3,r11,0x1000
+  082BDE018  7F1F5040             cmplw cr6,r31,r10
+  082BDE01C  40980018             bge cr6,0x82bde034
+  082BDE020  2B1F0000             cmplwi cr6,r31,0x0
+  082BDE024  409A000C             bne cr6,0x82bde030
+  082BDE028  60630002             ori r3,r3,0x2
+  082BDE02C  48000014             b 0x82bde040
+LAB_82bde030:
+  082BDE030  3FE00001             lis r31,0x1
+LAB_82bde034:
+  082BDE034  7F1EF840             cmplw cr6,r30,r31
+  082BDE038  40990008             ble cr6,0x82bde040
+  082BDE03C  7FDFF378             or r31,r30,r30
+LAB_82bde040:
+  082BDE040  39000000             li r8,0x0
+  082BDE044  38E00000             li r7,0x0
+  082BDE048  7FC6F378             or r6,r30,r30
+  082BDE04C  7FE5FB78             or r5,r31,r31
+  082BDE050  38800000             li r4,0x0
+  082BDE054  4BFFEDBD             bl 0x82bdce10
+  082BDE058  7C7F1B79             or. r31,r3,r3
+  082BDE05C  4082000C             bne 0x82bde068
+  082BDE060  38600008             li r3,0x8
+  082BDE064  48002BB5             bl 0x82be0c18
+LAB_82bde068:
+  082BDE068  7DCE7378             or r14,r14,r14
+  082BDE06C  7FE3FB78             or r3,r31,r31
+  082BDE070  38210070             addi r1,r1,0x70
+  082BDE074  480A0508             b 0x82c7e57c
 
 ; 082BDE078  HeapDestroy  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/xapiheap.c:178)
   082BDE078  7D8802A6             mfspr r12,LR

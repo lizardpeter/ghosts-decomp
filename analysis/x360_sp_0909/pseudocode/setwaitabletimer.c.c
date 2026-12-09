@@ -7,7 +7,35 @@ BOOL SetWaitableTimer(HANDLE hTimer,LARGE_INTEGER *lpDueTime,LONG lPeriod,
                      BOOL fResume)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0(hTimer,lpDueTime,lPeriod,pfnCompletionRoutine,lpArgToCompletionRoutine,fResume);
+  undefined8 uVar1;
+  int iVar2;
+  BOOL BVar3;
+  DWORD dwErrCode;
+  longlong lVar4;
+  longlong lVar5;
+  longlong lVar6;
+  longlong lVar7;
+  ulonglong uVar8;
+  
+  uVar8 = (ulonglong)fResume;
+  lVar7 = (longlong)(int)lpArgToCompletionRoutine;
+  lVar6 = (longlong)(int)pfnCompletionRoutine;
+  lVar5 = (longlong)lPeriod;
+  lVar4 = (longlong)(int)lpDueTime;
+  uVar1 = FUN_82a8cfd0(hTimer,lVar4,lVar5,lVar6,lVar7,uVar8);
+  iVar2 = NtSetTimerEx(uVar1,lVar4,lVar6,1,lVar7,uVar8 & 0xff,lVar5,0);
+  if (iVar2 < 0) {
+    RtlSetLastNTError();
+    BVar3 = 0;
+  }
+  else {
+    dwErrCode = 0x32;
+    if (iVar2 != 0x40000025) {
+      dwErrCode = 0;
+    }
+    SetLastError(dwErrCode);
+    BVar3 = 1;
+  }
+  return BVar3;
 }
 

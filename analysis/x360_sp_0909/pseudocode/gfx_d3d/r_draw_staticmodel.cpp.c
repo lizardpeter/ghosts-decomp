@@ -29,8 +29,33 @@ void __stvx(void)
 void R_GetNextStaticModelArray(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  ushort uVar1;
+  ushort uVar2;
+  int iVar3;
+  ushort *puVar4;
+  uint uVar5;
+  int *piVar6;
+  int *piVar7;
+  
+  piVar6 = (int *)FUN_82a8cfd8();
+  iVar3 = *piVar6;
+  puVar4 = *(ushort **)(iVar3 + 4);
+  uVar1 = *puVar4;
+  *(ushort **)(iVar3 + 4) = puVar4 + 1;
+  if (*(ushort **)(iVar3 + 8) < puVar4 + 1) {
+    MyAssertHandler(0xffffffff821e5dd0,0x96,0,0xffffffff82000bdc,0xffffffff821e5e30);
+  }
+  uVar5 = uVar1 >> 2 & 0x3ffc;
+  piVar7 = (int *)(uVar5 + piVar6[6]);
+  if (*(int *)(uVar5 + piVar6[6]) == 0) {
+    MyAssertHandler(0xffffffff821e5e60,0xec,0,0xffffffff82000bdc,0xffffffff821e5ebc);
+  }
+  iVar3 = *piVar7;
+  uVar2 = *(ushort *)(piVar7 + 1);
+  piVar6[0xb] = (int)piVar7 + 6;
+  piVar6[9] = (uVar1 & 0xf) * 0x80 + iVar3;
+  piVar6[10] = (uint)uVar2;
+  return;
 }
 
 
@@ -93,7 +118,6 @@ void R_DrawStaticModelsEngine<GfxSModelArrayCallback_NoPrepass,GfxCmdBufPrimStat
     uVar2 = *(undefined4 *)(iVar3 + 0x34);
     DVar4 = GetCurrentProcessorNumber();
     if (iVar1 != *(int *)(&DAT_8459d2e8 + DVar4 * 4)) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff821e4d80,0x558,0,0xffffffff82000bdc,0xffffffff821e4dd4);
     }
     if (iVar1 != 0) {
@@ -128,7 +152,6 @@ void R_DrawStaticModelsEngine<GfxSModelArrayCallback_NonOptimized,GfxCmdBufConte
     uVar2 = *(undefined4 *)(iVar3 + 0x34);
     DVar4 = GetCurrentProcessorNumber();
     if (iVar1 != *(int *)(&DAT_8459d2e8 + DVar4 * 4)) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff821e4d80,0x558,0,0xffffffff82000bdc,0xffffffff821e4dd4);
     }
     if (iVar1 != 0) {
@@ -146,31 +169,98 @@ void R_DrawStaticModelsEngine<GfxSModelArrayCallback_NonOptimized,GfxCmdBufConte
 
 // 0828DA768  R_SetStaticModelVertexBuffer  (gfx_d3d/r_draw_staticmodel.cpp:283)
 
-void R_SetStaticModelVertexBuffer(void)
+void R_SetStaticModelVertexBuffer(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  int iVar2;
+  undefined8 uVar1;
+  undefined4 uVar3;
+  
+  iVar2 = FUN_82a8cfd0();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821e5e60,0x123,0,0xffffffff82000bdc,0xffffffff821e5ed4);
+  }
+  uVar1 = XSurfaceGetVert0Size(param_2);
+  if (param_2 + 0x18 == 0) {
+    MyAssertHandler(0xffffffff821e5e60,0x128,0,0xffffffff82000bdc,0xffffffff821e0d74);
+  }
+  uVar3 = XSurfaceGetModelVertDecl(param_2);
+  *(undefined4 *)(iVar2 + 200) = uVar3;
+  R_UpdateVertexDecl(iVar2);
+  R_SetStreamSource(iVar2 + 0xc0,param_2 + 0x18,0,uVar1,*(undefined2 *)((int)param_2 + 2));
+  return;
 }
 
 
 // 0828DAC18  R_SetupStaticModelPrim  (gfx_d3d/r_draw_staticmodel.cpp:312)
 
-void R_SetupStaticModelPrim(void)
+void R_SetupStaticModelPrim(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  int iVar1;
+  int iVar2;
+  
+  iVar2 = FUN_82a8cfd0();
+  iVar1 = *(int *)(iVar2 + 0x24);
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff821e5e60,0x13d,0,0xffffffff82000bdc,0xffffffff821e5ed4);
+  }
+  R_AssignDrawPrimArgsInternal
+            (param_2,*(undefined2 *)(iVar1 + 2),*(undefined2 *)(iVar1 + 4),0,
+             *(undefined4 *)(iVar2 + 0x3c),*(undefined4 *)(iVar2 + 0x40),1,0);
+  if (iVar1 == -0x38) {
+    MyAssertHandler(0xffffffff821e5e60,0x145,0,0xffffffff82000bdc,0xffffffff821e0da0);
+  }
+  R_SetIndices(param_3,iVar1 + 0x38);
+  return;
 }
 
 
 // 0828DA818  R_SetupReactiveMotion  (gfx_d3d/r_draw_staticmodel.cpp:483)
 
-void R_SetupReactiveMotion(void)
+/* WARNING: Control flow encountered bad instruction data */
+
+void R_SetupReactiveMotion(undefined8 param_1,int param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  undefined4 uVar1;
+  ulonglong uVar2;
+  undefined4 *puVar5;
+  longlong lVar3;
+  undefined8 uVar4;
+  undefined1 in_vs32 [16];
+  undefined1 in_vs38 [16];
+  undefined1 in_vs40 [16];
+  undefined1 in_vs41 [16];
+  undefined1 in_vs43 [16];
+  undefined1 auStack_130 [304];
+  
+  puVar5 = (undefined4 *)FUN_82a8cfd4();
+  if ((*(ushort *)(param_2 + 0x50) & 0x400) == 0) {
+    MyAssertHandler(0xffffffff821e5e60,0x1ef,0,0xffffffff82000bdc);
+  }
+  uVar1 = *puVar5;
+  if (0x10 < *(byte *)(*(int *)(param_2 + 0x1c) + 7)) {
+    MyAssertHandler(0xffffffff821e5e60,0x1f7,0,0xffffffff82000bdc);
+  }
+  R_ReactiveMotion_CalcModelParts
+            (*(int *)(param_2 + 0x1c),param_3,*(undefined1 *)(*(int *)(param_2 + 0x1c) + 7),
+             auStack_130);
+  uVar2 = (ulonglong)*(byte *)(*(int *)(param_2 + 0x1c) + 7) + 3 & 0xfffffffc;
+  lVar3 = D3DDevice_GpuBeginShaderConstantF4(uVar1,0,0x40,uVar2);
+  if ((int)-(uint)(lVar3 == 0) < 0) {
+    uVar4 = R_ErrorDescription();
+    Sys_Error(0xffffffff821e5ee0,0x200,uVar4);
+  }
+  if (uVar2 != 0) {
+    altv207_13(in_vs43,in_vs40);
+    altv207_13(in_vs43,in_vs38);
+    altv207_13(in_vs32,in_vs43);
+    altv207_13(in_vs43,in_vs41);
+                    /* WARNING: Bad instruction - Truncating control flow here */
+    halt_baddata();
+  }
+  return;
 }
 
 
@@ -229,11 +319,24 @@ void D3DTagCollection_Clear(int param_1,int param_2,ulonglong param_3)
 
 // 0828DC600  R_DirtyCodeConstantBlock  (gfx_d3d/r_state.h:1094)
 
-void R_DirtyCodeConstantBlock(void)
+void R_DirtyCodeConstantBlock(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar1;
+  
+  iVar1 = FUN_82a8cfdc();
+  if (0x7f < (param_2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff821e4d30,0x448,0,0xffffffff821e5d78,param_2,0x80);
+  }
+  param_2 = param_2 & 0xfffffffc;
+  if (0x7f < param_2 + 3) {
+    MyAssertHandler(0xffffffff821e4d30,1099,0,0xffffffff821e5d20,param_2 + 3,0x80);
+  }
+  *(undefined8 *)((int)((param_2 + 0x23 & 0xffffffff) << 3) + iVar1) = 0;
+  *(undefined8 *)((int)((param_2 + 0x24 & 0xffffffff) << 3) + iVar1) = 0;
+  *(undefined8 *)((int)((param_2 + 0x25 & 0xffffffff) << 3) + iVar1) = 0;
+  *(undefined8 *)((int)((param_2 + 0x26 & 0xffffffff) << 3) + iVar1) = 0;
+  return;
 }
 
 
@@ -242,13 +345,15 @@ void R_DirtyCodeConstantBlock(void)
 void R_SetIndices(int *param_1,ulonglong param_2)
 
 {
+  int iVar1;
+  
   if ((ulonglong)(uint)param_1[1] != (param_2 & 0xffffffff)) {
+    iVar1 = *param_1;
     param_1[1] = (int)param_2;
-    if (*param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
+    if (iVar1 == 0) {
       MyAssertHandler(0xffffffff821e4d30,0x59c,0,0xffffffff82000bdc,0xffffffff8213eaa8);
     }
-    D3DDevice_SetIndices(*param_1,param_2);
+    D3DDevice_SetIndices(iVar1,param_2);
   }
   return;
 }
@@ -256,21 +361,69 @@ void R_SetIndices(int *param_1,ulonglong param_2)
 
 // 0828DACC8  R_DrawStaticModelArray_UnlitNoPrepass  (gfx_d3d/r_draw_staticmodel.cpp:1444)
 
+/* WARNING: Control flow encountered bad instruction data */
+
 void R_DrawStaticModelArray_UnlitNoPrepass(void)
 
 {
-                    /* WARNING: Subroutine does not return */
   __savegprlr();
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
 }
 
 
 // 0828DB108  R_DrawStaticModelArray_VertexLitNoPrepass  (gfx_d3d/r_draw_staticmodel.cpp:1876)
 
-void R_DrawStaticModelArray_VertexLitNoPrepass(void)
+/* WARNING: Control flow encountered bad instruction data */
+
+void R_DrawStaticModelArray_VertexLitNoPrepass(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  undefined1 in_vs32 [16];
+  undefined1 in_vs43 [16];
+  undefined1 in_vs59 [16];
+  undefined1 auStack_110 [272];
+  
   __savegprlr();
+  iVar1 = FUN_82a95f7c();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821e5e60,0x787,0,0xffffffff82000bdc,0xffffffff821e6140);
+  }
+  if (*(int *)(iVar1 + 4) != 4) {
+    MyAssertHandler(0xffffffff821e5e60,0x788,0,0xffffffff821e60dc,0xffffffff821e61b8);
+  }
+  R_SetupStaticModelPrim(iVar1,auStack_110,param_2);
+  altv300_21(in_vs32,in_vs43);
+  altv300_23(in_vs59,in_vs43);
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
+}
+
+
+// 0828DB4A8  R_DrawStaticModelArray_LitNoPrepass  (gfx_d3d/r_draw_staticmodel.cpp:2125)
+
+/* WARNING: Control flow encountered bad instruction data */
+
+void R_DrawStaticModelArray_LitNoPrepass(void)
+
+{
+  __savegprlr();
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
+}
+
+
+// 0828DBB20  R_DrawStaticModelArray_AmbientNoPrepass  (gfx_d3d/r_draw_staticmodel.cpp:2653)
+
+/* WARNING: Control flow encountered bad instruction data */
+
+void R_DrawStaticModelArray_AmbientNoPrepass(void)
+
+{
+  __savegprlr();
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
 }
 
 
@@ -296,11 +449,49 @@ void D3DDevice_SetTexture_Inline(void)
 
 // 0828DC730  GfxSModelArrayCallback_NoPrepass::Callback  (gfx_d3d/r_draw_staticmodel.cpp:2858)
 
-void GfxSModelArrayCallback_NoPrepass__Callback(void)
+void GfxSModelArrayCallback_NoPrepass__Callback(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar1;
+  int iVar3;
+  int iVar4;
+  undefined8 uVar2;
+  
+  iVar3 = FUN_82a8cfdc();
+  iVar1 = *(int *)(iVar3 + 0x24);
+  iVar4 = XSurfaceGetModelVertDecl(iVar1);
+  if (*(int *)(iVar3 + 4) == 4) {
+    if (iVar4 == 1) {
+      iVar4 = 3;
+    }
+    else if (iVar4 == 4) {
+      iVar4 = 7;
+    }
+    else if (iVar4 == 5) {
+      iVar4 = 8;
+    }
+  }
+  *(int *)((int)param_2 + 8) = iVar4;
+  R_UpdateVertexDecl(*(undefined4 *)(iVar3 + 0x38));
+  uVar2 = XSurfaceGetVert0Size(iVar1);
+  R_SetStreamSource(param_2,iVar1 + 0x18,0,uVar2,*(undefined2 *)(iVar1 + 2));
+  iVar1 = *(int *)(iVar3 + 4);
+  if (iVar1 == 2) {
+    R_DrawStaticModelArray_UnlitNoPrepass(iVar3,param_2);
+  }
+  else if (iVar1 == 1) {
+    R_DrawStaticModelArray_LitNoPrepass(iVar3,param_2);
+  }
+  else if (iVar1 == 3) {
+    R_DrawStaticModelArray_AmbientNoPrepass(iVar3,param_2);
+  }
+  else if (iVar1 == 4) {
+    R_DrawStaticModelArray_VertexLitNoPrepass(iVar3,param_2);
+  }
+  else if (iVar1 != 0) {
+    MyAssertHandler(0xffffffff821e5e60,0xb73,0,0xffffffff821e60dc,0xffffffff821e6410);
+  }
+  return;
 }
 
 
@@ -343,10 +534,10 @@ void R_InitStaticModelDrawStreamNonOptimized
 {
   undefined4 uVar1;
   undefined4 uVar2;
-  undefined2 *puVar3;
+  undefined2 uVar3;
   undefined2 *puVar4;
-  int iVar5;
-  undefined2 *puVar6;
+  undefined2 *puVar5;
+  int iVar6;
   undefined4 *puVar7;
   DWORD DVar8;
   undefined2 *puVar9;
@@ -355,37 +546,36 @@ void R_InitStaticModelDrawStreamNonOptimized
   
   puVar7 = (undefined4 *)FUN_82a8cfcc();
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821e5e60,0xd3d,0,0xffffffff82000bdc,0xffffffff821e6020);
   }
   iStack0000002c = (int)param_4;
-  iVar5 = (int)param_2;
-  uVar1 = *(undefined4 *)(iVar5 + 0xc);
-  uVar2 = *(undefined4 *)(iVar5 + 0x10);
-  puVar3 = (undefined2 *)param_3[1];
-  puVar7[2] = *(undefined4 *)(iVar5 + 8);
+  iVar6 = (int)param_2;
+  uVar1 = *(undefined4 *)(iVar6 + 0xc);
+  uVar2 = *(undefined4 *)(iVar6 + 0x10);
+  puVar4 = (undefined2 *)param_3[1];
+  puVar7[2] = *(undefined4 *)(iVar6 + 8);
   puVar7[3] = uVar1;
-  puVar4 = (undefined2 *)param_3[2];
-  iVar5 = *(int *)(iStack0000002c + 0x104);
+  puVar5 = (undefined2 *)param_3[2];
+  iVar6 = *(int *)(iStack0000002c + 0x104);
   puVar7[4] = uVar2;
-  param_3[1] = puVar3 + 1;
-  puVar7[1] = (uint)*(byte *)(iVar5 + 0x78);
+  param_3[1] = puVar4 + 1;
+  puVar7[1] = (uint)*(byte *)(iVar6 + 0x78);
   *puVar7 = param_3;
-  if (puVar4 < puVar3 + 1) {
-                    /* WARNING: Subroutine does not return */
+  uVar3 = *puVar4;
+  if (puVar5 < puVar4 + 1) {
     MyAssertHandler(0xffffffff821e5dd0,0x96,0,0xffffffff82000bdc,0xffffffff821e5e30);
   }
   puVar4 = (undefined2 *)param_3[1];
-  puVar6 = (undefined2 *)param_3[2];
+  puVar5 = (undefined2 *)param_3[2];
   puVar9 = puVar4 + 1;
-  *(undefined2 *)(puVar7 + 5) = *puVar3;
+  *(undefined2 *)(puVar7 + 5) = uVar3;
   param_3[1] = puVar9;
-  if (puVar6 < puVar9) {
-                    /* WARNING: Subroutine does not return */
+  uVar3 = *puVar4;
+  if (puVar5 < puVar9) {
     MyAssertHandler(0xffffffff821e5dd0,0x96,0,0xffffffff82000bdc,0xffffffff821e5e30);
   }
   uVar1 = *param_3;
-  *(undefined2 *)((int)puVar7 + 0x16) = *puVar4;
+  *(undefined2 *)((int)puVar7 + 0x16) = uVar3;
   puVar7[6] = uVar1;
   puVar7[7] = *(undefined4 *)(iStack0000002c + 0x74);
   puVar7[8] = (uint)*(byte *)(*(int *)(iStack0000002c + 0x104) + 0x77);
@@ -396,7 +586,7 @@ void R_InitStaticModelDrawStreamNonOptimized
   puVar7[0xe] = iStack0000002c;
   puVar7[0xd] = uVar1;
   puVar7[0xf] = *(undefined4 *)(*(int *)(iStack00000028 + 0x1734) + 0x1c40);
-  puVar7[0x10] = *(undefined4 *)(&SUB_00001b20 + iStack00000028);
+  puVar7[0x10] = *(undefined4 *)(iStack00000028 + 0x1b20);
   return;
 }
 
@@ -419,11 +609,20 @@ void D3DDevice_GpuOwnVertexShaderConstantF(ulonglong *param_1,ulonglong param_2,
 
 // 0828DAAD8  R_DrawStaticModel_SetPlacement  (gfx_d3d/r_draw_staticmodel.cpp:3442)
 
+/* WARNING: Control flow encountered bad instruction data */
+
 void R_DrawStaticModel_SetPlacement(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined1 in_vs32 [16];
+  undefined1 in_vs42 [16];
+  undefined1 in_vs43 [16];
+  
   FUN_82a8cfd0();
+  altv300_21(in_vs32,in_vs43);
+  altv300_23(in_vs42,in_vs43);
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
 }
 
 
@@ -444,15 +643,44 @@ void D3DDevice_GpuDisownVertexShaderConstantF(ulonglong *param_1,ulonglong param
 
 // 0828DC068  R_DrawStaticModelArray_NonOptimized  (gfx_d3d/r_draw_staticmodel.cpp:3470)
 
+/* WARNING: Control flow encountered bad instruction data */
+
 void R_DrawStaticModelArray_NonOptimized(undefined8 param_1,ulonglong param_2)
 
 {
-  undefined8 uVar1;
+  undefined4 uVar1;
+  uint uVar2;
+  int iVar3;
+  uint uVar4;
+  longlong lVar5;
+  ushort *puVar6;
+  int iVar7;
+  undefined4 uStack00000018;
   undefined1 auStack_1b0 [432];
   
-  uVar1 = FUN_82a8cfa4();
-                    /* WARNING: Subroutine does not return */
-  R_SetupStaticModelPrim(uVar1,auStack_1b0,(param_2 & 0xffffffff) + 0xc0);
+  iVar3 = FUN_82a8cfa4();
+  lVar5 = (param_2 & 0xffffffff) + 0xc0;
+  uVar1 = *(undefined4 *)(iVar3 + 0x24);
+  R_SetupStaticModelPrim(iVar3,auStack_1b0,lVar5);
+  R_SetStaticModelVertexBuffer(param_2 & 0xffffffff,uVar1);
+  uStack00000018 = (undefined4)(param_2 >> 0x20);
+  uVar4 = 0;
+  puVar6 = *(ushort **)(iVar3 + 0x2c);
+  uVar2 = *(uint *)(iVar3 + 0x28);
+  iVar3 = *(int *)(DAT_845945f4 + 0x44c);
+  do {
+    iVar7 = (uint)*puVar6 * 0x58 + iVar3;
+    R_DrawStaticModel_SetPlacement(iVar7,uStack00000018,uVar1);
+    if (*(char *)(*(int *)(iVar7 + 0x1c) + 7) != '\0') {
+                    /* WARNING: Bad instruction - Truncating control flow here */
+      halt_baddata();
+    }
+    R_SetupPassPerPrimArgs(param_2);
+    R_DrawIndexedPrimitive(lVar5,auStack_1b0);
+    uVar4 = uVar4 + 1;
+    puVar6 = puVar6 + 1;
+  } while (uVar4 < uVar2);
+  return;
 }
 
 
@@ -465,12 +693,116 @@ void D3DDevice_GpuEndShaderConstantF4(void)
 }
 
 
-// 0828DC500  R_DrawStaticModelSurf  (gfx_d3d/r_draw_staticmodel.cpp:3902)
+// 0828DC3D8  R_DrawStaticModelSurfLit  (gfx_d3d/r_draw_staticmodel.cpp:3843)
 
-void R_DrawStaticModelSurf(void)
+void R_DrawStaticModelSurfLit(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined4 *puVar1;
+  int iVar2;
+  undefined8 uStack00000018;
+  undefined1 auStack_60 [4];
+  int local_5c;
+  undefined4 local_44;
+  uint local_40;
+  
+  uStack00000018._4_4_ = (int)param_2;
+  iVar2 = uStack00000018._4_4_;
+  *(undefined8 *)(uStack00000018._4_4_ + 0x158) = 0;
+  *(undefined8 *)(uStack00000018._4_4_ + 0x160) = 0;
+  *(undefined8 *)(uStack00000018._4_4_ + 0x168) = 0;
+  *(undefined8 *)(uStack00000018._4_4_ + 0x170) = 0;
+  *(undefined8 *)(uStack00000018._4_4_ + 0x138) = 0;
+  *(undefined8 *)(uStack00000018._4_4_ + 0x140) = 0;
+  *(undefined8 *)(uStack00000018._4_4_ + 0x148) = 0;
+  *(undefined8 *)(uStack00000018._4_4_ + 0x150) = 0;
+  uStack00000018 = param_2;
+  R_InitStaticModelDrawStreamNonOptimized(auStack_60,param_3,param_1,param_2);
+  if ((local_40 & 1) != 0) {
+    R_SetSamplerState(iVar2,1,(-(ulonglong)(*(char *)(DAT_8452244c + 0x10) != '\0') & 0xfffffff8) +
+                              0x72);
+  }
+  if (local_5c == 0) {
+    if (*(int *)(iVar2 + 0xfc) != 0x21) {
+      puVar1 = *(undefined4 **)(*(int *)(iVar2 + 0x104) + 0x6c);
+      if (puVar1 == (undefined4 *)0x0) {
+        puVar1 = *(undefined4 **)((*(int *)(iVar2 + 200) + 1) * 4 + *(int *)(iVar2 + 0x104));
+      }
+      R_WarnOncePerFrame(0x3a,**(undefined4 **)(iVar2 + 0xf8),**(undefined4 **)(iVar2 + 0x100),
+                         *puVar1);
+    }
+    R_DrawStaticModelsEngine<GfxSModelArrayCallback_NonOptimized,GfxCmdBufContext>
+              (auStack_60,param_2);
+  }
+  else {
+    R_DrawStaticModelsEngine<GfxSModelArrayCallback_NoPrepass,GfxCmdBufPrimState_*>
+              (auStack_60,iVar2 + 0xc0);
+  }
+  *(undefined4 *)(iVar2 + 0x74) = local_44;
+  return;
+}
+
+
+// 0828DC500  R_DrawStaticModelSurf  (gfx_d3d/r_draw_staticmodel.cpp:3902)
+
+void R_DrawStaticModelSurf(undefined8 param_1,undefined8 param_2,undefined8 param_3)
+
+{
+  undefined4 *puVar1;
+  undefined8 uVar2;
+  int iStack0000001c;
+  undefined1 auStack_70 [4];
+  int local_6c;
+  int local_54;
+  
+  uVar2 = FUN_82a8cfdc();
+  R_InitStaticModelDrawStreamNonOptimized(auStack_70,param_3,uVar2,param_2);
+  iStack0000001c = (int)param_2;
+  if (*(int *)param_3 == 0x1f) {
+    R_DrawStaticModelsEngine<GfxSModelArrayCallback_NonOptimized,GfxCmdBufContext>
+              (auStack_70,param_2);
+  }
+  else if (local_6c == 0) {
+    if (*(int *)(iStack0000001c + 0xfc) != 0x21) {
+      puVar1 = *(undefined4 **)(*(int *)(iStack0000001c + 0x104) + 0x6c);
+      if (puVar1 == (undefined4 *)0x0) {
+        puVar1 = *(undefined4 **)
+                  ((*(int *)(iStack0000001c + 200) + 1) * 4 + *(int *)(iStack0000001c + 0x104));
+      }
+      R_WarnOncePerFrame(0x3a,**(undefined4 **)(iStack0000001c + 0xf8),
+                         **(undefined4 **)(iStack0000001c + 0x100),*puVar1);
+    }
+    R_DrawStaticModelsEngine<GfxSModelArrayCallback_NonOptimized,GfxCmdBufContext>
+              (auStack_70,param_2);
+  }
+  else {
+    R_DrawStaticModelsEngine<GfxSModelArrayCallback_NoPrepass,GfxCmdBufPrimState_*>
+              (auStack_70,iStack0000001c + 0xc0);
+  }
+  if (*(int *)(iStack0000001c + 0x74) != local_54) {
+    MyAssertHandler(0xffffffff821e5e60,0xf61,0,0xffffffff82000bdc,0xffffffff821e6448);
+  }
+  return;
+}
+
+
+// 0828DA738  R_PromoteVertexDeclToVertexLit  (gfx_d3d/r_draw_staticmodel.cpp:4338)
+
+undefined8 R_PromoteVertexDeclToVertexLit(undefined8 param_1)
+
+{
+  int iVar1;
+  
+  iVar1 = (int)param_1;
+  if (iVar1 == 1) {
+    return 3;
+  }
+  if (iVar1 == 4) {
+    return 7;
+  }
+  if (iVar1 != 5) {
+    return param_1;
+  }
+  return 8;
 }
 

@@ -2,10 +2,208 @@
 
 // 082A79658  bdAntiCheat::answerChallenges  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdAntiCheat/bdAntiCheat.cpp:27)
 
-void bdAntiCheat__answerChallenges(void)
+undefined4 *
+bdAntiCheat__answerChallenges(undefined8 param_1,undefined4 *param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  bool bVar1;
+  bool bVar2;
+  undefined4 *puVar5;
+  ulonglong uVar3;
+  char cVar7;
+  uint uVar6;
+  longlong lVar4;
+  uint *puVar8;
+  char in_RESERVE;
+  byte bVar9;
+  undefined1 local_40 [64];
+  
+  puVar5 = (undefined4 *)FUN_82a8cfd4();
+  *puVar5 = 0;
+  uVar3 = bdMemory__allocate(0x30);
+  bVar1 = (uVar3 & 0xffffffff) == 0;
+  bVar9 = bVar1 << 1;
+  if (bVar1) {
+    uVar3 = 0;
+  }
+  else {
+    uVar3 = bdTaskByteBuffer__bdTaskByteBuffer(uVar3,0,1);
+  }
+  if ((uVar3 & 0xffffffff) != 0) {
+    do {
+      puVar8 = (uint *)(uVar3 + 4);
+      if (in_RESERVE != '\0') {
+        uVar6 = storeWordConditionalIndexed((ulonglong)*puVar8 + 1,0,uVar3 + 4);
+        *puVar8 = uVar6;
+        bVar9 = 2;
+      }
+    } while (!(bool)(bVar9 >> 1 & 1));
+  }
+  cVar7 = bdAntiCheatResponses__serialize(param_3,uVar3 & 0xffffffff);
+  if (cVar7 != '\0') {
+    uVar6 = bdByteBuffer__write((int)(int *)uVar3,(void *)0x0,0x40);
+    bVar1 = true;
+    if ((uVar6 & 0xff) != 0) goto LAB_82a79720;
+  }
+  bVar1 = false;
+LAB_82a79720:
+  bVar2 = false;
+  if (bVar1) {
+    (**(code **)(*(int *)uVar3 + 4))();
+    bdRemoteTaskManager__initTaskBuffer(local_40,0x26,2);
+    cVar7 = bdAntiCheatResponses__serialize(param_3,uVar3 & 0xffffffff);
+    bVar2 = cVar7 != '\0';
+  }
+  if (bVar2) {
+    lVar4 = bdRemoteTaskManager__startTask(*param_2,puVar5,local_40);
+    if (lVar4 != 0) {
+      bdLogMessage(1,0xffffffff82243090,0xffffffff8224a5ec,0xffffffff8224a8c8,0xffffffff8224a930,
+                   0x33,0xffffffff82246318);
+    }
+  }
+  else {
+    bdLogMessage(1,0xffffffff82243090,0xffffffff8224a5ec,0xffffffff8224a8c8,0xffffffff8224a930,0x38,
+                 0xffffffff82246290);
+  }
+  bdReference<bdTaskByteBuffer>___bdReference<bdTaskByteBuffer>(local_40);
+  return puVar5;
+}
+
+
+// 082A798A0  bdAntiCheat::reportConsoleDetails  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdAntiCheat/bdAntiCheat.cpp:114)
+
+undefined4 *
+bdAntiCheat__reportConsoleDetails
+          (undefined8 param_1,undefined4 *param_2,undefined8 param_3,undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8)
+
+{
+  bool bVar1;
+  uint uVar2;
+  undefined4 *puVar5;
+  ulonglong uVar3;
+  char cVar6;
+  char cVar7;
+  longlong lVar4;
+  undefined8 uVar8;
+  undefined8 uVar9;
+  uint *puVar10;
+  char in_RESERVE;
+  byte bVar11;
+  uint in_stack_00000054;
+  undefined1 local_90 [16];
+  undefined1 auStack_80 [4];
+  undefined1 auStack_7c [124];
+  
+  puVar5 = (undefined4 *)FUN_82a8cfb8();
+  *puVar5 = 0;
+  cVar6 = '\x01';
+  uVar3 = bdMemory__allocate(0x30);
+  bVar1 = (uVar3 & 0xffffffff) == 0;
+  bVar11 = bVar1 << 1;
+  if (bVar1) {
+    uVar3 = 0;
+  }
+  else {
+    uVar3 = bdTaskByteBuffer__bdTaskByteBuffer(uVar3,0x79,1);
+  }
+  if ((uVar3 & 0xffffffff) != 0) {
+    do {
+      puVar10 = (uint *)(uVar3 + 4);
+      if (in_RESERVE != '\0') {
+        uVar2 = storeWordConditionalIndexed((ulonglong)*puVar10 + 1,0,uVar3 + 4);
+        *puVar10 = uVar2;
+        bVar11 = 2;
+      }
+    } while (!(bool)(bVar11 >> 1 & 1));
+  }
+  bdRemoteTaskManager__initTaskBuffer(local_90,0x26,4);
+  if ((ulonglong)in_stack_00000054 == 0) {
+    bdConsoleID__bdConsoleID(auStack_80);
+    cVar6 = bdConsoleID__readConsoleID(auStack_80);
+    bVar1 = false;
+    if (cVar6 != '\0') {
+      cVar7 = bdByteBuffer__writeBlob(uVar3 & 0xffffffff,auStack_7c,8);
+      bVar1 = cVar7 != '\0';
+    }
+    bdConsoleID___bdConsoleID(auStack_80);
+  }
+  else {
+    cVar7 = bdByteBuffer__writeBlob(uVar3 & 0xffffffff,(ulonglong)in_stack_00000054 + 4,8);
+    bVar1 = cVar7 != '\0';
+  }
+  if (bVar1) {
+    cVar7 = bdByteBuffer__writeUInt32(uVar3 & 0xffffffff,param_3);
+    bVar1 = true;
+    if (cVar7 == '\0') goto LAB_82a799e8;
+  }
+  else {
+LAB_82a799e8:
+    bVar1 = false;
+  }
+  if (bVar1) {
+    cVar7 = bdByteBuffer__writeUInt32(uVar3 & 0xffffffff,param_4);
+    bVar1 = true;
+    if (cVar7 == '\0') goto LAB_82a79a0c;
+  }
+  else {
+LAB_82a79a0c:
+    bVar1 = false;
+  }
+  if (bVar1) {
+    cVar7 = bdByteBuffer__writeUInt64(uVar3 & 0xffffffff,param_5);
+    bVar1 = true;
+    if (cVar7 == '\0') goto LAB_82a79a30;
+  }
+  else {
+LAB_82a79a30:
+    bVar1 = false;
+  }
+  if (bVar1) {
+    cVar7 = bdByteBuffer__writeUInt64(uVar3 & 0xffffffff,param_7);
+    bVar1 = true;
+    if (cVar7 == '\0') goto LAB_82a79a54;
+  }
+  else {
+LAB_82a79a54:
+    bVar1 = false;
+  }
+  if (bVar1) {
+    cVar7 = bdByteBuffer__writeUInt64(uVar3 & 0xffffffff,param_8);
+    bVar1 = true;
+    if (cVar7 == '\0') goto LAB_82a79a78;
+  }
+  else {
+LAB_82a79a78:
+    bVar1 = false;
+  }
+  if (bVar1) {
+    cVar7 = bdByteBuffer__writeBlob(uVar3 & 0xffffffff,param_6,6);
+    bVar1 = true;
+    if (cVar7 != '\0') goto LAB_82a79aa4;
+  }
+  bVar1 = false;
+LAB_82a79aa4:
+  if (bVar1) {
+    lVar4 = bdRemoteTaskManager__startTask(*param_2,puVar5,local_90);
+    if (lVar4 != 0) {
+      bdLogMessage(1,0xffffffff82243090,0xffffffff8224a5ec,0xffffffff8224a8c8,0xffffffff8224a9dc,
+                   0x9d,0xffffffff82246318);
+    }
+  }
+  else {
+    if (cVar6 == '\0') {
+      uVar8 = 0xa6;
+      uVar9 = 0xffffffff82246290;
+    }
+    else {
+      uVar8 = 0xa2;
+      uVar9 = 0xffffffff8224a9c0;
+    }
+    bdLogMessage(1,0xffffffff82243090,0xffffffff8224a5ec,0xffffffff8224a8c8,0xffffffff8224a9dc,uVar8
+                 ,uVar9);
+  }
+  bdReference<bdTaskByteBuffer>___bdReference<bdTaskByteBuffer>(local_90);
+  return puVar5;
 }
 

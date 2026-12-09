@@ -3,3 +3,63 @@
 ; 082A964D8  sprintf  (<external>/bt/278379/core/public/xbox/xdk/df-src/crt/sprintf.c:99)
   082A964D8  7D8802A6             mfspr r12,LR
   082A964DC  4BFF6B01             bl 0x82a8cfdc
+  082A964E0  F8A10020             std r5,0x20(r1)
+  082A964E4  F8C10028             std r6,0x28(r1)
+  082A964E8  F8E10030             std r7,0x30(r1)
+  082A964EC  F9010038             std r8,0x38(r1)
+  082A964F0  F9210040             std r9,0x40(r1)
+  082A964F4  F9410048             std r10,0x48(r1)
+  082A964F8  9421FF60             stwu r1,-0xa0(r1)
+  082A964FC  7C7F1B78             or r31,r3,r3
+  082A96500  908100BC             stw r4,0xbc(r1)
+  082A96504  7C9E2378             or r30,r4,r4
+  082A96508  3BA00000             li r29,0x0
+  082A9650C  38A0001C             li r5,0x1c
+  082A96510  38800000             li r4,0x0
+  082A96514  93A10060             stw r29,0x60(r1)
+  082A96518  38610064             addi r3,r1,0x64
+  082A9651C  4BFF6F85             bl 0x82a8d4a0
+  082A96520  2B1E0000             cmplwi cr6,r30,0x0
+  082A96524  409A001C             bne cr6,0x82a96540
+LAB_82a96528:
+  082A96528  4BFFDCF1             bl 0x82a94218
+  082A9652C  39600016             li r11,0x16
+  082A96530  91630000             stw r11,0x0(r3)
+  082A96534  48002AAD             bl 0x82a98fe0
+  082A96538  3860FFFF             li r3,-0x1
+  082A9653C  48000078             b 0x82a965b4
+LAB_82a96540:
+  082A96540  2B1F0000             cmplwi cr6,r31,0x0
+  082A96544  419AFFE4             beq cr6,0x82a96528
+  082A96548  3D607FFF             lis r11,0x7fff
+  082A9654C  93E10068             stw r31,0x68(r1)
+  082A96550  39400042             li r10,0x42
+  082A96554  93E10060             stw r31,0x60(r1)
+  082A96558  616BFFFF             ori r11,r11,0xffff
+  082A9655C  9141006C             stw r10,0x6c(r1)
+  082A96560  39410050             addi r10,r1,0x50
+  082A96564  91610064             stw r11,0x64(r1)
+  082A96568  396100C0             addi r11,r1,0xc0
+  082A9656C  38A00000             li r5,0x0
+  082A96570  7FC4F378             or r4,r30,r30
+  082A96574  38610060             addi r3,r1,0x60
+  082A96578  916A0000             stw r11,0x0(r10)
+  082A9657C  80C10050             lwz r6,0x50(r1)
+  082A96580  48004469             bl 0x82a9a9e8
+  082A96584  81610064             lwz r11,0x64(r1)
+  082A96588  356BFFFF             subic. r11,r11,0x1
+  082A9658C  7C7F1B78             or r31,r3,r3
+  082A96590  91610064             stw r11,0x64(r1)
+  082A96594  41800010             blt 0x82a965a4
+  082A96598  81610060             lwz r11,0x60(r1)
+  082A9659C  9BAB0000             stb r29,0x0(r11)
+  082A965A0  48000010             b 0x82a965b0
+LAB_82a965a4:
+  082A965A4  38810060             addi r4,r1,0x60
+  082A965A8  38600000             li r3,0x0
+  082A965AC  4800668D             bl 0x82a9cc38
+LAB_82a965b0:
+  082A965B0  7FE3FB78             or r3,r31,r31
+LAB_82a965b4:
+  082A965B4  382100A0             addi r1,r1,0xa0
+  082A965B8  4BFF6A74             b 0x82a8d02c

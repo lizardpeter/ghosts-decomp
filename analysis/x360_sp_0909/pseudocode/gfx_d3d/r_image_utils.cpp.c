@@ -27,91 +27,86 @@ void R_DownsampleMipMapBilinear
   
   uVar5 = FUN_82a8cfb4();
   if ((uVar5 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f0cd0,0x11,0,0xffffffff82000bdc,0xffffffff820035d8);
   }
   iVar15 = (int)param_2;
   if (iVar15 < 1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f0cd0,0x12,0,0xffffffff821f0cac,0xffffffff821f0cc0,param_2);
   }
   iVar13 = (int)param_3;
   if (iVar13 < 1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f0cd0,0x13,0,0xffffffff821f0c84,0xffffffff821f0c9c,param_3);
   }
   iVar16 = (int)param_4;
-  if (0 < iVar16) {
-    if ((param_5 & 0xffffffff) != 0) {
-      if ((iVar15 != 1) || (iVar13 != 1)) {
-        iVar1 = iVar15 >> 1;
-        lVar11 = (longlong)iVar1;
-        iVar13 = iVar13 >> 1;
-        lVar9 = (longlong)iVar13;
-        if ((lVar11 == 0) || (iVar13 == 0)) {
-          lVar9 = lVar9 + lVar11;
-          if (0 < lVar9) {
-            do {
-              iVar15 = 0;
-              if (0 < iVar16) {
-                uVar6 = param_4;
-                do {
-                  puVar2 = (undefined1 *)(iVar15 + (int)param_5);
-                  pbVar3 = (byte *)((int)uVar5 + iVar16 + iVar15);
-                  iVar15 = iVar15 + 1;
-                  *puVar2 = (char)((int)((uint)(byte)puVar2[(int)uVar5 - (int)param_5] +
-                                        (uint)*pbVar3) >> 1);
-                  uVar6 = uVar6 - 1;
-                } while (uVar6 != 0);
-              }
-              lVar9 = lVar9 + -1;
-              param_5 = param_5 + param_4;
-              uVar5 = (param_4 & 0x7fffffff) * 2 + uVar5;
-            } while (lVar9 != 0);
-          }
-        }
-        else if (0 < iVar13) {
-          do {
-            if (0 < iVar1) {
-              uVar6 = param_5;
-              lVar12 = lVar11;
-              uVar14 = uVar5;
-              do {
-                lVar10 = 0;
-                if (0 < iVar16) {
-                  lVar8 = (longlong)iVar15 * (longlong)iVar16 + uVar14;
-                  lVar7 = lVar8;
-                  uVar17 = param_4;
-                  do {
-                    iVar4 = (int)lVar10;
-                    puVar2 = (undefined1 *)(iVar4 + (int)uVar6);
-                    iVar13 = (int)lVar7;
-                    lVar10 = lVar10 + 1;
-                    lVar7 = lVar8 + lVar10;
-                    *puVar2 = (char)((int)((uint)*(byte *)(iVar13 + iVar16) +
-                                           (uint)(byte)puVar2[(int)uVar14 - (int)uVar6] +
-                                           (uint)*(byte *)((int)uVar14 + iVar16 + iVar4) +
-                                          (uint)*(byte *)((int)lVar8 + iVar4)) >> 2);
-                    uVar17 = uVar17 - 1;
-                  } while (uVar17 != 0);
-                }
-                lVar12 = lVar12 + -1;
-                uVar6 = uVar6 + param_4;
-                uVar14 = (param_4 & 0x7fffffff) * 2 + uVar14;
-              } while (lVar12 != 0);
-            }
-            lVar9 = lVar9 + -1;
-            uVar5 = ((longlong)iVar15 * (longlong)iVar16 & 0x7fffffffU) * 2 + uVar5;
-            param_5 = param_5 + (longlong)iVar1 * (longlong)iVar16;
-          } while (lVar9 != 0);
-        }
-      }
-      return;
-    }
-                    /* WARNING: Subroutine does not return */
+  if (iVar16 < 1) {
+    MyAssertHandler(0xffffffff821f0cd0,0x14,0,0xffffffff821f0c58,0xffffffff821f0c70,param_4);
+  }
+  if ((param_5 & 0xffffffff) == 0) {
     MyAssertHandler(0xffffffff821f0cd0,0x16,0,0xffffffff82000bdc,0xffffffff820077e8);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff821f0cd0,0x14,0,0xffffffff821f0c58,0xffffffff821f0c70,param_4);
+  if ((iVar15 != 1) || (iVar13 != 1)) {
+    iVar1 = iVar15 >> 1;
+    lVar11 = (longlong)iVar1;
+    iVar13 = iVar13 >> 1;
+    lVar9 = (longlong)iVar13;
+    if ((lVar11 == 0) || (iVar13 == 0)) {
+      lVar9 = lVar9 + lVar11;
+      if (0 < lVar9) {
+        do {
+          iVar15 = 0;
+          if (0 < iVar16) {
+            uVar6 = param_4;
+            do {
+              puVar2 = (undefined1 *)(iVar15 + (int)param_5);
+              pbVar3 = (byte *)((int)uVar5 + iVar16 + iVar15);
+              iVar15 = iVar15 + 1;
+              *puVar2 = (char)((int)((uint)(byte)puVar2[(int)uVar5 - (int)param_5] + (uint)*pbVar3)
+                              >> 1);
+              uVar6 = uVar6 - 1;
+            } while (uVar6 != 0);
+          }
+          lVar9 = lVar9 + -1;
+          param_5 = param_5 + param_4;
+          uVar5 = (param_4 & 0x7fffffff) * 2 + uVar5;
+        } while (lVar9 != 0);
+      }
+    }
+    else if (0 < iVar13) {
+      do {
+        if (0 < iVar1) {
+          uVar6 = param_5;
+          lVar12 = lVar11;
+          uVar14 = uVar5;
+          do {
+            lVar10 = 0;
+            if (0 < iVar16) {
+              lVar8 = (longlong)iVar15 * (longlong)iVar16 + uVar14;
+              lVar7 = lVar8;
+              uVar17 = param_4;
+              do {
+                iVar4 = (int)lVar10;
+                puVar2 = (undefined1 *)(iVar4 + (int)uVar6);
+                iVar13 = (int)lVar7;
+                lVar10 = lVar10 + 1;
+                lVar7 = lVar8 + lVar10;
+                *puVar2 = (char)((int)((uint)*(byte *)(iVar13 + iVar16) +
+                                       (uint)(byte)puVar2[(int)uVar14 - (int)uVar6] +
+                                       (uint)*(byte *)((int)uVar14 + iVar16 + iVar4) +
+                                      (uint)*(byte *)((int)lVar8 + iVar4)) >> 2);
+                uVar17 = uVar17 - 1;
+              } while (uVar17 != 0);
+            }
+            lVar12 = lVar12 + -1;
+            uVar6 = uVar6 + param_4;
+            uVar14 = (param_4 & 0x7fffffff) * 2 + uVar14;
+          } while (lVar12 != 0);
+        }
+        lVar9 = lVar9 + -1;
+        uVar5 = ((longlong)iVar15 * (longlong)iVar16 & 0x7fffffffU) * 2 + uVar5;
+        param_5 = param_5 + (longlong)iVar1 * (longlong)iVar16;
+      } while (lVar9 != 0);
+    }
+  }
+  return;
 }
 

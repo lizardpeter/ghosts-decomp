@@ -28,6 +28,19 @@
 ; 082C5DA88  bdUCDAccountID::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdUCD/bdUCDAccountID.cpp:21)
   082C5DA88  7D8802A6             mfspr r12,LR
   082C5DA8C  48020AA1             bl 0x82c7e52c
+  082C5DA90  3BE1FF90             subi r31,r1,0x70
+  082C5DA94  9421FF90             stwu r1,-0x70(r1)
+  082C5DA98  7C9E2378             or r30,r4,r4
+  082C5DA9C  909F008C             stw r4,0x8c(r31)
+  082C5DAA0  38830008             addi r4,r3,0x8
+  082C5DAA4  807E0000             lwz r3,0x0(r30)
+  082C5DAA8  4BFF03F1             bl 0x82c4de98
+  082C5DAAC  7C7D1B78             or r29,r3,r3
+  082C5DAB0  7FC3F378             or r3,r30,r30
+  082C5DAB4  4B6F3085             bl 0x82350b38
+  082C5DAB8  7FA3EB78             or r3,r29,r29
+  082C5DABC  383F0070             addi r1,r31,0x70
+  082C5DAC0  48020ABC             b 0x82c7e57c
 
 ; 082C5DA20  bdUCDAccountID::sizeOf  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdUCD/bdUCDAccountID.cpp:26)
   082C5DA20  38600010             li r3,0x10

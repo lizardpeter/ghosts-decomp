@@ -9,19 +9,47 @@ void CL_ControllerInserted(undefined8 param_1)
   undefined8 uVar1;
   int iVar2;
   
-  if ((-1 < (int)param_1) && ((int)param_1 < 4)) {
-    cVar3 = CL_IsControllerActive(param_1);
-    if (cVar3 != '\0') {
-      uVar1 = CL_LocalClientNumFromControllerIndex(param_1);
-      cVar3 = CL_IsLocalClientActive();
-      if ((cVar3 != '\0') && (iVar2 = UI_GetActiveMenu(uVar1), iVar2 == 0xb)) {
-        UI_SetActiveMenu(uVar1,2);
-      }
-    }
-    return;
+  if (((int)param_1 < 0) || (3 < (int)param_1)) {
+    MyAssertHandler(0xffffffff82044108,0x2e,0,0xffffffff8204415c,0xffffffff82044174,param_1);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff82044108,0x2e,0,0xffffffff8204415c,0xffffffff82044174,param_1);
+  cVar3 = CL_IsControllerActive(param_1);
+  if (cVar3 != '\0') {
+    uVar1 = CL_LocalClientNumFromControllerIndex(param_1);
+    cVar3 = CL_IsLocalClientActive();
+    if ((cVar3 != '\0') && (iVar2 = UI_GetActiveMenu(uVar1), iVar2 == 0xb)) {
+      UI_SetActiveMenu(uVar1,2);
+    }
+  }
+  return;
+}
+
+
+// 082414C18  CL_ControllerRemoved  (client/cl_main_xenon.cpp:61)
+
+void CL_ControllerRemoved(undefined8 param_1)
+
+{
+  char cVar2;
+  int iVar1;
+  undefined4 local_20 [4];
+  
+  if (((int)param_1 < 0) || (3 < (int)param_1)) {
+    MyAssertHandler(0xffffffff82044108,0x40,0,0xffffffff8204415c,0xffffffff82044174,param_1);
+  }
+  cVar2 = CL_IsControllerActive(param_1);
+  if (((cVar2 != '\0') &&
+      (((DAT_82b09bb0 == 0 || (cVar2 = CL_IsSplitscreenControllerActive(param_1), cVar2 != '\0')) &&
+       (cVar2 = CL_DoesControllerIndexHaveALocalClientNum(param_1,local_20), cVar2 != '\0')))) &&
+     (cVar2 = CL_IsLocalClientActive(local_20[0]), cVar2 != '\0')) {
+    IN_GamepadsReset(param_1);
+    iVar1 = CL_GetLocalClientConnectionState(local_20[0]);
+    if ((3 < iVar1) &&
+       ((iVar1 = UI_GetActiveMenu(local_20[0]), iVar1 == 2 ||
+        (cVar2 = Key_IsCatcherActive(local_20[0],0xffffffffffffffff), cVar2 == '\0')))) {
+      UI_SetActiveMenu(local_20[0],0xb);
+    }
+  }
+  return;
 }
 
 

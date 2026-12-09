@@ -74,7 +74,7 @@ void FX_RegisterDvars(void)
                                    0xffffffff8205a510);
   DAT_83618c74 = Dvar_RegisterVec2(uVar1,0x4041800000000000,uVar6,0x4066800000000000,
                                    0xffffffff8205a4bc);
-  DAT_83618c30 = Dvar_RegisterInt(0xffffffff8205a45c,&LAB_00001388,0,60000,0x44,0xffffffff8205a478);
+  DAT_83618c30 = Dvar_RegisterInt(0xffffffff8205a45c,5000,0,60000,0x44,0xffffffff8205a478);
   FUN_82a8d47c();
   return;
 }

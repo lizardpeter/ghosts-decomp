@@ -13,11 +13,22 @@ void LightEdit_InitMsg(undefined8 param_1,undefined8 param_2)
 
 // 08287F4B0  LightEdit_SendMsg  (lightedit/lightedit_common.cpp:29)
 
-void LightEdit_SendMsg(void)
+void LightEdit_SendMsg(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  undefined8 uVar1;
+  int *piVar2;
+  
+  uVar1 = FUN_82a8cfd8();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821cc118,0x1e,0,0xffffffff82000bdc,0xffffffff82027164);
+  }
+  piVar2 = (int *)param_2;
+  if (*piVar2 != 0) {
+    MyAssertHandler(0xffffffff821cc118,0x1f,0,0xffffffff82000bdc,0xffffffff821bb808);
+  }
+  NET_RemoteDbgSendMessageBlocking(uVar1,10,piVar2[2],piVar2[4]);
+  return;
 }
 
 

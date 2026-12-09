@@ -343,11 +343,45 @@ void LEAPFX__CAudioFilter__GetParameters(longlong param_1,undefined4 *param_2)
 
 // 082C11B10  LEAPFX::CAudioFilter::Process  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/effects/filter.cpp:407)
 
-void LEAPFX__CAudioFilter__Process(void)
+void LEAPFX__CAudioFilter__Process
+               (undefined8 param_1,undefined8 param_2,int *param_3,undefined8 param_4,int param_5,
+               int param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  int *piVar2;
+  
+  piVar2 = (int *)FUN_82c7e528();
+  iVar1 = piVar2[0x19];
+  if (iVar1 != 0) {
+    sync(1);
+    piVar2[0x1c] = 1;
+    piVar2[0x19] = 0;
+    piVar2[0x18] = iVar1;
+  }
+  if ((param_3[1] != 0) && (param_6 != 0)) {
+    iVar1 = piVar2[0xf];
+    if ((((iVar1 == 0) || (iVar1 == 4)) && ((float)piVar2[0x10] == 0.0)) ||
+       (((iVar1 == 2 || (iVar1 == 5)) && ((float)piVar2[0x10] == 1.0)))) {
+      if (piVar2[0x1d] != 0) {
+        (**(code **)(*piVar2 + 0x1c))(piVar2);
+      }
+      *(undefined4 *)(param_5 + 4) = 0;
+    }
+    else {
+      piVar2[9] = *param_3;
+      piVar2[10] = *param_3;
+      piVar2[0xd] = param_3[2] * piVar2[0xe];
+      (*(code *)piVar2[0x1b])(piVar2 + 9);
+      piVar2[0x1d] = 1;
+    }
+    return;
+  }
+  if (piVar2[0x1d] == 0) {
+    return;
+  }
+  (**(code **)(*piVar2 + 0x1c))(piVar2);
+  return;
 }
 
 
@@ -356,8 +390,24 @@ void LEAPFX__CAudioFilter__Process(void)
 void operator_delete(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  uint uVar1;
+  int *piVar2;
+  int iVar3;
+  int iVar4;
+  
+  iVar3 = FUN_82c7e524();
+  uVar1 = *(uint *)(iVar3 + -8);
+  iVar3 = iVar3 - *(int *)(iVar3 + -4);
+  iVar4 = *(int *)(*(int *)(iVar3 + -8) + 4) + -8;
+  RtlEnterCriticalSection(0xffffffff84da6d04);
+  piVar2 = *(int **)(iVar3 + -8);
+  trapWord(6,(ulonglong)(uint)piVar2[1],0);
+  piVar2[2] = 1 << ((uint)((iVar3 + -8) - *piVar2) / (uint)piVar2[1] & 0x3f) ^ piVar2[2];
+  RtlLeaveCriticalSection(0xffffffff84da6d04);
+  iVar3 = (uVar1 & 0x1fff) * 4;
+  DAT_84da6cc0 = DAT_84da6cc0 - iVar4;
+  *(int *)(&DAT_84da6cc4 + iVar3) = *(int *)(&DAT_84da6cc4 + iVar3) - iVar4;
+  return;
 }
 
 

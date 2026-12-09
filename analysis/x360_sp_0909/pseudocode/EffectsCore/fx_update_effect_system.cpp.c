@@ -16,15 +16,12 @@ ulonglong FXW_SystemUpdateEffect
   
   iVar2 = FUN_82a8cfb8();
   if (iVar2 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82062f50,0x8a,0,0xffffffff82000bdc,0xffffffff82059cc4);
   }
   if ((param_3 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82062f50,0x8b,0,0xffffffff82000bdc,0xffffffff82062f3c);
   }
   if (*(int *)(iVar2 + 0xe0) != 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82062f50,0x8c,0,0xffffffff82000bdc,0xffffffff82062438);
   }
   if ((int)param_4 < 0x400) {
@@ -37,7 +34,6 @@ ulonglong FXW_SystemUpdateEffect
       }
       if ((0x8fff < uVar4) || (uVar4 != (uVar4 / 0x24) * 0x24)) {
         uVar1 = va(0xffffffff82058a30,*(undefined4 *)(iVar2 + 0x20),uVar4);
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff82058a38,0x38,0,0xffffffff82000fd4,0xffffffff820589a8,uVar1);
       }
       iVar3 = uVar4 * 4 + *(int *)(iVar2 + 0x20);
@@ -72,11 +68,9 @@ ulonglong FXW_SystemUpdateEffectFinalize
   
   iVar2 = FUN_82a8cfa8();
   if (iVar2 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82062f50,0xb0,0,0xffffffff82000bdc,0xffffffff82059cc4);
   }
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82062f50,0xb1,0,0xffffffff82000bdc,0xffffffff82062f3c);
   }
   if ((int)param_3 < 0x400) {
@@ -88,16 +82,16 @@ ulonglong FXW_SystemUpdateEffectFinalize
       uVar9 = (uint)*puVar8;
       if (uVar9 == 0xffff) break;
       if (iVar2 == 0) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff82058a38,0x37,0,0xffffffff82000bdc,0xffffffff82047260);
       }
-      if (0x8fff < uVar9) {
+      if (uVar9 < 0x9000) {
+        if (uVar9 != (uVar9 / 0x24) * 0x24) goto LAB_824fbe78;
+      }
+      else {
 LAB_824fbe78:
         uVar1 = va(0xffffffff82058a30,*(undefined4 *)(iVar2 + 0x20),uVar9);
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff82058a38,0x38,0,0xffffffff82000fd4,0xffffffff820589a8,uVar1);
       }
-      if (uVar9 != (uVar9 / 0x24) * 0x24) goto LAB_824fbe78;
       iVar10 = uVar9 * 4 + *(int *)(iVar2 + 0x20);
       if ((param_4 == 0) || (*(char *)(iVar10 + 0x26) == -1)) {
         *(undefined4 *)(iVar10 + 0x30) = *(undefined4 *)(iVar2 + 0x98);

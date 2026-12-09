@@ -3,3 +3,52 @@
 ; 082A972A8  memcpy_s  (<external>/bt/278379/core/public/xbox/xdk/df-src/crt/memcpy_s.c:47)
   082A972A8  7D8802A6             mfspr r12,LR
   082A972AC  4BFF5D31             bl 0x82a8cfdc
+  082A972B0  9421FF90             stwu r1,-0x70(r1)
+  082A972B4  7C9E2378             or r30,r4,r4
+  082A972B8  7CBD2B78             or r29,r5,r5
+  082A972BC  7CDF3378             or r31,r6,r6
+  082A972C0  2B060000             cmplwi cr6,r6,0x0
+  082A972C4  409A000C             bne cr6,0x82a972d0
+LAB_82a972c8:
+  082A972C8  38600000             li r3,0x0
+  082A972CC  48000020             b 0x82a972ec
+LAB_82a972d0:
+  082A972D0  2B030000             cmplwi cr6,r3,0x0
+  082A972D4  409A0020             bne cr6,0x82a972f4
+  082A972D8  4BFFCF41             bl 0x82a94218
+  082A972DC  39600016             li r11,0x16
+  082A972E0  91630000             stw r11,0x0(r3)
+  082A972E4  48001CFD             bl 0x82a98fe0
+LAB_82a972e8:
+  082A972E8  38600016             li r3,0x16
+LAB_82a972ec:
+  082A972EC  38210070             addi r1,r1,0x70
+  082A972F0  4BFF5D3C             b 0x82a8d02c
+LAB_82a972f4:
+  082A972F4  2B1D0000             cmplwi cr6,r29,0x0
+  082A972F8  419A001C             beq cr6,0x82a97314
+  082A972FC  7F1EF840             cmplw cr6,r30,r31
+  082A97300  41980014             blt cr6,0x82a97314
+  082A97304  7FE5FB78             or r5,r31,r31
+  082A97308  7FA4EB78             or r4,r29,r29
+  082A9730C  4BFF62F5             bl 0x82a8d600
+  082A97310  4BFFFFB8             b 0x82a972c8
+LAB_82a97314:
+  082A97314  7FC5F378             or r5,r30,r30
+  082A97318  38800000             li r4,0x0
+  082A9731C  4BFF6185             bl 0x82a8d4a0
+  082A97320  2B1D0000             cmplwi cr6,r29,0x0
+  082A97324  409A001C             bne cr6,0x82a97340
+  082A97328  4BFFCEF1             bl 0x82a94218
+  082A9732C  3BE00016             li r31,0x16
+LAB_82a97330:
+  082A97330  93E30000             stw r31,0x0(r3)
+  082A97334  48001CAD             bl 0x82a98fe0
+  082A97338  7FE3FB78             or r3,r31,r31
+  082A9733C  4BFFFFB0             b 0x82a972ec
+LAB_82a97340:
+  082A97340  7F1EF840             cmplw cr6,r30,r31
+  082A97344  4098FFA4             bge cr6,0x82a972e8
+  082A97348  4BFFCED1             bl 0x82a94218
+  082A9734C  3BE00022             li r31,0x22
+  082A97350  4BFFFFE0             b 0x82a97330

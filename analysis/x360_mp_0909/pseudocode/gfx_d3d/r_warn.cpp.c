@@ -2,11 +2,40 @@
 
 // 082AD1750  R_UpdateFrameRate  (gfx_d3d/r_warn.cpp:275)
 
-void R_UpdateFrameRate(void)
+double R_UpdateFrameRate(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  longlong lVar1;
+  longlong lVar2;
+  double dVar3;
+  
   FUN_82c7e52c();
+  if (DAT_84d0e230 == DAT_84aece2c) {
+    return (double)DAT_84d0e22c;
+  }
+  if (DAT_84d0e230 == 0) {
+    DAT_84d0e228 = Sys_Milliseconds();
+    DAT_84d0e230 = DAT_84aece2c;
+    return (double)DAT_84d0e22c;
+  }
+  if (DAT_84d0e230 + 1 == DAT_84aece2c) {
+    lVar1 = Sys_Milliseconds();
+    lVar2 = lVar1 - (ulonglong)DAT_84d0e228;
+    DAT_84d0e228 = (uint)lVar1;
+    if (lVar2 == 0) {
+      lVar2 = 1;
+    }
+    else if ((int)lVar2 < 0) goto LAB_82ad17b4;
+    DAT_84d0e22c = 1000.0 / (float)(longlong)(int)lVar2;
+    dVar3 = (double)DAT_84d0e22c;
+  }
+  else {
+LAB_82ad17b4:
+    dVar3 = 0.0;
+    DAT_84d0e22c = 0.0;
+  }
+  DAT_84d0e230 = DAT_84aece2c;
+  return dVar3;
 }
 
 
@@ -24,11 +53,22 @@ void * R_WarnInit(void)
 
 // 082AD1858  R_WarnOncePerFrameInternal  (gfx_d3d/r_warn.cpp:328)
 
-void R_WarnOncePerFrameInternal(void)
+void R_WarnOncePerFrameInternal(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  double extraout_f1;
+  double dVar2;
+  
+  iVar1 = FUN_82c7e528();
+  dVar2 = extraout_f1;
+  if (DAT_84d0e238 == 0) {
+    MyAssertHandler(0xffffffff82263408,0x149,0,0xffffffff82000c0c,0xffffffff82263458);
+  }
+  *(int *)(&DAT_84d0e240 + iVar1 * 4) =
+       (int)((double)*(float *)(DAT_84d0e238 + 0x10) * dVar2) + DAT_84aece2c;
+  Com_PrintWarning(8,0xffffffff82000c0c,param_2);
+  return;
 }
 
 
@@ -58,7 +98,6 @@ void R_WarnOncePerFrame(int param_1,undefined8 param_2,undefined8 param_3,undefi
   uStack00000048 = param_8;
   iStack00000014 = param_1;
   if (DAT_84d0e238 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82263408,0x16a,0,0xffffffff82000c0c,0xffffffff82263458);
   }
   uVar1 = R_UpdateFrameRate();
@@ -96,11 +135,78 @@ ulonglong R_MessageStringHash(char *param_1)
 
 // 082AD1A20  R_WarnOncePerFrameUnique  (gfx_d3d/r_warn.cpp:430)
 
-void R_WarnOncePerFrameUnique(void)
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
+
+void R_WarnOncePerFrameUnique(undefined8 param_1,ulonglong param_2,ulonglong param_3,int param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  ulonglong uVar1;
+  longlong lVar2;
+  ulonglong uVar3;
+  char *pcVar5;
+  ulonglong uVar4;
+  longlong lVar6;
+  ulonglong uVar7;
+  int iVar8;
+  ulonglong uVar9;
+  ulonglong uVar10;
+  undefined8 uVar11;
+  char local_440 [1088];
+  
+  uVar1 = FUN_82c7e520();
+  if ((param_3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82263408,0x1b4,0,0xffffffff82000c0c,0xffffffff82263484);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82263408,0x1b5,0,0xffffffff82000c0c,0xffffffff82263470);
+  }
+  uVar11 = R_UpdateFrameRate();
+  iVar8 = param_4;
+  if (param_4 == 0) {
+    Com_vsnprintf(local_440,0x400,
+                  *(undefined4 *)
+                   ((int)&PTR_s_entity_buffer_exceeded___not_dra_82e062a0 +
+                   (int)((uVar1 & 0xffffffff) << 2)),&stack0x00000030);
+    pcVar5 = local_440;
+    iVar8 = 0;
+    while (local_440[0] != 0) {
+      pcVar5 = pcVar5 + 1;
+      iVar8 = iVar8 * 0x21 + (int)local_440[0];
+      local_440[0] = *pcVar5;
+    }
+  }
+  uVar9 = 0x54;
+  uVar3 = 0;
+  if ((param_2 & 0xffffffff) != 0) {
+    lVar2 = (uVar1 & 0x3fffffff) * 4;
+    lVar6 = lVar2 + -0x7b2f1dc0;
+    uVar4 = param_3;
+    uVar7 = uVar1;
+    do {
+      uVar10 = uVar7;
+      if (iVar8 == *(int *)uVar4) break;
+      if (((int)uVar9 == 0x54) && (*(uint *)lVar6 < DAT_84aece2c)) {
+        uVar9 = uVar7;
+      }
+      uVar3 = uVar3 + 1;
+      uVar7 = uVar7 + 1;
+      lVar6 = lVar6 + 4;
+      uVar4 = uVar4 + 4;
+      uVar10 = uVar9;
+    } while ((uVar3 & 0xffffffff) != (param_2 & 0xffffffff));
+    if (((int)uVar10 != 0x54) &&
+       (*(uint *)(&DAT_84d0e240 + (int)((uVar10 & 0xffffffff) << 2)) < DAT_84aece2c)) {
+      if (param_4 != 0) {
+        Com_vsnprintf(local_440,0x400,
+                      *(undefined4 *)
+                       ((int)&PTR_s_entity_buffer_exceeded___not_dra_82e062a0 + (int)lVar2),
+                      &stack0x00000030);
+      }
+      R_WarnOncePerFrameInternal(uVar11,uVar10,local_440);
+      *(int *)((int)((uVar10 - uVar1 & 0xffffffff) << 2) + (int)param_3) = iVar8;
+    }
+  }
+  return;
 }
 
 

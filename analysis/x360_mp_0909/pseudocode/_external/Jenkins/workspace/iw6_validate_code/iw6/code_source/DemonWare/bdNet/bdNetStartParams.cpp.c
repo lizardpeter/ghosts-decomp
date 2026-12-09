@@ -2,10 +2,41 @@
 
 // 082C6F6F8  bdNetStartParams::bdNetStartParams  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdNet/bdNetStartParams.cpp:26)
 
-void bdNetStartParams__bdNetStartParams(void)
+undefined1 * bdNetStartParams__bdNetStartParams(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined1 *puVar1;
+  undefined1 *puVar2;
+  undefined1 local_30 [48];
+  
+  puVar1 = (undefined1 *)FUN_82c7e528();
+  puVar2 = puVar1 + 8;
+  *puVar1 = 0;
+  *(undefined2 *)(puVar1 + 2) = 1000;
+  *(undefined4 *)(puVar1 + 4) = 0;
+  *(undefined4 *)(puVar1 + 8) = 0;
+  *(undefined4 *)(puVar1 + 0xc) = 0;
+  *(undefined4 *)(puVar1 + 0x10) = 0;
+  *(undefined4 *)(puVar1 + 0x18) = 0;
+  *(undefined4 *)(puVar1 + 0x1c) = 0;
+  *(undefined4 *)(puVar1 + 0x20) = 0;
+  bdAddr__bdAddr(puVar1 + 0x24);
+  *(undefined4 *)(puVar1 + 0xb4) = 0;
+  puVar1[0xb0] = 1;
+  bdSocketRouterConfig__bdSocketRouterConfig(puVar1 + 0xb8);
+  bdString__bdString(local_30,0xffffffff822ba0c0);
+  bdArray<bdString>__pushBack(puVar2,local_30);
+  bdString___bdString(local_30);
+  bdString__bdString(local_30,0xffffffff822ba0a8);
+  bdArray<bdString>__pushBack(puVar2,local_30);
+  bdString___bdString(local_30);
+  bdString__bdString(local_30,0xffffffff822ba090);
+  bdArray<bdString>__pushBack(puVar2,local_30);
+  bdString___bdString(local_30);
+  bdString__bdString(local_30,0xffffffff822ba078);
+  bdArray<bdString>__pushBack(puVar2,local_30);
+  bdString___bdString(local_30);
+  *(undefined2 *)(puVar1 + 0x14) = 0xc02;
+  return puVar1;
 }
 

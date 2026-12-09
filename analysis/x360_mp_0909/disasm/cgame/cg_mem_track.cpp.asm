@@ -7,6 +7,82 @@
   0824BC61C  916A5AE4             stw r11,0x5ae4(r10)
   0824BC620  4E800020             blr
 
+; 0824BC628  CG_track_init  (cgame/cg_mem_track.cpp:75)
+  0824BC628  7D8802A6             mfspr r12,LR
+  0824BC62C  9181FFF8             stw r12,-0x8(r1)
+  0824BC630  FBE1FFF0             std r31,-0x10(r1)
+  0824BC634  9421FFA0             stwu r1,-0x60(r1)
+  0824BC638  3D608205             lis r11,-0x7dfb
+  0824BC63C  3FE083CF             lis r31,-0x7c31
+  0824BC640  396B6D94             addi r11,r11,0x6d94
+  0824BC644  917F5AE4             stw r11,0x5ae4(r31)
+  0824BC648  4BFFAF99             bl 0x824b75e0
+  0824BC64C  3D608205             lis r11,-0x7dfb
+  0824BC650  396B6D84             addi r11,r11,0x6d84
+  0824BC654  917F5AE4             stw r11,0x5ae4(r31)
+  0824BC658  4BFBCFD1             bl 0x82479628
+  0824BC65C  3D608205             lis r11,-0x7dfb
+  0824BC660  396B6D7C             addi r11,r11,0x6d7c
+  0824BC664  917F5AE4             stw r11,0x5ae4(r31)
+  0824BC668  4BFD6E31             bl 0x82493498
+  0824BC66C  3D608205             lis r11,-0x7dfb
+  0824BC670  396B6D64             addi r11,r11,0x6d64
+  0824BC674  917F5AE4             stw r11,0x5ae4(r31)
+  0824BC678  4BFC5149             bl 0x824817c0
+  0824BC67C  3D608205             lis r11,-0x7dfb
+  0824BC680  396B6D58             addi r11,r11,0x6d58
+  0824BC684  917F5AE4             stw r11,0x5ae4(r31)
+  0824BC688  480178C1             bl 0x824d3f48
+  0824BC68C  3D608205             lis r11,-0x7dfb
+  0824BC690  396B6D48             addi r11,r11,0x6d48
+  0824BC694  917F5AE4             stw r11,0x5ae4(r31)
+  0824BC698  4BFC00D1             bl 0x8247c768
+  0824BC69C  3D608205             lis r11,-0x7dfb
+  0824BC6A0  396B6D40             addi r11,r11,0x6d40
+  0824BC6A4  917F5AE4             stw r11,0x5ae4(r31)
+  0824BC6A8  4803A821             bl 0x824f6ec8
+  0824BC6AC  3D608205             lis r11,-0x7dfb
+  0824BC6B0  396B6D30             addi r11,r11,0x6d30
+  0824BC6B4  917F5AE4             stw r11,0x5ae4(r31)
+  0824BC6B8  4BFF77A1             bl 0x824b3e58
+  0824BC6BC  3D608205             lis r11,-0x7dfb
+  0824BC6C0  396B6D24             addi r11,r11,0x6d24
+  0824BC6C4  917F5AE4             stw r11,0x5ae4(r31)
+  0824BC6C8  4BFF1989             bl 0x824ae050
+  0824BC6CC  3D608205             lis r11,-0x7dfb
+  0824BC6D0  396B6D14             addi r11,r11,0x6d14
+  0824BC6D4  917F5AE4             stw r11,0x5ae4(r31)
+  0824BC6D8  48531ED9             bl 0x829ee5b0
+  0824BC6DC  3D608205             lis r11,-0x7dfb
+  0824BC6E0  396B6D08             addi r11,r11,0x6d08
+  0824BC6E4  917F5AE4             stw r11,0x5ae4(r31)
+  0824BC6E8  4852F0D1             bl 0x829eb7b8
+  0824BC6EC  3D608205             lis r11,-0x7dfb
+  0824BC6F0  396B6CFC             addi r11,r11,0x6cfc
+  0824BC6F4  917F5AE4             stw r11,0x5ae4(r31)
+  0824BC6F8  4800F001             bl 0x824cb6f8
+  0824BC6FC  3D608205             lis r11,-0x7dfb
+  0824BC700  396B6CE8             addi r11,r11,0x6ce8
+  0824BC704  917F5AE4             stw r11,0x5ae4(r31)
+  0824BC708  48001599             bl 0x824bdca0
+  0824BC70C  3D608205             lis r11,-0x7dfb
+  0824BC710  396B6CDC             addi r11,r11,0x6cdc
+  0824BC714  917F5AE4             stw r11,0x5ae4(r31)
+  0824BC718  4BE64289             bl 0x823209a0
+  0824BC71C  3D608205             lis r11,-0x7dfb
+  0824BC720  396B6CD0             addi r11,r11,0x6cd0
+  0824BC724  917F5AE4             stw r11,0x5ae4(r31)
+  0824BC728  4BE690D1             bl 0x823257f8
+  0824BC72C  3D608205             lis r11,-0x7dfb
+  0824BC730  396B6CC0             addi r11,r11,0x6cc0
+  0824BC734  917F5AE4             stw r11,0x5ae4(r31)
+  0824BC738  4BE74C91             bl 0x823313c8
+  0824BC73C  38210060             addi r1,r1,0x60
+  0824BC740  8181FFF8             lwz r12,-0x8(r1)
+  0824BC744  7D8803A6             mtspr LR,r12
+  0824BC748  EBE1FFF0             ld r31,-0x10(r1)
+  0824BC74C  4E800020             blr
+
 ; 082CAFF58  `dynamic_initializer_for_'COSINE_MELEE_ORIENT_ANGLE''  (bgame/bg_public.h:195)
   082CAFF58  7D8802A6             mfspr r12,LR
   082CAFF5C  9181FFF8             stw r12,-0x8(r1)

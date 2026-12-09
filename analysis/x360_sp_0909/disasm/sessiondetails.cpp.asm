@@ -3,3 +3,84 @@
 ; 082A02F10  XSessionGetDetails  (<external>/xenon/xdknov12/core/private/flash/xam/online/src/sessiondetails.cpp:45)
   082A02F10  7D8802A6             mfspr r12,LR
   082A02F14  4808A0C1             bl 0x82a8cfd4
+  082A02F18  9421FF50             stwu r1,-0xb0(r1)
+  082A02F1C  3BC00000             li r30,0x0
+  082A02F20  7C7C1B78             or r28,r3,r3
+  082A02F24  93C10050             stw r30,0x50(r1)
+  082A02F28  7C9D2378             or r29,r4,r4
+  082A02F2C  7CBB2B78             or r27,r5,r5
+  082A02F30  7CDF3378             or r31,r6,r6
+  082A02F34  480BF3D9             bl 0x82ac230c
+  082A02F38  3D60200C             lis r11,0x200c
+  082A02F3C  616BE900             ori r11,r11,0xe900
+  082A02F40  7F035840             cmplw cr6,r3,r11
+  082A02F44  40980028             bge cr6,0x82a02f6c
+  082A02F48  3C608007             lis r3,-0x7ff9
+  082A02F4C  3B80065B             li r28,0x65b
+  082A02F50  6063065B             ori r3,r3,0x65b
+  082A02F54  4BFF9A6D             bl 0x829fc9c0
+  082A02F58  2B1F0000             cmplwi cr6,r31,0x0
+  082A02F5C  419A00C8             beq cr6,0x82a03024
+  082A02F60  3D608007             lis r11,-0x7ff9
+  082A02F64  616B065B             ori r11,r11,0x65b
+  082A02F68  48000038             b 0x82a02fa0
+LAB_82a02f6c:
+  082A02F6C  817D0000             lwz r11,0x0(r29)
+  082A02F70  2B0B0080             cmplwi cr6,r11,0x80
+  082A02F74  40980034             bge cr6,0x82a02fa8
+  082A02F78  39600080             li r11,0x80
+  082A02F7C  3C608007             lis r3,-0x7ff9
+  082A02F80  917D0000             stw r11,0x0(r29)
+  082A02F84  3B80007A             li r28,0x7a
+  082A02F88  6063007A             ori r3,r3,0x7a
+  082A02F8C  4BFF9A35             bl 0x829fc9c0
+  082A02F90  2B1F0000             cmplwi cr6,r31,0x0
+  082A02F94  419A0090             beq cr6,0x82a03024
+  082A02F98  3D608007             lis r11,-0x7ff9
+  082A02F9C  616B007A             ori r11,r11,0x7a
+LAB_82a02fa0:
+  082A02FA0  917F0018             stw r11,0x18(r31)
+  082A02FA4  48000080             b 0x82a03024
+LAB_82a02fa8:
+  082A02FA8  38810050             addi r4,r1,0x50
+  082A02FAC  7F83E378             or r3,r28,r28
+  082A02FB0  480C013D             bl 0x82ac30ec
+  082A02FB4  7C7C1B79             or. r28,r3,r3
+  082A02FB8  4082006C             bne 0x82a03024
+  082A02FBC  81610050             lwz r11,0x50(r1)
+  082A02FC0  3C80000B             lis r4,0xb
+  082A02FC4  93A10064             stw r29,0x64(r1)
+  082A02FC8  38E00018             li r7,0x18
+  082A02FCC  93610068             stw r27,0x68(r1)
+  082A02FD0  38C10060             addi r6,r1,0x60
+  082A02FD4  93C1006C             stw r30,0x6c(r1)
+  082A02FD8  7FE5FB78             or r5,r31,r31
+  082A02FDC  93C10070             stw r30,0x70(r1)
+  082A02FE0  6084001D             ori r4,r4,0x1d
+  082A02FE4  91610060             stw r11,0x60(r1)
+  082A02FE8  386000FB             li r3,0xfb
+  082A02FEC  93C10074             stw r30,0x74(r1)
+  082A02FF0  480BF2CD             bl 0x82ac22bc
+  082A02FF4  2C030000             cmpwi r3,0x0
+  082A02FF8  4080000C             bge 0x82a03004
+  082A02FFC  3B80065B             li r28,0x65b
+  082A03000  48000024             b 0x82a03024
+LAB_82a03004:
+  082A03004  2B1F0000             cmplwi cr6,r31,0x0
+  082A03008  409A0018             bne cr6,0x82a03020
+  082A0300C  4BFF9A45             bl 0x829fca50
+  082A03010  3960065B             li r11,0x65b
+  082A03014  7C6AFE70             srawi r10,r3,0x1f
+  082A03018  7D5C5838             and r28,r10,r11
+  082A0301C  48000008             b 0x82a03024
+LAB_82a03020:
+  082A03020  3B8003E5             li r28,0x3e5
+LAB_82a03024:
+  082A03024  80610050             lwz r3,0x50(r1)
+  082A03028  2B030000             cmplwi cr6,r3,0x0
+  082A0302C  419A0008             beq cr6,0x82a03034
+  082A03030  480BF91D             bl 0x82ac294c
+LAB_82a03034:
+  082A03034  7F83E378             or r3,r28,r28
+  082A03038  382100B0             addi r1,r1,0xb0
+  082A0303C  48089FE8             b 0x82a8d024

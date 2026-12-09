@@ -3,3 +3,39 @@
 ; 0829FD288  XapipCreateThread  (<external>/xenon/xdknov12/core/private/flash/corelibs/xrtl/xapipcreatethread.c:49)
   0829FD288  7D8802A6             mfspr r12,LR
   0829FD28C  4808FD45             bl 0x82a8cfd0
+  0829FD290  9421FF70             stwu r1,-0x90(r1)
+  0829FD294  7C9E2378             or r30,r4,r4
+  0829FD298  7CBD2B78             or r29,r5,r5
+  0829FD29C  7CDC3378             or r28,r6,r6
+  0829FD2A0  7CFA3B78             or r26,r7,r7
+  0829FD2A4  7D1F4378             or r31,r8,r8
+  0829FD2A8  7D3B4B78             or r27,r9,r9
+  0829FD2AC  7DAD6B78             or r13,r13,r13
+  0829FD2B0  5749F7FE             rlwinm r9,r26,0x1e,0x1f,0x1f
+  0829FD2B4  2F1FFFFF             cmpwi cr6,r31,-0x1
+  0829FD2B8  419A0014             beq cr6,0x829fd2cc
+  0829FD2BC  39600001             li r11,0x1
+  0829FD2C0  7D6BF830             slw r11,r11,r31
+  0829FD2C4  556BC00E             rlwinm r11,r11,0x18,0x0,0x7
+  0829FD2C8  7D694B78             or r9,r11,r9
+LAB_829fd2cc:
+  0829FD2CC  3D6082A0             lis r11,-0x7d60
+  0829FD2D0  7F88E378             or r8,r28,r28
+  0829FD2D4  7FA7EB78             or r7,r29,r29
+  0829FD2D8  38CBDF38             subi r6,r11,0x20c8
+  0829FD2DC  7F65DB78             or r5,r27,r27
+  0829FD2E0  7FC4F378             or r4,r30,r30
+  0829FD2E4  38610050             addi r3,r1,0x50
+  0829FD2E8  480C59D5             bl 0x82ac2cbc
+  0829FD2EC  2C030000             cmpwi r3,0x0
+  0829FD2F0  40800014             bge 0x829fd304
+  0829FD2F4  4BFFF715             bl 0x829fca08
+  0829FD2F8  7DCE7378             or r14,r14,r14
+  0829FD2FC  38600000             li r3,0x0
+  0829FD300  4800000C             b 0x829fd30c
+LAB_829fd304:
+  0829FD304  7DCE7378             or r14,r14,r14
+  0829FD308  80610050             lwz r3,0x50(r1)
+LAB_829fd30c:
+  0829FD30C  38210090             addi r1,r1,0x90
+  0829FD310  4808FD10             b 0x82a8d020

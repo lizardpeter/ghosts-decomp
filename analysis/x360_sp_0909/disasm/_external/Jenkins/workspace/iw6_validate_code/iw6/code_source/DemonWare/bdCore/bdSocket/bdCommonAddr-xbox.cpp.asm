@@ -3,6 +3,50 @@
 ; 082AB4250  bdCommonAddr::bdCommonAddr  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdSocket/bdCommonAddr-xbox.cpp:39)
   082AB4250  7D8802A6             mfspr r12,LR
   082AB4254  4BFD8D85             bl 0x82a8cfd8
+  082AB4258  9421FF80             stwu r1,-0x80(r1)
+  082AB425C  7C7F1B78             or r31,r3,r3
+  082AB4260  3D608225             lis r11,-0x7ddb
+  082AB4264  3BC00000             li r30,0x0
+  082AB4268  396B2328             addi r11,r11,0x2328
+  082AB426C  93C30004             stw r30,0x4(r3)
+  082AB4270  7C9D2378             or r29,r4,r4
+  082AB4274  917F0000             stw r11,0x0(r31)
+  082AB4278  7CA42B78             or r4,r5,r5
+  082AB427C  38630008             addi r3,r3,0x8
+  082AB4280  38A00024             li r5,0x24
+  082AB4284  7CDC3378             or r28,r6,r6
+  082AB4288  4BFD9379             bl 0x82a8d600
+  082AB428C  39400006             li r10,0x6
+  082AB4290  B39F002C             sth r28,0x2c(r31)
+  082AB4294  7FCBF378             or r11,r30,r30
+  082AB4298  93DF0030             stw r30,0x30(r31)
+  082AB429C  393F0012             addi r9,r31,0x12
+  082AB42A0  9BDF0038             stb r30,0x38(r31)
+  082AB42A4  93DF0034             stw r30,0x34(r31)
+  082AB42A8  7D4903A6             mtspr CTR,r10
+LAB_82ab42ac:
+  082AB42AC  3D400100             lis r10,0x100
+  082AB42B0  811F0034             lwz r8,0x34(r31)
+  082AB42B4  7CE958AE             lbzx r7,r9,r11
+  082AB42B8  396B0001             addi r11,r11,0x1
+  082AB42BC  614A0193             ori r10,r10,0x193
+  082AB42C0  7D4851D6             mullw r10,r8,r10
+  082AB42C4  7CEA5278             xor r10,r7,r10
+  082AB42C8  915F0034             stw r10,0x34(r31)
+  082AB42CC  4200FFE0             bdnz 0x82ab42ac
+  082AB42D0  817D0000             lwz r11,0x0(r29)
+  082AB42D4  554A003E             rlwinm r10,r10,0x0,0x0,0x1f
+  082AB42D8  816B0034             lwz r11,0x34(r11)
+  082AB42DC  7F0B5040             cmplw cr6,r11,r10
+  082AB42E0  409A000C             bne cr6,0x82ab42ec
+  082AB42E4  39600001             li r11,0x1
+  082AB42E8  997F0038             stb r11,0x38(r31)
+LAB_82ab42ec:
+  082AB42EC  7FA3EB78             or r3,r29,r29
+  082AB42F0  4BFF55E1             bl 0x82aa98d0
+  082AB42F4  7FE3FB78             or r3,r31,r31
+  082AB42F8  38210080             addi r1,r1,0x80
+  082AB42FC  4BFD8D2C             b 0x82a8d028
 
 ; 082AB4240  bdCommonAddr::getHash  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/xboxrendererconnection.h:55)
   082AB4240  80630034             lwz r3,0x34(r3)

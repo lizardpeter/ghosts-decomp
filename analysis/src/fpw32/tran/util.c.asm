@@ -20,6 +20,21 @@
   082A98E10  7D630734             extsh r3,r11
   082A98E14  4E800020             blr
 
+; 082A98E18  add_exp  (<external>/bt/278379/vctools/crt/src/fpw32/tran/util.c:51)
+  082A98E18  D8210010             stfd f1,0x10(r1)
+  082A98E1C  A1610010             lhz r11,0x10(r1)
+  082A98E20  D821FFF0             stfd f1,-0x10(r1)
+  082A98E24  A141FFF0             lhz r10,-0x10(r1)
+  082A98E28  D821FFF0             stfd f1,-0x10(r1)
+  082A98E2C  556BE57E             rlwinm r11,r11,0x1c,0x15,0x1f
+  082A98E30  7D6B2214             add r11,r11,r4
+  082A98E34  714A800F             andi. r10,r10,0x800f
+  082A98E38  556B2036             rlwinm r11,r11,0x4,0x0,0x1b
+  082A98E3C  7D6B5378             or r11,r11,r10
+  082A98E40  B161FFF0             sth r11,-0x10(r1)
+  082A98E44  C821FFF0             lfd f1,-0x10(r1)
+  082A98E48  4E800020             blr
+
 ; 082A98E50  sptype  (<external>/bt/278379/vctools/crt/src/fpw32/tran/util.c:67)
   082A98E50  3D607FF0             lis r11,0x7ff0
   082A98E54  D8210010             stfd f1,0x10(r1)

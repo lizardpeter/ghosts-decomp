@@ -2,50 +2,175 @@
 
 // 082A191F0  CreateAudioSRC  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/effects/leapfxlib.cpp:56)
 
-void CreateAudioSRC(void)
+undefined8 CreateAudioSRC(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int *piVar1;
+  int iVar2;
+  undefined8 uVar3;
+  
+  piVar1 = (int *)FUN_82a8cfdc();
+  CMemoryHelper__AddRef(0xffffffff84839630);
+  if (piVar1 == (int *)0x0) {
+    uVar3 = 0xffffffff80004003;
+  }
+  else {
+    iVar2 = CMemoryHelper__New(0xffffffff84839630,0x6c,0x2097000a,0);
+    if (iVar2 == 0) {
+      iVar2 = 0;
+    }
+    else {
+      iVar2 = LEAPFX__CAudioSRC__CAudioSRC();
+    }
+    if (iVar2 == 0) {
+      uVar3 = 0xffffffff8007000e;
+    }
+    else {
+      uVar3 = 0;
+      *piVar1 = iVar2;
+    }
+  }
+  CMemoryHelper__Release(0xffffffff84839630);
+  return uVar3;
 }
 
 
 // 082A19280  CreateAudioClip  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/effects/leapfxlib.cpp:57)
 
-void CreateAudioClip(void)
+undefined8 CreateAudioClip(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int *piVar1;
+  int iVar2;
+  undefined8 uVar3;
+  
+  piVar1 = (int *)FUN_82a8cfdc();
+  CMemoryHelper__AddRef(0xffffffff84839630);
+  if (piVar1 == (int *)0x0) {
+    uVar3 = 0xffffffff80004003;
+  }
+  else {
+    iVar2 = CMemoryHelper__New(0xffffffff84839630,0x2c,0x2097000a,0);
+    if (iVar2 == 0) {
+      iVar2 = 0;
+    }
+    else {
+      iVar2 = LEAPFX__CAudioClip__CAudioClip();
+    }
+    if (iVar2 == 0) {
+      uVar3 = 0xffffffff8007000e;
+    }
+    else {
+      uVar3 = 0;
+      *piVar1 = iVar2;
+    }
+  }
+  CMemoryHelper__Release(0xffffffff84839630);
+  return uVar3;
 }
 
 
 // 082A19310  CreateAudioFilter  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/effects/leapfxlib.cpp:58)
 
-void CreateAudioFilter(void)
+undefined8 CreateAudioFilter(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int *piVar1;
+  int iVar2;
+  undefined8 uVar3;
+  
+  piVar1 = (int *)FUN_82a8cfdc();
+  CMemoryHelper__AddRef(0xffffffff84839630);
+  if (piVar1 == (int *)0x0) {
+    uVar3 = 0xffffffff80004003;
+  }
+  else {
+    iVar2 = CMemoryHelper__New(0xffffffff84839630,0x78,0x2097000a,0);
+    if (iVar2 == 0) {
+      iVar2 = 0;
+    }
+    else {
+      iVar2 = LEAPFX__CAudioFilter__CAudioFilter();
+    }
+    if (iVar2 == 0) {
+      uVar3 = 0xffffffff8007000e;
+    }
+    else {
+      uVar3 = 0;
+      *piVar1 = iVar2;
+    }
+  }
+  CMemoryHelper__Release(0xffffffff84839630);
+  return uVar3;
 }
 
 
 // 082A193A0  CreateAudioFilterMatrixMix  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/effects/leapfxlib.cpp:59)
 
-void CreateAudioFilterMatrixMix(void)
+undefined8 CreateAudioFilterMatrixMix(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int *piVar1;
+  int iVar2;
+  undefined8 uVar3;
+  
+  piVar1 = (int *)FUN_82a8cfdc();
+  CMemoryHelper__AddRef(0xffffffff84839630);
+  if (piVar1 == (int *)0x0) {
+    uVar3 = 0xffffffff80004003;
+  }
+  else {
+    iVar2 = CMemoryHelper__New(0xffffffff84839630,0x110,0x2097000a,0);
+    if (iVar2 == 0) {
+      iVar2 = 0;
+    }
+    else {
+      iVar2 = LEAPFX__CAudioFilterMatrixMix__CAudioFilterMatrixMix();
+    }
+    if (iVar2 == 0) {
+      uVar3 = 0xffffffff8007000e;
+    }
+    else {
+      uVar3 = 0;
+      *piVar1 = iVar2;
+    }
+  }
+  CMemoryHelper__Release(0xffffffff84839630);
+  return uVar3;
 }
 
 
 // 082A19430  CreateAudioADPCM  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/effects/leapfxlib.cpp:60)
 
-void CreateAudioADPCM(void)
+undefined8 CreateAudioADPCM(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int *piVar1;
+  int iVar2;
+  undefined8 uVar3;
+  
+  piVar1 = (int *)FUN_82a8cfdc();
+  CMemoryHelper__AddRef(0xffffffff84839630);
+  if (piVar1 == (int *)0x0) {
+    uVar3 = 0xffffffff80004003;
+  }
+  else {
+    iVar2 = CMemoryHelper__New(0xffffffff84839630,0x3c,0x2097000a,0);
+    if (iVar2 == 0) {
+      iVar2 = 0;
+    }
+    else {
+      iVar2 = LEAPFX__CAudioADPCM__CAudioADPCM();
+    }
+    if (iVar2 == 0) {
+      uVar3 = 0xffffffff8007000e;
+    }
+    else {
+      uVar3 = 0;
+      *piVar1 = iVar2;
+    }
+  }
+  CMemoryHelper__Release(0xffffffff84839630);
+  return uVar3;
 }
 

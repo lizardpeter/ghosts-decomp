@@ -2,11 +2,36 @@
 
 // 0822B3338  QuatTransform  (universal/com_quat_inline.h:18)
 
-void QuatTransform(void)
+void QuatTransform(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  float *pfVar5;
+  float *pfVar6;
+  
+  pfVar5 = (float *)FUN_82a8cfdc();
+  if ((param_2 & 0xffffffff) == (param_3 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff82006280,0x13,0,0xffffffff82000bdc,0xffffffff820062e4);
+  }
+  fVar1 = pfVar5[2];
+  fVar2 = *pfVar5;
+  fVar3 = pfVar5[1];
+  fVar4 = pfVar5[3];
+  pfVar5 = (float *)param_2;
+  pfVar6 = (float *)param_3;
+  *pfVar6 = ((fVar4 * fVar3 + fVar1 * fVar2) * pfVar5[2] +
+            (-(fVar1 * fVar1) + -(fVar3 * fVar3)) * *pfVar5 +
+            (fVar3 * fVar2 - fVar4 * fVar1) * pfVar5[1]) * 2.0 + *pfVar5;
+  pfVar6[1] = ((fVar1 * fVar3 - fVar4 * fVar2) * pfVar5[2] +
+              (fVar4 * fVar1 + fVar3 * fVar2) * *pfVar5 +
+              (-(fVar1 * fVar1) + -(fVar2 * fVar2)) * pfVar5[1]) * 2.0 + pfVar5[1];
+  pfVar6[2] = ((fVar1 * fVar3 + fVar4 * fVar2) * pfVar5[1] +
+              (fVar1 * fVar2 - fVar4 * fVar3) * *pfVar5 +
+              (-(fVar3 * fVar3) + -(fVar2 * fVar2)) * pfVar5[2]) * 2.0 + pfVar5[2];
+  return;
 }
 
 
@@ -24,11 +49,70 @@ void * Hinge_Init(void)
 
 // 0822B3580  Hinge_Create  (DynEntity/DynEntity_Hinge.cpp:31)
 
-void Hinge_Create(void)
+float * Hinge_Create(undefined8 param_1,ulonglong param_2,float *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  int iVar1;
+  float fVar2;
+  void *pvVar3;
+  uint uVar4;
+  float *pfVar5;
+  float *_Dst;
+  double extraout_f1;
+  double dVar6;
+  
+  fVar2 = (float)FUN_82a8cfd4();
+  dVar6 = extraout_f1;
+  if (fVar2 == 0.0) {
+    MyAssertHandler(0xffffffff820062f0,0x23,0,0xffffffff82000bdc,0xffffffff820063f8);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff820062f0,0x24,0,0xffffffff82000bdc,0xffffffff820063ec);
+  }
+  uVar4 = 0;
+  pfVar5 = (float *)&DAT_82c182b8;
+  do {
+    _Dst = pfVar5;
+    if (*(char *)(pfVar5 + 7) == '\0') {
+LAB_822b3674:
+      if (0x3f < uVar4) {
+        return (float *)0x0;
+      }
+      pvVar3 = memset(_Dst,0,0x38);
+      _Dst[9] = fVar2;
+      _Dst[10] = (float)param_2;
+      *(undefined1 *)(_Dst + 7) = 1;
+      iVar1 = DAT_83996794;
+      _Dst[0xb] = *param_3;
+      _Dst[0xc] = param_3[1];
+      _Dst[0xd] = param_3[2];
+      _Dst[8] = *(float *)(iVar1 + 0x10);
+      *_Dst = (float)dVar6;
+      AngleAxisToQuat((double)(float)(dVar6 * 0.01745329238474369),pvVar3,
+                      (ulonglong)(uint)_Dst[9] + 0xc,_Dst + 1);
+      return _Dst;
+    }
+    _Dst = pfVar5 + 0xe;
+    if (*(char *)(pfVar5 + 0x15) == '\0') {
+      uVar4 = uVar4 + 1;
+      goto LAB_822b3674;
+    }
+    _Dst = pfVar5 + 0x1c;
+    if (*(char *)(pfVar5 + 0x23) == '\0') {
+      uVar4 = uVar4 + 2;
+      goto LAB_822b3674;
+    }
+    _Dst = pfVar5 + 0x2a;
+    if (*(char *)(pfVar5 + 0x31) == '\0') {
+      uVar4 = uVar4 + 3;
+      goto LAB_822b3674;
+    }
+    uVar4 = uVar4 + 4;
+    pfVar5 = pfVar5 + 0x38;
+    if (0x3f < uVar4) {
+      return (float *)0x0;
+    }
+  } while( true );
 }
 
 
@@ -38,8 +122,9 @@ void Hinge_Destroy(int param_1)
 
 {
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820062f0,0x40,0,0xffffffff82000bdc,0xffffffff8200634c);
+    uRam0000001c = 0;
+    return;
   }
   *(undefined1 *)(param_1 + 0x1c) = 0;
   return;
@@ -51,8 +136,40 @@ void Hinge_Destroy(int param_1)
 void Hinge_AssertAllFree(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  char *pcVar1;
+  longlong lVar2;
+  
   FUN_82a8cfd4();
+  pcVar1 = &DAT_82c182d4;
+  lVar2 = 0x40;
+  do {
+    if (*pcVar1 != '\0') {
+      MyAssertHandler(0xffffffff820062f0,0x4c,0,0xffffffff82000bdc,0xffffffff82006354);
+    }
+    lVar2 = lVar2 + -1;
+    pcVar1 = pcVar1 + 0x38;
+  } while (lVar2 != 0);
+  return;
+}
+
+
+// 0822B3708  Hinge_Save  (DynEntity/DynEntity_Hinge.cpp:82)
+
+void Hinge_Save(undefined8 param_1,undefined8 param_2)
+
+{
+  float *pfVar1;
+  
+  pfVar1 = (float *)FUN_82a8cfd8();
+  if (pfVar1 == (float *)0x0) {
+    MyAssertHandler(0xffffffff820062f0,0x53,0,0xffffffff82000bdc,0xffffffff8200634c);
+  }
+  if (pfVar1[6] != 0.0) {
+    MyAssertHandler(0xffffffff820062f0,0x54,0,0xffffffff82000bdc,0xffffffff820063fc);
+  }
+  MemFile_WriteFloat((double)*pfVar1,param_2);
+  MemFile_WriteFloat((double)pfVar1[5],param_2);
+  return;
 }
 
 
@@ -71,20 +188,18 @@ void Hinge_Load(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefin
   MemFile_ReadData(uVar1,4,&local_60);
   local_5c = local_60;
   if (((uint)local_60 & 0x7f800000) == 0x7f800000) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82006380,0xe7,0,0xffffffff82000bdc,0xffffffff820063dc);
   }
   MemFile_ReadData(uVar1,4,&local_5c);
   local_58 = local_5c;
-  if (((uint)local_5c & 0x7f800000) != 0x7f800000) {
-    iVar2 = Hinge_Create((double)local_60,param_2,param_3,param_4);
-    if (iVar2 != 0) {
-      *(float *)(iVar2 + 0x14) = local_5c;
-    }
-    return;
+  if (((uint)local_5c & 0x7f800000) == 0x7f800000) {
+    MyAssertHandler(0xffffffff82006380,0xe7,0,0xffffffff82000bdc,0xffffffff820063dc);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff82006380,0xe7,0,0xffffffff82000bdc,0xffffffff820063dc);
+  iVar2 = Hinge_Create((double)local_60,param_2,param_3,param_4);
+  if (iVar2 != 0) {
+    *(float *)(iVar2 + 0x14) = local_5c;
+  }
+  return;
 }
 
 
@@ -94,17 +209,25 @@ void Hinge_AddForce(int param_1,float *param_2,undefined8 param_3)
 
 {
   float *pfVar1;
+  int iVar2;
   float local_30;
   float local_2c;
   float local_28;
-  undefined1 auStack_20 [16];
+  float local_20;
+  float local_1c;
+  float local_18;
   
   pfVar1 = *(float **)(param_1 + 0x24);
   local_30 = *param_2 - *pfVar1;
   local_2c = param_2[1] - pfVar1[1];
   local_28 = param_2[2] - pfVar1[2];
-                    /* WARNING: Subroutine does not return */
-  Vec3Cross(&local_30,param_3,auStack_20);
+  Vec3Cross(&local_30,param_3,&local_20);
+  iVar2 = *(int *)(param_1 + 0x24);
+  *(float *)(param_1 + 0x18) =
+       *(float *)(iVar2 + 0x14) * local_18 +
+       *(float *)(iVar2 + 0x10) * local_1c + *(float *)(iVar2 + 0xc) * local_20 +
+       *(float *)(param_1 + 0x18);
+  return;
 }
 
 
@@ -186,7 +309,6 @@ void MemFile_WriteFloat(double param_1,undefined8 param_2)
   
   fStack0000001c = (float)param_1;
   if (((uint)(float)param_1 & 0x7f800000) == 0x7f800000) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82006380,0x98,0,0xffffffff82000bdc,0xffffffff820063dc);
   }
   MemFile_WriteData(param_2,4,&stack0x0000001c);
@@ -343,18 +465,17 @@ bool Hinge_IsAsleep(int param_1)
 
 // 0822B3E30  MemFile_ReadFloat  (universal/memfile.h:227)
 
-void MemFile_ReadFloat(undefined8 param_1)
+double MemFile_ReadFloat(undefined8 param_1)
 
 {
-  uint local_10;
-  uint local_c;
+  float local_10;
+  float local_c;
   
   MemFile_ReadData(param_1,4,&local_10);
   local_c = local_10;
-  if ((local_10 & 0x7f800000) == 0x7f800000) {
-                    /* WARNING: Subroutine does not return */
+  if (((uint)local_10 & 0x7f800000) == 0x7f800000) {
     MyAssertHandler(0xffffffff82006380,0xe7,0,0xffffffff82000bdc,0xffffffff820063dc);
   }
-  return;
+  return (double)local_10;
 }
 

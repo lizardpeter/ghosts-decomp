@@ -18,6 +18,63 @@
   082ABC274  7D8803A6             mtspr LR,r12
   082ABC278  4E800020             blr
 
+; 0825D91F8  Svcmd_EntityList_f  (game/g_svcmds.cpp:268)
+  0825D91F8  7D8802A6             mfspr r12,LR
+  0825D91FC  484B3DD1             bl 0x82a8cfcc
+  0825D9200  9421FF70             stwu r1,-0x90(r1)
+  0825D9204  3D608383             lis r11,-0x7c7d
+  0825D9208  3BC00001             li r30,0x1
+  0825D920C  3B2B8738             subi r25,r11,0x78c8
+  0825D9210  80F9000C             lwz r7,0xc(r25)
+  0825D9214  2F070001             cmpwi cr6,r7,0x1
+  0825D9218  409900A4             ble cr6,0x825d92bc
+  0825D921C  3D608383             lis r11,-0x7c7d
+  0825D9220  3D208201             lis r9,-0x7dff
+  0825D9224  396B3F30             addi r11,r11,0x3f30
+  0825D9228  3D008209             lis r8,-0x7df7
+  0825D922C  3BEB0398             addi r31,r11,0x398
+  0825D9230  3D408201             lis r10,-0x7dff
+  0825D9234  3D608209             lis r11,-0x7df7
+  0825D9238  3B69BCD4             subi r27,r9,0x432c
+  0825D923C  3B48C264             subi r26,r8,0x3d9c
+  0825D9240  3BAAE768             subi r29,r10,0x1898
+  0825D9244  3B8BC25C             subi r28,r11,0x3da4
+LAB_825d9248:
+  0825D9248  895FFF8C             lbz r10,-0x74(r31)
+  0825D924C  2B0A0000             cmplwi cr6,r10,0x0
+  0825D9250  419A005C             beq cr6,0x825d92ac
+  0825D9254  7F84E378             or r4,r28,r28
+  0825D9258  7FC5F378             or r5,r30,r30
+  0825D925C  38600000             li r3,0x0
+  0825D9260  4809FE09             bl 0x82679068
+  0825D9264  887FFED8             lbz r3,-0x128(r31)
+  0825D9268  4821B6F9             bl 0x827f4960
+  0825D926C  7C651B78             or r5,r3,r3
+  0825D9270  7FA4EB78             or r4,r29,r29
+  0825D9274  38600000             li r3,0x0
+  0825D9278  4809FDF1             bl 0x82679068
+  0825D927C  A07F0000             lhz r3,0x0(r31)
+  0825D9280  2B030000             cmplwi cr6,r3,0x0
+  0825D9284  419A0018             beq cr6,0x825d929c
+  0825D9288  48101869             bl 0x826daaf0
+  0825D928C  7C651B78             or r5,r3,r3
+  0825D9290  7F44D378             or r4,r26,r26
+  0825D9294  38600000             li r3,0x0
+  0825D9298  4809FDD1             bl 0x82679068
+LAB_825d929c:
+  0825D929C  7F64DB78             or r4,r27,r27
+  0825D92A0  38600000             li r3,0x0
+  0825D92A4  4809FDC5             bl 0x82679068
+  0825D92A8  80F9000C             lwz r7,0xc(r25)
+LAB_825d92ac:
+  0825D92AC  3BDE0001             addi r30,r30,0x1
+  0825D92B0  3BFF0270             addi r31,r31,0x270
+  0825D92B4  7F1E3800             cmpw cr6,r30,r7
+  0825D92B8  4198FF90             blt cr6,0x825d9248
+LAB_825d92bc:
+  0825D92BC  38210090             addi r1,r1,0x90
+  0825D92C0  484B3D5C             b 0x82a8d01c
+
 ; 0825D92C8  ConsoleCommand  (game/g_svcmds.cpp:301)
   0825D92C8  7D8802A6             mfspr r12,LR
   0825D92CC  9181FFF8             stw r12,-0x8(r1)

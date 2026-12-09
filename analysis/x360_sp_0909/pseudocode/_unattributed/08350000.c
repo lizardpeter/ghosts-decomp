@@ -12,30 +12,6 @@ void FUN_835366be(void)
 }
 
 
-// 083537DEA  FUN_83537dea  (line unknown)
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void FUN_83537dea(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-// 083539216  FUN_83539216  (line unknown)
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void FUN_83539216(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
 // 08353D342  FUN_8353d342  (line unknown)
 
 /* WARNING: Control flow encountered bad instruction data */

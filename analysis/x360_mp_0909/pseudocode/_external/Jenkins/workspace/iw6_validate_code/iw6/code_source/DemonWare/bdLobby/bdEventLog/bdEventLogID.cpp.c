@@ -35,11 +35,16 @@ void bdEventLogID__serialize(int param_1,undefined8 param_2)
 
 // 082C5A3E0  bdEventLogID::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdEventLog/bdEventLogID.cpp:27)
 
-void bdEventLogID__deserialize(void)
+bool bdEventLogID__deserialize(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  longlong lVar1;
+  char cVar2;
+  
+  lVar1 = FUN_82c7e52c();
+  cVar2 = bdByteBuffer__readUInt64(*(undefined4 *)param_2,lVar1 + 8);
+  bdReference<bdByteBuffer>___bdReference<bdByteBuffer>(param_2);
+  return cVar2 != '\0';
 }
 
 

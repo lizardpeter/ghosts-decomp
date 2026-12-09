@@ -12,21 +12,87 @@ void TRACK_r_debug(void)
 
 // 082A601F0  R_AddDebugPolygon  (gfx_d3d/r_debug.cpp:28)
 
-void R_AddDebugPolygon(void)
+void R_AddDebugPolygon(undefined8 param_1,undefined4 *param_2,ulonglong param_3,void *param_4,
+                      undefined1 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  int iVar1;
+  int *piVar2;
+  undefined4 *puVar3;
+  int *piVar4;
+  
+  piVar2 = (int *)FUN_82c7e520();
+  Sys_EnterCriticalSection(5);
+  iVar1 = (int)param_3;
+  if ((iVar1 + piVar2[1] <= piVar2[2]) && (piVar2[4] + 1 <= piVar2[5])) {
+    piVar4 = piVar2 + 3;
+    if (piVar2[3] == 0) {
+      if (*piVar2 != 0) {
+        MyAssertHandler(0xffffffff82243058,0x33,0,0xffffffff82000c0c,0xffffffff822430a8);
+      }
+      R_DebugAlloc(piVar4,(ulonglong)(uint)piVar2[5] * 0x1c,0xffffffff82243038);
+      R_DebugAlloc(piVar2,((ulonglong)(uint)piVar2[2] +
+                           ((ulonglong)(uint)piVar2[2] & 0x7fffffff) * 2 & 0x3fffffff) << 2,
+                   0xffffffff8224301c);
+    }
+    if ((*piVar4 != 0) && (*piVar2 != 0)) {
+      *(int *)(piVar2[4] * 0x1c + *piVar4 + 0x10) = piVar2[1];
+      *(int *)(piVar2[4] * 0x1c + *piVar4 + 0x14) = iVar1;
+      *(undefined1 *)(piVar2[4] * 0x1c + *piVar4 + 0x18) = param_5;
+      puVar3 = (undefined4 *)(piVar2[4] * 0x1c + *piVar4);
+      *puVar3 = *param_2;
+      puVar3[1] = param_2[1];
+      puVar3[2] = param_2[2];
+      puVar3[3] = param_2[3];
+      piVar2[4] = piVar2[4] + 1;
+      Profile_Begin(0xa0);
+      memcpy((void *)(piVar2[1] * 0xc + *piVar2),param_4,
+             (size_t)((param_3 + (param_3 & 0x7fffffff) * 2 & 0xffffffff) << 2));
+      Profile_EndInternal(0);
+      piVar2[1] = iVar1 + piVar2[1];
+    }
+  }
+  Sys_LeaveCriticalSection(5);
+  return;
 }
 
 
 // 082A603A0  R_AddDebugLineInternal  (gfx_d3d/r_debug.cpp:83)
 
-void R_AddDebugLineInternal(void)
+void R_AddDebugLineInternal
+               (undefined8 param_1,undefined4 *param_2,undefined4 *param_3,undefined8 param_4,
+               uint param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  
+  iVar2 = FUN_82c7e520();
+  Sys_EnterCriticalSection(5);
+  if (*(int *)(iVar2 + 0x34) + 1 <= *(int *)(iVar2 + 0x38)) {
+    iVar1 = *(int *)(iVar2 + 0x30);
+    if (iVar1 == 0) {
+      R_DebugAlloc((int *)(iVar2 + 0x30),*(int *)(iVar2 + 0x38) << 5,0xffffffff822430cc);
+      iVar1 = *(int *)(iVar2 + 0x30);
+      if (iVar1 == 0) goto LAB_82a60468;
+    }
+    iVar3 = *(int *)(iVar2 + 0x34) * 0x20;
+    iVar4 = iVar3 + iVar1;
+    *(undefined4 *)(iVar3 + iVar1) = *param_2;
+    *(undefined4 *)(iVar4 + 4) = param_2[1];
+    *(undefined4 *)(iVar4 + 8) = param_2[2];
+    *(undefined4 *)(iVar4 + 0xc) = *param_3;
+    *(undefined4 *)(iVar4 + 0x10) = param_3[1];
+    *(undefined4 *)(iVar4 + 0x14) = param_3[2];
+    Byte4PackVertexColor(param_4,iVar4 + 0x18);
+    *(uint *)(iVar4 + 0x1c) = param_5 & 0xff;
+    *(int *)(iVar2 + 0x34) = *(int *)(iVar2 + 0x34) + 1;
+  }
+LAB_82a60468:
+  Sys_LeaveCriticalSection(5);
+  return;
 }
 
 
@@ -52,21 +118,302 @@ void R_AddDebugLineDepthTest(void)
 
 // 082A60488  R_AddDebugBox  (gfx_d3d/r_debug.cpp:136)
 
-void R_AddDebugBox(void)
+void R_AddDebugBox(undefined8 param_1,float *param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int *piVar1;
+  undefined8 uVar2;
+  longlong lVar3;
+  int *piVar4;
+  float local_90 [4];
+  float local_80;
+  float local_7c;
+  float local_78;
+  float local_74;
+  float local_70;
+  float local_6c;
+  float local_68;
+  float local_64;
+  float local_60;
+  float local_5c;
+  float local_58;
+  float local_54;
+  float local_50;
+  float local_4c;
+  float local_48;
+  float local_44;
+  float local_40;
+  float local_3c;
+  float local_38;
+  float local_34;
+  
+  uVar2 = FUN_82c7e528();
+  local_90[0] = *param_2 - param_2[3];
+  local_90[3] = *param_2 + param_2[3];
+  local_90[1] = param_2[1] - param_2[4];
+  local_74 = param_2[1] + param_2[4];
+  local_90[2] = param_2[2] - param_2[5];
+  local_58 = param_2[2] + param_2[5];
+  lVar3 = 0xc;
+  piVar4 = (int *)&UNK_822430dc;
+  local_80 = local_90[1];
+  local_7c = local_90[2];
+  local_78 = local_90[0];
+  local_70 = local_90[2];
+  local_6c = local_90[3];
+  local_68 = local_74;
+  local_64 = local_90[2];
+  local_60 = local_90[0];
+  local_5c = local_90[1];
+  local_54 = local_90[3];
+  local_50 = local_90[1];
+  local_4c = local_58;
+  local_48 = local_90[0];
+  local_44 = local_74;
+  local_40 = local_58;
+  local_3c = local_90[3];
+  local_38 = local_74;
+  local_34 = local_58;
+  do {
+    piVar1 = piVar4 + 1;
+    piVar4 = piVar4 + 2;
+    R_AddDebugLineInternal(uVar2,local_90 + *piVar1 * 3,local_90 + *piVar4 * 3,param_3,0);
+    lVar3 = lVar3 + -1;
+  } while (lVar3 != 0);
+  return;
+}
+
+
+// 082A60D08  R_AddDebugFrustum  (gfx_d3d/r_debug.cpp:165)
+
+void R_AddDebugFrustum(longlong param_1)
+
+{
+  R_AddDebugFrustum2(param_1,param_1 + 0x100,param_1 + 0x40);
+  return;
+}
+
+
+// 082A60590  R_AddDebugFrustum2  (gfx_d3d/r_debug.cpp:171)
+
+void R_AddDebugFrustum2(undefined8 param_1,float *param_2,undefined8 param_3)
+
+{
+  undefined8 uVar1;
+  double dVar2;
+  undefined4 local_320;
+  undefined4 local_31c;
+  undefined4 local_318;
+  float local_314;
+  float local_310;
+  float local_30c;
+  float local_308;
+  undefined4 local_304;
+  undefined4 local_300;
+  undefined4 local_2fc;
+  float local_2f8;
+  float local_2f4;
+  float local_2f0;
+  float local_2ec;
+  float local_2e8;
+  float local_2e4;
+  undefined4 local_2e0;
+  undefined4 local_2dc;
+  undefined4 local_2d8;
+  float local_2d4;
+  float local_2d0 [3];
+  float local_2c4;
+  undefined1 auStack_2c0 [16];
+  undefined4 local_2b0;
+  float local_2ac;
+  float local_2a8;
+  float local_2a4;
+  undefined1 auStack_2a0 [16];
+  float local_290 [4];
+  undefined1 auStack_280 [16];
+  float local_270;
+  float local_26c;
+  undefined4 local_268;
+  float local_264;
+  undefined1 auStack_260 [16];
+  undefined4 local_250;
+  float local_24c;
+  undefined4 local_248;
+  float local_244;
+  undefined1 auStack_240 [16];
+  undefined1 auStack_230 [16];
+  undefined1 auStack_220 [16];
+  undefined1 auStack_210 [16];
+  undefined1 auStack_200 [16];
+  undefined1 auStack_1f0 [64];
+  undefined1 auStack_1b0 [64];
+  undefined1 auStack_170 [16];
+  undefined1 auStack_160 [16];
+  undefined1 auStack_150 [16];
+  undefined1 auStack_140 [16];
+  undefined1 auStack_130 [16];
+  undefined1 auStack_120 [16];
+  undefined1 auStack_110 [16];
+  undefined1 auStack_100 [16];
+  undefined1 auStack_f0 [16];
+  undefined1 auStack_e0 [16];
+  undefined1 auStack_d0 [16];
+  undefined1 auStack_c0 [16];
+  undefined1 auStack_b0 [16];
+  undefined1 auStack_a0 [16];
+  undefined1 auStack_90 [16];
+  undefined1 auStack_80 [16];
+  undefined1 auStack_70 [48];
+  undefined1 auStack_40 [64];
+  
+  uVar1 = FUN_82c7e52c();
+  memcpy(auStack_70,(void *)uVar1,0x40);
+  local_310 = -*param_2;
+  local_30c = -param_2[1];
+  local_308 = -param_2[2];
+  dVar2 = 1.0;
+  local_304 = 0x3f800000;
+  MatrixTransformVector44(&local_310,uVar1,auStack_40);
+  MatrixInverse44(param_3,auStack_1b0);
+  MatrixInverse44(auStack_70,auStack_1f0);
+  local_270 = (float)dVar2;
+  local_26c = (float)dVar2;
+  local_264 = (float)dVar2;
+  local_2f0 = (float)dVar2;
+  local_268 = 0x358637bd;
+  local_2ec = (float)dVar2;
+  local_2e8 = (float)dVar2;
+  local_2e4 = (float)dVar2;
+  local_290[0] = (float)dVar2;
+  local_290[1] = -1.0;
+  local_290[2] = 1e-06;
+  local_290[3] = (float)dVar2;
+  local_2d0[0] = (float)dVar2;
+  local_2d0[1] = -1.0;
+  local_2d0[2] = (float)dVar2;
+  local_2c4 = (float)dVar2;
+  local_250 = 0xbf800000;
+  local_24c = (float)dVar2;
+  local_248 = 0x358637bd;
+  local_244 = (float)dVar2;
+  local_2b0 = 0xbf800000;
+  local_2ac = (float)dVar2;
+  local_2a8 = (float)dVar2;
+  local_2a4 = (float)dVar2;
+  local_320 = 0xbf800000;
+  local_31c = 0xbf800000;
+  local_318 = 0x358637bd;
+  local_314 = (float)dVar2;
+  local_300 = 0xbf800000;
+  local_2fc = 0xbf800000;
+  local_2f8 = (float)dVar2;
+  local_2f4 = (float)dVar2;
+  MatrixTransformVector44(&local_270,auStack_1b0,auStack_c0);
+  MatrixTransformVector44(&local_2f0,auStack_1b0,auStack_b0);
+  MatrixTransformVector44(local_290,auStack_1b0,auStack_90);
+  MatrixTransformVector44(local_2d0,auStack_1b0,auStack_e0);
+  MatrixTransformVector44(&local_250,auStack_1b0,auStack_140);
+  MatrixTransformVector44(&local_2b0,auStack_1b0,auStack_a0);
+  MatrixTransformVector44(&local_320,auStack_1b0,auStack_120);
+  MatrixTransformVector44(&local_300,auStack_1b0,auStack_170);
+  Vec4DivideByW(auStack_c0,auStack_100);
+  Vec4DivideByW(auStack_b0,auStack_80);
+  Vec4DivideByW(auStack_90,auStack_160);
+  Vec4DivideByW(auStack_e0,auStack_150);
+  Vec4DivideByW(auStack_140,auStack_130);
+  Vec4DivideByW(auStack_a0,auStack_110);
+  Vec4DivideByW(auStack_120,auStack_f0);
+  Vec4DivideByW(auStack_170,auStack_d0);
+  local_2d4 = (float)dVar2;
+  local_2e0 = 0;
+  local_2dc = 0;
+  local_2d8 = 0;
+  MatrixTransformVector44(auStack_100,auStack_1f0,auStack_200);
+  MatrixTransformVector44(auStack_80,auStack_1f0,auStack_2c0);
+  MatrixTransformVector44(auStack_160,auStack_1f0,auStack_230);
+  MatrixTransformVector44(auStack_150,auStack_1f0,auStack_2a0);
+  MatrixTransformVector44(auStack_130,auStack_1f0,auStack_220);
+  MatrixTransformVector44(auStack_110,auStack_1f0,auStack_280);
+  MatrixTransformVector44(auStack_f0,auStack_1f0,auStack_210);
+  MatrixTransformVector44(auStack_d0,auStack_1f0,auStack_260);
+  MatrixTransformVector44(&local_2e0,auStack_1f0,auStack_240);
+  R_AddDebugLineInternal
+            ((ulonglong)DAT_84b4ba34 + 0x1bd8,auStack_200,auStack_2c0,0xffffffff82207e80,0);
+  R_AddDebugLineInternal
+            ((ulonglong)DAT_84b4ba34 + 0x1bd8,auStack_2c0,auStack_2a0,0xffffffff82207e80,0);
+  R_AddDebugLineInternal
+            ((ulonglong)DAT_84b4ba34 + 0x1bd8,auStack_2a0,auStack_230,0xffffffff82207e80,0);
+  R_AddDebugLineInternal
+            ((ulonglong)DAT_84b4ba34 + 0x1bd8,auStack_230,auStack_200,0xffffffff82207e80,0);
+  R_AddDebugLineInternal
+            ((ulonglong)DAT_84b4ba34 + 0x1bd8,auStack_260,auStack_210,0xffffffff82207e80,0);
+  R_AddDebugLineInternal
+            ((ulonglong)DAT_84b4ba34 + 0x1bd8,auStack_210,auStack_220,0xffffffff82207e80,0);
+  R_AddDebugLineInternal
+            ((ulonglong)DAT_84b4ba34 + 0x1bd8,auStack_220,auStack_280,0xffffffff82207e80,0);
+  R_AddDebugLineInternal
+            ((ulonglong)DAT_84b4ba34 + 0x1bd8,auStack_280,auStack_260,0xffffffff82207e80,0);
+  R_AddDebugLineInternal
+            ((ulonglong)DAT_84b4ba34 + 0x1bd8,auStack_200,auStack_220,0xffffffff82207e80,0);
+  R_AddDebugLineInternal
+            ((ulonglong)DAT_84b4ba34 + 0x1bd8,auStack_2c0,auStack_280,0xffffffff82207e80,0);
+  R_AddDebugLineInternal
+            ((ulonglong)DAT_84b4ba34 + 0x1bd8,auStack_230,auStack_210,0xffffffff82207e80,0);
+  R_AddDebugLineInternal
+            ((ulonglong)DAT_84b4ba34 + 0x1bd8,auStack_2a0,auStack_260,0xffffffff82207e80,0);
+  R_AddDebugLineInternal
+            ((ulonglong)DAT_84b4ba34 + 0x1bd8,auStack_240,auStack_2c0,0xffffffff82207e50,0);
+  R_AddDebugLineInternal
+            ((ulonglong)DAT_84b4ba34 + 0x1bd8,auStack_240,auStack_2a0,0xffffffff82207e50,0);
+  R_AddDebugLineInternal
+            ((ulonglong)DAT_84b4ba34 + 0x1bd8,auStack_240,auStack_280,0xffffffff82207e50,0);
+  R_AddDebugLineInternal
+            ((ulonglong)DAT_84b4ba34 + 0x1bd8,auStack_240,auStack_260,0xffffffff82207e50,0);
+  return;
 }
 
 
 // 082A60A10  R_AddDebugString  (gfx_d3d/r_debug.cpp:248)
 
-void R_AddDebugString(void)
+void R_AddDebugString(undefined8 param_1,undefined4 *param_2,undefined8 param_3,undefined8 param_4,
+                     char *param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  uint uVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  double extraout_f1;
+  double dVar6;
+  
+  iVar3 = FUN_82c7e524();
+  dVar6 = extraout_f1;
+  Sys_EnterCriticalSection(5);
+  uVar1 = *(uint *)(iVar3 + 0x20);
+  if (*(int *)(iVar3 + 0x1c) + 1 <= (int)uVar1) {
+    iVar2 = *(int *)(iVar3 + 0x18);
+    if (iVar2 == 0) {
+      R_DebugAlloc((int *)(iVar3 + 0x18),
+                   ((ulonglong)uVar1 + ((ulonglong)uVar1 & 0x7fffffff) * 2 & 0x7ffffff) << 5,
+                   0xffffffff82243140);
+      iVar2 = *(int *)(iVar3 + 0x18);
+      if (iVar2 == 0) goto LAB_82a60ae8;
+    }
+    iVar4 = *(int *)(iVar3 + 0x1c) * 0x60;
+    iVar5 = iVar4 + iVar2;
+    *(undefined4 *)(iVar4 + iVar2) = *param_2;
+    *(undefined4 *)(iVar5 + 4) = param_2[1];
+    *(undefined4 *)(iVar5 + 8) = param_2[2];
+    Byte4PackVertexColor(param_3,iVar5 + 0xc);
+    *(float *)(iVar5 + 0x10) = (float)dVar6;
+    strncpy((char *)(iVar5 + 0x14),param_5,0x4b);
+    *(undefined1 *)(iVar5 + 0x5f) = 0;
+    *(int *)(iVar3 + 0x1c) = *(int *)(iVar3 + 0x1c) + 1;
+  }
+LAB_82a60ae8:
+  Sys_LeaveCriticalSection(5);
+  return;
 }
 
 
@@ -136,13 +483,87 @@ void * R_InitDebug(void)
 }
 
 
-// 082A5FEE0  R_TransferDebugGlobals  (gfx_d3d/r_debug.cpp:340)
+// 082A5FE80  R_ShutdownDebugEntry  (gfx_d3d/r_debug.cpp:328)
 
-void R_TransferDebugGlobals(void)
+void R_ShutdownDebugEntry(longlong param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  R_DebugFree(param_1 + 0xc);
+  R_DebugFree(param_1);
+  R_DebugFree(param_1 + 0x18);
+  R_DebugFree(param_1 + 0x24);
+  R_DebugFree(param_1 + 0x30);
+  R_DebugFree(param_1 + 0x3c);
+  R_DebugFree(param_1 + 0x48);
+  return;
+}
+
+
+// 082A5FEE0  R_TransferDebugGlobals  (gfx_d3d/r_debug.cpp:340)
+
+ulonglong R_TransferDebugGlobals(void)
+
+{
+  ulonglong uVar1;
+  ulonglong uVar2;
+  void *_Dst;
+  void *pvVar3;
+  int iVar4;
+  int iVar5;
+  undefined4 *puVar6;
+  undefined4 *puVar7;
+  int iVar8;
+  longlong lVar9;
+  
+  uVar1 = FUN_82c7e52c();
+  iVar4 = 0;
+  uVar2 = uVar1;
+  iVar8 = DAT_84a73994;
+  pvVar3 = DAT_84a73990;
+  if (0 < DAT_84a73994) {
+    iVar5 = 0;
+    do {
+      uVar2 = (ulonglong)*(uint *)((int)pvVar3 + iVar5 + 0x20);
+      if (((longlong)(DAT_84cd55ac - uVar2) < 0) ||
+         (*(int *)((int)pvVar3 + iVar5 + 0x24) < (int)(DAT_84cd55ac - uVar2))) {
+        DAT_84a73994 = iVar8 + -1;
+        puVar6 = (undefined4 *)((int)pvVar3 + iVar5 + -4);
+        lVar9 = 10;
+        puVar7 = (undefined4 *)((int)pvVar3 + DAT_84a73994 * 0x28 + -4);
+        do {
+          puVar7 = puVar7 + 1;
+          puVar6 = puVar6 + 1;
+          *puVar6 = *puVar7;
+          lVar9 = lVar9 + -1;
+          iVar8 = DAT_84a73994;
+          pvVar3 = DAT_84a73990;
+        } while (lVar9 != 0);
+      }
+      else {
+        iVar4 = iVar4 + 1;
+        iVar5 = iVar5 + 0x28;
+      }
+    } while (iVar4 < iVar8);
+  }
+  if (pvVar3 != (void *)0x0) {
+    _Dst = *(void **)((int)uVar1 + 0x48);
+    if (_Dst == (void *)0x0) {
+      R_DebugAlloc(uVar1 + 0x48,
+                   ((ulonglong)DAT_84a73998 + ((ulonglong)DAT_84a73998 & 0x3fffffff) * 4 &
+                   0x1fffffff) << 3,0xffffffff82242fc8);
+      _Dst = (void *)*(int *)(uVar1 + 0x48);
+      pvVar3 = DAT_84a73990;
+      iVar8 = DAT_84a73994;
+      if (_Dst == (void *)0x0) {
+        return 0;
+      }
+    }
+    pvVar3 = memcpy(_Dst,pvVar3,iVar8 * 0x28);
+    uVar2 = (ulonglong)(int)pvVar3;
+    iVar8 = DAT_84a73994;
+  }
+  *(int *)((int)uVar1 + 0x4c) = iVar8;
+  return uVar2;
 }
 
 
@@ -164,11 +585,41 @@ void R_ShutdownDebug(void)
 
 // 082A60068  R_CopyDebugStrings  (gfx_d3d/r_debug.cpp:380)
 
-void R_CopyDebugStrings(void)
+ulonglong R_CopyDebugStrings(undefined8 param_1,ulonglong param_2,ulonglong param_3,
+                            ulonglong param_4,ulonglong param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  size_t _Size;
+  int iVar1;
+  ulonglong uVar2;
+  ulonglong uVar3;
+  void *pvVar4;
+  int *piVar5;
+  void *pvVar6;
+  
+  uVar2 = FUN_82c7e520();
+  iVar1 = DAT_84b4ba34;
+  uVar3 = uVar2;
+  if (((((uVar2 & 0xffffffff) != 0) || ((param_3 & 0xffffffff) != 0)) &&
+      (piVar5 = (int *)(DAT_84b4ba34 + 0x1bfc), *(int *)(DAT_84b4ba34 + 0x1bfc) == 0)) &&
+     (uVar3 = R_DebugAlloc(piVar5,(param_5 + (param_5 & 0x7fffffff) * 2 & 0x7ffffff) << 5,
+                           0xffffffff82242fe4), *piVar5 == 0)) {
+    return uVar3;
+  }
+  pvVar6 = *(void **)(iVar1 + 0x1bfc);
+  if ((uVar2 & 0xffffffff) != 0) {
+    _Size = (size_t)((param_2 + (param_2 & 0x7fffffff) * 2 & 0xffffffff) << 5);
+    pvVar4 = memcpy(pvVar6,(void *)uVar2,_Size);
+    uVar3 = (ulonglong)(int)pvVar4;
+    pvVar6 = (void *)(_Size + (int)pvVar6);
+  }
+  if ((param_3 & 0xffffffff) != 0) {
+    pvVar6 = memcpy(pvVar6,(void *)param_3,
+                    (size_t)((param_4 + (param_4 & 0x7fffffff) * 2 & 0xffffffff) << 5));
+    uVar3 = (ulonglong)(int)pvVar6;
+  }
+  *(int *)(iVar1 + 0x1c00) = (int)param_2 + (int)param_4;
+  return uVar3;
 }
 
 
@@ -211,10 +662,59 @@ ulonglong R_CopyDebugLines(undefined8 param_1,ulonglong param_2,ulonglong param_
 
 // 082A60B98  R_AddPlume  (gfx_d3d/r_debug.cpp:448)
 
-void R_AddPlume(void)
+void R_AddPlume(undefined8 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  undefined4 *puVar1;
+  undefined4 *puVar2;
+  int iVar3;
+  
+  puVar1 = (undefined4 *)FUN_82c7e524();
+  Sys_EnterCriticalSection(5);
+  if (DAT_84a73990 == 0) {
+    R_DebugAlloc(0xffffffff84a73990,
+                 ((ulonglong)DAT_84a73998 + ((ulonglong)DAT_84a73998 & 0x3fffffff) * 4 & 0x1fffffff)
+                 << 3,0xffffffff82243158);
+    DAT_84a73994 = 0;
+    if (DAT_84a73990 == 0) {
+      Sys_LeaveCriticalSection(5);
+      return;
+    }
+  }
+  if (DAT_84a73994 != DAT_84a73998) {
+    puVar2 = (undefined4 *)(DAT_84a73994 * 0x28 + DAT_84a73990);
+    *puVar2 = *puVar1;
+    puVar2[1] = puVar1[1];
+    puVar2[2] = puVar1[2];
+    iVar3 = DAT_84a73994 * 0x28 + DAT_84a73990;
+    *(undefined4 *)(iVar3 + 0xc) = *param_3;
+    *(undefined4 *)(iVar3 + 0x10) = param_3[1];
+    *(undefined4 *)(iVar3 + 0x14) = param_3[2];
+    *(undefined4 *)(DAT_84a73994 * 0x28 + DAT_84a73990 + 0x1c) = param_2;
+    *(undefined4 *)(DAT_84a73994 * 0x28 + DAT_84a73990 + 0x20) = DAT_84cd55ac;
+    *(undefined4 *)(DAT_84a73994 * 0x28 + DAT_84a73990 + 0x24) = param_4;
+    DAT_84a73994 = DAT_84a73994 + 1;
+  }
+  Sys_LeaveCriticalSection(5);
+  return;
+}
+
+
+// 082A60D18  Vec4DivideByW  (universal/com_vector.h:1023)
+
+void Vec4DivideByW(float *param_1,float *param_2)
+
+{
+  float fVar1;
+  
+  if (param_1[3] == 0.0) {
+    MyAssertHandler(0xffffffff82006030,0x401,0,0xffffffff82000c0c,0xffffffff8224300c);
+  }
+  fVar1 = 1.0 / param_1[3];
+  *param_2 = *param_1 * fVar1;
+  param_2[1] = param_1[1] * fVar1;
+  param_2[2] = param_1[2] * fVar1;
+  param_2[3] = 1.0;
+  return;
 }
 

@@ -3,3 +3,37 @@
 ; 082A938A0  GfxMarkSurfIter::SkipToNextDrawGroup  (gfx_d3d/r_marksurfiter.cpp:6)
   082A938A0  7D8802A6             mfspr r12,LR
   082A938A4  481EAC81             bl 0x82c7e524
+  082A938A8  9421FF80             stwu r1,-0x80(r1)
+  082A938AC  81630000             lwz r11,0x0(r3)
+  082A938B0  3D408225             lis r10,-0x7ddb
+  082A938B4  3D208200             lis r9,-0x7e00
+  082A938B8  7C7F1B78             or r31,r3,r3
+  082A938BC  3BCA3098             addi r30,r10,0x3098
+  082A938C0  3BA90C0C             addi r29,r9,0xc0c
+  082A938C4  836B0000             lwz r27,0x0(r11)
+  082A938C8  3D608225             lis r11,-0x7ddb
+  082A938CC  3B8B30F4             addi r28,r11,0x30f4
+LAB_82a938d0:
+  082A938D0  817F0000             lwz r11,0x0(r31)
+  082A938D4  815F0004             lwz r10,0x4(r31)
+  082A938D8  7F0B5040             cmplw cr6,r11,r10
+  082A938DC  4198001C             blt cr6,0x82a938f8
+  082A938E0  7F87E378             or r7,r28,r28
+  082A938E4  7FA6EB78             or r6,r29,r29
+  082A938E8  7FC3F378             or r3,r30,r30
+  082A938EC  38A00000             li r5,0x0
+  082A938F0  38800042             li r4,0x42
+  082A938F4  4BE5A26D             bl 0x828edb60
+LAB_82a938f8:
+  082A938F8  817F0000             lwz r11,0x0(r31)
+  082A938FC  815F0004             lwz r10,0x4(r31)
+  082A93900  396B0010             addi r11,r11,0x10
+  082A93904  917F0000             stw r11,0x0(r31)
+  082A93908  7F0B5040             cmplw cr6,r11,r10
+  082A9390C  419A0010             beq cr6,0x82a9391c
+  082A93910  816B0000             lwz r11,0x0(r11)
+  082A93914  7F0BD840             cmplw cr6,r11,r27
+  082A93918  419AFFB8             beq cr6,0x82a938d0
+LAB_82a9391c:
+  082A9391C  38210080             addi r1,r1,0x80
+  082A93920  481EAC54             b 0x82c7e574

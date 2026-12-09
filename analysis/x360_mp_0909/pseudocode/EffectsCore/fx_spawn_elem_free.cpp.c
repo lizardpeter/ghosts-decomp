@@ -2,41 +2,109 @@
 
 // 082663C90  FX_OcclusionQueryRefCount  (EffectsCore/fx_spawn_elem_free.cpp:19)
 
-void FX_OcclusionQueryRefCount(void)
+longlong FX_OcclusionQueryRefCount(undefined8 param_1,int *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e508();
+  int iVar1;
+  uint uVar2;
+  int iVar4;
+  undefined8 uVar3;
+  longlong lVar5;
+  uint uVar6;
+  
+  iVar4 = FUN_82c7e508();
+  lVar5 = 0;
+  uVar6 = (uint)*(ushort *)(param_2 + 2);
+  uVar2 = uVar6;
+  while (uVar2 != 0xffff) {
+    if (iVar4 == 0) {
+      MyAssertHandler(0xffffffff820a6960,0x7d,0,0xffffffff82000c0c,0xffffffff82075a94);
+    }
+    iVar1 = *(int *)(iVar4 + 0x4c);
+    if ((0x3fff < uVar2) || ((uVar2 & 7) != 0)) {
+      uVar3 = va(0xffffffff820a6958,iVar1,uVar2);
+      MyAssertHandler(0xffffffff820a6960,0x68,0,0xffffffff82001044,0xffffffff820a6bb8,uVar3);
+    }
+    if ((*(uint *)((uint)(*(byte *)(uVar2 * 4 + iVar1) >> 2) * 0x104 + *(int *)(*param_2 + 0x30)) &
+        0x10000) != 0) {
+      lVar5 = lVar5 + 1;
+    }
+    uVar6 = FX_GetNextElemInEffect(iVar4,uVar6);
+    uVar2 = uVar6 & 0xffff;
+  }
+  return lVar5;
 }
 
 
 // 082663AD8  FXI_FreePool_Generic<FxTrailElem>  (EffectsCore/fx_pool.h:25)
 
-void FXI_FreePool_Generic<FxTrailElem>(void)
+void FXI_FreePool_Generic<FxTrailElem>(undefined8 param_1,uint *param_2,int param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  uint uVar1;
+  uint uVar2;
+  uint *puVar3;
+  
+  puVar3 = (uint *)FUN_82c7e524();
+  uVar2 = (int)puVar3 - param_3 >> 5;
+  if (0x7ff < uVar2) {
+    MyAssertHandler(0xffffffff820ae568,0x25,0,0xffffffff820ae5f8,uVar2,0x800);
+  }
+  uVar1 = *param_2;
+  if (((int)uVar1 < -1) || (0x7ff < (int)uVar1)) {
+    MyAssertHandler(0xffffffff820ae568,0x28,0,0xffffffff82000c0c,0xffffffff820ae5bc);
+  }
+  *puVar3 = uVar1;
+  *param_2 = uVar2;
+  return;
 }
 
 
 // 082663B68  FXI_FreePool_Generic<FxElem>  (EffectsCore/fx_pool.h:25)
 
-void FXI_FreePool_Generic<FxElem>(void)
+void FXI_FreePool_Generic<FxElem>(undefined8 param_1,uint *param_2,int param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  uint uVar1;
+  uint uVar2;
+  uint *puVar3;
+  
+  puVar3 = (uint *)FUN_82c7e524();
+  uVar2 = (int)puVar3 - param_3 >> 5;
+  if (0x7ff < uVar2) {
+    MyAssertHandler(0xffffffff820ae568,0x25,0,0xffffffff820ae5f8,uVar2,0x800);
+  }
+  uVar1 = *param_2;
+  if (((int)uVar1 < -1) || (0x7ff < (int)uVar1)) {
+    MyAssertHandler(0xffffffff820ae568,0x28,0,0xffffffff82000c0c,0xffffffff820ae5bc);
+  }
+  *puVar3 = uVar1;
+  *param_2 = uVar2;
+  return;
 }
 
 
 // 082663BF8  FXI_FreePool_Generic<FxSparkCloud>  (EffectsCore/fx_pool.h:25)
 
-void FXI_FreePool_Generic<FxSparkCloud>(void)
+void FXI_FreePool_Generic<FxSparkCloud>(undefined8 param_1,uint *param_2,int param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  uint uVar1;
+  uint uVar2;
+  uint *puVar3;
+  
+  puVar3 = (uint *)FUN_82c7e524();
+  uVar1 = ((int)puVar3 - param_3) / 0x810;
+  if (0x1f < uVar1) {
+    MyAssertHandler(0xffffffff820ae568,0x25,0,0xffffffff820ae5f8,uVar1,0x20);
+  }
+  uVar2 = *param_2;
+  if (((int)uVar2 < -1) || (0x1f < (int)uVar2)) {
+    MyAssertHandler(0xffffffff820ae568,0x28,0,0xffffffff82000c0c,0xffffffff820ae5bc);
+  }
+  *puVar3 = uVar2;
+  *param_2 = uVar1;
+  return;
 }
 
 
@@ -52,18 +120,15 @@ void FXW_FreeTrailElem(undefined8 param_1,ulonglong param_2,undefined8 param_3,i
   
   iVar1 = FUN_82c7e518();
   if (iVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820a6960,0x8b,0,0xffffffff82000c0c,0xffffffff82075a94);
   }
   iVar2 = FX_PoolFromHandle_Generic<FxTrailElem>(*(undefined4 *)(iVar1 + 0x48),param_2);
   param_2 = param_2 & 0xffff;
   if (*(ushort *)(param_4 + 2) != param_2) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820aeec0,0x2f,0,0xffffffff82000c0c,0xffffffff820aef34);
   }
   if (*(ushort *)(param_4 + 4) == param_2) {
     if (*(ushort *)(param_4 + 2) != param_2) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff820aeec0,0x33,0,0xffffffff82000c0c,0xffffffff820aef34);
     }
     *(undefined2 *)(param_4 + 4) = 0xffff;
@@ -85,31 +150,206 @@ void FXW_FreeTrailElem(undefined8 param_1,ulonglong param_2,undefined8 param_3,i
 
 // 082663EC0  FXW_FreeSpotLightElem  (EffectsCore/fx_spawn_elem_free.cpp:78)
 
-void FXW_FreeSpotLightElem(void)
+void FXW_FreeSpotLightElem(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int iVar1;
+  int iVar2;
+  undefined4 *puVar3;
+  longlong lVar4;
+  
+  iVar1 = FUN_82c7e524();
+  if ((*(int *)(iVar1 + 0x88) < 1) || (*(int *)(iVar1 + 0x8c) < 1)) {
+    MyAssertHandler(0xffffffff820aeec0,0x53,0,0xffffffff82000c0c,0xffffffff820aef68);
+  }
+  iVar2 = FX_PoolFromHandle_Generic<FxElem>
+                    (*(undefined4 *)(iVar1 + 0x4c),*(undefined2 *)(iVar1 + 0x92));
+  puVar3 = (undefined4 *)(iVar2 + -4);
+  lVar4 = 8;
+  do {
+    puVar3 = puVar3 + 1;
+    *puVar3 = 0;
+    lVar4 = lVar4 + -1;
+  } while (lVar4 != 0);
+  FX_SetElemChild(iVar1,param_2,0xffff);
+  FX_SetNextElemInEffect(iVar1,param_2,0xffff);
+  FX_SetPrevElemInEffect(iVar1,param_2,0xffff);
+  FXI_FreePool_Generic<FxElem>(iVar2,iVar1 + 0x5c,*(undefined4 *)(iVar1 + 0x4c));
+  FXW_DelRefToEffect(iVar1,param_3);
+  *(undefined2 *)(iVar1 + 0x92) = 0xffff;
+  *(int *)(iVar1 + 600) = *(int *)(iVar1 + 600) + -1;
+  *(int *)(iVar1 + 0x8c) = *(int *)(iVar1 + 0x8c) + -1;
+  return;
 }
 
 
 // 082663A18  FXW_FreeChildEffectElem  (EffectsCore/fx_spawn_elem_free.cpp:103)
 
-void FXW_FreeChildEffectElem(void)
+void FXW_FreeChildEffectElem(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined8 uVar1;
+  ulonglong uVar2;
+  ulonglong uVar3;
+  
+  uVar1 = FUN_82c7e52c();
+  uVar2 = FX_GetElemChild();
+  if ((uVar2 & 0xffff) != 0xffff) {
+    uVar2 = FX_EffectFromHandle(uVar1,uVar2);
+    if ((uVar2 & 0xffffffff) == 0) {
+      MyAssertHandler(0xffffffff820aeec0,0x74,0,0xffffffff82000c0c,0xffffffff820aef20);
+    }
+    FXW_PreventRewind(uVar1,uVar2);
+    FXW_StopEffect(uVar1,uVar2);
+    FX_SetElemChild(uVar1,param_2,0xffffffffffffffff);
+    uVar3 = FXW_GetEffectFlags(uVar1,uVar2);
+    FXW_PutEffectFlags(uVar1,uVar2,uVar3 & 0xbfff);
+    FXW_DelRefToEffect(uVar1,uVar2);
+  }
+  return;
 }
 
 
 // 082663FB8  FXW_FreeElem  (EffectsCore/fx_spawn_elem_free.cpp:128)
 
-void FXW_FreeElem(void)
+void FXW_FreeElem(undefined8 param_1,ulonglong param_2,undefined8 param_3,undefined2 param_4,
+                 ulonglong param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e508();
+  bool bVar1;
+  bool bVar2;
+  int iVar5;
+  byte *pbVar6;
+  int iVar7;
+  undefined2 *puVar8;
+  undefined2 uVar9;
+  short sVar10;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  int *piVar11;
+  byte *pbVar12;
+  uint *puVar13;
+  char in_RESERVE;
+  byte in_cr0;
+  longlong lVar14;
+  
+  iVar5 = FUN_82c7e508();
+  if (iVar5 == 0) {
+    MyAssertHandler(0xffffffff820a6960,0x7d,0,0xffffffff82000c0c,0xffffffff82075a94);
+  }
+  pbVar6 = (byte *)FX_PoolFromHandle_Generic<FxElem>(*(undefined4 *)(iVar5 + 0x4c),param_2);
+  if ((*pbVar6 & 1) == 0) {
+    MyAssertHandler(0xffffffff820aeec0,0x8f,0,0xffffffff82000c0c,0xffffffff820af03c);
+  }
+  piVar11 = (int *)param_3;
+  iVar7 = (uint)(*pbVar6 >> 2) * 0x104;
+  puVar13 = (uint *)(iVar7 + *(int *)(*piVar11 + 0x30));
+  if (((*(uint *)(iVar7 + *(int *)(*piVar11 + 0x30)) & 0x10000) != 0) &&
+     (*(short *)(piVar11 + 5) != -1)) {
+    iVar7 = FX_OcclusionQueryRefCount(iVar5,param_3);
+    if (iVar7 == 0) {
+      MyAssertHandler(0xffffffff820aeec0,0xa0,0,0xffffffff82000c0c,0xffffffff820af020);
+    }
+    if (iVar7 == 1) {
+      RB_FreeOcclusionQuery(*(undefined2 *)(piVar11 + 5));
+      *(undefined2 *)(piVar11 + 5) = 0xffff;
+    }
+  }
+  if (((*puVar13 & 0x80000000) == 0) || (bVar1 = true, puVar13[0x39] == 0)) {
+    bVar1 = false;
+  }
+  if (bVar1) {
+    FXW_FreeChildEffectElem(iVar5,param_2);
+    puVar8 = (undefined2 *)FX_GetDeferElemDeleteRequest(iVar5);
+    *puVar8 = param_4;
+    puVar8[1] = (short)param_2;
+    *(uint *)(puVar8 + 2) = (uint)(*pbVar6 >> 2);
+    FX_CommitDeferElemDeleteRequest(iVar5);
+  }
+  if (((param_5 & 0xffffffff) == 0) &&
+     ((ulonglong)*(ushort *)((int)piVar11 + 0xe) == (param_2 & 0xffff))) {
+    uVar9 = FX_GetNextElemInEffect(iVar5,param_2);
+    *(undefined2 *)((int)piVar11 + 0xe) = uVar9;
+  }
+  sVar10 = FX_GetNextElemInEffect(iVar5,param_2);
+  if (sVar10 != -1) {
+    uVar3 = FX_GetPrevElemInEffect(iVar5,param_2);
+    uVar4 = FX_GetNextElemInEffect(iVar5,param_2);
+    FX_SetPrevElemInEffect(iVar5,uVar4,uVar3);
+  }
+  sVar10 = FX_GetPrevElemInEffect(iVar5,param_2);
+  if (sVar10 == -1) {
+    iVar7 = (int)((param_5 + 4 & 0xffffffff) << 1);
+    if ((ulonglong)*(ushort *)(iVar7 + (int)piVar11) != (param_2 & 0xffff)) {
+      uVar3 = va(0xffffffff820aeff0,*(undefined4 *)*piVar11);
+      MyAssertHandler(0xffffffff820aeec0,0xc2,0,0xffffffff82001044,0xffffffff820aefb8,uVar3);
+    }
+    uVar9 = FX_GetNextElemInEffect(iVar5,param_2);
+    *(undefined2 *)(iVar7 + (int)piVar11) = uVar9;
+  }
+  else {
+    uVar3 = FX_GetNextElemInEffect(iVar5,param_2);
+    uVar4 = FX_GetPrevElemInEffect(iVar5,param_2);
+    FX_SetNextElemInEffect(iVar5,uVar4,uVar3);
+  }
+  if (((*(char *)(puVar13 + 0x2d) == '\t') && ((*puVar13 & 0x8000000) != 0)) &&
+     (*(int *)(pbVar6 + 0x14) != 0)) {
+    Phys_ObjDestroy(1);
+    do {
+      if (in_RESERVE != '\0') {
+        DAT_8472a08c = storeWordConditionalIndexed((ulonglong)DAT_8472a08c - 1,0,0xffffffff8472a08c)
+        ;
+        in_cr0 = 2;
+      }
+    } while (!(bool)(in_cr0 >> 1 & 1));
+  }
+  if (*(char *)(puVar13 + 0x2d) == '\a') {
+    if (((*puVar13 & 0x80000000) == 0) || (bVar2 = true, puVar13[0x39] == 0)) {
+      bVar2 = false;
+    }
+    if (bVar2) {
+      MyAssertHandler(0xffffffff820aeec0,0xe1,0,0xffffffff82000c0c,0xffffffff820adfb4);
+    }
+    sVar10 = FX_GetElemChild(iVar5,param_2);
+    if (sVar10 != -1) {
+      uVar3 = FX_GetElemChild(iVar5,param_2);
+      uVar3 = FX_SparkCloudFromHandle(iVar5,uVar3);
+      FXI_FreePool_Generic<FxSparkCloud>(uVar3,iVar5 + 0x60,*(undefined4 *)(iVar5 + 0x44));
+      *(int *)(iVar5 + 0x25c) = *(int *)(iVar5 + 0x25c) + -1;
+    }
+  }
+  pbVar12 = pbVar6 + -4;
+  lVar14 = 8;
+  do {
+    pbVar12 = pbVar12 + 4;
+    pbVar12[0] = 0;
+    pbVar12[1] = 0;
+    pbVar12[2] = 0;
+    pbVar12[3] = 0;
+    lVar14 = lVar14 + -1;
+  } while (lVar14 != 0);
+  FX_SetElemChild(iVar5,param_2,0xffff);
+  FX_SetNextElemInEffect(iVar5,param_2,0xffff);
+  FX_SetPrevElemInEffect(iVar5,param_2,0xffff);
+  if (!bVar1) {
+    FXI_FreePool_Generic<FxElem>(pbVar6,iVar5 + 0x5c,*(undefined4 *)(iVar5 + 0x4c));
+  }
+  FXW_DelRefToEffect(iVar5,param_3);
+  *(int *)(iVar5 + 600) = *(int *)(iVar5 + 600) + -1;
+  return;
+}
+
+
+// 082664540  FX_SparkCloudFromHandle  (EffectsCore/fx_system_handle.h:187)
+
+void FX_SparkCloudFromHandle(int param_1,undefined8 param_2)
+
+{
+  if (param_1 == 0) {
+    MyAssertHandler(0xffffffff820a6960,0xbc,0,0xffffffff82000c0c,0xffffffff82075a94);
+  }
+  FX_PoolFromHandle_Generic<FxSparkCloud>(*(undefined4 *)(param_1 + 0x44),param_2);
+  return;
 }
 
 
@@ -126,7 +366,6 @@ void FXW_RemoveAllEffectElems(undefined8 param_1,ulonglong param_2,ulonglong par
   
   iVar2 = FUN_82c7e51c();
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820aeec0,0x119,0,0xffffffff82000c0c,0xffffffff820aee30);
   }
   FX_AddRefToEffect(iVar2,param_2);
@@ -143,16 +382,10 @@ void FXW_RemoveAllEffectElems(undefined8 param_1,ulonglong param_2,ulonglong par
     lVar5 = lVar5 + 2;
   } while ((uVar4 & 0xffffffff) < 3);
   sVar1 = *(short *)((int)param_2 + 0x10);
-  while( true ) {
-    if (sVar1 == -1) {
-      if ((0 < *(int *)(iVar2 + 0x8c)) &&
-         ((param_3 & 0xffff) == (ulonglong)*(ushort *)(iVar2 + 0x90))) {
-        FXW_FreeSpotLightElem(iVar2,*(undefined2 *)(iVar2 + 0x92),param_2);
-      }
-      FXW_DelRefToEffect(iVar2,param_2);
-      return;
+  while (sVar1 != -1) {
+    if (iVar2 == 0) {
+      MyAssertHandler(0xffffffff820a6960,0xa0,0,0xffffffff82000c0c,0xffffffff82075a94);
     }
-    if (iVar2 == 0) break;
     psVar3 = (short *)FX_PoolFromHandle_Generic<FxTrail>(*(undefined4 *)(iVar2 + 0x24),sVar1);
     sVar1 = psVar3[1];
     while (sVar1 != -1) {
@@ -161,17 +394,34 @@ void FXW_RemoveAllEffectElems(undefined8 param_1,ulonglong param_2,ulonglong par
     }
     sVar1 = *psVar3;
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff820a6960,0xa0,0,0xffffffff82000c0c,0xffffffff82075a94);
+  if ((0 < *(int *)(iVar2 + 0x8c)) && ((param_3 & 0xffff) == (ulonglong)*(ushort *)(iVar2 + 0x90)))
+  {
+    FXW_FreeSpotLightElem(iVar2,*(undefined2 *)(iVar2 + 0x92),param_2);
+  }
+  FXW_DelRefToEffect(iVar2,param_2);
+  return;
 }
 
 
 // 082663968  FX_GetPrevElemInEffect  (EffectsCore/fx_system.h:351)
 
-void FX_GetPrevElemInEffect(void)
+undefined2 FX_GetPrevElemInEffect(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  ulonglong uVar2;
+  
+  iVar1 = FUN_82c7e528();
+  uVar2 = (param_2 & 0xffffffff) >> 3 & 0x1fff;
+  if (0x7ff < uVar2) {
+    MyAssertHandler(0xffffffff820a6a48,0x160,0,0xffffffff820a69e0,uVar2,0x800);
+  }
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff820a6a48,0x161,0,0xffffffff82000c0c,0xffffffff82075a94);
+  }
+  if (*(int *)(iVar1 + 0x58) == 0) {
+    MyAssertHandler(0xffffffff820a6a48,0x162,0,0xffffffff82000c0c,0xffffffff820adbb0);
+  }
+  return *(undefined2 *)((int)(uVar2 << 1) + *(int *)(iVar1 + 0x58));
 }
 

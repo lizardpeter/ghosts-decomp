@@ -98,17 +98,91 @@ void set_up_one_table(undefined8 param_1,longlong param_2,longlong param_3,int p
 void si_set_up_dct_iv_tables(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  uint uVar4;
+  int iVar5;
+  uint uVar6;
+  longlong lVar7;
+  double dVar8;
+  double dVar9;
+  double dVar10;
+  double dVar11;
+  double dVar12;
+  double dVar13;
+  double dVar14;
+  double dVar15;
+  
   FUN_82a8cfd4();
+  FUN_82a8d42c();
+  iVar2 = 0;
+  dVar14 = 0.31415926000000005;
+  iVar3 = 0;
+  dVar13 = 0.5;
+  dVar12 = 0.07905694150420949;
+  dVar10 = 0.0;
+  dVar11 = 0.05590169943749474;
+  do {
+    iVar5 = 0;
+    dVar15 = (double)(longlong)iVar2 + dVar13;
+    do {
+      iVar1 = iVar3 + iVar5;
+      dVar9 = (double)(longlong)iVar5 + dVar13;
+      dVar8 = cos(dVar15 * dVar9 * dVar14);
+      (&DAT_848367b0)[iVar1] = (float)(dVar8 * dVar12);
+      dVar8 = cos(dVar15 * dVar9 * dVar14);
+      iVar5 = iVar5 + 1;
+      (&DAT_848382b0)[iVar1] = (float)(dVar8 * dVar11);
+    } while (iVar5 < 10);
+    iVar5 = 0xb;
+    lVar7 = 5;
+    do {
+      iVar1 = iVar3 + iVar5;
+      iVar5 = iVar5 + 1;
+      (&DAT_848367b0)[iVar1] = (float)dVar10;
+      (&DAT_848382b0)[iVar1] = (float)dVar10;
+      lVar7 = lVar7 + -1;
+    } while (lVar7 != 0);
+    iVar3 = iVar3 + 0x10;
+    iVar2 = iVar2 + 1;
+  } while (iVar3 < 0xa0);
+  uVar4 = 0;
+  uVar6 = 0;
+  do {
+    set_up_one_table(*(undefined4 *)((int)&PTR_DAT_82c120d0 + uVar6),
+                     *(undefined4 *)((int)&PTR_DAT_82c120f0 + uVar6),
+                     *(undefined4 *)((int)&PTR_DAT_82c12110 + uVar6),5 << (uVar4 & 0x3f));
+    uVar6 = uVar6 + 4;
+    uVar4 = uVar4 + 1;
+  } while (uVar6 < 0x20);
+  FUN_82a8d478();
+  return;
 }
 
 
 // 082A13278  si_dct_type_iv_vmx  (<external>/xenon/xdknov12/core/private/flash/xam/codecs/siren/src/dct4.c:9159)
 
+/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Removing unreachable block (ram,0x82a13564) */
+/* WARNING: Removing unreachable block (ram,0x82a1356c) */
+/* WARNING: Removing unreachable block (ram,0x82a13610) */
+/* WARNING: Removing unreachable block (ram,0x82a13630) */
+/* WARNING: Removing unreachable block (ram,0x82a13648) */
+/* WARNING: Removing unreachable block (ram,0x82a13664) */
+/* WARNING: Removing unreachable block (ram,0x82a13668) */
+/* WARNING: Removing unreachable block (ram,0x82a1367c) */
+/* WARNING: Removing unreachable block (ram,0x82a13698) */
+/* WARNING: Removing unreachable block (ram,0x82a136b8) */
+/* WARNING: Removing unreachable block (ram,0x82a13830) */
+/* WARNING: Removing unreachable block (ram,0x82a1383c) */
+/* WARNING: Removing unreachable block (ram,0x82a13858) */
+
 void si_dct_type_iv_vmx(void)
 
 {
-                    /* WARNING: Subroutine does not return */
   FUN_82a8cfb0();
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
 }
 

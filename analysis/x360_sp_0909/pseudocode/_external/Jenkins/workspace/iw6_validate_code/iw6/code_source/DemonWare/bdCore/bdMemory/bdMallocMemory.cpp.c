@@ -33,7 +33,6 @@ void bdMallocMemory__deallocate(int param_1)
 {
   if (param_1 != 0) {
     if (*(char *)(param_1 + -0xc) != '\0') {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82243ac0,0x32,0,0xffffffff82000fd4,0xffffffff82243b24,
                       0xffffffff82243b40);
     }
@@ -46,11 +45,24 @@ void bdMallocMemory__deallocate(int param_1)
 
 // 082A64AA8  bdMallocMemory::reallocate  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdMemory/bdMallocMemory.cpp:59)
 
-void bdMallocMemory__reallocate(void)
+void bdMallocMemory__reallocate(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  uint uVar1;
+  int iVar3;
+  undefined8 uVar2;
+  
+  iVar3 = FUN_82a8cfdc();
+  if (iVar3 == 0) {
+    bdMallocMemory__allocate(param_2);
+  }
+  else {
+    uVar1 = *(uint *)(iVar3 + -0x10);
+    bdMallocMemory__eraseMemory(iVar3 + -0x14);
+    uVar2 = bdAlignedOffsetRealloc(iVar3 + -0x14,(ulonglong)uVar1 + 0x14,param_2 + 0x14,8,0x14);
+    bdMallocMemory__recordMemory(uVar2,param_2,0);
+  }
+  return;
 }
 
 
@@ -74,7 +86,6 @@ void bdMallocMemory__alignedDeallocate(int param_1)
 {
   if (param_1 != 0) {
     if (*(char *)(param_1 + -0xc) != '\x01') {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82243ac0,99,0,0xffffffff82000fd4,0xffffffff82243bcc,
                       0xffffffff82243be8);
     }
@@ -87,11 +98,25 @@ void bdMallocMemory__alignedDeallocate(int param_1)
 
 // 082A64BC8  bdMallocMemory::alignedReallocate  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdMemory/bdMallocMemory.cpp:110)
 
-void bdMallocMemory__alignedReallocate(void)
+void bdMallocMemory__alignedReallocate(undefined8 param_1,longlong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  uint uVar1;
+  int iVar3;
+  undefined8 uVar2;
+  
+  iVar3 = FUN_82a8cfd8();
+  if (iVar3 == 0) {
+    uVar2 = bdAlignedOffsetMalloc(param_2 + 0x14,param_3,0x14);
+  }
+  else {
+    uVar1 = *(uint *)(iVar3 + -0x10);
+    bdMallocMemory__eraseMemory(iVar3 + -0x14);
+    uVar2 = bdAlignedOffsetRealloc
+                      (iVar3 + -0x14,(ulonglong)uVar1 + 0x14,param_2 + 0x14,param_3,0x14);
+  }
+  bdMallocMemory__recordMemory(uVar2,param_2,1);
+  return;
 }
 
 
@@ -124,11 +149,34 @@ void bdMallocMemory__leakCheck(void)
 
 // 082A64848  bdMallocMemory::recordMemory  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdMemory/bdMallocMemory.cpp:176)
 
-void bdMallocMemory__recordMemory(void)
+undefined2 * bdMallocMemory__recordMemory(undefined8 param_1,int param_2,undefined1 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  undefined2 *puVar1;
+  undefined2 *puVar2;
+  
+  puVar2 = (undefined2 *)FUN_82a8cfd8();
+  if (puVar2 == (undefined2 *)0x0) {
+    puVar2 = (undefined2 *)0x0;
+  }
+  else {
+    bdMutex__lock(0xffffffff848445a8);
+    *(int *)(puVar2 + 2) = param_2;
+    *(undefined1 *)(puVar2 + 4) = param_3;
+    *puVar2 = 0xbdbd;
+    puVar1 = DAT_8484459c;
+    *(undefined4 *)(puVar2 + 6) = 0;
+    *(undefined2 **)(puVar2 + 8) = puVar1;
+    if (DAT_8484459c != (undefined2 *)0x0) {
+      *(undefined2 **)(DAT_8484459c + 6) = puVar2;
+    }
+    DAT_848445a0 = DAT_848445a0 + param_2;
+    DAT_848445a4 = DAT_848445a4 + 1;
+    DAT_8484459c = puVar2;
+    bdMutex__unlock(0xffffffff848445a8);
+    puVar2 = puVar2 + 10;
+  }
+  return puVar2;
 }
 
 

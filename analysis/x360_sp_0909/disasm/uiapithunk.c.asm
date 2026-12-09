@@ -94,6 +94,26 @@
 ; 0829F53C8  XShowDeviceSelectorUI  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/uiapithunk.c:246)
   0829F53C8  7D8802A6             mfspr r12,LR
   0829F53CC  48097C05             bl 0x82a8cfd0
+  0829F53D0  9421FF70             stwu r1,-0x90(r1)
+  0829F53D4  7C7F1B78             or r31,r3,r3
+  0829F53D8  7C9E2378             or r30,r4,r4
+  0829F53DC  7CBD2B78             or r29,r5,r5
+  0829F53E0  7CDC3378             or r28,r6,r6
+  0829F53E4  7CFB3B78             or r27,r7,r7
+  0829F53E8  7D1A4378             or r26,r8,r8
+  0829F53EC  7DAD6B78             or r13,r13,r13
+  0829F53F0  7F48D378             or r8,r26,r26
+  0829F53F4  7F67DB78             or r7,r27,r27
+  0829F53F8  7F86E378             or r6,r28,r28
+  0829F53FC  7FA5EB78             or r5,r29,r29
+  0829F5400  7FC4F378             or r4,r30,r30
+  0829F5404  7FE3FB78             or r3,r31,r31
+  0829F5408  480CCF65             bl 0x82ac236c
+  0829F540C  7C7F1B78             or r31,r3,r3
+  0829F5410  7DCE7378             or r14,r14,r14
+  0829F5414  7FE3FB78             or r3,r31,r31
+  0829F5418  38210090             addi r1,r1,0x90
+  0829F541C  48097C04             b 0x82a8d020
 
 ; 0829F5420  XShowMessageBoxUI  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/uiapithunk.c:271)
   0829F5420  7D8802A6             mfspr r12,LR

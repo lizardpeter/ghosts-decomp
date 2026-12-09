@@ -2,11 +2,48 @@
 
 // 0829E4CF0  D3D::DEBUG_ADDLOG  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/xps.cpp:491)
 
-void D3D__DEBUG_ADDLOG(void)
+void D3D__DEBUG_ADDLOG(undefined8 param_1,undefined4 param_2,undefined4 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar1;
+  uint uVar2;
+  undefined4 uVar3;
+  uint uVar4;
+  ulonglong uVar5;
+  int in_r13;
+  char in_RESERVE;
+  byte in_cr0;
+  
+  uVar3 = FUN_82a8cfdc();
+  do {
+    uVar2 = DAT_84832320;
+    uVar4 = DAT_84832320 + 4;
+    do {
+      uVar5 = (ulonglong)DAT_84832320;
+      if (DAT_84832320 != uVar2) {
+        if (in_RESERVE != '\0') {
+          DAT_84832320 = storeWordConditionalIndexed(uVar5,0,0xffffffff84832320);
+          in_cr0 = 2;
+        }
+        break;
+      }
+      if (in_RESERVE != '\0') {
+        DAT_84832320 = storeWordConditionalIndexed((ulonglong)uVar4 & 0xfff,0,0xffffffff84832320);
+        in_cr0 = 2;
+      }
+    } while (!(bool)(in_cr0 >> 1 & 1));
+    if (uVar5 == uVar2) {
+      uVar5 = TBLr;
+      iVar1 = uVar2 * 4;
+      *(uint *)(&DAT_8482e320 + iVar1) =
+           (uint)*(byte *)(in_r13 + 0x10c) + (int)((uVar5 & 0xffffffff) << 4);
+      *(undefined4 *)(&DAT_8482e324 + iVar1) = uVar3;
+      *(undefined4 *)(&DAT_8482e328 + iVar1) = param_2;
+      *(undefined4 *)(&DAT_8482e32c + iVar1) = param_3;
+      sync(1);
+      return;
+    }
+  } while( true );
 }
 
 
@@ -57,11 +94,90 @@ void D3D__UnlockL2(int param_1)
 
 // 0829E53F0  D3D::XpsConfigureForWork  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/xps.cpp:574)
 
-void D3D__XpsConfigureForWork(void)
+void D3D__XpsConfigureForWork(undefined8 param_1,undefined8 param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  uint uVar1;
+  undefined4 uVar2;
+  int iVar3;
+  int iVar4;
+  uint uVar5;
+  ulonglong uVar6;
+  undefined4 *puVar7;
+  ulonglong uVar8;
+  undefined4 *puVar9;
+  uint uVar10;
+  uint *puVar11;
+  longlong lVar12;
+  longlong lVar13;
+  uint local_60;
+  int local_5c;
+  undefined1 auStack_50 [80];
+  
+  iVar3 = FUN_82a8cfd0();
+  D3D__LockL2(param_2,param_3);
+  uVar10 = 0;
+  uVar6 = 0;
+  uVar5 = 0;
+  lVar12 = 6;
+  do {
+    if (((uint)(0x1000000 << (uVar5 & 0x3f)) & param_3) != 0) {
+      uVar6 = uVar6 + 1;
+    }
+    uVar5 = uVar5 + 1;
+    lVar12 = lVar12 + -1;
+  } while (lVar12 != 0);
+  *(uint *)((int)param_2 + 0x40) = (uint)param_3 & 0x3f000000;
+  uVar8 = 0x40000;
+  if ((param_3 & 1) == 0) {
+    uVar8 = 0x20000;
+  }
+  trapWord(6,uVar6,0);
+  puVar7 = *(undefined4 **)(iVar3 + 0x2fc0);
+  uVar5 = 0;
+  lVar12 = 0x7f100000;
+  lVar13 = 6;
+  puVar9 = (undefined4 *)(iVar3 + 0x2d48);
+  do {
+    if (((uint)(0x1000000 << (uVar5 & 0x3f)) & param_3) != 0) {
+      uVar2 = (undefined4)lVar12;
+      *puVar9 = uVar2;
+      puVar9[-1] = 0;
+      lVar12 = lVar12 + (uVar8 / (uVar6 & 0xffffffff) & 0xffffff80);
+      puVar9[-2] = uVar2;
+      puVar9[1] = (int)lVar12;
+      *puVar7 = 0xc0025800;
+      puVar7[1] = 3;
+      puVar7[2] = puVar9[2];
+      puVar7[3] = puVar9[-2] & 0xfffffffc | puVar9[-1] & 3;
+      puVar7 = puVar7 + 4;
+    }
+    uVar5 = uVar5 + 1;
+    puVar9 = puVar9 + 0x1b;
+    lVar13 = lVar13 + -1;
+  } while (lVar13 != 0);
+  uVar5 = *(uint *)(iVar3 + 0x2fc0);
+  local_5c = ((uVar5 >> 0x14) + 0x200 & 0x1000) + (uVar5 & 0x1fffffff);
+  local_60 = (int)((int)puVar7 - uVar5) >> 2 & 0xffffffU | 0x81000000;
+  D3D__CDevice__AddCallsToPrimaryBuffer(iVar3,&local_60,1);
+  puVar11 = (uint *)(iVar3 + 0x2d40);
+  do {
+    if (((uint)(0x1000000 << (uVar10 & 0x3f)) & param_3) != 0) {
+      uVar5 = puVar11[1];
+      uVar1 = *puVar11;
+      D3D__CBlocker__CBlocker(auStack_50,iVar3,0);
+      do {
+        iVar4 = D3D__CBlocker__Check(auStack_50);
+        if (iVar4 == 0) break;
+      } while (*(uint *)puVar11[5] != (uVar1 & 0xfffffffc | uVar5 & 3));
+      D3D__CBlocker___CBlocker(auStack_50);
+    }
+    uVar10 = uVar10 + 1;
+    puVar11 = puVar11 + 0x1b;
+    if (5 < uVar10) {
+      return;
+    }
+  } while( true );
 }
 
 
@@ -127,8 +243,41 @@ void D3D__UpdatePredicationSelect(int param_1)
 void D3D__WaitForXpsIdle(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  code *pcVar1;
+  uint uVar2;
+  uint uVar3;
+  int iVar4;
+  int iVar5;
+  longlong lVar6;
+  uint *puVar7;
+  undefined1 auStack_40 [64];
+  
   FUN_82a8cfd8();
+  iVar4 = KeGetCurrentProcessType();
+  pcVar1 = Ordinal_446_exref;
+  if (iVar4 == 2) {
+    pcVar1 = Ordinal_447_exref;
+  }
+  iVar4 = *(int *)pcVar1;
+  lVar6 = 6;
+  puVar7 = (uint *)(iVar4 + 0x2d44);
+  do {
+    if (puVar7[1] != 0) {
+      uVar2 = puVar7[-1];
+      uVar3 = *puVar7;
+      D3D__CBlocker__CBlocker(auStack_40,iVar4,0);
+      do {
+        iVar5 = D3D__CBlocker__Check(auStack_40);
+        if (iVar5 == 0) break;
+      } while (*(uint *)puVar7[4] != (uVar3 & 3 | uVar2 & 0xfffffffc));
+      D3D__CBlocker___CBlocker(auStack_40);
+    }
+    lVar6 = lVar6 + -1;
+    puVar7 = puVar7 + 0x1b;
+    if (lVar6 == 0) {
+      return;
+    }
+  } while( true );
 }
 
 
@@ -192,31 +341,245 @@ void D3D__XpsVisibilityPatch(uint *param_1)
 
 // 0829E56B0  D3D::XpsQueryPatch  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/xps.cpp:841)
 
-void D3D__XpsQueryPatch(void)
+void D3D__XpsQueryPatch(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  bool bVar1;
+  int iVar2;
+  uint uVar3;
+  uint *puVar4;
+  ushort *puVar5;
+  ulonglong uVar6;
+  int iVar7;
+  uint *puVar8;
+  int iVar9;
+  uint uVar10;
+  longlong lVar11;
+  
+  iVar7 = FUN_82a8cfd0();
+  iVar2 = *(int *)(iVar7 + 4);
+  do {
+    uVar3 = *(uint *)param_2;
+    for (param_2 = param_2 + 4; puVar8 = (uint *)param_2, (param_2 & 0xffffffff) < (ulonglong)uVar3;
+        param_2 = param_2 + 8) {
+      puVar4 = (uint *)puVar8[1];
+      uVar6 = (ulonglong)*puVar8 & 0xfffffffc;
+      lVar11 = uVar6 - 0x40000000;
+      dataCacheBlockFlush(lVar11);
+      if ((*puVar8 & 1) == 0) {
+        iVar9 = iVar2 + -1;
+        puVar5 = (ushort *)lVar11;
+        uVar10 = 0;
+        puVar8 = (uint *)(iVar9 * 0x10 + iVar7 + 0xc);
+        do {
+          uVar10 = uVar10 << 2;
+          if ((((puVar8[-1] < (puVar5[1] + 1) * 8) && ((uint)*puVar5 << 3 < puVar8[1])) &&
+              (*puVar8 < (puVar5[3] + 1) * 8)) && ((uint)puVar5[2] << 3 < puVar8[2])) {
+            uVar10 = uVar10 | 3;
+          }
+          bVar1 = iVar9 != 0;
+          iVar9 = iVar9 + -1;
+          puVar8 = puVar8 + -4;
+        } while (bVar1);
+      }
+      else {
+        iVar9 = (int)uVar6;
+        uVar10 = -(uint)(((((ulonglong)*(byte *)(iVar9 + -0x3fffffed) << 0x18 |
+                            (ulonglong)*(byte *)(iVar9 + -0x3fffffee) << 0x10 |
+                            (ulonglong)*(byte *)(iVar9 + -0x3fffffef) << 8 |
+                           (ulonglong)*(byte *)(iVar9 + -0x3ffffff0)) -
+                          ((ulonglong)*(byte *)(iVar9 + -0x3fffffcd) << 0x18 |
+                           (ulonglong)*(byte *)(iVar9 + -0x3fffffce) << 0x10 |
+                           (ulonglong)*(byte *)(iVar9 + -0x3fffffcf) << 8 |
+                          (ulonglong)*(byte *)(iVar9 + -0x3fffffd0))) -
+                         ((ulonglong)*(byte *)(iVar9 + -0x3fffffc9) << 0x18 |
+                          (ulonglong)*(byte *)(iVar9 + -0x3fffffca) << 0x10 |
+                          (ulonglong)*(byte *)(iVar9 + -0x3fffffcb) << 8 |
+                         (ulonglong)*(byte *)(iVar9 + -0x3fffffcc))) +
+                         ((ulonglong)*(byte *)(iVar9 + -0x3fffffe9) << 0x18 |
+                          (ulonglong)*(byte *)(iVar9 + -0x3fffffea) << 0x10 |
+                          (ulonglong)*(byte *)(iVar9 + -0x3fffffeb) << 8 |
+                         (ulonglong)*(byte *)(iVar9 + -0x3fffffec)) != 0);
+      }
+      *puVar4 = uVar10;
+      dataCacheBlockFlush(((ulonglong)((uint)puVar4 >> 0x14) + 0x200 & 0x1000) +
+                          (ZEXT48(puVar4) & 0x1fffffff) + -0x40000000);
+    }
+    param_2 = (ulonglong)*puVar8;
+  } while (param_2 != 0xc0000000);
+  return;
 }
 
 
 // 0829E5808  D3D::XpsAutoPatch  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/xps.cpp:938)
 
-void D3D__XpsAutoPatch(void)
+void D3D__XpsAutoPatch(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  bool bVar1;
+  int iVar2;
+  uint uVar3;
+  ushort *puVar4;
+  int iVar5;
+  int iVar6;
+  uint uVar7;
+  int iVar8;
+  uint *puVar9;
+  ulonglong uVar10;
+  longlong lVar12;
+  uint *puVar11;
+  
+  iVar5 = FUN_82a8cfd0();
+  iVar2 = *(int *)(iVar5 + 4);
+  do {
+    uVar3 = *(uint *)param_2;
+    uVar10 = param_2 + 4;
+    puVar11 = (uint *)uVar10;
+    if ((uVar10 & 0xffffffff) < (ulonglong)uVar3) {
+      iVar6 = iVar2 + -1;
+      lVar12 = param_2 + 0xc;
+      do {
+        puVar4 = (ushort *)lVar12;
+        uVar7 = 0;
+        puVar11 = (uint *)*(uint *)uVar10;
+        puVar9 = (uint *)(iVar6 * 0x10 + iVar5 + 0xc);
+        iVar8 = iVar6;
+        do {
+          uVar7 = uVar7 << 2;
+          if ((((puVar9[-1] < (puVar4[-1] + 1) * 8) && ((uint)puVar4[-2] << 3 < puVar9[1])) &&
+              (*puVar9 < (puVar4[1] + 1) * 8)) && ((uint)*puVar4 << 3 < puVar9[2])) {
+            uVar7 = uVar7 | 3;
+          }
+          bVar1 = iVar8 != 0;
+          iVar8 = iVar8 + -1;
+          puVar9 = puVar9 + -4;
+        } while (bVar1);
+        *puVar11 = uVar7;
+        dataCacheBlockFlush(((ulonglong)((uint)puVar11 >> 0x14) + 0x200 & 0x1000) +
+                            (ZEXT48(puVar11) & 0x1fffffff) + -0x40000000);
+        uVar10 = uVar10 + 0x10;
+        puVar11 = (uint *)uVar10;
+        lVar12 = lVar12 + 0x10;
+      } while ((uVar10 & 0xffffffff) < (ulonglong)uVar3);
+    }
+    param_2 = (ulonglong)*puVar11;
+  } while (param_2 != 0xc0000000);
+  return;
+}
+
+
+// 0829E4EE8  D3D::AutoPatch  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/xps.cpp:1006)
+
+void D3D__AutoPatch(undefined8 param_1,ulonglong param_2,int param_3)
+
+{
+  bool bVar1;
+  int iVar2;
+  ushort *puVar3;
+  int iVar4;
+  ulonglong uVar5;
+  int iVar6;
+  uint uVar7;
+  int iVar8;
+  ulonglong uVar9;
+  int *piVar11;
+  longlong lVar12;
+  uint *puVar10;
+  
+  iVar4 = FUN_82a8cfc8();
+  iVar2 = *(int *)(iVar4 + 4);
+  do {
+    uVar5 = (ulonglong)*(uint *)param_2;
+    uVar9 = param_2 + 4;
+    puVar10 = (uint *)uVar9;
+    if ((uVar9 & 0xffffffff) < uVar5) {
+      iVar6 = iVar2 + -1;
+      lVar12 = param_2 + 0xc;
+      do {
+        puVar3 = (ushort *)lVar12;
+        uVar7 = 0;
+        piVar11 = (int *)uVar9;
+        puVar10 = (uint *)(iVar6 * 0x10 + iVar4 + 0xc);
+        iVar8 = iVar6;
+        do {
+          uVar7 = uVar7 << 2;
+          if ((((puVar10[-1] < (puVar3[-1] + 1) * 8) && ((uint)puVar3[-2] << 3 < puVar10[1])) &&
+              (*puVar10 < (puVar3[1] + 1) * 8)) && ((uint)*puVar3 << 3 < puVar10[2])) {
+            uVar7 = uVar7 | 3;
+          }
+          bVar1 = iVar8 != 0;
+          iVar8 = iVar8 + -1;
+          puVar10 = puVar10 + -4;
+        } while (bVar1);
+        uVar9 = uVar9 + 0x10;
+        puVar10 = (uint *)uVar9;
+        *(uint *)(*piVar11 + 8) = uVar7 | 0x80000000;
+        lVar12 = lVar12 + 0x10;
+      } while ((uVar9 & 0xffffffff) < uVar5);
+    }
+    uVar7 = *puVar10;
+    if (param_3 != 0) {
+      D3D__FlushCachedMemory(param_2,uVar5,0);
+    }
+    param_2 = (ulonglong)uVar7;
+  } while ((ulonglong)uVar7 != 0xc0000000);
+  return;
 }
 
 
 // 0829E5918  D3D::TilingPatch  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/xps.cpp:1091)
 
-void D3D__TilingPatch(void)
+void D3D__TilingPatch(undefined8 param_1,undefined8 param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  uint uVar1;
+  uint uVar2;
+  int iVar3;
+  undefined8 uVar4;
+  ulonglong uVar5;
+  uint uVar6;
+  int iVar7;
+  ulonglong uVar8;
+  
+  uVar4 = FUN_82a8cfdc();
+  D3D__AutoPatch(uVar4,param_2,0);
+  do {
+    uVar1 = *(uint *)param_3;
+    uVar8 = param_3;
+LAB_829e59c0:
+    uVar8 = uVar8 + 4;
+    uVar2 = *(uint *)uVar8;
+    param_3 = (ulonglong)uVar2;
+    if ((uVar8 & 0xffffffff) < (ulonglong)uVar1) {
+      uVar5 = 0;
+      if ((uVar2 & 1) != 0) break;
+      goto LAB_829e59a8;
+    }
+    if (param_3 == 0xc0000000) {
+      return;
+    }
+  } while( true );
+  uVar2 = uVar2 & 0xfffffffe;
+  if (uVar2 != 0) {
+    uVar6 = 0;
+    if (*(uint *)(uVar2 + 0x7c) != 0) {
+      iVar7 = 0;
+      do {
+        iVar3 = *(int *)(iVar7 + *(int *)(uVar2 + 0x84));
+        if (iVar3 != 0) {
+          uVar5 = (ulonglong)*(uint *)(iVar3 + 0x78);
+        }
+        uVar6 = uVar6 + 1;
+        iVar7 = iVar7 + 8;
+        param_3 = uVar5;
+      } while (uVar6 < *(uint *)(uVar2 + 0x7c));
+LAB_829e59a8:
+      if (param_3 != 0) {
+        D3D__AutoPatch(uVar4,param_3,1);
+      }
+    }
+  }
+  goto LAB_829e59c0;
 }
 
 
@@ -390,11 +753,68 @@ LAB_829e5d44:
 
 // 0829E4FF8  D3D::DispatchCompletion  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/xps.cpp:1404)
 
-void D3D__DispatchCompletion(void)
+longlong D3D__DispatchCompletion(undefined8 param_1,int param_2,uint *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  code *pcVar1;
+  uint uVar2;
+  undefined4 *puVar4;
+  undefined8 uVar3;
+  int iVar5;
+  uint uVar6;
+  int *piVar7;
+  undefined4 *puVar8;
+  ulonglong uVar9;
+  longlong lVar10;
+  
+  puVar4 = (undefined4 *)FUN_82a8cfd0();
+  puVar8 = puVar4 + 0x13;
+  uVar3 = KfAcquireSpinLock(puVar8);
+  uVar9 = (ulonglong)*param_3;
+  D3D__DEBUG_ADDLOG(0xfffffffffffffffe,uVar9,0);
+  if (uVar9 == 0xc0000000) {
+    puVar4[9] = param_3;
+    puVar4[0x10] = puVar4[0x10] & ~(0x1000000 << (*(uint *)(param_2 + 4) & 0x3f));
+    uVar6 = puVar4[0x11];
+    puVar4[0x11] = (int)((ulonglong)uVar6 - 1);
+    if ((ulonglong)uVar6 - 1 == 0) {
+      iVar5 = KeGetCurrentProcessType();
+      pcVar1 = Ordinal_446_exref;
+      if (iVar5 == 2) {
+        pcVar1 = Ordinal_447_exref;
+      }
+      uVar6 = 0;
+      piVar7 = (int *)(*(int *)pcVar1 + 0x2d90);
+      lVar10 = 6;
+      do {
+        uVar2 = 0x1000000 << (uVar6 & 0x3f);
+        if ((puVar4[0x10] & uVar2) != 0) {
+          *piVar7 = *piVar7 + 1;
+          puVar4[0x10] = puVar4[0x10] & ~uVar2;
+        }
+        uVar6 = uVar6 + 1;
+        piVar7 = piVar7 + 0x1b;
+        lVar10 = lVar10 + -1;
+      } while (lVar10 != 0);
+      if (puVar4[0x14] == 0) {
+        iVar5 = puVar4[0x12];
+        D3D__DEBUG_ADDLOG(0xffffffffffff0001,iVar5,0);
+        puVar4[0x12] = iVar5 + -1;
+      }
+    }
+    KfReleaseSpinLock(puVar8,uVar3);
+    D3D__WaitForXpsIdle(puVar4);
+    D3D__UnlockL2(puVar4);
+    sync(1);
+    *puVar4 = 0;
+    D3D__DEBUG_ADDLOG(0xffffffffffffffff,0,0);
+    lVar10 = 0;
+  }
+  else {
+    KfReleaseSpinLock(puVar8,uVar3);
+    lVar10 = uVar9 + 4;
+  }
+  return lVar10;
 }
 
 
@@ -737,11 +1157,29 @@ void D3D__PixCaptureWorkerDpc(undefined4 param_1)
 
 // 0829E6288  D3D::KickOffOnWorkerQueue  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/xps.cpp:2165)
 
-void D3D__KickOffOnWorkerQueue(void)
+void D3D__KickOffOnWorkerQueue
+               (undefined8 param_1,uint param_2,uint param_3,undefined8 param_4,uint param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  int iVar1;
+  int iVar3;
+  uint *puVar4;
+  undefined8 uVar2;
+  
+  iVar3 = FUN_82a8cfd4();
+  D3D__CRingAllocList__Initialize(param_4,iVar3,0x80);
+  iVar1 = (int)param_4;
+  puVar4 = *(uint **)(iVar1 + 0xc);
+  if (*(uint **)(iVar1 + 0x10) < puVar4 + 2) {
+    puVar4 = (uint *)D3D__CRingAllocList__MakeSpace(param_4);
+  }
+  puVar4[1] = param_2;
+  *puVar4 = param_3 | param_5;
+  *(uint **)(iVar1 + 0xc) = puVar4 + 2;
+  D3D__CRingAllocList__Finalize(param_4);
+  uVar2 = D3D__CRingAllocList__GetFirstChunk(param_4);
+  KeInsertQueueDpc(*(int *)(iVar3 + 0x2cc8) * 0x6c + iVar3 + 0x2d58,uVar2,0);
+  return;
 }
 
 
@@ -845,12 +1283,115 @@ LAB_829e6534:
 }
 
 
-// 0829E6548  D3D::IssueSampleCountQuery  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/xps.cpp:2527)
+// 0829E5348  D3D::UninitializeXps  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/xps.cpp:2338)
 
-void D3D__IssueSampleCountQuery(void)
+BOOL D3D__UninitializeXps(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  int iVar1;
+  BOOL BVar2;
+  longlong lVar3;
+  int iVar4;
+  undefined4 *puVar5;
+  
+  iVar1 = FUN_82a8cfd8();
+  *(undefined4 *)(iVar1 + 0x2b4c) = 0;
+  XMemFree(*(undefined4 *)(iVar1 + 0x2fc0),0xffffffffb1800000);
+  XMemFree(*(undefined4 *)(iVar1 + 0x2b78),0xffffffffb1800000);
+  iVar4 = iVar1 + 0x2d74;
+  lVar3 = 6;
+  do {
+    if (*(int *)(iVar4 + 0x10) != 0) {
+      KeSetEvent(iVar4,1,0);
+    }
+    lVar3 = lVar3 + -1;
+    iVar4 = iVar4 + 0x6c;
+  } while (lVar3 != 0);
+  puVar5 = (undefined4 *)(iVar1 + 0x2d84);
+  lVar3 = 6;
+  do {
+    BVar2 = 0;
+    if ((HANDLE)*puVar5 != (HANDLE)0x0) {
+      WaitForSingleObject((HANDLE)*puVar5,0xffffffff);
+      BVar2 = CloseHandle((HANDLE)*puVar5);
+    }
+    lVar3 = lVar3 + -1;
+    puVar5 = puVar5 + 0x1b;
+  } while (lVar3 != 0);
+  *(undefined4 *)(iVar1 + 0x2b70) = 0;
+  *(undefined4 *)(iVar1 + 0x2b74) = 0;
+  return BVar2;
+}
+
+
+// 0829E6548  D3D::IssueSampleCountQuery  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/xps.cpp:2527)
+
+void D3D__IssueSampleCountQuery(undefined8 param_1,longlong param_2,ulonglong param_3)
+
+{
+  uint uVar1;
+  int iVar2;
+  uint uVar3;
+  int *piVar4;
+  ulonglong uVar5;
+  ulonglong uVar6;
+  
+  iVar2 = FUN_82a8cfd4();
+  uVar3 = *(uint *)(iVar2 + 0x30);
+  if (*(uint *)(iVar2 + 0x38) < uVar3) {
+    uVar3 = D3D__CDevice__KickOff(iVar2);
+  }
+  *(undefined4 *)(uVar3 + 4) = 0x2208;
+  *(undefined4 *)(uVar3 + 8) = 6;
+  *(undefined4 *)(uVar3 + 0xc) = 0x12000;
+  *(undefined4 *)(uVar3 + 0x10) = 0x20000;
+  *(undefined4 *)(uVar3 + 0x14) = 0;
+  uVar5 = (ulonglong)*(uint *)((int)param_2 + 0x94);
+  if (uVar5 < 2) {
+    uVar5 = (ulonglong)*(uint *)((int)param_2 + 0x1c) + (param_3 & 0x7ffffff) * 0x20;
+    *(undefined4 *)(uVar3 + 0x18) = 0x2325;
+    piVar4 = (int *)(uVar3 + 0x1c);
+    *piVar4 = ((int)((uVar5 & 0xffffffff) >> 0x14) + 0x200U & 0x1000) + ((uint)uVar5 & 0x1fffffff);
+  }
+  else {
+    *(undefined4 *)(uVar3 + 0x18) = 0xc0006100;
+    piVar4 = (int *)(uVar3 + 0x1c);
+    *piVar4 = 0;
+    if (uVar5 != 0) {
+      uVar3 = 0;
+      param_2 = param_2 + 0x1c;
+      do {
+        uVar1 = *(uint *)param_2;
+        piVar4[1] = -0x3fffa000;
+        uVar6 = (ulonglong)uVar1 + (param_3 & 0x7ffffff) * 0x20;
+        piVar4[2] = 3 << (uVar3 & 0x3f);
+        piVar4[3] = -0x3ffeaaff;
+        piVar4[4] = 0x2325;
+        piVar4 = piVar4 + 5;
+        *piVar4 = ((int)((uVar6 & 0xffffffff) >> 0x14) + 0x200U & 0x1000) +
+                  ((uint)uVar6 & 0x1fffffff);
+        *(int **)(iVar2 + 0x30) = piVar4;
+        if (*(int **)(iVar2 + 0x38) < piVar4) {
+          piVar4 = (int *)D3D__CDevice__KickOff(iVar2);
+        }
+        uVar5 = uVar5 - 1;
+        param_2 = param_2 + 4;
+        uVar3 = uVar3 + 2;
+      } while (uVar5 != 0);
+    }
+    piVar4[1] = -0x3fffa000;
+    piVar4[2] = *(int *)(iVar2 + 0x331c);
+    piVar4[3] = -0x3fff9f00;
+    piVar4 = piVar4 + 4;
+    *piVar4 = *(int *)(iVar2 + 0x3320);
+  }
+  piVar4[1] = -0x3fffa500;
+  piVar4[2] = 0x15;
+  *(int **)(iVar2 + 0x30) = piVar4 + 2;
+  uVar5 = *(ulonglong *)(iVar2 + 0x10);
+  *(ulonglong *)(iVar2 + 0x10) = uVar5 | 8;
+  *(ulonglong *)(iVar2 + 0x10) = uVar5 | 0x200000000000008;
+  *(ulonglong *)(iVar2 + 0x10) = uVar5 | 0x300000000000008;
+  return;
 }
 

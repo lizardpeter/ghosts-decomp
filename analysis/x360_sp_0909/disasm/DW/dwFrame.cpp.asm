@@ -8,3 +8,85 @@
 ; 0828A0CB0  DW_Frame  (DW/dwFrame.cpp:70)
   0828A0CB0  7D8802A6             mfspr r12,LR
   0828A0CB4  481EC329             bl 0x82a8cfdc
+  0828A0CB8  9421FF90             stwu r1,-0x70(r1)
+  0828A0CBC  7C7F1B78             or r31,r3,r3
+  0828A0CC0  480124C1             bl 0x828b3180
+  0828A0CC4  2F030000             cmpwi cr6,r3,0x0
+  0828A0CC8  409A0114             bne cr6,0x828a0ddc
+  0828A0CCC  7FE3FB78             or r3,r31,r31
+  0828A0CD0  480006B9             bl 0x828a1388
+  0828A0CD4  3D60844B             lis r11,-0x7bb5
+  0828A0CD8  7C7E1B78             or r30,r3,r3
+  0828A0CDC  2B030001             cmplwi cr6,r3,0x1
+  0828A0CE0  3BAB550C             addi r29,r11,0x550c
+  0828A0CE4  41980028             blt cr6,0x828a0d0c
+  0828A0CE8  419A0018             beq cr6,0x828a0d00
+  0828A0CEC  2B030003             cmplwi cr6,r3,0x3
+  0828A0CF0  40980058             bge cr6,0x828a0d48
+  0828A0CF4  7FE3FB78             or r3,r31,r31
+  0828A0CF8  48007811             bl 0x828a8508
+  0828A0CFC  4800004C             b 0x828a0d48
+LAB_828a0d00:
+  0828A0D00  7FE3FB78             or r3,r31,r31
+  0828A0D04  480010D5             bl 0x828a1dd8
+  0828A0D08  48000040             b 0x828a0d48
+LAB_828a0d0c:
+  0828A0D0C  3D608450             lis r11,-0x7bb0
+  0828A0D10  816BEBE8             lwz r11,-0x1418(r11)
+  0828A0D14  2B0B0000             cmplwi cr6,r11,0x0
+  0828A0D18  419A001C             beq cr6,0x828a0d34
+  0828A0D1C  816B0010             lwz r11,0x10(r11)
+  0828A0D20  2F0B0002             cmpwi cr6,r11,0x2
+  0828A0D24  419A0024             beq cr6,0x828a0d48
+  0828A0D28  395F0001             addi r10,r31,0x1
+  0828A0D2C  7F0B5000             cmpw cr6,r11,r10
+  0828A0D30  419A0018             beq cr6,0x828a0d48
+LAB_828a0d34:
+  0828A0D34  897D0000             lbz r11,0x0(r29)
+  0828A0D38  2B0B0000             cmplwi cr6,r11,0x0
+  0828A0D3C  409A000C             bne cr6,0x828a0d48
+  0828A0D40  7FE3FB78             or r3,r31,r31
+  0828A0D44  48000705             bl 0x828a1448
+LAB_828a0d48:
+  0828A0D48  7FE3FB78             or r3,r31,r31
+  0828A0D4C  4800063D             bl 0x828a1388
+  0828A0D50  7F03F000             cmpw cr6,r3,r30
+  0828A0D54  419A0054             beq cr6,0x828a0da8
+  0828A0D58  2F030002             cmpwi cr6,r3,0x2
+  0828A0D5C  409A004C             bne cr6,0x828a0da8
+  0828A0D60  3D608450             lis r11,-0x7bb0
+  0828A0D64  816BEBE4             lwz r11,-0x141c(r11)
+  0828A0D68  2B0B0000             cmplwi cr6,r11,0x0
+  0828A0D6C  419A0034             beq cr6,0x828a0da0
+  0828A0D70  896B0010             lbz r11,0x10(r11)
+  0828A0D74  2B0B0000             cmplwi cr6,r11,0x0
+  0828A0D78  419A0028             beq cr6,0x828a0da0
+  0828A0D7C  7FE3FB78             or r3,r31,r31
+  0828A0D80  48007491             bl 0x828a8210
+  0828A0D84  2B030000             cmplwi cr6,r3,0x0
+  0828A0D88  419A0020             beq cr6,0x828a0da8
+  0828A0D8C  481CA4FD             bl 0x82a6b288
+  0828A0D90  38800000             li r4,0x0
+  0828A0D94  7FE3FB78             or r3,r31,r31
+  0828A0D98  480076F9             bl 0x828a8490
+  0828A0D9C  4800000C             b 0x828a0da8
+LAB_828a0da0:
+  0828A0DA0  7FE3FB78             or r3,r31,r31
+  0828A0DA4  48007605             bl 0x828a83a8
+LAB_828a0da8:
+  0828A0DA8  4BF42B71             bl 0x827e3918
+  0828A0DAC  3D608450             lis r11,-0x7bb0
+  0828A0DB0  816BEBE0             lwz r11,-0x1420(r11)
+  0828A0DB4  2B0B0000             cmplwi cr6,r11,0x0
+  0828A0DB8  419A0024             beq cr6,0x828a0ddc
+  0828A0DBC  814B0010             lwz r10,0x10(r11)
+  0828A0DC0  817D0004             lwz r11,0x4(r29)
+  0828A0DC4  1D2A03E8             mulli r9,r10,0x3e8
+  0828A0DC8  7D0B1850             subf r8,r11,r3
+  0828A0DCC  7F084800             cmpw cr6,r8,r9
+  0828A0DD0  4198000C             blt cr6,0x828a0ddc
+  0828A0DD4  907D0004             stw r3,0x4(r29)
+  0828A0DD8  48003D09             bl 0x828a4ae0
+LAB_828a0ddc:
+  0828A0DDC  38210070             addi r1,r1,0x70
+  0828A0DE0  481EC24C             b 0x82a8d02c

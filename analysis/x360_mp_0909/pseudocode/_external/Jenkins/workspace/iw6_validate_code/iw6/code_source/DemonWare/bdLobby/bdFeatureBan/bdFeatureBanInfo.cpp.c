@@ -26,11 +26,24 @@ void bdFeatureBanInfo___bdFeatureBanInfo(undefined4 *param_1)
 
 // 082C6DB18  bdFeatureBanInfo::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdFeatureBan/bdFeatureBanInfo.cpp:23)
 
-void bdFeatureBanInfo__deserialize(void)
+undefined8 bdFeatureBanInfo__deserialize(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  longlong lVar1;
+  char cVar2;
+  undefined8 uVar3;
+  
+  lVar1 = FUN_82c7e52c();
+  cVar2 = bdByteBuffer__readUInt64(*(undefined4 *)param_2,lVar1 + 8);
+  if (cVar2 != '\0') {
+    cVar2 = bdByteBuffer__readUInt32(*(undefined4 *)param_2,lVar1 + 0x10);
+    uVar3 = 1;
+    if (cVar2 != '\0') goto LAB_82c6db64;
+  }
+  uVar3 = 0;
+LAB_82c6db64:
+  bdReference<bdByteBuffer>___bdReference<bdByteBuffer>(param_2);
+  return uVar3;
 }
 
 

@@ -139,7 +139,6 @@ LAB_82b6fff0:
   082B6FFF4  817AB544             lwz r11,-0x4abc(r26)
   082B6FFF8  393D0800             addi r9,r29,0x800
   082B6FFFC  7D480034             cntlzw r8,r10
-LAB_82b70000:
   082B70000  5527103A             rlwinm r7,r9,0x2,0x0,0x1d
   082B70004  550ADFFE             rlwinm r10,r8,0x1b,0x1f,0x1f
   082B70008  38CA007F             addi r6,r10,0x7f
@@ -416,6 +415,74 @@ LAB_82b70368:
 ; 082B70390  mb_is_skippable  (WebM_atvi_opt/vpx/vp8/encoder/tokenize.c:233)
   082B70390  7D8802A6             mfspr r12,LR
   082B70394  4810E195             bl 0x82c7e528
+  082B70398  81631140             lwz r11,0x1140(r3)
+  082B7039C  7C671B78             or r7,r3,r3
+  082B703A0  38600001             li r3,0x1
+  082B703A4  39000000             li r8,0x0
+  082B703A8  816B0000             lwz r11,0x0(r11)
+  082B703AC  2F0B0004             cmpwi cr6,r11,0x4
+  082B703B0  419A00DC             beq cr6,0x82b7048c
+  082B703B4  2F0B0009             cmpwi cr6,r11,0x9
+  082B703B8  419A00D4             beq cr6,0x82b7048c
+  082B703BC  39400004             li r10,0x4
+  082B703C0  38C00001             li r6,0x1
+  082B703C4  39670B68             addi r11,r7,0xb68
+  082B703C8  39000010             li r8,0x10
+  082B703CC  7D4903A6             mtspr CTR,r10
+LAB_82b703d0:
+  082B703D0  80ABFFC4             lwz r5,-0x3c(r11)
+  082B703D4  39400002             li r10,0x2
+  082B703D8  808B0000             lwz r4,0x0(r11)
+  082B703DC  39200002             li r9,0x2
+  082B703E0  7FEA2810             subfc r31,r10,r5
+  082B703E4  83CB003C             lwz r30,0x3c(r11)
+  082B703E8  7D4A2A38             eqv r10,r10,r5
+  082B703EC  80AB0078             lwz r5,0x78(r11)
+  082B703F0  7D3D2238             eqv r29,r9,r4
+  082B703F4  555F0FFE             rlwinm r31,r10,0x1,0x1f,0x1f
+  082B703F8  39400002             li r10,0x2
+  082B703FC  7FFF0194             addze r31,r31
+  082B70400  7C892010             subfc r4,r9,r4
+  082B70404  7D5CF238             eqv r28,r10,r30
+  082B70408  57A40FFE             rlwinm r4,r29,0x1,0x1f,0x1f
+  082B7040C  57FF07FE             rlwinm r31,r31,0x0,0x1f,0x1f
+  082B70410  7C840194             addze r4,r4
+  082B70414  7D4AF010             subfc r10,r10,r30
+  082B70418  7D3E2A38             eqv r30,r9,r5
+  082B7041C  578A0FFE             rlwinm r10,r28,0x1,0x1f,0x1f
+  082B70420  548407FE             rlwinm r4,r4,0x0,0x1f,0x1f
+  082B70424  7D4A0194             addze r10,r10
+  082B70428  7D292810             subfc r9,r9,r5
+  082B7042C  7FE51838             and r5,r31,r3
+  082B70430  57C30FFE             rlwinm r3,r30,0x1,0x1f,0x1f
+  082B70434  7C892838             and r9,r4,r5
+  082B70438  7C830194             addze r4,r3
+  082B7043C  554507FE             rlwinm r5,r10,0x0,0x1f,0x1f
+  082B70440  548A07FE             rlwinm r10,r4,0x0,0x1f,0x1f
+  082B70444  7CA34838             and r3,r5,r9
+  082B70448  396B00F0             addi r11,r11,0xf0
+  082B7044C  7D431838             and r3,r10,r3
+  082B70450  4200FF80             bdnz 0x82b703d0
+LAB_82b70454:
+  082B70454  39660018             addi r11,r6,0x18
+  082B70458  7F085800             cmpw cr6,r8,r11
+  082B7045C  4098002C             bge cr6,0x82b70488
+  082B70460  7D685850             subf r11,r8,r11
+  082B70464  1D48003C             mulli r10,r8,0x3c
+  082B70468  7D6903A6             mtspr CTR,r11
+  082B7046C  7D6A3A14             add r11,r10,r7
+  082B70470  396B0AF0             addi r11,r11,0xaf0
+LAB_82b70474:
+  082B70474  854B003C             lwzu r10,0x3c(r11)
+  082B70478  7D4A0034             cntlzw r10,r10
+  082B7047C  5549DFFE             rlwinm r9,r10,0x1b,0x1f,0x1f
+  082B70480  7D231838             and r3,r9,r3
+  082B70484  4200FFF0             bdnz 0x82b70474
+LAB_82b70488:
+  082B70488  4810E0F0             b 0x82c7e578
+LAB_82b7048c:
+  082B7048C  38C00000             li r6,0x0
+  082B70490  4BFFFFC4             b 0x82b70454
 
 ; 082B70BC8  vp8_tokenize_mb  (WebM_atvi_opt/vpx/vp8/encoder/tokenize.c:254)
   082B70BC8  7D8802A6             mfspr r12,LR

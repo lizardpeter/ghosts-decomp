@@ -18,16 +18,28 @@ void node_pos(void)
 }
 
 
+// 0827CF2B0  Scr_InitAllocNodeUser  (script/scr_parsetree.cpp:72)
+
+void Scr_InitAllocNodeUser(void)
+
+{
+  if (DAT_83efa6e0 != 0) {
+    MyAssertHandler(0xffffffff821bd568,0x49,0,0xffffffff82000c0c,0xffffffff821bd5bc);
+  }
+  DAT_83efa6e0 = Hunk_UserCreate(0x10000,0xffffffff821bd554,0,7);
+  return;
+}
+
+
 // 0827CF328  Scr_ShutdownAllocNodeUser  (script/scr_parsetree.cpp:84)
 
 void Scr_ShutdownAllocNodeUser(void)
 
 {
   if (DAT_83efa6e0 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821bd568,0x55,0,0xffffffff82000c0c,0xffffffff821bd5d0);
   }
-  Hunk_UserDestroy();
+  Hunk_UserDestroy(DAT_83efa6e0);
   DAT_83efa6e0 = 0;
   return;
 }
@@ -41,8 +53,8 @@ void Scr_InitAllocNode(void)
   if (DAT_83efa6e0 != 0) {
     return;
   }
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff821bd568,0x62,0,0xffffffff82000c0c,0xffffffff821bd5d0);
+  return;
 }
 
 
@@ -52,10 +64,9 @@ void Scr_ShutdownAllocNode(void)
 
 {
   if (DAT_83efa6e0 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821bd568,0x68,0,0xffffffff82000c0c,0xffffffff821bd5d0);
   }
-  Hunk_UserReset();
+  Hunk_UserReset(DAT_83efa6e0);
   return;
 }
 
@@ -68,10 +79,9 @@ void Scr_CheckUsedSize(undefined8 param_1)
   uint uVar1;
   
   if (DAT_83efa6e0 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821bd568,0x70,0,0xffffffff82000c0c,0xffffffff821bd5d0);
   }
-  uVar1 = Hunk_UserUsedSize();
+  uVar1 = Hunk_UserUsedSize(DAT_83efa6e0);
   if (0x120000 < uVar1) {
     Com_Error(0,0xffffffff821bd5e0,param_1);
   }
@@ -85,7 +95,6 @@ void Scr_AllocNode(ulonglong param_1)
 
 {
   if (DAT_83efa6e0 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821bd568,0x7a,0,0xffffffff82000c0c,0xffffffff821bd5d0);
   }
   Hunk_UserAlloc(DAT_83efa6e0,(param_1 & 0x3fffffff) << 2,4);
@@ -122,11 +131,18 @@ void node1(undefined4 param_1,undefined4 param_2)
 
 // 0827CF5B0  node2  (script/scr_parsetree.cpp:149)
 
-void node2(void)
+void node2(undefined8 param_1,undefined4 param_2,undefined4 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined4 uVar1;
+  undefined4 *puVar2;
+  
+  uVar1 = FUN_82c7e52c();
+  puVar2 = (undefined4 *)Scr_AllocNode(3);
+  *puVar2 = uVar1;
+  puVar2[1] = param_2;
+  puVar2[2] = param_3;
+  return;
 }
 
 
@@ -146,51 +162,95 @@ void node2_(undefined4 param_1,undefined4 param_2)
 
 // 0827CF630  node3  (script/scr_parsetree.cpp:172)
 
-void node3(void)
+void node3(undefined8 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined4 uVar1;
+  undefined4 *puVar2;
+  
+  uVar1 = FUN_82c7e528();
+  puVar2 = (undefined4 *)Scr_AllocNode(4);
+  *puVar2 = uVar1;
+  puVar2[1] = param_2;
+  puVar2[2] = param_3;
+  puVar2[3] = param_4;
+  return;
 }
 
 
 // 0827CF670  node3_  (script/scr_parsetree.cpp:185)
 
-void node3_(void)
+void node3_(undefined8 param_1,undefined4 param_2,undefined4 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined4 uVar1;
+  undefined4 *puVar2;
+  
+  uVar1 = FUN_82c7e52c();
+  puVar2 = (undefined4 *)Scr_AllocNode(3);
+  *puVar2 = uVar1;
+  puVar2[1] = param_2;
+  puVar2[2] = param_3;
+  return;
 }
 
 
 // 0827CF6A8  node4  (script/scr_parsetree.cpp:197)
 
-void node4(void)
+void node4(undefined8 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+          undefined4 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  undefined4 uVar1;
+  undefined4 *puVar2;
+  
+  uVar1 = FUN_82c7e524();
+  puVar2 = (undefined4 *)Scr_AllocNode(5);
+  *puVar2 = uVar1;
+  puVar2[1] = param_2;
+  puVar2[2] = param_3;
+  puVar2[3] = param_4;
+  puVar2[4] = param_5;
+  return;
 }
 
 
 // 0827CF6F0  node4_  (script/scr_parsetree.cpp:211)
 
-void node4_(void)
+void node4_(undefined8 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined4 uVar1;
+  undefined4 *puVar2;
+  
+  uVar1 = FUN_82c7e528();
+  puVar2 = (undefined4 *)Scr_AllocNode(4);
+  *puVar2 = uVar1;
+  puVar2[1] = param_2;
+  puVar2[2] = param_3;
+  puVar2[3] = param_4;
+  return;
 }
 
 
 // 0827CF730  node5  (script/scr_parsetree.cpp:224)
 
-void node5(void)
+void node5(undefined8 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+          undefined4 param_5,undefined4 param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  undefined4 uVar1;
+  undefined4 *puVar2;
+  
+  uVar1 = FUN_82c7e520();
+  puVar2 = (undefined4 *)Scr_AllocNode(6);
+  *puVar2 = uVar1;
+  puVar2[1] = param_2;
+  puVar2[2] = param_3;
+  puVar2[3] = param_4;
+  puVar2[4] = param_5;
+  puVar2[5] = param_6;
+  return;
 }
 
 
@@ -351,7 +411,6 @@ void Scr_InitParseTreeMemory(void)
 
 {
   if (DAT_83efa6e4 != (HANDLE)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821bd568,0x171,0,0xffffffff82000c0c,0xffffffff821bd610);
   }
   DAT_83efa6e4 = HeapCreate(0,0x10000,0x10000);
@@ -389,11 +448,24 @@ void Scr_ClearDebugExpr(undefined4 *param_1)
 
 // 0827CFAE0  Scr_AllocDebugExpr  (script/scr_parsetree.cpp:418)
 
-void Scr_AllocDebugExpr(void)
+undefined4 * Scr_AllocDebugExpr(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  undefined4 uVar1;
+  undefined4 *puVar2;
+  
+  uVar1 = FUN_82c7e524();
+  if (DAT_83efa6e4 == 0) {
+    MyAssertHandler(0xffffffff821bd568,0x1a7,0,0xffffffff82000c0c,0xffffffff821bd630);
+  }
+  puVar2 = (undefined4 *)RtlAllocateHeap(DAT_83efa6e4,0,param_2 + 4);
+  if (puVar2 == (undefined4 *)0x0) {
+    MyAssertHandler(0xffffffff821bd568,0x1a9,0,0xffffffff82000c0c,0xffffffff821bd620);
+  }
+  *puVar2 = DAT_83efa6e8;
+  DAT_83efa6e8 = puVar2;
+  puVar2[1] = uVar1;
+  return puVar2 + 1;
 }
 
 
@@ -402,8 +474,30 @@ void Scr_AllocDebugExpr(void)
 void Scr_FreeDebugExpr(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  int *piVar1;
+  int iVar2;
+  int *piVar3;
+  
+  iVar2 = FUN_82c7e520();
+  if (*(int *)(iVar2 + 4) != 0) {
+    DAT_83fa366c = DAT_83fa366c + -1;
+  }
+  piVar3 = *(int **)(iVar2 + 8);
+  if (piVar3 == (int *)0x0) {
+    MyAssertHandler(0xffffffff821bd568,0x1c7,0,0xffffffff82000c0c,0xffffffff821bd620);
+  }
+  else {
+    do {
+      Scr_FreeDebugExprValue(piVar3 + 1);
+      piVar1 = (int *)*piVar3;
+      if (DAT_83efa6e4 == 0) {
+        MyAssertHandler(0xffffffff821bd568,0x1d0,0,0xffffffff82000c0c,0xffffffff821bd630);
+      }
+      RtlFreeHeap(DAT_83efa6e4,0,piVar3);
+      piVar3 = piVar1;
+    } while (piVar1 != (int *)0x0);
+  }
+  return;
 }
 
 
@@ -458,50 +552,144 @@ void debugger_node2(undefined8 param_1,undefined4 param_2,undefined4 param_3)
 
 // 0827CFD58  debugger_node3  (script/scr_parsetree.cpp:551)
 
-void debugger_node3(void)
+void debugger_node3(undefined8 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined8 uVar1;
+  int iVar2;
+  
+  uVar1 = FUN_82c7e52c();
+  iVar2 = Scr_AllocDebugExpr(uVar1,0x10,0xffffffff821bd670);
+  *(undefined4 *)(iVar2 + 4) = param_2;
+  *(undefined4 *)(iVar2 + 8) = param_3;
+  *(undefined4 *)(iVar2 + 0xc) = param_4;
+  return;
+}
+
+
+// 0827CFD98  debugger_node4  (script/scr_parsetree.cpp:569)
+
+void debugger_node4(undefined8 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+                   undefined4 param_5)
+
+{
+  undefined8 uVar1;
+  int iVar2;
+  
+  uVar1 = FUN_82c7e528();
+  iVar2 = Scr_AllocDebugExpr(uVar1,0x14,0xffffffff821bd680);
+  *(undefined4 *)(iVar2 + 4) = param_2;
+  *(undefined4 *)(iVar2 + 8) = param_3;
+  *(undefined4 *)(iVar2 + 0xc) = param_4;
+  *(undefined4 *)(iVar2 + 0x10) = param_5;
+  return;
 }
 
 
 // 0827CFDE0  debugger_node5  (script/scr_parsetree.cpp:588)
 
-void debugger_node5(void)
+void debugger_node5(undefined8 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+                   undefined4 param_5,undefined4 param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  undefined8 uVar1;
+  int iVar2;
+  
+  uVar1 = FUN_82c7e524();
+  iVar2 = Scr_AllocDebugExpr(uVar1,0x18,0xffffffff821bd690);
+  *(undefined4 *)(iVar2 + 4) = param_2;
+  *(undefined4 *)(iVar2 + 8) = param_3;
+  *(undefined4 *)(iVar2 + 0xc) = param_4;
+  *(undefined4 *)(iVar2 + 0x10) = param_5;
+  *(undefined4 *)(iVar2 + 0x14) = param_6;
+  return;
 }
 
 
 // 0827CFE30  debugger_node6  (script/scr_parsetree.cpp:608)
 
-void debugger_node6(void)
+void debugger_node6(undefined8 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+                   undefined4 param_5,undefined4 param_6,undefined4 param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  undefined8 uVar1;
+  int iVar2;
+  
+  uVar1 = FUN_82c7e520();
+  iVar2 = Scr_AllocDebugExpr(uVar1,0x1c,0xffffffff821bd690);
+  *(undefined4 *)(iVar2 + 4) = param_2;
+  *(undefined4 *)(iVar2 + 8) = param_3;
+  *(undefined4 *)(iVar2 + 0xc) = param_4;
+  *(undefined4 *)(iVar2 + 0x10) = param_5;
+  *(undefined4 *)(iVar2 + 0x14) = param_6;
+  *(undefined4 *)(iVar2 + 0x18) = param_7;
+  return;
+}
+
+
+// 0827CFE88  debugger_prepend_node  (script/scr_parsetree.cpp:629)
+
+undefined8 debugger_prepend_node(undefined8 param_1,undefined8 param_2)
+
+{
+  int iVar1;
+  undefined4 uVar2;
+  int iVar3;
+  
+  uVar2 = FUN_82c7e52c();
+  iVar1 = *(int *)param_2;
+  iVar3 = Scr_AllocDebugExpr(0,0xc,0xffffffff821bd660);
+  *(undefined4 *)(iVar3 + 4) = uVar2;
+  *(int *)(iVar3 + 8) = iVar1;
+  *(int *)param_2 = iVar3 + 4;
+  return param_2;
 }
 
 
 // 0827CFED0  debugger_buffer  (script/scr_parsetree.cpp:650)
 
-void debugger_buffer(void)
+int debugger_buffer(undefined8 param_1,void *param_2,longlong param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined8 uVar1;
+  int iVar2;
+  void *_Dst;
+  ulonglong uVar3;
+  
+  uVar1 = FUN_82c7e528();
+  uVar3 = param_4 - 1;
+  if ((uVar3 & param_4 & 0xffffffff) != 0) {
+    MyAssertHandler(0xffffffff821bd568,0x28e,0,0xffffffff82000c0c,0xffffffff821bd6b0);
+  }
+  iVar2 = Scr_AllocDebugExpr(uVar1,param_3 + uVar3 + 8,0xffffffff821bd6a0);
+  _Dst = (void *)(iVar2 + (uint)uVar3 + 8 & ~(uint)uVar3);
+  memcpy(_Dst,param_2,(size_t)param_3);
+  *(void **)(iVar2 + 4) = _Dst;
+  return iVar2;
 }
 
 
 // 0827CFF68  debugger_string  (script/scr_parsetree.cpp:671)
 
-void debugger_string(void)
+int debugger_string(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined8 uVar1;
+  int iVar2;
+  ulonglong uVar3;
+  char *pcVar5;
+  longlong lVar4;
+  
+  uVar1 = FUN_82c7e52c();
+  lVar4 = param_2;
+  do {
+    pcVar5 = (char *)lVar4;
+    lVar4 = lVar4 + 1;
+  } while (*pcVar5 != '\0');
+  uVar3 = (lVar4 - param_2) - 1;
+  iVar2 = Scr_AllocDebugExpr(uVar1,(uVar3 & 0xffffffff) + 9,0xffffffff821bd6a0);
+  memcpy((void *)(iVar2 + 8),(void *)param_2,(int)uVar3 + 1);
+  *(void **)(iVar2 + 4) = (void *)(iVar2 + 8);
+  return iVar2;
 }
 

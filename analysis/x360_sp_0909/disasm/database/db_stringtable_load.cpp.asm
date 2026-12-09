@@ -29,6 +29,43 @@ LAB_824b360c:
 ; 0824B3628  Load_ScriptStringCustom  (database/db_stringtable_load.cpp:29)
   0824B3628  7D8802A6             mfspr r12,LR
   0824B362C  485D99B1             bl 0x82a8cfdc
+  0824B3630  9421FF90             stwu r1,-0x70(r1)
+  0824B3634  3FE082FE             lis r31,-0x7d02
+  0824B3638  A0E30000             lhz r7,0x0(r3)
+  0824B363C  3D608205             lis r11,-0x7dfb
+  0824B3640  7C7E1B78             or r30,r3,r3
+  0824B3644  3BAB64D0             addi r29,r11,0x64d0
+  0824B3648  817F60A8             lwz r11,0x60a8(r31)
+  0824B364C  810B0000             lwz r8,0x0(r11)
+  0824B3650  7F074040             cmplw cr6,r7,r8
+  0824B3654  41980020             blt cr6,0x824b3674
+  0824B3658  3D608205             lis r11,-0x7dfb
+  0824B365C  7FA3EB78             or r3,r29,r29
+  0824B3660  38CB6560             addi r6,r11,0x6560
+  0824B3664  38A00000             li r5,0x0
+  0824B3668  3880001E             li r4,0x1e
+  0824B366C  4829DA9D             bl 0x82751108
+  0824B3670  817F60A8             lwz r11,0x60a8(r31)
+LAB_824b3674:
+  0824B3674  A15E0000             lhz r10,0x0(r30)
+  0824B3678  812B0004             lwz r9,0x4(r11)
+  0824B367C  5548103E             rlwinm r8,r10,0x2,0x0,0x1f
+  0824B3680  7FE8482E             lwzx r31,r8,r9
+  0824B3684  57E7043E             rlwinm r7,r31,0x0,0x10,0x1f
+  0824B3688  7F07F840             cmplw cr6,r7,r31
+  0824B368C  419A0024             beq cr6,0x824b36b0
+  0824B3690  3D608205             lis r11,-0x7dfb
+  0824B3694  3D408200             lis r10,-0x7e00
+  0824B3698  38EB652C             addi r7,r11,0x652c
+  0824B369C  38CA0BDC             addi r6,r10,0xbdc
+  0824B36A0  7FA3EB78             or r3,r29,r29
+  0824B36A4  38A00000             li r5,0x0
+  0824B36A8  38800017             li r4,0x17
+  0824B36AC  4829DA5D             bl 0x82751108
+LAB_824b36b0:
+  0824B36B0  B3FE0000             sth r31,0x0(r30)
+  0824B36B4  38210070             addi r1,r1,0x70
+  0824B36B8  485D9974             b 0x82a8d02c
 
 ; 0824B36C0  Mark_ScriptStringCustom  (database/db_stringtable_load.cpp:36)
   0824B36C0  A0630000             lhz r3,0x0(r3)

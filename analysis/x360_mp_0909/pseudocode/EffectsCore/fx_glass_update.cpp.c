@@ -36,21 +36,287 @@ void Glass_GetFallPosAtTime
 
 // 0826519A0  Glass_Fall_GetLastPassedTraceTime  (EffectsCore/fx_glass_update.cpp:54)
 
-void Glass_Fall_GetLastPassedTraceTime(void)
+longlong Glass_Fall_GetLastPassedTraceTime(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  uint uVar1;
+  longlong lVar2;
+  ulonglong uVar3;
+  
+  lVar2 = FUN_82c7e52c();
+  uVar3 = ((ulonglong)*(uint *)(DAT_839009c4 + 0x10) - param_2) + lVar2;
+  if ((longlong)uVar3 < 0) {
+    MyAssertHandler(0xffffffff820ab7b0,0x3b,0,0xffffffff820ab80c,uVar3,0);
+  }
+  uVar1 = *(uint *)(DAT_839009c4 + 0x10);
+  trapWord(6,(ulonglong)uVar1,0);
+  trapWord(5,(ulonglong)uVar1 & ~(((uVar3 & 0x7fffffff) << 1 | (uVar3 & 0xffffffff) >> 0x1f) - 1),
+           0xffff);
+  return (longlong)((int)uVar3 / (int)uVar1 + -1) * (longlong)(int)uVar1 + param_2;
+}
+
+
+// 082651B28  Glass_UpdateFall  (EffectsCore/fx_glass_update.cpp:66)
+
+void Glass_UpdateFall(undefined8 param_1,ulonglong param_2)
+
+{
+  float fVar1;
+  byte bVar2;
+  float fVar3;
+  float fVar4;
+  float fVar5;
+  int iVar6;
+  int iVar7;
+  int iVar8;
+  undefined4 *puVar9;
+  int *piVar11;
+  int iVar12;
+  undefined8 uVar10;
+  int iVar13;
+  ulonglong uVar14;
+  uint uVar15;
+  uint uVar16;
+  longlong lVar17;
+  longlong lVar18;
+  int iVar19;
+  int *piVar20;
+  double dVar21;
+  double dVar22;
+  double dVar23;
+  double dVar24;
+  double dVar25;
+  double dVar26;
+  double dVar27;
+  double dVar28;
+  double dVar29;
+  double dVar30;
+  double dVar31;
+  double dVar32;
+  double dVar33;
+  double dVar34;
+  undefined8 local_170;
+  undefined4 local_168;
+  undefined4 local_164;
+  undefined8 local_160;
+  float local_158;
+  float local_154;
+  float local_150;
+  float local_14c;
+  float local_148;
+  float local_140;
+  float local_13c;
+  float local_138;
+  float local_130;
+  float local_12c;
+  float local_128;
+  float local_120;
+  float local_11c;
+  float local_118;
+  float local_110;
+  float local_10c;
+  float local_108;
+  float local_104;
+  char local_e6;
+  
+  FUN_82c7e504();
+  piVar11 = (int *)FUN_82c7e968();
+  lVar17 = (param_2 & 0x7ffffff) * 0x20;
+  iVar8 = piVar11[0xe] + (int)lVar17;
+  iVar6 = piVar11[0xc];
+  lVar17 = (ulonglong)(uint)piVar11[0xd] + lVar17;
+  bVar2 = *(byte *)(iVar8 + 0x12);
+  piVar20 = (int *)(piVar11[0xf] + (int)param_2 * 0x24);
+  if (*(int *)(iVar8 + 8) != 0) {
+    MyAssertHandler(0xffffffff820ab7b0,0x5a,0,0xffffffff820ab890,*(int *)(iVar8 + 8),0);
+  }
+  iVar13 = *piVar11;
+  iVar12 = piVar11[1];
+  iVar7 = *piVar20;
+  uVar16 = iVar12 + iVar13;
+  dVar33 = (double)(float)piVar20[5];
+  dVar32 = (double)(float)piVar20[3];
+  dVar34 = 0.0010000000474974513;
+  dVar31 = (double)(float)piVar20[4];
+  puVar9 = (undefined4 *)lVar17;
+  dVar30 = (double)(float)puVar9[4];
+  local_170 = (longlong)(iVar13 - iVar12);
+  local_160 = (longlong)
+              (int)((((int)uVar16 >> 1) + (uint)((int)uVar16 < 0 && (uVar16 & 1) != 0)) - iVar7);
+  dVar29 = (double)(float)puVar9[5];
+  uVar16 = *(uint *)(DAT_839009c4 + 0x10);
+  uVar14 = (param_2 & 0xfffffff) * 0x10 + param_2;
+  dVar28 = (double)(float)puVar9[6];
+  trapWord(6,(ulonglong)uVar16,0);
+  lVar18 = uVar14 - (longlong)(int)((uVar14 & 0xffffffff) / (ulonglong)uVar16) *
+                    (longlong)(int)uVar16;
+  dVar21 = (double)(float)((double)(longlong)(iVar13 - iVar12) * 0.0010000000474974513);
+  dVar26 = (double)(float)((double)local_170 * 0.0010000000474974513);
+  dVar25 = (double)(float)(dVar32 * dVar21 + dVar30);
+  dVar24 = (double)(float)(dVar31 * dVar21 + dVar29);
+  dVar21 = (double)(float)(-(double)(float)((double)(float)((double)local_160 *
+                                                           0.0010000000474974513) *
+                                            (double)*(float *)(DAT_839009e4 + 0x10) - dVar33) *
+                           dVar21 + dVar28);
+  if (iVar13 < iVar7) {
+    MyAssertHandler(0xffffffff820ab7b0,100,0,0xffffffff820ab858,iVar13,iVar7);
+  }
+  iVar13 = piVar11[1];
+  if (piVar11[1] < iVar7) {
+    iVar13 = iVar7;
+  }
+  iVar12 = Glass_Fall_GetLastPassedTraceTime(iVar13,lVar18);
+  uVar10 = Glass_Fall_GetLastPassedTraceTime(*piVar11,lVar18);
+  iVar13 = (int)uVar10;
+  dVar27 = 1.0;
+  if (iVar13 <= iVar12) {
+LAB_82651f7c:
+    fVar3 = (float)piVar20[7];
+    fVar4 = (float)piVar20[6];
+    fVar5 = (float)piVar20[8];
+    puVar9[4] = (float)dVar25;
+    puVar9[5] = (float)dVar24;
+    puVar9[6] = (float)dVar21;
+    dVar24 = (double)SQRT(fVar5 * fVar5 + fVar4 * fVar4 + fVar3 * fVar3);
+    dVar21 = dVar27;
+    if (-dVar24 < 0.0) {
+      dVar21 = dVar24;
+    }
+    dVar29 = (double)((float)(dVar24 * dVar26) * 0.5);
+    fVar1 = (float)(dVar27 / dVar21);
+    dVar28 = (double)(fVar4 * fVar1);
+    dVar26 = (double)(fVar3 * fVar1);
+    dVar25 = (double)(fVar5 * fVar1);
+    dVar21 = sin(dVar29);
+    dVar24 = (double)(float)dVar21;
+    dVar21 = cos(dVar29);
+    local_154 = (float)dVar21;
+    local_160 = CONCAT44((float)(dVar28 * dVar24),(float)(dVar26 * dVar24));
+    local_158 = (float)(dVar25 * dVar24);
+    QuatMultiply(lVar17,&local_160,&local_170);
+    *puVar9 = local_170._0_4_;
+    puVar9[1] = local_170._4_4_;
+    puVar9[2] = local_168;
+    puVar9[3] = local_164;
+    Glass_LinkPiece_Dynamic(piVar11,param_2);
+    FUN_82c7e9b4();
+    return;
+  }
+  iVar19 = iVar7;
+  if (iVar7 < iVar12) {
+    uVar16 = *(uint *)(DAT_839009c4 + 0x10);
+    iVar19 = ((int)uVar16 >> 1) + (uint)((int)uVar16 < 0 && (uVar16 & 1) != 0) + iVar12;
+  }
+  if (iVar13 < iVar7) {
+    MyAssertHandler(0xffffffff820ab7b0,0x78,0,0xffffffff820ab824,uVar10,iVar7);
+  }
+  uVar16 = *(uint *)(DAT_839009c4 + 0x10);
+  iVar12 = piVar11[1];
+  uVar15 = iVar12 + iVar19;
+  iVar13 = ((int)uVar16 >> 1) + (uint)((int)uVar16 < 0 && (uVar16 & 1) != 0) + iVar13;
+  uVar16 = iVar12 + iVar13;
+  local_160 = (longlong)
+              (int)((((int)uVar15 >> 1) + (uint)((int)uVar15 < 0 && (uVar15 & 1) != 0)) - iVar7);
+  dVar23 = (double)(float)((double)(longlong)(iVar19 - iVar12) * dVar34);
+  local_150 = (float)(dVar32 * dVar23 + dVar30);
+  local_14c = (float)(dVar31 * dVar23 + dVar29);
+  dVar22 = (double)(float)((double)(longlong)(iVar13 - iVar12) * dVar34);
+  local_148 = (float)(-(double)(float)((double)(float)((double)local_160 * dVar34) *
+                                       (double)*(float *)(DAT_839009e4 + 0x10) - dVar33) * dVar23 +
+                     dVar28);
+  local_140 = (float)(dVar32 * dVar22 + dVar30);
+  local_13c = (float)(dVar31 * dVar22 + dVar29);
+  local_138 = (float)(-(double)(float)((double)(float)((double)(longlong)
+                                                               (int)((((int)uVar16 >> 1) +
+                                                                     (uint)((int)uVar16 < 0 &&
+                                                                           (uVar16 & 1) != 0)) -
+                                                                    iVar7) * dVar34) *
+                                       (double)*(float *)(DAT_839009e4 + 0x10) - dVar33) * dVar22 +
+                     dVar28);
+  CG_WorldTrace(&local_110,&local_150,&local_140,0xffffffff821f627c,0x280e091,0);
+  if (dVar27 <= (double)local_110) goto LAB_82651f7c;
+  if (local_e6 == '\0') {
+LAB_82651e68:
+    if (*piVar11 - iVar7 < 0xc9) goto LAB_82651e78;
+  }
+  else {
+    if (*piVar11 - iVar7 < 0xc9) goto LAB_82651f7c;
+    if (local_e6 == '\0') goto LAB_82651e68;
+LAB_82651e78:
+    if ((*(ushort *)(iVar8 + 0x1a) & 0x10) == 0) goto LAB_82651f60;
+  }
+  fVar3 = *(float *)(DAT_839009e0 + 0x10) + (float)piVar11[0x1a];
+  dVar21 = (double)fVar3;
+  piVar11[0x1a] = (int)fVar3;
+  if ((dVar27 <= dVar21) || ((*(ushort *)(iVar8 + 0x1a) & 0x10) != 0)) {
+    dVar21 = floor(dVar21);
+    piVar11[0x1a] = (int)((float)piVar11[0x1a] - (float)dVar21);
+    local_120 = (local_140 - local_150) * local_110 + local_150;
+    local_11c = (local_13c - local_14c) * local_110 + local_14c;
+    local_118 = (local_138 - local_148) * local_110 + local_148;
+    if (local_10c * local_10c + local_108 * local_108 + local_104 * local_104 <= 0.0) {
+      local_130 = 0.0;
+      local_12c = 0.0;
+      local_128 = (float)dVar27;
+    }
+    else {
+      local_130 = local_10c;
+      local_12c = local_108;
+      local_128 = local_104;
+    }
+    Glass_PlayEffect(*(undefined4 *)((uint)bVar2 * 0x50 + iVar6 + 0x24),&local_120,&local_130);
+  }
+LAB_82651f60:
+  Glass_FreePiece(piVar11,param_2);
+  FUN_82c7e9b4();
+  return;
 }
 
 
 // 082651A20  Glass_UpdatePhysics  (EffectsCore/fx_glass_update.cpp:172)
 
-void Glass_UpdatePhysics(void)
+void Glass_UpdatePhysics(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  ushort uVar1;
+  uint uVar2;
+  uint uVar3;
+  int iVar4;
+  uint *puVar5;
+  uint *puVar6;
+  char cVar7;
+  longlong lVar8;
+  longlong lVar9;
+  
+  puVar6 = (uint *)FUN_82c7e520();
+  lVar8 = (param_2 & 0x7ffffff) * 0x20;
+  uVar2 = puVar6[0xd];
+  iVar4 = puVar6[0xe] + (int)lVar8;
+  lVar9 = (ulonglong)puVar6[0xf] + (param_2 + (param_2 & 0x1fffffff) * 8 & 0x3fffffff) * 4;
+  uVar1 = *(ushort *)(iVar4 + 0x1a);
+  puVar5 = (uint *)lVar9;
+  uVar3 = puVar5[1];
+  *(ushort *)(iVar4 + 0x1a) = uVar1 | 8;
+  Phys_ObjGetInterpolatedState(1,uVar3,(ulonglong)uVar2 + lVar8 + 0x10);
+  cVar7 = Phys_ObjIsAsleep(uVar3);
+  if (cVar7 == '\0') {
+    if ((puVar5[2] == 0) ||
+       (((((int)*puVar6 >> 0x1f) - ((int)*puVar5 >> 0x1f)) + (uint)(*puVar5 <= *puVar6) & 0xff) == 0
+       )) goto LAB_82651b10;
+    Glass_FreePiecePhysicsJoint(lVar9);
+  }
+  else {
+    *(ushort *)(iVar4 + 0x1a) = uVar1 | 0x28;
+    Glass_FreePiecePhysicsObject(lVar9);
+    if (*puVar5 == 0x7fffffff) {
+      Glass_LinkPiece_Static();
+      return;
+    }
+  }
+  Glass_StartDelayedFall(puVar6,param_2);
+LAB_82651b10:
+  Glass_LinkPiece_Dynamic(puVar6,param_2);
+  return;
 }
 
 
@@ -67,12 +333,51 @@ void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)
 }
 
 
-// 0826520E8  Glass_Update  (EffectsCore/fx_glass_update.cpp:246)
+// 082652050  Glass_UpdatePiece  (EffectsCore/fx_glass_update.cpp:212)
 
-void Glass_Update(void)
+void Glass_UpdatePiece(undefined8 param_1,undefined8 param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  int *piVar2;
+  int *piVar3;
+  int iVar4;
+  
+  piVar3 = (int *)FUN_82c7e52c();
+  piVar2 = (int *)(piVar3[0xf] + (int)((param_3 + (param_3 & 0x1fffffff) * 8 & 0xffffffff) << 2));
+  if (piVar2[1] == 0) {
+    iVar1 = *piVar2;
+    if (iVar1 < *piVar3) {
+      iVar4 = DevMpDvar_GetInt(DAT_839009b0,5000);
+      if (iVar1 < *piVar3 - iVar4) {
+        Glass_FreePiece();
+      }
+      else {
+        Glass_UpdateFall(piVar3,param_3);
+      }
+    }
+  }
+  else {
+    Glass_UpdatePhysics(piVar3,param_3);
+  }
+  return;
+}
+
+
+// 0826520E8  Glass_Update  (EffectsCore/fx_glass_update.cpp:246)
+
+void Glass_Update(undefined8 param_1)
+
+{
+  int iVar1;
+  
   Sys_ProfBeginNamedEvent(0xffffffffffffffff,0xffffffff820ab8dc);
+  iVar1 = FX_GetSystem(param_1);
+  DAT_8390ec48 = DAT_8390ec44;
+  DAT_8390ec44 = *(undefined4 *)(iVar1 + 0x98);
+  Glass_ForEachPiece<int,void_(__cdecl*)(FxGlassSystem_*___restrict,unsigned_int,unsigned_int)>
+            (0xffffffff8390ec44,0,0xffffffff82652050);
+  Sys_ProfEndNamedEvent();
+  return;
 }
 

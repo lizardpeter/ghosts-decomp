@@ -319,11 +319,31 @@ undefined8 des_setup(undefined8 param_1,int param_2,int param_3,longlong param_4
 
 // 082AB7320  des3_setup  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtomcrypt-1.17/src/ciphers/des.c:1557)
 
-void des3_setup(void)
+undefined8 des3_setup(undefined8 param_1,int param_2,int param_3,longlong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  longlong lVar1;
+  undefined8 uVar2;
+  
+  lVar1 = FUN_82a8cfd8();
+  if ((param_3 == 0) || (param_3 == 0x10)) {
+    if (param_2 == 0x18) {
+      deskey(lVar1,0,param_4);
+      deskey(lVar1 + 8,1,param_4 + 0x80);
+      deskey(lVar1 + 0x10,0,param_4 + 0x100);
+      deskey(lVar1,1,param_4 + 0x280);
+      deskey(lVar1 + 8,0,param_4 + 0x200);
+      deskey(lVar1 + 0x10,1,param_4 + 0x180);
+      uVar2 = 0;
+    }
+    else {
+      uVar2 = 3;
+    }
+  }
+  else {
+    uVar2 = 4;
+  }
+  return uVar2;
 }
 
 

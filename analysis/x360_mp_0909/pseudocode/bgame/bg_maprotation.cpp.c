@@ -27,28 +27,158 @@ void PrivateMapRotation_ResetWeights(uint *param_1)
 void PrivateMapRotation_CalculateTotalWeight(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  uint *puVar1;
+  int iVar2;
+  ulonglong uVar3;
+  uint uVar4;
+  uint *puVar5;
+  ulonglong uVar6;
+  
+  puVar1 = (uint *)FUN_82c7e520();
+  do {
+    if (puVar1 == (uint *)0x0) {
+      MyAssertHandler(0xffffffff8226cf48,0x1c,0,0xffffffff82000c0c,0xffffffff8226cf3c);
+    }
+    if (*puVar1 == 0) {
+      MyAssertHandler(0xffffffff8226cf48,0x1d,0,0xffffffff82000c0c,0xffffffff8226cf9c);
+    }
+    uVar3 = (ulonglong)*puVar1;
+    iVar2 = 0;
+    uVar4 = 0;
+    if (uVar3 != 0) {
+      uVar6 = uVar3;
+      puVar5 = puVar1;
+      do {
+        puVar5 = puVar5 + 5;
+        if ((uVar4 != puVar1[0x51]) || (uVar3 < 2)) {
+          iVar2 = *puVar5 + iVar2;
+        }
+        uVar4 = uVar4 + 1;
+        uVar6 = uVar6 - 1;
+      } while (uVar6 != 0);
+      if (iVar2 != 0) {
+        return;
+      }
+    }
+    uVar4 = 0;
+    puVar5 = puVar1;
+    if (uVar3 != 0) {
+      do {
+        uVar4 = uVar4 + 1;
+        puVar5[5] = 1;
+        puVar5 = puVar5 + 5;
+      } while (uVar4 < *puVar1);
+    }
+  } while( true );
 }
 
 
 // 082B31138  PrivateMapRotation_GetIndexByWeight  (bgame/bg_maprotation.cpp:61)
 
-void PrivateMapRotation_GetIndexByWeight(void)
+ulonglong PrivateMapRotation_GetIndexByWeight(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  uint *puVar1;
+  uint *puVar4;
+  ulonglong uVar2;
+  undefined8 uVar3;
+  longlong lVar5;
+  ulonglong uVar6;
+  
+  puVar4 = (uint *)FUN_82c7e528();
+  if (puVar4 == (uint *)0x0) {
+    MyAssertHandler(0xffffffff8226cf48,0x43,0,0xffffffff82000c0c,0xffffffff8226cf3c);
+  }
+  if (*puVar4 == 0) {
+    MyAssertHandler(0xffffffff8226cf48,0x44,0,0xffffffff82000c0c,0xffffffff8226cf9c);
+  }
+  uVar2 = PrivateMapRotation_CalculateTotalWeight(puVar4);
+  if ((uVar2 & 0xffffffff) <= (param_2 & 0xffffffff)) {
+    uVar3 = PrivateMapRotation_CalculateTotalWeight(puVar4);
+    MyAssertHandler(0xffffffff8226cf48,0x46,0,0xffffffff8226cfb8,param_2,uVar3);
+  }
+  uVar2 = (ulonglong)*puVar4;
+  lVar5 = param_2 + 1;
+  uVar6 = 0;
+  if (uVar2 != 0) {
+    puVar1 = puVar4 + 0x51;
+    do {
+      puVar4 = puVar4 + 5;
+      if ((((uVar6 & 0xffffffff) != (ulonglong)*puVar1) || (uVar2 < 2)) &&
+         (lVar5 = lVar5 - (ulonglong)*puVar4, lVar5 < 1)) {
+        return uVar6;
+      }
+      uVar6 = uVar6 + 1;
+    } while ((uVar6 & 0xffffffff) < uVar2);
+  }
+  return uVar2;
+}
+
+
+// 082B31240  PrivateMapRotation_SetInitialMapSelection  (bgame/bg_maprotation.cpp:107)
+
+void PrivateMapRotation_SetInitialMapSelection(uint *param_1,uint param_2)
+
+{
+  uint *puVar1;
+  uint uVar2;
+  
+  if (param_1 == (uint *)0x0) {
+    MyAssertHandler(0xffffffff8226cf48,0x6c,0,0xffffffff82000c0c,0xffffffff8226cf3c);
+  }
+  param_1[0x52] = param_2;
+  param_1[0x51] = 0xffff;
+  Dvar_SetString(DAT_84397a0c,param_1 + param_2 * 5 + 1);
+  uVar2 = 0;
+  puVar1 = param_1;
+  if (*param_1 != 0) {
+    do {
+      uVar2 = uVar2 + 1;
+      puVar1[5] = 1;
+      puVar1 = puVar1 + 5;
+    } while (uVar2 < *param_1);
+  }
+  return;
 }
 
 
 // 082B31300  PrivateMapRotation_GetNextMapSelection  (bgame/bg_maprotation.cpp:118)
 
-void PrivateMapRotation_GetNextMapSelection(void)
+uint * PrivateMapRotation_GetNextMapSelection(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  uint *puVar2;
+  undefined8 uVar1;
+  uint uVar3;
+  
+  puVar2 = (uint *)FUN_82c7e528();
+  if (puVar2 == (uint *)0x0) {
+    MyAssertHandler(0xffffffff8226cf48,0x77,0,0xffffffff82000c0c,0xffffffff8226cf3c);
+  }
+  uVar3 = *puVar2;
+  if (uVar3 == 0) {
+    puVar2 = (uint *)0x0;
+  }
+  else {
+    if ((puVar2[0x52] == 0xffff) || (uVar3 <= puVar2[0x52])) {
+      if (uVar3 == 0) {
+        MyAssertHandler(0xffffffff8226cf48,0x7d,0,0xffffffff82000c0c,0xffffffff8226cf9c);
+      }
+      uVar1 = PrivateMapRotation_CalculateTotalWeight(puVar2);
+      if ((int)uVar1 < 1) {
+        MyAssertHandler(0xffffffff8226cf48,0x7f,0,0xffffffff82000c0c,0xffffffff8226d060);
+      }
+      uVar1 = I_irand(0,uVar1);
+      uVar3 = PrivateMapRotation_GetIndexByWeight(puVar2,uVar1);
+      puVar2[0x52] = uVar3;
+    }
+    if (*puVar2 <= puVar2[0x52]) {
+      MyAssertHandler(0xffffffff8226cf48,0x84,0,0xffffffff8226d018);
+    }
+    Dvar_SetString(DAT_84397a0c,puVar2 + puVar2[0x52] * 5 + 1);
+    puVar2 = puVar2 + puVar2[0x52] * 5 + 1;
+  }
+  return puVar2;
 }
 
 
@@ -57,8 +187,164 @@ void PrivateMapRotation_GetNextMapSelection(void)
 void PrivateMapRotation_ClearNextMapSelection(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  int iVar2;
+  
+  iVar2 = FUN_82c7e52c();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff8226cf48,0x8f,0,0xffffffff82000c0c,0xffffffff8226cf3c);
+  }
+  if (*(int *)(iVar2 + 0x148) != 0xffff) {
+    if (*(int *)((*(int *)(iVar2 + 0x148) + 1) * 0x14 + iVar2) < 1) {
+      MyAssertHandler(0xffffffff8226cf48,0x93,0,0xffffffff82000c0c,0xffffffff8226d070);
+    }
+    iVar1 = (*(int *)(iVar2 + 0x148) + 1) * 0x14;
+    *(int *)(iVar1 + iVar2) = *(int *)(iVar1 + iVar2) + -1;
+    *(undefined4 *)(iVar2 + 0x144) = *(undefined4 *)(iVar2 + 0x148);
+    *(undefined4 *)(iVar2 + 0x148) = 0xffff;
+  }
+  return;
+}
+
+
+// 082B31518  PrivateMapRotation_AddNewEntry  (bgame/bg_maprotation.cpp:157)
+
+uint PrivateMapRotation_AddNewEntry(undefined8 param_1,undefined8 param_2)
+
+{
+  uint *puVar1;
+  int iVar2;
+  uint uVar3;
+  uint *puVar4;
+  uint uVar5;
+  
+  puVar1 = (uint *)FUN_82c7e524();
+  if (puVar1 == (uint *)0x0) {
+    MyAssertHandler(0xffffffff8226cf48,0xa0,0,0xffffffff82000c0c,0xffffffff8226d09c);
+  }
+  uVar3 = 0;
+  if (*puVar1 != 0) {
+    puVar4 = puVar1 + 1;
+    do {
+      iVar2 = I_strncmp(param_2,puVar4,0x10);
+      if (iVar2 == 0) {
+        return uVar3;
+      }
+      uVar3 = uVar3 + 1;
+      puVar4 = puVar4 + 5;
+    } while (uVar3 < *puVar1);
+  }
+  uVar3 = *puVar1;
+  if (uVar3 < 0x10) {
+    I_strncpyz(puVar1 + uVar3 * 5 + 1,param_2,0x10);
+    puVar1[uVar3 * 5 + 5] = 1;
+    uVar5 = *puVar1;
+    *puVar1 = uVar5 + 1;
+    if (uVar5 + 1 == 1) {
+      puVar1[0x52] = uVar3;
+      puVar1[0x51] = 0xffff;
+      Dvar_SetString(DAT_84397a0c,puVar1 + uVar3 * 5 + 1);
+      uVar5 = 0;
+      puVar4 = puVar1;
+      if (*puVar1 != 0) {
+        do {
+          uVar5 = uVar5 + 1;
+          puVar4[5] = 1;
+          puVar4 = puVar4 + 5;
+        } while (uVar5 < *puVar1);
+      }
+    }
+  }
+  else {
+    uVar3 = 0xffff;
+  }
+  return uVar3;
+}
+
+
+// 082B316C8  PrivateMapRotation_RemoveEntry  (bgame/bg_maprotation.cpp:186)
+
+ulonglong PrivateMapRotation_RemoveEntry(undefined8 param_1,undefined8 param_2)
+
+{
+  uint uVar1;
+  ulonglong uVar2;
+  ulonglong uVar3;
+  uint *puVar4;
+  void *pvVar5;
+  ulonglong uVar6;
+  ulonglong uVar7;
+  longlong lVar8;
+  ulonglong uVar9;
+  
+  uVar2 = FUN_82c7e514();
+  uVar3 = uVar2;
+  if ((uVar2 & 0xffffffff) == 0) {
+    uVar3 = MyAssertHandler(0xffffffff8226cf48,0xbd,0,0xffffffff82000c0c,0xffffffff8226d09c);
+  }
+  puVar4 = (uint *)uVar2;
+  uVar9 = 0;
+  if (*puVar4 != 0) {
+    lVar8 = uVar2 + 4;
+    do {
+      uVar3 = I_strncmp(param_2,lVar8,0x10);
+      if ((int)uVar3 == 0) break;
+      uVar9 = uVar9 + 1;
+      lVar8 = lVar8 + 0x14;
+    } while ((uVar9 & 0xffffffff) < (ulonglong)*puVar4);
+  }
+  if ((uVar9 & 0xffffffff) != (ulonglong)*puVar4) {
+    uVar6 = (ulonglong)*puVar4 - 1;
+    *puVar4 = (uint)uVar6;
+    if ((uVar6 & 0xffffffff) != (uVar9 & 0xffffffff)) {
+      uVar3 = (uVar6 - uVar9) + (uVar6 - uVar9 & 0x3fffffff) * 4;
+      if ((int)((uint)((uVar3 & 0xffffffff) << 2) | (uint)uVar3 >> 0x1e) < 0) {
+        MyAssertHandler(0xffffffff8226cf48,0xcd,0,0xffffffff82001044,0xffffffff8226d360,
+                        0xffffffff8226d3b8);
+      }
+      uVar3 = uVar9 + (uVar9 & 0x3fffffff) * 4 & 0x3fffffff;
+      lVar8 = uVar3 * 4 + uVar2;
+      uVar6 = lVar8 + 0x18;
+      if (((uVar6 & 0xffffffff) < (uVar2 + 4 & 0xffffffff)) ||
+         ((uVar2 + 0x144 & 0xffffffff) <
+          ((*puVar4 + uVar9 + (*puVar4 + uVar9 & 0x3fffffff) * 4 & 0x3fffffff) * 4 + uVar3 * -4 +
+           uVar2 + 0x18 & 0xffffffff))) {
+        MyAssertHandler(0xffffffff8226cf48,0xcd,0,0xffffffff82001044,0xffffffff8226d1d8,
+                        0xffffffff8226d310);
+      }
+      uVar7 = lVar8 + 4;
+      if (((uVar7 & 0xffffffff) < (uVar2 + 4 & 0xffffffff)) ||
+         ((uVar2 + 0x144 & 0xffffffff) <
+          ((*puVar4 + uVar9 + (*puVar4 + uVar9 & 0x3fffffff) * 4 & 0x3fffffff) * 4 + uVar3 * -4 +
+           uVar2 + 4 & 0xffffffff))) {
+        MyAssertHandler(0xffffffff8226cf48,0xcd,0,0xffffffff82001044,0xffffffff8226d0a8,
+                        0xffffffff8226d310);
+      }
+      pvVar5 = memmove((void *)uVar7,(void *)uVar6,
+                       (size_t)(((*puVar4 - uVar9) + (*puVar4 - uVar9 & 0x3fffffff) * 4 & 0xffffffff
+                                ) << 2));
+      uVar3 = (ulonglong)(int)pvVar5;
+    }
+    if (*puVar4 == 0) {
+      puVar4[0x52] = 0xffff;
+      puVar4[0x51] = 0xffff;
+      *puVar4 = 0;
+    }
+    else {
+      uVar1 = puVar4[0x52];
+      if ((uVar9 & 0xffffffff) < (ulonglong)uVar1) {
+        puVar4[0x52] = uVar1 - 1;
+      }
+      else if ((ulonglong)uVar1 == (uVar9 & 0xffffffff)) {
+        uVar3 = PrivateMapRotation_GetNextMapSelection(uVar2);
+      }
+    }
+    if ((uVar9 & 0xffffffff) <= (ulonglong)puVar4[0x51]) {
+      puVar4[0x51] = 0xffff;
+    }
+    return uVar3;
+  }
+  return uVar3;
 }
 
 
@@ -71,6 +357,21 @@ void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)
   
   dVar1 = cos(1.0471975803375244);
   DAT_84d7e97c = (float)dVar1;
+  return;
+}
+
+
+// 082B31658  PrivateMapRotation_ClearAll  (bgame/bg_maprotation.cpp:230)
+
+void PrivateMapRotation_ClearAll(undefined4 *param_1)
+
+{
+  if (param_1 == (undefined4 *)0x0) {
+    MyAssertHandler(0xffffffff8226cf48,0xe7,0,0xffffffff82000c0c,0xffffffff8226d09c);
+  }
+  *param_1 = 0;
+  param_1[0x52] = 0xffff;
+  param_1[0x51] = 0xffff;
   return;
 }
 

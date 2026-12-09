@@ -3,3 +3,60 @@
 ; 0829F9B80  WideCharToMultiByte  (<external>/xenon/xdknov12/core/private/flash/corelibs/xrtl/widechartomultibyte.c:26)
   0829F9B80  7D8802A6             mfspr r12,LR
   0829F9B84  4809344D             bl 0x82a8cfd0
+  0829F9B88  9421FF70             stwu r1,-0x90(r1)
+  0829F9B8C  7C7B1B78             or r27,r3,r3
+  0829F9B90  7CBC2B78             or r28,r5,r5
+  0829F9B94  7CDF3378             or r31,r6,r6
+  0829F9B98  7CFA3B78             or r26,r7,r7
+  0829F9B9C  7D1D4378             or r29,r8,r8
+  0829F9BA0  7D5E5378             or r30,r10,r10
+  0829F9BA4  7DAD6B78             or r13,r13,r13
+  0829F9BA8  2B1E0000             cmplwi cr6,r30,0x0
+  0829F9BAC  419A000C             beq cr6,0x829f9bb8
+  0829F9BB0  39600000             li r11,0x0
+  0829F9BB4  917E0000             stw r11,0x0(r30)
+LAB_829f9bb8:
+  0829F9BB8  2B1BFDE9             cmplwi cr6,r27,0xfde9
+  0829F9BBC  409A0028             bne cr6,0x829f9be4
+  0829F9BC0  7FA6EB78             or r6,r29,r29
+  0829F9BC4  7F45D378             or r5,r26,r26
+  0829F9BC8  7FE4FB78             or r4,r31,r31
+  0829F9BCC  7F83E378             or r3,r28,r28
+  0829F9BD0  48003971             bl 0x829fd540
+  0829F9BD4  7C7F1B78             or r31,r3,r3
+LAB_829f9bd8:
+  0829F9BD8  7DCE7378             or r14,r14,r14
+  0829F9BDC  7FE3FB78             or r3,r31,r31
+  0829F9BE0  48000068             b 0x829f9c48
+LAB_829f9be4:
+  0829F9BE4  2F1FFFFF             cmpwi cr6,r31,-0x1
+  0829F9BE8  409A0010             bne cr6,0x829f9bf8
+  0829F9BEC  7F83E378             or r3,r28,r28
+  0829F9BF0  4809D041             bl 0x82a96c30
+  0829F9BF4  3BE30001             addi r31,r3,0x1
+LAB_829f9bf8:
+  0829F9BF8  2F1D0000             cmpwi cr6,r29,0x0
+  0829F9BFC  419AFFDC             beq cr6,0x829f9bd8
+  0829F9C00  2F1F0000             cmpwi cr6,r31,0x0
+  0829F9C04  41980034             blt cr6,0x829f9c38
+  0829F9C08  7F1DF800             cmpw cr6,r29,r31
+  0829F9C0C  4198002C             blt cr6,0x829f9c38
+  0829F9C10  57E7083C             rlwinm r7,r31,0x1,0x0,0x1e
+  0829F9C14  7F86E378             or r6,r28,r28
+  0829F9C18  38A00000             li r5,0x0
+  0829F9C1C  7FA4EB78             or r4,r29,r29
+  0829F9C20  7F43D378             or r3,r26,r26
+  0829F9C24  480C8F59             bl 0x82ac2b7c
+  0829F9C28  2C030000             cmpwi r3,0x0
+  0829F9C2C  4080FFAC             bge 0x829f9bd8
+  0829F9C30  480C8F2D             bl 0x82ac2b5c
+  0829F9C34  48000008             b 0x829f9c3c
+LAB_829f9c38:
+  0829F9C38  3860007A             li r3,0x7a
+LAB_829f9c3c:
+  0829F9C3C  480030A5             bl 0x829fcce0
+  0829F9C40  7DCE7378             or r14,r14,r14
+  0829F9C44  38600000             li r3,0x0
+LAB_829f9c48:
+  0829F9C48  38210090             addi r1,r1,0x90
+  0829F9C4C  480933D4             b 0x82a8d020

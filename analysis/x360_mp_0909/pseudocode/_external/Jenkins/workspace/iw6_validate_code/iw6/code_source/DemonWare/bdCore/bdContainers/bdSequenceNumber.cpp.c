@@ -50,7 +50,6 @@ void bdSequenceNumber__set(undefined8 param_1,uint *param_2,ulonglong param_3,in
   trapWord(5,uVar10 & ~(((param_3 & 0x7fffffff) << 1 | (param_3 & 0xffffffff) >> 0x1f) - 1),0xffff);
   iVar8 = uVar5 - ((int)uVar5 / (int)uVar1) * uVar1;
   if ((int)uVar1 <= (int)uVar5) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff822c1130,0x28,0,0xffffffff82001044,0xffffffff822c10dc,
                     0xffffffff822c1104);
   }

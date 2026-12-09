@@ -42,7 +42,6 @@ undefined * BG_GetWeaponTypeName(uint param_1)
 
 {
   if (4 < param_1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820440a0,0xc05,0,0xffffffff82044100,param_1,5);
   }
   return (&PTR_DAT_82d096b4)[param_1];
@@ -55,10 +54,21 @@ undefined * BG_GetWeaponClassName(uint param_1)
 
 {
   if (0xb < param_1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820440a0,0xc0d,0,0xffffffff82044148,param_1,0xc);
   }
   return (&PTR_s_rifle_82d096c8)[param_1];
+}
+
+
+// 0824623B8  BG_GetWeaponInventoryTypeName  (bgame/bg_weapons_load_obj.cpp:3092)
+
+undefined * BG_GetWeaponInventoryTypeName(uint param_1)
+
+{
+  if (5 < param_1) {
+    MyAssertHandler(0xffffffff820440a0,0xc15,0,0xffffffff82044190,param_1,6);
+  }
+  return (&PTR_s_primary_82d096f8)[param_1];
 }
 
 
@@ -67,8 +77,71 @@ undefined * BG_GetWeaponClassName(uint param_1)
 void BG_LoadWeaponStrings(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined4 *puVar1;
+  ulonglong uVar2;
+  
   FUN_82c7e52c();
+  uVar2 = 0;
+  if (DAT_82f8a144 != 0) {
+    puVar1 = &DAT_82f8a144;
+    do {
+      puVar1 = puVar1 + 1;
+      BG_InitWeaponString(uVar2,*puVar1);
+      uVar2 = uVar2 + 1;
+    } while ((uVar2 & 0xffffffff) < (ulonglong)DAT_82f8a144);
+  }
+  return;
+}
+
+
+// 0824624A0  BG_LoadPlayerAnimTypes  (bgame/bg_weapons_load_obj.cpp:3140)
+
+void BG_LoadPlayerAnimTypes(void)
+
+{
+  char cVar1;
+  undefined8 uVar2;
+  char *pcVar3;
+  int iVar4;
+  char *pcVar5;
+  uint local_40 [2];
+  undefined1 auStack_38 [56];
+  
+  FUN_82c7e528();
+  LargeLocal__LargeLocal(auStack_38,0x18000);
+  uVar2 = LargeLocal__GetBuf(auStack_38);
+  DAT_82f8a144 = 0;
+  local_40[0] = Com_LoadRawTextFile(0xffffffff82044238,uVar2,0x18000);
+  if (local_40[0] == 0) {
+    Com_Error(1,0xffffffff82005cd4,0xffffffff82044238);
+  }
+  Com_BeginParseSession(0xffffffff82044220);
+  pcVar3 = (char *)Com_Parse(local_40);
+  while ((pcVar3 != (char *)0x0 && (*pcVar3 != '\0'))) {
+    pcVar5 = pcVar3;
+    if (0x3f < DAT_82f8a144) {
+      Com_Error(1,0xffffffff820441e0);
+    }
+    do {
+      cVar1 = *pcVar5;
+      pcVar5 = pcVar5 + 1;
+    } while (cVar1 != '\0');
+    iVar4 = Hunk_Alloc((int)pcVar5 - (int)pcVar3,0xffffffff82044208,9);
+    pcVar3 = pcVar3 + -1;
+    pcVar5 = (char *)(iVar4 + -1);
+    (&DAT_82f8a148)[DAT_82f8a144] = iVar4;
+    do {
+      pcVar3 = pcVar3 + 1;
+      cVar1 = *pcVar3;
+      pcVar5 = pcVar5 + 1;
+      *pcVar5 = cVar1;
+    } while (cVar1 != '\0');
+    DAT_82f8a144 = DAT_82f8a144 + 1;
+    pcVar3 = (char *)Com_Parse(local_40);
+  }
+  Com_EndParseSession();
+  LargeLocal___LargeLocal(auStack_38);
+  return;
 }
 
 
@@ -89,6 +162,16 @@ void BG_LoadWeaponRattleTypes(void)
 // 082462470  BG_LoadDefaultWeaponCompleteDef_FastFile  (bgame/bg_weapons_load_obj.cpp:5187)
 
 void BG_LoadDefaultWeaponCompleteDef_FastFile(void)
+
+{
+  DB_FindXAssetHeader(0x1e,0xffffffff8200534c,1);
+  return;
+}
+
+
+// 082462488  BG_LoadDefaultWeaponCompleteDef  (bgame/bg_weapons_load_obj.cpp:5194)
+
+void BG_LoadDefaultWeaponCompleteDef(void)
 
 {
   DB_FindXAssetHeader(0x1e,0xffffffff8200534c,1);

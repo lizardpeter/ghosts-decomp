@@ -9,7 +9,6 @@ bool Material_HasTechnique(undefined8 param_1,int param_2)
   
   iVar1 = Material_GetTechniqueSet();
   if (iVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820118d0,0x51,0,0xffffffff82000c0c,0xffffffff82011928);
   }
   return *(int *)((param_2 + 2) * 4 + iVar1) != 0;
@@ -38,7 +37,6 @@ ulonglong R_ShouldDrawTransientModel(int param_1,int param_2)
     return 1;
   }
   if (param_2 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8223fff0,0x13c,0,0xffffffff82000c0c,0xffffffff8201039c);
   }
   DB_CheckXModelDefaultFlag(param_2);
@@ -72,18 +70,50 @@ void R_AddStaticModelDebugString(undefined8 param_1,undefined8 param_2)
 void R_ShowNameStaticModel(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  uint uVar1;
+  int iVar2;
+  
+  uVar1 = FUN_82c7e52c();
+  if (*(char *)(DAT_84a7d6b0 + 0x10) != '\0') {
+    if ((int)uVar1 < 0) {
+      MyAssertHandler(0xffffffff8223fff0,0x1cf,0,0xffffffff82000c0c,0xffffffff822400ac);
+    }
+    if (*DAT_84ae7940 < uVar1) {
+      MyAssertHandler(0xffffffff8223fff0,0x1d0,0,0xffffffff82240050,uVar1);
+    }
+    iVar2 = DAT_84ae7940[0x16] + uVar1 * 0x58;
+    R_AddScaledDebugString
+              ((ulonglong)DAT_84b4ba34 + 0x1bd8,(ulonglong)DAT_84aed300 + 0x100,iVar2,
+               0xffffffff82207e60,**(undefined4 **)(iVar2 + 0x1c));
+  }
+  return;
 }
 
 
 // 082A53A80  R_ShowLODsStaticModel  (gfx_d3d/r_add_staticmodel.cpp:473)
 
-void R_ShowLODsStaticModel(void)
+void R_ShowLODsStaticModel(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  uint uVar1;
+  ulonglong uVar2;
+  undefined8 uVar3;
+  
+  uVar2 = FUN_82c7e528();
+  if (*(char *)(DAT_84a7d6ac + 0x10) != '\0') {
+    if ((int)uVar2 < 0) {
+      MyAssertHandler(0xffffffff8223fff0,0x1df,0,0xffffffff82000c0c,0xffffffff822400ac);
+    }
+    if ((ulonglong)*DAT_84ae7940 < (uVar2 & 0xffffffff)) {
+      MyAssertHandler(0xffffffff8223fff0,0x1e0,0,0xffffffff82240050,uVar2);
+    }
+    uVar1 = DAT_84ae7940[0x16];
+    uVar3 = va(0xffffffff820048dc,param_2);
+    R_AddScaledDebugString
+              ((ulonglong)DAT_84b4ba34 + 0x1bd8,(ulonglong)DAT_84aed300 + 0x100,
+               (ulonglong)uVar1 + uVar2 * 0x58,0xffffffff82207e60,uVar3);
+  }
+  return;
 }
 
 
@@ -108,18 +138,15 @@ void R_ShowCountsStaticModel(undefined8 param_1,undefined8 param_2)
   if ((((*(char *)(DAT_84a7d6c0 + 0x10) != '\0') || (*(char *)(DAT_84a7d6b8 + 0x10) != '\0')) ||
       (*(char *)(DAT_84a7d6bc + 0x10) != '\0')) || (2 < *(int *)(DAT_82fc4794 + 0x10))) {
     if ((int)uVar4 < 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff8223fff0,0x1fe,0,0xffffffff82000c0c,0xffffffff822400ac);
     }
     if (*DAT_84ae7940 < uVar4) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff8223fff0,0x1ff,0,0xffffffff82240050,uVar4);
     }
     iVar6 = DAT_84ae7940[0x16] + uVar4 * 0x58;
     lVar1 = XModelGetSurfaces(*(undefined4 *)(iVar6 + 0x1c),local_60,param_2);
     iVar5 = (int)lVar1;
     if (iVar5 == 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff8223fff0,0x205,0,0xffffffff82000c0c,0xffffffff820a3870);
     }
     lVar8 = 0;
@@ -180,11 +207,59 @@ void R_StaticModelWriteInfoHeader(undefined8 param_1)
 
 // 082A54DF0  R_StaticModelWriteInfo  (gfx_d3d/r_add_staticmodel.cpp:571)
 
-void R_StaticModelWriteInfo(void)
+void R_StaticModelWriteInfo(undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  char cVar1;
+  int *piVar2;
+  undefined8 uVar3;
+  ulonglong uVar4;
+  char *pcVar5;
+  double dVar6;
+  double extraout_f1;
+  double dVar7;
+  double dVar8;
+  double dVar9;
+  char local_1050 [4176];
+  
+  uVar3 = FUN_82c7e520();
+  dVar9 = extraout_f1;
+  if ((DAT_84a72688 & 1) == 0) {
+    DAT_84a72688 = DAT_84a72688 | 1;
+    dVar7 = tan(0.6981317400932312);
+    DAT_84a72684 = 960.0 / (float)dVar7;
+  }
+  piVar2 = *(int **)(param_2 + 0x1c);
+  if (piVar2 == (int *)0x0) {
+    MyAssertHandler(0xffffffff8223fff0,0x246,0,0xffffffff82000c0c,0xffffffff8209a2cc);
+  }
+  if (*piVar2 == 0) {
+    MyAssertHandler(0xffffffff8223fff0,0x247,0,0xffffffff82000c0c,0xffffffff8220f1e4);
+  }
+  if (*(char *)((int)piVar2 + 0xe5) < '\x01') {
+    MyAssertHandler(0xffffffff8223fff0,0x248,0,0xffffffff82000c0c,0xffffffff8220f1d0);
+  }
+  dVar7 = 0.0;
+  dVar8 = (double)(float)piVar2[*(char *)((int)piVar2 + 0xe5) * 10 + 7];
+  if (dVar8 <= 0.0) {
+    MyAssertHandler(0xffffffff8223fff0,0x24c,0,0xffffffff82000c0c,0xffffffff8220f1c0);
+  }
+  dVar6 = (double)(float)piVar2[0x3e];
+  uVar4 = (ulonglong)DAT_84a70180;
+  DAT_84a70180 = (uint)(uVar4 + 1);
+  if (dVar7 < dVar9) {
+    Com_sprintf(dVar6,dVar8,(double)(float)((double)(float)(dVar6 / dVar8) * (double)DAT_84a72684),
+                (double)(float)(dVar6 * (double)DAT_84a72684),dVar9,local_1050,0x1000,
+                0xffffffff8224052c,uVar4 + 1,*piVar2,dVar6,*(undefined1 *)((int)piVar2 + 0xe5),dVar8
+               );
+  }
+  pcVar5 = local_1050;
+  do {
+    cVar1 = *pcVar5;
+    pcVar5 = pcVar5 + 1;
+  } while (cVar1 != '\0');
+  FS_Write(local_1050,pcVar5 + (-1 - (int)local_1050),uVar3);
+  return;
 }
 
 
@@ -277,7 +352,6 @@ ulonglong R_EmitSModelSurfVisData
     piVar2 = (int *)(*(int *)(param_5 + 4) + uVar1);
     XModelGetSurfaces(uVar4,local_50,param_2);
     if (local_50[0] == 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff8223fff0,0x31b,0,0xffffffff82000c0c,0xffffffff82240570);
     }
     *(short *)(piVar2 + 1) = (short)param_4;
@@ -347,15 +421,12 @@ void R_SortSModelSurfDelaySort(undefined8 param_1,ulonglong param_2,ulonglong pa
       } while ((uVar7 & 0xffffffff) != (uVar9 & 0xffffffff));
 LAB_82a53f8c:
       if ((param_2 & 0xffffffff) == (uVar7 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff8223fff0,0x370,0,0xffffffff82000c0c,0xffffffff822400f4);
       }
       if ((uVar7 & 0xffffffff) == (param_3 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff8223fff0,0x371,0,0xffffffff82000c0c,0xffffffff82240108);
       }
       if (9 < (uVar15 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff8223fff0,0x372,0,0xffffffff8224011c,uVar15,10);
       }
       uVar15 = uVar15 + 1;
@@ -413,8 +484,24 @@ LAB_82a53f8c:
 void R_FinishEmittingPreviousSModelSurf(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined4 *puVar1;
+  ulonglong uVar2;
+  ushort local_30;
+  
+  puVar1 = (undefined4 *)FUN_82c7e528();
+  if (1 < (uint)puVar1[2]) {
+    puVar1[10] = 0;
+    if (puVar1[1] == 0) {
+      MyAssertHandler(0xffffffff8223fff0,0x398,0,0xffffffff82000c0c,0xffffffff822401a8);
+    }
+    uVar2 = (ulonglong)(uint)puVar1[2] + 0xff;
+    local_30 = (ushort)((uint)*puVar1 >> 0x10);
+    if ((uVar2 & 0xf) != ((ulonglong)(uint)puVar1[2] - 1 & 0xffffffff)) {
+      MyAssertHandler(0xffffffff8223fff0,0x39b,0,0xffffffff82000c0c,0xffffffff82240160);
+    }
+    *(ushort *)puVar1[1] = (ushort)((uVar2 & 0xf) << 0xc) | local_30 & 0xfff;
+  }
+  return;
 }
 
 
@@ -449,13 +536,11 @@ LAB_82a54310:
     if ((uVar1 != 0) && (1 < uVar1)) {
       puVar3[10] = 0;
       if (puVar3[1] == 0) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff8223fff0,0x398,0,0xffffffff82000c0c,0xffffffff822401a8);
       }
       uVar4 = (ulonglong)puVar3[2] + 0xff;
       local_50 = (ushort)(*puVar3 >> 0x10);
       if ((uVar4 & 0xf) != ((ulonglong)puVar3[2] - 1 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff8223fff0,0x39b,0,0xffffffff82000c0c,0xffffffff82240160);
       }
       *(ushort *)puVar3[1] = (ushort)((uVar4 & 0xf) << 0xc) | local_50 & 0xfff;
@@ -465,13 +550,11 @@ LAB_82a54310:
     if (1 < puVar3[2]) {
       puVar3[10] = 0;
       if (puVar3[1] == 0) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff8223fff0,0x398,0,0xffffffff82000c0c,0xffffffff822401a8);
       }
       uVar4 = (ulonglong)puVar3[2] + 0xff;
       local_50 = (ushort)(*puVar3 >> 0x10);
       if ((uVar4 & 0xf) != ((ulonglong)puVar3[2] - 1 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff8223fff0,0x39b,0,0xffffffff82000c0c,0xffffffff82240160);
       }
       *(ushort *)puVar3[1] = (ushort)((uVar4 & 0xf) << 0xc) | local_50 & 0xfff;
@@ -485,7 +568,6 @@ LAB_82a54310:
       puVar3[2] = 0;
       puVar3[1] = uVar1;
       if ((param_2 & 0xf0000000) != 0) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff8223fff0,0x3da,0,0xffffffff822401c4,0xffffffff822401ec,param_2);
       }
       puVar2 = (undefined2 *)puVar3[1];
@@ -503,13 +585,209 @@ LAB_82a54310:
 }
 
 
+// 082A54330  R_EmitDelayedSModelSurfsUpToMaterial  (gfx_d3d/r_add_staticmodel.cpp:1022)
+
+void R_EmitDelayedSModelSurfsUpToMaterial(undefined8 param_1,undefined4 param_2,ulonglong param_3)
+
+{
+  int iVar1;
+  uint uVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  undefined8 uVar6;
+  uint *puVar7;
+  uint uVar8;
+  undefined4 *puVar9;
+  uint uVar10;
+  ushort uStack0000001c;
+  
+  iVar5 = FUN_82c7e51c();
+  uStack0000001c = (ushort)((uint)param_2 >> 0x10);
+  _uStack0000001c = CONCAT22((ushort)(param_3 & 0xfff) | uStack0000001c & 0xf000,(short)param_2);
+  if ((param_3 & 0xfff) != (param_3 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff8223fff0,0x407,0,0xffffffff82000c0c,0xffffffff8224027c);
+  }
+  if (*(uint *)(iVar5 + 0x18) <= _uStack0000001c) {
+    iVar1 = *(int *)(iVar5 + 0x1c);
+    if (iVar1 == 0) {
+      MyAssertHandler(0xffffffff8223fff0,0x413,0,0xffffffff82000c0c,0xffffffff8224026c);
+    }
+    uVar8 = *(uint *)(iVar5 + 0x20);
+    uVar10 = 0;
+    *(undefined4 *)(iVar5 + 0x18) = 0xffffffff;
+    if (*(uint *)(iVar5 + 0x24) < uVar8) {
+      MyAssertHandler(0xffffffff8223fff0,0x418,0,0xffffffff82000c0c,0xffffffff82240248);
+    }
+    do {
+      puVar7 = (uint *)(uVar10 * 8 + iVar1);
+      uVar2 = *puVar7;
+      while (_uStack0000001c < uVar2) {
+        if (*puVar7 < *(uint *)(iVar5 + 0x18)) {
+          *(uint *)(iVar5 + 0x18) = *puVar7;
+        }
+        uVar10 = uVar10 + 1;
+        puVar7 = puVar7 + 2;
+        if (uVar10 == uVar8) goto LAB_82a5449c;
+        uVar2 = *puVar7;
+      }
+      puVar7 = (uint *)(uVar8 * 8 + iVar1);
+      do {
+        uVar8 = uVar8 - 1;
+        puVar7 = puVar7 + -2;
+        if (uVar10 == uVar8) goto LAB_82a5449c;
+      } while (*puVar7 <= _uStack0000001c);
+      iVar3 = uVar8 * 8;
+      if (*(uint *)(iVar3 + iVar1) < *(uint *)(iVar5 + 0x18)) {
+        *(uint *)(iVar5 + 0x18) = *(uint *)(iVar3 + iVar1);
+      }
+      iVar4 = uVar10 * 8;
+      uVar10 = uVar10 + 1;
+      uVar6 = *(undefined8 *)(iVar4 + iVar1);
+      *(undefined8 *)(iVar4 + iVar1) = *(undefined8 *)(iVar3 + iVar1);
+      *(undefined8 *)(iVar3 + iVar1) = uVar6;
+    } while (uVar10 != uVar8);
+LAB_82a5449c:
+    if (*(uint *)(iVar5 + 0x20) <= uVar10) {
+      MyAssertHandler(0xffffffff8223fff0,0x434,0,0xffffffff82000c0c,0xffffffff82240224);
+    }
+    R_SortSModelSurfDelaySort(iVar1,uVar10,*(undefined4 *)(iVar5 + 0x20));
+    puVar9 = (undefined4 *)(uVar10 * 8 + iVar1);
+    uVar8 = *(uint *)(iVar5 + 0x20);
+    *(uint *)(iVar5 + 0x20) = uVar10;
+    do {
+      R_EmitSingleSModelSurf(iVar5,*puVar9,*(undefined2 *)(puVar9 + 1));
+      uVar10 = uVar10 + 1;
+      puVar9 = puVar9 + 2;
+    } while (uVar10 != uVar8);
+  }
+  return;
+}
+
+
+// 082A54510  R_AddDelayedSModelSurf  (gfx_d3d/r_add_staticmodel.cpp:1092)
+
+void R_AddDelayedSModelSurf(undefined8 param_1,ulonglong param_2,undefined2 param_3)
+
+{
+  int iVar1;
+  uint uVar2;
+  int iVar3;
+  undefined8 *puVar4;
+  
+  iVar3 = FUN_82c7e52c();
+  if ((param_2 & 0xf0000000) != 0) {
+    MyAssertHandler(0xffffffff8223fff0,0x447,0,0xffffffff82000c0c,0xffffffff822402b4);
+  }
+  iVar1 = *(int *)(iVar3 + 0x20);
+  if (iVar1 == *(int *)(iVar3 + 0x24)) {
+    R_WarnOncePerFrame(0x12);
+  }
+  else {
+    uVar2 = *(uint *)(iVar3 + 0x18);
+    puVar4 = (undefined8 *)(iVar1 * 8 + *(int *)(iVar3 + 0x1c));
+    *(int *)(iVar3 + 0x20) = iVar1 + 1;
+    *puVar4 = 0;
+    *(int *)puVar4 = (int)param_2;
+    *(undefined2 *)((int)puVar4 + 4) = param_3;
+    if ((param_2 & 0xffffffff) < (ulonglong)uVar2) {
+      *(int *)(iVar3 + 0x18) = (int)param_2;
+    }
+  }
+  return;
+}
+
+
 // 082A545C0  R_EmitDelayedSModelSurfsRemaining  (gfx_d3d/r_add_staticmodel.cpp:1119)
 
 void R_EmitDelayedSModelSurfsRemaining(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  undefined4 *puVar2;
+  int iVar3;
+  ulonglong uVar4;
+  
+  iVar1 = FUN_82c7e52c();
+  uVar4 = (ulonglong)*(uint *)(iVar1 + 0x20);
+  if ((uVar4 != 0) && (R_SortSModelSurfDelaySort(*(undefined4 *)(iVar1 + 0x1c),0,uVar4), uVar4 != 0)
+     ) {
+    iVar3 = 0;
+    do {
+      puVar2 = (undefined4 *)(*(int *)(iVar1 + 0x1c) + iVar3);
+      R_EmitSingleSModelSurf(iVar1,*puVar2,*(undefined2 *)(puVar2 + 1));
+      uVar4 = uVar4 - 1;
+      iVar3 = iVar3 + 8;
+    } while (uVar4 != 0);
+  }
+  return;
+}
+
+
+// 082A551A0  R_StaticModelDebugAids  (gfx_d3d/r_add_staticmodel.cpp:1153)
+
+void R_StaticModelDebugAids(undefined8 param_1,undefined8 param_2)
+
+{
+  int iVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  uint uVar6;
+  undefined8 uVar5;
+  int iVar7;
+  undefined8 extraout_f1;
+  undefined8 uVar8;
+  
+  uVar6 = FUN_82c7e51c();
+  iVar1 = DAT_84a7d6b4;
+  uVar8 = extraout_f1;
+  if (DAT_84a7d6b4 == 0) {
+    MyAssertHandler(0xffffffff8223fa88,0x19f,0,0xffffffff82000c0c,0xffffffff82000ce4);
+  }
+  if (*(int *)(iVar1 + 0x10) == 2) {
+    if (*(uint *)(DAT_84aefcf4 + 0x3f4) <= uVar6) {
+      MyAssertHandler(0xffffffff8223fff0,0x488,0,0xffffffff82240578,uVar6);
+    }
+    iVar1 = *(int *)(DAT_84aefcf4 + 0x44c) + uVar6 * 0x58;
+    fVar3 = *(float *)(iVar1 + 8) - DAT_84aed298;
+    fVar2 = *(float *)(*(int *)(DAT_84aefcf4 + 0x44c) + uVar6 * 0x58) - DAT_84aed290;
+    iVar7 = *(int *)(DAT_84aefcf4 + 0x440) + uVar6 * 0x24;
+    fVar4 = *(float *)(iVar1 + 4) - DAT_84aed294;
+    if (1048576.0 <= fVar4 * fVar4 + fVar2 * fVar2 + fVar3 * fVar3) {
+      fVar3 = *(float *)(iVar7 + 0x20) - DAT_84aed298;
+      fVar2 = *(float *)(iVar7 + 0x18) - DAT_84aed290;
+      fVar4 = *(float *)(iVar7 + 0x1c) - DAT_84aed294;
+      if (1048576.0 <= fVar4 * fVar4 + fVar2 * fVar2 + fVar3 * fVar3) goto LAB_82a55340;
+    }
+    R_AddDebugLine((ulonglong)DAT_84b4ba34 + 0x1bd8,
+                   (ulonglong)*(byte *)(iVar1 + 0x55) * 0x14 +
+                   (ulonglong)*(uint *)(DAT_84ae7930 + 8),iVar7 + 0x18,0xffffffff82207e50);
+    uVar5 = va(0xffffffff82004e64,*(undefined1 *)(iVar1 + 0x55));
+    R_AddScaledDebugString
+              ((ulonglong)DAT_84b4ba34 + 0x1bd8,(ulonglong)DAT_84aed300 + 0x100,iVar7 + 0x18,
+               0xffffffff82207e50,uVar5);
+  }
+LAB_82a55340:
+  if (*(char *)(DAT_84a7d594 + 0x10) != '\0') {
+    R_AddDebugBox((ulonglong)DAT_84b4ba34 + 0x1bd8,*(int *)(DAT_84ae7940 + 0x4c) + uVar6 * 0x24,
+                  0xffffffff82207eb0);
+  }
+  if (*(char *)(DAT_84a7d5a0 + 0x10) != '\0') {
+    XModelGetName(*(undefined4 *)(*(int *)(DAT_84ae7940 + 0x58) + uVar6 * 0x58 + 0x1c));
+    R_AddDebugString(0x3fd3333340000000,(ulonglong)DAT_84b4ba34 + 0x1bd8,
+                     *(int *)(DAT_84ae7940 + 0x58) + uVar6 * 0x58,0xffffffff82207ea0);
+  }
+  if (DAT_82e460bc != '\0') {
+    CG_DrawMaterial_OnDrawSModel(uVar6,param_2);
+  }
+  R_ShowCountsStaticModel(uVar6,param_2);
+  R_ShowNameStaticModel(uVar6);
+  R_ShowLODsStaticModel(uVar6,param_2);
+  if (*(char *)(DAT_84a7d3b4 + 0x10) != '\0') {
+    R_DumpStaticModelLodInfo(uVar8,*(int *)(DAT_84ae7940 + 0x58) + uVar6 * 0x58);
+  }
+  return;
 }
 
 
@@ -520,6 +798,59 @@ void R_ClearStaticModelVisibility(int param_1,int param_2)
 {
   *(undefined1 *)(param_1 + param_2) = 0;
   return;
+}
+
+
+// 082A54638  R_InitSModelSurfBuffers  (gfx_d3d/r_add_staticmodel.cpp:1223)
+
+longlong R_InitSModelSurfBuffers(undefined8 param_1,longlong param_2,longlong param_3)
+
+{
+  uint uVar1;
+  uint uVar2;
+  uint uVar3;
+  int iVar4;
+  ulonglong uVar5;
+  uint *puVar6;
+  ulonglong uVar7;
+  undefined8 in_MSR;
+  char in_RESERVE;
+  byte in_cr0;
+  
+  iVar4 = FUN_82c7e51c();
+  uVar3 = DAT_84b4ba34;
+  uVar7 = (ulonglong)DAT_84b4ba34;
+  if (uVar7 == 0) {
+    MyAssertHandler(0xffffffff8223fff0,0x4d2,0,0xffffffff82000c0c,0xffffffff8200aed8);
+  }
+  do {
+    puVar6 = (uint *)(uVar7 + 0x17c0);
+    uVar1 = *puVar6;
+    if (in_RESERVE != '\0') {
+      uVar2 = storeWordConditionalIndexed(param_2 + (ulonglong)uVar1,0,uVar7 + 0x17c0);
+      *puVar6 = uVar2;
+      in_cr0 = 2;
+    }
+  } while (!(bool)(in_cr0 >> 1 & 1));
+  if (0xc000 < ((ulonglong)uVar1 + param_2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff8223fff0,0x4d5,0,0xffffffff82000c0c,0xffffffff82240348,in_MSR);
+  }
+  *(int *)(iVar4 + 0xc) = (int)param_2;
+  *(undefined4 *)(iVar4 + 8) = 0;
+  *(uint *)(iVar4 + 4) = uVar1 + uVar3 + 0x5e600;
+  do {
+    puVar6 = (uint *)(uVar7 + 0x17bc);
+    uVar5 = (ulonglong)*puVar6;
+    if (in_RESERVE != '\0') {
+      uVar3 = storeWordConditionalIndexed(param_3 + uVar5,0,uVar7 + 0x17bc);
+      *puVar6 = uVar3;
+      in_cr0 = 2;
+    }
+  } while (!(bool)(in_cr0 >> 1 & 1));
+  if (0x8c00 < (uVar5 + param_3 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff8223fff0,0x4de,0,0xffffffff82000c0c,0xffffffff822402e8);
+  }
+  return uVar5 + uVar7 + 0x55a00;
 }
 
 
@@ -554,6 +885,57 @@ void R_InitSModelSurfBuildList
 }
 
 
+// 082A547E0  R_InitSModelSurfBuildLists_Camera  (gfx_d3d/r_add_staticmodel.cpp:1314)
+
+void R_InitSModelSurfBuildLists_Camera(undefined8 param_1,longlong param_2)
+
+{
+  ushort uVar1;
+  ushort uVar2;
+  undefined4 *puVar3;
+  int iVar4;
+  longlong lVar5;
+  ushort *puVar6;
+  longlong lVar7;
+  
+  puVar3 = (undefined4 *)FUN_82c7e528();
+  *puVar3 = 0;
+  lVar5 = 0;
+  lVar7 = 6;
+  puVar6 = (ushort *)&UNK_8223ffd4;
+  do {
+    puVar6 = puVar6 + 2;
+    lVar5 = (ulonglong)*puVar6 + lVar5;
+    lVar7 = lVar7 + -1;
+  } while (lVar7 != 0);
+  iVar4 = R_InitSModelSurfBuffers(puVar3,0x4000,lVar5);
+  puVar6 = (ushort *)&UNK_8223ffd4;
+  puVar3 = puVar3 + 3;
+  lVar5 = 6;
+  do {
+    uVar1 = puVar6[3];
+    puVar6 = puVar6 + 2;
+    uVar2 = *puVar6;
+    puVar3[4] = iVar4;
+    puVar3[5] = iVar4;
+    iVar4 = (uint)uVar2 + iVar4;
+    puVar3[8] = (int)param_2;
+    puVar3[1] = 0xffffffff;
+    puVar3[2] = 0;
+    param_2 = (ulonglong)uVar1 * 8 + param_2;
+    puVar3[6] = iVar4;
+    puVar3[3] = 0;
+    puVar3[7] = 0xffffffff;
+    puVar3[9] = 0;
+    puVar3[10] = (uint)uVar1;
+    puVar3 = puVar3 + 0xb;
+    *puVar3 = 0;
+    lVar5 = lVar5 + -1;
+  } while (lVar5 != 0);
+  return;
+}
+
+
 // 082A54890  R_GetSModelShadowCasterMaterialIndex  (gfx_d3d/r_add_staticmodel.cpp:1337)
 
 void R_GetSModelShadowCasterMaterialIndex(void)
@@ -566,11 +948,30 @@ void R_GetSModelShadowCasterMaterialIndex(void)
 
 // 082A548A0  R_InitSModelSurfBuildLists_Shadow  (gfx_d3d/r_add_staticmodel.cpp:1351)
 
-void R_InitSModelSurfBuildLists_Shadow(void)
+void R_InitSModelSurfBuildLists_Shadow
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined4 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined4 *puVar1;
+  undefined4 uVar2;
+  int iVar3;
+  
+  puVar1 = (undefined4 *)FUN_82c7e528();
+  uVar2 = Material_GetSortedIndex(DAT_84aefccc);
+  *puVar1 = uVar2;
+  iVar3 = R_InitSModelSurfBuffers(puVar1,param_3,param_2);
+  puVar1[0xb] = param_4;
+  puVar1[7] = iVar3;
+  puVar1[5] = 0;
+  puVar1[4] = 0xffffffff;
+  puVar1[6] = 0;
+  puVar1[8] = iVar3;
+  puVar1[9] = iVar3 + (int)param_2;
+  puVar1[10] = 0xffffffff;
+  puVar1[0xc] = 0;
+  puVar1[0xd] = 0x80;
+  puVar1[0xe] = 0;
+  return;
 }
 
 
@@ -586,7 +987,6 @@ void R_InitSModelSurfBuildLists_SunShadow(undefined8 param_1,int param_2,undefin
   }
   else {
     if (param_2 != 1) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff8223fff0,0x556,0,0xffffffff82000c0c,0xffffffff82240390);
     }
     uVar1 = 0x800;
@@ -608,11 +1008,44 @@ void R_InitSModelSurfBuildLists_SpotShadow(undefined8 param_1,undefined8 param_2
 
 // 082A549C0  R_InitSModelSurfBuildLists_DynLight  (gfx_d3d/r_add_staticmodel.cpp:1390)
 
-void R_InitSModelSurfBuildLists_DynLight(void)
+void R_InitSModelSurfBuildLists_DynLight(undefined8 param_1,int param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined4 *puVar1;
+  undefined4 uVar2;
+  int iVar3;
+  int iVar4;
+  
+  puVar1 = (undefined4 *)FUN_82c7e52c();
+  uVar2 = Material_GetSortedIndex(DAT_84aefccc);
+  *puVar1 = uVar2;
+  iVar3 = R_InitSModelSurfBuffers(puVar1,0x800,(-(ulonglong)(param_3 != 0) & 0x800) + 0x800);
+  puVar1[0xb] = param_2;
+  puVar1[7] = iVar3;
+  iVar4 = iVar3 + 0x800;
+  puVar1[8] = iVar3;
+  puVar1[4] = 0xffffffff;
+  puVar1[5] = 0;
+  puVar1[6] = 0;
+  puVar1[9] = iVar4;
+  puVar1[10] = 0xffffffff;
+  puVar1[0xc] = 0;
+  puVar1[0xd] = 0x80;
+  puVar1[0xe] = 0;
+  if ((param_3 & 0xffffffff) != 0) {
+    puVar1[0x12] = iVar4;
+    puVar1[0x13] = iVar4;
+    puVar1[0xf] = 0xffffffff;
+    puVar1[0x10] = 0;
+    puVar1[0x11] = 0;
+    puVar1[0x14] = iVar3 + 0x1000;
+    puVar1[0x15] = 0xffffffff;
+    puVar1[0x16] = param_2 + 0x400;
+    puVar1[0x17] = 0;
+    puVar1[0x18] = 0x80;
+    puVar1[0x19] = 0;
+  }
+  return;
 }
 
 
@@ -621,8 +1054,34 @@ void R_InitSModelSurfBuildLists_DynLight(void)
 void R_EmitDelayedSModelSurfsRemaining_Camera(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int *piVar1;
+  longlong lVar2;
+  int *piVar3;
+  int iVar4;
+  ulonglong uVar5;
+  
+  piVar1 = (int *)FUN_82c7e524();
+  lVar2 = 6;
+  do {
+    piVar3 = piVar1 + 0xb;
+    uVar5 = (ulonglong)(uint)piVar1[0xc];
+    if (uVar5 != 0) {
+      R_SortSModelSurfDelaySort(*piVar3,0,uVar5);
+      if (uVar5 != 0) {
+        iVar4 = 0;
+        do {
+          R_EmitSingleSModelSurf
+                    (piVar1 + 4,*(undefined4 *)(*piVar3 + iVar4),
+                     *(undefined2 *)((undefined4 *)(*piVar3 + iVar4) + 1));
+          uVar5 = uVar5 - 1;
+          iVar4 = iVar4 + 8;
+        } while (uVar5 != 0);
+      }
+    }
+    lVar2 = lVar2 + -1;
+    piVar1 = piVar3;
+  } while (lVar2 != 0);
+  return;
 }
 
 
@@ -638,11 +1097,38 @@ void R_EmitDelayedSModelSurfsRemaining_Shadow(longlong param_1)
 
 // 082A55450  R_SetSModelSurfList  (gfx_d3d/r_add_staticmodel.cpp:1426)
 
-void R_SetSModelSurfList(void)
+void R_SetSModelSurfList(undefined8 param_1,int param_2,int param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  int iVar1;
+  int iVar2;
+  int *piVar3;
+  ulonglong uVar4;
+  ushort local_40;
+  
+  piVar3 = (int *)FUN_82c7e520();
+  iVar2 = param_3 * 0x2c + param_2;
+  if (*(uint *)(iVar2 + 0x24) < *(uint *)(iVar2 + 0x20)) {
+    MyAssertHandler(0xffffffff8223fff0,0x59f,0,0xffffffff82000c0c,0xffffffff822405c4);
+  }
+  if (1 < *(uint *)(iVar2 + 0x18)) {
+    *(undefined4 *)(iVar2 + 0x38) = 0;
+    if (*(int *)(iVar2 + 0x14) == 0) {
+      MyAssertHandler(0xffffffff8223fff0,0x398,0,0xffffffff82000c0c,0xffffffff822401a8);
+    }
+    uVar4 = (ulonglong)*(uint *)(iVar2 + 0x18) + 0xff;
+    local_40 = (ushort)((uint)*(undefined4 *)(iVar2 + 0x10) >> 0x10);
+    if ((uVar4 & 0xf) != ((ulonglong)*(uint *)(iVar2 + 0x18) - 1 & 0xffffffff)) {
+      MyAssertHandler(0xffffffff8223fff0,0x39b,0,0xffffffff82000c0c,0xffffffff82240160);
+    }
+    **(ushort **)(iVar2 + 0x14) = (ushort)((uVar4 & 0xf) << 0xc) | local_40 & 0xfff;
+  }
+  iVar1 = *(int *)(iVar2 + 0x1c);
+  iVar2 = *(int *)(iVar2 + 0x20);
+  piVar3[2] = *(int *)(param_2 + 4);
+  piVar3[1] = iVar1;
+  *piVar3 = iVar2 - iVar1;
+  return;
 }
 
 
@@ -652,7 +1138,6 @@ ulonglong R_GetSModelSurfListIndex(ulonglong param_1)
 
 {
   if (3 < (param_1 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8223fff0,0x5b0,0,0xffffffff822403bc,param_1,4);
   }
   return param_1;
@@ -679,11 +1164,19 @@ void R_GetSModelLodFromSurfListIndex(void)
 
 // 082A54B70  R_GetSModelSurfListIndexForShadowMap  (gfx_d3d/r_add_staticmodel.cpp:1490)
 
-void R_GetSModelSurfListIndexForShadowMap(void)
+longlong R_GetSModelSurfListIndexForShadowMap(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  ulonglong uVar1;
+  
+  uVar1 = FUN_82c7e52c();
+  if (1 < (param_2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff8223fff0,0x5d3,0,0xffffffff822403f0,param_2,2);
+  }
+  if (3 < (uVar1 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff8223fff0,0x5d4,0,0xffffffff822403bc,uVar1,4);
+  }
+  return (uVar1 & 0x7fffffff) * 2 + param_2;
 }
 
 
@@ -716,41 +1209,433 @@ ulonglong R_GetSModelLodFromSurfListIndexForShadowMap(ulonglong param_1)
 
 // 082A55560  R_EmitSModelSurfs_Camera  (gfx_d3d/r_add_staticmodel.cpp:1533)
 
-void R_EmitSModelSurfs_Camera(void)
+void R_EmitSModelSurfs_Camera(undefined8 param_1,longlong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr();
+  undefined4 uVar1;
+  ulonglong uVar2;
+  int iVar3;
+  undefined4 uVar4;
+  int iVar6;
+  int iVar7;
+  ulonglong uVar5;
+  uint uVar8;
+  undefined4 *puVar9;
+  int iVar10;
+  undefined4 *puVar11;
+  uint uVar12;
+  uint uVar13;
+  uint uVar14;
+  uint uVar15;
+  ulonglong uVar16;
+  int iVar17;
+  ushort local_e0 [2];
+  undefined4 local_dc;
+  undefined4 local_d8;
+  char *local_d4;
+  char *local_d0;
+  char *local_cc;
+  char *local_c8;
+  char *local_c4;
+  uint local_c0;
+  char *local_bc;
+  char *local_b8;
+  char *local_b4;
+  char *local_b0;
+  char *local_ac;
+  undefined4 *local_a8;
+  
+  iVar6 = __savegprlr();
+  iVar3 = (int)param_2;
+  uVar1 = *(undefined4 *)(iVar3 + 0x820);
+  local_e0[0] = 0;
+  iVar7 = XModelGetSkins(uVar1,0);
+  Material_FromHandle(*(undefined4 *)(*(int *)(iVar3 + 0x824) * 4 + iVar7));
+  uVar5 = Material_GetSortedIndex();
+  local_d8 = (uint)*(byte *)(iVar3 + 0x828) << 8;
+  Com_BitSetAssert(0xffffffff84cd3e80,*(byte *)(iVar3 + 0x828),0x80);
+  local_b4 = "(material->techniqueSet)";
+  local_b0 = "%s\n\t(material->info.name) = %s";
+  local_d8 = CONCAT31(local_d8._0_3_,*(undefined1 *)(iVar3 + 0x829));
+  uVar4 = local_d8;
+  local_d4 = "count doesn\'t index 33\n\t%i not in [0, %i)";
+  local_d0 = 
+  "e:\\jenkins\\workspace\\iw6_validate_code\\iw6\\code_source\\src\\universal\\com_math.h";
+  local_c4 = 
+  "visDataRef.fields.surfIndex == 0 && (visDataRef.fields.visDataIndexPacked << R_SMODELSURF_BITS_VISDATA_ALIGN) == visDataIndex"
+  ;
+  puVar11 = &DAT_82dffc80;
+  local_ac = "techSet";
+  local_a8 = &DAT_82dffc80;
+  local_b8 = "visDataRef.fields.surfIndex == surfIndex";
+  local_bc = "newSurfHeader.fields.materialSortedIndex == mtlSortIndex";
+  local_c8 = "usedCount == smodelCount";
+  local_cc = "surfCount";
+  while( true ) {
+    uVar13 = 0;
+    uVar16 = LZCOUNT((uint)param_3);
+    if (0x20 < uVar16) {
+      MyAssertHandler(local_d0,0x5e9,0,local_d4,uVar16,0x21);
+    }
+    uVar2 = uVar16 >> 1;
+    local_c0 = (uint)uVar16 & 1;
+    uVar12 = (uint)param_3 & ~*(uint *)((int)(uVar16 << 2) + (int)puVar11);
+    uVar8 = XModelGetSurfCount(uVar1,uVar2);
+    puVar9 = (undefined4 *)XModelGetSkins(uVar1,uVar2);
+    if (uVar8 == 0) {
+      MyAssertHandler(0xffffffff8223fff0,0x654,0,0xffffffff82000c0c,local_cc);
+    }
+    iVar10 = ((uint)uVar16 + 0x200) * 4;
+    iVar7 = *(int *)(iVar10 + iVar3);
+    *(undefined4 *)(iVar10 + iVar3) = 0;
+    iVar10 = R_EmitSModelSurfVisData(uVar1,uVar2,uVar16 * 0x100 + param_2,iVar7,iVar6,local_e0);
+    if (iVar10 != 0) {
+      if (iVar10 != iVar7) {
+        MyAssertHandler(0xffffffff8223fff0,0x671,0,0xffffffff82000c0c);
+      }
+      uVar14 = (local_e0[0] & 0x3fff) << 2;
+      if (((local_e0[0] & 3) != 0) || ((local_e0[0] & 0x3ffc) != local_e0[0])) {
+        MyAssertHandler(0xffffffff8223fff0,0x674,1,0xffffffff82000c0c);
+      }
+      do {
+        puVar11 = (undefined4 *)Material_FromHandle(*puVar9);
+        uVar15 = (uint)*(byte *)(puVar11 + 0x12);
+        if (uVar15 < 6) {
+          if ((local_c0 == 0) && (uVar15 == 0)) {
+            uVar15 = 4;
+          }
+          uVar16 = Material_GetSortedIndex(puVar11);
+          local_dc = CONCAT22((ushort)(uVar16 & 0xfff) | local_d8._0_2_ & 0xf000,(short)uVar4);
+          if ((uVar16 & 0xfff) != (uVar16 & 0xffffffff)) {
+            MyAssertHandler(0xffffffff8223fff0,0x685,0,0xffffffff82000c0c);
+          }
+          if ((uVar14 & 0xf) != uVar13) {
+            MyAssertHandler(0xffffffff8223fff0,0x686,1,0xffffffff82000c0c);
+          }
+          if ((*(ushort *)(iVar3 + 0x82a) & 0x8000) != 0) {
+            iVar10 = puVar11[0x13];
+            if (iVar10 == 0) {
+              MyAssertHandler(0xffffffff820118d0,0x45,0,local_b0,local_b4,*puVar11);
+              MyAssertHandler(0xffffffff820118d0,0x51,0,0xffffffff82000c0c);
+            }
+            if (*(int *)(DAT_84a7d358 + 0x10) != 1 && *(int *)(iVar10 + 0x8c) != 0) {
+              if ((local_dc._2_1_ == -1) && ((char)local_dc == -1)) {
+                R_WarnOncePerFrame(0x50);
+              }
+              local_dc = CONCAT22(local_dc._0_2_,0xff00);
+              local_dc = CONCAT31(local_dc._0_3_,0xff);
+            }
+          }
+          iVar10 = uVar15 * 0x2c + iVar6;
+          iVar17 = iVar10 + 0x10;
+          *(int *)(iVar10 + 0x38) = *(int *)(iVar10 + 0x38) + iVar7;
+          if ((uVar16 & 0xffffffff) == (uVar5 & 0xffffffff)) {
+            R_EmitDelayedSModelSurfsUpToMaterial(iVar17,uVar4,uVar5);
+            R_EmitSingleSModelSurf(iVar17,local_dc,uVar14);
+          }
+          else {
+            R_AddDelayedSModelSurf(iVar17,local_dc,uVar14);
+          }
+        }
+        uVar13 = uVar13 + 1;
+        puVar9 = puVar9 + 1;
+        uVar14 = uVar14 + 1 & 0xffff;
+        puVar11 = local_a8;
+      } while (uVar13 != uVar8);
+    }
+    if (uVar12 == 0) break;
+    param_3 = (ulonglong)uVar12;
+  }
+  __restgprlr();
+  return;
+}
+
+
+// 082A55978  R_EmitSModelSurfs_Shadow  (gfx_d3d/r_add_staticmodel.cpp:1747)
+
+void R_EmitSModelSurfs_Shadow
+               (undefined8 param_1,undefined8 param_2,longlong param_3,ulonglong param_4)
+
+{
+  byte bVar1;
+  int iVar2;
+  uint *puVar3;
+  uint uVar4;
+  undefined4 *puVar5;
+  int iVar6;
+  uint uVar7;
+  uint uVar8;
+  uint uVar9;
+  ulonglong uVar10;
+  uint uVar11;
+  ushort local_c0 [2];
+  undefined4 local_bc;
+  char *local_b8;
+  char *local_b4;
+  char *local_b0;
+  char *local_ac;
+  char *local_a8;
+  uint local_a4;
+  
+  puVar3 = (uint *)__savegprlr();
+  local_a4 = *puVar3 & 0xfff;
+  local_c0[0] = 0;
+  local_bc._0_2_ = (undefined2)local_a4;
+  local_bc._2_2_ = 0;
+  if (local_a4 != *puVar3) {
+    MyAssertHandler(0xffffffff8223fff0,0x6f7,0,0xffffffff82000c0c,0xffffffff82240708);
+  }
+  local_bc = 0xff;
+  local_b4 = 
+  "e:\\jenkins\\workspace\\iw6_validate_code\\iw6\\code_source\\src\\universal\\com_math.h";
+  local_b8 = "count doesn\'t index 33\n\t%i not in [0, %i)";
+  local_a8 = 
+  "visDataRef.fields.surfIndex == 0 && (visDataRef.fields.visDataIndexPacked << R_SMODELSURF_BITS_VISDATA_ALIGN) == visDataIndex"
+  ;
+  local_ac = "usedCount == smodelCount";
+  local_b0 = "surfCount";
+  while( true ) {
+    uVar10 = LZCOUNT((uint)param_4);
+    if (0x20 < uVar10) {
+      MyAssertHandler(local_b4,0x5e9,0,local_b8,uVar10,0x21);
+    }
+    uVar8 = (uint)param_4 & ~*(uint *)((int)&DAT_82dffc80 + (int)(uVar10 << 2));
+    uVar4 = XModelGetSurfCount(param_2,uVar10);
+    puVar5 = (undefined4 *)XModelGetSkins(param_2,uVar10);
+    if (uVar4 == 0) {
+      MyAssertHandler(0xffffffff8223fff0,0x703,0,0xffffffff82000c0c,local_b0);
+    }
+    iVar6 = ((int)uVar10 + 0x200) * 4;
+    iVar2 = *(int *)(iVar6 + (int)param_3);
+    *(undefined4 *)(iVar6 + (int)param_3) = 0;
+    iVar6 = R_EmitSModelSurfVisData(param_2,uVar10,uVar10 * 0x100 + param_3,iVar2,puVar3,local_c0);
+    if (iVar6 != 0) {
+      if (iVar6 != iVar2) {
+        MyAssertHandler(0xffffffff8223fff0,0x71c,0,0xffffffff82000c0c,local_ac);
+      }
+      uVar11 = (local_c0[0] & 0x3fff) << 2;
+      if (((local_c0[0] & 3) != 0) || ((local_c0[0] & 0x3ffc) != local_c0[0])) {
+        MyAssertHandler(0xffffffff8223fff0,0x71f,1,0xffffffff82000c0c,local_a8);
+      }
+      uVar9 = 0;
+      do {
+        iVar6 = Material_FromHandle(*puVar5);
+        uVar7 = Material_GetSortedIndex();
+        bVar1 = *(byte *)(iVar6 + 4);
+        if ((bVar1 & 0xc0) != 0) {
+          puVar3[0xe] = puVar3[0xe] + iVar2;
+          if ((uVar11 & 0xf) != uVar9) {
+            MyAssertHandler(0xffffffff8223fff0,0x75a,1,0xffffffff82000c0c,0xffffffff8224065c);
+          }
+          if ((bVar1 & 0x40) == 0) {
+            local_bc = CONCAT22((ushort)(uVar7 & 0xfff) | (ushort)local_a4 & 0xf000,0xff);
+            if ((uVar7 & 0xfff) != uVar7) {
+              MyAssertHandler(0xffffffff8223fff0,0x763,0,0xffffffff82000c0c,0xffffffff82240620);
+            }
+            R_AddDelayedSModelSurf(puVar3 + 4,local_bc,uVar11);
+          }
+          else {
+            R_EmitSingleSModelSurf(puVar3 + 4,0xff,uVar11);
+          }
+        }
+        uVar9 = uVar9 + 1;
+        puVar5 = puVar5 + 1;
+        uVar11 = uVar11 + 1 & 0xffff;
+      } while (uVar9 != uVar4);
+    }
+    if (uVar8 == 0) break;
+    param_4 = (ulonglong)uVar8;
+  }
+  __restgprlr();
+  return;
 }
 
 
 // 082A55C50  R_EmitSModelSurfs_DynLight  (gfx_d3d/r_add_staticmodel.cpp:1905)
 
-void R_EmitSModelSurfs_DynLight(void)
+void R_EmitSModelSurfs_DynLight(undefined8 param_1,longlong param_2,ulonglong param_3,int param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr();
+  byte bVar1;
+  undefined4 uVar2;
+  int iVar3;
+  ushort uVar4;
+  undefined2 uVar5;
+  undefined4 uVar6;
+  undefined4 uVar7;
+  uint *puVar9;
+  int iVar10;
+  undefined8 uVar8;
+  uint uVar11;
+  undefined4 *puVar12;
+  int iVar13;
+  uint uVar14;
+  uint uVar15;
+  uint uVar16;
+  undefined4 *puVar17;
+  uint uVar18;
+  ulonglong uVar19;
+  ushort local_d0 [2];
+  undefined4 local_cc;
+  char *local_c8;
+  char *local_c4;
+  char *local_c0;
+  char *local_bc;
+  char *local_b8;
+  uint local_b4;
+  char *local_b0;
+  char *local_ac;
+  uint local_a8;
+  undefined4 *local_a4;
+  
+  puVar9 = (uint *)__savegprlr();
+  iVar3 = (int)param_2;
+  uVar2 = *(undefined4 *)(iVar3 + 0x820);
+  local_d0[0] = 0;
+  iVar10 = XModelGetSkins(uVar2,0);
+  Material_FromHandle(*(undefined4 *)(*(int *)(iVar3 + 0x824) * 4 + iVar10));
+  uVar8 = Material_GetSortedIndex();
+  uVar11 = *puVar9;
+  local_b4 = uVar11 & 0xfff;
+  local_a8 = (uint)uVar8;
+  local_cc = (uVar11 & 0xfff) << 0x10;
+  if (local_b4 != uVar11) {
+    MyAssertHandler(0xffffffff8223fff0,0x79b,0,0xffffffff82000c0c,0xffffffff82240708);
+  }
+  uVar5 = *(undefined2 *)(iVar3 + 0x828);
+  local_cc = CONCAT22(local_cc._0_2_,uVar5);
+  uVar6 = local_cc;
+  R_EmitDelayedSModelSurfsUpToMaterial(puVar9 + 4,local_cc,uVar8);
+  puVar17 = &DAT_82dffc80;
+  local_a4 = &DAT_82dffc80;
+  local_c4 = 
+  "e:\\jenkins\\workspace\\iw6_validate_code\\iw6\\code_source\\src\\universal\\com_math.h";
+  local_c8 = "count doesn\'t index 33\n\t%i not in [0, %i)";
+  local_ac = "visDataRef.fields.surfIndex == surfIndex";
+  local_b0 = "newSurfHeader.fields.materialSortedIndex == mtlSortIndex";
+  local_b8 = 
+  "visDataRef.fields.surfIndex == 0 && (visDataRef.fields.visDataIndexPacked << R_SMODELSURF_BITS_VISDATA_ALIGN) == visDataIndex"
+  ;
+  local_bc = "usedCount == smodelCount";
+  local_c0 = "surfCount";
+  while( true ) {
+    uVar19 = LZCOUNT((uint)param_3);
+    if (0x20 < uVar19) {
+      MyAssertHandler(local_c4,0x5e9,0,local_c8,uVar19,0x21);
+    }
+    uVar15 = (uint)param_3 & ~*(uint *)((int)(uVar19 << 2) + (int)puVar17);
+    uVar11 = XModelGetSurfCount(uVar2,uVar19);
+    puVar12 = (undefined4 *)XModelGetSkins(uVar2,uVar19);
+    if (uVar11 == 0) {
+      MyAssertHandler(0xffffffff8223fff0,0x7af,0,0xffffffff82000c0c,local_c0);
+    }
+    iVar13 = ((int)uVar19 + 0x200) * 4;
+    iVar10 = *(int *)(iVar13 + iVar3);
+    *(undefined4 *)(iVar13 + iVar3) = 0;
+    iVar13 = R_EmitSModelSurfVisData(uVar2,uVar19,uVar19 * 0x100 + param_2,iVar10,puVar9,local_d0);
+    if (iVar13 != 0) {
+      if (iVar13 != iVar10) {
+        MyAssertHandler(0xffffffff8223fff0,0x7c9,0,0xffffffff82000c0c,local_bc);
+      }
+      uVar18 = (local_d0[0] & 0x3fff) << 2;
+      if (((local_d0[0] & 3) != 0) || ((local_d0[0] & 0x3ffc) != local_d0[0])) {
+        MyAssertHandler(0xffffffff8223fff0,0x7cc,1,0xffffffff82000c0c,local_b8);
+      }
+      uVar16 = 0;
+      uVar4 = (ushort)local_b4;
+      do {
+        iVar13 = Material_FromHandle(*puVar12);
+        uVar14 = Material_GetSortedIndex();
+        local_cc = CONCAT22((ushort)uVar14 & 0xfff | uVar4 & 0xf000,uVar5);
+        if ((uVar14 & 0xfff) != uVar14) {
+          MyAssertHandler(0xffffffff8223fff0,0x7d6,0,0xffffffff82000c0c,local_b0);
+        }
+        if ((uVar18 & 0xf) != uVar16) {
+          MyAssertHandler(0xffffffff8223fff0,0x7d7,1,0xffffffff82000c0c,local_ac);
+        }
+        uVar7 = local_cc;
+        puVar9[0xe] = puVar9[0xe] + iVar10;
+        if (uVar14 == local_a8) {
+          R_EmitSingleSModelSurf();
+        }
+        else {
+          R_AddDelayedSModelSurf(puVar9 + 4,local_cc,uVar18);
+        }
+        if ((param_4 != 0) && (bVar1 = *(byte *)(iVar13 + 4), (bVar1 & 0xc0) != 0)) {
+          puVar9[0x19] = puVar9[0x19] + iVar10;
+          if ((bVar1 & 0x40) == 0) {
+            R_AddDelayedSModelSurf(puVar9 + 0xf,uVar7,uVar18);
+          }
+          else {
+            R_EmitSingleSModelSurf(puVar9 + 0xf,uVar6);
+          }
+        }
+        uVar16 = uVar16 + 1;
+        uVar18 = uVar18 + 1 & 0xffff;
+        puVar12 = puVar12 + 1;
+        puVar17 = local_a4;
+      } while (uVar16 != uVar11);
+    }
+    if (uVar15 == 0) break;
+    param_3 = (ulonglong)uVar15;
+  }
+  __restgprlr();
+  return;
 }
 
 
 // 082A54C08  R_AddSModelToAppropriateList  (gfx_d3d/r_add_staticmodel.cpp:2172)
 
-void R_AddSModelToAppropriateList(void)
+ulonglong R_AddSModelToAppropriateList(undefined8 param_1,undefined2 param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  uint uVar1;
+  int iVar2;
+  int iVar3;
+  
+  iVar3 = FUN_82c7e520();
+  if (3 < (param_3 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff8223fff0,0x5b0,0,0xffffffff822403bc,param_3,4);
+  }
+  iVar2 = (int)((param_3 + 0x200 & 0xffffffff) << 2);
+  uVar1 = *(uint *)(iVar2 + iVar3);
+  if (3 < (param_3 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff8223fff0,0x8a5,0,0xffffffff82240420,param_3,4);
+  }
+  *(undefined2 *)
+   ((int)(((param_3 & 0x1ffffff) * 0x80 + (ulonglong)uVar1 & 0xffffffff) << 1) + iVar3) = param_2;
+  *(uint *)(iVar2 + iVar3) = uVar1 + 1;
+  return param_3;
 }
 
 
 // 082A54CA8  R_AddSModelToAppropriateListForShadowMap  (gfx_d3d/r_add_staticmodel.cpp:2226)
 
-void R_AddSModelToAppropriateListForShadowMap(void)
+ulonglong R_AddSModelToAppropriateListForShadowMap
+                    (undefined8 param_1,undefined2 param_2,ulonglong param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  uint uVar1;
+  int iVar2;
+  int iVar3;
+  
+  iVar3 = FUN_82c7e520();
+  if (1 < (param_4 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff8223fff0,0x5d3,0,0xffffffff822403f0,param_4,2);
+  }
+  if (3 < (param_3 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff8223fff0,0x5d4,0,0xffffffff822403bc,param_3,4);
+  }
+  param_4 = (param_3 & 0x7fffffff) * 2 + param_4;
+  iVar2 = (int)((param_4 + 0x200 & 0xffffffff) << 2);
+  uVar1 = *(uint *)(iVar2 + iVar3);
+  if (7 < (param_4 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff8223fff0,0x8cc,0,0xffffffff82240470,param_4,8);
+  }
+  *(undefined2 *)
+   ((int)(((param_4 & 0x1ffffff) * 0x80 + (ulonglong)uVar1 & 0xffffffff) << 1) + iVar3) = param_2;
+  *(uint *)(iVar2 + iVar3) = uVar1 + 1;
+  return param_4;
 }
 
 
@@ -759,18 +1644,425 @@ void R_AddSModelToAppropriateListForShadowMap(void)
 void R_AddAllStaticModelSurfacesCamera(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  ushort uVar1;
+  short sVar2;
+  uint uVar3;
+  uint uVar4;
+  uint uVar5;
+  uint uVar6;
+  float fVar7;
+  float fVar8;
+  int iVar10;
+  int iVar11;
+  undefined8 uVar9;
+  char cVar13;
+  uint uVar12;
+  int iVar14;
+  int iVar15;
+  float fVar16;
+  float *pfVar17;
+  uint uVar18;
+  ulonglong uVar19;
+  float fVar20;
+  float fVar21;
+  char *pcVar22;
+  float *pfVar23;
+  longlong lVar24;
+  int *piVar25;
+  undefined2 uVar27;
+  int iVar26;
+  double dVar28;
+  double dVar29;
+  double dVar30;
+  double dVar31;
+  double dVar32;
+  double dVar33;
+  double dVar34;
+  double dVar35;
+  double dVar36;
+  undefined4 local_226c;
+  int local_2264;
+  undefined1 auStack_2230 [44];
+  int local_2204 [61];
+  undefined1 auStack_2110 [2048];
+  int local_1910 [8];
+  float local_18f0;
+  uint local_18ec;
+  undefined4 local_18e8;
+  undefined1 auStack_18e0 [6368];
+  
   __savegprlr();
+  iVar10 = FUN_82c7e974();
+  Profile_Begin(0x1b9);
+  uVar12 = *(uint *)(iVar10 + 0x1ac);
+  iVar26 = *(int *)(iVar10 + 0xccc);
+  uVar3 = *DAT_84ae7940;
+  pcVar22 = (char *)DAT_84ae7940[0xc];
+  uVar4 = DAT_84ae7940[0xd];
+  uVar5 = DAT_84ae7940[0xe];
+  uVar6 = DAT_84ae7940[0x16];
+  if (DAT_84aed2bc == '\0') {
+    MyAssertHandler(0xffffffff8223fff0,0x9b7,0,0xffffffff82000c0c,0xffffffff8223fba8);
+  }
+  dVar34 = (double)DAT_84aed2b4;
+  dVar32 = (double)DAT_84aed2b8;
+  dVar31 = (double)DAT_84aed2a8;
+  dVar30 = (double)DAT_84aed2ac;
+  dVar29 = (double)DAT_84aed2b0;
+  R_InitSModelSurfBuildLists_Camera(auStack_2230,auStack_18e0);
+  local_1910[2] = 0;
+  local_1910[3] = 0;
+  local_1910[4] = 0;
+  local_1910[5] = 0;
+  dVar33 = 0.0;
+  local_1910[6] = 0;
+  local_1910[7] = 0;
+  fVar20 = 0.0;
+  local_18ec = 0;
+  uVar18 = 0;
+  fVar16 = 0.0;
+  uVar27 = (undefined2)((uVar12 & 1) << 0xf);
+  pfVar17 = (float *)0x0;
+  local_18f0 = 0.0;
+  fVar21 = 0.0;
+  uVar19 = 0;
+  local_18e8 = CONCAT22(0xff,uVar27);
+  if (uVar3 != 0) {
+    iVar14 = uVar4 - (int)pcVar22;
+    iVar15 = uVar5 - (int)pcVar22;
+    dVar28 = 0.0010000000474974513;
+    pfVar23 = (float *)(uVar6 + 4);
+    local_2264 = iVar26;
+    do {
+      if (*pcVar22 != '\0') {
+        fVar7 = pfVar23[6];
+        if (fVar7 != fVar16) {
+          local_2264 = R_ShouldDrawTransientModel(iVar26,fVar7);
+          iVar11 = DB_GetXModelIndex(fVar7);
+          dVar33 = (double)*(float *)((int)fVar7 + 0xf8);
+          pfVar17 = (float *)(&DAT_84a70200 + iVar11 * 4);
+          fVar16 = fVar7;
+          fVar21 = fVar7;
+        }
+        dVar36 = (double)pfVar23[5];
+        dVar35 = (double)SQRT((float)(dVar31 - (double)pfVar23[-1]) *
+                              (float)(dVar31 - (double)pfVar23[-1]) +
+                              (float)(dVar29 - (double)pfVar23[1]) *
+                              (float)(dVar29 - (double)pfVar23[1]) +
+                              (float)(dVar30 - (double)*pfVar23) *
+                              (float)(dVar30 - (double)*pfVar23));
+        if (dVar36 <= dVar28) {
+          MyAssertHandler(0xffffffff8223fff0,0xa04,0,0xffffffff82000c0c,
+                          "smodelDrawInst->placement.scale > EQUAL_EPSILON");
+        }
+        dVar36 = (double)(float)(dVar35 / dVar36);
+        uVar1 = *(ushort *)((int)pfVar23 + 0x4a);
+        fVar7 = (float)((double)(float)(dVar36 - dVar33) * dVar34);
+        fVar8 = *pfVar17;
+        if (fVar7 - *pfVar17 < 0.0) {
+          fVar8 = fVar7;
+        }
+        *pfVar17 = fVar8;
+        if ((uVar1 == 0) || ((float)(dVar35 * dVar32) < (float)uVar1)) {
+          if (local_2264 == 0) {
+            *pcVar22 = '\0';
+          }
+          else {
+            local_226c = CONCAT13(*(undefined1 *)(pfVar23 + 0x14),
+                                  CONCAT12(*(undefined1 *)((int)pfVar23 + 0x51),uVar27));
+            fVar7 = fVar21;
+            if ((fVar21 != 0.0) || (local_18e8 != local_226c)) {
+              if (uVar18 != 0) {
+                iVar11 = R_ShouldDrawTransientModel(iVar26,fVar20);
+                if (iVar11 == 0) {
+                  MyAssertHandler(0xffffffff8223fff0,0xa29,0,0xffffffff82000c0c,
+                                  "R_ShouldDrawTransientModel( viewDrawStaticDefaultModels, smodelEmit.localModel )"
+                                 );
+                }
+                R_EmitSModelSurfs_Camera(auStack_2230,auStack_2110,uVar18);
+                uVar18 = 0;
+                fVar20 = local_18f0;
+              }
+              local_18e8 = local_226c;
+              if (fVar21 != 0.0) {
+                local_18ec = (uint)*(byte *)((int)pfVar23 + 0x52);
+                local_18f0 = fVar21;
+                iVar11 = R_ShouldDrawTransientModel(iVar26,fVar21);
+                if (iVar11 == 0) {
+                  MyAssertHandler(0xffffffff8223fff0,0xa3d,0,0xffffffff82000c0c,
+                                  "R_ShouldDrawTransientModel( viewDrawStaticDefaultModels, newModel )"
+                                 );
+                }
+                fVar7 = 0.0;
+                fVar20 = fVar21;
+              }
+            }
+            fVar21 = fVar7;
+            iVar11 = R_ShouldDrawTransientModel(iVar26,fVar20);
+            if (iVar11 == 0) {
+              MyAssertHandler(0xffffffff8223fff0,0xa45,0,0xffffffff82000c0c,
+                              "R_ShouldDrawTransientModel( viewDrawStaticDefaultModels, smodelEmit.localModel )"
+                             );
+            }
+            dVar35 = (double)(float)(dVar36 * dVar34);
+            uVar9 = XModelGetLodForDist(dVar35,(double)(float)(dVar36 * dVar32),fVar20);
+            if ((int)uVar9 < 0) {
+              *pcVar22 = '\0';
+            }
+            else {
+              R_StaticModelDebugAids(dVar35,uVar19,uVar9);
+              cVar13 = R_AllocStaticModelLighting(pfVar23 + -1,uVar19);
+              if (cVar13 == '\0') {
+                R_WarnOncePerFrame(0xf);
+                *pcVar22 = '\0';
+              }
+              else {
+                sVar2 = *(short *)(pfVar23 + 0x12);
+                if (sVar2 == 0) {
+                  MyAssertHandler(0xffffffff8223fff0,0xa67,0,0xffffffff82000c0c,
+                                  "smodelDrawInst->lightingHandle != GFX_ML_HANDLE_NONE");
+                }
+                if ((*(char *)(DAT_84a7d3b0 + 0x10) == '\0') || (sVar2 != 1)) {
+                  if ((*(char *)(DAT_84a7d3ac + 0x10) == '\0') || (pfVar23[0x11] == 0.0)) {
+                    if ((*(char *)(DAT_84a7d338 + 0x10) == '\0') ||
+                       (((uint)pfVar23[0x13] & 0x4000000) == 0)) {
+                      uVar12 = R_AddSModelToAppropriateListForShadowMap
+                                         (auStack_2110,uVar19,uVar9,
+                                          pcVar22[iVar14] != '\0' || pcVar22[iVar15] != '\0');
+                      if (0x20 < uVar12) {
+                        MyAssertHandler(0xffffffff82005fb8,0x5e9,0,
+                                        "count doesn\'t index 33\n\t%i not in [0, %i)",uVar12,0x21);
+                      }
+                      uVar4 = (&DAT_82dffc80)[uVar12];
+                      uVar18 = uVar4 | uVar18;
+                      fVar20 = local_18f0;
+                      if (local_1910[uVar12] == 0x80) {
+                        iVar11 = R_ShouldDrawTransientModel(iVar26,local_18f0);
+                        if (iVar11 == 0) {
+                          MyAssertHandler(0xffffffff8223fff0,0xa9d,0,0xffffffff82000c0c,
+                                          "R_ShouldDrawTransientModel( viewDrawStaticDefaultModels, smodelEmit.localModel )"
+                                         );
+                        }
+                        R_EmitSModelSurfs_Camera(auStack_2230,auStack_2110,uVar4);
+                        uVar18 = uVar18 & ~uVar4;
+                        fVar20 = local_18f0;
+                      }
+                    }
+                    else {
+                      *pcVar22 = '\0';
+                    }
+                  }
+                  else {
+                    *pcVar22 = '\0';
+                  }
+                }
+                else {
+                  *pcVar22 = '\0';
+                }
+              }
+            }
+          }
+        }
+        else {
+          *pcVar22 = '\0';
+        }
+      }
+      uVar19 = uVar19 + 1;
+      pfVar23 = pfVar23 + 0x16;
+      pcVar22 = pcVar22 + 1;
+    } while ((uVar19 & 0xffffffff) < (ulonglong)uVar3);
+  }
+  if (*(char *)(DAT_84a7d3b4 + 0x10) != '\0') {
+    R_EndDumpStaticModelLodInfo();
+  }
+  if (uVar18 != 0) {
+    if (iVar26 == 0) {
+      if (fVar20 == 0.0) {
+        MyAssertHandler(0xffffffff8223fff0,0x13c,0,0xffffffff82000c0c,0xffffffff8201039c);
+      }
+      DB_CheckXModelDefaultFlag(fVar20);
+      if (((~(ulonglong)*(byte *)((int)fVar20 + 0xe7) & 0xffffffff) >> 1 & 1) == 0) {
+        MyAssertHandler(0xffffffff8223fff0,0xaad,0,0xffffffff82000c0c,
+                        "R_ShouldDrawTransientModel( viewDrawStaticDefaultModels, smodelEmit.localModel )"
+                       );
+      }
+    }
+    R_EmitSModelSurfs_Camera(auStack_2230,auStack_2110,uVar18);
+  }
+  piVar25 = local_2204;
+  lVar24 = 6;
+  do {
+    uVar19 = (ulonglong)(uint)piVar25[1];
+    if ((uVar19 != 0) && (R_SortSModelSurfDelaySort(*piVar25,0,uVar19), uVar19 != 0)) {
+      iVar26 = 0;
+      do {
+        R_EmitSingleSModelSurf
+                  (piVar25 + -7,*(undefined4 *)(iVar26 + *piVar25),
+                   *(undefined2 *)((undefined4 *)(iVar26 + *piVar25) + 1));
+        uVar19 = uVar19 - 1;
+        iVar26 = iVar26 + 8;
+      } while (uVar19 != 0);
+    }
+    lVar24 = lVar24 + -1;
+    piVar25 = piVar25 + 0xb;
+  } while (lVar24 != 0);
+  R_SetSModelSurfList(iVar10 + 0x1070,auStack_2230,4);
+  R_SetSModelSurfList(iVar10 + 0xe78,auStack_2230,0);
+  R_SetSModelSurfList(iVar10 + 0x2a08,auStack_2230,1);
+  R_SetSModelSurfList(iVar10 + 0x37d0,auStack_2230,2);
+  Profile_EndInternal(0);
+  FUN_82c7e9c0();
+  __restgprlr();
+  return;
 }
 
 
 // 082A56670  R_AddAllStaticModelSurfacesRangeSunShadow  (gfx_d3d/r_add_staticmodel.cpp:2820)
 
-void R_AddAllStaticModelSurfacesRangeSunShadow(void)
+void R_AddAllStaticModelSurfacesRangeSunShadow(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
+  byte bVar1;
+  int iVar2;
+  uint uVar3;
+  int iVar4;
+  int iVar5;
+  uint uVar6;
+  longlong lVar7;
+  int iVar8;
+  uint uVar9;
+  undefined8 uVar10;
+  uint uVar11;
+  int iVar12;
+  int iVar13;
+  uint uVar14;
+  uint uVar15;
+  byte *pbVar16;
+  double dVar17;
+  double dVar18;
+  double dVar19;
+  double dVar20;
+  double dVar21;
+  double dVar22;
+  double dVar23;
+  double dVar24;
+  undefined1 auStack_e30 [16];
+  undefined1 auStack_e20 [272];
+  undefined1 auStack_d10 [2048];
+  int local_510 [12];
+  undefined1 auStack_4e0 [1248];
+  
   __savegprlr();
+  lVar7 = FUN_82c7e978();
+  Profile_Begin(0x1ba);
+  iVar8 = (int)lVar7;
+  iVar2 = *(int *)(iVar8 + 0xccc);
+  uVar3 = *DAT_84ae7940;
+  iVar5 = *(int *)((int)((param_2 + 0xd & 0xffffffff) << 2) + (int)DAT_84ae7940);
+  uVar9 = DAT_84ae7940[0x16];
+  if (DAT_84aed2bc == '\0') {
+    MyAssertHandler(0xffffffff8223fff0,0xb4d,0,0xffffffff82000c0c,0xffffffff8223fba8);
+  }
+  dVar21 = (double)DAT_84aed2b4;
+  dVar22 = (double)DAT_84aed2b8;
+  dVar20 = (double)DAT_84aed2a8;
+  dVar19 = (double)DAT_84aed2ac;
+  dVar18 = (double)DAT_84aed2b0;
+  if ((param_2 & 0xffffffff) == 0) {
+    uVar10 = 0x400;
+  }
+  else {
+    if ((param_2 & 0xffffffff) != 1) {
+      MyAssertHandler(0xffffffff8223fff0,0x556,0,0xffffffff82000c0c,0xffffffff82240390);
+    }
+    uVar10 = 0x800;
+  }
+  R_InitSModelSurfBuildLists_Shadow(auStack_e30,uVar10,0x2000,auStack_4e0);
+  bVar1 = *(byte *)(iVar8 + 0xcc1);
+  uVar14 = 0;
+  iVar12 = 0;
+  iVar13 = 0;
+  local_510[2] = 0;
+  local_510[3] = 0;
+  local_510[4] = 0;
+  local_510[5] = 0;
+  local_510[6] = 0;
+  local_510[7] = 0;
+  if (((bVar1 == 0) || (*(char *)(iVar8 + 0xcc0) == '\0')) || (DAT_84ae7940[0x1b] == 0)) {
+    uVar11 = 0;
+  }
+  else {
+    uVar11 = (uint)bVar1;
+    if ((int)DAT_84ae7940[0x19] < (int)(uint)bVar1) {
+      uVar11 = DAT_84ae7940[0x19];
+    }
+    uVar11 = 1 << (uVar11 - 1 & 0x3f);
+  }
+  uVar15 = 0;
+  if (uVar3 != 0) {
+    pbVar16 = (byte *)(uVar9 + 0x57);
+    dVar17 = 0.0010000000474974513;
+    iVar8 = iVar2;
+    do {
+      if (((*(char *)(uVar15 + iVar5) != '\0') && ((*(ushort *)(pbVar16 + -7) & 0x10) == 0)) &&
+         ((uVar11 == 0 || ((*pbVar16 & uVar11) != 0)))) {
+        dVar23 = (double)SQRT((float)(dVar19 - (double)*(float *)(pbVar16 + -0x53)) *
+                              (float)(dVar19 - (double)*(float *)(pbVar16 + -0x53)) +
+                              (float)(dVar20 - (double)*(float *)(pbVar16 + -0x57)) *
+                              (float)(dVar20 - (double)*(float *)(pbVar16 + -0x57)) +
+                              (float)(dVar18 - (double)*(float *)(pbVar16 + -0x4f)) *
+                              (float)(dVar18 - (double)*(float *)(pbVar16 + -0x4f)));
+        if (*(ushort *)(pbVar16 + -9) != 0) {
+          if ((float)*(ushort *)(pbVar16 + -9) <= (float)(dVar23 * dVar22)) {
+            *(undefined1 *)(uVar15 + iVar5) = 0;
+            goto LAB_82a56998;
+          }
+        }
+        if ((double)*(float *)(pbVar16 + -0x3f) <= dVar17) {
+          MyAssertHandler(0xffffffff8223fff0,0xb97,0,&DAT_82000c0c,0xffffffff82240754);
+        }
+        iVar4 = *(int *)(pbVar16 + -0x3b);
+        dVar24 = (double)(float)((double)(float)(dVar23 / (double)*(float *)(pbVar16 + -0x3f)) *
+                                dVar22);
+        dVar23 = (double)(float)((double)(float)(dVar23 / (double)*(float *)(pbVar16 + -0x3f)) *
+                                dVar21);
+        if (iVar4 != iVar12) {
+          if (uVar14 != 0) {
+            R_EmitSModelSurfs_Shadow(auStack_e30,iVar13,auStack_d10,uVar14);
+            uVar14 = 0;
+          }
+          iVar8 = R_ShouldDrawTransientModel(iVar2,iVar4);
+          iVar12 = iVar4;
+          iVar13 = iVar4;
+        }
+        if ((iVar8 != 0) && (uVar10 = XModelGetLodForDist(dVar23,dVar24,iVar13), -1 < (int)uVar10))
+        {
+          uVar9 = R_AddSModelToAppropriateList(auStack_d10,uVar15,uVar10);
+          if (0x20 < uVar9) {
+            MyAssertHandler(0xffffffff82005fb8,0x5e9,0,0xffffffff82099e28,uVar9,0x21);
+          }
+          uVar6 = (&DAT_82dffc80)[uVar9];
+          uVar14 = uVar6 | uVar14;
+          if (local_510[uVar9] == 0x80) {
+            R_EmitSModelSurfs_Shadow(auStack_e30,iVar13,auStack_d10,uVar6);
+            uVar14 = uVar14 & ~uVar6;
+          }
+        }
+      }
+LAB_82a56998:
+      uVar15 = uVar15 + 1;
+      pbVar16 = pbVar16 + 0x58;
+    } while (uVar15 < uVar3);
+    if (uVar14 != 0) {
+      R_EmitSModelSurfs_Shadow(auStack_e30,iVar13,auStack_d10,uVar14);
+    }
+  }
+  R_EmitDelayedSModelSurfsRemaining(auStack_e20);
+  R_SetSModelSurfList(param_2 * 0x1f8 + lVar7 + 0x33e0,auStack_e30,0);
+  Profile_EndInternal(0);
+  FUN_82c7e9c4();
+  __restgprlr();
+  return;
 }
 
 
@@ -787,20 +2079,336 @@ void R_AddAllStaticModelSurfacesSunShadow(undefined8 param_1)
 
 // 082A56A40  R_AddAllStaticModelSurfacesSpotShadow  (gfx_d3d/r_add_staticmodel.cpp:3112)
 
-void R_AddAllStaticModelSurfacesSpotShadow(void)
+void R_AddAllStaticModelSurfacesSpotShadow(undefined8 param_1,int param_2,int param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  int iVar2;
+  float fVar3;
+  uint uVar4;
+  int iVar6;
+  undefined8 uVar5;
+  ulonglong uVar7;
+  int iVar8;
+  float fVar9;
+  float fVar10;
+  int iVar11;
+  uint uVar12;
+  uint uVar13;
+  float *pfVar14;
+  double dVar15;
+  double dVar16;
+  double dVar17;
+  double dVar18;
+  double dVar19;
+  double dVar20;
+  double dVar21;
+  undefined1 auStack_e20 [16];
+  undefined1 auStack_e10 [272];
+  undefined1 auStack_d00 [2048];
+  int local_500 [12];
+  undefined1 auStack_4d0 [1232];
+  
   __savegprlr();
+  iVar6 = FUN_82c7e97c();
+  iVar1 = *(int *)(iVar6 + 0xccc);
+  iVar2 = *(int *)(DAT_84ae7940 + 0x58);
+  if (DAT_84aed2bc == '\0') {
+    MyAssertHandler(0xffffffff8223fff0,0xc4c,0,0xffffffff82000c0c,0xffffffff8224085c);
+  }
+  dVar16 = (double)DAT_84aed2b4;
+  dVar20 = (double)DAT_84aed2b8;
+  dVar19 = (double)DAT_84aed2a8;
+  dVar18 = (double)DAT_84aed2ac;
+  dVar17 = (double)DAT_84aed2b0;
+  R_InitSModelSurfBuildLists_Shadow(auStack_e20,0x400,0x800,auStack_4d0);
+  uVar12 = 0;
+  local_500[2] = 0;
+  local_500[3] = 0;
+  local_500[4] = 0;
+  local_500[5] = 0;
+  local_500[6] = 0;
+  local_500[7] = 0;
+  if ((*(char *)(DAT_84a7d364 + 0x10) == '\0') || (*(int *)(DAT_84aefcf4 + 0x3ec) == 0)) {
+    iVar8 = *(int *)(DAT_84aefcf4 + 1000) + param_3 * 0xc;
+  }
+  else {
+    iVar8 = param_3 * 0xc + *(int *)(DAT_84aefcf4 + 0x3ec);
+  }
+  uVar7 = (ulonglong)*(ushort *)(iVar8 + 2);
+  if (uVar7 != 0) {
+    iVar8 = *(int *)(iVar8 + 8);
+    dVar15 = 0.0010000000474974513;
+    iVar11 = 0;
+    fVar9 = 0.0;
+    do {
+      uVar13 = (uint)*(ushort *)(iVar11 + iVar8);
+      pfVar14 = (float *)(uVar13 * 0x58 + iVar2);
+      fVar3 = pfVar14[7];
+      fVar10 = fVar9;
+      if (((uint)pfVar14[0x14] & 0x100000) == 0) {
+        if (iVar1 == 0) {
+          if (fVar3 == 0.0) {
+            MyAssertHandler(0xffffffff8223fff0,0x13c,0,0xffffffff82000c0c,0xffffffff8201039c);
+          }
+          DB_CheckXModelDefaultFlag(fVar3);
+          if ((~(uint)*(byte *)((int)fVar3 + 0xe7) >> 1 & 1) == 0) goto LAB_82a56d34;
+        }
+        dVar21 = (double)SQRT((float)(dVar18 - (double)pfVar14[1]) *
+                              (float)(dVar18 - (double)pfVar14[1]) +
+                              (float)(dVar19 - (double)*pfVar14) *
+                              (float)(dVar19 - (double)*pfVar14) +
+                              (float)(dVar17 - (double)pfVar14[2]) *
+                              (float)(dVar17 - (double)pfVar14[2]));
+        if ((*(ushort *)((int)pfVar14 + 0x4e) == 0) ||
+           ((float)(dVar21 * dVar20) < (float)*(ushort *)((int)pfVar14 + 0x4e))) {
+          if ((double)pfVar14[6] <= dVar15) {
+            MyAssertHandler(0xffffffff8223fff0,0xc7c,0,0xffffffff82000c0c,0xffffffff82240754);
+          }
+          uVar5 = XModelGetLodForDist((double)(float)((double)(float)(dVar21 / (double)pfVar14[6]) *
+                                                     dVar16),
+                                      (double)(float)((double)(float)(dVar21 / (double)pfVar14[6]) *
+                                                     dVar20),fVar3);
+          if (-1 < (int)uVar5) {
+            if ((fVar3 != fVar9) && (fVar10 = fVar3, uVar12 != 0)) {
+              R_EmitSModelSurfs_Shadow(auStack_e20,fVar9,auStack_d00,uVar12);
+              uVar12 = 0;
+            }
+            uVar13 = R_AddSModelToAppropriateList(auStack_d00,uVar13,uVar5);
+            if (0x20 < uVar13) {
+              MyAssertHandler(0xffffffff82005fb8,0x5e9,0,0xffffffff82099e28,uVar13,0x21);
+            }
+            uVar4 = (&DAT_82dffc80)[uVar13];
+            uVar12 = uVar4 | uVar12;
+            if (local_500[uVar13] == 0x80) {
+              R_EmitSModelSurfs_Shadow(auStack_e20,fVar10,auStack_d00,uVar4);
+              uVar12 = uVar12 & ~uVar4;
+            }
+          }
+        }
+      }
+LAB_82a56d34:
+      uVar7 = uVar7 - 1;
+      iVar11 = iVar11 + 2;
+      fVar9 = fVar10;
+    } while (uVar7 != 0);
+    if (uVar12 != 0) {
+      R_EmitSModelSurfs_Shadow(auStack_e20,fVar10,auStack_d00,uVar12);
+    }
+  }
+  R_EmitDelayedSModelSurfsRemaining(auStack_e10);
+  R_SetSModelSurfList(param_2 * 0x1f8 + iVar6 + 0x39c8,auStack_e20,0);
+  FUN_82c7e9c8();
+  __restgprlr();
+  return;
 }
 
 
 // 082A56D90  R_AddAllStaticModelSurfacesDynLight  (gfx_d3d/r_add_staticmodel.cpp:3779)
 
-void R_AddAllStaticModelSurfacesDynLight(void)
+void R_AddAllStaticModelSurfacesDynLight
+               (undefined8 param_1,ulonglong param_2,longlong param_3,ulonglong param_4,char param_5
+               )
 
 {
-                    /* WARNING: Subroutine does not return */
+  ushort uVar1;
+  int iVar2;
+  int iVar3;
+  float fVar4;
+  uint uVar5;
+  int iVar7;
+  undefined8 uVar6;
+  uint uVar8;
+  ulonglong uVar9;
+  float fVar10;
+  ulonglong uVar11;
+  uint uVar12;
+  float *pfVar13;
+  double dVar14;
+  double dVar15;
+  double dVar16;
+  double dVar17;
+  double dVar18;
+  double dVar19;
+  double dVar20;
+  uint local_123c;
+  undefined4 local_1220 [4];
+  undefined4 local_1210;
+  undefined4 local_120c;
+  undefined4 local_1208;
+  int local_1204;
+  int local_1200;
+  int local_11fc;
+  undefined4 local_11f8;
+  undefined1 *local_11f4;
+  undefined4 local_11f0;
+  undefined4 local_11ec;
+  undefined4 local_11e8;
+  undefined4 local_11e4;
+  undefined4 local_11e0;
+  undefined4 local_11dc;
+  int local_11d8;
+  int local_11d4;
+  int local_11d0;
+  undefined4 local_11cc;
+  undefined1 *local_11c8;
+  undefined4 local_11c4;
+  undefined4 local_11c0;
+  undefined4 local_11bc;
+  undefined1 auStack_1100 [2048];
+  int local_900 [8];
+  float local_8e0;
+  uint local_8dc;
+  undefined1 local_8d8;
+  undefined1 local_8d7;
+  short local_8d6;
+  undefined1 auStack_8d0 [1024];
+  undefined1 auStack_4d0 [1232];
+  
   __savegprlr();
+  iVar7 = FUN_82c7e97c();
+  if (DAT_84b4ba34 == 0) {
+    MyAssertHandler(0xffffffff8223fff0,0xee2,0,0xffffffff82000c0c,0xffffffff82007584);
+  }
+  iVar2 = *(int *)(DAT_84ae7940 + 0x58);
+  if (DAT_84aed2bc == '\0') {
+    MyAssertHandler(0xffffffff8223fff0,0xee6,0,0xffffffff82000c0c,0xffffffff8224085c);
+  }
+  dVar15 = (double)DAT_84aed2b4;
+  dVar19 = (double)DAT_84aed2b8;
+  dVar18 = (double)DAT_84aed2a8;
+  dVar17 = (double)DAT_84aed2ac;
+  dVar16 = (double)DAT_84aed2b0;
+  if (*(char *)((int)param_2 * 0x4c + DAT_84b4ba34 + 0x90400) == '\x02') {
+    uVar11 = (ulonglong)*(uint *)(DAT_84b4ba34 + 0x26cc);
+  }
+  else {
+    uVar11 = 0;
+  }
+  local_1220[0] = Material_GetSortedIndex(DAT_84aefccc);
+  local_1204 = R_InitSModelSurfBuffers(local_1220,0x800,(-(ulonglong)(uVar11 != 0) & 0x800) + 0x800)
+  ;
+  local_120c = 0;
+  local_11fc = local_1204 + 0x800;
+  local_11f4 = auStack_8d0;
+  local_1210 = 0xffffffff;
+  local_1208 = 0;
+  local_11f8 = 0xffffffff;
+  local_11f0 = 0;
+  local_11ec = 0x80;
+  local_11e8 = 0;
+  if (uVar11 != 0) {
+    local_11d0 = local_1204 + 0x1000;
+    local_11c8 = auStack_4d0;
+    local_11e4 = 0xffffffff;
+    local_11e0 = 0;
+    local_11dc = 0;
+    local_11cc = 0xffffffff;
+    local_11c4 = 0;
+    local_11c0 = 0x80;
+    local_11bc = 0;
+    local_11d8 = local_11fc;
+    local_11d4 = local_11fc;
+  }
+  iVar3 = *(int *)(iVar7 + 0xccc);
+  uVar12 = 0;
+  fVar10 = 0.0;
+  local_900[2] = 0;
+  local_900[3] = 0;
+  local_900[4] = 0;
+  local_900[5] = 0;
+  local_900[6] = 0;
+  local_900[7] = 0;
+  local_8e0 = 0.0;
+  local_8dc = 0;
+  local_1200 = local_1204;
+  if ((param_2 & 0xffffffff) != (param_2 & 0xff)) {
+    truncate_cast_assert(param_2);
+  }
+  local_8d6 = (short)*(undefined4 *)(iVar7 + 0x1ac) << 0xf;
+  local_8d7 = 0xff;
+  local_8d8 = (char)param_2;
+  if ((param_4 & 0xffffffff) != 0) {
+    local_123c = (uint)param_4;
+    dVar14 = 0.0010000000474974513;
+    do {
+      uVar1 = *(ushort *)param_3;
+      pfVar13 = (float *)((uint)uVar1 * 0x58 + iVar2);
+      fVar4 = pfVar13[7];
+      if (iVar3 == 0) {
+        if (fVar4 == 0.0) {
+          MyAssertHandler(0xffffffff8223fff0,0x13c,0,&DAT_82000c0c,0xffffffff8201039c);
+        }
+        DB_CheckXModelDefaultFlag(fVar4);
+        if ((~(uint)*(byte *)((int)fVar4 + 0xe7) >> 1 & 1) != 0) goto LAB_82a57030;
+      }
+      else {
+LAB_82a57030:
+        dVar20 = (double)SQRT((float)(dVar17 - (double)pfVar13[1]) *
+                              (float)(dVar17 - (double)pfVar13[1]) +
+                              (float)(dVar18 - (double)*pfVar13) *
+                              (float)(dVar18 - (double)*pfVar13) +
+                              (float)(dVar16 - (double)pfVar13[2]) *
+                              (float)(dVar16 - (double)pfVar13[2]));
+        if (*(ushort *)((int)pfVar13 + 0x4e) != 0) {
+          if ((float)*(ushort *)((int)pfVar13 + 0x4e) <= (float)(dVar20 * dVar19))
+          goto LAB_82a571d4;
+        }
+        if ((double)pfVar13[6] <= dVar14) {
+          MyAssertHandler(0xffffffff8223fff0,0xf1f,0,&DAT_82000c0c,0xffffffff82240754);
+        }
+        uVar6 = XModelGetLodForDist((double)(float)((double)(float)(dVar20 / (double)pfVar13[6]) *
+                                                   dVar15),
+                                    (double)(float)((double)(float)(dVar20 / (double)pfVar13[6]) *
+                                                   dVar19),fVar4);
+        if (-1 < (int)uVar6) {
+          if ((*(short *)(pfVar13 + 0x13) == 0) && (param_5 == '\0')) {
+            MyAssertHandler(0xffffffff8223fff0,0xf34,0,&DAT_82000c0c,0xffffffff82240878);
+          }
+          if (fVar4 != fVar10) {
+            if (uVar12 != 0) {
+              R_EmitSModelSurfs_DynLight(local_1220,auStack_1100,uVar12,uVar11);
+              uVar12 = 0;
+            }
+            local_8d7 = *(undefined1 *)((int)pfVar13 + 0x55);
+            local_8dc = (uint)*(byte *)((int)pfVar13 + 0x56);
+            local_8e0 = fVar4;
+            iVar7 = R_ShouldDrawTransientModel(iVar3,fVar4);
+            fVar10 = fVar4;
+            if (iVar7 == 0) {
+              MyAssertHandler(0xffffffff8223fff0,0xf42,0,&DAT_82000c0c,0xffffffff822408d0);
+            }
+          }
+          uVar8 = R_AddSModelToAppropriateList(auStack_1100,(uint)uVar1,uVar6);
+          if (0x20 < uVar8) {
+            MyAssertHandler(0xffffffff82005fb8,0x5e9,0,0xffffffff82099e28,uVar8,0x21);
+          }
+          uVar5 = (&DAT_82dffc80)[uVar8];
+          uVar12 = uVar5 | uVar12;
+          if (local_900[uVar8] == 0x80) {
+            R_EmitSModelSurfs_DynLight(local_1220,auStack_1100,uVar5,uVar11);
+            uVar12 = uVar12 & ~uVar5;
+          }
+        }
+      }
+LAB_82a571d4:
+      uVar9 = (ulonglong)local_123c;
+      param_3 = param_3 + 2;
+      local_123c = (uint)(uVar9 - 1);
+    } while (uVar9 - 1 != 0);
+    if (uVar12 != 0) {
+      R_EmitSModelSurfs_DynLight(local_1220,auStack_1100,uVar12,uVar11);
+    }
+    param_2 = param_2 & 0xffffffff;
+  }
+  R_EmitDelayedSModelSurfsRemaining(&local_1210);
+  R_SetSModelSurfList((param_2 - *(uint *)(DAT_84aefcf4 + 0x24)) * 0x1f8 + (ulonglong)DAT_84b4ba34 +
+                      0x1ef8,local_1220,0);
+  if (uVar11 != 0) {
+    R_SetSModelSurfList(uVar11 + 0x10,local_1220,1);
+  }
+  FUN_82c7e9c8();
+  __restgprlr();
+  return;
 }
 

@@ -125,6 +125,80 @@ void CG_DrawRotatedPicWithoutSplitScreenScaling
 }
 
 
+// 08249F3B0  CG_DrawRotatedQuadPic  (cgame/cg_drawtools.cpp:92)
+
+void CG_DrawRotatedQuadPic(undefined8 param_1,double param_2,double param_3)
+
+{
+  int iVar1;
+  float *pfVar2;
+  longlong in_r6;
+  undefined8 in_r9;
+  longlong lVar3;
+  float *pfVar4;
+  double extraout_f1;
+  double dVar5;
+  double dVar6;
+  double dVar7;
+  double dVar8;
+  double dVar9;
+  double dVar10;
+  double dVar11;
+  double dVar12;
+  float local_b0;
+  float local_ac;
+  float local_a8;
+  float local_a4;
+  float afStack_a0 [40];
+  
+  FUN_82c7e518();
+  pfVar2 = (float *)FUN_82c7e97c();
+  dVar11 = (double)(float)(param_3 * 0.01745329238474369);
+  dVar10 = extraout_f1;
+  dVar5 = sin(dVar11);
+  dVar12 = (double)(float)dVar5;
+  dVar5 = cos(dVar11);
+  dVar5 = (double)(float)dVar5;
+  iVar1 = (int)in_r6;
+  lVar3 = 4;
+  do {
+    dVar7 = (double)(float)(dVar10 / (double)DAT_830f93e4);
+    dVar11 = (double)ScrPlace_HiResGetScaleX();
+    pfVar4 = (float *)in_r6;
+    dVar8 = (double)(*pfVar4 / DAT_830f93e4);
+    dVar6 = (double)(pfVar2[4] * (float)(dVar7 / dVar11));
+    dVar11 = (double)ScrPlace_HiResGetScaleX();
+    dVar9 = (double)(pfVar4[1] / DAT_830f93e4);
+    dVar7 = (double)(pfVar2[4] * (float)(dVar8 / dVar11));
+    dVar11 = (double)ScrPlace_HiResGetScaleY();
+    dVar7 = (double)(-(float)((double)(pfVar2[5] * (float)(dVar9 / dVar11)) * dVar12 -
+                             (double)(float)(dVar7 * dVar5 + dVar6)) * DAT_830f93e4);
+    dVar11 = (double)ScrPlace_HiResGetScaleX();
+    dVar6 = (double)(float)(param_2 / (double)DAT_830f93e4);
+    *(float *)(((int)afStack_a0 - iVar1) + (int)pfVar4) = *pfVar2 * (float)(dVar11 * dVar7);
+    dVar11 = (double)ScrPlace_HiResGetScaleY();
+    dVar7 = (double)(*pfVar4 / DAT_830f93e4);
+    dVar6 = (double)(pfVar2[5] * (float)(dVar6 / dVar11));
+    dVar11 = (double)ScrPlace_HiResGetScaleX();
+    dVar8 = (double)(pfVar4[1] / DAT_830f93e4);
+    dVar7 = (double)(pfVar2[4] * (float)(dVar7 / dVar11));
+    dVar11 = (double)ScrPlace_HiResGetScaleY();
+    dVar7 = (double)((float)((double)(float)((double)(pfVar2[5] * (float)(dVar8 / dVar11)) * dVar5 +
+                                            (double)(float)(dVar7 * dVar12)) + dVar6) * DAT_830f93e4
+                    );
+    dVar11 = (double)ScrPlace_HiResGetScaleY();
+    lVar3 = lVar3 + -1;
+    *(float *)((int)afStack_a0 + (4 - iVar1) + (int)pfVar4) = pfVar2[1] * (float)(dVar11 * dVar7);
+    in_r6 = in_r6 + 8;
+  } while (lVar3 != 0);
+  Material_GetDefault2DTextureCoordsForAtlasing(in_r9,&local_a4,&local_ac,&local_a8,&local_b0);
+  R_AddCmdDrawQuadPicST
+            ((double)local_a4,(double)local_a8,(double)local_ac,(double)local_b0,afStack_a0);
+  FUN_82c7e9c8();
+  return;
+}
+
+
 // 08249E788  CG_DrawVLine  (cgame/cg_drawtools.cpp:116)
 
 void CG_DrawVLine(double param_1,double param_2,double param_3,double param_4,undefined8 param_5)
@@ -170,11 +244,60 @@ void CG_DrawVLine(double param_1,double param_2,double param_3,double param_4,un
 
 // 08249F558  CG_Draw2DLine  (cgame/cg_drawtools.cpp:150)
 
-void CG_Draw2DLine(void)
+void CG_Draw2DLine(undefined8 param_1,double param_2,double param_3,double param_4,double param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
+  float fVar1;
+  undefined8 uVar2;
+  double dVar3;
+  double extraout_f1;
+  double dVar4;
+  double dVar5;
+  double dVar6;
+  double dVar7;
+  double dVar8;
+  undefined4 in_stack_00000054;
+  undefined4 in_stack_0000005c;
+  float local_80;
+  float local_7c;
+  float local_78;
+  float local_74;
+  float local_70;
+  float local_6c;
+  float local_68;
+  float local_64;
+  float local_60;
+  float local_5c;
+  float local_58;
+  float local_54;
+  
   FUN_82c7e52c();
+  uVar2 = FUN_82c7e984();
+  if ((extraout_f1 != param_3) || (param_2 != param_4)) {
+    dVar4 = (double)ScrPlace_ApplyXWithoutSplitScreenScaling(uVar2);
+    dVar5 = (double)ScrPlace_ApplyXWithoutSplitScreenScaling(param_3,uVar2);
+    dVar6 = (double)ScrPlace_ApplyYWithoutSplitScreenScaling(param_2,uVar2);
+    dVar7 = (double)ScrPlace_ApplyYWithoutSplitScreenScaling(param_4,uVar2);
+    local_78 = (float)(dVar5 - dVar4);
+    local_74 = (float)(dVar7 - dVar6);
+    Vec2NormalizeTo(&local_78,&local_80);
+    fVar1 = -local_7c;
+    local_7c = (float)(param_5 * 0.5) * local_80;
+    dVar3 = (double)local_7c;
+    local_80 = (float)(param_5 * 0.5) * fVar1;
+    dVar8 = (double)local_80;
+    local_6c = (float)(dVar6 - dVar3);
+    local_64 = (float)(dVar7 - dVar3);
+    local_5c = (float)(dVar3 + dVar7);
+    local_54 = (float)(dVar3 + dVar6);
+    local_70 = (float)(dVar4 - dVar8);
+    local_68 = (float)(dVar5 - dVar8);
+    local_60 = (float)(dVar8 + dVar5);
+    local_58 = (float)(dVar8 + dVar4);
+    R_AddCmdDrawQuadPic(&local_70,in_stack_00000054,in_stack_0000005c);
+  }
+  FUN_82c7e9d0();
+  return;
 }
 
 
@@ -230,22 +353,76 @@ void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)
 
 // 08249E938  CG_DrawStringExt  (cgame/cg_drawtools.cpp:208)
 
-void CG_DrawStringExt(void)
+void CG_DrawStringExt(undefined8 param_1,double param_2,double param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined8 uVar1;
+  undefined8 uVar2;
+  undefined8 in_r6;
+  longlong in_r9;
+  undefined8 extraout_f1;
+  double dVar3;
+  undefined8 uVar4;
+  double dVar5;
+  
+  uVar1 = FUN_82c7e528();
+  dVar3 = (double)(float)(param_3 * 0.800000011920929 + param_2);
+  dVar5 = (double)(float)(param_3 * 0.02083333395421505);
+  uVar4 = extraout_f1;
+  uVar2 = UI_GetFontHandle(dVar5,uVar1,5);
+  UI_DrawText(uVar4,dVar3,dVar5,uVar1,in_r6,0x7fffffff,uVar2,-(ulonglong)(in_r9 != 0) & 3,
+              -(ulonglong)(in_r9 != 0),1,1);
+  return;
 }
 
 
 // 08249E9F8  CG_DrawDevString  (cgame/cg_drawtools.cpp:226)
 
-void CG_DrawDevString(void)
+void CG_DrawDevString(undefined8 param_1,double param_2,double param_3,double param_4)
 
 {
+  uint uVar1;
+  undefined8 uVar2;
+  int iVar4;
+  undefined8 uVar3;
+  undefined8 in_r8;
+  uint in_r10;
+  double extraout_f1;
+  double dVar5;
+  double dVar6;
+  undefined4 in_stack_00000054;
+  
   FUN_82c7e518();
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e984();
+  uVar2 = FUN_82c7e984();
+  uVar1 = in_r10 & 3;
+  dVar6 = extraout_f1;
+  if (((uVar1 != 1) && (uVar1 != 2)) && (uVar1 != 3)) {
+    MyAssertHandler(0xffffffff8204ce50,0xf1,0,0xffffffff82000c0c,0xffffffff8204cdd0);
+  }
+  dVar5 = 0.5;
+  if (uVar1 == 2) {
+    iVar4 = R_TextWidth(in_r8,0,in_stack_00000054);
+    dVar6 = -(double)(float)((double)(longlong)iVar4 * param_3 - dVar6);
+  }
+  else if (uVar1 == 3) {
+    iVar4 = R_TextWidth(in_r8,0,in_stack_00000054);
+    dVar6 = -(double)(float)((double)(float)((double)(longlong)iVar4 * param_3) * dVar5 - dVar6);
+  }
+  in_r10 = in_r10 & 0xc;
+  if (((in_r10 != 4) && (in_r10 != 8)) && (in_r10 != 0xc)) {
+    MyAssertHandler(0xffffffff8204ce50,0xfd,0,0xffffffff82000c0c,0xffffffff8204cd50);
+  }
+  uVar3 = R_TextHeight(in_stack_00000054);
+  if (in_r10 == 4) {
+    param_2 = (double)(float)((double)(longlong)(int)uVar3 * param_4 + param_2);
+  }
+  else if (in_r10 == 0xc) {
+    param_2 = (double)(float)((double)(float)((double)(longlong)(int)uVar3 * param_4) * dVar5 +
+                             param_2);
+  }
+  CL_DrawText(dVar6,param_2,param_3,param_4,uVar2,in_r8,0x7fffffff,in_stack_00000054);
+  FUN_82c7e9d0(uVar3);
+  return;
 }
 
 
@@ -415,8 +592,24 @@ void CG_MiniMapChanged(undefined8 param_1)
 void CG_NorthDirectionChanged(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined8 uVar1;
+  char *_String;
+  int iVar2;
+  double dVar3;
+  double _X;
+  
+  uVar1 = FUN_82c7e52c();
+  _String = (char *)CL_GetConfigString(0x3bb);
+  iVar2 = CG_GetLocalClientGlobals(uVar1);
+  dVar3 = atof(_String);
+  *(float *)(iVar2 + 0x7f6e0) = (float)dVar3;
+  _X = (double)((float)dVar3 * 0.017453292);
+  dVar3 = sin(_X);
+  *(float *)(iVar2 + 0x7f6e8) = (float)dVar3;
+  dVar3 = cos(_X);
+  *(float *)(iVar2 + 0x7f6e4) = (float)dVar3;
+  CG_MiniMapChanged(uVar1);
+  return;
 }
 
 
@@ -475,42 +668,255 @@ void CG_DebugStarWithText(void)
 
 // 08249F9F0  CG_DebugBox  (cgame/cg_drawtools.cpp:586)
 
-void CG_DebugBox(void)
+void CG_DebugBox(undefined8 param_1,float *param_2,undefined8 param_3,undefined8 param_4,
+                undefined8 param_5,undefined8 param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
+  float fVar1;
+  int *piVar2;
+  float *pfVar3;
+  longlong lVar4;
+  int *piVar5;
+  double extraout_f1;
+  double dVar6;
+  double dVar7;
+  double dVar8;
+  double dVar9;
+  double dVar10;
+  double dVar11;
+  float local_f0 [4];
+  float local_e0;
+  float local_dc;
+  float local_d8;
+  float local_d4;
+  float local_d0;
+  float local_cc;
+  float local_c8;
+  float local_c4;
+  float local_c0;
+  float local_bc;
+  float local_b8;
+  float local_b4;
+  float local_b0;
+  float local_ac;
+  float local_a8;
+  float local_a4;
+  float local_a0;
+  float local_9c;
+  float local_98;
+  float local_94;
+  
   FUN_82c7e524();
+  pfVar3 = (float *)FUN_82c7e96c();
+  dVar11 = (double)(float)(extraout_f1 * 0.01745329238474369);
+  dVar6 = sin(dVar11);
+  dVar10 = (double)(float)dVar6;
+  dVar6 = cos(dVar11);
+  dVar8 = (double)(float)dVar6;
+  dVar7 = (double)(param_2[1] - param_2[4]);
+  dVar6 = (double)(param_2[1] + param_2[4]);
+  dVar11 = (double)(*param_2 - param_2[3]);
+  dVar9 = (double)(*param_2 + param_2[3]);
+  local_c4 = param_2[2] - param_2[5];
+  local_94 = pfVar3[2];
+  fVar1 = param_2[2] + param_2[5];
+  local_9c = *pfVar3;
+  local_98 = pfVar3[1];
+  local_f0[2] = local_94 + local_c4;
+  local_dc = local_94 + local_c4;
+  local_d0 = local_94 + local_c4;
+  local_c4 = local_94 + local_c4;
+  local_b8 = local_94 + fVar1;
+  local_f0[0] = local_9c + (float)(dVar11 * dVar8 - (double)(float)(dVar7 * dVar10));
+  local_f0[3] = local_9c + (float)(dVar9 * dVar8 - (double)(float)(dVar7 * dVar10));
+  local_cc = local_9c + (float)(dVar9 * dVar8 - (double)(float)(dVar6 * dVar10));
+  local_f0[1] = local_98 + (float)(dVar11 * dVar10 + (double)(float)(dVar7 * dVar8));
+  local_e0 = local_98 + (float)(dVar9 * dVar10 + (double)(float)(dVar7 * dVar8));
+  local_d8 = local_9c + (float)(dVar11 * dVar8 - (double)(float)(dVar6 * dVar10));
+  local_d4 = local_98 + (float)(dVar11 * dVar10 + (double)(float)(dVar6 * dVar8));
+  lVar4 = 0xc;
+  piVar5 = &DAT_8204cf04;
+  local_ac = local_94 + fVar1;
+  local_c8 = local_98 + (float)(dVar9 * dVar10 + (double)(float)(dVar6 * dVar8));
+  local_c0 = local_9c + (float)(dVar11 * dVar8 - (double)(float)(dVar7 * dVar10));
+  local_bc = local_98 + (float)(dVar11 * dVar10 + (double)(float)(dVar7 * dVar8));
+  local_a0 = local_94 + fVar1;
+  local_94 = local_94 + fVar1;
+  local_b4 = local_9c + (float)(dVar9 * dVar8 - (double)(float)(dVar7 * dVar10));
+  local_b0 = local_98 + (float)(dVar9 * dVar10 + (double)(float)(dVar7 * dVar8));
+  local_a4 = local_98 + (float)(dVar11 * dVar10 + (double)(float)(dVar6 * dVar8));
+  local_a8 = local_9c + (float)(dVar11 * dVar8 - (double)(float)(dVar6 * dVar10));
+  local_9c = local_9c + (float)(dVar9 * dVar8 - (double)(float)(dVar6 * dVar10));
+  local_98 = local_98 + (float)(dVar9 * dVar10 + (double)(float)(dVar6 * dVar8));
+  do {
+    piVar2 = piVar5 + 1;
+    piVar5 = piVar5 + 2;
+    CL_AddDebugLine(local_f0 + *piVar2 * 3,local_f0 + *piVar5 * 3,param_4,param_5,param_6,0);
+    lVar4 = lVar4 + -1;
+  } while (lVar4 != 0);
+  FUN_82c7e9b8();
+  return;
 }
 
 
 // 08249FC58  CG_DebugBoxOriented  (cgame/cg_drawtools.cpp:628)
 
-/* WARNING: Removing unreachable block (ram,0x8249fcd4) */
-/* WARNING: Removing unreachable block (ram,0x8249fca8) */
-/* WARNING: Removing unreachable block (ram,0x8249fcfc) */
-
-void CG_DebugBoxOriented(undefined8 param_1,float *param_2,undefined8 param_3)
+void CG_DebugBoxOriented(undefined8 param_1,float *param_2,undefined8 param_3,undefined8 param_4,
+                        undefined8 param_5,undefined8 param_6)
 
 {
-  undefined1 local_d0 [16];
-  float local_c0;
-  float local_bc;
+  float fVar1;
+  float fVar2;
+  int *piVar3;
+  float *pfVar4;
+  float *pfVar5;
+  uint uVar7;
+  longlong lVar6;
+  float *pfVar8;
+  int *piVar9;
+  double dVar10;
+  double dVar11;
+  double dVar12;
+  float local_d0;
+  float local_cc;
+  float local_c8;
+  undefined1 local_c0 [8];
+  float local_b8 [46];
   
-  FUN_82c7e514();
-  local_c0 = param_2[3] * -1.0 + *param_2;
-  local_bc = param_2[4] * -1.0 + param_2[1];
-                    /* WARNING: Subroutine does not return */
-  MatrixTransformVector(&local_c0,param_3,local_d0);
+  pfVar4 = (float *)FUN_82c7e514();
+  dVar11 = -1.0;
+  dVar12 = 1.0;
+  uVar7 = 0;
+  pfVar8 = local_b8;
+  do {
+    dVar10 = dVar11;
+    if ((uVar7 & 1) != 0) {
+      dVar10 = dVar12;
+    }
+    pfVar5 = pfVar8 + -2;
+    pfVar8[-2] = (float)((double)param_2[3] * dVar10 + (double)*param_2);
+    dVar10 = dVar11;
+    if ((uVar7 & 2) != 0) {
+      dVar10 = dVar12;
+    }
+    pfVar8[-1] = (float)((double)param_2[4] * dVar10 + (double)param_2[1]);
+    dVar10 = dVar11;
+    if ((uVar7 & 4) != 0) {
+      dVar10 = dVar12;
+    }
+    *pfVar8 = (float)((double)param_2[5] * dVar10 + (double)param_2[2]);
+    MatrixTransformVector(pfVar5,param_3,&local_d0);
+    fVar1 = *pfVar4;
+    uVar7 = uVar7 + 1;
+    pfVar8[-1] = local_cc;
+    *pfVar8 = local_c8;
+    *pfVar5 = local_d0;
+    fVar2 = pfVar4[1];
+    *pfVar5 = local_d0 + fVar1;
+    fVar1 = pfVar4[2];
+    pfVar8[-1] = pfVar8[-1] + fVar2;
+    *pfVar8 = *pfVar8 + fVar1;
+    pfVar8 = pfVar8 + 3;
+  } while (uVar7 < 8);
+  lVar6 = 0xc;
+  piVar9 = (int *)&UNK_8204cf64;
+  do {
+    piVar3 = piVar9 + 1;
+    piVar9 = piVar9 + 2;
+    CL_AddDebugLine(local_c0 + *piVar3 * 0xc,local_c0 + *piVar9 * 0xc,param_4,param_5,param_6,0);
+    lVar6 = lVar6 + -1;
+  } while (lVar6 != 0);
+  return;
 }
 
 
 // 08249FDF0  CG_DebugCircle  (cgame/cg_drawtools.cpp:665)
 
-void CG_DebugCircle(void)
+void CG_DebugCircle(undefined8 param_1,undefined8 param_2,float *param_3,undefined8 param_4,
+                   undefined8 param_5,undefined8 param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  float *pfVar4;
+  float *pfVar5;
+  uint uVar6;
+  undefined1 *puVar7;
+  float *pfVar8;
+  double extraout_f1;
+  double dVar9;
+  double _X;
+  double dVar10;
+  double dVar11;
+  double dVar12;
+  double dVar13;
+  double dVar14;
+  double dVar15;
+  undefined8 local_160;
+  float local_158;
+  float local_150;
+  float local_14c;
+  float local_148;
+  float local_140;
+  float local_13c;
+  float local_138;
+  float fStack_134;
+  undefined1 local_130 [304];
+  
   FUN_82c7e520();
+  pfVar5 = (float *)FUN_82c7e980();
+  local_14c = param_3[1];
+  local_150 = *param_3;
+  fVar1 = param_3[2];
+  fVar2 = SQRT(fVar1 * fVar1 + local_150 * local_150 + local_14c * local_14c);
+  local_148 = 1.0;
+  if (-fVar2 < 0.0) {
+    local_148 = fVar2;
+  }
+  local_148 = 1.0 / local_148;
+  local_150 = local_150 * local_148;
+  local_14c = local_148 * local_14c;
+  local_148 = local_148 * fVar1;
+  dVar15 = extraout_f1;
+  PerpendicularVector(&local_150,&local_140);
+  Vec3Cross(&local_150,&local_140,&local_160);
+  uVar6 = 0;
+  pfVar8 = &fStack_134;
+  dVar14 = 0.39269909262657166;
+  dVar13 = (double)local_158;
+  dVar12 = (double)local_160._4_4_;
+  dVar11 = (double)local_160._0_4_;
+  do {
+    local_160 = (ulonglong)uVar6;
+    _X = (double)(float)((double)local_160 * dVar14);
+    dVar9 = sin(_X);
+    dVar10 = (double)(float)((double)(float)dVar9 * dVar15);
+    dVar9 = cos(_X);
+    fVar1 = (float)(dVar11 * dVar10 + (double)*pfVar5);
+    fVar2 = pfVar5[1];
+    fVar3 = pfVar5[2];
+    pfVar8[1] = fVar1;
+    uVar6 = uVar6 + 1;
+    pfVar8[2] = (float)(dVar12 * dVar10 + (double)fVar2);
+    pfVar8[3] = (float)(dVar13 * dVar10 + (double)fVar3);
+    fVar2 = (float)((double)(float)dVar9 * dVar15);
+    pfVar8[1] = local_140 * fVar2 + fVar1;
+    pfVar8[2] = local_13c * fVar2 + pfVar8[2];
+    pfVar4 = pfVar8 + 3;
+    pfVar8 = pfVar8 + 3;
+    *pfVar8 = local_138 * fVar2 + *pfVar4;
+  } while (uVar6 < 0x10);
+  uVar6 = 0;
+  puVar7 = local_130;
+  do {
+    uVar6 = uVar6 + 1;
+    CL_AddDebugLine(puVar7,local_130 + ((uVar6 & 0xf) + (uVar6 & 0xf) * 2) * 4,param_4,param_5,
+                    param_6,0);
+    puVar7 = puVar7 + 0xc;
+  } while (uVar6 < 0x10);
+  FUN_82c7e9cc();
+  return;
 }
 
 
@@ -583,71 +989,583 @@ void CG_DebugSemiCircle(undefined8 param_1,undefined8 param_2,float *param_3,flo
 
 // 0824A00E8  CG_DebugCone  (cgame/cg_drawtools.cpp:725)
 
-void CG_DebugCone(void)
+void CG_DebugCone(undefined8 param_1,double param_2,undefined8 param_3,float *param_4,
+                 undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
+                 undefined8 param_9)
 
 {
-                    /* WARNING: Subroutine does not return */
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  float *pfVar4;
+  float *pfVar5;
+  uint uVar6;
+  undefined1 *puVar7;
+  float *pfVar8;
+  double extraout_f1;
+  double dVar9;
+  double _X;
+  double dVar10;
+  double dVar11;
+  double dVar12;
+  double dVar13;
+  double dVar14;
+  double dVar15;
+  float local_170;
+  float local_16c;
+  float local_168;
+  undefined8 local_160;
+  float local_158;
+  float local_150;
+  float local_14c;
+  float local_148;
+  float local_140;
+  float local_13c;
+  float local_138;
+  float fStack_134;
+  undefined1 local_130 [304];
+  
   FUN_82c7e520();
+  pfVar5 = (float *)FUN_82c7e980();
+  local_170 = *param_4;
+  fVar1 = SQRT(param_4[2] * param_4[2] + local_170 * local_170 + param_4[1] * param_4[1]);
+  local_168 = 1.0;
+  if (-fVar1 < 0.0) {
+    local_168 = fVar1;
+  }
+  local_168 = 1.0 / local_168;
+  local_170 = local_170 * local_168;
+  local_16c = local_168 * param_4[1];
+  local_168 = local_168 * param_4[2];
+  dVar15 = extraout_f1;
+  PerpendicularVector(&local_170,&local_150);
+  Vec3Cross(&local_170,&local_150,&local_160);
+  uVar6 = 0;
+  pfVar8 = &fStack_134;
+  local_140 = (float)((double)local_170 * param_2 + (double)*pfVar5);
+  local_13c = (float)((double)local_16c * param_2 + (double)pfVar5[1]);
+  local_138 = (float)((double)local_168 * param_2 + (double)pfVar5[2]);
+  dVar14 = 0.39269909262657166;
+  dVar13 = (double)local_158;
+  dVar12 = (double)local_160._4_4_;
+  dVar11 = (double)local_160._0_4_;
+  do {
+    local_160 = (ulonglong)uVar6;
+    _X = (double)(float)((double)local_160 * dVar14);
+    dVar9 = sin(_X);
+    dVar10 = (double)(float)((double)(float)dVar9 * dVar15);
+    dVar9 = cos(_X);
+    fVar1 = (float)(dVar11 * dVar10 + (double)*pfVar5);
+    fVar2 = pfVar5[1];
+    fVar3 = pfVar5[2];
+    pfVar8[1] = fVar1;
+    uVar6 = uVar6 + 1;
+    pfVar8[2] = (float)(dVar12 * dVar10 + (double)fVar2);
+    pfVar8[3] = (float)(dVar13 * dVar10 + (double)fVar3);
+    fVar2 = (float)((double)(float)dVar9 * dVar15);
+    pfVar8[1] = local_150 * fVar2 + fVar1;
+    pfVar8[2] = local_14c * fVar2 + pfVar8[2];
+    pfVar4 = pfVar8 + 3;
+    pfVar8 = pfVar8 + 3;
+    *pfVar8 = local_148 * fVar2 + *pfVar4;
+  } while (uVar6 < 0x10);
+  uVar6 = 0;
+  puVar7 = local_130;
+  do {
+    uVar6 = uVar6 + 1;
+    CL_AddDebugLine(puVar7,local_130 + ((uVar6 & 0xf) + (uVar6 & 0xf) * 2) * 4,param_7,param_8,
+                    param_9,0);
+    CL_AddDebugLine(puVar7,&local_140,param_7,param_8,param_9,0);
+    puVar7 = puVar7 + 0xc;
+  } while (uVar6 < 0x10);
+  FUN_82c7e9cc();
+  return;
 }
 
 
 // 0824A02E8  CG_DebugSphere  (cgame/cg_drawtools.cpp:766)
 
-void CG_DebugSphere(void)
+void CG_DebugSphere(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+                   undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined8 uVar1;
+  undefined8 extraout_f1;
+  undefined8 uVar2;
+  undefined4 local_60;
+  undefined4 local_5c;
+  undefined4 local_58;
+  undefined4 local_54;
+  undefined4 local_50;
+  undefined4 local_4c;
+  undefined4 local_48;
+  undefined4 local_44;
+  undefined4 local_40;
+  
+  uVar1 = FUN_82c7e528();
+  local_60 = 0x3f800000;
+  local_5c = 0;
+  local_58 = 0;
+  local_54 = 0;
+  local_50 = 0x3f800000;
+  local_4c = 0;
+  local_48 = 0;
+  local_44 = 0;
+  local_40 = 0x3f800000;
+  uVar2 = extraout_f1;
+  CG_DebugCircle(uVar1,param_2,&local_60,param_3,param_4,param_5);
+  CG_DebugCircle(uVar2,uVar1,param_2,&local_54,param_3,param_4,param_5);
+  CG_DebugCircle(uVar2,uVar1,param_2,&local_48,param_3,param_4,param_5);
+  return;
 }
 
 
 // 0824A0398  CG_DebugArc  (cgame/cg_drawtools.cpp:780)
 
-void CG_DebugArc(void)
+void CG_DebugArc(undefined8 param_1,double param_2,double param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
+  float fVar1;
+  float fVar2;
+  float *pfVar3;
+  undefined1 *puVar4;
+  undefined8 in_r7;
+  undefined8 in_r8;
+  undefined8 in_r9;
+  float *pfVar5;
+  uint uVar7;
+  longlong lVar6;
+  double extraout_f1;
+  double dVar8;
+  double dVar9;
+  double _X;
+  double dVar10;
+  double dVar11;
+  double dVar12;
+  float fStack_134;
+  undefined1 local_130 [304];
+  
   FUN_82c7e520();
+  pfVar3 = (float *)FUN_82c7e980();
+  dVar12 = (double)((float)(param_3 - param_2) * 0.06666667);
+  if (dVar12 < 0.0) {
+    param_2 = (double)(float)(param_2 - 360.0);
+    dVar12 = (double)((float)(param_3 - param_2) * 0.06666667);
+  }
+  uVar7 = 0;
+  pfVar5 = &fStack_134;
+  dVar10 = 0.01745329238474369;
+  dVar11 = extraout_f1;
+  do {
+    _X = (double)(float)((double)(float)((double)uVar7 * dVar12 + param_2) * dVar10);
+    dVar8 = sin(_X);
+    dVar9 = (double)(float)dVar8;
+    dVar8 = cos(_X);
+    fVar1 = *pfVar3;
+    uVar7 = uVar7 + 1;
+    fVar2 = pfVar3[2];
+    pfVar5[2] = (float)(dVar9 * dVar11 + (double)pfVar3[1]);
+    pfVar5[1] = (float)((double)(float)dVar8 * dVar11 + (double)fVar1);
+    pfVar5 = pfVar5 + 3;
+    *pfVar5 = fVar2;
+  } while (uVar7 < 0x10);
+  lVar6 = 0xf;
+  puVar4 = local_130;
+  do {
+    CL_AddDebugLine(puVar4,puVar4 + 0xc,in_r7,in_r8,in_r9,0);
+    lVar6 = lVar6 + -1;
+    puVar4 = puVar4 + 0xc;
+  } while (lVar6 != 0);
+  FUN_82c7e9cc();
+  return;
+}
+
+
+// 0824A04B0  CG_DebugAxis  (cgame/cg_drawtools.cpp:812)
+
+void CG_DebugAxis(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+                 undefined8 param_5)
+
+{
+  float *pfVar1;
+  float *pfVar2;
+  double extraout_f1;
+  double dVar3;
+  float local_40;
+  float local_3c;
+  float local_38;
+  
+  pfVar1 = (float *)FUN_82c7e528();
+  pfVar2 = (float *)param_2;
+  local_40 = (float)((double)*pfVar1 * extraout_f1 + (double)*pfVar2);
+  local_3c = (float)((double)pfVar1[1] * extraout_f1 + (double)pfVar2[1]);
+  local_38 = (float)((double)pfVar1[2] * extraout_f1 + (double)pfVar2[2]);
+  dVar3 = extraout_f1;
+  CL_AddDebugLine(param_2,&local_40,0xffffffff82207e00);
+  local_40 = (float)(dVar3 * (double)pfVar1[3] + (double)*pfVar2);
+  local_3c = (float)((double)pfVar1[4] * dVar3 + (double)pfVar2[1]);
+  local_38 = (float)((double)pfVar1[5] * dVar3 + (double)pfVar2[2]);
+  CL_AddDebugLine(param_2,&local_40,0xffffffff82207dd0,param_4,param_5,0);
+  local_40 = (float)((double)pfVar1[6] * dVar3 + (double)*pfVar2);
+  local_3c = (float)((double)pfVar1[7] * dVar3 + (double)pfVar2[1]);
+  local_38 = (float)((double)pfVar1[8] * dVar3 + (double)pfVar2[2]);
+  CL_AddDebugLine(param_2,&local_40,0xffffffff82207de0,param_4,param_5,0);
+  return;
 }
 
 
 // 0824A05C8  CG_DebugCylinder  (cgame/cg_drawtools.cpp:827)
 
-void CG_DebugCylinder(void)
+void CG_DebugCylinder(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+                     undefined8 param_5,undefined8 param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  float *pfVar4;
+  float *pfVar5;
+  double extraout_f1;
+  double dVar6;
+  double dVar7;
+  float local_110;
+  float local_10c;
+  float local_108;
+  float local_104;
+  float local_100;
+  float local_fc;
+  float local_f8;
+  float local_f4;
+  float local_f0;
+  float local_e0;
+  float local_dc;
+  float local_d8;
+  float local_d4;
+  float local_d0;
+  float local_cc;
+  float local_c8;
+  float local_c4;
+  float local_c0;
+  float local_bc;
+  float local_b8;
+  float local_b4;
+  float local_b0;
+  float local_ac;
+  float local_a8;
+  float local_a4;
+  float local_a0;
+  float local_9c;
+  float local_98;
+  float local_94;
+  float local_90;
+  float local_8c;
+  float local_88;
+  float local_84;
+  
   FUN_82c7e524();
+  pfVar5 = (float *)FUN_82c7e974();
+  pfVar4 = (float *)param_2;
+  local_f4 = pfVar4[1] - pfVar5[1];
+  local_f0 = pfVar4[2] - pfVar5[2];
+  local_f8 = *pfVar4 - *pfVar5;
+  fVar2 = SQRT(local_f8 * local_f8 + local_f0 * local_f0 + local_f4 * local_f4);
+  fVar1 = 1.0;
+  if (-fVar2 < 0.0) {
+    fVar1 = fVar2;
+  }
+  fVar1 = 1.0 / fVar1;
+  local_f8 = local_f8 * fVar1;
+  local_f4 = local_f4 * fVar1;
+  local_f0 = local_f0 * fVar1;
+  dVar7 = extraout_f1;
+  PerpendicularVector(&local_f8,&local_110);
+  Vec3Cross(&local_f8,&local_110,&local_104);
+  CG_DebugCircle(dVar7,pfVar5);
+  CG_DebugCircle(dVar7,param_2);
+  dVar6 = -dVar7;
+  local_e0 = (float)((double)local_110 * dVar7);
+  local_dc = (float)((double)local_10c * dVar7);
+  local_d8 = (float)((double)local_108 * dVar7);
+  local_c8 = (float)((double)local_104 * dVar7);
+  local_c4 = (float)((double)local_100 * dVar7);
+  local_c0 = (float)((double)local_fc * dVar7);
+  local_d4 = (float)(dVar6 * (double)local_110);
+  local_d0 = (float)(dVar6 * (double)local_10c);
+  local_cc = (float)(dVar6 * (double)local_108);
+  local_bc = (float)(dVar6 * (double)local_104);
+  local_b8 = (float)(dVar6 * (double)local_100);
+  local_b4 = (float)(dVar6 * (double)local_fc);
+  local_8c = *pfVar5;
+  local_88 = pfVar5[1];
+  local_b0 = local_e0 + local_8c;
+  local_90 = pfVar5[2];
+  local_ac = local_88 + local_dc;
+  fVar1 = *pfVar4;
+  local_a8 = local_90 + local_d8;
+  fVar2 = pfVar4[1];
+  local_a4 = local_d4 + local_8c;
+  fVar3 = pfVar4[2];
+  local_a0 = local_d0 + local_88;
+  local_9c = local_cc + local_90;
+  local_94 = local_c4 + local_88;
+  local_88 = local_b8 + local_88;
+  local_98 = local_c8 + local_8c;
+  local_e0 = local_e0 + fVar1;
+  local_dc = fVar2 + local_dc;
+  local_8c = local_bc + local_8c;
+  local_d8 = fVar3 + local_d8;
+  local_d4 = local_d4 + fVar1;
+  local_84 = local_b4 + local_90;
+  local_90 = local_c0 + local_90;
+  local_d0 = local_d0 + fVar2;
+  local_cc = local_cc + fVar3;
+  local_c8 = local_c8 + fVar1;
+  local_c4 = local_c4 + fVar2;
+  local_c0 = local_c0 + fVar3;
+  local_bc = local_bc + fVar1;
+  local_b8 = local_b8 + fVar2;
+  local_b4 = local_b4 + fVar3;
+  CL_AddDebugLine(&local_b0,&local_e0,param_4,param_5,param_6,0);
+  CL_AddDebugLine(&local_a4,&local_d4,param_4,param_5,param_6,0);
+  CL_AddDebugLine(&local_98,&local_c8,param_4,param_5,param_6,0);
+  CL_AddDebugLine(&local_8c,&local_bc,param_4,param_5,param_6,0);
+  FUN_82c7e9c0();
+  return;
+}
+
+
+// 0824A0850  CG_DebugCapsule  (cgame/cg_drawtools.cpp:858)
+
+void CG_DebugCapsule(undefined8 param_1,undefined8 param_2)
+
+{
+  float *pfVar1;
+  float fVar2;
+  float fVar3;
+  float *pfVar4;
+  undefined8 extraout_f1;
+  undefined8 uVar5;
+  undefined1 auStack_60 [12];
+  undefined1 auStack_54 [12];
+  float local_48;
+  float local_44;
+  float local_40;
+  
+  pfVar4 = (float *)FUN_82c7e524();
+  pfVar1 = (float *)param_2;
+  local_44 = pfVar1[1] - pfVar4[1];
+  local_40 = pfVar1[2] - pfVar4[2];
+  local_48 = *pfVar1 - *pfVar4;
+  fVar3 = SQRT(local_48 * local_48 + local_40 * local_40 + local_44 * local_44);
+  fVar2 = 1.0;
+  if (-fVar3 < 0.0) {
+    fVar2 = fVar3;
+  }
+  fVar2 = 1.0 / fVar2;
+  local_48 = local_48 * fVar2;
+  local_44 = local_44 * fVar2;
+  local_40 = local_40 * fVar2;
+  uVar5 = extraout_f1;
+  PerpendicularVector(&local_48,auStack_60);
+  Vec3Cross(&local_48,auStack_60,auStack_54);
+  CG_DebugCylinder(uVar5,pfVar4,param_2);
+  CG_DebugSemiCircle(uVar5,pfVar4);
+  CG_DebugSemiCircle(uVar5,pfVar4);
+  CG_DebugSemiCircle(uVar5,param_2);
+  CG_DebugSemiCircle(uVar5,param_2);
+  return;
 }
 
 
 // 0824A09C8  CG_WorldDirToScreenPosReal  (cgame/cg_drawtools.cpp:880)
 
-void CG_WorldDirToScreenPosReal(void)
+undefined8
+CG_WorldDirToScreenPosReal(undefined8 param_1,int param_2,ulonglong param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  float fVar1;
+  float fVar2;
+  undefined8 uVar3;
+  int iVar4;
+  float *pfVar5;
+  float local_50;
+  float local_4c;
+  float local_48;
+  
+  uVar3 = FUN_82c7e520();
+  if ((param_3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8204ce50,0x379,0,0xffffffff82000c0c,0xffffffff8204cfdc);
+  }
+  if ((param_4 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8204ce50,0x37a,0,0xffffffff82000c0c,0xffffffff8204cfcc);
+  }
+  iVar4 = CG_GetLocalClientGlobals(uVar3);
+  MatrixTransposeTransformVector(param_3,iVar4 + 0x6d260,&local_50);
+  pfVar5 = (float *)param_4;
+  if (0.0 < local_50) {
+    uVar3 = 1;
+    *pfVar5 = -((local_4c / *(float *)(iVar4 + 0x6d24c)) * (1.0 / local_50) - 1.0) *
+              *(float *)(param_2 + 0x20) * 0.5;
+    pfVar5[1] = -((local_48 / *(float *)(iVar4 + 0x6d250)) * (1.0 / local_50) - 1.0) *
+                *(float *)(param_2 + 0x24) * 0.5;
+  }
+  else {
+    uVar3 = 0;
+    local_4c = -local_4c;
+    local_48 = -local_48;
+    *pfVar5 = local_4c;
+    pfVar5[1] = local_48;
+    if (local_4c == 0.0) {
+      *pfVar5 = *(float *)(param_2 + 0x20) * 0.5;
+      fVar1 = *(float *)(param_2 + 0x24) * 2.0;
+      if (local_48 < 0.0) {
+        fVar1 = -*(float *)(param_2 + 0x24);
+      }
+      pfVar5[1] = fVar1;
+    }
+    else if (local_48 == 0.0) {
+      fVar1 = *(float *)(param_2 + 0x20) * 2.0;
+      if (local_4c < 0.0) {
+        fVar1 = -*(float *)(param_2 + 0x20);
+      }
+      *pfVar5 = fVar1;
+      pfVar5[1] = *(float *)(param_2 + 0x24) * 0.5;
+    }
+    else {
+      fVar2 = ABS(*(float *)(param_2 + 0x24) / local_48);
+      fVar1 = ABS(*(float *)(param_2 + 0x20) / local_4c);
+      if (fVar2 - fVar1 < 0.0) {
+        fVar1 = fVar2;
+      }
+      *pfVar5 = local_4c * fVar1;
+      pfVar5[1] = local_48 * fVar1;
+      *pfVar5 = *(float *)(param_2 + 0x20) * 0.5 + local_4c * fVar1;
+      pfVar5[1] = *(float *)(param_2 + 0x24) * 0.5 + local_48 * fVar1;
+    }
+  }
+  return uVar3;
+}
+
+
+// 0824A0BC8  CG_WorldPosToScreenPosReal  (cgame/cg_drawtools.cpp:934)
+
+void CG_WorldPosToScreenPosReal
+               (undefined8 param_1,undefined8 param_2,float *param_3,undefined8 param_4)
+
+{
+  float fVar1;
+  float fVar2;
+  undefined8 uVar3;
+  int iVar4;
+  float local_40;
+  float local_3c;
+  float local_38;
+  
+  uVar3 = FUN_82c7e528();
+  iVar4 = CG_GetLocalClientGlobals();
+  local_40 = *param_3 - *(float *)(iVar4 + 0x6d254);
+  local_3c = param_3[1] - *(float *)(iVar4 + 0x6d258);
+  local_38 = param_3[2] - *(float *)(iVar4 + 0x6d25c);
+  fVar2 = SQRT(local_3c * local_3c + local_38 * local_38 + local_40 * local_40);
+  fVar1 = 1.0;
+  if (-fVar2 < 0.0) {
+    fVar1 = fVar2;
+  }
+  fVar1 = 1.0 / fVar1;
+  local_40 = fVar1 * local_40;
+  local_3c = fVar1 * local_3c;
+  local_38 = local_38 * fVar1;
+  CG_WorldDirToScreenPosReal(uVar3,param_2,&local_40,param_4);
+  return;
 }
 
 
 // 0824A0C78  CG_WorldDirToScreenPosVirtualCentered  (cgame/cg_drawtools.cpp:950)
 
-void CG_WorldDirToScreenPosVirtualCentered(void)
+void CG_WorldDirToScreenPosVirtualCentered(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  float fVar1;
+  float fVar2;
+  undefined8 uVar3;
+  int iVar4;
+  float *pfVar5;
+  
+  uVar3 = FUN_82c7e524();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8204ce50,0x3ba,0,0xffffffff82000c0c,0xffffffff8204cfdc);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8204ce50,0x3bb,0,0xffffffff82000c0c,0xffffffff8204cfcc);
+  }
+  iVar4 = ScrPlace_GetActivePlacement(uVar3);
+  CG_WorldDirToScreenPosReal(uVar3,iVar4,param_2,param_3);
+  pfVar5 = (float *)param_3;
+  fVar1 = -(*(float *)(iVar4 + 0x20) * 0.5 - *pfVar5);
+  *pfVar5 = fVar1;
+  fVar2 = -(*(float *)(iVar4 + 0x24) * 0.5 - pfVar5[1]);
+  pfVar5[1] = fVar2;
+  *pfVar5 = *(float *)(iVar4 + 0x10) * fVar1;
+  pfVar5[1] = *(float *)(iVar4 + 0x14) * fVar2;
+  return;
+}
+
+
+// 08249EDF8  CG_TeamColor  (cgame/cg_drawtools.cpp:970)
+
+void CG_TeamColor(ulonglong param_1,undefined8 param_2,undefined8 param_3)
+
+{
+  undefined8 uVar1;
+  undefined1 auStack_30 [32];
+  
+  if ((param_1 & 0xffffffff) < 4) {
+    if ((int)param_1 == 0) {
+      uVar1 = 0xffffffff8204cecc;
+    }
+    else if (param_1 == 1) {
+      uVar1 = 0xffffffff8204cec4;
+    }
+    else if (param_1 == 2) {
+      uVar1 = 0xffffffff8204ceb8;
+    }
+    else {
+      uVar1 = 0xffffffff8204ced4;
+    }
+    Com_sprintf(auStack_30,0x20,uVar1);
+    Dvar_GetUnpackedColorByName(auStack_30,param_3);
+    return;
+  }
+  uVar1 = va(0xffffffff8204cea4,param_1,param_3,param_2);
+  MyAssertHandler(0xffffffff8204ce50,0x3dd,0,uVar1);
+  return;
 }
 
 
 // 08249EEC0  CG_ClientNumOwnedByLocalPlayer  (cgame/cg_drawtools.cpp:998)
 
-void CG_ClientNumOwnedByLocalPlayer(void)
+undefined8 CG_ClientNumOwnedByLocalPlayer(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined8 uVar1;
+  int iVar2;
+  int iVar3;
+  
+  uVar1 = FUN_82c7e528();
+  iVar2 = CG_GetLocalClientGlobals();
+  if (0x23 < *(uint *)(iVar2 + 0x2eb4)) {
+    MyAssertHandler(0xffffffff8204ce50,0x3e9,0,0xffffffff82002770,*(uint *)(iVar2 + 0x2eb4),0x24);
+  }
+  if (0x23 < (param_2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff8204ce50,0x3ea,0,0xffffffff82025960,param_2,0x24);
+  }
+  iVar3 = CG_GetEntity(uVar1,param_2);
+  if (((((*(uint *)(iVar3 + 0x1c4) & 1) == 0) || (*(int *)(iVar3 + 200) != 0x12)) ||
+      (iVar3 = *(int *)(iVar3 + 0x13c), iVar3 < 0)) ||
+     ((0xb < iVar3 || (uVar1 = 1, *(int *)(iVar2 + 0x2eb4) != iVar3)))) {
+    uVar1 = 0;
+  }
+  return uVar1;
 }
 
 
@@ -671,11 +1589,9 @@ void CG_RelativeTeamColor
   uVar6 = FUN_82c7e514();
   iVar7 = CG_GetLocalClientGlobals();
   if (0x23 < (param_2 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8204ce50,0x404,0,0xffffffff82025960,param_2,0x24);
   }
   if (0x23 < *(uint *)(iVar7 + 0x2eb4)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8204ce50,0x405,0,0xffffffff82002770,*(uint *)(iVar7 + 0x2eb4),0x24);
   }
   iVar8 = *(int *)(iVar7 + 0x2eb4);
@@ -692,7 +1608,6 @@ void CG_RelativeTeamColor
   if (((iVar8 == 3) && (*(int *)(iVar7 + 0x2e80) != 0)) && (*(int *)(iVar7 + 0x80998) == 0)) {
     uVar2 = *(uint *)(*(int *)(iVar7 + 0x2e80) + 0x154);
     if (0x23 < uVar2) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff8204ce50,0x41b,0,0xffffffff8204d010,uVar2,0x24);
     }
     iVar7 = *(int *)(uVar2 * 0x59c + iVar7 + 0xbf988);
@@ -730,10 +1645,132 @@ LAB_824a0f58:
 
 // 0824A0F78  CG_RelativeTeamBackground  (cgame/cg_drawtools.cpp:1081)
 
-void CG_RelativeTeamBackground(void)
+undefined4 CG_RelativeTeamBackground(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  int iVar1;
+  uint uVar2;
+  bool bVar3;
+  int iVar4;
+  undefined8 uVar5;
+  int iVar6;
+  char cVar8;
+  undefined4 uVar7;
+  
+  uVar5 = FUN_82c7e520();
+  iVar6 = CG_GetLocalClientGlobals();
+  if (0x23 < (param_2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff8204ce50,0x441,0,0xffffffff82025960,param_2,0x24);
+  }
+  if (0x23 < *(uint *)(iVar6 + 0x2eb4)) {
+    MyAssertHandler(0xffffffff8204ce50,0x442,0,0xffffffff82002770,*(uint *)(iVar6 + 0x2eb4),0x24);
+  }
+  iVar1 = *(int *)(iVar6 + 0x2eb4);
+  iVar4 = (int)param_2 * 0x59c + iVar6;
+  CL_ControllerIndexFromClientNum(uVar5);
+  if (*(int *)(iVar4 + 0xbf988) == 3) {
+    bVar3 = true;
+  }
+  else {
+    iVar1 = *(int *)(iVar1 * 0x59c + iVar6 + 0xbf988);
+    if (((iVar1 == 3) && (*(int *)(iVar6 + 0x2e80) != 0)) && (*(int *)(iVar6 + 0x80998) == 0)) {
+      uVar2 = *(uint *)(*(int *)(iVar6 + 0x2e80) + 0x154);
+      if (0x23 < uVar2) {
+        MyAssertHandler(0xffffffff8204ce50,0x452,0,0xffffffff8204d010,uVar2,0x24);
+      }
+      iVar6 = *(int *)(uVar2 * 0x59c + iVar6 + 0xbf988);
+      if ((iVar6 == 0) || (bVar3 = true, iVar6 != *(int *)(iVar4 + 0xbf988))) {
+        bVar3 = false;
+      }
+    }
+    else {
+      if ((int)param_2 != *(int *)(iVar6 + 0x2eb4)) {
+        if ((iVar1 == 0) || (bVar3 = true, iVar1 != *(int *)(iVar4 + 0xbf988))) {
+          bVar3 = false;
+        }
+        if (!bVar3) {
+          iVar6 = CG_ClientNumOwnedByLocalPlayer(uVar5,param_2);
+          bVar3 = false;
+          if (iVar6 == 0) goto LAB_824a1108;
+        }
+      }
+      bVar3 = true;
+    }
+  }
+LAB_824a1108:
+  if (bVar3) {
+    if ((*(int *)(iVar4 + 0xbff00) == 0) || (cVar8 = Material_IsDefault(), cVar8 != '\0')) {
+      uVar7 = *(undefined4 *)(iVar4 + 0xbfef8);
+    }
+    else {
+      uVar7 = *(undefined4 *)(iVar4 + 0xbff00);
+    }
+  }
+  else if ((*(int *)(iVar4 + 0xbff04) == 0) || (cVar8 = Material_IsDefault(), cVar8 != '\0')) {
+    uVar7 = *(undefined4 *)(iVar4 + 0xbfefc);
+  }
+  else {
+    uVar7 = *(undefined4 *)(iVar4 + 0xbff04);
+  }
+  return uVar7;
+}
+
+
+// 08249EF90  CG_UpdateNameplateMaterials  (cgame/cg_drawtools.cpp:1125)
+
+void CG_UpdateNameplateMaterials(undefined8 param_1,ulonglong param_2)
+
+{
+  int iVar2;
+  undefined8 uVar1;
+  undefined4 uVar3;
+  ulonglong uVar4;
+  
+  FUN_82c7e524();
+  iVar2 = CG_GetLocalClientGlobals();
+  if (0x23 < (param_2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff8204ce50,0x46d,0,0xffffffff82025960,param_2,0x24);
+  }
+  iVar2 = (int)param_2 * 0x59c + iVar2;
+  uVar4 = (ulonglong)*(byte *)(iVar2 + 0xbfef4);
+  if ((uVar4 != *(byte *)(iVar2 + 0xbfef6)) || (*(int *)(iVar2 + 0xbfef8) == 0)) {
+    if (uVar4 == 0) {
+      *(undefined4 *)(iVar2 + 0xbfef8) = DAT_82fc8dd0;
+      *(undefined4 *)(iVar2 + 0xbff00) = DAT_82fc8dd8;
+    }
+    else {
+      uVar1 = CL_GetConfigString(uVar4 + 0xca2);
+      uVar4 = Colorblind_MaterialAlternative();
+      if ((uVar4 & 0xffffffff) == 0) {
+        uVar4 = 0xffffffff82002ee0;
+      }
+      uVar3 = Material_RegisterHandle(uVar1,7);
+      *(undefined4 *)(iVar2 + 0xbfef8) = uVar3;
+      uVar3 = Material_RegisterHandle(uVar4,7);
+      *(undefined4 *)(iVar2 + 0xbff00) = uVar3;
+    }
+    *(byte *)(iVar2 + 0xbfef6) = *(byte *)(iVar2 + 0xbfef4);
+  }
+  uVar4 = (ulonglong)*(byte *)(iVar2 + 0xbfef5);
+  if ((uVar4 != *(byte *)(iVar2 + 0xbfef7)) || (*(int *)(iVar2 + 0xbfefc) == 0)) {
+    if (uVar4 == 0) {
+      *(undefined4 *)(iVar2 + 0xbfefc) = DAT_82fc8dcc;
+      *(undefined4 *)(iVar2 + 0xbff04) = DAT_82fc8dd4;
+      *(undefined1 *)(iVar2 + 0xbfef7) = *(undefined1 *)(iVar2 + 0xbfef5);
+    }
+    else {
+      uVar1 = CL_GetConfigString(uVar4 + 0xca2);
+      uVar4 = Colorblind_MaterialAlternative();
+      if ((uVar4 & 0xffffffff) == 0) {
+        uVar4 = 0xffffffff82002ee0;
+      }
+      uVar3 = Material_RegisterHandle(uVar1,7);
+      *(undefined4 *)(iVar2 + 0xbfefc) = uVar3;
+      uVar3 = Material_RegisterHandle(uVar4,7);
+      *(undefined4 *)(iVar2 + 0xbff04) = uVar3;
+      *(undefined1 *)(iVar2 + 0xbfef7) = *(undefined1 *)(iVar2 + 0xbfef5);
+    }
+  }
+  return;
 }
 

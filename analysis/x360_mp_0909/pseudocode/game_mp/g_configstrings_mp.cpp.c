@@ -2,11 +2,57 @@
 
 // 0823563E0  G_LocalizedStringIndex  (game_mp/g_configstrings_mp.cpp:14)
 
-void G_LocalizedStringIndex(void)
+undefined8 G_LocalizedStringIndex(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  char *pcVar3;
+  undefined8 uVar1;
+  int iVar4;
+  longlong lVar2;
+  char cVar5;
+  undefined *puVar6;
+  uint uVar7;
+  
+  pcVar3 = (char *)FUN_82c7e520();
+  if (pcVar3 == (char *)0x0) {
+    MyAssertHandler(0xffffffff820110c0,0x14,0,0xffffffff82000c0c,0xffffffff8201111c);
+  }
+  if (*pcVar3 == '\0') {
+    uVar1 = 0;
+  }
+  else {
+    iVar4 = NetConstStrings_IsPrecacheAllowed();
+    if (iVar4 == 0) {
+      lVar2 = NetConstStrings_IsPrecacheAllowed();
+      uVar1 = G_FindConfigstringIndex
+                        (pcVar3,0x198,0x1ff,-(uint)(lVar2 != 0) & DAT_83a126a8,
+                         PTR_s_localized_string_82d06d90,-lVar2);
+    }
+    else {
+      lVar2 = NetConstStrings_IsPrecacheAllowed();
+      puVar6 = PTR_s_localized_string_82d06d90;
+      uVar7 = -(uint)(lVar2 != 0) & DAT_83a126a8;
+      if (uVar7 == 0) {
+        cVar5 = DevDvar_GetBool(DAT_84383568,0);
+        if (cVar5 == '\0') {
+          uVar7 = 1;
+        }
+        else {
+          cVar5 = DevDvar_GetBool(DAT_84383564,0);
+          puVar6 = (undefined *)(-(uint)(cVar5 != '\0') & (uint)puVar6);
+        }
+      }
+      uVar1 = G_FindConfigstringIndex(pcVar3,0x198,0x1ff,uVar7,puVar6);
+      if (((((int)uVar1 == 0) && (uVar7 == 0)) &&
+          (cVar5 = DevDvar_GetBool(DAT_84383568,0), cVar5 != '\0')) &&
+         ((cVar5 = DevDvar_GetBool(DAT_84383564,0), cVar5 == '\0' &&
+          (uVar1 = G_FindConfigstringIndex(pcVar3,0x198,0x1ff,1,PTR_s_localized_string_82d06d90),
+          (int)uVar1 != 0)))) {
+        Com_PrintError(1,0xffffffff8201109c,PTR_s_localized_string_82d06d90,pcVar3);
+      }
+    }
+  }
+  return uVar1;
 }
 
 
@@ -16,7 +62,6 @@ void G_DevStringIndex(ulonglong param_1)
 
 {
   if ((param_1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820110c0,0x44,0,0xffffffff82000c0c,0xffffffff8201111c);
   }
   G_FindConfigstringIndex(param_1,0xcf2,0x80,1,0xffffffff82011138);
@@ -29,8 +74,18 @@ void G_DevStringIndex(ulonglong param_1)
 void G_ClearDevStringsAfterIndex(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  ulonglong uVar1;
+  ulonglong uVar2;
+  
+  uVar2 = FUN_82c7e524();
+  while (uVar1 = uVar2 + 1, (uVar1 & 0xffffffff) < 0x80) {
+    if (0x7f < (int)uVar1) {
+      MyAssertHandler(0xffffffff820101d0,0x32b,0,0xffffffff82000c0c,0xffffffff82010228);
+    }
+    SV_SetConfigstring(uVar2 + 0xcf3,0xffffffff82002ee0);
+    uVar2 = uVar1;
+  }
+  return;
 }
 
 
@@ -42,7 +97,6 @@ void G_MpAnimIndex(ulonglong param_1)
   longlong lVar1;
   
   if ((param_1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820110c0,0x58,0,0xffffffff82000c0c,0xffffffff82000c10);
   }
   lVar1 = NetConstStrings_IsPrecacheAllowed();
@@ -59,7 +113,6 @@ void G_StatusIconIndex(ulonglong param_1)
   longlong lVar1;
   
   if ((param_1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820110c0,0x5f,0,0xffffffff82000c0c,0xffffffff82000c10);
   }
   lVar1 = NetConstStrings_IsPrecacheAllowed();
@@ -76,7 +129,6 @@ void G_NameplateMaterialIndex(ulonglong param_1)
   longlong lVar1;
   
   if ((param_1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820110c0,0x66,0,0xffffffff82000c0c,0xffffffff82000c10);
   }
   lVar1 = NetConstStrings_IsPrecacheAllowed();
@@ -93,7 +145,6 @@ void G_MinimapIconIndex(ulonglong param_1)
   longlong lVar1;
   
   if ((param_1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820110c0,0x6d,0,0xffffffff82000c0c,0xffffffff82000c10);
   }
   lVar1 = NetConstStrings_IsPrecacheAllowed();
@@ -113,7 +164,6 @@ ushort G_SoundAliasIndex(ulonglong param_1)
   ushort local_20 [8];
   
   if ((param_1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820110c0,0x74,0,0xffffffff82000c0c,0xffffffff82000c10);
   }
   iVar2 = NetConstStrings_SV_GetSoundAliasStringIndex(param_1,local_20);

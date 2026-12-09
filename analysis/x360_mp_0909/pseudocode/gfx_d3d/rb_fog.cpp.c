@@ -29,15 +29,15 @@ void R_DecodeFogColor(byte *param_1,float *param_2,float *param_3)
 
 // 082AEBD48  R_SetFrameFog  (gfx_d3d/rb_fog.cpp:33)
 
-/* WARNING: Removing unreachable block (ram,0x82aec22c) */
-/* WARNING: Removing unreachable block (ram,0x82aec10c) */
-/* WARNING: Removing unreachable block (ram,0x82aec08c) */
-/* WARNING: Removing unreachable block (ram,0x82aebef4) */
-/* WARNING: Removing unreachable block (ram,0x82aebfb0) */
-/* WARNING: Removing unreachable block (ram,0x82aec0c4) */
 /* WARNING: Removing unreachable block (ram,0x82aec154) */
-/* WARNING: Removing unreachable block (ram,0x82aebd88) */
+/* WARNING: Removing unreachable block (ram,0x82aec0c4) */
+/* WARNING: Removing unreachable block (ram,0x82aebfb0) */
 /* WARNING: Removing unreachable block (ram,0x82aebeac) */
+/* WARNING: Removing unreachable block (ram,0x82aebd88) */
+/* WARNING: Removing unreachable block (ram,0x82aebef4) */
+/* WARNING: Removing unreachable block (ram,0x82aec08c) */
+/* WARNING: Removing unreachable block (ram,0x82aec10c) */
+/* WARNING: Removing unreachable block (ram,0x82aec22c) */
 
 void R_SetFrameFog(void)
 
@@ -78,7 +78,6 @@ void R_SetFrameFog(void)
   else {
     iVar5 = *(int *)(iVar6 + 0x934);
     if (iVar5 == 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82266248,0x35,0,0xffffffff82000c0c,0xffffffff8200aed8);
     }
     dVar14 = (double)*(float *)(iVar5 + 0x1824);
@@ -103,14 +102,13 @@ void R_SetFrameFog(void)
     dVar7 = (double)*(float *)(iVar5 + 0x1828);
     dVar11 = 1.0;
     if ((dVar7 < 0.0) || (1.0 < dVar7)) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82266248,0x51,0,0xffffffff82266210,dVar7,0,0x3ff0000000000000);
     }
     fVar2 = *(float *)(iVar5 + 0x1828);
     dVar7 = -dVar12;
     *(float *)(iVar6 + 0x3ec) = (float)(dVar12 * dVar14);
-    *(undefined4 *)(iVar6 + 0x3e0) = 0;
-    *(float *)(iVar6 + 0x3e4) = 1.0 - fVar2;
+    *(float *)(iVar6 + 0x3e0) = (float)dVar9;
+    *(float *)(iVar6 + 0x3e4) = (float)(dVar11 - (double)fVar2);
     *(float *)(iVar6 + 1000) = (float)dVar7;
     dVar14 = 0.01745329238474369;
     if (DAT_84aed2c1 != '\0') {

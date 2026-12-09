@@ -2,11 +2,134 @@
 
 // 082666610  Com_CanPrimaryLightAffectPoint  (qcommon/com_bsp.cpp:24)
 
-void Com_CanPrimaryLightAffectPoint(void)
+bool Com_CanPrimaryLightAffectPoint(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  float *pfVar4;
+  float fVar5;
+  float fVar6;
+  float fVar7;
+  char *pcVar8;
+  bool bVar9;
+  
+  pcVar8 = (char *)FUN_82a8cfd8();
+  if (pcVar8 == (char *)0x0) {
+    MyAssertHandler(0xffffffff820a13e8,0x1e,0,0xffffffff82000bdc,0xffffffff8208b74c);
+  }
+  if ((*pcVar8 != '\x02') && (*pcVar8 != '\x03')) {
+    MyAssertHandler(0xffffffff820a13e8,0x1f,0,0xffffffff820a1470,0xffffffff820a1488);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff820a13e8,0x20,0,0xffffffff82000bdc,0xffffffff8208e614);
+  }
+  pfVar4 = (float *)param_2;
+  fVar3 = *(float *)(pcVar8 + 0x2c) - pfVar4[1];
+  fVar5 = *(float *)(pcVar8 + 0x30) - pfVar4[2];
+  fVar6 = *(float *)(pcVar8 + 0x28) - *pfVar4;
+  fVar7 = fVar6 * fVar6 + fVar5 * fVar5 + fVar3 * fVar3;
+  if (*(float *)(pcVar8 + 0x34) * *(float *)(pcVar8 + 0x34) <= fVar7) {
+LAB_826666f0:
+    bVar9 = false;
+  }
+  else {
+    if (*pcVar8 != '\x03') {
+      fVar1 = *(float *)(pcVar8 + 0x38);
+      fVar2 = *(float *)(pcVar8 + 0x44);
+      if (-fVar1 < fVar2) {
+        fVar3 = *(float *)(pcVar8 + 0x18) * fVar5 +
+                *(float *)(pcVar8 + 0x14) * fVar3 + *(float *)(pcVar8 + 0x10) * fVar6;
+        if ((fVar2 != 1.0) &&
+           (fVar1 = fVar1 * fVar2 - SQRT(-(fVar1 * fVar1 - 1.0) * -(fVar2 * fVar2 - 1.0)),
+           fVar1 <= 0.0)) {
+          return fVar3 <= fVar1 * *(float *)(pcVar8 + 0x34);
+        }
+        if (fVar3 <= 0.0) goto LAB_826666f0;
+        if (fVar3 * fVar3 < fVar1 * fVar1 * fVar7) {
+          return false;
+        }
+      }
+    }
+    bVar9 = true;
+  }
+  return bVar9;
+}
+
+
+// 0826667C0  Com_FindClosestPrimaryLight  (qcommon/com_bsp.cpp:64)
+
+uint Com_FindClosestPrimaryLight(float *param_1)
+
+{
+  float fVar1;
+  float fVar2;
+  uint uVar3;
+  int iVar4;
+  uint uVar5;
+  float *pfVar6;
+  
+  if (DAT_83b6a8b8 == 0) {
+    MyAssertHandler(0xffffffff820a13e8,0x46,0,0xffffffff82000bdc,0xffffffff82004c0c);
+  }
+  uVar3 = 0;
+  uVar5 = 1;
+  fVar1 = 3.4028235e+38;
+  if (1 < DAT_83b6a8bc) {
+    if (3 < (int)(DAT_83b6a8bc - 1)) {
+      pfVar6 = (float *)(DAT_83b6a8c0 + 0x80);
+      do {
+        if ((*(char *)(pfVar6 + -0xc) != '\x01') &&
+           (fVar2 = (pfVar6[-1] - param_1[1]) * (pfVar6[-1] - param_1[1]) +
+                    (pfVar6[-2] - *param_1) * (pfVar6[-2] - *param_1) +
+                    (*pfVar6 - param_1[2]) * (*pfVar6 - param_1[2]), fVar2 < fVar1)) {
+          fVar1 = fVar2;
+          uVar3 = uVar5;
+        }
+        if ((*(char *)(pfVar6 + 8) != '\x01') &&
+           (fVar2 = (pfVar6[0x13] - param_1[1]) * (pfVar6[0x13] - param_1[1]) +
+                    (pfVar6[0x12] - *param_1) * (pfVar6[0x12] - *param_1) +
+                    (pfVar6[0x14] - param_1[2]) * (pfVar6[0x14] - param_1[2]), fVar2 < fVar1)) {
+          uVar3 = uVar5 + 1;
+          fVar1 = fVar2;
+        }
+        if ((*(char *)(pfVar6 + 0x1c) != '\x01') &&
+           (fVar2 = (pfVar6[0x27] - param_1[1]) * (pfVar6[0x27] - param_1[1]) +
+                    (pfVar6[0x26] - *param_1) * (pfVar6[0x26] - *param_1) +
+                    (pfVar6[0x28] - param_1[2]) * (pfVar6[0x28] - param_1[2]), fVar2 < fVar1)) {
+          uVar3 = uVar5 + 2;
+          fVar1 = fVar2;
+        }
+        if ((*(char *)(pfVar6 + 0x30) != '\x01') &&
+           (fVar2 = (pfVar6[0x3b] - param_1[1]) * (pfVar6[0x3b] - param_1[1]) +
+                    (pfVar6[0x3a] - *param_1) * (pfVar6[0x3a] - *param_1) +
+                    (pfVar6[0x3c] - param_1[2]) * (pfVar6[0x3c] - param_1[2]), fVar2 < fVar1)) {
+          uVar3 = uVar5 + 3;
+          fVar1 = fVar2;
+        }
+        uVar5 = uVar5 + 4;
+        pfVar6 = pfVar6 + 0x50;
+      } while (uVar5 < DAT_83b6a8bc - 3);
+    }
+    if (uVar5 < DAT_83b6a8bc) {
+      iVar4 = DAT_83b6a8bc - uVar5;
+      pfVar6 = (float *)(uVar5 * 0x50 + DAT_83b6a8c0 + 0x30);
+      do {
+        if ((*(char *)(pfVar6 + -0xc) != '\x01') &&
+           (fVar2 = (pfVar6[-1] - param_1[1]) * (pfVar6[-1] - param_1[1]) +
+                    (pfVar6[-2] - *param_1) * (pfVar6[-2] - *param_1) +
+                    (*pfVar6 - param_1[2]) * (*pfVar6 - param_1[2]), fVar2 < fVar1)) {
+          fVar1 = fVar2;
+          uVar3 = uVar5;
+        }
+        uVar5 = uVar5 + 1;
+        pfVar6 = pfVar6 + 0x14;
+        iVar4 = iVar4 + -1;
+      } while (iVar4 != 0);
+    }
+  }
+  return uVar3;
 }
 
 
@@ -16,8 +139,9 @@ void Com_UnloadWorld(int param_1)
 
 {
   if (*(int *)(param_1 + 4) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820a13e8,0x60,0,0xffffffff82000bdc,0xffffffff820a1438);
+    *(undefined4 *)(param_1 + 4) = 0;
+    return;
   }
   *(undefined4 *)(param_1 + 4) = 0;
   return;
@@ -183,7 +307,6 @@ LAB_826665a4:
     lVar5 = lVar5 + -1;
   } while (lVar5 != 0);
   if (0x24 < iVar4 + 0xdU) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820a13e8,0x245,0,0xffffffff82000bdc,0xffffffff820a144c);
   }
   return iVar4 + 0xdU;

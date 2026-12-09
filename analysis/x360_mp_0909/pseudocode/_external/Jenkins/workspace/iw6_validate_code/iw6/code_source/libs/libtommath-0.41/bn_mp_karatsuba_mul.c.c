@@ -2,10 +2,130 @@
 
 // 082C7A5C0  mp_karatsuba_mul  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtommath-0.41/bn_mp_karatsuba_mul.c:48)
 
-void mp_karatsuba_mul(void)
+ulonglong mp_karatsuba_mul(undefined8 param_1,uint *param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  undefined4 uVar1;
+  uint *puVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  undefined4 *puVar6;
+  undefined4 *puVar7;
+  undefined4 *puVar8;
+  uint uVar9;
+  undefined4 *puVar10;
+  ulonglong uVar11;
+  longlong lVar12;
+  longlong lVar13;
+  undefined1 auStack_b0 [16];
+  int local_a0 [3];
+  int local_94;
+  int local_90 [3];
+  int local_84;
+  undefined1 auStack_80 [16];
+  int local_70 [3];
+  int local_64;
+  int local_60 [3];
+  int local_54;
+  undefined1 auStack_50 [80];
+  
+  puVar2 = (uint *)FUN_82c7e520();
+  uVar11 = 0xfffffffffffffffe;
+  uVar9 = *puVar2;
+  if ((int)*param_2 <= (int)*puVar2) {
+    uVar9 = *param_2;
+  }
+  iVar5 = (int)uVar9 >> 1;
+  lVar12 = (longlong)iVar5;
+  iVar3 = mp_init_size(local_a0,lVar12);
+  if (iVar3 == 0) {
+    iVar3 = mp_init_size(local_60,(ulonglong)*puVar2 - lVar12);
+    if (iVar3 == 0) {
+      iVar3 = mp_init_size(local_90,lVar12);
+      if (iVar3 == 0) {
+        iVar3 = mp_init_size(local_70,(ulonglong)*param_2 - lVar12);
+        if (iVar3 == 0) {
+          iVar3 = iVar5 << 1;
+          iVar4 = mp_init_size(auStack_b0,iVar3);
+          if (iVar4 == 0) {
+            iVar4 = mp_init_size(auStack_50,iVar3);
+            if (iVar4 == 0) {
+              iVar4 = mp_init_size(auStack_80,iVar3);
+              if (iVar4 == 0) {
+                local_60[0] = *puVar2 - iVar5;
+                puVar8 = (undefined4 *)puVar2[3];
+                local_70[0] = *param_2 - iVar5;
+                puVar6 = (undefined4 *)param_2[3];
+                if (0 < iVar5) {
+                  puVar7 = (undefined4 *)(local_84 + -4);
+                  puVar10 = (undefined4 *)(local_94 + -4);
+                  lVar13 = lVar12;
+                  do {
+                    uVar1 = *puVar8;
+                    puVar8 = puVar8 + 1;
+                    puVar10 = puVar10 + 1;
+                    *puVar10 = uVar1;
+                    uVar1 = *puVar6;
+                    puVar6 = puVar6 + 1;
+                    puVar7 = puVar7 + 1;
+                    *puVar7 = uVar1;
+                    lVar13 = lVar13 + -1;
+                  } while (lVar13 != 0);
+                }
+                if (iVar5 < (int)*puVar2) {
+                  puVar10 = (undefined4 *)(local_54 + -4);
+                  puVar8 = puVar8 + -1;
+                  lVar13 = lVar12;
+                  do {
+                    puVar8 = puVar8 + 1;
+                    lVar13 = lVar13 + 1;
+                    puVar10 = puVar10 + 1;
+                    *puVar10 = *puVar8;
+                  } while ((int)lVar13 < (int)*puVar2);
+                }
+                if (iVar5 < (int)*param_2) {
+                  puVar8 = (undefined4 *)(local_64 + -4);
+                  puVar6 = puVar6 + -1;
+                  lVar13 = lVar12;
+                  do {
+                    puVar6 = puVar6 + 1;
+                    lVar13 = lVar13 + 1;
+                    puVar8 = puVar8 + 1;
+                    *puVar8 = *puVar6;
+                  } while ((int)lVar13 < (int)*param_2);
+                }
+                local_a0[0] = iVar5;
+                local_90[0] = iVar5;
+                mp_clamp(local_a0);
+                mp_clamp(local_90);
+                iVar5 = mp_mul(local_a0,local_90,auStack_50);
+                if ((((((iVar5 == 0) && (iVar5 = mp_mul(local_60,local_70,auStack_80), iVar5 == 0))
+                      && (iVar5 = s_mp_add(local_60,local_a0,auStack_b0), iVar5 == 0)) &&
+                     ((iVar5 = s_mp_add(local_70,local_90,local_a0), iVar5 == 0 &&
+                      (iVar5 = mp_mul(auStack_b0,local_a0,auStack_b0), iVar5 == 0)))) &&
+                    ((iVar5 = mp_add(auStack_50,auStack_80,local_a0), iVar5 == 0 &&
+                     ((iVar5 = s_mp_sub(auStack_b0,local_a0,auStack_b0), iVar5 == 0 &&
+                      (iVar5 = mp_lshd(auStack_b0,lVar12), iVar5 == 0)))))) &&
+                   ((iVar5 = mp_lshd(auStack_80,iVar3), iVar5 == 0 &&
+                    (iVar5 = mp_add(auStack_50,auStack_b0,auStack_b0), iVar5 == 0)))) {
+                  lVar12 = mp_add(auStack_b0,auStack_80,param_3);
+                  uVar11 = -(ulonglong)(lVar12 != 0) & 0xfffffffffffffffe;
+                }
+                mp_clear(auStack_80);
+              }
+              mp_clear(auStack_50);
+            }
+            mp_clear(auStack_b0);
+          }
+          mp_clear(local_70);
+        }
+        mp_clear(local_90);
+      }
+      mp_clear(local_60);
+    }
+    mp_clear(local_a0);
+  }
+  return uVar11;
 }
 

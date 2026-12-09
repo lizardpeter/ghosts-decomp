@@ -3,10 +3,152 @@
 ; 082BE2620  RtlFindFirstFile  (<external>/xenon/xdknov12/core/private/flash/corelibs/xrtl/rtlfile.c:67)
   082BE2620  7D8802A6             mfspr r12,LR
   082BE2624  4809BF01             bl 0x82c7e524
+  082BE2628  9421FF40             stwu r1,-0xc0(r1)
+  082BE262C  7C7F1B78             or r31,r3,r3
+  082BE2630  7C9E2378             or r30,r4,r4
+  082BE2634  7CBD2B78             or r29,r5,r5
+  082BE2638  7CDB3378             or r27,r6,r6
+  082BE263C  7DAD6B78             or r13,r13,r13
+  082BE2640  817F0004             lwz r11,0x4(r31)
+  082BE2644  3B800000             li r28,0x0
+  082BE2648  813F0000             lwz r9,0x0(r31)
+  082BE264C  38C10068             addi r6,r1,0x68
+  082BE2650  80FF0008             lwz r7,0x8(r31)
+  082BE2654  93810060             stw r28,0x60(r1)
+  082BE2658  E96B0000             ld r11,0x0(r11)
+  082BE265C  F9610068             std r11,0x68(r1)
+  082BE2660  A1410068             lhz r10,0x68(r1)
+  082BE2664  7D4B5378             or r11,r10,r10
+  082BE2668  8101006C             lwz r8,0x6c(r1)
+  082BE266C  280A0000             cmplwi r10,0x0
+  082BE2670  90C10084             stw r6,0x84(r1)
+  082BE2674  91210080             stw r9,0x80(r1)
+  082BE2678  90E10088             stw r7,0x88(r1)
+  082BE267C  4182001C             beq 0x82be2698
+  082BE2680  3928FFFF             subi r9,r8,0x1
+LAB_82be2684:
+  082BE2684  7CE958AE             lbzx r7,r9,r11
+  082BE2688  2B07005C             cmplwi cr6,r7,0x5c
+  082BE268C  419A000C             beq cr6,0x82be2698
+  082BE2690  356BFFFF             subic. r11,r11,0x1
+  082BE2694  4082FFF0             bne 0x82be2684
+LAB_82be2698:
+  082BE2698  7D2B5050             subf r9,r11,r10
+  082BE269C  556A043F             rlwinm. r10,r11,0x0,0x10,0x1f
+  082BE26A0  5529043E             rlwinm r9,r9,0x0,0x10,0x1f
+  082BE26A4  B1410068             sth r10,0x68(r1)
+  082BE26A8  7D685A14             add r11,r8,r11
+  082BE26AC  B141006A             sth r10,0x6a(r1)
+  082BE26B0  B1210070             sth r9,0x70(r1)
+  082BE26B4  91610074             stw r11,0x74(r1)
+  082BE26B8  B1210072             sth r9,0x72(r1)
+  082BE26BC  418200EC             beq 0x82be27a8
+  082BE26C0  552A043F             rlwinm. r10,r9,0x0,0x10,0x1f
+  082BE26C4  418200E4             beq 0x82be27a8
+  082BE26C8  2B0A0003             cmplwi cr6,r10,0x3
+  082BE26CC  409A0034             bne cr6,0x82be2700
+  082BE26D0  894B0000             lbz r10,0x0(r11)
+  082BE26D4  2B0A002A             cmplwi cr6,r10,0x2a
+  082BE26D8  409A0028             bne cr6,0x82be2700
+  082BE26DC  894B0001             lbz r10,0x1(r11)
+  082BE26E0  2B0A002E             cmplwi cr6,r10,0x2e
+  082BE26E4  409A001C             bne cr6,0x82be2700
+  082BE26E8  896B0002             lbz r11,0x2(r11)
+  082BE26EC  396BFFD6             subi r11,r11,0x2a
+  082BE26F0  216B0000             subfic r11,r11,0x0
+  082BE26F4  7D6B5910             subfe r11,r11,r11
+  082BE26F8  7D6B4838             and r11,r11,r9
+  082BE26FC  B1610070             sth r11,0x70(r1)
+LAB_82be2700:
+  082BE2700  3C800010             lis r4,0x10
+  082BE2704  39004021             li r8,0x4021
+  082BE2708  38E00003             li r7,0x3
+  082BE270C  38C10078             addi r6,r1,0x78
+  082BE2710  38A10080             addi r5,r1,0x80
+  082BE2714  60840001             ori r4,r4,0x1
+  082BE2718  38610060             addi r3,r1,0x60
+  082BE271C  480D7A01             bl 0x82cba11c
+  082BE2720  7C7F1B79             or. r31,r3,r3
+  082BE2724  40800010             bge 0x82be2734
+LAB_82be2728:
+  082BE2728  7DCE7378             or r14,r14,r14
+  082BE272C  7FE3FB78             or r3,r31,r31
+  082BE2730  48000084             b 0x82be27b4
+LAB_82be2734:
+  082BE2734  3D6082E1             lis r11,-0x7d1f
+  082BE2738  80610060             lwz r3,0x60(r1)
+  082BE273C  39410070             addi r10,r1,0x70
+  082BE2740  93810054             stw r28,0x54(r1)
+  082BE2744  7FA9EB78             or r9,r29,r29
+  082BE2748  7FC8F378             or r8,r30,r30
+  082BE274C  38E10078             addi r7,r1,0x78
+  082BE2750  816BAD1C             lwz r11,-0x52e4(r11)
+  082BE2754  38C00000             li r6,0x0
+  082BE2758  38A00000             li r5,0x0
+  082BE275C  38800000             li r4,0x0
+  082BE2760  816B0018             lwz r11,0x18(r11)
+  082BE2764  7D6903A6             mtspr CTR,r11
+  082BE2768  4E800421             bctrl
+  082BE276C  7C7F1B79             or. r31,r3,r3
+  082BE2770  40800010             bge 0x82be2780
+  082BE2774  80610060             lwz r3,0x60(r1)
+  082BE2778  480D7985             bl 0x82cba0fc
+  082BE277C  4BFFFFAC             b 0x82be2728
+LAB_82be2780:
+  082BE2780  2B1B0000             cmplwi cr6,r27,0x0
+  082BE2784  419A0010             beq cr6,0x82be2794
+  082BE2788  81610060             lwz r11,0x60(r1)
+  082BE278C  917B0000             stw r11,0x0(r27)
+  082BE2790  4800000C             b 0x82be279c
+LAB_82be2794:
+  082BE2794  80610060             lwz r3,0x60(r1)
+  082BE2798  480D7965             bl 0x82cba0fc
+LAB_82be279c:
+  082BE279C  7DCE7378             or r14,r14,r14
+  082BE27A0  80610078             lwz r3,0x78(r1)
+  082BE27A4  48000010             b 0x82be27b4
+LAB_82be27a8:
+  082BE27A8  7DCE7378             or r14,r14,r14
+  082BE27AC  3C60C000             lis r3,-0x4000
+  082BE27B0  6063000D             ori r3,r3,0xd
+LAB_82be27b4:
+  082BE27B4  382100C0             addi r1,r1,0xc0
+  082BE27B8  4809BDBC             b 0x82c7e574
 
 ; 082BE27C0  RtlFindNextFile  (<external>/xenon/xdknov12/core/private/flash/corelibs/xrtl/rtlfile.c:230)
   082BE27C0  7D8802A6             mfspr r12,LR
   082BE27C4  4809BD69             bl 0x82c7e52c
+  082BE27C8  9421FF70             stwu r1,-0x90(r1)
+  082BE27CC  7C7F1B78             or r31,r3,r3
+  082BE27D0  7C9E2378             or r30,r4,r4
+  082BE27D4  7CBD2B78             or r29,r5,r5
+  082BE27D8  7DAD6B78             or r13,r13,r13
+  082BE27DC  3D6082E1             lis r11,-0x7d1f
+  082BE27E0  39000000             li r8,0x0
+  082BE27E4  39400000             li r10,0x0
+  082BE27E8  91010054             stw r8,0x54(r1)
+  082BE27EC  7FA9EB78             or r9,r29,r29
+  082BE27F0  7FC8F378             or r8,r30,r30
+  082BE27F4  816BAD1C             lwz r11,-0x52e4(r11)
+  082BE27F8  38E10060             addi r7,r1,0x60
+  082BE27FC  38C00000             li r6,0x0
+  082BE2800  38A00000             li r5,0x0
+  082BE2804  38800000             li r4,0x0
+  082BE2808  7FE3FB78             or r3,r31,r31
+  082BE280C  816B0018             lwz r11,0x18(r11)
+  082BE2810  7D6903A6             mtspr CTR,r11
+  082BE2814  4E800421             bctrl
+  082BE2818  7C7F1B79             or. r31,r3,r3
+  082BE281C  41800010             blt 0x82be282c
+  082BE2820  7DCE7378             or r14,r14,r14
+  082BE2824  80610060             lwz r3,0x60(r1)
+  082BE2828  4800000C             b 0x82be2834
+LAB_82be282c:
+  082BE282C  7DCE7378             or r14,r14,r14
+  082BE2830  7FE3FB78             or r3,r31,r31
+LAB_82be2834:
+  082BE2834  38210090             addi r1,r1,0x90
+  082BE2838  4809BD44             b 0x82c7e57c
 
 ; 082BE2840  RtlRemoveDirectory  (<external>/xenon/xdknov12/core/private/flash/corelibs/xrtl/rtlfile.c:294)
   082BE2840  7D8802A6             mfspr r12,LR

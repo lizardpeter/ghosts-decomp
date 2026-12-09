@@ -24,3 +24,59 @@
 ; 082AB3F70  bdRSAKey::importKey  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdCrypto/bdRSAKey.cpp:154)
   082AB3F70  7D8802A6             mfspr r12,LR
   082AB3F74  4BFD9065             bl 0x82a8cfd8
+  082AB3F78  9421FF80             stwu r1,-0x80(r1)
+  082AB3F7C  3D608485             lis r11,-0x7b7b
+  082AB3F80  3D408225             lis r10,-0x7ddb
+  082AB3F84  7C7F1B78             or r31,r3,r3
+  082AB3F88  7C9E2378             or r30,r4,r4
+  082AB3F8C  7CBD2B78             or r29,r5,r5
+  082AB3F90  386BDE60             subi r3,r11,0x21a0
+  082AB3F94  388AC920             subi r4,r10,0x36e0
+  082AB3F98  38A000C4             li r5,0xc4
+  082AB3F9C  3B800001             li r28,0x1
+  082AB3FA0  4BFD9661             bl 0x82a8d600
+  082AB3FA4  817F0000             lwz r11,0x0(r31)
+  082AB3FA8  2F0B0000             cmpwi cr6,r11,0x0
+  082AB3FAC  409A005C             bne cr6,0x82ab4008
+  082AB3FB0  3D608484             lis r11,-0x7b7c
+  082AB3FB4  38806000             li r4,0x6000
+  082AB3FB8  386B6BF0             addi r3,r11,0x6bf0
+  082AB3FBC  4BCF340D             bl 0x827a73c8
+  082AB3FC0  38BF0004             addi r5,r31,0x4
+  082AB3FC4  7FA4EB78             or r4,r29,r29
+  082AB3FC8  7FC3F378             or r3,r30,r30
+  082AB3FCC  4BFCD575             bl 0x82a81540
+  082AB3FD0  7C7E1B78             or r30,r3,r3
+  082AB3FD4  4BCF348D             bl 0x827a7460
+  082AB3FD8  2F1E0000             cmpwi cr6,r30,0x0
+  082AB3FDC  419A0020             beq cr6,0x82ab3ffc
+  082AB3FE0  7FC3F378             or r3,r30,r30
+  082AB3FE4  48001E55             bl 0x82ab5e38
+  082AB3FE8  3D608225             lis r11,-0x7ddb
+  082AB3FEC  7C641B78             or r4,r3,r3
+  082AB3FF0  386B2DD8             addi r3,r11,0x2dd8
+  082AB3FF4  4BFDC74D             bl 0x82a90740
+  082AB3FF8  3B800000             li r28,0x0
+LAB_82ab3ffc:
+  082AB3FFC  39600001             li r11,0x1
+  082AB4000  917F0000             stw r11,0x0(r31)
+  082AB4004  4800003C             b 0x82ab4040
+LAB_82ab4008:
+  082AB4008  3D008225             lis r8,-0x7ddb
+  082AB400C  3D608225             lis r11,-0x7ddb
+  082AB4010  3D408225             lis r10,-0x7ddb
+  082AB4014  3CA08225             lis r5,-0x7ddb
+  082AB4018  3C808224             lis r4,-0x7ddc
+  082AB401C  38C82DF0             addi r6,r8,0x2df0
+  082AB4020  392B2E64             addi r9,r11,0x2e64
+  082AB4024  38EA2E50             addi r7,r10,0x2e50
+  082AB4028  38A52DE8             addi r5,r5,0x2de8
+  082AB402C  38843090             addi r4,r4,0x3090
+  082AB4030  390000B4             li r8,0xb4
+  082AB4034  38600001             li r3,0x1
+  082AB4038  4BFCA819             bl 0x82a7e850
+  082AB403C  3B800000             li r28,0x0
+LAB_82ab4040:
+  082AB4040  7F83E378             or r3,r28,r28
+  082AB4044  38210080             addi r1,r1,0x80
+  082AB4048  4BFD8FE0             b 0x82a8d028

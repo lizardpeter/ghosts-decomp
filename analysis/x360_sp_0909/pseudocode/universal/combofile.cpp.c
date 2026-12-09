@@ -17,11 +17,9 @@ longlong Sys_GetProtocolVersion_Internal(int param_1,int param_2)
     }
     uVar2 = uVar2 & 0xffff;
     if (0x7fff < uVar2) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82193f10,0x44,0,0xffffffff82000bdc,0xffffffff82193ef0);
     }
     if (0xffff < uVar2) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82193f10,0x51,0,0xffffffff82193ed0,uVar2,0xffff);
     }
     lVar1 = uVar2 << 0x10;
@@ -43,11 +41,10 @@ longlong GetProtocolVersion(void)
   ushort uVar1;
   
   uVar1 = LiveStorage_GetFFotDVersion();
-  if (uVar1 < 0x8000) {
-    return (ulonglong)uVar1 * 0x10000 + 0x7b86;
+  if (0x7fff < uVar1) {
+    MyAssertHandler(0xffffffff82193f10,0x44,0,0xffffffff82000bdc,0xffffffff82193ef0);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff82193f10,0x44,0,0xffffffff82000bdc,0xffffffff82193ef0);
+  return (ulonglong)uVar1 * 0x10000 + 0x7b86;
 }
 
 
@@ -70,10 +67,9 @@ longlong Sys_GetSaveProtocolVersion(void)
   ushort uVar1;
   
   uVar1 = LiveStorage_GetFFotDSaveVersion();
-  if (uVar1 < 0x8000) {
-    return (ulonglong)uVar1 * 0x10000 + 0x7b86;
+  if (0x7fff < uVar1) {
+    MyAssertHandler(0xffffffff82193f10,0x44,0,0xffffffff82000bdc,0xffffffff82193ef0);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff82193f10,0x44,0,0xffffffff82000bdc,0xffffffff82193ef0);
+  return (ulonglong)uVar1 * 0x10000 + 0x7b86;
 }
 

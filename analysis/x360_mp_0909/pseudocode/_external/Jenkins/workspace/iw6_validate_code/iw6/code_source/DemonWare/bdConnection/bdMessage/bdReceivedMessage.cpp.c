@@ -2,11 +2,51 @@
 
 // 082C9FDF8  bdReceivedMessage::bdReceivedMessage  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdMessage/bdReceivedMessage.cpp:18)
 
-void bdReceivedMessage__bdReceivedMessage(void)
+uint * bdReceivedMessage__bdReceivedMessage
+                 (undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  uint uVar1;
+  uint *puVar2;
+  undefined4 uVar3;
+  uint *puVar4;
+  longlong lVar5;
+  uint *puVar6;
+  char in_RESERVE;
+  byte in_cr0;
+  
+  puVar4 = (uint *)param_3;
+  uVar3 = (undefined4)((ulonglong)param_3 >> 0x20);
+  puVar2 = (uint *)FUN_82c7e52c();
+  uVar1 = *(uint *)param_2;
+  *puVar2 = uVar1;
+  if ((ulonglong)uVar1 != 0) {
+    lVar5 = (ulonglong)uVar1 + 4;
+    do {
+      puVar6 = (uint *)lVar5;
+      if (in_RESERVE != '\0') {
+        uVar1 = storeWordConditionalIndexed((ulonglong)*puVar6 + 1,0,lVar5);
+        *puVar6 = uVar1;
+        in_cr0 = 2;
+      }
+    } while (!(bool)(in_cr0 >> 1 & 1));
+  }
+  uVar1 = *puVar4;
+  puVar2[1] = uVar1;
+  if ((ulonglong)uVar1 != 0) {
+    lVar5 = (ulonglong)uVar1 + 4;
+    do {
+      puVar6 = (uint *)lVar5;
+      if (in_RESERVE != '\0') {
+        uVar1 = storeWordConditionalIndexed((ulonglong)*puVar6 + 1,0,lVar5);
+        *puVar6 = uVar1;
+        in_cr0 = 2;
+      }
+    } while (!(bool)(in_cr0 >> 1 & 1));
+  }
+  bdReference<bdMessage>___bdReference<bdMessage>(param_2);
+  bdReference<bdConnection>___bdReference<bdConnection>(CONCAT44(uVar3,puVar4));
+  return puVar2;
 }
 
 

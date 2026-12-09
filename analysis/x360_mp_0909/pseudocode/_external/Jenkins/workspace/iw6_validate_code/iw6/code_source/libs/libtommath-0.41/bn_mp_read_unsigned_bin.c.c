@@ -2,10 +2,31 @@
 
 // 082C78220  mp_read_unsigned_bin  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtommath-0.41/bn_mp_read_unsigned_bin.c:20)
 
-void mp_read_unsigned_bin(void)
+undefined8 mp_read_unsigned_bin(undefined8 param_1,longlong param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int *piVar2;
+  undefined8 uVar1;
+  
+  piVar2 = (int *)FUN_82c7e52c();
+  if ((1 < piVar2[1]) || (uVar1 = mp_grow(piVar2,2), (int)uVar1 == 0)) {
+    mp_zero(piVar2);
+    if (0 < (int)param_3) {
+      param_2 = param_2 + -1;
+      do {
+        param_3 = param_3 + -1;
+        uVar1 = mp_mul_2d(piVar2,8,piVar2);
+        if ((int)uVar1 != 0) {
+          return uVar1;
+        }
+        param_2 = param_2 + 1;
+        *(uint *)piVar2[3] = (uint)*(byte *)param_2 | *(uint *)piVar2[3];
+        *piVar2 = *piVar2 + 1;
+      } while (0 < (int)param_3);
+    }
+    mp_clamp(piVar2);
+    uVar1 = 0;
+  }
+  return uVar1;
 }
 

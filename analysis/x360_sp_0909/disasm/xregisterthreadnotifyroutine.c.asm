@@ -3,7 +3,64 @@
 ; 0829FD850  XRegisterThreadNotifyRoutine  (<external>/xenon/xdknov12/core/private/flash/corelibs/xrtl/xregisterthreadnotifyroutine.c:57)
   0829FD850  7D8802A6             mfspr r12,LR
   0829FD854  4808F789             bl 0x82a8cfdc
+  0829FD858  9421FF90             stwu r1,-0x70(r1)
+  0829FD85C  7C7F1B78             or r31,r3,r3
+  0829FD860  7C9D2378             or r29,r4,r4
+  0829FD864  7DAD6B78             or r13,r13,r13
+  0829FD868  3D6082C0             lis r11,-0x7d40
+  0829FD86C  3BCB7624             addi r30,r11,0x7624
+  0829FD870  7FC3F378             or r3,r30,r30
+  0829FD874  480C4979             bl 0x82ac21ec
+  0829FD878  2F1D0000             cmpwi cr6,r29,0x0
+  0829FD87C  419A0024             beq cr6,0x829fd8a0
+  0829FD880  3D6082C0             lis r11,-0x7d40
+  0829FD884  394B7640             addi r10,r11,0x7640
+  0829FD888  816A0004             lwz r11,0x4(r10)
+  0829FD88C  915F0000             stw r10,0x0(r31)
+  0829FD890  917F0004             stw r11,0x4(r31)
+  0829FD894  93EB0000             stw r31,0x0(r11)
+  0829FD898  93EA0004             stw r31,0x4(r10)
+  0829FD89C  48000014             b 0x829fd8b0
+LAB_829fd8a0:
+  0829FD8A0  817F0000             lwz r11,0x0(r31)
+  0829FD8A4  815F0004             lwz r10,0x4(r31)
+  0829FD8A8  916A0000             stw r11,0x0(r10)
+  0829FD8AC  914B0004             stw r10,0x4(r11)
+LAB_829fd8b0:
+  0829FD8B0  7FC3F378             or r3,r30,r30
+  0829FD8B4  480C4929             bl 0x82ac21dc
+  0829FD8B8  7DCE7378             or r14,r14,r14
+  0829FD8BC  38210070             addi r1,r1,0x70
+  0829FD8C0  4808F76C             b 0x82a8d02c
 
 ; 0829FD7E0  XapiCallThreadNotifyRoutines  (<external>/xenon/xdknov12/core/private/flash/corelibs/xrtl/xregisterthreadnotifyroutine.c:91)
   0829FD7E0  7D8802A6             mfspr r12,LR
   0829FD7E4  4808F7F5             bl 0x82a8cfd8
+  0829FD7E8  9421FF80             stwu r1,-0x80(r1)
+  0829FD7EC  7C7C1B78             or r28,r3,r3
+  0829FD7F0  7DAD6B78             or r13,r13,r13
+  0829FD7F4  3D6082C0             lis r11,-0x7d40
+  0829FD7F8  3BAB7624             addi r29,r11,0x7624
+  0829FD7FC  7FA3EB78             or r3,r29,r29
+  0829FD800  480C49ED             bl 0x82ac21ec
+  0829FD804  3D6082C0             lis r11,-0x7d40
+  0829FD808  3BEB7640             addi r31,r11,0x7640
+  0829FD80C  816B7640             lwz r11,0x7640(r11)
+  0829FD810  7F0BF840             cmplw cr6,r11,r31
+  0829FD814  7D7E5B78             or r30,r11,r11
+  0829FD818  419A0024             beq cr6,0x829fd83c
+LAB_829fd81c:
+  0829FD81C  7FCBF378             or r11,r30,r30
+  0829FD820  83DE0000             lwz r30,0x0(r30)
+  0829FD824  7F83E378             or r3,r28,r28
+  0829FD828  816B0008             lwz r11,0x8(r11)
+  0829FD82C  7D6903A6             mtspr CTR,r11
+  0829FD830  4E800421             bctrl
+  0829FD834  7F1EF840             cmplw cr6,r30,r31
+  0829FD838  409AFFE4             bne cr6,0x829fd81c
+LAB_829fd83c:
+  0829FD83C  7FA3EB78             or r3,r29,r29
+  0829FD840  480C499D             bl 0x82ac21dc
+  0829FD844  7DCE7378             or r14,r14,r14
+  0829FD848  38210080             addi r1,r1,0x80
+  0829FD84C  4808F7DC             b 0x82a8d028

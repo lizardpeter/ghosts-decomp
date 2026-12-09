@@ -11,6 +11,56 @@ FILE * __iob_func(void)
 }
 
 
+// 082A903C8  __initstdio  (<external>/bt/278379/core/public/xbox/xdk/df-src/crt/_file.c:104)
+
+undefined8 __initstdio(void)
+
+{
+  undefined *puVar1;
+  undefined4 *puVar2;
+  int iVar3;
+  uint uVar4;
+  longlong lVar5;
+  
+  if (DAT_8484e054 == 0) {
+    DAT_8484e054 = 0x200;
+  }
+  else if ((int)DAT_8484e054 < 0x14) {
+    DAT_8484e054 = 0x14;
+  }
+  DAT_8484e050 = calloc(DAT_8484e054,4);
+  if (DAT_8484e050 == (void *)0x0) {
+    DAT_8484e054 = 0x14;
+    DAT_8484e050 = calloc(0x14,4);
+    if (DAT_8484e050 == (void *)0x0) {
+      return 0x1a;
+    }
+  }
+  puVar1 = &DAT_82c143e8;
+  iVar3 = 0;
+  lVar5 = 0x14;
+  do {
+    *(undefined **)(iVar3 + (int)DAT_8484e050) = puVar1;
+    puVar1 = puVar1 + 0x20;
+    iVar3 = iVar3 + 4;
+    lVar5 = lVar5 + -1;
+  } while (lVar5 != 0);
+  puVar2 = &DAT_82c143f8;
+  uVar4 = 0;
+  lVar5 = 3;
+  do {
+    iVar3 = *(int *)((&DAT_8484df40)[(int)uVar4 >> 5] + (uVar4 & 0x1f) * 0x48);
+    if (((iVar3 == -1) || (iVar3 == -2)) || (iVar3 == 0)) {
+      *puVar2 = 0xfffffffe;
+    }
+    uVar4 = uVar4 + 1;
+    puVar2 = puVar2 + 8;
+    lVar5 = lVar5 + -1;
+  } while (lVar5 != 0);
+  return 0;
+}
+
+
 // 082A904F0  __endstdio  (<external>/bt/278379/core/public/xbox/xdk/df-src/crt/_file.c:182)
 
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */

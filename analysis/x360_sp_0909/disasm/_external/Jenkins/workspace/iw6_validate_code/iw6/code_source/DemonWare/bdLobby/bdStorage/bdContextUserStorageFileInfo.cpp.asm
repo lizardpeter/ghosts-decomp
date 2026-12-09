@@ -3,6 +3,29 @@
 ; 082A65C98  bdContextUserStorageFileInfo::bdContextUserStorageFileInfo  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdStorage/bdContextUserStorageFileInfo.cpp:16)
   082A65C98  7D8802A6             mfspr r12,LR
   082A65C9C  48027341             bl 0x82a8cfdc
+  082A65CA0  3BE1FF90             subi r31,r1,0x70
+  082A65CA4  9421FF90             stwu r1,-0x70(r1)
+  082A65CA8  7C7E1B78             or r30,r3,r3
+  082A65CAC  907F0084             stw r3,0x84(r31)
+  082A65CB0  48005AF9             bl 0x82a6b7a8
+  082A65CB4  3D608224             lis r11,-0x7ddc
+  082A65CB8  3BA00000             li r29,0x0
+  082A65CBC  396B4198             addi r11,r11,0x4198
+  082A65CC0  39400002             li r10,0x2
+  082A65CC4  93BE0004             stw r29,0x4(r30)
+  082A65CC8  917E0000             stw r11,0x0(r30)
+  082A65CCC  387E0010             addi r3,r30,0x10
+  082A65CD0  93BE0008             stw r29,0x8(r30)
+  082A65CD4  915E000C             stw r10,0xc(r30)
+  082A65CD8  4BFFF781             bl 0x82a65458
+  082A65CDC  387E0030             addi r3,r30,0x30
+  082A65CE0  38A00080             li r5,0x80
+  082A65CE4  93BE00B0             stw r29,0xb0(r30)
+  082A65CE8  38800000             li r4,0x0
+  082A65CEC  480277B5             bl 0x82a8d4a0
+  082A65CF0  7FC3F378             or r3,r30,r30
+  082A65CF4  383F0070             addi r1,r31,0x70
+  082A65CF8  48027334             b 0x82a8d02c
 
 ; 082A65D30  bdContextUserStorageFileInfo::~bdContextUserStorageFileInfo  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdStorage/bdContextUserStorageFileInfo.cpp:21)
   082A65D30  7D8802A6             mfspr r12,LR
@@ -30,6 +53,105 @@
 ; 082A65E10  bdContextUserStorageFileInfo::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdStorage/bdContextUserStorageFileInfo.cpp:25)
   082A65E10  7D8802A6             mfspr r12,LR
   082A65E14  480271C5             bl 0x82a8cfd8
+  082A65E18  3BE1FF80             subi r31,r1,0x80
+  082A65E1C  9421FF80             stwu r1,-0x80(r1)
+  082A65E20  7C7E1B78             or r30,r3,r3
+  082A65E24  909F009C             stw r4,0x9c(r31)
+  082A65E28  7C9D2378             or r29,r4,r4
+  082A65E2C  388300B0             addi r4,r3,0xb0
+  082A65E30  807D0000             lwz r3,0x0(r29)
+  082A65E34  4BFFC965             bl 0x82a62798
+  082A65E38  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  082A65E3C  3B800000             li r28,0x0
+  082A65E40  314BFFFF             subic r10,r11,0x1
+  082A65E44  7D6A5910             subfe r11,r10,r11
+  082A65E48  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  082A65E4C  4182001C             beq 0x82a65e68
+  082A65E50  389E0004             addi r4,r30,0x4
+  082A65E54  807D0000             lwz r3,0x0(r29)
+  082A65E58  4BFFC941             bl 0x82a62798
+  082A65E5C  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082A65E60  39600001             li r11,0x1
+  082A65E64  40820008             bne 0x82a65e6c
+LAB_82a65e68:
+  082A65E68  7F8BE378             or r11,r28,r28
+LAB_82a65e6c:
+  082A65E6C  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  082A65E70  4182001C             beq 0x82a65e8c
+  082A65E74  389E0008             addi r4,r30,0x8
+  082A65E78  807D0000             lwz r3,0x0(r29)
+  082A65E7C  4BFFC91D             bl 0x82a62798
+  082A65E80  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082A65E84  39600001             li r11,0x1
+  082A65E88  40820008             bne 0x82a65e90
+LAB_82a65e8c:
+  082A65E8C  7F8BE378             or r11,r28,r28
+LAB_82a65e90:
+  082A65E90  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  082A65E94  9B9F0050             stb r28,0x50(r31)
+  082A65E98  4182001C             beq 0x82a65eb4
+  082A65E9C  389F0050             addi r4,r31,0x50
+  082A65EA0  807D0000             lwz r3,0x0(r29)
+  082A65EA4  4BFFC745             bl 0x82a625e8
+  082A65EA8  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082A65EAC  39600001             li r11,0x1
+  082A65EB0  40820008             bne 0x82a65eb8
+LAB_82a65eb4:
+  082A65EB4  7F8BE378             or r11,r28,r28
+LAB_82a65eb8:
+  082A65EB8  895F0050             lbz r10,0x50(r31)
+  082A65EBC  556B063E             rlwinm r11,r11,0x0,0x18,0x1f
+  082A65EC0  280A0000             cmplwi r10,0x0
+  082A65EC4  41820010             beq 0x82a65ed4
+  082A65EC8  39400001             li r10,0x1
+  082A65ECC  915E000C             stw r10,0xc(r30)
+  082A65ED0  48000008             b 0x82a65ed8
+LAB_82a65ed4:
+  082A65ED4  939E000C             stw r28,0xc(r30)
+LAB_82a65ed8:
+  082A65ED8  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  082A65EDC  4182004C             beq 0x82a65f28
+  082A65EE0  817D0000             lwz r11,0x0(r29)
+  082A65EE4  2B0B0000             cmplwi cr6,r11,0x0
+  082A65EE8  917F0054             stw r11,0x54(r31)
+  082A65EEC  419A0024             beq cr6,0x82a65f10
+  082A65EF0  396B0004             addi r11,r11,0x4
+LAB_82a65ef4:
+  082A65EF4  7D2000A6             mfmsr r9
+  082A65EF8  7DA10164             mtmsrd r13,1
+  082A65EFC  7D405828             lwarx r10,0,r11
+  082A65F00  394A0001             addi r10,r10,0x1
+  082A65F04  7D40592D             stwcx. r10,0,r11
+  082A65F08  7D210164             mtmsrd r9,1
+  082A65F0C  4082FFE8             bne 0x82a65ef4
+LAB_82a65f10:
+  082A65F10  389E0010             addi r4,r30,0x10
+  082A65F14  387F0054             addi r3,r31,0x54
+  082A65F18  4BFFF911             bl 0x82a65828
+  082A65F1C  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082A65F20  39600001             li r11,0x1
+  082A65F24  40820008             bne 0x82a65f2c
+LAB_82a65f28:
+  082A65F28  7F8BE378             or r11,r28,r28
+LAB_82a65f2c:
+  082A65F2C  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  082A65F30  41820020             beq 0x82a65f50
+  082A65F34  38A00080             li r5,0x80
+  082A65F38  807D0000             lwz r3,0x0(r29)
+  082A65F3C  389E0030             addi r4,r30,0x30
+  082A65F40  4BFFC9F9             bl 0x82a62938
+  082A65F44  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082A65F48  39600001             li r11,0x1
+  082A65F4C  40820008             bne 0x82a65f54
+LAB_82a65f50:
+  082A65F50  7F8BE378             or r11,r28,r28
+LAB_82a65f54:
+  082A65F54  557E063E             rlwinm r30,r11,0x0,0x18,0x1f
+  082A65F58  7FA3EB78             or r3,r29,r29
+  082A65F5C  4BE3AF85             bl 0x828a0ee0
+  082A65F60  7FC3F378             or r3,r30,r30
+  082A65F64  383F0080             addi r1,r31,0x80
+  082A65F68  480270C0             b 0x82a8d028
 
 ; 082A65DB0  bdContextUserStorageFileInfo::sizeOf  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdStorage/bdContextUserStorageFileInfo.cpp:48)
   082A65DB0  386000B8             li r3,0xb8

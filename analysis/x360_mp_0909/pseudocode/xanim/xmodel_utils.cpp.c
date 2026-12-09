@@ -6,7 +6,6 @@ undefined4 XModelGetName(undefined4 *param_1)
 
 {
   if (param_1 == (undefined4 *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8220f4c8,0x29,0,0xffffffff82000c0c,0xffffffff8201039c);
   }
   return *param_1;
@@ -15,51 +14,133 @@ undefined4 XModelGetName(undefined4 *param_1)
 
 // 08296EED8  XModelGetSurfaces  (xanim/xmodel_utils.cpp:52)
 
-void XModelGetSurfaces(void)
+undefined2 XModelGetSurfaces(undefined8 param_1,ulonglong param_2,int param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int iVar1;
+  int iVar2;
+  
+  iVar2 = FUN_82c7e524();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff8220f4c8,0x37,0,0xffffffff82000c0c,0xffffffff8201039c);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8220f4c8,0x38,0,0xffffffff82000c0c,0xffffffff820a3864);
+  }
+  if (param_3 < 0) {
+    MyAssertHandler(0xffffffff8220f4c8,0x39,0,0xffffffff82000c0c,0xffffffff82057ea0);
+  }
+  iVar1 = param_3 * 0x28 + iVar2;
+  if ((ushort)*(byte *)(iVar2 + 6) <= *(ushort *)(iVar1 + 0x4a)) {
+    MyAssertHandler(0xffffffff8220f4c8,0x3c,0,0xffffffff8220f5e0);
+  }
+  if ((uint)*(byte *)(iVar2 + 6) < (uint)*(ushort *)(iVar1 + 0x48) + (uint)*(ushort *)(iVar1 + 0x4a)
+     ) {
+    MyAssertHandler(0xffffffff8220f4c8,0x3d,0,0xffffffff82000c0c,0xffffffff8220f5a4);
+  }
+  if (*(int *)(iVar1 + 0x4c) == 0) {
+    MyAssertHandler(0xffffffff8220f4c8,0x3f,0,0xffffffff82000c0c,0xffffffff8220f590);
+  }
+  if (*(int *)(iVar1 + 0x68) == 0) {
+    MyAssertHandler(0xffffffff8220f4c8,0x45,0,0xffffffff82000c0c,0xffffffff8220f580);
+  }
+  *(undefined4 *)param_2 = *(undefined4 *)(iVar1 + 0x68);
+  if (*(int *)(*(int *)(iVar1 + 0x4c) + 4) != *(int *)(iVar1 + 0x68)) {
+    MyAssertHandler(0xffffffff8220f4c8,0x49,0,0xffffffff82000c0c,0xffffffff8220f550);
+  }
+  if (*(short *)(*(int *)(iVar1 + 0x4c) + 8) != *(short *)(iVar1 + 0x48)) {
+    MyAssertHandler(0xffffffff8220f4c8,0x4a,0,0xffffffff82000c0c,0xffffffff8220f51c);
+  }
+  return *(undefined2 *)(iVar1 + 0x48);
 }
 
 
 // 08296F0A0  XModelGetSurface  (xanim/xmodel_utils.cpp:88)
 
-void XModelGetSurface(void)
+longlong XModelGetSurface(undefined8 param_1,int param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int iVar1;
+  int iVar2;
+  
+  iVar2 = FUN_82c7e524();
+  if (param_2 < 0) {
+    MyAssertHandler(0xffffffff8220f4c8,0x5b,0,0xffffffff82000c0c,0xffffffff82057ea0);
+  }
+  iVar1 = param_2 * 0x28 + iVar2;
+  if ((ulonglong)*(byte *)(iVar2 + 6) <= (*(ushort *)(iVar1 + 0x4a) + param_3 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff8220f4c8,0x5e,0,0xffffffff8220f628);
+  }
+  if (*(int *)(iVar1 + 0x68) == 0) {
+    MyAssertHandler(0xffffffff8220f4c8,0x5f,0,0xffffffff82000c0c,0xffffffff8220f580);
+  }
+  if (*(int *)(iVar1 + 0x4c) == 0) {
+    MyAssertHandler(0xffffffff8220f4c8,0x61,0,0xffffffff82000c0c,0xffffffff8220f590);
+  }
+  if (*(int *)(*(int *)(iVar1 + 0x4c) + 4) != *(int *)(iVar1 + 0x68)) {
+    MyAssertHandler(0xffffffff8220f4c8,99,0,0xffffffff82000c0c,0xffffffff8220f550);
+  }
+  if (*(short *)(*(int *)(iVar1 + 0x4c) + 8) != *(short *)(iVar1 + 0x48)) {
+    MyAssertHandler(0xffffffff8220f4c8,100,0,0xffffffff82000c0c,0xffffffff8220f51c);
+  }
+  return (param_3 & 0x1ffffff) * 0x80 + (ulonglong)*(uint *)(iVar1 + 0x68);
 }
 
 
 // 08296F1F0  XModelGetLodInfo  (xanim/xmodel_utils.cpp:113)
 
-void XModelGetLodInfo(void)
+longlong XModelGetLodInfo(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  ulonglong uVar1;
+  
+  uVar1 = FUN_82c7e528();
+  if ((uVar1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8220f4c8,0x72,0,0xffffffff82000c0c,0xffffffff8201039c);
+  }
+  if ((int)param_2 < 0) {
+    MyAssertHandler(0xffffffff8220f4c8,0x73,0,0xffffffff82000c0c,0xffffffff82057ea0);
+  }
+  return (param_2 + (param_2 & 0x3fffffff) * 4 & 0x1fffffff) * 8 + uVar1 + 0x44;
 }
 
 
 // 08296F278  XModelGetSurfCount  (xanim/xmodel_utils.cpp:127)
 
-void XModelGetSurfCount(void)
+undefined2 XModelGetSurfCount(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  
+  iVar1 = FUN_82c7e528();
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff8220f4c8,0x80,0,0xffffffff82000c0c,0xffffffff8201039c);
+  }
+  if ((int)param_2 < 0) {
+    MyAssertHandler(0xffffffff8220f4c8,0x81,0,0xffffffff82000c0c,0xffffffff82057ea0);
+  }
+  return *(undefined2 *)
+          ((int)((param_2 + (param_2 & 0x3fffffff) * 4 & 0xffffffff) << 3) + iVar1 + 0x48);
 }
 
 
 // 08296F300  XModelGetSkins  (xanim/xmodel_utils.cpp:144)
 
-void XModelGetSkins(void)
+longlong XModelGetSkins(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  
+  iVar1 = FUN_82c7e528();
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff8220f4c8,0x91,0,0xffffffff82000c0c,0xffffffff8201039c);
+  }
+  if ((int)param_2 < 0) {
+    MyAssertHandler(0xffffffff8220f4c8,0x92,0,0xffffffff82000c0c,0xffffffff82057ea0);
+  }
+  return (ulonglong)
+         *(ushort *)((int)((param_2 + (param_2 & 0x3fffffff) * 4 & 0xffffffff) << 3) + iVar1 + 0x4a)
+         * 4 + (ulonglong)*(uint *)(iVar1 + 0x40);
 }
 
 
@@ -96,7 +177,6 @@ undefined1 XModelNumBones(int param_1)
 
 {
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8220f4c8,0xca,0,0xffffffff82000c0c,0xffffffff8201039c);
   }
   return *(undefined1 *)(param_1 + 4);
@@ -114,11 +194,69 @@ undefined4 XModelGetBasePose(int param_1)
 
 // 08296F450  XModelGetLodForDist  (xanim/xmodel_utils.cpp:225)
 
-void XModelGetLodForDist(void)
+ulonglong XModelGetLodForDist(undefined8 param_1,double param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  char cVar1;
+  float fVar2;
+  undefined4 *puVar3;
+  longlong lVar4;
+  ulonglong uVar5;
+  longlong lVar6;
+  longlong lVar7;
+  ulonglong uVar8;
+  int iVar9;
+  double extraout_f1;
+  double dVar10;
+  
+  lVar4 = FUN_82c7e52c();
+  puVar3 = (undefined4 *)lVar4;
+  uVar8 = (longlong)*(char *)((int)puVar3 + 0xe5) - 1;
+  dVar10 = extraout_f1;
+  if (0x7f < *(byte *)(puVar3 + 0x39)) {
+    MyAssertHandler(0xffffffff8220f4c8,0xe9,0,0xffffffff8209d7bc,0xffffffff8220f678,*puVar3);
+  }
+  cVar1 = *(char *)(puVar3 + 0x39);
+  uVar5 = (ulonglong)cVar1;
+  iVar9 = (int)uVar8;
+  if (cVar1 < iVar9) {
+    lVar7 = (uVar5 & 0x1fffffff) * 8 + -0x7b92325c;
+    lVar6 = (uVar5 + (uVar5 & 0x3fffffff) * 4 & 0x1fffffff) * 8 + lVar4 + 0x44;
+    do {
+      if (*(char *)((float *)lVar7 + -1) == '\0') {
+        fVar2 = *(float *)lVar6;
+      }
+      else {
+        fVar2 = *(float *)lVar7;
+      }
+      if ((double)fVar2 == 0.0) {
+        return uVar5;
+      }
+      if (dVar10 < (double)fVar2) {
+        return uVar5;
+      }
+      uVar5 = uVar5 + 1;
+      lVar6 = lVar6 + 0x28;
+      lVar7 = lVar7 + 8;
+    } while ((int)uVar5 < iVar9);
+  }
+  if (cVar1 <= iVar9) {
+    iVar9 = (int)((uVar8 & 0xffffffff) << 3);
+    if ((&DAT_846dcda0)[iVar9] == '\0') {
+      fVar2 = *(float *)((int)((uVar8 + (uVar8 & 0x3fffffff) * 4 & 0xffffffff) << 3) +
+                        (int)(lVar4 + 0x44));
+    }
+    else {
+      fVar2 = *(float *)(&DAT_846dcda4 + iVar9);
+    }
+    if ((double)fVar2 == 0.0) {
+      return uVar8;
+    }
+    if (param_2 < (double)fVar2) {
+      return uVar8;
+    }
+  }
+  return 0xffffffffffffffff;
 }
 
 
@@ -128,7 +266,6 @@ void XModelSetTestLods(double param_1,uint param_2)
 
 {
   if (3 < param_2) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8220f4c8,0x11c,0,0xffffffff82000c0c,0xffffffff8220f694);
   }
   *(float *)(&DAT_846dcda4 + param_2 * 8) = (float)param_1;
@@ -139,11 +276,20 @@ void XModelSetTestLods(double param_1,uint param_2)
 
 // 08296F630  XModelGetLodDist  (xanim/xmodel_utils.cpp:292)
 
-void XModelGetLodDist(void)
+double XModelGetLodDist(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  
+  iVar1 = FUN_82c7e52c();
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff8220f4c8,0x125,0,0xffffffff82000c0c,0xffffffff8201039c);
+  }
+  if (((longlong)*(char *)(iVar1 + 0xe5) & 0xffffffffU) <= (param_2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff8220f4c8,0x126,0,0xffffffff8220f6b4,param_2);
+  }
+  return (double)*(float *)((int)((param_2 + (param_2 & 0x3fffffff) * 4 & 0xffffffff) << 3) + iVar1
+                           + 0x44);
 }
 
 
@@ -153,7 +299,6 @@ undefined4 XModelGetContents(int param_1)
 
 {
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8220f4c8,0x132,0,0xffffffff82000c0c,0xffffffff8201039c);
   }
   return *(undefined4 *)(param_1 + 0xf0);
@@ -162,10 +307,21 @@ undefined4 XModelGetContents(int param_1)
 
 // 08296F718  XModelGetBoneName  (xanim/xmodel_utils.cpp:322)
 
-void XModelGetBoneName(void)
+undefined2 XModelGetBoneName(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  
+  iVar1 = FUN_82c7e528();
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff8220f4c8,0x143,0,0xffffffff82000c0c,0xffffffff8201039c);
+  }
+  if ((ulonglong)*(byte *)(iVar1 + 4) <= (param_2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff8220f4c8,0x144,0,0xffffffff8220f6fc,param_2);
+  }
+  if (*(int *)(iVar1 + 0x24) == 0) {
+    MyAssertHandler(0xffffffff8220f4c8,0x145,0,0xffffffff82000c0c,0xffffffff8220f6e8);
+  }
+  return *(undefined2 *)((int)((param_2 & 0xffffffff) << 1) + *(int *)(iVar1 + 0x24));
 }
 

@@ -3,3 +3,45 @@
 ; 0828EF7C0  Image_GetSize  (gfx_d3d/r_image_load_obj.cpp:3102)
   0828EF7C0  7D8802A6             mfspr r12,LR
   0828EF7C4  4819D811             bl 0x82a8cfd4
+  0828EF7C8  9421FF80             stwu r1,-0x80(r1)
+  0828EF7CC  89630047             lbz r11,0x47(r3)
+  0828EF7D0  7C7F1B78             or r31,r3,r3
+  0828EF7D4  7C9C2378             or r28,r4,r4
+  0828EF7D8  7CBB2B78             or r27,r5,r5
+  0828EF7DC  2B0B0000             cmplwi cr6,r11,0x0
+  0828EF7E0  419A006C             beq cr6,0x828ef84c
+  0828EF7E4  89230039             lbz r9,0x39(r3)
+  0828EF7E8  3D60821F             lis r11,-0x7de1
+  0828EF7EC  3D408205             lis r10,-0x7dfb
+  0828EF7F0  2B090000             cmplwi cr6,r9,0x0
+  0828EF7F4  3BCB0C00             addi r30,r11,0xc00
+  0828EF7F8  3BAA4230             addi r29,r10,0x4230
+  0828EF7FC  419A0024             beq cr6,0x828ef820
+  0828EF800  3D60821F             lis r11,-0x7de1
+  0828EF804  8103006C             lwz r8,0x6c(r3)
+  0828EF808  7FA6EB78             or r6,r29,r29
+  0828EF80C  38EB0BE4             addi r7,r11,0xbe4
+  0828EF810  7FC3F378             or r3,r30,r30
+  0828EF814  38A00000             li r5,0x0
+  0828EF818  38800C2F             li r4,0xc2f
+  0828EF81C  4BE618ED             bl 0x82751108
+LAB_828ef820:
+  0828EF820  897F0046             lbz r11,0x46(r31)
+  0828EF824  2B0B0001             cmplwi cr6,r11,0x1
+  0828EF828  419A0024             beq cr6,0x828ef84c
+  0828EF82C  3D60821F             lis r11,-0x7de1
+  0828EF830  811F006C             lwz r8,0x6c(r31)
+  0828EF834  7FA6EB78             or r6,r29,r29
+  0828EF838  38EB0BC8             addi r7,r11,0xbc8
+  0828EF83C  7FC3F378             or r3,r30,r30
+  0828EF840  38A00000             li r5,0x0
+  0828EF844  38800C30             li r4,0xc30
+  0828EF848  4BE618C1             bl 0x82751108
+LAB_828ef84c:
+  0828EF84C  A17F0040             lhz r11,0x40(r31)
+  0828EF850  38600001             li r3,0x1
+  0828EF854  917C0000             stw r11,0x0(r28)
+  0828EF858  A15F0042             lhz r10,0x42(r31)
+  0828EF85C  915B0000             stw r10,0x0(r27)
+  0828EF860  38210080             addi r1,r1,0x80
+  0828EF864  4819D7C0             b 0x82a8d024

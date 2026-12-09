@@ -40,10 +40,66 @@ void XAUDIO2__CMixMatrix___CMixMatrix(undefined4 *param_1)
 
 // 082A41CB8  XAUDIO2::CMixMatrix::Initialize  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/x2mixmatrix.cpp:80)
 
-void XAUDIO2__CMixMatrix__Initialize(void)
+undefined8 XAUDIO2__CMixMatrix__Initialize(undefined8 param_1,undefined8 param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  undefined4 *puVar2;
+  void *_Dst;
+  int iVar3;
+  undefined8 uVar1;
+  longlong lVar4;
+  uint uVar5;
+  double extraout_f1;
+  double dVar6;
+  
+  puVar2 = (undefined4 *)FUN_82a8cfd0();
+  puVar2[4] = (float)extraout_f1;
+  lVar4 = ((ulonglong)(uint)puVar2[1] & 0x3fffffff) << 2;
+  if (0x3fffffff < (uint)puVar2[1]) {
+    lVar4 = -1;
+  }
+  _Dst = (void *)CMemoryHelper__New(0xffffffff84839630,lVar4,0x20970005,0);
+  puVar2[3] = _Dst;
+  if (_Dst != (void *)0x0) {
+    dVar6 = 1.0;
+    if ((param_3 & 0xffffffff) == 0) {
+      uVar5 = 0;
+      if (puVar2[1] != 0) {
+        iVar3 = 0;
+        do {
+          uVar5 = uVar5 + 1;
+          *(undefined4 *)(iVar3 + puVar2[3]) = 0x3f800000;
+          iVar3 = iVar3 + 4;
+        } while (uVar5 < (uint)puVar2[1]);
+      }
+    }
+    else {
+      memcpy(_Dst,(void *)param_3,puVar2[1] << 2);
+    }
+    lVar4 = ((longlong)(int)puVar2[1] * (longlong)(int)puVar2[2] & 0x3fffffffU) << 2;
+    if (0x3fffffff < ((longlong)(int)puVar2[1] * (longlong)(int)puVar2[2] & 0xffffffffU)) {
+      lVar4 = -1;
+    }
+    iVar3 = CMemoryHelper__New(0xffffffff84839630,lVar4,0x20970005,0);
+    puVar2[5] = iVar3;
+    if (iVar3 != 0) {
+      lVar4 = CMemoryHelper__New(0xffffffff84839630,
+                                 ((longlong)(int)puVar2[1] * (longlong)(int)puVar2[2] + 3U &
+                                 0x3fffffff) << 2,0x20970005,0);
+      puVar2[6] = (int)lVar4;
+      if (lVar4 != 0) {
+        (**(code **)(*(int *)*puVar2 + 0xc))
+                  ((int *)*puVar2,0,lVar4,
+                   ((longlong)(int)puVar2[1] * (longlong)(int)puVar2[2] + 3U & 0x3fffffff) << 2);
+        memcpy((void *)puVar2[5],(void *)(puVar2[6] + 0xc),puVar2[1] * puVar2[2] * 4);
+        if (((double)(float)puVar2[4] == dVar6) && ((param_3 & 0xffffffff) == 0)) {
+          return 0;
+        }
+        uVar1 = XAUDIO2__CMixMatrix__ApplyNewLevels(puVar2,0x1337f001);
+        return uVar1;
+      }
+    }
+  }
+  return 0xffffffff8007000e;
 }
 

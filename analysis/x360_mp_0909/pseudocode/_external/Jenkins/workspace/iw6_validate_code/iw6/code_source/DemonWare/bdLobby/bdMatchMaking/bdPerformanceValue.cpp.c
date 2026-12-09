@@ -37,11 +37,32 @@ void bdPerformanceValue__serialize(int param_1,undefined8 param_2)
 
 // 082C61C98  bdPerformanceValue::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdMatchMaking/bdPerformanceValue.cpp:31)
 
-void bdPerformanceValue__deserialize(void)
+longlong bdPerformanceValue__deserialize(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  char cVar2;
+  longlong lVar3;
+  undefined1 local_40 [8];
+  undefined1 local_38 [56];
+  
+  iVar1 = FUN_82c7e528();
+  cVar2 = bdByteBuffer__readUInt64(*(undefined4 *)param_2,local_40);
+  *(undefined8 *)(iVar1 + 8) = 0;
+  if (cVar2 != '\0') {
+    cVar2 = bdByteBuffer__readInt64(*(undefined4 *)param_2,local_38);
+    lVar3 = 1;
+    if (cVar2 != '\0') goto LAB_82c61cf8;
+  }
+  lVar3 = 0;
+LAB_82c61cf8:
+  *(undefined8 *)(iVar1 + 0x10) = 0;
+  if (lVar3 == 0) {
+    bdLogMessage(2,0xffffffff822afa8c,0xffffffff82231a24,0xffffffff822b5cd0,0xffffffff822b5cac,0x2a,
+                 0xffffffff822b315c);
+  }
+  bdReference<bdByteBuffer>___bdReference<bdByteBuffer>(param_2);
+  return lVar3;
 }
 
 

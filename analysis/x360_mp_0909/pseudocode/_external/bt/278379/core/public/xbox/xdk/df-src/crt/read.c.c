@@ -64,7 +64,293 @@ LAB_82c8fe58:
 int _read_nolock(int _FileHandle,void *_DstBuf,uint _MaxCharCount)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e500(_FileHandle,_DstBuf,_MaxCharCount);
+  char cVar1;
+  int iVar2;
+  int iVar3;
+  uint _FileHandle_00;
+  ulong *puVar4;
+  int *piVar5;
+  void *pvVar6;
+  BOOL BVar7;
+  DWORD DVar8;
+  ulong uVar9;
+  ulonglong uVar10;
+  ulonglong uVar11;
+  ulonglong uVar12;
+  byte bVar14;
+  int iVar13;
+  int iVar16;
+  char cVar18;
+  longlong lVar15;
+  undefined1 *puVar17;
+  ulonglong uVar19;
+  LPCSTR lpMultiByteStr;
+  longlong lVar20;
+  ulonglong uVar21;
+  int iVar22;
+  ulonglong uVar23;
+  char *pcVar25;
+  ulonglong uVar24;
+  char local_80 [4];
+  uint local_7c [31];
+  
+  uVar12 = (ulonglong)(int)_MaxCharCount;
+  uVar10 = (ulonglong)(int)_DstBuf;
+  _FileHandle_00 = FUN_82c7e500(_FileHandle);
+  iVar16 = -2;
+  if (_FileHandle_00 == 0xfffffffe) {
+    puVar4 = __doserrno();
+    *puVar4 = 0;
+    puVar4 = (ulong *)_errno();
+    uVar9 = 9;
+LAB_82c8f7fc:
+    *puVar4 = uVar9;
+    return -1;
+  }
+  if ((-1 < (int)_FileHandle_00) && (_FileHandle_00 < DAT_84dbbe88)) {
+    iVar2 = (int)_FileHandle_00 >> 5;
+    iVar3 = (_FileHandle_00 & 0x1f) * 0x48;
+    bVar14 = *(byte *)(iVar3 + (&DAT_84dbbea0)[iVar2] + 4);
+    if ((bVar14 & 1) != 0) {
+      if ((uVar12 & 0xffffffff) < 0x80000000) {
+        lVar20 = 0;
+        if (((uVar12 & 0xffffffff) == 0) || ((bVar14 & 2) != 0)) {
+          return 0;
+        }
+        if ((uVar10 & 0xffffffff) != 0) {
+          cVar18 = *(char *)(iVar3 + (&DAT_84dbbea0)[iVar2] + 0x28) >> 1;
+          if (cVar18 == '\x01') {
+            if ((~uVar12 & 1) == 0) goto LAB_82c8f8c0;
+            uVar24 = (uVar12 & 0xffffffff) >> 1;
+            if (uVar24 < 4) {
+              uVar24 = 4;
+            }
+            pvVar6 = malloc((size_t)uVar24);
+            if ((longlong)(int)pvVar6 == 0) {
+              piVar5 = _errno();
+              *piVar5 = 0xc;
+              puVar4 = __doserrno();
+              uVar9 = 8;
+              goto LAB_82c8f7fc;
+            }
+            lVar15 = _lseeki64_nolock(_FileHandle_00,0,1);
+            *(longlong *)(iVar3 + (&DAT_84dbbea0)[iVar2] + 0x30) = lVar15;
+            uVar19 = (longlong)(int)pvVar6;
+          }
+          else {
+            uVar19 = uVar10;
+            uVar24 = uVar12;
+            if (cVar18 == '\x02') {
+              if ((~uVar12 & 1) == 0) goto LAB_82c8f8c0;
+              uVar24 = uVar12 & 0xfffffffe;
+            }
+          }
+          lpMultiByteStr = (LPCSTR)uVar19;
+          uVar11 = uVar19;
+          uVar23 = uVar24;
+          if ((((*(byte *)(iVar3 + (&DAT_84dbbea0)[iVar2] + 4) & 0x48) != 0) &&
+              (cVar1 = *(char *)(iVar3 + (&DAT_84dbbea0)[iVar2] + 5), cVar1 != '\n')) &&
+             ((uVar24 & 0xffffffff) != 0)) {
+            *lpMultiByteStr = cVar1;
+            uVar11 = uVar19 + 1;
+            lVar20 = 1;
+            *(undefined1 *)(iVar3 + (&DAT_84dbbea0)[iVar2] + 5) = 10;
+            uVar23 = uVar24 - 1;
+            if (((cVar18 != '\0') &&
+                (cVar1 = *(char *)(iVar3 + (&DAT_84dbbea0)[iVar2] + 0x29), cVar1 != '\n')) &&
+               ((uVar23 & 0xffffffff) != 0)) {
+              *(char *)uVar11 = cVar1;
+              uVar11 = uVar19 + 2;
+              lVar20 = 2;
+              *(undefined1 *)(iVar3 + (&DAT_84dbbea0)[iVar2] + 0x29) = 10;
+              uVar23 = uVar24 - 2;
+              if (((cVar18 == '\x01') &&
+                  (cVar1 = *(char *)(iVar3 + (&DAT_84dbbea0)[iVar2] + 0x2a), cVar1 != '\n')) &&
+                 ((uVar23 & 0xffffffff) != 0)) {
+                *(char *)uVar11 = cVar1;
+                uVar11 = uVar19 + 3;
+                lVar20 = 3;
+                *(undefined1 *)(iVar3 + (&DAT_84dbbea0)[iVar2] + 0x2a) = 10;
+                uVar23 = uVar24 - 3;
+              }
+            }
+          }
+          iVar22 = (int)lVar20;
+          BVar7 = ReadFile(*(HANDLE *)(iVar3 + (&DAT_84dbbea0)[iVar2]),(LPVOID)uVar11,(DWORD)uVar23,
+                           local_7c,(LPOVERLAPPED)0x0);
+          if (((BVar7 == 0) || ((int)local_7c[0] < 0)) ||
+             ((uVar23 & 0xffffffff) < (ulonglong)local_7c[0])) {
+            uVar9 = GetLastError();
+            if (uVar9 != 5) {
+              if (uVar9 == 0x6d) {
+                iVar16 = 0;
+                goto LAB_82c8fd54;
+              }
+              goto LAB_82c8fd4c;
+            }
+            piVar5 = _errno();
+            *piVar5 = 9;
+            puVar4 = __doserrno();
+            uVar9 = 5;
+LAB_82c8fc8c:
+            *puVar4 = uVar9;
+          }
+          else {
+            iVar22 = (int)((ulonglong)local_7c[0] + lVar20);
+            iVar13 = iVar3 + (&DAT_84dbbea0)[iVar2];
+            if ((*(byte *)(iVar13 + 4) & 0x80) == 0) goto LAB_82c8fd54;
+            if ((local_7c[0] == 0) || (*lpMultiByteStr != '\n')) {
+              bVar14 = *(byte *)(iVar13 + 4) & 0xfb;
+            }
+            else {
+              bVar14 = *(byte *)(iVar13 + 4) | 4;
+            }
+            uVar23 = uVar19 + (ulonglong)local_7c[0] + lVar20;
+            *(byte *)(iVar13 + 4) = bVar14;
+            uVar11 = uVar19;
+            uVar24 = uVar19;
+            if ((uVar19 & 0xffffffff) < (uVar23 & 0xffffffff)) {
+              do {
+                cVar1 = *(char *)uVar11;
+                pcVar25 = (char *)uVar24;
+                if (cVar1 == '\x1a') {
+                  iVar22 = iVar3 + (&DAT_84dbbea0)[iVar2];
+                  if ((*(byte *)(iVar22 + 4) & 0x40) == 0) {
+                    *(byte *)(iVar22 + 4) = *(byte *)(iVar22 + 4) | 2;
+                  }
+                  else {
+                    *pcVar25 = '\x1a';
+                    uVar24 = uVar24 + 1;
+                  }
+                  break;
+                }
+                if (cVar1 == '\r') {
+                  if ((uVar11 & 0xffffffff) < (uVar23 - 1 & 0xffffffff)) {
+                    uVar21 = uVar11 + 1;
+                    if (((char *)uVar11)[1] == '\n') {
+                      *pcVar25 = '\n';
+                      uVar21 = uVar11 + 2;
+                    }
+                    else {
+                      *pcVar25 = '\r';
+                    }
+                    goto LAB_82c8fbd8;
+                  }
+                  uVar21 = uVar11 + 1;
+                  BVar7 = ReadFile(*(HANDLE *)(iVar3 + (&DAT_84dbbea0)[iVar2]),local_80,1,local_7c,
+                                   (LPOVERLAPPED)0x0);
+                  if (((BVar7 == 0) && (DVar8 = GetLastError(), DVar8 != 0)) || (local_7c[0] == 0))
+                  {
+LAB_82c8fbd4:
+                    *pcVar25 = '\r';
+                    goto LAB_82c8fbd8;
+                  }
+                  if ((*(byte *)(iVar3 + (&DAT_84dbbea0)[iVar2] + 4) & 0x48) != 0) {
+                    if (local_80[0] == '\n') goto LAB_82c8fb84;
+                    *pcVar25 = '\r';
+                    *(char *)(iVar3 + (&DAT_84dbbea0)[iVar2] + 5) = local_80[0];
+                    goto LAB_82c8fbd8;
+                  }
+                  if (((uVar24 & 0xffffffff) == (uVar19 & 0xffffffff)) && (local_80[0] == '\n')) {
+LAB_82c8fb84:
+                    *pcVar25 = '\n';
+                    goto LAB_82c8fbd8;
+                  }
+                  _lseeki64_nolock(_FileHandle_00,-1,1);
+                  if (local_80[0] != '\n') goto LAB_82c8fbd4;
+                }
+                else {
+                  *pcVar25 = cVar1;
+                  uVar21 = uVar11 + 1;
+LAB_82c8fbd8:
+                  uVar24 = uVar24 + 1;
+                }
+                uVar11 = uVar21;
+              } while ((uVar21 & 0xffffffff) < (uVar23 & 0xffffffff));
+            }
+            iVar22 = (int)uVar24 - (int)lpMultiByteStr;
+            if ((cVar18 != '\x01') || (iVar22 == 0)) goto LAB_82c8fd54;
+            bVar14 = *(byte *)(uVar24 - 1);
+            if ((bVar14 & 0x80) != 0) {
+              lVar20 = 1;
+              cVar18 = (&DAT_82e18580)[bVar14];
+              uVar24 = uVar24 - 1;
+              while (((iVar13 = (int)lVar20, cVar18 == '\0' && (iVar13 < 5)) &&
+                     ((uVar19 & 0xffffffff) <= (uVar24 & 0xffffffff)))) {
+                uVar24 = uVar24 - 1;
+                bVar14 = *(byte *)uVar24;
+                lVar20 = lVar20 + 1;
+                cVar18 = (&DAT_82e18580)[bVar14];
+              }
+              if (cVar18 == '\0') {
+                puVar4 = (ulong *)_errno();
+                uVar9 = 0x2a;
+                goto LAB_82c8fc8c;
+              }
+              if (cVar18 + 1 == iVar13) {
+                uVar24 = lVar20 + uVar24;
+              }
+              else if ((*(byte *)(iVar3 + (&DAT_84dbbea0)[iVar2] + 4) & 0x48) == 0) {
+                _lseeki64_nolock(_FileHandle_00,(longlong)-iVar13,1);
+              }
+              else {
+                *(byte *)(iVar3 + (&DAT_84dbbea0)[iVar2] + 5) = bVar14;
+                lVar15 = uVar24 + 1;
+                if (1 < iVar13) {
+                  puVar17 = (undefined1 *)lVar15;
+                  lVar15 = uVar24 + 2;
+                  *(undefined1 *)(iVar3 + (&DAT_84dbbea0)[iVar2] + 0x29) = *puVar17;
+                }
+                if (iVar13 == 3) {
+                  puVar17 = (undefined1 *)lVar15;
+                  lVar15 = lVar15 + 1;
+                  *(undefined1 *)(iVar3 + (&DAT_84dbbea0)[iVar2] + 0x2a) = *puVar17;
+                }
+                uVar24 = lVar15 - lVar20;
+              }
+            }
+            iVar22 = MultiByteToWideChar(0xfde9,0,lpMultiByteStr,(int)(uVar24 - uVar19),
+                                         (LPWSTR)uVar10,(uint)uVar12 >> 1);
+            lVar20 = (longlong)iVar22;
+            if (lVar20 != 0) {
+              iVar22 = iVar22 << 1;
+              *(uint *)(iVar3 + (&DAT_84dbbea0)[iVar2] + 0x38) = (uint)(uVar24 - uVar19 != lVar20);
+              goto LAB_82c8fd54;
+            }
+            uVar9 = GetLastError();
+LAB_82c8fd4c:
+            _dosmaperr(uVar9);
+          }
+          iVar16 = -1;
+LAB_82c8fd54:
+          if ((uVar19 & 0xffffffff) != (uVar10 & 0xffffffff)) {
+            free(lpMultiByteStr);
+          }
+          if (iVar16 == -2) {
+            return iVar22;
+          }
+          return iVar16;
+        }
+LAB_82c8f8c0:
+        puVar4 = __doserrno();
+        *puVar4 = 0;
+      }
+      else {
+        puVar4 = __doserrno();
+        *puVar4 = 0;
+      }
+      piVar5 = _errno();
+      iVar16 = 0x16;
+      goto LAB_82c8f838;
+    }
+  }
+  puVar4 = __doserrno();
+  *puVar4 = 0;
+  piVar5 = _errno();
+  iVar16 = 9;
+LAB_82c8f838:
+  *piVar5 = iVar16;
+  _invalid_parameter_noinfo();
+  return -1;
 }
 

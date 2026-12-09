@@ -12,3 +12,16 @@ void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)
   return;
 }
 
+
+// 0825F75E8  Path_IsNegotiationLink  (game/pathnode_load_obj.cpp:200)
+
+undefined8 Path_IsNegotiationLink(ushort *param_1,ushort *param_2)
+
+{
+  if ((((1 << (*param_1 & 0x3f) & 0x68020000U) != 0) &&
+      ((1 << (*param_2 & 0x3f) & 0x70040000U) != 0)) && (param_1[7] == param_2[4])) {
+    return 1;
+  }
+  return 0;
+}
+

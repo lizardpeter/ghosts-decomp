@@ -5,7 +5,88 @@
 char * asctime(tm *_Tm)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c(_Tm);
+  int iVar1;
+  int *piVar2;
+  _ptiddata p_Var3;
+  char *pcVar4;
+  char *pcVar5;
+  int iVar6;
+  ulonglong uVar7;
+  int iVar8;
+  char *pcVar9;
+  longlong lVar10;
+  
+  piVar2 = (int *)FUN_82c7e52c(_Tm);
+  pcVar9 = &DAT_84db34f8;
+  p_Var3 = _getptd_noexit();
+  if (p_Var3 != (_ptiddata)0x0) {
+    if (p_Var3->_asctimebuf == (char *)0x0) {
+      pcVar4 = calloc(0x1a,1);
+      p_Var3->_asctimebuf = pcVar4;
+      if (pcVar4 == (char *)0x0) goto LAB_82c880bc;
+    }
+    pcVar9 = p_Var3->_asctimebuf;
+  }
+LAB_82c880bc:
+  if ((((((pcVar9 != (char *)0x0) && (*pcVar9 = '\0', piVar2 != (int *)0x0)) && (-1 < piVar2[5])) &&
+       ((iVar6 = piVar2[4], -1 < iVar6 && (iVar6 < 0xc)))) &&
+      ((-1 < piVar2[2] && ((piVar2[2] < 0x18 && (-1 < piVar2[1])))))) &&
+     ((piVar2[1] < 0x3c && (((-1 < *piVar2 && (*piVar2 < 0x3c)) && (iVar1 = piVar2[3], 0 < iVar1))))
+     )) {
+    if ((&DAT_82e183b0)[iVar6] - *(int *)(&DAT_82e183ac + iVar6 * 4) < iVar1) {
+      uVar7 = (ulonglong)(uint)piVar2[5] + 0x76c;
+      iVar8 = (int)uVar7;
+      if ((((uVar7 != ((longlong)(iVar8 >> 2) + (ulonglong)(iVar8 < 0 && (uVar7 & 3) != 0) &
+                      0x3fffffff) << 2) || (uVar7 == (longlong)(iVar8 / 100) * 100)) &&
+          (uVar7 != (longlong)(iVar8 / 400) * 400)) || ((iVar6 != 1 || (0x1d < iVar1))))
+      goto LAB_82c880c8;
+    }
+    iVar1 = piVar2[6];
+    if ((-1 < iVar1) && (iVar1 < 7)) {
+      lVar10 = 3;
+      iVar8 = 0;
+      pcVar4 = pcVar9;
+      do {
+        pcVar5 = pcVar4;
+        *pcVar5 = "\\SunMonTueWedThuFriSat"[iVar8 + iVar1 * 3 + 1];
+        pcVar9[iVar8 + 4] = "JanFebMarAprMayJunJulAugSepOctNovDec"[iVar8 + iVar6 * 3];
+        iVar8 = iVar8 + 1;
+        lVar10 = lVar10 + -1;
+        pcVar4 = pcVar5 + 1;
+      } while (lVar10 != 0);
+      pcVar5[1] = ' ';
+      pcVar5[5] = ' ';
+      iVar6 = piVar2[3];
+      pcVar5[6] = (char)(iVar6 / 10) + '0';
+      pcVar5[7] = (char)iVar6 + (char)(iVar6 / 10) * -10 + '0';
+      pcVar5[8] = ' ';
+      iVar6 = piVar2[2];
+      pcVar5[9] = (char)(iVar6 / 10) + '0';
+      pcVar5[10] = (char)iVar6 + (char)(iVar6 / 10) * -10 + '0';
+      pcVar5[0xb] = ':';
+      iVar6 = piVar2[1];
+      pcVar5[0xc] = (char)(iVar6 / 10) + '0';
+      pcVar5[0xd] = (char)iVar6 + (char)(iVar6 / 10) * -10 + '0';
+      pcVar5[0xe] = ':';
+      iVar6 = *piVar2;
+      pcVar5[0xf] = (char)(iVar6 / 10) + '0';
+      pcVar5[0x10] = (char)iVar6 + (char)(iVar6 / 10) * -10 + '0';
+      pcVar5[0x11] = ' ';
+      iVar6 = piVar2[5] / 100 + 0x13;
+      pcVar5[0x12] = (char)(iVar6 / 10) + '0';
+      pcVar5[0x13] = (char)iVar6 + (char)(iVar6 / 10) * -10 + '0';
+      iVar6 = piVar2[5] % 100;
+      pcVar5[0x14] = (char)(iVar6 / 10) + '0';
+      pcVar5[0x15] = (char)iVar6 + (char)(iVar6 / 10) * -10 + '0';
+      pcVar5[0x16] = '\n';
+      pcVar5[0x17] = '\0';
+      return pcVar9;
+    }
+  }
+LAB_82c880c8:
+  piVar2 = _errno();
+  *piVar2 = 0x16;
+  _invalid_parameter_noinfo();
+  return (char *)0x0;
 }
 

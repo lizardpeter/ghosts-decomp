@@ -15,13 +15,193 @@ void Load_XAssetListCustom(void)
 }
 
 
-// 0825A4FB0  DB_LoadXFile  (database/db_fastfile_load.cpp:112)
+// 0825A4E68  Load_XAssetArrayCustom  (database/db_fastfile_load.cpp:81)
 
-void DB_LoadXFile(void)
+void Load_XAssetArrayCustom(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e508();
+  ulonglong uVar1;
+  undefined4 *puVar2;
+  
+  uVar1 = FUN_82c7e52c();
+  Load_Stream(1,DAT_83262ab0,(uVar1 & 0x1fffffff) << 3);
+  puVar2 = DAT_83262ab0;
+  if (0 < (int)uVar1) {
+    do {
+      DAT_83262ab0 = puVar2;
+      DB_GetXAssetTypeName(*puVar2);
+      ProfLoad_DB_Begin();
+      Load_XAsset(0);
+      ProfLoad_DB_End();
+      uVar1 = uVar1 - 1;
+      puVar2 = puVar2 + 2;
+    } while (uVar1 != 0);
+  }
+  return;
+}
+
+
+// 0825A4FB0  DB_LoadXFile  (database/db_fastfile_load.cpp:112)
+
+/* WARNING: Removing unreachable block (ram,0x825a524c) */
+/* WARNING: Removing unreachable block (ram,0x825a5270) */
+
+void DB_LoadXFile(undefined8 param_1,longlong param_2)
+
+{
+  byte bVar1;
+  byte bVar2;
+  undefined8 uVar3;
+  int iVar4;
+  undefined4 uVar5;
+  undefined8 uVar6;
+  ulonglong uVar7;
+  byte *pbVar8;
+  byte *pbVar9;
+  byte *pbVar10;
+  uint uVar11;
+  short *psVar12;
+  char local_b0;
+  char local_af;
+  undefined1 local_ae;
+  char local_ad;
+  uint local_ac;
+  uint local_a8;
+  uint local_a4;
+  undefined1 auStack_a0 [4];
+  undefined1 auStack_9c [4];
+  byte local_98 [8];
+  byte abStack_90 [4];
+  int local_8c;
+  undefined1 auStack_88 [136];
+  
+  uVar3 = FUN_82c7e508();
+  ProfLoad_DB_Begin(0xffffffff8209acd8);
+  DB_InitLoadXFile(param_2,0);
+  DB_ReadXFileUncompressed(local_98,8);
+  pbVar10 = local_98;
+  pbVar8 = &DAT_8209accc;
+  do {
+    bVar1 = *pbVar10;
+    bVar2 = *pbVar8;
+    if ((ulonglong)bVar1 - (ulonglong)bVar2 != 0) break;
+    pbVar10 = pbVar10 + 1;
+    pbVar8 = pbVar8 + 1;
+  } while (pbVar10 != abStack_90);
+  pbVar8 = &DAT_8209acc0;
+  if ((int)((ulonglong)bVar1 - (ulonglong)bVar2) != 0) {
+    pbVar9 = local_98;
+    pbVar10 = pbVar8;
+    do {
+      bVar1 = *pbVar9;
+      bVar2 = *pbVar10;
+      if ((ulonglong)bVar1 - (ulonglong)bVar2 != 0) break;
+      pbVar9 = pbVar9 + 1;
+      pbVar10 = pbVar10 + 1;
+    } while (pbVar9 != abStack_90);
+    if ((int)((ulonglong)bVar1 - (ulonglong)bVar2) != 0) {
+      DB_DirtyDiscError();
+    }
+  }
+  DB_ReadXFileUncompressed(&local_a4,4);
+  if (local_a4 != 0x226) {
+    if (*(int *)param_2 == 0) {
+      if (((int *)param_2)[2] == 0) {
+        MyAssertHandler(0xffffffff8209a9d8,0x97,0,0xffffffff82000c0c,0xffffffff8209acac);
+        DB_FinishLoadXFile();
+        ProfLoad_DB_End();
+        return;
+      }
+      goto LAB_825a5440;
+    }
+    if (local_a4 < 0x226) {
+      uVar6 = 0xffffffff8209ac68;
+    }
+    else {
+      uVar6 = 0xffffffff8209ac10;
+    }
+    Com_Error(1,uVar6,param_2 + 0xc,local_a4,0x226);
+  }
+  DB_ReadXFileUncompressed(&local_ad,1);
+  DB_ReadXFileUncompressed(&local_ae,1);
+  DB_ReadXFileUncompressed(&local_b0,1);
+  if (local_b0 != '\x04') {
+    MyAssertHandler(0xffffffff8209a9d8,0xac,0,0xffffffff82000c0c,0xffffffff8209abe8);
+  }
+  DB_ReadXFileUncompressed(&local_af,1);
+  if (local_af != '\x04') {
+    MyAssertHandler(0xffffffff8209a9d8,0xb0,0,0xffffffff82000c0c,0xffffffff8209abc8);
+  }
+  DB_ReadXFileUncompressed(auStack_a0,4);
+  DB_ReadXFileUncompressed(auStack_9c,4);
+  DB_SetFileLoadCompressor(local_ae);
+  if (local_ad == '\0') {
+    LiveStorage_SetShouldDownloadFFotD(0);
+  }
+  psVar12 = &DAT_831a44a8;
+  DB_ReadXFileUncompressed(0xffffffff831a448c,4);
+  if (0x5300 < DAT_831a448c) {
+    DB_DirtyDiscError();
+  }
+  uVar11 = 0;
+  if (DAT_831a448c != 0) {
+    do {
+      DB_ReadXFileUncompressed(psVar12,0xc);
+      if ((*psVar12 != 0) && (*psVar12 != 1)) {
+        MyAssertHandler(0xffffffff8209a9d8,0xc9,0,0xffffffff82000c0c,0xffffffff8209aad0);
+      }
+      uVar11 = uVar11 + 1;
+      psVar12 = psVar12 + 6;
+    } while (uVar11 < DAT_831a448c);
+  }
+  DB_ReadXFileUncompressed(&local_ac,4);
+  DB_ReadXFileUncompressed(&local_a8,4);
+  if (local_a8 < local_ac) {
+    MyAssertHandler(0xffffffff8209a9d8,0xd3,0,0xffffffff82000c0c,0xffffffff8209aaa0);
+  }
+  uVar7 = (ulonglong)local_ac;
+  pbVar10 = local_98;
+  DAT_831a4490 = 0;
+  do {
+    bVar1 = *pbVar10;
+    bVar2 = *pbVar8;
+    if (bVar1 != bVar2) break;
+    pbVar10 = pbVar10 + 1;
+    pbVar8 = pbVar8 + 1;
+  } while (pbVar10 != abStack_90);
+  DB_InflateInit(bVar1 != bVar2);
+  DB_ReadXFile(abStack_90,0x24,0);
+  iVar4 = LoadBar_IsComplete();
+  if (iVar4 == 0) {
+    if (local_8c != 0) {
+      MyAssertHandler(0xffffffff8209a9d8,0x100,0,0xffffffff8200ec90);
+    }
+    LoadBar_LoadingFastfile(local_ac,local_a8 - uVar7);
+  }
+  DB_AllocXZoneMemory(auStack_88,param_2 + 0xc,uVar3);
+  DB_InitStreams(uVar3);
+  DAT_83262aac = &DAT_831a4494;
+  DB_ReadXFile(0xffffffff831a4494,0x14,0);
+  DB_PushStreamPos(3);
+  DAT_83263cf8 = DAT_83262aac;
+  Load_ScriptStringList(0);
+  DB_PopStreamPos();
+  DB_PushStreamPos(3);
+  if (*(int *)(DAT_83262aac + 0xc) != 0) {
+    uVar5 = AllocLoad_XAsset();
+    *(undefined4 *)(DAT_83262aac + 0xc) = uVar5;
+    DAT_83262ab0 = *(undefined4 *)(DAT_83262aac + 0xc);
+    Load_XAssetArrayCustom(*(undefined4 *)(DAT_83262aac + 8));
+  }
+  DB_PopStreamPos();
+  if (DAT_831a4490 != DAT_831a448c) {
+    MyAssertHandler(0xffffffff8209a9d8,0x121,0,0xffffffff82000c0c,0xffffffff8209aa80);
+  }
+  DB_InflateShutdown();
+LAB_825a5440:
+  DB_FinishLoadXFile();
+  ProfLoad_DB_End();
+  return;
 }
 
 
@@ -49,10 +229,26 @@ void DB_LoadedExternalData(undefined8 param_1)
 
 {
   if ((int)param_1 < 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8209a9d8,0x152,0,0xffffffff82000c0c,0xffffffff8209aa34);
   }
   LoadBar_ReadExternal(param_1);
   return;
+}
+
+
+// 0825A4F38  DB_GetNextImageStreamFile  (database/db_fastfile_load.cpp:346)
+
+longlong DB_GetNextImageStreamFile(void)
+
+{
+  ulonglong uVar1;
+  
+  uVar1 = (ulonglong)DAT_831a4490;
+  if (DAT_831a448c <= uVar1) {
+    MyAssertHandler(0xffffffff8209a9d8,0x15d,0,0xffffffff8209aa40);
+    uVar1 = (ulonglong)DAT_831a4490;
+  }
+  DAT_831a4490 = (int)uVar1 + 1;
+  return (uVar1 + (uVar1 & 0x7fffffff) * 2 & 0x3fffffff) * 4 + -0x7ce5bb58;
 }
 

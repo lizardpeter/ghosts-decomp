@@ -91,6 +91,75 @@ LAB_82a04880:
 ; 082A04890  CConformanceList::GetConformingScopeAndValue  (<external>/xenon/xdknov12/core/private/flash/xam/online/common/marshsup.cpp:106)
   082A04890  7D8802A6             mfspr r12,LR
   082A04894  48088741             bl 0x82a8cfd4
+  082A04898  9421FF70             stwu r1,-0x90(r1)
+  082A0489C  7C7C1B78             or r28,r3,r3
+  082A048A0  7C9D2378             or r29,r4,r4
+  082A048A4  7CC43378             or r4,r6,r6
+  082A048A8  7CA32B78             or r3,r5,r5
+  082A048AC  7CBF2B78             or r31,r5,r5
+  082A048B0  7CDE3378             or r30,r6,r6
+  082A048B4  7CFB3B78             or r27,r7,r7
+  082A048B8  4BFFEA09             bl 0x82a032c0
+  082A048BC  2C030000             cmpwi r3,0x0
+  082A048C0  418000C8             blt 0x82a04988
+  082A048C4  897E0000             lbz r11,0x0(r30)
+  082A048C8  556A06BE             rlwinm r10,r11,0x0,0x1a,0x1f
+  082A048CC  2B0A003F             cmplwi cr6,r10,0x3f
+  082A048D0  419A00B8             beq cr6,0x82a04988
+  082A048D4  556B0031             rlwinm. r11,r11,0x0,0x0,0x18
+  082A048D8  41820088             beq 0x82a04960
+  082A048DC  38810050             addi r4,r1,0x50
+  082A048E0  7FE3FB78             or r3,r31,r31
+  082A048E4  4BFFFDF5             bl 0x82a046d8
+  082A048E8  2C030000             cmpwi r3,0x0
+  082A048EC  4180009C             blt 0x82a04988
+  082A048F0  38A10054             addi r5,r1,0x54
+  082A048F4  A0810050             lhz r4,0x50(r1)
+  082A048F8  807F0014             lwz r3,0x14(r31)
+  082A048FC  4BFFEA9D             bl 0x82a03398
+  082A04900  2C030000             cmpwi r3,0x0
+  082A04904  41800084             blt 0x82a04988
+  082A04908  897E0000             lbz r11,0x0(r30)
+  082A0490C  57AA07BE             rlwinm r10,r29,0x0,0x1e,0x1f
+  082A04910  556B06BE             rlwinm r11,r11,0x0,0x1a,0x1f
+  082A04914  2B0B0040             cmplwi cr6,r11,0x40
+  082A04918  40980078             bge cr6,0x82a04990
+  082A0491C  2B0A0003             cmplwi cr6,r10,0x3
+  082A04920  41990070             bgt cr6,0x82a04990
+  082A04924  556B2036             rlwinm r11,r11,0x4,0x0,0x1b
+  082A04928  7D6BE214             add r11,r11,r28
+  082A0492C  812B0000             lwz r9,0x0(r11)
+  082A04930  55290043             rlwinm. r9,r9,0x0,0x1,0x1
+  082A04934  41820010             beq 0x82a04944
+  082A04938  3C608000             lis r3,-0x8000
+  082A0493C  60634005             ori r3,r3,0x4005
+  082A04940  48000048             b 0x82a04988
+LAB_82a04944:
+  082A04944  81210054             lwz r9,0x54(r1)
+  082A04948  39000001             li r8,0x1
+  082A0494C  38E00000             li r7,0x0
+  082A04950  510AF83A             rlwimi r10,r8,0x1f,0x0,0x1d
+  082A04954  90EB0004             stw r7,0x4(r11)
+  082A04958  914B0000             stw r10,0x0(r11)
+  082A0495C  F92B0008             std r9,0x8(r11)
+LAB_82a04960:
+  082A04960  897E0000             lbz r11,0x0(r30)
+  082A04964  38A10050             addi r5,r1,0x50
+  082A04968  7F83E378             or r3,r28,r28
+  082A0496C  556406BE             rlwinm r4,r11,0x0,0x1a,0x1f
+  082A04970  4BFFFE71             bl 0x82a047e0
+  082A04974  2C030000             cmpwi r3,0x0
+  082A04978  41800010             blt 0x82a04988
+  082A0497C  81610050             lwz r11,0x50(r1)
+  082A04980  E96B0008             ld r11,0x8(r11)
+  082A04984  917B0000             stw r11,0x0(r27)
+LAB_82a04988:
+  082A04988  38210090             addi r1,r1,0x90
+  082A0498C  48088698             b 0x82a8d024
+LAB_82a04990:
+  082A04990  3C608007             lis r3,-0x7ff9
+  082A04994  60630057             ori r3,r3,0x57
+  082A04998  4BFFFFF0             b 0x82a04988
 
 ; 082A049A0  CConformanceList::UpdateConformance  (<external>/xenon/xdknov12/core/private/flash/xam/online/common/marshsup.cpp:156)
   082A049A0  7D8802A6             mfspr r12,LR

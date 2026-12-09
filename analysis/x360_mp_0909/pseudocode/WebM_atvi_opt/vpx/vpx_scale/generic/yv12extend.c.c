@@ -2,11 +2,128 @@
 
 // 082B75FC8  vp8_yv12_extend_frame_borders  (WebM_atvi_opt/vpx/vpx_scale/generic/yv12extend.c:29)
 
-void vp8_yv12_extend_frame_borders(void)
+int * vp8_yv12_extend_frame_borders(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e508();
+  size_t sVar1;
+  uint uVar2;
+  size_t _Size;
+  int iVar3;
+  int iVar4;
+  int *piVar5;
+  int *piVar6;
+  int iVar7;
+  ulonglong uVar8;
+  byte *pbVar9;
+  byte *pbVar10;
+  void *pvVar11;
+  uint uVar12;
+  void *pvVar14;
+  size_t sVar15;
+  ulonglong uVar13;
+  void *pvVar16;
+  uint _Size_00;
+  
+  piVar5 = (int *)FUN_82c7e508();
+  iVar7 = piVar5[6];
+  sVar1 = piVar5[10];
+  pvVar11 = (void *)(*piVar5 + iVar7);
+  uVar2 = piVar5[1];
+  uVar8 = (ulonglong)uVar2;
+  _Size = piVar5[2];
+  pvVar14 = (void *)(iVar7 - sVar1);
+  piVar6 = piVar5;
+  if (0 < (int)uVar2) {
+    pbVar9 = (byte *)((int)pvVar11 + (-1 - _Size));
+    pbVar10 = (byte *)(iVar7 - _Size);
+    do {
+      pbVar10 = pbVar10 + _Size;
+      vpx_memset(pvVar14,(uint)*pbVar10,sVar1);
+      pbVar9 = pbVar9 + _Size;
+      piVar6 = vpx_memset(pvVar11,(uint)*pbVar9,sVar1);
+      uVar8 = uVar8 - 1;
+      pvVar14 = (void *)((int)pvVar14 + _Size);
+      pvVar11 = (void *)((int)pvVar11 + _Size);
+    } while (uVar8 != 0);
+  }
+  pvVar14 = (void *)(piVar5[6] - sVar1);
+  pvVar11 = (void *)((uVar2 - 1) * _Size + (int)pvVar14);
+  pvVar16 = (void *)((int)pvVar14 - _Size * sVar1);
+  if (0 < (int)sVar1) {
+    iVar7 = _Size - (int)pvVar16;
+    sVar15 = sVar1;
+    do {
+      vpx_memcpy(pvVar16,pvVar14,_Size);
+      piVar6 = vpx_memcpy((void *)((int)pvVar11 + iVar7 + (int)pvVar16),pvVar11,_Size);
+      sVar15 = sVar15 - 1;
+      pvVar16 = (void *)((int)pvVar16 + _Size);
+    } while (sVar15 != 0);
+  }
+  iVar7 = piVar5[7];
+  _Size_00 = sVar1 >> 1;
+  iVar3 = piVar5[3];
+  uVar2 = piVar5[4];
+  uVar8 = (ulonglong)uVar2;
+  pvVar14 = (void *)(iVar7 - _Size_00);
+  pvVar11 = (void *)(iVar7 + iVar3);
+  sVar1 = piVar5[5];
+  if (0 < (int)uVar2) {
+    pbVar9 = (byte *)((int)pvVar11 + (-1 - sVar1));
+    pbVar10 = (byte *)(iVar7 - sVar1);
+    uVar13 = uVar8;
+    do {
+      pbVar10 = pbVar10 + sVar1;
+      vpx_memset(pvVar14,(uint)*pbVar10,_Size_00);
+      pbVar9 = pbVar9 + sVar1;
+      piVar6 = vpx_memset(pvVar11,(uint)*pbVar9,_Size_00);
+      uVar13 = uVar13 - 1;
+      pvVar14 = (void *)((int)pvVar14 + sVar1);
+      pvVar11 = (void *)((int)pvVar11 + sVar1);
+    } while (uVar13 != 0);
+  }
+  pvVar14 = (void *)(piVar5[7] - _Size_00);
+  iVar7 = (uVar2 - 1) * sVar1;
+  pvVar11 = (void *)(iVar7 + (int)pvVar14);
+  pvVar16 = (void *)((int)pvVar14 - sVar1 * _Size_00);
+  if (_Size_00 != 0) {
+    iVar4 = sVar1 - (int)pvVar16;
+    uVar12 = _Size_00;
+    do {
+      vpx_memcpy(pvVar16,pvVar14,sVar1);
+      piVar6 = vpx_memcpy((void *)((int)pvVar11 + iVar4 + (int)pvVar16),pvVar11,sVar1);
+      uVar12 = uVar12 - 1;
+      pvVar16 = (void *)((int)pvVar16 + sVar1);
+    } while (uVar12 != 0);
+  }
+  iVar4 = piVar5[8];
+  pvVar11 = (void *)(iVar4 + iVar3);
+  pvVar14 = (void *)(iVar4 - _Size_00);
+  if (0 < (int)uVar2) {
+    pbVar9 = (byte *)((int)pvVar11 + (-1 - sVar1));
+    pbVar10 = (byte *)(iVar4 - sVar1);
+    do {
+      pbVar10 = pbVar10 + sVar1;
+      vpx_memset(pvVar14,(uint)*pbVar10,_Size_00);
+      pbVar9 = pbVar9 + sVar1;
+      piVar6 = vpx_memset(pvVar11,(uint)*pbVar9,_Size_00);
+      uVar8 = uVar8 - 1;
+      pvVar14 = (void *)((int)pvVar14 + sVar1);
+      pvVar11 = (void *)((int)pvVar11 + sVar1);
+    } while (uVar8 != 0);
+  }
+  pvVar14 = (void *)(piVar5[8] - _Size_00);
+  pvVar11 = (void *)(iVar7 + (int)pvVar14);
+  pvVar16 = (void *)((int)pvVar14 - sVar1 * _Size_00);
+  if (_Size_00 != 0) {
+    iVar7 = sVar1 - (int)pvVar16;
+    do {
+      vpx_memcpy(pvVar16,pvVar14,sVar1);
+      piVar6 = vpx_memcpy((void *)((int)pvVar11 + iVar7 + (int)pvVar16),pvVar11,sVar1);
+      _Size_00 = _Size_00 - 1;
+      pvVar16 = (void *)((int)pvVar16 + sVar1);
+    } while (_Size_00 != 0);
+  }
+  return piVar6;
 }
 
 
@@ -68,10 +185,121 @@ int * vp8_yv12_extend_frame_borders_yonly(void)
 
 // 082B762E0  vp8_yv12_copy_frame  (WebM_atvi_opt/vpx/vpx_scale/generic/yv12extend.c:229)
 
-void vp8_yv12_copy_frame(void)
+void vp8_yv12_copy_frame(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int iVar1;
+  size_t *psVar2;
+  size_t sVar3;
+  void *pvVar4;
+  void *pvVar5;
+  int iVar6;
+  
+  psVar2 = (size_t *)FUN_82c7e524();
+  pvVar5 = (void *)psVar2[6];
+  iVar1 = (int)param_2;
+  pvVar4 = *(void **)(iVar1 + 0x18);
+  iVar6 = 0;
+  if (0 < (int)psVar2[1]) {
+    do {
+      vpx_memcpy(pvVar4,pvVar5,*psVar2);
+      iVar6 = iVar6 + 1;
+      pvVar4 = (void *)((int)pvVar4 + *(int *)(iVar1 + 8));
+      pvVar5 = (void *)((int)pvVar5 + psVar2[2]);
+    } while (iVar6 < (int)psVar2[1]);
+  }
+  sVar3 = psVar2[4];
+  iVar6 = 0;
+  pvVar5 = (void *)psVar2[7];
+  pvVar4 = *(void **)(iVar1 + 0x1c);
+  if (0 < (int)sVar3) {
+    do {
+      vpx_memcpy(pvVar4,pvVar5,psVar2[3]);
+      iVar6 = iVar6 + 1;
+      sVar3 = psVar2[4];
+      pvVar5 = (void *)(psVar2[5] + (int)pvVar5);
+      pvVar4 = (void *)(*(int *)(iVar1 + 0x14) + (int)pvVar4);
+    } while (iVar6 < (int)sVar3);
+  }
+  pvVar5 = (void *)psVar2[8];
+  iVar6 = 0;
+  pvVar4 = *(void **)(iVar1 + 0x20);
+  if (0 < (int)sVar3) {
+    do {
+      vpx_memcpy(pvVar4,pvVar5,psVar2[3]);
+      iVar6 = iVar6 + 1;
+      pvVar4 = (void *)(*(int *)(iVar1 + 0x14) + (int)pvVar4);
+      pvVar5 = (void *)(psVar2[5] + (int)pvVar5);
+    } while (iVar6 < (int)psVar2[4]);
+  }
+  (*DAT_84dbaea0)(param_2);
+  return;
+}
+
+
+// 082B763E8  vp8_yv12_copy_frame_yonly  (WebM_atvi_opt/vpx/vpx_scale/generic/yv12extend.c:268)
+
+size_t * vp8_yv12_copy_frame_yonly(undefined8 param_1,int *param_2)
+
+{
+  uint uVar1;
+  size_t _Size;
+  size_t *psVar2;
+  size_t *psVar3;
+  ulonglong uVar4;
+  byte *pbVar5;
+  byte *pbVar6;
+  void *pvVar7;
+  void *pvVar8;
+  void *_Dst;
+  int iVar9;
+  size_t _Size_00;
+  
+  psVar2 = (size_t *)FUN_82c7e514();
+  pvVar8 = (void *)psVar2[6];
+  pvVar7 = (void *)param_2[6];
+  iVar9 = 0;
+  psVar3 = psVar2;
+  if (0 < (int)psVar2[1]) {
+    do {
+      psVar3 = vpx_memcpy(pvVar7,pvVar8,*psVar2);
+      iVar9 = iVar9 + 1;
+      pvVar7 = (void *)((int)pvVar7 + param_2[2]);
+      pvVar8 = (void *)((int)pvVar8 + psVar2[2]);
+    } while (iVar9 < (int)psVar2[1]);
+  }
+  iVar9 = param_2[6];
+  _Size_00 = param_2[10];
+  pvVar8 = (void *)(*param_2 + iVar9);
+  uVar1 = param_2[1];
+  uVar4 = (ulonglong)uVar1;
+  _Size = param_2[2];
+  pvVar7 = (void *)(iVar9 - _Size_00);
+  if (0 < (int)uVar1) {
+    pbVar5 = (byte *)((int)pvVar8 + (-1 - _Size));
+    pbVar6 = (byte *)(iVar9 - _Size);
+    do {
+      pbVar6 = pbVar6 + _Size;
+      vpx_memset(pvVar7,(uint)*pbVar6,_Size_00);
+      pbVar5 = pbVar5 + _Size;
+      psVar3 = vpx_memset(pvVar8,(uint)*pbVar5,_Size_00);
+      uVar4 = uVar4 - 1;
+      pvVar7 = (void *)((int)pvVar7 + _Size);
+      pvVar8 = (void *)((int)pvVar8 + _Size);
+    } while (uVar4 != 0);
+  }
+  pvVar7 = (void *)(param_2[6] - _Size_00);
+  pvVar8 = (void *)((uVar1 - 1) * _Size + (int)pvVar7);
+  _Dst = (void *)((int)pvVar7 - _Size * _Size_00);
+  if (0 < (int)_Size_00) {
+    iVar9 = _Size - (int)_Dst;
+    do {
+      vpx_memcpy(_Dst,pvVar7,_Size);
+      psVar3 = vpx_memcpy((void *)((int)pvVar8 + iVar9 + (int)_Dst),pvVar8,_Size);
+      _Size_00 = _Size_00 - 1;
+      _Dst = (void *)((int)_Dst + _Size);
+    } while (_Size_00 != 0);
+  }
+  return psVar3;
 }
 

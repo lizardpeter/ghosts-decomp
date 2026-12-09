@@ -176,6 +176,46 @@ LAB_82a61db0:
 ; 082A63078  bdByteBuffer::writeArrayStart  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdByteBuffer.cpp:74)
   082A63078  7D8802A6             mfspr r12,LR
   082A6307C  48029F5D             bl 0x82a8cfd8
+  082A63080  9421FF80             stwu r1,-0x80(r1)
+  082A63084  89430018             lbz r10,0x18(r3)
+  082A63088  3B800000             li r28,0x0
+  082A6308C  548B063E             rlwinm r11,r4,0x0,0x18,0x1f
+  082A63090  9B830018             stb r28,0x18(r3)
+  082A63094  7C7F1B78             or r31,r3,r3
+  082A63098  396B0064             addi r11,r11,0x64
+  082A6309C  7CBD2B78             or r29,r5,r5
+  082A630A0  99430019             stb r10,0x19(r3)
+  082A630A4  5564063E             rlwinm r4,r11,0x0,0x18,0x1f
+  082A630A8  7CDE3378             or r30,r6,r6
+  082A630AC  4BFFFB85             bl 0x82a62c30
+  082A630B0  39400001             li r10,0x1
+  082A630B4  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082A630B8  995F0018             stb r10,0x18(r31)
+  082A630BC  4182001C             beq 0x82a630d8
+  082A630C0  7C9DF1D6             mullw r4,r29,r30
+  082A630C4  7FE3FB78             or r3,r31,r31
+  082A630C8  4BFFFCB9             bl 0x82a62d80
+  082A630CC  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082A630D0  39600001             li r11,0x1
+  082A630D4  40820008             bne 0x82a630dc
+LAB_82a630d8:
+  082A630D8  7F8BE378             or r11,r28,r28
+LAB_82a630dc:
+  082A630DC  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  082A630E0  9B9F0018             stb r28,0x18(r31)
+  082A630E4  4182001C             beq 0x82a63100
+  082A630E8  7FA4EB78             or r4,r29,r29
+  082A630EC  7FE3FB78             or r3,r31,r31
+  082A630F0  4BFFFC91             bl 0x82a62d80
+  082A630F4  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082A630F8  39600001             li r11,0x1
+  082A630FC  40820008             bne 0x82a63104
+LAB_82a63100:
+  082A63100  7F8BE378             or r11,r28,r28
+LAB_82a63104:
+  082A63104  5563063E             rlwinm r3,r11,0x0,0x18,0x1f
+  082A63108  38210080             addi r1,r1,0x80
+  082A6310C  48029F1C             b 0x82a8d028
 
 ; 082A61E98  bdByteBuffer::writeArrayEnd  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdByteBuffer.cpp:91)
   082A61E98  89630019             lbz r11,0x19(r3)
@@ -185,6 +225,92 @@ LAB_82a61db0:
 ; 082A63110  bdByteBuffer::readArrayStart  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdByteBuffer.cpp:96)
   082A63110  7D8802A6             mfspr r12,LR
   082A63114  48029EC1             bl 0x82a8cfd4
+  082A63118  9421FF60             stwu r1,-0xa0(r1)
+  082A6311C  89630018             lbz r11,0x18(r3)
+  082A63120  3B800000             li r28,0x0
+  082A63124  7C9D2378             or r29,r4,r4
+  082A63128  9B830018             stb r28,0x18(r3)
+  082A6312C  38810060             addi r4,r1,0x60
+  082A63130  7C7F1B78             or r31,r3,r3
+  082A63134  7CBB2B78             or r27,r5,r5
+  082A63138  99630019             stb r11,0x19(r3)
+  082A6313C  4BFFFEBD             bl 0x82a62ff8
+  082A63140  7C7E1B78             or r30,r3,r3
+  082A63144  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082A63148  40820040             bne 0x82a63188
+  082A6314C  3D008224             lis r8,-0x7ddc
+  082A63150  3D608224             lis r11,-0x7ddc
+  082A63154  3D408224             lis r10,-0x7ddc
+  082A63158  3CA0821D             lis r5,-0x7de3
+  082A6315C  3C808224             lis r4,-0x7ddc
+  082A63160  38C82FF0             addi r6,r8,0x2ff0
+  082A63164  392B33B8             addi r9,r11,0x33b8
+  082A63168  38EA3398             addi r7,r10,0x3398
+  082A6316C  38A57E58             addi r5,r5,0x7e58
+  082A63170  38843090             addi r4,r4,0x3090
+  082A63174  3900006B             li r8,0x6b
+  082A63178  38600001             li r3,0x1
+  082A6317C  4801B6D5             bl 0x82a7e850
+  082A63180  939B0000             stw r28,0x0(r27)
+  082A63184  480000C4             b 0x82a63248
+LAB_82a63188:
+  082A63188  89610060             lbz r11,0x60(r1)
+  082A6318C  57AA063E             rlwinm r10,r29,0x0,0x18,0x1f
+  082A63190  392BFF9C             subi r9,r11,0x64
+  082A63194  7F095000             cmpw cr6,r9,r10
+  082A63198  419A0040             beq cr6,0x82a631d8
+  082A6319C  91610054             stw r11,0x54(r1)
+  082A631A0  3D008224             lis r8,-0x7ddc
+  082A631A4  3D608224             lis r11,-0x7ddc
+  082A631A8  3D208224             lis r9,-0x7ddc
+  082A631AC  3CA0821D             lis r5,-0x7de3
+  082A631B0  3C808224             lis r4,-0x7ddc
+  082A631B4  38C82FF0             addi r6,r8,0x2ff0
+  082A631B8  39293364             addi r9,r9,0x3364
+  082A631BC  38EB3398             addi r7,r11,0x3398
+  082A631C0  38A57E54             addi r5,r5,0x7e54
+  082A631C4  388430FC             addi r4,r4,0x30fc
+  082A631C8  39000072             li r8,0x72
+  082A631CC  38600002             li r3,0x2
+  082A631D0  4801B681             bl 0x82a7e850
+  082A631D4  7F9EE378             or r30,r28,r28
+LAB_82a631d8:
+  082A631D8  57CB063F             rlwinm. r11,r30,0x0,0x18,0x1f
+  082A631DC  4182006C             beq 0x82a63248
+  082A631E0  9B9F0018             stb r28,0x18(r31)
+  082A631E4  38810060             addi r4,r1,0x60
+  082A631E8  7FE3FB78             or r3,r31,r31
+  082A631EC  4BFFFE0D             bl 0x82a62ff8
+  082A631F0  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  082A631F4  314BFFFF             subic r10,r11,0x1
+  082A631F8  7D6A5910             subfe r11,r10,r11
+  082A631FC  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  082A63200  4182001C             beq 0x82a6321c
+  082A63204  38810064             addi r4,r1,0x64
+  082A63208  7FE3FB78             or r3,r31,r31
+  082A6320C  4BFFF58D             bl 0x82a62798
+  082A63210  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082A63214  39600001             li r11,0x1
+  082A63218  40820008             bne 0x82a63220
+LAB_82a6321c:
+  082A6321C  7F8BE378             or r11,r28,r28
+LAB_82a63220:
+  082A63220  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  082A63224  4182001C             beq 0x82a63240
+  082A63228  7F64DB78             or r4,r27,r27
+  082A6322C  7FE3FB78             or r3,r31,r31
+  082A63230  4BFFF569             bl 0x82a62798
+  082A63234  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082A63238  39600001             li r11,0x1
+  082A6323C  40820008             bne 0x82a63244
+LAB_82a63240:
+  082A63240  7F8BE378             or r11,r28,r28
+LAB_82a63244:
+  082A63244  557E063E             rlwinm r30,r11,0x0,0x18,0x1f
+LAB_82a63248:
+  082A63248  7FC3F378             or r3,r30,r30
+  082A6324C  382100A0             addi r1,r1,0xa0
+  082A63250  48029DD4             b 0x82a8d024
 
 ; 082A62BA0  bdByteBuffer::writeBool  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdByteBuffer.cpp:136)
   082A62BA0  7D8802A6             mfspr r12,LR
@@ -312,6 +438,61 @@ LAB_82a62344:
   082A62350  7D8803A6             mtspr LR,r12
   082A62354  EBE1FFF0             ld r31,-0x10(r1)
   082A62358  4E800020             blr
+
+; 082A62CC0  bdByteBuffer::writeInt32  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdByteBuffer.cpp:184)
+  082A62CC0  7D8802A6             mfspr r12,LR
+  082A62CC4  9181FFF8             stw r12,-0x8(r1)
+  082A62CC8  FBE1FFF0             std r31,-0x10(r1)
+  082A62CCC  9421FF90             stwu r1,-0x70(r1)
+  082A62CD0  3D607FFF             lis r11,0x7fff
+  082A62CD4  9081008C             stw r4,0x8c(r1)
+  082A62CD8  7C7F1B78             or r31,r3,r3
+  082A62CDC  616BFFFF             ori r11,r11,0xffff
+  082A62CE0  7F045800             cmpw cr6,r4,r11
+  082A62CE4  409A000C             bne cr6,0x82a62cf0
+  082A62CE8  4BFFF679             bl 0x82a62360
+  082A62CEC  4800007C             b 0x82a62d68
+LAB_82a62cf0:
+  082A62CF0  897F0018             lbz r11,0x18(r31)
+  082A62CF4  39400007             li r10,0x7
+  082A62CF8  38600001             li r3,0x1
+  082A62CFC  99410050             stb r10,0x50(r1)
+  082A62D00  280B0000             cmplwi r11,0x0
+  082A62D04  41820014             beq 0x82a62d18
+  082A62D08  38A00001             li r5,0x1
+  082A62D0C  38810050             addi r4,r1,0x50
+  082A62D10  7FE3FB78             or r3,r31,r31
+  082A62D14  4BFFF0C5             bl 0x82a61dd8
+LAB_82a62d18:
+  082A62D18  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082A62D1C  41820044             beq 0x82a62d60
+  082A62D20  39200004             li r9,0x4
+  082A62D24  39600000             li r11,0x0
+  082A62D28  39410058             addi r10,r1,0x58
+  082A62D2C  7D2903A6             mtspr CTR,r9
+LAB_82a62d30:
+  082A62D30  3921008C             addi r9,r1,0x8c
+  082A62D34  7D2B48AE             lbzx r9,r11,r9
+  082A62D38  396B0001             addi r11,r11,0x1
+  082A62D3C  9D2AFFFF             stbu r9,-0x1(r10)
+  082A62D40  4200FFF0             bdnz 0x82a62d30
+  082A62D44  38A00004             li r5,0x4
+  082A62D48  38810054             addi r4,r1,0x54
+  082A62D4C  7FE3FB78             or r3,r31,r31
+  082A62D50  4BFFF089             bl 0x82a61dd8
+  082A62D54  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082A62D58  39600001             li r11,0x1
+  082A62D5C  40820008             bne 0x82a62d64
+LAB_82a62d60:
+  082A62D60  39600000             li r11,0x0
+LAB_82a62d64:
+  082A62D64  5563063E             rlwinm r3,r11,0x0,0x18,0x1f
+LAB_82a62d68:
+  082A62D68  38210070             addi r1,r1,0x70
+  082A62D6C  8181FFF8             lwz r12,-0x8(r1)
+  082A62D70  7D8803A6             mtspr LR,r12
+  082A62D74  EBE1FFF0             ld r31,-0x10(r1)
+  082A62D78  4E800020             blr
 
 ; 082A62D80  bdByteBuffer::writeUInt32  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdByteBuffer.cpp:199)
   082A62D80  7D8802A6             mfspr r12,LR
@@ -639,14 +820,175 @@ LAB_82a625d0:
 ; 082A62E38  bdByteBuffer::writeString  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdByteBuffer.cpp:303)
   082A62E38  7D8802A6             mfspr r12,LR
   082A62E3C  4802A199             bl 0x82a8cfd4
+  082A62E40  9421FF70             stwu r1,-0x90(r1)
+  082A62E44  7C7B1B78             or r27,r3,r3
+  082A62E48  7C9D2378             or r29,r4,r4
+  082A62E4C  7CBF2B78             or r31,r5,r5
+  082A62E50  2B040000             cmplwi cr6,r4,0x0
+  082A62E54  409A000C             bne cr6,0x82a62e60
+  082A62E58  4BFFF509             bl 0x82a62360
+  082A62E5C  480000F8             b 0x82a62f54
+LAB_82a62e60:
+  082A62E60  897B0018             lbz r11,0x18(r27)
+  082A62E64  39400010             li r10,0x10
+  082A62E68  3B800001             li r28,0x1
+  082A62E6C  99410050             stb r10,0x50(r1)
+  082A62E70  280B0000             cmplwi r11,0x0
+  082A62E74  41820018             beq 0x82a62e8c
+  082A62E78  38A00001             li r5,0x1
+  082A62E7C  38810050             addi r4,r1,0x50
+  082A62E80  7F63DB78             or r3,r27,r27
+  082A62E84  4BFFEF55             bl 0x82a61dd8
+  082A62E88  7C7C1B78             or r28,r3,r3
+LAB_82a62e8c:
+  082A62E8C  7FE4FB78             or r4,r31,r31
+  082A62E90  7FA3EB78             or r3,r29,r29
+  082A62E94  4BFFEEE5             bl 0x82a61d78
+  082A62E98  7F03F840             cmplw cr6,r3,r31
+  082A62E9C  40980010             bge cr6,0x82a62eac
+  082A62EA0  3BE30001             addi r31,r3,0x1
+  082A62EA4  3BC00000             li r30,0x0
+  082A62EA8  48000040             b 0x82a62ee8
+LAB_82a62eac:
+  082A62EAC  3D008224             lis r8,-0x7ddc
+  082A62EB0  3D608224             lis r11,-0x7ddc
+  082A62EB4  3D408224             lis r10,-0x7ddc
+  082A62EB8  3CA08224             lis r5,-0x7ddc
+  082A62EBC  3C808224             lis r4,-0x7ddc
+  082A62EC0  38C82FF0             addi r6,r8,0x2ff0
+  082A62EC4  392B332C             addi r9,r11,0x332c
+  082A62EC8  38EA3310             addi r7,r10,0x3310
+  082A62ECC  38A53098             addi r5,r5,0x3098
+  082A62ED0  38843090             addi r4,r4,0x3090
+  082A62ED4  3900014C             li r8,0x14c
+  082A62ED8  38600001             li r3,0x1
+  082A62EDC  3BFFFFFF             subi r31,r31,0x1
+  082A62EE0  3BC00001             li r30,0x1
+  082A62EE4  4801B96D             bl 0x82a7e850
+LAB_82a62ee8:
+  082A62EE8  578B063F             rlwinm. r11,r28,0x0,0x18,0x1f
+  082A62EEC  41820020             beq 0x82a62f0c
+  082A62EF0  7FE5FB78             or r5,r31,r31
+  082A62EF4  7FA4EB78             or r4,r29,r29
+  082A62EF8  7F63DB78             or r3,r27,r27
+  082A62EFC  4BFFEEDD             bl 0x82a61dd8
+  082A62F00  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082A62F04  39600001             li r11,0x1
+  082A62F08  40820008             bne 0x82a62f10
+LAB_82a62f0c:
+  082A62F0C  39600000             li r11,0x0
+LAB_82a62f10:
+  082A62F10  57CA063E             rlwinm r10,r30,0x0,0x18,0x1f
+  082A62F14  5563063E             rlwinm r3,r11,0x0,0x18,0x1f
+  082A62F18  2B0A0001             cmplwi cr6,r10,0x1
+  082A62F1C  409A0038             bne cr6,0x82a62f54
+  082A62F20  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082A62F24  41820028             beq 0x82a62f4c
+  082A62F28  39600000             li r11,0x0
+  082A62F2C  38A00001             li r5,0x1
+  082A62F30  99610051             stb r11,0x51(r1)
+  082A62F34  38810051             addi r4,r1,0x51
+  082A62F38  7F63DB78             or r3,r27,r27
+  082A62F3C  4BFFEE9D             bl 0x82a61dd8
+  082A62F40  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082A62F44  39600001             li r11,0x1
+  082A62F48  40820008             bne 0x82a62f50
+LAB_82a62f4c:
+  082A62F4C  39600000             li r11,0x0
+LAB_82a62f50:
+  082A62F50  5563063E             rlwinm r3,r11,0x0,0x18,0x1f
+LAB_82a62f54:
+  082A62F54  38210090             addi r1,r1,0x90
+  082A62F58  4802A0CC             b 0x82a8d024
 
 ; 082A62F60  bdByteBuffer::writeBlob  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdByteBuffer.cpp:348)
   082A62F60  7D8802A6             mfspr r12,LR
   082A62F64  4802A079             bl 0x82a8cfdc
+  082A62F68  9421FF80             stwu r1,-0x80(r1)
+  082A62F6C  89630018             lbz r11,0x18(r3)
+  082A62F70  39400013             li r10,0x13
+  082A62F74  7C7F1B78             or r31,r3,r3
+  082A62F78  7C9D2378             or r29,r4,r4
+  082A62F7C  99410050             stb r10,0x50(r1)
+  082A62F80  7CBE2B78             or r30,r5,r5
+  082A62F84  38600001             li r3,0x1
+  082A62F88  280B0000             cmplwi r11,0x0
+  082A62F8C  41820014             beq 0x82a62fa0
+  082A62F90  38A00001             li r5,0x1
+  082A62F94  38810050             addi r4,r1,0x50
+  082A62F98  7FE3FB78             or r3,r31,r31
+  082A62F9C  4BFFEE3D             bl 0x82a61dd8
+LAB_82a62fa0:
+  082A62FA0  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082A62FA4  4182001C             beq 0x82a62fc0
+  082A62FA8  7FC4F378             or r4,r30,r30
+  082A62FAC  7FE3FB78             or r3,r31,r31
+  082A62FB0  4BFFFDD1             bl 0x82a62d80
+  082A62FB4  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082A62FB8  39600001             li r11,0x1
+  082A62FBC  40820008             bne 0x82a62fc4
+LAB_82a62fc0:
+  082A62FC0  39600000             li r11,0x0
+LAB_82a62fc4:
+  082A62FC4  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  082A62FC8  41820020             beq 0x82a62fe8
+  082A62FCC  7FC5F378             or r5,r30,r30
+  082A62FD0  7FA4EB78             or r4,r29,r29
+  082A62FD4  7FE3FB78             or r3,r31,r31
+  082A62FD8  4BFFEE01             bl 0x82a61dd8
+  082A62FDC  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082A62FE0  39600001             li r11,0x1
+  082A62FE4  40820008             bne 0x82a62fec
+LAB_82a62fe8:
+  082A62FE8  39600000             li r11,0x0
+LAB_82a62fec:
+  082A62FEC  5563063E             rlwinm r3,r11,0x0,0x18,0x1f
+  082A62FF0  38210080             addi r1,r1,0x80
+  082A62FF4  4802A038             b 0x82a8d02c
 
 ; 082A61EA8  bdByteBuffer::read  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdByteBuffer.cpp:357)
   082A61EA8  7D8802A6             mfspr r12,LR
   082A61EAC  4802B131             bl 0x82a8cfdc
+  082A61EB0  9421FF80             stwu r1,-0x80(r1)
+  082A61EB4  81630008             lwz r11,0x8(r3)
+  082A61EB8  7C7F1B78             or r31,r3,r3
+  082A61EBC  8143000C             lwz r10,0xc(r3)
+  082A61EC0  7C872378             or r7,r4,r4
+  082A61EC4  80630010             lwz r3,0x10(r3)
+  082A61EC8  7CBE2B78             or r30,r5,r5
+  082A61ECC  7D6A5A14             add r11,r10,r11
+  082A61ED0  3BA00000             li r29,0x0
+  082A61ED4  7D635850             subf r11,r3,r11
+  082A61ED8  7F055840             cmplw cr6,r5,r11
+  082A61EDC  4199002C             bgt cr6,0x82a61f08
+  082A61EE0  7CA82B78             or r8,r5,r5
+  082A61EE4  38C10050             addi r6,r1,0x50
+  082A61EE8  38A00000             li r5,0x0
+  082A61EEC  7D645B78             or r4,r11,r11
+  082A61EF0  48001B11             bl 0x82a63a00
+  082A61EF4  817F0010             lwz r11,0x10(r31)
+  082A61EF8  7C7D1B78             or r29,r3,r3
+  082A61EFC  7D7E5A14             add r11,r30,r11
+  082A61F00  917F0010             stw r11,0x10(r31)
+  082A61F04  48000038             b 0x82a61f3c
+LAB_82a61f08:
+  082A61F08  3D008224             lis r8,-0x7ddc
+  082A61F0C  3D608224             lis r11,-0x7ddc
+  082A61F10  3D408224             lis r10,-0x7ddc
+  082A61F14  3CA08224             lis r5,-0x7ddc
+  082A61F18  3C808224             lis r4,-0x7ddc
+  082A61F1C  38C82FF0             addi r6,r8,0x2ff0
+  082A61F20  392B30BC             addi r9,r11,0x30bc
+  082A61F24  38EA30A8             addi r7,r10,0x30a8
+  082A61F28  38A53098             addi r5,r5,0x3098
+  082A61F2C  38843090             addi r4,r4,0x3090
+  082A61F30  39000170             li r8,0x170
+  082A61F34  38600001             li r3,0x1
+  082A61F38  4801C919             bl 0x82a7e850
+LAB_82a61f3c:
+  082A61F3C  7FA3EB78             or r3,r29,r29
+  082A61F40  38210080             addi r1,r1,0x80
+  082A61F44  4802B0E8             b 0x82a8d02c
 
 ; 082A625E8  bdByteBuffer::readBool  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdByteBuffer.cpp:374)
   082A625E8  7D8802A6             mfspr r12,LR
@@ -715,6 +1057,35 @@ LAB_82a63058:
   082A63068  EBC1FFE8             ld r30,-0x18(r1)
   082A6306C  EBE1FFF0             ld r31,-0x10(r1)
   082A63070  4E800020             blr
+
+; 082A62660  bdByteBuffer::readInt16  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdByteBuffer.cpp:422)
+  082A62660  7D8802A6             mfspr r12,LR
+  082A62664  9181FFF8             stw r12,-0x8(r1)
+  082A62668  FBC1FFE8             std r30,-0x18(r1)
+  082A6266C  FBE1FFF0             std r31,-0x10(r1)
+  082A62670  9421FF90             stwu r1,-0x70(r1)
+  082A62674  7C9E2378             or r30,r4,r4
+  082A62678  38800005             li r4,0x5
+  082A6267C  7C7F1B78             or r31,r3,r3
+  082A62680  4BFFF8C9             bl 0x82a61f48
+  082A62684  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082A62688  4182001C             beq 0x82a626a4
+  082A6268C  7FC4F378             or r4,r30,r30
+  082A62690  7FE3FB78             or r3,r31,r31
+  082A62694  4BFFF975             bl 0x82a62008
+  082A62698  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082A6269C  39600001             li r11,0x1
+  082A626A0  40820008             bne 0x82a626a8
+LAB_82a626a4:
+  082A626A4  39600000             li r11,0x0
+LAB_82a626a8:
+  082A626A8  5563063E             rlwinm r3,r11,0x0,0x18,0x1f
+  082A626AC  38210070             addi r1,r1,0x70
+  082A626B0  8181FFF8             lwz r12,-0x8(r1)
+  082A626B4  7D8803A6             mtspr LR,r12
+  082A626B8  EBC1FFE8             ld r30,-0x18(r1)
+  082A626BC  EBE1FFF0             ld r31,-0x10(r1)
+  082A626C0  4E800020             blr
 
 ; 082A626C8  bdByteBuffer::readUInt16  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdByteBuffer.cpp:430)
   082A626C8  7D8802A6             mfspr r12,LR
@@ -893,10 +1264,104 @@ LAB_82a62918:
 ; 082A62938  bdByteBuffer::readString  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdByteBuffer.cpp:512)
   082A62938  7D8802A6             mfspr r12,LR
   082A6293C  4802A699             bl 0x82a8cfd4
+  082A62940  9421FF70             stwu r1,-0x90(r1)
+  082A62944  7C9B2378             or r27,r4,r4
+  082A62948  38800010             li r4,0x10
+  082A6294C  7C7E1B78             or r30,r3,r3
+  082A62950  7CBD2B78             or r29,r5,r5
+  082A62954  4BFFF5F5             bl 0x82a61f48
+  082A62958  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082A6295C  4182006C             beq 0x82a629c8
+  082A62960  2B1B0000             cmplwi cr6,r27,0x0
+  082A62964  419A0064             beq cr6,0x82a629c8
+  082A62968  3B800000             li r28,0x0
+  082A6296C  7F9FE378             or r31,r28,r28
+LAB_82a62970:
+  082A62970  9B810050             stb r28,0x50(r1)
+  082A62974  38A00001             li r5,0x1
+  082A62978  38810050             addi r4,r1,0x50
+  082A6297C  7FC3F378             or r3,r30,r30
+  082A62980  4BFFF529             bl 0x82a61ea8
+  082A62984  89410050             lbz r10,0x50(r1)
+  082A62988  7F1FE840             cmplw cr6,r31,r29
+  082A6298C  40980008             bge cr6,0x82a62994
+  082A62990  7D5FD9AE             stbx r10,r31,r27
+LAB_82a62994:
+  082A62994  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082A62998  41820010             beq 0x82a629a8
+  082A6299C  7D490775             extsb. r9,r10
+  082A629A0  41820008             beq 0x82a629a8
+  082A629A4  3BFF0001             addi r31,r31,0x1
+LAB_82a629a8:
+  082A629A8  2B0B0000             cmplwi cr6,r11,0x0
+  082A629AC  419A000C             beq cr6,0x82a629b8
+  082A629B0  7D4B0775             extsb. r11,r10
+  082A629B4  4082FFBC             bne 0x82a62970
+LAB_82a629b8:
+  082A629B8  2B1D0000             cmplwi cr6,r29,0x0
+  082A629BC  419A000C             beq cr6,0x82a629c8
+  082A629C0  7D7BEA14             add r11,r27,r29
+  082A629C4  9B8BFFFF             stb r28,-0x1(r11)
+LAB_82a629c8:
+  082A629C8  38210090             addi r1,r1,0x90
+  082A629CC  4802A658             b 0x82a8d024
 
 ; 082A629D0  bdByteBuffer::readBlob  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdByteBuffer.cpp:553)
   082A629D0  7D8802A6             mfspr r12,LR
   082A629D4  4802A601             bl 0x82a8cfd4
+  082A629D8  9421FF60             stwu r1,-0xa0(r1)
+  082A629DC  7C9B2378             or r27,r4,r4
+  082A629E0  38800013             li r4,0x13
+  082A629E4  7C7D1B78             or r29,r3,r3
+  082A629E8  7CBC2B78             or r28,r5,r5
+  082A629EC  4BFFF55D             bl 0x82a61f48
+  082A629F0  7C7F1B78             or r31,r3,r3
+  082A629F4  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082A629F8  4182009C             beq 0x82a62a94
+  082A629FC  39600000             li r11,0x0
+  082A62A00  38810060             addi r4,r1,0x60
+  082A62A04  91610060             stw r11,0x60(r1)
+  082A62A08  7FA3EB78             or r3,r29,r29
+  082A62A0C  4BFFFD8D             bl 0x82a62798
+  082A62A10  83C10060             lwz r30,0x60(r1)
+  082A62A14  7C7F1B78             or r31,r3,r3
+  082A62A18  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082A62A1C  41820074             beq 0x82a62a90
+  082A62A20  2B1B0000             cmplwi cr6,r27,0x0
+  082A62A24  419A006C             beq cr6,0x82a62a90
+  082A62A28  80BC0000             lwz r5,0x0(r28)
+  082A62A2C  7F05F040             cmplw cr6,r5,r30
+  082A62A30  41980008             blt cr6,0x82a62a38
+  082A62A34  7FC5F378             or r5,r30,r30
+LAB_82a62a38:
+  082A62A38  7F64DB78             or r4,r27,r27
+  082A62A3C  7FA3EB78             or r3,r29,r29
+  082A62A40  4BFFF469             bl 0x82a61ea8
+  082A62A44  817C0000             lwz r11,0x0(r28)
+  082A62A48  7C7F1B78             or r31,r3,r3
+  082A62A4C  7F1E5840             cmplw cr6,r30,r11
+  082A62A50  40990040             ble cr6,0x82a62a90
+  082A62A54  3D408224             lis r10,-0x7ddc
+  082A62A58  91610054             stw r11,0x54(r1)
+  082A62A5C  3D008224             lis r8,-0x7ddc
+  082A62A60  3D608224             lis r11,-0x7ddc
+  082A62A64  3CA08224             lis r5,-0x7ddc
+  082A62A68  3C808224             lis r4,-0x7ddc
+  082A62A6C  392A32D8             addi r9,r10,0x32d8
+  082A62A70  38C82FF0             addi r6,r8,0x2ff0
+  082A62A74  38EB32C0             addi r7,r11,0x32c0
+  082A62A78  38A53098             addi r5,r5,0x3098
+  082A62A7C  38843090             addi r4,r4,0x3090
+  082A62A80  7FCAF378             or r10,r30,r30
+  082A62A84  39000238             li r8,0x238
+  082A62A88  38600001             li r3,0x1
+  082A62A8C  4801BDC5             bl 0x82a7e850
+LAB_82a62a90:
+  082A62A90  93DC0000             stw r30,0x0(r28)
+LAB_82a62a94:
+  082A62A94  7FE3FB78             or r3,r31,r31
+  082A62A98  382100A0             addi r1,r1,0xa0
+  082A62A9C  4802A588             b 0x82a8d024
 
 ; 082A62AA0  bdByteBuffer::readAndAllocateBlob  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdByteBuffer.cpp:580)
   082A62AA0  7D8802A6             mfspr r12,LR
@@ -950,6 +1415,53 @@ LAB_82a62b40:
 ; 082A61F48  bdByteBuffer::readDataType  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdByteBuffer.cpp:659)
   082A61F48  7D8802A6             mfspr r12,LR
   082A61F4C  4802B091             bl 0x82a8cfdc
+  082A61F50  9421FF10             stwu r1,-0xf0(r1)
+  082A61F54  89630018             lbz r11,0x18(r3)
+  082A61F58  7C9D2378             or r29,r4,r4
+  082A61F5C  3BE00001             li r31,0x1
+  082A61F60  280B0000             cmplwi r11,0x0
+  082A61F64  41820098             beq 0x82a61ffc
+  082A61F68  39600000             li r11,0x0
+  082A61F6C  38A00001             li r5,0x1
+  082A61F70  99610060             stb r11,0x60(r1)
+  082A61F74  38810060             addi r4,r1,0x60
+  082A61F78  4BFFFF31             bl 0x82a61ea8
+  082A61F7C  7C7F1B78             or r31,r3,r3
+  082A61F80  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082A61F84  41820078             beq 0x82a61ffc
+  082A61F88  8BC10060             lbz r30,0x60(r1)
+  082A61F8C  7D7EE850             subf r11,r30,r29
+  082A61F90  7D6B0034             cntlzw r11,r11
+  082A61F94  557FDFFF             rlwinm. r31,r11,0x1b,0x1f,0x1f
+  082A61F98  40820064             bne 0x82a61ffc
+  082A61F9C  38A00028             li r5,0x28
+  082A61FA0  388100A0             addi r4,r1,0xa0
+  082A61FA4  7FA3EB78             or r3,r29,r29
+  082A61FA8  48001D81             bl 0x82a63d28
+  082A61FAC  38A00028             li r5,0x28
+  082A61FB0  38810070             addi r4,r1,0x70
+  082A61FB4  7FC3F378             or r3,r30,r30
+  082A61FB8  48001D71             bl 0x82a63d28
+  082A61FBC  38C10070             addi r6,r1,0x70
+  082A61FC0  3D408224             lis r10,-0x7ddc
+  082A61FC4  3D008224             lis r8,-0x7ddc
+  082A61FC8  90C10054             stw r6,0x54(r1)
+  082A61FCC  3D608224             lis r11,-0x7ddc
+  082A61FD0  3CA08224             lis r5,-0x7ddc
+  082A61FD4  3C808224             lis r4,-0x7ddc
+  082A61FD8  38EA3120             addi r7,r10,0x3120
+  082A61FDC  38C82FF0             addi r6,r8,0x2ff0
+  082A61FE0  392B3104             addi r9,r11,0x3104
+  082A61FE4  38A53098             addi r5,r5,0x3098
+  082A61FE8  388430FC             addi r4,r4,0x30fc
+  082A61FEC  394100A0             addi r10,r1,0xa0
+  082A61FF0  390002A5             li r8,0x2a5
+  082A61FF4  38600002             li r3,0x2
+  082A61FF8  4801C859             bl 0x82a7e850
+LAB_82a61ffc:
+  082A61FFC  7FE3FB78             or r3,r31,r31
+  082A62000  382100F0             addi r1,r1,0xf0
+  082A62004  4802B028             b 0x82a8d02c
 
 ; 082A62B50  bdByteBuffer::`scalar_deleting_destructor'  (line unknown)
   082A62B50  7D8802A6             mfspr r12,LR

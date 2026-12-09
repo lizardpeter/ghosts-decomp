@@ -22,6 +22,17 @@ int bdAddr__bdAddr(int param_1,int param_2)
 }
 
 
+// 082A637D8  bdAddr::bdAddr  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdSocket/bdAddr.cpp:33)
+
+int bdAddr__bdAddr(int param_1,undefined8 param_2,undefined2 param_3)
+
+{
+  bdInetAddr__bdInetAddr();
+  *(undefined2 *)(param_1 + 0x84) = param_3;
+  return param_1;
+}
+
+
 // 082A63818  bdAddr::getPort  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdSocket/bdAddr.cpp:106)
 
 undefined2 bdAddr__getPort(int param_1)
@@ -63,10 +74,26 @@ void bdBytePacker__removeBasicType<unsigned_short>(void)
 
 // 082A63880  bdSnprintf  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdPlatform/bdPlatformString/bdplatformstring.inl:188)
 
-void bdSnprintf(void)
+int bdSnprintf(undefined8 param_1,size_t param_2,char *param_3,undefined8 param_4,undefined8 param_5
+              ,undefined8 param_6,undefined8 param_7,undefined8 param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  char *_DstBuf;
+  int iVar1;
+  undefined8 in_stack_00000028;
+  undefined8 in_stack_00000030;
+  undefined8 in_stack_00000038;
+  undefined8 in_stack_00000040;
+  undefined8 in_stack_00000048;
+  
+  _DstBuf = (char *)FUN_82a8cfd4();
+  in_stack_00000028 = param_4;
+  in_stack_00000030 = param_5;
+  in_stack_00000038 = param_6;
+  in_stack_00000040 = param_7;
+  in_stack_00000048 = param_8;
+  iVar1 = _vscprintf(param_3,(va_list)&stack0x00000028);
+  _vsnprintf_s(_DstBuf,param_2,0xffffffff,param_3,(va_list)&stack0x00000028);
+  return iVar1;
 }
 

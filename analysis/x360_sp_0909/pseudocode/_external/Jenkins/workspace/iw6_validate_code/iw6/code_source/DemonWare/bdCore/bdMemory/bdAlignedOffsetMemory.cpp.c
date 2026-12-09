@@ -2,11 +2,41 @@
 
 // 082A64E50  bdAlignedOffsetMalloc  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdMemory/bdAlignedOffsetMemory.cpp:17)
 
-void bdAlignedOffsetMalloc(void)
+ulonglong bdAlignedOffsetMalloc(undefined8 param_1,ulonglong param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar1;
+  void *pvVar2;
+  ulonglong uVar3;
+  ulonglong uVar4;
+  longlong lVar5;
+  ulonglong uVar6;
+  
+  iVar1 = FUN_82a8cfdc();
+  uVar4 = param_2 - 1;
+  if ((uVar4 & param_2) == 0) {
+    lVar5 = param_2 + param_3 + 4;
+    pvVar2 = malloc((int)lVar5 + iVar1);
+    if (pvVar2 != (void *)0x0) {
+      uVar3 = (int)pvVar2 + lVar5 & ~uVar4;
+      uVar6 = uVar3 - param_3;
+      *(void **)((int)uVar6 + -4) = pvVar2;
+      if ((uVar4 & uVar3) == 0) {
+        return uVar6;
+      }
+      if ((uVar4 & uVar6) == 0) {
+        return uVar6;
+      }
+      MyAssertHandler(0xffffffff82243e58,0x2b,0,0xffffffff82000fd4,0xffffffff82243db8,
+                      0xffffffff82243dd8);
+      return uVar6;
+    }
+  }
+  else {
+    MyAssertHandler(0xffffffff82243e58,0x15,0,0xffffffff82000fd4,0xffffffff82243e04,
+                    0xffffffff82243e24);
+  }
+  return 0;
 }
 
 
@@ -22,10 +52,22 @@ void bdAlignedOffsetFree(int param_1)
 
 // 082A64F18  bdAlignedOffsetRealloc  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdMemory/bdAlignedOffsetMemory.cpp:64)
 
-void bdAlignedOffsetRealloc(void)
+undefined8
+bdAlignedOffsetRealloc
+          (undefined8 param_1,ulonglong param_2,ulonglong param_3,undefined8 param_4,
+          undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  void *_Src;
+  undefined8 uVar1;
+  
+  _Src = (void *)FUN_82a8cfd8();
+  uVar1 = bdAlignedOffsetMalloc(param_3,param_4,param_5);
+  if ((param_2 & 0xffffffff) <= (param_3 & 0xffffffff)) {
+    param_3 = param_2;
+  }
+  memcpy((void *)uVar1,_Src,(size_t)param_3);
+  free(*(void **)((int)_Src + -4));
+  return uVar1;
 }
 

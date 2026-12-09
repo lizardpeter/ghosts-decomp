@@ -236,20 +236,122 @@ undefined8 sha1_init(undefined8 *param_1)
 
 // 082A82F90  sha1_process  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtomcrypt-1.17/src/hashes/sha1.c:185)
 
-void sha1_process(void)
+undefined8 sha1_process(undefined8 param_1,longlong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  uint uVar1;
+  longlong *plVar3;
+  undefined8 uVar2;
+  int iVar4;
+  ulonglong uVar5;
+  
+  plVar3 = (longlong *)FUN_82a8cfd4();
+  if (0x40 < *(uint *)((int)plVar3 + 0x1c)) {
+    return 0x10;
+  }
+joined_r0x82a82fc4:
+  if ((param_3 & 0xffffffff) == 0) {
+    return 0;
+  }
+  uVar1 = *(uint *)((int)plVar3 + 0x1c);
+  if (((ulonglong)uVar1 != 0) || ((param_3 & 0xffffffff) < 0x40)) goto LAB_82a83000;
+  uVar2 = sha1_compress(plVar3,param_2);
+  if ((int)uVar2 != 0) {
+    return uVar2;
+  }
+  param_2 = param_2 + 0x40;
+  param_3 = param_3 - 0x40;
+  goto LAB_82a83058;
+LAB_82a83000:
+  uVar5 = 0x40 - (ulonglong)uVar1;
+  if ((param_3 & 0xffffffff) < (uVar5 & 0xffffffff)) {
+    uVar5 = param_3;
+  }
+  memcpy((void *)((int)plVar3 + uVar1 + 0x20),(void *)param_2,(size_t)uVar5);
+  param_2 = uVar5 + param_2;
+  iVar4 = (size_t)uVar5 + *(int *)((int)plVar3 + 0x1c);
+  param_3 = param_3 - uVar5;
+  *(int *)((int)plVar3 + 0x1c) = iVar4;
+  if (iVar4 == 0x40) {
+    uVar2 = sha1_compress(plVar3,plVar3 + 4);
+    if ((int)uVar2 != 0) {
+      return uVar2;
+    }
+    *(undefined4 *)((int)plVar3 + 0x1c) = 0;
+LAB_82a83058:
+    *plVar3 = *plVar3 + 0x200;
+  }
+  goto joined_r0x82a82fc4;
 }
 
 
 // 082A83078  sha1_done  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtomcrypt-1.17/src/hashes/sha1.c:194)
 
-void sha1_done(void)
+undefined8 sha1_done(undefined8 param_1,undefined1 *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar1;
+  longlong *plVar3;
+  undefined8 uVar2;
+  uint uVar4;
+  
+  plVar3 = (longlong *)FUN_82a8cfdc();
+  uVar4 = *(uint *)((int)plVar3 + 0x1c);
+  if (uVar4 < 0x40) {
+    *plVar3 = ((ulonglong)uVar4 & 0x1fffffff) * 8 + *plVar3;
+    ((undefined1 *)(uVar4 + (int)plVar3))[0x20] = 0x80;
+    uVar4 = *(int *)((int)plVar3 + 0x1c) + 1;
+    *(uint *)((int)plVar3 + 0x1c) = uVar4;
+    if (0x38 < uVar4) {
+      while (uVar4 < 0x40) {
+        ((undefined1 *)((int)plVar3 + *(int *)((int)plVar3 + 0x1c)))[0x20] = 0;
+        iVar1 = *(int *)((int)plVar3 + 0x1c);
+        *(int *)((int)plVar3 + 0x1c) = iVar1 + 1;
+        uVar4 = iVar1 + 1;
+      }
+      sha1_compress(plVar3,plVar3 + 4);
+      *(undefined4 *)((int)plVar3 + 0x1c) = 0;
+    }
+    uVar4 = *(uint *)((int)plVar3 + 0x1c);
+    while (uVar4 < 0x38) {
+      ((undefined1 *)((int)plVar3 + *(int *)((int)plVar3 + 0x1c)))[0x20] = 0;
+      uVar4 = *(int *)((int)plVar3 + 0x1c) + 1;
+      *(uint *)((int)plVar3 + 0x1c) = uVar4;
+    }
+    *(undefined1 *)(plVar3 + 0xb) = *(undefined1 *)plVar3;
+    *(undefined1 *)((int)plVar3 + 0x59) = *(undefined1 *)((int)plVar3 + 1);
+    *(undefined1 *)((int)plVar3 + 0x5a) = *(undefined1 *)((int)plVar3 + 2);
+    *(undefined1 *)((int)plVar3 + 0x5b) = *(undefined1 *)((int)plVar3 + 3);
+    *(undefined1 *)((int)plVar3 + 0x5c) = *(undefined1 *)((int)plVar3 + 4);
+    *(undefined1 *)((int)plVar3 + 0x5d) = *(undefined1 *)((int)plVar3 + 5);
+    *(undefined1 *)((int)plVar3 + 0x5e) = *(undefined1 *)((int)plVar3 + 6);
+    *(char *)((int)plVar3 + 0x5f) = (char)*plVar3;
+    sha1_compress(plVar3,plVar3 + 4);
+    uVar2 = 0;
+    *param_2 = *(undefined1 *)(plVar3 + 1);
+    param_2[1] = *(undefined1 *)((int)plVar3 + 9);
+    param_2[2] = *(undefined1 *)((int)plVar3 + 10);
+    param_2[3] = (char)*(undefined4 *)(plVar3 + 1);
+    param_2[4] = *(undefined1 *)((int)plVar3 + 0xc);
+    param_2[5] = *(undefined1 *)((int)plVar3 + 0xd);
+    param_2[6] = *(undefined1 *)((int)plVar3 + 0xe);
+    param_2[7] = (char)*(undefined4 *)((int)plVar3 + 0xc);
+    param_2[8] = *(undefined1 *)(plVar3 + 2);
+    param_2[9] = *(undefined1 *)((int)plVar3 + 0x11);
+    param_2[10] = *(undefined1 *)((int)plVar3 + 0x12);
+    param_2[0xb] = (char)*(undefined4 *)(plVar3 + 2);
+    param_2[0xc] = *(undefined1 *)((int)plVar3 + 0x14);
+    param_2[0xd] = *(undefined1 *)((int)plVar3 + 0x15);
+    param_2[0xe] = *(undefined1 *)((int)plVar3 + 0x16);
+    param_2[0xf] = (char)*(undefined4 *)((int)plVar3 + 0x14);
+    param_2[0x10] = *(undefined1 *)(plVar3 + 3);
+    param_2[0x11] = *(undefined1 *)((int)plVar3 + 0x19);
+    param_2[0x12] = *(undefined1 *)((int)plVar3 + 0x1a);
+    param_2[0x13] = (char)*(undefined4 *)(plVar3 + 3);
+  }
+  else {
+    uVar2 = 0x10;
+  }
+  return uVar2;
 }
 

@@ -40,6 +40,93 @@ LAB_829dd494:
 ; 0829DD4B0  D3D::ConfigureForOnePassZPass  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/tile.cpp:62)
   0829DD4B0  7D8802A6             mfspr r12,LR
   0829DD4B4  480AFB25             bl 0x82a8cfd8
+  0829DD4B8  9421FF80             stwu r1,-0x80(r1)
+  0829DD4BC  7C7F1B78             or r31,r3,r3
+  0829DD4C0  7C9C2378             or r28,r4,r4
+  0829DD4C4  7CBE2B78             or r30,r5,r5
+  0829DD4C8  7CDD3378             or r29,r6,r6
+  0829DD4CC  7DAD6B78             or r13,r13,r13
+  0829DD4D0  897F2B3F             lbz r11,0x2b3f(r31)
+  0829DD4D4  2F1C0000             cmpwi cr6,r28,0x0
+  0829DD4D8  616B0020             ori r11,r11,0x20
+  0829DD4DC  997F2B3F             stb r11,0x2b3f(r31)
+  0829DD4E0  419A000C             beq cr6,0x829dd4ec
+  0829DD4E4  616B0010             ori r11,r11,0x10
+  0829DD4E8  997F2B3F             stb r11,0x2b3f(r31)
+LAB_829dd4ec:
+  0829DD4EC  A17F2880             lhz r11,0x2880(r31)
+  0829DD4F0  556B07BF             rlwinm. r11,r11,0x0,0x1e,0x1f
+  0829DD4F4  4082000C             bne 0x829dd500
+  0829DD4F8  38800010             li r4,0x10
+  0829DD4FC  48000010             b 0x829dd50c
+LAB_829dd500:
+  0829DD500  2B0B0001             cmplwi cr6,r11,0x1
+  0829DD504  38800008             li r4,0x8
+  0829DD508  409A0010             bne cr6,0x829dd518
+LAB_829dd50c:
+  0829DD50C  39600020             li r11,0x20
+  0829DD510  38600050             li r3,0x50
+  0829DD514  4800000C             b 0x829dd520
+LAB_829dd518:
+  0829DD518  39600010             li r11,0x10
+  0829DD51C  38600028             li r3,0x28
+LAB_829dd520:
+  0829DD520  7D4BEA14             add r10,r11,r29
+  0829DD524  392BFFFF             subi r9,r11,0x1
+  0829DD528  394AFFFF             subi r10,r10,0x1
+  0829DD52C  2B1E0000             cmplwi cr6,r30,0x0
+  0829DD530  7D454878             andc r5,r10,r9
+  0829DD534  0CCB0000             twllei r11,0x0
+  0829DD538  7CC55B96             divwu r6,r5,r11
+  0829DD53C  419A0038             beq cr6,0x829dd574
+  0829DD540  393F34AC             addi r9,r31,0x34ac
+  0829DD544  7FC903A6             mtspr CTR,r30
+  0829DD548  395F3434             addi r10,r31,0x3434
+LAB_829dd54c:
+  0829DD54C  80EA0004             lwz r7,0x4(r10)
+  0829DD550  0CCB0000             twllei r11,0x0
+  0829DD554  850A0008             lwzu r8,0x8(r10)
+  0829DD558  0CC40000             twllei r4,0x0
+  0829DD55C  7CE75B96             divwu r7,r7,r11
+  0829DD560  7D082396             divwu r8,r8,r4
+  0829DD564  7D0831D6             mullw r8,r8,r6
+  0829DD568  7D083A14             add r8,r8,r7
+  0829DD56C  95090004             stwu r8,0x4(r9)
+  0829DD570  4200FFDC             bdnz 0x829dd54c
+LAB_829dd574:
+  0829DD574  815F2880             lwz r10,0x2880(r31)
+  0829DD578  7D63EA14             add r11,r3,r29
+  0829DD57C  90BF34EC             stw r5,0x34ec(r31)
+  0829DD580  0CC30000             twllei r3,0x0
+  0829DD584  50AA901A             rlwimi r10,r5,0x12,0x0,0xd
+  0829DD588  396BFFFF             subi r11,r11,0x1
+  0829DD58C  915F2880             stw r10,0x2880(r31)
+  0829DD590  E95F0010             ld r10,0x10(r31)
+  0829DD594  7D6B1B96             divwu r11,r11,r3
+  0829DD598  614A0100             ori r10,r10,0x100
+  0829DD59C  7D6B19D6             mullw r11,r11,r3
+  0829DD5A0  F95F0010             std r10,0x10(r31)
+  0829DD5A4  895F2B3F             lbz r10,0x2b3f(r31)
+  0829DD5A8  917F34F0             stw r11,0x34f0(r31)
+  0829DD5AC  554A06B5             rlwinm. r10,r10,0x0,0x1a,0x1a
+  0829DD5B0  40820028             bne 0x829dd5d8
+  0829DD5B4  817F2FFC             lwz r11,0x2ffc(r31)
+  0829DD5B8  3D400004             lis r10,0x4
+  0829DD5BC  556B031C             rlwinm r11,r11,0x0,0xc,0xe
+  0829DD5C0  7F0B5040             cmplw cr6,r11,r10
+  0829DD5C4  409A0014             bne cr6,0x829dd5d8
+  0829DD5C8  E97F0028             ld r11,0x28(r31)
+  0829DD5CC  3980FEFF             li r12,-0x101
+  0829DD5D0  7D6B6038             and r11,r11,r12
+  0829DD5D4  4800000C             b 0x829dd5e0
+LAB_829dd5d8:
+  0829DD5D8  E97F0028             ld r11,0x28(r31)
+  0829DD5DC  616B0100             ori r11,r11,0x100
+LAB_829dd5e0:
+  0829DD5E0  F97F0028             std r11,0x28(r31)
+  0829DD5E4  7DCE7378             or r14,r14,r14
+  0829DD5E8  38210080             addi r1,r1,0x80
+  0829DD5EC  480AFA3C             b 0x82a8d028
 
 ; 0829DD5F0  D3DDevice_SetPredication  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/tile.cpp:173)
   0829DD5F0  7D8802A6             mfspr r12,LR

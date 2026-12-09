@@ -76,3 +76,28 @@ LAB_82a9684c:
   082A968A4  8181FFF8             lwz r12,-0x8(r1)
   082A968A8  7D8803A6             mtspr LR,r12
   082A968AC  4E800020             blr
+
+; 082A96720  __onexitinit  (<external>/bt/278379/core/public/xbox/xdk/df-src/crt/onexit.c:202)
+  082A96720  7D8802A6             mfspr r12,LR
+  082A96724  9181FFF8             stw r12,-0x8(r1)
+  082A96728  9421FFA0             stwu r1,-0x60(r1)
+  082A9672C  38800004             li r4,0x4
+  082A96730  38600020             li r3,0x20
+  082A96734  4BD3A855             bl 0x827d0f88
+  082A96738  3D408485             lis r10,-0x7b7b
+  082A9673C  3D208485             lis r9,-0x7b7b
+  082A96740  7C6B1B79             or. r11,r3,r3
+  082A96744  916AE044             stw r11,-0x1fbc(r10)
+  082A96748  9169E040             stw r11,-0x1fc0(r9)
+  082A9674C  4082000C             bne 0x82a96758
+  082A96750  38600018             li r3,0x18
+  082A96754  48000010             b 0x82a96764
+LAB_82a96758:
+  082A96758  39400000             li r10,0x0
+  082A9675C  38600000             li r3,0x0
+  082A96760  914B0000             stw r10,0x0(r11)
+LAB_82a96764:
+  082A96764  38210060             addi r1,r1,0x60
+  082A96768  8181FFF8             lwz r12,-0x8(r1)
+  082A9676C  7D8803A6             mtspr LR,r12
+  082A96770  4E800020             blr

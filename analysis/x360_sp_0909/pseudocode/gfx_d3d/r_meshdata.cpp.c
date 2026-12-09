@@ -2,11 +2,46 @@
 
 // 0828FF650  R_ReserveMeshVerts  (gfx_d3d/r_meshdata.cpp:136)
 
-void R_ReserveMeshVerts(void)
+bool R_ReserveMeshVerts(undefined8 param_1,undefined8 param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  bool bVar1;
+  uint uVar2;
+  uint uVar3;
+  int iVar4;
+  longlong lVar5;
+  uint *puVar6;
+  longlong lVar7;
+  char in_RESERVE;
+  byte in_cr0;
+  
+  lVar5 = FUN_82a8cfd4();
+  if ((int)param_2 < 0) {
+    MyAssertHandler(0xffffffff821f7308,0x8d,0,0xffffffff821ee6fc,0xffffffff821ee714,param_2);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821f7308,0x8e,0,0xffffffff82000bdc,0xffffffff821f72f8);
+  }
+  iVar4 = (int)lVar5;
+  if (*(int *)(iVar4 + 0x58) == 0) {
+    MyAssertHandler(0xffffffff821f7308,0x8f,0,0xffffffff82000bdc,0xffffffff821f72e8);
+  }
+  lVar7 = (longlong)*(int *)(iVar4 + 0x58) * (longlong)(int)param_2;
+  do {
+    puVar6 = (uint *)(lVar5 + 0x2c);
+    uVar2 = *puVar6;
+    if (in_RESERVE != '\0') {
+      uVar3 = storeWordConditionalIndexed(lVar7 + (ulonglong)uVar2,0,lVar5 + 0x2c);
+      *puVar6 = uVar3;
+      in_cr0 = 2;
+    }
+  } while (!(bool)(in_cr0 >> 1 & 1));
+  bVar1 = (int)(uVar2 + (int)lVar7) <= *(int *)(iVar4 + 0x30);
+  if (bVar1) {
+    trapWord(6,(ulonglong)*(uint *)(iVar4 + 0x58),0);
+    *(uint *)param_3 = uVar2 / *(uint *)(iVar4 + 0x58);
+  }
+  return bVar1;
 }
 
 
@@ -33,11 +68,48 @@ void R_ResetMesh(undefined4 *param_1)
 
 // 0828FF780  R_SetQuadMeshData  (gfx_d3d/r_meshdata.cpp:175)
 
-void R_SetQuadMeshData(void)
+void R_SetQuadMeshData(undefined8 param_1,double param_2,double param_3,double param_4,
+                      undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined4 *puVar1;
+  undefined4 *puVar2;
+  ulonglong uVar3;
+  double extraout_f1;
+  double dVar4;
+  double dVar5;
+  double dVar6;
+  
   FUN_82a8cfdc();
+  puVar2 = (undefined4 *)FUN_82a8d428();
+  dVar6 = extraout_f1;
+  if (puVar2 == (undefined4 *)0x0) {
+    MyAssertHandler(0xffffffff821f7308,0xb4,0,0xffffffff82000bdc,0xffffffff821f73e4);
+  }
+  if (puVar2[0x16] != 0x20) {
+    MyAssertHandler(0xffffffff821f7308,0xb5,0,0xffffffff821f73b4,puVar2[0x16],0x20);
+  }
+  if (puVar2[0xc] != 0x80) {
+    MyAssertHandler(0xffffffff821f7308,0xb6,0,0xffffffff821f7380,puVar2[0xc],0x80);
+  }
+  if (puVar2[1] != 6) {
+    MyAssertHandler(0xffffffff821f7308,0xb7,0,0xffffffff821f735c,puVar2[1],6);
+  }
+  puVar1 = (undefined4 *)puVar2[10];
+  *puVar1 = 0x30000;
+  puVar1[1] = 0x20002;
+  puVar1[2] = 1;
+  uVar3 = (ulonglong)(uint)puVar2[0x15];
+  R_SetVertex2d(dVar6,param_2,param_5,param_6,uVar3);
+  dVar4 = (double)(float)(dVar6 + param_3);
+  R_SetVertex2d(dVar4,param_2,param_7,param_6,uVar3 + 0x20);
+  dVar5 = (double)(float)(param_2 + param_4);
+  R_SetVertex2d(dVar4,dVar5,param_7,param_8,uVar3 + 0x40);
+  R_SetVertex2d(dVar6,dVar5,param_5,param_8,uVar3 + 0x60);
+  *puVar2 = 6;
+  puVar2[0xb] = 0x80;
+  FUN_82a8d474();
+  return;
 }
 
 
@@ -49,17 +121,18 @@ void R_SetQuadMesh(undefined8 param_1,double param_2,double param_3,double param
 {
   float *pfVar1;
   double extraout_f1;
+  double dVar2;
   
   pfVar1 = (float *)FUN_82a8d428();
+  dVar2 = extraout_f1;
   if (pfVar1 == (float *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f7308,0xe1,0,0xffffffff82000bdc,0xffffffff821f73ec);
   }
-  *pfVar1 = (float)extraout_f1;
+  *pfVar1 = (float)dVar2;
   pfVar1[1] = (float)param_2;
   pfVar1[2] = (float)param_3;
   pfVar1[3] = (float)param_4;
-  R_SetQuadMeshData(extraout_f1,param_2,param_3,param_4,param_5,param_6,param_7,param_8,pfVar1 + 4);
+  R_SetQuadMeshData(dVar2,param_2,param_3,param_4,param_5,param_6,param_7,param_8,pfVar1 + 4);
   FUN_82a8d474();
   return;
 }
@@ -67,11 +140,35 @@ void R_SetQuadMesh(undefined8 param_1,double param_2,double param_3,double param
 
 // 0828FFFA8  R_DrawQuadMesh  (gfx_d3d/r_meshdata.cpp:236)
 
-void R_DrawQuadMesh(void)
+void R_DrawQuadMesh(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int iVar1;
+  int iVar2;
+  undefined1 auStack_50 [16];
+  undefined1 auStack_40 [64];
+  
+  iVar1 = FUN_82a8cfd8();
+  iVar2 = R_BeginMaterial(iVar1);
+  if (iVar2 != 0) {
+    *(undefined4 *)(iVar1 + 200) = 0;
+    R_Set2D(0);
+    if ((bRam00001b18 & 0x80) != 0) {
+      R_GetViewport(0,auStack_50);
+      R_SetViewportAndScissorSeparate(iVar1,auStack_50,auStack_50);
+      R_UpdateViewport(0,auStack_50);
+    }
+    R_SetupPass(iVar1,0);
+    R_UpdateVertexDecl(iVar1);
+    R_SetupPassCriticalPixelShaderArgs(iVar1);
+    R_SetMeshStream(iVar1,param_3,4);
+    R_SetupPassPerObjectArgs(iVar1);
+    R_SetupPassPerPrimArgs(iVar1);
+    R_AssignDrawPrimArgsInternal
+              (auStack_40,4,2,0,*(undefined4 *)(iRam00001734 + 0x1c40),uRam00001b20,8,1);
+    R_DrawIndexedPrimitive(iVar1 + 0xc0,auStack_40);
+  }
+  return;
 }
 
 
@@ -118,11 +215,41 @@ void R_BeginUpdateBatchedQuadMesh(void)
 
 // 0828FFA90  R_UpdateBatchedQuadMesh  (gfx_d3d/r_meshdata.cpp:320)
 
-void R_UpdateBatchedQuadMesh(void)
+void R_UpdateBatchedQuadMesh
+               (undefined8 param_1,double param_2,double param_3,double param_4,undefined8 param_5,
+               undefined8 param_6,undefined8 param_7,undefined8 param_8,undefined8 param_9,
+               ulonglong param_10)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  longlong lVar2;
+  double extraout_f1;
+  double dVar3;
+  double dVar4;
+  double dVar5;
+  
   FUN_82a8cfd8();
+  iVar1 = FUN_82a8d428();
+  dVar5 = extraout_f1;
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff821f7308,0x143,0,0xffffffff82000bdc,0xffffffff821f73e4);
+  }
+  if (*(int *)(iVar1 + 0x58) != 0x20) {
+    MyAssertHandler(0xffffffff821f7308,0x144,0,0xffffffff821f73b4,*(int *)(iVar1 + 0x58),0x20);
+  }
+  lVar2 = (param_10 & 0x1ffffff) * 0x80;
+  if (*(int *)(iVar1 + 0x30) < (int)lVar2 + 0x80) {
+    MyAssertHandler(0xffffffff821f7308,0x145,0,0xffffffff821f73f8);
+  }
+  lVar2 = lVar2 + (ulonglong)*(uint *)(iVar1 + 0x54);
+  R_SetVertex2d(dVar5,param_2,param_5,param_6,lVar2);
+  dVar3 = (double)(float)(dVar5 + param_3);
+  R_SetVertex2d(dVar3,param_2,param_7,param_6,lVar2 + 0x20);
+  dVar4 = (double)(float)(param_2 + param_4);
+  R_SetVertex2d(dVar3,dVar4,param_7,param_8,lVar2 + 0x40);
+  R_SetVertex2d(dVar5,dVar4,param_5,param_8,lVar2 + 0x60);
+  FUN_82a8d474();
+  return;
 }
 
 
@@ -137,21 +264,130 @@ void R_EndUpdateBatchedQuadMesh(void)
 
 // 0829000A0  R_DrawBatchedQuadMesh  (gfx_d3d/r_meshdata.cpp:349)
 
-void R_DrawBatchedQuadMesh(void)
+void R_DrawBatchedQuadMesh
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  int iVar1;
+  int iVar2;
+  longlong lVar3;
+  undefined1 auStack_60 [16];
+  undefined1 auStack_50 [80];
+  
+  iVar1 = FUN_82a8cfd0();
+  iVar2 = R_BeginMaterial(iVar1);
+  if (iVar2 != 0) {
+    *(undefined4 *)(iVar1 + 200) = 0;
+    R_Set2D(0);
+    if ((bRam00001b18 & 0x80) != 0) {
+      R_GetViewport(0,auStack_60);
+      R_SetViewportAndScissorSeparate(iVar1,auStack_60,auStack_60);
+      R_UpdateViewport(0,auStack_60);
+    }
+    R_SetupPass(iVar1,0);
+    R_UpdateVertexDecl(iVar1);
+    R_SetupPassCriticalPixelShaderArgs(iVar1);
+    lVar3 = (param_4 & 0x3fffffff) << 2;
+    R_SetMeshStream(iVar1,param_3,lVar3);
+    R_SetupPassPerObjectArgs(iVar1);
+    R_SetupPassPerPrimArgs(iVar1);
+    R_AssignDrawPrimArgsInternal
+              (auStack_50,lVar3,(param_4 & 0x7fffffff) << 1,0,*(undefined4 *)(iRam00001734 + 0x1c40)
+               ,uRam00001b20,8,1);
+    R_DrawIndexedPrimitive(iVar1 + 0xc0,auStack_50);
+  }
+  return;
 }
 
 
 // 0828FFBF0  R_SetBoxMeshData  (gfx_d3d/r_meshdata.cpp:391)
 
-void R_SetBoxMeshData(void)
+void R_SetBoxMeshData(undefined8 param_1,double param_2,double param_3,double param_4,double param_5
+                     ,double param_6,undefined8 param_7,undefined8 param_8,undefined8 param_9,
+                     undefined8 param_10)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined2 *puVar1;
+  undefined4 *puVar2;
+  ulonglong uVar3;
+  double extraout_f1;
+  double dVar4;
+  double dVar5;
+  double dVar6;
+  double dVar7;
+  double dVar8;
+  
   FUN_82a8cfd8();
+  puVar2 = (undefined4 *)FUN_82a8d414();
+  dVar7 = extraout_f1;
+  if (puVar2 == (undefined4 *)0x0) {
+    MyAssertHandler(0xffffffff821f7308,0x18c,0,0xffffffff82000bdc,0xffffffff821f73e4);
+  }
+  if (puVar2[0x16] != 0x20) {
+    MyAssertHandler(0xffffffff821f7308,0x18d,0,0xffffffff821f73b4,puVar2[0x16],0x20);
+  }
+  if (puVar2[0xc] != 0x100) {
+    MyAssertHandler(0xffffffff821f7308,0x18e,0,0xffffffff821f7478,puVar2[0xc],0x100);
+  }
+  if (puVar2[1] != 0x24) {
+    MyAssertHandler(0xffffffff821f7308,399,0,0xffffffff821f7454,puVar2[1],0x24);
+  }
+  puVar1 = (undefined2 *)puVar2[10];
+  dVar6 = (double)(float)(param_3 + param_6);
+  dVar5 = (double)(float)(param_2 - param_5);
+  dVar4 = (double)(float)(dVar7 + param_4);
+  *puVar1 = 0;
+  puVar1[1] = 2;
+  puVar1[2] = 1;
+  puVar1[3] = 1;
+  puVar1[4] = 2;
+  puVar1[5] = 3;
+  puVar1[6] = 1;
+  puVar1[7] = 3;
+  puVar1[8] = 5;
+  puVar1[9] = 5;
+  puVar1[10] = 3;
+  puVar1[0xb] = 7;
+  puVar1[0xc] = 4;
+  puVar1[0xd] = 0;
+  puVar1[0xe] = 5;
+  puVar1[0xf] = 5;
+  puVar1[0x10] = 0;
+  puVar1[0x11] = 1;
+  puVar1[0x12] = 5;
+  puVar1[0x13] = 7;
+  puVar1[0x14] = 4;
+  puVar1[0x15] = 4;
+  puVar1[0x16] = 7;
+  puVar1[0x17] = 6;
+  puVar1[0x18] = 4;
+  puVar1[0x19] = 6;
+  puVar1[0x1a] = 0;
+  puVar1[0x1b] = 0;
+  puVar1[0x1c] = 6;
+  puVar1[0x1d] = 2;
+  puVar1[0x1e] = 2;
+  puVar1[0x1f] = 6;
+  puVar1[0x20] = 3;
+  puVar1[0x21] = 3;
+  puVar1[0x22] = 6;
+  puVar1[0x23] = 7;
+  uVar3 = (ulonglong)(uint)puVar2[0x15];
+  R_SetVertex3d(dVar4,dVar5,dVar6,param_7,param_8,uVar3);
+  dVar8 = (double)(float)(dVar7 - param_4);
+  R_SetVertex3d(dVar8,dVar5,dVar6,param_9,param_8,uVar3 + 0x20);
+  dVar7 = (double)(float)(param_3 - param_6);
+  R_SetVertex3d(dVar4,dVar5,dVar7,param_9,param_10,uVar3 + 0x40);
+  R_SetVertex3d(dVar8,dVar5,dVar7,param_7,param_10,uVar3 + 0x60);
+  dVar5 = (double)(float)(param_2 + param_5);
+  R_SetVertex3d(dVar4,dVar5,dVar6,param_7,param_8,uVar3 + 0x80);
+  R_SetVertex3d(dVar8,dVar5,dVar6,param_9,param_8,uVar3 + 0xa0);
+  R_SetVertex3d(dVar4,dVar5,dVar7,param_9,param_10,uVar3 + 0xc0);
+  R_SetVertex3d(dVar8,dVar5,dVar7,param_7,param_10,uVar3 + 0xe0);
+  *puVar2 = 6;
+  puVar2[0xb] = 0x80;
+  FUN_82a8d460();
+  return;
 }
 
 
@@ -164,20 +400,21 @@ void R_SetBoxMesh(undefined8 param_1,double param_2,double param_3,double param_
 {
   float *pfVar1;
   double extraout_f1;
+  double dVar2;
   
   pfVar1 = (float *)FUN_82a8d420();
+  dVar2 = extraout_f1;
   if (pfVar1 == (float *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f7308,0x1ee,0,0xffffffff82000bdc,0xffffffff821f73e4);
   }
-  *pfVar1 = (float)extraout_f1;
+  *pfVar1 = (float)dVar2;
   pfVar1[1] = (float)param_2;
   pfVar1[2] = (float)param_3;
   pfVar1[3] = (float)param_4;
   pfVar1[4] = (float)param_5;
   pfVar1[5] = (float)param_6;
-  R_SetBoxMeshData(extraout_f1,param_2,param_3,param_4,param_5,param_6,param_7,param_8,param_9,
-                   param_10,pfVar1 + 6);
+  R_SetBoxMeshData(dVar2,param_2,param_3,param_4,param_5,param_6,param_7,param_8,param_9,param_10,
+                   pfVar1 + 6);
   FUN_82a8d46c();
   return;
 }
@@ -185,10 +422,34 @@ void R_SetBoxMesh(undefined8 param_1,double param_2,double param_3,double param_
 
 // 0829001A0  R_DrawBoxMesh  (gfx_d3d/r_meshdata.cpp:507)
 
-void R_DrawBoxMesh(void)
+void R_DrawBoxMesh(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int iVar1;
+  int iVar2;
+  undefined1 auStack_50 [16];
+  undefined1 auStack_40 [64];
+  
+  iVar1 = FUN_82a8cfd8();
+  iVar2 = R_BeginMaterial(iVar1);
+  if (iVar2 != 0) {
+    *(undefined4 *)(iVar1 + 200) = 0;
+    R_Set3D(0);
+    if ((bRam00001b18 & 0x80) != 0) {
+      R_GetViewport(0,auStack_50);
+      R_SetViewportAndScissorSeparate(iVar1,auStack_50,auStack_50);
+      R_UpdateViewport(0,auStack_50);
+    }
+    R_SetupPass(iVar1,0);
+    R_UpdateVertexDecl(iVar1);
+    R_SetupPassCriticalPixelShaderArgs(iVar1);
+    R_SetMeshStream(iVar1,param_3,8);
+    R_SetupPassPerObjectArgs(iVar1);
+    R_SetupPassPerPrimArgs(iVar1);
+    R_AssignDrawPrimArgsInternal
+              (auStack_40,8,0xc,0,*(undefined4 *)(iRam00001734 + 0x1c40),uRam00001b20,8,1);
+    R_DrawIndexedPrimitive(iVar1 + 0xc0,auStack_40);
+  }
+  return;
 }
 

@@ -29,6 +29,76 @@ LAB_82a1b374:
 ; 082A1B390  PlayerCards_GetTableStringByRef  (playercards/playercards_data.cpp:31)
   082A1B390  7D8802A6             mfspr r12,LR
   082A1B394  4826318D             bl 0x82c7e520
+  082A1B398  9421FF50             stwu r1,-0xb0(r1)
+  082A1B39C  3D608223             lis r11,-0x7ddd
+  082A1B3A0  3D408200             lis r10,-0x7e00
+  082A1B3A4  7C7F1B78             or r31,r3,r3
+  082A1B3A8  7C9E2378             or r30,r4,r4
+  082A1B3AC  7CBB2B78             or r27,r5,r5
+  082A1B3B0  7CDA3378             or r26,r6,r6
+  082A1B3B4  2B030000             cmplwi cr6,r3,0x0
+  082A1B3B8  3BABE0D0             subi r29,r11,0x1f30
+  082A1B3BC  3B8A0C0C             addi r28,r10,0xc0c
+  082A1B3C0  409A0020             bne cr6,0x82a1b3e0
+  082A1B3C4  3D608223             lis r11,-0x7ddd
+  082A1B3C8  7F86E378             or r6,r28,r28
+  082A1B3CC  38EBE17C             subi r7,r11,0x1e84
+  082A1B3D0  7FA3EB78             or r3,r29,r29
+  082A1B3D4  38A00000             li r5,0x0
+  082A1B3D8  38800024             li r4,0x24
+  082A1B3DC  4BED2785             bl 0x828edb60
+LAB_82a1b3e0:
+  082A1B3E0  3D608200             lis r11,-0x7e00
+  082A1B3E4  7FC6F378             or r6,r30,r30
+  082A1B3E8  38AB48DC             addi r5,r11,0x48dc
+  082A1B3EC  38800010             li r4,0x10
+  082A1B3F0  38610060             addi r3,r1,0x60
+  082A1B3F4  4BF23DB5             bl 0x8293f1a8
+  082A1B3F8  2F030000             cmpwi cr6,r3,0x0
+  082A1B3FC  40980028             bge cr6,0x82a1b424
+  082A1B400  3D608223             lis r11,-0x7ddd
+  082A1B404  7FC5F378             or r5,r30,r30
+  082A1B408  388BE130             subi r4,r11,0x1ed0
+  082A1B40C  38600001             li r3,0x1
+  082A1B410  4BD4F021             bl 0x8276a430
+  082A1B414  3D408200             lis r10,-0x7e00
+  082A1B418  386A2EE0             addi r3,r10,0x2ee0
+  082A1B41C  382100B0             addi r1,r1,0xb0
+  082A1B420  48263150             b 0x82c7e570
+LAB_82a1b424:
+  082A1B424  38810050             addi r4,r1,0x50
+  082A1B428  7FE3FB78             or r3,r31,r31
+  082A1B42C  4BEEE215             bl 0x82909640
+  082A1B430  81610050             lwz r11,0x50(r1)
+  082A1B434  2B0B0000             cmplwi cr6,r11,0x0
+  082A1B438  409A0020             bne cr6,0x82a1b458
+  082A1B43C  3D608201             lis r11,-0x7dff
+  082A1B440  7F86E378             or r6,r28,r28
+  082A1B444  38EB30B4             addi r7,r11,0x30b4
+  082A1B448  7FA3EB78             or r3,r29,r29
+  082A1B44C  38A00001             li r5,0x1
+  082A1B450  3880002D             li r4,0x2d
+  082A1B454  4BED270D             bl 0x828edb60
+LAB_82a1b458:
+  082A1B458  7F46D378             or r6,r26,r26
+  082A1B45C  80610050             lwz r3,0x50(r1)
+  082A1B460  38A10060             addi r5,r1,0x60
+  082A1B464  7F64DB78             or r4,r27,r27
+  082A1B468  4BEEE0D1             bl 0x82909538
+  082A1B46C  7C7F1B78             or r31,r3,r3
+  082A1B470  2B030000             cmplwi cr6,r3,0x0
+  082A1B474  409A0020             bne cr6,0x82a1b494
+  082A1B478  3D608201             lis r11,-0x7dff
+  082A1B47C  7F86E378             or r6,r28,r28
+  082A1B480  38EB111C             addi r7,r11,0x111c
+  082A1B484  7FA3EB78             or r3,r29,r29
+  082A1B488  38A00001             li r5,0x1
+  082A1B48C  38800030             li r4,0x30
+  082A1B490  4BED26D1             bl 0x828edb60
+LAB_82a1b494:
+  082A1B494  7FE3FB78             or r3,r31,r31
+  082A1B498  382100B0             addi r1,r1,0xb0
+  082A1B49C  482630D4             b 0x82c7e570
 
 ; 082A1B4A0  PlayerCards_GetTitleCount  (playercards/playercards_data.cpp:97)
   082A1B4A0  38600000             li r3,0x0

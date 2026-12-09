@@ -67,7 +67,6 @@ undefined8 bdReliableReceiveWindow__add(undefined8 param_1,undefined8 param_2)
   piVar9 = (int *)param_2;
   uVar13 = 1;
   if (*piVar9 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff822bf208,0x22,0,0xffffffff82001044,0xffffffff822bf494,
                     0xffffffff822bf4a4);
   }
@@ -302,11 +301,59 @@ void bdReliableReceiveWindow__getDataToSend(int param_1,undefined8 param_2)
 
 // 082CA0378  bdReliableReceiveWindow::getNextToRead  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdWindow/bdReliableReceiveWindow.cpp:105)
 
-void bdReliableReceiveWindow__getNextToRead(void)
+undefined4 * bdReliableReceiveWindow__getNextToRead(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int iVar1;
+  int iVar2;
+  undefined4 *puVar5;
+  longlong lVar3;
+  undefined2 uVar6;
+  char cVar7;
+  undefined8 uVar4;
+  longlong lVar8;
+  longlong lVar9;
+  undefined1 local_40 [4];
+  undefined1 auStack_3c [60];
+  
+  puVar5 = (undefined4 *)FUN_82c7e524();
+  *puVar5 = 0;
+  lVar9 = param_2 + 8;
+  lVar3 = bdSequenceNumber__getValue(lVar9);
+  bdSequenceNumber__bdSequenceNumber(local_40,1);
+  bdSequenceNumber__operator_(auStack_3c,lVar9,local_40);
+  lVar3 = ((lVar3 + 1U & 0x7f) + 3) * 4;
+  lVar8 = lVar3 + param_2;
+  iVar2 = (int)param_2;
+  iVar1 = *(int *)((int)lVar3 + iVar2);
+  if (iVar1 != 0) {
+    uVar6 = bdDataChunk__getSequenceNumber();
+    bdSequenceNumber__bdSequenceNumber(local_40,lVar9,uVar6,0x10);
+    cVar7 = bdSequenceNumber__operator__(auStack_3c,local_40);
+    if (cVar7 == '\0') {
+      bdSequenceNumber__getValue(local_40);
+      uVar4 = bdSequenceNumber__getValue(auStack_3c);
+      bdLogMessage(0,0xffffffff822b11d0,0xffffffff822bf1a8,0xffffffff822bf208,0xffffffff822bf2a0,
+                   0x86,0xffffffff822bf27c,uVar4);
+    }
+    else {
+      bdReference<bdDataChunk>__operator_(puVar5,lVar8);
+      bdReference<bdDataChunk>__operator_(lVar8,0);
+      *(int *)lVar9 = iVar1;
+      lVar3 = (**(code **)(*(int *)*puVar5 + 0x10))();
+      lVar3 = (ulonglong)*(uint *)(iVar2 + 0x214) - lVar3;
+      *(int *)(iVar2 + 0x214) = (int)lVar3;
+      if (*(int *)(iVar2 + 0x218) == 0) {
+        bdLogMessage(2,0xffffffff822afa8c,0xffffffff822bf1a8,0xffffffff822bf208,0xffffffff822bf2a0,
+                     0x81,0xffffffff822bf2c8);
+      }
+      else {
+        bdSAckChunk__setWindowCredit
+                  (*(int *)(iVar2 + 0x218),(ulonglong)*(uint *)(iVar2 + 0x210) - lVar3);
+      }
+    }
+  }
+  return puVar5;
 }
 
 
@@ -408,7 +455,6 @@ void bdReliableReceiveWindow__calculateAck(void)
             iVar1 = (uVar7 + (((int)uVar7 >> 7) + (uint)((int)uVar7 < 0 && (uVar7 & 0x7f) != 0) &
                              0x1ffffff) * -0x80 + 3) * 4;
             if (*(int *)(iVar1 + iVar4) == 0) {
-                    /* WARNING: Subroutine does not return */
               MyAssertHandler(0xffffffff822bf208,0xc6,0,0xffffffff82001044,0xffffffff822bf32c,
                               0xffffffff822bf318);
             }
@@ -416,7 +462,6 @@ void bdReliableReceiveWindow__calculateAck(void)
             sVar9 = bdSequenceNumber__getValue(local_ac);
             sVar10 = bdDataChunk__getSequenceNumber(uVar8);
             if (sVar10 != sVar9) {
-                    /* WARNING: Subroutine does not return */
               MyAssertHandler(0xffffffff822bf208,200,0,0xffffffff82001044,0xffffffff822bf360,
                               0xffffffff822bf348);
             }

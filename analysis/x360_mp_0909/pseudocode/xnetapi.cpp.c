@@ -52,6 +52,16 @@ void XNetRandom(undefined8 param_1,undefined8 param_2)
 }
 
 
+// 082BE5D48  XNetXnAddrToInAddr  (<external>/xenon/xdknov12/core/private/flash/xam/net/dll/xnetapi.cpp:157)
+
+void XNetXnAddrToInAddr(undefined8 param_1,undefined8 param_2,undefined8 param_3)
+
+{
+  NetDll_XNetXnAddrToInAddr(1,param_1,param_2,param_3);
+  return;
+}
+
+
 // 082BE5D60  XNetServerToInAddr  (<external>/xenon/xdknov12/core/private/flash/xam/net/dll/xnetapi.cpp:157)
 
 void XNetServerToInAddr(undefined8 param_1,undefined8 param_2,undefined8 param_3)
@@ -135,11 +145,15 @@ void XNetQosListen(undefined8 param_1,undefined8 param_2,undefined8 param_3,unde
 
 // 082BE5E08  XNetQosLookup  (<external>/xenon/xdknov12/core/private/flash/xam/net/dll/xnetapi.cpp:157)
 
-void XNetQosLookup(void)
+void XNetQosLookup(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+                  undefined8 param_5,undefined8 param_6,undefined8 param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined8 uVar1;
+  
+  uVar1 = FUN_82c7e528();
+  NetDll_XNetQosLookup(1,uVar1,param_2,param_3,param_4,param_5,param_6,param_7);
+  return;
 }
 
 

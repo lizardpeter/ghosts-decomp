@@ -5,8 +5,45 @@
 int _vsnprintf_l(char *_DstBuf,size_t _MaxCount,char *_Format,_locale_t _Locale,va_list _ArgList)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520(_DstBuf,_MaxCount,_Format,_Locale,_ArgList);
+  char *pcVar1;
+  int *piVar2;
+  int iVar3;
+  ulonglong uVar4;
+  ulonglong uVar5;
+  FILE local_60 [3];
+  
+  uVar4 = (ulonglong)(int)_Format;
+  uVar5 = (ulonglong)(int)_MaxCount;
+  pcVar1 = (char *)FUN_82c7e520(_DstBuf);
+  local_60[0]._ptr = (char *)0x0;
+  memset(&local_60[0]._cnt,0,0x1c);
+  if (((uVar4 & 0xffffffff) == 0) || (((uVar5 & 0xffffffff) != 0 && (pcVar1 == (char *)0x0)))) {
+    piVar2 = _errno();
+    *piVar2 = 0x16;
+    _invalid_parameter_noinfo();
+    iVar3 = -1;
+  }
+  else {
+    local_60[0]._cnt = 0x7fffffff;
+    if ((uVar5 & 0xffffffff) < 0x80000000) {
+      local_60[0]._cnt = (int)uVar5;
+    }
+    local_60[0]._flag = 0x42;
+    local_60[0]._ptr = pcVar1;
+    local_60[0]._base = pcVar1;
+    iVar3 = _output_l(local_60,(char *)uVar4,_Locale,_ArgList);
+    if (pcVar1 != (char *)0x0) {
+      uVar5 = (ulonglong)(uint)local_60[0]._cnt;
+      local_60[0]._cnt = (int)(uVar5 - 1);
+      if ((longlong)(uVar5 - 1) < 0) {
+        _flsbuf(0,local_60);
+      }
+      else {
+        *local_60[0]._ptr = '\0';
+      }
+    }
+  }
+  return iVar3;
 }
 
 

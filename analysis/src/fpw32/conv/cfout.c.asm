@@ -3,3 +3,106 @@
 ; 082AA35B0  _fltout2  (<external>/bt/278379/vctools/crt/src/fpw32/conv/cfout.c:32)
   082AA35B0  7D8802A6             mfspr r12,LR
   082AA35B4  4BFE9A29             bl 0x82a8cfdc
+  082AA35B8  9421FF60             stwu r1,-0xa0(r1)
+  082AA35BC  F86100B0             std r3,0xb0(r1)
+  082AA35C0  7C9F2378             or r31,r4,r4
+  082AA35C4  388100B0             addi r4,r1,0xb0
+  082AA35C8  38610050             addi r3,r1,0x50
+  082AA35CC  7CBE2B78             or r30,r5,r5
+  082AA35D0  7CDD3378             or r29,r6,r6
+  082AA35D4  4BFFFEFD             bl 0x82aa34d0
+  082AA35D8  A1610058             lhz r11,0x58(r1)
+  082AA35DC  38E10060             addi r7,r1,0x60
+  082AA35E0  38C00000             li r6,0x0
+  082AA35E4  38A00011             li r5,0x11
+  082AA35E8  796487E6             rldicr r4,r11,0x30,0x3f
+  082AA35EC  E8610050             ld r3,0x50(r1)
+  082AA35F0  480022F9             bl 0x82aa58e8
+  082AA35F4  89610062             lbz r11,0x62(r1)
+  082AA35F8  38A10064             addi r5,r1,0x64
+  082AA35FC  A9410060             lha r10,0x60(r1)
+  082AA3600  7FA4EB78             or r4,r29,r29
+  082AA3604  7D6B0774             extsb r11,r11
+  082AA3608  907F0008             stw r3,0x8(r31)
+  082AA360C  915F0004             stw r10,0x4(r31)
+  082AA3610  7FC3F378             or r3,r30,r30
+  082AA3614  917F0000             stw r11,0x0(r31)
+  082AA3618  4BFF3DD9             bl 0x82a973f0
+  082AA361C  2C030000             cmpwi r3,0x0
+  082AA3620  40820014             bne 0x82aa3634
+  082AA3624  93DF000C             stw r30,0xc(r31)
+  082AA3628  7FE3FB78             or r3,r31,r31
+  082AA362C  382100A0             addi r1,r1,0xa0
+  082AA3630  4BFE99FC             b 0x82a8d02c
+LAB_82aa3634:
+  082AA3634  38E00000             li r7,0x0
+  082AA3638  38C00000             li r6,0x0
+  082AA363C  38A00000             li r5,0x0
+  082AA3640  38800000             li r4,0x0
+  082AA3644  38600000             li r3,0x0
+  082AA3648  4BFF5A71             bl 0x82a990b8
+
+; 082AA34D0  __dtold  (<external>/bt/278379/vctools/crt/src/fpw32/conv/cfout.c:62)
+  082AA34D0  A1040000             lhz r8,0x0(r4)
+  082AA34D4  3D408000             lis r10,-0x8000
+  082AA34D8  80E40000             lwz r7,0x0(r4)
+  082AA34DC  550BE57F             rlwinm. r11,r8,0x1c,0x15,0x1f
+  082AA34E0  81240004             lwz r9,0x4(r4)
+  082AA34E4  55060020             rlwinm r6,r8,0x0,0x0,0x10
+  082AA34E8  54E7033E             rlwinm r7,r7,0x0,0xc,0x1f
+  082AA34EC  7D685B78             or r8,r11,r11
+  082AA34F0  4182001C             beq 0x82aa350c
+  082AA34F4  2F0B07FF             cmpwi cr6,r11,0x7ff
+  082AA34F8  419A000C             beq cr6,0x82aa3504
+  082AA34FC  396B3C00             addi r11,r11,0x3c00
+  082AA3500  48000038             b 0x82aa3538
+LAB_82aa3504:
+  082AA3504  39607FFF             li r11,0x7fff
+  082AA3508  48000034             b 0x82aa353c
+LAB_82aa350c:
+  082AA350C  2B070000             cmplwi cr6,r7,0x0
+  082AA3510  409A0020             bne cr6,0x82aa3530
+  082AA3514  2B090000             cmplwi cr6,r9,0x0
+  082AA3518  409A0018             bne cr6,0x82aa3530
+  082AA351C  39600000             li r11,0x0
+  082AA3520  B0C30000             sth r6,0x0(r3)
+  082AA3524  91630002             stw r11,0x2(r3)
+  082AA3528  91630006             stw r11,0x6(r3)
+  082AA352C  4E800020             blr
+LAB_82aa3530:
+  082AA3530  396B3C01             addi r11,r11,0x3c01
+  082AA3534  39400000             li r10,0x0
+LAB_82aa3538:
+  082AA3538  556B043E             rlwinm r11,r11,0x0,0x10,0x1f
+LAB_82aa353c:
+  082AA353C  55285D7E             rlwinm r8,r9,0xb,0x15,0x1f
+  082AA3540  54E75828             rlwinm r7,r7,0xb,0x0,0x14
+  082AA3544  55295828             rlwinm r9,r9,0xb,0x0,0x14
+  082AA3548  7D083B78             or r8,r8,r7
+  082AA354C  91230006             stw r9,0x6(r3)
+  082AA3550  7D0A5378             or r10,r8,r10
+  082AA3554  55490001             rlwinm. r9,r10,0x0,0x0,0x0
+  082AA3558  91430002             stw r10,0x2(r3)
+  082AA355C  40820040             bne 0x82aa359c
+LAB_82aa3560:
+  082AA3560  81430006             lwz r10,0x6(r3)
+  082AA3564  556B043E             rlwinm r11,r11,0x0,0x10,0x1f
+  082AA3568  81230002             lwz r9,0x2(r3)
+  082AA356C  55480FFE             rlwinm r8,r10,0x1,0x1f,0x1f
+  082AA3570  5529083C             rlwinm r9,r9,0x1,0x0,0x1e
+  082AA3574  554A083C             rlwinm r10,r10,0x1,0x0,0x1e
+  082AA3578  7D094B78             or r9,r8,r9
+  082AA357C  3D6B0001             addis r11,r11,0x1
+  082AA3580  91430006             stw r10,0x6(r3)
+  082AA3584  552A003E             rlwinm r10,r9,0x0,0x0,0x1f
+  082AA3588  91230002             stw r9,0x2(r3)
+  082AA358C  396BFFFF             subi r11,r11,0x1
+  082AA3590  554A0001             rlwinm. r10,r10,0x0,0x0,0x0
+  082AA3594  556B043E             rlwinm r11,r11,0x0,0x10,0x1f
+  082AA3598  4182FFC8             beq 0x82aa3560
+LAB_82aa359c:
+  082AA359C  54CA043E             rlwinm r10,r6,0x0,0x10,0x1f
+  082AA35A0  556B043E             rlwinm r11,r11,0x0,0x10,0x1f
+  082AA35A4  7D4B5B78             or r11,r10,r11
+  082AA35A8  B1630000             sth r11,0x0(r3)
+  082AA35AC  4E800020             blr

@@ -2,7 +2,7 @@
 
 // 082A81540  rsa_import  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtomcrypt-1.17/src/pk/rsa/rsa_import.c:28)
 
-void rsa_import(undefined8 param_1,undefined8 param_2,longlong param_3)
+undefined8 rsa_import(undefined8 param_1,undefined8 param_2,longlong param_3)
 
 {
   undefined8 uVar1;
@@ -41,8 +41,7 @@ void rsa_import(undefined8 param_1,undefined8 param_2,longlong param_3)
                          param_3 + 0x18,param_3 + 0x10,param_3 + 0x14);
   if ((int)uVar2 != 0) {
     __security_check_cookie(local_a0);
-    FUN_82a8cff4(uVar2);
-    return;
+    return uVar2;
   }
   iVar3 = tom_game_calloc(1,0x4000);
   puVar10 = (undefined4 *)(param_3 + 0xc);
@@ -93,8 +92,7 @@ void rsa_import(undefined8 param_1,undefined8 param_2,longlong param_3)
 LAB_82a81714:
         *(undefined4 *)param_3 = 0;
         __security_check_cookie(local_a0);
-        FUN_82a8cff4(0);
-        return;
+        return 0;
       }
       tom_game_free(iVar3);
     }
@@ -111,8 +109,7 @@ LAB_82a81714:
               (*DAT_8484de70)(local_170[0]);
               *(undefined4 *)param_3 = 1;
               __security_check_cookie(local_a0);
-              FUN_82a8cff4(0);
-              return;
+              return 0;
             }
             (*DAT_8484de70)(local_170[0]);
           }
@@ -134,7 +131,6 @@ LAB_82a81714:
                    *(undefined4 *)(param_3 + 0x1c),*(undefined4 *)(param_3 + 0x18),
                    *(undefined4 *)(param_3 + 0x10),*(undefined4 *)(param_3 + 0x14));
   __security_check_cookie(local_a0);
-  FUN_82a8cff4(uVar2);
-  return;
+  return uVar2;
 }
 

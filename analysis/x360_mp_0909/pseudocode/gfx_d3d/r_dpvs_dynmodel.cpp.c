@@ -2,11 +2,68 @@
 
 // 082A6D808  R_CullDynModelInCell  (gfx_d3d/r_dpvs_dynmodel.cpp:33)
 
-void R_CullDynModelInCell(void)
+void R_CullDynModelInCell
+               (undefined8 param_1,ulonglong param_2,int param_3,longlong param_4,int param_5,
+               int param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr();
+  uint uVar1;
+  int iVar2;
+  int iVar3;
+  float *pfVar4;
+  uint *puVar5;
+  int iVar6;
+  longlong lVar7;
+  ulonglong uVar8;
+  uint uVar9;
+  ulonglong uVar10;
+  double dVar11;
+  
+  puVar5 = (uint *)__savegprlr();
+  uVar8 = 0;
+  if ((param_2 & 0xffffffff) != 0) {
+    dVar11 = 0.0;
+    do {
+      uVar9 = *puVar5;
+      uVar10 = LZCOUNT(uVar9);
+      if (uVar10 < 0x20) {
+        do {
+          iVar2 = (int)uVar8 * 0x20 + (int)uVar10;
+          if (0x20 < uVar10) {
+            MyAssertHandler(0xffffffff82005fb8,0x5e9,0,0xffffffff82099e28,uVar10,0x21);
+          }
+          uVar1 = *(uint *)((int)&DAT_82dffc80 + (int)(uVar10 << 2));
+          if ((uVar1 & uVar9) == 0) {
+            MyAssertHandler(0xffffffff822449d0,0x36,0,0xffffffff82000c0c,0xffffffff82099ed8);
+          }
+          uVar9 = uVar9 & ~uVar1;
+          if (*(char *)(iVar2 + param_6) == '\0') {
+            iVar6 = 0;
+            iVar3 = iVar2 * 0x20 + param_3;
+            if (0 < param_5) {
+              lVar7 = param_4 + 8;
+              do {
+                pfVar4 = (float *)lVar7;
+                if ((double)(*pfVar4 * *(float *)(iVar3 + 0x18) +
+                             pfVar4[-2] * *(float *)(iVar3 + 0x10) +
+                             pfVar4[-1] * *(float *)(iVar3 + 0x14) + pfVar4[1] +
+                            *(float *)(iVar3 + 0x1c)) <= dVar11) goto LAB_82a6d958;
+                iVar6 = iVar6 + 1;
+                lVar7 = lVar7 + 0x10;
+              } while (iVar6 < param_5);
+            }
+            *(undefined1 *)(iVar2 + param_6) = 1;
+          }
+LAB_82a6d958:
+          uVar10 = LZCOUNT(uVar9);
+        } while (uVar10 < 0x20);
+      }
+      uVar8 = uVar8 + 1;
+      puVar5 = puVar5 + 1;
+    } while ((uVar8 & 0xffffffff) < (param_2 & 0xffffffff));
+  }
+  __restgprlr();
+  return;
 }
 
 
@@ -16,18 +73,20 @@ void R_AddCellDynModelSurfacesInFrustumCmd(undefined4 *param_1)
 
 {
   int iVar1;
+  int iVar2;
+  int *piVar3;
   
+  iVar2 = DAT_84aefcf4;
   if (*(char *)(DAT_84a7d5f8 + 0x10) != '\0') {
+    piVar3 = (int *)(DAT_84aefcf4 + 0x468);
     if (*(uint *)(DAT_84aefcf4 + 0x38) <= (uint)param_1[1]) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff822449d0,0x88,0,0xffffffff82244a28);
     }
-    iVar1 = *(int *)(DAT_84aefcf4 + 0x468);
+    iVar1 = *piVar3;
     R_CullDynModelInCell
               (((longlong)(int)param_1[1] * (longlong)iVar1 & 0x3fffffffU) * 4 +
-               (ulonglong)*(uint *)(DAT_84aefcf4 + 0x478),iVar1,DAT_83b79fd0,*param_1,
-               *(undefined1 *)(param_1 + 2),
-               ((int *)(DAT_84aefcf4 + 0x468))[*(ushort *)((int)param_1 + 10) + 6]);
+               (ulonglong)*(uint *)(iVar2 + 0x478),iVar1,DAT_83b79fd0,*param_1,
+               *(undefined1 *)(param_1 + 2),piVar3[*(ushort *)((int)param_1 + 10) + 6]);
   }
   return;
 }

@@ -2,11 +2,17 @@
 
 // 082BD96B0  XShowMarketplaceDownloadItemsUI  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/uiapithunk2.c:146)
 
-void XShowMarketplaceDownloadItemsUI(void)
+undefined8
+XShowMarketplaceDownloadItemsUI
+          (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+          undefined8 param_5,undefined8 param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  undefined8 uVar1;
+  
+  uVar1 = FUN_82c7e520();
+  uVar1 = XamShowMarketplaceDownloadItemsUI(uVar1,param_2,param_3,param_4,0,param_5,param_6,0);
+  return uVar1;
 }
 
 

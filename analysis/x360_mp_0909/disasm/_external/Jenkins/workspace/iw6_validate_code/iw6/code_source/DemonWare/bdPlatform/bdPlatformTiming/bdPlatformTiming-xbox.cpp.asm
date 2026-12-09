@@ -15,6 +15,29 @@
 ; 082C6F958  bdPlatformTiming::getElapsedTime  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdPlatform/bdPlatformTiming/bdPlatformTiming-xbox.cpp:21)
   082C6F958  7D8802A6             mfspr r12,LR
   082C6F95C  4800EBCD             bl 0x82c7e528
+  082C6F960  9421FF80             stwu r1,-0x80(r1)
+  082C6F964  3FE084DB             lis r31,-0x7b25
+  082C6F968  3D6084DB             lis r11,-0x7b25
+  082C6F96C  7C7D1B78             or r29,r3,r3
+  082C6F970  3BCB2280             addi r30,r11,0x2280
+  082C6F974  7C9C2378             or r28,r4,r4
+  082C6F978  897F2288             lbz r11,0x2288(r31)
+  082C6F97C  280B0000             cmplwi r11,0x0
+  082C6F980  40820014             bne 0x82c6f994
+  082C6F984  7FC3F378             or r3,r30,r30
+  082C6F988  4BF70811             bl 0x82be0198
+  082C6F98C  39600001             li r11,0x1
+  082C6F990  997F2288             stb r11,0x2288(r31)
+LAB_82c6f994:
+  082C6F994  7C7DE050             subf r3,r29,r28
+  082C6F998  4800EF89             bl 0x82c7e920
+  082C6F99C  C81E0000             lfd f0,0x0(r30)
+  082C6F9A0  FC00069C             fcfid f0,f0
+  082C6F9A4  FDA00818             frsp f13,f1
+  082C6F9A8  FC000018             frsp f0,f0
+  082C6F9AC  EC2D0024             fdivs f1,f13,f0
+  082C6F9B0  38210080             addi r1,r1,0x80
+  082C6F9B4  4800EBC4             b 0x82c7e578
 
 ; 082C6F9B8  bdPlatformTiming::sleep  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdPlatform/bdPlatformTiming/bdPlatformTiming-xbox.cpp:38)
   082C6F9B8  4BF6AE90             b 0x82bda848

@@ -3,6 +3,69 @@
 ; 082C8C2C0  _stbuf  (<external>/bt/278379/core/public/xbox/xdk/df-src/crt/_sftbuf.c:59)
   082C8C2C0  7D8802A6             mfspr r12,LR
   082C8C2C4  4BFF2269             bl 0x82c7e52c
+  082C8C2C8  9421FF90             stwu r1,-0x70(r1)
+  082C8C2CC  7C7F1B78             or r31,r3,r3
+  082C8C2D0  480002A9             bl 0x82c8c578
+  082C8C2D4  480095DD             bl 0x82c958b0
+  082C8C2D8  2C030000             cmpwi r3,0x0
+  082C8C2DC  418200C4             beq 0x82c8c3a0
+  082C8C2E0  4BFF3649             bl 0x82c7f928
+  082C8C2E4  39630020             addi r11,r3,0x20
+  082C8C2E8  7F1F5840             cmplw cr6,r31,r11
+  082C8C2EC  409A000C             bne cr6,0x82c8c2f8
+  082C8C2F0  39400000             li r10,0x0
+  082C8C2F4  48000018             b 0x82c8c30c
+LAB_82c8c2f8:
+  082C8C2F8  4BFF3631             bl 0x82c7f928
+  082C8C2FC  39630040             addi r11,r3,0x40
+  082C8C300  7F1F5840             cmplw cr6,r31,r11
+  082C8C304  409A009C             bne cr6,0x82c8c3a0
+  082C8C308  39400001             li r10,0x1
+LAB_82c8c30c:
+  082C8C30C  3D2084DB             lis r9,-0x7b25
+  082C8C310  81693498             lwz r11,0x3498(r9)
+  082C8C314  396B0001             addi r11,r11,0x1
+  082C8C318  91693498             stw r11,0x3498(r9)
+  082C8C31C  817F000C             lwz r11,0xc(r31)
+  082C8C320  716B010C             andi. r11,r11,0x10c
+  082C8C324  2C0B0000             cmpwi r11,0x0
+  082C8C328  40820078             bne 0x82c8c3a0
+  082C8C32C  3D6084DB             lis r11,-0x7b25
+  082C8C330  555D103A             rlwinm r29,r10,0x2,0x0,0x1d
+  082C8C334  3BCB3524             addi r30,r11,0x3524
+  082C8C338  7D7DF02E             lwzx r11,r29,r30
+  082C8C33C  2B0B0000             cmplwi cr6,r11,0x0
+  082C8C340  409A0034             bne cr6,0x82c8c374
+  082C8C344  38601000             li r3,0x1000
+  082C8C348  4BCE3881             bl 0x8296fbc8
+  082C8C34C  7C7DF12E             stwx r3,r29,r30
+  082C8C350  28030000             cmplwi r3,0x0
+  082C8C354  40820020             bne 0x82c8c374
+  082C8C358  39400002             li r10,0x2
+  082C8C35C  397F0014             addi r11,r31,0x14
+  082C8C360  915F0018             stw r10,0x18(r31)
+  082C8C364  917F0008             stw r11,0x8(r31)
+  082C8C368  917F0000             stw r11,0x0(r31)
+  082C8C36C  915F0004             stw r10,0x4(r31)
+  082C8C370  4800001C             b 0x82c8c38c
+LAB_82c8c374:
+  082C8C374  7D5DF02E             lwzx r10,r29,r30
+  082C8C378  39601000             li r11,0x1000
+  082C8C37C  917F0018             stw r11,0x18(r31)
+  082C8C380  917F0004             stw r11,0x4(r31)
+  082C8C384  915F0008             stw r10,0x8(r31)
+  082C8C388  915F0000             stw r10,0x0(r31)
+LAB_82c8c38c:
+  082C8C38C  817F000C             lwz r11,0xc(r31)
+  082C8C390  38600001             li r3,0x1
+  082C8C394  616B1102             ori r11,r11,0x1102
+  082C8C398  917F000C             stw r11,0xc(r31)
+  082C8C39C  48000008             b 0x82c8c3a4
+LAB_82c8c3a0:
+  082C8C3A0  38600000             li r3,0x0
+LAB_82c8c3a4:
+  082C8C3A4  38210070             addi r1,r1,0x70
+  082C8C3A8  4BFF21D4             b 0x82c7e57c
 
 ; 082C8C3B0  _ftbuf  (<external>/bt/278379/core/public/xbox/xdk/df-src/crt/_sftbuf.c:138)
   082C8C3B0  7D8802A6             mfspr r12,LR

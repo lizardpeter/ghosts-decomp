@@ -5,7 +5,102 @@
 int _XcptFilter(ulong _ExceptionNum,_EXCEPTION_POINTERS *_ExceptionPtr)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528(_ExceptionNum,_ExceptionPtr);
+  int *piVar1;
+  code *pcVar2;
+  void *pvVar3;
+  int iVar4;
+  int iVar5;
+  _ptiddata p_Var6;
+  int *piVar7;
+  longlong lVar8;
+  
+  iVar5 = FUN_82c7e528(_ExceptionNum);
+  p_Var6 = _getptd_noexit();
+  if (p_Var6 == (_ptiddata)0x0) {
+    return 0;
+  }
+  piVar1 = p_Var6->_pxcptacttab;
+  piVar7 = piVar1;
+  do {
+    if (*piVar7 == iVar5) break;
+    piVar7 = piVar7 + 3;
+  } while (piVar7 < piVar1 + 0x24);
+  if ((piVar1 + 0x24 <= piVar7) || (*piVar7 != iVar5)) {
+    piVar7 = (int *)0x0;
+  }
+  if (piVar7 == (int *)0x0) {
+    return 0;
+  }
+  pcVar2 = (code *)piVar7[2];
+  if (pcVar2 == (code *)0x0) {
+    return 0;
+  }
+  if (pcVar2 == (code *)0x5) {
+    piVar7[2] = 0;
+    return 1;
+  }
+  if (pcVar2 == (code *)0x1) {
+    return -1;
+  }
+  pvVar3 = p_Var6->_tpxcptinfoptrs;
+  p_Var6->_tpxcptinfoptrs = _ExceptionPtr;
+  if (piVar7[1] != 8) {
+    piVar7[2] = 0;
+    (*pcVar2)();
+    goto LAB_82c93c1c;
+  }
+  lVar8 = 9;
+  iVar5 = 0x24;
+  do {
+    *(undefined4 *)((int)p_Var6->_pxcptacttab + iVar5 + 8) = 0;
+    lVar8 = lVar8 + -1;
+    iVar5 = iVar5 + 0xc;
+  } while (lVar8 != 0);
+  iVar5 = *piVar7;
+  iVar4 = p_Var6->_tfpecode;
+  if (iVar5 == -0x3fffff72) {
+    iVar5 = 0x83;
+LAB_82c93bf4:
+    p_Var6->_tfpecode = iVar5;
+  }
+  else {
+    if (iVar5 == -0x3fffff70) {
+      iVar5 = 0x81;
+      goto LAB_82c93bf4;
+    }
+    if (iVar5 == -0x3fffff6f) {
+      iVar5 = 0x84;
+      goto LAB_82c93bf4;
+    }
+    if (iVar5 == -0x3fffff6d) {
+      iVar5 = 0x85;
+      goto LAB_82c93bf4;
+    }
+    if (iVar5 == -0x3fffff73) {
+      iVar5 = 0x82;
+      goto LAB_82c93bf4;
+    }
+    if (iVar5 == -0x3fffff71) {
+      iVar5 = 0x86;
+      goto LAB_82c93bf4;
+    }
+    if (iVar5 == -0x3fffff6e) {
+      iVar5 = 0x8a;
+      goto LAB_82c93bf4;
+    }
+    if (iVar5 == -0x3ffffd4b) {
+      iVar5 = 0x8d;
+      goto LAB_82c93bf4;
+    }
+    if (iVar5 == -0x3ffffd4c) {
+      iVar5 = 0x8e;
+      goto LAB_82c93bf4;
+    }
+  }
+  (*pcVar2)(8,p_Var6->_tfpecode);
+  p_Var6->_tfpecode = iVar4;
+LAB_82c93c1c:
+  p_Var6->_tpxcptinfoptrs = pvVar3;
+  return -1;
 }
 

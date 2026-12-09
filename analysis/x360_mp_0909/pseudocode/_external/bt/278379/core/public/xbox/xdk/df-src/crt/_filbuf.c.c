@@ -5,7 +5,69 @@
 int _filbuf(FILE *_File)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c(_File);
+  byte bVar1;
+  char *_DstBuf;
+  FILE *_File_00;
+  int *piVar2;
+  int iVar3;
+  uint uVar4;
+  undefined *puVar5;
+  
+  _File_00 = (FILE *)FUN_82c7e52c(_File);
+  if (_File_00 == (FILE *)0x0) {
+    piVar2 = _errno();
+    *piVar2 = 0x16;
+    _invalid_parameter_noinfo();
+  }
+  else {
+    uVar4 = _File_00->_flag;
+    if (((uVar4 & 0x83) != 0) && ((uVar4 & 0x40) == 0)) {
+      if ((uVar4 & 2) == 0) {
+        _File_00->_flag = uVar4 | 1;
+        if ((uVar4 & 0x10c) == 0) {
+          _getbuf(_File_00);
+        }
+        else {
+          _File_00->_ptr = _File_00->_base;
+        }
+        _DstBuf = _File_00->_base;
+        uVar4 = _File_00->_bufsiz;
+        iVar3 = _fileno(_File_00);
+        iVar3 = _read(iVar3,_DstBuf,uVar4);
+        _File_00->_cnt = iVar3;
+        if ((iVar3 != 0) && (iVar3 != -1)) {
+          if ((_File_00->_flag & 0x82U) == 0) {
+            iVar3 = _fileno(_File_00);
+            if ((iVar3 == -1) || (iVar3 = _fileno(_File_00), iVar3 == -2)) {
+              puVar5 = &DAT_82e18210;
+            }
+            else {
+              iVar3 = _fileno(_File_00);
+              uVar4 = _fileno(_File_00);
+              puVar5 = (undefined *)((uVar4 & 0x1f) * 0x48 + (&DAT_84dbbea0)[iVar3 >> 5]);
+            }
+            if ((puVar5[4] & 0x82) == 0x82) {
+              _File_00->_flag = _File_00->_flag | 0x2000;
+            }
+          }
+          if (((_File_00->_bufsiz == 0x200) && ((_File_00->_flag & 8U) != 0)) &&
+             ((_File_00->_flag & 0x400U) == 0)) {
+            _File_00->_bufsiz = 0x1000;
+          }
+          _File_00->_cnt = _File_00->_cnt + -1;
+          bVar1 = *_File_00->_ptr;
+          _File_00->_ptr = _File_00->_ptr + 1;
+          return (uint)bVar1;
+        }
+        _File_00->_cnt = 0;
+        uVar4 = (-(uint)(iVar3 != 0) & 0x10) + 0x10 | _File_00->_flag;
+      }
+      else {
+        uVar4 = uVar4 | 0x20;
+      }
+      _File_00->_flag = uVar4;
+    }
+  }
+  return -1;
 }
 

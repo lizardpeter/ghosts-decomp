@@ -242,6 +242,84 @@ LAB_82517af8:
 ; 0825177B0  Actor_CustomAnim_Think  (game/actor_animscripted.cpp:136)
   0825177B0  7D8802A6             mfspr r12,LR
   0825177B4  48575825             bl 0x82a8cfd8
+  0825177B8  9421FF80             stwu r1,-0x80(r1)
+  0825177BC  812312E0             lwz r9,0x12e0(r3)
+  0825177C0  3D608206             lis r11,-0x7dfa
+  0825177C4  3D408200             lis r10,-0x7e00
+  0825177C8  7C7F1B78             or r31,r3,r3
+  0825177CC  3BC312E0             addi r30,r3,0x12e0
+  0825177D0  3BAB7020             addi r29,r11,0x7020
+  0825177D4  3B8A0BDC             addi r28,r10,0xbdc
+  0825177D8  2F090000             cmpwi cr6,r9,0x0
+  0825177DC  409A0020             bne cr6,0x825177fc
+  0825177E0  3D608206             lis r11,-0x7dfa
+  0825177E4  7F86E378             or r6,r28,r28
+  0825177E8  38EB7084             addi r7,r11,0x7084
+  0825177EC  7FA3EB78             or r3,r29,r29
+  0825177F0  38A00000             li r5,0x0
+  0825177F4  3880008F             li r4,0x8f
+  0825177F8  48239911             bl 0x82751108
+LAB_825177fc:
+  0825177FC  3D608206             lis r11,-0x7dfa
+  082517800  895F11CB             lbz r10,0x11cb(r31)
+  082517804  392B7078             addi r9,r11,0x7078
+  082517808  2B0A0000             cmplwi cr6,r10,0x0
+  08251780C  913F1614             stw r9,0x1614(r31)
+  082517810  409A0018             bne cr6,0x82517828
+  082517814  7FE3FB78             or r3,r31,r31
+  082517818  4BFEDD61             bl 0x82505578
+  08251781C  38800000             li r4,0x0
+  082517820  807F0004             lwz r3,0x4(r31)
+  082517824  480EAF15             bl 0x82602738
+LAB_82517828:
+  082517828  7FE3FB78             or r3,r31,r31
+  08251782C  4BFEC265             bl 0x82503a90
+  082517830  38C00001             li r6,0x1
+  082517834  38A00004             li r5,0x4
+  082517838  7FC4F378             or r4,r30,r30
+  08251783C  7FE3FB78             or r3,r31,r31
+  082517840  4BFFF939             bl 0x82517178
+  082517844  7FE3FB78             or r3,r31,r31
+  082517848  4BFFEEC9             bl 0x82516710
+  08251784C  2F030000             cmpwi cr6,r3,0x0
+  082517850  409A0018             bne cr6,0x82517868
+  082517854  7FE3FB78             or r3,r31,r31
+  082517858  4803D9E9             bl 0x82555240
+  08251785C  38600001             li r3,0x1
+  082517860  38210080             addi r1,r1,0x80
+  082517864  485757C4             b 0x82a8d028
+LAB_82517868:
+  082517868  817F0000             lwz r11,0x0(r31)
+  08251786C  2F0B0000             cmpwi cr6,r11,0x0
+  082517870  409A0020             bne cr6,0x82517890
+  082517874  3D608200             lis r11,-0x7e00
+  082517878  7F86E378             or r6,r28,r28
+  08251787C  38EB2F04             addi r7,r11,0x2f04
+  082517880  7FA3EB78             or r3,r29,r29
+  082517884  38A00000             li r5,0x0
+  082517888  388000A3             li r4,0xa3
+  08251788C  4823987D             bl 0x82751108
+LAB_82517890:
+  082517890  7FE3FB78             or r3,r31,r31
+  082517894  4BFEB31D             bl 0x82502bb0
+  082517898  817F12F8             lwz r11,0x12f8(r31)
+  08251789C  2F0B0000             cmpwi cr6,r11,0x0
+  0825178A0  409A0020             bne cr6,0x825178c0
+  0825178A4  3D608206             lis r11,-0x7dfa
+  0825178A8  7F86E378             or r6,r28,r28
+  0825178AC  38EB5FF0             addi r7,r11,0x5ff0
+  0825178B0  7FA3EB78             or r3,r29,r29
+  0825178B4  38A00000             li r5,0x0
+  0825178B8  388000A8             li r4,0xa8
+  0825178BC  4823984D             bl 0x82751108
+LAB_825178c0:
+  0825178C0  7FE3FB78             or r3,r31,r31
+  0825178C4  4BFF97DD             bl 0x825110a0
+  0825178C8  7FE3FB78             or r3,r31,r31
+  0825178CC  4BFFFE2D             bl 0x825176f8
+  0825178D0  38600000             li r3,0x0
+  0825178D4  38210080             addi r1,r1,0x80
+  0825178D8  48575750             b 0x82a8d028
 
 ; 082ABB430  `dynamic_initializer_for_'COSINE_MELEE_ORIENT_ANGLE''  (bgame/bg_public.h:195)
   082ABB430  7D8802A6             mfspr r12,LR

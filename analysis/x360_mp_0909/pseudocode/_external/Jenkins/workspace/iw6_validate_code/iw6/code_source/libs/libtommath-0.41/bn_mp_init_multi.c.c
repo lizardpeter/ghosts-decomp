@@ -2,10 +2,50 @@
 
 // 082C7BE50  mp_init_multi  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtommath-0.41/bn_mp_init_multi.c:20)
 
-void mp_init_multi(void)
+undefined8
+mp_init_multi(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+             undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined8 *puVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  undefined8 in_stack_00000018;
+  undefined8 in_stack_00000020;
+  undefined8 in_stack_00000028;
+  undefined8 in_stack_00000030;
+  undefined8 in_stack_00000038;
+  undefined8 in_stack_00000040;
+  undefined8 in_stack_00000048;
+  
+  iVar2 = FUN_82c7e52c();
+  iVar4 = 0;
+  puVar1 = &stack0x00000018;
+  in_stack_00000018 = param_2;
+  in_stack_00000020 = param_3;
+  in_stack_00000028 = param_4;
+  in_stack_00000030 = param_5;
+  in_stack_00000038 = param_6;
+  in_stack_00000040 = param_7;
+  in_stack_00000048 = param_8;
+  iVar3 = iVar2;
+  while( true ) {
+    if (iVar3 == 0) {
+      return 0;
+    }
+    iVar3 = mp_init();
+    if (iVar3 != 0) break;
+    iVar4 = iVar4 + 1;
+    iVar3 = *(int *)((int)puVar1 + 4);
+    puVar1 = puVar1 + 1;
+  }
+  puVar1 = &stack0x00000018;
+  for (; iVar4 != 0; iVar4 = iVar4 + -1) {
+    mp_clear(iVar2);
+    iVar2 = *(int *)((int)puVar1 + 4);
+    puVar1 = puVar1 + 1;
+  }
+  return 0xfffffffffffffffe;
 }
 

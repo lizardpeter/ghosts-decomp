@@ -19,83 +19,418 @@ void Com_CSpline_DebugRender(void)
 
 {
   float fVar1;
-  undefined8 uVar2;
-  uint uVar3;
-  undefined2 uVar4;
-  short sVar5;
-  uint uVar6;
-  uint uVar7;
-  undefined8 uVar8;
-  double dVar9;
-  double dVar10;
-  double dVar11;
-  double dVar12;
-  double dVar13;
-  undefined1 auStack_2f0 [12];
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  float fVar5;
+  ulonglong uVar6;
+  undefined8 uVar7;
+  ulonglong uVar8;
+  undefined2 uVar10;
+  char *pcVar9;
+  int iVar11;
+  ulonglong uVar12;
+  ulonglong uVar13;
+  ulonglong uVar14;
+  undefined8 uVar15;
+  double dVar16;
+  double dVar17;
+  double dVar18;
+  double dVar19;
+  double dVar20;
+  double dVar21;
+  double dVar22;
+  double dVar23;
+  double dVar24;
+  double dVar25;
+  double dVar26;
+  float local_2f0;
+  float local_2ec;
+  float local_2e8;
   float local_2e4;
   float local_2e0;
   float local_2dc;
   float local_2d8;
   float local_2d4;
   float local_2d0;
-  undefined4 local_1c8;
-  undefined4 local_1b8;
+  float local_2c8;
+  float local_2c4;
+  float local_2c0;
+  float local_2bc;
+  float local_2b8;
+  float local_2b0;
+  float local_2ac;
+  float local_2a8;
+  float local_2a0;
+  float local_29c;
+  float local_298;
+  float local_290;
+  float local_28c;
+  float local_288;
+  float local_280;
+  float local_27c;
+  float local_278;
+  float local_270;
+  float local_26c;
+  float local_268;
+  float local_260;
+  float local_25c;
+  float local_258;
+  float local_250;
+  float local_24c;
+  float local_248;
+  float local_240;
+  float local_23c;
+  float local_238;
+  float local_230;
+  float local_22c;
+  float local_228;
+  float local_220;
+  float local_21c;
+  float local_218;
+  float local_210;
+  float local_20c;
+  float local_208;
+  float local_200;
+  float local_1fc;
+  float local_1f8;
+  float local_1f0;
+  float local_1ec;
+  float local_1e8;
+  float local_1e0;
+  float local_1dc;
+  float local_1d8;
+  float local_1d0;
+  float local_1cc;
+  float local_1c8;
+  float local_1c0;
+  int iStack_1bc;
+  float local_1b8;
+  float local_1b4;
+  longlong local_1b0;
+  char acStack_1a0 [416];
   
   FUN_82c7e4f8();
   __savefpr();
   if (*(char *)(DAT_8449318c + 0x10) != '\0') {
-    uVar2 = ScrPlace_GetActivePlacement();
-    uVar3 = Com_GetCSplineCount();
-    dVar12 = 0.0;
-    dVar13 = 1.0;
+    uVar7 = ScrPlace_GetActivePlacement();
+    uVar8 = Com_GetCSplineCount();
+    dVar25 = 0.0;
+    dVar26 = 1.0;
     if (*(char *)(DAT_84493188 + 0x10) != '\0') {
-      dVar10 = 48.0;
-      CG_DrawStringExt(0,0x4048000000000000,0x4028000000000000,uVar2);
-      uVar7 = uVar3 & 0xffff;
-      va(0xffffffff821f6a90,uVar7);
-      CG_DrawStringExt(dVar12,0x404e000000000000,0x4028000000000000,uVar2);
-      uVar6 = 1;
-      dVar11 = 2.0;
-      if (uVar7 != 0) {
+      dVar23 = 48.0;
+      CG_DrawStringExt(0,0x4048000000000000,0x4028000000000000,uVar7);
+      uVar14 = uVar8 & 0xffff;
+      va(0xffffffff821f6a90,uVar14);
+      CG_DrawStringExt(dVar25,0x404e000000000000,0x4028000000000000,uVar7);
+      uVar13 = 1;
+      dVar24 = 2.0;
+      if (uVar14 != 0) {
         do {
-          if ((*(uint *)(DAT_84493180 + 0x10) == 0) || (*(uint *)(DAT_84493180 + 0x10) == uVar6)) {
-            dVar9 = (double)(float)(dVar11 * 12.0 + dVar10);
-            uVar8 = Com_GetCSplineLength(uVar6);
-            uVar4 = Com_GetCSplinePointCount(uVar6);
-            va(uVar8,0xffffffff821f6a6c,uVar6,uVar4,uVar8);
-            CG_DrawStringExt(dVar12,dVar9,0x4028000000000000,uVar2);
-            dVar11 = (double)(float)(dVar11 + dVar13);
+          if ((*(int *)(DAT_84493180 + 0x10) == 0) || (*(int *)(DAT_84493180 + 0x10) == (int)uVar13)
+             ) {
+            dVar21 = (double)(float)(dVar24 * 12.0 + dVar23);
+            uVar15 = Com_GetCSplineLength(uVar13);
+            uVar10 = Com_GetCSplinePointCount(uVar13);
+            va(uVar15,0xffffffff821f6a6c,uVar13,uVar10,uVar15);
+            CG_DrawStringExt(dVar25,dVar21,0x4028000000000000,uVar7);
+            dVar24 = (double)(float)(dVar24 + dVar26);
           }
-          uVar6 = uVar6 + 1 & 0xffff;
-        } while (uVar6 <= uVar7);
+          uVar13 = uVar13 + 1 & 0xffff;
+        } while (uVar13 <= uVar14);
       }
     }
-    uVar7 = 1;
-    if ((uVar3 & 0xffff) != 0) {
-      local_1c8 = 0xc71c4000;
-      local_1b8 = 0x40800000;
+    uVar14 = 1;
+    if ((uVar8 & 0xffff) != 0) {
+      dVar23 = -0.5;
+      dVar24 = 0.5;
+      local_1c8 = -40000.0;
+      local_1b8 = 4.0;
       do {
-        if (((*(uint *)(DAT_84493180 + 0x10) == 0) || (*(uint *)(DAT_84493180 + 0x10) == uVar7)) &&
-           (sVar5 = Com_GetCSplinePointCount(uVar7), sVar5 != 0)) {
-          local_2d8 = (float)dVar12;
-          local_2d4 = (float)dVar12;
-          local_2d0 = (float)dVar13;
-          Com_GetCSplinePointTangent(uVar7,0,&local_2e4);
-          dVar10 = (double)SQRT(local_2dc * local_2dc +
-                                local_2e4 * local_2e4 + local_2e0 * local_2e0);
-          dVar12 = dVar13;
-          if (-dVar10 < 0.0) {
-            dVar12 = dVar10;
+        if ((*(int *)(DAT_84493180 + 0x10) == 0) || (*(int *)(DAT_84493180 + 0x10) == (int)uVar14))
+        {
+          uVar13 = Com_GetCSplinePointCount(uVar14);
+          uVar13 = uVar13 & 0xffff;
+          uVar12 = 0;
+          if (uVar13 != 0) {
+            do {
+              local_2d8 = (float)dVar25;
+              local_2d4 = (float)dVar25;
+              local_2d0 = (float)dVar26;
+              Com_GetCSplinePointTangent(uVar14,uVar12,&local_2e4);
+              dVar17 = (double)SQRT(local_2dc * local_2dc +
+                                    local_2e4 * local_2e4 + local_2e0 * local_2e0);
+              dVar21 = dVar26;
+              if (-dVar17 < 0.0) {
+                dVar21 = dVar17;
+              }
+              fVar1 = (float)(dVar26 / dVar21);
+              local_2e4 = local_2e4 * fVar1;
+              local_2e0 = local_2e0 * fVar1;
+              local_2dc = local_2dc * fVar1;
+              Vec3Cross(&local_2d8,&local_2e4,&local_2f0);
+              dVar17 = (double)SQRT(local_2ec * local_2ec +
+                                    local_2e8 * local_2e8 + local_2f0 * local_2f0);
+              dVar21 = dVar26;
+              if (-dVar17 < 0.0) {
+                dVar21 = dVar17;
+              }
+              fVar1 = (float)(dVar26 / dVar21);
+              local_2f0 = local_2f0 * fVar1;
+              local_2ec = local_2ec * fVar1;
+              local_2e8 = local_2e8 * fVar1;
+              Vec3Cross(&local_2e4,&local_2f0,&local_2d8);
+              dVar17 = (double)SQRT(local_2d0 * local_2d0 +
+                                    local_2d4 * local_2d4 + local_2d8 * local_2d8);
+              dVar21 = dVar26;
+              if (-dVar17 < 0.0) {
+                dVar21 = dVar17;
+              }
+              fVar1 = (float)(dVar26 / dVar21);
+              local_2d8 = local_2d8 * fVar1;
+              local_2d4 = local_2d4 * fVar1;
+              local_2d0 = fVar1 * local_2d0;
+              pcVar9 = (char *)Com_GetCSplinePointLabel(uVar14,uVar12);
+              if (*pcVar9 == '\0') {
+                uVar7 = Com_GetCSplinePointId(uVar14,uVar12);
+                sprintf(acStack_1a0,"%d:%d:%d",uVar14,uVar12,uVar7);
+              }
+              else {
+                uVar7 = Com_GetCSplinePointId(uVar14,uVar12);
+                sprintf(acStack_1a0,"%d:%d:%d:%s",uVar14,uVar12,uVar7,pcVar9);
+              }
+              Com_GetCSplinePointPosition(uVar14,uVar12,&local_270);
+              CG_DebugAxis((double)local_1b8,&local_2f0,&local_270);
+              CL_AddDebugString(dVar24,&local_270,0xffffffff82207de0);
+              if (*(char *)(DAT_84493184 + 0x10) != '\0') {
+                Com_GetCSplinePointCorridorDims(uVar14,uVar12,&local_1d0);
+                fVar1 = (float)((double)local_1d0 * dVar23);
+                fVar3 = (float)((double)local_1d0 * dVar24);
+                fVar4 = (float)((double)local_1cc * dVar23);
+                fVar5 = (float)((double)local_1cc * dVar24);
+                local_260 = local_2d8 * fVar4 + fVar1 * local_2f0 + local_270;
+                local_258 = fVar4 * local_2d0 + local_2e8 * fVar1 + local_268;
+                local_200 = local_2d8 * fVar4 + fVar3 * local_2f0 + local_270;
+                local_1f8 = fVar4 * local_2d0 + local_2e8 * fVar3 + local_268;
+                local_240 = local_2d8 * fVar5 + fVar1 * local_2f0 + local_270;
+                local_238 = fVar5 * local_2d0 + local_2e8 * fVar1 + local_268;
+                local_25c = local_2d4 * fVar4 + local_2ec * fVar1 + local_26c;
+                local_1fc = local_2d4 * fVar4 + local_2ec * fVar3 + local_26c;
+                local_250 = local_2d8 * fVar5 + fVar3 * local_2f0 + local_270;
+                local_23c = local_2d4 * fVar5 + local_2ec * fVar1 + local_26c;
+                local_24c = local_2d4 * fVar5 + local_2ec * fVar3 + local_26c;
+                local_248 = fVar5 * local_2d0 + local_2e8 * fVar3 + local_268;
+                CG_DebugLine(&local_260,&local_200,0xffffffff82207de0,1,0);
+                CG_DebugLine(&local_200,&local_250,0xffffffff82207de0,1,0);
+                CG_DebugLine(&local_250,&local_240,0xffffffff82207de0,1,0);
+                CG_DebugLine(&local_240,&local_260,0xffffffff82207de0,1,0);
+              }
+              if ((int)uVar12 < (int)uVar13 + -1) {
+                dVar21 = (double)Com_GetCSplineLength(uVar14);
+                iVar11 = 2 - (int)((double)local_1c8 / dVar21);
+                if (9 < iVar11) {
+                  iVar11 = 10;
+                }
+                local_1b0 = (longlong)iVar11;
+                local_230 = local_270;
+                local_22c = local_26c;
+                local_228 = local_268;
+                local_218 = local_248;
+                dVar20 = (double)local_1d0;
+                dVar17 = (double)local_1cc;
+                local_210 = local_260;
+                local_20c = local_25c;
+                local_208 = local_258;
+                local_1f0 = local_200;
+                local_1ec = local_1fc;
+                local_1e8 = local_1f8;
+                local_1e0 = local_240;
+                local_1dc = local_23c;
+                local_1d8 = local_238;
+                local_220 = local_250;
+                local_21c = local_24c;
+                dVar19 = (double)(float)(dVar26 / (double)local_1b0);
+                _local_1c0 = CONCAT44((float)(dVar26 / (double)local_1b0),
+                                      (int)((double)local_1c8 / dVar21));
+                dVar21 = dVar17;
+                dVar18 = dVar20;
+                dVar22 = dVar19;
+                if (dVar19 <= dVar26) {
+                  do {
+                    Com_CalcCSplinePosition(dVar22,uVar14,uVar12);
+                    CG_DebugLine(&local_230,&local_2a0,0xffffffff82207e20,1,0);
+                    local_230 = local_2a0;
+                    local_22c = local_29c;
+                    local_228 = local_298;
+                    dVar17 = dVar21;
+                    dVar20 = dVar18;
+                    if (*(char *)(DAT_84493184 + 0x10) != '\0') {
+                      Com_CalcCSplineCorridor(dVar22,uVar14,uVar12);
+                      local_2d8 = (float)dVar25;
+                      local_2d4 = (float)dVar25;
+                      local_2d0 = (float)dVar26;
+                      Com_CalcCSplineTangent(dVar22,uVar14,uVar12);
+                      dVar20 = (double)SQRT(local_2dc * local_2dc +
+                                            local_2e4 * local_2e4 + local_2e0 * local_2e0);
+                      dVar17 = dVar26;
+                      if (-dVar20 < 0.0) {
+                        dVar17 = dVar20;
+                      }
+                      fVar1 = (float)(dVar26 / dVar17);
+                      local_2e4 = local_2e4 * fVar1;
+                      local_2e0 = local_2e0 * fVar1;
+                      local_2dc = local_2dc * fVar1;
+                      Vec3Cross(&local_2d8,&local_2e4,&local_2f0);
+                      dVar20 = (double)SQRT(local_2ec * local_2ec +
+                                            local_2e8 * local_2e8 + local_2f0 * local_2f0);
+                      dVar17 = dVar26;
+                      if (-dVar20 < 0.0) {
+                        dVar17 = dVar20;
+                      }
+                      fVar1 = (float)(dVar26 / dVar17);
+                      local_2f0 = fVar1 * local_2f0;
+                      local_2ec = local_2ec * fVar1;
+                      local_2e8 = local_2e8 * fVar1;
+                      Vec3Cross(&local_2e4,&local_2f0,&local_2d8);
+                      dVar20 = (double)local_2c8;
+                      fVar1 = (float)(dVar20 * dVar23);
+                      fVar3 = (float)(dVar20 * dVar24);
+                      dVar17 = (double)local_2c4;
+                      fVar4 = (float)(dVar17 * dVar23);
+                      fVar5 = (float)(dVar17 * dVar24);
+                      dVar16 = (double)SQRT(local_2d0 * local_2d0 +
+                                            local_2d4 * local_2d4 + local_2d8 * local_2d8);
+                      local_1b4 = fVar3 * local_2f0 + local_2a0;
+                      dVar19 = dVar26;
+                      if (-dVar16 < 0.0) {
+                        dVar19 = dVar16;
+                      }
+                      fVar2 = (float)(dVar26 / dVar19);
+                      local_2d8 = local_2d8 * fVar2;
+                      local_2d0 = fVar2 * local_2d0;
+                      local_2d4 = local_2d4 * fVar2;
+                      local_2b0 = local_2d8 * fVar4 + fVar1 * local_2f0 + local_2a0;
+                      local_278 = fVar4 * local_2d0 + local_2e8 * fVar3 + local_298;
+                      local_290 = local_2d8 * fVar5 + fVar1 * local_2f0 + local_2a0;
+                      local_2a8 = fVar4 * local_2d0 + local_2e8 * fVar1 + local_298;
+                      local_2ac = local_2d4 * fVar4 + local_2ec * fVar1 + local_29c;
+                      local_280 = local_2d8 * fVar4 + fVar3 * local_2f0 + local_2a0;
+                      local_288 = fVar5 * local_2d0 + local_2e8 * fVar1 + local_298;
+                      local_2c0 = local_2d8 * fVar5 + local_1b4;
+                      local_27c = local_2d4 * fVar4 + local_2ec * fVar3 + local_29c;
+                      local_28c = local_2d4 * fVar5 + local_2ec * fVar1 + local_29c;
+                      local_2bc = local_2d4 * fVar5 + local_2ec * fVar3 + local_29c;
+                      local_2b8 = fVar5 * local_2d0 + local_2e8 * fVar3 + local_298;
+                      if ((dVar25 < dVar20) || (dVar25 < dVar17)) {
+                        CG_DebugLine(&local_2b0,&local_280,0xffffffff82207e20,1,0);
+                        CG_DebugLine(&local_280,&local_2c0,0xffffffff82207e20,1,0);
+                        CG_DebugLine(&local_2c0,&local_290,0xffffffff82207e20,1,0);
+                        CG_DebugLine(&local_290,&local_2b0,0xffffffff82207e20,1,0);
+                        dVar17 = (double)local_2c4;
+                        dVar20 = (double)local_2c8;
+                      }
+                      if ((((dVar25 < dVar18) || (dVar25 < dVar21)) || (dVar25 < dVar20)) ||
+                         (dVar25 < dVar17)) {
+                        CG_DebugLine(&local_210,&local_2b0,0xffffffff82207e30,1,0);
+                        CG_DebugLine(&local_1f0,&local_280,0xffffffff82207e30,1,0);
+                        CG_DebugLine(&local_1e0,&local_290,0xffffffff82207e30,1,0);
+                        CG_DebugLine(&local_220,&local_2c0,0xffffffff82207e30,1,0);
+                        dVar17 = (double)local_2c4;
+                        dVar20 = (double)local_2c8;
+                      }
+                      dVar19 = (double)local_1c0;
+                      local_210 = local_2b0;
+                      local_20c = local_2ac;
+                      local_208 = local_2a8;
+                      local_1f0 = local_280;
+                      local_1ec = local_27c;
+                      local_1e8 = local_278;
+                      local_1e0 = local_290;
+                      local_1dc = local_28c;
+                      local_1d8 = local_288;
+                      local_220 = local_2c0;
+                      local_21c = local_2bc;
+                      local_218 = local_2b8;
+                    }
+                    dVar22 = (double)(float)(dVar22 + dVar19);
+                    dVar21 = dVar17;
+                    dVar18 = dVar20;
+                  } while (dVar22 <= dVar26);
+                }
+                uVar6 = uVar12 + 1 & 0xffff;
+                Com_GetCSplinePointPosition(uVar14,uVar6,&local_2a0);
+                CG_DebugLine(&local_230,&local_2a0,0xffffffff82207e20,1,0);
+                if (*(char *)(DAT_84493184 + 0x10) != '\0') {
+                  Com_GetCSplinePointCorridorDims(uVar14,uVar6,&local_2c8);
+                  local_2d8 = (float)dVar25;
+                  local_2d4 = (float)dVar25;
+                  local_2d0 = (float)dVar26;
+                  Com_GetCSplinePointTangent(uVar14,uVar6,&local_2e4);
+                  dVar18 = (double)SQRT(local_2dc * local_2dc +
+                                        local_2e4 * local_2e4 + local_2e0 * local_2e0);
+                  dVar21 = dVar26;
+                  if (-dVar18 < 0.0) {
+                    dVar21 = dVar18;
+                  }
+                  fVar1 = (float)(dVar26 / dVar21);
+                  local_2e4 = local_2e4 * fVar1;
+                  local_2e0 = local_2e0 * fVar1;
+                  local_2dc = local_2dc * fVar1;
+                  Vec3Cross(&local_2d8,&local_2e4,&local_2f0);
+                  dVar18 = (double)SQRT(local_2ec * local_2ec +
+                                        local_2e8 * local_2e8 + local_2f0 * local_2f0);
+                  dVar21 = dVar26;
+                  if (-dVar18 < 0.0) {
+                    dVar21 = dVar18;
+                  }
+                  fVar1 = (float)(dVar26 / dVar21);
+                  local_2f0 = fVar1 * local_2f0;
+                  local_2ec = local_2ec * fVar1;
+                  local_2e8 = local_2e8 * fVar1;
+                  Vec3Cross(&local_2e4,&local_2f0,&local_2d8);
+                  dVar19 = (double)local_2c8;
+                  fVar1 = (float)(dVar19 * dVar23);
+                  fVar3 = (float)(dVar19 * dVar24);
+                  dVar22 = (double)local_2c4;
+                  fVar4 = (float)(dVar22 * dVar23);
+                  fVar5 = (float)(dVar22 * dVar24);
+                  dVar18 = (double)SQRT(local_2d0 * local_2d0 +
+                                        local_2d4 * local_2d4 + local_2d8 * local_2d8);
+                  dVar21 = dVar26;
+                  if (-dVar18 < 0.0) {
+                    dVar21 = dVar18;
+                  }
+                  fVar2 = (float)(dVar26 / dVar21);
+                  local_2d8 = local_2d8 * fVar2;
+                  local_2d4 = local_2d4 * fVar2;
+                  local_2d0 = fVar2 * local_2d0;
+                  local_2b0 = local_2d8 * fVar4 + fVar1 * local_2f0 + local_2a0;
+                  local_2ac = local_2d4 * fVar4 + fVar1 * local_2ec + local_29c;
+                  local_2a8 = fVar4 * local_2d0 + local_2e8 * fVar1 + local_298;
+                  local_280 = local_2d8 * fVar4 + fVar3 * local_2f0 + local_2a0;
+                  local_27c = local_2d4 * fVar4 + fVar3 * local_2ec + local_29c;
+                  local_278 = fVar4 * local_2d0 + local_2e8 * fVar3 + local_298;
+                  local_290 = local_2d8 * fVar5 + fVar1 * local_2f0 + local_2a0;
+                  local_28c = local_2d4 * fVar5 + fVar1 * local_2ec + local_29c;
+                  local_288 = fVar5 * local_2d0 + local_2e8 * fVar1 + local_298;
+                  local_2c0 = local_2d8 * fVar5 + fVar3 * local_2f0 + local_2a0;
+                  local_2bc = local_2d4 * fVar5 + fVar3 * local_2ec + local_29c;
+                  local_2b8 = fVar5 * local_2d0 + local_2e8 * fVar3 + local_298;
+                  if (((dVar25 < dVar20) || (dVar25 < dVar17)) ||
+                     ((dVar25 < dVar19 || (dVar25 < dVar22)))) {
+                    CG_DebugLine(&local_210,&local_2b0,0xffffffff82207e30,1,0);
+                    CG_DebugLine(&local_1f0,&local_280,0xffffffff82207e30,1,0);
+                    CG_DebugLine(&local_1e0,&local_290,0xffffffff82207e30,1,0);
+                    CG_DebugLine(&local_220,&local_2c0,0xffffffff82207e30,1,0);
+                  }
+                }
+              }
+              uVar12 = uVar12 + 1 & 0xffff;
+            } while (uVar12 < uVar13);
           }
-          fVar1 = (float)(dVar13 / dVar12);
-          local_2e4 = local_2e4 * fVar1;
-          local_2e0 = local_2e0 * fVar1;
-          local_2dc = local_2dc * fVar1;
-                    /* WARNING: Subroutine does not return */
-          Vec3Cross(&local_2d8,&local_2e4,auStack_2f0);
         }
-        uVar7 = uVar7 + 1 & 0xffff;
-      } while (uVar7 <= (uVar3 & 0xffff));
+        uVar14 = uVar14 + 1 & 0xffff;
+      } while (uVar14 <= (uVar8 & 0xffff));
     }
   }
   __restfpr();

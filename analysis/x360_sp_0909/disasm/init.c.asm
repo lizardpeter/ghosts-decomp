@@ -30,3 +30,39 @@ LAB_82a0f900:
 ; 082A0F828  si_arrays_init  (<external>/xenon/xdknov12/core/private/flash/xam/codecs/siren/src/init.c:125)
   082A0F828  7D8802A6             mfspr r12,LR
   082A0F82C  4807D7B1             bl 0x82a8cfdc
+  082A0F830  DBC1FFD0             stfd f30,-0x30(r1)
+  082A0F834  DBE1FFD8             stfd f31,-0x28(r1)
+  082A0F838  9421FF70             stwu r1,-0x90(r1)
+  082A0F83C  3D608483             lis r11,-0x7b7d
+  082A0F840  3D408483             lis r10,-0x7b7d
+  082A0F844  3BAB2480             addi r29,r11,0x2480
+  082A0F848  39600001             li r11,0x1
+  082A0F84C  7FBFEB78             or r31,r29,r29
+  082A0F850  3BC00000             li r30,0x0
+  082A0F854  916A2980             stw r11,0x2980(r10)
+  082A0F858  3D608222             lis r11,-0x7dde
+  082A0F85C  3D408208             lis r10,-0x7df8
+  082A0F860  CBCB16F0             lfd f30,0x16f0(r11)
+  082A0F864  CBEA6838             lfd f31,0x6838(r10)
+LAB_82a0f868:
+  082A0F868  7FCB07B4             extsw r11,r30
+  082A0F86C  F9610050             std r11,0x50(r1)
+  082A0F870  C8010050             lfd f0,0x50(r1)
+  082A0F874  FC00069C             fcfid f0,f0
+  082A0F878  FC00F82A             fadd f0,f0,f31
+  082A0F87C  FC0007B2             fmul f0,f0,f30
+  082A0F880  FC200018             frsp f1,f0
+  082A0F884  4807D86D             bl 0x82a8d0f0
+  082A0F888  FC000818             frsp f0,f1
+  082A0F88C  D01F0000             stfs f0,0x0(r31)
+  082A0F890  3BFF0004             addi r31,r31,0x4
+  082A0F894  397D0500             addi r11,r29,0x500
+  082A0F898  3BDE0001             addi r30,r30,0x1
+  082A0F89C  7F1F5800             cmpw cr6,r31,r11
+  082A0F8A0  4198FFC8             blt cr6,0x82a0f868
+  082A0F8A4  48003885             bl 0x82a13128
+  082A0F8A8  48002E79             bl 0x82a12720
+  082A0F8AC  38210090             addi r1,r1,0x90
+  082A0F8B0  CBC1FFD0             lfd f30,-0x30(r1)
+  082A0F8B4  CBE1FFD8             lfd f31,-0x28(r1)
+  082A0F8B8  4807D774             b 0x82a8d02c

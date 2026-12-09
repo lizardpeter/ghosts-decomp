@@ -5,7 +5,44 @@
 errno_t memcpy_s(void *_Dst,rsize_t _DstSize,void *_Src,rsize_t _MaxCount)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c(_Dst,_DstSize,_Src,_MaxCount);
+  void *_Dst_00;
+  int *piVar1;
+  errno_t *peVar2;
+  ulonglong uVar3;
+  ulonglong uVar4;
+  ulonglong uVar5;
+  errno_t eVar6;
+  
+  uVar5 = (ulonglong)(int)_MaxCount;
+  uVar4 = (ulonglong)(int)_Src;
+  uVar3 = (ulonglong)(int)_DstSize;
+  _Dst_00 = (void *)FUN_82c7e52c(_Dst);
+  if ((uVar5 & 0xffffffff) != 0) {
+    if (_Dst_00 == (void *)0x0) {
+      piVar1 = _errno();
+      *piVar1 = 0x16;
+      _invalid_parameter_noinfo();
+      return 0x16;
+    }
+    if (((uVar4 & 0xffffffff) == 0) || ((uVar3 & 0xffffffff) < (uVar5 & 0xffffffff))) {
+      memset(_Dst_00,0,(size_t)uVar3);
+      if ((uVar4 & 0xffffffff) == 0) {
+        peVar2 = _errno();
+        eVar6 = 0x16;
+      }
+      else {
+        if ((uVar5 & 0xffffffff) <= (uVar3 & 0xffffffff)) {
+          return 0x16;
+        }
+        peVar2 = _errno();
+        eVar6 = 0x22;
+      }
+      *peVar2 = eVar6;
+      _invalid_parameter_noinfo();
+      return eVar6;
+    }
+    memcpy(_Dst_00,(void *)uVar4,(size_t)uVar5);
+  }
+  return 0;
 }
 

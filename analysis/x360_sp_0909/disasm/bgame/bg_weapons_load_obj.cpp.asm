@@ -52,6 +52,34 @@
   0828194CC  7D8803A6             mtspr LR,r12
   0828194D0  4E800020             blr
 
+; 0828194D8  BG_GetWeaponTypeName  (bgame/bg_weapons_load_obj.cpp:3076)
+  0828194D8  7D8802A6             mfspr r12,LR
+  0828194DC  9181FFF8             stw r12,-0x8(r1)
+  0828194E0  FBE1FFF0             std r31,-0x10(r1)
+  0828194E4  9421FFA0             stwu r1,-0x60(r1)
+  0828194E8  7C7F1B78             or r31,r3,r3
+  0828194EC  2B030005             cmplwi cr6,r3,0x5
+  0828194F0  41980028             blt cr6,0x82819518
+  0828194F4  3D60821C             lis r11,-0x7de4
+  0828194F8  3D40821C             lis r10,-0x7de4
+  0828194FC  38CB8F20             subi r6,r11,0x70e0
+  082819500  386A8EC0             subi r3,r10,0x7140
+  082819504  39000005             li r8,0x5
+  082819508  7FE7FB78             or r7,r31,r31
+  08281950C  38A00000             li r5,0x0
+  082819510  38800C05             li r4,0xc05
+  082819514  4BF37BF5             bl 0x82751108
+LAB_82819518:
+  082819518  3D6082C0             lis r11,-0x7d40
+  08281951C  57EA103A             rlwinm r10,r31,0x2,0x0,0x1d
+  082819520  392B1B74             addi r9,r11,0x1b74
+  082819524  7C6A482E             lwzx r3,r10,r9
+  082819528  38210060             addi r1,r1,0x60
+  08281952C  8181FFF8             lwz r12,-0x8(r1)
+  082819530  7D8803A6             mtspr LR,r12
+  082819534  EBE1FFF0             ld r31,-0x10(r1)
+  082819538  4E800020             blr
+
 ; 082819540  BG_GetWeaponClassName  (bgame/bg_weapons_load_obj.cpp:3084)
   082819540  7D8802A6             mfspr r12,LR
   082819544  9181FFF8             stw r12,-0x8(r1)
@@ -79,6 +107,34 @@ LAB_82819580:
   082819598  7D8803A6             mtspr LR,r12
   08281959C  EBE1FFF0             ld r31,-0x10(r1)
   0828195A0  4E800020             blr
+
+; 0828195A8  BG_GetWeaponInventoryTypeName  (bgame/bg_weapons_load_obj.cpp:3092)
+  0828195A8  7D8802A6             mfspr r12,LR
+  0828195AC  9181FFF8             stw r12,-0x8(r1)
+  0828195B0  FBE1FFF0             std r31,-0x10(r1)
+  0828195B4  9421FFA0             stwu r1,-0x60(r1)
+  0828195B8  7C7F1B78             or r31,r3,r3
+  0828195BC  2B030006             cmplwi cr6,r3,0x6
+  0828195C0  41980028             blt cr6,0x828195e8
+  0828195C4  3D60821C             lis r11,-0x7de4
+  0828195C8  3D40821C             lis r10,-0x7de4
+  0828195CC  38CB8FB0             subi r6,r11,0x7050
+  0828195D0  386A8EC0             subi r3,r10,0x7140
+  0828195D4  39000006             li r8,0x6
+  0828195D8  7FE7FB78             or r7,r31,r31
+  0828195DC  38A00000             li r5,0x0
+  0828195E0  38800C15             li r4,0xc15
+  0828195E4  4BF37B25             bl 0x82751108
+LAB_828195e8:
+  0828195E8  3D6082C0             lis r11,-0x7d40
+  0828195EC  57EA103A             rlwinm r10,r31,0x2,0x0,0x1d
+  0828195F0  392B1BB8             addi r9,r11,0x1bb8
+  0828195F4  7C6A482E             lwzx r3,r10,r9
+  0828195F8  38210060             addi r1,r1,0x60
+  0828195FC  8181FFF8             lwz r12,-0x8(r1)
+  082819600  7D8803A6             mtspr LR,r12
+  082819604  EBE1FFF0             ld r31,-0x10(r1)
+  082819608  4E800020             blr
 
 ; 082819610  BG_LoadPlayerAnimTypes  (bgame/bg_weapons_load_obj.cpp:3179)
   082819610  4E800020             blr

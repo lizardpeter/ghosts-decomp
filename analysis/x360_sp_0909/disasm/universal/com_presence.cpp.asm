@@ -3,6 +3,39 @@
 ; 08276BB18  Live_GetMapIndex  (universal/com_presence.cpp:211)
   08276BB18  7D8802A6             mfspr r12,LR
   08276BB1C  483214C1             bl 0x82a8cfdc
+  08276BB20  9421FF90             stwu r1,-0x70(r1)
+  08276BB24  3D608219             lis r11,-0x7de7
+  08276BB28  7C7D1B78             or r29,r3,r3
+  08276BB2C  3BCB15B0             addi r30,r11,0x15b0
+  08276BB30  3BE00000             li r31,0x0
+  08276BB34  816B15B0             lwz r11,0x15b0(r11)
+  08276BB38  896B0000             lbz r11,0x0(r11)
+  08276BB3C  2B0B0000             cmplwi cr6,r11,0x0
+  08276BB40  419A0040             beq cr6,0x8276bb80
+  08276BB44  7FCBF378             or r11,r30,r30
+LAB_8276bb48:
+  08276BB48  7FA3EB78             or r3,r29,r29
+  08276BB4C  808B0000             lwz r4,0x0(r11)
+  08276BB50  48035BF9             bl 0x827a1748
+  08276BB54  2F030000             cmpwi cr6,r3,0x0
+  08276BB58  419A0034             beq cr6,0x8276bb8c
+  08276BB5C  3BFF0001             addi r31,r31,0x1
+  08276BB60  57EB083C             rlwinm r11,r31,0x1,0x0,0x1e
+  08276BB64  7D7F5A14             add r11,r31,r11
+  08276BB68  556B103A             rlwinm r11,r11,0x2,0x0,0x1d
+  08276BB6C  7D6BF214             add r11,r11,r30
+  08276BB70  814B0000             lwz r10,0x0(r11)
+  08276BB74  892A0000             lbz r9,0x0(r10)
+  08276BB78  2B090000             cmplwi cr6,r9,0x0
+  08276BB7C  409AFFCC             bne cr6,0x8276bb48
+LAB_8276bb80:
+  08276BB80  3860FFFF             li r3,-0x1
+  08276BB84  38210070             addi r1,r1,0x70
+  08276BB88  483214A4             b 0x82a8d02c
+LAB_8276bb8c:
+  08276BB8C  7FE3FB78             or r3,r31,r31
+  08276BB90  38210070             addi r1,r1,0x70
+  08276BB94  48321498             b 0x82a8d02c
 
 ; 08276BB98  Live_GetMapSource  (universal/com_presence.cpp:240)
   08276BB98  7D8802A6             mfspr r12,LR

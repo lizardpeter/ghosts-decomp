@@ -2,8 +2,9 @@
 
 // 082A8B5F0  mp_exptmod_fast  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtommath-0.41/bn_mp_exptmod_fast.c:36)
 
-void mp_exptmod_fast(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
-                    int param_5)
+undefined8
+mp_exptmod_fast(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               int param_5)
 
 {
   uint uVar1;
@@ -73,8 +74,7 @@ void mp_exptmod_fast(undefined8 param_1,undefined8 param_2,undefined8 param_3,un
         }
         mp_clear(auStack_1090);
         __security_check_cookie(local_a0);
-        FUN_82a8cff4(uVar3);
-        return;
+        return uVar3;
       }
       iVar12 = iVar12 + 1;
       puVar13 = puVar13 + 0x10;
@@ -229,7 +229,6 @@ LAB_82a8bb40:
   }
 LAB_82a8bb74:
   __security_check_cookie(local_a0);
-  FUN_82a8cff4(uVar3);
-  return;
+  return uVar3;
 }
 

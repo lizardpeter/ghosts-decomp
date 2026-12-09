@@ -98,6 +98,21 @@ LAB_82b43448:
 ; 082B43538  Ebml_WriteUTF8  (WebM_atvi_opt/vpx/libmkv/EbmlWriter.c:71)
   082B43538  7D8802A6             mfspr r12,LR
   082B4353C  4813AFF1             bl 0x82c7e52c
+  082B43540  9421FF90             stwu r1,-0x70(r1)
+  082B43544  7C7F1B78             or r31,r3,r3
+  082B43548  7C832378             or r3,r4,r4
+  082B4354C  7C9E2378             or r30,r4,r4
+  082B43550  48144E51             bl 0x82c883a0
+  082B43554  787D0020             rldicl r29,r3,0x0,0x20
+  082B43558  7FE3FB78             or r3,r31,r31
+  082B4355C  7FA4EB78             or r4,r29,r29
+  082B43560  4BFFFEA9             bl 0x82b43408
+  082B43564  7FA5EB78             or r5,r29,r29
+  082B43568  7FC4F378             or r4,r30,r30
+  082B4356C  7FE3FB78             or r3,r31,r31
+  082B43570  4BFF4799             bl 0x82b37d08
+  082B43574  38210070             addi r1,r1,0x70
+  082B43578  4813B004             b 0x82c7e57c
 
 ; 082B43580  Ebml_WriteID  (WebM_atvi_opt/vpx/libmkv/EbmlWriter.c:83)
   082B43580  7D8802A6             mfspr r12,LR
@@ -217,6 +232,84 @@ LAB_82b436fc:
 ; 082B43768  Ebml_SerializeBinary  (WebM_atvi_opt/vpx/libmkv/EbmlWriter.c:133)
   082B43768  7D8802A6             mfspr r12,LR
   082B4376C  4813ADB9             bl 0x82c7e524
+  082B43770  9421FF70             stwu r1,-0x90(r1)
+  082B43774  7C7C1B78             or r28,r3,r3
+  082B43778  908100AC             stw r4,0xac(r1)
+  082B4377C  7CBF2B78             or r31,r5,r5
+  082B43780  90A100B4             stw r5,0xb4(r1)
+  082B43784  3BC00004             li r30,0x4
+  082B43788  39600018             li r11,0x18
+  082B4378C  394000FF             li r10,0xff
+LAB_82b43790:
+  082B43790  7D495830             slw r9,r10,r11
+  082B43794  7D28F838             and r8,r9,r31
+  082B43798  2B080000             cmplwi cr6,r8,0x0
+  082B4379C  409A0010             bne cr6,0x82b437ac
+  082B437A0  356BFFF8             subic. r11,r11,0x8
+  082B437A4  3BDEFFFF             subi r30,r30,0x1
+  082B437A8  4181FFE8             bgt 0x82b43790
+LAB_82b437ac:
+  082B437AC  3FA00100             lis r29,0x100
+  082B437B0  3F600001             lis r27,0x1
+  082B437B4  7F04E840             cmplw cr6,r4,r29
+  082B437B8  4198000C             blt cr6,0x82b437c4
+  082B437BC  38A00004             li r5,0x4
+  082B437C0  48000024             b 0x82b437e4
+LAB_82b437c4:
+  082B437C4  7F04D840             cmplw cr6,r4,r27
+  082B437C8  4198000C             blt cr6,0x82b437d4
+  082B437CC  38A00003             li r5,0x3
+  082B437D0  48000014             b 0x82b437e4
+LAB_82b437d4:
+  082B437D4  2B040100             cmplwi cr6,r4,0x100
+  082B437D8  38A00002             li r5,0x2
+  082B437DC  40980008             bge cr6,0x82b437e4
+  082B437E0  38A00001             li r5,0x1
+LAB_82b437e4:
+  082B437E4  894100AF             lbz r10,0xaf(r1)
+  082B437E8  38810050             addi r4,r1,0x50
+  082B437EC  896100AE             lbz r11,0xae(r1)
+  082B437F0  7F83E378             or r3,r28,r28
+  082B437F4  892100AD             lbz r9,0xad(r1)
+  082B437F8  514B442E             rlwimi r11,r10,0x8,0x10,0x17
+  082B437FC  890100AC             lbz r8,0xac(r1)
+  082B43800  5567043E             rlwinm r7,r11,0x0,0x10,0x1f
+  082B43804  50E9402E             rlwimi r9,r7,0x8,0x0,0x17
+  082B43808  5128402E             rlwimi r8,r9,0x8,0x0,0x17
+  082B4380C  91010050             stw r8,0x50(r1)
+  082B43810  4BFF4541             bl 0x82b37d50
+  082B43814  7FC407B4             extsw r4,r30
+  082B43818  7F83E378             or r3,r28,r28
+  082B4381C  4BFFFBED             bl 0x82b43408
+  082B43820  7F1FE840             cmplw cr6,r31,r29
+  082B43824  4198000C             blt cr6,0x82b43830
+  082B43828  38A00004             li r5,0x4
+  082B4382C  48000024             b 0x82b43850
+LAB_82b43830:
+  082B43830  7F1FD840             cmplw cr6,r31,r27
+  082B43834  4198000C             blt cr6,0x82b43840
+  082B43838  38A00003             li r5,0x3
+  082B4383C  48000014             b 0x82b43850
+LAB_82b43840:
+  082B43840  2B1F0100             cmplwi cr6,r31,0x100
+  082B43844  38A00002             li r5,0x2
+  082B43848  40980008             bge cr6,0x82b43850
+  082B4384C  38A00001             li r5,0x1
+LAB_82b43850:
+  082B43850  894100B7             lbz r10,0xb7(r1)
+  082B43854  38810050             addi r4,r1,0x50
+  082B43858  896100B6             lbz r11,0xb6(r1)
+  082B4385C  7F83E378             or r3,r28,r28
+  082B43860  892100B5             lbz r9,0xb5(r1)
+  082B43864  514B442E             rlwimi r11,r10,0x8,0x10,0x17
+  082B43868  890100B4             lbz r8,0xb4(r1)
+  082B4386C  5567043E             rlwinm r7,r11,0x0,0x10,0x1f
+  082B43870  50E9402E             rlwimi r9,r7,0x8,0x0,0x17
+  082B43874  5128402E             rlwimi r8,r9,0x8,0x0,0x17
+  082B43878  91010050             stw r8,0x50(r1)
+  082B4387C  4BFF44D5             bl 0x82b37d50
+  082B43880  38210090             addi r1,r1,0x90
+  082B43884  4813ACF0             b 0x82c7e574
 
 ; 082B43888  Ebml_SerializeFloat  (WebM_atvi_opt/vpx/libmkv/EbmlWriter.c:146)
   082B43888  7D8802A6             mfspr r12,LR
@@ -287,14 +380,66 @@ LAB_82b436fc:
 ; 082B43988  Ebml_SerializeString  (WebM_atvi_opt/vpx/libmkv/EbmlWriter.c:164)
   082B43988  7D8802A6             mfspr r12,LR
   082B4398C  4813ABA1             bl 0x82c7e52c
+  082B43990  9421FF90             stwu r1,-0x70(r1)
+  082B43994  7C7F1B78             or r31,r3,r3
+  082B43998  7CBE2B78             or r30,r5,r5
+  082B4399C  4BFFFBE5             bl 0x82b43580
+  082B439A0  7FCBF378             or r11,r30,r30
+LAB_82b439a4:
+  082B439A4  894B0000             lbz r10,0x0(r11)
+  082B439A8  396B0001             addi r11,r11,0x1
+  082B439AC  2B0A0000             cmplwi cr6,r10,0x0
+  082B439B0  409AFFF4             bne cr6,0x82b439a4
+  082B439B4  7D7E5850             subf r11,r30,r11
+  082B439B8  7FE3FB78             or r3,r31,r31
+  082B439BC  396BFFFF             subi r11,r11,0x1
+  082B439C0  557D003E             rlwinm r29,r11,0x0,0x0,0x1f
+  082B439C4  7FA4EB78             or r4,r29,r29
+  082B439C8  4BFFFA41             bl 0x82b43408
+  082B439CC  7FA5EB78             or r5,r29,r29
+  082B439D0  7FC4F378             or r4,r30,r30
+  082B439D4  7FE3FB78             or r3,r31,r31
+  082B439D8  4BFF4331             bl 0x82b37d08
+  082B439DC  38210070             addi r1,r1,0x70
+  082B439E0  4813AB9C             b 0x82c7e57c
 
 ; 082B439E8  Ebml_SerializeUTF8  (WebM_atvi_opt/vpx/libmkv/EbmlWriter.c:170)
   082B439E8  7D8802A6             mfspr r12,LR
   082B439EC  4813AB41             bl 0x82c7e52c
+  082B439F0  9421FF90             stwu r1,-0x70(r1)
+  082B439F4  7C7F1B78             or r31,r3,r3
+  082B439F8  7CBE2B78             or r30,r5,r5
+  082B439FC  4BFFFB85             bl 0x82b43580
+  082B43A00  7FC3F378             or r3,r30,r30
+  082B43A04  4814499D             bl 0x82c883a0
+  082B43A08  787D0020             rldicl r29,r3,0x0,0x20
+  082B43A0C  7FE3FB78             or r3,r31,r31
+  082B43A10  7FA4EB78             or r4,r29,r29
+  082B43A14  4BFFF9F5             bl 0x82b43408
+  082B43A18  7FA5EB78             or r5,r29,r29
+  082B43A1C  7FC4F378             or r4,r30,r30
+  082B43A20  7FE3FB78             or r3,r31,r31
+  082B43A24  4BFF42E5             bl 0x82b37d08
+  082B43A28  38210070             addi r1,r1,0x70
+  082B43A2C  4813AB50             b 0x82c7e57c
 
 ; 082B43A30  Ebml_SerializeData  (WebM_atvi_opt/vpx/libmkv/EbmlWriter.c:176)
   082B43A30  7D8802A6             mfspr r12,LR
   082B43A34  4813AAF9             bl 0x82c7e52c
+  082B43A38  9421FF90             stwu r1,-0x70(r1)
+  082B43A3C  7C7F1B78             or r31,r3,r3
+  082B43A40  7CBE2B78             or r30,r5,r5
+  082B43A44  7CDD3378             or r29,r6,r6
+  082B43A48  4BFFFB39             bl 0x82b43580
+  082B43A4C  7BA40020             rldicl r4,r29,0x0,0x20
+  082B43A50  7FE3FB78             or r3,r31,r31
+  082B43A54  4BFFF9B5             bl 0x82b43408
+  082B43A58  7FA5EB78             or r5,r29,r29
+  082B43A5C  7FC4F378             or r4,r30,r30
+  082B43A60  7FE3FB78             or r3,r31,r31
+  082B43A64  4BFF42A5             bl 0x82b37d08
+  082B43A68  38210070             addi r1,r1,0x70
+  082B43A6C  4813AB10             b 0x82c7e57c
 
 ; 082B43A70  Ebml_WriteVoid  (WebM_atvi_opt/vpx/libmkv/EbmlWriter.c:184)
   082B43A70  7D8802A6             mfspr r12,LR

@@ -16,30 +16,26 @@ ulonglong R_HashAssetName(void)
 {
   char *pcVar1;
   char cVar2;
-  char cVar3;
-  char *pcVar4;
-  ulonglong uVar5;
+  char *pcVar3;
+  ulonglong uVar4;
   
-  pcVar4 = (char *)FUN_82a8cfcc();
-  cVar2 = *pcVar4;
-  uVar5 = 0;
-  pcVar1 = pcVar4;
-  while( true ) {
-    if (cVar2 == '\0') {
-      return uVar5;
+  pcVar3 = (char *)FUN_82a8cfcc();
+  uVar4 = 0;
+  cVar2 = *pcVar3;
+  pcVar1 = pcVar3;
+  while (cVar2 != '\0') {
+    if (('@' < *pcVar1) && (*pcVar1 < '[')) {
+      MyAssertHandler(0xffffffff82201c00,0x3e,0,0xffffffff82006934,0xffffffff82201be0,pcVar3);
     }
-    if (('@' < *pcVar1) && (*pcVar1 < '[')) break;
     if (*pcVar1 == '\\') {
-                    /* WARNING: Subroutine does not return */
-      MyAssertHandler(0xffffffff82201c00,0x3f,0,0xffffffff82006934,0xffffffff82201c50,pcVar4);
+      MyAssertHandler(0xffffffff82201c00,0x3f,0,0xffffffff82006934,0xffffffff82201c50,pcVar3);
     }
-    cVar3 = *pcVar1;
-    pcVar1 = pcVar1 + 1;
     cVar2 = *pcVar1;
-    uVar5 = (uVar5 & 0x7ffffff) * 0x20 + uVar5 ^ (longlong)cVar3;
+    pcVar1 = pcVar1 + 1;
+    uVar4 = (uVar4 & 0x7ffffff) * 0x20 + uVar4 ^ (longlong)cVar2;
+    cVar2 = *pcVar1;
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff82201c00,0x3e,0,0xffffffff82006934,0xffffffff82201be0,pcVar4);
+  return uVar4;
 }
 
 
@@ -109,6 +105,23 @@ ulonglong R_HashAppendData(ulonglong param_1,int param_2,longlong param_3)
 }
 
 
+// 0829377A0  R_AllocGlobalVariable  (gfx_d3d/r_utils.cpp:125)
+
+undefined8 R_AllocGlobalVariable(undefined8 param_1,undefined8 param_2)
+
+{
+  undefined8 uVar1;
+  undefined8 uVar2;
+  
+  uVar1 = FUN_82a8cfdc();
+  PMem_PushCanDebugAlloc();
+  uVar2 = PMem_Alloc_NoDebug(uVar1,0x80,4);
+  PMem_PopCanDebugAlloc();
+  track_static_alloc_internal(uVar2,uVar1,param_2,0x12);
+  return uVar2;
+}
+
+
 // 082937A58  R_CullPointAndRadius  (gfx_d3d/r_utils.cpp:163)
 
 undefined8
@@ -150,11 +163,35 @@ void R_ConvertColorToBytes(int param_1,undefined4 *param_2)
 
 // 0829377F0  R_LightEditTrace_SingleTriangle  (gfx_d3d/r_utils.cpp:197)
 
-void R_LightEditTrace_SingleTriangle(void)
+undefined8 R_LightEditTrace_SingleTriangle(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  float fVar1;
+  char cVar3;
+  undefined8 uVar2;
+  float *in_r8;
+  float *in_r9;
+  float *in_r10;
+  int in_stack_00000054;
+  float local_30;
+  float local_2c;
+  float local_28;
+  
   FUN_82a8cfdc();
+  cVar3 = CM_RayTriangleIntersect();
+  if (((cVar3 == '\0') || (local_30 <= *(float *)(DAT_8452241c + 0x10))) ||
+     (*(float *)(in_stack_00000054 + 4) <= local_30)) {
+    uVar2 = 0;
+  }
+  else {
+    *(float *)(in_stack_00000054 + 4) = local_30;
+    uVar2 = 1;
+    fVar1 = (1.0 - local_2c) - local_28;
+    *(float *)(in_stack_00000054 + 8) = *in_r10 * local_28 + *in_r8 * fVar1 + *in_r9 * local_2c;
+    *(float *)(in_stack_00000054 + 0xc) =
+         in_r10[1] * local_28 + in_r8[1] * fVar1 + in_r9[1] * local_2c;
+  }
+  return uVar2;
 }
 
 
@@ -295,7 +332,6 @@ void R_LightEditTrace(undefined8 param_1,undefined8 param_2,undefined8 param_3)
   
   uVar1 = FUN_82a8cfc8();
   if (DAT_845945f4 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82201c00,0x144,0,0xffffffff82000bdc,0xffffffff821e070c);
   }
   piVar3 = (int *)param_3;
@@ -344,47 +380,44 @@ void FresnelTerm(undefined8 param_1,double param_2,double param_3)
   
   dVar2 = (double)FUN_82a8d430();
   if (param_3 < -1.0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(param_3,0xffffffff82201c00,0x167,1,0xffffffff82201cf4,0xffffffff82201cd8,param_3
                    );
   }
   dVar4 = 1.0;
-  if (param_3 <= 1.0) {
-    dVar3 = acos(ABS(param_3));
-    dVar5 = (double)(float)dVar3;
-    dVar3 = sin(dVar5);
-    dVar1 = 1.0;
-    dVar3 = dVar3 * (double)(float)(dVar2 / param_2);
-    if ((1.0 < dVar3) || (dVar1 = -1.0, dVar3 < -1.0)) {
-      dVar3 = dVar1;
-    }
-    dVar2 = asin(dVar3);
-    _X = dVar2 + dVar5;
-    dVar3 = sin(_X);
-    dVar1 = 0.0;
-    if (dVar3 != 0.0) {
-      dVar5 = dVar5 - dVar2;
-      dVar2 = sin(dVar5);
-      dVar2 = dVar2 / dVar3;
-      dVar3 = tan(_X);
-      if (dVar3 != dVar1) {
-        dVar1 = tan(dVar5);
-        dVar3 = (double)(float)(((dVar1 / dVar3) * (dVar1 / dVar3) + dVar2 * dVar2) * 0.5);
-        dVar2 = 0.0;
-        if ((0.0 <= dVar3) && (dVar2 = dVar3, dVar4 < dVar3)) {
-          dVar2 = dVar4;
-        }
-        FUN_82a8d47c(dVar2);
-        return;
-      }
-                    /* WARNING: Subroutine does not return */
-      MyAssertHandler(0xffffffff82201c00,0x17b,1,0xffffffff82201c70,0xffffffff82201c84,dVar3);
-    }
-                    /* WARNING: Subroutine does not return */
+  if (1.0 < param_3) {
+    MyAssertHandler(param_3,0xffffffff82201c00,0x168,1,0xffffffff82201cf4,0xffffffff82201cc0,param_3
+                   );
+  }
+  dVar3 = acos(ABS(param_3));
+  dVar5 = (double)(float)dVar3;
+  dVar3 = sin(dVar5);
+  dVar1 = 1.0;
+  dVar3 = dVar3 * (double)(float)(dVar2 / param_2);
+  if ((1.0 < dVar3) || (dVar1 = -1.0, dVar3 < -1.0)) {
+    dVar3 = dVar1;
+  }
+  dVar2 = asin(dVar3);
+  _X = dVar2 + dVar5;
+  dVar3 = sin(_X);
+  dVar1 = 0.0;
+  if (dVar3 == 0.0) {
     MyAssertHandler(0xffffffff82201c00,0x175,1,0xffffffff82201c94,0xffffffff82201ca8,dVar3);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(param_3,0xffffffff82201c00,0x168,1,0xffffffff82201cf4,0xffffffff82201cc0,param_3);
+  dVar5 = dVar5 - dVar2;
+  dVar2 = sin(dVar5);
+  dVar2 = dVar2 / dVar3;
+  dVar3 = tan(_X);
+  if (dVar3 == dVar1) {
+    MyAssertHandler(0xffffffff82201c00,0x17b,1,0xffffffff82201c70,0xffffffff82201c84,dVar3);
+  }
+  dVar1 = tan(dVar5);
+  dVar3 = (double)(float)(((dVar1 / dVar3) * (dVar1 / dVar3) + dVar2 * dVar2) * 0.5);
+  dVar2 = 0.0;
+  if ((0.0 <= dVar3) && (dVar2 = dVar3, dVar4 < dVar3)) {
+    dVar2 = dVar4;
+  }
+  FUN_82a8d47c(dVar2);
+  return;
 }
 
 

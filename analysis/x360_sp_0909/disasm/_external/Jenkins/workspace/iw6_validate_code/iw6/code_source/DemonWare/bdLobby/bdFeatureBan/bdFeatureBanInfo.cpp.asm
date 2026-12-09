@@ -29,6 +29,31 @@
 ; 082A7C2C0  bdFeatureBanInfo::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdFeatureBan/bdFeatureBanInfo.cpp:23)
   082A7C2C0  7D8802A6             mfspr r12,LR
   082A7C2C4  48010D19             bl 0x82a8cfdc
+  082A7C2C8  3BE1FF90             subi r31,r1,0x70
+  082A7C2CC  9421FF90             stwu r1,-0x70(r1)
+  082A7C2D0  7C7E1B78             or r30,r3,r3
+  082A7C2D4  909F008C             stw r4,0x8c(r31)
+  082A7C2D8  7C9D2378             or r29,r4,r4
+  082A7C2DC  38830008             addi r4,r3,0x8
+  082A7C2E0  807D0000             lwz r3,0x0(r29)
+  082A7C2E4  4BFE6585             bl 0x82a62868
+  082A7C2E8  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082A7C2EC  4182001C             beq 0x82a7c308
+  082A7C2F0  389E0010             addi r4,r30,0x10
+  082A7C2F4  807D0000             lwz r3,0x0(r29)
+  082A7C2F8  4BFE64A1             bl 0x82a62798
+  082A7C2FC  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082A7C300  39600001             li r11,0x1
+  082A7C304  40820008             bne 0x82a7c30c
+LAB_82a7c308:
+  082A7C308  39600000             li r11,0x0
+LAB_82a7c30c:
+  082A7C30C  557E063E             rlwinm r30,r11,0x0,0x18,0x1f
+  082A7C310  7FA3EB78             or r3,r29,r29
+  082A7C314  4BE24BCD             bl 0x828a0ee0
+  082A7C318  7FC3F378             or r3,r30,r30
+  082A7C31C  383F0070             addi r1,r31,0x70
+  082A7C320  48010D0C             b 0x82a8d02c
 
 ; 082A7C260  bdFeatureBanInfo::`scalar_deleting_destructor'  (line unknown)
   082A7C260  7D8802A6             mfspr r12,LR

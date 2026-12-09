@@ -31,3 +31,32 @@ LAB_829f8c08:
 ; 0829F8C30  Vehicle_Register  (vehicle/vehicle_load_obj.cpp:807)
   0829F8C30  7D8802A6             mfspr r12,LR
   0829F8C34  482858F5             bl 0x82c7e528
+  0829F8C38  9421FF80             stwu r1,-0x80(r1)
+  0829F8C3C  7C7F1B78             or r31,r3,r3
+  0829F8C40  2B030000             cmplwi cr6,r3,0x0
+  0829F8C44  409A004C             bne cr6,0x829f8c90
+  0829F8C48  3D608200             lis r11,-0x7e00
+  0829F8C4C  3D408200             lis r10,-0x7e00
+  0829F8C50  3D208222             lis r9,-0x7dde
+  0829F8C54  3BCB0C10             addi r30,r11,0xc10
+  0829F8C58  3BAA0C0C             addi r29,r10,0xc0c
+  0829F8C5C  3B896610             addi r28,r9,0x6610
+  0829F8C60  7FC7F378             or r7,r30,r30
+  0829F8C64  7FA6EB78             or r6,r29,r29
+  0829F8C68  7F83E378             or r3,r28,r28
+  0829F8C6C  38A00000             li r5,0x0
+  0829F8C70  38800328             li r4,0x328
+  0829F8C74  4BEF4EED             bl 0x828edb60
+  0829F8C78  7FC7F378             or r7,r30,r30
+  0829F8C7C  7FA6EB78             or r6,r29,r29
+  0829F8C80  7F83E378             or r3,r28,r28
+  0829F8C84  38A00000             li r5,0x0
+  0829F8C88  3880031F             li r4,0x31f
+  0829F8C8C  4BEF4ED5             bl 0x828edb60
+LAB_829f8c90:
+  0829F8C90  38A00001             li r5,0x1
+  0829F8C94  7FE4FB78             or r4,r31,r31
+  0829F8C98  3860002D             li r3,0x2d
+  0829F8C9C  4BC18845             bl 0x826114e0
+  0829F8CA0  38210080             addi r1,r1,0x80
+  0829F8CA4  482858D4             b 0x82c7e578

@@ -30,11 +30,36 @@ void SD_Decoder360XmaMagic(uint param_1,uint *param_2,int *param_3,uint *param_4
 
 // 08288E1D8  SD_MixThreadInit360XMA  (snd/sd_decode_360_xma.cpp:25)
 
-void SD_MixThreadInit360XMA(void)
+undefined8 SD_MixThreadInit360XMA(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar2;
+  undefined8 uVar1;
+  int iVar3;
+  
+  iVar2 = FUN_82c7e52c();
+  if (*(int *)(*(int *)(iVar2 + 4) + 0xc) == 0) {
+    iVar3 = DAT_82d3719c;
+    if (*(char *)(*(int *)(iVar2 + 4) + 8) == '\x01') {
+      iVar3 = DAT_82d37198;
+    }
+    uVar1 = XMAPlaybackGetRequiredBufferSize(1);
+    if (iVar3 < (int)uVar1) {
+      MyAssertHandler(0xffffffff821e1e20,0x2e,0,0xffffffff82000c0c,0xffffffff821e1e78);
+    }
+    iVar3 = *(int *)(iVar2 + 4);
+    iVar3 = XMAPlaybackCreate(1,iVar3,2,iVar3 + 0xc,*(undefined4 *)(iVar3 + 0x10),uVar1);
+    if (iVar3 == 0) {
+      iVar2 = XMAPlaybackAllocateContexts(*(undefined4 *)(*(int *)(iVar2 + 4) + 0xc));
+      if (iVar2 != 0) {
+        Com_Error(1,0xffffffff821e1dcc);
+        return 0;
+      }
+      return 1;
+    }
+    Com_Error(1,0xffffffff821e1dfc);
+  }
+  return 0;
 }
 
 
@@ -43,8 +68,38 @@ void SD_MixThreadInit360XMA(void)
 void SD_DecoderLock360Xma(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar2;
+  undefined8 uVar1;
+  
+  iVar2 = FUN_82c7e528();
+  uVar1 = XMAPlaybackRequestModifyLock(*(undefined4 *)(*(int *)(iVar2 + 4) + 0xc));
+  if ((int)uVar1 != 0) {
+    MyAssertHandler(0xffffffff821e1e20,0x4b,0,0xffffffff821e1efc,0xffffffff821e1edc,uVar1);
+  }
+  uVar1 = XMAPlaybackWaitUntilModifyLockObtained(*(undefined4 *)(*(int *)(iVar2 + 4) + 0xc));
+  if ((int)uVar1 != 0) {
+    MyAssertHandler(0xffffffff821e1e20,0x4e,0,0xffffffff821e1efc,0xffffffff821e1edc,uVar1);
+  }
+  iVar2 = XMAPlaybackQueryModifyLockObtained(*(undefined4 *)(*(int *)(iVar2 + 4) + 0xc));
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff821e1e20,0x50,0,0xffffffff82000c0c,0xffffffff821e1e90);
+  }
+  return;
+}
+
+
+// 08288E398  SD_DecoderUnlock360Xma  (snd/sd_decode_360_xma.cpp:84)
+
+void SD_DecoderUnlock360Xma(int param_1)
+
+{
+  undefined8 uVar1;
+  
+  uVar1 = XMAPlaybackResumePlayback(*(undefined4 *)(*(int *)(param_1 + 4) + 0xc));
+  if ((int)uVar1 != 0) {
+    MyAssertHandler(0xffffffff821e1e20,0x57,0,0xffffffff821e1efc,0xffffffff821e1edc,uVar1);
+  }
+  return;
 }
 
 
@@ -71,8 +126,13 @@ longlong SD_DecoderQueryAvailableData360Xma(undefined8 param_1,undefined8 param_
     uVar2 = XMAPlaybackGetErrorBits(*(undefined4 *)(*(int *)(iVar5 + 4) + 0xc),0);
     Com_Printf(9,0xffffffff821e1f5c,uVar2,uVar1);
     SD_DecoderDump(iVar5);
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821e1e20,0x65,0,0xffffffff821e1f4c);
+    SD_DecoderLock360Xma(iVar5);
+    XMAPlaybackFlushData(*(undefined4 *)(*(int *)(iVar5 + 4) + 0xc),0);
+    uVar1 = XMAPlaybackResumePlayback(*(undefined4 *)(*(int *)(iVar5 + 4) + 0xc));
+    if ((int)uVar1 != 0) {
+      MyAssertHandler(0xffffffff821e1e20,0x57,0,0xffffffff821e1efc,0xffffffff821e1edc,uVar1);
+    }
   }
   cVar6 = SD_SourceIsLooping(*(undefined4 *)(iVar5 + 8));
   if ((cVar6 != '\0') && (cVar6 = SD_SourceIsResident(*(undefined4 *)(iVar5 + 8)), cVar6 == '\0')) {
@@ -105,7 +165,6 @@ longlong SD_DecoderQueryAvailableData360Xma(undefined8 param_1,undefined8 param_
         return uVar10 - uVar8;
       }
       if (uVar8 != (uVar10 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff821e1e20,0x9a,0,0xffffffff82000c0c,0xffffffff821e1f28);
       }
       iVar9 = (int)(uVar3 - uVar10);
@@ -128,7 +187,6 @@ longlong SD_DecoderQueryAvailableData360Xma(undefined8 param_1,undefined8 param_
                          (longlong)(int)uVar3;
         *(int *)(iVar5 + 0x10) = (int)lVar7;
         if (lVar7 != 0) {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff821e1e20,0xb4,0,0xffffffff82000c0c,0xffffffff821e1f0c);
         }
         lVar7 = SD_DecoderQueryAvailableData360Xma(iVar5,param_2);
@@ -140,7 +198,6 @@ longlong SD_DecoderQueryAvailableData360Xma(undefined8 param_1,undefined8 param_
               (longlong)(int)uVar3;
       *(int *)(iVar5 + 0x10) = (int)lVar7;
       if (lVar7 != 0) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff821e1e20,0x9f,0,0xffffffff82000c0c,0xffffffff821e1f0c);
       }
     }
@@ -152,11 +209,35 @@ longlong SD_DecoderQueryAvailableData360Xma(undefined8 param_1,undefined8 param_
 
 // 08288E6C0  SD_DecoderConsume360Xma  (snd/sd_decode_360_xma.cpp:193)
 
-void SD_DecoderConsume360Xma(void)
+ulonglong SD_DecoderConsume360Xma(undefined8 param_1,int param_2,ulonglong param_3,int param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  int iVar3;
+  ulonglong uVar1;
+  longlong lVar2;
+  void *pvVar4;
+  ulonglong uVar5;
+  void *local_40 [16];
+  
+  iVar3 = FUN_82c7e520();
+  uVar5 = 0;
+  local_40[0] = (void *)0x0;
+  uVar1 = XMAPlaybackQueryAvailableData(*(undefined4 *)(*(int *)(iVar3 + 4) + 0xc),0);
+  if ((uVar1 & 0xffffffff) < (param_3 & 0xffffffff)) {
+    uVar1 = MyAssertHandler(0xffffffff821e1e20,200,0,0xffffffff82000c0c,0xffffffff821e1f74);
+  }
+  if ((param_3 & 0xffffffff) != 0) {
+    do {
+      lVar2 = XMAPlaybackConsumeDecodedData
+                        (*(undefined4 *)(*(int *)(iVar3 + 4) + 0xc),0,param_3 - uVar5,local_40);
+      pvVar4 = memcpy((void *)((int)uVar5 * param_2 * 2 + param_4),local_40[0],
+                      (int)lVar2 * param_2 * 2);
+      uVar1 = (ulonglong)(int)pvVar4;
+      uVar5 = lVar2 + uVar5;
+    } while ((uVar5 & 0xffffffff) < (param_3 & 0xffffffff));
+  }
+  *(int *)(iVar3 + 0x10) = (int)uVar5 + *(int *)(iVar3 + 0x10);
+  return uVar1;
 }
 
 
@@ -184,6 +265,79 @@ bool SD_DecoderBufferReady360Xma(int param_1)
 }
 
 
+// 08288E7F0  SD_DecoderInit360Xma  (snd/sd_decode_360_xma.cpp:228)
+
+void SD_DecoderInit360Xma(void)
+
+{
+  longlong lVar1;
+  int iVar2;
+  undefined *puVar3;
+  int *piVar4;
+  undefined4 local_70;
+  uint local_6c;
+  undefined1 local_68;
+  undefined1 local_67;
+  
+  FUN_82c7e510();
+  Sys_ProfBeginNamedEvent(0xffff00,0xffffffff821e2024);
+  XMAPlaybackInitialize();
+  memset(&DAT_82d371a0,0,0xc00);
+  memset(&DAT_82d37da0,0,0xc00);
+  memset(&DAT_82d389a0,0,0x500);
+  memset(&DAT_82d38ea0,0,0x500);
+  local_6c = 0x300;
+  local_70 = 50000;
+  local_68 = 1;
+  local_67 = 2;
+  lVar1 = XMAPlaybackGetRequiredBufferSize(1,&local_70);
+  DAT_82d37198 = (uint)(lVar1 + 0xffU) & 0xffffff00;
+  DAT_82d37190 = SDI_Alloc((lVar1 + 0xffU & 0x3ffff00) << 6,0x80);
+  piVar4 = &DAT_82d371a4;
+  iVar2 = 0;
+  puVar3 = &DAT_82d389a0;
+  lVar1 = 0x40;
+  do {
+    *piVar4 = (int)puVar3;
+    *(undefined4 *)(puVar3 + 0xc) = 0;
+    *(uint *)(*piVar4 + 0x10) = DAT_82d37198 * iVar2 + DAT_82d37190;
+    if ((*(uint *)(*piVar4 + 0x10) & 0x7f) != 0) {
+      MyAssertHandler(0xffffffff821e1e20,0x107,0,0xffffffff82000c0c,0xffffffff821e1fe0);
+    }
+    lVar1 = lVar1 + -1;
+    iVar2 = iVar2 + 1;
+    puVar3 = puVar3 + 0x14;
+    piVar4 = piVar4 + 0xc;
+  } while (lVar1 != 0);
+  local_68 = 2;
+  local_6c = local_6c << 1;
+  if (0x7c0 < local_6c) {
+    local_6c = 0x7c0;
+  }
+  lVar1 = XMAPlaybackGetRequiredBufferSize(1,&local_70);
+  DAT_82d3719c = (uint)(lVar1 + 0xffU) & 0xffffff00;
+  DAT_82d37194 = SDI_Alloc((lVar1 + 0xffU & 0x3ffff00) << 6,0x80);
+  iVar2 = 0;
+  piVar4 = &DAT_82d37da4;
+  puVar3 = &DAT_82d38ea0;
+  lVar1 = 0x40;
+  do {
+    *piVar4 = (int)puVar3;
+    *(undefined4 *)(puVar3 + 0xc) = 0;
+    *(uint *)(*piVar4 + 0x10) = DAT_82d3719c * iVar2 + DAT_82d37194;
+    if ((*(uint *)(*piVar4 + 0x10) & 0x7f) != 0) {
+      MyAssertHandler(0xffffffff821e1e20,0x12a,0,0xffffffff82000c0c,0xffffffff821e1f98);
+    }
+    lVar1 = lVar1 + -1;
+    iVar2 = iVar2 + 1;
+    puVar3 = puVar3 + 0x14;
+    piVar4 = piVar4 + 0xc;
+  } while (lVar1 != 0);
+  Sys_ProfEndNamedEvent();
+  return;
+}
+
+
 // 08288EA00  SD_DecoderShutdown360Xma  (snd/sd_decode_360_xma.cpp:318)
 
 void SD_DecoderShutdown360Xma(void)
@@ -197,7 +351,6 @@ void SD_DecoderShutdown360Xma(void)
   piVar1 = (int *)0x82d37174;
   do {
     if (piVar1[0xb] != 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff821e1e20,0x141,0,0xffffffff82000c0c,0xffffffff821e206c);
     }
     piVar1 = piVar1 + 0xc;
@@ -208,7 +361,6 @@ void SD_DecoderShutdown360Xma(void)
   piVar1 = (int *)0x82d37d74;
   do {
     if (piVar1[0xb] != 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff821e1e20,0x14b,0,0xffffffff82000c0c,0xffffffff821e203c);
     }
     piVar1 = piVar1 + 0xc;
@@ -219,13 +371,157 @@ void SD_DecoderShutdown360Xma(void)
 }
 
 
-// 08288EAB8  SD_DecoderFree360Xma  (snd/sd_decode_360_xma.cpp:438)
+// 08288EB30  SD_DecoderBufferSubmit360Xma  (snd/sd_decode_360_xma.cpp:342)
 
-void SD_DecoderFree360Xma(void)
+void SD_DecoderBufferSubmit360Xma
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3,uint param_4,
+               ulonglong param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar2;
+  char cVar5;
+  ulonglong uVar1;
+  undefined4 uVar3;
+  int iVar4;
+  undefined4 *puVar7;
+  undefined8 uVar6;
+  ulonglong uVar8;
+  longlong lVar9;
+  uint local_80;
+  undefined4 local_78;
+  int local_74;
+  byte local_70;
+  undefined1 local_6f;
+  undefined1 local_6e;
+  
+  iVar2 = FUN_82c7e50c();
+  if (*(int *)(iVar2 + 0x14) != 0) {
+    MyAssertHandler(0xffffffff821e1e20,0x15b,0,0xffffffff82000c0c,0xffffffff821e2100);
+  }
+  *(uint *)(iVar2 + 0x14) = param_4 & 0xff;
+  SD_DecoderLock360Xma(iVar2);
+  cVar5 = SD_SourceIsLooping(*(undefined4 *)(iVar2 + 8));
+  puVar7 = (undefined4 *)param_2;
+  if ((cVar5 == '\0') || (cVar5 = SD_SourceIsResident(*(undefined4 *)(iVar2 + 8)), cVar5 == '\0')) {
+    cVar5 = SD_SourceIsLooping(*(undefined4 *)(iVar2 + 8));
+    if ((cVar5 != '\0') && (cVar5 = SD_SourceIsResident(*(undefined4 *)(iVar2 + 8)), cVar5 == '\0'))
+    goto LAB_8288ed2c;
+    local_78 = 0;
+    local_74 = 0;
+    local_70 = 0;
+    local_6f = 0;
+    local_6e = 0;
+    iVar4 = XMAPlaybackSetLoop(*(undefined4 *)(*(int *)(iVar2 + 4) + 0xc),0,&local_78);
+    if (iVar4 == 0) goto LAB_8288ed2c;
+    uVar6 = 0x196;
+  }
+  else {
+    uVar1 = SD_SourceGetFrameCount(*(undefined4 *)(iVar2 + 8));
+    uVar8 = uVar1 - (uVar1 & 0x7f);
+    if (0x40 < (uVar1 & 0x7f)) {
+      uVar8 = uVar8 + 0x80;
+    }
+    if ((uVar8 & 0x7f) != 0) {
+      MyAssertHandler(0xffffffff821e1e20,0x16d,0,0xffffffff82000c0c,0xffffffff821e20cc);
+    }
+    uVar3 = XMAPlaybackGetFrameOffsetFromPacketHeader(*puVar7);
+    uVar1 = (param_3 & 0xffffffff) >> 0xb;
+    iVar4 = 0;
+    if (uVar1 != 0) {
+      lVar9 = uVar1 * 0x800 + param_2;
+      do {
+        if (iVar4 != 0) break;
+        lVar9 = lVar9 + -0x800;
+        uVar1 = uVar1 - 1;
+        iVar4 = XMAPlaybackGetFrameOffsetFromPacketHeader(*(undefined4 *)lVar9);
+      } while ((uVar1 & 0xffffffff) != 0);
+    }
+    local_74 = GetLastXmaFrameBitPosition((uVar1 & 0x1fffff) * 0x800 + param_2,0x800,0);
+    local_74 = local_74 + (int)((uVar1 & 0xffffffff) << 0xe);
+    local_6f = 3;
+    local_6e = 0xff;
+    local_78 = uVar3;
+    local_70 = (char)((uVar8 - 0x80 & 0xffffffff) >> 7) - 1U & 3;
+    iVar4 = XMAPlaybackSetLoop(*(undefined4 *)(*(int *)(iVar2 + 4) + 0xc),0,&local_78);
+    if (iVar4 == 0) goto LAB_8288ed2c;
+    uVar6 = 0x18b;
+  }
+  MyAssertHandler(0xffffffff821e1e20,uVar6,0,0xffffffff82000c0c,0xffffffff821e20f4);
+LAB_8288ed2c:
+  if (param_2 !=
+      ((longlong)((int)puVar7 >> 0xb) + (ulonglong)((int)puVar7 < 0 && (param_2 & 0x7ff) != 0) &
+      0x1fffff) * 0x800) {
+    MyAssertHandler(0xffffffff821e1e20,0x199,0,0xffffffff82000c0c,0xffffffff821e20b4);
+  }
+  iVar4 = XMAPlaybackSubmitData(*(undefined4 *)(*(int *)(iVar2 + 4) + 0xc),0,param_2,param_3);
+  if (iVar4 != 0) {
+    MyAssertHandler(0xffffffff821e1e20,0x19d,0,0xffffffff82000c0c,0xffffffff821e20f4);
+  }
+  *(undefined4 **)(iVar2 + 0xc) = puVar7;
+  if (0 < (longlong)param_5) {
+    uVar1 = param_5 & 0xffffffff;
+    if (param_5 != uVar1) {
+      truncate_cast_assert(param_5);
+    }
+    uVar8 = GetXmaFrameBitPosition(param_2,param_3,0,uVar1 >> 9);
+    if ((uVar8 & 0xffffffff) == 0) {
+      MyAssertHandler(0xffffffff821e1e20,0x1ac,0,0xffffffff82000c0c,0xffffffff821e20f4);
+      uVar1 = (ulonglong)local_80;
+      uVar8 = (ulonglong)local_80;
+    }
+    else {
+      uVar1 = uVar1 >> 7 & 3;
+    }
+    iVar4 = XMAPlaybackSetDecodePosition(*(undefined4 *)(*(int *)(iVar2 + 4) + 0xc),0,uVar8,uVar1);
+    if (iVar4 != 0) {
+      MyAssertHandler(0xffffffff821e1e20,0x1af,0,0xffffffff82000c0c,0xffffffff821e20f4);
+    }
+  }
+  uVar6 = XMAPlaybackResumePlayback(*(undefined4 *)(*(int *)(iVar2 + 4) + 0xc));
+  if ((int)uVar6 != 0) {
+    MyAssertHandler(0xffffffff821e1e20,0x57,0,0xffffffff821e1efc,0xffffffff821e1edc,uVar6);
+  }
+  return;
+}
+
+
+// 08288EAB8  SD_DecoderFree360Xma  (snd/sd_decode_360_xma.cpp:438)
+
+undefined8 SD_DecoderFree360Xma(int param_1)
+
+{
   Sys_ProfBeginNamedEvent(0xffff00,0xffffffff821e209c);
+  if (*(int *)(*(int *)(param_1 + 4) + 0xc) != 0) {
+    SD_DecoderLock360Xma(param_1);
+    XMAPlaybackDestroy(*(undefined4 *)(*(int *)(param_1 + 4) + 0xc));
+    *(undefined4 *)(*(int *)(param_1 + 4) + 0xc) = 0;
+  }
+  Sys_ProfEndNamedEvent();
+  return 0;
+}
+
+
+// 08288EE70  SD_DecoderCreate360Xma  (snd/sd_decode_360_xma.cpp:459)
+
+void SD_DecoderCreate360Xma(undefined8 param_1,undefined4 *param_2)
+
+{
+  ushort uVar1;
+  int iVar2;
+  
+  iVar2 = FUN_82c7e52c();
+  **(undefined4 **)(iVar2 + 4) = *param_2;
+  uVar1 = *(ushort *)(param_2 + 4);
+  if (uVar1 != (uVar1 & 0xff)) {
+    truncate_cast_assert();
+  }
+  *(char *)(*(int *)(iVar2 + 4) + 8) = (char)uVar1;
+  *(undefined1 *)(*(int *)(iVar2 + 4) + 9) = 2;
+  *(uint *)(*(int *)(iVar2 + 4) + 4) = (uint)*(ushort *)(param_2 + 4) * 0x300;
+  if ((*(short *)(param_2 + 4) == 2) && (0x7c0 < *(uint *)(*(int *)(iVar2 + 4) + 4))) {
+    *(undefined4 *)(*(int *)(iVar2 + 4) + 4) = 0x7c0;
+  }
+  return;
 }
 
 
@@ -283,8 +579,22 @@ longlong GetXmaFrameBitPosition
 void SD_DecoderInterfaceInit360Xma(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined4 *puVar1;
+  
+  puVar1 = (undefined4 *)FUN_82c7e528();
+  *puVar1 = SD_DecoderInit360Xma;
+  puVar1[1] = SD_DecoderShutdown360Xma;
+  puVar1[2] = SD_DecoderLock360Xma;
+  puVar1[3] = SD_DecoderUnlock360Xma;
+  puVar1[4] = SD_DecoderQueryAvailableData360Xma;
+  puVar1[5] = SD_DecoderBufferComplete360Xma;
+  puVar1[6] = SD_DecoderBufferReady360Xma;
+  puVar1[7] = SD_DecoderBufferSubmit360Xma;
+  puVar1[8] = SD_DecoderConsume360Xma;
+  puVar1[9] = SD_DecoderFree360Xma;
+  puVar1[10] = SD_DecoderCreate360Xma;
+  puVar1[0xb] = SD_MixThreadInit360XMA;
+  return;
 }
 
 

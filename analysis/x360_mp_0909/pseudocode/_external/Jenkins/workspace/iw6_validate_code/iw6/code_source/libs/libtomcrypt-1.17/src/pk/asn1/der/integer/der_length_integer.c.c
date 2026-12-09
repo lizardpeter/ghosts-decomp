@@ -2,10 +2,57 @@
 
 // 082C772A8  der_length_integer  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtomcrypt-1.17/src/pk/asn1/der/integer/der_length_integer.c:27)
 
-void der_length_integer(void)
+undefined8 der_length_integer(undefined8 param_1,int *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  undefined8 uVar1;
+  int iVar4;
+  uint uVar5;
+  longlong lVar2;
+  int iVar6;
+  ulonglong uVar3;
+  ulonglong uVar7;
+  longlong lVar8;
+  
+  uVar1 = FUN_82c7e524();
+  iVar4 = (*DAT_84dbbdf0)(uVar1,0);
+  if (iVar4 == -1) {
+    uVar7 = (*DAT_84dbbdf4)(uVar1);
+    lVar8 = uVar7 - (uVar7 & 7);
+    uVar7 = lVar8 + 8;
+    iVar4 = (*DAT_84dbbdf8)(uVar1);
+    iVar6 = (*DAT_84dbbdf4)(uVar1);
+    if ((iVar4 + 1 == iVar6) && (uVar3 = (*DAT_84dbbdf4)(uVar1), (uVar3 & 7) == 0)) {
+      uVar7 = lVar8 + 7;
+    }
+    uVar7 = (uVar7 & 0xffffffff) >> 3;
+    goto LAB_82c77398;
+  }
+  uVar5 = (*DAT_84dbbdf4)(uVar1);
+  if ((uVar5 & 7) == 0) {
+LAB_82c77318:
+    lVar8 = 1;
+  }
+  else {
+    iVar4 = (*DAT_84dbbdf0)(uVar1,0);
+    lVar8 = 0;
+    if (iVar4 == 0) goto LAB_82c77318;
+  }
+  lVar2 = (*DAT_84dbbe08)(uVar1);
+  uVar7 = lVar2 + lVar8;
+LAB_82c77398:
+  lVar8 = uVar7 + 1;
+  iVar4 = (int)lVar8;
+  if (0x7f < (uVar7 & 0xffffffff)) {
+    uVar3 = uVar7 & 0xffffffff;
+    while (uVar3 != 0) {
+      lVar8 = lVar8 + 1;
+      iVar4 = (int)lVar8;
+      uVar7 = (uVar7 & 0xffffffff) >> 8;
+      uVar3 = uVar7;
+    }
+  }
+  *param_2 = iVar4 + 1;
+  return 0;
 }
 

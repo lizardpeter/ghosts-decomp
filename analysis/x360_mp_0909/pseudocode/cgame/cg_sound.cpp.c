@@ -2,49 +2,158 @@
 
 // 0824E72F8  CG_RegisterSurfaceTypeSounds  (cgame/cg_sound.cpp:22)
 
-void CG_RegisterSurfaceTypeSounds(void)
+void CG_RegisterSurfaceTypeSounds(undefined8 param_1,longlong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  char *pcVar2;
+  undefined4 uVar3;
+  int iVar4;
+  undefined8 uVar1;
+  int iVar5;
+  longlong lVar6;
+  char acStack_140 [320];
+  
+  pcVar2 = (char *)FUN_82c7e520();
+  if (pcVar2 == (char *)0x0) {
+    MyAssertHandler(0xffffffff8205e3c0,0x1b,0,0xffffffff82000c0c,0xffffffff8205e410);
+  }
+  if (*pcVar2 == '\0') {
+    uVar3 = Com_FindSoundAlias(0xffffffff8205e3ac);
+    param_2 = param_2 + -4;
+    lVar6 = 0x1f;
+    do {
+      param_2 = param_2 + 4;
+      *(undefined4 *)param_2 = uVar3;
+      lVar6 = lVar6 + -1;
+    } while (lVar6 != 0);
+  }
+  else {
+    sprintf(acStack_140,"%s_default",pcVar2);
+    iVar4 = Com_FindSoundAlias(acStack_140);
+    lVar6 = 0;
+    do {
+      if ((param_3 & 0xff) == 0) {
+LAB_824e73d8:
+        *(int *)param_2 = iVar4;
+      }
+      else {
+        uVar1 = Com_SurfaceTypeToName(lVar6);
+        sprintf(acStack_140,"%s_%s",pcVar2,uVar1);
+        iVar5 = Com_FindSoundAlias(acStack_140);
+        *(int *)param_2 = iVar5;
+        if (iVar5 == 0) goto LAB_824e73d8;
+      }
+      lVar6 = lVar6 + 1;
+      param_2 = param_2 + 4;
+    } while ((int)lVar6 < 0x1f);
+  }
+  return;
 }
 
 
 // 0824E73F8  CG_RegisterWhizbySounds  (cgame/cg_sound.cpp:98)
 
-void CG_RegisterWhizbySounds
-               (undefined8 param_1,ulonglong param_2,ulonglong param_3,undefined4 *param_4)
+void CG_RegisterWhizbySounds(undefined8 param_1,ulonglong param_2,ulonglong param_3,int *param_4)
 
 {
-  ulonglong uVar1;
+  int iVar1;
+  ulonglong uVar2;
+  int iVar3;
+  undefined4 uVar4;
+  longlong lVar5;
+  char acStack_250 [256];
   char acStack_150 [336];
   
-  uVar1 = FUN_82c7e514();
-  if ((uVar1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
+  uVar2 = FUN_82c7e514();
+  if ((uVar2 & 0xffffffff) == 0) {
     MyAssertHandler(0xffffffff8205e3c0,0x66,0,0xffffffff82000c0c,0xffffffff8205e410);
   }
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8205e3c0,0x67,0,0xffffffff82000c0c,0xffffffff8205e44c);
   }
   if ((param_3 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8205e3c0,0x68,0,0xffffffff82000c0c,0xffffffff8205e438);
   }
+  lVar5 = 0;
   *param_4 = 0;
-                    /* WARNING: Subroutine does not return */
-  sprintf(acStack_150,"%s_%02d",uVar1,0);
+  iVar1 = (int)param_3;
+  do {
+    sprintf(acStack_150,"%s_%02d",uVar2,lVar5);
+    sprintf(acStack_250,"%s_L",acStack_150);
+    iVar3 = Com_TryFindSoundAlias(acStack_250);
+    *(int *)(((int)(undefined4 *)param_2 - iVar1) + (int)(undefined4 *)param_3) = iVar3;
+    if (iVar3 == 0) break;
+    *param_4 = *param_4 + 1;
+    sprintf(acStack_250,"%s_R",acStack_150);
+    uVar4 = Com_FindSoundAlias(acStack_250);
+    lVar5 = lVar5 + 1;
+    *(undefined4 *)param_3 = uVar4;
+    param_3 = param_3 + 4;
+  } while ((int)lVar5 < 0x10);
+  if (*param_4 == 0) {
+    *param_4 = 1;
+    uVar4 = Com_FindSoundAlias(0xffffffff8205e418);
+    *(undefined4 *)param_2 = uVar4;
+  }
+  return;
 }
 
 
 // 0824E7550  CG_AddAudioPhysicsClass  (cgame/cg_sound.cpp:154)
 
-void CG_AddAudioPhysicsClass(void)
+void CG_AddAudioPhysicsClass(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  uint uVar1;
+  int iVar2;
+  int iVar3;
+  uint *puVar4;
+  int iVar5;
+  ulonglong uVar6;
+  
+  iVar2 = FUN_82c7e524();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff8205e3c0,0x9d,0,0xffffffff82000c0c,0xffffffff820101a4);
+  }
+  if (*(int *)(iVar2 + 0x1c) == 0) {
+    MyAssertHandler(0xffffffff8205e3c0,0x9e,0,0xffffffff82000c0c,0xffffffff8205e470);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8205e3c0,0x9f,0,0xffffffff82000c0c,0xffffffff8205e464);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8205e3c0,0xa0,0,0xffffffff82000c0c,0xffffffff8205e45c);
+  }
+  puVar4 = (uint *)param_3;
+  iVar5 = 0;
+  uVar6 = param_2;
+  if (0 < (int)*puVar4) {
+    do {
+      iVar3 = I_stricmp(*(undefined4 *)(iVar2 + 0x1c),uVar6);
+      if (iVar3 == 0) {
+        *(int *)(iVar2 + 4) = iVar5;
+        return;
+      }
+      iVar5 = iVar5 + 1;
+      uVar6 = uVar6 + 0x40;
+    } while (iVar5 < (int)*puVar4);
+  }
+  uVar1 = *puVar4;
+  *(uint *)(iVar2 + 4) = uVar1;
+  (&DAT_82fc66c4)[uVar1 * 0x27] = *(undefined4 *)(iVar2 + 0x28);
+  *(undefined4 *)(&DAT_82fc66c8 + *(int *)(iVar2 + 4) * 0x9c) = *(undefined4 *)(iVar2 + 0x2c);
+  *(undefined4 *)(&DAT_82fc66cc + *(int *)(iVar2 + 4) * 0x9c) = *(undefined4 *)(iVar2 + 0x30);
+  *(undefined4 *)(&DAT_82fc66d0 + *(int *)(iVar2 + 4) * 0x9c) = *(undefined4 *)(iVar2 + 0x34);
+  *(undefined4 *)(&DAT_82fc66d4 + *(int *)(iVar2 + 4) * 0x9c) = *(undefined4 *)(iVar2 + 0x38);
+  *(undefined4 *)(&DAT_82fc66d8 + *(int *)(iVar2 + 4) * 0x9c) = *(undefined4 *)(iVar2 + 0x3c);
+  *(undefined4 *)(&DAT_82fc66dc + *(int *)(iVar2 + 4) * 0x9c) = *(undefined4 *)(iVar2 + 0x40);
+  *(undefined4 *)(&DAT_82fc66e0 + *(int *)(iVar2 + 4) * 0x9c) = *(undefined4 *)(iVar2 + 0x44);
+  CG_RegisterSurfaceTypeSounds
+            (*(undefined4 *)(iVar2 + 0x1c),(ulonglong)*(uint *)(iVar2 + 4) * 0x9c + -0x7d0399b8,
+             *(undefined1 *)(iVar2 + 0x49));
+  I_strncpyz(((ulonglong)*puVar4 & 0x3ffffff) * 0x40 + param_2,*(undefined4 *)(iVar2 + 0x1c),0x40);
+  *puVar4 = *puVar4 + 1;
+  return;
 }
 
 
@@ -53,8 +162,65 @@ void CG_AddAudioPhysicsClass(void)
 void CG_RegisterPhysicsSounds_FastFile(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  longlong lVar2;
+  int iVar3;
+  int *piVar4;
+  undefined1 *puVar5;
+  int iVar6;
+  undefined1 *puVar7;
+  int iVar8;
+  int local_1170 [64];
+  undefined1 auStack_1070 [4208];
+  
   FUN_82c7e508();
+  iVar6 = 0;
+  lVar2 = DB_GetAllXAssetOfType(0,local_1170,0x40);
+  if (0 < (int)lVar2) {
+    puVar5 = auStack_1070;
+    piVar4 = local_1170;
+    do {
+      iVar1 = *piVar4;
+      if (iVar1 == 0) {
+        MyAssertHandler(0xffffffff8205e3c0,0x9d,0,0xffffffff82000c0c,0xffffffff820101a4);
+      }
+      if (*(int *)(iVar1 + 0x1c) == 0) {
+        MyAssertHandler(0xffffffff8205e3c0,0x9e,0,0xffffffff82000c0c,0xffffffff8205e470);
+      }
+      iVar8 = 0;
+      if (0 < iVar6) {
+        puVar7 = auStack_1070;
+        do {
+          iVar3 = I_stricmp(*(undefined4 *)(iVar1 + 0x1c),puVar7);
+          if (iVar3 == 0) {
+            *(int *)(iVar1 + 4) = iVar8;
+            goto LAB_824e78f8;
+          }
+          iVar8 = iVar8 + 1;
+          puVar7 = puVar7 + 0x40;
+        } while (iVar8 < iVar6);
+      }
+      *(int *)(iVar1 + 4) = iVar6;
+      (&DAT_82fc66c4)[iVar6 * 0x27] = *(undefined4 *)(iVar1 + 0x28);
+      *(undefined4 *)(&DAT_82fc66c8 + *(int *)(iVar1 + 4) * 0x9c) = *(undefined4 *)(iVar1 + 0x2c);
+      *(undefined4 *)(&DAT_82fc66cc + *(int *)(iVar1 + 4) * 0x9c) = *(undefined4 *)(iVar1 + 0x30);
+      *(undefined4 *)(&DAT_82fc66d0 + *(int *)(iVar1 + 4) * 0x9c) = *(undefined4 *)(iVar1 + 0x34);
+      *(undefined4 *)(&DAT_82fc66d4 + *(int *)(iVar1 + 4) * 0x9c) = *(undefined4 *)(iVar1 + 0x38);
+      *(undefined4 *)(&DAT_82fc66d8 + *(int *)(iVar1 + 4) * 0x9c) = *(undefined4 *)(iVar1 + 0x3c);
+      *(undefined4 *)(&DAT_82fc66dc + *(int *)(iVar1 + 4) * 0x9c) = *(undefined4 *)(iVar1 + 0x40);
+      *(undefined4 *)(&DAT_82fc66e0 + *(int *)(iVar1 + 4) * 0x9c) = *(undefined4 *)(iVar1 + 0x44);
+      CG_RegisterSurfaceTypeSounds
+                (*(undefined4 *)(iVar1 + 0x1c),(ulonglong)*(uint *)(iVar1 + 4) * 0x9c + -0x7d0399b8,
+                 *(undefined1 *)(iVar1 + 0x49));
+      I_strncpyz(puVar5,*(undefined4 *)(iVar1 + 0x1c),0x40);
+      iVar6 = iVar6 + 1;
+      puVar5 = puVar5 + 0x40;
+LAB_824e78f8:
+      lVar2 = lVar2 + -1;
+      piVar4 = piVar4 + 1;
+    } while (lVar2 != 0);
+  }
+  return;
 }
 
 
@@ -73,11 +239,83 @@ void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)
 
 // 0824E7E00  CG_AddPhysImpactSound  (cgame/cg_sound.cpp:253)
 
-void CG_AddPhysImpactSound(void)
+void CG_AddPhysImpactSound
+               (undefined8 param_1,ulonglong param_2,undefined8 param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int iVar1;
+  int iVar2;
+  undefined8 uVar3;
+  int iVar4;
+  double dVar5;
+  double dVar6;
+  double extraout_f1;
+  double dVar7;
+  double dVar8;
+  double dVar9;
+  
+  uVar3 = FUN_82c7e524();
+  iVar4 = (int)param_2;
+  dVar6 = extraout_f1;
+  if (iVar4 == 0x40) {
+    MyAssertHandler(0xffffffff8205e3c0,0x10c,0,0xffffffff82000c0c,0xffffffff8205e9f4);
+  }
+  else if ((param_2 & 0xffffffff) < 0x40) goto LAB_824e7e88;
+  MyAssertHandler(0xffffffff8205e3c0,0x10d,0,0xffffffff8205e9b4,param_2,0x40);
+LAB_824e7e88:
+  if (0x1e < (param_4 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff8205e3c0,0x10e,0,0xffffffff8205e978,param_4,0x1f);
+  }
+  iVar2 = iVar4 * 0x9c;
+  iVar1 = *(int *)(&DAT_82fc6648 + (int)((param_4 & 0xffffffff) << 2) + iVar2);
+  dVar5 = (double)(float)(&DAT_82fc66c4)[iVar4 * 0x27];
+  dVar8 = (double)*(float *)(&DAT_82fc66c8 + iVar2);
+  if ((iVar1 != 0) && (dVar5 <= dVar6)) {
+    dVar9 = 1.0;
+    dVar7 = dVar9;
+    if (dVar8 != dVar5) {
+      dVar7 = dVar8;
+      if ((float)(dVar6 - dVar8) < 0.0) {
+        dVar7 = dVar6;
+      }
+      dVar7 = (double)((float)(dVar7 - dVar5) / (float)(dVar8 - dVar5));
+    }
+    dVar6 = (double)*(float *)(&DAT_82fc66cc + iVar2);
+    if (*(int *)(&DAT_82fc66dc + iVar2) == 0) {
+      dVar6 = (double)(float)((double)(float)((double)*(float *)(&DAT_82fc66d0 + iVar2) - dVar6) *
+                              dVar7 + dVar6);
+    }
+    else if (*(int *)(&DAT_82fc66dc + iVar2) == 1) {
+      dVar6 = (double)(float)((double)(float)((double)(float)((double)*(float *)(&DAT_82fc66d0 +
+                                                                                iVar2) - dVar6) *
+                                             dVar7) * dVar7 + dVar6);
+    }
+    else {
+      dVar6 = dVar9;
+      MyAssertHandler(0xffffffff8205e3c0,0x127,1,0xffffffff8205e954);
+    }
+    dVar5 = (double)*(float *)(&DAT_82fc66d4 + iVar2);
+    if (*(int *)(&DAT_82fc66e0 + iVar2) == 0) {
+      dVar9 = (double)(float)((double)(float)((double)*(float *)(&DAT_82fc66d8 + iVar2) - dVar5) *
+                              dVar7 + dVar5);
+    }
+    else if (*(int *)(&DAT_82fc66e0 + iVar2) == 1) {
+      dVar9 = (double)(float)((double)(float)((double)(float)((double)*(float *)(&DAT_82fc66d8 +
+                                                                                iVar2) - dVar5) *
+                                             dVar7) * dVar7 + dVar5);
+    }
+    else {
+      MyAssertHandler(0xffffffff8205e3c0,0x136,1,0xffffffff8205e930);
+    }
+    if (((uint)(float)dVar6 & 0x7f800000) == 0x7f800000) {
+      MyAssertHandler(0xffffffff8205e3c0,0x139,0,0xffffffff82000c0c,0xffffffff8205e920);
+    }
+    if (((uint)(float)dVar9 & 0x7f800000) == 0x7f800000) {
+      MyAssertHandler(0xffffffff8205e3c0,0x13a,0,0xffffffff82000c0c,0xffffffff8205e910);
+    }
+    SND_AddPhysicsSound(dVar6,dVar9,iVar1,uVar3);
+  }
+  return;
 }
 
 

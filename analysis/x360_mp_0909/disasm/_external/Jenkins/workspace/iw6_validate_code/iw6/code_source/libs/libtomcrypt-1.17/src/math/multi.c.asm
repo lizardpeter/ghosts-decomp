@@ -3,6 +3,65 @@
 ; 082C74788  ltc_init_multi  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtomcrypt-1.17/src/math/multi.c:17)
   082C74788  7D8802A6             mfspr r12,LR
   082C7478C  48009DA1             bl 0x82c7e52c
+  082C74790  F8810018             std r4,0x18(r1)
+  082C74794  F8A10020             std r5,0x20(r1)
+  082C74798  F8C10028             std r6,0x28(r1)
+  082C7479C  F8E10030             std r7,0x30(r1)
+  082C747A0  F9010038             std r8,0x38(r1)
+  082C747A4  F9210040             std r9,0x40(r1)
+  082C747A8  F9410048             std r10,0x48(r1)
+  082C747AC  9421FF80             stwu r1,-0x80(r1)
+  082C747B0  39610050             addi r11,r1,0x50
+  082C747B4  90610094             stw r3,0x94(r1)
+  082C747B8  39410098             addi r10,r1,0x98
+  082C747BC  3BE00000             li r31,0x0
+  082C747C0  2B030000             cmplwi cr6,r3,0x0
+  082C747C4  914B0000             stw r10,0x0(r11)
+  082C747C8  419A0040             beq cr6,0x82c74808
+  082C747CC  3D6084DC             lis r11,-0x7b24
+  082C747D0  83C10050             lwz r30,0x50(r1)
+  082C747D4  3BABBDC0             subi r29,r11,0x4240
+LAB_82c747d8:
+  082C747D8  817D0008             lwz r11,0x8(r29)
+  082C747DC  7D6903A6             mtspr CTR,r11
+  082C747E0  4E800421             bctrl
+  082C747E4  2F030000             cmpwi cr6,r3,0x0
+  082C747E8  409A002C             bne cr6,0x82c74814
+  082C747EC  397E0007             addi r11,r30,0x7
+  082C747F0  3BFF0001             addi r31,r31,0x1
+  082C747F4  556B0038             rlwinm r11,r11,0x0,0x0,0x1c
+  082C747F8  3BCB0008             addi r30,r11,0x8
+  082C747FC  806B0004             lwz r3,0x4(r11)
+  082C74800  2B030000             cmplwi cr6,r3,0x0
+  082C74804  409AFFD4             bne cr6,0x82c747d8
+LAB_82c74808:
+  082C74808  38600000             li r3,0x0
+  082C7480C  38210080             addi r1,r1,0x80
+  082C74810  48009D6C             b 0x82c7e57c
+LAB_82c74814:
+  082C74814  39410050             addi r10,r1,0x50
+  082C74818  81610094             lwz r11,0x94(r1)
+  082C7481C  39210098             addi r9,r1,0x98
+  082C74820  2F1F0000             cmpwi cr6,r31,0x0
+  082C74824  912A0000             stw r9,0x0(r10)
+  082C74828  419A0034             beq cr6,0x82c7485c
+  082C7482C  83C10050             lwz r30,0x50(r1)
+LAB_82c74830:
+  082C74830  815D0010             lwz r10,0x10(r29)
+  082C74834  3BFFFFFF             subi r31,r31,0x1
+  082C74838  806B0000             lwz r3,0x0(r11)
+  082C7483C  7D4903A6             mtspr CTR,r10
+  082C74840  4E800421             bctrl
+  082C74844  393E0007             addi r9,r30,0x7
+  082C74848  2F1F0000             cmpwi cr6,r31,0x0
+  082C7484C  552B0038             rlwinm r11,r9,0x0,0x0,0x1c
+  082C74850  3BCB0008             addi r30,r11,0x8
+  082C74854  816B0004             lwz r11,0x4(r11)
+  082C74858  409AFFD8             bne cr6,0x82c74830
+LAB_82c7485c:
+  082C7485C  3860000D             li r3,0xd
+  082C74860  38210080             addi r1,r1,0x80
+  082C74864  48009D18             b 0x82c7e57c
 
 ; 082C74868  ltc_deinit_multi  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtomcrypt-1.17/src/math/multi.c:45)
   082C74868  7D8802A6             mfspr r12,LR

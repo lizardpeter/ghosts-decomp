@@ -18,7 +18,7 @@ void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)
 void Vehicle_UpdateTrackMove(void)
 
 {
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff82228070,0x4a7,0,0xffffffff822280c8);
+  return;
 }
 

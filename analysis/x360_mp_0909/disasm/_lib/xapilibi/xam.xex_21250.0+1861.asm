@@ -37,6 +37,10 @@
   082CB95C8  4E800420             bctr
 
 ; 082CB95CC  XamUserGetName  (line unknown)
+  082CB95CC  3D608200             lis r11,-0x7e00
+  082CB95D0  816B062C             lwz r11,0x62c(r11)
+  082CB95D4  7D6903A6             mtspr CTR,r11
+  082CB95D8  4E800420             bctr
 
 ; 082CB95DC  XamUserGetSigninState  (line unknown)
   082CB95DC  3D608200             lis r11,-0x7e00
@@ -69,6 +73,10 @@
   082CB9628  4E800420             bctr
 
 ; 082CB962C  XamEnumerate  (line unknown)
+  082CB962C  3D608200             lis r11,-0x7e00
+  082CB9630  816B0644             lwz r11,0x644(r11)
+  082CB9634  7D6903A6             mtspr CTR,r11
+  082CB9638  4E800420             bctr
 
 ; 082CB963C  XMsgInProcessCall  (line unknown)
   082CB963C  3D608200             lis r11,-0x7e00
@@ -77,6 +85,10 @@
   082CB9648  4E800420             bctr
 
 ; 082CB964C  XamShowMarketplaceDownloadItemsUI  (line unknown)
+  082CB964C  3D608200             lis r11,-0x7e00
+  082CB9650  816B064C             lwz r11,0x64c(r11)
+  082CB9654  7D6903A6             mtspr CTR,r11
+  082CB9658  4E800420             bctr
 
 ; 082CB965C  XamShowGameVoiceChannelUI  (line unknown)
   082CB965C  3D608200             lis r11,-0x7e00
@@ -109,6 +121,10 @@
   082CB96A8  4E800420             bctr
 
 ; 082CB96AC  XamShowMarketplaceUI  (line unknown)
+  082CB96AC  3D608200             lis r11,-0x7e00
+  082CB96B0  816B0664             lwz r11,0x664(r11)
+  082CB96B4  7D6903A6             mtspr CTR,r11
+  082CB96B8  4E800420             bctr
 
 ; 082CB96BC  XamShowDeviceSelectorUI  (line unknown)
   082CB96BC  3D608200             lis r11,-0x7e00
@@ -129,6 +145,10 @@
   082CB96E8  4E800420             bctr
 
 ; 082CB96EC  XamShowDirtyDiscErrorUI  (line unknown)
+  082CB96EC  3D608200             lis r11,-0x7e00
+  082CB96F0  816B0674             lwz r11,0x674(r11)
+  082CB96F4  7D6903A6             mtspr CTR,r11
+  082CB96F8  4E800420             bctr
 
 ; 082CB96FC  XamLaunchNewImage  (line unknown)
   082CB96FC  3D608200             lis r11,-0x7e00
@@ -161,6 +181,10 @@
   082CB9748  4E800420             bctr
 
 ; 082CB974C  XamContentDelete  (line unknown)
+  082CB974C  3D608200             lis r11,-0x7e00
+  082CB9750  816B068C             lwz r11,0x68c(r11)
+  082CB9754  7D6903A6             mtspr CTR,r11
+  082CB9758  4E800420             bctr
 
 ; 082CB975C  XamContentClose  (line unknown)
   082CB975C  3D608200             lis r11,-0x7e00
@@ -193,6 +217,10 @@
   082CB97A8  4E800420             bctr
 
 ; 082CB97AC  XamBackgroundDownloadItemGetHistoryStatus  (line unknown)
+  082CB97AC  3D608200             lis r11,-0x7e00
+  082CB97B0  816B06A4             lwz r11,0x6a4(r11)
+  082CB97B4  7D6903A6             mtspr CTR,r11
+  082CB97B8  4E800420             bctr
 
 ; 082CB97BC  XamBackgroundDownloadItemGetStatus  (line unknown)
   082CB97BC  3D608200             lis r11,-0x7e00
@@ -273,6 +301,10 @@
   082CB9888  4E800420             bctr
 
 ; 082CB988C  XamShowMessageBoxUIEx  (line unknown)
+  082CB988C  3D608200             lis r11,-0x7e00
+  082CB9890  816B06DC             lwz r11,0x6dc(r11)
+  082CB9894  7D6903A6             mtspr CTR,r11
+  082CB9898  4E800420             bctr
 
 ; 082CB989C  XGetAVPack  (line unknown)
   082CB989C  3D608200             lis r11,-0x7e00
@@ -281,3 +313,7 @@
   082CB98A8  4E800420             bctr
 
 ; 082CB98AC  XamTerminateTitle  (line unknown)
+  082CB98AC  3D608200             lis r11,-0x7e00
+  082CB98B0  816B06E4             lwz r11,0x6e4(r11)
+  082CB98B4  7D6903A6             mtspr CTR,r11
+  082CB98B8  4E800420             bctr

@@ -3,6 +3,30 @@
 ; 082404FA0  CL_DevGuiFrame  (client/cl_devgui.cpp:48)
   082404FA0  4E800020             blr
 
+; 082404FA8  CL_CreateDevGui  (client/cl_devgui.cpp:178)
+  082404FA8  7D8802A6             mfspr r12,LR
+  082404FAC  9181FFF8             stw r12,-0x8(r1)
+  082404FB0  9421FFA0             stwu r1,-0x60(r1)
+  082404FB4  484C409D             bl 0x828c9050
+  082404FB8  3D608204             lis r11,-0x7dfc
+  082404FBC  38600000             li r3,0x0
+  082404FC0  388B06F0             addi r4,r11,0x6f0
+  082404FC4  482600E5             bl 0x826650a8
+  082404FC8  3D408204             lis r10,-0x7dfc
+  082404FCC  38600000             li r3,0x0
+  082404FD0  388A06DC             addi r4,r10,0x6dc
+  082404FD4  482600D5             bl 0x826650a8
+  082404FD8  3D208204             lis r9,-0x7dfc
+  082404FDC  38600000             li r3,0x0
+  082404FE0  388906C8             addi r4,r9,0x6c8
+  082404FE4  482600C5             bl 0x826650a8
+  082404FE8  48367B21             bl 0x8276cb08
+  082404FEC  4BFD7A75             bl 0x823dca60
+  082404FF0  38210060             addi r1,r1,0x60
+  082404FF4  8181FFF8             lwz r12,-0x8(r1)
+  082404FF8  7D8803A6             mtspr LR,r12
+  082404FFC  4E800020             blr
+
 ; 082ABA760  `dynamic_initializer_for_'COSINE_MELEE_ORIENT_ANGLE''  (bgame/bg_public.h:195)
   082ABA760  7D8802A6             mfspr r12,LR
   082ABA764  9181FFF8             stw r12,-0x8(r1)

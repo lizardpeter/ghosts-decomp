@@ -336,6 +336,7 @@ va	type	value
 0820049C4	string	Customization not always loaded for default package %i (%s%s)
 082004A08	string	(S_CUSTOMIZATION_DEFAULT_INDEX != customizationPackageIndex) || packageData->alwaysLoaded
 082004A68	string	Customization has not been enabled, validation will be using invalid data
+082004AB4	string	*src == '\\0'
 082004AC4	string	%s  (destsize) = %i
 082004AD8	string	(destsize >= 1)
 082004AF8	string	e:\\jenkins\\workspace\\iw6_validate_code\\iw6\\code_source\\src\\universal/q_shared.h
@@ -1892,6 +1893,7 @@ va	type	value
 082016530	string	hksi_lua_settop
 082016540	string	VM_PSEUDOINDEXBOUNDS < index
 082016560	string	lua_settop: index out of bounds
+082016580	string	n >= 0
 082016588	string	Attempt to pop a negative number of items from the stack.
 0820165C4	string	hksi_lua_pop
 0820165D4	string	hksi_lua_pushvalue
@@ -2177,6 +2179,7 @@ va	type	value
 082019864	string	hksi_luaL_prepbuffer
 08201987C	string	b != NULL
 082019888	string	Parameter 'b' must be a valid luaL_Buffer pointer
+0820198BC	string	n < 256
 0820198C4	string	n cannot be greater than 255
 0820198E4	string	n must be non-negative
 0820198FC	string	hksi_hks_pushcclosure
@@ -2624,6 +2627,7 @@ va	type	value
 08201D2BC	string	too many nested functions
 08201D2D8	string	=(load)
 08201D2E0	string	tostring did not return a string to print
+08201D318	string	, R(%d)
 08201D320	string	debug_inspect
 08201D330	string	bytecode
 08201D33C	string	disassembly
@@ -6762,9 +6766,6 @@ va	type	value
 0820444F8	string	weapon.scopeVariation < MAX_SCOPE_VARIATIONS
 082044528	string	weapon.weaponVariation < NUM_WEAP_ALTMODELS
 082044554	string	attachment4 == NULL
-082044568	string	+camo
-082044570	string	_camo
-082044578	string	+scope
 082044580	string	_scope
 082044588	string	zoomLvl doesn't index WEAPON_VZSCOPE_MAXFOVS  %i not in [0, %i)
 0820445C8	string	BG_GetEquippedWeaponIndex( ps, weapon ) != -1
@@ -7808,6 +7809,7 @@ va	type	value
 08204CFF4	string	%s_MyParty
 08204D000	string	%s_EnemyTeam
 08204D010	string	spectatedPlayerNum doesn't index MAX_CHARACTERS  %i not in [0, %i)
+08204D054	string	rFlags
 08204D060	string	e:\\jenkins\\workspace\\iw6_validate_code\\iw6\\code_source\\src\\cgame_mp\\../qcommon/com_bsp_api.h
 08204D0C0	string	primaryLightIndex doesn't index comWorld.primaryLightCount  %i not in [0, %i)
 08204D110	string	es->clientNum doesn't index MAX_CHARACTERS  %i not in [0, %i)
@@ -8934,6 +8936,7 @@ va	type	value
 082057B9C	string	Draw model previewer bone information
 082057BC4	string	modPrvDrawAxis
 082057BD4	string	Draw the model previewer axes
+082057BF4	string	modPrvLod
 082057C00	string	Model previewer level of detail
 082057C20	string	modPrvCenterOffset
 082057C34	string	Model previewer center offset
@@ -9143,7 +9146,7 @@ va	type	value
 0820595CC	string	PLATFORM_HOLD_BREATH
 0820595E4	string	+holdbreath
 0820595F0	string	PLATFORM_HYBRID_TOGGLE
-082059608	string	+melee
+082059609	string	melee
 082059610	string	PLATFORM_THERMAL_TOGGLE
 082059628	string	cgameGlob->invalidCmdHintType == INVALID_CMD_NONE
 08205965C	string	blinkInterval > 0
@@ -10970,6 +10973,7 @@ va	type	value
 08206B7E8	string	Discarding input from controller %i since the mapped client (%i) isn't active 
 08206B838	string	savegame_error_mp
 08206B84C	string	menu_resetstats_warning
+08206B864	string	devgui 
 08206B86C	string	devgui
 08206B874	string	physicalAxis >= 0 && physicalAxis < GPAD_PHYSAXIS_COUNT
 08206B8AD	string	CL_GamepadEvent: bad axis %i
@@ -18791,6 +18795,7 @@ va	type	value
 0820C52F8	string	Javelin: *** Exceeded climb angle *** 
 0820C5320	string	dot:%.2f frac:%.2f =%.0f/%.0f 
 0820C5340	string	dot:%.2f (%.0f > %.0f) 
+0820C5358	string	dot:%.2f 
 0820C5367	string	aent->missile.nonGrenade.stage == MISSILESTAGE_DESCENT
 0820C53A0	string	Jav:%s h:%.0f/%.0f dist 2d:%.0f 3d:%.0f 
 0820C53D0	string	Javelin: softlaunch 
@@ -20982,6 +20987,7 @@ va	type	value
 0820DA868	string	E:\\Jenkins\\workspace\\iw6_validate_code\\iw6\\code_source\\src\\qcommon\\com_ffotd.cpp
 0820DA8C0	string	!TaskManager_TaskIsInProgress( &storageTasks, TASK_GETTINGFFOTD )
 0820DA904	string	Unable to retrieve FFotD: %d 
+0820DA924	string	No FFotD 
 0820DA930	string	Fetched FFotD 
 0820DA940	string	Insufficient space for FFotD 
 0820DA960	string	FFotD segment was %i bytes of %i bytes 
@@ -21592,6 +21598,7 @@ va	type	value
 0820E10C8	string	status,code,plat,exe,stamp
 0820E10E8	string	Success
 0820E10F0	string	Failure
+0820E1104	string	%s,%d,
 0820E1110	string	whitelistlog_failure.csv
 0820E112C	string	whitelistlog_success.csv
 0820E1148	string	Couldn't acquire lobby service for whitelist logging 
@@ -21762,6 +21769,7 @@ va	type	value
 0820E2770	string	Com_SyncThreads
 0820E2780	string	begin <= end
 0820E2790	string	 [log blk T%.2f (C%.2f) ms] 
+0820E27B0	string	[%10i] 
 0820E27B8	string	!Con_IsNotifyChannel( channel )
 0820E27D8	string	0123456789ABCDEF
 0820E27EC	string	^1Error: 
@@ -22073,6 +22081,8 @@ va	type	value
 0820E5004	string	virtual memory leak of %d bytes
 0820E5024	string	Comparing two equal pointers
 0820E5044	string	%*s%-*s %*s%*.1f 
+0820E5058	string	%-*s %*s%*.1f%*s%*.1f 
+0820E5070	string	%*s %*s%*.6s 
 0820E5080	string	------------------------------
 0820E50A0	string	name[0]
 0820E50A8	string	g_mem_track_count < MAX_MEM_TRACK
@@ -23879,7 +23889,6 @@ va	type	value
 0820F9E54	string	prefetchsound
 0820F9E64	string	playsoundatviewheight
 0820F9E7C	string	playsound
-0820F9E88	string	useby
 0820F9E90	string	getdebugeye
 0820F9E9C	string	getshootatpos
 0820F9EAC	string	getcentroid
@@ -61377,6 +61386,7 @@ va	type	value
 0821BC2D8	string	%s%s %d %s 
 0821BC2E4	string	%s // %s%s, line %d
 0821BC2F8	string	<removed thread> 
+0821BC314	string	@ %d 
 0821BC31C	string	<frozen thread> 
 0821BC338	string	!scrParserGlob.opcodeLookup[i].profileTime
 0821BC364	string	codePos && codePos != &g_EndPos
@@ -61529,6 +61539,7 @@ va	type	value
 0821BDFD4	string	<BINARY>
 0821BDFE0	string	<EMPTYSTRING>
 0821BDFF0	string	<LONGSTRING>
+0821BE000	string	<NULL>
 0821BE008	string	scrCompilePub.canonicalStringForOrigin
 0821BE030	string	!(scrStringGlob.hashTable[prev].status_next & HASH_NEXT_MASK)
 0821BE070	string	!(hash & HASH_STAT_MASK)
@@ -62582,6 +62593,7 @@ va	type	value
 0821CB4F0	string	type doesn't index BOT_SCR_GOAL_COUNT  %i not in [0, %i)
 0821CB52C	string	type doesn't index BOT_PERSONALITY_COUNT  %i not in [0, %i)
 0821CB568	string	pWeaponDef
+0821CB574	string	pszText
 0821CB57C	string	botInfoFlag > 0
 0821CB58C	string	flag < BOT_SCR_FLAG_COUNT
 0821CB5A8	string	speed >= 0.0f && speed <= 1.0f
@@ -64478,6 +64490,7 @@ va	type	value
 0821E0BA4	string	alias0
 0821E0BB0	string	(i >= ((0 + 8) + 32) && i < ((0 + 8) + 32) + (SND_TRACK_COUNT + 8))
 0821E0BF4	string	SDI_CreateVoiceEngine : hr = %08x error = %d (%08x) 
+0821E0C2C	string	%s  (hr) = %i
 0821E0C3C	string	(((HRESULT)(hr) >= 0))
 0821E0C54	string	maxLocalTalkers + maxRemoteTalkers <= 22
 0821E0C80	string	Increasing the number of talkers requires more XAudio2 memory
@@ -64897,6 +64910,8 @@ va	type	value
 0821E47C0	string	LUA_MENU_COD_ANYWHERE_ENTER_ACCOUNT_NAME
 0821E47EC	string	LUA_MENU_COD_ANYWHERE_ENTER_EMAIL
 0821E4810	string	LUA_MENU_COD_ANYWHERE_ENTER_PASSWORD
+0821E4838	string	90210
+0821E4844	string	01-01-1970
 0821E4850	string	Last Name
 0821E485C	string	First Name
 0821E4868	string	(%d) CODAnywhere - Error - Create Account - Failed %d 
@@ -65944,6 +65959,7 @@ va	type	value
 0821ED494	string	000.000.000.000
 0821ED4A4	string	%s - %s
 0821ED4AC	string	EXE_COD_MULTIPLAYER
+0821ED4C0	string	box_x
 0821ED4C8	string	box_empty
 0821ED4D4	string	box_check
 0821ED4E0	string	PLATFORM_UI_FEEDER_SECONDARY_CONTROLLER_PLUGIN
@@ -66844,6 +66860,7 @@ va	type	value
 0821F6134	string	( p - string ) >= 0
 0821F6148	string	#0-+ 
 0821F6150	string	Blackbox format string '%s' does not contain the proper sequence of key and value pairs: %s 
+0821F61B0	string	:   ,
 0821F61B8	string	dmap != NULL
 0821F61C8	string	blockpool->pool
 0821F61D8	string	blockpool
@@ -67826,6 +67843,7 @@ va	type	value
 0821FF608	string	z >= 0.0f && z <= max
 0821FF620	string	y >= 0.0f && y <= max
 0821FF638	string	x >= 0.0f && x <= max
+0821FF650	string	max > 0.0f
 0821FF65C	string	w >= min && w <= max
 0821FF674	string	((flags & (1 << 8)) || CanKeepStringPointer( value ))
 0821FF6AC	string	Dvar_RegisterString null value for '%s' 
@@ -70697,6 +70715,8 @@ va	type	value
 08221C61C	string	contactArray
 08221C634	string	g->body || dGeomIsSpace( g )
 08221C658	string	geomClass not in [dFirstUserClass, dLastUserClass]  %i not in [%i, %i]
+08221C6A0	string	!newBody
+08221C6AC	string	newBody
 08221C6B4	string	sizeof( this->user_data ) >= size  %i, %i
 08221C6E0	string	class_num not in [dFirstUserClass, dLastUserClass]  %i not in [%i, %i]
 08221C738	string	sizeof( ( reinterpret_cast< dxUserGeom * >( 0 ) )->user_data ) >= c->bytes  %i, %i
@@ -70737,6 +70757,13 @@ va	type	value
 08221CCB0	string	g1 && g2 && callback
 08221CCF0	string	E:\\Jenkins\\workspace\\iw6_validate_code\\iw6\\code_source\\src\\physics\\ode\\src\\collision_std.cpp
 08221CD50	string	lx >= 0 && ly >= 0 && lz >= 0
+08221CD7C	string	%s  (lz) = %g
+08221CD8C	string	(lz > 0)
+08221CD98	string	%s  (ly) = %g
+08221CDA8	string	(ly > 0)
+08221CDB4	string	%s  (lx) = %g
+08221CDC4	string	(lx > 0)
+08221CDD0	string	newBox
 08221CDD8	string	lx > 0 && ly > 0 && lz > 0
 08221CDF4	string	g->type == dBoxClass
 08221CE0C	string	maxc > 0
@@ -70931,12 +70958,17 @@ va	type	value
 08221F138	string	!IS_NAN((R + 8)[0]) && !IS_NAN((R + 8)[1]) && !IS_NAN((R + 8)[2])
 08221F180	string	!IS_NAN((R + 4)[0]) && !IS_NAN((R + 4)[1]) && !IS_NAN((R + 4)[2])
 08221F1C4	string	!IS_NAN((R)[0]) && !IS_NAN((R)[1]) && !IS_NAN((R)[2])
+08221F1FC	string	b && R
 08221F208	string	!IS_NAN((quat)[0]) && !IS_NAN((quat)[1]) && !IS_NAN((quat)[2]) && !IS_NAN((quat)[3])
 08221F260	string	!IS_NAN(pz)
 08221F26C	string	!IS_NAN(py)
 08221F278	string	!IS_NAN(px)
 08221F288	string	E:\\Jenkins\\workspace\\iw6_validate_code\\iw6\\code_source\\src\\physics\\ode\\src\\odemath.cpp
 08221F2E0	string	ODE: vector has zero size
+08221F2FC	string	!IS_NAN(k)
+08221F308	string	%s  (n[2]) = %g
+08221F318	string	(a > 0)
+08221F320	string	n && p && q
 08221F330	string	E:\\Jenkins\\workspace\\iw6_validate_code\\iw6\\code_source\\src\\physics\\ode\\src\\quickstep.cpp
 08221F394	string	Orientation
 08221F3A8	string	Hinge
@@ -77110,7 +77142,7 @@ va	type	value
 082265660	string	opaque1
 082265668	string	lightmap
 082265674	string	opaque
-0822657E0	string	E:\\Jenkins\\workspace\\iw6_validate_code\\iw6\\code_source\\src\\gfx_d3d\\rb_draw3d.cpp
+0822657DE	string	!XE:\\Jenkins\\workspace\\iw6_validate_code\\iw6\\code_source\\src\\gfx_d3d\\rb_draw3d.cpp
 082265834	string	drawListID < ARRAY_COUNT( s_drawListCommandNames )
 082265868	string	%s  (gfxCmdBufSourceState.viewMode) = %i
 082265894	string	(gfxCmdBufSourceState.viewMode == VIEW_MODE_3D)
@@ -79258,7 +79290,7 @@ va	type	value
 0822B98D8	string	session invite
 0822B98E8	string	bdSessionInvite::deserialize
 0822B9908	string	E:\\Jenkins\\workspace\\iw6_validate_code\\iw6\\code_source\\DemonWare\\bdLobby\\bdMatchMaking\\bdSessionInvite.cpp
-0822B99DC	string	m_requestingUCDService != (0)
+0822B99DB	string	0m_requestingUCDService != (0)
 0822B9A00	string	Cannot deserialize and use bdUCDPublicKeyInfo with a NULL m_requestingUCDService
 0822B9A54	string	bdUCDPublicKeyInfo
 0822B9A68	string	bdUCDPublicKeyInfo::deserialize
@@ -79554,6 +79586,7 @@ va	type	value
 0822C0288	string	bdCookieEchoChunk::deserialize
 0822C02A8	string	Invalid cookie echo.
 0822C02C0	string	E:\\Jenkins\\workspace\\iw6_validate_code\\iw6\\code_source\\DemonWare\\bdConnection\\bdPacket\\bdCookieEchoChunk.cpp
+0822C03F0	string	m_currentSize == totalBytesWritten
 0822C0414	string	Packet size miscalculation.
 0822C0430	string	Encrypted data section size too big to fit in bdUInt16.
 0822C0468	string	Buffer not big enough for all chunks.
@@ -79568,6 +79601,7 @@ va	type	value
 0822C08EC	string	bdSAckChunk::deserialize
 0822C0908	string	E:\\Jenkins\\workspace\\iw6_validate_code\\iw6\\code_source\\DemonWare\\bdConnection\\bdPacket\\bdSAckChunk.cpp
 0822C0970	string	bdConnection/chunks
+0822C0988	string	rsa_import %s
 0822C0998	string	tiger
 0822C09A0	string	rsakey
 0822C09A8	string	E:\\Jenkins\\workspace\\iw6_validate_code\\iw6\\code_source\\DemonWare\\bdCore\\bdCrypto\\bdRSAKey.cpp
@@ -79679,7 +79713,6 @@ va	type	value
 0822C1B30	string	Invalid error code.
 0822CC5A4	string	rijndael
 0822D0E98	string	0123456789
-082539C17	string	pHtId
 082DFFC4C	string	<unknown>
 082E01EA0	string	LEVEL_1
 082E01EC3	string	xLEVEL_1A

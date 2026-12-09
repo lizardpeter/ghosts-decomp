@@ -2,21 +2,161 @@
 
 // 0823599E8  R_StableSortSurfs_All<GfxSortFlareSurfsInterface,GfxFlareSurf>  (gfx_d3d/r_sortsurfs.h:17)
 
-void R_StableSortSurfs_All<GfxSortFlareSurfsInterface,GfxFlareSurf>(void)
+ulonglong R_StableSortSurfs_All<GfxSortFlareSurfsInterface,GfxFlareSurf>
+                    (undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e500();
+  ushort uVar1;
+  ushort *puVar2;
+  int iVar3;
+  undefined4 *puVar4;
+  uint uVar5;
+  ulonglong uVar6;
+  longlong lVar7;
+  longlong lVar8;
+  uint uVar9;
+  ushort *puVar10;
+  undefined4 *puVar11;
+  ulonglong uVar12;
+  uint uVar13;
+  undefined4 *puVar14;
+  ushort *puVar15;
+  uint uVar16;
+  ulonglong uVar17;
+  ulonglong uVar18;
+  longlong lVar19;
+  ushort local_480 [2];
+  uint auStack_47c [287];
+  
+  puVar4 = (undefined4 *)FUN_82c7e500();
+  if (puVar4 == (undefined4 *)0x0) {
+    MyAssertHandler(0xffffffff820121f8,0x1e,0,0xffffffff82000c0c,0xffffffff82004af0);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff820121f8,0x1f,0,0xffffffff82000c0c,0xffffffff820121f0);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    return 0;
+  }
+  uVar13 = 0x13a0;
+  uVar12 = 0;
+  uVar17 = 0;
+  uVar16 = 0;
+  if ((param_2 & 0xffffffff) != 0) {
+    puVar15 = local_480;
+    puVar14 = puVar4;
+    do {
+      uVar5 = Material_GetSortedIndex(*puVar14);
+      if (uVar5 != uVar13) {
+        uVar6 = 0;
+        uVar17 = uVar12;
+        uVar18 = uVar12;
+        uVar13 = uVar5;
+        if ((uVar12 & 0xffffffff) != 0) {
+          do {
+            uVar17 = (uVar18 + uVar6 & 0xffffffff) >> 1;
+            uVar9 = (uint)*(ushort *)((int)local_480 + (int)(uVar17 << 3));
+            if (uVar9 < uVar5) {
+              uVar6 = uVar17 + 1;
+              uVar17 = uVar18;
+            }
+            else if (uVar9 <= uVar5) goto LAB_82359b58;
+            uVar18 = uVar17;
+          } while (uVar6 != (uVar17 & 0xffffffff));
+        }
+        if (0x5f < (uVar12 & 0xffffffff)) {
+          MyAssertHandler(0xffffffff820121f8,0x35,0,0xffffffff82000c0c,0xffffffff820121c4);
+        }
+        uVar18 = uVar12;
+        if ((uVar17 & 0xffffffff) < (uVar12 & 0xffffffff)) {
+          lVar7 = uVar12 - uVar17;
+          puVar10 = puVar15 + 4;
+          do {
+            puVar2 = puVar10 + -8;
+            uVar18 = uVar18 - 1;
+            puVar10 = puVar10 + -4;
+            *(undefined8 *)puVar10 = *(undefined8 *)puVar2;
+            lVar7 = lVar7 + -1;
+          } while (lVar7 != 0);
+        }
+        iVar3 = (int)((uVar18 & 0xffffffff) << 3);
+        uVar12 = uVar12 + 1;
+        puVar15 = puVar15 + 4;
+        *(short *)((int)local_480 + iVar3) = (short)uVar5;
+        *(short *)((int)auStack_47c + iVar3 + -2) = (short)uVar16;
+        uVar17 = uVar18;
+      }
+LAB_82359b58:
+      puVar14 = puVar14 + 7;
+      *(uint *)((int)auStack_47c + (int)((uVar17 & 0xffffffff) << 3)) = uVar16;
+      uVar16 = uVar16 + 1;
+    } while ((ulonglong)uVar16 < (param_2 & 0xffffffff));
+    if ((uVar12 & 0xffffffff) != 0) goto LAB_82359b98;
+  }
+  MyAssertHandler(0xffffffff820121f8,0x4a,0,0xffffffff82000c0c,0xffffffff820121b8);
+LAB_82359b98:
+  uVar17 = 0;
+  uVar18 = 0;
+  puVar15 = local_480;
+  do {
+    uVar16 = (uint)puVar15[1];
+    uVar1 = *puVar15;
+    uVar13 = *(uint *)(puVar15 + 2);
+    lVar7 = uVar18 * 0x1c + param_3;
+    puVar14 = puVar4 + uVar16 * 7;
+    do {
+      uVar5 = Material_GetSortedIndex(*puVar14);
+      if (uVar1 == uVar5) {
+        puVar11 = puVar14 + -1;
+        lVar8 = lVar7 + -4;
+        lVar19 = 7;
+        do {
+          puVar11 = puVar11 + 1;
+          lVar8 = lVar8 + 4;
+          *(undefined4 *)lVar8 = *puVar11;
+          lVar19 = lVar19 + -1;
+        } while (lVar19 != 0);
+        uVar18 = uVar18 + 1;
+        lVar7 = lVar7 + 0x1c;
+      }
+      uVar16 = uVar16 + 1;
+      puVar14 = puVar14 + 7;
+    } while (uVar16 <= uVar13);
+    uVar17 = uVar17 + 1;
+    puVar15 = puVar15 + 4;
+  } while ((uVar17 & 0xffffffff) != (uVar12 & 0xffffffff));
+  if ((uVar18 & 0xffffffff) != (param_2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff820121f8,0x5e,0,0xffffffff82000c0c,0xffffffff820121a4);
+  }
+  return uVar18;
 }
 
 
 // 082359638  Material_GetSortedIndex  (gfx_d3d/r_material_inline.h:130)
 
-void Material_GetSortedIndex(void)
+ulonglong Material_GetSortedIndex(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  ulonglong uVar1;
+  undefined4 *puVar3;
+  undefined4 *puVar4;
+  undefined8 uVar2;
+  
+  puVar3 = (undefined4 *)FUN_82c7e52c();
+  if (puVar3 == (undefined4 *)0x0) {
+    MyAssertHandler(0xffffffff820118d0,0x8d,0,0xffffffff82000c0c,0xffffffff8201211c);
+  }
+  uVar1 = *(ulonglong *)(puVar3 + 4) >> 0x1d & 0xfff;
+  if (uVar1 == 0xfff) {
+    MyAssertHandler(0xffffffff820118d0,0x8f,0,0xffffffff820120b8,0xffffffff820120d8,*puVar3);
+  }
+  puVar4 = (undefined4 *)R_GetSortedMaterial(uVar1);
+  if (puVar4 != puVar3) {
+    puVar4 = (undefined4 *)R_GetSortedMaterial(uVar1);
+    uVar2 = va(0xffffffff820120ac,*puVar4,*puVar3);
+    MyAssertHandler(0xffffffff820118d0,0x90,0,0xffffffff82001044,0xffffffff82012080,uVar2);
+  }
+  return uVar1;
 }
 
 
@@ -42,13 +182,12 @@ void R_BeginFlareSurfs(undefined4 *param_1)
       in_cr0 = 2;
     }
   } while (!(bool)(in_cr0 >> 1 & 1));
-  if (uVar1 == 0) {
-    DAT_82e79da8 = DAT_84cd55a4;
-    *param_1 = &DAT_82e79da8;
-    return;
+  if (uVar1 != 0) {
+    MyAssertHandler(0xffffffff82012120,0x13c,0,0xffffffff82000c0c,0xffffffff82012170);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff82012120,0x13c,0,0xffffffff82000c0c,0xffffffff82012170);
+  DAT_82e79da8 = DAT_84cd55a4;
+  *param_1 = &DAT_82e79da8;
+  return;
 }
 
 
@@ -57,8 +196,34 @@ void R_BeginFlareSurfs(undefined4 *param_1)
 void R_EndFlareSurfs(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  uint uVar1;
+  undefined4 *puVar2;
+  char in_RESERVE;
+  byte in_cr0;
+  
+  puVar2 = (undefined4 *)FUN_82c7e528();
+  if ((undefined4 *)*puVar2 != &DAT_82e79da8) {
+    MyAssertHandler(0xffffffff82012120,0x15c,0,0xffffffff82000c0c,0xffffffff82012180);
+  }
+  *puVar2 = 0;
+  DAT_84cd55a4 = DAT_82e79da8;
+  do {
+    uVar1 = DAT_84cd55a8;
+    if (DAT_84cd55a8 != 1) {
+      if (in_RESERVE != '\0') {
+        DAT_84cd55a8 = storeWordConditionalIndexed((ulonglong)DAT_84cd55a8,0,0xffffffff84cd55a8);
+      }
+      break;
+    }
+    if (in_RESERVE != '\0') {
+      DAT_84cd55a8 = storeWordConditionalIndexed(0,0,0xffffffff84cd55a8);
+      in_cr0 = 2;
+    }
+  } while (!(bool)(in_cr0 >> 1 & 1));
+  if (uVar1 == 0) {
+    MyAssertHandler(0xffffffff82012120,0x16e,0,0xffffffff82000c0c,0xffffffff82012178);
+  }
+  return;
 }
 
 
@@ -89,8 +254,30 @@ void R_AddFlareSurf(uint *param_1,undefined4 param_2,undefined8 param_3,undefine
 void R_EmitFlareSurfs(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  int iVar2;
+  ushort uVar3;
+  ulonglong uVar4;
+  ulonglong uVar5;
+  
+  iVar2 = FUN_82c7e52c();
+  uVar4 = (ulonglong)DAT_84cd55a4;
+  DAT_84cd55a4 = 0;
+  if (*(int *)(iVar2 + 0xca8) == 0) {
+    iVar1 = *(int *)(DAT_84b4ba34 + 0x51f0);
+    uVar5 = (ulonglong)*(uint *)(iVar1 + 0xe00);
+    if (0x7f < (uVar5 + uVar4 & 0xffffffff)) {
+      R_WarnOncePerFrame(0x51);
+      uVar5 = (ulonglong)*(uint *)(iVar1 + 0xe00);
+      uVar4 = 0x80 - uVar5;
+    }
+    *(short *)(iVar2 + 0xe30) = (short)uVar5;
+    uVar3 = R_StableSortSurfs_All<GfxSortFlareSurfsInterface,GfxFlareSurf>
+                      (0xffffffff84cd4600,uVar4,*(int *)(iVar1 + 0xe00) * 0x1c + iVar1);
+    *(ushort *)(iVar2 + 0xe32) = uVar3;
+    *(uint *)(iVar1 + 0xe00) = (uint)uVar3 + *(int *)(iVar1 + 0xe00);
+  }
+  return;
 }
 
 
@@ -100,7 +287,6 @@ void R_GetSortedMaterial(uint param_1)
 
 {
   if (DAT_84aefc8c <= param_1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82011ff0,0x746,0,0xffffffff82012040,param_1);
   }
   DB_GetMaterialAtIndex((&DAT_84aed480)[param_1]);

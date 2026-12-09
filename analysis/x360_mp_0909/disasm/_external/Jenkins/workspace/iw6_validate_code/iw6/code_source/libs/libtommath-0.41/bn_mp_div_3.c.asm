@@ -3,3 +3,69 @@
 ; 082C7D9A8  mp_div_3  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtommath-0.41/bn_mp_div_3.c:21)
   082C7D9A8  7D8802A6             mfspr r12,LR
   082C7D9AC  48000B81             bl 0x82c7e52c
+  082C7D9B0  9421FF80             stwu r1,-0x80(r1)
+  082C7D9B4  7C7F1B78             or r31,r3,r3
+  082C7D9B8  38610050             addi r3,r1,0x50
+  082C7D9BC  7C9D2378             or r29,r4,r4
+  082C7D9C0  7CBE2B78             or r30,r5,r5
+  082C7D9C4  809F0000             lwz r4,0x0(r31)
+  082C7D9C8  4BFFE331             bl 0x82c7bcf8
+  082C7D9CC  2F030000             cmpwi cr6,r3,0x0
+  082C7D9D0  409A00C4             bne cr6,0x82c7da94
+  082C7D9D4  815F0000             lwz r10,0x0(r31)
+  082C7D9D8  39600000             li r11,0x0
+  082C7D9DC  813F0008             lwz r9,0x8(r31)
+  082C7D9E0  34CAFFFF             subic. r6,r10,0x1
+  082C7D9E4  91410050             stw r10,0x50(r1)
+  082C7D9E8  91210058             stw r9,0x58(r1)
+  082C7D9EC  41800074             blt 0x82c7da60
+  082C7D9F0  3D400555             lis r10,0x555
+  082C7D9F4  54C7103A             rlwinm r7,r6,0x2,0x0,0x1d
+  082C7D9F8  38800003             li r4,0x3
+  082C7D9FC  61455555             ori r5,r10,0x5555
+LAB_82c7da00:
+  082C7DA00  815F000C             lwz r10,0xc(r31)
+  082C7DA04  7969E0E4             rldicr r9,r11,0x1c,0x23
+  082C7DA08  7D07502E             lwzx r8,r7,r10
+  082C7DA0C  7D0B4B78             or r11,r8,r9
+  082C7DA10  2B2B0003             cmpldi cr6,r11,0x3
+  082C7DA14  41980030             blt cr6,0x82c7da44
+  082C7DA18  7D4B29D2             mulld r10,r11,r5
+  082C7DA1C  794A2702             rldicl r10,r10,0x24,0x1c
+  082C7DA20  1D2AFFFD             mulli r9,r10,-0x3
+  082C7DA24  7D695A14             add r11,r9,r11
+  082C7DA28  2B2B0003             cmpldi cr6,r11,0x3
+  082C7DA2C  4198001C             blt cr6,0x82c7da48
+  082C7DA30  7D2B2392             divdu r9,r11,r4
+  082C7DA34  1D09FFFD             mulli r8,r9,-0x3
+  082C7DA38  7D685A14             add r11,r8,r11
+  082C7DA3C  7D495214             add r10,r9,r10
+  082C7DA40  48000008             b 0x82c7da48
+LAB_82c7da44:
+  082C7DA44  39400000             li r10,0x0
+LAB_82c7da48:
+  082C7DA48  8121005C             lwz r9,0x5c(r1)
+  082C7DA4C  5548003E             rlwinm r8,r10,0x0,0x0,0x1f
+  082C7DA50  34C6FFFF             subic. r6,r6,0x1
+  082C7DA54  7D07492E             stwx r8,r7,r9
+  082C7DA58  38E7FFFC             subi r7,r7,0x4
+  082C7DA5C  4080FFA4             bge 0x82c7da00
+LAB_82c7da60:
+  082C7DA60  2B1E0000             cmplwi cr6,r30,0x0
+  082C7DA64  419A0008             beq cr6,0x82c7da6c
+  082C7DA68  917E0000             stw r11,0x0(r30)
+LAB_82c7da6c:
+  082C7DA6C  2B1D0000             cmplwi cr6,r29,0x0
+  082C7DA70  419A0018             beq cr6,0x82c7da88
+  082C7DA74  38610050             addi r3,r1,0x50
+  082C7DA78  4BFFBFB1             bl 0x82c79a28
+  082C7DA7C  7FA4EB78             or r4,r29,r29
+  082C7DA80  38610050             addi r3,r1,0x50
+  082C7DA84  4BFFE08D             bl 0x82c7bb10
+LAB_82c7da88:
+  082C7DA88  38610050             addi r3,r1,0x50
+  082C7DA8C  4BFF9F9D             bl 0x82c77a28
+  082C7DA90  38600000             li r3,0x0
+LAB_82c7da94:
+  082C7DA94  38210080             addi r1,r1,0x80
+  082C7DA98  48000AE4             b 0x82c7e57c

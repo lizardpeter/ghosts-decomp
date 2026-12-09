@@ -38,6 +38,23 @@ void SD_DecoderShutdown(void)
 }
 
 
+// 08288D138  SD_DecoderPreFrame  (snd/sd_decode.cpp:75)
+
+void SD_DecoderPreFrame(void)
+
+{
+  longlong lVar1;
+  longlong lVar2;
+  double dVar3;
+  
+  lVar1 = Sys_Microseconds();
+  lVar2 = Sys_Microseconds();
+  dVar3 = (double)__u64tod(lVar2 - lVar1);
+  DAT_82df5d38 = (float)dVar3;
+  return;
+}
+
+
 // 08288D188  SD_DecoderPostFrame  (snd/sd_decode.cpp:108)
 
 void SD_DecoderPostFrame(void)
@@ -57,12 +74,80 @@ void SD_DecoderPostFrame(void)
 
 // 08288DD78  SD_DecoderAllocate  (snd/sd_decode.cpp:142)
 
-void SD_DecoderAllocate(void)
+longlong SD_DecoderAllocate(undefined8 param_1,undefined8 param_2,longlong param_3,ulonglong param_4
+                           )
 
 {
-  FUN_82c7e51c();
-                    /* WARNING: Subroutine does not return */
+  char cVar1;
+  uint uVar2;
+  uint uVar3;
+  undefined4 *puVar4;
+  undefined4 uVar5;
+  ulonglong uVar6;
+  longlong lVar7;
+  uint uVar9;
+  char in_RESERVE;
+  byte in_cr0;
+  uint *puVar8;
+  
+  uVar5 = FUN_82c7e51c();
   Sys_ProfBeginNamedEvent(0xffff00,0xffffffff821e1d90);
+  uVar9 = 0;
+  do {
+    uVar6 = 0;
+    lVar7 = param_3;
+    if ((param_4 & 0xffffffff) != 0) {
+      do {
+        puVar8 = (uint *)lVar7;
+        if (*puVar8 == 0) {
+          do {
+            uVar2 = *puVar8;
+            if (uVar2 != 0) {
+              if (in_RESERVE != '\0') {
+                uVar3 = storeWordConditionalIndexed((ulonglong)uVar2,0,lVar7);
+                *puVar8 = uVar3;
+                in_cr0 = 2;
+              }
+              break;
+            }
+            if (in_RESERVE != '\0') {
+              uVar3 = storeWordConditionalIndexed(1,0,lVar7);
+              *puVar8 = uVar3;
+              in_cr0 = 2;
+            }
+          } while (!(bool)(in_cr0 >> 1 & 1));
+          if (uVar2 == 0) {
+            param_3 = (uVar6 + (uVar6 & 0x7fffffff) * 2 & 0xfffffff) * 0x10 + param_3;
+            puVar4 = (undefined4 *)param_3;
+            puVar4[2] = uVar5;
+            puVar4[5] = 0;
+            puVar4[3] = 0;
+            puVar4[4] = 0;
+            puVar4[6] = 0;
+            cVar1 = *(char *)((int)param_2 + 0x2c);
+            puVar4[8] = (int)cVar1;
+            if (*(int *)(&DAT_82d37038 + cVar1 * 0x30) == 0) {
+              MyAssertHandler(0xffffffff821e1788,0x13c,0,0xffffffff82000c0c,0xffffffff821e1998);
+            }
+            (**(code **)(&DAT_82d37038 + puVar4[8] * 0x30))(param_3,param_2);
+            sync(1);
+            *puVar4 = 2;
+            Sys_ProfEndNamedEvent();
+            return param_3;
+          }
+        }
+        uVar6 = uVar6 + 1;
+        lVar7 = lVar7 + 0x30;
+      } while ((uVar6 & 0xffffffff) < (param_4 & 0xffffffff));
+    }
+    SD_OutputForceWakeup();
+    Sys_Sleep(1);
+    uVar9 = uVar9 + 1;
+    if (3 < uVar9) {
+      Sys_ProfEndNamedEvent();
+      return 0;
+    }
+  } while( true );
 }
 
 
@@ -92,21 +177,38 @@ undefined8 SD_DecoderAllocate(undefined8 param_1,int param_2)
 
 // 08288D1D8  SD_DecoderFree  (snd/sd_decode.cpp:251)
 
-void SD_DecoderFree(void)
+void SD_DecoderFree(undefined4 *param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined4 uVar1;
+  
   Sys_ProfBeginNamedEvent(0xffff00,0xffffffff821e1808);
+  if (*(int *)(&DAT_82d37034 + param_1[8] * 0x30) == 0) {
+    MyAssertHandler(0xffffffff821e1788,0xfe,0,0xffffffff82000c0c,0xffffffff821e17d8);
+  }
+  uVar1 = (**(code **)(&DAT_82d37034 + param_1[8] * 0x30))(param_1);
+  param_1[2] = 0;
+  param_1[3] = 0;
+  param_1[5] = 1;
+  sync(1);
+  *param_1 = uVar1;
+  Sys_ProfEndNamedEvent();
+  return;
 }
 
 
 // 08288D2B0  SD_DecoderLock  (snd/sd_decode.cpp:271)
 
-void SD_DecoderLock(void)
+void SD_DecoderLock(int param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
   Sys_ProfBeginNamedEvent(0xffff00,0xffffffff821e1848);
+  if (*(int *)(&DAT_82d37018 + *(int *)(param_1 + 0x20) * 0x30) == 0) {
+    MyAssertHandler(0xffffffff821e1788,0x111,0,0xffffffff82000c0c,0xffffffff821e1818);
+  }
+  (**(code **)(&DAT_82d37018 + *(int *)(param_1 + 0x20) * 0x30))(param_1);
+  Sys_ProfEndNamedEvent();
+  return;
 }
 
 
@@ -116,7 +218,6 @@ void SD_DecoderUnlock(int param_1)
 
 {
   if (*(int *)(&DAT_82d3701c + *(int *)(param_1 + 0x20) * 0x30) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821e1788,0x118,0,0xffffffff82000c0c,0xffffffff821e1858);
   }
   (**(code **)(&DAT_82d3701c + *(int *)(param_1 + 0x20) * 0x30))(param_1);
@@ -126,21 +227,33 @@ void SD_DecoderUnlock(int param_1)
 
 // 08288D408  SD_DecoderQueryAvailableData  (snd/sd_decode.cpp:285)
 
-void SD_DecoderQueryAvailableData(void)
+void SD_DecoderQueryAvailableData(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  
+  iVar1 = FUN_82c7e52c();
+  if (*(int *)(&DAT_82d37020 + *(int *)(iVar1 + 0x20) * 0x30) == 0) {
+    MyAssertHandler(0xffffffff821e1788,0x11e,0,0xffffffff82000c0c,0xffffffff821e1888);
+  }
+  (**(code **)(&DAT_82d37020 + *(int *)(iVar1 + 0x20) * 0x30))(iVar1,param_2);
+  return;
 }
 
 
 // 08288D498  SD_DecoderBufferComplete  (snd/sd_decode.cpp:291)
 
-void SD_DecoderBufferComplete(void)
+void SD_DecoderBufferComplete(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  
+  iVar1 = FUN_82c7e52c();
+  if (*(int *)(&DAT_82d37024 + *(int *)(iVar1 + 0x20) * 0x30) == 0) {
+    MyAssertHandler(0xffffffff821e1788,0x124,0,0xffffffff82000c0c,0xffffffff821e18c4);
+  }
+  (**(code **)(&DAT_82d37024 + *(int *)(iVar1 + 0x20) * 0x30))(iVar1,param_2);
+  return;
 }
 
 
@@ -150,7 +263,6 @@ void SD_DecoderBufferReady(int param_1)
 
 {
   if (*(int *)(&DAT_82d37028 + *(int *)(param_1 + 0x20) * 0x30) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821e1788,0x12a,0,0xffffffff82000c0c,0xffffffff821e18fc);
   }
   (**(code **)(&DAT_82d37028 + *(int *)(param_1 + 0x20) * 0x30))(param_1);
@@ -160,31 +272,69 @@ void SD_DecoderBufferReady(int param_1)
 
 // 08288D5C8  SD_DecoderBufferSubmit  (snd/sd_decode.cpp:303)
 
-void SD_DecoderBufferSubmit(void)
+void SD_DecoderBufferSubmit
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  int iVar1;
+  
+  iVar1 = FUN_82c7e520();
+  if (*(int *)(&DAT_82d3702c + *(int *)(iVar1 + 0x20) * 0x30) == 0) {
+    MyAssertHandler(0xffffffff821e1788,0x130,0,0xffffffff82000c0c,0xffffffff821e1930);
+  }
+  (**(code **)(&DAT_82d3702c + *(int *)(iVar1 + 0x20) * 0x30))
+            (iVar1,param_2,param_3,param_4,param_5);
+  return;
 }
 
 
 // 08288D670  SD_DecoderConsume  (snd/sd_decode.cpp:309)
 
-void SD_DecoderConsume(void)
+void SD_DecoderConsume(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int iVar1;
+  
+  iVar1 = FUN_82c7e524();
+  if (*(int *)(&DAT_82d37030 + *(int *)(iVar1 + 0x20) * 0x30) == 0) {
+    MyAssertHandler(0xffffffff821e1788,0x136,0,0xffffffff82000c0c,0xffffffff821e1968);
+  }
+  (**(code **)(&DAT_82d37030 + *(int *)(iVar1 + 0x20) * 0x30))(iVar1,param_2,param_3,param_4);
+  return;
 }
 
 
 // 08288D710  SD_DecoderCreate  (snd/sd_decode.cpp:315)
 
-void SD_DecoderCreate(void)
+void SD_DecoderCreate(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  
+  iVar1 = FUN_82c7e52c();
+  if (*(int *)(&DAT_82d37038 + *(int *)(iVar1 + 0x20) * 0x30) == 0) {
+    MyAssertHandler(0xffffffff821e1788,0x13c,0,0xffffffff82000c0c,0xffffffff821e1998);
+  }
+  (**(code **)(&DAT_82d37038 + *(int *)(iVar1 + 0x20) * 0x30))(iVar1,param_2);
+  return;
+}
+
+
+// 08288D7A0  SD_DecoderMixThreadInit  (snd/sd_decode.cpp:321)
+
+undefined8 SD_DecoderMixThreadInit(int param_1)
+
+{
+  undefined8 uVar1;
+  
+  if (*(code **)(&DAT_82d3703c + *(int *)(param_1 + 0x20) * 0x30) != (code *)0x0) {
+                    /* WARNING: Could not recover jumptable at 0x8288d7cc. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+    uVar1 = (**(code **)(&DAT_82d3703c + *(int *)(param_1 + 0x20) * 0x30))();
+    return uVar1;
+  }
+  return 0;
 }
 
 
@@ -206,15 +356,12 @@ undefined8 SD_DecoderOutputPump(undefined8 param_1,undefined8 param_2,uint *para
   uVar6 = 0;
   uVar1 = SD_SourceGetChannelCount(param_2);
   if (((uVar1 & 0xffffffff) != 1) && ((uVar1 & 0xffffffff) != 2)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821e1788,0x152,0,0xffffffff821e1a64,0xffffffff821e1a7c,uVar1);
   }
   if (0x3ff < param_3[1]) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821e1788,0x157,0,0xffffffff82000c0c,0xffffffff821e1a38);
   }
   if (0x400 < param_3[2]) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821e1788,0x158,0,0xffffffff82000c0c,0xffffffff821e1a0c);
   }
   if (param_3[2] < 0x200) {
@@ -252,11 +399,9 @@ undefined8 SD_DecoderOutputPump(undefined8 param_1,undefined8 param_2,uint *para
         uVar6 = 1;
       }
       if (uVar7 < param_3[2]) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff821e1788,399,0,0xffffffff82000c0c,0xffffffff821e19e8);
       }
       if (uVar7 <= param_3[1]) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff821e1788,400,0,0xffffffff82000c0c,0xffffffff821e19c8);
       }
       SD_DecoderUnlock(iVar3);

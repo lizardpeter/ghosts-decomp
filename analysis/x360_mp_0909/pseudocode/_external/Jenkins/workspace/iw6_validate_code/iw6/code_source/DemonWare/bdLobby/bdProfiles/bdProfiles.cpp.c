@@ -22,11 +22,50 @@ void bdProfiles___bdProfiles(undefined4 *param_1)
 
 // 082C68780  bdProfiles::setPublicInfo  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdProfiles/bdProfiles.cpp:28)
 
-void bdProfiles__setPublicInfo(void)
+undefined4 * bdProfiles__setPublicInfo(undefined8 param_1,undefined4 *param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  bool bVar1;
+  uint uVar2;
+  undefined4 *puVar5;
+  longlong lVar3;
+  ulonglong uVar4;
+  uint *puVar6;
+  char in_RESERVE;
+  byte bVar7;
+  undefined1 local_50 [80];
+  
+  puVar5 = (undefined4 *)FUN_82c7e520();
+  *puVar5 = 0;
+  lVar3 = (**(code **)(*(int *)param_3 + 8))(param_3);
+  uVar4 = bdMemory__allocate(0x30);
+  bVar1 = (uVar4 & 0xffffffff) == 0;
+  bVar7 = bVar1 << 1;
+  if (bVar1) {
+    uVar4 = 0;
+  }
+  else {
+    uVar4 = bdTaskByteBuffer__bdTaskByteBuffer(uVar4,lVar3 + 0x41,1);
+  }
+  if ((uVar4 & 0xffffffff) != 0) {
+    do {
+      puVar6 = (uint *)(uVar4 + 4);
+      if (in_RESERVE != '\0') {
+        uVar2 = storeWordConditionalIndexed((ulonglong)*puVar6 + 1,0,uVar4 + 4);
+        *puVar6 = uVar2;
+        bVar7 = 2;
+      }
+    } while (!(bool)(bVar7 >> 1 & 1));
+  }
+  bdRemoteTaskManager__initTaskBuffer(local_50,8,3);
+  (**(code **)(*(int *)param_3 + 0xc))(param_3,uVar4 & 0xffffffff);
+  lVar3 = bdRemoteTaskManager__startTask(*param_2,puVar5,local_50);
+  if (lVar3 != 0) {
+    bdLogMessage(1,0xffffffff822afa20,0xffffffff822b7c60,0xffffffff822b7c70,0xffffffff822b7cd4,0x27,
+                 0xffffffff822b08dc);
+  }
+  bdReference<bdTaskByteBuffer>___bdReference<bdTaskByteBuffer>(local_50);
+  return puVar5;
 }
 
 

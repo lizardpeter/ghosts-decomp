@@ -270,3 +270,43 @@ LAB_82b0e834:
 ; 082B0E840  jinit_inverse_dct  (jpeg-6/jddctmgr.c:248)
   082B0E840  7D8802A6             mfspr r12,LR
   082B0E844  4816FCE1             bl 0x82c7e524
+  082B0E848  9421FF80             stwu r1,-0x80(r1)
+  082B0E84C  81630004             lwz r11,0x4(r3)
+  082B0E850  38A00054             li r5,0x54
+  082B0E854  38800001             li r4,0x1
+  082B0E858  7C7F1B78             or r31,r3,r3
+  082B0E85C  814B0000             lwz r10,0x0(r11)
+  082B0E860  7D4903A6             mtspr CTR,r10
+  082B0E864  4E800421             bctrl
+  082B0E868  3D2082B1             lis r9,-0x7d4f
+  082B0E86C  907F01A4             stw r3,0x1a4(r31)
+  082B0E870  3BC00000             li r30,0x0
+  082B0E874  3909E460             subi r8,r9,0x1ba0
+  082B0E878  91030000             stw r8,0x0(r3)
+  082B0E87C  80FF002C             lwz r7,0x2c(r31)
+  082B0E880  2F070000             cmpwi cr6,r7,0x0
+  082B0E884  817F00CC             lwz r11,0xcc(r31)
+  082B0E888  40990050             ble cr6,0x82b0e8d8
+  082B0E88C  3BABFFFC             subi r29,r11,0x4
+  082B0E890  3B830028             addi r28,r3,0x28
+  082B0E894  3B60FFFF             li r27,-0x1
+LAB_82b0e898:
+  082B0E898  817F0004             lwz r11,0x4(r31)
+  082B0E89C  38A00100             li r5,0x100
+  082B0E8A0  38800001             li r4,0x1
+  082B0E8A4  7FE3FB78             or r3,r31,r31
+  082B0E8A8  814B0000             lwz r10,0x0(r11)
+  082B0E8AC  7D4903A6             mtspr CTR,r10
+  082B0E8B0  4E800421             bctrl
+  082B0E8B4  38A00100             li r5,0x100
+  082B0E8B8  947D0054             stwu r3,0x54(r29)
+  082B0E8BC  38800000             li r4,0x0
+  082B0E8C0  48170131             bl 0x82c7e9f0
+  082B0E8C4  977C0004             stwu r27,0x4(r28)
+  082B0E8C8  3BDE0001             addi r30,r30,0x1
+  082B0E8CC  813F002C             lwz r9,0x2c(r31)
+  082B0E8D0  7F1E4800             cmpw cr6,r30,r9
+  082B0E8D4  4198FFC4             blt cr6,0x82b0e898
+LAB_82b0e8d8:
+  082B0E8D8  38210080             addi r1,r1,0x80
+  082B0E8DC  4816FC98             b 0x82c7e574

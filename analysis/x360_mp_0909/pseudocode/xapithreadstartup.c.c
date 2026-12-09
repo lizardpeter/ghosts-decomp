@@ -2,10 +2,20 @@
 
 // 082BE3398  XapiThreadStartup  (<external>/xenon/xdknov12/core/private/flash/corelibs/xrtl/xapithreadstartup.c:38)
 
-void XapiThreadStartup(void)
+LONG XapiThreadStartup(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  code *pcVar1;
+  undefined4 uVar2;
+  _EXCEPTION_POINTERS *ExceptionInfo;
+  LONG LVar3;
+  
+  pcVar1 = (code *)FUN_82c7e52c();
+  XapiCallThreadNotifyRoutines(1);
+  uVar2 = (*pcVar1)(param_2);
+  XapiCallThreadNotifyRoutines(0);
+  ExceptionInfo = (_EXCEPTION_POINTERS *)ExTerminateThread(uVar2);
+  LVar3 = UnhandledExceptionFilter(ExceptionInfo);
+  return LVar3;
 }
 

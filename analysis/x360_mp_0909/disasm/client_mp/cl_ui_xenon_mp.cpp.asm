@@ -3,6 +3,61 @@
 ; 08254E208  LAN_GetServerAddressString  (client_mp/cl_ui_xenon_mp.cpp:30)
   08254E208  7D8802A6             mfspr r12,LR
   08254E20C  4873031D             bl 0x82c7e528
+  08254E210  9421FEB0             stwu r1,-0x150(r1)
+  08254E214  7CBD2B78             or r29,r5,r5
+  08254E218  7CDC3378             or r28,r6,r6
+  08254E21C  2F030000             cmpwi cr6,r3,0x0
+  08254E220  409A00B8             bne cr6,0x8254e2d8
+  08254E224  2F040000             cmpwi cr6,r4,0x0
+  08254E228  419800B0             blt cr6,0x8254e2d8
+  08254E22C  2F040010             cmpwi cr6,r4,0x10
+  08254E230  409800A8             bge cr6,0x8254e2d8
+  08254E234  3D608304             lis r11,-0x7cfc
+  08254E238  1FC400D8             mulli r30,r4,0xd8
+  08254E23C  3BEBF880             subi r31,r11,0x780
+  08254E240  388100A0             addi r4,r1,0xa0
+  08254E244  397F017C             addi r11,r31,0x17c
+  08254E248  7C7E5A14             add r3,r30,r11
+  08254E24C  482325F5             bl 0x82780840
+  08254E250  395F018C             addi r10,r31,0x18c
+  08254E254  38810060             addi r4,r1,0x60
+  08254E258  7C7E502A             ldx r3,r30,r10
+  08254E25C  4823256D             bl 0x827807c8
+  08254E260  397F0158             addi r11,r31,0x158
+  08254E264  388100D0             addi r4,r1,0xd0
+  08254E268  7C7E5A14             add r3,r30,r11
+  08254E26C  482329AD             bl 0x82780c18
+  08254E270  393F01A8             addi r9,r31,0x1a8
+  08254E274  38810080             addi r4,r1,0x80
+  08254E278  7C7E482A             ldx r3,r30,r9
+  08254E27C  4823254D             bl 0x827807c8
+  08254E280  395F021A             addi r10,r31,0x21a
+  08254E284  3CC08207             lis r6,-0x7df9
+  08254E288  7CBE5214             add r5,r30,r10
+  08254E28C  391F019C             addi r8,r31,0x19c
+  08254E290  38FF0194             addi r7,r31,0x194
+  08254E294  90A10054             stw r5,0x54(r1)
+  08254E298  397F01E2             addi r11,r31,0x1e2
+  08254E29C  38663CCC             addi r3,r6,0x3ccc
+  08254E2A0  7D5E5A14             add r10,r30,r11
+  08254E2A4  39210080             addi r9,r1,0x80
+  08254E2A8  38C10060             addi r6,r1,0x60
+  08254E2AC  38A100A0             addi r5,r1,0xa0
+  08254E2B0  388100D0             addi r4,r1,0xd0
+  08254E2B4  7D1E402E             lwzx r8,r30,r8
+  08254E2B8  7CFE382E             lwzx r7,r30,r7
+  08254E2BC  483F115D             bl 0x8293f418
+  08254E2C0  7C641B78             or r4,r3,r3
+  08254E2C4  7FA3EB78             or r3,r29,r29
+  08254E2C8  7F85E378             or r5,r28,r28
+  08254E2CC  483F091D             bl 0x8293ebe8
+  08254E2D0  38210150             addi r1,r1,0x150
+  08254E2D4  487302A4             b 0x82c7e578
+LAB_8254e2d8:
+  08254E2D8  39600000             li r11,0x0
+  08254E2DC  997D0000             stb r11,0x0(r29)
+  08254E2E0  38210150             addi r1,r1,0x150
+  08254E2E4  48730294             b 0x82c7e578
 
 ; 08254E2E8  LAN_LoadCachedServers  (client_mp/cl_ui_xenon_mp.cpp:104)
   08254E2E8  4E800020             blr

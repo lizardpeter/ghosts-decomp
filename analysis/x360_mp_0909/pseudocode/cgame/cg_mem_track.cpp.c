@@ -10,6 +10,47 @@ void TRACK_cg_memtrack(void)
 }
 
 
+// 0824BC628  CG_track_init  (cgame/cg_mem_track.cpp:75)
+
+void CG_track_init(void)
+
+{
+  DAT_83cf5ae4 = "cg_main";
+  TRACK_cg_main();
+  DAT_83cf5ae4 = "cg_camerashake";
+  TRACK_cg_camerashake();
+  DAT_83cf5ae4 = "cg_draw";
+  TRACK_cg_draw();
+  DAT_83cf5ae4 = "cg_compassfriendlies";
+  TRACK_cg_compassfriendlies();
+  DAT_83cf5ae4 = "cg_predict";
+  TRACK_cg_predict();
+  DAT_83cf5ae4 = "CG_CollWorld";
+  TRACK_CG_CollWorld();
+  DAT_83cf5ae4 = "cg_view";
+  TRACK_cg_view();
+  DAT_83cf5ae4 = "cg_localents";
+  TRACK_cg_localents();
+  DAT_83cf5ae4 = "cg_glass";
+  TRACK_cg_glass();
+  DAT_83cf5ae4 = "VehicleClient";
+  TRACK_VehicleClient();
+  DAT_83cf5ae4 = "VehicleCam";
+  TRACK_VehicleCam();
+  DAT_83cf5ae4 = "cg_players";
+  TRACK_cg_players();
+  DAT_83cf5ae4 = "cg_modelpreviewer";
+  TRACK_cg_modelpreviewer();
+  DAT_83cf5ae4 = "aim_assist";
+  TRACK_aim_assist();
+  DAT_83cf5ae4 = "aim_target";
+  TRACK_aim_target();
+  DAT_83cf5ae4 = "CG_DrawMaterial";
+  TRACK_CG_DrawMaterial();
+  return;
+}
+
+
 // 082CAFF58  `dynamic_initializer_for_'COSINE_MELEE_ORIENT_ANGLE''  (bgame/bg_public.h:195)
 
 void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)

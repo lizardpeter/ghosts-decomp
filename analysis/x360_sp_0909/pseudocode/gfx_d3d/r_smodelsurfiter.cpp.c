@@ -5,7 +5,40 @@
 void GfxSModelSurfIter__SkipToNextDrawGroup(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  byte bVar1;
+  ushort uVar2;
+  ushort uVar3;
+  int iVar4;
+  longlong lVar5;
+  longlong lVar6;
+  ushort *puVar7;
+  
+  iVar4 = FUN_82a8cfd0();
+  puVar7 = *(ushort **)(iVar4 + 4);
+  uVar2 = *puVar7;
+  bVar1 = *(byte *)(puVar7 + 1);
+  if (((ulonglong)bVar1 != 0xff) || (lVar5 = 1, *(char *)((int)puVar7 + 3) != -1)) {
+    lVar5 = 0;
+  }
+  while( true ) {
+    uVar3 = *puVar7;
+    *(ushort **)(iVar4 + 4) = puVar7 + (uVar3 >> 0xc) + 3;
+    if (*(ushort **)(iVar4 + 8) < puVar7 + (uVar3 >> 0xc) + 3) {
+      MyAssertHandler(0xffffffff821e5dd0,200,0,0xffffffff82000bdc,0xffffffff821e5e30);
+    }
+    puVar7 = *(ushort **)(iVar4 + 4);
+    if (puVar7 == *(ushort **)(iVar4 + 8)) break;
+    if (((ulonglong)*(byte *)(puVar7 + 1) != 0xff) || (lVar6 = 1, *(char *)((int)puVar7 + 3) != -1))
+    {
+      lVar6 = 0;
+    }
+    if (((-(ulonglong)(lVar6 == 0) & (ulonglong)*(byte *)(puVar7 + 1)) << 8 |
+        lVar6 << 0x10 | ((ulonglong)*puVar7 & 0xfff) << 0x12) !=
+        ((-(ulonglong)(lVar5 == 0) & (ulonglong)bVar1) << 8 |
+        lVar5 << 0x10 | ((ulonglong)uVar2 & 0xfff) << 0x12)) {
+      return;
+    }
+  }
+  return;
 }
 

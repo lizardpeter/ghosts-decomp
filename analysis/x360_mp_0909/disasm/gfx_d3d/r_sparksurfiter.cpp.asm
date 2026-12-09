@@ -3,3 +3,43 @@
 ; 082AC40A8  GfxSparkSurfIter::SkipToNextDrawGroup  (gfx_d3d/r_sparksurfiter.cpp:6)
   082AC40A8  7D8802A6             mfspr r12,LR
   082AC40AC  481BA479             bl 0x82c7e524
+  082AC40B0  9421FF70             stwu r1,-0x90(r1)
+  082AC40B4  81630000             lwz r11,0x0(r3)
+  082AC40B8  3D208226             lis r9,-0x7dda
+  082AC40BC  7C7F1B78             or r31,r3,r3
+  082AC40C0  3BC9F098             subi r30,r9,0xf68
+  082AC40C4  814B0000             lwz r10,0x0(r11)
+  082AC40C8  3D608226             lis r11,-0x7dda
+  082AC40CC  3B8BF0F4             subi r28,r11,0xf0c
+  082AC40D0  91410050             stw r10,0x50(r1)
+  082AC40D4  3D408200             lis r10,-0x7e00
+  082AC40D8  A3610050             lhz r27,0x50(r1)
+  082AC40DC  3BAA0C0C             addi r29,r10,0xc0c
+LAB_82ac40e0:
+  082AC40E0  817F0000             lwz r11,0x0(r31)
+  082AC40E4  815F0004             lwz r10,0x4(r31)
+  082AC40E8  7F0B5040             cmplw cr6,r11,r10
+  082AC40EC  4198001C             blt cr6,0x82ac4108
+  082AC40F0  7F87E378             or r7,r28,r28
+  082AC40F4  7FA6EB78             or r6,r29,r29
+  082AC40F8  7FC3F378             or r3,r30,r30
+  082AC40FC  38A00000             li r5,0x0
+  082AC4100  38800055             li r4,0x55
+  082AC4104  4BE29A5D             bl 0x828edb60
+LAB_82ac4108:
+  082AC4108  817F0000             lwz r11,0x0(r31)
+  082AC410C  815F0004             lwz r10,0x4(r31)
+  082AC4110  396B0004             addi r11,r11,0x4
+  082AC4114  917F0000             stw r11,0x0(r31)
+  082AC4118  7F0B5040             cmplw cr6,r11,r10
+  082AC411C  419A0020             beq cr6,0x82ac413c
+  082AC4120  816B0000             lwz r11,0x0(r11)
+  082AC4124  576A043E             rlwinm r10,r27,0x0,0x10,0x1f
+  082AC4128  91610050             stw r11,0x50(r1)
+  082AC412C  A1210050             lhz r9,0x50(r1)
+  082AC4130  7D284B78             or r8,r9,r9
+  082AC4134  7F095040             cmplw cr6,r9,r10
+  082AC4138  419AFFA8             beq cr6,0x82ac40e0
+LAB_82ac413c:
+  082AC413C  38210090             addi r1,r1,0x90
+  082AC4140  481BA434             b 0x82c7e574

@@ -9,3 +9,21 @@ void TRACK_ui_memtrack(void)
   return;
 }
 
+
+// 082737A90  UI_track_init  (ui/ui_mem_track.cpp:43)
+
+void UI_track_init(void)
+
+{
+  DAT_83c282a4 = "ui_main";
+  TRACK_ui_main();
+  DAT_83c282a4 = "ui_shared";
+  TRACK_ui_shared();
+  DAT_83c282a4 = "ui_utils";
+  TRACK_ui_utils();
+  DAT_83c282a4 = "ui_atoms";
+  TRACK_ui_atoms();
+  DAT_83c282a4 = &DAT_82005e90;
+  return;
+}
+

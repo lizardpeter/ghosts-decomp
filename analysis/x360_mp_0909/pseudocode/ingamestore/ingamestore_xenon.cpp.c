@@ -31,8 +31,8 @@ longlong InGameStore_GetOffersDataByTaskType(ulonglong param_1,ulonglong param_2
   
   if (3 < (param_2 & 0xffffffff)) {
     uVar2 = va(0xffffffff82012980);
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82012920,0x68,0,uVar2);
+    return 0;
   }
   bVar1 = (int)param_2 != 0;
   if (param_2 == 1 && bVar1) {
@@ -82,6 +82,30 @@ LAB_8235b850:
 }
 
 
+// 08235B880  InGameStore_GetNumItemsByCategory  (ingamestore/ingamestore_xenon.cpp:128)
+
+undefined4 InGameStore_GetNumItemsByCategory(void)
+
+{
+  int iVar1;
+  
+  iVar1 = InGameStore_GetOffersDataByTaskType();
+  return *(undefined4 *)(iVar1 + 8);
+}
+
+
+// 08235B8A8  InGameStore_GetOfferIDByIndex  (ingamestore/ingamestore_xenon.cpp:134)
+
+undefined8 InGameStore_GetOfferIDByIndex(undefined8 param_1,undefined8 param_2,int param_3)
+
+{
+  int iVar1;
+  
+  iVar1 = InGameStore_GetOffersDataByTaskType();
+  return *(undefined8 *)(param_3 * 0x68 + *(int *)(iVar1 + 4));
+}
+
+
 // 08235B8E0  InGameStore_IsItemPurchasedByIndex  (ingamestore/ingamestore_xenon.cpp:140)
 
 bool InGameStore_IsItemPurchasedByIndex(undefined8 param_1,undefined8 param_2,int param_3)
@@ -103,7 +127,6 @@ undefined4 InGameStore_GetTitleByIndex(undefined8 param_1,undefined8 param_2,int
   
   iVar1 = InGameStore_GetOffersDataByTaskType();
   if (*(int *)(iVar1 + 8) <= param_3) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82012920,0x95,0,0xffffffff82000c0c,0xffffffff820129b0);
   }
   return *(undefined4 *)(param_3 * 0x68 + *(int *)(iVar1 + 4) + 0x14);
@@ -119,7 +142,6 @@ undefined4 InGameStore_GetCostByIndex(undefined8 param_1,undefined8 param_2,int 
   
   iVar1 = InGameStore_GetOffersDataByTaskType();
   if (*(int *)(iVar1 + 8) <= param_3) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82012920,0x9f,0,0xffffffff82000c0c,0xffffffff820129b0);
   }
   return *(undefined4 *)(param_3 * 0x68 + *(int *)(iVar1 + 4) + 100);
@@ -135,7 +157,6 @@ undefined4 InGameStore_GetSellTextByIndex(undefined8 param_1,undefined8 param_2,
   
   iVar1 = InGameStore_GetOffersDataByTaskType();
   if (*(int *)(iVar1 + 8) <= param_3) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82012920,0xa9,0,0xffffffff82000c0c,0xffffffff820129b0);
   }
   return *(undefined4 *)(param_3 * 0x68 + *(int *)(iVar1 + 4) + 0x58);
@@ -147,8 +168,15 @@ undefined4 InGameStore_GetSellTextByIndex(undefined8 param_1,undefined8 param_2,
 void InGameStore_AllocMemory(void)
 
 {
-                    /* WARNING: Subroutine does not return */
   FUN_82c7e528();
+  if ((((DAT_82e7b3d0 == 0) && (DAT_82e7b3d4 == 0)) && (DAT_82e7b3d8 == 0)) && (DAT_82e7b3dc == 0))
+  {
+    DAT_82e7b3d0 = PMem_AllocFromSource_NoDebug(0x3d9f0,4,4,1);
+    DAT_82e7b3d4 = PMem_AllocFromSource_NoDebug(0x1d940,4,4,1);
+    DAT_82e7b3d8 = PMem_AllocFromSource_NoDebug(0xeca0,4,4,1);
+    DAT_82e7b3dc = PMem_AllocFromSource_NoDebug(0x3d9f0,4,4,1);
+  }
+  return;
 }
 
 
@@ -175,8 +203,8 @@ void * InGameStore_GetBufferByCategory(ulonglong param_1)
   
   if (3 < (param_1 & 0xffffffff)) {
     uVar2 = va(0xffffffff820129d4);
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82012920,0xdc,0,uVar2);
+    return (void *)0x0;
   }
   bVar1 = (int)param_1 != 0;
   if (param_1 == 1 && bVar1) {
@@ -203,15 +231,14 @@ undefined8 InGameStore_GetMarketplaceOfferingType(undefined8 param_1)
 {
   undefined8 uVar1;
   
-  if ((int)param_1 == 1) {
-    return 0x100000;
-  }
-  if ((int)param_1 != 2) {
+  if ((int)param_1 != 1) {
+    if ((int)param_1 == 2) {
+      return 0x80;
+    }
     uVar1 = va(0xffffffff820129fc,param_1);
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82012920,0xea,0,uVar1);
   }
-  return 0x80;
+  return 0x100000;
 }
 
 
@@ -223,19 +250,20 @@ undefined8 InGameStore_MaximumOfferSizeByCategory(ulonglong param_1)
   bool bVar1;
   undefined8 uVar2;
   
-  if (3 < (param_1 & 0xffffffff)) {
+  if ((param_1 & 0xffffffff) < 4) {
+    bVar1 = (int)param_1 != 0;
+    if (param_1 == 1 && bVar1) {
+      return 0x1d940;
+    }
+    if (param_1 != 2 || !bVar1) {
+      return 0x3d9f0;
+    }
+  }
+  else {
     uVar2 = va(0xffffffff820129fc);
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82012920,0xfc,0,uVar2);
   }
-  bVar1 = (int)param_1 != 0;
-  if (param_1 == 1 && bVar1) {
-    return 0x1d940;
-  }
-  if (param_1 == 2 && bVar1) {
-    return 0xeca0;
-  }
-  return 0x3d9f0;
+  return 0xeca0;
 }
 
 
@@ -247,19 +275,20 @@ undefined8 InGameStore_MaximumItemsReadByCategory(ulonglong param_1)
   bool bVar1;
   undefined8 uVar2;
   
-  if (3 < (param_1 & 0xffffffff)) {
+  if ((param_1 & 0xffffffff) < 4) {
+    bVar1 = (int)param_1 != 0;
+    if (param_1 == 1 && bVar1) {
+      return 0x30;
+    }
+    if (param_1 != 2 || !bVar1) {
+      return 100;
+    }
+  }
+  else {
     uVar2 = va(0xffffffff820129fc);
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82012920,0x10e,0,uVar2);
   }
-  bVar1 = (int)param_1 != 0;
-  if (param_1 == 1 && bVar1) {
-    return 0x30;
-  }
-  if (param_1 == 2 && bVar1) {
-    return 0x18;
-  }
-  return 100;
+  return 0x18;
 }
 
 
@@ -269,22 +298,23 @@ undefined4 Cmd_LocalControllerIndex(void)
 
 {
   char cVar1;
+  ulonglong uVar2;
   
   cVar1 = Sys_IsMainThread();
   if (cVar1 == '\0') {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82012878,0x109,0,0xffffffff82000c0c,0xffffffff8200649c);
   }
-  if (7 < DAT_83ba8af0) {
-                    /* WARNING: Subroutine does not return */
-    MyAssertHandler(0xffffffff82012878,0x10c,0,0xffffffff82009018,DAT_83ba8af0,8);
+  uVar2 = (ulonglong)DAT_83ba8af0;
+  if (7 < uVar2) {
+    MyAssertHandler(0xffffffff82012878,0x10c,0,0xffffffff82009018,uVar2,8);
+    uVar2 = (ulonglong)DAT_83ba8af0;
   }
-  if (3 < *(uint *)(&DAT_83ba8b14 + DAT_83ba8af0 * 4)) {
-                    /* WARNING: Subroutine does not return */
+  if (3 < *(uint *)(&DAT_83ba8b14 + (int)(uVar2 << 2))) {
     MyAssertHandler(0xffffffff82012878,0x10e,0,0xffffffff820128d0,
-                    *(uint *)(&DAT_83ba8b14 + DAT_83ba8af0 * 4),4);
+                    *(uint *)(&DAT_83ba8b14 + (int)(uVar2 << 2)),4);
+    uVar2 = (ulonglong)DAT_83ba8af0;
   }
-  return *(undefined4 *)(&DAT_83ba8b14 + DAT_83ba8af0 * 4);
+  return *(undefined4 *)(&DAT_83ba8b14 + (int)(uVar2 << 2));
 }
 
 
@@ -298,8 +328,8 @@ undefined8 InGameStore_GetEnumHandleByCategory(ulonglong param_1)
   
   if (3 < (param_1 & 0xffffffff)) {
     uVar2 = va(0xffffffff82012a1c);
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82012920,0x120,0,uVar2);
+    return 0;
   }
   bVar1 = (int)param_1 != 0;
   if (param_1 == 1 && bVar1) {
@@ -360,41 +390,138 @@ BOOL InGameStore_ClearTask(undefined8 param_1,undefined4 *param_2)
 
 // 08235BFF0  InGameStore_GetXOverlappedByCategory  (ingamestore/ingamestore_xenon.cpp:321)
 
-void InGameStore_GetXOverlappedByCategory(void)
+undefined8
+InGameStore_GetXOverlappedByCategory(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined8 uVar1;
+  char cVar2;
+  
+  uVar1 = FUN_82c7e52c();
+  cVar2 = TaskManager_TaskIsInProgressForController(uVar1,param_3,param_2);
+  if (cVar2 == '\0') {
+    TaskManager_GetOpenTaskSlot(uVar1,param_2,param_3);
+    uVar1 = TaskManager_TaskToXOverlapped();
+  }
+  else {
+    Com_Printf(0x10,0xffffffff820126f0);
+    uVar1 = 0;
+  }
+  return uVar1;
 }
 
 
 // 08235C058  InGameStore_GetTaskResultForOverlappedExtended  (ingamestore/ingamestore_xenon.cpp:336)
 
-void InGameStore_GetTaskResultForOverlappedExtended(void)
+undefined8
+InGameStore_GetTaskResultForOverlappedExtended
+          (undefined8 param_1,undefined8 param_2,undefined8 param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  HANDLE hObject;
+  undefined8 uVar1;
+  ulonglong uVar2;
+  undefined8 uVar3;
+  
+  uVar1 = FUN_82c7e524();
+  TaskManager_TaskToXOverlapped(param_2);
+  uVar2 = XGetOverlappedExtendedError();
+  if (((uVar2 & 0xffffffff) == 0x3e4) || ((uVar2 & 0xffffffff) == 0x3e5)) {
+    uVar3 = va(0xffffffff82012b68,uVar2);
+    MyAssertHandler(0xffffffff82012920,0x155,0,0xffffffff82001044,0xffffffff82012b2c,uVar3);
+  }
+  TaskManager_ClearTask(param_2);
+  if ((param_4 & 0xffffffff) != 0) {
+    hObject = (HANDLE)*(undefined4 *)param_4;
+    if (hObject != (HANDLE)0x0) {
+      CloseHandle(hObject);
+      *(undefined4 *)param_4 = 0;
+    }
+  }
+  if ((uVar2 & 0xffffffff) == 0x80070012) {
+    Com_Printf(0x10,0xffffffff82012ad8,param_3);
+  }
+  else {
+    if ((uVar2 & 0xffffffff) == 0x4c7) {
+      Com_Printf(0x10,0xffffffff82012a88,param_3);
+      return 1;
+    }
+    if ((uVar2 & 0xffffffff) != 0) {
+      InGameStore_SetOfferCountByCategory(uVar1,0,param_3);
+      Com_PrintError(0x10,0xffffffff82012a40,uVar2,param_3);
+      return 2;
+    }
+  }
+  return 1;
 }
 
 
 // 08235C190  InGameStore_GetOverlappedTaskResult  (ingamestore/ingamestore_xenon.cpp:365)
 
-void InGameStore_GetOverlappedTaskResult(void)
+undefined8
+InGameStore_GetOverlappedTaskResult(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  undefined8 uVar1;
+  int *piVar2;
+  int iVar3;
+  undefined4 local_40 [16];
+  
+  uVar1 = FUN_82c7e524();
+  piVar2 = (int *)TaskManager_TaskToXOverlapped(param_2);
+  if (piVar2 == (int *)0x0) {
+    MyAssertHandler(0xffffffff82012920,0x175,0,0xffffffff82000c0c,0xffffffff82012bbc);
+  }
+  if ((*piVar2 == 0x3e5) || (iVar3 = XGetOverlappedResult(piVar2,local_40,0), iVar3 == 0x3e4)) {
+    uVar1 = 0;
+  }
+  else {
+    uVar1 = InGameStore_SetOfferCountByCategory(uVar1,local_40[0],param_3);
+    uVar1 = InGameStore_GetTaskResultForOverlappedExtended(uVar1,param_2);
+  }
+  return uVar1;
 }
 
 
 // 08235C238  InGameStore_UpdateCompleteByCategory  (ingamestore/ingamestore_xenon.cpp:391)
 
-void InGameStore_UpdateCompleteByCategory(void)
+undefined8 InGameStore_UpdateCompleteByCategory(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  undefined1 uVar1;
+  int iVar3;
+  int *piVar4;
+  undefined8 uVar2;
+  undefined8 uVar5;
+  int iVar6;
+  
+  iVar3 = FUN_82c7e520();
+  iVar6 = iVar3 * 0x30;
+  if ((&DAT_82e7b40c)[iVar6] == '\0') {
+    MyAssertHandler(0xffffffff82012920,0x188,0,0xffffffff82000c0c,0xffffffff82012cb8);
+  }
+  if ((&DAT_82e7b408)[iVar3 * 0xc] != (int)param_2) {
+    MyAssertHandler(0xffffffff82012920,0x189,0,0xffffffff82000c0c,0xffffffff82012c84);
+  }
+  piVar4 = (int *)0x0;
+  uVar1 = (&DAT_82e7b40d)[iVar6];
+  if (((int)param_2 != 4) &&
+     ((piVar4 = (int *)InGameStore_GetEnumHandleByCategory(param_2), piVar4 == (int *)0x0 ||
+      (*piVar4 == 0)))) {
+    MyAssertHandler(0xffffffff82012920,0x193,0,0xffffffff82000c0c,0xffffffff82012c70);
+  }
+  uVar2 = InGameStore_GetOverlappedTaskResult(uVar1,iVar6 + -0x7d184c1c,param_2,piVar4);
+  if ((int)uVar2 == 1) {
+    uVar5 = 0xffffffff82012c28;
+  }
+  else {
+    if ((int)uVar2 != 2) {
+      return uVar2;
+    }
+    uVar5 = 0xffffffff82012bd0;
+  }
+  Com_Printf(0x10,uVar5,uVar1,param_2);
+  return uVar2;
 }
 
 
@@ -539,11 +666,9 @@ void InGameStore_UpdateMapPacks(void)
                         (iVar5,uVar3,auStack_370,uVar3 & 0xffff,local_380,0xffffffff82e7b3cc);
       if ((uVar3 & 0xffffffff) == 0) {
         if (0x3d9f0 < local_380[0]) {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff82012920,0x213,0,0xffffffff82000c0c,0xffffffff82012d64);
         }
         if (DAT_82e7b3cc == 0) {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff82012920,0x214,0,0xffffffff82000c0c,0xffffffff82012d48);
         }
         iVar7 = iVar5 * 0x18;
@@ -551,10 +676,9 @@ void InGameStore_UpdateMapPacks(void)
         pvVar1 = DAT_82e7b3d0;
         if ((DAT_82e7b3d0 == (void *)0x0) ||
            ((undefined4 *)(&DAT_82e7b360 + iVar7) == (undefined4 *)0x0)) {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff82012920,0x219,0,0xffffffff82000c0c,0xffffffff82012d34);
         }
-        *(void **)(&DAT_82e7b360 + iVar7) = DAT_82e7b3d0;
+        *(void **)(&DAT_82e7b360 + iVar7) = pvVar1;
         *(void **)(&DAT_82e7b364 + iVar7) = pvVar1;
         uVar4 = Live_GetXuid(iVar5);
         *(undefined8 *)(&DAT_82e7b370 + iVar7) = uVar4;
@@ -608,17 +732,14 @@ void InGameStore_UpdateByCategory(undefined8 param_1,undefined8 param_2)
       if (iVar7 == 0) {
         uVar8 = InGameStore_MaximumOfferSizeByCategory(param_2);
         if (uVar8 < local_50[0]) {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff82012920,0x24c,0,0xffffffff82000c0c,0xffffffff82012d64);
         }
         if ((piVar6 == (int *)0x0) || (*piVar6 == 0)) {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff82012920,0x24d,0,0xffffffff82000c0c,0xffffffff82012d48);
         }
         piVar9 = (int *)InGameStore_GetOffersDataByTaskType(uVar1,param_2);
         iVar7 = InGameStore_GetBufferByCategory(param_2);
         if ((iVar7 == 0) || (piVar9 == (int *)0x0)) {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff82012920,0x252,0,0xffffffff82000c0c,0xffffffff82012d34);
         }
         *piVar9 = iVar7;
@@ -709,11 +830,135 @@ LAB_8235ca9c:
 
 // 08235CAE0  InGameStore_DownloadSelectedOffer  (ingamestore/ingamestore_xenon.cpp:663)
 
-void InGameStore_DownloadSelectedOffer(void)
+void InGameStore_DownloadSelectedOffer(undefined8 param_1,ulonglong param_2,undefined4 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 uVar1;
+  char cVar4;
+  ulonglong uVar2;
+  ulonglong uVar3;
+  int local_40 [16];
+  
+  uVar1 = FUN_82c7e520();
+  cVar4 = TaskManager_TaskIsInProgressForController(0xffffffff82e7b3e0,4,uVar1);
+  if (cVar4 == '\0') {
+    TaskManager_GetOpenTaskSlot(0xffffffff82e7b3e0,uVar1,4);
+    uVar2 = TaskManager_TaskToXOverlapped();
+    if ((uVar2 & 0xffffffff) != 0) {
+      DAT_82e7b238 = 0;
+      DAT_82e7b210 = param_2;
+      DAT_82e7b234 = param_3;
+      _snprintf(&DAT_82e7b218,0x10,"%08x",param_2 & 0xffffffff);
+      DAT_82e7b228 = &DAT_82002ee0;
+      cVar4 = InGameStore_GetOfferInfoByOfferId(uVar1,DAT_82e7b210,DAT_82e7b234,local_40);
+      if (cVar4 != '\0') {
+        DAT_82e7b238 = *(undefined4 *)(local_40[0] + 0x48);
+      }
+      DAT_82e7b230 = 0x8057f003;
+      Com_Printf(0x10,0xffffffff82012f08,param_2);
+      uVar3 = XShowMarketplaceDownloadItemsUI
+                        (uVar1,0x3e9,0xffffffff82e7b210,1,0xffffffff82e7b230,uVar2);
+      if ((uVar3 & 0xffffffff) != 0x3e5) {
+        Com_PrintError(0x10,0xffffffff82012ec8,uVar3);
+        TaskManager_TaskFromXOverlapped(0xffffffff82e7b3e0,uVar2);
+        TaskManager_ClearTask();
+      }
+    }
+  }
+  else {
+    Com_Printf(0x10,0xffffffff820126f0);
+  }
+  return;
+}
+
+
+// 08235CC30  InGameStore_CheckOngoingStoreTasks  (ingamestore/ingamestore_xenon.cpp:708)
+
+void InGameStore_CheckOngoingStoreTasks(void)
+
+{
+  int iVar2;
+  uint uVar3;
+  undefined8 uVar1;
+  uint *puVar4;
+  longlong lVar5;
+  
   FUN_82c7e520();
+  lVar5 = 0;
+  puVar4 = &DAT_82e7b408;
+  do {
+    if (*(char *)(puVar4 + 1) != '\0') {
+      uVar3 = *puVar4;
+      if (uVar3 < 5) {
+        if (uVar3 == 1) {
+          iVar2 = InGameStore_UpdateCompleteByCategory(lVar5,1);
+          if ((iVar2 != 0) && (iVar2 != 1)) {
+            Com_Printf(0x10,0xffffffff82012f44,1);
+          }
+        }
+        else if (uVar3 == 2) {
+          iVar2 = InGameStore_UpdateCompleteByCategory(lVar5,2);
+          if ((iVar2 != 0) && (iVar2 != 1)) {
+            Com_Printf(0x10,0xffffffff82012f44,2);
+          }
+        }
+        else {
+          if (uVar3 == 3) goto LAB_8235cd54;
+          if (uVar3 == 0) {
+            iVar2 = InGameStore_UpdateCompleteByCategory(lVar5,0);
+            if ((iVar2 != 0) && (iVar2 != 1)) {
+              Com_Printf(0x10,0xffffffff82012f44,0);
+            }
+          }
+          else {
+            uVar3 = InGameStore_UpdateCompleteByCategory(lVar5,4);
+            if (uVar3 != 0) {
+              if (uVar3 < 3) {
+                InGameStore_ProcessDownloadComplete(*(undefined1 *)((int)puVar4 + 5));
+              }
+              else {
+                Com_Printf(0x10,0xffffffff82012f44,4);
+              }
+            }
+          }
+        }
+      }
+      else {
+LAB_8235cd54:
+        uVar1 = va(0xffffffff82012f70);
+        MyAssertHandler(0xffffffff82012920,0x303,0,uVar1);
+      }
+    }
+    puVar4 = puVar4 + 0xc;
+    lVar5 = lVar5 + 1;
+    if (-0x7d1845f9 < (int)puVar4) {
+      return;
+    }
+  } while( true );
+}
+
+
+// 08235CD90  InGameStore_UpdateMapPacks_f  (ingamestore/ingamestore_xenon.cpp:777)
+
+void InGameStore_UpdateMapPacks_f(void)
+
+{
+  Cmd_LocalControllerIndex();
+  InGameStore_UpdateMapPacks();
+  return;
+}
+
+
+// 08235CDB8  InGameStore_UpdateAvatars_f  (ingamestore/ingamestore_xenon.cpp:782)
+
+void InGameStore_UpdateAvatars_f(void)
+
+{
+  undefined8 uVar1;
+  
+  uVar1 = Cmd_LocalControllerIndex();
+  InGameStore_UpdateByCategory(uVar1,1);
+  return;
 }
 
 
@@ -746,6 +991,20 @@ void InGameStore_DownloadSelectedOffer_f(void)
   iVar4 = atoi(pcVar3);
   uVar2 = Cmd_LocalControllerIndex();
   InGameStore_DownloadSelectedOffer(uVar2,lVar1,iVar4);
+  return;
+}
+
+
+// 08235CE68  InGameStore_Init  (ingamestore/ingamestore_xenon.cpp:799)
+
+void InGameStore_Init(void)
+
+{
+  TaskManager_ConstructTaskSet(0xffffffff82e7b3e0,0xffffffff82012fe8);
+  Cmd_AddCommandInternal(0xffffffff82012fd8,0xffffffff8235cd90,0xffffffff82e7ba20);
+  Cmd_AddCommandInternal(0xffffffff82012fc8,0xffffffff8235cdb8,0xffffffff82e7ba0c);
+  Cmd_AddCommandInternal(0xffffffff82012fb8,0xffffffff8235cde0,0xffffffff82e7b9f8);
+  Cmd_AddCommandInternal(0xffffffff82012fa0,0xffffffff8235ce08,0xffffffff82e7b9e4);
   return;
 }
 

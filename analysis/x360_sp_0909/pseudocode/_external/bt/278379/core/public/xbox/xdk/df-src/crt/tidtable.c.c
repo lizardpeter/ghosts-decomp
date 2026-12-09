@@ -58,8 +58,45 @@ void _mtterm(void)
 _ptiddata _getptd_noexit(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  DWORD dwErrCode;
+  longlong lVar1;
+  int iVar2;
+  _ptiddata _Memory;
+  DWORD DVar3;
+  
   FUN_82a8cfdc();
+  dwErrCode = GetLastError();
+  lVar1 = TlsGetValue(DAT_82c14850);
+  if (lVar1 == 0) {
+    iVar2 = TlsSetValue(DAT_82c14850,1);
+    _Memory = (_ptiddata)0x0;
+    if (iVar2 != 0) {
+      _Memory = calloc(1,0xc4);
+      if (_Memory == (_ptiddata)0x0) {
+        TlsSetValue(DAT_82c14850,0);
+      }
+      else {
+        iVar2 = TlsSetValue(DAT_82c14850,_Memory);
+        if (iVar2 == 0) {
+          free(_Memory);
+          _Memory = (_ptiddata)0x0;
+        }
+        else {
+          _Memory->_terrno = 0;
+          _Memory->_pxcptacttab = &DAT_8224ea60;
+          _Memory->_holdrand = 1;
+          DVar3 = GetCurrentThreadId();
+          _Memory->_tid = DVar3;
+          _Memory->_thandle = 0xffffffff;
+        }
+      }
+    }
+  }
+  else {
+    _Memory = (_ptiddata)(-(uint)(lVar1 != 1) & (uint)lVar1);
+  }
+  SetLastError(dwErrCode);
+  return _Memory;
 }
 
 

@@ -32,6 +32,53 @@ LAB_828a4b64:
 ; 0828A4B78  DW_AlignedAllocate  (DW/dwMemory.cpp:55)
   0828A4B78  7D8802A6             mfspr r12,LR
   0828A4B7C  481E8461             bl 0x82a8cfdc
+  0828A4B80  9421FF90             stwu r1,-0x70(r1)
+  0828A4B84  7C7F1B78             or r31,r3,r3
+  0828A4B88  7C9D2378             or r29,r4,r4
+  0828A4B8C  2B030000             cmplwi cr6,r3,0x0
+  0828A4B90  409A0008             bne cr6,0x828a4b98
+  0828A4B94  3BE00001             li r31,0x1
+LAB_828a4b98:
+  0828A4B98  38600023             li r3,0x23
+  0828A4B9C  4BF02D25             bl 0x827a78c0
+  0828A4BA0  3D60844C             lis r11,-0x7bb4
+  0828A4BA4  38C00000             li r6,0x0
+  0828A4BA8  3BCB8D38             subi r30,r11,0x72c8
+  0828A4BAC  7FA5EB78             or r5,r29,r29
+  0828A4BB0  7FC3F378             or r3,r30,r30
+  0828A4BB4  7FE4FB78             or r4,r31,r31
+  0828A4BB8  4BEEF529             bl 0x827940e0
+  0828A4BBC  7C7F1B78             or r31,r3,r3
+  0828A4BC0  2B030000             cmplwi cr6,r3,0x0
+  0828A4BC4  409A001C             bne cr6,0x828a4be0
+  0828A4BC8  3D60821D             lis r11,-0x7de3
+  0828A4BCC  388B6FF0             addi r4,r11,0x6ff0
+  0828A4BD0  4BDD4499             bl 0x82679068
+  0828A4BD4  7FC3F378             or r3,r30,r30
+  0828A4BD8  4BEEF2E1             bl 0x82793eb8
+  0828A4BDC  48000020             b 0x828a4bfc
+LAB_828a4be0:
+  0828A4BE0  7FE3FB78             or r3,r31,r31
+  0828A4BE4  4BEEE1DD             bl 0x82792dc0
+  0828A4BE8  3D60844F             lis r11,-0x7bb1
+  0828A4BEC  814B8D70             lwz r10,-0x7290(r11)
+  0828A4BF0  7F0A1840             cmplw cr6,r10,r3
+  0828A4BF4  40980008             bge cr6,0x828a4bfc
+  0828A4BF8  906B8D70             stw r3,-0x7290(r11)
+LAB_828a4bfc:
+  0828A4BFC  38600023             li r3,0x23
+  0828A4C00  4BF02D29             bl 0x827a7928
+  0828A4C04  2B1F0000             cmplwi cr6,r31,0x0
+  0828A4C08  409A0018             bne cr6,0x828a4c20
+  0828A4C0C  3D60821D             lis r11,-0x7de3
+  0828A4C10  38A00049             li r5,0x49
+  0828A4C14  388B6F18             addi r4,r11,0x6f18
+  0828A4C18  3860000C             li r3,0xc
+  0828A4C1C  4BF37E75             bl 0x827dca90
+LAB_828a4c20:
+  0828A4C20  7FE3FB78             or r3,r31,r31
+  0828A4C24  38210070             addi r1,r1,0x70
+  0828A4C28  481E8404             b 0x82a8d02c
 
 ; 0828A4C30  DW_Allocate  (DW/dwMemory.cpp:81)
   0828A4C30  38800004             li r4,0x4
@@ -63,6 +110,55 @@ LAB_828a49dc:
 ; 0828A4C38  DW_AlignedReallocate  (DW/dwMemory.cpp:100)
   0828A4C38  7D8802A6             mfspr r12,LR
   0828A4C3C  481E839D             bl 0x82a8cfd8
+  0828A4C40  9421FF80             stwu r1,-0x80(r1)
+  0828A4C44  7C7D1B78             or r29,r3,r3
+  0828A4C48  7C9F2378             or r31,r4,r4
+  0828A4C4C  7CBC2B78             or r28,r5,r5
+  0828A4C50  2B040000             cmplwi cr6,r4,0x0
+  0828A4C54  409A0008             bne cr6,0x828a4c5c
+  0828A4C58  3BE00001             li r31,0x1
+LAB_828a4c5c:
+  0828A4C5C  38600023             li r3,0x23
+  0828A4C60  4BF02C61             bl 0x827a78c0
+  0828A4C64  3D60844C             lis r11,-0x7bb4
+  0828A4C68  38E00000             li r7,0x0
+  0828A4C6C  3BCB8D38             subi r30,r11,0x72c8
+  0828A4C70  7F86E378             or r6,r28,r28
+  0828A4C74  7FC3F378             or r3,r30,r30
+  0828A4C78  7FE5FB78             or r5,r31,r31
+  0828A4C7C  7FA4EB78             or r4,r29,r29
+  0828A4C80  4BEEFAE1             bl 0x82794760
+  0828A4C84  7C7F1B78             or r31,r3,r3
+  0828A4C88  2B030000             cmplwi cr6,r3,0x0
+  0828A4C8C  409A001C             bne cr6,0x828a4ca8
+  0828A4C90  3D60821D             lis r11,-0x7de3
+  0828A4C94  388B6FF0             addi r4,r11,0x6ff0
+  0828A4C98  4BDD43D1             bl 0x82679068
+  0828A4C9C  7FC3F378             or r3,r30,r30
+  0828A4CA0  4BEEF219             bl 0x82793eb8
+  0828A4CA4  48000020             b 0x828a4cc4
+LAB_828a4ca8:
+  0828A4CA8  7FE3FB78             or r3,r31,r31
+  0828A4CAC  4BEEE115             bl 0x82792dc0
+  0828A4CB0  3D60844F             lis r11,-0x7bb1
+  0828A4CB4  814B8D70             lwz r10,-0x7290(r11)
+  0828A4CB8  7F0A1840             cmplw cr6,r10,r3
+  0828A4CBC  40980008             bge cr6,0x828a4cc4
+  0828A4CC0  906B8D70             stw r3,-0x7290(r11)
+LAB_828a4cc4:
+  0828A4CC4  38600023             li r3,0x23
+  0828A4CC8  4BF02C61             bl 0x827a7928
+  0828A4CCC  2B1F0000             cmplwi cr6,r31,0x0
+  0828A4CD0  409A0018             bne cr6,0x828a4ce8
+  0828A4CD4  3D60821D             lis r11,-0x7de3
+  0828A4CD8  38A00076             li r5,0x76
+  0828A4CDC  388B6F18             addi r4,r11,0x6f18
+  0828A4CE0  3860000C             li r3,0xc
+  0828A4CE4  4BF37DAD             bl 0x827dca90
+LAB_828a4ce8:
+  0828A4CE8  7FE3FB78             or r3,r31,r31
+  0828A4CEC  38210080             addi r1,r1,0x80
+  0828A4CF0  481E8338             b 0x82a8d028
 
 ; 0828A4CF8  DW_Reallocate  (DW/dwMemory.cpp:126)
   0828A4CF8  38A00004             li r5,0x4
@@ -192,7 +288,26 @@ LAB_828a4a98:
   0828A4AB4  886B8D74             lbz r3,-0x728c(r11)
   0828A4AB8  4E800020             blr
 
+; 0828A4AC0  DW_GetHeap  (DW/dwMemory.cpp:242)
+  0828A4AC0  3D60844C             lis r11,-0x7bb4
+  0828A4AC4  386B8D38             subi r3,r11,0x72c8
+  0828A4AC8  4E800020             blr
+
 ; 0828A4AD0  DW_GetHeapRegion  (DW/dwMemory.cpp:249)
   0828A4AD0  3D60844F             lis r11,-0x7bb1
   0828A4AD4  386B8D60             subi r3,r11,0x72a0
   0828A4AD8  4E800020             blr
+
+; 0828A4AE0  DW_PrintOneLineMemStats  (DW/dwMemory.cpp:257)
+  0828A4AE0  3D60844C             lis r11,-0x7bb4
+  0828A4AE4  3D40844F             lis r10,-0x7bb1
+  0828A4AE8  38AB8D38             subi r5,r11,0x72c8
+  0828A4AEC  3C80821D             lis r4,-0x7de3
+  0828A4AF0  38600010             li r3,0x10
+  0828A4AF4  38846F80             addi r4,r4,0x6f80
+  0828A4AF8  810A8D70             lwz r8,-0x7290(r10)
+  0828A4AFC  81250024             lwz r9,0x24(r5)
+  0828A4B00  80E50010             lwz r7,0x10(r5)
+  0828A4B04  80C50018             lwz r6,0x18(r5)
+  0828A4B08  80A50020             lwz r5,0x20(r5)
+  0828A4B0C  4BDD455C             b 0x82679068

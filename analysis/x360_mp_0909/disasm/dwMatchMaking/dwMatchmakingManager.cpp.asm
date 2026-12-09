@@ -61,6 +61,7 @@ LAB_8234cc40:
   08234CC84  38A00000             li r5,0x0
   08234CC88  38800056             li r4,0x56
   08234CC8C  485A0ED5             bl 0x828edb60
+  08234CC90  48000068             b 0x8234ccf8
 LAB_8234cc94:
   08234CC94  396003E8             li r11,0x3e8
   08234CC98  3D408201             lis r10,-0x7dff
@@ -102,6 +103,27 @@ LAB_8234ccf8:
   08234C7D0  3D6082E7             lis r11,-0x7d19
   08234C7D4  806B3300             lwz r3,0x3300(r11)
   08234C7D8  4E800020             blr
+
+; 08234C7E0  dwMatchMakingManager_ResetTimers  (dwMatchMaking/dwMatchmakingManager.cpp:99)
+  08234C7E0  7D8802A6             mfspr r12,LR
+  08234C7E4  9181FFF8             stw r12,-0x8(r1)
+  08234C7E8  FBE1FFF0             std r31,-0x10(r1)
+  08234C7EC  9421FFA0             stwu r1,-0x60(r1)
+  08234C7F0  48000F21             bl 0x8234d710
+  08234C7F4  3FE082E7             lis r31,-0x7d19
+  08234C7F8  397F3304             addi r11,r31,0x3304
+  08234C7FC  906BFFFC             stw r3,-0x4(r11)
+  08234C800  48637641             bl 0x82983e40
+  08234C804  3D408496             lis r10,-0x7b6a
+  08234C808  39600000             li r11,0x0
+  08234C80C  907F3304             stw r3,0x3304(r31)
+  08234C810  392A8D68             subi r9,r10,0x7298
+  08234C814  99690320             stb r11,0x320(r9)
+  08234C818  38210060             addi r1,r1,0x60
+  08234C81C  8181FFF8             lwz r12,-0x8(r1)
+  08234C820  7D8803A6             mtspr LR,r12
+  08234C824  EBE1FFF0             ld r31,-0x10(r1)
+  08234C828  4E800020             blr
 
 ; 08234C830  GetMatchMakingModeString  (dwMatchMaking/dwMatchmakingManager.cpp:108)
   08234C830  2B030001             cmplwi cr6,r3,0x1
@@ -332,6 +354,12 @@ LAB_8234cb10:
   08234CB40  38600000             li r3,0x0
   08234CB44  4BFFFD34             b 0x8234c878
 
+; 08234CB48  dwMatchMakingManager_Init  (dwMatchMaking/dwMatchmakingManager.cpp:186)
+  08234CB48  3D4082E7             lis r10,-0x7d19
+  08234CB4C  39600000             li r11,0x0
+  08234CB50  916A32FC             stw r11,0x32fc(r10)
+  08234CB54  4E800020             blr
+
 ; 082CAE468  `dynamic_initializer_for_'COSINE_MELEE_ORIENT_ANGLE''  (bgame/bg_public.h:195)
   082CAE468  7D8802A6             mfspr r12,LR
   082CAE46C  9181FFF8             stw r12,-0x8(r1)
@@ -346,6 +374,9 @@ LAB_8234cb10:
   082CAE490  8181FFF8             lwz r12,-0x8(r1)
   082CAE494  7D8803A6             mtspr LR,r12
   082CAE498  4E800020             blr
+
+; 08234CB58  dwMatchMakingManager_Update  (dwMatchMaking/dwMatchmakingManager.cpp:201)
+  08234CB58  4E800020             blr
 
 ; 08234CB60  dwMatchMakingManager_AcquiredServer  (dwMatchMaking/dwMatchmakingManager.cpp:258)
   08234CB60  4E800020             blr

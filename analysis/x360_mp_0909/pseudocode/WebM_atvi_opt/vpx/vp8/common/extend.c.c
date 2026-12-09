@@ -66,11 +66,33 @@ longlong extend_plane_borders
 
 // 082B466C0  vp8_extend_to_multiple_of16  (WebM_atvi_opt/vpx/vp8/common/extend.c:80)
 
-void vp8_extend_to_multiple_of16(void)
+void vp8_extend_to_multiple_of16(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  ulonglong uVar1;
+  ulonglong uVar2;
+  int iVar3;
+  longlong lVar4;
+  longlong lVar5;
+  
+  iVar3 = FUN_82c7e524();
+  if (((-(int)param_2 & 0xfU) != 0) || ((-(int)param_3 & 0xfU) != 0)) {
+    extend_plane_borders
+              (*(undefined4 *)(iVar3 + 0x18),*(undefined4 *)(iVar3 + 8),param_3,param_2,0,0);
+    lVar5 = (longlong)((int)param_3 + 1 >> 1);
+    lVar4 = (longlong)((int)param_2 + 1 >> 1);
+    uVar1 = -lVar5 & 7;
+    uVar2 = -lVar4 & 7;
+    if (((int)uVar2 != 0) || ((int)uVar1 != 0)) {
+      extend_plane_borders
+                (*(undefined4 *)(iVar3 + 0x1c),*(undefined4 *)(iVar3 + 0x14),lVar5,lVar4,0,0,uVar1,
+                 uVar2);
+      extend_plane_borders
+                (*(undefined4 *)(iVar3 + 0x20),*(undefined4 *)(iVar3 + 0x14),lVar5,lVar4,0,0,uVar1,
+                 uVar2);
+    }
+  }
+  return;
 }
 
 

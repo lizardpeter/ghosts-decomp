@@ -3,6 +3,130 @@
 ; 082C66A68  bdMessaging::sendGlobalInstantMessages  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdMessaging/bdMessaging.cpp:1012)
   082C66A68  7D8802A6             mfspr r12,LR
   082C66A6C  48017A9D             bl 0x82c7e508
+  082C66A70  3BE1FF30             subi r31,r1,0xd0
+  082C66A74  9421FF30             stwu r1,-0xd0(r1)
+  082C66A78  7C781B78             or r24,r3,r3
+  082C66A7C  907F00E4             stw r3,0xe4(r31)
+  082C66A80  7C942378             or r20,r4,r4
+  082C66A84  7CB92B78             or r25,r5,r5
+  082C66A88  7CDD3378             or r29,r6,r6
+  082C66A8C  7CFA3B78             or r26,r7,r7
+  082C66A90  3BC00000             li r30,0x0
+  082C66A94  93DF0054             stw r30,0x54(r31)
+  082C66A98  93C30000             stw r30,0x0(r3)
+  082C66A9C  39200001             li r9,0x1
+  082C66AA0  3D60822B             lis r11,-0x7dd5
+  082C66AA4  913F0054             stw r9,0x54(r31)
+  082C66AA8  3D40822B             lis r10,-0x7dd5
+  082C66AAC  3D20822B             lis r9,-0x7dd5
+  082C66AB0  2B081000             cmplwi cr6,r8,0x1000
+  082C66AB4  3AEB73F0             addi r23,r11,0x73f0
+  082C66AB8  3ACA7400             addi r22,r10,0x7400
+  082C66ABC  3AA974B0             addi r21,r9,0x74b0
+  082C66AC0  4098000C             bge cr6,0x82c66acc
+  082C66AC4  7D1B4378             or r27,r8,r8
+  082C66AC8  48000038             b 0x82c66b00
+LAB_82c66acc:
+  082C66ACC  3B601000             li r27,0x1000
+  082C66AD0  2B081000             cmplwi cr6,r8,0x1000
+  082C66AD4  4099002C             ble cr6,0x82c66b00
+  082C66AD8  3D60822B             lis r11,-0x7dd5
+  082C66ADC  3D40822B             lis r10,-0x7dd5
+  082C66AE0  392B7468             addi r9,r11,0x7468
+  082C66AE4  7EA7AB78             or r7,r21,r21
+  082C66AE8  7EC6B378             or r6,r22,r22
+  082C66AEC  7EE5BB78             or r5,r23,r23
+  082C66AF0  388AFA8C             subi r4,r10,0x574
+  082C66AF4  390003F9             li r8,0x3f9
+  082C66AF8  38600002             li r3,0x2
+  082C66AFC  4800912D             bl 0x82c6fc28
+LAB_82c66b00:
+  082C66B00  1D7D0009             mulli r11,r29,0x9
+  082C66B04  7D6BDA14             add r11,r11,r27
+  082C66B08  38600030             li r3,0x30
+  082C66B0C  3B8B0045             addi r28,r11,0x45
+  082C66B10  4BFE6589             bl 0x82c4d098
+  082C66B14  907F0058             stw r3,0x58(r31)
+  082C66B18  28030000             cmplwi r3,0x0
+  082C66B1C  41820014             beq 0x82c66b30
+  082C66B20  38A00001             li r5,0x1
+  082C66B24  7F84E378             or r4,r28,r28
+  082C66B28  480047D1             bl 0x82c6b2f8
+  082C66B2C  48000008             b 0x82c66b34
+LAB_82c66b30:
+  082C66B30  7FC3F378             or r3,r30,r30
+LAB_82c66b34:
+  082C66B34  907F0050             stw r3,0x50(r31)
+  082C66B38  2B030000             cmplwi cr6,r3,0x0
+  082C66B3C  419A0024             beq cr6,0x82c66b60
+  082C66B40  39630004             addi r11,r3,0x4
+LAB_82c66b44:
+  082C66B44  7D2000A6             mfmsr r9
+  082C66B48  7DA10164             mtmsrd r13,1
+  082C66B4C  7D405828             lwarx r10,0,r11
+  082C66B50  394A0001             addi r10,r10,0x1
+  082C66B54  7D40592D             stwcx. r10,0,r11
+  082C66B58  7D210164             mtmsrd r9,1
+  082C66B5C  4082FFE8             bne 0x82c66b44
+LAB_82c66b60:
+  082C66B60  38A00012             li r5,0x12
+  082C66B64  38800006             li r4,0x6
+  082C66B68  387F0050             addi r3,r31,0x50
+  082C66B6C  4BFFB3E5             bl 0x82c61f50
+  082C66B70  7F65DB78             or r5,r27,r27
+  082C66B74  7F44D378             or r4,r26,r26
+  082C66B78  807F0050             lwz r3,0x50(r31)
+  082C66B7C  4BFE7A15             bl 0x82c4e590
+  082C66B80  2B1D0000             cmplwi cr6,r29,0x0
+  082C66B84  419A0028             beq cr6,0x82c66bac
+  082C66B88  3B99FFF8             subi r28,r25,0x8
+LAB_82c66b8c:
+  082C66B8C  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082C66B90  4182001C             beq 0x82c66bac
+  082C66B94  E89C0009             ldu r4,0x8(r28)
+  082C66B98  807F0050             lwz r3,0x50(r31)
+  082C66B9C  4BFE6F05             bl 0x82c4daa0
+  082C66BA0  3BDE0001             addi r30,r30,0x1
+  082C66BA4  7F1EE840             cmplw cr6,r30,r29
+  082C66BA8  4198FFE4             blt cr6,0x82c66b8c
+LAB_82c66bac:
+  082C66BAC  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  082C66BB0  2B0B0001             cmplwi cr6,r11,0x1
+  082C66BB4  409A0048             bne cr6,0x82c66bfc
+  082C66BB8  38BF0050             addi r5,r31,0x50
+  082C66BBC  80740000             lwz r3,0x0(r20)
+  082C66BC0  7F04C378             or r4,r24,r24
+  082C66BC4  4BFFCA2D             bl 0x82c635f0
+  082C66BC8  7C6A1B79             or. r10,r3,r3
+  082C66BCC  41820058             beq 0x82c66c24
+  082C66BD0  3D00822B             lis r8,-0x7dd5
+  082C66BD4  3D60822B             lis r11,-0x7dd5
+  082C66BD8  3888FA20             subi r4,r8,0x5e0
+  082C66BDC  392B08DC             addi r9,r11,0x8dc
+  082C66BE0  7EA7AB78             or r7,r21,r21
+  082C66BE4  7EC6B378             or r6,r22,r22
+  082C66BE8  7EE5BB78             or r5,r23,r23
+  082C66BEC  3900040C             li r8,0x40c
+  082C66BF0  38600001             li r3,0x1
+  082C66BF4  48009035             bl 0x82c6fc28
+  082C66BF8  4800002C             b 0x82c66c24
+LAB_82c66bfc:
+  082C66BFC  3D60822B             lis r11,-0x7dd5
+  082C66C00  3D40822B             lis r10,-0x7dd5
+  082C66C04  392B0AB0             addi r9,r11,0xab0
+  082C66C08  7EA7AB78             or r7,r21,r21
+  082C66C0C  7EC6B378             or r6,r22,r22
+  082C66C10  7EE5BB78             or r5,r23,r23
+  082C66C14  388AFA20             subi r4,r10,0x5e0
+  082C66C18  39000411             li r8,0x411
+  082C66C1C  38600001             li r3,0x1
+  082C66C20  48009009             bl 0x82c6fc28
+LAB_82c66c24:
+  082C66C24  387F0050             addi r3,r31,0x50
+  082C66C28  4BFE9A69             bl 0x82c50690
+  082C66C2C  7F03C378             or r3,r24,r24
+  082C66C30  383F00D0             addi r1,r31,0xd0
+  082C66C34  48017924             b 0x82c7e558
 
 ; 082C66A50  bdMessaging::bdMessaging  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdMessaging/bdMessaging.cpp:1048)
   082C66A50  90830000             stw r4,0x0(r3)

@@ -26,18 +26,142 @@ ulonglong GreedyMemory_RoundUpToPageSize(longlong param_1)
 void GreedyMemory_FreeEntry(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  ushort uVar1;
+  ulonglong uVar2;
+  longlong lVar3;
+  ushort *puVar4;
+  
+  puVar4 = (ushort *)FUN_82a8cfd8();
+  if (puVar4[1] == 0) {
+    MyAssertHandler(0xffffffff821977a0,0x4d,0,0xffffffff82000bdc,0xffffffff82197790);
+  }
+  if (*puVar4 == 0) {
+    MyAssertHandler(0xffffffff821977a0,0x4e,0,0xffffffff82000bdc,0xffffffff82197780);
+  }
+  uVar1 = puVar4[1];
+  uVar2 = (ulonglong)uVar1 * 0x10000;
+  lVar3 = (ulonglong)*puVar4 * 0x10000;
+  ImageCache_FreeMemory(lVar3,uVar2 + lVar3);
+  XPhysicalFree(lVar3);
+  if (DAT_840041f0 < uVar2) {
+    MyAssertHandler(0xffffffff821977a0,0x57,0,0xffffffff82000bdc,0xffffffff82197760);
+  }
+  DAT_840041f0 = DAT_840041f0 + (uint)uVar1 * -0x10000;
+  return;
+}
+
+
+// 082791450  GreedyMemory_FreeAll  (universal/greedymemory.cpp:93)
+
+void GreedyMemory_FreeAll(void)
+
+{
+  ushort uVar1;
+  longlong lVar2;
+  ulonglong uVar3;
+  char cVar4;
+  uint uVar5;
+  ushort *puVar6;
+  
+  FUN_82a8cfc0();
+  cVar4 = Sys_IsMainThread();
+  if (cVar4 == '\0') {
+    MyAssertHandler(0xffffffff821977a0,0x61,0,0xffffffff82000bdc,0xffffffff820049cc);
+  }
+  puVar6 = &DAT_84004068;
+  if (*(char *)(DAT_83bc0118 + 0x10) != '\0') {
+    Com_Printf(0x10,0xffffffff821977f8,DAT_840041f0 >> 10);
+  }
+  if (DAT_840041ec != 0) {
+    uVar5 = 0;
+    do {
+      if (puVar6[1] == 0) {
+        MyAssertHandler(0xffffffff821977a0,0x4d,0,0xffffffff82000bdc,0xffffffff82197790);
+      }
+      if (*puVar6 == 0) {
+        MyAssertHandler(0xffffffff821977a0,0x4e,0,0xffffffff82000bdc,0xffffffff82197780);
+      }
+      uVar1 = puVar6[1];
+      lVar2 = (ulonglong)*puVar6 * 0x10000;
+      uVar3 = (ulonglong)uVar1 * 0x10000;
+      ImageCache_FreeMemory(lVar2,uVar3 + lVar2);
+      XPhysicalFree(lVar2);
+      if (DAT_840041f0 < uVar3) {
+        MyAssertHandler(0xffffffff821977a0,0x57,0,0xffffffff82000bdc,0xffffffff82197760);
+      }
+      uVar5 = uVar5 + 1;
+      DAT_840041f0 = DAT_840041f0 + (uint)uVar1 * -0x10000;
+      puVar6 = puVar6 + 2;
+    } while (uVar5 < DAT_840041ec);
+    DAT_840041ec = 0;
+  }
+  return;
 }
 
 
 // 0827915B8  GreedyMemory_TryAllocate  (universal/greedymemory.cpp:121)
 
-void GreedyMemory_TryAllocate(void)
+undefined8 GreedyMemory_TryAllocate(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  int iVar1;
+  ulonglong uVar2;
+  undefined8 uVar3;
+  ulonglong uVar4;
+  ulonglong uVar5;
+  uint uVar6;
+  _MEMORYSTATUS a_Stack_60 [3];
+  
+  uVar2 = FUN_82a8cfd0();
+  if ((uVar2 & 0xffff) != 0) {
+    MyAssertHandler(0xffffffff821977a0,0x7c,0,0xffffffff82000bdc,0xffffffff82197970);
+  }
+  uVar4 = DAT_840041e8 + uVar2 + 0xffff & 0xffff0000;
+  GlobalMemoryStatus(a_Stack_60);
+  if (((ulonglong)a_Stack_60[0].dwAvailPhys & 0xffff0000) < uVar4) {
+    if (*(char *)(DAT_83bc0118 + 0x10) != '\0') {
+      GlobalMemoryStatus(a_Stack_60);
+      Com_Printf(0x10,0xffffffff8219793c,a_Stack_60[0].dwAvailPhys >> 10 & 0x3fffc0,uVar4 >> 10);
+    }
+    uVar3 = 0;
+  }
+  else if (DAT_840041ec < 0x60) {
+    uVar4 = XPhysicalAlloc(uVar2,0xffffffffffffffff,0x10000,0x20000404);
+    if ((uVar4 & 0xffffffff) == 0) {
+      if (*(char *)(DAT_83bc0118 + 0x10) != '\0') {
+        Com_Printf(0x10,0xffffffff821978c0,(uVar2 & 0xffffffff) >> 10);
+      }
+      uVar3 = 0;
+    }
+    else {
+      ImageCache_GiveMemory(uVar4,uVar4 + uVar2);
+      if ((uVar4 & 0xffff) != 0) {
+        MyAssertHandler(0xffffffff821977a0,0x9e,0,0xffffffff82000bdc,0xffffffff82197870);
+      }
+      if ((uVar2 & 0xffff) != 0) {
+        MyAssertHandler(0xffffffff821977a0,0x9f,0,0xffffffff82000bdc,0xffffffff82197844);
+      }
+      iVar1 = DAT_83bc0118;
+      uVar5 = (ulonglong)DAT_840041f0;
+      uVar6 = DAT_840041ec + 1;
+      (&DAT_84004068)[DAT_840041ec * 2] = (short)(uVar4 >> 0x10);
+      (&DAT_8400406a)[DAT_840041ec * 2] = (short)(uVar2 >> 0x10);
+      DAT_840041f0 = (uint)(uVar5 + uVar2);
+      DAT_840041ec = uVar6;
+      if (*(char *)(iVar1 + 0x10) != '\0') {
+        Com_Printf(0x10,0xffffffff82197814,(uVar2 & 0xffffffff) >> 10,
+                   (uVar5 + uVar2 & 0xffffffff) >> 10);
+      }
+      uVar3 = 1;
+    }
+  }
+  else {
+    if (*(char *)(DAT_83bc0118 + 0x10) != '\0') {
+      Com_Printf(0x10,0xffffffff821978f8,0x60);
+    }
+    uVar3 = 0;
+  }
+  return uVar3;
 }
 
 
@@ -71,6 +195,37 @@ byte GreedyMemory_CompareSize(int param_1,int param_2)
 }
 
 
+// 082791B50  GreedyMemory_ReleaseMemory  (universal/greedymemory.cpp:205)
+
+void GreedyMemory_ReleaseMemory(void)
+
+{
+  ulonglong uVar1;
+  longlong lVar2;
+  ulonglong uVar3;
+  
+  uVar1 = FUN_82a8cfd4();
+  if (((uVar1 & 0xffffffff) != 0) && (DAT_840041ec != 0)) {
+    lVar2 = ((ulonglong)DAT_840041ec & 0x3fffffff) * 4;
+    std___Sort<GreedyMemEntry_*,int,bool_(__cdecl*)(GreedyMemEntry_const_&,GreedyMemEntry_const_&)>
+              (0xffffffff84004068,lVar2 + -0x7bffbf98,(int)lVar2 >> 2,0xffffffff82791850);
+    while (DAT_840041ec != 0) {
+      uVar3 = (ulonglong)*(ushort *)(&DAT_84004066 + DAT_840041ec * 4);
+      GreedyMemory_FreeEntry(DAT_840041ec * 4 + -0x7bffbf9c);
+      DAT_840041ec = DAT_840041ec - 1;
+      if (*(char *)(DAT_83bc0118 + 0x10) != '\0') {
+        Com_Printf(0x10,0xffffffff82197af0,uVar3 << 6,DAT_840041f0 >> 10);
+      }
+      if ((uVar1 & 0xffffffff) <= uVar3 * 0x10000) {
+        return;
+      }
+      uVar1 = uVar1 + uVar3 * -0x10000;
+    }
+  }
+  return;
+}
+
+
 // 082791868  GreedyMemory_Init  (universal/greedymemory.cpp:248)
 
 void GreedyMemory_Init(void)
@@ -83,7 +238,6 @@ void GreedyMemory_Init(void)
   
   cVar3 = Sys_IsMainThread();
   if (cVar3 == '\0') {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821977a0,0xf9,0,0xffffffff82000bdc,0xffffffff820049cc);
   }
   iVar2 = Sys_UseDebugMemory();
@@ -115,8 +269,32 @@ void GreedyMemory_Init(void)
 void GreedyMemory_Shutdown(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  char cVar1;
+  
   FUN_82a8cfdc();
+  cVar1 = Sys_IsMainThread();
+  if (cVar1 == '\0') {
+    MyAssertHandler(0xffffffff821977a0,0x123,0,0xffffffff82000bdc,0xffffffff820049cc);
+  }
+  if (DAT_840041f4 != 0) {
+    Sys_LockWrite(0xffffffff84004060);
+    if (DAT_840041f8 < 0xffffffff) {
+      Com_Printf(0x10,0xffffffff82197ac4,(double)((float)DAT_840041f8 * 9.536743e-07));
+    }
+    else {
+      Com_Printf(0x10,0xffffffff82197a80);
+    }
+    GreedyMemory_FreeAll();
+    if (DAT_840041f0 != 0) {
+      MyAssertHandler(0xffffffff821977a0,0x136,0,0xffffffff82000bdc,0xffffffff82197a68);
+    }
+    if (DAT_840041ec != 0) {
+      MyAssertHandler(0xffffffff821977a0,0x137,0,0xffffffff82000bdc,0xffffffff82197a4c);
+    }
+    DAT_840041f4 = 0;
+    Sys_UnlockWrite(0xffffffff84004060);
+  }
+  return;
 }
 
 
@@ -145,8 +323,36 @@ undefined8 GreedyMemory_EnsureAvailable(int param_1)
 void GreedyMemory_ReleaseUnusedMemory(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  ulonglong uVar1;
+  char cVar4;
+  longlong lVar2;
+  longlong lVar3;
+  
   FUN_82a8cfdc();
+  cVar4 = Sys_IsMainThread();
+  if (cVar4 == '\0') {
+    MyAssertHandler(0xffffffff821977a0,0x161,0,0xffffffff82000bdc,0xffffffff820049cc);
+  }
+  if (DAT_840041f4 != 0) {
+    lVar2 = DB_StreamAlwaysUsedMemory();
+    lVar3 = ImageCache_GetTotalMemorySize();
+    uVar1 = lVar3 + (0xffff - lVar2) & 0xffff0000;
+    if (0xc0000 < uVar1) {
+      Sys_LockWrite(0xffffffff84004060);
+      GreedyMemory_ReleaseMemory(uVar1 - 0xc0000);
+      Sys_UnlockWrite(0xffffffff84004060);
+    }
+  }
+  return;
+}
+
+
+// 082791B40  GreedyMemory_GetMemGrabSize  (universal/greedymemory.cpp:377)
+
+undefined4 GreedyMemory_GetMemGrabSize(void)
+
+{
+  return DAT_840041f0;
 }
 
 
@@ -328,11 +534,30 @@ void std___Make_heap<GreedyMemEntry_*,int,GreedyMemEntry,bool_(__cdecl*)(GreedyM
 // 0827924E0  std::_Sort_heap<GreedyMemEntry_*,bool_(__cdecl*)(GreedyMemEntry_const_&,GreedyMemEntry_const_&)>  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/xb2sdk/include/xbox/algorithm:2700)
 
 void std___Sort_heap<GreedyMemEntry_*,bool_(__cdecl*)(GreedyMemEntry_const_&,GreedyMemEntry_const_&)>
-               (void)
+               (undefined8 param_1,longlong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  longlong lVar1;
+  longlong lVar2;
+  undefined4 *puVar3;
+  undefined4 local_30 [12];
+  
+  lVar1 = FUN_82a8cfdc();
+  lVar2 = param_2 - lVar1;
+  if (4 < (int)((uint)lVar2 & 0xfffffffc)) {
+    param_2 = param_2 + -4;
+    do {
+      puVar3 = (undefined4 *)param_2;
+      local_30[0] = *puVar3;
+      *(undefined2 *)puVar3 = *(undefined2 *)lVar1;
+      *(undefined2 *)((int)puVar3 + 2) = ((undefined2 *)lVar1)[1];
+      std___Adjust_heap<GreedyMemEntry_*,int,GreedyMemEntry,bool_(__cdecl*)(GreedyMemEntry_const_&,GreedyMemEntry_const_&)>
+                (lVar1,0,(int)lVar2 + -4 >> 2,local_30,param_3);
+      param_2 = param_2 + -4;
+      lVar2 = (param_2 - lVar1) + 4;
+    } while (4 < (int)((uint)lVar2 & 0xfffffffc));
+  }
+  return;
 }
 
 
@@ -396,22 +621,79 @@ void std___Insertion_sort1<GreedyMemEntry_*,bool_(__cdecl*)(GreedyMemEntry_const
 // 082791FC8  std::_Med3<GreedyMemEntry_*,bool_(__cdecl*)(GreedyMemEntry_const_&,GreedyMemEntry_const_&)>  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/xb2sdk/include/xbox/algorithm:3683)
 
 void std___Med3<GreedyMemEntry_*,bool_(__cdecl*)(GreedyMemEntry_const_&,GreedyMemEntry_const_&)>
-               (void)
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,code *param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  undefined4 uVar1;
+  undefined4 *puVar2;
+  char cVar3;
+  undefined4 *puVar4;
+  undefined4 *puVar5;
+  
+  puVar2 = (undefined4 *)FUN_82a8cfd8();
+  cVar3 = (*param_4)(param_2,puVar2);
+  puVar4 = (undefined4 *)param_2;
+  if (cVar3 != '\0') {
+    uVar1 = *puVar4;
+    *(undefined2 *)puVar4 = *(undefined2 *)puVar2;
+    *(undefined2 *)((int)puVar4 + 2) = *(undefined2 *)((int)puVar2 + 2);
+    *puVar2 = uVar1;
+  }
+  cVar3 = (*param_4)(param_3,param_2);
+  if (cVar3 != '\0') {
+    puVar5 = (undefined4 *)param_3;
+    uVar1 = *puVar5;
+    *(undefined2 *)puVar5 = *(undefined2 *)puVar4;
+    *(undefined2 *)((int)puVar5 + 2) = *(undefined2 *)((int)puVar4 + 2);
+    *puVar4 = uVar1;
+  }
+  cVar3 = (*param_4)(param_2,puVar2);
+  if (cVar3 != '\0') {
+    uVar1 = *puVar4;
+    *(undefined2 *)puVar4 = *(undefined2 *)puVar2;
+    *(undefined2 *)((int)puVar4 + 2) = *(undefined2 *)((int)puVar2 + 2);
+    *puVar2 = uVar1;
+  }
+  return;
 }
 
 
 // 082792088  std::_Median<GreedyMemEntry_*,bool_(__cdecl*)(GreedyMemEntry_const_&,GreedyMemEntry_const_&)>  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/xb2sdk/include/xbox/algorithm:3695)
 
 void std___Median<GreedyMemEntry_*,bool_(__cdecl*)(GreedyMemEntry_const_&,GreedyMemEntry_const_&)>
-               (void)
+               (undefined8 param_1,longlong param_2,longlong param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  int iVar1;
+  ulonglong uVar2;
+  longlong lVar3;
+  uint uVar5;
+  ulonglong uVar4;
+  longlong lVar6;
+  
+  lVar3 = FUN_82a8cfd0();
+  iVar1 = (int)param_3 - (int)lVar3 >> 2;
+  if (iVar1 < 0x29) {
+    std___Med3<GreedyMemEntry_*,bool_(__cdecl*)(GreedyMemEntry_const_&,GreedyMemEntry_const_&)>
+              (lVar3,param_2,param_3);
+  }
+  else {
+    uVar5 = iVar1 + 1;
+    uVar4 = (longlong)((int)uVar5 >> 3) + (ulonglong)((int)uVar5 < 0 && (uVar5 & 7) != 0);
+    uVar2 = uVar4 & 0x3fffffff;
+    uVar4 = uVar4 & 0x1fffffff;
+    lVar6 = uVar2 * 4 + lVar3;
+    std___Med3<GreedyMemEntry_*,bool_(__cdecl*)(GreedyMemEntry_const_&,GreedyMemEntry_const_&)>
+              (lVar3,lVar6,uVar4 * 8 + lVar3);
+    std___Med3<GreedyMemEntry_*,bool_(__cdecl*)(GreedyMemEntry_const_&,GreedyMemEntry_const_&)>
+              (param_2 + uVar2 * -4,param_2,uVar2 * 4 + param_2,param_4);
+    lVar3 = param_3 + uVar2 * -4;
+    std___Med3<GreedyMemEntry_*,bool_(__cdecl*)(GreedyMemEntry_const_&,GreedyMemEntry_const_&)>
+              (param_3 + uVar4 * -8,lVar3,param_3,param_4);
+    std___Med3<GreedyMemEntry_*,bool_(__cdecl*)(GreedyMemEntry_const_&,GreedyMemEntry_const_&)>
+              (lVar6,param_2,lVar3,param_4);
+  }
+  return;
 }
 
 
@@ -559,6 +841,68 @@ std___Unguarded_partition<GreedyMemEntry_*,bool_(__cdecl*)(GreedyMemEntry_const_
         uVar11 = uVar11 + 4;
       }
     }
+  } while( true );
+}
+
+
+// 082792560  std::_Sort<GreedyMemEntry_*,int,bool_(__cdecl*)(GreedyMemEntry_const_&,GreedyMemEntry_const_&)>  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/xb2sdk/include/xbox/algorithm:3771)
+
+void std___Sort<GreedyMemEntry_*,int,bool_(__cdecl*)(GreedyMemEntry_const_&,GreedyMemEntry_const_&)>
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3,undefined8 param_4)
+
+{
+  ulonglong uVar1;
+  int iVar2;
+  ulonglong uVar3;
+  ulonglong uVar4;
+  int iVar5;
+  uint local_40;
+  uint local_3c;
+  
+  uVar1 = FUN_82a8cfd0();
+  iVar2 = (int)param_2 - (int)uVar1;
+  do {
+    iVar2 = iVar2 >> 2;
+    if (iVar2 < 0x21) {
+LAB_82792618:
+      if (1 < iVar2) {
+        std___Insertion_sort1<GreedyMemEntry_*,bool_(__cdecl*)(GreedyMemEntry_const_&,GreedyMemEntry_const_&),GreedyMemEntry>
+                  (uVar1,param_2,param_4,0);
+      }
+      return;
+    }
+    iVar5 = (int)param_3;
+    if (iVar5 < 1) {
+      if (0x20 < iVar2) {
+        if (1 < iVar2) {
+          std___Make_heap<GreedyMemEntry_*,int,GreedyMemEntry,bool_(__cdecl*)(GreedyMemEntry_const_&,GreedyMemEntry_const_&)>
+                    (uVar1,param_2,param_4,0,0);
+        }
+        std___Sort_heap<GreedyMemEntry_*,bool_(__cdecl*)(GreedyMemEntry_const_&,GreedyMemEntry_const_&)>
+                  (uVar1,param_2,param_4);
+        return;
+      }
+      goto LAB_82792618;
+    }
+    std___Unguarded_partition<GreedyMemEntry_*,bool_(__cdecl*)(GreedyMemEntry_const_&,GreedyMemEntry_const_&)>
+              (&local_40,uVar1,param_2,param_4);
+    param_3 = (longlong)(iVar5 >> 1) + (ulonglong)(iVar5 < 0 && (param_3 & 1) != 0);
+    param_3 = (longlong)((int)param_3 >> 1) + (ulonglong)((int)param_3 < 0 && (param_3 & 1) != 0) +
+              param_3;
+    uVar4 = (ulonglong)local_3c;
+    uVar3 = (ulonglong)local_40;
+    if ((int)(local_40 - (int)uVar1 & 0xfffffffc) < (int)((int)param_2 - local_3c & 0xfffffffc)) {
+      std___Sort<GreedyMemEntry_*,int,bool_(__cdecl*)(GreedyMemEntry_const_&,GreedyMemEntry_const_&)>
+                (uVar1,uVar3,param_3,param_4);
+      uVar1 = uVar4;
+      uVar3 = param_2;
+    }
+    else {
+      std___Sort<GreedyMemEntry_*,int,bool_(__cdecl*)(GreedyMemEntry_const_&,GreedyMemEntry_const_&)>
+                (uVar4,param_2,param_3,param_4);
+    }
+    iVar2 = (int)uVar3 - (int)uVar1;
+    param_2 = uVar3;
   } while( true );
 }
 

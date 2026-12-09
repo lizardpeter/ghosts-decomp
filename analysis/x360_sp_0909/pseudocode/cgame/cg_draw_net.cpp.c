@@ -5,8 +5,39 @@
 void CG_DrawDisconnect(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  undefined8 uVar1;
+  int iVar5;
+  longlong lVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  int iVar6;
+  uint uVar7;
+  undefined8 uVar8;
+  int local_70 [28];
+  
+  uVar1 = FUN_82a8cfd8();
+  iVar5 = CG_GetLocalClientGlobals();
+  lVar2 = CL_GetCurrentCmdNumber(uVar1);
+  CL_GetUserCmd(uVar1,lVar2 + -0x3f,local_70);
+  if (*(int *)(iVar5 + 0x164d4) < local_70[0]) {
+    if (local_70[0] <= (int)*(uint *)(iVar5 + 0x164c0)) {
+      uVar1 = ScrPlace_GetActivePlacement(uVar1);
+      uVar3 = UI_SafeTranslateString(0xffffffff820253c4);
+      uVar8 = 0x3fe2aaaaa0000000;
+      uVar4 = UI_GetFontHandle(0x3fe2aaaaa0000000,uVar1,0);
+      iVar6 = UI_TextWidth(uVar8,uVar3,0,uVar4);
+      uVar7 = 0x280 - iVar6;
+      UI_DrawText((double)(longlong)
+                          (int)(((int)uVar7 >> 1) + (uint)((int)uVar7 < 0 && (uVar7 & 1) != 0)),
+                  0x4059000000000000,uVar8,uVar1,uVar3,0x7fffffff,uVar4,(int)uVar7 >> 1,
+                  0xffffffff82000000,0,0);
+      if ((*(uint *)(iVar5 + 0x164c0) & 0x200) == 0) {
+        Material_RegisterHandle(0xffffffff820253b4,7);
+        UI_DrawHandlePic(0x4072800000000000,0x4074000000000000,0x4048000000000000,uVar1);
+      }
+    }
+  }
+  return;
 }
 
 

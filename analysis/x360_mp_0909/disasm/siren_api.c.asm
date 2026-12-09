@@ -29,3 +29,92 @@
   082BF4628  7D8803A6             mtspr LR,r12
   082BF462C  EBE1FFF0             ld r31,-0x10(r1)
   082BF4630  4E800020             blr
+
+; 082BF4638  Siren7_EncodeFrame  (<external>/xenon/xdknov12/core/private/flash/xam/codecs/siren/src/siren_api.c:822)
+  082BF4638  7D8802A6             mfspr r12,LR
+  082BF463C  48089EBD             bl 0x82c7e4f8
+  082BF4640  E981F000             ld r12,-0x1000(r1)
+  082BF4644  9421E120             stwu r1,-0x1ee0(r1)
+  082BF4648  7C7F1B78             or r31,r3,r3
+  082BF464C  7CDD3378             or r29,r6,r6
+  082BF4650  2B040001             cmplwi cr6,r4,0x1
+  082BF4654  4198002C             blt cr6,0x82bf4680
+  082BF4658  419A0020             beq cr6,0x82bf4678
+  082BF465C  2B040003             cmplwi cr6,r4,0x3
+  082BF4660  41980010             blt cr6,0x82bf4670
+  082BF4664  38600003             li r3,0x3
+  082BF4668  38211EE0             addi r1,r1,0x1ee0
+  082BF466C  48089EDC             b 0x82c7e548
+LAB_82bf4670:
+  082BF4670  3BC07D00             li r30,0x7d00
+  082BF4674  48000010             b 0x82bf4684
+LAB_82bf4678:
+  082BF4678  3BC05DC0             li r30,0x5dc0
+  082BF467C  48000008             b 0x82bf4684
+LAB_82bf4680:
+  082BF4680  3BC03E80             li r30,0x3e80
+LAB_82bf4684:
+  082BF4684  39600010             li r11,0x10
+  082BF4688  13E028C7             vcmpequd v31,v0,v5
+  082BF468C  39400020             li r10,0x20
+  082BF4690  39200030             li r9,0x30
+
+; 082BF4D08  Siren7_DecodeFrame  (<external>/xenon/xdknov12/core/private/flash/xam/codecs/siren/src/siren_api.c:1429)
+  082BF4D08  7D8802A6             mfspr r12,LR
+  082BF4D0C  480897F9             bl 0x82c7e504
+  082BF4D10  E981F000             ld r12,-0x1000(r1)
+  082BF4D14  9421E140             stwu r1,-0x1ec0(r1)
+  082BF4D18  7C7E1B78             or r30,r3,r3
+  082BF4D1C  7CDF3378             or r31,r6,r6
+  082BF4D20  2B040001             cmplwi cr6,r4,0x1
+  082BF4D24  4198002C             blt cr6,0x82bf4d50
+  082BF4D28  419A0020             beq cr6,0x82bf4d48
+  082BF4D2C  2B040003             cmplwi cr6,r4,0x3
+  082BF4D30  41980010             blt cr6,0x82bf4d40
+  082BF4D34  38600003             li r3,0x3
+  082BF4D38  38211EC0             addi r1,r1,0x1ec0
+  082BF4D3C  48089818             b 0x82c7e554
+LAB_82bf4d40:
+  082BF4D40  39607D00             li r11,0x7d00
+  082BF4D44  48000010             b 0x82bf4d54
+LAB_82bf4d48:
+  082BF4D48  39605DC0             li r11,0x5dc0
+  082BF4D4C  48000008             b 0x82bf4d54
+LAB_82bf4d50:
+  082BF4D50  39603E80             li r11,0x3e80
+LAB_82bf4d54:
+  082BF4D54  7CA62B78             or r6,r5,r5
+  082BF4D58  38E10550             addi r7,r1,0x550
+  082BF4D5C  7D655B78             or r5,r11,r11
+  082BF4D60  38800001             li r4,0x1
+  082BF4D64  387E0280             addi r3,r30,0x280
+  082BF4D68  480027F9             bl 0x82bf7560
+  082BF4D6C  2F030000             cmpwi cr6,r3,0x0
+  082BF4D70  409A05BC             bne cr6,0x82bf532c
+  082BF4D74  39010050             addi r8,r1,0x50
+  082BF4D78  38E00140             li r7,0x140
+  082BF4D7C  7FC6F378             or r6,r30,r30
+  082BF4D80  38A10550             addi r5,r1,0x550
+  082BF4D84  38810A50             addi r4,r1,0xa50
+  082BF4D88  38611450             addi r3,r1,0x1450
+  082BF4D8C  4800094D             bl 0x82bf56d8
+  082BF4D90  39610060             addi r11,r1,0x60
+  082BF4D94  39410050             addi r10,r1,0x50
+  082BF4D98  39210080             addi r9,r1,0x80
+  082BF4D9C  39010070             addi r8,r1,0x70
+  082BF4DA0  38E100A0             addi r7,r1,0xa0
+  082BF4DA4  38C10090             addi r6,r1,0x90
+  082BF4DA8  13E058C7             vcmpequd v31,v0,v11
+  082BF4DAC  13C050C7             vcmpequd v30,v0,v10
+  082BF4DB0  38A100C0             addi r5,r1,0xc0
+  082BF4DB4  138048C7             vcmpequd v28,v0,v9
+  082BF4DB8  388100B0             addi r4,r1,0xb0
+  082BF4DBC  134040C7             vcmpequd v26,v0,v8
+  082BF4DC0  396100E0             addi r11,r1,0xe0
+  082BF4DC4  130038C7             vcmpequd v24,v0,v7
+  082BF4DC8  394100D0             addi r10,r1,0xd0
+  082BF4DCC  12C030C7             vcmpequd v22,v0,v6
+  082BF4DD0  39210100             addi r9,r1,0x100
+LAB_82bf532c:
+  082BF532C  38211EC0             addi r1,r1,0x1ec0
+  082BF5330  48089224             b 0x82c7e554

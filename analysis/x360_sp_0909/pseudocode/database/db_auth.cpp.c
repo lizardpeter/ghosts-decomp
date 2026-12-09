@@ -2,11 +2,27 @@
 
 // 0824371B0  DBX_AuthBoth_GenerateHash  (database/db_auth.cpp:179)
 
-void DBX_AuthBoth_GenerateHash(void)
+void DBX_AuthBoth_GenerateHash(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  undefined8 uVar1;
+  undefined8 uVar2;
+  undefined1 auStack_b0 [176];
+  
+  uVar1 = FUN_82a8cfd0();
+  uVar2 = sha256_init(auStack_b0);
+  if ((int)uVar2 != 0) {
+    MyAssertHandler(0xffffffff8204d4d8,0xb9,0,0xffffffff8204d4c0,0xffffffff8204d4a8,uVar2);
+  }
+  uVar1 = sha256_process(auStack_b0,uVar1,param_2);
+  if ((int)uVar1 != 0) {
+    MyAssertHandler(0xffffffff8204d4d8,0xbb,0,0xffffffff8204d4c0,0xffffffff8204d4a8,uVar1);
+  }
+  uVar1 = sha256_done(auStack_b0,param_3);
+  if ((int)uVar1 != 0) {
+    MyAssertHandler(0xffffffff8204d4d8,0xbd,0,0xffffffff8204d4c0,0xffffffff8204d4a8,uVar1);
+  }
+  return;
 }
 
 
@@ -37,11 +53,42 @@ bool DBX_AuthLoad_ValidateHash(undefined8 param_1,undefined8 param_2,byte *param
 
 // 082437278  DBX_AuthLoad_ValidateSignature_Try  (database/db_auth.cpp:209)
 
-void DBX_AuthLoad_ValidateSignature_Try(void)
+bool DBX_AuthLoad_ValidateSignature_Try(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined8 uVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  bool bVar4;
+  int local_60 [4];
+  undefined1 auStack_50 [80];
+  
+  uVar1 = FUN_82a8cfdc();
+  uVar2 = find_hash(0xffffffff8204d538);
+  if ((int)uVar2 == -1) {
+    MyAssertHandler(0xffffffff8204d4d8,0xd8,0,0xffffffff82000bdc,0xffffffff8204d528);
+    bVar4 = false;
+  }
+  else {
+    uVar3 = rsa_import(0xffffffff8204d398,0x10e,auStack_50);
+    if ((int)uVar3 == 0) {
+      local_60[0] = 0;
+      uVar1 = rsa_verify_hash_ex(param_2,0x100,uVar1,0x20,3,uVar2,8,local_60);
+      rsa_free(auStack_50);
+      if ((int)uVar1 == 0) {
+        bVar4 = local_60[0] == 1;
+      }
+      else {
+        MyAssertHandler(0xffffffff8204d4d8,0xe8,0,0xffffffff8204d4c0,0xffffffff8204d4a8,uVar1);
+        bVar4 = false;
+      }
+    }
+    else {
+      MyAssertHandler(0xffffffff8204d4d8,0xde,0,0xffffffff8204d4c0,0xffffffff8204d4a8,uVar3);
+      bVar4 = false;
+    }
+  }
+  return bVar4;
 }
 
 
@@ -65,31 +112,161 @@ undefined8 DBX_AuthLoad_ValidateSignature(undefined8 param_1,undefined8 param_2)
 
 // 0824378E8  DBX_AuthLoad_ProcessHeader  (database/db_auth.cpp:260)
 
-void DBX_AuthLoad_ProcessHeader(void)
+undefined8 DBX_AuthLoad_ProcessHeader(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  byte bVar1;
+  byte bVar2;
+  byte *_Src;
+  undefined8 uVar3;
+  char cVar4;
+  byte *pbVar5;
+  byte *pbVar6;
+  
+  _Src = (byte *)FUN_82a8cfdc();
+  pbVar6 = &DAT_8204d6b4;
+  pbVar5 = _Src;
+  do {
+    bVar1 = *pbVar6;
+    bVar2 = *pbVar5;
+    if ((ulonglong)bVar1 - (ulonglong)bVar2 != 0) break;
+    pbVar6 = pbVar6 + 1;
+    pbVar5 = pbVar5 + 1;
+  } while (pbVar6 != &DAT_8204d6bc);
+  if ((int)((ulonglong)bVar1 - (ulonglong)bVar2) == 0) {
+    if (_Src[0x14b] == 0) {
+      pbVar5 = _Src + 300;
+      cVar4 = DBX_AuthLoad_ValidateHash(pbVar5,0x1ea4,_Src + 0xc);
+      if (cVar4 == '\0') {
+        MyAssertHandler(0xffffffff8204d4d8,0x119,0,0xffffffff8204d614);
+        uVar3 = 0;
+      }
+      else {
+        cVar4 = DBX_AuthLoad_ValidateSignature(_Src + 0xc,_Src + 0x2c);
+        if (cVar4 == '\0') {
+          MyAssertHandler(0xffffffff8204d4d8,0x11f,0,0xffffffff8204d5e0);
+          uVar3 = 0;
+        }
+        else {
+          pbVar6 = &DAT_82e7d094;
+          do {
+            bVar1 = *pbVar6;
+            bVar2 = *pbVar5;
+            if ((ulonglong)bVar1 - (ulonglong)bVar2 != 0) break;
+            pbVar6 = pbVar6 + 1;
+            pbVar5 = pbVar5 + 1;
+          } while (pbVar6 != &DAT_82e7d0b4);
+          if ((int)((ulonglong)bVar1 - (ulonglong)bVar2) == 0) {
+            memcpy(&DAT_82e7d0b4,_Src,0x1fd0);
+            DAT_82e81094 = 0;
+            uVar3 = 1;
+            DAT_82e81090 = 1;
+          }
+          else {
+            MyAssertHandler(0xffffffff8204d4d8,0x126,0,0xffffffff8204d5bc);
+            uVar3 = 0;
+          }
+        }
+      }
+    }
+    else {
+      MyAssertHandler(0xffffffff8204d4d8,0x113,0,0xffffffff8204d640);
+      uVar3 = 0;
+    }
+  }
+  else {
+    MyAssertHandler(0xffffffff8204d4d8,0x10c,0,0xffffffff8204d668);
+    uVar3 = 0;
+  }
+  return uVar3;
 }
 
 
 // 082437AA8  DBX_AuthLoad_ProcessMasterBlock  (database/db_auth.cpp:710)
 
-void DBX_AuthLoad_ProcessMasterBlock(void)
+undefined8 DBX_AuthLoad_ProcessMasterBlock(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  byte bVar1;
+  byte bVar2;
+  int iVar3;
+  undefined8 uVar4;
+  byte *pbVar5;
+  byte *pbVar6;
+  byte local_50 [80];
+  
+  uVar4 = FUN_82a8cfd4();
+  if (DAT_82e81090 == 0) {
+    MyAssertHandler(0xffffffff8204d4d8,0x2c9,0,0xffffffff82000bdc,0xffffffff8204d718);
+  }
+  iVar3 = DAT_82e81090 * 0x20;
+  pbVar6 = &DAT_82e7d1e4 + iVar3;
+  DBX_AuthBoth_GenerateHash(uVar4,0x2000,local_50);
+  pbVar5 = local_50;
+  do {
+    bVar1 = *pbVar6;
+    bVar2 = *pbVar5;
+    if ((ulonglong)bVar1 - (ulonglong)bVar2 != 0) break;
+    pbVar6 = pbVar6 + 1;
+    pbVar5 = pbVar5 + 1;
+  } while (pbVar6 != (byte *)(iVar3 + -0x7d182dfc));
+  if ((int)((ulonglong)bVar1 - (ulonglong)bVar2) == 0) {
+    memcpy(&DAT_82e7f090,(void *)uVar4,0x2000);
+    if (DAT_82e81094 != 0) {
+      MyAssertHandler(0xffffffff8204d4d8,0x2d5,0,0xffffffff82000bdc,0xffffffff8204d6c0);
+    }
+    uVar4 = 1;
+    DAT_82e81094 = 1;
+  }
+  else {
+    MyAssertHandler(0xffffffff8204d4d8,0x2ce,0,0xffffffff8204d6e8);
+    uVar4 = 0;
+  }
+  return uVar4;
 }
 
 
 // 082437BC0  DBX_AuthLoad_ProcessDataBlock  (database/db_auth.cpp:733)
 
-void DBX_AuthLoad_ProcessDataBlock(void)
+undefined8 DBX_AuthLoad_ProcessDataBlock(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  byte bVar1;
+  byte bVar2;
+  undefined8 uVar3;
+  byte *pbVar4;
+  int iVar5;
+  byte *pbVar6;
+  byte local_40 [64];
+  
+  uVar3 = FUN_82a8cfdc();
+  if ((DAT_82e81094 == 0) || (0xff < DAT_82e81094 - 1U)) {
+    MyAssertHandler(0xffffffff8204d4d8,0x2e0,0,0xffffffff8204d768,0xffffffff8204d798);
+  }
+  iVar5 = DAT_82e81094 * 0x20;
+  pbVar6 = &DAT_82e7f070 + iVar5;
+  DBX_AuthBoth_GenerateHash(uVar3,0x2000,local_40);
+  pbVar4 = local_40;
+  do {
+    bVar1 = *pbVar6;
+    bVar2 = *pbVar4;
+    if ((ulonglong)bVar1 - (ulonglong)bVar2 != 0) break;
+    pbVar6 = pbVar6 + 1;
+    pbVar4 = pbVar4 + 1;
+  } while (pbVar6 != &DAT_82e7f090 + iVar5);
+  if ((int)((ulonglong)bVar1 - (ulonglong)bVar2) == 0) {
+    DAT_82e81094 = DAT_82e81094 + 1;
+    if (DAT_82e81094 == 0x101) {
+      DAT_82e81090 = DAT_82e81090 + 1;
+      DAT_82e81094 = 0;
+    }
+    uVar3 = 1;
+  }
+  else {
+    MyAssertHandler(0xffffffff8204d4d8,0x2e5,0,0xffffffff8204d738);
+    uVar3 = 0;
+  }
+  return uVar3;
 }
 
 
@@ -129,7 +306,6 @@ void DB_AuthInitLZX(void)
   local_18 = 0;
   iVar1 = XMemGetDecompressionContextSize(1,&local_20,1);
   if (iVar1 != 0x94933) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8204d4d8,0x310,0,0xffffffff82000bdc,0xffffffff8204d540);
   }
   DAT_82f27a80 = XMemInitializeDecompressionContext(1,&local_20,1,0xffffffff82e83100,0x94933);
@@ -139,11 +315,52 @@ void DB_AuthInitLZX(void)
 
 // 0824374C0  DB_AuthLoad_InflateLZX  (database/db_auth.cpp:791)
 
-void DB_AuthLoad_InflateLZX(void)
+undefined8 DB_AuthLoad_InflateLZX(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int iVar1;
+  int *piVar2;
+  int iVar3;
+  uint local_30;
+  int local_2c [11];
+  
+  piVar2 = (int *)FUN_82a8cfd8();
+  local_30 = piVar2[4];
+  if (piVar2[3] == 0) {
+    if (local_30 == 0) {
+      return 0;
+    }
+    do {
+      local_30 = piVar2[4];
+      local_2c[0] = piVar2[1];
+      if (0x10000 < local_30) {
+        local_30 = 0x10000;
+      }
+      iVar3 = XMemDecompressStream(DAT_82f27a80,0xffffffff82f17a80,&local_30,*piVar2,local_2c);
+      if ((local_2c[0] == 0) && (local_30 == 0)) break;
+      iVar1 = piVar2[4];
+      piVar2[4] = iVar1 - local_30;
+      piVar2[3] = local_30 + piVar2[3];
+      piVar2[1] = piVar2[1] - local_2c[0];
+      piVar2[5] = piVar2[5] + local_30;
+      *piVar2 = *piVar2 + local_2c[0];
+      piVar2[2] = local_2c[0] + piVar2[2];
+    } while (iVar1 - local_30 != 0);
+  }
+  else {
+    local_2c[0] = piVar2[1];
+    iVar3 = XMemDecompressStream(DAT_82f27a80,piVar2[3],&local_30,*piVar2,local_2c);
+    piVar2[4] = piVar2[4] - local_30;
+    piVar2[3] = local_30 + piVar2[3];
+    piVar2[5] = piVar2[5] + local_30;
+    piVar2[1] = piVar2[1] - local_2c[0];
+    *piVar2 = *piVar2 + local_2c[0];
+    piVar2[2] = local_2c[0] + piVar2[2];
+  }
+  if (iVar3 == 0) {
+    return 0;
+  }
+  return 0xfffffffffffffffd;
 }
 
 
@@ -172,15 +389,14 @@ LAB_82437d68:
       piVar2[1] = piVar2[1] - _Size;
       DAT_82e810c8 = DAT_82e810c8 + _Size;
       if (0x2000 < DAT_82e810c8) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff8204d4d8,0x35f,0,0xffffffff82000bdc,0xffffffff8204d824);
       }
       if (DAT_82e810c8 < 0x2000) {
         if (piVar2[1] == 0) {
           return 0;
         }
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff8204d4d8,0x363,0,0xffffffff82000bdc,0xffffffff8204d810);
+        return 0;
       }
       if (DAT_82e81090 == 0) {
         bVar1 = true;
@@ -206,11 +422,9 @@ LAB_82437d68:
       DAT_82e81098 = &DAT_82e810d4;
     }
     if (DAT_82e810c8 != 0x2000) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff8204d4d8,0x379,0,0xffffffff82000bdc,0xffffffff8204d854);
     }
     if (DAT_82e8109c == (undefined *)0x0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff8204d4d8,0x37b,0,0xffffffff82000bdc,0xffffffff8204d884);
     }
     DAT_82e810ac = piVar2[5];
@@ -226,7 +440,6 @@ LAB_82437d68:
       uVar4 = 0xfffffffffffffffd;
     }
     if ((DAT_82e810a8 != 0) && (DAT_82e8109c != (undefined *)0x0)) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff8204d4d8,0x391,0,0xffffffff82000bdc,0xffffffff8204d8a0);
     }
     piVar2[5] = DAT_82e810ac;
@@ -248,11 +461,53 @@ LAB_82437d68:
 
 // 082437628  DB_AuthLoad_InflateInit  (database/db_auth.cpp:936)
 
-void DB_AuthLoad_InflateInit(void)
+undefined8 DB_AuthLoad_InflateInit(undefined8 param_1,int param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  undefined4 *_Src;
+  int iVar2;
+  undefined8 uVar1;
+  
+  _Src = (undefined4 *)FUN_82a8cfd4();
+  memset(&DAT_82e7d090,0,0x6044);
+  memcpy(&DAT_82e81098,_Src,0x30);
+  DAT_82e810a0 = 0;
+  DAT_82e8109c = 0;
+  DAT_82e81098 = 0;
+  DAT_82e7d090 = param_2;
+  I_strncpyz(0xffffffff82e7d094,param_3,0x20);
+  if (DAT_82e7d090 == 0) {
+    if (DAT_82b0a35c == 0) {
+      DB_Zip_InitThreadMemory(_Src,0xffffffff82f17a80,0x10000);
+LAB_824377b0:
+      uVar1 = db_inflateInit_(_Src,0xffffffff8204d5b4,0x30);
+      return uVar1;
+    }
+    if ((DAT_82b0a35c == 1) && (iVar2 = XMemResetDecompressionContext(DAT_82f27a80), iVar2 == 0)) {
+      _Src[2] = 0;
+      _Src[5] = 0;
+      return 0;
+    }
+  }
+  else {
+    memcpy(&DAT_8484de60,&PTR_s_LibTomMath_8224c920,0xc4);
+    iVar2 = register_hash(0xffffffff8224c890);
+    if (iVar2 == -1) {
+      MyAssertHandler(0xffffffff8204d4d8,0x3cd,0,0xffffffff82000bdc,0xffffffff8204d528);
+    }
+    if (DAT_82b0a35c == 0) {
+      DB_Zip_InitThreadMemory(0xffffffff82e81098,0xffffffff82f17a80,0x10000);
+      _Src = &DAT_82e81098;
+      goto LAB_824377b0;
+    }
+    if ((DAT_82b0a35c == 1) &&
+       (uVar1 = XMemResetDecompressionContext(DAT_82f27a80), (int)uVar1 == 0)) {
+      DAT_82e810a0 = 0;
+      DAT_82e810ac = 0;
+      return uVar1;
+    }
+  }
+  return 0xfffffffffffffffd;
 }
 
 
@@ -290,7 +545,6 @@ undefined8 DB_AuthLoad_Inflate(int param_1,undefined8 param_2)
   undefined8 uVar1;
   
   if (*(int *)(param_1 + 0x10) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8204d4d8,0x412,0,0xffffffff82000bdc,0xffffffff8204d8dc);
   }
   if (DAT_82e7d090 == 0) {

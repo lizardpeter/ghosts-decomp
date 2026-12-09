@@ -2,11 +2,19 @@
 
 // 082A18B48  XAUDIO2::CLeapBufferPool::Initialize  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/x2bufferpool.cpp:33)
 
-void XAUDIO2__CLeapBufferPool__Initialize(void)
+longlong XAUDIO2__CLeapBufferPool__Initialize(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined4 *puVar2;
+  longlong lVar1;
+  
+  puVar2 = (undefined4 *)FUN_82a8cfdc();
+  lVar1 = (**(code **)(puVar2[1] + 4))(puVar2 + 1);
+  if (-1 < lVar1) {
+    *puVar2 = (int *)param_2;
+    (**(code **)(*(int *)param_2 + 4))(param_2);
+  }
+  return lVar1;
 }
 
 
@@ -15,8 +23,36 @@ void XAUDIO2__CLeapBufferPool__Initialize(void)
 void XAUDIO2__CLeapBufferPool__Uninitialize(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int *piVar2;
+  ulonglong uVar1;
+  uint uVar3;
+  uint uVar4;
+  
+  piVar2 = (int *)FUN_82a8cfd8();
+  if (*piVar2 != 0) {
+    uVar3 = 8;
+    do {
+      uVar4 = 0;
+      do {
+        XAUDIO2__CLeapBufferPool__DestroyBufferSet(piVar2,piVar2 + (uVar3 + uVar4) * 0x3c + -0x1d6);
+        uVar4 = uVar4 + 1;
+      } while (uVar4 < 8);
+      uVar3 = uVar3 + 8;
+    } while (uVar3 < 0x41);
+    while( true ) {
+      uVar1 = CPointerList<unsigned_int,1,4294967295,0>__RemoveHead(piVar2 + 0xf0a);
+      if (uVar1 == 0) break;
+      XAUDIO2__CLeapBufferPool__DestroyBufferSet(piVar2,uVar1 + 0xc);
+      if ((uVar1 & 0xffffffff) != 0) {
+        CPointerList<XAUDIO2::CX2SourceVoice::DeferredStartStopInfo,16,4294967295,0>___CPointerList<XAUDIO2::CX2SourceVoice::DeferredStartStopInfo,16,4294967295,0>
+                  (uVar1 + 0x20);
+        operator_delete(uVar1);
+      }
+    }
+    (**(code **)(*(int *)*piVar2 + 8))();
+    *piVar2 = 0;
+  }
+  return;
 }
 
 
@@ -55,11 +91,32 @@ byte XAUDIO2__CLeapBufferPool__SampleRateCode(undefined8 param_1,longlong param_
 
 // 082A18DC0  XAUDIO2::CLeapBufferPool::DestroyBufferSet  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/x2bufferpool.cpp:100)
 
-void XAUDIO2__CLeapBufferPool__DestroyBufferSet(void)
+void XAUDIO2__CLeapBufferPool__DestroyBufferSet(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  undefined4 *puVar1;
+  int iVar2;
+  longlong lVar3;
+  longlong lVar4;
+  
+  puVar1 = (undefined4 *)FUN_82a8cfd8();
+  lVar3 = 2;
+  lVar4 = param_2;
+  do {
+    lVar4 = lVar4 + 8;
+    if (*(int *)lVar4 != 0x7fffffff) {
+      (**(code **)(*(int *)*puVar1 + 0x24))();
+    }
+    lVar3 = lVar3 + -1;
+  } while (lVar3 != 0);
+  while( true ) {
+    iVar2 = CPointerList<XAUDIO2::CX2SourceVoice::DeferredStartStopInfo,16,4294967295,0>__RemoveHead
+                      (param_2 + 0x14);
+    if (iVar2 == 0) break;
+    (**(code **)(*(int *)*puVar1 + 0x24))((int *)*puVar1,*(undefined4 *)(iVar2 + 4));
+    operator_delete(iVar2);
+  }
+  return;
 }
 
 

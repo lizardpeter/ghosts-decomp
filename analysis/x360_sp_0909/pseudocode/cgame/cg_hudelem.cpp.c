@@ -5,8 +5,64 @@
 void CG_HudElemRegisterDvars(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 uVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  
   FUN_82a8cfd8();
+  FUN_82a8d42c();
+  DAT_82c7d30c = Dvar_RegisterBool(0xffffffff82027d8c,0,0,0xffffffff82005e90);
+  uVar7 = 0x47efffffe0000000;
+  uVar6 = 0x3810000000000000;
+  uVar4 = 0x4042000000000000;
+  DAT_82c7d308 = Dvar_RegisterFloat(0x4042000000000000,0x3810000000000000,0x47efffffe0000000,
+                                    0xffffffff82027d54);
+  DAT_82c7d304 = Dvar_RegisterFloat(uVar4,uVar6,uVar7,0xffffffff82027d1c);
+  uVar2 = 0x4039000000000000;
+  DAT_82c7d300 = Dvar_RegisterFloat(0x4039000000000000,uVar6,uVar7,0xffffffff82027cfc);
+  DAT_82c7d2fc = Dvar_RegisterFloat(0x4028000000000000,uVar6,uVar7,0xffffffff82027cdc);
+  uVar3 = 0x403e000000000000;
+  DAT_82c7d2f8 = Dvar_RegisterFloat(0x403e000000000000,uVar6,uVar7,0xffffffff82027c64);
+  DAT_82c7d2f4 = Dvar_RegisterFloat(uVar3,0,uVar7,0xffffffff82027c3c);
+  DAT_82c7d2f0 = Dvar_RegisterFloat(0x402e000000000000,0,uVar7,0xffffffff82027bb0);
+  DAT_82c7d2ec = Dvar_RegisterFloat(0x402e000000000000,0,uVar7,0xffffffff82027b94);
+  DAT_82c7d2e8 = Dvar_RegisterFloat(0x402e000000000000,0,uVar7,0xffffffff82027b7c);
+  DAT_82c7d2e4 = Dvar_RegisterFloat(0x402e000000000000,0,uVar7,0xffffffff82027b60);
+  DAT_82c7d2e0 = Dvar_RegisterBool(0xffffffff82027b40,1,0,0xffffffff82027af0);
+  DAT_82c7d2dc = Dvar_RegisterFloat(0x405a400000000000,0,uVar7,0xffffffff82027aa8);
+  DAT_82c7d2d8 = Dvar_RegisterFloat(0x407f400000000000,uVar6,uVar7,0xffffffff82027a40);
+  uVar5 = 0x3ff0000000000000;
+  DAT_82c7d2d4 = Dvar_RegisterFloat(0x3ff0000000000000,0,uVar7,0xffffffff820279f0);
+  DAT_82c7d2d0 = Dvar_RegisterFloat(0x408f400000000000,0,uVar7,0xffffffff8202799c);
+  DAT_82c7d2cc = Dvar_RegisterFloat(0x40a7700000000000,0,uVar7,0xffffffff82027948);
+  DAT_82c7d2c8 = Dvar_RegisterFloat(0x3fe99999a0000000,0,uVar7,0xffffffff820278fc);
+  uVar1 = 0x3fb99999a0000000;
+  DAT_82c7d2c4 = Dvar_RegisterFloat(0x3ff6666660000000,0x3fb99999a0000000,uVar7,0xffffffff820278e0);
+  DAT_82c7d2c0 = Dvar_RegisterFloat(0,0,0x409f400000000000,0xffffffff8202781c);
+  DAT_82c7d2bc = Dvar_RegisterFloat(0,0,uVar5,0xffffffff82027794);
+  DAT_82c7d2b8 = Dvar_RegisterFloat(0x3fc99999a0000000,0,uVar5,0xffffffff82027704);
+  uVar4 = 0xc7efffffe0000000;
+  DAT_82c7d2b4 = Dvar_RegisterFloat(0xc031000000000000,0xc7efffffe0000000,uVar7,0xffffffff820276f0);
+  DAT_82c7d2a4 = Dvar_RegisterFloat(0x3fd99999a0000000,0,uVar5,0xffffffff820276a4);
+  DAT_82c7d2b0 = Dvar_RegisterFloat(uVar3,0,uVar7,0xffffffff82027688);
+  DAT_82c7d2ac = Dvar_RegisterFloat(0x404c000000000000,0,uVar7,0xffffffff820275a0);
+  DAT_82c7d2a8 = Dvar_RegisterFloat(0x4050800000000000,0,uVar7,0xffffffff82027518);
+  DAT_82c7d2a0 = Dvar_RegisterFloat(0x3fe3333340000000,0x3f847ae140000000,uVar7,0xffffffff82027504);
+  DAT_82c7d29c = Dvar_RegisterFloat(0xc01551eb80000000,uVar4,uVar7,0xffffffff82027474);
+  DAT_82c7d298 = Dvar_RegisterFloat(uVar2,uVar6,uVar7,0xffffffff82027408);
+  DAT_82c7d294 = Dvar_RegisterFloat(uVar1,uVar6,uVar7,0xffffffff820273f0);
+  DAT_82c7d290 = Dvar_RegisterFloat(uVar5,uVar6,uVar7,0xffffffff82027338);
+  DAT_82c7d28c = Dvar_RegisterFloat(0x3fe0000000000000,uVar6,uVar7,0xffffffff8202731c);
+  uVar4 = 0x4000000000000000;
+  DAT_82c7d288 = Dvar_RegisterFloat(0x4000000000000000,uVar6,uVar7,0xffffffff820272c8);
+  DAT_82c7d284 = Dvar_RegisterFloat(uVar4,uVar6,uVar7,0xffffffff820271f8);
+  DAT_82c7d280 = Dvar_RegisterBool(0xffffffff820271c0,0,0x44,0xffffffff820271d0);
+  FUN_82a8d478();
+  return;
 }
 
 
@@ -22,15 +78,12 @@ void CG_TranslateHudElemMessage
   
   uVar1 = FUN_82a8cfcc();
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82027dc8,0xa9,0,0xffffffff82000bdc,0xffffffff820157f0);
   }
   if ((param_4 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82027dc8,0xaa,0,0xffffffff82000bdc,0xffffffff82027db8);
   }
   if ((int)param_5 < 1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82027dc8,0xab,0,0xffffffff82000bdc,0xffffffff82027da0);
   }
   uVar2 = SEH_LocalizeTextMessage(param_2,param_3,0);
@@ -41,21 +94,43 @@ void CG_TranslateHudElemMessage
 
 // 082390138  SafeTranslateHudElemString  (cgame/cg_hudelem.cpp:179)
 
-void SafeTranslateHudElemString(void)
+void SafeTranslateHudElemString
+               (undefined8 param_1,longlong param_2,ulonglong param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  undefined8 uVar1;
+  undefined8 uVar2;
+  
+  uVar1 = FUN_82a8cfd0();
+  if ((param_3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82027dc8,0xb4,0,0xffffffff82000bdc,0xffffffff82027db8);
+  }
+  if ((int)param_2 == 0) {
+    MyAssertHandler(0xffffffff82027dc8,0xb5,0,0xffffffff82000bdc,0xffffffff82015848);
+  }
+  uVar2 = CL_GetConfigString(param_2 + 0xac);
+  CG_TranslateHudElemMessage(uVar1,uVar2,0xffffffff82027e18,param_3,param_4);
+  return;
 }
 
 
 // 0823901D8  SetHudElemDevString  (cgame/cg_hudelem.cpp:189)
 
-void SetHudElemDevString(void)
+void SetHudElemDevString(undefined8 param_1,longlong param_2,ulonglong param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  undefined8 uVar1;
+  undefined8 uVar2;
+  
+  uVar1 = FUN_82a8cfd8();
+  if ((param_3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82027dc8,0xbe);
+  }
+  if ((int)param_2 != 0) {
+    uVar2 = CL_GetConfigString(param_2 + 0xac);
+    CG_TranslateHudElemMessage(uVar1,uVar2,0xffffffff82027e28,param_3,param_4);
+  }
+  return;
 }
 
 
@@ -99,8 +174,8 @@ ulonglong GetHudElemTime(int *param_1,longlong param_2)
   
   iVar1 = *param_1;
   if (7 < iVar1 - 5U) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82027dc8,0xf0,0,0xffffffff82027e3c);
+    return 0;
   }
   if (iVar1 != 6) {
     if (iVar1 == 7) {
@@ -180,6 +255,30 @@ void HudElemTenthsTimerString(void)
 }
 
 
+// 0823904F8  HudElemMaterialSpecifiedWidth  (cgame/cg_hudelem.cpp:295)
+
+double HudElemMaterialSpecifiedWidth(float *param_1,uint param_2,int param_3,int param_4)
+
+{
+  double dVar1;
+  double dVar2;
+  
+  if (param_3 == 0) {
+    dVar1 = (double)*(float *)(param_4 + 0x220);
+  }
+  else if ((param_2 & 0xf0) == 0x40) {
+    dVar1 = (double)ScrPlace_HiResGetScaleX();
+    dVar1 = (double)((float)(dVar1 * (double)param_1[2]) * (float)(longlong)param_3);
+  }
+  else {
+    dVar2 = (double)((float)(longlong)param_3 * DAT_82e7cdc0);
+    dVar1 = (double)ScrPlace_HiResGetScaleX();
+    dVar1 = (double)(*param_1 * (float)(dVar1 * dVar2));
+  }
+  return dVar1;
+}
+
+
 // 0823905A8  HudElemMaterialSpecifiedHeight  (cgame/cg_hudelem.cpp:307)
 
 double HudElemMaterialSpecifiedHeight(int param_1,uint param_2,int param_3,int param_4)
@@ -206,21 +305,67 @@ double HudElemMaterialSpecifiedHeight(int param_1,uint param_2,int param_3,int p
 
 // 082390658  HudElemMaterialWidth  (cgame/cg_hudelem.cpp:319)
 
-void HudElemMaterialWidth(void)
+double HudElemMaterialWidth(undefined8 param_1,int param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  undefined8 uVar1;
+  int iVar2;
+  double dVar3;
+  double dVar4;
+  double dVar5;
+  
+  uVar1 = FUN_82a8cfd8();
+  dVar3 = (double)HudElemMaterialSpecifiedWidth
+                            (uVar1,*(undefined4 *)(param_2 + 0x2c),*(undefined4 *)(param_2 + 0x44),
+                             param_3);
+  if (((0 < *(int *)(param_2 + 0x5c)) &&
+      (iVar2 = *(int *)((int)param_3 + 0x234) - *(int *)(param_2 + 0x58),
+      iVar2 < *(int *)(param_2 + 0x5c))) &&
+     (dVar4 = dVar3,
+     dVar3 = (double)HudElemMaterialSpecifiedWidth
+                               (uVar1,*(undefined4 *)(param_2 + 0x6c),
+                                *(undefined4 *)(param_2 + 0x50),param_3), 0 < iVar2)) {
+    dVar5 = (double)(float)((double)(longlong)iVar2 / (double)(longlong)*(int *)(param_2 + 0x5c));
+    if ((dVar5 < 0.0) || (1.0 < dVar5)) {
+      MyAssertHandler(dVar5,0xffffffff82027dc8,0x152,1,0xffffffff82027e80,dVar5,0,0x3ff0000000000000
+                     );
+    }
+    dVar3 = (double)(float)((double)(float)(dVar4 - dVar3) * dVar5 + dVar3);
+  }
+  return dVar3;
 }
 
 
 // 0823907B0  HudElemMaterialHeight  (cgame/cg_hudelem.cpp:344)
 
-void HudElemMaterialHeight(void)
+double HudElemMaterialHeight(undefined8 param_1,int param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  undefined8 uVar1;
+  int iVar2;
+  double dVar3;
+  double dVar4;
+  double dVar5;
+  
+  uVar1 = FUN_82a8cfd8();
+  dVar3 = (double)HudElemMaterialSpecifiedHeight
+                            (uVar1,*(undefined4 *)(param_2 + 0x2c),*(undefined4 *)(param_2 + 0x48),
+                             param_3);
+  if (((0 < *(int *)(param_2 + 0x5c)) &&
+      (iVar2 = *(int *)((int)param_3 + 0x234) - *(int *)(param_2 + 0x58),
+      iVar2 < *(int *)(param_2 + 0x5c))) &&
+     (dVar4 = dVar3,
+     dVar3 = (double)HudElemMaterialSpecifiedHeight
+                               (uVar1,*(undefined4 *)(param_2 + 0x6c),
+                                *(undefined4 *)(param_2 + 0x54),param_3), 0 < iVar2)) {
+    dVar5 = (double)(float)((double)(longlong)iVar2 / (double)(longlong)*(int *)(param_2 + 0x5c));
+    if ((dVar5 < 0.0) || (1.0 < dVar5)) {
+      MyAssertHandler(dVar5,0xffffffff82027dc8,0x16b,1,0xffffffff82027e80,dVar5,0,0x3ff0000000000000
+                     );
+    }
+    dVar3 = (double)(float)((double)(float)(dVar4 - dVar3) * dVar5 + dVar3);
+  }
+  return dVar3;
 }
 
 
@@ -251,8 +396,8 @@ double HudElemWidth(undefined8 param_1,undefined4 *param_2,int param_3)
   case 0xd:
     return (double)(longlong)(int)param_2[0x11];
   default:
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82027dc8,0x18a,0,0xffffffff82027e3c);
+    return 0.0;
   }
 }
 
@@ -287,8 +432,8 @@ double HudElemHeight(undefined8 param_1,undefined4 *param_2,longlong param_3)
     dVar2 = (double)(longlong)(int)param_2[0x12];
     break;
   default:
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82027dc8,0x1af,0,0xffffffff82027e3c);
+    return 0.0;
   }
   if ((param_3 != -0x10) && (dVar1 = (double)*(float *)((int)param_3 + 0x220), dVar2 < dVar1)) {
     return dVar1;
@@ -306,7 +451,6 @@ double AlignHudElemX(double param_1,double param_2,undefined8 param_3)
   
   uVar1 = (int)param_3 >> 2 & 3;
   if (((uVar1 != 0) && (uVar1 != 1)) && (uVar1 != 2)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82027dc8,0x1cb,0,0xffffffff82027eb0,0xffffffff82027ec4,param_3);
   }
   return -(double)(float)((double)*(float *)(&DAT_820271b0 + uVar1 * 4) * param_2 - param_1);
@@ -322,7 +466,6 @@ double AlignHudElemY(double param_1,double param_2,uint param_3)
   
   uVar1 = param_3 & 3;
   if (((uVar1 != 0) && (uVar1 != 1)) && (uVar1 != 2)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82027dc8,0x1d6,0,0xffffffff82027eb0,0xffffffff82027ef0,param_3);
   }
   return -(double)(float)((double)*(float *)(&DAT_820271b0 + uVar1 * 4) * param_2 - param_1);
@@ -344,19 +487,18 @@ void GetHudElemOrg(undefined8 param_1,undefined8 param_2,undefined8 param_3,unde
   
   FUN_82a8cfcc();
   uVar1 = FUN_82a8d438();
+  uVar2 = extraout_f1;
   if ((in_r10 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82027dc8,0x1e3,0,0xffffffff82000bdc,0xffffffff82027f24);
   }
   if (in_stack_00000054 == (float *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82027dc8,0x1e4,0,0xffffffff82000bdc,0xffffffff82027f1c);
   }
-  uVar2 = ScrPlace_ApplyX(extraout_f1,uVar1);
+  uVar2 = ScrPlace_ApplyX(uVar2,uVar1);
   dVar3 = (double)AlignHudElemX(uVar2,param_3,param_6);
   *(float *)in_r10 = (float)dVar3;
-  uVar1 = ScrPlace_ApplyY(param_2,uVar1);
-  dVar3 = (double)AlignHudElemY(uVar1,param_4,param_6);
+  uVar2 = ScrPlace_ApplyY(param_2,uVar1);
+  dVar3 = (double)AlignHudElemY(uVar2,param_4,param_6);
   *in_stack_00000054 = (float)dVar3;
   FUN_82a8d484();
   return;
@@ -405,11 +547,76 @@ ulonglong IsFontScaleLerping(int param_1,longlong param_2)
 
 // 0823918B8  SetHudElemPos  (cgame/cg_hudelem.cpp:526)
 
-void SetHudElemPos(void)
+void SetHudElemPos(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  int iVar1;
+  uint uVar2;
+  int iVar3;
+  float *pfVar4;
+  undefined8 uVar5;
+  longlong lVar6;
+  int iVar8;
+  ulonglong uVar7;
+  double dVar9;
+  double dVar10;
+  float local_50;
+  float local_4c;
+  undefined8 local_48;
+  
+  uVar5 = FUN_82a8cfd4();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82027dc8,0x213,0,0xffffffff82000bdc,0xffffffff82027f90);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82027dc8,0x214,0,0xffffffff82000bdc,0xffffffff82027f88);
+  }
+  iVar3 = (int)param_2;
+  iVar1 = *(int *)(iVar3 + 0x74);
+  pfVar4 = (float *)param_3;
+  if (0 < iVar1) {
+    lVar6 = (ulonglong)(uint)pfVar4[0x8d] - (ulonglong)*(uint *)(iVar3 + 0x70);
+    if (lVar6 < 1) {
+      dVar9 = 0.0;
+LAB_82391950:
+      GetHudElemOrg((double)*(float *)(iVar3 + 0x60),(double)*(float *)(iVar3 + 100),
+                    (double)pfVar4[2],(double)pfVar4[3],uVar5,*(undefined4 *)(iVar3 + 0x68),
+                    *(undefined4 *)(iVar3 + 0x6c));
+      GetHudElemOrg((double)*(float *)(iVar3 + 4),(double)*(float *)(iVar3 + 8),(double)pfVar4[2],
+                    (double)pfVar4[3],uVar5,*(undefined4 *)(iVar3 + 0x28),
+                    *(undefined4 *)(iVar3 + 0x2c));
+      *pfVar4 = (float)((double)(float)((double)local_48._0_4_ - (double)local_50) * dVar9 +
+                       (double)local_50);
+      pfVar4[1] = (float)((double)(float)((double)local_48._4_4_ - (double)local_4c) * dVar9 +
+                         (double)local_4c);
+      return;
+    }
+    iVar8 = (int)lVar6;
+    if (iVar8 < iVar1) {
+      local_48 = (longlong)iVar8;
+      dVar9 = (double)((float)local_48 / (float)(longlong)iVar1);
+      if (dVar9 != 1.0) goto LAB_82391950;
+    }
+  }
+  GetHudElemOrg((double)*(float *)(iVar3 + 4),(double)*(float *)(iVar3 + 8),(double)pfVar4[2],
+                (double)pfVar4[3],uVar5,*(undefined4 *)(iVar3 + 0x28),*(undefined4 *)(iVar3 + 0x2c))
+  ;
+  uVar2 = *(uint *)(iVar3 + 0x20);
+  if ((int)uVar2 < 1) {
+    uVar7 = 0;
+  }
+  else {
+    uVar7 = (ulonglong)(uint)pfVar4[0x8d] - (ulonglong)*(uint *)(iVar3 + 0x1c);
+    uVar7 = ((~(uVar2 ^ uVar7) & 0xffffffff) >> 0x1f) + (ulonglong)(uVar2 <= uVar7) & 1;
+  }
+  if (uVar7 == 0) {
+    dVar10 = 0.5;
+    dVar9 = floor((double)(*pfVar4 + 0.5));
+    *pfVar4 = (float)(longlong)(int)dVar9;
+    dVar9 = floor((double)(float)((double)pfVar4[1] + dVar10));
+    pfVar4[1] = (float)(longlong)(int)dVar9;
+  }
+  return;
 }
 
 
@@ -452,21 +659,255 @@ LAB_82390ecc:
 
 // 082390EE0  ConsolidateHudElemText  (cgame/cg_hudelem.cpp:573)
 
-void ConsolidateHudElemText(void)
+void ConsolidateHudElemText(undefined8 param_1,void *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  char cVar1;
+  undefined1 *puVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  double dVar7;
+  double dVar8;
+  
+  iVar3 = FUN_82a8cfd8();
+  puVar2 = (undefined1 *)(iVar3 + 0x10);
+  iVar6 = 0;
+  iVar4 = 0;
+  do {
+    cVar1 = puVar2[iVar4];
+    if (cVar1 == '\0') break;
+    if (((cVar1 == '&') && (*(char *)(iVar4 + iVar3 + 0x11) == '&')) &&
+       (*(char *)(iVar4 + iVar3 + 0x12) == '1')) {
+      iVar4 = iVar4 + 3;
+      break;
+    }
+    iVar6 = iVar6 + 1;
+    *(char *)(iVar4 + (int)param_2) = cVar1;
+    iVar4 = iVar4 + 1;
+  } while (iVar6 < 0xff);
+  iVar5 = 0;
+  if (iVar6 < 0xff) {
+    do {
+      cVar1 = *(char *)(iVar3 + 0x114 + iVar5);
+      if (cVar1 == '\0') {
+        if (iVar6 < 0xff) goto LAB_82390f94;
+        break;
+      }
+      *(char *)(iVar6 + (int)param_2) = cVar1;
+      iVar6 = iVar6 + 1;
+      iVar5 = iVar5 + 1;
+    } while (iVar6 < 0xff);
+  }
+  goto LAB_82390fb4;
+  while( true ) {
+    *(undefined1 *)(iVar6 + (int)param_2) = puVar2[iVar4];
+    iVar6 = iVar6 + 1;
+    iVar4 = iVar4 + 1;
+    if (0xfe < iVar6) break;
+LAB_82390f94:
+    if (puVar2[iVar4] == '\0') break;
+  }
+LAB_82390fb4:
+  *(undefined1 *)(iVar6 + (int)param_2) = 0;
+  memcpy((void *)(iVar3 + 0x114),param_2,0x100);
+  iVar4 = UI_TextWidth((double)*(float *)(iVar3 + 0x21c),(void *)(iVar3 + 0x114),0,
+                       *(undefined4 *)(iVar3 + 0x218));
+  dVar8 = (double)(longlong)iVar4;
+  dVar7 = (double)CL_GetScreenAspectRatioDisplayPixel();
+  *(float *)(iVar3 + 0x214) = (float)(dVar8 / dVar7);
+  *puVar2 = 0;
+  *(undefined4 *)(iVar3 + 0x110) = 0;
+  return;
 }
 
 
 // 082391B08  CopyStringToHudElemString  (cgame/cg_hudelem.cpp:612)
 
-void CopyStringToHudElemString(void)
+void * CopyStringToHudElemString(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  char cVar1;
+  char *_Src;
+  undefined8 uVar2;
+  void *pvVar3;
+  char *pcVar4;
+  
+  _Src = (char *)FUN_82a8cfd8();
+  if (_Src == (char *)0x0) {
+    MyAssertHandler(0xffffffff82027dc8,0x267,0,0xffffffff82000bdc,0xffffffff82007b2c);
+  }
+  pcVar4 = _Src;
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82027dc8,0x268,0,0xffffffff82000bdc,0xffffffff82027db8);
+  }
+  do {
+    cVar1 = *pcVar4;
+    pcVar4 = pcVar4 + 1;
+  } while (cVar1 != '\0');
+  pcVar4 = pcVar4 + (-1 - (int)_Src);
+  if ((int)pcVar4 < 0x100) {
+    pvVar3 = memcpy((void *)param_2,_Src,(size_t)pcVar4);
+    pcVar4[(int)(void *)param_2] = '\0';
+  }
+  else {
+    uVar2 = va(0xffffffff82027f98);
+    pvVar3 = (void *)Com_Error(1,uVar2);
+  }
+  return pvVar3;
+}
+
+
+// 082391BE0  DrawSingleHudElem2d_GetHudElemInfo  (cgame/cg_hudelem.cpp:634)
+
+void DrawSingleHudElem2d_GetHudElemInfo
+               (undefined8 param_1,undefined8 param_2,longlong param_3,undefined8 param_4)
+
+{
+  uint uVar1;
+  undefined4 *puVar2;
+  int iVar3;
+  undefined8 uVar4;
+  int iVar5;
+  undefined4 uVar6;
+  int iVar7;
+  longlong lVar8;
+  undefined8 uVar9;
+  longlong lVar10;
+  double dVar11;
+  double dVar12;
+  double dVar13;
+  float local_70 [2];
+  longlong local_68;
+  
+  uVar4 = FUN_82a8cfc4();
+  iVar5 = ScrPlace_GetActivePlacement();
+  puVar2 = (undefined4 *)param_2;
+  uVar1 = puVar2[9];
+  if (uVar1 < 8) {
+    if (uVar1 == 0) goto LAB_82391cbc;
+    if (uVar1 == 1) {
+      uVar9 = 4;
+      dVar12 = 0.5833333134651184;
+      goto LAB_82391cc8;
+    }
+    if (uVar1 == 2) {
+      uVar9 = 5;
+      dVar12 = 0.375;
+      goto LAB_82391cc8;
+    }
+    if (uVar1 == 3) {
+      uVar9 = 6;
+    }
+    else if (uVar1 == 4) {
+      uVar9 = 2;
+    }
+    else {
+      if (uVar1 != 5) {
+        if (uVar1 == 6) {
+          uVar9 = 9;
+          dVar12 = 0.5833333134651184;
+        }
+        else {
+          uVar9 = 10;
+          dVar12 = 0.375;
+        }
+        goto LAB_82391cc8;
+      }
+      uVar9 = 3;
+    }
+  }
+  else {
+    MyAssertHandler(0xffffffff82027dc8,0x289,0,0xffffffff82027e3c);
+LAB_82391cbc:
+    uVar9 = 0;
+  }
+  dVar12 = 0.25;
+LAB_82391cc8:
+  iVar3 = (int)param_3;
+  BG_LerpFontScale(param_2,*(undefined4 *)(iVar3 + 0x234),local_70);
+  dVar13 = (double)((float)((double)local_70[0] * dVar12) * DAT_82e7cdc0);
+  dVar12 = (double)ScrPlace_HiResGetScaleY();
+  *(float *)(iVar3 + 0x21c) = *(float *)(iVar5 + 4) * (float)(dVar12 * dVar13);
+  uVar6 = UI_GetFontHandle(iVar5,uVar9);
+  *(undefined4 *)(iVar3 + 0x218) = uVar6;
+  iVar7 = UI_TextHeight((double)*(float *)(iVar3 + 0x21c));
+  local_68 = (longlong)iVar7;
+  *(undefined1 *)(iVar3 + 0x10) = 0;
+  lVar8 = param_3 + 0x10;
+  *(float *)(iVar3 + 0x220) = (float)local_68;
+  if (puVar2[0x10] != 0) {
+    SafeTranslateHudElemString(uVar4,puVar2[0x10],lVar8,0x100);
+  }
+  *(undefined1 *)(iVar3 + 0x114) = 0;
+  lVar10 = param_3 + 0x114;
+  switch(*puVar2) {
+  case 1:
+    if (puVar2[0x21] != 0) {
+      SafeTranslateHudElemString(uVar4,puVar2[0x21],lVar10,0x100);
+    }
+    break;
+  case 2:
+    Com_sprintf(lVar10,0x100,0xffffffff8201be94,(double)(float)puVar2[0x20]);
+    break;
+  case 3:
+    dVar12 = floor((double)((float)puVar2[0x20] + 0.5));
+    iVar7 = (int)dVar12;
+    local_68 = (longlong)iVar7;
+    if ((-1 < iVar7) && (iVar7 < 1)) {
+      if (iVar7 != 0) {
+        MyAssertHandler(0xffffffff82027dc8,0x2c0,0,0xffffffff82027fb8,iVar7,1);
+      }
+      uVar4 = CL_GetCoopPlayerName(iVar7);
+      I_strncpyz(lVar10,uVar4,0x100);
+    }
+    break;
+  case 5:
+  case 6:
+  case 7:
+    uVar4 = HudElemTimerString(param_2,*(undefined4 *)(iVar3 + 0x234));
+    CopyStringToHudElemString(uVar4,lVar10);
+    break;
+  case 8:
+  case 9:
+  case 10:
+    uVar4 = HudElemTenthsTimerString(param_2,*(undefined4 *)(iVar3 + 0x234));
+    CopyStringToHudElemString(uVar4,lVar10);
+    break;
+  case 0xe:
+    SetHudElemDevString(uVar4,puVar2[0x21],lVar10,0x100);
+  }
+  if ((*(char *)lVar8 != '\0') && (*(char *)lVar10 != '\0')) {
+    ConsolidateHudElemText(param_3,param_4);
+  }
+  dVar12 = 0.0;
+  if (*(char *)lVar8 == '\0') {
+    *(undefined4 *)(iVar3 + 0x110) = 0;
+  }
+  else {
+    iVar7 = UI_TextWidth((double)*(float *)(iVar3 + 0x21c),lVar8,0,*(undefined4 *)(iVar3 + 0x218));
+    local_68 = (longlong)iVar7;
+    dVar11 = (double)local_68;
+    dVar13 = (double)CL_GetScreenAspectRatioDisplayPixel();
+    *(float *)(iVar3 + 0x110) = (float)(dVar11 / dVar13);
+  }
+  if (*(char *)lVar10 == '\0') {
+    *(float *)(iVar3 + 0x214) = (float)dVar12;
+  }
+  else {
+    iVar7 = UI_TextWidth((double)*(float *)(iVar3 + 0x21c),lVar10,0,*(undefined4 *)(iVar3 + 0x218));
+    local_68 = (longlong)iVar7;
+    dVar13 = (double)local_68;
+    dVar12 = (double)CL_GetScreenAspectRatioDisplayPixel();
+    *(float *)(iVar3 + 0x214) = (float)(dVar13 / dVar12);
+  }
+  dVar12 = (double)HudElemWidth(iVar5,param_2,param_3);
+  *(float *)(iVar3 + 8) = (float)dVar12;
+  dVar12 = (double)HudElemHeight(iVar5,param_2,param_3);
+  *(float *)(iVar3 + 0xc) = (float)dVar12;
+  SetHudElemPos(iVar5,param_2,param_3);
+  return;
 }
 
 
@@ -479,18 +920,19 @@ void HudElemColorToVec4(undefined8 param_1,byte *param_2,float *param_3)
   undefined8 uVar2;
   int iVar3;
   double dVar4;
+  double dVar5;
+  double dVar6;
+  undefined8 uVar7;
   
   FUN_82a8cfcc();
   uVar2 = FUN_82a8d438();
-  iVar3 = DAT_83bc00dc;
   if (DAT_82c7d2a4 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82027dc8,0x2ff,0,0xffffffff82000bdc,0xffffffff820276a4);
   }
   if (DAT_83bc00dc == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82027dc8,0x300,0,0xffffffff82000bdc,0xffffffff820280fc);
   }
+  iVar3 = DAT_83bc00dc;
   *param_3 = (float)*param_2 * 0.003921569;
   param_3[1] = (float)param_2[1] * 0.003921569;
   param_3[2] = (float)param_2[2] * 0.003921569;
@@ -502,31 +944,31 @@ void HudElemColorToVec4(undefined8 param_1,byte *param_2,float *param_3)
     param_3[2] = param_3[2] * fVar1;
   }
   dVar4 = (double)*param_3;
+  dVar6 = 0.0;
+  dVar5 = 1.0000009536743164;
+  uVar2 = 0x3ff0000100000000;
+  uVar7 = 0;
   if ((dVar4 < 0.0) || (1.0000009536743164 < dVar4)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(dVar4,0,0x3ff0000100000000,0xffffffff82027dc8,0x30a,0,0xffffffff820280b0,dVar4,0
                     ,0x3ff0000100000000);
   }
   dVar4 = (double)param_3[1];
-  if ((dVar4 < 0.0) || (1.0000009536743164 < dVar4)) {
-                    /* WARNING: Subroutine does not return */
-    MyAssertHandler(dVar4,0,0x3ff0000100000000,0xffffffff82027dc8,0x30b,0,0xffffffff82028074,dVar4,0
-                    ,0x3ff0000100000000);
+  if ((dVar4 < dVar6) || (dVar5 < dVar4)) {
+    MyAssertHandler(dVar4,uVar7,uVar2,0xffffffff82027dc8,0x30b,0,0xffffffff82028074,dVar4,uVar7,
+                    uVar2);
   }
   dVar4 = (double)param_3[2];
-  if ((dVar4 < 0.0) || (1.0000009536743164 < dVar4)) {
-                    /* WARNING: Subroutine does not return */
-    MyAssertHandler(dVar4,0,0x3ff0000100000000,0xffffffff82027dc8,0x30c,0,0xffffffff82028038,dVar4,0
-                    ,0x3ff0000100000000);
+  if ((dVar4 < dVar6) || (dVar5 < dVar4)) {
+    MyAssertHandler(dVar4,uVar7,uVar2,0xffffffff82027dc8,0x30c,0,0xffffffff82028038,dVar4,uVar7,
+                    uVar2);
   }
   dVar4 = (double)param_3[3];
-  if ((0.0 <= dVar4) && (dVar4 <= 1.0000009536743164)) {
-    FUN_82a8d484();
-    return;
+  if ((dVar4 < dVar6) || (dVar5 < dVar4)) {
+    MyAssertHandler(dVar4,uVar7,uVar2,0xffffffff82027dc8,0x30d,0,0xffffffff82027ffc,dVar4,uVar7,
+                    uVar2);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(dVar4,0,0x3ff0000100000000,0xffffffff82027dc8,0x30d,0,0xffffffff82027ffc,dVar4,0,
-                  0x3ff0000100000000);
+  FUN_82a8d484();
+  return;
 }
 
 
@@ -551,24 +993,19 @@ void DrawHudElemString(undefined8 param_1,ulonglong param_2,ulonglong param_3,ul
   FUN_82a8cfcc();
   uVar3 = FUN_82a8d438();
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82027dc8,0x31c,0,0xffffffff82000bdc,0xffffffff82013ec0);
   }
   if (*(char *)param_2 == '\0') {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82027dc8,0x31d,0,0xffffffff82000bdc,0xffffffff82028108);
   }
   if ((param_3 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82027dc8,0x31e,0,0xffffffff82000bdc,0xffffffff82027f90);
   }
   if ((param_4 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82027dc8,799,0,0xffffffff82000bdc,0xffffffff82027f88);
   }
   pfVar1 = (float *)param_4;
   if (pfVar1[0x8c] == 0.0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82027dc8,0x321,0,0xffffffff82000bdc,0xffffffff82027f38);
   }
   pfVar6 = (float *)ScrPlace_GetActivePlacement(uVar3);
@@ -604,21 +1041,91 @@ void DrawHudElemString(undefined8 param_1,ulonglong param_2,ulonglong param_3,ul
 
 // 082391018  DrawHudElemClock  (cgame/cg_hudelem.cpp:832)
 
-void DrawHudElemClock(void)
+void DrawHudElemClock(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
+  float *pfVar1;
+  float fVar2;
+  undefined8 uVar3;
+  int iVar4;
+  int iVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  double dVar8;
+  undefined8 uVar9;
+  undefined8 uVar10;
+  undefined1 auStack_a0 [160];
+  
   FUN_82a8cfd4();
+  uVar3 = FUN_82a8d434();
+  pfVar1 = (float *)param_3;
+  uVar10 = 0;
+  if (pfVar1[0x8c] == 0.0) {
+    MyAssertHandler(0xffffffff82027dc8,0x34b,0,0xffffffff82000bdc,0xffffffff82027f38);
+  }
+  iVar4 = CG_ServerMaterialName(uVar3,*(undefined4 *)((int)param_2 + 0x4c),auStack_a0,0x3a);
+  if (iVar4 != 0) {
+    Material_RegisterHandle(auStack_a0,7);
+    I_strncat(auStack_a0,0x40,0xffffffff82027f30);
+    Material_RegisterHandle(auStack_a0,7);
+    iVar5 = GetHudElemTime(param_2,pfVar1[0x8d]);
+    iVar4 = *(int *)((int)param_2 + 0x7c);
+    if (iVar4 == 0) {
+      fVar2 = (float)(longlong)iVar5 * 0.006;
+    }
+    else {
+      fVar2 = ((float)(longlong)iVar5 * 360.0) / (float)(longlong)iVar4;
+    }
+    uVar6 = AngleNormalize360((double)fVar2);
+    uVar3 = ScrPlace_GetActivePlacement(uVar3);
+    uVar7 = HudElemMaterialWidth(uVar3,param_2,param_3);
+    dVar8 = (double)HudElemMaterialHeight(uVar3,param_2,param_3);
+    uVar9 = OffsetHudElemY(-(double)(float)((double)pfVar1[3] - dVar8),param_2,param_3);
+    CL_DrawStretchPicPhysical((double)*pfVar1,uVar9,uVar7,dVar8,uVar10,uVar10,0x3ff0000000000000);
+    CG_DrawRotatedPicPhysical((double)*pfVar1,uVar9,uVar7,dVar8,uVar6,uVar3);
+  }
+  FUN_82a8d480();
+  return;
 }
 
 
 // 0823911F0  DrawHudElemMaterial  (cgame/cg_hudelem.cpp:878)
 
-void DrawHudElemMaterial(void)
+void DrawHudElemMaterial(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
+  float *pfVar1;
+  undefined8 uVar2;
+  int iVar4;
+  undefined8 uVar3;
+  double dVar5;
+  undefined8 uVar6;
+  undefined1 auStack_90 [144];
+  
   FUN_82a8cfd8();
+  uVar2 = FUN_82a8d438();
+  pfVar1 = (float *)param_3;
+  uVar6 = 0;
+  if (pfVar1[0x8c] == 0.0) {
+    MyAssertHandler(0xffffffff82027dc8,0x375,0,0xffffffff82000bdc,0xffffffff82027f38);
+  }
+  iVar4 = CG_ServerMaterialName(uVar2,*(undefined4 *)((int)param_2 + 0x4c),auStack_90,0x40);
+  if (iVar4 != 0) {
+    Material_RegisterHandle(auStack_90,7);
+    uVar3 = ScrPlace_GetActivePlacement(uVar2);
+    uVar3 = HudElemMaterialWidth(uVar3,param_2,param_3);
+    uVar2 = ScrPlace_GetActivePlacement(uVar2);
+    dVar5 = (double)HudElemMaterialHeight(uVar2,param_2,param_3);
+    uVar2 = OffsetHudElemY(-(double)(float)((double)pfVar1[3] - dVar5),param_2,param_3);
+    if ((*(uint *)((int)param_2 + 0xa4) & 0x4000) != 0) {
+      if (DAT_82c17f5c == '\0') goto LAB_82391318;
+      CG_HudLighting_DrawRequest();
+    }
+    CL_DrawStretchPicPhysical((double)*pfVar1,uVar2,uVar3,dVar5,uVar6,uVar6,0x3ff0000000000000);
+  }
+LAB_82391318:
+  FUN_82a8d484();
+  return;
 }
 
 
@@ -640,7 +1147,6 @@ double HudElemWaypointHeight(int param_1)
      (dVar4 = (double)(longlong)*(int *)(param_1 + 0x54), 0 < iVar2)) {
     dVar5 = (double)(float)((double)(longlong)iVar2 / (double)(longlong)iVar1);
     if ((dVar5 < 0.0) || (1.0 < dVar5)) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(dVar5,0xffffffff82027dc8,0x3a2,1,0xffffffff82027e80,dVar5,0,0x3ff0000000000000
                      );
     }
@@ -650,13 +1156,223 @@ double HudElemWaypointHeight(int param_1)
 }
 
 
-// 082391468  GetStanceHeightFromDObj  (cgame/cg_hudelem.cpp:1059)
+// 0823924D8  ClampScreenPosToEdges  (cgame/cg_hudelem.cpp:936)
 
-void GetStanceHeightFromDObj(void)
+void ClampScreenPosToEdges
+               (undefined8 param_1,double param_2,double param_3,double param_4,undefined8 param_5,
+               undefined8 param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  float fVar1;
+  float fVar2;
+  bool bVar3;
+  bool bVar4;
+  undefined8 uVar5;
+  float *pfVar6;
+  float *pfVar7;
+  undefined8 in_r9;
+  ulonglong in_r10;
+  bool bVar8;
+  double dVar9;
+  double extraout_f1;
+  double dVar10;
+  double dVar11;
+  double dVar12;
+  double dVar13;
+  double dVar14;
+  double dVar15;
+  double dVar16;
+  float local_90;
+  float local_8c;
+  float local_88;
+  float local_84;
+  float local_80;
+  float local_7c;
+  
+  FUN_82a8cfcc();
+  uVar5 = FUN_82a8d430();
+  dVar13 = extraout_f1;
+  if ((in_r10 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82027dc8,0x3b3,0,0xffffffff82000bdc,0xffffffff82028110);
+  }
+  pfVar6 = (float *)ScrPlace_GetActivePlacement(uVar5);
+  bVar4 = false;
+  pfVar7 = (float *)param_6;
+  local_80 = *pfVar7;
+  local_7c = pfVar7[1];
+  dVar15 = (double)(pfVar6[9] * 0.5);
+  dVar16 = (double)(pfVar6[8] * 0.5);
+  pfVar7[1] = (float)((double)local_7c - dVar15);
+  dVar9 = (double)(float)((double)local_80 - dVar16);
+  *pfVar7 = (float)((double)local_80 - dVar16);
+  dVar13 = (double)(float)((double)(float)((double)pfVar6[0x16] + dVar13) - dVar16);
+  dVar11 = (double)(float)((double)(float)((double)pfVar6[0x17] + param_3) - dVar15);
+  dVar12 = (double)(float)(dVar16 - (double)(float)((double)(pfVar6[8] - pfVar6[0x18]) + param_2));
+  dVar10 = (double)(float)(dVar15 - (double)(float)((double)(pfVar6[9] - pfVar6[0x19]) + param_4));
+  dVar14 = dVar13;
+  if ((dVar9 < dVar13) || (dVar14 = dVar12, dVar12 < dVar9)) {
+    pfVar7[1] = (float)((double)(float)((double)local_7c - dVar15) * (double)(float)(dVar14 / dVar9)
+                       );
+    *pfVar7 = (float)(dVar9 * (double)(float)(dVar14 / dVar9));
+    bVar4 = true;
+  }
+  dVar9 = (double)pfVar7[1];
+  dVar14 = dVar11;
+  if ((dVar9 < dVar11) || (dVar14 = dVar10, dVar10 < dVar9)) {
+    pfVar7[1] = (float)(dVar9 * (double)(float)(dVar14 / dVar9));
+    *pfVar7 = (float)((double)*pfVar7 * (double)(float)(dVar14 / dVar9));
+    bVar4 = true;
+  }
+  if (*(char *)(DAT_82c7d2e0 + 0x10) == '\0') goto LAB_82392848;
+  fVar1 = *pfVar7;
+  dVar9 = 0.0;
+  dVar14 = (double)((pfVar6[1] + *pfVar6) * *(float *)(DAT_82c7d2dc + 0x10) * 0.5);
+  fVar2 = pfVar7[1];
+  if (0.0 <= fVar1) {
+    dVar13 = dVar12 - dVar14;
+  }
+  else {
+    dVar13 = dVar14 + dVar13;
+  }
+  local_90 = (float)dVar13;
+  dVar13 = (double)local_90;
+  if (0.0 <= fVar2) {
+    dVar11 = dVar10 - dVar14;
+  }
+  else {
+    dVar11 = dVar14 + dVar11;
+  }
+  local_8c = (float)dVar11;
+  dVar11 = (double)local_8c;
+  if (*(char *)(DAT_82c7d30c + 0x10) != '\0') {
+    uVar5 = 0x4008000000000000;
+    dVar10 = 1.0;
+    CL_DrawStretchPicPhysical
+              ((double)((float)(dVar13 + dVar16) - 1.0),(double)((float)(dVar11 + dVar15) - 1.0),
+               0x4008000000000000,0x4008000000000000,0,0,0x3ff0000000000000,0x3ff0000000000000);
+    CL_DrawStretchPicPhysical
+              ((double)(float)((double)(float)((double)*pfVar7 + dVar16) - dVar10),
+               (double)(float)((double)(float)((double)pfVar7[1] + dVar15) - dVar10),uVar5,uVar5,
+               dVar9,dVar9,dVar10,dVar10);
+    dVar11 = (double)local_8c;
+    dVar13 = (double)local_90;
+  }
+  local_88 = (float)((double)*pfVar7 - dVar13);
+  local_84 = (float)((double)pfVar7[1] - dVar11);
+  Vec2Normalize(&local_88);
+  if (0.0 <= fVar1) {
+    if ((double)local_88 <= dVar9) goto LAB_823927c4;
+LAB_823927bc:
+    bVar8 = true;
+  }
+  else {
+    if ((double)local_88 < dVar9) goto LAB_823927bc;
+LAB_823927c4:
+    bVar8 = false;
+  }
+  if (0.0 <= fVar2) {
+    if ((double)local_84 <= dVar9) goto LAB_823927f4;
+LAB_823927ec:
+    bVar3 = true;
+  }
+  else {
+    if ((double)local_84 < dVar9) goto LAB_823927ec;
+LAB_823927f4:
+    bVar3 = false;
+  }
+  if (((bVar8) && (bVar3)) && (dVar13 = (double)Vec2Distance(&local_90,param_6), dVar14 < dVar13)) {
+    bVar4 = true;
+    *pfVar7 = (float)((double)local_88 * dVar14 + (double)local_90);
+    pfVar7[1] = (float)((double)local_84 * dVar14 + (double)local_8c);
+  }
+LAB_82392848:
+  *pfVar7 = (float)((double)*pfVar7 + dVar16);
+  pfVar7[1] = (float)((double)pfVar7[1] + dVar15);
+  if (bVar4) {
+    dVar13 = (double)Vec2Distance(param_6,&local_80);
+    *(float *)in_r10 = (float)dVar13;
+    *(float *)in_r9 = local_80 - *pfVar7;
+    ((float *)in_r9)[1] = local_7c - pfVar7[1];
+    Vec2Normalize(in_r9);
+  }
+  FUN_82a8d47c(bVar4);
+  return;
+}
+
+
+// 0823928C0  GetScaleForDistance  (cgame/cg_hudelem.cpp:1037)
+
+double GetScaleForDistance(undefined8 param_1,float *param_2)
+
+{
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  int iVar5;
+  
+  iVar5 = CG_GetLocalClientGlobals();
+  fVar2 = param_2[2] - *(float *)(iVar5 + 0x217ac);
+  fVar3 = *param_2 - *(float *)(iVar5 + 0x217a4);
+  fVar4 = param_2[1] - *(float *)(iVar5 + 0x217a8);
+  fVar1 = *(float *)(DAT_82c7d2d0 + 0x10);
+  fVar2 = SQRT(fVar4 * fVar4 + fVar3 * fVar3 + fVar2 * fVar2);
+  if (fVar2 <= fVar1) {
+    return 1.0;
+  }
+  if (*(float *)(DAT_82c7d2cc + 0x10) <= fVar2) {
+    return (double)*(float *)(DAT_82c7d2c8 + 0x10);
+  }
+  fVar3 = *(float *)(DAT_82c7d2cc + 0x10) - fVar1;
+  if (fVar3 <= 0.0) {
+    fVar3 = 1.0;
+  }
+  fVar3 = (fVar2 - fVar1) / fVar3;
+  return (double)(*(float *)(DAT_82c7d2c8 + 0x10) * fVar3 + (1.0 - fVar3));
+}
+
+
+// 082391468  GetStanceHeightFromDObj  (cgame/cg_hudelem.cpp:1059)
+
+ulonglong GetStanceHeightFromDObj(undefined8 param_1,ulonglong param_2)
+
+{
+  undefined2 uVar1;
+  int iVar4;
+  ulonglong uVar2;
+  int iVar5;
+  undefined8 uVar3;
+  float *pfVar6;
+  undefined1 auStack_40 [8];
+  float local_38;
+  
+  iVar4 = FUN_82a8cfd8();
+  if (iVar4 == 0) {
+    MyAssertHandler(0xffffffff82027dc8,0x429,0,0xffffffff82000bdc,0xffffffff82002288);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82027dc8,0x42a,0,0xffffffff82000bdc,0xffffffff8201af24);
+  }
+  uVar1 = DAT_8399408c;
+  uVar2 = Com_GetClientDObj(*(undefined2 *)(iVar4 + 0x144),DAT_82c7d7e0);
+  pfVar6 = (float *)param_2;
+  if ((uVar2 & 0xffffffff) == 0) {
+    *pfVar6 = 0.0;
+  }
+  else {
+    iVar5 = CG_DObjGetWorldTagPos(iVar4,uVar2,uVar1,auStack_40);
+    if (iVar5 == 0) {
+      uVar3 = SL_ConvertToString(uVar1);
+      Com_PrintWarning(0xe,0xffffffff82027f48,uVar3);
+      uVar2 = 0;
+      *pfVar6 = 0.0;
+    }
+    else {
+      uVar2 = 1;
+      *pfVar6 = (local_38 - *(float *)(iVar4 + 0x18)) + DAT_82b085d4;
+    }
+  }
+  return uVar2;
 }
 
 
@@ -670,7 +1386,6 @@ double CG_GetWaypointOffsetForStance(int param_1)
   float local_20 [4];
   
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82027dc8,0x444,0,0xffffffff82000bdc,0xffffffff82002288);
   }
   iVar1 = BG_IsCharacterEntity(param_1 + 0xc0);
@@ -693,31 +1408,112 @@ double CG_GetWaypointOffsetForStance(int param_1)
 
 // 0823929C8  GetWaypointEntPos  (cgame/cg_hudelem.cpp:1120)
 
-void GetWaypointEntPos(void)
+undefined8 GetWaypointEntPos(undefined8 param_1,ulonglong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  float fVar1;
+  float fVar2;
+  float *pfVar3;
+  undefined8 uVar4;
+  int iVar5;
+  int *piVar6;
+  double dVar7;
+  int local_70;
+  int local_6c;
+  int local_68;
+  undefined1 auStack_60 [96];
+  
+  uVar4 = FUN_82a8cfd4();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82027dc8,0x464,0,0xffffffff82000bdc,0xffffffff82027f90);
+  }
+  piVar6 = (int *)param_2;
+  if (*piVar6 != 0xd) {
+    MyAssertHandler(0xffffffff82027dc8,0x465,0,0xffffffff82000bdc,0xffffffff8202811c);
+  }
+  pfVar3 = (float *)param_3;
+  if (piVar6[4] == 0x7ff) {
+    fVar1 = (float)piVar6[3];
+    uVar4 = 1;
+    fVar2 = (float)piVar6[2];
+    *pfVar3 = (float)piVar6[1];
+    pfVar3[1] = fVar2;
+    pfVar3[2] = fVar1;
+  }
+  else {
+    iVar5 = CG_GetLocalClientGlobals(uVar4);
+    if ((piVar6[4] == (uint)*(ushort *)(*(int *)(iVar5 + 0x21718) + 0x144)) ||
+       (iVar5 = CG_GetEntity(uVar4), (*(uint *)(iVar5 + 0x170) & 1) == 0)) {
+      uVar4 = 0;
+    }
+    else if ((piVar6[0x29] & 0x2000U) == 0) {
+      *pfVar3 = *(float *)(iVar5 + 0x10);
+      pfVar3[1] = *(float *)(iVar5 + 0x14);
+      pfVar3[2] = *(float *)(iVar5 + 0x18);
+      dVar7 = (double)CG_GetWaypointOffsetForStance(iVar5);
+      pfVar3[2] = (float)(dVar7 + (double)pfVar3[2]);
+      uVar4 = 1;
+    }
+    else {
+      AnglesToAxis(iVar5 + 0x1c,auStack_60);
+      local_70 = piVar6[1];
+      local_6c = piVar6[2];
+      local_68 = piVar6[3];
+      MatrixTransformVector(&local_70,auStack_60,param_3);
+      uVar4 = 1;
+      *pfVar3 = *(float *)(iVar5 + 0x10) + *pfVar3;
+      pfVar3[1] = *(float *)(iVar5 + 0x14) + pfVar3[1];
+      pfVar3[2] = *(float *)(iVar5 + 0x18) + pfVar3[2];
+    }
+  }
+  return uVar4;
 }
 
 
 // 082391680  ScreenPosIsWorthFadingFor  (cgame/cg_hudelem.cpp:1163)
 
-void ScreenPosIsWorthFadingFor(void)
+bool ScreenPosIsWorthFadingFor(undefined8 param_1,float *param_2,int param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar1;
+  bool bVar2;
+  
+  iVar1 = FUN_82a8cfdc();
+  if (param_3 == 0) {
+    MyAssertHandler(0xffffffff82027dc8,0x48c);
+  }
+  if ((((*(char *)(param_3 + 0x34) == '\0') || (*param_2 < *(float *)(iVar1 + 0x58))) ||
+      (*(float *)(iVar1 + 0x60) < *param_2)) || (param_2[1] < *(float *)(iVar1 + 0x5c))) {
+    bVar2 = false;
+  }
+  else {
+    bVar2 = param_2[1] <= *(float *)(iVar1 + 100);
+  }
+  return bVar2;
 }
 
 
 // 082391720  ShouldFadeBackIn  (cgame/cg_hudelem.cpp:1182)
 
-void ShouldFadeBackIn(void)
+bool ShouldFadeBackIn(undefined8 param_1,undefined8 param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined8 uVar1;
+  char cVar2;
+  bool bVar3;
+  
+  uVar1 = FUN_82a8cfdc();
+  if ((param_3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82027dc8,0x49f);
+  }
+  if (*(float *)(DAT_82c7d294 + 0x10) <= *(float *)((int)param_3 + 0x30)) {
+    cVar2 = ScreenPosIsWorthFadingFor(uVar1,param_2,param_3);
+    bVar3 = cVar2 == '\0';
+  }
+  else {
+    bVar3 = false;
+  }
+  return bVar3;
 }
 
 
@@ -734,12 +1530,12 @@ double GetAlphaForState(int param_1,int param_2)
   iVar1 = DAT_82c7d290;
   if ((param_1 == 2) || (iVar1 = DAT_82c7d28c, param_1 == 3)) {
     dVar2 = (double)(*(float *)(iVar1 + 0x10) * 1000.0);
+    dVar3 = 0.0;
     if (dVar2 <= 0.0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82027dc8,0x4b3,0,0xffffffff82000bdc,0xffffffff8202813c);
     }
     dVar4 = 1.0;
-    if (dVar2 <= 0.0) {
+    if (dVar2 <= dVar3) {
       dVar2 = dVar4;
     }
     dVar3 = (double)(float)((double)(longlong)param_2 / dVar2);
@@ -757,7 +1553,6 @@ double GetAlphaForState(int param_1,int param_2)
   }
   else {
     if (param_1 != 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82027dc8,0x4c3,0,0xffffffff82000bdc,0xffffffff82028148);
     }
     dVar2 = 1.0;
@@ -782,15 +1577,12 @@ void UpdateFadeAndGetAlpha(undefined8 param_1,ulonglong param_2,ulonglong param_
   
   uVar3 = FUN_82a8cfbc();
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82027dc8,0x4cf,0,0xffffffff82000bdc,0xffffffff82027f80);
   }
   if ((param_3 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82027dc8,0x4d0,0,0xffffffff82000bdc,0xffffffff820013b0);
   }
   if ((param_4 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82027dc8,0x4d1,0,0xffffffff82000bdc,0xffffffff82028160);
   }
   iVar4 = CG_GetLocalClientGlobals(uVar3);
@@ -802,7 +1594,6 @@ void UpdateFadeAndGetAlpha(undefined8 param_1,ulonglong param_2,ulonglong param_
       if (iVar6 != 1) {
         if ((iVar6 < 2) || (3 < iVar6)) {
           if (iVar6 != 0) {
-                    /* WARNING: Subroutine does not return */
             MyAssertHandler(0xffffffff82027dc8,0x4f8,0,0xffffffff82000bdc,0xffffffff82028148);
           }
           uVar7 = 0;
@@ -824,7 +1615,6 @@ LAB_82392eb8:
       if (iVar6 == 2) goto LAB_82392e20;
       if (iVar6 == 3) goto LAB_82392dd0;
       if (iVar6 != 0) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff82027dc8,0x51b,0,0xffffffff82000bdc,0xffffffff82028148);
       }
       cVar5 = ScreenPosIsWorthFadingFor(param_3,param_4,param_2);
@@ -842,7 +1632,6 @@ LAB_82392eb8:
       if (iVar6 != 2) {
         if (iVar6 != 3) {
           if (iVar6 != 0) {
-                    /* WARNING: Subroutine does not return */
             MyAssertHandler(0xffffffff82027dc8,0x4e6,0,0xffffffff82000bdc,0xffffffff82028148);
           }
           iVar6 = 3;
@@ -887,21 +1676,17 @@ double CG_GetScreenCenterFadeScaler(undefined8 param_1,ulonglong param_2,ulonglo
   
   uVar1 = FUN_82a8cfcc();
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82027dc8,0x539,0,0xffffffff82000bdc,0xffffffff820013b0);
   }
   if ((param_3 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82027dc8,0x53a,0,0xffffffff82000bdc,0xffffffff82028160);
   }
   if (DAT_82c7d2c0 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82027dc8,0x53b,0,0xffffffff82000bdc,0xffffffff8202781c);
   }
   if (0.0 < *(float *)(DAT_82c7d2c0 + 0x10)) {
     iVar2 = ScrPlace_GetActivePlacement(uVar1);
     if (iVar2 == 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82027dc8,0x541,0,0xffffffff82000bdc,0xffffffff820013b0);
     }
     local_50 = *(float *)(iVar2 + 0x20) * 0.5;
@@ -925,31 +1710,379 @@ double CG_GetScreenCenterFadeScaler(undefined8 param_1,ulonglong param_2,ulonglo
 
 // 082393170  CG_DrawWaypoint  (cgame/cg_hudelem.cpp:1364)
 
-void CG_DrawWaypoint(void)
+void CG_DrawWaypoint(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
+  float fVar1;
+  float fVar2;
+  undefined4 *puVar3;
+  undefined8 uVar4;
+  float *pfVar5;
+  char cVar7;
+  int iVar6;
+  int *piVar8;
+  double dVar9;
+  double dVar10;
+  double dVar11;
+  double dVar12;
+  double dVar13;
+  double dVar14;
+  double dVar15;
+  double dVar16;
+  double dVar17;
+  double dVar18;
+  double dVar19;
+  double dVar20;
+  double dVar21;
+  float local_f0;
+  float local_ec;
+  float local_e8;
+  float local_e4;
+  longlong local_e0;
+  float local_d8;
+  float local_d4;
+  float local_d0;
+  float local_cc;
+  float local_c8;
+  float local_c4;
+  float local_c0;
+  float local_bc;
+  undefined4 local_b0;
+  undefined4 local_ac;
+  undefined4 local_a8;
+  float local_a4;
+  undefined4 local_a0;
+  undefined4 local_9c;
+  undefined4 local_98;
+  float local_94;
+  
   FUN_82a8cfd8();
+  uVar4 = FUN_82a8d418();
+  dVar10 = 1.0;
+  dVar21 = dVar10;
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82027dc8,0x570,0,0xffffffff82000bdc,0xffffffff82027f80);
+  }
+  piVar8 = (int *)param_2;
+  if (*piVar8 == 0) {
+    MyAssertHandler(0xffffffff82027dc8,0x571,0,0xffffffff82000bdc,0xffffffff82028190);
+  }
+  if (piVar8[2] == 0) {
+    MyAssertHandler(0xffffffff82027dc8,0x572,0,0xffffffff82000bdc,0xffffffff82028180);
+  }
+  if (piVar8[5] == 0) {
+    MyAssertHandler(0xffffffff82027dc8,0x573,0,0xffffffff82000bdc,0xffffffff8202816c);
+  }
+  pfVar5 = (float *)ScrPlace_GetActivePlacement(uVar4);
+  dVar12 = 0.5;
+  local_ec = *(float *)(DAT_82c7d308 + 0x10) * *pfVar5;
+  dVar9 = (double)((*pfVar5 + pfVar5[1]) * 0.5);
+  local_f0 = *(float *)(DAT_82c7d304 + 0x10) * pfVar5[1];
+  local_e4 = (float)piVar8[6] * *pfVar5;
+  dVar17 = (double)(float)((double)(float)piVar8[9] * dVar9);
+  local_e8 = (float)piVar8[7] * pfVar5[1];
+  dVar11 = (double)(float)((double)*(float *)(DAT_82c7d2f4 + 0x10) * dVar9);
+  if (dVar11 < 0.10000000149011612) {
+    dVar11 = 0.10000000149011612;
+  }
+  fVar1 = (float)((double)local_e8 * 0.5 + dVar17);
+  fVar2 = pfVar5[1];
+  dVar18 = (double)((float)piVar8[4] * fVar2);
+  dVar16 = (double)(*(float *)(DAT_82c7d2f0 + 0x10) * *pfVar5 + fVar1);
+  dVar15 = (double)(*(float *)(DAT_82c7d2ec + 0x10) * *pfVar5 + fVar1);
+  dVar14 = (double)(*(float *)(DAT_82c7d2e8 + 0x10) * fVar2 + fVar1);
+  dVar13 = (double)(*(float *)(DAT_82c7d2e4 + 0x10) * fVar2 + fVar1);
+  cVar7 = CL_IsRenderingSplitScreen();
+  if (cVar7 != '\0') {
+    local_ec = *(float *)(DAT_82c7d2c4 + 0x10) * local_ec;
+    local_f0 = *(float *)(DAT_82c7d2c4 + 0x10) * local_f0;
+    local_e4 = *(float *)(DAT_82c7d2c4 + 0x10) * local_e4;
+    local_e8 = *(float *)(DAT_82c7d2c4 + 0x10) * local_e8;
+    dVar17 = (double)(float)((double)*(float *)(DAT_82c7d2c4 + 0x10) * dVar17);
+  }
+  puVar3 = (undefined4 *)piVar8[2];
+  local_b0 = *puVar3;
+  local_ac = puVar3[1];
+  local_a8 = puVar3[2];
+  local_a4 = (float)puVar3[3];
+  CG_WorldPosToScreenPosReal(uVar4,pfVar5,*piVar8,&local_c0);
+  local_d4 = (float)((double)local_bc + dVar18);
+  local_d8 = local_c0;
+  local_bc = local_d4;
+  if (*(char *)((int)piVar8 + 0x2e) != '\0') {
+    dVar10 = (double)UpdateFadeAndGetAlpha(uVar4,param_2,pfVar5,&local_d8);
+  }
+  dVar19 = 0.0;
+  dVar18 = dVar19;
+  dVar20 = dVar19;
+  if (*(char *)(piVar8 + 0xb) == '\0') {
+    cVar7 = '\0';
+  }
+  else {
+    cVar7 = ClampScreenPosToEdges(dVar16,dVar15,dVar14,dVar13,uVar4,&local_d8);
+    dVar19 = (double)local_e0._0_4_;
+  }
+  if ((cVar7 != '\0') && (dVar20 < dVar19)) {
+    if (*(char *)(piVar8 + 10) == '\0') {
+      local_94 = local_a4;
+      local_a0 = local_b0;
+      local_9c = local_ac;
+      local_98 = local_a8;
+      dVar13 = (double)local_a4;
+      if (*(char *)(piVar8 + 8) != '\0') {
+        local_94 = (float)dVar21;
+        dVar13 = dVar21;
+      }
+      if (dVar11 <= dVar19) {
+        if (*(char *)((int)piVar8 + 0x29) != '\0') {
+          local_a4 = (float)dVar20;
+        }
+      }
+      else {
+        local_94 = (float)((double)(float)(dVar13 / dVar11) * dVar19);
+        dVar13 = (double)local_94;
+        if (*(char *)((int)piVar8 + 0x29) != '\0') {
+          local_a4 = (float)(dVar21 - dVar13);
+        }
+      }
+      if (*(char *)((int)piVar8 + 0x2e) != '\0') {
+        local_94 = (float)(dVar13 * dVar10);
+      }
+      dVar11 = (double)(float)((double)*(float *)(DAT_82c7d2d8 + 0x10) * dVar9);
+      if (dVar11 <= dVar19) {
+        fVar1 = *(float *)(DAT_82c7d2d4 + 0x10);
+      }
+      else {
+        dVar11 = (double)(float)(dVar19 / dVar11);
+        fVar1 = (float)((double)*(float *)(DAT_82c7d2d4 + 0x10) * dVar11 +
+                       (double)(float)(dVar21 - dVar11));
+      }
+      local_ec = fVar1 * local_ec;
+      local_f0 = fVar1 * local_f0;
+      dVar11 = atan2((double)local_d0,-(double)local_cc);
+      local_c8 = (float)((double)local_d0 * dVar17 + (double)local_d8);
+      local_c4 = (float)((double)local_cc * dVar17 + (double)local_d4);
+      dVar11 = (double)((float)dVar11 * 57.295776);
+      ScrPlace_HiResApplyRect(&local_c8,&local_c4,&local_e4,&local_e8);
+      CL_DrawStretchPicPhysicalRotateXY
+                (-(double)(float)((double)local_e4 * dVar12 - (double)local_c8),
+                 -(double)(float)((double)local_e8 * dVar12 - (double)local_c4),(double)local_e4,
+                 (double)local_e8,dVar20,dVar20,dVar21,dVar21,dVar11);
+    }
+    else {
+      dVar11 = atan2((double)local_d0,-(double)local_cc);
+      dVar18 = (double)((float)dVar11 * 57.295776 + 180.0);
+    }
+  }
+  if (*(char *)((int)piVar8 + 0x2b) == '\0') {
+    if ((cVar7 == '\0') && (*(char *)((int)piVar8 + 0x2a) != '\0')) goto LAB_82393818;
+  }
+  else {
+    puVar3 = (undefined4 *)piVar8[2];
+    local_d4 = local_bc;
+    local_d8 = local_c0;
+    local_b0 = *puVar3;
+    local_ac = puVar3[1];
+    local_a8 = puVar3[2];
+    local_a4 = (float)puVar3[3];
+  }
+  if (*(char *)((int)piVar8 + 0x2e) != '\0') {
+    if (*(char *)(piVar8 + 0xd) == '\0') {
+      local_a4 = (float)((double)local_a4 * dVar10);
+    }
+    else {
+      local_a4 = (float)dVar10;
+    }
+  }
+  if (*(char *)((int)piVar8 + 0x2d) == '\0') {
+    dVar10 = (double)GetScaleForDistance(uVar4,*piVar8);
+    local_ec = (float)(dVar10 * (double)local_ec);
+    local_f0 = (float)(dVar10 * (double)local_f0);
+  }
+  dVar10 = (double)CG_GetScreenCenterFadeScaler(uVar4,pfVar5,&local_d8);
+  local_a4 = (float)(dVar10 * (double)local_a4);
+  if (piVar8[1] != 0) {
+    ScrPlace_HiResApplyRect(&local_d8,&local_d4,&local_ec,&local_f0);
+    CL_DrawStretchPicPhysicalRotateXY
+              (-(double)(float)((double)local_ec * dVar12 - (double)local_d8),
+               -(double)(float)((double)local_f0 * dVar12 - (double)local_d4),(double)local_ec,
+               (double)local_f0,dVar20,dVar20,dVar21,dVar21,dVar18);
+  }
+  if (piVar8[3] != 0) {
+    dVar21 = (double)(*(float *)(DAT_82c7d29c + 0x10) * pfVar5[1]);
+    dVar10 = (double)*(float *)(DAT_82c7d2a0 + 0x10);
+    uVar4 = UI_GetFontHandle(dVar10,pfVar5,6);
+    local_d4 = (float)(dVar21 + (double)local_d4);
+    dVar11 = (double)(float)(dVar10 * (double)DAT_82e7cdc0);
+    dVar21 = (double)ScrPlace_HiResGetScaleX();
+    dVar9 = (double)(float)(dVar10 * (double)DAT_82e7cdc0);
+    dVar10 = (double)(*pfVar5 * (float)(dVar21 * dVar11));
+    dVar21 = (double)ScrPlace_HiResGetScaleY();
+    dVar21 = (double)((float)(dVar21 * dVar9) * pfVar5[1]);
+    iVar6 = R_TextWidth(piVar8[3],0x7fffffff,uVar4);
+    local_e0 = (longlong)iVar6;
+    CL_DrawTextPhysical(-(double)(float)((double)(float)((double)local_e0 * dVar10) * dVar12 -
+                                        (double)local_d8),(double)local_d4,dVar10,dVar21,piVar8[3],
+                        0x7fffffff,uVar4);
+  }
+LAB_82393818:
+  FUN_82a8d464();
+  return;
 }
 
 
 // 082393828  DrawViewableWaypoint  (cgame/cg_hudelem.cpp:1563)
 
-void DrawViewableWaypoint(void)
+void DrawViewableWaypoint(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  uint uVar1;
+  undefined8 uVar2;
+  int iVar3;
+  char cVar4;
+  int *piVar5;
+  undefined1 auStack_e0 [3];
+  char local_dd;
+  undefined1 *local_d0;
+  undefined4 local_cc;
+  undefined1 *local_c8;
+  undefined4 local_c4;
+  undefined4 local_c0;
+  undefined4 local_bc;
+  undefined4 local_b8;
+  undefined4 local_b4;
+  undefined1 local_b0;
+  undefined4 local_ac;
+  byte local_a8;
+  byte local_a7;
+  byte local_a6;
+  undefined1 local_a5;
+  byte local_a4;
+  byte local_a3;
+  undefined1 local_a2;
+  undefined1 auStack_90 [16];
+  undefined1 auStack_80 [16];
+  undefined1 auStack_70 [112];
+  
+  uVar2 = FUN_82a8cfd8();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82027dc8,0x625,0,0xffffffff82000bdc,0xffffffff82027f90);
+  }
+  piVar5 = (int *)param_2;
+  if (*piVar5 != 0xd) {
+    MyAssertHandler(0xffffffff82027dc8,0x626,0,0xffffffff82000bdc,0xffffffff8202811c);
+  }
+  if ((piVar5[0x29] & 0x400U) != 0) {
+    MyAssertHandler(0xffffffff82027dc8,0x629,0,0xffffffff82000bdc,0xffffffff820281e0);
+  }
+  iVar3 = CG_GetFlashbangedRemainingTime(uVar2);
+  if ((iVar3 == 0) && (BG_LerpHudColors(param_2,DAT_82c9b27c,auStack_e0), local_dd != '\0')) {
+    HudElemColorToVec4(uVar2,auStack_e0,auStack_80);
+    iVar3 = CG_ServerMaterialName(uVar2,piVar5[0x13],auStack_70,0x40);
+    if (iVar3 != 0) {
+      local_cc = Material_RegisterHandle(auStack_70,7);
+      cVar4 = Material_Is2D();
+      if (cVar4 == '\0') {
+        Com_PrintError(0xd,0xffffffff820281a0,auStack_70);
+      }
+      else {
+        cVar4 = GetWaypointEntPos(uVar2,param_2,auStack_90);
+        if (cVar4 != '\0') {
+          uVar1 = piVar5[0x29];
+          local_d0 = auStack_90;
+          local_c8 = auStack_80;
+          local_a8 = (byte)(uVar1 >> 5) & 1;
+          local_c0 = *(undefined4 *)(DAT_82c7d2b4 + 0x10);
+          local_b8 = *(undefined4 *)(DAT_82c7d300 + 0x10);
+          local_a7 = (byte)(uVar1 >> 4) & 1;
+          local_a6 = (byte)(uVar1 >> 6) & 1;
+          local_a4 = (byte)(uVar1 >> 3) & 1;
+          local_b4 = *(undefined4 *)(DAT_82c7d2fc + 0x10);
+          local_a3 = (byte)(uVar1 >> 9) & 1;
+          local_ac = *(undefined4 *)(DAT_82c7d2f8 + 0x10);
+          local_a5 = 0;
+          local_c4 = 0;
+          local_bc = DAT_82c87eac;
+          local_b0 = 0;
+          local_a2 = 0;
+          CG_DrawWaypoint(uVar2,&local_d0);
+        }
+      }
+    }
+  }
+  return;
 }
 
 
 // 082393A30  DrawSingleHudElem2d  (cgame/cg_hudelem.cpp:1634)
 
-void DrawSingleHudElem2d(void)
+void DrawSingleHudElem2d(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined8 uVar1;
+  int iVar2;
+  int *piVar3;
+  undefined1 auStack_370 [3];
+  char local_36d;
+  float local_360 [4];
+  char local_350 [256];
+  float local_250;
+  char local_24c [272];
+  undefined1 auStack_13c [16];
+  undefined4 local_12c;
+  undefined1 auStack_120 [288];
+  
+  uVar1 = FUN_82a8cfdc();
+  piVar3 = (int *)param_2;
+  if (*piVar3 == 0xd) {
+    if ((piVar3[0x29] & 0x400U) == 0) {
+      DrawViewableWaypoint();
+    }
+  }
+  else {
+    local_12c = DAT_82c9b27c;
+    iVar2 = CG_GetLocalClientGlobals(uVar1);
+    if (*(int *)(*(int *)(iVar2 + 0x20) + 4) < piVar3[0xe]) {
+      iVar2 = CG_GetLocalClientGlobals(uVar1);
+      MyAssertHandler(0xffffffff82027dc8,0x685,0,0xffffffff82028208,piVar3[0xe],
+                      *(undefined4 *)(*(int *)(iVar2 + 0x20) + 4));
+    }
+    BG_LerpHudColors(param_2,local_12c,auStack_370);
+    if (local_36d != '\0') {
+      HudElemColorToVec4(uVar1,auStack_370,auStack_13c);
+      DrawSingleHudElem2d_GetHudElemInfo(uVar1,param_2,local_360,auStack_120);
+      if (local_350[0] != '\0') {
+        DrawHudElemString(uVar1,local_350,param_2,local_360);
+        local_360[0] = local_360[0] + local_250;
+      }
+      switch(*piVar3) {
+      case 1:
+      case 2:
+      case 3:
+      case 5:
+      case 6:
+      case 7:
+      case 8:
+      case 9:
+      case 10:
+      case 0xe:
+        if (local_24c[0] != '\0') {
+          DrawHudElemString(uVar1,local_24c,param_2,local_360);
+        }
+        break;
+      case 4:
+        DrawHudElemMaterial(uVar1,param_2,local_360);
+        break;
+      case 0xb:
+      case 0xc:
+        DrawHudElemClock(uVar1,param_2,local_360);
+        break;
+      default:
+        MyAssertHandler(0xffffffff82027dc8,0x6bf,0,0xffffffff82027e3c);
+      }
+    }
+  }
+  return;
 }
 
 
@@ -1026,11 +2159,147 @@ longlong GetSortedHudElems(undefined8 param_1,void *param_2)
 
 // 082393C18  CG_Draw2dHudElems  (cgame/cg_hudelem.cpp:1828)
 
-void CG_Draw2dHudElems(void)
+void CG_Draw2dHudElems(undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  uint uVar1;
+  uint uVar2;
+  undefined8 uVar3;
+  int iVar5;
+  longlong lVar4;
+  int *piVar6;
+  int local_430 [268];
+  
+  uVar3 = FUN_82a8cfd4();
+  iVar5 = CG_GetLocalClientGlobals();
+  lVar4 = GetSortedHudElems(uVar3,local_430);
+  if ((int)lVar4 != 0) {
+    ScrPlace_SetLegacySplitscreenScaling();
+    uVar2 = *(uint *)(iVar5 + 0x164d8);
+    if (0 < (int)lVar4) {
+      piVar6 = local_430;
+      do {
+        if (((((~(ulonglong)uVar2 & 0xffffffff) >> 0x1f) + (ulonglong)(4 < (ulonglong)uVar2) & 1) !=
+             0) || ((*(uint *)(*piVar6 + 0xa4) & 2) == 0)) {
+          if (param_2 == 0) {
+            if ((*(uint *)(*piVar6 + 0xa4) & 0x100) != 0) {
+LAB_82393d14:
+              if (((*(uint *)(*piVar6 + 0xa4) & 4) == 0) ||
+                 (iVar5 = UI_AnyMenuActive(uVar3), iVar5 == 0)) {
+                DrawSingleHudElem2d(uVar3,*piVar6);
+              }
+            }
+          }
+          else if (param_2 == 2) {
+            uVar1 = *(uint *)(*piVar6 + 0xa4);
+            if ((uVar1 & 1) != 0) {
+joined_r0x82393d10:
+              if ((uVar1 & 0x100) == 0) goto LAB_82393d14;
+            }
+          }
+          else {
+            if (param_2 != 1) goto LAB_82393d14;
+            uVar1 = *(uint *)(*piVar6 + 0xa4);
+            if ((uVar1 & 1) == 0) goto joined_r0x82393d10;
+          }
+        }
+        lVar4 = lVar4 + -1;
+        piVar6 = piVar6 + 1;
+      } while (lVar4 != 0);
+    }
+    ScrPlace_SetNormalSplitscreenScaling();
+  }
+  return;
+}
+
+
+// 082393D60  AddDrawSurfForHudElemWaypoint  (cgame/cg_hudelem.cpp:1892)
+
+void AddDrawSurfForHudElemWaypoint(undefined8 param_1,undefined8 param_2)
+
+{
+  int iVar1;
+  undefined8 uVar2;
+  int iVar4;
+  undefined4 uVar5;
+  char cVar6;
+  undefined8 uVar3;
+  uint uVar7;
+  undefined4 uVar8;
+  double dVar9;
+  double dVar10;
+  double dVar11;
+  byte local_b0;
+  byte local_af;
+  byte local_ae;
+  byte local_ad;
+  undefined8 local_a8;
+  undefined4 local_a0;
+  uint local_9c;
+  undefined1 auStack_98 [12];
+  float local_8c;
+  float local_88;
+  undefined4 local_84;
+  undefined1 auStack_80 [128];
+  
+  uVar2 = FUN_82a8cfd8();
+  BG_LerpHudColors(param_2,DAT_82c9b27c,&local_b0);
+  if (local_ad == 0) {
+    return;
+  }
+  iVar1 = (int)param_2;
+  if ((*(uint *)(iVar1 + 0xa4) & 0x400) == 0) {
+    return;
+  }
+  iVar4 = CG_ServerMaterialName(uVar2,*(undefined4 *)(iVar1 + 0x4c),auStack_80,0x40);
+  if (iVar4 == 0) {
+    return;
+  }
+  uVar5 = Material_RegisterHandle(auStack_80,7);
+  cVar6 = Material_Is2D();
+  if (cVar6 != '\0') {
+    Com_PrintError(0xd,0xffffffff82028268,auStack_80);
+    return;
+  }
+  dVar9 = (double)HudElemWaypointHeight(param_2);
+  dVar11 = 0.0;
+  if (dVar9 == 0.0) {
+    return;
+  }
+  if ((*(uint *)(iVar1 + 0xa4) >> 9 & 1) == 0) {
+    uVar8 = 0;
+  }
+  else {
+    uVar8 = 3;
+    dVar9 = (double)(float)(dVar9 * 0.00430000014603138);
+  }
+  cVar6 = GetWaypointEntPos(uVar2,param_2,auStack_98);
+  if (cVar6 == '\0') {
+    return;
+  }
+  if (dVar11 < (double)*(float *)(DAT_82c7d2c0 + 0x10)) {
+    uVar3 = ScrPlace_GetActivePlacement(uVar2);
+    cVar6 = CG_WorldPosToScreenPosReal(uVar2,uVar3,auStack_98,&local_a8);
+    if ((cVar6 != '\0') &&
+       (dVar10 = (double)CG_GetScreenCenterFadeScaler(uVar2,uVar3,&local_a8), dVar10 != 1.0)) {
+      local_a8 = (longlong)((double)local_ad * dVar10);
+      uVar7 = (uint)(byte)local_a8;
+      local_ad = (byte)local_a8;
+      if (uVar7 == 0) {
+        return;
+      }
+      goto LAB_82393f08;
+    }
+  }
+  uVar7 = (uint)local_ad;
+LAB_82393f08:
+  local_8c = (float)dVar9;
+  local_88 = (float)dVar11;
+  local_9c = ((uVar7 << 8 | (uint)local_b0) << 8 | (uint)local_af) << 8 | (uint)local_ae;
+  local_a0 = uVar5;
+  local_84 = uVar8;
+  FX_SpriteAdd(&local_a0);
+  return;
 }
 
 
@@ -1039,7 +2308,26 @@ void CG_Draw2dHudElems(void)
 void CG_AddDrawSurfsFor3dHudElems(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined8 uVar1;
+  ulonglong uVar2;
+  undefined4 *puVar3;
+  undefined4 local_420 [264];
+  
+  uVar1 = FUN_82a8cfdc();
+  uVar2 = GetSortedHudElems(uVar1,local_420);
+  if (0x100 < (uVar2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff82027dc8,0x7d9,0,0xffffffff820282a8,uVar2,0x100);
+  }
+  if ((uVar2 & 0xffffffff) != 0) {
+    puVar3 = local_420;
+    do {
+      if (*(int *)*puVar3 == 0xd) {
+        AddDrawSurfForHudElemWaypoint(uVar1);
+      }
+      uVar2 = uVar2 - 1;
+      puVar3 = puVar3 + 1;
+    } while (uVar2 != 0);
+  }
+  return;
 }
 

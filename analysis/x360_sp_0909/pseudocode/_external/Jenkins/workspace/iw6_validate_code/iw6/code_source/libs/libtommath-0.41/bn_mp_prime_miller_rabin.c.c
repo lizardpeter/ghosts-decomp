@@ -2,10 +2,62 @@
 
 // 082A8C238  mp_prime_miller_rabin  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtommath-0.41/bn_mp_prime_miller_rabin.c:26)
 
-void mp_prime_miller_rabin(void)
+undefined8 mp_prime_miller_rabin(undefined8 param_1,undefined8 param_2,undefined4 *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  undefined8 uVar1;
+  int iVar4;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  int iVar5;
+  int iVar6;
+  undefined1 auStack_60 [16];
+  undefined1 auStack_50 [16];
+  undefined1 auStack_40 [64];
+  
+  uVar1 = FUN_82a8cfd4();
+  *param_3 = 0;
+  iVar4 = mp_cmp_d(param_2,1);
+  if (iVar4 != 1) {
+    return 0xfffffffffffffffd;
+  }
+  uVar2 = mp_init_copy(auStack_50,uVar1);
+  if ((int)uVar2 != 0) {
+    return uVar2;
+  }
+  uVar2 = mp_sub_d(auStack_50,1,auStack_50);
+  if (((int)uVar2 != 0) || (uVar2 = mp_init_copy(auStack_40,auStack_50), (int)uVar2 != 0))
+  goto LAB_82a8c3d4;
+  uVar3 = mp_cnt_lsb(auStack_40);
+  uVar2 = mp_div_2d(auStack_40,uVar3,auStack_40,0);
+  if (((int)uVar2 == 0) && (uVar2 = mp_init(auStack_60), (int)uVar2 == 0)) {
+    uVar2 = mp_exptmod(param_2,auStack_40,uVar1,auStack_60);
+    if ((int)uVar2 == 0) {
+      iVar4 = mp_cmp_d(auStack_60,1);
+      if ((iVar4 != 0) && (iVar4 = mp_cmp(auStack_60,auStack_50), iVar4 != 0)) {
+        iVar4 = (int)uVar3 + -1;
+        iVar6 = 1;
+        if (0 < iVar4) {
+          do {
+            iVar5 = mp_cmp(auStack_60,auStack_50);
+            if (iVar5 == 0) break;
+            uVar2 = mp_sqrmod(auStack_60,uVar1,auStack_60);
+            if (((int)uVar2 != 0) || (iVar5 = mp_cmp_d(auStack_60,1), iVar5 == 0))
+            goto LAB_82a8c3c4;
+            iVar6 = iVar6 + 1;
+          } while (iVar6 <= iVar4);
+        }
+        iVar4 = mp_cmp(auStack_60,auStack_50);
+        if (iVar4 != 0) goto LAB_82a8c3c4;
+      }
+      *param_3 = 1;
+    }
+LAB_82a8c3c4:
+    mp_clear(auStack_60);
+  }
+  mp_clear(auStack_40);
+LAB_82a8c3d4:
+  mp_clear(auStack_50);
+  return uVar2;
 }
 

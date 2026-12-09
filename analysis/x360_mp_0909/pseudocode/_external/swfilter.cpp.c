@@ -284,11 +284,36 @@ LAB_82c3e10c:
 
 // 082C3DD58  LEAPCORE::CSWFilter::Process  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/swfilter.cpp:329)
 
-void LEAPCORE__CSWFilter__Process(void)
+void LEAPCORE__CSWFilter__Process(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar2;
+  int iVar3;
+  longlong lVar1;
+  int iVar4;
+  
+  iVar2 = FUN_82c7e52c();
+  lVar1 = param_2;
+  if (*(int *)(iVar2 + 0x74) != 0) {
+    if (*(int **)(iVar2 + 0x28) == (int *)0x0) {
+      iVar3 = 0;
+    }
+    else {
+      iVar3 = **(int **)(iVar2 + 0x28);
+    }
+    if (*(int **)(iVar2 + 0x50) == (int *)0x0) {
+      iVar4 = 0;
+    }
+    else {
+      iVar4 = **(int **)(iVar2 + 0x50);
+    }
+    lVar1 = LEAPCORE__CBuffer__GetPersistentSource
+                      (iVar3,param_2,iVar4 == iVar3,*(undefined4 *)(iVar2 + 0x78));
+  }
+  (**(code **)(**(int **)(iVar2 + 8) + 0x28))
+            (*(int **)(iVar2 + 8),1,(ulonglong)**(uint **)(iVar2 + 0x6c) + lVar1 * 0xc,1,
+             (ulonglong)**(uint **)(iVar2 + 0x70) + param_2 * 0xc,*(undefined4 *)(iVar2 + 0x60));
+  return;
 }
 
 
@@ -297,8 +322,24 @@ void LEAPCORE__CSWFilter__Process(void)
 void operator_delete(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  uint uVar1;
+  int *piVar2;
+  int iVar3;
+  int iVar4;
+  
+  iVar3 = FUN_82c7e524();
+  uVar1 = *(uint *)(iVar3 + -8);
+  iVar3 = iVar3 - *(int *)(iVar3 + -4);
+  iVar4 = *(int *)(*(int *)(iVar3 + -8) + 4) + -8;
+  RtlEnterCriticalSection(0xffffffff84da6d04);
+  piVar2 = *(int **)(iVar3 + -8);
+  trapWord(6,(ulonglong)(uint)piVar2[1],0);
+  piVar2[2] = 1 << ((uint)((iVar3 + -8) - *piVar2) / (uint)piVar2[1] & 0x3f) ^ piVar2[2];
+  RtlLeaveCriticalSection(0xffffffff84da6d04);
+  iVar3 = (uVar1 & 0x1fff) * 4;
+  DAT_84da6cc0 = DAT_84da6cc0 - iVar4;
+  *(int *)(&DAT_84da6cc4 + iVar3) = *(int *)(&DAT_84da6cc4 + iVar3) - iVar4;
+  return;
 }
 
 

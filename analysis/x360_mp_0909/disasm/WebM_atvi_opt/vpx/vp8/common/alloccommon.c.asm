@@ -3,10 +3,57 @@
 ; 082B45770  vp8_update_mode_info_border  (WebM_atvi_opt/vpx/vp8/common/alloccommon.c:29)
   082B45770  7D8802A6             mfspr r12,LR
   082B45774  48138DB9             bl 0x82c7e52c
+  082B45778  9421FF90             stwu r1,-0x70(r1)
+  082B4577C  39650002             addi r11,r5,0x2
+  082B45780  1FA50098             mulli r29,r5,0x98
+  082B45784  1D4B0098             mulli r10,r11,0x98
+  082B45788  7C7E1B78             or r30,r3,r3
+  082B4578C  7C9F2378             or r31,r4,r4
+  082B45790  38BD0098             addi r5,r29,0x98
+  082B45794  38800000             li r4,0x0
+  082B45798  7C6A1850             subf r3,r10,r3
+  082B4579C  4802D9FD             bl 0x82b73198
+  082B457A0  2F1F0000             cmpwi cr6,r31,0x0
+  082B457A4  40990024             ble cr6,0x82b457c8
+  082B457A8  3BDEFF68             subi r30,r30,0x98
+LAB_82b457ac:
+  082B457AC  38A00098             li r5,0x98
+  082B457B0  38800000             li r4,0x0
+  082B457B4  7FC3F378             or r3,r30,r30
+  082B457B8  4802D9E1             bl 0x82b73198
+  082B457BC  37FFFFFF             subic. r31,r31,0x1
+  082B457C0  7FDEEA14             add r30,r30,r29
+  082B457C4  4082FFE8             bne 0x82b457ac
+LAB_82b457c8:
+  082B457C8  38210070             addi r1,r1,0x70
+  082B457CC  48138DB0             b 0x82c7e57c
 
 ; 082B457D0  vp8_de_alloc_frame_buffers  (WebM_atvi_opt/vpx/vp8/common/alloccommon.c:40)
   082B457D0  7D8802A6             mfspr r12,LR
   082B457D4  48138D59             bl 0x82c7e52c
+  082B457D8  9421FF90             stwu r1,-0x70(r1)
+  082B457DC  7C7D1B78             or r29,r3,r3
+  082B457E0  3BC335BC             addi r30,r3,0x35bc
+  082B457E4  3BE00004             li r31,0x4
+LAB_82b457e8:
+  082B457E8  7FC3F378             or r3,r30,r30
+  082B457EC  480305B5             bl 0x82b75da0
+  082B457F0  37FFFFFF             subic. r31,r31,0x1
+  082B457F4  3BDE0034             addi r30,r30,0x34
+  082B457F8  4082FFF0             bne 0x82b457e8
+  082B457FC  387D36E0             addi r3,r29,0x36e0
+  082B45800  480305A1             bl 0x82b75da0
+  082B45804  387D36AC             addi r3,r29,0x36ac
+  082B45808  48030599             bl 0x82b75da0
+  082B4580C  807D5FC4             lwz r3,0x5fc4(r29)
+  082B45810  4BFF2EE1             bl 0x82b386f0
+  082B45814  807D376C             lwz r3,0x376c(r29)
+  082B45818  4BFF2ED9             bl 0x82b386f0
+  082B4581C  39600000             li r11,0x0
+  082B45820  917D5FC4             stw r11,0x5fc4(r29)
+  082B45824  917D376C             stw r11,0x376c(r29)
+  082B45828  38210070             addi r1,r1,0x70
+  082B4582C  48138D50             b 0x82c7e57c
 
 ; 082B45830  vp8_alloc_frame_buffers  (WebM_atvi_opt/vpx/vp8/common/alloccommon.c:58)
   082B45830  7D8802A6             mfspr r12,LR

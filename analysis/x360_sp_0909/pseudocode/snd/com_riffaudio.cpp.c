@@ -82,6 +82,267 @@ undefined8 SeekBufferCur(int param_1,int param_2)
 }
 
 
+// 082701188  BufferTell  (snd/com_riffaudio.cpp:192)
+
+undefined4 BufferTell(int param_1)
+
+{
+  if (*(int *)(param_1 + 0xc) != 0) {
+    return *(undefined4 *)(param_1 + 0x14);
+  }
+  return 0;
+}
+
+
+// 082701300  Parse  (snd/com_riffaudio.cpp:209)
+
+undefined8 Parse(void)
+
+{
+  bool bVar1;
+  char cVar2;
+  ushort uVar3;
+  uint uVar4;
+  ulonglong uVar5;
+  short sVar6;
+  bool bVar7;
+  bool bVar8;
+  bool bVar9;
+  bool bVar10;
+  uint *puVar12;
+  int iVar13;
+  longlong lVar11;
+  uint uVar14;
+  uint uVar15;
+  uint uVar16;
+  uint uVar17;
+  uint uVar18;
+  uint uVar19;
+  uint *puVar20;
+  bool bVar21;
+  undefined1 local_b0;
+  undefined1 uStack_af;
+  undefined1 local_ac;
+  undefined1 uStack_ab;
+  undefined1 local_a8;
+  undefined1 uStack_a7;
+  int local_a4;
+  uint local_a0;
+  undefined4 local_9c;
+  uint local_98;
+  uint local_94;
+  
+  puVar12 = (uint *)FUN_82a8cfa8();
+  puVar20 = puVar12 + 0x12;
+  local_a4 = 0;
+  bVar10 = false;
+  bVar7 = false;
+  bVar9 = false;
+  Com_Memset(puVar20,0,0x28);
+  iVar13 = ReadBuffer(puVar12,&local_98,8);
+  if ((((iVar13 != 0) && (local_98 == 0x52494646)) &&
+      (lVar11 = ReadBuffer(puVar12,&local_a4,4), lVar11 != 0)) &&
+     ((local_a4 == 0x57415645 || (local_a4 == 0x58574d41)))) {
+    bVar8 = false;
+    do {
+      if (bVar8) break;
+      lVar11 = ReadBuffer(puVar12,&local_98,8);
+      bVar21 = lVar11 != 0;
+      if (!bVar21) {
+        return 0;
+      }
+      uVar19 = local_94 << 0x18 | (local_94 >> 8 & 0xff) << 0x10 | (local_94 >> 0x10 & 0xff) << 8 |
+               local_94 >> 0x18;
+      if (local_98 < 0x666d7421) {
+        if (local_98 != 0x666d7420) {
+          if (local_98 != 0x64617461) {
+            bVar1 = local_98 == 0x64706473;
+            goto LAB_82701590;
+          }
+          puVar12[7] = uVar19;
+          uVar14 = BufferTell(puVar12);
+          if ((longlong)(int)uVar14 != (ulonglong)uVar14) {
+            truncate_cast_assert();
+          }
+          *puVar12 = uVar14;
+          bVar7 = true;
+          bVar1 = bVar9;
+          if (bVar10) goto LAB_827015d0;
+          goto LAB_827015e0;
+        }
+        Com_Memset(puVar20,0,0x34);
+        lVar11 = ReadBuffer(puVar12,puVar20,uVar19);
+        bVar21 = lVar11 != 0;
+        if (!bVar21) {
+          return 0;
+        }
+        local_a0 = puVar12[0x14];
+        local_9c = puVar12[0x13];
+        uStack_ab = (undefined1)*(undefined2 *)((int)puVar12 + 0x4a);
+        local_ac = (undefined1)((ushort)*(undefined2 *)((int)puVar12 + 0x4a) >> 8);
+        uStack_af = (undefined1)*(undefined2 *)(puVar12 + 0x16);
+        local_b0 = (undefined1)((ushort)*(undefined2 *)(puVar12 + 0x16) >> 8);
+        uStack_a7 = (undefined1)*(undefined2 *)((int)puVar12 + 0x56);
+        local_a8 = (undefined1)((ushort)*(undefined2 *)((int)puVar12 + 0x56) >> 8);
+        *(ushort *)((int)puVar12 + 0x56) = CONCAT11(uStack_a7,local_a8);
+        uStack_a7 = (undefined1)*(short *)puVar20;
+        local_a8 = (undefined1)((ushort)*(short *)puVar20 >> 8);
+        sVar6 = CONCAT11(uStack_a7,local_a8);
+        *(ushort *)(puVar12 + 0x16) = CONCAT11(uStack_af,local_b0);
+        puVar12[0x14] =
+             local_a0 << 0x18 | (local_a0 >> 8 & 0xff) << 0x10 | (local_a0 >> 0x10 & 0xff) << 8 |
+             local_a0 >> 0x18;
+        *(ushort *)((int)puVar12 + 0x4a) = CONCAT11(uStack_ab,local_ac);
+        puVar12[0x13] =
+             local_9c << 0x18 | (local_9c >> 8 & 0xff) << 0x10 | (local_9c >> 0x10 & 0xff) << 8 |
+             local_9c >> 0x18;
+        *(short *)puVar20 = sVar6;
+        if (sVar6 == 1) {
+          bVar9 = true;
+          *(undefined1 *)(puVar12 + 0x11) = 1;
+        }
+        else if (sVar6 == 0x161) {
+          *(undefined1 *)(puVar12 + 0x11) = 4;
+        }
+        else {
+          if (sVar6 != 0x166) {
+            return 0;
+          }
+          *(undefined1 *)(puVar12 + 0x11) = 2;
+        }
+        bVar10 = true;
+        if ((bVar7) && (bVar9)) {
+          bVar8 = true;
+        }
+      }
+      else {
+        bVar1 = local_98 == 0x7365656b;
+LAB_82701590:
+        if (bVar1) {
+          uVar14 = BufferTell(puVar12);
+          if ((longlong)(int)uVar14 != (ulonglong)uVar14) {
+            truncate_cast_assert();
+          }
+          puVar12[1] = uVar14;
+          puVar12[2] = uVar19;
+          bVar9 = true;
+          bVar1 = bVar10;
+          if (bVar7) {
+LAB_827015d0:
+            if (bVar1) {
+              bVar8 = true;
+              goto LAB_82701610;
+            }
+          }
+        }
+LAB_827015e0:
+        if ((puVar12[3] == 0) || ((int)puVar12[4] < (int)(uVar19 + puVar12[5]))) {
+          bVar21 = false;
+        }
+        else {
+          puVar12[5] = uVar19 + puVar12[5];
+          bVar21 = true;
+        }
+      }
+LAB_82701610:
+    } while (bVar21);
+    if (bVar8) {
+      uVar3 = *(ushort *)(puVar12 + 0x15);
+      cVar2 = *(char *)(puVar12 + 0x11);
+      *(ushort *)(puVar12 + 0xb) = uVar3;
+      *(undefined2 *)(puVar12 + 10) = *(undefined2 *)((int)puVar12 + 0x4a);
+      *(undefined2 *)((int)puVar12 + 0x2a) = *(undefined2 *)((int)puVar12 + 0x56);
+      puVar12[6] = puVar12[0x13];
+      puVar12[9] = puVar12[0x14];
+      if (cVar2 == '\x01') {
+        trapWord(6,(ulonglong)uVar3,0);
+        puVar12[8] = puVar12[7] / (uint)uVar3;
+      }
+      else {
+        if (cVar2 == '\x02') {
+          uVar19 = puVar12[0x19];
+          uVar14 = puVar12[0x1d];
+          uVar16 = puVar12[0x18];
+          uVar4 = puVar12[0x17];
+          uVar15 = uVar14 << 0x18 | (uVar14 >> 8 & 0xff) << 0x10 | (uVar14 >> 0x10 & 0xff) << 8 |
+                   uVar14 >> 0x18;
+          uVar14 = puVar12[0x1b];
+          uStack_ab = (undefined1)*(undefined2 *)((int)puVar12 + 0x7a);
+          local_ac = (undefined1)((ushort)*(undefined2 *)((int)puVar12 + 0x7a) >> 8);
+          uVar16 = uVar16 << 0x18 | (uVar16 >> 8 & 0xff) << 0x10 | (uVar16 >> 0x10 & 0xff) << 8 |
+                   uVar16 >> 0x18;
+          uVar17 = uVar19 << 0x18 | (uVar19 >> 8 & 0xff) << 0x10 | (uVar19 >> 0x10 & 0xff) << 8 |
+                   uVar19 >> 0x18;
+          uVar19 = puVar12[0x1c];
+          uVar18 = uVar14 << 0x18 | (uVar14 >> 8 & 0xff) << 0x10 | (uVar14 >> 0x10 & 0xff) << 8 |
+                   uVar14 >> 0x18;
+          uStack_a7 = (undefined1)*(undefined2 *)((int)puVar12 + 0x5a);
+          local_a8 = (undefined1)((ushort)*(undefined2 *)((int)puVar12 + 0x5a) >> 8);
+          uVar14 = puVar12[0x1a];
+          uVar19 = uVar19 << 0x18 | (uVar19 >> 8 & 0xff) << 0x10 | (uVar19 >> 0x10 & 0xff) << 8 |
+                   uVar19 >> 0x18;
+          puVar12[0x1d] = uVar15;
+          uVar14 = uVar14 << 0x18 | (uVar14 >> 8 & 0xff) << 0x10 | (uVar14 >> 0x10 & 0xff) << 8 |
+                   uVar14 >> 0x18;
+          puVar12[0xf] = uVar15;
+          puVar12[0x19] = uVar17;
+          puVar12[0x17] =
+               uVar4 << 0x18 | (uVar4 >> 8 & 0xff) << 0x10 | (uVar4 >> 0x10 & 0xff) << 8 |
+               uVar4 >> 0x18;
+          puVar12[0x1a] = uVar14;
+          puVar12[0x1c] = uVar19;
+          *(ushort *)((int)puVar12 + 0x5a) = CONCAT11(uStack_a7,local_a8);
+          puVar12[0x1b] = uVar18;
+          puVar12[0x18] = uVar16;
+          *(ushort *)((int)puVar12 + 0x7a) = CONCAT11(uStack_ab,local_ac);
+          puVar12[8] = uVar16;
+          puVar12[0xc] = uVar14;
+          puVar12[0xd] = uVar18;
+          puVar12[0xe] = uVar19;
+          *(ushort *)((int)puVar12 + 0x2e) = CONCAT11(uStack_ab,local_ac);
+          puVar12[0x10] = uVar17;
+          return 1;
+        }
+        if (cVar2 == '\x04') {
+          local_9c = puVar12[0x17];
+          uVar19 = ((puVar12[2] & 0xfffffffc) + puVar12[1]) - 4;
+          uStack_a7 = (undefined1)*(undefined2 *)((int)puVar12 + 0x5a);
+          local_a8 = (undefined1)((ushort)*(undefined2 *)((int)puVar12 + 0x5a) >> 8);
+          *(ushort *)((int)puVar12 + 0x5a) = CONCAT11(uStack_a7,local_a8);
+          puVar12[0x17] =
+               local_9c << 0x18 | (local_9c >> 8 & 0xff) << 0x10 | (local_9c >> 0x10 & 0xff) << 8 |
+               local_9c >> 0x18;
+          if (((puVar12[3] == 0) || ((int)uVar19 < 0)) || ((int)puVar12[4] < (int)uVar19)) {
+            bVar7 = false;
+          }
+          else {
+            puVar12[5] = uVar19;
+            bVar7 = true;
+          }
+          if (!bVar7) {
+            return 0;
+          }
+          iVar13 = ReadBuffer(puVar12,&local_9c,4);
+          if (iVar13 != 4) {
+            return 0;
+          }
+          trapWord(6,(ulonglong)*(ushort *)(puVar12 + 10),0);
+          uVar5 = (ulonglong)(*(ushort *)((int)puVar12 + 0x2a) >> 3);
+          trapWord(6,uVar5,0);
+          puVar12[8] = (uint)((((ulonglong)(byte)local_9c << 0x18 |
+                                (ulonglong)local_9c._2_1_ << 0x10 | (ulonglong)local_9c._1_1_ << 8 |
+                               (ulonglong)local_9c._0_1_) / (ulonglong)*(ushort *)(puVar12 + 10)) /
+                             uVar5);
+          return 1;
+        }
+      }
+      return 1;
+    }
+  }
+  return 0;
+}
+
+
 // 0827011A8  SND_RIFF_OpenFile  (snd/com_riffaudio.cpp:522)
 
 undefined8 SND_RIFF_OpenFile(undefined8 param_1)
@@ -94,11 +355,18 @@ undefined8 SND_RIFF_OpenFile(undefined8 param_1)
 
 // 082701840  SND_RIFF_OpenMemory  (snd/com_riffaudio.cpp:547)
 
-void SND_RIFF_OpenMemory(void)
+void SND_RIFF_OpenMemory(undefined8 param_1,undefined4 param_2,undefined4 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar1;
+  
+  iVar1 = FUN_82a8cfdc();
+  Com_Memset(iVar1,0,0x7c);
+  *(undefined4 *)(iVar1 + 0xc) = param_2;
+  *(undefined4 *)(iVar1 + 0x10) = param_3;
+  *(undefined4 *)(iVar1 + 0x14) = 0;
+  Parse(iVar1);
+  return;
 }
 
 

@@ -5,8 +5,19 @@
 void TaskManager_AssertTaskSetIsRegistered(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int *piVar1;
+  
+  piVar1 = (int *)FUN_82a8cfd8();
+  if (*piVar1 == 0) {
+    MyAssertHandler(0xffffffff820a3fe0,0x46,0,0xffffffff82000bdc,0xffffffff820a3fc0);
+  }
+  if ((int *)(&DAT_83badca8)[*piVar1] != piVar1) {
+    MyAssertHandler(0xffffffff820a3fe0,0x47,0,0xffffffff82000bdc,0xffffffff820a3f70);
+  }
+  if (*(int *)(&DAT_83badd28 + *piVar1 * 4) == 0) {
+    MyAssertHandler(0xffffffff820a3fe0,0x48,0,0xffffffff82000bdc,0xffffffff820a3f28);
+  }
+  return;
 }
 
 
@@ -38,7 +49,6 @@ void TaskManager_ClearTask_Core(undefined4 *param_1)
   longlong lVar1;
   
   if (param_1 == (undefined4 *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820a3fe0,0x5c,0,0xffffffff82000bdc,0xffffffff820a4034);
   }
   *(undefined1 *)(param_1 + 10) = 0;
@@ -58,8 +68,38 @@ void TaskManager_ClearTask_Core(undefined4 *param_1)
 void TaskManager_ClearOverlappedTasks(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  int iVar1;
+  undefined4 *puVar2;
+  longlong lVar3;
+  undefined4 *puVar4;
+  longlong lVar5;
+  
+  iVar1 = FUN_82a8cfd0();
+  TaskManager_AssertTaskSetIsRegistered();
+  puVar4 = (undefined4 *)(iVar1 + 4);
+  lVar3 = 0x20;
+  do {
+    if (puVar4 == (undefined4 *)0x0) {
+      MyAssertHandler(0xffffffff820a3fe0,0x1b7,0,0xffffffff82000bdc,0xffffffff820a4034);
+    }
+    TaskManager_CheckTaskIsInRegisteredTaskSet(puVar4);
+    dwClearTask(puVar4);
+    if (puVar4 == (undefined4 *)0x0) {
+      MyAssertHandler(0xffffffff820a3fe0,0x5c,0,0xffffffff82000bdc,0xffffffff820a4034);
+    }
+    *(undefined1 *)(puVar4 + 10) = 0;
+    puVar4[0xb] = 0;
+    lVar5 = 8;
+    puVar2 = puVar4;
+    do {
+      puVar2 = puVar2 + 1;
+      *puVar2 = 0;
+      lVar5 = lVar5 + -1;
+    } while (lVar5 != 0);
+    lVar3 = lVar3 + -1;
+    puVar4 = puVar4 + 0xc;
+  } while (lVar3 != 0);
+  return;
 }
 
 
@@ -78,13 +118,11 @@ void TaskManager_ClearOverlappedTasksForController(undefined8 param_1,uint param
   do {
     if (*(byte *)((int)puVar1 + 0x29) == param_2) {
       if (puVar1 == (undefined4 *)0x0) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff820a3fe0,0x1b7,0,0xffffffff82000bdc,0xffffffff820a4034);
       }
       TaskManager_CheckTaskIsInRegisteredTaskSet(puVar1);
       dwClearTask(puVar1);
       if (puVar1 == (undefined4 *)0x0) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff820a3fe0,0x5c,0,0xffffffff82000bdc,0xffffffff820a4034);
       }
       *(undefined1 *)(puVar1 + 10) = 0;
@@ -99,10 +137,8 @@ void TaskManager_ClearOverlappedTasksForController(undefined8 param_1,uint param
     }
     lVar3 = lVar3 + -1;
     puVar1 = puVar1 + 0xc;
-    if (lVar3 == 0) {
-      return;
-    }
-  } while( true );
+  } while (lVar3 != 0);
+  return;
 }
 
 
@@ -120,7 +156,6 @@ void TaskManager_ConstructTaskSet(undefined8 param_1,undefined4 param_2)
   
   puVar2 = (uint *)FUN_82a8cfc4();
   if (*puVar2 != 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820a3fe0,0x82,0,0xffffffff820a4248,0xffffffff820a4228);
   }
   iVar4 = 0;
@@ -132,40 +167,73 @@ void TaskManager_ConstructTaskSet(undefined8 param_1,undefined4 param_2)
       (&DAT_83badcac)[iVar4] = puVar2;
       *(undefined4 *)(&DAT_83badd2c + iVar4 * 4) = param_2;
       lVar5 = 0x20;
-      while( true ) {
+      do {
         if (*puVar2 == 0) {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff820a3fe0,0x91,0,0xffffffff82000bdc,0xffffffff820a4190);
         }
         uVar1 = *puVar2;
         *puVar6 = (char)uVar1;
-        if ((uVar1 & 0xff) != *puVar2) break;
+        if ((uVar1 & 0xff) != *puVar2) {
+          MyAssertHandler(0xffffffff820a3fe0,0x93,0,0xffffffff820a4248,0xffffffff820a41b0);
+        }
         lVar5 = lVar5 + -1;
         puVar6 = puVar6 + 0x30;
-        if (lVar5 == 0) {
-          TaskManager_ClearOverlappedTasks(puVar2);
-          DAT_83badca8 = DAT_83badca8 + 1;
-          return;
-        }
-      }
-                    /* WARNING: Subroutine does not return */
-      MyAssertHandler(0xffffffff820a3fe0,0x93,0,0xffffffff820a4248,0xffffffff820a41b0);
+      } while (lVar5 != 0);
+      TaskManager_ClearOverlappedTasks(puVar2);
+      DAT_83badca8 = DAT_83badca8 + 1;
+      return;
     }
     iVar4 = iVar4 + 1;
     piVar3 = piVar3 + 1;
   } while (iVar4 != 0x20);
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff820a3fe0,0x9f,0,0xffffffff820a41f0);
+  Com_Error(0,0xffffffff820a41f0);
+  return;
 }
 
 
 // 0826730A8  TaskManager_CancelTask  (qcommon/com_tasks.cpp:165)
 
-void TaskManager_CancelTask(void)
+undefined8 TaskManager_CancelTask(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int *piVar2;
+  int iVar3;
+  undefined8 uVar1;
+  
+  piVar2 = (int *)FUN_82a8cfdc();
+  if (*piVar2 == 1) {
+    if (piVar2[1] == 0) {
+      iVar3 = XGetOverlappedResult(piVar2 + 2,0,0);
+      if (iVar3 == 0x3e4) {
+        iVar3 = XCancelOverlapped(piVar2 + 2);
+        if (iVar3 != 0) {
+          Com_PrintError(0x10,0xffffffff820a42e8);
+          return 0;
+        }
+      }
+      else if (iVar3 != 0) {
+        Com_PrintError(0x10,0xffffffff820a4290);
+        return 0;
+      }
+      TaskManager_ClearTask_Core(piVar2);
+    }
+    else {
+      if (piVar2[5] != 0) {
+        MyAssertHandler(0xffffffff820a3fe0,0xb8,0,0xffffffff82000bdc,0xffffffff820a4360);
+      }
+      if (*(int *)(piVar2[1] + 4) == 0) {
+        MyAssertHandler(0xffffffff820a3fe0,0xb9,0,0xffffffff82000bdc,0xffffffff820a4338);
+      }
+      bdRemoteTask__cancelTask(piVar2[1]);
+      TaskManager_ClearTask(piVar2);
+    }
+  }
+  else {
+    uVar1 = va(0xffffffff820a426c);
+    MyAssertHandler(0xffffffff820a3fe0,0xdd,0,uVar1);
+  }
+  return 1;
 }
 
 
@@ -189,12 +257,18 @@ undefined8 TaskManager_CancelTasks_Core(undefined8 param_1,ulonglong param_2,int
   do {
     if ((*(char *)(piVar6 + 9) != '\0') && (((param_2 & 0xff) != 0 || (piVar6[8] == param_3)))) {
       piVar7 = piVar6 + -1;
-      if (piVar6[-1] != 1) {
-        uVar3 = va(0xffffffff820a426c);
-                    /* WARNING: Subroutine does not return */
-        MyAssertHandler(0xffffffff820a3fe0,0xdd,0,uVar3);
-      }
-      if (*piVar6 == 0) {
+      if (piVar6[-1] == 1) {
+        if (*piVar6 != 0) {
+          if (piVar6[4] != 0) {
+            MyAssertHandler(0xffffffff820a3fe0,0xb8,0,0xffffffff82000bdc,0xffffffff820a4360);
+          }
+          if (*(int *)(*piVar6 + 4) == 0) {
+            MyAssertHandler(0xffffffff820a3fe0,0xb9,0,0xffffffff82000bdc,0xffffffff820a4338);
+          }
+          bdRemoteTask__cancelTask(*piVar6);
+          TaskManager_ClearTask(piVar7);
+          goto LAB_826733a0;
+        }
         iVar4 = XGetOverlappedResult(piVar6 + 1,0,0);
         if (iVar4 == 0x3e4) {
           uVar2 = XCancelOverlapped(piVar6 + 1);
@@ -215,16 +289,8 @@ undefined8 TaskManager_CancelTasks_Core(undefined8 param_1,ulonglong param_2,int
         }
       }
       else {
-        if (piVar6[4] != 0) {
-                    /* WARNING: Subroutine does not return */
-          MyAssertHandler(0xffffffff820a3fe0,0xb8,0,0xffffffff82000bdc,0xffffffff820a4360);
-        }
-        if (*(int *)(*piVar6 + 4) == 0) {
-                    /* WARNING: Subroutine does not return */
-          MyAssertHandler(0xffffffff820a3fe0,0xb9,0,0xffffffff82000bdc,0xffffffff820a4338);
-        }
-        bdRemoteTask__cancelTask(*piVar6);
-        TaskManager_ClearTask(piVar7);
+        uVar3 = va(0xffffffff820a426c);
+        MyAssertHandler(0xffffffff820a3fe0,0xdd,0,uVar3);
 LAB_826733a0:
         bVar1 = true;
       }
@@ -243,11 +309,75 @@ LAB_826733a0:
 
 // 0826733D8  TaskManager_CancelTasksForController_Core  (qcommon/com_tasks.cpp:251)
 
-void TaskManager_CancelTasksForController_Core(void)
+undefined8
+TaskManager_CancelTasksForController_Core
+          (undefined8 param_1,ulonglong param_2,int param_3,uint param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfb0();
+  bool bVar1;
+  int iVar4;
+  ulonglong uVar2;
+  undefined8 uVar3;
+  uint uVar5;
+  int *piVar6;
+  int *piVar7;
+  
+  iVar4 = FUN_82a8cfb0();
+  TaskManager_AssertTaskSetIsRegistered();
+  piVar6 = (int *)(iVar4 + 0x28);
+  uVar5 = 0;
+  do {
+    if ((*(char *)(piVar6 + 1) != '\0') &&
+       (((param_2 & 0xff) != 0 || ((*piVar6 == param_3 && (*(byte *)((int)piVar6 + 5) == param_4))))
+       )) {
+      piVar7 = piVar6 + -9;
+      if (piVar6[-9] == 1) {
+        if (piVar6[-8] != 0) {
+          if (piVar6[-4] != 0) {
+            MyAssertHandler(0xffffffff820a3fe0,0xb8,0,0xffffffff82000bdc,0xffffffff820a4360);
+          }
+          if (*(int *)(piVar6[-8] + 4) == 0) {
+            MyAssertHandler(0xffffffff820a3fe0,0xb9,0,0xffffffff82000bdc,0xffffffff820a4338);
+          }
+          bdRemoteTask__cancelTask(piVar6[-8]);
+          TaskManager_ClearTask(piVar7);
+          goto LAB_82673580;
+        }
+        iVar4 = XGetOverlappedResult(piVar6 + -7,0,0);
+        if (iVar4 == 0x3e4) {
+          uVar2 = XCancelOverlapped(piVar6 + -7);
+          if ((uVar2 & 0xffffffff) == 0) {
+            TaskManager_ClearTask_Core(piVar7);
+            goto LAB_82673580;
+          }
+          Com_PrintError(0x10,0xffffffff820a42e8,uVar2);
+          bVar1 = false;
+        }
+        else {
+          if (iVar4 == 0) {
+            TaskManager_ClearTask_Core(piVar7);
+            goto LAB_82673580;
+          }
+          Com_PrintError(0x10,0xffffffff820a4290);
+          bVar1 = false;
+        }
+      }
+      else {
+        uVar3 = va(0xffffffff820a426c);
+        MyAssertHandler(0xffffffff820a3fe0,0xdd,0,uVar3);
+LAB_82673580:
+        bVar1 = true;
+      }
+      if (!bVar1) {
+        return 0;
+      }
+    }
+    uVar5 = uVar5 + 1;
+    piVar6 = piVar6 + 0xc;
+    if (0x1f < uVar5) {
+      return 1;
+    }
+  } while( true );
 }
 
 
@@ -279,8 +409,20 @@ undefined8 TaskManager_DestructTaskSet_CanFail(int *param_1)
 void TaskManager_DestructTaskSet(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int *piVar2;
+  char cVar3;
+  undefined8 uVar1;
+  
+  piVar2 = (int *)FUN_82a8cfd8();
+  cVar3 = TaskManager_DestructTaskSet_CanFail();
+  while (cVar3 == '\0') {
+    TaskManager_AssertTaskSetIsRegistered(piVar2);
+    uVar1 = va(0xffffffff820a4388,*(undefined4 *)(&DAT_83badd28 + *piVar2 * 4));
+    MyAssertHandler(0xffffffff820a3fe0,0x127,0,uVar1);
+    Sys_Sleep(100);
+    cVar3 = TaskManager_DestructTaskSet_CanFail(piVar2);
+  }
+  return;
 }
 
 
@@ -292,7 +434,6 @@ undefined1 TaskManager_CancelTasks(ulonglong param_1,undefined8 param_2)
   undefined1 uVar1;
   
   if ((param_1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820a3fe0,0x130,0,0xffffffff82000bdc,0xffffffff820a4080);
   }
   uVar1 = TaskManager_CancelTasks_Core(param_1,0,param_2);
@@ -302,21 +443,62 @@ undefined1 TaskManager_CancelTasks(ulonglong param_1,undefined8 param_2)
 
 // 082673760  TaskManager_CancelTasksForController  (qcommon/com_tasks.cpp:311)
 
-void TaskManager_CancelTasksForController(void)
+undefined1
+TaskManager_CancelTasksForController(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  ulonglong uVar1;
+  undefined1 uVar2;
+  
+  uVar1 = FUN_82a8cfdc();
+  if ((uVar1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff820a3fe0,0x138,0,0xffffffff82000bdc,0xffffffff820a4080);
+  }
+  uVar2 = TaskManager_CancelTasksForController_Core(uVar1,0,param_2,param_3);
+  return uVar2;
 }
 
 
 // 0826737C8  TaskManager_DestructAllTaskSets_CanFail  (qcommon/com_tasks.cpp:320)
 
-void TaskManager_DestructAllTaskSets_CanFail(void)
+byte TaskManager_DestructAllTaskSets_CanFail(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int *piVar1;
+  char cVar2;
+  int iVar3;
+  byte bVar4;
+  longlong lVar5;
+  undefined4 *puVar6;
+  
   FUN_82a8cfd0();
+  bVar4 = 1;
+  puVar6 = &DAT_83badca8;
+  lVar5 = 0x20;
+  iVar3 = DAT_83badca8;
+  do {
+    puVar6 = puVar6 + 1;
+    piVar1 = (int *)*puVar6;
+    if (piVar1 != (int *)0x0) {
+      TaskManager_AssertTaskSetIsRegistered(piVar1);
+      cVar2 = TaskManager_CancelTasks_Core(piVar1,1,0);
+      if (cVar2 != '\0') {
+        TaskManager_ClearOverlappedTasks(piVar1);
+        iVar3 = *piVar1;
+        *piVar1 = 0;
+        (&DAT_83badca8)[iVar3] = 0;
+        *(undefined4 *)(&DAT_83badd28 + iVar3 * 4) = 0;
+        DAT_83badca8 = DAT_83badca8 + -1;
+      }
+      bVar4 = -(cVar2 != '\0') & bVar4;
+      iVar3 = DAT_83badca8;
+    }
+    lVar5 = lVar5 + -1;
+  } while (lVar5 != 0);
+  if ((bVar4 != 0) && (iVar3 != 0)) {
+    MyAssertHandler(0xffffffff820a3fe0,0x151,0,0xffffffff820a43e4,0xffffffff820a4418);
+  }
+  return bVar4;
 }
 
 
@@ -333,48 +515,82 @@ void TaskManager_DestructAllTaskSets(void)
   undefined4 *puVar6;
   
   FUN_82a8cfc0();
-  puVar6 = &DAT_83badca8;
-  bVar2 = true;
-  lVar5 = 0x20;
-  iVar4 = DAT_83badca8;
-  do {
-    puVar6 = puVar6 + 1;
-    piVar1 = (int *)*puVar6;
-    if (piVar1 != (int *)0x0) {
-      TaskManager_AssertTaskSetIsRegistered(piVar1);
-      cVar3 = TaskManager_CancelTasks_Core(piVar1,1,0);
-      if (cVar3 != '\0') {
-        TaskManager_ClearOverlappedTasks(piVar1);
-        iVar4 = *piVar1;
-        *piVar1 = 0;
-        (&DAT_83badca8)[iVar4] = 0;
-        *(undefined4 *)(&DAT_83badd28 + iVar4 * 4) = 0;
-        DAT_83badca8 = DAT_83badca8 + -1;
+  while( true ) {
+    bVar2 = true;
+    lVar5 = 0x20;
+    puVar6 = &DAT_83badca8;
+    iVar4 = DAT_83badca8;
+    do {
+      puVar6 = puVar6 + 1;
+      piVar1 = (int *)*puVar6;
+      if (piVar1 != (int *)0x0) {
+        TaskManager_AssertTaskSetIsRegistered(piVar1);
+        cVar3 = TaskManager_CancelTasks_Core(piVar1,1,0);
+        if (cVar3 != '\0') {
+          TaskManager_ClearOverlappedTasks(piVar1);
+          iVar4 = *piVar1;
+          *piVar1 = 0;
+          (&DAT_83badca8)[iVar4] = 0;
+          *(undefined4 *)(&DAT_83badd28 + iVar4 * 4) = 0;
+          DAT_83badca8 = DAT_83badca8 + -1;
+        }
+        bVar2 = (bool)(cVar3 != '\0' & bVar2);
+        iVar4 = DAT_83badca8;
       }
-      bVar2 = (bool)(cVar3 != '\0' & bVar2);
-      iVar4 = DAT_83badca8;
-    }
-    lVar5 = lVar5 + -1;
-  } while (lVar5 != 0);
-  if (bVar2) {
-    if (iVar4 != 0) {
-                    /* WARNING: Subroutine does not return */
-      MyAssertHandler(0xffffffff820a3fe0,0x151,0,0xffffffff820a43e4,0xffffffff820a4418);
-    }
-    return;
+      lVar5 = lVar5 + -1;
+    } while (lVar5 != 0);
+    if (bVar2) break;
+    MyAssertHandler(0xffffffff820a3fe0,0x15d,0,0xffffffff820a4450);
+    Sys_Sleep(100);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff820a3fe0,0x15d,0,0xffffffff820a4450);
+  if (iVar4 != 0) {
+    MyAssertHandler(0xffffffff820a3fe0,0x151,0,0xffffffff820a43e4,0xffffffff820a4418);
+  }
+  return;
 }
 
 
 // 082672610  TaskManager_GetOpenTaskSlot_Try  (qcommon/com_tasks.cpp:360)
 
-void TaskManager_GetOpenTaskSlot_Try(void)
+undefined4 *
+TaskManager_GetOpenTaskSlot_Try
+          (undefined8 param_1,undefined8 param_2,undefined4 param_3,undefined4 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int iVar1;
+  char *pcVar2;
+  int iVar3;
+  undefined4 *puVar4;
+  undefined4 *puVar5;
+  longlong lVar6;
+  
+  iVar1 = FUN_82a8cfd8();
+  TaskManager_AssertTaskSetIsRegistered();
+  iVar3 = 0;
+  pcVar2 = (char *)(iVar1 + 0x2c);
+  do {
+    if (*pcVar2 == '\0') {
+      puVar5 = (undefined4 *)(iVar3 * 0x30 + iVar1 + 4);
+      lVar6 = 8;
+      puVar4 = puVar5;
+      do {
+        puVar4 = puVar4 + 1;
+        *puVar4 = 0;
+        lVar6 = lVar6 + -1;
+      } while (lVar6 != 0);
+      puVar5[9] = param_3;
+      if (((int)param_2 < 0) || (3 < (int)param_2)) {
+        MyAssertHandler(0xffffffff820a3fe0,0x177,0,0xffffffff8204997c,0xffffffff8204c51c,param_2);
+      }
+      *puVar5 = param_4;
+      *(char *)((int)puVar5 + 0x29) = (char)param_2;
+      *(undefined1 *)(puVar5 + 10) = 1;
+      return puVar5;
+    }
+    iVar3 = iVar3 + 1;
+    pcVar2 = pcVar2 + 0x30;
+  } while (iVar3 < 0x20);
+  return (undefined4 *)0x0;
 }
 
 
@@ -387,7 +603,6 @@ ulonglong TaskManager_GetOpenTaskSlot_Internal(void)
   
   uVar1 = TaskManager_GetOpenTaskSlot_Try();
   if ((uVar1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820a3fe0,0x194,0,0xffffffff82000fd4,0xffffffff8201af24,
                     0xffffffff820a403c);
   }
@@ -404,7 +619,6 @@ ulonglong TaskManager_GetOpenTaskSlot(void)
   
   uVar1 = TaskManager_GetOpenTaskSlot_Try();
   if ((uVar1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820a3fe0,0x194,0,0xffffffff82000fd4,0xffffffff8201af24,
                     0xffffffff820a403c);
   }
@@ -417,8 +631,23 @@ ulonglong TaskManager_GetOpenTaskSlot(void)
 void TaskManager_CheckTaskIsInRegisteredTaskSet(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  byte bVar1;
+  int iVar2;
+  uint uVar3;
+  
+  uVar3 = FUN_82a8cfd8();
+  bVar1 = *(byte *)(uVar3 + 0x2a);
+  if (bVar1 == 0) {
+    MyAssertHandler(0xffffffff820a3fe0,0x1aa,0,0xffffffff82000bdc,0xffffffff820a4088);
+  }
+  iVar2 = (&DAT_83badca8)[bVar1];
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff820a3fe0,0x1ac,0,0xffffffff82000bdc,0xffffffff820a4080);
+  }
+  if ((uVar3 < iVar2 + 4U) || (iVar2 + 0x604U <= uVar3)) {
+    MyAssertHandler(0xffffffff820a3fe0,0x1af,0,0xffffffff82000bdc,0xffffffff820a4054);
+  }
+  return;
 }
 
 
@@ -428,7 +657,6 @@ void TaskManager_ClearTask(ulonglong param_1)
 
 {
   if ((param_1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820a3fe0,0x1b7,0,0xffffffff82000bdc,0xffffffff820a4034);
   }
   TaskManager_CheckTaskIsInRegisteredTaskSet(param_1);
@@ -484,11 +712,26 @@ undefined8 TaskManager_TaskIsInProgress(int param_1,int param_2)
 
 // 0826729C8  TaskManager_TaskIsInProgressForController  (qcommon/com_tasks.cpp:489)
 
-void TaskManager_TaskIsInProgressForController(void)
+undefined8 TaskManager_TaskIsInProgressForController(undefined8 param_1,int param_2,uint param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar1;
+  int iVar2;
+  int *piVar3;
+  
+  iVar1 = FUN_82a8cfdc();
+  TaskManager_AssertTaskSetIsRegistered();
+  iVar2 = 0;
+  piVar3 = (int *)(iVar1 + 0x28);
+  while (((*(char *)(piVar3 + 1) == '\0' || (*piVar3 != param_2)) ||
+         (*(byte *)((int)piVar3 + 5) != param_3))) {
+    iVar2 = iVar2 + 1;
+    piVar3 = piVar3 + 0xc;
+    if (0x1f < iVar2) {
+      return 0;
+    }
+  }
+  return 1;
 }
 
 
@@ -527,11 +770,41 @@ longlong TaskManager_CountTasksInProgress(int param_1,int param_2)
 
 // 082672B08  TaskManager_TaskFromXOverlapped  (qcommon/com_tasks.cpp:532)
 
-void TaskManager_TaskFromXOverlapped(void)
+longlong TaskManager_TaskFromXOverlapped(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  ulonglong uVar1;
+  ulonglong uVar2;
+  ulonglong uVar3;
+  longlong lVar4;
+  longlong lVar5;
+  
+  uVar1 = FUN_82a8cfd8();
+  if ((uVar1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff820a3fe0,0x218,0,0xffffffff82000bdc,0xffffffff820a4080);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff820a3fe0,0x219,0,0xffffffff82000bdc,0xffffffff820a4108);
+  }
+  TaskManager_AssertTaskSetIsRegistered(uVar1);
+  uVar3 = 0;
+  uVar2 = uVar1 + 0xc;
+  while (((*(char *)((int)uVar2 + 0x20) == '\0' || (*(int *)((int)uVar2 + -8) != 1)) ||
+         ((uVar2 & 0xffffffff) != (param_2 & 0xffffffff)))) {
+    uVar3 = uVar3 + 1;
+    uVar2 = uVar2 + 0x30;
+    if (0x1f < (int)uVar3) {
+      MyAssertHandler(0xffffffff820a3fe0,0x22c,0,0xffffffff820a40f8);
+      return 0;
+    }
+  }
+  lVar4 = (uVar3 + (uVar3 & 0x7fffffff) * 2 & 0xfffffff) * 0x10;
+  lVar5 = lVar4 + uVar1 + 4;
+  if (*(int *)((int)lVar4 + (int)(uVar1 + 4)) == 1) {
+    return lVar5;
+  }
+  MyAssertHandler(0xffffffff820a3fe0,0x227,0,0xffffffff820a4098,0xffffffff820a40c0);
+  return lVar5;
 }
 
 
@@ -542,11 +815,9 @@ int * TaskManager_TaskToXOverlapped(int *param_1)
 {
   if (param_1 != (int *)0x0) {
     if (*(char *)(param_1 + 10) == '\0') {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff820a3fe0,0x238,0,0xffffffff82000bdc,0xffffffff820a4168);
     }
     if (*param_1 != 1) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff820a3fe0,0x239,0,0xffffffff820a410c,0xffffffff820a4134);
     }
     param_1 = param_1 + 2;
@@ -557,20 +828,37 @@ int * TaskManager_TaskToXOverlapped(int *param_1)
 
 // 082672CC8  TaskManager_SetTaskData  (qcommon/com_tasks.cpp:576)
 
-void TaskManager_SetTaskData(void)
+void TaskManager_SetTaskData(undefined8 param_1,undefined4 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int iVar1;
+  
+  iVar1 = FUN_82a8cfd8();
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff820a3fe0,0x241,0,0xffffffff82000bdc,0xffffffff820a4180);
+  }
+  if (*(char *)(iVar1 + 0x28) == '\0') {
+    MyAssertHandler(0xffffffff820a3fe0,0x242,0,0xffffffff82000bdc,0xffffffff820a4168);
+  }
+  *(undefined4 *)(iVar1 + 0x2c) = param_2;
+  return;
 }
 
 
 // 082672D48  TaskManager_GetTaskData  (qcommon/com_tasks.cpp:584)
 
-void TaskManager_GetTaskData(void)
+undefined4 TaskManager_GetTaskData(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar1;
+  
+  iVar1 = FUN_82a8cfdc();
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff820a3fe0,0x249,0,0xffffffff82000bdc,0xffffffff820a4180);
+  }
+  if (*(char *)(iVar1 + 0x28) == '\0') {
+    MyAssertHandler(0xffffffff820a3fe0,0x24a,0,0xffffffff82000bdc,0xffffffff820a4168);
+  }
+  return *(undefined4 *)(iVar1 + 0x2c);
 }
 

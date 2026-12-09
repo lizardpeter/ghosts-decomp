@@ -15,11 +15,36 @@ void XCOMPRESS__LZX_DecodeNewGroup(int param_1)
 
 // 0829FE0B8  XCOMPRESS::LZX_Decode  (<external>/xenon/xdknov12/core/private/flash/corelibs/compression/codec/lzx/decoder/decapi.cpp:97)
 
-void XCOMPRESS__LZX_Decode(void)
+bool XCOMPRESS__LZX_Decode
+               (undefined8 param_1,undefined8 param_2,int param_3,int param_4,undefined8 param_5,
+               undefined8 param_6,int *param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar3;
+  ulonglong uVar1;
+  longlong lVar2;
+  undefined4 uVar4;
+  undefined4 uVar5;
+  
+  uVar5 = (undefined4)param_5;
+  uVar4 = (undefined4)((ulonglong)param_5 >> 0x20);
+  iVar3 = FUN_82a8cfdc();
+  *(undefined4 *)(iVar3 + 0x2b0c) = uVar5;
+  *(int *)(iVar3 + 0x2b04) = param_3;
+  *(int *)(iVar3 + 0x2b08) = param_3 + param_4 + 4;
+  uVar1 = MmQueryAddressProtect(CONCAT44(uVar4,uVar5));
+  *(char *)(iVar3 + 0x2fe4) = -(((uVar1 & 0x600) == 0) + -1);
+  XCOMPRESS__init_decoder_input(iVar3);
+  lVar2 = XCOMPRESS__decode_data(iVar3,param_2);
+  *(int *)(iVar3 + 0x2ec4) = *(int *)(iVar3 + 0x2ec4) + 1;
+  if (-1 < lVar2) {
+    *param_7 = (int)lVar2;
+    *(int *)(iVar3 + 0x2b10) = *(int *)(iVar3 + 0x2b10) + (int)lVar2;
+  }
+  else {
+    *param_7 = 0;
+  }
+  return -1 >= lVar2;
 }
 
 

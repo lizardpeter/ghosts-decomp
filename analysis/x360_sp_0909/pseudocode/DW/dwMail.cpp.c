@@ -15,11 +15,57 @@ int _dynamic_initializer_for__s_dwMailManager__(void)
 
 // 0828A4740  dwMailRateRecorderManager<20,1,60000>::RecordUse  (DW/dwMail.cpp:488)
 
-void dwMailRateRecorderManager<20,1,60000>__RecordUse(void)
+undefined8 dwMailRateRecorderManager<20,1,60000>__RecordUse(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int *piVar2;
+  DWORD DVar3;
+  undefined8 uVar1;
+  uint *puVar4;
+  int iVar5;
+  DWORD *_Src;
+  
+  piVar2 = (int *)FUN_82a8cfdc();
+  DVar3 = Sys_MillisecondsRaw();
+  if (*piVar2 != 0) {
+    puVar4 = (uint *)(piVar2 + 1);
+    iVar5 = 0;
+    if (0 < *piVar2) {
+      do {
+        if (*puVar4 < DVar3 - 60000) {
+          *piVar2 = iVar5;
+          break;
+        }
+        iVar5 = iVar5 + 1;
+        puVar4 = puVar4 + 2;
+      } while (iVar5 < *piVar2);
+    }
+  }
+  iVar5 = *piVar2;
+  _Src = (DWORD *)(piVar2 + 1);
+  if (iVar5 == 0) {
+    *_Src = DVar3;
+    uVar1 = 1;
+    piVar2[2] = 1;
+    *piVar2 = *piVar2 + 1;
+  }
+  else if (*_Src == DVar3) {
+    uVar1 = 1;
+    piVar2[2] = piVar2[2] + 1;
+  }
+  else if (iVar5 < 0x14) {
+    memmove(piVar2 + 3,_Src,iVar5 << 3);
+    uVar1 = 1;
+    *piVar2 = *piVar2 + 1;
+    piVar2[2] = 1;
+    *_Src = DVar3;
+  }
+  else {
+    uVar1 = 0;
+    *_Src = DVar3;
+    piVar2[2] = piVar2[2] + 1;
+  }
+  return uVar1;
 }
 
 
@@ -296,8 +342,46 @@ void dwMail_PumpStateError(void)
 void dwMail_PumpStateIdle(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  int *piVar2;
+  longlong lVar3;
+  
   FUN_82a8cfdc();
+  if (DAT_844b86b0 != 0) {
+    lVar3 = 0;
+    piVar2 = &DAT_844b8850;
+    do {
+      if (((*piVar2 != 0) && (0 < piVar2[1])) && (iVar1 = dwGetMail(lVar3), iVar1 != 0)) {
+        DAT_844b86f8 = (undefined4)lVar3;
+        if (DAT_844b86b4 == 1) {
+          return;
+        }
+        DAT_844b86b4 = 1;
+        DAT_844b86b8 = Sys_Milliseconds();
+        return;
+      }
+      lVar3 = lVar3 + 1;
+      piVar2 = piVar2 + 2;
+    } while ((int)lVar3 < 4);
+    iVar1 = Sys_Milliseconds();
+    if (DAT_844b86bc + 1200000 <= iVar1) {
+      lVar3 = 0;
+      piVar2 = &DAT_844b8854;
+      DAT_844b86bc = iVar1;
+      do {
+        if ((piVar2[-1] != 0) && (iVar1 = dwGetMail(lVar3), iVar1 != 0)) {
+          Sys_LockWrite(0xffffffff844b86a8);
+          if (*piVar2 == 0) {
+            *piVar2 = 1;
+          }
+          Sys_UnlockWrite(0xffffffff844b86a8);
+        }
+        lVar3 = lVar3 + 1;
+        piVar2 = piVar2 + 2;
+      } while ((int)lVar3 < 4);
+    }
+  }
+  return;
 }
 
 
@@ -407,11 +491,82 @@ void dwMail_PumpStateGetHeader(void)
 
 // 0828A2EF0  dwMail_GetMailHeadersSuccess  (DW/dwMail.cpp:1210)
 
-void dwMail_GetMailHeadersSuccess(void)
+void dwMail_GetMailHeadersSuccess(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar1;
+  undefined8 uVar2;
+  
+  iVar1 = FUN_82a8cfdc();
+  if (DAT_844b86c0 != 0) {
+    Com_Printf(0x19,0xffffffff821d6018,DAT_844b86f8);
+    if (iVar1 < 2) {
+      if (iVar1 == 1) {
+        uVar2 = 0xffffffff821d5fb0;
+      }
+      else {
+        uVar2 = 0xffffffff821d5f84;
+      }
+    }
+    else {
+      uVar2 = 0xffffffff821d5fe4;
+    }
+    Com_Printf(0x19,uVar2);
+  }
+  if (DAT_844b86b0 == 0) {
+    if (DAT_844b86c0 != 0) {
+      Com_Printf(0x19,0xffffffff821d5f30);
+    }
+    if (DAT_844b86b4 != 0) {
+      DAT_844b86b4 = 0;
+      DAT_844b86b8 = Sys_Milliseconds();
+      DAT_844b86bc = DAT_844b86b8;
+    }
+  }
+  else {
+    Sys_LockWrite(0xffffffff844b86a8);
+    (&DAT_844b8854)[DAT_844b86f8 * 2] = (&DAT_844b8854)[DAT_844b86f8 * 2] + -1;
+    if ((int)(&DAT_844b8854)[DAT_844b86f8 * 2] < 0) {
+      (&DAT_844b8854)[DAT_844b86f8 * 2] = 0;
+    }
+    if ((1 < iVar1) && ((int)(&DAT_844b8854)[DAT_844b86f8 * 2] < 1)) {
+      (&DAT_844b8854)[DAT_844b86f8 * 2] = 1;
+    }
+    Sys_UnlockWrite(0xffffffff844b86a8);
+    if (iVar1 < 1) {
+      if (DAT_844b86c0 != 0) {
+        Com_Printf(0x19,0xffffffff821d5ee0,DAT_844b86f8);
+      }
+      if (DAT_844b86b4 != 0) {
+        DAT_844b86b4 = 0;
+        DAT_844b86b8 = Sys_Milliseconds();
+        DAT_844b86bc = DAT_844b86b8;
+      }
+    }
+    else if ((param_2 & 0xffffffff) == 0) {
+      Com_PrintError(0x19,0xffffffff821d5eb0);
+      if (DAT_844b86b4 != -1) {
+        DAT_844b86b4 = -1;
+        DAT_844b86b8 = Sys_Milliseconds();
+      }
+    }
+    else {
+      iVar1 = (int)param_2;
+      if (DAT_844b86c0 != 0) {
+        Com_Printf(0x19,0xffffffff821d5e48,*(undefined8 *)(iVar1 + 0x68),
+                   *(undefined4 *)(iVar1 + 0x74),*(undefined8 *)(iVar1 + 0x20),
+                   *(undefined8 *)(iVar1 + 0x20),param_2 + 0x28,DAT_844b86f8);
+      }
+      if (*(uint *)(iVar1 + 0x74) < 0x400) {
+        dwMail_GetMailData(*(undefined8 *)(iVar1 + 0x68));
+      }
+      else {
+        Com_PrintError(0x19,0xffffffff821d5e00);
+        dwMail_DeleteMail(DAT_844b8818);
+      }
+    }
+  }
+  return;
 }
 
 
@@ -531,11 +686,137 @@ void dwMail_PumpStateGetData(void)
 
 // 0828A3858  dwMail_GetMailDataSuccess  (DW/dwMail.cpp:1449)
 
-void dwMail_GetMailDataSuccess(void)
+void dwMail_GetMailDataSuccess(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  int iVar1;
+  uint uVar2;
+  undefined8 uVar3;
+  int iVar4;
+  uint uVar5;
+  undefined4 *puVar6;
+  longlong lVar7;
+  
+  iVar1 = FUN_82a8cfd0();
+  if (DAT_844b86c0 != 0) {
+    Com_Printf(0x19,0xffffffff821d68a0,DAT_844b86f8);
+    if (iVar1 < 2) {
+      if (iVar1 == 1) {
+        Com_Printf(0x19,0xffffffff821d6844);
+        goto LAB_828a38bc;
+      }
+      uVar3 = 0xffffffff821d67f0;
+    }
+    else {
+      uVar3 = 0xffffffff821d6870;
+    }
+    Com_Printf(0x19,uVar3);
+  }
+  if (iVar1 < 1) {
+    if (DAT_844b86c0 != 0) {
+      Com_Printf(0x19,0xffffffff821d67c8);
+    }
+    if (DAT_844b86b4 == 0) {
+      return;
+    }
+    DAT_844b86b4 = 0;
+    DAT_844b86b8 = Sys_Milliseconds();
+    DAT_844b86bc = DAT_844b86b8;
+    return;
+  }
+LAB_828a38bc:
+  if ((param_2 & 0xffffffff) == 0) {
+    Com_PrintError(0x19,0xffffffff821d6818);
+    if (DAT_844b86b4 != -1) {
+      DAT_844b86b4 = -1;
+      DAT_844b86b8 = Sys_Milliseconds();
+    }
+  }
+  else {
+    iVar4 = (int)param_2;
+    uVar5 = *(uint *)(iVar4 + 8);
+    iVar1 = *(int *)(iVar4 + 4);
+    if (0x3ff < uVar5) {
+      MyAssertHandler(0xffffffff821d5c48,0x5de,0,0xffffffff82000bdc,0xffffffff821d678c);
+      uVar5 = 0x3ff;
+    }
+    *(undefined1 *)(uVar5 + iVar1) = 0;
+    if ((DAT_844b86c0 != 0) &&
+       (Com_Printf(0x19,0xffffffff821d6754,*(undefined8 *)(iVar4 + 0x10),uVar5), DAT_844b86c0 != 0))
+    {
+      Com_Printf(0x19,0xffffffff821d6710);
+    }
+    DAT_844b86ec = (undefined4 *)0x0;
+    DAT_844b86f0 = 0;
+    DAT_844b86f4 = 0;
+    dwMailBufferWriter_Init(0xffffffff844b8870,0xffffffff844b8934,0x400);
+    if (DAT_844b86b4 != 5) {
+      DAT_844b86b4 = 5;
+      DAT_844b86b8 = Sys_Milliseconds();
+    }
+    lVar7 = 0;
+    puVar6 = &DAT_844b86c4;
+    iVar4 = DAT_844b86e8;
+    if (0 < DAT_844b86e8) {
+      do {
+        if (puVar6[1] != 0) {
+          if (DAT_844b86c0 != 0) {
+            Com_Printf(0x19,0xffffffff821d66d8,lVar7 + 1);
+          }
+          uVar2 = (*(code *)puVar6[1])(DAT_844b86f8,iVar1,uVar5,0xffffffff844b8708);
+          iVar4 = DAT_844b86e8;
+          if (uVar2 != 0) {
+            if (4 < uVar2) {
+              if (DAT_844b86c0 != 0) {
+                Com_Printf(0x19,0xffffffff821d6620);
+              }
+              dwMail_ProcessingDone();
+              return;
+            }
+            DAT_844b86f0 = 0;
+            if ((uVar2 == 3) || (uVar2 == 4)) {
+              DAT_844b86f0 = 1;
+            }
+            DAT_844b86f4 = 0;
+            if ((uVar2 == 2) || (uVar2 == 4)) {
+              DAT_844b86f4 = 1;
+            }
+            if (DAT_844b86c0 == 0) {
+              DAT_844b86ec = puVar6;
+              return;
+            }
+            DAT_844b86ec = puVar6;
+            if (uVar2 == 2) {
+              Com_Printf(0x19,0xffffffff821d6458);
+              return;
+            }
+            if (uVar2 != 3) {
+              if (uVar2 != 4) {
+                Com_Printf(0x19,0xffffffff821d65b8);
+                return;
+              }
+              Com_Printf(0x19,0xffffffff821d6540);
+              return;
+            }
+            Com_Printf(0x19,0xffffffff821d64c8);
+            return;
+          }
+        }
+        lVar7 = lVar7 + 1;
+        puVar6 = puVar6 + 3;
+      } while ((int)lVar7 < iVar4);
+    }
+    if (DAT_844b86c0 != 0) {
+      Com_Printf(0x19,0xffffffff821d6678);
+    }
+    Com_Memset(0xffffffff844b8934,0,0x400);
+    DAT_844b8848 = DAT_844b8818;
+    if (DAT_844b86b4 != 8) {
+      DAT_844b86b4 = 8;
+      DAT_844b86b8 = Sys_Milliseconds();
+    }
+  }
+  return;
 }
 
 
@@ -925,11 +1206,21 @@ void dwMail_DeleteMailFailure(void)
 
 // 0828A3260  dwMailBufferWriter_Init  (DW/dwMail.cpp:2111)
 
-void dwMailBufferWriter_Init(void)
+void dwMailBufferWriter_Init(undefined8 param_1,undefined4 param_2,undefined4 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined4 *puVar1;
+  
+  puVar1 = (undefined4 *)FUN_82a8cfdc();
+  if (puVar1 == (undefined4 *)0x0) {
+    MyAssertHandler(0xffffffff821d5c48,0x840,0,0xffffffff82000bdc,0xffffffff821d5c94);
+  }
+  *puVar1 = param_2;
+  puVar1[1] = param_3;
+  puVar1[2] = param_2;
+  puVar1[3] = param_3;
+  puVar1[4] = 0;
+  return;
 }
 
 
@@ -939,7 +1230,6 @@ void dwMailBufferWriter_Reset(undefined4 *param_1)
 
 {
   if (param_1 == (undefined4 *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821d5c48,0x84e,0,0xffffffff82000bdc,0xffffffff821d5c94);
   }
   param_1[4] = 0;
@@ -951,21 +1241,57 @@ void dwMailBufferWriter_Reset(undefined4 *param_1)
 
 // 0828A2718  dwMailBufferWriter_WriteData  (DW/dwMail.cpp:2139)
 
-void dwMailBufferWriter_WriteData(void)
+undefined8 dwMailBufferWriter_WriteData(undefined8 param_1,ulonglong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar1;
+  int iVar2;
+  
+  iVar1 = FUN_82a8cfdc();
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff821d5c48,0x85c,0,0xffffffff82000bdc,0xffffffff821d5c94);
+  }
+  iVar2 = (int)param_3;
+  if (0 < iVar2) {
+    if (*(int *)(iVar1 + 8) != 0) {
+      if (*(int *)(iVar1 + 0xc) < iVar2) {
+        return 0;
+      }
+      if ((param_2 & 0xffffffff) != 0) {
+        Com_Memcpy(*(int *)(iVar1 + 8),param_2,param_3);
+      }
+      *(int *)(iVar1 + 8) = *(int *)(iVar1 + 8) + iVar2;
+      *(int *)(iVar1 + 0xc) = *(int *)(iVar1 + 0xc) - iVar2;
+    }
+    *(int *)(iVar1 + 0x10) = *(int *)(iVar1 + 0x10) + iVar2;
+  }
+  return 1;
 }
 
 
 // 0828A32C8  dwMailBufferWriter_WriteString  (DW/dwMail.cpp:2170)
 
-void dwMailBufferWriter_WriteString(void)
+void dwMailBufferWriter_WriteString(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  ulonglong uVar1;
+  char *pcVar3;
+  ulonglong uVar2;
+  
+  uVar1 = FUN_82a8cfd8();
+  if ((uVar1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821d5c48,0x87b,0,0xffffffff82000bdc,0xffffffff821d5c94);
+  }
+  uVar2 = param_2;
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821d5c48,0x87c,0,0xffffffff82000bdc,0xffffffff82196454);
+  }
+  do {
+    pcVar3 = (char *)uVar2;
+    uVar2 = uVar2 + 1;
+  } while (*pcVar3 != '\0');
+  dwMailBufferWriter_WriteData(uVar1,param_2,(uVar2 - param_2) - 1 & 0xffffffff);
+  return;
 }
 
 
@@ -1023,8 +1349,8 @@ undefined8 dwMail_RegisterHandler(int param_1,int param_2,int param_3)
   int iVar4;
   
   if (param_2 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821d5c48,0x8d1,0,0xffffffff82000bdc,0xffffffff821d5cd0);
+    return 0;
   }
   bVar2 = false;
   iVar1 = 0;
@@ -1052,8 +1378,8 @@ undefined8 dwMail_RegisterHandler(int param_1,int param_2,int param_3)
     DAT_844b86e8 = DAT_844b86e8 + 1;
     return 1;
   }
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff821d5c48,0x8eb,0,0xffffffff821d5cac);
+  return 0;
 }
 
 
@@ -1062,8 +1388,39 @@ undefined8 dwMail_RegisterHandler(int param_1,int param_2,int param_3)
 void dwMail_UnregisterHandler(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  int iVar1;
+  ulonglong uVar2;
+  ulonglong uVar3;
+  longlong lVar4;
+  undefined4 *_Src;
+  int *_Dst;
+  
+  iVar1 = FUN_82a8cfd4();
+  lVar4 = 0;
+  uVar3 = (ulonglong)DAT_844b86e8;
+  if (0 < (int)DAT_844b86e8) {
+    _Dst = &DAT_844b86c4;
+    _Src = &DAT_844b86d0;
+    do {
+      if (*_Dst == iVar1) {
+        uVar2 = (uVar3 - lVar4) - 1;
+        if (0 < (longlong)uVar2) {
+          memmove(_Dst,_Src,(size_t)((uVar2 + (uVar2 & 0x7fffffff) * 2 & 0xffffffff) << 2));
+          uVar3 = (ulonglong)DAT_844b86e8;
+        }
+        Com_Memset((uVar3 + (uVar3 & 0x7fffffff) * 2 & 0x3fffffff) * 4 + -0x7bb47948,0,0xc);
+        lVar4 = lVar4 + -1;
+        uVar3 = (ulonglong)DAT_844b86e8 - 1;
+        _Src = _Src + -3;
+        _Dst = _Dst + -3;
+        DAT_844b86e8 = (uint)uVar3;
+      }
+      lVar4 = lVar4 + 1;
+      _Src = _Src + 3;
+      _Dst = _Dst + 3;
+    } while ((int)lVar4 < (int)uVar3);
+  }
+  return;
 }
 
 
@@ -1092,36 +1449,51 @@ undefined4 dwMail_GetHandlerCount(void)
 void dwMail_ReplyBufferReset(void)
 
 {
-  if (DAT_844b86b4 != 5) {
-                    /* WARNING: Subroutine does not return */
-    MyAssertHandler(0xffffffff821d5c48,0x937,0,0xffffffff82000bdc,0xffffffff821d5cf0);
+  if ((DAT_844b86b4 == 5) ||
+     (MyAssertHandler(0xffffffff821d5c48,0x937,0,0xffffffff82000bdc,0xffffffff821d5cf0),
+     DAT_844b86b4 == 5)) {
+    dwMailBufferWriter_Reset(0xffffffff844b8870);
   }
-  dwMailBufferWriter_Reset(0xffffffff844b8870);
   return;
 }
 
 
 // 0828A2AC0  dwMail_ReplyBufferWriteData  (DW/dwMail.cpp:2375)
 
-void dwMail_ReplyBufferWriteData(void)
+undefined8 dwMail_ReplyBufferWriteData(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined8 uVar1;
+  
+  uVar1 = FUN_82a8cfdc();
+  if ((DAT_844b86b4 == 5) ||
+     (MyAssertHandler(0xffffffff821d5c48,0x948,0,0xffffffff82000bdc,0xffffffff821d5cf0),
+     DAT_844b86b4 == 5)) {
+    uVar1 = dwMailBufferWriter_WriteData(0xffffffff844b8870,uVar1,param_2);
+  }
+  else {
+    uVar1 = 0;
+  }
+  return uVar1;
 }
 
 
 // 0828A3368  dwMail_ReplyBufferWriteString  (DW/dwMail.cpp:2392)
 
-void dwMail_ReplyBufferWriteString(undefined8 param_1)
+undefined8 dwMail_ReplyBufferWriteString(undefined8 param_1)
 
 {
-  if (DAT_844b86b4 != 5) {
-                    /* WARNING: Subroutine does not return */
-    MyAssertHandler(0xffffffff821d5c48,0x959,0,0xffffffff82000bdc,0xffffffff821d5cf0);
+  undefined8 uVar1;
+  
+  if ((DAT_844b86b4 == 5) ||
+     (MyAssertHandler(0xffffffff821d5c48,0x959,0,0xffffffff82000bdc,0xffffffff821d5cf0),
+     DAT_844b86b4 == 5)) {
+    uVar1 = dwMailBufferWriter_WriteString(0xffffffff844b8870,param_1);
   }
-  dwMailBufferWriter_WriteString(0xffffffff844b8870,param_1);
-  return;
+  else {
+    uVar1 = 0;
+  }
+  return uVar1;
 }
 
 
@@ -1152,8 +1524,67 @@ void dwMail_AbortProcessing(void)
 void dwMail_Frame(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  char in_RESERVE;
+  byte in_cr0;
+  
   Sys_ProfBeginNamedEvent(0xffffffffffffffff,0xffffffff8219a928);
+  Profile2_UpdateEntry(6);
+  do {
+    if (in_RESERVE != '\0') {
+      DAT_840d38d8 = storeWordConditionalIndexed((ulonglong)DAT_840d38d8 + 1,0,0xffffffff840d38d8);
+      in_cr0 = 2;
+    }
+  } while (!(bool)(in_cr0 >> 1 & 1));
+  switch(DAT_844b86b4) {
+  case 0:
+    dwMail_PumpStateIdle();
+    break;
+  case 1:
+    dwMail_PumpStateGetHeaderInit();
+    break;
+  case 2:
+    dwMail_PumpStateGetHeader();
+    break;
+  case 3:
+    dwMail_PumpStateGetDataInit();
+    break;
+  case 4:
+    dwMail_PumpStateGetData();
+    break;
+  case 5:
+    dwMail_PumpStateProcessing();
+    break;
+  case 6:
+    dwMail_PumpStateSendInit();
+    break;
+  case 7:
+    dwMail_PumpStateSend();
+    break;
+  case 8:
+    dwMail_PumpStateDeleteInit();
+    break;
+  case 9:
+    dwMail_PumpStateDelete();
+    break;
+  case -1:
+    dwMail_PumpStateError();
+    break;
+  default:
+    if (DAT_844b86b4 != 0) {
+      DAT_844b86b4 = 0;
+      DAT_844b86b8 = Sys_Milliseconds();
+      DAT_844b86bc = DAT_844b86b8;
+    }
+  }
+  Profile2_UpdateEntry(6);
+  do {
+    if (in_RESERVE != '\0') {
+      DAT_840d38d8 = storeWordConditionalIndexed((ulonglong)DAT_840d38d8 - 1,0,0xffffffff840d38d8);
+      in_cr0 = 2;
+    }
+  } while (!(bool)(in_cr0 >> 1 & 1));
+  Sys_ProfEndNamedEvent();
+  return;
 }
 
 
@@ -1177,16 +1608,15 @@ void dwMail_HandleOnNewMailEvent(int param_1)
   if (DAT_844b86c0 != 0) {
     Com_Printf(0x19,0xffffffff821d5d80,param_1);
   }
-  if ((-1 < param_1) && (param_1 < 4)) {
-    if ((-1 < param_1) && (param_1 < 4)) {
-      Sys_LockWrite(0xffffffff844b86a8);
-      (&DAT_844b8854)[param_1 * 2] = (&DAT_844b8854)[param_1 * 2] + 1;
-      Sys_UnlockWrite(0xffffffff844b86a8);
-    }
-    return;
+  if ((param_1 < 0) || (3 < param_1)) {
+    MyAssertHandler(0xffffffff821d5c48,0x9e1,0,0xffffffff82000bdc,0xffffffff821d5d38);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff821d5c48,0x9e1,0,0xffffffff82000bdc,0xffffffff821d5d38);
+  if ((-1 < param_1) && (param_1 < 4)) {
+    Sys_LockWrite(0xffffffff844b86a8);
+    (&DAT_844b8854)[param_1 * 2] = (&DAT_844b8854)[param_1 * 2] + 1;
+    Sys_UnlockWrite(0xffffffff844b86a8);
+  }
+  return;
 }
 
 
@@ -1198,17 +1628,16 @@ void dwMail_UserSignedInToLive(int param_1)
   if (DAT_844b86c0 != 0) {
     Com_Printf(0x19,0xffffffff821d5dac,param_1);
   }
-  if ((-1 < param_1) && (param_1 < 4)) {
-    if ((-1 < param_1) && (param_1 < 4)) {
-      (&DAT_844b8850)[param_1 * 2] = 1;
-      Sys_LockWrite(0xffffffff844b86a8);
-      (&DAT_844b8854)[param_1 * 2] = (&DAT_844b8854)[param_1 * 2] + 1;
-      Sys_UnlockWrite(0xffffffff844b86a8);
-    }
-    return;
+  if ((param_1 < 0) || (3 < param_1)) {
+    MyAssertHandler(0xffffffff821d5c48,0x9fe,0,0xffffffff82000bdc,0xffffffff821d5d38);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff821d5c48,0x9fe,0,0xffffffff82000bdc,0xffffffff821d5d38);
+  if ((-1 < param_1) && (param_1 < 4)) {
+    (&DAT_844b8850)[param_1 * 2] = 1;
+    Sys_LockWrite(0xffffffff844b86a8);
+    (&DAT_844b8854)[param_1 * 2] = (&DAT_844b8854)[param_1 * 2] + 1;
+    Sys_UnlockWrite(0xffffffff844b86a8);
+  }
+  return;
 }
 
 
@@ -1217,18 +1646,51 @@ void dwMail_UserSignedInToLive(int param_1)
 void dwMail_UserSignedOut(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar1;
+  
+  iVar1 = FUN_82a8cfdc();
+  if (DAT_844b86c0 != 0) {
+    Com_Printf(0x19,0xffffffff821d5dd8,iVar1);
+  }
+  if ((iVar1 < 0) || (3 < iVar1)) {
+    MyAssertHandler(0xffffffff821d5c48,0xa1d,0,0xffffffff82000bdc,0xffffffff821d5d38);
+  }
+  if ((-1 < iVar1) && (iVar1 < 4)) {
+    (&DAT_844b8850)[iVar1 * 2] = 0;
+    Sys_LockWrite(0xffffffff844b86a8);
+    (&DAT_844b8854)[iVar1 * 2] = 0;
+    Sys_UnlockWrite(0xffffffff844b86a8);
+  }
+  return;
 }
 
 
 // 0828A48D8  dwMailManager::dwMailManager  (line unknown)
 
-void dwMailManager__dwMailManager(void)
+int dwMailManager__dwMailManager(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int iVar1;
+  int iVar2;
+  longlong lVar3;
+  
+  iVar1 = FUN_82a8cfd8();
+  iVar2 = iVar1 + 0x58;
+  *(undefined4 *)(iVar1 + 0x54) = 0;
+  lVar3 = 1;
+  do {
+    bdMailInfo__bdMailInfo(iVar2);
+    lVar3 = lVar3 + -1;
+    iVar2 = iVar2 + 0x80;
+  } while (-1 < lVar3);
+  bdMailBody__bdMailBody(iVar1 + 0x160);
+  bdUserAccountID__bdUserAccountID(iVar1 + 0x178);
+  *(undefined4 *)(iVar1 + 0x1e8) = 0;
+  *(undefined1 *)(iVar1 + 0x1dc) = 0;
+  *(undefined4 *)(iVar1 + 0x1e0) = 0;
+  *(undefined4 *)(iVar1 + 0x1e4) = 0;
+  *(undefined4 *)(iVar1 + 0x1e8) = 0;
+  return iVar1;
 }
 
 
@@ -1237,8 +1699,26 @@ void dwMailManager__dwMailManager(void)
 void dwMailManager___dwMailManager(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar1;
+  longlong lVar2;
+  int iVar3;
+  
+  iVar1 = FUN_82a8cfdc();
+  *(undefined1 *)(iVar1 + 0x1dc) = 0;
+  *(undefined4 *)(iVar1 + 0x1e0) = 0;
+  *(undefined4 *)(iVar1 + 0x1e4) = 0;
+  *(undefined4 *)(iVar1 + 0x1e8) = 0;
+  bdUserAccountID___bdUserAccountID(iVar1 + 0x178);
+  bdMailBody___bdMailBody(iVar1 + 0x160);
+  iVar3 = iVar1 + 0x158;
+  lVar2 = 1;
+  do {
+    iVar3 = iVar3 + -0x80;
+    bdMailInfo___bdMailInfo(iVar3);
+    lVar2 = lVar2 + -1;
+  } while (-1 < lVar2);
+  bdReference<bdRemoteTask>___bdReference<bdRemoteTask>(iVar1 + 0x54);
+  return;
 }
 
 

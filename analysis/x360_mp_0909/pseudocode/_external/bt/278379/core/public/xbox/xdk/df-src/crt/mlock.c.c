@@ -7,8 +7,29 @@
 int _mtinitlocks(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  undefined *puVar2;
+  int iVar3;
+  undefined4 *puVar4;
+  
   FUN_82c7e528();
+  puVar4 = &DAT_82e18258;
+  puVar2 = &DAT_84db3530;
+  iVar3 = 0;
+  do {
+    if (puVar4[1] == 1) {
+      *puVar4 = puVar2;
+      iVar1 = __crtInitCritSecAndSpinCount(puVar2,4000);
+      puVar2 = puVar2 + 0x1c;
+      if (iVar1 == 0) {
+        (&DAT_82e18258)[iVar3 * 2] = 0;
+        return 0;
+      }
+    }
+    puVar4 = puVar4 + 2;
+    iVar3 = iVar3 + 1;
+  } while ((int)puVar4 < -0x7d1e7c88);
+  return 1;
 }
 
 
@@ -38,8 +59,53 @@ void _mtdeletelocks(void)
 int _mtinitlocknum(int _LockNum)
 
 {
+  int iVar1;
+  HANDLE pvVar2;
+  void *_Memory;
+  int *piVar3;
+  int iVar4;
+  int local_30;
+  
+  iVar1 = FUN_82c7e528(_LockNum);
+  local_30 = 1;
+  pvVar2 = GetProcessHeap();
+  if (pvVar2 == (HANDLE)0x0) {
+    _FF_MSGBANNER();
+    _NMSG_WRITE(0x1e);
                     /* WARNING: Subroutine does not return */
-  FUN_82c7e528(_LockNum);
+    __crtExitProcess(0xff);
+  }
+  if ((&DAT_82e18258)[iVar1 * 2] == 0) {
+    _Memory = malloc(0x1c);
+    if (_Memory == (void *)0x0) {
+      piVar3 = _errno();
+      local_30 = 0;
+      *piVar3 = 0xc;
+    }
+    else {
+      _lock(10);
+      if ((&DAT_82e18258)[iVar1 * 2] == 0) {
+        iVar4 = __crtInitCritSecAndSpinCount(_Memory,4000);
+        if (iVar4 == 0) {
+          free(_Memory);
+          piVar3 = _errno();
+          *piVar3 = 0xc;
+          local_30 = 0;
+        }
+        else {
+          (&DAT_82e18258)[iVar1 * 2] = _Memory;
+        }
+      }
+      else {
+        free(_Memory);
+      }
+      FUN_82c8d618();
+    }
+  }
+  else {
+    local_30 = 1;
+  }
+  return local_30;
 }
 
 

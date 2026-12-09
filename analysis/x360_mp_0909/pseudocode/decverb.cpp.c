@@ -169,20 +169,55 @@ LAB_82be4424:
 
 // 082BE4488  XCOMPRESS::fast_decode_verbatim_block  (<external>/xenon/xdknov12/core/private/flash/corelibs/compression/codec/lzx/decoder/decverb.cpp:172)
 
-void XCOMPRESS__fast_decode_verbatim_block(void)
+/* WARNING: Control flow encountered bad instruction data */
+
+void XCOMPRESS__fast_decode_verbatim_block(undefined8 param_1,undefined8 param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr();
+  int iVar1;
+  undefined4 uVar2;
+  uint uVar3;
+  
+  uVar3 = (uint)param_2;
+  uVar2 = (undefined4)((ulonglong)param_2 >> 0x20);
+  iVar1 = __savegprlr();
+  param_3 = CONCAT44(uVar2,uVar3) + param_3;
+  if ((int)uVar3 < (int)param_3) {
+                    /* WARNING: Bad instruction - Truncating control flow here */
+    halt_baddata();
+  }
+  *(undefined1 *)(iVar1 + 0x2eb4) = *(undefined1 *)(iVar1 + 0x2eb4);
+  *(undefined4 *)(iVar1 + 0x2eb0) = *(undefined4 *)(iVar1 + 0x2eb0);
+  *(undefined4 *)(iVar1 + 0x2b04) = *(undefined4 *)(iVar1 + 0x2b04);
+  *(uint *)(iVar1 + 0x2eb8) = *(uint *)(iVar1 + 8) & uVar3;
+  __restgprlr(CONCAT44(uVar2,uVar3) - param_3);
+  return;
 }
 
 
 // 082BE4808  XCOMPRESS::decode_verbatim_block  (<external>/xenon/xdknov12/core/private/flash/corelibs/compression/codec/lzx/decoder/decverb.cpp:377)
 
-void XCOMPRESS__decode_verbatim_block(void)
+longlong XCOMPRESS__decode_verbatim_block(undefined8 param_1,longlong param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar2;
+  longlong lVar1;
+  
+  iVar2 = FUN_82c7e52c();
+  lVar1 = param_2;
+  if ((int)param_2 < 0x101) {
+    lVar1 = 0x101 - param_2;
+    if ((int)param_3 <= (int)(0x101 - param_2)) {
+      lVar1 = param_3;
+    }
+    lVar1 = XCOMPRESS__special_decode_verbatim_block(iVar2,param_2,lVar1);
+    *(int *)(iVar2 + 0x2eb8) = (int)lVar1;
+    param_3 = (param_2 - lVar1) + param_3;
+    if (param_3 < 1) {
+      return param_3;
+    }
+  }
+  lVar1 = XCOMPRESS__fast_decode_verbatim_block(iVar2,lVar1,param_3);
+  return lVar1;
 }
 

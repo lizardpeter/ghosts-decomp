@@ -118,21 +118,112 @@ undefined8 bdFacebook__unregisterAccount(undefined8 param_1,undefined8 param_2)
 
 // 082A722A8  bdFacebook::unregisterAccount  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdFacebook/bdFacebook.cpp:230)
 
-void bdFacebook__unregisterAccount(void)
+undefined4 * bdFacebook__unregisterAccount(undefined8 param_1,undefined4 *param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  bool bVar1;
+  uint uVar2;
+  undefined4 *puVar5;
+  ulonglong uVar3;
+  char cVar6;
+  longlong lVar4;
+  uint *puVar7;
+  char in_RESERVE;
+  byte bVar8;
+  undefined1 local_40 [64];
+  
+  puVar5 = (undefined4 *)FUN_82a8cfd4();
+  uVar3 = bdMemory__allocate(0x30);
+  bVar1 = (uVar3 & 0xffffffff) == 0;
+  bVar8 = bVar1 << 1;
+  if (bVar1) {
+    uVar3 = 0;
+  }
+  else {
+    uVar3 = bdTaskByteBuffer__bdTaskByteBuffer(uVar3,0x49,1);
+  }
+  if ((uVar3 & 0xffffffff) != 0) {
+    do {
+      puVar7 = (uint *)(uVar3 + 4);
+      if (in_RESERVE != '\0') {
+        uVar2 = storeWordConditionalIndexed((ulonglong)*puVar7 + 1,0,uVar3 + 4);
+        *puVar7 = uVar2;
+        bVar8 = 2;
+      }
+    } while (!(bool)(bVar8 >> 1 & 1));
+  }
+  *puVar5 = 0;
+  bdRemoteTaskManager__initTaskBuffer(local_40,0x24,3);
+  bVar1 = true;
+  if (param_3 != 0) {
+    cVar6 = bdByteBuffer__writeUInt64(uVar3 & 0xffffffff,param_3);
+    bVar1 = cVar6 != '\0';
+  }
+  if (bVar1) {
+    lVar4 = bdRemoteTaskManager__startTask(*param_2,puVar5,local_40);
+    if (lVar4 != 0) {
+      bdLogMessage(1,0xffffffff82243090,0xffffffff821c8724,0xffffffff82248410,0xffffffff82248500,
+                   0xf9,0xffffffff82246318);
+    }
+  }
+  else {
+    bdLogMessage(1,0xffffffff82243090,0xffffffff821c8724,0xffffffff82248410,0xffffffff82248500,0xfe,
+                 0xffffffff82246290);
+  }
+  bdReference<bdTaskByteBuffer>___bdReference<bdTaskByteBuffer>(local_40);
+  return puVar5;
 }
 
 
 // 082A724A0  bdFacebook::getRegisteredAccounts  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdFacebook/bdFacebook.cpp:415)
 
-void bdFacebook__getRegisteredAccounts(void)
+undefined4 *
+bdFacebook__getRegisteredAccounts
+          (undefined8 param_1,undefined4 *param_2,undefined8 param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  bool bVar1;
+  uint uVar2;
+  undefined4 *puVar5;
+  ulonglong uVar3;
+  longlong lVar4;
+  uint *puVar6;
+  char in_RESERVE;
+  byte bVar7;
+  undefined1 local_50 [80];
+  
+  puVar5 = (undefined4 *)FUN_82a8cfd0();
+  uVar3 = bdMemory__allocate(0x30);
+  bVar1 = (uVar3 & 0xffffffff) == 0;
+  bVar7 = bVar1 << 1;
+  if (bVar1) {
+    uVar3 = 0;
+  }
+  else {
+    uVar3 = bdTaskByteBuffer__bdTaskByteBuffer(uVar3,0x40,1);
+  }
+  if ((uVar3 & 0xffffffff) != 0) {
+    do {
+      puVar6 = (uint *)(uVar3 + 4);
+      if (in_RESERVE != '\0') {
+        uVar2 = storeWordConditionalIndexed((ulonglong)*puVar6 + 1,0,uVar3 + 4);
+        *puVar6 = uVar2;
+        bVar7 = 2;
+      }
+    } while (!(bool)(bVar7 >> 1 & 1));
+  }
+  *puVar5 = 0;
+  bdRemoteTaskManager__initTaskBuffer(local_50,0x24,7);
+  lVar4 = bdRemoteTaskManager__startTask(*param_2,puVar5,local_50);
+  if (lVar4 == 0) {
+    bdRemoteTask__setTaskResult(*puVar5,param_4,param_3);
+  }
+  else {
+    bdLogMessage(1,0xffffffff82243090,0xffffffff821c8724,0xffffffff82248410,0xffffffff82248590,0x1aa
+                 ,0xffffffff82246318);
+  }
+  bdReference<bdTaskByteBuffer>___bdReference<bdTaskByteBuffer>(local_50);
+  return puVar5;
 }
 
 

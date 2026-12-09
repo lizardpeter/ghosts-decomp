@@ -128,11 +128,31 @@ void * jpeg_copy_critical_parameters(undefined8 param_1,longlong param_2)
 
 // 082B0B898  transencode_master_selection  (jpeg-6/jctrans.c:160)
 
-void transencode_master_selection(void)
+void transencode_master_selection(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int *piVar1;
+  
+  piVar1 = (int *)FUN_82c7e52c();
+  piVar1[0xb] = 1;
+  jinit_c_master_control(piVar1,1);
+  if (*(char *)((int)piVar1 + 0xb9) == '\0') {
+    if (*(char *)(piVar1 + 0x37) == '\0') {
+      jinit_huff_encoder(piVar1);
+    }
+    else {
+      jinit_phuff_encoder();
+    }
+  }
+  else {
+    *(undefined4 *)(*piVar1 + 0x14) = 1;
+    (**(code **)*piVar1)(piVar1);
+  }
+  transencode_coef_controller(piVar1,param_2);
+  jinit_marker_writer(piVar1);
+  (**(code **)(piVar1[1] + 0x18))(piVar1);
+  (**(code **)piVar1[0x55])(piVar1);
+  return;
 }
 
 
@@ -186,10 +206,190 @@ void start_pass_coef(int *param_1,int param_2)
 
 // 082B0B510  compress_output  (jpeg-6/jctrans.c:279)
 
-void compress_output(void)
+/* WARNING: Type propagation algorithm not settling */
+
+undefined8 compress_output(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e508();
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  undefined2 *puVar6;
+  int iVar7;
+  undefined4 uVar8;
+  int iVar9;
+  char cVar10;
+  int iVar11;
+  undefined4 *puVar12;
+  int iVar13;
+  int *piVar14;
+  undefined4 *puVar15;
+  int iVar16;
+  int iVar17;
+  uint uVar18;
+  int *piVar19;
+  int *piVar20;
+  int iVar21;
+  int iVar22;
+  int iVar23;
+  int iVar24;
+  undefined4 uStack_a4;
+  int local_a0 [3];
+  int iStack_94;
+  undefined4 local_90 [36];
+  
+  iVar7 = FUN_82c7e508();
+  iVar1 = *(int *)(iVar7 + 0x100);
+  iVar2 = *(int *)(iVar7 + 0xe8);
+  iVar22 = 0;
+  iVar3 = *(int *)(iVar7 + 0x150);
+  if (0 < *(int *)(iVar7 + 0xec)) {
+    piVar20 = (int *)(iVar7 + 0xec);
+    puVar12 = &uStack_a4;
+    do {
+      piVar20 = piVar20 + 1;
+      iVar11 = *(int *)(*piVar20 + 0xc);
+      uVar8 = (**(code **)(*(int *)(iVar7 + 4) + 0x20))
+                        (iVar7,*(undefined4 *)(*(int *)(*piVar20 + 4) * 4 + *(int *)(iVar3 + 0x18)),
+                         (longlong)*(int *)(iVar3 + 8) * (longlong)iVar11,iVar11,0);
+      iVar11 = *(int *)(iVar7 + 0xec);
+      puVar12 = puVar12 + 1;
+      *puVar12 = uVar8;
+      iVar22 = iVar22 + 1;
+    } while (iVar22 < iVar11);
+  }
+  iVar22 = *(int *)(iVar3 + 0x10);
+  if (iVar22 < *(int *)(iVar3 + 0x14)) {
+    do {
+      uVar18 = *(uint *)(iVar3 + 0xc);
+      if (uVar18 < *(uint *)(iVar7 + 0x100)) {
+        do {
+          iVar11 = 0;
+          iVar17 = 0;
+          if (0 < *(int *)(iVar7 + 0xec)) {
+            piVar19 = local_a0;
+            piVar20 = (int *)(iVar7 + 0xf0);
+            do {
+              iVar4 = *piVar20;
+              iVar5 = *(int *)(iVar4 + 0x34);
+              iVar21 = iVar5 * uVar18;
+              if (iVar1 - 1U <= uVar18) {
+                iVar5 = *(int *)(iVar4 + 0x44);
+              }
+              iVar23 = 0;
+              if (0 < *(int *)(iVar4 + 0x38)) {
+                iVar9 = iVar22 << 2;
+                iVar24 = iVar11;
+                do {
+                  iVar11 = iVar24;
+                  if ((*(uint *)(iVar3 + 8) < iVar2 - 1U) ||
+                     (iVar23 + iVar22 < *(int *)(iVar4 + 0x48))) {
+                    iVar13 = *(int *)(*piVar19 + iVar9) + iVar21 * 0x80;
+                    iVar16 = 0;
+                    if (0 < iVar5) {
+                      iVar11 = iVar5 + iVar24;
+                      piVar14 = &iStack_94 + iVar24;
+                      iVar24 = iVar5;
+                      do {
+                        piVar14 = piVar14 + 1;
+                        *piVar14 = iVar13;
+                        iVar13 = iVar13 + 0x80;
+                        iVar24 = iVar24 + -1;
+                        iVar16 = iVar5;
+                      } while (iVar24 != 0);
+                    }
+                  }
+                  else {
+                    iVar16 = 0;
+                  }
+                  if (iVar16 < *(int *)(iVar4 + 0x34)) {
+                    puVar15 = local_90 + iVar11 + -2;
+                    puVar12 = (undefined4 *)((iVar11 + 6) * 4 + iVar3);
+                    do {
+                      puVar12 = puVar12 + 1;
+                      puVar6 = (undefined2 *)*puVar12;
+                      iVar16 = iVar16 + 1;
+                      iVar11 = iVar11 + 1;
+                      puVar15[2] = puVar6;
+                      puVar15 = puVar15 + 1;
+                      *puVar6 = *(undefined2 *)*puVar15;
+                    } while (iVar16 < *(int *)(iVar4 + 0x34));
+                  }
+                  iVar23 = iVar23 + 1;
+                  iVar9 = iVar9 + 4;
+                  iVar24 = iVar11;
+                } while (iVar23 < *(int *)(iVar4 + 0x38));
+              }
+              iVar17 = iVar17 + 1;
+              piVar20 = piVar20 + 1;
+              piVar19 = piVar19 + 1;
+            } while (iVar17 < *(int *)(iVar7 + 0xec));
+          }
+          cVar10 = (**(code **)(*(int *)(iVar7 + 0x164) + 4))(iVar7,local_90);
+          if (cVar10 == '\0') {
+            *(int *)(iVar3 + 0x10) = iVar22;
+            *(uint *)(iVar3 + 0xc) = uVar18;
+            return 0;
+          }
+          uVar18 = uVar18 + 1;
+        } while (uVar18 < *(uint *)(iVar7 + 0x100));
+      }
+      iVar22 = iVar22 + 1;
+      *(undefined4 *)(iVar3 + 0xc) = 0;
+    } while (iVar22 < *(int *)(iVar3 + 0x14));
+  }
+  *(int *)(iVar3 + 8) = *(int *)(iVar3 + 8) + 1;
+  iVar1 = *(int *)(iVar7 + 0x150);
+  if (*(int *)(iVar7 + 0xec) < 2) {
+    if (*(uint *)(iVar1 + 8) < *(int *)(iVar7 + 0xe8) - 1U) {
+      uVar8 = *(undefined4 *)(*(int *)(iVar7 + 0xf0) + 0xc);
+    }
+    else {
+      uVar8 = *(undefined4 *)(*(int *)(iVar7 + 0xf0) + 0x48);
+    }
+    *(undefined4 *)(iVar1 + 0x14) = uVar8;
+    *(undefined4 *)(iVar1 + 0xc) = 0;
+    *(undefined4 *)(iVar1 + 0x10) = 0;
+  }
+  else {
+    *(undefined4 *)(iVar1 + 0xc) = 0;
+    *(undefined4 *)(iVar1 + 0x10) = 0;
+    *(undefined4 *)(iVar1 + 0x14) = 1;
+  }
+  return 1;
+}
+
+
+// 082B0B7C8  transencode_coef_controller  (jpeg-6/jctrans.c:365)
+
+void transencode_coef_controller(undefined8 param_1,undefined4 param_2)
+
+{
+  int iVar2;
+  undefined4 *puVar3;
+  undefined8 uVar1;
+  
+  iVar2 = FUN_82c7e52c();
+  puVar3 = (undefined4 *)(*(code *)**(undefined4 **)(iVar2 + 4))(iVar2,1,0x44);
+  *(undefined4 **)(iVar2 + 0x150) = puVar3;
+  puVar3[6] = param_2;
+  *puVar3 = start_pass_coef;
+  puVar3[1] = compress_output;
+  uVar1 = (**(code **)(*(int *)(iVar2 + 4) + 4))(iVar2,1,0x500);
+  jzero_far(uVar1,0x500);
+  iVar2 = (int)uVar1;
+  puVar3[7] = iVar2;
+  puVar3[8] = iVar2 + 0x80;
+  puVar3[9] = iVar2 + 0x100;
+  puVar3[10] = iVar2 + 0x180;
+  puVar3[0xb] = iVar2 + 0x200;
+  puVar3[0xc] = iVar2 + 0x280;
+  puVar3[0xd] = iVar2 + 0x300;
+  puVar3[0xe] = iVar2 + 0x380;
+  puVar3[0xf] = iVar2 + 0x400;
+  puVar3[0x10] = iVar2 + 0x480;
+  return;
 }
 

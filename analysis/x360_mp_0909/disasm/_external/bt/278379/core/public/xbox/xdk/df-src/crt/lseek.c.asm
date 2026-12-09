@@ -84,3 +84,52 @@ LAB_82c8f1e4:
 ; 082C8F008  _lseek_nolock  (<external>/bt/278379/core/public/xbox/xdk/df-src/crt/lseek.c:93)
   082C8F008  7D8802A6             mfspr r12,LR
   082C8F00C  4BFEF521             bl 0x82c7e52c
+  082C8F010  9421FF90             stwu r1,-0x70(r1)
+  082C8F014  7C7F1B78             or r31,r3,r3
+  082C8F018  7C9E2378             or r30,r4,r4
+  082C8F01C  7CBD2B78             or r29,r5,r5
+  082C8F020  48007C41             bl 0x82c96c60
+  082C8F024  2F03FFFF             cmpwi cr6,r3,-0x1
+  082C8F028  409A001C             bne cr6,0x82c8f044
+  082C8F02C  4BFF720D             bl 0x82c86238
+  082C8F030  7C6B1B78             or r11,r3,r3
+  082C8F034  39400009             li r10,0x9
+  082C8F038  3860FFFF             li r3,-0x1
+  082C8F03C  914B0000             stw r10,0x0(r11)
+  082C8F040  48000078             b 0x82c8f0b8
+LAB_82c8f044:
+  082C8F044  7FA6EB78             or r6,r29,r29
+  082C8F048  38A00000             li r5,0x0
+  082C8F04C  7FC4F378             or r4,r30,r30
+  082C8F050  4BF50E39             bl 0x82bdfe88
+  082C8F054  7C7E1B78             or r30,r3,r3
+  082C8F058  2F03FFFF             cmpwi cr6,r3,-0x1
+  082C8F05C  409A000C             bne cr6,0x82c8f068
+  082C8F060  4BF4B829             bl 0x82bda888
+  082C8F064  48000008             b 0x82c8f06c
+LAB_82c8f068:
+  082C8F068  38600000             li r3,0x0
+LAB_82c8f06c:
+  082C8F06C  2B030000             cmplwi cr6,r3,0x0
+  082C8F070  419A0010             beq cr6,0x82c8f080
+  082C8F074  4BFF7235             bl 0x82c862a8
+  082C8F078  3860FFFF             li r3,-0x1
+  082C8F07C  4800003C             b 0x82c8f0b8
+LAB_82c8f080:
+  082C8F080  7FEB2E70             srawi r11,r31,0x5
+  082C8F084  3D4084DC             lis r10,-0x7b24
+  082C8F088  5569103A             rlwinm r9,r11,0x2,0x0,0x1d
+  082C8F08C  394ABEA0             subi r10,r10,0x4160
+  082C8F090  57EB06FE             rlwinm r11,r31,0x0,0x1b,0x1f
+  082C8F094  7FC3F378             or r3,r30,r30
+  082C8F098  1D6B0048             mulli r11,r11,0x48
+  082C8F09C  7D49502E             lwzx r10,r9,r10
+  082C8F0A0  7D6A5A14             add r11,r10,r11
+  082C8F0A4  394B0004             addi r10,r11,0x4
+  082C8F0A8  894B0004             lbz r10,0x4(r11)
+  082C8F0AC  7D4A0774             extsb r10,r10
+  082C8F0B0  554A07FA             rlwinm r10,r10,0x0,0x1f,0x1d
+  082C8F0B4  994B0004             stb r10,0x4(r11)
+LAB_82c8f0b8:
+  082C8F0B8  38210070             addi r1,r1,0x70
+  082C8F0BC  4BFEF4C0             b 0x82c7e57c

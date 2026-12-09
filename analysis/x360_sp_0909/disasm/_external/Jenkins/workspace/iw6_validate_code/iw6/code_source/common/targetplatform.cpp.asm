@@ -3,10 +3,85 @@
 ; 0822A0000  PlatformSelect  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/common/targetplatform.cpp:32)
   0822A0000  7D8802A6             mfspr r12,LR
   0822A0004  487ECFD5             bl 0x82a8cfd8
+  0822A0008  9421FF80             stwu r1,-0x80(r1)
+  0822A000C  7C7C1B78             or r28,r3,r3
+  0822A0010  2B030000             cmplwi cr6,r3,0x0
+  0822A0014  409A0028             bne cr6,0x822a003c
+  0822A0018  3D608200             lis r11,-0x7e00
+  0822A001C  3D408200             lis r10,-0x7e00
+  0822A0020  3D208200             lis r9,-0x7e00
+  0822A0024  38EB0BE0             addi r7,r11,0xbe0
+  0822A0028  38CA0BDC             addi r6,r10,0xbdc
+  0822A002C  38690B88             addi r3,r9,0xb88
+  0822A0030  38A00000             li r5,0x0
+  0822A0034  38800023             li r4,0x23
+  0822A0038  484B10D1             bl 0x82751108
+LAB_822a003c:
+  0822A003C  3D6082B0             lis r11,-0x7d50
+  0822A0040  3BC00000             li r30,0x0
+  0822A0044  3BAB6980             addi r29,r11,0x6980
+  0822A0048  7FBFEB78             or r31,r29,r29
+LAB_822a004c:
+  0822A004C  809F0000             lwz r4,0x0(r31)
+  0822A0050  2B040000             cmplwi cr6,r4,0x0
+  0822A0054  419A0014             beq cr6,0x822a0068
+  0822A0058  7F83E378             or r3,r28,r28
+  0822A005C  485016ED             bl 0x827a1748
+  0822A0060  2F030000             cmpwi cr6,r3,0x0
+  0822A0064  419A0024             beq cr6,0x822a0088
+LAB_822a0068:
+  0822A0068  3BFF0004             addi r31,r31,0x4
+  0822A006C  397D001C             addi r11,r29,0x1c
+  0822A0070  3BDE0001             addi r30,r30,0x1
+  0822A0074  7F1F5800             cmpw cr6,r31,r11
+  0822A0078  4198FFD4             blt cr6,0x822a004c
+  0822A007C  38600000             li r3,0x0
+  0822A0080  38210080             addi r1,r1,0x80
+  0822A0084  487ECFA4             b 0x82a8d028
+LAB_822a0088:
+  0822A0088  3FE082C1             lis r31,-0x7d3f
+  0822A008C  817F5600             lwz r11,0x5600(r31)
+  0822A0090  2F0B0000             cmpwi cr6,r11,0x0
+  0822A0094  419A002C             beq cr6,0x822a00c0
+  0822A0098  7F0BF000             cmpw cr6,r11,r30
+  0822A009C  419A0024             beq cr6,0x822a00c0
+  0822A00A0  556B103A             rlwinm r11,r11,0x2,0x0,0x1d
+  0822A00A4  57CA103A             rlwinm r10,r30,0x2,0x0,0x1d
+  0822A00A8  3D208200             lis r9,-0x7e00
+  0822A00AC  38600000             li r3,0x0
+  0822A00B0  38890B40             addi r4,r9,0xb40
+  0822A00B4  7CABE82E             lwzx r5,r11,r29
+  0822A00B8  7CCAE82E             lwzx r6,r10,r29
+  0822A00BC  483D9815             bl 0x826798d0
+LAB_822a00c0:
+  0822A00C0  38600001             li r3,0x1
+  0822A00C4  93DF5600             stw r30,0x5600(r31)
+  0822A00C8  38210080             addi r1,r1,0x80
+  0822A00CC  487ECF5C             b 0x82a8d028
 
 ; 0822A00D0  ListPlatformCmdLineOptions  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/common/targetplatform.cpp:63)
   0822A00D0  7D8802A6             mfspr r12,LR
   0822A00D4  487ECF09             bl 0x82a8cfdc
+  0822A00D8  9421FF90             stwu r1,-0x70(r1)
+  0822A00DC  3D6082B0             lis r11,-0x7d50
+  0822A00E0  3BCB6980             addi r30,r11,0x6980
+  0822A00E4  3D608200             lis r11,-0x7e00
+  0822A00E8  7FDFF378             or r31,r30,r30
+  0822A00EC  3BAB0BE8             addi r29,r11,0xbe8
+LAB_822a00f0:
+  0822A00F0  80BF0000             lwz r5,0x0(r31)
+  0822A00F4  2B050000             cmplwi cr6,r5,0x0
+  0822A00F8  419A0010             beq cr6,0x822a0108
+  0822A00FC  7FA4EB78             or r4,r29,r29
+  0822A0100  38600010             li r3,0x10
+  0822A0104  483D8F65             bl 0x82679068
+LAB_822a0108:
+  0822A0108  3BFF0004             addi r31,r31,0x4
+  0822A010C  397E001C             addi r11,r30,0x1c
+  0822A0110  7F1F5800             cmpw cr6,r31,r11
+  0822A0114  4198FFDC             blt cr6,0x822a00f0
+  0822A0118  38210070             addi r1,r1,0x70
+  0822A011C  487ECF10             b 0x82a8d02c
 
 ; 0822A0120  IsPlatformValid  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/common/targetplatform.cpp:79)
   0822A0120  7D8802A6             mfspr r12,LR

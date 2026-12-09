@@ -34,6 +34,45 @@
 ; 082A7C6B0  bdChannelInfo::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdMessaging/bdChannelInfo.cpp:27)
   082A7C6B0  7D8802A6             mfspr r12,LR
   082A7C6B4  48010929             bl 0x82a8cfdc
+  082A7C6B8  3BE1FF90             subi r31,r1,0x70
+  082A7C6BC  9421FF90             stwu r1,-0x70(r1)
+  082A7C6C0  7C7E1B78             or r30,r3,r3
+  082A7C6C4  909F008C             stw r4,0x8c(r31)
+  082A7C6C8  7C9D2378             or r29,r4,r4
+  082A7C6CC  38830008             addi r4,r3,0x8
+  082A7C6D0  807D0000             lwz r3,0x0(r29)
+  082A7C6D4  4BFE6195             bl 0x82a62868
+  082A7C6D8  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  082A7C6DC  314BFFFF             subic r10,r11,0x1
+  082A7C6E0  7D6A5910             subfe r11,r10,r11
+  082A7C6E4  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  082A7C6E8  4182001C             beq 0x82a7c704
+  082A7C6EC  389E0010             addi r4,r30,0x10
+  082A7C6F0  807D0000             lwz r3,0x0(r29)
+  082A7C6F4  4BFE60A5             bl 0x82a62798
+  082A7C6F8  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082A7C6FC  39600001             li r11,0x1
+  082A7C700  40820008             bne 0x82a7c708
+LAB_82a7c704:
+  082A7C704  39600000             li r11,0x0
+LAB_82a7c708:
+  082A7C708  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  082A7C70C  4182001C             beq 0x82a7c728
+  082A7C710  389E0014             addi r4,r30,0x14
+  082A7C714  807D0000             lwz r3,0x0(r29)
+  082A7C718  4BFE6081             bl 0x82a62798
+  082A7C71C  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082A7C720  39600001             li r11,0x1
+  082A7C724  40820008             bne 0x82a7c72c
+LAB_82a7c728:
+  082A7C728  39600000             li r11,0x0
+LAB_82a7c72c:
+  082A7C72C  557E063E             rlwinm r30,r11,0x0,0x18,0x1f
+  082A7C730  7FA3EB78             or r3,r29,r29
+  082A7C734  4BE247AD             bl 0x828a0ee0
+  082A7C738  7FC3F378             or r3,r30,r30
+  082A7C73C  383F0070             addi r1,r31,0x70
+  082A7C740  480108EC             b 0x82a8d02c
 
 ; 082A7C648  bdChannelInfo::sizeOf  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdMessaging/bdChannelInfo.cpp:42)
   082A7C648  38600028             li r3,0x28

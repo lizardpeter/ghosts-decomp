@@ -2,11 +2,27 @@
 
 // 0826408F0  Glass_WriteActivePiece  (EffectsCore/fx_glass_archive.cpp:19)
 
-void Glass_WriteActivePiece(void)
+void Glass_WriteActivePiece(undefined8 param_1,undefined8 param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  uint uVar1;
+  int iVar2;
+  longlong lVar3;
+  longlong lVar4;
+  
+  iVar2 = FUN_82c7e52c();
+  lVar3 = (param_3 & 0x7ffffff) * 0x20;
+  uVar1 = *(uint *)(iVar2 + 0x38);
+  lVar4 = (ulonglong)*(uint *)(iVar2 + 0x3c) +
+          (param_3 + (param_3 & 0x1fffffff) * 8 & 0x3fffffff) * 4;
+  MemFile_WriteData(param_2,0x20,(ulonglong)*(uint *)(iVar2 + 0x34) + lVar3);
+  MemFile_WriteData(param_2,0x20,(ulonglong)uVar1 + lVar3);
+  MemFile_WriteData(param_2,0x24,lVar4);
+  iVar2 = *(int *)((int)lVar4 + 4);
+  if (iVar2 != 0) {
+    Phys_ObjSave(iVar2,param_2);
+  }
+  return;
 }
 
 
@@ -21,7 +37,6 @@ void Glass_Save(undefined8 param_1)
   
   iVar1 = DB_AssetCount(0x14);
   if (iVar1 != 1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820a9870,0x2b,0,0xffffffff82000c0c,0xffffffff8206783c);
   }
   local_20[0] = 0x67;
@@ -49,19 +64,178 @@ void Glass_Save(undefined8 param_1)
 void Glass_Restore(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e508();
+  uint uVar1;
+  undefined8 uVar2;
+  int iVar3;
+  undefined4 uVar4;
+  ulonglong uVar5;
+  undefined4 *puVar6;
+  ulonglong uVar7;
+  int iVar8;
+  int iVar9;
+  int iVar10;
+  int iVar11;
+  ulonglong uVar12;
+  char in_RESERVE;
+  byte in_cr0;
+  longlong lVar13;
+  char local_70;
+  char local_6f [3];
+  uint local_6c [27];
+  
+  uVar2 = FUN_82c7e508();
+  iVar3 = DB_AssetCount(0x14);
+  if (iVar3 != 1) {
+    MyAssertHandler(0xffffffff820a9870,0x4d,0,0xffffffff82000c0c,0xffffffff8206783c);
+  }
+  MemFile_ReadData(uVar2,1,&local_70);
+  MemFile_ReadData(uVar2,1,local_6f);
+  if ((local_70 != 'g') || (local_6f[0] != 'g')) {
+    Com_PrintError(0xe,0xffffffff820a97f8,0x67,0x67,local_70,local_6f[0]);
+    Sys_Error(0xffffffff82075e8c);
+  }
+  if (DAT_8390ec58 != 0) {
+    Glass_FreeAllPieces();
+    if (DAT_8390ec60 != 0) {
+      MyAssertHandler(0xffffffff820a9870,0x5d,0,0xffffffff82000c0c,0xffffffff820a97d8);
+    }
+    if (DAT_8390ec80 == 0) {
+      MyAssertHandler(0xffffffff820a9870,0x61,0,0xffffffff82000c0c,0xffffffff820a95ec);
+    }
+    if (DAT_8390ec7c == 0) {
+      MyAssertHandler(0xffffffff820a9870,0x62,0,0xffffffff82000c0c,0xffffffff820a95d4);
+    }
+    if (DAT_8390ec78 == 0) {
+      MyAssertHandler(0xffffffff820a9870,99,0,0xffffffff82000c0c,0xffffffff820a95bc);
+    }
+    puVar6 = (undefined4 *)(DAT_8390ec80 + -4);
+    lVar13 = 9;
+    do {
+      puVar6 = puVar6 + 1;
+      *puVar6 = 0xcfcfcfcf;
+      lVar13 = lVar13 + -1;
+    } while (lVar13 != 0);
+    puVar6 = (undefined4 *)(DAT_8390ec7c + -4);
+    lVar13 = 8;
+    do {
+      puVar6 = puVar6 + 1;
+      *puVar6 = 0xcfcfcfcf;
+      lVar13 = lVar13 + -1;
+    } while (lVar13 != 0);
+    puVar6 = (undefined4 *)(DAT_8390ec78 + -4);
+    lVar13 = 8;
+    do {
+      puVar6 = puVar6 + 1;
+      *puVar6 = 0xcfcfcfcf;
+      lVar13 = lVar13 + -1;
+    } while (lVar13 != 0);
+    MemFile_ReadData(uVar2,4,local_6c);
+    DAT_8390ec6c = local_6c[0];
+    if (local_6c[0] != 0) {
+      MemFile_ReadData(uVar2,local_6c[0] << 2,DAT_8390ec84);
+    }
+    MemFile_ReadData(uVar2,4,local_6c);
+    uVar5 = (ulonglong)DAT_8390ec50;
+    uVar7 = (ulonglong)local_6c[0];
+    if (uVar5 < uVar7) {
+      MyAssertHandler(0xffffffff820a9870,0x6e,0,0xffffffff820a97ac,uVar7);
+      uVar5 = (ulonglong)DAT_8390ec50;
+    }
+    uVar12 = 0;
+    if (uVar7 != 0) {
+      iVar3 = 0;
+      iVar9 = 0;
+      iVar8 = 0;
+      do {
+        iVar10 = iVar9 + DAT_8390ec7c;
+        iVar11 = iVar8 + DAT_8390ec80;
+        MemFile_ReadData(uVar2,0x20,iVar9 + DAT_8390ec78);
+        MemFile_ReadData(uVar2,0x20,iVar10);
+        MemFile_ReadData(uVar2,0x24,iVar11);
+        *(undefined4 *)(iVar3 + DAT_8390ec98) =
+             *(undefined4 *)((uint)*(byte *)(iVar10 + 0x12) * 0x50 + DAT_8390ec74);
+        if (*(int *)(iVar11 + 4) == 0) {
+          Glass_LinkPiece_Static(0xffffffff8390ec44,uVar12);
+        }
+        else {
+          uVar4 = Phys_ObjLoad(1,uVar2);
+          *(undefined4 *)(iVar11 + 4) = uVar4;
+          do {
+            if (in_RESERVE != '\0') {
+              DAT_8472a090 = storeWordConditionalIndexed
+                                       ((ulonglong)DAT_8472a090 + 1,0,0xffffffff8472a090);
+              in_cr0 = 2;
+            }
+          } while (!(bool)(in_cr0 >> 1 & 1));
+          *(undefined4 *)(iVar11 + 8) = 0;
+          Glass_AddPiecePhysicsObject
+                    (0xffffffff8390ec44,uVar12,(uint)*(byte *)(iVar10 + 0x12) * 0x50 + DAT_8390ec74,
+                     1);
+          Glass_LinkPiece_Dynamic(0xffffffff8390ec44,uVar12);
+        }
+        uVar1 = (uint)((uVar12 & 0xffffffff) >> 3) & 0x1ffffffc;
+        uVar5 = uVar12 & 0xffffffff;
+        uVar12 = uVar12 + 1;
+        iVar8 = iVar8 + 0x24;
+        iVar9 = iVar9 + 0x20;
+        iVar3 = iVar3 + 4;
+        *(uint *)(uVar1 + DAT_8390ec88) =
+             *(uint *)((int)&DAT_82dffc80 + ((uint)(uVar5 << 2) & 0x7c)) |
+             *(uint *)(uVar1 + DAT_8390ec88);
+      } while ((uVar12 & 0xffffffff) < uVar7);
+      uVar5 = (ulonglong)DAT_8390ec50;
+    }
+    if ((uVar12 & 0xffffffff) < (uVar5 - 1 & 0xffffffff)) {
+      lVar13 = (uVar12 & 0x7ffffff) << 5;
+      do {
+        uVar12 = uVar12 + 1;
+        *(int *)((int)lVar13 + DAT_8390ec78) = (int)uVar12;
+        lVar13 = lVar13 + 0x20;
+      } while ((uVar12 & 0xffffffff) < (ulonglong)(DAT_8390ec50 - 1));
+    }
+    *(undefined4 *)((int)((uVar12 & 0xffffffff) << 5) + DAT_8390ec78) = 0xffff;
+    DAT_8390ec60 = local_6c[0];
+    DAT_8390ec64 = local_6c[0];
+  }
+  return;
 }
 
 
 // 082640EA0  Glass_ForEachPiece<MemoryFile_*,void_(__cdecl*)(FxGlassSystem_*___restrict,MemoryFile_*___restrict,unsigned_int)>  (EffectsCore/fx_glass_api.h:84)
 
 void Glass_ForEachPiece<MemoryFile_*,void_(__cdecl*)(FxGlassSystem_*___restrict,MemoryFile_*___restrict,unsigned_int)>
-               (void)
+               (undefined8 param_1,undefined8 param_2,code *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e508();
+  uint uVar1;
+  int iVar2;
+  int iVar3;
+  ulonglong uVar4;
+  ulonglong uVar5;
+  uint uVar6;
+  
+  iVar2 = FUN_82c7e508();
+  uVar1 = *(uint *)(iVar2 + 0x10);
+  uVar4 = 0;
+  if (uVar1 != 0) {
+    iVar3 = 0;
+    do {
+      uVar6 = *(uint *)(iVar3 + *(int *)(iVar2 + 0x44));
+      if (uVar6 != 0) {
+        do {
+          uVar5 = LZCOUNT(uVar6);
+          if (0x20 < uVar5) {
+            MyAssertHandler(0xffffffff82005fb8,0x5e9,0,0xffffffff82099e28,uVar5,0x21);
+          }
+          uVar6 = uVar6 & ~*(uint *)((int)&DAT_82dffc80 + (int)(uVar5 << 2));
+          (*param_3)(iVar2,param_2,(uVar4 & 0x7ffffff) << 5 | uVar5);
+        } while (uVar6 != 0);
+      }
+      uVar4 = uVar4 + 1;
+      iVar3 = iVar3 + 4;
+    } while ((uVar4 & 0xffffffff) < (ulonglong)uVar1);
+  }
+  return;
 }
 
 

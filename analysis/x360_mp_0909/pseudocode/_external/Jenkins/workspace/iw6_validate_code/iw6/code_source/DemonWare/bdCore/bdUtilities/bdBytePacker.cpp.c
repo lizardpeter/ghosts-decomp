@@ -2,21 +2,20 @@
 
 // 082C4EF50  bdBytePacker::appendBuffer  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdUtilities/bdBytePacker.cpp:20)
 
-bool bdBytePacker__appendBuffer
-               (undefined8 param_1,ulonglong param_2,ulonglong param_3,uint *param_4,
-               ulonglong param_5,undefined8 param_6)
+longlong bdBytePacker__appendBuffer
+                   (undefined8 param_1,ulonglong param_2,ulonglong param_3,uint *param_4,
+                   ulonglong param_5,undefined8 param_6)
 
 {
   uint uVar1;
   int iVar2;
-  bool bVar3;
+  longlong lVar3;
   
   iVar2 = FUN_82c7e514();
   *param_4 = (int)param_3 + (size_t)param_6;
-  bVar3 = true;
+  lVar3 = 1;
   if ((iVar2 != 0) && ((param_5 & 0xffffffff) != 0)) {
     if (param_2 < param_3) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff822affa8,0x1e,0,0xffffffff82001044,0xffffffff822aff68,
                       0xffffffff822aff74);
     }
@@ -25,65 +24,133 @@ bool bdBytePacker__appendBuffer
       bdLogMessage(1,0xffffffff822afa20,0xffffffff822aff40,0xffffffff822affa8,0xffffffff822aff4c,
                    0x24,0xffffffff822aff18,param_6);
     }
-    bVar3 = param_2 >= uVar1;
-    if (bVar3) {
+    if ((param_2 < param_3) || (lVar3 = 1, param_2 < uVar1)) {
+      lVar3 = 0;
+    }
+    if (lVar3 != 0) {
       memmove((void *)(iVar2 + (int)param_3),(void *)param_5,(size_t)param_6);
     }
   }
-  return bVar3;
+  return lVar3;
 }
 
 
 // 082C4F160  bdBytePacker::appendEncodedUInt16  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdUtilities/bdBytePacker.cpp:55)
 
-void bdBytePacker__appendEncodedUInt16(void)
+undefined8
+bdBytePacker__appendEncodedUInt16
+          (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+          ulonglong param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  undefined8 uVar1;
+  char cVar2;
+  byte local_40;
+  undefined1 local_3f;
+  undefined1 local_3e [62];
+  
+  uVar1 = FUN_82c7e524();
+  if ((param_5 & 0xffff) < 0x80) {
+    local_3e[0] = (char)param_5;
+    uVar1 = bdBytePacker__appendBuffer(uVar1,param_2,param_3,param_4,local_3e,1);
+  }
+  else {
+    if (0x7fff < (param_5 & 0xffff)) {
+      MyAssertHandler(0xffffffff822affa8,0x3a,0,0xffffffff82001044,0xffffffff822b0084,
+                      0xffffffff822b0094);
+    }
+    local_40 = (byte)(param_5 >> 8) | 0x80;
+    cVar2 = bdBytePacker__appendBuffer(uVar1,param_2,param_3,param_4,&local_40,1);
+    if ((cVar2 != '\0') &&
+       (local_3f = (char)param_5,
+       cVar2 = bdBytePacker__appendBuffer(uVar1,param_2,*(undefined4 *)param_4,param_4,&local_3f,1),
+       cVar2 != '\0')) {
+      return 1;
+    }
+    uVar1 = 0;
+  }
+  return uVar1;
 }
 
 
 // 082C4F058  bdBytePacker::removeBuffer  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdUtilities/bdBytePacker.cpp:89)
 
-bool bdBytePacker__removeBuffer
-               (undefined8 param_1,ulonglong param_2,ulonglong param_3,uint *param_4,
-               ulonglong param_5,undefined8 param_6)
+longlong bdBytePacker__removeBuffer
+                   (undefined8 param_1,ulonglong param_2,ulonglong param_3,uint *param_4,
+                   ulonglong param_5,undefined8 param_6)
 
 {
-  uint uVar1;
-  int iVar2;
-  bool bVar3;
+  int iVar1;
+  longlong lVar2;
   
-  iVar2 = FUN_82c7e514();
+  iVar1 = FUN_82c7e514();
   *param_4 = (int)param_3 + (size_t)param_6;
-  bVar3 = true;
-  if (((param_5 & 0xffffffff) != 0) && (iVar2 != 0)) {
-    if (param_2 < param_3) {
-                    /* WARNING: Subroutine does not return */
-      MyAssertHandler(0xffffffff822affa8,100,0,0xffffffff82001044,0xffffffff822aff68,
-                      0xffffffff822b0054);
-    }
-    uVar1 = *param_4;
-    if (param_2 < uVar1) {
-      bdLogMessage(1,0xffffffff822afa20,0xffffffff822aff40,0xffffffff822affa8,0xffffffff822b0038,
-                   0x6a,0xffffffff822b0010,param_6);
-    }
-    bVar3 = param_2 >= uVar1;
-    if (bVar3) {
-      memmove((void *)param_5,(void *)(iVar2 + (int)param_3),(size_t)param_6);
-    }
+  if ((param_5 & 0xffffffff) == 0) {
+    return 1;
   }
-  return bVar3;
+  if (iVar1 == 0) {
+    return 1;
+  }
+  if (param_2 < param_3) {
+    MyAssertHandler(0xffffffff822affa8,100,0,0xffffffff82001044,0xffffffff822aff68,
+                    0xffffffff822b0054);
+  }
+  if (param_2 < *param_4) {
+    bdLogMessage(1,0xffffffff822afa20,0xffffffff822aff40,0xffffffff822affa8,0xffffffff822b0038,0x6a,
+                 0xffffffff822b0010,param_6);
+  }
+  else {
+    lVar2 = 1;
+    if (param_2 >= param_3) goto LAB_82c4f13c;
+  }
+  lVar2 = 0;
+LAB_82c4f13c:
+  if (lVar2 != 0) {
+    memmove((void *)param_5,(void *)(iVar1 + (int)param_3),(size_t)param_6);
+  }
+  return lVar2;
 }
 
 
 // 082C4F260  bdBytePacker::removeEncodedUInt16  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdUtilities/bdBytePacker.cpp:125)
 
-void bdBytePacker__removeEncodedUInt16(void)
+bool bdBytePacker__removeEncodedUInt16
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               ushort *param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  undefined8 uVar1;
+  char cVar2;
+  ushort uVar3;
+  ushort uVar4;
+  bool bVar5;
+  byte local_40;
+  byte local_3f [63];
+  
+  uVar1 = FUN_82c7e520();
+  uVar3 = 0;
+  cVar2 = bdBytePacker__removeBuffer();
+  if (cVar2 != '\0') {
+    uVar3 = (ushort)local_40;
+  }
+  bVar5 = cVar2 != '\0';
+  if (uVar3 < 0x80) goto LAB_82c4f310;
+  uVar4 = 0;
+  if (bVar5) {
+    cVar2 = bdBytePacker__removeBuffer(uVar1,param_2,*(undefined4 *)param_4,param_4,local_3f,1);
+    if (cVar2 != '\0') {
+      uVar4 = (ushort)local_3f[0];
+    }
+    bVar5 = true;
+    if (cVar2 == '\0') goto LAB_82c4f2f4;
+  }
+  else {
+LAB_82c4f2f4:
+    bVar5 = false;
+  }
+  uVar3 = (uVar3 & 0x7f) * 0x100 + uVar4;
+LAB_82c4f310:
+  *param_5 = uVar3;
+  return bVar5;
 }
 

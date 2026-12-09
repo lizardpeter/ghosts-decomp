@@ -16,11 +16,33 @@ void bdString__bdString(int *param_1,int *param_2)
 
 // 082AB3BF0  bdString::bdString  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdString/bdString.cpp:66)
 
-void bdString__bdString(void)
+undefined4 * bdString__bdString(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  ulonglong uVar1;
+  undefined4 *puVar2;
+  char *pcVar5;
+  longlong lVar3;
+  ulonglong uVar4;
+  
+  puVar2 = (undefined4 *)FUN_82a8cfdc();
+  lVar3 = param_2;
+  do {
+    pcVar5 = (char *)lVar3;
+    lVar3 = lVar3 + 1;
+  } while (*pcVar5 != '\0');
+  uVar4 = (lVar3 - param_2) - 1;
+  uVar1 = uVar4 & 0xffffffff;
+  if (uVar1 == 0) {
+    *PTR_DAT_82c15570 = 0;
+    *puVar2 = &DAT_82c15580;
+    DAT_82c15574 = DAT_82c15574 + 1;
+  }
+  else {
+    bdString__allocateBuffer(puVar2,uVar1);
+    memcpy((void *)*puVar2,(void *)param_2,(int)uVar4 + 1);
+  }
+  return puVar2;
 }
 
 
@@ -70,5 +92,30 @@ undefined4 bdString__getLength(int *param_1)
 
 {
   return *(undefined4 *)(*param_1 + -8);
+}
+
+
+// 082AB3B98  bdString::allocateBuffer  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdString/bdString.cpp:331)
+
+void bdString__allocateBuffer(undefined8 param_1,longlong param_2)
+
+{
+  undefined4 *puVar1;
+  undefined4 *puVar2;
+  ulonglong uVar3;
+  longlong lVar4;
+  
+  puVar1 = (undefined4 *)FUN_82a8cfdc();
+  uVar3 = (param_2 + 1U & 0xffffffff) >> 6;
+  if ((param_2 + 1U & 0x3f) != 0) {
+    uVar3 = uVar3 + 1;
+  }
+  lVar4 = (uVar3 & 0x3ffffff) * 0x40;
+  puVar2 = (undefined4 *)bdMemory__allocate(lVar4 + 0xc);
+  puVar2[2] = (int)lVar4;
+  *puVar2 = 1;
+  puVar2[1] = (int)param_2;
+  *puVar1 = puVar2 + 3;
+  return;
 }
 

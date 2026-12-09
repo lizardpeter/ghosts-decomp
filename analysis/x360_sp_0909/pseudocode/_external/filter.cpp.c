@@ -21,6 +21,27 @@ void * _dynamic_initializer_for__LEAPFX__CAudioFilter__sm_RegistrationProperties
 }
 
 
+// 082A285B8  LEAPFX::CAudioFilter::CAudioFilter  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/effects/filter.cpp:52)
+
+undefined4 * LEAPFX__CAudioFilter__CAudioFilter(undefined4 *param_1)
+
+{
+  CXAPOBase__CXAPOBase(param_1,0xffffffff82c12a20);
+  param_1[0x18] = 0;
+  *param_1 = &PTR_LEAPFX__CAudioFilterMatrixMix__QueryInterface_82221f0c;
+  param_1[8] = &PTR__thunk__LEAPFX__CAudioFilterMatrixMix__QueryInterface_adjustor_32___82221ef8;
+  param_1[0x19] = 0;
+  param_1[0x1a] = 0;
+  param_1[0x1b] = 0;
+  param_1[0x1c] = 0;
+  param_1[0x1d] = 0;
+  CMemoryHelper__AddRef(0xffffffff84839630);
+  memset(param_1 + 9,0,0x24);
+  memset(param_1 + 0x12,0,0x18);
+  return param_1;
+}
+
+
 // 082A28730  LEAPFX::CAudioFilter::~CAudioFilter  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/effects/filter.cpp:78)
 
 void LEAPFX__CAudioFilter___CAudioFilter(undefined4 *param_1)
@@ -261,11 +282,45 @@ void LEAPFX__CAudioFilter__GetParameters(longlong param_1,undefined4 *param_2)
 
 // 082A28480  LEAPFX::CAudioFilter::Process  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/effects/filter.cpp:407)
 
-void LEAPFX__CAudioFilter__Process(void)
+void LEAPFX__CAudioFilter__Process
+               (undefined8 param_1,undefined8 param_2,int *param_3,undefined8 param_4,int param_5,
+               int param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int iVar1;
+  int *piVar2;
+  
+  piVar2 = (int *)FUN_82a8cfd8();
+  iVar1 = piVar2[0x19];
+  if (iVar1 != 0) {
+    sync(1);
+    piVar2[0x1c] = 1;
+    piVar2[0x19] = 0;
+    piVar2[0x18] = iVar1;
+  }
+  if ((param_3[1] != 0) && (param_6 != 0)) {
+    iVar1 = piVar2[0xf];
+    if ((((iVar1 == 0) || (iVar1 == 4)) && ((float)piVar2[0x10] == 0.0)) ||
+       (((iVar1 == 2 || (iVar1 == 5)) && ((float)piVar2[0x10] == 1.0)))) {
+      if (piVar2[0x1d] != 0) {
+        (**(code **)(*piVar2 + 0x1c))(piVar2);
+      }
+      *(undefined4 *)(param_5 + 4) = 0;
+    }
+    else {
+      piVar2[9] = *param_3;
+      piVar2[10] = *param_3;
+      piVar2[0xd] = param_3[2] * piVar2[0xe];
+      (*(code *)piVar2[0x1b])(piVar2 + 9);
+      piVar2[0x1d] = 1;
+    }
+    return;
+  }
+  if (piVar2[0x1d] == 0) {
+    return;
+  }
+  (**(code **)(*piVar2 + 0x1c))(piVar2);
+  return;
 }
 
 

@@ -2,11 +2,37 @@
 
 // 082A9CDF0  R_DObjCalcPose  (gfx_d3d/r_model_pose.cpp:40)
 
-void R_DObjCalcPose(void)
+undefined8 R_DObjCalcPose(undefined8 param_1,ulonglong param_2,undefined4 *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int iVar2;
+  undefined8 uVar1;
+  undefined4 local_50;
+  undefined4 local_4c;
+  undefined4 local_48;
+  undefined4 local_44;
+  undefined4 local_40;
+  undefined4 local_3c;
+  
+  iVar2 = FUN_82c7e524();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff82258650,0x2c,0,0xffffffff82000c0c,0xffffffff8204d590);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82258650,0x2d,0,0xffffffff82000c0c,0xffffffff82002e30);
+  }
+  local_50 = *param_3;
+  local_4c = param_3[1];
+  local_48 = param_3[2];
+  local_44 = param_3[3];
+  local_40 = param_3[4];
+  local_3c = param_3[5];
+  DObjLock(param_2);
+  Profile_Begin(0x14d);
+  uVar1 = CG_DObjCalcPose(*(undefined4 *)(iVar2 + 0x74),param_2,&local_50);
+  Profile_EndInternal(0);
+  DObjUnlock(param_2);
+  return uVar1;
 }
 
 
@@ -16,7 +42,6 @@ void R_SetNoDraw(int param_1)
 
 {
   if (*(int *)(param_1 + 0x28) != 1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82258650,0x55,0,0xffffffff822434ac,0xffffffff822586a4,
                     *(undefined4 *)(param_1 + 0x28));
   }
@@ -40,11 +65,34 @@ void __lvx(void)
 
 // 082A9CF38  R_UpdateSceneEntBounds_CheckEstimate  (gfx_d3d/r_model_pose.cpp:180)
 
+/* WARNING: Control flow encountered bad instruction data */
+
 void R_UpdateSceneEntBounds_CheckEstimate(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  undefined4 *puVar2;
+  undefined4 *puVar3;
+  longlong lVar4;
+  undefined1 in_vs32 [16];
+  undefined1 in_vs36 [16];
+  undefined4 uStack_a4;
+  undefined4 local_a0 [40];
+  
   FUN_82c7e52c();
+  iVar1 = FUN_82c7e968();
+  puVar2 = &uStack_a4;
+  puVar3 = (undefined4 *)(iVar1 + 0x28);
+  lVar4 = 6;
+  do {
+    puVar3 = puVar3 + 1;
+    puVar2 = puVar2 + 1;
+    *puVar2 = *puVar3;
+    lVar4 = lVar4 + -1;
+  } while (lVar4 != 0);
+  altv207_13(in_vs32,in_vs36);
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
 }
 
 
@@ -66,12 +114,15 @@ void R_ScaleBounds(void)
 
 // 082A9D220  R_UpdateSceneEntBounds  (gfx_d3d/r_model_pose.cpp:236)
 
+/* WARNING: Control flow encountered bad instruction data */
+
 void R_UpdateSceneEntBounds(void)
 
 {
   FUN_82c7e4f4();
-                    /* WARNING: Subroutine does not return */
   FUN_82c7e984();
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
 }
 
 
@@ -80,7 +131,19 @@ void R_UpdateSceneEntBounds(void)
 void R_UpdateGfxEntityBoundsCmd(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined4 *puVar1;
+  int iVar2;
+  int local_30;
+  undefined1 auStack_2c [44];
+  
+  puVar1 = (undefined4 *)FUN_82c7e52c();
+  if (puVar1 == (undefined4 *)0x0) {
+    MyAssertHandler(0xffffffff82258650,0x189,0,0xffffffff82000c0c,0xffffffff8200aed8);
+  }
+  iVar2 = R_UpdateSceneEntBounds(*puVar1,&local_30,auStack_2c,0);
+  if ((iVar2 != 0) && (local_30 == 0)) {
+    MyAssertHandler(0xffffffff82258650,400,0,0xffffffff82000c0c,0xffffffff82243688);
+  }
+  return;
 }
 

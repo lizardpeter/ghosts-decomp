@@ -47,6 +47,10 @@ LAB_82a41f9c:
 LAB_82a41fa8:
   082A41FA8  38600000             li r3,0x0
   082A41FAC  38210060             addi r1,r1,0x60
+  082A41FB0  8181FFF8             lwz r12,-0x8(r1)
+  082A41FB4  7D8803A6             mtspr LR,r12
+  082A41FB8  EBE1FFF0             ld r31,-0x10(r1)
+  082A41FBC  4E800020             blr
 
 ; 082A41FC0  xWMA::freeAligned  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/wma/codecv10/wmaudio/common/xwmamalloc.cpp:110)
   082A41FC0  2B030000             cmplwi cr6,r3,0x0

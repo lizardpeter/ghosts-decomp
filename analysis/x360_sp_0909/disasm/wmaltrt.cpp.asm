@@ -28,6 +28,50 @@
 ; 082A44C40  xWMA::ltrtDownmixFree  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/wma/codecv10/wmaudio/decoder/wmaltrt.cpp:57)
   082A44C40  7D8802A6             mfspr r12,LR
   082A44C44  4804838D             bl 0x82a8cfd0
+  082A44C48  9421FF70             stwu r1,-0x90(r1)
+  082A44C4C  7C7F1B78             or r31,r3,r3
+  082A44C50  48018D31             bl 0x82a5d980
+  082A44C54  3BDF0018             addi r30,r31,0x18
+  082A44C58  7FC3F378             or r3,r30,r30
+  082A44C5C  48019175             bl 0x82a5ddd0
+  082A44C60  3BBF002C             addi r29,r31,0x2c
+  082A44C64  7FA3EB78             or r3,r29,r29
+  082A44C68  48019169             bl 0x82a5ddd0
+  082A44C6C  3B9F0040             addi r28,r31,0x40
+  082A44C70  7F83E378             or r3,r28,r28
+  082A44C74  4801915D             bl 0x82a5ddd0
+  082A44C78  3B7F0054             addi r27,r31,0x54
+  082A44C7C  7F63DB78             or r3,r27,r27
+  082A44C80  48019151             bl 0x82a5ddd0
+  082A44C84  807F0094             lwz r3,0x94(r31)
+  082A44C88  3B400000             li r26,0x0
+  082A44C8C  2B030000             cmplwi cr6,r3,0x0
+  082A44C90  419A000C             beq cr6,0x82a44c9c
+  082A44C94  4BFFD265             bl 0x82a41ef8
+  082A44C98  935F0094             stw r26,0x94(r31)
+LAB_82a44c9c:
+  082A44C9C  807F00A0             lwz r3,0xa0(r31)
+  082A44CA0  2B030000             cmplwi cr6,r3,0x0
+  082A44CA4  419A000C             beq cr6,0x82a44cb0
+  082A44CA8  4BFFD251             bl 0x82a41ef8
+  082A44CAC  935F00A0             stw r26,0xa0(r31)
+LAB_82a44cb0:
+  082A44CB0  38A000A8             li r5,0xa8
+  082A44CB4  38800000             li r4,0x0
+  082A44CB8  7FE3FB78             or r3,r31,r31
+  082A44CBC  480487E5             bl 0x82a8d4a0
+  082A44CC0  7FE3FB78             or r3,r31,r31
+  082A44CC4  48018C9D             bl 0x82a5d960
+  082A44CC8  7FC3F378             or r3,r30,r30
+  082A44CCC  480190E5             bl 0x82a5ddb0
+  082A44CD0  7FA3EB78             or r3,r29,r29
+  082A44CD4  480190DD             bl 0x82a5ddb0
+  082A44CD8  7F83E378             or r3,r28,r28
+  082A44CDC  480190D5             bl 0x82a5ddb0
+  082A44CE0  7F63DB78             or r3,r27,r27
+  082A44CE4  480190CD             bl 0x82a5ddb0
+  082A44CE8  38210090             addi r1,r1,0x90
+  082A44CEC  48048334             b 0x82a8d020
 
 ; 082A44CF0  xWMA::ltrtDownmixInit  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/wma/codecv10/wmaudio/decoder/wmaltrt.cpp:72)
   082A44CF0  7D8802A6             mfspr r12,LR

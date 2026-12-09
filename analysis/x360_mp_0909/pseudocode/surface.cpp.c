@@ -96,11 +96,144 @@ void XGRAPHICS__CopyMemoryCachedDst(longlong param_1,undefined8 *param_2,uint pa
 
 // 082BD73A0  XGRAPHICS::TileSurface  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/xgraphics/tile/surface.cpp:162)
 
-void XGRAPHICS__TileSurface(void)
+void XGRAPHICS__TileSurface
+               (undefined8 param_1,int param_2,int param_3,ulonglong param_4,ulonglong param_5,
+               int param_6,ulonglong param_7,ulonglong param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr();
+  uint uVar1;
+  uint uVar2;
+  uint uVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  uint uVar7;
+  uint uVar8;
+  uint uVar9;
+  ulonglong uVar10;
+  ulonglong uVar11;
+  ulonglong uVar12;
+  void *pvVar13;
+  uint *puVar14;
+  uint *puVar15;
+  uint uVar16;
+  int iVar17;
+  uint uVar18;
+  uint uVar19;
+  uint uVar20;
+  ulonglong uVar21;
+  int iVar22;
+  ulonglong uVar23;
+  ulonglong uVar24;
+  int iVar25;
+  int iVar26;
+  uint uVar27;
+  int iVar28;
+  uint uVar29;
+  uint local_b8 [5];
+  int local_a4;
+  
+  uVar10 = __savegprlr();
+  puVar14 = (uint *)param_4;
+  puVar15 = (uint *)param_7;
+  uVar20 = 0;
+  if ((param_7 & 0xffffffff) == 0) {
+    puVar15 = local_b8 + 2;
+    local_b8[2] = 0;
+    local_b8[3] = 0;
+    local_b8[4] = param_2;
+    local_a4 = param_3;
+  }
+  uVar1 = puVar15[3];
+  uVar2 = puVar15[1];
+  uVar23 = (ulonglong)puVar15[2] - (ulonglong)*puVar15;
+  if ((param_4 & 0xffffffff) == 0) {
+    local_b8[0] = 0;
+    puVar14 = local_b8;
+    local_b8[1] = 0;
+  }
+  uVar29 = (uint)param_8;
+  uVar12 = uVar10;
+  uVar11 = param_5;
+  if ((param_5 & 0xffffffff) == (uVar10 & 0xffffffff)) {
+    uVar12 = (longlong)(int)((param_3 + 0x1fU & 0xffffffe0) * (param_2 + 0x1fU & 0xffffffe0)) *
+             (longlong)(int)uVar29 + 0xfffU & 0xfffff000;
+    uVar11 = XMemAlloc(uVar12,0x24870000);
+    uVar12 = XGRAPHICS__CopyMemoryCachedDst(uVar11,param_5,uVar12);
+  }
+  uVar19 = *puVar14;
+  uVar7 = (uint)((param_8 & 0xffffffff) >> 2);
+  uVar3 = 1 << (((uVar29 >> 4) - uVar7) + 3 & 0x3f);
+  uVar7 = ((uVar29 >> 1) >> (uVar7 & 0x3f)) + uVar7;
+  uVar21 = ((ulonglong)uVar19 + (ulonglong)uVar3 & ~((ulonglong)uVar3 - 1)) - (ulonglong)uVar19;
+  iVar22 = (uVar19 + (int)uVar23 & ~(uVar3 - 1)) - uVar19;
+  uVar29 = uVar7 + 6;
+  iVar17 = (int)uVar23;
+  if ((uVar21 & 0xffffffff) <= (uVar23 & 0xffffffff)) {
+    iVar17 = (int)uVar21;
+  }
+  if (uVar1 != uVar2) {
+    uVar24 = uVar23;
+    do {
+      uVar19 = *puVar14;
+      uVar18 = uVar20 + puVar14[1];
+      uVar8 = uVar18 * 4 & 0x18;
+      iVar28 = (uVar18 >> 5) * (param_2 + 0x1fU >> 5);
+      uVar16 = ((uVar19 & 7) + uVar8 << (uVar29 & 0x3f)) >> 6;
+      iVar4 = (uVar18 >> 3 & 1) << (uVar29 & 0x3f);
+      uVar27 = uVar18 >> 2 & 2;
+      iVar26 = (uVar18 & 1) * 0x10;
+      uVar18 = uVar18 >> 4 & 1;
+      uVar16 = (((uVar19 >> 5) + iVar28 << (uVar29 & 0x3f) & 0x1fffffff) + (uVar16 & 0x3fffff0)) * 2
+               + (uVar16 & 0xf) + iVar4 + iVar26;
+      uVar19 = (((uVar19 >> 3) + uVar27) * 2 & 6) + uVar18;
+      iVar25 = (uVar20 + puVar15[1]) * param_6;
+      iVar6 = (int)uVar11;
+      iVar5 = (int)uVar10;
+      pvVar13 = memcpy((void *)(((((uVar19 * 8 & 8) + ((int)uVar16 >> 6 & 7U)) * 8 +
+                                 (uVar19 & 0xfffffffe)) * 4 + (uVar16 & 0xfffffe00)) * 8 +
+                                (uVar16 & 0x3f) + iVar5),
+                       (void *)((*puVar15 << (uVar7 & 0x3f)) + iVar25 + iVar6),
+                       iVar17 << (uVar7 & 0x3f));
+      uVar12 = uVar21;
+      if ((int)uVar21 < iVar22) {
+        do {
+          uVar19 = (uint)(*puVar14 + uVar12);
+          uVar16 = ((uVar19 & 7) + uVar8 << (uVar29 & 0x3f)) >> 6;
+          uVar9 = (((int)((*puVar14 + uVar12 & 0xffffffff) >> 3) + uVar27) * 2 & 6) + uVar18;
+          uVar19 = (((uVar19 >> 5) + iVar28 << (uVar29 & 0x3f) & 0x1fffffff) + (uVar16 & 0x3fffff0))
+                   * 2 + (uVar16 & 0xf) + iVar4 + iVar26;
+          pvVar13 = memcpy((void *)(((((uVar9 * 8 & 8) + ((int)uVar19 >> 6 & 7U)) * 8 +
+                                     (uVar9 & 0xfffffffe)) * 4 + (uVar19 & 0xfffffe00)) * 8 +
+                                    (uVar19 & 0x3f) + iVar5),
+                           (void *)((*puVar15 + (int)uVar12 << (uVar7 & 0x3f)) + iVar25 + iVar6),
+                           uVar3 << (uVar7 & 0x3f));
+          uVar12 = uVar12 + uVar3;
+        } while ((int)uVar12 < iVar22);
+        uVar24 = uVar23 & 0xffffffff;
+      }
+      if ((uVar12 & 0xffffffff) < (uVar24 & 0xffffffff)) {
+        uVar19 = (uint)(*puVar14 + uVar12);
+        uVar16 = ((uVar19 & 7) + uVar8 << (uVar29 & 0x3f)) >> 6;
+        uVar18 = (((int)((*puVar14 + uVar12 & 0xffffffff) >> 3) + uVar27) * 2 & 6) + uVar18;
+        uVar19 = (((uVar19 >> 5) + iVar28 << (uVar29 & 0x3f) & 0x1fffffff) + (uVar16 & 0x3fffff0)) *
+                 2 + (uVar16 & 0xf) + iVar4 + iVar26;
+        pvVar13 = memcpy((void *)(((((uVar18 * 8 & 8) + ((int)uVar19 >> 6 & 7U)) * 8 +
+                                   (uVar18 & 0xfffffffe)) * 4 + (uVar19 & 0xfffffe00)) * 8 +
+                                  (uVar19 & 0x3f) + iVar5),
+                         (void *)((*puVar15 + (int)uVar12 << (uVar7 & 0x3f)) + iVar25 + iVar6),
+                         (int)uVar24 - (int)uVar12 << (uVar7 & 0x3f));
+      }
+      uVar12 = (ulonglong)(int)pvVar13;
+      uVar20 = uVar20 + 1;
+    } while (uVar20 < uVar1 - uVar2);
+    param_5 = param_5 & 0xffffffff;
+  }
+  if ((param_5 & 0xffffffff) == (uVar10 & 0xffffffff)) {
+    uVar12 = XMemFree(uVar11,0x24870000);
+  }
+  __restgprlr(uVar12);
+  return;
 }
 
 

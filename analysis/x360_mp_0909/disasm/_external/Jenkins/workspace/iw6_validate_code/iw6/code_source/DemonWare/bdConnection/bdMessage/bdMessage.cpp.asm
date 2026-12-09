@@ -109,6 +109,49 @@ LAB_82ca3020:
 ; 082CA31C0  bdMessage::getPayload  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdMessage/bdMessage.cpp:51)
   082CA31C0  7D8802A6             mfspr r12,LR
   082CA31C4  4BFDB365             bl 0x82c7e528
+  082CA31C8  3BE1FF80             subi r31,r1,0x80
+  082CA31CC  9421FF80             stwu r1,-0x80(r1)
+  082CA31D0  8164000C             lwz r11,0xc(r4)
+  082CA31D4  39400000             li r10,0x0
+  082CA31D8  7C7C1B78             or r28,r3,r3
+  082CA31DC  7C9E2378             or r30,r4,r4
+  082CA31E0  915F0050             stw r10,0x50(r31)
+  082CA31E4  3BA4000C             addi r29,r4,0xc
+  082CA31E8  2B0B0000             cmplwi cr6,r11,0x0
+  082CA31EC  409A0038             bne cr6,0x82ca3224
+  082CA31F0  38600024             li r3,0x24
+  082CA31F4  4BFA9EA5             bl 0x82c4d098
+  082CA31F8  907F0050             stw r3,0x50(r31)
+  082CA31FC  28030000             cmplwi r3,0x0
+  082CA3200  41820018             beq 0x82ca3218
+  082CA3204  38800000             li r4,0x0
+  082CA3208  88BE0010             lbz r5,0x10(r30)
+  082CA320C  4BFAC8ED             bl 0x82c4faf8
+  082CA3210  7C641B78             or r4,r3,r3
+  082CA3214  48000008             b 0x82ca321c
+LAB_82ca3218:
+  082CA3218  38800000             li r4,0x0
+LAB_82ca321c:
+  082CA321C  7FA3EB78             or r3,r29,r29
+  082CA3220  4BFC8A39             bl 0x82c6bc58
+LAB_82ca3224:
+  082CA3224  817D0000             lwz r11,0x0(r29)
+  082CA3228  2B0B0000             cmplwi cr6,r11,0x0
+  082CA322C  917C0000             stw r11,0x0(r28)
+  082CA3230  419A0024             beq cr6,0x82ca3254
+  082CA3234  396B0004             addi r11,r11,0x4
+LAB_82ca3238:
+  082CA3238  7D2000A6             mfmsr r9
+  082CA323C  7DA10164             mtmsrd r13,1
+  082CA3240  7D405828             lwarx r10,0,r11
+  082CA3244  394A0001             addi r10,r10,0x1
+  082CA3248  7D40592D             stwcx. r10,0,r11
+  082CA324C  7D210164             mtmsrd r9,1
+  082CA3250  4082FFE8             bne 0x82ca3238
+LAB_82ca3254:
+  082CA3254  7F83E378             or r3,r28,r28
+  082CA3258  383F0080             addi r1,r31,0x80
+  082CA325C  4BFDB31C             b 0x82c7e578
 
 ; 082CA3288  bdMessage::hasPayload  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdMessage/bdMessage.cpp:61)
   082CA3288  8163000C             lwz r11,0xc(r3)

@@ -28,17 +28,49 @@ void bdCryptoUtils__getNewIVSeed(void)
 
 // 082CA7F90  bdCryptoUtils::calculateInitialVector  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdCrypto/bdCryptoUtils.cpp:37)
 
-void bdCryptoUtils__calculateInitialVector(void)
+void bdCryptoUtils__calculateInitialVector(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  undefined1 *puVar1;
+  char cVar2;
+  undefined1 *puVar3;
+  int iVar4;
+  longlong lVar5;
+  undefined4 in_stack_00000014;
+  undefined1 auStack_50 [4];
+  undefined1 auStack_4c [4];
+  undefined1 local_48 [4];
+  undefined1 local_44 [4];
+  undefined1 auStack_40 [64];
+  
+  in_stack_00000014 = FUN_82c7e524();
+  bdHashTiger192__bdHashTiger192(auStack_50);
+  iVar4 = 0;
+  puVar3 = local_48;
+  lVar5 = 4;
+  do {
+    puVar1 = (undefined1 *)((int)&stack0x00000014 + iVar4);
+    iVar4 = iVar4 + 1;
+    puVar3 = puVar3 + -1;
+    *puVar3 = *puVar1;
+    lVar5 = lVar5 + -1;
+  } while (lVar5 != 0);
+  cVar2 = bdBytePacker__appendBuffer(auStack_40,4,0,local_48,auStack_4c,4);
+  if (cVar2 == '\0') {
+    MyAssertHandler(0xffffffff822c0b50,0x2d,0,0xffffffff82001044,0xffffffff82031cb4,
+                    0xffffffff822c0ce0);
+  }
+  cVar2 = bdHashTiger192__hash(auStack_50,auStack_40,4,param_2,local_44);
+  if (cVar2 == '\0') {
+    MyAssertHandler(0xffffffff822c0b50,0x2f,0,0xffffffff82001044,0xffffffff82031cb4,
+                    0xffffffff822b9d94);
+  }
+  bdHashTiger192___bdHashTiger192(auStack_50);
+  return;
 }
 
 
 // 082CA7D60  bdCryptoUtils::encryptAES  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdCrypto/bdCryptoUtils.cpp:112)
-
-/* WARNING: Removing unreachable block (ram,0x82ca7e0c) */
 
 undefined8
 bdCryptoUtils__encryptAES
@@ -47,25 +79,28 @@ bdCryptoUtils__encryptAES
 
 {
   undefined8 uVar1;
+  undefined8 uVar2;
   undefined1 auStack_3f0 [1008];
   
   uVar1 = FUN_82c7e510();
+  uVar2 = 0;
   if ((param_5 & 0xf) == 0) {
     bdCypherAES__bdCypherAES(auStack_3f0);
     bdCypherAES__init(auStack_3f0,uVar1,0x18);
-    uVar1 = bdCypherAES__encrypt(auStack_3f0,param_2,param_3,param_4,param_5);
+    uVar2 = bdCypherAES__encrypt(auStack_3f0,param_2,param_3,param_4,param_5);
     bdCypherAES___bdCypherAES(auStack_3f0);
-    return uVar1;
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff822c0b50,0x72,0,0xffffffff82001044,0xffffffff822c0be0,0xffffffff822c0bfc
-                 );
+  else {
+    MyAssertHandler(0xffffffff822c0b50,0x72,0,0xffffffff82001044,0xffffffff822c0be0,
+                    0xffffffff822c0bfc);
+    bdLogMessage(2,0xffffffff822afa8c,0xffffffff822c0bb4,0xffffffff822c0b50,0xffffffff822c0bc4,0x7f,
+                 0xffffffff822c0bfc);
+  }
+  return uVar2;
 }
 
 
 // 082CA7E78  bdCryptoUtils::decryptAES  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdCrypto/bdCryptoUtils.cpp:133)
-
-/* WARNING: Removing unreachable block (ram,0x82ca7f24) */
 
 undefined8
 bdCryptoUtils__decryptAES
@@ -74,18 +109,23 @@ bdCryptoUtils__decryptAES
 
 {
   undefined8 uVar1;
+  undefined8 uVar2;
   undefined1 auStack_3f0 [1008];
   
   uVar1 = FUN_82c7e510();
+  uVar2 = 0;
   if ((param_5 & 0xf) == 0) {
     bdCypherAES__bdCypherAES(auStack_3f0);
     bdCypherAES__init(auStack_3f0,uVar1,0x18);
-    uVar1 = bdCypherAES__decrypt(auStack_3f0,param_2,param_3,param_4,param_5);
+    uVar2 = bdCypherAES__decrypt(auStack_3f0,param_2,param_3,param_4,param_5);
     bdCypherAES___bdCypherAES(auStack_3f0);
-    return uVar1;
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff822c0b50,0x87,0,0xffffffff82001044,0xffffffff822c0be0,0xffffffff822c0bfc
-                 );
+  else {
+    MyAssertHandler(0xffffffff822c0b50,0x87,0,0xffffffff82001044,0xffffffff822c0be0,
+                    0xffffffff822c0bfc);
+    bdLogMessage(2,0xffffffff822afa8c,0xffffffff822c0bb4,0xffffffff822c0b50,0xffffffff822c0c78,0x94,
+                 0xffffffff822c0bfc);
+  }
+  return uVar2;
 }
 

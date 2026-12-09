@@ -3,7 +3,94 @@
 ; 082BFF9A0  LEAPCORE::LeapCreate  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/leaplib.cpp:23)
   082BFF9A0  7D8802A6             mfspr r12,LR
   082BFF9A4  4807EB85             bl 0x82c7e528
+  082BFF9A8  9421FF80             stwu r1,-0x80(r1)
+  082BFF9AC  3D6084DA             lis r11,-0x7b26
+  082BFF9B0  7C7D1B78             or r29,r3,r3
+  082BFF9B4  3B8B6CB0             addi r28,r11,0x6cb0
+  082BFF9B8  7F83E378             or r3,r28,r28
+  082BFF9BC  4BFFA26D             bl 0x82bf9c28
+  082BFF9C0  2B1D0000             cmplwi cr6,r29,0x0
+  082BFF9C4  409A0010             bne cr6,0x82bff9d4
+  082BFF9C8  3FC08000             lis r30,-0x8000
+  082BFF9CC  63DE4003             ori r30,r30,0x4003
+  082BFF9D0  4800007C             b 0x82bffa4c
+LAB_82bff9d4:
+  082BFF9D4  3CA02097             lis r5,0x2097
+  082BFF9D8  7F83E378             or r3,r28,r28
+  082BFF9DC  38C00000             li r6,0x0
+  082BFF9E0  60A50006             ori r5,r5,0x6
+  082BFF9E4  38800184             li r4,0x184
+  082BFF9E8  4BFFA359             bl 0x82bf9d40
+  082BFF9EC  28030000             cmplwi r3,0x0
+  082BFF9F0  41820010             beq 0x82bffa00
+  082BFF9F4  4801073D             bl 0x82c10130
+  082BFF9F8  7C7F1B78             or r31,r3,r3
+  082BFF9FC  48000008             b 0x82bffa04
+LAB_82bffa00:
+  082BFFA00  3BE00000             li r31,0x0
+LAB_82bffa04:
+  082BFFA04  2B1F0000             cmplwi cr6,r31,0x0
+  082BFFA08  409A0010             bne cr6,0x82bffa18
+  082BFFA0C  3FC08007             lis r30,-0x7ff9
+  082BFFA10  63DE000E             ori r30,r30,0xe
+  082BFFA14  48000038             b 0x82bffa4c
+LAB_82bffa18:
+  082BFFA18  7FE3FB78             or r3,r31,r31
+  082BFFA1C  4800EF85             bl 0x82c0e9a0
+  082BFFA20  7C7E1B79             or. r30,r3,r3
+  082BFFA24  4180000C             blt 0x82bffa30
+  082BFFA28  93FD0000             stw r31,0x0(r29)
+  082BFFA2C  48000020             b 0x82bffa4c
+LAB_82bffa30:
+  082BFFA30  817F0010             lwz r11,0x10(r31)
+  082BFFA34  387F0010             addi r3,r31,0x10
+  082BFFA38  38800000             li r4,0x0
+  082BFFA3C  816B000C             lwz r11,0xc(r11)
+  082BFFA40  7D6903A6             mtspr CTR,r11
+  082BFFA44  4E800421             bctrl
+  082BFFA48  4BFFFEC1             bl 0x82bff908
+LAB_82bffa4c:
+  082BFFA4C  7F83E378             or r3,r28,r28
+  082BFFA50  4BFFA271             bl 0x82bf9cc0
+  082BFFA54  7FC3F378             or r3,r30,r30
+  082BFFA58  38210080             addi r1,r1,0x80
+  082BFFA5C  4807EB1C             b 0x82c7e578
 
 ; 082BFF908  operator_delete  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/shared/memhlp.h:889)
   082BFF908  7D8802A6             mfspr r12,LR
   082BFF90C  4807EC19             bl 0x82c7e524
+  082BFF910  9421FF80             stwu r1,-0x80(r1)
+  082BFF914  8163FFFC             lwz r11,-0x4(r3)
+  082BFF918  3D4084DA             lis r10,-0x7b26
+  082BFF91C  8363FFF8             lwz r27,-0x8(r3)
+  082BFF920  7FCB1850             subf r30,r11,r3
+  082BFF924  3BEA6CB0             addi r31,r10,0x6cb0
+  082BFF928  3BBEFFF8             subi r29,r30,0x8
+  082BFF92C  387F0054             addi r3,r31,0x54
+  082BFF930  817EFFF8             lwz r11,-0x8(r30)
+  082BFF934  816B0004             lwz r11,0x4(r11)
+  082BFF938  3B8BFFF8             subi r28,r11,0x8
+  082BFF93C  480B9BC1             bl 0x82cb94fc
+  082BFF940  815EFFF8             lwz r10,-0x8(r30)
+  082BFF944  39600001             li r11,0x1
+  082BFF948  387F0054             addi r3,r31,0x54
+  082BFF94C  812A0000             lwz r9,0x0(r10)
+  082BFF950  810A0004             lwz r8,0x4(r10)
+  082BFF954  7D29E850             subf r9,r9,r29
+  082BFF958  80EA0008             lwz r7,0x8(r10)
+  082BFF95C  0CC80000             twllei r8,0x0
+  082BFF960  7D294396             divwu r9,r9,r8
+  082BFF964  7D6B4830             slw r11,r11,r9
+  082BFF968  7D6B3A78             xor r11,r11,r7
+  082BFF96C  916A0008             stw r11,0x8(r10)
+  082BFF970  480B9B7D             bl 0x82cb94ec
+  082BFF974  813F0010             lwz r9,0x10(r31)
+  082BFF978  576A147A             rlwinm r10,r27,0x2,0x11,0x1d
+  082BFF97C  397F0014             addi r11,r31,0x14
+  082BFF980  7D3C4850             subf r9,r28,r9
+  082BFF984  913F0010             stw r9,0x10(r31)
+  082BFF988  7D2A582E             lwzx r9,r10,r11
+  082BFF98C  7D3C4850             subf r9,r28,r9
+  082BFF990  7D2A592E             stwx r9,r10,r11
+  082BFF994  38210080             addi r1,r1,0x80
+  082BFF998  4807EBDC             b 0x82c7e574

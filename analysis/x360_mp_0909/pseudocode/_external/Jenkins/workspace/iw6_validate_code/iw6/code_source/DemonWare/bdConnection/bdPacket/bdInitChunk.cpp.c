@@ -17,11 +17,19 @@ undefined4 * bdInitChunk__bdInitChunk(undefined4 *param_1)
 
 // 082CA37B8  bdInitChunk::bdInitChunk  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdPacket/bdInitChunk.cpp:26)
 
-void bdInitChunk__bdInitChunk(void)
+undefined4 * bdInitChunk__bdInitChunk(undefined8 param_1,undefined4 param_2,undefined4 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined4 *puVar1;
+  
+  puVar1 = (undefined4 *)FUN_82c7e52c();
+  bdChunk__bdChunk(puVar1,3);
+  puVar1[4] = param_2;
+  puVar1[5] = 0;
+  *puVar1 = &PTR_bdInitChunk___scalar_deleting_destructor__822bfe50;
+  puVar1[8] = 0;
+  puVar1[9] = param_3;
+  return puVar1;
 }
 
 
@@ -51,21 +59,122 @@ undefined4 bdInitChunk__getInitTag(int param_1)
 
 // 082CA38E0  bdInitChunk::serialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdPacket/bdInitChunk.cpp:50)
 
-void bdInitChunk__serialize(void)
+undefined4 bdInitChunk__serialize(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined1 *puVar1;
+  bool bVar2;
+  int iVar3;
+  int iVar5;
+  undefined8 uVar4;
+  char cVar6;
+  undefined1 *puVar7;
+  int iVar8;
+  longlong lVar9;
+  undefined1 local_40 [2];
+  undefined2 local_3e;
+  undefined1 auStack_3c [2];
+  undefined1 auStack_3a [2];
+  undefined4 local_38;
+  undefined1 auStack_34 [4];
+  undefined1 auStack_30 [48];
+  
+  iVar5 = FUN_82c7e528();
+  local_38 = 0;
+  uVar4 = bdChunk__serialize();
+  local_38 = (undefined4)uVar4;
+  local_40[0] = (undefined1)*(undefined4 *)(iVar5 + 0x14);
+  cVar6 = bdBytePacker__appendBuffer(param_2,param_3,uVar4,&local_38,local_40,1);
+  local_3e = 0;
+  if (cVar6 != '\0') {
+    iVar8 = 0;
+    puVar7 = auStack_3a;
+    lVar9 = 2;
+    do {
+      iVar3 = iVar8 + -2;
+      iVar8 = iVar8 + 1;
+      puVar7 = puVar7 + -1;
+      *puVar7 = auStack_3c[iVar3];
+      lVar9 = lVar9 + -1;
+    } while (lVar9 != 0);
+    cVar6 = bdBytePacker__appendBuffer(param_2,param_3,local_38,&local_38,auStack_3c,2);
+    bVar2 = true;
+    if (cVar6 != '\0') goto LAB_82ca3994;
+  }
+  bVar2 = false;
+LAB_82ca3994:
+  if (bVar2) {
+    iVar8 = 0;
+    puVar7 = auStack_30;
+    lVar9 = 4;
+    do {
+      puVar1 = (undefined1 *)(iVar8 + iVar5 + 0x10);
+      iVar8 = iVar8 + 1;
+      puVar7 = puVar7 + -1;
+      *puVar7 = *puVar1;
+      lVar9 = lVar9 + -1;
+    } while (lVar9 != 0);
+    bdBytePacker__appendBuffer(param_2,param_3,local_38,&local_38,auStack_34,4);
+  }
+  return local_38;
 }
 
 
 // 082CA39E8  bdInitChunk::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdPacket/bdInitChunk.cpp:72)
 
-void bdInitChunk__deserialize(void)
+void bdInitChunk__deserialize(undefined8 param_1,undefined8 param_2,longlong param_3,uint *param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  bool bVar1;
+  int iVar2;
+  char cVar3;
+  uint uVar4;
+  byte local_40 [2];
+  undefined2 local_3e;
+  uint local_3c [15];
+  
+  iVar2 = FUN_82c7e524();
+  local_3c[0] = *param_4;
+  bVar1 = true;
+  if ((param_3 - (ulonglong)local_3c[0] & 0xffffffff) < 5) goto LAB_82ca3ae0;
+  uVar4 = 0;
+  cVar3 = bdChunk__deserialize(iVar2);
+  if (cVar3 == '\0') {
+LAB_82ca3a68:
+    bVar1 = false;
+  }
+  else {
+    cVar3 = bdBytePacker__removeBuffer(param_2,param_3,local_3c[0],local_3c,local_40,1);
+    if (cVar3 != '\0') {
+      uVar4 = (uint)local_40[0];
+    }
+    bVar1 = true;
+    if (cVar3 == '\0') goto LAB_82ca3a68;
+  }
+  *(uint *)(iVar2 + 0x14) = uVar4;
+  local_3e = 0;
+  if (bVar1) {
+    cVar3 = bdBytePacker__removeBasicType<unsigned_short>
+                      (param_2,param_3,local_3c[0],local_3c,&local_3e);
+    bVar1 = true;
+    if (cVar3 == '\0') goto LAB_82ca3aa8;
+  }
+  else {
+LAB_82ca3aa8:
+    bVar1 = false;
+  }
+  if (bVar1) {
+    cVar3 = bdBytePacker__removeBasicType<unsigned_int>
+                      (param_2,param_3,local_3c[0],local_3c,iVar2 + 0x10);
+    bVar1 = true;
+    if (cVar3 != '\0') goto LAB_82ca3ae0;
+  }
+  bVar1 = false;
+LAB_82ca3ae0:
+  if (bVar1) {
+    *param_4 = local_3c[0];
+  }
+  return;
 }
 
 

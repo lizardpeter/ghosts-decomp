@@ -45,7 +45,6 @@ undefined8 Entity_IsPlayer(char *param_1)
   undefined8 uVar1;
   
   if (param_1 == (char *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8206dec8,0x4b,0,0xffffffff82000bdc,0xffffffff82002f04);
   }
   if ((param_1[0xb4] == '\0') || (uVar1 = 1, *param_1 != '\x01')) {
@@ -57,11 +56,23 @@ undefined8 Entity_IsPlayer(char *param_1)
 
 // 082553C60  Player_CanCouldSeeSpawn  (game/actor_spawner.cpp:82)
 
-void Player_CanCouldSeeSpawn(void)
+void Player_CanCouldSeeSpawn(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int iVar1;
+  undefined1 auStack_40 [64];
+  
+  iVar1 = FUN_82a8cfd8();
+  if (*(short *)(iVar1 + 0x128) != DAT_8399410e) {
+    MyAssertHandler(0xffffffff8206dec8,0x55,0,0xffffffff82000bdc,0xffffffff82064c8c);
+  }
+  if (*(int *)(iVar1 + 0x114) == 0) {
+    MyAssertHandler(0xffffffff8206dec8,0x56,0,0xffffffff82000bdc,0xffffffff82064c78);
+  }
+  Sentient_GetEyePosition(*(undefined4 *)(iVar1 + 0x114),auStack_40);
+  PointCouldSeeSpawn(auStack_40,param_2 + 0xec,*(undefined2 *)(iVar1 + 0x84),
+                     *(undefined2 *)((int)param_2 + 0x84));
+  return;
 }
 
 
@@ -126,7 +137,6 @@ int SpawnActor(undefined8 param_1,undefined8 param_2,int param_3,int param_4)
       }
       else {
         if (*(int *)(iVar6 + 0x110) == 0) {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff8206dec8,0x92,0,0xffffffff82000bdc,0xffffffff8206dfb8);
         }
         piVar1 = *(int **)(iVar6 + 0x110);
@@ -190,11 +200,36 @@ void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)
 
 // 082554100  SpawnDrone  (game/actor_spawner.cpp:210)
 
-void SpawnDrone(void)
+undefined1 * SpawnDrone(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined8 uVar1;
+  undefined1 *puVar2;
+  
+  uVar1 = FUN_82a8cfdc();
+  puVar2 = (undefined1 *)G_Spawn();
+  G_DuplicateEntityFieldsForSpawn(puVar2,uVar1);
+  G_DuplicateScriptFields(puVar2,uVar1);
+  Scr_SetString(puVar2 + 0x132,param_2);
+  puVar2[0x127] = 0xb;
+  *puVar2 = 5;
+  *(undefined2 *)(puVar2 + 0x60) = 0x7ff;
+  *(uint *)(puVar2 + 0x138) = *(uint *)(puVar2 + 0x138) & 0xfffffffe;
+  InitDroneEntity(puVar2);
+  *(undefined4 *)(puVar2 + 0x1c) = *(undefined4 *)(puVar2 + 0xec);
+  *(undefined4 *)(puVar2 + 0x20) = *(undefined4 *)(puVar2 + 0xf0);
+  *(undefined4 *)(puVar2 + 0x24) = *(undefined4 *)(puVar2 + 0xf4);
+  *(undefined4 *)(puVar2 + 0x10) = 0;
+  *(undefined4 *)(puVar2 + 0x40) = *(undefined4 *)(puVar2 + 0xf8);
+  *(undefined4 *)(puVar2 + 0x44) = *(undefined4 *)(puVar2 + 0xfc);
+  *(undefined4 *)(puVar2 + 0x48) = *(undefined4 *)(puVar2 + 0x100);
+  *(undefined4 *)(puVar2 + 0x34) = 0;
+  Actor_RunAITypeScript(puVar2);
+  Scr_SetString(puVar2 + 0x128,DAT_8399412e);
+  Scr_SetString(puVar2 + 0x12a,DAT_8399412e);
+  AI_DropToFloor(puVar2);
+  SV_LinkEntity(puVar2);
+  return puVar2;
 }
 
 
@@ -208,7 +243,6 @@ void InitDroneEntity(int param_1)
   longlong lVar3;
   
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8206dec8,0xf9,0,0xffffffff82000bdc,0xffffffff82002f04);
   }
   puVar1 = (undefined4 *)(param_1 + 0xb4);
@@ -234,8 +268,8 @@ void G_DropActorSpawnersToFloor(void)
 {
   int iVar1;
   int iVar2;
-  int iVar3;
-  undefined4 *puVar4;
+  undefined4 *puVar3;
+  int iVar4;
   int iVar5;
   int iVar6;
   char *pcVar7;
@@ -245,36 +279,34 @@ void G_DropActorSpawnersToFloor(void)
   undefined4 local_2070 [2076];
   
   FUN_82a8cfc0();
-  iVar5 = 0;
+  iVar4 = 0;
   iVar6 = 0;
   if (0 < DAT_83828744) {
-    iVar3 = 0;
-    puVar4 = local_2070;
+    iVar5 = 0;
+    puVar3 = local_2070;
     do {
-      iVar2 = iVar3 + DAT_83828740;
+      iVar2 = iVar5 + DAT_83828740;
       if (*(char *)(iVar2 + 0xb4) != (&DAT_83827f38)[iVar6]) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff8206dec8,0x113,0,0xffffffff82000bdc,0xffffffff82064d48);
       }
       if ((&DAT_83827f38)[iVar6] != '\0') {
-        *puVar4 = *(undefined4 *)(iVar2 + 0xd0);
+        *puVar3 = *(undefined4 *)(iVar2 + 0xd0);
         iVar1 = Path_IsDynamicBlockingEntity(iVar2);
         if (iVar1 != 0) {
           *(undefined4 *)(iVar2 + 0xd0) = 0;
         }
       }
       iVar6 = iVar6 + 1;
-      iVar3 = iVar3 + 0x270;
-      puVar4 = puVar4 + 1;
+      iVar5 = iVar5 + 0x270;
+      puVar3 = puVar3 + 1;
     } while (iVar6 < DAT_83828744);
   }
   iVar6 = 0;
   if (0 < DAT_83828744) {
-    iVar3 = 0;
+    iVar5 = 0;
     do {
-      pcVar7 = (char *)(iVar3 + DAT_83828740);
+      pcVar7 = (char *)(iVar5 + DAT_83828740);
       if (pcVar7[0xb4] != (&DAT_83827f38)[iVar6]) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff8206dec8,0x11e,0,0xffffffff82000bdc,0xffffffff82064d48);
       }
       if (((&DAT_83827f38)[iVar6] != '\0') && (*pcVar7 == '\x0e')) {
@@ -289,23 +321,23 @@ void G_DropActorSpawnersToFloor(void)
         }
       }
       iVar6 = iVar6 + 1;
-      iVar3 = iVar3 + 0x270;
+      iVar5 = iVar5 + 0x270;
     } while (iVar6 < DAT_83828744);
   }
   iVar6 = 0;
   if (0 < DAT_83828744) {
-    puVar4 = local_2070;
+    puVar3 = local_2070;
     do {
-      if (*(char *)(iVar5 + DAT_83828740 + 0xb4) != (&DAT_83827f38)[iVar6]) {
-                    /* WARNING: Subroutine does not return */
+      iVar5 = iVar4 + DAT_83828740;
+      if (*(char *)(iVar5 + 0xb4) != (&DAT_83827f38)[iVar6]) {
         MyAssertHandler(0xffffffff8206dec8,0x131,0,0xffffffff82000bdc,0xffffffff82064d48);
       }
       if ((&DAT_83827f38)[iVar6] != '\0') {
-        *(undefined4 *)(iVar5 + DAT_83828740 + 0xd0) = *puVar4;
+        *(undefined4 *)(iVar5 + 0xd0) = *puVar3;
       }
       iVar6 = iVar6 + 1;
-      iVar5 = iVar5 + 0x270;
-      puVar4 = puVar4 + 1;
+      iVar4 = iVar4 + 0x270;
+      puVar3 = puVar3 + 1;
     } while (iVar6 < DAT_83828744);
   }
   return;
@@ -314,10 +346,40 @@ void G_DropActorSpawnersToFloor(void)
 
 // 082553A48  SP_actor_spawner  (game/actor_spawner.cpp:319)
 
-void SP_actor_spawner(void)
+undefined8 SP_actor_spawner(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  undefined1 *puVar1;
+  int iVar2;
+  undefined4 *puVar3;
+  int iVar4;
+  
+  puVar1 = (undefined1 *)FUN_82a8cfd0();
+  if (DAT_8382878c == '\0') {
+    MyAssertHandler(0xffffffff8206dec8,0x142,0,0xffffffff82000bdc,0xffffffff8206df1c);
+  }
+  *(undefined4 *)(puVar1 + 0x140) = 0;
+  *(undefined4 *)(puVar1 + 0xd0) = 0;
+  puVar1[0xb2] = 1;
+  *puVar1 = 0xe;
+  *(undefined4 *)(puVar1 + 0x164) = 0xffffffff;
+  *(undefined4 *)(puVar1 + 0x160) = 0;
+  if (*(int *)(puVar1 + 0x16c) == 0) {
+    *(undefined4 *)(puVar1 + 0x16c) = 1;
+    iVar4 = 0;
+    if (0 < DAT_83828790) {
+      puVar3 = &DAT_83828794;
+      do {
+        iVar2 = I_stricmp(*puVar3,0xffffffff82012270);
+        if (iVar2 == 0) {
+          *(undefined4 *)(puVar1 + 0x16c) = 0;
+          return 1;
+        }
+        iVar4 = iVar4 + 1;
+        puVar3 = puVar3 + 2;
+      } while (iVar4 < DAT_83828790);
+    }
+  }
+  return 1;
 }
 

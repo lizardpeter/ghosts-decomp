@@ -2,10 +2,45 @@
 
 // 082A87F08  mp_montgomery_calc_normalization  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtommath-0.41/bn_mp_montgomery_calc_normalization.c:25)
 
-void mp_montgomery_calc_normalization(void)
+undefined8 mp_montgomery_calc_normalization(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined8 uVar1;
+  longlong lVar2;
+  uint uVar4;
+  undefined8 uVar3;
+  int iVar5;
+  
+  uVar1 = FUN_82a8cfdc();
+  lVar2 = mp_count_bits(param_2);
+  uVar4 = (uint)lVar2;
+  lVar2 = lVar2 + ((longlong)((int)uVar4 / 0x1c + ((int)uVar4 >> 0x1f)) + (ulonglong)(uVar4 >> 0x1f)
+                  ) * -0x1c;
+  if ((int)*(uint *)param_2 < 2) {
+    mp_set(uVar1,1);
+    lVar2 = 1;
+  }
+  else {
+    uVar3 = mp_2expt(uVar1,(ulonglong)*(uint *)param_2 * 0x1c + lVar2 + -0x1d);
+    if ((int)uVar3 != 0) {
+      return uVar3;
+    }
+  }
+  lVar2 = lVar2 + -1;
+  iVar5 = (int)lVar2;
+  while( true ) {
+    if (0x1b < iVar5) {
+      return 0;
+    }
+    uVar3 = mp_mul_2(uVar1,uVar1);
+    if ((int)uVar3 != 0) break;
+    iVar5 = mp_cmp_mag(uVar1,param_2);
+    if ((iVar5 != -1) && (uVar3 = s_mp_sub(uVar1,param_2,uVar1), (int)uVar3 != 0)) {
+      return uVar3;
+    }
+    lVar2 = lVar2 + 1;
+    iVar5 = (int)lVar2;
+  }
+  return uVar3;
 }
 

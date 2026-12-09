@@ -6,8 +6,8 @@ void R_ProfBeginNamedEvent(ulonglong param_1,undefined8 param_2)
 
 {
   if ((param_1 & 0xffffffff) == (ulonglong)DAT_8459c188) {
-                    /* WARNING: Subroutine does not return */
     PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff);
+    return;
   }
   D3DDevice__PixBeginNamedEvent(param_1,0xffffffffffffffff,param_2);
   return;
@@ -24,6 +24,20 @@ void R_ProfEndNamedEvent(int param_1)
     return;
   }
   D3DDevice_PixEndNamedEvent();
+  return;
+}
+
+
+// 0822B8860  R_ProfSetMarker  (gfx_d3d/r_profile.cpp:28)
+
+void R_ProfSetMarker(ulonglong param_1,undefined8 param_2)
+
+{
+  if ((param_1 & 0xffffffff) == (ulonglong)DAT_8459c188) {
+    PIXSetMarker(0xffffffffffffffff);
+    return;
+  }
+  D3DDevice__PixSetMarker(param_1,0xffffffffffffffff,param_2);
   return;
 }
 

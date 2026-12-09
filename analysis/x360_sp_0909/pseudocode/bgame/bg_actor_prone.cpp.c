@@ -29,6 +29,49 @@ undefined8 BG_ActorIsProne(char *param_1,int param_2)
 }
 
 
+// 0827ED738  BG_ActorGoalIsProne  (bgame/bg_actor_prone.cpp:58)
+
+undefined8 BG_ActorGoalIsProne(char *param_1)
+
+{
+  if ((((param_1[2] != '\0') && (*param_1 == '\0')) && (param_1[1] == '\0')) &&
+     (-1 < *(int *)(param_1 + 8))) {
+    return 1;
+  }
+  return 0;
+}
+
+
+// 0827ED778  BG_GetActorProneFraction  (bgame/bg_actor_prone.cpp:71)
+
+double BG_GetActorProneFraction(int param_1,int param_2)
+
+{
+  int iVar1;
+  int iVar2;
+  
+  if (*(char *)(param_1 + 2) != '\0') {
+    iVar1 = *(int *)(param_1 + 8);
+    if (iVar1 == 0) {
+      return 1.0;
+    }
+    iVar2 = *(int *)(param_1 + 4);
+    if (-1 < iVar1) {
+      if (iVar2 + iVar1 < param_2) {
+        *(undefined4 *)(param_1 + 8) = 0;
+        return 1.0;
+      }
+      return (double)((float)(longlong)(param_2 - iVar2) / (float)(longlong)iVar1);
+    }
+    if (param_2 <= iVar2 - iVar1) {
+      return (double)(1.0 - (float)(longlong)(param_2 - iVar2) / (float)(longlong)-iVar1);
+    }
+    *(undefined1 *)(param_1 + 2) = 0;
+  }
+  return 0.0;
+}
+
+
 // 082ABE7E0  `dynamic_initializer_for_'COSINE_MELEE_ORIENT_ANGLE''  (bgame/bg_public.h:195)
 
 void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)

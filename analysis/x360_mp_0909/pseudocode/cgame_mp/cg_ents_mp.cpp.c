@@ -2,11 +2,19 @@
 
 // 0824A13A8  Com_GetPrimaryLight  (qcommon/com_bsp_api.h:47)
 
-void Com_GetPrimaryLight(void)
+longlong Com_GetPrimaryLight(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  ulonglong uVar1;
+  
+  uVar1 = FUN_82c7e52c();
+  if (DAT_83be8bd8 == 0) {
+    MyAssertHandler(0xffffffff8204d060,0x30,0,0xffffffff82000c0c,0xffffffff8200682c);
+  }
+  if ((ulonglong)DAT_83be8bdc <= (uVar1 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff8204d060,0x31,0,0xffffffff8204d0c0,uVar1);
+  }
+  return (uVar1 + (uVar1 & 0x3fffffff) * 4 & 0xfffffff) * 0x10 + (ulonglong)DAT_83be8be0;
 }
 
 
@@ -33,31 +41,124 @@ void CG_CalcLightingOrigin(int param_1,undefined8 param_2,undefined8 param_3)
 
 // 0824A6678  CG_PreProcess_GetDObj_General  (cgame_mp/cg_ents_mp.cpp:102)
 
-void CG_PreProcess_GetDObj_General(void)
+void CG_PreProcess_GetDObj_General(undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  uint uVar1;
+  undefined8 uVar2;
+  int iVar3;
+  
+  uVar2 = FUN_82c7e528();
+  if (*(int *)(param_2 + 200) == 6) {
+    if (*(int *)(param_2 + 0x134) != 0) {
+      MyAssertHandler(0xffffffff8204d180,0x6f,0,0xffffffff82001044,0xffffffff8204df40,
+                      0xffffffff8204df6c);
+    }
+    uVar1 = *(uint *)(param_2 + 0x11c);
+  }
+  else {
+    uVar1 = *(uint *)(param_2 + 0x150);
+  }
+  if (0x3ff < uVar1) {
+    MyAssertHandler(0xffffffff8204d180,0x77,0,0xffffffff8204df08,uVar1,0x400);
+  }
+  iVar3 = CG_GetLocalClientStaticGlobals(uVar2);
+  CG_PreProcess_GetDObj
+            (uVar2,*(undefined4 *)(param_2 + 0xc4),*(undefined4 *)(param_2 + 200),
+             *(undefined4 *)((uVar1 + 0x65) * 4 + iVar3),0);
+  return;
 }
 
 
 // 0824A6740  CG_General  (cgame_mp/cg_ents_mp.cpp:132)
 
-void CG_General(void)
+void CG_General(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  undefined8 uVar2;
+  ulonglong uVar3;
+  undefined8 in_r8;
+  undefined1 auStack_40 [64];
+  
+  uVar2 = FUN_82c7e528();
+  iVar1 = (int)param_2;
+  if ((*(uint *)(iVar1 + 0xcc) & 0x20) == 0) {
+    uVar3 = CG_PreProcess_GetDObj_General();
+    if ((uVar3 & 0xffffffff) != 0) {
+      CG_CalcLightingOrigin(param_2,uVar3,auStack_40);
+      uVar2 = CG_GetLocalClientGlobals(uVar2);
+      uVar2 = CG_GetRenderFlagForRefEntity
+                        (uVar2,*(undefined4 *)(iVar1 + 0xcc),*(uint *)(iVar1 + 0x158) >> 0x15 & 0x1f
+                        );
+      R_AddDObjToScene(0,uVar3,param_2,*(undefined4 *)(iVar1 + 0xc4),uVar2,auStack_40,in_r8,0);
+    }
+  }
+  return;
 }
 
 
 // 0824A67D0  CG_Item  (cgame_mp/cg_ents_mp.cpp:164)
 
-void CG_Item(void)
+void CG_Item(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  uint uVar1;
+  int iVar2;
+  uint uVar3;
+  uint uVar4;
+  undefined8 uVar5;
+  int iVar7;
+  ulonglong uVar6;
+  undefined4 *puVar8;
+  uint uVar9;
+  char local_460 [8];
+  undefined4 local_458;
+  undefined4 local_454;
+  float local_450;
+  undefined1 auStack_440 [1088];
+  
+  uVar5 = FUN_82c7e520();
+  iVar2 = (int)param_2;
+  puVar8 = (undefined4 *)(iVar2 + 0xc4);
+  if (((*(uint *)(iVar2 + 0xcc) & 0x20) == 0) && (iVar7 = CG_IsItemPickupPredicted(), iVar7 == 0)) {
+    uVar1 = *(uint *)(iVar2 + 0x188);
+    uVar3 = uVar1 & 0xff;
+    if (((uVar1 & 0xff) == 0) || (0xed < uVar3)) {
+      MyAssertHandler(0xffffffff8204d180,0xbb,0,0xffffffff8204dfd0,uVar3,1,0xed);
+    }
+    iVar7 = BG_WeaponDef(uVar1,0);
+    uVar4 = uVar1 >> 6 & 0xfc;
+    uVar9 = uVar1 >> 8 & 0x3f;
+    if ((*(int *)(*(int *)(iVar7 + 0x208) + uVar4) == 0) && ((uVar1 >> 8 & 0x3f) != 0)) {
+      uVar9 = -(uint)(*(int *)(*(int *)(iVar7 + 0x14) + uVar4 + -4) == 0) & uVar9;
+    }
+    if (*(int *)(uVar9 * 4 + *(int *)(iVar7 + 0x208)) == 0) {
+      uVar5 = BG_GetWeaponName(uVar1,auStack_440,0x400);
+      Com_PrintError(0x11,0xffffffff8204df90,uVar3,uVar9,uVar5);
+    }
+    else {
+      uVar6 = CG_PreProcess_Weapon_GetDObj(uVar5,*puVar8,uVar1,local_460);
+      if ((uVar6 & 0xffffffff) != 0) {
+        if ((local_460[0] != '\0') ||
+           (iVar7 = CG_CheckDObjWeaponID(uVar5,*puVar8,*(undefined4 *)(iVar2 + 0x188)), iVar7 == 0))
+        {
+          BG_UpdateWeaponHidePartBitsForDObj(uVar6,uVar1,0);
+          BG_SetWeaponIronSights(uVar1,uVar6,0);
+          CG_SetDObjWeaponID(uVar5,*puVar8,uVar1);
+        }
+        local_458 = *(undefined4 *)(iVar2 + 0x14);
+        local_454 = *(undefined4 *)(iVar2 + 0x18);
+        local_450 = *(float *)(iVar2 + 0x1c) + 4.0;
+        uVar5 = CG_GetLocalClientGlobals(uVar5);
+        uVar5 = CG_GetRenderFlagForRefEntity
+                          (uVar5,*(undefined4 *)(iVar2 + 0xcc),
+                           *(uint *)(iVar2 + 0x158) >> 0x15 & 0x1f);
+        R_AddDObjToScene(0,uVar6,param_2,*puVar8,uVar5,&local_458,0xffffffff82000000,0);
+      }
+    }
+  }
+  return;
 }
 
 
@@ -70,6 +171,33 @@ void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)
   
   dVar1 = cos(1.0471975803375244);
   DAT_82fbb894 = (float)dVar1;
+  return;
+}
+
+
+// 0824A2DD8  CG_AddEntityLoopSound  (cgame_mp/cg_ents_mp.cpp:223)
+
+void CG_AddEntityLoopSound(undefined8 param_1,int param_2)
+
+{
+  int iVar1;
+  float *pfVar2;
+  float local_30;
+  float local_2c;
+  float local_28;
+  
+  if (*(int *)(param_2 + 0x15c) == 0xffffff) {
+    iVar1 = R_GetBrushModel(*(undefined4 *)(param_2 + 0x150));
+    pfVar2 = &local_30;
+    local_30 = *(float *)(iVar1 + 0x18) + *(float *)(param_2 + 0x14);
+    local_2c = *(float *)(param_2 + 0x18) + *(float *)(iVar1 + 0x1c);
+    local_28 = *(float *)(param_2 + 0x1c) + *(float *)(iVar1 + 0x20);
+  }
+  else {
+    pfVar2 = (float *)(param_2 + 0x14);
+  }
+  CG_PlaySoundAliasByName
+            (param_1,*(undefined4 *)(param_2 + 0xc4),pfVar2,*(undefined4 *)(param_2 + 0x148));
   return;
 }
 
@@ -95,45 +223,43 @@ void CG_Player_PreControllers(undefined8 param_1,undefined8 param_2,longlong par
   uVar1 = *(uint *)(iVar3 + 200);
   *(char *)(iVar3 + 2) = (char)uVar1;
   if ((uVar1 & 0xff) != uVar1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8204d180,0x100,0,0xffffffff82000c0c,0xffffffff8204d150);
   }
-  if (*(uint *)(iVar3 + 0x154) < 0x24) {
-    iVar5 = *(int *)(iVar3 + 0x154) * 0x59c + iVar2;
-    iVar6 = iVar5 + 0xbf97c;
-    if (*(int *)(iVar5 + 0xbf980) == 0) {
-      *(undefined4 *)(iVar3 + 0x2c) = 0;
+  if (0x23 < *(uint *)(iVar3 + 0x154)) {
+    MyAssertHandler(0xffffffff8204d180,0x102,0,0xffffffff8204d110,*(uint *)(iVar3 + 0x154),0x24);
+  }
+  iVar5 = *(int *)(iVar3 + 0x154) * 0x59c + iVar2;
+  iVar6 = iVar5 + 0xbf97c;
+  if (*(int *)(iVar5 + 0xbf980) == 0) {
+    *(undefined4 *)(iVar3 + 0x2c) = 0;
+  }
+  else {
+    *(undefined4 *)(iVar5 + 0xbfdd8) = *(undefined4 *)(iVar3 + 0x120);
+    *(undefined4 *)(iVar5 + 0xbfddc) = *(undefined4 *)(iVar3 + 0x124);
+    if (*(int *)(iVar5 + 0xbfdc4) == 0) {
+      uVar4 = BG_GetLegsAnimation(lVar7);
+      *(undefined4 *)(iVar5 + 0xbfdcc) = uVar4;
+      uVar4 = BG_GetTorsoAnimation(lVar7);
+      *(undefined4 *)(iVar5 + 0xbfdd0) = uVar4;
+      BG_Player_DoControllersSetup(lVar7,iVar6,*(undefined4 *)(iVar2 + 0x6d204));
+      ppuVar8 = &PTR_DAT_82d08d64;
+      lVar7 = 0;
+      do {
+        DObjGetBoneIndex(param_2,*(undefined2 *)*ppuVar8,param_3 + 0x30 + lVar7);
+        ppuVar8 = ppuVar8 + 1;
+        lVar7 = lVar7 + 1;
+      } while ((int)ppuVar8 < -0x7d2f728c);
+      *(int *)(iVar3 + 0x2c) = iVar5 + 0xbfe18;
+      *(undefined1 *)(iVar3 + 0x34) = 1;
     }
     else {
-      *(undefined4 *)(iVar5 + 0xbfdd8) = *(undefined4 *)(iVar3 + 0x120);
-      *(undefined4 *)(iVar5 + 0xbfddc) = *(undefined4 *)(iVar3 + 0x124);
-      if (*(int *)(iVar5 + 0xbfdc4) == 0) {
-        uVar4 = BG_GetLegsAnimation(lVar7);
-        *(undefined4 *)(iVar5 + 0xbfdcc) = uVar4;
-        uVar4 = BG_GetTorsoAnimation(lVar7);
-        *(undefined4 *)(iVar5 + 0xbfdd0) = uVar4;
-        BG_Player_DoControllersSetup(lVar7,iVar6,*(undefined4 *)(iVar2 + 0x6d204));
-        ppuVar8 = &PTR_DAT_82d08d64;
-        lVar7 = 0;
-        do {
-          DObjGetBoneIndex(param_2,*(undefined2 *)*ppuVar8,param_3 + 0x30 + lVar7);
-          ppuVar8 = ppuVar8 + 1;
-          lVar7 = lVar7 + 1;
-        } while ((int)ppuVar8 < -0x7d2f728c);
-        *(int *)(iVar3 + 0x2c) = iVar5 + 0xbfe18;
-        *(undefined1 *)(iVar3 + 0x34) = 1;
-      }
-      else {
-        iVar3 = BG_AnimationState_LerpControllers(lVar7,iVar6,*(undefined4 *)(iVar2 + 0x6d204));
-        if (iVar3 != 0) {
-          BG_AnimationState_SetPlayerInfo(lVar7,param_2,iVar6,param_3 + 0x2c);
-        }
+      iVar3 = BG_AnimationState_LerpControllers(lVar7,iVar6,*(undefined4 *)(iVar2 + 0x6d204));
+      if (iVar3 != 0) {
+        BG_AnimationState_SetPlayerInfo(lVar7,param_2,iVar6,param_3 + 0x2c);
       }
     }
-    return;
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff8204d180,0x102,0,0xffffffff8204d110,*(uint *)(iVar3 + 0x154),0x24);
+  return;
 }
 
 
@@ -161,21 +287,17 @@ void CG_Turret_PreControllers(undefined8 param_1,ulonglong param_2,ulonglong par
   FUN_82c7e518();
   uVar3 = FUN_82c7e980();
   if ((param_3 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8204d180,0x137,0,0xffffffff82000c0c,0xffffffff82001e50);
   }
   iVar2 = (int)param_3;
   if (*(int *)(iVar2 + 200) != 0xb) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8204d180,0x138,0,0xffffffff82000c0c,0xffffffff820491a0);
   }
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8204d180,0x139,0,0xffffffff82000c0c,0xffffffff82002e30);
   }
   iVar4 = DObjGetTree(param_2);
   if (iVar4 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8204d180,0x13a,0,0xffffffff82000c0c,0xffffffff8204d744);
   }
   *(undefined1 *)(iVar2 + 0x38) = 0;
@@ -211,7 +333,6 @@ void CG_Turret_PreControllers(undefined8 param_1,ulonglong param_2,ulonglong par
               dVar11);
   iVar5 = BG_WeaponDef(*(undefined4 *)(iVar2 + 0x188),0);
   if (iVar5 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8204d180,0x14f,1,0xffffffff82000c0c,0xffffffff82025a54);
   }
   if (*(char *)(iVar5 + 0x82f) != '\0') {
@@ -252,21 +373,88 @@ void CG_Turret_PreControllers(undefined8 param_1,ulonglong param_2,ulonglong par
 
 // 0824A69A8  CG_Turret  (cgame_mp/cg_ents_mp.cpp:373)
 
-void CG_Turret(void)
+void CG_Turret(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int iVar1;
+  undefined8 uVar2;
+  ulonglong uVar3;
+  char cVar7;
+  int iVar6;
+  undefined8 uVar4;
+  ulonglong uVar5;
+  longlong lVar8;
+  int *piVar9;
+  undefined4 local_40;
+  undefined4 local_3c;
+  float local_38;
+  
+  uVar2 = FUN_82c7e524();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8204d180,0x17c,0,0xffffffff82000c0c,0xffffffff82001e50);
+  }
+  iVar1 = (int)param_2;
+  if ((*(uint *)(iVar1 + 0x1c4) & 1) != 0) {
+    lVar8 = param_2 + 0xc4;
+    if (lVar8 == 0) {
+      MyAssertHandler(0xffffffff8204d180,0x181,0,0xffffffff82000c0c,0xffffffff8204e014);
+    }
+    if (((*(uint *)(iVar1 + 0xcc) & 0x20) == 0) &&
+       (uVar3 = CG_PreProcess_GetDObj_General(uVar2,param_2), (uVar3 & 0xffffffff) != 0)) {
+      CG_Turret_PreControllers(uVar2,uVar3,param_2);
+      CG_Turret_UpdateBarrelSpinSound(uVar2,param_2);
+      CG_Turret_UpdateBarrelSpinRumble(uVar2,param_2);
+      CG_Turret_UpdateHeat(uVar2,param_2);
+      cVar7 = CG_PlayerUsingScopedTurret(uVar2);
+      piVar9 = (int *)lVar8;
+      if ((cVar7 != '\0') &&
+         ((iVar6 = CG_GetLocalClientGlobals(uVar2), *(int *)(iVar6 + 0x6d224) == 0 &&
+          (iVar6 = CG_GetLocalClientGlobals(uVar2), *(int *)(iVar6 + 0x1e8) == *piVar9)))) {
+        return;
+      }
+      Turret_PlaceSentry_Client(0xbff0000000000000,uVar2,lVar8,param_2 + 0x14,param_2 + 0x20);
+      local_40 = *(undefined4 *)(iVar1 + 0x14);
+      local_3c = *(undefined4 *)(iVar1 + 0x18);
+      local_38 = *(float *)(iVar1 + 0x1c) + 32.0;
+      uVar4 = CG_GetLocalClientGlobals(uVar2);
+      uVar5 = CG_GetRenderFlagForRefEntity
+                        (uVar4,*(undefined4 *)(iVar1 + 0xcc),*(uint *)(iVar1 + 0x158) >> 0x15 & 0x1f
+                        );
+      R_AddDObjToScene(0,uVar3,param_2,*piVar9,uVar5 | 0x1000,&local_40,0xffffffff82000000,0);
+      Compass_TurretUpdateInfo(uVar2,param_2);
+      if (((*(uint *)(iVar1 + 0xcc) & 0x10000) != 0) ||
+         (cVar7 = CG_LaserForceOnEnabled(), cVar7 != '\0')) {
+        CG_LaserAdd(uVar2,*piVar9);
+      }
+    }
+  }
+  return;
 }
 
 
 // 0824A15C8  JavelinSoftLaunch  (cgame_mp/cg_ents_mp.cpp:432)
 
-void JavelinSoftLaunch(void)
+longlong JavelinSoftLaunch(undefined8 param_1,int param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined8 uVar1;
+  int iVar4;
+  longlong lVar2;
+  ulonglong uVar3;
+  ulonglong uVar5;
+  
+  uVar1 = FUN_82c7e52c();
+  iVar4 = BG_WeaponDef(uVar1,0);
+  if (*(int *)(iVar4 + 0x5c0) == 3) {
+    uVar3 = BG_ProjIgnitionDelay(uVar1,0);
+    uVar5 = param_3 - (ulonglong)*(uint *)(param_2 + 0x54);
+    lVar2 = ((uVar5 & 0xffffffff) >> 0x1f) + (longlong)((int)uVar3 >> 0x1f) +
+            (ulonglong)(uVar5 <= uVar3);
+  }
+  else {
+    lVar2 = 0;
+  }
+  return lVar2;
 }
 
 
@@ -292,11 +480,62 @@ bool ShouldWarnForStick(undefined8 param_1,undefined8 param_2)
 
 // 0824A31F8  CG_UpdateScramblerEffect  (cgame_mp/cg_ents_mp.cpp:464)
 
-void CG_UpdateScramblerEffect(void)
+void CG_UpdateScramblerEffect(undefined8 param_1,ulonglong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  float fVar1;
+  float fVar2;
+  float *pfVar3;
+  float fVar4;
+  float fVar5;
+  bool bVar6;
+  int iVar7;
+  int iVar8;
+  ulonglong uVar9;
+  int iVar10;
+  
+  uVar9 = FUN_82c7e524();
+  if (1 < (uVar9 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff8204d180,0x1d6,0,0xffffffff82000ff8,uVar9,2);
+  }
+  if (0x23 < (param_2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff8204d180,0x1d8,0,0xffffffff820493dc,param_2,0x24);
+  }
+  iVar10 = CG_GetLocalClientGlobals(uVar9);
+  if (0x23 < *(uint *)(iVar10 + 0x2eb4)) {
+    MyAssertHandler(0xffffffff8204d180,0x1db,0,0xffffffff82002770,*(uint *)(iVar10 + 0x2eb4),0x24);
+  }
+  iVar7 = *(int *)(iVar10 + 0x2eb4) * 0x59c + iVar10;
+  iVar8 = (int)param_2 * 0x59c + iVar10;
+  if (*(int *)(iVar7 + 0xbf980) != 0) {
+    if (*(int *)(iVar8 + 0xbf980) != 0) {
+      if ((*(int *)(iVar7 + 0xbf988) == 0) ||
+         (bVar6 = true, *(int *)(iVar7 + 0xbf988) != *(int *)(iVar8 + 0xbf988))) {
+        bVar6 = false;
+      }
+      if ((!bVar6) && (*(int *)(iVar10 + 0x2eb4) != (int)param_2)) {
+        pfVar3 = (float *)param_3;
+        fVar2 = *(float *)(iVar10 + 0x24) - pfVar3[2];
+        fVar4 = *(float *)(iVar10 + 0x1c) - *pfVar3;
+        fVar5 = *(float *)(iVar10 + 0x20) - pfVar3[1];
+        fVar1 = *(float *)(iVar10 + 0xd2928);
+        fVar2 = SQRT(fVar5 * fVar5 + fVar4 * fVar4 + fVar2 * fVar2);
+        if ((fVar1 < 0.0) || (fVar2 < fVar1)) {
+          *(float *)(iVar10 + 0xd2928) = fVar2;
+        }
+      }
+      if ((*(int *)(iVar7 + 0xbf988) == 0) ||
+         (bVar6 = true, *(int *)(iVar7 + 0xbf988) != *(int *)(iVar8 + 0xbf988))) {
+        bVar6 = false;
+      }
+      if (bVar6) {
+        CG_CompassUpdateScrambler(uVar9,param_2,param_3);
+      }
+      return;
+    }
+    return;
+  }
+  return;
 }
 
 
@@ -316,21 +555,17 @@ void CG_UpdatePortableRadarEffect
   
   uVar5 = FUN_82c7e518();
   if (1 < (uVar5 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8204d180,0x1fb,0,0xffffffff82000ff8,uVar5,2);
   }
   if (0x7ff < (param_2 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8204d180,0x1fc,0,0xffffffff8204d758,param_2,0x800);
   }
   if (0x23 < (param_3 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8204d180,0x1fd,0,0xffffffff820493dc,param_3,0x24);
   }
   lVar6 = CG_GetLocalClientGlobals(uVar5);
   iVar1 = (int)lVar6;
   if (0x23 < *(uint *)(iVar1 + 0x2eb4)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8204d180,0x200,0,0xffffffff82002770,*(uint *)(iVar1 + 0x2eb4),0x24);
   }
   iVar3 = *(int *)(iVar1 + 0x2eb4) * 0x59c + iVar1;
@@ -342,7 +577,6 @@ void CG_UpdatePortableRadarEffect
     return;
   }
   if (lVar6 == -0x97c) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82000ee8,0x52,0,0xffffffff82000c0c,0xffffffff82000edc);
   }
   if (((*(uint *)(iVar1 + 0x980) & 0x4000) == 0) && (*(int *)(iVar1 + 0x228) != 0)) {
@@ -494,11 +728,14 @@ void CG_Missile(undefined8 param_1,longlong param_2)
 
 // 0824A3570  CG_UpdateBModelWorldBounds  (cgame_mp/cg_ents_mp.cpp:692)
 
+/* WARNING: Control flow encountered bad instruction data */
+
 void CG_UpdateBModelWorldBounds(void)
 
 {
-                    /* WARNING: Subroutine does not return */
   FUN_82c7e508();
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
 }
 
 
@@ -516,7 +753,6 @@ undefined8 AnyLocalPlayersIsWeaponLinkedToEnt(void)
   
   iVar2 = FUN_82c7e504();
   if (iVar2 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8204d180,0x2dc,0,0xffffffff82000c0c,0xffffffff82001e50);
   }
   uVar6 = 0;
@@ -526,16 +762,13 @@ undefined8 AnyLocalPlayersIsWeaponLinkedToEnt(void)
     cVar3 = CL_IsLocalClientActive(uVar6);
     if (cVar3 != '\0') {
       if (DAT_82fcd758 == 0) {
-        if ((uVar6 & 0xffffffff) < 2) {
-          uVar1 = va(0xffffffff82001058,*puVar5,uVar6);
-                    /* WARNING: Subroutine does not return */
-          MyAssertHandler(0xffffffff82008ec0,0x827,0,0xffffffff82001044,0xffffffff8200104c,uVar1);
+        if (1 < (uVar6 & 0xffffffff)) {
+          MyAssertHandler(0xffffffff82000f98,0x54f,0,0xffffffff82000ff8,uVar6,2);
         }
-                    /* WARNING: Subroutine does not return */
-        MyAssertHandler(0xffffffff82000f98,0x54f,0,0xffffffff82000ff8,uVar6,2);
+        uVar1 = va(0xffffffff82001058,*puVar5,uVar6);
+        MyAssertHandler(0xffffffff82008ec0,0x827,0,0xffffffff82001044,0xffffffff8200104c,uVar1);
       }
       if (1 < (uVar6 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff82008ec0,0x829,0,0xffffffff82000ff8,uVar6,2);
       }
       if (((*(uint *)(iVar4 + DAT_82fcd758 + 0x14) & 4) != 0) &&
@@ -572,7 +805,6 @@ void CG_ScriptMover(undefined8 param_1,ulonglong param_2)
   
   uVar2 = FUN_82c7e518();
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8204d180,0x2fc,0,0xffffffff82000c0c,0xffffffff82001e50);
   }
   iVar7 = (int)param_2;
@@ -592,7 +824,6 @@ void CG_ScriptMover(undefined8 param_1,ulonglong param_2)
         if ((uVar4 & 0xffffffff) == 0) {
           if (*(int *)(iVar7 + 0x15c) == 0xffffff) {
             if (*(int *)(iVar7 + 0x134) != 0) {
-                    /* WARNING: Subroutine does not return */
               MyAssertHandler(0xffffffff8204d180,0x32e,0,0xffffffff82000c0c,0xffffffff8204e018);
             }
             uVar2 = CG_GetRenderFlagForRefEntity
@@ -624,7 +855,6 @@ void CG_ScriptMover(undefined8 param_1,ulonglong param_2)
       ScriptableCl_UpdateSharedInstance(uVar2,local_60[0],*puVar9);
       uVar4 = Com_GetClientDObj(*puVar9,uVar2);
       if ((uVar4 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff8204d180,0x309,0,0xffffffff82000c0c,0xffffffff82002e30);
       }
       uVar5 = CG_GetRenderFlagForRefEntity
@@ -644,11 +874,73 @@ void CG_ScriptMover(undefined8 param_1,ulonglong param_2)
 
 // 0824A3898  CG_InterpolateAdvancedTrajectory  (cgame_mp/cg_ents_mp.cpp:837)
 
-void CG_InterpolateAdvancedTrajectory(void)
+void CG_InterpolateAdvancedTrajectory
+               (undefined8 param_1,longlong param_2,undefined8 param_3,undefined8 param_4,
+               float *param_5,float *param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar2;
+  longlong lVar1;
+  double dVar3;
+  double dVar4;
+  double dVar5;
+  double dVar6;
+  double dVar7;
+  double dVar8;
+  double dVar9;
+  double dVar10;
+  double dVar11;
+  float local_b0;
+  float local_ac;
+  float local_a8;
+  float local_a0;
+  float local_9c;
+  float local_98;
+  float local_90;
+  float local_8c;
+  float local_88;
+  float local_80;
+  float local_7c;
+  float local_78;
+  
   FUN_82c7e524();
+  dVar4 = (double)FUN_82c7e97c();
+  iVar2 = CG_GetLocalClientGlobals();
+  lVar1 = param_2 + 0xcc;
+  if (*(int *)((int)param_2 + 0xd0) != 10) {
+    lVar1 = param_2 + 0x5c;
+  }
+  BG_EvaluateAdvancedTrajectory
+            (lVar1,param_3,*(undefined4 *)(*(int *)(iVar2 + 0x2ed8) + 0x3768),&local_b0,&local_a0);
+  BG_EvaluateAdvancedTrajectory
+            (param_2 + 0xcc,param_3,*(undefined4 *)(*(int *)(iVar2 + 0x2edc) + 0x3768),&local_90,
+             &local_80);
+  dVar6 = (double)local_a0;
+  dVar11 = 0.0027777778450399637;
+  dVar10 = 0.5;
+  *param_5 = (float)((double)(float)((double)local_90 - (double)local_b0) * dVar4 + (double)local_b0
+                    );
+  param_5[1] = (float)((double)(float)((double)local_8c - (double)local_ac) * dVar4 +
+                      (double)local_ac);
+  param_5[2] = (float)((double)(float)((double)local_88 - (double)local_a8) * dVar4 +
+                      (double)local_a8);
+  dVar7 = (double)((float)((double)local_80 - dVar6) * 0.0027777778);
+  dVar5 = floor((double)(float)(dVar7 + 0.5));
+  dVar3 = (double)local_9c;
+  dVar9 = 360.0;
+  dVar8 = (double)(float)((double)(float)((double)local_7c - dVar3) * dVar11);
+  *param_6 = (float)((double)(float)((double)(float)(dVar7 - (double)(float)dVar5) * dVar4) * 360.0
+                    + dVar6);
+  dVar6 = floor((double)(float)(dVar8 + dVar10));
+  dVar5 = (double)local_98;
+  dVar7 = (double)(float)((double)(float)((double)local_78 - dVar5) * dVar11);
+  param_6[1] = (float)((double)(float)((double)(float)(dVar8 - (double)(float)dVar6) * dVar4) *
+                       dVar9 + dVar3);
+  dVar3 = floor((double)(float)(dVar7 + dVar10));
+  param_6[2] = (float)((double)(float)((double)(float)(dVar7 - (double)(float)dVar3) * dVar4) *
+                       dVar9 + dVar5);
+  FUN_82c7e9c8();
+  return;
 }
 
 
@@ -660,16 +952,16 @@ void CG_InterpolateEntityOriginMovingPlatform
 
 {
   int iVar1;
-  uint uVar6;
-  int iVar7;
+  uint uVar5;
+  int iVar6;
   ulonglong uVar2;
-  int iVar8;
+  int iVar7;
   undefined8 uVar3;
   ulonglong uVar4;
-  undefined8 uVar5;
-  undefined4 *puVar9;
-  uint uVar10;
+  undefined4 *puVar8;
+  uint uVar9;
   undefined8 extraout_f1;
+  undefined8 uVar10;
   undefined1 auStack_160 [36];
   undefined4 local_13c;
   undefined4 local_138;
@@ -685,40 +977,38 @@ void CG_InterpolateEntityOriginMovingPlatform
   undefined1 auStack_d0 [48];
   undefined1 auStack_a0 [160];
   
-  uVar6 = FUN_82c7e50c();
+  uVar5 = FUN_82c7e50c();
   iVar1 = (int)param_2;
   if ((*(uint *)(iVar1 + 0x1a0) & 0x7ff) == 0) {
-    CG_InterpolateAdvancedTrajectory(extraout_f1,uVar6,param_2,0);
+    CG_InterpolateAdvancedTrajectory(extraout_f1,uVar5,param_2,0);
   }
   else {
-    uVar5 = extraout_f1;
-    iVar7 = CG_GetEntity(uVar6,((ulonglong)*(uint *)(iVar1 + 0x1a0) & 0x7ff) - 1);
-    uVar10 = *(uint *)(iVar7 + 0x1a0);
-    if ((uVar10 & 0x7ff) != 0) {
+    uVar10 = extraout_f1;
+    iVar6 = CG_GetEntity(uVar5,((ulonglong)*(uint *)(iVar1 + 0x1a0) & 0x7ff) - 1);
+    uVar9 = *(uint *)(iVar6 + 0x1a0);
+    if ((uVar9 & 0x7ff) != 0) {
       do {
-        uVar10 = (uVar10 & 0x7ff) - 1;
-        if (0x7ff < uVar10) {
-                    /* WARNING: Subroutine does not return */
-          MyAssertHandler(0xffffffff82008ec0,0x859,0,0xffffffff82001154,uVar10,0x800);
+        uVar9 = (uVar9 & 0x7ff) - 1;
+        if (0x7ff < uVar9) {
+          MyAssertHandler(0xffffffff82008ec0,0x859,0,0xffffffff82001154,uVar9,0x800);
         }
-        if (DAT_82fcd700 <= uVar6) {
-                    /* WARNING: Subroutine does not return */
-          MyAssertHandler(0xffffffff82008ec0,0x85e,0,0xffffffff82001110,uVar6,DAT_82fcd700);
+        if (DAT_82fcd700 <= uVar5) {
+          MyAssertHandler(0xffffffff82008ec0,0x85e,0,0xffffffff82001110,uVar5,DAT_82fcd700);
         }
-        iVar7 = (uVar6 * 0x800 + uVar10) * 0x1ec + DAT_82fc91f4;
-        uVar10 = *(uint *)(iVar7 + 0x1a0);
-      } while ((uVar10 & 0x7ff) != 0);
+        iVar6 = (uVar5 * 0x800 + uVar9) * 0x1ec + DAT_82fc91f4;
+        uVar9 = *(uint *)(iVar6 + 0x1a0);
+      } while ((uVar9 & 0x7ff) != 0);
     }
-    if (*(int *)(iVar7 + 0xd0) == 10) {
-      uVar2 = Com_GetClientDObj(*(undefined4 *)(iVar7 + 0xc4),uVar6);
-      if (((uVar2 & 0xffffffff) != 0) && (iVar8 = DObjGetTree(), iVar8 == 0)) {
+    if (*(int *)(iVar6 + 0xd0) == 10) {
+      uVar2 = Com_GetClientDObj(*(undefined4 *)(iVar6 + 0xc4),uVar5);
+      if (((uVar2 & 0xffffffff) != 0) && (iVar7 = DObjGetTree(), iVar7 == 0)) {
         *param_4 = *(undefined4 *)(iVar1 + 0x14);
         param_4[1] = *(undefined4 *)(iVar1 + 0x18);
         param_4[2] = *(undefined4 *)(iVar1 + 0x1c);
-        puVar9 = (undefined4 *)param_5;
-        *puVar9 = *(undefined4 *)(iVar1 + 0x20);
-        puVar9[1] = *(undefined4 *)(iVar1 + 0x24);
-        puVar9[2] = *(undefined4 *)(iVar1 + 0x28);
+        puVar8 = (undefined4 *)param_5;
+        *puVar8 = *(undefined4 *)(iVar1 + 0x20);
+        puVar8[1] = *(undefined4 *)(iVar1 + 0x24);
+        puVar8[2] = *(undefined4 *)(iVar1 + 0x28);
         return;
       }
     }
@@ -726,27 +1016,26 @@ void CG_InterpolateEntityOriginMovingPlatform
       uVar2 = 0;
     }
     if ((*(uint *)(iVar1 + 0x1a0) & 0x100000) == 0) {
-      uVar3 = Com_GetClientDObj(*(undefined4 *)(iVar7 + 0xc4),uVar6);
+      uVar3 = Com_GetClientDObj(*(undefined4 *)(iVar6 + 0xc4),uVar5);
       uVar4 = DObjGetBoneName(uVar3,*(uint *)(iVar1 + 0x1a0) >> 0xb & 0xff);
-      if (((uVar4 & 0xffffffff) != 0) && (iVar8 = I_strcmp(uVar4,0xffffffff8204d934), iVar8 != 0)) {
+      if (((uVar4 & 0xffffffff) != 0) && (iVar7 = I_strcmp(uVar4,0xffffffff8204d934), iVar7 != 0)) {
         Com_PrintWarning(0xe,0xffffffff8204d8b8,*(undefined4 *)(iVar1 + 0xc4));
       }
     }
-    if ((*(uint *)(iVar7 + 0x1a0) & 0x7ff) != 0) {
-      uVar5 = va(0xffffffff8204d860,*(undefined4 *)(iVar1 + 0xc4));
-                    /* WARNING: Subroutine does not return */
-      MyAssertHandler(0xffffffff8204d180,0x392,0,0xffffffff82001044,0xffffffff8204d830,uVar5);
+    if ((*(uint *)(iVar6 + 0x1a0) & 0x7ff) != 0) {
+      uVar3 = va(0xffffffff8204d860,*(undefined4 *)(iVar1 + 0xc4));
+      MyAssertHandler(0xffffffff8204d180,0x392,0,0xffffffff82001044,0xffffffff8204d830,uVar3);
     }
-    AnglesToAxis(iVar7 + 0x20,auStack_160);
-    local_13c = *(undefined4 *)(iVar7 + 0x14);
-    local_138 = *(undefined4 *)(iVar7 + 0x18);
-    local_134 = *(undefined4 *)(iVar7 + 0x1c);
+    AnglesToAxis(iVar6 + 0x20,auStack_160);
+    local_13c = *(undefined4 *)(iVar6 + 0x14);
+    local_138 = *(undefined4 *)(iVar6 + 0x18);
+    local_134 = *(undefined4 *)(iVar6 + 0x1c);
     MatrixInverseOrthogonal43(auStack_160,auStack_a0);
     AnglesToAxis(param_2 + 0x20,auStack_100);
     local_dc = *(undefined4 *)(iVar1 + 0x14);
     local_d8 = *(undefined4 *)(iVar1 + 0x18);
     local_d4 = *(undefined4 *)(iVar1 + 0x1c);
-    CG_InterpolateAdvancedTrajectory(uVar5,uVar6,iVar7,uVar2);
+    CG_InterpolateAdvancedTrajectory(uVar10,uVar5,iVar6,uVar2);
     AnglesToAxis(param_5,auStack_d0);
     MatrixMultiply43(auStack_100,auStack_a0,auStack_160);
     MatrixMultiply43(auStack_160,auStack_d0,auStack_130);
@@ -946,11 +1235,145 @@ void CG_AdjustClientPositionForMover
 
 // 0824A4070  CG_GetMovingPlatformOriginForPlayer  (cgame_mp/cg_ents_mp.cpp:1022)
 
-void CG_GetMovingPlatformOriginForPlayer(void)
+void CG_GetMovingPlatformOriginForPlayer
+               (undefined8 param_1,int param_2,undefined4 *param_3,undefined4 *param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined8 uVar1;
+  int iVar2;
+  undefined4 local_80;
+  undefined4 local_7c;
+  float local_78;
+  undefined4 local_70;
+  undefined4 local_6c;
+  float local_68;
+  float local_60 [6];
+  int local_48;
+  ushort local_44;
+  
+  uVar1 = FUN_82c7e528();
+  iVar2 = *(int *)(param_2 + 200);
+  if ((((iVar2 != 1) && (iVar2 != 2)) && (iVar2 != 0x12)) && (iVar2 != 0x13)) {
+    MyAssertHandler(0xffffffff8204d180,0x400,0,0xffffffff82000c0c,0xffffffff8204d948);
+  }
+  if ((*(uint *)(param_2 + 0x134) & 1) != 0) {
+    local_80 = *(undefined4 *)(param_2 + 0x14);
+    local_7c = *(undefined4 *)(param_2 + 0x18);
+    local_78 = *(float *)(param_2 + 0x1c) + 10.0;
+    local_68 = *(float *)(param_2 + 0x1c) - 200.0;
+    local_70 = local_80;
+    local_6c = local_7c;
+    CG_TraceCapsule(local_60,&local_80,&local_70,0xffffffff821f627c,*(undefined4 *)(param_2 + 0xc4),
+                    1);
+    if (((local_60[0] < 1.0) && (local_48 == 1)) && (local_44 < 0x7fe)) {
+      iVar2 = CG_GetEntity(uVar1);
+      *param_3 = *(undefined4 *)(iVar2 + 0x14);
+      param_3[1] = *(undefined4 *)(iVar2 + 0x18);
+      param_3[2] = *(undefined4 *)(iVar2 + 0x1c);
+      *param_4 = *(undefined4 *)(iVar2 + 0x20);
+      param_4[1] = *(undefined4 *)(iVar2 + 0x24);
+      param_4[2] = *(undefined4 *)(iVar2 + 0x28);
+      return;
+    }
+  }
+  *param_3 = 0;
+  param_3[1] = 0;
+  param_3[2] = 0;
+  *param_4 = 0;
+  param_4[1] = 0;
+  param_4[2] = 0;
+  return;
+}
+
+
+// 0824A41D8  CG_AdjustPositionForMover  (cgame_mp/cg_ents_mp.cpp:1063)
+
+void CG_AdjustPositionForMover
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5,undefined8 param_6,ulonglong param_7,ulonglong param_8)
+
+{
+  float *pfVar1;
+  float *pfVar2;
+  float *pfVar3;
+  float *pfVar4;
+  undefined8 uVar5;
+  int iVar6;
+  int in_stack_0000005c;
+  float local_b0;
+  float local_ac;
+  float local_a8;
+  float local_a0;
+  float local_9c;
+  float local_98;
+  float local_90;
+  float local_8c;
+  float local_88;
+  float local_80;
+  float local_7c;
+  float local_78;
+  float local_70;
+  float local_6c;
+  float local_68;
+  float local_60;
+  float local_5c;
+  float local_58;
+  
+  uVar5 = FUN_82c7e518();
+  pfVar1 = (float *)param_8;
+  if ((param_8 & 0xffffffff) != 0) {
+    *pfVar1 = 0.0;
+    pfVar1[1] = 0.0;
+    pfVar1[2] = 0.0;
+  }
+  pfVar2 = (float *)param_7;
+  if ((param_7 & 0xffffffff) != 0) {
+    *pfVar2 = 0.0;
+    pfVar2[1] = 0.0;
+    pfVar2[2] = 0.0;
+  }
+  pfVar3 = (float *)param_2;
+  pfVar4 = (float *)param_6;
+  if ((0 < (int)param_3) && ((int)param_3 < 0x7fe)) {
+    iVar6 = CG_GetEntity(uVar5,param_3);
+    if ((*(int *)(iVar6 + 200) == 6) || (*(int *)(iVar6 + 200) == 0xe)) {
+      if (in_stack_0000005c == 0) {
+        BG_EvaluateTrajectory(iVar6 + 0x60,param_4,&local_90);
+        BG_EvaluateTrajectory(iVar6 + 0x84,param_4,&local_70);
+        BG_EvaluateTrajectory(iVar6 + 0x60,param_5,&local_80);
+        BG_EvaluateTrajectory(iVar6 + 0x84,param_5,&local_60);
+        local_a0 = local_80 - local_90;
+        local_9c = local_7c - local_8c;
+        local_98 = local_78 - local_88;
+        local_b0 = local_60 - local_70;
+        local_ac = local_5c - local_6c;
+        *pfVar4 = *pfVar3 + local_a0;
+        pfVar4[1] = pfVar3[1] + local_9c;
+        pfVar4[2] = pfVar3[2] + local_98;
+        local_a8 = local_58 - local_68;
+      }
+      else {
+        CG_AdjustClientPositionForMover
+                  (uVar5,param_2,iVar6,param_4,param_5,param_6,&local_a0,&local_b0);
+      }
+      if ((param_8 & 0xffffffff) != 0) {
+        *pfVar1 = local_b0;
+        pfVar1[1] = local_ac;
+        pfVar1[2] = local_a8;
+      }
+      if ((param_7 & 0xffffffff) == 0) {
+        return;
+      }
+      *pfVar2 = local_a0;
+      pfVar2[1] = local_9c;
+      pfVar2[2] = local_98;
+      return;
+    }
+  }
+  *pfVar4 = *pfVar3;
+  pfVar4[1] = pfVar3[1];
+  pfVar4[2] = pfVar3[2];
+  return;
 }
 
 
@@ -959,38 +1382,240 @@ void CG_GetMovingPlatformOriginForPlayer(void)
 void CG_SetFrameInterpolation(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  uint uVar1;
+  float fVar2;
+  int iVar3;
+  longlong lVar4;
+  
   FUN_82c7e52c();
+  iVar3 = CG_GetLocalClientGlobals();
+  if (*(int *)(iVar3 + 0x2ed8) == 0) {
+    MyAssertHandler(0xffffffff8204d180,0x46f,0,0xffffffff82000c0c,0xffffffff8204d1d4);
+  }
+  if (*(int *)(iVar3 + 0x2edc) == 0) {
+    MyAssertHandler(0xffffffff8204d180,0x470,0,0xffffffff82000c0c,0xffffffff820029d8);
+  }
+  uVar1 = *(uint *)(*(int *)(iVar3 + 0x2ed8) + 0x3768);
+  lVar4 = (ulonglong)*(uint *)(*(int *)(iVar3 + 0x2edc) + 0x3768) - (ulonglong)uVar1;
+  if (lVar4 == 0) {
+    *(undefined4 *)(iVar3 + 0x6d200) = 0;
+  }
+  else {
+    fVar2 = (float)(longlong)(int)(*(int *)(iVar3 + 0x6d208) - uVar1) / (float)(longlong)(int)lVar4;
+    *(float *)(iVar3 + 0x6d200) = fVar2;
+    if (fVar2 < 0.0) {
+      *(float *)(iVar3 + 0x6d200) = 0.0;
+    }
+  }
+  return;
 }
 
 
 // 0824A1928  CG_ProcessEntityNoteTracks  (cgame_mp/cg_ents_mp.cpp:1164)
 
-void CG_ProcessEntityNoteTracks(void)
+void CG_ProcessEntityNoteTracks(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e508();
+  int iVar2;
+  int iVar3;
+  longlong lVar1;
+  int iVar4;
+  int iVar5;
+  undefined4 *puVar6;
+  int local_70 [28];
+  
+  iVar2 = FUN_82c7e508();
+  iVar5 = (int)param_2;
+  if ((-1 < iVar5) &&
+     (((iVar5 < 0x24 ||
+       (iVar3 = ScriptableCl_IsScriptableEntityByNum(*(undefined4 *)(iVar2 + 0x2eb8)), iVar3 != 0))
+      && (lVar1 = DObjGetClientNotifyList(local_70), 0 < (int)lVar1)))) {
+    iVar3 = 0;
+    do {
+      puVar6 = (undefined4 *)(iVar3 + local_70[0]);
+      iVar4 = puVar6[1];
+      if (iVar4 == 1) {
+        iVar4 = I_stricmp(*puVar6,0xffffffff8204d1e4);
+        if (iVar4 == 0) {
+          if (0x23 < (param_2 & 0xffffffff)) {
+            MyAssertHandler(0xffffffff8204d180,0x49c,0,0xffffffff8204d1fc,param_2,0x24);
+          }
+          iVar4 = iVar5 * 0x59c + iVar2;
+          *(undefined4 *)(iVar4 + 0xbfcf0) = 1;
+        }
+        else {
+          iVar4 = I_stricmp(*(undefined4 *)(iVar3 + local_70[0]),0xffffffff8204d234);
+          if (iVar4 != 0) goto LAB_824a1a8c;
+          if (0x23 < (param_2 & 0xffffffff)) {
+            MyAssertHandler(0xffffffff8204d180,0x4a2,0,0xffffffff8204d1fc,param_2,0x24);
+          }
+          iVar4 = iVar5 * 0x59c + iVar2;
+          *(undefined4 *)(iVar4 + 0xbfcf0) = 0;
+        }
+        *(undefined4 *)(iVar4 + 0xbfcf4) = 1;
+      }
+      else if (iVar4 == 2) {
+        CG_AnimationState_UpdateNotetrack(*(undefined4 *)(iVar2 + 0x2eb8),param_2,*puVar6);
+      }
+      else if (iVar4 == 3) {
+        ScriptableCl_AnimNotetrackEvent(*(undefined4 *)(iVar2 + 0x2eb8),param_2,*puVar6);
+      }
+LAB_824a1a8c:
+      lVar1 = lVar1 + -1;
+      iVar3 = iVar3 + 0xc;
+    } while (lVar1 != 0);
+  }
+  return;
 }
 
 
 // 0824A1AA0  CG_UpdateClientDobjPartBits  (cgame_mp/cg_ents_mp.cpp:1213)
 
-void CG_UpdateClientDobjPartBits(void)
+void CG_UpdateClientDobjPartBits(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar2;
+  int iVar3;
+  ulonglong uVar1;
+  
+  iVar2 = FUN_82c7e52c();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff8204d180,0x4c0,0,0xffffffff82000c0c,0xffffffff82001e50);
+  }
+  iVar3 = *(int *)(iVar2 + 200);
+  if ((((iVar3 != 3) && (iVar3 != 1)) && (iVar3 != 2)) &&
+     (((iVar3 != 0x12 && (iVar3 != 0x13)) &&
+      ((iVar3 = ScriptableCl_IsScriptableEntity(param_3,iVar2 + 0xc4), iVar3 == 0 &&
+       (uVar1 = Com_GetClientDObj(param_2,param_3), (uVar1 & 0xffffffff) != 0)))))) {
+    DObjSetHidePartBits(uVar1,iVar2 + 0x1a4);
+  }
+  return;
+}
+
+
+// 0824A72A8  CG_CalcParentLinkPositions_GetParentAxis  (cgame_mp/cg_ents_mp.cpp:1242)
+
+undefined8
+CG_CalcParentLinkPositions_GetParentAxis
+          (undefined8 param_1,undefined8 param_2,uint *param_3,ulonglong param_4,ulonglong param_5)
+
+{
+  undefined4 uVar1;
+  int iVar2;
+  uint uVar3;
+  undefined8 uVar4;
+  ulonglong uVar5;
+  int iVar6;
+  
+  uVar4 = FUN_82c7e51c();
+  if ((param_4 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8204d180,0x4db,0,0xffffffff82000c0c,0xffffffff82000e5c);
+  }
+  if ((param_5 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8204d180,0x4dc,0,0xffffffff82000c0c,0xffffffff8204e10c);
+  }
+  iVar2 = (int)param_4;
+  uVar5 = Com_GetClientDObj(*(undefined4 *)(iVar2 + 0xc4),uVar4);
+  if ((uVar5 & 0xffffffff) == 0) {
+    Com_PrintWarning(0xe,0xffffffff8204e0d4,param_2,*(undefined4 *)(iVar2 + 0xc4));
+    uVar4 = 0;
+  }
+  else {
+    uVar3 = *param_3 >> 0xb & 0xff;
+    iVar6 = DObjNumBones(uVar5);
+    if ((int)uVar3 < iVar6) {
+      iVar6 = CG_DObjGetWorldBoneMatrix(param_4,uVar5,uVar3,param_5,param_5 + 0x24);
+      if (iVar6 == 0) {
+        uVar1 = *(undefined4 *)(iVar2 + 0xc4);
+        uVar4 = DObjGetName(uVar5);
+        Com_PrintWarning(0xe,0xffffffff8204e040,*param_3 >> 0xb & 0xff,param_2,uVar4,uVar1);
+        uVar4 = CG_DObjGetWorldTagMatrix(param_4,uVar5,DAT_83b775f2,param_5,param_5 + 0x24);
+      }
+      else {
+        uVar4 = 1;
+      }
+    }
+    else {
+      uVar4 = DObjNumBones(uVar5);
+      Com_PrintWarning(0xe,0xffffffff8204e09c,param_2,*param_3 >> 0xb & 0xff,uVar4);
+      uVar4 = 0;
+    }
+  }
+  return uVar4;
 }
 
 
 // 0824A7430  CG_CalcParentLinkPositions  (cgame_mp/cg_ents_mp.cpp:1268)
 
-void CG_CalcParentLinkPositions(void)
+void CG_CalcParentLinkPositions(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  undefined8 uVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  longlong lVar5;
+  uint *puVar6;
+  undefined1 auStack_d0 [36];
+  undefined4 local_ac;
+  undefined4 local_a8;
+  undefined4 local_a4;
+  undefined1 auStack_a0 [36];
+  undefined4 local_7c;
+  undefined4 local_78;
+  undefined4 local_74;
+  undefined1 auStack_70 [36];
+  undefined4 local_4c;
+  undefined4 local_48;
+  undefined4 local_44;
+  
+  uVar1 = FUN_82c7e520();
+  iVar2 = CG_GetEntity();
+  puVar6 = (uint *)(iVar2 + 0x1a0);
+  if ((*(uint *)(iVar2 + 0x1a0) & 0x7ff) == 0) {
+    MyAssertHandler(0xffffffff8204d180,0x4ff,0,0xffffffff82000c0c,0xffffffff8204e150);
+  }
+  lVar5 = ((ulonglong)*puVar6 & 0x7ff) - 1;
+  iVar3 = CG_GetEntity(uVar1,lVar5);
+  if ((*(uint *)(iVar3 + 0x1c4) & 1) == 0) {
+    Com_PrintWarning(0xe,0xffffffff8204e118,param_2,lVar5);
+    *(undefined4 *)(iVar2 + 0x14) = 0;
+    *(undefined4 *)(iVar2 + 0x18) = 0;
+    *(undefined4 *)(iVar2 + 0x1c) = 0;
+    *(undefined4 *)(iVar2 + 0x20) = 0;
+    *(undefined4 *)(iVar2 + 0x24) = 0;
+    *(undefined4 *)(iVar2 + 0x28) = 0;
+  }
+  else {
+    if ((*puVar6 & 0x100000) == 0) {
+      iVar4 = CG_CalcParentLinkPositions_GetParentAxis(uVar1,param_2,puVar6,iVar3,auStack_d0);
+      if (iVar4 == 0) {
+        *(undefined4 *)(iVar2 + 0x14) = *(undefined4 *)(iVar3 + 0x14);
+        *(undefined4 *)(iVar2 + 0x18) = *(undefined4 *)(iVar3 + 0x18);
+        *(undefined4 *)(iVar2 + 0x1c) = *(undefined4 *)(iVar3 + 0x1c);
+        *(undefined4 *)(iVar2 + 0x20) = *(undefined4 *)(iVar3 + 0x20);
+        *(undefined4 *)(iVar2 + 0x24) = *(undefined4 *)(iVar3 + 0x24);
+        *(undefined4 *)(iVar2 + 0x28) = *(undefined4 *)(iVar3 + 0x28);
+        return;
+      }
+    }
+    else {
+      AnglesToAxis(iVar3 + 0x20,auStack_d0);
+      local_ac = *(undefined4 *)(iVar3 + 0x14);
+      local_a8 = *(undefined4 *)(iVar3 + 0x18);
+      local_a4 = *(undefined4 *)(iVar3 + 0x1c);
+    }
+    AnglesToAxis(iVar2 + 0x10c,auStack_a0);
+    local_7c = *(undefined4 *)(iVar2 + 0xe8);
+    local_78 = *(undefined4 *)(iVar2 + 0xec);
+    local_74 = *(undefined4 *)(iVar2 + 0xf0);
+    MatrixMultiply43(auStack_a0,auStack_d0,auStack_70);
+    *(undefined4 *)(iVar2 + 0x14) = local_4c;
+    *(undefined4 *)(iVar2 + 0x18) = local_48;
+    *(undefined4 *)(iVar2 + 0x1c) = local_44;
+    AxisToAngles(auStack_70,iVar2 + 0x20);
+  }
+  return;
 }
 
 
@@ -1022,7 +1647,6 @@ void CG_LinkPacketEntity(undefined8 param_1,undefined8 param_2,int param_3)
   }
   else {
     if ((&DAT_82fc47b0)[iVar6] == 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff8204d180,0x52d,0,0xffffffff82000c0c,0xffffffff8204d9ec);
     }
     iVar8 = (&DAT_82fc47b0)[iVar6];
@@ -1032,7 +1656,6 @@ void CG_LinkPacketEntity(undefined8 param_1,undefined8 param_2,int param_3)
     fVar4 = *(float *)(iVar5 + iVar8 + 4) - *(float *)(iVar7 + 0x18);
     if (256.0 < fVar4 * fVar4 + fVar3 * fVar3 + fVar2 * fVar2) {
       if (iVar8 == 0) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff8204d180,0x532,0,0xffffffff82000c0c,0xffffffff8204d9ec);
       }
       puVar10 = (undefined4 *)(iVar5 + (&DAT_82fc47b0)[iVar6]);
@@ -1071,41 +1694,207 @@ void CG_LinkPacketEntity(undefined8 param_1,undefined8 param_2,int param_3)
 
 // 0824A1B48  CG_ShouldLinkPacketEntity  (cgame_mp/cg_ents_mp.cpp:1370)
 
-void CG_ShouldLinkPacketEntity(void)
+bool CG_ShouldLinkPacketEntity(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  uint uVar1;
+  undefined8 uVar2;
+  int iVar3;
+  
+  uVar2 = FUN_82c7e528();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8204d180,0x55b,0,0xffffffff82000c0c,0xffffffff82001e50);
+  }
+  iVar3 = BG_IsCharacterEntity(param_2 + 0xc4);
+  if (iVar3 != 0) {
+    uVar1 = *(uint *)((int)param_2 + 0x154);
+    if (0x23 < uVar1) {
+      MyAssertHandler(0xffffffff8204d180,0x561,0,0xffffffff820494d8,uVar1,0x24);
+    }
+    iVar3 = CG_GetLocalClientGlobals(uVar2);
+    if (*(int *)(*(int *)((int)param_2 + 0x154) * 0x59c + iVar3 + 0xbfdc4) == 0) {
+      BG_GetLegsAnimation(param_2 + 0xc4);
+      iVar3 = BG_IsRootMotionAnim();
+      return iVar3 == 0;
+    }
+  }
+  return true;
 }
 
 
 // 0824A7CF0  CG_AddPacketEntity  (cgame_mp/cg_ents_mp.cpp:1393)
 
-void CG_AddPacketEntity(void)
+void CG_AddPacketEntity(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 uVar1;
+  int iVar2;
+  int iVar3;
+  double dVar4;
+  double dVar5;
+  double dVar6;
+  double dVar7;
+  double dVar8;
+  double dVar9;
+  
   FUN_82c7e524();
+  uVar1 = FUN_82c7e980();
+  iVar2 = CG_GetEntity();
+  AimAssist_UpdateClientTargetExtData(uVar1,iVar2);
+  *(uint *)(iVar2 + 0x1c4) = *(uint *)(iVar2 + 0x1c4) & 0xfffffdff;
+  iVar3 = CG_ShouldLinkPacketEntity(uVar1,iVar2);
+  if (iVar3 != 0) {
+    dVar9 = (double)*(float *)(iVar2 + 0x14);
+    dVar6 = (double)*(float *)(iVar2 + 0x20);
+    dVar8 = (double)*(float *)(iVar2 + 0x18);
+    dVar7 = (double)*(float *)(iVar2 + 0x1c);
+    dVar5 = (double)*(float *)(iVar2 + 0x24);
+    dVar4 = (double)*(float *)(iVar2 + 0x28);
+    if ((*(uint *)(iVar2 + 0x1a0) & 0x7ff) == 0) {
+      CG_CalcEntityLerpPositions(uVar1,iVar2);
+    }
+    else {
+      CG_CalcParentLinkPositions(uVar1,param_2);
+    }
+    if (((((double)*(float *)(iVar2 + 0x14) != dVar9) || ((double)*(float *)(iVar2 + 0x18) != dVar8)
+         ) || ((double)*(float *)(iVar2 + 0x1c) != dVar7)) ||
+       ((((double)*(float *)(iVar2 + 0x20) != dVar6 || ((double)*(float *)(iVar2 + 0x24) != dVar5))
+        || (iVar3 = 0, (double)*(float *)(iVar2 + 0x28) != dVar4)))) {
+      iVar3 = 1;
+    }
+    CG_LinkPacketEntity(uVar1,param_2,iVar3);
+    if (iVar3 != 0) {
+      *(uint *)(iVar2 + 0x1c4) = *(uint *)(iVar2 + 0x1c4) | 0x200;
+    }
+  }
+  CG_UpdateClientDobjPartBits(iVar2,param_2,uVar1);
+  CG_ProcessEntity(uVar1,iVar2);
+  CG_Debug_DrawCharacterHitBox(uVar1,param_2);
+  FUN_82c7e9cc();
+  return;
 }
 
 
 // 0824A75E0  CG_AddPacketFxEntity  (cgame_mp/cg_ents_mp.cpp:1449)
 
-void CG_AddPacketFxEntity(void)
+void CG_AddPacketFxEntity(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined8 uVar1;
+  int iVar2;
+  
+  uVar1 = FUN_82c7e52c();
+  iVar2 = CG_GetEntity();
+  if ((*(int *)(iVar2 + 200) != 8) && (*(int *)(iVar2 + 200) != 9)) {
+    MyAssertHandler(0xffffffff8204d180,0x5ae,0,0xffffffff82000c0c,0xffffffff8204e160);
+  }
+  if (*(int *)(iVar2 + 0x198) != 0) {
+    *(undefined4 *)(iVar2 + 0x14) = *(undefined4 *)(iVar2 + 0xdc);
+    *(undefined4 *)(iVar2 + 0x18) = *(undefined4 *)(iVar2 + 0xe0);
+    *(undefined4 *)(iVar2 + 0x1c) = *(undefined4 *)(iVar2 + 0xe4);
+    *(undefined4 *)(iVar2 + 0x20) = *(undefined4 *)(iVar2 + 0x100);
+    *(undefined4 *)(iVar2 + 0x24) = *(undefined4 *)(iVar2 + 0x104);
+    *(undefined4 *)(iVar2 + 0x28) = *(undefined4 *)(iVar2 + 0x108);
+    CG_ProcessFxEntity(uVar1,param_2,iVar2);
+  }
+  return;
 }
 
 
 // 0824A1C18  CG_ShouldDelayEntityPacketPostPS  (cgame_mp/cg_ents_mp.cpp:1464)
 
-void CG_ShouldDelayEntityPacketPostPS(void)
+undefined8 CG_ShouldDelayEntityPacketPostPS(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int iVar1;
+  ulonglong uVar2;
+  int iVar4;
+  undefined8 uVar3;
+  int iVar5;
+  
+  uVar2 = FUN_82c7e524();
+  if ((ulonglong)DAT_830d7704 <= (uVar2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff8204d180,0x5bc,0,0xffffffff82005dc8,uVar2);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8204d180,0x5bd,0,0xffffffff82000c0c,0xffffffff82001e50);
+  }
+  iVar4 = CG_GetLocalClientGlobals(uVar2);
+  if (iVar4 == 0) {
+    MyAssertHandler(0xffffffff8204d180,0x5c0,1,0xffffffff82000c0c,0xffffffff82002178);
+  }
+  iVar1 = (int)param_2;
+  if (*(int *)(iVar1 + 200) == 0xb) {
+    if ((*(uint *)(iVar4 + 0x124) & 0x3800) == 0) {
+      iVar5 = 0x7ff;
+    }
+    else {
+      iVar5 = *(int *)(iVar4 + 0x1e8);
+    }
+    if ((*(int *)(iVar1 + 0xc4) != iVar5) &&
+       ((*(int *)(iVar1 + 0x13c) != *(int *)(iVar4 + 0x17c) || (*(char *)(iVar1 + 0x134) == '\0'))))
+    goto LAB_824a1d18;
+LAB_824a1cf0:
+    uVar3 = 1;
+  }
+  else {
+LAB_824a1d18:
+    if (*(int *)(iVar4 + 0xbc) != 0x7ff) {
+      if (*(int *)(iVar1 + 0xc4) == *(int *)(iVar4 + 0xbc)) goto LAB_824a1cf0;
+      if (((*(int *)(iVar1 + 200) == 6) &&
+          (iVar4 = CG_GetEntity(uVar2), (*(uint *)(iVar4 + 0x1c4) & 1) != 0)) &&
+         (*(int *)(iVar4 + 0x13c) == *(int *)(iVar1 + 0xc4))) {
+        return 1;
+      }
+    }
+    uVar3 = 0;
+  }
+  return uVar3;
+}
+
+
+// 0824A7E38  UpdatePacketEnt  (cgame_mp/cg_ents_mp.cpp:1523)
+
+void UpdatePacketEnt(undefined8 param_1,undefined8 param_2,undefined4 *param_3,int *param_4,
+                    ulonglong param_5)
+
+{
+  uint uVar1;
+  undefined8 uVar2;
+  int iVar3;
+  uint uVar4;
+  
+  uVar2 = FUN_82c7e524();
+  iVar3 = CG_GetEntity();
+  uVar1 = *(uint *)(iVar3 + 200);
+  if (uVar1 < 0x14) {
+    uVar4 = *(uint *)(iVar3 + 0x1c4);
+    *(uint *)(iVar3 + 0x1c4) = uVar4 | 0x10;
+    if ((param_5 & 0xff) == 0) {
+      uVar4 = uVar4 & 0xffffffdf | 0x10;
+    }
+    else {
+      uVar4 = uVar4 | 0x30;
+    }
+    *(uint *)(iVar3 + 0x1c4) = uVar4;
+    if ((uVar1 < 8) || (9 < uVar1)) {
+      iVar3 = CG_ShouldDelayEntityPacketPostPS(uVar2);
+      if (iVar3 == 0) {
+        CG_AddPacketEntity(uVar2,param_2);
+      }
+      else if (*param_4 < 2) {
+        param_3[*param_4] = (int)param_2;
+        *param_4 = *param_4 + 1;
+      }
+      else {
+        Com_PrintError(0xe,0xffffffff8204e2e8,*param_3,param_2);
+      }
+    }
+    else {
+      CG_AddPacketFxEntity(uVar2,param_2);
+    }
+  }
+  return;
 }
 
 
@@ -1115,7 +1904,6 @@ void DelayListInit(undefined4 *param_1)
 
 {
   if (param_1 == (undefined4 *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8204d180,0x626,0,0xffffffff82000c0c,0xffffffff8204d24c);
   }
   *param_1 = 0;
@@ -1125,33 +1913,344 @@ void DelayListInit(undefined4 *param_1)
 }
 
 
-// 0824A2020  CG_EntGetLinkToParent  (cgame_mp/cg_ents_mp.cpp:1630)
+// 0824A1DD8  DelayListAdd  (cgame_mp/cg_ents_mp.cpp:1583)
 
-void CG_EntGetLinkToParent(void)
+void DelayListAdd(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  uint uVar1;
+  uint *puVar2;
+  
+  puVar2 = (uint *)FUN_82c7e520();
+  if (puVar2 == (uint *)0x0) {
+    MyAssertHandler(0xffffffff8204d180,0x630,0,0xffffffff82000c0c,0xffffffff8204d24c);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8204d180,0x631,0,0xffffffff82000c0c,0xffffffff82001e50);
+  }
+  for (uVar1 = *puVar2; (ulonglong)uVar1 != 0; uVar1 = *(uint *)(uVar1 + 0x1e4)) {
+    if ((ulonglong)uVar1 == (param_2 & 0xffffffff)) {
+      MyAssertHandler(0xffffffff8204d180,0x635,0,0xffffffff82000c0c,0xffffffff8204d288);
+    }
+  }
+  uVar1 = (uint)param_2;
+  *(undefined4 *)(uVar1 + 0x1e4) = 0;
+  if (*puVar2 == 0) {
+    if (puVar2[1] != 0) {
+      MyAssertHandler(0xffffffff8204d180,0x63c,0,0xffffffff82000c0c,0xffffffff8204d26c);
+    }
+    *puVar2 = uVar1;
+    puVar2[1] = uVar1;
+    puVar2[2] = 1;
+  }
+  else {
+    if (puVar2[1] == 0) {
+      MyAssertHandler(0xffffffff8204d180,0x643,0,0xffffffff82000c0c,0xffffffff8204d258);
+    }
+    *(uint *)(puVar2[1] + 0x1e4) = uVar1;
+    puVar2[1] = uVar1;
+    puVar2[2] = puVar2[2] + 1;
+  }
+  return;
+}
+
+
+// 0824A1F20  DelayListRemove  (cgame_mp/cg_ents_mp.cpp:1611)
+
+void DelayListRemove(undefined8 param_1,ulonglong param_2,ulonglong param_3)
+
+{
+  uint uVar1;
+  uint *puVar2;
+  
+  puVar2 = (uint *)FUN_82c7e524();
+  if (puVar2 == (uint *)0x0) {
+    MyAssertHandler(0xffffffff8204d180,0x64c,0,0xffffffff82000c0c,0xffffffff8204d24c);
+  }
+  if ((int)puVar2[2] < 1) {
+    MyAssertHandler(0xffffffff8204d180,0x64d,0,0xffffffff82000c0c,0xffffffff8204d2b0);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8204d180,0x64e,0,0xffffffff82000c0c,0xffffffff82001e50);
+  }
+  if ((param_2 & 0xffffffff) == (ulonglong)puVar2[1]) {
+    puVar2[1] = (uint)param_3;
+  }
+  if ((param_2 & 0xffffffff) == (ulonglong)*puVar2) {
+    *puVar2 = *(uint *)(*puVar2 + 0x1e4);
+  }
+  if ((param_3 & 0xffffffff) != 0) {
+    *(undefined4 *)((uint)param_3 + 0x1e4) = *(undefined4 *)((int)param_2 + 0x1e4);
+  }
+  uVar1 = puVar2[2];
+  puVar2[2] = (uint)((ulonglong)uVar1 - 1);
+  if ((longlong)((ulonglong)uVar1 - 1) < 0) {
+    MyAssertHandler(0xffffffff8204d180,0x659,0,0xffffffff82000c0c,0xffffffff8204d29c);
+  }
+  return;
+}
+
+
+// 0824A2020  CG_EntGetLinkToParent  (cgame_mp/cg_ents_mp.cpp:1630)
+
+int CG_EntGetLinkToParent(undefined8 param_1,ulonglong param_2)
+
+{
+  int iVar1;
+  undefined8 uVar2;
+  int iVar3;
+  longlong lVar4;
+  
+  uVar2 = FUN_82c7e52c();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8204d180,0x662,0,0xffffffff82000c0c,0xffffffff82001e50);
+  }
+  iVar1 = (int)param_2;
+  if ((*(uint *)(iVar1 + 0x1a0) & 0x7ff) != 0) {
+    lVar4 = ((ulonglong)*(uint *)(iVar1 + 0x1a0) & 0x7ff) - 1;
+    iVar3 = CG_GetEntity(uVar2,lVar4);
+    if ((*(uint *)(iVar3 + 0x1c4) & 1) != 0) {
+      return iVar3;
+    }
+    Com_PrintWarning(0xe,0xffffffff8204d2c4,*(undefined4 *)(iVar1 + 0xc4),
+                     *(undefined4 *)(iVar1 + 200),lVar4);
+  }
+  return 0;
 }
 
 
 // 0824A20B8  EntPacketUpdateNeedsDelayed  (cgame_mp/cg_ents_mp.cpp:1653)
 
-void EntPacketUpdateNeedsDelayed(void)
+undefined8 EntPacketUpdateNeedsDelayed(undefined8 param_1,undefined8 param_2,uint param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined8 uVar1;
+  int iVar2;
+  int iVar3;
+  
+  uVar1 = FUN_82c7e52c();
+  iVar2 = CG_EntGetLinkToParent();
+  if (((iVar2 == 0) ||
+      (iVar3 = CG_GetLocalClientGlobals(uVar1),
+      (*(uint *)(iVar2 + 0x1c4) & 0x10) != 0 &&
+      (*(uint *)(iVar2 + 0x1c4) >> 5 & 1) == (param_3 & 0xff))) ||
+     (uVar1 = 1, *(int *)(iVar2 + 0xc4) == *(int *)(iVar3 + 0x17c))) {
+    uVar1 = 0;
+  }
+  return uVar1;
+}
+
+
+// 0824A7F28  UpdateDelayedPacketEnts  (cgame_mp/cg_ents_mp.cpp:1673)
+
+void UpdateDelayedPacketEnts
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5)
+
+{
+  undefined4 uVar1;
+  int *piVar2;
+  int iVar3;
+  bool bVar4;
+  int iVar5;
+  int iVar6;
+  ulonglong uVar7;
+  int iVar8;
+  int iVar9;
+  int iVar10;
+  ulonglong uVar11;
+  
+  uVar7 = __savegprlr();
+  CG_GetLocalClientGlobals();
+  piVar2 = (int *)param_2;
+  iVar9 = piVar2[2];
+  if (iVar9 == 0) {
+LAB_824a8180:
+    __restgprlr();
+    return;
+  }
+  do {
+    iVar10 = 0;
+    iVar3 = *piVar2;
+    iVar6 = 0;
+    while (iVar5 = iVar3, iVar5 != 0) {
+      if ((*(uint *)(iVar5 + 0x1a0) & 0x7ff) == 0) {
+LAB_824a80b0:
+        bVar4 = false;
+      }
+      else {
+        uVar11 = ((ulonglong)*(uint *)(iVar5 + 0x1a0) & 0x7ff) - 1;
+        if (0x7ff < (uVar11 & 0xffffffff)) {
+          MyAssertHandler(0xffffffff82008ec0,0x859,0,0xffffffff82001154,uVar11,0x800);
+        }
+        if ((ulonglong)DAT_82fcd700 <= (uVar7 & 0xffffffff)) {
+          MyAssertHandler(0xffffffff82008ec0,0x85e,0,0xffffffff82001110,uVar7);
+        }
+        iVar3 = ((int)uVar7 * 0x800 + (int)uVar11) * 0x1ec + DAT_82fc91f4;
+        if ((*(uint *)(iVar3 + 0x1c4) & 1) == 0) {
+          Com_PrintWarning(0xe,0xffffffff8204d2c4,*(undefined4 *)(iVar5 + 0xc4),
+                           *(undefined4 *)(iVar5 + 200),uVar11);
+          goto LAB_824a80b0;
+        }
+        iVar8 = CG_GetLocalClientGlobals(uVar7);
+        if ((*(uint *)(iVar3 + 0x1c4) & 0x10) == 0) {
+          bVar4 = false;
+        }
+        else {
+          bVar4 = (*(uint *)(iVar3 + 0x1c4) >> 5 & 1) == ((uint)param_5 & 0xff);
+        }
+        if ((bVar4) || (bVar4 = true, *(int *)(iVar3 + 0xc4) == *(int *)(iVar8 + 0x17c)))
+        goto LAB_824a80b0;
+      }
+      if (bVar4) {
+        iVar10 = iVar10 + 1;
+        if (99 < iVar10) {
+          Com_PrintWarning(0xe,0xffffffff8204e3f4,*(undefined4 *)(iVar5 + 0xc4));
+          __restgprlr();
+          return;
+        }
+        iVar3 = *(int *)(iVar5 + 0x1e4);
+        iVar6 = iVar5;
+      }
+      else {
+        uVar1 = *(undefined4 *)(iVar5 + 0xc4);
+        iVar3 = *(int *)(iVar5 + 0x1e4);
+        DelayListRemove(param_2,iVar5,iVar6);
+        UpdatePacketEnt(uVar7,uVar1,param_3,param_4,param_5);
+      }
+    }
+    iVar3 = piVar2[2];
+    if (iVar9 <= iVar3) {
+      MyAssertHandler(0xffffffff8204d180,0x6b5,0,"delayList->size < sizeAtStart\n\t%i, %i",iVar3,
+                      iVar9);
+      iVar3 = piVar2[2];
+      if (iVar9 <= iVar3) {
+        Com_PrintWarning(0xe,0xffffffff8204e3b0,iVar3);
+        goto LAB_824a8180;
+      }
+    }
+    iVar9 = iVar3;
+    if (iVar9 == 0) {
+      __restgprlr();
+      return;
+    }
+  } while( true );
 }
 
 
 // 0824A8188  CG_AddPacketEntities  (cgame_mp/cg_ents_mp.cpp:1729)
 
-void CG_AddPacketEntities(void)
+void CG_AddPacketEntities(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr();
+  byte bVar1;
+  uint uVar2;
+  bool bVar3;
+  ulonglong uVar4;
+  int iVar6;
+  int iVar7;
+  longlong lVar5;
+  int iVar8;
+  int iVar9;
+  int iVar10;
+  int iVar11;
+  ulonglong uVar12;
+  int iVar13;
+  int local_b0 [2];
+  undefined4 local_a8;
+  undefined4 local_a4;
+  undefined4 local_a0;
+  
+  uVar4 = __savegprlr();
+  Sys_ProfBeginNamedEvent(0xffffffffffffffff,0xffffffff8204e47c);
+  Profile_Begin(0x150);
+  iVar6 = CG_GetLocalClientStaticGlobals(uVar4);
+  bVar1 = *(byte *)(iVar6 + 0x6ec8);
+  *(bool *)(iVar6 + 0x6ec8) = bVar1 == 0;
+  iVar7 = CG_GetLocalClientGlobals(uVar4);
+  *(undefined4 *)(iVar7 + 0x7f6dc) = 0;
+  iVar6 = *(int *)(*(int *)(iVar7 + 0x2edc) + 0x376c);
+  if (iVar6 != 0) {
+    lVar5 = CG_GetEntity(uVar4,*(undefined4 *)(*(int *)(iVar7 + 0x2edc) + 0x3774));
+    dataCacheBlockTouch(lVar5 + 0xc4);
+  }
+  iVar11 = 0;
+  local_b0[0] = 0;
+  CG_AddClientSideSounds(uVar4);
+  local_a8 = 0;
+  local_a4 = 0;
+  local_a0 = 0;
+  iVar13 = 0;
+  if (0 < iVar6) {
+    iVar10 = 0;
+    do {
+      iVar13 = iVar13 + 1;
+      iVar8 = *(int *)(iVar7 + 0x2edc) + iVar10;
+      uVar12 = (ulonglong)*(uint *)(iVar8 + 0x3774);
+      if (iVar13 < iVar6) {
+        lVar5 = CG_GetEntity(uVar4,*(undefined4 *)(iVar8 + 0x3874));
+        dataCacheBlockTouch(lVar5 + 0xc4);
+      }
+      if (0x7ff < uVar12) {
+        MyAssertHandler(0xffffffff82008ec0,0x859,0,0xffffffff82001154,uVar12,0x800);
+      }
+      if ((ulonglong)DAT_82fcd700 <= (uVar4 & 0xffffffff)) {
+        MyAssertHandler(0xffffffff82008ec0,0x85e,0,0xffffffff82001110,uVar4);
+      }
+      lVar5 = ((uVar4 & 0x1fffff) * 0x800 + uVar12) * 0x1ec + (ulonglong)DAT_82fc91f4;
+      iVar8 = CG_EntGetLinkToParent(uVar4,lVar5);
+      if (((iVar8 == 0) ||
+          (iVar9 = CG_GetLocalClientGlobals(uVar4),
+          (*(uint *)(iVar8 + 0x1c4) & 0x10) != 0 &&
+          (*(uint *)(iVar8 + 0x1c4) >> 5 & 1) == (uint)bVar1)) ||
+         (bVar3 = true, *(int *)(iVar8 + 0xc4) == *(int *)(iVar9 + 0x17c))) {
+        bVar3 = false;
+      }
+      if (bVar3) {
+        DelayListAdd(&local_a8,lVar5);
+      }
+      else {
+        UpdatePacketEnt(uVar4,uVar12,param_2,local_b0,bVar1);
+      }
+      iVar10 = iVar10 + 0x100;
+    } while (iVar13 < iVar6);
+  }
+  UpdateDelayedPacketEnts(uVar4,&local_a8,param_2,local_b0,bVar1);
+  iVar6 = local_b0[0];
+  if ((DAT_82fc47a0 != 0) && (0 < *(int *)(*(int *)(iVar7 + 0x2edc) + 0x376c))) {
+    iVar13 = 0;
+    do {
+      uVar12 = (ulonglong)*(uint *)(*(int *)(iVar7 + 0x2edc) + iVar13 + 0x3774);
+      if (0x7ff < uVar12) {
+        MyAssertHandler(0xffffffff82008ec0,0x859,0,0xffffffff82001154,uVar12,0x800);
+      }
+      if ((ulonglong)DAT_82fcd700 <= (uVar4 & 0xffffffff)) {
+        MyAssertHandler(0xffffffff82008ec0,0x85e,0,0xffffffff82001110,uVar4,DAT_82fcd700);
+      }
+      lVar5 = ((uVar4 & 0x1fffff) * 0x800 + uVar12) * 0x1ec + (ulonglong)DAT_82fc91f4;
+      uVar2 = *(uint *)((int)lVar5 + 200);
+      if ((uVar2 != 8) && (uVar2 != 9)) {
+        iVar10 = CG_ShouldDelayEntityPacketPostPS(uVar4,lVar5);
+        if (iVar10 == 0) {
+          if (uVar2 < 0x14) {
+            CG_CheckEntEvents(uVar4,lVar5,0);
+          }
+          else {
+            CG_CheckEvents();
+          }
+        }
+        else if (2 < iVar6) {
+          MyAssertHandler(0xffffffff8204d180,0x6ff,0,0xffffffff82000c0c,0xffffffff8204e454);
+        }
+      }
+      iVar11 = iVar11 + 1;
+      iVar13 = iVar13 + 0x100;
+    } while (iVar11 < *(int *)(*(int *)(iVar7 + 0x2edc) + 0x376c));
+  }
+  Profile_EndInternal(0);
+  Sys_ProfEndNamedEvent();
+  __restgprlr(iVar6);
+  return;
 }
 
 
@@ -1167,21 +2266,50 @@ void CG_DObjUpdateInfo(int param_1,undefined8 param_2)
 
 // 0824A45C8  CG_DObjGetLocalBoneMatrix  (cgame_mp/cg_ents_mp.cpp:1827)
 
-void CG_DObjGetLocalBoneMatrix(void)
+longlong CG_DObjGetLocalBoneMatrix(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined8 uVar1;
+  ulonglong uVar2;
+  longlong lVar3;
+  
+  uVar1 = FUN_82c7e52c();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8204d180,0x726,0,0xffffffff82000c0c,0xffffffff82002e30);
+  }
+  Profile_Begin(0x14a);
+  CG_DObjCalcBone(uVar1,param_2,param_3);
+  Profile_EndInternal(0);
+  uVar2 = DObjGetRotTransArray(param_2);
+  if ((uVar2 & 0xffffffff) == 0) {
+    lVar3 = 0;
+  }
+  else {
+    lVar3 = (param_3 & 0x7ffffff) * 0x20 + uVar2;
+  }
+  return lVar3;
 }
 
 
 // 0824A4658  CG_DObjGetLocalTagMatrix  (cgame_mp/cg_ents_mp.cpp:1842)
 
-void CG_DObjGetLocalTagMatrix(void)
+void CG_DObjGetLocalTagMatrix(undefined8 param_1,ulonglong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined8 uVar1;
+  int iVar2;
+  undefined1 local_30 [48];
+  
+  uVar1 = FUN_82c7e52c();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8204d180,0x735,0,0xffffffff82000c0c,0xffffffff82002e30);
+  }
+  local_30[0] = 0xfe;
+  iVar2 = DObjGetBoneIndex(param_2,param_3,local_30);
+  if (iVar2 != 0) {
+    CG_DObjGetLocalBoneMatrix(uVar1,param_2,local_30[0]);
+  }
+  return;
 }
 
 
@@ -1207,65 +2335,59 @@ CG_DObjGetWorldBoneMatrix
   
   uVar10 = FUN_82c7e514();
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8204d180,0x743,0,0xffffffff82000c0c,0xffffffff82002e30);
   }
   if ((uVar10 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8204d180,0x744,0,0xffffffff82000c0c,0xffffffff8204b630);
   }
   if (DAT_82fc47a4 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8204d180,0x745,0,0xffffffff82000c0c,0xffffffff8204da64);
   }
   pfVar12 = (float *)CG_DObjGetLocalBoneMatrix(uVar10,param_2,param_3);
-  iVar9 = DAT_82fc47a4;
-  if (pfVar12 == (float *)0x0) {
-    return 0;
-  }
-  if ((((((uint)*pfVar12 & 0x7f800000) != 0x7f800000) &&
-       (((uint)pfVar12[1] & 0x7f800000) != 0x7f800000)) &&
-      (((uint)pfVar12[2] & 0x7f800000) != 0x7f800000)) &&
-     (((uint)pfVar12[3] & 0x7f800000) != 0x7f800000)) {
-    if (((((uint)*pfVar12 & 0x7f800000) != 0x7f800000) &&
-        (((uint)pfVar12[1] & 0x7f800000) != 0x7f800000)) &&
-       ((((uint)pfVar12[2] & 0x7f800000) != 0x7f800000 &&
-        (((uint)pfVar12[3] & 0x7f800000) != 0x7f800000)))) {
-      if (((uint)pfVar12[7] & 0x7f800000) != 0x7f800000) {
-        fVar1 = pfVar12[2];
-        fVar2 = pfVar12[7];
-        fVar3 = pfVar12[1];
-        fVar7 = fVar3 * fVar2;
-        fVar8 = *pfVar12 * fVar2;
-        fVar4 = pfVar12[3];
-        fVar5 = fVar1 * fVar1 * fVar2;
-        fVar6 = *pfVar12 * fVar8;
-        fVar2 = fVar4 * fVar1 * fVar2;
-        param_4[2] = fVar1 * fVar8 - fVar4 * fVar7;
-        param_4[5] = fVar1 * fVar7 + fVar4 * fVar8;
-        param_4[1] = fVar2 + fVar3 * fVar8;
-        param_4[3] = fVar3 * fVar8 - fVar2;
-        param_4[6] = fVar4 * fVar7 + fVar1 * fVar8;
-        *param_4 = 1.0 - (fVar5 + fVar3 * fVar7);
-        param_4[4] = 1.0 - (fVar5 + fVar6);
-        param_4[7] = fVar1 * fVar7 - fVar4 * fVar8;
-        param_4[8] = 1.0 - (fVar3 * fVar7 + fVar6);
-        *param_5 = pfVar12[4] + *(float *)(iVar9 + 0x4c);
-        param_5[1] = pfVar12[5] + *(float *)(iVar9 + 0x50);
-        param_5[2] = pfVar12[6] + *(float *)(iVar9 + 0x54);
-        return 1;
+  if (pfVar12 != (float *)0x0) {
+    if ((((((uint)*pfVar12 & 0x7f800000) != 0x7f800000) &&
+         (((uint)pfVar12[1] & 0x7f800000) != 0x7f800000)) &&
+        (((uint)pfVar12[2] & 0x7f800000) != 0x7f800000)) &&
+       (((uint)pfVar12[3] & 0x7f800000) != 0x7f800000)) {
+      if (((((uint)*pfVar12 & 0x7f800000) == 0x7f800000) ||
+          (((uint)pfVar12[1] & 0x7f800000) == 0x7f800000)) ||
+         ((((uint)pfVar12[2] & 0x7f800000) == 0x7f800000 ||
+          (((uint)pfVar12[3] & 0x7f800000) == 0x7f800000)))) {
+        MyAssertHandler(0xffffffff8204d628,0x2d9,0,0xffffffff82000c0c,0xffffffff8204d5b8);
       }
-                    /* WARNING: Subroutine does not return */
-      MyAssertHandler(0xffffffff8204d628,0x2da,0,0xffffffff82000c0c,0xffffffff8204d59c);
+      if (((uint)pfVar12[7] & 0x7f800000) == 0x7f800000) {
+        MyAssertHandler(0xffffffff8204d628,0x2da,0,0xffffffff82000c0c,0xffffffff8204d59c);
+      }
+      iVar9 = DAT_82fc47a4;
+      fVar1 = pfVar12[2];
+      fVar2 = pfVar12[7];
+      fVar3 = pfVar12[1];
+      fVar7 = fVar3 * fVar2;
+      fVar8 = *pfVar12 * fVar2;
+      fVar4 = pfVar12[3];
+      fVar5 = fVar1 * fVar1 * fVar2;
+      fVar6 = *pfVar12 * fVar8;
+      fVar2 = fVar4 * fVar1 * fVar2;
+      param_4[2] = fVar1 * fVar8 - fVar4 * fVar7;
+      param_4[5] = fVar1 * fVar7 + fVar4 * fVar8;
+      param_4[1] = fVar2 + fVar3 * fVar8;
+      param_4[3] = fVar3 * fVar8 - fVar2;
+      param_4[6] = fVar4 * fVar7 + fVar1 * fVar8;
+      *param_4 = 1.0 - (fVar5 + fVar3 * fVar7);
+      param_4[4] = 1.0 - (fVar5 + fVar6);
+      param_4[7] = fVar1 * fVar7 - fVar4 * fVar8;
+      param_4[8] = 1.0 - (fVar3 * fVar7 + fVar6);
+      *param_5 = pfVar12[4] + *(float *)(iVar9 + 0x4c);
+      param_5[1] = pfVar12[5] + *(float *)(iVar9 + 0x50);
+      param_5[2] = pfVar12[6] + *(float *)(iVar9 + 0x54);
+      return 1;
     }
-                    /* WARNING: Subroutine does not return */
-    MyAssertHandler(0xffffffff8204d628,0x2d9,0,0xffffffff82000c0c,0xffffffff8204d5b8);
+    DObjDumpInfo(param_2);
+    uVar11 = DObjGetBoneName(param_2,param_3);
+    uVar11 = va(0xffffffff8204da18,uVar11);
+    MyAssertHandler(0xffffffff8204d180,0x750,0,uVar11);
   }
-  DObjDumpInfo(param_2);
-  uVar11 = DObjGetBoneName(param_2,param_3);
-  uVar11 = va(0xffffffff8204da18,uVar11);
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff8204d180,0x750,0,uVar11);
+  return 0;
 }
 
 
@@ -1292,53 +2414,48 @@ CG_DObjGetWorldBoneBindMatrix
   
   iVar5 = FUN_82c7e51c();
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8204d180,0x75f,0,0xffffffff82000c0c,0xffffffff82002e30);
   }
   if (iVar5 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8204d180,0x760,0,0xffffffff82000c0c,0xffffffff8204b630);
   }
   if (DAT_82fc47a4 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8204d180,0x761,0,0xffffffff82000c0c,0xffffffff8204da64);
   }
   if ((longlong)(int)param_3 != (param_3 & 0xff)) {
     truncate_cast_assert(param_3);
   }
   DObjGetBasePoseMatrix(param_2,param_3 & 0xff,&local_60);
-  iVar5 = DAT_82fc47a4;
   if (((uint)local_60 & 0x7f800000) != 0x7f800000) {
     if (((uint)local_5c & 0x7f800000) != 0x7f800000) {
       if (((uint)local_58 & 0x7f800000) != 0x7f800000) {
-        if (((uint)local_54 & 0x7f800000) != 0x7f800000) {
-          if (((uint)local_44 & 0x7f800000) == 0x7f800000) {
-                    /* WARNING: Subroutine does not return */
-            MyAssertHandler(0xffffffff8204d628,0x2da,0,0xffffffff82000c0c,0xffffffff8204d59c);
-          }
-          fVar1 = local_44 * local_5c;
-          fVar4 = local_44 * local_60;
-          fVar3 = local_58 * local_44 * local_58;
-          fVar2 = local_54 * local_44 * local_58;
-          param_4[5] = local_58 * fVar1 + local_54 * fVar4;
-          param_4[2] = local_58 * fVar4 - local_54 * fVar1;
-          param_4[6] = local_54 * fVar1 + local_58 * fVar4;
-          param_4[1] = fVar2 + fVar4 * local_5c;
-          param_4[7] = local_58 * fVar1 - local_54 * fVar4;
-          param_4[3] = fVar4 * local_5c - fVar2;
-          *param_4 = 1.0 - (fVar3 + fVar1 * local_5c);
-          param_4[4] = 1.0 - (fVar3 + local_60 * fVar4);
-          param_4[8] = 1.0 - (fVar1 * local_5c + local_60 * fVar4);
-          *param_5 = *(float *)(iVar5 + 0x4c) + local_50;
-          param_5[1] = *(float *)(iVar5 + 0x50) + local_4c;
-          param_5[2] = *(float *)(iVar5 + 0x54) + local_48;
-          return 1;
-        }
+        if (((uint)local_54 & 0x7f800000) != 0x7f800000) goto LAB_824a4b38;
       }
     }
   }
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff8204d628,0x2d9,0,0xffffffff82000c0c,0xffffffff8204d5b8);
+LAB_824a4b38:
+  if (((uint)local_44 & 0x7f800000) == 0x7f800000) {
+    MyAssertHandler(0xffffffff8204d628,0x2da,0,0xffffffff82000c0c,0xffffffff8204d59c);
+  }
+  iVar5 = DAT_82fc47a4;
+  fVar1 = local_44 * local_5c;
+  fVar4 = local_44 * local_60;
+  fVar3 = local_58 * local_44 * local_58;
+  fVar2 = local_54 * local_44 * local_58;
+  param_4[5] = local_58 * fVar1 + local_54 * fVar4;
+  param_4[2] = local_58 * fVar4 - local_54 * fVar1;
+  param_4[6] = local_54 * fVar1 + local_58 * fVar4;
+  param_4[1] = fVar2 + fVar4 * local_5c;
+  param_4[7] = local_58 * fVar1 - local_54 * fVar4;
+  param_4[3] = fVar4 * local_5c - fVar2;
+  *param_4 = 1.0 - (fVar3 + fVar1 * local_5c);
+  param_4[4] = 1.0 - (fVar3 + local_60 * fVar4);
+  param_4[8] = 1.0 - (fVar1 * local_5c + local_60 * fVar4);
+  *param_5 = *(float *)(iVar5 + 0x4c) + local_50;
+  param_5[1] = *(float *)(iVar5 + 0x50) + local_4c;
+  param_5[2] = *(float *)(iVar5 + 0x54) + local_48;
+  return 1;
 }
 
 
@@ -1364,56 +2481,51 @@ CG_DObjGetWorldTagMatrix
   
   uVar10 = FUN_82c7e518();
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8204d180,0x76e,0,0xffffffff82000c0c,0xffffffff82002e30);
   }
-  if ((uVar10 & 0xffffffff) != 0) {
-    if (DAT_82fc47a4 == 0) {
-                    /* WARNING: Subroutine does not return */
-      MyAssertHandler(0xffffffff8204d180,0x770,0,0xffffffff82000c0c,0xffffffff8204da64);
-    }
-    pfVar11 = (float *)CG_DObjGetLocalTagMatrix(uVar10,param_2,param_3);
-    iVar9 = DAT_82fc47a4;
-    uVar12 = 0;
-    if (pfVar11 != (float *)0x0) {
-      if ((((((uint)*pfVar11 & 0x7f800000) == 0x7f800000) ||
-           (((uint)pfVar11[1] & 0x7f800000) == 0x7f800000)) ||
-          (((uint)pfVar11[2] & 0x7f800000) == 0x7f800000)) ||
-         (((uint)pfVar11[3] & 0x7f800000) == 0x7f800000)) {
-                    /* WARNING: Subroutine does not return */
-        MyAssertHandler(0xffffffff8204d628,0x2d9,0,0xffffffff82000c0c,0xffffffff8204d5b8);
-      }
-      if (((uint)pfVar11[7] & 0x7f800000) == 0x7f800000) {
-                    /* WARNING: Subroutine does not return */
-        MyAssertHandler(0xffffffff8204d628,0x2da,0,0xffffffff82000c0c,0xffffffff8204d59c);
-      }
-      fVar1 = pfVar11[2];
-      fVar2 = pfVar11[7];
-      fVar3 = pfVar11[1];
-      fVar7 = fVar3 * fVar2;
-      fVar8 = *pfVar11 * fVar2;
-      fVar4 = pfVar11[3];
-      uVar12 = 1;
-      fVar5 = fVar1 * fVar1 * fVar2;
-      fVar6 = *pfVar11 * fVar8;
-      fVar2 = fVar4 * fVar1 * fVar2;
-      param_4[2] = fVar1 * fVar8 - fVar4 * fVar7;
-      param_4[5] = fVar1 * fVar7 + fVar4 * fVar8;
-      param_4[1] = fVar2 + fVar3 * fVar8;
-      param_4[3] = fVar3 * fVar8 - fVar2;
-      param_4[6] = fVar4 * fVar7 + fVar1 * fVar8;
-      *param_4 = 1.0 - (fVar5 + fVar3 * fVar7);
-      param_4[4] = 1.0 - (fVar5 + fVar6);
-      param_4[7] = fVar1 * fVar7 - fVar4 * fVar8;
-      param_4[8] = 1.0 - (fVar3 * fVar7 + fVar6);
-      *param_5 = pfVar11[4] + *(float *)(iVar9 + 0x4c);
-      param_5[1] = pfVar11[5] + *(float *)(iVar9 + 0x50);
-      param_5[2] = pfVar11[6] + *(float *)(iVar9 + 0x54);
-    }
-    return uVar12;
+  if ((uVar10 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8204d180,0x76f,0,0xffffffff82000c0c,0xffffffff8204b630);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff8204d180,0x76f,0,0xffffffff82000c0c,0xffffffff8204b630);
+  if (DAT_82fc47a4 == 0) {
+    MyAssertHandler(0xffffffff8204d180,0x770,0,0xffffffff82000c0c,0xffffffff8204da64);
+  }
+  pfVar11 = (float *)CG_DObjGetLocalTagMatrix(uVar10,param_2,param_3);
+  uVar12 = 0;
+  if (pfVar11 != (float *)0x0) {
+    if ((((((uint)*pfVar11 & 0x7f800000) == 0x7f800000) ||
+         (((uint)pfVar11[1] & 0x7f800000) == 0x7f800000)) ||
+        (((uint)pfVar11[2] & 0x7f800000) == 0x7f800000)) ||
+       (((uint)pfVar11[3] & 0x7f800000) == 0x7f800000)) {
+      MyAssertHandler(0xffffffff8204d628,0x2d9,0,0xffffffff82000c0c,0xffffffff8204d5b8);
+    }
+    if (((uint)pfVar11[7] & 0x7f800000) == 0x7f800000) {
+      MyAssertHandler(0xffffffff8204d628,0x2da,0,0xffffffff82000c0c,0xffffffff8204d59c);
+    }
+    iVar9 = DAT_82fc47a4;
+    fVar1 = pfVar11[2];
+    fVar2 = pfVar11[7];
+    fVar3 = pfVar11[1];
+    fVar7 = fVar3 * fVar2;
+    fVar8 = *pfVar11 * fVar2;
+    fVar4 = pfVar11[3];
+    uVar12 = 1;
+    fVar5 = fVar1 * fVar1 * fVar2;
+    fVar6 = *pfVar11 * fVar8;
+    fVar2 = fVar4 * fVar1 * fVar2;
+    param_4[2] = fVar1 * fVar8 - fVar4 * fVar7;
+    param_4[5] = fVar1 * fVar7 + fVar4 * fVar8;
+    param_4[1] = fVar2 + fVar3 * fVar8;
+    param_4[3] = fVar3 * fVar8 - fVar2;
+    param_4[6] = fVar4 * fVar7 + fVar1 * fVar8;
+    *param_4 = 1.0 - (fVar5 + fVar3 * fVar7);
+    param_4[4] = 1.0 - (fVar5 + fVar6);
+    param_4[7] = fVar1 * fVar7 - fVar4 * fVar8;
+    param_4[8] = 1.0 - (fVar3 * fVar7 + fVar6);
+    *param_5 = pfVar11[4] + *(float *)(iVar9 + 0x4c);
+    param_5[1] = pfVar11[5] + *(float *)(iVar9 + 0x50);
+    param_5[2] = pfVar11[6] + *(float *)(iVar9 + 0x54);
+  }
+  return uVar12;
 }
 
 
@@ -1428,35 +2540,57 @@ bool CG_DObjGetWorldTagPos(undefined8 param_1,ulonglong param_2,undefined8 param
   
   uVar2 = FUN_82c7e51c();
   if (DAT_82fc47a4 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8204d180,0x77f,0,0xffffffff82000c0c,0xffffffff8204da64);
   }
-  if ((param_2 & 0xffffffff) != 0) {
-    if ((uVar2 & 0xffffffff) != 0) {
-      iVar3 = CG_DObjGetLocalTagMatrix(uVar2,param_2,param_3);
-      iVar1 = DAT_82fc47a4;
-      if (iVar3 != 0) {
-        *param_4 = *(float *)(DAT_82fc47a4 + 0x4c) + *(float *)(iVar3 + 0x10);
-        param_4[1] = *(float *)(iVar3 + 0x14) + *(float *)(iVar1 + 0x50);
-        param_4[2] = *(float *)(iVar3 + 0x18) + *(float *)(iVar1 + 0x54);
-      }
-      return iVar3 != 0;
-    }
-                    /* WARNING: Subroutine does not return */
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8204d180,0x781,0,0xffffffff82000c0c,0xffffffff82002e30);
+  }
+  if ((uVar2 & 0xffffffff) == 0) {
     MyAssertHandler(0xffffffff8204d180,0x782,0,0xffffffff82000c0c,0xffffffff8204b630);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff8204d180,0x781,0,0xffffffff82000c0c,0xffffffff82002e30);
+  iVar3 = CG_DObjGetLocalTagMatrix(uVar2,param_2,param_3);
+  iVar1 = DAT_82fc47a4;
+  if (iVar3 != 0) {
+    *param_4 = *(float *)(DAT_82fc47a4 + 0x4c) + *(float *)(iVar3 + 0x10);
+    param_4[1] = *(float *)(iVar3 + 0x14) + *(float *)(iVar1 + 0x50);
+    param_4[2] = *(float *)(iVar3 + 0x18) + *(float *)(iVar1 + 0x54);
+  }
+  return iVar3 != 0;
 }
 
 
 // 0824A2198  CG_GetPoseExtended  (cgame_mp/cg_ents_mp.cpp:1939)
 
-void CG_GetPoseExtended(void)
+int CG_GetPoseExtended(undefined8 param_1,longlong param_2,int param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined8 uVar1;
+  int iVar2;
+  
+  uVar1 = FUN_82c7e528();
+  iVar2 = (int)param_2;
+  if ((iVar2 < 0) || (0x801 < iVar2)) {
+    MyAssertHandler(0xffffffff8204d180,0x798,0,0xffffffff8204d35c,0xffffffff8204d370,param_2);
+  }
+  if (iVar2 < 0x800) {
+    iVar2 = CG_GetEntity(uVar1,param_2);
+    if ((param_3 != 0) && ((*(uint *)(iVar2 + 0x1c4) & 1) == 0)) {
+      iVar2 = 0;
+    }
+  }
+  else {
+    if (0x801 < iVar2) {
+      MyAssertHandler(0xffffffff8204d180,0x7a5,0,0xffffffff8204d300,param_2,0x800,0x801);
+    }
+    iVar2 = CG_GetLocalClientGlobals(uVar1);
+    if (param_2 == 0x800) {
+      iVar2 = iVar2 + 0xcc850;
+    }
+    else {
+      iVar2 = iVar2 + 0xcc8ac;
+    }
+  }
+  return iVar2;
 }
 
 
@@ -1489,7 +2623,6 @@ void CG_SoundBlend(undefined8 param_1,longlong param_2)
   if ((*(int *)(iVar1 + 0x16c) != 0) && (*(int *)(iVar1 + 0x174) != 0)) {
     uVar3 = CG_GetSoundAliasNameFromIndex();
     if ((uVar3 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff8204d180,0x7cd,0,0xffffffff82000c0c,0xffffffff8204d3cc);
     }
     cVar6 = CG_ShouldPlaySoundOnLocalClient
@@ -1497,7 +2630,6 @@ void CG_SoundBlend(undefined8 param_1,longlong param_2)
     if (cVar6 != '\0') {
       uVar4 = CG_GetSoundAliasNameFromIndex(*(undefined4 *)(iVar1 + 0x174));
       if ((uVar4 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff8204d180,0x7d3,0,0xffffffff82000c0c,0xffffffff8204d3c0);
       }
       uVar3 = CL_PickSoundAlias(uVar3);
@@ -1508,7 +2640,6 @@ void CG_SoundBlend(undefined8 param_1,longlong param_2)
         dVar8 = (double)((*(float *)(iVar1 + 0x118) - *(float *)(iVar1 + 0xa8)) *
                          *(float *)(iVar5 + 0x6d200) + *(float *)(iVar1 + 0xa8));
         if ((dVar8 < 0.0) || (1.0 < dVar8)) {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff8204d180,0x7de,0,0xffffffff82000c0c,0xffffffff8204d39c);
         }
         CG_GenerateSndEntHandle(uVar2,*(undefined4 *)(iVar1 + 0xc4));
@@ -1534,42 +2665,88 @@ void CG_StartFx(undefined8 param_1,undefined8 param_2,longlong param_3,undefined
   uVar2 = FUN_82c7e518();
   AnglesToAxis(param_3 + 0x20,auStack_70);
   iVar1 = *(int *)((int)param_3 + 0x198);
-  if ((0 < iVar1) && (iVar1 < 0x100)) {
-    iVar1 = *(int *)(&DAT_82fc8ddc + iVar1 * 4);
-    if (iVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
-      MyAssertHandler(0xffffffff8204d180,0x7f1,0,0xffffffff82000c0c,0xffffffff8204d3d8);
-    }
-    iVar3 = CG_GetLocalClientGlobals(uVar2);
-    if (((*(int *)(iVar3 + 0x80998) == 0) || (iVar3 = CG_IsCinematicCameraActive(uVar2), iVar3 == 0)
-        ) || (iVar1 != DAT_82fc91e4)) {
-      FX_SpawnOrientedEffectForCEntity
-                (uVar2,iVar1,param_4,param_3 + 0x14,auStack_70,param_2,param_5,param_3);
-    }
-    return;
+  if ((iVar1 < 1) || (0xff < iVar1)) {
+    MyAssertHandler(0xffffffff8204d180,0x7ee,0,0xffffffff8204d3e0,iVar1,1,0xff);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff8204d180,0x7ee,0,0xffffffff8204d3e0,iVar1,1,0xff);
+  iVar1 = *(int *)(&DAT_82fc8ddc + iVar1 * 4);
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff8204d180,0x7f1,0,0xffffffff82000c0c,0xffffffff8204d3d8);
+  }
+  iVar3 = CG_GetLocalClientGlobals(uVar2);
+  if (((*(int *)(iVar3 + 0x80998) == 0) || (iVar3 = CG_IsCinematicCameraActive(uVar2), iVar3 == 0))
+     || (iVar1 != DAT_82fc91e4)) {
+    FX_SpawnOrientedEffectForCEntity
+              (uVar2,iVar1,param_4,param_3 + 0x14,auStack_70,param_2,param_5,param_3);
+  }
+  return;
 }
 
 
 // 0824A2528  CG_Fx  (cgame_mp/cg_ents_mp.cpp:2050)
 
-void CG_Fx(void)
+void CG_Fx(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  undefined8 uVar2;
+  
+  uVar2 = FUN_82c7e52c();
+  iVar1 = (int)param_3;
+  if (*(int *)(iVar1 + 0x2c) != *(int *)(iVar1 + 0x138)) {
+    if (*(int *)(iVar1 + 0x30) != 0) {
+      FX_AssertAllocatedEffect();
+      FX_ThroughWithEffect(uVar2,*(undefined4 *)(iVar1 + 0x30));
+    }
+    *(undefined4 *)(iVar1 + 0x2c) = 0;
+    *(undefined4 *)(iVar1 + 0x30) = 0;
+    CG_StartFx(uVar2,param_2,param_3,*(undefined4 *)(iVar1 + 0x138),*(undefined4 *)(iVar1 + 0x138));
+  }
+  return;
 }
 
 
 // 0824A4FC0  CG_LoopFx  (cgame_mp/cg_ents_mp.cpp:2068)
 
-void CG_LoopFx(void)
+void CG_LoopFx(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  float fVar1;
+  uint uVar2;
+  int iVar3;
+  float fVar4;
+  float fVar5;
+  int iVar6;
+  float fVar7;
+  undefined8 uVar8;
+  int iVar9;
+  
+  uVar8 = FUN_82c7e520();
+  iVar9 = CG_GetLocalClientGlobals();
+  iVar3 = (int)param_3;
+  fVar1 = *(float *)(iVar3 + 0x118);
+  if ((fVar1 != 0.0) &&
+     (fVar7 = *(float *)(iVar3 + 0x1c) - *(float *)(iVar9 + 0x24),
+     fVar4 = *(float *)(iVar3 + 0x14) - *(float *)(iVar9 + 0x1c),
+     fVar5 = *(float *)(iVar3 + 0x18) - *(float *)(iVar9 + 0x20),
+     fVar1 * fVar1 <= fVar5 * fVar5 + fVar4 * fVar4 + fVar7 * fVar7)) {
+    return;
+  }
+  uVar2 = *(uint *)(iVar3 + 0x11c);
+  if ((int)uVar2 < 1) {
+    MyAssertHandler(0xffffffff8204d180,0x81f,0,0xffffffff82000c0c,0xffffffff8204da74);
+  }
+  if (*(int *)(iVar3 + 0x30) == 0) {
+    CG_StartFx(uVar8,param_2,param_3,(ulonglong)*(uint *)(iVar9 + 0x6d208),
+               (ulonglong)*(uint *)(iVar9 + 0x6d208) + (ulonglong)uVar2);
+  }
+  if (*(int *)(iVar3 + 0x2c) <= *(int *)(iVar9 + 0x6d208)) {
+    do {
+      FX_RetriggerEffect(uVar8,*(undefined4 *)(iVar3 + 0x30),*(undefined4 *)(iVar3 + 0x2c));
+      iVar6 = uVar2 + *(int *)(iVar3 + 0x2c);
+      *(int *)(iVar3 + 0x2c) = iVar6;
+    } while (iVar6 <= *(int *)(iVar9 + 0x6d208));
+  }
+  return;
 }
 
 
@@ -1602,11 +2779,50 @@ void CG_ClampPrimaryLightOrigin(int param_1,int param_2)
 
 // 0824A5150  CG_ClampPrimaryLightDir  (cgame_mp/cg_ents_mp.cpp:2111)
 
-void CG_ClampPrimaryLightDir(void)
+void CG_ClampPrimaryLightDir(undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  float fVar5;
+  float fVar6;
+  int iVar8;
+  undefined8 uVar7;
+  double dVar9;
+  
+  iVar8 = FUN_82c7e528();
+  fVar1 = *(float *)(param_2 + 0x10);
+  fVar2 = *(float *)(param_2 + 0x14);
+  fVar3 = *(float *)(param_2 + 0x18);
+  fVar4 = *(float *)(param_2 + 0x44);
+  fVar5 = fVar3 * *(float *)(iVar8 + 0x18) +
+          fVar2 * *(float *)(iVar8 + 0x14) + fVar1 * *(float *)(iVar8 + 0x10);
+  if (fVar5 < fVar4) {
+    fVar6 = -fVar5;
+    fVar5 = SQRT(-(fVar4 * fVar4 - 1.0) / -(fVar5 * fVar5 - 1.0));
+    fVar1 = fVar1 * fVar4 + (fVar1 * fVar6 + *(float *)(iVar8 + 0x10)) * fVar5;
+    dVar9 = (double)fVar1;
+    *(float *)(iVar8 + 0x10) = fVar1;
+    fVar1 = (fVar2 * fVar6 + *(float *)(iVar8 + 0x14)) * fVar5 + fVar4 * *(float *)(param_2 + 0x14);
+    *(float *)(iVar8 + 0x14) = fVar1;
+    fVar2 = *(float *)(param_2 + 0x18) * fVar4 + (fVar3 * fVar6 + *(float *)(iVar8 + 0x18)) * fVar5;
+    *(float *)(iVar8 + 0x18) = fVar2;
+    if (0.002 <= ABS((fVar1 * fVar1 + fVar2 * fVar2 + (float)(dVar9 * dVar9)) - 1.0)) {
+      uVar7 = va(0xffffffff8204daf4,dVar9,(double)*(float *)(iVar8 + 0x14),
+                 (double)*(float *)(iVar8 + 0x18),
+                 (double)SQRT(fVar1 * fVar1 + fVar2 * fVar2 + (float)(dVar9 * dVar9)));
+      MyAssertHandler(0xffffffff8204d180,0x84c,0,0xffffffff82001044,0xffffffff8204dad4,uVar7);
+    }
+    if (0.001 < ABS((*(float *)(param_2 + 0x18) * *(float *)(iVar8 + 0x18) +
+                    *(float *)(iVar8 + 0x14) * *(float *)(param_2 + 0x14) +
+                    *(float *)(iVar8 + 0x10) * *(float *)(param_2 + 0x10)) -
+                    *(float *)(param_2 + 0x44))) {
+      MyAssertHandler(0xffffffff8204d180,0x84d,0,0xffffffff82000c0c,0xffffffff8204da80);
+    }
+  }
+  return;
 }
 
 
@@ -1624,97 +2840,258 @@ void CG_PrimaryLight(undefined8 param_1,longlong param_2)
   float fVar7;
   float fVar8;
   undefined8 uVar9;
-  int iVar10;
+  undefined8 uVar10;
   int iVar11;
   int iVar12;
-  float *pfVar13;
-  double dVar14;
+  int iVar13;
+  float *pfVar14;
   double dVar15;
   double dVar16;
   double dVar17;
+  double dVar18;
   undefined1 auStack_68 [104];
   
   uVar9 = FUN_82c7e518();
   iVar6 = (int)param_2;
   if (*(int *)(iVar6 + 200) != 10) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8204d180,0x85c,0,0xffffffff82000c0c,0xffffffff8204dc24);
   }
   if (*(int *)(iVar6 + 0x150) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8204d180,0x85d,0,0xffffffff82000c0c,0xffffffff8204dbe8);
   }
   if (DAT_83be8bd8 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8204d060,0x1e,0,0xffffffff82000c0c,0xffffffff8200682c);
   }
   if (DAT_83be8bdc <= *(uint *)(iVar6 + 0x150)) {
-    uVar9 = Com_GetPrimaryLightCount();
-                    /* WARNING: Subroutine does not return */
+    uVar10 = Com_GetPrimaryLightCount();
     MyAssertHandler(0xffffffff8204d180,0x85e,0,0xffffffff8204db88,*(undefined4 *)(iVar6 + 0x150),
-                    uVar9);
+                    uVar10);
   }
-  iVar10 = CG_GetLocalClientGlobals(uVar9);
-  iVar12 = *(int *)(iVar6 + 0x150) * 0x4c + iVar10;
-  iVar11 = Com_GetPrimaryLight(*(int *)(iVar6 + 0x150));
+  iVar11 = CG_GetLocalClientGlobals(uVar9);
+  iVar13 = *(int *)(iVar6 + 0x150) * 0x4c + iVar11;
+  iVar12 = Com_GetPrimaryLight(*(int *)(iVar6 + 0x150));
   bVar1 = *(byte *)(iVar6 + 0x118);
   fVar3 = *(float *)(iVar6 + 0xac);
   fVar4 = *(float *)(iVar6 + 0x11c);
   bVar2 = *(byte *)(iVar6 + 0x11a);
-  pfVar13 = (float *)(iVar10 + 0x6d200);
-  fVar5 = *pfVar13;
-  dVar16 = 1.0;
+  pfVar14 = (float *)(iVar11 + 0x6d200);
+  fVar5 = *pfVar14;
+  dVar17 = 1.0;
   fVar7 = (float)*(byte *)(iVar6 + 0xaa) * 0.003921569 * fVar3;
   fVar8 = (float)*(byte *)(iVar6 + 0xa9) * 0.003921569 * fVar3;
   fVar3 = fVar3 * (float)*(byte *)(iVar6 + 0xa8) * 0.003921569;
-  *(float *)(iVar12 + 0x6d3d0) =
+  *(float *)(iVar13 + 0x6d3d0) =
        ((float)*(byte *)(iVar6 + 0x119) * 0.003921569 * fVar4 - fVar8) * fVar5 + fVar8;
-  *(float *)(iVar12 + 0x6d3d4) = ((float)bVar2 * 0.003921569 * fVar4 - fVar7) * fVar5 + fVar7;
-  *(float *)(iVar12 + 0x6d3cc) = (fVar4 * (float)bVar1 * 0.003921569 - fVar3) * fVar5 + fVar3;
-  if (*(float *)(iVar11 + 0x44) < 1.0) {
-    BG_EvaluateTrajectory(param_2 + 0xf4,*(undefined4 *)(iVar10 + 0x6d208),auStack_68);
-    AngleVectors(auStack_68,iVar12 + 0x6d3d8,0,0);
-    *(float *)(iVar12 + 0x6d3d8) = -*(float *)(iVar12 + 0x6d3d8);
-    *(float *)(iVar12 + 0x6d3dc) = -*(float *)(iVar12 + 0x6d3dc);
-    *(float *)(iVar12 + 0x6d3e0) = -*(float *)(iVar12 + 0x6d3e0);
-    if (-1.0 < *(float *)(iVar11 + 0x44)) {
-      CG_ClampPrimaryLightDir(iVar12 + 0x6d3c8,iVar11);
+  *(float *)(iVar13 + 0x6d3d4) = ((float)bVar2 * 0.003921569 * fVar4 - fVar7) * fVar5 + fVar7;
+  *(float *)(iVar13 + 0x6d3cc) = (fVar4 * (float)bVar1 * 0.003921569 - fVar3) * fVar5 + fVar3;
+  if (*(float *)(iVar12 + 0x44) < 1.0) {
+    BG_EvaluateTrajectory(param_2 + 0xf4,*(undefined4 *)(iVar11 + 0x6d208),auStack_68);
+    AngleVectors(auStack_68,iVar13 + 0x6d3d8,0,0);
+    *(float *)(iVar13 + 0x6d3d8) = -*(float *)(iVar13 + 0x6d3d8);
+    *(float *)(iVar13 + 0x6d3dc) = -*(float *)(iVar13 + 0x6d3dc);
+    *(float *)(iVar13 + 0x6d3e0) = -*(float *)(iVar13 + 0x6d3e0);
+    if (-1.0 < *(float *)(iVar12 + 0x44)) {
+      CG_ClampPrimaryLightDir(iVar13 + 0x6d3c8,iVar12);
     }
   }
-  dVar17 = 0.0;
-  if (0.0 < *(float *)(iVar11 + 0x48)) {
-    BG_EvaluateTrajectory(param_2 + 0xd0,*(undefined4 *)(iVar10 + 0x6d208),iVar12 + 0x6d3f0);
-    CG_ClampPrimaryLightOrigin(iVar12 + 0x6d3c8,iVar11);
+  dVar18 = 0.0;
+  if (0.0 < *(float *)(iVar12 + 0x48)) {
+    BG_EvaluateTrajectory(param_2 + 0xd0,*(undefined4 *)(iVar11 + 0x6d208),iVar13 + 0x6d3f0);
+    CG_ClampPrimaryLightOrigin(iVar13 + 0x6d3c8,iVar12);
   }
-  *(float *)(iVar12 + 0x6d3fc) =
-       (*(float *)(iVar6 + 0x120) - *(float *)(iVar6 + 0xb0)) * *pfVar13 + *(float *)(iVar6 + 0xb0);
-  fVar3 = (*(float *)(iVar6 + 0x124) - *(float *)(iVar6 + 0xb4)) * *pfVar13 +
+  *(float *)(iVar13 + 0x6d3fc) =
+       (*(float *)(iVar6 + 0x120) - *(float *)(iVar6 + 0xb0)) * *pfVar14 + *(float *)(iVar6 + 0xb0);
+  fVar3 = (*(float *)(iVar6 + 0x124) - *(float *)(iVar6 + 0xb4)) * *pfVar14 +
           *(float *)(iVar6 + 0xb4);
-  dVar14 = (double)fVar3;
-  *(float *)(iVar12 + 0x6d400) = fVar3;
-  fVar3 = (*(float *)(iVar6 + 0x128) - *(float *)(iVar6 + 0xb8)) * *pfVar13 +
-          *(float *)(iVar6 + 0xb8);
   dVar15 = (double)fVar3;
-  *(float *)(iVar12 + 0x6d404) = fVar3;
-  *(uint *)(iVar12 + 0x6d408) =
+  *(float *)(iVar13 + 0x6d400) = fVar3;
+  fVar3 = (*(float *)(iVar6 + 0x128) - *(float *)(iVar6 + 0xb8)) * *pfVar14 +
+          *(float *)(iVar6 + 0xb8);
+  dVar16 = (double)fVar3;
+  *(float *)(iVar13 + 0x6d404) = fVar3;
+  *(uint *)(iVar13 + 0x6d408) =
        (int)((float)(longlong)(int)((uint)*(byte *)(iVar6 + 0x11b) - (uint)*(byte *)(iVar6 + 0xab))
-            * *pfVar13) + (uint)*(byte *)(iVar6 + 0xab);
-  if (((dVar17 < dVar14) && (dVar14 < dVar15)) && (dVar15 <= dVar16)) {
-    return;
+            * *pfVar14) + (uint)*(byte *)(iVar6 + 0xab);
+  if (((dVar15 <= dVar18) || (dVar16 <= dVar15)) || (dVar17 < dVar16)) {
+    uVar9 = va(0xffffffff8204db7c,dVar15,(double)*(float *)(iVar13 + 0x6d404));
+    MyAssertHandler(0xffffffff8204d180,0x881,0,0xffffffff82001044,0xffffffff8204db08,uVar9);
   }
-  uVar9 = va(0xffffffff8204db7c,dVar14,(double)*(float *)(iVar12 + 0x6d404));
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff8204d180,0x881,0,0xffffffff82001044,0xffffffff8204db08,uVar9);
+  return;
 }
 
 
 // 0824A56B8  CG_InterpolateEntityPosition  (cgame_mp/cg_ents_mp.cpp:2189)
 
-void CG_InterpolateEntityPosition(void)
+void CG_InterpolateEntityPosition(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  int iVar2;
+  double dVar3;
+  double dVar4;
+  double dVar5;
+  double dVar6;
+  double dVar7;
+  double dVar8;
+  double dVar9;
+  double dVar10;
+  double dVar11;
+  float local_88;
+  float local_84;
+  float local_80;
+  float local_78;
+  float local_74;
+  float local_70;
+  
   FUN_82c7e524();
+  iVar1 = FUN_82c7e97c();
+  if (*(int *)(iVar1 + 0x2ed8) == 0) {
+    MyAssertHandler(0xffffffff8204d180,0x891,0,0xffffffff82000c0c,0xffffffff8204d1d4);
+  }
+  if (*(int *)(iVar1 + 0x2edc) == 0) {
+    MyAssertHandler(0xffffffff8204d180,0x892,0,0xffffffff82000c0c,0xffffffff820029d8);
+  }
+  iVar2 = (int)param_2;
+  if (*(int *)(iVar2 + 0xd0) == 9) {
+    MyAssertHandler(0xffffffff8204d180,0x893,0,0xffffffff82000c0c,0xffffffff8204dd20);
+  }
+  dVar11 = (double)*(float *)(iVar1 + 0x6d200);
+  BG_EvaluateTrajectory(param_2 + 0x60,*(undefined4 *)(*(int *)(iVar1 + 0x2ed8) + 0x3768),&local_88)
+  ;
+  BG_EvaluateTrajectory(param_2 + 0xd0,*(undefined4 *)(*(int *)(iVar1 + 0x2edc) + 0x3768),&local_78)
+  ;
+  *(float *)(iVar2 + 0x14) =
+       (float)((double)(float)((double)local_78 - (double)local_88) * dVar11 + (double)local_88);
+  *(float *)(iVar2 + 0x18) =
+       (float)((double)(float)((double)local_74 - (double)local_84) * dVar11 + (double)local_84);
+  *(float *)(iVar2 + 0x1c) =
+       (float)((double)(float)((double)local_70 - (double)local_80) * dVar11 + (double)local_80);
+  BG_EvaluateTrajectory(param_2 + 0x84,*(undefined4 *)(*(int *)(iVar1 + 0x2ed8) + 0x3768),&local_88)
+  ;
+  BG_EvaluateTrajectory(param_2 + 0xf4,*(undefined4 *)(*(int *)(iVar1 + 0x2edc) + 0x3768),&local_78)
+  ;
+  dVar3 = (double)local_88;
+  dVar10 = 0.0027777778450399637;
+  dVar9 = 0.5;
+  dVar6 = (double)((float)((double)local_78 - dVar3) * 0.0027777778);
+  dVar5 = floor((double)(float)(dVar6 + 0.5));
+  dVar4 = (double)local_84;
+  dVar8 = 360.0;
+  dVar7 = (double)(float)((double)(float)((double)local_74 - dVar4) * dVar10);
+  *(float *)(iVar2 + 0x20) =
+       (float)((double)(float)((double)(float)(dVar6 - (double)(float)dVar5) * dVar11) * 360.0 +
+              dVar3);
+  dVar5 = floor((double)(float)(dVar7 + dVar9));
+  dVar3 = (double)local_80;
+  dVar6 = (double)(float)((double)(float)((double)local_70 - dVar3) * dVar10);
+  *(float *)(iVar2 + 0x24) =
+       (float)((double)(float)((double)(float)(dVar7 - (double)(float)dVar5) * dVar11) * dVar8 +
+              dVar4);
+  dVar4 = floor((double)(float)(dVar6 + dVar9));
+  *(float *)(iVar2 + 0x28) =
+       (float)((double)(float)((double)(float)(dVar6 - (double)(float)dVar4) * dVar11) * dVar8 +
+              dVar3);
+  if ((*(uint *)(iVar2 + 0x14) & 0x7f800000) == 0x7f800000) {
+LAB_824a58ec:
+    MyAssertHandler(0xffffffff8204d180,0x8a5,0,0xffffffff82000c0c,0xffffffff8204dcb8);
+  }
+  else {
+    if ((*(uint *)(iVar2 + 0x18) & 0x7f800000) == 0x7f800000) goto LAB_824a58ec;
+    if ((*(uint *)(iVar2 + 0x1c) & 0x7f800000) == 0x7f800000) goto LAB_824a58ec;
+  }
+  if ((*(uint *)(iVar2 + 0x20) & 0x7f800000) != 0x7f800000) {
+    if ((*(uint *)(iVar2 + 0x24) & 0x7f800000) != 0x7f800000) {
+      if ((*(uint *)(iVar2 + 0x28) & 0x7f800000) != 0x7f800000) goto LAB_824a596c;
+    }
+  }
+  MyAssertHandler(0xffffffff8204d180,0x8a6,0,0xffffffff82000c0c,0xffffffff8204dc50);
+LAB_824a596c:
+  iVar2 = BG_IsCharacterEntity(param_2 + 0xc4);
+  if (iVar2 != 0) {
+    CG_SetCharacterAngles(dVar11,iVar1,param_2);
+  }
+  FUN_82c7e9c8();
+  return;
+}
+
+
+// 0824A59A0  CG_CreatePhysicsObject  (cgame_mp/cg_ents_mp.cpp:2224)
+
+void CG_CreatePhysicsObject(undefined8 param_1,longlong param_2)
+
+{
+  float fVar1;
+  int iVar2;
+  undefined8 uVar3;
+  ulonglong uVar4;
+  int iVar5;
+  char in_RESERVE;
+  byte in_cr0;
+  double dVar6;
+  double dVar7;
+  undefined4 local_70;
+  undefined4 local_6c;
+  undefined4 local_68;
+  undefined4 local_60;
+  undefined4 local_5c;
+  undefined4 local_58;
+  float local_50;
+  float local_4c;
+  float local_48;
+  undefined1 auStack_40 [64];
+  
+  uVar3 = FUN_82c7e528();
+  iVar2 = (int)param_2;
+  local_60 = *(undefined4 *)(iVar2 + 0x6c);
+  local_5c = *(undefined4 *)(iVar2 + 0x70);
+  local_58 = *(undefined4 *)(iVar2 + 0x74);
+  local_70 = 0;
+  local_6c = 0;
+  local_68 = 0;
+  AnglesToQuat(param_2 + 0x90,auStack_40);
+  uVar4 = Com_GetClientDObj(*(undefined4 *)(iVar2 + 0xc4),uVar3);
+  if ((uVar4 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8204d180,0x8c0,0,0xffffffff82000c0c,0xffffffff82002e30);
+  }
+  iVar5 = DObjGetPhysPreset(uVar4);
+  if (iVar5 == 0) {
+    *(undefined4 *)(iVar2 + 0x10) = 0xffffffff;
+    uVar3 = DObjGetName(uVar4);
+    Com_PrintWarning(1,0xffffffff8204dd7c,uVar3);
+  }
+  else {
+    uVar3 = Phys_ObjCreate(1,&local_60,auStack_40,&local_70,iVar5);
+    if ((int)uVar3 == 0) {
+      uVar3 = DObjGetName();
+      Com_PrintWarning(1,0xffffffff8204dd50,uVar3);
+      *(undefined4 *)(iVar2 + 0x10) = 0xffffffff;
+    }
+    else {
+      Phys_ObjSetCollisionFromDObj(uVar4,1,uVar3,0);
+      local_4c = *(float *)(iVar2 + 0xa0);
+      local_48 = *(float *)(iVar2 + 0xa4);
+      local_50 = *(float *)(iVar2 + 0x9c);
+      dVar6 = (double)SQRT(local_50 * local_50 + local_48 * local_48 + local_4c * local_4c);
+      dVar7 = 1.0;
+      if (-dVar6 < 0.0) {
+        dVar7 = dVar6;
+      }
+      fVar1 = (float)(1.0 / dVar7);
+      local_48 = local_48 * fVar1;
+      local_50 = fVar1 * local_50;
+      local_4c = local_4c * fVar1;
+      Phys_ObjBulletImpact(dVar6,(double)*(float *)(iVar5 + 0x14),1,uVar3,param_2 + 0x78,&local_50);
+      *(int *)(iVar2 + 0x10) = (int)uVar3;
+      do {
+        if (in_RESERVE != '\0') {
+          DAT_8472a098 = storeWordConditionalIndexed
+                                   ((ulonglong)DAT_8472a098 + 1,0,0xffffffff8472a098);
+          in_cr0 = 2;
+        }
+      } while (!(bool)(in_cr0 >> 1 & 1));
+    }
+  }
+  return;
 }
 
 
@@ -1746,13 +3123,12 @@ void CG_UpdatePhysicsPose(int param_1)
 {
   undefined1 auStack_20 [16];
   
-  if ((*(int *)(param_1 + 0x10) != 0) && (*(int *)(param_1 + 0x10) != -1)) {
-    Phys_ObjGetInterpolatedState(1,*(undefined4 *)(param_1 + 0x10),param_1 + 0x14,auStack_20);
-    UnitQuatToAngles(auStack_20,param_1 + 0x20);
-    return;
+  if ((*(int *)(param_1 + 0x10) == 0) || (*(int *)(param_1 + 0x10) == -1)) {
+    MyAssertHandler(0xffffffff8204d180,0x8e4,0,0xffffffff82000c0c,0xffffffff8204d420);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff8204d180,0x8e4,0,0xffffffff82000c0c,0xffffffff8204d420);
+  Phys_ObjGetInterpolatedState(1,*(undefined4 *)(param_1 + 0x10),param_1 + 0x14,auStack_20);
+  UnitQuatToAngles(auStack_20,param_1 + 0x20);
+  return;
 }
 
 
@@ -1765,7 +3141,6 @@ undefined8 CG_ExpiredLaunch(undefined8 param_1,int param_2)
   undefined8 uVar1;
   
   if ((*(uint *)(param_2 + 0x1c4) & 1) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8204d180,0x8ef,0,0xffffffff82000c0c,0xffffffff82049550);
   }
   iVar2 = CG_GetLocalClientGlobals(param_1);
@@ -1783,21 +3158,179 @@ undefined8 CG_ExpiredLaunch(undefined8 param_1,int param_2)
 
 // 0824A7688  CG_CalcEntityPhysicsPositions  (cgame_mp/cg_ents_mp.cpp:2301)
 
-void CG_CalcEntityPhysicsPositions(void)
+void CG_CalcEntityPhysicsPositions(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  uint uVar1;
+  int iVar2;
+  undefined8 uVar3;
+  int iVar4;
+  char cVar5;
+  
+  uVar3 = FUN_82c7e528();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8204d180,0x902,0,0xffffffff82000c0c,0xffffffff82001e50);
+  }
+  iVar2 = (int)param_2;
+  if ((*(int *)(iVar2 + 0x60) != 9) || (*(int *)(iVar2 + 0x84) != 9)) {
+    MyAssertHandler(0xffffffff8204d180,0x903,0,0xffffffff82000c0c,0xffffffff8204e210);
+  }
+  if ((((*(uint *)(iVar2 + 0x1c4) & 1) != 0) && ((*(uint *)(iVar2 + 0xcc) & 0x20) == 0)) &&
+     (*(int *)(iVar2 + 0x15c) != 0xffffff)) {
+    if (*(int *)(iVar2 + 200) == 6) {
+      if (*(int *)(iVar2 + 0x134) != 0) {
+        MyAssertHandler(0xffffffff8204d180,0x913,0,0xffffffff82001044,0xffffffff8204e1ac,
+                        0xffffffff8204e1e0);
+      }
+      uVar1 = *(uint *)(iVar2 + 0x11c);
+    }
+    else {
+      uVar1 = *(uint *)(iVar2 + 0x150);
+    }
+    if (0x3ff < uVar1) {
+      MyAssertHandler(0xffffffff8204d180,0x91b,0,0xffffffff8204df08,uVar1,0x400);
+    }
+    if (((-1 < (int)uVar1) && ((int)uVar1 < 0x400)) &&
+       ((iVar4 = CG_PreProcess_GetDObj_General(uVar3,param_2), iVar4 != 0 &&
+        (cVar5 = CG_ExpiredLaunch(uVar3,param_2), cVar5 == '\0')))) {
+      if (*(int *)(iVar2 + 0x10) == 0) {
+        CG_CreatePhysicsObject(uVar3,param_2);
+      }
+      if (*(int *)(iVar2 + 0x10) == -1) {
+        *(undefined4 *)(iVar2 + 0x14) = *(undefined4 *)(iVar2 + 0x6c);
+        *(undefined4 *)(iVar2 + 0x18) = *(undefined4 *)(iVar2 + 0x70);
+        *(undefined4 *)(iVar2 + 0x1c) = *(undefined4 *)(iVar2 + 0x74);
+        *(undefined4 *)(iVar2 + 0x20) = *(undefined4 *)(iVar2 + 0x90);
+        *(undefined4 *)(iVar2 + 0x24) = *(undefined4 *)(iVar2 + 0x94);
+        *(undefined4 *)(iVar2 + 0x28) = *(undefined4 *)(iVar2 + 0x98);
+      }
+      else {
+        CG_UpdatePhysicsPose(param_2);
+      }
+    }
+  }
+  return;
 }
 
 
 // 0824A26C8  CG_AnyOtherLocalPlayersInKillCam  (cgame_mp/cg_ents_mp.cpp:2360)
 
-void CG_AnyOtherLocalPlayersInKillCam(void)
+undefined8 CG_AnyOtherLocalPlayersInKillCam(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e508();
+  int iVar2;
+  char cVar3;
+  undefined8 uVar1;
+  int iVar4;
+  int iVar5;
+  ulonglong uVar6;
+  
+  iVar2 = FUN_82c7e508();
+  uVar6 = 0;
+  if (0 < DAT_830d7704) {
+    iVar5 = 0;
+    iVar4 = DAT_830d7704;
+    do {
+      if (((int)uVar6 != iVar2) &&
+         (cVar3 = CL_IsLocalClientActive(uVar6), iVar4 = DAT_830d7704, cVar3 != '\0')) {
+        if (DAT_82fcd758 == 0) {
+          uVar1 = CL_GetLocalClientConnectionState(uVar6);
+          uVar1 = va(0xffffffff82001058,uVar1,uVar6);
+          MyAssertHandler(0xffffffff82008ec0,0x827,0,0xffffffff82001044,0xffffffff8200104c,uVar1);
+        }
+        if (1 < (uVar6 & 0xffffffff)) {
+          MyAssertHandler(0xffffffff82008ec0,0x829,0,0xffffffff82000ff8,uVar6,2);
+        }
+        iVar4 = DAT_830d7704;
+        if (*(int *)(iVar5 + DAT_82fcd758 + 0x80998) != 0) {
+          return 1;
+        }
+      }
+      uVar6 = uVar6 + 1;
+      iVar5 = iVar5 + 0xd3480;
+    } while ((int)uVar6 < iVar4);
+  }
+  return 0;
+}
+
+
+// 0824A27F0  CG_CreateRagdollObject  (cgame_mp/cg_ents_mp.cpp:2383)
+
+void CG_CreateRagdollObject(undefined8 param_1,int param_2)
+
+{
+  char cVar1;
+  bool bVar2;
+  undefined8 uVar3;
+  int iVar4;
+  char cVar6;
+  undefined4 uVar5;
+  ulonglong uVar7;
+  undefined8 uVar8;
+  char *pcVar9;
+  char *pcVar10;
+  uint uVar11;
+  uint uVar12;
+  
+  uVar3 = FUN_82c7e510();
+  iVar4 = CG_GetLocalClientGlobals();
+  cVar6 = CG_AnyOtherLocalPlayersInKillCam(uVar3);
+  if (*(int *)(iVar4 + 0x80998) == 0) {
+    uVar11 = *(uint *)(param_2 + 0xcc) >> 0x14 & 1;
+  }
+  else {
+    uVar11 = 0;
+  }
+  bVar2 = false;
+  uVar12 = 1;
+  if (((*(int *)(param_2 + 200) == 2) || (*(int *)(param_2 + 200) == 0x13)) &&
+     (*(int *)(param_2 + 0x1e8) == *(int *)(iVar4 + 0x2eb4))) {
+    if (*(int *)(iVar4 + 0x80998) == 0) {
+      if (0 < *(int *)(DAT_84903698 + 0x10)) {
+        if (0 < (int)*(uint *)(iVar4 + 0x809a0)) {
+          if (*(int *)(iVar4 + 0x2edc) == 0) {
+            MyAssertHandler(0xffffffff8204d180,0x970,0,0xffffffff82000c0c,0xffffffff820029d8);
+          }
+          uVar7 = (ulonglong)*(uint *)(*(int *)(iVar4 + 0x2edc) + 0x3768) -
+                  (ulonglong)*(uint *)(iVar4 + 0x809a0);
+          uVar12 = (((int)uVar7 >> 0x1f) - ((int)*(uint *)(DAT_84903698 + 0x10) >> 0x1f)) +
+                   (uint)(*(uint *)(DAT_84903698 + 0x10) <= uVar7) & 0xff;
+        }
+      }
+    }
+    else {
+      uVar12 = 0;
+      bVar2 = true;
+    }
+  }
+  if (cVar6 == '\0') {
+    iVar4 = CG_GetLocalClientStaticGlobals(uVar3);
+    pcVar10 = (char *)(iVar4 + 0x24);
+    pcVar9 = "aliens";
+    do {
+      cVar6 = *pcVar10;
+      cVar1 = *pcVar9;
+      if (cVar6 == '\0') break;
+      pcVar10 = pcVar10 + 1;
+      pcVar9 = pcVar9 + 1;
+    } while (cVar6 == cVar1);
+    if ((cVar6 != cVar1) || (uVar8 = 0, *(int *)(param_2 + 200) == 2)) {
+      uVar8 = 1;
+    }
+    uVar5 = Ragdoll_CreateRagdollForDObj
+                      (uVar3,*(undefined4 *)(param_2 + 0xc4),uVar8,uVar11,uVar12,0,0);
+  }
+  else {
+    uVar5 = 0;
+  }
+  *(undefined1 *)(param_2 + 4) = 1;
+  if (bVar2) {
+    *(undefined4 *)(param_2 + 0xc) = uVar5;
+  }
+  else {
+    *(undefined4 *)(param_2 + 8) = uVar5;
+  }
+  return;
 }
 
 
@@ -1809,7 +3342,6 @@ void CG_UpdateRagdollPose(int param_1)
   int iVar1;
   
   if ((*(int *)(param_1 + 8) == 0) && (*(int *)(param_1 + 0xc) == 0)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8204d180,0x9a5,0,0xffffffff82000c0c,0xffffffff8204d480);
   }
   iVar1 = *(int *)(param_1 + 0xc);
@@ -1823,11 +3355,28 @@ void CG_UpdateRagdollPose(int param_1)
 
 // 0824A2A30  CG_CalcEntityRagdollPositions  (cgame_mp/cg_ents_mp.cpp:2479)
 
-void CG_CalcEntityRagdollPositions(void)
+void CG_CalcEntityRagdollPositions(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined8 uVar1;
+  int iVar2;
+  
+  uVar1 = FUN_82c7e528();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8204d180,0x9b0,0,0xffffffff82000c0c,0xffffffff82001e50);
+  }
+  iVar2 = BG_IsRagdollTrajectory(param_2 + 0xd0);
+  if ((iVar2 == 0) && (iVar2 = BG_IsRagdollTrajectory(param_2 + 0xf4), iVar2 == 0)) {
+    MyAssertHandler(0xffffffff8204d180,0x9b1,0,0xffffffff82000c0c,0xffffffff8204d4e8);
+  }
+  iVar2 = (int)param_2;
+  if ((*(int *)(iVar2 + 8) == 0) && (*(int *)(iVar2 + 0xc) == 0)) {
+    CG_CreateRagdollObject(uVar1,param_2);
+  }
+  if ((*(int *)(iVar2 + 8) != 0) || (*(int *)(iVar2 + 0xc) != 0)) {
+    CG_UpdateRagdollPose(param_2);
+  }
+  return;
 }
 
 
@@ -1856,31 +3405,152 @@ bool GrenadeBouncedThisFrame(int *param_1,int *param_2)
 
 // 0824A7858  CG_CalcEntityLerpPositions  (cgame_mp/cg_ents_mp.cpp:2523)
 
-void CG_CalcEntityLerpPositions(void)
+void CG_CalcEntityLerpPositions(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int iVar1;
+  undefined8 uVar2;
+  int iVar4;
+  char cVar6;
+  undefined8 uVar3;
+  int iVar5;
+  int iVar7;
+  longlong lVar8;
+  int *piVar9;
+  double dVar10;
+  
+  uVar2 = FUN_82c7e524();
+  iVar4 = CG_GetLocalClientGlobals();
+  iVar1 = (int)param_2;
+  iVar5 = *(int *)(iVar1 + 0x60);
+  lVar8 = param_2 + 0x60;
+  if (iVar5 == 9) {
+    CG_CalcEntityPhysicsPositions(uVar2,param_2);
+    return;
+  }
+  if ((((iVar5 == 1) && (*(int *)(iVar1 + 0xd0) != 9)) ||
+      ((iVar5 == 3 && (*(int *)(iVar1 + 0xc4) < 0x24)))) ||
+     ((iVar7 = *(int *)(iVar1 + 200), iVar7 == 4 &&
+      (cVar6 = GrenadeBouncedThisFrame(lVar8,param_2 + 0xd0), cVar6 != '\0')))) {
+    CG_InterpolateEntityPosition(iVar4,param_2);
+    return;
+  }
+  if ((iVar7 == 6) || (iVar7 == 0xe)) {
+    if (*(int *)(iVar1 + 0xd0) == 9) goto LAB_824a79a0;
+    if (*(int *)(iVar1 + 0xd0) != 10) {
+      if (iVar5 != 10) {
+        CG_InterpolateEntityPosition(iVar4,param_2);
+        goto LAB_824a79c8;
+      }
+      BG_EvaluateTrajectory(param_2 + 0xd0,*(undefined4 *)(iVar4 + 0x6d208),param_2 + 0x14);
+      lVar8 = param_2 + 0xf4;
+      goto LAB_824a79bc;
+    }
+    dVar10 = (double)*(float *)(iVar4 + 0x6d200);
+    uVar3 = Com_GetClientDObj(*(undefined4 *)(iVar1 + 0xc4),uVar2);
+    CG_InterpolateAdvancedTrajectory(dVar10,uVar2,param_2,uVar3);
+  }
+  else {
+LAB_824a79a0:
+    BG_EvaluateTrajectory(lVar8,*(undefined4 *)(iVar4 + 0x6d208),param_2 + 0x14);
+    lVar8 = param_2 + 0x84;
+LAB_824a79bc:
+    BG_EvaluateTrajectory(lVar8,*(undefined4 *)(iVar4 + 0x6d208),param_2 + 0x20);
+  }
+LAB_824a79c8:
+  iVar5 = BG_IsCharacterEntity(param_2 + 0xc4);
+  if (iVar5 == 0) {
+    piVar9 = (int *)(param_2 + 0xc4);
+    if (*(int *)(iVar1 + 200) == 2) {
+      iVar5 = *piVar9;
+      if (7 < iVar5 - 0x24U) {
+        MyAssertHandler(0xffffffff8204d180,0xa23,0,0xffffffff82000c0c,0xffffffff8204e294);
+      }
+      iVar4 = CG_GetLocalClientStaticGlobals(uVar2);
+      iVar4 = iVar4 + (iVar5 + -0x24) * 0x59c;
+      dVar10 = (double)BG_MovementDirToDegrees(*(undefined4 *)(iVar1 + 0x118));
+      *(float *)(iVar4 + 0x193c) = (float)dVar10;
+      *(undefined4 *)(iVar4 + 0x1944) = *(undefined4 *)(iVar1 + 0x20);
+      *(undefined4 *)(iVar4 + 0x1948) = *(undefined4 *)(iVar1 + 0x24);
+      *(undefined4 *)(&LAB_0000194c + iVar4) = *(undefined4 *)(iVar1 + 0x28);
+    }
+    else {
+      if (*(int *)(iVar1 + 200) != 0x13) goto LAB_824a7ae0;
+      iVar5 = *piVar9;
+      if (7 < iVar5 - 0x2cU) {
+        MyAssertHandler(0xffffffff8204d180,0xa2f,0,0xffffffff82000c0c,0xffffffff8204e268);
+      }
+      iVar4 = CG_GetLocalClientStaticGlobals(uVar2);
+      iVar4 = iVar4 + (iVar5 + -0x2c) * 0x59c;
+      *(undefined4 *)(iVar4 + 0x4624) = *(undefined4 *)(iVar1 + 0x20);
+      *(undefined4 *)(iVar4 + 0x4628) = *(undefined4 *)(iVar1 + 0x24);
+      *(undefined4 *)(iVar4 + 0x462c) = *(undefined4 *)(iVar1 + 0x28);
+    }
+    *(undefined4 *)(iVar1 + 0x28) = 0;
+    *(undefined4 *)(iVar1 + 0x20) = 0;
+  }
+  else {
+    CG_SetCharacterAngles(0x3ff0000000000000,iVar4,param_2);
+  }
+LAB_824a7ae0:
+  iVar5 = BG_IsRagdollTrajectory(param_2 + 0xd0);
+  if (iVar5 != 0) {
+    CG_CalcEntityRagdollPositions(uVar2,param_2);
+  }
+  return;
 }
 
 
 // 0824A1260  CG_ApplyHudOutlineRenderFlags  (cgame_mp/cg_local_mp.h:2536)
 
-void CG_ApplyHudOutlineRenderFlags(void)
+void CG_ApplyHudOutlineRenderFlags(undefined8 param_1,undefined8 param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  ulonglong uVar1;
+  uint uVar2;
+  int iVar3;
+  uint *puVar4;
+  
+  uVar1 = FUN_82c7e524();
+  if ((uVar1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82008ec0,0x9e9,0,0xffffffff82000c0c,0xffffffff82000f94);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82008ec0,0x9ea,0,0xffffffff82000c0c,0xffffffff8204d054);
+  }
+  uVar2 = G_HudOutline_GetColorIndex(uVar1,param_2);
+  if (0 < (int)uVar2) {
+    puVar4 = (uint *)param_3;
+    *puVar4 = (uVar2 & 7) << 1 | *puVar4;
+    iVar3 = G_HudOutline_GetDepthEnableByIndex(uVar1,param_2);
+    if (iVar3 != 0) {
+      *puVar4 = *puVar4 | 0x2000;
+    }
+  }
+  return;
 }
 
 
 // 0824A1320  CG_GetRenderFlagForRefEntity  (cgame_mp/cg_local_mp.h:2553)
 
-void CG_GetRenderFlagForRefEntity(void)
+ulonglong CG_GetRenderFlagForRefEntity(undefined8 param_1,ulonglong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar2;
+  ulonglong uVar1;
+  uint local_30 [12];
+  
+  iVar2 = FUN_82c7e52c();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff82008ec0,0x9fc,0,0xffffffff82000c0c,0xffffffff82002178);
+  }
+  uVar1 = param_2 & 0x400;
+  local_30[0] = (uint)uVar1;
+  if (((param_2 & 0x10000000) != 0) && (*(char *)(iVar2 + 0xd33ec) == '\0')) {
+    CG_ApplyHudOutlineRenderFlags(iVar2,param_3,local_30);
+    uVar1 = (ulonglong)local_30[0];
+  }
+  return uVar1;
 }
 
 
@@ -1911,7 +3581,6 @@ ulonglong CG_GetAnimations(undefined8 param_1,undefined8 param_2,int param_3)
   if (param_3 == 0xb) {
     iVar3 = CG_GetEntity(param_1);
     if (*(char *)(iVar3 + 0x18b) == '\0') {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff8204d180,0xa6a,0,0xffffffff82000c0c,0xffffffff8204d554);
     }
     lVar2 = CG_GetLocalClientGlobals(param_1);
@@ -1920,7 +3589,6 @@ ulonglong CG_GetAnimations(undefined8 param_1,undefined8 param_2,int param_3)
   else if (param_3 == 0xc) {
     iVar3 = CG_GetLocalClientStaticGlobals(param_1);
     if (*(int *)(iVar3 + 0x6ecc) == 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff8204d180,0xa71,0,0xffffffff82000c0c,0xffffffff8204d578);
     }
     uVar1 = (ulonglong)*(uint *)(iVar3 + 0x6ecc);
@@ -1934,31 +3602,442 @@ ulonglong CG_GetAnimations(undefined8 param_1,undefined8 param_2,int param_3)
 
 // 0824A5C08  CG_PreProcess_GetDObj  (cgame_mp/cg_ents_mp.cpp:2689)
 
-void CG_PreProcess_GetDObj(void)
+ulonglong CG_PreProcess_GetDObj
+                    (undefined8 param_1,undefined8 param_2,undefined8 param_3,ulonglong param_4,
+                    ulonglong param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e508();
+  int iVar3;
+  ulonglong uVar1;
+  int iVar4;
+  int iVar5;
+  char cVar6;
+  ulonglong uVar2;
+  undefined4 *puVar7;
+  undefined8 uVar8;
+  undefined1 uVar9;
+  char in_RESERVE;
+  byte in_cr0;
+  undefined4 *local_80;
+  undefined2 local_7c;
+  undefined1 local_7a;
+  undefined4 local_78;
+  undefined4 local_74;
+  
+  iVar3 = FUN_82c7e508();
+  uVar1 = Com_GetClientDObj(param_2,iVar3);
+  iVar4 = CG_GetEntity(iVar3,param_2);
+  uVar9 = 0;
+  uVar8 = 0;
+  if ((uVar1 & 0xffffffff) == 0) {
+LAB_824a5d14:
+    if ((param_4 & 0xffffffff) != 0) {
+      if (*(int *)(iVar4 + 0x1e0) != 0) {
+        MyAssertHandler(0xffffffff8204d180,0xab2,0,0xffffffff82000c0c,0xffffffff82046440);
+      }
+      iVar5 = CG_GetAnimations(iVar3,param_2,param_3);
+      if (iVar5 == 0) {
+        uVar2 = 0;
+      }
+      else {
+        uVar2 = Com_XAnimCreateSmallTree();
+        if ((uVar2 & 0xffffffff) == 0) {
+          MyAssertHandler(0xffffffff8204d180,0xab7,0,0xffffffff82000c0c,0xffffffff82002b5c);
+        }
+      }
+      *(int *)(iVar4 + 0x1e0) = (int)uVar2;
+      local_7c = 0;
+      local_7a = 1;
+      local_78 = 0;
+      local_74 = 0;
+      local_80 = (undefined4 *)param_4;
+      uVar1 = Com_ClientDObjCreate(&local_80,1,uVar2,param_2,iVar3);
+      CG_SetDObjInfo(iVar3,param_2,param_3,param_4);
+      if (((uVar2 & 0xffffffff) != 0) && (iVar5 = DObjGetTree(uVar1), iVar5 == 0)) {
+        MyAssertHandler(0xffffffff8204d180,0xacf,0,0xffffffff82001044,0xffffffff8204d744,
+                        *(undefined4 *)param_4);
+      }
+      if ((&DAT_82fc47b0)[iVar3] == 0) {
+        MyAssertHandler(0xffffffff8204d180,0xad2,0,0xffffffff82000c0c,0xffffffff8204d9ec);
+      }
+      puVar7 = (undefined4 *)(*(int *)(iVar4 + 0xc4) * 0xc + (&DAT_82fc47b0)[iVar3]);
+      *puVar7 = 0x48000000;
+      puVar7[1] = 0x48000000;
+      puVar7[2] = 0x48000000;
+      if ((int)param_3 == 0xc) {
+        XAnimSetCompleteGoalWeight(0x3ff0000000000000,0x3fc99999a0000000,0x3ff8000000000000,uVar1,1)
+        ;
+      }
+      uVar9 = 1;
+    }
+    if ((uVar1 & 0xffffffff) == 0) goto LAB_824a5f04;
+  }
+  else if (((param_4 & 0xffffffff) == 0) ||
+          (iVar5 = CG_CheckDObjInfoMatches(iVar3,param_2,param_3,param_4), iVar5 == 0)) {
+    uVar8 = DObjGetName(uVar1);
+    if ((*(int *)(iVar4 + 0x10) != -1) && (*(int *)(iVar4 + 0x10) != 0)) {
+      cVar6 = CG_IsEntityLinked(iVar3,*(undefined4 *)(iVar4 + 0xc4));
+      if (cVar6 != '\0') {
+        CG_UnlinkEntity(iVar3,*(undefined4 *)(iVar4 + 0xc4));
+      }
+      Phys_ObjDestroy(1,*(undefined4 *)(iVar4 + 0x10));
+      *(undefined4 *)(iVar4 + 0x10) = 0;
+      do {
+        if (in_RESERVE != '\0') {
+          DAT_8472a098 = storeWordConditionalIndexed
+                                   ((ulonglong)DAT_8472a098 - 1,0,0xffffffff8472a098);
+          in_cr0 = 2;
+        }
+      } while (!(bool)(in_cr0 >> 1 & 1));
+    }
+    FX_MarkEntDetachAll(iVar3,param_2);
+    CG_SafeDObjFree(iVar3,param_2);
+    uVar1 = 0;
+    goto LAB_824a5d14;
+  }
+  iVar3 = DObjGetTree(uVar1);
+  if ((iVar3 == 0) && ((int)param_3 == 0xb)) {
+    DObjDumpInfo(uVar1);
+    Com_Error(1,0xffffffff8204ddc0,uVar9,uVar8);
+  }
+LAB_824a5f04:
+  if ((param_5 & 0xffffffff) != 0) {
+    *(undefined1 *)param_5 = uVar9;
+  }
+  return uVar1;
+}
+
+
+// 0824A5F20  CG_PreProcess_Weapon_GetDObj  (cgame_mp/cg_ents_mp.cpp:2807)
+
+/* WARNING: Type propagation algorithm not settling */
+
+void CG_PreProcess_Weapon_GetDObj
+               (undefined8 param_1,longlong param_2,ulonglong param_3,ulonglong param_4)
+
+{
+  int iVar1;
+  int iVar2;
+  bool bVar3;
+  int iVar5;
+  int iVar6;
+  ulonglong uVar4;
+  int iVar7;
+  char cVar9;
+  int iVar8;
+  ulonglong uVar10;
+  ulonglong uVar11;
+  undefined4 *puVar12;
+  uint uVar13;
+  uint uVar14;
+  int *piVar15;
+  char in_RESERVE;
+  byte in_cr0;
+  int aiStack_2a4 [2];
+  undefined2 local_29c;
+  undefined1 local_29a [2];
+  int local_298 [3];
+  undefined2 local_28c;
+  undefined1 local_28a;
+  undefined4 local_288;
+  undefined4 local_284;
+  
+  iVar5 = __savegprlr();
+  if (((int)param_2 < 0) || (0x7ff < (int)param_2)) {
+    MyAssertHandler(0xffffffff8204d180,0xb08,0,0xffffffff82000c0c,0xffffffff8204de4c);
+  }
+  if ((param_4 & 0xffffffff) != 0) {
+    *(undefined1 *)param_4 = 0;
+  }
+  iVar6 = CG_GetLocalClientGlobals(iVar5);
+  uVar4 = Com_GetClientDObj(param_2,iVar5);
+  iVar7 = CG_GetEntity(iVar5,param_2);
+  if ((*(int *)((int)((param_2 + 0x1c799U & 0xffffffff) << 2) + iVar6) != 3) ||
+     (bVar3 = true,
+     (ulonglong)*(uint *)((int)((param_2 + 0x1d799U & 0xffffffff) << 2) + iVar6) !=
+     (param_3 & 0xffffffff))) {
+    bVar3 = false;
+  }
+  if (((uVar4 & 0xffffffff) != 0) && (!bVar3)) {
+    if ((*(int *)(iVar7 + 0x10) != -1) && (*(int *)(iVar7 + 0x10) != 0)) {
+      cVar9 = CG_IsEntityLinked(iVar5,*(undefined4 *)(iVar7 + 0xc4));
+      if (cVar9 != '\0') {
+        CG_UnlinkEntity(iVar5,*(undefined4 *)(iVar7 + 0xc4));
+      }
+      Phys_ObjDestroy(1,*(undefined4 *)(iVar7 + 0x10));
+      *(undefined4 *)(iVar7 + 0x10) = 0;
+      do {
+        if (in_RESERVE != '\0') {
+          DAT_8472a098 = storeWordConditionalIndexed
+                                   ((ulonglong)DAT_8472a098 - 1,0,0xffffffff8472a098);
+          in_cr0 = 2;
+        }
+      } while (!(bool)(in_cr0 >> 1 & 1));
+    }
+    FX_MarkEntDetachAll(iVar5,param_2);
+    CG_SafeDObjFree(iVar5,param_2);
+    uVar4 = 0;
+  }
+  iVar6 = BG_WeaponDef(param_3,0);
+  uVar13 = (uint)((param_3 & 0xffffffff) >> 6) & 0xfc;
+  uVar10 = (param_3 & 0xffffffff) >> 8 & 0x3f;
+  uVar11 = uVar10;
+  if (*(int *)(*(int *)(iVar6 + 0x208) + uVar13) == 0) {
+    if (uVar10 != 0) {
+      uVar11 = -(ulonglong)(*(int *)(*(int *)(iVar6 + 0x14) + uVar13 + -4) == 0) & uVar10;
+    }
+  }
+  else {
+    uVar10 = 0;
+  }
+  if (((uVar4 & 0xffffffff) == 0) &&
+     (iVar2 = (int)(uVar11 << 2), *(int *)(iVar2 + *(int *)(iVar6 + 0x208)) != 0)) {
+    if (*(int *)(iVar7 + 0x1e0) != 0) {
+      MyAssertHandler(0xffffffff8204d180,0xb2f,0,0xffffffff82000c0c,0xffffffff82046440);
+    }
+    *(undefined4 *)(iVar7 + 0x1e0) = 0;
+    local_29c = 0;
+    aiStack_2a4[1] = *(undefined4 *)(iVar2 + *(int *)(iVar6 + 0x208));
+    local_29a[0] = 1;
+    if (uVar10 == 0) {
+      local_298[0] = 0;
+      local_298[1] = 0;
+    }
+    else {
+      local_298[0] = *(int *)(iVar6 + 0xc);
+      local_298[1] = *(undefined4 *)((int)(uVar10 << 2) + *(int *)(iVar6 + 0x14) + -4);
+    }
+    uVar13 = 1;
+    iVar8 = BG_WeaponCompleteDef(param_3,0);
+    uVar4 = (param_3 & 0xffffffff) >> 0xe & 7;
+    if (uVar4 != 0) {
+      iVar1 = *(int *)((int)(uVar4 << 2) + *(int *)(iVar8 + 0x10) + -4);
+      if (iVar1 == 0) {
+        MyAssertHandler(0xffffffff8204d180,0xb56,1,0xffffffff82000c0c,0xffffffff82008118);
+      }
+      iVar1 = *(int *)(*(int *)(iVar1 + 0x14) + iVar2);
+      if (iVar1 != 0) {
+        local_28c = 0;
+        uVar13 = 2;
+        local_28a = 1;
+        local_288 = 0;
+        local_284 = 0;
+        local_298[2] = iVar1;
+      }
+    }
+    uVar4 = (param_3 & 0xffffffff) >> 0x11 & 3;
+    uVar14 = uVar13;
+    if (uVar4 != 0) {
+      if (0x1f < uVar13) {
+        MyAssertHandler(0xffffffff8204d180,0xb66,0,0xffffffff82000c0c,0xffffffff8204de30);
+      }
+      iVar1 = *(int *)((int)(uVar4 << 2) + *(int *)(iVar8 + 0x14) + -4);
+      if (iVar1 == 0) {
+        MyAssertHandler(0xffffffff8204d180,0xb68,1,0xffffffff82000c0c,0xffffffff82008118);
+      }
+      iVar1 = *(int *)(*(int *)(iVar1 + 0x14) + iVar2);
+      if (iVar1 != 0) {
+        aiStack_2a4[uVar13 * 4 + 1] = iVar1;
+        uVar14 = uVar13 + 1;
+        *(undefined2 *)(local_29a + uVar13 * 0x10 + -2) = 0;
+        local_29a[uVar13 * 0x10] = 1;
+        local_298[uVar13 * 4] = 0;
+        local_298[uVar13 * 4 + 1] = 0;
+      }
+    }
+    if (((param_3 & 0xffffffff) >> 0x13 & 0xff) != 0) {
+      uVar4 = 1;
+      uVar13 = 0;
+      piVar15 = aiStack_2a4 + uVar14 * 4;
+      do {
+        if (((param_3 & 0xffffffff) >> 0x13 & uVar4 & 0xff) != 0) {
+          if (0x1f < (int)uVar14) {
+            MyAssertHandler(0xffffffff8204d180,0xb7c,0,0xffffffff82000c0c,0xffffffff8204de30);
+          }
+          iVar1 = *(int *)(*(int *)(iVar8 + 0x18) + uVar13);
+          if (iVar1 == 0) {
+            MyAssertHandler(0xffffffff8204d180,0xb7e,1,0xffffffff82000c0c,0xffffffff82008118);
+          }
+          iVar1 = *(int *)(*(int *)(iVar1 + 0x14) + iVar2);
+          if (iVar1 != 0) {
+            *(undefined2 *)(piVar15 + 2) = 0;
+            *(undefined1 *)((int)piVar15 + 10) = 1;
+            uVar14 = uVar14 + 1;
+            piVar15[3] = 0;
+            piVar15[1] = iVar1;
+            piVar15 = piVar15 + 4;
+            *piVar15 = 0;
+          }
+        }
+        uVar13 = uVar13 + 4;
+        uVar4 = (uVar4 & 0x7fffffff) << 1;
+      } while (uVar13 < 0x20);
+      param_4 = param_4 & 0xffffffff;
+    }
+    uVar4 = Com_ClientDObjCreate(aiStack_2a4 + 1,uVar14 & 0xffff,0,param_2,iVar5);
+    DObjSetCamoMaterialOverride(uVar4,aiStack_2a4 + 1,uVar14);
+    CG_SetDObjInfo(iVar5,param_2,3,*(undefined4 *)(iVar2 + *(int *)(iVar6 + 0x208)));
+    if ((&DAT_82fc47b0)[iVar5] == 0) {
+      MyAssertHandler(0xffffffff8204d180,0xb9c,0,0xffffffff82000c0c,0xffffffff8204d9ec);
+    }
+    puVar12 = (undefined4 *)(*(int *)(iVar7 + 0xc4) * 0xc + (&DAT_82fc47b0)[iVar5]);
+    *puVar12 = 0x48000000;
+    puVar12[1] = 0x48000000;
+    puVar12[2] = 0x48000000;
+    if ((param_4 & 0xffffffff) != 0) {
+      *(undefined1 *)param_4 = 1;
+      __restgprlr(uVar4);
+      return;
+    }
+  }
+  __restgprlr(uVar4);
+  return;
+}
+
+
+// 0824A2BE8  CG_DObjCalcBone  (cgame_mp/cg_ents_mp.cpp:2989)
+
+void CG_DObjCalcBone(undefined8 param_1,ulonglong param_2,undefined8 param_3)
+
+{
+  ulonglong uVar1;
+  int iVar2;
+  undefined1 auStack_50 [80];
+  
+  uVar1 = FUN_82c7e524();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8204d180,0xbb0,0,0xffffffff82000c0c,0xffffffff82002e30);
+  }
+  if ((uVar1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8204d180,0xbb1,0,0xffffffff82000c0c,0xffffffff8204b630);
+  }
+  DObjLock(param_2);
+  iVar2 = CL_DObjCreateSkelForBone(param_2,param_3);
+  if (iVar2 == 0) {
+    DObjGetHierarchyBits(param_2,param_3,auStack_50);
+    CG_DoControllers(uVar1,param_2,auStack_50);
+    DObjCalcSkel(param_2,auStack_50);
+  }
+  DObjUnlock(param_2);
+  return;
 }
 
 
 // 0824A6420  CG_GetEntityWorldTagPosition  (cgame_mp/cg_ents_mp.cpp:3018)
 
-void CG_GetEntityWorldTagPosition(void)
+undefined8
+CG_GetEntityWorldTagPosition
+          (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined8 uVar1;
+  int iVar2;
+  
+  uVar1 = FUN_82c7e528();
+  iVar2 = CG_GetEntity();
+  if (iVar2 == 0) {
+    uVar1 = 0;
+  }
+  else {
+    uVar1 = Com_GetClientDObj(*(undefined4 *)(iVar2 + 0xc4),uVar1);
+    uVar1 = CG_DObjGetWorldTagPos(iVar2,uVar1,param_3,param_4);
+  }
+  return uVar1;
 }
 
 
 // 0824A7B08  CG_ProcessEntity  (cgame_mp/cg_ents_mp.cpp:3035)
 
-void CG_ProcessEntity(void)
+void CG_ProcessEntity(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  undefined8 uVar2;
+  
+  uVar2 = FUN_82c7e52c();
+  iVar1 = (int)param_2;
+  if (*(int *)(iVar1 + 0x148) != 0) {
+    CG_AddEntityLoopSound();
+  }
+  if (*(uint *)(iVar1 + 200) != (uint)*(byte *)(iVar1 + 2)) {
+    MyAssertHandler(0xffffffff8204d180,0xbdf,0,0xffffffff82000c0c,0xffffffff8204dec0);
+  }
+  switch(*(int *)(iVar1 + 200)) {
+  case 0:
+    CG_General(uVar2,param_2);
+    break;
+  case 1:
+  case 0x12:
+    CG_Player(uVar2,param_2);
+    break;
+  case 2:
+    CG_Corpse(uVar2,param_2);
+    break;
+  case 3:
+    CG_Item(uVar2,param_2);
+    break;
+  case 4:
+    CG_Missile(uVar2,param_2);
+    break;
+  default:
+    if (*(int *)(iVar1 + 200) != 5) {
+      MyAssertHandler(0xffffffff8204d180,0xbe4,0,0xffffffff8204de78,0xffffffff8204e2c0);
+    }
+    break;
+  case 7:
+    CG_SoundBlend(uVar2,param_2);
+    break;
+  case 10:
+    CG_PrimaryLight(uVar2,param_2);
+    break;
+  case 0xb:
+    CG_Turret(uVar2,param_2);
+    break;
+  case 0xc:
+  case 0xe:
+    VehicleCl_ProcessEntity(uVar2,param_2);
+    break;
+  case 0xd:
+    CG_CompassUpdatePlaneInfo(uVar2,*(undefined4 *)(iVar1 + 0xc4));
+  case 6:
+    CG_ScriptMover(uVar2,param_2);
+    break;
+  case 0x13:
+    CG_AgentCorpse(uVar2,param_2);
+  }
+  return;
+}
+
+
+// 0824A6480  CG_ProcessFxEntity  (cgame_mp/cg_ents_mp.cpp:3102)
+
+void CG_ProcessFxEntity(undefined8 param_1,undefined8 param_2,ulonglong param_3)
+
+{
+  int iVar1;
+  undefined8 uVar2;
+  
+  uVar2 = FUN_82c7e524();
+  if ((param_3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8204d180,0xc1f,0,0xffffffff82000c0c,0xffffffff82001e50);
+  }
+  iVar1 = (int)param_3;
+  if (*(int *)(iVar1 + 0x148) != 0) {
+    MyAssertHandler(0xffffffff8204d180,0xc20,0,0xffffffff82000c0c,0xffffffff8204deec);
+  }
+  if (*(uint *)(iVar1 + 200) != (uint)*(byte *)(iVar1 + 2)) {
+    MyAssertHandler(0xffffffff8204d180,0xc21,0,0xffffffff82000c0c,0xffffffff8204dec0);
+  }
+  if (*(int *)(iVar1 + 200) == 9) {
+    CG_LoopFx(uVar2,param_2,param_3);
+  }
+  else {
+    if (*(int *)(iVar1 + 200) != 8) {
+      MyAssertHandler(0xffffffff8204d180,0xc26,0,0xffffffff8204de78,0xffffffff8204de9c);
+    }
+    CG_Fx(uVar2,param_2,param_3);
+  }
+  return;
 }
 
 
@@ -1968,7 +4047,6 @@ void CG_GetPoseOrigin(int param_1,undefined4 *param_2)
 
 {
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8204d180,0xc33,0,0xffffffff82000c0c,0xffffffff8204b630);
   }
   *param_2 = *(undefined4 *)(param_1 + 0x14);
@@ -1984,7 +4062,6 @@ void CG_GetPoseAngles(int param_1,undefined4 *param_2)
 
 {
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8204d180,0xc3a,0,0xffffffff82000c0c,0xffffffff8204b630);
   }
   *param_2 = *(undefined4 *)(param_1 + 0x20);
@@ -2012,7 +4089,6 @@ void CG_PredictiveSkinCEntity(int param_1,int param_2)
 
 {
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8204d180,0xc66,0,0xffffffff82000c0c,0xffffffff8204d590);
   }
   if ((param_2 != 0) || (*(char *)(*(int *)(param_1 + 0x74) + 3) != '\0')) {

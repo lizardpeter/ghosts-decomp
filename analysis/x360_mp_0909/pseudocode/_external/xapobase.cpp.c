@@ -2,11 +2,47 @@
 
 // 082BFEF88  XAPOAllocateWaveFormatExtensibleCopy  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/xapo/source/base/xapobase.cpp:98)
 
-void XAPOAllocateWaveFormatExtensibleCopy(void)
+undefined2 * XAPOAllocateWaveFormatExtensibleCopy(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  ushort *_Src;
+  undefined2 *_Dst;
+  undefined4 uVar1;
+  uint uVar2;
+  size_t _Size;
+  uint local_40 [16];
+  
+  _Src = (ushort *)FUN_82c7e528();
+  if (((*_Src == 0x165) || (*_Src == 1)) || (uVar2 = _Src[8] + 0x12, uVar2 < 0x28)) {
+    uVar2 = 0x28;
+  }
+  _Dst = (undefined2 *)XMemAlloc(uVar2,0x20970000);
+  if (_Dst != (undefined2 *)0x0) {
+    if (*_Src == 0x165) {
+      _Size = 0x20;
+    }
+    else if (*_Src == 1) {
+      _Size = 0x10;
+    }
+    else {
+      _Size = _Src[8] + 0x12;
+    }
+    memcpy(_Dst,_Src,_Size);
+    memset((void *)(_Size + (int)_Dst),0,uVar2 - _Size);
+    if (*_Src != 0xfffe) {
+      _Dst[9] = _Src[7];
+      uVar1 = XAPOBaseWaveHlpNameSpace__ChannelMaskFromWaveFormat(_Src,1);
+      *(undefined4 *)(_Dst + 10) = uVar1;
+      _Dst[8] = 0x16;
+      *_Dst = 0xfffe;
+      local_40[2] = 0x800000aa;
+      local_40[1] = 0x10;
+      local_40[3] = 0x389b71;
+      local_40[0] = (uint)*_Src;
+      memcpy(_Dst + 0xc,local_40,0x10);
+    }
+  }
+  return _Dst;
 }
 
 
@@ -332,11 +368,24 @@ void CXAPOBase___CXAPOBase(int param_1)
 
 // 082BFDFA8  CXAPOBase::GetRegistrationProperties  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/xapo/source/base/xapobase.cpp:215)
 
-void CXAPOBase__GetRegistrationProperties(void)
+undefined8 CXAPOBase__GetRegistrationProperties(undefined8 param_1,undefined4 *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar2;
+  longlong lVar1;
+  undefined8 uVar3;
+  
+  iVar2 = FUN_82c7e528();
+  lVar1 = XMemAlloc(0x42c,0x20970000);
+  if (lVar1 == 0) {
+    uVar3 = 0xffffffff8007000e;
+  }
+  else {
+    uVar3 = 0;
+    memcpy((void *)lVar1,*(void **)(iVar2 + 4),0x42c);
+    *param_2 = (void *)lVar1;
+  }
+  return uVar3;
 }
 
 
@@ -581,11 +630,74 @@ LAB_82bfef54:
 
 // 082BFF0A8  CXAPOBase::ValidateFormatDefault  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/xapo/source/base/xapobase.cpp:259)
 
-void CXAPOBase__ValidateFormatDefault(void)
+undefined8 CXAPOBase__ValidateFormatDefault(undefined8 param_1,undefined8 param_2,int param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  short sVar2;
+  short *psVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  undefined4 local_40;
+  undefined4 local_3c;
+  undefined4 local_38;
+  undefined4 local_34;
+  
   FUN_82c7e528();
+  iVar1 = XAPOBaseWaveHlpNameSpace__IsValidWaveFormat(param_2);
+  if (iVar1 == 0) {
+    return 0xffffffff80070057;
+  }
+  sVar2 = XAPOBaseWaveHlpNameSpace__TagFromWaveFormat(param_2);
+  uVar4 = 0xffffffff88970001;
+  psVar3 = (short *)param_2;
+  uVar5 = 0;
+  if ((sVar2 != 3) && (uVar5 = uVar4, param_3 != 0)) {
+    uVar5 = 0xffffffff88970001;
+    if (*psVar3 == -2) {
+      local_3c = 0x10;
+      local_38 = 0x800000aa;
+      local_34 = 0x389b71;
+      local_40 = 3;
+      memcpy(psVar3 + 0xc,&local_40,0x10);
+    }
+    else {
+      *psVar3 = 3;
+    }
+  }
+  if (psVar3[1] == 0) {
+    uVar5 = uVar4;
+    if (param_3 == 0) goto LAB_82bff19c;
+    sVar2 = 1;
+  }
+  else {
+    if (((ushort)psVar3[1] < 0x41) || (uVar5 = 0xffffffff88970001, param_3 == 0)) goto LAB_82bff19c;
+    sVar2 = 0x40;
+  }
+  uVar5 = 0xffffffff88970001;
+  psVar3[1] = sVar2;
+LAB_82bff19c:
+  if (*(uint *)(psVar3 + 2) < 1000) {
+    uVar5 = uVar4;
+    if (param_3 != 0) {
+      psVar3[2] = 0;
+      psVar3[3] = 1000;
+      uVar5 = 0xffffffff88970001;
+    }
+  }
+  else if ((200000 < *(uint *)(psVar3 + 2)) && (uVar5 = 0xffffffff88970001, param_3 != 0)) {
+    psVar3[2] = 3;
+    psVar3[3] = 0xd40;
+  }
+  if ((psVar3[7] != 0x20) && (uVar5 = uVar4, param_3 != 0)) {
+    psVar3[7] = 0x20;
+    uVar5 = 0xffffffff88970001;
+  }
+  if (((*psVar3 == -2) && (psVar3[9] != 0x20)) && (uVar5 = uVar4, param_3 != 0)) {
+    psVar3[9] = 0x20;
+    uVar5 = 0xffffffff88970001;
+  }
+  return uVar5;
 }
 
 
@@ -645,11 +757,51 @@ undefined8 CXAPOBase__ValidateFormatPair(int param_1,short *param_2,short *param
 
 // 082BFF348  CXAPOBase::IsInputFormatSupported  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/xapo/source/base/xapobase.cpp:472)
 
-void CXAPOBase__IsInputFormatSupported(void)
+ulonglong CXAPOBase__IsInputFormatSupported
+                    (undefined8 param_1,undefined8 param_2,ulonglong param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  bool bVar1;
+  int *piVar3;
+  ulonglong uVar2;
+  int iVar4;
+  
+  piVar3 = (int *)FUN_82c7e520();
+  uVar2 = (**(code **)(*piVar3 + 0x34))();
+  if ((longlong)uVar2 < 0) {
+    return 0xffffffff80070057;
+  }
+  iVar4 = XAPOBaseWaveHlpNameSpace__IsValidWaveFormat(param_3);
+  if (iVar4 == 0) {
+    uVar2 = 0xffffffff80070057;
+  }
+  if ((int)uVar2 < 0) {
+    return uVar2;
+  }
+  bVar1 = (param_4 & 0xffffffff) != 0;
+  if (bVar1) {
+    param_3 = XAPOAllocateWaveFormatExtensibleCopy(param_3);
+    uVar2 = -(ulonglong)(param_3 == 0) & 0xffffffff8007000e;
+  }
+  if ((((int)uVar2 < 0) ||
+      (uVar2 = (**(code **)(*piVar3 + 0x34))(piVar3,param_3,bVar1), (longlong)uVar2 < 0)) ||
+     (uVar2 = CXAPOBase__ValidateFormatPair(piVar3,param_2,param_3,bVar1), (longlong)uVar2 < 0)) {
+    if (!bVar1) {
+      return uVar2;
+    }
+    if ((param_3 & 0xffffffff) == 0) {
+      return uVar2;
+    }
+    if ((int)uVar2 == -0x7768ffff) {
+      *(undefined4 *)param_4 = (int)param_3;
+      return uVar2;
+    }
+  }
+  else if (!bVar1) {
+    return uVar2;
+  }
+  XMemFree(param_3,0x20970000);
+  return uVar2;
 }
 
 
@@ -677,11 +829,51 @@ uint XAPOBaseWaveHlpNameSpace__TagFromWaveFormat(ushort *param_1)
 
 // 082BFF470  CXAPOBase::IsOutputFormatSupported  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/xapo/source/base/xapobase.cpp:550)
 
-void CXAPOBase__IsOutputFormatSupported(void)
+ulonglong CXAPOBase__IsOutputFormatSupported
+                    (undefined8 param_1,undefined8 param_2,ulonglong param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  bool bVar1;
+  int *piVar3;
+  ulonglong uVar2;
+  int iVar4;
+  
+  piVar3 = (int *)FUN_82c7e520();
+  uVar2 = (**(code **)(*piVar3 + 0x34))();
+  if ((longlong)uVar2 < 0) {
+    return 0xffffffff80070057;
+  }
+  iVar4 = XAPOBaseWaveHlpNameSpace__IsValidWaveFormat(param_3);
+  if (iVar4 == 0) {
+    uVar2 = 0xffffffff80070057;
+  }
+  if ((int)uVar2 < 0) {
+    return uVar2;
+  }
+  bVar1 = (param_4 & 0xffffffff) != 0;
+  if (bVar1) {
+    param_3 = XAPOAllocateWaveFormatExtensibleCopy(param_3);
+    uVar2 = -(ulonglong)(param_3 == 0) & 0xffffffff8007000e;
+  }
+  if ((((int)uVar2 < 0) ||
+      (uVar2 = (**(code **)(*piVar3 + 0x34))(piVar3,param_3,bVar1), (longlong)uVar2 < 0)) ||
+     (uVar2 = CXAPOBase__ValidateFormatPair(piVar3,param_2,param_3,bVar1), (longlong)uVar2 < 0)) {
+    if (!bVar1) {
+      return uVar2;
+    }
+    if ((param_3 & 0xffffffff) == 0) {
+      return uVar2;
+    }
+    if ((int)uVar2 == -0x7768ffff) {
+      *(undefined4 *)param_4 = (int)param_3;
+      return uVar2;
+    }
+  }
+  else if (!bVar1) {
+    return uVar2;
+  }
+  XMemFree(param_3,0x20970000);
+  return uVar2;
 }
 
 

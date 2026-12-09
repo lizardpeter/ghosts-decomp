@@ -34,10 +34,131 @@ undefined8 char_to_int(undefined1 param_1)
 
 // 082C76210  der_decode_utctime  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtomcrypt-1.17/src/pk/asn1/der/utctime/der_decode_utctime.c:51)
 
-void der_decode_utctime(void)
+byte der_decode_utctime(undefined8 param_1,uint *param_2,undefined4 *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  byte bVar1;
+  int iVar4;
+  int iVar5;
+  ulonglong uVar2;
+  longlong lVar3;
+  uint uVar6;
+  uint uVar7;
+  undefined1 local_60 [4];
+  undefined1 local_5c;
+  undefined1 local_5b;
+  undefined1 local_5a;
+  undefined1 local_59;
+  undefined1 local_58;
+  undefined1 local_57;
+  byte local_56;
+  undefined1 local_55;
+  byte local_54;
+  undefined1 local_53;
+  undefined1 local_52;
+  undefined1 local_51;
+  undefined1 local_50;
+  uintptr_t local_40;
+  
+  iVar4 = FUN_82c7e520();
+  local_40 = DAT_82e17f60;
+  if (((1 < *param_2) && (uVar6 = (uint)*(byte *)(iVar4 + 1), uVar6 < 0x20)) &&
+     (uVar6 + 2 <= *param_2)) {
+    uVar7 = 0;
+    if (uVar6 != 0) {
+      do {
+        iVar5 = der_ia5_value_decode(*(undefined1 *)(iVar4 + 2 + uVar7));
+        if (iVar5 == -1) goto LAB_82c7653c;
+        bVar1 = *(byte *)(iVar4 + 1);
+        local_60[uVar7] = (char)iVar5;
+        uVar7 = uVar7 + 1;
+      } while (uVar7 < bVar1);
+    }
+    *param_2 = uVar7 + 2;
+    uVar2 = char_to_int(local_60[0]);
+    lVar3 = char_to_int(local_60[1]);
+    uVar2 = (uVar2 + (uVar2 & 0x3fffffff) * 4 & 0x7fffffff) * 2 + lVar3;
+    *param_3 = (int)uVar2;
+    if ((uVar2 & 0xffffffff) < 100) {
+      uVar2 = char_to_int(local_60[2]);
+      lVar3 = char_to_int(local_60[3]);
+      uVar2 = (uVar2 + (uVar2 & 0x3fffffff) * 4 & 0x7fffffff) * 2 + lVar3;
+      param_3[1] = (int)uVar2;
+      if ((uVar2 & 0xffffffff) < 0xd) {
+        uVar2 = char_to_int(local_5c);
+        lVar3 = char_to_int(local_5b);
+        uVar2 = (uVar2 + (uVar2 & 0x3fffffff) * 4 & 0x7fffffff) * 2 + lVar3;
+        param_3[2] = (int)uVar2;
+        if ((uVar2 & 0xffffffff) < 0x20) {
+          uVar2 = char_to_int(local_5a);
+          lVar3 = char_to_int(local_59);
+          uVar2 = (uVar2 + (uVar2 & 0x3fffffff) * 4 & 0x7fffffff) * 2 + lVar3;
+          param_3[3] = (int)uVar2;
+          if ((uVar2 & 0xffffffff) < 0x18) {
+            uVar2 = char_to_int(local_58);
+            lVar3 = char_to_int(local_57);
+            uVar2 = (uVar2 + (uVar2 & 0x3fffffff) * 4 & 0x7fffffff) * 2 + lVar3;
+            param_3[4] = (int)uVar2;
+            if ((uVar2 & 0xffffffff) < 0x3c) {
+              uVar2 = (ulonglong)local_56;
+              param_3[5] = 0;
+              param_3[8] = 0;
+              param_3[7] = 0;
+              param_3[6] = 0;
+              if (uVar2 == 0x5a) {
+LAB_82c763b0:
+                __security_check_cookie(local_40);
+                return 0;
+              }
+              if ((uVar2 == 0x2b) || (uVar2 == 0x2d)) {
+                param_3[6] = (int)(uVar2 - 0x2b) - ((local_56 - 0x2c) + (uint)(uVar2 - 0x2b == 0));
+                uVar2 = char_to_int(local_55);
+                lVar3 = char_to_int(local_54);
+                uVar2 = (uVar2 + (uVar2 & 0x3fffffff) * 4 & 0x7fffffff) * 2 + lVar3;
+                param_3[7] = (int)uVar2;
+                if ((uVar2 & 0xffffffff) < 0x18) {
+                  uVar2 = char_to_int(local_53);
+                  lVar3 = char_to_int(local_52);
+                  uVar2 = (uVar2 + (uVar2 & 0x3fffffff) * 4 & 0x7fffffff) * 2 + lVar3;
+                  param_3[8] = (int)uVar2;
+                  __security_check_cookie(local_40);
+                  return 0x3cU - ((0x3b < uVar2) + '<') & 7;
+                }
+              }
+              else {
+                uVar2 = char_to_int();
+                lVar3 = char_to_int(local_55);
+                uVar2 = (uVar2 + (uVar2 & 0x3fffffff) * 4 & 0x7fffffff) * 2 + lVar3;
+                param_3[5] = (int)uVar2;
+                if ((uVar2 & 0xffffffff) < 0x3c) {
+                  uVar2 = (ulonglong)local_54;
+                  if (uVar2 == 0x5a) goto LAB_82c763b0;
+                  if ((uVar2 == 0x2b) || (uVar2 == 0x2d)) {
+                    param_3[6] = (int)(uVar2 - 0x2b) -
+                                 ((local_54 - 0x2c) + (uint)(uVar2 - 0x2b == 0));
+                    uVar2 = char_to_int(local_53);
+                    lVar3 = char_to_int(local_52);
+                    uVar2 = (uVar2 + (uVar2 & 0x3fffffff) * 4 & 0x7fffffff) * 2 + lVar3;
+                    param_3[7] = (int)uVar2;
+                    if ((uVar2 & 0xffffffff) < 0x18) {
+                      uVar2 = char_to_int(local_51);
+                      lVar3 = char_to_int(local_50);
+                      uVar2 = (uVar2 + (uVar2 & 0x3fffffff) * 4 & 0x7fffffff) * 2 + lVar3;
+                      param_3[8] = (int)uVar2;
+                      __security_check_cookie(local_40);
+                      return 0x3cU - ((0x3b < uVar2) + '<') & 7;
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+LAB_82c7653c:
+  __security_check_cookie(local_40);
+  return 7;
 }
 

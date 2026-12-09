@@ -3,6 +3,69 @@
 ; 0828C8F08  R_DebugAlloc  (gfx_d3d/r_debug_alloc.cpp:7)
   0828C8F08  7D8802A6             mfspr r12,LR
   0828C8F0C  481C40C9             bl 0x82a8cfd4
+  0828C8F10  9421FF80             stwu r1,-0x80(r1)
+  0828C8F14  3D60821E             lis r11,-0x7de2
+  0828C8F18  3D408200             lis r10,-0x7e00
+  0828C8F1C  7C7D1B78             or r29,r3,r3
+  0828C8F20  7C9C2378             or r28,r4,r4
+  0828C8F24  7CBB2B78             or r27,r5,r5
+  0828C8F28  2B030000             cmplwi cr6,r3,0x0
+  0828C8F2C  3BEB2DF8             addi r31,r11,0x2df8
+  0828C8F30  3BCA0BDC             addi r30,r10,0xbdc
+  0828C8F34  409A0020             bne cr6,0x828c8f54
+  0828C8F38  3D60821E             lis r11,-0x7de2
+  0828C8F3C  7FC6F378             or r6,r30,r30
+  0828C8F40  38EB2DEC             addi r7,r11,0x2dec
+  0828C8F44  7FE3FB78             or r3,r31,r31
+  0828C8F48  38A00000             li r5,0x0
+  0828C8F4C  38800008             li r4,0x8
+  0828C8F50  4BE881B9             bl 0x82751108
+LAB_828c8f54:
+  0828C8F54  817D0000             lwz r11,0x0(r29)
+  0828C8F58  2B0B0000             cmplwi cr6,r11,0x0
+  0828C8F5C  419A0020             beq cr6,0x828c8f7c
+  0828C8F60  3D60821E             lis r11,-0x7de2
+  0828C8F64  7FC6F378             or r6,r30,r30
+  0828C8F68  38EB2DE0             addi r7,r11,0x2de0
+  0828C8F6C  7FE3FB78             or r3,r31,r31
+  0828C8F70  38A00000             li r5,0x0
+  0828C8F74  38800009             li r4,0x9
+  0828C8F78  4BE88191             bl 0x82751108
+LAB_828c8f7c:
+  0828C8F7C  2F1C0000             cmpwi cr6,r28,0x0
+  0828C8F80  41990020             bgt cr6,0x828c8fa0
+  0828C8F84  3D60821A             lis r11,-0x7de6
+  0828C8F88  7FC6F378             or r6,r30,r30
+  0828C8F8C  38EB851C             subi r7,r11,0x7ae4
+  0828C8F90  7FE3FB78             or r3,r31,r31
+  0828C8F94  38A00000             li r5,0x0
+  0828C8F98  3880000A             li r4,0xa
+  0828C8F9C  4BE8816D             bl 0x82751108
+LAB_828c8fa0:
+  0828C8FA0  578B07BE             rlwinm r11,r28,0x0,0x1e,0x1f
+  0828C8FA4  2F0B0000             cmpwi cr6,r11,0x0
+  0828C8FA8  419A0020             beq cr6,0x828c8fc8
+  0828C8FAC  3D60821E             lis r11,-0x7de2
+  0828C8FB0  7FC6F378             or r6,r30,r30
+  0828C8FB4  38EB2DCC             addi r7,r11,0x2dcc
+  0828C8FB8  7FE3FB78             or r3,r31,r31
+  0828C8FBC  38A00000             li r5,0x0
+  0828C8FC0  3880000B             li r4,0xb
+  0828C8FC4  4BE88145             bl 0x82751108
+LAB_828c8fc8:
+  0828C8FC8  38A00000             li r5,0x0
+  0828C8FCC  7F64DB78             or r4,r27,r27
+  0828C8FD0  7F83E378             or r3,r28,r28
+  0828C8FD4  4BEA0D7D             bl 0x82769d50
+  0828C8FD8  907D0000             stw r3,0x0(r29)
+  0828C8FDC  2B030000             cmplwi cr6,r3,0x0
+  0828C8FE0  409A0010             bne cr6,0x828c8ff0
+  0828C8FE4  7F64DB78             or r4,r27,r27
+  0828C8FE8  38600033             li r3,0x33
+  0828C8FEC  4806F365             bl 0x82938350
+LAB_828c8ff0:
+  0828C8FF0  38210080             addi r1,r1,0x80
+  0828C8FF4  481C4030             b 0x82a8d024
 
 ; 0828C8FF8  R_DebugFree  (gfx_d3d/r_debug_alloc.cpp:21)
   0828C8FF8  7D8802A6             mfspr r12,LR

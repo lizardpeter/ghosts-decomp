@@ -670,6 +670,87 @@ undefined4 * bdTeams__acceptMembership(undefined8 param_1,longlong param_2,undef
 }
 
 
+// 082A6F2F8  bdTeams::getIncomingProposals  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdTeams/bdTeams.cpp:433)
+
+undefined4 *
+bdTeams__getIncomingProposals
+          (undefined8 param_1,longlong param_2,undefined8 param_3,undefined8 param_4)
+
+{
+  bool bVar1;
+  uint uVar2;
+  bool bVar3;
+  undefined4 *puVar6;
+  longlong lVar4;
+  ulonglong uVar5;
+  char cVar7;
+  uint *puVar8;
+  char in_RESERVE;
+  byte bVar9;
+  undefined1 local_60 [8];
+  undefined1 local_58 [88];
+  
+  puVar6 = (undefined4 *)FUN_82a8cfc8();
+  bVar3 = false;
+  *puVar6 = 0;
+  lVar4 = ContextSerialization__getContextSize(param_2 + 8);
+  uVar5 = bdMemory__allocate(0x30);
+  bVar1 = (uVar5 & 0xffffffff) == 0;
+  bVar9 = bVar1 << 1;
+  if (bVar1) {
+    uVar5 = 0;
+  }
+  else {
+    uVar5 = bdTaskByteBuffer__bdTaskByteBuffer(uVar5,lVar4 + 0x45,1);
+  }
+  if ((uVar5 & 0xffffffff) != 0) {
+    do {
+      puVar8 = (uint *)(uVar5 + 4);
+      if (in_RESERVE != '\0') {
+        uVar2 = storeWordConditionalIndexed((ulonglong)*puVar8 + 1,0,uVar5 + 4);
+        *puVar8 = uVar2;
+        bVar9 = 2;
+      }
+    } while (!(bool)(bVar9 >> 1 & 1));
+  }
+  bdRemoteTaskManager__initTaskBuffer(local_60,3,0x35);
+  if ((uVar5 & 0xffffffff) != 0) {
+    lVar4 = (uVar5 & 0xffffffff) + 4;
+    do {
+      puVar8 = (uint *)lVar4;
+      if (in_RESERVE != '\0') {
+        uVar2 = storeWordConditionalIndexed((ulonglong)*puVar8 + 1,0,lVar4);
+        *puVar8 = uVar2;
+        bVar9 = 2;
+      }
+    } while (!(bool)(bVar9 >> 1 & 1));
+  }
+  cVar7 = ContextSerialization__writeContext(local_58,param_2 + 8);
+  if (cVar7 != '\0') {
+    cVar7 = bdByteBuffer__writeUInt32(uVar5 & 0xffffffff,param_4);
+    if (cVar7 != '\0') {
+      bVar3 = true;
+    }
+  }
+  if (bVar3) {
+    lVar4 = bdRemoteTaskManager__startTask(*(undefined4 *)((int)param_2 + 4),puVar6,local_60);
+    if (lVar4 == 0) {
+      bdRemoteTask__setTaskResult(*puVar6,param_3,param_4);
+    }
+    else {
+      bdLogMessage(1,0xffffffff82243090,0xffffffff820cced8,0xffffffff82247180,0xffffffff822476a0,
+                   0x1bf,0xffffffff82246318);
+    }
+  }
+  else {
+    bdLogMessage(1,0xffffffff82243090,0xffffffff820cced8,0xffffffff82247180,0xffffffff822476a0,0x1c8
+                 ,0xffffffff82246290);
+  }
+  bdReference<bdTaskByteBuffer>___bdReference<bdTaskByteBuffer>(local_60);
+  return puVar6;
+}
+
+
 // 082A6F550  bdTeams::getPublicProfiles  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdTeams/bdTeams.cpp:466)
 
 undefined4 *
@@ -843,6 +924,87 @@ bdTeams__getPrivateProfile
   }
   bdReference<bdTaskByteBuffer>___bdReference<bdTaskByteBuffer>(local_60);
   return puVar6;
+}
+
+
+// 082A6FA30  bdTeams::setPrivateMemberProfile  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdTeams/bdTeams.cpp:627)
+
+undefined4 *
+bdTeams__setPrivateMemberProfile
+          (undefined8 param_1,longlong param_2,undefined8 param_3,undefined8 param_4)
+
+{
+  bool bVar1;
+  uint uVar2;
+  bool bVar3;
+  undefined4 *puVar7;
+  longlong lVar4;
+  longlong lVar5;
+  ulonglong uVar6;
+  char cVar8;
+  uint *puVar9;
+  char in_RESERVE;
+  byte bVar10;
+  undefined1 local_60 [8];
+  undefined1 local_58 [88];
+  
+  puVar7 = (undefined4 *)FUN_82a8cfc8();
+  bVar3 = false;
+  *puVar7 = 0;
+  lVar4 = (**(code **)(*(int *)param_4 + 8))(param_4);
+  lVar5 = ContextSerialization__getContextSize(param_2 + 8);
+  uVar6 = bdMemory__allocate(0x30);
+  bVar1 = (uVar6 & 0xffffffff) == 0;
+  bVar10 = bVar1 << 1;
+  if (bVar1) {
+    uVar6 = 0;
+  }
+  else {
+    uVar6 = bdTaskByteBuffer__bdTaskByteBuffer(uVar6,lVar4 + lVar5 + 0x4a,1);
+  }
+  if ((uVar6 & 0xffffffff) != 0) {
+    do {
+      puVar9 = (uint *)(uVar6 + 4);
+      if (in_RESERVE != '\0') {
+        uVar2 = storeWordConditionalIndexed((ulonglong)*puVar9 + 1,0,uVar6 + 4);
+        *puVar9 = uVar2;
+        bVar10 = 2;
+      }
+    } while (!(bool)(bVar10 >> 1 & 1));
+  }
+  bdRemoteTaskManager__initTaskBuffer(local_60,3,0x2d);
+  if ((uVar6 & 0xffffffff) != 0) {
+    lVar4 = (uVar6 & 0xffffffff) + 4;
+    do {
+      puVar9 = (uint *)lVar4;
+      if (in_RESERVE != '\0') {
+        uVar2 = storeWordConditionalIndexed((ulonglong)*puVar9 + 1,0,lVar4);
+        *puVar9 = uVar2;
+        bVar10 = 2;
+      }
+    } while (!(bool)(bVar10 >> 1 & 1));
+  }
+  cVar8 = ContextSerialization__writeContext(local_58,param_2 + 8);
+  if (cVar8 != '\0') {
+    cVar8 = bdByteBuffer__writeUInt64(uVar6 & 0xffffffff,param_3);
+    if (cVar8 != '\0') {
+      bVar3 = true;
+    }
+  }
+  (**(code **)(*(int *)param_4 + 0xc))(param_4,uVar6 & 0xffffffff);
+  if (bVar3) {
+    lVar4 = bdRemoteTaskManager__startTask(*(undefined4 *)((int)param_2 + 4),puVar7,local_60);
+    if (lVar4 != 0) {
+      bdLogMessage(1,0xffffffff82243090,0xffffffff820cced8,0xffffffff82247180,0xffffffff82247880,
+                   0x284,0xffffffff82246318);
+    }
+  }
+  else {
+    bdLogMessage(1,0xffffffff82243090,0xffffffff820cced8,0xffffffff82247180,0xffffffff82247880,0x289
+                 ,0xffffffff82246290);
+  }
+  bdReference<bdTaskByteBuffer>___bdReference<bdTaskByteBuffer>(local_60);
+  return puVar7;
 }
 
 
@@ -1022,5 +1184,86 @@ bdTeams__getMembershipsUser
   bdReference<bdTaskByteBuffer>___bdReference<bdTaskByteBuffer>(local_60);
   bdUserAccountID___bdUserAccountID(param_3);
   return puVar7;
+}
+
+
+// 082A701D8  bdTeams::getMembers  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdTeams/bdTeams.cpp:789)
+
+undefined4 *
+bdTeams__getMembers(undefined8 param_1,longlong param_2,undefined8 param_3,undefined8 param_4,
+                   undefined8 param_5)
+
+{
+  bool bVar1;
+  uint uVar2;
+  bool bVar3;
+  undefined4 *puVar6;
+  longlong lVar4;
+  ulonglong uVar5;
+  char cVar7;
+  uint *puVar8;
+  char in_RESERVE;
+  byte bVar9;
+  undefined1 local_60 [8];
+  undefined1 local_58 [88];
+  
+  puVar6 = (undefined4 *)FUN_82a8cfc4();
+  bVar3 = false;
+  *puVar6 = 0;
+  lVar4 = ContextSerialization__getContextSize(param_2 + 8);
+  uVar5 = bdMemory__allocate(0x30);
+  bVar1 = (uVar5 & 0xffffffff) == 0;
+  bVar9 = bVar1 << 1;
+  if (bVar1) {
+    uVar5 = 0;
+  }
+  else {
+    uVar5 = bdTaskByteBuffer__bdTaskByteBuffer(uVar5,lVar4 + 0x49,1);
+  }
+  if ((uVar5 & 0xffffffff) != 0) {
+    do {
+      puVar8 = (uint *)(uVar5 + 4);
+      if (in_RESERVE != '\0') {
+        uVar2 = storeWordConditionalIndexed((ulonglong)*puVar8 + 1,0,uVar5 + 4);
+        *puVar8 = uVar2;
+        bVar9 = 2;
+      }
+    } while (!(bool)(bVar9 >> 1 & 1));
+  }
+  bdRemoteTaskManager__initTaskBuffer(local_60,3,0x2f);
+  if ((uVar5 & 0xffffffff) != 0) {
+    lVar4 = (uVar5 & 0xffffffff) + 4;
+    do {
+      puVar8 = (uint *)lVar4;
+      if (in_RESERVE != '\0') {
+        uVar2 = storeWordConditionalIndexed((ulonglong)*puVar8 + 1,0,lVar4);
+        *puVar8 = uVar2;
+        bVar9 = 2;
+      }
+    } while (!(bool)(bVar9 >> 1 & 1));
+  }
+  cVar7 = ContextSerialization__writeContext(local_58,param_2 + 8);
+  if (cVar7 != '\0') {
+    cVar7 = bdByteBuffer__writeUInt64(uVar5 & 0xffffffff,param_3);
+    if (cVar7 != '\0') {
+      bVar3 = true;
+    }
+  }
+  if (bVar3) {
+    lVar4 = bdRemoteTaskManager__startTask(*(undefined4 *)((int)param_2 + 4),puVar6,local_60);
+    if (lVar4 == 0) {
+      bdRemoteTask__setTaskResult(*puVar6,param_4,param_5);
+    }
+    else {
+      bdLogMessage(1,0xffffffff82243090,0xffffffff820cced8,0xffffffff82247180,0xffffffff82247a90,
+                   0x324,0xffffffff82246318);
+    }
+  }
+  else {
+    bdLogMessage(1,0xffffffff82243090,0xffffffff820cced8,0xffffffff82247180,0xffffffff82247a90,0x32d
+                 ,0xffffffff82246290);
+  }
+  bdReference<bdTaskByteBuffer>___bdReference<bdTaskByteBuffer>(local_60);
+  return puVar6;
 }
 

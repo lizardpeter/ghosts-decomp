@@ -133,31 +133,62 @@ ulonglong ContextSerialization__getContextSize(ulonglong param_1)
 
 // 082C59270  ContextSerialization::writeUserID  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdLobbyCommon/bdUserAccountID.cpp:86)
 
-void ContextSerialization__writeUserID(void)
+undefined8 ContextSerialization__writeUserID(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined4 *puVar1;
+  char cVar2;
+  undefined8 uVar3;
+  
+  puVar1 = (undefined4 *)FUN_82c7e52c();
+  cVar2 = bdByteBuffer__writeUInt64(*puVar1,*(undefined8 *)((int)param_2 + 0x18));
+  if (cVar2 != '\0') {
+    cVar2 = bdByteBuffer__writeString(*puVar1,param_2 + 8,10);
+    uVar3 = 1;
+    if (cVar2 != '\0') goto LAB_82c592c0;
+  }
+  uVar3 = 0;
+LAB_82c592c0:
+  bdReference<bdTaskByteBuffer>___bdReference<bdTaskByteBuffer>(puVar1);
+  return uVar3;
 }
 
 
 // 082C59308  ContextSerialization::writeContext  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdLobbyCommon/bdUserAccountID.cpp:98)
 
-void ContextSerialization__writeContext(void)
+undefined8 ContextSerialization__writeContext(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined4 *puVar2;
+  undefined8 uVar1;
+  
+  puVar2 = (undefined4 *)FUN_82c7e52c();
+  uVar1 = bdByteBuffer__writeString(*puVar2,param_2,0x10);
+  bdReference<bdTaskByteBuffer>___bdReference<bdTaskByteBuffer>(puVar2);
+  return uVar1;
 }
 
 
 // 082C59378  ContextSerialization::readUserID  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdLobbyCommon/bdUserAccountID.cpp:109)
 
-void ContextSerialization__readUserID(void)
+undefined8 ContextSerialization__readUserID(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined4 *puVar1;
+  char cVar2;
+  undefined8 uVar3;
+  
+  puVar1 = (undefined4 *)FUN_82c7e52c();
+  cVar2 = bdByteBuffer__readUInt64(*puVar1,param_2 + 0x18);
+  if (cVar2 != '\0') {
+    cVar2 = bdByteBuffer__readString(*puVar1,param_2 + 8,10);
+    uVar3 = 1;
+    if (cVar2 != '\0') goto LAB_82c593d4;
+  }
+  uVar3 = 0;
+LAB_82c593d4:
+  bdReference<bdByteBuffer>___bdReference<bdByteBuffer>(puVar1);
+  return uVar3;
 }
 
 

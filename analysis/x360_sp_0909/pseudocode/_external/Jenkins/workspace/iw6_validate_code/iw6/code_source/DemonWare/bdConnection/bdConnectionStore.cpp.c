@@ -20,6 +20,26 @@ bdArray<bdReference<bdConnection>_>__bdArray<bdReference<bdConnection>_>
 }
 
 
+// 082AA7860  bdHashMap<bdAddrHandleRefWrapper,bdReference<bdConnection>,bdAddrHandleRefWrapper>::bdHashMap<bdAddrHandleRefWrapper,bdReference<bdConnection>,bdAddrHandleRefWrapper>  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdhashmap.inl:21)
+
+int bdHashMap<bdAddrHandleRefWrapper,bdReference<bdConnection>,bdAddrHandleRefWrapper>__bdHashMap<bdAddrHandleRefWrapper,bdReference<bdConnection>,bdAddrHandleRefWrapper>
+              (undefined8 param_1,undefined8 param_2)
+
+{
+  int iVar1;
+  undefined8 extraout_f1;
+  undefined8 uVar2;
+  
+  iVar1 = FUN_82a8cfdc();
+  uVar2 = extraout_f1;
+  bdVoteRank___bdVoteRank(iVar1 + 0x14);
+  *(undefined4 *)(iVar1 + 0x18) = 0;
+  bdHashMap<bdAddrHandleRefWrapper,bdReference<bdConnection>,bdAddrHandleRefWrapper>__createMap
+            (uVar2,iVar1,param_2);
+  return iVar1;
+}
+
+
 // 082AA8700  bdHashMap<bdAddrHandleRefWrapper,bdReference<bdConnection>,bdAddrHandleRefWrapper>::~bdHashMap<bdAddrHandleRefWrapper,bdReference<bdConnection>,bdAddrHandleRefWrapper>  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdhashmap.inl:27)
 
 void bdHashMap<bdAddrHandleRefWrapper,bdReference<bdConnection>,bdAddrHandleRefWrapper>___bdHashMap<bdAddrHandleRefWrapper,bdReference<bdConnection>,bdAddrHandleRefWrapper>
@@ -38,11 +58,21 @@ void bdHashMap<bdAddrHandleRefWrapper,bdReference<bdConnection>,bdAddrHandleRefW
 
 // 082AA8828  bdConnectionStore::bdConnectionStore  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdConnectionStore.cpp:28)
 
-void bdConnectionStore__bdConnectionStore(void)
+undefined4 * bdConnectionStore__bdConnectionStore(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined4 *puVar1;
+  
+  puVar1 = (undefined4 *)FUN_82a8cfdc();
+  *puVar1 = 0;
+  bdHashMap<bdAddrHandleRefWrapper,bdReference<bdConnection>,bdAddrHandleRefWrapper>__bdHashMap<bdAddrHandleRefWrapper,bdReference<bdConnection>,bdAddrHandleRefWrapper>
+            (0x3fe8000000000000,puVar1 + 1,4);
+  puVar1[8] = 0;
+  bdDispatcher__bdDispatcher(puVar1 + 9);
+  bdStopwatch__reset(puVar1 + 0xc);
+  puVar1[0xe] = 0;
+  bdConnectionStoreConfig__reset(puVar1 + 0xf);
+  return puVar1;
 }
 
 
@@ -51,8 +81,19 @@ void bdConnectionStore__bdConnectionStore(void)
 void bdConnectionStore___bdConnectionStore(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int iVar1;
+  
+  iVar1 = FUN_82a8cfd8();
+  bdHashMap<bdAddrHandleRefWrapper,bdReference<bdConnection>,bdAddrHandleRefWrapper>__clear
+            (iVar1 + 4);
+  bdFastArray<unsigned_char>___bdFastArray<unsigned_char>(iVar1 + 0x24);
+  bdMemory__deallocate(*(undefined4 *)(iVar1 + 0x24));
+  *(undefined4 *)(iVar1 + 0x24) = 0;
+  *(undefined4 *)(iVar1 + 0x2c) = 0;
+  *(undefined4 *)(iVar1 + 0x28) = 0;
+  bdHashMap<bdAddrHandleRefWrapper,bdReference<bdConnection>,bdAddrHandleRefWrapper>___bdHashMap<bdAddrHandleRefWrapper,bdReference<bdConnection>,bdAddrHandleRefWrapper>
+            (iVar1 + 4);
+  return;
 }
 
 
@@ -70,8 +111,35 @@ undefined4 bdConnectionStore__getStatus(int param_1)
 void bdHashMap<bdAddrHandleRefWrapper,bdReference<bdConnection>,bdAddrHandleRefWrapper>__clear(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  int iVar1;
+  int iVar2;
+  undefined4 *puVar3;
+  uint uVar4;
+  int iVar5;
+  
+  puVar3 = (undefined4 *)FUN_82a8cfd0();
+  if (puVar3[6] != 0) {
+    MyAssertHandler(0xffffffff82244c38,0x31,0,0xffffffff82000fd4,0xffffffff82245910,
+                    0xffffffff82245de0);
+  }
+  uVar4 = 0;
+  if (puVar3[1] != 0) {
+    iVar5 = 0;
+    do {
+      iVar2 = *(int *)(puVar3[4] + iVar5);
+      while (iVar2 != 0) {
+        iVar1 = *(int *)(iVar2 + 8);
+        bdReceivedMessage___bdReceivedMessage(iVar2);
+        bdMemory__deallocate(iVar2);
+        iVar2 = iVar1;
+      }
+      uVar4 = uVar4 + 1;
+      *(undefined4 *)(puVar3[4] + iVar5) = 0;
+      iVar5 = iVar5 + 4;
+    } while (uVar4 < (uint)puVar3[1]);
+  }
+  *puVar3 = 0;
+  return;
 }
 
 
@@ -284,21 +352,72 @@ LAB_82aa8da8:
 
 // 082AA78E0  bdHashMap<bdAddrHandleRefWrapper,bdReference<bdConnection>,bdAddrHandleRefWrapper>::get  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdhashmap.inl:72)
 
-void bdHashMap<bdAddrHandleRefWrapper,bdReference<bdConnection>,bdAddrHandleRefWrapper>__get(void)
+bool bdHashMap<bdAddrHandleRefWrapper,bdReference<bdConnection>,bdAddrHandleRefWrapper>__get
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined8 uVar1;
+  longlong lVar2;
+  
+  uVar1 = FUN_82a8cfdc();
+  lVar2 = bdHashMap<bdAddrHandleRefWrapper,bdReference<bdConnection>,bdAddrHandleRefWrapper>__getIterator
+                    ();
+  if (lVar2 != 0) {
+    bdReference<bdMessage>__operator_(param_3,lVar2);
+    bdHashMap<unsigned___int64,bdReference<bdRemoteTask>,bdHashingClass>__releaseIterator
+              (uVar1,lVar2);
+  }
+  return lVar2 != 0;
 }
 
 
 // 082AA7930  bdHashMap<bdAddrHandleRefWrapper,bdReference<bdConnection>,bdAddrHandleRefWrapper>::put  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdhashmap.inl:89)
 
-void bdHashMap<bdAddrHandleRefWrapper,bdReference<bdConnection>,bdAddrHandleRefWrapper>__put(void)
+undefined8
+bdHashMap<bdAddrHandleRefWrapper,bdReference<bdConnection>,bdAddrHandleRefWrapper>__put
+          (undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  int iVar1;
+  int *piVar3;
+  ulonglong uVar2;
+  char cVar5;
+  undefined4 uVar4;
+  ulonglong uVar6;
+  
+  piVar3 = (int *)FUN_82a8cfd0();
+  if (piVar3[6] != 0) {
+    MyAssertHandler(0xffffffff82244c38,0x5b,0,0xffffffff82000fd4,0xffffffff82245910,
+                    0xffffffff82245928);
+  }
+  uVar2 = bdAddrHandleRefWrapper__getHash(piVar3 + 5,param_2);
+  uVar6 = (ulonglong)(uint)piVar3[1] - 1 & uVar2;
+  iVar1 = *(int *)((int)((uVar6 & 0xffffffff) << 2) + piVar3[4]);
+  while( true ) {
+    if (iVar1 == 0) {
+      if ((uint)piVar3[3] < *piVar3 + 1U) {
+        bdHashMap<bdAddrHandleRefWrapper,bdReference<bdConnection>,bdAddrHandleRefWrapper>__resize
+                  (piVar3,piVar3[1] << 1);
+        uVar6 = (ulonglong)(uint)piVar3[1] - 1 & uVar2;
+      }
+      *piVar3 = *piVar3 + 1;
+      uVar2 = bdMemory__allocate(0xc);
+      if ((uVar2 & 0xffffffff) == 0) {
+        uVar4 = 0;
+      }
+      else {
+        uVar4 = bdHashMap<bdAddrHandleRefWrapper,bdReference<bdConnection>,bdAddrHandleRefWrapper>__Node__Node
+                          (uVar2,param_2,param_3,
+                           *(undefined4 *)((int)((uVar6 & 0xffffffff) << 2) + piVar3[4]));
+      }
+      *(undefined4 *)((int)((uVar6 & 0xffffffff) << 2) + piVar3[4]) = uVar4;
+      return 1;
+    }
+    cVar5 = bdAddrHandleRefWrapper__operator__(param_2,iVar1 + 4);
+    if (cVar5 != '\0') break;
+    iVar1 = *(int *)(iVar1 + 8);
+  }
+  return 0;
 }
 
 
@@ -308,7 +427,6 @@ longlong bdArray<bdReference<bdConnection>_>__operator__(uint *param_1,ulonglong
 
 {
   if ((ulonglong)param_1[2] <= (param_2 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821dca70,0x68,0,0xffffffff82000fd4,0xffffffff821dca34,
                     0xffffffff821dca44);
   }
@@ -318,11 +436,35 @@ longlong bdArray<bdReference<bdConnection>_>__operator__(uint *param_1,ulonglong
 
 // 082AA83D0  bdArray<bdReference<bdConnection>_>::increaseCapacity  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdarray.inl:137)
 
-void bdArray<bdReference<bdConnection>_>__increaseCapacity(void)
+void bdArray<bdReference<bdConnection>_>__increaseCapacity(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  uint *puVar1;
+  ulonglong uVar2;
+  undefined8 uVar3;
+  ulonglong uVar4;
+  ulonglong uVar5;
+  
+  puVar1 = (uint *)FUN_82a8cfd4();
+  uVar2 = (ulonglong)puVar1[1];
+  if ((param_2 & 0xffffffff) <= uVar2) {
+    param_2 = uVar2;
+  }
+  uVar2 = uVar2 + param_2;
+  uVar3 = 0;
+  if (uVar2 != 0) {
+    uVar3 = bdMemory__allocate((uVar2 & 0x3fffffff) << 2);
+    bdArray<bdReference<bdConnection>_>__copyConstructArrayArray(puVar1,uVar3,*puVar1,puVar1[2]);
+  }
+  uVar4 = (ulonglong)*puVar1;
+  for (uVar5 = (ulonglong)puVar1[2]; uVar5 != 0; uVar5 = uVar5 - 1) {
+    bdReference<bdTaskByteBuffer>___bdReference<bdTaskByteBuffer>(uVar4);
+    uVar4 = uVar4 + 4;
+  }
+  bdMemory__deallocate(*puVar1);
+  *puVar1 = (uint)uVar3;
+  puVar1[1] = (uint)uVar2;
+  return;
 }
 
 
@@ -375,18 +517,155 @@ int bdHashMap<bdAddrHandleRefWrapper,bdReference<bdConnection>,bdAddrHandleRefWr
               (char *_Filename)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4(_Filename);
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int *piVar4;
+  uint uVar5;
+  char cVar6;
+  undefined8 in_r4;
+  int iVar7;
+  
+  piVar4 = (int *)FUN_82a8cfd4(_Filename);
+  if (piVar4[6] != 0) {
+    MyAssertHandler(0xffffffff82244c38,0x9d,0,0xffffffff82000fd4,0xffffffff82245910,
+                    0xffffffff82249ec0);
+  }
+  uVar5 = bdAddrHandleRefWrapper__getHash(piVar4 + 5,in_r4);
+  iVar1 = (piVar4[1] - 1U & uVar5) * 4;
+  iVar3 = *(int *)(piVar4[4] + iVar1);
+  iVar7 = 0;
+  while( true ) {
+    iVar2 = iVar3;
+    if (iVar2 == 0) {
+      return 0;
+    }
+    cVar6 = bdAddrHandleRefWrapper__operator__(in_r4,iVar2 + 4);
+    if (cVar6 != '\0') break;
+    iVar3 = *(int *)(iVar2 + 8);
+    iVar7 = iVar2;
+  }
+  if (iVar7 == 0) {
+    *(undefined4 *)(piVar4[4] + iVar1) = *(undefined4 *)(iVar2 + 8);
+  }
+  else {
+    *(undefined4 *)(iVar7 + 8) = *(undefined4 *)(iVar2 + 8);
+  }
+  bdReceivedMessage___bdReceivedMessage(iVar2);
+  bdMemory__deallocate(iVar2);
+  *piVar4 = *piVar4 + -1;
+  return 1;
 }
 
 
 // 082AA7BA0  bdConnectionStore::receiveAll  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdConnectionStore.cpp:198)
 
+/* WARNING: Removing unreachable block (ram,0x82aa7db4) */
+/* WARNING: Removing unreachable block (ram,0x82aa7d4c) */
+/* WARNING: Removing unreachable block (ram,0x82aa7d54) */
+/* WARNING: Removing unreachable block (ram,0x82aa7d64) */
+/* WARNING: Removing unreachable block (ram,0x82aa7d68) */
+/* WARNING: Removing unreachable block (ram,0x82aa7d70) */
+/* WARNING: Removing unreachable block (ram,0x82aa7dac) */
+/* WARNING: Removing unreachable block (ram,0x82aa7de0) */
+/* WARNING: Removing unreachable block (ram,0x82aa7de4) */
+/* WARNING: Removing unreachable block (ram,0x82aa7df4) */
+/* WARNING: Removing unreachable block (ram,0x82aa7e04) */
+/* WARNING: Removing unreachable block (ram,0x82aa7e58) */
+/* WARNING: Removing unreachable block (ram,0x82aa7e64) */
+/* WARNING: Removing unreachable block (ram,0x82aa7fe0) */
+/* WARNING: Removing unreachable block (ram,0x82aa7e94) */
+/* WARNING: Removing unreachable block (ram,0x82aa7fd0) */
+/* WARNING: Removing unreachable block (ram,0x82aa7ea4) */
+/* WARNING: Removing unreachable block (ram,0x82aa7ec8) */
+/* WARNING: Removing unreachable block (ram,0x82aa7eb8) */
+/* WARNING: Removing unreachable block (ram,0x82aa7ecc) */
+/* WARNING: Removing unreachable block (ram,0x82aa7ed8) */
+/* WARNING: Removing unreachable block (ram,0x82aa7edc) */
+/* WARNING: Removing unreachable block (ram,0x82aa7eec) */
+/* WARNING: Removing unreachable block (ram,0x82aa7ef0) */
+/* WARNING: Removing unreachable block (ram,0x82aa7ef8) */
+/* WARNING: Removing unreachable block (ram,0x82aa7f28) */
+/* WARNING: Removing unreachable block (ram,0x82aa7f44) */
+/* WARNING: Removing unreachable block (ram,0x82aa7e0c) */
+/* WARNING: Removing unreachable block (ram,0x82aa7e48) */
+/* WARNING: Removing unreachable block (ram,0x82aa7f54) */
+/* WARNING: Removing unreachable block (ram,0x82aa7f58) */
+/* WARNING: Removing unreachable block (ram,0x82aa7f68) */
+/* WARNING: Removing unreachable block (ram,0x82aa7f6c) */
+/* WARNING: Removing unreachable block (ram,0x82aa7f74) */
+/* WARNING: Removing unreachable block (ram,0x82aa7fa4) */
+/* WARNING: Removing unreachable block (ram,0x82aa7fc4) */
+/* WARNING: Removing unreachable block (ram,0x82aa7fe4) */
+
 void bdConnectionStore__receiveAll(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr();
+  bool bVar1;
+  undefined4 *puVar3;
+  ulonglong uVar2;
+  ulonglong uVar4;
+  undefined8 uVar5;
+  undefined1 local_760 [12];
+  undefined1 local_754 [4];
+  uint local_750;
+  undefined1 auStack_5a0 [1440];
+  
+  puVar3 = (undefined4 *)__savegprlr();
+  uVar5 = 1;
+  if ((puVar3[8] == 1) || (puVar3[8] == 2)) {
+    local_750 = 0;
+    do {
+      uVar2 = (**(code **)(*(int *)*puVar3 + 0x24))((int *)*puVar3,local_760,auStack_5a0,0x508);
+      uVar4 = (-uVar2 & ~uVar2 & 0xffffffff) >> 0x1f;
+      if (-1 < (int)uVar2) {
+        bdLogMessage(2,0xffffffff822430fc,0xffffffff8224f418,0xffffffff8224f438,0xffffffff8224f6e0,
+                     0x169,0xffffffff8224f690);
+        bdReference<bdTaskByteBuffer>___bdReference<bdTaskByteBuffer>(local_754);
+        goto switchD_82aa7cd4_default;
+      }
+      uVar4 = 0;
+      switch((int)uVar2 + 0xd) {
+      case 0:
+      case 1:
+      case 2:
+      case 3:
+      case 4:
+      case 5:
+      case 6:
+      case 7:
+      case 9:
+      case 10:
+      case 0xc:
+        bdLogMessage(1,0xffffffff82243090,0xffffffff8224f418,0xffffffff8224f438,0xffffffff8224f6e0,
+                     0x104,0xffffffff8224f618,uVar2);
+        goto LAB_82aa7d34;
+      case 8:
+        uVar5 = 1;
+        uVar4 = 1;
+        break;
+      case 0xb:
+        uVar5 = 1;
+        break;
+      case 0xd:
+      case 0xe:
+        bdLogMessage(2,0xffffffff822430fc,0xffffffff8224f418,0xffffffff8224f438,0xffffffff8224f6e0,
+                     0x10b,0xffffffff8224f658);
+LAB_82aa7d34:
+        uVar5 = 0;
+      }
+switchD_82aa7cd4_default:
+      bdReference<bdTaskByteBuffer>___bdReference<bdTaskByteBuffer>(local_760);
+    } while ((uVar4 == 1) &&
+            (bVar1 = local_750 < (uint)puVar3[0xf], local_750 = local_750 + 1, bVar1));
+  }
+  else {
+    bdLogMessage(1,0xffffffff82243090,0xffffffff8224f418,0xffffffff8224f438,0xffffffff8224f6e0,0x172
+                 ,0xffffffff8224f700);
+    uVar5 = 0;
+  }
+  __restgprlr(uVar5);
+  return;
 }
 
 
@@ -395,8 +674,21 @@ void bdConnectionStore__receiveAll(void)
 void bdArray<bdReference<bdConnection>_>__clear(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  uint *puVar1;
+  ulonglong uVar2;
+  ulonglong uVar3;
+  
+  puVar1 = (uint *)FUN_82a8cfdc();
+  uVar2 = (ulonglong)*puVar1;
+  for (uVar3 = (ulonglong)puVar1[2]; uVar3 != 0; uVar3 = uVar3 - 1) {
+    bdReference<bdTaskByteBuffer>___bdReference<bdTaskByteBuffer>(uVar2);
+    uVar2 = uVar2 + 4;
+  }
+  bdMemory__deallocate(*puVar1);
+  *puVar1 = 0;
+  puVar1[2] = 0;
+  puVar1[1] = 0;
+  return;
 }
 
 
@@ -438,12 +730,28 @@ void bdArray<bdReference<bdConnection>_>__pushBack(int *param_1,uint *param_2)
 
 // 082AA75C8  bdHashMap<bdAddrHandleRefWrapper,bdReference<bdConnection>,bdAddrHandleRefWrapper>::getIterator  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdhashmap.inl:325)
 
-void bdHashMap<bdAddrHandleRefWrapper,bdReference<bdConnection>,bdAddrHandleRefWrapper>__getIterator
-               (void)
+int bdHashMap<bdAddrHandleRefWrapper,bdReference<bdConnection>,bdAddrHandleRefWrapper>__getIterator
+              (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar1;
+  int *piVar2;
+  uint uVar3;
+  char cVar4;
+  
+  piVar2 = (int *)FUN_82a8cfdc();
+  if (*piVar2 != 0) {
+    uVar3 = bdAddrHandleRefWrapper__getHash(piVar2 + 5);
+    for (iVar1 = *(int *)((piVar2[1] - 1U & uVar3) * 4 + piVar2[4]); iVar1 != 0;
+        iVar1 = *(int *)(iVar1 + 8)) {
+      cVar4 = bdAddrHandleRefWrapper__operator__(param_2,iVar1 + 4);
+      if (cVar4 != '\0') {
+        piVar2[6] = piVar2[6] + 1;
+        return iVar1;
+      }
+    }
+  }
+  return 0;
 }
 
 
@@ -452,8 +760,51 @@ void bdHashMap<bdAddrHandleRefWrapper,bdReference<bdConnection>,bdAddrHandleRefW
 void bdConnectionStore__dispatchAll(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  uint uVar1;
+  int iVar3;
+  longlong lVar2;
+  uint *puVar4;
+  ulonglong uVar5;
+  char in_RESERVE;
+  byte bVar6;
+  undefined1 local_40 [8];
+  undefined1 auStack_38 [8];
+  uint local_30;
+  
+  iVar3 = FUN_82a8cfd8();
+  bdArray<bdReference<bdConnection>_>__bdArray<bdReference<bdConnection>_>
+            (auStack_38,*(undefined4 *)(iVar3 + 4));
+  lVar2 = bdHashMap<unsigned___int64,bdReference<bdRemoteTask>,bdHashingClass>__getIterator
+                    (iVar3 + 4);
+  bVar6 = (lVar2 == 0) << 1;
+  if (lVar2 != 0) {
+    do {
+      bdArray<bdReference<bdConnection>_>__pushBack(auStack_38);
+      bdHashMap<bdAddrHandleRefWrapper,bdReference<bdConnection>,bdAddrHandleRefWrapper>__next
+                (iVar3 + 4,local_40);
+    } while ((int)lVar2 != 0);
+  }
+  uVar5 = 0;
+  if (local_30 != 0) {
+    do {
+      puVar4 = (uint *)bdArray<bdReference<bdConnection>_>__operator__(auStack_38,uVar5);
+      if ((ulonglong)*puVar4 != 0) {
+        lVar2 = (ulonglong)*puVar4 + 4;
+        do {
+          puVar4 = (uint *)lVar2;
+          if (in_RESERVE != '\0') {
+            uVar1 = storeWordConditionalIndexed((ulonglong)*puVar4 + 1,0,lVar2);
+            *puVar4 = uVar1;
+            bVar6 = 2;
+          }
+        } while (!(bool)(bVar6 >> 1 & 1));
+      }
+      bdDispatcher__process(iVar3 + 0x24,local_40);
+      uVar5 = uVar5 + 1;
+    } while ((uVar5 & 0xffffffff) < (ulonglong)local_30);
+  }
+  bdArray<bdReference<bdConnection>_>__clear(auStack_38);
+  return;
 }
 
 
@@ -496,11 +847,104 @@ void bdHashMap<bdAddrHandleRefWrapper,bdReference<bdConnection>,bdAddrHandleRefW
 
 // 082AA84C8  bdConnectionStore::startShutdown  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdConnectionStore.cpp:398)
 
-void bdConnectionStore__startShutdown(void)
+undefined8 bdConnectionStore__startShutdown(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  int iVar1;
+  int *piVar2;
+  uint uVar3;
+  undefined4 *puVar4;
+  uint *puVar5;
+  uint *puVar7;
+  longlong lVar6;
+  undefined4 *puVar8;
+  undefined8 uVar9;
+  ulonglong uVar10;
+  char in_RESERVE;
+  byte bVar11;
+  undefined1 local_40 [4];
+  undefined1 local_3c [60];
+  
+  puVar4 = (undefined4 *)FUN_82a8cfd4();
+  iVar1 = puVar4[8];
+  uVar9 = 0;
+  if (iVar1 != 0) {
+    if ((param_2 & 0xffffffff) == 0) {
+      if ((iVar1 != 1) && (iVar1 != 3)) {
+        if (iVar1 != 2) {
+          return 0;
+        }
+        bdLogMessage(1,0xffffffff82243090,0xffffffff8224f418,0xffffffff8224f438,0xffffffff8224f840,
+                     0x1aa,0xffffffff8224f864);
+        return 0;
+      }
+      puVar5 = (uint *)bdHashMap<unsigned___int64,bdReference<bdRemoteTask>,bdHashingClass>__getIterator
+                                 (puVar4 + 1);
+      bVar11 = (puVar5 == (uint *)0x0) << 1;
+      if (puVar5 != (uint *)0x0) {
+        do {
+          piVar2 = (int *)*puVar5;
+          if (ZEXT48(piVar2) != 0) {
+            lVar6 = ZEXT48(piVar2) + 4;
+            do {
+              puVar7 = (uint *)lVar6;
+              if (in_RESERVE != '\0') {
+                uVar3 = storeWordConditionalIndexed((ulonglong)*puVar7 + 1,0,lVar6);
+                *puVar7 = uVar3;
+                bVar11 = 2;
+              }
+            } while (!(bool)(bVar11 >> 1 & 1));
+          }
+          (**(code **)(*piVar2 + 0x18))();
+          bdHashMap<bdAddrHandleRefWrapper,bdReference<bdConnection>,bdAddrHandleRefWrapper>__next
+                    (puVar4 + 1,local_40);
+          bdReference<bdTaskByteBuffer>___bdReference<bdTaskByteBuffer>(local_3c);
+        } while (puVar5 != (uint *)0x0);
+      }
+      puVar4[8] = 2;
+      bdStopwatch__start(puVar4 + 0xc);
+    }
+    else {
+      if ((param_2 & 0xffffffff) != 1) {
+        return 0;
+      }
+      puVar8 = puVar4 + 1;
+      puVar5 = (uint *)bdHashMap<unsigned___int64,bdReference<bdRemoteTask>,bdHashingClass>__getIterator
+                                 (puVar8);
+      bVar11 = (puVar5 == (uint *)0x0) << 1;
+      if (puVar5 != (uint *)0x0) {
+        do {
+          piVar2 = (int *)*puVar5;
+          uVar10 = ZEXT48(piVar2);
+          if (uVar10 != 0) {
+            do {
+              puVar7 = (uint *)(uVar10 + 4);
+              if (in_RESERVE != '\0') {
+                uVar3 = storeWordConditionalIndexed((ulonglong)*puVar7 + 1,0,uVar10 + 4);
+                *puVar7 = uVar3;
+                bVar11 = 2;
+              }
+            } while (!(bool)(bVar11 >> 1 & 1));
+          }
+          (**(code **)(*piVar2 + 0x18))(uVar10);
+          (**(code **)(*piVar2 + 0x1c))(uVar10);
+          bdHashMap<bdAddrHandleRefWrapper,bdReference<bdConnection>,bdAddrHandleRefWrapper>__next
+                    (puVar8,local_40);
+          bdReference<bdTaskByteBuffer>___bdReference<bdTaskByteBuffer>(local_3c);
+        } while (puVar5 != (uint *)0x0);
+      }
+      bdHashMap<bdAddrHandleRefWrapper,bdReference<bdConnection>,bdAddrHandleRefWrapper>__clear
+                (puVar8);
+      bdFastArray<unsigned_char>___bdFastArray<unsigned_char>(puVar4 + 9);
+      *puVar4 = 0;
+      puVar4[8] = 0;
+      bdStopwatch__reset(puVar4 + 0xc);
+      puVar4[0xe] = 0;
+      bdConnectionStoreConfig__reset(puVar4 + 0xf);
+    }
+    uVar9 = 1;
+  }
+  return uVar9;
 }
 
 
@@ -544,23 +988,151 @@ void bdArray<bdReference<bdConnection>_>__copyConstructArrayArray
 }
 
 
+// 082AA7650  bdHashMap<bdAddrHandleRefWrapper,bdReference<bdConnection>,bdAddrHandleRefWrapper>::createMap  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdhashmap.inl:475)
+
+void * bdHashMap<bdAddrHandleRefWrapper,bdReference<bdConnection>,bdAddrHandleRefWrapper>__createMap
+                 (double param_1,undefined4 *param_2,undefined8 param_3)
+
+{
+  ulonglong uVar1;
+  void *pvVar2;
+  
+  if ((param_1 <= 0.0) || (1.0 < param_1)) {
+    bdLogMessage(1,0xffffffff82243090,0xffffffff822459d0,0xffffffff82244c38,0xffffffff8224f558,0x1df
+                 ,0xffffffff82245a24);
+    param_2[2] = 0x3f400000;
+  }
+  *param_2 = 0;
+  uVar1 = bdBitOperations__nextPowerOf2(param_3);
+  param_2[1] = (int)uVar1;
+  param_2[2] = (float)param_1;
+  param_2[3] = (int)(longlong)((double)(uVar1 & 0xffffffff) * param_1);
+  pvVar2 = (void *)bdMemory__allocate((uVar1 & 0x3fffffff) << 2);
+  param_2[4] = pvVar2;
+  pvVar2 = memset(pvVar2,0,param_2[1] << 2);
+  return pvVar2;
+}
+
+
 // 082AA7A60  bdHashMap<bdAddrHandleRefWrapper,bdReference<bdConnection>,bdAddrHandleRefWrapper>::resize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdhashmap.inl:521)
 
 void bdHashMap<bdAddrHandleRefWrapper,bdReference<bdConnection>,bdAddrHandleRefWrapper>__resize
-               (void)
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  int *piVar1;
+  int iVar2;
+  int iVar3;
+  undefined4 *puVar5;
+  ulonglong uVar4;
+  void *_Dst;
+  int *piVar6;
+  ulonglong uVar7;
+  
+  puVar5 = (undefined4 *)FUN_82a8cfd0();
+  piVar1 = (int *)puVar5[4];
+  uVar7 = (ulonglong)(uint)puVar5[1];
+  uVar4 = bdBitOperations__nextPowerOf2(param_2);
+  if ((ulonglong)(uint)puVar5[1] < (uVar4 & 0xffffffff)) {
+    puVar5[1] = (int)uVar4;
+    puVar5[3] = (int)(longlong)((float)puVar5[2] * (float)(uVar4 & 0xffffffff));
+    _Dst = (void *)bdMemory__allocate((uVar4 & 0x3fffffff) << 2);
+    puVar5[4] = _Dst;
+    *puVar5 = 0;
+    memset(_Dst,0,puVar5[1] << 2);
+    piVar6 = piVar1;
+    for (; uVar7 != 0; uVar7 = uVar7 - 1) {
+      iVar3 = *piVar6;
+      while (iVar3 != 0) {
+        bdHashMap<bdAddrHandleRefWrapper,bdReference<bdConnection>,bdAddrHandleRefWrapper>__put
+                  (puVar5,iVar3 + 4,iVar3);
+        iVar2 = *(int *)(iVar3 + 8);
+        bdReceivedMessage___bdReceivedMessage(iVar3);
+        bdMemory__deallocate(iVar3);
+        iVar3 = iVar2;
+      }
+      piVar6 = piVar6 + 1;
+    }
+    bdMemory__deallocate(piVar1);
+  }
+  return;
 }
 
 
 // 082AA7208  bdConnectionStore::flush  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdConnectionStore.cpp:562)
 
-void bdConnectionStore__flush(void)
+longlong bdConnectionStore__flush(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  uint uVar1;
+  undefined4 *puVar3;
+  longlong lVar2;
+  uint *puVar4;
+  int iVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  ulonglong uVar8;
+  char in_RESERVE;
+  byte bVar9;
+  undefined1 local_530 [4];
+  undefined1 local_52c [12];
+  undefined1 auStack_520 [1312];
+  
+  puVar3 = (undefined4 *)FUN_82a8cfd8();
+  lVar2 = (**(code **)(*(int *)param_2 + 0x20))(param_2,auStack_520,0x4f0);
+  bVar9 = (lVar2 == 0) << 1;
+  if (lVar2 == 0) {
+    return 0;
+  }
+  puVar4 = (uint *)bdConnection__getAddressHandle(param_2);
+  uVar8 = (ulonglong)*puVar4;
+  if (uVar8 != 0) {
+    do {
+      puVar4 = (uint *)(uVar8 + 4);
+      if (in_RESERVE != '\0') {
+        uVar1 = storeWordConditionalIndexed((ulonglong)*puVar4 + 1,0,uVar8 + 4);
+        *puVar4 = uVar1;
+        bVar9 = 2;
+      }
+    } while (!(bool)(bVar9 >> 1 & 1));
+  }
+  if (uVar8 != 0) {
+    do {
+      puVar4 = (uint *)(uVar8 + 4);
+      if (in_RESERVE != '\0') {
+        uVar1 = storeWordConditionalIndexed((ulonglong)*puVar4 + 1,0,uVar8 + 4);
+        *puVar4 = uVar1;
+        bVar9 = 2;
+      }
+    } while (!(bool)(bVar9 >> 1 & 1));
+  }
+  iVar5 = (**(code **)(*(int *)*puVar3 + 0x20))((int *)*puVar3,local_52c,auStack_520,lVar2);
+  if (iVar5 < 0) {
+    if (iVar5 == -7) {
+      bdLogMessage(0,0xffffffff82244748,0xffffffff8224f418,0xffffffff8224f438,0xffffffff8224f49c,
+                   0x24a,0xffffffff8224b3cc);
+      (**(code **)(*(int *)param_2 + 0x1c))(param_2);
+    }
+    else {
+      if (iVar5 == -3) {
+        uVar7 = 0xffffffff8224f4b8;
+        uVar6 = 0x245;
+      }
+      else if (iVar5 == -2) {
+        uVar7 = 0xffffffff8224f4d0;
+        uVar6 = 599;
+      }
+      else {
+        if (iVar5 != -1) goto LAB_82aa73a0;
+        uVar7 = 0xffffffff8224f4e0;
+        uVar6 = 0x251;
+      }
+      bdLogMessage(1,0xffffffff82243090,0xffffffff8224f418,0xffffffff8224f438,0xffffffff8224f49c,
+                   uVar6,uVar7);
+    }
+  }
+LAB_82aa73a0:
+  bdReference<bdTaskByteBuffer>___bdReference<bdTaskByteBuffer>(local_530);
+  return lVar2;
 }
 

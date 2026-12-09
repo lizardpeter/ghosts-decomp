@@ -2,10 +2,84 @@
 
 // 082C75558  rsa_exptmod  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtomcrypt-1.17/src/pk/rsa/rsa_exptmod.c:33)
 
-void rsa_exptmod(void)
+ulonglong rsa_exptmod(undefined8 param_1,undefined8 param_2,longlong param_3,uint *param_4,
+                     undefined8 param_5,int *param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  undefined8 uVar1;
+  ulonglong uVar2;
+  int iVar4;
+  uint uVar5;
+  uint uVar6;
+  longlong lVar3;
+  undefined4 uVar7;
+  int iVar8;
+  int iVar9;
+  undefined4 local_50;
+  undefined4 local_4c;
+  undefined4 local_48 [18];
+  
+  iVar8 = (int)param_5;
+  uVar7 = (undefined4)((ulonglong)param_5 >> 0x20);
+  uVar1 = FUN_82c7e520();
+  if (iVar8 == 1) {
+    if (*param_6 != 1) {
+      return 0xf;
+    }
+  }
+  else if (iVar8 != 0) {
+    return 0x12;
+  }
+  iVar9 = iVar8;
+  uVar2 = ltc_init_multi(&local_50,local_48,&local_4c,0);
+  if ((int)uVar2 != 0) {
+    return uVar2;
+  }
+  uVar2 = (*DAT_84dbbe10)(local_50,uVar1,param_2);
+  if ((int)uVar2 == 0) {
+    iVar4 = (*DAT_84dbbdec)(param_6[3],local_50);
+    if (iVar4 == -1) {
+      uVar2 = 0x16;
+    }
+    else {
+      if (iVar8 == 1) {
+        uVar2 = (*DAT_84dbbe60)(local_50,param_6[7],param_6[4],local_48[0]);
+        if (((((int)uVar2 != 0) ||
+             (uVar2 = (*DAT_84dbbe60)(local_50,param_6[8],param_6[5],local_4c), (int)uVar2 != 0)) ||
+            (uVar2 = (*DAT_84dbbe1c)(local_48[0],local_4c,local_50), (int)uVar2 != 0)) ||
+           ((uVar2 = (*DAT_84dbbe44)(local_50,param_6[6],param_6[4]), (int)uVar2 != 0 ||
+            (uVar2 = (*DAT_84dbbe24)(local_50,param_6[5]), (int)uVar2 != 0)))) goto LAB_82c757c4;
+        uVar2 = (*DAT_84dbbe14)(local_50,local_4c);
+      }
+      else {
+        uVar2 = (*DAT_84dbbe60)(local_50,param_6[1],param_6[3]);
+      }
+      if ((int)uVar2 == 0) {
+        uVar2 = (*DAT_84dbbe08)(param_6[3]);
+        if ((ulonglong)*param_4 < (uVar2 & 0xffffffff)) {
+          *param_4 = (uint)uVar2;
+          uVar2 = 6;
+        }
+        else {
+          uVar5 = (*DAT_84dbbe08)(local_50);
+          uVar6 = (*DAT_84dbbe08)(param_6[3]);
+          if (uVar6 < uVar5) {
+            uVar2 = 1;
+          }
+          else {
+            *param_4 = (uint)uVar2;
+            zeromem(param_3,uVar2);
+            lVar3 = (*DAT_84dbbe08)(local_50);
+            uVar2 = (*DAT_84dbbe0c)(local_50,(uVar2 + param_3) - lVar3);
+            uVar2 = CONCAT44(uVar7,iVar9) - (CONCAT44(uVar7,iVar9) + (ulonglong)(uVar2 != 0)) &
+                    uVar2;
+          }
+        }
+      }
+    }
+  }
+LAB_82c757c4:
+  ltc_deinit_multi(local_50,local_48[0],local_4c,0);
+  return uVar2;
 }
 

@@ -49,32 +49,32 @@ void emit_message(int *param_1,int param_2)
 
 // 082B15D60  format_message  (jpeg-6/jerror.c:163)
 
-void format_message(int *param_1,char *param_2)
+int format_message(int *param_1,char *param_2)
 
 {
   char cVar1;
   int iVar2;
-  int iVar3;
   char *_Format;
+  int iVar3;
   bool bVar4;
   char *pcVar5;
   
-  iVar2 = *param_1;
-  iVar3 = *(int *)(iVar2 + 0x14);
-  if ((iVar3 < 1) || (*(int *)(iVar2 + 0x74) < iVar3)) {
-    if ((*(int *)(iVar2 + 0x78) != 0) &&
-       ((*(int *)(iVar2 + 0x7c) <= iVar3 && (iVar3 <= *(int *)(iVar2 + 0x80))))) {
-      _Format = *(char **)((iVar3 - *(int *)(iVar2 + 0x7c)) * 4 + *(int *)(iVar2 + 0x78));
+  iVar3 = *param_1;
+  iVar2 = *(int *)(iVar3 + 0x14);
+  if ((iVar2 < 1) || (*(int *)(iVar3 + 0x74) < iVar2)) {
+    if ((*(int *)(iVar3 + 0x78) != 0) &&
+       ((*(int *)(iVar3 + 0x7c) <= iVar2 && (iVar2 <= *(int *)(iVar3 + 0x80))))) {
+      _Format = *(char **)((iVar2 - *(int *)(iVar3 + 0x7c)) * 4 + *(int *)(iVar3 + 0x78));
       goto LAB_82b15dd4;
     }
   }
   else {
-    _Format = *(char **)(*(int *)(iVar2 + 0x70) + iVar3 * 4);
+    _Format = *(char **)(*(int *)(iVar3 + 0x70) + iVar2 * 4);
 LAB_82b15dd4:
     if (_Format != (char *)0x0) goto LAB_82b15de8;
   }
-  *(int *)(iVar2 + 0x18) = iVar3;
-  _Format = (char *)**(undefined4 **)(iVar2 + 0x70);
+  *(int *)(iVar3 + 0x18) = iVar2;
+  _Format = (char *)**(undefined4 **)(iVar3 + 0x70);
 LAB_82b15de8:
   cVar1 = *_Format;
   bVar4 = false;
@@ -83,13 +83,15 @@ LAB_82b15de8:
     if (cVar1 == '\0') {
 LAB_82b15e30:
       if (bVar4) {
-                    /* WARNING: Subroutine does not return */
-        sprintf(param_2,_Format,iVar2 + 0x18);
+        iVar3 = sprintf(param_2,_Format,iVar3 + 0x18);
       }
-                    /* WARNING: Subroutine does not return */
-      sprintf(param_2,_Format,(ulonglong)*(uint *)(iVar2 + 0x18),(ulonglong)*(uint *)(iVar2 + 0x1c),
-              (ulonglong)*(uint *)(iVar2 + 0x20),(ulonglong)*(uint *)(iVar2 + 0x24),
-              (ulonglong)*(uint *)(iVar2 + 0x28),(ulonglong)*(uint *)(iVar2 + 0x2c));
+      else {
+        iVar3 = sprintf(param_2,_Format,(ulonglong)*(uint *)(iVar3 + 0x18),
+                        (ulonglong)*(uint *)(iVar3 + 0x1c),(ulonglong)*(uint *)(iVar3 + 0x20),
+                        (ulonglong)*(uint *)(iVar3 + 0x24),(ulonglong)*(uint *)(iVar3 + 0x28),
+                        (ulonglong)*(uint *)(iVar3 + 0x2c));
+      }
+      return iVar3;
     }
     pcVar5 = pcVar5 + 1;
     if (cVar1 == '%') {

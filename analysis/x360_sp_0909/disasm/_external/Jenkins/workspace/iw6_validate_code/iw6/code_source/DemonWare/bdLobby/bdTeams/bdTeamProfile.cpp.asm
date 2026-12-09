@@ -26,6 +26,19 @@
 ; 082A6D9F8  bdTeamProfile::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdTeams/bdTeamProfile.cpp:26)
   082A6D9F8  7D8802A6             mfspr r12,LR
   082A6D9FC  4801F5E1             bl 0x82a8cfdc
+  082A6DA00  3BE1FF90             subi r31,r1,0x70
+  082A6DA04  9421FF90             stwu r1,-0x70(r1)
+  082A6DA08  7C9E2378             or r30,r4,r4
+  082A6DA0C  909F008C             stw r4,0x8c(r31)
+  082A6DA10  38830008             addi r4,r3,0x8
+  082A6DA14  807E0000             lwz r3,0x0(r30)
+  082A6DA18  4BFF4E51             bl 0x82a62868
+  082A6DA1C  7C7D1B78             or r29,r3,r3
+  082A6DA20  7FC3F378             or r3,r30,r30
+  082A6DA24  4BE334BD             bl 0x828a0ee0
+  082A6DA28  7FA3EB78             or r3,r29,r29
+  082A6DA2C  383F0070             addi r1,r31,0x70
+  082A6DA30  4801F5FC             b 0x82a8d02c
 
 ; 082A74638  bdTeamProfile::sizeOf  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdCounter/bdCounterValue.cpp:32)
   082A74638  38600010             li r3,0x10

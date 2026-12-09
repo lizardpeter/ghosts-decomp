@@ -18,6 +18,54 @@
 ; 082A79F08  bdHashMap<bdString,bdArray<bdString>,bdHashingClass>::clear  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdhashmap.inl:46)
   082A79F08  7D8802A6             mfspr r12,LR
   082A79F0C  480130C5             bl 0x82a8cfd0
+  082A79F10  9421FF70             stwu r1,-0x90(r1)
+  082A79F14  81630018             lwz r11,0x18(r3)
+  082A79F18  7C7E1B78             or r30,r3,r3
+  082A79F1C  2B0B0000             cmplwi cr6,r11,0x0
+  082A79F20  419A0030             beq cr6,0x82a79f50
+  082A79F24  3CA08224             lis r5,-0x7ddc
+  082A79F28  3D608224             lis r11,-0x7ddc
+  082A79F2C  3D408224             lis r10,-0x7ddc
+  082A79F30  3D208200             lis r9,-0x7e00
+  082A79F34  38654C38             addi r3,r5,0x4c38
+  082A79F38  390B5DE0             addi r8,r11,0x5de0
+  082A79F3C  38EA5910             addi r7,r10,0x5910
+  082A79F40  38C90FD4             addi r6,r9,0xfd4
+  082A79F44  38A00000             li r5,0x0
+  082A79F48  38800031             li r4,0x31
+  082A79F4C  4BCD71BD             bl 0x82751108
+LAB_82a79f50:
+  082A79F50  817E0004             lwz r11,0x4(r30)
+  082A79F54  3B600000             li r27,0x0
+  082A79F58  7F7CDB78             or r28,r27,r27
+  082A79F5C  2B0B0000             cmplwi cr6,r11,0x0
+  082A79F60  40990050             ble cr6,0x82a79fb0
+  082A79F64  7F7FDB78             or r31,r27,r27
+LAB_82a79f68:
+  082A79F68  817E0010             lwz r11,0x10(r30)
+  082A79F6C  7FABF82E             lwzx r29,r11,r31
+  082A79F70  4800001C             b 0x82a79f8c
+LAB_82a79f74:
+  082A79F74  7FBAEB78             or r26,r29,r29
+  082A79F78  83BD0010             lwz r29,0x10(r29)
+  082A79F7C  7F43D378             or r3,r26,r26
+  082A79F80  4BFFFF19             bl 0x82a79e98
+  082A79F84  7F43D378             or r3,r26,r26
+  082A79F88  4BFE7DD1             bl 0x82a61d58
+LAB_82a79f8c:
+  082A79F8C  2B1D0000             cmplwi cr6,r29,0x0
+  082A79F90  409AFFE4             bne cr6,0x82a79f74
+  082A79F94  817E0010             lwz r11,0x10(r30)
+  082A79F98  3B9C0001             addi r28,r28,0x1
+  082A79F9C  7F6BF92E             stwx r27,r11,r31
+  082A79FA0  3BFF0004             addi r31,r31,0x4
+  082A79FA4  817E0004             lwz r11,0x4(r30)
+  082A79FA8  7F1C5840             cmplw cr6,r28,r11
+  082A79FAC  4198FFBC             blt cr6,0x82a79f68
+LAB_82a79fb0:
+  082A79FB0  937E0000             stw r27,0x0(r30)
+  082A79FB4  38210090             addi r1,r1,0x90
+  082A79FB8  48013068             b 0x82a8d020
 
 ; 082A79E10  bdArray<bdString>::~bdArray<bdString>  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdarray.inl:48)
   082A79E10  4BFFFFA8             b 0x82a79db8
@@ -25,10 +73,68 @@
 ; 082A79D28  bdArray<bdString>::increaseCapacity  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdarray.inl:137)
   082A79D28  7D8802A6             mfspr r12,LR
   082A79D2C  480132A9             bl 0x82a8cfd4
+  082A79D30  9421FF80             stwu r1,-0x80(r1)
+  082A79D34  81630004             lwz r11,0x4(r3)
+  082A79D38  7C7F1B78             or r31,r3,r3
+  082A79D3C  7C8A2378             or r10,r4,r4
+  082A79D40  7F045840             cmplw cr6,r4,r11
+  082A79D44  41990008             bgt cr6,0x82a79d4c
+  082A79D48  7D6A5B78             or r10,r11,r11
+LAB_82a79d4c:
+  082A79D4C  7F8B5215             add. r28,r11,r10
+  082A79D50  3B600000             li r27,0x0
+  082A79D54  41820024             beq 0x82a79d78
+  082A79D58  5783103A             rlwinm r3,r28,0x2,0x0,0x1d
+  082A79D5C  4BFE7F85             bl 0x82a61ce0
+  082A79D60  7C7B1B78             or r27,r3,r3
+  082A79D64  7FE3FB78             or r3,r31,r31
+  082A79D68  80DF0008             lwz r6,0x8(r31)
+  082A79D6C  7F64DB78             or r4,r27,r27
+  082A79D70  80BF0000             lwz r5,0x0(r31)
+  082A79D74  4BFFFF35             bl 0x82a79ca8
+LAB_82a79d78:
+  082A79D78  83DF0008             lwz r30,0x8(r31)
+  082A79D7C  83BF0000             lwz r29,0x0(r31)
+  082A79D80  2B1E0000             cmplwi cr6,r30,0x0
+  082A79D84  419A0018             beq cr6,0x82a79d9c
+LAB_82a79d88:
+  082A79D88  7FA3EB78             or r3,r29,r29
+  082A79D8C  48039EF5             bl 0x82ab3c80
+  082A79D90  37DEFFFF             subic. r30,r30,0x1
+  082A79D94  3BBD0004             addi r29,r29,0x4
+  082A79D98  4082FFF0             bne 0x82a79d88
+LAB_82a79d9c:
+  082A79D9C  807F0000             lwz r3,0x0(r31)
+  082A79DA0  4BFE7FB9             bl 0x82a61d58
+  082A79DA4  937F0000             stw r27,0x0(r31)
+  082A79DA8  939F0004             stw r28,0x4(r31)
+  082A79DAC  38210080             addi r1,r1,0x80
+  082A79DB0  48013274             b 0x82a8d024
 
 ; 082A79DB8  bdArray<bdString>::clear  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdarray.inl:211)
   082A79DB8  7D8802A6             mfspr r12,LR
   082A79DBC  48013221             bl 0x82a8cfdc
+  082A79DC0  9421FF90             stwu r1,-0x70(r1)
+  082A79DC4  83C30008             lwz r30,0x8(r3)
+  082A79DC8  7C7F1B78             or r31,r3,r3
+  082A79DCC  83A30000             lwz r29,0x0(r3)
+  082A79DD0  2B1E0000             cmplwi cr6,r30,0x0
+  082A79DD4  419A0018             beq cr6,0x82a79dec
+LAB_82a79dd8:
+  082A79DD8  7FA3EB78             or r3,r29,r29
+  082A79DDC  48039EA5             bl 0x82ab3c80
+  082A79DE0  37DEFFFF             subic. r30,r30,0x1
+  082A79DE4  3BBD0004             addi r29,r29,0x4
+  082A79DE8  4082FFF0             bne 0x82a79dd8
+LAB_82a79dec:
+  082A79DEC  807F0000             lwz r3,0x0(r31)
+  082A79DF0  4BFE7F69             bl 0x82a61d58
+  082A79DF4  39600000             li r11,0x0
+  082A79DF8  917F0000             stw r11,0x0(r31)
+  082A79DFC  917F0008             stw r11,0x8(r31)
+  082A79E00  917F0004             stw r11,0x4(r31)
+  082A79E04  38210070             addi r1,r1,0x70
+  082A79E08  48013224             b 0x82a8d02c
 
 ; 082A79E18  bdArray<bdString>::pushBack  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdarray.inl:288)
   082A79E18  7D8802A6             mfspr r12,LR
@@ -62,9 +168,61 @@ LAB_82a79e4c:
   082A79E84  EBE1FFF0             ld r31,-0x10(r1)
   082A79E88  4E800020             blr
 
+; 082A7A000  bdLSPEnumerator::~bdLSPEnumerator  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdHTTPWrapper/bdHTTPWrapperBase.cpp:292)
+  082A7A000  7D8802A6             mfspr r12,LR
+  082A7A004  48012FD9             bl 0x82a8cfdc
+  082A7A008  3BE1FF90             subi r31,r1,0x70
+  082A7A00C  9421FF90             stwu r1,-0x70(r1)
+  082A7A010  7C7E1B78             or r30,r3,r3
+  082A7A014  907F0084             stw r3,0x84(r31)
+  082A7A018  81630040             lwz r11,0x40(r3)
+  082A7A01C  3BA00000             li r29,0x0
+  082A7A020  2B0B0000             cmplwi cr6,r11,0x0
+  082A7A024  419A0018             beq cr6,0x82a7a03c
+  082A7A028  3863001C             addi r3,r3,0x1c
+  082A7A02C  4BF7C995             bl 0x829f69c0
+  082A7A030  807E0040             lwz r3,0x40(r30)
+  082A7A034  4BF7C415             bl 0x829f6448
+  082A7A038  93BE0040             stw r29,0x40(r30)
+LAB_82a7a03c:
+  082A7A03C  807E0038             lwz r3,0x38(r30)
+  082A7A040  2B030000             cmplwi cr6,r3,0x0
+  082A7A044  419A000C             beq cr6,0x82a7a050
+  082A7A048  4BFE7D11             bl 0x82a61d58
+  082A7A04C  93BE0038             stw r29,0x38(r30)
+LAB_82a7a050:
+  082A7A050  7FC3F378             or r3,r30,r30
+  082A7A054  4BFFFEB5             bl 0x82a79f08
+  082A7A058  807E0010             lwz r3,0x10(r30)
+  082A7A05C  4BFE7CFD             bl 0x82a61d58
+  082A7A060  383F0070             addi r1,r31,0x70
+  082A7A064  48012FC8             b 0x82a8d02c
+
 ; 082A79CA8  bdArray<bdString>::copyConstructArrayArray  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdarray.inl:466)
   082A79CA8  7D8802A6             mfspr r12,LR
   082A79CAC  4801332D             bl 0x82a8cfd8
+  082A79CB0  3BE1FF80             subi r31,r1,0x80
+  082A79CB4  9421FF80             stwu r1,-0x80(r1)
+  082A79CB8  2B060000             cmplwi cr6,r6,0x0
+  082A79CBC  419A0038             beq cr6,0x82a79cf4
+  082A79CC0  7C9E2378             or r30,r4,r4
+  082A79CC4  7F842850             subf r28,r4,r5
+  082A79CC8  7CDD3378             or r29,r6,r6
+LAB_82a79ccc:
+  082A79CCC  93DF0050             stw r30,0x50(r31)
+  082A79CD0  93DF0054             stw r30,0x54(r31)
+  082A79CD4  2B1E0000             cmplwi cr6,r30,0x0
+  082A79CD8  419A0010             beq cr6,0x82a79ce8
+  082A79CDC  7C9CF214             add r4,r28,r30
+  082A79CE0  7FC3F378             or r3,r30,r30
+  082A79CE4  48039E8D             bl 0x82ab3b70
+LAB_82a79ce8:
+  082A79CE8  37BDFFFF             subic. r29,r29,0x1
+  082A79CEC  3BDE0004             addi r30,r30,0x4
+  082A79CF0  4082FFDC             bne 0x82a79ccc
+LAB_82a79cf4:
+  082A79CF4  383F0080             addi r1,r31,0x80
+  082A79CF8  48013330             b 0x82a8d028
 
 ; 082A79C30  bdArray<bdString>::copyConstructObjectObject  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdarray.inl:499)
   082A79C30  7D8802A6             mfspr r12,LR

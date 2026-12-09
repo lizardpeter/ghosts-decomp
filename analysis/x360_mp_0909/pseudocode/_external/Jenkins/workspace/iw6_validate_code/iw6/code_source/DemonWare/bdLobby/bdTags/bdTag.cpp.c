@@ -37,11 +37,24 @@ void bdTag__serialize(int param_1,undefined8 param_2)
 
 // 082C5A278  bdTag::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdTags/bdTag.cpp:34)
 
-void bdTag__deserialize(void)
+undefined8 bdTag__deserialize(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  longlong lVar1;
+  char cVar2;
+  undefined8 uVar3;
+  
+  lVar1 = FUN_82c7e52c();
+  cVar2 = bdByteBuffer__readUInt64(*(undefined4 *)param_2,lVar1 + 8);
+  if (cVar2 != '\0') {
+    cVar2 = bdByteBuffer__readUInt64(*(undefined4 *)param_2,lVar1 + 0x10);
+    uVar3 = 1;
+    if (cVar2 != '\0') goto LAB_82c5a2d0;
+  }
+  uVar3 = 0;
+LAB_82c5a2d0:
+  bdReference<bdByteBuffer>___bdReference<bdByteBuffer>(param_2);
+  return uVar3;
 }
 
 

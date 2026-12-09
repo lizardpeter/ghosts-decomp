@@ -42,8 +42,42 @@ int _dynamic_initializer_for__g_FacebookPostingInfo__(void)
 void Facebook_ShutdownPosting(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  uint uVar1;
+  undefined4 *puVar2;
+  uint uVar3;
+  longlong lVar4;
+  uint *puVar5;
+  uint *puVar6;
+  char in_RESERVE;
+  byte in_cr0;
+  
   FUN_82c7e52c();
+  puVar6 = &DAT_849f46a0;
+  do {
+    uVar1 = *puVar6;
+    if (uVar1 != 0) {
+      if (uVar1 != 0) {
+        do {
+          puVar5 = (uint *)((ulonglong)uVar1 + 4);
+          lVar4 = (ulonglong)*puVar5 - 1;
+          if (in_RESERVE != '\0') {
+            uVar3 = storeWordConditionalIndexed(lVar4,0,(ulonglong)uVar1 + 4);
+            *puVar5 = uVar3;
+            in_cr0 = 2;
+          }
+        } while (!(bool)(in_cr0 >> 1 & 1));
+        if ((int)lVar4 == 0) {
+          puVar2 = (undefined4 *)*puVar6;
+          if (puVar2 != (undefined4 *)0x0) {
+            (**(code **)*puVar2)(puVar2,1);
+          }
+        }
+      }
+      *puVar6 = 0;
+    }
+    puVar6 = puVar6 + 1;
+  } while ((int)puVar6 < -0x7b60b950);
+  return;
 }
 
 
@@ -52,8 +86,44 @@ void Facebook_ShutdownPosting(void)
 void FacebookPosting_Reset(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined4 *puVar1;
+  uint uVar2;
+  int iVar3;
+  int iVar4;
+  longlong lVar5;
+  longlong lVar6;
+  uint *puVar7;
+  char in_RESERVE;
+  byte in_cr0;
+  
+  iVar3 = FUN_82c7e52c();
+  if (((int *)(&DAT_849f46a0)[iVar3] != (int *)0x0) &&
+     (iVar4 = (**(code **)(*(int *)(&DAT_849f46a0)[iVar3] + 4))(), iVar4 == 1)) {
+    bdRemoteTask__cancelTask((&DAT_849f46a0)[iVar3]);
+  }
+  (&DAT_849f466c)[iVar3] = 0;
+  (&DAT_849f468c)[iVar3] = 2;
+  (&DAT_849f467c)[iVar3] = 1;
+  if ((ulonglong)(uint)(&DAT_849f46a0)[iVar3] != 0) {
+    lVar6 = (ulonglong)(uint)(&DAT_849f46a0)[iVar3] + 4;
+    do {
+      puVar7 = (uint *)lVar6;
+      lVar5 = (ulonglong)*puVar7 - 1;
+      if (in_RESERVE != '\0') {
+        uVar2 = storeWordConditionalIndexed(lVar5,0,lVar6);
+        *puVar7 = uVar2;
+        in_cr0 = 2;
+      }
+    } while (!(bool)(in_cr0 >> 1 & 1));
+    if ((int)lVar5 == 0) {
+      puVar1 = (undefined4 *)(&DAT_849f46a0)[iVar3];
+      if (puVar1 != (undefined4 *)0x0) {
+        (**(code **)*puVar1)(puVar1,1);
+      }
+    }
+  }
+  (&DAT_849f46a0)[iVar3] = 0;
+  return;
 }
 
 
@@ -120,11 +190,20 @@ void Facebook_InitPosting(void)
 
 // 082A36F18  Facebook_AddTag  (social/fb_posting.cpp:94)
 
-void Facebook_AddTag(void)
+void Facebook_AddTag(undefined8 param_1,undefined2 param_2,undefined2 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined8 uVar1;
+  
+  uVar1 = FUN_82c7e528();
+  if (0xb < DAT_849f4bd8) {
+    MyAssertHandler(0xffffffff82236bd8,0x5f,0,0xffffffff82236c30,DAT_849f4bd8,0xc);
+  }
+  *(undefined8 *)(&DAT_849f4ac0 + DAT_849f4bd8 * 0x18) = uVar1;
+  *(undefined2 *)(&DAT_849f4ac8 + DAT_849f4bd8 * 0x18) = param_2;
+  *(undefined2 *)(&DAT_849f4aca + DAT_849f4bd8 * 0x18) = param_3;
+  DAT_849f4bd8 = DAT_849f4bd8 + 1;
+  return;
 }
 
 
@@ -183,6 +262,16 @@ undefined8 Facebook_GetCaption(void)
 }
 
 
+// 082A37060  Facebook_ClearCaption  (social/fb_posting.cpp:144)
+
+void Facebook_ClearCaption(void)
+
+{
+  DAT_849f46b8 = 0;
+  return;
+}
+
+
 // 082A37078  Facebook_ShowErrorPostingPopup  (social/fb_posting.cpp:150)
 
 void Facebook_ShowErrorPostingPopup(int param_1,ulonglong param_2)
@@ -191,7 +280,6 @@ void Facebook_ShowErrorPostingPopup(int param_1,ulonglong param_2)
   undefined8 uVar1;
   
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82236bd8,0x97,0,0xffffffff82000c0c,0xffffffff82069d74);
   }
   Com_SetErrorMessage(param_2);
@@ -286,7 +374,6 @@ void Facebook_UpdatePostingType(undefined8 param_1,undefined8 param_2)
   
   uVar6 = FUN_82c7e510();
   if (3 < uVar6) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82236bd8,0xc6,0,0xffffffff8206f5b8,uVar6,4);
   }
   bVar1 = false;
@@ -307,14 +394,13 @@ void Facebook_UpdatePostingType(undefined8 param_1,undefined8 param_2)
         bdReference<bdRemoteTask>__operator_(&DAT_849f46a0 + uVar6,uVar3);
         bdReference<bdRemoteTask>___bdReference<bdRemoteTask>(auStack_6c);
       }
-      else {
-        if (iVar9 != 1) {
-                    /* WARNING: Subroutine does not return */
-          MyAssertHandler(0xffffffff82236bd8,0xed,0,0xffffffff82236d48);
-        }
+      else if (iVar9 == 1) {
         uVar3 = bdFacebook__uploadVideo(auStack_68,uVar5,DAT_849f46b0,0xffffffff849f46b8);
         bdReference<bdRemoteTask>__operator_(&DAT_849f46a0 + uVar6,uVar3);
         bdReference<bdRemoteTask>___bdReference<bdRemoteTask>(auStack_68);
+      }
+      else {
+        MyAssertHandler(0xffffffff82236bd8,0xed,0,0xffffffff82236d48);
       }
       if (((int *)(&DAT_849f46a0)[uVar6] != (int *)0x0) &&
          (iVar7 = (**(code **)(*(int *)(&DAT_849f46a0)[uVar6] + 4))(), iVar7 == 1)) {
@@ -419,8 +505,8 @@ void Facebook_UpdatePosting(int param_1)
     if (uVar1 < 3) {
       return;
     }
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82236bd8,0x15d,0,0xffffffff82236dd8);
+    return;
   }
   Facebook_UpdatePostingType(param_1,1);
   return;
@@ -450,8 +536,44 @@ void FacebookPostingInfo___FacebookPostingInfo(longlong param_1)
 void _dynamic_atexit_destructor_for__g_DWFacebookPostingTask__(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined4 *puVar1;
+  uint uVar2;
+  longlong lVar3;
+  longlong lVar4;
+  uint *puVar5;
+  longlong lVar6;
+  uint *puVar7;
+  char in_RESERVE;
+  byte in_cr0;
+  
   FUN_82c7e52c();
+  lVar6 = 3;
+  puVar7 = (uint *)&DAT_849f46b0;
+  do {
+    puVar7 = puVar7 + -1;
+    if ((ulonglong)*puVar7 != 0) {
+      lVar4 = (ulonglong)*puVar7 + 4;
+      do {
+        puVar5 = (uint *)lVar4;
+        lVar3 = (ulonglong)*puVar5 - 1;
+        if (in_RESERVE != '\0') {
+          uVar2 = storeWordConditionalIndexed(lVar3,0,lVar4);
+          *puVar5 = uVar2;
+          in_cr0 = 2;
+        }
+      } while (!(bool)(in_cr0 >> 1 & 1));
+      if ((int)lVar3 == 0) {
+        puVar1 = (undefined4 *)*puVar7;
+        if (puVar1 != (undefined4 *)0x0) {
+          (**(code **)*puVar1)(puVar1,1);
+        }
+        *puVar7 = 0;
+      }
+    }
+    lVar6 = lVar6 + -1;
+    in_cr0 = (lVar6 == 0) << 1;
+  } while (-1 < lVar6);
+  return;
 }
 
 

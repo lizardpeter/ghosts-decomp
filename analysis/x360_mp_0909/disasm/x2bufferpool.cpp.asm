@@ -3,16 +3,164 @@
 ; 082BFFA60  XAUDIO2::CLeapBufferPool::Initialize  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/x2bufferpool.cpp:33)
   082BFFA60  7D8802A6             mfspr r12,LR
   082BFFA64  4807EAC9             bl 0x82c7e52c
+  082BFFA68  9421FF90             stwu r1,-0x70(r1)
+  082BFFA6C  81630004             lwz r11,0x4(r3)
+  082BFFA70  7C7F1B78             or r31,r3,r3
+  082BFFA74  38630004             addi r3,r3,0x4
+  082BFFA78  7C9E2378             or r30,r4,r4
+  082BFFA7C  816B0004             lwz r11,0x4(r11)
+  082BFFA80  7D6903A6             mtspr CTR,r11
+  082BFFA84  4E800421             bctrl
+  082BFFA88  7C7D1B79             or. r29,r3,r3
+  082BFFA8C  4180001C             blt 0x82bffaa8
+  082BFFA90  93DF0000             stw r30,0x0(r31)
+  082BFFA94  7FC3F378             or r3,r30,r30
+  082BFFA98  817E0000             lwz r11,0x0(r30)
+  082BFFA9C  816B0004             lwz r11,0x4(r11)
+  082BFFAA0  7D6903A6             mtspr CTR,r11
+  082BFFAA4  4E800421             bctrl
+LAB_82bffaa8:
+  082BFFAA8  7FA3EB78             or r3,r29,r29
+  082BFFAAC  38210070             addi r1,r1,0x70
+  082BFFAB0  4807EACC             b 0x82c7e57c
 
 ; 082C00220  XAUDIO2::CLeapBufferPool::Uninitialize  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/x2bufferpool.cpp:60)
   082C00220  7D8802A6             mfspr r12,LR
   082C00224  4807E305             bl 0x82c7e528
+  082C00228  9421FF80             stwu r1,-0x80(r1)
+  082C0022C  81630000             lwz r11,0x0(r3)
+  082C00230  7C7E1B78             or r30,r3,r3
+  082C00234  2B0B0000             cmplwi cr6,r11,0x0
+  082C00238  419A0098             beq cr6,0x82c002d0
+  082C0023C  3BA00008             li r29,0x8
+LAB_82c00240:
+  082C00240  3BE00000             li r31,0x0
+LAB_82c00244:
+  082C00244  7D7DFA14             add r11,r29,r31
+  082C00248  7FC3F378             or r3,r30,r30
+  082C0024C  1D6B00F0             mulli r11,r11,0xf0
+  082C00250  7D6BF214             add r11,r11,r30
+  082C00254  388BF8A8             subi r4,r11,0x758
+  082C00258  4BFFFE29             bl 0x82c00080
+  082C0025C  3BFF0001             addi r31,r31,0x1
+  082C00260  2B1F0008             cmplwi cr6,r31,0x8
+  082C00264  4198FFE0             blt cr6,0x82c00244
+  082C00268  3BBD0008             addi r29,r29,0x8
+  082C0026C  2B1D0040             cmplwi cr6,r29,0x40
+  082C00270  4099FFD0             ble cr6,0x82c00240
+  082C00274  3B9E3C28             addi r28,r30,0x3c28
+  082C00278  4800002C             b 0x82c002a4
+LAB_82c0027c:
+  082C0027C  3BBF000C             addi r29,r31,0xc
+  082C00280  7FC3F378             or r3,r30,r30
+  082C00284  7FA4EB78             or r4,r29,r29
+  082C00288  4BFFFDF9             bl 0x82c00080
+  082C0028C  2B1F0000             cmplwi cr6,r31,0x0
+  082C00290  419A0014             beq cr6,0x82c002a4
+  082C00294  387D0014             addi r3,r29,0x14
+  082C00298  4BFFC161             bl 0x82bfc3f8
+  082C0029C  7FE3FB78             or r3,r31,r31
+  082C002A0  4BFFF819             bl 0x82bffab8
+LAB_82c002a4:
+  082C002A4  7F83E378             or r3,r28,r28
+  082C002A8  4BFFF9C1             bl 0x82bffc68
+  082C002AC  7C7F1B79             or. r31,r3,r3
+  082C002B0  4082FFCC             bne 0x82c0027c
+  082C002B4  807E0000             lwz r3,0x0(r30)
+  082C002B8  81630000             lwz r11,0x0(r3)
+  082C002BC  816B0008             lwz r11,0x8(r11)
+  082C002C0  7D6903A6             mtspr CTR,r11
+  082C002C4  4E800421             bctrl
+  082C002C8  39600000             li r11,0x0
+  082C002CC  917E0000             stw r11,0x0(r30)
+LAB_82c002d0:
+  082C002D0  38210080             addi r1,r1,0x80
+  082C002D4  4807E2A4             b 0x82c7e578
 
 ; 082BFFB50  XAUDIO2::CLeapBufferPool::SampleRateCode  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/x2bufferpool.h:61)
+  082BFFB50  2B04566D             cmplwi cr6,r4,0x566d
+  082BFFB54  409A000C             bne cr6,0x82bffb60
+  082BFFB58  38600003             li r3,0x3
+  082BFFB5C  4E800020             blr
+LAB_82bffb60:
+  082BFFB60  2B04AB63             cmplwi cr6,r4,0xab63
+  082BFFB64  409A000C             bne cr6,0x82bffb70
+  082BFFB68  38600006             li r3,0x6
+  082BFFB6C  4E800020             blr
+LAB_82bffb70:
+  082BFFB70  2B04BB80             cmplwi cr6,r4,0xbb80
+  082BFFB74  409A000C             bne cr6,0x82bffb80
+  082BFFB78  38600007             li r3,0x7
+  082BFFB7C  4E800020             blr
+LAB_82bffb80:
+  082BFFB80  2B042BF2             cmplwi cr6,r4,0x2bf2
+  082BFFB84  409A000C             bne cr6,0x82bffb90
+  082BFFB88  38600001             li r3,0x1
+  082BFFB8C  4E800020             blr
+LAB_82bffb90:
+  082BFFB90  2B047DFA             cmplwi cr6,r4,0x7dfa
+  082BFFB94  409A000C             bne cr6,0x82bffba0
+  082BFFB98  38600005             li r3,0x5
+  082BFFB9C  4E800020             blr
+LAB_82bffba0:
+  082BFFBA0  2B045DC0             cmplwi cr6,r4,0x5dc0
+  082BFFBA4  409A000C             bne cr6,0x82bffbb0
+  082BFFBA8  38600004             li r3,0x4
+  082BFFBAC  4E800020             blr
+LAB_82bffbb0:
+  082BFFBB0  2B043EFD             cmplwi cr6,r4,0x3efd
+  082BFFBB4  409A000C             bne cr6,0x82bffbc0
+  082BFFBB8  38600002             li r3,0x2
+  082BFFBBC  4E800020             blr
+LAB_82bffbc0:
+  082BFFBC0  3964DFC6             subi r11,r4,0x203a
+  082BFFBC4  39400008             li r10,0x8
+  082BFFBC8  216B0000             subfic r11,r11,0x0
+  082BFFBCC  7D6B5910             subfe r11,r11,r11
+  082BFFBD0  7D635038             and r3,r11,r10
+  082BFFBD4  4E800020             blr
 
 ; 082C00080  XAUDIO2::CLeapBufferPool::DestroyBufferSet  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/x2bufferpool.cpp:100)
   082C00080  7D8802A6             mfspr r12,LR
   082C00084  4807E4A5             bl 0x82c7e528
+  082C00088  9421FF80             stwu r1,-0x80(r1)
+  082C0008C  7C7C1B78             or r28,r3,r3
+  082C00090  7C9D2378             or r29,r4,r4
+  082C00094  3BE40008             addi r31,r4,0x8
+  082C00098  3BC00002             li r30,0x2
+LAB_82c0009c:
+  082C0009C  3D607FFF             lis r11,0x7fff
+  082C000A0  809F0000             lwz r4,0x0(r31)
+  082C000A4  616BFFFF             ori r11,r11,0xffff
+  082C000A8  7F045800             cmpw cr6,r4,r11
+  082C000AC  419A0018             beq cr6,0x82c000c4
+  082C000B0  807C0000             lwz r3,0x0(r28)
+  082C000B4  81630000             lwz r11,0x0(r3)
+  082C000B8  816B0024             lwz r11,0x24(r11)
+  082C000BC  7D6903A6             mtspr CTR,r11
+  082C000C0  4E800421             bctrl
+LAB_82c000c4:
+  082C000C4  37DEFFFF             subic. r30,r30,0x1
+  082C000C8  3BFF0008             addi r31,r31,0x8
+  082C000CC  4082FFD0             bne 0x82c0009c
+  082C000D0  3BDD0014             addi r30,r29,0x14
+  082C000D4  48000024             b 0x82c000f8
+LAB_82c000d8:
+  082C000D8  807C0000             lwz r3,0x0(r28)
+  082C000DC  809F0004             lwz r4,0x4(r31)
+  082C000E0  81630000             lwz r11,0x0(r3)
+  082C000E4  816B0024             lwz r11,0x24(r11)
+  082C000E8  7D6903A6             mtspr CTR,r11
+  082C000EC  4E800421             bctrl
+  082C000F0  7FE3FB78             or r3,r31,r31
+  082C000F4  4BFFF9C5             bl 0x82bffab8
+LAB_82c000f8:
+  082C000F8  7FC3F378             or r3,r30,r30
+  082C000FC  4BFFFBCD             bl 0x82bffcc8
+  082C00100  7C7F1B79             or. r31,r3,r3
+  082C00104  4082FFD4             bne 0x82c000d8
+  082C00108  38210080             addi r1,r1,0x80
+  082C0010C  4807E46C             b 0x82c7e578
 
 ; 082C002D8  XAUDIO2::CLeapBufferPool::GetBuffer  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/x2bufferpool.cpp:144)
   082C002D8  7D8802A6             mfspr r12,LR
@@ -302,6 +450,12 @@ LAB_82bffee0:
   082BFFF44  409A0020             bne cr6,0x82bfff64
   082BFFF48  38E00000             li r7,0x0
   082BFFF4C  4BFFFC8D             bl 0x82bffbd8
+  082BFFF50  7F03F800             cmpw cr6,r3,r31
+  082BFFF54  409A000C             bne cr6,0x82bfff60
+  082BFFF58  3BC00000             li r30,0x0
+  082BFFF5C  48000008             b 0x82bfff64
+LAB_82bfff60:
+  082BFFF60  907E0004             stw r3,0x4(r30)
 LAB_82bfff64:
   082BFFF64  7FC3F378             or r3,r30,r30
   082BFFF68  38210070             addi r1,r1,0x70
@@ -558,3 +712,38 @@ LAB_82bffd1c:
 ; 082BFFAB8  operator_delete  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/shared/memhlp.h:889)
   082BFFAB8  7D8802A6             mfspr r12,LR
   082BFFABC  4807EA69             bl 0x82c7e524
+  082BFFAC0  9421FF80             stwu r1,-0x80(r1)
+  082BFFAC4  8163FFFC             lwz r11,-0x4(r3)
+  082BFFAC8  3D4084DA             lis r10,-0x7b26
+  082BFFACC  8363FFF8             lwz r27,-0x8(r3)
+  082BFFAD0  7FCB1850             subf r30,r11,r3
+  082BFFAD4  3BEA6CB0             addi r31,r10,0x6cb0
+  082BFFAD8  3BBEFFF8             subi r29,r30,0x8
+  082BFFADC  387F0054             addi r3,r31,0x54
+  082BFFAE0  817EFFF8             lwz r11,-0x8(r30)
+  082BFFAE4  816B0004             lwz r11,0x4(r11)
+  082BFFAE8  3B8BFFF8             subi r28,r11,0x8
+  082BFFAEC  480B9A11             bl 0x82cb94fc
+  082BFFAF0  815EFFF8             lwz r10,-0x8(r30)
+  082BFFAF4  39600001             li r11,0x1
+  082BFFAF8  387F0054             addi r3,r31,0x54
+  082BFFAFC  812A0000             lwz r9,0x0(r10)
+  082BFFB00  810A0004             lwz r8,0x4(r10)
+  082BFFB04  7D29E850             subf r9,r9,r29
+  082BFFB08  80EA0008             lwz r7,0x8(r10)
+  082BFFB0C  0CC80000             twllei r8,0x0
+  082BFFB10  7D294396             divwu r9,r9,r8
+  082BFFB14  7D6B4830             slw r11,r11,r9
+  082BFFB18  7D6B3A78             xor r11,r11,r7
+  082BFFB1C  916A0008             stw r11,0x8(r10)
+  082BFFB20  480B99CD             bl 0x82cb94ec
+  082BFFB24  813F0010             lwz r9,0x10(r31)
+  082BFFB28  576A147A             rlwinm r10,r27,0x2,0x11,0x1d
+  082BFFB2C  397F0014             addi r11,r31,0x14
+  082BFFB30  7D3C4850             subf r9,r28,r9
+  082BFFB34  913F0010             stw r9,0x10(r31)
+  082BFFB38  7D2A582E             lwzx r9,r10,r11
+  082BFFB3C  7D3C4850             subf r9,r28,r9
+  082BFFB40  7D2A592E             stwx r9,r10,r11
+  082BFFB44  38210080             addi r1,r1,0x80
+  082BFFB48  4807EA2C             b 0x82c7e574

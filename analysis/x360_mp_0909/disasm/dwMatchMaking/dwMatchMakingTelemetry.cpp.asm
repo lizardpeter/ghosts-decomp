@@ -3,6 +3,82 @@
 ; 08234F510  dwMatchMakingTelemtery_LogFindSessions  (dwMatchMaking/dwMatchMakingTelemetry.cpp:191)
   08234F510  7D8802A6             mfspr r12,LR
   08234F514  4892F019             bl 0x82c7e52c
+  08234F518  9421FF90             stwu r1,-0x70(r1)
+  08234F51C  3D6082E7             lis r11,-0x7d19
+  08234F520  2F040001             cmpwi cr6,r4,0x1
+  08234F524  3BEB4588             addi r31,r11,0x4588
+  08234F528  419A002C             beq cr6,0x8234f554
+  08234F52C  2F040004             cmpwi cr6,r4,0x4
+  08234F530  419A0024             beq cr6,0x8234f554
+  08234F534  3D608201             lis r11,-0x7dff
+  08234F538  3D408201             lis r10,-0x7dff
+  08234F53C  38CBFB1C             subi r6,r11,0x4e4
+  08234F540  386AFAB8             subi r3,r10,0x548
+  08234F544  38A00000             li r5,0x0
+  08234F548  388000FA             li r4,0xfa
+  08234F54C  4859E615             bl 0x828edb60
+  08234F550  4800007C             b 0x8234f5cc
+LAB_8234f554:
+  08234F554  39600001             li r11,0x1
+  08234F558  997F0001             stb r11,0x1(r31)
+  08234F55C  8163003C             lwz r11,0x3c(r3)
+  08234F560  917F0004             stw r11,0x4(r31)
+  08234F564  81630004             lwz r11,0x4(r3)
+  08234F568  917F0008             stw r11,0x8(r31)
+  08234F56C  81630008             lwz r11,0x8(r3)
+  08234F570  917F000C             stw r11,0xc(r31)
+  08234F574  8163000C             lwz r11,0xc(r3)
+  08234F578  917F0010             stw r11,0x10(r31)
+  08234F57C  81630010             lwz r11,0x10(r3)
+  08234F580  917F0014             stw r11,0x14(r31)
+  08234F584  81630014             lwz r11,0x14(r3)
+  08234F588  917F0018             stw r11,0x18(r31)
+  08234F58C  81630018             lwz r11,0x18(r3)
+  08234F590  917F001C             stw r11,0x1c(r31)
+  08234F594  81630020             lwz r11,0x20(r3)
+  08234F598  917F0020             stw r11,0x20(r31)
+  08234F59C  C003001C             lfs f0,0x1c(r3)
+  08234F5A0  D01F0024             stfs f0,0x24(r31)
+  08234F5A4  81630024             lwz r11,0x24(r3)
+  08234F5A8  917F0028             stw r11,0x28(r31)
+  08234F5AC  C0030028             lfs f0,0x28(r3)
+  08234F5B0  D01F002C             stfs f0,0x2c(r31)
+  08234F5B4  C003002C             lfs f0,0x2c(r3)
+  08234F5B8  D01F0030             stfs f0,0x30(r31)
+  08234F5BC  C0030030             lfs f0,0x30(r3)
+  08234F5C0  D01F0034             stfs f0,0x34(r31)
+  08234F5C4  C0030034             lfs f0,0x34(r3)
+  08234F5C8  D01F0038             stfs f0,0x38(r31)
+LAB_8234f5cc:
+  08234F5CC  817F005C             lwz r11,0x5c(r31)
+  08234F5D0  396B0001             addi r11,r11,0x1
+  08234F5D4  917F005C             stw r11,0x5c(r31)
+  08234F5D8  4820C009             bl 0x8255b5e0
+  08234F5DC  4820E485             bl 0x8255da60
+  08234F5E0  907F0074             stw r3,0x74(r31)
+  08234F5E4  4863485D             bl 0x82983e40
+  08234F5E8  3BA00000             li r29,0x0
+  08234F5EC  907F0098             stw r3,0x98(r31)
+  08234F5F0  3BDF0168             addi r30,r31,0x168
+LAB_8234f5f4:
+  08234F5F4  4820BFED             bl 0x8255b5e0
+  08234F5F8  7D63EA14             add r11,r3,r29
+  08234F5FC  395F0198             addi r10,r31,0x198
+  08234F600  392B0230             addi r9,r11,0x230
+  08234F604  3BBD0180             addi r29,r29,0x180
+  08234F608  890B0230             lbz r8,0x230(r11)
+  08234F60C  991E0000             stb r8,0x0(r30)
+  08234F610  88EB0231             lbz r7,0x231(r11)
+  08234F614  98FE0001             stb r7,0x1(r30)
+  08234F618  88CB0232             lbz r6,0x232(r11)
+  08234F61C  98DE0002             stb r6,0x2(r30)
+  08234F620  88AB0233             lbz r5,0x233(r11)
+  08234F624  98BE0003             stb r5,0x3(r30)
+  08234F628  3BDE0004             addi r30,r30,0x4
+  08234F62C  7F1E5000             cmpw cr6,r30,r10
+  08234F630  4198FFC4             blt cr6,0x8234f5f4
+  08234F634  38210070             addi r1,r1,0x70
+  08234F638  4892EF44             b 0x82c7e57c
 
 ; 082CAE540  `dynamic_initializer_for_'COSINE_MELEE_ORIENT_ANGLE''  (bgame/bg_public.h:195)
   082CAE540  7D8802A6             mfspr r12,LR
@@ -22,6 +98,40 @@
 ; 08234F640  dwMatchMakingTelemtery_LogFindSessionsComplete  (dwMatchMaking/dwMatchMakingTelemetry.cpp:272)
   08234F640  7D8802A6             mfspr r12,LR
   08234F644  4892EEE5             bl 0x82c7e528
+  08234F648  9421FF80             stwu r1,-0x80(r1)
+  08234F64C  3D6082E7             lis r11,-0x7d19
+  08234F650  7C7E1B78             or r30,r3,r3
+  08234F654  3BEB4588             addi r31,r11,0x4588
+  08234F658  7C9C2378             or r28,r4,r4
+  08234F65C  7CBD2B78             or r29,r5,r5
+  08234F660  817F0098             lwz r11,0x98(r31)
+  08234F664  2B0B0000             cmplwi cr6,r11,0x0
+  08234F668  419A001C             beq cr6,0x8234f684
+  08234F66C  486347D5             bl 0x82983e40
+  08234F670  815F009C             lwz r10,0x9c(r31)
+  08234F674  817F0098             lwz r11,0x98(r31)
+  08234F678  7D6B5050             subf r11,r11,r10
+  08234F67C  7D635A14             add r11,r3,r11
+  08234F680  917F009C             stw r11,0x9c(r31)
+LAB_8234f684:
+  08234F684  817F004C             lwz r11,0x4c(r31)
+  08234F688  57C9103A             rlwinm r9,r30,0x2,0x0,0x1d
+  08234F68C  3D0082E7             lis r8,-0x7d19
+  08234F690  7D4BE214             add r10,r11,r28
+  08234F694  39683DB8             addi r11,r8,0x3db8
+  08234F698  7CFE4A14             add r7,r30,r9
+  08234F69C  915F004C             stw r10,0x4c(r31)
+  08234F6A0  38CB0004             addi r6,r11,0x4
+  08234F6A4  80BD0134             lwz r5,0x134(r29)
+  08234F6A8  54E41838             rlwinm r4,r7,0x3,0x0,0x1c
+  08234F6AC  386B0020             addi r3,r11,0x20
+  08234F6B0  39400001             li r10,0x1
+  08234F6B4  7CA4312E             stwx r5,r4,r6
+  08234F6B8  813D0130             lwz r9,0x130(r29)
+  08234F6BC  7D24592E             stwx r9,r4,r11
+  08234F6C0  7D4419AE             stbx r10,r4,r3
+  08234F6C4  38210080             addi r1,r1,0x80
+  08234F6C8  4892EEB0             b 0x82c7e578
 
 ; 08234F6D0  dwMatchMakingTelemtery_ClearPreviousSearchResultSessionArray  (dwMatchMaking/dwMatchMakingTelemetry.cpp:287)
   08234F6D0  7D8802A6             mfspr r12,LR
@@ -121,10 +231,226 @@ LAB_8234f784:
 ; 08234FEF0  dwMatchMakingTelemtery_SendLoggingData  (dwMatchMaking/dwMatchMakingTelemetry.cpp:325)
   08234FEF0  7D8802A6             mfspr r12,LR
   08234FEF4  4892E635             bl 0x82c7e528
+  08234FEF8  9421F370             stwu r1,-0xc90(r1)
+  08234FEFC  3D608201             lis r11,-0x7dff
+  08234FF00  3D408200             lis r10,-0x7e00
+  08234FF04  7C7F1B78             or r31,r3,r3
+  08234FF08  7C9C2378             or r28,r4,r4
+  08234FF0C  2B040000             cmplwi cr6,r4,0x0
+  08234FF10  3BCBFAB8             subi r30,r11,0x548
+  08234FF14  3BAA0C0C             addi r29,r10,0xc0c
+  08234FF18  409A0020             bne cr6,0x8234ff38
+  08234FF1C  3D608201             lis r11,-0x7dff
+  08234FF20  7FA6EB78             or r6,r29,r29
+  08234FF24  38EBFC50             subi r7,r11,0x3b0
+  08234FF28  7FC3F378             or r3,r30,r30
+  08234FF2C  38A00000             li r5,0x0
+  08234FF30  38800149             li r4,0x149
+  08234FF34  4859DC2D             bl 0x828edb60
+LAB_8234ff38:
+  08234FF38  897C0001             lbz r11,0x1(r28)
+  08234FF3C  2B0B0000             cmplwi cr6,r11,0x0
+  08234FF40  419A011C             beq cr6,0x8235005c
+  08234FF44  3D608200             lis r11,-0x7e00
+  08234FF48  3D408200             lis r10,-0x7e00
+  08234FF4C  C04B1214             lfs f2,0x1214(r11)
+  08234FF50  C02A12C4             lfs f1,0x12c4(r10)
+  08234FF54  485AAEFD             bl 0x828fae50
+  08234FF58  3D2084A0             lis r9,-0x7b60
+  08234FF5C  8169FAD8             lwz r11,-0x528(r9)
+  08234FF60  C00B0010             lfs f0,0x10(r11)
+  08234FF64  FF010000             fcmpu cr6,f1,f0
+  08234FF68  409800EC             bge cr6,0x82350054
+  08234FF6C  7FE3FB78             or r3,r31,r31
+  08234FF70  486D4FE1             bl 0x82a24f50
+  08234FF74  7C7F1B78             or r31,r3,r3
+  08234FF78  2B030000             cmplwi cr6,r3,0x0
+  08234FF7C  419A00D8             beq cr6,0x82350054
+  08234FF80  48903509             bl 0x82c53488
+  08234FF84  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  08234FF88  2B0B0000             cmplwi cr6,r11,0x0
+  08234FF8C  419A00C8             beq cr6,0x82350054
+  08234FF90  7FE3FB78             or r3,r31,r31
+  08234FF94  4890392D             bl 0x82c538c0
+  08234FF98  7C7F1B78             or r31,r3,r3
+  08234FF9C  2B030000             cmplwi cr6,r3,0x0
+  08234FFA0  409A0020             bne cr6,0x8234ffc0
+  08234FFA4  3D608201             lis r11,-0x7dff
+  08234FFA8  7FA6EB78             or r6,r29,r29
+  08234FFAC  38EBFC44             subi r7,r11,0x3bc
+  08234FFB0  7FC3F378             or r3,r30,r30
+  08234FFB4  38A00000             li r5,0x0
+  08234FFB8  38800153             li r4,0x153
+  08234FFBC  4859DBA5             bl 0x828edb60
+LAB_8234ffc0:
+  08234FFC0  38C00C00             li r6,0xc00
+  08234FFC4  38A10060             addi r5,r1,0x60
+  08234FFC8  38800998             li r4,0x998
+  08234FFCC  7F83E378             or r3,r28,r28
+  08234FFD0  484073E1             bl 0x827573b0
+  08234FFD4  7C661B78             or r6,r3,r3
+  08234FFD8  2F030000             cmpwi cr6,r3,0x0
+  08234FFDC  40990068             ble cr6,0x82350044
+  08234FFE0  39000000             li r8,0x0
+  08234FFE4  38E00005             li r7,0x5
+  08234FFE8  38A10060             addi r5,r1,0x60
+  08234FFEC  7FE4FB78             or r4,r31,r31
+  08234FFF0  38610050             addi r3,r1,0x50
+  08234FFF4  4890267D             bl 0x82c52670
+  08234FFF8  80610050             lwz r3,0x50(r1)
+  08234FFFC  2B030000             cmplwi cr6,r3,0x0
+  082350000  419A001C             beq cr6,0x8235001c
+  082350004  81630000             lwz r11,0x0(r3)
+  082350008  814B0004             lwz r10,0x4(r11)
+  08235000C  7D4903A6             mtspr CTR,r10
+  082350010  4E800421             bctrl
+  082350014  2F030001             cmpwi cr6,r3,0x1
+  082350018  419A0014             beq cr6,0x8235002c
+LAB_8235001c:
+  08235001C  3D608201             lis r11,-0x7dff
+  082350020  38600010             li r3,0x10
+  082350024  388BFC08             subi r4,r11,0x3f8
+  082350028  48419EC1             bl 0x82769ee8
+LAB_8235002c:
+  08235002C  38610050             addi r3,r1,0x50
+  082350030  4BFFD821             bl 0x8234d850
+  082350034  7F83E378             or r3,r28,r28
+  082350038  4BFFF709             bl 0x8234f740
+  08235003C  38210C90             addi r1,r1,0xc90
+  082350040  4892E538             b 0x82c7e578
+LAB_82350044:
+  082350044  3D608201             lis r11,-0x7dff
+  082350048  38600010             li r3,0x10
+  08235004C  388BFBD4             subi r4,r11,0x42c
+  082350050  48419E99             bl 0x82769ee8
+LAB_82350054:
+  082350054  7F83E378             or r3,r28,r28
+  082350058  4BFFF6E9             bl 0x8234f740
+LAB_8235005c:
+  08235005C  38210C90             addi r1,r1,0xc90
+  082350060  4892E518             b 0x82c7e578
+
+; 082350068  Log_QosDataXenon  (dwMatchMaking/dwMatchMakingTelemetry.cpp:427)
+  082350068  7D8802A6             mfspr r12,LR
+  08235006C  9181FFF8             stw r12,-0x8(r1)
+  082350070  FBE1FFF0             std r31,-0x10(r1)
+  082350074  9421FFA0             stwu r1,-0x60(r1)
+  082350078  7C7F1B78             or r31,r3,r3
+  08235007C  4862FA65             bl 0x8297fae0
+  082350080  3D4082E7             lis r10,-0x7d19
+  082350084  81630004             lwz r11,0x4(r3)
+  082350088  38800000             li r4,0x0
+  08235008C  38CA4588             addi r6,r10,0x4588
+  082350090  8146019C             lwz r10,0x19c(r6)
+  082350094  91660198             stw r11,0x198(r6)
+  082350098  817F0000             lwz r11,0x0(r31)
+  08235009C  7D455378             or r5,r10,r10
+  0823500A0  2B0B0000             cmplwi cr6,r11,0x0
+  0823500A4  419A00A8             beq cr6,0x8235014c
+  0823500A8  3D4082E7             lis r10,-0x7d19
+  0823500AC  54A81838             rlwinm r8,r5,0x3,0x0,0x1c
+  0823500B0  394A3DB8             addi r10,r10,0x3db8
+  0823500B4  392601A4             addi r9,r6,0x1a4
+  0823500B8  38EA000C             addi r7,r10,0xc
+  0823500BC  7D484A14             add r10,r8,r9
+  0823500C0  391F0008             addi r8,r31,0x8
+LAB_823500c4:
+  0823500C4  2B0500FA             cmplwi cr6,r5,0xfa
+  0823500C8  40980080             bge cr6,0x82350148
+  0823500CC  8166005C             lwz r11,0x5c(r6)
+  0823500D0  89280000             lbz r9,0x0(r8)
+  0823500D4  2F0B003F             cmpwi cr6,r11,0x3f
+  0823500D8  40990008             ble cr6,0x823500e0
+  0823500DC  3960003F             li r11,0x3f
+LAB_823500e0:
+  0823500E0  A06A0000             lhz r3,0x0(r10)
+  0823500E4  552907FE             rlwinm r9,r9,0x0,0x1f,0x1f
+  0823500E8  516306BE             rlwimi r3,r11,0x0,0x1a,0x1f
+  0823500EC  2B090000             cmplwi cr6,r9,0x0
+  0823500F0  5469043E             rlwinm r9,r3,0x0,0x10,0x1f
+  0823500F4  B12A0000             sth r9,0x0(r10)
+  0823500F8  419A0028             beq cr6,0x82350120
+  0823500FC  80670000             lwz r3,0x0(r7)
+  082350100  81670008             lwz r11,0x8(r7)
+  082350104  2F0B03FF             cmpwi cr6,r11,0x3ff
+  082350108  906AFFFC             stw r3,-0x4(r10)
+  08235010C  40990008             ble cr6,0x82350114
+  082350110  396003FF             li r11,0x3ff
+LAB_82350114:
+  082350114  51693032             rlwimi r9,r11,0x6,0x0,0x19
+  082350118  B12A0000             sth r9,0x0(r10)
+  08235011C  4800000C             b 0x82350128
+LAB_82350120:
+  082350120  81670000             lwz r11,0x0(r7)
+  082350124  916AFFFC             stw r11,-0x4(r10)
+LAB_82350128:
+  082350128  817F0000             lwz r11,0x0(r31)
+  08235012C  38840001             addi r4,r4,0x1
+  082350130  38A50001             addi r5,r5,0x1
+  082350134  394A0008             addi r10,r10,0x8
+  082350138  39080018             addi r8,r8,0x18
+  08235013C  38E70028             addi r7,r7,0x28
+  082350140  7F045840             cmplw cr6,r4,r11
+  082350144  4198FF80             blt cr6,0x823500c4
+LAB_82350148:
+  082350148  8146019C             lwz r10,0x19c(r6)
+LAB_8235014c:
+  08235014C  7D6B5214             add r11,r11,r10
+  082350150  9166019C             stw r11,0x19c(r6)
+  082350154  38210060             addi r1,r1,0x60
+  082350158  8181FFF8             lwz r12,-0x8(r1)
+  08235015C  7D8803A6             mtspr LR,r12
+  082350160  EBE1FFF0             ld r31,-0x10(r1)
+  082350164  4E800020             blr
+
+; 08234F840  dwMatchMakingTelemtery_StoreQosDataXenon  (dwMatchMaking/dwMatchMakingTelemetry.cpp:461)
+  08234F840  546B083C             rlwinm r11,r3,0x1,0x0,0x1e
+  08234F844  5469103A             rlwinm r9,r3,0x2,0x0,0x1d
+  08234F848  7D635A14             add r11,r3,r11
+  08234F84C  3D0082E7             lis r8,-0x7d19
+  08234F850  556A1838             rlwinm r10,r11,0x3,0x0,0x1c
+  08234F854  39683DB8             addi r11,r8,0x3db8
+  08234F858  7D4A2214             add r10,r10,r4
+  08234F85C  7CE34A14             add r7,r3,r9
+  08234F860  38CB0010             addi r6,r11,0x10
+  08234F864  54E51838             rlwinm r5,r7,0x3,0x0,0x1c
+  08234F868  386B0014             addi r3,r11,0x14
+  08234F86C  A08A0014             lhz r4,0x14(r10)
+  08234F870  392B0018             addi r9,r11,0x18
+  08234F874  390B001C             addi r8,r11,0x1c
+  08234F878  38EB0020             addi r7,r11,0x20
+  08234F87C  39600001             li r11,0x1
+  08234F880  7C85312E             stwx r4,r5,r6
+  08234F884  A0CA0016             lhz r6,0x16(r10)
+  08234F888  7CC5192E             stwx r6,r5,r3
+  08234F88C  808A0018             lwz r4,0x18(r10)
+  08234F890  7C85492E             stwx r4,r5,r9
+  08234F894  806A001C             lwz r3,0x1c(r10)
+  08234F898  7C65412E             stwx r3,r5,r8
+  08234F89C  7D6539AE             stbx r11,r5,r7
+  08234F8A0  4E800020             blr
 
 ; 082350168  dwMatchMakingTelemtery_LogQosDataXenon  (dwMatchMaking/dwMatchMakingTelemetry.cpp:471)
   082350168  7D8802A6             mfspr r12,LR
   08235016C  4892E3C1             bl 0x82c7e52c
+  082350170  9421FF90             stwu r1,-0x70(r1)
+  082350174  7C832378             or r3,r4,r4
+  082350178  7C9D2378             or r29,r4,r4
+  08235017C  7CBF2B78             or r31,r5,r5
+  082350180  7CDE3378             or r30,r6,r6
+  082350184  4BFFFEE5             bl 0x82350068
+  082350188  3D4082E7             lis r10,-0x7d19
+  08235018C  817D0000             lwz r11,0x0(r29)
+  082350190  3BAA4588             addi r29,r10,0x4588
+  082350194  93FD0054             stw r31,0x54(r29)
+  082350198  93DD0058             stw r30,0x58(r29)
+  08235019C  917D0050             stw r11,0x50(r29)
+  0823501A0  48623921             bl 0x82973ac0
+  0823501A4  907D0040             stw r3,0x40(r29)
+  0823501A8  48633C99             bl 0x82983e40
+  0823501AC  907D00A4             stw r3,0xa4(r29)
+  0823501B0  38210070             addi r1,r1,0x70
+  0823501B4  4892E3C8             b 0x82c7e57c
 
 ; 08234F8A8  dwMatchMakingTelemtery_CopyLoggingStore  (dwMatchMaking/dwMatchMakingTelemetry.cpp:485)
   08234F8A8  548B103A             rlwinm r11,r4,0x2,0x0,0x1d
@@ -171,6 +497,52 @@ LAB_8234f8e0:
   08234F934  396B0001             addi r11,r11,0x1
   08234F938  916A098C             stw r11,0x98c(r10)
   08234F93C  4E800020             blr
+
+; 08234F940  dwMatchMakingTelemtery_LogSnapshot  (dwMatchMaking/dwMatchMakingTelemetry.cpp:511)
+  08234F940  3D6082E7             lis r11,-0x7d19
+  08234F944  81432F74             lwz r10,0x2f74(r3)
+  08234F948  396B4588             addi r11,r11,0x4588
+  08234F94C  2B0A01F4             cmplwi cr6,r10,0x1f4
+  08234F950  812B0088             lwz r9,0x88(r11)
+  08234F954  80EB0084             lwz r7,0x84(r11)
+  08234F958  39090001             addi r8,r9,0x1
+  08234F95C  7CC74396             divwu r6,r7,r8
+  08234F960  0CC80000             twllei r8,0x0
+  08234F964  40990010             ble cr6,0x8234f974
+  08234F968  81232F6C             lwz r9,0x2f6c(r3)
+  08234F96C  2F09012C             cmpwi cr6,r9,0x12c
+  08234F970  4D980020             bltlr cr6
+LAB_8234f974:
+  08234F974  2F0A03E7             cmpwi cr6,r10,0x3e7
+  08234F978  4D9A0020             beqlr cr6
+  08234F97C  2F0A0000             cmpwi cr6,r10,0x0
+  08234F980  4D9A0020             beqlr cr6
+  08234F984  812B007C             lwz r9,0x7c(r11)
+  08234F988  7F0A4840             cmplw cr6,r10,r9
+  08234F98C  40990008             ble cr6,0x8234f994
+  08234F990  914B007C             stw r10,0x7c(r11)
+LAB_8234f994:
+  08234F994  81432F74             lwz r10,0x2f74(r3)
+  08234F998  812B0080             lwz r9,0x80(r11)
+  08234F99C  7F0A4840             cmplw cr6,r10,r9
+  08234F9A0  40980008             bge cr6,0x8234f9a8
+  08234F9A4  914B0080             stw r10,0x80(r11)
+LAB_8234f9a8:
+  08234F9A8  2F060000             cmpwi cr6,r6,0x0
+  08234F9AC  419A0020             beq cr6,0x8234f9cc
+  08234F9B0  81432F74             lwz r10,0x2f74(r3)
+  08234F9B4  54C9083C             rlwinm r9,r6,0x1,0x0,0x1e
+  08234F9B8  7F0A4800             cmpw cr6,r10,r9
+  08234F9BC  40990010             ble cr6,0x8234f9cc
+  08234F9C0  814B008C             lwz r10,0x8c(r11)
+  08234F9C4  394A0001             addi r10,r10,0x1
+  08234F9C8  914B008C             stw r10,0x8c(r11)
+LAB_8234f9cc:
+  08234F9CC  81432F74             lwz r10,0x2f74(r3)
+  08234F9D0  910B0088             stw r8,0x88(r11)
+  08234F9D4  7D4A3A14             add r10,r10,r7
+  08234F9D8  914B0084             stw r10,0x84(r11)
+  08234F9DC  4E800020             blr
 
 ; 08234F9E0  dwMatchMakingTelemtery_Reset  (dwMatchMaking/dwMatchMakingTelemetry.cpp:540)
   08234F9E0  7D8802A6             mfspr r12,LR
@@ -259,6 +631,30 @@ LAB_823501f8:
   08234FAA8  914B0078             stw r10,0x78(r11)
   08234FAAC  4E800020             blr
 
+; 082350220  dwMatchMakingTelemtery_LogPartyEnd  (dwMatchMaking/dwMatchMakingTelemetry.cpp:582)
+  082350220  7D8802A6             mfspr r12,LR
+  082350224  9181FFF8             stw r12,-0x8(r1)
+  082350228  FBC1FFE8             std r30,-0x18(r1)
+  08235022C  FBE1FFF0             std r31,-0x10(r1)
+  082350230  9421FF90             stwu r1,-0x70(r1)
+  082350234  3D4082E7             lis r10,-0x7d19
+  082350238  39600001             li r11,0x1
+  08235023C  3BCA4588             addi r30,r10,0x4588
+  082350240  7C7F1B78             or r31,r3,r3
+  082350244  917E00B8             stw r11,0xb8(r30)
+  082350248  48633BF9             bl 0x82983e40
+  08235024C  7C6B1B78             or r11,r3,r3
+  082350250  7FE3FB78             or r3,r31,r31
+  082350254  917E00AC             stw r11,0xac(r30)
+  082350258  7FC4F378             or r4,r30,r30
+  08235025C  4BFFFC95             bl 0x8234fef0
+  082350260  38210070             addi r1,r1,0x70
+  082350264  8181FFF8             lwz r12,-0x8(r1)
+  082350268  7D8803A6             mtspr LR,r12
+  08235026C  EBC1FFE8             ld r30,-0x18(r1)
+  082350270  EBE1FFF0             ld r31,-0x10(r1)
+  082350274  4E800020             blr
+
 ; 082350278  dwMatchMakingTelemtery_LogAnyDuplicateResults  (dwMatchMaking/dwMatchMakingTelemetry.cpp:591)
   082350278  3D6082E7             lis r11,-0x7d19
   08235027C  38CB3A98             addi r6,r11,0x3a98
@@ -318,6 +714,35 @@ LAB_8234fad8:
 ; 08234FB00  dwMatchMakingTelemtery_LogGoMessage  (dwMatchMaking/dwMatchMakingTelemetry.cpp:615)
   08234FB00  7D8802A6             mfspr r12,LR
   08234FB04  4892EA29             bl 0x82c7e52c
+  08234FB08  9421FF90             stwu r1,-0x70(r1)
+  08234FB0C  3D6082E7             lis r11,-0x7d19
+  08234FB10  7C9E2378             or r30,r4,r4
+  08234FB14  3BEB4588             addi r31,r11,0x4588
+  08234FB18  897F0001             lbz r11,0x1(r31)
+  08234FB1C  2B0B0000             cmplwi cr6,r11,0x0
+  08234FB20  419A0050             beq cr6,0x8234fb70
+  08234FB24  7CA42B78             or r4,r5,r5
+  08234FB28  485817A9             bl 0x828d12d0
+  08234FB2C  7C7D1B78             or r29,r3,r3
+  08234FB30  48634311             bl 0x82983e40
+  08234FB34  7C6B1B78             or r11,r3,r3
+  08234FB38  7FC3F378             or r3,r30,r30
+  08234FB3C  917F0094             stw r11,0x94(r31)
+  08234FB40  4820DF21             bl 0x8255da60
+  08234FB44  907F0068             stw r3,0x68(r31)
+  08234FB48  3D608201             lis r11,-0x7dff
+  08234FB4C  7FA4EB78             or r4,r29,r29
+  08234FB50  386BF0C4             subi r3,r11,0xf3c
+  08234FB54  485EF8C5             bl 0x8293f418
+  08234FB58  483FFA01             bl 0x8274f558
+  08234FB5C  907F006C             stw r3,0x6c(r31)
+  08234FB60  3D408201             lis r10,-0x7dff
+  08234FB64  386AFB4C             subi r3,r10,0x4b4
+  08234FB68  483FF9F1             bl 0x8274f558
+  08234FB6C  907F0070             stw r3,0x70(r31)
+LAB_8234fb70:
+  08234FB70  38210070             addi r1,r1,0x70
+  08234FB74  4892EA08             b 0x82c7e57c
 
 ; 08234FB78  dwMatchMakingTelemtery_OnNewSearchStarted  (dwMatchMaking/dwMatchMakingTelemetry.cpp:629)
   08234FB78  7D8802A6             mfspr r12,LR
@@ -412,6 +837,58 @@ LAB_8234fc70:
   08234FCB8  7D8803A6             mtspr LR,r12
   08234FCBC  EBE1FFF0             ld r31,-0x10(r1)
   08234FCC0  4E800020             blr
+
+; 08234FCC8  dwMatchMakingTelemtery_LogMigration  (dwMatchMaking/dwMatchMakingTelemetry.cpp:699)
+  08234FCC8  7D8802A6             mfspr r12,LR
+  08234FCCC  4892E851             bl 0x82c7e51c
+  08234FCD0  9421FF70             stwu r1,-0x90(r1)
+  08234FCD4  3D6082E7             lis r11,-0x7d19
+  08234FCD8  3D40CCCC             lis r10,-0x3334
+  08234FCDC  3BCB4588             addi r30,r11,0x4588
+  08234FCE0  6149CCCD             ori r9,r10,0xcccd
+  08234FCE4  7CFA3B78             or r26,r7,r7
+  08234FCE8  7CDB3378             or r27,r6,r6
+  08234FCEC  7CBC2B78             or r28,r5,r5
+  08234FCF0  817E00BC             lwz r11,0xbc(r30)
+  08234FCF4  7D194378             or r25,r8,r8
+  08234FCF8  391E00C8             addi r8,r30,0xc8
+  08234FCFC  7CEB4816             mulhwu r7,r11,r9
+  08234FD00  54EAF0BE             rlwinm r10,r7,0x1e,0x2,0x1f
+  08234FD04  7C9D2378             or r29,r4,r4
+  08234FD08  5549103A             rlwinm r9,r10,0x2,0x0,0x1d
+  08234FD0C  7CCA4A14             add r6,r10,r9
+  08234FD10  7CA65850             subf r5,r6,r11
+  08234FD14  54AB2834             rlwinm r11,r5,0x5,0x0,0x1a
+  08234FD18  7FEB4214             add r31,r11,r8
+  08234FD1C  48634125             bl 0x82983e40
+  08234FD20  907F0018             stw r3,0x18(r31)
+  08234FD24  2F190000             cmpwi cr6,r25,0x0
+  08234FD28  FB9F0000             std r28,0x0(r31)
+  08234FD2C  93BF0008             stw r29,0x8(r31)
+  08234FD30  937F000C             stw r27,0xc(r31)
+  08234FD34  FB5F0010             std r26,0x10(r31)
+  08234FD38  817E00BC             lwz r11,0xbc(r30)
+  08234FD3C  396B0001             addi r11,r11,0x1
+  08234FD40  917E00BC             stw r11,0xbc(r30)
+  08234FD44  419A0010             beq cr6,0x8234fd54
+  08234FD48  817E00C0             lwz r11,0xc0(r30)
+  08234FD4C  396B0001             addi r11,r11,0x1
+  08234FD50  917E00C0             stw r11,0xc0(r30)
+LAB_8234fd54:
+  08234FD54  38210090             addi r1,r1,0x90
+  08234FD58  4892E814             b 0x82c7e56c
+
+; 08234FD60  dwMatchMakingTelemtery_LogJoinResponse  (dwMatchMaking/dwMatchMakingTelemetry.cpp:717)
+  08234FD60  3D6082E7             lis r11,-0x7d19
+  08234FD64  816B3A94             lwz r11,0x3a94(r11)
+  08234FD68  2B0B00FA             cmplwi cr6,r11,0xfa
+  08234FD6C  4C980020             bgelr cr6
+  08234FD70  3D4082E7             lis r10,-0x7d19
+  08234FD74  55691838             rlwinm r9,r11,0x3,0x0,0x1c
+  08234FD78  396A4588             addi r11,r10,0x4588
+  08234FD7C  38EB01A7             addi r7,r11,0x1a7
+  08234FD80  7C6939AE             stbx r3,r9,r7
+  08234FD84  4E800020             blr
 
 ; 08234FD88  dwMatchMakingTelemtery_LogQOSLogDeltaTimeError  (dwMatchMaking/dwMatchMakingTelemetry.cpp:726)
   08234FD88  7D8802A6             mfspr r12,LR

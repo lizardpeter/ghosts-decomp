@@ -29,11 +29,24 @@ undefined * db_zError(int param_1)
 
 // 082B1F5F8  DB_Zip_InitThreadMemory  (db_zlib/db_zutil.c:93)
 
-void DB_Zip_InitThreadMemory(void)
+void DB_Zip_InitThreadMemory(undefined8 param_1,int param_2,int param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int iVar1;
+  
+  iVar1 = FUN_82c7e524();
+  if (*(int *)(iVar1 + 0x28) != 0) {
+    MyAssertHandler(0xffffffff8226bf98,0x60,0,0xffffffff82000c0c,0xffffffff8221738c);
+  }
+  if ((param_3 != 0x10000) && (param_3 != 0x60000)) {
+    MyAssertHandler(0xffffffff8226bf98,0x61,0,0xffffffff82000c0c,0xffffffff8226bfe8);
+  }
+  *(int *)(param_2 + 0x204) = param_3 + -0x20c;
+  *(int *)(param_2 + 0x208) = param_2 + 0x20c;
+  *(code **)(iVar1 + 0x20) = db_zcalloc;
+  *(code **)(iVar1 + 0x24) = db_zcfree;
+  *(int *)(iVar1 + 0x28) = param_2;
+  return;
 }
 
 
@@ -43,7 +56,6 @@ void DB_Zip_ShutdownThreadMemory(int param_1)
 
 {
   if (*(int *)(param_1 + 0x28) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8226bf98,0x6f,0,0xffffffff82000c0c,0xffffffff82217248);
   }
   *(undefined4 *)(param_1 + 0x28) = 0;
@@ -55,31 +67,76 @@ void DB_Zip_ShutdownThreadMemory(int param_1)
 
 // 082B1F368  DB_Zip_Alloc  (db_zlib/db_zutil.c:119)
 
-void DB_Zip_Alloc(void)
+longlong DB_Zip_Alloc(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  uint uVar1;
+  uint uVar2;
+  uint uVar3;
+  uint *puVar4;
+  uint uVar5;
+  
+  puVar4 = (uint *)FUN_82c7e528();
+  if (puVar4 == (uint *)0x0) {
+    MyAssertHandler(0xffffffff8226bf98,0x7b,0,0xffffffff82000c0c,0xffffffff822172c4);
+  }
+  if ((int)param_2 == 0) {
+    MyAssertHandler(0xffffffff8226bf98,0x7c,0,0xffffffff82000c0c,0xffffffff8200cfdc);
+  }
+  if (0x7e < *puVar4) {
+    MyAssertHandler(0xffffffff8226bf98,0x7d,0,0xffffffff82000c0c,0xffffffff82217288);
+  }
+  uVar1 = puVar4[0x82];
+  uVar3 = puVar4[*puVar4 + 1];
+  param_2 = (ulonglong)uVar3 + param_2;
+  uVar5 = (uint)param_2;
+  if ((int)puVar4[0x81] < (int)uVar5) {
+    MyAssertHandler(0xffffffff8226bf98,0x83,0,0xffffffff82217258,0xffffffff8221726c,param_2);
+  }
+  uVar2 = *puVar4;
+  *puVar4 = uVar2 + 1;
+  puVar4[uVar2 + 2] = uVar5;
+  return (ulonglong)uVar1 + (ulonglong)uVar3;
 }
 
 
 // 082B1F470  DB_Zip_Free  (db_zlib/db_zutil.c:140)
 
-void DB_Zip_Free(void)
+void DB_Zip_Free(undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  int *piVar2;
+  
+  piVar2 = (int *)FUN_82c7e528();
+  if (piVar2 == (int *)0x0) {
+    MyAssertHandler(0xffffffff8226bf98,0x8d,0,0xffffffff82000c0c,0xffffffff822172c4);
+  }
+  if (*piVar2 < 1) {
+    MyAssertHandler(0xffffffff8226bf98,0x8e,0,0xffffffff82217318,0xffffffff82217338);
+  }
+  iVar1 = *piVar2;
+  *piVar2 = iVar1 + -1;
+  if (param_2 - piVar2[0x82] != piVar2[iVar1]) {
+    MyAssertHandler(0xffffffff8226bf98,0x90,0,0xffffffff82000c0c,0xffffffff822172d0);
+  }
+  return;
 }
 
 
 // 082B1F530  db_zcalloc  (db_zlib/db_zutil.c:152)
 
-void db_zcalloc(void)
+void db_zcalloc(undefined8 param_1,int param_2,int param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  ulonglong uVar1;
+  
+  uVar1 = FUN_82c7e52c();
+  if ((uVar1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8226bf98,0x9e,0,0xffffffff82000c0c,0xffffffff822172c4);
+  }
+  DB_Zip_Alloc(uVar1,(longlong)param_2 * (longlong)param_3);
+  return;
 }
 
 
@@ -89,7 +146,6 @@ void db_zcfree(ulonglong param_1,undefined8 param_2)
 
 {
   if ((param_1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8226bf98,0xb3,0,0xffffffff82000c0c,0xffffffff822172c4);
   }
   DB_Zip_Free(param_1,param_2);

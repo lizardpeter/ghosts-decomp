@@ -2,11 +2,118 @@
 
 // 08285FC20  VehicleHud_DrawCompass  (vehicle/vehicle_hud.cpp:19)
 
-void VehicleHud_DrawCompass(void)
+void VehicleHud_DrawCompass
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined4 *param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
+  float fVar1;
+  undefined8 uVar2;
+  int *piVar3;
+  int iVar4;
+  char cVar6;
+  int iVar5;
+  longlong lVar7;
+  int iVar8;
+  double dVar9;
+  undefined8 uVar10;
+  double dVar11;
+  double dVar12;
+  double dVar13;
+  double dVar14;
+  double dVar15;
+  double dVar16;
+  double dVar17;
+  float local_130;
+  float local_12c;
+  undefined1 auStack_128 [8];
+  longlong local_120;
+  longlong local_118;
+  undefined4 local_110;
+  undefined4 local_10c;
+  undefined4 local_108;
+  float local_104;
+  float local_100;
+  float local_fc;
+  float local_f8;
+  float local_f4 [61];
+  
   __savegprlr();
+  uVar2 = FUN_82a8d424();
+  piVar3 = (int *)CG_GetLocalClientGlobals();
+  if (((piVar3[8] != 0) &&
+      (dVar9 = (double)Compass_GetIconFadeAlpha(uVar2,piVar3[0xb52c],param_2), dVar9 != 0.0)) &&
+     ((DAT_82c79154 == 0 || (*(char *)(DAT_82c79154 + 0x10) == '\0')))) {
+    CG_CompassCalcDimensions(param_2,piVar3,param_3,param_4,&local_100,&local_fc,&local_f8,local_f4)
+    ;
+    local_110 = *param_5;
+    local_10c = param_5[1];
+    local_108 = param_5[2];
+    local_104 = (float)param_5[3];
+    dVar15 = 0.5;
+    dVar14 = (double)(local_f8 * 0.5 + local_100);
+    dVar13 = (double)(local_f4[0] * 0.5 + local_fc);
+    CG_CompassUpYawVector(piVar3,auStack_128);
+    lVar7 = 0;
+    do {
+      iVar4 = VehicleCl_GetClientFromIndex(uVar2,lVar7);
+      cVar6 = VehicleCl_IsClientValid(uVar2,iVar4);
+      if (cVar6 != '\0') {
+        iVar5 = VehicleCl_GetClientDef(iVar4);
+        iVar4 = CG_GetEntity(uVar2,*(undefined4 *)(iVar4 + 8));
+        if ((*(uint *)(iVar4 + 0x170) & 1) == 0) {
+          MyAssertHandler(0xffffffff821c5af8,0x40,0,0xffffffff82000bdc,0xffffffff820226e4);
+        }
+        if (*piVar3 != 0) {
+          MyAssertHandler(0xffffffff821c5af8,0x4f,0,0xffffffff821c5b50,*piVar3,1);
+        }
+        iVar8 = *(int *)(iVar4 + 0x138);
+        CL_ControllerIndexFromClientNum(uVar2);
+        if (iVar8 == 2) {
+          iVar8 = *(int *)(iVar5 + 0x398);
+          if (iVar8 == 0) {
+            iVar8 = *(int *)(iVar5 + 0x390);
+          }
+        }
+        else {
+          iVar8 = *(int *)(iVar5 + 0x39c);
+          if (iVar8 == 0) {
+            iVar8 = *(int *)(iVar5 + 0x394);
+          }
+        }
+        if ((iVar8 != 0) &&
+           ((cVar6 = CG_WorldPosToCompass
+                               (param_2,piVar3,&local_100,auStack_128,piVar3 + 0x85e9,iVar4 + 0x10,0
+                                ,&local_130), cVar6 == '\0' ||
+            (*(char *)(DAT_82c791ec + 0x10) != '\0')))) {
+          local_118 = (longlong)*(int *)(iVar5 + 0x3a0);
+          local_120 = (longlong)*(int *)(iVar5 + 0x3a4);
+          dVar16 = (double)((float)local_120 * *(float *)(DAT_82c79200 + 0x10));
+          dVar17 = (double)((float)local_118 * *(float *)(DAT_82c79200 + 0x10));
+          local_12c = -(float)(dVar16 * dVar15 - dVar13) + local_12c;
+          local_130 = -(float)(dVar17 * dVar15 - dVar14) + local_130;
+          if (((int)param_2 == 0) && (*(char *)(DAT_82c791d0 + 0x10) != '\0')) {
+            fVar1 = (float)piVar3[0x98c6];
+          }
+          else {
+            fVar1 = (float)piVar3[0xb51b];
+          }
+          uVar10 = AngleNormalize360((double)(fVar1 - *(float *)(iVar4 + 0x20)));
+          if (dVar9 < (double)local_104) {
+            local_104 = (float)dVar9;
+          }
+          dVar12 = (double)local_12c;
+          dVar11 = (double)local_130;
+          ScrPlace_GetActivePlacement(uVar2);
+          CG_DrawRotatedPic(dVar11,dVar12,dVar17,dVar16,uVar10);
+        }
+      }
+      lVar7 = lVar7 + 1;
+    } while ((int)lVar7 < 0x40);
+  }
+  FUN_82a8d470();
+  __restgprlr();
+  return;
 }
 
 

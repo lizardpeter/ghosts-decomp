@@ -19,6 +19,10 @@
   082CB98E8  4E800420             bctr
 
 ; 082CB98EC  DmWalkLoadedModules  (line unknown)
+  082CB98EC  3D608200             lis r11,-0x7e00
+  082CB98F0  816B07D4             lwz r11,0x7d4(r11)
+  082CB98F4  7D6903A6             mtspr CTR,r11
+  082CB98F8  4E800420             bctr
 
 ; 082CB98FC  DmCaptureStackBackTrace  (line unknown)
   082CB98FC  3D608200             lis r11,-0x7e00

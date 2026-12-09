@@ -22,7 +22,6 @@ ulonglong StructuredDataDef_LoadDef_FastFile(undefined8 param_1)
   
   uVar1 = DB_FindXAssetHeader(0x2b,param_1,1);
   if ((uVar1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82193710,0x4bc,0,0xffffffff82000bdc,0xffffffff820a3694);
   }
   return uVar1;
@@ -38,7 +37,6 @@ ulonglong StructuredDataDef_LoadDef(undefined8 param_1)
   
   uVar1 = DB_FindXAssetHeader(0x2b,param_1,1);
   if ((uVar1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82193710,0x4bc,0,0xffffffff82000bdc,0xffffffff820a3694);
   }
   return uVar1;
@@ -47,10 +45,80 @@ ulonglong StructuredDataDef_LoadDef(undefined8 param_1)
 
 // 082772DC8  StructuredData_GetTypeSize  (universal/com_structureddatadef_obj.cpp:1225)
 
-void StructuredData_GetTypeSize(void)
+ulonglong StructuredData_GetTypeSize(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int iVar2;
+  ulonglong uVar1;
+  undefined4 *puVar3;
+  int *piVar4;
+  
+  iVar2 = FUN_82a8cfd8();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff82193710,0x4cd,0,0xffffffff82000bdc,0xffffffff820063f8);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82193710,0x4ce,0,0xffffffff82000bdc,0xffffffff820088ac);
+  }
+  puVar3 = (undefined4 *)param_2;
+  switch(*puVar3) {
+  case 0:
+  case 8:
+    uVar1 = 4;
+    break;
+  case 1:
+  case 2:
+    uVar1 = 1;
+    break;
+  case 3:
+    uVar1 = (ulonglong)(uint)puVar3[1];
+    break;
+  case 4:
+  case 9:
+    uVar1 = 2;
+    break;
+  case 5:
+    if (*(uint *)(iVar2 + 0x10) <= (uint)puVar3[1]) {
+      MyAssertHandler(0xffffffff82193710,0x4e5,0,0xffffffff82192ba8);
+    }
+    uVar1 = (ulonglong)*(uint *)(puVar3[1] * 0x10 + *(int *)(iVar2 + 0x14) + 8);
+    break;
+  case 6:
+    if (*(uint *)(iVar2 + 0x18) <= (uint)puVar3[1]) {
+      MyAssertHandler(0xffffffff82193710,0x4e9,0,0xffffffff82192a48);
+    }
+    piVar4 = (int *)(puVar3[1] * 0x10 + *(int *)(iVar2 + 0x1c));
+    iVar2 = *(int *)(puVar3[1] * 0x10 + *(int *)(iVar2 + 0x1c));
+    if (iVar2 < 0) {
+      MyAssertHandler(0xffffffff82193710,0x4ec,0,0xffffffff821937d0,iVar2,0);
+    }
+    if (piVar4[1] == 2) {
+      uVar1 = ((longlong)piVar4[3] * (longlong)*piVar4 + 7U & 0xffffffff) >> 3;
+    }
+    else {
+      uVar1 = (longlong)piVar4[3] * (longlong)*piVar4;
+    }
+    break;
+  case 7:
+    if (*(uint *)(iVar2 + 0x20) <= (uint)puVar3[1]) {
+      MyAssertHandler(0xffffffff82193710,0x4f3,0,0xffffffff821929f8);
+    }
+    piVar4 = (int *)(puVar3[1] * 0x10 + *(int *)(iVar2 + 0x24));
+    if (*(uint *)(iVar2 + 8) <= *(uint *)(puVar3[1] * 0x10 + *(int *)(iVar2 + 0x24))) {
+      MyAssertHandler(0xffffffff82193710,0x4f6,0,0xffffffff82193788);
+    }
+    iVar2 = *(int *)(*piVar4 * 0xc + *(int *)(iVar2 + 0xc) + 4);
+    if (piVar4[1] == 2) {
+      uVar1 = ((longlong)iVar2 * (longlong)piVar4[3] + 7U & 0xffffffff) >> 3;
+    }
+    else {
+      uVar1 = (longlong)iVar2 * (longlong)piVar4[3];
+    }
+    break;
+  default:
+    MyAssertHandler(0xffffffff82193710,0x503,0,0xffffffff82193774);
+    uVar1 = 0;
+  }
+  return uVar1;
 }
 

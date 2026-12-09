@@ -153,14 +153,14 @@ void vp8_setup_macroblock(int param_1,int param_2)
   }
   iVar4 = *(int *)(&SUB_00001120 + param_1);
   if (param_2 == 1) {
-    *(int *)(&DAT_00001050 + param_1) = iVar4;
-    *(int *)(&DAT_0000104c + param_1) = iVar4 << 2;
-    *(undefined1 **)(&DAT_00001048 + param_1) = puVar7;
+    *(int *)(param_1 + 0x1050) = iVar4;
+    *(int *)(param_1 + 0x104c) = iVar4 << 2;
+    *(undefined1 **)(param_1 + 0x1048) = puVar7;
   }
   else {
-    *(int *)(&DAT_00001044 + param_1) = iVar4;
-    *(int *)(&SUB_00001040 + param_1) = iVar4 << 2;
-    *(undefined1 **)(&SUB_0000103c + param_1) = puVar7;
+    *(int *)(param_1 + 0x1044) = iVar4;
+    *(int *)(param_1 + 0x1040) = iVar4 << 2;
+    *(undefined1 **)(param_1 + 0x103c) = puVar7;
   }
   iVar4 = *(int *)(&SUB_00001120 + param_1);
   iVar1 = (iVar4 + 1) * 4;
@@ -177,14 +177,14 @@ void vp8_setup_macroblock(int param_1,int param_2)
   iVar4 = *(int *)(&SUB_00001120 + param_1);
   iVar1 = (iVar4 + 1) * 4;
   if (param_2 == 1) {
-    *(int *)(&DAT_0000108c + param_1) = iVar4;
-    *(int *)(&DAT_00001088 + param_1) = iVar1;
-    *(undefined1 **)(&DAT_00001084 + param_1) = puVar7;
+    *(int *)(param_1 + 0x108c) = iVar4;
+    *(int *)(param_1 + 0x1088) = iVar1;
+    *(undefined1 **)(param_1 + 0x1084) = puVar7;
     return;
   }
   *(int *)(&LAB_00001080 + param_1) = iVar4;
-  *(int *)(&SUB_0000107c + param_1) = iVar1;
-  *(undefined1 **)(&DAT_00001078 + param_1) = puVar7;
+  *(int *)(param_1 + 0x107c) = iVar1;
+  *(undefined1 **)(param_1 + 0x1078) = puVar7;
   return;
 }
 
@@ -327,16 +327,18 @@ void vp8_build_block_doffsets(void)
   *(int *)(iVar3 + 0xf60) = iVar1;
   *(int *)(iVar3 + 0xf5c) = iVar1 << 2;
   *(undefined1 **)(iVar3 + 0xf58) = puVar10;
-  *(int *)(&DAT_00001050 + iVar3) = *(int *)(&SUB_00001120 + iVar3);
-  *(int *)(&DAT_0000104c + iVar3) = *(int *)(&SUB_00001120 + iVar3) << 2;
-  *(undefined1 **)(&DAT_00001048 + iVar3) = puVar9;
+  iVar1 = *(int *)(&SUB_00001120 + iVar3);
+  *(int *)(iVar3 + 0x1050) = iVar1;
+  *(int *)(iVar3 + 0x104c) = iVar1 << 2;
+  *(undefined1 **)(iVar3 + 0x1048) = puVar9;
   iVar1 = *(int *)(&SUB_00001120 + iVar3);
   *(int *)(iVar3 + 0xf9c) = iVar1;
   *(int *)(iVar3 + 0xf98) = (iVar1 + 1) * 4;
   *(undefined1 **)(iVar3 + 0xf94) = puVar10;
-  *(int *)(&DAT_0000108c + iVar3) = *(int *)(&SUB_00001120 + iVar3);
-  *(int *)(&DAT_00001088 + iVar3) = (*(int *)(&SUB_00001120 + iVar3) + 1) * 4;
-  *(undefined1 **)(&DAT_00001084 + iVar3) = puVar9;
+  iVar1 = *(int *)(&SUB_00001120 + iVar3);
+  *(int *)(iVar3 + 0x108c) = iVar1;
+  *(int *)(iVar3 + 0x1088) = (iVar1 + 1) * 4;
+  *(undefined1 **)(iVar3 + 0x1084) = puVar9;
   uVar6 = 1;
   do {
     iVar1 = *(int *)(&DAT_00001114 + iVar3);
@@ -376,16 +378,17 @@ void vp8_build_block_doffsets(void)
   *(int *)(iVar3 + 0xf54) = iVar1;
   *(int *)(iVar3 + 0xf50) = iVar1 << 2;
   *(undefined1 **)(iVar3 + 0xf4c) = puVar8;
-  *(int *)(&DAT_00001044 + iVar3) = *(int *)(&SUB_00001120 + iVar3);
-  *(int *)(&SUB_00001040 + iVar3) = *(int *)(&SUB_00001120 + iVar3) << 2;
-  *(undefined1 **)(&SUB_0000103c + iVar3) = puVar5;
+  iVar1 = *(int *)(&SUB_00001120 + iVar3);
+  *(int *)(iVar3 + 0x1044) = iVar1;
+  *(int *)(iVar3 + 0x1040) = iVar1 << 2;
+  *(undefined1 **)(iVar3 + 0x103c) = puVar5;
   iVar1 = *(int *)(&SUB_00001120 + iVar3);
   *(int *)(iVar3 + 0xf90) = iVar1;
   *(int *)(iVar3 + 0xf8c) = (iVar1 + 1) * 4;
   *(undefined1 **)(iVar3 + 0xf88) = puVar8;
   *(int *)(&LAB_00001080 + iVar3) = *(int *)(&SUB_00001120 + iVar3);
-  *(int *)(&SUB_0000107c + iVar3) = (*(int *)(&SUB_00001120 + iVar3) + 1) * 4;
-  *(undefined1 **)(&DAT_00001078 + iVar3) = puVar5;
+  *(int *)(iVar3 + 0x107c) = (*(int *)(&SUB_00001120 + iVar3) + 1) * 4;
+  *(undefined1 **)(iVar3 + 0x1078) = puVar5;
   return;
 }
 

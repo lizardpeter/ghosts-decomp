@@ -54,7 +54,37 @@ long _lseek(int _FileHandle,long _Offset,int _Origin)
 long _lseek_nolock(int _FileHandle,long _Offset,int _Origin)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c(_FileHandle,_Offset,_Origin);
+  int iVar1;
+  uint _FileHandle_00;
+  HANDLE hFile;
+  int *piVar2;
+  DWORD DVar3;
+  ulong uVar4;
+  
+  _FileHandle_00 = FUN_82c7e52c(_FileHandle);
+  hFile = (HANDLE)_get_osfhandle(_FileHandle_00);
+  if (hFile == (HANDLE)0xffffffff) {
+    piVar2 = _errno();
+    DVar3 = 0xffffffff;
+    *piVar2 = 9;
+  }
+  else {
+    DVar3 = SetFilePointer(hFile,_Offset,(PLONG)0x0,_Origin);
+    if (DVar3 == 0xffffffff) {
+      uVar4 = GetLastError();
+    }
+    else {
+      uVar4 = 0;
+    }
+    if (uVar4 == 0) {
+      iVar1 = (&DAT_84dbbea0)[(int)_FileHandle_00 >> 5] + (_FileHandle_00 & 0x1f) * 0x48;
+      *(byte *)(iVar1 + 4) = *(byte *)(iVar1 + 4) & 0xfd;
+    }
+    else {
+      _dosmaperr(uVar4);
+      DVar3 = 0xffffffff;
+    }
+  }
+  return DVar3;
 }
 

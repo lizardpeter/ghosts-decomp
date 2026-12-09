@@ -3,6 +3,22 @@
 ; 082C6DF40  bdSessionInvite::bdSessionInvite  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdMatchMaking/bdSessionInvite.cpp:16)
   082C6DF40  7D8802A6             mfspr r12,LR
   082C6DF44  480105E9             bl 0x82c7e52c
+  082C6DF48  3BE1FF90             subi r31,r1,0x70
+  082C6DF4C  9421FF90             stwu r1,-0x70(r1)
+  082C6DF50  7C7E1B78             or r30,r3,r3
+  082C6DF54  907F0084             stw r3,0x84(r31)
+  082C6DF58  4BFE2681             bl 0x82c505d8
+  082C6DF5C  3D60822C             lis r11,-0x7dd4
+  082C6DF60  3BA00000             li r29,0x0
+  082C6DF64  396B9850             subi r11,r11,0x67b0
+  082C6DF68  FBBE0008             std r29,0x8(r30)
+  082C6DF6C  387E0050             addi r3,r30,0x50
+  082C6DF70  917E0000             stw r11,0x0(r30)
+  082C6DF74  4BFE341D             bl 0x82c51390
+  082C6DF78  93BE045C             stw r29,0x45c(r30)
+  082C6DF7C  7FC3F378             or r3,r30,r30
+  082C6DF80  383F0070             addi r1,r31,0x70
+  082C6DF84  480105F8             b 0x82c7e57c
 
 ; 082C6DEB0  bdSessionInvite::~bdSessionInvite  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdMatchMaking/bdSessionInvite.cpp:20)
   082C6DEB0  7D8802A6             mfspr r12,LR
@@ -30,6 +46,78 @@
 ; 082C6E008  bdSessionInvite::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdMatchMaking/bdSessionInvite.cpp:24)
   082C6E008  7D8802A6             mfspr r12,LR
   082C6E00C  48010521             bl 0x82c7e52c
+  082C6E010  3BE1FF80             subi r31,r1,0x80
+  082C6E014  9421FF80             stwu r1,-0x80(r1)
+  082C6E018  7C7E1B78             or r30,r3,r3
+  082C6E01C  909F009C             stw r4,0x9c(r31)
+  082C6E020  7C9D2378             or r29,r4,r4
+  082C6E024  38830008             addi r4,r3,0x8
+  082C6E028  807D0000             lwz r3,0x0(r29)
+  082C6E02C  4BFDFE6D             bl 0x82c4de98
+  082C6E030  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  082C6E034  314BFFFF             subic r10,r11,0x1
+  082C6E038  7D6A5910             subfe r11,r10,r11
+  082C6E03C  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  082C6E040  41820020             beq 0x82c6e060
+  082C6E044  38A00040             li r5,0x40
+  082C6E048  807D0000             lwz r3,0x0(r29)
+  082C6E04C  389E0010             addi r4,r30,0x10
+  082C6E050  4BFDFF19             bl 0x82c4df68
+  082C6E054  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082C6E058  39600001             li r11,0x1
+  082C6E05C  40820008             bne 0x82c6e064
+LAB_82c6e060:
+  082C6E060  39600000             li r11,0x0
+LAB_82c6e064:
+  082C6E064  39400008             li r10,0x8
+  082C6E068  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  082C6E06C  915F0050             stw r10,0x50(r31)
+  082C6E070  41820020             beq 0x82c6e090
+  082C6E074  38BF0050             addi r5,r31,0x50
+  082C6E078  807D0000             lwz r3,0x0(r29)
+  082C6E07C  389E0054             addi r4,r30,0x54
+  082C6E080  4BFDFF81             bl 0x82c4e000
+  082C6E084  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082C6E088  39600001             li r11,0x1
+  082C6E08C  40820008             bne 0x82c6e094
+LAB_82c6e090:
+  082C6E090  39600000             li r11,0x0
+LAB_82c6e094:
+  082C6E094  39400400             li r10,0x400
+  082C6E098  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  082C6E09C  38BE045C             addi r5,r30,0x45c
+  082C6E0A0  915E045C             stw r10,0x45c(r30)
+  082C6E0A4  4182001C             beq 0x82c6e0c0
+  082C6E0A8  389E005C             addi r4,r30,0x5c
+  082C6E0AC  807D0000             lwz r3,0x0(r29)
+  082C6E0B0  4BFDFF51             bl 0x82c4e000
+  082C6E0B4  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082C6E0B8  39600001             li r11,0x1
+  082C6E0BC  40820008             bne 0x82c6e0c4
+LAB_82c6e0c0:
+  082C6E0C0  39600000             li r11,0x0
+LAB_82c6e0c4:
+  082C6E0C4  557E063F             rlwinm. r30,r11,0x0,0x18,0x1f
+  082C6E0C8  40820038             bne 0x82c6e100
+  082C6E0CC  3D00822C             lis r8,-0x7dd4
+  082C6E0D0  3D60822B             lis r11,-0x7dd5
+  082C6E0D4  3D40822C             lis r10,-0x7dd4
+  082C6E0D8  3CA0822C             lis r5,-0x7dd4
+  082C6E0DC  3C80822B             lis r4,-0x7dd5
+  082C6E0E0  38C89908             subi r6,r8,0x66f8
+  082C6E0E4  392B315C             addi r9,r11,0x315c
+  082C6E0E8  38EA98E8             subi r7,r10,0x6718
+  082C6E0EC  38A598D8             subi r5,r5,0x6728
+  082C6E0F0  3884FA8C             subi r4,r4,0x574
+  082C6E0F4  39000027             li r8,0x27
+  082C6E0F8  38600002             li r3,0x2
+  082C6E0FC  48001B2D             bl 0x82c6fc28
+LAB_82c6e100:
+  082C6E100  7FA3EB78             or r3,r29,r29
+  082C6E104  4B6E2A35             bl 0x82350b38
+  082C6E108  7FC3F378             or r3,r30,r30
+  082C6E10C  383F0080             addi r1,r31,0x80
+  082C6E110  4801046C             b 0x82c7e57c
 
 ; 082C6DF30  bdSessionInvite::sizeOf  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdMatchMaking/bdSessionInvite.cpp:45)
   082C6DF30  38600460             li r3,0x460

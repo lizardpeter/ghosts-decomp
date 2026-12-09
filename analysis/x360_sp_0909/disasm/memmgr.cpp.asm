@@ -34,3 +34,10 @@
   082A61C58  7FC4F378             or r4,r30,r30
   082A61C5C  7FE3FB78             or r3,r31,r31
   082A61C60  4BD37789             bl 0x827993e8
+  082A61C64  7DCE7378             or r14,r14,r14
+  082A61C68  38210070             addi r1,r1,0x70
+  082A61C6C  8181FFF8             lwz r12,-0x8(r1)
+  082A61C70  7D8803A6             mtspr LR,r12
+  082A61C74  EBC1FFE8             ld r30,-0x18(r1)
+  082A61C78  EBE1FFF0             ld r31,-0x10(r1)
+  082A61C7C  4E800020             blr

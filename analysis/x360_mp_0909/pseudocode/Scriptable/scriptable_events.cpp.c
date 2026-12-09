@@ -2,11 +2,33 @@
 
 // 08279E8A8  ScriptableEvents_GetTypeFromName  (Scriptable/scriptable_events.cpp:182)
 
-void ScriptableEvents_GetTypeFromName(void)
+undefined8 ScriptableEvents_GetTypeFromName(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined8 uVar1;
+  int iVar2;
+  uint uVar3;
+  undefined **ppuVar4;
+  
+  uVar1 = FUN_82c7e528();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff820f5e50,0xb9,0,0xffffffff82000c0c,0xffffffff820f5eac);
+  }
+  uVar3 = 0;
+  ppuVar4 = &PTR_s_Model_820f5818;
+  do {
+    iVar2 = I_stricmp(uVar1,*ppuVar4);
+    if (iVar2 == 0) {
+      if (10 < uVar3) {
+        return 0;
+      }
+      *(uint *)param_2 = uVar3;
+      return 1;
+    }
+    uVar3 = uVar3 + 1;
+    ppuVar4 = ppuVar4 + 2;
+  } while (uVar3 < 0xb);
+  return 0;
 }
 
 
@@ -16,7 +38,6 @@ undefined * ScriptableEvents_GetTypeParseStr(uint param_1)
 
 {
   if (10 < param_1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820f5e50,0xcb,0,0xffffffff820f5ec0,param_1,0xb);
   }
   return (&PTR_s_model_820f581c)[param_1 * 2];
@@ -29,7 +50,6 @@ longlong ScriptableEvents_GetParseParam(ulonglong param_1)
 
 {
   if (0x24 < (param_1 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820f5e50,0xd2,0,0xffffffff820f5f04,param_1,0x25);
   }
   return (param_1 + (param_1 & 0x7fffffff) * 2 & 0x3fffffff) * 4 + -0x7df0a790;
@@ -42,7 +62,6 @@ undefined4 ScriptableEvents_GetNumFieldsForEventType(uint param_1)
 
 {
   if (10 < param_1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820f5e50,0xd9,0,0xffffffff820f5ec0,param_1,0xb);
   }
   return *(undefined4 *)(&DAT_820f5d7c + param_1 * 8);
@@ -55,7 +74,6 @@ undefined4 ScriptableEvents_GetFieldsForEventType(uint param_1)
 
 {
   if (10 < param_1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820f5e50,0xe0,0,0xffffffff820f5ec0,param_1,0xb);
   }
   return *(undefined4 *)(&DAT_820f5d78 + param_1 * 8);
@@ -64,11 +82,36 @@ undefined4 ScriptableEvents_GetFieldsForEventType(uint param_1)
 
 // 08279EAF0  ScriptableEvents_GetNotetrackTypeFromName  (Scriptable/scriptable_events.cpp:230)
 
-void ScriptableEvents_GetNotetrackTypeFromName(void)
+undefined8 ScriptableEvents_GetNotetrackTypeFromName(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  ulonglong uVar1;
+  int iVar2;
+  uint uVar3;
+  undefined **ppuVar4;
+  
+  uVar1 = FUN_82c7e528();
+  if ((uVar1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff820f5e50,0xe9,0,0xffffffff82000c0c,0xffffffff8209f260);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff820f5e50,0xea,0,0xffffffff82000c0c,0xffffffff820f5f40);
+  }
+  uVar3 = 0;
+  ppuVar4 = &PTR_DAT_820f5dd0;
+  do {
+    iVar2 = I_stricmp(uVar1,*ppuVar4);
+    if (iVar2 == 0) {
+      if (1 < uVar3) {
+        return 0;
+      }
+      *(uint *)param_2 = uVar3;
+      return 1;
+    }
+    uVar3 = uVar3 + 1;
+    ppuVar4 = ppuVar4 + 2;
+  } while (uVar3 < 2);
+  return 0;
 }
 
 
@@ -78,7 +121,6 @@ undefined * ScriptableEvents_GetNotetrackTypeParseStr(uint param_1)
 
 {
   if (1 < param_1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820f5e50,0xfc,0,0xffffffff820f5f48,param_1,2);
   }
   return (&PTR_DAT_820f5dd4)[param_1 * 2];
@@ -91,7 +133,6 @@ undefined4 ScriptableEvents_GetNumFieldsForNotetrackType(uint param_1)
 
 {
   if (1 < param_1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820f5e50,0x103,0,0xffffffff820f5f48,param_1,2);
   }
   return *(undefined4 *)(&DAT_820f5e44 + param_1 * 8);
@@ -104,7 +145,6 @@ undefined * ScriptableEvents_GetFieldsForNotetrackType(uint param_1)
 
 {
   if (1 < param_1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820f5e50,0x10a,0,0xffffffff820f5f48,param_1,2);
   }
   return (&PTR_PTR_820f5e40)[param_1 * 2];

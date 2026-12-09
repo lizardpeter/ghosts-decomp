@@ -444,3 +444,33 @@ LAB_82a002f4:
 ; 082A00310  XCOMPRESS::read_aligned_offset_tree  (<external>/xenon/xdknov12/core/private/flash/corelibs/compression/codec/lzx/decoder/dectree.cpp:356)
   082A00310  7D8802A6             mfspr r12,LR
   082A00314  4808CCC9             bl 0x82a8cfdc
+  082A00318  9421FF90             stwu r1,-0x70(r1)
+  082A0031C  7C7F1B78             or r31,r3,r3
+  082A00320  3BC00000             li r30,0x0
+  082A00324  3BA30E34             addi r29,r3,0xe34
+LAB_82a00328:
+  082A00328  38800003             li r4,0x3
+  082A0032C  7FE3FB78             or r3,r31,r31
+  082A00330  4BFFE7A1             bl 0x829fead0
+  082A00334  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  082A00338  7D7DF1AE             stbx r11,r29,r30
+  082A0033C  3BDE0001             addi r30,r30,0x1
+  082A00340  2F1E0008             cmpwi cr6,r30,0x8
+  082A00344  4198FFE4             blt cr6,0x82a00328
+  082A00348  897F2EB7             lbz r11,0x2eb7(r31)
+  082A0034C  280B0000             cmplwi r11,0x0
+  082A00350  4182000C             beq 0x82a0035c
+  082A00354  38600000             li r3,0x0
+  082A00358  48000024             b 0x82a0037c
+LAB_82a0035c:
+  082A0035C  38BF0DB4             addi r5,r31,0xdb4
+  082A00360  7FA4EB78             or r4,r29,r29
+  082A00364  7FE3FB78             or r3,r31,r31
+  082A00368  480002E1             bl 0x82a00648
+  082A0036C  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  082A00370  396B0000             addi r11,r11,0x0
+  082A00374  314BFFFF             subic r10,r11,0x1
+  082A00378  7C6A5910             subfe r3,r10,r11
+LAB_82a0037c:
+  082A0037C  38210070             addi r1,r1,0x70
+  082A00380  4808CCAC             b 0x82a8d02c

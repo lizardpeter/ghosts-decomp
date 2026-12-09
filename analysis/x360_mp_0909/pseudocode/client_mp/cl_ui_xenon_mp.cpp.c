@@ -2,11 +2,34 @@
 
 // 08254E208  LAN_GetServerAddressString  (client_mp/cl_ui_xenon_mp.cpp:30)
 
-void LAN_GetServerAddressString(void)
+void LAN_GetServerAddressString
+               (undefined8 param_1,longlong param_2,undefined8 param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar2;
+  undefined8 uVar1;
+  undefined1 auStack_f0 [32];
+  undefined1 auStack_d0 [32];
+  undefined1 auStack_b0 [48];
+  undefined1 auStack_80 [128];
+  
+  iVar2 = FUN_82c7e528();
+  if (((iVar2 == 0) && (-1 < (int)param_2)) && ((int)param_2 < 0x10)) {
+    param_2 = param_2 * 0xd8;
+    Int128ToString(param_2 + -0x7cfc0604,auStack_b0);
+    iVar2 = (int)param_2;
+    Int64ToString(*(undefined8 *)((int)&DAT_8303fa0c + iVar2),auStack_f0);
+    XNAddrToString(param_2 + -0x7cfc0628,auStack_80);
+    Int64ToString(*(undefined8 *)(&DAT_8303fa28 + iVar2),auStack_d0);
+    uVar1 = va(0xffffffff82073ccc,auStack_80,auStack_b0,auStack_f0,
+               *(undefined4 *)(&DAT_8303fa14 + iVar2),*(undefined4 *)(&DAT_8303fa1c + iVar2),
+               auStack_d0,param_2 + -0x7cfc059e);
+    I_strncpyz(param_3,uVar1,param_4);
+  }
+  else {
+    *(undefined1 *)param_3 = 0;
+  }
+  return;
 }
 
 

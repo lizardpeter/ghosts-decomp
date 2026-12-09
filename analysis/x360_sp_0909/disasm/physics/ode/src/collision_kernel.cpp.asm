@@ -3,9 +3,122 @@
 ; 082632688  GeomFromSpace  (physics/ode/src/collision_kernel.cpp:76)
   082632688  4E800020             blr
 
+; 082633EC8  space_geom_collider  (physics/ode/src/collision_kernel.cpp:88)
+  082633EC8  7D8802A6             mfspr r12,LR
+  082633ECC  9181FFF8             stw r12,-0x8(r1)
+  082633ED0  FBE1FFF0             std r31,-0x10(r1)
+  082633ED4  9421FFA0             stwu r1,-0x60(r1)
+  082633ED8  7C7F1B78             or r31,r3,r3
+  082633EDC  7C832378             or r3,r4,r4
+  082633EE0  7CA42B78             or r4,r5,r5
+  082633EE4  80BF0000             lwz r5,0x0(r31)
+  082633EE8  54AB043E             rlwinm r11,r5,0x0,0x10,0x1f
+  082633EEC  2F0B0000             cmpwi cr6,r11,0x0
+  082633EF0  419A0030             beq cr6,0x82633f20
+  082633EF4  80FF0008             lwz r7,0x8(r31)
+  082633EF8  80DF0004             lwz r6,0x4(r31)
+  082633EFC  4BFFFAAD             bl 0x826339a8
+  082633F00  817F0008             lwz r11,0x8(r31)
+  082633F04  815F0004             lwz r10,0x4(r31)
+  082633F08  813F0000             lwz r9,0x0(r31)
+  082633F0C  7D6B19D6             mullw r11,r11,r3
+  082633F10  7D0B5214             add r8,r11,r10
+  082633F14  7CE34850             subf r7,r3,r9
+  082633F18  911F0004             stw r8,0x4(r31)
+  082633F1C  90FF0000             stw r7,0x0(r31)
+LAB_82633f20:
+  082633F20  38210060             addi r1,r1,0x60
+  082633F24  8181FFF8             lwz r12,-0x8(r1)
+  082633F28  7D8803A6             mtspr LR,r12
+  082633F2C  EBE1FFF0             ld r31,-0x10(r1)
+  082633F30  4E800020             blr
+
+; 082633F38  dCollideSpaceGeom  (physics/ode/src/collision_kernel.cpp:100)
+  082633F38  7D8802A6             mfspr r12,LR
+  082633F3C  9181FFF8             stw r12,-0x8(r1)
+  082633F40  FBE1FFF0             std r31,-0x10(r1)
+  082633F44  9421FF90             stwu r1,-0x70(r1)
+  082633F48  90C10054             stw r6,0x54(r1)
+  082633F4C  3D608263             lis r11,-0x7d9d
+  082633F50  90A10050             stw r5,0x50(r1)
+  082633F54  7CBF2B78             or r31,r5,r5
+  082633F58  90E10058             stw r7,0x58(r1)
+  082633F5C  38A10050             addi r5,r1,0x50
+  082633F60  38CB3EC8             addi r6,r11,0x3ec8
+  082633F64  48001FAD             bl 0x82635f10
+  082633F68  81210050             lwz r9,0x50(r1)
+  082633F6C  57EA043E             rlwinm r10,r31,0x0,0x10,0x1f
+  082633F70  5528043E             rlwinm r8,r9,0x0,0x10,0x1f
+  082633F74  7C685050             subf r3,r8,r10
+  082633F78  38210070             addi r1,r1,0x70
+  082633F7C  8181FFF8             lwz r12,-0x8(r1)
+  082633F80  7D8803A6             mtspr LR,r12
+  082633F84  EBE1FFF0             ld r31,-0x10(r1)
+  082633F88  4E800020             blr
+
 ; 082632690  dCalcUserGeomWithGeomCollider  (physics/ode/src/collision_kernel.cpp:111)
   082632690  7D8802A6             mfspr r12,LR
   082632694  4845A945             bl 0x82a8cfd8
+  082632698  9421FF80             stwu r1,-0x80(r1)
+  08263269C  3963FFFD             subi r11,r3,0x3
+  0826326A0  3D4083AF             lis r10,-0x7c51
+  0826326A4  5569103A             rlwinm r9,r11,0x2,0x0,0x1d
+  0826326A8  3BEAE670             subi r31,r10,0x1990
+  0826326AC  7D4B4A14             add r10,r11,r9
+  0826326B0  397F0288             addi r11,r31,0x288
+  0826326B4  5549103A             rlwinm r9,r10,0x2,0x0,0x1d
+  0826326B8  390B0004             addi r8,r11,0x4
+  0826326BC  7C7D1B78             or r29,r3,r3
+  0826326C0  7C9E2378             or r30,r4,r4
+  0826326C4  3B800000             li r28,0x0
+  0826326C8  7D69402E             lwzx r11,r9,r8
+  0826326CC  2B0B0000             cmplwi cr6,r11,0x0
+  0826326D0  419A0018             beq cr6,0x826326e8
+  0826326D4  7C832378             or r3,r4,r4
+  0826326D8  7D6903A6             mtspr CTR,r11
+  0826326DC  4E800421             bctrl
+  0826326E0  2B030000             cmplwi cr6,r3,0x0
+  0826326E4  409A0050             bne cr6,0x82632734
+LAB_826326e8:
+  0826326E8  2F1E0003             cmpwi cr6,r30,0x3
+  0826326EC  41980088             blt cr6,0x82632774
+  0826326F0  2F1E0008             cmpwi cr6,r30,0x8
+  0826326F4  41990080             bgt cr6,0x82632774
+  0826326F8  397EFFFD             subi r11,r30,0x3
+  0826326FC  395F0288             addi r10,r31,0x288
+  082632700  5569103A             rlwinm r9,r11,0x2,0x0,0x1d
+  082632704  394A0004             addi r10,r10,0x4
+  082632708  7D2B4A14             add r9,r11,r9
+  08263270C  5528103A             rlwinm r8,r9,0x2,0x0,0x1d
+  082632710  7D68502E             lwzx r11,r8,r10
+  082632714  2B0B0000             cmplwi cr6,r11,0x0
+  082632718  419A005C             beq cr6,0x82632774
+  08263271C  7FA3EB78             or r3,r29,r29
+  082632720  7D6903A6             mtspr CTR,r11
+  082632724  4E800421             bctrl
+  082632728  3B800001             li r28,0x1
+  08263272C  2B030000             cmplwi cr6,r3,0x0
+  082632730  419A0044             beq cr6,0x82632774
+LAB_82632734:
+  082632734  57AA1838             rlwinm r10,r29,0x3,0x0,0x1c
+  082632738  57CB1838             rlwinm r11,r30,0x3,0x0,0x1c
+  08263273C  7D5D5214             add r10,r29,r10
+  082632740  7D7E5A14             add r11,r30,r11
+  082632744  7D4AF214             add r10,r10,r30
+  082632748  7D2BEA14             add r9,r11,r29
+  08263274C  55481838             rlwinm r8,r10,0x3,0x0,0x1c
+  082632750  38FF0004             addi r7,r31,0x4
+  082632754  55261838             rlwinm r6,r9,0x3,0x0,0x1c
+  082632758  7F850034             cntlzw r5,r28
+  08263275C  389F0004             addi r4,r31,0x4
+  082632760  54ABDFFE             rlwinm r11,r5,0x1b,0x1f,0x1f
+  082632764  7C68F92E             stwx r3,r8,r31
+  082632768  7F88392E             stwx r28,r8,r7
+  08263276C  7C66F92E             stwx r3,r6,r31
+  082632770  7D66212E             stwx r11,r6,r4
+LAB_82632774:
+  082632774  38210080             addi r1,r1,0x80
+  082632778  4845A8B0             b 0x82a8d028
 
 ; 082632780  setCollider  (physics/ode/src/collision_kernel.cpp:157)
   082632780  546B1838             rlwinm r11,r3,0x3,0x0,0x1c
@@ -121,6 +234,145 @@ LAB_82632900:
 ; 082632908  calcAllUserColliders  (physics/ode/src/collision_kernel.cpp:184)
   082632908  7D8802A6             mfspr r12,LR
   08263290C  4845A6C9             bl 0x82a8cfd4
+  082632910  9421FF80             stwu r1,-0x80(r1)
+  082632914  3D6083AF             lis r11,-0x7c51
+  082632918  546A1838             rlwinm r10,r3,0x3,0x0,0x1c
+  08263291C  3BABE670             subi r29,r11,0x1990
+  082632920  546B1838             rlwinm r11,r3,0x3,0x0,0x1c
+  082632924  7C7E1B78             or r30,r3,r3
+  082632928  3BE00000             li r31,0x0
+  08263292C  7F635214             add r27,r3,r10
+  082632930  7F8BEA14             add r28,r11,r29
+LAB_82632934:
+  082632934  7D7BFA14             add r11,r27,r31
+  082632938  556A1838             rlwinm r10,r11,0x3,0x0,0x1c
+  08263293C  7D2AE82E             lwzx r9,r10,r29
+  082632940  2B090000             cmplwi cr6,r9,0x0
+  082632944  419A0010             beq cr6,0x82632954
+  082632948  817C0000             lwz r11,0x0(r28)
+  08263294C  2B0B0000             cmplwi cr6,r11,0x0
+  082632950  409A0010             bne cr6,0x82632960
+LAB_82632954:
+  082632954  7FE4FB78             or r4,r31,r31
+  082632958  7FC3F378             or r3,r30,r30
+  08263295C  4BFFFD35             bl 0x82632690
+LAB_82632960:
+  082632960  3BFF0001             addi r31,r31,0x1
+  082632964  3B9C0048             addi r28,r28,0x48
+  082632968  2F1F0009             cmpwi cr6,r31,0x9
+  08263296C  4198FFC8             blt cr6,0x82632934
+  082632970  38210080             addi r1,r1,0x80
+  082632974  4845A6B0             b 0x82a8d024
+
+; 082633F90  initColliders  (physics/ode/src/collision_kernel.cpp:193)
+  082633F90  7D8802A6             mfspr r12,LR
+  082633F94  9181FFF8             stw r12,-0x8(r1)
+  082633F98  FBC1FFE8             std r30,-0x18(r1)
+  082633F9C  FBE1FFF0             std r31,-0x10(r1)
+  082633FA0  9421FF90             stwu r1,-0x70(r1)
+  082633FA4  3D6083AF             lis r11,-0x7c51
+  082633FA8  3BEBE670             subi r31,r11,0x1990
+  082633FAC  817F0304             lwz r11,0x304(r31)
+  082633FB0  2F0B0000             cmpwi cr6,r11,0x0
+  082633FB4  409A0150             bne cr6,0x82634104
+  082633FB8  3BC00001             li r30,0x1
+  082633FBC  7FE3FB78             or r3,r31,r31
+  082633FC0  38A00288             li r5,0x288
+  082633FC4  93DF0304             stw r30,0x304(r31)
+  082633FC8  38800000             li r4,0x0
+  082633FCC  7FCBF378             or r11,r30,r30
+  082633FD0  484594D1             bl 0x82a8d4a0
+  082633FD4  39600003             li r11,0x3
+  082633FD8  39000000             li r8,0x0
+  082633FDC  393F0010             addi r9,r31,0x10
+  082633FE0  7D074378             or r7,r8,r8
+  082633FE4  7D6903A6             mtspr CTR,r11
+LAB_82633fe8:
+  082633FE8  39670012             addi r11,r7,0x12
+  082633FEC  556B1838             rlwinm r11,r11,0x3,0x0,0x1c
+  082633FF0  7D4BF82E             lwzx r10,r11,r31
+  082633FF4  2B0A0000             cmplwi cr6,r10,0x0
+  082633FF8  409A0018             bne cr6,0x82634010
+  082633FFC  3D408263             lis r10,-0x7d9d
+  082634000  38DF0004             addi r6,r31,0x4
+  082634004  38AA3F38             addi r5,r10,0x3f38
+  082634008  7CABF92E             stwx r5,r11,r31
+  08263400C  7D0B312E             stwx r8,r11,r6
+LAB_82634010:
+  082634010  81490000             lwz r10,0x0(r9)
+  082634014  2B0A0000             cmplwi cr6,r10,0x0
+  082634018  409A0014             bne cr6,0x8263402c
+  08263401C  3D408263             lis r10,-0x7d9d
+  082634020  93C90004             stw r30,0x4(r9)
+  082634024  38CA3F38             addi r6,r10,0x3f38
+  082634028  90C90000             stw r6,0x0(r9)
+LAB_8263402c:
+  08263402C  395F0008             addi r10,r31,0x8
+  082634030  7CCB502E             lwzx r6,r11,r10
+  082634034  2B060000             cmplwi cr6,r6,0x0
+  082634038  409A0018             bne cr6,0x82634050
+  08263403C  3CC08263             lis r6,-0x7d9d
+  082634040  38BF000C             addi r5,r31,0xc
+  082634044  38863F38             addi r4,r6,0x3f38
+  082634048  7C8B512E             stwx r4,r11,r10
+  08263404C  7D0B292E             stwx r8,r11,r5
+LAB_82634050:
+  082634050  81490048             lwz r10,0x48(r9)
+  082634054  2B0A0000             cmplwi cr6,r10,0x0
+  082634058  409A0014             bne cr6,0x8263406c
+  08263405C  3D408263             lis r10,-0x7d9d
+  082634060  93C9004C             stw r30,0x4c(r9)
+  082634064  38CA3F38             addi r6,r10,0x3f38
+  082634068  90C90048             stw r6,0x48(r9)
+LAB_8263406c:
+  08263406C  395F0010             addi r10,r31,0x10
+  082634070  7CCB502E             lwzx r6,r11,r10
+  082634074  2B060000             cmplwi cr6,r6,0x0
+  082634078  409A0018             bne cr6,0x82634090
+  08263407C  3CC08263             lis r6,-0x7d9d
+  082634080  38BF0014             addi r5,r31,0x14
+  082634084  38863F38             addi r4,r6,0x3f38
+  082634088  7C8B512E             stwx r4,r11,r10
+  08263408C  7D0B292E             stwx r8,r11,r5
+LAB_82634090:
+  082634090  81690090             lwz r11,0x90(r9)
+  082634094  2B0B0000             cmplwi cr6,r11,0x0
+  082634098  409A0014             bne cr6,0x826340ac
+  08263409C  3D608263             lis r11,-0x7d9d
+  0826340A0  93C90094             stw r30,0x94(r9)
+  0826340A4  394B3F38             addi r10,r11,0x3f38
+  0826340A8  91490090             stw r10,0x90(r9)
+LAB_826340ac:
+  0826340AC  38E70003             addi r7,r7,0x3
+  0826340B0  392900D8             addi r9,r9,0xd8
+  0826340B4  4200FF34             bdnz 0x82633fe8
+  0826340B8  817F0000             lwz r11,0x0(r31)
+  0826340BC  2B0B0000             cmplwi cr6,r11,0x0
+  0826340C0  409A0034             bne cr6,0x826340f4
+  0826340C4  3D608264             lis r11,-0x7d9c
+  0826340C8  911F0004             stw r8,0x4(r31)
+  0826340CC  7D0A4378             or r10,r8,r8
+  0826340D0  396B8720             subi r11,r11,0x78e0
+  0826340D4  917F0000             stw r11,0x0(r31)
+  0826340D8  2B0B0000             cmplwi cr6,r11,0x0
+  0826340DC  409A0018             bne cr6,0x826340f4
+  0826340E0  3D408264             lis r10,-0x7d9c
+  0826340E4  93DF0004             stw r30,0x4(r31)
+  0826340E8  7FCBF378             or r11,r30,r30
+  0826340EC  394A8720             subi r10,r10,0x78e0
+  0826340F0  915F0000             stw r10,0x0(r31)
+LAB_826340f4:
+  0826340F4  3D608264             lis r11,-0x7d9c
+  0826340F8  38600001             li r3,0x1
+  0826340FC  388B8F30             subi r4,r11,0x70d0
+  082634100  4BFFE6E9             bl 0x826327e8
+LAB_82634104:
+  082634104  38210070             addi r1,r1,0x70
+  082634108  8181FFF8             lwz r12,-0x8(r1)
+  08263410C  7D8803A6             mtspr LR,r12
+  082634110  EBC1FFE8             ld r30,-0x18(r1)
+  082634114  EBE1FFF0             ld r31,-0x10(r1)
+  082634118  4E800020             blr
 
 ; 082ABC968  `dynamic_initializer_for_'COSINE_MELEE_ORIENT_ANGLE''  (bgame/bg_public.h:195)
   082ABC968  7D8802A6             mfspr r12,LR
@@ -349,6 +601,108 @@ LAB_82633ca0:
 ; 082634120  dxGeom::dxGeom  (physics/ode/src/collision_kernel.cpp:267)
   082634120  7D8802A6             mfspr r12,LR
   082634124  48458EB1             bl 0x82a8cfd4
+  082634128  9421FF80             stwu r1,-0x80(r1)
+  08263412C  3D60820A             lis r11,-0x7df6
+  082634130  7C7F1B78             or r31,r3,r3
+  082634134  394BB644             subi r10,r11,0x49bc
+  082634138  7C9D2378             or r29,r4,r4
+  08263413C  91430000             stw r10,0x0(r3)
+  082634140  7CBC2B78             or r28,r5,r5
+  082634144  7CDB3378             or r27,r6,r6
+  082634148  4BFFFE49             bl 0x82633f90
+  08263414C  3920FFFF             li r9,-0x1
+  082634150  3900000B             li r8,0xb
+  082634154  913F0004             stw r9,0x4(r31)
+  082634158  2F1C0000             cmpwi cr6,r28,0x0
+  08263415C  911F0008             stw r8,0x8(r31)
+  082634160  419A000C             beq cr6,0x8263416c
+  082634164  3960000F             li r11,0xf
+  082634168  917F0008             stw r11,0x8(r31)
+LAB_8263416c:
+  08263416C  3BC00000             li r30,0x0
+  082634170  38800006             li r4,0x6
+  082634174  93DF000C             stw r30,0xc(r31)
+  082634178  387F002C             addi r3,r31,0x2c
+  08263417C  93DF0010             stw r30,0x10(r31)
+  082634180  93DF0014             stw r30,0x14(r31)
+  082634184  93DF0020             stw r30,0x20(r31)
+  082634188  93DF0024             stw r30,0x24(r31)
+  08263418C  93DF0028             stw r30,0x28(r31)
+  082634190  480137D9             bl 0x82647968
+  082634194  3960FFFF             li r11,-0x1
+  082634198  2B1D0000             cmplwi cr6,r29,0x0
+  08263419C  917F0044             stw r11,0x44(r31)
+  0826341A0  917F0048             stw r11,0x48(r31)
+  0826341A4  419A0010             beq cr6,0x826341b4
+  0826341A8  7FE4FB78             or r4,r31,r31
+  0826341AC  7FA3EB78             or r3,r29,r29
+  0826341B0  48001851             bl 0x82635a00
+LAB_826341b4:
+  0826341B4  2F1C0000             cmpwi cr6,r28,0x0
+  0826341B8  419A0048             beq cr6,0x82634200
+  0826341BC  2B1B0000             cmplwi cr6,r27,0x0
+  0826341C0  409A0028             bne cr6,0x826341e8
+  0826341C4  3D60820A             lis r11,-0x7df6
+  0826341C8  3D408200             lis r10,-0x7e00
+  0826341CC  3D20820A             lis r9,-0x7df6
+  0826341D0  38EBB984             subi r7,r11,0x467c
+  0826341D4  38CA0BDC             addi r6,r10,0xbdc
+  0826341D8  3869B6C0             subi r3,r9,0x4940
+  0826341DC  38A00000             li r5,0x0
+  0826341E0  38800125             li r4,0x125
+  0826341E4  4811CF25             bl 0x82751108
+LAB_826341e8:
+  0826341E8  7F64DB78             or r4,r27,r27
+  0826341EC  7FE3FB78             or r3,r31,r31
+  0826341F0  4BFFEA69             bl 0x82632c58
+  0826341F4  7FE3FB78             or r3,r31,r31
+  0826341F8  38210080             addi r1,r1,0x80
+  0826341FC  48458E28             b 0x82a8d024
+LAB_82634200:
+  082634200  2B1B0000             cmplwi cr6,r27,0x0
+  082634204  419A0028             beq cr6,0x8263422c
+  082634208  3D60820A             lis r11,-0x7df6
+  08263420C  3D408200             lis r10,-0x7e00
+  082634210  3D20820A             lis r9,-0x7df6
+  082634214  38EBB978             subi r7,r11,0x4688
+  082634218  38CA0BDC             addi r6,r10,0xbdc
+  08263421C  3869B6C0             subi r3,r9,0x4940
+  082634220  38A00000             li r5,0x0
+  082634224  3880012A             li r4,0x12a
+  082634228  4811CEE1             bl 0x82751108
+LAB_8263422c:
+  08263422C  93DF0018             stw r30,0x18(r31)
+  082634230  7FE3FB78             or r3,r31,r31
+  082634234  93DF001C             stw r30,0x1c(r31)
+  082634238  38210080             addi r1,r1,0x80
+  08263423C  48458DE8             b 0x82a8d024
+
+; 082632978  dxGeom::bodyRemove  (physics/ode/src/collision_kernel.cpp:307)
+  082632978  81430010             lwz r10,0x10(r3)
+  08263297C  2B0A0000             cmplwi cr6,r10,0x0
+  082632980  4D9A0020             beqlr cr6
+  082632984  816A001C             lwz r11,0x1c(r10)
+  082632988  394A001C             addi r10,r10,0x1c
+  08263298C  2B0B0000             cmplwi cr6,r11,0x0
+  082632990  419A0030             beq cr6,0x826329c0
+LAB_82632994:
+  082632994  7F0B1840             cmplw cr6,r11,r3
+  082632998  419A0020             beq cr6,0x826329b8
+  08263299C  394B0014             addi r10,r11,0x14
+  0826329A0  816B0014             lwz r11,0x14(r11)
+  0826329A4  2B0B0000             cmplwi cr6,r11,0x0
+  0826329A8  409AFFEC             bne cr6,0x82632994
+  0826329AC  91630010             stw r11,0x10(r3)
+  0826329B0  91630014             stw r11,0x14(r3)
+  0826329B4  4E800020             blr
+LAB_826329b8:
+  0826329B8  816B0014             lwz r11,0x14(r11)
+  0826329BC  916A0000             stw r11,0x0(r10)
+LAB_826329c0:
+  0826329C0  39600000             li r11,0x0
+  0826329C4  91630010             stw r11,0x10(r3)
+  0826329C8  91630014             stw r11,0x14(r3)
+  0826329CC  4E800020             blr
 
 ; 0826329D0  ODE_BodyGetFirstGeom  (physics/ode/src/collision_kernel.cpp:336)
   0826329D0  7D8802A6             mfspr r12,LR
@@ -403,6 +757,79 @@ LAB_82632a68:
 ; 082632A80  ODE_GeomFree  (physics/ode/src/collision_kernel.cpp:358)
   082632A80  7D8802A6             mfspr r12,LR
   082632A84  4845A555             bl 0x82a8cfd8
+  082632A88  9421FF80             stwu r1,-0x80(r1)
+  082632A8C  3D60820A             lis r11,-0x7df6
+  082632A90  3D408200             lis r10,-0x7e00
+  082632A94  7C7F1B78             or r31,r3,r3
+  082632A98  7C9C2378             or r28,r4,r4
+  082632A9C  2B030000             cmplwi cr6,r3,0x0
+  082632AA0  3BCBB6C0             subi r30,r11,0x4940
+  082632AA4  3BAA0BDC             addi r29,r10,0xbdc
+  082632AA8  409A0020             bne cr6,0x82632ac8
+  082632AAC  3D60820A             lis r11,-0x7df6
+  082632AB0  7FA6EB78             or r6,r29,r29
+  082632AB4  38EBB7A0             subi r7,r11,0x4860
+  082632AB8  7FC3F378             or r3,r30,r30
+  082632ABC  38A00000             li r5,0x0
+  082632AC0  38800167             li r4,0x167
+  082632AC4  4811E645             bl 0x82751108
+LAB_82632ac8:
+  082632AC8  80FF0004             lwz r7,0x4(r31)
+  082632ACC  2B070001             cmplwi cr6,r7,0x1
+  082632AD0  419800B0             blt cr6,0x82632b80
+  082632AD4  419A00A4             beq cr6,0x82632b78
+  082632AD8  2B070003             cmplwi cr6,r7,0x3
+  082632ADC  4198008C             blt cr6,0x82632b68
+  082632AE0  2F070003             cmpwi cr6,r7,0x3
+  082632AE4  4198000C             blt cr6,0x82632af0
+  082632AE8  2F070008             cmpwi cr6,r7,0x8
+  082632AEC  40990024             ble cr6,0x82632b10
+LAB_82632af0:
+  082632AF0  3D60820A             lis r11,-0x7df6
+  082632AF4  7FC3F378             or r3,r30,r30
+  082632AF8  38CBB758             subi r6,r11,0x48a8
+  082632AFC  39200008             li r9,0x8
+  082632B00  39000003             li r8,0x3
+  082632B04  38A00000             li r5,0x0
+  082632B08  3880016C             li r4,0x16c
+  082632B0C  4811E5FD             bl 0x82751108
+LAB_82632b10:
+  082632B10  817F0004             lwz r11,0x4(r31)
+  082632B14  3D4083AF             lis r10,-0x7c51
+  082632B18  396BFFFD             subi r11,r11,0x3
+  082632B1C  394AE8F8             subi r10,r10,0x1708
+  082632B20  5569103A             rlwinm r9,r11,0x2,0x0,0x1d
+  082632B24  390A0010             addi r8,r10,0x10
+  082632B28  7CEB4A14             add r7,r11,r9
+  082632B2C  54E6103A             rlwinm r6,r7,0x2,0x0,0x1d
+  082632B30  7CA640AE             lbzx r5,r6,r8
+  082632B34  2B050000             cmplwi cr6,r5,0x0
+  082632B38  409A0048             bne cr6,0x82632b80
+  082632B3C  3D60820A             lis r11,-0x7df6
+  082632B40  7FA6EB78             or r6,r29,r29
+  082632B44  38EBB720             subi r7,r11,0x48e0
+  082632B48  7FC3F378             or r3,r30,r30
+  082632B4C  3880016E             li r4,0x16e
+  082632B50  4811E5B9             bl 0x82751108
+  082632B54  7F84E378             or r4,r28,r28
+  082632B58  7FE3FB78             or r3,r31,r31
+  082632B5C  4BFEAFE5             bl 0x8261db40
+  082632B60  38210080             addi r1,r1,0x80
+  082632B64  4845A4C4             b 0x82a8d028
+LAB_82632b68:
+  082632B68  7FE3FB78             or r3,r31,r31
+  082632B6C  48001E4D             bl 0x826349b8
+  082632B70  38210080             addi r1,r1,0x80
+  082632B74  4845A4B4             b 0x82a8d028
+LAB_82632b78:
+  082632B78  7FE3FB78             or r3,r31,r31
+  082632B7C  48005DD5             bl 0x82638950
+LAB_82632b80:
+  082632B80  7F84E378             or r4,r28,r28
+  082632B84  7FE3FB78             or r3,r31,r31
+  082632B88  4BFEAFB9             bl 0x8261db40
+  082632B8C  38210080             addi r1,r1,0x80
+  082632B90  4845A498             b 0x82a8d028
 
 ; 082632B98  dGeomSetData  (physics/ode/src/collision_kernel.cpp:386)
   082632B98  7D8802A6             mfspr r12,LR
@@ -460,10 +887,141 @@ LAB_82632c40:
 ; 082633CA8  ODE_GeomDestruct  (physics/ode/src/collision_kernel.cpp:400)
   082633CA8  7D8802A6             mfspr r12,LR
   082633CAC  48459331             bl 0x82a8cfdc
+  082633CB0  9421FF90             stwu r1,-0x70(r1)
+  082633CB4  3D60820A             lis r11,-0x7df6
+  082633CB8  3D408200             lis r10,-0x7e00
+  082633CBC  7C7F1B78             or r31,r3,r3
+  082633CC0  2B030000             cmplwi cr6,r3,0x0
+  082633CC4  3BCBB6C0             subi r30,r11,0x4940
+  082633CC8  3BAA0BDC             addi r29,r10,0xbdc
+  082633CCC  409A0020             bne cr6,0x82633cec
+  082633CD0  3D60820A             lis r11,-0x7df6
+  082633CD4  7FA6EB78             or r6,r29,r29
+  082633CD8  38EBB7A0             subi r7,r11,0x4860
+  082633CDC  7FC3F378             or r3,r30,r30
+  082633CE0  38A00000             li r5,0x0
+  082633CE4  38800193             li r4,0x193
+  082633CE8  4811D421             bl 0x82751108
+LAB_82633cec:
+  082633CEC  817F0010             lwz r11,0x10(r31)
+  082633CF0  2B0B0000             cmplwi cr6,r11,0x0
+  082633CF4  409A0030             bne cr6,0x82633d24
+  082633CF8  7FE3FB78             or r3,r31,r31
+  082633CFC  4BFFF745             bl 0x82633440
+  082633D00  2F030000             cmpwi cr6,r3,0x0
+  082633D04  409A0020             bne cr6,0x82633d24
+  082633D08  3D60820A             lis r11,-0x7df6
+  082633D0C  7FA6EB78             or r6,r29,r29
+  082633D10  38EBB910             subi r7,r11,0x46f0
+  082633D14  7FC3F378             or r3,r30,r30
+  082633D18  38A00000             li r5,0x0
+  082633D1C  38800194             li r4,0x194
+  082633D20  4811D3E9             bl 0x82751108
+LAB_82633d24:
+  082633D24  817F0010             lwz r11,0x10(r31)
+  082633D28  2B0B0000             cmplwi cr6,r11,0x0
+  082633D2C  419A000C             beq cr6,0x82633d38
+  082633D30  83CB0010             lwz r30,0x10(r11)
+  082633D34  48000008             b 0x82633d3c
+LAB_82633d38:
+  082633D38  3BC00000             li r30,0x0
+LAB_82633d3c:
+  082633D3C  807F0028             lwz r3,0x28(r31)
+  082633D40  2B030000             cmplwi cr6,r3,0x0
+  082633D44  419A000C             beq cr6,0x82633d50
+  082633D48  7FE4FB78             or r4,r31,r31
+  082633D4C  48001D8D             bl 0x82635ad8
+LAB_82633d50:
+  082633D50  7FE3FB78             or r3,r31,r31
+  082633D54  4BFFEC25             bl 0x82632978
+  082633D58  7FC4F378             or r4,r30,r30
+  082633D5C  4BFFED25             bl 0x82632a80
+  082633D60  38210070             addi r1,r1,0x70
+  082633D64  484592C8             b 0x82a8d02c
 
 ; 082632C58  dGeomSetBody  (physics/ode/src/collision_kernel.cpp:418)
   082632C58  7D8802A6             mfspr r12,LR
   082632C5C  4845A379             bl 0x82a8cfd4
+  082632C60  9421FF80             stwu r1,-0x80(r1)
+  082632C64  3D60820A             lis r11,-0x7df6
+  082632C68  3D408200             lis r10,-0x7e00
+  082632C6C  7C7F1B78             or r31,r3,r3
+  082632C70  7C9D2378             or r29,r4,r4
+  082632C74  2B030000             cmplwi cr6,r3,0x0
+  082632C78  3BCBB6C0             subi r30,r11,0x4940
+  082632C7C  3B6A0BDC             addi r27,r10,0xbdc
+  082632C80  409A0020             bne cr6,0x82632ca0
+  082632C84  3D60820A             lis r11,-0x7df6
+  082632C88  7F66DB78             or r6,r27,r27
+  082632C8C  38EBB7A0             subi r7,r11,0x4860
+  082632C90  7FC3F378             or r3,r30,r30
+  082632C94  38A00000             li r5,0x0
+  082632C98  388001A3             li r4,0x1a3
+  082632C9C  4811E46D             bl 0x82751108
+LAB_82632ca0:
+  082632CA0  815F0008             lwz r10,0x8(r31)
+  082632CA4  3D608200             lis r11,-0x7e00
+  082632CA8  5549077A             rlwinm r9,r10,0x0,0x1d,0x1d
+  082632CAC  3B8B0FD4             addi r28,r11,0xfd4
+  082632CB0  2F090000             cmpwi cr6,r9,0x0
+  082632CB4  409A0028             bne cr6,0x82632cdc
+  082632CB8  3D60820A             lis r11,-0x7df6
+  082632CBC  3D40820A             lis r10,-0x7df6
+  082632CC0  390BB820             subi r8,r11,0x47e0
+  082632CC4  38EAB804             subi r7,r10,0x47fc
+  082632CC8  7F86E378             or r6,r28,r28
+  082632CCC  7FC3F378             or r3,r30,r30
+  082632CD0  38A00000             li r5,0x0
+  082632CD4  388001A4             li r4,0x1a4
+  082632CD8  4811E431             bl 0x82751108
+LAB_82632cdc:
+  082632CDC  817F0028             lwz r11,0x28(r31)
+  082632CE0  2B0B0000             cmplwi cr6,r11,0x0
+  082632CE4  419A0034             beq cr6,0x82632d18
+  082632CE8  816B0060             lwz r11,0x60(r11)
+  082632CEC  2F0B0000             cmpwi cr6,r11,0x0
+  082632CF0  419A0028             beq cr6,0x82632d18
+  082632CF4  3D60820A             lis r11,-0x7df6
+  082632CF8  3D40820A             lis r10,-0x7df6
+  082632CFC  390BB7D8             subi r8,r11,0x4828
+  082632D00  38EAB7A4             subi r7,r10,0x485c
+  082632D04  7F86E378             or r6,r28,r28
+  082632D08  7FC3F378             or r3,r30,r30
+  082632D0C  38A00000             li r5,0x0
+  082632D10  388001A5             li r4,0x1a5
+  082632D14  4811E3F5             bl 0x82751108
+LAB_82632d18:
+  082632D18  2B1D0000             cmplwi cr6,r29,0x0
+  082632D1C  409A0020             bne cr6,0x82632d3c
+  082632D20  3D608202             lis r11,-0x7dfe
+  082632D24  7F66DB78             or r6,r27,r27
+  082632D28  38EB5C18             addi r7,r11,0x5c18
+  082632D2C  7FC3F378             or r3,r30,r30
+  082632D30  38A00000             li r5,0x0
+  082632D34  388001A6             li r4,0x1a6
+  082632D38  4811E3D1             bl 0x82751108
+LAB_82632d3c:
+  082632D3C  397D00E0             addi r11,r29,0xe0
+  082632D40  395D0100             addi r10,r29,0x100
+  082632D44  917F0018             stw r11,0x18(r31)
+  082632D48  7FE3FB78             or r3,r31,r31
+  082632D4C  915F001C             stw r10,0x1c(r31)
+  082632D50  48001AC1             bl 0x82634810
+  082632D54  817F0010             lwz r11,0x10(r31)
+  082632D58  7F0BE840             cmplw cr6,r11,r29
+  082632D5C  419A0024             beq cr6,0x82632d80
+  082632D60  2B0B0000             cmplwi cr6,r11,0x0
+  082632D64  419A000C             beq cr6,0x82632d70
+  082632D68  7FE3FB78             or r3,r31,r31
+  082632D6C  4BFFFC0D             bl 0x82632978
+LAB_82632d70:
+  082632D70  93BF0010             stw r29,0x10(r31)
+  082632D74  817D001C             lwz r11,0x1c(r29)
+  082632D78  917F0014             stw r11,0x14(r31)
+  082632D7C  93FD001C             stw r31,0x1c(r29)
+LAB_82632d80:
+  082632D80  38210080             addi r1,r1,0x80
+  082632D84  4845A2A0             b 0x82a8d024
 
 ; 082632D88  dGeomGetBody  (physics/ode/src/collision_kernel.cpp:438)
   082632D88  7D8802A6             mfspr r12,LR
@@ -493,30 +1051,450 @@ LAB_82632dc8:
 ; 082632DE0  dGeomSetPosition  (physics/ode/src/collision_kernel.cpp:445)
   082632DE0  7D8802A6             mfspr r12,LR
   082632DE4  4845A1F5             bl 0x82a8cfd8
+  082632DE8  DBA1FFC0             stfd f29,-0x40(r1)
+  082632DEC  DBC1FFC8             stfd f30,-0x38(r1)
+  082632DF0  DBE1FFD0             stfd f31,-0x30(r1)
+  082632DF4  9421FF70             stwu r1,-0x90(r1)
+  082632DF8  3D60820A             lis r11,-0x7df6
+  082632DFC  FFE00890             fmr f31,f1
+  082632E00  3D408200             lis r10,-0x7e00
+  082632E04  FFC01090             fmr f30,f2
+  082632E08  7C7F1B78             or r31,r3,r3
+  082632E0C  FFA01890             fmr f29,f3
+  082632E10  2B030000             cmplwi cr6,r3,0x0
+  082632E14  3BCBB6C0             subi r30,r11,0x4940
+  082632E18  3B8A0BDC             addi r28,r10,0xbdc
+  082632E1C  409A0020             bne cr6,0x82632e3c
+  082632E20  3D60820A             lis r11,-0x7df6
+  082632E24  7F86E378             or r6,r28,r28
+  082632E28  38EBB7A0             subi r7,r11,0x4860
+  082632E2C  7FC3F378             or r3,r30,r30
+  082632E30  38A00000             li r5,0x0
+  082632E34  388001BE             li r4,0x1be
+  082632E38  4811E2D1             bl 0x82751108
+LAB_82632e3c:
+  082632E3C  815F0008             lwz r10,0x8(r31)
+  082632E40  3D608200             lis r11,-0x7e00
+  082632E44  5549077A             rlwinm r9,r10,0x0,0x1d,0x1d
+  082632E48  3BAB0FD4             addi r29,r11,0xfd4
+  082632E4C  2F090000             cmpwi cr6,r9,0x0
+  082632E50  409A0028             bne cr6,0x82632e78
+  082632E54  3D60820A             lis r11,-0x7df6
+  082632E58  3D40820A             lis r10,-0x7df6
+  082632E5C  390BB820             subi r8,r11,0x47e0
+  082632E60  38EAB804             subi r7,r10,0x47fc
+  082632E64  7FA6EB78             or r6,r29,r29
+  082632E68  7FC3F378             or r3,r30,r30
+  082632E6C  38A00000             li r5,0x0
+  082632E70  388001BF             li r4,0x1bf
+  082632E74  4811E295             bl 0x82751108
+LAB_82632e78:
+  082632E78  817F0028             lwz r11,0x28(r31)
+  082632E7C  2B0B0000             cmplwi cr6,r11,0x0
+  082632E80  419A0034             beq cr6,0x82632eb4
+  082632E84  816B0060             lwz r11,0x60(r11)
+  082632E88  2F0B0000             cmpwi cr6,r11,0x0
+  082632E8C  419A0028             beq cr6,0x82632eb4
+  082632E90  3D60820A             lis r11,-0x7df6
+  082632E94  3D40820A             lis r10,-0x7df6
+  082632E98  390BB7D8             subi r8,r11,0x4828
+  082632E9C  38EAB7A4             subi r7,r10,0x485c
+  082632EA0  7FA6EB78             or r6,r29,r29
+  082632EA4  7FC3F378             or r3,r30,r30
+  082632EA8  38A00000             li r5,0x0
+  082632EAC  388001C0             li r4,0x1c0
+  082632EB0  4811E259             bl 0x82751108
+LAB_82632eb4:
+  082632EB4  817F0010             lwz r11,0x10(r31)
+  082632EB8  2B0B0000             cmplwi cr6,r11,0x0
+  082632EBC  409A0020             bne cr6,0x82632edc
+  082632EC0  3D60820A             lis r11,-0x7df6
+  082632EC4  7F86E378             or r6,r28,r28
+  082632EC8  38EBB838             subi r7,r11,0x47c8
+  082632ECC  7FC3F378             or r3,r30,r30
+  082632ED0  38A00000             li r5,0x0
+  082632ED4  388001C1             li r4,0x1c1
+  082632ED8  4811E231             bl 0x82751108
+LAB_82632edc:
+  082632EDC  807F0010             lwz r3,0x10(r31)
+  082632EE0  FC60E890             fmr f3,f29
+  082632EE4  FC40F090             fmr f2,f30
+  082632EE8  FC20F890             fmr f1,f31
+  082632EEC  480186DD             bl 0x8264b5c8
+  082632EF0  38210090             addi r1,r1,0x90
+  082632EF4  CBA1FFC0             lfd f29,-0x40(r1)
+  082632EF8  CBC1FFC8             lfd f30,-0x38(r1)
+  082632EFC  CBE1FFD0             lfd f31,-0x30(r1)
+  082632F00  4845A128             b 0x82a8d028
 
 ; 082632F08  dGeomSetRotation  (physics/ode/src/collision_kernel.cpp:457)
   082632F08  7D8802A6             mfspr r12,LR
   082632F0C  4845A0C9             bl 0x82a8cfd4
+  082632F10  9421FF80             stwu r1,-0x80(r1)
+  082632F14  3D60820A             lis r11,-0x7df6
+  082632F18  3D408200             lis r10,-0x7e00
+  082632F1C  7C7F1B78             or r31,r3,r3
+  082632F20  7C9B2378             or r27,r4,r4
+  082632F24  2B030000             cmplwi cr6,r3,0x0
+  082632F28  3BCBB6C0             subi r30,r11,0x4940
+  082632F2C  3B8A0BDC             addi r28,r10,0xbdc
+  082632F30  409A0020             bne cr6,0x82632f50
+  082632F34  3D60820A             lis r11,-0x7df6
+  082632F38  7F86E378             or r6,r28,r28
+  082632F3C  38EBB7A0             subi r7,r11,0x4860
+  082632F40  7FC3F378             or r3,r30,r30
+  082632F44  38A00000             li r5,0x0
+  082632F48  388001CA             li r4,0x1ca
+  082632F4C  4811E1BD             bl 0x82751108
+LAB_82632f50:
+  082632F50  2B1B0000             cmplwi cr6,r27,0x0
+  082632F54  409A0020             bne cr6,0x82632f74
+  082632F58  3D608205             lis r11,-0x7dfb
+  082632F5C  7F86E378             or r6,r28,r28
+  082632F60  38EB7474             addi r7,r11,0x7474
+  082632F64  7FC3F378             or r3,r30,r30
+  082632F68  38A00000             li r5,0x0
+  082632F6C  388001CB             li r4,0x1cb
+  082632F70  4811E199             bl 0x82751108
+LAB_82632f74:
+  082632F74  815F0008             lwz r10,0x8(r31)
+  082632F78  3D608200             lis r11,-0x7e00
+  082632F7C  5549077A             rlwinm r9,r10,0x0,0x1d,0x1d
+  082632F80  3BAB0FD4             addi r29,r11,0xfd4
+  082632F84  2F090000             cmpwi cr6,r9,0x0
+  082632F88  409A0028             bne cr6,0x82632fb0
+  082632F8C  3D60820A             lis r11,-0x7df6
+  082632F90  3D40820A             lis r10,-0x7df6
+  082632F94  390BB820             subi r8,r11,0x47e0
+  082632F98  38EAB804             subi r7,r10,0x47fc
+  082632F9C  7FA6EB78             or r6,r29,r29
+  082632FA0  7FC3F378             or r3,r30,r30
+  082632FA4  38A00000             li r5,0x0
+  082632FA8  388001CC             li r4,0x1cc
+  082632FAC  4811E15D             bl 0x82751108
+LAB_82632fb0:
+  082632FB0  817F0028             lwz r11,0x28(r31)
+  082632FB4  2B0B0000             cmplwi cr6,r11,0x0
+  082632FB8  419A0034             beq cr6,0x82632fec
+  082632FBC  816B0060             lwz r11,0x60(r11)
+  082632FC0  2F0B0000             cmpwi cr6,r11,0x0
+  082632FC4  419A0028             beq cr6,0x82632fec
+  082632FC8  3D60820A             lis r11,-0x7df6
+  082632FCC  3D40820A             lis r10,-0x7df6
+  082632FD0  390BB7D8             subi r8,r11,0x4828
+  082632FD4  38EAB7A4             subi r7,r10,0x485c
+  082632FD8  7FA6EB78             or r6,r29,r29
+  082632FDC  7FC3F378             or r3,r30,r30
+  082632FE0  38A00000             li r5,0x0
+  082632FE4  388001CD             li r4,0x1cd
+  082632FE8  4811E121             bl 0x82751108
+LAB_82632fec:
+  082632FEC  817F0010             lwz r11,0x10(r31)
+  082632FF0  2B0B0000             cmplwi cr6,r11,0x0
+  082632FF4  409A0020             bne cr6,0x82633014
+  082632FF8  3D60820A             lis r11,-0x7df6
+  082632FFC  7F86E378             or r6,r28,r28
+  082633000  38EBB838             subi r7,r11,0x47c8
+  082633004  7FC3F378             or r3,r30,r30
+  082633008  38A00000             li r5,0x0
+  08263300C  388001CE             li r4,0x1ce
+  082633010  4811E0F9             bl 0x82751108
+LAB_82633014:
+  082633014  7F64DB78             or r4,r27,r27
+  082633018  807F0010             lwz r3,0x10(r31)
+  08263301C  480186E5             bl 0x8264b700
+  082633020  38210080             addi r1,r1,0x80
+  082633024  4845A000             b 0x82a8d024
 
 ; 082633028  dGeomSetQuaternion  (physics/ode/src/collision_kernel.cpp:470)
   082633028  7D8802A6             mfspr r12,LR
   08263302C  48459FA9             bl 0x82a8cfd4
+  082633030  9421FF80             stwu r1,-0x80(r1)
+  082633034  3D60820A             lis r11,-0x7df6
+  082633038  3D408200             lis r10,-0x7e00
+  08263303C  7C7F1B78             or r31,r3,r3
+  082633040  7C9B2378             or r27,r4,r4
+  082633044  2B030000             cmplwi cr6,r3,0x0
+  082633048  3BCBB6C0             subi r30,r11,0x4940
+  08263304C  3B8A0BDC             addi r28,r10,0xbdc
+  082633050  409A0020             bne cr6,0x82633070
+  082633054  3D60820A             lis r11,-0x7df6
+  082633058  7F86E378             or r6,r28,r28
+  08263305C  38EBB7A0             subi r7,r11,0x4860
+  082633060  7FC3F378             or r3,r30,r30
+  082633064  38A00000             li r5,0x0
+  082633068  388001D7             li r4,0x1d7
+  08263306C  4811E09D             bl 0x82751108
+LAB_82633070:
+  082633070  2B1B0000             cmplwi cr6,r27,0x0
+  082633074  409A0020             bne cr6,0x82633094
+  082633078  3D60820A             lis r11,-0x7df6
+  08263307C  7F86E378             or r6,r28,r28
+  082633080  38EBB840             subi r7,r11,0x47c0
+  082633084  7FC3F378             or r3,r30,r30
+  082633088  38A00000             li r5,0x0
+  08263308C  388001D8             li r4,0x1d8
+  082633090  4811E079             bl 0x82751108
+LAB_82633094:
+  082633094  815F0008             lwz r10,0x8(r31)
+  082633098  3D608200             lis r11,-0x7e00
+  08263309C  5549077A             rlwinm r9,r10,0x0,0x1d,0x1d
+  0826330A0  3BAB0FD4             addi r29,r11,0xfd4
+  0826330A4  2F090000             cmpwi cr6,r9,0x0
+  0826330A8  409A0028             bne cr6,0x826330d0
+  0826330AC  3D60820A             lis r11,-0x7df6
+  0826330B0  3D40820A             lis r10,-0x7df6
+  0826330B4  390BB820             subi r8,r11,0x47e0
+  0826330B8  38EAB804             subi r7,r10,0x47fc
+  0826330BC  7FA6EB78             or r6,r29,r29
+  0826330C0  7FC3F378             or r3,r30,r30
+  0826330C4  38A00000             li r5,0x0
+  0826330C8  388001D9             li r4,0x1d9
+  0826330CC  4811E03D             bl 0x82751108
+LAB_826330d0:
+  0826330D0  817F0028             lwz r11,0x28(r31)
+  0826330D4  2B0B0000             cmplwi cr6,r11,0x0
+  0826330D8  419A0034             beq cr6,0x8263310c
+  0826330DC  816B0060             lwz r11,0x60(r11)
+  0826330E0  2F0B0000             cmpwi cr6,r11,0x0
+  0826330E4  419A0028             beq cr6,0x8263310c
+  0826330E8  3D60820A             lis r11,-0x7df6
+  0826330EC  3D40820A             lis r10,-0x7df6
+  0826330F0  390BB7D8             subi r8,r11,0x4828
+  0826330F4  38EAB7A4             subi r7,r10,0x485c
+  0826330F8  7FA6EB78             or r6,r29,r29
+  0826330FC  7FC3F378             or r3,r30,r30
+  082633100  38A00000             li r5,0x0
+  082633104  388001DA             li r4,0x1da
+  082633108  4811E001             bl 0x82751108
+LAB_8263310c:
+  08263310C  817F0010             lwz r11,0x10(r31)
+  082633110  2B0B0000             cmplwi cr6,r11,0x0
+  082633114  409A0020             bne cr6,0x82633134
+  082633118  3D60820A             lis r11,-0x7df6
+  08263311C  7F86E378             or r6,r28,r28
+  082633120  38EBB838             subi r7,r11,0x47c8
+  082633124  7FC3F378             or r3,r30,r30
+  082633128  38A00000             li r5,0x0
+  08263312C  388001DB             li r4,0x1db
+  082633130  4811DFD9             bl 0x82751108
+LAB_82633134:
+  082633134  7F64DB78             or r4,r27,r27
+  082633138  807F0010             lwz r3,0x10(r31)
+  08263313C  4801895D             bl 0x8264ba98
+  082633140  38210080             addi r1,r1,0x80
+  082633144  48459EE0             b 0x82a8d024
 
 ; 082633148  dGeomGetPosition  (physics/ode/src/collision_kernel.cpp:483)
   082633148  7D8802A6             mfspr r12,LR
   08263314C  48459E91             bl 0x82a8cfdc
+  082633150  9421FF90             stwu r1,-0x70(r1)
+  082633154  3D60820A             lis r11,-0x7df6
+  082633158  3D408200             lis r10,-0x7e00
+  08263315C  7C7F1B78             or r31,r3,r3
+  082633160  2B030000             cmplwi cr6,r3,0x0
+  082633164  3BCBB6C0             subi r30,r11,0x4940
+  082633168  3BAA0BDC             addi r29,r10,0xbdc
+  08263316C  409A0020             bne cr6,0x8263318c
+  082633170  3D60820A             lis r11,-0x7df6
+  082633174  7FA6EB78             or r6,r29,r29
+  082633178  38EBB7A0             subi r7,r11,0x4860
+  08263317C  7FC3F378             or r3,r30,r30
+  082633180  38A00000             li r5,0x0
+  082633184  388001E4             li r4,0x1e4
+  082633188  4811DF81             bl 0x82751108
+LAB_8263318c:
+  08263318C  817F0008             lwz r11,0x8(r31)
+  082633190  556A077A             rlwinm r10,r11,0x0,0x1d,0x1d
+  082633194  2F0A0000             cmpwi cr6,r10,0x0
+  082633198  409A002C             bne cr6,0x826331c4
+  08263319C  3D60820A             lis r11,-0x7df6
+  0826331A0  3D40820A             lis r10,-0x7df6
+  0826331A4  3D208200             lis r9,-0x7e00
+  0826331A8  390BB820             subi r8,r11,0x47e0
+  0826331AC  38EAB804             subi r7,r10,0x47fc
+  0826331B0  38C90FD4             addi r6,r9,0xfd4
+  0826331B4  7FC3F378             or r3,r30,r30
+  0826331B8  38A00000             li r5,0x0
+  0826331BC  388001E5             li r4,0x1e5
+  0826331C0  4811DF49             bl 0x82751108
+LAB_826331c4:
+  0826331C4  817F0018             lwz r11,0x18(r31)
+  0826331C8  2B0B0000             cmplwi cr6,r11,0x0
+  0826331CC  409A0020             bne cr6,0x826331ec
+  0826331D0  3D60820A             lis r11,-0x7df6
+  0826331D4  7FA6EB78             or r6,r29,r29
+  0826331D8  38EBB848             subi r7,r11,0x47b8
+  0826331DC  7FC3F378             or r3,r30,r30
+  0826331E0  38A00000             li r5,0x0
+  0826331E4  388001E6             li r4,0x1e6
+  0826331E8  4811DF21             bl 0x82751108
+LAB_826331ec:
+  0826331EC  807F0018             lwz r3,0x18(r31)
+  0826331F0  38210070             addi r1,r1,0x70
+  0826331F4  48459E38             b 0x82a8d02c
 
 ; 0826331F8  dGeomGetRotation  (physics/ode/src/collision_kernel.cpp:493)
   0826331F8  7D8802A6             mfspr r12,LR
   0826331FC  48459DE1             bl 0x82a8cfdc
+  082633200  9421FF90             stwu r1,-0x70(r1)
+  082633204  3D60820A             lis r11,-0x7df6
+  082633208  3D408200             lis r10,-0x7e00
+  08263320C  7C7F1B78             or r31,r3,r3
+  082633210  2B030000             cmplwi cr6,r3,0x0
+  082633214  3BCBB6C0             subi r30,r11,0x4940
+  082633218  3BAA0BDC             addi r29,r10,0xbdc
+  08263321C  409A0020             bne cr6,0x8263323c
+  082633220  3D60820A             lis r11,-0x7df6
+  082633224  7FA6EB78             or r6,r29,r29
+  082633228  38EBB7A0             subi r7,r11,0x4860
+  08263322C  7FC3F378             or r3,r30,r30
+  082633230  38A00000             li r5,0x0
+  082633234  388001EE             li r4,0x1ee
+  082633238  4811DED1             bl 0x82751108
+LAB_8263323c:
+  08263323C  817F0008             lwz r11,0x8(r31)
+  082633240  556A077A             rlwinm r10,r11,0x0,0x1d,0x1d
+  082633244  2F0A0000             cmpwi cr6,r10,0x0
+  082633248  409A002C             bne cr6,0x82633274
+  08263324C  3D60820A             lis r11,-0x7df6
+  082633250  3D40820A             lis r10,-0x7df6
+  082633254  3D208200             lis r9,-0x7e00
+  082633258  390BB820             subi r8,r11,0x47e0
+  08263325C  38EAB804             subi r7,r10,0x47fc
+  082633260  38C90FD4             addi r6,r9,0xfd4
+  082633264  7FC3F378             or r3,r30,r30
+  082633268  38A00000             li r5,0x0
+  08263326C  388001EF             li r4,0x1ef
+  082633270  4811DE99             bl 0x82751108
+LAB_82633274:
+  082633274  817F001C             lwz r11,0x1c(r31)
+  082633278  2B0B0000             cmplwi cr6,r11,0x0
+  08263327C  409A0020             bne cr6,0x8263329c
+  082633280  3D60820A             lis r11,-0x7df6
+  082633284  7FA6EB78             or r6,r29,r29
+  082633288  38EBB850             subi r7,r11,0x47b0
+  08263328C  7FC3F378             or r3,r30,r30
+  082633290  38A00000             li r5,0x0
+  082633294  388001F0             li r4,0x1f0
+  082633298  4811DE71             bl 0x82751108
+LAB_8263329c:
+  08263329C  807F001C             lwz r3,0x1c(r31)
+  0826332A0  38210070             addi r1,r1,0x70
+  0826332A4  48459D88             b 0x82a8d02c
 
 ; 0826332A8  dGeomGetQuaternion  (physics/ode/src/collision_kernel.cpp:503)
   0826332A8  7D8802A6             mfspr r12,LR
   0826332AC  48459D2D             bl 0x82a8cfd8
+  0826332B0  9421FF80             stwu r1,-0x80(r1)
+  0826332B4  3D60820A             lis r11,-0x7df6
+  0826332B8  3D408200             lis r10,-0x7e00
+  0826332BC  7C7F1B78             or r31,r3,r3
+  0826332C0  7C9D2378             or r29,r4,r4
+  0826332C4  2B030000             cmplwi cr6,r3,0x0
+  0826332C8  3BCBB6C0             subi r30,r11,0x4940
+  0826332CC  3B8A0BDC             addi r28,r10,0xbdc
+  0826332D0  409A0020             bne cr6,0x826332f0
+  0826332D4  3D60820A             lis r11,-0x7df6
+  0826332D8  7F86E378             or r6,r28,r28
+  0826332DC  38EBB7A0             subi r7,r11,0x4860
+  0826332E0  7FC3F378             or r3,r30,r30
+  0826332E4  38A00000             li r5,0x0
+  0826332E8  388001F8             li r4,0x1f8
+  0826332EC  4811DE1D             bl 0x82751108
+LAB_826332f0:
+  0826332F0  817F0008             lwz r11,0x8(r31)
+  0826332F4  556A077A             rlwinm r10,r11,0x0,0x1d,0x1d
+  0826332F8  2F0A0000             cmpwi cr6,r10,0x0
+  0826332FC  409A002C             bne cr6,0x82633328
+  082633300  3D60820A             lis r11,-0x7df6
+  082633304  3D40820A             lis r10,-0x7df6
+  082633308  3D208200             lis r9,-0x7e00
+  08263330C  390BB820             subi r8,r11,0x47e0
+  082633310  38EAB804             subi r7,r10,0x47fc
+  082633314  38C90FD4             addi r6,r9,0xfd4
+  082633318  7FC3F378             or r3,r30,r30
+  08263331C  38A00000             li r5,0x0
+  082633320  388001F9             li r4,0x1f9
+  082633324  4811DDE5             bl 0x82751108
+LAB_82633328:
+  082633328  817F0010             lwz r11,0x10(r31)
+  08263332C  2B0B0000             cmplwi cr6,r11,0x0
+  082633330  409A0020             bne cr6,0x82633350
+  082633334  3D60820A             lis r11,-0x7df6
+  082633338  7F86E378             or r6,r28,r28
+  08263333C  38EBB838             subi r7,r11,0x47c8
+  082633340  7FC3F378             or r3,r30,r30
+  082633344  38A00000             li r5,0x0
+  082633348  388001FA             li r4,0x1fa
+  08263334C  4811DDBD             bl 0x82751108
+LAB_82633350:
+  082633350  807F0010             lwz r3,0x10(r31)
+  082633354  4801561D             bl 0x82648970
+  082633358  C0030000             lfs f0,0x0(r3)
+  08263335C  D01D0000             stfs f0,0x0(r29)
+  082633360  C1A30004             lfs f13,0x4(r3)
+  082633364  D1BD0004             stfs f13,0x4(r29)
+  082633368  C1830008             lfs f12,0x8(r3)
+  08263336C  D19D0008             stfs f12,0x8(r29)
+  082633370  C163000C             lfs f11,0xc(r3)
+  082633374  D17D000C             stfs f11,0xc(r29)
+  082633378  38210080             addi r1,r1,0x80
+  08263337C  48459CAC             b 0x82a8d028
 
 ; 082633380  dGeomGetAABB  (physics/ode/src/collision_kernel.cpp:517)
   082633380  7D8802A6             mfspr r12,LR
   082633384  48459C55             bl 0x82a8cfd8
+  082633388  9421FF80             stwu r1,-0x80(r1)
+  08263338C  3D60820A             lis r11,-0x7df6
+  082633390  3D408200             lis r10,-0x7e00
+  082633394  7C7F1B78             or r31,r3,r3
+  082633398  7C9C2378             or r28,r4,r4
+  08263339C  2B030000             cmplwi cr6,r3,0x0
+  0826333A0  3BCBB6C0             subi r30,r11,0x4940
+  0826333A4  3BAA0BDC             addi r29,r10,0xbdc
+  0826333A8  409A0020             bne cr6,0x826333c8
+  0826333AC  3D60820A             lis r11,-0x7df6
+  0826333B0  7FA6EB78             or r6,r29,r29
+  0826333B4  38EBB7A0             subi r7,r11,0x4860
+  0826333B8  7FC3F378             or r3,r30,r30
+  0826333BC  38A00000             li r5,0x0
+  0826333C0  38800206             li r4,0x206
+  0826333C4  4811DD45             bl 0x82751108
+LAB_826333c8:
+  0826333C8  2B1C0000             cmplwi cr6,r28,0x0
+  0826333CC  409A0020             bne cr6,0x826333ec
+  0826333D0  3D60820A             lis r11,-0x7df6
+  0826333D4  7FA6EB78             or r6,r29,r29
+  0826333D8  38EBB858             subi r7,r11,0x47a8
+  0826333DC  7FC3F378             or r3,r30,r30
+  0826333E0  38A00000             li r5,0x0
+  0826333E4  38800207             li r4,0x207
+  0826333E8  4811DD21             bl 0x82751108
+LAB_826333ec:
+  0826333EC  817F0008             lwz r11,0x8(r31)
+  0826333F0  556A07BC             rlwinm r10,r11,0x0,0x1e,0x1e
+  0826333F4  2F0A0000             cmpwi cr6,r10,0x0
+  0826333F8  419A0024             beq cr6,0x8263341c
+  0826333FC  817F0000             lwz r11,0x0(r31)
+  082633400  7FE3FB78             or r3,r31,r31
+  082633404  814B0004             lwz r10,0x4(r11)
+  082633408  7D4903A6             mtspr CTR,r10
+  08263340C  4E800421             bctrl
+  082633410  813F0008             lwz r9,0x8(r31)
+  082633414  552807FA             rlwinm r8,r9,0x0,0x1f,0x1d
+  082633418  911F0008             stw r8,0x8(r31)
+LAB_8263341c:
+  08263341C  39200006             li r9,0x6
+  082633420  397F0028             addi r11,r31,0x28
+  082633424  395CFFFC             subi r10,r28,0x4
+  082633428  7D2903A6             mtspr CTR,r9
+LAB_8263342c:
+  08263342C  852B0004             lwzu r9,0x4(r11)
+  082633430  952A0004             stwu r9,0x4(r10)
+  082633434  4200FFF8             bdnz 0x8263342c
+  082633438  38210080             addi r1,r1,0x80
+  08263343C  48459BEC             b 0x82a8d028
 
 ; 082633440  dGeomIsSpace  (physics/ode/src/collision_kernel.cpp:526)
   082633440  7D8802A6             mfspr r12,LR
@@ -603,10 +1581,82 @@ LAB_82633548:
 ; 082633560  dGeomSetCategoryBits  (physics/ode/src/collision_kernel.cpp:547)
   082633560  7D8802A6             mfspr r12,LR
   082633564  48459A79             bl 0x82a8cfdc
+  082633568  9421FF90             stwu r1,-0x70(r1)
+  08263356C  3D60820A             lis r11,-0x7df6
+  082633570  7C7F1B78             or r31,r3,r3
+  082633574  7C9E2378             or r30,r4,r4
+  082633578  2B030000             cmplwi cr6,r3,0x0
+  08263357C  3BABB6C0             subi r29,r11,0x4940
+  082633580  409A0024             bne cr6,0x826335a4
+  082633584  3D60820A             lis r11,-0x7df6
+  082633588  3D408200             lis r10,-0x7e00
+  08263358C  38EBB7A0             subi r7,r11,0x4860
+  082633590  38CA0BDC             addi r6,r10,0xbdc
+  082633594  7FA3EB78             or r3,r29,r29
+  082633598  38A00000             li r5,0x0
+  08263359C  38800224             li r4,0x224
+  0826335A0  4811DB69             bl 0x82751108
+LAB_826335a4:
+  0826335A4  817F0028             lwz r11,0x28(r31)
+  0826335A8  2B0B0000             cmplwi cr6,r11,0x0
+  0826335AC  419A0038             beq cr6,0x826335e4
+  0826335B0  816B0060             lwz r11,0x60(r11)
+  0826335B4  2F0B0000             cmpwi cr6,r11,0x0
+  0826335B8  419A002C             beq cr6,0x826335e4
+  0826335BC  3D60820A             lis r11,-0x7df6
+  0826335C0  3D40820A             lis r10,-0x7df6
+  0826335C4  3D208200             lis r9,-0x7e00
+  0826335C8  390BB7D8             subi r8,r11,0x4828
+  0826335CC  38EAB7A4             subi r7,r10,0x485c
+  0826335D0  38C90FD4             addi r6,r9,0xfd4
+  0826335D4  7FA3EB78             or r3,r29,r29
+  0826335D8  38A00000             li r5,0x0
+  0826335DC  38800225             li r4,0x225
+  0826335E0  4811DB29             bl 0x82751108
+LAB_826335e4:
+  0826335E4  93DF0044             stw r30,0x44(r31)
+  0826335E8  38210070             addi r1,r1,0x70
+  0826335EC  48459A40             b 0x82a8d02c
 
 ; 0826335F0  dGeomSetCollideBits  (physics/ode/src/collision_kernel.cpp:555)
   0826335F0  7D8802A6             mfspr r12,LR
   0826335F4  484599E9             bl 0x82a8cfdc
+  0826335F8  9421FF90             stwu r1,-0x70(r1)
+  0826335FC  3D60820A             lis r11,-0x7df6
+  082633600  7C7F1B78             or r31,r3,r3
+  082633604  7C9E2378             or r30,r4,r4
+  082633608  2B030000             cmplwi cr6,r3,0x0
+  08263360C  3BABB6C0             subi r29,r11,0x4940
+  082633610  409A0024             bne cr6,0x82633634
+  082633614  3D60820A             lis r11,-0x7df6
+  082633618  3D408200             lis r10,-0x7e00
+  08263361C  38EBB7A0             subi r7,r11,0x4860
+  082633620  38CA0BDC             addi r6,r10,0xbdc
+  082633624  7FA3EB78             or r3,r29,r29
+  082633628  38A00000             li r5,0x0
+  08263362C  3880022C             li r4,0x22c
+  082633630  4811DAD9             bl 0x82751108
+LAB_82633634:
+  082633634  817F0028             lwz r11,0x28(r31)
+  082633638  2B0B0000             cmplwi cr6,r11,0x0
+  08263363C  419A0038             beq cr6,0x82633674
+  082633640  816B0060             lwz r11,0x60(r11)
+  082633644  2F0B0000             cmpwi cr6,r11,0x0
+  082633648  419A002C             beq cr6,0x82633674
+  08263364C  3D60820A             lis r11,-0x7df6
+  082633650  3D40820A             lis r10,-0x7df6
+  082633654  3D208200             lis r9,-0x7e00
+  082633658  390BB7D8             subi r8,r11,0x4828
+  08263365C  38EAB7A4             subi r7,r10,0x485c
+  082633660  38C90FD4             addi r6,r9,0xfd4
+  082633664  7FA3EB78             or r3,r29,r29
+  082633668  38A00000             li r5,0x0
+  08263366C  3880022D             li r4,0x22d
+  082633670  4811DA99             bl 0x82751108
+LAB_82633674:
+  082633674  93DF0048             stw r30,0x48(r31)
+  082633678  38210070             addi r1,r1,0x70
+  08263367C  484599B0             b 0x82a8d02c
 
 ; 082633680  dGeomGetCategoryBits  (physics/ode/src/collision_kernel.cpp:563)
   082633680  7D8802A6             mfspr r12,LR
@@ -729,6 +1779,13 @@ LAB_826337d0:
   082633824  38A00000             li r5,0x0
   082633828  3880024E             li r4,0x24e
   08263382C  4811D8DD             bl 0x82751108
+  082633830  811F0008             lwz r8,0x8(r31)
+  082633834  5503EFFE             rlwinm r3,r8,0x1d,0x1f,0x1f
+  082633838  38210060             addi r1,r1,0x60
+  08263383C  8181FFF8             lwz r12,-0x8(r1)
+  082633840  7D8803A6             mtspr LR,r12
+  082633844  EBE1FFF0             ld r31,-0x10(r1)
+  082633848  4E800020             blr
 LAB_8263384c:
   08263384C  817F0008             lwz r11,0x8(r31)
   082633850  5563EFFE             rlwinm r3,r11,0x1d,0x1f,0x1f
@@ -741,6 +1798,59 @@ LAB_8263384c:
 ; 082634240  dxUserGeom::dxUserGeom  (physics/ode/src/collision_kernel.cpp:602)
   082634240  7D8802A6             mfspr r12,LR
   082634244  48458D91             bl 0x82a8cfd4
+  082634248  9421FF80             stwu r1,-0x80(r1)
+  08263424C  3964FFFD             subi r11,r4,0x3
+  082634250  3D4083AF             lis r10,-0x7c51
+  082634254  5569103A             rlwinm r9,r11,0x2,0x0,0x1d
+  082634258  3BAAE8F8             subi r29,r10,0x1708
+  08263425C  7D6B4A14             add r11,r11,r9
+  082634260  395D0010             addi r10,r29,0x10
+  082634264  557C103A             rlwinm r28,r11,0x2,0x0,0x1d
+  082634268  7C9F2378             or r31,r4,r4
+  08263426C  7CA42B78             or r4,r5,r5
+  082634270  7C7E1B78             or r30,r3,r3
+  082634274  7CBC50AE             lbzx r5,r28,r10
+  082634278  4BFFFEA9             bl 0x82634120
+  08263427C  3D20820A             lis r9,-0x7df6
+  082634280  3D60820A             lis r11,-0x7df6
+  082634284  3909BA00             subi r8,r9,0x4600
+  082634288  2F1F0003             cmpwi cr6,r31,0x3
+  08263428C  911E0000             stw r8,0x0(r30)
+  082634290  3B6BB6C0             subi r27,r11,0x4940
+  082634294  4198000C             blt cr6,0x826342a0
+  082634298  2F1F0008             cmpwi cr6,r31,0x8
+  08263429C  40990028             ble cr6,0x826342c4
+LAB_826342a0:
+  0826342A0  3D60820A             lis r11,-0x7df6
+  0826342A4  7F63DB78             or r3,r27,r27
+  0826342A8  38CBB9B8             subi r6,r11,0x4648
+  0826342AC  39200008             li r9,0x8
+  0826342B0  39000003             li r8,0x3
+  0826342B4  7FE7FB78             or r7,r31,r31
+  0826342B8  38A00000             li r5,0x0
+  0826342BC  3880025D             li r4,0x25d
+  0826342C0  4811CE49             bl 0x82751108
+LAB_826342c4:
+  0826342C4  93FE0004             stw r31,0x4(r30)
+  0826342C8  7FFCE82E             lwzx r31,r28,r29
+  0826342CC  2B1F0010             cmplwi cr6,r31,0x10
+  0826342D0  40990024             ble cr6,0x826342f4
+  0826342D4  3D60820A             lis r11,-0x7df6
+  0826342D8  7F63DB78             or r3,r27,r27
+  0826342DC  38CBB98C             subi r6,r11,0x4674
+  0826342E0  7FE8FB78             or r8,r31,r31
+  0826342E4  38E00010             li r7,0x10
+  0826342E8  38A00000             li r5,0x0
+  0826342EC  38800261             li r4,0x261
+  0826342F0  4811CE19             bl 0x82751108
+LAB_826342f4:
+  0826342F4  7FE5FB78             or r5,r31,r31
+  0826342F8  38800000             li r4,0x0
+  0826342FC  387E004C             addi r3,r30,0x4c
+  082634300  484591A1             bl 0x82a8d4a0
+  082634304  7FC3F378             or r3,r30,r30
+  082634308  38210080             addi r1,r1,0x80
+  08263430C  48458D18             b 0x82a8d024
 
 ; 082633868  dxUserGeom::computeAABB  (physics/ode/src/collision_kernel.cpp:615)
   082633868  81630004             lwz r11,0x4(r3)
@@ -785,10 +1895,173 @@ LAB_826338cc:
 ; 082633D68  ODE_GeomGetAAContainedBoxInternal  (physics/ode/src/collision_kernel.cpp:637)
   082633D68  7D8802A6             mfspr r12,LR
   082633D6C  48459271             bl 0x82a8cfdc
+  082633D70  DBE1FFD8             stfd f31,-0x28(r1)
+  082633D74  9421FF70             stwu r1,-0x90(r1)
+  082633D78  3D60820A             lis r11,-0x7df6
+  082633D7C  7C7F1B78             or r31,r3,r3
+  082633D80  7C9D2378             or r29,r4,r4
+  082633D84  2B030000             cmplwi cr6,r3,0x0
+  082633D88  3BCBB6C0             subi r30,r11,0x4940
+  082633D8C  409A0024             bne cr6,0x82633db0
+  082633D90  3D60820A             lis r11,-0x7df6
+  082633D94  3D408200             lis r10,-0x7e00
+  082633D98  38EBB7A0             subi r7,r11,0x4860
+  082633D9C  38CA0BDC             addi r6,r10,0xbdc
+  082633DA0  7FC3F378             or r3,r30,r30
+  082633DA4  38A00000             li r5,0x0
+  082633DA8  3880021D             li r4,0x21d
+  082633DAC  4811D35D             bl 0x82751108
+LAB_82633db0:
+  082633DB0  80FF0004             lwz r7,0x4(r31)
+  082633DB4  2B070001             cmplwi cr6,r7,0x1
+  082633DB8  41980068             blt cr6,0x82633e20
+  082633DBC  419A004C             beq cr6,0x82633e08
+  082633DC0  2F070003             cmpwi cr6,r7,0x3
+  082633DC4  4198000C             blt cr6,0x82633dd0
+  082633DC8  2F070008             cmpwi cr6,r7,0x8
+  082633DCC  40990024             ble cr6,0x82633df0
+LAB_82633dd0:
+  082633DD0  3D60820A             lis r11,-0x7df6
+  082633DD4  7FC3F378             or r3,r30,r30
+  082633DD8  38CBB930             subi r6,r11,0x46d0
+  082633DDC  39200008             li r9,0x8
+  082633DE0  39000003             li r8,0x3
+  082633DE4  38A00000             li r5,0x0
+  082633DE8  38800292             li r4,0x292
+  082633DEC  4811D31D             bl 0x82751108
+LAB_82633df0:
+  082633DF0  7FA4EB78             or r4,r29,r29
+  082633DF4  7FE3FB78             or r3,r31,r31
+  082633DF8  4BFF1EE1             bl 0x82625cd8
+  082633DFC  38210090             addi r1,r1,0x90
+  082633E00  CBE1FFD8             lfd f31,-0x28(r1)
+  082633E04  48459228             b 0x82a8d02c
+LAB_82633e08:
+  082633E08  7FA4EB78             or r4,r29,r29
+  082633E0C  7FE3FB78             or r3,r31,r31
+  082633E10  48005621             bl 0x82639430
+  082633E14  38210090             addi r1,r1,0x90
+  082633E18  CBE1FFD8             lfd f31,-0x28(r1)
+  082633E1C  48459210             b 0x82a8d02c
+LAB_82633e20:
+  082633E20  38810050             addi r4,r1,0x50
+  082633E24  7FE3FB78             or r3,r31,r31
+  082633E28  48002971             bl 0x82636798
+  082633E2C  C0410054             lfs f2,0x54(r1)
+  082633E30  C0210050             lfs f1,0x50(r1)
+  082633E34  3D608202             lis r11,-0x7dfe
+  082633E38  EDA20828             fsubs f13,f2,f1
+  082633E3C  C0610058             lfs f3,0x58(r1)
+  082633E40  C00B6864             lfs f0,0x6864(r11)
+  082633E44  FD8D106E             fsel f12,f13,f1,f2
+  082633E48  ED636028             fsubs f11,f3,f12
+  082633E4C  FFEB1B2E             fsel f31,f11,f12,f3
+  082633E50  FF1F0000             fcmpu cr6,f31,f0
+  082633E54  4199004C             bgt cr6,0x82633ea0
+  082633E58  D8610028             stfd f3,0x28(r1)
+  082633E5C  E8C10028             ld r6,0x28(r1)
+  082633E60  D8410020             stfd f2,0x20(r1)
+  082633E64  E8A10020             ld r5,0x20(r1)
+  082633E68  D8210018             stfd f1,0x18(r1)
+  082633E6C  E8810018             ld r4,0x18(r1)
+  082633E70  3D608203             lis r11,-0x7dfd
+  082633E74  386B13F4             addi r3,r11,0x13f4
+  082633E78  4816C129             bl 0x8279ffa0
+  082633E7C  3D40820A             lis r10,-0x7df6
+  082633E80  3D208200             lis r9,-0x7e00
+  082633E84  7C681B78             or r8,r3,r3
+  082633E88  38EA9334             subi r7,r10,0x6ccc
+  082633E8C  38C90FD4             addi r6,r9,0xfd4
+  082633E90  38A00000             li r5,0x0
+  082633E94  38800288             li r4,0x288
+  082633E98  7FC3F378             or r3,r30,r30
+  082633E9C  4811D26D             bl 0x82751108
+LAB_82633ea0:
+  082633EA0  3D608200             lis r11,-0x7e00
+  082633EA4  C00B1C94             lfs f0,0x1c94(r11)
+  082633EA8  EC1F0032             fmuls f0,f31,f0
+  082633EAC  D01D000C             stfs f0,0xc(r29)
+  082633EB0  D01D0010             stfs f0,0x10(r29)
+  082633EB4  D01D0014             stfs f0,0x14(r29)
+  082633EB8  38210090             addi r1,r1,0x90
+  082633EBC  CBE1FFD8             lfd f31,-0x28(r1)
+  082633EC0  4845916C             b 0x82a8d02c
 
 ; 082634328  dCreateGeomClass  (physics/ode/src/collision_kernel.cpp:668)
   082634328  7D8802A6             mfspr r12,LR
   08263432C  48458CAD             bl 0x82a8cfd8
+  082634330  9421FF80             stwu r1,-0x80(r1)
+  082634334  3D60820A             lis r11,-0x7df6
+  082634338  3D408200             lis r10,-0x7e00
+  08263433C  7C7E1B78             or r30,r3,r3
+  082634340  2B030000             cmplwi cr6,r3,0x0
+  082634344  3BABB6C0             subi r29,r11,0x4940
+  082634348  3B8A0FD4             addi r28,r10,0xfd4
+  08263434C  419A001C             beq cr6,0x82634368
+  082634350  81630004             lwz r11,0x4(r3)
+  082634354  2B0B0000             cmplwi cr6,r11,0x0
+  082634358  419A0010             beq cr6,0x82634368
+  08263435C  81630008             lwz r11,0x8(r3)
+  082634360  2B0B0000             cmplwi cr6,r11,0x0
+  082634364  409A0028             bne cr6,0x8263438c
+LAB_82634368:
+  082634368  3D60820A             lis r11,-0x7df6
+  08263436C  3D40820A             lis r10,-0x7df6
+  082634370  390BBAEC             subi r8,r11,0x4514
+  082634374  38EABAD0             subi r7,r10,0x4530
+  082634378  7F86E378             or r6,r28,r28
+  08263437C  7FA3EB78             or r3,r29,r29
+  082634380  38A00000             li r5,0x0
+  082634384  3880029F             li r4,0x29f
+  082634388  4811CD81             bl 0x82751108
+LAB_8263438c:
+  08263438C  3D6083AF             lis r11,-0x7c51
+  082634390  3BEBE8F8             subi r31,r11,0x1708
+  082634394  817F0078             lwz r11,0x78(r31)
+  082634398  2F0B0006             cmpwi cr6,r11,0x6
+  08263439C  4198002C             blt cr6,0x826343c8
+  0826343A0  3D60820A             lis r11,-0x7df6
+  0826343A4  3D40820A             lis r10,-0x7df6
+  0826343A8  390BBA88             subi r8,r11,0x4578
+  0826343AC  38EABA64             subi r7,r10,0x459c
+  0826343B0  7F86E378             or r6,r28,r28
+  0826343B4  7FA3EB78             or r3,r29,r29
+  0826343B8  38A00000             li r5,0x0
+  0826343BC  388002A0             li r4,0x2a0
+  0826343C0  4811CD49             bl 0x82751108
+  0826343C4  817F0078             lwz r11,0x78(r31)
+LAB_826343c8:
+  0826343C8  811E0000             lwz r8,0x0(r30)
+  0826343CC  2B080010             cmplwi cr6,r8,0x10
+  0826343D0  40990024             ble cr6,0x826343f4
+  0826343D4  3D60820A             lis r11,-0x7df6
+  0826343D8  7FA3EB78             or r3,r29,r29
+  0826343DC  38CBBA10             subi r6,r11,0x45f0
+  0826343E0  38E00010             li r7,0x10
+  0826343E4  38A00000             li r5,0x0
+  0826343E8  388002A1             li r4,0x2a1
+  0826343EC  4811CD1D             bl 0x82751108
+  0826343F0  817F0078             lwz r11,0x78(r31)
+LAB_826343f4:
+  0826343F4  5569103A             rlwinm r9,r11,0x2,0x0,0x1d
+  0826343F8  39400005             li r10,0x5
+  0826343FC  7D2B4A14             add r9,r11,r9
+  082634400  391EFFFC             subi r8,r30,0x4
+  082634404  5529103A             rlwinm r9,r9,0x2,0x0,0x1d
+  082634408  7D29FA14             add r9,r9,r31
+  08263440C  7D4903A6             mtspr CTR,r10
+  082634410  3949FFFC             subi r10,r9,0x4
+LAB_82634414:
+  082634414  85280004             lwzu r9,0x4(r8)
+  082634418  952A0004             stwu r9,0x4(r10)
+  08263441C  4200FFF8             bdnz 0x82634414
+  082634420  3BCB0003             addi r30,r11,0x3
+  082634424  396B0001             addi r11,r11,0x1
+  082634428  917F0078             stw r11,0x78(r31)
+  08263442C  4BFFFB65             bl 0x82633f90
+  082634430  7FC3F378             or r3,r30,r30
+  082634434  38210080             addi r1,r1,0x80
+  082634438  48458BF0             b 0x82a8d028
 
 ; 0826338D8  ODE_GeomGetClassData  (physics/ode/src/collision_kernel.cpp:686)
   0826338D8  7D8802A6             mfspr r12,LR
@@ -841,10 +2114,146 @@ LAB_82633954:
 ; 082634440  ODE_GeomCustomInit  (physics/ode/src/collision_kernel.cpp:702)
   082634440  7D8802A6             mfspr r12,LR
   082634444  48458B8D             bl 0x82a8cfd0
+  082634448  9421FF70             stwu r1,-0x90(r1)
+  08263444C  3D60820A             lis r11,-0x7df6
+  082634450  3D408200             lis r10,-0x7e00
+  082634454  7C7F1B78             or r31,r3,r3
+  082634458  7C9D2378             or r29,r4,r4
+  08263445C  7CBC2B78             or r28,r5,r5
+  082634460  7CDA3378             or r26,r6,r6
+  082634464  2B030000             cmplwi cr6,r3,0x0
+  082634468  3BCBB6C0             subi r30,r11,0x4940
+  08263446C  3B6A0BDC             addi r27,r10,0xbdc
+  082634470  409A0020             bne cr6,0x82634490
+  082634474  3D608209             lis r11,-0x7df7
+  082634478  7F66DB78             or r6,r27,r27
+  08263447C  38EB7CD0             addi r7,r11,0x7cd0
+  082634480  7FC3F378             or r3,r30,r30
+  082634484  38A00000             li r5,0x0
+  082634488  388002BF             li r4,0x2bf
+  08263448C  4811CC7D             bl 0x82751108
+LAB_82634490:
+  082634490  2F1D0003             cmpwi cr6,r29,0x3
+  082634494  4198000C             blt cr6,0x826344a0
+  082634498  2F1D0008             cmpwi cr6,r29,0x8
+  08263449C  40990028             ble cr6,0x826344c4
+LAB_826344a0:
+  0826344A0  3D60820A             lis r11,-0x7df6
+  0826344A4  7FC3F378             or r3,r30,r30
+  0826344A8  38CBBB30             subi r6,r11,0x44d0
+  0826344AC  39200008             li r9,0x8
+  0826344B0  39000003             li r8,0x3
+  0826344B4  7FA7EB78             or r7,r29,r29
+  0826344B8  38A00000             li r5,0x0
+  0826344BC  388002C0             li r4,0x2c0
+  0826344C0  4811CC49             bl 0x82751108
+LAB_826344c4:
+  0826344C4  38600017             li r3,0x17
+  0826344C8  481733F9             bl 0x827a78c0
+  0826344CC  2B1C0000             cmplwi cr6,r28,0x0
+  0826344D0  409A0020             bne cr6,0x826344f0
+  0826344D4  3D608209             lis r11,-0x7df7
+  0826344D8  7F66DB78             or r6,r27,r27
+  0826344DC  38EB2F7C             addi r7,r11,0x2f7c
+  0826344E0  7FC3F378             or r3,r30,r30
+  0826344E4  38A00000             li r5,0x0
+  0826344E8  388002C7             li r4,0x2c7
+  0826344EC  4811CC1D             bl 0x82751108
+LAB_826344f0:
+  0826344F0  817C0064             lwz r11,0x64(r28)
+  0826344F4  2F0B0000             cmpwi cr6,r11,0x0
+  0826344F8  419A0020             beq cr6,0x82634518
+  0826344FC  3D60820A             lis r11,-0x7df6
+  082634500  7F66DB78             or r6,r27,r27
+  082634504  38EBBB14             subi r7,r11,0x44ec
+  082634508  7FC3F378             or r3,r30,r30
+  08263450C  38A00000             li r5,0x0
+  082634510  388002C8             li r4,0x2c8
+  082634514  4811CBF5             bl 0x82751108
+LAB_82634518:
+  082634518  39600001             li r11,0x1
+  08263451C  2B1F0000             cmplwi cr6,r31,0x0
+  082634520  917C0064             stw r11,0x64(r28)
+  082634524  419A0018             beq cr6,0x8263453c
+  082634528  7F46D378             or r6,r26,r26
+  08263452C  7F85E378             or r5,r28,r28
+  082634530  7FA4EB78             or r4,r29,r29
+  082634534  7FE3FB78             or r3,r31,r31
+  082634538  4BFFFD09             bl 0x82634240
+LAB_8263453c:
+  08263453C  817C0064             lwz r11,0x64(r28)
+  082634540  2F0B0000             cmpwi cr6,r11,0x0
+  082634544  409A0020             bne cr6,0x82634564
+  082634548  3D60820A             lis r11,-0x7df6
+  08263454C  7F66DB78             or r6,r27,r27
+  082634550  38EBBAFC             subi r7,r11,0x4504
+  082634554  7FC3F378             or r3,r30,r30
+  082634558  38A00000             li r5,0x0
+  08263455C  388002CF             li r4,0x2cf
+  082634560  4811CBA9             bl 0x82751108
+LAB_82634564:
+  082634564  39600000             li r11,0x0
+  082634568  38600017             li r3,0x17
+  08263456C  917C0064             stw r11,0x64(r28)
+  082634570  481733B9             bl 0x827a7928
+  082634574  38210090             addi r1,r1,0x90
+  082634578  48458AA8             b 0x82a8d020
 
 ; 082634580  dInitUserGeom  (physics/ode/src/collision_kernel.cpp:730)
   082634580  7D8802A6             mfspr r12,LR
   082634584  48458A51             bl 0x82a8cfd4
+  082634588  9421FF80             stwu r1,-0x80(r1)
+  08263458C  3D60820A             lis r11,-0x7df6
+  082634590  7C7F1B78             or r31,r3,r3
+  082634594  7C9E2378             or r30,r4,r4
+  082634598  7CBC2B78             or r28,r5,r5
+  08263459C  7CDB3378             or r27,r6,r6
+  0826345A0  2B030000             cmplwi cr6,r3,0x0
+  0826345A4  3BABB6C0             subi r29,r11,0x4940
+  0826345A8  409A0024             bne cr6,0x826345cc
+  0826345AC  3D608209             lis r11,-0x7df7
+  0826345B0  3D408200             lis r10,-0x7e00
+  0826345B4  38EB7CD0             addi r7,r11,0x7cd0
+  0826345B8  38CA0BDC             addi r6,r10,0xbdc
+  0826345BC  7FA3EB78             or r3,r29,r29
+  0826345C0  38A00000             li r5,0x0
+  0826345C4  388002DB             li r4,0x2db
+  0826345C8  4811CB41             bl 0x82751108
+LAB_826345cc:
+  0826345CC  2F1E0003             cmpwi cr6,r30,0x3
+  0826345D0  4198000C             blt cr6,0x826345dc
+  0826345D4  2F1E0008             cmpwi cr6,r30,0x8
+  0826345D8  40990028             ble cr6,0x82634600
+LAB_826345dc:
+  0826345DC  3D60820A             lis r11,-0x7df6
+  0826345E0  7FA3EB78             or r3,r29,r29
+  0826345E4  38CBBB30             subi r6,r11,0x44d0
+  0826345E8  39200008             li r9,0x8
+  0826345EC  39000003             li r8,0x3
+  0826345F0  7FC7F378             or r7,r30,r30
+  0826345F4  38A00000             li r5,0x0
+  0826345F8  388002DC             li r4,0x2dc
+  0826345FC  4811CB0D             bl 0x82751108
+LAB_82634600:
+  082634600  2B1F0000             cmplwi cr6,r31,0x0
+  082634604  419A0018             beq cr6,0x8263461c
+  082634608  7F66DB78             or r6,r27,r27
+  08263460C  7F85E378             or r5,r28,r28
+  082634610  7FC4F378             or r4,r30,r30
+  082634614  7FE3FB78             or r3,r31,r31
+  082634618  4BFFFC29             bl 0x82634240
+LAB_8263461c:
+  08263461C  38210080             addi r1,r1,0x80
+  082634620  48458A04             b 0x82a8d024
+
+; 082633980  dCloseODE  (physics/ode/src/collision_kernel.cpp:742)
+  082633980  3D2083AF             lis r9,-0x7c51
+  082633984  39600000             li r11,0x0
+  082633988  3909E970             subi r8,r9,0x1690
+  08263398C  39400000             li r10,0x0
+  082633990  9149E970             stw r10,-0x1690(r9)
+  082633994  91680004             stw r11,0x4(r8)
+  082633998  4E800020             blr
 
 ; 0826339A0  ODE_GeomGetFlags  (physics/ode/src/collision_kernel.cpp:748)
   0826339A0  80630008             lwz r3,0x8(r3)

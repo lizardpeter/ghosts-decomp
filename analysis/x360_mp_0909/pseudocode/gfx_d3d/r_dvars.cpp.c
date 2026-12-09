@@ -116,7 +116,6 @@ void R_RegisterDvars(void)
   uVar2 = R_GetTrilinearWindow(3);
   iVar1 = R_FindTrilinearWindowID();
   if (iVar1 != 3) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8224e1f0,0x714,0,0xffffffff82000c0c,0xffffffff8224e240);
   }
   DAT_84a7d81c = Dvar_RegisterFloat(uVar2,0,0x3ff0000000000000,0xffffffff8224e0f0);

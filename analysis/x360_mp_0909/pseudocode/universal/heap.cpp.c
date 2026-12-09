@@ -15,11 +15,29 @@ void HeapBlockHeader_Init(undefined4 *param_1,undefined4 param_2,undefined4 para
 
 // 082930FC8  HeapBlockHeader_GetBlockHeader  (universal/heap.cpp:82)
 
-void HeapBlockHeader_GetBlockHeader(void)
+int * HeapBlockHeader_GetBlockHeader(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  int iVar2;
+  int *piVar3;
+  
+  iVar1 = FUN_82c7e528();
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff821ffef8,0x57,0,0xffffffff82000c0c,0xffffffff821ffef0);
+  }
+  iVar2 = iVar1 - *(int *)(iVar1 + -4);
+  piVar3 = (int *)(iVar2 + -0x10);
+  if (piVar3 == (int *)0x0) {
+    MyAssertHandler(0xffffffff821ffef8,0x5b,0,0xffffffff82000c0c,0xffffffff821ffee8);
+  }
+  if (*piVar3 == 0) {
+    MyAssertHandler(0xffffffff821ffef8,0x5c,0,0xffffffff82000c0c,0xffffffff821ffed4);
+  }
+  if (*(int *)(iVar2 + -4) != *(int *)(iVar1 + -4)) {
+    MyAssertHandler(0xffffffff821ffef8,0x5d,0,0xffffffff82000c0c,0xffffffff821ffeb4);
+  }
+  return piVar3;
 }
 
 
@@ -29,7 +47,6 @@ int HeapBlockHeader_GetAllocatedAddr(int param_1)
 
 {
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821ffef8,0x65,0,0xffffffff82000c0c,0xffffffff821fff48);
   }
   return *(int *)(param_1 + 0xc) + param_1 + 0x10;
@@ -42,7 +59,6 @@ longlong HeapBlockHeader_GetFootprintSize(int param_1)
 
 {
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821ffef8,0x6d,0,0xffffffff82000c0c,0xffffffff821fff48);
   }
   return (ulonglong)*(uint *)(param_1 + 0xc) + (ulonglong)*(uint *)(param_1 + 4) + 0x10;
@@ -51,21 +67,40 @@ longlong HeapBlockHeader_GetFootprintSize(int param_1)
 
 // 082931160  HeapBlockHeader_GetNextBlockHeader  (universal/heap.cpp:115)
 
-void HeapBlockHeader_GetNextBlockHeader(void)
+int HeapBlockHeader_GetNextBlockHeader(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  
+  iVar1 = FUN_82c7e528();
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff821ffef8,0x74,0,0xffffffff82000c0c,0xffffffff821fff48);
+    MyAssertHandler(0xffffffff821ffef8,0x65,0,0xffffffff82000c0c,0xffffffff821fff48);
+  }
+  return *(int *)(iVar1 + 0xc) + *(int *)(iVar1 + 4) + iVar1 + 0x10;
 }
 
 
 // 082931E48  HeapBlockHeader_SetPadSize  (universal/heap.cpp:122)
 
-void HeapBlockHeader_SetPadSize(void)
+void HeapBlockHeader_SetPadSize(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  
+  iVar1 = FUN_82c7e528();
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff821ffef8,0x7b,0,0xffffffff82000c0c,0xffffffff821fff48);
+  }
+  *(int *)(iVar1 + 0xc) = (int)param_2;
+  if ((param_2 & 0xffffffff) != 0) {
+    if ((param_2 & 0xffffffff) < 4) {
+      MyAssertHandler(0xffffffff821ffef8,0x83,0,0xffffffff82000c0c,0xffffffff82200214);
+    }
+    iVar1 = HeapBlockHeader_GetAllocatedAddr(iVar1);
+    *(int *)(iVar1 + -4) = (int)param_2;
+  }
+  return;
 }
 
 
@@ -78,7 +113,6 @@ void HeapBlockHeader_TrashAllocateBlock(int param_1)
   uint uVar2;
   
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821ffef8,0x65,0,0xffffffff82000c0c,0xffffffff821fff48);
   }
   uVar2 = 0;
@@ -103,7 +137,6 @@ void HeapBlockHeader_TrashFreeBlock(int param_1)
   uint uVar2;
   
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821ffef8,0x65,0,0xffffffff82000c0c,0xffffffff821fff48);
   }
   uVar2 = 0;
@@ -134,11 +167,23 @@ void HeapBlockHeader_TrashFreeBlockHeader(undefined4 *param_1)
 
 // 082931320  HeapRegion_Init  (universal/heap.cpp:213)
 
-void HeapRegion_Init(void)
+void HeapRegion_Init(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int *piVar1;
+  
+  piVar1 = (int *)FUN_82c7e524();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821ffef8,0xd6,0,0xffffffff82000c0c,0xffffffff821fff58);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821ffef8,0xd7,0,0xffffffff82000c0c,0xffffffff8200cfdc);
+  }
+  *piVar1 = (int)param_2;
+  piVar1[2] = 0;
+  piVar1[1] = (int)param_2 + (int)param_3;
+  piVar1[3] = 0;
+  return;
 }
 
 
@@ -147,28 +192,131 @@ void HeapRegion_Init(void)
 void HeapRegion_Shutdown(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  
+  iVar1 = FUN_82c7e52c();
+  if (*(int *)(iVar1 + 8) != 0) {
+    MyAssertHandler(0xffffffff821ffef8,0xe4,0,0xffffffff82000c0c,0xffffffff821fff98);
+  }
+  if (*(int *)(iVar1 + 0xc) != 0) {
+    MyAssertHandler(0xffffffff821ffef8,0xe5,0,0xffffffff82000c0c,0xffffffff821fff64);
+  }
+  return;
 }
 
 
 // 082931428  HeapRegion_RegisterHeap  (universal/heap.cpp:234)
 
-void HeapRegion_RegisterHeap(void)
+void HeapRegion_RegisterHeap(undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  uint uVar1;
+  undefined4 *puVar2;
+  
+  puVar2 = (undefined4 *)FUN_82c7e528();
+  uVar1 = *(int *)(param_2 + 4) >> 1 & 1;
+  if (1 < uVar1) {
+    MyAssertHandler(0xffffffff821ffef8,0xec,0,0xffffffff8220001c,uVar1,2);
+  }
+  if (puVar2[uVar1 + 2] != 0) {
+    MyAssertHandler(0xffffffff821ffef8,0xee,0,0xffffffff82001044,0xffffffff821fffd0,
+                    0xffffffff821ffff4);
+  }
+  puVar2[uVar1 + 2] = param_2;
+  if (*(int *)(param_2 + 4) == 1) {
+    *(undefined4 *)(param_2 + 8) = *puVar2;
+  }
+  else {
+    *(undefined4 *)(param_2 + 8) = puVar2[1];
+  }
+  return;
+}
+
+
+// 0829314E8  HeapRegion_UnregisterHeap  (universal/heap.cpp:247)
+
+void HeapRegion_UnregisterHeap(undefined8 param_1,ulonglong param_2)
+
+{
+  int iVar1;
+  uint uVar2;
+  int iVar3;
+  
+  iVar3 = FUN_82c7e528();
+  uVar2 = *(int *)((int)param_2 + 4) >> 1 & 1;
+  if (1 < uVar2) {
+    MyAssertHandler(0xffffffff821ffef8,0xf9,0,0xffffffff8220001c,uVar2,2);
+  }
+  iVar1 = (uVar2 + 2) * 4;
+  if ((ulonglong)*(uint *)(iVar1 + iVar3) == (param_2 & 0xffffffff)) {
+    *(undefined4 *)(iVar1 + iVar3) = 0;
+  }
+  else {
+    MyAssertHandler(0xffffffff821ffef8,0xfb,0,0xffffffff82001044,0xffffffff8220005c,
+                    0xffffffff82200080);
+    *(undefined4 *)(iVar1 + iVar3) = 0;
+  }
+  return;
 }
 
 
 // 082931ED8  HeapRegion_Allocate  (universal/heap.cpp:258)
 
-void HeapRegion_Allocate(void)
+ulonglong HeapRegion_Allocate(undefined8 param_1,ulonglong param_2,undefined8 param_3,
+                             ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  int iVar1;
+  uint uVar2;
+  uint *puVar3;
+  ulonglong uVar4;
+  ulonglong uVar5;
+  uint uVar6;
+  
+  puVar3 = (uint *)FUN_82c7e520();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821ffef8,0x109,0,0xffffffff82000c0c,0xffffffff822000b8);
+  }
+  iVar1 = (int)param_2;
+  uVar2 = *(int *)(iVar1 + 4) >> 1 & 1;
+  if (1 < uVar2) {
+    MyAssertHandler(0xffffffff821ffef8,0x10e,0,0xffffffff8220001c,uVar2,2);
+  }
+  if ((ulonglong)puVar3[uVar2 + 2] != (param_2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff821ffef8,0x10f,0,0xffffffff82001044,0xffffffff8220005c,
+                    0xffffffff82200228);
+  }
+  uVar5 = (longlong)*(int *)(iVar1 + 4) * (longlong)(int)param_3 + (ulonglong)*(uint *)(iVar1 + 8);
+  if (puVar3[(uVar2 ^ 1) + 2] == 0) {
+    if (uVar2 != 0) {
+      uVar6 = *puVar3;
+      goto LAB_8293200c;
+    }
+    uVar6 = puVar3[1];
+  }
+  else {
+    uVar6 = *(uint *)(puVar3[(uVar2 ^ 1) + 2] + 8);
+    if (uVar2 != 0) {
+LAB_8293200c:
+      uVar4 = uVar5;
+      if ((ulonglong)uVar6 <= (uVar5 & 0xffffffff)) goto LAB_82932018;
+      goto LAB_82931fd0;
+    }
+  }
+  uVar4 = (ulonglong)*(uint *)(iVar1 + 8);
+  if ((uVar5 & 0xffffffff) <= (ulonglong)uVar6) {
+LAB_82932018:
+    *(int *)(iVar1 + 8) = (int)uVar5;
+    return uVar4;
+  }
+LAB_82931fd0:
+  if ((param_4 & 0xff) == 0) {
+    uVar5 = 0;
+  }
+  else {
+    uVar5 = Heap_FailedToAllocate(param_3);
+  }
+  return uVar5;
 }
 
 
@@ -193,7 +341,6 @@ longlong HeapRegion_MemAvailable(uint *param_1)
     uVar2 = *(uint *)(param_1[3] + 8);
   }
   if ((ulonglong)uVar2 < (ulonglong)uVar1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821ffef8,0x167,0,0xffffffff82000c0c,0xffffffff82200248);
   }
   return (ulonglong)uVar2 - (ulonglong)uVar1;
@@ -208,7 +355,6 @@ void HeapRegion_UpdateMinFree(int param_1)
   undefined8 uVar1;
   
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821ffef8,0x16e,0,0xffffffff82000c0c,0xffffffff82200254);
   }
   uVar1 = HeapRegion_MemAvailable(param_1);
@@ -224,11 +370,32 @@ void HeapRegion_UpdateMinFree(int param_1)
 
 // 082932150  Heap_Init  (universal/heap.cpp:384)
 
-void Heap_Init(void)
+void Heap_Init(undefined8 param_1,ulonglong param_2,undefined4 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  undefined4 *puVar1;
+  undefined4 uVar2;
+  
+  puVar1 = (undefined4 *)FUN_82c7e524();
+  if (puVar1 == (undefined4 *)0x0) {
+    MyAssertHandler(0xffffffff821ffef8,0x181,0,0xffffffff82000c0c,0xffffffff822000b8);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821ffef8,0x182,0,0xffffffff82000c0c,0xffffffff82200264);
+  }
+  *puVar1 = (int)param_2;
+  puVar1[1] = param_3;
+  puVar1[2] = 0;
+  puVar1[3] = 0;
+  puVar1[4] = 0;
+  puVar1[5] = 0;
+  puVar1[6] = 0;
+  puVar1[7] = 0;
+  puVar1[8] = 0;
+  uVar2 = HeapRegion_MemAvailable(param_2);
+  puVar1[9] = uVar2;
+  HeapRegion_RegisterHeap(*puVar1,puVar1);
+  return;
 }
 
 
@@ -237,8 +404,26 @@ void Heap_Init(void)
 void Heap_Shutdown(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int *piVar1;
+  
+  piVar1 = (int *)FUN_82c7e52c();
+  if (piVar1 == (int *)0x0) {
+    MyAssertHandler(0xffffffff821ffef8,0x196,0,0xffffffff82000c0c,0xffffffff822000b8);
+  }
+  if (*piVar1 == 0) {
+    MyAssertHandler(0xffffffff821ffef8,0x197,0,0xffffffff82000c0c,0xffffffff822000a0);
+  }
+  HeapRegion_UnregisterHeap(*piVar1,piVar1);
+  *piVar1 = 0;
+  piVar1[2] = 0;
+  piVar1[3] = 0;
+  piVar1[4] = 0;
+  piVar1[5] = 0;
+  piVar1[6] = 0;
+  piVar1[7] = 0;
+  piVar1[8] = 0;
+  piVar1[9] = 0;
+  return;
 }
 
 
@@ -267,20 +452,16 @@ undefined8 Heap_Allocate(undefined8 param_1,ulonglong param_2,ulonglong param_3,
   
   piVar5 = (int *)FUN_82c7e504();
   if (piVar5 == (int *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821ffef8,0x1a9,0,0xffffffff82000c0c,0xffffffff822000b8);
   }
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821ffef8,0x1aa,0,0xffffffff82000c0c,0xffffffff8220088c);
   }
   if ((param_3 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821ffef8,0x1ab,0,0xffffffff82000c0c,0xffffffff8220087c);
   }
   uVar10 = param_3 - 1;
   if ((uVar10 & param_3 & 0xffffffff) != 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821ffef8,0x1ac,0,0xffffffff82000c0c,0xffffffff8200cfa8);
   }
   uVar14 = (ulonglong)(uint)piVar5[3];
@@ -299,7 +480,6 @@ undefined8 Heap_Allocate(undefined8 param_1,ulonglong param_2,ulonglong param_3,
       }
       uVar1 = *puVar3;
       if (((uVar1 < *(uint *)*piVar5) || (((uint *)*piVar5)[1] <= uVar1)) && (uVar1 != 0)) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff821ffef8,0x1df,0,0xffffffff82000c0c,0xffffffff822007d8);
       }
       uVar12 = uVar14;
@@ -316,26 +496,22 @@ undefined8 Heap_Allocate(undefined8 param_1,ulonglong param_2,ulonglong param_3,
       }
       *piVar16 = (int)piVar5;
       if (piVar5[5] == 0) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff821ffef8,500,0,0xffffffff82000c0c,0xffffffff82200128);
       }
       piVar5[5] = piVar5[5] + -1;
       piVar5[4] = piVar5[4] + 1;
       if ((uint)piVar5[7] < (uint)piVar16[1]) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff821ffef8,0x1f8,0,0xffffffff82000c0c,0xffffffff822007ac);
       }
       iVar2 = piVar5[7];
       iVar6 = piVar16[1];
       piVar5[7] = iVar2 - iVar6;
       if ((uint)(iVar2 - iVar6) < 0x10) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff821ffef8,0x1fa,0,0xffffffff82000c0c,0xffffffff8220077c);
       }
       piVar5[7] = piVar5[7] + -0x10;
       piVar5[6] = piVar16[1] + piVar5[6] + 0x10;
       if (piVar16[3] != 0) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff821ffef8,0x1ff,0,0xffffffff82000c0c,0xffffffff82200760);
       }
       uVar1 = piVar16[1];
@@ -355,13 +531,11 @@ undefined8 Heap_Allocate(undefined8 param_1,ulonglong param_2,ulonglong param_3,
       }
       else {
         if ((ulonglong)uVar1 < (uVar10 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff821ffef8,0x216,0,0xffffffff82000c0c,0xffffffff82200738);
         }
         uVar1 = piVar16[1];
         piVar16[1] = (int)(uVar1 - uVar10);
         if ((uVar1 - uVar10 & 0xffffffff) < uVar8) {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff821ffef8,0x218,0,0xffffffff82000c0c,0xffffffff82200718);
         }
         HeapBlockHeader_SetPadSize(uVar15,uVar10);
@@ -410,8 +584,9 @@ LAB_82932de0:
     Heap_MutationChecks(piVar5);
     if ((param_4 & 0xff) != 0) {
       uVar4 = va(0xffffffff822006ec,uVar8);
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff821ffef8,0x269,0,uVar4);
+      uVar4 = va(0xffffffff822001c8,uVar8);
+      MyAssertHandler(0xffffffff821ffef8,0x3d0,0,uVar4);
     }
     uVar4 = 0;
   }
@@ -438,27 +613,22 @@ ulonglong Heap_Reallocate(undefined8 param_1,ulonglong param_2,ulonglong param_3
   
   uVar1 = FUN_82c7e514();
   if ((uVar1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821ffef8,0x27a,0,0xffffffff82000c0c,0xffffffff822000b8);
   }
   if ((param_4 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821ffef8,0x27b,0,0xffffffff82000c0c,0xffffffff8200cfd0);
   }
   if ((param_3 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821ffef8,0x27c,0,0xffffffff82000c0c,0xffffffff821c142c);
   }
   uVar3 = 0;
   if ((param_2 & 0xffffffff) != 0) {
     puVar2 = (uint *)HeapBlockHeader_GetBlockHeader(param_2);
     if (puVar2[2] != 0xcf801fe1) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff821ffef8,0x283,0,0xffffffff82001044,0xffffffff8220096c,
                       0xffffffff8220099c);
     }
     if ((ulonglong)*puVar2 != (uVar1 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff821ffef8,0x284,0,0xffffffff82000c0c,0xffffffff82200948);
     }
     uVar3 = (ulonglong)puVar2[1];
@@ -466,7 +636,6 @@ ulonglong Heap_Reallocate(undefined8 param_1,ulonglong param_2,ulonglong param_3
   if (uVar3 == (param_3 & 0xffffffff)) {
     uVar1 = param_2;
     if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff821ffef8,0x292,0,0xffffffff82000c0c,0xffffffff821ffee8);
     }
   }
@@ -485,51 +654,108 @@ ulonglong Heap_Reallocate(undefined8 param_1,ulonglong param_2,ulonglong param_3
       Heap_Free(param_2);
     }
   }
-  if ((uVar1 & param_4 - 1 & 0xffffffff) == 0) {
-    return uVar1;
+  if ((uVar1 & param_4 - 1 & 0xffffffff) != 0) {
+    MyAssertHandler(0xffffffff821ffef8,0x2b6,0,0xffffffff82000c0c,0xffffffff82200908);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff821ffef8,0x2b6,0,0xffffffff82000c0c,0xffffffff82200908);
+  return uVar1;
 }
 
 
 // 082932F08  Heap_Free  (universal/heap.cpp:700)
 
-void Heap_Free(void)
+undefined4 Heap_Free(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined4 uVar1;
+  ulonglong uVar2;
+  undefined4 *puVar3;
+  
+  uVar2 = FUN_82c7e528();
+  if ((uVar2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821ffef8,0x2bd,0,0xffffffff82000c0c,0xffffffff821ffef0);
+  }
+  puVar3 = (undefined4 *)HeapBlockHeader_GetBlockHeader(uVar2);
+  uVar1 = *puVar3;
+  if (puVar3[2] == -0x2198e33d) {
+    MyAssertHandler(0xffffffff821ffef8,0x2c2,0,0xffffffff82001044,0xffffffff822008b0,
+                    0xffffffff822008dc);
+  }
+  if (puVar3[2] != -0x307fe01f) {
+    MyAssertHandler(0xffffffff821ffef8,0x2c3,0,0xffffffff82001044,0xffffffff822000c0,
+                    0xffffffff82200898);
+  }
+  Heap_FreeBlock(*puVar3,puVar3);
+  Heap_MutationChecks(uVar1);
+  return uVar1;
 }
 
 
 // 082932FF0  Heap_CheckedFree  (universal/heap.cpp:718)
 
-void Heap_CheckedFree(void)
+void Heap_CheckedFree(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  int iVar2;
+  
+  iVar1 = FUN_82c7e528();
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff821ffef8,0x2cf,0,0xffffffff82000c0c,0xffffffff822000b8);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821ffef8,0x2d0,0,0xffffffff82000c0c,0xffffffff821ffef0);
+  }
+  iVar2 = Heap_Free(param_2);
+  if (iVar2 != iVar1) {
+    MyAssertHandler(0xffffffff821ffef8,0x2d9,0,0xffffffff82000c0c,0xffffffff822008f4);
+  }
+  return;
 }
 
 
 // 082931640  Heap_GetAllocationSize  (universal/heap.cpp:734)
 
-void Heap_GetAllocationSize(void)
+undefined4 Heap_GetAllocationSize(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  ulonglong uVar1;
+  int iVar2;
+  
+  uVar1 = FUN_82c7e52c();
+  if ((uVar1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821ffef8,0x2df,0,0xffffffff82000c0c,0xffffffff821ffef0);
+  }
+  iVar2 = HeapBlockHeader_GetBlockHeader(uVar1);
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff821ffef8,0x2e2,0,0xffffffff82000c0c,0xffffffff822000f0);
+  }
+  if (*(int *)(iVar2 + 8) != -0x307fe01f) {
+    MyAssertHandler(0xffffffff821ffef8,0x2e3,0,0xffffffff82000c0c,0xffffffff822000c0);
+  }
+  return *(undefined4 *)(iVar2 + 4);
 }
 
 
 // 0829316F0  Heap_GetAllocationFootprint  (universal/heap.cpp:745)
 
-void Heap_GetAllocationFootprint(void)
+longlong Heap_GetAllocationFootprint(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  ulonglong uVar1;
+  int iVar2;
+  
+  uVar1 = FUN_82c7e52c();
+  if ((uVar1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821ffef8,0x2ea,0,0xffffffff82000c0c,0xffffffff821ffef0);
+  }
+  iVar2 = HeapBlockHeader_GetBlockHeader(uVar1);
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff821ffef8,0x2ed,0,0xffffffff82000c0c,0xffffffff822000f0);
+  }
+  if (*(int *)(iVar2 + 8) != -0x307fe01f) {
+    MyAssertHandler(0xffffffff821ffef8,0x2ee,0,0xffffffff82000c0c,0xffffffff822000c0);
+  }
+  return (ulonglong)*(uint *)(iVar2 + 0xc) + (ulonglong)*(uint *)(iVar2 + 4) + 0x10;
 }
 
 
@@ -565,7 +791,6 @@ longlong Heap_GetTotalFree(undefined4 *param_1)
   longlong lVar1;
   
   if (param_1 == (undefined4 *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821ffef8,0x311,0,0xffffffff82000c0c,0xffffffff822000b8);
   }
   lVar1 = HeapRegion_MemAvailable(*param_1);
@@ -591,12 +816,10 @@ void Heap_FreeBlock(undefined8 param_1,ulonglong param_2)
   
   piVar7 = (int *)FUN_82c7e510();
   if (piVar7 == (int *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821ffef8,799,0,0xffffffff82000c0c,0xffffffff822000b8);
   }
   if (*piVar7 != 0) {
     if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff821ffef8,0x327,0,0xffffffff82000c0c,0xffffffff822001bc);
     }
     puVar2 = (undefined4 *)param_2;
@@ -608,19 +831,16 @@ void Heap_FreeBlock(undefined8 param_1,ulonglong param_2)
     piVar7[5] = piVar7[5] + 1;
     piVar7[7] = piVar7[7] + puVar2[1] + 0x10;
     if (piVar7[4] == 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff821ffef8,0x33d,0,0xffffffff82000c0c,0xffffffff822001a0);
     }
     piVar7[4] = piVar7[4] + -1;
     if ((uint)piVar7[6] < (uint)puVar2[1]) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff821ffef8,0x33f,0,0xffffffff82000c0c,0xffffffff82200174);
     }
     iVar8 = piVar7[6];
     iVar1 = puVar2[1];
     piVar7[6] = iVar8 - iVar1;
     if ((uint)(iVar8 - iVar1) < 0x10) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff821ffef8,0x341,0,0xffffffff82000c0c,0xffffffff82200144);
     }
     piVar7[6] = piVar7[6] + -0x10;
@@ -637,7 +857,6 @@ void Heap_FreeBlock(undefined8 param_1,ulonglong param_2)
       iVar8 = HeapBlockHeader_GetFootprintSize(uVar5);
       puVar2[1] = iVar8 + puVar2[1];
       if (piVar7[5] == 0) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff821ffef8,0x35d,0,0xffffffff82000c0c,0xffffffff82200128);
       }
       piVar7[5] = piVar7[5] + -1;
@@ -658,7 +877,6 @@ void Heap_FreeBlock(undefined8 param_1,ulonglong param_2)
         puVar10[1] = iVar8 + puVar10[1];
         *puVar10 = *puVar2;
         if (piVar7[5] == 0) {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff821ffef8,0x36e,0,0xffffffff82000c0c,0xffffffff82200128);
         }
         piVar7[5] = piVar7[5] + -1;
@@ -685,12 +903,10 @@ void Heap_FreeBlock(undefined8 param_1,ulonglong param_2)
       iVar8 = HeapBlockHeader_GetFootprintSize(param_2);
       piVar7[2] = piVar7[2] - iVar8 * piVar7[1];
       if (piVar7[5] == 0) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff821ffef8,0x39c,0,0xffffffff82000c0c,0xffffffff82200128);
       }
       piVar7[5] = piVar7[5] + -1;
       if ((uint)piVar7[7] < (uint)piVar3[1]) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff821ffef8,0x3a0,0,0xffffffff82000c0c,0xffffffff822000fc);
       }
       piVar7[7] = (piVar7[7] - piVar3[1]) + -0x10;
@@ -707,12 +923,10 @@ void Heap_FreeBlock(undefined8 param_1,ulonglong param_2)
         piVar7[2] = piVar7[2] - iVar8 * piVar7[1];
         piVar7[3] = *piVar3;
         if (piVar7[5] == 0) {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff821ffef8,0x3b2,0,0xffffffff82000c0c,0xffffffff82200128);
         }
         piVar7[5] = piVar7[5] + -1;
         if ((uint)piVar7[7] < (uint)piVar3[1]) {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff821ffef8,0x3b6,0,0xffffffff82000c0c,0xffffffff822000fc);
         }
         piVar7[7] = (piVar7[7] - piVar3[1]) + -0x10;
@@ -736,7 +950,6 @@ void Heap_UpdateMinFree(int param_1,int param_2)
   uint uVar1;
   
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821ffef8,0x3c4,0,0xffffffff82000c0c,0xffffffff822000b8);
   }
   uVar1 = *(int *)(param_1 + 0x1c) + param_2;
@@ -749,14 +962,14 @@ void Heap_UpdateMinFree(int param_1,int param_2)
 
 // 082931C98  Heap_FailedToAllocate  (universal/heap.cpp:975)
 
-void Heap_FailedToAllocate(undefined8 param_1)
+undefined8 Heap_FailedToAllocate(undefined8 param_1)
 
 {
   undefined8 uVar1;
   
   uVar1 = va(0xffffffff822001c8,param_1);
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff821ffef8,0x3d0,0,uVar1);
+  return 0;
 }
 
 
@@ -786,11 +999,40 @@ int Heap_GetMaxUsedAddress(int *param_1)
 
 // 082931D20  Heap_ExistsInFreeList  (universal/heap.cpp:1016)
 
-void Heap_ExistsInFreeList(void)
+undefined8 Heap_ExistsInFreeList(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  uint *puVar1;
+  ulonglong uVar2;
+  int iVar3;
+  
+  iVar3 = FUN_82c7e520();
+  if (iVar3 == 0) {
+    MyAssertHandler(0xffffffff821ffef8,0x3fb,0,0xffffffff82000c0c,0xffffffff822000b8);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821ffef8,0x3fc,0,0xffffffff82000c0c,0xffffffff82200204);
+  }
+  puVar1 = *(uint **)(iVar3 + 0xc);
+  while( true ) {
+    uVar2 = ZEXT48(puVar1);
+    if (uVar2 == 0) {
+      return 0;
+    }
+    if ((param_2 & 0xffffffff) == uVar2) break;
+    if (uVar2 < (param_2 & 0xffffffff)) {
+      if (uVar2 == 0) {
+        MyAssertHandler(0xffffffff821ffef8,0x74,0,0xffffffff82000c0c,0xffffffff821fff48);
+        MyAssertHandler(0xffffffff821ffef8,0x65,0,0xffffffff82000c0c,0xffffffff821fff48);
+      }
+      if ((param_2 & 0xffffffff) <
+          ((ulonglong)puVar1[3] + (ulonglong)puVar1[1] + uVar2 + 0x10 & 0xffffffff)) {
+        MyAssertHandler(0xffffffff821ffef8,0x40b,0,0xffffffff82000c0c,0xffffffff822001e4);
+      }
+    }
+    puVar1 = (uint *)*puVar1;
+  }
+  return 1;
 }
 
 
@@ -814,7 +1056,6 @@ void Heap_MutationChecks(void)
   
   piVar4 = (int *)FUN_82c7e4f4();
   if (piVar4 == (int *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821ffef8,0x419,0,0xffffffff82000c0c,0xffffffff822000b8);
   }
   iVar9 = 0;
@@ -833,58 +1074,47 @@ void Heap_MutationChecks(void)
     if (piVar12[2] == -0x2198e33d) {
       cVar7 = Heap_ExistsInFreeList(piVar4,piVar12);
       if (cVar7 == '\0') {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff821ffef8,0x435,0,0xffffffff82000c0c,0xffffffff82200460);
       }
       if ((*piVar12 != 0) && (cVar7 = Heap_ExistsInFreeList(piVar4), cVar7 == '\0')) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff821ffef8,0x438,0,0xffffffff82000c0c,0xffffffff8220048c);
       }
       if (piVar12[3] != 0) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff821ffef8,0x43a,0,0xffffffff82000c0c,0xffffffff82200550);
       }
       iVar10 = iVar10 + 1;
       iVar9 = piVar12[1] + piVar12[3] + iVar9 + 0x10;
     }
-    else {
-      if (piVar12[2] != -0x307fe01f) {
-        uVar3 = va(0xffffffff8220053c);
-                    /* WARNING: Subroutine does not return */
-        MyAssertHandler(0xffffffff821ffef8,0x44d,0,uVar3);
-      }
+    else if (piVar12[2] == -0x307fe01f) {
       cVar7 = Heap_ExistsInFreeList(piVar4,piVar12);
       if (cVar7 != '\0') {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff821ffef8,0x442,0,0xffffffff82000c0c,0xffffffff822004c8);
       }
       if ((int *)*piVar12 != piVar4) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff821ffef8,0x443,0,0xffffffff82000c0c,0xffffffff822004fc);
       }
       iVar1 = piVar12[3];
       iVar11 = iVar11 + 1;
       iVar8 = piVar12[1] + iVar1 + iVar8 + 0x10;
       if (*(int *)((int)piVar12 + iVar1 + 0xc) != iVar1) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff821ffef8,0x449,0,0xffffffff82000c0c,0xffffffff8220051c);
       }
     }
+    else {
+      uVar3 = va(0xffffffff8220053c);
+      MyAssertHandler(0xffffffff821ffef8,0x44d,0,uVar3);
+    }
   }
   if (iVar9 != piVar4[7]) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821ffef8,0x453,0,0xffffffff82000c0c,0xffffffff8220043c);
   }
   if (iVar8 != piVar4[6]) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821ffef8,0x454,0,0xffffffff82000c0c,0xffffffff82200418);
   }
   if (iVar11 != piVar4[4]) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821ffef8,0x455,0,0xffffffff82000c0c,0xffffffff822003f4);
   }
   if (iVar10 != piVar4[5]) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821ffef8,0x456,0,0xffffffff82000c0c,0xffffffff822003d0);
   }
   if (piVar4[1] == 1) {
@@ -896,57 +1126,45 @@ void Heap_MutationChecks(void)
     iVar10 = piVar4[2];
   }
   if (iVar8 + iVar9 != iVar11 - iVar10) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821ffef8,0x457,0,0xffffffff82000c0c,0xffffffff82200320);
   }
-  puVar2 = (uint *)piVar4[3];
   iVar8 = 0;
   iVar9 = 0;
-  while( true ) {
-    if (puVar2 == (uint *)0x0) {
-      if (iVar8 != piVar4[7]) {
-                    /* WARNING: Subroutine does not return */
-        MyAssertHandler(0xffffffff821ffef8,0x470,0,0xffffffff82000c0c,0xffffffff8220043c);
-      }
-      if (iVar9 != piVar4[5]) {
-                    /* WARNING: Subroutine does not return */
-        MyAssertHandler(0xffffffff821ffef8,0x471,0,0xffffffff82000c0c,0xffffffff822003d0);
-      }
-      if (*piVar4 == 0) {
-                    /* WARNING: Subroutine does not return */
-        MyAssertHandler(0xffffffff821ffef8,0x475,0,0xffffffff82000c0c,0xffffffff822000a0);
-      }
-      HeapRegion_UpdateMinFree(*piVar4);
-      if ((uint)piVar4[8] < (uint)piVar4[6]) {
-        piVar4[8] = piVar4[6];
-      }
-      return;
-    }
+  for (puVar2 = (uint *)piVar4[3]; puVar2 != (uint *)0x0; puVar2 = (uint *)*puVar2) {
     puVar6 = (uint *)Heap_GetMinUsedAddress(piVar4);
     if (puVar2 < puVar6) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff821ffef8,0x461,0,0xffffffff82000c0c,0xffffffff82200270);
     }
     puVar6 = (uint *)Heap_GetMaxUsedAddress(piVar4);
-    if (puVar6 <= puVar2) break;
+    if (puVar6 <= puVar2) {
+      MyAssertHandler(0xffffffff821ffef8,0x462,0,0xffffffff82000c0c,0xffffffff822002a0);
+    }
     if (puVar2[2] != 0xde671cc3) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff821ffef8,0x463,0,0xffffffff82000c0c,0xffffffff822002cc);
     }
     if (puVar2[3] != 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff821ffef8,0x464,0,0xffffffff82000c0c,0xffffffff82200550);
     }
     iVar9 = iVar9 + 1;
     iVar8 = puVar2[1] + puVar2[3] + iVar8 + 0x10;
     if (((uint *)*puVar2 != (uint *)0x0) && ((uint *)*puVar2 <= puVar2)) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff821ffef8,0x46b,0,0xffffffff82000c0c,0xffffffff822002f8);
     }
-    puVar2 = (uint *)*puVar2;
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff821ffef8,0x462,0,0xffffffff82000c0c,0xffffffff822002a0);
+  if (iVar8 != piVar4[7]) {
+    MyAssertHandler(0xffffffff821ffef8,0x470,0,0xffffffff82000c0c,0xffffffff8220043c);
+  }
+  if (iVar9 != piVar4[5]) {
+    MyAssertHandler(0xffffffff821ffef8,0x471,0,0xffffffff82000c0c,0xffffffff822003d0);
+  }
+  if (*piVar4 == 0) {
+    MyAssertHandler(0xffffffff821ffef8,0x475,0,0xffffffff82000c0c,0xffffffff822000a0);
+  }
+  HeapRegion_UpdateMinFree(*piVar4);
+  if ((uint)piVar4[8] < (uint)piVar4[6]) {
+    piVar4[8] = piVar4[6];
+  }
+  return;
 }
 
 
@@ -964,11 +1182,9 @@ void Heap_DebugPrintBlocks(void)
   
   piVar4 = (int *)FUN_82c7e518();
   if (piVar4 == (int *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821ffef8,0x485,0,0xffffffff82000c0c,0xffffffff822000b8);
   }
   if (*piVar4 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821ffef8,0x486,0,0xffffffff82000c0c,0xffffffff822000a0);
   }
   if (piVar4[1] == 1) {
@@ -992,14 +1208,13 @@ void Heap_DebugPrintBlocks(void)
       Com_Printf(0,0xffffffff82200594,*(int *)(iVar6 + 0xc) + iVar6 + 0x10,
                  *(undefined4 *)(iVar6 + 4),*(int *)(iVar6 + 0xc) + 0x10);
     }
-    else {
-      if (*(int *)(iVar6 + 8) != -0x307fe01f) {
-        uVar3 = va(0xffffffff8220053c);
-                    /* WARNING: Subroutine does not return */
-        MyAssertHandler(0xffffffff821ffef8,0x4a2,0,uVar3);
-      }
+    else if (*(int *)(iVar6 + 8) == -0x307fe01f) {
       Com_Printf(0,0xffffffff822005d4,*(int *)(iVar6 + 0xc) + iVar6 + 0x10,
                  *(undefined4 *)(iVar6 + 4),*(int *)(iVar6 + 0xc) + 0x10);
+    }
+    else {
+      uVar3 = va(0xffffffff8220053c);
+      MyAssertHandler(0xffffffff821ffef8,0x4a2,0,uVar3);
     }
   }
   uVar3 = HeapRegion_MemAvailable(*piVar4);

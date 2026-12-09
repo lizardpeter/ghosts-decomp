@@ -9,13 +9,92 @@ longlong GetRumbleGlobals(longlong param_1)
 }
 
 
-// 0824D65F0  ParseRumbleGraph  (cgame/cg_rumble.cpp:172)
+// 0824D5D20  Rumble_Strcpy  (cgame/cg_rumble.cpp:166)
 
-void ParseRumbleGraph(void)
+void Rumble_Strcpy(int param_1,char *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  char cVar1;
+  
+  param_1 = param_1 - (int)param_2;
+  do {
+    cVar1 = *param_2;
+    param_2[param_1] = cVar1;
+    param_2 = param_2 + 1;
+  } while (cVar1 != '\0');
+  return;
+}
+
+
+// 0824D65F0  ParseRumbleGraph  (cgame/cg_rumble.cpp:172)
+
+bool ParseRumbleGraph(undefined8 param_1,int param_2,undefined8 param_3)
+
+{
+  int iVar1;
+  char *pcVar2;
+  uint uVar3;
+  bool bVar4;
+  float *pfVar5;
+  ulonglong uVar6;
+  double dVar7;
+  double dVar8;
+  int in_stack_0000001c;
+  
+  iVar1 = FUN_82c7e524();
+  in_stack_0000001c = param_2;
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff8205a730,0xb2,0,0xffffffff82000c0c,0xffffffff8205a870);
+  }
+  if (in_stack_0000001c == 0) {
+    MyAssertHandler(0xffffffff8205a730,0xb3,0,0xffffffff82000c0c,0xffffffff82015fa0);
+  }
+  Com_BeginParseSession(param_3);
+  pcVar2 = (char *)Com_Parse(&stack0x0000001c);
+  uVar3 = atoi(pcVar2);
+  if ((int)uVar3 < 0x11) {
+    if ((int)uVar3 < 0) {
+      Com_EndParseSession();
+      Com_Error(1,0xffffffff8205a8e0,param_3);
+      bVar4 = false;
+    }
+    else {
+      *(short *)(iVar1 + 0xc0) = (short)uVar3;
+      if ((uVar3 & 0xffff) != uVar3) {
+        MyAssertHandler(0xffffffff8205a730,0xca,0,0xffffffff82000c0c,0xffffffff8205a8c0);
+      }
+      uVar6 = 0;
+      if (*(short *)(iVar1 + 0xc0) != 0) {
+        pfVar5 = (float *)(iVar1 + 0x3c);
+        while( true ) {
+          pcVar2 = (char *)Com_Parse(&stack0x0000001c);
+          if ((*pcVar2 == '\0') || (*pcVar2 == '}')) break;
+          dVar7 = atof(pcVar2);
+          dVar7 = (double)(float)dVar7;
+          pcVar2 = (char *)Com_Parse(&stack0x0000001c);
+          if ((*pcVar2 == '\0') || (*pcVar2 == '}')) break;
+          dVar8 = atof(pcVar2);
+          dVar8 = (double)(float)dVar8;
+          if (0xf < (uVar6 & 0xffffffff)) {
+            MyAssertHandler(0xffffffff8205a730,0xda,0,0xffffffff8205a878,uVar6,0x10);
+          }
+          pfVar5[1] = (float)dVar7;
+          uVar6 = uVar6 + 1;
+          pfVar5 = pfVar5 + 2;
+          *pfVar5 = (float)dVar8;
+          if ((int)(uint)*(ushort *)(iVar1 + 0xc0) <= (int)uVar6) break;
+        }
+      }
+      Com_EndParseSession();
+      bVar4 = (uint)*(ushort *)(iVar1 + 0xc0) == (uint)uVar6;
+    }
+  }
+  else {
+    Com_EndParseSession();
+    Com_Error(1,0xffffffff8205a900,param_3);
+    bVar4 = false;
+  }
+  return bVar4;
 }
 
 
@@ -34,11 +113,31 @@ void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)
 
 // 0824D67E0  ReadRumbleGraph  (cgame/cg_rumble.cpp:228)
 
-void ReadRumbleGraph(void)
+undefined8 ReadRumbleGraph(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar2;
+  undefined8 uVar1;
+  char cVar3;
+  char acStack_2070 [64];
+  undefined1 auStack_2030 [8240];
+  
+  iVar2 = FUN_82c7e528();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff8205a730,0xe9,0,0xffffffff82000c0c,0xffffffff8205a870);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8205a730,0xea,0,0xffffffff82000c0c,0xffffffff8205a97c);
+  }
+  sprintf(acStack_2070,"rumble/%s",param_2);
+  uVar1 = Com_LoadInfoString(acStack_2070,0xffffffff8205a94c,0xffffffff8205a960,auStack_2030);
+  *(undefined2 *)(iVar2 + 0xc0) = 0;
+  cVar3 = ParseRumbleGraph(iVar2,uVar1,param_2);
+  if (cVar3 == '\0') {
+    Com_Error(1,0xffffffff8205a920,acStack_2070);
+  }
+  I_strncpyz(iVar2,param_2,0x40);
+  return 1;
 }
 
 
@@ -130,11 +229,47 @@ undefined8 LoadRumbleGraph(undefined8 param_1,int param_2,longlong param_3,longl
 
 // 0824D6AA0  CG_LoadRumble  (cgame/cg_rumble.cpp:363)
 
-void CG_LoadRumble(void)
+undefined8 CG_LoadRumble(undefined8 param_1,ulonglong param_2,ulonglong param_3,undefined4 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  undefined4 *puVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  int iVar5;
+  char cVar6;
+  undefined1 auStack_20c0 [64];
+  undefined1 auStack_2080 [64];
+  undefined1 auStack_2040 [8256];
+  
+  uVar2 = FUN_82c7e520();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8205a730,0x179,0,0xffffffff82000c0c,0xffffffff82002d4c);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8205a730,0x17a,0,0xffffffff82000c0c,0xffffffff82000c10);
+  }
+  uVar3 = va(0xffffffff8205a970,param_3);
+  uVar3 = Com_LoadInfoString(uVar3,0xffffffff8205aa30,0xffffffff8205aa44,auStack_2040);
+  uVar4 = Info_ValueForKey(uVar3,0xffffffff8205aa20);
+  I_strncpyz(auStack_20c0,uVar4,0x40);
+  uVar4 = Info_ValueForKey(uVar3,0xffffffff8205aa10);
+  I_strncpyz(auStack_2080,uVar4,0x40);
+  iVar5 = ParseConfigStringToStruct(param_2,0xffffffff82d099f8,4,uVar3,0,0,0xffffffff824d5d20);
+  if (iVar5 != 0) {
+    puVar1 = (undefined4 *)param_2;
+    if ((puVar1[6] != 0) && ((float)puVar1[2] == 0.0)) {
+      Com_Error(1,0xffffffff8205a9c0,param_3);
+    }
+    cVar6 = LoadRumbleGraph(uVar2,param_2,auStack_20c0,auStack_2080);
+    if (cVar6 != '\0') {
+      *puVar1 = param_4;
+      puVar1[1] = (float)puVar1[1] * 1000.0;
+      DAT_82fe7608 = 1;
+      return 1;
+    }
+  }
+  return 0;
 }
 
 
@@ -143,8 +278,32 @@ void CG_LoadRumble(void)
 void CG_RegisterRumbles(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  longlong lVar1;
+  char *pcVar2;
+  char cVar3;
+  longlong lVar4;
+  longlong lVar5;
+  longlong lVar6;
+  
+  lVar1 = FUN_82c7e520();
+  lVar4 = lVar1 * 0x4390 + -0x7d021120;
+  if (lVar4 == 0) {
+    MyAssertHandler(0xffffffff8205a730,0x1af,0,0xffffffff82000c0c,0xffffffff8205aa7c);
+  }
+  Com_Memset(lVar4,0,0x4390);
+  lVar6 = 0x39c;
+  lVar5 = lVar1 * 0x4390 + -0x7d01d5fc;
+  lVar1 = 0x1f;
+  do {
+    pcVar2 = (char *)CL_GetConfigString(lVar6);
+    if ((*pcVar2 != '\0') && (cVar3 = CG_LoadRumble(lVar4,lVar5,pcVar2,lVar6), cVar3 == '\0')) {
+      Com_Error(1,0xffffffff8205aa4c,pcVar2);
+    }
+    lVar1 = lVar1 + -1;
+    lVar6 = lVar6 + 1;
+    lVar5 = lVar5 + 0x24;
+  } while (lVar1 != 0);
+  return;
 }
 
 
@@ -238,7 +397,6 @@ void RemoveInactiveRumbles(undefined8 param_1,longlong param_2)
     piVar2 = (int *)param_2;
     if (piVar2[-1] != 0) {
       if (piVar2[2] == 0) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff8205a730,0x246,0,0xffffffff82000c0c,0xffffffff8205a704);
       }
       if ((piVar2[2] == 1) && (*(char *)(piVar2 + 1) != '\0')) {
@@ -291,11 +449,152 @@ undefined8 ShouldNotRumble(void)
 
 // 0824D6E58  CalcActiveRumbles  (cgame/cg_rumble.cpp:648)
 
-void CalcActiveRumbles(void)
+void CalcActiveRumbles(undefined8 param_1,longlong param_2,float *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  int *piVar2;
+  float fVar3;
+  float fVar4;
+  float fVar5;
+  undefined8 uVar6;
+  int iVar7;
+  int iVar8;
+  int iVar9;
+  longlong lVar10;
+  double dVar11;
+  double dVar12;
+  double dVar13;
+  double dVar14;
+  undefined8 uVar15;
+  undefined8 uVar16;
+  double dVar17;
+  double dVar18;
+  double dVar19;
+  double dVar20;
+  double dVar21;
+  double dVar22;
+  
   FUN_82c7e500();
+  uVar6 = FUN_82c7e96c();
+  iVar7 = CG_GetLocalClientGlobals();
+  dVar18 = -1.0;
+  uVar16 = 0;
+  dVar17 = 0.003921568859368563;
+  dVar20 = 0.0;
+  dVar21 = 1.0;
+  uVar15 = 0x3ff0000000000000;
+  iVar9 = 0;
+  param_2 = param_2 + 0xc;
+  lVar10 = 0x20;
+  dVar19 = dVar18;
+  do {
+    piVar2 = (int *)param_2;
+    iVar1 = piVar2[-3];
+    if (iVar1 != 0) {
+      if (*piVar2 == 0) {
+        MyAssertHandler(0xffffffff8205a730,0x2b3,0,0xffffffff82000c0c,0xffffffff8205a704);
+      }
+      iVar8 = *piVar2;
+      dVar14 = (double)((float)(longlong)(*(int *)(iVar7 + 0x6d208) - piVar2[-2]) /
+                       *(float *)(iVar1 + 4));
+      dVar13 = dVar21;
+      if ((float)(dVar14 - dVar21) < 0.0) {
+        dVar13 = dVar14;
+      }
+      dVar12 = dVar20;
+      if (-dVar14 < 0.0) {
+        dVar12 = dVar13;
+      }
+      if (*(int *)(iVar1 + 0x18) == 0) {
+        dVar13 = dVar21;
+        if ((iVar8 != 1) || (piVar2[2] == *(int *)(iVar7 + 0x17c))) goto LAB_824d7080;
+      }
+      else {
+        if (iVar8 == 1) {
+          iVar8 = CG_GetEntity(uVar6,piVar2[2]);
+          fVar3 = *param_3 - *(float *)(iVar8 + 0x14);
+          fVar4 = param_3[2] - *(float *)(iVar8 + 0x1c);
+          fVar5 = param_3[1] - *(float *)(iVar8 + 0x18);
+          fVar3 = fVar4 * fVar4 + fVar3 * fVar3;
+        }
+        else {
+          if (iVar8 != 2) {
+            MyAssertHandler(0xffffffff8205a730,0x2c5,0,0xffffffff82000c0c,0xffffffff8205aab8);
+          }
+          fVar5 = param_3[1] - (float)piVar2[3];
+          fVar3 = (param_3[2] - (float)piVar2[4]) * (param_3[2] - (float)piVar2[4]) +
+                  (*param_3 - (float)piVar2[2]) * (*param_3 - (float)piVar2[2]);
+        }
+        dVar14 = (double)SQRT(fVar5 * fVar5 + fVar3);
+        if (dVar14 <= (double)*(float *)(iVar1 + 8)) {
+          dVar13 = dVar21;
+          if (*(int *)(iVar1 + 0x14) != 0) {
+            if ((double)*(float *)(iVar1 + 8) == dVar20) {
+              MyAssertHandler(0xffffffff8205a730,0x2ce,0,0xffffffff82000c0c,0xffffffff8205aadc);
+            }
+            dVar14 = (double)(float)(dVar14 / (double)*(float *)(iVar1 + 8));
+            dVar13 = dVar21;
+            if ((float)(dVar14 - dVar21) < 0.0) {
+              dVar13 = dVar14;
+            }
+            dVar11 = dVar20;
+            if (-dVar14 < 0.0) {
+              dVar11 = dVar13;
+            }
+            dVar13 = (double)(float)(dVar21 - dVar11);
+          }
+LAB_824d7080:
+          dVar14 = (double)(float)((double)*(byte *)(piVar2 + 1) * dVar17);
+          if ((dVar14 < dVar20) || (dVar11 = dVar20, dVar21 < dVar14)) {
+            MyAssertHandler(dVar14,uVar16,uVar15,0xffffffff8205a730,0x2e0,1,0xffffffff8205aa88,
+                            dVar14,uVar16,uVar15);
+            dVar11 = dVar20;
+          }
+          iVar8 = *(int *)(iVar1 + 0x10);
+          dVar22 = dVar11;
+          if (iVar8 != 0) {
+            dVar20 = (double)GraphGetValueFromFraction
+                                       (dVar12,*(undefined2 *)(iVar8 + 0xc0),iVar8 + 0x40);
+            dVar22 = (double)(float)((double)(float)(dVar20 * dVar14) * dVar13);
+          }
+          iVar1 = *(int *)(iVar1 + 0xc);
+          dVar20 = dVar11;
+          if (iVar1 != 0) {
+            dVar12 = (double)GraphGetValueFromFraction
+                                       (dVar12,*(undefined2 *)(iVar1 + 0xc0),iVar1 + 0x40);
+            dVar11 = (double)(float)((double)(float)(dVar12 * dVar14) * dVar13);
+          }
+          if (dVar19 < dVar22) {
+            dVar19 = dVar22;
+          }
+          if (dVar18 < dVar11) {
+            dVar18 = dVar11;
+          }
+          iVar9 = iVar9 + 1;
+        }
+      }
+    }
+    lVar10 = lVar10 + -1;
+    param_2 = param_2 + 0x20;
+    if (lVar10 == 0) {
+      if (iVar9 == 0) {
+        uVar6 = CL_ControllerIndexFromClientNum(uVar6);
+        GPad_SetLowRumble(dVar20);
+        GPad_SetHighRumble(dVar20,uVar6);
+        FUN_82c7e9b8();
+      }
+      else {
+        uVar6 = CL_ControllerIndexFromClientNum(uVar6);
+        GPad_SetLowRumble(dVar19);
+        GPad_SetHighRumble(dVar18,uVar6);
+        DAT_82fe7600 = (float)dVar18;
+        DAT_82fe7604 = (float)dVar19;
+        FUN_82c7e9b8();
+      }
+      return;
+    }
+  } while( true );
 }
 
 
@@ -304,8 +603,63 @@ void CalcActiveRumbles(void)
 void CG_UpdateRumble(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  undefined4 *puVar4;
+  undefined *puVar6;
+  ulonglong uVar5;
+  undefined8 uVar7;
+  
+  iVar1 = FUN_82c7e52c();
+  if (DAT_82fe7608 != '\0') {
+    CG_InitDevguiRumbleGraph();
+  }
+  iVar3 = iVar1 * 0x4390;
+  puVar6 = &DAT_82fe2e60 + iVar3;
+  iVar2 = CG_GetLocalClientGlobals(iVar1);
+  if ((*(int *)(iVar2 + 0x2edc) == 0) ||
+     ((*(int *)(iVar2 + 0x17c) == *(int *)(iVar2 + 0x2eb4) && (*(int *)(iVar2 + 4) != 5)))) {
+    RemoveInactiveRumbles(iVar1,puVar6);
+    CalcActiveRumbles(iVar1,puVar6,&DAT_82fe3260 + iVar3);
+    if (*(char *)(DAT_82fc43b8 + 0x10) != '\0') {
+      DrawActiveRumbles(iVar1,puVar6);
+    }
+  }
+  else {
+    puVar4 = (undefined4 *)(iVar3 + -0x7d01d1b4);
+    iVar2 = 0;
+    do {
+      if ((int)puVar4[6] < 1) break;
+      puVar4[6] = 0xffffffff;
+      puVar4[5] = 0;
+      puVar4[8] = 0;
+      if ((int)puVar4[0xe] < 1) break;
+      puVar4[0xe] = 0xffffffff;
+      puVar4[0xd] = 0;
+      puVar4[0x10] = 0;
+      if ((int)puVar4[0x16] < 1) break;
+      puVar4[0x16] = 0xffffffff;
+      puVar4[0x15] = 0;
+      puVar4[0x18] = 0;
+      if ((int)puVar4[0x1e] < 1) break;
+      iVar2 = iVar2 + 4;
+      puVar4[0x1e] = 0xffffffff;
+      puVar4[0x1d] = 0;
+      puVar4 = puVar4 + 0x20;
+      *puVar4 = 0;
+    } while (iVar2 < 0x20);
+    if (DAT_82d0b068 == 0) {
+      uVar5 = (ulonglong)DAT_830f940c;
+    }
+    else {
+      uVar5 = CL_ControllerIndexFromClientNum(iVar1);
+    }
+    uVar7 = 0;
+    GPad_SetLowRumble(0,uVar5);
+    GPad_SetHighRumble(uVar7,uVar5);
+  }
+  return;
 }
 
 
@@ -321,7 +675,6 @@ longlong GetRumbleInfoIndexFromName(char *param_1)
   longlong lVar5;
   
   if (param_1 == (char *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8205a730,0x35b,0,0xffffffff82000c0c,0xffffffff8205a780);
   }
   lVar5 = 1;
@@ -351,44 +704,41 @@ longlong GetRumbleInfoIndexFromName(char *param_1)
 longlong FindClosestToDyingActiveRumble(undefined8 param_1,longlong param_2)
 
 {
-  float fVar1;
-  int *piVar2;
-  float fVar3;
-  int iVar4;
-  longlong lVar5;
-  longlong lVar6;
+  int *piVar1;
+  int iVar2;
+  longlong lVar3;
+  longlong lVar4;
+  double dVar5;
+  double dVar6;
   
-  iVar4 = FUN_82c7e514();
-  fVar1 = 0.0;
-  lVar5 = 0x20;
-  lVar6 = 0;
+  iVar2 = FUN_82c7e514();
+  dVar6 = 0.0;
+  lVar3 = 0x20;
+  lVar4 = 0;
   param_2 = param_2 + 0xc;
-  while( true ) {
-    piVar2 = (int *)param_2;
-    if (piVar2[-3] == 0) {
-                    /* WARNING: Subroutine does not return */
+  do {
+    piVar1 = (int *)param_2;
+    if (piVar1[-3] == 0) {
       MyAssertHandler(0xffffffff8205a730,0x379,0,0xffffffff82000c0c,0xffffffff8205a7f8);
     }
-    if (*piVar2 == 0) break;
-    if ((*(char *)(piVar2 + -1) == '\0') &&
-       (((*piVar2 != 1 || (piVar2[2] != *(int *)(iVar4 + 0x17c))) &&
-        (fVar3 = (float)(longlong)(*(int *)(iVar4 + 0x6d208) - piVar2[-2]) /
-                 *(float *)(piVar2[-3] + 4), fVar1 < fVar3)))) {
-      lVar5 = lVar6;
-      fVar1 = fVar3;
+    if (*piVar1 == 0) {
+      MyAssertHandler(0xffffffff8205a730,0x37a,0,0xffffffff82000c0c,0xffffffff8205a704);
     }
-    lVar6 = lVar6 + 1;
+    if ((*(char *)(piVar1 + -1) == '\0') &&
+       (((*piVar1 != 1 || (piVar1[2] != *(int *)(iVar2 + 0x17c))) &&
+        (dVar5 = (double)((float)(longlong)(*(int *)(iVar2 + 0x6d208) - piVar1[-2]) /
+                         *(float *)(piVar1[-3] + 4)), dVar6 < dVar5)))) {
+      lVar3 = lVar4;
+      dVar6 = dVar5;
+    }
+    lVar4 = lVar4 + 1;
     param_2 = param_2 + 0x20;
-    if (0x1f < (int)lVar6) {
-      if ((int)lVar5 == 0x20) {
-        Com_PrintWarning(0x10,0xffffffff8205a790);
-        lVar5 = 0;
-      }
-      return lVar5;
-    }
+  } while ((int)lVar4 < 0x20);
+  if ((int)lVar3 == 0x20) {
+    Com_PrintWarning(0x10,0xffffffff8205a790);
+    lVar3 = 0;
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff8205a730,0x37a,0,0xffffffff82000c0c,0xffffffff8205a704);
+  return lVar3;
 }
 
 
@@ -406,15 +756,12 @@ longlong GetDuplicateRumbleIfExists
   
   iVar2 = FUN_82c7e518();
   if (iVar2 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8205a730,0x3a4,0,0xffffffff82000c0c,0xffffffff82002178);
   }
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8205a730,0x3a5,0,0xffffffff82000c0c,0xffffffff8205ab08);
   }
   if (param_5 == 0.0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8205a730,0x3a6,0,0xffffffff82000c0c,0xffffffff8205aae8);
   }
   iVar2 = 0;
@@ -452,83 +799,182 @@ LAB_824d7300:
 longlong NextAvailableRumble(undefined8 param_1,longlong param_2)
 
 {
-  float fVar1;
-  int *piVar2;
-  float fVar3;
-  int iVar5;
-  longlong lVar4;
-  int iVar6;
-  longlong lVar7;
-  uint uVar8;
-  uint uVar9;
+  int *piVar1;
+  int iVar3;
+  longlong lVar2;
+  int iVar4;
+  longlong lVar5;
+  uint uVar6;
+  uint uVar7;
+  double dVar8;
+  double dVar9;
   
-  iVar5 = FUN_82c7e510();
-  iVar6 = 0;
-  lVar7 = param_2 + 0x44;
+  iVar3 = FUN_82c7e510();
+  iVar4 = 0;
+  lVar5 = param_2 + 0x44;
   do {
-    piVar2 = (int *)lVar7;
-    lVar4 = lVar7 + -0x44;
-    if (piVar2[-0x10] < 1) break;
-    lVar4 = lVar7 + -0x24;
-    if (piVar2[-8] < 1) {
-      iVar6 = iVar6 + 1;
+    piVar1 = (int *)lVar5;
+    lVar2 = lVar5 + -0x44;
+    if (piVar1[-0x10] < 1) break;
+    lVar2 = lVar5 + -0x24;
+    if (piVar1[-8] < 1) {
+      iVar4 = iVar4 + 1;
       break;
     }
-    lVar4 = lVar7 + -4;
-    if (*piVar2 < 1) {
-      iVar6 = iVar6 + 2;
+    lVar2 = lVar5 + -4;
+    if (*piVar1 < 1) {
+      iVar4 = iVar4 + 2;
       break;
     }
-    lVar4 = lVar7 + 0x1c;
-    if (piVar2[8] < 1) {
-      iVar6 = iVar6 + 3;
+    lVar2 = lVar5 + 0x1c;
+    if (piVar1[8] < 1) {
+      iVar4 = iVar4 + 3;
       break;
     }
-    iVar6 = iVar6 + 4;
-    lVar7 = lVar7 + 0x80;
-  } while (iVar6 < 0x20);
-  if (iVar6 == 0x20) {
-    fVar1 = 0.0;
-    uVar8 = 0x20;
-    uVar9 = 0;
-    lVar7 = param_2 + 0xc;
+    iVar4 = iVar4 + 4;
+    lVar5 = lVar5 + 0x80;
+  } while (iVar4 < 0x20);
+  if (iVar4 == 0x20) {
+    dVar9 = 0.0;
+    uVar6 = 0x20;
+    uVar7 = 0;
+    lVar5 = param_2 + 0xc;
     do {
-      piVar2 = (int *)lVar7;
-      if (piVar2[-3] == 0) {
-                    /* WARNING: Subroutine does not return */
+      piVar1 = (int *)lVar5;
+      if (piVar1[-3] == 0) {
         MyAssertHandler(0xffffffff8205a730,0x379,0,0xffffffff82000c0c,0xffffffff8205a7f8);
       }
-      if (*piVar2 == 0) {
-                    /* WARNING: Subroutine does not return */
+      if (*piVar1 == 0) {
         MyAssertHandler(0xffffffff8205a730,0x37a,0,0xffffffff82000c0c,0xffffffff8205a704);
       }
-      if ((*(char *)(piVar2 + -1) == '\0') &&
-         (((*piVar2 != 1 || (piVar2[2] != *(int *)(iVar5 + 0x17c))) &&
-          (fVar3 = (float)(longlong)(*(int *)(iVar5 + 0x6d208) - piVar2[-2]) /
-                   *(float *)(piVar2[-3] + 4), fVar1 < fVar3)))) {
-        fVar1 = fVar3;
-        uVar8 = uVar9;
+      if ((*(char *)(piVar1 + -1) == '\0') &&
+         (((*piVar1 != 1 || (piVar1[2] != *(int *)(iVar3 + 0x17c))) &&
+          (dVar8 = (double)((float)(longlong)(*(int *)(iVar3 + 0x6d208) - piVar1[-2]) /
+                           *(float *)(piVar1[-3] + 4)), dVar9 < dVar8)))) {
+        dVar9 = dVar8;
+        uVar6 = uVar7;
       }
-      uVar9 = uVar9 + 1;
-      lVar7 = lVar7 + 0x20;
-    } while ((int)uVar9 < 0x20);
-    if (uVar8 == 0x20) {
+      uVar7 = uVar7 + 1;
+      lVar5 = lVar5 + 0x20;
+    } while ((int)uVar7 < 0x20);
+    if (uVar6 == 0x20) {
       Com_PrintWarning(0x10,0xffffffff8205a790);
-      uVar8 = 0;
+      uVar6 = 0;
     }
-    lVar4 = ((ulonglong)uVar8 & 0x7ffffff) * 0x20 + param_2;
+    lVar2 = ((ulonglong)uVar6 & 0x7ffffff) * 0x20 + param_2;
   }
-  return lVar4;
+  return lVar2;
 }
 
 
 // 0824D7320  PlayRumbleInternal  (cgame/cg_rumble.cpp:985)
 
-void PlayRumbleInternal(void)
+void PlayRumbleInternal(undefined8 param_1,ulonglong param_2,undefined8 param_3,undefined8 param_4,
+                       undefined8 param_5,ulonglong param_6,undefined8 param_7,ulonglong param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e500();
+  undefined4 uVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  undefined4 *puVar5;
+  int iVar6;
+  float *pfVar7;
+  int iVar8;
+  ulonglong uVar9;
+  undefined *puVar10;
+  int iVar11;
+  undefined *puVar12;
+  double extraout_f1;
+  double dVar13;
+  double dVar14;
+  undefined1 uStack_89;
+  
+  iVar2 = FUN_82c7e500();
+  dVar14 = extraout_f1;
+  iVar3 = CG_GetLocalClientGlobals();
+  iVar11 = (int)param_4;
+  if (iVar11 == 0) {
+    MyAssertHandler(0xffffffff8205a730,1000,0,0xffffffff82000c0c,0xffffffff8205aae8);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8205a730,0x3e9,0,0xffffffff82000c0c,0xffffffff8205a780);
+  }
+  if (*(char *)param_2 == '\0') {
+    MyAssertHandler(0xffffffff8205a730,0x3ea,0,0xffffffff82000c0c,0xffffffff8205ad44);
+  }
+  iVar4 = GetRumbleInfoIndexFromName(param_2);
+  if (iVar4 < 0) {
+    Com_Error(1,0xffffffff8205acf8,param_2);
+  }
+  iVar8 = iVar2 * 0x4390;
+  puVar10 = &DAT_82fe2e60 + iVar8;
+  iVar4 = iVar4 * 0x24 + iVar8;
+  puVar12 = &DAT_82fdeee0 + iVar4 + 0x3b00;
+  if (*(int *)(&DAT_82fdeee0 + iVar4 + 0x3b00) == 0) {
+    Com_Error(1,0xffffffff8205ac70,param_2);
+  }
+  puVar5 = (undefined4 *)
+           GetDuplicateRumbleIfExists(iVar3,puVar10,puVar12,param_3,param_4,param_5,param_6);
+  if (puVar5 == (undefined4 *)0x0) {
+    puVar5 = (undefined4 *)NextAvailableRumble(iVar3,puVar10);
+  }
+  else if ((param_8 & 0xff) != 0) goto LAB_824d7600;
+  if (iVar11 == 1) {
+    iVar6 = CG_GetEntity(iVar2,param_5);
+    if (*(int *)(&DAT_82fdeee0 + iVar4 + 0x3b18) == 0) {
+      if ((*(uint *)(iVar6 + 0x1c4) & 1) == 0) {
+        return;
+      }
+      iVar4 = *(int *)(iVar6 + 200);
+      if ((iVar4 != 1) && (iVar4 != 0x12)) {
+        Com_PrintError(0x10,0xffffffff8205abe8,param_5,iVar4,(double)*(float *)(iVar6 + 0x6c),
+                       (double)*(float *)(iVar6 + 0x70),(double)*(float *)(iVar6 + 0x74),param_2);
+        return;
+      }
+    }
+    puVar5[5] = (int)param_5;
+  }
+  else {
+    if (iVar11 != 2) {
+      MyAssertHandler(0xffffffff8205a730,0x423,0,0xffffffff82000c0c,0xffffffff8205abcc);
+    }
+    if ((param_6 & 0xffffffff) == 0) {
+      MyAssertHandler(0xffffffff8205a730,0x424,0,0xffffffff82000c0c,0xffffffff82001e4c);
+    }
+    pfVar7 = (float *)param_6;
+    if (*(int *)(&DAT_82fdeee0 + iVar4 + 0x3b18) == 0) {
+      Com_PrintError(0x10,0xffffffff8205ab70,param_2,(double)*pfVar7,(double)pfVar7[1],
+                     (double)pfVar7[2]);
+      return;
+    }
+    puVar5[5] = *pfVar7;
+    puVar5[6] = pfVar7[1];
+    puVar5[7] = pfVar7[2];
+  }
+  puVar5[3] = iVar11;
+  uVar1 = *(undefined4 *)(iVar3 + 0x6d208);
+  *puVar5 = puVar12;
+  *(char *)(puVar5 + 2) = (char)param_3;
+  puVar5[1] = uVar1;
+LAB_824d7600:
+  dVar13 = 1.0;
+  if ((dVar14 < 0.0) || (1.0 < dVar14)) {
+    Com_PrintWarning(dVar14,0x10,0xffffffff8205ab40,param_2,dVar14);
+    dVar14 = dVar13;
+  }
+  uStack_89 = (undefined1)(longlong)(dVar14 * 255.0);
+  uVar9 = (longlong)(dVar14 * 255.0) & 0xff;
+  *(undefined1 *)(puVar5 + 4) = uStack_89;
+  if (0xff < uVar9) {
+    MyAssertHandler(0xffffffff8205a730,0x43d,1,0xffffffff8205ab10,uVar9,0,0xff);
+  }
+  iVar3 = CG_GetLocalClientGlobals(iVar2);
+  if ((*(int *)(iVar3 + 0x2edc) == 0) ||
+     ((*(int *)(iVar3 + 0x17c) == *(int *)(iVar3 + 0x2eb4) && (*(int *)(iVar3 + 4) != 5)))) {
+    CalcActiveRumbles(iVar2,puVar10,&DAT_82fe3260 + iVar8);
+  }
+  return;
 }
 
 
@@ -582,21 +1028,82 @@ void CG_PlayRumbleLoopOnPosition(undefined8 param_1,undefined8 param_2,undefined
 
 // 0824D7760  CG_PlayRumbleOnClient  (cgame/cg_rumble.cpp:1122)
 
-void CG_PlayRumbleOnClient(void)
+void CG_PlayRumbleOnClient(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined8 uVar1;
+  int iVar2;
+  
+  uVar1 = FUN_82c7e52c();
+  iVar2 = CG_GetLocalClientGlobals();
+  if (*(int *)(iVar2 + 0x2edc) == 0) {
+    MyAssertHandler(0xffffffff8205a730,0x466,0,0xffffffff82000c0c,0xffffffff820029d8);
+  }
+  PlayRumbleInternal(0x3ff0000000000000,uVar1,param_2,0,1,*(undefined4 *)(iVar2 + 0x17c),0);
+  return;
+}
+
+
+// 0824D77E0  CG_PlayRumbleOnClientSafe  (cgame/cg_rumble.cpp:1132)
+
+void CG_PlayRumbleOnClientSafe(undefined8 param_1,undefined8 param_2)
+
+{
+  undefined8 uVar1;
+  int iVar2;
+  
+  uVar1 = FUN_82c7e52c();
+  iVar2 = GetRumbleInfoIndexFromName(param_2);
+  if (iVar2 < 0) {
+    Com_PrintWarning(0xe,0xffffffff8205ad54,param_2);
+  }
+  else {
+    iVar2 = CG_GetLocalClientGlobals(uVar1);
+    if (*(int *)(iVar2 + 0x2edc) == 0) {
+      MyAssertHandler(0xffffffff8205a730,0x478,0,0xffffffff82000c0c,0xffffffff820029d8);
+    }
+    PlayRumbleInternal(0x3ff0000000000000,uVar1,param_2,0,1,*(undefined4 *)(iVar2 + 0x17c),0);
+  }
+  return;
+}
+
+
+// 0824D7890  CG_PlayRumbleOnClientScaledWithUpdate  (cgame/cg_rumble.cpp:1150)
+
+void CG_PlayRumbleOnClientScaledWithUpdate(undefined8 param_1,undefined8 param_2)
+
+{
+  undefined8 uVar1;
+  int iVar2;
+  undefined8 extraout_f1;
+  undefined8 uVar3;
+  
+  uVar1 = FUN_82c7e52c();
+  uVar3 = extraout_f1;
+  iVar2 = CG_GetLocalClientGlobals();
+  if (*(int *)(iVar2 + 0x2edc) == 0) {
+    MyAssertHandler(0xffffffff8205a730,0x482,0,0xffffffff82000c0c,0xffffffff820029d8);
+  }
+  PlayRumbleInternal(uVar3,uVar1,param_2,0,1,*(undefined4 *)(iVar2 + 0x17c),0);
+  return;
 }
 
 
 // 0824D7918  CG_PlayLoopRumbleOnClient  (cgame/cg_rumble.cpp:1160)
 
-void CG_PlayLoopRumbleOnClient(void)
+void CG_PlayLoopRumbleOnClient(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined8 uVar1;
+  int iVar2;
+  
+  uVar1 = FUN_82c7e52c();
+  iVar2 = CG_GetLocalClientGlobals();
+  if (*(int *)(iVar2 + 0x2edc) == 0) {
+    MyAssertHandler(0xffffffff8205a730,0x48c,0,0xffffffff82000c0c,0xffffffff820029d8);
+  }
+  PlayRumbleInternal(0x3ff0000000000000,uVar1,param_2,1,1,*(undefined4 *)(iVar2 + 0x17c),0);
+  return;
 }
 
 
@@ -618,7 +1125,6 @@ void CG_StopRumble(undefined8 param_1,int param_2,longlong param_3)
   do {
     if ((0 < piVar6[1]) && (piVar6[3] == 1)) {
       if (*piVar6 == 0) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff8205a730,0x4a4,0,0xffffffff82000c0c,0xffffffff8205a7f8);
       }
       pcVar3 = (char *)CL_GetConfigString(*(undefined4 *)*piVar6);
@@ -681,6 +1187,20 @@ void CG_StopAllRumbles(int param_1)
 }
 
 
+// 0824D7998  CG_SetRumbleReceiver  (cgame/cg_rumble.cpp:1227)
+
+void CG_SetRumbleReceiver(int param_1,undefined4 param_2,undefined4 *param_3)
+
+{
+  param_1 = param_1 * 0x4390;
+  *(undefined4 *)(&DAT_82fe326c + param_1) = param_2;
+  *(undefined4 *)(&DAT_82fe3260 + param_1) = *param_3;
+  *(undefined4 *)(&DAT_82fe3264 + param_1) = param_3[1];
+  *(undefined4 *)(&DAT_82fe3268 + param_1) = param_3[2];
+  return;
+}
+
+
 // 0824D6468  CG_DrawRumbleDebug  (cgame/cg_rumble.cpp:1320)
 
 void CG_DrawRumbleDebug(undefined8 param_1)
@@ -698,28 +1218,163 @@ void CG_DrawRumbleDebug(undefined8 param_1)
 void RumbleGraphEventSaveToFile(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  char cVar1;
+  ushort uVar2;
+  int iVar4;
+  ulonglong uVar3;
+  float *pfVar5;
+  char *pcVar6;
+  ulonglong uVar7;
+  int iVar8;
+  char acStack_530 [256];
+  char local_430 [1072];
+  
+  iVar4 = FUN_82c7e524();
+  sprintf(acStack_530,"rumble\\%s",(ulonglong)*(uint *)(iVar4 + 4));
+  uVar3 = FS_FOpenTextFileWrite(acStack_530);
+  if ((uVar3 & 0xffffffff) != 0) {
+    uVar2 = **(ushort **)(*(int *)(iVar4 + 4) + 200);
+    uVar7 = (ulonglong)uVar2;
+    Com_sprintf(local_430,0x400,0xffffffff8205adc8,uVar7);
+    pcVar6 = local_430;
+    do {
+      cVar1 = *pcVar6;
+      pcVar6 = pcVar6 + 1;
+    } while (cVar1 != '\0');
+    FS_Write(local_430,pcVar6 + (-1 - (int)local_430),uVar3);
+    if (0x10 < uVar2) {
+      MyAssertHandler(0xffffffff8205a730,0x541,0,0xffffffff8205ad9c,uVar7,0x10);
+    }
+    if (uVar2 != 0) {
+      iVar8 = 0;
+      do {
+        pfVar5 = (float *)(*(int *)(*(int *)(iVar4 + 4) + 0xc4) + iVar8);
+        Com_sprintf(local_430,0x400,0xffffffff8205ad90,(double)*pfVar5,(double)pfVar5[1]);
+        pcVar6 = local_430;
+        do {
+          cVar1 = *pcVar6;
+          pcVar6 = pcVar6 + 1;
+        } while (cVar1 != '\0');
+        FS_Write(local_430,pcVar6 + (-1 - (int)local_430),uVar3);
+        uVar7 = uVar7 - 1;
+        iVar8 = iVar8 + 8;
+      } while (uVar7 != 0);
+    }
+    FS_FCloseFile(uVar3);
+  }
+  return;
 }
 
 
 // 0824D7B18  RumbleGraphEventCallback  (cgame/cg_rumble.cpp:1358)
 
-void RumbleGraphEventCallback(void)
+void RumbleGraphEventCallback(undefined8 param_1,ulonglong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  bool bVar1;
+  int *piVar2;
+  int iVar4;
+  undefined8 uVar3;
+  
+  iVar4 = FUN_82c7e524();
+  if (iVar4 == 0) {
+    MyAssertHandler(0xffffffff8205a730,0x552,0,0xffffffff82000c0c,0xffffffff8205a870);
+  }
+  if (*(int *)(iVar4 + 0x18) == 0) {
+    MyAssertHandler(0xffffffff8205a730,0x553,0,0xffffffff82000c0c,0xffffffff8205a864);
+  }
+  piVar2 = *(int **)(iVar4 + 0x18);
+  if (piVar2[1] == 0) {
+    MyAssertHandler(0xffffffff8205a730,0x556,0,0xffffffff82000c0c,0xffffffff8205a84c);
+  }
+  if (((param_2 & 0xffffffff) < 6) && (bVar1 = (int)param_2 != 0, param_2 != 1 || !bVar1)) {
+    if (param_2 == 2 && bVar1) {
+      CG_StopAllRumbles(param_3);
+      uVar3 = CL_GetConfigString(*(undefined4 *)*piVar2);
+      if (*(char *)(DAT_82fdeed4 + 0x10) == '\0') {
+        CG_PlayRumbleOnClient(param_3,uVar3);
+      }
+      else {
+        CG_PlayLoopRumbleOnClient();
+      }
+    }
+    else if (param_2 != 3 || !bVar1) {
+      if (param_2 == 4 && bVar1) {
+        iVar4 = *(int *)(*piVar2 + 0x1c);
+        if (*(char *)(iVar4 + 0xd) != '\0') {
+          *(float *)(*piVar2 + 4) = *(float *)(iVar4 + 0x10) * 1000.0;
+        }
+      }
+      else if (bVar1) {
+        RumbleGraphEventSaveToFile(piVar2);
+      }
+      else {
+        Dvar_SetBool(DAT_82fdeed4,0);
+        Dvar_SetFloat((double)(*(float *)(*piVar2 + 4) * 0.001),DAT_82fdeed8);
+      }
+    }
+  }
+  return;
 }
 
 
 // 0824D64F8  RumbleGraphTextCallback  (cgame/cg_rumble.cpp:1405)
 
-void RumbleGraphTextCallback(void)
+int RumbleGraphTextCallback(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int *piVar1;
+  int iVar2;
+  char *in_r6;
+  double extraout_f1;
+  double dVar3;
+  
+  iVar2 = FUN_82c7e528();
+  dVar3 = extraout_f1;
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff8205a730,0x580,0,0xffffffff82000c0c,0xffffffff8205a870);
+  }
+  if (*(int *)(iVar2 + 0x18) == 0) {
+    MyAssertHandler(0xffffffff8205a730,0x581,0,0xffffffff82000c0c,0xffffffff8205a864);
+  }
+  piVar1 = *(int **)(iVar2 + 0x18);
+  if (piVar1[1] == 0) {
+    MyAssertHandler(0xffffffff8205a730,0x584,0,0xffffffff82000c0c,0xffffffff8205a84c);
+  }
+  dVar3 = (double)((float)((double)*(float *)(*piVar1 + 4) * dVar3) * 0.001);
+  iVar2 = sprintf(in_r6,"Time: %.3f sec, Rumble Value: %.3f",dVar3,param_2,dVar3,param_2);
+  return iVar2;
+}
+
+
+// 0824D7CA0  InitDevguiRumbleGraphInteral  (cgame/cg_rumble.cpp:1419)
+
+void InitDevguiRumbleGraphInteral(undefined8 param_1,ulonglong param_2,undefined4 param_3)
+
+{
+  int iVar1;
+  ulonglong uVar2;
+  char acStack_130 [304];
+  
+  uVar2 = FUN_82c7e524();
+  if ((uVar2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8205a730,0x58f,0,0xffffffff82000c0c,0xffffffff8205a780);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8205a730,0x590,0,0xffffffff82000c0c,0xffffffff8205adfc);
+  }
+  iVar1 = (int)param_2;
+  *(code **)(iVar1 + 0xd4) = RumbleGraphEventCallback;
+  *(int *)(iVar1 + 0xc4) = iVar1 + 0x40;
+  *(int *)(iVar1 + 200) = iVar1 + 0xc0;
+  *(code **)(iVar1 + 0xd8) = RumbleGraphTextCallback;
+  *(undefined2 *)(iVar1 + 0xcc) = 0x10;
+  *(int *)(iVar1 + 0xe8) = iVar1;
+  *(undefined4 *)(iVar1 + 0xe4) = param_3;
+  *(int *)(iVar1 + 0xdc) = iVar1 + 0xe4;
+  sprintf(acStack_130,"Rumble/%s/%s",uVar2,param_2);
+  DevGui_AddGraph(acStack_130,param_2 + 0xc4);
+  return;
 }
 
 
@@ -728,23 +1383,42 @@ void RumbleGraphTextCallback(void)
 void CG_InitDevguiRumbleGraph(void)
 
 {
-  char *pcVar1;
-  longlong lVar2;
+  int iVar1;
+  char *pcVar2;
+  char cVar3;
+  longlong lVar4;
   char acStack_150 [336];
   
-  FUN_82c7e514();
+  iVar1 = FUN_82c7e514();
   DAT_82fdeed8 = Dvar_RegisterFloat(0x3ff0000000000000,0x3f847ae140000000,0x4024000000000000,
                                     0xffffffff8205ae7c);
   DAT_82fdeed4 = Dvar_RegisterBool(0xffffffff8205ae50,0,0,0xffffffff8205ae38);
-  lVar2 = 1;
+  iVar1 = iVar1 * 0x4390 + -0x7d01d5fc;
+  lVar4 = 1;
   do {
-    pcVar1 = (char *)CL_GetConfigString(lVar2 + 0x39b);
-    if (*pcVar1 != '\0') {
-                    /* WARNING: Subroutine does not return */
-      sprintf(acStack_150,"Rumble/%s",pcVar1);
+    pcVar2 = (char *)CL_GetConfigString(lVar4 + 0x39b);
+    if (*pcVar2 != '\0') {
+      sprintf(acStack_150,"Rumble/%s",pcVar2);
+      cVar3 = DevGui_DoesMenuExist(acStack_150);
+      if (cVar3 == '\0') {
+        if (*(int *)(iVar1 + 0xc) != 0) {
+          InitDevguiRumbleGraphInteral(pcVar2,*(int *)(iVar1 + 0xc),iVar1);
+        }
+        if (*(int *)(iVar1 + 0x10) != 0) {
+          InitDevguiRumbleGraphInteral(pcVar2,*(int *)(iVar1 + 0x10),iVar1);
+        }
+        *(undefined4 *)(iVar1 + 0x1c) = DAT_82fdeed8;
+        sprintf(acStack_150,"Rumble/%s/Duration",pcVar2);
+        DevGui_AddDvar(acStack_150,DAT_82fdeed8);
+        *(undefined4 *)(iVar1 + 0x20) = DAT_82fdeed4;
+        sprintf(acStack_150,"Rumble/%s/Loop",pcVar2);
+        DevGui_AddDvar(acStack_150,DAT_82fdeed4);
+        DAT_82fe7608 = 0;
+      }
     }
-    lVar2 = lVar2 + 1;
-  } while ((int)lVar2 < 0x20);
+    lVar4 = lVar4 + 1;
+    iVar1 = iVar1 + 0x24;
+  } while ((int)lVar4 < 0x20);
   return;
 }
 

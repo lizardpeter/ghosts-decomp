@@ -7,3 +7,4 @@
 ; 082CEF858  FUN_82cef858  (line unknown)
   082CEF858  7D8802A6             mfspr r12,LR
   082CEF85C  4BF8EC95             bl 0x82c7e4f0
+  082CEF860  9421FE70             stwu r1,-0x190(r1)

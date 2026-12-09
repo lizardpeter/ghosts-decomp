@@ -20,15 +20,31 @@ void Load_XAssetListCustom(void)
 void Load_XAssetArrayCustom(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  ulonglong uVar1;
+  undefined4 *puVar2;
+  
+  uVar1 = FUN_82a8cfdc();
+  Load_Stream(1,DAT_82fe60ac,(uVar1 & 0x1fffffff) << 3);
+  puVar2 = DAT_82fe60ac;
+  if (0 < (int)uVar1) {
+    do {
+      DAT_82fe60ac = puVar2;
+      DB_GetXAssetTypeName(*puVar2);
+      ProfLoad_DB_Begin();
+      Load_XAsset(0);
+      ProfLoad_DB_End();
+      uVar1 = uVar1 - 1;
+      puVar2 = puVar2 + 2;
+    } while (uVar1 != 0);
+  }
+  return;
 }
 
 
 // 082438260  DB_LoadXFile  (database/db_fastfile_load.cpp:112)
 
-/* WARNING: Removing unreachable block (ram,0x82438520) */
 /* WARNING: Removing unreachable block (ram,0x824384fc) */
+/* WARNING: Removing unreachable block (ram,0x82438520) */
 
 void DB_LoadXFile(undefined8 param_1,longlong param_2)
 
@@ -91,8 +107,10 @@ void DB_LoadXFile(undefined8 param_1,longlong param_2)
   if (local_a4 != 0x226) {
     if (*(int *)param_2 == 0) {
       if (((int *)param_2)[2] == 0) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff8204d8f0,0x97,0,0xffffffff82000bdc,0xffffffff8204dbc4);
+        DB_FinishLoadXFile();
+        ProfLoad_DB_End();
+        return;
       }
       goto LAB_824386f4;
     }
@@ -108,12 +126,10 @@ void DB_LoadXFile(undefined8 param_1,longlong param_2)
   DB_ReadXFileUncompressed(&local_ae,1);
   DB_ReadXFileUncompressed(&local_b0,1);
   if (local_b0 != '\x04') {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8204d8f0,0xac,0,0xffffffff82000bdc,0xffffffff8204db00);
   }
   DB_ReadXFileUncompressed(&local_af,1);
   if (local_af != '\x04') {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8204d8f0,0xb0,0,0xffffffff82000bdc,0xffffffff8204dae0);
   }
   DB_ReadXFileUncompressed(auStack_a0,4);
@@ -132,7 +148,6 @@ void DB_LoadXFile(undefined8 param_1,longlong param_2)
     do {
       DB_ReadXFileUncompressed(psVar12,0xc);
       if ((*psVar12 != 0) && (*psVar12 != 1)) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff8204d8f0,0xc9,0,0xffffffff82000bdc,0xffffffff8204d9e8);
       }
       uVar11 = uVar11 + 1;
@@ -142,7 +157,6 @@ void DB_LoadXFile(undefined8 param_1,longlong param_2)
   DB_ReadXFileUncompressed(&local_ac,4);
   DB_ReadXFileUncompressed(&local_a8,4);
   if (local_a8 < local_ac) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8204d8f0,0xd3,0,0xffffffff82000bdc,0xffffffff8204d9b8);
   }
   uVar7 = (ulonglong)local_ac;
@@ -160,7 +174,6 @@ void DB_LoadXFile(undefined8 param_1,longlong param_2)
   iVar4 = LoadBar_IsComplete();
   if (iVar4 == 0) {
     if (local_8c != 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff8204d8f0,0x100,0,0xffffffff82005eac);
     }
     LoadBar_LoadingFastfile(local_ac,local_a8 - uVar7);
@@ -182,7 +195,6 @@ void DB_LoadXFile(undefined8 param_1,longlong param_2)
   }
   DB_PopStreamPos();
   if (DAT_82f27a94 != DAT_82f27a90) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8204d8f0,0x121,0,0xffffffff82000bdc,0xffffffff8204d998);
   }
   DB_InflateShutdown();
@@ -218,10 +230,26 @@ void DB_LoadedExternalData(undefined8 param_1)
 
 {
   if ((int)param_1 < 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8204d8f0,0x152,0,0xffffffff82000bdc,0xffffffff8204d94c);
   }
   LoadBar_ReadExternal(param_1);
   return;
+}
+
+
+// 0824381E8  DB_GetNextImageStreamFile  (database/db_fastfile_load.cpp:346)
+
+longlong DB_GetNextImageStreamFile(void)
+
+{
+  ulonglong uVar1;
+  
+  uVar1 = (ulonglong)DAT_82f27a94;
+  if (DAT_82f27a90 <= uVar1) {
+    MyAssertHandler(0xffffffff8204d8f0,0x15d,0,0xffffffff8204d958);
+    uVar1 = (ulonglong)DAT_82f27a94;
+  }
+  DAT_82f27a94 = (int)uVar1 + 1;
+  return (uVar1 + (uVar1 & 0x7fffffff) * 2 & 0x3fffffff) * 4 + -0x7d0d8568;
 }
 

@@ -18,7 +18,6 @@ longlong G_LocalizedStringIndex(void)
   lVar6 = 1;
   do {
     if (0x12b9 < (int)lVar6) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82006728,0x32b,0,0xffffffff82000bdc,0xffffffff82006780);
     }
     sVar4 = SV_GetConfigstringConst(lVar6 + 0xac);
@@ -47,7 +46,6 @@ longlong G_LocalizedStringIndex(void)
     Com_Error(1,uVar2);
   }
   if (0x1365 < (int)(lVar6 + 0xac)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82006728,0x32b,0,0xffffffff82000bdc,0xffffffff82006780);
   }
   SV_SetConfigstring(lVar6 + 0xac,uVar1);
@@ -59,21 +57,143 @@ LAB_822b6e6c:
 
 // 0822B6E80  G_SoundAliasIndexTransientAdvance  (game/g_configstrings_sp.cpp:54)
 
-void G_SoundAliasIndexTransientAdvance(void)
+ulonglong G_SoundAliasIndexTransientAdvance(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  ulonglong uVar1;
+  
+  uVar1 = FUN_82a8cfd4();
+  uVar1 = uVar1 & 0xffff;
+  if ((uVar1 < 0x100) || (0x1ff < uVar1)) {
+    MyAssertHandler(0xffffffff82006a80,0x37,0,0xffffffff82006a64,0xffffffff82006a3c,uVar1);
+  }
+  if (((int)param_2 < 1) || (0xff < (int)param_2)) {
+    MyAssertHandler(0xffffffff82006a80,0x38,0,0xffffffff82006a04,0xffffffff82006a18,param_2);
+  }
+  uVar1 = uVar1 + param_2 & 0xffff;
+  if (0x1ff < uVar1) {
+    uVar1 = uVar1 + 0xff00 & 0xffff;
+  }
+  if ((uVar1 < 0x100) || (0x1ff < uVar1)) {
+    MyAssertHandler(0xffffffff82006a80,0x3e,0,0xffffffff82006a64,0xffffffff82006a3c);
+  }
+  return uVar1;
 }
 
 
 // 0822B6F68  G_SoundAliasIndexTransient  (game/g_configstrings_sp.cpp:68)
 
-void G_SoundAliasIndexTransient(void)
+uint G_SoundAliasIndexTransient(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfb0();
+  ushort uVar1;
+  char *pcVar3;
+  ushort uVar4;
+  undefined8 uVar2;
+  short sVar5;
+  short sVar6;
+  uint uVar7;
+  uint uVar8;
+  uint uVar9;
+  uint uVar10;
+  
+  pcVar3 = (char *)FUN_82a8cfb0();
+  if (pcVar3 == (char *)0x0) {
+    MyAssertHandler(0xffffffff82006a80,0x4b,0,0xffffffff82000bdc,0xffffffff82000be0);
+  }
+  if (*pcVar3 == '\0') {
+    uVar9 = 0;
+  }
+  else {
+    if ((DAT_8382932c < 0x100) || (0x1ff < DAT_8382932c)) {
+      MyAssertHandler(0xffffffff82006a80,0x4f,0,0xffffffff82006c38,0xffffffff82006c5c,DAT_8382932c);
+    }
+    if ((DAT_8382932e < 0x100) || (0x1ff < DAT_8382932c)) {
+      MyAssertHandler(0xffffffff82006a80,0x50,0,0xffffffff82006bd8,0xffffffff82006bf8,DAT_8382932e);
+    }
+    uVar1 = DAT_8382932c;
+    if ((DAT_8382932c != 0x100) &&
+       (uVar4 = G_SoundAliasIndexTransientAdvance(DAT_8382932e,0x80), uVar1 != uVar4)) {
+      uVar2 = va(0xffffffff82006bd0,uVar1,DAT_8382932e);
+      MyAssertHandler(0xffffffff82006a80,0x51,0,0xffffffff82000fd4,0xffffffff82006b10,uVar2);
+    }
+    sVar5 = SL_FindLowercaseString(pcVar3);
+    uVar9 = (uint)DAT_8382932c;
+    uVar7 = (uint)DAT_8382932e;
+    uVar10 = uVar9;
+    if (uVar9 != uVar7) {
+      do {
+        if (uVar9 == 0) {
+          MyAssertHandler(0xffffffff82006a80,0x57,0,0xffffffff82000bdc,0xffffffff82006afc);
+        }
+        if (0x1365 < uVar9 + 0xc65) {
+          MyAssertHandler(0xffffffff82006728,0x32b,0,0xffffffff82000bdc,0xffffffff82006780);
+        }
+        sVar6 = SV_GetConfigstringConst(uVar9 + 0xc65);
+        if (sVar6 == sVar5) {
+          return uVar9;
+        }
+        if ((uVar9 < 0x100) || (0x1ff < uVar9)) {
+          MyAssertHandler(0xffffffff82006a80,0x37,0,0xffffffff82006a64,0xffffffff82006a3c,uVar9);
+        }
+        uVar9 = uVar9 + 1 & 0xffff;
+        if (0x1ff < uVar9) {
+          uVar9 = uVar9 + 0xff00 & 0xffff;
+        }
+        if ((uVar9 < 0x100) || (0x1ff < uVar9)) {
+          MyAssertHandler(0xffffffff82006a80,0x3e,0,0xffffffff82006a64,0xffffffff82006a3c,uVar9);
+        }
+        uVar7 = (uint)DAT_8382932e;
+      } while (uVar9 != uVar7);
+      uVar10 = (uint)DAT_8382932c;
+    }
+    uVar8 = (uint)DAT_8382932e;
+    if ((uVar7 < 0x100) || (0x1ff < uVar7)) {
+      MyAssertHandler(0xffffffff82006a80,0x37,0,0xffffffff82006a64,0xffffffff82006a3c);
+      uVar10 = (uint)DAT_8382932c;
+    }
+    uVar7 = uVar8 + 0x80 & 0xffff;
+    if (0x1ff < uVar7) {
+      uVar7 = uVar7 + 0xff00 & 0xffff;
+    }
+    if ((uVar7 < 0x100) || (0x1ff < uVar7)) {
+      MyAssertHandler(0xffffffff82006a80,0x3e,0,0xffffffff82006a64,0xffffffff82006a3c,uVar7);
+      uVar10 = (uint)DAT_8382932c;
+    }
+    if (uVar7 == uVar10) {
+      if ((uVar10 < 0x100) || (0x1ff < uVar10)) {
+        MyAssertHandler(0xffffffff82006a80,0x37,0,0xffffffff82006a64,0xffffffff82006a3c);
+      }
+      uVar10 = uVar10 + 1 & 0xffff;
+      if (0x1ff < uVar10) {
+        uVar10 = uVar10 + 0xff00 & 0xffff;
+      }
+      if ((uVar10 < 0x100) || (0x1ff < uVar10)) {
+        MyAssertHandler(0xffffffff82006a80,0x3e,0,0xffffffff82006a64,0xffffffff82006a3c);
+      }
+      DAT_8382932c = (ushort)uVar10;
+    }
+    if (uVar9 != DAT_8382932e) {
+      MyAssertHandler(0xffffffff82006a80,0x61,1,0xffffffff82000bdc,0xffffffff82006ad8);
+    }
+    uVar1 = DAT_8382932e;
+    if ((DAT_8382932e < 0x100) || (0x1ff < DAT_8382932e)) {
+      MyAssertHandler(0xffffffff82006a80,0x37,0,0xffffffff82006a64,0xffffffff82006a3c,DAT_8382932e);
+    }
+    uVar4 = uVar1 + 1;
+    if (0x1ff < uVar4) {
+      uVar4 = uVar1 - 0xff;
+    }
+    if ((uVar4 < 0x100) || (0x1ff < uVar4)) {
+      MyAssertHandler(0xffffffff82006a80,0x3e,0,0xffffffff82006a64,0xffffffff82006a3c);
+    }
+    DAT_8382932e = uVar4;
+    if (0x1365 < uVar9 + 0xc65) {
+      MyAssertHandler(0xffffffff82006728,0x32b,0,0xffffffff82000bdc,0xffffffff82006780);
+    }
+    SV_SetConfigstring(uVar9 + 0xc65,pcVar3);
+  }
+  return uVar9;
 }
 
 
@@ -85,11 +205,23 @@ undefined2 G_SoundAliasIndexPermanent(ulonglong param_1)
   undefined2 uVar1;
   
   if ((param_1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82006a80,0x6b,0,0xffffffff82000bdc,0xffffffff82000be0);
   }
   uVar1 = G_FindConfigstringIndex(param_1,0xc65,0x100,1,0xffffffff82006c9c);
   return uVar1;
+}
+
+
+// 0822B7448  G_EffectTagIndex  (game/g_configstrings_sp.cpp:113)
+
+void G_EffectTagIndex(ulonglong param_1)
+
+{
+  if ((param_1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82006a80,0x72,0,0xffffffff82000bdc,0xffffffff82000be0);
+  }
+  G_FindConfigstringIndex(param_1,0x1065,0x200,1,0xffffffff82006ca8);
+  return;
 }
 
 

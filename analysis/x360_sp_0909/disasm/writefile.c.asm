@@ -3,3 +3,86 @@
 ; 0829F6888  WriteFile  (<external>/xenon/xdknov12/core/private/flash/corelibs/xrtl/writefile.c:83)
   0829F6888  7D8802A6             mfspr r12,LR
   0829F688C  48096749             bl 0x82a8cfd4
+  0829F6890  9421FF70             stwu r1,-0x90(r1)
+  0829F6894  7C7E1B78             or r30,r3,r3
+  0829F6898  7C9D2378             or r29,r4,r4
+  0829F689C  7CBC2B78             or r28,r5,r5
+  0829F68A0  7CDB3378             or r27,r6,r6
+  0829F68A4  7CFF3B78             or r31,r7,r7
+  0829F68A8  7DAD6B78             or r13,r13,r13
+  0829F68AC  2B1B0000             cmplwi cr6,r27,0x0
+  0829F68B0  419A000C             beq cr6,0x829f68bc
+  0829F68B4  39600000             li r11,0x0
+  0829F68B8  917B0000             stw r11,0x0(r27)
+LAB_829f68bc:
+  0829F68BC  2B1F0000             cmplwi cr6,r31,0x0
+  0829F68C0  7FA8EB78             or r8,r29,r29
+  0829F68C4  38A00000             li r5,0x0
+  0829F68C8  7FC3F378             or r3,r30,r30
+  0829F68CC  419A0074             beq cr6,0x829f6940
+  0829F68D0  817F0008             lwz r11,0x8(r31)
+  0829F68D4  39200103             li r9,0x103
+  0829F68D8  80DF000C             lwz r6,0xc(r31)
+  0829F68DC  39410058             addi r10,r1,0x58
+  0829F68E0  913F0000             stw r9,0x0(r31)
+  0829F68E4  7F89E378             or r9,r28,r28
+  0829F68E8  809F0010             lwz r4,0x10(r31)
+  0829F68EC  7FE7FB78             or r7,r31,r31
+  0829F68F0  9161005C             stw r11,0x5c(r1)
+  0829F68F4  548B07FE             rlwinm r11,r4,0x0,0x1f,0x1f
+  0829F68F8  90C10058             stw r6,0x58(r1)
+  0829F68FC  316BFFFF             subic r11,r11,0x1
+  0829F6900  7D6B5910             subfe r11,r11,r11
+  0829F6904  7D66F838             and r6,r11,r31
+  0829F6908  480CC165             bl 0x82ac2a6c
+  0829F690C  3D60C000             lis r11,-0x4000
+  0829F6910  546A0002             rlwinm r10,r3,0x0,0x0,0x1
+  0829F6914  7F0A5840             cmplw cr6,r10,r11
+  0829F6918  419A0090             beq cr6,0x829f69a8
+  0829F691C  2F030103             cmpwi cr6,r3,0x103
+  0829F6920  419A0088             beq cr6,0x829f69a8
+  0829F6924  2B1B0000             cmplwi cr6,r27,0x0
+  0829F6928  419A000C             beq cr6,0x829f6934
+  0829F692C  817F0004             lwz r11,0x4(r31)
+LAB_829f6930:
+  0829F6930  917B0000             stw r11,0x0(r27)
+LAB_829f6934:
+  0829F6934  7DCE7378             or r14,r14,r14
+  0829F6938  38600001             li r3,0x1
+  0829F693C  48000078             b 0x829f69b4
+LAB_829f6940:
+  0829F6940  39400000             li r10,0x0
+  0829F6944  7F89E378             or r9,r28,r28
+  0829F6948  38E10050             addi r7,r1,0x50
+  0829F694C  38C00000             li r6,0x0
+  0829F6950  38800000             li r4,0x0
+  0829F6954  480CC119             bl 0x82ac2a6c
+  0829F6958  2F030103             cmpwi cr6,r3,0x103
+  0829F695C  409A0024             bne cr6,0x829f6980
+  0829F6960  38C00000             li r6,0x0
+  0829F6964  38A00000             li r5,0x0
+  0829F6968  38800001             li r4,0x1
+  0829F696C  7FC3F378             or r3,r30,r30
+  0829F6970  480CC0ED             bl 0x82ac2a5c
+  0829F6974  2C030000             cmpwi r3,0x0
+  0829F6978  41800018             blt 0x829f6990
+  0829F697C  80610050             lwz r3,0x50(r1)
+LAB_829f6980:
+  0829F6980  2F030000             cmpwi cr6,r3,0x0
+  0829F6984  4198000C             blt cr6,0x829f6990
+  0829F6988  81610054             lwz r11,0x54(r1)
+  0829F698C  4BFFFFA4             b 0x829f6930
+LAB_829f6990:
+  0829F6990  546B0002             rlwinm r11,r3,0x0,0x0,0x1
+  0829F6994  3D408000             lis r10,-0x8000
+  0829F6998  7F0B5040             cmplw cr6,r11,r10
+  0829F699C  409A000C             bne cr6,0x829f69a8
+  0829F69A0  81610054             lwz r11,0x54(r1)
+  0829F69A4  917B0000             stw r11,0x0(r27)
+LAB_829f69a8:
+  0829F69A8  48006061             bl 0x829fca08
+  0829F69AC  7DCE7378             or r14,r14,r14
+  0829F69B0  38600000             li r3,0x0
+LAB_829f69b4:
+  0829F69B4  38210090             addi r1,r1,0x90
+  0829F69B8  4809666C             b 0x82a8d024

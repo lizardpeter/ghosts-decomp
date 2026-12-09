@@ -5,7 +5,74 @@
 int setvbuf(FILE *_File,char *_Buf,int _Mode,size_t _Size)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520(_File,_Buf,_Mode,_Size);
+  FILE *_File_00;
+  int *piVar1;
+  ulonglong uVar2;
+  ulonglong uVar3;
+  ulonglong uVar4;
+  uint _Size_00;
+  int iVar5;
+  uint uVar6;
+  int local_40;
+  
+  uVar4 = (ulonglong)(int)_Size;
+  uVar3 = (ulonglong)_Mode;
+  uVar2 = (ulonglong)(int)_Buf;
+  _File_00 = (FILE *)FUN_82c7e520(_File);
+  piVar1 = (int *)uVar2;
+  local_40 = 0;
+  if (_File_00 == (FILE *)0x0) goto LAB_82c849f0;
+  iVar5 = (int)uVar3;
+  if (iVar5 == 4) {
+LAB_82c84a20:
+    if ((iVar5 == 0) || (iVar5 == 0x40)) goto LAB_82c84a30;
+  }
+  else {
+    if (iVar5 != 0) {
+      if (iVar5 != 0x40) goto LAB_82c849f0;
+      goto LAB_82c84a20;
+    }
+LAB_82c84a30:
+    if (((uVar4 & 0xffffffff) < 2) || (0x7fffffff < (uVar4 & 0xffffffff))) {
+LAB_82c849f0:
+      piVar1 = _errno();
+      *piVar1 = 0x16;
+      _invalid_parameter_noinfo();
+      return -1;
+    }
+  }
+  _Size_00 = (uint)uVar4 & 0xfffffffe;
+  _lock_file(_File_00);
+  _flush(_File_00);
+  _freebuf(_File_00);
+  uVar6 = _File_00->_flag & 0xffffc2f3;
+  _File_00->_flag = uVar6;
+  if ((uVar3 & 4) == 0) {
+    if ((uVar2 & 0xffffffff) == 0) {
+      piVar1 = malloc(_Size_00);
+      if (piVar1 == (int *)0x0) {
+        local_40 = -1;
+        DAT_84db3498 = DAT_84db3498 + 1;
+        goto LAB_82c84ae8;
+      }
+      uVar6 = uVar6 | 0x408;
+    }
+    else {
+      uVar6 = uVar6 | 0x500;
+    }
+  }
+  else {
+    uVar6 = uVar6 | 4;
+    piVar1 = &_File_00->_charbuf;
+    _Size_00 = 2;
+  }
+  _File_00->_flag = uVar6;
+  _File_00->_bufsiz = _Size_00;
+  _File_00->_base = (char *)piVar1;
+  _File_00->_ptr = (char *)piVar1;
+  _File_00->_cnt = 0;
+LAB_82c84ae8:
+  FUN_82c84b00();
+  return local_40;
 }
 

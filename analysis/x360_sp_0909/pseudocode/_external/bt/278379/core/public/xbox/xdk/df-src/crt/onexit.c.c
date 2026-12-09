@@ -59,3 +59,23 @@ int atexit(_func_4879 *param_1)
   return -(uint)(p_Var1 == (_onexit_t)0x0);
 }
 
+
+// 082A96720  __onexitinit  (<external>/bt/278379/core/public/xbox/xdk/df-src/crt/onexit.c:202)
+
+undefined8 __onexitinit(void)
+
+{
+  undefined8 uVar1;
+  
+  DAT_8484e040 = calloc(0x20,4);
+  DAT_8484e044 = DAT_8484e040;
+  if (DAT_8484e040 == (undefined4 *)0x0) {
+    uVar1 = 0x18;
+  }
+  else {
+    uVar1 = 0;
+    *DAT_8484e040 = 0;
+  }
+  return uVar1;
+}
+

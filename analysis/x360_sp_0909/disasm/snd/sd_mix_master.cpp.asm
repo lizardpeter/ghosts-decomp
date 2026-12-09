@@ -3,6 +3,66 @@
 ; 08270F968  SD_MixMaster  (snd/sd_mix_master.cpp:58)
   08270F968  7D8802A6             mfspr r12,LR
   08270F96C  4837D665             bl 0x82a8cfd0
+  08270F970  9421FF70             stwu r1,-0x90(r1)
+  08270F974  3FA083F5             lis r29,-0x7c0b
+  08270F978  7C7C1B78             or r28,r3,r3
+  08270F97C  7C9B2378             or r27,r4,r4
+  08270F980  7CBE2B78             or r30,r5,r5
+  08270F984  897D3D50             lbz r11,0x3d50(r29)
+  08270F988  2B0B0000             cmplwi cr6,r11,0x0
+  08270F98C  419A0010             beq cr6,0x8270f99c
+  08270F990  48396B69             bl 0x82aa64f8
+  08270F994  39600000             li r11,0x0
+  08270F998  997D3D50             stb r11,0x3d50(r29)
+LAB_8270f99c:
+  08270F99C  3BFC1800             addi r31,r28,0x1800
+  08270F9A0  7F84E378             or r4,r28,r28
+  08270F9A4  7FE5FB78             or r5,r31,r31
+  08270F9A8  38600600             li r3,0x600
+  08270F9AC  480094A5             bl 0x82718e50
+  08270F9B0  38A01800             li r5,0x1800
+  08270F9B4  7FE4FB78             or r4,r31,r31
+  08270F9B8  7FC3F378             or r3,r30,r30
+  08270F9BC  482E4D75             bl 0x829f4730
+  08270F9C0  7F66DB78             or r6,r27,r27
+  08270F9C4  7FC5F378             or r5,r30,r30
+  08270F9C8  38800100             li r4,0x100
+  08270F9CC  38600006             li r3,0x6
+  08270F9D0  48007EB9             bl 0x82717888
+  08270F9D4  897D3D50             lbz r11,0x3d50(r29)
+  08270F9D8  2B0B0000             cmplwi cr6,r11,0x0
+  08270F9DC  419A0010             beq cr6,0x8270f9ec
+  08270F9E0  3D608218             lis r11,-0x7de8
+  08270F9E4  386B1B74             addi r3,r11,0x1b74
+  08270F9E8  48396B09             bl 0x82aa64f0
+LAB_8270f9ec:
+  08270F9EC  3D208218             lis r9,-0x7de8
+  08270F9F0  3D408200             lis r10,-0x7e00
+  08270F9F4  3D608218             lis r11,-0x7de8
+  08270F9F8  3B600600             li r27,0x600
+  08270F9FC  3F407F80             lis r26,0x7f80
+  08270FA00  3BE91B20             addi r31,r9,0x1b20
+  08270FA04  3BAA0BDC             addi r29,r10,0xbdc
+  08270FA08  3B8B1B04             addi r28,r11,0x1b04
+LAB_8270fa0c:
+  08270FA0C  C01E0000             lfs f0,0x0(r30)
+  08270FA10  D0010050             stfs f0,0x50(r1)
+  08270FA14  81610050             lwz r11,0x50(r1)
+  08270FA18  556A0050             rlwinm r10,r11,0x0,0x1,0x8
+  08270FA1C  7F0AD000             cmpw cr6,r10,r26
+  08270FA20  409A001C             bne cr6,0x8270fa3c
+  08270FA24  7F87E378             or r7,r28,r28
+  08270FA28  7FA6EB78             or r6,r29,r29
+  08270FA2C  7FE3FB78             or r3,r31,r31
+  08270FA30  38A00000             li r5,0x0
+  08270FA34  3880005A             li r4,0x5a
+  08270FA38  480416D1             bl 0x82751108
+LAB_8270fa3c:
+  08270FA3C  377BFFFF             subic. r27,r27,0x1
+  08270FA40  3BDE0004             addi r30,r30,0x4
+  08270FA44  4082FFC8             bne 0x8270fa0c
+  08270FA48  38210090             addi r1,r1,0x90
+  08270FA4C  4837D5D4             b 0x82a8d020
 
 ; 08270FA50  SD_MixMaster  (snd/sd_mix_master.cpp:257)
   08270FA50  7D8802A6             mfspr r12,LR

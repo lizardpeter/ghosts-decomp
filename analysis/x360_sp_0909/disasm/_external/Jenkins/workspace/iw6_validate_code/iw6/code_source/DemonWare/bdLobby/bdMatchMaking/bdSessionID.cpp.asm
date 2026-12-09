@@ -62,6 +62,23 @@
 ; 082A7D6F8  bdSessionID::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdAntiCheat/bdConsoleID.cpp:40)
   082A7D6F8  7D8802A6             mfspr r12,LR
   082A7D6FC  4800F8E1             bl 0x82a8cfdc
+  082A7D700  3BE1FF80             subi r31,r1,0x80
+  082A7D704  9421FF80             stwu r1,-0x80(r1)
+  082A7D708  7C6B1B78             or r11,r3,r3
+  082A7D70C  909F009C             stw r4,0x9c(r31)
+  082A7D710  7C9E2378             or r30,r4,r4
+  082A7D714  39400008             li r10,0x8
+  082A7D718  80640000             lwz r3,0x0(r4)
+  082A7D71C  38BF0050             addi r5,r31,0x50
+  082A7D720  915F0050             stw r10,0x50(r31)
+  082A7D724  388B0004             addi r4,r11,0x4
+  082A7D728  4BFE52A9             bl 0x82a629d0
+  082A7D72C  7C7D1B78             or r29,r3,r3
+  082A7D730  7FC3F378             or r3,r30,r30
+  082A7D734  4BE237AD             bl 0x828a0ee0
+  082A7D738  7FA3EB78             or r3,r29,r29
+  082A7D73C  383F0080             addi r1,r31,0x80
+  082A7D740  4800F8EC             b 0x82a8d02c
 
 ; 082A7D610  bdSessionID::sizeOf  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdAntiCheat/bdConsoleID.cpp:46)
   082A7D610  3860000C             li r3,0xc

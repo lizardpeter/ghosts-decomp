@@ -31,7 +31,26 @@ void si_decode_init(int param_1)
 void si_arrays_init(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  float *pfVar2;
+  double dVar3;
+  double dVar4;
+  double dVar5;
+  
   FUN_82c7e52c();
+  pfVar2 = (float *)&DAT_84d9fb00;
+  iVar1 = 0;
+  DAT_84da0000 = 1;
+  dVar4 = 0.004908738521234052;
+  dVar5 = 0.5;
+  do {
+    dVar3 = sin((double)(float)(((double)(longlong)iVar1 + dVar5) * dVar4));
+    *pfVar2 = (float)dVar3;
+    pfVar2 = pfVar2 + 1;
+    iVar1 = iVar1 + 1;
+  } while ((int)pfVar2 < -0x7b260000);
+  si_set_up_dct_iv_tables();
+  si_mlt_based_coder_init();
+  return;
 }
 

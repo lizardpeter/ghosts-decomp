@@ -262,11 +262,56 @@ void tokenize1st_order_b(undefined8 param_1,undefined4 *param_2,ulonglong param_
 
 // 082B70390  mb_is_skippable  (WebM_atvi_opt/vpx/vp8/encoder/tokenize.c:233)
 
-void mb_is_skippable(void)
+ulonglong mb_is_skippable(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  uint uVar1;
+  uint *puVar2;
+  uint *puVar3;
+  uint *puVar4;
+  int iVar6;
+  ulonglong uVar5;
+  uint uVar7;
+  uint *puVar8;
+  int iVar9;
+  int *piVar10;
+  longlong lVar11;
+  
+  iVar6 = FUN_82c7e528();
+  uVar5 = 1;
+  uVar7 = 0;
+  if ((**(int **)(iVar6 + 0x1140) == 4) || (**(int **)(iVar6 + 0x1140) == 9)) {
+    iVar9 = 0;
+  }
+  else {
+    iVar9 = 1;
+    puVar8 = (uint *)(iVar6 + 0xb68);
+    uVar7 = 0x10;
+    lVar11 = 4;
+    do {
+      puVar2 = puVar8 + -0xf;
+      uVar1 = *puVar8;
+      puVar3 = puVar8 + 0xf;
+      puVar4 = puVar8 + 0x1e;
+      puVar8 = puVar8 + 0x3c;
+      uVar5 = ((~(ulonglong)*puVar4 & 0xffffffff) >> 0x1f) + (ulonglong)(1 < (ulonglong)*puVar4) & 1
+              & ((~(ulonglong)*puVar3 & 0xffffffff) >> 0x1f) + (ulonglong)(1 < (ulonglong)*puVar3) &
+                1 & ((~(ulonglong)uVar1 & 0xffffffff) >> 0x1f) + (ulonglong)(1 < (ulonglong)uVar1) &
+                    1 & ((~(ulonglong)*puVar2 & 0xffffffff) >> 0x1f) +
+                        (ulonglong)(1 < (ulonglong)*puVar2) & 1 & uVar5;
+      lVar11 = lVar11 + -1;
+    } while (lVar11 != 0);
+  }
+  if (uVar7 < iVar9 + 0x18U) {
+    iVar9 = (iVar9 + 0x18U) - uVar7;
+    piVar10 = (int *)(uVar7 * 0x3c + iVar6 + 0xaf0);
+    do {
+      piVar10 = piVar10 + 0xf;
+      uVar5 = *piVar10 == 0 & uVar5;
+      iVar9 = iVar9 + -1;
+    } while (iVar9 != 0);
+  }
+  return uVar5;
 }
 
 
@@ -289,12 +334,12 @@ void vp8_tokenize_mb(undefined8 param_1,longlong param_2,undefined8 param_3)
   iVar2 = (int)param_2;
   uVar6 = (ulonglong)*(uint *)(&DAT_00001154 + iVar2);
   uVar5 = (ulonglong)*(uint *)(&DAT_00001158 + iVar2);
-  *(undefined1 *)(*(int *)(&DAT_00001140 + iVar2) + 0x12) = 1;
+  *(undefined1 *)(*(int *)(iVar2 + 0x1140) + 0x12) = 1;
   uVar4 = mb_is_skippable(param_2);
-  *(undefined1 *)(*(int *)(&DAT_00001140 + iVar2) + 0x11) = uVar4;
-  if (*(char *)(*(int *)(&DAT_00001140 + iVar2) + 0x11) == '\0') {
+  *(undefined1 *)(*(int *)(iVar2 + 0x1140) + 0x11) = uVar4;
+  if (*(char *)(*(int *)(iVar2 + 0x1140) + 0x11) == '\0') {
     *(int *)(iVar3 + 0x30174) = *(int *)(iVar3 + 0x30174) + 1;
-    if ((**(int **)(&DAT_00001140 + iVar2) == 4) || (**(int **)(&DAT_00001140 + iVar2) == 9)) {
+    if ((**(int **)(iVar2 + 0x1140) == 4) || (**(int **)(iVar2 + 0x1140) == 9)) {
       uVar7 = 3;
     }
     else {
@@ -331,7 +376,7 @@ void vp8_tokenize_mb(undefined8 param_1,longlong param_2,undefined8 param_3)
     else {
       vp8_fix_contexts(param_2);
     }
-    piVar1 = *(int **)(&DAT_00001140 + iVar2);
+    piVar1 = *(int **)(iVar2 + 0x1140);
     if ((*piVar1 == 4) || (*piVar1 == 9)) {
       *(undefined1 *)((int)piVar1 + 0x12) = 1;
     }
@@ -461,7 +506,7 @@ void vp8_stuff_mb(undefined8 param_1,int param_2,undefined4 *param_3)
   *param_3 = puVar7 + 5;
   *(undefined1 *)(iVar6 + 8) = 0;
   *(undefined1 *)(iVar5 + 8) = 0;
-  piVar11 = *(int **)(&DAT_00001140 + param_2);
+  piVar11 = *(int **)(param_2 + 0x1140);
   if ((*piVar11 == 4) || (*piVar11 == 9)) {
     *(undefined1 *)((int)piVar11 + 0x12) = 1;
   }
@@ -612,7 +657,7 @@ void * vp8_fix_contexts(int param_1)
   void *pvVar1;
   size_t _Size;
   
-  if ((**(int **)(&DAT_00001140 + param_1) == 4) || (**(int **)(&DAT_00001140 + param_1) == 9)) {
+  if ((**(int **)(param_1 + 0x1140) == 4) || (**(int **)(param_1 + 0x1140) == 9)) {
     vpx_memset(*(void **)(&DAT_00001154 + param_1),0,8);
     _Size = 8;
   }

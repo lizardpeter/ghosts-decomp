@@ -6,3 +6,34 @@
   082737A80  396B5E90             addi r11,r11,0x5e90
   082737A84  916A82A4             stw r11,-0x7d5c(r10)
   082737A88  4E800020             blr
+
+; 082737A90  UI_track_init  (ui/ui_mem_track.cpp:43)
+  082737A90  7D8802A6             mfspr r12,LR
+  082737A94  9181FFF8             stw r12,-0x8(r1)
+  082737A98  FBE1FFF0             std r31,-0x10(r1)
+  082737A9C  9421FFA0             stwu r1,-0x60(r1)
+  082737AA0  3D608219             lis r11,-0x7de7
+  082737AA4  3FE083C3             lis r31,-0x7c3d
+  082737AA8  396BA2F4             subi r11,r11,0x5d0c
+  082737AAC  917F82A4             stw r11,-0x7d5c(r31)
+  082737AB0  4BFF8C41             bl 0x827306f0
+  082737AB4  3D608219             lis r11,-0x7de7
+  082737AB8  396BA2E8             subi r11,r11,0x5d18
+  082737ABC  917F82A4             stw r11,-0x7d5c(r31)
+  082737AC0  480080C9             bl 0x8273fb88
+  082737AC4  3D608219             lis r11,-0x7de7
+  082737AC8  396BA2DC             subi r11,r11,0x5d24
+  082737ACC  917F82A4             stw r11,-0x7d5c(r31)
+  082737AD0  48015909             bl 0x8274d3d8
+  082737AD4  3D608219             lis r11,-0x7de7
+  082737AD8  396BA2D0             subi r11,r11,0x5d30
+  082737ADC  917F82A4             stw r11,-0x7d5c(r31)
+  082737AE0  4BFE4509             bl 0x8271bfe8
+  082737AE4  3D608200             lis r11,-0x7e00
+  082737AE8  396B5E90             addi r11,r11,0x5e90
+  082737AEC  917F82A4             stw r11,-0x7d5c(r31)
+  082737AF0  38210060             addi r1,r1,0x60
+  082737AF4  8181FFF8             lwz r12,-0x8(r1)
+  082737AF8  7D8803A6             mtspr LR,r12
+  082737AFC  EBE1FFF0             ld r31,-0x10(r1)
+  082737B00  4E800020             blr

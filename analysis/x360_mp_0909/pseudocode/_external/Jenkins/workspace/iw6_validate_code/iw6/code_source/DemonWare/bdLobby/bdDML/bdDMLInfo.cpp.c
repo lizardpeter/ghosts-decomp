@@ -34,11 +34,78 @@ void bdDMLInfo___bdDMLInfo(undefined4 *param_1)
 
 // 082C60588  bdDMLInfo::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdDML/bdDMLInfo.cpp:30)
 
-void bdDMLInfo__deserialize(void)
+bool bdDMLInfo__deserialize(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  bool bVar1;
+  int iVar2;
+  char cVar3;
+  undefined4 *puVar4;
+  bool bVar5;
+  
+  iVar2 = FUN_82c7e528();
+  puVar4 = (undefined4 *)param_2;
+  cVar3 = bdByteBuffer__readString(*puVar4,iVar2 + 4,3);
+  if (cVar3 == '\0') {
+LAB_82c605d8:
+    bVar1 = false;
+  }
+  else {
+    cVar3 = bdByteBuffer__readString(*puVar4,iVar2 + 7,0x41);
+    bVar1 = true;
+    if (cVar3 == '\0') goto LAB_82c605d8;
+  }
+  if (bVar1) {
+    cVar3 = bdByteBuffer__readString(*puVar4,iVar2 + 0x48,0x41);
+    bVar1 = true;
+    if (cVar3 == '\0') goto LAB_82c60600;
+  }
+  else {
+LAB_82c60600:
+    bVar1 = false;
+  }
+  if (bVar1) {
+    cVar3 = bdByteBuffer__readString(*puVar4,iVar2 + 0x89,0x81);
+    bVar1 = true;
+    if (cVar3 == '\0') goto LAB_82c60628;
+  }
+  else {
+LAB_82c60628:
+    bVar1 = false;
+  }
+  if (bVar1) {
+    cVar3 = bdByteBuffer__readFloat32(*puVar4,iVar2 + 0x114);
+    bVar1 = true;
+    if (cVar3 == '\0') goto LAB_82c6064c;
+  }
+  else {
+LAB_82c6064c:
+    bVar1 = false;
+  }
+  if (bVar1) {
+    cVar3 = bdByteBuffer__readFloat32(*puVar4,iVar2 + 0x118);
+    bVar1 = true;
+    if (cVar3 == '\0') goto LAB_82c60670;
+  }
+  else {
+LAB_82c60670:
+    bVar1 = false;
+  }
+  if (bVar1) {
+    cVar3 = bdByteBuffer__readUInt32(*puVar4,iVar2 + 0x11c);
+    bVar1 = true;
+    if (cVar3 != '\0') goto LAB_82c6069c;
+  }
+  bVar1 = false;
+  *(undefined4 *)(iVar2 + 0x11c) = 0;
+LAB_82c6069c:
+  bVar5 = false;
+  if (bVar1) {
+    cVar3 = bdByteBuffer__readString(*puVar4,iVar2 + 0x10a,9);
+    bVar5 = cVar3 != '\0';
+  }
+  bdReference<bdByteBuffer>___bdReference<bdByteBuffer>(param_2);
+  return bVar5;
 }
 
 

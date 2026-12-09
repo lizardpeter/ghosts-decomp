@@ -54,6 +54,34 @@ LAB_82aa83a4:
 ; 082AAF518  bdUnreliableSendWindow::add  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdWindow/bdUnreliableSendWindow.cpp:24)
   082AAF518  7D8802A6             mfspr r12,LR
   082AAF51C  4BFDDAC1             bl 0x82a8cfdc
+  082AAF520  3BE1FF90             subi r31,r1,0x70
+  082AAF524  9421FF90             stwu r1,-0x70(r1)
+  082AAF528  7C7D1B78             or r29,r3,r3
+  082AAF52C  909F008C             stw r4,0x8c(r31)
+  082AAF530  7C9E2378             or r30,r4,r4
+  082AAF534  81640000             lwz r11,0x0(r4)
+  082AAF538  2B0B0000             cmplwi cr6,r11,0x0
+  082AAF53C  409A0030             bne cr6,0x82aaf56c
+  082AAF540  3CA08225             lis r5,-0x7ddb
+  082AAF544  3D608225             lis r11,-0x7ddb
+  082AAF548  3D408225             lis r10,-0x7ddb
+  082AAF54C  3D208200             lis r9,-0x7e00
+  082AAF550  38651BB8             addi r3,r5,0x1bb8
+  082AAF554  390B1B9C             addi r8,r11,0x1b9c
+  082AAF558  38EA176C             addi r7,r10,0x176c
+  082AAF55C  38C90FD4             addi r6,r9,0xfd4
+  082AAF560  38A00000             li r5,0x0
+  082AAF564  38800019             li r4,0x19
+  082AAF568  4BCA1BA1             bl 0x82751108
+LAB_82aaf56c:
+  082AAF56C  387D0008             addi r3,r29,0x8
+  082AAF570  809D000C             lwz r4,0xc(r29)
+  082AAF574  7FC5F378             or r5,r30,r30
+  082AAF578  4BFF81D1             bl 0x82aa7748
+  082AAF57C  7FC3F378             or r3,r30,r30
+  082AAF580  4BFFA351             bl 0x82aa98d0
+  082AAF584  383F0070             addi r1,r31,0x70
+  082AAF588  4BFDDAA4             b 0x82a8d02c
 
 ; 082AAF2E8  bdUnreliableSendWindow::getDataToSend  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdWindow/bdUnreliableSendWindow.cpp:30)
   082AAF2E8  7D8802A6             mfspr r12,LR
@@ -135,6 +163,55 @@ LAB_82aaf3ec:
 ; 082AA7B40  bdLinkedList<bdReference<bdDataChunk>_>::clear  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdlinkedlist.inl:39)
   082AA7B40  7D8802A6             mfspr r12,LR
   082AA7B44  4BFE5499             bl 0x82a8cfdc
+  082AA7B48  9421FF90             stwu r1,-0x70(r1)
+  082AA7B4C  7C7F1B78             or r31,r3,r3
+  082AA7B50  48000028             b 0x82aa7b78
+LAB_82aa7b54:
+  082AA7B54  83DF0000             lwz r30,0x0(r31)
+  082AA7B58  281E0000             cmplwi r30,0x0
+  082AA7B5C  83BE0004             lwz r29,0x4(r30)
+  082AA7B60  41820014             beq 0x82aa7b74
+  082AA7B64  7FC3F378             or r3,r30,r30
+  082AA7B68  48001D69             bl 0x82aa98d0
+  082AA7B6C  7FC3F378             or r3,r30,r30
+  082AA7B70  4BFBA1E9             bl 0x82a61d58
+LAB_82aa7b74:
+  082AA7B74  93BF0000             stw r29,0x0(r31)
+LAB_82aa7b78:
+  082AA7B78  817F0000             lwz r11,0x0(r31)
+  082AA7B7C  2B0B0000             cmplwi cr6,r11,0x0
+  082AA7B80  409AFFD4             bne cr6,0x82aa7b54
+  082AA7B84  917F0004             stw r11,0x4(r31)
+  082AA7B88  917F0008             stw r11,0x8(r31)
+  082AA7B8C  38210070             addi r1,r1,0x70
+  082AA7B90  4BFE549C             b 0x82a8d02c
+
+; 082AAF428  bdUnreliableSendWindow::reset  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdWindow/bdUnreliableSendWindow.cpp:50)
+  082AAF428  7D8802A6             mfspr r12,LR
+  082AAF42C  9181FFF8             stw r12,-0x8(r1)
+  082AAF430  FBC1FFE8             std r30,-0x18(r1)
+  082AAF434  FBE1FFF0             std r31,-0x10(r1)
+  082AAF438  9421FF90             stwu r1,-0x70(r1)
+  082AAF43C  81630010             lwz r11,0x10(r3)
+  082AAF440  39400000             li r10,0x0
+  082AAF444  7C7F1B78             or r31,r3,r3
+  082AAF448  B1430004             sth r10,0x4(r3)
+  082AAF44C  2B0B0000             cmplwi cr6,r11,0x0
+  082AAF450  419A001C             beq cr6,0x82aaf46c
+  082AAF454  3BC30008             addi r30,r3,0x8
+LAB_82aaf458:
+  082AAF458  7FC3F378             or r3,r30,r30
+  082AAF45C  4BFF8EFD             bl 0x82aa8358
+  082AAF460  817F0010             lwz r11,0x10(r31)
+  082AAF464  2B0B0000             cmplwi cr6,r11,0x0
+  082AAF468  409AFFF0             bne cr6,0x82aaf458
+LAB_82aaf46c:
+  082AAF46C  38210070             addi r1,r1,0x70
+  082AAF470  8181FFF8             lwz r12,-0x8(r1)
+  082AAF474  7D8803A6             mtspr LR,r12
+  082AAF478  EBC1FFE8             ld r30,-0x18(r1)
+  082AAF47C  EBE1FFF0             ld r31,-0x10(r1)
+  082AAF480  4E800020             blr
 
 ; 082AB25B0  bdLinkedList<bdReference<bdDataChunk>_>::removeAt  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdlinkedlist.inl:209)
   082AB25B0  7D8802A6             mfspr r12,LR

@@ -7,6 +7,93 @@
   082A5E4D4  906AFFFC             stw r3,-0x4(r10)
   082A5E4D8  4E800020             blr
 
+; 082A5E4E0  FUN_82a5e4e0  (line unknown)
+  082A5E4E0  7D8802A6             mfspr r12,LR
+  082A5E4E4  4802EAED             bl 0x82a8cfd0
+  082A5E4E8  9421FF70             stwu r1,-0x90(r1)
+  082A5E4EC  7C7C1B78             or r28,r3,r3
+  082A5E4F0  7C9B2378             or r27,r4,r4
+  082A5E4F4  7CBA2B78             or r26,r5,r5
+  082A5E4F8  2B030000             cmplwi cr6,r3,0x0
+  082A5E4FC  419A0114             beq cr6,0x82a5e610
+  082A5E500  2F03FFFF             cmpwi cr6,r3,-0x1
+  082A5E504  419A010C             beq cr6,0x82a5e610
+  082A5E508  3D608484             lis r11,-0x7b7c
+  082A5E50C  3BCB453C             addi r30,r11,0x453c
+  082A5E510  816B453C             lwz r11,0x453c(r11)
+  082A5E514  2B0B0000             cmplwi cr6,r11,0x0
+  082A5E518  419A002C             beq cr6,0x82a5e544
+  082A5E51C  817E0000             lwz r11,0x0(r30)
+  082A5E520  38630040             addi r3,r3,0x40
+  082A5E524  7D6903A6             mtspr CTR,r11
+  082A5E528  4E800421             bctrl
+  082A5E52C  2B030000             cmplwi cr6,r3,0x0
+  082A5E530  419A0014             beq cr6,0x82a5e544
+  082A5E534  2F03FFFF             cmpwi cr6,r3,-0x1
+  082A5E538  419A00D8             beq cr6,0x82a5e610
+  082A5E53C  39400003             li r10,0x3
+  082A5E540  48000040             b 0x82a5e580
+LAB_82a5e544:
+  082A5E544  807EFFFC             lwz r3,-0x4(r30)
+  082A5E548  2B030000             cmplwi cr6,r3,0x0
+  082A5E54C  409A001C             bne cr6,0x82a5e568
+  082A5E550  38A00000             li r5,0x0
+  082A5E554  38800100             li r4,0x100
+  082A5E558  4BF9AFD1             bl 0x829f9528
+  082A5E55C  907EFFFC             stw r3,-0x4(r30)
+  082A5E560  2B030000             cmplwi cr6,r3,0x0
+  082A5E564  419A00AC             beq cr6,0x82a5e610
+LAB_82a5e568:
+  082A5E568  38BC0040             addi r5,r28,0x40
+  082A5E56C  38800000             li r4,0x0
+  082A5E570  4BF9A3C1             bl 0x829f8930
+  082A5E574  2B030000             cmplwi cr6,r3,0x0
+  082A5E578  419A0098             beq cr6,0x82a5e610
+  082A5E57C  39400000             li r10,0x0
+LAB_82a5e580:
+  082A5E580  546B06FE             rlwinm r11,r3,0x0,0x1b,0x1f
+  082A5E584  5549063E             rlwinm r9,r10,0x0,0x18,0x1f
+  082A5E588  210B0040             subfic r8,r11,0x40
+  082A5E58C  2B090003             cmplwi cr6,r9,0x3
+  082A5E590  550B063E             rlwinm r11,r8,0x0,0x18,0x1f
+  082A5E594  7FEB1A14             add r31,r11,r3
+  082A5E598  997FFFFF             stb r11,-0x1(r31)
+  082A5E59C  995FFFFE             stb r10,-0x2(r31)
+  082A5E5A0  409A000C             bne cr6,0x82a5e5ac
+  082A5E5A4  817E0004             lwz r11,0x4(r30)
+  082A5E5A8  917FFFF4             stw r11,-0xc(r31)
+LAB_82a5e5ac:
+  082A5E5AC  3FA08484             lis r29,-0x7b7c
+  082A5E5B0  807D452C             lwz r3,0x452c(r29)
+  082A5E5B4  2B030000             cmplwi cr6,r3,0x0
+  082A5E5B8  419A004C             beq cr6,0x82a5e604
+  082A5E5BC  816300A8             lwz r11,0xa8(r3)
+  082A5E5C0  38A00000             li r5,0x0
+  082A5E5C4  38800000             li r4,0x0
+  082A5E5C8  7D6903A6             mtspr CTR,r11
+  082A5E5CC  4E800421             bctrl
+  082A5E5D0  817D452C             lwz r11,0x452c(r29)
+  082A5E5D4  391EFFF8             subi r8,r30,0x8
+  082A5E5D8  3D208224             lis r9,-0x7ddc
+  082A5E5DC  7C6A1B78             or r10,r3,r3
+  082A5E5E0  39292E00             addi r9,r9,0x2e00
+  082A5E5E4  7F47D378             or r7,r26,r26
+  082A5E5E8  83CB0070             lwz r30,0x70(r11)
+  082A5E5EC  7F66DB78             or r6,r27,r27
+  082A5E5F0  7B850020             rldicl r5,r28,0x0,0x20
+  082A5E5F4  7FE4FB78             or r4,r31,r31
+  082A5E5F8  7D635B78             or r3,r11,r11
+  082A5E5FC  7FC903A6             mtspr CTR,r30
+  082A5E600  4E800421             bctrl
+LAB_82a5e604:
+  082A5E604  7FE3FB78             or r3,r31,r31
+  082A5E608  38210090             addi r1,r1,0x90
+  082A5E60C  4802EA14             b 0x82a8d020
+LAB_82a5e610:
+  082A5E610  38600000             li r3,0x0
+  082A5E614  38210090             addi r1,r1,0x90
+  082A5E618  4802EA08             b 0x82a8d020
+
 ; 082A5E620  FUN_82a5e620  (line unknown)
   082A5E620  7D8802A6             mfspr r12,LR
   082A5E624  9181FFF8             stw r12,-0x8(r1)

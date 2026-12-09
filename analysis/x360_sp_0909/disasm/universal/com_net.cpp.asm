@@ -391,6 +391,50 @@ LAB_8276a920:
 ; 08276B218  NET_CompareInAddrs  (universal/com_net.cpp:219)
   08276B218  7D8802A6             mfspr r12,LR
   08276B21C  48321DBD             bl 0x82a8cfd8
+  08276B220  9421FF80             stwu r1,-0x80(r1)
+  08276B224  3D608219             lis r11,-0x7de7
+  08276B228  3D408200             lis r10,-0x7e00
+  08276B22C  7C7F1B78             or r31,r3,r3
+  08276B230  7C9C2378             or r28,r4,r4
+  08276B234  2B030000             cmplwi cr6,r3,0x0
+  08276B238  3BCB1020             addi r30,r11,0x1020
+  08276B23C  3BAA0BDC             addi r29,r10,0xbdc
+  08276B240  409A0020             bne cr6,0x8276b260
+  08276B244  3D608219             lis r11,-0x7de7
+  08276B248  7FA6EB78             or r6,r29,r29
+  08276B24C  38EB13E4             addi r7,r11,0x13e4
+  08276B250  7FC3F378             or r3,r30,r30
+  08276B254  38A00000             li r5,0x0
+  08276B258  388000DC             li r4,0xdc
+  08276B25C  4BFE5EAD             bl 0x82751108
+LAB_8276b260:
+  08276B260  2B1C0000             cmplwi cr6,r28,0x0
+  08276B264  409A0020             bne cr6,0x8276b284
+  08276B268  3D608219             lis r11,-0x7de7
+  08276B26C  7FA6EB78             or r6,r29,r29
+  08276B270  38EB13D4             addi r7,r11,0x13d4
+  08276B274  7FC3F378             or r3,r30,r30
+  08276B278  38A00000             li r5,0x0
+  08276B27C  388000DD             li r4,0xdd
+  08276B280  4BFE5E89             bl 0x82751108
+LAB_8276b284:
+  08276B284  7F8AE378             or r10,r28,r28
+  08276B288  7FEBFB78             or r11,r31,r31
+  08276B28C  391F0004             addi r8,r31,0x4
+LAB_8276b290:
+  08276B290  892B0000             lbz r9,0x0(r11)
+  08276B294  88EA0000             lbz r7,0x0(r10)
+  08276B298  7D274851             subf. r9,r7,r9
+  08276B29C  40820014             bne 0x8276b2b0
+  08276B2A0  396B0001             addi r11,r11,0x1
+  08276B2A4  394A0001             addi r10,r10,0x1
+  08276B2A8  7F0B4000             cmpw cr6,r11,r8
+  08276B2AC  409AFFE4             bne cr6,0x8276b290
+LAB_8276b2b0:
+  08276B2B0  7D2B0034             cntlzw r11,r9
+  08276B2B4  5563DFFE             rlwinm r3,r11,0x1b,0x1f,0x1f
+  08276B2B8  38210080             addi r1,r1,0x80
+  08276B2BC  48321D6C             b 0x82a8d028
 
 ; 08276B2C0  NET_CompareIpAddrs  (universal/com_net.cpp:226)
   08276B2C0  4BFFFF58             b 0x8276b218
@@ -816,9 +860,78 @@ LAB_8276b34c:
   08276B35C  EBE1FFF0             ld r31,-0x10(r1)
   08276B360  4E800020             blr
 
+; 08276B368  Sys_StringToAdr  (universal/com_net.cpp:468)
+  08276B368  7D8802A6             mfspr r12,LR
+  08276B36C  9181FFF8             stw r12,-0x8(r1)
+  08276B370  FBE1FFF0             std r31,-0x10(r1)
+  08276B374  9421FF20             stwu r1,-0xe0(r1)
+  08276B378  7C9F2378             or r31,r4,r4
+  08276B37C  38810050             addi r4,r1,0x50
+  08276B380  4BFFFF49             bl 0x8276b2c8
+  08276B384  2F030000             cmpwi cr6,r3,0x0
+  08276B388  409A0018             bne cr6,0x8276b3a0
+  08276B38C  382100E0             addi r1,r1,0xe0
+  08276B390  8181FFF8             lwz r12,-0x8(r1)
+  08276B394  7D8803A6             mtspr LR,r12
+  08276B398  EBE1FFF0             ld r31,-0x10(r1)
+  08276B39C  4E800020             blr
+LAB_8276b3a0:
+  08276B3A0  7FE4FB78             or r4,r31,r31
+  08276B3A4  38610050             addi r3,r1,0x50
+  08276B3A8  4BFFF269             bl 0x8276a610
+  08276B3AC  38600001             li r3,0x1
+  08276B3B0  382100E0             addi r1,r1,0xe0
+  08276B3B4  8181FFF8             lwz r12,-0x8(r1)
+  08276B3B8  7D8803A6             mtspr LR,r12
+  08276B3BC  EBE1FFF0             ld r31,-0x10(r1)
+  08276B3C0  4E800020             blr
+
+; 08276AFC0  Sys_InitChecksumSocket  (universal/com_net.cpp:554)
+  08276AFC0  7D8802A6             mfspr r12,LR
+  08276AFC4  9181FFF8             stw r12,-0x8(r1)
+  08276AFC8  9421FFA0             stwu r1,-0x60(r1)
+  08276AFCC  38A00011             li r5,0x11
+  08276AFD0  388003ED             li r4,0x3ed
+  08276AFD4  4807517D             bl 0x827e0150
+  08276AFD8  3960FFFF             li r11,-0x1
+  08276AFDC  3D4082C0             lis r10,-0x7d40
+  08276AFE0  7D235850             subf r9,r3,r11
+  08276AFE4  3109FFFF             subic r8,r9,0x1
+  08276AFE8  906ADDA8             stw r3,-0x2258(r10)
+  08276AFEC  7C684910             subfe r3,r8,r9
+  08276AFF0  38210060             addi r1,r1,0x60
+  08276AFF4  8181FFF8             lwz r12,-0x8(r1)
+  08276AFF8  7D8803A6             mtspr LR,r12
+  08276AFFC  4E800020             blr
+
 ; 08276B000  GetChecksumPacket  (universal/com_net.cpp:561)
   08276B000  7D8802A6             mfspr r12,LR
   08276B004  48321FD5             bl 0x82a8cfd8
+  08276B008  9421FF80             stwu r1,-0x80(r1)
+  08276B00C  3FE082C0             lis r31,-0x7d40
+  08276B010  7C7E1B78             or r30,r3,r3
+  08276B014  7C9D2378             or r29,r4,r4
+  08276B018  7CBC2B78             or r28,r5,r5
+  08276B01C  807FDDA8             lwz r3,-0x2258(r31)
+  08276B020  2F03FFFF             cmpwi cr6,r3,-0x1
+  08276B024  409A002C             bne cr6,0x8276b050
+  08276B028  3D608219             lis r11,-0x7de7
+  08276B02C  3D408200             lis r10,-0x7e00
+  08276B030  3D208219             lis r9,-0x7de7
+  08276B034  38EB13B0             addi r7,r11,0x13b0
+  08276B038  38CA0BDC             addi r6,r10,0xbdc
+  08276B03C  38691020             addi r3,r9,0x1020
+  08276B040  38A00000             li r5,0x0
+  08276B044  38800234             li r4,0x234
+  08276B048  4BFE60C1             bl 0x82751108
+  08276B04C  807FDDA8             lwz r3,-0x2258(r31)
+LAB_8276b050:
+  08276B050  7F86E378             or r6,r28,r28
+  08276B054  7FA5EB78             or r5,r29,r29
+  08276B058  7FC4F378             or r4,r30,r30
+  08276B05C  48074365             bl 0x827df3c0
+  08276B060  38210080             addi r1,r1,0x80
+  08276B064  48321FC4             b 0x82a8d028
 
 ; 08276B068  Sys_GetChecksumPacket  (universal/com_net.cpp:572)
   08276B068  7D8802A6             mfspr r12,LR
@@ -854,6 +967,7 @@ LAB_8276b0b4:
   08276B0DC  38A00000             li r5,0x0
   08276B0E0  38800234             li r4,0x234
   08276B0E4  4BFE6025             bl 0x82751108
+  08276B0E8  807FDDA8             lwz r3,-0x2258(r31)
 LAB_8276b0ec:
   08276B0EC  38C10050             addi r6,r1,0x50
   08276B0F0  7F45D378             or r5,r26,r26
@@ -874,3 +988,42 @@ LAB_8276b118:
 ; 08276B128  Sys_SendChecksumString  (universal/com_net.cpp:594)
   08276B128  7D8802A6             mfspr r12,LR
   08276B12C  48321EB1             bl 0x82a8cfdc
+  08276B130  9421FDF0             stwu r1,-0x210(r1)
+  08276B134  3FC082C0             lis r30,-0x7d40
+  08276B138  7C7D1B78             or r29,r3,r3
+  08276B13C  7C9F2378             or r31,r4,r4
+  08276B140  817EDDA8             lwz r11,-0x2258(r30)
+  08276B144  2F0BFFFF             cmpwi cr6,r11,-0x1
+  08276B148  409A0028             bne cr6,0x8276b170
+  08276B14C  3D608219             lis r11,-0x7de7
+  08276B150  3D408200             lis r10,-0x7e00
+  08276B154  3D208219             lis r9,-0x7de7
+  08276B158  38EB13B0             addi r7,r11,0x13b0
+  08276B15C  38CA0BDC             addi r6,r10,0xbdc
+  08276B160  38691020             addi r3,r9,0x1020
+  08276B164  38A00000             li r5,0x0
+  08276B168  38800257             li r4,0x257
+  08276B16C  4BFE5F9D             bl 0x82751108
+LAB_8276b170:
+  08276B170  396003ED             li r11,0x3ed
+  08276B174  38810070             addi r4,r1,0x70
+  08276B178  B17F0008             sth r11,0x8(r31)
+  08276B17C  7FE3FB78             or r3,r31,r31
+  08276B180  4BFFF3C9             bl 0x8276a548
+  08276B184  38A00100             li r5,0x100
+  08276B188  388100F0             addi r4,r1,0xf0
+  08276B18C  38610050             addi r3,r1,0x50
+  08276B190  4BF17471             bl 0x82682600
+  08276B194  3880FFFF             li r4,-0x1
+  08276B198  38610050             addi r3,r1,0x50
+  08276B19C  4BF17D3D             bl 0x82682ed8
+  08276B1A0  7FA4EB78             or r4,r29,r29
+  08276B1A4  38610050             addi r3,r1,0x50
+  08276B1A8  4BF17E91             bl 0x82683038
+  08276B1AC  38C10070             addi r6,r1,0x70
+  08276B1B0  807EDDA8             lwz r3,-0x2258(r30)
+  08276B1B4  80A10060             lwz r5,0x60(r1)
+  08276B1B8  80810058             lwz r4,0x58(r1)
+  08276B1BC  4807408D             bl 0x827df248
+  08276B1C0  38210210             addi r1,r1,0x210
+  08276B1C4  48321E68             b 0x82a8d02c

@@ -16,12 +16,42 @@ undefined4 * bdUCD__bdUCD(undefined4 *param_1,undefined4 param_2)
 }
 
 
-// 082A7A1A0  bdUCD::setPublicKey  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdUCD/bdUCD.cpp:389)
+// 082A7A128  bdUCD::~bdUCD  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdUCD/bdUCD.cpp:33)
 
-void bdUCD__setPublicKey(void)
+void bdUCD___bdUCD(longlong param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  undefined4 uStack00000014;
+  
+  uStack00000014 = (undefined4)param_1;
+  bdUCDPublicKeyInfo___bdUCDPublicKeyInfo(param_1 + 0x30);
+  xWMA__prvMCLMSPredictorUpdate_I32_C(param_1 + 4);
+  return;
+}
+
+
+// 082A7A1A0  bdUCD::setPublicKey  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdUCD/bdUCD.cpp:389)
+
+undefined1 bdUCD__setPublicKey(undefined8 param_1,ulonglong param_2,undefined8 param_3)
+
+{
+  int iVar1;
+  char cVar2;
+  
+  iVar1 = FUN_82a8cfd8();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8224ac90,0x186,0,0xffffffff82000fd4,0xffffffff8224ac54,
+                    0xffffffff8224ac60);
+  }
+  *(undefined1 *)(iVar1 + 0x2c) = 0;
+  if ((param_2 & 0xffffffff) != 0) {
+    cVar2 = bdRSAKey__importKey(iVar1 + 4,param_2,param_3);
+    *(char *)(iVar1 + 0x2c) = cVar2;
+    if (cVar2 == '\0') {
+      bdLogMessage(1,0xffffffff82243090,0xffffffff8224ac4c,0xffffffff8224ac90,0xffffffff8224abf8,
+                   0x18e,0xffffffff8224ac0c);
+    }
+  }
+  return *(undefined1 *)(iVar1 + 0x2c);
 }
 

@@ -125,6 +125,56 @@ LAB_82be82e4:
 ; 082BE82F0  XSessionModify  (<external>/xenon/xdknov12/core/private/flash/xam/online/src/session.cpp:198)
   082BE82F0  7D8802A6             mfspr r12,LR
   082BE82F4  48096231             bl 0x82c7e524
+  082BE82F8  9421FF60             stwu r1,-0xa0(r1)
+  082BE82FC  7C9F2378             or r31,r4,r4
+  082BE8300  7CBC2B78             or r28,r5,r5
+  082BE8304  7CDB3378             or r27,r6,r6
+  082BE8308  7CFD3B78             or r29,r7,r7
+  082BE830C  548B05AD             rlwinm. r11,r4,0x0,0x16,0x16
+  082BE8310  41820014             beq 0x82be8324
+  082BE8314  548B0529             rlwinm. r11,r4,0x0,0x14,0x14
+  082BE8318  4182000C             beq 0x82be8324
+  082BE831C  3BC00057             li r30,0x57
+  082BE8320  48000080             b 0x82be83a0
+LAB_82be8324:
+  082BE8324  38810050             addi r4,r1,0x50
+  082BE8328  480D1945             bl 0x82cb9c6c
+  082BE832C  7C7E1B79             or. r30,r3,r3
+  082BE8330  40820070             bne 0x82be83a0
+  082BE8334  81610050             lwz r11,0x50(r1)
+  082BE8338  3C80000B             lis r4,0xb
+  082BE833C  93E10064             stw r31,0x64(r1)
+  082BE8340  38E00010             li r7,0x10
+  082BE8344  93810068             stw r28,0x68(r1)
+  082BE8348  38C10060             addi r6,r1,0x60
+  082BE834C  9361006C             stw r27,0x6c(r1)
+  082BE8350  7FA5EB78             or r5,r29,r29
+  082BE8354  60840018             ori r4,r4,0x18
+  082BE8358  91610060             stw r11,0x60(r1)
+  082BE835C  386000FB             li r3,0xfb
+  082BE8360  480D125D             bl 0x82cb95bc
+  082BE8364  2C030000             cmpwi r3,0x0
+  082BE8368  4080000C             bge 0x82be8374
+  082BE836C  3BC0065B             li r30,0x65b
+  082BE8370  48000028             b 0x82be8398
+LAB_82be8374:
+  082BE8374  2B1D0000             cmplwi cr6,r29,0x0
+  082BE8378  409A001C             bne cr6,0x82be8394
+  082BE837C  4BFF8965             bl 0x82be0ce0
+  082BE8380  21630000             subfic r11,r3,0x0
+  082BE8384  3940065B             li r10,0x65b
+  082BE8388  7D6B5910             subfe r11,r11,r11
+  082BE838C  7D7E5038             and r30,r11,r10
+  082BE8390  48000008             b 0x82be8398
+LAB_82be8394:
+  082BE8394  3BC003E5             li r30,0x3e5
+LAB_82be8398:
+  082BE8398  80610050             lwz r3,0x50(r1)
+  082BE839C  480D1C81             bl 0x82cba01c
+LAB_82be83a0:
+  082BE83A0  7FC3F378             or r3,r30,r30
+  082BE83A4  382100A0             addi r1,r1,0xa0
+  082BE83A8  480961CC             b 0x82c7e574
 
 ; 082BE83B0  XSessionDelete  (<external>/xenon/xdknov12/core/private/flash/xam/online/src/session.cpp:261)
   082BE83B0  7D8802A6             mfspr r12,LR
@@ -179,14 +229,144 @@ LAB_82be8444:
 ; 082BE8460  XSessionJoinRemote  (<external>/xenon/xdknov12/core/private/flash/xam/online/src/session.cpp:383)
   082BE8460  7D8802A6             mfspr r12,LR
   082BE8464  480960C1             bl 0x82c7e524
+  082BE8468  9421FF50             stwu r1,-0xb0(r1)
+  082BE846C  7C9D2378             or r29,r4,r4
+  082BE8470  38810050             addi r4,r1,0x50
+  082BE8474  7CBC2B78             or r28,r5,r5
+  082BE8478  7CDB3378             or r27,r6,r6
+  082BE847C  7CFE3B78             or r30,r7,r7
+  082BE8480  480D17ED             bl 0x82cb9c6c
+  082BE8484  7C7F1B79             or. r31,r3,r3
+  082BE8488  40820078             bne 0x82be8500
+  082BE848C  81610050             lwz r11,0x50(r1)
+  082BE8490  39400000             li r10,0x0
+  082BE8494  93A10064             stw r29,0x64(r1)
+  082BE8498  3C80000B             lis r4,0xb
+  082BE849C  93810068             stw r28,0x68(r1)
+  082BE84A0  38E00014             li r7,0x14
+  082BE84A4  9141006C             stw r10,0x6c(r1)
+  082BE84A8  38C10060             addi r6,r1,0x60
+  082BE84AC  93610070             stw r27,0x70(r1)
+  082BE84B0  7FC5F378             or r5,r30,r30
+  082BE84B4  91610060             stw r11,0x60(r1)
+  082BE84B8  60840012             ori r4,r4,0x12
+  082BE84BC  386000FB             li r3,0xfb
+  082BE84C0  480D10FD             bl 0x82cb95bc
+  082BE84C4  2C030000             cmpwi r3,0x0
+  082BE84C8  4080000C             bge 0x82be84d4
+  082BE84CC  3BE0065B             li r31,0x65b
+  082BE84D0  48000028             b 0x82be84f8
+LAB_82be84d4:
+  082BE84D4  2B1E0000             cmplwi cr6,r30,0x0
+  082BE84D8  409A001C             bne cr6,0x82be84f4
+  082BE84DC  4BFF8805             bl 0x82be0ce0
+  082BE84E0  21630000             subfic r11,r3,0x0
+  082BE84E4  3940065B             li r10,0x65b
+  082BE84E8  7D6B5910             subfe r11,r11,r11
+  082BE84EC  7D7F5038             and r31,r11,r10
+  082BE84F0  48000008             b 0x82be84f8
+LAB_82be84f4:
+  082BE84F4  3BE003E5             li r31,0x3e5
+LAB_82be84f8:
+  082BE84F8  80610050             lwz r3,0x50(r1)
+  082BE84FC  480D1B21             bl 0x82cba01c
+LAB_82be8500:
+  082BE8500  7FE3FB78             or r3,r31,r31
+  082BE8504  382100B0             addi r1,r1,0xb0
+  082BE8508  4809606C             b 0x82c7e574
 
 ; 082BE8510  XSessionLeaveRemote  (<external>/xenon/xdknov12/core/private/flash/xam/online/src/session.cpp:507)
   082BE8510  7D8802A6             mfspr r12,LR
   082BE8514  48096015             bl 0x82c7e528
+  082BE8518  9421FF60             stwu r1,-0xa0(r1)
+  082BE851C  7C9D2378             or r29,r4,r4
+  082BE8520  38810050             addi r4,r1,0x50
+  082BE8524  7CBC2B78             or r28,r5,r5
+  082BE8528  7CDE3378             or r30,r6,r6
+  082BE852C  480D1741             bl 0x82cb9c6c
+  082BE8530  7C7F1B79             or. r31,r3,r3
+  082BE8534  40820078             bne 0x82be85ac
+  082BE8538  81410050             lwz r10,0x50(r1)
+  082BE853C  39600000             li r11,0x0
+  082BE8540  93A10064             stw r29,0x64(r1)
+  082BE8544  3C80000B             lis r4,0xb
+  082BE8548  93810068             stw r28,0x68(r1)
+  082BE854C  38E00014             li r7,0x14
+  082BE8550  9161006C             stw r11,0x6c(r1)
+  082BE8554  38C10060             addi r6,r1,0x60
+  082BE8558  91610070             stw r11,0x70(r1)
+  082BE855C  7FC5F378             or r5,r30,r30
+  082BE8560  91410060             stw r10,0x60(r1)
+  082BE8564  60840013             ori r4,r4,0x13
+  082BE8568  386000FB             li r3,0xfb
+  082BE856C  480D1051             bl 0x82cb95bc
+  082BE8570  2C030000             cmpwi r3,0x0
+  082BE8574  4080000C             bge 0x82be8580
+  082BE8578  3BE0065B             li r31,0x65b
+  082BE857C  48000028             b 0x82be85a4
+LAB_82be8580:
+  082BE8580  2B1E0000             cmplwi cr6,r30,0x0
+  082BE8584  409A001C             bne cr6,0x82be85a0
+  082BE8588  4BFF8759             bl 0x82be0ce0
+  082BE858C  21630000             subfic r11,r3,0x0
+  082BE8590  3940065B             li r10,0x65b
+  082BE8594  7D6B5910             subfe r11,r11,r11
+  082BE8598  7D7F5038             and r31,r11,r10
+  082BE859C  48000008             b 0x82be85a4
+LAB_82be85a0:
+  082BE85A0  3BE003E5             li r31,0x3e5
+LAB_82be85a4:
+  082BE85A4  80610050             lwz r3,0x50(r1)
+  082BE85A8  480D1A75             bl 0x82cba01c
+LAB_82be85ac:
+  082BE85AC  7FE3FB78             or r3,r31,r31
+  082BE85B0  382100A0             addi r1,r1,0xa0
+  082BE85B4  48095FC4             b 0x82c7e578
 
 ; 082BE85B8  XSessionStart  (<external>/xenon/xdknov12/core/private/flash/xam/online/src/session.cpp:638)
   082BE85B8  7D8802A6             mfspr r12,LR
   082BE85BC  48095F71             bl 0x82c7e52c
+  082BE85C0  9421FF70             stwu r1,-0x90(r1)
+  082BE85C4  7C9D2378             or r29,r4,r4
+  082BE85C8  38810050             addi r4,r1,0x50
+  082BE85CC  7CBE2B78             or r30,r5,r5
+  082BE85D0  480D169D             bl 0x82cb9c6c
+  082BE85D4  7C7F1B79             or. r31,r3,r3
+  082BE85D8  40820070             bne 0x82be8648
+  082BE85DC  81610050             lwz r11,0x50(r1)
+  082BE85E0  39400000             li r10,0x0
+  082BE85E4  93A10064             stw r29,0x64(r1)
+  082BE85E8  3C80000B             lis r4,0xb
+  082BE85EC  F9410068             std r10,0x68(r1)
+  082BE85F0  38E00010             li r7,0x10
+  082BE85F4  38C10060             addi r6,r1,0x60
+  082BE85F8  7FC5F378             or r5,r30,r30
+  082BE85FC  91610060             stw r11,0x60(r1)
+  082BE8600  60840014             ori r4,r4,0x14
+  082BE8604  386000FB             li r3,0xfb
+  082BE8608  480D0FB5             bl 0x82cb95bc
+  082BE860C  2C030000             cmpwi r3,0x0
+  082BE8610  4080000C             bge 0x82be861c
+  082BE8614  3BE0065B             li r31,0x65b
+  082BE8618  48000028             b 0x82be8640
+LAB_82be861c:
+  082BE861C  2B1E0000             cmplwi cr6,r30,0x0
+  082BE8620  409A001C             bne cr6,0x82be863c
+  082BE8624  4BFF86BD             bl 0x82be0ce0
+  082BE8628  21630000             subfic r11,r3,0x0
+  082BE862C  3940065B             li r10,0x65b
+  082BE8630  7D6B5910             subfe r11,r11,r11
+  082BE8634  7D7F5038             and r31,r11,r10
+  082BE8638  48000008             b 0x82be8640
+LAB_82be863c:
+  082BE863C  3BE003E5             li r31,0x3e5
+LAB_82be8640:
+  082BE8640  80610050             lwz r3,0x50(r1)
+  082BE8644  480D19D9             bl 0x82cba01c
+LAB_82be8648:
+  082BE8648  7FE3FB78             or r3,r31,r31
+  082BE864C  38210090             addi r1,r1,0x90
+  082BE8650  48095F2C             b 0x82c7e57c
 
 ; 082BE8658  XSessionEnd  (<external>/xenon/xdknov12/core/private/flash/xam/online/src/session.cpp:690)
   082BE8658  7D8802A6             mfspr r12,LR

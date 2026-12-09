@@ -31,6 +31,64 @@
 ; 082C63D00  bdSubscriptionInfo::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdSubscription/bdSubscriptionInfo.cpp:25)
   082C63D00  7D8802A6             mfspr r12,LR
   082C63D04  4801A829             bl 0x82c7e52c
+  082C63D08  3BE1FF90             subi r31,r1,0x70
+  082C63D0C  9421FF90             stwu r1,-0x70(r1)
+  082C63D10  7C7E1B78             or r30,r3,r3
+  082C63D14  909F008C             stw r4,0x8c(r31)
+  082C63D18  7C9D2378             or r29,r4,r4
+  082C63D1C  38830008             addi r4,r3,0x8
+  082C63D20  807D0000             lwz r3,0x0(r29)
+  082C63D24  4BFEA175             bl 0x82c4de98
+  082C63D28  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082C63D2C  4182001C             beq 0x82c63d48
+  082C63D30  389E0010             addi r4,r30,0x10
+  082C63D34  807D0000             lwz r3,0x0(r29)
+  082C63D38  4BFEA091             bl 0x82c4ddc8
+  082C63D3C  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082C63D40  39600001             li r11,0x1
+  082C63D44  40820008             bne 0x82c63d4c
+LAB_82c63d48:
+  082C63D48  39600000             li r11,0x0
+LAB_82c63d4c:
+  082C63D4C  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  082C63D50  4182001C             beq 0x82c63d6c
+  082C63D54  389E0014             addi r4,r30,0x14
+  082C63D58  807D0000             lwz r3,0x0(r29)
+  082C63D5C  4BFEA06D             bl 0x82c4ddc8
+  082C63D60  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082C63D64  39600001             li r11,0x1
+  082C63D68  40820008             bne 0x82c63d70
+LAB_82c63d6c:
+  082C63D6C  39600000             li r11,0x0
+LAB_82c63d70:
+  082C63D70  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  082C63D74  4182001C             beq 0x82c63d90
+  082C63D78  389E0018             addi r4,r30,0x18
+  082C63D7C  807D0000             lwz r3,0x0(r29)
+  082C63D80  4BFE9FE1             bl 0x82c4dd60
+  082C63D84  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082C63D88  39600001             li r11,0x1
+  082C63D8C  40820008             bne 0x82c63d94
+LAB_82c63d90:
+  082C63D90  39600000             li r11,0x0
+LAB_82c63d94:
+  082C63D94  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  082C63D98  4182001C             beq 0x82c63db4
+  082C63D9C  389E001C             addi r4,r30,0x1c
+  082C63DA0  807D0000             lwz r3,0x0(r29)
+  082C63DA4  4BFE9E75             bl 0x82c4dc18
+  082C63DA8  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082C63DAC  39600001             li r11,0x1
+  082C63DB0  40820008             bne 0x82c63db8
+LAB_82c63db4:
+  082C63DB4  39600000             li r11,0x0
+LAB_82c63db8:
+  082C63DB8  557E063E             rlwinm r30,r11,0x0,0x18,0x1f
+  082C63DBC  7FA3EB78             or r3,r29,r29
+  082C63DC0  4B6ECD79             bl 0x82350b38
+  082C63DC4  7FC3F378             or r3,r30,r30
+  082C63DC8  383F0070             addi r1,r31,0x70
+  082C63DCC  4801A7B0             b 0x82c7e57c
 
 ; 082C63C98  bdSubscriptionInfo::sizeOf  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdSubscription/bdSubscriptionInfo.cpp:37)
   082C63C98  38600020             li r3,0x20

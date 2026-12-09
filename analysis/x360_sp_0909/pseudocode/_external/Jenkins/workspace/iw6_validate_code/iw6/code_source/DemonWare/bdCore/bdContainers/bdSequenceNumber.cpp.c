@@ -40,7 +40,6 @@ void bdSequenceNumber__set(undefined8 param_1,uint *param_2,ulonglong param_3,in
   trapWord(5,uVar10 & ~(((param_3 & 0x7fffffff) << 1 | (param_3 & 0xffffffff) >> 0x1f) - 1),0xffff);
   iVar8 = uVar5 - ((int)uVar5 / (int)uVar1) * uVar1;
   if ((int)uVar1 <= (int)uVar5) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff822530b8,0x28,0,0xffffffff82000fd4,0xffffffff82253064,
                     0xffffffff8225308c);
   }
@@ -164,5 +163,14 @@ bool bdSequenceNumber__operator__(int *param_1,int *param_2)
 
 {
   return *param_2 == *param_1;
+}
+
+
+// 082AB4628  bdSequenceNumber::operator!=  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdSequenceNumber.cpp:159)
+
+bool bdSequenceNumber__operator__(int *param_1,int *param_2)
+
+{
+  return *param_2 != *param_1;
 }
 

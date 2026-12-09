@@ -96,18 +96,146 @@ int bdPlatformStreamSocket__connect(SOCKET s,sockaddr *name,int namelen)
 int bdPlatformStreamSocket__send(SOCKET s,char *buf,int len,int flags)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c(s,buf,len,flags);
+  undefined8 uVar1;
+  char cVar3;
+  int iVar2;
+  longlong lVar4;
+  longlong lVar5;
+  int local_30 [12];
+  
+  lVar5 = (longlong)len;
+  lVar4 = (longlong)(int)buf;
+  uVar1 = FUN_82c7e52c(s,lVar4,lVar5,flags);
+  if ((SOCKET)uVar1 == 0xffffffff) {
+    return -10;
+  }
+  cVar3 = bdPlatformStreamSocket__isWritable(uVar1,local_30);
+  if ((cVar3 == '\0') &&
+     (cVar3 = bdPlatformStreamSocket__checkSocketException(uVar1), cVar3 != '\0')) {
+    if (local_30[0] != -2) {
+      return -5;
+    }
+    return -2;
+  }
+  iVar2 = send((SOCKET)uVar1,(char *)lVar4,(int)lVar5,0);
+  if (-1 < iVar2) {
+    DAT_84dba270 = iVar2 + DAT_84dba270;
+    return iVar2;
+  }
+  iVar2 = WSAGetLastError();
+  if (0x2741 < iVar2) {
+    if (iVar2 < 0x274a) {
+      if (iVar2 == 0x2749) {
+        cVar3 = bdPlatformStreamSocket__checkSocketException(uVar1);
+        return (-(uint)(cVar3 != '\0') & 6) - 0xb;
+      }
+      if ((0x2741 < iVar2) && ((iVar2 < 0x2744 || ((0x2744 < iVar2 && (iVar2 < 0x2747)))))) {
+        return -5;
+      }
+    }
+    else if (0x274b < iVar2) {
+      if (iVar2 < 0x274e) {
+        return -5;
+      }
+      if (iVar2 == 0x2751) {
+        return -5;
+      }
+    }
+    return -1;
+  }
+  if (iVar2 != 0x2741) {
+    if (iVar2 == 0x2714) {
+      return -8;
+    }
+    if (iVar2 != 0x2726) {
+      if (iVar2 == 0x2733) {
+        return -2;
+      }
+      if (iVar2 != 0x2737) {
+        if (iVar2 == 0x2738) {
+          return -6;
+        }
+        if (iVar2 != 0x273f) {
+          return -1;
+        }
+      }
+    }
+  }
+  return -7;
 }
 
 
 // 082CA9618  bdPlatformStreamSocket::receive  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdPlatform/bdPlatformSocket/bdPlatformStreamSocket-win32.cpp:259)
 
-void bdPlatformStreamSocket__receive(void)
+longlong bdPlatformStreamSocket__receive(undefined8 param_1,char *param_2,int param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined8 uVar1;
+  char cVar4;
+  int iVar3;
+  undefined8 uVar2;
+  int local_30 [12];
+  
+  uVar1 = FUN_82c7e52c();
+  if ((SOCKET)uVar1 == 0xffffffff) {
+    return -10;
+  }
+  cVar4 = bdPlatformStreamSocket__isWritable(uVar1,local_30);
+  if ((cVar4 == '\0') &&
+     (cVar4 = bdPlatformStreamSocket__checkSocketException(uVar1), cVar4 != '\0')) {
+    if (local_30[0] == -2) {
+      bdLogMessage(0,0xffffffff822b11d0,0xffffffff822c1588,0xffffffff822c15b8,0xffffffff822c17d8,
+                   0x116,0xffffffff822c17b0);
+      return -2;
+    }
+    bdLogMessage(0,0xffffffff822b11d0,0xffffffff822c1588,0xffffffff822c15b8,0xffffffff822c17d8,0x11b
+                 ,0xffffffff822c1784);
+  }
+  else {
+    iVar3 = recv((SOCKET)uVar1,param_2,param_3,0);
+    if (-1 < iVar3) {
+      DAT_84dba278 = iVar3 + DAT_84dba278;
+      return (longlong)iVar3;
+    }
+    uVar2 = WSAGetLastError();
+    iVar3 = (int)uVar2;
+    if (iVar3 != 0x2733) {
+      bdLogMessage(0,0xffffffff822b11d0,0xffffffff822c1588,0xffffffff822c15b8,0xffffffff822c17d8,
+                   0x13a,0xffffffff822c1770,uVar2);
+    }
+    if (iVar3 < 0x2744) {
+      if (iVar3 < 0x2742) {
+        if (iVar3 == 0x2714) {
+          return -8;
+        }
+        if (iVar3 == 0x2726) {
+          return -9;
+        }
+        if (iVar3 == 0x2733) {
+          return -2;
+        }
+        if (iVar3 != 0x2738) {
+          return -1;
+        }
+        return -6;
+      }
+    }
+    else {
+      if (iVar3 < 0x2745) {
+        return -1;
+      }
+      if (0x2746 < iVar3) {
+        if (iVar3 == 0x2749) {
+          cVar4 = bdPlatformStreamSocket__checkSocketException(uVar1);
+          return (-(ulonglong)(cVar4 != '\0') & 6) - 0xb;
+        }
+        if ((iVar3 != 0x274c) && (iVar3 != 0x2751)) {
+          return -1;
+        }
+      }
+    }
+  }
+  return -5;
 }
 
 
@@ -168,10 +296,83 @@ undefined8 bdPlatformStreamSocket__checkSocketException(undefined8 param_1)
 
 // 082CA9310  bdPlatformStreamSocket::isWritable  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdPlatform/bdPlatformSocket/bdPlatformStreamSocket-win32.cpp:417)
 
-void bdPlatformStreamSocket__isWritable(void)
+undefined8 bdPlatformStreamSocket__isWritable(undefined8 param_1,undefined4 *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  undefined8 uVar1;
+  int iVar2;
+  int iVar3;
+  undefined4 uVar4;
+  undefined8 uVar5;
+  timeval local_260 [2];
+  fd_set local_250;
+  fd_set local_140;
+  
+  uVar1 = FUN_82c7e524();
+  local_250.fd_array[0] = (SOCKET)uVar1;
+  if (local_250.fd_array[0] == 0xffffffff) {
+    return 0;
+  }
+  uVar5 = 1;
+  *param_2 = 1;
+  local_260[0].tv_sec = 0;
+  local_260[0].tv_usec = 0;
+  local_250.fd_count = 1;
+  local_140.fd_count = 1;
+  local_140.fd_array[0] = local_250.fd_array[0];
+  iVar2 = select(0,(fd_set *)0x0,&local_250,&local_140,local_260);
+  iVar3 = __WSAFDIsSet(uVar1,&local_250);
+  if ((iVar3 == 0) || (iVar2 == -1)) {
+    uVar5 = 0;
+  }
+  iVar2 = __WSAFDIsSet(uVar1,&local_140);
+  if (iVar2 == 0) {
+    return uVar5;
+  }
+  iVar2 = WSAGetLastError();
+  if (iVar2 < 0x2744) {
+    if (iVar2 == 0x2743) {
+LAB_82ca9498:
+      uVar4 = 0xfffffff3;
+      goto LAB_82ca9414;
+    }
+    if (iVar2 == 0x2714) {
+      uVar4 = 0xfffffff8;
+      goto LAB_82ca9414;
+    }
+    if (iVar2 == 0x2726) {
+      uVar4 = 0xfffffff6;
+      goto LAB_82ca9414;
+    }
+    if (iVar2 == 0x2733) {
+      bdLogMessage(0,0xffffffff822b11d0,0xffffffff822c1588,0xffffffff822c15b8,0xffffffff822c174c,
+                   0x1d3,0xffffffff822c16d0);
+      uVar4 = 0xfffffffe;
+      goto LAB_82ca9414;
+    }
+    if (iVar2 == 0x2742) goto LAB_82ca94a8;
+  }
+  else if (0x2744 < iVar2) {
+    if (0x2746 < iVar2) {
+      if (iVar2 == 0x2749) {
+        uVar4 = 0xfffffff5;
+        goto LAB_82ca9414;
+      }
+      if (iVar2 != 0x274c) {
+        if (iVar2 == 0x2751) goto LAB_82ca9498;
+        goto LAB_82ca93dc;
+      }
+    }
+LAB_82ca94a8:
+    uVar4 = 0xfffffffb;
+    goto LAB_82ca9414;
+  }
+LAB_82ca93dc:
+  bdLogMessage(0,0xffffffff822b11d0,0xffffffff822c1588,0xffffffff822c15b8,0xffffffff822c174c,0x1d7,
+               0xffffffff822c1714);
+  uVar4 = 0xffffffff;
+LAB_82ca9414:
+  *param_2 = uVar4;
+  return uVar5;
 }
 

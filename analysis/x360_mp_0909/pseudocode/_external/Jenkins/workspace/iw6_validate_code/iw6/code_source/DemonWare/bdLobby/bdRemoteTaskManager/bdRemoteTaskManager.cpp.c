@@ -2,11 +2,47 @@
 
 // 082C63318  bdRemoteTaskManager::bdRemoteTaskManager  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdRemoteTaskManager/bdRemoteTaskManager.cpp:26)
 
-void bdRemoteTaskManager__bdRemoteTaskManager(void)
+undefined4 *
+bdRemoteTaskManager__bdRemoteTaskManager(undefined8 param_1,undefined8 param_2,undefined1 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  uint uVar1;
+  undefined4 *puVar2;
+  longlong lVar3;
+  uint *puVar4;
+  char in_RESERVE;
+  byte in_cr0;
+  undefined8 uVar5;
+  
+  puVar2 = (undefined4 *)FUN_82c7e524();
+  *puVar2 = &PTR_bdRemoteTaskManager___scalar_deleting_destructor__822b62d4;
+  puVar2[2] = 0;
+  puVar2[3] = 0;
+  puVar2[4] = 0;
+  puVar2[0xb] = 0;
+  uVar5 = 0x3fe8000000000000;
+  bdHashMap<unsigned___int64,bdReference<bdRemoteTask>,bdHashingClass>__createMap
+            (0x3fe8000000000000,puVar2 + 5,4);
+  puVar2[0x12] = 0;
+  bdHashMap<unsigned___int64,bdReference<bdByteBuffer>,bdHashingClass>__createMap
+            (uVar5,puVar2 + 0xc,4);
+  uVar1 = *(uint *)param_2;
+  puVar2[0x13] = uVar1;
+  if ((ulonglong)uVar1 != 0) {
+    lVar3 = (ulonglong)uVar1 + 4;
+    do {
+      puVar4 = (uint *)lVar3;
+      if (in_RESERVE != '\0') {
+        uVar1 = storeWordConditionalIndexed((ulonglong)*puVar4 + 1,0,lVar3);
+        *puVar4 = uVar1;
+        in_cr0 = 2;
+      }
+    } while (!(bool)(in_cr0 >> 1 & 1));
+  }
+  *(undefined1 *)(puVar2 + 0x14) = param_3;
+  *(undefined8 *)(puVar2 + 0x16) = 0;
+  bdReference<bdLobbyConnection>___bdReference<bdLobbyConnection>(param_2);
+  return puVar2;
 }
 
 
@@ -39,8 +75,30 @@ void bdHashMap<unsigned___int64,bdReference<bdByteBuffer>,bdHashingClass>___bdHa
 void bdRemoteTaskManager___bdRemoteTaskManager(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined4 *puVar1;
+  int *piVar2;
+  undefined4 *puVar3;
+  undefined1 local_30 [48];
+  
+  puVar1 = (undefined4 *)FUN_82c7e52c();
+  *puVar1 = &PTR_bdRemoteTaskManager___scalar_deleting_destructor__822b62d4;
+  if (puVar1[4] != 0) {
+    puVar3 = puVar1 + 2;
+    do {
+      piVar2 = (int *)bdLinkedList<bdReference<bdRemoteTask>_>__getHead(puVar3);
+      *(undefined4 *)(*piVar2 + 0x38) = 5;
+      piVar2 = (int *)bdLinkedList<bdReference<bdRemoteTask>_>__getHead(puVar3);
+      *(undefined4 *)(*piVar2 + 0x14) = 3;
+      bdLinkedList<bdReference<bdRemoteTask>_>__removeAt(puVar3,local_30);
+    } while (puVar1[4] != 0);
+  }
+  bdReference<bdLobbyConnection>___bdReference<bdLobbyConnection>(puVar1 + 0x13);
+  bdHashMap<unsigned___int64,bdReference<bdByteBuffer>,bdHashingClass>__clear(puVar1 + 0xc);
+  bdMemory__deallocate(puVar1[0x10]);
+  bdHashMap<unsigned___int64,bdReference<bdRemoteTask>,bdHashingClass>__clear(puVar1 + 5);
+  bdMemory__deallocate(puVar1[9]);
+  bdLinkedList<bdReference<bdRemoteTask>_>__clear(puVar1 + 2);
+  return;
 }
 
 
@@ -49,8 +107,24 @@ void bdRemoteTaskManager___bdRemoteTaskManager(void)
 void bdLinkedList<bdReference<bdRemoteTask>_>__clear(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  int iVar2;
+  int *piVar3;
+  
+  piVar3 = (int *)FUN_82c7e52c();
+  while( true ) {
+    if (*piVar3 == 0) break;
+    iVar1 = *piVar3;
+    iVar2 = *(int *)(iVar1 + 4);
+    if (iVar1 != 0) {
+      bdReference<bdRemoteTask>___bdReference<bdRemoteTask>(iVar1);
+      bdMemory__deallocate(iVar1);
+    }
+    *piVar3 = iVar2;
+  }
+  piVar3[1] = 0;
+  piVar3[2] = 0;
+  return;
 }
 
 
@@ -75,8 +149,35 @@ void bdRemoteTaskManager__initTaskBuffer(int *param_1,undefined1 param_2,undefin
 void bdHashMap<unsigned___int64,bdReference<bdRemoteTask>,bdHashingClass>__clear(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  int iVar1;
+  int iVar2;
+  undefined4 *puVar3;
+  uint uVar4;
+  int iVar5;
+  
+  puVar3 = (undefined4 *)FUN_82c7e520();
+  if (puVar3[6] != 0) {
+    MyAssertHandler(0xffffffff822b19a0,0x31,0,0xffffffff82001044,0xffffffff822b2678,
+                    0xffffffff822b2bf8);
+  }
+  uVar4 = 0;
+  if (puVar3[1] != 0) {
+    iVar5 = 0;
+    do {
+      iVar2 = *(int *)(puVar3[4] + iVar5);
+      while (iVar2 != 0) {
+        iVar1 = *(int *)(iVar2 + 0x10);
+        bdReference<bdRemoteTask>___bdReference<bdRemoteTask>(iVar2);
+        bdMemory__deallocate(iVar2);
+        iVar2 = iVar1;
+      }
+      uVar4 = uVar4 + 1;
+      *(undefined4 *)(puVar3[4] + iVar5) = 0;
+      iVar5 = iVar5 + 4;
+    } while (uVar4 < (uint)puVar3[1]);
+  }
+  *puVar3 = 0;
+  return;
 }
 
 
@@ -85,8 +186,35 @@ void bdHashMap<unsigned___int64,bdReference<bdRemoteTask>,bdHashingClass>__clear
 void bdHashMap<unsigned___int64,bdReference<bdByteBuffer>,bdHashingClass>__clear(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  int iVar1;
+  int iVar2;
+  undefined4 *puVar3;
+  uint uVar4;
+  int iVar5;
+  
+  puVar3 = (undefined4 *)FUN_82c7e520();
+  if (puVar3[6] != 0) {
+    MyAssertHandler(0xffffffff822b19a0,0x31,0,0xffffffff82001044,0xffffffff822b2678,
+                    0xffffffff822b2bf8);
+  }
+  uVar4 = 0;
+  if (puVar3[1] != 0) {
+    iVar5 = 0;
+    do {
+      iVar2 = *(int *)(puVar3[4] + iVar5);
+      while (iVar2 != 0) {
+        iVar1 = *(int *)(iVar2 + 0x10);
+        bdReference<bdByteBuffer>___bdReference<bdByteBuffer>(iVar2);
+        bdMemory__deallocate(iVar2);
+        iVar2 = iVar1;
+      }
+      uVar4 = uVar4 + 1;
+      *(undefined4 *)(puVar3[4] + iVar5) = 0;
+      iVar5 = iVar5 + 4;
+    } while (uVar4 < (uint)puVar3[1]);
+  }
+  *puVar3 = 0;
+  return;
 }
 
 
@@ -96,7 +224,6 @@ int bdLinkedList<bdReference<bdRemoteTask>_>__getHead(int *param_1)
 
 {
   if (*param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff822b5dd0,0x37,0,0xffffffff82001044,0xffffffff822b5d88,
                     0xffffffff822b5d98);
   }
@@ -106,41 +233,220 @@ int bdLinkedList<bdReference<bdRemoteTask>_>__getHead(int *param_1)
 
 // 082C635F0  bdRemoteTaskManager::startTask  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdRemoteTaskManager/bdRemoteTaskManager.cpp:55)
 
-void bdRemoteTaskManager__startTask(void)
+void bdRemoteTaskManager__startTask(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  uint uVar1;
+  undefined8 uVar2;
+  int iVar4;
+  undefined8 uVar3;
+  longlong lVar5;
+  uint *puVar6;
+  char in_RESERVE;
+  byte bVar7;
+  undefined1 local_30 [48];
+  
+  uVar2 = FUN_82c7e528();
+  iVar4 = bdMemory__allocate(0x48);
+  bVar7 = (iVar4 == 0) << 1;
+  if (iVar4 == 0) {
+    uVar3 = 0;
+  }
+  else {
+    uVar3 = bdRemoteTask__bdRemoteTask();
+  }
+  bdReference<bdRemoteTask>__operator_(param_2,uVar3);
+  if ((ulonglong)*(uint *)param_2 != 0) {
+    lVar5 = (ulonglong)*(uint *)param_2 + 4;
+    do {
+      puVar6 = (uint *)lVar5;
+      if (in_RESERVE != '\0') {
+        uVar1 = storeWordConditionalIndexed((ulonglong)*puVar6 + 1,0,lVar5);
+        *puVar6 = uVar1;
+        bVar7 = 2;
+      }
+    } while (!(bool)(bVar7 >> 1 & 1));
+  }
+  bdRemoteTaskManager__sendTask(uVar2,local_30,param_3);
+  return;
 }
 
 
 // 082C627E0  bdHashMap<unsigned___int64,bdReference<bdRemoteTask>,bdHashingClass>::get  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdhashmap.inl:72)
 
-void bdHashMap<unsigned___int64,bdReference<bdRemoteTask>,bdHashingClass>__get(void)
+bool bdHashMap<unsigned___int64,bdReference<bdRemoteTask>,bdHashingClass>__get
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined8 uVar1;
+  longlong lVar2;
+  
+  uVar1 = FUN_82c7e52c();
+  lVar2 = bdHashMap<unsigned___int64,bdReference<bdRemoteTask>,bdHashingClass>__getIterator();
+  if (lVar2 != 0) {
+    bdReference<bdRemoteTask>__operator_(param_3,lVar2);
+    bdHashMap<unsigned___int64,bdReference<bdRemoteTask>,bdHashingClass>__releaseIterator
+              (uVar1,lVar2);
+  }
+  return lVar2 != 0;
 }
 
 
 // 082C62060  bdHashMap<unsigned___int64,bdReference<bdByteBuffer>,bdHashingClass>::put  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdhashmap.inl:89)
 
-void bdHashMap<unsigned___int64,bdReference<bdByteBuffer>,bdHashingClass>__put(void)
+undefined8
+bdHashMap<unsigned___int64,bdReference<bdByteBuffer>,bdHashingClass>__put
+          (undefined8 param_1,longlong *param_2,uint *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  uint uVar1;
+  uint uVar2;
+  byte *pbVar3;
+  bool bVar4;
+  int *piVar5;
+  uint *puVar6;
+  int iVar7;
+  uint *puVar8;
+  ulonglong uVar9;
+  ulonglong uVar10;
+  char in_RESERVE;
+  longlong lVar11;
+  
+  piVar5 = (int *)FUN_82c7e524();
+  if (piVar5[6] != 0) {
+    MyAssertHandler(0xffffffff822b19a0,0x5b,0,0xffffffff82001044,0xffffffff822b2678,
+                    0xffffffff822b2690);
+  }
+  uVar10 = 0;
+  iVar7 = 0;
+  lVar11 = 8;
+  do {
+    pbVar3 = (byte *)(iVar7 + (int)param_2);
+    iVar7 = iVar7 + 1;
+    uVar10 = (ulonglong)*pbVar3 ^ (longlong)(int)uVar10 * 0x1000193;
+    lVar11 = lVar11 + -1;
+  } while (lVar11 != 0);
+  uVar9 = (ulonglong)(uint)piVar5[1] - 1 & uVar10;
+  iVar7 = *(int *)((int)((uVar9 & 0xffffffff) << 2) + piVar5[4]);
+  if (iVar7 != 0) {
+    do {
+      if (*param_2 == *(longlong *)(iVar7 + 8)) {
+        return 0;
+      }
+      iVar7 = *(int *)(iVar7 + 0x10);
+    } while (iVar7 != 0);
+  }
+  if ((uint)piVar5[3] < *piVar5 + 1U) {
+    bdHashMap<unsigned___int64,bdReference<bdByteBuffer>,bdHashingClass>__resize
+              (piVar5,piVar5[1] << 1);
+    uVar9 = (ulonglong)(uint)piVar5[1] - 1 & uVar10;
+  }
+  *piVar5 = *piVar5 + 1;
+  puVar6 = (uint *)bdMemory__allocate(0x18);
+  if (puVar6 == (uint *)0x0) {
+    puVar6 = (uint *)0x0;
+  }
+  else {
+    uVar1 = *param_3;
+    uVar2 = *(uint *)((int)((uVar9 & 0xffffffff) << 2) + piVar5[4]);
+    *puVar6 = uVar1;
+    if ((ulonglong)uVar1 != 0) {
+      lVar11 = (ulonglong)uVar1 + 4;
+      bVar4 = false;
+      do {
+        puVar8 = (uint *)lVar11;
+        if (in_RESERVE != '\0') {
+          uVar1 = storeWordConditionalIndexed((ulonglong)*puVar8 + 1,0,lVar11);
+          *puVar8 = uVar1;
+          bVar4 = true;
+        }
+      } while (!bVar4);
+    }
+    lVar11 = *param_2;
+    puVar6[4] = uVar2;
+    *(longlong *)(puVar6 + 2) = lVar11;
+  }
+  *(uint **)((int)((uVar9 & 0xffffffff) << 2) + piVar5[4]) = puVar6;
+  return 1;
 }
 
 
 // 082C62830  bdHashMap<unsigned___int64,bdReference<bdRemoteTask>,bdHashingClass>::put  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdhashmap.inl:89)
 
-void bdHashMap<unsigned___int64,bdReference<bdRemoteTask>,bdHashingClass>__put(void)
+undefined8
+bdHashMap<unsigned___int64,bdReference<bdRemoteTask>,bdHashingClass>__put
+          (undefined8 param_1,longlong *param_2,uint *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  uint uVar1;
+  uint uVar2;
+  byte *pbVar3;
+  bool bVar4;
+  int *piVar5;
+  uint *puVar6;
+  int iVar7;
+  uint *puVar8;
+  ulonglong uVar9;
+  ulonglong uVar10;
+  char in_RESERVE;
+  longlong lVar11;
+  
+  piVar5 = (int *)FUN_82c7e524();
+  if (piVar5[6] != 0) {
+    MyAssertHandler(0xffffffff822b19a0,0x5b,0,0xffffffff82001044,0xffffffff822b2678,
+                    0xffffffff822b2690);
+  }
+  uVar10 = 0;
+  iVar7 = 0;
+  lVar11 = 8;
+  do {
+    pbVar3 = (byte *)(iVar7 + (int)param_2);
+    iVar7 = iVar7 + 1;
+    uVar10 = (ulonglong)*pbVar3 ^ (longlong)(int)uVar10 * 0x1000193;
+    lVar11 = lVar11 + -1;
+  } while (lVar11 != 0);
+  uVar9 = (ulonglong)(uint)piVar5[1] - 1 & uVar10;
+  iVar7 = *(int *)((int)((uVar9 & 0xffffffff) << 2) + piVar5[4]);
+  if (iVar7 != 0) {
+    do {
+      if (*param_2 == *(longlong *)(iVar7 + 8)) {
+        return 0;
+      }
+      iVar7 = *(int *)(iVar7 + 0x10);
+    } while (iVar7 != 0);
+  }
+  if ((uint)piVar5[3] < *piVar5 + 1U) {
+    bdHashMap<unsigned___int64,bdReference<bdRemoteTask>,bdHashingClass>__resize
+              (piVar5,piVar5[1] << 1);
+    uVar9 = (ulonglong)(uint)piVar5[1] - 1 & uVar10;
+  }
+  *piVar5 = *piVar5 + 1;
+  puVar6 = (uint *)bdMemory__allocate(0x18);
+  if (puVar6 == (uint *)0x0) {
+    puVar6 = (uint *)0x0;
+  }
+  else {
+    uVar1 = *param_3;
+    uVar2 = *(uint *)((int)((uVar9 & 0xffffffff) << 2) + piVar5[4]);
+    *puVar6 = uVar1;
+    if ((ulonglong)uVar1 != 0) {
+      lVar11 = (ulonglong)uVar1 + 4;
+      bVar4 = false;
+      do {
+        puVar8 = (uint *)lVar11;
+        if (in_RESERVE != '\0') {
+          uVar1 = storeWordConditionalIndexed((ulonglong)*puVar8 + 1,0,lVar11);
+          *puVar8 = uVar1;
+          bVar4 = true;
+        }
+      } while (!bVar4);
+    }
+    lVar11 = *param_2;
+    puVar6[4] = uVar2;
+    *(longlong *)(puVar6 + 2) = lVar11;
+  }
+  *(uint **)((int)((uVar9 & 0xffffffff) << 2) + piVar5[4]) = puVar6;
+  return 1;
 }
 
 
@@ -210,11 +516,74 @@ LAB_82c62f1c:
 
 // 082C636B0  bdRemoteTaskManager::handleLSGTaskReply  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdRemoteTaskManager/bdRemoteTaskManager.cpp:142)
 
-void bdRemoteTaskManager__handleLSGTaskReply(void)
+/* WARNING: Removing unreachable block (ram,0x82c637c0) */
+/* WARNING: Removing unreachable block (ram,0x82c637c4) */
+/* WARNING: Removing unreachable block (ram,0x82c637d4) */
+/* WARNING: Removing unreachable block (ram,0x82c637d8) */
+
+void bdRemoteTaskManager__handleLSGTaskReply(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int *piVar1;
+  longlong lVar2;
+  uint *puVar3;
+  int iVar4;
+  uint uVar5;
+  longlong lVar6;
+  ulonglong uVar7;
+  char in_RESERVE;
+  byte in_cr0;
+  undefined1 local_40 [4];
+  undefined1 local_3c [4];
+  undefined1 local_38 [56];
+  
+  lVar2 = FUN_82c7e524();
+  puVar3 = (uint *)bdLinkedList<bdReference<bdRemoteTask>_>__getHead(lVar2 + 8);
+  piVar1 = (int *)*puVar3;
+  uVar7 = ZEXT48(piVar1);
+  if (uVar7 != 0) {
+    do {
+      puVar3 = (uint *)(uVar7 + 4);
+      if (in_RESERVE != '\0') {
+        uVar5 = storeWordConditionalIndexed((ulonglong)*puVar3 + 1,0,uVar7 + 4);
+        *puVar3 = uVar5;
+        in_cr0 = 2;
+      }
+    } while (!(bool)(in_cr0 >> 1 & 1));
+  }
+  if ((piVar1 != (int *)0x0) && (iVar4 = (**(code **)(*piVar1 + 4))(uVar7), iVar4 == 1)) {
+    if ((ulonglong)*(uint *)param_2 != 0) {
+      lVar6 = (ulonglong)*(uint *)param_2 + 4;
+      do {
+        puVar3 = (uint *)lVar6;
+        if (in_RESERVE != '\0') {
+          uVar5 = storeWordConditionalIndexed((ulonglong)*puVar3 + 1,0,lVar6);
+          *puVar3 = uVar5;
+          in_cr0 = 2;
+        }
+      } while (!(bool)(in_cr0 >> 1 & 1));
+    }
+    bdRemoteTask__handleTaskReply(uVar7,local_40);
+    iVar4 = (**(code **)(*piVar1 + 4))(uVar7);
+    if (iVar4 == 1) {
+      bdRemoteTask__getTransactionID(uVar7);
+      uVar5 = bdHashMap<unsigned___int64,bdReference<bdByteBuffer>,bdHashingClass>__remove
+                        ((char *)((int)lVar2 + 0x30));
+      if ((uVar5 & 0xff) == 0) {
+        bdRemoteTask__getTransactionID(uVar7);
+        bdHashMap<unsigned___int64,bdReference<bdRemoteTask>,bdHashingClass>__put
+                  (lVar2 + 0x14,local_38,local_3c);
+      }
+      else {
+        (**(code **)(*piVar1 + 8))(uVar7,local_38);
+      }
+      bdReference<bdByteBuffer>___bdReference<bdByteBuffer>(local_40);
+    }
+  }
+  bdLinkedList<bdReference<bdRemoteTask>_>__removeAt(lVar2 + 8,local_38);
+  bdReference<bdRemoteTask>___bdReference<bdRemoteTask>(local_3c);
+  bdReference<bdByteBuffer>___bdReference<bdByteBuffer>(param_2);
+  return;
 }
 
 
@@ -223,28 +592,195 @@ void bdRemoteTaskManager__handleLSGTaskReply(void)
 int bdHashMap<unsigned___int64,bdReference<bdRemoteTask>,bdHashingClass>__remove(char *_Filename)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c(_Filename);
+  int iVar1;
+  byte *pbVar2;
+  int *piVar3;
+  longlong *in_r4;
+  int iVar4;
+  int iVar5;
+  uint uVar6;
+  int iVar7;
+  longlong lVar8;
+  
+  piVar3 = (int *)FUN_82c7e52c(_Filename);
+  if (piVar3[6] != 0) {
+    MyAssertHandler(0xffffffff822b19a0,0x9d,0,0xffffffff82001044,0xffffffff822b2678,
+                    0xffffffff822b5f60);
+  }
+  uVar6 = 0;
+  iVar5 = 0;
+  lVar8 = 8;
+  do {
+    pbVar2 = (byte *)(iVar5 + (int)in_r4);
+    iVar5 = iVar5 + 1;
+    uVar6 = (uint)*pbVar2 ^ uVar6 * 0x1000193;
+    lVar8 = lVar8 + -1;
+  } while (lVar8 != 0);
+  iVar1 = (piVar3[1] - 1U & uVar6) * 4;
+  iVar5 = *(int *)(iVar1 + piVar3[4]);
+  if (iVar5 != 0) {
+    iVar4 = 0;
+    do {
+      iVar7 = iVar5;
+      if (*in_r4 == *(longlong *)(iVar7 + 8)) {
+        if (iVar4 == 0) {
+          *(undefined4 *)(iVar1 + piVar3[4]) = *(undefined4 *)(iVar7 + 0x10);
+        }
+        else {
+          *(undefined4 *)(iVar4 + 0x10) = *(undefined4 *)(iVar7 + 0x10);
+        }
+        bdReference<bdRemoteTask>___bdReference<bdRemoteTask>(iVar7);
+        bdMemory__deallocate(iVar7);
+        *piVar3 = *piVar3 + -1;
+        return 1;
+      }
+      iVar5 = *(int *)(iVar7 + 0x10);
+      iVar4 = iVar7;
+    } while (*(int *)(iVar7 + 0x10) != 0);
+  }
+  return 0;
 }
 
 
 // 082C638D0  bdRemoteTaskManager::handleTaskReply  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdRemoteTaskManager/bdRemoteTaskManager.cpp:171)
 
-void bdRemoteTaskManager__handleTaskReply(void)
+void bdRemoteTaskManager__handleTaskReply(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  int *piVar1;
+  uint uVar2;
+  bool bVar3;
+  int iVar4;
+  uint *puVar5;
+  int iVar6;
+  char cVar7;
+  ulonglong uVar8;
+  longlong lVar9;
+  ulonglong uVar10;
+  char in_RESERVE;
+  byte in_cr0;
+  undefined1 local_50 [4];
+  undefined1 local_4c [4];
+  undefined1 local_48 [72];
+  
+  iVar4 = FUN_82c7e520();
+  puVar5 = (uint *)bdLinkedList<bdReference<bdRemoteTask>_>__getHead(iVar4 + 8);
+  piVar1 = (int *)*puVar5;
+  uVar10 = ZEXT48(piVar1);
+  if (uVar10 != 0) {
+    do {
+      puVar5 = (uint *)(uVar10 + 4);
+      if (in_RESERVE != '\0') {
+        uVar2 = storeWordConditionalIndexed((ulonglong)*puVar5 + 1,0,uVar10 + 4);
+        *puVar5 = uVar2;
+        in_cr0 = 2;
+      }
+    } while (!(bool)(in_cr0 >> 1 & 1));
+  }
+  if ((piVar1 != (int *)0x0) && (iVar6 = (**(code **)(*piVar1 + 4))(uVar10), iVar6 == 1)) {
+    cVar7 = bdByteBuffer__read<unsigned___int64>(*(uint *)param_2,local_48);
+    if (cVar7 == '\0') {
+      bdLogMessage(1,0xffffffff822afa20,0xffffffff822b60ec,0xffffffff822b6108,0xffffffff822b651c,
+                   0xbc,0xffffffff822b64b8);
+    }
+    else {
+      uVar8 = (ulonglong)*(uint *)param_2;
+      if (uVar8 != 0) {
+        lVar9 = uVar8 + 4;
+        bVar3 = false;
+        do {
+          puVar5 = (uint *)lVar9;
+          if (in_RESERVE != '\0') {
+            uVar2 = storeWordConditionalIndexed((ulonglong)*puVar5 + 1,0,lVar9);
+            *puVar5 = uVar2;
+            bVar3 = true;
+          }
+        } while (!bVar3);
+      }
+      bdRemoteTask__stop(uVar10,local_50,0);
+      bdLogMessage(0,0xffffffff822b11d0,0xffffffff822b60ec,0xffffffff822b6108,0xffffffff822b651c,
+                   0xb8,0xffffffff822b64dc,*(undefined8 *)(iVar4 + 0x58));
+    }
+  }
+  bdLinkedList<bdReference<bdRemoteTask>_>__removeAt(iVar4 + 8,local_50);
+  bdReference<bdRemoteTask>___bdReference<bdRemoteTask>(local_4c);
+  bdReference<bdByteBuffer>___bdReference<bdByteBuffer>(param_2);
+  return;
 }
 
 
 // 082C62FF8  bdRemoteTaskManager::handleAsyncResult  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdRemoteTaskManager/bdRemoteTaskManager.cpp:195)
 
-void bdRemoteTaskManager__handleAsyncResult(void)
+void bdRemoteTaskManager__handleAsyncResult(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  uint uVar1;
+  int iVar3;
+  char cVar5;
+  undefined8 uVar2;
+  int iVar4;
+  ulonglong uVar6;
+  longlong lVar7;
+  uint *puVar8;
+  char in_RESERVE;
+  byte bVar9;
+  undefined1 local_40 [4];
+  undefined1 local_3c [4];
+  undefined1 local_38 [56];
+  
+  iVar3 = FUN_82c7e528();
+  cVar5 = bdByteBuffer__readUInt64(*(uint *)param_2,local_38);
+  if (cVar5 == '\0') {
+    bdLogMessage(2,0xffffffff822afa8c,0xffffffff822b60ec,0xffffffff822b6108,0xffffffff822b61e0,0xf3,
+                 0xffffffff822b6000);
+  }
+  else {
+    cVar5 = bdHashMap<unsigned___int64,bdReference<bdRemoteTask>,bdHashingClass>__get
+                      ((char *)(iVar3 + 0x14),local_38,local_40);
+    bVar9 = (cVar5 == '\0') << 1;
+    if (cVar5 == '\0') {
+      if (*(int *)(iVar3 + 0x10) == 0) {
+        bdLogMessage(1,0xffffffff822afa20,0xffffffff822b60ec,0xffffffff822b6108,0xffffffff822b61e0,
+                     0xee,0xffffffff822b6030,0);
+      }
+      else {
+        bdLogMessage(1,0xffffffff822afa20,0xffffffff822b60ec,0xffffffff822b6108,0xffffffff822b61e0,
+                     0xe7,0xffffffff822b6078,0);
+        bdHashMap<unsigned___int64,bdReference<bdByteBuffer>,bdHashingClass>__put
+                  (iVar3 + 0x30,local_38,param_2);
+      }
+    }
+    else {
+      uVar2 = (**(code **)(iRam00000000 + 4))(0);
+      if ((int)uVar2 == 1) {
+        uVar6 = (ulonglong)*(uint *)param_2;
+        if (uVar6 != 0) {
+          lVar7 = uVar6 + 4;
+          do {
+            puVar8 = (uint *)lVar7;
+            if (in_RESERVE != '\0') {
+              uVar1 = storeWordConditionalIndexed((ulonglong)*puVar8 + 1,0,lVar7);
+              *puVar8 = uVar1;
+              bVar9 = 2;
+            }
+          } while (!(bool)(bVar9 >> 1 & 1));
+        }
+        (**(code **)(iRam00000000 + 8))(0,local_3c);
+        iVar4 = (**(code **)(iRam00000000 + 4))(0);
+        if (iVar4 != 1) {
+          bdHashMap<unsigned___int64,bdReference<bdRemoteTask>,bdHashingClass>__remove
+                    ((char *)(iVar3 + 0x14));
+        }
+      }
+      else {
+        bdLogMessage(0,0xffffffff822b11d0,0xffffffff822b60ec,0xffffffff822b6108,0xffffffff822b61e0,
+                     0xdc,0xffffffff822b6180,uVar2);
+      }
+    }
+  }
+  bdReference<bdRemoteTask>___bdReference<bdRemoteTask>(local_40);
+  bdReference<bdByteBuffer>___bdReference<bdByteBuffer>(param_2);
+  return;
 }
 
 
@@ -253,8 +789,55 @@ void bdRemoteTaskManager__handleAsyncResult(void)
 int bdHashMap<unsigned___int64,bdReference<bdByteBuffer>,bdHashingClass>__remove(char *_Filename)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520(_Filename);
+  int iVar1;
+  byte *pbVar2;
+  int *piVar3;
+  longlong *in_r4;
+  undefined8 in_r5;
+  int iVar4;
+  uint uVar5;
+  int iVar6;
+  int iVar7;
+  longlong lVar8;
+  
+  piVar3 = (int *)FUN_82c7e520(_Filename);
+  uVar5 = 0;
+  iVar4 = 0;
+  lVar8 = 8;
+  do {
+    pbVar2 = (byte *)(iVar4 + (int)in_r4);
+    iVar4 = iVar4 + 1;
+    uVar5 = (uint)*pbVar2 ^ uVar5 * 0x1000193;
+    lVar8 = lVar8 + -1;
+  } while (lVar8 != 0);
+  iVar1 = (piVar3[1] - 1U & uVar5) * 4;
+  iVar4 = *(int *)(iVar1 + piVar3[4]);
+  if (piVar3[6] != 0) {
+    MyAssertHandler(0xffffffff822b19a0,0xce,0,0xffffffff82001044,0xffffffff822b2678,
+                    0xffffffff822b5f60);
+  }
+  if (iVar4 != 0) {
+    iVar6 = 0;
+    do {
+      iVar7 = iVar4;
+      if (*in_r4 == *(longlong *)(iVar7 + 8)) {
+        if (iVar6 == 0) {
+          *(undefined4 *)(iVar1 + piVar3[4]) = *(undefined4 *)(iVar7 + 0x10);
+        }
+        else {
+          *(undefined4 *)(iVar6 + 0x10) = *(undefined4 *)(iVar7 + 0x10);
+        }
+        bdReference<bdByteBuffer>__operator_(in_r5,iVar7);
+        bdReference<bdByteBuffer>___bdReference<bdByteBuffer>(iVar7);
+        bdMemory__deallocate(iVar7);
+        *piVar3 = *piVar3 + -1;
+        return 1;
+      }
+      iVar4 = *(int *)(iVar7 + 0x10);
+      iVar6 = iVar7;
+    } while (*(int *)(iVar7 + 0x10) != 0);
+  }
+  return 0;
 }
 
 
@@ -293,8 +876,31 @@ void bdLinkedList<bdReference<bdRemoteTask>_>__removeAt(int *param_1,int *param_
 int bdHashMap<unsigned___int64,bdReference<bdRemoteTask>,bdHashingClass>__remove(char *_Filename)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c(_Filename);
+  undefined4 uVar1;
+  char *_Filename_00;
+  int iVar2;
+  undefined4 *in_r4;
+  char *pcVar3;
+  undefined4 local_30 [12];
+  
+  _Filename_00 = (char *)FUN_82c7e52c(_Filename);
+  pcVar3 = _Filename_00 + 0x18;
+  if (*(int *)(_Filename_00 + 0x18) != 1) {
+    MyAssertHandler(0xffffffff822b19a0,0xf4,0,0xffffffff82001044,0xffffffff822b6270,
+                    0xffffffff822b6288);
+  }
+  local_30[0] = *in_r4;
+  bdHashMap<unsigned___int64,bdReference<bdRemoteTask>,bdHashingClass>__next(_Filename_00,local_30);
+  *in_r4 = local_30[0];
+  uVar1 = *(undefined4 *)pcVar3;
+  pcVar3[0] = '\0';
+  pcVar3[1] = '\0';
+  pcVar3[2] = '\0';
+  pcVar3[3] = '\0';
+  iVar2 = bdHashMap<unsigned___int64,bdReference<bdRemoteTask>,bdHashingClass>__remove(_Filename_00)
+  ;
+  *(undefined4 *)pcVar3 = uVar1;
+  return iVar2;
 }
 
 
@@ -450,11 +1056,70 @@ int bdHashMap<unsigned___int64,bdReference<bdRemoteTask>,bdHashingClass>__getIte
 
 // 082C62280  bdLinkedList<bdReference<bdRemoteTask>_>::insertAfter  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdlinkedlist.inl:346)
 
-void bdLinkedList<bdReference<bdRemoteTask>_>__insertAfter(void)
+void bdLinkedList<bdReference<bdRemoteTask>_>__insertAfter
+               (undefined8 param_1,ulonglong param_2,uint *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  uint uVar1;
+  uint uVar2;
+  bool bVar3;
+  undefined4 *puVar4;
+  uint *puVar5;
+  longlong lVar6;
+  uint *puVar7;
+  char in_RESERVE;
+  
+  puVar4 = (undefined4 *)FUN_82c7e52c();
+  puVar5 = (uint *)bdMemory__allocate(0xc);
+  if (puVar5 == (uint *)0x0) {
+    puVar5 = (uint *)0x0;
+  }
+  else {
+    uVar1 = *param_3;
+    *puVar5 = uVar1;
+    if ((ulonglong)uVar1 != 0) {
+      lVar6 = (ulonglong)uVar1 + 4;
+      bVar3 = false;
+      do {
+        puVar7 = (uint *)lVar6;
+        if (in_RESERVE != '\0') {
+          uVar1 = storeWordConditionalIndexed((ulonglong)*puVar7 + 1,0,lVar6);
+          *puVar7 = uVar1;
+          bVar3 = true;
+        }
+      } while (!bVar3);
+    }
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    puVar5[1] = 0;
+    puVar5[2] = puVar4[1];
+    if (puVar4[1] == 0) {
+      *puVar4 = puVar5;
+    }
+    else {
+      *(uint **)(puVar4[1] + 4) = puVar5;
+    }
+    puVar4[1] = puVar5;
+  }
+  else {
+    uVar2 = (uint)param_2;
+    uVar1 = *(uint *)(uVar2 + 4);
+    puVar5[2] = uVar2;
+    puVar5[1] = uVar1;
+    if (*(int *)(uVar2 + 4) == 0) {
+      if ((param_2 & 0xffffffff) != (ulonglong)(uint)puVar4[1]) {
+        MyAssertHandler(0xffffffff822b5dd0,0x16b,0,0xffffffff82001044,0xffffffff822b5e38,
+                        0xffffffff822b5e48);
+      }
+      puVar4[1] = puVar5;
+    }
+    else {
+      *(uint **)(*(int *)(uVar2 + 4) + 8) = puVar5;
+    }
+    *(uint **)(uVar2 + 4) = puVar5;
+  }
+  puVar4[2] = puVar4[2] + 1;
+  return;
 }
 
 
@@ -466,7 +1131,6 @@ void bdHashMap<unsigned___int64,bdReference<bdRemoteTask>,bdHashingClass>__relea
 {
   if (param_2 != 0) {
     if (*(int *)(param_1 + 0x18) == 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff822b19a0,0x174,0,0xffffffff82001044,0xffffffff822b1938,
                       0xffffffff822b1950);
     }
@@ -622,21 +1286,91 @@ void * bdHashMap<unsigned___int64,bdReference<bdByteBuffer>,bdHashingClass>__cre
 
 // 082C626C8  bdHashMap<unsigned___int64,bdReference<bdByteBuffer>,bdHashingClass>::resize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdhashmap.inl:521)
 
-void bdHashMap<unsigned___int64,bdReference<bdByteBuffer>,bdHashingClass>__resize(void)
+void bdHashMap<unsigned___int64,bdReference<bdByteBuffer>,bdHashingClass>__resize
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  int *piVar1;
+  int iVar2;
+  int iVar3;
+  undefined4 *puVar5;
+  ulonglong uVar4;
+  void *_Dst;
+  int *piVar6;
+  ulonglong uVar7;
+  
+  puVar5 = (undefined4 *)FUN_82c7e520();
+  piVar1 = (int *)puVar5[4];
+  uVar7 = (ulonglong)(uint)puVar5[1];
+  uVar4 = bdBitOperations__nextPowerOf2(param_2);
+  if ((ulonglong)(uint)puVar5[1] < (uVar4 & 0xffffffff)) {
+    puVar5[1] = (int)uVar4;
+    puVar5[3] = (int)(longlong)((float)puVar5[2] * (float)(uVar4 & 0xffffffff));
+    _Dst = (void *)bdMemory__allocate((uVar4 & 0x3fffffff) << 2);
+    puVar5[4] = _Dst;
+    *puVar5 = 0;
+    memset(_Dst,0,puVar5[1] << 2);
+    piVar6 = piVar1;
+    for (; uVar7 != 0; uVar7 = uVar7 - 1) {
+      iVar3 = *piVar6;
+      while (iVar3 != 0) {
+        bdHashMap<unsigned___int64,bdReference<bdByteBuffer>,bdHashingClass>__put
+                  (puVar5,iVar3 + 8,iVar3);
+        iVar2 = *(int *)(iVar3 + 0x10);
+        bdReference<bdByteBuffer>___bdReference<bdByteBuffer>(iVar3);
+        bdMemory__deallocate(iVar3);
+        iVar3 = iVar2;
+      }
+      piVar6 = piVar6 + 1;
+    }
+    bdMemory__deallocate(piVar1);
+  }
+  return;
 }
 
 
 // 082C62D88  bdHashMap<unsigned___int64,bdReference<bdRemoteTask>,bdHashingClass>::resize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdhashmap.inl:521)
 
-void bdHashMap<unsigned___int64,bdReference<bdRemoteTask>,bdHashingClass>__resize(void)
+void bdHashMap<unsigned___int64,bdReference<bdRemoteTask>,bdHashingClass>__resize
+               (undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  int *piVar1;
+  int iVar2;
+  int iVar3;
+  undefined4 *puVar5;
+  ulonglong uVar4;
+  void *_Dst;
+  int *piVar6;
+  ulonglong uVar7;
+  
+  puVar5 = (undefined4 *)FUN_82c7e520();
+  piVar1 = (int *)puVar5[4];
+  uVar7 = (ulonglong)(uint)puVar5[1];
+  uVar4 = bdBitOperations__nextPowerOf2(param_2);
+  if ((ulonglong)(uint)puVar5[1] < (uVar4 & 0xffffffff)) {
+    puVar5[1] = (int)uVar4;
+    puVar5[3] = (int)(longlong)((float)puVar5[2] * (float)(uVar4 & 0xffffffff));
+    _Dst = (void *)bdMemory__allocate((uVar4 & 0x3fffffff) << 2);
+    puVar5[4] = _Dst;
+    *puVar5 = 0;
+    memset(_Dst,0,puVar5[1] << 2);
+    piVar6 = piVar1;
+    for (; uVar7 != 0; uVar7 = uVar7 - 1) {
+      iVar3 = *piVar6;
+      while (iVar3 != 0) {
+        bdHashMap<unsigned___int64,bdReference<bdRemoteTask>,bdHashingClass>__put
+                  (puVar5,iVar3 + 8,iVar3);
+        iVar2 = *(int *)(iVar3 + 0x10);
+        bdReference<bdRemoteTask>___bdReference<bdRemoteTask>(iVar3);
+        bdMemory__deallocate(iVar3);
+        iVar3 = iVar2;
+      }
+      piVar6 = piVar6 + 1;
+    }
+    bdMemory__deallocate(piVar1);
+  }
+  return;
 }
 
 

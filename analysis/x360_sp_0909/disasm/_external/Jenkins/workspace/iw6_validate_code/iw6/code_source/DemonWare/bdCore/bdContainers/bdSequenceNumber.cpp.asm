@@ -212,3 +212,11 @@ LAB_82ab4560:
   082AB461C  7D6B0034             cntlzw r11,r11
   082AB4620  5563DFFE             rlwinm r3,r11,0x1b,0x1f,0x1f
   082AB4624  4E800020             blr
+
+; 082AB4628  bdSequenceNumber::operator!=  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdSequenceNumber.cpp:159)
+  082AB4628  81630000             lwz r11,0x0(r3)
+  082AB462C  81440000             lwz r10,0x0(r4)
+  082AB4630  7D6B5050             subf r11,r11,r10
+  082AB4634  314BFFFF             subic r10,r11,0x1
+  082AB4638  7C6A5910             subfe r3,r10,r11
+  082AB463C  4E800020             blr

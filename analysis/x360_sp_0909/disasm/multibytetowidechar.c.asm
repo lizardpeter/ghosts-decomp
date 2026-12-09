@@ -3,3 +3,61 @@
 ; 0829F99C8  MultiByteToWideChar  (<external>/xenon/xdknov12/core/private/flash/corelibs/xrtl/multibytetowidechar.c:25)
   0829F99C8  7D8802A6             mfspr r12,LR
   0829F99CC  48093609             bl 0x82a8cfd4
+  0829F99D0  9421FF80             stwu r1,-0x80(r1)
+  0829F99D4  7C7B1B78             or r27,r3,r3
+  0829F99D8  7CBE2B78             or r30,r5,r5
+  0829F99DC  7CDF3378             or r31,r6,r6
+  0829F99E0  7CFC3B78             or r28,r7,r7
+  0829F99E4  7D1D4378             or r29,r8,r8
+  0829F99E8  7DAD6B78             or r13,r13,r13
+  0829F99EC  2B1BFDE9             cmplwi cr6,r27,0xfde9
+  0829F99F0  409A0028             bne cr6,0x829f9a18
+  0829F99F4  7FA6EB78             or r6,r29,r29
+  0829F99F8  7F85E378             or r5,r28,r28
+  0829F99FC  7FE4FB78             or r4,r31,r31
+  0829F9A00  7FC3F378             or r3,r30,r30
+  0829F9A04  48003915             bl 0x829fd318
+  0829F9A08  7C7F1B78             or r31,r3,r3
+LAB_829f9a0c:
+  0829F9A0C  7DCE7378             or r14,r14,r14
+  0829F9A10  7FE3FB78             or r3,r31,r31
+  0829F9A14  48000080             b 0x829f9a94
+LAB_829f9a18:
+  0829F9A18  2F1FFFFF             cmpwi cr6,r31,-0x1
+  0829F9A1C  409A0028             bne cr6,0x829f9a44
+  0829F9A20  7FCBF378             or r11,r30,r30
+LAB_829f9a24:
+  0829F9A24  894B0000             lbz r10,0x0(r11)
+  0829F9A28  396B0001             addi r11,r11,0x1
+  0829F9A2C  2B0A0000             cmplwi cr6,r10,0x0
+  0829F9A30  409AFFF4             bne cr6,0x829f9a24
+  0829F9A34  7D7E5850             subf r11,r30,r11
+  0829F9A38  396BFFFF             subi r11,r11,0x1
+  0829F9A3C  556B003E             rlwinm r11,r11,0x0,0x0,0x1f
+  0829F9A40  3BEB0001             addi r31,r11,0x1
+LAB_829f9a44:
+  0829F9A44  2F1D0000             cmpwi cr6,r29,0x0
+  0829F9A48  419AFFC4             beq cr6,0x829f9a0c
+  0829F9A4C  2F1F0000             cmpwi cr6,r31,0x0
+  0829F9A50  41980034             blt cr6,0x829f9a84
+  0829F9A54  7F1DF800             cmpw cr6,r29,r31
+  0829F9A58  4198002C             blt cr6,0x829f9a84
+  0829F9A5C  7FE7FB78             or r7,r31,r31
+  0829F9A60  7FC6F378             or r6,r30,r30
+  0829F9A64  38A00000             li r5,0x0
+  0829F9A68  57A4083C             rlwinm r4,r29,0x1,0x0,0x1e
+  0829F9A6C  7F83E378             or r3,r28,r28
+  0829F9A70  480C90FD             bl 0x82ac2b6c
+  0829F9A74  2C030000             cmpwi r3,0x0
+  0829F9A78  4080FF94             bge 0x829f9a0c
+  0829F9A7C  480C90E1             bl 0x82ac2b5c
+  0829F9A80  48000008             b 0x829f9a88
+LAB_829f9a84:
+  0829F9A84  3860007A             li r3,0x7a
+LAB_829f9a88:
+  0829F9A88  48003259             bl 0x829fcce0
+  0829F9A8C  7DCE7378             or r14,r14,r14
+  0829F9A90  38600000             li r3,0x0
+LAB_829f9a94:
+  0829F9A94  38210080             addi r1,r1,0x80
+  0829F9A98  4809358C             b 0x82a8d024

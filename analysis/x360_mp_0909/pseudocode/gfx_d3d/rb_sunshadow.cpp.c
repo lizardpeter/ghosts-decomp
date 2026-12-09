@@ -11,11 +11,27 @@ void TRACK_rb_sunshadow(void)
 
 // 082AFD1D8  RB_SunShadowMaps  (gfx_d3d/rb_sunshadow.cpp:26)
 
-void RB_SunShadowMaps(void)
+void RB_SunShadowMaps(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  ulonglong uVar1;
+  longlong lVar2;
+  longlong lVar3;
+  undefined1 auStack_40 [64];
+  
+  uVar1 = FUN_82c7e528();
+  if ((uVar1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff822696b0,0x21,0,0xffffffff82000c0c,0xffffffff8200aed8);
+  }
+  lVar3 = 0;
+  lVar2 = param_2 + 0x33d0;
+  do {
+    R_InitDrawCallOutput(uVar1,auStack_40);
+    R_DrawSunShadowMap(param_2,lVar2,lVar3,auStack_40);
+    lVar3 = lVar3 + 1;
+    lVar2 = lVar2 + 0x1f8;
+  } while ((int)lVar3 < 2);
+  return;
 }
 
 
@@ -344,7 +360,6 @@ void RB_DrawSunShadowOverlay(void)
       dVar40 = (double)(float)((double)*(longlong *)(iVar17 + 0x70) * dVar38 + dVar44);
       if (uVar33 != 0) {
         if (0x14 < uVar25 << 1) {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff822696b0,0x13c,0,0xffffffff82269704,uVar25 << 1,0x14);
         }
         uVar29 = 0;

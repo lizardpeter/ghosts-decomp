@@ -6,6 +6,7 @@ undefined8 R_BeginMarkMeshVerts(void)
 
 {
   uint uVar1;
+  undefined8 uVar2;
   undefined8 in_MSR;
   char in_RESERVE;
   byte in_cr0;
@@ -23,31 +24,79 @@ undefined8 R_BeginMarkMeshVerts(void)
       in_cr0 = 2;
     }
   } while (!(bool)(in_cr0 >> 1 & 1));
-  if (uVar1 != 0) {
-                    /* WARNING: Subroutine does not return */
-    MyAssertHandler(0xffffffff82252fa8,0x3c,0,0xffffffff82253000,1,0,in_MSR);
-  }
-  if (DAT_84b4ba34 != 0) {
+  if (uVar1 == 0) {
+    if (DAT_84b4ba34 == 0) {
+      MyAssertHandler(0xffffffff82252fa8,0x44,0,0xffffffff82000c0c,0xffffffff822427bc);
+    }
+    uVar2 = 1;
     DAT_84af8950 = DAT_84cd5598;
     DAT_84af8954 = *(uint *)(DAT_84b4ba34 + 0x1720) / 0x24;
     DAT_84af8958 = *(undefined4 *)(DAT_84b4ba34 + 0x16f4);
     DAT_84af895c = *(undefined4 *)(DAT_84b4ba34 + 0x1748);
-    DAT_84af8964 = 1;
     DAT_84af8960 = *(undefined4 *)(DAT_84b4ba34 + 0x171c);
-    return 1;
+    DAT_84af8964 = 1;
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff82252fa8,0x44,0,0xffffffff82000c0c,0xffffffff822427bc);
+  else {
+    MyAssertHandler(0xffffffff82252fa8,0x3c,0,0xffffffff82253000,1,0,in_MSR);
+    uVar2 = 0;
+  }
+  return uVar2;
 }
 
 
 // 082A93450  R_InsertSortSurfsInRange<GfxSortMarkSurfsInterface,GfxMarkSurf>  (gfx_d3d/r_sortsurfs.h:101)
 
-void R_InsertSortSurfsInRange<GfxSortMarkSurfsInterface,GfxMarkSurf>(void)
+ulonglong R_InsertSortSurfsInRange<GfxSortMarkSurfsInterface,GfxMarkSurf>
+                    (undefined8 param_1,ulonglong param_2,uint param_3,uint param_4,longlong param_5
+                    ,ulonglong param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  uint uVar1;
+  uint uVar2;
+  uint uVar3;
+  int iVar4;
+  int iVar5;
+  ulonglong uVar6;
+  uint *puVar7;
+  ulonglong uVar8;
+  uint *puVar10;
+  longlong lVar9;
+  longlong lVar11;
+  
+  puVar7 = (uint *)FUN_82c7e520();
+  if ((param_2 & 0xffffffff) != 0) {
+    lVar11 = (param_6 & 0xfffffff) * 0x10 + param_5 + -0x10;
+    do {
+      uVar1 = *puVar7 >> 0x12;
+      if ((param_3 <= uVar1) && (uVar1 < param_4)) {
+        uVar8 = param_6;
+        uVar6 = param_6 & 0xffffffff;
+        for (lVar9 = lVar11; (uVar6 != 0 && (puVar10 = (uint *)lVar9, uVar1 < *puVar10 >> 0x12));
+            lVar9 = lVar9 + -0x10) {
+          uVar8 = uVar8 - 1;
+          puVar10[4] = *puVar10;
+          puVar10[5] = puVar10[1];
+          puVar10[6] = puVar10[2];
+          puVar10[7] = puVar10[3];
+          uVar6 = uVar8;
+        }
+        iVar5 = (int)uVar8 * 0x10;
+        uVar1 = puVar7[1];
+        param_6 = param_6 + 1;
+        uVar2 = puVar7[2];
+        iVar4 = iVar5 + (int)param_5;
+        uVar3 = puVar7[3];
+        lVar11 = lVar11 + 0x10;
+        *(uint *)(iVar5 + (int)param_5) = *puVar7;
+        *(uint *)(iVar4 + 4) = uVar1;
+        *(uint *)(iVar4 + 8) = uVar2;
+        *(uint *)(iVar4 + 0xc) = uVar3;
+      }
+      param_2 = param_2 - 1;
+      puVar7 = puVar7 + 4;
+    } while (param_2 != 0);
+  }
+  return param_6;
 }
 
 
@@ -66,7 +115,6 @@ void R_EndMarkMeshVerts(void)
     }
   } while (!(bool)(in_cr0 >> 1 & 1));
   if (DAT_84b4ba34 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82252fa8,0x6f,0,0xffffffff82000c0c,0xffffffff822427bc);
   }
   DAT_84cd5598 = DAT_84af8950;
@@ -112,11 +160,26 @@ int R_CopySortSurfsInRange<GfxSortMarkSurfsInterface,GfxMarkSurf>
 
 // 082A931E0  R_ReserveMarkMeshIndices  (gfx_d3d/r_marksurf.cpp:134)
 
-void R_ReserveMarkMeshIndices(void)
+bool R_ReserveMarkMeshIndices(undefined8 param_1,int *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  uint uVar2;
+  
+  iVar1 = FUN_82c7e52c();
+  if (DAT_84af8964 == '\0') {
+    MyAssertHandler(0xffffffff82252fa8,0x87,0,0xffffffff82000c0c,0xffffffff82253044);
+  }
+  uVar2 = DAT_84af8958 + iVar1;
+  if (uVar2 < 0x2401) {
+    iVar1 = DAT_84af8958 * 2;
+    DAT_84af8958 = uVar2;
+    *param_2 = iVar1 + DAT_84af8960;
+  }
+  else {
+    R_WarnOncePerFrame(0x2d);
+  }
+  return uVar2 < 0x2401;
 }
 
 
@@ -126,7 +189,6 @@ longlong R_MarkMeshVertIter_Begin(ulonglong param_1)
 
 {
   if (DAT_84af8964 == '\0') {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82252fa8,0x99,0,0xffffffff82000c0c,0xffffffff82253044);
   }
   return ((param_1 & 0xffff) + (param_1 & 0xffff) * 8) * 4 + (ulonglong)DAT_84af895c;
@@ -135,11 +197,25 @@ longlong R_MarkMeshVertIter_Begin(ulonglong param_1)
 
 // 082A93818  R_StableSortSurfs_ExcludeKey<GfxSortMarkSurfsInterface,GfxMarkSurf>  (gfx_d3d/r_sortsurfs.h:150)
 
-void R_StableSortSurfs_ExcludeKey<GfxSortMarkSurfsInterface,GfxMarkSurf>(void)
+void R_StableSortSurfs_ExcludeKey<GfxSortMarkSurfsInterface,GfxMarkSurf>
+               (undefined8 param_1,undefined8 param_2,ulonglong param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  undefined2 uVar1;
+  undefined2 uVar2;
+  int iVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  
+  uVar4 = FUN_82c7e524();
+  iVar3 = (int)((param_3 & 0xffffffff) << 1);
+  uVar1 = *(undefined2 *)((int)&DAT_84aefc00 + iVar3);
+  uVar2 = *(undefined2 *)((int)&DAT_84aefc02 + iVar3);
+  R_InsertSortSurfsInRange<GfxSortMarkSurfsInterface,GfxMarkSurf>();
+  uVar5 = R_CopySortSurfsInRange<GfxSortMarkSurfsInterface,GfxMarkSurf>(uVar4,param_2,uVar1,uVar2);
+  R_InsertSortSurfsInRange<GfxSortMarkSurfsInterface,GfxMarkSurf>
+            (uVar4,param_2,uVar2,0x13a0,param_4,uVar5);
+  return;
 }
 
 
@@ -163,21 +239,66 @@ void R_MarkMeshVertIter_End(void)
 
 // 082A93300  R_ReserveMarkMeshVerts  (gfx_d3d/r_marksurf.cpp:179)
 
-void R_ReserveMarkMeshVerts(void)
+bool R_ReserveMarkMeshVerts(undefined8 param_1,undefined2 *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  uint uVar2;
+  undefined2 uVar3;
+  
+  iVar1 = FUN_82c7e52c();
+  if (DAT_84af8964 == '\0') {
+    MyAssertHandler(0xffffffff82252fa8,0xb4,0,0xffffffff82000c0c,0xffffffff82253044);
+  }
+  uVar2 = DAT_84af8954 + iVar1;
+  if (uVar2 < 0x1801) {
+    uVar3 = (undefined2)DAT_84af8954;
+    DAT_84af8954 = uVar2;
+    *param_2 = uVar3;
+  }
+  else {
+    R_WarnOncePerFrame(0x2e);
+  }
+  return uVar2 < 0x1801;
 }
 
 
 // 082A93388  R_ReserveMarkMeshVertsAndIndices  (gfx_d3d/r_marksurf.cpp:199)
 
-void R_ReserveMarkMeshVertsAndIndices(void)
+undefined8
+R_ReserveMarkMeshVertsAndIndices
+          (undefined8 param_1,undefined2 *param_2,longlong param_3,int *param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int iVar2;
+  undefined8 uVar1;
+  int iVar3;
+  undefined2 uVar4;
+  
+  iVar2 = FUN_82c7e524();
+  if (DAT_84af8964 == '\0') {
+    MyAssertHandler(0xffffffff82252fa8,200,0,0xffffffff82000c0c,0xffffffff82253044);
+  }
+  if (DAT_84af8954 + iVar2 < 0x1801) {
+    if (((ulonglong)DAT_84af8958 + param_3 & 0xffffffff) < 0x2401) {
+      uVar1 = 1;
+      iVar3 = DAT_84af8958 * 2 + DAT_84af8960;
+      uVar4 = (undefined2)DAT_84af8954;
+      DAT_84af8954 = DAT_84af8954 + iVar2;
+      *param_2 = uVar4;
+      DAT_84af8958 = (uint)((ulonglong)DAT_84af8958 + param_3);
+      *param_4 = iVar3;
+    }
+    else {
+      R_WarnOncePerFrame(0x2d);
+      uVar1 = 0;
+    }
+  }
+  else {
+    R_WarnOncePerFrame(0x2e);
+    uVar1 = 0;
+  }
+  return uVar1;
 }
 
 
@@ -194,18 +315,15 @@ void R_AddMarkSurf(undefined8 param_1,undefined1 *param_2,undefined4 param_3,ulo
   
   puVar2 = (undefined4 *)FUN_82c7e518();
   if (DAT_84af8964 == '\0') {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82252fa8,0xef,0,0xffffffff82000c0c,0xffffffff82253044);
   }
   puVar3 = (undefined4 *)R_GetSortedMaterial(*(ulonglong *)(puVar2 + 4) >> 0x1d & 0xfff);
   if (puVar3 != puVar2) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82252fa8,0xf2,0,0xffffffff82000c0c,0xffffffff82242b28);
   }
   uVar5 = (uint)DAT_84a7ce4c;
   iVar4 = Material_GetTechniqueSet(puVar2);
   if (iVar4 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820118d0,0x51,0,0xffffffff82000c0c,0xffffffff82011928);
   }
   if (*(int *)((uVar5 + 2) * 4 + iVar4) == 0) {
@@ -240,10 +358,28 @@ void R_AddMarkSurf(undefined8 param_1,undefined1 *param_2,undefined4 param_3,ulo
 
 // 082A93748  R_EmitMarkSurfs  (gfx_d3d/r_marksurf.cpp:337)
 
-void R_EmitMarkSurfs(void)
+void R_EmitMarkSurfs(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int *piVar1;
+  int iVar2;
+  ulonglong uVar3;
+  
+  piVar1 = (int *)FUN_82c7e528();
+  if (piVar1[1] != 0) {
+    MyAssertHandler(0xffffffff82252fa8,0x154,0,0xffffffff82000c0c,0xffffffff8225307c);
+  }
+  if (*piVar1 == 0) {
+    MyAssertHandler(0xffffffff82252fa8,0x155,0,0xffffffff82000c0c,0xffffffff82253060);
+  }
+  uVar3 = (ulonglong)DAT_84cd5598;
+  if ((int)param_2 < (int)DAT_84cd5598) {
+    uVar3 = param_2;
+  }
+  iVar2 = R_StableSortSurfs_ExcludeKey<GfxSortMarkSurfsInterface,GfxMarkSurf>
+                    (0xffffffff84c83200,uVar3,*(undefined4 *)(DAT_84aefcf4 + 0x2c),*piVar1);
+  piVar1[1] = iVar2;
+  DAT_84cd5598 = 0;
+  return;
 }
 

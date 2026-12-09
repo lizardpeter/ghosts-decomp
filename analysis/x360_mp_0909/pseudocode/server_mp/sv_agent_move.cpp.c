@@ -155,11 +155,7 @@ SV_ScrAgentPMove(undefined8 param_1,longlong param_2,float *param_3,int param_4,
       SV_BotBreakGlassMove(puVar5,pfVar7,param_2 + 0x104);
     }
   }
-  else {
-    if (param_4 != 1) {
-                    /* WARNING: Subroutine does not return */
-      MyAssertHandler(0xffffffff821c6460,0x89,0,0xffffffff821c64b8);
-    }
+  else if (param_4 == 1) {
     fVar1 = *param_3;
     fVar3 = 1.0 / local_12c;
     *pfVar7 = fVar1 * fVar3;
@@ -171,6 +167,9 @@ SV_ScrAgentPMove(undefined8 param_1,longlong param_2,float *param_3,int param_4,
       }
       PM_StepSlideMove(param_2,local_150,0,0);
     }
+  }
+  else {
+    MyAssertHandler(0xffffffff821c6460,0x89,0,0xffffffff821c64b8);
   }
   Sys_SnapVector(pfVar7);
   return 0;

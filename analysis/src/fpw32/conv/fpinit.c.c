@@ -8,12 +8,12 @@
 void __cdecl fpmath(void)
 
 {
-  PTR__fptrap_82c14868 = &_cfltcvt;
+  PTR__fptrap_82c14868 = _cfltcvt;
   PTR__fptrap_82c1486c = _cropzeros;
   PTR__fptrap_82c14870 = _fassign;
   PTR__fptrap_82c14874 = _forcdecpt;
   PTR__fptrap_82c14878 = _positive;
-  PTR__fptrap_82c1487c = &_cfltcvt;
+  PTR__fptrap_82c1487c = _cfltcvt;
   PTR__fptrap_82c14880 = _cfltcvt_l;
   PTR__fptrap_82c14884 = _fassign_l;
   PTR__fptrap_82c14888 = _cropzeros_l;
@@ -22,17 +22,20 @@ void __cdecl fpmath(void)
 }
 
 
-// 082A8D050  _cfltcvt_init  (<external>/bt/278379/vctools/crt/src/fpw32/conv/fpinit.c:105)
+// 082A8D050  cfltcvt_init  (<external>/bt/278379/vctools/crt/src/fpw32/conv/fpinit.c:105)
 
-void _cfltcvt_init(int param_1)
+/* WARNING: Unknown calling convention: __cdecl */
+/* cfltcvt_init */
+
+void __cdecl cfltcvt_init(void)
 
 {
-  PTR__fptrap_82c14868 = &_cfltcvt;
+  PTR__fptrap_82c14868 = _cfltcvt;
   PTR__fptrap_82c1486c = _cropzeros;
   PTR__fptrap_82c14870 = _fassign;
   PTR__fptrap_82c14874 = _forcdecpt;
   PTR__fptrap_82c14878 = _positive;
-  PTR__fptrap_82c1487c = &_cfltcvt;
+  PTR__fptrap_82c1487c = _cfltcvt;
   PTR__fptrap_82c14880 = _cfltcvt_l;
   PTR__fptrap_82c14884 = _fassign_l;
   PTR__fptrap_82c14888 = _cropzeros_l;

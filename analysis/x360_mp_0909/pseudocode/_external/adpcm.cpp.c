@@ -148,11 +148,45 @@ undefined8 LEAPFX__CAudioADPCM__IsOutputFormatSupported(void)
 
 // 082C14198  LEAPFX::CAudioADPCM::LockForProcess  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/effects/adpcm.cpp:389)
 
-void LEAPFX__CAudioADPCM__LockForProcess(void)
+longlong LEAPFX__CAudioADPCM__LockForProcess
+                   (undefined8 param_1,undefined8 param_2,int *param_3,undefined8 param_4,
+                   int *param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined2 uVar1;
+  undefined2 uVar2;
+  int iVar3;
+  int iVar5;
+  longlong lVar4;
+  uint uVar6;
+  int iVar7;
+  undefined4 uVar8;
+  
+  iVar5 = FUN_82c7e528();
+  lVar4 = CXAPOBase__LockForProcess(iVar5,1);
+  if (-1 < lVar4) {
+    iVar7 = *param_3;
+    iVar3 = *param_5;
+    uVar1 = *(undefined2 *)(iVar7 + 2);
+    *(undefined2 *)(iVar5 + 0x24) = uVar1;
+    uVar2 = *(undefined2 *)(iVar7 + 0xc);
+    *(undefined2 *)(iVar5 + 0x26) = uVar2;
+    *(undefined2 *)(iVar5 + 0x28) = *(undefined2 *)(iVar3 + 0xc);
+    uVar6 = PcmFramesFromAdpcmBlockSize(uVar2,uVar1);
+    iVar7 = (uint)*(ushort *)(iVar5 + 0x28) * (uVar6 & 0xffff);
+    *(int *)(iVar5 + 0x30) = iVar7;
+    iVar7 = CMemoryHelper__New(0xffffffff84da6cb0,iVar7,0x2097000a,0);
+    *(int *)(iVar5 + 0x2c) = iVar7;
+    if (iVar7 == 0) {
+      lVar4 = -0x7ff8fff2;
+    }
+    else {
+      lVar4 = 0;
+      uVar8 = GetAdpcmDecodeFunction(*(undefined2 *)(iVar5 + 0x24),*(undefined2 *)(iVar3 + 0xe));
+      *(undefined4 *)(iVar5 + 0x38) = uVar8;
+    }
+  }
+  return lVar4;
 }
 
 
@@ -293,8 +327,24 @@ LAB_82c143d0:
 void operator_delete(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  uint uVar1;
+  int *piVar2;
+  int iVar3;
+  int iVar4;
+  
+  iVar3 = FUN_82c7e524();
+  uVar1 = *(uint *)(iVar3 + -8);
+  iVar3 = iVar3 - *(int *)(iVar3 + -4);
+  iVar4 = *(int *)(*(int *)(iVar3 + -8) + 4) + -8;
+  RtlEnterCriticalSection(0xffffffff84da6d04);
+  piVar2 = *(int **)(iVar3 + -8);
+  trapWord(6,(ulonglong)(uint)piVar2[1],0);
+  piVar2[2] = 1 << ((uint)((iVar3 + -8) - *piVar2) / (uint)piVar2[1] & 0x3f) ^ piVar2[2];
+  RtlLeaveCriticalSection(0xffffffff84da6d04);
+  iVar3 = (uVar1 & 0x1fff) * 4;
+  DAT_84da6cc0 = DAT_84da6cc0 - iVar4;
+  *(int *)(&DAT_84da6cc4 + iVar3) = *(int *)(&DAT_84da6cc4 + iVar3) - iVar4;
+  return;
 }
 
 

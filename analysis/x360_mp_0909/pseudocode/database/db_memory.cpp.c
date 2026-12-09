@@ -2,20 +2,152 @@
 
 // 082601CA0  DB_AllocXZoneMemoryInternal  (database/db_memory.cpp:70)
 
-void DB_AllocXZoneMemoryInternal(void)
+void DB_AllocXZoneMemoryInternal(undefined8 param_1,longlong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e508();
+  uint uVar1;
+  int iVar2;
+  bool bVar3;
+  int iVar4;
+  uint *puVar5;
+  ulonglong uVar6;
+  longlong lVar7;
+  longlong lVar8;
+  ulonglong uVar9;
+  uint *puVar10;
+  
+  puVar5 = (uint *)FUN_82c7e508();
+  if (3 < (param_3 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff8209cbd0,0x51,0,0xffffffff8209cc58,param_3,4);
+  }
+  iVar4 = (int)param_3 * 0xc;
+  iVar2 = -0x7d2f4c30 - (int)puVar5;
+  param_2 = param_2 + 4;
+  uVar9 = 0;
+  uVar6 = (ulonglong)*(uint *)(&DAT_82d0b3ec + iVar4) - 1;
+  lVar7 = 7;
+  lVar8 = param_2;
+  puVar10 = puVar5;
+  do {
+    if ((ulonglong)*(uint *)(iVar2 + (int)puVar10) == (param_3 & 0xffffffff)) {
+      if (*(int *)lVar8 != 0) {
+        MyAssertHandler(0xffffffff8209cbd0,0x5b,0,0xffffffff8209cc28,*(int *)lVar8,0);
+      }
+      uVar9 = (*puVar10 + uVar6 & ~uVar6) + uVar9;
+    }
+    lVar7 = lVar7 + -1;
+    lVar8 = lVar8 + 8;
+    puVar10 = puVar10 + 1;
+  } while (lVar7 != 0);
+  if ((uVar9 & 0xffffffff) != 0) {
+    if (((param_3 & 0xffffffff) < 2) || (3 < (param_3 & 0xffffffff))) {
+      bVar3 = false;
+    }
+    else {
+      bVar3 = true;
+      PMem_PushCanDebugAlloc();
+    }
+    PMem_TrackingPush(0);
+    uVar9 = PMem_AllocFromSource_NoDebug
+                      (uVar9,*(undefined4 *)(&DAT_82d0b3ec + iVar4),
+                       *(undefined4 *)(&DAT_82d0b3f0 + iVar4),*(undefined4 *)(&DAT_82d0b3f4 + iVar4)
+                      );
+    PMem_TrackingPop(0);
+    if (bVar3) {
+      PMem_PopCanDebugAlloc();
+    }
+    if ((uVar9 & 0xffffffff) == 0) {
+      MyAssertHandler(0xffffffff8209cbd0,0x7b,0,0xffffffff82000c0c,0xffffffff8209cc24);
+    }
+    lVar8 = 7;
+    do {
+      if ((ulonglong)*(uint *)((int)puVar5 + iVar2) == (param_3 & 0xffffffff)) {
+        puVar10 = (uint *)param_2;
+        if (*puVar10 != 0) {
+          MyAssertHandler(0xffffffff8209cbd0,0x81,0,0xffffffff8209cc28,*puVar10,0);
+        }
+        uVar1 = *puVar5;
+        if ((ulonglong)uVar1 != 0) {
+          *puVar10 = uVar1;
+          puVar10[-1] = (uint)uVar9;
+          uVar9 = (uVar1 + uVar6 & ~uVar6) + uVar9;
+        }
+      }
+      lVar8 = lVar8 + -1;
+      puVar5 = puVar5 + 1;
+      param_2 = param_2 + 8;
+    } while (lVar8 != 0);
+  }
+  return;
+}
+
+
+// 082601E78  DB_AllocXZoneMemory  (database/db_memory.cpp:142)
+
+void DB_AllocXZoneMemory(undefined8 param_1,undefined8 param_2,int param_3)
+
+{
+  PMem_DumpMemReportBootTime();
+  DB_AllocXZoneMemoryInternal(param_1,param_3,1);
+  DB_AllocXZoneMemoryInternal(param_1,param_3,0);
+  DB_AllocXZoneMemoryInternal(param_1,param_3,3);
+  DAT_83263dec = 0;
+  DAT_83263df4 = *(undefined4 *)(param_3 + 0x28);
+  DAT_83263df0 = *(undefined4 *)(param_3 + 0x2c);
+  return;
 }
 
 
 // 082601B68  DB_Alloc  (database/db_memory.cpp:167)
 
-void DB_Alloc(void)
+longlong DB_Alloc(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  ulonglong uVar1;
+  ulonglong uVar2;
+  ulonglong uVar3;
+  
+  uVar1 = FUN_82c7e524();
+  if ((uVar1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8209cbd0,0xaa,0,0xffffffff82000c0c,0xffffffff8200cfdc);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8209cbd0,0xab,0,0xffffffff82000c0c,0xffffffff8209cbbc);
+  }
+  uVar3 = param_2 - 1;
+  if ((uVar3 & param_2 & 0xffffffff) != 0) {
+    MyAssertHandler(0xffffffff8209cbd0,0xac,0,0xffffffff82000c0c,0xffffffff8209cb9c);
+  }
+  uVar2 = (ulonglong)DAT_83263df4;
+  uVar3 = DAT_83263dec + uVar3 & ~uVar3;
+  uVar1 = uVar3 + uVar1;
+  DAT_83263dec = (uint)uVar1;
+  if ((ulonglong)DAT_83263df0 < (uVar1 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff8209cbd0,0xb2,0,0xffffffff8209cb4c,0xffffffff8209cb6c);
+  }
+  return uVar2 + uVar3;
+}
+
+
+// 082601C60  DB_FreeXZoneMemory  (database/db_memory.cpp:186)
+
+void DB_FreeXZoneMemory(undefined4 *param_1)
+
+{
+  *param_1 = 0;
+  param_1[1] = 0;
+  param_1[2] = 0;
+  param_1[3] = 0;
+  param_1[4] = 0;
+  param_1[5] = 0;
+  param_1[6] = 0;
+  param_1[7] = 0;
+  param_1[8] = 0;
+  param_1[9] = 0;
+  param_1[10] = 0;
+  param_1[0xb] = 0;
+  param_1[0xc] = 0;
+  param_1[0xd] = 0;
+  return;
 }
 

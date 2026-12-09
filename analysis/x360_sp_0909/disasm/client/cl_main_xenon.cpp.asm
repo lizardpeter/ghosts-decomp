@@ -48,6 +48,81 @@ LAB_82414c00:
   082414C0C  EBE1FFF0             ld r31,-0x10(r1)
   082414C10  4E800020             blr
 
+; 082414C18  CL_ControllerRemoved  (client/cl_main_xenon.cpp:61)
+  082414C18  7D8802A6             mfspr r12,LR
+  082414C1C  9181FFF8             stw r12,-0x8(r1)
+  082414C20  FBE1FFF0             std r31,-0x10(r1)
+  082414C24  9421FF90             stwu r1,-0x70(r1)
+  082414C28  7C7F1B78             or r31,r3,r3
+  082414C2C  2F030000             cmpwi cr6,r3,0x0
+  082414C30  4198000C             blt cr6,0x82414c3c
+  082414C34  2F030004             cmpwi cr6,r3,0x4
+  082414C38  4198002C             blt cr6,0x82414c64
+LAB_82414c3c:
+  082414C3C  3D608204             lis r11,-0x7dfc
+  082414C40  3D408204             lis r10,-0x7dfc
+  082414C44  3D208204             lis r9,-0x7dfc
+  082414C48  38EB4174             addi r7,r11,0x4174
+  082414C4C  38CA415C             addi r6,r10,0x415c
+  082414C50  38694108             addi r3,r9,0x4108
+  082414C54  7FE8FB78             or r8,r31,r31
+  082414C58  38A00000             li r5,0x0
+  082414C5C  38800040             li r4,0x40
+  082414C60  4833C4A9             bl 0x82751108
+LAB_82414c64:
+  082414C64  7FE3FB78             or r3,r31,r31
+  082414C68  4801C979             bl 0x824315e0
+  082414C6C  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  082414C70  2B0B0000             cmplwi cr6,r11,0x0
+  082414C74  419A00A0             beq cr6,0x82414d14
+  082414C78  3D6082B1             lis r11,-0x7d4f
+  082414C7C  816B9BB0             lwz r11,-0x6450(r11)
+  082414C80  2F0B0000             cmpwi cr6,r11,0x0
+  082414C84  419A0018             beq cr6,0x82414c9c
+  082414C88  7FE3FB78             or r3,r31,r31
+  082414C8C  4801C1CD             bl 0x82430e58
+  082414C90  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  082414C94  2B0B0000             cmplwi cr6,r11,0x0
+  082414C98  419A007C             beq cr6,0x82414d14
+LAB_82414c9c:
+  082414C9C  38810050             addi r4,r1,0x50
+  082414CA0  7FE3FB78             or r3,r31,r31
+  082414CA4  4801C3B5             bl 0x82431058
+  082414CA8  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  082414CAC  2B0B0000             cmplwi cr6,r11,0x0
+  082414CB0  419A0064             beq cr6,0x82414d14
+  082414CB4  80610050             lwz r3,0x50(r1)
+  082414CB8  4801C7C9             bl 0x82431480
+  082414CBC  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  082414CC0  2B0B0000             cmplwi cr6,r11,0x0
+  082414CC4  419A0050             beq cr6,0x82414d14
+  082414CC8  7FE3FB78             or r3,r31,r31
+  082414CCC  483BF83D             bl 0x827d4508
+  082414CD0  80610050             lwz r3,0x50(r1)
+  082414CD4  4BF46EF5             bl 0x8235bbc8
+  082414CD8  2F030004             cmpwi cr6,r3,0x4
+  082414CDC  41980038             blt cr6,0x82414d14
+  082414CE0  80610050             lwz r3,0x50(r1)
+  082414CE4  4831E39D             bl 0x82733080
+  082414CE8  2F030002             cmpwi cr6,r3,0x2
+  082414CEC  419A001C             beq cr6,0x82414d08
+  082414CF0  3880FFFF             li r4,-0x1
+  082414CF4  80610050             lwz r3,0x50(r1)
+  082414CF8  4BFF75E9             bl 0x8240c2e0
+  082414CFC  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  082414D00  2B0B0000             cmplwi cr6,r11,0x0
+  082414D04  409A0010             bne cr6,0x82414d14
+LAB_82414d08:
+  082414D08  3880000B             li r4,0xb
+  082414D0C  80610050             lwz r3,0x50(r1)
+  082414D10  48321BB1             bl 0x827368c0
+LAB_82414d14:
+  082414D14  38210070             addi r1,r1,0x70
+  082414D18  8181FFF8             lwz r12,-0x8(r1)
+  082414D1C  7D8803A6             mtspr LR,r12
+  082414D20  EBE1FFF0             ld r31,-0x10(r1)
+  082414D24  4E800020             blr
+
 ; 082414D28  CL_UpdateGamerProfile  (client/cl_main_xenon.cpp:91)
   082414D28  7D8802A6             mfspr r12,LR
   082414D2C  9181FFF8             stw r12,-0x8(r1)

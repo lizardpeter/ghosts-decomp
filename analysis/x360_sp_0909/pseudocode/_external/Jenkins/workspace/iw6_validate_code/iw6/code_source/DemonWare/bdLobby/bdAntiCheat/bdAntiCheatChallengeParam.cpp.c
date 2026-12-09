@@ -67,11 +67,22 @@ int bdAntiCheatChallengeParam__operator_(int param_1,int param_2)
 
 // 082A7DA88  bdAntiCheatChallengeParam::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdAntiCheat/bdAntiCheatChallengeParam.cpp:77)
 
-void bdAntiCheatChallengeParam__deserialize(void)
+undefined8 bdAntiCheatChallengeParam__deserialize(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int iVar2;
+  undefined8 uVar1;
+  
+  iVar2 = FUN_82a8cfd8();
+  if (*(int *)(iVar2 + 4) != 0) {
+    bdMemory__deallocate();
+    *(undefined4 *)(iVar2 + 4) = 0;
+    *(undefined4 *)(iVar2 + 8) = 0;
+  }
+  uVar1 = bdByteBuffer__readAndAllocateBlob
+                    (*(undefined4 *)param_2,(undefined4 *)(iVar2 + 4),iVar2 + 8);
+  bdReference<bdRemoteTask>___bdReference<bdRemoteTask>(param_2);
+  return uVar1;
 }
 
 

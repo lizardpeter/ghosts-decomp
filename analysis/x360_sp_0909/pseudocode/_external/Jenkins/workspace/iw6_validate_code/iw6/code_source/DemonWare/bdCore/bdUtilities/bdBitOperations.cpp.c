@@ -33,7 +33,6 @@ uint bdBitOperations__highBitNumber(uint param_1)
   uint uVar1;
   
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82243d50,0x29,0,0xffffffff82000fd4,0xffffffff82243cfc,
                     0xffffffff82243d08);
   }

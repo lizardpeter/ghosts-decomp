@@ -3,3 +3,80 @@
 ; 0829FB3B0  GetDiskFreeSpaceExA  (<external>/xenon/xdknov12/core/private/flash/corelibs/xrtl/getdiskfreespaceex.c:24)
   0829FB3B0  7D8802A6             mfspr r12,LR
   0829FB3B4  48091C25             bl 0x82a8cfd8
+  0829FB3B8  9421FF40             stwu r1,-0xc0(r1)
+  0829FB3BC  7C7E1B78             or r30,r3,r3
+  0829FB3C0  7C9F2378             or r31,r4,r4
+  0829FB3C4  7CBD2B78             or r29,r5,r5
+  0829FB3C8  7CDC3378             or r28,r6,r6
+  0829FB3CC  7DAD6B78             or r13,r13,r13
+  0829FB3D0  7FC4F378             or r4,r30,r30
+  0829FB3D4  38610058             addi r3,r1,0x58
+  0829FB3D8  480C7475             bl 0x82ac284c
+  0829FB3DC  3960FFFD             li r11,-0x3
+  0829FB3E0  39400040             li r10,0x40
+  0829FB3E4  39210058             addi r9,r1,0x58
+  0829FB3E8  91610068             stw r11,0x68(r1)
+  0829FB3EC  91410070             stw r10,0x70(r1)
+  0829FB3F0  3D000080             lis r8,0x80
+  0829FB3F4  9121006C             stw r9,0x6c(r1)
+  0829FB3F8  3C800010             lis r4,0x10
+  0829FB3FC  61080021             ori r8,r8,0x21
+  0829FB400  38E00003             li r7,0x3
+  0829FB404  38C10060             addi r6,r1,0x60
+  0829FB408  38A10068             addi r5,r1,0x68
+  0829FB40C  60840001             ori r4,r4,0x1
+  0829FB410  38610050             addi r3,r1,0x50
+  0829FB414  480C7639             bl 0x82ac2a4c
+  0829FB418  2C030000             cmpwi r3,0x0
+  0829FB41C  40800028             bge 0x829fb444
+  0829FB420  480015E9             bl 0x829fca08
+  0829FB424  4BFFA31D             bl 0x829f5740
+  0829FB428  2B030002             cmplwi cr6,r3,0x2
+  0829FB42C  409A000C             bne cr6,0x829fb438
+  0829FB430  38600003             li r3,0x3
+  0829FB434  480018AD             bl 0x829fcce0
+LAB_829fb438:
+  0829FB438  7DCE7378             or r14,r14,r14
+  0829FB43C  38600000             li r3,0x0
+  0829FB440  48000088             b 0x829fb4c8
+LAB_829fb444:
+  0829FB444  38E00003             li r7,0x3
+  0829FB448  80610050             lwz r3,0x50(r1)
+  0829FB44C  38C00018             li r6,0x18
+  0829FB450  38A10080             addi r5,r1,0x80
+  0829FB454  38810060             addi r4,r1,0x60
+  0829FB458  480C77C5             bl 0x82ac2c1c
+  0829FB45C  7C7E1B78             or r30,r3,r3
+  0829FB460  80610050             lwz r3,0x50(r1)
+  0829FB464  480C75C9             bl 0x82ac2a2c
+  0829FB468  2F1E0000             cmpwi cr6,r30,0x0
+  0829FB46C  40980010             bge cr6,0x829fb47c
+  0829FB470  7FC3F378             or r3,r30,r30
+  0829FB474  48001595             bl 0x829fca08
+  0829FB478  4BFFFFC0             b 0x829fb438
+LAB_829fb47c:
+  0829FB47C  81410090             lwz r10,0x90(r1)
+  0829FB480  2B1F0000             cmplwi cr6,r31,0x0
+  0829FB484  81610094             lwz r11,0x94(r1)
+  0829FB488  E9210088             ld r9,0x88(r1)
+  0829FB48C  7D6A59D6             mullw r11,r10,r11
+  0829FB490  E9410080             ld r10,0x80(r1)
+  0829FB494  79680020             rldicl r8,r11,0x0,0x20
+  0829FB498  7D6941D2             mulld r11,r9,r8
+  0829FB49C  7D4A41D2             mulld r10,r10,r8
+  0829FB4A0  419A0008             beq cr6,0x829fb4a8
+  0829FB4A4  F97F0000             std r11,0x0(r31)
+LAB_829fb4a8:
+  0829FB4A8  2B1D0000             cmplwi cr6,r29,0x0
+  0829FB4AC  419A0008             beq cr6,0x829fb4b4
+  0829FB4B0  F95D0000             std r10,0x0(r29)
+LAB_829fb4b4:
+  0829FB4B4  2B1C0000             cmplwi cr6,r28,0x0
+  0829FB4B8  419A0008             beq cr6,0x829fb4c0
+  0829FB4BC  F97C0000             std r11,0x0(r28)
+LAB_829fb4c0:
+  0829FB4C0  7DCE7378             or r14,r14,r14
+  0829FB4C4  38600001             li r3,0x1
+LAB_829fb4c8:
+  0829FB4C8  382100C0             addi r1,r1,0xc0
+  0829FB4CC  48091B5C             b 0x82a8d028

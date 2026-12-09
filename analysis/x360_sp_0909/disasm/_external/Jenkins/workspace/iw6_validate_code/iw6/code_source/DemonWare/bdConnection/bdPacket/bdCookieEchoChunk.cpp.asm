@@ -25,6 +25,43 @@
 ; 082AB1908  bdCookieEchoChunk::bdCookieEchoChunk  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdPacket/bdCookieEchoChunk.cpp:24)
   082AB1908  7D8802A6             mfspr r12,LR
   082AB190C  4BFDB6D1             bl 0x82a8cfdc
+  082AB1910  3BE1FF80             subi r31,r1,0x80
+  082AB1914  9421FF80             stwu r1,-0x80(r1)
+  082AB1918  7C7E1B78             or r30,r3,r3
+  082AB191C  909F009C             stw r4,0x9c(r31)
+  082AB1920  7C9D2378             or r29,r4,r4
+  082AB1924  3880000D             li r4,0xd
+  082AB1928  480016A1             bl 0x82ab2fc8
+  082AB192C  3D408225             lis r10,-0x7ddb
+  082AB1930  39600000             li r11,0x0
+  082AB1934  394A24A8             addi r10,r10,0x24a8
+  082AB1938  393E0014             addi r9,r30,0x14
+  082AB193C  917E0010             stw r11,0x10(r30)
+  082AB1940  915E0000             stw r10,0x0(r30)
+  082AB1944  395E0018             addi r10,r30,0x18
+  082AB1948  917E0014             stw r11,0x14(r30)
+  082AB194C  913F0050             stw r9,0x50(r31)
+  082AB1950  915F0050             stw r10,0x50(r31)
+  082AB1954  817D0000             lwz r11,0x0(r29)
+  082AB1958  2B0B0000             cmplwi cr6,r11,0x0
+  082AB195C  917E0018             stw r11,0x18(r30)
+  082AB1960  419A0028             beq cr6,0x82ab1988
+  082AB1964  917F0050             stw r11,0x50(r31)
+  082AB1968  396B0004             addi r11,r11,0x4
+LAB_82ab196c:
+  082AB196C  7D2000A6             mfmsr r9
+  082AB1970  7DA10164             mtmsrd r13,1
+  082AB1974  7D405828             lwarx r10,0,r11
+  082AB1978  394A0001             addi r10,r10,0x1
+  082AB197C  7D40592D             stwcx. r10,0,r11
+  082AB1980  7D210164             mtmsrd r9,1
+  082AB1984  4082FFE8             bne 0x82ab196c
+LAB_82ab1988:
+  082AB1988  7FA3EB78             or r3,r29,r29
+  082AB198C  4BDEF555             bl 0x828a0ee0
+  082AB1990  7FC3F378             or r3,r30,r30
+  082AB1994  383F0080             addi r1,r31,0x80
+  082AB1998  4BFDB694             b 0x82a8d02c
 
 ; 082AB17B0  bdCookieEchoChunk::~bdCookieEchoChunk  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdPacket/bdCookieEchoChunk.cpp:29)
   082AB17B0  7D8802A6             mfspr r12,LR
@@ -77,6 +114,118 @@ LAB_82ab1890:
 ; 082AB19C8  bdCookieEchoChunk::serialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdPacket/bdCookieEchoChunk.cpp:49)
   082AB19C8  7D8802A6             mfspr r12,LR
   082AB19CC  4BFDB60D             bl 0x82a8cfd8
+  082AB19D0  9421FF70             stwu r1,-0x90(r1)
+  082AB19D4  81630014             lwz r11,0x14(r3)
+  082AB19D8  39400000             li r10,0x0
+  082AB19DC  7C7F1B78             or r31,r3,r3
+  082AB19E0  7C9C2378             or r28,r4,r4
+  082AB19E4  91410058             stw r10,0x58(r1)
+  082AB19E8  7CBD2B78             or r29,r5,r5
+  082AB19EC  2B0B0000             cmplwi cr6,r11,0x0
+  082AB19F0  409A0010             bne cr6,0x82ab1a00
+  082AB19F4  81630018             lwz r11,0x18(r3)
+  082AB19F8  2B0B0000             cmplwi cr6,r11,0x0
+  082AB19FC  419A0164             beq cr6,0x82ab1b60
+LAB_82ab1a00:
+  082AB1A00  7FA5EB78             or r5,r29,r29
+  082AB1A04  7F84E378             or r4,r28,r28
+  082AB1A08  7FE3FB78             or r3,r31,r31
+  082AB1A0C  480016ED             bl 0x82ab30f8
+  082AB1A10  817F0010             lwz r11,0x10(r31)
+  082AB1A14  90610058             stw r3,0x58(r1)
+  082AB1A18  7C651B78             or r5,r3,r3
+  082AB1A1C  39000001             li r8,0x1
+  082AB1A20  38E10050             addi r7,r1,0x50
+  082AB1A24  38C10058             addi r6,r1,0x58
+  082AB1A28  99610050             stb r11,0x50(r1)
+  082AB1A2C  7FA4EB78             or r4,r29,r29
+  082AB1A30  7F83E378             or r3,r28,r28
+  082AB1A34  4BFB1EC5             bl 0x82a638f8
+  082AB1A38  546A063E             rlwinm r10,r3,0x0,0x18,0x1f
+  082AB1A3C  817F0018             lwz r11,0x18(r31)
+  082AB1A40  312AFFFF             subic r9,r10,0x1
+  082AB1A44  2B0B0000             cmplwi cr6,r11,0x0
+  082AB1A48  7D495110             subfe r10,r9,r10
+  082AB1A4C  555E063E             rlwinm r30,r10,0x0,0x18,0x1f
+  082AB1A50  419A0088             beq cr6,0x82ab1ad8
+  082AB1A54  816B0008             lwz r11,0x8(r11)
+  082AB1A58  57CA063F             rlwinm. r10,r30,0x0,0x18,0x1f
+  082AB1A5C  557E043E             rlwinm r30,r11,0x0,0x10,0x1f
+  082AB1A60  B3C10052             sth r30,0x52(r1)
+  082AB1A64  41820050             beq 0x82ab1ab4
+  082AB1A68  39200002             li r9,0x2
+  082AB1A6C  39600000             li r11,0x0
+  082AB1A70  39410056             addi r10,r1,0x56
+  082AB1A74  7D2903A6             mtspr CTR,r9
+LAB_82ab1a78:
+  082AB1A78  39210052             addi r9,r1,0x52
+  082AB1A7C  7D2B48AE             lbzx r9,r11,r9
+  082AB1A80  396B0001             addi r11,r11,0x1
+  082AB1A84  9D2AFFFF             stbu r9,-0x1(r10)
+  082AB1A88  4200FFF0             bdnz 0x82ab1a78
+  082AB1A8C  39000002             li r8,0x2
+  082AB1A90  80A10058             lwz r5,0x58(r1)
+  082AB1A94  38E10054             addi r7,r1,0x54
+  082AB1A98  38C10058             addi r6,r1,0x58
+  082AB1A9C  7FA4EB78             or r4,r29,r29
+  082AB1AA0  7F83E378             or r3,r28,r28
+  082AB1AA4  4BFB1E55             bl 0x82a638f8
+  082AB1AA8  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082AB1AAC  39600001             li r11,0x1
+  082AB1AB0  40820008             bne 0x82ab1ab8
+LAB_82ab1ab4:
+  082AB1AB4  39600000             li r11,0x0
+LAB_82ab1ab8:
+  082AB1AB8  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  082AB1ABC  418200A4             beq 0x82ab1b60
+  082AB1AC0  817F0018             lwz r11,0x18(r31)
+  082AB1AC4  57C8043E             rlwinm r8,r30,0x0,0x10,0x1f
+  082AB1AC8  80A10058             lwz r5,0x58(r1)
+  082AB1ACC  38C10058             addi r6,r1,0x58
+  082AB1AD0  80EB000C             lwz r7,0xc(r11)
+  082AB1AD4  48000080             b 0x82ab1b54
+LAB_82ab1ad8:
+  082AB1AD8  81610058             lwz r11,0x58(r1)
+  082AB1ADC  2B1C0000             cmplwi cr6,r28,0x0
+  082AB1AE0  9161005C             stw r11,0x5c(r1)
+  082AB1AE4  396B0002             addi r11,r11,0x2
+  082AB1AE8  91610058             stw r11,0x58(r1)
+  082AB1AEC  7C8BE214             add r4,r11,r28
+  082AB1AF0  409A0008             bne cr6,0x82ab1af8
+  082AB1AF4  38800000             li r4,0x0
+LAB_82ab1af8:
+  082AB1AF8  7CABE850             subf r5,r11,r29
+  082AB1AFC  807F0014             lwz r3,0x14(r31)
+  082AB1B00  4BFFF739             bl 0x82ab1238
+  082AB1B04  81410058             lwz r10,0x58(r1)
+  082AB1B08  546B043E             rlwinm r11,r3,0x0,0x10,0x1f
+  082AB1B0C  57C9063F             rlwinm. r9,r30,0x0,0x18,0x1f
+  082AB1B10  7D4B5214             add r10,r11,r10
+  082AB1B14  B1610052             sth r11,0x52(r1)
+  082AB1B18  91410058             stw r10,0x58(r1)
+  082AB1B1C  41820044             beq 0x82ab1b60
+  082AB1B20  39200002             li r9,0x2
+  082AB1B24  39600000             li r11,0x0
+  082AB1B28  39410058             addi r10,r1,0x58
+  082AB1B2C  7D2903A6             mtspr CTR,r9
+LAB_82ab1b30:
+  082AB1B30  39210052             addi r9,r1,0x52
+  082AB1B34  7D2B48AE             lbzx r9,r11,r9
+  082AB1B38  396B0001             addi r11,r11,0x1
+  082AB1B3C  9D2AFFFF             stbu r9,-0x1(r10)
+  082AB1B40  4200FFF0             bdnz 0x82ab1b30
+  082AB1B44  80A1005C             lwz r5,0x5c(r1)
+  082AB1B48  39000002             li r8,0x2
+  082AB1B4C  38E10056             addi r7,r1,0x56
+  082AB1B50  38C1005C             addi r6,r1,0x5c
+LAB_82ab1b54:
+  082AB1B54  7FA4EB78             or r4,r29,r29
+  082AB1B58  7F83E378             or r3,r28,r28
+  082AB1B5C  4BFB1D9D             bl 0x82a638f8
+LAB_82ab1b60:
+  082AB1B60  80610058             lwz r3,0x58(r1)
+  082AB1B64  38210090             addi r1,r1,0x90
+  082AB1B68  4BFDB4C0             b 0x82a8d028
 
 ; 082AB1B78  bdCookieEchoChunk::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdPacket/bdCookieEchoChunk.cpp:93)
   082AB1B78  7D8802A6             mfspr r12,LR

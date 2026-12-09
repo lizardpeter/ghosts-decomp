@@ -44,11 +44,20 @@ undefined8 Siren7_EncodeFrame(undefined8 param_1,uint param_2)
 
 // 082A0F1F8  Siren7_DecodeFrame  (<external>/xenon/xdknov12/core/private/flash/xam/codecs/siren/src/siren_api.c:1429)
 
+/* WARNING: Control flow encountered bad instruction data */
+
 undefined8 Siren7_DecodeFrame(undefined8 param_1,ulonglong param_2,undefined8 param_3)
 
 {
   longlong lVar1;
   undefined8 uVar2;
+  undefined1 in_vs32 [16];
+  undefined1 in_vs38 [16];
+  undefined1 in_vs39 [16];
+  undefined1 in_vs40 [16];
+  undefined1 in_vs41 [16];
+  undefined1 in_vs42 [16];
+  undefined1 in_vs43 [16];
   undefined1 auStack_1e70 [1280];
   undefined1 auStack_1970 [1280];
   undefined1 auStack_1470 [2560];
@@ -71,7 +80,14 @@ undefined8 Siren7_DecodeFrame(undefined8 param_1,ulonglong param_2,undefined8 pa
   if ((int)uVar2 != 0) {
     return uVar2;
   }
-                    /* WARNING: Subroutine does not return */
   si_rmlt_coefs_to_samples(auStack_a70,auStack_1470,auStack_1970,lVar1,0x140,auStack_1e70);
+  altv207_13(in_vs32,in_vs43);
+  altv207_13(in_vs32,in_vs42);
+  altv207_13(in_vs32,in_vs41);
+  altv207_13(in_vs32,in_vs40);
+  altv207_13(in_vs32,in_vs39);
+  altv207_13(in_vs32,in_vs38);
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
 }
 

@@ -3,22 +3,174 @@
 ; 0829F4DE0  XUserWriteAchievements  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/xuser.c:76)
   0829F4DE0  7D8802A6             mfspr r12,LR
   0829F4DE4  480981F9             bl 0x82a8cfdc
+  0829F4DE8  9421FF80             stwu r1,-0x80(r1)
+  0829F4DEC  7C7E1B78             or r30,r3,r3
+  0829F4DF0  7C9D2378             or r29,r4,r4
+  0829F4DF4  7CBF2B78             or r31,r5,r5
+  0829F4DF8  7DAD6B78             or r13,r13,r13
+  0829F4DFC  93C10050             stw r30,0x50(r1)
+  0829F4E00  3C80000B             lis r4,0xb
+  0829F4E04  93A10054             stw r29,0x54(r1)
+  0829F4E08  38E00008             li r7,0x8
+  0829F4E0C  38C10050             addi r6,r1,0x50
+  0829F4E10  7FE5FB78             or r5,r31,r31
+  0829F4E14  60840008             ori r4,r4,0x8
+  0829F4E18  386000FB             li r3,0xfb
+  0829F4E1C  480CD4A1             bl 0x82ac22bc
+  0829F4E20  2C030000             cmpwi r3,0x0
+  0829F4E24  4080000C             bge 0x829f4e30
+  0829F4E28  3BE0065B             li r31,0x65b
+  0829F4E2C  48000024             b 0x829f4e50
+LAB_829f4e30:
+  0829F4E30  2B1F0000             cmplwi cr6,r31,0x0
+  0829F4E34  409A0018             bne cr6,0x829f4e4c
+  0829F4E38  48007C19             bl 0x829fca50
+  0829F4E3C  3960065B             li r11,0x65b
+  0829F4E40  7C6AFE70             srawi r10,r3,0x1f
+  0829F4E44  7D5F5838             and r31,r10,r11
+  0829F4E48  48000008             b 0x829f4e50
+LAB_829f4e4c:
+  0829F4E4C  3BE003E5             li r31,0x3e5
+LAB_829f4e50:
+  0829F4E50  7DCE7378             or r14,r14,r14
+  0829F4E54  7FE3FB78             or r3,r31,r31
+  0829F4E58  38210080             addi r1,r1,0x80
+  0829F4E5C  480981D0             b 0x82a8d02c
 
 ; 0829F4E60  XUserSetContextEx  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/xuser.c:188)
   0829F4E60  7D8802A6             mfspr r12,LR
   0829F4E64  48098175             bl 0x82a8cfd8
+  0829F4E68  9421FF70             stwu r1,-0x90(r1)
+  0829F4E6C  7C7E1B78             or r30,r3,r3
+  0829F4E70  7C9D2378             or r29,r4,r4
+  0829F4E74  7CBC2B78             or r28,r5,r5
+  0829F4E78  7CDF3378             or r31,r6,r6
+  0829F4E7C  7DAD6B78             or r13,r13,r13
+  0829F4E80  39600000             li r11,0x0
+  0829F4E84  93C10050             stw r30,0x50(r1)
+  0829F4E88  93A10060             stw r29,0x60(r1)
+  0829F4E8C  3C80000B             lis r4,0xb
+  0829F4E90  F9610058             std r11,0x58(r1)
+  0829F4E94  38E00018             li r7,0x18
+  0829F4E98  93810064             stw r28,0x64(r1)
+  0829F4E9C  38C10050             addi r6,r1,0x50
+  0829F4EA0  7FE5FB78             or r5,r31,r31
+  0829F4EA4  60840006             ori r4,r4,0x6
+  0829F4EA8  386000FB             li r3,0xfb
+  0829F4EAC  480CD411             bl 0x82ac22bc
+  0829F4EB0  2C030000             cmpwi r3,0x0
+  0829F4EB4  4080000C             bge 0x829f4ec0
+  0829F4EB8  3BE0065B             li r31,0x65b
+  0829F4EBC  48000028             b 0x829f4ee4
+LAB_829f4ec0:
+  0829F4EC0  2B1F0000             cmplwi cr6,r31,0x0
+  0829F4EC4  409A001C             bne cr6,0x829f4ee0
+  0829F4EC8  48007B89             bl 0x829fca50
+  0829F4ECC  21630000             subfic r11,r3,0x0
+  0829F4ED0  3940065B             li r10,0x65b
+  0829F4ED4  7D6B5910             subfe r11,r11,r11
+  0829F4ED8  7D7F5038             and r31,r11,r10
+  0829F4EDC  48000008             b 0x829f4ee4
+LAB_829f4ee0:
+  0829F4EE0  3BE003E5             li r31,0x3e5
+LAB_829f4ee4:
+  0829F4EE4  7DCE7378             or r14,r14,r14
+  0829F4EE8  7FE3FB78             or r3,r31,r31
+  0829F4EEC  38210090             addi r1,r1,0x90
+  0829F4EF0  48098138             b 0x82a8d028
 
 ; 0829F4EF8  XUserSetContext  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/xuser.c:231)
   0829F4EF8  7D8802A6             mfspr r12,LR
   0829F4EFC  480980E1             bl 0x82a8cfdc
+  0829F4F00  9421FF90             stwu r1,-0x70(r1)
+  0829F4F04  7C7F1B78             or r31,r3,r3
+  0829F4F08  7C9E2378             or r30,r4,r4
+  0829F4F0C  7CBD2B78             or r29,r5,r5
+  0829F4F10  7DAD6B78             or r13,r13,r13
+  0829F4F14  38C00000             li r6,0x0
+  0829F4F18  7FA5EB78             or r5,r29,r29
+  0829F4F1C  7FC4F378             or r4,r30,r30
+  0829F4F20  7FE3FB78             or r3,r31,r31
+  0829F4F24  4BFFFF3D             bl 0x829f4e60
+  0829F4F28  7DCE7378             or r14,r14,r14
+  0829F4F2C  38210070             addi r1,r1,0x70
+  0829F4F30  480980FC             b 0x82a8d02c
 
 ; 0829F4F38  XUserSetPropertyEx  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/xuser.c:250)
   0829F4F38  7D8802A6             mfspr r12,LR
   0829F4F3C  48098099             bl 0x82a8cfd4
+  0829F4F40  9421FF60             stwu r1,-0xa0(r1)
+  0829F4F44  7C7E1B78             or r30,r3,r3
+  0829F4F48  7C9D2378             or r29,r4,r4
+  0829F4F4C  7CBC2B78             or r28,r5,r5
+  0829F4F50  7CDB3378             or r27,r6,r6
+  0829F4F54  7CFF3B78             or r31,r7,r7
+  0829F4F58  7DAD6B78             or r13,r13,r13
+  0829F4F5C  57AB0006             rlwinm r11,r29,0x0,0x0,0x3
+  0829F4F60  93C10050             stw r30,0x50(r1)
+  0829F4F64  3D404000             lis r10,0x4000
+  0829F4F68  93A10060             stw r29,0x60(r1)
+  0829F4F6C  39200000             li r9,0x0
+  0829F4F70  93810064             stw r28,0x64(r1)
+  0829F4F74  7F0B5040             cmplw cr6,r11,r10
+  0829F4F78  93610068             stw r27,0x68(r1)
+  0829F4F7C  F9210058             std r9,0x58(r1)
+  0829F4F80  409A0020             bne cr6,0x829f4fa0
+  0829F4F84  38600024             li r3,0x24
+  0829F4F88  480CDA45             bl 0x82ac29cc
+  0829F4F8C  28030000             cmplwi r3,0x0
+  0829F4F90  40820010             bne 0x829f4fa0
+  0829F4F94  7DCE7378             or r14,r14,r14
+  0829F4F98  38600005             li r3,0x5
+  0829F4F9C  4800005C             b 0x829f4ff8
+LAB_829f4fa0:
+  0829F4FA0  3C80000B             lis r4,0xb
+  0829F4FA4  38E00020             li r7,0x20
+  0829F4FA8  38C10050             addi r6,r1,0x50
+  0829F4FAC  7FE5FB78             or r5,r31,r31
+  0829F4FB0  60840007             ori r4,r4,0x7
+  0829F4FB4  386000FB             li r3,0xfb
+  0829F4FB8  480CD305             bl 0x82ac22bc
+  0829F4FBC  2C030000             cmpwi r3,0x0
+  0829F4FC0  4080000C             bge 0x829f4fcc
+  0829F4FC4  3BE0065B             li r31,0x65b
+  0829F4FC8  48000028             b 0x829f4ff0
+LAB_829f4fcc:
+  0829F4FCC  2B1F0000             cmplwi cr6,r31,0x0
+  0829F4FD0  409A001C             bne cr6,0x829f4fec
+  0829F4FD4  48007A7D             bl 0x829fca50
+  0829F4FD8  21630000             subfic r11,r3,0x0
+  0829F4FDC  3940065B             li r10,0x65b
+  0829F4FE0  7D6B5910             subfe r11,r11,r11
+  0829F4FE4  7D7F5038             and r31,r11,r10
+  0829F4FE8  48000008             b 0x829f4ff0
+LAB_829f4fec:
+  0829F4FEC  3BE003E5             li r31,0x3e5
+LAB_829f4ff0:
+  0829F4FF0  7DCE7378             or r14,r14,r14
+  0829F4FF4  7FE3FB78             or r3,r31,r31
+LAB_829f4ff8:
+  0829F4FF8  382100A0             addi r1,r1,0xa0
+  0829F4FFC  48098028             b 0x82a8d024
 
 ; 0829F5000  XUserSetProperty  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/xuser.c:306)
   0829F5000  7D8802A6             mfspr r12,LR
   0829F5004  48097FD5             bl 0x82a8cfd8
+  0829F5008  9421FF80             stwu r1,-0x80(r1)
+  0829F500C  7C7F1B78             or r31,r3,r3
+  0829F5010  7C9E2378             or r30,r4,r4
+  0829F5014  7CBD2B78             or r29,r5,r5
+  0829F5018  7CDC3378             or r28,r6,r6
+  0829F501C  7DAD6B78             or r13,r13,r13
+  0829F5020  38E00000             li r7,0x0
+  0829F5024  7F86E378             or r6,r28,r28
+  0829F5028  7FA5EB78             or r5,r29,r29
+  0829F502C  7FC4F378             or r4,r30,r30
+  0829F5030  7FE3FB78             or r3,r31,r31
+  0829F5034  4BFFFF05             bl 0x829f4f38
+  0829F5038  7DCE7378             or r14,r14,r14
+  0829F503C  38210080             addi r1,r1,0x80
+  0829F5040  48097FE8             b 0x82a8d028
 
 ; 0829F5220  XUserGetXUID  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/xuser.c:326)
   0829F5220  7D8802A6             mfspr r12,LR
@@ -47,6 +199,20 @@
 ; 0829F5048  XUserGetName  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/xuser.c:339)
   0829F5048  7D8802A6             mfspr r12,LR
   0829F504C  48097F91             bl 0x82a8cfdc
+  0829F5050  9421FF90             stwu r1,-0x70(r1)
+  0829F5054  7C7F1B78             or r31,r3,r3
+  0829F5058  7C9E2378             or r30,r4,r4
+  0829F505C  7CBD2B78             or r29,r5,r5
+  0829F5060  7DAD6B78             or r13,r13,r13
+  0829F5064  7FA5EB78             or r5,r29,r29
+  0829F5068  7FC4F378             or r4,r30,r30
+  0829F506C  7FE3FB78             or r3,r31,r31
+  0829F5070  480CD25D             bl 0x82ac22cc
+  0829F5074  7C7F1B78             or r31,r3,r3
+  0829F5078  7DCE7378             or r14,r14,r14
+  0829F507C  7FE3FB78             or r3,r31,r31
+  0829F5080  38210070             addi r1,r1,0x70
+  0829F5084  48097FA8             b 0x82a8d02c
 
 ; 0829F5088  XUserGetSigninState  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/xuser.c:349)
   0829F5088  7D8802A6             mfspr r12,LR
@@ -69,10 +235,72 @@
 ; 0829F50C8  XUserAreUsersFriends  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/xuser.c:368)
   0829F50C8  7D8802A6             mfspr r12,LR
   0829F50CC  48097F09             bl 0x82a8cfd4
+  0829F50D0  9421FF80             stwu r1,-0x80(r1)
+  0829F50D4  7C7F1B78             or r31,r3,r3
+  0829F50D8  7C9E2378             or r30,r4,r4
+  0829F50DC  7CBD2B78             or r29,r5,r5
+  0829F50E0  7CDC3378             or r28,r6,r6
+  0829F50E4  7CFB3B78             or r27,r7,r7
+  0829F50E8  7DAD6B78             or r13,r13,r13
+  0829F50EC  7F67DB78             or r7,r27,r27
+  0829F50F0  7F86E378             or r6,r28,r28
+  0829F50F4  7FA5EB78             or r5,r29,r29
+  0829F50F8  7FC4F378             or r4,r30,r30
+  0829F50FC  7FE3FB78             or r3,r31,r31
+  0829F5100  480CD1ED             bl 0x82ac22ec
+  0829F5104  7C7F1B78             or r31,r3,r3
+  0829F5108  7DCE7378             or r14,r14,r14
+  0829F510C  7FE3FB78             or r3,r31,r31
+  0829F5110  38210080             addi r1,r1,0x80
+  0829F5114  48097F10             b 0x82a8d024
 
 ; 0829F5118  XUserCheckPrivilege  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/xuser.c:387)
   0829F5118  7D8802A6             mfspr r12,LR
   0829F511C  48097EBD             bl 0x82a8cfd8
+  0829F5120  9421FF80             stwu r1,-0x80(r1)
+  0829F5124  7C7E1B78             or r30,r3,r3
+  0829F5128  7C9C2378             or r28,r4,r4
+  0829F512C  7CBD2B78             or r29,r5,r5
+  0829F5130  7DAD6B78             or r13,r13,r13
+  0829F5134  480CD1D9             bl 0x82ac230c
+  0829F5138  3D602009             lis r11,0x2009
+  0829F513C  616B6B00             ori r11,r11,0x6b00
+  0829F5140  7F035840             cmplw cr6,r3,r11
+  0829F5144  40980054             bge cr6,0x829f5198
+  0829F5148  2B1E00FF             cmplwi cr6,r30,0xff
+  0829F514C  409A003C             bne cr6,0x829f5188
+  0829F5150  3BE00000             li r31,0x0
+LAB_829f5154:
+  0829F5154  7FE3FB78             or r3,r31,r31
+  0829F5158  480CD185             bl 0x82ac22dc
+  0829F515C  2F030001             cmpwi cr6,r3,0x1
+  0829F5160  419A0014             beq cr6,0x829f5174
+  0829F5164  3BFF0001             addi r31,r31,0x1
+  0829F5168  2B1F0004             cmplwi cr6,r31,0x4
+  0829F516C  4198FFE8             blt cr6,0x829f5154
+  0829F5170  48000028             b 0x829f5198
+LAB_829f5174:
+  0829F5174  39600000             li r11,0x0
+  0829F5178  917D0000             stw r11,0x0(r29)
+  0829F517C  7DCE7378             or r14,r14,r14
+  0829F5180  386004DD             li r3,0x4dd
+  0829F5184  48000030             b 0x829f51b4
+LAB_829f5188:
+  0829F5188  7FC3F378             or r3,r30,r30
+  0829F518C  480CD151             bl 0x82ac22dc
+  0829F5190  2F030001             cmpwi cr6,r3,0x1
+  0829F5194  419AFFE0             beq cr6,0x829f5174
+LAB_829f5198:
+  0829F5198  7FA5EB78             or r5,r29,r29
+  0829F519C  7F84E378             or r4,r28,r28
+  0829F51A0  7FC3F378             or r3,r30,r30
+  0829F51A4  480CD159             bl 0x82ac22fc
+  0829F51A8  7C7F1B78             or r31,r3,r3
+  0829F51AC  7DCE7378             or r14,r14,r14
+  0829F51B0  7FE3FB78             or r3,r31,r31
+LAB_829f51b4:
+  0829F51B4  38210080             addi r1,r1,0x80
+  0829F51B8  48097E70             b 0x82a8d028
 
 ; 0829F51C0  Win32FromHRESULT  (<external>/xenon/xdknov12/core.public.fre/internal/flash/inc/xam/xamp.h:9246)
   0829F51C0  7D8802A6             mfspr r12,LR

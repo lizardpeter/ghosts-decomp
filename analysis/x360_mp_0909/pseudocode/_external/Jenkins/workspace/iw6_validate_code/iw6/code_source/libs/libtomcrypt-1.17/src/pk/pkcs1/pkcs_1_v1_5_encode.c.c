@@ -2,10 +2,77 @@
 
 // 082CADB20  pkcs_1_v1_5_encode  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtomcrypt-1.17/src/pk/pkcs1/pkcs_1_v1_5_encode.c:41)
 
-void pkcs_1_v1_5_encode(void)
+undefined8
+pkcs_1_v1_5_encode(undefined8 param_1,longlong param_2,int param_3,ulonglong param_4,
+                  undefined8 param_5,ulonglong param_6,longlong param_7,uint *param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e500();
+  char cVar1;
+  int iVar2;
+  undefined1 *puVar3;
+  void *_Src;
+  undefined8 uVar4;
+  ulonglong uVar5;
+  int iVar6;
+  size_t _Size;
+  ulonglong uVar7;
+  longlong lVar8;
+  ulonglong uVar9;
+  
+  _Src = (void *)FUN_82c7e500();
+  if (param_3 != 1) {
+    if (param_3 != 2) {
+      return 0x18;
+    }
+    uVar4 = prng_is_valid(param_6);
+    if ((int)uVar4 != 0) {
+      return uVar4;
+    }
+  }
+  uVar7 = (ulonglong)((param_4 & 7) != 0) + ((param_4 & 0xffffffff) >> 3);
+  if (uVar7 < (param_2 + 0xbU & 0xffffffff)) {
+    uVar4 = 0x16;
+  }
+  else if (*param_8 < uVar7) {
+    uVar4 = 6;
+    *param_8 = (uint)uVar7;
+  }
+  else {
+    lVar8 = param_7 + 2;
+    uVar9 = (uVar7 - param_2) - 3;
+    _Size = (size_t)uVar9;
+    if (param_3 == 2) {
+      iVar2 = (int)((param_6 + (param_6 & 0x3fffffff) * 4 & 0xffffffff) << 3);
+      uVar5 = (**(code **)(&DAT_84db2fa4 + iVar2))(lVar8,uVar9,param_5);
+      if ((uVar5 & 0xffffffff) != (uVar9 & 0xffffffff)) {
+        return 9;
+      }
+      uVar5 = 0;
+      if ((uVar9 & 0xffffffff) != 0) {
+        do {
+          cVar1 = *(char *)((int)uVar5 + (int)(void *)lVar8);
+          while (cVar1 == '\0') {
+            iVar6 = (**(code **)(&DAT_84db2fa4 + iVar2))(uVar5 + lVar8,1,param_5);
+            if (iVar6 != 1) {
+              return 9;
+            }
+            cVar1 = *(char *)(uVar5 + lVar8);
+          }
+          uVar5 = uVar5 + 1;
+        } while ((uVar5 & 0xffffffff) < (uVar9 & 0xffffffff));
+      }
+    }
+    else {
+      memset((void *)lVar8,0xff,_Size);
+    }
+    puVar3 = (undefined1 *)param_7;
+    *puVar3 = 0;
+    puVar3[1] = (char)param_3;
+    puVar3[_Size + 2] = 0;
+    memcpy(puVar3 + _Size + 3,_Src,(size_t)param_2);
+    uVar4 = 0;
+    *param_8 = (uint)uVar7;
+  }
+  return uVar4;
 }
 

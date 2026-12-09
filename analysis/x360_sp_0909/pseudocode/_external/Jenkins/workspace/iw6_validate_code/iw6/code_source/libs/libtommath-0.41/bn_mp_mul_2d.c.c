@@ -2,10 +2,51 @@
 
 // 082A88530  mp_mul_2d  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtommath-0.41/bn_mp_mul_2d.c:20)
 
-void mp_mul_2d(void)
+undefined8 mp_mul_2d(undefined8 param_1,longlong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  uint uVar1;
+  ulonglong uVar2;
+  undefined8 uVar3;
+  int *piVar4;
+  uint uVar5;
+  uint *puVar6;
+  int iVar7;
+  uint uVar8;
+  
+  uVar2 = FUN_82a8cfdc();
+  if (((uVar2 & 0xffffffff) == (param_3 & 0xffffffff)) ||
+     (uVar3 = mp_copy(uVar2,param_3), (int)uVar3 == 0)) {
+    piVar4 = (int *)param_3;
+    uVar8 = (uint)param_2;
+    if ((((int)uVar8 / 0x1c + *piVar4 + 1 <= piVar4[1]) ||
+        (uVar3 = mp_grow(param_3), (int)uVar3 == 0)) &&
+       (((int)uVar8 < 0x1c || (uVar3 = mp_lshd(param_3,(int)uVar8 / 0x1c), (int)uVar3 == 0)))) {
+      param_2 = param_2 + ((longlong)((int)uVar8 / 0x1c + ((int)uVar8 >> 0x1f)) +
+                          (ulonglong)(uVar8 >> 0x1f)) * -0x1c;
+      if (param_2 != 0) {
+        uVar8 = (uint)param_2;
+        uVar5 = 0;
+        iVar7 = 0;
+        if (0 < *piVar4) {
+          puVar6 = (uint *)(piVar4[3] + -4);
+          do {
+            iVar7 = iVar7 + 1;
+            uVar1 = puVar6[1] << (uVar8 & 0x3f) | uVar5;
+            uVar5 = puVar6[1] >> (0x1c - uVar8 & 0x3f) & (1 << (uVar8 & 0x3f)) - 1U;
+            puVar6 = puVar6 + 1;
+            *puVar6 = uVar1 & 0xfffffff;
+          } while (iVar7 < *piVar4);
+          if (uVar5 != 0) {
+            *(uint *)(*piVar4 * 4 + piVar4[3]) = uVar5;
+            *piVar4 = *piVar4 + 1;
+          }
+        }
+      }
+      mp_clamp(param_3);
+      uVar3 = 0;
+    }
+  }
+  return uVar3;
 }
 

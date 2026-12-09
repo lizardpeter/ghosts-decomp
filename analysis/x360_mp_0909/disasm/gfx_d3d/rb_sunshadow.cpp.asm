@@ -6,6 +6,38 @@
 ; 082AFD1D8  RB_SunShadowMaps  (gfx_d3d/rb_sunshadow.cpp:26)
   082AFD1D8  7D8802A6             mfspr r12,LR
   082AFD1DC  4818134D             bl 0x82c7e528
+  082AFD1E0  9421FF70             stwu r1,-0x90(r1)
+  082AFD1E4  7C7C1B78             or r28,r3,r3
+  082AFD1E8  7C9D2378             or r29,r4,r4
+  082AFD1EC  2B030000             cmplwi cr6,r3,0x0
+  082AFD1F0  409A0028             bne cr6,0x82afd218
+  082AFD1F4  3D608201             lis r11,-0x7dff
+  082AFD1F8  3D408200             lis r10,-0x7e00
+  082AFD1FC  3D208227             lis r9,-0x7dd9
+  082AFD200  38EBAED8             subi r7,r11,0x5128
+  082AFD204  38CA0C0C             addi r6,r10,0xc0c
+  082AFD208  386996B0             subi r3,r9,0x6950
+  082AFD20C  38A00000             li r5,0x0
+  082AFD210  38800021             li r4,0x21
+  082AFD214  4BDF094D             bl 0x828edb60
+LAB_82afd218:
+  082AFD218  3BE00000             li r31,0x0
+  082AFD21C  3BDD33D0             addi r30,r29,0x33d0
+LAB_82afd220:
+  082AFD220  38810050             addi r4,r1,0x50
+  082AFD224  7F83E378             or r3,r28,r28
+  082AFD228  4BFE97F1             bl 0x82ae6a18
+  082AFD22C  38C10050             addi r6,r1,0x50
+  082AFD230  7FE5FB78             or r5,r31,r31
+  082AFD234  7FC4F378             or r4,r30,r30
+  082AFD238  7FA3EB78             or r3,r29,r29
+  082AFD23C  4BF77A5D             bl 0x82a74c98
+  082AFD240  3BFF0001             addi r31,r31,0x1
+  082AFD244  3BDE01F8             addi r30,r30,0x1f8
+  082AFD248  2F1F0002             cmpwi cr6,r31,0x2
+  082AFD24C  4198FFD4             blt cr6,0x82afd220
+  082AFD250  38210090             addi r1,r1,0x90
+  082AFD254  48181324             b 0x82c7e578
 
 ; 082AFD258  RB_SunShadowOverlayPoint  (gfx_d3d/rb_sunshadow.cpp:85)
   082AFD258  3D608200             lis r11,-0x7e00

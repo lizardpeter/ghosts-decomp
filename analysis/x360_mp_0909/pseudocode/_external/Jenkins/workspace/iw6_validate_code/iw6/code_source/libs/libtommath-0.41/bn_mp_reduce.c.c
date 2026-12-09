@@ -2,10 +2,51 @@
 
 // 082C7DFD0  mp_reduce  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtommath-0.41/bn_mp_reduce.c:23)
 
-void mp_reduce(void)
+undefined8 mp_reduce(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  undefined8 uVar1;
+  undefined8 uVar2;
+  int iVar3;
+  longlong lVar4;
+  ulonglong uVar5;
+  undefined1 auStack_40 [64];
+  
+  uVar1 = FUN_82c7e524();
+  uVar5 = (ulonglong)*(uint *)param_2;
+  uVar2 = mp_init_copy(auStack_40,uVar1);
+  if ((int)uVar2 != 0) {
+    return uVar2;
+  }
+  mp_rshd(auStack_40,uVar5 - 1);
+  if (uVar5 < 0x8000001) {
+    uVar2 = s_mp_mul_high_digs(auStack_40,param_3,auStack_40,uVar5);
+  }
+  else {
+    uVar2 = mp_mul();
+  }
+  if ((int)uVar2 == 0) {
+    lVar4 = uVar5 + 1;
+    mp_rshd(auStack_40,lVar4);
+    uVar2 = mp_mod_2d(uVar1,(uVar5 + 1) * 0x1c,uVar1);
+    if ((((int)uVar2 == 0) &&
+        (uVar2 = s_mp_mul_digs(auStack_40,param_2,auStack_40,lVar4), (int)uVar2 == 0)) &&
+       (uVar2 = mp_sub(uVar1,auStack_40,uVar1), (int)uVar2 == 0)) {
+      iVar3 = mp_cmp_d(uVar1,0);
+      if (iVar3 == -1) {
+        mp_set(auStack_40,1);
+        uVar2 = mp_lshd(auStack_40,lVar4);
+        if (((int)uVar2 != 0) || (uVar2 = mp_add(uVar1,auStack_40,uVar1), (int)uVar2 != 0))
+        goto LAB_82c7e144;
+      }
+      iVar3 = mp_cmp(uVar1,param_2);
+      while ((iVar3 != -1 && (uVar2 = s_mp_sub(uVar1,param_2,uVar1), (int)uVar2 == 0))) {
+        iVar3 = mp_cmp(uVar1,param_2);
+      }
+    }
+  }
+LAB_82c7e144:
+  mp_clear(auStack_40);
+  return uVar2;
 }
 

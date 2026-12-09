@@ -3,6 +3,111 @@
 ; 08266E3E8  FXW_SystemUpdateEffect  (EffectsCore/fx_update_effect_system.cpp:134)
   08266E3E8  7D8802A6             mfspr r12,LR
   08266E3EC  4861011D             bl 0x82c7e508
+  08266E3F0  9421FF40             stwu r1,-0xc0(r1)
+  08266E3F4  3D60820B             lis r11,-0x7df5
+  08266E3F8  3D408200             lis r10,-0x7e00
+  08266E3FC  7C7D1B78             or r29,r3,r3
+  08266E400  7C952378             or r21,r4,r4
+  08266E404  7CBC2B78             or r28,r5,r5
+  08266E408  7CD73378             or r23,r6,r6
+  08266E40C  7CF63B78             or r22,r7,r7
+  08266E410  2B030000             cmplwi cr6,r3,0x0
+  08266E414  3BEB0BB0             addi r31,r11,0xbb0
+  08266E418  3BCA0C0C             addi r30,r10,0xc0c
+  08266E41C  409A0020             bne cr6,0x8266e43c
+  08266E420  3D60820A             lis r11,-0x7df6
+  08266E424  7FC6F378             or r6,r30,r30
+  08266E428  38EB7B58             addi r7,r11,0x7b58
+  08266E42C  7FE3FB78             or r3,r31,r31
+  08266E430  38A00000             li r5,0x0
+  08266E434  3880008A             li r4,0x8a
+  08266E438  4827F729             bl 0x828edb60
+LAB_8266e43c:
+  08266E43C  2B1C0000             cmplwi cr6,r28,0x0
+  08266E440  409A0020             bne cr6,0x8266e460
+  08266E444  3D60820B             lis r11,-0x7df5
+  08266E448  7FC6F378             or r6,r30,r30
+  08266E44C  38EB0B9C             addi r7,r11,0xb9c
+  08266E450  7FE3FB78             or r3,r31,r31
+  08266E454  38A00000             li r5,0x0
+  08266E458  3880008B             li r4,0x8b
+  08266E45C  4827F705             bl 0x828edb60
+LAB_8266e460:
+  08266E460  817D00E0             lwz r11,0xe0(r29)
+  08266E464  2F0B0000             cmpwi cr6,r11,0x0
+  08266E468  419A0020             beq cr6,0x8266e488
+  08266E46C  3D60820B             lis r11,-0x7df5
+  08266E470  7FC6F378             or r6,r30,r30
+  08266E474  38EB00A4             addi r7,r11,0xa4
+  08266E478  7FE3FB78             or r3,r31,r31
+  08266E47C  38A00000             li r5,0x0
+  08266E480  3880008C             li r4,0x8c
+  08266E484  4827F6DD             bl 0x828edb60
+LAB_8266e488:
+  08266E488  7EF4BB78             or r20,r23,r23
+  08266E48C  2F170400             cmpwi cr6,r23,0x400
+  08266E490  409800D4             bge cr6,0x8266e564
+  08266E494  56EB083C             rlwinm r11,r23,0x1,0x0,0x1e
+  08266E498  3CE038E3             lis r7,0x38e3
+  08266E49C  7F2BE214             add r25,r11,r28
+  08266E4A0  3D208200             lis r9,-0x7e00
+  08266E4A4  3D00820A             lis r8,-0x7df6
+  08266E4A8  3D40820A             lis r10,-0x7df6
+  08266E4AC  3D60820A             lis r11,-0x7df6
+  08266E4B0  60F88E39             ori r24,r7,0x8e39
+  08266E4B4  3BC91044             addi r30,r9,0x1044
+  08266E4B8  3B8868D0             addi r28,r8,0x68d0
+  08266E4BC  3B6A6958             addi r27,r10,0x6958
+  08266E4C0  3B4B6960             addi r26,r11,0x6960
+LAB_8266e4c4:
+  08266E4C4  A1790000             lhz r11,0x0(r25)
+  08266E4C8  2B0BFFFF             cmplwi cr6,r11,0xffff
+  08266E4CC  419A0098             beq cr6,0x8266e564
+  08266E4D0  557F043E             rlwinm r31,r11,0x0,0x10,0x1f
+  08266E4D4  2B1F9000             cmplwi cr6,r31,0x9000
+  08266E4D8  40980020             bge cr6,0x8266e4f8
+  08266E4DC  7D7FC016             mulhwu r11,r31,r24
+  08266E4E0  556BE8FE             rlwinm r11,r11,0x1d,0x3,0x1f
+  08266E4E4  556A1838             rlwinm r10,r11,0x3,0x0,0x1c
+  08266E4E8  7D4B5214             add r10,r11,r10
+  08266E4EC  5549103A             rlwinm r9,r10,0x2,0x0,0x1d
+  08266E4F0  7D09F851             subf. r8,r9,r31
+  08266E4F4  41820030             beq 0x8266e524
+LAB_8266e4f8:
+  08266E4F8  7F63DB78             or r3,r27,r27
+  08266E4FC  809D0020             lwz r4,0x20(r29)
+  08266E500  7FE5FB78             or r5,r31,r31
+  08266E504  482D0F15             bl 0x8293f418
+  08266E508  7C681B78             or r8,r3,r3
+  08266E50C  7F87E378             or r7,r28,r28
+  08266E510  7FC6F378             or r6,r30,r30
+  08266E514  38A00000             li r5,0x0
+  08266E518  38800038             li r4,0x38
+  08266E51C  7F43D378             or r3,r26,r26
+  08266E520  4827F641             bl 0x828edb60
+LAB_8266e524:
+  08266E524  815D0020             lwz r10,0x20(r29)
+  08266E528  57EB103A             rlwinm r11,r31,0x2,0x0,0x1d
+  08266E52C  2F160000             cmpwi cr6,r22,0x0
+  08266E530  7CAB5214             add r5,r11,r10
+  08266E534  419A0010             beq cr6,0x8266e544
+  08266E538  89650026             lbz r11,0x26(r5)
+  08266E53C  2B0B00FF             cmplwi cr6,r11,0xff
+  08266E540  409A0014             bne cr6,0x8266e554
+LAB_8266e544:
+  08266E544  7EA4AB78             or r4,r21,r21
+  08266E548  A0D90000             lhz r6,0x0(r25)
+  08266E54C  7FA3EB78             or r3,r29,r29
+  08266E550  4BFFFD11             bl 0x8266e260
+LAB_8266e554:
+  08266E554  3AF70001             addi r23,r23,0x1
+  08266E558  3B390002             addi r25,r25,0x2
+  08266E55C  2F170400             cmpwi cr6,r23,0x400
+  08266E560  4198FF64             blt cr6,0x8266e4c4
+LAB_8266e564:
+  08266E564  7E83A378             or r3,r20,r20
+  08266E568  382100C0             addi r1,r1,0xc0
+  08266E56C  4860FFEC             b 0x82c7e558
 
 ; 08266E570  FXW_SystemUpdateEffectFinalize  (EffectsCore/fx_update_effect_system.cpp:172)
   08266E570  7D8802A6             mfspr r12,LR

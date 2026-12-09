@@ -35,6 +35,24 @@
   082A637CC  EBE1FFF0             ld r31,-0x10(r1)
   082A637D0  4E800020             blr
 
+; 082A637D8  bdAddr::bdAddr  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdSocket/bdAddr.cpp:33)
+  082A637D8  7D8802A6             mfspr r12,LR
+  082A637DC  9181FFF8             stw r12,-0x8(r1)
+  082A637E0  FBC1FFE8             std r30,-0x18(r1)
+  082A637E4  FBE1FFF0             std r31,-0x10(r1)
+  082A637E8  9421FF90             stwu r1,-0x70(r1)
+  082A637EC  7C7F1B78             or r31,r3,r3
+  082A637F0  7CBE2B78             or r30,r5,r5
+  082A637F4  4BFFFE15             bl 0x82a63608
+  082A637F8  B3DF0084             sth r30,0x84(r31)
+  082A637FC  7FE3FB78             or r3,r31,r31
+  082A63800  38210070             addi r1,r1,0x70
+  082A63804  8181FFF8             lwz r12,-0x8(r1)
+  082A63808  7D8803A6             mtspr LR,r12
+  082A6380C  EBC1FFE8             ld r30,-0x18(r1)
+  082A63810  EBE1FFF0             ld r31,-0x10(r1)
+  082A63814  4E800020             blr
+
 ; 082A63818  bdAddr::getPort  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdSocket/bdAddr.cpp:106)
   082A63818  A0630084             lhz r3,0x84(r3)
   082A6381C  4E800020             blr
@@ -70,3 +88,30 @@ LAB_82a6386c:
 ; 082A63880  bdSnprintf  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdPlatform/bdPlatformString/bdplatformstring.inl:188)
   082A63880  7D8802A6             mfspr r12,LR
   082A63884  48029751             bl 0x82a8cfd4
+  082A63888  F8C10028             std r6,0x28(r1)
+  082A6388C  F8E10030             std r7,0x30(r1)
+  082A63890  F9010038             std r8,0x38(r1)
+  082A63894  F9210040             std r9,0x40(r1)
+  082A63898  F9410048             std r10,0x48(r1)
+  082A6389C  9421FF70             stwu r1,-0x90(r1)
+  082A638A0  90A100B4             stw r5,0xb4(r1)
+  082A638A4  39610050             addi r11,r1,0x50
+  082A638A8  394100B8             addi r10,r1,0xb8
+  082A638AC  7C7E1B78             or r30,r3,r3
+  082A638B0  7C9D2378             or r29,r4,r4
+  082A638B4  7CA32B78             or r3,r5,r5
+  082A638B8  914B0000             stw r10,0x0(r11)
+  082A638BC  7CBC2B78             or r28,r5,r5
+  082A638C0  83E10050             lwz r31,0x50(r1)
+  082A638C4  7FE4FB78             or r4,r31,r31
+  082A638C8  48034301             bl 0x82a97bc8
+  082A638CC  7C7B1B78             or r27,r3,r3
+  082A638D0  7FE7FB78             or r7,r31,r31
+  082A638D4  7F86E378             or r6,r28,r28
+  082A638D8  38A0FFFF             li r5,-0x1
+  082A638DC  7FA4EB78             or r4,r29,r29
+  082A638E0  7FC3F378             or r3,r30,r30
+  082A638E4  4802F32D             bl 0x82a92c10
+  082A638E8  7F63DB78             or r3,r27,r27
+  082A638EC  38210090             addi r1,r1,0x90
+  082A638F0  48029734             b 0x82a8d024

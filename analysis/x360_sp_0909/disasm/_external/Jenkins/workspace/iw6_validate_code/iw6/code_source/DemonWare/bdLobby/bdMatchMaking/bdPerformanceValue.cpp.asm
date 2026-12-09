@@ -54,6 +54,53 @@
 ; 082A770F0  bdPerformanceValue::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdMatchMaking/bdPerformanceValue.cpp:31)
   082A770F0  7D8802A6             mfspr r12,LR
   082A770F4  48015EE5             bl 0x82a8cfd8
+  082A770F8  3BE1FF70             subi r31,r1,0x90
+  082A770FC  9421FF70             stwu r1,-0x90(r1)
+  082A77100  7C7D1B78             or r29,r3,r3
+  082A77104  909F00AC             stw r4,0xac(r31)
+  082A77108  7C9C2378             or r28,r4,r4
+  082A7710C  3BC00000             li r30,0x0
+  082A77110  80640000             lwz r3,0x0(r4)
+  082A77114  389F0050             addi r4,r31,0x50
+  082A77118  FBDF0050             std r30,0x50(r31)
+  082A7711C  4BFEB74D             bl 0x82a62868
+  082A77120  E97F0050             ld r11,0x50(r31)
+  082A77124  546A063F             rlwinm. r10,r3,0x0,0x18,0x1f
+  082A77128  FBDF0058             std r30,0x58(r31)
+  082A7712C  F97D0008             std r11,0x8(r29)
+  082A77130  4182001C             beq 0x82a7714c
+  082A77134  389F0058             addi r4,r31,0x58
+  082A77138  807C0000             lwz r3,0x0(r28)
+  082A7713C  4BFEB6C5             bl 0x82a62800
+  082A77140  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082A77144  39600001             li r11,0x1
+  082A77148  40820008             bne 0x82a77150
+LAB_82a7714c:
+  082A7714C  7FCBF378             or r11,r30,r30
+LAB_82a77150:
+  082A77150  E95F0058             ld r10,0x58(r31)
+  082A77154  557E063F             rlwinm. r30,r11,0x0,0x18,0x1f
+  082A77158  F95D0010             std r10,0x10(r29)
+  082A7715C  40820038             bne 0x82a77194
+  082A77160  3D008225             lis r8,-0x7ddb
+  082A77164  3D608224             lis r11,-0x7ddc
+  082A77168  3D408225             lis r10,-0x7ddb
+  082A7716C  3CA0821D             lis r5,-0x7de3
+  082A77170  3C808224             lis r4,-0x7ddc
+  082A77174  38C89C30             subi r6,r8,0x63d0
+  082A77178  392B3EFC             addi r9,r11,0x3efc
+  082A7717C  38EA9C0C             subi r7,r10,0x63f4
+  082A77180  38A57E54             addi r5,r5,0x7e54
+  082A77184  388430FC             addi r4,r4,0x30fc
+  082A77188  3900002A             li r8,0x2a
+  082A7718C  38600002             li r3,0x2
+  082A77190  480076C1             bl 0x82a7e850
+LAB_82a77194:
+  082A77194  7F83E378             or r3,r28,r28
+  082A77198  4BE29D49             bl 0x828a0ee0
+  082A7719C  7FC3F378             or r3,r30,r30
+  082A771A0  383F0090             addi r1,r31,0x90
+  082A771A4  48015E84             b 0x82a8d028
 
 ; 082A77090  bdPerformanceValue::`scalar_deleting_destructor'  (line unknown)
   082A77090  7D8802A6             mfspr r12,LR

@@ -37,6 +37,46 @@ LAB_82430ea4:
 ; 082430ED0  CL_AnySplitscreenControllerActive  (client/splitscreen.cpp:110)
   082430ED0  7D8802A6             mfspr r12,LR
   082430ED4  4865C0FD             bl 0x82a8cfd0
+  082430ED8  9421FF70             stwu r1,-0x90(r1)
+  082430EDC  3D6082E8             lis r11,-0x7d18
+  082430EE0  3D208205             lis r9,-0x7dfb
+  082430EE4  3B4BCDC8             subi r26,r11,0x3238
+  082430EE8  3D408205             lis r10,-0x7dfb
+  082430EEC  3D608205             lis r11,-0x7dfb
+  082430EF0  3BE00000             li r31,0x0
+  082430EF4  7F5ED378             or r30,r26,r26
+  082430EF8  3BA9C4C8             subi r29,r9,0x3b38
+  082430EFC  3B8A997C             subi r28,r10,0x6684
+  082430F00  3B6BC51C             subi r27,r11,0x3ae4
+LAB_82430f04:
+  082430F04  2F1F0000             cmpwi cr6,r31,0x0
+  082430F08  4198000C             blt cr6,0x82430f14
+  082430F0C  2F1F0004             cmpwi cr6,r31,0x4
+  082430F10  41980020             blt cr6,0x82430f30
+LAB_82430f14:
+  082430F14  7F67DB78             or r7,r27,r27
+  082430F18  7F86E378             or r6,r28,r28
+  082430F1C  7FA3EB78             or r3,r29,r29
+  082430F20  7FE8FB78             or r8,r31,r31
+  082430F24  38A00000             li r5,0x0
+  082430F28  38800068             li r4,0x68
+  082430F2C  483201DD             bl 0x82751108
+LAB_82430f30:
+  082430F30  817E0000             lwz r11,0x0(r30)
+  082430F34  2F0B0000             cmpwi cr6,r11,0x0
+  082430F38  40980024             bge cr6,0x82430f5c
+  082430F3C  3BDE0004             addi r30,r30,0x4
+  082430F40  397A0010             addi r11,r26,0x10
+  082430F44  3BFF0001             addi r31,r31,0x1
+  082430F48  7F1E5800             cmpw cr6,r30,r11
+  082430F4C  4198FFB8             blt cr6,0x82430f04
+  082430F50  38600000             li r3,0x0
+  082430F54  38210090             addi r1,r1,0x90
+  082430F58  4865C0C8             b 0x82a8d020
+LAB_82430f5c:
+  082430F5C  38600001             li r3,0x1
+  082430F60  38210090             addi r1,r1,0x90
+  082430F64  4865C0BC             b 0x82a8d020
 
 ; 082430F68  CL_GetNumActiveSplitscreenControllers  (client/splitscreen.cpp:122)
   082430F68  7D8802A6             mfspr r12,LR
@@ -94,10 +134,107 @@ LAB_82430fdc:
 ; 082432818  MapControllerToLocalClient  (client/splitscreen.cpp:143)
   082432818  7D8802A6             mfspr r12,LR
   08243281C  4865A7B9             bl 0x82a8cfd4
+  082432820  9421FF80             stwu r1,-0x80(r1)
+  082432824  3D608205             lis r11,-0x7dfb
+  082432828  7C7F1B78             or r31,r3,r3
+  08243282C  7C9C2378             or r28,r4,r4
+  082432830  2B030004             cmplwi cr6,r3,0x4
+  082432834  3B6BC4C8             subi r27,r11,0x3b38
+  082432838  41980024             blt cr6,0x8243285c
+  08243283C  3D608205             lis r11,-0x7dfb
+  082432840  7F63DB78             or r3,r27,r27
+  082432844  38CB9A50             subi r6,r11,0x65b0
+  082432848  39000004             li r8,0x4
+  08243284C  7FE7FB78             or r7,r31,r31
+  082432850  38A00000             li r5,0x0
+  082432854  38800092             li r4,0x92
+  082432858  4831E8B1             bl 0x82751108
+LAB_8243285c:
+  08243285C  3D6082E8             lis r11,-0x7d18
+  082432860  57FD103A             rlwinm r29,r31,0x2,0x0,0x1d
+  082432864  3BCBCDC8             subi r30,r11,0x3238
+  082432868  7CFDF02E             lwzx r7,r29,r30
+  08243286C  2F07FFFF             cmpwi cr6,r7,-0x1
+  082432870  419A0020             beq cr6,0x82432890
+  082432874  3D608205             lis r11,-0x7dfb
+  082432878  7F63DB78             or r3,r27,r27
+  08243287C  38CBCB18             subi r6,r11,0x34e8
+  082432880  3900FFFF             li r8,-0x1
+  082432884  38A00000             li r5,0x0
+  082432888  38800093             li r4,0x93
+  08243288C  4831E87D             bl 0x82751108
+LAB_82432890:
+  082432890  38800001             li r4,0x1
+  082432894  7F83E378             or r3,r28,r28
+  082432898  4BFFEC79             bl 0x82431510
+  08243289C  7F9DF12E             stwx r28,r29,r30
+  0824328A0  3D608205             lis r11,-0x7dfb
+  0824328A4  7F86E378             or r6,r28,r28
+  0824328A8  388BCAE8             subi r4,r11,0x3518
+  0824328AC  7FE5FB78             or r5,r31,r31
+  0824328B0  3860000E             li r3,0xe
+  0824328B4  482467B5             bl 0x82679068
+  0824328B8  38210080             addi r1,r1,0x80
+  0824328BC  4865A768             b 0x82a8d024
 
 ; 0824328C0  UnMapControllerToLocalClient  (client/splitscreen.cpp:157)
   0824328C0  7D8802A6             mfspr r12,LR
   0824328C4  4865A711             bl 0x82a8cfd4
+  0824328C8  9421FF80             stwu r1,-0x80(r1)
+  0824328CC  3D608205             lis r11,-0x7dfb
+  0824328D0  7C7E1B78             or r30,r3,r3
+  0824328D4  2B030004             cmplwi cr6,r3,0x4
+  0824328D8  3B6BC4C8             subi r27,r11,0x3b38
+  0824328DC  41980024             blt cr6,0x82432900
+  0824328E0  3D608205             lis r11,-0x7dfb
+  0824328E4  7F63DB78             or r3,r27,r27
+  0824328E8  38CB9A50             subi r6,r11,0x65b0
+  0824328EC  39000004             li r8,0x4
+  0824328F0  7FC7F378             or r7,r30,r30
+  0824328F4  38A00000             li r5,0x0
+  0824328F8  388000A0             li r4,0xa0
+  0824328FC  4831E80D             bl 0x82751108
+LAB_82432900:
+  082432900  3D6082E8             lis r11,-0x7d18
+  082432904  57DC103A             rlwinm r28,r30,0x2,0x0,0x1d
+  082432908  3BABCDC8             subi r29,r11,0x3238
+  08243290C  7D5CE82E             lwzx r10,r28,r29
+  082432910  2F0AFFFF             cmpwi cr6,r10,-0x1
+  082432914  409A0024             bne cr6,0x82432938
+  082432918  3D608205             lis r11,-0x7dfb
+  08243291C  7F63DB78             or r3,r27,r27
+  082432920  38CBCBB8             subi r6,r11,0x3448
+  082432924  3900FFFF             li r8,-0x1
+  082432928  38E0FFFF             li r7,-0x1
+  08243292C  38A00000             li r5,0x0
+  082432930  388000A1             li r4,0xa1
+  082432934  4831E7D5             bl 0x82751108
+LAB_82432938:
+  082432938  3960FFFF             li r11,-0x1
+  08243293C  7FFCE82E             lwzx r31,r28,r29
+  082432940  3D408205             lis r10,-0x7dfb
+  082432944  7D7CE92E             stwx r11,r28,r29
+  082432948  7FE6FB78             or r6,r31,r31
+  08243294C  388ACB84             subi r4,r10,0x347c
+  082432950  7FC5F378             or r5,r30,r30
+  082432954  3860000E             li r3,0xe
+  082432958  48246711             bl 0x82679068
+  08243295C  2F1F0000             cmpwi cr6,r31,0x0
+  082432960  40980024             bge cr6,0x82432984
+  082432964  3D608205             lis r11,-0x7dfb
+  082432968  7F63DB78             or r3,r27,r27
+  08243296C  38CBCB68             subi r6,r11,0x3498
+  082432970  39000000             li r8,0x0
+  082432974  7FE7FB78             or r7,r31,r31
+  082432978  38A00000             li r5,0x0
+  08243297C  388000A8             li r4,0xa8
+  082432980  4831E789             bl 0x82751108
+LAB_82432984:
+  082432984  38800000             li r4,0x0
+  082432988  7FE3FB78             or r3,r31,r31
+  08243298C  4BFFEB85             bl 0x82431510
+  082432990  38210080             addi r1,r1,0x80
+  082432994  4865A690             b 0x82a8d024
 
 ; 082432998  CL_UnMapInactiveClientControllers  (client/splitscreen.cpp:174)
   082432998  7D8802A6             mfspr r12,LR
@@ -198,6 +335,77 @@ LAB_82432a68:
 ; 082431058  CL_DoesControllerIndexHaveALocalClientNum  (client/splitscreen.cpp:283)
   082431058  7D8802A6             mfspr r12,LR
   08243105C  4865BF81             bl 0x82a8cfdc
+  082431060  9421FF90             stwu r1,-0x70(r1)
+  082431064  3D608205             lis r11,-0x7dfb
+  082431068  7C7F1B78             or r31,r3,r3
+  08243106C  7C9E2378             or r30,r4,r4
+  082431070  2B040000             cmplwi cr6,r4,0x0
+  082431074  3BABC4C8             subi r29,r11,0x3b38
+  082431078  409A0024             bne cr6,0x8243109c
+  08243107C  3D608205             lis r11,-0x7dfb
+  082431080  3D408200             lis r10,-0x7e00
+  082431084  38EBC580             subi r7,r11,0x3a80
+  082431088  38CA0BDC             addi r6,r10,0xbdc
+  08243108C  7FA3EB78             or r3,r29,r29
+  082431090  38A00000             li r5,0x0
+  082431094  3880011C             li r4,0x11c
+  082431098  48320071             bl 0x82751108
+LAB_8243109c:
+  08243109C  2F1F0000             cmpwi cr6,r31,0x0
+  0824310A0  4198000C             blt cr6,0x824310ac
+  0824310A4  2F1F0004             cmpwi cr6,r31,0x4
+  0824310A8  41980028             blt cr6,0x824310d0
+LAB_824310ac:
+  0824310AC  3D608205             lis r11,-0x7dfb
+  0824310B0  3D408205             lis r10,-0x7dfb
+  0824310B4  38EBC54C             subi r7,r11,0x3ab4
+  0824310B8  38CA997C             subi r6,r10,0x6684
+  0824310BC  7FA3EB78             or r3,r29,r29
+  0824310C0  7FE8FB78             or r8,r31,r31
+  0824310C4  38A00000             li r5,0x0
+  0824310C8  3880011F             li r4,0x11f
+  0824310CC  4832003D             bl 0x82751108
+LAB_824310d0:
+  0824310D0  3D6082B1             lis r11,-0x7d4f
+  0824310D4  816B9BB0             lwz r11,-0x6450(r11)
+  0824310D8  2F0B0000             cmpwi cr6,r11,0x0
+  0824310DC  409A0028             bne cr6,0x82431104
+  0824310E0  3D6082E8             lis r11,-0x7d18
+  0824310E4  816BCDD8             lwz r11,-0x3228(r11)
+  0824310E8  7F1F5800             cmpw cr6,r31,r11
+  0824310EC  409A0064             bne cr6,0x82431150
+  0824310F0  39600000             li r11,0x0
+  0824310F4  38600001             li r3,0x1
+  0824310F8  917E0000             stw r11,0x0(r30)
+  0824310FC  38210070             addi r1,r1,0x70
+  082431100  4865BF2C             b 0x82a8d02c
+LAB_82431104:
+  082431104  7FE3FB78             or r3,r31,r31
+  082431108  4BFFFD51             bl 0x82430e58
+  08243110C  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  082431110  2B0B0000             cmplwi cr6,r11,0x0
+  082431114  419A0024             beq cr6,0x82431138
+  082431118  3D6082E8             lis r11,-0x7d18
+  08243111C  57EA103A             rlwinm r10,r31,0x2,0x0,0x1d
+  082431120  392BCDC8             subi r9,r11,0x3238
+  082431124  38600001             li r3,0x1
+  082431128  7D0A482E             lwzx r8,r10,r9
+  08243112C  911E0000             stw r8,0x0(r30)
+  082431130  38210070             addi r1,r1,0x70
+  082431134  4865BEF8             b 0x82a8d02c
+LAB_82431138:
+  082431138  2F1F0001             cmpwi cr6,r31,0x1
+  08243113C  40980014             bge cr6,0x82431150
+  082431140  93FE0000             stw r31,0x0(r30)
+  082431144  38600001             li r3,0x1
+  082431148  38210070             addi r1,r1,0x70
+  08243114C  4865BEE0             b 0x82a8d02c
+LAB_82431150:
+  082431150  3960FFFF             li r11,-0x1
+  082431154  38600000             li r3,0x0
+  082431158  917E0000             stw r11,0x0(r30)
+  08243115C  38210070             addi r1,r1,0x70
+  082431160  4865BECC             b 0x82a8d02c
 
 ; 082431168  CL_LocalClientNumFromControllerIndex  (client/splitscreen.cpp:328)
   082431168  7D8802A6             mfspr r12,LR
@@ -236,6 +444,33 @@ LAB_824311d4:
   0824311E0  EBC1FFE8             ld r30,-0x18(r1)
   0824311E4  EBE1FFF0             ld r31,-0x10(r1)
   0824311E8  4E800020             blr
+
+; 0824311F0  CL_LocalClientNumFromMappedControllerIndex  (client/splitscreen.cpp:348)
+  0824311F0  7D8802A6             mfspr r12,LR
+  0824311F4  9181FFF8             stw r12,-0x8(r1)
+  0824311F8  FBE1FFF0             std r31,-0x10(r1)
+  0824311FC  9421FFA0             stwu r1,-0x60(r1)
+  082431200  7C7F1B78             or r31,r3,r3
+  082431204  4BFFFC55             bl 0x82430e58
+  082431208  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  08243120C  2B0B0000             cmplwi cr6,r11,0x0
+  082431210  419A0028             beq cr6,0x82431238
+  082431214  3D6082E8             lis r11,-0x7d18
+  082431218  57EA103A             rlwinm r10,r31,0x2,0x0,0x1d
+  08243121C  392BCDC8             subi r9,r11,0x3238
+  082431220  7C6A482E             lwzx r3,r10,r9
+  082431224  38210060             addi r1,r1,0x60
+  082431228  8181FFF8             lwz r12,-0x8(r1)
+  08243122C  7D8803A6             mtspr LR,r12
+  082431230  EBE1FFF0             ld r31,-0x10(r1)
+  082431234  4E800020             blr
+LAB_82431238:
+  082431238  3860FFFF             li r3,-0x1
+  08243123C  38210060             addi r1,r1,0x60
+  082431240  8181FFF8             lwz r12,-0x8(r1)
+  082431244  7D8803A6             mtspr LR,r12
+  082431248  EBE1FFF0             ld r31,-0x10(r1)
+  08243124C  4E800020             blr
 
 ; 082431250  CL_SplitscreenControllerIndexFromClientNum  (client/splitscreen.cpp:357)
   082431250  7D8802A6             mfspr r12,LR
@@ -387,6 +622,57 @@ LAB_82431448:
 ; 082432A88  CL_GetFirstActiveLocalClient  (client/splitscreen.cpp:435)
   082432A88  7D8802A6             mfspr r12,LR
   082432A8C  4865A545             bl 0x82a8cfd0
+  082432A90  9421FF70             stwu r1,-0x90(r1)
+  082432A94  3D6082E5             lis r11,-0x7d1b
+  082432A98  3D208200             lis r9,-0x7e00
+  082432A9C  3B4B1200             addi r26,r11,0x1200
+  082432AA0  3D408204             lis r10,-0x7dfc
+  082432AA4  3D608205             lis r11,-0x7dfb
+  082432AA8  3BE00000             li r31,0x0
+  082432AAC  7F5ED378             or r30,r26,r26
+  082432AB0  3B890F5C             addi r28,r9,0xf5c
+  082432AB4  3B6A2180             addi r27,r10,0x2180
+  082432AB8  3BABC4C8             subi r29,r11,0x3b38
+LAB_82432abc:
+  082432ABC  2F1F0000             cmpwi cr6,r31,0x0
+  082432AC0  4198000C             blt cr6,0x82432acc
+  082432AC4  2F1F0001             cmpwi cr6,r31,0x1
+  082432AC8  41980020             blt cr6,0x82432ae8
+LAB_82432acc:
+  082432ACC  7F67DB78             or r7,r27,r27
+  082432AD0  7F86E378             or r6,r28,r28
+  082432AD4  7FA3EB78             or r3,r29,r29
+  082432AD8  7FE8FB78             or r8,r31,r31
+  082432ADC  38A00000             li r5,0x0
+  082432AE0  388001F5             li r4,0x1f5
+  082432AE4  4831E625             bl 0x82751108
+LAB_82432ae8:
+  082432AE8  897E0000             lbz r11,0x0(r30)
+  082432AEC  2B0B0000             cmplwi cr6,r11,0x0
+  082432AF0  409A003C             bne cr6,0x82432b2c
+  082432AF4  3BDE0194             addi r30,r30,0x194
+  082432AF8  397A0194             addi r11,r26,0x194
+  082432AFC  3BFF0001             addi r31,r31,0x1
+  082432B00  7F1E5800             cmpw cr6,r30,r11
+  082432B04  4198FFB8             blt cr6,0x82432abc
+  082432B08  3D608205             lis r11,-0x7dfb
+  082432B0C  7FA3EB78             or r3,r29,r29
+  082432B10  38CBCC34             subi r6,r11,0x33cc
+  082432B14  38A00000             li r5,0x0
+  082432B18  388001BE             li r4,0x1be
+  082432B1C  4831E5ED             bl 0x82751108
+  082432B20  3860FFFF             li r3,-0x1
+  082432B24  38210090             addi r1,r1,0x90
+  082432B28  4865A4F8             b 0x82a8d020
+LAB_82432b2c:
+  082432B2C  7FE3FB78             or r3,r31,r31
+  082432B30  38210090             addi r1,r1,0x90
+  082432B34  4865A4EC             b 0x82a8d020
+
+; 082431460  CL_IsFirstActiveLocalClient  (client/splitscreen.cpp:458)
+  082431460  7C6B0034             cntlzw r11,r3
+  082431464  5563DFFE             rlwinm r3,r11,0x1b,0x1f,0x1f
+  082431468  4E800020             blr
 
 ; 082431470  CL_IsLastActiveLocalClient  (client/splitscreen.cpp:479)
   082431470  7C6B0034             cntlzw r11,r3
@@ -437,6 +723,60 @@ LAB_824314cc:
 ; 082431510  CL_SetLocalClientActive  (client/splitscreen.cpp:518)
   082431510  7D8802A6             mfspr r12,LR
   082431514  4865BAC1             bl 0x82a8cfd4
+  082431518  9421FF80             stwu r1,-0x80(r1)
+  08243151C  3D608205             lis r11,-0x7dfb
+  082431520  7C7F1B78             or r31,r3,r3
+  082431524  7C9C2378             or r28,r4,r4
+  082431528  2B030001             cmplwi cr6,r3,0x1
+  08243152C  3B6BC4C8             subi r27,r11,0x3b38
+  082431530  41980024             blt cr6,0x82431554
+  082431534  3D608200             lis r11,-0x7e00
+  082431538  7F63DB78             or r3,r27,r27
+  08243153C  38CB2CE0             addi r6,r11,0x2ce0
+  082431540  39000001             li r8,0x1
+  082431544  7FE7FB78             or r7,r31,r31
+  082431548  38A00000             li r5,0x0
+  08243154C  38800208             li r4,0x208
+  082431550  4831FBB9             bl 0x82751108
+LAB_82431554:
+  082431554  3D6082E5             lis r11,-0x7d1b
+  082431558  1FBF0194             mulli r29,r31,0x194
+  08243155C  3BCB1200             addi r30,r11,0x1200
+  082431560  578B063E             rlwinm r11,r28,0x0,0x18,0x1f
+  082431564  7D5DF0AE             lbzx r10,r29,r30
+  082431568  7F0A5840             cmplw cr6,r10,r11
+  08243156C  419A006C             beq cr6,0x824315d8
+  082431570  2B0B0000             cmplwi cr6,r11,0x0
+  082431574  409A0028             bne cr6,0x8243159c
+  082431578  397E0008             addi r11,r30,0x8
+  08243157C  7D5D582E             lwzx r10,r29,r11
+  082431580  2F0A0002             cmpwi cr6,r10,0x2
+  082431584  40990050             ble cr6,0x824315d4
+  082431588  7FE3FB78             or r3,r31,r31
+  08243158C  4BFDEAF5             bl 0x82410080
+  082431590  7F9DF1AE             stbx r28,r29,r30
+  082431594  38210080             addi r1,r1,0x80
+  082431598  4865BA8C             b 0x82a8d024
+LAB_8243159c:
+  08243159C  2F1F0000             cmpwi cr6,r31,0x0
+  0824315A0  419A0034             beq cr6,0x824315d4
+  0824315A4  3D6082B1             lis r11,-0x7d4f
+  0824315A8  816B9BB0             lwz r11,-0x6450(r11)
+  0824315AC  2F0B0000             cmpwi cr6,r11,0x0
+  0824315B0  409A0024             bne cr6,0x824315d4
+  0824315B4  3D608205             lis r11,-0x7dfb
+  0824315B8  3D408200             lis r10,-0x7e00
+  0824315BC  38EBC60C             subi r7,r11,0x39f4
+  0824315C0  38CA0BDC             addi r6,r10,0xbdc
+  0824315C4  7F63DB78             or r3,r27,r27
+  0824315C8  38A00000             li r5,0x0
+  0824315CC  38800214             li r4,0x214
+  0824315D0  4831FB39             bl 0x82751108
+LAB_824315d4:
+  0824315D4  7F9DF1AE             stbx r28,r29,r30
+LAB_824315d8:
+  0824315D8  38210080             addi r1,r1,0x80
+  0824315DC  4865BA48             b 0x82a8d024
 
 ; 0824315E0  CL_IsControllerActive  (client/splitscreen.cpp:541)
   0824315E0  7D8802A6             mfspr r12,LR
@@ -477,13 +817,165 @@ LAB_82431648:
 ; 082431660  CL_ControllerIndexFromActiveClient  (client/splitscreen.cpp:558)
   082431660  4E800020             blr
 
+; 082431668  CL_LocalActiveIndexFromClientNum  (client/splitscreen.cpp:609)
+  082431668  7D8802A6             mfspr r12,LR
+  08243166C  4865B971             bl 0x82a8cfdc
+  082431670  9421FF90             stwu r1,-0x70(r1)
+  082431674  3D6082B1             lis r11,-0x7d4f
+  082431678  7C7E1B78             or r30,r3,r3
+  08243167C  816B9BB0             lwz r11,-0x6450(r11)
+  082431680  2F0B0000             cmpwi cr6,r11,0x0
+  082431684  419A00BC             beq cr6,0x82431740
+  082431688  3D608205             lis r11,-0x7dfb
+  08243168C  2B030001             cmplwi cr6,r3,0x1
+  082431690  3BABC4C8             subi r29,r11,0x3b38
+  082431694  41980024             blt cr6,0x824316b8
+  082431698  3D608200             lis r11,-0x7e00
+  08243169C  7FA3EB78             or r3,r29,r29
+  0824316A0  38CB2CE0             addi r6,r11,0x2ce0
+  0824316A4  39000001             li r8,0x1
+  0824316A8  7FC7F378             or r7,r30,r30
+  0824316AC  38A00000             li r5,0x0
+  0824316B0  3880026A             li r4,0x26a
+  0824316B4  4831FA55             bl 0x82751108
+LAB_824316b8:
+  0824316B8  3D6082E5             lis r11,-0x7d1b
+  0824316BC  1D5E0194             mulli r10,r30,0x194
+  0824316C0  3BEB1200             addi r31,r11,0x1200
+  0824316C4  7D2AF8AE             lbzx r9,r10,r31
+  0824316C8  2B090000             cmplwi cr6,r9,0x0
+  0824316CC  409A0024             bne cr6,0x824316f0
+  0824316D0  3D608205             lis r11,-0x7dfb
+  0824316D4  3D408200             lis r10,-0x7e00
+  0824316D8  38EBC690             subi r7,r11,0x3970
+  0824316DC  38CA0BDC             addi r6,r10,0xbdc
+  0824316E0  7FA3EB78             or r3,r29,r29
+  0824316E4  38A00000             li r5,0x0
+  0824316E8  3880026B             li r4,0x26b
+  0824316EC  4831FA1D             bl 0x82751108
+LAB_824316f0:
+  0824316F0  7FEBFB78             or r11,r31,r31
+  0824316F4  38600000             li r3,0x0
+  0824316F8  39400000             li r10,0x0
+LAB_824316fc:
+  0824316FC  7F0AF000             cmpw cr6,r10,r30
+  082431700  419A0044             beq cr6,0x82431744
+  082431704  892B0000             lbz r9,0x0(r11)
+  082431708  2B090000             cmplwi cr6,r9,0x0
+  08243170C  419A0008             beq cr6,0x82431714
+  082431710  38630001             addi r3,r3,0x1
+LAB_82431714:
+  082431714  396B0194             addi r11,r11,0x194
+  082431718  393F0194             addi r9,r31,0x194
+  08243171C  394A0001             addi r10,r10,0x1
+  082431720  7F0B4800             cmpw cr6,r11,r9
+  082431724  4198FFD8             blt cr6,0x824316fc
+  082431728  3D608205             lis r11,-0x7dfb
+  08243172C  7FA3EB78             or r3,r29,r29
+  082431730  38CBC640             subi r6,r11,0x39c0
+  082431734  38A00000             li r5,0x0
+  082431738  38800277             li r4,0x277
+  08243173C  4831F9CD             bl 0x82751108
+LAB_82431740:
+  082431740  38600000             li r3,0x0
+LAB_82431744:
+  082431744  38210070             addi r1,r1,0x70
+  082431748  4865B8E4             b 0x82a8d02c
+
 ; 082431750  CL_GetFirstActiveControllerIndex  (client/splitscreen.cpp:643)
   082431750  7D8802A6             mfspr r12,LR
   082431754  4865B87D             bl 0x82a8cfd0
+  082431758  9421FF70             stwu r1,-0x90(r1)
+  08243175C  3D6082E5             lis r11,-0x7d1b
+  082431760  3D208200             lis r9,-0x7e00
+  082431764  3B4B1200             addi r26,r11,0x1200
+  082431768  3D408204             lis r10,-0x7dfc
+  08243176C  3D608205             lis r11,-0x7dfb
+  082431770  3BE00000             li r31,0x0
+  082431774  7F5ED378             or r30,r26,r26
+  082431778  3B890F5C             addi r28,r9,0xf5c
+  08243177C  3B6A2180             addi r27,r10,0x2180
+  082431780  3BABC4C8             subi r29,r11,0x3b38
+LAB_82431784:
+  082431784  2F1F0000             cmpwi cr6,r31,0x0
+  082431788  4198000C             blt cr6,0x82431794
+  08243178C  2F1F0001             cmpwi cr6,r31,0x1
+  082431790  41980020             blt cr6,0x824317b0
+LAB_82431794:
+  082431794  7F67DB78             or r7,r27,r27
+  082431798  7F86E378             or r6,r28,r28
+  08243179C  7FA3EB78             or r3,r29,r29
+  0824317A0  7FE8FB78             or r8,r31,r31
+  0824317A4  38A00000             li r5,0x0
+  0824317A8  388001F5             li r4,0x1f5
+  0824317AC  4831F95D             bl 0x82751108
+LAB_824317b0:
+  0824317B0  897E0000             lbz r11,0x0(r30)
+  0824317B4  2B0B0000             cmplwi cr6,r11,0x0
+  0824317B8  409A003C             bne cr6,0x824317f4
+  0824317BC  3BDE0194             addi r30,r30,0x194
+  0824317C0  397A0194             addi r11,r26,0x194
+  0824317C4  3BFF0001             addi r31,r31,0x1
+  0824317C8  7F1E5800             cmpw cr6,r30,r11
+  0824317CC  4198FFB8             blt cr6,0x82431784
+  0824317D0  3D608205             lis r11,-0x7dfb
+  0824317D4  7FA3EB78             or r3,r29,r29
+  0824317D8  38CBC6B8             subi r6,r11,0x3948
+  0824317DC  38A00000             li r5,0x0
+  0824317E0  3880028E             li r4,0x28e
+  0824317E4  4831F925             bl 0x82751108
+  0824317E8  38600000             li r3,0x0
+  0824317EC  38210090             addi r1,r1,0x90
+  0824317F0  4865B830             b 0x82a8d020
+LAB_824317f4:
+  0824317F4  7FE3FB78             or r3,r31,r31
+  0824317F8  4BFFFB01             bl 0x824312f8
+  0824317FC  38210090             addi r1,r1,0x90
+  082431800  4865B820             b 0x82a8d020
 
 ; 082431808  CL_AllLocalClientsInactive  (client/splitscreen.cpp:661)
   082431808  7D8802A6             mfspr r12,LR
   08243180C  4865B7C5             bl 0x82a8cfd0
+  082431810  9421FF70             stwu r1,-0x90(r1)
+  082431814  3D6082E5             lis r11,-0x7d1b
+  082431818  3D208205             lis r9,-0x7dfb
+  08243181C  3B4B1200             addi r26,r11,0x1200
+  082431820  3D408200             lis r10,-0x7e00
+  082431824  3D608204             lis r11,-0x7dfc
+  082431828  3BE00000             li r31,0x0
+  08243182C  7F5ED378             or r30,r26,r26
+  082431830  3BA9C4C8             subi r29,r9,0x3b38
+  082431834  3B8A0F5C             addi r28,r10,0xf5c
+  082431838  3B6B2180             addi r27,r11,0x2180
+LAB_8243183c:
+  08243183C  2F1F0000             cmpwi cr6,r31,0x0
+  082431840  4198000C             blt cr6,0x8243184c
+  082431844  2F1F0001             cmpwi cr6,r31,0x1
+  082431848  41980020             blt cr6,0x82431868
+LAB_8243184c:
+  08243184C  7F67DB78             or r7,r27,r27
+  082431850  7F86E378             or r6,r28,r28
+  082431854  7FA3EB78             or r3,r29,r29
+  082431858  7FE8FB78             or r8,r31,r31
+  08243185C  38A00000             li r5,0x0
+  082431860  388001F5             li r4,0x1f5
+  082431864  4831F8A5             bl 0x82751108
+LAB_82431868:
+  082431868  897E0000             lbz r11,0x0(r30)
+  08243186C  2B0B0000             cmplwi cr6,r11,0x0
+  082431870  409A0024             bne cr6,0x82431894
+  082431874  3BDE0194             addi r30,r30,0x194
+  082431878  397A0194             addi r11,r26,0x194
+  08243187C  3BFF0001             addi r31,r31,0x1
+  082431880  7F1E5800             cmpw cr6,r30,r11
+  082431884  4198FFB8             blt cr6,0x8243183c
+  082431888  38600001             li r3,0x1
+  08243188C  38210090             addi r1,r1,0x90
+  082431890  4865B790             b 0x82a8d020
+LAB_82431894:
+  082431894  38600000             li r3,0x0
+  082431898  38210090             addi r1,r1,0x90
+  08243189C  4865B784             b 0x82a8d020
 
 ; 0824318A0  EnoughPlayersToStartSplitscreen  (client/splitscreen.cpp:676)
   0824318A0  38600000             li r3,0x0
@@ -647,6 +1139,7 @@ LAB_82431ac4:
   082431AE0  38A00000             li r5,0x0
   082431AE4  38800317             li r4,0x317
   082431AE8  4831F621             bl 0x82751108
+  082431AEC  807ECDD8             lwz r3,-0x3228(r30)
 LAB_82431af0:
   082431AF0  4BFF9B19             bl 0x8242b608
   082431AF4  807ECDD8             lwz r3,-0x3228(r30)
@@ -688,6 +1181,7 @@ LAB_82431b20:
   082431B70  38A00000             li r5,0x0
   082431B74  38800332             li r4,0x332
   082431B78  4831F591             bl 0x82751108
+  082431B7C  817FEBAC             lwz r11,-0x1454(r31)
 LAB_82431b80:
   082431B80  896B0010             lbz r11,0x10(r11)
   082431B84  2B0B0000             cmplwi cr6,r11,0x0
@@ -720,6 +1214,43 @@ LAB_82431bd0:
 ; 082431BE8  CL_IncNoSplitscreenControl  (client/splitscreen.cpp:840)
   082431BE8  7D8802A6             mfspr r12,LR
   082431BEC  4865B3F1             bl 0x82a8cfdc
+  082431BF0  9421FF90             stwu r1,-0x70(r1)
+  082431BF4  3FC0837F             lis r30,-0x7c81
+  082431BF8  3D608205             lis r11,-0x7dfb
+  082431BFC  7C651B78             or r5,r3,r3
+  082431C00  388BC898             subi r4,r11,0x3768
+  082431C04  3860000E             li r3,0xe
+  082431C08  817EEBA8             lwz r11,-0x1458(r30)
+  082431C0C  80CB0010             lwz r6,0x10(r11)
+  082431C10  38E60001             addi r7,r6,0x1
+  082431C14  482477C5             bl 0x826793d8
+  082431C18  807EEBA8             lwz r3,-0x1458(r30)
+  082431C1C  81430010             lwz r10,0x10(r3)
+  082431C20  2F0A0000             cmpwi cr6,r10,0x0
+  082431C24  409A0044             bne cr6,0x82431c68
+  082431C28  3D6082B1             lis r11,-0x7d4f
+  082431C2C  3FE082E8             lis r31,-0x7d18
+  082431C30  816B9BB0             lwz r11,-0x6450(r11)
+  082431C34  2F0B0000             cmpwi cr6,r11,0x0
+  082431C38  419A0024             beq cr6,0x82431c5c
+  082431C3C  83BFCDDC             lwz r29,-0x3224(r31)
+  082431C40  482F6A69             bl 0x827286a8
+  082431C44  3D6082E8             lis r11,-0x7d18
+  082431C48  809FCDDC             lwz r4,-0x3224(r31)
+  082431C4C  3D408205             lis r10,-0x7dfb
+  082431C50  386AC87C             subi r3,r10,0x3784
+  082431C54  93ABCDD8             stw r29,-0x3228(r11)
+  082431C58  4835E239             bl 0x8278fe90
+LAB_82431c5c:
+  082431C5C  807FCDDC             lwz r3,-0x3224(r31)
+  082431C60  4BFFFDE1             bl 0x82431a40
+  082431C64  807EEBA8             lwz r3,-0x1458(r30)
+LAB_82431c68:
+  082431C68  81630010             lwz r11,0x10(r3)
+  082431C6C  388B0001             addi r4,r11,0x1
+  082431C70  4835E019             bl 0x8278fc88
+  082431C74  38210070             addi r1,r1,0x70
+  082431C78  4865B3B4             b 0x82a8d02c
 
 ; 082431C80  CL_IncNoSplitscreenControl_f  (client/splitscreen.cpp:864)
   082431C80  7D8802A6             mfspr r12,LR
@@ -982,10 +1513,102 @@ LAB_82431fec:
 ; 082432040  CL_AllSplitScreenPlayersCanSaveProgress  (client/splitscreen.cpp:1044)
   082432040  7D8802A6             mfspr r12,LR
   082432044  4865AF8D             bl 0x82a8cfd0
+  082432048  9421FF70             stwu r1,-0x90(r1)
+  08243204C  3D6082E8             lis r11,-0x7d18
+  082432050  3D208205             lis r9,-0x7dfb
+  082432054  3B4BCDC8             subi r26,r11,0x3238
+  082432058  3D408205             lis r10,-0x7dfb
+  08243205C  3D608205             lis r11,-0x7dfb
+  082432060  3BE00000             li r31,0x0
+  082432064  7F5ED378             or r30,r26,r26
+  082432068  3BA9C4C8             subi r29,r9,0x3b38
+  08243206C  3B8A997C             subi r28,r10,0x6684
+  082432070  3B6BC51C             subi r27,r11,0x3ae4
+LAB_82432074:
+  082432074  2F1F0000             cmpwi cr6,r31,0x0
+  082432078  4198000C             blt cr6,0x82432084
+  08243207C  2F1F0004             cmpwi cr6,r31,0x4
+  082432080  41980020             blt cr6,0x824320a0
+LAB_82432084:
+  082432084  7F67DB78             or r7,r27,r27
+  082432088  7F86E378             or r6,r28,r28
+  08243208C  7FA3EB78             or r3,r29,r29
+  082432090  7FE8FB78             or r8,r31,r31
+  082432094  38A00000             li r5,0x0
+  082432098  38800068             li r4,0x68
+  08243209C  4831F06D             bl 0x82751108
+LAB_824320a0:
+  0824320A0  817E0000             lwz r11,0x0(r30)
+  0824320A4  2F0B0000             cmpwi cr6,r11,0x0
+  0824320A8  41980018             blt cr6,0x824320c0
+  0824320AC  7FE3FB78             or r3,r31,r31
+  0824320B0  483B23F1             bl 0x827e44a0
+  0824320B4  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  0824320B8  2B0B0000             cmplwi cr6,r11,0x0
+  0824320BC  419A0024             beq cr6,0x824320e0
+LAB_824320c0:
+  0824320C0  3BDE0004             addi r30,r30,0x4
+  0824320C4  397A0010             addi r11,r26,0x10
+  0824320C8  3BFF0001             addi r31,r31,0x1
+  0824320CC  7F1E5800             cmpw cr6,r30,r11
+  0824320D0  4198FFA4             blt cr6,0x82432074
+  0824320D4  38600001             li r3,0x1
+  0824320D8  38210090             addi r1,r1,0x90
+  0824320DC  4865AF44             b 0x82a8d020
+LAB_824320e0:
+  0824320E0  38600000             li r3,0x0
+  0824320E4  38210090             addi r1,r1,0x90
+  0824320E8  4865AF38             b 0x82a8d020
 
 ; 0824320F0  CL_AllSplitScreenPlayersAreSignedIn  (client/splitscreen.cpp:1062)
   0824320F0  7D8802A6             mfspr r12,LR
   0824320F4  4865AEDD             bl 0x82a8cfd0
+  0824320F8  9421FF70             stwu r1,-0x90(r1)
+  0824320FC  3D6082E8             lis r11,-0x7d18
+  082432100  3D208205             lis r9,-0x7dfb
+  082432104  3B4BCDC8             subi r26,r11,0x3238
+  082432108  3D408205             lis r10,-0x7dfb
+  08243210C  3D608205             lis r11,-0x7dfb
+  082432110  3BE00000             li r31,0x0
+  082432114  7F5ED378             or r30,r26,r26
+  082432118  3BA9C4C8             subi r29,r9,0x3b38
+  08243211C  3B8A997C             subi r28,r10,0x6684
+  082432120  3B6BC51C             subi r27,r11,0x3ae4
+LAB_82432124:
+  082432124  2F1F0000             cmpwi cr6,r31,0x0
+  082432128  4198000C             blt cr6,0x82432134
+  08243212C  2F1F0004             cmpwi cr6,r31,0x4
+  082432130  41980020             blt cr6,0x82432150
+LAB_82432134:
+  082432134  7F67DB78             or r7,r27,r27
+  082432138  7F86E378             or r6,r28,r28
+  08243213C  7FA3EB78             or r3,r29,r29
+  082432140  7FE8FB78             or r8,r31,r31
+  082432144  38A00000             li r5,0x0
+  082432148  38800068             li r4,0x68
+  08243214C  4831EFBD             bl 0x82751108
+LAB_82432150:
+  082432150  817E0000             lwz r11,0x0(r30)
+  082432154  2F0B0000             cmpwi cr6,r11,0x0
+  082432158  41980018             blt cr6,0x82432170
+  08243215C  7FE3FB78             or r3,r31,r31
+  082432160  4BFF2D31             bl 0x82424e90
+  082432164  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  082432168  2B0B0000             cmplwi cr6,r11,0x0
+  08243216C  419A0024             beq cr6,0x82432190
+LAB_82432170:
+  082432170  3BDE0004             addi r30,r30,0x4
+  082432174  397A0010             addi r11,r26,0x10
+  082432178  3BFF0001             addi r31,r31,0x1
+  08243217C  7F1E5800             cmpw cr6,r30,r11
+  082432180  4198FFA4             blt cr6,0x82432124
+  082432184  38600001             li r3,0x1
+  082432188  38210090             addi r1,r1,0x90
+  08243218C  4865AE94             b 0x82a8d020
+LAB_82432190:
+  082432190  38600000             li r3,0x0
+  082432194  38210090             addi r1,r1,0x90
+  082432198  4865AE88             b 0x82a8d020
 
 ; 0824321A0  CL_AnySplitscreenPlayersAreSignedIn  (client/splitscreen.cpp:1078)
   0824321A0  7D8802A6             mfspr r12,LR
@@ -1112,6 +1735,196 @@ LAB_82432334:
 ; 082432DE8  CL_EndSplitscreenSignin  (client/splitscreen.cpp:1117)
   082432DE8  7D8802A6             mfspr r12,LR
   082432DEC  4865A1ED             bl 0x82a8cfd8
+  082432DF0  9421FF80             stwu r1,-0x80(r1)
+  082432DF4  3880FFFB             li r4,-0x5
+  082432DF8  38600000             li r3,0x0
+  082432DFC  4BFD95E5             bl 0x8240c3e0
+  082432E00  4BF13E11             bl 0x82346c10
+  082432E04  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  082432E08  38600000             li r3,0x0
+  082432E0C  2B0B0000             cmplwi cr6,r11,0x0
+  082432E10  38800040             li r4,0x40
+  082432E14  409A0008             bne cr6,0x82432e1c
+  082432E18  38800010             li r4,0x10
+LAB_82432e1c:
+  082432E1C  4BFD9545             bl 0x8240c360
+  082432E20  483A3611             bl 0x827d6430
+  082432E24  3F8082E5             lis r28,-0x7d1b
+  082432E28  39600000             li r11,0x0
+  082432E2C  895C1200             lbz r10,0x1200(r28)
+  082432E30  2B0A0000             cmplwi cr6,r10,0x0
+  082432E34  419A0008             beq cr6,0x82432e3c
+  082432E38  39600001             li r11,0x1
+LAB_82432e3c:
+  082432E3C  39400002             li r10,0x2
+  082432E40  7D69FE70             srawi r9,r11,0x1f
+  082432E44  7D0A5810             subfc r8,r10,r11
+  082432E48  55470FFE             rlwinm r7,r10,0x1,0x1f,0x1f
+  082432E4C  38810050             addi r4,r1,0x50
+  082432E50  38600000             li r3,0x0
+  082432E54  7FA74914             adde r29,r7,r9
+  082432E58  4BFFE3F9             bl 0x82431250
+  082432E5C  83E10050             lwz r31,0x50(r1)
+  082432E60  5466063E             rlwinm r6,r3,0x0,0x18,0x1f
+  082432E64  38600000             li r3,0x0
+  082432E68  2B060000             cmplwi cr6,r6,0x0
+  082432E6C  7FE4FB78             or r4,r31,r31
+  082432E70  419A013C             beq cr6,0x82432fac
+  082432E74  4BFFF5B5             bl 0x82432428
+  082432E78  7FE3FB78             or r3,r31,r31
+  082432E7C  483A214D             bl 0x827d4fc8
+  082432E80  2F030000             cmpwi cr6,r3,0x0
+  082432E84  40990024             ble cr6,0x82432ea8
+  082432E88  7FE3FB78             or r3,r31,r31
+  082432E8C  483A47C5             bl 0x827d7650
+  082432E90  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  082432E94  2B0B0000             cmplwi cr6,r11,0x0
+  082432E98  409A0010             bne cr6,0x82432ea8
+  082432E9C  7FE3FB78             or r3,r31,r31
+  082432EA0  483A1F51             bl 0x827d4df0
+  082432EA4  48000018             b 0x82432ebc
+LAB_82432ea8:
+  082432EA8  3D608205             lis r11,-0x7dfb
+  082432EAC  7FE4FB78             or r4,r31,r31
+  082432EB0  386BCAD4             subi r3,r11,0x352c
+  082432EB4  4836D0ED             bl 0x8279ffa0
+  082432EB8  483005C9             bl 0x82733480
+LAB_82432ebc:
+  082432EBC  3D608205             lis r11,-0x7dfb
+  082432EC0  7C7E1B78             or r30,r3,r3
+  082432EC4  7FE4FB78             or r4,r31,r31
+  082432EC8  386BCCE0             subi r3,r11,0x3320
+  082432ECC  4836D0D5             bl 0x8279ffa0
+  082432ED0  7FC4F378             or r4,r30,r30
+  082432ED4  4835D2DD             bl 0x827901b0
+  082432ED8  3D408205             lis r10,-0x7dfb
+  082432EDC  7FE4FB78             or r4,r31,r31
+  082432EE0  386ACCD0             subi r3,r10,0x3330
+  082432EE4  4836D0BD             bl 0x8279ffa0
+  082432EE8  38800001             li r4,0x1
+  082432EEC  4835CF1D             bl 0x8278fe08
+  082432EF0  3D208205             lis r9,-0x7dfb
+  082432EF4  7FE4FB78             or r4,r31,r31
+  082432EF8  3869CCC0             subi r3,r9,0x3340
+  082432EFC  4836D0A5             bl 0x8279ffa0
+  082432F00  38800000             li r4,0x0
+  082432F04  4835CF05             bl 0x8278fe08
+  082432F08  3D008205             lis r8,-0x7dfb
+  082432F0C  7FE4FB78             or r4,r31,r31
+  082432F10  3868CCB0             subi r3,r8,0x3350
+  082432F14  4836D08D             bl 0x8279ffa0
+  082432F18  57A7063E             rlwinm r7,r29,0x0,0x18,0x1f
+  082432F1C  7CE60034             cntlzw r6,r7
+  082432F20  54C4DFFE             rlwinm r4,r6,0x1b,0x1f,0x1f
+  082432F24  4835CEE5             bl 0x8278fe08
+  082432F28  3CA08205             lis r5,-0x7dfb
+  082432F2C  7FE4FB78             or r4,r31,r31
+  082432F30  3865CCA0             subi r3,r5,0x3360
+  082432F34  4836D06D             bl 0x8279ffa0
+  082432F38  7FA4EB78             or r4,r29,r29
+  082432F3C  4835CECD             bl 0x8278fe08
+  082432F40  7FE3FB78             or r3,r31,r31
+  082432F44  483A2085             bl 0x827d4fc8
+  082432F48  3D608205             lis r11,-0x7dfb
+  082432F4C  2F030000             cmpwi cr6,r3,0x0
+  082432F50  7FE4FB78             or r4,r31,r31
+  082432F54  386BCC90             subi r3,r11,0x3370
+  082432F58  4099002C             ble cr6,0x82432f84
+  082432F5C  4836D045             bl 0x8279ffa0
+  082432F60  38800000             li r4,0x0
+  082432F64  4835CEA5             bl 0x8278fe08
+  082432F68  3D408205             lis r10,-0x7dfb
+  082432F6C  7FE4FB78             or r4,r31,r31
+  082432F70  386ACC7C             subi r3,r10,0x3384
+  082432F74  4836D02D             bl 0x8279ffa0
+  082432F78  38800001             li r4,0x1
+  082432F7C  4835CE8D             bl 0x8278fe08
+  082432F80  480000DC             b 0x8243305c
+LAB_82432f84:
+  082432F84  4836D01D             bl 0x8279ffa0
+  082432F88  38800001             li r4,0x1
+  082432F8C  4835CE7D             bl 0x8278fe08
+  082432F90  3D408205             lis r10,-0x7dfb
+  082432F94  7FE4FB78             or r4,r31,r31
+  082432F98  386ACC7C             subi r3,r10,0x3384
+  082432F9C  4836D005             bl 0x8279ffa0
+  082432FA0  38800000             li r4,0x0
+  082432FA4  4835CE65             bl 0x8278fe08
+  082432FA8  480000B4             b 0x8243305c
+LAB_82432fac:
+  082432FAC  4BFFF47D             bl 0x82432428
+  082432FB0  3D608205             lis r11,-0x7dfb
+  082432FB4  7FE4FB78             or r4,r31,r31
+  082432FB8  386BCCD0             subi r3,r11,0x3330
+  082432FBC  4836CFE5             bl 0x8279ffa0
+  082432FC0  38800000             li r4,0x0
+  082432FC4  4835CE45             bl 0x8278fe08
+  082432FC8  3D408205             lis r10,-0x7dfb
+  082432FCC  7FE4FB78             or r4,r31,r31
+  082432FD0  386ACCC0             subi r3,r10,0x3340
+  082432FD4  4836CFCD             bl 0x8279ffa0
+  082432FD8  38800001             li r4,0x1
+  082432FDC  4835CE2D             bl 0x8278fe08
+  082432FE0  3D208205             lis r9,-0x7dfb
+  082432FE4  7FE4FB78             or r4,r31,r31
+  082432FE8  3869CC90             subi r3,r9,0x3370
+  082432FEC  4836CFB5             bl 0x8279ffa0
+  082432FF0  38800000             li r4,0x0
+  082432FF4  4835CE15             bl 0x8278fe08
+  082432FF8  3D008205             lis r8,-0x7dfb
+  082432FFC  7FE4FB78             or r4,r31,r31
+  082433000  3868CC7C             subi r3,r8,0x3384
+  082433004  4836CF9D             bl 0x8279ffa0
+  082433008  38800000             li r4,0x0
+  08243300C  4835CDFD             bl 0x8278fe08
+  082433010  3CE08205             lis r7,-0x7dfb
+  082433014  7FE4FB78             or r4,r31,r31
+  082433018  3867CCA0             subi r3,r7,0x3360
+  08243301C  4836CF85             bl 0x8279ffa0
+  082433020  38800000             li r4,0x0
+  082433024  4835CDE5             bl 0x8278fe08
+  082433028  3CC08205             lis r6,-0x7dfb
+  08243302C  7FE4FB78             or r4,r31,r31
+  082433030  3866CCB0             subi r3,r6,0x3350
+  082433034  4836CF6D             bl 0x8279ffa0
+  082433038  38800000             li r4,0x0
+  08243303C  4835CDCD             bl 0x8278fe08
+  082433040  3CA08205             lis r5,-0x7dfb
+  082433044  7FE4FB78             or r4,r31,r31
+  082433048  3865CCE0             subi r3,r5,0x3320
+  08243304C  4836CF55             bl 0x8279ffa0
+  082433050  3C808200             lis r4,-0x7e00
+  082433054  38845E90             addi r4,r4,0x5e90
+  082433058  4835D159             bl 0x827901b0
+LAB_8243305c:
+  08243305C  897C1200             lbz r11,0x1200(r28)
+  082433060  38800001             li r4,0x1
+  082433064  2B0B0000             cmplwi cr6,r11,0x0
+  082433068  3D608205             lis r11,-0x7dfb
+  08243306C  386BCC68             subi r3,r11,0x3398
+  082433070  419A0008             beq cr6,0x82433078
+  082433074  38800000             li r4,0x0
+LAB_82433078:
+  082433078  4835CD91             bl 0x8278fe08
+  08243307C  3FE082C2             lis r31,-0x7d3e
+  082433080  3D608205             lis r11,-0x7dfb
+  082433084  38600000             li r3,0x0
+  082433088  388BCA84             subi r4,r11,0x357c
+  08243308C  80BFA820             lwz r5,-0x57e0(r31)
+  082433090  4BF08909             bl 0x8233b998
+  082433094  546A063E             rlwinm r10,r3,0x0,0x18,0x1f
+  082433098  2B0A0000             cmplwi cr6,r10,0x0
+  08243309C  419A0020             beq cr6,0x824330bc
+  0824330A0  3D608201             lis r11,-0x7dff
+  0824330A4  80BFA820             lwz r5,-0x57e0(r31)
+  0824330A8  38800001             li r4,0x1
+  0824330AC  386B56F8             addi r3,r11,0x56f8
+  0824330B0  4BF028C1             bl 0x82335970
+  0824330B4  807FA820             lwz r3,-0x57e0(r31)
+  0824330B8  4BF02799             bl 0x82335850
+LAB_824330bc:
+  0824330BC  38210080             addi r1,r1,0x80
+  0824330C0  48659F68             b 0x82a8d028
 
 ; 082432340  CL_ClearControllerMapCmd  (client/splitscreen.cpp:1149)
   082432340  3D4082E8             lis r10,-0x7d18
@@ -1499,6 +2312,59 @@ LAB_824337b4:
 ; 082432360  CL_AutoSignin  (client/splitscreen.cpp:1529)
   082432360  7D8802A6             mfspr r12,LR
   082432364  4865AC6D             bl 0x82a8cfd0
+  082432368  9421FF70             stwu r1,-0x90(r1)
+  08243236C  3D4082E8             lis r10,-0x7d18
+  082432370  3960FFFF             li r11,-0x1
+  082432374  3BAACDC8             subi r29,r10,0x3238
+  082432378  3D208205             lis r9,-0x7dfb
+  08243237C  7FAAEB78             or r10,r29,r29
+  082432380  3D408205             lis r10,-0x7dfb
+  082432384  3BE00000             li r31,0x0
+  082432388  917D0000             stw r11,0x0(r29)
+  08243238C  7FBEEB78             or r30,r29,r29
+  082432390  917D0004             stw r11,0x4(r29)
+  082432394  3B89C4C8             subi r28,r9,0x3b38
+  082432398  917D0008             stw r11,0x8(r29)
+  08243239C  3B6A997C             subi r27,r10,0x6684
+  0824323A0  917D000C             stw r11,0xc(r29)
+  0824323A4  3D608205             lis r11,-0x7dfb
+  0824323A8  3B4BC51C             subi r26,r11,0x3ae4
+LAB_824323ac:
+  0824323AC  2F1F0000             cmpwi cr6,r31,0x0
+  0824323B0  4198000C             blt cr6,0x824323bc
+  0824323B4  2F1F0004             cmpwi cr6,r31,0x4
+  0824323B8  41980020             blt cr6,0x824323d8
+LAB_824323bc:
+  0824323BC  7F47D378             or r7,r26,r26
+  0824323C0  7F66DB78             or r6,r27,r27
+  0824323C4  7F83E378             or r3,r28,r28
+  0824323C8  7FE8FB78             or r8,r31,r31
+  0824323CC  38A00000             li r5,0x0
+  0824323D0  38800068             li r4,0x68
+  0824323D4  4831ED35             bl 0x82751108
+LAB_824323d8:
+  0824323D8  817E0000             lwz r11,0x0(r30)
+  0824323DC  2F0B0000             cmpwi cr6,r11,0x0
+  0824323E0  40980018             bge cr6,0x824323f8
+  0824323E4  7FE3FB78             or r3,r31,r31
+  0824323E8  483A0EE1             bl 0x827d32c8
+  0824323EC  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  0824323F0  2B0B0000             cmplwi cr6,r11,0x0
+  0824323F4  409A0020             bne cr6,0x82432414
+LAB_824323f8:
+  0824323F8  3BDE0004             addi r30,r30,0x4
+  0824323FC  397D0010             addi r11,r29,0x10
+  082432400  3BFF0001             addi r31,r31,0x1
+  082432404  7F1E5800             cmpw cr6,r30,r11
+  082432408  4198FFA4             blt cr6,0x824323ac
+  08243240C  38210090             addi r1,r1,0x90
+  082432410  4865AC10             b 0x82a8d020
+LAB_82432414:
+  082432414  57EB103A             rlwinm r11,r31,0x2,0x0,0x1d
+  082432418  39400000             li r10,0x0
+  08243241C  7D4BE92E             stwx r10,r11,r29
+  082432420  38210090             addi r1,r1,0x90
+  082432424  4865ABFC             b 0x82a8d020
 
 ; 082433420  DoButton_Activate  (client/splitscreen.cpp:1757)
   082433420  3D4082E8             lis r10,-0x7d18
@@ -1627,6 +2493,53 @@ LAB_824335c8:
 ; 082432428  LUI_SetIndexForUIQuadrant  (client/splitscreen.cpp:1896)
   082432428  7D8802A6             mfspr r12,LR
   08243242C  4865ABB1             bl 0x82a8cfdc
+  082432430  9421FF90             stwu r1,-0x70(r1)
+  082432434  7C7E1B78             or r30,r3,r3
+  082432438  7C9D2378             or r29,r4,r4
+  08243243C  2F030000             cmpwi cr6,r3,0x0
+  082432440  4198000C             blt cr6,0x8243244c
+  082432444  2F030004             cmpwi cr6,r3,0x4
+  082432448  41980028             blt cr6,0x82432470
+LAB_8243244c:
+  08243244C  3D608205             lis r11,-0x7dfb
+  082432450  3D408200             lis r10,-0x7e00
+  082432454  3D208205             lis r9,-0x7dfb
+  082432458  38EBCA6C             subi r7,r11,0x3594
+  08243245C  38CA0BDC             addi r6,r10,0xbdc
+  082432460  3869C4C8             subi r3,r9,0x3b38
+  082432464  38A00000             li r5,0x0
+  082432468  38800769             li r4,0x769
+  08243246C  4831EC9D             bl 0x82751108
+LAB_82432470:
+  082432470  3FE082C2             lis r31,-0x7d3e
+  082432474  3D608205             lis r11,-0x7dfb
+  082432478  38600000             li r3,0x0
+  08243247C  388BCA4C             subi r4,r11,0x35b4
+  082432480  80BFA820             lwz r5,-0x57e0(r31)
+  082432484  4BF09515             bl 0x8233b998
+  082432488  546A063E             rlwinm r10,r3,0x0,0x18,0x1f
+  08243248C  2B0A0000             cmplwi cr6,r10,0x0
+  082432490  419A0048             beq cr6,0x824324d8
+  082432494  3D608201             lis r11,-0x7dff
+  082432498  80BFA820             lwz r5,-0x57e0(r31)
+  08243249C  38800001             li r4,0x1
+  0824324A0  386B56F8             addi r3,r11,0x56f8
+  0824324A4  4BF034CD             bl 0x82335970
+  0824324A8  3D408201             lis r10,-0x7dff
+  0824324AC  7FA4EB78             or r4,r29,r29
+  0824324B0  80BFA820             lwz r5,-0x57e0(r31)
+  0824324B4  386A56CC             addi r3,r10,0x56cc
+  0824324B8  4BF034F1             bl 0x823359a8
+  0824324BC  3D208205             lis r9,-0x7dfb
+  0824324C0  7FC4F378             or r4,r30,r30
+  0824324C4  80BFA820             lwz r5,-0x57e0(r31)
+  0824324C8  3869CA48             subi r3,r9,0x35b8
+  0824324CC  4BF034DD             bl 0x823359a8
+  0824324D0  807FA820             lwz r3,-0x57e0(r31)
+  0824324D4  4BF0337D             bl 0x82335850
+LAB_824324d8:
+  0824324D8  38210070             addi r1,r1,0x70
+  0824324DC  4865AB50             b 0x82a8d02c
 
 ; 0824324E0  LUI_RefreshSplitScreenSigninMenu  (client/splitscreen.cpp:1911)
   0824324E0  7D8802A6             mfspr r12,LR
@@ -1659,10 +2572,228 @@ LAB_82432530:
 ; 082432B38  CL_SyncSigninWidgets  (client/splitscreen.cpp:1923)
   082432B38  7D8802A6             mfspr r12,LR
   082432B3C  4865A49D             bl 0x82a8cfd8
+  082432B40  9421FF80             stwu r1,-0x80(r1)
+  082432B44  3F8082E5             lis r28,-0x7d1b
+  082432B48  39600000             li r11,0x0
+  082432B4C  895C1200             lbz r10,0x1200(r28)
+  082432B50  2B0A0000             cmplwi cr6,r10,0x0
+  082432B54  419A0008             beq cr6,0x82432b5c
+  082432B58  39600001             li r11,0x1
+LAB_82432b5c:
+  082432B5C  39400002             li r10,0x2
+  082432B60  7D69FE70             srawi r9,r11,0x1f
+  082432B64  7D0A5810             subfc r8,r10,r11
+  082432B68  55470FFE             rlwinm r7,r10,0x1,0x1f,0x1f
+  082432B6C  38810050             addi r4,r1,0x50
+  082432B70  38600000             li r3,0x0
+  082432B74  7FA74914             adde r29,r7,r9
+  082432B78  4BFFE6D9             bl 0x82431250
+  082432B7C  83E10050             lwz r31,0x50(r1)
+  082432B80  5466063E             rlwinm r6,r3,0x0,0x18,0x1f
+  082432B84  38600000             li r3,0x0
+  082432B88  2B060000             cmplwi cr6,r6,0x0
+  082432B8C  7FE4FB78             or r4,r31,r31
+  082432B90  419A013C             beq cr6,0x82432ccc
+  082432B94  4BFFF895             bl 0x82432428
+  082432B98  7FE3FB78             or r3,r31,r31
+  082432B9C  483A242D             bl 0x827d4fc8
+  082432BA0  2F030000             cmpwi cr6,r3,0x0
+  082432BA4  40990024             ble cr6,0x82432bc8
+  082432BA8  7FE3FB78             or r3,r31,r31
+  082432BAC  483A4AA5             bl 0x827d7650
+  082432BB0  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  082432BB4  2B0B0000             cmplwi cr6,r11,0x0
+  082432BB8  409A0010             bne cr6,0x82432bc8
+  082432BBC  7FE3FB78             or r3,r31,r31
+  082432BC0  483A2231             bl 0x827d4df0
+  082432BC4  48000018             b 0x82432bdc
+LAB_82432bc8:
+  082432BC8  3D608205             lis r11,-0x7dfb
+  082432BCC  7FE4FB78             or r4,r31,r31
+  082432BD0  386BCAD4             subi r3,r11,0x352c
+  082432BD4  4836D3CD             bl 0x8279ffa0
+  082432BD8  483008A9             bl 0x82733480
+LAB_82432bdc:
+  082432BDC  3D608205             lis r11,-0x7dfb
+  082432BE0  7C7E1B78             or r30,r3,r3
+  082432BE4  7FE4FB78             or r4,r31,r31
+  082432BE8  386BCCE0             subi r3,r11,0x3320
+  082432BEC  4836D3B5             bl 0x8279ffa0
+  082432BF0  7FC4F378             or r4,r30,r30
+  082432BF4  4835D5BD             bl 0x827901b0
+  082432BF8  3D408205             lis r10,-0x7dfb
+  082432BFC  7FE4FB78             or r4,r31,r31
+  082432C00  386ACCD0             subi r3,r10,0x3330
+  082432C04  4836D39D             bl 0x8279ffa0
+  082432C08  38800001             li r4,0x1
+  082432C0C  4835D1FD             bl 0x8278fe08
+  082432C10  3D208205             lis r9,-0x7dfb
+  082432C14  7FE4FB78             or r4,r31,r31
+  082432C18  3869CCC0             subi r3,r9,0x3340
+  082432C1C  4836D385             bl 0x8279ffa0
+  082432C20  38800000             li r4,0x0
+  082432C24  4835D1E5             bl 0x8278fe08
+  082432C28  3D008205             lis r8,-0x7dfb
+  082432C2C  7FE4FB78             or r4,r31,r31
+  082432C30  3868CCB0             subi r3,r8,0x3350
+  082432C34  4836D36D             bl 0x8279ffa0
+  082432C38  57A7063E             rlwinm r7,r29,0x0,0x18,0x1f
+  082432C3C  7CE60034             cntlzw r6,r7
+  082432C40  54C4DFFE             rlwinm r4,r6,0x1b,0x1f,0x1f
+  082432C44  4835D1C5             bl 0x8278fe08
+  082432C48  3CA08205             lis r5,-0x7dfb
+  082432C4C  7FE4FB78             or r4,r31,r31
+  082432C50  3865CCA0             subi r3,r5,0x3360
+  082432C54  4836D34D             bl 0x8279ffa0
+  082432C58  7FA4EB78             or r4,r29,r29
+  082432C5C  4835D1AD             bl 0x8278fe08
+  082432C60  7FE3FB78             or r3,r31,r31
+  082432C64  483A2365             bl 0x827d4fc8
+  082432C68  3D608205             lis r11,-0x7dfb
+  082432C6C  2F030000             cmpwi cr6,r3,0x0
+  082432C70  7FE4FB78             or r4,r31,r31
+  082432C74  386BCC90             subi r3,r11,0x3370
+  082432C78  4099002C             ble cr6,0x82432ca4
+  082432C7C  4836D325             bl 0x8279ffa0
+  082432C80  38800000             li r4,0x0
+  082432C84  4835D185             bl 0x8278fe08
+  082432C88  3D408205             lis r10,-0x7dfb
+  082432C8C  7FE4FB78             or r4,r31,r31
+  082432C90  386ACC7C             subi r3,r10,0x3384
+  082432C94  4836D30D             bl 0x8279ffa0
+  082432C98  38800001             li r4,0x1
+  082432C9C  4835D16D             bl 0x8278fe08
+  082432CA0  480000DC             b 0x82432d7c
+LAB_82432ca4:
+  082432CA4  4836D2FD             bl 0x8279ffa0
+  082432CA8  38800001             li r4,0x1
+  082432CAC  4835D15D             bl 0x8278fe08
+  082432CB0  3D408205             lis r10,-0x7dfb
+  082432CB4  7FE4FB78             or r4,r31,r31
+  082432CB8  386ACC7C             subi r3,r10,0x3384
+  082432CBC  4836D2E5             bl 0x8279ffa0
+  082432CC0  38800000             li r4,0x0
+  082432CC4  4835D145             bl 0x8278fe08
+  082432CC8  480000B4             b 0x82432d7c
+LAB_82432ccc:
+  082432CCC  4BFFF75D             bl 0x82432428
+  082432CD0  3D608205             lis r11,-0x7dfb
+  082432CD4  7FE4FB78             or r4,r31,r31
+  082432CD8  386BCCD0             subi r3,r11,0x3330
+  082432CDC  4836D2C5             bl 0x8279ffa0
+  082432CE0  38800000             li r4,0x0
+  082432CE4  4835D125             bl 0x8278fe08
+  082432CE8  3D408205             lis r10,-0x7dfb
+  082432CEC  7FE4FB78             or r4,r31,r31
+  082432CF0  386ACCC0             subi r3,r10,0x3340
+  082432CF4  4836D2AD             bl 0x8279ffa0
+  082432CF8  38800001             li r4,0x1
+  082432CFC  4835D10D             bl 0x8278fe08
+  082432D00  3D208205             lis r9,-0x7dfb
+  082432D04  7FE4FB78             or r4,r31,r31
+  082432D08  3869CC90             subi r3,r9,0x3370
+  082432D0C  4836D295             bl 0x8279ffa0
+  082432D10  38800000             li r4,0x0
+  082432D14  4835D0F5             bl 0x8278fe08
+  082432D18  3D008205             lis r8,-0x7dfb
+  082432D1C  7FE4FB78             or r4,r31,r31
+  082432D20  3868CC7C             subi r3,r8,0x3384
+  082432D24  4836D27D             bl 0x8279ffa0
+  082432D28  38800000             li r4,0x0
+  082432D2C  4835D0DD             bl 0x8278fe08
+  082432D30  3CE08205             lis r7,-0x7dfb
+  082432D34  7FE4FB78             or r4,r31,r31
+  082432D38  3867CCA0             subi r3,r7,0x3360
+  082432D3C  4836D265             bl 0x8279ffa0
+  082432D40  38800000             li r4,0x0
+  082432D44  4835D0C5             bl 0x8278fe08
+  082432D48  3CC08205             lis r6,-0x7dfb
+  082432D4C  7FE4FB78             or r4,r31,r31
+  082432D50  3866CCB0             subi r3,r6,0x3350
+  082432D54  4836D24D             bl 0x8279ffa0
+  082432D58  38800000             li r4,0x0
+  082432D5C  4835D0AD             bl 0x8278fe08
+  082432D60  3CA08205             lis r5,-0x7dfb
+  082432D64  7FE4FB78             or r4,r31,r31
+  082432D68  3865CCE0             subi r3,r5,0x3320
+  082432D6C  4836D235             bl 0x8279ffa0
+  082432D70  3C808200             lis r4,-0x7e00
+  082432D74  38845E90             addi r4,r4,0x5e90
+  082432D78  4835D439             bl 0x827901b0
+LAB_82432d7c:
+  082432D7C  897C1200             lbz r11,0x1200(r28)
+  082432D80  38800001             li r4,0x1
+  082432D84  2B0B0000             cmplwi cr6,r11,0x0
+  082432D88  3D608205             lis r11,-0x7dfb
+  082432D8C  386BCC68             subi r3,r11,0x3398
+  082432D90  419A0008             beq cr6,0x82432d98
+  082432D94  38800000             li r4,0x0
+LAB_82432d98:
+  082432D98  4835D071             bl 0x8278fe08
+  082432D9C  3FE082C2             lis r31,-0x7d3e
+  082432DA0  3D608205             lis r11,-0x7dfb
+  082432DA4  38600000             li r3,0x0
+  082432DA8  388BCA84             subi r4,r11,0x357c
+  082432DAC  80BFA820             lwz r5,-0x57e0(r31)
+  082432DB0  4BF08BE9             bl 0x8233b998
+  082432DB4  546A063E             rlwinm r10,r3,0x0,0x18,0x1f
+  082432DB8  2B0A0000             cmplwi cr6,r10,0x0
+  082432DBC  419A0020             beq cr6,0x82432ddc
+  082432DC0  3D608201             lis r11,-0x7dff
+  082432DC4  80BFA820             lwz r5,-0x57e0(r31)
+  082432DC8  38800001             li r4,0x1
+  082432DCC  386B56F8             addi r3,r11,0x56f8
+  082432DD0  4BF02BA1             bl 0x82335970
+  082432DD4  807FA820             lwz r3,-0x57e0(r31)
+  082432DD8  4BF02A79             bl 0x82335850
+LAB_82432ddc:
+  082432DDC  38210080             addi r1,r1,0x80
+  082432DE0  4865A248             b 0x82a8d028
 
 ; 082432548  CL_IsLocalClientDisconnected  (client/splitscreen.cpp:2000)
   082432548  7D8802A6             mfspr r12,LR
   08243254C  4865AA91             bl 0x82a8cfdc
+  082432550  9421FF90             stwu r1,-0x70(r1)
+  082432554  3D608205             lis r11,-0x7dfb
+  082432558  7C7F1B78             or r31,r3,r3
+  08243255C  2B030001             cmplwi cr6,r3,0x1
+  082432560  3BABC4C8             subi r29,r11,0x3b38
+  082432564  41980024             blt cr6,0x82432588
+  082432568  3D608200             lis r11,-0x7e00
+  08243256C  7FA3EB78             or r3,r29,r29
+  082432570  38CB2CE0             addi r6,r11,0x2ce0
+  082432574  39000001             li r8,0x1
+  082432578  7FE7FB78             or r7,r31,r31
+  08243257C  38A00000             li r5,0x0
+  082432580  388007D1             li r4,0x7d1
+  082432584  4831EB85             bl 0x82751108
+LAB_82432588:
+  082432588  3D6082E5             lis r11,-0x7d1b
+  08243258C  1FDF0194             mulli r30,r31,0x194
+  082432590  3BEB1200             addi r31,r11,0x1200
+  082432594  7D7EF8AE             lbzx r11,r30,r31
+  082432598  2B0B0000             cmplwi cr6,r11,0x0
+  08243259C  409A002C             bne cr6,0x824325c8
+  0824325A0  3D608205             lis r11,-0x7dfb
+  0824325A4  3D408205             lis r10,-0x7dfb
+  0824325A8  3D208200             lis r9,-0x7e00
+  0824325AC  390BCAA4             subi r8,r11,0x355c
+  0824325B0  38EAC690             subi r7,r10,0x3970
+  0824325B4  38C90FD4             addi r6,r9,0xfd4
+  0824325B8  7FA3EB78             or r3,r29,r29
+  0824325BC  38A00000             li r5,0x0
+  0824325C0  388007D3             li r4,0x7d3
+  0824325C4  4831EB45             bl 0x82751108
+LAB_824325c8:
+  0824325C8  395F0008             addi r10,r31,0x8
+  0824325CC  39600002             li r11,0x2
+  0824325D0  7D69FE70             srawi r9,r11,0x1f
+  0824325D4  7D1E502E             lwzx r8,r30,r10
+  0824325D8  55070FFE             rlwinm r7,r8,0x1,0x1f,0x1f
+  0824325DC  7CC85810             subfc r6,r8,r11
+  0824325E0  7C674914             adde r3,r7,r9
+  0824325E4  38210070             addi r1,r1,0x70
+  0824325E8  4865AA44             b 0x82a8d02c
 
 ; 0824325F0  CL_AllLocalClientsDisconnected  (client/splitscreen.cpp:2010)
   0824325F0  7D8802A6             mfspr r12,LR
@@ -1730,6 +2861,59 @@ LAB_824326b8:
 ; 0824326D0  CL_AllLocalClientsConnectionStateDisconnected  (client/splitscreen.cpp:2044)
   0824326D0  7D8802A6             mfspr r12,LR
   0824326D4  4865A901             bl 0x82a8cfd4
+  0824326D8  9421FF80             stwu r1,-0x80(r1)
+  0824326DC  3D6082E5             lis r11,-0x7d1b
+  0824326E0  3D408204             lis r10,-0x7dfc
+  0824326E4  3B6B1200             addi r27,r11,0x1200
+  0824326E8  3D608200             lis r11,-0x7e00
+  0824326EC  3BE00000             li r31,0x0
+  0824326F0  3BDB0008             addi r30,r27,0x8
+  0824326F4  3BAADF60             subi r29,r10,0x20a0
+  0824326F8  3B8B2CE0             addi r28,r11,0x2ce0
+LAB_824326fc:
+  0824326FC  2B1F0001             cmplwi cr6,r31,0x1
+  082432700  41980020             blt cr6,0x82432720
+  082432704  7F86E378             or r6,r28,r28
+  082432708  7FA3EB78             or r3,r29,r29
+  08243270C  39000001             li r8,0x1
+  082432710  7FE7FB78             or r7,r31,r31
+  082432714  38A00000             li r5,0x0
+  082432718  388002D5             li r4,0x2d5
+  08243271C  4831E9ED             bl 0x82751108
+LAB_82432720:
+  082432720  817E0000             lwz r11,0x0(r30)
+  082432724  2F0B0000             cmpwi cr6,r11,0x0
+  082432728  41990024             bgt cr6,0x8243274c
+  08243272C  3BDE0194             addi r30,r30,0x194
+  082432730  397B019C             addi r11,r27,0x19c
+  082432734  3BFF0001             addi r31,r31,0x1
+  082432738  7F1E5800             cmpw cr6,r30,r11
+  08243273C  4198FFC0             blt cr6,0x824326fc
+  082432740  38600001             li r3,0x1
+  082432744  38210080             addi r1,r1,0x80
+  082432748  4865A8DC             b 0x82a8d024
+LAB_8243274c:
+  08243274C  38600000             li r3,0x0
+  082432750  38210080             addi r1,r1,0x80
+  082432754  4865A8D0             b 0x82a8d024
+
+; 082432758  CL_AnyLocalClientStateActive  (client/splitscreen.cpp:2058)
+  082432758  3D6082E5             lis r11,-0x7d1b
+  08243275C  394B1200             addi r10,r11,0x1200
+  082432760  396A0008             addi r11,r10,0x8
+LAB_82432764:
+  082432764  812B0000             lwz r9,0x0(r11)
+  082432768  2F090006             cmpwi cr6,r9,0x6
+  08243276C  419A001C             beq cr6,0x82432788
+  082432770  396B0194             addi r11,r11,0x194
+  082432774  392A019C             addi r9,r10,0x19c
+  082432778  7F0B4800             cmpw cr6,r11,r9
+  08243277C  4198FFE8             blt cr6,0x82432764
+  082432780  38600000             li r3,0x0
+  082432784  4E800020             blr
+LAB_82432788:
+  082432788  38600001             li r3,0x1
+  08243278C  4E800020             blr
 
 ; 082432790  CL_AnyLocalClientChallenging  (client/splitscreen.cpp:2072)
   082432790  38600000             li r3,0x0

@@ -3,3 +3,22 @@
 ; 0829FA468  XEnumerate  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/xenum.c:27)
   0829FA468  7D8802A6             mfspr r12,LR
   0829FA46C  48092B69             bl 0x82a8cfd4
+  0829FA470  9421FF80             stwu r1,-0x80(r1)
+  0829FA474  7C7F1B78             or r31,r3,r3
+  0829FA478  7C9E2378             or r30,r4,r4
+  0829FA47C  7CBD2B78             or r29,r5,r5
+  0829FA480  7CDC3378             or r28,r6,r6
+  0829FA484  7CFB3B78             or r27,r7,r7
+  0829FA488  7DAD6B78             or r13,r13,r13
+  0829FA48C  7F68DB78             or r8,r27,r27
+  0829FA490  7F87E378             or r7,r28,r28
+  0829FA494  7FA6EB78             or r6,r29,r29
+  0829FA498  7FC5F378             or r5,r30,r30
+  0829FA49C  38800000             li r4,0x0
+  0829FA4A0  7FE3FB78             or r3,r31,r31
+  0829FA4A4  480C7FE9             bl 0x82ac248c
+  0829FA4A8  7C7F1B78             or r31,r3,r3
+  0829FA4AC  7DCE7378             or r14,r14,r14
+  0829FA4B0  7FE3FB78             or r3,r31,r31
+  0829FA4B4  38210080             addi r1,r1,0x80
+  0829FA4B8  48092B6C             b 0x82a8d024

@@ -116,6 +116,57 @@ LAB_82c2ba98:
 ; 082C2BDE0  OAPIPELINE::FilterMatrixMixFromFl32MonoToStereoVmx  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/oapipeline/source/core/oapfiltermatrixmix.cpp:476)
   082C2BDE0  7D8802A6             mfspr r12,LR
   082C2BDE4  48052749             bl 0x82c7e52c
+  082C2BDE8  81430008             lwz r10,0x8(r3)
+  082C2BDEC  3CE08200             lis r7,-0x7e00
+  082C2BDF0  8164001C             lwz r11,0x1c(r4)
+  082C2BDF4  83E40008             lwz r31,0x8(r4)
+  082C2BDF8  8123000C             lwz r9,0xc(r3)
+  082C2BDFC  81030000             lwz r8,0x0(r3)
+  082C2BE00  E8CA0000             ld r6,0x0(r10)
+  082C2BE04  C1A71214             lfs f13,0x1214(r7)
+  082C2BE08  9161FFB0             stw r11,-0x50(r1)
+  082C2BE0C  C001FFB0             lfs f0,-0x50(r1)
+  082C2BE10  81630004             lwz r11,0x4(r3)
+  082C2BE14  C19F0000             lfs f12,0x0(r31)
+  082C2BE18  80A30014             lwz r5,0x14(r3)
+  082C2BE1C  EDAD0028             fsubs f13,f13,f0
+  082C2BE20  80830020             lwz r4,0x20(r3)
+  082C2BE24  2B090000             cmplwi cr6,r9,0x0
+  082C2BE28  F8C1FFC0             std r6,-0x40(r1)
+  082C2BE2C  409A0020             bne cr6,0x82c2be4c
+  082C2BE30  3D208200             lis r9,-0x7e00
+  082C2BE34  F8C1FFC8             std r6,-0x38(r1)
+  082C2BE38  7CC73378             or r7,r6,r6
+  082C2BE3C  C16912C4             lfs f11,0x12c4(r9)
+  082C2BE40  D161FFD4             stfs f11,-0x2c(r1)
+  082C2BE44  D161FFDC             stfs f11,-0x24(r1)
+  082C2BE48  4800002C             b 0x82c2be74
+LAB_82c2be4c:
+  082C2BE4C  C1490004             lfs f10,0x4(r9)
+  082C2BE50  C1690000             lfs f11,0x0(r9)
+  082C2BE54  C12A0000             lfs f9,0x0(r10)
+  082C2BE58  C10A0004             lfs f8,0x4(r10)
+  082C2BE5C  ECEB482A             fadds f7,f11,f9
+  082C2BE60  ECC8502A             fadds f6,f8,f10
+  082C2BE64  D141FFD4             stfs f10,-0x2c(r1)
+  082C2BE68  D0E1FFC8             stfs f7,-0x38(r1)
+  082C2BE6C  D0C1FFCC             stfs f6,-0x34(r1)
+  082C2BE70  D141FFDC             stfs f10,-0x24(r1)
+LAB_82c2be74:
+  082C2BE74  38E00010             li r7,0x10
+  082C2BE78  D161FFD8             stfs f11,-0x28(r1)
+  082C2BE7C  38C1FFD0             subi r6,r1,0x30
+  082C2BE80  D161FFD0             stfs f11,-0x30(r1)
+  082C2BE84  3BC1FFD0             subi r30,r1,0x30
+  082C2BE88  3941FFC0             subi r10,r1,0x40
+  082C2BE8C  3921FFC0             subi r9,r1,0x40
+  082C2BE90  557D073A             rlwinm r29,r11,0x0,0x1c,0x1d
+  082C2BE94  13A73447             vcmpneh. v29,v7,v6
+  082C2BE98  38600004             li r3,0x4
+  082C2BE9C  1380F407             vcmpneb. v28,v0,v30
+  082C2BEA0  2B1D0000             cmplwi cr6,r29,0x0
+  082C2BEA4  13C04C07             vcmpneb. v30,v0,v9
+  082C2BEA8  13E75447             vcmpneh. v31,v7,v10
 
 ; 082C2C060  OAPIPELINE::FilterMatrixMixFromFl32MonoTo5Point1Vmx  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/oapipeline/source/core/oapfiltermatrixmix.cpp:694)
   082C2C060  7D8802A6             mfspr r12,LR

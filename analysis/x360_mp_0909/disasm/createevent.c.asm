@@ -3,3 +3,43 @@
 ; 082BDE5C0  CreateEventA  (<external>/xenon/xdknov12/core/private/flash/corelibs/xrtl/createevent.c:80)
   082BDE5C0  7D8802A6             mfspr r12,LR
   082BDE5C4  4809FF69             bl 0x82c7e52c
+  082BDE5C8  9421FF70             stwu r1,-0x90(r1)
+  082BDE5CC  7C9E2378             or r30,r4,r4
+  082BDE5D0  7CBD2B78             or r29,r5,r5
+  082BDE5D4  7CDF3378             or r31,r6,r6
+  082BDE5D8  7DAD6B78             or r13,r13,r13
+  082BDE5DC  2B1F0000             cmplwi cr6,r31,0x0
+  082BDE5E0  419A001C             beq cr6,0x82bde5fc
+  082BDE5E4  7FE5FB78             or r5,r31,r31
+  082BDE5E8  38810058             addi r4,r1,0x58
+  082BDE5EC  38610060             addi r3,r1,0x60
+  082BDE5F0  48004331             bl 0x82be2920
+  082BDE5F4  7C641B78             or r4,r3,r3
+  082BDE5F8  48000008             b 0x82bde600
+LAB_82bde5fc:
+  082BDE5FC  38800000             li r4,0x0
+LAB_82bde600:
+  082BDE600  7FCB0034             cntlzw r11,r30
+  082BDE604  57A6063E             rlwinm r6,r29,0x0,0x18,0x1f
+  082BDE608  5565DFFE             rlwinm r5,r11,0x1b,0x1f,0x1f
+  082BDE60C  38610050             addi r3,r1,0x50
+  082BDE610  480DBC1D             bl 0x82cba22c
+  082BDE614  2C030000             cmpwi r3,0x0
+  082BDE618  41800028             blt 0x82bde640
+  082BDE61C  3D604000             lis r11,0x4000
+  082BDE620  7F035800             cmpw cr6,r3,r11
+  082BDE624  386000B7             li r3,0xb7
+  082BDE628  419A0008             beq cr6,0x82bde630
+  082BDE62C  38600000             li r3,0x0
+LAB_82bde630:
+  082BDE630  48002621             bl 0x82be0c50
+  082BDE634  7DCE7378             or r14,r14,r14
+  082BDE638  80610050             lwz r3,0x50(r1)
+  082BDE63C  48000010             b 0x82bde64c
+LAB_82bde640:
+  082BDE640  48002659             bl 0x82be0c98
+  082BDE644  7DCE7378             or r14,r14,r14
+  082BDE648  38600000             li r3,0x0
+LAB_82bde64c:
+  082BDE64C  38210090             addi r1,r1,0x90
+  082BDE650  4809FF2C             b 0x82c7e57c

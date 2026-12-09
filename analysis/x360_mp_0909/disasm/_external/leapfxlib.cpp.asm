@@ -3,19 +3,214 @@
 ; 082C004B0  CreateAudioSRC  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/effects/leapfxlib.cpp:56)
   082C004B0  7D8802A6             mfspr r12,LR
   082C004B4  4807E079             bl 0x82c7e52c
+  082C004B8  9421FF90             stwu r1,-0x70(r1)
+  082C004BC  3D6084DA             lis r11,-0x7b26
+  082C004C0  7C7D1B78             or r29,r3,r3
+  082C004C4  3BCB6CB0             addi r30,r11,0x6cb0
+  082C004C8  7FC3F378             or r3,r30,r30
+  082C004CC  4BFF975D             bl 0x82bf9c28
+  082C004D0  2B1D0000             cmplwi cr6,r29,0x0
+  082C004D4  409A0010             bne cr6,0x82c004e4
+  082C004D8  3FE08000             lis r31,-0x8000
+  082C004DC  63FF4003             ori r31,r31,0x4003
+  082C004E0  48000040             b 0x82c00520
+LAB_82c004e4:
+  082C004E4  3CA02097             lis r5,0x2097
+  082C004E8  7FC3F378             or r3,r30,r30
+  082C004EC  38C00000             li r6,0x0
+  082C004F0  60A5000A             ori r5,r5,0xa
+  082C004F4  3880006C             li r4,0x6c
+  082C004F8  4BFF9849             bl 0x82bf9d40
+  082C004FC  28030000             cmplwi r3,0x0
+  082C00500  4182000C             beq 0x82c0050c
+  082C00504  480109CD             bl 0x82c10ed0
+  082C00508  48000008             b 0x82c00510
+LAB_82c0050c:
+  082C0050C  38600000             li r3,0x0
+LAB_82c00510:
+  082C00510  2B030000             cmplwi cr6,r3,0x0
+  082C00514  419A0020             beq cr6,0x82c00534
+  082C00518  3BE00000             li r31,0x0
+  082C0051C  907D0000             stw r3,0x0(r29)
+LAB_82c00520:
+  082C00520  7FC3F378             or r3,r30,r30
+  082C00524  4BFF979D             bl 0x82bf9cc0
+  082C00528  7FE3FB78             or r3,r31,r31
+  082C0052C  38210070             addi r1,r1,0x70
+  082C00530  4807E04C             b 0x82c7e57c
+LAB_82c00534:
+  082C00534  3FE08007             lis r31,-0x7ff9
+  082C00538  63FF000E             ori r31,r31,0xe
+  082C0053C  4BFFFFE4             b 0x82c00520
 
 ; 082C00540  CreateAudioClip  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/effects/leapfxlib.cpp:57)
   082C00540  7D8802A6             mfspr r12,LR
   082C00544  4807DFE9             bl 0x82c7e52c
+  082C00548  9421FF90             stwu r1,-0x70(r1)
+  082C0054C  3D6084DA             lis r11,-0x7b26
+  082C00550  7C7D1B78             or r29,r3,r3
+  082C00554  3BCB6CB0             addi r30,r11,0x6cb0
+  082C00558  7FC3F378             or r3,r30,r30
+  082C0055C  4BFF96CD             bl 0x82bf9c28
+  082C00560  2B1D0000             cmplwi cr6,r29,0x0
+  082C00564  409A0010             bne cr6,0x82c00574
+  082C00568  3FE08000             lis r31,-0x8000
+  082C0056C  63FF4003             ori r31,r31,0x4003
+  082C00570  48000040             b 0x82c005b0
+LAB_82c00574:
+  082C00574  3CA02097             lis r5,0x2097
+  082C00578  7FC3F378             or r3,r30,r30
+  082C0057C  38C00000             li r6,0x0
+  082C00580  60A5000A             ori r5,r5,0xa
+  082C00584  3880002C             li r4,0x2c
+  082C00588  4BFF97B9             bl 0x82bf9d40
+  082C0058C  28030000             cmplwi r3,0x0
+  082C00590  4182000C             beq 0x82c0059c
+  082C00594  48010FDD             bl 0x82c11570
+  082C00598  48000008             b 0x82c005a0
+LAB_82c0059c:
+  082C0059C  38600000             li r3,0x0
+LAB_82c005a0:
+  082C005A0  2B030000             cmplwi cr6,r3,0x0
+  082C005A4  419A0020             beq cr6,0x82c005c4
+  082C005A8  3BE00000             li r31,0x0
+  082C005AC  907D0000             stw r3,0x0(r29)
+LAB_82c005b0:
+  082C005B0  7FC3F378             or r3,r30,r30
+  082C005B4  4BFF970D             bl 0x82bf9cc0
+  082C005B8  7FE3FB78             or r3,r31,r31
+  082C005BC  38210070             addi r1,r1,0x70
+  082C005C0  4807DFBC             b 0x82c7e57c
+LAB_82c005c4:
+  082C005C4  3FE08007             lis r31,-0x7ff9
+  082C005C8  63FF000E             ori r31,r31,0xe
+  082C005CC  4BFFFFE4             b 0x82c005b0
 
 ; 082C005D0  CreateAudioFilter  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/effects/leapfxlib.cpp:58)
   082C005D0  7D8802A6             mfspr r12,LR
   082C005D4  4807DF59             bl 0x82c7e52c
+  082C005D8  9421FF90             stwu r1,-0x70(r1)
+  082C005DC  3D6084DA             lis r11,-0x7b26
+  082C005E0  7C7D1B78             or r29,r3,r3
+  082C005E4  3BCB6CB0             addi r30,r11,0x6cb0
+  082C005E8  7FC3F378             or r3,r30,r30
+  082C005EC  4BFF963D             bl 0x82bf9c28
+  082C005F0  2B1D0000             cmplwi cr6,r29,0x0
+  082C005F4  409A0010             bne cr6,0x82c00604
+  082C005F8  3FE08000             lis r31,-0x8000
+  082C005FC  63FF4003             ori r31,r31,0x4003
+  082C00600  48000040             b 0x82c00640
+LAB_82c00604:
+  082C00604  3CA02097             lis r5,0x2097
+  082C00608  7FC3F378             or r3,r30,r30
+  082C0060C  38C00000             li r6,0x0
+  082C00610  60A5000A             ori r5,r5,0xa
+  082C00614  38800078             li r4,0x78
+  082C00618  4BFF9729             bl 0x82bf9d40
+  082C0061C  28030000             cmplwi r3,0x0
+  082C00620  4182000C             beq 0x82c0062c
+  082C00624  48011625             bl 0x82c11c48
+  082C00628  48000008             b 0x82c00630
+LAB_82c0062c:
+  082C0062C  38600000             li r3,0x0
+LAB_82c00630:
+  082C00630  2B030000             cmplwi cr6,r3,0x0
+  082C00634  419A0020             beq cr6,0x82c00654
+  082C00638  3BE00000             li r31,0x0
+  082C0063C  907D0000             stw r3,0x0(r29)
+LAB_82c00640:
+  082C00640  7FC3F378             or r3,r30,r30
+  082C00644  4BFF967D             bl 0x82bf9cc0
+  082C00648  7FE3FB78             or r3,r31,r31
+  082C0064C  38210070             addi r1,r1,0x70
+  082C00650  4807DF2C             b 0x82c7e57c
+LAB_82c00654:
+  082C00654  3FE08007             lis r31,-0x7ff9
+  082C00658  63FF000E             ori r31,r31,0xe
+  082C0065C  4BFFFFE4             b 0x82c00640
 
 ; 082C00660  CreateAudioFilterMatrixMix  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/effects/leapfxlib.cpp:59)
   082C00660  7D8802A6             mfspr r12,LR
   082C00664  4807DEC9             bl 0x82c7e52c
+  082C00668  9421FF90             stwu r1,-0x70(r1)
+  082C0066C  3D6084DA             lis r11,-0x7b26
+  082C00670  7C7D1B78             or r29,r3,r3
+  082C00674  3BCB6CB0             addi r30,r11,0x6cb0
+  082C00678  7FC3F378             or r3,r30,r30
+  082C0067C  4BFF95AD             bl 0x82bf9c28
+  082C00680  2B1D0000             cmplwi cr6,r29,0x0
+  082C00684  409A0010             bne cr6,0x82c00694
+  082C00688  3FE08000             lis r31,-0x8000
+  082C0068C  63FF4003             ori r31,r31,0x4003
+  082C00690  48000040             b 0x82c006d0
+LAB_82c00694:
+  082C00694  3CA02097             lis r5,0x2097
+  082C00698  7FC3F378             or r3,r30,r30
+  082C0069C  38C00000             li r6,0x0
+  082C006A0  60A5000A             ori r5,r5,0xa
+  082C006A4  38800110             li r4,0x110
+  082C006A8  4BFF9699             bl 0x82bf9d40
+  082C006AC  28030000             cmplwi r3,0x0
+  082C006B0  4182000C             beq 0x82c006bc
+  082C006B4  4801303D             bl 0x82c136f0
+  082C006B8  48000008             b 0x82c006c0
+LAB_82c006bc:
+  082C006BC  38600000             li r3,0x0
+LAB_82c006c0:
+  082C006C0  2B030000             cmplwi cr6,r3,0x0
+  082C006C4  419A0020             beq cr6,0x82c006e4
+  082C006C8  3BE00000             li r31,0x0
+  082C006CC  907D0000             stw r3,0x0(r29)
+LAB_82c006d0:
+  082C006D0  7FC3F378             or r3,r30,r30
+  082C006D4  4BFF95ED             bl 0x82bf9cc0
+  082C006D8  7FE3FB78             or r3,r31,r31
+  082C006DC  38210070             addi r1,r1,0x70
+  082C006E0  4807DE9C             b 0x82c7e57c
+LAB_82c006e4:
+  082C006E4  3FE08007             lis r31,-0x7ff9
+  082C006E8  63FF000E             ori r31,r31,0xe
+  082C006EC  4BFFFFE4             b 0x82c006d0
 
 ; 082C006F0  CreateAudioADPCM  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/effects/leapfxlib.cpp:60)
   082C006F0  7D8802A6             mfspr r12,LR
   082C006F4  4807DE39             bl 0x82c7e52c
+  082C006F8  9421FF90             stwu r1,-0x70(r1)
+  082C006FC  3D6084DA             lis r11,-0x7b26
+  082C00700  7C7D1B78             or r29,r3,r3
+  082C00704  3BCB6CB0             addi r30,r11,0x6cb0
+  082C00708  7FC3F378             or r3,r30,r30
+  082C0070C  4BFF951D             bl 0x82bf9c28
+  082C00710  2B1D0000             cmplwi cr6,r29,0x0
+  082C00714  409A0010             bne cr6,0x82c00724
+  082C00718  3FE08000             lis r31,-0x8000
+  082C0071C  63FF4003             ori r31,r31,0x4003
+  082C00720  48000040             b 0x82c00760
+LAB_82c00724:
+  082C00724  3CA02097             lis r5,0x2097
+  082C00728  7FC3F378             or r3,r30,r30
+  082C0072C  38C00000             li r6,0x0
+  082C00730  60A5000A             ori r5,r5,0xa
+  082C00734  3880003C             li r4,0x3c
+  082C00738  4BFF9609             bl 0x82bf9d40
+  082C0073C  28030000             cmplwi r3,0x0
+  082C00740  4182000C             beq 0x82c0074c
+  082C00744  48013D15             bl 0x82c14458
+  082C00748  48000008             b 0x82c00750
+LAB_82c0074c:
+  082C0074C  38600000             li r3,0x0
+LAB_82c00750:
+  082C00750  2B030000             cmplwi cr6,r3,0x0
+  082C00754  419A0020             beq cr6,0x82c00774
+  082C00758  3BE00000             li r31,0x0
+  082C0075C  907D0000             stw r3,0x0(r29)
+LAB_82c00760:
+  082C00760  7FC3F378             or r3,r30,r30
+  082C00764  4BFF955D             bl 0x82bf9cc0
+  082C00768  7FE3FB78             or r3,r31,r31
+  082C0076C  38210070             addi r1,r1,0x70
+  082C00770  4807DE0C             b 0x82c7e57c
+LAB_82c00774:
+  082C00774  3FE08007             lis r31,-0x7ff9
+  082C00778  63FF000E             ori r31,r31,0xe
+  082C0077C  4BFFFFE4             b 0x82c00760

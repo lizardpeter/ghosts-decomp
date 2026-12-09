@@ -2,10 +2,113 @@
 
 // 082AA5418  __mtold12  (<external>/bt/278379/vctools/crt/src/fpw32/include/mantold.inl:39)
 
-void __mtold12(void)
+void __mtold12(undefined8 param_1,ulonglong param_2,uint *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  bool bVar1;
+  char *pcVar2;
+  uint uVar3;
+  uint uVar4;
+  uint uVar5;
+  uint uVar6;
+  short sVar7;
+  int local_40;
+  uint local_3c;
+  uint local_38;
+  
+  pcVar2 = (char *)FUN_82a8cfd4();
+  param_3[2] = 0;
+  sVar7 = 0x404e;
+  param_3[1] = 0;
+  *param_3 = 0;
+  if ((param_2 & 0xffffffff) != 0) {
+    do {
+      memcpy(&local_40,param_3,0xc);
+      uVar4 = param_3[2];
+      uVar5 = param_3[1];
+      bVar1 = false;
+      uVar3 = *param_3 << 1 | uVar5 >> 0x1f;
+      param_3[1] = uVar5 << 1 | uVar4 >> 0x1f;
+      *param_3 = uVar3;
+      uVar6 = uVar4 * 4;
+      uVar3 = uVar3 << 1 | (uint)(((ulonglong)uVar5 & 0x7fffffff) >> 0x1e);
+      uVar5 = (uVar5 << 1 & 0x7fffffff | uVar4 >> 0x1f) << 1 | uVar4 >> 0x1e & 1;
+      param_3[2] = uVar4 << 1;
+      uVar4 = uVar6 + local_38;
+      param_3[2] = uVar6;
+      param_3[1] = uVar5;
+      *param_3 = uVar3;
+      if ((uVar4 < uVar6) || (uVar4 < local_38)) {
+        bVar1 = true;
+      }
+      param_3[2] = uVar4;
+      if (bVar1) {
+        uVar6 = uVar5 + 1;
+        bVar1 = false;
+        if ((uVar6 < uVar5) || (uVar6 == 0)) {
+          bVar1 = true;
+        }
+        param_3[1] = uVar6;
+        if (bVar1) {
+          *param_3 = uVar3 + 1;
+        }
+      }
+      bVar1 = false;
+      uVar5 = param_3[1] + local_3c;
+      if ((uVar5 < param_3[1]) || (uVar5 < local_3c)) {
+        bVar1 = true;
+      }
+      param_3[1] = uVar5;
+      if (bVar1) {
+        *param_3 = *param_3 + 1;
+      }
+      uVar6 = uVar4 * 2;
+      param_3[2] = uVar6;
+      uVar3 = param_3[1] << 1 | uVar4 >> 0x1f;
+      uVar4 = (*param_3 + local_40) * 2 | uVar5 >> 0x1f;
+      param_3[1] = uVar3;
+      bVar1 = false;
+      *param_3 = uVar4;
+      uVar5 = uVar6 + (int)*pcVar2;
+      local_38 = (uint)*pcVar2;
+      if ((uVar5 < uVar6) || (uVar5 < local_38)) {
+        bVar1 = true;
+      }
+      param_3[2] = uVar5;
+      if (bVar1) {
+        uVar5 = uVar3 + 1;
+        bVar1 = false;
+        if ((uVar5 < uVar3) || (uVar5 == 0)) {
+          bVar1 = true;
+        }
+        param_3[1] = uVar5;
+        if (bVar1) {
+          *param_3 = uVar4 + 1;
+        }
+      }
+      param_2 = param_2 - 1;
+      pcVar2 = pcVar2 + 1;
+    } while (param_2 != 0);
+    if (*param_3 != 0) goto LAB_82aa5694;
+  }
+  do {
+    uVar4 = param_3[2];
+    param_3[2] = uVar4 << 0x10;
+    uVar5 = param_3[1] >> 0x10;
+    *param_3 = uVar5;
+    sVar7 = sVar7 + -0x10;
+    param_3[1] = param_3[1] << 0x10 | uVar4 >> 0x10;
+  } while (uVar5 == 0);
+LAB_82aa5694:
+  while ((*param_3 & 0x8000) == 0) {
+    uVar4 = param_3[2];
+    uVar5 = param_3[1];
+    param_3[2] = uVar4 << 1;
+    sVar7 = sVar7 + -1;
+    param_3[1] = uVar5 << 1 | uVar4 >> 0x1f;
+    *param_3 = *param_3 << 1 | uVar5 >> 0x1f;
+  }
+  *(short *)param_3 = sVar7;
+  return;
 }
 

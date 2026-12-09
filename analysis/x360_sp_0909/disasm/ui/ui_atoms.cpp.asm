@@ -110,6 +110,41 @@ LAB_8271c0f4:
 ; 08271C168  UI_DrawLoadBar  (ui/ui_atoms.cpp:120)
   08271C168  7D8802A6             mfspr r12,LR
   08271C16C  48370E6D             bl 0x82a8cfd8
+  08271C170  3981FFD8             subi r12,r1,0x28
+  08271C174  483712C5             bl 0x82a8d438
+  08271C178  9421FF40             stwu r1,-0xc0(r1)
+  08271C17C  7C7F1B78             or r31,r3,r3
+  08271C180  FFE00890             fmr f31,f1
+  08271C184  FFC01090             fmr f30,f2
+  08271C188  7D1E4378             or r30,r8,r8
+  08271C18C  FFA01890             fmr f29,f3
+  08271C190  7D3D4B78             or r29,r9,r9
+  08271C194  FF802090             fmr f28,f4
+  08271C198  7D5C5378             or r28,r10,r10
+  08271C19C  4BB96195             bl 0x822b2330
+  08271C1A0  4BB95A11             bl 0x822b1bb0
+  08271C1A4  FC000890             fmr f0,f1
+  08271C1A8  3D608202             lis r11,-0x7dfe
+  08271C1AC  80E10114             lwz r7,0x114(r1)
+  08271C1B0  3D408202             lis r10,-0x7dfe
+  08271C1B4  9381006C             stw r28,0x6c(r1)
+  08271C1B8  7FA9EB78             or r9,r29,r29
+  08271C1BC  FC80E090             fmr f4,f28
+  08271C1C0  7FC8F378             or r8,r30,r30
+  08271C1C4  FC40F090             fmr f2,f30
+  08271C1C8  7FE3FB78             or r3,r31,r31
+  08271C1CC  FC20F890             fmr f1,f31
+  08271C1D0  C0CB6864             lfs f6,0x6864(r11)
+  08271C1D4  90E10074             stw r7,0x74(r1)
+  08271C1D8  C10A2004             lfs f8,0x2004(r10)
+  08271C1DC  FCA03090             fmr f5,f6
+  08271C1E0  FCE00090             fmr f7,f0
+  08271C1E4  EC600772             fmuls f3,f0,f29
+  08271C1E8  4BCDD5D9             bl 0x823f97c0
+  08271C1EC  382100C0             addi r1,r1,0xc0
+  08271C1F0  3981FFD8             subi r12,r1,0x28
+  08271C1F4  48371291             bl 0x82a8d484
+  08271C1F8  48370E30             b 0x82a8d028
 
 ; 08271C200  UI_FillRectPhysical  (ui/ui_atoms.cpp:147)
   08271C200  7D8802A6             mfspr r12,LR

@@ -2,11 +2,24 @@
 
 // 0827A73C8  tom_game_mem_begin  (universal/tomcrypt_mem.cpp:52)
 
-void tom_game_mem_begin(void)
+void tom_game_mem_begin(undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  int iVar1;
+  int iVar2;
+  int *in_r13;
+  
+  iVar2 = FUN_82a8cfd4();
+  iVar1 = *in_r13;
+  if (*(int *)(iVar1 + 0xf0) != 0) {
+    MyAssertHandler(0xffffffff821a1e78,0x39,0,0xffffffff82000bdc,0xffffffff821a1e5c);
+  }
+  if (*(int *)(iVar1 + 0xf4) != 0) {
+    MyAssertHandler(0xffffffff821a1e78,0x3a,0,0xffffffff82000bdc,0xffffffff821a1e40);
+  }
+  *(int *)(iVar1 + 0xf0) = iVar2;
+  *(int *)(iVar1 + 0xf4) = iVar2 + param_2;
+  return;
 }
 
 
@@ -15,38 +28,118 @@ void tom_game_mem_begin(void)
 void tom_game_mem_end(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  int *in_r13;
+  
   FUN_82a8cfdc();
+  iVar1 = *in_r13;
+  if (*(int *)(iVar1 + 0xf0) == 0) {
+    MyAssertHandler(0xffffffff821a1e78,0x47,0,0xffffffff82000bdc,0xffffffff821a1eec);
+  }
+  if (*(int *)(iVar1 + 0xf4) == 0) {
+    MyAssertHandler(0xffffffff821a1e78,0x48,0,0xffffffff82000bdc,0xffffffff821a1ed0);
+  }
+  *(int *)(iVar1 + 0xf0) = 0;
+  *(undefined4 *)(iVar1 + 0xf4) = 0;
+  return;
 }
 
 
 // 0827A74F0  tom_game_malloc  (universal/tomcrypt_mem.cpp:82)
 
-void tom_game_malloc(void)
+longlong tom_game_malloc(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar1;
+  undefined1 *puVar2;
+  longlong lVar3;
+  longlong lVar4;
+  ulonglong uVar5;
+  int *in_r13;
+  
+  lVar3 = FUN_82a8cfdc();
+  iVar1 = *in_r13;
+  if (*(int *)(iVar1 + 0xf0) == 0) {
+    MyAssertHandler(0xffffffff821a1e78,0x58,0,0xffffffff82000bdc,0xffffffff821a1f28);
+  }
+  puVar2 = *(undefined1 **)(iVar1 + 0xf0);
+  uVar5 = ZEXT48(puVar2) + lVar3 + 4;
+  if ((ulonglong)*(uint *)(iVar1 + 0xf4) < (uVar5 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff821a1e78,0x5b,0,0xffffffff821a1f08);
+    lVar4 = 0;
+  }
+  else {
+    *(uint *)(iVar1 + 0xf0) = (uint)uVar5;
+    *puVar2 = (char)lVar3;
+    puVar2[1] = (char)((ulonglong)lVar3 >> 8);
+    puVar2[2] = (char)((ulonglong)lVar3 >> 0x10);
+    lVar4 = ZEXT48(puVar2) + 4;
+    puVar2[3] = (char)((ulonglong)lVar3 >> 0x18);
+  }
+  return lVar4;
 }
 
 
 // 0827A75A8  tom_game_free_internal  (universal/tomcrypt_mem.cpp:104)
 
-void tom_game_free_internal(void)
+bool tom_game_free_internal(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  bool bVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  int *in_r13;
+  
+  iVar4 = FUN_82a8cfdc();
+  iVar2 = *in_r13;
+  if (*(int *)(iVar2 + 0xf0) == 0) {
+    MyAssertHandler(0xffffffff821a1e78,0x6f,0,0xffffffff82000bdc,0xffffffff821a1f28);
+  }
+  iVar3 = *(int *)(iVar2 + 0xf0);
+  iVar5 = (((uint)*(byte *)(iVar4 + -1) * 0x100 + (uint)*(byte *)(iVar4 + -2)) * 0x100 +
+          (uint)*(byte *)(iVar4 + -3)) * 0x100 + (uint)*(byte *)(iVar4 + -4);
+  bVar1 = iVar5 + iVar4 == iVar3;
+  if (bVar1) {
+    *(int *)(iVar2 + 0xf0) = (iVar3 - iVar5) + -4;
+  }
+  return bVar1;
 }
 
 
 // 0827A7650  tom_game_realloc  (universal/tomcrypt_mem.cpp:125)
 
-void tom_game_realloc(void)
+undefined8 tom_game_realloc(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  byte bVar1;
+  byte bVar2;
+  byte bVar3;
+  byte bVar4;
+  void *_Src;
+  char cVar6;
+  undefined8 uVar5;
+  int *in_r13;
+  
+  _Src = (void *)FUN_82a8cfdc();
+  cVar6 = tom_game_free_internal();
+  if (cVar6 == '\0') {
+    if (*(int *)(*in_r13 + 0xf0) == 0) {
+      MyAssertHandler(0xffffffff821a1e78,0x8b,0,0xffffffff82000bdc,0xffffffff821a1f28);
+    }
+    bVar1 = *(byte *)((int)_Src + -1);
+    bVar2 = *(byte *)((int)_Src + -2);
+    bVar3 = *(byte *)((int)_Src + -3);
+    bVar4 = *(byte *)((int)_Src + -4);
+    uVar5 = tom_game_malloc(param_2);
+    memcpy((void *)uVar5,_Src,
+           (((uint)bVar1 * 0x100 + (uint)bVar2) * 0x100 + (uint)bVar3) * 0x100 + (uint)bVar4);
+  }
+  else {
+    uVar5 = tom_game_malloc(param_2);
+  }
+  return uVar5;
 }
 
 
@@ -59,7 +152,6 @@ undefined8 tom_game_calloc(int param_1,int param_2)
   int *in_r13;
   
   if (*(int *)(*in_r13 + 0xf0) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821a1e78,0x9c,0,0xffffffff82000bdc,0xffffffff821a1f28);
   }
   uVar1 = tom_game_malloc((longlong)param_1 * (longlong)param_2);
@@ -76,7 +168,6 @@ void tom_game_free(undefined8 param_1)
   int *in_r13;
   
   if (*(int *)(*in_r13 + 0xf0) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821a1e78,0xaa,0,0xffffffff82000bdc,0xffffffff821a1f28);
   }
   tom_game_free_internal(param_1);

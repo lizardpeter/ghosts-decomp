@@ -55,11 +55,63 @@ void bdPresenceInfo__serialize(int param_1,undefined8 param_2)
 
 // 082C68EB0  bdPresenceInfo::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdPresence/bdPresenceInfo.cpp:55)
 
-void bdPresenceInfo__deserialize(void)
+undefined8 bdPresenceInfo__deserialize(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  uint uVar1;
+  bool bVar2;
+  int iVar3;
+  char cVar4;
+  uint *puVar5;
+  longlong lVar6;
+  uint *puVar8;
+  undefined8 uVar7;
+  char in_RESERVE;
+  undefined1 local_30 [48];
+  
+  iVar3 = FUN_82c7e528();
+  puVar5 = (uint *)param_2;
+  *(undefined4 *)(iVar3 + 0x54) = 0x20;
+  cVar4 = bdByteBuffer__readBool(*puVar5,iVar3 + 0x32);
+  if (cVar4 == '\0') {
+LAB_82c68f40:
+    bVar2 = false;
+  }
+  else {
+    if ((ulonglong)*puVar5 != 0) {
+      lVar6 = (ulonglong)*puVar5 + 4;
+      bVar2 = false;
+      do {
+        puVar8 = (uint *)lVar6;
+        if (in_RESERVE != '\0') {
+          uVar1 = storeWordConditionalIndexed((ulonglong)*puVar8 + 1,0,lVar6);
+          *puVar8 = uVar1;
+          bVar2 = true;
+        }
+      } while (!bVar2);
+    }
+    cVar4 = ContextSerialization__readUserID(local_30,iVar3 + 8);
+    bVar2 = true;
+    if (cVar4 == '\0') goto LAB_82c68f40;
+  }
+  if (bVar2) {
+    cVar4 = bdByteBuffer__readString(*puVar5,iVar3 + 0x28,10);
+    bVar2 = true;
+    if (cVar4 == '\0') goto LAB_82c68f68;
+  }
+  else {
+LAB_82c68f68:
+    bVar2 = false;
+  }
+  if (bVar2) {
+    cVar4 = bdByteBuffer__readBlob(*puVar5,iVar3 + 0x33,iVar3 + 0x54);
+    uVar7 = 1;
+    if (cVar4 != '\0') goto LAB_82c68f94;
+  }
+  uVar7 = 0;
+LAB_82c68f94:
+  bdReference<bdByteBuffer>___bdReference<bdByteBuffer>(param_2);
+  return uVar7;
 }
 
 

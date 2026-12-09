@@ -47,6 +47,60 @@ LAB_82b462e4:
 ; 082B462F0  vp8_init_mbmode_probs  (WebM_atvi_opt/vpx/vp8/common/entropymode.c:195)
   082B462F0  7D8802A6             mfspr r12,LR
   082B462F4  48138235             bl 0x82c7e528
+  082B462F8  9421FF60             stwu r1,-0xa0(r1)
+  082B462FC  3D608227             lis r11,-0x7dd9
+  082B46300  3D408227             lis r10,-0x7dd9
+  082B46304  3D2084DC             lis r9,-0x7b24
+  082B46308  3BEB3580             addi r31,r11,0x3580
+  082B4630C  7C7E1B78             or r30,r3,r3
+  082B46310  38AA372C             addi r5,r10,0x372c
+  082B46314  3889B560             subi r4,r9,0x4aa0
+  082B46318  38C367E4             addi r6,r3,0x67e4
+  082B4631C  391F0014             addi r8,r31,0x14
+  082B46320  39400001             li r10,0x1
+  082B46324  39200100             li r9,0x100
+  082B46328  38E10050             addi r7,r1,0x50
+  082B4632C  38600005             li r3,0x5
+  082B46330  4800A029             bl 0x82b50358
+  082B46334  3CE08227             lis r7,-0x7dd9
+  082B46338  3CC084DC             lis r6,-0x7b24
+  082B4633C  38A73734             addi r5,r7,0x3734
+  082B46340  3886B6E0             subi r4,r6,0x4920
+  082B46344  7FE8FB78             or r8,r31,r31
+  082B46348  39400001             li r10,0x1
+  082B4634C  39200100             li r9,0x100
+  082B46350  38E10050             addi r7,r1,0x50
+  082B46354  38DE6355             addi r6,r30,0x6355
+  082B46358  38600005             li r3,0x5
+  082B4635C  48009FFD             bl 0x82b50358
+  082B46360  3CA08227             lis r5,-0x7dd9
+  082B46364  3C8084DC             lis r4,-0x7b24
+  082B46368  3BA5373C             addi r29,r5,0x373c
+  082B4636C  3B84B680             subi r28,r4,0x4980
+  082B46370  7FA5EB78             or r5,r29,r29
+  082B46374  7F84E378             or r4,r28,r28
+  082B46378  391F0028             addi r8,r31,0x28
+  082B4637C  39400001             li r10,0x1
+  082B46380  39200100             li r9,0x100
+  082B46384  38E10050             addi r7,r1,0x50
+  082B46388  38DE67E8             addi r6,r30,0x67e8
+  082B4638C  38600004             li r3,0x4
+  082B46390  48009FC9             bl 0x82b50358
+  082B46394  391F0038             addi r8,r31,0x38
+  082B46398  7FA5EB78             or r5,r29,r29
+  082B4639C  7F84E378             or r4,r28,r28
+  082B463A0  39400001             li r10,0x1
+  082B463A4  39200100             li r9,0x100
+  082B463A8  38E10050             addi r7,r1,0x50
+  082B463AC  38DE6359             addi r6,r30,0x6359
+  082B463B0  38600004             li r3,0x4
+  082B463B4  48009FA5             bl 0x82b50358
+  082B463B8  389F0070             addi r4,r31,0x70
+  082B463BC  38A00003             li r5,0x3
+  082B463C0  387E67EB             addi r3,r30,0x67eb
+  082B463C4  4802CDCD             bl 0x82b73190
+  082B463C8  382100A0             addi r1,r1,0xa0
+  082B463CC  481381AC             b 0x82c7e578
 
 ; 082B463D0  intra_bmode_probs_from_distribution  (WebM_atvi_opt/vpx/vp8/common/entropymode.c:227)
   082B463D0  3D4084DC             lis r10,-0x7b24
@@ -81,6 +135,45 @@ LAB_82b462e4:
   082B46440  8181FFF8             lwz r12,-0x8(r1)
   082B46444  7D8803A6             mtspr LR,r12
   082B46448  4E800020             blr
+
+; 082B46450  vp8_kf_default_bmode_probs  (WebM_atvi_opt/vpx/vp8/common/entropymode.c:242)
+  082B46450  7D8802A6             mfspr r12,LR
+  082B46454  481380CD             bl 0x82c7e520
+  082B46458  9421FF30             stwu r1,-0xd0(r1)
+  082B4645C  3D2084DC             lis r9,-0x7b24
+  082B46460  3D408227             lis r10,-0x7dd9
+  082B46464  3D608227             lis r11,-0x7dd9
+  082B46468  7C7A1B78             or r26,r3,r3
+  082B4646C  3B600000             li r27,0x0
+  082B46470  3BC9B620             subi r30,r9,0x49e0
+  082B46474  3BAA3718             addi r29,r10,0x3718
+  082B46478  3B8B38D0             addi r28,r11,0x38d0
+LAB_82b4647c:
+  082B4647C  3BE00000             li r31,0x0
+LAB_82b46480:
+  082B46480  7D7BFA14             add r11,r27,r31
+  082B46484  7FA5EB78             or r5,r29,r29
+  082B46488  5569103A             rlwinm r9,r11,0x2,0x0,0x1d
+  082B4648C  556A1838             rlwinm r10,r11,0x3,0x0,0x1c
+  082B46490  7D2B4A14             add r9,r11,r9
+  082B46494  7D6B5214             add r11,r11,r10
+  082B46498  55281838             rlwinm r8,r9,0x3,0x0,0x1c
+  082B4649C  7FC4F378             or r4,r30,r30
+  082B464A0  39400001             li r10,0x1
+  082B464A4  39200100             li r9,0x100
+  082B464A8  7D08E214             add r8,r8,r28
+  082B464AC  38E10050             addi r7,r1,0x50
+  082B464B0  7CCBD214             add r6,r11,r26
+  082B464B4  3860000A             li r3,0xa
+  082B464B8  48009EA1             bl 0x82b50358
+  082B464BC  3BFF0001             addi r31,r31,0x1
+  082B464C0  2F1F000A             cmpwi cr6,r31,0xa
+  082B464C4  4198FFBC             blt cr6,0x82b46480
+  082B464C8  3B7B000A             addi r27,r27,0xa
+  082B464CC  2F1B0064             cmpwi cr6,r27,0x64
+  082B464D0  4198FFAC             blt cr6,0x82b4647c
+  082B464D4  382100D0             addi r1,r1,0xd0
+  082B464D8  48138098             b 0x82c7e570
 
 ; 082B464E0  vp8_entropy_mode_init  (WebM_atvi_opt/vpx/vp8/common/entropymode.c:264)
   082B464E0  7D8802A6             mfspr r12,LR

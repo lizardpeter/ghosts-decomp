@@ -34,6 +34,22 @@
 ; 082C5A3E0  bdEventLogID::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdEventLog/bdEventLogID.cpp:27)
   082C5A3E0  7D8802A6             mfspr r12,LR
   082C5A3E4  48024149             bl 0x82c7e52c
+  082C5A3E8  3BE1FF90             subi r31,r1,0x70
+  082C5A3EC  9421FF90             stwu r1,-0x70(r1)
+  082C5A3F0  7C9E2378             or r30,r4,r4
+  082C5A3F4  909F008C             stw r4,0x8c(r31)
+  082C5A3F8  38830008             addi r4,r3,0x8
+  082C5A3FC  807E0000             lwz r3,0x0(r30)
+  082C5A400  4BFF3A99             bl 0x82c4de98
+  082C5A404  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  082C5A408  314BFFFF             subic r10,r11,0x1
+  082C5A40C  7D6A5910             subfe r11,r10,r11
+  082C5A410  557D063E             rlwinm r29,r11,0x0,0x18,0x1f
+  082C5A414  7FC3F378             or r3,r30,r30
+  082C5A418  4B6F6721             bl 0x82350b38
+  082C5A41C  7FA3EB78             or r3,r29,r29
+  082C5A420  383F0070             addi r1,r31,0x70
+  082C5A424  48024158             b 0x82c7e57c
 
 ; 082C5A378  bdEventLogID::sizeOf  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdEventLog/bdEventLogID.cpp:35)
   082C5A378  38600010             li r3,0x10

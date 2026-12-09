@@ -2,31 +2,100 @@
 
 // 0828C5290  R_AddCloudSurf  (gfx_d3d/r_cloudsurf.cpp:12)
 
-void R_AddCloudSurf(void)
+void R_AddCloudSurf(undefined8 param_1,undefined8 param_2,undefined1 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  uint uVar1;
+  int iVar2;
+  ulonglong uVar3;
+  uint local_30;
+  
+  uVar1 = FUN_82a8cfdc();
+  iVar2 = Material_FromHandle(param_2);
+  uVar3 = *(ulonglong *)(iVar2 + 0x10);
+  if (uVar1 != (uVar1 & 0xff)) {
+    truncate_cast_assert(uVar1);
+  }
+  local_30 = CONCAT31(CONCAT21((short)(uVar3 >> 0x1d),(char)uVar1),param_3) & 0xfffffff;
+  *(uint *)(&DAT_84722f00 + uVar1 * 4) = local_30;
+  return;
 }
 
 
 // 0828C5300  R_EmitCloudSurfs  (gfx_d3d/r_cloudsurf.cpp:56)
 
-void R_EmitCloudSurfs(void)
+void R_EmitCloudSurfs(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int iVar2;
+  ulonglong uVar1;
+  
+  iVar2 = FUN_82a8cfd8();
+  if ((int)param_2 < *(int *)(DAT_845dfd34 + 0x1560)) {
+    MyAssertHandler(0xffffffff821e1e70,0x39,0,0xffffffff821e1e34,
+                    *(undefined4 *)(DAT_845dfd34 + 0x1560),param_2);
+  }
+  if (*(int *)(iVar2 + 8) != 0) {
+    MyAssertHandler(0xffffffff821e1e70,0x3a,0,0xffffffff82000bdc,0xffffffff821e1e18);
+  }
+  if (*(int *)(iVar2 + 4) == 0) {
+    MyAssertHandler(0xffffffff821e1e70,0x3b,0,0xffffffff82000bdc,0xffffffff821e1df8);
+  }
+  uVar1 = R_StableSortSurfs_ExcludeKey<GfxSortCloudSurfsInterface,GfxCloudSurf>
+                    (0xffffffff84722f00,*(undefined4 *)(DAT_845dfd34 + 0x1560),
+                     *(undefined4 *)(DAT_845945f4 + 0x30),*(undefined4 *)(iVar2 + 4));
+  *(int *)(iVar2 + 8) = (int)uVar1;
+  if ((ulonglong)*(uint *)(DAT_845dfd34 + 0x1560) < (uVar1 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff821e1e70,0x3e,0,0xffffffff821e1da0,uVar1,
+                    *(undefined4 *)(DAT_845dfd34 + 0x1560));
+  }
+  return;
 }
 
 
 // 0828C5188  R_InsertSortSurfsInRange<GfxSortCloudSurfsInterface,GfxCloudSurf>  (gfx_d3d/r_sortsurfs.h:101)
 
-void R_InsertSortSurfsInRange<GfxSortCloudSurfsInterface,GfxCloudSurf>(void)
+ulonglong R_InsertSortSurfsInRange<GfxSortCloudSurfsInterface,GfxCloudSurf>
+                    (undefined8 param_1,uint param_2,uint param_3,uint param_4,longlong param_5,
+                    ulonglong param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int iVar1;
+  int iVar2;
+  uint uVar3;
+  ulonglong uVar4;
+  longlong lVar5;
+  longlong lVar6;
+  uint uVar7;
+  undefined4 *puVar8;
+  
+  iVar2 = FUN_82a8cfd8();
+  uVar7 = 0;
+  if (param_2 != 0) {
+    lVar6 = (param_6 & 0x3fffffff) * 4 + param_5 + -4;
+    do {
+      puVar8 = (undefined4 *)(uVar7 * 4 + iVar2);
+      uVar3 = (uint)*(ushort *)(uVar7 * 4 + iVar2);
+      if ((param_3 <= uVar3) && (uVar3 < param_4)) {
+        uVar4 = param_6;
+        if ((param_6 & 0xffffffff) != 0) {
+          lVar5 = lVar6 + 8;
+          do {
+            iVar1 = (int)lVar5;
+            if (*(ushort *)(iVar1 + -8) <= uVar3) break;
+            uVar4 = uVar4 - 1;
+            lVar5 = lVar5 + -4;
+            *(undefined4 *)lVar5 = *(undefined4 *)(iVar1 + -8);
+          } while (uVar4 != 0);
+        }
+        param_6 = param_6 + 1;
+        lVar6 = lVar6 + 4;
+        *(undefined4 *)((int)((uVar4 & 0xffffffff) << 2) + (int)param_5) = *puVar8;
+      }
+      uVar7 = (*(byte *)((int)puVar8 + 3) - 0xb) * 2 + uVar7 + 1;
+    } while (uVar7 < param_2);
+  }
+  return param_6;
 }
 
 
@@ -62,7 +131,12 @@ int R_CopySortSurfsInRange<GfxSortCloudSurfsInterface,GfxCloudSurf>
 void R_StableSortSurfs_ExcludeKey<GfxSortCloudSurfsInterface,GfxCloudSurf>(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  undefined8 uVar1;
+  
+  uVar1 = FUN_82a8cfd4();
+  R_InsertSortSurfsInRange<GfxSortCloudSurfsInterface,GfxCloudSurf>();
+  R_CopySortSurfsInRange<GfxSortCloudSurfsInterface,GfxCloudSurf>(uVar1);
+  R_InsertSortSurfsInRange<GfxSortCloudSurfsInterface,GfxCloudSurf>(uVar1);
+  return;
 }
 

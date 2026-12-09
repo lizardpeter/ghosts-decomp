@@ -3,6 +3,68 @@
 ; 082C7F560  _vsnprintf_l  (<external>/bt/278379/core/public/xbox/xdk/df-src/crt/vsprintf.c:107)
   082C7F560  7D8802A6             mfspr r12,LR
   082C7F564  4BFFEFBD             bl 0x82c7e520
+  082C7F568  9421FF50             stwu r1,-0xb0(r1)
+  082C7F56C  7C7F1B78             or r31,r3,r3
+  082C7F570  7C9D2378             or r29,r4,r4
+  082C7F574  7CBE2B78             or r30,r5,r5
+  082C7F578  3B400000             li r26,0x0
+  082C7F57C  38A0001C             li r5,0x1c
+  082C7F580  38800000             li r4,0x0
+  082C7F584  93410050             stw r26,0x50(r1)
+  082C7F588  38610054             addi r3,r1,0x54
+  082C7F58C  7CDC3378             or r28,r6,r6
+  082C7F590  7CFB3B78             or r27,r7,r7
+  082C7F594  4BFFF45D             bl 0x82c7e9f0
+  082C7F598  2B1E0000             cmplwi cr6,r30,0x0
+  082C7F59C  409A001C             bne cr6,0x82c7f5b8
+LAB_82c7f5a0:
+  082C7F5A0  48006C99             bl 0x82c86238
+  082C7F5A4  39600016             li r11,0x16
+  082C7F5A8  91630000             stw r11,0x0(r3)
+  082C7F5AC  4800B355             bl 0x82c8a900
+  082C7F5B0  3860FFFF             li r3,-0x1
+  082C7F5B4  48000088             b 0x82c7f63c
+LAB_82c7f5b8:
+  082C7F5B8  2B1D0000             cmplwi cr6,r29,0x0
+  082C7F5BC  419A000C             beq cr6,0x82c7f5c8
+  082C7F5C0  2B1F0000             cmplwi cr6,r31,0x0
+  082C7F5C4  419AFFDC             beq cr6,0x82c7f5a0
+LAB_82c7f5c8:
+  082C7F5C8  3D607FFF             lis r11,0x7fff
+  082C7F5CC  616BFFFF             ori r11,r11,0xffff
+  082C7F5D0  7F1D5840             cmplw cr6,r29,r11
+  082C7F5D4  91610054             stw r11,0x54(r1)
+  082C7F5D8  41990008             bgt cr6,0x82c7f5e0
+  082C7F5DC  93A10054             stw r29,0x54(r1)
+LAB_82c7f5e0:
+  082C7F5E0  39600042             li r11,0x42
+  082C7F5E4  93E10058             stw r31,0x58(r1)
+  082C7F5E8  93E10050             stw r31,0x50(r1)
+  082C7F5EC  7F66DB78             or r6,r27,r27
+  082C7F5F0  9161005C             stw r11,0x5c(r1)
+  082C7F5F4  7F85E378             or r5,r28,r28
+  082C7F5F8  7FC4F378             or r4,r30,r30
+  082C7F5FC  38610050             addi r3,r1,0x50
+  082C7F600  4800B779             bl 0x82c8ad78
+  082C7F604  7C7E1B78             or r30,r3,r3
+  082C7F608  2B1F0000             cmplwi cr6,r31,0x0
+  082C7F60C  419A002C             beq cr6,0x82c7f638
+  082C7F610  81610054             lwz r11,0x54(r1)
+  082C7F614  356BFFFF             subic. r11,r11,0x1
+  082C7F618  91610054             stw r11,0x54(r1)
+  082C7F61C  41800010             blt 0x82c7f62c
+  082C7F620  81610050             lwz r11,0x50(r1)
+  082C7F624  9B4B0000             stb r26,0x0(r11)
+  082C7F628  48000010             b 0x82c7f638
+LAB_82c7f62c:
+  082C7F62C  38810050             addi r4,r1,0x50
+  082C7F630  38600000             li r3,0x0
+  082C7F634  4800B405             bl 0x82c8aa38
+LAB_82c7f638:
+  082C7F638  7FC3F378             or r3,r30,r30
+LAB_82c7f63c:
+  082C7F63C  382100B0             addi r1,r1,0xb0
+  082C7F640  4BFFEF30             b 0x82c7e570
 
 ; 082C7F648  _vsnprintf  (<external>/bt/278379/core/public/xbox/xdk/df-src/crt/vsprintf.c:187)
   082C7F648  7CC73378             or r7,r6,r6

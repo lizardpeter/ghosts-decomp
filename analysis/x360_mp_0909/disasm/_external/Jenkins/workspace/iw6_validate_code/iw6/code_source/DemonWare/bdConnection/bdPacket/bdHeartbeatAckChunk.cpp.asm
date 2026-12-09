@@ -23,10 +23,108 @@
 ; 082CA52E0  bdHeartbeatAckChunk::serialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdPacket/bdHeartbeatAckChunk.cpp:29)
   082CA52E0  7D8802A6             mfspr r12,LR
   082CA52E4  4BFD9245             bl 0x82c7e528
+  082CA52E8  9421FF70             stwu r1,-0x90(r1)
+  082CA52EC  3BA00000             li r29,0x0
+  082CA52F0  7C7C1B78             or r28,r3,r3
+  082CA52F4  93A10058             stw r29,0x58(r1)
+  082CA52F8  7C9F2378             or r31,r4,r4
+  082CA52FC  7CBE2B78             or r30,r5,r5
+  082CA5300  48001961             bl 0x82ca6c60
+  082CA5304  817C0010             lwz r11,0x10(r28)
+  082CA5308  90610058             stw r3,0x58(r1)
+  082CA530C  7C651B78             or r5,r3,r3
+  082CA5310  39000001             li r8,0x1
+  082CA5314  38E10050             addi r7,r1,0x50
+  082CA5318  38C10058             addi r6,r1,0x58
+  082CA531C  99610050             stb r11,0x50(r1)
+  082CA5320  7FC4F378             or r4,r30,r30
+  082CA5324  7FE3FB78             or r3,r31,r31
+  082CA5328  4BFA9C29             bl 0x82c4ef50
+  082CA532C  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  082CA5330  B3A10052             sth r29,0x52(r1)
+  082CA5334  314BFFFF             subic r10,r11,0x1
+  082CA5338  7D6A5910             subfe r11,r10,r11
+  082CA533C  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  082CA5340  41820044             beq 0x82ca5384
+  082CA5344  39200002             li r9,0x2
+  082CA5348  7FABEB78             or r11,r29,r29
+  082CA534C  39410056             addi r10,r1,0x56
+  082CA5350  7D2903A6             mtspr CTR,r9
+LAB_82ca5354:
+  082CA5354  39210052             addi r9,r1,0x52
+  082CA5358  7D2B48AE             lbzx r9,r11,r9
+  082CA535C  396B0001             addi r11,r11,0x1
+  082CA5360  9D2AFFFF             stbu r9,-0x1(r10)
+  082CA5364  4200FFF0             bdnz 0x82ca5354
+  082CA5368  39000002             li r8,0x2
+  082CA536C  80A10058             lwz r5,0x58(r1)
+  082CA5370  38E10054             addi r7,r1,0x54
+  082CA5374  38C10058             addi r6,r1,0x58
+  082CA5378  7FC4F378             or r4,r30,r30
+  082CA537C  7FE3FB78             or r3,r31,r31
+  082CA5380  4BFA9BD1             bl 0x82c4ef50
+LAB_82ca5384:
+  082CA5384  80610058             lwz r3,0x58(r1)
+  082CA5388  38210090             addi r1,r1,0x90
+  082CA538C  4BFD91EC             b 0x82c7e578
 
 ; 082CA5390  bdHeartbeatAckChunk::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdPacket/bdHeartbeatAckChunk.cpp:50)
   082CA5390  7D8802A6             mfspr r12,LR
   082CA5394  4BFD9191             bl 0x82c7e524
+  082CA5398  9421FF70             stwu r1,-0x90(r1)
+  082CA539C  81660000             lwz r11,0x0(r6)
+  082CA53A0  7CDB3378             or r27,r6,r6
+  082CA53A4  38C10054             addi r6,r1,0x54
+  082CA53A8  7C7F1B78             or r31,r3,r3
+  082CA53AC  7C9E2378             or r30,r4,r4
+  082CA53B0  7CBD2B78             or r29,r5,r5
+  082CA53B4  91610054             stw r11,0x54(r1)
+  082CA53B8  3B800000             li r28,0x0
+  082CA53BC  480018F5             bl 0x82ca6cb0
+  082CA53C0  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082CA53C4  41820038             beq 0x82ca53fc
+  082CA53C8  39000001             li r8,0x1
+  082CA53CC  80A10054             lwz r5,0x54(r1)
+  082CA53D0  38E10050             addi r7,r1,0x50
+  082CA53D4  38C10054             addi r6,r1,0x54
+  082CA53D8  7FA4EB78             or r4,r29,r29
+  082CA53DC  7FC3F378             or r3,r30,r30
+  082CA53E0  4BFA9C79             bl 0x82c4f058
+  082CA53E4  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082CA53E8  41820008             beq 0x82ca53f0
+  082CA53EC  8B810050             lbz r28,0x50(r1)
+LAB_82ca53f0:
+  082CA53F0  2B0B0000             cmplwi cr6,r11,0x0
+  082CA53F4  39600001             li r11,0x1
+  082CA53F8  409A0008             bne cr6,0x82ca5400
+LAB_82ca53fc:
+  082CA53FC  39600000             li r11,0x0
+LAB_82ca5400:
+  082CA5400  578A063E             rlwinm r10,r28,0x0,0x18,0x1f
+  082CA5404  39200000             li r9,0x0
+  082CA5408  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  082CA540C  915F0010             stw r10,0x10(r31)
+  082CA5410  B1210052             sth r9,0x52(r1)
+  082CA5414  41820028             beq 0x82ca543c
+  082CA5418  38E10052             addi r7,r1,0x52
+  082CA541C  80A10054             lwz r5,0x54(r1)
+  082CA5420  38C10054             addi r6,r1,0x54
+  082CA5424  7FA4EB78             or r4,r29,r29
+  082CA5428  7FC3F378             or r3,r30,r30
+  082CA542C  4BFA9A45             bl 0x82c4ee70
+  082CA5430  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082CA5434  39600001             li r11,0x1
+  082CA5438  40820008             bne 0x82ca5440
+LAB_82ca543c:
+  082CA543C  39600000             li r11,0x0
+LAB_82ca5440:
+  082CA5440  5563063F             rlwinm. r3,r11,0x0,0x18,0x1f
+  082CA5444  4182000C             beq 0x82ca5450
+  082CA5448  81610054             lwz r11,0x54(r1)
+  082CA544C  917B0000             stw r11,0x0(r27)
+LAB_82ca5450:
+  082CA5450  38210090             addi r1,r1,0x90
+  082CA5454  4BFD9120             b 0x82c7e574
 
 ; 082CA5288  bdHeartbeatAckChunk::`scalar_deleting_destructor'  (line unknown)
   082CA5288  7D8802A6             mfspr r12,LR

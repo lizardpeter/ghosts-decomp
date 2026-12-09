@@ -2,11 +2,14 @@
 
 // 0829FA5B8  XInputGetCapabilities  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/xinpapi.c:28)
 
-void XInputGetCapabilities(void)
+undefined8 XInputGetCapabilities(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined8 uVar1;
+  
+  uVar1 = FUN_82a8cfdc();
+  uVar1 = XamInputGetCapabilities(uVar1,param_2,param_3);
+  return uVar1;
 }
 
 
@@ -51,11 +54,19 @@ undefined8 XInputSetState(undefined8 param_1,undefined4 *param_2)
 
 // 0829FA730  XInputGetKeystrokeEx  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/xinpapi.c:129)
 
-void XInputGetKeystrokeEx(void)
+undefined8 XInputGetKeystrokeEx(undefined8 param_1,ulonglong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int *piVar2;
+  undefined8 uVar1;
+  
+  piVar2 = (int *)FUN_82a8cfdc();
+  if (*piVar2 == 0xff) {
+    param_2 = param_2 | 0x40000000;
+    *piVar2 = 0;
+  }
+  uVar1 = XamInputGetKeystrokeEx(piVar2,param_2,param_3);
+  return uVar1;
 }
 
 

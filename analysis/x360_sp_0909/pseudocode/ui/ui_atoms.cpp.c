@@ -104,11 +104,23 @@ void UI_LoadBarProgress(void)
 
 // 08271C168  UI_DrawLoadBar  (ui/ui_atoms.cpp:120)
 
-void UI_DrawLoadBar(void)
+void UI_DrawLoadBar(undefined8 param_1,undefined8 param_2,double param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 uVar1;
+  undefined8 extraout_f1;
+  double dVar2;
+  undefined8 uVar3;
+  
   FUN_82a8cfd8();
+  uVar1 = FUN_82a8d438();
+  uVar3 = extraout_f1;
+  LoadBar_UIPump();
+  dVar2 = (double)LoadBar_GetLoadedFraction();
+  CL_DrawStretchPic(uVar3,param_2,(double)(float)(dVar2 * param_3),param_4,0,0,dVar2,
+                    0x3ff0000000000000,uVar1);
+  FUN_82a8d484();
+  return;
 }
 
 

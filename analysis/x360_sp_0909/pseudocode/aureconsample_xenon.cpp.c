@@ -162,20 +162,229 @@ LAB_82a5b4d4:
 
 // 082A5B8C8  xWMA::auReconSample24_XENON  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/wma/codecv10/wmaudio/common/aureconsample_xenon.cpp:235)
 
-void xWMA__auReconSample24_XENON(void)
+/* WARNING: Control flow encountered bad instruction data */
+
+undefined8 xWMA__auReconSample24_XENON(undefined8 param_1,longlong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  float fVar1;
+  undefined1 *puVar2;
+  int iVar3;
+  ulonglong uVar4;
+  longlong lVar5;
+  int iVar6;
+  short sVar8;
+  int iVar7;
+  ushort uVar11;
+  uint uVar9;
+  uint uVar10;
+  undefined1 in_vs32 [16];
+  undefined1 in_vs39 [16];
+  undefined1 in_vs40 [16];
+  undefined1 in_vs60 [16];
+  
+  iVar3 = FUN_82a8cfd4();
+  uVar11 = *(ushort *)(iVar3 + 0x22);
+  uVar4 = 0;
+  altv207_13(in_vs32,in_vs40);
+  altv207_13(in_vs32,in_vs39);
+  if (uVar11 != 2) {
+    if ((param_3 & 0xffff) == 0) {
+      return 0;
+    }
+    iVar6 = 0;
+    do {
+      if (uVar11 != 0) {
+        iVar7 = 0;
+        lVar5 = uVar4 + (uVar4 & 0x7fffffff) * 2 + param_2 + -3;
+        do {
+          uVar9 = *(ushort *)(iVar3 + 0x6e) - 1;
+          fVar1 = *(float *)(*(int *)(iVar7 * 0x6f0 + *(int *)(iVar3 + 0x140) + 0x3c) + iVar6 * 4);
+          if (0.0 <= fVar1) {
+            uVar10 = (uint)(fVar1 + 0.5);
+            uVar9 = (1 << (uVar9 & 0x3f)) - 1;
+            if ((int)uVar9 < (int)uVar10) goto LAB_82a5b9a8;
+          }
+          else {
+            uVar9 = ~((1 << (uVar9 & 0x3f)) - 1U);
+            uVar10 = (int)(fVar1 - 0.5);
+            if ((int)(fVar1 - 0.5) < (int)uVar9) {
+LAB_82a5b9a8:
+              uVar10 = uVar9;
+            }
+          }
+          *(char *)((int)lVar5 + 5) = (char)uVar10;
+          sVar8 = (short)iVar7 + 1;
+          *(char *)((int)lVar5 + 4) = (char)(uVar10 >> 8);
+          iVar7 = (int)sVar8;
+          uVar4 = uVar4 + 1;
+          lVar5 = lVar5 + 3;
+          *(undefined1 *)lVar5 = (char)(uVar10 >> 0x10);
+          uVar11 = *(ushort *)(iVar3 + 0x22);
+        } while ((int)sVar8 < (int)(uint)uVar11);
+      }
+      sVar8 = (short)iVar6 + 1;
+      iVar6 = (int)sVar8;
+      if ((int)((uint)param_3 & 0xffff) <= (int)sVar8) {
+        return 0;
+      }
+    } while( true );
+  }
+  uVar11 = (ushort)param_3 & 0xfffe;
+  if (0 < (short)uVar11) {
+    altv207_13(in_vs32,in_vs60);
+                    /* WARNING: Bad instruction - Truncating control flow here */
+    halt_baddata();
+  }
+  if ((ushort)param_3 == uVar11) {
+    return 0;
+  }
+  fVar1 = **(float **)(*(int *)(iVar3 + 0x140) + 0x3c);
+  iVar6 = 1 << (*(ushort *)(iVar3 + 0x6e) - 1 & 0x3f);
+  if (0.0 <= fVar1) {
+    uVar10 = iVar6 - 1;
+    uVar9 = (uint)(fVar1 + 0.5);
+    if ((int)uVar10 < (int)uVar9) goto LAB_82a5bbc8;
+  }
+  else {
+    uVar10 = ~(iVar6 - 1U);
+    uVar9 = (int)(fVar1 - 0.5);
+    if ((int)(fVar1 - 0.5) < (int)uVar10) {
+LAB_82a5bbc8:
+      uVar9 = uVar10;
+    }
+  }
+  puVar2 = (undefined1 *)param_2;
+  *puVar2 = (char)(uVar9 >> 0x10);
+  puVar2[2] = (char)uVar9;
+  puVar2[1] = (char)(uVar9 >> 8);
+  uVar9 = *(ushort *)(iVar3 + 0x6e) - 1;
+  fVar1 = **(float **)(*(int *)(iVar3 + 0x140) + 0x72c);
+  if (0.0 <= fVar1) {
+    uVar10 = (uint)(fVar1 + 0.5);
+    uVar9 = (1 << (uVar9 & 0x3f)) - 1;
+    if ((int)uVar10 <= (int)uVar9) goto LAB_82a5bc5c;
+  }
+  else {
+    uVar9 = ~((1 << (uVar9 & 0x3f)) - 1U);
+    uVar10 = (int)(fVar1 - 0.5);
+    if ((int)uVar9 <= (int)(fVar1 - 0.5)) goto LAB_82a5bc5c;
+  }
+  uVar10 = uVar9;
+LAB_82a5bc5c:
+  puVar2[5] = (char)uVar10;
+  puVar2[4] = (char)(uVar10 >> 8);
+  puVar2[3] = (char)(uVar10 >> 0x10);
+  return 0;
 }
 
 
 // 082A5BC88  xWMA::auReconSampleFloat_XENON  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/wma/codecv10/wmaudio/common/aureconsample_xenon.cpp:417)
 
-void xWMA__auReconSampleFloat_XENON(void)
+/* WARNING: Control flow encountered bad instruction data */
+
+undefined8 xWMA__auReconSampleFloat_XENON(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfb0();
+  float fVar1;
+  int iVar2;
+  int iVar3;
+  ushort uVar4;
+  short sVar5;
+  ulonglong uVar6;
+  ushort uVar8;
+  uint uVar7;
+  longlong lVar9;
+  int iVar10;
+  int iVar11;
+  int iVar12;
+  
+  iVar3 = FUN_82a8cfb0();
+  uVar8 = *(ushort *)(iVar3 + 0x22);
+  uVar6 = 0;
+  fVar1 = 1.0 / (float)(longlong)(1 << (*(ushort *)(iVar3 + 0x6e) - 1 & 0x3f));
+  uVar4 = (ushort)param_3;
+  if (uVar8 == 1) {
+    uVar8 = uVar4 & 0xfff0;
+    if (((param_2 & 0xf) == 0) && (0 < (short)uVar8)) {
+                    /* WARNING: Bad instruction - Truncating control flow here */
+      halt_baddata();
+    }
+    iVar10 = 0;
+    iVar11 = (int)(short)(uVar4 - uVar8) + (int)(short)uVar8;
+    if (0 < iVar11) {
+      uVar7 = (uint)*(ushort *)(iVar3 + 0x22);
+      do {
+        if (uVar7 != 0) {
+          iVar12 = 0;
+          lVar9 = (uVar6 & 0x3fffffff) * 4 + param_2 + -4;
+          do {
+            iVar2 = iVar12 * 0x6f0;
+            sVar5 = (short)iVar12 + 1;
+            uVar6 = uVar6 + 1;
+            iVar12 = (int)sVar5;
+            lVar9 = lVar9 + 4;
+            *(float *)lVar9 =
+                 *(float *)(*(int *)(iVar2 + *(int *)(iVar3 + 0x140) + 0x3c) + iVar10 * 4) * fVar1;
+            uVar7 = (uint)*(ushort *)(iVar3 + 0x22);
+          } while ((int)sVar5 < (int)uVar7);
+        }
+        sVar5 = (short)iVar10 + 1;
+        iVar10 = (int)sVar5;
+      } while (sVar5 < iVar11);
+    }
+  }
+  else if (uVar8 == 2) {
+    uVar8 = uVar4 & 0xfff8;
+    if (((param_2 & 0xf) == 0) && (0 < (short)uVar8)) {
+                    /* WARNING: Bad instruction - Truncating control flow here */
+      halt_baddata();
+    }
+    iVar10 = 0;
+    iVar11 = (int)(short)(uVar4 - uVar8) + (int)(short)uVar8;
+    if (0 < iVar11) {
+      uVar7 = (uint)*(ushort *)(iVar3 + 0x22);
+      do {
+        if (uVar7 != 0) {
+          iVar12 = 0;
+          lVar9 = (uVar6 & 0x3fffffff) * 4 + param_2 + -4;
+          do {
+            iVar2 = iVar12 * 0x6f0;
+            sVar5 = (short)iVar12 + 1;
+            uVar6 = uVar6 + 1;
+            iVar12 = (int)sVar5;
+            lVar9 = lVar9 + 4;
+            *(float *)lVar9 =
+                 *(float *)(*(int *)(iVar2 + *(int *)(iVar3 + 0x140) + 0x3c) + iVar10 * 4) * fVar1;
+            uVar7 = (uint)*(ushort *)(iVar3 + 0x22);
+          } while ((int)sVar5 < (int)uVar7);
+        }
+        sVar5 = (short)iVar10 + 1;
+        iVar10 = (int)sVar5;
+      } while (sVar5 < iVar11);
+    }
+  }
+  else if ((param_3 & 0xffff) != 0) {
+    iVar10 = 0;
+    do {
+      if (uVar8 != 0) {
+        iVar11 = 0;
+        lVar9 = (uVar6 & 0x3fffffff) * 4 + param_2 + -4;
+        do {
+          iVar12 = iVar11 * 0x6f0;
+          sVar5 = (short)iVar11 + 1;
+          uVar6 = uVar6 + 1;
+          iVar11 = (int)sVar5;
+          lVar9 = lVar9 + 4;
+          *(float *)lVar9 =
+               *(float *)(*(int *)(iVar12 + *(int *)(iVar3 + 0x140) + 0x3c) + iVar10 * 4) * fVar1;
+          uVar8 = *(ushort *)(iVar3 + 0x22);
+        } while ((int)sVar5 < (int)(uint)uVar8);
+      }
+      sVar5 = (short)iVar10 + 1;
+      iVar10 = (int)sVar5;
+    } while ((int)sVar5 < (int)((uint)param_3 & 0xffff));
+  }
+  return 0;
 }
 

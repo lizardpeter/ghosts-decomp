@@ -42,8 +42,51 @@ void SD_XmpNotifyPump(void)
 void SD_OutputInit(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  char cVar2;
+  int iVar1;
+  undefined2 local_60;
+  undefined2 local_5e;
+  undefined4 local_5c;
+  undefined4 local_58;
+  undefined2 local_54;
+  undefined2 local_52;
+  undefined2 local_50;
+  
+  cVar2 = FUN_82a8cfd4();
+  DAT_82bf3664 = 0;
+  DAT_82bf365c = (int *)0x0;
+  DAT_82bf3660 = 0;
+  memset(&DAT_82bf3680,0,0x9000);
+  if (cVar2 == '\0') {
+    Sys_CreateEvent(0,0,0xffffffff82bf366c);
+  }
+  DAT_82b3490c = 0;
+  DAT_82bf3670 = 0;
+  if (DAT_82bf366c == 0) {
+    MyAssertHandler(0xffffffff82181da0,0x53,0,0xffffffff82000bdc,0xffffffff82181d80);
+  }
+  iVar1 = XAudio2Create(0xffffffff82bf365c,0,0x18);
+  if (iVar1 < 0) {
+    MyAssertHandler(0xffffffff82181da0,0x6d,0,0xffffffff82000bdc,0xffffffff82181d70);
+  }
+  iVar1 = (**(code **)(*DAT_82bf365c + 0x28))(DAT_82bf365c,0xffffffff82bf3660,6,48000,0,0,0);
+  if (iVar1 < 0) {
+    MyAssertHandler(0xffffffff82181da0,0x7c,0,0xffffffff82000bdc,0xffffffff82181d70);
+  }
+  local_5c = 48000;
+  local_60 = 3;
+  local_58 = 0x119400;
+  local_5e = 6;
+  local_54 = 0x18;
+  local_52 = 0x20;
+  local_50 = 0;
+  iVar1 = (**(code **)(*DAT_82bf365c + 0x20))
+                    (0x3ff0000000000000,DAT_82bf365c,0xffffffff82bf3664,&local_60,6,
+                     *(code **)(*DAT_82bf365c + 0x20),0xffffffff82bf3668,0,0);
+  if (iVar1 < 0) {
+    MyAssertHandler(0xffffffff82181da0,0x90,0,0xffffffff82000bdc,0xffffffff82181d70);
+  }
+  return;
 }
 
 
@@ -52,8 +95,53 @@ void SD_OutputInit(void)
 void SD_OutputSubmitBuffer(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  undefined4 uVar1;
+  int iVar2;
+  char in_RESERVE;
+  byte in_cr0;
+  undefined4 local_50;
+  undefined4 local_4c;
+  undefined4 local_48;
+  undefined4 local_44;
+  undefined4 local_40;
+  undefined4 local_3c;
+  undefined4 local_38;
+  undefined4 local_34;
+  undefined4 local_30;
+  
+  uVar1 = FUN_82a8cfd8();
+  Sys_ProfBeginNamedEvent(0xaaaaff,0xffffffff82181df4);
+  if (DAT_82bf3664 != (int *)0x0) {
+    local_50 = 0;
+    local_4c = 0x1800;
+    local_44 = 0;
+    local_40 = 0;
+    local_3c = 0;
+    local_38 = 0;
+    local_34 = 0;
+    local_30 = 0;
+    local_48 = uVar1;
+    iVar2 = (**(code **)(*DAT_82bf3664 + 0x54))(DAT_82bf3664,&local_50,0);
+    if (iVar2 < 0) {
+      MyAssertHandler(0xffffffff82181da0,0xcf,0,0xffffffff82000bdc,0xffffffff82181d70);
+    }
+    iVar2 = (**(code **)(*DAT_82bf3664 + 0x4c))(DAT_82bf3664,0,0);
+    if (iVar2 < 0) {
+      MyAssertHandler(0xffffffff82181da0,0xd2,0,0xffffffff82000bdc,0xffffffff82181d70);
+    }
+    do {
+      if (in_RESERVE != '\0') {
+        DAT_82bf3670 = storeWordConditionalIndexed((ulonglong)DAT_82bf3670 + 1,0,0xffffffff82bf3670)
+        ;
+        in_cr0 = 2;
+      }
+    } while (!(bool)(in_cr0 >> 1 & 1));
+    if (DAT_82bf3670 < 2) {
+      DAT_82bf3640 = DAT_82bf3640 + 1;
+    }
+    Sys_ProfEndNamedEvent();
+  }
+  return;
 }
 
 

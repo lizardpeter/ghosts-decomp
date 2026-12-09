@@ -2,10 +2,79 @@
 
 // 082658270  CM_TraceStaticModel  (qcommon/cm_staticmodel.cpp:53)
 
-void CM_TraceStaticModel(void)
+void CM_TraceStaticModel(undefined8 param_1,longlong param_2,float *param_3,float *param_4,
+                        undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  float fVar1;
+  float fVar2;
+  undefined4 *puVar3;
+  int iVar4;
+  undefined4 *puVar5;
+  float local_70;
+  float local_6c;
+  float local_68;
+  float local_60;
+  float local_5c;
+  float local_58;
+  undefined1 auStack_50 [16];
+  undefined1 auStack_40 [64];
+  
+  puVar3 = (undefined4 *)FUN_82a8cfd4();
+  puVar5 = puVar3 + 4;
+  local_70 = *param_3 - (float)puVar3[1];
+  local_6c = param_3[1] - (float)puVar3[2];
+  local_68 = param_3[2] - (float)puVar3[3];
+  MatrixTransformVector(&local_70,puVar5,auStack_40);
+  local_70 = *param_4 - (float)puVar3[1];
+  local_6c = param_4[1] - (float)puVar3[2];
+  local_68 = param_4[2] - (float)puVar3[3];
+  MatrixTransformVector(&local_70,puVar5,auStack_50);
+  iVar4 = XModelTraceLineInternal(*puVar3,param_2,auStack_40,auStack_50,param_5,0);
+  if (-1 < iVar4) {
+    Trace_SetHitId(param_2,1,0x7fe);
+    MatrixTransposeTransformVector(param_2 + 4,puVar5,&local_60);
+    fVar2 = SQRT(local_60 * local_60 + local_58 * local_58 + local_5c * local_5c);
+    fVar1 = 1.0;
+    if (-fVar2 < 0.0) {
+      fVar1 = fVar2;
+    }
+    fVar1 = 1.0 / fVar1;
+    iVar4 = (int)param_2;
+    *(float *)(iVar4 + 4) = local_60 * fVar1;
+    *(float *)(iVar4 + 8) = local_5c * fVar1;
+    *(float *)(iVar4 + 0xc) = local_58 * fVar1;
+  }
+  return;
+}
+
+
+// 0826583B0  CM_TraceStaticModelComplete  (qcommon/cm_staticmodel.cpp:93)
+
+ulonglong CM_TraceStaticModelComplete
+                    (undefined8 param_1,float *param_2,float *param_3,undefined8 param_4)
+
+{
+  undefined4 *puVar2;
+  ulonglong uVar1;
+  float local_90;
+  float local_8c;
+  float local_88;
+  undefined1 auStack_80 [16];
+  undefined1 auStack_70 [16];
+  undefined4 local_60 [24];
+  
+  puVar2 = (undefined4 *)FUN_82a8cfd8();
+  local_90 = *param_2 - (float)puVar2[1];
+  local_8c = param_2[1] - (float)puVar2[2];
+  local_88 = param_2[2] - (float)puVar2[3];
+  MatrixTransformVector(&local_90,puVar2 + 4,auStack_70);
+  local_90 = *param_3 - (float)puVar2[1];
+  local_8c = param_3[1] - (float)puVar2[2];
+  local_88 = param_3[2] - (float)puVar2[3];
+  MatrixTransformVector(&local_90,puVar2 + 4,auStack_80);
+  local_60[0] = 0x3f800000;
+  uVar1 = XModelTraceLineInternal(*puVar2,local_60,auStack_70,auStack_80,param_4,0);
+  return (uVar1 & 0xffffffff) >> 0x1f;
 }
 

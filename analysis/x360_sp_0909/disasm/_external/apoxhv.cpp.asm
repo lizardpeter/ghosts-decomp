@@ -3,6 +3,39 @@
 ; 082A0C660  CreateAPOXHV  (<external>/xenon/xdknov12/core/private/xdk/xtl/xhv2/apoxhv.cpp:22)
   082A0C660  7D8802A6             mfspr r12,LR
   082A0C664  48080979             bl 0x82a8cfdc
+  082A0C668  9421FF90             stwu r1,-0x70(r1)
+  082A0C66C  7C7F1B78             or r31,r3,r3
+  082A0C670  7C9E2378             or r30,r4,r4
+  082A0C674  3BA00000             li r29,0x0
+  082A0C678  2B030000             cmplwi cr6,r3,0x0
+  082A0C67C  409A0010             bne cr6,0x82a0c68c
+  082A0C680  3FA08000             lis r29,-0x8000
+  082A0C684  63BD4003             ori r29,r29,0x4003
+  082A0C688  48000044             b 0x82a0c6cc
+LAB_82a0c68c:
+  082A0C68C  3C80608A             lis r4,0x608a
+  082A0C690  38600854             li r3,0x854
+  082A0C694  60842002             ori r4,r4,0x2002
+  082A0C698  4BD8DF31             bl 0x8279a5c8
+  082A0C69C  28030000             cmplwi r3,0x0
+  082A0C6A0  4182000C             beq 0x82a0c6ac
+  082A0C6A4  4BFFF6AD             bl 0x82a0bd50
+  082A0C6A8  48000008             b 0x82a0c6b0
+LAB_82a0c6ac:
+  082A0C6AC  38600000             li r3,0x0
+LAB_82a0c6b0:
+  082A0C6B0  2B030000             cmplwi cr6,r3,0x0
+  082A0C6B4  419A0010             beq cr6,0x82a0c6c4
+  082A0C6B8  93C30020             stw r30,0x20(r3)
+  082A0C6BC  907F0000             stw r3,0x0(r31)
+  082A0C6C0  4800000C             b 0x82a0c6cc
+LAB_82a0c6c4:
+  082A0C6C4  3FA08007             lis r29,-0x7ff9
+  082A0C6C8  63BD000E             ori r29,r29,0xe
+LAB_82a0c6cc:
+  082A0C6CC  7FA3EB78             or r3,r29,r29
+  082A0C6D0  38210070             addi r1,r1,0x70
+  082A0C6D4  48080958             b 0x82a8d02c
 
 ; 082A0BD40  ReleaseAPOXHV  (<external>/xenon/xdknov12/core/private/xdk/xtl/xhv2/apoxhv.cpp:42)
   082A0BD40  81630000             lwz r11,0x0(r3)
@@ -47,6 +80,43 @@
   082AC0A64  7D8803A6             mtspr LR,r12
   082AC0A68  EBE1FFF0             ld r31,-0x10(r1)
   082AC0A6C  4E800020             blr
+
+; 082A0BD50  CAPOXHV::CAPOXHV  (<external>/xenon/xdknov12/core/private/xdk/xtl/xhv2/apoxhv.cpp:84)
+  082A0BD50  7D8802A6             mfspr r12,LR
+  082A0BD54  9181FFF8             stw r12,-0x8(r1)
+  082A0BD58  FBC1FFE8             std r30,-0x18(r1)
+  082A0BD5C  FBE1FFF0             std r31,-0x10(r1)
+  082A0BD60  9421FF90             stwu r1,-0x70(r1)
+  082A0BD64  3D6082C1             lis r11,-0x7d3f
+  082A0BD68  7C7F1B78             or r31,r3,r3
+  082A0BD6C  388BF080             subi r4,r11,0xf80
+  082A0BD70  4800CCE9             bl 0x82a18a58
+  082A0BD74  3D608222             lis r11,-0x7dde
+  082A0BD78  3BC00000             li r30,0x0
+  082A0BD7C  396B1548             addi r11,r11,0x1548
+  082A0BD80  93DF0020             stw r30,0x20(r31)
+  082A0BD84  387F0024             addi r3,r31,0x24
+  082A0BD88  917F0000             stw r11,0x0(r31)
+  082A0BD8C  38A00810             li r5,0x810
+  082A0BD90  38800000             li r4,0x0
+  082A0BD94  4BFE86B5             bl 0x829f4448
+  082A0BD98  387F0834             addi r3,r31,0x834
+  082A0BD9C  38A00010             li r5,0x10
+  082A0BDA0  38800000             li r4,0x0
+  082A0BDA4  4BFE86A5             bl 0x829f4448
+  082A0BDA8  3D608202             lis r11,-0x7dfe
+  082A0BDAC  93DF0848             stw r30,0x848(r31)
+  082A0BDB0  7FE3FB78             or r3,r31,r31
+  082A0BDB4  93DF084C             stw r30,0x84c(r31)
+  082A0BDB8  93DF0850             stw r30,0x850(r31)
+  082A0BDBC  C00B2004             lfs f0,0x2004(r11)
+  082A0BDC0  D01F0844             stfs f0,0x844(r31)
+  082A0BDC4  38210070             addi r1,r1,0x70
+  082A0BDC8  8181FFF8             lwz r12,-0x8(r1)
+  082A0BDCC  7D8803A6             mtspr LR,r12
+  082A0BDD0  EBC1FFE8             ld r30,-0x18(r1)
+  082A0BDD4  EBE1FFF0             ld r31,-0x10(r1)
+  082A0BDD8  4E800020             blr
 
 ; 082A0BF20  CAPOXHV::LockForProcess  (<external>/xenon/xdknov12/core/private/xdk/xtl/xhv2/apoxhv.cpp:152)
   082A0BF20  7D8802A6             mfspr r12,LR
@@ -196,6 +266,9 @@ LAB_82a0bf00:
 ; 082A0BFD0  CAPOXHV::Process  (<external>/xenon/xdknov12/core/private/xdk/xtl/xhv2/apoxhv.cpp:247)
   082A0BFD0  7D8802A6             mfspr r12,LR
   082A0BFD4  48080FDD             bl 0x82a8cfb0
+  082A0BFD8  3981FF88             subi r12,r1,0x78
+  082A0BFDC  48081459             bl 0x82a8d434
+  082A0BFE0  3980FF50             li r12,-0xb0
 
 ; 082A0C6D8  CAPOXHV::`scalar_deleting_destructor'  (line unknown)
   082A0C6D8  7D8802A6             mfspr r12,LR

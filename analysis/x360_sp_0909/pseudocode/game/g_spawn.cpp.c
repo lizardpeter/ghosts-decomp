@@ -129,29 +129,30 @@ ulonglong G_SetEntityScriptVariableInternal(undefined8 param_1,undefined8 param_
   
   uVar1 = Scr_FindField(param_1,local_30);
   if ((uVar1 & 0xffffffff) != 0) {
-    if ((4 < local_30[0] - 2U) || (local_30[0] == 3)) {
-      uVar2 = va(0xffffffff8208bf14);
-                    /* WARNING: Subroutine does not return */
-      MyAssertHandler(0xffffffff8208baf0,0x1b2,0,uVar2);
-    }
-    _Src = (char *)param_2;
-    if (local_30[0] == 4) {
-      local_28 = 0;
-      local_24 = 0;
-      local_20[0] = 0;
-      sscanf(_Src,"%f %f %f",&local_28,&local_24,local_20);
-      Scr_AddVector(&local_28);
-    }
-    else if (local_30[0] == 5) {
-      dVar4 = atof(_Src);
-      Scr_AddFloat((double)(float)dVar4);
-    }
-    else if (local_30[0] == 2) {
-      Scr_AddString(param_2);
+    if ((local_30[0] - 2U < 5) && (local_30[0] != 3)) {
+      _Src = (char *)param_2;
+      if (local_30[0] == 4) {
+        local_28 = 0;
+        local_24 = 0;
+        local_20[0] = 0;
+        sscanf(_Src,"%f %f %f",&local_28,&local_24,local_20);
+        Scr_AddVector(&local_28);
+      }
+      else if (local_30[0] == 5) {
+        dVar4 = atof(_Src);
+        Scr_AddFloat((double)(float)dVar4);
+      }
+      else if (local_30[0] == 2) {
+        Scr_AddString(param_2);
+      }
+      else {
+        lVar3 = atol(_Src);
+        Scr_AddInt(lVar3);
+      }
     }
     else {
-      lVar3 = atol(_Src);
-      Scr_AddInt(lVar3);
+      uVar2 = va(0xffffffff8208bf14);
+      MyAssertHandler(0xffffffff8208baf0,0x1b2,0,uVar2);
     }
   }
   return uVar1;
@@ -175,11 +176,250 @@ void G_SetEntityScriptVariable(undefined8 param_1,undefined8 param_2,int param_3
 
 // 0825D6D88  G_ParseEntityField  (game/g_spawn.cpp:460)
 
-void G_ParseEntityField(void)
+void G_ParseEntityField(undefined8 param_1,undefined8 param_2,longlong param_3,int param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  int iVar1;
+  undefined8 uVar2;
+  short sVar7;
+  ulonglong uVar3;
+  char *_Src;
+  undefined2 uVar8;
+  long lVar4;
+  uint uVar5;
+  int iVar6;
+  short *psVar9;
+  undefined **ppuVar10;
+  double dVar11;
+  undefined4 local_40;
+  undefined4 local_3c;
+  undefined4 local_38 [14];
+  
+  uVar2 = FUN_82a8cfd4();
+  sVar7 = SL_FindString();
+  ppuVar10 = &PTR_DAT_8208b7d0;
+  psVar9 = &DAT_83994398;
+  iVar1 = (int)param_3;
+  do {
+    if (*psVar9 == sVar7) {
+      _Src = (char *)param_2;
+      switch(ppuVar10[3]) {
+      case (undefined *)0x0:
+        lVar4 = atol(_Src);
+        *(long *)(ppuVar10[2] + iVar1) = lVar4;
+        return;
+      case (undefined *)0x1:
+        lVar4 = atol(_Src);
+        *(short *)(ppuVar10[2] + iVar1) = (short)lVar4;
+        return;
+      default:
+        return;
+      case (undefined *)0x3:
+        lVar4 = atol(_Src);
+        ppuVar10[2][iVar1] = (char)lVar4;
+        return;
+      case (undefined *)0x4:
+        dVar11 = atof(_Src);
+        *(float *)(ppuVar10[2] + iVar1) = (float)dVar11;
+        return;
+      case (undefined *)0x5:
+        if (*(short *)(ppuVar10[2] + iVar1) != 0) {
+          MyAssertHandler(0xffffffff8208baf0,0x1e8,0,0xffffffff82000bdc,0xffffffff8208bf44);
+        }
+        Scr_SetString(ZEXT48(ppuVar10[2]) + param_3,0);
+        uVar8 = G_NewString(param_2);
+        *(undefined2 *)(ppuVar10[2] + iVar1) = uVar8;
+        return;
+      case (undefined *)0x7:
+        local_40 = 0;
+        local_3c = 0;
+        local_38[0] = 0;
+        sscanf(_Src,"%f %f %f",&local_40,&local_3c,local_38);
+        *(undefined4 *)(ppuVar10[2] + iVar1) = local_40;
+        *(undefined4 *)(ppuVar10[2] + iVar1 + 4) = local_3c;
+        *(undefined4 *)(ppuVar10[2] + iVar1 + 8) = local_38[0];
+        return;
+      case (undefined *)0x10:
+        goto switchD_825d6e28_caseD_10;
+      }
+    }
+    ppuVar10 = ppuVar10 + 6;
+    psVar9 = (short *)*ppuVar10;
+  } while (psVar9 != (short *)0x0);
+  uVar2 = SL_GetCanonicalString(uVar2);
+  uVar3 = G_SetEntityScriptVariableInternal(uVar2,param_2);
+  if ((uVar3 & 0xffffffff) != 0) {
+    Scr_SetDynamicEntityField(*(undefined2 *)(iVar1 + 0x84),0,uVar3);
+  }
+  return;
+switchD_825d6e28_caseD_10:
+  if (param_4 != 0) {
+    return;
+  }
+  if (*_Src != '*') {
+    if (*_Src != '?') {
+      G_SetModel(param_3,param_2);
+      return;
+    }
+    uVar5 = atol(_Src + 1);
+    if ((longlong)(int)uVar5 != ((ulonglong)uVar5 & 0xffff)) {
+      truncate_cast_assert();
+    }
+    *(short *)(iVar1 + 0x8a) = (short)uVar5;
+    iVar6 = G_ParsingAddonEntities();
+    if (iVar6 != 0) {
+      iVar6 = CM_TriggerModelCount();
+      uVar5 = iVar6 + (uint)*(ushort *)(iVar1 + 0x8a);
+      if (uVar5 != (uVar5 & 0xffff)) {
+        truncate_cast_assert();
+      }
+      *(short *)(iVar1 + 0x8a) = (short)uVar5;
+    }
+    *(undefined1 *)(iVar1 + 0xb1) = 3;
+    return;
+  }
+  uVar5 = atol(_Src + 1);
+  if ((longlong)(int)uVar5 != ((ulonglong)uVar5 & 0xffff)) {
+    truncate_cast_assert();
+  }
+  *(short *)(iVar1 + 0x8a) = (short)uVar5;
+  *(undefined1 *)(iVar1 + 0xb1) = 4;
+  return;
+}
+
+
+// 0825D7058  G_ParseEntityFields  (game/g_spawn.cpp:554)
+
+void G_ParseEntityFields(undefined8 param_1,int param_2,ulonglong param_3)
+
+{
+  undefined4 uVar1;
+  char *_Src;
+  int iVar4;
+  short sVar8;
+  undefined8 uVar2;
+  ulonglong uVar3;
+  undefined2 uVar9;
+  long lVar5;
+  uint uVar6;
+  int iVar7;
+  short *psVar10;
+  int iVar11;
+  undefined4 *puVar12;
+  undefined **ppuVar13;
+  double dVar14;
+  double dVar15;
+  float local_a0;
+  float local_9c;
+  float local_98 [38];
+  
+  iVar4 = FUN_82a8cfa8();
+  if (DAT_8382878c == '\0') {
+    MyAssertHandler(0xffffffff8208baf0,0x22d,0,0xffffffff82000bdc,0xffffffff8206df1c);
+  }
+  iVar11 = 0;
+  if (0 < DAT_83828790) {
+    puVar12 = &DAT_83828794;
+    dVar15 = 0.0;
+    do {
+      uVar1 = *puVar12;
+      _Src = (char *)puVar12[1];
+      sVar8 = SL_FindString(uVar1);
+      psVar10 = &DAT_83994398;
+      ppuVar13 = &PTR_DAT_8208b7d0;
+      do {
+        if (*psVar10 == sVar8) {
+          switch(ppuVar13[3]) {
+          case (undefined *)0x0:
+            lVar5 = atol(_Src);
+            *(long *)(ppuVar13[2] + iVar4) = lVar5;
+            break;
+          case (undefined *)0x1:
+            lVar5 = atol(_Src);
+            *(short *)(ppuVar13[2] + iVar4) = (short)lVar5;
+            break;
+          case (undefined *)0x3:
+            lVar5 = atol(_Src);
+            ppuVar13[2][iVar4] = (char)lVar5;
+            break;
+          case (undefined *)0x4:
+            dVar14 = atof(_Src);
+            *(float *)(ppuVar13[2] + iVar4) = (float)dVar14;
+            break;
+          case (undefined *)0x5:
+            if (*(short *)(ppuVar13[2] + iVar4) != 0) {
+              MyAssertHandler(0xffffffff8208baf0,0x1e8,0,0xffffffff82000bdc,0xffffffff8208bf44);
+            }
+            Scr_SetString(ppuVar13[2] + iVar4,0);
+            uVar9 = G_NewString(_Src);
+            *(undefined2 *)(ppuVar13[2] + iVar4) = uVar9;
+            break;
+          case (undefined *)0x7:
+            local_a0 = (float)dVar15;
+            local_9c = (float)dVar15;
+            local_98[0] = (float)dVar15;
+            sscanf(_Src,"%f %f %f",&local_a0,&local_9c,local_98);
+            *(float *)(ppuVar13[2] + iVar4) = local_a0;
+            *(float *)(ppuVar13[2] + iVar4 + 4) = local_9c;
+            *(float *)(ppuVar13[2] + iVar4 + 8) = local_98[0];
+            break;
+          case (undefined *)0x10:
+            if (param_2 == 0) {
+              if (*_Src == '*') {
+                uVar6 = atol(_Src + 1);
+                if ((longlong)(int)uVar6 != ((ulonglong)uVar6 & 0xffff)) {
+                  truncate_cast_assert();
+                }
+                *(short *)(iVar4 + 0x8a) = (short)uVar6;
+                *(undefined1 *)(iVar4 + 0xb1) = 4;
+              }
+              else if (*_Src == '?') {
+                uVar6 = atol(_Src + 1);
+                if ((longlong)(int)uVar6 != ((ulonglong)uVar6 & 0xffff)) {
+                  truncate_cast_assert();
+                }
+                *(short *)(iVar4 + 0x8a) = (short)uVar6;
+                iVar7 = G_ParsingAddonEntities();
+                if (iVar7 != 0) {
+                  iVar7 = CM_TriggerModelCount();
+                  uVar6 = iVar7 + (uint)*(ushort *)(iVar4 + 0x8a);
+                  if (uVar6 != (uVar6 & 0xffff)) {
+                    truncate_cast_assert();
+                  }
+                  *(short *)(iVar4 + 0x8a) = (short)uVar6;
+                }
+                *(undefined1 *)(iVar4 + 0xb1) = 3;
+              }
+              else {
+                G_SetModel(iVar4,_Src);
+              }
+            }
+          }
+          goto switchD_825d71e8_caseD_2;
+        }
+        ppuVar13 = ppuVar13 + 6;
+        psVar10 = (short *)*ppuVar13;
+      } while (psVar10 != (short *)0x0);
+      uVar2 = SL_GetCanonicalString(uVar1);
+      uVar3 = G_SetEntityScriptVariableInternal(uVar2,_Src);
+      if ((uVar3 & 0xffffffff) != 0) {
+        Scr_SetDynamicEntityField(*(undefined2 *)(iVar4 + 0x84),0,uVar3);
+      }
+switchD_825d71e8_caseD_2:
+      iVar11 = iVar11 + 1;
+      puVar12 = puVar12 + 2;
+    } while (iVar11 < DAT_83828790);
+  }
+  G_SetOrigin(iVar4,iVar4 + 0xec);
+  G_SetAngle(iVar4,iVar4 + 0xf8);
+  if (*(short *)(iVar4 + 0x128) != 0) {
+    MyAssertHandler(0xffffffff8208baf0,0x23a,0,0xffffffff82000bdc,0xffffffff8208bc4c);
+  }
+  if ((param_3 & 0xffffffff) != 0) {
+    uVar9 = G_NewString(param_3);
+    *(undefined2 *)(iVar4 + 0x128) = uVar9;
+  }
+  return;
 }
 
 
@@ -204,11 +444,9 @@ void G_SpawnStruct(void)
   
   FUN_82a8cfc4();
   if (DAT_8382878c == '\0') {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8208baf0,0x249,0,0xffffffff82000bdc,0xffffffff8206df1c);
   }
   if (DAT_8398abd4 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8208baf0,0x24b,0,0xffffffff82000bdc,0xffffffff8208bf68);
   }
   Scr_AddExecThread(DAT_8398abd4,0);
@@ -222,28 +460,29 @@ void G_SpawnStruct(void)
       _Src = (char *)*puVar6;
       uVar3 = Scr_FindField(uVar2,local_70);
       if ((uVar3 & 0xffffffff) != 0) {
-        if ((4 < local_70[0] - 2U) || (local_70[0] == 3)) {
-          uVar1 = va(0xffffffff8208bf14);
-                    /* WARNING: Subroutine does not return */
-          MyAssertHandler(0xffffffff8208baf0,0x1b2,0,uVar1);
-        }
-        if (local_70[0] == 4) {
-          local_68 = (float)dVar8;
-          local_64 = (float)dVar8;
-          local_60[0] = (float)dVar8;
-          sscanf(_Src,"%f %f %f",&local_68,&local_64,local_60);
-          Scr_AddVector(&local_68);
-        }
-        else if (local_70[0] == 5) {
-          dVar7 = atof(_Src);
-          Scr_AddFloat((double)(float)dVar7);
-        }
-        else if (local_70[0] == 2) {
-          Scr_AddString(_Src);
+        if ((local_70[0] - 2U < 5) && (local_70[0] != 3)) {
+          if (local_70[0] == 4) {
+            local_68 = (float)dVar8;
+            local_64 = (float)dVar8;
+            local_60[0] = (float)dVar8;
+            sscanf(_Src,"%f %f %f",&local_68,&local_64,local_60);
+            Scr_AddVector(&local_68);
+          }
+          else if (local_70[0] == 5) {
+            dVar7 = atof(_Src);
+            Scr_AddFloat((double)(float)dVar7);
+          }
+          else if (local_70[0] == 2) {
+            Scr_AddString(_Src);
+          }
+          else {
+            lVar4 = atol(_Src);
+            Scr_AddInt(lVar4);
+          }
         }
         else {
-          lVar4 = atol(_Src);
-          Scr_AddInt(lVar4);
+          uVar2 = va(0xffffffff8208bf14);
+          MyAssertHandler(0xffffffff8208baf0,0x1b2,0,uVar2);
         }
         Scr_SetStructField(uVar1,uVar3);
       }
@@ -257,11 +496,51 @@ void G_SpawnStruct(void)
 
 // 0825D7590  G_DuplicateEntityFieldsForSpawn  (game/g_spawn.cpp:608)
 
-void G_DuplicateEntityFieldsForSpawn(void)
+void G_DuplicateEntityFieldsForSpawn(undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int iVar1;
+  int *piVar2;
+  int iVar3;
+  int *piVar4;
+  
+  iVar3 = FUN_82a8cfd8();
+  piVar4 = (int *)&DAT_8208b7d8;
+  do {
+    switch(piVar4[1]) {
+    case 0:
+      *(undefined4 *)(*piVar4 + iVar3) = *(undefined4 *)(*piVar4 + param_2);
+      break;
+    case 1:
+    case 0x10:
+      *(undefined2 *)(*piVar4 + iVar3) = *(undefined2 *)(*piVar4 + param_2);
+      break;
+    default:
+      Com_PrintError(1,0xffffffff8208bf80);
+      break;
+    case 3:
+      *(undefined1 *)(*piVar4 + iVar3) = *(undefined1 *)(*piVar4 + param_2);
+      break;
+    case 4:
+      *(undefined4 *)(*piVar4 + iVar3) = *(undefined4 *)(*piVar4 + param_2);
+      break;
+    case 5:
+      Scr_SetString(*piVar4 + iVar3,*(undefined2 *)(*piVar4 + param_2));
+      break;
+    case 7:
+      iVar1 = *piVar4;
+      *(undefined4 *)(iVar1 + iVar3) = *(undefined4 *)(iVar1 + param_2);
+      *(undefined4 *)(iVar1 + iVar3 + 4) = *(undefined4 *)(iVar1 + param_2 + 4);
+      *(undefined4 *)(iVar1 + iVar3 + 8) = *(undefined4 *)(iVar1 + param_2 + 8);
+      break;
+    case 8:
+    case 9:
+      break;
+    }
+    piVar2 = piVar4 + 4;
+    piVar4 = piVar4 + 6;
+  } while (*piVar2 != 0);
+  return;
 }
 
 
@@ -276,20 +555,16 @@ void G_DuplicateScriptFields(undefined8 param_1,int param_2)
   iVar2 = FUN_82a8cfc4();
   uVar1 = (iVar2 + 0x7c7cc0d0) / 0x270;
   if (0x7ff < uVar1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82006468,0x1b8,0,0xffffffff820712b4,uVar1,0x800);
   }
   if (*(ushort *)(iVar2 + 0x84) != uVar1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8208baf0,0x28f,0,0xffffffff82000bdc,0xffffffff8208bac4);
   }
   uVar1 = (param_2 + 0x7c7cc0d0) / 0x270;
   if (0x7ff < uVar1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82006468,0x1b8,0,0xffffffff820712b4,uVar1,0x800);
   }
   if (*(ushort *)(param_2 + 0x84) != uVar1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8208baf0,0x290,0,0xffffffff82000bdc,0xffffffff8208ba94);
   }
   Scr_CopyEntityNum(*(undefined2 *)(param_2 + 0x84),*(undefined2 *)(iVar2 + 0x84),0);
@@ -318,11 +593,28 @@ undefined8 G_GetItemForClassname(longlong param_1)
 
 // 0825D5820  G_FindSpawnFunc  (game/g_spawn.cpp:675)
 
-void G_FindSpawnFunc(void)
+longlong G_FindSpawnFunc(undefined8 param_1,longlong param_2,int param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  undefined8 uVar1;
+  int iVar2;
+  longlong lVar3;
+  uint uVar4;
+  
+  uVar1 = FUN_82a8cfd4();
+  uVar4 = 0;
+  lVar3 = param_2;
+  if (0 < param_3) {
+    do {
+      iVar2 = IsParentClassname(uVar1,*(undefined4 *)lVar3);
+      if (iVar2 != 0) {
+        return ((ulonglong)uVar4 & 0x1fffffff) * 8 + param_2;
+      }
+      uVar4 = uVar4 + 1;
+      lVar3 = lVar3 + 8;
+    } while ((int)uVar4 < param_3);
+  }
+  return 0;
 }
 
 
@@ -331,8 +623,38 @@ void G_FindSpawnFunc(void)
 void G_PrintBadModelMessage(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar3;
+  int iVar4;
+  undefined4 *puVar5;
+  char cVar6;
+  undefined8 uVar1;
+  undefined8 uVar2;
+  double dVar7;
+  double dVar8;
+  double dVar9;
+  
+  iVar3 = FUN_82a8cfdc();
+  if (iVar3 == 0) {
+    MyAssertHandler(0xffffffff8208baf0,0x2ba,0,0xffffffff82000bdc,0xffffffff82002f04);
+  }
+  if ((*(short *)(iVar3 + 0x25c) != 0) && (iVar4 = G_XModelBad(), iVar4 != 0)) {
+    iVar4 = G_GetModel(*(undefined2 *)(iVar3 + 0x25c));
+    if (iVar4 == 0) {
+      MyAssertHandler(0xffffffff8208baf0,0x2c2,0,0xffffffff82000bdc,0xffffffff8208bb80);
+    }
+    puVar5 = (undefined4 *)G_GetModel(*(undefined2 *)(iVar3 + 0x25c));
+    cVar6 = DB_CheckIfMissingAssetIsTransient(4,*puVar5);
+    if (cVar6 == '\0') {
+      G_ModelName(*(undefined2 *)(iVar3 + 0x25c));
+      uVar1 = SL_ConvertToString();
+      dVar9 = (double)*(float *)(iVar3 + 0xf4);
+      dVar8 = (double)*(float *)(iVar3 + 0xf0);
+      dVar7 = (double)*(float *)(iVar3 + 0xec);
+      uVar2 = SL_ConvertToString(*(undefined2 *)(iVar3 + 0x128));
+      Com_PrintError(dVar7,dVar8,dVar9,1,0xffffffff8208bb44,uVar2,dVar7,dVar8,dVar9,uVar1);
+    }
+  }
+  return;
 }
 
 
@@ -345,7 +667,6 @@ longlong G_GetAnchorEntity(longlong param_1)
   
   uVar1 = param_1 + 1;
   if (0x7ff < (uVar1 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8208baf0,0x2d2,0,0xffffffff82020c7c,uVar1,0x800);
   }
   return uVar1 * 0x270 + (ulonglong)DAT_83828740;
@@ -361,7 +682,6 @@ int G_SpawnAnchorEntity(void)
   
   iVar1 = G_GetAnchorEntity();
   if (*(char *)(iVar1 + 0xb4) != '\0') {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8208baf0,0x2dd,0,0xffffffff82000bdc,0xffffffff8208bb9c);
   }
   G_InitGentity(iVar1);
@@ -374,8 +694,113 @@ int G_SpawnAnchorEntity(void)
 void G_CallSpawn(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar3;
+  undefined8 uVar1;
+  ulonglong uVar2;
+  int iVar4;
+  int iVar5;
+  undefined *puVar6;
+  undefined **ppuVar7;
+  undefined **ppuVar8;
+  int local_40;
+  char *local_3c [15];
+  
   FUN_82a8cfd0();
+  if (DAT_8382878c == '\0') {
+    MyAssertHandler(0xffffffff8208baf0,0x2ee,1,0xffffffff82000bdc,0xffffffff8206df1c);
+  }
+  G_SpawnString(0xffffffff8382878c,0x61,0xffffffff82005e90,&local_40);
+  if (local_40 == 0) {
+    MyAssertHandler(0xffffffff8208baf0,0x2f1,0,0xffffffff82000bdc,0xffffffff8208c030);
+  }
+  iVar3 = IsDynClassname(local_40);
+  if (iVar3 != 0) {
+    return;
+  }
+  iVar3 = IsScriptableClassname(local_40);
+  if (iVar3 != 0) {
+    MyAssertHandler(0xffffffff8208baf0,0x2f7,0,0xffffffff82000fd4,0xffffffff8208bfcc,
+                    0xffffffff8208bff0);
+  }
+  iVar3 = IsNodeClassname(local_40);
+  if (iVar3 != 0) {
+    G_SpawnPathnodeDynamic();
+    return;
+  }
+  iVar3 = IsParentClassname(local_40,0xffffffff8208bfb8);
+  if (iVar3 != 0) {
+    VehPath_SpawnNode();
+    return;
+  }
+  iVar3 = IsActorClassname(local_40);
+  if (iVar3 != 0) {
+    uVar1 = G_Spawn();
+    G_ParseEntityFields(uVar1,1,local_40);
+    SP_actor(uVar1);
+    return;
+  }
+  uVar2 = G_GetItemForClassname(local_40);
+  iVar3 = local_40;
+  if ((uVar2 & 0xff) != 0) {
+    uVar1 = G_Spawn();
+    G_ParseEntityFields(uVar1,0,local_40);
+    G_SpawnItem(uVar1,uVar2);
+    return;
+  }
+  iVar5 = 0;
+  ppuVar8 = &PTR_s_info_grenade_hint_8208b980;
+  ppuVar7 = &PTR_s_info_player_start_8208ba00;
+  do {
+    iVar4 = IsParentClassname(iVar3,*ppuVar7);
+    if (iVar4 != 0) {
+      ppuVar7 = &PTR_s_info_player_start_8208ba00 + iVar5 * 2;
+      if (ppuVar7 != (undefined **)0x0) goto LAB_825d78fc;
+      break;
+    }
+    ppuVar7 = ppuVar7 + 2;
+    iVar5 = iVar5 + 1;
+  } while ((int)ppuVar7 < -0x7df745c0);
+  iVar3 = 0;
+  do {
+    iVar5 = IsParentClassname(local_40,*ppuVar8);
+    if (iVar5 != 0) {
+      ppuVar7 = &PTR_s_info_grenade_hint_8208b980 + iVar3 * 2;
+      if (ppuVar7 != (undefined **)0x0) {
+LAB_825d78fc:
+        if ((code *)ppuVar7[1] == G_FreeEntity) {
+          return;
+        }
+      }
+      goto LAB_825d7910;
+    }
+    ppuVar8 = ppuVar8 + 2;
+    iVar3 = iVar3 + 1;
+  } while ((int)ppuVar8 < -0x7df74600);
+  ppuVar7 = (undefined **)0x0;
+LAB_825d7910:
+  iVar3 = CM_ClientAnchorCount();
+  if ((((iVar3 == 0) ||
+       (G_SpawnString(0xffffffff8382878c,0x1fd,0xffffffff82005e90,local_3c),
+       local_3c[0] == (char *)0x0)) || (*local_3c[0] == '\0')) ||
+     (iVar3 = CM_FindAnchorIndexFromName(), iVar3 < 0)) {
+    uVar1 = G_Spawn();
+  }
+  else {
+    uVar1 = G_SpawnAnchorEntity();
+  }
+  if (ppuVar7 == (undefined **)0x0) {
+    puVar6 = (undefined *)0x0;
+  }
+  else {
+    puVar6 = *ppuVar7;
+  }
+  G_ParseEntityFields(uVar1,0,puVar6);
+  G_PrintBadModelMessage(uVar1);
+  G_DObjUpdate(uVar1,0);
+  if (ppuVar7 != (undefined **)0x0) {
+    (*(code *)ppuVar7[1])(uVar1);
+  }
+  return;
 }
 
 
@@ -394,11 +819,9 @@ undefined8 G_CallSpawnEntity(void)
   
   iVar3 = FUN_82a8cfcc();
   if (DAT_8382878c != '\0') {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8208baf0,0x346,1,0xffffffff82000bdc,0xffffffff8208bc5c);
   }
   if (*(short *)(iVar3 + 0x128) != 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8208baf0,0x347,0,0xffffffff82000bdc,0xffffffff8208bc4c);
   }
   if (*(short *)(iVar3 + 0x12a) == 0) {
@@ -420,15 +843,13 @@ undefined8 G_CallSpawnEntity(void)
               uVar6 = G_NewString((&PTR_s_info_player_start_8208ba00)[iVar4 * 2]);
               *(undefined2 *)(iVar3 + 0x128) = uVar6;
               if ((code *)(&PTR_SP_info_player_start_8208ba04)[iVar4 * 2] == G_FreeEntity) {
-                    /* WARNING: Subroutine does not return */
                 MyAssertHandler(0xffffffff8208baf0,0x369,0,0xffffffff82000bdc,0xffffffff8208bbac);
               }
               (*(code *)(&PTR_SP_info_player_start_8208ba04)[iVar4 * 2])(iVar3);
-              if (*(char *)(iVar3 + 0xb4) != '\0') {
-                return 1;
+              if (*(char *)(iVar3 + 0xb4) == '\0') {
+                MyAssertHandler(0xffffffff8208baf0,0x36b,0,0xffffffff82000bdc,0xffffffff82002ef4);
               }
-                    /* WARNING: Subroutine does not return */
-              MyAssertHandler(0xffffffff8208baf0,0x36b,0,0xffffffff82000bdc,0xffffffff82002ef4);
+              return 1;
             }
             break;
           }
@@ -466,26 +887,23 @@ void GScr_AddFieldsForEntity(void)
   FUN_82a8cfc4();
   ppuVar3 = &PTR_DAT_8208b7d0;
   iVar2 = 0;
-  while( true ) {
+  do {
     uVar1 = iVar2 / 0x18;
     if ((uVar1 & 0xe000) != 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff8208baf0,0x377,0,0xffffffff82000bdc,0xffffffff82076740);
     }
-    if (uVar1 != (uVar1 & 0xffff)) break;
+    if (uVar1 != (uVar1 & 0xffff)) {
+      MyAssertHandler(0xffffffff8208baf0,0x378,0,0xffffffff82000bdc,0xffffffff82071de4);
+    }
     Scr_AddClassField(0,*(undefined2 *)*ppuVar3,ppuVar3[1],uVar1 & 0xffff);
     ppuVar3 = ppuVar3 + 6;
     iVar2 = iVar2 + 0x18;
-    if (*ppuVar3 == (undefined *)0x0) {
-      GScr_AddFieldsForActor();
-      GScr_AddFieldsForSentient();
-      GScr_AddFieldsForClient();
-      VehicleScript_AddFields();
-      return;
-    }
-  }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff8208baf0,0x378,0,0xffffffff82000bdc,0xffffffff82071de4);
+  } while (*ppuVar3 != (undefined *)0x0);
+  GScr_AddFieldsForActor();
+  GScr_AddFieldsForSentient();
+  GScr_AddFieldsForClient();
+  VehicleScript_AddFields();
+  return;
 }
 
 
@@ -501,11 +919,69 @@ void GScr_AddFieldsForRadiant(void)
 
 // 0825D83A0  Scr_SetEntityField  (game/g_spawn.cpp:910)
 
-void Scr_SetEntityField(void)
+undefined8 Scr_SetEntityField(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  int iVar1;
+  uint uVar2;
+  int iVar3;
+  uint uVar4;
+  
+  uVar2 = FUN_82a8cfd4();
+  if (0x7ff < uVar2) {
+    MyAssertHandler(0xffffffff8208baf0,0x393,0,0xffffffff82000bdc,0xffffffff8208c1b8);
+  }
+  iVar3 = uVar2 * 0x270;
+  if (uVar2 != (ushort)(&DAT_83833fb4)[uVar2 * 0x138]) {
+    MyAssertHandler(0xffffffff8208baf0,0x396,0,0xffffffff8208c198,uVar2);
+  }
+  if ((&DAT_83833fe4)[iVar3] == '\0') {
+    MyAssertHandler(0xffffffff8208baf0,0x397,0,0xffffffff8207b490,0xffffffff8208bc84,
+                    (&DAT_83833fb4)[uVar2 * 0x138]);
+  }
+  uVar4 = (uint)(param_2 & 0xe000);
+  if (uVar4 < 0x6001) {
+    if (uVar4 == 0x6000) {
+      if ((&DAT_8383403c)[uVar2 * 0x9c] != 0) {
+        Scr_SetClientField((&DAT_8383403c)[uVar2 * 0x9c],param_2 << 0x20 | param_2 & 0xffff1fff);
+        return 1;
+      }
+    }
+    else if (uVar4 == 0x2000) {
+      if ((&DAT_83834044)[uVar2 * 0x9c] != 0) {
+        Scr_SetSentientField((&DAT_83834044)[uVar2 * 0x9c],param_2 << 0x20 | param_2 & 0xffff1fff);
+        return 1;
+      }
+    }
+    else {
+      if (uVar4 != 0x4000) goto LAB_825d84e4;
+      if (*(int *)(&DAT_83834040 + iVar3) != 0) {
+        Scr_SetActorField(*(int *)(&DAT_83834040 + iVar3),param_2 << 0x20 | param_2 & 0xffff1fff);
+        return 1;
+      }
+    }
+  }
+  else {
+    if ((param_2 & 0xe000) != 0x8000) {
+LAB_825d84e4:
+      if (0x10 < (param_2 & 0xffffffff)) {
+        MyAssertHandler(0xffffffff8208baf0,0x3bc,0,0xffffffff82000bdc,0xffffffff820766f0);
+      }
+      iVar1 = (int)param_2;
+      if ((code *)(&PTR_Scr_ReadOnlyField_8208b7e0)[iVar1 * 6] != (code *)0x0) {
+        (*(code *)(&PTR_Scr_ReadOnlyField_8208b7e0)[iVar1 * 6])(&DAT_83833f30 + iVar3,param_2);
+        return 1;
+      }
+      Scr_SetGenericField(&DAT_83833f30 + iVar3,(&DAT_8208b7dc)[iVar1 * 6],
+                          *(undefined4 *)(&DAT_8208b7d8 + iVar1 * 0x18));
+      return 1;
+    }
+    if ((&DAT_83834048)[uVar2 * 0x9c] != 0) {
+      VehicleScript_SetField((&DAT_83834048)[uVar2 * 0x9c],param_2 << 0x20 | param_2 & 0xffff1fff);
+      return 1;
+    }
+  }
+  return 0;
 }
 
 
@@ -633,18 +1109,76 @@ undefined8 Scr_SetObjectField(ulonglong param_1,undefined8 param_2,undefined8 pa
     }
   }
   uVar2 = va(0xffffffff8208c1dc,param_1);
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff8208baf0,0x425,0,uVar2);
+  return 1;
 }
 
 
 // 0825D86A0  Scr_GetEntityField  (game/g_spawn.cpp:1070)
 
-void Scr_GetEntityField(void)
+void Scr_GetEntityField(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  int iVar1;
+  uint uVar2;
+  int iVar3;
+  uint uVar4;
+  
+  uVar2 = FUN_82a8cfd4();
+  if (0x7ff < uVar2) {
+    MyAssertHandler(0xffffffff8208baf0,0x433,0,0xffffffff82000bdc,0xffffffff8208c1b8);
+  }
+  iVar3 = uVar2 * 0x270;
+  if (uVar2 != (ushort)(&DAT_83833fb4)[uVar2 * 0x138]) {
+    MyAssertHandler(0xffffffff8208baf0,0x436,0,0xffffffff8208c198,uVar2);
+  }
+  if ((&DAT_83833fe4)[iVar3] == '\0') {
+    MyAssertHandler(0xffffffff8208baf0,0x437,0,0xffffffff8207b490,0xffffffff8208bc84,
+                    (&DAT_83833fb4)[uVar2 * 0x138]);
+  }
+  uVar4 = (uint)(param_2 & 0xe000);
+  if (uVar4 < 0x6001) {
+    if (uVar4 == 0x6000) {
+      if ((&DAT_8383403c)[uVar2 * 0x9c] == 0) {
+        return;
+      }
+      Scr_GetClientField((&DAT_8383403c)[uVar2 * 0x9c],param_2 << 0x20 | param_2 & 0xffff1fff);
+      return;
+    }
+    if (uVar4 == 0x2000) {
+      if ((&DAT_83834044)[uVar2 * 0x9c] == 0) {
+        return;
+      }
+      Scr_GetSentientField((&DAT_83834044)[uVar2 * 0x9c],param_2 << 0x20 | param_2 & 0xffff1fff);
+      return;
+    }
+    if (uVar4 == 0x4000) {
+      if (*(int *)(&DAT_83834040 + iVar3) == 0) {
+        return;
+      }
+      Scr_GetActorField(*(int *)(&DAT_83834040 + iVar3),param_2 << 0x20 | param_2 & 0xffff1fff);
+      return;
+    }
+  }
+  else if ((param_2 & 0xe000) == 0x8000) {
+    if ((&DAT_83834048)[uVar2 * 0x9c] == 0) {
+      return;
+    }
+    VehicleScript_GetField((&DAT_83834048)[uVar2 * 0x9c],param_2 << 0x20 | param_2 & 0xffff1fff);
+    return;
+  }
+  if (0x10 < (param_2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff8208baf0,0x45c,0,0xffffffff82000bdc,0xffffffff820766f0);
+  }
+  iVar1 = (int)param_2 * 0x18;
+  if (*(code **)(&DAT_8208b7e4 + iVar1) == (code *)0x0) {
+    Scr_GetGenericField(&DAT_83833f30 + iVar3,(&DAT_8208b7dc)[(int)param_2 * 6],
+                        *(undefined4 *)(&DAT_8208b7d8 + iVar1));
+  }
+  else {
+    (**(code **)(&DAT_8208b7e4 + iVar1))(&DAT_83833f30 + iVar3,param_2);
+  }
+  return;
 }
 
 
@@ -779,8 +1313,8 @@ void Scr_GetObjectField(ulonglong param_1,undefined8 param_2,undefined8 param_3)
     uVar3 = va(0xffffffff8208c1dc,param_1);
     uVar2 = 0x4cf;
   }
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff8208baf0,uVar2,0,uVar3);
+  return;
 }
 
 
@@ -789,8 +1323,33 @@ void Scr_GetObjectField(ulonglong param_1,undefined8 param_2,undefined8 param_3)
 void Scr_FreeEntity(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  uint uVar1;
+  int iVar3;
+  undefined8 uVar2;
+  
+  iVar3 = FUN_82a8cfdc();
+  if (iVar3 == 0) {
+    MyAssertHandler(0xffffffff8208baf0,0x4d7,0,0xffffffff82000bdc,0xffffffff82002f04);
+  }
+  uVar1 = (iVar3 + 0x7c7cc0d0) / 0x270;
+  if (0x7ff < uVar1) {
+    MyAssertHandler(0xffffffff82006468,0x1b8,0,0xffffffff820712b4,uVar1,0x800);
+  }
+  if (*(ushort *)(iVar3 + 0x84) != uVar1) {
+    uVar2 = G_GetEntityIndex(iVar3);
+    MyAssertHandler(0xffffffff8208baf0,0x4d8,0,0xffffffff8208bc98,*(undefined2 *)(iVar3 + 0x84),
+                    uVar2);
+  }
+  if (*(char *)(iVar3 + 0xb4) == '\0') {
+    MyAssertHandler(0xffffffff8208baf0,0x4d9,0,0xffffffff8207b490,0xffffffff8208bc84,
+                    *(undefined2 *)(iVar3 + 0x84));
+  }
+  if (*(int *)(iVar3 + 0x10c) != 0) {
+    Scr_FreeClientFields();
+  }
+  Scr_FreeEntityFields(iVar3);
+  Scr_FreeEntityNum(*(undefined2 *)(iVar3 + 0x84),0);
+  return;
 }
 
 
@@ -799,8 +1358,29 @@ void Scr_FreeEntity(void)
 void Scr_AddEntity(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  uint uVar1;
+  int iVar3;
+  undefined8 uVar2;
+  
+  iVar3 = FUN_82a8cfdc();
+  if (iVar3 == 0) {
+    MyAssertHandler(0xffffffff8208baf0,0x4e5,0,0xffffffff82000bdc,0xffffffff82002f04);
+  }
+  uVar1 = (iVar3 + 0x7c7cc0d0) / 0x270;
+  if (0x7ff < uVar1) {
+    MyAssertHandler(0xffffffff82006468,0x1b8,0,0xffffffff820712b4,uVar1,0x800);
+  }
+  if (*(ushort *)(iVar3 + 0x84) != uVar1) {
+    uVar2 = G_GetEntityIndex(iVar3);
+    MyAssertHandler(0xffffffff8208baf0,0x4e6,0,0xffffffff8208bc98,*(undefined2 *)(iVar3 + 0x84),
+                    uVar2);
+  }
+  if (*(char *)(iVar3 + 0xb4) == '\0') {
+    MyAssertHandler(0xffffffff8208baf0,0x4e7,0,0xffffffff8207b490,0xffffffff8208bc84,
+                    *(undefined2 *)(iVar3 + 0x84));
+  }
+  Scr_AddEntityNum(*(undefined2 *)(iVar3 + 0x84),0);
+  return;
 }
 
 
@@ -821,7 +1401,6 @@ longlong Scr_GetEntityAllowNull(undefined8 param_1)
     if (uStack_1e == 0) {
       local_20 = (ushort)((uint)uVar2 >> 0x10);
       if (0x7ff < (ulonglong)local_20) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff8208baf0,0x4f9,0,0xffffffff82000bdc,0xffffffff8206cdf0);
       }
       return (ulonglong)local_20 * 0x270 + -0x7c7cc0d0;
@@ -842,16 +1421,15 @@ longlong Scr_GetEntity(undefined8 param_1)
   
   uVar1 = Scr_GetEntityRef();
   uStack_1e = (short)uVar1;
-  if (uStack_1e != 0) {
-    Scr_ParamError(param_1,0xffffffff82072620);
-    return 0;
+  if (uStack_1e == 0) {
+    local_20 = (ushort)((uint)uVar1 >> 0x10);
+    if (0x7ff < (ulonglong)local_20) {
+      MyAssertHandler(0xffffffff8208baf0,0x508,0,0xffffffff82000bdc,0xffffffff8206cdf0);
+    }
+    return (ulonglong)local_20 * 0x270 + -0x7c7cc0d0;
   }
-  local_20 = (ushort)((uint)uVar1 >> 0x10);
-  if (0x7ff < (ulonglong)local_20) {
-                    /* WARNING: Subroutine does not return */
-    MyAssertHandler(0xffffffff8208baf0,0x508,0,0xffffffff82000bdc,0xffffffff8206cdf0);
-  }
-  return (ulonglong)local_20 * 0x270 + -0x7c7cc0d0;
+  Scr_ParamError(param_1,0xffffffff82072620);
+  return 0;
 }
 
 
@@ -860,8 +1438,24 @@ longlong Scr_GetEntity(undefined8 param_1)
 void Scr_FreeHudElem(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  uint uVar1;
+  int *piVar2;
+  
+  piVar2 = (int *)FUN_82a8cfd8();
+  if (piVar2 == (int *)0x0) {
+    MyAssertHandler(0xffffffff8208baf0,0x514,0,0xffffffff82000bdc,0xffffffff820763c4);
+  }
+  uVar1 = (int)(piVar2 + 0x1f20714a) / 0xac;
+  if (0xff < uVar1) {
+    MyAssertHandler(0xffffffff8208baf0,0x515,0,0xffffffff8208bcf0,uVar1,0x100);
+  }
+  if (*piVar2 == 0) {
+    MyAssertHandler(0xffffffff8208baf0,0x516,0,0xffffffff82000bdc,0xffffffff8208bccc);
+  }
+  Scr_NotifyNum(uVar1,1,DAT_839940b6,0);
+  Scr_FreeHudElemConstStrings(piVar2);
+  Scr_FreeEntityNum(uVar1,1);
+  return;
 }
 
 
@@ -870,8 +1464,22 @@ void Scr_FreeHudElem(void)
 void Scr_AddHudElem(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  uint uVar1;
+  int *piVar2;
+  
+  piVar2 = (int *)FUN_82a8cfd8();
+  if (piVar2 == (int *)0x0) {
+    MyAssertHandler(0xffffffff8208baf0,0x524,0,0xffffffff82000bdc,0xffffffff820763c4);
+  }
+  uVar1 = (int)(piVar2 + 0x1f20714a) / 0xac;
+  if (0xff < uVar1) {
+    MyAssertHandler(0xffffffff8208baf0,0x525,0,0xffffffff8208bcf0,uVar1,0x100);
+  }
+  if (*piVar2 == 0) {
+    MyAssertHandler(0xffffffff8208baf0,0x526,0,0xffffffff82000bdc,0xffffffff8208bccc);
+  }
+  Scr_AddEntityNum(uVar1,1);
+  return;
 }
 
 
@@ -886,46 +1494,110 @@ longlong Scr_GetHudElem(undefined8 param_1)
   
   uVar1 = Scr_GetEntityRef();
   uStack_1e = (short)uVar1;
-  if (uStack_1e != 1) {
-    Scr_ParamError(param_1,0xffffffff8208bd38);
-    return 0;
+  if (uStack_1e == 1) {
+    local_20 = (ushort)((uint)uVar1 >> 0x10);
+    if (0xff < (ulonglong)local_20) {
+      MyAssertHandler(0xffffffff8208baf0,0x533,0,0xffffffff82000bdc,0xffffffff8208bd48);
+    }
+    return (ulonglong)local_20 * 0xac + -0x7c81c528;
   }
-  local_20 = (ushort)((uint)uVar1 >> 0x10);
-  if (0xff < (ulonglong)local_20) {
-                    /* WARNING: Subroutine does not return */
-    MyAssertHandler(0xffffffff8208baf0,0x533,0,0xffffffff82000bdc,0xffffffff8208bd48);
-  }
-  return (ulonglong)local_20 * 0xac + -0x7c81c528;
+  Scr_ParamError(param_1,0xffffffff8208bd38);
+  return 0;
 }
 
 
 // 0825D6320  Scr_ExecEntThread  (game/g_spawn.cpp:1340)
 
-void Scr_ExecEntThread(void)
+void Scr_ExecEntThread(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  uint uVar1;
+  int iVar3;
+  undefined8 uVar2;
+  
+  iVar3 = FUN_82a8cfd4();
+  if (iVar3 == 0) {
+    MyAssertHandler(0xffffffff8208baf0,0x53d,0,0xffffffff82000bdc,0xffffffff82002f04);
+  }
+  uVar1 = (iVar3 + 0x7c7cc0d0) / 0x270;
+  if (0x7ff < uVar1) {
+    MyAssertHandler(0xffffffff82006468,0x1b8,0,0xffffffff820712b4,uVar1,0x800);
+  }
+  if (*(ushort *)(iVar3 + 0x84) != uVar1) {
+    uVar2 = G_GetEntityIndex(iVar3);
+    MyAssertHandler(0xffffffff8208baf0,0x53e,0,0xffffffff8208bc98,*(undefined2 *)(iVar3 + 0x84),
+                    uVar2);
+  }
+  if (*(char *)(iVar3 + 0xb4) == '\0') {
+    MyAssertHandler(0xffffffff8208baf0,0x53f,0,0xffffffff8207b490,0xffffffff8208bc84,
+                    *(undefined2 *)(iVar3 + 0x84));
+  }
+  Scr_ExecEntThreadNum(*(undefined2 *)(iVar3 + 0x84),0,param_2,param_3);
+  return;
 }
 
 
 // 0825D6428  Scr_AddExecEntThread  (game/g_spawn.cpp:1350)
 
-void Scr_AddExecEntThread(void)
+void Scr_AddExecEntThread(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  uint uVar1;
+  int iVar3;
+  undefined8 uVar2;
+  
+  iVar3 = FUN_82a8cfd4();
+  if (iVar3 == 0) {
+    MyAssertHandler(0xffffffff8208baf0,0x547,0,0xffffffff82000bdc,0xffffffff82002f04);
+  }
+  uVar1 = (iVar3 + 0x7c7cc0d0) / 0x270;
+  if (0x7ff < uVar1) {
+    MyAssertHandler(0xffffffff82006468,0x1b8,0,0xffffffff820712b4,uVar1,0x800);
+  }
+  if (*(ushort *)(iVar3 + 0x84) != uVar1) {
+    uVar2 = G_GetEntityIndex(iVar3);
+    MyAssertHandler(0xffffffff8208baf0,0x548,0,0xffffffff8208bc98,*(undefined2 *)(iVar3 + 0x84),
+                    uVar2);
+  }
+  if (*(char *)(iVar3 + 0xb4) == '\0') {
+    MyAssertHandler(0xffffffff8208baf0,0x549,0,0xffffffff8207b490,0xffffffff8208bc84,
+                    *(undefined2 *)(iVar3 + 0x84));
+  }
+  Scr_AddExecEntThreadNum(*(undefined2 *)(iVar3 + 0x84),0,param_2,param_3);
+  return;
 }
 
 
 // 0825D6530  Scr_Notify  (game/g_spawn.cpp:1360)
 
-void Scr_Notify(void)
+void Scr_Notify(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  uint uVar1;
+  int iVar4;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  
+  iVar4 = FUN_82a8cfd4();
+  if (iVar4 == 0) {
+    MyAssertHandler(0xffffffff8208baf0,0x551,0,0xffffffff82000bdc,0xffffffff82002f04);
+  }
+  uVar1 = (iVar4 + 0x7c7cc0d0) / 0x270;
+  if (0x7ff < uVar1) {
+    MyAssertHandler(0xffffffff82006468,0x1b8,0,0xffffffff820712b4,uVar1,0x800);
+  }
+  if (*(ushort *)(iVar4 + 0x84) != uVar1) {
+    uVar2 = SL_ConvertToString(param_2);
+    uVar3 = G_GetEntityIndex(iVar4);
+    uVar2 = va(0xffffffff8208bd98,*(undefined2 *)(iVar4 + 0x84),uVar3,uVar2);
+    MyAssertHandler(0xffffffff8208baf0,0x552,0,0xffffffff82000fd4,0xffffffff8208bd6c,uVar2);
+  }
+  if (*(char *)(iVar4 + 0xb4) == '\0') {
+    MyAssertHandler(0xffffffff8208baf0,0x553,0,0xffffffff8207b490,0xffffffff8208bc84,
+                    *(undefined2 *)(iVar4 + 0x84));
+  }
+  Scr_NotifyNum(*(undefined2 *)(iVar4 + 0x84),0,param_2,param_3);
+  return;
 }
 
 
@@ -943,7 +1615,6 @@ void Scr_GetGenericEnt(undefined8 param_1,undefined8 param_2,ulonglong param_3)
   
   uVar3 = FUN_82a8cfb4();
   if (0x10 < uVar3) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8208baf0,0x562,0,0xffffffff8208be18,uVar3,0x11);
   }
   if ((&DAT_8208b7dc)[uVar3 * 6] != 5) {
@@ -955,7 +1626,6 @@ void Scr_GetGenericEnt(undefined8 param_1,undefined8 param_2,ulonglong param_3)
   if (0 < DAT_83828744) {
     do {
       if (puVar6[0xb4] != (&DAT_83827f38)[iVar5]) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff8208baf0,0x56b,0,0xffffffff82000bdc,0xffffffff82064d48);
       }
       if (((((&DAT_83827f38)[iVar5] != '\0') &&
@@ -972,20 +1642,16 @@ void Scr_GetGenericEnt(undefined8 param_1,undefined8 param_2,ulonglong param_3)
     if (puVar4 != (undefined1 *)0x0) {
       uVar3 = (int)(puVar4 + 0x7c7cc0d0) / 0x270;
       if (0x7ff < uVar3) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff82006468,0x1b8,0,0xffffffff820712b4,uVar3,0x800);
       }
       if (*(ushort *)(puVar4 + 0x84) != uVar3) {
-        if (uVar3 < 0x800) {
-                    /* WARNING: Subroutine does not return */
-          MyAssertHandler(0xffffffff8208baf0,0x4e6,0,0xffffffff8208bc98,
-                          *(undefined2 *)(puVar4 + 0x84),uVar3);
+        if (0x7ff < uVar3) {
+          MyAssertHandler(0xffffffff82006468,0x1b8,0,0xffffffff820712b4,uVar3,0x800);
         }
-                    /* WARNING: Subroutine does not return */
-        MyAssertHandler(0xffffffff82006468,0x1b8,0,0xffffffff820712b4,uVar3,0x800);
+        MyAssertHandler(0xffffffff8208baf0,0x4e6,0,0xffffffff8208bc98,*(undefined2 *)(puVar4 + 0x84)
+                        ,uVar3);
       }
       if (puVar4[0xb4] == '\0') {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff8208baf0,0x4e7,0,0xffffffff8207b490,0xffffffff8208bc84,
                         *(undefined2 *)(puVar4 + 0x84));
       }
@@ -1037,7 +1703,6 @@ void Scr_GetGenericEntArray(undefined8 param_1,ulonglong param_2,int param_3)
   
   uVar1 = FUN_82a8cfc0();
   if (0x10 < uVar1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8208baf0,0x5ae,0,0xffffffff8208be18,uVar1,0x11);
   }
   if ((&DAT_8208b7dc)[uVar1 * 6] != 5) {
@@ -1049,7 +1714,6 @@ void Scr_GetGenericEntArray(undefined8 param_1,ulonglong param_2,int param_3)
   if (0 < DAT_83828744) {
     do {
       if (puVar4[0xb4] != (&DAT_83827f38)[iVar3]) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff8208baf0,0x5b7,0,0xffffffff82000bdc,0xffffffff82064d48);
       }
       if (((((&DAT_83827f38)[iVar3] != '\0') &&
@@ -1088,7 +1752,6 @@ void Scr_GetEntArray(void)
     if (0 < DAT_83828744) {
       do {
         if (puVar5[0xb4] != (&DAT_83827f38)[iVar4]) {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff8208baf0,0x5e7,0,0xffffffff82000bdc,0xffffffff82064d48);
         }
         if ((&DAT_83827f38)[iVar4] != '\0') {
@@ -1136,8 +1799,93 @@ void GScr_SetDynamicEntityField(int param_1,undefined8 param_2)
 void SP_worldspawn(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar2;
+  undefined8 uVar1;
+  double dVar3;
+  double dVar4;
+  double dVar5;
+  double dVar6;
+  double dVar7;
+  char *local_90 [2];
+  float local_88;
+  float local_84;
+  float local_80 [2];
+  undefined1 auStack_78 [4];
+  undefined1 auStack_74 [4];
+  undefined1 auStack_70 [112];
+  
   FUN_82a8cfd0();
+  FUN_82a8d434();
+  G_SpawnString(0xffffffff8382878c,0x61,0xffffffff82005e90,local_90);
+  iVar2 = I_stricmp(local_90[0],0xffffffff8208c0c4);
+  if (iVar2 != 0) {
+    Com_Error(1,0xffffffff8208c090);
+  }
+  G_SpawnString(0xffffffff8382878c,0x2e2,0xffffffff82005e90,local_90);
+  if (*local_90[0] == '\0') {
+    uVar1 = 0xffffffff82005e90;
+  }
+  else {
+    uVar1 = va(0xffffffff82085af8,local_90[0],0,1000,1);
+  }
+  SV_SetConfigstring(0x818,uVar1);
+  SV_SetConfigstring(0x819,0xffffffff82005e90);
+  G_SpawnString(0xffffffff8382878c,0xfe,0xffffffff8208c08c,local_90);
+  if (DAT_842383e4 == 0) {
+    MyAssertHandler(0xffffffff8208baf0,0x65d,0,0xffffffff82000bdc,0xffffffff8208c080);
+  }
+  dVar3 = atof(local_90[0]);
+  Dvar_SetFloat((double)(float)dVar3,DAT_842383e4);
+  G_SpawnString(0xffffffff8382878c,0x2ec,0xffffffff82005e90,local_90);
+  dVar3 = 0.0;
+  dVar7 = 1.0;
+  if (*local_90[0] == '\0') {
+    SV_SetConfigstring(0x83b,0xffffffff82073a04);
+    DAT_8382cb34 = (float)dVar3;
+    dVar4 = dVar7;
+  }
+  else {
+    SV_SetConfigstring(0x83b);
+    dVar4 = atof(local_90[0]);
+    dVar5 = (double)((float)dVar4 * 0.017453292);
+    dVar4 = sin(dVar5);
+    DAT_8382cb34 = (float)dVar4;
+    dVar4 = cos(dVar5);
+  }
+  DAT_8382cb30 = (float)dVar4;
+  DAT_8396bad4 = 0x7fe;
+  Scr_SetString(0xffffffff8396bb78,DAT_839941ce);
+  Scr_SetString(0xffffffff8396bb7a,DAT_839941ce);
+  DAT_8396bb04 = 1;
+  DAT_83828736 = 1;
+  iVar2 = EntHandle__isDefined(0xffffffff8396bb54);
+  if (iVar2 != 0) {
+    MyAssertHandler(0xffffffff8208baf0,0x673,0,0xffffffff82000bdc,0xffffffff8208c04c);
+  }
+  G_SpawnString(0xffffffff8382878c,0xca3,0xffffffff82073a04,local_90);
+  dVar4 = atof(local_90[0]);
+  dVar6 = (double)(float)dVar4;
+  G_SpawnString(0xffffffff8382878c,0x2e8,0xffffffff82073a04,local_90);
+  dVar4 = atof(local_90[0]);
+  dVar5 = (double)(float)dVar4;
+  G_SpawnString(0xffffffff8382878c,0x2f7,0xffffffff82088d48,local_90);
+  dVar4 = atof(local_90[0]);
+  dVar4 = (double)(float)dVar4;
+  G_SpawnString(0xffffffff8382878c,0x2f8,0xffffffff8208c044,local_90);
+  sscanf(local_90[0],"%g %g %g",&local_88,&local_84,local_80);
+  ColorNormalize(&local_88,&local_88);
+  dVar7 = (double)((float)(dVar4 - dVar6) * (float)(dVar7 - dVar5));
+  if (-dVar7 < 0.0) {
+    dVar3 = dVar7;
+  }
+  DAT_8382cb38 = (float)((double)local_88 * dVar3);
+  DAT_8382cb3c = (float)((double)local_84 * dVar3);
+  DAT_8382cb40 = (float)((double)local_80[0] * dVar3);
+  G_SpawnString(0xffffffff8382878c,0x2f9,0xffffffff8208c03c,local_90);
+  sscanf(local_90[0],"%g %g %g",auStack_78,auStack_74,auStack_70);
+  AngleVectors(auStack_78,0xffffffff8382cb44,0,0);
+  FUN_82a8d480();
+  return;
 }
 
 
@@ -1173,7 +1921,6 @@ void G_SpawnEntitiesFromString(void)
       do {
         uVar5 = uVar4 + 1;
         if (0x7ff < (uVar5 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff8208baf0,0x2d2,0,0xffffffff82020c7c,uVar5,0x800);
         }
         if (*(char *)(iVar3 + DAT_83828740 + 0xb4) == '\0') {
@@ -1195,7 +1942,36 @@ void G_SpawnEntitiesFromString(void)
 void G_LoadStructs(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 uVar1;
+  int iVar2;
+  undefined4 local_30 [12];
+  
   FUN_82a8cfd8();
+  if (DAT_8398abd0 == 0) {
+    MyAssertHandler(0xffffffff8208baf0,0x6f4,0,0xffffffff82000bdc,0xffffffff8208c180);
+  }
+  ProfLoad_Begin(0xffffffff8208c170);
+  uVar1 = Scr_ExecThread(DAT_8398abd0,0);
+  ProfLoad_End();
+  ProfLoad_Begin(0xffffffff8208c160);
+  Scr_FreeThread(uVar1);
+  ProfLoad_End();
+  ProfLoad_Begin(0xffffffff8208c148);
+  iVar2 = G_ParseSpawnVars2(0xffffffff8382878c);
+  while (iVar2 != 0) {
+    G_SpawnString(0xffffffff8382878c,0x61,0xffffffff82005e90,local_30);
+    iVar2 = IsParentClassname(local_30[0],0xffffffff8208b710);
+    if (iVar2 != 0) {
+      ProfLoad_Begin(0xffffffff8208c138);
+      G_SpawnStruct();
+      ProfLoad_End();
+    }
+    iVar2 = G_ParseSpawnVars2(0xffffffff8382878c);
+  }
+  ProfLoad_End();
+  ProfLoad_Begin(0xffffffff8208c120);
+  G_ResetEntityParsePoint();
+  ProfLoad_End();
+  return;
 }
 

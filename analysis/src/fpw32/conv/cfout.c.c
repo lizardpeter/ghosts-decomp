@@ -5,7 +5,75 @@
 STRFLT _fltout2(_CRT_DOUBLE _Dbl,STRFLT _Flt,char *_ResultStr,size_t _SizeInBytes)
 
 {
+  int iVar1;
+  errno_t eVar2;
+  undefined8 uStack00000010;
+  undefined8 local_50;
+  ushort local_48;
+  short local_40;
+  char local_3e;
+  char acStack_3c [60];
+  
+  uStack00000010 = FUN_82a8cfdc();
+  __dtold(&local_50,&stack0x00000010);
+  iVar1 = I10_OUTPUT(local_50,(ulonglong)local_48 << 0x30,0x11,0,&local_40);
+  _Flt->flag = iVar1;
+  _Flt->decpt = (int)local_40;
+  _Flt->sign = (int)local_3e;
+  eVar2 = strcpy_s(_ResultStr,_SizeInBytes,acStack_3c);
+  if (eVar2 == 0) {
+    _Flt->mantissa = _ResultStr;
+    return _Flt;
+  }
                     /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc(_Dbl.x,_Flt,_ResultStr,_SizeInBytes);
+  _invoke_watson((wchar_t *)0x0,(wchar_t *)0x0,(wchar_t *)0x0,0,0);
+}
+
+
+// 082AA34D0  __dtold  (<external>/bt/278379/vctools/crt/src/fpw32/conv/cfout.c:62)
+
+void __dtold(ushort *param_1,uint *param_2)
+
+{
+  uint uVar1;
+  uint uVar2;
+  ushort uVar3;
+  uint uVar4;
+  ushort uVar5;
+  
+  uVar4 = 0x80000000;
+  uVar1 = *param_2;
+  uVar5 = *(ushort *)param_2 >> 4 & 0x7ff;
+  uVar2 = param_2[1];
+  uVar3 = *(ushort *)param_2 & 0x8000;
+  if (uVar5 == 0) {
+    if (((uVar1 & 0xfffff) == 0) && (uVar2 == 0)) {
+      *param_1 = uVar3;
+      param_1[1] = 0;
+      param_1[2] = 0;
+      param_1[3] = 0;
+      param_1[4] = 0;
+      return;
+    }
+    uVar5 = 0x3c01;
+    uVar4 = 0;
+  }
+  else if (uVar5 == 0x7ff) {
+    uVar5 = 0x7fff;
+  }
+  else {
+    uVar5 = uVar5 + 0x3c00;
+  }
+  *(uint *)(param_1 + 3) = uVar2 << 0xb;
+  *(uint *)(param_1 + 1) = uVar2 >> 0x15 | (uVar1 & 0xfffff) << 0xb | uVar4;
+  for (; uVar4 == 0; uVar4 = uVar4 & 0x40000000) {
+    uVar1 = *(uint *)(param_1 + 3);
+    uVar4 = *(uint *)(param_1 + 1);
+    *(uint *)(param_1 + 3) = uVar1 << 1;
+    *(uint *)(param_1 + 1) = uVar1 >> 0x1f | uVar4 << 1;
+    uVar5 = uVar5 - 1;
+  }
+  *param_1 = uVar3 | uVar5;
+  return;
 }
 

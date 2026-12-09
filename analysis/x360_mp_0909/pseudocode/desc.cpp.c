@@ -103,11 +103,231 @@ LAB_82bd6a58:
 
 // 082BD6A98  GetTextureDesc  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/xgraphics/misc/desc.cpp:137)
 
-void GetTextureDesc(void)
+void GetTextureDesc(undefined8 param_1,ulonglong param_2,int *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  byte bVar1;
+  uint uVar2;
+  uint uVar3;
+  uint *puVar4;
+  int iVar5;
+  ulonglong uVar6;
+  uint *puVar7;
+  ulonglong uVar8;
+  uint local_140;
+  uint local_13c;
+  int local_138;
+  int local_134;
+  int local_130;
+  uint local_12c;
+  undefined1 auStack_128 [8];
+  int local_120 [4];
+  int local_110;
+  int local_10c;
+  int local_108;
+  int local_100 [4];
+  int local_f0;
+  int local_ec;
+  int local_e8;
+  int local_e0 [4];
+  int local_d0;
+  int local_c8;
+  int local_c4;
+  uint local_c0 [4];
+  int local_b0;
+  int local_a8;
+  int local_a4;
+  int local_a0 [4];
+  int local_90;
+  int local_88;
+  int local_84;
+  int local_80 [4];
+  int local_70;
+  int local_68;
+  int local_64;
+  int local_60 [4];
+  int local_50;
+  int local_48;
+  
+  puVar4 = (uint *)FUN_82c7e520();
+  local_138 = 0;
+  iVar5 = D3DResource_GetType();
+  *param_3 = iVar5;
+  uVar6 = param_2;
+  puVar7 = puVar4;
+  if (iVar5 == 3) {
+    D3DTexture_GetLevelDesc(puVar4,param_2,local_a0);
+    param_3[3] = 1;
+    local_70 = local_90;
+    local_80[0] = local_a0[0];
+    local_10c = local_84;
+    local_48 = local_88;
+LAB_82bd6cd8:
+    param_3[0xe] = local_70;
+    param_3[4] = local_80[0];
+LAB_82bd6ce0:
+    param_3[2] = local_10c;
+  }
+  else {
+    if (iVar5 == 4) {
+      D3DSurface_GetDesc(puVar4,local_c0);
+      param_3[3] = 1;
+      param_3[0xe] = local_b0;
+      param_3[1] = local_a8;
+      param_3[2] = local_a4;
+      param_3[4] = local_c0[0];
+      if ((*puVar4 & 0x40000000) == 0) {
+        bVar1 = (&DAT_820d8128)[local_c0[0] & 0x3f];
+        param_3[8] = local_a8;
+        param_3[9] = local_a4;
+        param_3[10] = 1;
+        uVar2 = (uint)(bVar1 >> 3);
+        param_3[7] = (uint)bVar1;
+        param_3[0xb] = uVar2;
+        param_3[5] = (puVar4[6] & 0x3fff) * uVar2;
+        uVar2 = puVar4[0xb];
+        param_3[0xc] = 0;
+        param_3[0xd] = 1;
+        param_3[6] = uVar2;
+        return;
+      }
+      puVar7 = (uint *)puVar4[6];
+      uVar6 = (ulonglong)(puVar4[7] >> 0x1c);
+      goto LAB_82bd6ce8;
+    }
+    if (iVar5 == 0x10) {
+      D3DVolume_GetDesc(puVar4,local_100);
+      param_3[0xe] = 0;
+      param_3[3] = local_e8;
+      param_3[4] = local_100[0];
+      param_3[1] = local_f0;
+      param_3[2] = local_ec;
+      puVar7 = (uint *)puVar4[6];
+      uVar6 = (ulonglong)(puVar4[7] >> 0x1c);
+      goto LAB_82bd6ce8;
+    }
+    if (iVar5 == 0x11) {
+      D3DVolumeTexture_GetLevelDesc(puVar4,param_2,local_120);
+      param_3[0xe] = 0;
+      param_3[3] = local_108;
+      param_3[4] = local_120[0];
+      local_48 = local_110;
+      goto LAB_82bd6ce0;
+    }
+    if (iVar5 == 0x12) {
+      D3DCubeTexture_GetLevelDesc(puVar4,param_2,local_e0);
+      param_3[1] = local_c8;
+      param_3[2] = local_c4;
+      param_3[3] = puVar4[9] >> 0x1a;
+      param_3[4] = local_e0[0];
+      param_3[0xe] = local_d0;
+      goto LAB_82bd6ce8;
+    }
+    if (iVar5 == 0x13) {
+      D3DArrayTexture_GetLevelDesc(puVar4,param_2,local_80);
+      param_3[3] = 1;
+      local_10c = local_64;
+      local_48 = local_68;
+      goto LAB_82bd6cd8;
+    }
+    if (iVar5 != 0x14) {
+      return;
+    }
+    D3DLineTexture_GetLevelDesc(puVar4,param_2,local_60);
+    param_3[2] = 1;
+    param_3[3] = 1;
+    param_3[4] = local_60[0];
+    param_3[0xe] = local_50;
+  }
+  param_3[1] = local_48;
+LAB_82bd6ce8:
+  bVar1 = (&DAT_820d8128)[param_3[4] & 0x3fU];
+  param_3[0xd] = 0;
+  param_3[7] = (uint)bVar1;
+  D3D__BlockSizeOfGpuFormat(param_3[4] & 0x3fU,&local_12c,&local_140);
+  GetSurfaceLayout(&local_134,&local_13c,&local_130,&local_138,puVar7,uVar6);
+  uVar2 = local_140;
+  uVar8 = (ulonglong)local_140;
+  if ((((((uVar6 & 0xffffffff) == 0) && (uVar3 = puVar7[0xc], (uVar3 & 0x600) == 0x200)) &&
+       ((puVar7[7] & 0x80000000) == 0)) &&
+      (((puVar7[8] & 0x400) == 0 && ((uVar3 & 0xfffff000) == 0)))) &&
+     (((uVar3 & 0x800) == 0 && ((puVar7[10] & 0x80000000) == 0)))) {
+    D3D__GetTextureDimensions(puVar7,auStack_128,&local_140,&local_13c);
+    local_13c = (local_140 + uVar2) - 1 & ~(uVar2 - 1);
+  }
+  iVar5 = (int)(((longlong)param_3[7] * (longlong)local_134 & 0xffffffffU) >> 3);
+  param_3[5] = iVar5;
+  param_3[6] = iVar5 * local_13c;
+  if ((((local_130 != 0) || (1 < (param_2 & 0xffffffff))) ||
+      (iVar5 = D3DResource_GetType(puVar7), iVar5 != 3)) &&
+     (iVar5 = D3DResource_GetType(puVar7), iVar5 != 0x11)) {
+    param_3[6] = param_3[6] + 0xfffU & 0xfffff000;
+  }
+  param_3[0xc] = (int)(puVar7[10] << 0xd | puVar7[10] >> 0x13) >> 0x1a;
+  if (local_130 != 0) {
+    param_3[0xd] = param_3[0xd] | 1;
+  }
+  if (local_138 != 0) {
+    param_3[0xd] = param_3[0xd] | 2;
+  }
+  if ((puVar7[10] & 0x80000000) != 0) {
+    param_3[0xd] = param_3[0xd] | 8;
+  }
+  trapWord(6,uVar8,0);
+  trapWord(6,(ulonglong)local_12c,0);
+  param_3[10] = param_3[3];
+  param_3[8] = (int)((((ulonglong)(uint)param_3[1] + (ulonglong)local_12c) - 1 & 0xffffffff) /
+                    (ulonglong)local_12c);
+  param_3[5] = param_3[5] * uVar2;
+  param_3[9] = (int)((((uint)param_3[2] + uVar8) - 1 & 0xffffffff) / uVar8);
+  param_3[0xb] = param_3[7] * local_12c * uVar2 >> 3;
+  return;
+}
+
+
+// 082BD6778  XGGetMipLevelOffset  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/xgraphics/misc/desc.cpp:379)
+
+undefined4 XGGetMipLevelOffset(void *param_1,undefined8 param_2,undefined8 param_3)
+
+{
+  undefined4 local_70;
+  undefined1 auStack_64 [4];
+  undefined1 auStack_60 [4];
+  undefined1 auStack_5c [4];
+  undefined1 auStack_58 [4];
+  undefined1 auStack_54 [4];
+  undefined1 auStack_50 [32];
+  uint local_30;
+  uint local_20;
+  
+  memcpy(auStack_50,param_1,0x34);
+  local_30 = local_30 & 0xfff;
+  local_20 = local_20 & 0xfff;
+  D3D__FindSurfaceWithinTexture
+            (auStack_50,param_2,param_3,auStack_54,auStack_58,auStack_5c,auStack_60,auStack_64);
+  return local_70;
+}
+
+
+// 082BD6ED0  XGGetMipTailBaseLevel  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/xgraphics/misc/desc.cpp:500)
+
+ulonglong XGGetMipTailBaseLevel(int param_1,int param_2,int param_3)
+
+{
+  int iVar1;
+  ulonglong uVar2;
+  longlong lVar3;
+  longlong lVar4;
+  
+  uVar2 = (ulonglong)(param_3 == 0) ^ 1;
+  iVar1 = (int)(uVar2 << 1);
+  lVar4 = (uVar2 - LZCOUNT((param_1 - iVar1) + -1)) + 0x20;
+  lVar3 = (uVar2 - LZCOUNT((param_2 - iVar1) + -1)) + 0x20;
+  if ((int)lVar3 <= (int)lVar4) {
+    lVar4 = lVar3;
+  }
+  uVar2 = lVar4 - 4;
+  return (((uVar2 & 0xffffffff) >> 0x1f) - 1) + (ulonglong)(uVar2 == 0) & uVar2;
 }
 
 

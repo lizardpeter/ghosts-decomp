@@ -48,6 +48,43 @@ longlong HistogramDataFull<64>__GetHistogram(longlong param_1)
 }
 
 
+// 08277E318  HistogramDataFull<353>::GetHistogram  (qcommon/netfield_histogram.cpp:33)
+
+longlong HistogramDataFull<353>__GetHistogram(longlong param_1)
+
+{
+  return param_1 + 0x28;
+}
+
+
+// 08277CDA0  HistogramData::AddPacketBitCost  (qcommon/netfield_histogram.cpp:51)
+
+void HistogramData__AddPacketBitCost(undefined8 param_1,int param_2,ulonglong param_3)
+
+{
+  int iVar1;
+  int iVar2;
+  
+  iVar1 = FUN_82c7e52c();
+  if (((ulonglong)*(uint *)(iVar1 + 0x24) != (param_3 & 0xffffffff)) &&
+     (*(uint *)(iVar1 + 0x24) != 0)) {
+    MyAssertHandler(0xffffffff820e69b0,0x34,0,0xffffffff82000c0c,0xffffffff820e6a5c);
+  }
+  *(int *)(iVar1 + 4) = *(int *)(iVar1 + 4) + param_2;
+  *(int *)(iVar1 + 8) = *(int *)(iVar1 + 8) + 1;
+  iVar2 = *(int *)(iVar1 + 0x18);
+  if (*(int *)(iVar1 + 0x18) < param_2) {
+    iVar2 = param_2;
+  }
+  *(int *)(iVar1 + 0x18) = iVar2;
+  if (*(int *)(iVar1 + 0x24) == 0) {
+    *(int *)(iVar1 + 0x24) = (int)param_3;
+  }
+  *(int *)(iVar1 + 0x20) = *(int *)(iVar1 + 0x20) + param_2;
+  return;
+}
+
+
 // 08277CE40  HistogramData::FinishSendFrameCostAccumulation  (qcommon/netfield_histogram.cpp:72)
 
 void HistogramData__FinishSendFrameCostAccumulation(int param_1)
@@ -126,8 +163,8 @@ void NetFieldHistogram_Push(int param_1)
   
   iVar1 = DAT_83cfdae0;
   if ((DAT_83cfdadc != 0) && (iVar1 = param_1, DAT_83cfdae0 != 0)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820e69b0,0x74,0,0xffffffff82000c0c,0xffffffff820e6a0c);
+    iVar1 = param_1;
   }
   DAT_83cfdae0 = iVar1;
   return;
@@ -154,7 +191,6 @@ void NetFieldHistogram_AddSentField(int param_1)
   
   if (DAT_83cfdae0 != (undefined4 *)0x0) {
     if (DAT_83cfdadc == 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff820e69b0,0x82,0,0xffffffff82000c0c,0xffffffff820e6a20);
     }
     iVar1 = (**(code **)*DAT_83cfdae0)();
@@ -167,11 +203,32 @@ void NetFieldHistogram_AddSentField(int param_1)
 
 // 08277CEB8  NetFieldHistogram_AddPacketCost  (qcommon/netfield_histogram.cpp:136)
 
-void NetFieldHistogram_AddPacketCost(void)
+void NetFieldHistogram_AddPacketCost(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined8 uVar1;
+  
+  uVar1 = FUN_82c7e52c();
+  if (DAT_83cfdae0 != 0) {
+    if (DAT_83cfdadc == 0) {
+      MyAssertHandler(0xffffffff820e69b0,0x8b,0,0xffffffff82000c0c,0xffffffff820e6a20);
+    }
+    HistogramData__AddPacketBitCost(DAT_83cfdae0,uVar1,param_2);
+  }
+  return;
+}
+
+
+// 08277CBB0  NetFieldHistogram_StartTracking  (qcommon/netfield_histogram.cpp:145)
+
+void NetFieldHistogram_StartTracking(void)
+
+{
+  if (DAT_83cfdadc != 0) {
+    MyAssertHandler(0xffffffff820e69b0,0x92,0,0xffffffff82000c0c,0xffffffff820e6a30);
+  }
+  DAT_83cfdadc = 1;
+  return;
 }
 
 
@@ -184,342 +241,323 @@ void NetFieldHistogram_StopTracking(void)
   uint uVar2;
   int iVar3;
   
-  if (DAT_83cfdadc != 0) {
-    iVar1 = 0;
-    do {
-      if ((&DAT_83cfddd4)[iVar1 * 0x94] != 0) {
-        uVar2 = (&DAT_83cfddd0)[iVar1 * 0x94];
-        (&DAT_83cfddbc)[iVar1 * 0x94] = uVar2 + (&DAT_83cfddbc)[iVar1 * 0x94];
-        (&DAT_83cfddc0)[iVar1 * 0x94] = (&DAT_83cfddc0)[iVar1 * 0x94] + 1;
-        (&DAT_83cfddc4)[iVar1 * 0x94] = ((float)uVar2 + (float)(&DAT_83cfddc4)[iVar1 * 0x94]) * 0.5;
-        if ((int)uVar2 <= (int)(&DAT_83cfddcc)[iVar1 * 0x94]) {
-          uVar2 = (&DAT_83cfddcc)[iVar1 * 0x94];
-        }
-        (&DAT_83cfddcc)[iVar1 * 0x94] = uVar2;
-        (&DAT_83cfddd0)[iVar1 * 0x94] = 0;
-        (&DAT_83cfddd4)[iVar1 * 0x94] = 0;
-      }
-      if ((&DAT_83cfdefc)[iVar1 * 0x94] != 0) {
-        uVar2 = (&DAT_83cfdef8)[iVar1 * 0x94];
-        (&DAT_83cfdee4)[iVar1 * 0x94] = uVar2 + (&DAT_83cfdee4)[iVar1 * 0x94];
-        (&DAT_83cfdee8)[iVar1 * 0x94] = (&DAT_83cfdee8)[iVar1 * 0x94] + 1;
-        (&DAT_83cfdeec)[iVar1 * 0x94] = ((float)uVar2 + (float)(&DAT_83cfdeec)[iVar1 * 0x94]) * 0.5;
-        if ((int)uVar2 <= (int)(&DAT_83cfdef4)[iVar1 * 0x94]) {
-          uVar2 = (&DAT_83cfdef4)[iVar1 * 0x94];
-        }
-        (&DAT_83cfdef4)[iVar1 * 0x94] = uVar2;
-        (&DAT_83cfdef8)[iVar1 * 0x94] = 0;
-        (&DAT_83cfdefc)[iVar1 * 0x94] = 0;
-      }
-      if ((&DAT_83cfe024)[iVar1 * 0x94] != 0) {
-        (&DAT_83cfe00c)[iVar1 * 0x94] =
-             (&DAT_83cfe00c)[iVar1 * 0x94] + (&DAT_83cfe020)[iVar1 * 0x94];
-        (&DAT_83cfe010)[iVar1 * 0x94] = (&DAT_83cfe010)[iVar1 * 0x94] + 1;
-        (&DAT_83cfe014)[iVar1 * 0x94] =
-             ((float)(uint)(&DAT_83cfe020)[iVar1 * 0x94] + (float)(&DAT_83cfe014)[iVar1 * 0x94]) *
-             0.5;
-        iVar3 = (&DAT_83cfe020)[iVar1 * 0x94];
-        if ((int)(&DAT_83cfe020)[iVar1 * 0x94] <= (int)(&DAT_83cfe01c)[iVar1 * 0x94]) {
-          iVar3 = (&DAT_83cfe01c)[iVar1 * 0x94];
-        }
-        (&DAT_83cfe01c)[iVar1 * 0x94] = iVar3;
-        (&DAT_83cfe020)[iVar1 * 0x94] = 0;
-        (&DAT_83cfe024)[iVar1 * 0x94] = 0;
-      }
-      if ((&DAT_83cfe14c)[iVar1 * 0x94] != 0) {
-        (&DAT_83cfe134)[iVar1 * 0x94] =
-             (&DAT_83cfe148)[iVar1 * 0x94] + (&DAT_83cfe134)[iVar1 * 0x94];
-        (&DAT_83cfe138)[iVar1 * 0x94] = (&DAT_83cfe138)[iVar1 * 0x94] + 1;
-        (&DAT_83cfe13c)[iVar1 * 0x94] =
-             ((float)(uint)(&DAT_83cfe148)[iVar1 * 0x94] + (float)(&DAT_83cfe13c)[iVar1 * 0x94]) *
-             0.5;
-        iVar3 = (&DAT_83cfe148)[iVar1 * 0x94];
-        if ((int)(&DAT_83cfe148)[iVar1 * 0x94] <= (int)(&DAT_83cfe144)[iVar1 * 0x94]) {
-          iVar3 = (&DAT_83cfe144)[iVar1 * 0x94];
-        }
-        (&DAT_83cfe144)[iVar1 * 0x94] = iVar3;
-        (&DAT_83cfe148)[iVar1 * 0x94] = 0;
-        (&DAT_83cfe14c)[iVar1 * 0x94] = 0;
-      }
-      if ((&DAT_83cfe274)[iVar1 * 0x94] != 0) {
-        (&DAT_83cfe25c)[iVar1 * 0x94] =
-             (&DAT_83cfe25c)[iVar1 * 0x94] + (&DAT_83cfe270)[iVar1 * 0x94];
-        (&DAT_83cfe260)[iVar1 * 0x94] = (&DAT_83cfe260)[iVar1 * 0x94] + 1;
-        (&DAT_83cfe264)[iVar1 * 0x94] =
-             ((float)(uint)(&DAT_83cfe270)[iVar1 * 0x94] + (float)(&DAT_83cfe264)[iVar1 * 0x94]) *
-             0.5;
-        iVar3 = (&DAT_83cfe270)[iVar1 * 0x94];
-        if ((int)(&DAT_83cfe270)[iVar1 * 0x94] <= (int)(&DAT_83cfe26c)[iVar1 * 0x94]) {
-          iVar3 = (&DAT_83cfe26c)[iVar1 * 0x94];
-        }
-        (&DAT_83cfe26c)[iVar1 * 0x94] = iVar3;
-        (&DAT_83cfe270)[iVar1 * 0x94] = 0;
-        (&DAT_83cfe274)[iVar1 * 0x94] = 0;
-      }
-      if ((&DAT_83cfe39c)[iVar1 * 0x94] != 0) {
-        (&DAT_83cfe384)[iVar1 * 0x94] =
-             (&DAT_83cfe398)[iVar1 * 0x94] + (&DAT_83cfe384)[iVar1 * 0x94];
-        (&DAT_83cfe388)[iVar1 * 0x94] = (&DAT_83cfe388)[iVar1 * 0x94] + 1;
-        (&DAT_83cfe38c)[iVar1 * 0x94] =
-             ((float)(uint)(&DAT_83cfe398)[iVar1 * 0x94] + (float)(&DAT_83cfe38c)[iVar1 * 0x94]) *
-             0.5;
-        iVar3 = (&DAT_83cfe398)[iVar1 * 0x94];
-        if ((int)(&DAT_83cfe398)[iVar1 * 0x94] <= (int)(&DAT_83cfe394)[iVar1 * 0x94]) {
-          iVar3 = (&DAT_83cfe394)[iVar1 * 0x94];
-        }
-        (&DAT_83cfe394)[iVar1 * 0x94] = iVar3;
-        (&DAT_83cfe398)[iVar1 * 0x94] = 0;
-        (&DAT_83cfe39c)[iVar1 * 0x94] = 0;
-      }
-      if ((&DAT_83cfe4c4)[iVar1 * 0x94] != 0) {
-        (&DAT_83cfe4ac)[iVar1 * 0x94] =
-             (&DAT_83cfe4ac)[iVar1 * 0x94] + (&DAT_83cfe4c0)[iVar1 * 0x94];
-        (&DAT_83cfe4b0)[iVar1 * 0x94] = (&DAT_83cfe4b0)[iVar1 * 0x94] + 1;
-        (&DAT_83cfe4b4)[iVar1 * 0x94] =
-             ((float)(uint)(&DAT_83cfe4c0)[iVar1 * 0x94] + (float)(&DAT_83cfe4b4)[iVar1 * 0x94]) *
-             0.5;
-        iVar3 = (&DAT_83cfe4c0)[iVar1 * 0x94];
-        if ((int)(&DAT_83cfe4c0)[iVar1 * 0x94] <= (int)(&DAT_83cfe4bc)[iVar1 * 0x94]) {
-          iVar3 = (&DAT_83cfe4bc)[iVar1 * 0x94];
-        }
-        (&DAT_83cfe4bc)[iVar1 * 0x94] = iVar3;
-        (&DAT_83cfe4c0)[iVar1 * 0x94] = 0;
-        (&DAT_83cfe4c4)[iVar1 * 0x94] = 0;
-      }
-      if ((&DAT_83cfe5ec)[iVar1 * 0x94] != 0) {
-        (&DAT_83cfe5d4)[iVar1 * 0x94] =
-             (&DAT_83cfe5e8)[iVar1 * 0x94] + (&DAT_83cfe5d4)[iVar1 * 0x94];
-        (&DAT_83cfe5d8)[iVar1 * 0x94] = (&DAT_83cfe5d8)[iVar1 * 0x94] + 1;
-        (&DAT_83cfe5dc)[iVar1 * 0x94] =
-             ((float)(uint)(&DAT_83cfe5e8)[iVar1 * 0x94] + (float)(&DAT_83cfe5dc)[iVar1 * 0x94]) *
-             0.5;
-        iVar3 = (&DAT_83cfe5e8)[iVar1 * 0x94];
-        if ((int)(&DAT_83cfe5e8)[iVar1 * 0x94] <= (int)(&DAT_83cfe5e4)[iVar1 * 0x94]) {
-          iVar3 = (&DAT_83cfe5e4)[iVar1 * 0x94];
-        }
-        (&DAT_83cfe5e4)[iVar1 * 0x94] = iVar3;
-        (&DAT_83cfe5e8)[iVar1 * 0x94] = 0;
-        (&DAT_83cfe5ec)[iVar1 * 0x94] = 0;
-      }
-      if ((&DAT_83cfe714)[iVar1 * 0x94] != 0) {
-        (&DAT_83cfe6fc)[iVar1 * 0x94] =
-             (&DAT_83cfe6fc)[iVar1 * 0x94] + (&DAT_83cfe710)[iVar1 * 0x94];
-        (&DAT_83cfe700)[iVar1 * 0x94] = (&DAT_83cfe700)[iVar1 * 0x94] + 1;
-        (&DAT_83cfe704)[iVar1 * 0x94] =
-             ((float)(uint)(&DAT_83cfe710)[iVar1 * 0x94] + (float)(&DAT_83cfe704)[iVar1 * 0x94]) *
-             0.5;
-        iVar3 = (&DAT_83cfe710)[iVar1 * 0x94];
-        if ((int)(&DAT_83cfe710)[iVar1 * 0x94] <= (int)(&DAT_83cfe70c)[iVar1 * 0x94]) {
-          iVar3 = (&DAT_83cfe70c)[iVar1 * 0x94];
-        }
-        (&DAT_83cfe70c)[iVar1 * 0x94] = iVar3;
-        (&DAT_83cfe710)[iVar1 * 0x94] = 0;
-        (&DAT_83cfe714)[iVar1 * 0x94] = 0;
-      }
-      if ((&DAT_83cfe83c)[iVar1 * 0x94] != 0) {
-        (&DAT_83cfe824)[iVar1 * 0x94] =
-             (&DAT_83cfe838)[iVar1 * 0x94] + (&DAT_83cfe824)[iVar1 * 0x94];
-        (&DAT_83cfe828)[iVar1 * 0x94] = (&DAT_83cfe828)[iVar1 * 0x94] + 1;
-        (&DAT_83cfe82c)[iVar1 * 0x94] =
-             ((float)(uint)(&DAT_83cfe838)[iVar1 * 0x94] + (float)(&DAT_83cfe82c)[iVar1 * 0x94]) *
-             0.5;
-        iVar3 = (&DAT_83cfe838)[iVar1 * 0x94];
-        if ((int)(&DAT_83cfe838)[iVar1 * 0x94] <= (int)(&DAT_83cfe834)[iVar1 * 0x94]) {
-          iVar3 = (&DAT_83cfe834)[iVar1 * 0x94];
-        }
-        (&DAT_83cfe834)[iVar1 * 0x94] = iVar3;
-        (&DAT_83cfe838)[iVar1 * 0x94] = 0;
-        (&DAT_83cfe83c)[iVar1 * 0x94] = 0;
-      }
-      if ((&DAT_83cfe964)[iVar1 * 0x94] != 0) {
-        (&DAT_83cfe94c)[iVar1 * 0x94] =
-             (&DAT_83cfe94c)[iVar1 * 0x94] + (&DAT_83cfe960)[iVar1 * 0x94];
-        (&DAT_83cfe950)[iVar1 * 0x94] = (&DAT_83cfe950)[iVar1 * 0x94] + 1;
-        (&DAT_83cfe954)[iVar1 * 0x94] =
-             ((float)(uint)(&DAT_83cfe960)[iVar1 * 0x94] + (float)(&DAT_83cfe954)[iVar1 * 0x94]) *
-             0.5;
-        iVar3 = (&DAT_83cfe960)[iVar1 * 0x94];
-        if ((int)(&DAT_83cfe960)[iVar1 * 0x94] <= (int)(&DAT_83cfe95c)[iVar1 * 0x94]) {
-          iVar3 = (&DAT_83cfe95c)[iVar1 * 0x94];
-        }
-        (&DAT_83cfe95c)[iVar1 * 0x94] = iVar3;
-        (&DAT_83cfe960)[iVar1 * 0x94] = 0;
-        (&DAT_83cfe964)[iVar1 * 0x94] = 0;
-      }
-      if ((&DAT_83cfea8c)[iVar1 * 0x94] != 0) {
-        (&DAT_83cfea74)[iVar1 * 0x94] =
-             (&DAT_83cfea88)[iVar1 * 0x94] + (&DAT_83cfea74)[iVar1 * 0x94];
-        (&DAT_83cfea78)[iVar1 * 0x94] = (&DAT_83cfea78)[iVar1 * 0x94] + 1;
-        (&DAT_83cfea7c)[iVar1 * 0x94] =
-             ((float)(uint)(&DAT_83cfea88)[iVar1 * 0x94] + (float)(&DAT_83cfea7c)[iVar1 * 0x94]) *
-             0.5;
-        iVar3 = (&DAT_83cfea88)[iVar1 * 0x94];
-        if ((int)(&DAT_83cfea88)[iVar1 * 0x94] <= (int)(&DAT_83cfea84)[iVar1 * 0x94]) {
-          iVar3 = (&DAT_83cfea84)[iVar1 * 0x94];
-        }
-        (&DAT_83cfea84)[iVar1 * 0x94] = iVar3;
-        (&DAT_83cfea88)[iVar1 * 0x94] = 0;
-        (&DAT_83cfea8c)[iVar1 * 0x94] = 0;
-      }
-      if ((&DAT_83cfebb4)[iVar1 * 0x94] != 0) {
-        (&DAT_83cfeb9c)[iVar1 * 0x94] =
-             (&DAT_83cfeb9c)[iVar1 * 0x94] + (&DAT_83cfebb0)[iVar1 * 0x94];
-        (&DAT_83cfeba0)[iVar1 * 0x94] = (&DAT_83cfeba0)[iVar1 * 0x94] + 1;
-        (&DAT_83cfeba4)[iVar1 * 0x94] =
-             ((float)(uint)(&DAT_83cfebb0)[iVar1 * 0x94] + (float)(&DAT_83cfeba4)[iVar1 * 0x94]) *
-             0.5;
-        iVar3 = (&DAT_83cfebb0)[iVar1 * 0x94];
-        if ((int)(&DAT_83cfebb0)[iVar1 * 0x94] <= (int)(&DAT_83cfebac)[iVar1 * 0x94]) {
-          iVar3 = (&DAT_83cfebac)[iVar1 * 0x94];
-        }
-        (&DAT_83cfebac)[iVar1 * 0x94] = iVar3;
-        (&DAT_83cfebb0)[iVar1 * 0x94] = 0;
-        (&DAT_83cfebb4)[iVar1 * 0x94] = 0;
-      }
-      if ((&DAT_83cfecdc)[iVar1 * 0x94] != 0) {
-        (&DAT_83cfecc4)[iVar1 * 0x94] =
-             (&DAT_83cfecd8)[iVar1 * 0x94] + (&DAT_83cfecc4)[iVar1 * 0x94];
-        (&DAT_83cfecc8)[iVar1 * 0x94] = (&DAT_83cfecc8)[iVar1 * 0x94] + 1;
-        (&DAT_83cfeccc)[iVar1 * 0x94] =
-             ((float)(uint)(&DAT_83cfecd8)[iVar1 * 0x94] + (float)(&DAT_83cfeccc)[iVar1 * 0x94]) *
-             0.5;
-        iVar3 = (&DAT_83cfecd8)[iVar1 * 0x94];
-        if ((int)(&DAT_83cfecd8)[iVar1 * 0x94] <= (int)(&DAT_83cfecd4)[iVar1 * 0x94]) {
-          iVar3 = (&DAT_83cfecd4)[iVar1 * 0x94];
-        }
-        (&DAT_83cfecd4)[iVar1 * 0x94] = iVar3;
-        (&DAT_83cfecd8)[iVar1 * 0x94] = 0;
-        (&DAT_83cfecdc)[iVar1 * 0x94] = 0;
-      }
-      if ((&DAT_83cfee04)[iVar1 * 0x94] != 0) {
-        (&DAT_83cfedec)[iVar1 * 0x94] =
-             (&DAT_83cfedec)[iVar1 * 0x94] + (&DAT_83cfee00)[iVar1 * 0x94];
-        (&DAT_83cfedf0)[iVar1 * 0x94] = (&DAT_83cfedf0)[iVar1 * 0x94] + 1;
-        (&DAT_83cfedf4)[iVar1 * 0x94] =
-             ((float)(uint)(&DAT_83cfee00)[iVar1 * 0x94] + (float)(&DAT_83cfedf4)[iVar1 * 0x94]) *
-             0.5;
-        iVar3 = (&DAT_83cfee00)[iVar1 * 0x94];
-        if ((int)(&DAT_83cfee00)[iVar1 * 0x94] <= (int)(&DAT_83cfedfc)[iVar1 * 0x94]) {
-          iVar3 = (&DAT_83cfedfc)[iVar1 * 0x94];
-        }
-        (&DAT_83cfedfc)[iVar1 * 0x94] = iVar3;
-        (&DAT_83cfee00)[iVar1 * 0x94] = 0;
-        (&DAT_83cfee04)[iVar1 * 0x94] = 0;
-      }
-      if ((&DAT_83cfef2c)[iVar1 * 0x94] != 0) {
-        (&DAT_83cfef14)[iVar1 * 0x94] =
-             (&DAT_83cfef28)[iVar1 * 0x94] + (&DAT_83cfef14)[iVar1 * 0x94];
-        (&DAT_83cfef18)[iVar1 * 0x94] = (&DAT_83cfef18)[iVar1 * 0x94] + 1;
-        (&DAT_83cfef1c)[iVar1 * 0x94] =
-             ((float)(uint)(&DAT_83cfef28)[iVar1 * 0x94] + (float)(&DAT_83cfef1c)[iVar1 * 0x94]) *
-             0.5;
-        iVar3 = (&DAT_83cfef28)[iVar1 * 0x94];
-        if ((int)(&DAT_83cfef28)[iVar1 * 0x94] <= (int)(&DAT_83cfef24)[iVar1 * 0x94]) {
-          iVar3 = (&DAT_83cfef24)[iVar1 * 0x94];
-        }
-        (&DAT_83cfef24)[iVar1 * 0x94] = iVar3;
-        (&DAT_83cfef28)[iVar1 * 0x94] = 0;
-        (&DAT_83cfef2c)[iVar1 * 0x94] = 0;
-      }
-      if ((&DAT_83cff054)[iVar1 * 0x94] != 0) {
-        (&DAT_83cff03c)[iVar1 * 0x94] =
-             (&DAT_83cff03c)[iVar1 * 0x94] + (&DAT_83cff050)[iVar1 * 0x94];
-        (&DAT_83cff040)[iVar1 * 0x94] = (&DAT_83cff040)[iVar1 * 0x94] + 1;
-        (&DAT_83cff044)[iVar1 * 0x94] =
-             ((float)(uint)(&DAT_83cff050)[iVar1 * 0x94] + (float)(&DAT_83cff044)[iVar1 * 0x94]) *
-             0.5;
-        iVar3 = (&DAT_83cff050)[iVar1 * 0x94];
-        if ((int)(&DAT_83cff050)[iVar1 * 0x94] <= (int)(&DAT_83cff04c)[iVar1 * 0x94]) {
-          iVar3 = (&DAT_83cff04c)[iVar1 * 0x94];
-        }
-        (&DAT_83cff04c)[iVar1 * 0x94] = iVar3;
-        (&DAT_83cff050)[iVar1 * 0x94] = 0;
-        (&DAT_83cff054)[iVar1 * 0x94] = 0;
-      }
-      if ((&DAT_83cff17c)[iVar1 * 0x94] != 0) {
-        (&DAT_83cff164)[iVar1 * 0x94] =
-             (&DAT_83cff178)[iVar1 * 0x94] + (&DAT_83cff164)[iVar1 * 0x94];
-        (&DAT_83cff168)[iVar1 * 0x94] = (&DAT_83cff168)[iVar1 * 0x94] + 1;
-        (&DAT_83cff16c)[iVar1 * 0x94] =
-             ((float)(uint)(&DAT_83cff178)[iVar1 * 0x94] + (float)(&DAT_83cff16c)[iVar1 * 0x94]) *
-             0.5;
-        iVar3 = (&DAT_83cff178)[iVar1 * 0x94];
-        if ((int)(&DAT_83cff178)[iVar1 * 0x94] <= (int)(&DAT_83cff174)[iVar1 * 0x94]) {
-          iVar3 = (&DAT_83cff174)[iVar1 * 0x94];
-        }
-        (&DAT_83cff174)[iVar1 * 0x94] = iVar3;
-        (&DAT_83cff178)[iVar1 * 0x94] = 0;
-        (&DAT_83cff17c)[iVar1 * 0x94] = 0;
-      }
-      if ((&DAT_83cff2a4)[iVar1 * 0x94] != 0) {
-        (&DAT_83cff28c)[iVar1 * 0x94] =
-             (&DAT_83cff28c)[iVar1 * 0x94] + (&DAT_83cff2a0)[iVar1 * 0x94];
-        (&DAT_83cff290)[iVar1 * 0x94] = (&DAT_83cff290)[iVar1 * 0x94] + 1;
-        (&DAT_83cff294)[iVar1 * 0x94] =
-             ((float)(uint)(&DAT_83cff2a0)[iVar1 * 0x94] + (float)(&DAT_83cff294)[iVar1 * 0x94]) *
-             0.5;
-        iVar3 = (&DAT_83cff2a0)[iVar1 * 0x94];
-        if ((int)(&DAT_83cff2a0)[iVar1 * 0x94] <= (int)(&DAT_83cff29c)[iVar1 * 0x94]) {
-          iVar3 = (&DAT_83cff29c)[iVar1 * 0x94];
-        }
-        (&DAT_83cff29c)[iVar1 * 0x94] = iVar3;
-        (&DAT_83cff2a0)[iVar1 * 0x94] = 0;
-        (&DAT_83cff2a4)[iVar1 * 0x94] = 0;
-      }
-      if ((&DAT_83cff3cc)[iVar1 * 0x94] != 0) {
-        (&DAT_83cff3b4)[iVar1 * 0x94] =
-             (&DAT_83cff3c8)[iVar1 * 0x94] + (&DAT_83cff3b4)[iVar1 * 0x94];
-        (&DAT_83cff3b8)[iVar1 * 0x94] = (&DAT_83cff3b8)[iVar1 * 0x94] + 1;
-        (&DAT_83cff3bc)[iVar1 * 0x94] =
-             ((float)(uint)(&DAT_83cff3c8)[iVar1 * 0x94] + (float)(&DAT_83cff3bc)[iVar1 * 0x94]) *
-             0.5;
-        iVar3 = (&DAT_83cff3c8)[iVar1 * 0x94];
-        if ((int)(&DAT_83cff3c8)[iVar1 * 0x94] <= (int)(&DAT_83cff3c4)[iVar1 * 0x94]) {
-          iVar3 = (&DAT_83cff3c4)[iVar1 * 0x94];
-        }
-        (&DAT_83cff3c4)[iVar1 * 0x94] = iVar3;
-        (&DAT_83cff3c8)[iVar1 * 0x94] = 0;
-        (&DAT_83cff3cc)[iVar1 * 0x94] = 0;
-      }
-      iVar1 = iVar1 + 10;
-    } while (iVar1 < 0x14);
-    if (DAT_82d0eb98 != 0) {
-      DAT_82d0eb80 = DAT_82d0eb94 + DAT_82d0eb80;
-      DAT_82d0eb84 = DAT_82d0eb84 + 1;
-      DAT_82d0eb88 = ((float)DAT_82d0eb94 + DAT_82d0eb88) * 0.5;
-      if ((int)DAT_82d0eb90 < (int)DAT_82d0eb94) {
-        DAT_82d0eb90 = DAT_82d0eb94;
-      }
-      DAT_82d0eb94 = 0;
-      DAT_82d0eb98 = 0;
-    }
-    if (DAT_83cfdb0c != 0) {
-      DAT_83cfdaf4 = DAT_83cfdb08 + DAT_83cfdaf4;
-      DAT_83cfdaf8 = DAT_83cfdaf8 + 1;
-      DAT_83cfdafc = ((float)DAT_83cfdb08 + DAT_83cfdafc) * 0.5;
-      if ((int)DAT_83cfdb04 < (int)DAT_83cfdb08) {
-        DAT_83cfdb04 = DAT_83cfdb08;
-      }
-      DAT_83cfdb08 = 0;
-      DAT_83cfdb0c = 0;
-    }
-    if (DAT_83cfdc70 != 0) {
-      DAT_83cfdc58 = DAT_83cfdc58 + DAT_83cfdc6c;
-      DAT_83cfdc5c = DAT_83cfdc5c + 1;
-      DAT_83cfdc60 = ((float)DAT_83cfdc6c + DAT_83cfdc60) * 0.5;
-      uVar2 = DAT_83cfdc6c;
-      if ((int)DAT_83cfdc6c <= (int)DAT_83cfdc68) {
-        uVar2 = DAT_83cfdc68;
-      }
-      DAT_83cfdc6c = 0;
-      DAT_83cfdc70 = 0;
-      DAT_83cfdc68 = uVar2;
-    }
-    DAT_83cfdadc = 0;
-    return;
+  if (DAT_83cfdadc == 0) {
+    MyAssertHandler(0xffffffff820e69b0,0x97,0,0xffffffff82000c0c,0xffffffff820e6a20);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff820e69b0,0x97,0,0xffffffff82000c0c,0xffffffff820e6a20);
+  iVar1 = 0;
+  do {
+    if ((&DAT_83cfddd4)[iVar1 * 0x94] != 0) {
+      uVar2 = (&DAT_83cfddd0)[iVar1 * 0x94];
+      (&DAT_83cfddbc)[iVar1 * 0x94] = uVar2 + (&DAT_83cfddbc)[iVar1 * 0x94];
+      (&DAT_83cfddc0)[iVar1 * 0x94] = (&DAT_83cfddc0)[iVar1 * 0x94] + 1;
+      (&DAT_83cfddc4)[iVar1 * 0x94] = ((float)uVar2 + (float)(&DAT_83cfddc4)[iVar1 * 0x94]) * 0.5;
+      if ((int)uVar2 <= (int)(&DAT_83cfddcc)[iVar1 * 0x94]) {
+        uVar2 = (&DAT_83cfddcc)[iVar1 * 0x94];
+      }
+      (&DAT_83cfddcc)[iVar1 * 0x94] = uVar2;
+      (&DAT_83cfddd0)[iVar1 * 0x94] = 0;
+      (&DAT_83cfddd4)[iVar1 * 0x94] = 0;
+    }
+    if ((&DAT_83cfdefc)[iVar1 * 0x94] != 0) {
+      uVar2 = (&DAT_83cfdef8)[iVar1 * 0x94];
+      (&DAT_83cfdee4)[iVar1 * 0x94] = uVar2 + (&DAT_83cfdee4)[iVar1 * 0x94];
+      (&DAT_83cfdee8)[iVar1 * 0x94] = (&DAT_83cfdee8)[iVar1 * 0x94] + 1;
+      (&DAT_83cfdeec)[iVar1 * 0x94] = ((float)uVar2 + (float)(&DAT_83cfdeec)[iVar1 * 0x94]) * 0.5;
+      if ((int)uVar2 <= (int)(&DAT_83cfdef4)[iVar1 * 0x94]) {
+        uVar2 = (&DAT_83cfdef4)[iVar1 * 0x94];
+      }
+      (&DAT_83cfdef4)[iVar1 * 0x94] = uVar2;
+      (&DAT_83cfdef8)[iVar1 * 0x94] = 0;
+      (&DAT_83cfdefc)[iVar1 * 0x94] = 0;
+    }
+    if ((&DAT_83cfe024)[iVar1 * 0x94] != 0) {
+      (&DAT_83cfe00c)[iVar1 * 0x94] = (&DAT_83cfe00c)[iVar1 * 0x94] + (&DAT_83cfe020)[iVar1 * 0x94];
+      (&DAT_83cfe010)[iVar1 * 0x94] = (&DAT_83cfe010)[iVar1 * 0x94] + 1;
+      (&DAT_83cfe014)[iVar1 * 0x94] =
+           ((float)(uint)(&DAT_83cfe020)[iVar1 * 0x94] + (float)(&DAT_83cfe014)[iVar1 * 0x94]) * 0.5
+      ;
+      iVar3 = (&DAT_83cfe020)[iVar1 * 0x94];
+      if ((int)(&DAT_83cfe020)[iVar1 * 0x94] <= (int)(&DAT_83cfe01c)[iVar1 * 0x94]) {
+        iVar3 = (&DAT_83cfe01c)[iVar1 * 0x94];
+      }
+      (&DAT_83cfe01c)[iVar1 * 0x94] = iVar3;
+      (&DAT_83cfe020)[iVar1 * 0x94] = 0;
+      (&DAT_83cfe024)[iVar1 * 0x94] = 0;
+    }
+    if ((&DAT_83cfe14c)[iVar1 * 0x94] != 0) {
+      (&DAT_83cfe134)[iVar1 * 0x94] = (&DAT_83cfe148)[iVar1 * 0x94] + (&DAT_83cfe134)[iVar1 * 0x94];
+      (&DAT_83cfe138)[iVar1 * 0x94] = (&DAT_83cfe138)[iVar1 * 0x94] + 1;
+      (&DAT_83cfe13c)[iVar1 * 0x94] =
+           ((float)(uint)(&DAT_83cfe148)[iVar1 * 0x94] + (float)(&DAT_83cfe13c)[iVar1 * 0x94]) * 0.5
+      ;
+      iVar3 = (&DAT_83cfe148)[iVar1 * 0x94];
+      if ((int)(&DAT_83cfe148)[iVar1 * 0x94] <= (int)(&DAT_83cfe144)[iVar1 * 0x94]) {
+        iVar3 = (&DAT_83cfe144)[iVar1 * 0x94];
+      }
+      (&DAT_83cfe144)[iVar1 * 0x94] = iVar3;
+      (&DAT_83cfe148)[iVar1 * 0x94] = 0;
+      (&DAT_83cfe14c)[iVar1 * 0x94] = 0;
+    }
+    if ((&DAT_83cfe274)[iVar1 * 0x94] != 0) {
+      (&DAT_83cfe25c)[iVar1 * 0x94] = (&DAT_83cfe25c)[iVar1 * 0x94] + (&DAT_83cfe270)[iVar1 * 0x94];
+      (&DAT_83cfe260)[iVar1 * 0x94] = (&DAT_83cfe260)[iVar1 * 0x94] + 1;
+      (&DAT_83cfe264)[iVar1 * 0x94] =
+           ((float)(uint)(&DAT_83cfe270)[iVar1 * 0x94] + (float)(&DAT_83cfe264)[iVar1 * 0x94]) * 0.5
+      ;
+      iVar3 = (&DAT_83cfe270)[iVar1 * 0x94];
+      if ((int)(&DAT_83cfe270)[iVar1 * 0x94] <= (int)(&DAT_83cfe26c)[iVar1 * 0x94]) {
+        iVar3 = (&DAT_83cfe26c)[iVar1 * 0x94];
+      }
+      (&DAT_83cfe26c)[iVar1 * 0x94] = iVar3;
+      (&DAT_83cfe270)[iVar1 * 0x94] = 0;
+      (&DAT_83cfe274)[iVar1 * 0x94] = 0;
+    }
+    if ((&DAT_83cfe39c)[iVar1 * 0x94] != 0) {
+      (&DAT_83cfe384)[iVar1 * 0x94] = (&DAT_83cfe398)[iVar1 * 0x94] + (&DAT_83cfe384)[iVar1 * 0x94];
+      (&DAT_83cfe388)[iVar1 * 0x94] = (&DAT_83cfe388)[iVar1 * 0x94] + 1;
+      (&DAT_83cfe38c)[iVar1 * 0x94] =
+           ((float)(uint)(&DAT_83cfe398)[iVar1 * 0x94] + (float)(&DAT_83cfe38c)[iVar1 * 0x94]) * 0.5
+      ;
+      iVar3 = (&DAT_83cfe398)[iVar1 * 0x94];
+      if ((int)(&DAT_83cfe398)[iVar1 * 0x94] <= (int)(&DAT_83cfe394)[iVar1 * 0x94]) {
+        iVar3 = (&DAT_83cfe394)[iVar1 * 0x94];
+      }
+      (&DAT_83cfe394)[iVar1 * 0x94] = iVar3;
+      (&DAT_83cfe398)[iVar1 * 0x94] = 0;
+      (&DAT_83cfe39c)[iVar1 * 0x94] = 0;
+    }
+    if ((&DAT_83cfe4c4)[iVar1 * 0x94] != 0) {
+      (&DAT_83cfe4ac)[iVar1 * 0x94] = (&DAT_83cfe4ac)[iVar1 * 0x94] + (&DAT_83cfe4c0)[iVar1 * 0x94];
+      (&DAT_83cfe4b0)[iVar1 * 0x94] = (&DAT_83cfe4b0)[iVar1 * 0x94] + 1;
+      (&DAT_83cfe4b4)[iVar1 * 0x94] =
+           ((float)(uint)(&DAT_83cfe4c0)[iVar1 * 0x94] + (float)(&DAT_83cfe4b4)[iVar1 * 0x94]) * 0.5
+      ;
+      iVar3 = (&DAT_83cfe4c0)[iVar1 * 0x94];
+      if ((int)(&DAT_83cfe4c0)[iVar1 * 0x94] <= (int)(&DAT_83cfe4bc)[iVar1 * 0x94]) {
+        iVar3 = (&DAT_83cfe4bc)[iVar1 * 0x94];
+      }
+      (&DAT_83cfe4bc)[iVar1 * 0x94] = iVar3;
+      (&DAT_83cfe4c0)[iVar1 * 0x94] = 0;
+      (&DAT_83cfe4c4)[iVar1 * 0x94] = 0;
+    }
+    if ((&DAT_83cfe5ec)[iVar1 * 0x94] != 0) {
+      (&DAT_83cfe5d4)[iVar1 * 0x94] = (&DAT_83cfe5e8)[iVar1 * 0x94] + (&DAT_83cfe5d4)[iVar1 * 0x94];
+      (&DAT_83cfe5d8)[iVar1 * 0x94] = (&DAT_83cfe5d8)[iVar1 * 0x94] + 1;
+      (&DAT_83cfe5dc)[iVar1 * 0x94] =
+           ((float)(uint)(&DAT_83cfe5e8)[iVar1 * 0x94] + (float)(&DAT_83cfe5dc)[iVar1 * 0x94]) * 0.5
+      ;
+      iVar3 = (&DAT_83cfe5e8)[iVar1 * 0x94];
+      if ((int)(&DAT_83cfe5e8)[iVar1 * 0x94] <= (int)(&DAT_83cfe5e4)[iVar1 * 0x94]) {
+        iVar3 = (&DAT_83cfe5e4)[iVar1 * 0x94];
+      }
+      (&DAT_83cfe5e4)[iVar1 * 0x94] = iVar3;
+      (&DAT_83cfe5e8)[iVar1 * 0x94] = 0;
+      (&DAT_83cfe5ec)[iVar1 * 0x94] = 0;
+    }
+    if ((&DAT_83cfe714)[iVar1 * 0x94] != 0) {
+      (&DAT_83cfe6fc)[iVar1 * 0x94] = (&DAT_83cfe6fc)[iVar1 * 0x94] + (&DAT_83cfe710)[iVar1 * 0x94];
+      (&DAT_83cfe700)[iVar1 * 0x94] = (&DAT_83cfe700)[iVar1 * 0x94] + 1;
+      (&DAT_83cfe704)[iVar1 * 0x94] =
+           ((float)(uint)(&DAT_83cfe710)[iVar1 * 0x94] + (float)(&DAT_83cfe704)[iVar1 * 0x94]) * 0.5
+      ;
+      iVar3 = (&DAT_83cfe710)[iVar1 * 0x94];
+      if ((int)(&DAT_83cfe710)[iVar1 * 0x94] <= (int)(&DAT_83cfe70c)[iVar1 * 0x94]) {
+        iVar3 = (&DAT_83cfe70c)[iVar1 * 0x94];
+      }
+      (&DAT_83cfe70c)[iVar1 * 0x94] = iVar3;
+      (&DAT_83cfe710)[iVar1 * 0x94] = 0;
+      (&DAT_83cfe714)[iVar1 * 0x94] = 0;
+    }
+    if ((&DAT_83cfe83c)[iVar1 * 0x94] != 0) {
+      (&DAT_83cfe824)[iVar1 * 0x94] = (&DAT_83cfe838)[iVar1 * 0x94] + (&DAT_83cfe824)[iVar1 * 0x94];
+      (&DAT_83cfe828)[iVar1 * 0x94] = (&DAT_83cfe828)[iVar1 * 0x94] + 1;
+      (&DAT_83cfe82c)[iVar1 * 0x94] =
+           ((float)(uint)(&DAT_83cfe838)[iVar1 * 0x94] + (float)(&DAT_83cfe82c)[iVar1 * 0x94]) * 0.5
+      ;
+      iVar3 = (&DAT_83cfe838)[iVar1 * 0x94];
+      if ((int)(&DAT_83cfe838)[iVar1 * 0x94] <= (int)(&DAT_83cfe834)[iVar1 * 0x94]) {
+        iVar3 = (&DAT_83cfe834)[iVar1 * 0x94];
+      }
+      (&DAT_83cfe834)[iVar1 * 0x94] = iVar3;
+      (&DAT_83cfe838)[iVar1 * 0x94] = 0;
+      (&DAT_83cfe83c)[iVar1 * 0x94] = 0;
+    }
+    if ((&DAT_83cfe964)[iVar1 * 0x94] != 0) {
+      (&DAT_83cfe94c)[iVar1 * 0x94] = (&DAT_83cfe94c)[iVar1 * 0x94] + (&DAT_83cfe960)[iVar1 * 0x94];
+      (&DAT_83cfe950)[iVar1 * 0x94] = (&DAT_83cfe950)[iVar1 * 0x94] + 1;
+      (&DAT_83cfe954)[iVar1 * 0x94] =
+           ((float)(uint)(&DAT_83cfe960)[iVar1 * 0x94] + (float)(&DAT_83cfe954)[iVar1 * 0x94]) * 0.5
+      ;
+      iVar3 = (&DAT_83cfe960)[iVar1 * 0x94];
+      if ((int)(&DAT_83cfe960)[iVar1 * 0x94] <= (int)(&DAT_83cfe95c)[iVar1 * 0x94]) {
+        iVar3 = (&DAT_83cfe95c)[iVar1 * 0x94];
+      }
+      (&DAT_83cfe95c)[iVar1 * 0x94] = iVar3;
+      (&DAT_83cfe960)[iVar1 * 0x94] = 0;
+      (&DAT_83cfe964)[iVar1 * 0x94] = 0;
+    }
+    if ((&DAT_83cfea8c)[iVar1 * 0x94] != 0) {
+      (&DAT_83cfea74)[iVar1 * 0x94] = (&DAT_83cfea88)[iVar1 * 0x94] + (&DAT_83cfea74)[iVar1 * 0x94];
+      (&DAT_83cfea78)[iVar1 * 0x94] = (&DAT_83cfea78)[iVar1 * 0x94] + 1;
+      (&DAT_83cfea7c)[iVar1 * 0x94] =
+           ((float)(uint)(&DAT_83cfea88)[iVar1 * 0x94] + (float)(&DAT_83cfea7c)[iVar1 * 0x94]) * 0.5
+      ;
+      iVar3 = (&DAT_83cfea88)[iVar1 * 0x94];
+      if ((int)(&DAT_83cfea88)[iVar1 * 0x94] <= (int)(&DAT_83cfea84)[iVar1 * 0x94]) {
+        iVar3 = (&DAT_83cfea84)[iVar1 * 0x94];
+      }
+      (&DAT_83cfea84)[iVar1 * 0x94] = iVar3;
+      (&DAT_83cfea88)[iVar1 * 0x94] = 0;
+      (&DAT_83cfea8c)[iVar1 * 0x94] = 0;
+    }
+    if ((&DAT_83cfebb4)[iVar1 * 0x94] != 0) {
+      (&DAT_83cfeb9c)[iVar1 * 0x94] = (&DAT_83cfeb9c)[iVar1 * 0x94] + (&DAT_83cfebb0)[iVar1 * 0x94];
+      (&DAT_83cfeba0)[iVar1 * 0x94] = (&DAT_83cfeba0)[iVar1 * 0x94] + 1;
+      (&DAT_83cfeba4)[iVar1 * 0x94] =
+           ((float)(uint)(&DAT_83cfebb0)[iVar1 * 0x94] + (float)(&DAT_83cfeba4)[iVar1 * 0x94]) * 0.5
+      ;
+      iVar3 = (&DAT_83cfebb0)[iVar1 * 0x94];
+      if ((int)(&DAT_83cfebb0)[iVar1 * 0x94] <= (int)(&DAT_83cfebac)[iVar1 * 0x94]) {
+        iVar3 = (&DAT_83cfebac)[iVar1 * 0x94];
+      }
+      (&DAT_83cfebac)[iVar1 * 0x94] = iVar3;
+      (&DAT_83cfebb0)[iVar1 * 0x94] = 0;
+      (&DAT_83cfebb4)[iVar1 * 0x94] = 0;
+    }
+    if ((&DAT_83cfecdc)[iVar1 * 0x94] != 0) {
+      (&DAT_83cfecc4)[iVar1 * 0x94] = (&DAT_83cfecd8)[iVar1 * 0x94] + (&DAT_83cfecc4)[iVar1 * 0x94];
+      (&DAT_83cfecc8)[iVar1 * 0x94] = (&DAT_83cfecc8)[iVar1 * 0x94] + 1;
+      (&DAT_83cfeccc)[iVar1 * 0x94] =
+           ((float)(uint)(&DAT_83cfecd8)[iVar1 * 0x94] + (float)(&DAT_83cfeccc)[iVar1 * 0x94]) * 0.5
+      ;
+      iVar3 = (&DAT_83cfecd8)[iVar1 * 0x94];
+      if ((int)(&DAT_83cfecd8)[iVar1 * 0x94] <= (int)(&DAT_83cfecd4)[iVar1 * 0x94]) {
+        iVar3 = (&DAT_83cfecd4)[iVar1 * 0x94];
+      }
+      (&DAT_83cfecd4)[iVar1 * 0x94] = iVar3;
+      (&DAT_83cfecd8)[iVar1 * 0x94] = 0;
+      (&DAT_83cfecdc)[iVar1 * 0x94] = 0;
+    }
+    if ((&DAT_83cfee04)[iVar1 * 0x94] != 0) {
+      (&DAT_83cfedec)[iVar1 * 0x94] = (&DAT_83cfedec)[iVar1 * 0x94] + (&DAT_83cfee00)[iVar1 * 0x94];
+      (&DAT_83cfedf0)[iVar1 * 0x94] = (&DAT_83cfedf0)[iVar1 * 0x94] + 1;
+      (&DAT_83cfedf4)[iVar1 * 0x94] =
+           ((float)(uint)(&DAT_83cfee00)[iVar1 * 0x94] + (float)(&DAT_83cfedf4)[iVar1 * 0x94]) * 0.5
+      ;
+      iVar3 = (&DAT_83cfee00)[iVar1 * 0x94];
+      if ((int)(&DAT_83cfee00)[iVar1 * 0x94] <= (int)(&DAT_83cfedfc)[iVar1 * 0x94]) {
+        iVar3 = (&DAT_83cfedfc)[iVar1 * 0x94];
+      }
+      (&DAT_83cfedfc)[iVar1 * 0x94] = iVar3;
+      (&DAT_83cfee00)[iVar1 * 0x94] = 0;
+      (&DAT_83cfee04)[iVar1 * 0x94] = 0;
+    }
+    if ((&DAT_83cfef2c)[iVar1 * 0x94] != 0) {
+      (&DAT_83cfef14)[iVar1 * 0x94] = (&DAT_83cfef28)[iVar1 * 0x94] + (&DAT_83cfef14)[iVar1 * 0x94];
+      (&DAT_83cfef18)[iVar1 * 0x94] = (&DAT_83cfef18)[iVar1 * 0x94] + 1;
+      (&DAT_83cfef1c)[iVar1 * 0x94] =
+           ((float)(uint)(&DAT_83cfef28)[iVar1 * 0x94] + (float)(&DAT_83cfef1c)[iVar1 * 0x94]) * 0.5
+      ;
+      iVar3 = (&DAT_83cfef28)[iVar1 * 0x94];
+      if ((int)(&DAT_83cfef28)[iVar1 * 0x94] <= (int)(&DAT_83cfef24)[iVar1 * 0x94]) {
+        iVar3 = (&DAT_83cfef24)[iVar1 * 0x94];
+      }
+      (&DAT_83cfef24)[iVar1 * 0x94] = iVar3;
+      (&DAT_83cfef28)[iVar1 * 0x94] = 0;
+      (&DAT_83cfef2c)[iVar1 * 0x94] = 0;
+    }
+    if ((&DAT_83cff054)[iVar1 * 0x94] != 0) {
+      (&DAT_83cff03c)[iVar1 * 0x94] = (&DAT_83cff03c)[iVar1 * 0x94] + (&DAT_83cff050)[iVar1 * 0x94];
+      (&DAT_83cff040)[iVar1 * 0x94] = (&DAT_83cff040)[iVar1 * 0x94] + 1;
+      (&DAT_83cff044)[iVar1 * 0x94] =
+           ((float)(uint)(&DAT_83cff050)[iVar1 * 0x94] + (float)(&DAT_83cff044)[iVar1 * 0x94]) * 0.5
+      ;
+      iVar3 = (&DAT_83cff050)[iVar1 * 0x94];
+      if ((int)(&DAT_83cff050)[iVar1 * 0x94] <= (int)(&DAT_83cff04c)[iVar1 * 0x94]) {
+        iVar3 = (&DAT_83cff04c)[iVar1 * 0x94];
+      }
+      (&DAT_83cff04c)[iVar1 * 0x94] = iVar3;
+      (&DAT_83cff050)[iVar1 * 0x94] = 0;
+      (&DAT_83cff054)[iVar1 * 0x94] = 0;
+    }
+    if ((&DAT_83cff17c)[iVar1 * 0x94] != 0) {
+      (&DAT_83cff164)[iVar1 * 0x94] = (&DAT_83cff178)[iVar1 * 0x94] + (&DAT_83cff164)[iVar1 * 0x94];
+      (&DAT_83cff168)[iVar1 * 0x94] = (&DAT_83cff168)[iVar1 * 0x94] + 1;
+      (&DAT_83cff16c)[iVar1 * 0x94] =
+           ((float)(uint)(&DAT_83cff178)[iVar1 * 0x94] + (float)(&DAT_83cff16c)[iVar1 * 0x94]) * 0.5
+      ;
+      iVar3 = (&DAT_83cff178)[iVar1 * 0x94];
+      if ((int)(&DAT_83cff178)[iVar1 * 0x94] <= (int)(&DAT_83cff174)[iVar1 * 0x94]) {
+        iVar3 = (&DAT_83cff174)[iVar1 * 0x94];
+      }
+      (&DAT_83cff174)[iVar1 * 0x94] = iVar3;
+      (&DAT_83cff178)[iVar1 * 0x94] = 0;
+      (&DAT_83cff17c)[iVar1 * 0x94] = 0;
+    }
+    if ((&DAT_83cff2a4)[iVar1 * 0x94] != 0) {
+      (&DAT_83cff28c)[iVar1 * 0x94] = (&DAT_83cff28c)[iVar1 * 0x94] + (&DAT_83cff2a0)[iVar1 * 0x94];
+      (&DAT_83cff290)[iVar1 * 0x94] = (&DAT_83cff290)[iVar1 * 0x94] + 1;
+      (&DAT_83cff294)[iVar1 * 0x94] =
+           ((float)(uint)(&DAT_83cff2a0)[iVar1 * 0x94] + (float)(&DAT_83cff294)[iVar1 * 0x94]) * 0.5
+      ;
+      iVar3 = (&DAT_83cff2a0)[iVar1 * 0x94];
+      if ((int)(&DAT_83cff2a0)[iVar1 * 0x94] <= (int)(&DAT_83cff29c)[iVar1 * 0x94]) {
+        iVar3 = (&DAT_83cff29c)[iVar1 * 0x94];
+      }
+      (&DAT_83cff29c)[iVar1 * 0x94] = iVar3;
+      (&DAT_83cff2a0)[iVar1 * 0x94] = 0;
+      (&DAT_83cff2a4)[iVar1 * 0x94] = 0;
+    }
+    if ((&DAT_83cff3cc)[iVar1 * 0x94] != 0) {
+      (&DAT_83cff3b4)[iVar1 * 0x94] = (&DAT_83cff3c8)[iVar1 * 0x94] + (&DAT_83cff3b4)[iVar1 * 0x94];
+      (&DAT_83cff3b8)[iVar1 * 0x94] = (&DAT_83cff3b8)[iVar1 * 0x94] + 1;
+      (&DAT_83cff3bc)[iVar1 * 0x94] =
+           ((float)(uint)(&DAT_83cff3c8)[iVar1 * 0x94] + (float)(&DAT_83cff3bc)[iVar1 * 0x94]) * 0.5
+      ;
+      iVar3 = (&DAT_83cff3c8)[iVar1 * 0x94];
+      if ((int)(&DAT_83cff3c8)[iVar1 * 0x94] <= (int)(&DAT_83cff3c4)[iVar1 * 0x94]) {
+        iVar3 = (&DAT_83cff3c4)[iVar1 * 0x94];
+      }
+      (&DAT_83cff3c4)[iVar1 * 0x94] = iVar3;
+      (&DAT_83cff3c8)[iVar1 * 0x94] = 0;
+      (&DAT_83cff3cc)[iVar1 * 0x94] = 0;
+    }
+    iVar1 = iVar1 + 10;
+  } while (iVar1 < 0x14);
+  if (DAT_82d0eb98 != 0) {
+    DAT_82d0eb80 = DAT_82d0eb94 + DAT_82d0eb80;
+    DAT_82d0eb84 = DAT_82d0eb84 + 1;
+    DAT_82d0eb88 = ((float)DAT_82d0eb94 + DAT_82d0eb88) * 0.5;
+    if ((int)DAT_82d0eb90 < (int)DAT_82d0eb94) {
+      DAT_82d0eb90 = DAT_82d0eb94;
+    }
+    DAT_82d0eb94 = 0;
+    DAT_82d0eb98 = 0;
+  }
+  if (DAT_83cfdb0c != 0) {
+    DAT_83cfdaf4 = DAT_83cfdb08 + DAT_83cfdaf4;
+    DAT_83cfdaf8 = DAT_83cfdaf8 + 1;
+    DAT_83cfdafc = ((float)DAT_83cfdb08 + DAT_83cfdafc) * 0.5;
+    if ((int)DAT_83cfdb04 < (int)DAT_83cfdb08) {
+      DAT_83cfdb04 = DAT_83cfdb08;
+    }
+    DAT_83cfdb08 = 0;
+    DAT_83cfdb0c = 0;
+  }
+  if (DAT_83cfdc70 != 0) {
+    DAT_83cfdc58 = DAT_83cfdc58 + DAT_83cfdc6c;
+    DAT_83cfdc5c = DAT_83cfdc5c + 1;
+    DAT_83cfdc60 = ((float)DAT_83cfdc6c + DAT_83cfdc60) * 0.5;
+    uVar2 = DAT_83cfdc6c;
+    if ((int)DAT_83cfdc6c <= (int)DAT_83cfdc68) {
+      uVar2 = DAT_83cfdc68;
+    }
+    DAT_83cfdc6c = 0;
+    DAT_83cfdc70 = 0;
+    DAT_83cfdc68 = uVar2;
+  }
+  DAT_83cfdadc = 0;
+  return;
 }
 
 
@@ -541,10 +579,48 @@ longlong GetEntityStateNetFields(ulonglong param_1)
 
 {
   if (0x13 < (param_1 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820e69b0,0xaf,0,0xffffffff82000c0c,0xffffffff820e6a44);
   }
   return (param_1 & 0x1fffffff) * 8 + ZEXT48(PTR_PTR_82d0f620);
+}
+
+
+// 08277CCB8  GetPlayerStateHistogramData  (qcommon/netfield_histogram.cpp:180)
+
+undefined8 GetPlayerStateHistogramData(void)
+
+{
+  return 0xffffffff82d0eb74;
+}
+
+
+// 08277CCC8  GetPlayerStateNetFields  (qcommon/netfield_histogram.cpp:185)
+
+longlong GetPlayerStateNetFields(void)
+
+{
+  return ZEXT48(PTR_PTR_82d0f624) + 0x18;
+}
+
+
+// 08277CCD8  GetClientStateHistogramData  (qcommon/netfield_histogram.cpp:190)
+
+undefined8 GetClientStateHistogramData(char param_1)
+
+{
+  if (param_1 != '\0') {
+    return 0xffffffff83cfdae8;
+  }
+  return 0xffffffff83cfdc4c;
+}
+
+
+// 08277CD00  GetClientStateNetFields  (qcommon/netfield_histogram.cpp:195)
+
+longlong GetClientStateNetFields(void)
+
+{
+  return ZEXT48(PTR_PTR_82d0f624) + 8;
 }
 
 
@@ -620,22 +696,234 @@ void * NetFieldHistogram_Reset(void)
 }
 
 
-// 08277CD10  CG_DrawNetFieldString  (qcommon/netfield_histogram.cpp:227)
+// 08277DB40  NetFieldHistogram_ErrorCleanup  (qcommon/netfield_histogram.cpp:214)
 
-void CG_DrawNetFieldString(void)
+void NetFieldHistogram_ErrorCleanup(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  DAT_83cfdadc = 0;
+  DAT_83cfdae0 = 0;
+  NetFieldHistogram_Reset();
+  return;
+}
+
+
+// 08277CD10  CG_DrawNetFieldString  (qcommon/netfield_histogram.cpp:227)
+
+void CG_DrawNetFieldString
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5)
+
+{
+  undefined8 uVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  
+  uVar3 = FUN_82c7e52c();
+  uVar1 = ScrPlace_GetActivePlacement();
+  uVar2 = UI_GetFontHandle(param_3,uVar1,0);
+  UI_DrawText(uVar3,param_2,param_3,uVar1,param_5,0x7fffffff,uVar2);
+  return;
+}
+
+
+// 08277DB60  CG_DrawNetFieldLine  (qcommon/netfield_histogram.cpp:238)
+
+void CG_DrawNetFieldLine(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4
+                        ,double param_5,undefined8 param_6,undefined8 param_7)
+
+{
+  float fVar1;
+  undefined8 uVar2;
+  double dVar3;
+  double dVar4;
+  double dVar5;
+  double dVar6;
+  double dVar7;
+  double dVar8;
+  double dVar9;
+  double dVar10;
+  double dVar11;
+  
+  uVar2 = FUN_82c7e97c();
+  dVar3 = (double)ScrPlace_ApplyXWithoutSplitScreenScaling(uVar2,param_7,0);
+  dVar4 = (double)ScrPlace_ApplyYWithoutSplitScreenScaling(param_2,uVar2,param_7,0);
+  dVar5 = (double)ScrPlace_ApplyXWithoutSplitScreenScaling(param_3,uVar2,param_7,0);
+  dVar6 = (double)ScrPlace_ApplyYWithoutSplitScreenScaling(param_4,uVar2,param_7,0);
+  dVar7 = dVar3;
+  dVar9 = dVar5;
+  if (dVar3 <= dVar5) {
+    dVar7 = dVar5;
+    dVar9 = dVar3;
+  }
+  dVar10 = dVar6;
+  dVar8 = dVar4;
+  if (dVar4 <= dVar6) {
+    dVar10 = dVar4;
+    dVar8 = dVar6;
+  }
+  dVar3 = (double)(float)(dVar5 - dVar3);
+  dVar11 = 0.5;
+  dVar5 = (double)(float)((double)(float)(dVar7 - dVar9) * 0.5 + dVar9);
+  dVar9 = (double)(float)((double)(float)(dVar8 - dVar10) * 0.5 + dVar10);
+  dVar10 = (double)SQRT((float)(dVar6 - dVar4) * (float)(dVar6 - dVar4) + (float)(dVar3 * dVar3));
+  dVar7 = acos((double)(float)(dVar3 / dVar10));
+  fVar1 = (float)dVar7 * 57.295776;
+  if (dVar6 < dVar4) {
+    fVar1 = -fVar1;
+  }
+  for (; fVar1 < 0.0; fVar1 = fVar1 + 360.0) {
+  }
+  R_AddCmdDrawStretchPicRotateXY
+            (-(double)(float)(dVar10 * dVar11 - dVar5),-(double)(float)(param_5 * dVar11 - dVar9),
+             dVar10,param_5,0,0,0x3ff0000000000000);
+  FUN_82c7e9c8();
+  return;
 }
 
 
 // 08277DCE0  CG_DrawNetFieldHistogram  (qcommon/netfield_histogram.cpp:286)
 
-void CG_DrawNetFieldHistogram(void)
+void CG_DrawNetFieldHistogram
+               (undefined8 param_1,undefined8 param_2,ulonglong param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
+  uint uVar1;
+  undefined8 uVar2;
+  uint *puVar4;
+  undefined8 uVar3;
+  undefined4 *puVar5;
+  uint *puVar6;
+  uint uVar7;
+  ulonglong uVar8;
+  ulonglong uVar9;
+  uint uVar10;
+  int iVar11;
+  ulonglong uVar12;
+  double dVar13;
+  undefined8 uVar14;
+  double dVar15;
+  undefined8 uVar16;
+  double dVar17;
+  undefined8 uVar18;
+  undefined8 uVar19;
+  double dVar20;
+  double dVar21;
+  double dVar22;
+  double dVar23;
+  char acStack_4e0 [1248];
+  
   __savegprlr();
+  uVar2 = FUN_82c7e974();
+  puVar5 = (undefined4 *)param_2;
+  puVar4 = (uint *)(**(code **)*puVar5)(param_2);
+  uVar7 = ((int *)param_3)[1];
+  uVar9 = (ulonglong)uVar7;
+  uVar1 = *(uint *)(DAT_82fc4398 + 0x10);
+  uVar10 = *(uint *)(DAT_82fc4394 + 0x10);
+  uVar3 = ScrPlace_GetActivePlacement(uVar2);
+  dVar22 = 0.125;
+  sprintf(acStack_4e0,"%s    Average Bit Cost: %.2f (%.2f bytes)    Max Cost: %.2f (%.2f bytes)",
+          param_4,(double)(float)((double)(uint)puVar5[1] / (double)(uint)puVar5[2]),
+          (double)(float)((double)(float)((double)(uint)puVar5[1] / (double)(uint)puVar5[2]) * 0.125
+                         ),(double)(uint)puVar5[6],(double)(float)((double)(uint)puVar5[6] * 0.125))
+  ;
+  dVar20 = 100.0;
+  uVar18 = 0x3fd8000000000000;
+  CG_DrawNetFieldString(0x4059000000000000,0x4059000000000000,0x3fd8000000000000,uVar2,acStack_4e0);
+  dVar15 = (double)(uint)puVar5[7];
+  dVar13 = (double)(float)((double)(uint)puVar5[3] / (double)(uint)puVar5[4]);
+  sprintf(acStack_4e0,
+          "        Average Bit Cost / NetClient: %.2f (%.2f bytes)   Max Cost / NetClient: %.2f (%.2f bytes)"
+          ,dVar13,(double)(float)(dVar13 * dVar22),dVar15,dVar13,(double)(float)(dVar13 * dVar22),
+          dVar15,(double)(float)(dVar15 * dVar22));
+  CG_DrawNetFieldString(dVar20,0x405e000000000000,uVar18,uVar2,acStack_4e0);
+  dVar17 = (double)(float)puVar5[5];
+  dVar13 = 200.0;
+  dVar22 = 350.0;
+  uVar19 = 0x3ff8000000000000;
+  uVar16 = 0x4084500000000000;
+  uVar14 = 0x4054000000000000;
+  dVar15 = -(double)((float)(dVar17 / dVar15) * 200.0 - 350.0);
+  CG_DrawNetFieldLine(0x4054000000000000,dVar15,0x4084500000000000,dVar15,0x3ff8000000000000,uVar3);
+  uVar18 = 0x3fd2aaaaa0000000;
+  if (dVar15 < dVar22) {
+    sprintf(acStack_4e0," %.2f",dVar17,dVar17);
+    CG_DrawNetFieldString(0x4052c00000000000,dVar15,uVar18,uVar2,acStack_4e0);
+  }
+  CG_DrawNetFieldLine(dVar20,0x4077200000000000,dVar20,0x4062c00000000000,uVar19,uVar3);
+  CG_DrawNetFieldLine(uVar14,dVar22,uVar16,dVar22,uVar19,uVar3);
+  if (uVar10 < uVar9) {
+    uVar10 = puVar4[uVar10];
+  }
+  else {
+    uVar10 = 1;
+    if (uVar9 != 0) {
+      iVar11 = 0;
+      uVar12 = uVar9;
+      puVar6 = puVar4;
+      do {
+        if ((uVar10 < *puVar6) && (*(char *)(iVar11 + *(int *)param_3 + 0xc) != '\x02')) {
+          uVar10 = *puVar6;
+        }
+        iVar11 = iVar11 + 0x10;
+        puVar6 = puVar6 + 1;
+        uVar12 = uVar12 - 1;
+      } while (uVar12 != 0);
+    }
+  }
+  dVar15 = (double)(float)(dVar13 / (double)uVar10);
+  dVar13 = (double)(550.0 / (float)uVar7);
+  uVar7 = *puVar4;
+  if ((int)uVar10 <= (int)*puVar4) {
+    uVar7 = uVar10;
+  }
+  uVar12 = 0;
+  dVar17 = -(double)(float)((double)(longlong)(int)uVar7 * dVar15 - dVar22);
+  if (uVar9 != 0) {
+    uVar14 = 0x3ff0000000000000;
+    iVar11 = 0;
+    uVar8 = param_3;
+    dVar21 = dVar20;
+    do {
+      dVar20 = (double)(float)(dVar21 + dVar13);
+      uVar7 = uVar10;
+      if ((int)*puVar4 < (int)uVar10) {
+        uVar7 = *puVar4;
+      }
+      dVar23 = -(double)(float)((double)(longlong)(int)uVar7 * dVar15 - dVar22);
+      CG_DrawNetFieldLine(dVar21,dVar17,dVar20,dVar23,uVar14,(int)uVar3);
+      if ((ulonglong)uVar1 == (uVar12 & 0xffffffff)) {
+        sprintf(acStack_4e0,"%d : %s",uVar12,(ulonglong)*(uint *)(iVar11 + *(int *)uVar8));
+        uVar16 = ScrPlace_GetActivePlacement(uVar2);
+        uVar19 = UI_GetFontHandle(uVar18,uVar16,0);
+        UI_DrawText(dVar20,dVar23,uVar18,uVar16,acStack_4e0,0x7fffffff,uVar19);
+      }
+      else {
+        sprintf(acStack_4e0,"%d",uVar12);
+        if ((((uVar10 < *puVar4) &&
+             ((((uVar12 + 1 & 0xffffffff) < uVar9 && (puVar4[1] < uVar10)) ||
+              (((uVar12 & 0xffffffff) != 0 && (puVar4[-1] < uVar10)))))) || (dVar23 < dVar17)) ||
+           ((dVar23 == dVar22 && (dVar17 != dVar22)))) {
+          uVar16 = ScrPlace_GetActivePlacement(uVar2);
+          uVar19 = UI_GetFontHandle(uVar18,uVar16,0);
+          UI_DrawText(dVar20,dVar23,uVar18,uVar16,acStack_4e0,0x7fffffff,uVar19);
+          uVar8 = param_3 & 0xffffffff;
+        }
+      }
+      dVar17 = dVar23;
+      uVar12 = uVar12 + 1;
+      puVar4 = puVar4 + 1;
+      iVar11 = iVar11 + 0x10;
+      dVar21 = dVar20;
+    } while ((uVar12 & 0xffffffff) < uVar9);
+  }
+  sprintf(acStack_4e0,"/ %d",uVar9);
+  uVar2 = ScrPlace_GetActivePlacement(uVar2);
+  uVar3 = UI_GetFontHandle(uVar18,uVar2,0);
+  UI_DrawText((double)(float)(dVar20 + dVar13),dVar22,uVar18,uVar2,acStack_4e0,0x7fffffff,uVar3);
+  FUN_82c7e9c0();
+  __restgprlr();
+  return;
 }
 

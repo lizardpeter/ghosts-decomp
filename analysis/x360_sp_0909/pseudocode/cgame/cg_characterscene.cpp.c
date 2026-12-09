@@ -135,6 +135,42 @@ undefined8 CG_CreateCharacterDObj(void)
 }
 
 
+// 0822B0E10  CG_CharacterScenePlayAnim  (cgame/cg_characterscene.cpp:2463)
+
+undefined8 CG_CharacterScenePlayAnim(void)
+
+{
+  return 0;
+}
+
+
+// 0822B0E18  CG_CharacterScenePlayAnim  (cgame/cg_characterscene.cpp:2469)
+
+undefined8 CG_CharacterScenePlayAnim(void)
+
+{
+  return 0;
+}
+
+
+// 0822B0E20  CG_CharacterSceneSetCameraRelativePosition  (cgame/cg_characterscene.cpp:2475)
+
+void CG_CharacterSceneSetCameraRelativePosition(void)
+
+{
+  return;
+}
+
+
+// 0822B0E28  CG_CharacterSceneSetCameraRelativePosition  (cgame/cg_characterscene.cpp:2480)
+
+void CG_CharacterSceneSetCameraRelativePosition(void)
+
+{
+  return;
+}
+
+
 // 0822B0E30  CG_CharacterSceneSetSpinVelocity  (cgame/cg_characterscene.cpp:2484)
 
 void CG_CharacterSceneSetSpinVelocity(void)

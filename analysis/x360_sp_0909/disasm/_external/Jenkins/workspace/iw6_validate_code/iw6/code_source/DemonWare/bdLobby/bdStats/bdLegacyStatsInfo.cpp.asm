@@ -23,9 +23,77 @@
   082A6D7B8  91630000             stw r11,0x0(r3)
   082A6D7BC  4BFF782C             b 0x82a64fe8
 
+; 082A6D7C0  bdLegacyStatsInfo::serialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdStats/bdLegacyStatsInfo.cpp:25)
+  082A6D7C0  4BFF7838             b 0x82a64ff8
+
 ; 082A6D830  bdLegacyStatsInfo::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdStats/bdLegacyStatsInfo.cpp:30)
   082A6D830  7D8802A6             mfspr r12,LR
   082A6D834  4801F7A5             bl 0x82a8cfd8
+  082A6D838  3BE1FF80             subi r31,r1,0x80
+  082A6D83C  9421FF80             stwu r1,-0x80(r1)
+  082A6D840  7C7D1B78             or r29,r3,r3
+  082A6D844  909F009C             stw r4,0x9c(r31)
+  082A6D848  7C9C2378             or r28,r4,r4
+  082A6D84C  38830008             addi r4,r3,0x8
+  082A6D850  807C0000             lwz r3,0x0(r28)
+  082A6D854  4BFF5015             bl 0x82a62868
+  082A6D858  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082A6D85C  4182001C             beq 0x82a6d878
+  082A6D860  389D0018             addi r4,r29,0x18
+  082A6D864  807C0000             lwz r3,0x0(r28)
+  082A6D868  4BFF4F99             bl 0x82a62800
+  082A6D86C  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082A6D870  39600001             li r11,0x1
+  082A6D874  40820008             bne 0x82a6d87c
+LAB_82a6d878:
+  082A6D878  39600000             li r11,0x0
+LAB_82a6d87c:
+  082A6D87C  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  082A6D880  4182001C             beq 0x82a6d89c
+  082A6D884  389D0020             addi r4,r29,0x20
+  082A6D888  807C0000             lwz r3,0x0(r28)
+  082A6D88C  4BFF4FDD             bl 0x82a62868
+  082A6D890  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082A6D894  39600001             li r11,0x1
+  082A6D898  40820008             bne 0x82a6d8a0
+LAB_82a6d89c:
+  082A6D89C  39600000             li r11,0x0
+LAB_82a6d8a0:
+  082A6D8A0  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  082A6D8A4  41820020             beq 0x82a6d8c4
+  082A6D8A8  38A00040             li r5,0x40
+  082A6D8AC  807C0000             lwz r3,0x0(r28)
+  082A6D8B0  389D0028             addi r4,r29,0x28
+  082A6D8B4  4BFF5085             bl 0x82a62938
+  082A6D8B8  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082A6D8BC  39600001             li r11,0x1
+  082A6D8C0  40820008             bne 0x82a6d8c8
+LAB_82a6d8c4:
+  082A6D8C4  39600000             li r11,0x0
+LAB_82a6d8c8:
+  082A6D8C8  557E063F             rlwinm. r30,r11,0x0,0x18,0x1f
+  082A6D8CC  40820038             bne 0x82a6d904
+  082A6D8D0  3D008224             lis r8,-0x7ddc
+  082A6D8D4  3D608224             lis r11,-0x7ddc
+  082A6D8D8  3D408224             lis r10,-0x7ddc
+  082A6D8DC  3CA08224             lis r5,-0x7ddc
+  082A6D8E0  3C808224             lis r4,-0x7ddc
+  082A6D8E4  38C86E50             addi r6,r8,0x6e50
+  082A6D8E8  392B3EFC             addi r9,r11,0x3efc
+  082A6D8EC  38EA6E2C             addi r7,r10,0x6e2c
+  082A6D8F0  38A56E18             addi r5,r5,0x6e18
+  082A6D8F4  388430FC             addi r4,r4,0x30fc
+  082A6D8F8  39000025             li r8,0x25
+  082A6D8FC  38600002             li r3,0x2
+  082A6D900  48010F51             bl 0x82a7e850
+LAB_82a6d904:
+  082A6D904  39600000             li r11,0x0
+  082A6D908  917D006C             stw r11,0x6c(r29)
+  082A6D90C  7F83E378             or r3,r28,r28
+  082A6D910  4BE335D1             bl 0x828a0ee0
+  082A6D914  7FC3F378             or r3,r30,r30
+  082A6D918  383F0080             addi r1,r31,0x80
+  082A6D91C  4801F70C             b 0x82a8d028
 
 ; 082A6D7D0  bdLegacyStatsInfo::`scalar_deleting_destructor'  (line unknown)
   082A6D7D0  7D8802A6             mfspr r12,LR

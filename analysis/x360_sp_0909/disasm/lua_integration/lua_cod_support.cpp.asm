@@ -191,6 +191,220 @@ LAB_8232e5ac:
   08232E5E4  7D8803A6             mtspr LR,r12
   08232E5E8  4E800020             blr
 
+; 08232E5F0  getNextFile  (lua_integration/lua_cod_support.cpp:74)
+  08232E5F0  7D8802A6             mfspr r12,LR
+  08232E5F4  4875E9D9             bl 0x82a8cfcc
+  08232E5F8  9421FF70             stwu r1,-0x90(r1)
+  08232E5FC  7C791B78             or r25,r3,r3
+  08232E600  7C9D2378             or r29,r4,r4
+  08232E604  7CBB2B78             or r27,r5,r5
+  08232E608  7CAB2B78             or r11,r5,r5
+LAB_8232e60c:
+  08232E60C  894B0000             lbz r10,0x0(r11)
+  08232E610  396B0001             addi r11,r11,0x1
+  08232E614  2B0A0000             cmplwi cr6,r10,0x0
+  08232E618  409AFFF4             bne cr6,0x8232e60c
+  08232E61C  7D5B5850             subf r10,r27,r11
+  08232E620  7F2BCB78             or r11,r25,r25
+  08232E624  394AFFFF             subi r10,r10,0x1
+  08232E628  555A003E             rlwinm r26,r10,0x0,0x0,0x1f
+LAB_8232e62c:
+  08232E62C  894B0000             lbz r10,0x0(r11)
+  08232E630  396B0001             addi r11,r11,0x1
+  08232E634  2B0A0000             cmplwi cr6,r10,0x0
+  08232E638  409AFFF4             bne cr6,0x8232e62c
+  08232E63C  7D795850             subf r11,r25,r11
+  08232E640  396BFFFF             subi r11,r11,0x1
+  08232E644  556A003E             rlwinm r10,r11,0x0,0x0,0x1f
+  08232E648  7F065040             cmplw cr6,r6,r10
+  08232E64C  41980010             blt cr6,0x8232e65c
+  08232E650  3860FFFF             li r3,-0x1
+  08232E654  38210090             addi r1,r1,0x90
+  08232E658  4875E9C4             b 0x82a8d01c
+LAB_8232e65c:
+  08232E65C  7C993214             add r4,r25,r6
+LAB_8232e660:
+  08232E660  89640000             lbz r11,0x0(r4)
+  08232E664  7D6B0774             extsb r11,r11
+  08232E668  2F0B003B             cmpwi cr6,r11,0x3b
+  08232E66C  419A0024             beq cr6,0x8232e690
+  08232E670  2F0B0020             cmpwi cr6,r11,0x20
+  08232E674  419A001C             beq cr6,0x8232e690
+  08232E678  2F0B000A             cmpwi cr6,r11,0xa
+  08232E67C  419A0014             beq cr6,0x8232e690
+  08232E680  2F0B000D             cmpwi cr6,r11,0xd
+  08232E684  419A000C             beq cr6,0x8232e690
+  08232E688  2F0B0009             cmpwi cr6,r11,0x9
+  08232E68C  409A000C             bne cr6,0x8232e698
+LAB_8232e690:
+  08232E690  38840001             addi r4,r4,0x1
+  08232E694  4BFFFFCC             b 0x8232e660
+LAB_8232e698:
+  08232E698  7C9F2378             or r31,r4,r4
+  08232E69C  3B800000             li r28,0x0
+  08232E6A0  2F0B0000             cmpwi cr6,r11,0x0
+  08232E6A4  419A0024             beq cr6,0x8232e6c8
+LAB_8232e6a8:
+  08232E6A8  2F0B003F             cmpwi cr6,r11,0x3f
+  08232E6AC  419A001C             beq cr6,0x8232e6c8
+  08232E6B0  2F0B003B             cmpwi cr6,r11,0x3b
+  08232E6B4  419A0078             beq cr6,0x8232e72c
+  08232E6B8  8D7F0001             lbzu r11,0x1(r31)
+  08232E6BC  7D6B0774             extsb r11,r11
+  08232E6C0  2F0B0000             cmpwi cr6,r11,0x0
+  08232E6C4  409AFFE4             bne cr6,0x8232e6a8
+LAB_8232e6c8:
+  08232E6C8  7FC4F850             subf r30,r4,r31
+  08232E6CC  7FA3EB78             or r3,r29,r29
+  08232E6D0  7FC5F378             or r5,r30,r30
+  08232E6D4  486C627D             bl 0x829f4950
+  08232E6D8  7FBEEA14             add r29,r30,r29
+  08232E6DC  7F45D378             or r5,r26,r26
+  08232E6E0  7F64DB78             or r4,r27,r27
+  08232E6E4  7FA3EB78             or r3,r29,r29
+  08232E6E8  486C6269             bl 0x829f4950
+  08232E6EC  7F9DD1EE             stbux r28,r29,r26
+  08232E6F0  897F0000             lbz r11,0x0(r31)
+  08232E6F4  2B0B0000             cmplwi cr6,r11,0x0
+  08232E6F8  419A0048             beq cr6,0x8232e740
+  08232E6FC  3BFF0001             addi r31,r31,0x1
+  08232E700  7FE4FB78             or r4,r31,r31
+  08232E704  897F0000             lbz r11,0x0(r31)
+  08232E708  7D6B0774             extsb r11,r11
+  08232E70C  2F0B0000             cmpwi cr6,r11,0x0
+  08232E710  419A001C             beq cr6,0x8232e72c
+LAB_8232e714:
+  08232E714  2F0B003B             cmpwi cr6,r11,0x3b
+  08232E718  419A0014             beq cr6,0x8232e72c
+  08232E71C  8D7F0001             lbzu r11,0x1(r31)
+  08232E720  7D6B0774             extsb r11,r11
+  08232E724  2F0B0000             cmpwi cr6,r11,0x0
+  08232E728  409AFFEC             bne cr6,0x8232e714
+LAB_8232e72c:
+  08232E72C  7FC4F850             subf r30,r4,r31
+  08232E730  7FA3EB78             or r3,r29,r29
+  08232E734  7FC5F378             or r5,r30,r30
+  08232E738  486C6219             bl 0x829f4950
+  08232E73C  7F9EE9AE             stbx r28,r30,r29
+LAB_8232e740:
+  08232E740  7C79F850             subf r3,r25,r31
+  08232E744  38210090             addi r1,r1,0x90
+  08232E748  4875E8D4             b 0x82a8d01c
+
+; 08232E750  LuaCoD_VmLoader  (lua_integration/lua_cod_support.cpp:135)
+  08232E750  7D8802A6             mfspr r12,LR
+  08232E754  4875E889             bl 0x82a8cfdc
+  08232E758  9421FF10             stwu r1,-0xf0(r1)
+  08232E75C  38A00000             li r5,0x0
+  08232E760  38800001             li r4,0x1
+  08232E764  7C7F1B78             or r31,r3,r3
+  08232E768  4BFC09D9             bl 0x822ef140
+  08232E76C  3D608200             lis r11,-0x7e00
+  08232E770  7C7E1B78             or r30,r3,r3
+  08232E774  388B7B34             addi r4,r11,0x7b34
+  08232E778  7FE3FB78             or r3,r31,r31
+  08232E77C  4BFF644D             bl 0x82324bc8
+  08232E780  817F0024             lwz r11,0x24(r31)
+  08232E784  815F0028             lwz r10,0x28(r31)
+  08232E788  396BFFF8             subi r11,r11,0x8
+  08232E78C  7F0B5040             cmplw cr6,r11,r10
+  08232E790  4198001C             blt cr6,0x8232e7ac
+  08232E794  816B0004             lwz r11,0x4(r11)
+  08232E798  556B073E             rlwinm r11,r11,0x0,0x1c,0x1f
+  08232E79C  2F0B0005             cmpwi cr6,r11,0x5
+  08232E7A0  419A001C             beq cr6,0x8232e7bc
+  08232E7A4  2F0B000C             cmpwi cr6,r11,0xc
+  08232E7A8  419A0014             beq cr6,0x8232e7bc
+LAB_8232e7ac:
+  08232E7AC  3D608201             lis r11,-0x7dff
+  08232E7B0  7FE3FB78             or r3,r31,r31
+  08232E7B4  388BFF90             subi r4,r11,0x70
+  08232E7B8  4BFBAB41             bl 0x822e92f8
+LAB_8232e7bc:
+  08232E7BC  3D608201             lis r11,-0x7dff
+  08232E7C0  3880FFFF             li r4,-0x1
+  08232E7C4  38ABFFF8             subi r5,r11,0x8
+  08232E7C8  7FE3FB78             or r3,r31,r31
+  08232E7CC  4BFF6235             bl 0x82324a00
+  08232E7D0  38A00000             li r5,0x0
+  08232E7D4  3880FFFF             li r4,-0x1
+  08232E7D8  7FE3FB78             or r3,r31,r31
+  08232E7DC  4BFC0965             bl 0x822ef140
+  08232E7E0  817F0024             lwz r11,0x24(r31)
+  08232E7E4  7C7D1B78             or r29,r3,r3
+  08232E7E8  394BFFF0             subi r10,r11,0x10
+  08232E7EC  7FCBF378             or r11,r30,r30
+  08232E7F0  915F0024             stw r10,0x24(r31)
+LAB_8232e7f4:
+  08232E7F4  894B0000             lbz r10,0x0(r11)
+  08232E7F8  396B0001             addi r11,r11,0x1
+  08232E7FC  2B0A0000             cmplwi cr6,r10,0x0
+  08232E800  409AFFF4             bne cr6,0x8232e7f4
+  08232E804  7D7E5850             subf r11,r30,r11
+  08232E808  7FC4F378             or r4,r30,r30
+  08232E80C  396BFFFF             subi r11,r11,0x1
+  08232E810  38610050             addi r3,r1,0x50
+  08232E814  556B003E             rlwinm r11,r11,0x0,0x0,0x1f
+  08232E818  38AB0001             addi r5,r11,0x1
+  08232E81C  486C6135             bl 0x829f4950
+  08232E820  89410050             lbz r10,0x50(r1)
+  08232E824  39610050             addi r11,r1,0x50
+  08232E828  2B0A0000             cmplwi cr6,r10,0x0
+  08232E82C  419A0024             beq cr6,0x8232e850
+  08232E830  3920002F             li r9,0x2f
+LAB_8232e834:
+  08232E834  890B0000             lbz r8,0x0(r11)
+  08232E838  2B08002E             cmplwi cr6,r8,0x2e
+  08232E83C  409A0008             bne cr6,0x8232e844
+  08232E840  992B0000             stb r9,0x0(r11)
+LAB_8232e844:
+  08232E844  8D4B0001             lbzu r10,0x1(r11)
+  08232E848  2B0A0000             cmplwi cr6,r10,0x0
+  08232E84C  409AFFE8             bne cr6,0x8232e834
+LAB_8232e850:
+  08232E850  38C00000             li r6,0x0
+  08232E854  38A10050             addi r5,r1,0x50
+  08232E858  38810090             addi r4,r1,0x90
+  08232E85C  7FA3EB78             or r3,r29,r29
+  08232E860  4BFFFD91             bl 0x8232e5f0
+  08232E864  7C7E1B78             or r30,r3,r3
+  08232E868  2F03FFFF             cmpwi cr6,r3,-0x1
+  08232E86C  419A003C             beq cr6,0x8232e8a8
+LAB_8232e870:
+  08232E870  38A00000             li r5,0x0
+  08232E874  38810090             addi r4,r1,0x90
+  08232E878  38600031             li r3,0x31
+  08232E87C  48173AE5             bl 0x824a2360
+  08232E880  2B030000             cmplwi cr6,r3,0x0
+  08232E884  38810090             addi r4,r1,0x90
+  08232E888  409A002C             bne cr6,0x8232e8b4
+  08232E88C  7FC6F378             or r6,r30,r30
+  08232E890  38A10050             addi r5,r1,0x50
+  08232E894  7FA3EB78             or r3,r29,r29
+  08232E898  4BFFFD59             bl 0x8232e5f0
+  08232E89C  7C7E1B78             or r30,r3,r3
+  08232E8A0  2F03FFFF             cmpwi cr6,r3,-0x1
+  08232E8A4  409AFFCC             bne cr6,0x8232e870
+LAB_8232e8a8:
+  08232E8A8  38600000             li r3,0x0
+  08232E8AC  382100F0             addi r1,r1,0xf0
+  08232E8B0  4875E77C             b 0x82a8d02c
+LAB_8232e8b4:
+  08232E8B4  7FE3FB78             or r3,r31,r31
+  08232E8B8  4BFFFA91             bl 0x8232e348
+  08232E8BC  2F030000             cmpwi cr6,r3,0x0
+  08232E8C0  419A001C             beq cr6,0x8232e8dc
+  08232E8C4  817F0024             lwz r11,0x24(r31)
+  08232E8C8  38600000             li r3,0x0
+  08232E8CC  396BFFF8             subi r11,r11,0x8
+  08232E8D0  917F0024             stw r11,0x24(r31)
+  08232E8D4  382100F0             addi r1,r1,0xf0
+  08232E8D8  4875E754             b 0x82a8d02c
+LAB_8232e8dc:
+  08232E8DC  38600001             li r3,0x1
+  08232E8E0  382100F0             addi r1,r1,0xf0
+  08232E8E4  4875E748             b 0x82a8d02c
+
 ; 08232E8E8  LuaCoD_SetLuaLoader  (lua_integration/lua_cod_support.cpp:185)
   08232E8E8  7D8802A6             mfspr r12,LR
   08232E8EC  9181FFF8             stw r12,-0x8(r1)

@@ -68,8 +68,18 @@ ulonglong R_DpvsCellStaticPending(void)
 void R_EndFencePending(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  
   FUN_82c7e52c();
+  if (DAT_84b4ba34 == 0) {
+    MyAssertHandler(0xffffffff822639f8,0x18e,0,0xffffffff82000c0c,0xffffffff82007584);
+  }
+  iVar1 = DAT_84b4ba34;
+  if (*(int *)(DAT_84b4ba34 + 0x1818) == 0) {
+    MyAssertHandler(0xffffffff8224f650,0xf,0,0xffffffff82000c0c,0xffffffff8224f6a4);
+  }
+  D3DDevice_IsFencePending(*(undefined4 *)(iVar1 + 0x1818));
+  return;
 }
 
 
@@ -141,7 +151,6 @@ ulonglong R_RunPhysicsNeedsToWait(uint *param_1)
   }
   else {
     if (uVar1 != 4) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff822639f8,0x1c9,0,0xffffffff82263a4c,0xffffffff82263a64);
     }
     uVar2 = (ulonglong)DAT_84d1a18c;
@@ -158,7 +167,6 @@ bool R_DrawCmdPending(int *param_1)
   int iVar1;
   
   if (param_1 == (int *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff822639f8,0x1dc,0,0xffffffff82000c0c,0xffffffff8200aed8);
   }
   if (*param_1 == DAT_84ae796c) {
@@ -175,7 +183,6 @@ void R_ExecWaterFailed(void)
 
 {
   if (DAT_84d0e404 != 1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff822639f8,0x1f0,0,0xffffffff82263794,0xffffffff822637ac,DAT_84d0e404);
   }
   DAT_84d0e404 = 0;
@@ -259,11 +266,52 @@ undefined8 R_GenerateGlassVertsNeedsToWait(void)
 
 // 082AD2F50  DB_StreamTabulatePending  (gfx_d3d/r_workercmds.cpp:567)
 
-void DB_StreamTabulatePending(void)
+bool DB_StreamTabulatePending(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  uint uVar1;
+  uint *puVar2;
+  uint uVar3;
+  int iVar4;
+  DWORD DVar5;
+  char cVar6;
+  bool bVar7;
+  char in_RESERVE;
+  byte in_cr0;
+  
+  iVar4 = FUN_82c7e52c();
+  DVar5 = GetCurrentProcessorNumber();
+  if (DVar5 == 4) {
+    MyAssertHandler(0xffffffff822639f8,0x23c,0,0xffffffff82000c0c,0xffffffff82263a90);
+  }
+  cVar6 = Sys_IsMainThread();
+  if ((((cVar6 == '\0') || (*(char *)(DAT_84a7d62c + 0x10) == '\0')) &&
+      (cVar6 = Sys_IsRenderThread(), cVar6 == '\0')) && (DAT_84d1a010 < 1)) {
+    if (*(int *)(iVar4 + 4) == 0) {
+      MyAssertHandler(0xffffffff822639f8,0x246,0,0xffffffff82000c0c,0xffffffff82263a80);
+    }
+    puVar2 = *(uint **)(iVar4 + 4);
+    do {
+      uVar1 = *puVar2;
+      if (uVar1 != 0) {
+        if (in_RESERVE != '\0') {
+          uVar3 = storeWordConditionalIndexed((ulonglong)uVar1,0,ZEXT48(puVar2));
+          *puVar2 = uVar3;
+        }
+        return (ulonglong)uVar1 != 0;
+      }
+      if (in_RESERVE != '\0') {
+        uVar1 = storeWordConditionalIndexed(1,0,ZEXT48(puVar2));
+        *puVar2 = uVar1;
+        in_cr0 = 2;
+      }
+    } while (!(bool)(in_cr0 >> 1 & 1));
+    bVar7 = false;
+  }
+  else {
+    bVar7 = true;
+  }
+  return bVar7;
 }
 
 
@@ -331,11 +379,10 @@ ulonglong R_GenerateDrawSurfsPending(uint *param_1)
     iVar4 = DAT_84d19e0c;
     iVar5 = DAT_84d19d8c;
     if (2 < uVar1) {
-      if (uVar1 == 3) {
-        return (-(ulonglong)DAT_84d1a00c & ~(ulonglong)DAT_84d1a00c & 0xffffffff) >> 0x1f;
+      if (uVar1 != 3) {
+        MyAssertHandler(0xffffffff822639f8,0x284,0,0xffffffff8225d868,0xffffffff8225d888);
       }
-                    /* WARNING: Subroutine does not return */
-      MyAssertHandler(0xffffffff822639f8,0x284,0,0xffffffff8225d868,0xffffffff8225d888);
+      return (-(ulonglong)DAT_84d1a00c & ~(ulonglong)DAT_84d1a00c & 0xffffffff) >> 0x1f;
     }
   }
   if ((((iVar5 < 1) && (iVar4 < 1)) && (iVar3 < 1)) && ((iVar2 < 1 && (iVar6 < 1)))) {
@@ -395,27 +442,24 @@ void R_InitWorkerCmdsPos(void)
   
   FUN_82c7e518();
   puVar2 = &DAT_84d19288;
-  while( true ) {
+  do {
     puVar2[-2] = 0;
     puVar2[-1] = puVar2[5];
     *puVar2 = 0;
     puVar2[1] = 0;
     puVar2[2] = 0;
     if (puVar2[3] == 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff822639f8,0x38e,0,0xffffffff82000c0c,0xffffffff82263b30);
     }
     uVar1 = puVar2[3];
     trapWord(6,(ulonglong)uVar1,0);
     puVar2[6] = (uint)puVar2[5] / uVar1;
-    if (0x140 < (ulonglong)uVar1) break;
-    puVar2 = puVar2 + 0x20;
-    if (-0x7b2e5bf9 < (int)puVar2) {
-      return;
+    if (0x140 < (ulonglong)uVar1) {
+      MyAssertHandler(0xffffffff822639f8,0x390,0,0xffffffff82263b68,0xffffffff82263b48);
     }
-  }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff822639f8,0x390,0,0xffffffff82263b68,0xffffffff82263b48);
+    puVar2 = puVar2 + 0x20;
+  } while ((int)puVar2 < -0x7b2e5bf8);
+  return;
 }
 
 
@@ -708,7 +752,6 @@ void R_ProcessWorkerCmdInternal(undefined8 param_1,undefined4 *param_2)
     LUI_CollectGarbageTask(param_2);
     break;
   default:
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff822639f8,0x546,0,0xffffffff8206add4);
   }
   return;
@@ -720,187 +763,220 @@ void R_ProcessWorkerCmdInternal(undefined8 param_1,undefined4 *param_2)
 undefined8 R_ProcessWorkerCmd(undefined8 param_1,int param_2)
 
 {
-  uint uVar1;
-  uint _Size;
+  bool bVar1;
   uint uVar2;
+  uint _Size;
   uint uVar3;
   uint uVar4;
-  uint *puVar5;
+  uint uVar5;
   int iVar6;
   ulonglong uVar7;
   int iVar9;
   void *pvVar10;
   undefined8 uVar8;
-  ulonglong uVar11;
+  uint *puVar11;
   longlong lVar12;
-  uint *puVar13;
-  ulonglong uVar14;
-  longlong lVar15;
+  longlong lVar13;
+  uint *puVar14;
+  ulonglong uVar15;
   longlong lVar16;
-  undefined8 in_MSR;
+  ulonglong uVar17;
+  ulonglong uVar18;
+  ulonglong uVar19;
+  longlong lVar20;
   char in_RESERVE;
-  byte bVar17;
+  byte bVar21;
   undefined1 auStack_d10 [3344];
   
   uVar7 = FUN_82c7e4f8();
   lVar12 = (uVar7 & 0x1ffffff) * 0x80;
-  lVar16 = lVar12 + -0x7b2e6d80;
-  puVar5 = (uint *)lVar16;
-  uVar1 = puVar5[7];
-  _Size = puVar5[5];
-  uVar2 = puVar5[8];
-  uVar11 = (longlong)((int)uVar1 / (int)_Size) * (longlong)(int)_Size;
-  trapWord(6,(ulonglong)_Size,0);
-  bVar17 = (uVar1 == uVar11) << 1;
-  trapWord(5,(ulonglong)_Size &
-             ~((((ulonglong)uVar1 & 0x7fffffff) << 1 | (ulonglong)(uVar1 >> 0x1f)) - 1),0xffff);
-  if (uVar1 != uVar11) {
-                    /* WARNING: Subroutine does not return */
+  lVar20 = lVar12 + -0x7b2e6d80;
+  puVar11 = (uint *)lVar20;
+  uVar2 = puVar11[7];
+  _Size = puVar11[5];
+  uVar18 = (ulonglong)_Size;
+  uVar3 = puVar11[8];
+  trapWord(6,uVar18,0);
+  bVar1 = (ulonglong)uVar2 == (longlong)((int)uVar2 / (int)_Size) * (longlong)(int)_Size;
+  bVar21 = bVar1 << 1;
+  trapWord(5,uVar18 & ~((((ulonglong)uVar2 & 0x7fffffff) << 1 | (ulonglong)(uVar2 >> 0x1f)) - 1),
+           0xffff);
+  if (!bVar1) {
     MyAssertHandler(0xffffffff822639f8,0x566,0,0xffffffff82000c0c,0xffffffff82263bc4);
   }
-  lVar12 = lVar12 + -0x7b2e6d70;
-  uVar14 = 1;
+  lVar13 = lVar12 + -0x7b2e6d70;
+  uVar15 = 1;
   while( true ) {
     do {
-      puVar13 = (uint *)lVar12;
-      uVar1 = *puVar13;
+      puVar14 = (uint *)lVar13;
+      uVar2 = *puVar14;
       if (in_RESERVE != '\0') {
-        uVar3 = storeWordConditionalIndexed((ulonglong)uVar1 - 1,0,lVar12);
-        *puVar13 = uVar3;
-        bVar17 = 2;
+        uVar4 = storeWordConditionalIndexed((ulonglong)uVar2 - 1,0,lVar13);
+        *puVar14 = uVar4;
+        bVar21 = 2;
       }
-    } while (!(bool)(bVar17 >> 1));
-    if (0 < (int)uVar1) break;
+    } while (!(bool)(bVar21 >> 1 & 1));
+    if (0 < (int)uVar2) break;
     do {
-      uVar1 = *puVar13;
+      uVar2 = *puVar14;
       if (in_RESERVE != '\0') {
-        uVar3 = storeWordConditionalIndexed((ulonglong)uVar1 + 1,0,lVar12);
-        *puVar13 = uVar3;
-        bVar17 = 2;
+        uVar4 = storeWordConditionalIndexed((ulonglong)uVar2 + 1,0,lVar13);
+        *puVar14 = uVar4;
+        bVar21 = 2;
       }
-    } while (!(bool)(bVar17 >> 1));
-    if ((int)uVar1 < 0) {
+    } while (!(bool)(bVar21 >> 1 & 1));
+    if ((int)uVar2 < 0) {
       return 0;
     }
   }
   iVar6 = (int)((uVar7 & 0x3fffffff) << 2);
   if (*(int *)((int)&PTR_R_RunPhysicsNeedsToWait_82e064a8 + iVar6) == 0) {
     if (*(int *)(&DAT_82e06538 + iVar6) != 0) {
-                    /* WARNING: Subroutine does not return */
-      MyAssertHandler(0xffffffff822639f8,0x59f,0,0xffffffff82000c0c,0xffffffff82263b88,uVar11,in_MSR
-                     );
+      MyAssertHandler(0xffffffff822639f8,0x59f,0,0xffffffff82000c0c,0xffffffff82263b88);
     }
-    if ((param_2 != 0) && (8 < (int)*puVar13)) {
+    if ((param_2 != 0) && (8 < (int)*puVar14)) {
       do {
-        uVar1 = *puVar13;
+        uVar2 = *puVar14;
         if (in_RESERVE != '\0') {
-          uVar3 = storeWordConditionalIndexed((ulonglong)uVar1 - 9,0,lVar12);
-          *puVar13 = uVar3;
-          bVar17 = 2;
+          uVar4 = storeWordConditionalIndexed((ulonglong)uVar2 - 9,0,lVar13);
+          *puVar14 = uVar4;
+          bVar21 = 2;
         }
-      } while (!(bool)(bVar17 >> 1));
-      if ((int)uVar1 < 9) {
-        uVar7 = (ulonglong)(uVar1 >> 0x1f) - 1 & (ulonglong)uVar1;
-        uVar14 = uVar7 + 1;
+      } while (!(bool)(bVar21 >> 1 & 1));
+      if ((int)uVar2 < 9) {
+        uVar19 = (ulonglong)(uVar2 >> 0x1f) - 1 & (ulonglong)uVar2;
+        uVar15 = uVar19 + 1;
         do {
           if (in_RESERVE != '\0') {
-            uVar1 = storeWordConditionalIndexed((9 - uVar7) + (ulonglong)*puVar13,0,lVar12);
-            *puVar13 = uVar1;
-            bVar17 = 2;
+            uVar2 = storeWordConditionalIndexed((9 - uVar19) + (ulonglong)*puVar14,0,lVar13);
+            *puVar14 = uVar2;
+            bVar21 = 2;
           }
-        } while (!(bool)(bVar17 >> 1));
+        } while (!(bool)(bVar21 >> 1 & 1));
       }
       else {
-        uVar14 = 10;
+        uVar15 = 10;
       }
     }
     sync(1);
     do {
-      uVar1 = *puVar5;
-      uVar11 = (ulonglong)uVar1;
-      uVar7 = uVar2 - uVar11;
-      if ((uVar14 & 0xffffffff) < (uVar7 & 0xffffffff)) {
-        lVar12 = uVar14 + uVar11;
-        uVar7 = uVar14;
+      uVar2 = *puVar11;
+      uVar17 = (ulonglong)uVar2;
+      uVar19 = uVar3 - uVar17;
+      if ((uVar15 & 0xffffffff) < (uVar19 & 0xffffffff)) {
+        lVar13 = uVar15 + uVar17;
+        uVar19 = uVar15;
       }
       else {
-        lVar12 = uVar14 - uVar7;
-        memcpy(auStack_d10 + (int)uVar7 * _Size,(void *)puVar5[6],(int)lVar12 * _Size);
+        lVar13 = uVar15 - uVar19;
+        memcpy(auStack_d10 + (int)uVar19 * _Size,(void *)puVar11[6],(int)lVar13 * _Size);
       }
-      memcpy(auStack_d10,(void *)(uVar1 * _Size + puVar5[6]),(int)uVar7 * _Size);
+      memcpy(auStack_d10,(void *)(uVar2 * _Size + puVar11[6]),(int)uVar19 * _Size);
       sync(1);
       do {
-        uVar3 = *puVar5;
-        if (uVar3 != uVar1) {
+        uVar4 = *puVar11;
+        if (uVar4 != uVar2) {
           if (in_RESERVE != '\0') {
-            uVar1 = storeWordConditionalIndexed((ulonglong)uVar3,0,lVar16);
-            *puVar5 = uVar1;
-            bVar17 = 2;
+            uVar2 = storeWordConditionalIndexed((ulonglong)uVar4,0,lVar20);
+            *puVar11 = uVar2;
+            bVar21 = 2;
           }
           break;
         }
         if (in_RESERVE != '\0') {
-          uVar4 = storeWordConditionalIndexed(lVar12,0,lVar16);
-          *puVar5 = uVar4;
-          bVar17 = 2;
+          uVar5 = storeWordConditionalIndexed(lVar13,0,lVar20);
+          *puVar11 = uVar5;
+          bVar21 = 2;
         }
-      } while (!(bool)(bVar17 >> 1 & 1));
-      if (uVar3 == uVar11) {
-        uVar8 = va(0xffffffff820b458c,*(undefined4 *)((int)&PTR_s_physics_82e063f8 + iVar6),uVar14);
-                    /* WARNING: Subroutine does not return */
-        Sys_ProfBeginNamedEvent(0xffffffffffffffff,uVar8);
+      } while (!(bool)(bVar21 >> 1 & 1));
+    } while (uVar4 != uVar17);
+    uVar8 = va(0xffffffff820b458c,*(undefined4 *)((int)&PTR_s_physics_82e063f8 + iVar6),uVar15);
+    Sys_ProfBeginNamedEvent(0xffffffffffffffff,uVar8);
+    if ((uVar15 & 0xffffffff) != 0) {
+      lVar20 = ZEXT48(&stack0x00000000) - 0xd10;
+      uVar19 = uVar15;
+      do {
+        R_ProcessWorkerCmdInternal(uVar7,lVar20);
+        uVar19 = uVar19 - 1;
+        bVar21 = (uVar19 == 0) << 1;
+        lVar20 = lVar20 + uVar18;
+      } while (uVar19 != 0);
+    }
+    sync(1);
+    do {
+      puVar11 = (uint *)(lVar12 + -0x7b2e6d74);
+      if (in_RESERVE != '\0') {
+        uVar2 = storeWordConditionalIndexed(*puVar11 - uVar15,0,lVar12 + -0x7b2e6d74);
+        *puVar11 = uVar2;
+        bVar21 = 2;
       }
-    } while( true );
+    } while (!(bool)(bVar21 >> 1 & 1));
+LAB_82ad3f40:
+    if (DAT_84d19104 != 0) {
+      Sys_SetWorkerCmdEvent();
+    }
+    Sys_ProfEndNamedEvent();
+    return 1;
   }
   sync(1);
-  uVar1 = *puVar5;
-  lVar15 = (longlong)(int)uVar1 * (longlong)(int)_Size + (ulonglong)puVar5[6];
-  iVar9 = (**(code **)((int)&PTR_R_RunPhysicsNeedsToWait_82e064a8 + iVar6))(lVar15);
+  uVar2 = *puVar11;
+  lVar16 = (longlong)(int)uVar2 * (longlong)(int)_Size + (ulonglong)puVar11[6];
+  iVar9 = (**(code **)((int)&PTR_R_RunPhysicsNeedsToWait_82e064a8 + iVar6))(lVar16);
   do {
     if (iVar9 != 0) {
       do {
         if (in_RESERVE != '\0') {
-          uVar1 = storeWordConditionalIndexed((ulonglong)*puVar13 + 1,0,lVar12);
-          *puVar13 = uVar1;
-          bVar17 = 2;
+          uVar2 = storeWordConditionalIndexed((ulonglong)*puVar14 + 1,0,lVar13);
+          *puVar14 = uVar2;
+          bVar21 = 2;
         }
-      } while (!(bool)(bVar17 >> 1 & 1));
+      } while (!(bool)(bVar21 >> 1 & 1));
       return 0;
     }
-    pvVar10 = memcpy(auStack_d10,(void *)lVar15,_Size);
+    pvVar10 = memcpy(auStack_d10,(void *)lVar16,_Size);
     sync(1);
-    uVar11 = (ulonglong)uVar1 + 1;
+    uVar18 = (ulonglong)uVar2 + 1;
     do {
-      uVar3 = *puVar5;
-      if (uVar3 != uVar1) {
+      uVar4 = *puVar11;
+      if (uVar4 != uVar2) {
         if (in_RESERVE != '\0') {
-          uVar4 = storeWordConditionalIndexed((ulonglong)uVar3,0,lVar16);
-          *puVar5 = uVar4;
-          bVar17 = 2;
+          uVar5 = storeWordConditionalIndexed((ulonglong)uVar4,0,lVar20);
+          *puVar11 = uVar5;
+          bVar21 = 2;
         }
         break;
       }
       if (in_RESERVE != '\0') {
-        uVar4 = storeWordConditionalIndexed(-(ulonglong)(uVar2 != uVar11) & uVar11,0,lVar16);
-        *puVar5 = uVar4;
-        bVar17 = 2;
+        uVar5 = storeWordConditionalIndexed(-(ulonglong)(uVar3 != uVar18) & uVar18,0,lVar20);
+        *puVar11 = uVar5;
+        bVar21 = 2;
       }
-    } while (!(bool)(bVar17 >> 1 & 1));
-    if ((ulonglong)uVar3 == (ulonglong)uVar1) {
-                    /* WARNING: Subroutine does not return */
+    } while (!(bool)(bVar21 >> 1 & 1));
+    if ((ulonglong)uVar4 == (ulonglong)uVar2) {
       Sys_ProfBeginNamedEvent
                 (0xffffffffffffffff,*(undefined4 *)((int)&PTR_s_physics_82e063f8 + iVar6));
+      R_ProcessWorkerCmdInternal(uVar7,ZEXT48(&stack0x00000000) - 0xd10);
+      sync(1);
+      do {
+        puVar11 = (uint *)(lVar12 + -0x7b2e6d74);
+        if (in_RESERVE != '\0') {
+          uVar2 = storeWordConditionalIndexed((ulonglong)*puVar11 - 1,0,lVar12 + -0x7b2e6d74);
+          *puVar11 = uVar2;
+          bVar21 = 2;
+        }
+      } while (!(bool)(bVar21 >> 1 & 1));
+      goto LAB_82ad3f40;
     }
     if ((int)uVar7 == 0x1f) {
-                    /* WARNING: Subroutine does not return */
-      MyAssertHandler(0xffffffff822639f8,0x58a,0,0xffffffff82000c0c,0xffffffff82263ba0);
+      pvVar10 = (void *)MyAssertHandler(0xffffffff822639f8,0x58a,0,0xffffffff82000c0c,
+                                        0xffffffff82263ba0);
     }
     if (*(code **)(&DAT_82e06538 + iVar6) != (code *)0x0) {
       (**(code **)(&DAT_82e06538 + iVar6))(pvVar10);
     }
-    uVar1 = *puVar5;
-    lVar15 = (longlong)(int)uVar1 * (longlong)(int)_Size + (ulonglong)puVar5[6];
-    iVar9 = (**(code **)((int)&PTR_R_RunPhysicsNeedsToWait_82e064a8 + iVar6))(lVar15);
+    uVar2 = *puVar11;
+    lVar16 = (longlong)(int)uVar2 * (longlong)(int)_Size + (ulonglong)puVar11[6];
+    iVar9 = (**(code **)((int)&PTR_R_RunPhysicsNeedsToWait_82e064a8 + iVar6))(lVar16);
   } while( true );
 }
 
@@ -927,37 +1003,41 @@ void R_WaitWorkerCmdsOfType(ulonglong param_1)
   byte in_cr0;
   
   cVar3 = Sys_IsMainThread();
-  uVar1 = DAT_84d19108;
   if (cVar3 == '\0') {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff822639f8,0x5e3,0,0xffffffff82000c0c,0xffffffff8200649c);
   }
+  uVar1 = DAT_84d19108;
   if (*(int *)((int)&DAT_84d1928c + (int)((param_1 & 0xffffffff) << 7)) < 1) {
     sync(1);
-    return;
   }
-  DAT_82e063f0 = (int)param_1;
-  if (DAT_82e063f0 < (int)DAT_84d19108) {
-    do {
-      if (DAT_84d19108 != uVar1) {
-        if (in_RESERVE != '\0') {
-          DAT_84d19108 = storeWordConditionalIndexed((ulonglong)DAT_84d19108,0,0xffffffff84d19108);
+  else {
+    DAT_82e063f0 = (int)param_1;
+    if (DAT_82e063f0 < (int)DAT_84d19108) {
+      do {
+        if (DAT_84d19108 != uVar1) {
+          if (in_RESERVE != '\0') {
+            DAT_84d19108 = storeWordConditionalIndexed((ulonglong)DAT_84d19108,0,0xffffffff84d19108)
+            ;
+          }
+          break;
         }
-        break;
-      }
-      if (in_RESERVE != '\0') {
-        DAT_84d19108 = storeWordConditionalIndexed(param_1,0,0xffffffff84d19108);
-        in_cr0 = 2;
-      }
-    } while (!(bool)(in_cr0 >> 1 & 1));
+        if (in_RESERVE != '\0') {
+          DAT_84d19108 = storeWordConditionalIndexed(param_1,0,0xffffffff84d19108);
+          in_cr0 = 2;
+        }
+      } while (!(bool)(in_cr0 >> 1 & 1));
+    }
+    if (DAT_84d19104 != 0) {
+      Sys_SetWorkerCmdEvent();
+    }
+    uVar2 = va(0xffffffff82263cf0,
+               *(undefined4 *)((int)&PTR_s_physics_82e063f8 + (int)((param_1 & 0xffffffff) << 2)));
+    Sys_ProfBeginNamedEvent(0xffffffffffffffff,uVar2);
+    R_ProcessWorkerCmdsWithTimeout(0xffffffff82ad3f58,1);
+    Sys_ProfEndNamedEvent();
+    DAT_82e063f0 = 0xffffffff;
   }
-  if (DAT_84d19104 != 0) {
-    Sys_SetWorkerCmdEvent();
-  }
-  uVar2 = va(0xffffffff82263cf0,
-             *(undefined4 *)((int)&PTR_s_physics_82e063f8 + (int)((param_1 & 0xffffffff) << 2)));
-                    /* WARNING: Subroutine does not return */
-  Sys_ProfBeginNamedEvent(0xffffffffffffffff,uVar2);
+  return;
 }
 
 
@@ -970,40 +1050,71 @@ void R_WaitWorkerCmdsOnlyOfType(void)
   uint uVar2;
   ulonglong uVar3;
   undefined8 uVar4;
+  int iVar5;
   char in_RESERVE;
   byte in_cr0;
   
   uVar3 = FUN_82c7e51c();
-  uVar2 = DAT_84d19108;
-  iVar1 = (int)((uVar3 & 0xffffffff) << 2);
-  if (*(int *)((int)&PTR_R_RunPhysicsNeedsToWait_82e064a8 + iVar1) != 0) {
-                    /* WARNING: Subroutine does not return */
+  iVar5 = (int)((uVar3 & 0xffffffff) << 2);
+  if (*(int *)((int)&PTR_R_RunPhysicsNeedsToWait_82e064a8 + iVar5) != 0) {
     MyAssertHandler(0xffffffff822639f8,0x5f9,0,0xffffffff82000c0c,0xffffffff82263c08);
   }
-  if (*(int *)((int)&DAT_84d1928c + (int)((uVar3 & 0xffffffff) << 7)) < 1) {
-    sync(1);
-    return;
-  }
-  if ((int)uVar3 < (int)DAT_84d19108) {
-    do {
-      if (DAT_84d19108 != uVar2) {
-        if (in_RESERVE != '\0') {
-          DAT_84d19108 = storeWordConditionalIndexed((ulonglong)DAT_84d19108,0,0xffffffff84d19108);
+  uVar2 = DAT_84d19108;
+  iVar1 = (int)((uVar3 & 0x1ffffff) << 7);
+  if (0 < *(int *)((int)&DAT_84d1928c + iVar1)) {
+    if ((int)uVar3 < (int)DAT_84d19108) {
+      do {
+        if (DAT_84d19108 != uVar2) {
+          if (in_RESERVE != '\0') {
+            DAT_84d19108 = storeWordConditionalIndexed((ulonglong)DAT_84d19108,0,0xffffffff84d19108)
+            ;
+            in_cr0 = 2;
+          }
+          break;
         }
-        break;
+        if (in_RESERVE != '\0') {
+          DAT_84d19108 = storeWordConditionalIndexed(uVar3,0,0xffffffff84d19108);
+          in_cr0 = 2;
+        }
+      } while (!(bool)(in_cr0 >> 1 & 1));
+    }
+    if (DAT_84d19104 != 0) {
+      Sys_SetWorkerCmdEvent();
+    }
+    uVar4 = va(0xffffffff82263bf8,*(undefined4 *)((int)&PTR_s_physics_82e063f8 + iVar5));
+    Sys_ProfBeginNamedEvent(0xffffffffffffffff,uVar4);
+    iVar5 = *(int *)((int)&DAT_84d1928c + iVar1);
+    while (0 < iVar5) {
+      if (*(int *)((int)&DAT_84d19290 + iVar1) < 1) {
+        do {
+          if (in_RESERVE != '\0') {
+            DAT_84d19104 = storeWordConditionalIndexed
+                                     ((ulonglong)DAT_84d19104 + 1,0,0xffffffff84d19104);
+            in_cr0 = 2;
+          }
+        } while (!(bool)(in_cr0 >> 1 & 1));
+        Sys_ProfBeginNamedEvent(0xffffffffffffffff,0xffffffff82263be8);
+        Sys_WaitForWorkerCmd();
+        Sys_ProfEndNamedEvent();
+        do {
+          if (in_RESERVE != '\0') {
+            DAT_84d19104 = storeWordConditionalIndexed
+                                     ((ulonglong)DAT_84d19104 - 1,0,0xffffffff84d19104);
+            in_cr0 = 2;
+          }
+        } while (!(bool)(in_cr0 >> 1 & 1));
       }
-      if (in_RESERVE != '\0') {
-        DAT_84d19108 = storeWordConditionalIndexed(uVar3,0,0xffffffff84d19108);
-        in_cr0 = 2;
+      else {
+        do {
+          iVar5 = R_ProcessWorkerCmd(uVar3,1);
+        } while (iVar5 != 0);
       }
-    } while (!(bool)(in_cr0 >> 1 & 1));
+      iVar5 = *(int *)((int)&DAT_84d1928c + iVar1);
+    }
+    Sys_ProfEndNamedEvent();
   }
-  if (DAT_84d19104 != 0) {
-    Sys_SetWorkerCmdEvent();
-  }
-  uVar4 = va(0xffffffff82263bf8,*(undefined4 *)((int)&PTR_s_physics_82e063f8 + iVar1));
-                    /* WARNING: Subroutine does not return */
-  Sys_ProfBeginNamedEvent(0xffffffffffffffff,uVar4);
+  sync(1);
+  return;
 }
 
 
@@ -1039,38 +1150,41 @@ void RB_WaitWorkerCmdsOfType(ulonglong param_1)
   byte in_cr0;
   
   cVar3 = Sys_IsRenderThread();
-  uVar1 = DAT_84d19108;
   if (cVar3 == '\0') {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff822639f8,0x629,0,0xffffffff82000c0c,0xffffffff82208638);
   }
+  uVar1 = DAT_84d19108;
   DAT_82e063f4 = (int)param_1;
   if (*(int *)((int)&DAT_84d1928c + (int)((param_1 & 0xffffffff) << 7)) < 1) {
     sync(1);
-    DAT_82e063f4 = 0xffffffff;
-    return;
   }
-  if (DAT_82e063f4 < (int)DAT_84d19108) {
-    do {
-      if (DAT_84d19108 != uVar1) {
-        if (in_RESERVE != '\0') {
-          DAT_84d19108 = storeWordConditionalIndexed((ulonglong)DAT_84d19108,0,0xffffffff84d19108);
+  else {
+    if (DAT_82e063f4 < (int)DAT_84d19108) {
+      do {
+        if (DAT_84d19108 != uVar1) {
+          if (in_RESERVE != '\0') {
+            DAT_84d19108 = storeWordConditionalIndexed((ulonglong)DAT_84d19108,0,0xffffffff84d19108)
+            ;
+          }
+          break;
         }
-        break;
-      }
-      if (in_RESERVE != '\0') {
-        DAT_84d19108 = storeWordConditionalIndexed(param_1,0,0xffffffff84d19108);
-        in_cr0 = 2;
-      }
-    } while (!(bool)(in_cr0 >> 1 & 1));
+        if (in_RESERVE != '\0') {
+          DAT_84d19108 = storeWordConditionalIndexed(param_1,0,0xffffffff84d19108);
+          in_cr0 = 2;
+        }
+      } while (!(bool)(in_cr0 >> 1 & 1));
+    }
+    if (DAT_84d19104 != 0) {
+      Sys_SetWorkerCmdEvent();
+    }
+    uVar2 = va(0xffffffff82263cf0,
+               *(undefined4 *)((int)&PTR_s_physics_82e063f8 + (int)((param_1 & 0xffffffff) << 2)));
+    Sys_ProfBeginNamedEvent(0xffffffffffffffff,uVar2);
+    R_ProcessWorkerCmdsWithTimeout(0xffffffff82ad4148,1);
+    Sys_ProfEndNamedEvent();
   }
-  if (DAT_84d19104 != 0) {
-    Sys_SetWorkerCmdEvent();
-  }
-  uVar2 = va(0xffffffff82263cf0,
-             *(undefined4 *)((int)&PTR_s_physics_82e063f8 + (int)((param_1 & 0xffffffff) << 2)));
-                    /* WARNING: Subroutine does not return */
-  Sys_ProfBeginNamedEvent(0xffffffffffffffff,uVar2);
+  DAT_82e063f4 = 0xffffffff;
+  return;
 }
 
 
@@ -1087,15 +1201,19 @@ bool R_DrawWorkerCmdsFinished(void)
 
 // 082AD5608  R_WaitDrawWorkerCmdsOfType  (gfx_d3d/r_workercmds.cpp:1610)
 
-void R_WaitDrawWorkerCmdsOfType(undefined8 param_1,undefined8 param_2)
+void R_WaitDrawWorkerCmdsOfType(int param_1,longlong param_2)
 
 {
   undefined8 uVar1;
+  int *in_r13;
   
   uVar1 = RB_GetDrawListCommandName(param_2);
   uVar1 = va(0xffffffff82263cf8,uVar1);
-                    /* WARNING: Subroutine does not return */
   Sys_ProfBeginNamedEvent(0xffffffffffffffff,uVar1);
+  *(int *)(*in_r13 + 0x108) = (int)((param_2 + 0x195U & 0xffffffff) << 4) + param_1;
+  R_ProcessWorkerCmdsWithTimeout(0xffffffff82ad4178,1);
+  Sys_ProfEndNamedEvent();
+  return;
 }
 
 
@@ -1407,74 +1525,96 @@ void R_ProcessWorkerCmdsWithTimeout(undefined8 param_1,int param_2)
   
   pcVar2 = (code *)FUN_82c7e510();
   iVar3 = (*pcVar2)();
-  if ((iVar3 != 0) || (iVar3 = (*pcVar2)(), iVar3 != 0)) {
-LAB_82ad49a8:
-    sync(1);
-    return;
-  }
-  bVar1 = true;
-LAB_82ad477c:
   do {
-    while (((uVar4 = DAT_82e063f0, -1 < (int)DAT_82e063f0 &&
-            (0 < (int)(&DAT_84d19290)[DAT_82e063f0 * 0x20])) &&
-           (iVar3 = R_ProcessWorkerCmd(DAT_82e063f0,1), iVar3 != 0))) {
-      do {
-        iVar3 = (*pcVar2)();
-        if (iVar3 != 0) goto LAB_82ad49a8;
-        iVar3 = R_ProcessWorkerCmd(uVar4,1);
-      } while (iVar3 != 0);
-      do {
-        if (DAT_84d19108 != uVar4) goto LAB_82ad4920;
-        if (in_RESERVE != '\0') {
-          DAT_84d19108 = storeWordConditionalIndexed(0x7fffffff,0,0xffffffff84d19108);
-          in_cr0 = 2;
-        }
-      } while (!(bool)(in_cr0 >> 1 & 1));
+    if ((iVar3 != 0) || (iVar3 = (*pcVar2)(), iVar3 != 0)) {
+LAB_82ad49a8:
+      sync(1);
+      return;
     }
-    uVar4 = -(uint)(DAT_84d19108 != 0x7fffffff) & DAT_84d19108;
-    if ((int)uVar4 < 0x23) {
-      piVar6 = &DAT_84d19290 + uVar4 * 0x20;
-      uVar5 = uVar4;
-      do {
-        if ((0 < *piVar6) && (iVar3 = R_ProcessWorkerCmd(uVar5,1), iVar3 != 0)) goto LAB_82ad487c;
+    bVar1 = true;
+LAB_82ad477c:
+    do {
+      while (((uVar4 = DAT_82e063f0, -1 < (int)DAT_82e063f0 &&
+              (0 < (int)(&DAT_84d19290)[DAT_82e063f0 * 0x20])) &&
+             (iVar3 = R_ProcessWorkerCmd(DAT_82e063f0,1), iVar3 != 0))) {
         do {
-          if (DAT_84d19108 != uVar5) {
-            if (in_RESERVE != '\0') {
-              DAT_84d19108 = storeWordConditionalIndexed
-                                       ((ulonglong)DAT_84d19108,0,0xffffffff84d19108);
-              in_cr0 = 2;
-            }
-            break;
-          }
+          iVar3 = (*pcVar2)();
+          if (iVar3 != 0) goto LAB_82ad49a8;
+          iVar3 = R_ProcessWorkerCmd(uVar4,1);
+        } while (iVar3 != 0);
+        do {
+          if (DAT_84d19108 != uVar4) goto LAB_82ad4920;
           if (in_RESERVE != '\0') {
             DAT_84d19108 = storeWordConditionalIndexed(0x7fffffff,0,0xffffffff84d19108);
             in_cr0 = 2;
           }
         } while (!(bool)(in_cr0 >> 1 & 1));
-        piVar6 = piVar6 + 0x20;
-        uVar5 = uVar5 + 1;
-      } while ((int)piVar6 < -0x7b2e5bf0);
-    }
-    iVar3 = (*pcVar2)();
-    if (iVar3 != 0) goto LAB_82ad49a8;
-    if (uVar4 == 0) {
-      if (!bVar1) {
-        if (param_2 == 0) {
-          return;
-        }
-        do {
-          if (in_RESERVE != '\0') {
-            DAT_84d19104 = storeWordConditionalIndexed
-                                     ((ulonglong)DAT_84d19104 + 1,0,0xffffffff84d19104);
-            in_cr0 = 2;
-          }
-        } while (!(bool)(in_cr0 >> 1 & 1));
-                    /* WARNING: Subroutine does not return */
-        Sys_ProfBeginNamedEvent(0xffffffffffffffff,0xffffffff82263c20);
       }
+      uVar4 = -(uint)(DAT_84d19108 != 0x7fffffff) & DAT_84d19108;
+      if ((int)uVar4 < 0x23) {
+        piVar6 = &DAT_84d19290 + uVar4 * 0x20;
+        uVar5 = uVar4;
+        do {
+          if ((0 < *piVar6) && (iVar3 = R_ProcessWorkerCmd(uVar5,1), iVar3 != 0)) goto LAB_82ad487c;
+          do {
+            if (DAT_84d19108 != uVar5) {
+              if (in_RESERVE != '\0') {
+                DAT_84d19108 = storeWordConditionalIndexed
+                                         ((ulonglong)DAT_84d19108,0,0xffffffff84d19108);
+                in_cr0 = 2;
+              }
+              break;
+            }
+            if (in_RESERVE != '\0') {
+              DAT_84d19108 = storeWordConditionalIndexed(0x7fffffff,0,0xffffffff84d19108);
+              in_cr0 = 2;
+            }
+          } while (!(bool)(in_cr0 >> 1 & 1));
+          piVar6 = piVar6 + 0x20;
+          uVar5 = uVar5 + 1;
+        } while ((int)piVar6 < -0x7b2e5bf0);
+      }
+      iVar3 = (*pcVar2)();
+      if (iVar3 != 0) goto LAB_82ad49a8;
+    } while (uVar4 != 0);
+    if (bVar1) {
       Sys_ResetWorkerCmdEvent();
       bVar1 = false;
+      goto LAB_82ad477c;
     }
+    if (param_2 == 0) {
+      return;
+    }
+    do {
+      if (in_RESERVE != '\0') {
+        DAT_84d19104 = storeWordConditionalIndexed((ulonglong)DAT_84d19104 + 1,0,0xffffffff84d19104)
+        ;
+        in_cr0 = 2;
+      }
+    } while (!(bool)(in_cr0 >> 1 & 1));
+    Sys_ProfBeginNamedEvent(0xffffffffffffffff,0xffffffff82263c20);
+    Sys_WaitForWorkerCmd();
+    Sys_ProfEndNamedEvent();
+    iVar3 = (*pcVar2)();
+    if (iVar3 != 0) {
+      sync(1);
+      do {
+        if (in_RESERVE != '\0') {
+          DAT_84d19104 = storeWordConditionalIndexed
+                                   ((ulonglong)DAT_84d19104 - 1,0,0xffffffff84d19104);
+          in_cr0 = 2;
+        }
+      } while (!(bool)(in_cr0 >> 1 & 1));
+      return;
+    }
+    do {
+      if (in_RESERVE != '\0') {
+        DAT_84d19104 = storeWordConditionalIndexed((ulonglong)DAT_84d19104 - 1,0,0xffffffff84d19104)
+        ;
+        in_cr0 = 2;
+      }
+    } while (!(bool)(in_cr0 >> 1 & 1));
+    iVar3 = (*pcVar2)();
   } while( true );
   while( true ) {
     if ((int)DAT_84d19108 < (int)uVar5) goto LAB_82ad477c;
@@ -1506,8 +1646,47 @@ LAB_82ad4920:
 void R_WorkerThread(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  int iVar2;
+  char in_RESERVE;
+  byte in_cr0;
+  
+  iVar1 = FUN_82c7e528();
+  Sys_GetValue(2);
+  iVar2 = setjmp();
+  if (iVar2 != 0) {
+    Com_ErrorAbort();
+  }
+  Profile_Guard(1);
+  do {
+    if (iVar1 == 2) {
+      Sys_UnblockDatabaseThread();
+    }
+    do {
+      if (in_RESERVE != '\0') {
+        DAT_84d19104 = storeWordConditionalIndexed((ulonglong)DAT_84d19104 + 1,0,0xffffffff84d19104)
+        ;
+        in_cr0 = 2;
+      }
+    } while (!(bool)(in_cr0 >> 1 & 1));
+    Sys_ProfBeginNamedEvent(0xffffffffffffffff,0xffffffff82263c20);
+    iVar2 = Sys_WaitForWorkerCmd();
+    if (iVar2 != 0) {
+      Sys_Sleep(0);
+    }
+    Sys_ProfEndNamedEvent();
+    do {
+      if (in_RESERVE != '\0') {
+        DAT_84d19104 = storeWordConditionalIndexed((ulonglong)DAT_84d19104 - 1,0,0xffffffff84d19104)
+        ;
+        in_cr0 = 2;
+      }
+    } while (!(bool)(in_cr0 >> 1 & 1));
+    if (iVar1 == 2) {
+      Sys_BlockDatabaseThread();
+    }
+    R_ProcessWorkerCmds(iVar1);
+  } while( true );
 }
 
 
@@ -1516,8 +1695,42 @@ void R_WorkerThread(void)
 void R_LightWeightWorkerThread(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  DWORD DVar1;
+  int iVar2;
+  char in_RESERVE;
+  byte in_cr0;
+  
   FUN_82c7e52c();
+  DVar1 = GetCurrentProcessorNumber();
+  if (DVar1 != 4) {
+    MyAssertHandler(0xffffffff822639f8,0x7cb,0,0xffffffff82000c0c,0xffffffff82263c2c);
+  }
+  Sys_GetValue(2);
+  iVar2 = setjmp();
+  if (iVar2 != 0) {
+    Com_ErrorAbort();
+  }
+  Profile_Guard(1);
+  do {
+    do {
+      if (in_RESERVE != '\0') {
+        DAT_84d19104 = storeWordConditionalIndexed((ulonglong)DAT_84d19104 + 1,0,0xffffffff84d19104)
+        ;
+        in_cr0 = 2;
+      }
+    } while (!(bool)(in_cr0 >> 1 & 1));
+    Sys_ProfBeginNamedEvent(0xffffffffffffffff,0xffffffff82263c20);
+    Sys_WaitForWorkerCmd();
+    Sys_ProfEndNamedEvent();
+    do {
+      if (in_RESERVE != '\0') {
+        DAT_84d19104 = storeWordConditionalIndexed((ulonglong)DAT_84d19104 - 1,0,0xffffffff84d19104)
+        ;
+        in_cr0 = 2;
+      }
+    } while (!(bool)(in_cr0 >> 1 & 1));
+    R_ProcessLightWeightWorkerCmds();
+  } while( true );
 }
 
 
@@ -1532,7 +1745,6 @@ void R_InitWorkerThreads(void)
   
   cVar2 = Sys_IsMainThread();
   if (cVar2 == '\0') {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff822639f8,0x7e8,0,0xffffffff82000c0c,0xffffffff8200649c);
   }
   R_InitWorkerCmds();
@@ -1587,20 +1799,18 @@ void R_AddWorkerCmd(undefined8 param_1,undefined8 param_2)
   uVar3 = *(uint *)((int)&DAT_84d19294 + iVar9);
   uVar14 = (ulonglong)uVar3;
   if (uVar3 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff822639f8,0x810,0,0xffffffff82000c0c,0xffffffff82263cd8);
   }
   uVar4 = *(uint *)((int)&DAT_84d1929c + iVar9);
   uVar15 = (ulonglong)uVar4;
   trapWord(6,uVar14,0);
   iVar5 = *(int *)((int)&DAT_84d192a0 + iVar9);
-  uVar12 = (((ulonglong)uVar4 & 0x7fffffff) << 1 | (ulonglong)(uVar4 >> 0x1f)) - 1;
   bVar1 = uVar15 == (longlong)((int)uVar4 / (int)uVar3) * (longlong)(int)uVar3;
   bVar19 = bVar1 << 1;
-  trapWord(5,uVar14 & ~uVar12,0xffff);
+  trapWord(5,uVar14 & ~((((ulonglong)uVar4 & 0x7fffffff) << 1 | (ulonglong)(uVar4 >> 0x1f)) - 1),
+           0xffff);
   if (!bVar1) {
-                    /* WARNING: Subroutine does not return */
-    MyAssertHandler(0xffffffff822639f8,0x814,0,0xffffffff82000c0c,0xffffffff82263cc0,uVar12);
+    MyAssertHandler(0xffffffff822639f8,0x814,0,0xffffffff82000c0c,0xffffffff82263cc0);
   }
   lVar16 = lVar13 + -0x7b2e6d74;
   do {
@@ -1611,7 +1821,7 @@ void R_AddWorkerCmd(undefined8 param_1,undefined8 param_2)
       *puVar18 = uVar7;
       bVar19 = 2;
     }
-  } while (!(bool)(bVar19 >> 1));
+  } while (!(bool)(bVar19 >> 1 & 1));
   if (iVar5 <= (int)uVar2) {
     iVar8 = (int)((uVar10 & 0xffffffff) << 2);
     do {
@@ -1624,7 +1834,6 @@ void R_AddWorkerCmd(undefined8 param_1,undefined8 param_2)
         }
       } while (!(bool)(bVar19 >> 1 & 1));
       if ((int)uVar10 == 0x20) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff822639f8,0x831,0,0xffffffff82000c0c,0xffffffff82263ca0);
       }
       pcVar6 = *(code **)((int)&PTR_R_RunPhysicsNeedsToWait_82e064a8 + iVar8);
@@ -1658,38 +1867,37 @@ void R_AddWorkerCmd(undefined8 param_1,undefined8 param_2)
   bVar19 = (lVar17 == 0) << 1;
   trapWord(5,uVar15 & ~((((ulonglong)uVar2 & 0x7fffffff) << 1 | (ulonglong)(uVar2 >> 0x1f)) - 1),
            0xffff);
-  if (-1 < lVar17) {
-    if ((int)lVar17 == 0) {
-      do {
-        if (in_RESERVE != '\0') {
-          uVar2 = storeWordConditionalIndexed(*puVar18 - uVar15,0,lVar16);
-          *puVar18 = uVar2;
-          bVar19 = 2;
-        }
-      } while (!(bool)(bVar19 >> 1));
-    }
-    memcpy((void *)(*(int *)((int)&DAT_84d19298 + iVar9) + (int)lVar17),(void *)param_2,uVar3);
-    sync(1);
-    uVar14 = lVar17 + uVar14;
-    uVar12 = uVar15 & ~(((uVar14 & 0x7fffffff) << 1 | (uVar14 & 0xffffffff) >> 0x1f) - 1);
-    trapWord(6,uVar15,0);
-    trapWord(5,uVar12,0xffff);
-    Sys_WaitInterlockedCompareExchange
-              (lVar13 + -0x7b2e6d78,
-               uVar14 - (longlong)((int)uVar14 / (int)uVar4) * (longlong)(int)uVar4,lVar17,uVar12);
+  if (lVar17 < 0) {
+    MyAssertHandler(0xffffffff822639f8,0x81c,0,0xffffffff82263c7c,0xffffffff82263c90,lVar17,in_MSR);
+  }
+  if ((int)lVar17 == 0) {
     do {
-      puVar18 = (uint *)(lVar13 + -0x7b2e6d70);
       if (in_RESERVE != '\0') {
-        uVar3 = storeWordConditionalIndexed((ulonglong)*puVar18 + 1,0,lVar13 + -0x7b2e6d70);
-        *puVar18 = uVar3;
+        uVar2 = storeWordConditionalIndexed(*puVar18 - uVar15,0,lVar16);
+        *puVar18 = uVar2;
         bVar19 = 2;
       }
     } while (!(bool)(bVar19 >> 1 & 1));
-    R_NotifyWorkerCmdType(uVar10);
-    return;
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff822639f8,0x81c,0,0xffffffff82263c7c,0xffffffff82263c90,lVar17,in_MSR);
+  memcpy((void *)(*(int *)((int)&DAT_84d19298 + iVar9) + (int)lVar17),(void *)param_2,uVar3);
+  sync(1);
+  uVar14 = lVar17 + uVar14;
+  uVar12 = uVar15 & ~(((uVar14 & 0x7fffffff) << 1 | (uVar14 & 0xffffffff) >> 0x1f) - 1);
+  trapWord(6,uVar15,0);
+  trapWord(5,uVar12,0xffff);
+  Sys_WaitInterlockedCompareExchange
+            (lVar13 + -0x7b2e6d78,
+             uVar14 - (longlong)((int)uVar14 / (int)uVar4) * (longlong)(int)uVar4,lVar17,uVar12);
+  do {
+    puVar18 = (uint *)(lVar13 + -0x7b2e6d70);
+    if (in_RESERVE != '\0') {
+      uVar3 = storeWordConditionalIndexed((ulonglong)*puVar18 + 1,0,lVar13 + -0x7b2e6d70);
+      *puVar18 = uVar3;
+      bVar19 = 2;
+    }
+  } while (!(bool)(bVar19 >> 1 & 1));
+  R_NotifyWorkerCmdType(uVar10);
+  return;
 }
 
 
@@ -1706,11 +1914,10 @@ undefined8 R_FinishedFrontendWorkerCmds(void)
   byte in_cr0;
   
   cVar2 = Sys_IsMainThread();
-  uVar1 = DAT_84d19108;
   if (cVar2 == '\0') {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff822639f8,0x856,0,0xffffffff82000c0c,0xffffffff8200649c);
   }
+  uVar1 = DAT_84d19108;
   lVar3 = 1;
   piVar4 = &DAT_84d1930c;
   while (*piVar4 < 1) {
@@ -1755,11 +1962,10 @@ undefined8 R_FinishedWorkerCmds(void)
   byte in_cr0;
   
   cVar2 = Sys_IsMainThread();
-  uVar1 = DAT_84d19108;
   if (cVar2 == '\0') {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff822639f8,0x86c,0,0xffffffff82000c0c,0xffffffff8200649c);
   }
+  uVar1 = DAT_84d19108;
   lVar3 = 0;
   piVar4 = &DAT_84d1928c;
   while (*piVar4 < 1) {
@@ -1835,8 +2041,53 @@ undefined8 R_ActiveWorkerThreadsModified(void)
 void R_UpdateActiveWorkerThreads(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  bool bVar1;
+  char cVar2;
+  int *piVar3;
+  ulonglong uVar4;
+  longlong lVar5;
+  longlong lVar6;
+  int *piVar7;
+  
   FUN_82c7e52c();
+  cVar2 = Sys_IsMainThread();
+  if (cVar2 == '\0') {
+    MyAssertHandler(0xffffffff822639f8,0x8ab,0,0xffffffff82000c0c,0xffffffff8200649c);
+  }
+  uVar4 = 0;
+  piVar7 = &DAT_84a7d620;
+  piVar3 = piVar7;
+  do {
+    if (*(char *)(*piVar3 + 0xd) != '\0') {
+      bVar1 = true;
+      goto LAB_82ad51c4;
+    }
+    uVar4 = uVar4 + 4;
+    piVar3 = piVar3 + 1;
+  } while ((uVar4 & 0xffffffff) < 0xc);
+  bVar1 = false;
+LAB_82ad51c4:
+  if (bVar1) {
+    Com_SyncThreads();
+    lVar6 = 2;
+    lVar5 = 3;
+    do {
+      if (*(char *)(*piVar7 + 0xd) != '\0') {
+        Dvar_ClearModified();
+        if (*(char *)(*piVar7 + 0x10) == '\0') {
+          Sys_SuspendThread(lVar6);
+        }
+        else {
+          Sys_ResumeThread();
+        }
+      }
+      lVar5 = lVar5 + -1;
+      piVar7 = piVar7 + 1;
+      lVar6 = lVar6 + 1;
+    } while (lVar5 != 0);
+    R_ReleaseThreadOwnership();
+  }
+  return;
 }
 
 
@@ -1846,14 +2097,33 @@ void R_WaitFrontendWorkerCmds(void)
 
 {
   char cVar1;
+  undefined8 in_MSR;
+  char in_RESERVE;
+  byte in_cr0;
   
   cVar1 = Sys_IsMainThread();
   if (cVar1 == '\0') {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff822639f8,0x8c6,0,0xffffffff82000c0c,0xffffffff8200649c);
   }
-                    /* WARNING: Subroutine does not return */
   Sys_ProfBeginNamedEvent(0xffffffffffffffff,0xffffffff82263ce4);
+  Profile2_UpdateEntry(0x24);
+  do {
+    if (in_RESERVE != '\0') {
+      DAT_845c02b8 = storeWordConditionalIndexed((ulonglong)DAT_845c02b8 + 1,0,0xffffffff845c02b8);
+      in_cr0 = 2;
+    }
+  } while (!(bool)(in_cr0 >> 1 & 1));
+  R_ProcessWorkerCmdsWithTimeout(0xffffffff82ad4ee8,1);
+  Profile2_UpdateEntry(0x24);
+  do {
+    if (in_RESERVE != '\0') {
+      DAT_845c02b8 = storeWordConditionalIndexed((ulonglong)DAT_845c02b8 - 1,0,0xffffffff845c02b8);
+      in_cr0 = 2;
+    }
+  } while (!(bool)(in_cr0 >> 1 & 1));
+  Sys_ProfEndNamedEvent(0xffffffff845c02b8,in_MSR);
+  DAT_82e063f0 = 0xffffffff;
+  return;
 }
 
 
@@ -1866,10 +2136,12 @@ void R_WaitWorkerCmds(void)
   
   cVar1 = Sys_IsMainThread();
   if (cVar1 == '\0') {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff822639f8,0x8d6,0,0xffffffff82000c0c,0xffffffff8200649c);
   }
-                    /* WARNING: Subroutine does not return */
   Sys_ProfBeginNamedEvent(0xffffffffffffffff,0xffffffff82263ce4);
+  R_ProcessWorkerCmdsWithTimeout(0xffffffff82ad4fe0,1);
+  Sys_ProfEndNamedEvent();
+  DAT_82e063f0 = 0xffffffff;
+  return;
 }
 

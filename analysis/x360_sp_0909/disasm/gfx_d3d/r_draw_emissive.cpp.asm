@@ -3,14 +3,113 @@
 ; 0828D7B80  R_DrawEmissiveCallback  (gfx_d3d/r_draw_emissive.cpp:152)
   0828D7B80  7D8802A6             mfspr r12,LR
   0828D7B84  481B5455             bl 0x82a8cfd8
+  0828D7B88  9421FF80             stwu r1,-0x80(r1)
+  0828D7B8C  83C30000             lwz r30,0x0(r3)
+  0828D7B90  7C6B1B78             or r11,r3,r3
+  0828D7B94  7C832378             or r3,r4,r4
+  0828D7B98  F8810098             std r4,0x98(r1)
+  0828D7B9C  7C9F2378             or r31,r4,r4
+  0828D7BA0  838B0004             lwz r28,0x4(r11)
+  0828D7BA4  809E0C90             lwz r4,0xc90(r30)
+  0828D7BA8  480588A1             bl 0x82930448
+  0828D7BAC  83A10098             lwz r29,0x98(r1)
+  0828D7BB0  7FA3EB78             or r3,r29,r29
+  0828D7BB4  4805A325             bl 0x82931ed8
+  0828D7BB8  389E0170             addi r4,r30,0x170
+  0828D7BBC  7FE3FB78             or r3,r31,r31
+  0828D7BC0  48058A09             bl 0x829305c8
+  0828D7BC4  3D40821E             lis r10,-0x7de2
+  0828D7BC8  3860FFFF             li r3,-0x1
+  0828D7BCC  388A50C4             addi r4,r10,0x50c4
+  0828D7BD0  4BDB5049             bl 0x8268cc18
+  0828D7BD4  813D1B14             lwz r9,0x1b14(r29)
+  0828D7BD8  2F090029             cmpwi cr6,r9,0x29
+  0828D7BDC  419A0028             beq cr6,0x828d7c04
+  0828D7BE0  3D60821E             lis r11,-0x7de2
+  0828D7BE4  3D408200             lis r10,-0x7e00
+  0828D7BE8  3D20821E             lis r9,-0x7de2
+  0828D7BEC  38EB5064             addi r7,r11,0x5064
+  0828D7BF0  38CA0BDC             addi r6,r10,0xbdc
+  0828D7BF4  38694D80             addi r3,r9,0x4d80
+  0828D7BF8  38A00000             li r5,0x0
+  0828D7BFC  38800597             li r4,0x597
+  0828D7C00  4BE79509             bl 0x82751108
+LAB_828d7c04:
+  0828D7C04  39600015             li r11,0x15
+  0828D7C08  7F84E378             or r4,r28,r28
+  0828D7C0C  917D1B14             stw r11,0x1b14(r29)
+  0828D7C10  7FE3FB78             or r3,r31,r31
+  0828D7C14  48065DC5             bl 0x8293d9d8
+  0828D7C18  7FE3FB78             or r3,r31,r31
+  0828D7C1C  4BFFFEE5             bl 0x828d7b00
+  0828D7C20  4BDB5001             bl 0x8268cc20
+  0828D7C24  7FC4F378             or r4,r30,r30
+  0828D7C28  7FE3FB78             or r3,r31,r31
+  0828D7C2C  48074295             bl 0x8294bec0
+  0828D7C30  8061009C             lwz r3,0x9c(r1)
+  0828D7C34  48055F3D             bl 0x8292db70
+  0828D7C38  38210080             addi r1,r1,0x80
+  0828D7C3C  481B53EC             b 0x82a8d028
 
 ; 0828D7C40  R_DrawEmissivePreWeave  (gfx_d3d/r_draw_emissive.cpp:248)
   0828D7C40  7D8802A6             mfspr r12,LR
   0828D7C44  481B5399             bl 0x82a8cfdc
+  0828D7C48  E981F000             ld r12,-0x1000(r1)
+  0828D7C4C  9421E450             stwu r1,-0x1bb0(r1)
+  0828D7C50  90810054             stw r4,0x54(r1)
+  0828D7C54  7C7F1B78             or r31,r3,r3
+  0828D7C58  90610050             stw r3,0x50(r1)
+  0828D7C5C  7CBE2B78             or r30,r5,r5
+  0828D7C60  38830350             addi r4,r3,0x350
+  0828D7C64  38A00001             li r5,0x1
+  0828D7C68  38610060             addi r3,r1,0x60
+  0828D7C6C  7CDD3378             or r29,r6,r6
+  0828D7C70  48059F01             bl 0x82931b70
+  0828D7C74  809F0C90             lwz r4,0xc90(r31)
+  0828D7C78  2F040008             cmpwi cr6,r4,0x8
+  0828D7C7C  409A0014             bne cr6,0x828d7c90
+  0828D7C80  3D608471             lis r11,-0x7b8f
+  0828D7C84  394B9880             subi r10,r11,0x6780
+  0828D7C88  816A00B4             lwz r11,0xb4(r10)
+  0828D7C8C  91611720             stw r11,0x1720(r1)
+LAB_828d7c90:
+  0828D7C90  38610060             addi r3,r1,0x60
+  0828D7C94  48055B4D             bl 0x8292d7e0
+  0828D7C98  389F0150             addi r4,r31,0x150
+  0828D7C9C  38610060             addi r3,r1,0x60
+  0828D7CA0  480558A1             bl 0x8292d540
+  0828D7CA4  39600004             li r11,0x4
+  0828D7CA8  7FC8F378             or r8,r30,r30
+  0828D7CAC  91611B80             stw r11,0x1b80(r1)
+  0828D7CB0  7FE7FB78             or r7,r31,r31
+  0828D7CB4  38DF0180             addi r6,r31,0x180
+  0828D7CB8  38A10060             addi r5,r1,0x60
+  0828D7CBC  38810050             addi r4,r1,0x50
+  0828D7CC0  7FA3EB78             or r3,r29,r29
+  0828D7CC4  48058985             bl 0x82930648
+  0828D7CC8  38211BB0             addi r1,r1,0x1bb0
+  0828D7CCC  481B5360             b 0x82a8d02c
 
 ; 0828D7CD0  R_DrawEmissive  (gfx_d3d/r_draw_emissive.cpp:288)
   0828D7CD0  7D8802A6             mfspr r12,LR
   0828D7CD4  481B5309             bl 0x82a8cfdc
+  0828D7CD8  9421FF90             stwu r1,-0x70(r1)
+  0828D7CDC  3D60821E             lis r11,-0x7de2
+  0828D7CE0  7C7F1B78             or r31,r3,r3
+  0828D7CE4  7C9E2378             or r30,r4,r4
+  0828D7CE8  3860FFFF             li r3,-0x1
+  0828D7CEC  388B50D0             addi r4,r11,0x50d0
+  0828D7CF0  7CBD2B78             or r29,r5,r5
+  0828D7CF4  4BDB4F25             bl 0x8268cc18
+  0828D7CF8  3D40828D             lis r10,-0x7d73
+  0828D7CFC  7FA5EB78             or r5,r29,r29
+  0828D7D00  38CA7B80             addi r6,r10,0x7b80
+  0828D7D04  7FC4F378             or r4,r30,r30
+  0828D7D08  7FE3FB78             or r3,r31,r31
+  0828D7D0C  4BFFFF35             bl 0x828d7c40
+  0828D7D10  4BDB4F11             bl 0x8268cc20
+  0828D7D14  38210070             addi r1,r1,0x70
+  0828D7D18  481B5314             b 0x82a8d02c
 
 ; 0828D7B00  R_EndDrawList  (gfx_d3d/r_rendercmds.h:1437)
   0828D7B00  7D8802A6             mfspr r12,LR
@@ -31,6 +130,13 @@
   0828D7B3C  38A00000             li r5,0x0
   0828D7B40  3880059E             li r4,0x59e
   0828D7B44  4BE795C5             bl 0x82751108
+  0828D7B48  39000029             li r8,0x29
+  0828D7B4C  911F1B14             stw r8,0x1b14(r31)
+  0828D7B50  38210060             addi r1,r1,0x60
+  0828D7B54  8181FFF8             lwz r12,-0x8(r1)
+  0828D7B58  7D8803A6             mtspr LR,r12
+  0828D7B5C  EBE1FFF0             ld r31,-0x10(r1)
+  0828D7B60  4E800020             blr
 LAB_828d7b64:
   0828D7B64  39600029             li r11,0x29
   0828D7B68  917F1B14             stw r11,0x1b14(r31)

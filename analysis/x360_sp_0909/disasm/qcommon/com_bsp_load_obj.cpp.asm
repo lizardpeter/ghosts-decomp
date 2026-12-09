@@ -3,6 +3,40 @@
 ; 082666A18  Com_LoadWorld_FastFile  (qcommon/com_bsp_load_obj.cpp:1052)
   082666A18  7D8802A6             mfspr r12,LR
   082666A1C  484265C1             bl 0x82a8cfdc
+  082666A20  9421FF90             stwu r1,-0x70(r1)
+  082666A24  7C641B78             or r4,r3,r3
+  082666A28  38A00001             li r5,0x1
+  082666A2C  3860000F             li r3,0xf
+  082666A30  4BE3B931             bl 0x824a2360
+  082666A34  3D6083B7             lis r11,-0x7c49
+  082666A38  3D40820A             lis r10,-0x7df6
+  082666A3C  3BEBA8B4             subi r31,r11,0x574c
+  082666A40  3D608200             lis r11,-0x7e00
+  082666A44  7F03F840             cmplw cr6,r3,r31
+  082666A48  3BCA14E8             addi r30,r10,0x14e8
+  082666A4C  3BAB0BDC             addi r29,r11,0xbdc
+  082666A50  419A0020             beq cr6,0x82666a70
+  082666A54  3D60820A             lis r11,-0x7df6
+  082666A58  7FA6EB78             or r6,r29,r29
+  082666A5C  38EB14D4             addi r7,r11,0x14d4
+  082666A60  7FC3F378             or r3,r30,r30
+  082666A64  38A00000             li r5,0x0
+  082666A68  38800426             li r4,0x426
+  082666A6C  480EA69D             bl 0x82751108
+LAB_82666a70:
+  082666A70  817F0004             lwz r11,0x4(r31)
+  082666A74  2F0B0000             cmpwi cr6,r11,0x0
+  082666A78  409A0020             bne cr6,0x82666a98
+  082666A7C  3D608200             lis r11,-0x7e00
+  082666A80  7FA6EB78             or r6,r29,r29
+  082666A84  38EB4C0C             addi r7,r11,0x4c0c
+  082666A88  7FC3F378             or r3,r30,r30
+  082666A8C  38A00000             li r5,0x0
+  082666A90  38800427             li r4,0x427
+  082666A94  480EA675             bl 0x82751108
+LAB_82666a98:
+  082666A98  38210070             addi r1,r1,0x70
+  082666A9C  48426590             b 0x82a8d02c
 
 ; 082666AA0  Com_LoadWorld  (qcommon/com_bsp_load_obj.cpp:1069)
   082666AA0  4BFFFF78             b 0x82666a18

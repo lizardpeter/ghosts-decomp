@@ -5,7 +5,61 @@
 int fgetc(FILE *_File)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c(_File);
+  FILE *_File_00;
+  int *piVar1;
+  uint uVar2;
+  undefined *puVar3;
+  undefined *puVar4;
+  longlong lVar5;
+  int iVar6;
+  FILE *pFStack00000014;
+  uint local_30;
+  
+  _File_00 = (FILE *)FUN_82c7e52c(_File);
+  iVar6 = 0;
+  local_30 = 0;
+  pFStack00000014 = _File_00;
+  if (_File_00 == (FILE *)0x0) {
+    piVar1 = _errno();
+    *piVar1 = 0x16;
+    _invalid_parameter_noinfo();
+    return -1;
+  }
+  _lock_file(_File_00);
+  if ((_File_00->_flag & 0x40U) == 0) {
+    uVar2 = _fileno(_File_00);
+    if ((uVar2 == 0xffffffff) || (uVar2 == 0xfffffffe)) {
+      puVar3 = &DAT_82e18210;
+    }
+    else {
+      puVar3 = (undefined *)((&DAT_84dbbea0)[(int)uVar2 >> 5] + (uVar2 & 0x1f) * 0x48);
+    }
+    puVar4 = &DAT_82e18210;
+    if ((puVar3[0x28] & 0xfe) == 0) {
+      if ((uVar2 != 0xffffffff) && (uVar2 != 0xfffffffe)) {
+        puVar4 = (undefined *)((&DAT_84dbbea0)[(int)uVar2 >> 5] + (uVar2 & 0x1f) * 0x48);
+      }
+      if ((puVar4[0x28] & 1) == 0) goto LAB_82c84224;
+    }
+    piVar1 = _errno();
+    *piVar1 = 0x16;
+    _invalid_parameter_noinfo();
+    iVar6 = -1;
+    local_30 = 0xffffffff;
+  }
+LAB_82c84224:
+  if (iVar6 == 0) {
+    lVar5 = (ulonglong)(uint)_File_00->_cnt - 1;
+    _File_00->_cnt = (int)lVar5;
+    if (lVar5 < 0) {
+      local_30 = _filbuf(_File_00);
+    }
+    else {
+      local_30 = (uint)(byte)*_File_00->_ptr;
+      _File_00->_ptr = _File_00->_ptr + 1;
+    }
+  }
+  FUN_82c84294();
+  return local_30;
 }
 

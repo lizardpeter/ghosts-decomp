@@ -2,10 +2,24 @@
 
 // 082A87A70  Image_GetSize  (gfx_d3d/r_image_load_obj.cpp:3102)
 
-void Image_GetSize(void)
+undefined8 Image_GetSize(undefined8 param_1,uint *param_2,uint *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int iVar1;
+  
+  iVar1 = FUN_82c7e524();
+  if (*(char *)(iVar1 + 0x47) != '\0') {
+    if (*(char *)(iVar1 + 0x39) != '\0') {
+      MyAssertHandler(0xffffffff82250fb8,0xc2f,0,0xffffffff820a22b0,0xffffffff82250f9c,
+                      *(undefined4 *)(iVar1 + 0x6c));
+    }
+    if (*(char *)(iVar1 + 0x46) != '\x01') {
+      MyAssertHandler(0xffffffff82250fb8,0xc30,0,0xffffffff820a22b0,0xffffffff82250f80,
+                      *(undefined4 *)(iVar1 + 0x6c));
+    }
+  }
+  *param_2 = (uint)*(ushort *)(iVar1 + 0x40);
+  *param_3 = (uint)*(ushort *)(iVar1 + 0x42);
+  return 1;
 }
 

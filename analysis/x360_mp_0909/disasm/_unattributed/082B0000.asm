@@ -6,10 +6,6 @@
 ; 082B21D12  FUN_82b21d12  (line unknown)
   082B21D12  FFF47D7C             fnmsub f31,f20,f21,f15
 
-; 082B3322A  FUN_82b3322a  (line unknown)
-  082B3322A  FB784BE4             std r27,0x4be4(r24)
-  082B3322E  A1C5546B             lhz r14,0x546b(r5)
-
 ; 082B3A3EA  FUN_82b3a3ea  (line unknown)
 
 ; 082B3AB56  FUN_82b3ab56  (line unknown)
@@ -51,19 +47,11 @@
 
 ; 082B3DB3A  FUN_82b3db3a  (line unknown)
 
-; 082B3DBB4  FUN_82b3dbb4  (line unknown)
-  082B3DBB4  7D082A14             add r8,r8,r5
-  082B3DBB8  13EC6040             vadduhm v31,v12,v12
-  082B3DBBC  13C0510C             vmrglb v30,v0,v10
-  082B3DBC0  13AB5840             vadduhm v29,v11,v11
-  082B3DBC4  1380500C             vmrghb v28,v0,v10
-  082B3DBC8  137F6040             vadduhm v27,v31,v12
-  082B3DBCC  135D5840             vadduhm v26,v29,v11
-  082B3DBD0  133CDC42             vavguh v25,v28,v27
-  082B3DBD4  131ED442             vavguh v24,v30,v26
-  082B3DBD8  12F96A44             vsrh v23,v25,v13
-  082B3DBDC  12D86A44             vsrh v22,v24,v13
-  082B3DBE0  12B7B10C             vmrglb v21,v23,v22
+; 082B3DBDA  FUN_82b3dbda  (line unknown)
+  082B3DBDA  6A4412D8             xori r4,r18,0x12d8
+  082B3DBDE  6A4412B7             xori r4,r18,0x12b7
+  082B3DBE2  B10C12A0             sth r8,0x12a0(r12)
+  082B3DBE6  39C338E7             addi r14,r3,0x38e7
 
 ; 082B3E48A  FUN_82b3e48a  (line unknown)
 
@@ -125,12 +113,6 @@
   082B4366A  400C7926             bdnzfa 4*cr3+lt,0x00007924
   082B4366E  400C8901             bdnzfl 4*cr3+lt,0x82b3bf6e
 
-; 082BB35AE  FUN_82bb35ae  (line unknown)
-  082BB35AE  DB784BFF             stfd f27,0x4bff(r24)
-
-; 082BB83F6  thunk_EXT_FUN_80cfc5f6  (line unknown)
-  082BB83F6  4A144200             b 0x80cfc5f6
-
 ; 082BDDCA8  FUN_82bddca8  (line unknown)
   082BDDCA8  FBE1FFF8             std r31,-0x8(r1)
   082BDDCAC  3BECFEC0             subi r31,r12,0x140
@@ -152,14 +134,23 @@ LAB_82bddcd4:
   082BDDCE8  7D8803A6             mtspr LR,r12
   082BDDCEC  4E800020             blr
 
-; 082BE30C2  FUN_82be30c2  (line unknown)
-  082BE30C2  FB78807E             stq r27,-0x7f84(r24)
-
-; 082BFC8BE  FUN_82bfc8be  (line unknown)
-  082BFC8BE  1C5DDBE1             mulli r2,r29,-0x241f
-
-; 082BFFB52  FUN_82bffb52  (line unknown)
-  082BFFB52  566D409A             rlwinm r13,r19,0x8,0x2,0xd
-
-; 082BFFF52  FUN_82bfff52  (line unknown)
-  082BFFF52  F800409A             stq r0,0x4098(0)
+; 082BDDFA8  FUN_82bddfa8  (line unknown)
+  082BDDFA8  FBE1FFF8             std r31,-0x8(r1)
+  082BDDFAC  3BECFF60             subi r31,r12,0xa0
+  082BDDFB0  FBC1FFF0             std r30,-0x10(r1)
+  082BDDFB4  FB41FFE8             std r26,-0x18(r1)
+  082BDDFB8  7D8802A6             mfspr r12,LR
+  082BDDFBC  9181FFE0             stw r12,-0x20(r1)
+  082BDDFC0  9421FF90             stwu r1,-0x70(r1)
+  082BDDFC4  2B1A0000             cmplwi cr6,r26,0x0
+  082BDDFC8  419A000C             beq cr6,0x82bddfd4
+  082BDDFCC  807E0580             lwz r3,0x580(r30)
+  082BDDFD0  480DB51D             bl 0x82cb94ec
+LAB_82bddfd4:
+  082BDDFD4  80210000             lwz r1,0x0(r1)
+  082BDDFD8  EBE1FFF8             ld r31,-0x8(r1)
+  082BDDFDC  EBC1FFF0             ld r30,-0x10(r1)
+  082BDDFE0  EB41FFE8             ld r26,-0x18(r1)
+  082BDDFE4  8181FFE0             lwz r12,-0x20(r1)
+  082BDDFE8  7D8803A6             mtspr LR,r12
+  082BDDFEC  4E800020             blr

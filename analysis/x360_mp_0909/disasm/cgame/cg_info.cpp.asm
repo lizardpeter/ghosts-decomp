@@ -39,6 +39,138 @@ LAB_824b30d8:
 ; 0824B30F0  CG_DrawInformation  (cgame/cg_info.cpp:53)
   0824B30F0  7D8802A6             mfspr r12,LR
   0824B30F4  487CB435             bl 0x82c7e528
+  0824B30F8  DBC1FFC8             stfd f30,-0x38(r1)
+  0824B30FC  DBE1FFD0             stfd f31,-0x30(r1)
+  0824B3100  9421FF50             stwu r1,-0xb0(r1)
+  0824B3104  7C7F1B78             or r31,r3,r3
+  0824B3108  4808A8A9             bl 0x8253d9b0
+  0824B310C  547E063E             rlwinm r30,r3,0x0,0x18,0x1f
+  0824B3110  7FE3FB78             or r3,r31,r31
+  0824B3114  2B1E0000             cmplwi cr6,r30,0x0
+  0824B3118  409A000C             bne cr6,0x824b3124
+  0824B311C  38800000             li r4,0x0
+  0824B3120  48000038             b 0x824b3158
+LAB_824b3124:
+  0824B3124  4808A89D             bl 0x8253d9c0
+  0824B3128  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  0824B312C  2B0B0000             cmplwi cr6,r11,0x0
+  0824B3130  409A002C             bne cr6,0x824b315c
+  0824B3134  38800000             li r4,0x0
+  0824B3138  7FE3FB78             or r3,r31,r31
+  0824B313C  4802A4F5             bl 0x824dd630
+  0824B3140  7FE3FB78             or r3,r31,r31
+  0824B3144  484176A5             bl 0x828ca7e8
+  0824B3148  38600000             li r3,0x0
+  0824B314C  486D412D             bl 0x82b87278
+  0824B3150  38800001             li r4,0x1
+  0824B3154  7FE3FB78             or r3,r31,r31
+LAB_824b3158:
+  0824B3158  4808A8C9             bl 0x8253da20
+LAB_824b315c:
+  0824B315C  7FE3FB78             or r3,r31,r31
+  0824B3160  4840B699             bl 0x828be7f8
+  0824B3164  3D6082FC             lis r11,-0x7d04
+  0824B3168  816B46BC             lwz r11,0x46bc(r11)
+  0824B316C  894B0010             lbz r10,0x10(r11)
+  0824B3170  2B0A0000             cmplwi cr6,r10,0x0
+  0824B3174  419A000C             beq cr6,0x824b3180
+  0824B3178  7FE3FB78             or r3,r31,r31
+  0824B317C  4BFE88DD             bl 0x8249ba58
+LAB_824b3180:
+  0824B3180  4BE988B9             bl 0x8234ba38
+  0824B3184  3D608200             lis r11,-0x7e00
+  0824B3188  C00B12C4             lfs f0,0x12c4(r11)
+  0824B318C  39600001             li r11,0x1
+  0824B3190  FF010000             fcmpu cr6,f1,f0
+  0824B3194  41990008             bgt cr6,0x824b319c
+  0824B3198  39600000             li r11,0x0
+LAB_824b319c:
+  0824B319C  556B063E             rlwinm r11,r11,0x0,0x18,0x1f
+  0824B31A0  2B0B0000             cmplwi cr6,r11,0x0
+  0824B31A4  409A012C             bne cr6,0x824b32d0
+  0824B31A8  2B1E0000             cmplwi cr6,r30,0x0
+  0824B31AC  419A0124             beq cr6,0x824b32d0
+  0824B31B0  3D608304             lis r11,-0x7cfc
+  0824B31B4  894BB39E             lbz r10,-0x4c62(r11)
+  0824B31B8  2B0A0000             cmplwi cr6,r10,0x0
+  0824B31BC  419A0114             beq cr6,0x824b32d0
+  0824B31C0  7FE3FB78             or r3,r31,r31
+  0824B31C4  480E892D             bl 0x8259baf0
+  0824B31C8  3D608200             lis r11,-0x7e00
+  0824B31CC  38800000             li r4,0x0
+  0824B31D0  7C7E1B78             or r30,r3,r3
+  0824B31D4  C3EB18D4             lfs f31,0x18d4(r11)
+  0824B31D8  FC20F890             fmr f1,f31
+  0824B31DC  4840A6A5             bl 0x828bd880
+  0824B31E0  7C7D1B78             or r29,r3,r3
+  0824B31E4  484D0C5D             bl 0x82983e40
+  0824B31E8  394001F4             li r10,0x1f4
+  0824B31EC  7D2353D6             divw r9,r3,r10
+  0824B31F0  552B07BE             rlwinm r11,r9,0x0,0x1e,0x1f
+  0824B31F4  2F0B0001             cmpwi cr6,r11,0x1
+  0824B31F8  419A0038             beq cr6,0x824b3230
+  0824B31FC  2F0B0002             cmpwi cr6,r11,0x2
+  0824B3200  419A0024             beq cr6,0x824b3224
+  0824B3204  2F0B0003             cmpwi cr6,r11,0x3
+  0824B3208  419A0010             beq cr6,0x824b3218
+  0824B320C  3D608200             lis r11,-0x7e00
+  0824B3210  3BEB2EE0             addi r31,r11,0x2ee0
+  0824B3214  48000024             b 0x824b3238
+LAB_824b3218:
+  0824B3218  3D608201             lis r11,-0x7dff
+  0824B321C  3BEB3F08             addi r31,r11,0x3f08
+  0824B3220  48000018             b 0x824b3238
+LAB_824b3224:
+  0824B3224  3D608201             lis r11,-0x7dff
+  0824B3228  3BEB3F0C             addi r31,r11,0x3f0c
+  0824B322C  4800000C             b 0x824b3238
+LAB_824b3230:
+  0824B3230  3D608205             lis r11,-0x7dfb
+  0824B3234  3BEB021C             addi r31,r11,0x21c
+LAB_824b3238:
+  0824B3238  3D608205             lis r11,-0x7dfb
+  0824B323C  386B0200             addi r3,r11,0x200
+  0824B3240  4840EAB1             bl 0x828c1cf0
+  0824B3244  7FA5EB78             or r5,r29,r29
+  0824B3248  38800000             li r4,0x0
+  0824B324C  FC20F890             fmr f1,f31
+  0824B3250  7C7C1B78             or r28,r3,r3
+  0824B3254  4840A125             bl 0x828bd378
+  0824B3258  7C6A07B4             extsw r10,r3
+  0824B325C  3D208200             lis r9,-0x7e00
+  0824B3260  F9410070             std r10,0x70(r1)
+  0824B3264  C8010070             lfd f0,0x70(r1)
+  0824B3268  FDA0069C             fcfid f13,f0
+  0824B326C  38693AD8             addi r3,r9,0x3ad8
+  0824B3270  7F84E378             or r4,r28,r28
+  0824B3274  FFC06818             frsp f30,f13
+  0824B3278  7FE5FB78             or r5,r31,r31
+  0824B327C  4848C19D             bl 0x8293f418
+  0824B3280  3D008200             lis r8,-0x7e00
+  0824B3284  3CC08220             lis r6,-0x7de0
+  0824B3288  FC60F890             fmr f3,f31
+  0824B328C  7C641B78             or r4,r3,r3
+  0824B3290  38667EA0             addi r3,r6,0x7ea0
+  0824B3294  3CE08205             lis r7,-0x7dfb
+  0824B3298  C00819C8             lfs f0,0x19c8(r8)
+  0824B329C  3CA07FFF             lis r5,0x7fff
+  0824B32A0  ED80F028             fsubs f12,f0,f30
+  0824B32A4  39600003             li r11,0x3
+  0824B32A8  9061005C             stw r3,0x5c(r1)
+  0824B32AC  39400000             li r10,0x0
+  0824B32B0  39200000             li r9,0x0
+  0824B32B4  91610064             stw r11,0x64(r1)
+  0824B32B8  7FA6EB78             or r6,r29,r29
+  0824B32BC  C04701FC             lfs f2,0x1fc(r7)
+  0824B32C0  60A5FFFF             ori r5,r5,0xffff
+  0824B32C4  7FC3F378             or r3,r30,r30
+  0824B32C8  EC2C07F2             fmuls f1,f12,f31
+  0824B32CC  4840A235             bl 0x828bd500
+LAB_824b32d0:
+  0824B32D0  382100B0             addi r1,r1,0xb0
+  0824B32D4  CBC1FFC8             lfd f30,-0x38(r1)
+  0824B32D8  CBE1FFD0             lfd f31,-0x30(r1)
+  0824B32DC  487CB29C             b 0x82c7e578
 
 ; 082CAFE78  `dynamic_initializer_for_'COSINE_MELEE_ORIENT_ANGLE''  (bgame/bg_public.h:195)
   082CAFE78  7D8802A6             mfspr r12,LR

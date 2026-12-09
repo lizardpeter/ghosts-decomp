@@ -87,3 +87,406 @@ void WaitForPhysics(void)
   return;
 }
 
+
+// 0829D1A10  dxProcessIslands  (physics/ode/src/util.cpp:204)
+
+void dxProcessIslands(void)
+
+{
+  longlong lVar1;
+  undefined4 *puVar2;
+  uint uVar3;
+  int iVar4;
+  undefined4 uVar5;
+  undefined4 uVar6;
+  int iVar7;
+  int iVar8;
+  ulonglong uVar9;
+  int *piVar11;
+  undefined8 uVar10;
+  undefined4 uVar12;
+  longlong lVar13;
+  longlong lVar14;
+  longlong lVar15;
+  ulonglong uVar16;
+  int iVar17;
+  ulonglong uVar18;
+  int iVar19;
+  longlong lVar20;
+  longlong lVar21;
+  longlong lVar22;
+  ulonglong uVar23;
+  int iVar24;
+  double extraout_f1;
+  double dVar25;
+  
+  uVar9 = ZEXT48(&stack0x00000000);
+  piVar11 = (int *)__savegprlr();
+  lVar1 = uVar9 - 0x2150;
+  iVar7 = (int)lVar1;
+  *(BADSPACEBASE **)iVar7 = register0x0000000c;
+  iVar24 = piVar11[2];
+  *(int **)(iVar7 + 0x2164) = piVar11;
+  *(char **)(iVar7 + 0x70) =
+       "E:\\Jenkins\\workspace\\iw6_validate_code\\iw6\\code_source\\src\\physics\\ode\\src\\util.cpp"
+  ;
+  dVar25 = extraout_f1;
+  if (0x1f8 < iVar24) {
+    MyAssertHandler(0xffffffff82220158,0xe2,0,0xffffffff8221a3ac,0xffffffff822200f0);
+  }
+  if (0x400 < piVar11[3]) {
+    MyAssertHandler(0xffffffff82220158,0xe3,0,0xffffffff822200b4,0xffffffff822200d4);
+  }
+  if (piVar11[0x16] != 0) {
+    piVar11[0x14] = 0;
+  }
+  if (0 < piVar11[2]) {
+    dInternalHandleAutoDisabling(dVar25,piVar11);
+    for (puVar2 = (undefined4 *)*piVar11; puVar2 != (undefined4 *)0x0;
+        puVar2 = (undefined4 *)*puVar2) {
+      puVar2[3] = 0;
+    }
+    for (puVar2 = (undefined4 *)piVar11[1]; puVar2 != (undefined4 *)0x0;
+        puVar2 = (undefined4 *)*puVar2) {
+      puVar2[3] = 0;
+    }
+    iVar24 = *piVar11;
+    *(int *)(iVar7 + 0x60) = iVar24;
+    if (iVar24 != 0) {
+      *(char **)(iVar7 + 0x50) = ") <= 4))))";
+      *(char **)(iVar7 + 0x58) = ") <= 4))))";
+      *(char **)(iVar7 + 0x50) = ") <= 4))))";
+      *(char **)(iVar7 + 0x54) = ") <= 4))))";
+      *(char **)(iVar7 + 0x50) = ") <= 4))))";
+      *(char **)(iVar7 + 0xbc) = "physics step";
+      *(char **)(iVar7 + 0xb4) =
+           "((uint)jointCount <= (sizeof( g_joint ) / (sizeof( g_joint[0] ) * (sizeof( g_joint ) != 4 || sizeof( g_joint[0] ) <= 4))))"
+      ;
+      *(char **)(iVar7 + 0x50) = ") <= 4))))";
+      *(char **)(iVar7 + 0x54) = ") <= 4))))";
+      *(char **)(iVar7 + 0x58) = ") <= 4))))";
+      *(char **)(iVar7 + 100) = ") <= 4))))";
+      *(char **)(iVar7 + 0x6c) = ") <= 4))))";
+      *(char **)(iVar7 + 0x68) = ") <= 4))))";
+      *(IMAGE_DOS_HEADER **)(iVar7 + 0x5c) = &IMAGE_DOS_HEADER_82000000;
+      *(char **)(iVar7 + 0xac) =
+           "((uint)bodyCount <= (sizeof( g_body ) / (sizeof( g_body[0] ) * (sizeof( g_body ) != 4 || sizeof( g_body[0] ) <= 4))))"
+      ;
+      *(char **)(iVar7 + 0xa4) = "(body[i]->tag >= 0)";
+      *(char **)(iVar7 + 0x9c) = "joint[i]->node[1].bodyTag < bodyCount";
+      *(char **)(iVar7 + 0x7c) = "%s\n\t(joint[i]->node[1].body->tag) = %i";
+      *(char **)(iVar7 + 0x94) = "body2 doesn\'t index bodyCount\n\t%i not in [0, %i). World: %i";
+      *(char **)(iVar7 + 0x8c) = "joint[i]->node[0].bodyTag < bodyCount";
+      *(char **)(iVar7 + 0x84) = "body1 doesn\'t index bodyCount\n\t%i not in [0, %i). World: %i";
+      *(char **)(iVar7 + 0x78) = "(!joint[i]->node[1].body || (joint[i]->node[1].body->tag != -1))";
+      *(char **)(iVar7 + 0xa8) = "%s\n\t(joint[i]->node[0].body->tag) = %i";
+      *(char **)(iVar7 + 0xc0) = "(!joint[i]->node[0].body || (joint[i]->node[0].body->tag != -1))";
+      iVar24 = *(int *)(iVar7 + 0x58);
+      uVar3 = *(uint *)(iVar7 + 100);
+      *(undefined4 *)(iVar7 + 0x5c) = *(undefined4 *)(iVar7 + 0x5c);
+      *(int *)(iVar7 + 0x58) = *(int *)(iVar7 + 0x50) + -0xec;
+      iVar4 = *(int *)(iVar7 + 0x2164);
+      *(int *)(iVar7 + 0xa0) = *(int *)(iVar7 + 0x68) + -0x648;
+      uVar5 = *(undefined4 *)(iVar7 + 0x70);
+      *(int *)(iVar7 + 0x50) = *(int *)(iVar7 + 0x54) + -0xd4;
+      *(int *)(iVar7 + 0x54) = iVar24 + -0x118;
+      *(char **)(iVar7 + 0x68) = "%s\n\t(jointCount) = %i";
+      *(char **)(iVar7 + 0xc4) = "!(b->flags & ODE_BODY_FLAG_DISABLED)";
+      *(char **)(iVar7 + 0x74) = "(b->tag == -1)";
+      *(char **)(iVar7 + 0xb8) = "(jointCount <= world->jointCount)";
+      *(char **)(iVar7 + 100) = "%s\n\t(bodyCount) = %i";
+      lVar13 = (ulonglong)*(uint *)(iVar7 + 0x6c) - 0x148;
+      *(char **)(iVar7 + 0x90) = "(bodyCount <= world->bodyCount)";
+      *(char **)(iVar7 + 200) = "(stacksize <= world->jointCount)";
+      lVar15 = (ulonglong)uVar3 - 0x130;
+      *(char **)(iVar7 + 0x6c) = "%s\n\t(stacksize) = %i";
+      *(char **)(iVar7 + 0x88) = "(stacksize <= world->bodyCount)";
+      *(char **)(iVar7 + 0xb0) =
+           "stacksize doesn\'t index ARRAY_COUNT( stack )\n\t%i not in [0, %i)";
+      *(char **)(iVar7 + 0x80) = "(!b || (b->tag == 0) || (b->tag == -1))";
+      *(char **)(iVar7 + 0xcc) = "%s\n\t(n->joint->tag) = %i";
+      *(char **)(iVar7 + 0x98) = "((n->joint->tag == 0) || (n->joint->tag == -1))";
+      uVar3 = *(uint *)(iVar7 + 0x5c);
+      *(char **)(iVar7 + 0x5c) = "%s\n\t(bb->tag) = %i";
+      lVar14 = (ulonglong)uVar3 + 0xc0c;
+      *(char **)(iVar7 + 0x70) = "((bb->tag == 0) || (bb->tag == -1))";
+      do {
+        iVar24 = *(int *)(iVar7 + 0x60);
+        iVar19 = *(int *)(iVar24 + 0xc);
+        if ((iVar19 != 0) && (iVar19 != -1)) {
+          MyAssertHandler(uVar5,0xfc,0,*(undefined4 *)(iVar7 + 0x5c),*(undefined4 *)(iVar7 + 0x70));
+        }
+        if ((*(int *)(iVar24 + 0xc) == 0) &&
+           (iVar24 = *(int *)(iVar7 + 0x60), (*(uint *)(iVar24 + 0x18) & 4) == 0)) {
+          uVar23 = 0;
+          uVar18 = 1;
+          uVar16 = 0;
+          lVar20 = uVar9 - 0x2060;
+          *(undefined4 *)(iVar24 + 0xc) = 0xffffffff;
+          *(int *)(iVar7 + 0xf0) = iVar24;
+          while( true ) {
+            piVar11 = *(int **)(iVar24 + 0x14);
+            if (piVar11 != (int *)0x0) {
+              lVar21 = (uVar23 & 0x3fffffff) * 4 + lVar1 + 0x18cc;
+              lVar22 = (uVar16 & 0x3fffffff) * 4 + lVar1 + 0x8cc;
+              do {
+                if ((*(int *)(*piVar11 + 0xc) != 0) && (*(int *)(*piVar11 + 0xc) != -1)) {
+                  MyAssertHandler(uVar5,0x110,0,*(undefined4 *)(iVar7 + 0xcc),
+                                  *(undefined4 *)(iVar7 + 0x98));
+                }
+                if (*(int *)(*piVar11 + 0xc) == 0) {
+                  *(undefined4 *)(*piVar11 + 0xc) = 0xffffffff;
+                  uVar16 = uVar16 + 1;
+                  lVar22 = lVar22 + 4;
+                  *(int *)lVar22 = *piVar11;
+                  iVar24 = piVar11[1];
+                  if (iVar24 != 0) {
+                    if ((*(int *)(iVar24 + 0xc) != 0) && (*(int *)(iVar24 + 0xc) != -1)) {
+                      MyAssertHandler(uVar5,0x118,0,0xffffffff8221fc2c,*(undefined4 *)(iVar7 + 0x80)
+                                     );
+                    }
+                    if (*(int *)(iVar24 + 0xc) == 0) {
+                      *(undefined4 *)(iVar24 + 0xc) = 0xffffffff;
+                      *(uint *)(iVar24 + 0x18) = *(uint *)(iVar24 + 0x18) & 0xfffffffb;
+                      if (0x1f7 < (uVar23 & 0xffffffff)) {
+                        MyAssertHandler(uVar5,0x11e,0,*(undefined4 *)(iVar7 + 0xb0),uVar23,0x1f8);
+                      }
+                      lVar21 = lVar21 + 4;
+                      *(int *)lVar21 = iVar24;
+                      uVar23 = uVar23 + 1;
+                    }
+                  }
+                  if ((*(int *)(*piVar11 + 0x20) != 0) &&
+                     (*(int *)(*(int *)(*piVar11 + 0x20) + 0xc) != -1)) {
+                    MyAssertHandler(uVar5,0x124,0,0xffffffff8221fc2c,0xffffffff8221fc80);
+                  }
+                  if ((*(int *)(*piVar11 + 0x30) != 0) &&
+                     (*(int *)(*(int *)(*piVar11 + 0x30) + 0xc) != -1)) {
+                    MyAssertHandler(uVar5,0x127,0,0xffffffff8221fc2c,0xffffffff8221fc80);
+                  }
+                }
+                piVar11 = (int *)piVar11[3];
+              } while (piVar11 != (int *)0x0);
+            }
+            iVar24 = (int)uVar23;
+            if (*(int *)(iVar4 + 8) < iVar24) {
+              MyAssertHandler(uVar5,300,0,*(undefined4 *)(iVar7 + 0x6c),
+                              *(undefined4 *)(iVar7 + 0x88),uVar23);
+            }
+            if (*(int *)(iVar4 + 0xc) < iVar24) {
+              MyAssertHandler(uVar5,0x12d,0,*(undefined4 *)(iVar7 + 0x6c),
+                              *(undefined4 *)(iVar7 + 200),uVar23);
+            }
+            iVar19 = (int)uVar18;
+            if (*(int *)(iVar4 + 8) < iVar19) {
+              MyAssertHandler(uVar5,0x12e,0,*(undefined4 *)(iVar7 + 100),
+                              *(undefined4 *)(iVar7 + 0x90),uVar18);
+            }
+            iVar17 = (int)uVar16;
+            if (*(int *)(iVar4 + 0xc) < iVar17) {
+              MyAssertHandler(uVar5,0x12f,0,*(undefined4 *)(iVar7 + 0x68),
+                              *(undefined4 *)(iVar7 + 0xb8),uVar16);
+            }
+            if (iVar24 == 0) break;
+            uVar23 = uVar23 - 1;
+            uVar18 = uVar18 + 1;
+            iVar24 = *(int *)((int)((uVar23 & 0xffffffff) << 2) + iVar7 + 0x18d0);
+            lVar20 = lVar20 + 4;
+            *(int *)lVar20 = iVar24;
+            if (*(int *)(iVar24 + 0xc) != -1) {
+              MyAssertHandler(uVar5,0x137,0,0xffffffff8221fc2c,*(undefined4 *)(iVar7 + 0x74));
+            }
+            if ((*(uint *)(iVar24 + 0x18) & 4) != 0) {
+              MyAssertHandler(uVar5,0x138,0,lVar14,*(undefined4 *)(iVar7 + 0xc4));
+            }
+          }
+          if (0xd < (uVar18 & 0xffffffff)) {
+            MyAssertHandler(uVar5,0x13b,0,*(undefined4 *)(iVar7 + 0xa0),uVar18,0xe);
+          }
+          if (iVar17 < 0x60) {
+            if (0 < iVar19) {
+              lVar20 = uVar9 - 0x2060;
+              uVar23 = uVar18;
+              do {
+                if (*(int *)(*(int *)lVar20 + 0xc) != -1) {
+                  MyAssertHandler(uVar5,0x149,0,lVar15,lVar13);
+                }
+                if ((*(uint *)(*(int *)lVar20 + 0x18) & 4) != 0) {
+                  MyAssertHandler(uVar5,0x14a,0,lVar14,*(undefined4 *)(iVar7 + 0x54));
+                }
+                uVar23 = uVar23 - 1;
+                lVar20 = lVar20 + 4;
+              } while (uVar23 != 0);
+            }
+            if (0 < iVar17) {
+              lVar20 = uVar9 - 0x1880;
+              uVar23 = uVar16;
+              do {
+                if (*(int *)(*(int *)lVar20 + 0xc) != -1) {
+                  MyAssertHandler(uVar5,0x14e,0,*(undefined4 *)(iVar7 + 0x50),
+                                  *(undefined4 *)(iVar7 + 0x58));
+                }
+                uVar23 = uVar23 - 1;
+                lVar20 = lVar20 + 4;
+              } while (uVar23 != 0);
+            }
+            iVar24 = 0;
+            if (0 < iVar19) {
+              lVar20 = uVar9 - 0x2064;
+              do {
+                if (*(int *)(*(int *)((int)lVar20 + 4) + 0xc) != -1) {
+                  MyAssertHandler(uVar5,0x154,0,lVar15,lVar13);
+                }
+                lVar20 = lVar20 + 4;
+                *(int *)(*(int *)lVar20 + 0xc) = iVar24;
+                iVar24 = iVar24 + 1;
+              } while (iVar24 < iVar19);
+            }
+            if (0 < iVar17) {
+              lVar20 = uVar9 - 0x1880;
+              uVar23 = uVar16;
+              do {
+                piVar11 = (int *)lVar20;
+                if ((*(int *)(*piVar11 + 0x20) != 0) &&
+                   (*(int *)(*(int *)(*piVar11 + 0x20) + 0xc) == -1)) {
+                  MyAssertHandler(uVar5,0x15a,0,*(undefined4 *)(iVar7 + 0xa8),
+                                  *(undefined4 *)(iVar7 + 0xc0));
+                }
+                if ((*(int *)(*piVar11 + 0x30) != 0) &&
+                   (*(int *)(*(int *)(*piVar11 + 0x30) + 0xc) == -1)) {
+                  MyAssertHandler(uVar5,0x15b,0,*(undefined4 *)(iVar7 + 0x7c),
+                                  *(undefined4 *)(iVar7 + 0x78));
+                }
+                iVar24 = *(int *)(*piVar11 + 0x20);
+                if (iVar24 == 0) {
+                  uVar12 = 0xffffffff;
+                }
+                else {
+                  uVar12 = *(undefined4 *)(iVar24 + 0xc);
+                }
+                *(undefined4 *)(*piVar11 + 0x24) = uVar12;
+                iVar24 = *(int *)(*piVar11 + 0x30);
+                if (iVar24 == 0) {
+                  uVar12 = 0xffffffff;
+                }
+                else {
+                  uVar12 = *(undefined4 *)(iVar24 + 0xc);
+                }
+                *(undefined4 *)(*piVar11 + 0x34) = uVar12;
+                if (iVar19 <= *(int *)(*piVar11 + 0x24)) {
+                  uVar10 = va(*(undefined4 *)(iVar7 + 0x84),*(int *)(*piVar11 + 0x24),uVar18,
+                              *(undefined4 *)(iVar4 + 0x5c));
+                  MyAssertHandler(uVar5,0x160,0,0xffffffff82001044,*(undefined4 *)(iVar7 + 0x8c),
+                                  uVar10);
+                }
+                if (iVar19 <= *(int *)(*piVar11 + 0x34)) {
+                  uVar10 = va(*(undefined4 *)(iVar7 + 0x94),*(int *)(*piVar11 + 0x34),uVar18,
+                              *(undefined4 *)(iVar4 + 0x5c));
+                  MyAssertHandler(uVar5,0x161,0,0xffffffff82001044,*(undefined4 *)(iVar7 + 0x9c),
+                                  uVar10);
+                }
+                uVar23 = uVar23 - 1;
+                lVar20 = lVar20 + 4;
+              } while (uVar23 != 0);
+            }
+            if (0 < iVar19) {
+              lVar20 = uVar9 - 0x2064;
+              uVar23 = uVar18;
+              do {
+                if (*(int *)(*(int *)((int)lVar20 + 4) + 0xc) < 0) {
+                  MyAssertHandler(uVar5,0x166,0,lVar15,*(undefined4 *)(iVar7 + 0xa4));
+                }
+                lVar20 = lVar20 + 4;
+                uVar23 = uVar23 - 1;
+                *(undefined4 *)(*(int *)lVar20 + 0xc) = 0xffffffff;
+              } while (uVar23 != 0);
+            }
+            if (*(int *)(iVar4 + 0x58) == 0) {
+              Sys_ProfBeginNamedEvent(0xffffffffffffffff,*(undefined4 *)(iVar7 + 0xbc));
+              dxQuickStepper(dVar25,iVar4,uVar9 - 0x2060,uVar18,uVar9 - 0x1880,uVar16);
+              Sys_ProfEndNamedEvent();
+            }
+            else {
+              if (0x1f8 < (uVar18 & 0xffffffff)) {
+                MyAssertHandler(uVar5,0x173,0,*(undefined4 *)(iVar7 + 100),
+                                *(undefined4 *)(iVar7 + 0xac),uVar18);
+              }
+              if (0x400 < (uVar16 & 0xffffffff)) {
+                MyAssertHandler(uVar5,0x174,0,*(undefined4 *)(iVar7 + 0x68),
+                                *(undefined4 *)(iVar7 + 0xb4),uVar16);
+              }
+              Sys_EnterCriticalSection(0x2e);
+              if ((DAT_848e6254 + uVar18 & 0xffffffff) < 0x1f9) {
+                if (0x400 < (DAT_848e6250 + uVar16 & 0xffffffff)) {
+                  uVar10 = 0x39;
+                  goto LAB_829d2380;
+                }
+              }
+              else {
+                uVar10 = 0x38;
+LAB_829d2380:
+                R_WarnOncePerFrame(uVar10);
+                WaitForPhysics();
+              }
+              iVar24 = DAT_848e6254 * 4;
+              memcpy(&DAT_848e7258 + iVar24,(void *)(iVar7 + 0xf0),
+                     (size_t)((uVar18 & 0xffffffff) << 2));
+              iVar8 = DAT_848e6250 * 4;
+              memcpy(&DAT_848e6258 + iVar8,(void *)(iVar7 + 0x8d0),
+                     (size_t)((uVar16 & 0xffffffff) << 2));
+              *(float *)(iVar7 + 0xe0) = (float)dVar25;
+              *(int *)(iVar7 + 0xd0) = iVar4;
+              *(short *)(iVar7 + 0xd4) = (short)uVar18;
+              *(short *)(iVar7 + 0xd6) = (short)uVar16;
+              *(undefined **)(iVar7 + 0xd8) = &DAT_848e7258 + iVar24;
+              *(undefined **)(iVar7 + 0xdc) = &DAT_848e6258 + iVar8;
+              R_AddWorkerCmd(0x1d,uVar9 - 0x2080);
+              DAT_848e6254 = DAT_848e6254 + iVar19;
+              DAT_848e6250 = DAT_848e6250 + iVar17;
+              Sys_LeaveCriticalSection(0x2e);
+            }
+            if (0 < iVar19) {
+              uVar12 = *(undefined4 *)(iVar7 + 0x54);
+              lVar20 = uVar9 - 0x2060;
+              do {
+                if (*(int *)(*(int *)lVar20 + 0xc) != -1) {
+                  MyAssertHandler(uVar5,0x19f,0,lVar15,lVar13);
+                }
+                if ((*(uint *)(*(int *)lVar20 + 0x18) & 4) != 0) {
+                  MyAssertHandler(uVar5,0x1a0,0,lVar14,uVar12);
+                }
+                uVar18 = uVar18 - 1;
+                lVar20 = lVar20 + 4;
+              } while (uVar18 != 0);
+            }
+            if (0 < iVar17) {
+              uVar12 = *(undefined4 *)(iVar7 + 0x58);
+              lVar20 = uVar9 - 0x1880;
+              uVar6 = *(undefined4 *)(iVar7 + 0x50);
+              do {
+                if (*(int *)(*(int *)lVar20 + 0xc) != -1) {
+                  MyAssertHandler(uVar5,0x1a4,0,uVar6,uVar12);
+                }
+                uVar16 = uVar16 - 1;
+                lVar20 = lVar20 + 4;
+              } while (uVar16 != 0);
+            }
+          }
+          else if (0 < iVar19) {
+            lVar20 = uVar9 - 0x2064;
+            do {
+              lVar20 = lVar20 + 4;
+              dBodyDisable(*(undefined4 *)lVar20);
+              uVar18 = uVar18 - 1;
+            } while (uVar18 != 0);
+          }
+        }
+        iVar24 = **(int **)(iVar7 + 0x60);
+        *(int *)(iVar7 + 0x60) = iVar24;
+      } while (iVar24 != 0);
+    }
+  }
+  __restgprlr();
+  return;
+}
+

@@ -3,3 +3,61 @@
 ; 082BDA580  MultiByteToWideChar  (<external>/xenon/xdknov12/core/private/flash/corelibs/xrtl/multibytetowidechar.c:25)
   082BDA580  7D8802A6             mfspr r12,LR
   082BDA584  480A3FA1             bl 0x82c7e524
+  082BDA588  9421FF80             stwu r1,-0x80(r1)
+  082BDA58C  7C7B1B78             or r27,r3,r3
+  082BDA590  7CBE2B78             or r30,r5,r5
+  082BDA594  7CDF3378             or r31,r6,r6
+  082BDA598  7CFC3B78             or r28,r7,r7
+  082BDA59C  7D1D4378             or r29,r8,r8
+  082BDA5A0  7DAD6B78             or r13,r13,r13
+  082BDA5A4  2B1BFDE9             cmplwi cr6,r27,0xfde9
+  082BDA5A8  409A0028             bne cr6,0x82bda5d0
+  082BDA5AC  7FA6EB78             or r6,r29,r29
+  082BDA5B0  7F85E378             or r5,r28,r28
+  082BDA5B4  7FE4FB78             or r4,r31,r31
+  082BDA5B8  7FC3F378             or r3,r30,r30
+  082BDA5BC  48007ADD             bl 0x82be2098
+  082BDA5C0  7C7F1B78             or r31,r3,r3
+LAB_82bda5c4:
+  082BDA5C4  7DCE7378             or r14,r14,r14
+  082BDA5C8  7FE3FB78             or r3,r31,r31
+  082BDA5CC  48000080             b 0x82bda64c
+LAB_82bda5d0:
+  082BDA5D0  2F1FFFFF             cmpwi cr6,r31,-0x1
+  082BDA5D4  409A0028             bne cr6,0x82bda5fc
+  082BDA5D8  7FCBF378             or r11,r30,r30
+LAB_82bda5dc:
+  082BDA5DC  894B0000             lbz r10,0x0(r11)
+  082BDA5E0  396B0001             addi r11,r11,0x1
+  082BDA5E4  2B0A0000             cmplwi cr6,r10,0x0
+  082BDA5E8  409AFFF4             bne cr6,0x82bda5dc
+  082BDA5EC  7D7E5850             subf r11,r30,r11
+  082BDA5F0  396BFFFF             subi r11,r11,0x1
+  082BDA5F4  556B003E             rlwinm r11,r11,0x0,0x0,0x1f
+  082BDA5F8  3BEB0001             addi r31,r11,0x1
+LAB_82bda5fc:
+  082BDA5FC  2F1D0000             cmpwi cr6,r29,0x0
+  082BDA600  419AFFC4             beq cr6,0x82bda5c4
+  082BDA604  2F1F0000             cmpwi cr6,r31,0x0
+  082BDA608  41980034             blt cr6,0x82bda63c
+  082BDA60C  7F1DF800             cmpw cr6,r29,r31
+  082BDA610  4198002C             blt cr6,0x82bda63c
+  082BDA614  7FE7FB78             or r7,r31,r31
+  082BDA618  7FC6F378             or r6,r30,r30
+  082BDA61C  38A00000             li r5,0x0
+  082BDA620  57A4083C             rlwinm r4,r29,0x1,0x0,0x1e
+  082BDA624  7F83E378             or r3,r28,r28
+  082BDA628  480DFAB5             bl 0x82cba0dc
+  082BDA62C  2C030000             cmpwi r3,0x0
+  082BDA630  4080FF94             bge 0x82bda5c4
+  082BDA634  480DFA89             bl 0x82cba0bc
+  082BDA638  48000008             b 0x82bda640
+LAB_82bda63c:
+  082BDA63C  3860007A             li r3,0x7a
+LAB_82bda640:
+  082BDA640  480065D9             bl 0x82be0c18
+  082BDA644  7DCE7378             or r14,r14,r14
+  082BDA648  38600000             li r3,0x0
+LAB_82bda64c:
+  082BDA64C  38210080             addi r1,r1,0x80
+  082BDA650  480A3F24             b 0x82c7e574

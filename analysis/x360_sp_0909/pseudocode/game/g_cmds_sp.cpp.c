@@ -5,8 +5,41 @@
 void Cmd_SetSoundLength_f(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 uVar1;
+  uint uVar2;
+  uint uVar3;
+  int iVar4;
+  char acStack_130 [304];
+  
   FUN_82a8cfd8();
+  if (7 < DAT_83b6a758) {
+    MyAssertHandler(0xffffffff82069878,0xd6,0,0xffffffff82047850,DAT_83b6a758,8);
+  }
+  if (*(int *)(&DAT_83b6a79c + DAT_83b6a758 * 4) != 3) {
+    uVar1 = SV_Cmd_Argc();
+    MyAssertHandler(0xffffffff82075008,0x21,0,0xffffffff82074fd4,0xffffffff82074ff0,uVar1);
+  }
+  SV_Cmd_ArgvBuffer(1,acStack_130,0x100);
+  uVar2 = atol(acStack_130);
+  if (0x7ff < uVar2) {
+    MyAssertHandler(0xffffffff82075008,0x25,0,0xffffffff82025eb4,uVar2,0x800);
+  }
+  SV_Cmd_ArgvBuffer(2,acStack_130,0x100);
+  uVar3 = atol(acStack_130);
+  if ((uVar3 & 0xffff) == 0) {
+    MyAssertHandler(0xffffffff82075008,0x29,0,0xffffffff82000bdc,0xffffffff82015848);
+  }
+  iVar4 = uVar2 * 0x270 + DAT_83828740;
+  if ((uint)*(ushort *)(iVar4 + 0x1ce) == (uVar3 & 0xffff)) {
+    if (*(short *)(iVar4 + 0x1cc) != 0) {
+      if (*(ushort *)(iVar4 + 0x1ce) == 0) {
+        MyAssertHandler(0xffffffff82075008,0x35,0,0xffffffff82000bdc,0xffffffff82074fc0);
+      }
+      Scr_Notify(iVar4,*(undefined2 *)(iVar4 + 0x1cc),0);
+      Scr_SetString((undefined2 *)(iVar4 + 0x1cc),0);
+    }
+  }
+  return;
 }
 
 
@@ -72,6 +105,27 @@ void Cmd_JumpToNode_f(undefined8 param_1)
 }
 
 
+// 08257C128  Cmd_TransientsSynced_f  (game/g_cmds_sp.cpp:162)
+
+void Cmd_TransientsSynced_f(void)
+
+{
+  char cVar2;
+  int iVar1;
+  
+  cVar2 = Sys_IsServerThread();
+  if (cVar2 == '\0') {
+    MyAssertHandler(0xffffffff82075008,0xa4,0,0xffffffff82000bdc,0xffffffff820750dc);
+  }
+  iVar1 = CL_TransientVerbosePrint();
+  if (iVar1 != 0) {
+    Com_Printf(0x10,0xffffffff820750ac);
+  }
+  Scr_NotifyLevel(DAT_839945aa,0);
+  return;
+}
+
+
 // 08257C1A8  Cmd_DropWeapon_f  (game/g_cmds_sp.cpp:183)
 
 void Cmd_DropWeapon_f(int param_1)
@@ -103,12 +157,266 @@ void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)
 }
 
 
-// 08257C2D0  ClientCommand  (game/g_cmds_sp.cpp:228)
+// 08257C210  Cmd_RagdollEarlyQueryResult  (game/g_cmds_sp.cpp:201)
 
-void ClientCommand(void)
+void Cmd_RagdollEarlyQueryResult(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  uint uVar1;
+  long lVar2;
+  long lVar3;
+  char acStack_130 [304];
+  
+  FUN_82a8cfd8();
+  SV_Cmd_ArgvBuffer(1,acStack_130,0x100);
+  lVar2 = atol(acStack_130);
+  SV_Cmd_ArgvBuffer(2,acStack_130,0x100);
+  lVar3 = atol(acStack_130);
+  uVar1 = (lVar2 * 0x270) / 0x270;
+  if (0x7ff < uVar1) {
+    MyAssertHandler(0xffffffff82006468,0x1b8,0,0xffffffff820712b4,uVar1,0x800);
+  }
+  if ((ushort)(&DAT_83833fb4)[lVar2 * 0x138] == uVar1) {
+    Scr_AddBool(lVar3);
+    Scr_Notify(&DAT_83833f30 + lVar2 * 0x270,DAT_839945b6,1);
+  }
+  return;
+}
+
+
+// 08257C2D0  ClientCommand  (game/g_cmds_sp.cpp:228)
+
+void ClientCommand(undefined8 param_1,undefined8 param_2)
+
+{
+  int iVar2;
+  int iVar3;
+  undefined8 uVar1;
+  undefined1 *puVar4;
+  undefined1 auStack_420 [1056];
+  
+  iVar2 = FUN_82a8cfdc();
+  puVar4 = &DAT_83833f30 + iVar2 * 0x270;
+  DAT_837e35d8 = 1;
+  if ((&DAT_8383403c)[iVar2 * 0x9c] == 0) {
+    MyAssertHandler(0xffffffff82075008,0xeb,0,0xffffffff82000bdc,0xffffffff82067388);
+  }
+  SV_Cmd_TokenizeString(param_2);
+  SV_Cmd_ArgvBuffer(0,auStack_420,0x400);
+  iVar3 = I_stricmp(auStack_420,0xffffffff8200f390);
+  if (iVar3 == 0) {
+    Cmd_CheckNetNotify_f(iVar2);
+    SV_Cmd_EndTokenizedString();
+  }
+  else {
+    iVar3 = I_stricmp(auStack_420,0xffffffff82075160);
+    if (iVar3 == 0) {
+      Cmd_Fogswitch_f();
+      SV_Cmd_EndTokenizedString();
+    }
+    else {
+      iVar3 = I_stricmp(auStack_420,0xffffffff8207515c);
+      if (iVar3 == 0) {
+        Cmd_MenuResponse_f(puVar4);
+        SV_Cmd_EndTokenizedString();
+      }
+      else {
+        iVar3 = I_stricmp(auStack_420,0xffffffff82043028);
+        if (iVar3 == 0) {
+          Cmd_SetSoundLength_f();
+          SV_Cmd_EndTokenizedString();
+        }
+        else {
+          iVar3 = I_stricmp(auStack_420,0xffffffff82045048);
+          if (iVar3 == 0) {
+            Cmd_TransientsSynced_f();
+            SV_Cmd_EndTokenizedString();
+          }
+          else {
+            iVar3 = I_stricmp(auStack_420,0xffffffff82045570);
+            if (iVar3 == 0) {
+              G_GetFreeActorCorpseIndex();
+              SV_Cmd_EndTokenizedString();
+            }
+            else {
+              iVar3 = I_stricmp(auStack_420,0xffffffff82022ce0);
+              if (iVar3 == 0) {
+                Cmd_Give_f(puVar4);
+                SV_Cmd_EndTokenizedString();
+              }
+              else {
+                iVar3 = I_stricmp(auStack_420,0xffffffff82022cd8);
+                if (iVar3 == 0) {
+                  Cmd_Take_f(puVar4);
+                  SV_Cmd_EndTokenizedString();
+                }
+                else {
+                  iVar3 = I_stricmp(auStack_420,0xffffffff82022cd4);
+                  if (iVar3 == 0) {
+                    Cmd_God_f(puVar4);
+                    SV_Cmd_EndTokenizedString();
+                  }
+                  else {
+                    iVar3 = I_stricmp(auStack_420,0xffffffff82022ccc);
+                    if (iVar3 == 0) {
+                      Cmd_DemiGod_f(puVar4);
+                      SV_Cmd_EndTokenizedString();
+                    }
+                    else {
+                      iVar3 = I_stricmp(auStack_420,0xffffffff82022cc0);
+                      if (iVar3 == 0) {
+                        Cmd_Notarget_f(puVar4);
+                        SV_Cmd_EndTokenizedString();
+                      }
+                      else {
+                        iVar3 = I_stricmp(auStack_420,0xffffffff82022cb8);
+                        if (iVar3 == 0) {
+                          Cmd_Noclip_f(puVar4);
+                          SV_Cmd_EndTokenizedString();
+                        }
+                        else {
+                          iVar3 = I_stricmp(auStack_420,0xffffffff82022cb4);
+                          if (iVar3 == 0) {
+                            Cmd_UFO_f(puVar4);
+                            SV_Cmd_EndTokenizedString();
+                          }
+                          else {
+                            iVar3 = I_stricmp(auStack_420,0xffffffff82022ce8);
+                            if (iVar3 == 0) {
+                              Cmd_Kill_f(puVar4);
+                              SV_Cmd_EndTokenizedString();
+                            }
+                            else {
+                              iVar3 = I_stricmp(auStack_420,0xffffffff82022c9c);
+                              if (iVar3 == 0) {
+                                Cmd_SetViewpos_f(puVar4);
+                                SV_Cmd_EndTokenizedString();
+                              }
+                              else {
+                                iVar3 = I_stricmp(auStack_420,0xffffffff82022c78);
+                                if (iVar3 == 0) {
+                                  Cmd_PrintEntities_f();
+                                  SV_Cmd_EndTokenizedString();
+                                }
+                                else {
+                                  iVar3 = I_stricmp(auStack_420,0xffffffff82075154);
+                                  if (iVar3 == 0) {
+                                    Cmd_Where_f(puVar4);
+                                    SV_Cmd_EndTokenizedString();
+                                  }
+                                  else {
+                                    iVar3 = I_stricmp(auStack_420,0xffffffff82022c90);
+                                    if (iVar3 == 0) {
+                                      Cmd_JumpToNode_f(puVar4);
+                                      SV_Cmd_EndTokenizedString();
+                                    }
+                                    else {
+                                      iVar3 = I_stricmp(auStack_420,0xffffffff82047250);
+                                      if ((iVar3 == 0) && (iVar3 = CheatsOk(puVar4), iVar3 != 0)) {
+                                        Cmd_AI_f();
+                                        SV_Cmd_EndTokenizedString();
+                                      }
+                                      else {
+                                        iVar3 = I_stricmp(auStack_420,0xffffffff82022c88);
+                                        if (iVar3 == 0) {
+                                          Cmd_Echo_f();
+                                          SV_Cmd_EndTokenizedString();
+                                        }
+                                        else {
+                                          iVar3 = I_stricmp(auStack_420,0xffffffff82022c68);
+                                          if (iVar3 == 0) {
+                                            Cmd_UFO_Viewmodel_f(puVar4);
+                                            SV_Cmd_EndTokenizedString();
+                                          }
+                                          else {
+                                            iVar3 = I_stricmp(auStack_420,0xffffffff82022c64);
+                                            if ((iVar3 == 0) ||
+                                               (iVar3 = I_stricmp(auStack_420,0xffffffff82075144),
+                                               iVar3 == 0)) {
+                                              Cmd_VisionSetNaked_f();
+                                              SV_Cmd_EndTokenizedString();
+                                            }
+                                            else {
+                                              iVar3 = I_stricmp(auStack_420,0xffffffff82075134);
+                                              if (iVar3 == 0) {
+                                                Cmd_VisionSetNight_f();
+                                                SV_Cmd_EndTokenizedString();
+                                              }
+                                              else {
+                                                iVar3 = I_stricmp(auStack_420,0xffffffff82022c38);
+                                                if (iVar3 == 0) {
+                                                  Cmd_G_TestCmd_f(puVar4);
+                                                  SV_Cmd_EndTokenizedString();
+                                                }
+                                                else {
+                                                  iVar3 = I_stricmp(auStack_420,0xffffffff82022c2c);
+                                                  if (iVar3 == 0) {
+                                                    G_DumpEntityDebugInfoToConsole();
+                                                    SV_Cmd_EndTokenizedString();
+                                                  }
+                                                  else {
+                                                    iVar3 = I_stricmp(auStack_420,0xffffffff82022c1c
+                                                                     );
+                                                    if (iVar3 == 0) {
+                                                      G_DumpEntityDebugInfoToCSV(0xffffffff82005e90)
+                                                      ;
+                                                      SV_Cmd_EndTokenizedString();
+                                                    }
+                                                    else {
+                                                      iVar3 = I_stricmp(auStack_420,
+                                                                        0xffffffff82075128);
+                                                      if (iVar3 == 0) {
+                                                        Cmd_DropWeapon_f(puVar4);
+                                                        SV_Cmd_EndTokenizedString();
+                                                      }
+                                                      else {
+                                                        iVar3 = I_stricmp(auStack_420,
+                                                                          0xffffffff8207511c);
+                                                        if (iVar3 == 0) {
+                                                          Svcmd_EntityList_f();
+                                                          SV_Cmd_EndTokenizedString();
+                                                        }
+                                                        else {
+                                                          iVar3 = I_stricmp(auStack_420,
+                                                                            0xffffffff82032a28);
+                                                          if (iVar3 == 0) {
+                                                            Cmd_RagdollEarlyQueryResult();
+                                                            SV_Cmd_EndTokenizedString();
+                                                          }
+                                                          else {
+                                                            uVar1 = va(0xffffffff820750f4,
+                                                                       auStack_420);
+                                                            SV_GameSendServerCommand(iVar2,uVar1);
+                                                            SV_Cmd_EndTokenizedString();
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  return;
 }
 

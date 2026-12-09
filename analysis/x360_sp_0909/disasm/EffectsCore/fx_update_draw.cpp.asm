@@ -28,6 +28,56 @@
 ; 0824F9CE0  FX_SetupVisualState  (EffectsCore/fx_update_draw.cpp:65)
   0824F9CE0  7D8802A6             mfspr r12,LR
   0824F9CE4  485932F5             bl 0x82a8cfd8
+  0824F9CE8  DBE1FFD0             stfd f31,-0x30(r1)
+  0824F9CEC  9421FF70             stwu r1,-0x90(r1)
+  0824F9CF0  894300B7             lbz r10,0xb7(r3)
+  0824F9CF4  7C7E1B78             or r30,r3,r3
+  0824F9CF8  7C9D2378             or r29,r4,r4
+  0824F9CFC  7CBC2B78             or r28,r5,r5
+  0824F9D00  7CFF3B78             or r31,r7,r7
+  0824F9D04  F9410050             std r10,0x50(r1)
+  0824F9D08  C8010050             lfd f0,0x50(r1)
+  0824F9D0C  FDA0069C             fcfid f13,f0
+  0824F9D10  FD806818             frsp f12,f13
+  0824F9D14  EFEC0072             fmuls f31,f12,f1
+  0824F9D18  FC20F890             fmr f1,f31
+  0824F9D1C  48593595             bl 0x82a8d2b0
+  0824F9D20  FD600818             frsp f11,f1
+  0824F9D24  897E00B7             lbz r11,0xb7(r30)
+  0824F9D28  394BFFFF             subi r10,r11,0x1
+  0824F9D2C  FD40581E             fctiwz f10,f11
+  0824F9D30  D9410050             stfd f10,0x50(r1)
+  0824F9D34  81610054             lwz r11,0x54(r1)
+  0824F9D38  7F0A5800             cmpw cr6,r10,r11
+  0824F9D3C  40980008             bge cr6,0x824f9d44
+  0824F9D40  7D4B5378             or r11,r10,r10
+LAB_824f9d44:
+  0824F9D44  7D6A07B4             extsw r10,r11
+  0824F9D48  93BF000C             stw r29,0xc(r31)
+  0824F9D4C  3D208202             lis r9,-0x7dfe
+  0824F9D50  93DF0008             stw r30,0x8(r31)
+  0824F9D54  F9410050             std r10,0x50(r1)
+  0824F9D58  C8010050             lfd f0,0x50(r1)
+  0824F9D5C  FDA0069C             fcfid f13,f0
+  0824F9D60  556A083C             rlwinm r10,r11,0x1,0x0,0x1e
+  0824F9D64  FD806818             frsp f12,f13
+  0824F9D68  7D0B5214             add r8,r11,r10
+  0824F9D6C  C0092004             lfs f0,0x2004(r9)
+  0824F9D70  392000FF             li r9,0xff
+  0824F9D74  550B2036             rlwinm r11,r8,0x4,0x0,0x1b
+  0824F9D78  ED7F6028             fsubs f11,f31,f12
+  0824F9D7C  D17F0000             stfs f11,0x0(r31)
+  0824F9D80  ED405828             fsubs f10,f0,f11
+  0824F9D84  D15F0004             stfs f10,0x4(r31)
+  0824F9D88  815E00BC             lwz r10,0xbc(r30)
+  0824F9D8C  7CEA5A14             add r7,r10,r11
+  0824F9D90  939F0014             stw r28,0x14(r31)
+  0824F9D94  B13F0018             sth r9,0x18(r31)
+  0824F9D98  B13F001A             sth r9,0x1a(r31)
+  0824F9D9C  90FF0010             stw r7,0x10(r31)
+  0824F9DA0  38210090             addi r1,r1,0x90
+  0824F9DA4  CBE1FFD0             lfd f31,-0x30(r1)
+  0824F9DA8  48593280             b 0x82a8d028
 
 ; 0824F9AA0  FX_EvaluateSize  (EffectsCore/fx_update_draw.cpp:96)
   0824F9AA0  3D608206             lis r11,-0x7dfa
@@ -111,15 +161,219 @@ LAB_824f9b40:
   0824F9BC4  D0840014             stfs f4,0x14(r4)
   0824F9BC8  4E800020             blr
 
+; 0824F9DB0  FX_DoLighting_InfluenceCalculation  (EffectsCore/fx_update_draw.cpp:154)
+  0824F9DB0  7D8802A6             mfspr r12,LR
+  0824F9DB4  48593205             bl 0x82a8cfb8
+  0824F9DB8  9421FF40             stwu r1,-0xc0(r1)
+  0824F9DBC  3D608206             lis r11,-0x7dfa
+  0824F9DC0  3D208206             lis r9,-0x7dfa
+  0824F9DC4  3B8B2934             addi r28,r11,0x2934
+  0824F9DC8  3D408206             lis r10,-0x7dfa
+  0824F9DCC  3D608206             lis r11,-0x7dfa
+  0824F9DD0  7C9A2378             or r26,r4,r4
+  0824F9DD4  7CB52B78             or r21,r5,r5
+  0824F9DD8  7CD43378             or r20,r6,r6
+  0824F9DDC  3BC00000             li r30,0x0
+  0824F9DE0  5479063E             rlwinm r25,r3,0x0,0x18,0x1f
+  0824F9DE4  3B6000FF             li r27,0xff
+  0824F9DE8  3B092880             addi r24,r9,0x2880
+  0824F9DEC  3AEA291C             addi r23,r10,0x291c
+  0824F9DF0  3ACB28F0             addi r22,r11,0x28f0
+LAB_824f9df4:
+  0824F9DF4  7D7ED0AE             lbzx r11,r30,r26
+  0824F9DF8  83BC0000             lwz r29,0x0(r28)
+  0824F9DFC  556B083E             rlwinm r11,r11,0x1,0x0,0x1f
+  0824F9E00  394BFF01             subi r10,r11,0xff
+  0824F9E04  7D2AC9D6             mullw r9,r10,r25
+  0824F9E08  7D09DBD6             divw r8,r9,r27
+  0824F9E0C  37E800FF             addic. r31,r8,0xff
+  0824F9E10  4180000C             blt 0x824f9e1c
+  0824F9E14  2F1F01FE             cmpwi cr6,r31,0x1fe
+  0824F9E18  40990020             ble cr6,0x824f9e38
+LAB_824f9e1c:
+  0824F9E1C  7EC7B378             or r7,r22,r22
+  0824F9E20  7EE6BB78             or r6,r23,r23
+  0824F9E24  7F03C378             or r3,r24,r24
+  0824F9E28  7FE8FB78             or r8,r31,r31
+  0824F9E2C  38A00000             li r5,0x0
+  0824F9E30  388000A4             li r4,0xa4
+  0824F9E34  482572D5             bl 0x82751108
+LAB_824f9e38:
+  0824F9E38  7D7DA8AE             lbzx r11,r29,r21
+  0824F9E3C  7D4BF9D6             mullw r10,r11,r31
+  0824F9E40  7D6ADBD6             divw r11,r10,r27
+  0824F9E44  2F0B00FF             cmpwi cr6,r11,0xff
+  0824F9E48  4198000C             blt cr6,0x824f9e54
+  0824F9E4C  7F6BDB78             or r11,r27,r27
+  0824F9E50  48000010             b 0x824f9e60
+LAB_824f9e54:
+  0824F9E54  2F0B0000             cmpwi cr6,r11,0x0
+  0824F9E58  41990008             bgt cr6,0x824f9e60
+  0824F9E5C  39600000             li r11,0x0
+LAB_824f9e60:
+  0824F9E60  556B063E             rlwinm r11,r11,0x0,0x18,0x1f
+  0824F9E64  3BDE0001             addi r30,r30,0x1
+  0824F9E68  7D7DA1AE             stbx r11,r29,r20
+  0824F9E6C  3B9C0004             addi r28,r28,0x4
+  0824F9E70  2B1E0003             cmplwi cr6,r30,0x3
+  0824F9E74  4198FF80             blt cr6,0x824f9df4
+  0824F9E78  382100C0             addi r1,r1,0xc0
+  0824F9E7C  4859318C             b 0x82a8d008
+
 ; 0824F9E80  FX_EvaluateVisualState_DoLighting  (EffectsCore/fx_update_draw.cpp:178)
   0824F9E80  7D8802A6             mfspr r12,LR
   0824F9E84  48593159             bl 0x82a8cfdc
+  0824F9E88  9421FF90             stwu r1,-0x70(r1)
+  0824F9E8C  8163000C             lwz r11,0xc(r3)
+  0824F9E90  7C7E1B78             or r30,r3,r3
+  0824F9E94  7C9F2378             or r31,r4,r4
+  0824F9E98  7CBD2B78             or r29,r5,r5
+  0824F9E9C  2B0B0000             cmplwi cr6,r11,0x0
+  0824F9EA0  409A0028             bne cr6,0x824f9ec8
+  0824F9EA4  3D608206             lis r11,-0x7dfa
+  0824F9EA8  3D408200             lis r10,-0x7e00
+  0824F9EAC  3D208206             lis r9,-0x7dfa
+  0824F9EB0  38EB2940             addi r7,r11,0x2940
+  0824F9EB4  38CA0BDC             addi r6,r10,0xbdc
+  0824F9EB8  38692880             addi r3,r9,0x2880
+  0824F9EBC  38A00000             li r5,0x0
+  0824F9EC0  388000B9             li r4,0xb9
+  0824F9EC4  48257245             bl 0x82751108
+LAB_824f9ec8:
+  0824F9EC8  817E000C             lwz r11,0xc(r30)
+  0824F9ECC  7FE6FB78             or r6,r31,r31
+  0824F9ED0  7FE5FB78             or r5,r31,r31
+  0824F9ED4  887D00FD             lbz r3,0xfd(r29)
+  0824F9ED8  388B001A             addi r4,r11,0x1a
+  0824F9EDC  4BFFFED5             bl 0x824f9db0
+  0824F9EE0  38210070             addi r1,r1,0x70
+  0824F9EE4  48593148             b 0x82a8d02c
 
 ; 0824F9EE8  FX_EvaluateVisualState  (EffectsCore/fx_update_draw.cpp:231)
   0824F9EE8  7D8802A6             mfspr r12,LR
   0824F9EEC  485930E1             bl 0x82a8cfcc
   0824F9EF0  3981FFC0             subi r12,r1,0x40
   0824F9EF4  48593541             bl 0x82a8d434
+  0824F9EF8  9421FF40             stwu r1,-0xc0(r1)
+  0824F9EFC  83A30008             lwz r29,0x8(r3)
+  0824F9F00  7C7E1B78             or r30,r3,r3
+  0824F9F04  FFE00890             fmr f31,f1
+  0824F9F08  7CBF2B78             or r31,r5,r5
+  0824F9F0C  2B1D0000             cmplwi cr6,r29,0x0
+  0824F9F10  409A0028             bne cr6,0x824f9f38
+  0824F9F14  3D608206             lis r11,-0x7dfa
+  0824F9F18  3D408200             lis r10,-0x7e00
+  0824F9F1C  3D208206             lis r9,-0x7dfa
+  0824F9F20  38EBA39C             subi r7,r11,0x5c64
+  0824F9F24  38CA0BDC             addi r6,r10,0xbdc
+  0824F9F28  38692880             addi r3,r9,0x2880
+  0824F9F2C  38A00000             li r5,0x0
+  0824F9F30  388000F2             li r4,0xf2
+  0824F9F34  482571D5             bl 0x82751108
+LAB_824f9f38:
+  0824F9F38  3D608206             lis r11,-0x7dfa
+  0824F9F3C  837E0014             lwz r27,0x14(r30)
+  0824F9F40  3D408202             lis r10,-0x7dfe
+  0824F9F44  835E0010             lwz r26,0x10(r30)
+  0824F9F48  3B8BF508             subi r28,r11,0xaf8
+  0824F9F4C  C3DE0000             lfs f30,0x0(r30)
+  0824F9F50  5779103A             rlwinm r25,r27,0x2,0x0,0x1d
+  0824F9F54  C3BE0004             lfs f29,0x4(r30)
+  0824F9F58  393C005C             addi r9,r28,0x5c
+  0824F9F5C  FC80E890             fmr f4,f29
+  0824F9F60  39000000             li r8,0x0
+  0824F9F64  FC60F090             fmr f3,f30
+  0824F9F68  C00A2004             lfs f0,0x2004(r10)
+  0824F9F6C  7F43D378             or r3,r26,r26
+  0824F9F70  7F994C2E             lfsx f28,r25,r9
+  0824F9F74  EF60E028             fsubs f27,f0,f28
+  0824F9F78  FC20E090             fmr f1,f28
+  0824F9F7C  FC40D890             fmr f2,f27
+  0824F9F80  4BFD25A1             bl 0x824cc520
+  0824F9F84  987F0000             stb r3,0x0(r31)
+  0824F9F88  39000001             li r8,0x1
+  0824F9F8C  7F43D378             or r3,r26,r26
+  0824F9F90  FC80E890             fmr f4,f29
+  0824F9F94  FC40D890             fmr f2,f27
+  0824F9F98  FC20E090             fmr f1,f28
+  0824F9F9C  FC60F090             fmr f3,f30
+  0824F9FA0  4BFD2581             bl 0x824cc520
+  0824F9FA4  987F0001             stb r3,0x1(r31)
+  0824F9FA8  39000002             li r8,0x2
+  0824F9FAC  FC80E890             fmr f4,f29
+  0824F9FB0  7F43D378             or r3,r26,r26
+  0824F9FB4  FC40D890             fmr f2,f27
+  0824F9FB8  FC20E090             fmr f1,f28
+  0824F9FBC  FC60F090             fmr f3,f30
+  0824F9FC0  4BFD2561             bl 0x824cc520
+  0824F9FC4  987F0002             stb r3,0x2(r31)
+  0824F9FC8  39000003             li r8,0x3
+  0824F9FCC  FC80E890             fmr f4,f29
+  0824F9FD0  7F43D378             or r3,r26,r26
+  0824F9FD4  FC60F090             fmr f3,f30
+  0824F9FD8  FC40D890             fmr f2,f27
+  0824F9FDC  FC20E090             fmr f1,f28
+  0824F9FE0  4BFD2541             bl 0x824cc520
+  0824F9FE4  391C0060             addi r8,r28,0x60
+  0824F9FE8  987F0003             stb r3,0x3(r31)
+  0824F9FEC  C01D0098             lfs f0,0x98(r29)
+  0824F9FF0  C1BD0094             lfs f13,0x94(r29)
+  0824F9FF4  ED9E07B2             fmuls f12,f30,f30
+  0824F9FF8  3CE08200             lis r7,-0x7e00
+  0824F9FFC  38DC0064             addi r6,r28,0x64
+  0824FA000  7D79442E             lfsx f11,r25,r8
+  0824FA004  ED4B683A             fmadds f10,f11,f0,f13
+  0824FA008  D15F0008             stfs f10,0x8(r31)
+  0824FA00C  7F64DB78             or r4,r27,r27
+  0824FA010  C07A001C             lfs f3,0x1c(r26)
+  0824FA014  7FA3EB78             or r3,r29,r29
+  0824FA018  C05A0004             lfs f2,0x4(r26)
+  0824FA01C  C0FA004C             lfs f7,0x4c(r26)
+  0824FA020  C0DA0034             lfs f6,0x34(r26)
+  0824FA024  C0071C94             lfs f0,0x1c94(r7)
+  0824FA028  ECAC0032             fmuls f5,f12,f0
+  0824FA02C  7C99342E             lfsx f4,r25,r6
+  0824FA030  C13A0020             lfs f9,0x20(r26)
+  0824FA034  C11A0008             lfs f8,0x8(r26)
+  0824FA038  EC09413A             fmadds f0,f9,f4,f8
+  0824FA03C  EC23113A             fmadds f1,f3,f4,f2
+  0824FA040  EDBE2828             fsubs f13,f30,f5
+  0824FA044  ED87313A             fmadds f12,f7,f4,f6
+  0824FA048  ED61037A             fmadds f11,f1,f13,f0
+  0824FA04C  ED2C597A             fmadds f9,f12,f5,f11
+  0824FA050  ED0957FA             fmadds f8,f9,f31,f10
+  0824FA054  D11F0008             stfs f8,0x8(r31)
+  0824FA058  4BFC9551             bl 0x824c35a8
+  0824FA05C  A0BE001A             lhz r5,0x1a(r30)
+  0824FA060  A09E0018             lhz r4,0x18(r30)
+  0824FA064  2B030000             cmplwi cr6,r3,0x0
+  0824FA068  895F0000             lbz r10,0x0(r31)
+  0824FA06C  7D6521D6             mullw r11,r5,r4
+  0824FA070  7D2A59D6             mullw r9,r10,r11
+  0824FA074  5528863E             rlwinm r8,r9,0x10,0x18,0x1f
+  0824FA078  991F0000             stb r8,0x0(r31)
+  0824FA07C  419A0044             beq cr6,0x824fa0c0
+  0824FA080  89430009             lbz r10,0x9(r3)
+  0824FA084  554907FE             rlwinm r9,r10,0x0,0x1f,0x1f
+  0824FA088  2B090000             cmplwi cr6,r9,0x0
+  0824FA08C  419A0034             beq cr6,0x824fa0c0
+  0824FA090  895F0001             lbz r10,0x1(r31)
+  0824FA094  893F0002             lbz r9,0x2(r31)
+  0824FA098  891F0003             lbz r8,0x3(r31)
+  0824FA09C  7CEA59D6             mullw r7,r10,r11
+  0824FA0A0  7CC959D6             mullw r6,r9,r11
+  0824FA0A4  7CA859D6             mullw r5,r8,r11
+  0824FA0A8  54E4863E             rlwinm r4,r7,0x10,0x18,0x1f
+  0824FA0AC  54C3863E             rlwinm r3,r6,0x10,0x18,0x1f
+  0824FA0B0  54AB863E             rlwinm r11,r5,0x10,0x18,0x1f
+  0824FA0B4  989F0001             stb r4,0x1(r31)
+  0824FA0B8  987F0002             stb r3,0x2(r31)
+  0824FA0BC  997F0003             stb r11,0x3(r31)
+LAB_824fa0c0:
+  0824FA0C0  382100C0             addi r1,r1,0xc0
+  0824FA0C4  3981FFC0             subi r12,r1,0x40
+  0824FA0C8  485933B9             bl 0x82a8d480
+  0824FA0CC  48592F50             b 0x82a8d01c
 
 ; 0824F9BD0  FX_GetMsecForSamplingAxis  (EffectsCore/fx_update_draw.cpp:295)
   0824F9BD0  7CAB07B4             extsw r11,r5
@@ -217,6 +471,60 @@ LAB_824fa160:
 ; 0824FA1C0  FX_FillGenerateVertsCmd  (EffectsCore/fx_update_draw.cpp:343)
   0824FA1C0  7D8802A6             mfspr r12,LR
   0824FA1C4  48592E15             bl 0x82a8cfd8
+  0824FA1C8  9421FF80             stwu r1,-0x80(r1)
+  0824FA1CC  3D608206             lis r11,-0x7dfa
+  0824FA1D0  3D408200             lis r10,-0x7e00
+  0824FA1D4  7C7E1B78             or r30,r3,r3
+  0824FA1D8  7C9F2378             or r31,r4,r4
+  0824FA1DC  2B030000             cmplwi cr6,r3,0x0
+  0824FA1E0  3BAB2880             addi r29,r11,0x2880
+  0824FA1E4  3B8A0BDC             addi r28,r10,0xbdc
+  0824FA1E8  409A0020             bne cr6,0x824fa208
+  0824FA1EC  3D608204             lis r11,-0x7dfc
+  0824FA1F0  7F86E378             or r6,r28,r28
+  0824FA1F4  38EB3094             addi r7,r11,0x3094
+  0824FA1F8  7FA3EB78             or r3,r29,r29
+  0824FA1FC  38A00000             li r5,0x0
+  0824FA200  38800158             li r4,0x158
+  0824FA204  48256F05             bl 0x82751108
+LAB_824fa208:
+  0824FA208  2B1F0000             cmplwi cr6,r31,0x0
+  0824FA20C  409A0020             bne cr6,0x824fa22c
+  0824FA210  3D608206             lis r11,-0x7dfa
+  0824FA214  7F86E378             or r6,r28,r28
+  0824FA218  38EB2954             addi r7,r11,0x2954
+  0824FA21C  7FA3EB78             or r3,r29,r29
+  0824FA220  38A00000             li r5,0x0
+  0824FA224  38800159             li r4,0x159
+  0824FA228  48256EE1             bl 0x82751108
+LAB_824fa22c:
+  0824FA22C  807E0004             lwz r3,0x4(r30)
+  0824FA230  4BFFB2B9             bl 0x824f54e8
+  0824FA234  907F0000             stw r3,0x0(r31)
+  0824FA238  4BFCA921             bl 0x824c4b58
+  0824FA23C  907F0004             stw r3,0x4(r31)
+  0824FA240  4BFED921             bl 0x824e7b60
+  0824FA244  907F0008             stw r3,0x8(r31)
+  0824FA248  4BFF86F1             bl 0x824f2938
+  0824FA24C  907F000C             stw r3,0xc(r31)
+  0824FA250  807E0004             lwz r3,0x4(r30)
+  0824FA254  4BFFB3E5             bl 0x824f5638
+  0824FA258  907F0010             stw r3,0x10(r31)
+  0824FA25C  817E0004             lwz r11,0x4(r30)
+  0824FA260  389F0024             addi r4,r31,0x24
+  0824FA264  917F0014             stw r11,0x14(r31)
+  0824FA268  817E0000             lwz r11,0x0(r30)
+  0824FA26C  C00B00E4             lfs f0,0xe4(r11)
+  0824FA270  D01F0018             stfs f0,0x18(r31)
+  0824FA274  C1AB00E8             lfs f13,0xe8(r11)
+  0824FA278  D1BF001C             stfs f13,0x1c(r31)
+  0824FA27C  C18B00EC             lfs f12,0xec(r11)
+  0824FA280  D19F0020             stfs f12,0x20(r31)
+  0824FA284  817E0000             lwz r11,0x0(r30)
+  0824FA288  386B0154             addi r3,r11,0x154
+  0824FA28C  4826792D             bl 0x82761bb8
+  0824FA290  38210080             addi r1,r1,0x80
+  0824FA294  48592D94             b 0x82a8d028
 
 ; 0824F9C40  FX_FillGenerateGlassVertsCmd  (EffectsCore/fx_update_draw.cpp:358)
   0824F9C40  7D8802A6             mfspr r12,LR

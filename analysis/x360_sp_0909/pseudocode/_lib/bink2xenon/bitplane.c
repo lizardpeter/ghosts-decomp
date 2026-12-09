@@ -2,20 +2,26 @@
 
 // 082AF77B0  FUN_82af77b0  (line unknown)
 
+/* WARNING: Control flow encountered bad instruction data */
+
 void FUN_82af77b0(void)
 
 {
-                    /* WARNING: Subroutine does not return */
   __savegprlr();
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
 }
 
 
 // 082AF8648  FUN_82af8648  (line unknown)
 
+/* WARNING: Control flow encountered bad instruction data */
+
 void FUN_82af8648(void)
 
 {
-                    /* WARNING: Subroutine does not return */
   __savegprlr();
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
 }
 

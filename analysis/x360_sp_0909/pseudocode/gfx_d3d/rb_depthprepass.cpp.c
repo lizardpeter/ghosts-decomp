@@ -2,41 +2,129 @@
 
 // 08294B8D8  R_DepthPrepassLitOpaqueSegmentCallback  (gfx_d3d/rb_depthprepass.cpp:23)
 
-void R_DepthPrepassLitOpaqueSegmentCallback(void)
+void R_DepthPrepassLitOpaqueSegmentCallback(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  int iVar1;
+  uint uVar2;
+  int *piVar3;
+  int iStack00000018;
+  
+  piVar3 = (int *)FUN_82a8cfd4();
+  iVar1 = *piVar3;
+  uVar2 = piVar3[2];
+  R_SetRenderTarget(param_2,*(undefined4 *)(iVar1 + 0xc90));
+  iStack00000018 = (int)(param_2 >> 0x20);
+  if (*(int *)(iStack00000018 + 0x1b14) != 0x29) {
+    MyAssertHandler(0xffffffff821e4d80,0x597,0,0xffffffff82000bdc,0xffffffff821e5064);
+  }
+  *(uint *)(iStack00000018 + 0x1b14) = uVar2;
+  R_HW_EnableScissor(param_2,iVar1 + 0x170);
+  R_DrawSurfs_Prepass(param_2,(ulonglong)*(uint *)(iStack00000018 + 0x1734) +
+                              ((ulonglong)uVar2 + ((ulonglong)uVar2 & 0x7fffffff) * 2 & 0x1ffffff) *
+                              0x80 + 0x2fa0,piVar3[1],0);
+  R_HW_DisableScissor(param_2 & 0xffffffff);
+  R_EndDrawList(param_2);
+  return;
 }
 
 
 // 08294B988  R_DepthPrepassLitOpaqueSegment  (gfx_d3d/rb_depthprepass.cpp:55)
 
-void R_DepthPrepassLitOpaqueSegment(void)
+void R_DepthPrepassLitOpaqueSegment
+               (undefined8 param_1,undefined4 param_2,undefined8 param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int iVar2;
+  undefined8 uVar1;
+  int local_1b70;
+  undefined4 local_1b6c;
+  undefined4 local_1b68;
+  undefined1 auStack_1b60 [6944];
+  undefined4 local_40;
+  
+  iVar2 = FUN_82a8cfd8();
+  if (0xe < (param_4 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff822051f8,0x3b,0,0xffffffff82205250,param_4,0xf);
+  }
+  if (*(char *)(iVar2 + 0xc7f) == '\0') {
+    uVar1 = va(0xffffffff822051e0,param_4 != 0);
+    Sys_ProfBeginNamedEvent(0xffffffffffffffff,uVar1);
+    R_InitCmdBufSourceState(auStack_1b60,iVar2 + 0x350,1);
+    R_SetRenderTargetSize(auStack_1b60,*(undefined4 *)(iVar2 + 0xc90));
+    R_SetViewportStruct(auStack_1b60,iVar2 + 0x150);
+    local_1b68 = (undefined4)param_4;
+    local_40 = 5;
+    local_1b70 = iVar2;
+    local_1b6c = param_2;
+    R_DrawCall(0xffffffff8294b8d8,&local_1b70,auStack_1b60,iVar2 + 0x180,iVar2,param_3);
+    Sys_ProfEndNamedEvent();
+  }
+  return;
 }
 
 
 // 08294BA68  R_DepthPrepassLightmapOpaqueSegmentCallback  (gfx_d3d/rb_depthprepass.cpp:88)
 
-void R_DepthPrepassLightmapOpaqueSegmentCallback(void)
+void R_DepthPrepassLightmapOpaqueSegmentCallback(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  int iVar1;
+  uint uVar2;
+  int *piVar3;
+  int iStack00000018;
+  
+  piVar3 = (int *)FUN_82a8cfd4();
+  iVar1 = *piVar3;
+  uVar2 = piVar3[2];
+  R_SetRenderTarget(param_2,*(undefined4 *)(iVar1 + 0xc90));
+  iStack00000018 = (int)(param_2 >> 0x20);
+  if (*(int *)(iStack00000018 + 0x1b14) != 0x29) {
+    MyAssertHandler(0xffffffff821e4d80,0x597,0,0xffffffff82000bdc,0xffffffff821e5064);
+  }
+  *(uint *)(iStack00000018 + 0x1b14) = uVar2;
+  R_HW_EnableScissor(param_2,iVar1 + 0x170);
+  R_DrawSurfs_Prepass(param_2,(ulonglong)*(uint *)(iStack00000018 + 0x1734) +
+                              ((ulonglong)uVar2 + ((ulonglong)uVar2 & 0x7fffffff) * 2 & 0x1ffffff) *
+                              0x80 + 0x2fa0,piVar3[1],0);
+  R_HW_DisableScissor(param_2 & 0xffffffff);
+  R_EndDrawList(param_2);
+  return;
 }
 
 
 // 08294BB18  R_DepthPrepassLightmapOpaqueSegment  (gfx_d3d/rb_depthprepass.cpp:120)
 
-void R_DepthPrepassLightmapOpaqueSegment(void)
+void R_DepthPrepassLightmapOpaqueSegment
+               (undefined8 param_1,undefined4 param_2,undefined8 param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int iVar2;
+  undefined8 uVar1;
+  int local_1b70;
+  undefined4 local_1b6c;
+  undefined4 local_1b68;
+  undefined1 auStack_1b60 [6944];
+  undefined4 local_40;
+  
+  iVar2 = FUN_82a8cfd8();
+  if (0xe < (param_4 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff822051f8,0x7c,0,0xffffffff82205250,param_4,0xf);
+  }
+  if (*(char *)(iVar2 + 0xc80) == '\0') {
+    uVar1 = va(0xffffffff8220529c,param_4 - 1);
+    Sys_ProfBeginNamedEvent(0xffffffffffffffff,uVar1);
+    R_InitCmdBufSourceState(auStack_1b60,iVar2 + 0x350,1);
+    R_SetRenderTargetSize(auStack_1b60,*(undefined4 *)(iVar2 + 0xc90));
+    R_SetViewportStruct(auStack_1b60,iVar2 + 0x150);
+    local_1b68 = (undefined4)param_4;
+    local_40 = 5;
+    local_1b70 = iVar2;
+    local_1b6c = param_2;
+    R_DrawCall(0xffffffff8294ba68,&local_1b70,auStack_1b60,iVar2 + 0x180,iVar2,param_3);
+    Sys_ProfEndNamedEvent();
+  }
+  return;
 }
 
 
@@ -55,25 +143,39 @@ void R_DepthPrepassLitDecalOrTransCallback(undefined8 param_1,ulonglong param_2)
   iVar1 = *piVar2;
   R_SetRenderTarget(param_2,*(undefined4 *)(iVar1 + 0xc90));
   iStack00000018 = (int)(param_2 >> 0x20);
-  if (*(int *)(iStack00000018 + 0x1b14) == 0x29) {
-    *(undefined4 *)(iStack00000018 + 0x1b14) = 0x28;
-    R_HW_EnableScissor(param_2,iVar1 + 0x170);
-    R_DrawSurfs_Prepass(param_2,(ulonglong)*(uint *)(iStack00000018 + 0x1734) + 0x44a0,piVar2[1],0);
-    R_HW_DisableScissor(param_2 & 0xffffffff);
-    R_EndDrawList(param_2);
-    return;
+  if (*(int *)(iStack00000018 + 0x1b14) != 0x29) {
+    MyAssertHandler(0xffffffff821e4d80,0x597,0,0xffffffff82000bdc,0xffffffff821e5064);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff821e4d80,0x597,0,0xffffffff82000bdc,0xffffffff821e5064);
+  *(undefined4 *)(iStack00000018 + 0x1b14) = 0x28;
+  R_HW_EnableScissor(param_2,iVar1 + 0x170);
+  R_DrawSurfs_Prepass(param_2,(ulonglong)*(uint *)(iStack00000018 + 0x1734) + 0x44a0,piVar2[1],0);
+  R_HW_DisableScissor(param_2 & 0xffffffff);
+  R_EndDrawList(param_2);
+  return;
 }
 
 
 // 08294BCE0  R_DepthPrepassLitDecalOrTrans  (gfx_d3d/rb_depthprepass.cpp:197)
 
-void R_DepthPrepassLitDecalOrTrans(void)
+void R_DepthPrepassLitDecalOrTrans(undefined8 param_1,undefined4 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int local_1b60;
+  undefined4 local_1b5c;
+  undefined1 auStack_1b50 [6944];
+  undefined4 local_30;
+  
+  local_1b60 = FUN_82a8cfdc();
+  if (*(char *)(local_1b60 + 0xc7f) == '\0') {
+    Sys_ProfBeginNamedEvent(0xffffffffffffffff,0xffffffff822052b8);
+    R_InitCmdBufSourceState(auStack_1b50,local_1b60 + 0x350,1);
+    R_SetRenderTargetSize(auStack_1b50,*(undefined4 *)(local_1b60 + 0xc90));
+    R_SetViewportStruct(auStack_1b50,local_1b60 + 0x150);
+    local_30 = 5;
+    local_1b5c = param_2;
+    R_DrawCall(0xffffffff8294bbf8,&local_1b60,auStack_1b50,local_1b60 + 0x180,local_1b60,param_3);
+    Sys_ProfEndNamedEvent();
+  }
+  return;
 }
 

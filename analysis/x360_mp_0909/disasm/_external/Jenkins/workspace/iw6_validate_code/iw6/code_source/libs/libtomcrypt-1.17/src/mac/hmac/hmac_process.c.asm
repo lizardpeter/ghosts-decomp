@@ -3,3 +3,25 @@
 ; 082CAAB70  hmac_process  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtomcrypt-1.17/src/mac/hmac/hmac_process.c:28)
   082CAAB70  7D8802A6             mfspr r12,LR
   082CAAB74  4BFD39B9             bl 0x82c7e52c
+  082CAAB78  9421FF90             stwu r1,-0x70(r1)
+  082CAAB7C  7C7F1B78             or r31,r3,r3
+  082CAAB80  80630070             lwz r3,0x70(r3)
+  082CAAB84  7C9E2378             or r30,r4,r4
+  082CAAB88  7CBD2B78             or r29,r5,r5
+  082CAAB8C  4BFCA7AD             bl 0x82c75338
+  082CAAB90  2F030000             cmpwi cr6,r3,0x0
+  082CAAB94  409A0030             bne cr6,0x82caabc4
+  082CAAB98  3D6084DB             lis r11,-0x7b25
+  082CAAB9C  815F0070             lwz r10,0x70(r31)
+  082CAABA0  7FA5EB78             or r5,r29,r29
+  082CAABA4  396B2290             addi r11,r11,0x2290
+  082CAABA8  1D2A0068             mulli r9,r10,0x68
+  082CAABAC  390B0058             addi r8,r11,0x58
+  082CAABB0  7FC4F378             or r4,r30,r30
+  082CAABB4  7FE3FB78             or r3,r31,r31
+  082CAABB8  7CE9402E             lwzx r7,r9,r8
+  082CAABBC  7CE903A6             mtspr CTR,r7
+  082CAABC0  4E800421             bctrl
+LAB_82caabc4:
+  082CAABC4  38210070             addi r1,r1,0x70
+  082CAABC8  4BFD39B4             b 0x82c7e57c

@@ -82,6 +82,25 @@ int bdLinkable__unlink(char *_Filename)
 }
 
 
+// 082A7EC58  bdLinkable::find  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdPlatform/bdPlatformPatterns/bdLinkable.cpp:82)
+
+bool bdLinkable__find(int param_1,int param_2)
+
+{
+  bool bVar1;
+  
+  bVar1 = false;
+  do {
+    if (param_1 == 0) {
+      return bVar1;
+    }
+    bVar1 = param_2 == param_1;
+    param_1 = *(int *)(param_1 + 8);
+  } while (!bVar1);
+  return bVar1;
+}
+
+
 // 082A7ECE8  bdLinkable::`scalar_deleting_destructor'  (line unknown)
 
 char * bdLinkable___scalar_deleting_destructor_(char *param_1,ulonglong param_2)

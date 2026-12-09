@@ -5,7 +5,17 @@
 void Com_LoadWorld_FastFile(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined8 uVar1;
+  undefined *puVar2;
+  
+  uVar1 = FUN_82c7e52c();
+  puVar2 = (undefined *)DB_FindXAssetHeader(0xf,uVar1,1);
+  if (puVar2 != &DAT_83be8bd4) {
+    MyAssertHandler(0xffffffff820da528,0x426,0,0xffffffff82000c0c,0xffffffff820da514);
+  }
+  if (DAT_83be8bd8 == 0) {
+    MyAssertHandler(0xffffffff820da528,0x427,0,0xffffffff82000c0c,0xffffffff8200682c);
+  }
+  return;
 }
 

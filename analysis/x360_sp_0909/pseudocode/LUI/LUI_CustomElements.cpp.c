@@ -53,11 +53,23 @@ void LUIElement_UILitImageRender(undefined8 param_1,undefined8 param_2,int param
 
 // 08235C298  LUI_LuaCall_LUIElement_SetupUIBaseImage  (LUI/LUI_CustomElements.cpp:99)
 
-void LUI_LuaCall_LUIElement_SetupUIBaseImage(void)
+undefined8 LUI_LuaCall_LUIElement_SetupUIBaseImage(undefined8 param_1,undefined4 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  uint uVar1;
+  int iVar2;
+  
+  iVar2 = FUN_82a8cfd8();
+  if ((*(int *)(iVar2 + 0x24) - *(int *)(iVar2 + 0x28) & 0xfffffff8U) != 8) {
+    MyAssertHandler(0xffffffff8201ef80,100,0,0xffffffff82000bdc,0xffffffff82014e74);
+  }
+  if ((*(uint *)(iVar2 + 0x24) <= *(uint *)(iVar2 + 0x28)) ||
+     ((uVar1 = *(uint *)(*(uint *)(iVar2 + 0x28) + 4) & 0xf, uVar1 != 7 && (uVar1 != 2)))) {
+    MyAssertHandler(0xffffffff8201ef80,0x65,0,0xffffffff82000bdc,0xffffffff82014e3c);
+  }
+  iVar2 = LUI_ToElement(iVar2,1);
+  *(undefined4 *)(iVar2 + 0x7c) = param_2;
+  return 0;
 }
 
 
@@ -83,31 +95,144 @@ void LUI_LuaCall_LUIElement_SetupUILitImage(undefined8 param_1)
 
 // 08235C370  LUIElement_UITextRender  (LUI/LUI_CustomElements.cpp:123)
 
-void LUIElement_UITextRender(void)
+void LUIElement_UITextRender
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               ulonglong param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  float fVar1;
+  int iVar2;
+  uint uVar3;
+  int iVar4;
+  undefined8 in_r0;
+  code *pcVar5;
+  int iVar6;
+  ulonglong uVar7;
+  undefined8 uVar8;
+  
+  uVar8 = FUN_82a8cfdc();
+  iVar4 = (int)param_2;
+  iVar2 = *(int *)(iVar4 + 0x98);
+  if (iVar2 != -2) {
+    if ((param_5 & 0xffffffff) == 0) {
+      pcVar5 = (code *)hks_geterrorfunction();
+      iVar6 = (*pcVar5)(0xffffffff8200ad70,0x50b,0xffffffff8200be4c,0x600f238a,0xffffffff82009fa0,
+                        0xffffffff82009fac);
+      if (iVar6 != 0) {
+        trapWord(0x1f,in_r0,0x16);
+      }
+    }
+    iVar6 = (int)param_5;
+    uVar3 = *(uint *)(iVar6 + 0x24);
+    hks_obj_rawgeti(param_5,(ulonglong)*(uint *)(iVar6 + 8) + 300,iVar2,uVar3);
+    *(uint *)(iVar6 + 0x24) = uVar3 + 8;
+    if ((uVar3 < *(uint *)(iVar6 + 0x28)) ||
+       ((uVar3 = *(uint *)(uVar3 + 4) & 0xf, uVar3 != 4 && (uVar3 != 3)))) {
+      MyAssertHandler(0xffffffff8201ef80,0x7f,0,0xffffffff82000bdc,0xffffffff82013ea4);
+    }
+    uVar7 = (ulonglong)*(uint *)(iVar6 + 0x24) - 8;
+    if ((ulonglong)*(uint *)(iVar6 + 0x28) <= (uVar7 & 0xffffffff)) {
+      hks_obj_tolstring(param_5,uVar7,0);
+    }
+    if (*(int *)(iVar4 + 0x60) == 0) {
+      fVar1 = -1.0;
+    }
+    else {
+      fVar1 = *(float *)(iVar4 + 0xb4) - *(float *)(iVar4 + 0xac);
+    }
+    LUI_Interface_DrawText
+              ((double)*(float *)(iVar4 + 0xd0),(double)*(float *)(iVar4 + 0xd4),
+               (double)*(float *)(iVar4 + 0x40),(double)*(float *)(iVar4 + 0x44),
+               (double)*(float *)(iVar4 + 0x48),uVar8,
+               (double)(*(float *)(iVar4 + 0xb8) - *(float *)(iVar4 + 0xb0)),(double)fVar1,param_2);
+    *(int *)(iVar6 + 0x24) = *(int *)(iVar6 + 0x24) + -8;
+  }
+  return;
 }
 
 
 // 08235C4F8  LUI_LuaCall_LUIElement_SetupUIText  (LUI/LUI_CustomElements.cpp:137)
 
-void LUI_LuaCall_LUIElement_SetupUIText(void)
+undefined8 LUI_LuaCall_LUIElement_SetupUIText(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  uint uVar1;
+  int iVar2;
+  
+  iVar2 = FUN_82a8cfdc();
+  if ((*(int *)(iVar2 + 0x24) - *(int *)(iVar2 + 0x28) & 0xfffffff8U) != 8) {
+    MyAssertHandler(0xffffffff8201ef80,0x8a,0,0xffffffff82000bdc,0xffffffff82014e74);
+  }
+  if ((*(uint *)(iVar2 + 0x24) <= *(uint *)(iVar2 + 0x28)) ||
+     ((uVar1 = *(uint *)(*(uint *)(iVar2 + 0x28) + 4) & 0xf, uVar1 != 7 && (uVar1 != 2)))) {
+    MyAssertHandler(0xffffffff8201ef80,0x8b,0,0xffffffff82000bdc,0xffffffff82014e3c);
+  }
+  iVar2 = LUI_ToElement(iVar2,1);
+  *(code **)(iVar2 + 0x7c) = LUIElement_UITextRender;
+  return 0;
+}
+
+
+// 08235C5B8  LUIElement_UITightTextLayout  (LUI/LUI_CustomElements.cpp:148)
+
+void LUIElement_UITightTextLayout
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5)
+
+{
+  int iVar1;
+  float fVar2;
+  undefined8 uVar3;
+  char cVar4;
+  uint uVar5;
+  
+  uVar3 = FUN_82a8cfd0();
+  cVar4 = LUIElement_UpdateLayout(param_2,param_3,param_4,param_5);
+  iVar1 = (int)param_2;
+  if (((*(uint *)(iVar1 + 0xc) & 2) == 0) && (*(int *)(iVar1 + 0x98) != -2)) {
+    if ((*(char *)(iVar1 + 0x5c) == '\0') || (*(char *)(iVar1 + 0x5e) != '\0')) {
+      if (((*(char *)(iVar1 + 0x5e) == '\0') || (*(char *)(iVar1 + 0x5c) != '\0')) ||
+         (fVar2 = *(float *)(iVar1 + 0x18) - *(float *)(iVar1 + 200),
+         fVar2 == *(float *)(iVar1 + 0x10))) goto LAB_8235c678;
+      *(float *)(iVar1 + 0x10) = fVar2;
+    }
+    else {
+      fVar2 = *(float *)(iVar1 + 200) + *(float *)(iVar1 + 0x10);
+      if (fVar2 == *(float *)(iVar1 + 0x18)) goto LAB_8235c678;
+      *(float *)(iVar1 + 0x18) = fVar2;
+    }
+    cVar4 = '\0';
+  }
+LAB_8235c678:
+  LUIElement_Layout(uVar3,*(undefined4 *)(iVar1 + 0x70),param_3,param_4,param_5);
+  uVar5 = *(uint *)(iVar1 + 0xc) | 2;
+  if (cVar4 == '\0') {
+    uVar5 = *(uint *)(iVar1 + 0xc) & 0xfffffffd;
+  }
+  *(uint *)(iVar1 + 0xc) = uVar5;
+  return;
 }
 
 
 // 08235C6B8  LUI_LuaCall_LUIElement_SetupUITightText  (LUI/LUI_CustomElements.cpp:184)
 
-void LUI_LuaCall_LUIElement_SetupUITightText(void)
+undefined8 LUI_LuaCall_LUIElement_SetupUITightText(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  uint uVar1;
+  int iVar2;
+  
+  iVar2 = FUN_82a8cfdc();
+  if ((*(int *)(iVar2 + 0x24) - *(int *)(iVar2 + 0x28) & 0xfffffff8U) != 8) {
+    MyAssertHandler(0xffffffff8201ef80,0xb9,0,0xffffffff82000bdc,0xffffffff82014e74);
+  }
+  if ((*(uint *)(iVar2 + 0x24) <= *(uint *)(iVar2 + 0x28)) ||
+     ((uVar1 = *(uint *)(*(uint *)(iVar2 + 0x28) + 4) & 0xf, uVar1 != 7 && (uVar1 != 2)))) {
+    MyAssertHandler(0xffffffff8201ef80,0xba,0,0xffffffff82000bdc,0xffffffff82014e3c);
+  }
+  iVar2 = LUI_ToElement(iVar2,1);
+  *(code **)(iVar2 + 0x78) = LUIElement_UITightTextLayout;
+  return 0;
 }
 
 
@@ -124,13 +249,64 @@ void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)
 }
 
 
-// 08235C870  LUI_LuaCall_LUIElement_SetupLetterboxElement  (LUI/LUI_CustomElements.cpp:223)
+// 08235C778  LUIElement_UILetterboxLayout  (LUI/LUI_CustomElements.cpp:196)
 
-void LUI_LuaCall_LUIElement_SetupLetterboxElement(void)
+void LUIElement_UILetterboxLayout
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  float fVar1;
+  int iVar2;
+  float fVar3;
+  undefined8 uVar4;
+  char cVar5;
+  
+  uVar4 = FUN_82a8cfd4();
+  iVar2 = (int)param_2;
+  if ((*(uint *)(iVar2 + 0xc) & 2) == 0) {
+    cVar5 = LUI_CoD_UsingSplitscreenUpscaling();
+    if (cVar5 == '\0') {
+      fVar1 = 720.0;
+    }
+    else {
+      fVar1 = 432.0;
+    }
+    fVar3 = DAT_8458c51c * 0.5625;
+    *(float *)(iVar2 + 0x10) = fVar1 * -0.8888889;
+    *(float *)(iVar2 + 0x18) = fVar1 * 0.8888889;
+    *(undefined1 *)(iVar2 + 0x5d) = 0;
+    *(float *)(iVar2 + 0x14) = fVar1 * -0.5;
+    *(undefined1 *)(iVar2 + 0x5f) = 0;
+    *(float *)(iVar2 + 0x1c) = fVar1 * 0.5;
+    *(undefined1 *)(iVar2 + 0x5c) = 0;
+    *(undefined1 *)(iVar2 + 0x5e) = 0;
+    *(float *)(iVar2 + 0x3c) = -(fVar3 - 1.0) * -1.0;
+  }
+  LUIElement_DefaultLayout(uVar4,param_2,param_3,param_4,param_5);
+  return;
+}
+
+
+// 08235C870  LUI_LuaCall_LUIElement_SetupLetterboxElement  (LUI/LUI_CustomElements.cpp:223)
+
+undefined8 LUI_LuaCall_LUIElement_SetupLetterboxElement(void)
+
+{
+  uint uVar1;
+  int iVar2;
+  
+  iVar2 = FUN_82a8cfdc();
+  if ((*(int *)(iVar2 + 0x24) - *(int *)(iVar2 + 0x28) & 0xfffffff8U) != 8) {
+    MyAssertHandler(0xffffffff8201ef80,0xe0,0,0xffffffff82000bdc,0xffffffff82014e74);
+  }
+  if ((*(uint *)(iVar2 + 0x24) <= *(uint *)(iVar2 + 0x28)) ||
+     ((uVar1 = *(uint *)(*(uint *)(iVar2 + 0x28) + 4) & 0xf, uVar1 != 7 && (uVar1 != 2)))) {
+    MyAssertHandler(0xffffffff8201ef80,0xe1,0,0xffffffff82000bdc,0xffffffff82014e3c);
+  }
+  iVar2 = LUI_ToElement(iVar2,1);
+  *(code **)(iVar2 + 0x78) = LUIElement_UILetterboxLayout;
+  return 0;
 }
 
 
@@ -186,22 +362,204 @@ LAB_8235e070:
 
 // 08235E0D8  LUIElement_UIHorizontalListLayout  (LUI/LUI_CustomElements.cpp:292)
 
-void LUIElement_UIHorizontalListLayout(void)
+void LUIElement_UIHorizontalListLayout
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5)
 
 {
+  int iVar1;
+  int iVar2;
+  bool bVar3;
+  undefined8 uVar4;
+  char cVar5;
+  uint uVar6;
+  int iVar7;
+  double dVar8;
+  double dVar9;
+  double dVar10;
+  double dVar11;
+  double dVar12;
+  
   FUN_82a8cfcc();
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8d434();
+  uVar4 = FUN_82a8d434();
+  cVar5 = LUIElement_UpdateLayout(param_2,param_3,param_4,param_5);
+  iVar2 = (int)param_2;
+  iVar1 = *(int *)(iVar2 + 0x70);
+  if (iVar1 != 0) {
+    bVar3 = false;
+    if ((*(uint *)(iVar2 + 0xc) & 2) != 0) {
+      bVar3 = true;
+      iVar7 = iVar1;
+      do {
+        if ((*(uint *)(iVar7 + 0xc) & 2) == 0) {
+          bVar3 = false;
+          break;
+        }
+        iVar7 = *(int *)(iVar7 + 0x6c);
+      } while (iVar7 != 0);
+    }
+    LUIElement_Layout(uVar4,iVar1,param_3,param_4,param_5);
+    if (bVar3) {
+      for (iVar1 = *(int *)(iVar2 + 0x70); iVar1 != 0; iVar1 = *(int *)(iVar1 + 0x6c)) {
+        if ((*(uint *)(iVar1 + 0xc) & 2) == 0) {
+          bVar3 = false;
+          break;
+        }
+      }
+    }
+    if (!bVar3) {
+      dVar11 = 0.0;
+      dVar10 = dVar11;
+      if ((*(uint *)(iVar2 + 0xc) & 0x10000) != 0) {
+        dVar10 = (double)*(float *)(iVar2 + 0x58);
+      }
+      dVar8 = dVar11;
+      if (*(int *)(iVar2 + 0x60) == 2) {
+        for (iVar1 = *(int *)(iVar2 + 0x70); iVar1 != 0; iVar1 = *(int *)(iVar1 + 0x6c)) {
+          if (iVar1 != *(int *)(iVar2 + 0x70)) {
+            dVar8 = (double)(float)(dVar8 + dVar10);
+          }
+          dVar8 = (double)(float)(ABS((double)(*(float *)(iVar1 + 0x28) - *(float *)(iVar1 + 0x20)))
+                                 + dVar8);
+        }
+        dVar8 = (double)(float)(dVar8 * -0.5);
+      }
+      for (iVar1 = *(int *)(iVar2 + 0x70); iVar1 != 0; iVar1 = *(int *)(iVar1 + 0x6c)) {
+        dVar12 = (double)*(float *)(iVar1 + 0x10);
+        dVar9 = (double)LUIElement_UIHorizontalList_UpdateChildAnimationState
+                                  (dVar8,dVar11,iVar1,iVar1,*(undefined4 *)(iVar2 + 0x60));
+        if (*(int *)(iVar1 + 0x80) != 0) {
+          LUIElement_UIHorizontalList_UpdateChildAnimationState
+                    (dVar8,dVar9,iVar1,*(int *)(iVar1 + 0x80),*(undefined4 *)(iVar2 + 0x60));
+        }
+        if (*(int *)(iVar1 + 0x84) != 0) {
+          LUIElement_UIHorizontalList_UpdateChildAnimationState
+                    (dVar8,dVar9,iVar1,*(int *)(iVar1 + 0x84),*(undefined4 *)(iVar2 + 0x60));
+        }
+        if (dVar12 != (double)*(float *)(iVar1 + 0x10)) {
+          *(uint *)(iVar1 + 0xc) = *(uint *)(iVar1 + 0xc) & 0xfffffffd;
+        }
+        dVar8 = (double)(float)((double)(float)(dVar9 + dVar8) + dVar10);
+      }
+      LUIElement_Layout(uVar4,*(undefined4 *)(iVar2 + 0x70),param_3,0,param_5);
+    }
+  }
+  uVar6 = *(uint *)(iVar2 + 0xc) | 2;
+  if (cVar5 == '\0') {
+    uVar6 = *(uint *)(iVar2 + 0xc) & 0xfffffffd;
+  }
+  *(uint *)(iVar2 + 0xc) = uVar6;
+  FUN_82a8d480();
+  return;
 }
 
 
 // 08235E318  LUI_LuaCall_LUIElement_SetupUIHorizontalList  (LUI/LUI_CustomElements.cpp:389)
 
-void LUI_LuaCall_LUIElement_SetupUIHorizontalList(void)
+undefined8 LUI_LuaCall_LUIElement_SetupUIHorizontalList(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  uint uVar1;
+  int iVar2;
+  
+  iVar2 = FUN_82a8cfdc();
+  if ((*(int *)(iVar2 + 0x24) - *(int *)(iVar2 + 0x28) & 0xfffffff8U) != 8) {
+    MyAssertHandler(0xffffffff8201ef80,0x186,0,0xffffffff82000bdc,0xffffffff82014e74);
+  }
+  if ((*(uint *)(iVar2 + 0x24) <= *(uint *)(iVar2 + 0x28)) ||
+     ((uVar1 = *(uint *)(*(uint *)(iVar2 + 0x28) + 4) & 0xf, uVar1 != 7 && (uVar1 != 2)))) {
+    MyAssertHandler(0xffffffff8201ef80,0x187,0,0xffffffff82000bdc,0xffffffff82014e3c);
+  }
+  iVar2 = LUI_ToElement(iVar2,1);
+  *(code **)(iVar2 + 0x78) = LUIElement_UIHorizontalListLayout;
+  return 0;
+}
+
+
+// 08235E3D8  LUIElement_UIVerticalListMeasureChildHeight  (LUI/LUI_CustomElements.cpp:401)
+
+double LUIElement_UIVerticalListMeasureChildHeight
+                 (undefined8 param_1,ulonglong param_2,ulonglong param_3)
+
+{
+  int iVar1;
+  undefined8 uVar2;
+  float local_30;
+  undefined1 auStack_2c [44];
+  
+  uVar2 = FUN_82a8cfdc();
+  iVar1 = (int)param_3;
+  if ((*(uint *)(iVar1 + 0xc) & 0x80) == 0) {
+    local_30 = 0.0;
+  }
+  else {
+    if ((param_3 & 0xffffffff) != (param_2 & 0xffffffff)) {
+      LUIElement_CalculateGlobalRectangle(param_2,param_3);
+    }
+    local_30 = ABS(*(float *)(iVar1 + 0x2c) - *(float *)(iVar1 + 0x24));
+    if (*(int *)((int)param_2 + 0x98) != -2) {
+      LUI_MeasureTextElement(param_2,uVar2,auStack_2c,&local_30);
+    }
+  }
+  return (double)local_30;
+}
+
+
+// 08235E468  LUIElement_UIVerticalList_UpdateChildAnimationState  (LUI/LUI_CustomElements.cpp:428)
+
+void LUIElement_UIVerticalList_UpdateChildAnimationState
+               (undefined8 param_1,double param_2,undefined8 param_3,ulonglong param_4,
+               ulonglong param_5,int param_6)
+
+{
+  int iVar1;
+  float fVar2;
+  float fVar3;
+  undefined8 uVar4;
+  undefined1 uVar5;
+  undefined1 uVar6;
+  double extraout_f1;
+  double dVar7;
+  
+  uVar4 = FUN_82a8cfd8();
+  iVar1 = (int)param_5;
+  dVar7 = extraout_f1;
+  if ((*(uint *)(iVar1 + 0xc) & 0x80) != 0) {
+    if ((param_5 & 0xffffffff) != (param_4 & 0xffffffff)) {
+      LUIElement_CalculateGlobalRectangle(param_4,param_5);
+    }
+    param_2 = (double)(*(float *)(iVar1 + 0x2c) - *(float *)(iVar1 + 0x24));
+  }
+  if (param_6 == 6) {
+    *(float *)(iVar1 + 0x1c) = (float)-dVar7;
+    uVar6 = 0;
+    uVar5 = 1;
+    *(float *)(iVar1 + 0x14) = (float)(-dVar7 - ABS(param_2));
+  }
+  else {
+    *(float *)(iVar1 + 0x14) = (float)dVar7;
+    *(float *)(iVar1 + 0x1c) = (float)(ABS(param_2) + dVar7);
+    if (param_6 == 5) {
+      uVar6 = 0;
+      *(undefined1 *)(iVar1 + 0x5f) = 0;
+      goto LAB_8235e510;
+    }
+    uVar6 = 1;
+    uVar5 = 0;
+  }
+  *(undefined1 *)(iVar1 + 0x5f) = uVar5;
+LAB_8235e510:
+  *(undefined1 *)(iVar1 + 0x5d) = uVar6;
+  *(uint *)(iVar1 + 0xc) = *(uint *)(iVar1 + 0xc) | 0x80;
+  if (param_2 < 0.0) {
+    fVar2 = *(float *)(iVar1 + 0x1c) + *(float *)(iVar1 + 0x14);
+    *(float *)(iVar1 + 0x14) = fVar2;
+    fVar3 = fVar2 - *(float *)(iVar1 + 0x1c);
+    *(float *)(iVar1 + 0x1c) = fVar3;
+    *(float *)(iVar1 + 0x14) = fVar2 - fVar3;
+  }
+  LUIElement_UIVerticalListMeasureChildHeight(uVar4,param_4,param_5);
+  return;
 }
 
 
@@ -248,33 +606,385 @@ undefined8 LUIElement_UIVerticalListScrollByChildHeight(undefined8 param_1,int p
 }
 
 
-// 08235EBA8  LUI_LuaCall_LUIElement_SetupUIVerticalList  (LUI/LUI_CustomElements.cpp:768)
+// 08235CA40  LUIElement_UIVerticalListDisableOutsideChildren  (LUI/LUI_CustomElements.cpp:503)
 
-void LUI_LuaCall_LUIElement_SetupUIVerticalList(void)
+undefined8 LUIElement_UIVerticalListDisableOutsideChildren(undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar1;
+  uint uVar2;
+  undefined8 uVar3;
+  
+  uVar3 = 0;
+  LUI_PutElementOnTopOfStack();
+  hksi_lua_getfield(param_2,0xffffffffffffffff,0xffffffff8201eff8);
+  iVar1 = *(int *)(param_2 + 0x24);
+  if ((*(uint *)(param_2 + 0x28) <= iVar1 - 8U) && ((*(uint *)(iVar1 + -4) & 0xf) == 1)) {
+    if (((iVar1 - 8U < *(uint *)(param_2 + 0x28)) ||
+        (uVar2 = *(uint *)(iVar1 + -4) & 0xf, uVar2 == 0)) ||
+       ((uVar2 == 1 && (*(int *)(iVar1 + -8) == 0)))) {
+      uVar3 = 0;
+    }
+    else {
+      uVar3 = 1;
+    }
+  }
+  *(int *)(param_2 + 0x24) = *(int *)(param_2 + 0x24) + -0x10;
+  return uVar3;
+}
+
+
+// 08235E578  LUIElement_UIVerticalListLayout  (LUI/LUI_CustomElements.cpp:519)
+
+void LUIElement_UIVerticalListLayout
+               (undefined8 param_1,ulonglong param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5)
+
+{
+  int iVar1;
+  int iVar2;
+  bool bVar3;
+  undefined8 uVar4;
+  char cVar6;
+  char cVar7;
+  int iVar5;
+  char cVar8;
+  ulonglong uVar9;
+  uint uVar10;
+  longlong lVar11;
+  longlong lVar12;
+  double dVar13;
+  double dVar14;
+  double dVar15;
+  double dVar16;
+  double dVar17;
+  double dVar18;
+  double dVar19;
+  
+  FUN_82a8cfbc();
+  uVar4 = FUN_82a8d42c();
+  cVar6 = LUIElement_UpdateLayout(param_2,param_3,param_4,param_5);
+  cVar7 = LUIElement_UIVerticalListDisableOutsideChildren(param_2,param_5);
+  iVar2 = (int)param_2;
+  iVar1 = *(int *)(iVar2 + 0x70);
+  dVar16 = (double)(*(float *)(iVar2 + 0x2c) - *(float *)(iVar2 + 0x24));
+  if (iVar1 != 0) {
+    uVar10 = *(uint *)(iVar2 + 0xc);
+    bVar3 = false;
+    if ((((uVar10 & 2) != 0) && ((uVar10 & 0x20000000) == 0)) && ((uVar10 & 0x10000000) == 0)) {
+      bVar3 = true;
+      iVar5 = iVar1;
+      do {
+        if ((*(uint *)(iVar5 + 0xc) & 2) == 0) {
+          bVar3 = false;
+          break;
+        }
+        iVar5 = *(int *)(iVar5 + 0x6c);
+      } while (iVar5 != 0);
+    }
+    LUIElement_Layout(uVar4,iVar1,param_3,param_4,param_5);
+    if (bVar3) {
+      for (iVar1 = *(int *)(iVar2 + 0x70); iVar1 != 0; iVar1 = *(int *)(iVar1 + 0x6c)) {
+        if ((*(uint *)(iVar1 + 0xc) & 2) == 0) {
+          bVar3 = false;
+          break;
+        }
+      }
+    }
+    if (!bVar3) {
+      dVar17 = 0.0;
+      dVar15 = dVar17;
+      if ((*(uint *)(iVar2 + 0xc) & 0x10000) != 0) {
+        dVar15 = (double)*(float *)(iVar2 + 0x58);
+      }
+      iVar1 = *(int *)(iVar2 + 0x60);
+      if ((iVar1 == 4) || (iVar1 == 0)) {
+        iVar1 = *(int *)(iVar2 + 0x70);
+        iVar5 = 0;
+        dVar19 = dVar17;
+        dVar13 = dVar17;
+        if (iVar1 != 0) {
+          dVar13 = (double)*(float *)(iVar1 + 0x14);
+          dVar18 = 0.5;
+          do {
+            dVar14 = (double)LUIElement_UIVerticalListMeasureChildHeight(param_5,iVar1,iVar1);
+            if ((iVar5 == 0) && (cVar8 = LUI_LUIElement_ChainHasFocus(iVar1), cVar8 != '\0')) {
+              iVar5 = LUI_CoD_MouseMoveUsedLast(uVar4);
+              if (iVar5 == 0) {
+LAB_8235e79c:
+                bVar3 = true;
+              }
+              else {
+                iVar5 = LUI_CoD_IsUsingScrollbar(uVar4);
+                bVar3 = false;
+                if (iVar5 != 0) goto LAB_8235e79c;
+              }
+              iVar5 = iVar1;
+              if (bVar3) {
+                dVar13 = (double)(float)(dVar16 * dVar18);
+                cVar8 = LUIElement_UIVerticalListScrollByChildHeight(param_2,param_5);
+                if (cVar8 == '\0') {
+                  dVar13 = (double)(float)(dVar13 - (double)(float)(dVar14 * dVar18 + dVar19));
+                }
+                else {
+                  dVar13 = floor((double)(float)(dVar13 / dVar14));
+                  dVar13 = (double)(float)((double)(float)dVar13 * dVar14 -
+                                          (double)(float)(dVar14 + dVar19));
+                }
+              }
+            }
+            iVar1 = *(int *)(iVar1 + 0x6c);
+            dVar19 = (double)(float)(dVar14 + dVar19);
+            if (iVar1 == 0) break;
+            if (dVar17 < dVar14) {
+              dVar19 = (double)(float)(dVar19 + dVar15);
+            }
+          } while (iVar1 != 0);
+        }
+        uVar10 = *(uint *)(iVar2 + 0xc);
+        if ((uVar10 & 0x10000000) == 0) {
+          if ((uVar10 & 0x20000000) != 0) {
+            iVar1 = *(int *)(iVar2 + 0x70);
+            *(uint *)(iVar2 + 0xc) = uVar10 & 0xdfffffff;
+            for (; iVar1 != 0; iVar1 = *(int *)(iVar1 + 0x6c)) {
+              dVar14 = (double)*(float *)(iVar1 + 0x14);
+              dVar18 = (double)LUIElement_UIVerticalListMeasureChildHeight(param_5,iVar1,iVar1);
+              if (dVar17 <= dVar14) {
+                dVar13 = (double)(float)(dVar13 - dVar18);
+                break;
+              }
+            }
+          }
+        }
+        else {
+          *(uint *)(iVar2 + 0xc) = uVar10 & 0xefffffff;
+          iVar1 = *(int *)(iVar2 + 0x70);
+          do {
+            iVar5 = iVar1;
+            if (iVar5 == 0) goto LAB_8235e8c0;
+          } while ((*(int *)(iVar5 + 0x6c) != 0) &&
+                  (iVar1 = *(int *)(iVar5 + 0x6c), (double)*(float *)(iVar5 + 0x14) <= dVar16));
+          dVar18 = (double)LUIElement_UIVerticalListMeasureChildHeight(param_5,iVar5);
+          dVar13 = (double)(float)(dVar18 + dVar13);
+        }
+LAB_8235e8c0:
+        dVar14 = (double)(float)(dVar16 - dVar19);
+        dVar18 = dVar17;
+        if ((((dVar16 < dVar19) && (dVar13 <= dVar17)) && (dVar18 = dVar13, dVar13 < dVar17)) &&
+           (dVar13 < dVar14)) {
+          dVar18 = dVar14;
+        }
+        dVar13 = (double)(float)((double)(float)(dVar16 / dVar19) * dVar16);
+        dVar19 = dVar16;
+        if ((float)(dVar13 - dVar16) < 0.0) {
+          dVar19 = dVar13;
+        }
+        dVar13 = dVar17;
+        if (dVar14 != dVar17) {
+          dVar13 = (double)(float)((double)(float)((double)(float)(dVar16 - dVar19) / dVar14) *
+                                  dVar18);
+        }
+        if (((*(uint *)(iVar2 + 0xc) & 0x40000000) != 0) &&
+           ((dVar13 != (double)*(float *)(iVar2 + 0xd0) ||
+            (dVar19 != (double)*(float *)(iVar2 + 0xd4))))) {
+          *(float *)(iVar2 + 0xd0) = (float)dVar13;
+          *(float *)(iVar2 + 0xd4) = (float)dVar19;
+          uVar9 = (ulonglong)*(uint *)(iVar2 + 100);
+          if ((ulonglong)*(uint *)(iVar2 + 100) == 0) {
+            uVar9 = param_2;
+          }
+          cVar8 = LUI_BeginEventWithRoot(uVar4,uVar9,0xffffffff8201f19c,param_5);
+          if (cVar8 != '\0') {
+            LUI_SetTableElement(0xffffffff8201f194,param_2,DAT_82c1a820);
+            LUI_SetTableNumber(dVar13,0xffffffff8201f17c);
+            LUI_SetTableNumber(dVar19,0xffffffff8201f168);
+            LUI_SetTableBool(0xffffffff8201f158,dVar17 < dVar13,DAT_82c1a820);
+            LUI_SetTableBool(0xffffffff8201f148,(double)(float)(dVar13 + dVar19) < dVar16,
+                             DAT_82c1a820);
+            LUI_SetTableBool(0xffffffff820156f8,1,DAT_82c1a820);
+            LUI_EndEventWithRoot(param_5);
+          }
+        }
+      }
+      else {
+        dVar18 = dVar17;
+        if (iVar1 == 5) {
+          dVar19 = dVar17;
+          for (iVar1 = *(int *)(iVar2 + 0x70); iVar1 != 0; iVar1 = *(int *)(iVar1 + 0x6c)) {
+            if (iVar1 != *(int *)(iVar2 + 0x70)) {
+              dVar19 = (double)(float)(dVar19 + dVar15);
+            }
+            dVar13 = (double)LUIElement_UIVerticalListMeasureChildHeight(param_5,iVar1,iVar1);
+            dVar19 = (double)(float)(dVar13 + dVar19);
+          }
+          dVar18 = (double)(float)(dVar19 * -0.5);
+        }
+      }
+      for (iVar1 = *(int *)(iVar2 + 0x70); iVar1 != 0; iVar1 = *(int *)(iVar1 + 0x6c)) {
+        dVar19 = (double)*(float *)(iVar1 + 0x14);
+        if (cVar7 != '\0') {
+          if ((dVar19 < dVar17) || (lVar11 = 0, dVar16 <= dVar19)) {
+            lVar11 = 1;
+          }
+          if ((dVar18 < dVar17) || (lVar12 = 0, dVar16 <= dVar18)) {
+            lVar12 = 1;
+          }
+          if ((lVar12 != lVar11) &&
+             (cVar8 = LUI_BeginEventWithElement(uVar4,iVar1,0xffffffff8201f124,param_5),
+             cVar8 != '\0')) {
+            LUI_SetTableBool(0xffffffff8201f138,lVar12,DAT_82c1a820);
+            LUI_EndEventWithElement(param_5);
+          }
+        }
+        dVar13 = (double)LUIElement_UIVerticalList_UpdateChildAnimationState
+                                   (dVar18,dVar17,param_5,iVar1,iVar1,*(undefined4 *)(iVar2 + 0x60))
+        ;
+        if (*(int *)(iVar1 + 0x80) != 0) {
+          LUIElement_UIVerticalList_UpdateChildAnimationState
+                    (dVar18,dVar13,param_5,iVar1,*(int *)(iVar1 + 0x80),
+                     *(undefined4 *)(iVar2 + 0x60));
+        }
+        if (*(int *)(iVar1 + 0x84) != 0) {
+          LUIElement_UIVerticalList_UpdateChildAnimationState
+                    (dVar18,dVar13,param_5,iVar1,*(int *)(iVar1 + 0x84),
+                     *(undefined4 *)(iVar2 + 0x60));
+        }
+        if (dVar19 != (double)*(float *)(iVar1 + 0x14)) {
+          *(uint *)(iVar1 + 0xc) = *(uint *)(iVar1 + 0xc) & 0xfffffffd;
+        }
+        if (dVar17 < dVar13) {
+          dVar18 = (double)(float)((double)(float)(dVar13 + dVar15) + dVar18);
+        }
+      }
+      LUIElement_Layout(uVar4,*(undefined4 *)(iVar2 + 0x70),param_3,0,param_5);
+    }
+  }
+  uVar10 = *(uint *)(iVar2 + 0xc) | 2;
+  if (cVar6 == '\0') {
+    uVar10 = *(uint *)(iVar2 + 0xc) & 0xfffffffd;
+  }
+  *(uint *)(iVar2 + 0xc) = uVar10;
+  FUN_82a8d478();
+  return;
+}
+
+
+// 08235EBA8  LUI_LuaCall_LUIElement_SetupUIVerticalList  (LUI/LUI_CustomElements.cpp:768)
+
+undefined8 LUI_LuaCall_LUIElement_SetupUIVerticalList(void)
+
+{
+  int iVar1;
+  int iVar2;
+  uint uVar3;
+  int iVar4;
+  int iVar5;
+  uint uVar6;
+  undefined8 uVar7;
+  undefined8 uVar8;
+  
+  iVar4 = FUN_82a8cfdc();
+  iVar2 = *(int *)(iVar4 + 0x24) - *(int *)(iVar4 + 0x28) >> 3;
+  if ((iVar2 < 1) || (4 < iVar2)) {
+    MyAssertHandler(0xffffffff8201ef80,0x302,0,0xffffffff82000bdc,0xffffffff8201f1a8);
+  }
+  if ((*(uint *)(iVar4 + 0x24) <= *(uint *)(iVar4 + 0x28)) ||
+     ((uVar6 = *(uint *)(*(uint *)(iVar4 + 0x28) + 4) & 0xf, uVar6 != 7 && (uVar6 != 2)))) {
+    MyAssertHandler(0xffffffff8201ef80,0x303,0,0xffffffff82000bdc,0xffffffff82014e3c);
+  }
+  iVar5 = LUI_ToElement(iVar4,1);
+  *(code **)(iVar5 + 0x78) = LUIElement_UIVerticalListLayout;
+  iVar2 = *(int *)(iVar4 + 0x28);
+  uVar6 = *(uint *)(iVar4 + 0x24);
+  iVar1 = (int)(uVar6 - iVar2) >> 3;
+  if (1 < iVar1) {
+    uVar7 = 0;
+    uVar8 = 0;
+    if ((iVar2 + 8U < uVar6) && ((*(uint *)(iVar2 + 0xc) & 0xf) == 1)) {
+      if (((iVar2 + 8U < uVar6) && (uVar3 = *(uint *)(iVar2 + 0xc) & 0xf, uVar3 != 0)) &&
+         ((uVar3 != 1 || (*(int *)(iVar2 + 8) != 0)))) {
+        uVar7 = 1;
+      }
+      else {
+        uVar7 = 0;
+      }
+    }
+    if (((2 < iVar1) && (iVar2 + 0x10U < uVar6)) && ((*(uint *)(iVar2 + 0x14) & 0xf) == 1)) {
+      if (((iVar2 + 0x10U < uVar6) && (uVar3 = *(uint *)(iVar2 + 0x14) & 0xf, uVar3 != 0)) &&
+         ((uVar3 != 1 || (*(int *)(iVar2 + 0x10) != 0)))) {
+        uVar8 = 1;
+      }
+      else {
+        uVar8 = 0;
+      }
+    }
+    if ((((3 < iVar1) && (iVar2 + 0x18U < uVar6)) &&
+        (((*(uint *)(iVar2 + 0x1c) & 0xf) == 1 &&
+         ((iVar2 + 0x18U < uVar6 && (uVar3 = *(uint *)(iVar2 + 0x1c) & 0xf, uVar3 != 0)))))) &&
+       ((uVar3 != 1 || (*(int *)(iVar2 + 0x18) != 0)))) {
+      if (((iVar2 + 0x18U < uVar6) && (uVar6 = *(uint *)(iVar2 + 0x1c) & 0xf, uVar6 != 0)) &&
+         ((uVar6 != 1 || (*(int *)(iVar2 + 0x18) != 0)))) {
+        uVar6 = *(uint *)(iVar5 + 0xc) | 0x40000000;
+      }
+      else {
+        uVar6 = *(uint *)(iVar5 + 0xc) & 0xbfffffff;
+      }
+      *(uint *)(iVar5 + 0xc) = uVar6;
+    }
+    LUI_PutElementOnTopOfStack(iVar5,iVar4);
+    LUI_SetTableBool(0xffffffff8201efe4,uVar7,iVar4);
+    LUI_SetTableBool(0xffffffff8201eff8,uVar8,iVar4);
+    *(int *)(iVar4 + 0x24) = *(int *)(iVar4 + 0x24) + -8;
+  }
+  return 0;
 }
 
 
 // 08235CB00  LUI_LuaCall_LUIElement_SetVerticalListScrollUp  (LUI/LUI_CustomElements.cpp:810)
 
-void LUI_LuaCall_LUIElement_SetVerticalListScrollUp(void)
+undefined8 LUI_LuaCall_LUIElement_SetVerticalListScrollUp(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  uint uVar1;
+  int iVar2;
+  
+  iVar2 = FUN_82a8cfdc();
+  if ((*(int *)(iVar2 + 0x24) - *(int *)(iVar2 + 0x28) & 0xfffffff8U) != 8) {
+    MyAssertHandler(0xffffffff8201ef80,0x32b,0,0xffffffff82000bdc,0xffffffff82014e74);
+  }
+  if ((*(uint *)(iVar2 + 0x24) <= *(uint *)(iVar2 + 0x28)) ||
+     ((uVar1 = *(uint *)(*(uint *)(iVar2 + 0x28) + 4) & 0xf, uVar1 != 7 && (uVar1 != 2)))) {
+    MyAssertHandler(0xffffffff8201ef80,0x32c,0,0xffffffff82000bdc,0xffffffff82014e3c);
+  }
+  iVar2 = LUI_ToElement(iVar2,1);
+  if (iVar2 != 0) {
+    *(uint *)(iVar2 + 0xc) = *(uint *)(iVar2 + 0xc) | 0x10000000;
+  }
+  return 0;
 }
 
 
 // 08235CBC8  LUI_LuaCall_LUIElement_SetVerticalListScrollDown  (LUI/LUI_CustomElements.cpp:825)
 
-void LUI_LuaCall_LUIElement_SetVerticalListScrollDown(void)
+undefined8 LUI_LuaCall_LUIElement_SetVerticalListScrollDown(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  uint uVar1;
+  int iVar2;
+  
+  iVar2 = FUN_82a8cfdc();
+  if ((*(int *)(iVar2 + 0x24) - *(int *)(iVar2 + 0x28) & 0xfffffff8U) != 8) {
+    MyAssertHandler(0xffffffff8201ef80,0x33a,0,0xffffffff82000bdc,0xffffffff82014e74);
+  }
+  if ((*(uint *)(iVar2 + 0x24) <= *(uint *)(iVar2 + 0x28)) ||
+     ((uVar1 = *(uint *)(*(uint *)(iVar2 + 0x28) + 4) & 0xf, uVar1 != 7 && (uVar1 != 2)))) {
+    MyAssertHandler(0xffffffff8201ef80,0x33b,0,0xffffffff82000bdc,0xffffffff82014e3c);
+  }
+  iVar2 = LUI_ToElement(iVar2,1);
+  if (iVar2 != 0) {
+    *(uint *)(iVar2 + 0xc) = *(uint *)(iVar2 + 0xc) | 0x20000000;
+  }
+  return 0;
 }
 
 
@@ -365,14 +1075,191 @@ void GetViewAxisProjections(float *param_1,float *param_2,float *param_3,float *
 }
 
 
-// 08235F1A8  LUIElement_EntityContainerLayout  (LUI/LUI_CustomElements.cpp:965)
+// 08235EF98  WorldPosToLUIPos  (LUI/LUI_CustomElements.cpp:912)
 
-void LUIElement_EntityContainerLayout(void)
+undefined8 WorldPosToLUIPos(undefined8 param_1,float *param_2,float *param_3)
 
 {
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  float fVar5;
+  int iVar7;
+  undefined8 uVar6;
+  double dVar8;
+  double dVar9;
+  
+  dVar8 = 720.0;
+  dVar9 = (double)(DAT_82dbaa4c * 720.0);
+  iVar7 = CG_GetLocalClientGlobals();
+  fVar1 = *param_2 - *(float *)(iVar7 + 0x217a4);
+  fVar2 = param_2[2] - *(float *)(iVar7 + 0x217ac);
+  fVar3 = param_2[1] - *(float *)(iVar7 + 0x217a8);
+  fVar5 = *(float *)(iVar7 + 0x217b8) * fVar2 +
+          *(float *)(iVar7 + 0x217b4) * fVar3 + *(float *)(iVar7 + 0x217b0) * fVar1;
+  fVar4 = *(float *)(iVar7 + 0x217c4) * fVar2 +
+          *(float *)(iVar7 + 0x217c0) * fVar3 + *(float *)(iVar7 + 0x217bc) * fVar1;
+  fVar1 = *(float *)(iVar7 + 0x217d0) * fVar2 +
+          *(float *)(iVar7 + 0x217cc) * fVar3 + *(float *)(iVar7 + 0x217c8) * fVar1;
+  if (0.0 <= fVar5) {
+    uVar6 = 1;
+    fVar5 = 1.0 / fVar5;
+    *param_3 = (float)(-(double)((fVar4 / *(float *)(iVar7 + 0x2179c)) * fVar5 - 1.0) * dVar9) * 0.5
+    ;
+    param_3[1] = -((fVar1 / *(float *)(iVar7 + 0x217a0)) * fVar5 - 1.0) * 360.0;
+  }
+  else {
+    fVar4 = -fVar4;
+    fVar1 = -fVar1;
+    *param_3 = fVar4;
+    param_3[1] = fVar1;
+    if ((0.001 <= ABS(fVar4)) || (0.001 <= ABS(fVar1))) {
+      if (ABS(fVar4) < 0.001) {
+        *param_3 = 0.001;
+      }
+      if (ABS(fVar1) < 0.001) {
+        param_3[1] = 0.001;
+      }
+      fVar1 = *param_3;
+      while (ABS((double)fVar1) < dVar9) {
+        fVar1 = (float)((double)*param_3 * dVar9);
+        *param_3 = fVar1;
+        param_3[1] = (float)((double)param_3[1] * dVar9);
+      }
+      fVar1 = param_3[1];
+      while (ABS((double)fVar1) < dVar8) {
+        fVar1 = (float)((double)param_3[1] * dVar8);
+        *param_3 = (float)((double)*param_3 * dVar8);
+        param_3[1] = fVar1;
+      }
+      uVar6 = 0;
+    }
+    else {
+      uVar6 = 0;
+      param_3[1] = 1440.0;
+    }
+  }
+  return uVar6;
+}
+
+
+// 08235F1A8  LUIElement_EntityContainerLayout  (LUI/LUI_CustomElements.cpp:965)
+
+void LUIElement_EntityContainerLayout
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5)
+
+{
+  float fVar1;
+  int iVar2;
+  undefined8 uVar3;
+  int *piVar4;
+  int iVar5;
+  double dVar6;
+  double dVar7;
+  double dVar8;
+  double dVar9;
+  double dVar10;
+  double dVar11;
+  float local_a0 [2];
+  float local_98;
+  float local_94;
+  float local_90;
+  float local_8c;
+  float local_88;
+  
   FUN_82a8cfc4();
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8d434();
+  uVar3 = FUN_82a8d434();
+  piVar4 = (int *)CG_GetLocalClientGlobals();
+  if (piVar4 == (int *)0x0) {
+    MyAssertHandler(0xffffffff8201ef80,0x3c9,0,0xffffffff82000bdc,0xffffffff82002684);
+  }
+  iVar2 = (int)param_2;
+  dVar11 = 1.0;
+  if (*(short *)(iVar2 + 0x58) < 1) {
+    local_8c = 0.0;
+    local_90 = local_8c;
+    local_88 = local_8c;
+  }
+  else {
+    iVar5 = CG_GetEntity(uVar3);
+    if (iVar5 == 0) {
+      MyAssertHandler(0xffffffff8201ef80,0x3ce,0,0xffffffff82000bdc,0xffffffff82002288);
+    }
+    if ((int)*(short *)(iVar2 + 0x58) == *piVar4) {
+      *(undefined4 *)(iVar2 + 0x4c) = 0;
+      local_8c = *(float *)(iVar5 + 0x14);
+      local_90 = *(float *)(iVar5 + 0x10);
+      local_88 = *(float *)(iVar5 + 0x18);
+    }
+    else {
+      *(float *)(iVar2 + 0x4c) = (float)dVar11;
+      local_8c = *(float *)(iVar5 + 0x14);
+      local_90 = *(float *)(iVar5 + 0x10);
+      local_88 = *(float *)(iVar5 + 0x18);
+    }
+  }
+  dVar10 = 0.0;
+  local_90 = *(float *)(iVar2 + 0xc0) + local_90;
+  dVar9 = (double)local_90;
+  local_8c = *(float *)(iVar2 + 0xc4) + local_8c;
+  dVar8 = (double)local_8c;
+  local_88 = *(float *)(iVar2 + 200) + local_88;
+  dVar7 = (double)local_88;
+  WorldPosToLUIPos(uVar3,&local_90,&local_98);
+  LUIElement_UpdateLayout(param_2,param_3,param_4,param_5);
+  dVar6 = dVar11;
+  if ((*(ushort *)(iVar2 + 0x5a) & 1) != 0) {
+    dVar7 = (double)((1000.0 / SQRT((float)(dVar8 - (double)(float)piVar4[0x85ea]) *
+                                    (float)(dVar8 - (double)(float)piVar4[0x85ea]) +
+                                    (float)(dVar9 - (double)(float)piVar4[0x85e9]) *
+                                    (float)(dVar9 - (double)(float)piVar4[0x85e9]) +
+                                    (float)(dVar7 - (double)(float)piVar4[0x85eb]) *
+                                    (float)(dVar7 - (double)(float)piVar4[0x85eb]))) *
+                    (45.0 / (float)piVar4[0x85e7]));
+    if ((float)(dVar11 - dVar7) < 0.0) {
+      dVar6 = dVar7;
+    }
+  }
+  *(float *)(iVar2 + 0x20) = (float)((double)*(float *)(iVar2 + 0x10) * dVar6 + (double)local_98);
+  *(float *)(iVar2 + 0x28) = (float)((double)*(float *)(iVar2 + 0x18) * dVar6 + (double)local_98);
+  *(float *)(iVar2 + 0x24) = (float)((double)*(float *)(iVar2 + 0x14) * dVar6 + (double)local_94);
+  *(float *)(iVar2 + 0x2c) = (float)((double)*(float *)(iVar2 + 0x1c) * dVar6 + (double)local_94);
+  if ((*(ushort *)(iVar2 + 0x5a) & 2) != 0) {
+    GamerProfile_GetSafeareaAdjustments(local_a0,&local_98);
+    dVar6 = (double)*(float *)(iVar2 + 0x20);
+    dVar7 = (double)((float)(dVar11 - (double)local_98) * 720.0);
+    dVar11 = (double)((float)((double)(float)(dVar11 - (double)local_a0[0]) * (double)DAT_82dbaa4c)
+                     * 720.0);
+    fVar1 = (float)((double)DAT_82dbaa4c * 720.0 - dVar11);
+    if (dVar11 <= dVar6) {
+      dVar11 = dVar10;
+      if (fVar1 < *(float *)(iVar2 + 0x28)) {
+        dVar11 = (double)(fVar1 - *(float *)(iVar2 + 0x28));
+      }
+    }
+    else {
+      dVar11 = (double)(float)(dVar11 - dVar6);
+    }
+    dVar8 = (double)*(float *)(iVar2 + 0x24);
+    if (dVar7 <= dVar8) {
+      if ((float)(720.0 - dVar7) < *(float *)(iVar2 + 0x2c)) {
+        dVar10 = (double)((float)(720.0 - dVar7) - *(float *)(iVar2 + 0x2c));
+      }
+    }
+    else {
+      dVar10 = (double)(float)(dVar7 - dVar8);
+    }
+    *(float *)(iVar2 + 0x20) = (float)(dVar6 + dVar11);
+    *(float *)(iVar2 + 0x28) = (float)(dVar11 + (double)*(float *)(iVar2 + 0x28));
+    *(float *)(iVar2 + 0x24) = (float)(dVar8 + dVar10);
+    *(float *)(iVar2 + 0x2c) = (float)((double)*(float *)(iVar2 + 0x2c) + dVar10);
+  }
+  *(uint *)(iVar2 + 0xc) = *(uint *)(iVar2 + 0xc) & 0xfffffffd;
+  LUIElement_Layout(uVar3,*(undefined4 *)(iVar2 + 0x70),param_3,param_4,param_5);
+  FUN_82a8d480();
+  return;
 }
 
 
@@ -635,31 +1522,86 @@ void LUIElement_CompassRender(void)
 
 // 08235F930  getBindDataSource  (LUI/LUI_CustomElements.cpp:1251)
 
-void getBindDataSource(void)
+void getBindDataSource(undefined8 param_1,undefined8 param_2,int param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined8 uVar1;
+  int iVar2;
+  uint uVar3;
+  
+  uVar1 = FUN_82a8cfdc();
+  iVar2 = hksi_lua_isstring();
+  if (iVar2 == 0) {
+    luaL_error(uVar1,0xffffffff82000bdc,0xffffffff8201f288);
+  }
+  uVar1 = hksi_lua_tostring(uVar1,param_2);
+  uVar3 = LUI_DataBinding_GetIndexForName();
+  if (uVar3 == 0) {
+    Com_PrintError(0xd,0xffffffff8201f25c,uVar1);
+  }
+  if (uVar3 != (uVar3 & 0xffff)) {
+    truncate_cast_assert(uVar3);
+  }
+  *(short *)(param_3 + 0x58) = (short)uVar3;
+  return;
 }
 
 
 // 08235F9C8  getBindParam1  (LUI/LUI_CustomElements.cpp:1267)
 
-void getBindParam1(void)
+void getBindParam1(undefined8 param_1,undefined8 param_2,int param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar2;
+  int iVar3;
+  ulonglong uVar1;
+  
+  iVar2 = FUN_82a8cfdc();
+  if ((*(int *)(iVar2 + 0x24) - *(int *)(iVar2 + 0x28) >> 3 < (int)param_2) ||
+     (iVar3 = hksi_lua_isnil(), iVar3 != 0)) {
+    *(ushort *)(param_3 + 0x5a) = *(ushort *)(param_3 + 0x5a) & 1;
+  }
+  else {
+    iVar3 = hksi_lua_isnumber(iVar2,param_2);
+    if (iVar3 == 0) {
+      luaL_error(iVar2,0xffffffff82000bdc,0xffffffff8201f2a8);
+    }
+    uVar1 = hksi_lua_tointeger(iVar2,param_2);
+    if ((int)uVar1 != (int)(uVar1 & 0xffff)) {
+      truncate_cast_assert();
+    }
+    *(ushort *)(param_3 + 0x5a) = (ushort)((uVar1 & 0xffff) << 1) | *(ushort *)(param_3 + 0x5a) & 1;
+  }
+  return;
 }
 
 
 // 08235FA78  getBindSendEvent  (LUI/LUI_CustomElements.cpp:1285)
 
-void getBindSendEvent(void)
+void getBindSendEvent(undefined8 param_1,undefined8 param_2,int param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar1;
+  int iVar2;
+  uint uVar3;
+  
+  iVar1 = FUN_82a8cfdc();
+  if ((*(int *)(iVar1 + 0x24) - *(int *)(iVar1 + 0x28) >> 3 < (int)param_2) ||
+     (iVar2 = hksi_lua_isnil(), iVar2 != 0)) {
+    *(ushort *)(param_3 + 0x5a) = *(ushort *)(param_3 + 0x5a) & 0xfffe;
+  }
+  else {
+    iVar2 = hksi_lua_isboolean(iVar1,param_2);
+    if (iVar2 == 0) {
+      luaL_error(iVar1,0xffffffff82000bdc,0xffffffff8201f2c8);
+    }
+    uVar3 = hksi_lua_toboolean(iVar1,param_2);
+    if (uVar3 != (uVar3 & 0xffff)) {
+      truncate_cast_assert();
+    }
+    *(ushort *)(param_3 + 0x5a) = (ushort)uVar3 & 1 | *(ushort *)(param_3 + 0x5a) & 0xfffe;
+  }
+  return;
 }
 
 
@@ -722,11 +1664,39 @@ undefined8 LUI_LuaCall_LUIElement_SetupMinimapIcons(undefined8 param_1)
 
 // 08235D0A0  LUIElement_WorldBlurLayout  (LUI/LUI_CustomElements.cpp:1437)
 
-void LUIElement_WorldBlurLayout(void)
+void LUIElement_WorldBlurLayout
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  int iVar1;
+  int iVar2;
+  uint uVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  
+  uVar4 = FUN_82a8cfd0();
+  LUI_PutElementOnTopOfStack(param_3,param_5);
+  hksi_lua_getfield(param_5,0xffffffffffffffff,0xffffffff82000be0);
+  iVar2 = (int)param_5;
+  if ((*(uint *)(iVar2 + 0x28) <= *(int *)(iVar2 + 0x24) - 8U) &&
+     ((*(uint *)(*(int *)(iVar2 + 0x24) + -4) & 0xf) == 0)) {
+    luaL_error(param_5,0xffffffff8201f010,0xffffffff82000be0);
+  }
+  iVar1 = *(int *)(iVar2 + 0x24);
+  if ((*(uint *)(iVar2 + 0x28) <= iVar1 - 8U) &&
+     ((uVar3 = *(uint *)(iVar1 + -4) & 0xf, uVar3 == 4 || (uVar3 == 3)))) {
+    if (iVar1 - 8U < *(uint *)(iVar2 + 0x28)) {
+      uVar5 = 0;
+    }
+    else {
+      uVar5 = hks_obj_tolstring(param_5,iVar1 + -8,0);
+    }
+    LUI_Interface_SetWorldBlur((double)*(float *)((int)param_2 + 0x58),uVar5);
+  }
+  *(int *)(iVar2 + 0x24) = *(int *)(iVar2 + 0x24) + -0x10;
+  LUIElement_DefaultLayout(uVar4,param_2,param_3,param_4,param_5);
+  return;
 }
 
 
@@ -864,13 +1834,96 @@ undefined8 LUI_LuaCall_LUIElement_SetupUIIntWatch(int param_1)
 }
 
 
-// 08235FC90  LUI_LuaCall_LUIElement_SetupUIBindText  (LUI/LUI_CustomElements.cpp:1585)
+// 08235D428  LUIElement_UIBindTextLayout  (LUI/LUI_CustomElements.cpp:1547)
 
-void LUI_LuaCall_LUIElement_SetupUIBindText(void)
+void LUIElement_UIBindTextLayout
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined2 uVar1;
+  int iVar2;
+  int iVar3;
+  uint uVar4;
+  undefined8 uVar5;
+  char cVar6;
+  undefined8 uVar7;
+  undefined4 local_90 [4];
+  byte local_80 [128];
+  
+  uVar5 = FUN_82a8cfcc();
+  uVar7 = 0xffffffff82011a24;
+  LUI_PutElementOnTopOfStack(param_2,param_5);
+  hksi_lua_getfield(param_5,0xffffffffffffffff,0xffffffff8201f07c);
+  iVar3 = (int)param_5;
+  iVar2 = *(int *)(iVar3 + 0x24);
+  if ((*(uint *)(iVar3 + 0x28) <= iVar2 - 8U) &&
+     ((uVar4 = *(uint *)(iVar2 + -4) & 0xf, uVar4 == 4 || (uVar4 == 3)))) {
+    if (iVar2 - 8U < *(uint *)(iVar3 + 0x28)) {
+      uVar7 = 0;
+    }
+    else {
+      uVar7 = hks_obj_tolstring(param_5,iVar2 + -8,0);
+    }
+  }
+  *(int *)(iVar3 + 0x24) = *(int *)(iVar3 + 0x24) + -0x10;
+  iVar2 = (int)param_2;
+  uVar1 = *(undefined2 *)(iVar2 + 0x58);
+  cVar6 = LUI_DataBinding_GetInt(param_5,uVar5,uVar1,*(ushort *)(iVar2 + 0x5a) >> 1,local_90);
+  if (cVar6 == '\0') {
+    cVar6 = LUI_DataBinding_GetString(param_5,uVar5,uVar1,*(ushort *)(iVar2 + 0x5a) >> 1);
+    local_80[0] = -(cVar6 != '\0') & local_80[0];
+  }
+  else {
+    Com_sprintf(local_80,0x40,uVar7,local_90[0]);
+  }
+  LUI_LUIElement_SetText(param_2,local_80,param_5);
+  LUIElement_DefaultLayout(uVar5,param_2,param_3,param_4,param_5);
+  return;
+}
+
+
+// 08235FC90  LUI_LuaCall_LUIElement_SetupUIBindText  (LUI/LUI_CustomElements.cpp:1585)
+
+undefined8 LUI_LuaCall_LUIElement_SetupUIBindText(void)
+
+{
+  uint uVar1;
+  int iVar2;
+  uint uVar3;
+  int iVar4;
+  int iVar5;
+  undefined8 uVar6;
+  
+  iVar4 = FUN_82a8cfdc();
+  iVar2 = *(int *)(iVar4 + 0x24) - *(int *)(iVar4 + 0x28) >> 3;
+  if (((iVar2 != 2) && (iVar2 != 3)) && (iVar2 != 4)) {
+    luaL_error(iVar4,0xffffffff82000bdc,0xffffffff8201f320);
+  }
+  if ((*(uint *)(iVar4 + 0x24) <= *(uint *)(iVar4 + 0x28)) ||
+     ((uVar1 = *(uint *)(*(uint *)(iVar4 + 0x28) + 4) & 0xf, uVar1 != 7 && (uVar1 != 2)))) {
+    luaL_error(iVar4,0xffffffff82000bdc,0xffffffff82014e3c);
+  }
+  iVar5 = LUI_ToElement(iVar4,1);
+  *(code **)(iVar5 + 0x7c) = LUIElement_UITextRender;
+  *(code **)(iVar5 + 0x78) = LUIElement_UIBindTextLayout;
+  getBindDataSource(iVar4,2,iVar5);
+  iVar2 = *(int *)(iVar4 + 0x28);
+  uVar1 = *(uint *)(iVar4 + 0x24);
+  if (((0x17 < (int)(uVar1 - iVar2 & 0xfffffff8)) && (iVar2 + 0x10U < uVar1)) &&
+     ((uVar3 = *(uint *)(iVar2 + 0x14) & 0xf, uVar3 == 4 || (uVar3 == 3)))) {
+    if (iVar2 + 0x10U < uVar1) {
+      uVar6 = hks_obj_tolstring(iVar4,iVar2 + 0x10,0);
+    }
+    else {
+      uVar6 = 0;
+    }
+    LUI_PutElementOnTopOfStack(iVar5,iVar4);
+    LUI_SetTableString(0xffffffff8201f07c,uVar6,iVar4);
+    *(int *)(iVar4 + 0x24) = *(int *)(iVar4 + 0x24) + -8;
+  }
+  getBindParam1(iVar4,4,iVar5);
+  return 0;
 }
 
 
@@ -946,11 +1999,122 @@ undefined8 LUI_LuaCall_LUIElement_SetupUIBindImage(int param_1)
 
 // 08235FF00  LUIElement_UIScorebarLayout  (LUI/LUI_CustomElements.cpp:1664)
 
-void LUIElement_UIScorebarLayout(void)
+void LUIElement_UIScorebarLayout
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  short sVar1;
+  int iVar2;
+  int iVar3;
+  uint uVar4;
+  bool bVar5;
+  undefined8 uVar6;
+  int iVar7;
+  double dVar8;
+  double extraout_f1;
+  double dVar9;
+  double dVar10;
+  double dVar11;
+  double dVar12;
+  int local_60 [2];
+  longlong local_58;
+  
+  uVar6 = FUN_82a8cfd0();
+  iVar2 = (int)param_2;
+  sVar1 = *(short *)(iVar2 + 0x58);
+  LUI_DataBinding_GetInt(param_5,uVar6,sVar1,0,local_60);
+  local_58 = (longlong)local_60[0];
+  dVar9 = (double)local_58;
+  LUI_PutElementOnTopOfStack(param_2,param_5);
+  dVar8 = (double)hksi_lua_getfield(param_5,0xffffffffffffffff,0xffffffff8201f414);
+  iVar3 = (int)param_5;
+  iVar7 = *(int *)(iVar3 + 0x24);
+  if ((iVar7 - 8U < *(uint *)(iVar3 + 0x28)) ||
+     (((*(uint *)(iVar7 + -4) & 0xf) != 0 &&
+      ((iVar7 - 8U < *(uint *)(iVar3 + 0x28) ||
+       (iVar7 = hks_obj_isnumber(param_5), dVar8 = extraout_f1, iVar7 == 0)))))) {
+    dVar8 = (double)luaL_error(param_5,0xffffffff8201f3f8);
+  }
+  iVar7 = *(int *)(iVar3 + 0x24);
+  dVar12 = 0.0;
+  dVar11 = dVar12;
+  dVar10 = dVar12;
+  if (*(uint *)(iVar3 + 0x28) <= iVar7 - 8U) {
+    if ((*(uint *)(iVar7 + -4) & 0xf) == 0) {
+      dVar11 = dVar8;
+      dVar10 = 1.0;
+    }
+    else if (*(uint *)(iVar3 + 0x28) <= iVar7 - 8U) {
+      dVar11 = (double)hks_obj_tonumber(param_5);
+      dVar10 = dVar11;
+    }
+  }
+  if ((sVar1 == 2) || (sVar1 == 1)) {
+    LUI_DataBinding_GetInt(dVar11,param_5,uVar6,3,0,local_60);
+    local_58 = (longlong)local_60[0];
+    iVar7 = *(int *)(iVar3 + 0x24) + -0x10;
+    dVar8 = (double)local_58;
+  }
+  else {
+    hksi_lua_getfield(param_5,0xfffffffffffffffe,0xffffffff8201f3ec);
+    iVar7 = *(int *)(iVar3 + 0x24);
+    if ((iVar7 - 8U < *(uint *)(iVar3 + 0x28)) ||
+       ((dVar8 = dVar12, (*(uint *)(iVar7 + -4) & 0xf) != 0 &&
+        ((iVar7 - 8U < *(uint *)(iVar3 + 0x28) ||
+         (iVar7 = hks_obj_isnumber(param_5), dVar8 = dVar12, iVar7 == 0)))))) {
+      luaL_error(param_5,0xffffffff8201f3d0);
+      dVar8 = dVar12;
+    }
+    iVar7 = *(int *)(iVar3 + 0x24);
+    dVar12 = dVar8;
+    if (((iVar7 - 8U < *(uint *)(iVar3 + 0x28)) || ((*(uint *)(iVar7 + -4) & 0xf) == 0)) ||
+       (iVar7 - 8U < *(uint *)(iVar3 + 0x28))) {
+      iVar7 = *(int *)(iVar3 + 0x24) + -0x18;
+    }
+    else {
+      dVar8 = (double)hks_obj_tonumber(param_5);
+      iVar7 = *(int *)(iVar3 + 0x24) + -0x18;
+    }
+  }
+  *(int *)(iVar3 + 0x24) = iVar7;
+  if (dVar8 != dVar12) {
+    dVar12 = (double)(float)((double)(float)(dVar10 / dVar8) * dVar9);
+  }
+  dVar11 = (double)(*(float *)(iVar2 + 0x18) - *(float *)(iVar2 + 0x10));
+  dVar8 = floor(dVar12);
+  dVar9 = (double)(float)dVar8;
+  dVar8 = floor(dVar11);
+  if ((dVar9 == (double)(float)dVar8) &&
+     ((*(int *)(iVar2 + 100) == 0 || ((*(uint *)(*(int *)(iVar2 + 100) + 0xc) & 2) != 0)))) {
+    bVar5 = false;
+  }
+  else {
+    bVar5 = true;
+  }
+  uVar4 = *(uint *)(iVar2 + 0xc) & 2;
+  *(uint *)(iVar2 + 0xc) = *(uint *)(iVar2 + 0xc) | 2;
+  if ((bVar5) || (uVar4 == 0)) {
+    if (*(char *)(iVar2 + 0x5c) == *(char *)(iVar2 + 0x5e)) {
+      luaL_error(param_5,0xffffffff82000bdc,0xffffffff8201f378);
+    }
+    if (*(char *)(iVar2 + 0x5e) == '\0') {
+      *(float *)(iVar2 + 0x18) = (float)((double)*(float *)(iVar2 + 0x10) + dVar12);
+    }
+    else {
+      *(float *)(iVar2 + 0x10) = (float)((double)*(float *)(iVar2 + 0x18) - dVar12);
+    }
+    LUIElement_CalculateGlobalRectangle(param_2,param_2);
+    if ((*(int *)(iVar2 + 0x80) != 0) && (*(int *)(iVar2 + 0x84) != 0)) {
+      LUIElement_CalculateCurrentAnimationState(param_2,param_4,param_5);
+    }
+    LUIElement_SetDimensions(param_2,param_3,param_5);
+    if (uVar4 != 0) {
+      *(uint *)(iVar2 + 0xc) = *(uint *)(iVar2 + 0xc) & 0xfffffffd;
+    }
+  }
+  LUIElement_Layout(uVar6,*(undefined4 *)(iVar2 + 0x70),param_3,param_4,param_5);
+  return;
 }
 
 
@@ -979,31 +2143,164 @@ undefined8 LUI_LuaCall_LUIElement_SetupUIScorebar(int param_1)
 
 // 08235D688  LUIElement_UICountdownLayout  (LUI/LUI_CustomElements.cpp:1743)
 
-void LUIElement_UICountdownLayout(void)
+void LUIElement_UICountdownLayout
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  int iVar1;
+  uint uVar2;
+  int iVar3;
+  bool bVar4;
+  undefined8 uVar5;
+  longlong lVar6;
+  char cVar7;
+  undefined8 uVar8;
+  longlong lVar9;
+  int iVar10;
+  undefined1 auStack_50 [80];
+  
+  uVar5 = FUN_82a8cfd0();
+  LUI_PutElementOnTopOfStack(param_2,param_5);
+  hksi_lua_getfield(param_5,0xffffffffffffffff,0xffffffff8201f0dc);
+  iVar3 = (int)param_5;
+  iVar1 = *(int *)(iVar3 + 0x24);
+  if (((iVar1 - 8U < *(uint *)(iVar3 + 0x28)) || (uVar2 = *(uint *)(iVar1 + -4) & 0xf, uVar2 == 0))
+     || ((uVar2 == 1 && (*(int *)(iVar1 + -8) == 0)))) {
+    bVar4 = false;
+  }
+  else {
+    bVar4 = true;
+  }
+  *(int *)(iVar3 + 0x24) = *(int *)(iVar3 + 0x24) + -0x10;
+  if (bVar4) goto LAB_8235d88c;
+  iVar3 = (int)param_2;
+  uVar2 = *(uint *)(iVar3 + 0x58);
+  lVar6 = Game_GetServerTime(uVar5);
+  iVar1 = *(int *)(iVar3 + 0xbc);
+  lVar6 = (ulonglong)uVar2 - lVar6;
+  if (lVar6 < 1) {
+    if (iVar1 != 0) {
+      cVar7 = LUI_BeginEventWithElement(uVar5,param_2,0xffffffff8201f0a8,param_5);
+      if (cVar7 != '\0') {
+        LUI_EndEventWithElement(param_5);
+      }
+    }
+    LUI_LUIElement_SetText(param_2,0xffffffff8201f0a0,param_5);
+    *(undefined4 *)(iVar3 + 0xbc) = 0;
+    goto LAB_8235d88c;
+  }
+  iVar10 = (int)lVar6;
+  if ((iVar1 < 0x7531) || (29999 < iVar10)) {
+    if (iVar1 < iVar10) {
+      uVar8 = 0xffffffff8201f0c4;
+      goto LAB_8235d770;
+    }
+  }
+  else {
+    uVar8 = 0xffffffff8201f0d0;
+LAB_8235d770:
+    cVar7 = LUI_BeginEventWithElement(uVar5,param_2,uVar8,param_5);
+    if (cVar7 != '\0') {
+      LUI_EndEventWithElement(param_5);
+    }
+  }
+  uVar2 = iVar10 / 1000;
+  lVar6 = (longlong)((int)uVar2 / 0x3c);
+  lVar9 = (longlong)(int)uVar2 +
+          ((longlong)((int)uVar2 / 0x3c + ((int)uVar2 >> 0x1f)) + (ulonglong)(uVar2 >> 0x1f)) *
+          -0x3c;
+  if (((int)uVar2 / 0x3c < 1) && ((int)lVar9 < 0x1e)) {
+    iVar1 = iVar10 / 1000 + (iVar10 >> 0x1f);
+    uVar8 = 0xffffffff8201f0b8;
+    lVar6 = lVar9;
+    lVar9 = (longlong)((iVar10 + (iVar1 - (iVar1 >> 0x1f)) * -1000) / 100);
+  }
+  else {
+    uVar8 = 0xffffffff8201f0b0;
+  }
+  Com_sprintf(auStack_50,10,uVar8,lVar6,lVar9);
+  LUI_LUIElement_SetText(param_2,auStack_50,param_5);
+  *(int *)(iVar3 + 0xbc) = iVar10;
+LAB_8235d88c:
+  LUIElement_DefaultLayout(uVar5,param_2,param_3,param_4,param_5);
+  return;
 }
 
 
 // 08235D8B0  LUI_LuaCall_LUIElement_SetupUICountdown  (LUI/LUI_CustomElements.cpp:1807)
 
-void LUI_LuaCall_LUIElement_SetupUICountdown(void)
+undefined8 LUI_LuaCall_LUIElement_SetupUICountdown(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  uint uVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  double dVar5;
+  
+  iVar2 = FUN_82a8cfdc();
+  if (0x10 < (int)(*(int *)(iVar2 + 0x24) - *(int *)(iVar2 + 0x28) & 0xfffffff8U)) {
+    luaL_error(iVar2,0xffffffff82000bdc,0xffffffff82014fbc);
+  }
+  if ((*(uint *)(iVar2 + 0x24) <= *(uint *)(iVar2 + 0x28)) ||
+     ((uVar1 = *(uint *)(*(uint *)(iVar2 + 0x28) + 4) & 0xf, uVar1 != 7 && (uVar1 != 2)))) {
+    luaL_error(iVar2,0xffffffff82000bdc,0xffffffff82014e3c);
+  }
+  iVar3 = LUI_ToElement(iVar2,1);
+  *(code **)(iVar3 + 0x7c) = LUIElement_UITextRender;
+  *(code **)(iVar3 + 0x78) = LUIElement_UICountdownLayout;
+  if ((*(uint *)(iVar2 + 0x24) - *(int *)(iVar2 + 0x28) & 0xfffffff8) == 0x10) {
+    if ((*(uint *)(iVar2 + 0x24) <= *(int *)(iVar2 + 0x28) + 8U) ||
+       (iVar4 = hks_obj_isnumber(iVar2), iVar4 == 0)) {
+      luaL_error(iVar2,0xffffffff82000bdc,0xffffffff82015010);
+    }
+    if (*(int *)(iVar2 + 0x28) + 8U < *(uint *)(iVar2 + 0x24)) {
+      dVar5 = (double)hks_obj_tonumber(iVar2);
+      iVar2 = (int)dVar5;
+      goto LAB_8235d9cc;
+    }
+  }
+  iVar2 = 0;
+LAB_8235d9cc:
+  *(int *)(iVar3 + 0x58) = iVar2;
+  *(undefined4 *)(iVar3 + 0xbc) = 0;
+  return 0;
 }
 
 
 // 08235D9E8  LUIElement_UILongCountdownLayout  (LUI/LUI_CustomElements.cpp:1831)
 
-void LUIElement_UILongCountdownLayout(void)
+void LUIElement_UILongCountdownLayout
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  undefined8 uVar1;
+  longlong lVar2;
+  char *pcVar3;
+  ulonglong uVar4;
+  char acStack_50 [80];
+  
+  uVar1 = FUN_82a8cfd0();
+  uVar4 = (ulonglong)*(uint *)((int)param_2 + 0x58);
+  if (uVar4 == 0) {
+    pcVar3 = "00:00:00";
+  }
+  else {
+    lVar2 = LiveStorage_GetUTC();
+    uVar4 = uVar4 - lVar2;
+    if (uVar4 == 0) goto LAB_8235da9c;
+    Com_sprintf(acStack_50,10,0xffffffff8201f0f4,(uVar4 & 0xffffffff) / 0x15180,
+                (uVar4 + (longlong)(int)(uint)(ushort)((uVar4 & 0xffffffff) / 0x15180) * -0x15180 &
+                0xffffffff) / 0xe10,
+                (uVar4 + ((uVar4 & 0xffffffff) / 0xe10) * -0xe10 & 0xffffffff) / 0x3c);
+    pcVar3 = acStack_50;
+  }
+  LUI_LUIElement_SetText(param_2,pcVar3,param_5);
+LAB_8235da9c:
+  LUIElement_DefaultLayout(uVar1,param_2,param_3,param_4,param_5);
+  return;
 }
 
 
@@ -1032,21 +2329,143 @@ undefined8 LUI_LuaCall_LUIElement_SetupUILongCountdown(int param_1)
 
 // 08235DB90  LUIElement_OwnerdrawRender  (LUI/LUI_CustomElements.cpp:1877)
 
-void LUIElement_OwnerdrawRender(void)
+void LUIElement_OwnerdrawRender
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  int iVar1;
+  undefined8 uVar2;
+  char cVar5;
+  int iVar3;
+  int iVar4;
+  undefined4 uVar6;
+  ulonglong uVar7;
+  double dVar8;
+  double dVar9;
+  double dVar10;
+  undefined1 auStack_b0 [28];
+  undefined4 local_94;
+  undefined4 local_8c;
+  ulonglong local_80;
+  undefined1 auStack_70 [16];
+  float local_60;
+  float local_5c;
+  float local_58;
+  float local_54;
+  byte local_50;
+  byte local_4f;
+  
+  uVar2 = FUN_82a8cfd4();
+  cVar5 = Sys_IsMainThread();
+  if (((cVar5 != '\0') && (cVar5 = CL_AllLocalClientsDisconnected(), cVar5 == '\0')) &&
+     (iVar3 = CL_GetLocalClientConnectionState(uVar2), iVar3 == 6)) {
+    LUIElement_GetCommonParams(uVar2,param_2,&local_60,auStack_70,0);
+    iVar3 = (int)param_2;
+    uVar6 = 0;
+    if (*(int *)(iVar3 + 0x60) == 2) {
+      local_60 = local_58 * 0.5 + local_60;
+      local_5c = local_54 * 0.5 + local_5c;
+    }
+    if (*(int *)(iVar3 + 0x60) == 1) {
+      uVar6 = 4;
+    }
+    dVar9 = 0.0;
+    dVar10 = (double)((*(float *)(iVar3 + 0xb8) - *(float *)(iVar3 + 0xb0)) * 0.020833334);
+    if (*(char *)(iVar3 + 0x5a) == '\x01') {
+      LUI_PutElementOnTopOfStack(param_2,param_5);
+      hksi_lua_getfield(param_5,0xffffffffffffffff,0xffffffff8201f108);
+      iVar1 = (int)param_5;
+      if ((*(uint *)(iVar1 + 0x28) <= *(int *)(iVar1 + 0x24) - 8U) &&
+         (iVar4 = hks_obj_isnumber(param_5), iVar4 != 0)) {
+        dVar10 = dVar9;
+        if (*(uint *)(iVar1 + 0x28) <= *(int *)(iVar1 + 0x24) - 8U) {
+          dVar10 = (double)hks_obj_tonumber(param_5);
+        }
+        dVar8 = (double)R_NormalizedTextScale(0x3ff0000000000000,*(undefined4 *)(iVar3 + 0x54));
+        dVar10 = (double)(float)((double)(float)(dVar10 * 0.6666666865348816) / dVar8);
+      }
+      *(int *)(iVar1 + 0x24) = *(int *)(iVar1 + 0x24) + -0x10;
+    }
+    uVar7 = (ulonglong)local_4f;
+    local_8c = 0;
+    local_94 = uVar6;
+    memcpy(auStack_b0,&local_60,0x14);
+    local_80 = uVar7;
+    UI_OwnerDraw((double)local_60,(double)local_5c,(double)local_58,(double)local_54,
+                 (double)local_50,(double)uVar7,dVar9,dVar10,uVar2,*(undefined4 *)(iVar3 + 0x54),
+                 *(undefined4 *)(iVar3 + 0x50),uVar7,*(undefined1 *)(iVar3 + 0x5b),local_50,uVar7);
+  }
+  return;
 }
 
 
 // 082360360  LUI_LuaCall_LUIElement_SetupOwnerdraw  (LUI/LUI_CustomElements.cpp:1930)
 
-void LUI_LuaCall_LUIElement_SetupOwnerdraw(void)
+undefined8 LUI_LuaCall_LUIElement_SetupOwnerdraw(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined4 *puVar1;
+  uint uVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  undefined2 uVar6;
+  double dVar7;
+  undefined1 uStack_29;
+  
+  iVar3 = FUN_82a8cfdc();
+  if (0x20 < (int)(*(int *)(iVar3 + 0x24) - *(int *)(iVar3 + 0x28) & 0xfffffff8U)) {
+    luaL_error(iVar3,0xffffffff82000bdc,0xffffffff8201f420);
+  }
+  if ((*(uint *)(iVar3 + 0x24) <= *(uint *)(iVar3 + 0x28)) ||
+     ((uVar2 = *(uint *)(*(uint *)(iVar3 + 0x28) + 4) & 0xf, uVar2 != 7 && (uVar2 != 2)))) {
+    luaL_error(iVar3,0xffffffff82000bdc,0xffffffff82014e3c);
+  }
+  iVar4 = LUI_ToElement(iVar3,1);
+  *(code **)(iVar4 + 0x7c) = LUIElement_OwnerdrawRender;
+  if (((0xf < (int)(*(uint *)(iVar3 + 0x24) - *(int *)(iVar3 + 0x28) & 0xfffffff8)) &&
+      (*(int *)(iVar3 + 0x28) + 8U < *(uint *)(iVar3 + 0x24))) &&
+     (iVar5 = hks_obj_isnumber(iVar3), iVar5 != 0)) {
+    if (*(int *)(iVar3 + 0x28) + 8U < *(uint *)(iVar3 + 0x24)) {
+      dVar7 = (double)hks_obj_tonumber(iVar3);
+      uVar6 = (undefined2)(int)dVar7;
+    }
+    else {
+      uVar6 = 0;
+    }
+    *(undefined2 *)(iVar4 + 0x58) = uVar6;
+  }
+  if ((((int)(*(uint *)(iVar3 + 0x24) - *(int *)(iVar3 + 0x28) & 0xfffffff8) < 0x18) ||
+      (*(uint *)(iVar3 + 0x24) <= *(int *)(iVar3 + 0x28) + 0x10U)) ||
+     (iVar5 = hks_obj_isnumber(iVar3), iVar5 == 0)) {
+    *(undefined1 *)(iVar4 + 0x5a) = 0;
+  }
+  else {
+    iVar5 = *(int *)(iVar3 + 0x28);
+    puVar1 = *(undefined4 **)(iVar3 + 0x24);
+    *puVar1 = *(undefined4 *)(iVar5 + 0x10);
+    puVar1[1] = *(undefined4 *)(iVar5 + 0x14);
+    *(undefined4 **)(iVar3 + 0x24) = puVar1 + 2;
+    hksi_lua_setfield(iVar3,1,0xffffffff8201f108);
+    *(undefined1 *)(iVar4 + 0x5a) = 1;
+  }
+  if ((((*(uint *)(iVar3 + 0x24) - *(int *)(iVar3 + 0x28) & 0xfffffff8) == 0x20) &&
+      (*(int *)(iVar3 + 0x28) + 0x18U < *(uint *)(iVar3 + 0x24))) &&
+     (iVar5 = hks_obj_isnumber(iVar3), iVar5 != 0)) {
+    if (*(int *)(iVar3 + 0x28) + 0x18U < *(uint *)(iVar3 + 0x24)) {
+      dVar7 = (double)hks_obj_tonumber(iVar3);
+      uStack_29 = (undefined1)(longlong)dVar7;
+      *(undefined1 *)(iVar4 + 0x5b) = uStack_29;
+    }
+    else {
+      *(undefined1 *)(iVar4 + 0x5b) = 0;
+    }
+  }
+  else {
+    *(undefined1 *)(iVar4 + 0x5b) = 0;
+  }
+  return 0;
 }
 
 
@@ -1126,7 +2545,6 @@ void LUIElement_UITechyDigitsLayout
   iVar3 = Sys_Milliseconds();
   if ((iVar5 < iVar3 - iVar8) || ((0 < (int)uVar6 && (iVar4 < iVar3 - iVar8)))) {
     if (0xff < iVar9) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff8201ef80,1999,0,0xffffffff82000bdc,0xffffffff8201f474);
     }
     iVar5 = 0;

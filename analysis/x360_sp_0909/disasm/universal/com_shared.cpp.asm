@@ -567,6 +567,53 @@ LAB_8276bf40:
 ; 08276BF68  Com_Memcpy128  (universal/com_shared.cpp:230)
   08276BF68  7D8802A6             mfspr r12,LR
   08276BF6C  48321069             bl 0x82a8cfd4
+  08276BF70  9421FF80             stwu r1,-0x80(r1)
+  08276BF74  54A9067E             rlwinm r9,r5,0x0,0x19,0x1f
+  08276BF78  3D608219             lis r11,-0x7de7
+  08276BF7C  3D408200             lis r10,-0x7e00
+  08276BF80  7C7C1B78             or r28,r3,r3
+  08276BF84  7C9B2378             or r27,r4,r4
+  08276BF88  7CBD2B78             or r29,r5,r5
+  08276BF8C  2B090000             cmplwi cr6,r9,0x0
+  08276BF90  3BEB1830             addi r31,r11,0x1830
+  08276BF94  3BCA0BDC             addi r30,r10,0xbdc
+  08276BF98  419A0020             beq cr6,0x8276bfb8
+  08276BF9C  3D608219             lis r11,-0x7de7
+  08276BFA0  7FC6F378             or r6,r30,r30
+  08276BFA4  38EB1818             addi r7,r11,0x1818
+  08276BFA8  7FE3FB78             or r3,r31,r31
+  08276BFAC  38A00000             li r5,0x0
+  08276BFB0  388000E7             li r4,0xe7
+  08276BFB4  4BFE5155             bl 0x82751108
+LAB_8276bfb8:
+  08276BFB8  576B073E             rlwinm r11,r27,0x0,0x1c,0x1f
+  08276BFBC  2B0B0000             cmplwi cr6,r11,0x0
+  08276BFC0  419A0020             beq cr6,0x8276bfe0
+  08276BFC4  3D608219             lis r11,-0x7de7
+  08276BFC8  7FC6F378             or r6,r30,r30
+  08276BFCC  38EB17F8             addi r7,r11,0x17f8
+  08276BFD0  7FE3FB78             or r3,r31,r31
+  08276BFD4  38A00000             li r5,0x0
+  08276BFD8  388000E8             li r4,0xe8
+  08276BFDC  4BFE512D             bl 0x82751108
+LAB_8276bfe0:
+  08276BFE0  578B067E             rlwinm r11,r28,0x0,0x19,0x1f
+  08276BFE4  2B0B0000             cmplwi cr6,r11,0x0
+  08276BFE8  419A0020             beq cr6,0x8276c008
+  08276BFEC  3D608219             lis r11,-0x7de7
+  08276BFF0  7FC6F378             or r6,r30,r30
+  08276BFF4  38EB17D8             addi r7,r11,0x17d8
+  08276BFF8  7FE3FB78             or r3,r31,r31
+  08276BFFC  38A00000             li r5,0x0
+  08276C000  388000E9             li r4,0xe9
+  08276C004  4BFE5105             bl 0x82751108
+LAB_8276c008:
+  08276C008  7FA5EB78             or r5,r29,r29
+  08276C00C  7F64DB78             or r4,r27,r27
+  08276C010  7F83E378             or r3,r28,r28
+  08276C014  4828871D             bl 0x829f4730
+  08276C018  38210080             addi r1,r1,0x80
+  08276C01C  48321008             b 0x82a8d024
 
 ; 08276C020  Com_Memset  (universal/com_shared.cpp:239)
   08276C020  48288428             b 0x829f4448

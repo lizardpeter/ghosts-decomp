@@ -2,10 +2,16 @@
 
 // 082BE2920  XapiFormatObjectAttributes  (<external>/xenon/xdknov12/core/private/flash/corelibs/xrtl/xapiformatobjectattributes.c:47)
 
-void XapiFormatObjectAttributes(void)
+undefined4 * XapiFormatObjectAttributes(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined4 *puVar1;
+  
+  puVar1 = (undefined4 *)FUN_82c7e52c();
+  RtlInitAnsiString(param_2,param_3);
+  puVar1[1] = (int)param_2;
+  *puVar1 = 0xfffffffc;
+  puVar1[2] = 0x80;
+  return puVar1;
 }
 

@@ -56,11 +56,31 @@ void CG_DrawObjectiveBackdrop(undefined8 param_1,undefined4 *param_2)
 
 // 0823B4AB8  CG_DrawObjectiveHeader  (cgame/cg_scoreboard.cpp:66)
 
-void CG_DrawObjectiveHeader(void)
+void CG_DrawObjectiveHeader
+               (undefined8 param_1,float *param_2,undefined8 param_3,undefined8 param_4,int param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  undefined8 uVar1;
+  undefined8 uVar2;
+  int iVar3;
+  undefined8 extraout_f1;
+  double dVar4;
+  undefined8 uVar5;
+  
+  uVar1 = FUN_82a8cfd0();
+  uVar5 = extraout_f1;
+  CG_GetLocalClientGlobals();
+  dVar4 = (double)CG_FadeObjectives();
+  if (dVar4 != 0.0) {
+    *(float *)(param_5 + 0xc) = (float)dVar4;
+    uVar2 = UI_SafeTranslateString(0xffffffff82031338);
+    uVar1 = ScrPlace_GetActivePlacement(uVar1);
+    iVar3 = UI_TextWidth(uVar5,uVar2,0x7fffffff,param_3);
+    dVar4 = (double)((param_2[2] + *param_2) - (float)(longlong)iVar3);
+    uVar5 = R_NormalizedTextScale(uVar5,param_3);
+    CL_DrawText(dVar4,(double)param_2[1],uVar5,uVar5,uVar1,uVar2,0x7fffffff,param_3);
+  }
+  return;
 }
 
 
@@ -85,15 +105,14 @@ char * CG_WordWrap(undefined8 param_1,ulonglong param_2,undefined8 param_3,int p
   char *local_70 [28];
   
   pcVar3 = (char *)FUN_82a8cfbc();
+  uVar11 = extraout_f1;
   if (pcVar3 == (char *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82031350,0x70,0,0xffffffff82000bdc,0xffffffff820313a4);
   }
   cVar1 = *pcVar3;
   iVar5 = 0;
   lVar8 = 0;
   piVar6 = (int *)param_6;
-  uVar11 = extraout_f1;
   local_70[0] = pcVar3;
   do {
     pcVar7 = local_70[0];
@@ -141,11 +160,133 @@ char * CG_WordWrap(undefined8 param_1,ulonglong param_2,undefined8 param_3,int p
 
 // 0823B5018  CG_DrawObjectiveList  (cgame/cg_scoreboard.cpp:175)
 
-void CG_DrawObjectiveList(void)
+void CG_DrawObjectiveList(undefined8 param_1,float *param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 uVar1;
+  int iVar5;
+  int iVar6;
+  undefined8 uVar2;
+  int iVar7;
+  ulonglong uVar3;
+  ulonglong uVar4;
+  longlong lVar8;
+  int *piVar9;
+  uint uVar10;
+  undefined8 extraout_f1;
+  double dVar11;
+  undefined8 uVar12;
+  double dVar13;
+  double dVar14;
+  double dVar15;
+  double dVar16;
+  double dVar17;
+  double dVar18;
+  double dVar19;
+  double dVar20;
+  undefined8 uVar21;
+  double dVar22;
+  undefined8 uVar23;
+  double dVar24;
+  uint local_180;
+  int local_178;
+  
   __savegprlr();
+  uVar1 = FUN_82a8d410();
+  uVar10 = 0;
+  local_180 = 0;
+  uVar21 = extraout_f1;
+  iVar5 = CG_GetLocalClientGlobals();
+  dVar11 = (double)CG_FadeObjectives();
+  dVar17 = 0.0;
+  if (dVar11 != 0.0) {
+    uVar23 = 0x3ff0000000000000;
+    iVar6 = UI_TextHeight(uVar21,param_3);
+    dVar11 = (double)param_2[3];
+    dVar16 = (double)(longlong)iVar6;
+    if (dVar11 < dVar16) {
+      dVar11 = dVar16;
+    }
+    uVar2 = ScrPlace_GetActivePlacement(uVar1);
+    dVar24 = (double)param_2[1];
+    CL_DrawStretchPic((double)*param_2,(double)((float)(dVar24 - (double)param_2[3]) - 3.0),
+                      (double)param_2[2],0x3fecccccc0000000,dVar17,dVar17,uVar23,uVar23);
+    dVar14 = 22.0;
+    dVar15 = 16.0;
+    dVar13 = 8.0;
+    dVar18 = 0.5;
+    lVar8 = 0x20;
+    dVar20 = 2.0;
+    piVar9 = (int *)(iVar5 + 0x2d92c);
+    do {
+      iVar5 = piVar9[-0x11b];
+      if (iVar5 - 1U < 5) {
+        if (iVar5 == 1) {
+          iVar7 = DAT_82c87e30;
+          if (*piVar9 != 0) {
+            iVar7 = CG_ObjectiveIcon(*piVar9,0);
+          }
+        }
+        else {
+          if (iVar5 == 2) {
+            dVar24 = (double)(float)((double)(float)(dVar24 + dVar11) + dVar20);
+            goto LAB_823b54b4;
+          }
+          iVar7 = DAT_82c87e38;
+          if (((iVar5 != 3) && (iVar7 = DAT_82c87e3c, iVar5 == 4)) &&
+             (iVar7 = DAT_82c87e34, *piVar9 != 0)) {
+            iVar7 = CG_ObjectiveIcon(*piVar9,0);
+          }
+        }
+        CG_GetLocalClientStaticGlobals(uVar1);
+        dVar22 = dVar17;
+        uVar3 = SEH_LocalizeTextMessage(piVar9 + -0x102,0xffffffff820231f4,0);
+        if ((uVar3 & 0xffffffff) != 0) {
+          dVar19 = (double)(float)(dVar11 + dVar20);
+          uVar4 = uVar3;
+          do {
+            uVar4 = CG_WordWrap(uVar21,uVar4,param_3);
+            dVar22 = (double)(float)(dVar19 + dVar22);
+          } while ((uVar4 & 0xffffffff) != 0);
+        }
+        if ((DAT_82c83bec != 0) &&
+           (uVar10 == (((int)uVar10 >> 1) + (uint)((int)uVar10 < 0 && (uVar10 & 1) != 0)) * 2)) {
+          CL_DrawStretchPic((double)*param_2,(double)(float)(dVar24 - (double)param_2[3]),
+                            (double)param_2[2],(double)(float)(dVar22 - dVar20),dVar17,dVar17,uVar23
+                            ,uVar23,uVar2);
+        }
+        if (iVar7 != 0) {
+          CL_DrawStretchPic((double)(float)((double)(*param_2 + param_2[2]) - dVar15),
+                            (double)(float)((double)(float)(dVar11 * dVar18 +
+                                                           (double)(float)(dVar24 - (double)param_2[
+                                                  3])) - dVar13),dVar15,dVar15,dVar17,dVar17,uVar23,
+                            uVar23,uVar2);
+        }
+        do {
+          uVar4 = CG_WordWrap(uVar21,uVar3,param_3);
+          local_178 = iVar6 >> 0x1f;
+          if (iVar6 < 0) {
+            dVar19 = (double)(float)((double)(float)(dVar16 - (double)param_2[3]) * dVar18 + dVar24)
+            ;
+            iVar5 = UI_TextWidth(uVar21,uVar3,local_178,param_3);
+            dVar22 = (double)((*param_2 + param_2[2]) - (float)((double)(longlong)iVar5 + dVar14));
+            uVar12 = R_NormalizedTextScale(uVar21,param_3);
+            CL_DrawText(dVar22,dVar19,uVar12,uVar12,uVar2,uVar3,local_178,param_3);
+            dVar24 = (double)(float)((double)(float)(dVar24 + dVar11) + dVar20);
+          }
+          uVar3 = uVar4;
+        } while ((uVar4 & 0xffffffff) != 0);
+        local_180 = local_180 + 1;
+        uVar10 = local_180;
+      }
+LAB_823b54b4:
+      lVar8 = lVar8 + -1;
+      piVar9 = piVar9 + 0x13e;
+    } while (lVar8 != 0);
+  }
+  FUN_82a8d45c();
+  __restgprlr();
+  return;
 }
 
 
@@ -164,22 +305,100 @@ void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)
 
 // 0823B4D18  CG_GetObjectiveListHeight  (cgame/cg_scoreboard.cpp:355)
 
-void CG_GetObjectiveListHeight(void)
+void CG_GetObjectiveListHeight(undefined8 param_1,undefined8 param_2)
 
 {
+  undefined8 uVar1;
+  int iVar4;
+  int iVar5;
+  ulonglong uVar2;
+  ulonglong uVar3;
+  longlong lVar6;
+  int *piVar7;
+  undefined8 extraout_f1;
+  double dVar8;
+  undefined8 uVar9;
+  double dVar10;
+  double dVar11;
+  
   FUN_82a8cfc0();
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8d434();
+  uVar1 = FUN_82a8d434();
+  uVar9 = extraout_f1;
+  iVar4 = CG_GetLocalClientGlobals();
+  dVar8 = (double)CG_FadeObjectives();
+  dVar11 = 0.0;
+  if (dVar8 == 0.0) {
+    FUN_82a8d480(0);
+  }
+  else {
+    iVar5 = UI_TextHeight(uVar9,param_2);
+    dVar10 = 2.0;
+    dVar8 = (double)(longlong)iVar5;
+    piVar7 = (int *)(iVar4 + 0x2d4c0);
+    lVar6 = 0x20;
+    do {
+      iVar4 = *piVar7;
+      if (iVar4 - 1U < 5) {
+        if ((iVar4 == 1) || (iVar4 != 2)) {
+          CG_GetLocalClientStaticGlobals(uVar1);
+          uVar2 = SEH_LocalizeTextMessage(piVar7 + 0x19,0xffffffff820231f4,0);
+          for (uVar3 = uVar2; (uVar3 & 0xffffffff) != 0; uVar3 = CG_WordWrap(uVar9,uVar3,param_2)) {
+          }
+          do {
+            uVar2 = CG_WordWrap(uVar9,uVar2,param_2);
+            if (iVar5 < 0) {
+              dVar11 = (double)(float)((double)(float)(dVar11 + dVar8) + dVar10);
+            }
+          } while ((uVar2 & 0xffffffff) != 0);
+        }
+        else {
+          dVar11 = (double)(float)((double)(float)(dVar11 + dVar8) + dVar10);
+        }
+      }
+      lVar6 = lVar6 + -1;
+      piVar7 = piVar7 + 0x13e;
+    } while (lVar6 != 0);
+    FUN_82a8d480((int)dVar11);
+  }
+  return;
 }
 
 
 // 0823B54D0  CG_DrawPausedMenuLine  (cgame/cg_scoreboard.cpp:430)
 
-void CG_DrawPausedMenuLine(void)
+void CG_DrawPausedMenuLine
+               (undefined8 param_1,float *param_2,undefined8 param_3,undefined8 param_4,int param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  undefined8 uVar1;
+  int iVar2;
+  float *pfVar3;
+  undefined8 extraout_f1;
+  double dVar4;
+  undefined8 uVar5;
+  double dVar6;
+  double dVar7;
+  double dVar8;
+  
+  uVar1 = FUN_82a8cfd8();
+  uVar5 = extraout_f1;
+  CG_GetLocalClientGlobals();
+  dVar4 = (double)CG_FadeObjectives();
+  if (dVar4 != 0.0) {
+    *(float *)(param_5 + 0xc) = (float)dVar4;
+    iVar2 = UI_TextHeight(uVar5,param_3);
+    dVar7 = (double)(longlong)iVar2;
+    dVar6 = (double)(float)((double)param_2[1] - dVar7);
+    pfVar3 = (float *)ScrPlace_GetActivePlacement(uVar1);
+    dVar8 = (double)DAT_82e7cdc0;
+    dVar4 = (double)ScrPlace_HiResGetScaleX();
+    dVar4 = floor((double)(*pfVar3 * (float)(dVar4 * dVar8) + 0.5));
+    dVar7 = (double)(float)((double)param_2[3] * dVar7);
+    dVar4 = (double)(longlong)(int)dVar4;
+    uVar5 = ScrPlace_ApplyX((double)(*param_2 - 3.0),pfVar3);
+    UI_FillRect(uVar5,dVar6,dVar4,dVar7,pfVar3);
+  }
+  return;
 }
 
 
@@ -226,7 +445,6 @@ char * CG_ParseObjectiveChange(undefined8 param_1,longlong param_2)
   pcVar3 = (char *)CL_GetConfigString(param_2);
   uVar11 = param_2 - 0xb;
   if (0x1f < (uVar11 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82031350,0x1ff,0,0xffffffff82023204,uVar11,0x20);
   }
   lVar9 = uVar11 * 0x4f8 + lVar2;
@@ -253,8 +471,7 @@ char * CG_ParseObjectiveChange(undefined8 param_1,longlong param_2)
       }
       iVar6 = *piVar12;
       if ((iVar6 < 0) || (5 < iVar6)) {
-                    /* WARNING: Subroutine does not return */
-        MyAssertHandler(0xffffffff82031350,0x223,0,0xffffffff82031408,iVar6,0,5);
+        pcVar4 = (char *)MyAssertHandler(0xffffffff82031350,0x223,0,0xffffffff82031408,iVar6,0,5);
       }
       if ((iVar8 != 4) && (*piVar12 == 4)) {
         iVar8 = piVar5[0x5930];

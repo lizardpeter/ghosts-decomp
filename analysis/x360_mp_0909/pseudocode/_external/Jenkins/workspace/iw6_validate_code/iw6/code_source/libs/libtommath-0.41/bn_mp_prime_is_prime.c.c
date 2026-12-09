@@ -2,10 +2,51 @@
 
 // 082C79850  mp_prime_is_prime  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtommath-0.41/bn_mp_prime_is_prime.c:26)
 
-void mp_prime_is_prime(void)
+undefined8 mp_prime_is_prime(undefined8 param_1,int param_2,undefined4 *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  undefined8 uVar1;
+  int iVar3;
+  undefined8 uVar2;
+  undefined4 *puVar4;
+  undefined4 *puVar5;
+  int local_60 [4];
+  undefined1 auStack_50 [80];
+  
+  uVar1 = FUN_82c7e520();
+  *param_3 = 0;
+  if ((param_2 < 1) || (0x100 < param_2)) {
+    uVar2 = 0xfffffffffffffffd;
+  }
+  else {
+    puVar5 = &DAT_822bad08;
+    puVar4 = puVar5;
+    do {
+      iVar3 = mp_cmp_d(uVar1,*puVar4);
+      if (iVar3 == 0) {
+        *param_3 = 1;
+        return 0;
+      }
+      puVar4 = puVar4 + 1;
+    } while ((int)puVar4 < -0x7dd44ef8);
+    uVar2 = mp_prime_is_divisible(uVar1,local_60);
+    if ((((int)uVar2 == 0) && (local_60[0] != 1)) && (uVar2 = mp_init(auStack_50), (int)uVar2 == 0))
+    {
+      iVar3 = 0;
+      if (0 < param_2) {
+        do {
+          mp_set(auStack_50,*puVar5);
+          uVar2 = mp_prime_miller_rabin(uVar1,auStack_50,local_60);
+          if (((int)uVar2 != 0) || (local_60[0] == 0)) goto LAB_82c79958;
+          iVar3 = iVar3 + 1;
+          puVar5 = puVar5 + 1;
+        } while (iVar3 < param_2);
+      }
+      *param_3 = 1;
+LAB_82c79958:
+      mp_clear(auStack_50);
+    }
+  }
+  return uVar2;
 }
 

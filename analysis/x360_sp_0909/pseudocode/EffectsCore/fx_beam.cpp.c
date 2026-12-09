@@ -64,11 +64,32 @@ void Float4x4InfinitePerspectiveMatrix(void)
 
 // 0824C4C88  CreateClipMatrix  (EffectsCore/fx_beam.cpp:150)
 
-void CreateClipMatrix(void)
+/* WARNING: Control flow encountered bad instruction data */
+
+void CreateClipMatrix(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
+  double dVar1;
+  undefined1 in_vs32 [16];
+  undefined1 in_vs38 [16];
+  undefined1 in_vs39 [16];
+  undefined1 in_vs40 [16];
+  undefined1 auStack_80 [128];
+  
   FUN_82a8cfd0();
+  dVar1 = 0.0;
+  if (*(float *)(DAT_82c7d7dc + 0x10) <= 0.0) {
+    MyAssertHandler(0xffffffff82059138,0x9a,0,0xffffffff82000bdc,0xffffffff8205910c);
+  }
+  if ((double)*(float *)(DAT_82c7d7dc + 0x14) <= dVar1) {
+    MyAssertHandler(0xffffffff82059138,0x9b,0,0xffffffff82000bdc,0xffffffff820590e0);
+  }
+  Float4x4ForViewer(auStack_80,param_2,param_3);
+  altv207_13(in_vs32,in_vs40);
+  altv207_13(in_vs32,in_vs39);
+  altv207_13(in_vs32,in_vs38);
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
 }
 
 
@@ -115,21 +136,49 @@ void Vec4HomogenousClipBothZ(void)
 
 // 0824C4FE0  FX_GenerateBeam_GetFlatDelta  (EffectsCore/fx_beam.cpp:223)
 
+/* WARNING: Control flow encountered bad instruction data */
+
 void FX_GenerateBeam_GetFlatDelta(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined1 in_vs32 [16];
+  undefined1 in_vs35 [16];
+  undefined1 in_vs59 [16];
+  undefined1 in_vs60 [16];
+  
   FUN_82a8cfd4();
+  altv207_13(in_vs32,in_vs35);
+  altv207_13(in_vs35,in_vs59);
+  altv207_13(in_vs35,in_vs60);
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
 }
 
 
 // 0824C51C0  FX_Beam_GenerateVerts  (EffectsCore/fx_beam.cpp:265)
 
-void FX_Beam_GenerateVerts(void)
+/* WARNING: Control flow encountered bad instruction data */
+
+void FX_Beam_GenerateVerts(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined1 in_vs32 [16];
+  undefined1 in_vs43 [16];
+  undefined1 auStack_200 [512];
+  
   __savegprlr();
+  FUN_82a8d420();
+  FUN_82a95f5c();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82059138,0x125,0,0xffffffff82000bdc,0xffffffff82043094);
+  }
+  if (*(int *)((int)param_2 + 4) == 0) {
+    MyAssertHandler(0xffffffff82059138,0x126,0,0xffffffff82000bdc,0xffffffff8205953c);
+  }
+  CreateClipMatrix(auStack_200,param_2 + 0x18,param_2 + 0x24);
+  altv207_13(in_vs32,in_vs43);
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
 }
 
 
@@ -161,9 +210,18 @@ void * FX_Beam_Add(void *param_1)
 
 {
   if (DAT_83610400 != 0x30) {
-    param_1 = memcpy((void *)(DAT_83610400 * 0x40 + -0x7c9f0800),param_1,0x40);
+    param_1 = memcpy(&DAT_8360f800 + DAT_83610400 * 0x40,param_1,0x40);
     DAT_83610400 = DAT_83610400 + 1;
   }
   return param_1;
+}
+
+
+// 0824C4B58  FX_Beam_GetInfo  (EffectsCore/fx_beam.cpp:600)
+
+undefined8 FX_Beam_GetInfo(void)
+
+{
+  return 0xffffffff8360f800;
 }
 

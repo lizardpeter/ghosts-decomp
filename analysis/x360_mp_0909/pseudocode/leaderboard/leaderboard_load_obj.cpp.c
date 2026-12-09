@@ -23,7 +23,6 @@ uint LB_LoadDef_FastFile(undefined8 param_1)
   
   puVar2 = (undefined4 *)DB_FindXAssetHeader(0x2a,param_1,1);
   if (puVar2 == (undefined4 *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82229500,0x170,0,0xffffffff82000c0c,0xffffffff822286ec);
   }
   lVar1 = DB_IsXAssetDefault(0x2a,*puVar2);

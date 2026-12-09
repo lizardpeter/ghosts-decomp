@@ -2,11 +2,38 @@
 
 // 082A83240  ltc_init_multi  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtomcrypt-1.17/src/math/multi.c:17)
 
-void ltc_init_multi(void)
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
+
+undefined8 ltc_init_multi(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined4 *puVar1;
+  undefined1 *puVar2;
+  undefined4 *puVar3;
+  int iVar4;
+  int iVar5;
+  
+  puVar3 = (undefined4 *)FUN_82a8cfdc();
+  iVar5 = 0;
+  puVar2 = &stack0x00000018;
+  puVar1 = puVar3;
+  while( true ) {
+    if (puVar1 == (undefined4 *)0x0) {
+      return 0;
+    }
+    iVar4 = (*DAT_8484de68)();
+    if (iVar4 != 0) break;
+    iVar5 = iVar5 + 1;
+    puVar1 = *(undefined4 **)(puVar2 + 4);
+    puVar2 = puVar2 + 8;
+  }
+  puVar2 = &stack0x00000018;
+  for (; iVar5 != 0; iVar5 = iVar5 + -1) {
+    (*DAT_8484de70)(*puVar3);
+    puVar3 = *(undefined4 **)(puVar2 + 4);
+    puVar2 = puVar2 + 8;
+  }
+  return 0xd;
 }
 
 

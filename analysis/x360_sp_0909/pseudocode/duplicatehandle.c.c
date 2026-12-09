@@ -7,8 +7,20 @@ BOOL DuplicateHandle(HANDLE hSourceProcessHandle,HANDLE hSourceHandle,HANDLE hTa
                     DWORD dwOptions)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc(hSourceProcessHandle,hSourceHandle,hTargetProcessHandle,lpTargetHandle,
-               dwDesiredAccess,bInheritHandle,dwOptions);
+  int iVar1;
+  longlong lVar2;
+  longlong lVar3;
+  longlong lVar4;
+  
+  lVar4 = (longlong)(int)dwOptions;
+  lVar3 = (longlong)(int)lpTargetHandle;
+  lVar2 = (longlong)(int)hSourceHandle;
+  FUN_82a8cfdc(hSourceProcessHandle,lVar2,hTargetProcessHandle,lVar3,dwDesiredAccess,bInheritHandle,
+               lVar4);
+  iVar1 = NtDuplicateObject(lVar2,lVar3,lVar4);
+  if (iVar1 < 0) {
+    RtlSetLastNTError();
+  }
+  return (BOOL)(iVar1 >= 0);
 }
 

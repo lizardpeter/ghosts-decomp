@@ -83,6 +83,7 @@ LAB_824a7270:
   0824A7294  38A00000             li r5,0x0
   0824A7298  38800038             li r4,0x38
   0824A729C  482A9E6D             bl 0x82751108
+  0824A72A0  817C818C             lwz r11,-0x7e74(r28)
 LAB_824a72a4:
   0824A72A4  3D008352             lis r8,-0x7cae
   0824A72A8  815A8184             lwz r10,-0x7e7c(r26)
@@ -102,6 +103,7 @@ LAB_824a72a4:
   0824A72E0  38A00000             li r5,0x0
   0824A72E4  3880003A             li r4,0x3a
   0824A72E8  482A9E21             bl 0x82751108
+  0824A72EC  817C818C             lwz r11,-0x7e74(r28)
 LAB_824a72f0:
   0824A72F0  7D6BFA14             add r11,r11,r31
   0824A72F4  917C818C             stw r11,-0x7e74(r28)
@@ -172,9 +174,86 @@ LAB_824a6f58:
   0824A6FF0  EBE1FFF0             ld r31,-0x10(r1)
   0824A6FF4  4E800020             blr
 
+; 0824A6FF8  DB_ClearedTempStream  (database/db_stream_load.cpp:208)
+  0824A6FF8  4E800020             blr
+
 ; 0824A7000  Load_XStringCustom  (database/db_stream_load.cpp:216)
   0824A7000  7D8802A6             mfspr r12,LR
   0824A7004  485E5FD5             bl 0x82a8cfd8
+  0824A7008  9421FF80             stwu r1,-0x80(r1)
+  0824A700C  83C30000             lwz r30,0x0(r3)
+  0824A7010  38A00000             li r5,0x0
+  0824A7014  38800001             li r4,0x1
+  0824A7018  7FC3F378             or r3,r30,r30
+  0824A701C  7FDDF378             or r29,r30,r30
+  0824A7020  4BF92CA9             bl 0x82439cc8
+  0824A7024  3D608200             lis r11,-0x7e00
+  0824A7028  3B8B0BDC             addi r28,r11,0xbdc
+  0824A702C  897E0000             lbz r11,0x0(r30)
+  0824A7030  2B0B0000             cmplwi cr6,r11,0x0
+  0824A7034  419A004C             beq cr6,0x824a7080
+LAB_824a7038:
+  0824A7038  3BBD0001             addi r29,r29,0x1
+  0824A703C  38A00000             li r5,0x0
+  0824A7040  38800001             li r4,0x1
+  0824A7044  7FA3EB78             or r3,r29,r29
+  0824A7048  4BF92C81             bl 0x82439cc8
+  0824A704C  897D0000             lbz r11,0x0(r29)
+  0824A7050  2B0B0000             cmplwi cr6,r11,0x0
+  0824A7054  409AFFE4             bne cr6,0x824a7038
+  0824A7058  7F1DF040             cmplw cr6,r29,r30
+  0824A705C  40980024             bge cr6,0x824a7080
+  0824A7060  3D608205             lis r11,-0x7dfb
+  0824A7064  3D408205             lis r10,-0x7dfb
+  0824A7068  38EB3DDC             addi r7,r11,0x3ddc
+  0824A706C  7F86E378             or r6,r28,r28
+  0824A7070  386A3D70             addi r3,r10,0x3d70
+  0824A7074  38A00000             li r5,0x0
+  0824A7078  388000E4             li r4,0xe4
+  0824A707C  482AA08D             bl 0x82751108
+LAB_824a7080:
+  0824A7080  3FE08352             lis r31,-0x7cae
+  0824A7084  7D7EE850             subf r11,r30,r29
+  0824A7088  3D408205             lis r10,-0x7dfb
+  0824A708C  3BCB0001             addi r30,r11,0x1
+  0824A7090  3BAA3BB8             addi r29,r10,0x3bb8
+  0824A7094  817F818C             lwz r11,-0x7e74(r31)
+  0824A7098  2B0B0000             cmplwi cr6,r11,0x0
+  0824A709C  409A0024             bne cr6,0x824a70c0
+  0824A70A0  3D608205             lis r11,-0x7dfb
+  0824A70A4  7F86E378             or r6,r28,r28
+  0824A70A8  38EB3BA8             addi r7,r11,0x3ba8
+  0824A70AC  7FA3EB78             or r3,r29,r29
+  0824A70B0  38A00000             li r5,0x0
+  0824A70B4  38800038             li r4,0x38
+  0824A70B8  482AA051             bl 0x82751108
+  0824A70BC  817F818C             lwz r11,-0x7e74(r31)
+LAB_824a70c0:
+  0824A70C0  3D408352             lis r10,-0x7cae
+  0824A70C4  3D208352             lis r9,-0x7cae
+  0824A70C8  7D0BF214             add r8,r11,r30
+  0824A70CC  814A8184             lwz r10,-0x7e7c(r10)
+  0824A70D0  81298188             lwz r9,-0x7e78(r9)
+  0824A70D4  554A1838             rlwinm r10,r10,0x3,0x0,0x1c
+  0824A70D8  7D4A4A14             add r10,r10,r9
+  0824A70DC  812A0004             lwz r9,0x4(r10)
+  0824A70E0  814A0000             lwz r10,0x0(r10)
+  0824A70E4  7CE95214             add r7,r9,r10
+  0824A70E8  7F083840             cmplw cr6,r8,r7
+  0824A70EC  40990024             ble cr6,0x824a7110
+  0824A70F0  3D608205             lis r11,-0x7dfb
+  0824A70F4  7F86E378             or r6,r28,r28
+  0824A70F8  38EB3B30             addi r7,r11,0x3b30
+  0824A70FC  7FA3EB78             or r3,r29,r29
+  0824A7100  38A00000             li r5,0x0
+  0824A7104  3880003A             li r4,0x3a
+  0824A7108  482AA001             bl 0x82751108
+  0824A710C  817F818C             lwz r11,-0x7e74(r31)
+LAB_824a7110:
+  0824A7110  7D6BF214             add r11,r11,r30
+  0824A7114  917F818C             stw r11,-0x7e74(r31)
+  0824A7118  38210080             addi r1,r1,0x80
+  0824A711C  485E5F0C             b 0x82a8d028
 
 ; 0824A7120  Load_TempStringCustom  (database/db_stream_load.cpp:238)
   0824A7120  7D8802A6             mfspr r12,LR

@@ -7,7 +7,29 @@
 int _rmtmp(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  void *_File;
+  FILE *_File_00;
+  undefined8 uVar1;
+  int _Index;
+  int local_2c;
+  
   FUN_82a8cfd8();
+  local_2c = 0;
+  _lock(1);
+  uVar1 = 0xffffffff8484e054;
+  for (_Index = 0; _Index < *(int *)uVar1; _Index = _Index + 1) {
+    _File = *(void **)(_Index * 4 + DAT_8484e050);
+    if ((_File != (void *)0x0) && ((*(uint *)((int)_File + 0xc) & 0x83) != 0)) {
+      _lock_file2(_Index,_File);
+      _File_00 = *(FILE **)(_Index * 4 + DAT_8484e050);
+      if (((_File_00->_flag & 0x83U) != 0) && (_File_00->_tmpfname != (char *)0x0)) {
+        _File_00 = (FILE *)_fclose_nolock(_File_00);
+        local_2c = local_2c + 1;
+      }
+      FUN_82aa0ba4(_File_00);
+    }
+  }
+  FUN_82aa0b54();
+  return local_2c;
 }
 

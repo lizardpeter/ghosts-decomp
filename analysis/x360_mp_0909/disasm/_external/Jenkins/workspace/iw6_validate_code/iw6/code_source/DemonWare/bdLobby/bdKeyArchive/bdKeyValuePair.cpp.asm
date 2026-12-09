@@ -25,6 +25,34 @@
 ; 082C67390  bdKeyValuePair::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdKeyArchive/bdKeyValuePair.cpp:21)
   082C67390  7D8802A6             mfspr r12,LR
   082C67394  48017199             bl 0x82c7e52c
+  082C67398  3BE1FF90             subi r31,r1,0x70
+  082C6739C  9421FF90             stwu r1,-0x70(r1)
+  082C673A0  7C7E1B78             or r30,r3,r3
+  082C673A4  909F008C             stw r4,0x8c(r31)
+  082C673A8  7C9D2378             or r29,r4,r4
+  082C673AC  38830006             addi r4,r3,0x6
+  082C673B0  807D0000             lwz r3,0x0(r29)
+  082C673B4  4BFE6945             bl 0x82c4dcf8
+  082C673B8  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  082C673BC  314BFFFF             subic r10,r11,0x1
+  082C673C0  7D6A5910             subfe r11,r10,r11
+  082C673C4  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  082C673C8  4182001C             beq 0x82c673e4
+  082C673CC  389E0008             addi r4,r30,0x8
+  082C673D0  807D0000             lwz r3,0x0(r29)
+  082C673D4  4BFE6A5D             bl 0x82c4de30
+  082C673D8  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082C673DC  39600001             li r11,0x1
+  082C673E0  40820008             bne 0x82c673e8
+LAB_82c673e4:
+  082C673E4  39600000             li r11,0x0
+LAB_82c673e8:
+  082C673E8  557E063E             rlwinm r30,r11,0x0,0x18,0x1f
+  082C673EC  7FA3EB78             or r3,r29,r29
+  082C673F0  4B6E9749             bl 0x82350b38
+  082C673F4  7FC3F378             or r3,r30,r30
+  082C673F8  383F0070             addi r1,r31,0x70
+  082C673FC  48017180             b 0x82c7e57c
 
 ; 082C67330  bdKeyValuePair::sizeOf  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdKeyArchive/bdKeyValuePair.cpp:30)
   082C67330  38600010             li r3,0x10

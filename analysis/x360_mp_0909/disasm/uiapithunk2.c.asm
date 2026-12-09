@@ -3,6 +3,28 @@
 ; 082BD96B0  XShowMarketplaceDownloadItemsUI  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/uiapithunk2.c:146)
   082BD96B0  7D8802A6             mfspr r12,LR
   082BD96B4  480A4E6D             bl 0x82c7e520
+  082BD96B8  9421FF70             stwu r1,-0x90(r1)
+  082BD96BC  7C7F1B78             or r31,r3,r3
+  082BD96C0  7C9E2378             or r30,r4,r4
+  082BD96C4  7CBD2B78             or r29,r5,r5
+  082BD96C8  7CDC3378             or r28,r6,r6
+  082BD96CC  7CFB3B78             or r27,r7,r7
+  082BD96D0  7D1A4378             or r26,r8,r8
+  082BD96D4  7DAD6B78             or r13,r13,r13
+  082BD96D8  39400000             li r10,0x0
+  082BD96DC  7F49D378             or r9,r26,r26
+  082BD96E0  7F68DB78             or r8,r27,r27
+  082BD96E4  38E00000             li r7,0x0
+  082BD96E8  7F86E378             or r6,r28,r28
+  082BD96EC  7FA5EB78             or r5,r29,r29
+  082BD96F0  7FC4F378             or r4,r30,r30
+  082BD96F4  7FE3FB78             or r3,r31,r31
+  082BD96F8  480DFF55             bl 0x82cb964c
+  082BD96FC  7C7F1B78             or r31,r3,r3
+  082BD9700  7DCE7378             or r14,r14,r14
+  082BD9704  7FE3FB78             or r3,r31,r31
+  082BD9708  38210090             addi r1,r1,0x90
+  082BD970C  480A4E64             b 0x82c7e570
 
 ; 082BD9710  XShowRequiredGameVoiceChannelUI  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/uiapithunk2.c:185)
   082BD9710  7D8802A6             mfspr r12,LR

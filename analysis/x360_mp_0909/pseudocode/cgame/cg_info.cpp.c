@@ -29,8 +29,63 @@ bool CG_IsShowingProgress(void)
 void CG_DrawInformation(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  uint uVar1;
+  undefined8 uVar2;
+  char cVar5;
+  char cVar6;
+  int iVar4;
+  undefined8 uVar3;
+  undefined8 uVar7;
+  undefined8 uVar8;
+  double dVar9;
+  double dVar10;
+  
+  uVar2 = FUN_82c7e528();
+  cVar5 = CL_IsServerLoadingMap();
+  if (cVar5 == '\0') {
+    uVar7 = 0;
+  }
+  else {
+    cVar6 = CL_IsWaitingOnServerToLoadMap(uVar2);
+    if (cVar6 != '\0') goto LAB_824b315c;
+    CG_CloseScriptMenu(uVar2,0);
+    UI_CloseAllMenus(uVar2);
+    SND_StopSounds(0);
+    uVar7 = 1;
+  }
+  CL_SetWaitingOnServerToLoadMap(uVar2,uVar7);
+LAB_824b315c:
+  UI_DrawMapLevelshot(uVar2);
+  if (*(char *)(DAT_82fc46bc + 0x10) != '\0') {
+    CG_DrawDisconnectPercentage(uVar2);
+  }
+  dVar9 = (double)LoadBar_GetLoadedFraction();
+  if (((dVar9 <= 0.0) && (cVar5 != '\0')) && (DAT_8303b39e != '\0')) {
+    uVar2 = ScrPlace_GetActivePlacement(uVar2);
+    dVar9 = 0.5;
+    uVar7 = UI_GetFontHandle(0x3fe0000000000000,uVar2,0);
+    iVar4 = Sys_Milliseconds();
+    uVar1 = iVar4 / 500 & 3;
+    if (uVar1 == 1) {
+      uVar8 = 0xffffffff8205021c;
+    }
+    else if (uVar1 == 2) {
+      uVar8 = 0xffffffff82013f0c;
+    }
+    else if (uVar1 == 3) {
+      uVar8 = 0xffffffff82013f08;
+    }
+    else {
+      uVar8 = 0xffffffff82002ee0;
+    }
+    uVar3 = UI_SafeTranslateString(0xffffffff82050200);
+    iVar4 = UI_TextWidth(dVar9,uVar3,0,uVar7);
+    dVar10 = (double)(longlong)iVar4;
+    uVar8 = va(0xffffffff82003ad8,uVar3,uVar8);
+    UI_DrawText((double)(float)((double)(float)(640.0 - dVar10) * dVar9),0x407b700000000000,dVar9,
+                uVar2,uVar8,0x7fffffff,uVar7,0xffffffff82050000,0xffffffff82000000,0,0);
+  }
+  return;
 }
 
 

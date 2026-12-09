@@ -120,6 +120,97 @@ LAB_828eef70:
 ; 0828EEA68  Image_GetCardMemoryAmount  (gfx_d3d/r_image_load_common.cpp:693)
   0828EEA68  7D8802A6             mfspr r12,LR
   0828EEA6C  4819E56D             bl 0x82a8cfd8
+  0828EEA70  9421FE70             stwu r1,-0x190(r1)
+  0828EEA74  546B03A0             rlwinm r11,r3,0x0,0xe,0x10
+  0828EEA78  7CBE2B78             or r30,r5,r5
+  0828EEA7C  7C9F2378             or r31,r4,r4
+  0828EEA80  7CDC3378             or r28,r6,r6
+  0828EEA84  7CE53B78             or r5,r7,r7
+  0828EEA88  547DFFFE             rlwinm r29,r3,0x1f,0x1f,0x1f
+  0828EEA8C  2B0B8000             cmplwi cr6,r11,0x8000
+  0828EEA90  419A0104             beq cr6,0x828eeb94
+  0828EEA94  3D4BFFFF             subis r10,r11,0x1
+  0828EEA98  280A0000             cmplwi r10,0x0
+  0828EEA9C  418200B4             beq 0x828eeb50
+  0828EEAA0  2B0A8000             cmplwi cr6,r10,0x8000
+  0828EEAA4  419A0074             beq cr6,0x828eeb18
+  0828EEAA8  2B0B0000             cmplwi cr6,r11,0x0
+  0828EEAAC  419A0028             beq cr6,0x828eead4
+  0828EEAB0  3D60821F             lis r11,-0x7de1
+  0828EEAB4  3D408200             lis r10,-0x7e00
+  0828EEAB8  3D20821F             lis r9,-0x7de1
+  0828EEABC  38EB0934             addi r7,r11,0x934
+  0828EEAC0  38CA0BDC             addi r6,r10,0xbdc
+  0828EEAC4  386908D8             addi r3,r9,0x8d8
+  0828EEAC8  38A00001             li r5,0x1
+  0828EEACC  388002C7             li r4,0x2c7
+  0828EEAD0  4BE62639             bl 0x82751108
+LAB_828eead4:
+  0828EEAD4  38E100F0             addi r7,r1,0xf0
+  0828EEAD8  39600000             li r11,0x0
+  0828EEADC  90E1005C             stw r7,0x5c(r1)
+  0828EEAE0  3940FFFF             li r10,-0x1
+  0828EEAE4  39200000             li r9,0x0
+  0828EEAE8  9161006C             stw r11,0x6c(r1)
+  0828EEAEC  39000000             li r8,0x0
+  0828EEAF0  91610064             stw r11,0x64(r1)
+  0828EEAF4  7FE7FB78             or r7,r31,r31
+  0828EEAF8  91610054             stw r11,0x54(r1)
+  0828EEAFC  38C00000             li r6,0x0
+  0828EEB00  7FA5EB78             or r5,r29,r29
+  0828EEB04  7F84E378             or r4,r28,r28
+  0828EEB08  7FC3F378             or r3,r30,r30
+  0828EEB0C  48102ECD             bl 0x829f19d8
+  0828EEB10  38210190             addi r1,r1,0x190
+  0828EEB14  4819E514             b 0x82a8d028
+LAB_828eeb18:
+  0828EEB18  39600000             li r11,0x0
+  0828EEB1C  39410070             addi r10,r1,0x70
+  0828EEB20  91610054             stw r11,0x54(r1)
+  0828EEB24  3920FFFF             li r9,-0x1
+  0828EEB28  39000000             li r8,0x0
+  0828EEB2C  9161005C             stw r11,0x5c(r1)
+  0828EEB30  38E00000             li r7,0x0
+  0828EEB34  7FE6FB78             or r6,r31,r31
+  0828EEB38  38A00000             li r5,0x0
+  0828EEB3C  7FA4EB78             or r4,r29,r29
+  0828EEB40  7FC3F378             or r3,r30,r30
+  0828EEB44  48102F05             bl 0x829f1a48
+  0828EEB48  38210190             addi r1,r1,0x190
+  0828EEB4C  4819E4DC             b 0x82a8d028
+LAB_828eeb50:
+  0828EEB50  390100B0             addi r8,r1,0xb0
+  0828EEB54  38E0FFFF             li r7,-0x1
+  0828EEB58  39600000             li r11,0x0
+  0828EEB5C  9101005C             stw r8,0x5c(r1)
+  0828EEB60  90E10054             stw r7,0x54(r1)
+  0828EEB64  39400000             li r10,0x0
+  0828EEB68  39200000             li r9,0x0
+  0828EEB6C  9161006C             stw r11,0x6c(r1)
+  0828EEB70  7FE8FB78             or r8,r31,r31
+  0828EEB74  91610064             stw r11,0x64(r1)
+  0828EEB78  38E00000             li r7,0x0
+  0828EEB7C  7FA6EB78             or r6,r29,r29
+  0828EEB80  7F84E378             or r4,r28,r28
+  0828EEB84  7FC3F378             or r3,r30,r30
+  0828EEB88  48102F99             bl 0x829f1b20
+  0828EEB8C  38210190             addi r1,r1,0x190
+  0828EEB90  4819E498             b 0x82a8d028
+LAB_828eeb94:
+  0828EEB94  39600000             li r11,0x0
+  0828EEB98  39410130             addi r10,r1,0x130
+  0828EEB9C  91610054             stw r11,0x54(r1)
+  0828EEBA0  3920FFFF             li r9,-0x1
+  0828EEBA4  9161005C             stw r11,0x5c(r1)
+  0828EEBA8  39000000             li r8,0x0
+  0828EEBAC  38E00000             li r7,0x0
+  0828EEBB0  7FE6FB78             or r6,r31,r31
+  0828EEBB4  38A00000             li r5,0x0
+  0828EEBB8  7FA4EB78             or r4,r29,r29
+  0828EEBBC  7FC3F378             or r3,r30,r30
+  0828EEBC0  48102EF1             bl 0x829f1ab0
+  0828EEBC4  38210190             addi r1,r1,0x190
+  0828EEBC8  4819E460             b 0x82a8d028
 
 ; 0828EEF80  Image_MipLevelBaseAddress  (gfx_d3d/r_image_load_common.cpp:1978)
   0828EEF80  7D8802A6             mfspr r12,LR
@@ -784,6 +875,28 @@ LAB_828ef748:
 ; 0828EF760  Image_SetupAndLoad  (gfx_d3d/r_image_load_common.cpp:3167)
   0828EF760  7D8802A6             mfspr r12,LR
   0828EF764  4819D86D             bl 0x82a8cfd0
+  0828EF768  9421FF70             stwu r1,-0x90(r1)
+  0828EF76C  7D2A4B78             or r10,r9,r9
+  0828EF770  7D1A4378             or r26,r8,r8
+  0828EF774  7D094378             or r9,r8,r8
+  0828EF778  7CFB3B78             or r27,r7,r7
+  0828EF77C  7CE83B78             or r8,r7,r7
+  0828EF780  38E00001             li r7,0x1
+  0828EF784  7C7F1B78             or r31,r3,r3
+  0828EF788  7C9E2378             or r30,r4,r4
+  0828EF78C  7CBD2B78             or r29,r5,r5
+  0828EF790  7CDC3378             or r28,r6,r6
+  0828EF794  4BFFFDED             bl 0x828ef580
+  0828EF798  576BFFFE             rlwinm r11,r27,0x1f,0x1f,0x1f
+  0828EF79C  935F0034             stw r26,0x34(r31)
+  0828EF7A0  B3DF0040             sth r30,0x40(r31)
+  0828EF7A4  7FE3FB78             or r3,r31,r31
+  0828EF7A8  997F0046             stb r11,0x46(r31)
+  0828EF7AC  B3BF0042             sth r29,0x42(r31)
+  0828EF7B0  B39F0044             sth r28,0x44(r31)
+  0828EF7B4  4BFF93A5             bl 0x828e8b58
+  0828EF7B8  38210090             addi r1,r1,0x90
+  0828EF7BC  4819D864             b 0x82a8d020
 
 ; 0828EED80  Image_CubemapFace  (gfx_d3d/r_image_load_common.cpp:3234)
   0828EED80  7D8802A6             mfspr r12,LR

@@ -3,3 +3,46 @@
 ; 0829F5DD8  XGetOverlappedResult  (<external>/xenon/xdknov12/core/private/flash/corelibs/xrtl/xgetoverlappedresult.c:50)
   0829F5DD8  7D8802A6             mfspr r12,LR
   0829F5DDC  48097201             bl 0x82a8cfdc
+  0829F5DE0  9421FF90             stwu r1,-0x70(r1)
+  0829F5DE4  7C7E1B78             or r30,r3,r3
+  0829F5DE8  7C9D2378             or r29,r4,r4
+  0829F5DEC  7CBF2B78             or r31,r5,r5
+  0829F5DF0  7DAD6B78             or r13,r13,r13
+  0829F5DF4  817E0000             lwz r11,0x0(r30)
+  0829F5DF8  2B0B03E5             cmplwi cr6,r11,0x3e5
+  0829F5DFC  409A0058             bne cr6,0x829f5e54
+  0829F5E00  2F1F0000             cmpwi cr6,r31,0x0
+  0829F5E04  419A001C             beq cr6,0x829f5e20
+  0829F5E08  807E000C             lwz r3,0xc(r30)
+  0829F5E0C  2B030000             cmplwi cr6,r3,0x0
+  0829F5E10  419A0010             beq cr6,0x829f5e20
+  0829F5E14  3880FFFF             li r4,-0x1
+  0829F5E18  48003971             bl 0x829f9788
+  0829F5E1C  48000008             b 0x829f5e24
+LAB_829f5e20:
+  0829F5E20  38600102             li r3,0x102
+LAB_829f5e24:
+  0829F5E24  2B030102             cmplwi cr6,r3,0x102
+  0829F5E28  409A0010             bne cr6,0x829f5e38
+  0829F5E2C  7DCE7378             or r14,r14,r14
+  0829F5E30  386003E4             li r3,0x3e4
+  0829F5E34  48000038             b 0x829f5e6c
+LAB_829f5e38:
+  0829F5E38  2B030000             cmplwi cr6,r3,0x0
+  0829F5E3C  419A0018             beq cr6,0x829f5e54
+  0829F5E40  4BFFF901             bl 0x829f5740
+  0829F5E44  7C7F1B78             or r31,r3,r3
+  0829F5E48  7DCE7378             or r14,r14,r14
+  0829F5E4C  7FE3FB78             or r3,r31,r31
+  0829F5E50  4800001C             b 0x829f5e6c
+LAB_829f5e54:
+  0829F5E54  2B1D0000             cmplwi cr6,r29,0x0
+  0829F5E58  419A000C             beq cr6,0x829f5e64
+  0829F5E5C  817E0004             lwz r11,0x4(r30)
+  0829F5E60  917D0000             stw r11,0x0(r29)
+LAB_829f5e64:
+  0829F5E64  7DCE7378             or r14,r14,r14
+  0829F5E68  807E0000             lwz r3,0x0(r30)
+LAB_829f5e6c:
+  0829F5E6C  38210070             addi r1,r1,0x70
+  0829F5E70  480971BC             b 0x82a8d02c

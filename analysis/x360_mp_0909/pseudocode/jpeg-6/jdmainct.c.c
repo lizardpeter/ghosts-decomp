@@ -405,10 +405,58 @@ void process_data_crank_post(int param_1,undefined8 param_2,undefined8 param_3,u
 
 // 082B10578  jinit_d_main_controller  (jpeg-6/jdmainct.c:477)
 
-void jinit_d_main_controller(void)
+void jinit_d_main_controller(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  uint uVar1;
+  int *piVar2;
+  int *piVar3;
+  undefined4 *puVar4;
+  undefined4 uVar5;
+  uint uVar6;
+  int iVar7;
+  int iVar8;
+  int *piVar9;
+  
+  piVar3 = (int *)FUN_82c7e524();
+  puVar4 = (undefined4 *)(**(code **)piVar3[1])(piVar3,1,0x50);
+  piVar3[99] = (int)puVar4;
+  *puVar4 = start_pass_main;
+  if ((param_2 & 0xff) != 0) {
+    *(undefined4 *)(*piVar3 + 0x14) = 4;
+    (**(code **)*piVar3)(piVar3);
+  }
+  if (*(char *)(piVar3[0x6a] + 8) == '\0') {
+    iVar7 = piVar3[0x48];
+  }
+  else {
+    if (piVar3[0x48] < 2) {
+      *(undefined4 *)(*piVar3 + 0x14) = 0x2f;
+      (**(code **)*piVar3)(piVar3);
+    }
+    alloc_funny_pointers(piVar3);
+    iVar7 = piVar3[0x48] + 2;
+  }
+  iVar8 = 0;
+  if (0 < piVar3[0xb]) {
+    piVar9 = (int *)(piVar3[0x33] + -0x38);
+    puVar4 = puVar4 + 1;
+    do {
+      piVar2 = piVar9 + 0x17;
+      uVar1 = piVar3[0x48];
+      uVar6 = piVar9[0x11] * *piVar2;
+      piVar9 = piVar9 + 0x15;
+      trapWord(6,(ulonglong)uVar1,0);
+      trapWord(5,(ulonglong)uVar1 &
+                 ~((((ulonglong)uVar6 & 0x7fffffff) << 1 | (ulonglong)(uVar6 >> 0x1f)) - 1),0xffff);
+      uVar5 = (**(code **)(piVar3[1] + 8))
+                        (piVar3,1,(longlong)*piVar9 * (longlong)*piVar2,
+                         (longlong)((int)uVar6 / (int)uVar1) * (longlong)iVar7);
+      iVar8 = iVar8 + 1;
+      puVar4 = puVar4 + 1;
+      *puVar4 = uVar5;
+    } while (iVar8 < piVar3[0xb]);
+  }
+  return;
 }
 

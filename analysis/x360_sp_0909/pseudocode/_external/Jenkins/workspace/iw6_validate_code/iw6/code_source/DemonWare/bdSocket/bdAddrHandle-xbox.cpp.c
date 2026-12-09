@@ -2,11 +2,17 @@
 
 // 082A7F080  bdAddrHandle::getRealAddr  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdSocket/bdAddrHandle-xbox.cpp:19)
 
-void bdAddrHandle__getRealAddr(void)
+undefined8 bdAddrHandle__getRealAddr(undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined8 uVar1;
+  undefined1 auStack_b0 [176];
+  
+  uVar1 = FUN_82a8cfdc();
+  bdInetAddr__bdInetAddr(auStack_b0,*(undefined4 *)(param_2 + 0x14));
+  bdAddr__bdAddr(uVar1,auStack_b0,*(undefined2 *)(param_2 + 0x18));
+  bdInetAddr___bdInetAddr(auStack_b0);
+  return uVar1;
 }
 
 

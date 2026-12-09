@@ -5,8 +5,57 @@
 void Actor_Ambush_FindAmbushNodes(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  int iVar1;
+  int iVar2;
+  undefined2 uVar3;
+  undefined2 *puVar4;
+  undefined4 *puVar5;
+  int iVar6;
+  undefined4 uStack_b4;
+  undefined1 local_b0 [176];
+  
+  iVar1 = FUN_82a8cfd4();
+  iVar2 = Actor_GetCoverSearchInterval();
+  *(int *)(iVar1 + 0x11c4) = iVar2 + DAT_83828770;
+  iVar2 = Actor_Cover_FindBestCoverList(iVar1,local_b0,0x20);
+  *(int *)(iVar1 + 0x11c0) = iVar2;
+  iVar6 = 0;
+  if (0 < iVar2) {
+    puVar4 = (undefined2 *)(iVar1 + 0x15c6);
+    puVar5 = &uStack_b4;
+    do {
+      puVar5 = puVar5 + 1;
+      uVar3 = Path_ConvertNodeToIndex(*puVar5);
+      iVar6 = iVar6 + 1;
+      puVar4 = puVar4 + 1;
+      *puVar4 = uVar3;
+    } while (iVar6 < *(int *)(iVar1 + 0x11c0));
+  }
+  *(undefined1 *)(iVar1 + 0x126a) = 0;
+  return;
+}
+
+
+// 082515838  Actor_Ambush_ClearCurrentNode  (game/actor_ambush.cpp:33)
+
+void Actor_Ambush_ClearCurrentNode(void)
+
+{
+  int iVar1;
+  
+  iVar1 = FUN_82a8cfdc();
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff82066d98,0x22,0,0xffffffff82000bdc,0xffffffff82002ad4);
+  }
+  if (*(char *)(iVar1 + 0x126a) == '\0') {
+    MyAssertHandler(0xffffffff82066d98,0x23,0,0xffffffff82000bdc,0xffffffff82066d70);
+  }
+  if (*(int *)(*(int *)(iVar1 + 4) + 0x60) != 0) {
+    Sentient_ClaimNode(*(int *)(iVar1 + 4),0);
+  }
+  *(undefined4 *)(iVar1 + 0x125c) = 0;
+  *(undefined1 *)(iVar1 + 0x126a) = 0;
+  return;
 }
 
 
@@ -18,7 +67,6 @@ void Actor_Ambush_MarkCurrentNodeInvalid(int param_1)
   ushort *puVar1;
   
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82066d98,0x33,0,0xffffffff82000bdc,0xffffffff82002ad4);
   }
   *(undefined1 *)(param_1 + 0x126a) = 1;
@@ -47,31 +95,172 @@ void Actor_Ambush_CheckAllNodesFailed(int param_1)
 
 // 082515990  Actor_Ambush_GetNextAmbushNode  (game/actor_ambush.cpp:81)
 
-void Actor_Ambush_GetNextAmbushNode(void)
+undefined8 Actor_Ambush_GetNextAmbushNode(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar1;
+  int iVar3;
+  undefined8 uVar2;
+  
+  iVar3 = FUN_82a8cfdc();
+  if (iVar3 == 0) {
+    MyAssertHandler(0xffffffff82066d98,0x54,0,0xffffffff82000bdc,0xffffffff82002ad4);
+  }
+  if (*(int *)(iVar3 + 4) == 0) {
+    MyAssertHandler(0xffffffff82066d98,0x55,0,0xffffffff82000bdc,0xffffffff82006570);
+  }
+  iVar1 = *(int *)(iVar3 + 0x11c0);
+  if (iVar1 == 0) {
+    uVar2 = 0;
+  }
+  else {
+    *(int *)(iVar3 + 0x11c0) = iVar1 + -1;
+    uVar2 = Path_ConvertIndexToNode(*(undefined2 *)((iVar1 + 0xae3) * 2 + iVar3));
+  }
+  return uVar2;
 }
 
 
 // 082515B88  Actor_Ambush_CheckAmbushNodeDistToEnemyPosition  (game/actor_ambush.cpp:100)
 
-void Actor_Ambush_CheckAmbushNodeDistToEnemyPosition(void)
+undefined8
+Actor_Ambush_CheckAmbushNodeDistToEnemyPosition
+          (undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  int iVar1;
+  float local_50;
+  float local_4c;
+  float local_48;
+  float local_40;
+  float local_3c;
+  float local_38;
+  
+  iVar1 = FUN_82a8cfd4();
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff82066d98,0x68,0,0xffffffff82000bdc,0xffffffff82002ad4);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82066d98,0x69,0,0xffffffff82000bdc,0xffffffff82065378);
+  }
+  if ((param_3 & 0xffffffff) != 0) {
+    iVar1 = (((int)param_3 - DAT_83828750) / 0x78) * 0x34 + iVar1;
+    SentientInfo_GetLastKnownPos(iVar1 + 8,&local_50);
+    pathnode_t__GetPos(param_2,&local_40);
+    if ((*(int *)(iVar1 + 0x1c) != 0) &&
+       ((local_3c - local_4c) * (local_3c - local_4c) +
+        (local_38 - local_48) * (local_38 - local_48) +
+        (local_40 - local_50) * (local_40 - local_50) < 16384.0)) {
+      return 0;
+    }
+  }
+  return 1;
+}
+
+
+// 082515C98  Actor_Ambush_CheckAmbushNodeDistToLikelyEnemyNode  (game/actor_ambush.cpp:129)
+
+bool Actor_Ambush_CheckAmbushNodeDistToLikelyEnemyNode(undefined8 param_1,ulonglong param_2)
+
+{
+  ulonglong uVar1;
+  float local_50;
+  float local_4c;
+  float local_48;
+  float local_40;
+  float local_3c;
+  float local_38;
+  
+  uVar1 = FUN_82a8cfd8();
+  if ((uVar1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82066d98,0x86,0,0xffffffff82000bdc,0xffffffff82065378);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82066d98,0x87,0,0xffffffff82000bdc,0xffffffff82066dec);
+  }
+  pathnode_t__GetPos(uVar1,&local_50);
+  pathnode_t__GetPos(param_2,&local_40);
+  return 4096.0 < (local_3c - local_4c) * (local_3c - local_4c) +
+                  (local_38 - local_48) * (local_38 - local_48) +
+                  (local_40 - local_50) * (local_40 - local_50);
 }
 
 
 // 082515D70  Actor_Ambush_IsCurrentAmbushNodeValid  (game/actor_ambush.cpp:149)
 
-void Actor_Ambush_IsCurrentAmbushNodeValid(void)
+undefined8 Actor_Ambush_IsCurrentAmbushNodeValid(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  ushort *puVar1;
+  uint uVar2;
+  float fVar3;
+  float fVar4;
+  float fVar5;
+  int *piVar7;
+  uint *puVar8;
+  int iVar9;
+  char cVar11;
+  int iVar10;
+  undefined8 uVar6;
+  undefined1 auStack_30 [48];
+  
+  piVar7 = (int *)FUN_82a8cfdc();
+  puVar8 = (uint *)AI_GetTargetSentient();
+  if (*(char *)((int)piVar7 + 0x126a) != '\0') {
+    return 0;
+  }
+  if (puVar8 != (uint *)0x0) {
+    puVar1 = *(ushort **)(piVar7[1] + 0x60);
+    if (puVar1 == (ushort *)0x0) {
+      MyAssertHandler(0xffffffff82066d98,0xa4,0,0xffffffff82000bdc,0xffffffff82065378);
+    }
+    iVar9 = AI_RecentlySeeSentient(piVar7,puVar8,5000);
+    if (iVar9 == 0) {
+      uVar2 = *puVar8;
+      iVar9 = *piVar7;
+      fVar3 = *(float *)(uVar2 + 0xf4) - *(float *)(iVar9 + 0xf4);
+      fVar4 = *(float *)(uVar2 + 0xec) - *(float *)(iVar9 + 0xec);
+      fVar5 = *(float *)(uVar2 + 0xf0) - *(float *)(iVar9 + 0xf0);
+      if (1e+06 < fVar5 * fVar5 + fVar4 * fVar4 + fVar3 * fVar3) {
+        if (puVar8[0x1a] == 0) {
+          return 1;
+        }
+        iVar9 = Path_NodesVisible(puVar1);
+        if (iVar9 == 0) {
+          return 1;
+        }
+        cVar11 = Actor_Cover_IsValidCoverNode(puVar1,(ulonglong)*puVar8 + 0xec);
+        if (cVar11 != '\0') {
+          return 1;
+        }
+      }
+    }
+    Actor_GetAnglesToLikelyEnemyPath(piVar7);
+    iVar9 = piVar7[0x2a7];
+    if (iVar9 != 0) {
+      cVar11 = Actor_Ambush_CheckAmbushNodeDistToLikelyEnemyNode(puVar1,iVar9);
+      if (cVar11 == '\0') {
+        return 0;
+      }
+      uVar2 = 1 << (*puVar1 & 0x3f);
+      if ((uVar2 & 0x200) == 0) {
+        if ((uVar2 & 0x3c83dfc) != 0) {
+          iVar10 = Path_IsDangerousNode(puVar1,*(undefined4 *)(piVar7[1] + 8));
+          if (iVar10 != 0) {
+            return 0;
+          }
+          pathnode_t__GetPos(iVar9,auStack_30);
+          uVar6 = Actor_Cover_IsValidCoverNode(puVar1,auStack_30);
+          return uVar6;
+        }
+      }
+      else if ((piVar7[0x470] != 0) &&
+              (iVar9 = Path_IsDangerousNode(puVar1,*(undefined4 *)(piVar7[1] + 8)), iVar9 != 0)) {
+        return 0;
+      }
+    }
+  }
+  return 1;
 }
 
 
@@ -88,12 +277,313 @@ void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)
 }
 
 
+// 082515F38  Actor_Ambush_GetAmbushNode  (game/actor_ambush.cpp:210)
+
+undefined8 Actor_Ambush_GetAmbushNode(void)
+
+{
+  uint uVar1;
+  int iVar5;
+  char cVar7;
+  ulonglong uVar2;
+  ulonglong uVar3;
+  undefined8 uVar4;
+  int iVar6;
+  
+  iVar5 = FUN_82a8cfd4();
+  if (iVar5 == 0) {
+    MyAssertHandler(0xffffffff82066d98,0xd8,0,0xffffffff82000bdc,0xffffffff82002ad4);
+  }
+  if ((*(int *)(iVar5 + 0x1540) == 0) && (cVar7 = Actor_IsAtGoal(iVar5), cVar7 == '\0')) {
+LAB_82516078:
+    uVar4 = 0;
+  }
+  else {
+    if (*(int *)(iVar5 + 0x11c0) == 0) {
+      Actor_Ambush_FindAmbushNodes(iVar5);
+    }
+    uVar2 = AI_GetTargetSentient(iVar5);
+    if ((uVar2 & 0xffffffff) == 0) {
+      uVar3 = 0;
+    }
+    else {
+      uVar3 = Sentient_NearestNode();
+    }
+    uVar1 = *(uint *)(iVar5 + 0x11c0);
+    do {
+      if (*(int *)(iVar5 + 0x11c0) < 1) {
+        if (((int)(-uVar1 & ~uVar1) < 0) && (*(int *)(iVar5 + 0x11c0) == 0)) {
+          *(undefined1 *)(iVar5 + 0x126b) = 1;
+        }
+        goto LAB_82516078;
+      }
+      uVar4 = Actor_Ambush_GetNextAmbushNode(iVar5);
+    } while (((((uVar3 & 0xffffffff) != 0) && (iVar6 = Path_NodesVisible(uVar4,uVar3), iVar6 != 0))
+             || (iVar6 = Path_IsDangerousNode(uVar4,*(undefined4 *)(*(int *)(iVar5 + 4) + 8)),
+                iVar6 != 0)) ||
+            ((iVar6 = Path_CanClaimNode(uVar4,*(undefined4 *)(iVar5 + 4)), iVar6 == 0 ||
+             (cVar7 = Actor_Ambush_CheckAmbushNodeDistToEnemyPosition(iVar5,uVar4,uVar2),
+             cVar7 == '\0'))));
+  }
+  return uVar4;
+}
+
+
+// 082516088  Actor_Ambush_DecidePursueEnemy  (game/actor_ambush.cpp:265)
+
+undefined8 Actor_Ambush_DecidePursueEnemy(int *param_1)
+
+{
+  int iVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  char cVar7;
+  int *piVar5;
+  int iVar6;
+  
+  if (param_1 == (int *)0x0) {
+    MyAssertHandler(0xffffffff82066d98,0x10d,0,0xffffffff82000bdc,0xffffffff82002ad4);
+  }
+  cVar7 = Actor_HasPath(param_1);
+  if ((cVar7 == '\0') && (*(char *)((int)param_1 + 0x126b) != '\0')) {
+    *(undefined1 *)((int)param_1 + 0x126b) = 0;
+    piVar5 = (int *)AI_GetTargetSentient(param_1);
+    if ((piVar5 != (int *)0x0) && (iVar6 = AI_RecentlySeeSentient(param_1,piVar5,5000), iVar6 != 0))
+    {
+      iVar6 = *piVar5;
+      iVar1 = *param_1;
+      fVar2 = *(float *)(iVar6 + 0xf4) - *(float *)(iVar1 + 0xf4);
+      fVar3 = *(float *)(iVar6 + 0xec) - *(float *)(iVar1 + 0xec);
+      fVar4 = *(float *)(iVar6 + 0xf0) - *(float *)(iVar1 + 0xf0);
+      if ((fVar4 * fVar4 + fVar3 * fVar3 + fVar2 * fVar2 < 262144.0) &&
+         (cVar7 = AI_PointAtGoal(iVar6 + 0xec,param_1 + 0x54a), cVar7 != '\0')) {
+        Actor_Exposed_FindReacquireDirectPath(param_1,1);
+        cVar7 = Actor_Exposed_StartReacquireMove(param_1);
+        if (cVar7 != '\0') {
+          return 1;
+        }
+      }
+    }
+  }
+  return 0;
+}
+
+
+// 082515A38  Actor_Ambush_DebugDrawNodes  (game/actor_ambush.cpp:300)
+
+void Actor_Ambush_DebugDrawNodes(void)
+
+{
+  int iVar1;
+  int iVar2;
+  longlong lVar3;
+  ulonglong uVar4;
+  undefined8 uVar5;
+  longlong lVar6;
+  undefined1 auStack_80 [16];
+  undefined1 auStack_70 [16];
+  undefined1 auStack_60 [96];
+  
+  lVar3 = FUN_82a8cfc8();
+  iVar2 = (int)lVar3;
+  Sentient_GetDebugEyePosition(*(undefined4 *)(iVar2 + 4),auStack_60);
+  CL_GetViewPos(auStack_80);
+  iVar1 = *(int *)(*(int *)(iVar2 + 4) + 0x60);
+  if (iVar1 != 0) {
+    pathnode_t__GetPos(iVar1,auStack_70);
+    G_DebugLine(auStack_60,auStack_70,0xffffffff8219f520,0);
+    Path_DrawDebugNode(auStack_80,iVar1);
+  }
+  lVar6 = (ulonglong)*(uint *)(iVar2 + 0x11c0) - 1;
+  if (-1 < lVar6) {
+    lVar3 = ((ulonglong)*(uint *)(iVar2 + 0x11c0) + 0xae3 & 0x7fffffff) * 2 + lVar3;
+    do {
+      uVar4 = Path_ConvertIndexToNode(*(undefined2 *)lVar3);
+      if ((uVar4 & 0xffffffff) == 0) {
+        MyAssertHandler(0xffffffff82066d98,0x143,0,0xffffffff82000bdc,0xffffffff82065378);
+      }
+      pathnode_t__GetPos(uVar4,auStack_70);
+      uVar5 = Path_DebugNodeColor(uVar4);
+      G_DebugLine(auStack_60,auStack_70,uVar5,1);
+      Path_DrawDebugNode(auStack_80,uVar4);
+      uVar5 = Path_GetDebugStringScale(auStack_80,auStack_70);
+      va(0xffffffff82011a24,lVar6);
+      G_AddDebugString(uVar5,auStack_70,0xffffffff8219f600);
+      lVar6 = lVar6 + -1;
+      lVar3 = lVar3 + -2;
+    } while (-1 < lVar6);
+  }
+  return;
+}
+
+
 // 0825161C0  Actor_Ambush_Think  (game/actor_ambush.cpp:341)
 
 void Actor_Ambush_Think(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int *piVar1;
+  bool bVar2;
+  int *piVar4;
+  char cVar6;
+  ulonglong uVar3;
+  int iVar5;
+  
+  piVar4 = (int *)FUN_82a8cfdc();
+  if (piVar4 == (int *)0x0) {
+    MyAssertHandler(0xffffffff82066d98,0x156,0,0xffffffff82000bdc,0xffffffff82002ad4);
+  }
+  if ((*(char *)(DAT_837da080 + 0x10) != '\0') &&
+     (((int)*(uint *)(DAT_837da058 + 0x10) < 0 ||
+      (*(uint *)(DAT_837da058 + 0x10) == (uint)*(ushort *)(*piVar4 + 0x84))))) {
+    Actor_Ambush_DebugDrawNodes(piVar4);
+  }
+  cVar6 = Actor_HasPath(piVar4);
+  if (cVar6 != '\0') {
+    piVar4[0x497] = 0;
+    *(undefined1 *)((int)piVar4 + 0x126a) = 0;
+    return;
+  }
+  uVar3 = AI_GetTargetSentient(piVar4);
+  if ((uVar3 & 0xffffffff) == 0) {
+    return;
+  }
+  if (*(int *)(piVar4[1] + 0x60) != 0) {
+    cVar6 = Actor_ShouldKeepClaimedNode(piVar4);
+    bVar2 = true;
+    if (cVar6 != '\0') goto LAB_825162a4;
+  }
+  bVar2 = false;
+LAB_825162a4:
+  piVar1 = piVar4 + (((int)uVar3 - DAT_83828750) / 0x78) * 0xd;
+  if (piVar1[2] != 0) {
+    if (piVar4[0x497] != 0) {
+      return;
+    }
+    if (!bVar2) {
+      return;
+    }
+    piVar4[0x497] = DAT_83828770;
+    return;
+  }
+  if ((!bVar2) || (cVar6 = Actor_Ambush_IsCurrentAmbushNodeValid(piVar4), cVar6 != '\0')) {
+    if (piVar4[0x497] == 0) {
+      return;
+    }
+    iVar5 = AI_RecentlySeeSentient(piVar4,uVar3,500);
+    if (iVar5 != 0) {
+      return;
+    }
+    iVar5 = piVar1[6];
+    if (piVar1[6] <= piVar1[4]) {
+      iVar5 = piVar1[4];
+    }
+    if (iVar5 <= piVar4[0x497]) {
+      return;
+    }
+  }
+  Actor_Ambush_MarkCurrentNodeInvalid(piVar4);
+  return;
+}
+
+
+// 082516368  Actor_Ambush_CheckPathToNode  (game/actor_ambush.cpp:401)
+
+undefined8 Actor_Ambush_CheckPathToNode(undefined8 param_1,ulonglong param_2)
+
+{
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  undefined4 uVar4;
+  int *piVar7;
+  ulonglong uVar5;
+  char cVar9;
+  int iVar8;
+  undefined8 uVar6;
+  double dVar10;
+  double dVar11;
+  float local_60;
+  float local_5c;
+  float local_58;
+  float local_50;
+  float local_4c;
+  float local_48;
+  undefined1 auStack_40 [64];
+  
+  piVar7 = (int *)FUN_82a8cfd4();
+  if (piVar7 == (int *)0x0) {
+    MyAssertHandler(0xffffffff82066d98,0x19b,0,0xffffffff82000bdc,0xffffffff82002ad4);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82066d98,0x19c,0,0xffffffff82000bdc,0xffffffff82065378);
+  }
+  iVar8 = *piVar7;
+  uVar5 = AI_GetTargetSentient(piVar7);
+  if (((*(char *)((int)piVar7 + 0x1269) != '\0') && ((uVar5 & 0xffffffff) != 0)) &&
+     (cVar9 = Actor_HasPath(piVar7), cVar9 != '\0')) {
+    AI_GetTargetPosition(piVar7,&local_60);
+    pathnode_t__GetPos(param_2,&local_50);
+    fVar2 = local_60 - *(float *)(iVar8 + 0xec);
+    fVar3 = local_58 - *(float *)(iVar8 + 0xf4);
+    fVar1 = local_5c - *(float *)(iVar8 + 0xf0);
+    dVar11 = (double)(fVar1 * fVar1 + fVar3 * fVar3 + fVar2 * fVar2);
+    dVar10 = (double)((local_60 - local_50) * (local_60 - local_50) +
+                     (local_58 - local_48) * (local_58 - local_48) +
+                     (local_5c - local_4c) * (local_5c - local_4c));
+    if ((float)(36864.0 - dVar11) < 0.0) {
+      dVar11 = 36864.0;
+    }
+    if ((float)(dVar11 - dVar10) < 0.0) {
+      dVar10 = dVar11;
+    }
+    iVar8 = Path_EncroachesPoint(dVar10,piVar7 + 0x2ca,(float *)(iVar8 + 0xec),&local_60);
+    uVar4 = DAT_83828770;
+    if (iVar8 != 0) {
+      if (*(char *)(DAT_837da080 + 0x10) != '\0') {
+        uVar6 = Path_ConvertNodeToIndex(param_2);
+        Com_Printf(0x12,0xffffffff82066e78,*(undefined2 *)(*piVar7 + 0x84),uVar6,uVar4);
+      }
+      if (piVar7[0x470] == 0) {
+        *(undefined1 *)((int)piVar7 + 0x126b) = 1;
+      }
+      return 0;
+    }
+    if (((1 << (*(ushort *)param_2 & 0x3f) & 0x3c83dfcU) != 0) &&
+       (uVar5 = Path_FindFacingNode(param_2,uVar5,
+                                    piVar7 + (((int)uVar5 - DAT_83828750) / 0x78) * 0xd + 2,
+                                    piVar7[0x4e7]), (uVar5 & 0xffffffff) != 0)) {
+      pathnode_t__GetPos(uVar5,auStack_40);
+      cVar9 = Actor_Cover_IsValidCoverNode(param_2,auStack_40);
+      uVar4 = DAT_83828770;
+      if (cVar9 == '\0') {
+        if (*(char *)(DAT_837da080 + 0x10) != '\0') {
+          uVar6 = Path_ConvertNodeToIndex(param_2);
+          Com_Printf(0x12,0xffffffff82066e38,*(undefined2 *)(*piVar7 + 0x84),uVar6,uVar4);
+        }
+        if (piVar7[0x470] == 0) {
+          *(undefined1 *)((int)piVar7 + 0x126b) = 1;
+        }
+      }
+      else {
+        cVar9 = Actor_Ambush_CheckAmbushNodeDistToLikelyEnemyNode(param_2,uVar5);
+        uVar4 = DAT_83828770;
+        if (cVar9 != '\0') {
+          return 1;
+        }
+        if (*(char *)(DAT_837da080 + 0x10) != '\0') {
+          uVar6 = Path_ConvertNodeToIndex(param_2);
+          Com_Printf(0x12,0xffffffff82066df8,*(undefined2 *)(*piVar7 + 0x84),uVar6,uVar4);
+        }
+        if (piVar7[0x470] == 0) {
+          *(undefined1 *)((int)piVar7 + 0x126b) = 1;
+          return 0;
+        }
+      }
+      return 0;
+    }
+  }
+  return 1;
 }
 

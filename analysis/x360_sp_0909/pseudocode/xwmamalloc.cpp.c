@@ -11,19 +11,18 @@ uint xWMA__mallocAligned(uint param_1,uint param_2)
   
   if (((-1 < (int)param_2) && (param_1 <= 0xffffffff - param_2)) &&
      (iVar1 = XMemAlloc(param_1 + param_2,0x248c8000), iVar1 != 0)) {
-    if ((int)param_2 < 4) {
-                    /* WARNING: Subroutine does not return */
-      XMemFree(iVar1,0x248c8000);
+    if (3 < (int)param_2) {
+      uVar3 = 0;
+      uVar2 = param_2;
+      while (1 < uVar2) {
+        uVar3 = uVar3 + 1;
+        uVar2 = param_2 >> (uVar3 & 0x3f);
+      }
+      uVar2 = iVar1 + param_2 & -1 << (uVar3 & 0x3f);
+      *(char *)(uVar2 - 1) = (char)uVar2 - (char)iVar1;
+      return uVar2;
     }
-    uVar3 = 0;
-    uVar2 = param_2;
-    while (1 < uVar2) {
-      uVar3 = uVar3 + 1;
-      uVar2 = param_2 >> (uVar3 & 0x3f);
-    }
-    uVar2 = iVar1 + param_2 & -1 << (uVar3 & 0x3f);
-    *(char *)(uVar2 - 1) = (char)uVar2 - (char)iVar1;
-    return uVar2;
+    XMemFree(iVar1,0x248c8000);
   }
   return 0;
 }
@@ -37,8 +36,8 @@ void xWMA__freeAligned(int param_1)
   if (param_1 == 0) {
     return;
   }
-                    /* WARNING: Subroutine does not return */
   XMemFree(param_1 - (uint)*(byte *)(param_1 + -1),0x248c8000);
+  return;
 }
 
 
@@ -57,7 +56,7 @@ void xWMA__auMalloc(undefined8 param_1)
 void xWMA__auFree(undefined8 param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
   XMemFree(param_1,0x248c8000);
+  return;
 }
 

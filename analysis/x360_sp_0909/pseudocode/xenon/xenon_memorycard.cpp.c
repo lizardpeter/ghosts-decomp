@@ -68,15 +68,14 @@ DWORD GetContextFileSize(HANDLE param_1)
     uVar3 = 0xffffffff8207eeec;
   }
   else {
-    if (param_1 != (HANDLE)0xffffffff) {
-      DVar1 = GetFileSize(param_1,(LPDWORD)0x0);
-      return DVar1;
-    }
+    if (param_1 != (HANDLE)0xffffffff) goto LAB_827dcddc;
     uVar2 = 0x85;
     uVar3 = 0xffffffff821aaf70;
   }
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff821aaf18,uVar2,0,0xffffffff82000bdc,uVar3);
+LAB_827dcddc:
+  DVar1 = GetFileSize(param_1,(LPDWORD)0x0);
+  return DVar1;
 }
 
 
@@ -146,104 +145,100 @@ Memcard_ShowDeviceSelector
   
   uVar2 = FUN_82a8cfc0();
   if ((param_6 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821aaf18,0xb9,0,0xffffffff82000bdc,0xffffffff821ab07c);
   }
   cVar7 = Com_ErrorEntered();
-  if ((cVar7 != '\0') || (cVar7 = Live_GetOnlineUserName(uVar2,local_730,0x10), cVar7 == '\0')) {
-    return 0;
-  }
-  if (param_3 == 0) {
-    uVar3 = 0;
-  }
-  else {
-    uVar3 = XContentCalculateSize(param_3,0);
-  }
-  iVar6 = 0;
-  local_758 = 0;
-  local_750 = 0;
-  local_748 = 0;
-  iVar4 = Sys_IsUpdateScreenThread();
-  if (iVar4 != 0) {
-                    /* WARNING: Subroutine does not return */
-    MyAssertHandler(0xffffffff821aaf18,0xca,0,0xffffffff82000bdc,0xffffffff821ab060);
-  }
-  iVar4 = Sys_IsUpdateScreenThread();
-  if (iVar4 != 0) {
-                    /* WARNING: Subroutine does not return */
-    Sys_Error(0xffffffff821ab020);
-  }
-  R_BeginRemoteScreenUpdate();
-  cVar7 = Live_GetOnlineUserName(uVar2,local_740,0x10);
-  do {
-    if (cVar7 == '\0') {
-LAB_827dd044:
-                    /* WARNING: Subroutine does not return */
-      R_EndRemoteScreenUpdate();
+  if ((cVar7 == '\0') && (cVar7 = Live_GetOnlineUserName(uVar2,local_730,0x10), cVar7 != '\0')) {
+    if (param_3 == 0) {
+      uVar3 = 0;
     }
-    pcVar8 = local_730;
-    pcVar9 = local_740;
-    do {
-      cVar7 = *pcVar9;
-      cVar1 = *pcVar8;
-      if (cVar7 == '\0') break;
-      pcVar9 = pcVar9 + 1;
-      pcVar8 = pcVar8 + 1;
-    } while (cVar7 == cVar1);
-    if (cVar7 != cVar1) goto LAB_827dd044;
-    iVar4 = XShowDeviceSelectorUI(uVar2,param_4,param_5,uVar3,param_6,local_760);
-    if (iVar4 != 5) {
-      if (iVar4 == 0x3e5) {
-        iVar4 = XGetOverlappedResult(local_760,&local_770,0);
-        while (iVar4 == 0x3e4) {
-          R_DrawBlankScreenOnStartup();
-          Sys_Sleep(1);
-          iVar6 = iVar6 + 1;
+    else {
+      uVar3 = XContentCalculateSize(param_3,0);
+    }
+    iVar6 = 0;
+    local_758 = 0;
+    local_750 = 0;
+    local_748 = 0;
+    iVar4 = Sys_IsUpdateScreenThread();
+    if (iVar4 != 0) {
+      MyAssertHandler(0xffffffff821aaf18,0xca,0,0xffffffff82000bdc,0xffffffff821ab060);
+    }
+    iVar4 = Sys_IsUpdateScreenThread();
+    if (iVar4 != 0) {
+      Sys_Error(0xffffffff821ab020);
+    }
+    R_BeginRemoteScreenUpdate();
+    cVar7 = Live_GetOnlineUserName(uVar2,local_740,0x10);
+    while (cVar7 != '\0') {
+      pcVar8 = local_730;
+      pcVar9 = local_740;
+      do {
+        cVar7 = *pcVar9;
+        cVar1 = *pcVar8;
+        if (cVar7 == '\0') break;
+        pcVar9 = pcVar9 + 1;
+        pcVar8 = pcVar8 + 1;
+      } while (cVar7 == cVar1);
+      if (cVar7 != cVar1) break;
+      iVar4 = XShowDeviceSelectorUI(uVar2,param_4,param_5,uVar3,param_6,local_760);
+      if (iVar4 != 5) {
+        if (iVar4 == 0x3e5) {
           iVar4 = XGetOverlappedResult(local_760,&local_770,0);
-        }
-        if (((((param_2 & 0xff) != 0) && (iVar6 < 0x1f)) && (iVar4 == 0)) && (local_770 == 0)) {
-          pCVar5 = (LPCSTR)SEH_LocalizeTextMessage(0xffffffff821aafe8,0xffffffff821ab008,0);
-          iVar6 = MultiByteToWideChar(0xfde9,0,pCVar5,-1,aWStack_720,0x20);
-          if (iVar6 == 0) {
-                    /* WARNING: Subroutine does not return */
-            MyAssertHandler(0xffffffff821aaf18,0x10d,0,0xffffffff82000bdc,0xffffffff821aafdc);
-          }
-          pCVar5 = (LPCSTR)SEH_LocalizeTextMessage(0xffffffff821aafbc,0xffffffff821ab008,0);
-          iVar6 = MultiByteToWideChar(0xfde9,0,pCVar5,-1,aWStack_360,0x180);
-          if (iVar6 == 0) {
-                    /* WARNING: Subroutine does not return */
-            MyAssertHandler(0xffffffff821aaf18,0x10f,0,0xffffffff82000bdc,0xffffffff821aafdc);
-          }
-          pCVar5 = (LPCSTR)SEH_LocalizeTextMessage(0xffffffff821aafb0,0xffffffff821aafb8,0);
-          iVar6 = MultiByteToWideChar(0xfde9,0,pCVar5,-1,aWStack_6a0,0x20);
-          if (iVar6 == 0) {
-                    /* WARNING: Subroutine does not return */
-            MyAssertHandler(0xffffffff821aaf18,0x111,0,0xffffffff82000bdc,0xffffffff821aafdc);
-          }
-          local_76c = aWStack_6a0;
-          XContentGetDeviceName(*(undefined4 *)param_6,auStack_6e0,0x1b);
-          wsprintfW(aWStack_660,aWStack_360,auStack_6e0);
-          local_758 = 0;
-          local_750 = 0;
-          local_748 = 0;
-          iVar6 = XShowMessageBoxUI(uVar2,aWStack_720,aWStack_660,1,&local_76c,0,3,local_768);
-          while (iVar6 != 0x3e5) {
+          while (iVar4 == 0x3e4) {
             R_DrawBlankScreenOnStartup();
             Sys_Sleep(1);
-            iVar6 = XShowMessageBoxUI(uVar2,aWStack_720,aWStack_660,1,&local_76c,0,3,local_768);
+            iVar6 = iVar6 + 1;
+            iVar4 = XGetOverlappedResult(local_760,&local_770,0);
           }
-          XGetOverlappedResult(local_760,&local_770,0);
+          if (((((param_2 & 0xff) != 0) && (iVar6 < 0x1f)) && (iVar4 == 0)) && (local_770 == 0)) {
+            pCVar5 = (LPCSTR)SEH_LocalizeTextMessage(0xffffffff821aafe8,0xffffffff821ab008,0);
+            iVar6 = MultiByteToWideChar(0xfde9,0,pCVar5,-1,aWStack_720,0x20);
+            if (iVar6 == 0) {
+              MyAssertHandler(0xffffffff821aaf18,0x10d,0,0xffffffff82000bdc,0xffffffff821aafdc);
+            }
+            pCVar5 = (LPCSTR)SEH_LocalizeTextMessage(0xffffffff821aafbc,0xffffffff821ab008,0);
+            iVar6 = MultiByteToWideChar(0xfde9,0,pCVar5,-1,aWStack_360,0x180);
+            if (iVar6 == 0) {
+              MyAssertHandler(0xffffffff821aaf18,0x10f,0,0xffffffff82000bdc,0xffffffff821aafdc);
+            }
+            pCVar5 = (LPCSTR)SEH_LocalizeTextMessage(0xffffffff821aafb0,0xffffffff821aafb8,0);
+            iVar6 = MultiByteToWideChar(0xfde9,0,pCVar5,-1,aWStack_6a0,0x20);
+            if (iVar6 == 0) {
+              MyAssertHandler(0xffffffff821aaf18,0x111,0,0xffffffff82000bdc,0xffffffff821aafdc);
+            }
+            local_76c = aWStack_6a0;
+            XContentGetDeviceName(*(undefined4 *)param_6,auStack_6e0,0x1b);
+            wsprintfW(aWStack_660,aWStack_360,auStack_6e0);
+            local_758 = 0;
+            local_750 = 0;
+            local_748 = 0;
+            iVar6 = XShowMessageBoxUI(uVar2,aWStack_720,aWStack_660,1,&local_76c,0,3,local_768);
+            while (iVar6 != 0x3e5) {
+              R_DrawBlankScreenOnStartup();
+              Sys_Sleep(1);
+              iVar6 = XShowMessageBoxUI(uVar2,aWStack_720,aWStack_660,1,&local_76c,0,3,local_768);
+            }
+            iVar4 = XGetOverlappedResult(local_760,&local_770,0);
+          }
+          R_EndRemoteScreenUpdate();
+          if (iVar4 != 0) {
+            return 0;
+          }
+          if (local_770 != 0) {
+            return 0;
+          }
+          return 1;
         }
-                    /* WARNING: Subroutine does not return */
-        R_EndRemoteScreenUpdate();
+        break;
       }
-      goto LAB_827dd044;
+      R_DrawBlankScreenOnStartup();
+      Sys_Sleep(1);
+      iVar6 = iVar6 + 1;
+      cVar7 = Live_GetOnlineUserName(uVar2,local_740,0x10);
     }
-    R_DrawBlankScreenOnStartup();
-    Sys_Sleep(1);
-    iVar6 = iVar6 + 1;
-    cVar7 = Live_GetOnlineUserName(uVar2,local_740,0x10);
-  } while( true );
+    R_EndRemoteScreenUpdate();
+  }
+  return 0;
 }
 
 
@@ -262,11 +257,41 @@ void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)
 
 // 0827DF100  Memcard_SelectSaveDevice  (xenon/xenon_memorycard.cpp:316)
 
-void Memcard_SelectSaveDevice(void)
+undefined8 Memcard_SelectSaveDevice(undefined8 param_1,ulonglong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  undefined8 uVar1;
+  char cVar2;
+  byte in_stack_0000001f;
+  int local_30 [12];
+  
+  uVar1 = FUN_82a8cfd8();
+  in_stack_0000001f = (byte)param_2;
+  if (((int)uVar1 < 0) || (3 < (int)uVar1)) {
+    MyAssertHandler(0xffffffff821aaf18,0x140,0,0xffffffff8204997c,0xffffffff8204c51c,uVar1);
+  }
+  if ((param_2 & 0xff) == 0) {
+    cVar2 = Memcard_IsDeviceAvailable(uVar1,param_3,&stack0x0000001f);
+    if (cVar2 != '\0') {
+      Memcard_ClearLostSaveDeviceID(uVar1);
+      goto LAB_827df204;
+    }
+    param_2 = (ulonglong)in_stack_0000001f;
+  }
+  cVar2 = Memcard_ShowDeviceSelector(uVar1,param_2,param_3,1,0,local_30);
+  if (cVar2 == '\0') {
+    return 0;
+  }
+  if (local_30[0] == 0) {
+    MyAssertHandler(0xffffffff821aaf18,0x15e,0,0xffffffff82000bdc,0xffffffff821ab088);
+  }
+  Memcard_ClearLostSaveDeviceID(uVar1);
+  Memcard_SetSelectedDevice(uVar1,local_30[0]);
+LAB_827df204:
+  Dvar_SetBool(DAT_842f41c4,1);
+  uVar1 = SaveExists(PTR_s_savegame_svg_82b0d1e0);
+  Dvar_SetBool(DAT_842f41cc,uVar1);
+  return 1;
 }
 
 
@@ -277,26 +302,37 @@ void Memcard_UnselectSaveDevice(int param_1)
 {
   int iVar1;
   
-  if ((-1 < param_1) && (param_1 < 4)) {
-    iVar1 = Memcard_GetSelectedDeviceID(param_1);
-    if (iVar1 != 0) {
-      (&DAT_8421a478)[param_1] = 0;
-      XSetLaunchData(0xffffffff8421a0a0,1000);
-    }
-    return;
+  if ((param_1 < 0) || (3 < param_1)) {
+    MyAssertHandler(0xffffffff821aaf18,0x16d,0,0xffffffff8204997c,0xffffffff8204c51c,param_1);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff821aaf18,0x16d,0,0xffffffff8204997c,0xffffffff8204c51c,param_1);
+  iVar1 = Memcard_GetSelectedDeviceID(param_1);
+  if (iVar1 != 0) {
+    (&DAT_8421a478)[param_1] = 0;
+    XSetLaunchData(0xffffffff8421a0a0,1000);
+  }
+  return;
 }
 
 
 // 0827DD2F0  Memcard_SetSelectedDevice  (xenon/xenon_memorycard.cpp:377)
 
-void Memcard_SetSelectedDevice(void)
+void Memcard_SetSelectedDevice(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar1;
+  
+  iVar1 = FUN_82a8cfdc();
+  if ((iVar1 < 0) || (3 < iVar1)) {
+    MyAssertHandler(0xffffffff821aaf18,0x17a,0,0xffffffff8204997c,0xffffffff8204c51c,iVar1);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821aaf18,0x17c,0,0xffffffff82000bdc,0xffffffff821ab088);
+  }
+  if ((ulonglong)(uint)(&DAT_8421a478)[iVar1] != (param_2 & 0xffffffff)) {
+    (&DAT_8421a478)[iVar1] = (int)param_2;
+    XSetLaunchData(0xffffffff8421a0a0,1000);
+  }
+  return;
 }
 
 
@@ -305,11 +341,10 @@ void Memcard_SetSelectedDevice(void)
 undefined4 Memcard_GetSelectedDeviceID(int param_1)
 
 {
-  if ((-1 < param_1) && (param_1 < 4)) {
-    return (&DAT_8421a478)[param_1];
+  if ((param_1 < 0) || (3 < param_1)) {
+    MyAssertHandler(0xffffffff821aaf18,0x188,0,0xffffffff8204997c,0xffffffff8204c51c,param_1);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff821aaf18,0x188,0,0xffffffff8204997c,0xffffffff8204c51c,param_1);
+  return (&DAT_8421a478)[param_1];
 }
 
 
@@ -318,11 +353,10 @@ undefined4 Memcard_GetSelectedDeviceID(int param_1)
 undefined4 Memcard_GetLostDeviceID(int param_1)
 
 {
-  if ((-1 < param_1) && (param_1 < 4)) {
-    return (&DAT_8421a8b4)[param_1];
+  if ((param_1 < 0) || (3 < param_1)) {
+    MyAssertHandler(0xffffffff821aaf18,400,0,0xffffffff8204997c,0xffffffff8204c51c,param_1);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff821aaf18,400,0,0xffffffff8204997c,0xffffffff8204c51c,param_1);
+  return (&DAT_8421a8b4)[param_1];
 }
 
 
@@ -333,17 +367,15 @@ void Memcard_ClearLostSaveDeviceID(int param_1)
 {
   int iVar1;
   
-  if ((-1 < param_1) && (param_1 < 4)) {
-    (&DAT_8421a8b4)[param_1] = 0;
-    iVar1 = Memcard_GetLostDeviceID(param_1);
-    if (iVar1 != 0) {
-                    /* WARNING: Subroutine does not return */
-      MyAssertHandler(0xffffffff821aaf18,0x19e,1,0xffffffff82000bdc,0xffffffff821ab180);
-    }
-    return;
+  if ((param_1 < 0) || (3 < param_1)) {
+    MyAssertHandler(0xffffffff821aaf18,0x199,0,0xffffffff8204997c,0xffffffff8204c51c,param_1);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff821aaf18,0x199,0,0xffffffff8204997c,0xffffffff8204c51c,param_1);
+  (&DAT_8421a8b4)[param_1] = 0;
+  iVar1 = Memcard_GetLostDeviceID(param_1);
+  if (iVar1 != 0) {
+    MyAssertHandler(0xffffffff821aaf18,0x19e,1,0xffffffff82000bdc,0xffffffff821ab180);
+  }
+  return;
 }
 
 
@@ -355,29 +387,26 @@ void Memcard_RememberLostSaveDeviceID(int param_1)
   int iVar1;
   undefined4 uVar2;
   
-  if ((-1 < param_1) && (param_1 < 4)) {
-    iVar1 = Memcard_GetSelectedDeviceID(param_1);
-    if (iVar1 == 0) {
-      iVar1 = Memcard_GetLostDeviceID();
-      if (iVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
-        MyAssertHandler(0xffffffff821aaf18,0x1a9,0,0xffffffff82000bdc,0xffffffff821ab218);
-      }
-      Com_PrintWarning(0x10,0xffffffff821ab1b8,param_1);
-    }
-    else {
-      uVar2 = Memcard_GetSelectedDeviceID(param_1);
-      (&DAT_8421a8b4)[param_1] = uVar2;
-      iVar1 = Memcard_GetLostDeviceID(param_1);
-      if (iVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
-        MyAssertHandler(0xffffffff821aaf18,0x1b0,1,0xffffffff82000bdc,0xffffffff821ab218);
-      }
-    }
-    return;
+  if ((param_1 < 0) || (3 < param_1)) {
+    MyAssertHandler(0xffffffff821aaf18,0x1a4,0,0xffffffff8204997c,0xffffffff8204c51c,param_1);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff821aaf18,0x1a4,0,0xffffffff8204997c,0xffffffff8204c51c,param_1);
+  iVar1 = Memcard_GetSelectedDeviceID(param_1);
+  if (iVar1 == 0) {
+    iVar1 = Memcard_GetLostDeviceID();
+    if (iVar1 == 0) {
+      MyAssertHandler(0xffffffff821aaf18,0x1a9,0,0xffffffff82000bdc,0xffffffff821ab218);
+    }
+    Com_PrintWarning(0x10,0xffffffff821ab1b8,param_1);
+  }
+  else {
+    uVar2 = Memcard_GetSelectedDeviceID(param_1);
+    (&DAT_8421a8b4)[param_1] = uVar2;
+    iVar1 = Memcard_GetLostDeviceID(param_1);
+    if (iVar1 == 0) {
+      MyAssertHandler(0xffffffff821aaf18,0x1b0,1,0xffffffff82000bdc,0xffffffff821ab218);
+    }
+  }
+  return;
 }
 
 
@@ -407,11 +436,50 @@ bool Memcard_HasLostSelectedSaveDevice(void)
 
 // 0827DD4D0  Memcard_IsDeviceAvailable  (xenon/xenon_memorycard.cpp:465)
 
-void Memcard_IsDeviceAvailable(void)
+bool Memcard_IsDeviceAvailable(undefined8 param_1,int param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  undefined8 uVar1;
+  int iVar3;
+  ulonglong uVar2;
+  bool bVar4;
+  undefined1 auStack_80 [16];
+  ulonglong local_70;
+  
+  uVar1 = FUN_82a8cfd8();
+  if ((param_3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821aaf18,0x1d7,0,0xffffffff82000bdc,0xffffffff821ab0a8);
+  }
+  if (((int)uVar1 < 0) || (3 < (int)uVar1)) {
+    MyAssertHandler(0xffffffff821aaf18,0x1d9,0,0xffffffff8204997c,0xffffffff8204c51c,uVar1);
+  }
+  iVar3 = Memcard_GetSelectedDeviceID(uVar1);
+  if (iVar3 == 0) {
+    iVar3 = Memcard_GetLostDeviceID(uVar1);
+    if (iVar3 != 0) {
+      *(undefined1 *)param_3 = 1;
+    }
+    bVar4 = false;
+  }
+  else {
+    R_BeginRemoteScreenUpdate();
+    if (param_2 == 0) {
+      uVar1 = Memcard_GetSelectedDeviceID(uVar1);
+      iVar3 = XContentGetDeviceState(uVar1,0);
+    }
+    else {
+      uVar1 = Memcard_GetSelectedDeviceID(uVar1);
+      iVar3 = XContentGetDeviceData(uVar1,auStack_80);
+      if ((iVar3 == 0) && (uVar2 = XContentCalculateSize(param_2,0), local_70 < uVar2)) {
+        *(undefined1 *)param_3 = 1;
+        R_EndRemoteScreenUpdate();
+        return false;
+      }
+    }
+    R_EndRemoteScreenUpdate();
+    bVar4 = iVar3 == 0;
+  }
+  return bVar4;
 }
 
 
@@ -426,7 +494,6 @@ void Memcard_GetDeviceState(undefined8 param_1)
   
   iVar3 = Memcard_GetSelectedDeviceID();
   if (iVar3 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821aaf18,0x209,0,0xffffffff82000bdc,0xffffffff821ab0b4);
   }
   TaskManager_GetOpenTaskSlot(0xffffffff8421a8e0,param_1,1);
@@ -456,22 +523,18 @@ void Memcard_CheckForStorageDeviceChange(void)
     if (cVar2 != '\0') {
       iVar5 = (int)lVar4;
       if ((iVar5 < 0) || (3 < iVar5)) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff821aaf18,0x188,0,0xffffffff8204997c,0xffffffff8204c51c,lVar4);
       }
       if (*piVar3 != 0) {
         if ((iVar5 < 0) || (3 < iVar5)) {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff821aaf18,0x188,0,0xffffffff8204997c,0xffffffff8204c51c,lVar4);
         }
         if (*piVar3 == 0) {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff821aaf18,0x209,0,0xffffffff82000bdc,0xffffffff821ab0b4);
         }
         TaskManager_GetOpenTaskSlot(0xffffffff8421a8e0,lVar4,1);
         uVar1 = TaskManager_TaskToXOverlapped();
         if ((iVar5 < 0) || (3 < iVar5)) {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff821aaf18,0x188,0,0xffffffff8204997c,0xffffffff8204c51c,lVar4);
         }
         XContentGetDeviceState(*piVar3,uVar1);
@@ -479,20 +542,57 @@ void Memcard_CheckForStorageDeviceChange(void)
     }
     piVar3 = piVar3 + 1;
     lVar4 = lVar4 + 1;
-    if (-0x7bde5b79 < (int)piVar3) {
-      return;
-    }
-  } while( true );
+  } while ((int)piVar3 < -0x7bde5b78);
+  return;
 }
 
 
 // 0827DE5E0  Memcard_CheckAvailableOverlapped  (xenon/xenon_memorycard.cpp:554)
 
-void Memcard_CheckAvailableOverlapped(void)
+undefined8 Memcard_CheckAvailableOverlapped(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  int iVar2;
+  int *piVar3;
+  undefined8 uVar1;
+  uint uVar4;
+  int iVar5;
+  
+  iVar2 = FUN_82a8cfd0();
+  iVar5 = iVar2 * 0x30;
+  piVar3 = (int *)TaskManager_TaskToXOverlapped(iVar5 + -0x7bde571c);
+  if (piVar3 == (int *)0x0) {
+    MyAssertHandler(0xffffffff821aaf18,0x230,0,0xffffffff82000bdc,0xffffffff821ab380);
+  }
+  if ((&DAT_8421a90c)[iVar5] == '\0') {
+    MyAssertHandler(0xffffffff821aaf18,0x232,0,0xffffffff82000bdc,0xffffffff821ab34c);
+  }
+  if ((&DAT_8421a908)[iVar2 * 0xc] != 1) {
+    MyAssertHandler(0xffffffff821aaf18,0x233,0,0xffffffff82000bdc,0xffffffff821ab300);
+  }
+  if (3 < (byte)(&DAT_8421a90d)[iVar5]) {
+    MyAssertHandler(0xffffffff821aaf18,0x234,0,0xffffffff821ab290,(&DAT_8421a90d)[iVar5],4);
+  }
+  if (*piVar3 == 0x3e5) {
+    uVar1 = 0;
+  }
+  else {
+    XGetOverlappedResult(piVar3,0,0);
+    uVar4 = XGetOverlappedExtendedError(piVar3);
+    if ((uVar4 & 0xffff) == 0x48f) {
+      Memcard_RememberLostSaveDeviceID((&DAT_8421a90d)[iVar5]);
+      Memcard_UnselectSaveDevice((&DAT_8421a90d)[iVar5]);
+      Dvar_SetBool(DAT_842f41cc,0);
+      Dvar_SetBool(DAT_842f41c4,0);
+    }
+    else if (uVar4 != 0) {
+      MyAssertHandler(0xffffffff821aaf18,0x23e,0,0xffffffff82000bdc,0xffffffff821ab250);
+    }
+    TaskManager_TaskFromXOverlapped(0xffffffff8421a8e0,piVar3);
+    TaskManager_ClearTask();
+    uVar1 = 1;
+  }
+  return uVar1;
 }
 
 
@@ -509,49 +609,43 @@ void Memcard_CheckOngoingTasks(void)
   pcVar3 = &DAT_8421a90c;
   do {
     if (*pcVar3 != '\0') {
-      if (*(int *)(pcVar3 + -4) != 1) {
-                    /* WARNING: Subroutine does not return */
+      if (*(int *)(pcVar3 + -4) == 1) {
+        piVar1 = (int *)TaskManager_TaskToXOverlapped(pcVar3 + -0x28);
+        if (piVar1 == (int *)0x0) {
+          MyAssertHandler(0xffffffff821aaf18,0x230,0,0xffffffff82000bdc,0xffffffff821ab380);
+        }
+        if (*pcVar3 == '\0') {
+          MyAssertHandler(0xffffffff821aaf18,0x232,0,0xffffffff82000bdc,0xffffffff821ab34c);
+        }
+        if (*(int *)(pcVar3 + -4) != 1) {
+          MyAssertHandler(0xffffffff821aaf18,0x233,0,0xffffffff82000bdc,0xffffffff821ab300);
+        }
+        if (3 < (byte)pcVar3[1]) {
+          MyAssertHandler(0xffffffff821aaf18,0x234,0,0xffffffff821ab290,pcVar3[1],4);
+        }
+        if (*piVar1 != 0x3e5) {
+          XGetOverlappedResult(piVar1,0,0);
+          uVar2 = XGetOverlappedExtendedError(piVar1);
+          if ((uVar2 & 0xffff) == 0x48f) {
+            Memcard_RememberLostSaveDeviceID(pcVar3[1]);
+            Memcard_UnselectSaveDevice(pcVar3[1]);
+            Dvar_SetBool(DAT_842f41cc,0);
+            Dvar_SetBool(DAT_842f41c4,0);
+          }
+          else if (uVar2 != 0) {
+            MyAssertHandler(0xffffffff821aaf18,0x23e,0,0xffffffff82000bdc,0xffffffff821ab250);
+          }
+          TaskManager_TaskFromXOverlapped(0xffffffff8421a8e0,piVar1);
+          TaskManager_ClearTask();
+        }
+      }
+      else {
         MyAssertHandler(0xffffffff821aaf18,0x262,0,0xffffffff821ab3a0);
-      }
-      piVar1 = (int *)TaskManager_TaskToXOverlapped(pcVar3 + -0x28);
-      if (piVar1 == (int *)0x0) {
-                    /* WARNING: Subroutine does not return */
-        MyAssertHandler(0xffffffff821aaf18,0x230,0,0xffffffff82000bdc,0xffffffff821ab380);
-      }
-      if (*pcVar3 == '\0') {
-                    /* WARNING: Subroutine does not return */
-        MyAssertHandler(0xffffffff821aaf18,0x232,0,0xffffffff82000bdc,0xffffffff821ab34c);
-      }
-      if (*(int *)(pcVar3 + -4) != 1) {
-                    /* WARNING: Subroutine does not return */
-        MyAssertHandler(0xffffffff821aaf18,0x233,0,0xffffffff82000bdc,0xffffffff821ab300);
-      }
-      if (3 < (byte)pcVar3[1]) {
-                    /* WARNING: Subroutine does not return */
-        MyAssertHandler(0xffffffff821aaf18,0x234,0,0xffffffff821ab290,pcVar3[1],4);
-      }
-      if (*piVar1 != 0x3e5) {
-        XGetOverlappedResult(piVar1,0,0);
-        uVar2 = XGetOverlappedExtendedError(piVar1);
-        if ((uVar2 & 0xffff) == 0x48f) {
-          Memcard_RememberLostSaveDeviceID(pcVar3[1]);
-          Memcard_UnselectSaveDevice(pcVar3[1]);
-          Dvar_SetBool(DAT_842f41cc,0);
-          Dvar_SetBool(DAT_842f41c4,0);
-        }
-        else if (uVar2 != 0) {
-                    /* WARNING: Subroutine does not return */
-          MyAssertHandler(0xffffffff821aaf18,0x23e,0,0xffffffff82000bdc,0xffffffff821ab250);
-        }
-        TaskManager_TaskFromXOverlapped(0xffffffff8421a8e0,piVar1);
-        TaskManager_ClearTask();
       }
     }
     pcVar3 = pcVar3 + 0x30;
-    if (-0x7bde50f5 < (int)pcVar3) {
-      return;
-    }
-  } while( true );
+  } while ((int)pcVar3 < -0x7bde50f4);
+  return;
 }
 
 
@@ -582,6 +676,66 @@ void ClearMemcardError(undefined4 *param_1)
   param_1[1] = 0;
   param_1[2] = 0;
   return;
+}
+
+
+// 0827DE948  MemCard_OpenFromHDD  (xenon/xenon_memorycard.cpp:652)
+
+ulonglong MemCard_OpenFromHDD(undefined8 param_1,longlong param_2,ulonglong param_3)
+
+{
+  undefined4 *puVar1;
+  char *pcVar2;
+  char cVar4;
+  int iVar3;
+  char *pcVar6;
+  ulonglong uVar5;
+  uint local_40 [16];
+  
+  pcVar2 = (char *)FUN_82a8cfd4();
+  iVar3 = (int)param_2;
+  if ((iVar3 != 0) && (iVar3 != 1)) {
+    MyAssertHandler(0xffffffff821aaf18,0x291,0,0xffffffff82000bdc,0xffffffff821ab3d8);
+  }
+  pcVar6 = pcVar2;
+  if (pcVar2 == (char *)0x0) {
+    MyAssertHandler(0xffffffff821aaf18,0x292,0,0xffffffff82000bdc,0xffffffff82000be0);
+  }
+  do {
+    cVar4 = *pcVar6;
+    pcVar6 = pcVar6 + 1;
+  } while (cVar4 != '\0');
+  if ((char *)0x3f < pcVar6 + (-1 - (int)pcVar2)) {
+    MyAssertHandler(0xffffffff821aaf18,0x293,0,0xffffffff82000bdc,0xffffffff821ab3b8);
+  }
+  cVar4 = FS_IsUsingRemotePCSharing();
+  if (cVar4 == '\0') {
+    iVar3 = FS_FOpenFileByMode(pcVar2,local_40,param_2 != 0);
+  }
+  else {
+    if (iVar3 != 0) {
+      uVar5 = FS_FOpenFileWriteRemote(pcVar2,0);
+      iVar3 = -(uint)(uVar5 == 0);
+      goto LAB_827dea58;
+    }
+    iVar3 = FS_FOpenFileReadRemote(pcVar2,0,local_40);
+  }
+  uVar5 = (ulonglong)local_40[0];
+LAB_827dea58:
+  puVar1 = (undefined4 *)param_3;
+  if (iVar3 < 0) {
+    if ((param_3 & 0xffffffff) != 0) {
+      puVar1[1] = 0;
+      *(undefined1 *)puVar1 = 1;
+      puVar1[2] = PTR_s_GAME_SAVE_UNABLE_TO_ACCESS_DEVIC_82bffe14;
+    }
+  }
+  else if ((param_3 & 0xffffffff) != 0) {
+    *puVar1 = 0;
+    puVar1[1] = 0;
+    puVar1[2] = 0;
+  }
+  return uVar5;
 }
 
 
@@ -619,7 +773,6 @@ Memcard_OpenFile(undefined8 param_1,longlong param_2,undefined8 param_3,ulonglon
   
   puVar3 = (undefined4 *)FUN_82a8cfac();
   if ((param_6 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821aaf18,0x2c2,0,0xffffffff82000bdc,0xffffffff821ab088);
   }
   lVar2 = Sys_Milliseconds();
@@ -640,7 +793,6 @@ Memcard_OpenFile(undefined8 param_1,longlong param_2,undefined8 param_3,ulonglon
   }
   iVar12 = (int)param_5;
   if ((iVar12 < 0) || (3 < iVar12)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821aaf18,0x2d8,0,0xffffffff8204997c,0xffffffff8204c51c,param_5);
   }
   memset(&local_2d0,0,0x134);
@@ -667,7 +819,6 @@ Memcard_OpenFile(undefined8 param_1,longlong param_2,undefined8 param_3,ulonglon
     }
     if (2 < (param_4 & 0xffffffff)) {
       if (iVar13 != 3) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff821aaf18,0x311,0,0xffffffff821ab508,0xffffffff821ab520,param_4);
       }
       uVar15 = 0x82;
@@ -695,7 +846,6 @@ LAB_827dece4:
   } while (*pcVar11 != '\0');
   lVar9 = param_2;
   if (0x29 < ((lVar8 - param_2) - 1U & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821aaf18,0x31c,0,0xffffffff82000bdc,0xffffffff821ab4a4);
   }
   do {
@@ -703,7 +853,6 @@ LAB_827dece4:
     lVar9 = lVar9 + 1;
   } while (*pcVar11 != '\0');
   if (0xff < ((lVar9 - param_2) - 1U & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821aaf18,0x31d,0,0xffffffff82000bdc,0xffffffff821ab478);
   }
   I_strncpyz(auStack_1c8,param_2,0x2a);
@@ -718,7 +867,6 @@ LAB_827dece4:
       lVar8 = lVar8 + 1;
     } while (*pcVar11 != '\0');
     if (0xff < ((lVar8 - param_2) - 1U & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff821aaf18,0x340,0,0xffffffff82000bdc,0xffffffff821ab478);
     }
     Com_sprintf(aCStack_190,0x109,0xffffffff821ab430,auStack_2e0,param_2);
@@ -767,31 +915,224 @@ undefined8 Memcard_GetOpenError(void)
 
 // 0827DEF58  OpenContextFile  (xenon/xenon_memorycard.cpp:874)
 
-void OpenContextFile(void)
+ulonglong OpenContextFile(undefined8 param_1,undefined8 param_2,undefined8 param_3,
+                         undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  undefined8 uVar1;
+  ulonglong uVar2;
+  int iVar4;
+  undefined8 uVar3;
+  uint local_40 [16];
+  
+  uVar1 = FUN_82a8cfd0();
+  if (DAT_8421aee4 == '\0') {
+    if (((int)param_4 < 0) || (3 < (int)param_4)) {
+      MyAssertHandler(0xffffffff821aaf18,0x372,0,0xffffffff8204997c,0xffffffff8204c51c,param_4);
+    }
+    uVar2 = Memcard_GetSelectedDeviceID(param_4);
+    if ((uVar2 & 0xffffffff) == 0) {
+      DAT_8421a8d0 = CONCAT13(1,DAT_8421a8d0._1_3_);
+      DAT_8421a8d4 = 0;
+      DAT_8421a8d8 = PTR_s_GAME_SAVE_UNABLE_TO_ACCESS_DEVIC_82bffe14;
+    }
+    else {
+      iVar4 = Memcard_GetSelectedDeviceID(param_4);
+      if (iVar4 == 0) {
+        MyAssertHandler(0xffffffff821aaf18,0x37a,0,0xffffffff82000bdc,0xffffffff821ab0b4);
+      }
+      uVar3 = Memcard_GetSelectedDeviceID(param_4);
+      iVar4 = Memcard_OpenFile(local_40,uVar1,param_2,param_3,param_4,uVar3);
+      if (iVar4 == 0) {
+        uVar2 = (ulonglong)local_40[0];
+        DAT_8421a8d0 = 0;
+        DAT_8421a8d4 = 0;
+        DAT_8421a8d8 = (undefined *)0x0;
+        if (uVar2 == 0) {
+          MyAssertHandler(0xffffffff821aaf18,0x385,0,0xffffffff82000bdc,0xffffffff8207eeec);
+        }
+      }
+      else {
+        DAT_8421a8d4 = (uint)LZCOUNT(iVar4 + -1) >> 5;
+        DAT_8421a8d0 = CONCAT13(1,DAT_8421a8d0._1_3_);
+        uVar2 = 0;
+        DAT_8421a8d8 = PTR_s_GAME_SAVE_UNABLE_TO_ACCESS_DEVIC_82bffe14;
+      }
+    }
+  }
+  else {
+    uVar2 = MemCard_OpenFromHDD(uVar1,param_3,0xffffffff8421a8d0);
+  }
+  return uVar2;
+}
+
+
+// 0827DD838  MemCard_ReadFromHDD  (xenon/xenon_memorycard.cpp:912)
+
+undefined8
+MemCard_ReadFromHDD(undefined8 param_1,ulonglong param_2,undefined8 param_3,ulonglong param_4)
+
+{
+  undefined4 *puVar1;
+  ulonglong uVar2;
+  int iVar3;
+  
+  uVar2 = FUN_82a8cfd0();
+  if ((param_4 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821aaf18,0x393,0,0xffffffff82000bdc,0xffffffff8200882c);
+  }
+  if ((uVar2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821aaf18,0x394,0,0xffffffff82000bdc,0xffffffff8207eeec);
+  }
+  if ((int)param_3 < 1) {
+    MyAssertHandler(0xffffffff821aaf18,0x395,0,0xffffffff82000bdc,0xffffffff821ab0e0);
+  }
+  puVar1 = (undefined4 *)param_4;
+  if ((param_2 & 0xffffffff) == 0) {
+    iVar3 = FS_Seek(uVar2,param_3,0);
+    if (iVar3 == 0) {
+      if ((param_4 & 0xffffffff) != 0) {
+        *puVar1 = 0;
+        puVar1[1] = 0;
+        puVar1[2] = 0;
+      }
+    }
+    else if ((param_4 & 0xffffffff) != 0) {
+      puVar1[1] = 0;
+      *(undefined1 *)puVar1 = 1;
+      puVar1[2] = PTR_s_GAME_SAVE_UNABLE_TO_READ_FROM_DE_82bffe1c;
+    }
+  }
+  else {
+    param_3 = FS_Read(param_2,param_3,uVar2);
+    if ((int)param_3 == 0) {
+      if ((param_4 & 0xffffffff) != 0) {
+        puVar1[1] = 0;
+        *(undefined1 *)puVar1 = 1;
+        puVar1[2] = PTR_s_GAME_SAVE_UNABLE_TO_READ_FROM_DE_82bffe1c;
+      }
+    }
+    else if ((param_4 & 0xffffffff) != 0) {
+      *puVar1 = 0;
+      puVar1[1] = 0;
+      puVar1[2] = 0;
+    }
+  }
+  return param_3;
 }
 
 
 // 0827DD9A8  ReadFromMemoryCard  (xenon/xenon_memorycard.cpp:949)
 
-void ReadFromMemoryCard(void)
+ulonglong ReadFromMemoryCard(undefined8 param_1,ulonglong param_2,ulonglong param_3,
+                            ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  undefined4 *puVar1;
+  ulonglong uVar2;
+  BOOL BVar3;
+  DWORD DVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  longlong lVar7;
+  HANDLE hFile;
+  uint local_40 [16];
+  
+  uVar2 = FUN_82a8cfd0();
+  if ((param_4 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821aaf18,0x3b9,0,0xffffffff82000bdc,0xffffffff8200882c);
+  }
+  hFile = (HANDLE)uVar2;
+  if ((uVar2 & 0xffffffff) == 0) {
+    uVar5 = 0x3ba;
+    uVar6 = 0xffffffff8207eeec;
+  }
+  else {
+    if (hFile != (HANDLE)0xffffffff) goto LAB_827dda34;
+    uVar5 = 0x3bb;
+    uVar6 = 0xffffffff821aaf70;
+  }
+  MyAssertHandler(0xffffffff821aaf18,uVar5,0,0xffffffff82000bdc,uVar6);
+LAB_827dda34:
+  if (DAT_8421aee4 == '\0') {
+    if ((param_2 & 0xffffffff) == 0) {
+      DVar4 = SetFilePointer(hFile,(DWORD)param_3,(PLONG)0x0,1);
+      lVar7 = -(longlong)(int)DVar4 + -1;
+      BVar3 = (int)lVar7 + (-(uint)(lVar7 == 0) - ((int)-(longlong)(int)DVar4 + -2));
+    }
+    else {
+      WaitForSingleObject(DAT_8421a8b0,0xffffffff);
+      BVar3 = ReadFile(hFile,(LPVOID)param_2,(DWORD)param_3,local_40,(LPOVERLAPPED)0x0);
+      ReleaseMutex(DAT_8421a8b0);
+      param_3 = (ulonglong)local_40[0];
+    }
+    puVar1 = (undefined4 *)param_4;
+    if (BVar3 == 0) {
+      if ((param_4 & 0xffffffff) != 0) {
+        puVar1[1] = 0;
+        *(undefined1 *)puVar1 = 1;
+        puVar1[2] = PTR_s_GAME_SAVE_UNABLE_TO_ACCESS_DEVIC_82bffe14;
+      }
+      param_3 = 0xffffffffffffffff;
+    }
+    else if ((param_3 & 0xffffffff) == 0) {
+      if ((param_4 & 0xffffffff) != 0) {
+        puVar1[1] = 0;
+        *(undefined1 *)puVar1 = 1;
+        puVar1[2] = PTR_s_GAME_SAVE_UNABLE_TO_READ_FROM_DE_82bffe1c;
+      }
+      param_3 = 0;
+    }
+    else if ((param_4 & 0xffffffff) != 0) {
+      *puVar1 = 0;
+      puVar1[1] = 0;
+      puVar1[2] = 0;
+    }
+  }
+  else {
+    param_3 = MemCard_ReadFromHDD(uVar2,param_2,param_3,param_4);
+  }
+  return param_3;
 }
 
 
 // 0827DDB68  MemCard_WriteToHDD  (xenon/xenon_memorycard.cpp:995)
 
-void MemCard_WriteToHDD(void)
+void MemCard_WriteToHDD(undefined8 param_1,ulonglong param_2,undefined8 param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  undefined4 *puVar1;
+  ulonglong uVar2;
+  int iVar3;
+  
+  uVar2 = FUN_82a8cfd0();
+  if ((uVar2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821aaf18,0x3e6,0,0xffffffff82000bdc,0xffffffff8207eeec);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821aaf18,999,0,0xffffffff82000bdc,0xffffffff82007e24);
+  }
+  if ((int)param_3 < 1) {
+    MyAssertHandler(0xffffffff821aaf18,1000,0,0xffffffff82000bdc,0xffffffff8219851c);
+  }
+  if ((param_4 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821aaf18,0x3e9,0,0xffffffff82000bdc,0xffffffff8200882c);
+  }
+  iVar3 = FS_Write(param_2,param_3,uVar2);
+  puVar1 = (undefined4 *)param_4;
+  if (iVar3 == (int)param_3) {
+    if ((param_4 & 0xffffffff) != 0) {
+      *puVar1 = 0;
+      puVar1[1] = 0;
+      puVar1[2] = 0;
+    }
+  }
+  else if ((param_4 & 0xffffffff) != 0) {
+    puVar1[1] = 0;
+    *(undefined1 *)puVar1 = 1;
+    puVar1[2] = PTR_s_GAME_SAVE_INSUFFICIENT_FREE_DISK_82bffe18;
+  }
+  return;
 }
 
 
@@ -822,21 +1163,107 @@ void MemCard_SetDefaultOverlappedParams(undefined4 *param_1)
 
 // 0827DDCC8  WriteToMemoryCardFile  (xenon/xenon_memorycard.cpp:1044)
 
-void WriteToMemoryCardFile(void)
+BOOL WriteToMemoryCardFile(undefined8 param_1,undefined8 param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  ulonglong uVar1;
+  BOOL BVar2;
+  DWORD DVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  uint local_30 [12];
+  
+  uVar1 = FUN_82a8cfd8();
+  if ((uVar1 & 0xffffffff) == 0) {
+    uVar4 = 0x417;
+    uVar5 = 0xffffffff8207eeec;
+  }
+  else {
+    if ((HANDLE)uVar1 != (HANDLE)0xffffffff) goto LAB_827ddd24;
+    uVar4 = 0x418;
+    uVar5 = 0xffffffff821aaf70;
+  }
+  MyAssertHandler(0xffffffff821aaf18,uVar4,0,0xffffffff82000bdc,uVar5);
+LAB_827ddd24:
+  if (DAT_8421aee4 == '\0') {
+    ProfLoad_Begin(0xffffffff821ab0f8);
+    DVar3 = WaitForSingleObject(DAT_8421a8b0,0xffffffff);
+    ProfLoad_End(DVar3);
+    ProfLoad_Begin(0xffffffff821ab0ec);
+    BVar2 = WriteFile((HANDLE)uVar1,(LPCVOID)param_2,(DWORD)param_3,local_30,(LPOVERLAPPED)0x0);
+    if (BVar2 == 0) {
+      ProfLoad_End();
+      BVar2 = ReleaseMutex(DAT_8421a8b0);
+      DAT_8421a8c8 = 0;
+      DAT_8421a8c4 = CONCAT13(1,DAT_8421a8c4._1_3_);
+      DAT_8421a8cc = PTR_s_GAME_SAVE_UNABLE_TO_ACCESS_DEVIC_82bffe14;
+    }
+    else {
+      ProfLoad_End();
+      BVar2 = ReleaseMutex(DAT_8421a8b0);
+      if ((ulonglong)local_30[0] == (param_3 & 0xffffffff)) {
+        DAT_8421a8c4 = 0;
+        DAT_8421a8c8 = 0;
+        DAT_8421a8cc = (undefined *)0x0;
+      }
+      else {
+        DAT_8421a8c8 = 0;
+        DAT_8421a8c4 = CONCAT13(1,DAT_8421a8c4._1_3_);
+        DAT_8421a8cc = PTR_s_GAME_SAVE_INSUFFICIENT_FREE_DISK_82bffe18;
+      }
+    }
+  }
+  else {
+    ProfLoad_Begin(0xffffffff821ab10c);
+    MemCard_WriteToHDD(uVar1,param_2,param_3,0xffffffff8421a8c4);
+    BVar2 = ProfLoad_End();
+  }
+  return BVar2;
 }
 
 
 // 0827DDE40  WriteToMemoryCardFileAsync  (xenon/xenon_memorycard.cpp:1091)
 
-void WriteToMemoryCardFileAsync(void)
+void WriteToMemoryCardFileAsync
+               (undefined8 param_1,LPCVOID param_2,DWORD param_3,LPOVERLAPPED param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  HANDLE hFile;
+  BOOL BVar1;
+  DWORD DVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  DWORD aDStack_30 [12];
+  
+  hFile = (HANDLE)FUN_82a8cfd8();
+  if (hFile == (HANDLE)0x0) {
+    uVar3 = 0x447;
+    uVar4 = 0xffffffff8207eeec;
+  }
+  else {
+    if (hFile != (HANDLE)0xffffffff) goto LAB_827ddea0;
+    uVar3 = 0x448;
+    uVar4 = 0xffffffff821aaf70;
+  }
+  MyAssertHandler(0xffffffff821aaf18,uVar3,0,0xffffffff82000bdc,uVar4);
+LAB_827ddea0:
+  if (DAT_8421aee4 == '\0') {
+    BVar1 = WriteFile(hFile,param_2,param_3,aDStack_30,param_4);
+    if ((BVar1 == 0) && (DVar2 = GetLastError(), DVar2 != 0x3e5)) {
+      DAT_8421a8c4 = CONCAT13(1,DAT_8421a8c4._1_3_);
+      DAT_8421a8c8 = 0;
+      DAT_8421a8cc = PTR_s_GAME_SAVE_INSUFFICIENT_FREE_DISK_82bffe18;
+    }
+    else {
+      DAT_8421a8c4 = 0;
+      DAT_8421a8c8 = 0;
+      DAT_8421a8cc = (undefined *)0x0;
+    }
+  }
+  else {
+    MemCard_WriteToHDD();
+  }
+  return;
 }
 
 
@@ -854,7 +1281,6 @@ void CloseContextFile(HANDLE param_1)
   
   if (param_1 != (HANDLE)0x0) {
     if (param_1 == (HANDLE)0xffffffff) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff821aaf18,0x46d,0,0xffffffff82000bdc,0xffffffff821aaf70);
     }
     CloseHandle(param_1);
@@ -910,64 +1336,61 @@ void DeleteContextFile(void)
     uVar10 = 0xffffffff8207eeec;
   }
   else {
-    if (hObject != (HANDLE)0xffffffff) {
-      Sys_EnterCriticalSection(0x2c);
-      iVar7 = 0;
-      uVar8 = 0;
-      piVar9 = &DAT_8421aee8;
-      while ((HANDLE)*piVar9 != hObject) {
-        uVar8 = uVar8 + 0x38;
-        iVar7 = iVar7 + 1;
-        piVar9 = piVar9 + 0xe;
-        if (0x6ff < uVar8) {
-          Sys_LeaveCriticalSection(0x2c);
-          return;
-        }
-      }
-      uVar1 = (&DAT_8421aeec)[iVar7 * 0xe];
-      uVar2 = (&DAT_8421aef0)[iVar7 * 0xe];
-      if (hObject != (HANDLE)0x0) {
-        if (hObject == (HANDLE)0xffffffff) {
-                    /* WARNING: Subroutine does not return */
-          MyAssertHandler(0xffffffff821aaf18,0x46d,0,0xffffffff82000bdc,0xffffffff821aaf70);
-        }
-        CloseHandle(hObject);
-        Sys_EnterCriticalSection(0x2c);
-        iVar6 = 0;
-        uVar8 = 0;
-        piVar9 = &DAT_8421aee8;
-        do {
-          if ((HANDLE)*piVar9 == hObject) {
-            (&DAT_8421aee8)[iVar6 * 0xe] = 0;
-            Com_sprintf(auStack_190,9,0xffffffff821ab144);
-            lVar3 = Sys_Milliseconds();
-            XContentClose(auStack_190,0);
-            lVar4 = Sys_Milliseconds();
-            Com_Printf(0x10,0xffffffff821ab120,auStack_190,lVar4 - lVar3);
-            break;
-          }
-          uVar8 = uVar8 + 0x38;
-          iVar6 = iVar6 + 1;
-          piVar9 = piVar9 + 0xe;
-        } while (uVar8 < 0x700);
-        Sys_LeaveCriticalSection(0x2c);
-      }
-      if ((&DAT_8421aee8)[iVar7 * 0xe] == 0) {
-        memset(&local_180,0,0x134);
-        I_strncpyz(auStack_78,&DAT_8421aef4 + iVar7 * 0x38,0x2a);
-        local_17c = 1;
-        local_180 = uVar2;
-        XContentDelete(uVar1,&local_180,0);
-        Sys_LeaveCriticalSection(0x2c);
-        return;
-      }
-                    /* WARNING: Subroutine does not return */
-      MyAssertHandler(0xffffffff821aaf18,0x49c,0,0xffffffff82000bdc,0xffffffff821ab14c);
-    }
+    if (hObject != (HANDLE)0xffffffff) goto LAB_827de0a0;
     uVar5 = 0x48e;
   }
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff821aaf18,uVar5,0,0xffffffff82000bdc,uVar10);
+LAB_827de0a0:
+  Sys_EnterCriticalSection(0x2c);
+  iVar7 = 0;
+  uVar8 = 0;
+  piVar9 = &DAT_8421aee8;
+  while ((HANDLE)*piVar9 != hObject) {
+    uVar8 = uVar8 + 0x38;
+    iVar7 = iVar7 + 1;
+    piVar9 = piVar9 + 0xe;
+    if (0x6ff < uVar8) {
+      Sys_LeaveCriticalSection(0x2c);
+      return;
+    }
+  }
+  uVar1 = (&DAT_8421aeec)[iVar7 * 0xe];
+  uVar2 = (&DAT_8421aef0)[iVar7 * 0xe];
+  if (hObject != (HANDLE)0x0) {
+    if (hObject == (HANDLE)0xffffffff) {
+      MyAssertHandler(0xffffffff821aaf18,0x46d,0,0xffffffff82000bdc,0xffffffff821aaf70);
+    }
+    CloseHandle(hObject);
+    Sys_EnterCriticalSection(0x2c);
+    iVar6 = 0;
+    uVar8 = 0;
+    piVar9 = &DAT_8421aee8;
+    do {
+      if ((HANDLE)*piVar9 == hObject) {
+        (&DAT_8421aee8)[iVar6 * 0xe] = 0;
+        Com_sprintf(auStack_190,9,0xffffffff821ab144);
+        lVar3 = Sys_Milliseconds();
+        XContentClose(auStack_190,0);
+        lVar4 = Sys_Milliseconds();
+        Com_Printf(0x10,0xffffffff821ab120,auStack_190,lVar4 - lVar3);
+        break;
+      }
+      uVar8 = uVar8 + 0x38;
+      iVar6 = iVar6 + 1;
+      piVar9 = piVar9 + 0xe;
+    } while (uVar8 < 0x700);
+    Sys_LeaveCriticalSection(0x2c);
+  }
+  if ((&DAT_8421aee8)[iVar7 * 0xe] != 0) {
+    MyAssertHandler(0xffffffff821aaf18,0x49c,0,0xffffffff82000bdc,0xffffffff821ab14c);
+  }
+  memset(&local_180,0,0x134);
+  I_strncpyz(auStack_78,&DAT_8421aef4 + iVar7 * 0x38,0x2a);
+  local_17c = 1;
+  local_180 = uVar2;
+  XContentDelete(uVar1,&local_180,0);
+  Sys_LeaveCriticalSection(0x2c);
+  return;
 }
 
 
@@ -990,11 +1413,9 @@ void DeleteContextFile(void)
   
   pcVar5 = (char *)FUN_82a8cfc0();
   if (pcVar5 == (char *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821aaf18,0x4b5,0,0xffffffff82000bdc,0xffffffff820a7b18);
   }
   if (*pcVar5 == '\0') {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821aaf18,0x4b6,0,0xffffffff82000bdc,0xffffffff821ab174);
   }
   Sys_EnterCriticalSection(0x2c);
@@ -1016,7 +1437,6 @@ void DeleteContextFile(void)
         iVar4 = piVar9[2];
         CloseContextFile();
         if (*piVar9 != 0) {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff821aaf18,0x4c5,0,0xffffffff82000bdc,0xffffffff821ab14c);
         }
         memset(local_190,0,0x134);

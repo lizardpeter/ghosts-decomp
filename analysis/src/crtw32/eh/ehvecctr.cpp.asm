@@ -3,3 +3,35 @@
 ; 082A97BE8  `eh_vector_constructor_iterator'  (line unknown)
   082A97BE8  7D8802A6             mfspr r12,LR
   082A97BEC  4BFF53E5             bl 0x82a8cfd0
+  082A97BF0  3BE1FF70             subi r31,r1,0x90
+  082A97BF4  9421FF70             stwu r1,-0x90(r1)
+  082A97BF8  7C7E1B78             or r30,r3,r3
+  082A97BFC  907F00A4             stw r3,0xa4(r31)
+  082A97C00  3B800000             li r28,0x0
+  082A97C04  90FF00C4             stw r7,0xc4(r31)
+  082A97C08  7C9D2378             or r29,r4,r4
+  082A97C0C  939F0054             stw r28,0x54(r31)
+  082A97C10  7CBA2B78             or r26,r5,r5
+  082A97C14  909F00AC             stw r4,0xac(r31)
+  082A97C18  7CDB3378             or r27,r6,r6
+  082A97C1C  7D084378             or r8,r8,r8
+LAB_82a97c20:
+  082A97C20  939F0050             stw r28,0x50(r31)
+  082A97C24  7F1CD000             cmpw cr6,r28,r26
+  082A97C28  40980024             bge cr6,0x82a97c4c
+  082A97C2C  7FC3F378             or r3,r30,r30
+  082A97C30  7F6903A6             mtspr CTR,r27
+  082A97C34  4E800421             bctrl
+  082A97C38  7FDEEA14             add r30,r30,r29
+  082A97C3C  93DF00A4             stw r30,0xa4(r31)
+  082A97C40  7D084378             or r8,r8,r8
+  082A97C44  3B9C0001             addi r28,r28,0x1
+  082A97C48  4BFFFFD8             b 0x82a97c20
+LAB_82a97c4c:
+  082A97C4C  39600001             li r11,0x1
+  082A97C50  917F0054             stw r11,0x54(r31)
+  082A97C54  7D084378             or r8,r8,r8
+  082A97C58  399F0090             addi r12,r31,0x90
+  082A97C5C  4800003D             bl 0x82a97c98
+  082A97C60  383F0090             addi r1,r31,0x90
+  082A97C64  4BFF53BC             b 0x82a8d020

@@ -84,6 +84,31 @@ LAB_82a7da60:
 ; 082A7DA88  bdAntiCheatChallengeParam::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdAntiCheat/bdAntiCheatChallengeParam.cpp:77)
   082A7DA88  7D8802A6             mfspr r12,LR
   082A7DA8C  4800F54D             bl 0x82a8cfd8
+  082A7DA90  3BE1FF80             subi r31,r1,0x80
+  082A7DA94  9421FF80             stwu r1,-0x80(r1)
+  082A7DA98  7C7E1B78             or r30,r3,r3
+  082A7DA9C  909F009C             stw r4,0x9c(r31)
+  082A7DAA0  7C9C2378             or r28,r4,r4
+  082A7DAA4  80630004             lwz r3,0x4(r3)
+  082A7DAA8  3BBE0004             addi r29,r30,0x4
+  082A7DAAC  2B030000             cmplwi cr6,r3,0x0
+  082A7DAB0  419A0018             beq cr6,0x82a7dac8
+  082A7DAB4  907F0050             stw r3,0x50(r31)
+  082A7DAB8  4BFE42A1             bl 0x82a61d58
+  082A7DABC  39600000             li r11,0x0
+  082A7DAC0  917D0000             stw r11,0x0(r29)
+  082A7DAC4  917E0008             stw r11,0x8(r30)
+LAB_82a7dac8:
+  082A7DAC8  38BE0008             addi r5,r30,0x8
+  082A7DACC  807C0000             lwz r3,0x0(r28)
+  082A7DAD0  7FA4EB78             or r4,r29,r29
+  082A7DAD4  4BFE4FCD             bl 0x82a62aa0
+  082A7DAD8  7C7E1B78             or r30,r3,r3
+  082A7DADC  7F83E378             or r3,r28,r28
+  082A7DAE0  4BE23401             bl 0x828a0ee0
+  082A7DAE4  7FC3F378             or r3,r30,r30
+  082A7DAE8  383F0080             addi r1,r31,0x80
+  082A7DAEC  4800F53C             b 0x82a8d028
 
 ; 082A7DB18  bdAntiCheatChallengeParam::`scalar_deleting_destructor'  (line unknown)
   082A7DB18  7D8802A6             mfspr r12,LR

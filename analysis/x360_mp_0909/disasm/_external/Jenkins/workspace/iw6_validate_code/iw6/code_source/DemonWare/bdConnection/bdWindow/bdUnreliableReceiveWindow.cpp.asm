@@ -34,10 +34,64 @@
 ; 082CA3520  bdUnreliableReceiveWindow::add  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdWindow/bdUnreliableReceiveWindow.cpp:24)
   082CA3520  7D8802A6             mfspr r12,LR
   082CA3524  4BFDB005             bl 0x82c7e528
+  082CA3528  3BE1FF80             subi r31,r1,0x80
+  082CA352C  9421FF80             stwu r1,-0x80(r1)
+  082CA3530  7C7E1B78             or r30,r3,r3
+  082CA3534  909F009C             stw r4,0x9c(r31)
+  082CA3538  7C9C2378             or r28,r4,r4
+  082CA353C  80640000             lwz r3,0x0(r4)
+  082CA3540  3BBE0004             addi r29,r30,0x4
+  082CA3544  4BFFEE75             bl 0x82ca23b8
+  082CA3548  5465043E             rlwinm r5,r3,0x0,0x10,0x1f
+  082CA354C  7FA4EB78             or r4,r29,r29
+  082CA3550  387F0050             addi r3,r31,0x50
+  082CA3554  38C00010             li r6,0x10
+  082CA3558  48005399             bl 0x82ca88f0
+  082CA355C  7FA4EB78             or r4,r29,r29
+  082CA3560  387F0050             addi r3,r31,0x50
+  082CA3564  480052FD             bl 0x82ca8860
+  082CA3568  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082CA356C  4182001C             beq 0x82ca3588
+  082CA3570  387E0008             addi r3,r30,0x8
+  082CA3574  809E000C             lwz r4,0xc(r30)
+  082CA3578  7F85E378             or r5,r28,r28
+  082CA357C  4BFFE9B5             bl 0x82ca1f30
+  082CA3580  817F0050             lwz r11,0x50(r31)
+  082CA3584  917D0000             stw r11,0x0(r29)
+LAB_82ca3588:
+  082CA3588  7F83E378             or r3,r28,r28
+  082CA358C  4BFF87B5             bl 0x82c9bd40
+  082CA3590  38600001             li r3,0x1
+  082CA3594  383F0080             addi r1,r31,0x80
+  082CA3598  4BFDAFE0             b 0x82c7e578
 
 ; 082CA3350  bdUnreliableReceiveWindow::getNextToRead  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdWindow/bdUnreliableReceiveWindow.cpp:38)
   082CA3350  7D8802A6             mfspr r12,LR
   082CA3354  4BFDB1D9             bl 0x82c7e52c
+  082CA3358  3BE1FF80             subi r31,r1,0x80
+  082CA335C  9421FF80             stwu r1,-0x80(r1)
+  082CA3360  7C7E1B78             or r30,r3,r3
+  082CA3364  907F0094             stw r3,0x94(r31)
+  082CA3368  39600000             li r11,0x0
+  082CA336C  917F0050             stw r11,0x50(r31)
+  082CA3370  91630000             stw r11,0x0(r3)
+  082CA3374  81440010             lwz r10,0x10(r4)
+  082CA3378  39600001             li r11,0x1
+  082CA337C  2B0A0000             cmplwi cr6,r10,0x0
+  082CA3380  917F0050             stw r11,0x50(r31)
+  082CA3384  419A0024             beq cr6,0x82ca33a8
+  082CA3388  3BA40008             addi r29,r4,0x8
+  082CA338C  7FA3EB78             or r3,r29,r29
+  082CA3390  4BFFEAE1             bl 0x82ca1e70
+  082CA3394  7C641B78             or r4,r3,r3
+  082CA3398  7FC3F378             or r3,r30,r30
+  082CA339C  4BFFCBAD             bl 0x82c9ff48
+  082CA33A0  7FA3EB78             or r3,r29,r29
+  082CA33A4  4BFFEC9D             bl 0x82ca2040
+LAB_82ca33a8:
+  082CA33A8  7FC3F378             or r3,r30,r30
+  082CA33AC  383F0080             addi r1,r31,0x80
+  082CA33B0  4BFDB1CC             b 0x82c7e57c
 
 ; 082CA33F8  bdUnreliableReceiveWindow::reset  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdWindow/bdUnreliableReceiveWindow.cpp:52)
   082CA33F8  7D8802A6             mfspr r12,LR

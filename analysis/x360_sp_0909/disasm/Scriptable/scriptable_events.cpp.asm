@@ -3,6 +3,48 @@
 ; 08269E320  ScriptableEvents_GetTypeFromName  (Scriptable/scriptable_events.cpp:182)
   08269E320  7D8802A6             mfspr r12,LR
   08269E324  483EECB5             bl 0x82a8cfd8
+  08269E328  9421FF80             stwu r1,-0x80(r1)
+  08269E32C  7C7D1B78             or r29,r3,r3
+  08269E330  7C9C2378             or r28,r4,r4
+  08269E334  2B040000             cmplwi cr6,r4,0x0
+  08269E338  409A0028             bne cr6,0x8269e360
+  08269E33C  3D60820B             lis r11,-0x7df5
+  08269E340  3D408200             lis r10,-0x7e00
+  08269E344  3D20820B             lis r9,-0x7df5
+  08269E348  38EBE164             subi r7,r11,0x1e9c
+  08269E34C  38CA0BDC             addi r6,r10,0xbdc
+  08269E350  3869E108             subi r3,r9,0x1ef8
+  08269E354  38A00000             li r5,0x0
+  08269E358  388000B9             li r4,0xb9
+  08269E35C  480B2DAD             bl 0x82751108
+LAB_8269e360:
+  08269E360  3D60820B             lis r11,-0x7df5
+  08269E364  3BC00000             li r30,0x0
+  08269E368  3BEBDAD0             subi r31,r11,0x2530
+LAB_8269e36c:
+  08269E36C  7FA3EB78             or r3,r29,r29
+  08269E370  809F0000             lwz r4,0x0(r31)
+  08269E374  481033D5             bl 0x827a1748
+  08269E378  2F030000             cmpwi cr6,r3,0x0
+  08269E37C  419A0020             beq cr6,0x8269e39c
+  08269E380  3BDE0001             addi r30,r30,0x1
+  08269E384  3BFF0008             addi r31,r31,0x8
+  08269E388  2B1E000B             cmplwi cr6,r30,0xb
+  08269E38C  4198FFE0             blt cr6,0x8269e36c
+  08269E390  38600000             li r3,0x0
+  08269E394  38210080             addi r1,r1,0x80
+  08269E398  483EEC90             b 0x82a8d028
+LAB_8269e39c:
+  08269E39C  2B1E000B             cmplwi cr6,r30,0xb
+  08269E3A0  41980010             blt cr6,0x8269e3b0
+  08269E3A4  38600000             li r3,0x0
+  08269E3A8  38210080             addi r1,r1,0x80
+  08269E3AC  483EEC7C             b 0x82a8d028
+LAB_8269e3b0:
+  08269E3B0  93DC0000             stw r30,0x0(r28)
+  08269E3B4  38600001             li r3,0x1
+  08269E3B8  38210080             addi r1,r1,0x80
+  08269E3BC  483EEC6C             b 0x82a8d028
 
 ; 08269E3C0  ScriptableEvents_GetTypeParseStr  (Scriptable/scriptable_events.cpp:202)
   08269E3C0  7D8802A6             mfspr r12,LR
@@ -123,6 +165,60 @@ LAB_8269e540:
 ; 08269E568  ScriptableEvents_GetNotetrackTypeFromName  (Scriptable/scriptable_events.cpp:230)
   08269E568  7D8802A6             mfspr r12,LR
   08269E56C  483EEA6D             bl 0x82a8cfd8
+  08269E570  9421FF80             stwu r1,-0x80(r1)
+  08269E574  3D60820B             lis r11,-0x7df5
+  08269E578  3D408200             lis r10,-0x7e00
+  08269E57C  7C7D1B78             or r29,r3,r3
+  08269E580  7C9C2378             or r28,r4,r4
+  08269E584  2B030000             cmplwi cr6,r3,0x0
+  08269E588  3BEBE108             subi r31,r11,0x1ef8
+  08269E58C  3BCA0BDC             addi r30,r10,0xbdc
+  08269E590  409A0020             bne cr6,0x8269e5b0
+  08269E594  3D608205             lis r11,-0x7dfb
+  08269E598  7FC6F378             or r6,r30,r30
+  08269E59C  38EB1A30             addi r7,r11,0x1a30
+  08269E5A0  7FE3FB78             or r3,r31,r31
+  08269E5A4  38A00000             li r5,0x0
+  08269E5A8  388000E9             li r4,0xe9
+  08269E5AC  480B2B5D             bl 0x82751108
+LAB_8269e5b0:
+  08269E5B0  2B1C0000             cmplwi cr6,r28,0x0
+  08269E5B4  409A0020             bne cr6,0x8269e5d4
+  08269E5B8  3D60820B             lis r11,-0x7df5
+  08269E5BC  7FC6F378             or r6,r30,r30
+  08269E5C0  38EBE1F8             subi r7,r11,0x1e08
+  08269E5C4  7FE3FB78             or r3,r31,r31
+  08269E5C8  38A00000             li r5,0x0
+  08269E5CC  388000EA             li r4,0xea
+  08269E5D0  480B2B39             bl 0x82751108
+LAB_8269e5d4:
+  08269E5D4  3D60820B             lis r11,-0x7df5
+  08269E5D8  3BC00000             li r30,0x0
+  08269E5DC  3BEBE088             subi r31,r11,0x1f78
+LAB_8269e5e0:
+  08269E5E0  7FA3EB78             or r3,r29,r29
+  08269E5E4  809F0000             lwz r4,0x0(r31)
+  08269E5E8  48103161             bl 0x827a1748
+  08269E5EC  2F030000             cmpwi cr6,r3,0x0
+  08269E5F0  419A0020             beq cr6,0x8269e610
+  08269E5F4  3BDE0001             addi r30,r30,0x1
+  08269E5F8  3BFF0008             addi r31,r31,0x8
+  08269E5FC  2B1E0002             cmplwi cr6,r30,0x2
+  08269E600  4198FFE0             blt cr6,0x8269e5e0
+  08269E604  38600000             li r3,0x0
+  08269E608  38210080             addi r1,r1,0x80
+  08269E60C  483EEA1C             b 0x82a8d028
+LAB_8269e610:
+  08269E610  2B1E0002             cmplwi cr6,r30,0x2
+  08269E614  41980010             blt cr6,0x8269e624
+  08269E618  38600000             li r3,0x0
+  08269E61C  38210080             addi r1,r1,0x80
+  08269E620  483EEA08             b 0x82a8d028
+LAB_8269e624:
+  08269E624  93DC0000             stw r30,0x0(r28)
+  08269E628  38600001             li r3,0x1
+  08269E62C  38210080             addi r1,r1,0x80
+  08269E630  483EE9F8             b 0x82a8d028
 
 ; 08269E638  ScriptableEvents_GetNotetrackTypeParseStr  (Scriptable/scriptable_events.cpp:251)
   08269E638  7D8802A6             mfspr r12,LR

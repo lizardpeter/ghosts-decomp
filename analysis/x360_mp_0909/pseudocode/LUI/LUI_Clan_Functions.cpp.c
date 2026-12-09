@@ -1133,11 +1133,55 @@ undefined8 LUI_LuaCall_Clan_GetModifierForPlaylist(int param_1)
 
 // 0823E6F00  LUI_LuaCall_Clan_CanUseEntitlement  (LUI/LUI_Clan_Functions.cpp:491)
 
-void LUI_LuaCall_Clan_CanUseEntitlement(void)
+undefined8 LUI_LuaCall_Clan_CanUseEntitlement(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  uint *puVar1;
+  uint uVar2;
+  int iVar4;
+  int iVar5;
+  undefined8 uVar3;
+  char cVar6;
+  ulonglong uVar7;
+  undefined8 uVar8;
+  double dVar9;
+  undefined4 local_40 [2];
+  longlong local_38;
+  
+  iVar4 = FUN_82c7e528();
+  if (((((*(uint *)(iVar4 + 0x24) - *(uint *)(iVar4 + 0x28) & 0xfffffff8) != 0x10) ||
+       (*(uint *)(iVar4 + 0x24) <= *(uint *)(iVar4 + 0x28))) ||
+      (iVar5 = hks_obj_isnumber(), iVar5 == 0)) ||
+     ((*(uint *)(iVar4 + 0x24) <= *(int *)(iVar4 + 0x28) + 8U ||
+      ((uVar2 = *(uint *)(*(int *)(iVar4 + 0x28) + 0xc) & 0xf, uVar2 != 4 && (uVar2 != 3)))))) {
+    luaL_error(iVar4,0xffffffff82023270);
+  }
+  if (*(uint *)(iVar4 + 0x28) < *(uint *)(iVar4 + 0x24)) {
+    dVar9 = (double)hks_obj_tonumber(iVar4);
+  }
+  else {
+    dVar9 = 0.0;
+  }
+  local_38 = (longlong)(int)dVar9;
+  uVar7 = (ulonglong)*(uint *)(iVar4 + 0x28) + 8;
+  if ((uVar7 & 0xffffffff) < (ulonglong)*(uint *)(iVar4 + 0x24)) {
+    uVar8 = hks_obj_tolstring(iVar4,uVar7,0);
+  }
+  else {
+    uVar8 = 0;
+  }
+  cVar6 = '\0';
+  StringTable_GetAsset(0xffffffff8202325c,local_40);
+  uVar8 = StringTable_LookupRowNumForValue(local_40[0],0,uVar8);
+  if ((int)uVar8 != -1) {
+    uVar3 = CL_LocalClientNumFromControllerIndex((int)dVar9);
+    cVar6 = LiveStorage_IsItemUnlockedFromTable_LocalClient(uVar3,local_40[0],uVar8);
+  }
+  puVar1 = *(uint **)(iVar4 + 0x24);
+  puVar1[1] = 1;
+  *puVar1 = (uint)(cVar6 != '\0');
+  *(uint **)(iVar4 + 0x24) = puVar1 + 2;
+  return 1;
 }
 
 

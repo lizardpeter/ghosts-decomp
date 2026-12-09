@@ -42,6 +42,12 @@
   082AC22C4  7D6903A6             mtspr CTR,r11
   082AC22C8  4E800420             bctr
 
+; 082AC22CC  XamUserGetName  (line unknown)
+  082AC22CC  3D608200             lis r11,-0x7e00
+  082AC22D0  816B0640             lwz r11,0x640(r11)
+  082AC22D4  7D6903A6             mtspr CTR,r11
+  082AC22D8  4E800420             bctr
+
 ; 082AC22DC  XamUserGetSigninState  (line unknown)
   082AC22DC  3D608200             lis r11,-0x7e00
   082AC22E0  816B0644             lwz r11,0x644(r11)
@@ -126,6 +132,12 @@
   082AC23B4  7D6903A6             mtspr CTR,r11
   082AC23B8  4E800420             bctr
 
+; 082AC23BC  XamUserGetSigninInfo  (line unknown)
+  082AC23BC  3D608200             lis r11,-0x7e00
+  082AC23C0  816B067C             lwz r11,0x67c(r11)
+  082AC23C4  7D6903A6             mtspr CTR,r11
+  082AC23C8  4E800420             bctr
+
 ; 082AC23CC  XGetGameRegion  (line unknown)
   082AC23CC  3D608200             lis r11,-0x7e00
   082AC23D0  816B0680             lwz r11,0x680(r11)
@@ -137,6 +149,12 @@
   082AC23E0  816B0684             lwz r11,0x684(r11)
   082AC23E4  7D6903A6             mtspr CTR,r11
   082AC23E8  4E800420             bctr
+
+; 082AC23EC  XamContentDelete  (line unknown)
+  082AC23EC  3D608200             lis r11,-0x7e00
+  082AC23F0  816B0688             lwz r11,0x688(r11)
+  082AC23F4  7D6903A6             mtspr CTR,r11
+  082AC23F8  4E800420             bctr
 
 ; 082AC23FC  XamContentClose  (line unknown)
   082AC23FC  3D608200             lis r11,-0x7e00
@@ -161,6 +179,12 @@
   082AC2430  816B0698             lwz r11,0x698(r11)
   082AC2434  7D6903A6             mtspr CTR,r11
   082AC2438  4E800420             bctr
+
+; 082AC243C  XamContentGetDeviceName  (line unknown)
+  082AC243C  3D608200             lis r11,-0x7e00
+  082AC2440  816B069C             lwz r11,0x69c(r11)
+  082AC2444  7D6903A6             mtspr CTR,r11
+  082AC2448  4E800420             bctr
 
 ; 082AC244C  XMsgInProcessCall  (line unknown)
   082AC244C  3D608200             lis r11,-0x7e00
@@ -210,11 +234,23 @@
   082AC24C4  7D6903A6             mtspr CTR,r11
   082AC24C8  4E800420             bctr
 
+; 082AC24CC  XamInputGetKeystrokeEx  (line unknown)
+  082AC24CC  3D608200             lis r11,-0x7e00
+  082AC24D0  816B06C0             lwz r11,0x6c0(r11)
+  082AC24D4  7D6903A6             mtspr CTR,r11
+  082AC24D8  4E800420             bctr
+
 ; 082AC24DC  XamNotifyCreateListener  (line unknown)
   082AC24DC  3D608200             lis r11,-0x7e00
   082AC24E0  816B06C4             lwz r11,0x6c4(r11)
   082AC24E4  7D6903A6             mtspr CTR,r11
   082AC24E8  4E800420             bctr
+
+; 082AC24EC  XamShowMessageBoxUIEx  (line unknown)
+  082AC24EC  3D608200             lis r11,-0x7e00
+  082AC24F0  816B06C8             lwz r11,0x6c8(r11)
+  082AC24F4  7D6903A6             mtspr CTR,r11
+  082AC24F8  4E800420             bctr
 
 ; 082AC24FC  XGetAVPack  (line unknown)
   082AC24FC  3D608200             lis r11,-0x7e00
@@ -233,6 +269,12 @@
   082AC2520  816B06D4             lwz r11,0x6d4(r11)
   082AC2524  7D6903A6             mtspr CTR,r11
   082AC2528  4E800420             bctr
+
+; 082AC2E5C  NetDll_WSAStartup  (line unknown)
+  082AC2E5C  3D608200             lis r11,-0x7e00
+  082AC2E60  816B0704             lwz r11,0x704(r11)
+  082AC2E64  7D6903A6             mtspr CTR,r11
+  082AC2E68  4E800420             bctr
 
 ; 082AC2E6C  NetDll_WSACleanup  (line unknown)
   082AC2E6C  3D608200             lis r11,-0x7e00
@@ -287,6 +329,12 @@
   082AC2EF0  816B06EC             lwz r11,0x6ec(r11)
   082AC2EF4  7D6903A6             mtspr CTR,r11
   082AC2EF8  4E800420             bctr
+
+; 082AC2EFC  NetDll_accept  (line unknown)
+  082AC2EFC  3D608200             lis r11,-0x7e00
+  082AC2F00  816B06F0             lwz r11,0x6f0(r11)
+  082AC2F04  7D6903A6             mtspr CTR,r11
+  082AC2F08  4E800420             bctr
 
 ; 082AC2F0C  NetDll_select  (line unknown)
   082AC2F0C  3D608200             lis r11,-0x7e00
@@ -372,6 +420,12 @@
   082AC2FE4  7D6903A6             mtspr CTR,r11
   082AC2FE8  4E800420             bctr
 
+; 082AC2FEC  NetDll_XNetUnregisterInAddr  (line unknown)
+  082AC2FEC  3D608200             lis r11,-0x7e00
+  082AC2FF0  816B0758             lwz r11,0x758(r11)
+  082AC2FF4  7D6903A6             mtspr CTR,r11
+  082AC2FF8  4E800420             bctr
+
 ; 082AC2FFC  NetDll_XNetXnAddrToMachineId  (line unknown)
   082AC2FFC  3D608200             lis r11,-0x7e00
   082AC3000  816B0754             lwz r11,0x754(r11)
@@ -397,6 +451,16 @@
   082AC3038  4E800420             bctr
 
 ; 082AC303C  NetDll_XNetQosLookup  (line unknown)
+  082AC303C  3D608200             lis r11,-0x7e00
+  082AC3040  816B0744             lwz r11,0x744(r11)
+  082AC3044  7D6903A6             mtspr CTR,r11
+  082AC3048  4E800420             bctr
+
+; 082AC304C  NetDll_XNetQosServiceLookup  (line unknown)
+  082AC304C  3D608200             lis r11,-0x7e00
+  082AC3050  816B0740             lwz r11,0x740(r11)
+  082AC3054  7D6903A6             mtspr CTR,r11
+  082AC3058  4E800420             bctr
 
 ; 082AC305C  NetDll_XNetQosRelease  (line unknown)
   082AC305C  3D608200             lis r11,-0x7e00
@@ -423,6 +487,10 @@
   082AC3098  4E800420             bctr
 
 ; 082AC309C  XamUserWriteProfileSettings  (line unknown)
+  082AC309C  3D608200             lis r11,-0x7e00
+  082AC30A0  816B072C             lwz r11,0x72c(r11)
+  082AC30A4  7D6903A6             mtspr CTR,r11
+  082AC30A8  4E800420             bctr
 
 ; 082AC30AC  XamFree  (line unknown)
   082AC30AC  3D608200             lis r11,-0x7e00
@@ -491,6 +559,10 @@
   082AC3158  4E800420             bctr
 
 ; 082AC315C  XamVoiceHeadsetPresent  (line unknown)
+  082AC315C  3D608200             lis r11,-0x7e00
+  082AC3160  816B061C             lwz r11,0x61c(r11)
+  082AC3164  7D6903A6             mtspr CTR,r11
+  082AC3168  4E800420             bctr
 
 ; 082AC316C  XamVoiceClose  (line unknown)
   082AC316C  3D608200             lis r11,-0x7e00

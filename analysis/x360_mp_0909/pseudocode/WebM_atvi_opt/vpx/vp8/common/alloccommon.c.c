@@ -2,11 +2,24 @@
 
 // 082B45770  vp8_update_mode_info_border  (WebM_atvi_opt/vpx/vp8/common/alloccommon.c:29)
 
-void vp8_update_mode_info_border(void)
+void * vp8_update_mode_info_border(undefined8 param_1,longlong param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  longlong lVar1;
+  void *pvVar2;
+  
+  lVar1 = FUN_82c7e52c();
+  pvVar2 = vpx_memset((void *)((int)lVar1 + ((int)param_3 + 2) * -0x98),0,
+                      (int)(param_3 * 0x98) + 0x98);
+  if (0 < (int)param_2) {
+    lVar1 = lVar1 + -0x98;
+    do {
+      pvVar2 = vpx_memset((void *)lVar1,0,0x98);
+      param_2 = param_2 + -1;
+      lVar1 = lVar1 + param_3 * 0x98;
+    } while (param_2 != 0);
+  }
+  return pvVar2;
 }
 
 
@@ -15,8 +28,25 @@ void vp8_update_mode_info_border(void)
 void vp8_de_alloc_frame_buffers(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  int iVar2;
+  longlong lVar3;
+  
+  iVar1 = FUN_82c7e52c();
+  iVar2 = iVar1 + 0x35bc;
+  lVar3 = 4;
+  do {
+    vp8_yv12_de_alloc_frame_buffer(iVar2);
+    lVar3 = lVar3 + -1;
+    iVar2 = iVar2 + 0x34;
+  } while (lVar3 != 0);
+  vp8_yv12_de_alloc_frame_buffer(iVar1 + 0x36e0);
+  vp8_yv12_de_alloc_frame_buffer(iVar1 + 0x36ac);
+  vpx_free(*(undefined4 *)(iVar1 + 0x5fc4));
+  vpx_free(*(undefined4 *)(iVar1 + 0x376c));
+  *(undefined4 *)(iVar1 + 0x5fc4) = 0;
+  *(undefined4 *)(iVar1 + 0x376c) = 0;
+  return;
 }
 
 

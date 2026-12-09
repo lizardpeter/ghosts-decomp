@@ -2,11 +2,25 @@
 
 // 082CA0DE0  bdReliableSendWindow::bdReliableSendWindow  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdWindow/bdReliableSendWindow.cpp:22)
 
-void bdReliableSendWindow__bdReliableSendWindow(void)
+int bdReliableSendWindow__bdReliableSendWindow(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  
+  iVar1 = FUN_82c7e52c();
+  bdSequenceNumber__bdSequenceNumber(iVar1,0xffffffffffffffff);
+  bdSequenceNumber__bdSequenceNumber(iVar1 + 4,0);
+  _eh_vector_constructor_iterator_(iVar1 + 0x10,0x18,0x80,0xffffffff82ca0c90,0xffffffff82ca0dd0);
+  *(undefined4 *)(iVar1 + 0xc10) = 15000;
+  *(undefined4 *)(iVar1 + 0xc14) = 0;
+  *(undefined4 *)(iVar1 + 0xc18) = 0;
+  *(undefined4 *)(iVar1 + 0xc1c) = 15000;
+  *(undefined4 *)(iVar1 + 0xc20) = 0xa10;
+  bdStopwatch__bdStopwatch(iVar1 + 0xc28);
+  *(undefined1 *)(iVar1 + 0xc) = 3;
+  *(undefined4 *)(iVar1 + 8) = 0x3e99999a;
+  bdStopwatch__start(iVar1 + 0xc28);
+  return iVar1;
 }
 
 
@@ -32,11 +46,54 @@ void bdReliableSendWindow__setTimeoutPeriod(double param_1,int param_2)
 
 // 082CA1700  bdReliableSendWindow::add  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdWindow/bdReliableSendWindow.cpp:44)
 
-void bdReliableSendWindow__add(void)
+undefined8 bdReliableSendWindow__add(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int iVar1;
+  uint uVar2;
+  undefined2 uVar3;
+  ulonglong uVar4;
+  longlong lVar5;
+  uint *puVar6;
+  undefined8 uVar7;
+  int iVar8;
+  char in_RESERVE;
+  byte in_cr0;
+  undefined1 local_60 [16];
+  undefined1 auStack_50 [80];
+  
+  iVar1 = FUN_82c7e524();
+  iVar8 = iVar1 + 4;
+  uVar7 = 0;
+  uVar2 = bdSequenceNumber__getValue(iVar8);
+  iVar1 = (uVar2 & 0x7f) * 0x18 + iVar1;
+  if (*(int *)(iVar1 + 0x10) == 0) {
+    uVar3 = bdSequenceNumber__getValue(iVar8);
+    bdDataChunk__setSequenceNumber(*(uint *)param_2,uVar3);
+    uVar4 = (ulonglong)*(uint *)param_2;
+    if (uVar4 != 0) {
+      lVar5 = uVar4 + 4;
+      do {
+        puVar6 = (uint *)lVar5;
+        if (in_RESERVE != '\0') {
+          uVar2 = storeWordConditionalIndexed((ulonglong)*puVar6 + 1,0,lVar5);
+          *puVar6 = uVar2;
+          in_cr0 = 2;
+        }
+      } while (!(bool)(in_cr0 >> 1 & 1));
+    }
+    uVar7 = bdReliableSendWindow__bdMessageFrame__bdMessageFrame(auStack_50,local_60);
+    bdReliableSendWindow__bdMessageFrame__operator_(iVar1 + 0x10,uVar7);
+    bdReference<bdDataChunk>___bdReference<bdDataChunk>(auStack_50);
+    bdSequenceNumber__operator__(local_60,iVar8,0);
+    uVar7 = 1;
+  }
+  else {
+    bdLogMessage(1,0xffffffff822afa20,0xffffffff822bf1a8,0xffffffff822bf698,0xffffffff822bf760,0x3e,
+                 0xffffffff822bf77c);
+  }
+  bdReference<bdDataChunk>___bdReference<bdDataChunk>(param_2);
+  return uVar7;
 }
 
 
@@ -46,7 +103,6 @@ int bdLinkedList<bdSAckChunk::bdGapAckBlock>__getHead(int *param_1)
 
 {
   if (*param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff822b5dd0,0x37,0,0xffffffff82001044,0xffffffff822b5d88,
                     0xffffffff822b5d98);
   }
@@ -56,31 +112,317 @@ int bdLinkedList<bdSAckChunk::bdGapAckBlock>__getHead(int *param_1)
 
 // 082CA0F40  bdReliableSendWindow::getDataToSend  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdWindow/bdReliableSendWindow.cpp:69)
 
-void bdReliableSendWindow__getDataToSend(void)
+void bdReliableSendWindow__getDataToSend(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr();
+  bool bVar1;
+  int *piVar2;
+  float fVar3;
+  bool bVar4;
+  bool bVar5;
+  int iVar8;
+  char cVar13;
+  uint uVar9;
+  undefined2 uVar12;
+  int iVar10;
+  int iVar11;
+  ulonglong uVar6;
+  ulonglong uVar7;
+  undefined8 uVar14;
+  int iVar16;
+  uint *puVar17;
+  ulonglong uVar15;
+  int iVar18;
+  undefined1 *puVar19;
+  ulonglong uVar20;
+  char in_RESERVE;
+  double dVar21;
+  undefined1 auStack_b0 [4];
+  undefined1 auStack_ac [4];
+  undefined1 local_a8 [4];
+  undefined1 local_a4 [4];
+  undefined1 auStack_a0 [160];
+  
+  iVar8 = __savegprlr();
+  bVar1 = false;
+  bVar4 = false;
+  bVar5 = false;
+  bdSequenceNumber__bdSequenceNumber(auStack_ac,1);
+  bdSequenceNumber__operator_(auStack_b0,iVar8,auStack_ac);
+  iVar18 = iVar8 + 4;
+  cVar13 = bdSequenceNumber__operator<(auStack_b0,iVar18);
+  while (cVar13 != '\0') {
+    uVar9 = bdSequenceNumber__getValue(auStack_b0);
+    iVar16 = (uVar9 & 0x7f) * 0x18 + iVar8;
+    if (*(int *)(iVar16 + 0x10) != 0) {
+      uVar12 = bdDataChunk__getSequenceNumber(*(int *)(iVar16 + 0x10));
+      bdSequenceNumber__bdSequenceNumber(auStack_ac,iVar8,uVar12,0x10);
+      iVar10 = bdSequenceNumber__getValue(auStack_ac);
+      iVar11 = bdSequenceNumber__getValue(auStack_b0);
+      if (iVar10 != iVar11) {
+        bdLogMessage(2,0xffffffff822afa8c,0xffffffff822bf1a8,0xffffffff822bf698,0xffffffff822bf674,
+                     0x5a,0xffffffff822bf664);
+      }
+      piVar2 = *(int **)(iVar16 + 0x10);
+      if (piVar2 != (int *)0x0) {
+        iVar10 = (**(code **)(*piVar2 + 0x10))();
+        if (*(char *)(iVar16 + 0x20) == '\0') break;
+        if (*(byte *)(iVar16 + 0x21) < *(byte *)(iVar8 + 0xc)) {
+          dVar21 = (double)bdStopwatch__getElapsedTimeInSeconds(iVar16 + 0x18);
+          if (dVar21 <= (double)*(float *)(iVar8 + 8)) goto LAB_82ca10b0;
+          bVar1 = true;
+        }
+        else {
+          bVar4 = true;
+        }
+        *(int *)(iVar8 + 0xc14) = *(int *)(iVar8 + 0xc14) - iVar10;
+      }
+    }
+LAB_82ca10b0:
+    bdSequenceNumber__operator__(local_a8,auStack_b0,0);
+    cVar13 = bdSequenceNumber__operator<(auStack_b0,iVar18);
+  }
+  if (bVar4) {
+    uVar9 = *(uint *)(iVar8 + 0xc20);
+    iVar16 = ((int)uVar9 >> 1) + (uint)((int)uVar9 < 0 && (uVar9 & 1) != 0);
+    if (iVar16 < 0xa11) {
+      iVar16 = 0xa10;
+    }
+    *(int *)(iVar8 + 0xc1c) = iVar16;
+    *(int *)(iVar8 + 0xc20) = iVar16;
+    *(undefined4 *)(iVar8 + 0xc18) = 0;
+  }
+  if (bVar1) {
+    uVar9 = *(uint *)(iVar8 + 0xc20);
+    iVar16 = ((int)uVar9 >> 1) + (uint)((int)uVar9 < 0 && (uVar9 & 1) != 0);
+    if (iVar16 < 0xa11) {
+      iVar16 = 0xa10;
+    }
+    *(int *)(iVar8 + 0xc1c) = iVar16;
+    *(undefined4 *)(iVar8 + 0xc20) = 0x508;
+    *(undefined4 *)(iVar8 + 0xc18) = 0;
+    fVar3 = *(float *)(iVar8 + 8) * 2.0;
+    *(float *)(iVar8 + 8) = fVar3;
+    if (2.0 < fVar3) {
+      *(undefined4 *)(iVar8 + 8) = 0x40000000;
+    }
+  }
+  bVar4 = false;
+  bdSequenceNumber__bdSequenceNumber(local_a8,1);
+  bdSequenceNumber__operator_(auStack_ac,iVar8,local_a8);
+  cVar13 = bdSequenceNumber__operator<(auStack_ac,iVar18);
+  uVar7 = param_2;
+  while ((cVar13 != '\0' && (!bVar4))) {
+    uVar9 = bdSequenceNumber__getValue(auStack_ac);
+    iVar18 = (uVar9 & 0x7f) * 0x18 + iVar8;
+    piVar2 = *(int **)(iVar18 + 0x10);
+    uVar20 = ZEXT48(piVar2);
+    bVar1 = uVar20 == 0;
+    bVar4 = false;
+    if (!bVar1) {
+      do {
+        puVar17 = (uint *)(uVar20 + 4);
+        if (in_RESERVE != '\0') {
+          uVar9 = storeWordConditionalIndexed((ulonglong)*puVar17 + 1,0,uVar20 + 4);
+          *puVar17 = uVar9;
+          bVar1 = true;
+        }
+      } while (!bVar1);
+      bVar1 = *(char *)(iVar18 + 0x20) == '\0';
+      if (bVar1) {
+        uVar6 = (**(code **)(*piVar2 + 0x10))(uVar20);
+        uVar9 = *(uint *)(iVar8 + 0xc14);
+        uVar7 = (**(code **)(*piVar2 + 0x10))(uVar20);
+        uVar15 = (ulonglong)*(uint *)(iVar8 + 0xc10) - (ulonglong)uVar9;
+        if ((((~(uVar15 ^ uVar7) & 0xffffffff) >> 0x1f) + (ulonglong)(uVar15 <= uVar7) & 1) == 0) {
+          if ((int)uVar9 < *(int *)(iVar8 + 0xc20) && uVar6 < 0x508) {
+            bVar4 = false;
+            do {
+              puVar17 = (uint *)(uVar20 + 4);
+              if (in_RESERVE != '\0') {
+                uVar9 = storeWordConditionalIndexed((ulonglong)*puVar17 + 1,0,uVar20 + 4);
+                *puVar17 = uVar9;
+                bVar4 = true;
+              }
+            } while (!bVar4);
+            uVar7 = param_2 & 0xffffffff;
+            cVar13 = bdPacket__addChunk(uVar7,local_a8);
+            if (cVar13 == '\0') {
+              uVar14 = 0xea;
+              goto LAB_82ca1504;
+            }
+            uVar12 = bdDataChunk__getSequenceNumber(uVar20);
+            bdLogMessage(0,0xffffffff822b11d0,0xffffffff822bf1a8,0xffffffff822bf698,
+                         0xffffffff822bf674,0xdf,0xffffffff822bf5f8,uVar12);
+            *(char *)(iVar18 + 0x20) = *(char *)(iVar18 + 0x20) + '\x01';
+            bdStopwatch__start(iVar18 + 0x18);
+            bVar5 = true;
+            *(int *)(iVar8 + 0xc14) = *(int *)(iVar8 + 0xc14) + (int)uVar6;
+          }
+          else {
+            uVar7 = param_2 & 0xffffffff;
+          }
+          goto LAB_82ca1520;
+        }
+        bVar1 = false;
+        do {
+          puVar17 = (uint *)(uVar20 + 4);
+          if (in_RESERVE != '\0') {
+            uVar9 = storeWordConditionalIndexed((ulonglong)*puVar17 + 1,0,uVar20 + 4);
+            *puVar17 = uVar9;
+            bVar1 = true;
+          }
+        } while (!bVar1);
+        uVar7 = param_2 & 0xffffffff;
+        cVar13 = bdPacket__addChunk(uVar7,local_a8);
+        if (cVar13 == '\0') {
+          uVar14 = 0xd4;
+          goto LAB_82ca1504;
+        }
+        *(char *)(iVar18 + 0x20) = *(char *)(iVar18 + 0x20) + '\x01';
+        bdStopwatch__start(iVar18 + 0x18);
+        iVar18 = *(int *)(iVar8 + 0xc14) + (int)uVar6;
+LAB_82ca14f4:
+        bVar5 = true;
+        *(int *)(iVar8 + 0xc14) = iVar18;
+      }
+      else {
+        if (*(byte *)(iVar18 + 0x21) < *(byte *)(iVar8 + 0xc)) {
+          dVar21 = (double)bdStopwatch__getElapsedTimeInSeconds(iVar18 + 0x18);
+          if ((dVar21 <= (double)*(float *)(iVar8 + 8)) ||
+             ((((~(ulonglong)(*(uint *)(iVar8 + 0xc20) ^ *(uint *)(iVar8 + 0xc14)) & 0xffffffff) >>
+               0x1f) + (ulonglong)(*(uint *)(iVar8 + 0xc20) <= *(uint *)(iVar8 + 0xc14)) & 1) == 0))
+          goto LAB_82ca1524;
+          if (uVar20 != 0) {
+            bVar1 = false;
+            do {
+              puVar17 = (uint *)(uVar20 + 4);
+              if (in_RESERVE != '\0') {
+                uVar9 = storeWordConditionalIndexed((ulonglong)*puVar17 + 1,0,uVar20 + 4);
+                *puVar17 = uVar9;
+                bVar1 = true;
+              }
+            } while (!bVar1);
+          }
+          cVar13 = bdPacket__addChunk(uVar7,local_a8);
+          if (cVar13 != '\0') {
+            uVar12 = bdDataChunk__getSequenceNumber(uVar20);
+            bdLogMessage(0,0xffffffff822b11d0,0xffffffff822bf1a8,0xffffffff822bf698,
+                         0xffffffff822bf674,0x113,0xffffffff822bf640,uVar12);
+            goto LAB_82ca14c4;
+          }
+          uVar14 = 0x11e;
+        }
+        else {
+          if (uVar20 != 0) {
+            do {
+              puVar17 = (uint *)(uVar20 + 4);
+              if (in_RESERVE != '\0') {
+                uVar9 = storeWordConditionalIndexed((ulonglong)*puVar17 + 1,0,uVar20 + 4);
+                *puVar17 = uVar9;
+                bVar1 = true;
+              }
+            } while (!bVar1);
+          }
+          cVar13 = bdPacket__addChunk(uVar7,local_a8);
+          if (cVar13 != '\0') {
+            uVar12 = bdDataChunk__getSequenceNumber(uVar20);
+            bdLogMessage(0,0xffffffff822b11d0,0xffffffff822bf1a8,0xffffffff822bf698,
+                         0xffffffff822bf674,0xfa,0xffffffff822bf618,uVar12);
+LAB_82ca14c4:
+            *(undefined1 *)(iVar18 + 0x21) = 0;
+            *(char *)(iVar18 + 0x20) = *(char *)(iVar18 + 0x20) + '\x01';
+            bdStopwatch__start(iVar18 + 0x18);
+            iVar18 = (**(code **)(*piVar2 + 0x10))(uVar20);
+            iVar18 = iVar18 + *(int *)(iVar8 + 0xc14);
+            goto LAB_82ca14f4;
+          }
+          uVar14 = 0x105;
+        }
+LAB_82ca1504:
+        bdLogMessage(0,0xffffffff822b11d0,0xffffffff822bf1a8,0xffffffff822bf698,0xffffffff822bf674,
+                     uVar14,0xffffffff822bf5e8);
+LAB_82ca1520:
+        bVar4 = true;
+      }
+LAB_82ca1524:
+      bdReference<bdDataChunk>___bdReference<bdDataChunk>(local_a4);
+    }
+    bdSequenceNumber__operator__(auStack_a0,auStack_ac,0);
+    cVar13 = bdSequenceNumber__operator<(auStack_ac,iVar8 + 4);
+  }
+  if (!bVar5) {
+    dVar21 = (double)bdStopwatch__getElapsedTimeInSeconds(iVar8 + 0xc28);
+    if (dVar21 <= 1.0) goto LAB_82ca15a8;
+    uVar9 = *(uint *)(iVar8 + 0xc20);
+    puVar19 = (undefined1 *)(((int)uVar9 >> 1) + (uint)((int)uVar9 < 0 && (uVar9 & 1) != 0));
+    if ((int)puVar19 < 0x1421) {
+      puVar19 = &LAB_00001420;
+    }
+    *(undefined1 **)(iVar8 + 0xc20) = puVar19;
+    *(undefined4 *)(iVar8 + 0xc18) = 0;
+    *(undefined4 *)(iVar8 + 0xc14) = 0;
+  }
+  bdStopwatch__start(iVar8 + 0xc28);
+LAB_82ca15a8:
+  __restgprlr();
+  return;
 }
 
 
 // 082CA0C90  bdReliableSendWindow::bdMessageFrame::bdMessageFrame  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdWindow/bdreliablesendwindow.h:86)
 
-void bdReliableSendWindow__bdMessageFrame__bdMessageFrame(void)
+undefined4 * bdReliableSendWindow__bdMessageFrame__bdMessageFrame(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined4 *puVar1;
+  
+  puVar1 = (undefined4 *)FUN_82c7e52c();
+  *puVar1 = 0;
+  bdStopwatch__bdStopwatch(puVar1 + 2);
+  *(undefined1 *)(puVar1 + 4) = 0;
+  *(undefined1 *)((int)puVar1 + 0x11) = 0;
+  *(undefined1 *)((int)puVar1 + 0x12) = 0;
+  return puVar1;
 }
 
 
 // 082CA0D00  bdReliableSendWindow::bdMessageFrame::bdMessageFrame  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdWindow/bdreliablesendwindow.h:94)
 
-void bdReliableSendWindow__bdMessageFrame__bdMessageFrame(void)
+uint * bdReliableSendWindow__bdMessageFrame__bdMessageFrame(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  uint uVar1;
+  uint *puVar2;
+  undefined4 uVar3;
+  uint *puVar4;
+  longlong lVar5;
+  uint *puVar6;
+  char in_RESERVE;
+  byte in_cr0;
+  
+  puVar4 = (uint *)param_2;
+  uVar3 = (undefined4)((ulonglong)param_2 >> 0x20);
+  puVar2 = (uint *)FUN_82c7e52c();
+  uVar1 = *puVar4;
+  *puVar2 = uVar1;
+  if ((ulonglong)uVar1 != 0) {
+    lVar5 = (ulonglong)uVar1 + 4;
+    do {
+      puVar6 = (uint *)lVar5;
+      if (in_RESERVE != '\0') {
+        uVar1 = storeWordConditionalIndexed((ulonglong)*puVar6 + 1,0,lVar5);
+        *puVar6 = uVar1;
+        in_cr0 = 2;
+      }
+    } while (!(bool)(in_cr0 >> 1 & 1));
+  }
+  bdStopwatch__bdStopwatch(puVar2 + 2);
+  *(undefined1 *)(puVar2 + 4) = 0;
+  *(undefined1 *)((int)puVar2 + 0x11) = 0;
+  *(undefined1 *)((int)puVar2 + 0x12) = 0;
+  bdReference<bdDataChunk>___bdReference<bdDataChunk>(CONCAT44(uVar3,puVar4));
+  return puVar2;
 }
 
 
@@ -268,11 +610,27 @@ bool bdReliableSendWindow__handleAck(undefined8 param_1,undefined8 param_2,float
 
 // 082CA15D8  bdReliableSendWindow::isEmpty  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdWindow/bdReliableSendWindow.cpp:466)
 
-void bdReliableSendWindow__isEmpty(void)
+byte bdReliableSendWindow__isEmpty(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined4 *puVar1;
+  uint uVar2;
+  char cVar3;
+  byte bVar4;
+  undefined4 local_30;
+  undefined1 auStack_2c [44];
+  
+  puVar1 = (undefined4 *)FUN_82c7e52c();
+  local_30 = *puVar1;
+  bVar4 = 1;
+  while( true ) {
+    cVar3 = bdSequenceNumber__operator<(&local_30,puVar1 + 1);
+    if ((cVar3 == '\0') || (bVar4 == 0)) break;
+    uVar2 = bdSequenceNumber__getValue(&local_30);
+    bVar4 = -((puVar1 + (uVar2 & 0x7f) * 6)[4] == 0) & bVar4;
+    bdSequenceNumber__operator__(auStack_2c,&local_30,0);
+  }
+  return bVar4;
 }
 
 

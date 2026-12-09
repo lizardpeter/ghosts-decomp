@@ -34,12 +34,46 @@ LAB_827732b0:
 ; 0827732C0  Float4LoadStoreTest  (universal/com_vector4_unittest.cpp:150)
   0827732C0  7D8802A6             mfspr r12,LR
   0827732C4  48319CDD             bl 0x82a8cfa0
+  0827732C8  3981FF68             subi r12,r1,0x98
+  0827732CC  4831A135             bl 0x82a8d400
+  0827732D0  3981FED0             subi r12,r1,0x130
+  0827732D4  48322CB1             bl 0x82a95f84
+  0827732D8  9421FD70             stwu r1,-0x290(r1)
+  0827732DC  3D608219             lis r11,-0x7de7
+  0827732E0  39410050             addi r10,r1,0x50
+  0827732E4  3B8B48D0             addi r28,r11,0x48d0
+  0827732E8  3D208202             lis r9,-0x7dfe
+  0827732EC  3A400001             li r18,0x1
+  0827732F0  7E4B9378             or r11,r18,r18
 
 ; 082778678  Float4PackTest  (universal/com_vector4_unittest.cpp:545)
   082778678  7D8802A6             mfspr r12,LR
   08277867C  48314931             bl 0x82a8cfac
   082778680  3981FF80             subi r12,r1,0x80
   082778684  48314DB1             bl 0x82a8d434
+  082778688  3981FF50             subi r12,r1,0xb0
+  08277868C  4831D8F9             bl 0x82a95f84
+  082778690  9421FE90             stwu r1,-0x170(r1)
+  082778694  3D608202             lis r11,-0x7dfe
+  082778698  3D408206             lis r10,-0x7dfa
+  08277869C  C3CB1598             lfs f30,0x1598(r11)
+  0827786A0  C3AA5E08             lfs f29,0x5e08(r10)
+  0827786A4  FC40F090             fmr f2,f30
+  0827786A8  FC20E890             fmr f1,f29
+  0827786AC  4BFE60AD             bl 0x8275e758
+  0827786B0  FF600890             fmr f27,f1
+  0827786B4  FC40F090             fmr f2,f30
+  0827786B8  FC20E890             fmr f1,f29
+  0827786BC  4BFE609D             bl 0x8275e758
+  0827786C0  39210070             addi r9,r1,0x70
+  0827786C4  D3610070             stfs f27,0x70(r1)
+  0827786C8  D0210074             stfs f1,0x74(r1)
+  0827786CC  39010050             addi r8,r1,0x50
+  0827786D0  38E10060             addi r7,r1,0x60
+  0827786D4  FF800890             fmr f28,f1
+  0827786D8  38C10060             addi r6,r1,0x60
+  0827786DC  38A10060             addi r5,r1,0x60
+  0827786E0  13E048C7             vcmpequd v31,v0,v9
 
 ; 082779D60  Float4MathTest  (universal/com_vector4_unittest.cpp:648)
   082779D60  7D8802A6             mfspr r12,LR
@@ -61,6 +95,21 @@ LAB_827732b0:
   082779DA0  FC40F890             fmr f2,f31
   082779DA4  FC20F090             fmr f1,f30
   082779DA8  4BFE49B1             bl 0x8275e758
+  082779DAC  FF600890             fmr f27,f1
+  082779DB0  FC40F890             fmr f2,f31
+  082779DB4  FC20F090             fmr f1,f30
+  082779DB8  4BFE49A1             bl 0x8275e758
+  082779DBC  FFA00890             fmr f29,f1
+  082779DC0  FC40F890             fmr f2,f31
+  082779DC4  FC20F090             fmr f1,f30
+  082779DC8  4BFE4991             bl 0x8275e758
+  082779DCC  D0210078             stfs f1,0x78(r1)
+  082779DD0  FF800890             fmr f28,f1
+  082779DD4  D3610070             stfs f27,0x70(r1)
+  082779DD8  FC40F890             fmr f2,f31
+  082779DDC  D3A10074             stfs f29,0x74(r1)
+  082779DE0  FC20F090             fmr f1,f30
+  082779DE4  4BFE4975             bl 0x8275e758
 
 ; 08277DD70  Float4XFormTest  (universal/com_vector4_unittest.cpp:913)
   08277DD70  7D8802A6             mfspr r12,LR
@@ -82,10 +131,185 @@ LAB_827732b0:
   08277DDB0  FC40F890             fmr f2,f31
   08277DDB4  FC20F090             fmr f1,f30
   08277DDB8  4BFE09A1             bl 0x8275e758
+  08277DDBC  FFA00890             fmr f29,f1
+  08277DDC0  FC40F890             fmr f2,f31
+  08277DDC4  FC20F090             fmr f1,f30
+  08277DDC8  4BFE0991             bl 0x8275e758
+  08277DDCC  FF200890             fmr f25,f1
+  08277DDD0  FC40F890             fmr f2,f31
+  08277DDD4  FC20F090             fmr f1,f30
+  08277DDD8  4BFE0981             bl 0x8275e758
+  08277DDDC  FEA00890             fmr f21,f1
+  08277DDE0  FC40F890             fmr f2,f31
+  08277DDE4  FC20F090             fmr f1,f30
+  08277DDE8  4BFE0971             bl 0x8275e758
+  08277DDEC  D3A10070             stfs f29,0x70(r1)
+  08277DDF0  FE200890             fmr f17,f1
+  08277DDF4  D3210074             stfs f25,0x74(r1)
+  08277DDF8  D2A10078             stfs f21,0x78(r1)
+  08277DDFC  D021007C             stfs f1,0x7c(r1)
+  08277DE00  4BFE0949             bl 0x8275e748
+  08277DE04  81630000             lwz r11,0x0(r3)
+  08277DE08  FC40F890             fmr f2,f31
+  08277DE0C  FC20F090             fmr f1,f30
+  08277DE10  917F0000             stw r11,0x0(r31)
+  08277DE14  4BFE0945             bl 0x8275e758
+  08277DE18  FE000890             fmr f16,f1
+  08277DE1C  FC40F890             fmr f2,f31
+  08277DE20  FC20F090             fmr f1,f30
+  08277DE24  4BFE0935             bl 0x8275e758
+  08277DE28  FF000890             fmr f24,f1
+  08277DE2C  FC40F890             fmr f2,f31
+  08277DE30  FC20F090             fmr f1,f30
+  08277DE34  4BFE0925             bl 0x8275e758
+  08277DE38  FE800890             fmr f20,f1
+  08277DE3C  FC40F890             fmr f2,f31
+  08277DE40  FC20F090             fmr f1,f30
+  08277DE44  4BFE0915             bl 0x8275e758
+  08277DE48  D0210064             stfs f1,0x64(r1)
+  08277DE4C  D2010090             stfs f16,0x90(r1)
+  08277DE50  D3010094             stfs f24,0x94(r1)
+  08277DE54  D2810098             stfs f20,0x98(r1)
+  08277DE58  D021009C             stfs f1,0x9c(r1)
+  08277DE5C  4BFE08ED             bl 0x8275e748
+  08277DE60  81630000             lwz r11,0x0(r3)
+  08277DE64  FC40F890             fmr f2,f31
+  08277DE68  FC20F090             fmr f1,f30
+  08277DE6C  917F0000             stw r11,0x0(r31)
+  08277DE70  4BFE08E9             bl 0x8275e758
+  08277DE74  FDE00890             fmr f15,f1
+  08277DE78  FC40F890             fmr f2,f31
+  08277DE7C  FC20F090             fmr f1,f30
+  08277DE80  4BFE08D9             bl 0x8275e758
+  08277DE84  FEE00890             fmr f23,f1
+  08277DE88  FC40F890             fmr f2,f31
+  08277DE8C  FC20F090             fmr f1,f30
+  08277DE90  4BFE08C9             bl 0x8275e758
+  08277DE94  FE600890             fmr f19,f1
+  08277DE98  FC40F890             fmr f2,f31
+  08277DE9C  FC20F090             fmr f1,f30
+  08277DEA0  4BFE08B9             bl 0x8275e758
+  08277DEA4  D0210068             stfs f1,0x68(r1)
+  08277DEA8  D1E100E0             stfs f15,0xe0(r1)
+  08277DEAC  D2E100E4             stfs f23,0xe4(r1)
+  08277DEB0  D26100E8             stfs f19,0xe8(r1)
+  08277DEB4  D02100EC             stfs f1,0xec(r1)
+  08277DEB8  4BFE0891             bl 0x8275e748
+  08277DEBC  81630000             lwz r11,0x0(r3)
+  08277DEC0  FC40F890             fmr f2,f31
+  08277DEC4  FC20F090             fmr f1,f30
+  08277DEC8  917F0000             stw r11,0x0(r31)
+  08277DECC  4BFE088D             bl 0x8275e758
+  08277DED0  FDC00890             fmr f14,f1
+  08277DED4  FC40F890             fmr f2,f31
+  08277DED8  FC20F090             fmr f1,f30
+  08277DEDC  4BFE087D             bl 0x8275e758
+  08277DEE0  FEC00890             fmr f22,f1
+  08277DEE4  FC40F890             fmr f2,f31
+  08277DEE8  FC20F090             fmr f1,f30
+  08277DEEC  4BFE086D             bl 0x8275e758
+  08277DEF0  FE400890             fmr f18,f1
+  08277DEF4  FC40F890             fmr f2,f31
+  08277DEF8  FC20F090             fmr f1,f30
+  08277DEFC  4BFE085D             bl 0x8275e758
+  08277DF00  D02100B0             stfs f1,0xb0(r1)
+  08277DF04  D1C10080             stfs f14,0x80(r1)
+  08277DF08  D2C10084             stfs f22,0x84(r1)
+  08277DF0C  D2410088             stfs f18,0x88(r1)
+  08277DF10  D021008C             stfs f1,0x8c(r1)
+  08277DF14  4BFE0835             bl 0x8275e748
+  08277DF18  81630000             lwz r11,0x0(r3)
+  08277DF1C  FC40F890             fmr f2,f31
+  08277DF20  FC20F090             fmr f1,f30
+  08277DF24  917F0000             stw r11,0x0(r31)
+  08277DF28  4BFE0831             bl 0x8275e758
+  08277DF2C  FF800890             fmr f28,f1
+  08277DF30  FC40F890             fmr f2,f31
+  08277DF34  FC20F090             fmr f1,f30
+  08277DF38  4BFE0821             bl 0x8275e758
+  08277DF3C  FF600890             fmr f27,f1
+  08277DF40  FC40F890             fmr f2,f31
+  08277DF44  FC20F090             fmr f1,f30
+  08277DF48  4BFE0811             bl 0x8275e758
+  08277DF4C  D02100A8             stfs f1,0xa8(r1)
+  08277DF50  FF400890             fmr f26,f1
+  08277DF54  D38100A0             stfs f28,0xa0(r1)
+  08277DF58  FC40F890             fmr f2,f31
+  08277DF5C  D36100A4             stfs f27,0xa4(r1)
+  08277DF60  FC20F090             fmr f1,f30
+  08277DF64  4BFE07F5             bl 0x8275e758
+  08277DF68  38E100A0             addi r7,r1,0xa0
+  08277DF6C  38C100E0             addi r6,r1,0xe0
+  08277DF70  D02100AC             stfs f1,0xac(r1)
+  08277DF74  38A10080             addi r5,r1,0x80
+  08277DF78  EC1B0432             fmuls f0,f27,f16
+  08277DF7C  38810090             addi r4,r1,0x90
+  08277DF80  38610070             addi r3,r1,0x70
+  08277DF84  13E038C7             vcmpequd v31,v0,v7
 
 ; 082781A28  Float4LogicalTest  (universal/com_vector4_unittest.cpp:1175)
   082781A28  7D8802A6             mfspr r12,LR
   082781A2C  4830B5A9             bl 0x82a8cfd4
+  082781A30  3981FFD0             subi r12,r1,0x30
+  082781A34  4830B9ED             bl 0x82a8d420
+  082781A38  9421FF00             stwu r1,-0x100(r1)
+  082781A3C  4BFDCD0D             bl 0x8275e748
+  082781A40  81630000             lwz r11,0x0(r3)
+  082781A44  3FE083FB             lis r31,-0x7c05
+  082781A48  3D408202             lis r10,-0x7dfe
+  082781A4C  3D208206             lis r9,-0x7dfa
+  082781A50  917FC620             stw r11,-0x39e0(r31)
+  082781A54  C3EA1598             lfs f31,0x1598(r10)
+  082781A58  C3C95E08             lfs f30,0x5e08(r9)
+  082781A5C  FC40F890             fmr f2,f31
+  082781A60  FC20F090             fmr f1,f30
+  082781A64  4BFDCCF5             bl 0x8275e758
+  082781A68  FFA00890             fmr f29,f1
+  082781A6C  FC40F890             fmr f2,f31
+  082781A70  FC20F090             fmr f1,f30
+  082781A74  4BFDCCE5             bl 0x8275e758
+  082781A78  FF800890             fmr f28,f1
+  082781A7C  FC40F890             fmr f2,f31
+  082781A80  FC20F090             fmr f1,f30
+  082781A84  4BFDCCD5             bl 0x8275e758
+  082781A88  FC000890             fmr f0,f1
+  082781A8C  D3A10050             stfs f29,0x50(r1)
+  082781A90  D3810054             stfs f28,0x54(r1)
+  082781A94  FC40F890             fmr f2,f31
+  082781A98  D0010058             stfs f0,0x58(r1)
+  082781A9C  FC20F090             fmr f1,f30
+  082781AA0  4BFDCCB9             bl 0x8275e758
+  082781AA4  D021005C             stfs f1,0x5c(r1)
+  082781AA8  4BFDCCA1             bl 0x8275e748
+  082781AAC  81630000             lwz r11,0x0(r3)
+  082781AB0  FC40F890             fmr f2,f31
+  082781AB4  FC20F090             fmr f1,f30
+  082781AB8  917FC620             stw r11,-0x39e0(r31)
+  082781ABC  4BFDCC9D             bl 0x8275e758
+  082781AC0  FFA00890             fmr f29,f1
+  082781AC4  FC40F890             fmr f2,f31
+  082781AC8  FC20F090             fmr f1,f30
+  082781ACC  4BFDCC8D             bl 0x8275e758
+  082781AD0  FF800890             fmr f28,f1
+  082781AD4  FC40F890             fmr f2,f31
+  082781AD8  FC20F090             fmr f1,f30
+  082781ADC  4BFDCC7D             bl 0x8275e758
+  082781AE0  D0210068             stfs f1,0x68(r1)
+  082781AE4  FC40F890             fmr f2,f31
+  082781AE8  D3A10060             stfs f29,0x60(r1)
+  082781AEC  FC20F090             fmr f1,f30
+  082781AF0  D3810064             stfs f28,0x64(r1)
+  082781AF4  4BFDCC65             bl 0x8275e758
+  082781AF8  39010050             addi r8,r1,0x50
+  082781AFC  D021006C             stfs f1,0x6c(r1)
+  082781B00  38C10060             addi r6,r1,0x60
+  082781B04  38E10050             addi r7,r1,0x50
+  082781B08  38A10060             addi r5,r1,0x60
+  082781B0C  38810070             addi r4,r1,0x70
+  082781B10  13E040C7             vcmpequd v31,v0,v8
+  082781B14  3D608219             lis r11,-0x7de7
+  082781B18  13C030C7             vcmpequd v30,v0,v6
+  082781B1C  3D408219             lis r10,-0x7de7
 
 ; 082782660  Float4MiscTest  (universal/com_vector4_unittest.cpp:1274)
   082782660  7D8802A6             mfspr r12,LR
@@ -107,6 +331,50 @@ LAB_827732b0:
   0827826A0  FC40F890             fmr f2,f31
   0827826A4  FC20F090             fmr f1,f30
   0827826A8  4BFDC0B1             bl 0x8275e758
+  0827826AC  FF200890             fmr f25,f1
+  0827826B0  FC40F890             fmr f2,f31
+  0827826B4  FC20F090             fmr f1,f30
+  0827826B8  4BFDC0A1             bl 0x8275e758
+  0827826BC  FF800890             fmr f28,f1
+  0827826C0  FC40F890             fmr f2,f31
+  0827826C4  FC20F090             fmr f1,f30
+  0827826C8  4BFDC091             bl 0x8275e758
+  0827826CC  FF600890             fmr f27,f1
+  0827826D0  FC40F890             fmr f2,f31
+  0827826D4  FC20F090             fmr f1,f30
+  0827826D8  4BFDC081             bl 0x8275e758
+  0827826DC  D32100C0             stfs f25,0xc0(r1)
+  0827826E0  FF400890             fmr f26,f1
+  0827826E4  D38100C4             stfs f28,0xc4(r1)
+  0827826E8  D36100C8             stfs f27,0xc8(r1)
+  0827826EC  D02100CC             stfs f1,0xcc(r1)
+  0827826F0  4BFDC059             bl 0x8275e748
+  0827826F4  81630000             lwz r11,0x0(r3)
+  0827826F8  FC40F890             fmr f2,f31
+  0827826FC  FC20F090             fmr f1,f30
+  082782700  917F0000             stw r11,0x0(r31)
+  082782704  4BFDC055             bl 0x8275e758
+  082782708  FFA00890             fmr f29,f1
+  08278270C  FC40F890             fmr f2,f31
+  082782710  FC20F090             fmr f1,f30
+  082782714  4BFDC045             bl 0x8275e758
+  082782718  FF000890             fmr f24,f1
+  08278271C  FC40F890             fmr f2,f31
+  082782720  FC20F090             fmr f1,f30
+  082782724  4BFDC035             bl 0x8275e758
+  082782728  D02100A8             stfs f1,0xa8(r1)
+  08278272C  FC40F890             fmr f2,f31
+  082782730  D3A100A0             stfs f29,0xa0(r1)
+  082782734  FC20F090             fmr f1,f30
+  082782738  D30100A4             stfs f24,0xa4(r1)
+  08278273C  4BFDC01D             bl 0x8275e758
+  082782740  3CE083FB             lis r7,-0x7c05
+  082782744  D02100AC             stfs f1,0xac(r1)
+  082782748  38C100C0             addi r6,r1,0xc0
+  08278274C  38A7C260             subi r5,r7,0x3da0
+  082782750  388100A0             addi r4,r1,0xa0
+  082782754  38610050             addi r3,r1,0x50
+  082782758  3A200000             li r17,0x0
 
 ; 082785C68  Float4QuatTest  (universal/com_vector4_unittest.cpp:1462)
   082785C68  7D8802A6             mfspr r12,LR

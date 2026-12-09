@@ -3,6 +3,283 @@
 ; 082666610  Com_CanPrimaryLightAffectPoint  (qcommon/com_bsp.cpp:24)
   082666610  7D8802A6             mfspr r12,LR
   082666614  484269C5             bl 0x82a8cfd8
+  082666618  9421FF80             stwu r1,-0x80(r1)
+  08266661C  3D60820A             lis r11,-0x7df6
+  082666620  3D408200             lis r10,-0x7e00
+  082666624  7C7F1B78             or r31,r3,r3
+  082666628  7C9D2378             or r29,r4,r4
+  08266662C  2B030000             cmplwi cr6,r3,0x0
+  082666630  3BCB13E8             addi r30,r11,0x13e8
+  082666634  3B8A0BDC             addi r28,r10,0xbdc
+  082666638  409A0020             bne cr6,0x82666658
+  08266663C  3D608209             lis r11,-0x7df7
+  082666640  7F86E378             or r6,r28,r28
+  082666644  38EBB74C             subi r7,r11,0x48b4
+  082666648  7FC3F378             or r3,r30,r30
+  08266664C  38A00000             li r5,0x0
+  082666650  3880001E             li r4,0x1e
+  082666654  480EAAB5             bl 0x82751108
+LAB_82666658:
+  082666658  891F0000             lbz r8,0x0(r31)
+  08266665C  2B080002             cmplwi cr6,r8,0x2
+  082666660  419A002C             beq cr6,0x8266668c
+  082666664  2B080003             cmplwi cr6,r8,0x3
+  082666668  419A0024             beq cr6,0x8266668c
+  08266666C  3D60820A             lis r11,-0x7df6
+  082666670  3D40820A             lis r10,-0x7df6
+  082666674  38EB1488             addi r7,r11,0x1488
+  082666678  38CA1470             addi r6,r10,0x1470
+  08266667C  7FC3F378             or r3,r30,r30
+  082666680  38A00000             li r5,0x0
+  082666684  3880001F             li r4,0x1f
+  082666688  480EAA81             bl 0x82751108
+LAB_8266668c:
+  08266668C  2B1D0000             cmplwi cr6,r29,0x0
+  082666690  409A0020             bne cr6,0x826666b0
+  082666694  3D608209             lis r11,-0x7df7
+  082666698  7F86E378             or r6,r28,r28
+  08266669C  38EBE614             subi r7,r11,0x19ec
+  0826666A0  7FC3F378             or r3,r30,r30
+  0826666A4  38A00000             li r5,0x0
+  0826666A8  38800020             li r4,0x20
+  0826666AC  480EAA5D             bl 0x82751108
+LAB_826666b0:
+  0826666B0  C1BD0004             lfs f13,0x4(r29)
+  0826666B4  C01F002C             lfs f0,0x2c(r31)
+  0826666B8  ED806828             fsubs f12,f0,f13
+  0826666BC  C17F0030             lfs f11,0x30(r31)
+  0826666C0  C15D0008             lfs f10,0x8(r29)
+  0826666C4  ED6B5028             fsubs f11,f11,f10
+  0826666C8  C11D0000             lfs f8,0x0(r29)
+  0826666CC  C13F0028             lfs f9,0x28(r31)
+  0826666D0  EDA94028             fsubs f13,f9,f8
+  0826666D4  C0FF0034             lfs f7,0x34(r31)
+  0826666D8  ECC701F2             fmuls f6,f7,f7
+  0826666DC  ECAC0332             fmuls f5,f12,f12
+  0826666E0  EC8B2AFA             fmadds f4,f11,f11,f5
+  0826666E4  ED0D237A             fmadds f8,f13,f13,f4
+  0826666E8  FF083000             fcmpu cr6,f8,f6
+  0826666EC  41980010             blt cr6,0x826666fc
+LAB_826666f0:
+  0826666F0  38600000             li r3,0x0
+  0826666F4  38210080             addi r1,r1,0x80
+  0826666F8  48426930             b 0x82a8d028
+LAB_826666fc:
+  0826666FC  897F0000             lbz r11,0x0(r31)
+  082666700  2B0B0003             cmplwi cr6,r11,0x3
+  082666704  419A006C             beq cr6,0x82666770
+  082666708  C15F0038             lfs f10,0x38(r31)
+  08266670C  FD205050             fneg f9,f10
+  082666710  C01F0044             lfs f0,0x44(r31)
+  082666714  FF004800             fcmpu cr6,f0,f9
+  082666718  40990058             ble cr6,0x82666770
+  08266671C  C13F0010             lfs f9,0x10(r31)
+  082666720  3D608202             lis r11,-0x7dfe
+  082666724  ECE90372             fmuls f7,f9,f13
+  082666728  C0DF0014             lfs f6,0x14(r31)
+  08266672C  3D408202             lis r10,-0x7dfe
+  082666730  C0BF0018             lfs f5,0x18(r31)
+  082666734  C1AB2004             lfs f13,0x2004(r11)
+  082666738  FF006800             fcmpu cr6,f0,f13
+  08266673C  C12A6864             lfs f9,0x6864(r10)
+  082666740  EC863B3A             fmadds f4,f6,f12,f7
+  082666744  ED8522FA             fmadds f12,f5,f11,f4
+  082666748  409A0034             bne cr6,0x8266677c
+  08266674C  FC005090             fmr f0,f10
+LAB_82666750:
+  082666750  FF0C4800             fcmpu cr6,f12,f9
+  082666754  4099FF9C             ble cr6,0x826666f0
+  082666758  EC000032             fmuls f0,f0,f0
+  08266675C  38600000             li r3,0x0
+  082666760  EDAC0332             fmuls f13,f12,f12
+  082666764  ED800232             fmuls f12,f0,f8
+  082666768  FF0D6000             fcmpu cr6,f13,f12
+  08266676C  41980008             blt cr6,0x82666774
+LAB_82666770:
+  082666770  38600001             li r3,0x1
+LAB_82666774:
+  082666774  38210080             addi r1,r1,0x80
+  082666778  484268B0             b 0x82a8d028
+LAB_8266677c:
+  08266677C  ED60683C             fnmsubs f11,f0,f0,f13
+  082666780  ECEA6ABC             fnmsubs f7,f10,f10,f13
+  082666784  ECC702F2             fmuls f6,f7,f11
+  082666788  ECA0302C             fsqrts f5,f6
+  08266678C  EC0A2838             fmsubs f0,f10,f0,f5
+  082666790  FF004800             fcmpu cr6,f0,f9
+  082666794  4199FFBC             bgt cr6,0x82666750
+  082666798  C1BF0034             lfs f13,0x34(r31)
+  08266679C  39600001             li r11,0x1
+  0826667A0  ED600372             fmuls f11,f0,f13
+  0826667A4  FF0C5800             fcmpu cr6,f12,f11
+  0826667A8  40990008             ble cr6,0x826667b0
+  0826667AC  39600000             li r11,0x0
+LAB_826667b0:
+  0826667B0  5563063E             rlwinm r3,r11,0x0,0x18,0x1f
+  0826667B4  38210080             addi r1,r1,0x80
+  0826667B8  48426870             b 0x82a8d028
+
+; 0826667C0  Com_FindClosestPrimaryLight  (qcommon/com_bsp.cpp:64)
+  0826667C0  7D8802A6             mfspr r12,LR
+  0826667C4  9181FFF8             stw r12,-0x8(r1)
+  0826667C8  FBC1FFE8             std r30,-0x18(r1)
+  0826667CC  FBE1FFF0             std r31,-0x10(r1)
+  0826667D0  9421FF90             stwu r1,-0x70(r1)
+  0826667D4  3D6083B7             lis r11,-0x7c49
+  0826667D8  7C7E1B78             or r30,r3,r3
+  0826667DC  3BEBA8B4             subi r31,r11,0x574c
+  0826667E0  817F0004             lwz r11,0x4(r31)
+  0826667E4  2F0B0000             cmpwi cr6,r11,0x0
+  0826667E8  409A0028             bne cr6,0x82666810
+  0826667EC  3D608200             lis r11,-0x7e00
+  0826667F0  3D408200             lis r10,-0x7e00
+  0826667F4  3D20820A             lis r9,-0x7df6
+  0826667F8  38EB4C0C             addi r7,r11,0x4c0c
+  0826667FC  38CA0BDC             addi r6,r10,0xbdc
+  082666800  386913E8             addi r3,r9,0x13e8
+  082666804  38A00000             li r5,0x0
+  082666808  38800046             li r4,0x46
+  08266680C  480EA8FD             bl 0x82751108
+LAB_82666810:
+  082666810  3D608202             lis r11,-0x7dfe
+  082666814  813F0008             lwz r9,0x8(r31)
+  082666818  38600000             li r3,0x0
+  08266681C  39400001             li r10,0x1
+  082666820  2B090001             cmplwi cr6,r9,0x1
+  082666824  C00B04E0             lfs f0,0x4e0(r11)
+  082666828  409901D8             ble cr6,0x82666a00
+  08266682C  3969FFFF             subi r11,r9,0x1
+  082666830  80FF000C             lwz r7,0xc(r31)
+  082666834  2F0B0004             cmpwi cr6,r11,0x4
+  082666838  4198014C             blt cr6,0x82666984
+  08266683C  3909FFFD             subi r8,r9,0x3
+  082666840  39670080             addi r11,r7,0x80
+LAB_82666844:
+  082666844  88ABFFD0             lbz r5,-0x30(r11)
+  082666848  2B050001             cmplwi cr6,r5,0x1
+  08266684C  419A0044             beq cr6,0x82666890
+  082666850  C1AB0000             lfs f13,0x0(r11)
+  082666854  C19E0008             lfs f12,0x8(r30)
+  082666858  ED6D6028             fsubs f11,f13,f12
+  08266685C  C14BFFF8             lfs f10,-0x8(r11)
+  082666860  C13E0000             lfs f9,0x0(r30)
+  082666864  ED0A4828             fsubs f8,f10,f9
+  082666868  C0EBFFFC             lfs f7,-0x4(r11)
+  08266686C  C0DE0004             lfs f6,0x4(r30)
+  082666870  ECA73028             fsubs f5,f7,f6
+  082666874  EC8B02F2             fmuls f4,f11,f11
+  082666878  EC68223A             fmadds f3,f8,f8,f4
+  08266687C  EDA5197A             fmadds f13,f5,f5,f3
+  082666880  FF0D0000             fcmpu cr6,f13,f0
+  082666884  4098000C             bge cr6,0x82666890
+  082666888  FC006890             fmr f0,f13
+  08266688C  7D435378             or r3,r10,r10
+LAB_82666890:
+  082666890  88AB0020             lbz r5,0x20(r11)
+  082666894  2B050001             cmplwi cr6,r5,0x1
+  082666898  419A0044             beq cr6,0x826668dc
+  08266689C  C1AB0050             lfs f13,0x50(r11)
+  0826668A0  C19E0008             lfs f12,0x8(r30)
+  0826668A4  ED6D6028             fsubs f11,f13,f12
+  0826668A8  C14B0048             lfs f10,0x48(r11)
+  0826668AC  C13E0000             lfs f9,0x0(r30)
+  0826668B0  ED0A4828             fsubs f8,f10,f9
+  0826668B4  C0EB004C             lfs f7,0x4c(r11)
+  0826668B8  C0DE0004             lfs f6,0x4(r30)
+  0826668BC  ECA73028             fsubs f5,f7,f6
+  0826668C0  EC8B02F2             fmuls f4,f11,f11
+  0826668C4  EC68223A             fmadds f3,f8,f8,f4
+  0826668C8  EDA5197A             fmadds f13,f5,f5,f3
+  0826668CC  FF0D0000             fcmpu cr6,f13,f0
+  0826668D0  4098000C             bge cr6,0x826668dc
+  0826668D4  FC006890             fmr f0,f13
+  0826668D8  386A0001             addi r3,r10,0x1
+LAB_826668dc:
+  0826668DC  88AB0070             lbz r5,0x70(r11)
+  0826668E0  2B050001             cmplwi cr6,r5,0x1
+  0826668E4  419A0044             beq cr6,0x82666928
+  0826668E8  C1AB00A0             lfs f13,0xa0(r11)
+  0826668EC  C19E0008             lfs f12,0x8(r30)
+  0826668F0  ED6D6028             fsubs f11,f13,f12
+  0826668F4  C14B0098             lfs f10,0x98(r11)
+  0826668F8  C13E0000             lfs f9,0x0(r30)
+  0826668FC  ED0A4828             fsubs f8,f10,f9
+  082666900  C0EB009C             lfs f7,0x9c(r11)
+  082666904  C0DE0004             lfs f6,0x4(r30)
+  082666908  ECA73028             fsubs f5,f7,f6
+  08266690C  EC8B02F2             fmuls f4,f11,f11
+  082666910  EC68223A             fmadds f3,f8,f8,f4
+  082666914  EDA5197A             fmadds f13,f5,f5,f3
+  082666918  FF0D0000             fcmpu cr6,f13,f0
+  08266691C  4098000C             bge cr6,0x82666928
+  082666920  FC006890             fmr f0,f13
+  082666924  386A0002             addi r3,r10,0x2
+LAB_82666928:
+  082666928  88AB00C0             lbz r5,0xc0(r11)
+  08266692C  2B050001             cmplwi cr6,r5,0x1
+  082666930  419A0044             beq cr6,0x82666974
+  082666934  C1AB00F0             lfs f13,0xf0(r11)
+  082666938  C19E0008             lfs f12,0x8(r30)
+  08266693C  ED6D6028             fsubs f11,f13,f12
+  082666940  C14B00E8             lfs f10,0xe8(r11)
+  082666944  C13E0000             lfs f9,0x0(r30)
+  082666948  ED0A4828             fsubs f8,f10,f9
+  08266694C  C0EB00EC             lfs f7,0xec(r11)
+  082666950  C0DE0004             lfs f6,0x4(r30)
+  082666954  ECA73028             fsubs f5,f7,f6
+  082666958  EC8B02F2             fmuls f4,f11,f11
+  08266695C  EC68223A             fmadds f3,f8,f8,f4
+  082666960  EDA5197A             fmadds f13,f5,f5,f3
+  082666964  FF0D0000             fcmpu cr6,f13,f0
+  082666968  4098000C             bge cr6,0x82666974
+  08266696C  FC006890             fmr f0,f13
+  082666970  386A0003             addi r3,r10,0x3
+LAB_82666974:
+  082666974  394A0004             addi r10,r10,0x4
+  082666978  396B0140             addi r11,r11,0x140
+  08266697C  7F0A4040             cmplw cr6,r10,r8
+  082666980  4198FEC4             blt cr6,0x82666844
+LAB_82666984:
+  082666984  7F0A4840             cmplw cr6,r10,r9
+  082666988  40980078             bge cr6,0x82666a00
+  08266698C  554B103A             rlwinm r11,r10,0x2,0x0,0x1d
+  082666990  7D2A4850             subf r9,r10,r9
+  082666994  7D0A5A14             add r8,r10,r11
+  082666998  550B2036             rlwinm r11,r8,0x4,0x0,0x1b
+  08266699C  7D6B3A14             add r11,r11,r7
+  0826669A0  7D2903A6             mtspr CTR,r9
+  0826669A4  396B0030             addi r11,r11,0x30
+LAB_826669a8:
+  0826669A8  890BFFD0             lbz r8,-0x30(r11)
+  0826669AC  2B080001             cmplwi cr6,r8,0x1
+  0826669B0  419A0044             beq cr6,0x826669f4
+  0826669B4  C1AB0000             lfs f13,0x0(r11)
+  0826669B8  C19E0008             lfs f12,0x8(r30)
+  0826669BC  ED6D6028             fsubs f11,f13,f12
+  0826669C0  C14BFFF8             lfs f10,-0x8(r11)
+  0826669C4  C13E0000             lfs f9,0x0(r30)
+  0826669C8  ED0A4828             fsubs f8,f10,f9
+  0826669CC  C0EBFFFC             lfs f7,-0x4(r11)
+  0826669D0  C0DE0004             lfs f6,0x4(r30)
+  0826669D4  ECA73028             fsubs f5,f7,f6
+  0826669D8  EC8B02F2             fmuls f4,f11,f11
+  0826669DC  EC68223A             fmadds f3,f8,f8,f4
+  0826669E0  EDA5197A             fmadds f13,f5,f5,f3
+  0826669E4  FF0D0000             fcmpu cr6,f13,f0
+  0826669E8  4098000C             bge cr6,0x826669f4
+  0826669EC  FC006890             fmr f0,f13
+  0826669F0  7D435378             or r3,r10,r10
+LAB_826669f4:
+  0826669F4  394A0001             addi r10,r10,0x1
+  0826669F8  396B0050             addi r11,r11,0x50
+  0826669FC  4200FFAC             bdnz 0x826669a8
+LAB_82666a00:
+  082666A00  38210070             addi r1,r1,0x70
+  082666A04  8181FFF8             lwz r12,-0x8(r1)
+  082666A08  7D8803A6             mtspr LR,r12
+  082666A0C  EBC1FFE8             ld r30,-0x18(r1)
+  082666A10  EBE1FFF0             ld r31,-0x10(r1)
+  082666A14  4E800020             blr
 
 ; 082666198  Com_UnloadWorld  (qcommon/com_bsp.cpp:94)
   082666198  7D8802A6             mfspr r12,LR
@@ -22,6 +299,13 @@
   0826661D0  38A00000             li r5,0x0
   0826661D4  38800060             li r4,0x60
   0826661D8  480EAF31             bl 0x82751108
+  0826661DC  39000000             li r8,0x0
+  0826661E0  911F0004             stw r8,0x4(r31)
+  0826661E4  38210060             addi r1,r1,0x60
+  0826661E8  8181FFF8             lwz r12,-0x8(r1)
+  0826661EC  7D8803A6             mtspr LR,r12
+  0826661F0  EBE1FFF0             ld r31,-0x10(r1)
+  0826661F4  4E800020             blr
 LAB_826661f8:
   0826661F8  39600000             li r11,0x0
   0826661FC  917F0004             stw r11,0x4(r31)

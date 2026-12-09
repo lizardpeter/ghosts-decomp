@@ -2,11 +2,11 @@
 
 // 0827386D8  getBuildNumber  (qcommon/buildNumber_mp.c:6)
 
-void getBuildNumber(void)
+undefined8 getBuildNumber(void)
 
 {
-                    /* WARNING: Subroutine does not return */
   sprintf(&DAT_84dbb820,"%d %s",0x979a1,0xffffffff820d8174);
+  return 0xffffffff84dbb820;
 }
 
 

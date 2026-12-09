@@ -6,7 +6,6 @@ void AE_Reset1Bit(undefined4 *param_1)
 
 {
   if (param_1 == (undefined4 *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f5470,0xf,0,0xffffffff82000c0c,0xffffffff82013a1c);
   }
   *param_1 = 0;
@@ -32,7 +31,6 @@ void AE_Reset2Bit(undefined4 *param_1)
   longlong lVar3;
   
   if (param_1 == (undefined4 *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f5470,0x21,0,0xffffffff82000c0c,0xffffffff82013a1c);
   }
   *param_1 = 0;
@@ -64,7 +62,6 @@ void AE_Reset3Bit(undefined4 *param_1)
   longlong lVar3;
   
   if (param_1 == (undefined4 *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f5470,0x33,0,0xffffffff82000c0c,0xffffffff82013a1c);
   }
   *param_1 = 0;
@@ -96,7 +93,6 @@ void AE_Reset8Bit(undefined4 *param_1)
   int iVar3;
   
   if (param_1 == (undefined4 *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f5470,0x45,0,0xffffffff82000c0c,0xffffffff82013a1c);
   }
   *param_1 = 0;
@@ -121,31 +117,370 @@ void AE_Reset8Bit(undefined4 *param_1)
 
 // 0828EB378  AE_UpdateModel1Bit  (universal/arithmeticdecoder.cpp:84)
 
-void AE_UpdateModel1Bit(void)
+void AE_UpdateModel1Bit(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  
+  iVar4 = FUN_82c7e528();
+  if ((iVar4 < 0) || (1 < iVar4)) {
+    MyAssertHandler(0xffffffff821f5470,0x55,0,0xffffffff82000c0c,0xffffffff821f54cc);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821f5470,0x56,0,0xffffffff82000c0c,0xffffffff82013a1c);
+  }
+  iVar3 = (int)param_2;
+  if (0x3ffe < *(int *)(iVar3 + 0x14)) {
+    *(undefined4 *)(iVar3 + 0x1c) = 0;
+    iVar1 = *(int *)(iVar3 + 0xc) + 1 >> 1;
+    iVar2 = *(int *)(iVar3 + 0x10) + 1 >> 1;
+    *(int *)(iVar3 + 0xc) = iVar1;
+    *(int *)(iVar3 + 0x10) = iVar2;
+    *(int *)(iVar3 + 0x18) = iVar2;
+    *(int *)(iVar3 + 0x14) = iVar2 + iVar1;
+  }
+  iVar1 = (iVar4 + 3) * 4;
+  *(int *)(iVar1 + iVar3) = *(int *)(iVar1 + iVar3) + 1;
+  *(int *)(iVar3 + 0x14) = *(int *)(iVar3 + 0x14) + 1;
+  *(int *)(iVar3 + 0x18) = *(int *)(iVar3 + 0x18) + iVar4;
+  return;
 }
 
 
 // 0828EB460  AE_UpdateRange1Bit  (universal/arithmeticdecoder.cpp:103)
 
-void AE_UpdateRange1Bit(void)
+void AE_UpdateRange1Bit(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  uint uVar2;
+  longlong lVar3;
+  uint uVar4;
+  int *piVar5;
+  ulonglong uVar6;
+  int iVar7;
+  uint uVar8;
+  
+  lVar3 = FUN_82c7e528();
+  if (((int)lVar3 < 0) || (1 < (int)lVar3)) {
+    MyAssertHandler(0xffffffff821f5470,0x6a,0,0xffffffff82000c0c,0xffffffff821f54cc);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821f5470,0x6b,0,0xffffffff82000c0c,0xffffffff82013a1c);
+  }
+  piVar5 = (int *)param_2;
+  iVar1 = *piVar5;
+  uVar2 = piVar5[5];
+  uVar6 = (ulonglong)uVar2;
+  iVar7 = (piVar5[1] - iVar1) + 1;
+  trapWord(6,uVar6,0);
+  trapWord(6,uVar6,0);
+  uVar4 = *(int *)((int)((lVar3 + 5U & 0xffffffff) << 2) + (int)piVar5) * iVar7;
+  piVar5[1] = (int)uVar4 / (int)uVar2 + iVar1 + -1;
+  uVar8 = *(int *)((int)((lVar3 + 6U & 0xffffffff) << 2) + (int)piVar5) * iVar7;
+  trapWord(5,uVar6 & ~((((ulonglong)uVar4 & 0x7fffffff) << 1 | (ulonglong)(uVar4 >> 0x1f)) - 1),
+           0xffff);
+  *piVar5 = (int)uVar8 / (int)uVar2 + iVar1;
+  trapWord(5,uVar6 & ~((((ulonglong)uVar8 & 0x7fffffff) << 1 | (ulonglong)(uVar8 >> 0x1f)) - 1),
+           0xffff);
+  return;
+}
+
+
+// 0828EB558  AE_UpdateModel2Bit  (universal/arithmeticdecoder.cpp:116)
+
+void AE_UpdateModel2Bit(undefined8 param_1,ulonglong param_2)
+
+{
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  longlong lVar6;
+  
+  iVar4 = FUN_82c7e528();
+  if ((iVar4 < 0) || (3 < iVar4)) {
+    MyAssertHandler(0xffffffff821f5470,0x78,0,0xffffffff82000c0c,0xffffffff821f54e0);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821f5470,0x79,0,0xffffffff82000c0c,0xffffffff82013a1c);
+  }
+  iVar3 = (int)param_2;
+  if (*(int *)(iVar3 + 0x1c) == 0x3fff) {
+    *(undefined4 *)(iVar3 + 0x2c) = 0;
+    iVar1 = *(int *)(iVar3 + 0x18) + 1 >> 1;
+    iVar2 = *(int *)(iVar3 + 0x14) + 1 >> 1;
+    *(int *)(iVar3 + 0x18) = iVar1;
+    iVar5 = iVar2 + iVar1;
+    *(int *)(iVar3 + 0x28) = iVar1;
+    iVar1 = *(int *)(iVar3 + 0x10) + 1 >> 1;
+    *(int *)(iVar3 + 0x14) = iVar2;
+    *(int *)(iVar3 + 0x24) = iVar5;
+    iVar5 = iVar1 + iVar5;
+    *(int *)(iVar3 + 0x10) = iVar1;
+    iVar1 = *(int *)(iVar3 + 0xc) + 1 >> 1;
+    *(int *)(iVar3 + 0x20) = iVar5;
+    *(int *)(iVar3 + 0xc) = iVar1;
+    *(int *)(iVar3 + 0x1c) = iVar1 + iVar5;
+  }
+  iVar1 = (iVar4 + 3) * 4;
+  *(int *)(iVar1 + iVar3) = *(int *)(iVar1 + iVar3) + 1;
+  if (-1 < iVar4) {
+    iVar4 = iVar4 + 1;
+    lVar6 = param_2 + 0x18;
+    do {
+      iVar3 = (int)lVar6;
+      lVar6 = lVar6 + 4;
+      *(int *)lVar6 = *(int *)(iVar3 + 4) + 1;
+      iVar4 = iVar4 + -1;
+    } while (iVar4 != 0);
+  }
+  return;
+}
+
+
+// 0828EB688  AE_UpdateRange2Bit  (universal/arithmeticdecoder.cpp:141)
+
+void AE_UpdateRange2Bit(undefined8 param_1,ulonglong param_2)
+
+{
+  int iVar1;
+  uint uVar2;
+  longlong lVar3;
+  uint uVar4;
+  int *piVar5;
+  ulonglong uVar6;
+  int iVar7;
+  uint uVar8;
+  
+  lVar3 = FUN_82c7e528();
+  if (((int)lVar3 < 0) || (3 < (int)lVar3)) {
+    MyAssertHandler(0xffffffff821f5470,0x90,0,0xffffffff82000c0c,0xffffffff821f54e0);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821f5470,0x91,0,0xffffffff82000c0c,0xffffffff82013a1c);
+  }
+  piVar5 = (int *)param_2;
+  iVar1 = *piVar5;
+  uVar2 = piVar5[7];
+  uVar6 = (ulonglong)uVar2;
+  iVar7 = (piVar5[1] - iVar1) + 1;
+  trapWord(6,uVar6,0);
+  trapWord(6,uVar6,0);
+  uVar4 = *(int *)((int)((lVar3 + 7U & 0xffffffff) << 2) + (int)piVar5) * iVar7;
+  piVar5[1] = (int)uVar4 / (int)uVar2 + iVar1 + -1;
+  uVar8 = *(int *)((int)((lVar3 + 8U & 0xffffffff) << 2) + (int)piVar5) * iVar7;
+  trapWord(5,uVar6 & ~((((ulonglong)uVar4 & 0x7fffffff) << 1 | (ulonglong)(uVar4 >> 0x1f)) - 1),
+           0xffff);
+  *piVar5 = (int)uVar8 / (int)uVar2 + iVar1;
+  trapWord(5,uVar6 & ~((((ulonglong)uVar8 & 0x7fffffff) << 1 | (ulonglong)(uVar8 >> 0x1f)) - 1),
+           0xffff);
+  return;
+}
+
+
+// 0828EB780  AE_UpdateModel3Bit  (universal/arithmeticdecoder.cpp:154)
+
+void AE_UpdateModel3Bit(undefined8 param_1,ulonglong param_2)
+
+{
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  longlong lVar6;
+  
+  iVar4 = FUN_82c7e528();
+  if ((iVar4 < 0) || (7 < iVar4)) {
+    MyAssertHandler(0xffffffff821f5470,0x9e,0,0xffffffff82000c0c,0xffffffff821f54f4);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821f5470,0x9f,0,0xffffffff82000c0c,0xffffffff82013a1c);
+  }
+  iVar3 = (int)param_2;
+  if (*(int *)(iVar3 + 0x2c) == 0x3fff) {
+    *(undefined4 *)(iVar3 + 0x4c) = 0;
+    iVar1 = *(int *)(iVar3 + 0x28) + 1 >> 1;
+    iVar2 = *(int *)(iVar3 + 0x24) + 1 >> 1;
+    *(int *)(iVar3 + 0x28) = iVar1;
+    iVar5 = iVar2 + iVar1;
+    *(int *)(iVar3 + 0x48) = iVar1;
+    iVar1 = *(int *)(iVar3 + 0x20) + 1 >> 1;
+    *(int *)(iVar3 + 0x24) = iVar2;
+    *(int *)(iVar3 + 0x44) = iVar5;
+    iVar5 = iVar1 + iVar5;
+    *(int *)(iVar3 + 0x20) = iVar1;
+    iVar1 = *(int *)(iVar3 + 0x1c) + 1 >> 1;
+    *(int *)(iVar3 + 0x40) = iVar5;
+    iVar5 = iVar1 + iVar5;
+    *(int *)(iVar3 + 0x1c) = iVar1;
+    iVar1 = *(int *)(iVar3 + 0x18) + 1 >> 1;
+    *(int *)(iVar3 + 0x3c) = iVar5;
+    iVar5 = iVar1 + iVar5;
+    *(int *)(iVar3 + 0x18) = iVar1;
+    iVar1 = *(int *)(iVar3 + 0x14) + 1 >> 1;
+    *(int *)(iVar3 + 0x38) = iVar5;
+    iVar5 = iVar1 + iVar5;
+    *(int *)(iVar3 + 0x14) = iVar1;
+    iVar1 = *(int *)(iVar3 + 0x10) + 1 >> 1;
+    *(int *)(iVar3 + 0x34) = iVar5;
+    iVar5 = iVar1 + iVar5;
+    *(int *)(iVar3 + 0x10) = iVar1;
+    iVar1 = *(int *)(iVar3 + 0xc) + 1 >> 1;
+    *(int *)(iVar3 + 0x30) = iVar5;
+    *(int *)(iVar3 + 0xc) = iVar1;
+    *(int *)(iVar3 + 0x2c) = iVar1 + iVar5;
+  }
+  iVar1 = (iVar4 + 3) * 4;
+  *(int *)(iVar1 + iVar3) = *(int *)(iVar1 + iVar3) + 1;
+  if (-1 < iVar4) {
+    iVar4 = iVar4 + 1;
+    lVar6 = param_2 + 0x28;
+    do {
+      iVar3 = (int)lVar6;
+      lVar6 = lVar6 + 4;
+      *(int *)lVar6 = *(int *)(iVar3 + 4) + 1;
+      iVar4 = iVar4 + -1;
+    } while (iVar4 != 0);
+  }
+  return;
+}
+
+
+// 0828EB910  AE_UpdateRange3Bit  (universal/arithmeticdecoder.cpp:179)
+
+void AE_UpdateRange3Bit(undefined8 param_1,ulonglong param_2)
+
+{
+  int iVar1;
+  uint uVar2;
+  longlong lVar3;
+  uint uVar4;
+  int *piVar5;
+  ulonglong uVar6;
+  int iVar7;
+  uint uVar8;
+  
+  lVar3 = FUN_82c7e528();
+  if (((int)lVar3 < 0) || (7 < (int)lVar3)) {
+    MyAssertHandler(0xffffffff821f5470,0xb6,0,0xffffffff82000c0c,0xffffffff821f54f4);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821f5470,0xb7,0,0xffffffff82000c0c,0xffffffff82013a1c);
+  }
+  piVar5 = (int *)param_2;
+  iVar1 = *piVar5;
+  uVar2 = piVar5[0xb];
+  uVar6 = (ulonglong)uVar2;
+  iVar7 = (piVar5[1] - iVar1) + 1;
+  trapWord(6,uVar6,0);
+  trapWord(6,uVar6,0);
+  uVar4 = *(int *)((int)((lVar3 + 0xbU & 0xffffffff) << 2) + (int)piVar5) * iVar7;
+  piVar5[1] = (int)uVar4 / (int)uVar2 + iVar1 + -1;
+  uVar8 = *(int *)((int)((lVar3 + 0xcU & 0xffffffff) << 2) + (int)piVar5) * iVar7;
+  trapWord(5,uVar6 & ~((((ulonglong)uVar4 & 0x7fffffff) << 1 | (ulonglong)(uVar4 >> 0x1f)) - 1),
+           0xffff);
+  *piVar5 = (int)uVar8 / (int)uVar2 + iVar1;
+  trapWord(5,uVar6 & ~((((ulonglong)uVar8 & 0x7fffffff) << 1 | (ulonglong)(uVar8 >> 0x1f)) - 1),
+           0xffff);
+  return;
+}
+
+
+// 0828EBA08  AE_UpdateModel8Bit  (universal/arithmeticdecoder.cpp:192)
+
+void AE_UpdateModel8Bit(undefined8 param_1,ulonglong param_2)
+
+{
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  ulonglong uVar4;
+  int iVar5;
+  longlong lVar6;
+  
+  iVar3 = FUN_82c7e528();
+  iVar2 = (int)param_2;
+  if ((iVar3 < 0) || (*(int *)(iVar2 + 0xc) <= iVar3)) {
+    MyAssertHandler(0xffffffff821f5470,0xc4,0,0xffffffff82000c0c,0xffffffff821f5508);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821f5470,0xc5,0,0xffffffff82000c0c,0xffffffff82013a1c);
+  }
+  if (*(int *)(iVar2 + 0x410) == 0x3fff) {
+    iVar5 = 0;
+    *(undefined4 *)((*(int *)(iVar2 + 0xc) + 0x104) * 4 + iVar2) = 0;
+    uVar4 = (ulonglong)*(uint *)(iVar2 + 0xc);
+    if (-1 < (longlong)(uVar4 - 1)) {
+      lVar6 = (uVar4 + 0x104 & 0x3fffffff) * 4 + param_2;
+      do {
+        iVar1 = *(int *)((int)lVar6 + -0x404) + 1 >> 1;
+        iVar5 = iVar1 + iVar5;
+        *(int *)((int)lVar6 + -0x404) = iVar1;
+        lVar6 = lVar6 + -4;
+        *(int *)lVar6 = iVar5;
+        uVar4 = uVar4 - 1;
+      } while (uVar4 != 0);
+    }
+  }
+  iVar5 = (iVar3 + 4) * 4;
+  *(int *)(iVar5 + iVar2) = *(int *)(iVar5 + iVar2) + 1;
+  if (-1 < iVar3) {
+    iVar3 = iVar3 + 1;
+    lVar6 = param_2 + 0x40c;
+    do {
+      iVar2 = (int)lVar6;
+      lVar6 = lVar6 + 4;
+      *(int *)lVar6 = *(int *)(iVar2 + 4) + 1;
+      iVar3 = iVar3 + -1;
+    } while (iVar3 != 0);
+  }
+  return;
 }
 
 
 // 0828EBB20  AE_UpdateRange8Bit  (universal/arithmeticdecoder.cpp:217)
 
-void AE_UpdateRange8Bit(void)
+void AE_UpdateRange8Bit(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  uint uVar2;
+  int *piVar3;
+  longlong lVar4;
+  uint uVar5;
+  ulonglong uVar6;
+  int iVar7;
+  uint uVar8;
+  
+  lVar4 = FUN_82c7e528();
+  piVar3 = (int *)param_2;
+  if (((int)lVar4 < 0) || (piVar3[3] <= (int)lVar4)) {
+    MyAssertHandler(0xffffffff821f5470,0xdc,0,0xffffffff82000c0c,0xffffffff821f5508);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821f5470,0xdd,0,0xffffffff82000c0c,0xffffffff82013a1c);
+  }
+  iVar1 = *piVar3;
+  uVar2 = piVar3[0x104];
+  uVar6 = (ulonglong)uVar2;
+  iVar7 = (piVar3[1] - iVar1) + 1;
+  trapWord(6,uVar6,0);
+  trapWord(6,uVar6,0);
+  uVar5 = *(int *)((int)((lVar4 + 0x104U & 0xffffffff) << 2) + (int)piVar3) * iVar7;
+  piVar3[1] = (int)uVar5 / (int)uVar2 + iVar1 + -1;
+  uVar8 = *(int *)((int)((lVar4 + 0x105U & 0xffffffff) << 2) + (int)piVar3) * iVar7;
+  trapWord(5,uVar6 & ~((((ulonglong)uVar5 & 0x7fffffff) << 1 | (ulonglong)(uVar5 >> 0x1f)) - 1),
+           0xffff);
+  *piVar3 = (int)uVar8 / (int)uVar2 + iVar1;
+  trapWord(5,uVar6 & ~((((ulonglong)uVar8 & 0x7fffffff) << 1 | (ulonglong)(uVar8 >> 0x1f)) - 1),
+           0xffff);
+  return;
 }
 
 
@@ -165,6 +500,38 @@ ulonglong AE_FindSymbol1Bit(uint *param_1)
   trapWord(5,uVar1 & ~((((ulonglong)uVar2 & 0x7fffffff) << 1 | (ulonglong)(uVar2 >> 0x1f)) - 1),
            0xffff);
   return ((~(param_1[6] ^ uVar3) & 0xffffffff) >> 0x1f) + (ulonglong)(param_1[6] <= uVar3) & 1;
+}
+
+
+// 0828EBC78  AE_FindSymbol2Bit  (universal/arithmeticdecoder.cpp:242)
+
+longlong AE_FindSymbol2Bit(uint *param_1)
+
+{
+  int iVar1;
+  uint uVar2;
+  ulonglong uVar3;
+  uint *puVar4;
+  longlong lVar5;
+  
+  puVar4 = param_1 + 8;
+  lVar5 = 0;
+  uVar2 = ((param_1[2] - *param_1) + 1) * param_1[7] - 1;
+  uVar3 = ((ulonglong)param_1[1] - (ulonglong)*param_1) + 1;
+  iVar1 = (int)uVar2 / (int)uVar3;
+  trapWord(6,uVar3,0);
+  trapWord(5,uVar3 & ~((((ulonglong)uVar2 & 0x7fffffff) << 1 | (ulonglong)(uVar2 >> 0x1f)) - 1),
+           0xffff);
+  if (iVar1 < (int)param_1[8]) {
+    do {
+      puVar4 = puVar4 + 1;
+      lVar5 = lVar5 + 1;
+    } while (iVar1 < (int)*puVar4);
+    if (((int)lVar5 < 0) || (3 < (int)lVar5)) {
+      MyAssertHandler(0xffffffff821f5470,0xfe,0,0xffffffff82000c0c,0xffffffff821f54e0);
+    }
+  }
+  return lVar5;
 }
 
 
@@ -193,7 +560,6 @@ longlong AE_FindSymbol3Bit(uint *param_1)
       lVar5 = lVar5 + 1;
     } while (iVar1 < (int)*puVar4);
     if (((int)lVar5 < 0) || (7 < (int)lVar5)) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff821f5470,0x110,0,0xffffffff82000c0c,0xffffffff821f54f4);
     }
   }
@@ -262,8 +628,8 @@ LAB_828ebecc:
     return lVar9;
   }
 LAB_828ebedc:
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff821f5470,0x13f,0,0xffffffff82000c0c,0xffffffff821f5508,uVar7);
+  return lVar9;
 }
 
 
@@ -278,15 +644,12 @@ void ArithmeticDecoder_InitInputBitStream
   
   puVar1 = (undefined4 *)FUN_82c7e51c();
   if (puVar1 == (undefined4 *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f5470,0x149,0,0xffffffff82000c0c,0xffffffff821f5538);
   }
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f5470,0x14a,0,0xffffffff82000c0c,0xffffffff82015fa0);
   }
   if (param_3 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f5470,0x14b,0,0xffffffff82000c0c,0xffffffff821f552c);
   }
   puVar1[5] = (int)param_4;
@@ -294,8 +657,7 @@ void ArithmeticDecoder_InitInputBitStream
   *puVar1 = (int)param_2;
   puVar1[3] = 1;
   puVar1[1] = param_3;
-  puVar1[2] = (int)&IMAGE_DOS_HEADER_82000000 -
-              (int)(IMAGE_DOS_HEADER_82000000.e_magic + (param_4 != 0)) & param_3;
+  puVar1[2] = -(uint)(param_4 != 0) & param_3;
   return;
 }
 
@@ -334,7 +696,6 @@ void BitStream_ReadBit(ulonglong param_1)
 
 {
   if ((param_1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f5470,0x171,0,0xffffffff82000c0c,0xffffffff821f5538);
   }
   GetBit(param_1);
@@ -344,11 +705,61 @@ void BitStream_ReadBit(ulonglong param_1)
 
 // 0828EC0F0  BitStream_ReadBits  (universal/arithmeticdecoder.cpp:375)
 
-void BitStream_ReadBits(void)
+ulonglong BitStream_ReadBits(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  char cVar1;
+  uint uVar2;
+  int iVar3;
+  ulonglong uVar4;
+  int *piVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  ulonglong uVar8;
+  ulonglong uVar9;
+  
+  piVar5 = (int *)FUN_82c7e520();
+  if (piVar5 == (int *)0x0) {
+    MyAssertHandler(0xffffffff821f5470,0x178,0,0xffffffff82000c0c,0xffffffff821f5538);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    uVar6 = 0x179;
+    uVar7 = 0xffffffff821f5554;
+  }
+  else {
+    if ((param_2 & 0xffffffff) < 0x21) goto LAB_828ec174;
+    uVar6 = 0x17a;
+    uVar7 = 0xffffffff821f5544;
+  }
+  MyAssertHandler(0xffffffff821f5470,uVar6,0,0xffffffff82000c0c,uVar7);
+LAB_828ec174:
+  uVar8 = 0;
+  uVar9 = 1;
+  uVar4 = param_2 & 0xffffffff;
+  while (uVar4 != 0) {
+    if (piVar5[2] == piVar5[1]) {
+      if ((code *)piVar5[5] != (code *)0x0) {
+        (*(code *)piVar5[5])(*piVar5,piVar5[1],piVar5[4]);
+      }
+      piVar5[2] = 0;
+      piVar5[3] = 1;
+    }
+    uVar2 = piVar5[3];
+    iVar3 = uVar2 << 1;
+    cVar1 = *(char *)(*piVar5 + piVar5[2]);
+    piVar5[3] = iVar3;
+    if (iVar3 == 0x100) {
+      piVar5[3] = 1;
+      piVar5[2] = piVar5[2] + 1;
+    }
+    if (((int)cVar1 & uVar2) != 0) {
+      uVar8 = uVar9 | uVar8;
+    }
+    uVar9 = (uVar9 & 0x7fffffff) << 1;
+    param_2 = param_2 - 1;
+    uVar4 = param_2;
+  }
+  return uVar8;
 }
 
 
@@ -367,104 +778,324 @@ void UpdateAEBits(undefined8 param_1,ulonglong param_2,ulonglong param_3,ulonglo
   
   piVar4 = (int *)FUN_82c7e518();
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f5470,0x18e,0,0xffffffff82000c0c,0xffffffff82013a40);
   }
-  if ((param_3 & 0xffffffff) != 0) {
-    if ((param_4 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
-      MyAssertHandler(0xffffffff821f5470,400,0,0xffffffff82000c0c,0xffffffff82056dc0);
-    }
-    do {
-      piVar7 = (int *)param_4;
-      piVar6 = (int *)param_3;
-      piVar5 = (int *)param_2;
-      if (0x7fff < *piVar7) {
-        if (*piVar6 < 0x8000) {
-          if ((*piVar6 < 0x4000) || (0xbfff < *piVar7)) {
-            return;
-          }
-          *piVar5 = *piVar5 + -0x4000;
-          *piVar6 = *piVar6 + -0x4000;
-          *piVar7 = *piVar7 + -0x4000;
-        }
-        else {
-          *piVar5 = *piVar5 + -0x8000;
-          *piVar6 = *piVar6 + -0x8000;
-          *piVar7 = *piVar7 + -0x8000;
-        }
-      }
-      *piVar6 = *piVar6 << 1;
-      *piVar7 = *piVar7 * 2 + 1;
-      if (piVar4[2] == piVar4[1]) {
-        if ((code *)piVar4[5] != (code *)0x0) {
-          (*(code *)piVar4[5])(*piVar4,piVar4[1],piVar4[4]);
-        }
-        piVar4[2] = 0;
-        piVar4[3] = 1;
-      }
-      uVar2 = piVar4[3];
-      iVar3 = uVar2 << 1;
-      cVar1 = *(char *)(*piVar4 + piVar4[2]);
-      piVar4[3] = iVar3;
-      if (iVar3 == 0x100) {
-        piVar4[3] = 1;
-        piVar4[2] = piVar4[2] + 1;
-      }
-      *piVar5 = *piVar5 * 2 + (uint)(((int)cVar1 & uVar2) != 0);
-    } while( true );
+  if ((param_3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821f5470,399,0,0xffffffff82000c0c,0xffffffff82056dbc);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff821f5470,399,0,0xffffffff82000c0c,0xffffffff82056dbc);
+  if ((param_4 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821f5470,400,0,0xffffffff82000c0c,0xffffffff82056dc0);
+  }
+  do {
+    piVar7 = (int *)param_4;
+    piVar6 = (int *)param_3;
+    piVar5 = (int *)param_2;
+    if (0x7fff < *piVar7) {
+      if (*piVar6 < 0x8000) {
+        if ((*piVar6 < 0x4000) || (0xbfff < *piVar7)) {
+          return;
+        }
+        *piVar5 = *piVar5 + -0x4000;
+        *piVar6 = *piVar6 + -0x4000;
+        *piVar7 = *piVar7 + -0x4000;
+      }
+      else {
+        *piVar5 = *piVar5 + -0x8000;
+        *piVar6 = *piVar6 + -0x8000;
+        *piVar7 = *piVar7 + -0x8000;
+      }
+    }
+    *piVar6 = *piVar6 << 1;
+    *piVar7 = *piVar7 * 2 + 1;
+    if (piVar4[2] == piVar4[1]) {
+      if ((code *)piVar4[5] != (code *)0x0) {
+        (*(code *)piVar4[5])(*piVar4,piVar4[1],piVar4[4]);
+      }
+      piVar4[2] = 0;
+      piVar4[3] = 1;
+    }
+    uVar2 = piVar4[3];
+    iVar3 = uVar2 << 1;
+    cVar1 = *(char *)(*piVar4 + piVar4[2]);
+    piVar4[3] = iVar3;
+    if (iVar3 == 0x100) {
+      piVar4[3] = 1;
+      piVar4[2] = piVar4[2] + 1;
+    }
+    *piVar5 = *piVar5 * 2 + (uint)(((int)cVar1 & uVar2) != 0);
+  } while( true );
 }
 
 
 // 0828EC3F0  InitValue1Bit  (universal/arithmeticdecoder.cpp:432)
 
-void InitValue1Bit(void)
+void InitValue1Bit(undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  char cVar1;
+  uint uVar2;
+  int iVar3;
+  int *piVar4;
+  longlong lVar5;
+  
+  piVar4 = (int *)FUN_82c7e524();
+  *(undefined4 *)(param_2 + 8) = 0;
+  lVar5 = 0x10;
+  do {
+    *(int *)(param_2 + 8) = *(int *)(param_2 + 8) << 1;
+    if (piVar4[2] == piVar4[1]) {
+      if ((code *)piVar4[5] != (code *)0x0) {
+        (*(code *)piVar4[5])(*piVar4,piVar4[1],piVar4[4]);
+      }
+      piVar4[2] = 0;
+      piVar4[3] = 1;
+    }
+    uVar2 = piVar4[3];
+    iVar3 = uVar2 << 1;
+    cVar1 = *(char *)(*piVar4 + piVar4[2]);
+    piVar4[3] = iVar3;
+    if (iVar3 == 0x100) {
+      piVar4[3] = 1;
+      piVar4[2] = piVar4[2] + 1;
+    }
+    lVar5 = lVar5 + -1;
+    *(uint *)(param_2 + 8) = (uint)(((int)cVar1 & uVar2) != 0) + *(int *)(param_2 + 8);
+  } while (lVar5 != 0);
+  return;
+}
+
+
+// 0828EC4B0  InitValue2Bit  (universal/arithmeticdecoder.cpp:445)
+
+void InitValue2Bit(undefined8 param_1,int param_2)
+
+{
+  char cVar1;
+  uint uVar2;
+  int iVar3;
+  int *piVar4;
+  longlong lVar5;
+  
+  piVar4 = (int *)FUN_82c7e524();
+  *(undefined4 *)(param_2 + 8) = 0;
+  lVar5 = 0x10;
+  do {
+    *(int *)(param_2 + 8) = *(int *)(param_2 + 8) << 1;
+    if (piVar4[2] == piVar4[1]) {
+      if ((code *)piVar4[5] != (code *)0x0) {
+        (*(code *)piVar4[5])(*piVar4,piVar4[1],piVar4[4]);
+      }
+      piVar4[2] = 0;
+      piVar4[3] = 1;
+    }
+    uVar2 = piVar4[3];
+    iVar3 = uVar2 << 1;
+    cVar1 = *(char *)(*piVar4 + piVar4[2]);
+    piVar4[3] = iVar3;
+    if (iVar3 == 0x100) {
+      piVar4[3] = 1;
+      piVar4[2] = piVar4[2] + 1;
+    }
+    lVar5 = lVar5 + -1;
+    *(uint *)(param_2 + 8) = (uint)(((int)cVar1 & uVar2) != 0) + *(int *)(param_2 + 8);
+  } while (lVar5 != 0);
+  return;
+}
+
+
+// 0828EC570  InitValue3Bit  (universal/arithmeticdecoder.cpp:458)
+
+void InitValue3Bit(undefined8 param_1,int param_2)
+
+{
+  char cVar1;
+  uint uVar2;
+  int iVar3;
+  int *piVar4;
+  longlong lVar5;
+  
+  piVar4 = (int *)FUN_82c7e524();
+  *(undefined4 *)(param_2 + 8) = 0;
+  lVar5 = 0x10;
+  do {
+    *(int *)(param_2 + 8) = *(int *)(param_2 + 8) << 1;
+    if (piVar4[2] == piVar4[1]) {
+      if ((code *)piVar4[5] != (code *)0x0) {
+        (*(code *)piVar4[5])(*piVar4,piVar4[1],piVar4[4]);
+      }
+      piVar4[2] = 0;
+      piVar4[3] = 1;
+    }
+    uVar2 = piVar4[3];
+    iVar3 = uVar2 << 1;
+    cVar1 = *(char *)(*piVar4 + piVar4[2]);
+    piVar4[3] = iVar3;
+    if (iVar3 == 0x100) {
+      piVar4[3] = 1;
+      piVar4[2] = piVar4[2] + 1;
+    }
+    lVar5 = lVar5 + -1;
+    *(uint *)(param_2 + 8) = (uint)(((int)cVar1 & uVar2) != 0) + *(int *)(param_2 + 8);
+  } while (lVar5 != 0);
+  return;
+}
+
+
+// 0828EC630  InitValue8Bit  (universal/arithmeticdecoder.cpp:471)
+
+void InitValue8Bit(undefined8 param_1,int param_2)
+
+{
+  char cVar1;
+  uint uVar2;
+  int iVar3;
+  int *piVar4;
+  longlong lVar5;
+  
+  piVar4 = (int *)FUN_82c7e524();
+  *(undefined4 *)(param_2 + 8) = 0;
+  lVar5 = 0x10;
+  do {
+    *(int *)(param_2 + 8) = *(int *)(param_2 + 8) << 1;
+    if (piVar4[2] == piVar4[1]) {
+      if ((code *)piVar4[5] != (code *)0x0) {
+        (*(code *)piVar4[5])(*piVar4,piVar4[1],piVar4[4]);
+      }
+      piVar4[2] = 0;
+      piVar4[3] = 1;
+    }
+    uVar2 = piVar4[3];
+    iVar3 = uVar2 << 1;
+    cVar1 = *(char *)(*piVar4 + piVar4[2]);
+    piVar4[3] = iVar3;
+    if (iVar3 == 0x100) {
+      piVar4[3] = 1;
+      piVar4[2] = piVar4[2] + 1;
+    }
+    lVar5 = lVar5 + -1;
+    *(uint *)(param_2 + 8) = (uint)(((int)cVar1 & uVar2) != 0) + *(int *)(param_2 + 8);
+  } while (lVar5 != 0);
+  return;
 }
 
 
 // 0828EC6F0  ArithmeticDecoder_ReadBit  (universal/arithmeticdecoder.cpp:484)
 
-void ArithmeticDecoder_ReadBit(void)
+ulonglong ArithmeticDecoder_ReadBit(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  uint *puVar1;
+  ulonglong uVar2;
+  uint uVar3;
+  ulonglong uVar4;
+  ulonglong uVar5;
+  ulonglong uVar6;
+  ulonglong uVar7;
+  
+  uVar2 = FUN_82c7e524();
+  if ((uVar2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821f5470,0x1e7,0,0xffffffff82000c0c,0xffffffff821f5538);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821f5470,0x1e8,0,0xffffffff82000c0c,0xffffffff82013a1c);
+  }
+  puVar1 = (uint *)param_2;
+  if (*(char *)(puVar1 + 8) == '\0') {
+    InitValue1Bit(uVar2,param_2);
+    *(undefined1 *)(puVar1 + 8) = 1;
+  }
+  uVar5 = (ulonglong)puVar1[6];
+  uVar3 = ((puVar1[2] - *puVar1) + 1) * puVar1[5] - 1;
+  uVar7 = ((ulonglong)puVar1[1] - (ulonglong)*puVar1) + 1;
+  uVar6 = (ulonglong)((int)uVar3 / (int)uVar7);
+  uVar4 = uVar7 & ~((((ulonglong)uVar3 & 0x7fffffff) << 1 | (ulonglong)(uVar3 >> 0x1f)) - 1);
+  trapWord(6,uVar7,0);
+  trapWord(5,uVar4,0xffff);
+  uVar7 = ((~(uVar5 ^ uVar6) & 0xffffffff) >> 0x1f) + (ulonglong)(uVar5 <= uVar6) & 1;
+  AE_UpdateRange1Bit(uVar7,param_2,uVar4,~(uVar5 ^ uVar6),uVar6 - uVar5);
+  UpdateAEBits(uVar2,param_2 + 8,param_2,param_2 + 4);
+  AE_UpdateModel1Bit(uVar7,param_2);
+  return uVar7;
 }
 
 
 // 0828EC818  ArithmeticDecoder_Read2Bits  (universal/arithmeticdecoder.cpp:505)
 
-void ArithmeticDecoder_Read2Bits(void)
+undefined8 ArithmeticDecoder_Read2Bits(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  ulonglong uVar1;
+  undefined8 uVar2;
+  
+  uVar1 = FUN_82c7e528();
+  if ((uVar1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821f5470,0x1fc,0,0xffffffff82000c0c,0xffffffff821f5538);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821f5470,0x1fd,0,0xffffffff82000c0c,0xffffffff82013a1c);
+  }
+  if (*(char *)((int)param_2 + 0x30) == '\0') {
+    InitValue2Bit(uVar1,param_2);
+    *(undefined1 *)((int)param_2 + 0x30) = 1;
+  }
+  uVar2 = AE_FindSymbol2Bit(param_2);
+  AE_UpdateRange2Bit(uVar2,param_2);
+  UpdateAEBits(uVar1,param_2 + 8,param_2,param_2 + 4);
+  AE_UpdateModel2Bit(uVar2,param_2);
+  return uVar2;
 }
 
 
 // 0828EC8E8  ArithmeticDecoder_Read3Bits  (universal/arithmeticdecoder.cpp:526)
 
-void ArithmeticDecoder_Read3Bits(void)
+undefined8 ArithmeticDecoder_Read3Bits(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  ulonglong uVar1;
+  undefined8 uVar2;
+  
+  uVar1 = FUN_82c7e528();
+  if ((uVar1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821f5470,0x211,0,0xffffffff82000c0c,0xffffffff821f5538);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821f5470,0x212,0,0xffffffff82000c0c,0xffffffff82013a1c);
+  }
+  if (*(char *)((int)param_2 + 0x50) == '\0') {
+    InitValue3Bit(uVar1,param_2);
+    *(undefined1 *)((int)param_2 + 0x50) = 1;
+  }
+  uVar2 = AE_FindSymbol3Bit(param_2);
+  AE_UpdateRange3Bit(uVar2,param_2);
+  UpdateAEBits(uVar1,param_2 + 8,param_2,param_2 + 4);
+  AE_UpdateModel3Bit(uVar2,param_2);
+  return uVar2;
 }
 
 
 // 0828EC9B8  ArithmeticDecoder_ReadByte  (universal/arithmeticdecoder.cpp:547)
 
-void ArithmeticDecoder_ReadByte(void)
+undefined8 ArithmeticDecoder_ReadByte(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  ulonglong uVar1;
+  undefined8 uVar2;
+  
+  uVar1 = FUN_82c7e528();
+  if ((uVar1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821f5470,0x226,0,0xffffffff82000c0c,0xffffffff821f5538);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821f5470,0x227,0,0xffffffff82000c0c,0xffffffff82013a1c);
+  }
+  if (*(char *)((int)param_2 + 0x814) == '\0') {
+    InitValue8Bit(uVar1,param_2);
+    *(undefined1 *)((int)param_2 + 0x814) = 1;
+  }
+  uVar2 = AE_FindSymbol8Bit(param_2);
+  AE_UpdateRange8Bit(uVar2,param_2);
+  UpdateAEBits(uVar1,param_2 + 8,param_2,param_2 + 4);
+  AE_UpdateModel8Bit(uVar2,param_2);
+  return uVar2;
 }
 

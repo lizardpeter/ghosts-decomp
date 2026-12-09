@@ -25,7 +25,6 @@ void VehicleAudio_ResetSounds(int param_1)
   undefined4 uVar1;
   
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82224e88,0x2e,0,0xffffffff82000c0c,0xffffffff8203124c);
   }
   *(undefined4 *)(param_1 + 0x54) = *(undefined4 *)(param_1 + 0x14);
@@ -41,11 +40,43 @@ void VehicleAudio_ResetSounds(int param_1)
 
 // 0829E9AE8  VehicleAudio_PlaySoundInternal  (vehicle/vehicle_audio.cpp:63)
 
-void VehicleAudio_PlaySoundInternal(void)
+undefined8
+VehicleAudio_PlaySoundInternal
+          (undefined8 param_1,undefined8 param_2,undefined8 param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  int iVar1;
+  int iVar2;
+  ulonglong in_r8;
+  double extraout_f1;
+  double dVar3;
+  double dVar4;
+  
+  iVar1 = FUN_82c7e520();
+  dVar4 = extraout_f1;
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff82224e88,0x44,0,0xffffffff82000c0c,0xffffffff8203124c);
+  }
+  if ((param_4 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82224e88,0x45,0,0xffffffff82000c0c,0xffffffff820ce21c);
+  }
+  dVar3 = 0.0;
+  if (dVar4 != 0.0) {
+    if ((in_r8 & 0xff) == 0) {
+      iVar2 = Com_PickSoundAliasFromListNoError(param_4);
+    }
+    else {
+      iVar2 = Com_PickSoundAliasFromList();
+    }
+    if ((iVar2 != 0) &&
+       (((*(uint *)(iVar2 + 0x3c) & 1) == 0 ||
+        (dVar4 = (double)(float)((double)*(float *)(iVar1 + 0x5c) * dVar4), dVar4 != dVar3)))) {
+      CG_GenerateSndEntHandle(*(undefined4 *)(iVar1 + 0xc),*(undefined4 *)(iVar1 + 8));
+      SND_PlayScaledSoundAlias(dVar4,param_2,iVar2);
+      return 1;
+    }
+  }
+  return 0;
 }
 
 
@@ -71,41 +102,116 @@ void VehicleAudio_PlaySoundNoError(void)
 
 // 0829E9C38  VehicleAudio_PlayBlendedSound  (vehicle/vehicle_audio.cpp:115)
 
-void VehicleAudio_PlayBlendedSound(void)
+void VehicleAudio_PlayBlendedSound
+               (undefined8 param_1,double param_2,undefined8 param_3,ulonglong param_4,
+               ulonglong param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  double extraout_f1;
+  double dVar4;
+  double dVar5;
+  double dVar6;
+  
   FUN_82c7e520();
+  iVar1 = FUN_82c7e988();
+  dVar5 = extraout_f1;
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff82224e88,0x79,0,0xffffffff82000c0c,0xffffffff8203124c);
+  }
+  if ((param_4 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82224e88,0x7a,0,0xffffffff82000c0c,0xffffffff82224eec);
+  }
+  if ((param_5 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82224e88,0x7b,0,0xffffffff82000c0c,0xffffffff82224ee0);
+  }
+  dVar6 = 0.0;
+  dVar4 = 1.0;
+  if ((dVar5 < 0.0) || (1.0 < dVar5)) {
+    MyAssertHandler(dVar5,0xffffffff82224e88,0x7c,0,0xffffffff8204fd5c,dVar5,0,0x3ff0000000000000);
+  }
+  if (((((param_2 != dVar6) && (iVar2 = Com_PickSoundAliasFromList(param_4), iVar2 != 0)) &&
+       ((dVar5 != dVar6 ||
+        (((double)*(float *)(iVar2 + 0x1c) != dVar6 || ((double)*(float *)(iVar2 + 0x20) != dVar6)))
+        ))) && (((*(uint *)(iVar2 + 0x3c) & 1) == 0 ||
+                (param_2 = (double)(float)((double)*(float *)(iVar1 + 0x5c) * param_2),
+                param_2 != dVar6)))) &&
+     ((iVar3 = Com_PickSoundAliasFromList(param_5), iVar3 != 0 &&
+      (((dVar5 != dVar4 || ((double)*(float *)(iVar3 + 0x1c) != dVar6)) ||
+       ((double)*(float *)(iVar3 + 0x20) != dVar6)))))) {
+    CG_GenerateSndEntHandle(*(undefined4 *)(iVar1 + 0xc),*(undefined4 *)(iVar1 + 8));
+    SND_PlayBlendedSoundAliases(dVar5,param_2,iVar2,iVar3);
+  }
+  FUN_82c7e9d4();
+  return;
 }
 
 
 // 0829E9E18  VehicleAudio_StopSound  (vehicle/vehicle_audio.cpp:156)
 
-void VehicleAudio_StopSound(void)
+void VehicleAudio_StopSound(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar2;
+  undefined8 uVar1;
+  
+  iVar2 = FUN_82c7e528();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff82224e88,0xa0,0,0xffffffff82000c0c,0xffffffff8203124c);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82224e88,0xa1,0,0xffffffff82000c0c,0xffffffff820ce21c);
+  }
+  uVar1 = CG_GenerateSndEntHandle(*(undefined4 *)(iVar2 + 0xc),*(undefined4 *)(iVar2 + 8));
+  SND_StopSoundAliasOnEnt(uVar1,*(undefined4 *)param_2);
+  return;
 }
 
 
 // 0829E9EA0  VehicleAudio_EngineOff_Start  (vehicle/vehicle_audio.cpp:175)
 
-void VehicleAudio_EngineOff_Start(void)
+void VehicleAudio_EngineOff_Start(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  int iVar2;
+  
+  iVar2 = FUN_82c7e528();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff82224e88,0xb0,0,0xffffffff82000c0c,0xffffffff8203124c);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82224e88,0xb1,0,0xffffffff82000c0c,0xffffffff82042d00);
+  }
+  *(undefined4 *)(iVar2 + 100) = 0;
+  iVar1 = *(int *)((int)param_2 + 1000);
+  if (iVar1 != 0) {
+    VehicleAudio_PlaySoundInternal(0x3ff0000000000000,iVar2,iVar1,0);
+  }
+  return;
 }
 
 
 // 0829EB2E8  VehicleAudio_EngineOff  (vehicle/vehicle_audio.cpp:187)
 
-void VehicleAudio_EngineOff(void)
+void VehicleAudio_EngineOff(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  
+  iVar1 = FUN_82c7e528();
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff82224e88,0xbc,0,0xffffffff82000c0c,0xffffffff8203124c);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82224e88,0xbd,0,0xffffffff82000c0c,0xffffffff82042d00);
+  }
+  if ((*(uint *)(iVar1 + 0x1c) & 0x20) == 0) {
+    VehicleAudio_EngineStartUp_Start(iVar1,param_2);
+  }
+  return;
 }
 
 
@@ -124,121 +230,461 @@ void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)
 
 // 0829EA470  VehicleAudio_EngineStartUp_Start  (vehicle/vehicle_audio.cpp:197)
 
-void VehicleAudio_EngineStartUp_Start(void)
+void VehicleAudio_EngineStartUp_Start(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  int iVar2;
+  
+  iVar2 = FUN_82c7e528();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff82224e88,0xc6,0,0xffffffff82000c0c,0xffffffff8203124c);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82224e88,199,0,0xffffffff82000c0c,0xffffffff82042d00);
+  }
+  *(undefined4 *)(iVar2 + 100) = 1;
+  iVar1 = (int)param_2;
+  if (*(int *)(iVar1 + 0x3e0) == 0) {
+    VehicleAudio_EngineIdle_Start(iVar2,param_2);
+  }
+  else {
+    *(int *)(iVar2 + 0x50) = *(int *)(iVar1 + 0x3e4) + *(int *)(iVar2 + 0x14);
+    VehicleAudio_PlaySoundInternal(0x3ff0000000000000,iVar2,*(undefined4 *)(iVar1 + 0x3e0),0);
+  }
+  return;
 }
 
 
 // 0829EA538  VehicleAudio_EngineStartUp  (vehicle/vehicle_audio.cpp:216)
 
-void VehicleAudio_EngineStartUp(void)
+void VehicleAudio_EngineStartUp(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  
+  iVar1 = FUN_82c7e528();
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff82224e88,0xd9,0,0xffffffff82000c0c,0xffffffff8203124c);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82224e88,0xda,0,0xffffffff82000c0c,0xffffffff82042d00);
+  }
+  if (*(int *)(iVar1 + 0x50) <= *(int *)(iVar1 + 0x14)) {
+    VehicleAudio_EngineIdle_Start(iVar1,param_2);
+  }
+  return;
 }
 
 
 // 0829E9F48  VehicleAudio_EngineIdle_Start  (vehicle/vehicle_audio.cpp:226)
 
-void VehicleAudio_EngineIdle_Start(void)
+void VehicleAudio_EngineIdle_Start(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  int iVar2;
+  
+  iVar2 = FUN_82c7e528();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff82224e88,0xe3,0,0xffffffff82000c0c,0xffffffff8203124c);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82224e88,0xe4,0,0xffffffff82000c0c,0xffffffff82042d00);
+  }
+  *(undefined4 *)(iVar2 + 100) = 2;
+  iVar1 = *(int *)((int)param_2 + 0x3ec);
+  if (iVar1 != 0) {
+    VehicleAudio_PlaySoundInternal(0x3ff0000000000000,iVar2,iVar1,0);
+  }
+  return;
 }
 
 
 // 0829EB378  VehicleAudio_EngineIdle  (vehicle/vehicle_audio.cpp:238)
 
-void VehicleAudio_EngineIdle(void)
+void VehicleAudio_EngineIdle(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  int iVar2;
+  
+  iVar2 = FUN_82c7e528();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff82224e88,0xef,0,0xffffffff82000c0c,0xffffffff8203124c);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82224e88,0xf0,0,0xffffffff82000c0c,0xffffffff82042d00);
+  }
+  iVar1 = *(int *)((int)param_2 + 0x3ec);
+  if (iVar1 != 0) {
+    VehicleAudio_PlaySoundInternal(0x3ff0000000000000,iVar2,iVar1,0);
+  }
+  if ((*(uint *)(iVar2 + 0x1c) & 0x20) == 0) {
+    if (*(char *)(iVar2 + 0x4c) != '\0') {
+      VehicleAudio_EngineRampUp_Start(0,iVar2,param_2);
+    }
+  }
+  else {
+    VehicleAudio_EngineOff_Start(iVar2,param_2);
+  }
+  return;
 }
 
 
 // 0829EA5C8  VehicleAudio_EngineRampUp_Start  (vehicle/vehicle_audio.cpp:257)
 
-void VehicleAudio_EngineRampUp_Start(void)
+void VehicleAudio_EngineRampUp_Start(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  uint uVar2;
+  int iVar3;
+  int iVar4;
+  undefined1 uVar5;
+  double extraout_f1;
+  double dVar6;
+  undefined8 uVar7;
+  double dVar8;
+  
+  iVar4 = FUN_82c7e528();
+  dVar8 = extraout_f1;
+  if (iVar4 == 0) {
+    MyAssertHandler(0xffffffff82224e88,0x104,0,0xffffffff82000c0c,0xffffffff8203124c);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82224e88,0x105,0,0xffffffff82000c0c,0xffffffff82042d00);
+  }
+  dVar6 = 0.0;
+  uVar7 = 0x3ff0000000000000;
+  if ((dVar8 < 0.0) || (1.0 < dVar8)) {
+    MyAssertHandler(dVar8,0xffffffff82224e88,0x106,0,0xffffffff82224ef8,dVar8,0,0x3ff0000000000000);
+  }
+  iVar3 = (int)param_2;
+  if (*(int *)(iVar3 + 0x3f4) == 0) {
+    VehicleAudio_EngineSustain_Start(iVar4,param_2);
+  }
+  else {
+    iVar1 = *(int *)(iVar3 + 0x3f8);
+    *(undefined4 *)(iVar4 + 100) = 3;
+    uVar2 = *(uint *)(iVar4 + 0x1c);
+    *(int *)(iVar4 + 0x68) =
+         (*(int *)(iVar4 + 0x14) - (int)((double)(longlong)iVar1 * dVar8)) + *(int *)(iVar3 + 0x3f8)
+    ;
+    if (((uVar2 & 2) == 0) || (*(int *)(iVar3 + 0x3f0) == 0)) {
+      VehicleAudio_PlaySoundInternal(uVar7,uVar7,iVar4,*(undefined4 *)(iVar3 + 0x3f4));
+      *(float *)(iVar4 + 0x70) = (float)dVar6;
+      uVar5 = 0;
+    }
+    else {
+      VehicleAudio_PlaySoundInternal
+                (uVar7,(double)*(float *)(iVar4 + 0x60),iVar4,*(int *)(iVar3 + 0x3f0),0,uVar2 & 2,
+                 uVar2,1);
+      *(float *)(iVar4 + 0x70) = (float)dVar8;
+      uVar5 = 1;
+    }
+    *(undefined1 *)(iVar4 + 0x6c) = uVar5;
+  }
+  return;
 }
 
 
 // 0829EA790  VehicleAudio_EngineRampUp  (vehicle/vehicle_audio.cpp:293)
 
-void VehicleAudio_EngineRampUp(void)
+void VehicleAudio_EngineRampUp(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  int iVar2;
+  double dVar3;
+  
+  iVar2 = FUN_82c7e528();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff82224e88,0x128,0,0xffffffff82000c0c,0xffffffff8203124c);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82224e88,0x129,0,0xffffffff82000c0c,0xffffffff82042d00);
+  }
+  iVar1 = (int)param_2;
+  if (*(int *)(iVar1 + 0x3f4) == 0) {
+    MyAssertHandler(0xffffffff82224e88,0x12a,0,0xffffffff82000c0c,0xffffffff82224fd0);
+  }
+  if (*(int *)(iVar2 + 0x14) < *(int *)(iVar2 + 0x68)) {
+    if (*(char *)(iVar2 + 0x4c) == '\0') {
+      if (*(int *)(iVar1 + 0x3f8) < 1) {
+        MyAssertHandler(0xffffffff82224e88,0x134,0,0xffffffff82000c0c,0xffffffff82224fb0);
+      }
+      dVar3 = (double)(float)((double)(longlong)(*(int *)(iVar2 + 0x68) - *(int *)(iVar2 + 0x14)) /
+                             (double)(longlong)*(int *)(iVar1 + 0x3f8));
+      VehicleAudio_StopSound(iVar2,*(undefined4 *)(iVar1 + 0x3f4));
+      VehicleAudio_EngineRampDown_Start(dVar3,iVar2,param_2);
+    }
+    else if (((*(uint *)(iVar2 + 0x1c) & 2) == 0) || (*(int *)(iVar1 + 0x3f0) == 0)) {
+      if (*(char *)(iVar2 + 0x6c) != '\0') {
+        VehicleAudio_EngineRampUp_Start((double)*(float *)(iVar2 + 0x70),iVar2,param_2);
+      }
+    }
+    else {
+      dVar3 = 1.0;
+      if (*(char *)(iVar2 + 0x6c) == '\0') {
+        if (*(int *)(iVar1 + 0x3f8) < 1) {
+          MyAssertHandler(0xffffffff82224e88,0x140,0,0xffffffff82000c0c,0xffffffff82224fb0);
+        }
+        *(undefined1 *)(iVar2 + 0x6c) = 1;
+        *(float *)(iVar2 + 0x70) =
+             (float)(dVar3 - (double)(float)((double)(longlong)
+                                                     (*(int *)(iVar2 + 0x68) -
+                                                     *(int *)(iVar2 + 0x14)) /
+                                            (double)(longlong)*(int *)(iVar1 + 0x3f8)));
+        VehicleAudio_StopSound(iVar2,*(undefined4 *)(iVar1 + 0x3f4));
+      }
+      VehicleAudio_PlaySoundInternal
+                (dVar3,(double)*(float *)(iVar2 + 0x60),iVar2,*(undefined4 *)(iVar1 + 0x3f0),0);
+      *(int *)(iVar2 + 0x68) = *(int *)(iVar2 + 0x10) + *(int *)(iVar2 + 0x68);
+    }
+  }
+  else {
+    VehicleAudio_EngineSustain_Start(iVar2,param_2);
+  }
+  return;
 }
 
 
 // 0829E9FF0  VehicleAudio_EngineSustain_Start  (vehicle/vehicle_audio.cpp:339)
 
-void VehicleAudio_EngineSustain_Start(void)
+void VehicleAudio_EngineSustain_Start(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  int iVar2;
+  
+  iVar2 = FUN_82c7e528();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff82224e88,0x154,0,0xffffffff82000c0c,0xffffffff8203124c);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82224e88,0x155,0,0xffffffff82000c0c,0xffffffff82042d00);
+  }
+  *(undefined4 *)(iVar2 + 100) = 4;
+  iVar1 = *(int *)((int)param_2 + 0x3f0);
+  if (iVar1 != 0) {
+    VehicleAudio_PlaySoundInternal
+              (0x3ff0000000000000,(double)*(float *)(iVar2 + 0x60),iVar2,iVar1,0);
+  }
+  return;
 }
 
 
 // 0829EA9F8  VehicleAudio_EngineSustain  (vehicle/vehicle_audio.cpp:351)
 
-void VehicleAudio_EngineSustain(void)
+void VehicleAudio_EngineSustain(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  int iVar2;
+  
+  iVar2 = FUN_82c7e528();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff82224e88,0x160,0,0xffffffff82000c0c,0xffffffff8203124c);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82224e88,0x161,0,0xffffffff82000c0c,0xffffffff82042d00);
+  }
+  iVar1 = *(int *)((int)param_2 + 0x3f0);
+  if (iVar1 != 0) {
+    VehicleAudio_PlaySoundInternal
+              (0x3ff0000000000000,(double)*(float *)(iVar2 + 0x60),iVar2,iVar1,0);
+  }
+  if (*(char *)(iVar2 + 0x4c) == '\0') {
+    VehicleAudio_EngineRampDown_Start(0,iVar2,param_2);
+  }
+  return;
 }
 
 
 // 0829EA098  VehicleAudio_EngineRampDown_Start  (vehicle/vehicle_audio.cpp:364)
 
-void VehicleAudio_EngineRampDown_Start(void)
+void VehicleAudio_EngineRampDown_Start(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  double extraout_f1;
+  undefined8 uVar4;
+  double dVar5;
+  
+  iVar3 = FUN_82c7e528();
+  dVar5 = extraout_f1;
+  if (iVar3 == 0) {
+    MyAssertHandler(0xffffffff82224e88,0x16f,0,0xffffffff82000c0c,0xffffffff8203124c);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82224e88,0x170,0,0xffffffff82000c0c,0xffffffff82042d00);
+  }
+  uVar4 = 0x3ff0000000000000;
+  if ((dVar5 < 0.0) || (1.0 < dVar5)) {
+    MyAssertHandler(dVar5,0xffffffff82224e88,0x171,0,0xffffffff82224ef8,dVar5,0,0x3ff0000000000000);
+  }
+  iVar2 = (int)param_2;
+  if (*(int *)(iVar2 + 0x3fc) == 0) {
+    VehicleAudio_EngineIdle_Start(iVar3,param_2);
+  }
+  else {
+    iVar1 = *(int *)(iVar2 + 0x400);
+    *(undefined4 *)(iVar3 + 100) = 5;
+    *(int *)(iVar3 + 0x74) =
+         (*(int *)(iVar3 + 0x14) - (int)((double)(longlong)iVar1 * dVar5)) + *(int *)(iVar2 + 0x400)
+    ;
+    VehicleAudio_PlaySoundInternal(uVar4,uVar4,iVar3,*(undefined4 *)(iVar2 + 0x3fc));
+  }
+  return;
 }
 
 
 // 0829EAAB8  VehicleAudio_EngineRampDown  (vehicle/vehicle_audio.cpp:387)
 
-void VehicleAudio_EngineRampDown(void)
+void VehicleAudio_EngineRampDown(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  int iVar2;
+  double dVar3;
+  
+  iVar2 = FUN_82c7e528();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff82224e88,0x186,0,0xffffffff82000c0c,0xffffffff8203124c);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82224e88,0x187,0,0xffffffff82000c0c,0xffffffff82042d00);
+  }
+  iVar1 = (int)param_2;
+  if (*(int *)(iVar1 + 0x3fc) == 0) {
+    MyAssertHandler(0xffffffff82224e88,0x189,0,0xffffffff82000c0c,0xffffffff8222500c);
+  }
+  if (*(int *)(iVar2 + 0x14) < *(int *)(iVar2 + 0x74)) {
+    if (*(char *)(iVar2 + 0x4c) != '\0') {
+      if (*(int *)(iVar1 + 0x400) < 1) {
+        MyAssertHandler(0xffffffff82224e88,0x193,0,0xffffffff82000c0c,0xffffffff82224fe8);
+      }
+      dVar3 = (double)(float)((double)(longlong)(*(int *)(iVar2 + 0x74) - *(int *)(iVar2 + 0x14)) /
+                             (double)(longlong)*(int *)(iVar1 + 0x400));
+      VehicleAudio_StopSound(iVar2,*(undefined4 *)(iVar1 + 0x3fc));
+      VehicleAudio_EngineRampUp_Start(dVar3,iVar2,param_2);
+    }
+  }
+  else {
+    VehicleAudio_EngineIdle_Start(iVar2,param_2);
+  }
+  return;
 }
 
 
 // 0829EAC10  VehicleAudio_PlayEngineBlendSounds  (vehicle/vehicle_audio.cpp:413)
 
-void VehicleAudio_PlayEngineBlendSounds(void)
+void VehicleAudio_PlayEngineBlendSounds(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  int iVar2;
+  double dVar3;
+  double dVar4;
+  double dVar5;
+  double dVar6;
+  double dVar7;
+  
+  iVar2 = FUN_82c7e528();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff82224e88,0x1a3,0,0xffffffff82000c0c,0xffffffff8203124c);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82224e88,0x1a4,0,0xffffffff82000c0c,0xffffffff82042d00);
+  }
+  if ((*(int *)(iVar2 + 100) != 0) && (*(int *)(iVar2 + 100) != 1)) {
+    iVar1 = (int)param_2;
+    dVar7 = 1.0;
+    dVar5 = (double)(ABS(*(float *)(iVar2 + 0x20)) / *(float *)(iVar1 + 0x3b8));
+    dVar4 = dVar7;
+    if ((float)(dVar5 - 1.0) < 0.0) {
+      dVar4 = dVar5;
+    }
+    dVar6 = 0.0;
+    if (-dVar5 < 0.0) {
+      dVar6 = dVar4;
+    }
+    if ((*(int *)(iVar1 + 4) == 1) && (0.0 < *(float *)(iVar1 + 0x24))) {
+      dVar5 = (double)(ABS(*(float *)(iVar2 + 0x30)) / *(float *)(iVar1 + 0x24));
+      dVar4 = dVar7;
+      if ((float)(dVar5 - 1.0) < 0.0) {
+        dVar4 = dVar5;
+      }
+      dVar3 = 0.0;
+      if (-dVar5 < 0.0) {
+        dVar3 = dVar4;
+      }
+      if (dVar6 < dVar3) {
+        dVar6 = dVar3;
+      }
+    }
+    if ((*(int *)(iVar1 + 0x3a8) != 0) && (*(int *)(iVar1 + 0x3ac) != 0)) {
+      VehicleAudio_PlayBlendedSound((double)(float)(1.0 - dVar6),0x3ff0000000000000,iVar2);
+    }
+    if ((*(int *)(iVar1 + 0x3b0) != 0) && (*(int *)(iVar1 + 0x3b4) != 0)) {
+      VehicleAudio_PlayBlendedSound(dVar6,dVar7,iVar2);
+    }
+  }
+  return;
 }
 
 
 // 0829EAD70  VehicleAudio_PlaySpeedSounds  (vehicle/vehicle_audio.cpp:457)
 
-void VehicleAudio_PlaySpeedSounds(void)
+void VehicleAudio_PlaySpeedSounds(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  float fVar1;
+  int iVar2;
+  int iVar3;
+  double dVar4;
+  double dVar5;
+  double dVar6;
+  
+  iVar3 = FUN_82c7e528();
+  if (iVar3 == 0) {
+    MyAssertHandler(0xffffffff82224e88,0x1cc,0,0xffffffff82000c0c,0xffffffff8203124c);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82224e88,0x1cd,0,0xffffffff82000c0c,0xffffffff82042d00);
+  }
+  iVar2 = *(int *)((int)param_2 + 0x41c);
+  if (iVar2 != 0) {
+    fVar1 = *(float *)((int)param_2 + 0x420);
+    if (fVar1 <= 0.0) {
+      if ((*(int *)(iVar3 + 100) == 0) &&
+         (*(float *)(iVar3 + 0x28) * *(float *)(iVar3 + 0x28) +
+          *(float *)(iVar3 + 0x20) * *(float *)(iVar3 + 0x20) +
+          *(float *)(iVar3 + 0x24) * *(float *)(iVar3 + 0x24) <= 1.1920929e-07)) {
+        return;
+      }
+      dVar4 = 1.0;
+    }
+    else {
+      dVar6 = (double)(ABS(*(float *)(iVar3 + 0x20)) / fVar1);
+      dVar5 = 1.0;
+      if ((float)(dVar6 - 1.0) < 0.0) {
+        dVar5 = dVar6;
+      }
+      dVar4 = 0.0;
+      if (-dVar6 < 0.0) {
+        dVar4 = dVar5;
+      }
+      if (dVar4 <= 0.0) {
+        return;
+      }
+    }
+    VehicleAudio_PlaySoundInternal(dVar4,iVar3,iVar2,0);
+  }
+  return;
 }
 
 
@@ -260,37 +706,37 @@ void VehicleAudio_PlaySurfaceSounds(undefined8 param_1,ulonglong param_2,ulonglo
   double dVar11;
   double dVar12;
   double dVar13;
+  double dVar14;
   
   iVar2 = FUN_82c7e50c();
   if (iVar2 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82224e88,0x1f0,0,0xffffffff82000c0c,0xffffffff82001e50);
   }
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82224e88,0x1f1,0,0xffffffff82000c0c,0xffffffff8203124c);
   }
   if ((param_3 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82224e88,0x1f2,0,0xffffffff82000c0c,0xffffffff82042d00);
   }
   uVar7 = 0;
-  dVar12 = 1.0;
+  dVar11 = 1.0;
   iVar1 = (int)param_2;
+  dVar12 = dVar11;
   if (*(int *)(iVar2 + 200) != 0xc) {
     iVar6 = 0;
     puVar5 = (ushort *)(iVar2 + 0x3e);
-    dVar13 = dVar12;
+    dVar13 = 1.5259021893143654e-05;
     uVar4 = uVar7;
     do {
       if ((*(byte *)(iVar2 + 0x4a + iVar6) < 0xfe) &&
          (uVar7 = (uint)*(byte *)(iVar6 + iVar2 + 0x50), uVar7 != 0)) {
-        if ((double)((float)*puVar5 * 1.5259022e-05) < dVar13) {
+        dVar14 = (double)(float)((double)*puVar5 * dVar13);
+        if (dVar14 < dVar11) {
+          dVar11 = dVar14;
           if (0x1e < uVar7) {
-                    /* WARNING: Subroutine does not return */
             MyAssertHandler(0xffffffff82224e88,0x208,0,0xffffffff82044460,uVar7,0x1f);
+            dVar11 = dVar14;
           }
-          dVar13 = (double)((float)*puVar5 * 1.5259022e-05);
           uVar4 = uVar7;
           if (*(byte *)(iVar1 + 0x84) == uVar7) break;
         }
@@ -305,36 +751,35 @@ void VehicleAudio_PlaySurfaceSounds(undefined8 param_1,ulonglong param_2,ulonglo
   if (uVar7 != 0) {
     iVar2 = (int)param_3;
     if (*(int *)((uVar7 + 0x10a) * 4 + iVar2) != 0) {
+      dVar11 = 0.0;
       if (*(float *)(iVar2 + 0x4a4) <= 0.0) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff82224e88,0x217,0,0xffffffff82000c0c,0xffffffff8222504c);
       }
-      if (*(float *)(iVar2 + 0x4ac) <= 0.0) {
-                    /* WARNING: Subroutine does not return */
+      if ((double)*(float *)(iVar2 + 0x4ac) <= dVar11) {
         MyAssertHandler(0xffffffff82224e88,0x218,0,0xffffffff82000c0c,0xffffffff8222502c);
       }
-      dVar10 = (double)(ABS(*(float *)(iVar1 + 0x20)) / *(float *)(iVar2 + 0x4a4));
-      dVar9 = (double)(ABS(*(float *)(iVar1 + 0x24)) / *(float *)(iVar2 + 0x4ac));
+      dVar9 = (double)(ABS(*(float *)(iVar1 + 0x20)) / *(float *)(iVar2 + 0x4a4));
+      dVar14 = (double)(ABS(*(float *)(iVar1 + 0x24)) / *(float *)(iVar2 + 0x4ac));
       dVar13 = dVar12;
-      if ((float)(dVar10 - 1.0) < 0.0) {
-        dVar13 = dVar10;
+      if ((float)(dVar9 - dVar12) < 0.0) {
+        dVar13 = dVar9;
       }
       dVar8 = dVar12;
-      if ((float)(dVar9 - 1.0) < 0.0) {
-        dVar8 = dVar9;
+      if ((float)(dVar14 - dVar12) < 0.0) {
+        dVar8 = dVar14;
       }
-      dVar11 = 0.0;
-      if (-dVar10 < 0.0) {
-        dVar11 = dVar13;
-      }
-      dVar13 = 0.0;
+      dVar10 = dVar11;
       if (-dVar9 < 0.0) {
+        dVar10 = dVar13;
+      }
+      dVar13 = dVar11;
+      if (-dVar14 < 0.0) {
         dVar13 = dVar8;
       }
-      dVar13 = (double)(float)((double)*(float *)(iVar2 + 0x4a8) * dVar13 + dVar11);
-      if (0.0 < dVar13) {
+      dVar13 = (double)(float)((double)*(float *)(iVar2 + 0x4a8) * dVar13 + dVar10);
+      if (dVar11 < dVar13) {
         cVar3 = VehicleAudio_PlaySoundInternal
-                          (dVar13,0x3ff0000000000000,param_2,
+                          (dVar13,dVar12,param_2,
                            *(undefined4 *)((*(byte *)(iVar1 + 0x84) + 0x10a) * 4 + iVar2),0);
         if (cVar3 == '\0') {
           VehicleAudio_PlaySoundInternal(dVar13,dVar12,param_2,*(undefined4 *)(iVar2 + 0x428),0);
@@ -348,30 +793,248 @@ void VehicleAudio_PlaySurfaceSounds(undefined8 param_1,ulonglong param_2,ulonglo
 
 // 0829EB120  VehicleAudio_PlayTurretSounds  (vehicle/vehicle_audio.cpp:550)
 
-void VehicleAudio_PlayTurretSounds(void)
+void VehicleAudio_PlayTurretSounds(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
+  char cVar1;
+  int iVar2;
+  int iVar3;
+  bool bVar4;
+  int iVar5;
+  double dVar6;
+  double dVar7;
+  double dVar8;
+  double dVar9;
+  double dVar10;
+  undefined8 uVar11;
+  
   FUN_82c7e524();
+  iVar5 = FUN_82c7e988();
+  if (iVar5 == 0) {
+    MyAssertHandler(0xffffffff82224e88,0x22f,0,0xffffffff82000c0c,0xffffffff82001e50);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82224e88,0x230,0,0xffffffff82000c0c,0xffffffff8203124c);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82224e88,0x231,0,0xffffffff82000c0c,0xffffffff82042d00);
+  }
+  iVar2 = *(int *)((int)param_3 + 0x364);
+  iVar3 = *(int *)((int)param_3 + 0x368);
+  if ((iVar2 != 0) || (iVar3 != 0)) {
+    dVar9 = 0.0027777778450399637;
+    dVar10 = 0.5;
+    dVar7 = (double)((*(float *)(iVar5 + 0xbc) - *(float *)(iVar5 + 300)) * 0.0027777778);
+    dVar6 = floor((double)(float)(dVar7 + 0.5));
+    dVar8 = 360.0;
+    dVar9 = (double)(float)((double)(*(float *)(iVar5 + 0xc0) - *(float *)(iVar5 + 0x130)) * dVar9);
+    dVar7 = (double)((float)(dVar7 - (double)(float)dVar6) * 360.0);
+    dVar6 = floor((double)(float)(dVar9 + dVar10));
+    iVar5 = (int)param_2;
+    cVar1 = *(char *)(iVar5 + 0x78);
+    if ((dVar10 < ABS(dVar7)) ||
+       (bVar4 = false,
+       dVar10 < ABS((double)(float)((double)(float)(dVar9 - (double)(float)dVar6) * dVar8)))) {
+      bVar4 = true;
+    }
+    *(bool *)(iVar5 + 0x78) = bVar4;
+    uVar11 = 0x3ff0000000000000;
+    if ((iVar2 != 0) && (bVar4)) {
+      VehicleAudio_PlaySoundInternal(0x3ff0000000000000,0x3ff0000000000000,param_2,iVar2,0);
+    }
+    if (((iVar3 != 0) && (cVar1 != '\0')) && (*(char *)(iVar5 + 0x78) == '\0')) {
+      VehicleAudio_PlaySoundInternal(uVar11,uVar11,param_2,iVar3,0);
+    }
+  }
+  FUN_82c7e9d4();
+  return;
 }
 
 
 // 0829EB458  VehicleAudio_UpdateSounds  (vehicle/vehicle_audio.cpp:597)
 
-void VehicleAudio_UpdateSounds(void)
+void VehicleAudio_UpdateSounds(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  uint uVar1;
+  int iVar2;
+  int iVar3;
+  bool bVar4;
+  undefined8 uVar5;
+  char cVar8;
+  int iVar6;
+  int iVar7;
+  double dVar9;
+  double dVar10;
+  double dVar11;
+  
+  uVar5 = FUN_82c7e524();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82224e88,0x262,0,0xffffffff82000c0c,0xffffffff82001e50);
+  }
+  cVar8 = VehicleCl_IsCorpse(param_2);
+  if (cVar8 != '\0') {
+    MyAssertHandler(0xffffffff82224e88,0x263,0,0xffffffff82000c0c,0xffffffff82224f5c);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82224e88,0x264,0,0xffffffff82000c0c,0xffffffff8203124c);
+  }
+  iVar2 = (int)param_2;
+  iVar3 = (int)param_3;
+  if (*(int *)(iVar3 + 8) != *(int *)(iVar2 + 0xc4)) {
+    MyAssertHandler(0xffffffff82224e88,0x268,0,0xffffffff82000c0c,0xffffffff822250a4);
+  }
+  if (*(int *)(iVar3 + 8) == *(int *)(iVar2 + 0xc4)) {
+    iVar6 = VehicleCl_GetClientDef(param_3);
+    uVar5 = VehicleCl_GetEntDObj(uVar5,param_2);
+    iVar7 = DObjGetModel(uVar5,0);
+    *(float *)(iVar3 + 0x40) = *(float *)(iVar2 + 0x14) + *(float *)(iVar7 + 0xfc);
+    *(float *)(iVar3 + 0x44) = *(float *)(iVar2 + 0x18) + *(float *)(iVar7 + 0x100);
+    *(float *)(iVar3 + 0x48) = *(float *)(iVar2 + 0x1c) + *(float *)(iVar7 + 0x104);
+    uVar1 = *(uint *)(iVar3 + 0x1c);
+    if (((uVar1 & 4) == 0) || (bVar4 = true, (uVar1 & 8) != 0)) {
+      bVar4 = false;
+    }
+    iVar2 = *(int *)(iVar3 + 0x58);
+    *(bool *)(iVar3 + 0x4c) = bVar4;
+    iVar7 = *(int *)(iVar3 + 0x54) + iVar2;
+    if ((iVar2 < 1) || (iVar7 <= *(int *)(iVar3 + 0x14))) {
+      *(undefined4 *)(iVar3 + 0x5c) = 0x3f800000;
+    }
+    else {
+      dVar11 = (double)(float)((double)(longlong)(iVar7 - *(int *)(iVar3 + 0x14)) /
+                              (double)(longlong)iVar2);
+      dVar9 = 1.0;
+      if ((float)(dVar11 - 1.0) < 0.0) {
+        dVar9 = dVar11;
+      }
+      dVar10 = 0.0;
+      if (-dVar11 < 0.0) {
+        dVar10 = dVar9;
+      }
+      *(float *)(iVar3 + 0x5c) = (float)(1.0 - dVar10);
+    }
+    dVar9 = 1.0;
+    if (((uVar1 & 2) == 0) || (!bVar4)) {
+      iVar2 = *(int *)(iVar3 + 0x10);
+      iVar7 = DAT_8490bb50;
+    }
+    else {
+      iVar2 = *(int *)(iVar3 + 0x10);
+      dVar9 = (double)*(float *)(iVar6 + 0x4b0);
+      iVar7 = DAT_8490bb54;
+    }
+    dVar9 = (double)LinearTrack(dVar9,(double)*(float *)(iVar3 + 0x60),
+                                (double)*(float *)(iVar7 + 0x10),
+                                (double)((float)(longlong)iVar2 * 0.001));
+    uVar1 = *(uint *)(iVar3 + 100);
+    *(float *)(iVar3 + 0x60) = (float)dVar9;
+    if (uVar1 < 6) {
+      if (uVar1 == 1) {
+        VehicleAudio_EngineStartUp(param_3,iVar6);
+      }
+      else if (uVar1 == 2) {
+        VehicleAudio_EngineIdle(param_3,iVar6);
+      }
+      else if (uVar1 == 3) {
+        VehicleAudio_EngineRampUp(param_3,iVar6);
+      }
+      else if (uVar1 == 4) {
+        VehicleAudio_EngineSustain(param_3,iVar6);
+      }
+      else if (uVar1 == 0) {
+        VehicleAudio_EngineOff(param_3,iVar6);
+      }
+      else {
+        VehicleAudio_EngineRampDown(param_3,iVar6);
+      }
+    }
+    else {
+      uVar5 = va(0xffffffff82225070);
+      MyAssertHandler(0xffffffff82224e88,0x2be,0,uVar5);
+    }
+    VehicleAudio_PlayEngineBlendSounds(param_3,iVar6);
+    VehicleAudio_PlaySpeedSounds(param_3,iVar6);
+    VehicleAudio_PlaySurfaceSounds(param_2,param_3,iVar6);
+    VehicleAudio_PlayTurretSounds(param_2,param_3,iVar6);
+  }
+  return;
+}
+
+
+// 0829EA208  VehicleAudio_CollisionEvent  (vehicle/vehicle_audio.cpp:714)
+
+void VehicleAudio_CollisionEvent(undefined8 param_1,ulonglong param_2)
+
+{
+  undefined8 uVar1;
+  char cVar4;
+  int iVar2;
+  int iVar3;
+  double extraout_f1;
+  undefined8 uVar5;
+  double dVar6;
+  
+  uVar1 = FUN_82c7e528();
+  dVar6 = extraout_f1;
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82224e88,0x2ce,0,0xffffffff82000c0c,0xffffffff82001e50);
+  }
+  cVar4 = VehicleCl_IsCorpse(param_2);
+  if (cVar4 != '\0') {
+    MyAssertHandler(0xffffffff82224e88,0x2cf,0,0xffffffff82000c0c,0xffffffff82224f5c);
+  }
+  uVar5 = 0x3ff0000000000000;
+  if ((dVar6 < 0.0) || (1.0 < dVar6)) {
+    MyAssertHandler(dVar6,0xffffffff82224e88,0x2d0,0,0xffffffff82224f28,dVar6,0,0x3ff0000000000000);
+  }
+  iVar2 = VehicleCl_GetClient(uVar1,param_2);
+  iVar3 = VehicleCl_GetClientDef();
+  if (*(int *)(iVar3 + 0x414) != 0) {
+    if ((*(int *)(iVar2 + 0x7c) <= *(int *)(iVar2 + 0x14)) ||
+       ((double)*(float *)(iVar2 + 0x80) <= dVar6)) {
+      *(float *)(iVar2 + 0x80) = (float)dVar6;
+      *(int *)(iVar2 + 0x7c) = *(int *)(iVar2 + 0x14) + 500;
+      VehicleAudio_PlaySoundInternal(dVar6,uVar5,iVar2,*(undefined4 *)(iVar3 + 0x414),0);
+    }
+  }
+  return;
 }
 
 
 // 0829EA368  VehicleAudio_SuspensionEvent  (vehicle/vehicle_audio.cpp:739)
 
-void VehicleAudio_SuspensionEvent(void)
+void VehicleAudio_SuspensionEvent(undefined8 param_1,ulonglong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  undefined8 uVar1;
+  char cVar3;
+  int iVar2;
+  
+  uVar1 = FUN_82c7e524();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82224e88,0x2e7,0,0xffffffff82000c0c,0xffffffff82001e50);
+  }
+  cVar3 = VehicleCl_IsCorpse(param_2);
+  if (cVar3 != '\0') {
+    MyAssertHandler(0xffffffff82224e88,0x2e8,0,0xffffffff82000c0c,0xffffffff82224f5c);
+  }
+  uVar1 = VehicleCl_GetClient(uVar1,param_2);
+  iVar2 = VehicleCl_GetClientDef();
+  if ((int)param_3 == 0x78) {
+    iVar2 = *(int *)(iVar2 + 0x404);
+  }
+  else {
+    if ((int)param_3 != 0x79) {
+      uVar1 = va(0xffffffff82224f78,param_3);
+      MyAssertHandler(0xffffffff82224e88,0x2fa,0,uVar1);
+      return;
+    }
+    iVar2 = *(int *)(iVar2 + 0x40c);
+  }
+  if (iVar2 != 0) {
+    VehicleAudio_PlaySoundInternal(0x3ff0000000000000,uVar1,iVar2,0);
+  }
+  return;
 }
 

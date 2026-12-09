@@ -93,21 +93,131 @@ ulonglong XMarketplaceCreateOfferEnumerator
 
 // 082BE65C8  XMarketplaceCreateOfferEnumeratorByOffering  (<external>/xenon/xdknov12/core/private/flash/xam/online/src/xbosfall06.cpp:64)
 
-void XMarketplaceCreateOfferEnumeratorByOffering(void)
+undefined8
+XMarketplaceCreateOfferEnumeratorByOffering
+          (undefined8 param_1,undefined8 param_2,ulonglong param_3,ulonglong param_4,
+          undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  undefined8 uVar1;
+  undefined8 uVar2;
+  
+  uVar1 = FUN_82c7e520();
+  if (((param_4 & 0xffff) == 0) || ((param_3 & 0xffffffff) == 0)) {
+    uVar1 = 0x57;
+  }
+  else {
+    uVar2 = XNetLogonGetTitleID(9);
+    uVar1 = XMarketplaceCreateOfferEnumeratorEx
+                      (uVar1,uVar2,0xffffffffffffffff,0xffffffffffffffff,param_2,param_4,param_3,
+                       param_5);
+  }
+  return uVar1;
 }
 
 
 // 082BE6198  XMarketplaceCreateOfferEnumeratorEx  (<external>/xenon/xdknov12/core/private/flash/xam/online/src/xbosfall06.cpp:104)
 
-void XMarketplaceCreateOfferEnumeratorEx(void)
+ulonglong XMarketplaceCreateOfferEnumeratorEx
+                    (undefined8 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+                    ulonglong param_5,ulonglong param_6,ulonglong param_7,ulonglong param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e508();
+  ulonglong uVar1;
+  uint uVar2;
+  int iVar3;
+  HANDLE pvVar4;
+  int iVar5;
+  ulonglong uVar6;
+  ulonglong uVar7;
+  undefined8 *_Dst;
+  int iVar8;
+  uint uVar9;
+  undefined4 uVar10;
+  undefined4 *in_stack_00000054;
+  HANDLE local_80;
+  int local_7c;
+  undefined8 local_78 [15];
+  
+  uVar6 = FUN_82c7e508();
+  if ((((((uVar6 & 0xffffffff) < 4) && ((param_5 & 0xffffffff) != 0)) &&
+       ((param_5 & 0xffffffff) < 0x65)) && (in_stack_00000054 != (undefined4 *)0x0)) &&
+     ((uVar1 = param_6 & 0xffff, uVar1 == 0 || ((param_7 & 0xffffffff) != 0)))) {
+    local_7c = 0;
+    local_80 = (HANDLE)0x0;
+    uVar7 = XamUserGetXUID(uVar6,2,local_78);
+    if ((int)(uint)uVar7 < 0) {
+      if (((uint)uVar7 & 0x1fff0000) == 0x70000) {
+        uVar7 = uVar7 & 0xffff;
+      }
+      else {
+        uVar7 = 0x65b;
+      }
+    }
+    else {
+      uVar7 = XamCreateEnumeratorHandle(uVar6,0xfc,0x58040,0x58041,0x48,param_5,0,&local_80);
+      if ((uVar7 == 0) &&
+         (uVar7 = XamGetPrivateEnumStructureFromHandle(local_80,&local_7c), iVar5 = local_7c,
+         uVar7 == 0)) {
+        if ((param_8 & 0xffffffff) != 0) {
+          *(int *)param_8 = (int)param_5 * 0x9dc;
+        }
+        _Dst = (undefined8 *)(local_7c + 0x18);
+        memset(_Dst,0,0x48);
+        iVar8 = ((int)uVar1 + 0x13b) * (int)param_5 * 8;
+        *(int *)(iVar5 + 0x4c) = iVar8;
+        uVar2 = (uint)param_6 & 0xffff;
+        iVar8 = XamAlloc(0x18000000,iVar8,(int *)(iVar5 + 0x50));
+        if (iVar8 < 0) {
+          uVar7 = 8;
+        }
+        else {
+          *_Dst = local_78[0];
+          uVar9 = XamUserGetOnlineCountryFromXUID(local_78[0]);
+          *(uint *)(iVar5 + 0x20) = uVar9 & 0xff;
+          uVar10 = XamGetLanguage();
+          *(undefined4 *)(iVar5 + 0x24) = uVar10;
+          uVar9 = _XGetGameRating();
+          *(undefined4 *)(iVar5 + 0x2c) = param_3;
+          *(uint *)(iVar5 + 0x28) = uVar9 & 0xffff;
+          *(undefined4 *)(iVar5 + 0x30) = 4;
+          uVar9 = XamUserGetMembershipTypeFromXUID(local_78[0]);
+          pvVar4 = local_80;
+          *(undefined4 *)(iVar5 + 0x38) = param_2;
+          *(uint *)(iVar5 + 0x34) = uVar9 & 0xff;
+          *(undefined4 *)(iVar5 + 0x3c) = param_4;
+          *(undefined4 *)(iVar5 + 0x40) = 8;
+          *(undefined4 *)(iVar5 + 0x44) = 0;
+          iVar8 = *(int *)(iVar5 + 0x4c) + uVar2 * -8 + *(int *)(iVar5 + 0x50);
+          *(undefined4 *)(iVar5 + 0x48) = 1;
+          *(short *)(iVar5 + 0x58) = (short)param_6;
+          if (uVar1 != 0) {
+            uVar6 = 0;
+            do {
+              iVar3 = (int)(uVar6 << 3);
+              uVar6 = uVar6 + 1 & 0xffff;
+              *(undefined8 *)(iVar3 + iVar8) = *(undefined8 *)(iVar3 + (int)param_7);
+            } while (uVar6 < uVar1);
+          }
+          uVar7 = 0;
+          *(int *)(iVar5 + 0x5c) = iVar8;
+          *(uint *)(iVar5 + 0x4c) = *(int *)(iVar5 + 0x4c) + uVar2 * -8;
+          local_80 = (HANDLE)0x0;
+          *in_stack_00000054 = pvVar4;
+        }
+      }
+    }
+    if (local_80 != (HANDLE)0x0) {
+      CloseHandle(local_80);
+    }
+    if (local_7c != 0) {
+      ObDereferenceObject();
+    }
+  }
+  else {
+    uVar7 = 0x57;
+  }
+  return uVar7;
 }
 
 

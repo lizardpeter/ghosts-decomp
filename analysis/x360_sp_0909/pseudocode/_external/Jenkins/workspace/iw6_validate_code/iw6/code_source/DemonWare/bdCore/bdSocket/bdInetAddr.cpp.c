@@ -10,6 +10,18 @@ void bdInetAddr___bdInetAddr(undefined4 *param_1)
 }
 
 
+// 082A63710  bdInetAddr::bdInetAddr  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdSocket/bdInetAddr.cpp:99)
+
+undefined4 * bdInetAddr__bdInetAddr(undefined4 *param_1,undefined4 param_2)
+
+{
+  bdSockAddr__bdSockAddr();
+  *param_1 = param_2;
+  *(undefined2 *)(param_1 + 0x20) = 2;
+  return param_1;
+}
+
+
 // 082A635D8  bdInetAddr::bdInetAddr  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdSocket/bdInetAddr.cpp:104)
 
 undefined8 bdInetAddr__bdInetAddr(undefined8 param_1)

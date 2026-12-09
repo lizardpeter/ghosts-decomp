@@ -2,11 +2,28 @@
 
 // 08295F440  RB_ResampleScene  (gfx_d3d/rb_resample_scene.cpp:16)
 
-void RB_ResampleScene(void)
+void RB_ResampleScene(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  int iVar1;
+  
+  iVar1 = FUN_82a8cfd0();
+  if (DAT_84802304 == 0) {
+    MyAssertHandler(0xffffffff82207c50,0x11,0,0xffffffff82000bdc,0xffffffff82207c30);
+  }
+  if (DAT_847e7608 != 0) {
+    MyAssertHandler(0xffffffff82207c50,0x12,0,0xffffffff82204cdc,0xffffffff82204cf8);
+  }
+  R_SetRenderTargetSize(0xffffffff84800bd0,1);
+  R_SetRenderTarget(0x84800bd084802700,1);
+  R_SetViewportStruct(0xffffffff84800bd0,iVar1 + 0x160);
+  if (*(int *)(iVar1 + 0xcd4) == 0x12) {
+    MyAssertHandler(0xffffffff82207c50,0x18,0,0xffffffff82000bdc,0xffffffff822065ec);
+  }
+  DAT_84802270 = (&DAT_84709880)[*(int *)(iVar1 + 0xcd4) * 5];
+  DAT_84802278 = DAT_84802270;
+  RB_ViewportFilter(DAT_845945fc,iVar1 + 0x160,param_2 & 0xff);
+  return;
 }
 
 

@@ -35,17 +35,29 @@ void Live_CheckPlayerIsSignedIn(void)
 }
 
 
+// 0825443A0  CL_ControllerInserted  (client_mp/cl_main_xenon_mp.cpp:89)
+
+void CL_ControllerInserted(int param_1)
+
+{
+  if ((-1 < param_1) && (param_1 < 4)) {
+    return;
+  }
+  MyAssertHandler(0xffffffff82071820,0x5a,0,0xffffffff82000c0c,0xffffffff8207187c);
+  return;
+}
+
+
 // 0825443D8  CL_ControllerRemoved  (client_mp/cl_main_xenon_mp.cpp:95)
 
 void CL_ControllerRemoved(undefined8 param_1)
 
 {
-  if ((-1 < (int)param_1) && ((int)param_1 < 4)) {
-    IN_GamepadsReset(param_1);
-    return;
+  if (((int)param_1 < 0) || (3 < (int)param_1)) {
+    MyAssertHandler(0xffffffff82071820,0x60,0,0xffffffff82000c0c,0xffffffff8207187c);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff82071820,0x60,0,0xffffffff82000c0c,0xffffffff8207187c);
+  IN_GamepadsReset(param_1);
+  return;
 }
 
 
@@ -58,23 +70,152 @@ void CL_GlobalServers_f(void)
 }
 
 
-// 082544A38  CL_SetServerInfoByAddress  (client_mp/cl_main_xenon_mp.cpp:114)
+// 082544448  CL_ServerStatusResponse  (client_mp/cl_main_xenon_mp.cpp:110)
 
-void CL_SetServerInfoByAddress(void)
+void CL_ServerStatusResponse(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  return;
+}
+
+
+// 082544A38  CL_SetServerInfoByAddress  (client_mp/cl_main_xenon_mp.cpp:114)
+
+void CL_SetServerInfoByAddress
+               (undefined8 param_1,undefined8 param_2,ulonglong param_3,undefined2 param_4)
+
+{
+  undefined8 uVar1;
+  int iVar2;
+  char *pcVar3;
+  undefined *puVar4;
+  undefined1 auStack_c0 [192];
+  
   __savegprlr();
+  uVar1 = Info_ValueForKey(param_3);
+  StringToXNAddr(uVar1,auStack_c0);
+  puVar4 = &DAT_8303f9fc;
+  do {
+    iVar2 = NET_CompareXNAddr(auStack_c0);
+    if ((iVar2 != 0) && (puVar4 != (undefined *)0x24)) {
+      if ((param_3 & 0xffffffff) != 0) {
+        Info_ValueForKey(param_3,0xffffffff820718fc);
+        uVar1 = StringToInt64();
+        *(undefined8 *)(puVar4 + 0x10) = uVar1;
+        uVar1 = Info_ValueForKey(param_3,0xffffffff820718f4);
+        StringToInt128(uVar1,puVar4);
+        uVar1 = Info_ValueForKey(param_3,"xnaddr");
+        StringToXNAddr(uVar1,puVar4 + -0x24);
+        pcVar3 = (char *)Info_ValueForKey(param_3,0xffffffff820255e8);
+        iVar2 = atoi(pcVar3);
+        puVar4[0x35] = (char)iVar2;
+        uVar1 = Info_ValueForKey(param_3,0xffffffff820718e0);
+        I_strncpyz(puVar4 + 0x46,uVar1,0x20);
+        uVar1 = Info_ValueForKey(param_3,0xffffffff82020d20);
+        I_strncpyz(puVar4 + 0x66,uVar1,0x20);
+        pcVar3 = (char *)Info_ValueForKey(param_3,0xffffffff8205bd3c);
+        iVar2 = atoi(pcVar3);
+        puVar4[0x36] = (char)iVar2;
+        uVar1 = Info_ValueForKey(param_3,0xffffffff820718d8);
+        I_strncpyz(puVar4 + 0x86,uVar1,0x18);
+        uVar1 = Info_ValueForKey(param_3,0xffffffff8206ed1c);
+        I_strncpyz(puVar4 + 0x9e,uVar1,0x10);
+        pcVar3 = (char *)Info_ValueForKey(param_3,0xffffffff820718d0);
+        iVar2 = atoi(pcVar3);
+        puVar4[0x34] = (char)iVar2;
+        pcVar3 = (char *)Info_ValueForKey(param_3,0xffffffff820718c8);
+        iVar2 = atoi(pcVar3);
+        *(short *)(puVar4 + 0x40) = (short)iVar2;
+        pcVar3 = (char *)Info_ValueForKey(param_3,0xffffffff820718c0);
+        iVar2 = atoi(pcVar3);
+        *(short *)(puVar4 + 0x42) = (short)iVar2;
+        pcVar3 = (char *)Info_ValueForKey(param_3,0xffffffff820718bc);
+        iVar2 = atoi(pcVar3);
+        puVar4[0x38] = (char)iVar2;
+        pcVar3 = (char *)Info_ValueForKey(param_3,0xffffffff820718b8);
+        iVar2 = atoi(pcVar3);
+        puVar4[0x39] = (char)iVar2;
+        pcVar3 = (char *)Info_ValueForKey(param_3,0xffffffff820718b4);
+        iVar2 = atoi(pcVar3);
+        puVar4[0x3a] = (char)iVar2;
+        pcVar3 = (char *)Info_ValueForKey(param_3,0xffffffff820718b0);
+        iVar2 = atoi(pcVar3);
+        puVar4[0x3b] = (char)iVar2;
+        pcVar3 = (char *)Info_ValueForKey(param_3,0xffffffff8201cd5c);
+        iVar2 = atoi(pcVar3);
+        puVar4[0x3c] = (char)iVar2;
+      }
+      *(undefined2 *)(puVar4 + 0x44) = param_4;
+    }
+    puVar4 = puVar4 + 0xd8;
+  } while ((int)puVar4 < -0x7cfbf884);
+  __restgprlr();
+  return;
 }
 
 
 // 082544450  CL_SetServerInfo  (client_mp/cl_main_xenon_mp.cpp:130)
 
-void CL_SetServerInfo(void)
+void CL_SetServerInfo(undefined8 param_1,ulonglong param_2,undefined2 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar2;
+  undefined8 uVar1;
+  char *pcVar3;
+  int iVar4;
+  
+  iVar2 = FUN_82c7e52c();
+  if (iVar2 != 0) {
+    if ((param_2 & 0xffffffff) != 0) {
+      Info_ValueForKey(param_2,0xffffffff820718fc);
+      uVar1 = StringToInt64();
+      *(undefined8 *)(iVar2 + 0x34) = uVar1;
+      uVar1 = Info_ValueForKey(param_2,0xffffffff820718f4);
+      StringToInt128(uVar1,iVar2 + 0x24);
+      uVar1 = Info_ValueForKey(param_2,0xffffffff820718ec);
+      StringToXNAddr(uVar1,iVar2);
+      pcVar3 = (char *)Info_ValueForKey(param_2,0xffffffff820255e8);
+      iVar4 = atoi(pcVar3);
+      *(char *)(iVar2 + 0x59) = (char)iVar4;
+      uVar1 = Info_ValueForKey(param_2,0xffffffff820718e0);
+      I_strncpyz(iVar2 + 0x6a,uVar1,0x20);
+      uVar1 = Info_ValueForKey(param_2,0xffffffff82020d20);
+      I_strncpyz(iVar2 + 0x8a,uVar1,0x20);
+      pcVar3 = (char *)Info_ValueForKey(param_2,0xffffffff8205bd3c);
+      iVar4 = atoi(pcVar3);
+      *(char *)(iVar2 + 0x5a) = (char)iVar4;
+      uVar1 = Info_ValueForKey(param_2,0xffffffff820718d8);
+      I_strncpyz(iVar2 + 0xaa,uVar1,0x18);
+      uVar1 = Info_ValueForKey(param_2,0xffffffff8206ed1c);
+      I_strncpyz(iVar2 + 0xc2,uVar1,0x10);
+      pcVar3 = (char *)Info_ValueForKey(param_2,0xffffffff820718d0);
+      iVar4 = atoi(pcVar3);
+      *(char *)(iVar2 + 0x58) = (char)iVar4;
+      pcVar3 = (char *)Info_ValueForKey(param_2,0xffffffff820718c8);
+      iVar4 = atoi(pcVar3);
+      *(short *)(iVar2 + 100) = (short)iVar4;
+      pcVar3 = (char *)Info_ValueForKey(param_2,0xffffffff820718c0);
+      iVar4 = atoi(pcVar3);
+      *(short *)(iVar2 + 0x66) = (short)iVar4;
+      pcVar3 = (char *)Info_ValueForKey(param_2,0xffffffff820718bc);
+      iVar4 = atoi(pcVar3);
+      *(char *)(iVar2 + 0x5c) = (char)iVar4;
+      pcVar3 = (char *)Info_ValueForKey(param_2,0xffffffff820718b8);
+      iVar4 = atoi(pcVar3);
+      *(char *)(iVar2 + 0x5d) = (char)iVar4;
+      pcVar3 = (char *)Info_ValueForKey(param_2,0xffffffff820718b4);
+      iVar4 = atoi(pcVar3);
+      *(char *)(iVar2 + 0x5e) = (char)iVar4;
+      pcVar3 = (char *)Info_ValueForKey(param_2,0xffffffff820718b0);
+      iVar4 = atoi(pcVar3);
+      *(char *)(iVar2 + 0x5f) = (char)iVar4;
+      pcVar3 = (char *)Info_ValueForKey(param_2,0xffffffff8201cd5c);
+      iVar4 = atoi(pcVar3);
+      *(char *)(iVar2 + 0x60) = (char)iVar4;
+    }
+    *(undefined2 *)(iVar2 + 0x68) = param_3;
+  }
+  return;
 }
 
 
@@ -203,34 +344,34 @@ LAB_82544dc4:
       DAT_8303f9d0 = iVar8 + 1;
       Info_ValueForKey(uVar5,0xffffffff820718fc);
       uVar4 = StringToInt64();
-      iVar8 = iVar8 * 0xd8;
-      *(undefined8 *)(iVar8 + -0x7cfc05f4) = uVar4;
+      iVar9 = iVar8 * 0xd8;
+      (&DAT_8303fa0c)[iVar8 * 0x1b] = uVar4;
       uVar4 = Info_ValueForKey(uVar5,0xffffffff820718f4);
-      StringToInt128(uVar4,&DAT_8303f9fc + iVar8);
+      StringToInt128(uVar4,&DAT_8303f9fc + iVar9);
       uVar4 = Info_ValueForKey(uVar5,0xffffffff820718ec);
-      StringToXNAddr(uVar4,&DAT_8303f9d8 + iVar8);
+      StringToXNAddr(uVar4,&DAT_8303f9d8 + iVar9);
       pcVar7 = (char *)Info_ValueForKey(uVar5,0xffffffff82071a64);
-      iVar9 = atoi(pcVar7);
-      *(int *)(&DAT_8303fa14 + iVar8) = iVar9;
+      iVar8 = atoi(pcVar7);
+      *(int *)(&DAT_8303fa14 + iVar9) = iVar8;
       pcVar7 = (char *)Info_ValueForKey(uVar5,0xffffffff82071a5c);
-      iVar9 = atoi(pcVar7);
-      *(int *)(&DAT_8303fa18 + iVar8) = iVar9;
+      iVar8 = atoi(pcVar7);
+      *(int *)(&DAT_8303fa18 + iVar9) = iVar8;
       pcVar7 = (char *)Info_ValueForKey(uVar5,0xffffffff82071a54);
-      iVar9 = atoi(pcVar7);
-      *(int *)(iVar8 + -0x7cfc05e4) = iVar9;
+      iVar8 = atoi(pcVar7);
+      *(int *)(&DAT_8303fa1c + iVar9) = iVar8;
       pcVar7 = (char *)Info_ValueForKey(uVar5,0xffffffff82071a4c);
-      iVar9 = atoi(pcVar7);
-      *(int *)(&DAT_8303fa20 + iVar8) = iVar9;
+      iVar8 = atoi(pcVar7);
+      *(int *)(&DAT_8303fa20 + iVar9) = iVar8;
       Info_ValueForKey(uVar5,0xffffffff82071a44);
       uVar4 = StringToInt64();
-      *(undefined8 *)(&DAT_8303fa28 + iVar8) = uVar4;
+      *(undefined8 *)(&DAT_8303fa28 + iVar9) = uVar4;
       pcVar7 = (char *)Info_ValueForKey(uVar5,0xffffffff82071a3c);
-      iVar9 = atoi(pcVar7);
-      (&DAT_8303fa3a)[iVar8] = (char)iVar9;
+      iVar8 = atoi(pcVar7);
+      (&DAT_8303fa3a)[iVar9] = (char)iVar8;
       pcVar7 = (char *)Info_ValueForKey(uVar5,0xffffffff82071a34);
-      iVar9 = atoi(pcVar7);
-      (&DAT_8303fa3b)[iVar8] = (char)iVar9;
-      CL_SetServerInfo(&DAT_8303f9d8 + iVar8,uVar5,1);
+      iVar8 = atoi(pcVar7);
+      (&DAT_8303fa3b)[iVar9] = (char)iVar8;
+      CL_SetServerInfo(&DAT_8303f9d8 + iVar9,uVar5,1);
       uVar4 = MSG_ReadString(param_3,auStack_460,0x400);
       I_strncpyz(acStack_861 + 1,uVar4,0x400);
       pcVar7 = acStack_861 + 1;
@@ -265,11 +406,141 @@ void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)
 
 // 082545188  CL_Connect  (client_mp/cl_main_xenon_mp.cpp:323)
 
-void CL_Connect(void)
+void CL_Connect(undefined8 param_1,ulonglong param_2,undefined8 param_3,uint param_4,uint param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr();
+  bool bVar1;
+  ulonglong uVar2;
+  int iVar3;
+  byte *pbVar4;
+  char cVar7;
+  int iVar5;
+  undefined2 uVar6;
+  void *pvVar9;
+  undefined8 uVar8;
+  byte *pbVar10;
+  longlong lVar11;
+  longlong lVar12;
+  undefined4 *puVar13;
+  ulonglong uVar14;
+  void *_Src;
+  ulonglong uVar15;
+  ulonglong uVar16;
+  undefined2 local_b0 [2];
+  undefined4 local_ac;
+  undefined *local_a8;
+  char *local_a4;
+  
+  uVar2 = __savegprlr();
+  pvVar9 = (void *)param_2;
+  local_a4 = 
+  "E:\\Jenkins\\workspace\\iw6_validate_code\\iw6\\code_source\\src\\client_mp\\cl_main_xenon_mp.cpp"
+  ;
+  local_a8 = &DAT_82000c0c;
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82071820,0x14d,0,0xffffffff82000c0c,0xffffffff8206f96c);
+  }
+  Com_Printf(0xe,0xffffffff82071b08,uVar2);
+  local_ac = 0;
+  if (*(char *)(DAT_8303f77c + 0x10) != '\0') {
+    Live_CheckPlayerIsSignedIn(uVar2);
+  }
+  SND_StopSounds(0);
+  CL_AllocatePerLocalClientMemory(1);
+  CL_ClearGameState();
+  iVar3 = CL_GetLocalClientConnection(uVar2);
+  *(undefined1 *)(iVar3 + 0x24) = 0;
+  SV_KillLocalServer();
+  local_b0[0] = 0;
+  DAT_8303b38b = 0;
+  SV_Frame(0);
+  Con_Close(uVar2);
+  pbVar4 = (byte *)Xenon_GetXNAddr();
+  lVar12 = param_2 + 8;
+  pbVar10 = pbVar4 + 0x24;
+  do {
+    lVar11 = (ulonglong)*pbVar4 - (ulonglong)*(byte *)lVar12;
+    if (lVar11 != 0) break;
+    pbVar4 = pbVar4 + 1;
+    lVar12 = lVar12 + 1;
+  } while (pbVar4 != pbVar10);
+  if ((int)lVar11 == 0) {
+    uVar8 = 0xffffffff82069128;
+  }
+  else {
+    uVar8 = 0xffffffff82071598;
+  }
+  I_strncpyz(0xffffffff8303f888,uVar8,0x100);
+  bVar1 = true;
+  uVar15 = 0;
+  uVar16 = uVar2;
+  _Src = pvVar9;
+  if (0 < DAT_830d7704) {
+    puVar13 = &DAT_830d7764;
+    uVar14 = param_2;
+    do {
+      cVar7 = CL_IsLocalClientActive(uVar15);
+      if (cVar7 != '\0') {
+        CL_Disconnect(uVar15);
+        CL_SetLocalClientActive(uVar15,1);
+        iVar3 = CL_GetLocalClientConnection(uVar15);
+        iVar5 = CL_GetLocalClientGlobals(uVar15);
+        if (1 < (uVar15 & 0xffffffff)) {
+          MyAssertHandler(0xffffffff8200b010,0x524,0,0xffffffff82000ff8,uVar15,2);
+          MyAssertHandler(0xffffffff8200b010,0x55a,0,0xffffffff8205d900,uVar15,2);
+        }
+        Com_Printf(0xe,0xffffffff82068ab8,*puVar13,3);
+        *puVar13 = 3;
+        Live_SetCurrentGametype();
+        uVar8 = CL_ControllerIndexFromClientNum(uVar15);
+        if (bVar1) {
+          bVar1 = false;
+          if (DAT_84958d78 != 0) {
+            MyAssertHandler(local_a4,400,0,local_a8,0xffffffff8206d054);
+          }
+          cVar7 = Session_StartClient(0xffffffff84958d68,uVar8,0x20,pvVar9,param_3,
+                                      (ulonglong)param_4 - (ulonglong)param_5);
+          if (cVar7 == '\0') {
+            Com_Error(1,0xffffffff8206dc9c);
+          }
+          cVar7 = Xenon_RegisterRemoteXenon(pvVar9,&local_ac,local_b0);
+          if (cVar7 == '\0') {
+            Com_Error(1,0xffffffff8206dc9c);
+          }
+        }
+        else {
+          R_BeginRemoteScreenUpdate();
+          LiveStorage_SaveStats(uVar15);
+          R_EndRemoteScreenUpdate();
+        }
+        *(undefined4 *)(iVar3 + 0xc) = 4;
+        *(undefined4 *)(iVar3 + 0x10) = local_ac;
+        if (*(short *)(iVar3 + 0x14) == 0) {
+          uVar6 = BigShort(local_b0[0]);
+          *(undefined2 *)(iVar3 + 0x14) = uVar6;
+        }
+        uVar6 = BigShort(*(undefined2 *)(iVar3 + 0x14));
+        Com_Printf(0xe,0xffffffff82071ae8,0xffffffff8303f888,*(undefined1 *)(iVar3 + 0x10),
+                   *(undefined1 *)(iVar3 + 0x11),*(undefined1 *)(iVar3 + 0x12),
+                   *(undefined1 *)(iVar3 + 0x13),uVar6);
+        UI_CloseAll(uVar15);
+        uVar14 = param_2 & 0xffffffff;
+        puVar13[-1] = puVar13[-1] & 1;
+        *(undefined4 *)(iVar3 + 0x1c) = 0xfffe7961;
+        *(undefined4 *)(iVar3 + 0x20) = 0;
+        uVar16 = uVar2 & 0xffffffff;
+        *(undefined4 *)(iVar5 + 4) = 0;
+      }
+      _Src = (void *)uVar14;
+      uVar15 = uVar15 + 1;
+      puVar13 = puVar13 + 0x77;
+    } while ((int)uVar15 < DAT_830d7704);
+  }
+  DAT_83040ebc = 0;
+  memcpy(&DAT_84958d7c,_Src,0x3c);
+  UI_CloseAll(uVar16);
+  __restgprlr();
+  return;
 }
 
 
@@ -330,6 +601,90 @@ void CL_Connect_f(void)
 }
 
 
+// 082544640  CL_Live_ShowMarketplace  (client_mp/cl_main_xenon_mp.cpp:518)
+
+void CL_Live_ShowMarketplace(void)
+
+{
+  Cmd_LocalControllerIndex();
+  Live_ShowMarketplaceUI();
+  return;
+}
+
+
+// 082544670  CL_UpdateDvarsFromProfile  (client_mp/cl_main_xenon_mp.cpp:530)
+
+void CL_UpdateDvarsFromProfile(void)
+
+{
+  int iVar1;
+  char *_Str;
+  
+  iVar1 = Cmd_Argc();
+  if (iVar1 != 2) {
+    GamerProfile_UpdateSystemVarsFromProfile(DAT_830f9410);
+    return;
+  }
+  _Str = (char *)Cmd_Argv(1);
+  iVar1 = atoi(_Str);
+  GamerProfile_UpdateSystemVarsFromProfile(iVar1);
+  return;
+}
+
+
+// 0825446C8  CL_UpdateGamerProfile  (client_mp/cl_main_xenon_mp.cpp:543)
+
+void CL_UpdateGamerProfile(void)
+
+{
+  int iVar1;
+  char *_Str;
+  
+  iVar1 = Cmd_Argc();
+  if (iVar1 != 2) {
+    GamerProfile_UpdateCommand(DAT_830f9410,0);
+    return;
+  }
+  _Str = (char *)Cmd_Argv(1);
+  iVar1 = atoi(_Str);
+  GamerProfile_UpdateCommand(iVar1,1);
+  return;
+}
+
+
+// 082544728  CL_Live_JoinParty  (client_mp/cl_main_xenon_mp.cpp:564)
+
+void CL_Live_JoinParty(void)
+
+{
+  int iVar4;
+  undefined8 uVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  
+  FUN_82c7e528();
+  iVar4 = Cmd_Argc();
+  if (iVar4 < 4) {
+    Com_Printf(0,0xffffffff82071904);
+  }
+  else {
+    uVar1 = Cmd_LocalClientNum();
+    uVar2 = Cmd_Argv(1);
+    uVar3 = Cmd_Argv(2);
+    Cmd_Argv(3);
+    DAT_8470c2a8 = StringToInt64();
+    StringToInt128(uVar3,0xffffffff8470c2d4);
+    StringToXNAddr(uVar2,0xffffffff8470c2b0);
+    DAT_8470c29c = 2;
+    DAT_8470c2e4 = 1;
+    CL_ControllerIndexFromClientNum(uVar1);
+    DAT_8470c2a0 = Live_GetXuid();
+    Live_StartConfirmAcceptInvitation();
+  }
+  return;
+}
+
+
 // 0825447D8  CL_Live_GetPermissions  (client_mp/cl_main_xenon_mp.cpp:601)
 
 void CL_Live_GetPermissions(void)
@@ -350,6 +705,16 @@ void CL_Live_GetPermissions(void)
 }
 
 
+// 082544828  CL_Hitch  (client_mp/cl_main_xenon_mp.cpp:612)
+
+void CL_Hitch(void)
+
+{
+  Sys_Sleep(400);
+  return;
+}
+
+
 // 082544830  CL_ChooseNextPlaylist  (client_mp/cl_main_xenon_mp.cpp:620)
 
 void CL_ChooseNextPlaylist(void)
@@ -357,6 +722,44 @@ void CL_ChooseNextPlaylist(void)
 {
   Cmd_LocalControllerIndex();
   Party_ChooseNextPlaylist();
+  return;
+}
+
+
+// 082544858  CL_Live_InviteLiveParty  (client_mp/cl_main_xenon_mp.cpp:627)
+
+void CL_Live_InviteLiveParty(void)
+
+{
+  undefined8 uVar1;
+  ulonglong uVar2;
+  
+  R_BeginRemoteScreenUpdate();
+  uVar1 = Cmd_LocalControllerIndex();
+  uVar2 = XPartySendGameInvites(uVar1,0);
+  if ((uVar2 & 0xffffffff) != 0) {
+    Com_PrintWarning(0x10,0xffffffff82071930,uVar2);
+  }
+  R_EndRemoteScreenUpdate();
+  return;
+}
+
+
+// 0825448A8  CL_Live_SessionManagementUI  (client_mp/cl_main_xenon_mp.cpp:643)
+
+void CL_Live_SessionManagementUI(void)
+
+{
+  undefined8 uVar1;
+  ulonglong uVar2;
+  
+  R_BeginRemoteScreenUpdate();
+  uVar1 = Cmd_LocalControllerIndex();
+  uVar2 = XShowCommunitySessionsUI(uVar1,1);
+  if ((uVar2 & 0xffffffff) != 0) {
+    Com_PrintWarning(0x10,0xffffffff82071954,uVar2);
+  }
+  R_EndRemoteScreenUpdate();
   return;
 }
 

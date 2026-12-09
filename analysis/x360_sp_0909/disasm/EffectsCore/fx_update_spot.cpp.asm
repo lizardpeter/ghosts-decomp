@@ -87,18 +87,214 @@ LAB_824ff448:
 ; 0824FF450  FXIW_UpdateSpotLightForDraw  (EffectsCore/fx_update_spot.cpp:41)
   0824FF450  7D8802A6             mfspr r12,LR
   0824FF454  4858DB89             bl 0x82a8cfdc
+  0824FF458  9421FF90             stwu r1,-0x70(r1)
+  0824FF45C  81640004             lwz r11,0x4(r4)
+  0824FF460  7C7E1B78             or r30,r3,r3
+  0824FF464  7C9F2378             or r31,r4,r4
+  0824FF468  556A04FE             rlwinm r10,r11,0x0,0x13,0x1f
+  0824FF46C  7CBD2B78             or r29,r5,r5
+  0824FF470  2F0A0000             cmpwi cr6,r10,0x0
+  0824FF474  419A0070             beq cr6,0x824ff4e4
+  0824FF478  81630098             lwz r11,0x98(r3)
+  0824FF47C  81440030             lwz r10,0x30(r4)
+  0824FF480  7F0A5800             cmpw cr6,r10,r11
+  0824FF484  41990060             bgt cr6,0x824ff4e4
+  0824FF488  88840026             lbz r4,0x26(r4)
+  0824FF48C  2B0400FF             cmplwi cr6,r4,0xff
+  0824FF490  409A0010             bne cr6,0x824ff4a0
+  0824FF494  39600FFF             li r11,0xfff
+  0824FF498  B1630094             sth r11,0x94(r3)
+  0824FF49C  48000018             b 0x824ff4b4
+LAB_824ff4a0:
+  0824FF4A0  7FC3F378             or r3,r30,r30
+  0824FF4A4  4BFF1DBD             bl 0x824f1260
+  0824FF4A8  81630000             lwz r11,0x0(r3)
+  0824FF4AC  556A653E             rlwinm r10,r11,0xc,0x14,0x1f
+  0824FF4B0  B15E0094             sth r10,0x94(r30)
+LAB_824ff4b4:
+  0824FF4B4  897F0026             lbz r11,0x26(r31)
+  0824FF4B8  2B0B00FF             cmplwi cr6,r11,0xff
+  0824FF4BC  419A0010             beq cr6,0x824ff4cc
+  0824FF4C0  7FE4FB78             or r4,r31,r31
+  0824FF4C4  7FC3F378             or r3,r30,r30
+  0824FF4C8  4BFFA199             bl 0x824f9660
+LAB_824ff4cc:
+  0824FF4CC  7FA5EB78             or r5,r29,r29
+  0824FF4D0  80FE0098             lwz r7,0x98(r30)
+  0824FF4D4  7FE4FB78             or r4,r31,r31
+  0824FF4D8  80DF0030             lwz r6,0x30(r31)
+  0824FF4DC  7FC3F378             or r3,r30,r30
+  0824FF4E0  4BFFFE39             bl 0x824ff318
+LAB_824ff4e4:
+  0824FF4E4  38210070             addi r1,r1,0x70
+  0824FF4E8  4858DB44             b 0x82a8d02c
+
+; 0824FF4F0  FXW_UpdateSpotLightForDraw  (EffectsCore/fx_update_spot.cpp:67)
+  0824FF4F0  7D8802A6             mfspr r12,LR
+  0824FF4F4  4858DAE9             bl 0x82a8cfdc
+  0824FF4F8  9421FF90             stwu r1,-0x70(r1)
+  0824FF4FC  812300C4             lwz r9,0xc4(r3)
+  0824FF500  3D608206             lis r11,-0x7dfa
+  0824FF504  3D408200             lis r10,-0x7e00
+  0824FF508  552807FE             rlwinm r8,r9,0x0,0x1f,0x1f
+  0824FF50C  7C7F1B78             or r31,r3,r3
+  0824FF510  3BCB3950             addi r30,r11,0x3950
+  0824FF514  2B080000             cmplwi cr6,r8,0x0
+  0824FF518  3BAA0BDC             addi r29,r10,0xbdc
+  0824FF51C  419A0020             beq cr6,0x824ff53c
+  0824FF520  3D608206             lis r11,-0x7dfa
+  0824FF524  7FA6EB78             or r6,r29,r29
+  0824FF528  38EB39AC             addi r7,r11,0x39ac
+  0824FF52C  7FC3F378             or r3,r30,r30
+  0824FF530  38A00000             li r5,0x0
+  0824FF534  38800048             li r4,0x48
+  0824FF538  48251BD1             bl 0x82751108
+LAB_824ff53c:
+  0824FF53C  817F0088             lwz r11,0x88(r31)
+  0824FF540  2F0B0000             cmpwi cr6,r11,0x0
+  0824FF544  40990044             ble cr6,0x824ff588
+  0824FF548  2F0B0001             cmpwi cr6,r11,0x1
+  0824FF54C  419A0020             beq cr6,0x824ff56c
+  0824FF550  3D608206             lis r11,-0x7dfa
+  0824FF554  7FA6EB78             or r6,r29,r29
+  0824FF558  38EB9A10             subi r7,r11,0x65f0
+  0824FF55C  7FC3F378             or r3,r30,r30
+  0824FF560  38A00000             li r5,0x0
+  0824FF564  3880004C             li r4,0x4c
+  0824FF568  48251BA1             bl 0x82751108
+LAB_824ff56c:
+  0824FF56C  7FE3FB78             or r3,r31,r31
+  0824FF570  A09F0090             lhz r4,0x90(r31)
+  0824FF574  4BFC3EC5             bl 0x824c3438
+  0824FF578  7C641B78             or r4,r3,r3
+  0824FF57C  7FE3FB78             or r3,r31,r31
+  0824FF580  A0BF0090             lhz r5,0x90(r31)
+  0824FF584  4BFFFECD             bl 0x824ff450
+LAB_824ff588:
+  0824FF588  38210070             addi r1,r1,0x70
+  0824FF58C  4858DAA0             b 0x82a8d02c
 
 ; 0824FF590  FXIW_FinalizeSpotLightElem  (EffectsCore/fx_update_spot.cpp:85)
   0824FF590  7D8802A6             mfspr r12,LR
   0824FF594  4858DA41             bl 0x82a8cfd4
+  0824FF598  9421FF80             stwu r1,-0x80(r1)
+  0824FF59C  81230088             lwz r9,0x88(r3)
+  0824FF5A0  3D608206             lis r11,-0x7dfa
+  0824FF5A4  3D408200             lis r10,-0x7e00
+  0824FF5A8  7C7F1B78             or r31,r3,r3
+  0824FF5AC  7C9B2378             or r27,r4,r4
+  0824FF5B0  7CBC2B78             or r28,r5,r5
+  0824FF5B4  2F090001             cmpwi cr6,r9,0x1
+  0824FF5B8  3BCB3950             addi r30,r11,0x3950
+  0824FF5BC  3BAA0BDC             addi r29,r10,0xbdc
+  0824FF5C0  419A0020             beq cr6,0x824ff5e0
+  0824FF5C4  3D608206             lis r11,-0x7dfa
+  0824FF5C8  7FA6EB78             or r6,r29,r29
+  0824FF5CC  38EB3928             addi r7,r11,0x3928
+  0824FF5D0  7FC3F378             or r3,r30,r30
+  0824FF5D4  38A00000             li r5,0x0
+  0824FF5D8  3880005A             li r4,0x5a
+  0824FF5DC  48251B2D             bl 0x82751108
+LAB_824ff5e0:
+  0824FF5E0  A17F0090             lhz r11,0x90(r31)
+  0824FF5E4  578A043E             rlwinm r10,r28,0x0,0x10,0x1f
+  0824FF5E8  7F0A5840             cmplw cr6,r10,r11
+  0824FF5EC  419A0020             beq cr6,0x824ff60c
+  0824FF5F0  3D608206             lis r11,-0x7dfa
+  0824FF5F4  7FA6EB78             or r6,r29,r29
+  0824FF5F8  38EB38F4             addi r7,r11,0x38f4
+  0824FF5FC  7FC3F378             or r3,r30,r30
+  0824FF600  38A00000             li r5,0x0
+  0824FF604  3880005B             li r4,0x5b
+  0824FF608  48251B01             bl 0x82751108
+LAB_824ff60c:
+  0824FF60C  817F008C             lwz r11,0x8c(r31)
+  0824FF610  2F0B0000             cmpwi cr6,r11,0x0
+  0824FF614  419A0030             beq cr6,0x824ff644
+  0824FF618  7FE3FB78             or r3,r31,r31
+  0824FF61C  A09F0092             lhz r4,0x92(r31)
+  0824FF620  4BFC53B9             bl 0x824c49d8
+  0824FF624  89630000             lbz r11,0x0(r3)
+  0824FF628  556A07BC             rlwinm r10,r11,0x0,0x1e,0x1e
+  0824FF62C  2B0A0000             cmplwi cr6,r10,0x0
+  0824FF630  419A0014             beq cr6,0x824ff644
+  0824FF634  7F65DB78             or r5,r27,r27
+  0824FF638  A09F0092             lhz r4,0x92(r31)
+  0824FF63C  7FE3FB78             or r3,r31,r31
+  0824FF640  4BFF2259             bl 0x824f1898
+LAB_824ff644:
+  0824FF644  38210080             addi r1,r1,0x80
+  0824FF648  4858D9DC             b 0x82a8d024
 
 ; 0824FF650  FXIW_FinalizeSpotLightEffect  (EffectsCore/fx_update_spot.cpp:103)
   0824FF650  7D8802A6             mfspr r12,LR
   0824FF654  4858D989             bl 0x82a8cfdc
+  0824FF658  9421FF90             stwu r1,-0x70(r1)
+  0824FF65C  7CBD2B78             or r29,r5,r5
+  0824FF660  7CA62B78             or r6,r5,r5
+  0824FF664  7C9E2378             or r30,r4,r4
+  0824FF668  7C852378             or r5,r4,r4
+  0824FF66C  38800000             li r4,0x0
+  0824FF670  7C7F1B78             or r31,r3,r3
+  0824FF674  4BFFC3DD             bl 0x824fba50
+  0824FF678  7FA5EB78             or r5,r29,r29
+  0824FF67C  7FC4F378             or r4,r30,r30
+  0824FF680  7FE3FB78             or r3,r31,r31
+  0824FF684  4BFFFF0D             bl 0x824ff590
+  0824FF688  38210070             addi r1,r1,0x70
+  0824FF68C  4858D9A0             b 0x82a8d02c
 
 ; 0824FF690  FXW_FinalizeSpotLight  (EffectsCore/fx_update_spot.cpp:110)
   0824FF690  7D8802A6             mfspr r12,LR
   0824FF694  4858D949             bl 0x82a8cfdc
+  0824FF698  9421FF90             stwu r1,-0x70(r1)
+  0824FF69C  812300C4             lwz r9,0xc4(r3)
+  0824FF6A0  3D608206             lis r11,-0x7dfa
+  0824FF6A4  3D408200             lis r10,-0x7e00
+  0824FF6A8  552807FE             rlwinm r8,r9,0x0,0x1f,0x1f
+  0824FF6AC  7C7F1B78             or r31,r3,r3
+  0824FF6B0  3BCB3950             addi r30,r11,0x3950
+  0824FF6B4  2B080000             cmplwi cr6,r8,0x0
+  0824FF6B8  3BAA0BDC             addi r29,r10,0xbdc
+  0824FF6BC  419A0020             beq cr6,0x824ff6dc
+  0824FF6C0  3D608206             lis r11,-0x7dfa
+  0824FF6C4  7FA6EB78             or r6,r29,r29
+  0824FF6C8  38EB39AC             addi r7,r11,0x39ac
+  0824FF6CC  7FC3F378             or r3,r30,r30
+  0824FF6D0  38A00000             li r5,0x0
+  0824FF6D4  38800073             li r4,0x73
+  0824FF6D8  48251A31             bl 0x82751108
+LAB_824ff6dc:
+  0824FF6DC  817F0088             lwz r11,0x88(r31)
+  0824FF6E0  2F0B0000             cmpwi cr6,r11,0x0
+  0824FF6E4  40990060             ble cr6,0x824ff744
+  0824FF6E8  2F0B0001             cmpwi cr6,r11,0x1
+  0824FF6EC  419A0020             beq cr6,0x824ff70c
+  0824FF6F0  3D608206             lis r11,-0x7dfa
+  0824FF6F4  7FA6EB78             or r6,r29,r29
+  0824FF6F8  38EB9A10             subi r7,r11,0x65f0
+  0824FF6FC  7FC3F378             or r3,r30,r30
+  0824FF700  38A00000             li r5,0x0
+  0824FF704  38800077             li r4,0x77
+  0824FF708  48251A01             bl 0x82751108
+LAB_824ff70c:
+  0824FF70C  7FE3FB78             or r3,r31,r31
+  0824FF710  A09F0090             lhz r4,0x90(r31)
+  0824FF714  4BFC3D25             bl 0x824c3438
+  0824FF718  A3DF0090             lhz r30,0x90(r31)
+  0824FF71C  7C7D1B78             or r29,r3,r3
+  0824FF720  7C651B78             or r5,r3,r3
+  0824FF724  7FC6F378             or r6,r30,r30
+  0824FF728  38800000             li r4,0x0
+  0824FF72C  7FE3FB78             or r3,r31,r31
+  0824FF730  4BFFC321             bl 0x824fba50
+  0824FF734  7FC5F378             or r5,r30,r30
+  0824FF738  7FA4EB78             or r4,r29,r29
+  0824FF73C  7FE3FB78             or r3,r31,r31
+  0824FF740  4BFFFE51             bl 0x824ff590
+LAB_824ff744:
+  0824FF744  38210070             addi r1,r1,0x70
+  0824FF748  4858D8E4             b 0x82a8d02c
 
 ; 082ABB318  `dynamic_initializer_for_'COSINE_MELEE_ORIENT_ANGLE''  (bgame/bg_public.h:195)
   082ABB318  7D8802A6             mfspr r12,LR

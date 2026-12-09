@@ -2,11 +2,48 @@
 
 // 082AA1F78  __StateFromControlPc  (<external>/bt/278379/vctools/crt/xb/xbox/ehstate.cpp:17)
 
-void __StateFromControlPc(void)
+ulonglong __StateFromControlPc(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  uint uVar1;
+  int iVar2;
+  uint uVar3;
+  int iVar4;
+  int iVar5;
+  
+  iVar2 = FUN_82a8cfdc();
+  if (iVar2 == 0) {
+    inconsistency();
+  }
+  uVar1 = *(uint *)(iVar2 + 0x14);
+  if (uVar1 == 0) {
+    inconsistency();
+  }
+  if (*(int *)(iVar2 + 0x18) == 0) {
+    inconsistency();
+  }
+  uVar3 = 0;
+  if (uVar1 != 0) {
+    iVar5 = *(int *)(iVar2 + 0x18);
+    iVar4 = 0;
+    do {
+      if ((param_2 & 0xffffffff) == (ulonglong)*(uint *)(iVar4 + iVar5)) {
+        return (ulonglong)*(uint *)(uVar3 * 8 + iVar5 + 4);
+      }
+      if ((param_2 & 0xffffffff) < (ulonglong)*(uint *)(iVar4 + iVar5)) {
+        if (uVar3 == 0) {
+          return 0xffffffffffffffff;
+        }
+        iVar5 = uVar3 * 8 + iVar5;
+        goto LAB_82aa1ff8;
+      }
+      uVar3 = uVar3 + 1;
+      iVar4 = iVar4 + 8;
+    } while (uVar3 < uVar1);
+  }
+  iVar5 = uVar1 * 8 + *(int *)(iVar2 + 0x18);
+LAB_82aa1ff8:
+  return (ulonglong)*(uint *)(iVar5 + -4);
 }
 
 

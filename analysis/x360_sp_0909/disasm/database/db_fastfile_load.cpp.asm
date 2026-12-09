@@ -30,6 +30,30 @@
 ; 082438108  Load_XAssetArrayCustom  (database/db_fastfile_load.cpp:81)
   082438108  7D8802A6             mfspr r12,LR
   08243810C  48654ED1             bl 0x82a8cfdc
+  082438110  9421FF90             stwu r1,-0x70(r1)
+  082438114  3FA082FE             lis r29,-0x7d02
+  082438118  7C7E1B78             or r30,r3,r3
+  08243811C  54651838             rlwinm r5,r3,0x3,0x0,0x1c
+  082438120  38600001             li r3,0x1
+  082438124  809D60AC             lwz r4,0x60ac(r29)
+  082438128  4806F049             bl 0x824a7170
+  08243812C  2F1E0000             cmpwi cr6,r30,0x0
+  082438130  83FD60AC             lwz r31,0x60ac(r29)
+  082438134  4099002C             ble cr6,0x82438160
+LAB_82438138:
+  082438138  93FD60AC             stw r31,0x60ac(r29)
+  08243813C  807F0000             lwz r3,0x0(r31)
+  082438140  4BFFEE91             bl 0x82436fd0
+  082438144  4823245D             bl 0x8266a5a0
+  082438148  38600000             li r3,0x0
+  08243814C  4805C7F5             bl 0x82494940
+  082438150  48231D89             bl 0x82669ed8
+  082438154  37DEFFFF             subic. r30,r30,0x1
+  082438158  3BFF0008             addi r31,r31,0x8
+  08243815C  4082FFDC             bne 0x82438138
+LAB_82438160:
+  082438160  38210070             addi r1,r1,0x70
+  082438164  48654EC8             b 0x82a8d02c
 
 ; 082438260  DB_LoadXFile  (database/db_fastfile_load.cpp:112)
   082438260  7D8802A6             mfspr r12,LR
@@ -102,6 +126,10 @@ LAB_82438310:
   082438358  38A00000             li r5,0x0
   08243835C  38800097             li r4,0x97
   082438360  48318DA9             bl 0x82751108
+  082438364  48000F8D             bl 0x824392f0
+  082438368  48231B71             bl 0x82669ed8
+  08243836C  38210100             addi r1,r1,0x100
+  082438370  48654C98             b 0x82a8d008
 LAB_82438374:
   082438374  2B060226             cmplwi cr6,r6,0x226
   082438378  38E00226             li r7,0x226
@@ -387,3 +415,35 @@ LAB_824381c8:
   0824381D8  7D8803A6             mtspr LR,r12
   0824381DC  EBE1FFF0             ld r31,-0x10(r1)
   0824381E0  4E800020             blr
+
+; 0824381E8  DB_GetNextImageStreamFile  (database/db_fastfile_load.cpp:346)
+  0824381E8  7D8802A6             mfspr r12,LR
+  0824381EC  9181FFF8             stw r12,-0x8(r1)
+  0824381F0  FBE1FFF0             std r31,-0x10(r1)
+  0824381F4  9421FFA0             stwu r1,-0x60(r1)
+  0824381F8  3D6082F2             lis r11,-0x7d0e
+  0824381FC  3BEB7A98             addi r31,r11,0x7a98
+  082438200  80FFFFFC             lwz r7,-0x4(r31)
+  082438204  811FFFF8             lwz r8,-0x8(r31)
+  082438208  7F074040             cmplw cr6,r7,r8
+  08243820C  41980024             blt cr6,0x82438230
+  082438210  3D608205             lis r11,-0x7dfb
+  082438214  3D408205             lis r10,-0x7dfb
+  082438218  38CBD958             subi r6,r11,0x26a8
+  08243821C  386AD8F0             subi r3,r10,0x2710
+  082438220  38A00000             li r5,0x0
+  082438224  3880015D             li r4,0x15d
+  082438228  48318EE1             bl 0x82751108
+  08243822C  80FFFFFC             lwz r7,-0x4(r31)
+LAB_82438230:
+  082438230  54EB083C             rlwinm r11,r7,0x1,0x0,0x1e
+  082438234  7D475A14             add r10,r7,r11
+  082438238  39670001             addi r11,r7,0x1
+  08243823C  554A103A             rlwinm r10,r10,0x2,0x0,0x1d
+  082438240  917FFFFC             stw r11,-0x4(r31)
+  082438244  7C6AFA14             add r3,r10,r31
+  082438248  38210060             addi r1,r1,0x60
+  08243824C  8181FFF8             lwz r12,-0x8(r1)
+  082438250  7D8803A6             mtspr LR,r12
+  082438254  EBE1FFF0             ld r31,-0x10(r1)
+  082438258  4E800020             blr

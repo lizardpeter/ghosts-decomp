@@ -103,11 +103,15 @@ void vp8_short_fdct4x4_c(short *param_1,short *param_2,uint param_3)
 
 // 082B533C8  vp8_short_fdct8x4_c  (WebM_atvi_opt/vpx/vp8/encoder/dct.c:64)
 
-void vp8_short_fdct8x4_c(void)
+void vp8_short_fdct8x4_c(undefined8 param_1,longlong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  longlong lVar1;
+  
+  lVar1 = FUN_82c7e52c();
+  vp8_short_fdct4x4_c();
+  vp8_short_fdct4x4_c(lVar1 + 8,param_2 + 0x20,param_3);
+  return;
 }
 
 

@@ -91,13 +91,36 @@ void UI_LoadBarProgress_FastFile(void)
 }
 
 
-// 0828A3E90  UI_DrawLoadBar  (ui/ui_atoms.cpp:120)
+// 0828A3E68  UI_LoadBarProgress  (ui/ui_atoms.cpp:114)
 
-void UI_DrawLoadBar(void)
+void UI_LoadBarProgress(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  LoadBar_UIPump();
+  LoadBar_GetLoadedFraction();
+  return;
+}
+
+
+// 0828A3E90  UI_DrawLoadBar  (ui/ui_atoms.cpp:120)
+
+void UI_DrawLoadBar(undefined8 param_1,undefined8 param_2,double param_3,undefined8 param_4)
+
+{
+  undefined8 uVar1;
+  undefined8 extraout_f1;
+  double dVar2;
+  undefined8 uVar3;
+  
   FUN_82c7e528();
+  uVar1 = FUN_82c7e988();
+  uVar3 = extraout_f1;
+  LoadBar_UIPump();
+  dVar2 = (double)LoadBar_GetLoadedFraction();
+  CL_DrawStretchPic(uVar3,param_2,(double)(float)(dVar2 * param_3),param_4,0,0,dVar2,
+                    0x3ff0000000000000,uVar1);
+  FUN_82c7e9d4();
+  return;
 }
 
 

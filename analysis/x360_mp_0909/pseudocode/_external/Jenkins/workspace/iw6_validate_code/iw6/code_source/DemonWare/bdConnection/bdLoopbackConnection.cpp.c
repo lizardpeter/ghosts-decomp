@@ -5,7 +5,67 @@
 void bdLoopbackConnection__updateStatus(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int *piVar1;
+  uint uVar2;
+  int iVar3;
+  longlong lVar4;
+  undefined4 *puVar5;
+  undefined4 uVar6;
+  uint *puVar7;
+  ulonglong uVar8;
+  char in_RESERVE;
+  byte in_cr0;
+  int local_30;
+  int local_2c [11];
+  
+  lVar4 = FUN_82c7e528();
+  iVar3 = (int)lVar4;
+  if (*(int *)(iVar3 + 0x20) == 1) {
+    uVar8 = 0;
+    if (*(int *)(iVar3 + 0x18) != 0) {
+      do {
+        puVar5 = (undefined4 *)bdFastArray<bdConnectionListener_*>__operator__(lVar4 + 0x10,uVar8);
+        piVar1 = (int *)*puVar5;
+        do {
+          puVar7 = (uint *)(lVar4 + 4);
+          if (in_RESERVE != '\0') {
+            uVar2 = storeWordConditionalIndexed((ulonglong)*puVar7 + 1,0,lVar4 + 4);
+            *puVar7 = uVar2;
+            in_cr0 = 2;
+          }
+        } while (!(bool)(in_cr0 >> 1 & 1));
+        local_2c[0] = iVar3;
+        (**(code **)(*piVar1 + 4))(piVar1,local_2c);
+        uVar8 = uVar8 + 1;
+      } while ((uVar8 & 0xffffffff) < (ulonglong)*(uint *)(iVar3 + 0x18));
+    }
+    uVar6 = 2;
+  }
+  else {
+    if (*(int *)(iVar3 + 0x20) != 3) {
+      return;
+    }
+    uVar8 = 0;
+    if (*(int *)(iVar3 + 0x18) != 0) {
+      do {
+        puVar5 = (undefined4 *)bdFastArray<bdConnectionListener_*>__operator__(lVar4 + 0x10,uVar8);
+        piVar1 = (int *)*puVar5;
+        do {
+          puVar7 = (uint *)(lVar4 + 4);
+          if (in_RESERVE != '\0') {
+            uVar2 = storeWordConditionalIndexed((ulonglong)*puVar7 + 1,0,lVar4 + 4);
+            *puVar7 = uVar2;
+            in_cr0 = 2;
+          }
+        } while (!(bool)(in_cr0 >> 1 & 1));
+        local_30 = iVar3;
+        (**(code **)(*piVar1 + 0xc))(piVar1,&local_30);
+        uVar8 = uVar8 + 1;
+      } while ((uVar8 & 0xffffffff) < (ulonglong)*(uint *)(iVar3 + 0x18));
+    }
+    uVar6 = 4;
+  }
+  *(undefined4 *)(iVar3 + 0x20) = uVar6;
+  return;
 }
 

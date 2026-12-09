@@ -11,3 +11,6 @@
 
 ; 08268CC28  Sys_ProfSetMarker  (qcommon/sys_profile.cpp:48)
   08268CC28  48367738             b 0x829f4360
+
+; 08268CC30  Sys_ProfFrameSync  (qcommon/sys_profile.cpp:54)
+  08268CC30  4E800020             blr

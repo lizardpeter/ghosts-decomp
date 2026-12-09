@@ -14,6 +14,12 @@
   082A9A5B8  FDFE058E             mtfsf 0xff,f0
   082A9A5BC  4E800020             blr
 
+; 082A9A5C0  statfp  (<external>/bt/278379/vctools/crt/xb/xbox/fpctrl.asm:111)
+  082A9A5C0  FC00048E             mffs f0
+  082A9A5C4  D801FFF8             stfd f0,-0x8(r1)
+  082A9A5C8  8061FFFC             lwz r3,-0x4(r1)
+  082A9A5CC  4E800020             blr
+
 ; 082A9A5D0  _FPreset  (<external>/bt/278379/vctools/crt/xb/xbox/fpctrl.asm:138)
   082A9A5D0  FC00048E             mffs f0
   082A9A5D4  38600004             li r3,0x4

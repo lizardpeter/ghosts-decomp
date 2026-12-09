@@ -2,31 +2,109 @@
 
 // 082884328  CG_StartFxOnFXEnt  (fxents/FXEntity_client.cpp:13)
 
-void CG_StartFxOnFXEnt(void)
+void CG_StartFxOnFXEnt(undefined8 param_1,longlong param_2,undefined8 param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  ushort uVar1;
+  int iVar2;
+  undefined8 uVar3;
+  undefined1 auStack_60 [96];
+  
+  uVar3 = FUN_82a8cfd0();
+  AnglesToAxis(param_2 + 0xc,auStack_60);
+  uVar1 = *(ushort *)((int)param_2 + 0x20);
+  if (0x1ff < uVar1) {
+    MyAssertHandler(0xffffffff821cd4b8,0x13,0,0xffffffff821cd47c,uVar1,0x200);
+  }
+  iVar2 = *(int *)(&DAT_82c87f14 + (uint)*(ushort *)((int)param_2 + 0x20) * 4);
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff821cd4b8,0x15,0,0xffffffff82000bdc,0xffffffff82026680);
+  }
+  FX_SpawnOrientedEffectForClientEffect(0,iVar2,param_3,param_2,auStack_60,uVar3,param_4);
+  return;
 }
 
 
 // 0828843E8  CG_Fx  (fxents/FXEntity_client.cpp:28)
 
-void CG_Fx(void)
+void CG_Fx(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int iVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  
+  uVar2 = FUN_82a8cfd8();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821cd4b8,0x1d,0,0xffffffff82000bdc,0xffffffff821cd538);
+  }
+  iVar1 = (int)param_2;
+  if ((*(byte *)(iVar1 + 0x22) & 0x10) == 0) {
+    MyAssertHandler(0xffffffff821cd4b8,0x1e,0,0xffffffff82000bdc,0xffffffff82033d10);
+  }
+  if ((*(byte *)(iVar1 + 0x22) & 0x20) != 0) {
+    MyAssertHandler(0xffffffff821cd4b8,0x1f,0,0xffffffff82000bdc,0xffffffff821cd510);
+  }
+  if ((*(byte *)(iVar1 + 0x22) & 0x20) != 0) {
+    MyAssertHandler(0xffffffff821cd378,0x60,0,0xffffffff82000fd4,0xffffffff821cd3c8,
+                    0xffffffff821cd3ec);
+  }
+  if (*(int *)(iVar1 + 0x28) != *(int *)(iVar1 + 0x1c)) {
+    if (*(int *)(iVar1 + 0x2c) != 0) {
+      FX_ThroughWithEffect(0);
+      *(undefined4 *)(iVar1 + 0x2c) = 0;
+    }
+    uVar3 = FXEntity_GetTriggerTime(param_2);
+    uVar4 = FXEntity_GetTriggerTime(param_2);
+    CG_StartFxOnFXEnt(uVar2,param_2,uVar4,uVar3);
+  }
+  return;
 }
 
 
 // 082884858  CG_LoopFx  (fxents/FXEntity_client.cpp:47)
 
-void CG_LoopFx(void)
+void CG_LoopFx(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  float fVar1;
+  float *pfVar2;
+  float fVar3;
+  float fVar4;
+  float fVar5;
+  undefined8 uVar6;
+  int iVar7;
+  
+  uVar6 = FUN_82a8cfd8();
+  iVar7 = CG_GetLocalClientGlobals(0);
+  pfVar2 = (float *)param_2;
+  fVar1 = pfVar2[6];
+  if ((fVar1 != 0.0) &&
+     (fVar5 = pfVar2[2] - *(float *)(iVar7 + 0x164f8), fVar3 = *pfVar2 - *(float *)(iVar7 + 0x164f0)
+     , fVar4 = pfVar2[1] - *(float *)(iVar7 + 0x164f4),
+     fVar1 * fVar1 <= fVar4 * fVar4 + fVar3 * fVar3 + fVar5 * fVar5)) {
+    return;
+  }
+  if ((*(byte *)((int)pfVar2 + 0x22) & 0x20) == 0) {
+    MyAssertHandler(0xffffffff821cd378,0x54,0,0xffffffff82000fd4,0xffffffff821cd314,
+                    0xffffffff821cd334);
+  }
+  fVar1 = pfVar2[7];
+  if ((int)fVar1 < 1) {
+    MyAssertHandler(0xffffffff821cd4b8,0x3d,0,0xffffffff82000bdc,0xffffffff8202813c);
+  }
+  if (pfVar2[0xb] == 0.0) {
+    CG_StartFxOnFXEnt(uVar6,param_2,(ulonglong)DAT_82c9b27c,
+                      (ulonglong)DAT_82c9b27c + (ulonglong)(uint)fVar1);
+  }
+  if ((int)pfVar2[10] <= (int)DAT_82c9b27c) {
+    do {
+      FX_RetriggerEffect(0,pfVar2[0xb],pfVar2[10]);
+      pfVar2[10] = (float)((int)pfVar2[10] + (int)fVar1);
+    } while ((int)pfVar2[10] <= (int)DAT_82c9b27c);
+  }
+  return;
 }
 
 
@@ -36,7 +114,6 @@ void CG_FXEntitiesAddPacketEnt(uint param_1)
 
 {
   if (0x3ff < param_1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821cd428,0x19,0,0xffffffff82033950,param_1,0x400);
   }
   if (((&DAT_82c8a26a)[param_1 * 0x30] & 0x20) != 0) {
@@ -54,7 +131,6 @@ void CG_FXEntitiesShutdownEnt(int param_1)
 
 {
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821cd4b8,0x58,0,0xffffffff82000bdc,0xffffffff821cd538);
   }
   if (*(int *)(param_1 + 0x2c) != 0) {
@@ -72,7 +148,6 @@ undefined4 FXEntity_GetTriggerTime(int param_1)
 
 {
   if ((*(byte *)(param_1 + 0x22) & 0x20) != 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821cd378,0x60,0,0xffffffff82000fd4,0xffffffff821cd3c8,
                     0xffffffff821cd3ec);
   }
@@ -85,8 +160,25 @@ undefined4 FXEntity_GetTriggerTime(int param_1)
 void CG_FXEntitiesResetEnt(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  uint uVar1;
+  int iVar2;
+  
+  iVar2 = FUN_82a8cfdc();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff821cd4b8,0x68,0,0xffffffff82000bdc,0xffffffff821cd538);
+  }
+  if ((*(byte *)(iVar2 + 0x22) & 0x10) == 0) {
+    MyAssertHandler(0xffffffff821cd4b8,0x69,0,0xffffffff82000bdc,0xffffffff82033d10);
+  }
+  uVar1 = *(byte *)(iVar2 + 0x22) & 0xf;
+  if (uVar1 != *(uint *)(iVar2 + 0x24)) {
+    CG_FXEntitiesShutdownEnt(iVar2);
+    *(uint *)(iVar2 + 0x24) = uVar1;
+    *(undefined4 *)(iVar2 + 0x2c) = 0;
+    *(undefined4 *)(iVar2 + 0x28) = 0;
+    *(byte *)(iVar2 + 0x22) = *(byte *)(iVar2 + 0x22) | 0x10;
+  }
+  return;
 }
 
 
@@ -95,8 +187,36 @@ void CG_FXEntitiesResetEnt(void)
 void CG_SaveFXEntities(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  uint uVar1;
+  undefined8 uVar2;
+  int iVar3;
+  uint local_40;
+  undefined4 local_3c [15];
+  
+  uVar2 = FUN_82a8cfd0();
+  local_40 = 0;
+  do {
+    uVar1 = local_40;
+    if (0x3ff < local_40) {
+      MyAssertHandler(0xffffffff821cd428,0x19,0,0xffffffff82033950,local_40,0x400);
+    }
+    iVar3 = uVar1 * 0x30;
+    if (((&DAT_82c8a26a)[iVar3] & 0x10) != 0) {
+      if ((&DAT_82c8a274)[uVar1 * 0xc] == 0) {
+        local_3c[0] = 0xffffffff;
+      }
+      else {
+        local_3c[0] = FX_GetClientEffectIndex(0);
+      }
+      MemFile_WriteData(uVar2,4,&local_40);
+      MemFile_WriteData(uVar2,4,&DAT_82c8a270 + iVar3);
+      MemFile_WriteData(uVar2,4,local_3c);
+    }
+    local_40 = local_40 + 1;
+  } while ((int)local_40 < 0x400);
+  local_40 = 0xffffffff;
+  MemFile_WriteData(uVar2,4,&local_40);
+  return;
 }
 
 
@@ -113,16 +233,15 @@ void CG_LoadFXEntities(void)
   
   uVar2 = FUN_82a8cfcc();
   SaveMemory_LoadRead(&local_50,4,uVar2);
-  while( true ) {
-    if ((int)local_50 < 0) {
-      return;
-    }
+  while (-1 < (int)local_50) {
     if (0x3ff < (int)local_50) {
       Com_Error(1,0xffffffff821cd540,local_50,0x400);
     }
     uVar1 = local_50;
-    if (0x3ff < local_50) break;
-    SaveMemory_LoadRead(&DAT_82c8a270 + local_50 * 0x30,4,uVar2);
+    if (0x3ff < local_50) {
+      MyAssertHandler(0xffffffff821cd428,0x19,0,0xffffffff82033950,local_50,0x400);
+    }
+    SaveMemory_LoadRead(&DAT_82c8a270 + uVar1 * 0x30,4,uVar2);
     SaveMemory_LoadRead(local_4c,4,uVar2);
     if (local_4c[0] < 0) {
       (&DAT_82c8a274)[uVar1 * 0xc] = 0;
@@ -133,8 +252,7 @@ void CG_LoadFXEntities(void)
     }
     SaveMemory_LoadRead(&local_50,4,uVar2);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff821cd428,0x19,0,0xffffffff82033950,local_50,0x400);
+  return;
 }
 
 

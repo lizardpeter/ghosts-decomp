@@ -2,11 +2,28 @@
 
 // 08268BA98  GetPairValue  (qcommon/radiant_remote.cpp:61)
 
-void GetPairValue(void)
+undefined4 GetPairValue(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  undefined4 *puVar1;
+  undefined4 *puVar2;
+  int iVar3;
+  int iVar4;
+  
+  puVar2 = (undefined4 *)FUN_82a8cfd8();
+  iVar4 = 0;
+  puVar1 = puVar2;
+  if (0 < (int)puVar2[1]) {
+    do {
+      iVar3 = I_stricmp(param_2,puVar1[2]);
+      if (iVar3 == 0) {
+        return puVar2[iVar4 * 2 + 3];
+      }
+      iVar4 = iVar4 + 1;
+      puVar1 = puVar1 + 2;
+    } while (iVar4 < (int)puVar2[1]);
+  }
+  return 0;
 }
 
 
@@ -25,8 +42,26 @@ void RadiantLiveEnable(undefined1 param_1)
 void AddSavedCommand(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  uint uVar1;
+  undefined4 *puVar2;
+  int iVar3;
+  
+  puVar2 = (undefined4 *)FUN_82a8cfdc();
+  if (DAT_83c88dfd == '\0') {
+    if ((int)DAT_83c88e00 < 0x80) {
+      I_strncpyz((ulonglong)DAT_83c88e00 * 0x20c + -0x7c38de28,puVar2 + 2,0x200);
+      uVar1 = DAT_83c88e00;
+      iVar3 = DAT_83c88e00 * 0x20c;
+      *(undefined4 *)(&DAT_83c721d4 + iVar3) = puVar2[1];
+      DAT_83c88e00 = DAT_83c88e00 + 1;
+      *(undefined4 *)(&DAT_83c723d8 + iVar3) = puVar2[0x82];
+      (&DAT_83c721d0)[uVar1 * 0x83] = *puVar2;
+    }
+    else {
+      Com_Printf(5,0xffffffff820a9ef8);
+    }
+  }
+  return;
 }
 
 
@@ -88,11 +123,10 @@ undefined4 GetLiveUpdateId(int param_1)
   if (0 < DAT_83c88e04) {
     do {
       if (*piVar1 == param_1) {
-        if (0 < (int)(&DAT_83c719d4)[iVar3 * 4]) {
-          return (&DAT_83c719d4)[iVar3 * 4];
+        if ((int)(&DAT_83c719d4)[iVar3 * 4] < 1) {
+          MyAssertHandler(0xffffffff820a9f60,0xbc,0,0xffffffff82000bdc,0xffffffff820a9fb8);
         }
-                    /* WARNING: Subroutine does not return */
-        MyAssertHandler(0xffffffff820a9f60,0xbc,0,0xffffffff82000bdc,0xffffffff820a9fb8);
+        return (&DAT_83c719d4)[iVar3 * 4];
       }
       iVar3 = iVar3 + 1;
       piVar1 = piVar1 + 4;
@@ -188,11 +222,45 @@ void RadiantRemoteInit(void)
 
 // 08268BDD8  G_ProcessCameraCommand  (qcommon/radiant_remote.cpp:486)
 
-void G_ProcessCameraCommand(void)
+int G_ProcessCameraCommand(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int iVar1;
+  char *_Src;
+  char *_Src_00;
+  int iVar2;
+  float local_50;
+  undefined4 local_4c;
+  undefined4 local_48 [2];
+  undefined4 local_40;
+  undefined4 local_3c;
+  undefined4 local_38 [14];
+  
+  iVar1 = FUN_82a8cfd8();
+  if (*(int *)(DAT_82dba88c + 0x10) == 2) {
+    _Src = (char *)GetPairValue(iVar1,0xffffffff8202cafc);
+    _Src_00 = (char *)GetPairValue(iVar1,0xffffffff820909f0);
+    CL_GetFirstActiveLocalClient();
+    iVar2 = CG_GetLocalClientGlobals();
+    iVar1 = iVar2;
+    if (iVar2 != 0) {
+      if (_Src != (char *)0x0) {
+        iVar1 = sscanf(_Src,"%f %f %f",&local_40,&local_3c,local_38);
+      }
+      if (_Src_00 != (char *)0x0) {
+        iVar1 = sscanf(_Src_00,"%f %f %f",&local_50,&local_4c,local_48);
+      }
+      *(undefined4 *)(iVar2 + 0x263a8) = local_40;
+      *(undefined4 *)(iVar2 + 0x263ac) = local_3c;
+      *(undefined4 *)(iVar2 + 0x263b0) = local_38[0];
+      *(float *)(iVar2 + 0x263b4) = -local_50;
+      *(undefined4 *)(iVar2 + 0x263b8) = local_4c;
+      *(undefined4 *)(iVar2 + 0x263bc) = local_48[0];
+      *(undefined4 *)(iVar2 + 0x263cc) = 1;
+      *(undefined4 *)(iVar2 + 0x263c0) = 1;
+    }
+  }
+  return iVar1;
 }
 
 
@@ -273,7 +341,6 @@ void G_ProcessLightCommand(undefined8 param_1,undefined8 param_2)
       return;
     }
     if (_Src == (char *)0x0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff820a9f60,0x23e,0,0xffffffff82000bdc,0xffffffff820aa02c);
     }
     sscanf(_Src,"%d",&local_ac);
@@ -512,6 +579,53 @@ void G_ProcessRadiantCmd(int *param_1)
     }
   }
   return;
+}
+
+
+// 08268C590  G_ProcessRadiantCmds  (qcommon/radiant_remote.cpp:1580)
+
+undefined8 G_ProcessRadiantCmds(void)
+
+{
+  int iVar1;
+  int iVar2;
+  int *piVar3;
+  undefined1 auStack_a50 [2640];
+  
+  FUN_82a8cfcc();
+  if (DAT_83c88dfc != '\0') {
+    Sys_EnterCriticalSection(0x30);
+    iVar2 = 0;
+    if (0 < DAT_83c88df4) {
+      piVar3 = &DAT_83c858f0;
+      do {
+        iVar1 = *piVar3;
+        if (iVar1 != 2) {
+          Com_BeginParseSession(0xffffffff820aa0b0);
+          G_ParseSpawnVarsFromText(piVar3 + 2,auStack_a50);
+          Com_EndParseSession();
+          if (iVar1 == 0) {
+            G_ProcessCameraCommand(auStack_a50);
+          }
+          else if (iVar1 == 1) {
+            CL_GetFirstActiveLocalClient();
+            iVar1 = CG_GetLocalClientGlobals();
+            if (iVar1 != 0) {
+              *(undefined4 *)(iVar1 + 0x263c0) = 0;
+            }
+          }
+          else if (((iVar1 == 3) || (iVar1 == 4)) || (iVar1 == 5)) {
+            G_ProcessLightCommand(iVar1,auStack_a50);
+          }
+        }
+        iVar2 = iVar2 + 1;
+        piVar3 = piVar3 + 0x83;
+      } while (iVar2 < DAT_83c88df4);
+    }
+    DAT_83c88df4 = 0;
+    Sys_LeaveCriticalSection(0x30);
+  }
+  return 1;
 }
 
 

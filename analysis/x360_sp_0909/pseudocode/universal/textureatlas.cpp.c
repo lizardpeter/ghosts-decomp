@@ -30,7 +30,6 @@ void TextureAtlas_GetCoords_ByIndex_Pow2Bits
   uVar1 = 1 << (param_2 & 0x3f);
   uVar2 = 1 << (param_3 & 0x3f);
   if (((longlong)(int)uVar2 * (longlong)(int)uVar1 & 0xffffffffU) <= (uVar3 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821a1c38,0x1a,0,0xffffffff821a1c90,uVar3);
   }
   *param_5 = 1.0 / (float)uVar1;
@@ -54,25 +53,20 @@ void TextureAtlas_GetCoords_ByIndex_Pow2
   
   uVar3 = FUN_82a8cfc0();
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821a1c38,0x27,0,0xffffffff82000bdc,0xffffffff821a1da0);
   }
   if ((param_3 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821a1c38,0x28,0,0xffffffff82000bdc,0xffffffff821a1d8c);
   }
   if ((param_2 - 1 & param_2 & 0xffffffff) != 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821a1c38,0x29,0,0xffffffff82000bdc,0xffffffff821a1d70);
   }
   if ((param_3 - 1 & param_3 & 0xffffffff) != 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821a1c38,0x2a,0,0xffffffff82000bdc,0xffffffff821a1d54);
   }
   uVar1 = 1 << ((uint)param_2 & 0x3f);
   uVar2 = 1 << ((uint)param_3 & 0x3f);
   if (((longlong)(int)uVar2 * (longlong)(int)uVar1 & 0xffffffffU) <= (uVar3 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821a1c38,0x2b,0,0xffffffff821a1cf8,uVar3);
   }
   trapWord(6,param_2,0);
@@ -95,15 +89,12 @@ void TextureAtlas_GetCoords_ByIndex
   
   uVar1 = FUN_82a8cfc4();
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821a1c38,0x38,0,0xffffffff82000bdc,0xffffffff821a1e0c);
   }
   if ((param_3 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821a1c38,0x39,0,0xffffffff82000bdc,0xffffffff821a1dfc);
   }
   if (((longlong)(int)param_2 * (longlong)(int)param_3 & 0xffffffffU) <= (uVar1 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821a1c38,0x3a,0,0xffffffff821a1db8,uVar1);
   }
   trapWord(6,param_2,0);
@@ -128,7 +119,6 @@ void TextureAtlas_GetCoords_ByPercent
   
   dVar1 = (double)FUN_82a8cfcc();
   if (dVar1 < 0.0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821a1c38,0x46,0,0xffffffff82000bdc,0xffffffff821a1e1c);
   }
   if (dVar1 < 1.0) {

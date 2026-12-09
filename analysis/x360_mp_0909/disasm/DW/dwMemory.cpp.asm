@@ -29,6 +29,61 @@ LAB_82a20664:
   082A2066C  7D8803A6             mtspr LR,r12
   082A20670  4E800020             blr
 
+; 082A20678  DW_AlignedAllocate  (DW/dwMemory.cpp:55)
+  082A20678  7D8802A6             mfspr r12,LR
+  082A2067C  4825DEB1             bl 0x82c7e52c
+  082A20680  9421FF90             stwu r1,-0x70(r1)
+  082A20684  7C7F1B78             or r31,r3,r3
+  082A20688  7C9D2378             or r29,r4,r4
+  082A2068C  2B030000             cmplwi cr6,r3,0x0
+  082A20690  409A0008             bne cr6,0x82a20698
+  082A20694  3BE00001             li r31,0x1
+LAB_82a20698:
+  082A20698  38600023             li r3,0x23
+  082A2069C  4BF26815             bl 0x82946eb0
+  082A206A0  3D608497             lis r11,-0x7b69
+  082A206A4  38C00000             li r6,0x0
+  082A206A8  3BCB8988             subi r30,r11,0x7678
+  082A206AC  7FA5EB78             or r5,r29,r29
+  082A206B0  7FC3F378             or r3,r30,r30
+  082A206B4  7FE4FB78             or r4,r31,r31
+  082A206B8  4BF12359             bl 0x82932a10
+  082A206BC  7C7F1B78             or r31,r3,r3
+  082A206C0  2B030000             cmplwi cr6,r3,0x0
+  082A206C4  409A001C             bne cr6,0x82a206e0
+  082A206C8  3D608223             lis r11,-0x7ddd
+  082A206CC  388B0740             addi r4,r11,0x740
+  082A206D0  4BD49819             bl 0x82769ee8
+  082A206D4  7FC3F378             or r3,r30,r30
+  082A206D8  4BF12111             bl 0x829327e8
+  082A206DC  48000020             b 0x82a206fc
+LAB_82a206e0:
+  082A206E0  7FE3FB78             or r3,r31,r31
+  082A206E4  4BF1100D             bl 0x829316f0
+  082A206E8  3D60849A             lis r11,-0x7b66
+  082A206EC  814B89C0             lwz r10,-0x7640(r11)
+  082A206F0  7F0A1840             cmplw cr6,r10,r3
+  082A206F4  40980008             bge cr6,0x82a206fc
+  082A206F8  906B89C0             stw r3,-0x7640(r11)
+LAB_82a206fc:
+  082A206FC  38600023             li r3,0x23
+  082A20700  4BF26819             bl 0x82946f18
+  082A20704  2B1F0000             cmplwi cr6,r31,0x0
+  082A20708  409A0018             bne cr6,0x82a20720
+  082A2070C  3D608223             lis r11,-0x7ddd
+  082A20710  38A00049             li r5,0x49
+  082A20714  388B0668             addi r4,r11,0x668
+  082A20718  3860000C             li r3,0xc
+  082A2071C  4BF5C2C5             bl 0x8297c9e0
+LAB_82a20720:
+  082A20720  7FE3FB78             or r3,r31,r31
+  082A20724  38210070             addi r1,r1,0x70
+  082A20728  4825DE54             b 0x82c7e57c
+
+; 082A20730  DW_Allocate  (DW/dwMemory.cpp:81)
+  082A20730  38800004             li r4,0x4
+  082A20734  4BFFFF44             b 0x82a20678
+
 ; 082A204A0  DW_Deallocate  (DW/dwMemory.cpp:87)
   082A204A0  7D8802A6             mfspr r12,LR
   082A204A4  9181FFF8             stw r12,-0x8(r1)
@@ -55,6 +110,59 @@ LAB_82a204dc:
 ; 082A20738  DW_AlignedReallocate  (DW/dwMemory.cpp:100)
   082A20738  7D8802A6             mfspr r12,LR
   082A2073C  4825DDED             bl 0x82c7e528
+  082A20740  9421FF80             stwu r1,-0x80(r1)
+  082A20744  7C7D1B78             or r29,r3,r3
+  082A20748  7C9F2378             or r31,r4,r4
+  082A2074C  7CBC2B78             or r28,r5,r5
+  082A20750  2B040000             cmplwi cr6,r4,0x0
+  082A20754  409A0008             bne cr6,0x82a2075c
+  082A20758  3BE00001             li r31,0x1
+LAB_82a2075c:
+  082A2075C  38600023             li r3,0x23
+  082A20760  4BF26751             bl 0x82946eb0
+  082A20764  3D608497             lis r11,-0x7b69
+  082A20768  38E00000             li r7,0x0
+  082A2076C  3BCB8988             subi r30,r11,0x7678
+  082A20770  7F86E378             or r6,r28,r28
+  082A20774  7FC3F378             or r3,r30,r30
+  082A20778  7FE5FB78             or r5,r31,r31
+  082A2077C  7FA4EB78             or r4,r29,r29
+  082A20780  4BF12911             bl 0x82933090
+  082A20784  7C7F1B78             or r31,r3,r3
+  082A20788  2B030000             cmplwi cr6,r3,0x0
+  082A2078C  409A001C             bne cr6,0x82a207a8
+  082A20790  3D608223             lis r11,-0x7ddd
+  082A20794  388B0740             addi r4,r11,0x740
+  082A20798  4BD49751             bl 0x82769ee8
+  082A2079C  7FC3F378             or r3,r30,r30
+  082A207A0  4BF12049             bl 0x829327e8
+  082A207A4  48000020             b 0x82a207c4
+LAB_82a207a8:
+  082A207A8  7FE3FB78             or r3,r31,r31
+  082A207AC  4BF10F45             bl 0x829316f0
+  082A207B0  3D60849A             lis r11,-0x7b66
+  082A207B4  814B89C0             lwz r10,-0x7640(r11)
+  082A207B8  7F0A1840             cmplw cr6,r10,r3
+  082A207BC  40980008             bge cr6,0x82a207c4
+  082A207C0  906B89C0             stw r3,-0x7640(r11)
+LAB_82a207c4:
+  082A207C4  38600023             li r3,0x23
+  082A207C8  4BF26751             bl 0x82946f18
+  082A207CC  2B1F0000             cmplwi cr6,r31,0x0
+  082A207D0  409A0018             bne cr6,0x82a207e8
+  082A207D4  3D608223             lis r11,-0x7ddd
+  082A207D8  38A00076             li r5,0x76
+  082A207DC  388B0668             addi r4,r11,0x668
+  082A207E0  3860000C             li r3,0xc
+  082A207E4  4BF5C1FD             bl 0x8297c9e0
+LAB_82a207e8:
+  082A207E8  7FE3FB78             or r3,r31,r31
+  082A207EC  38210080             addi r1,r1,0x80
+  082A207F0  4825DD88             b 0x82c7e578
+
+; 082A207F8  DW_Reallocate  (DW/dwMemory.cpp:126)
+  082A207F8  38A00004             li r5,0x4
+  082A207FC  4BFFFF3C             b 0x82a20738
 
 ; 082A20800  DW_InitMemoryFuncs  (DW/dwMemory.cpp:170)
   082A20800  7D8802A6             mfspr r12,LR
@@ -180,7 +288,26 @@ LAB_82a20598:
   082A205B4  886B89C4             lbz r3,-0x763c(r11)
   082A205B8  4E800020             blr
 
+; 082A205C0  DW_GetHeap  (DW/dwMemory.cpp:242)
+  082A205C0  3D608497             lis r11,-0x7b69
+  082A205C4  386B8988             subi r3,r11,0x7678
+  082A205C8  4E800020             blr
+
 ; 082A205D0  DW_GetHeapRegion  (DW/dwMemory.cpp:249)
   082A205D0  3D60849A             lis r11,-0x7b66
   082A205D4  386B89B0             subi r3,r11,0x7650
   082A205D8  4E800020             blr
+
+; 082A205E0  DW_PrintOneLineMemStats  (DW/dwMemory.cpp:257)
+  082A205E0  3D608497             lis r11,-0x7b69
+  082A205E4  3D40849A             lis r10,-0x7b66
+  082A205E8  38AB8988             subi r5,r11,0x7678
+  082A205EC  3C808223             lis r4,-0x7ddd
+  082A205F0  38600010             li r3,0x10
+  082A205F4  388406D0             addi r4,r4,0x6d0
+  082A205F8  810A89C0             lwz r8,-0x7640(r10)
+  082A205FC  81250024             lwz r9,0x24(r5)
+  082A20600  80E50010             lwz r7,0x10(r5)
+  082A20604  80C50018             lwz r6,0x18(r5)
+  082A20608  80A50020             lwz r5,0x20(r5)
+  082A2060C  4BD498DC             b 0x82769ee8

@@ -2,10 +2,82 @@
 
 // 082CAD680  ctr_start  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtomcrypt-1.17/src/modes/ctr/ctr_start.c:37)
 
-void ctr_start(void)
+undefined8
+ctr_start(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,undefined8 param_5,
+         ulonglong param_6,longlong param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e508();
+  int *piVar1;
+  uint uVar2;
+  ulonglong uVar3;
+  undefined8 uVar4;
+  char cVar5;
+  uint uVar6;
+  int iVar7;
+  int iVar8;
+  
+  uVar3 = FUN_82c7e508();
+  uVar4 = cipher_is_valid();
+  if ((int)uVar4 == 0) {
+    uVar6 = (uint)param_6 & 0xff;
+    if ((param_6 & 0xff) == 0) {
+      uVar6 = *(uint *)(&DAT_84dba2b0 + (int)((uVar3 + (uVar3 & 0x7fffffff) * 2 & 0xffffffff) << 5))
+      ;
+    }
+    piVar1 = (int *)param_7;
+    piVar1[4] = uVar6;
+    iVar8 = (int)((uVar3 + (uVar3 & 0x7fffffff) * 2 & 0x7ffffff) << 5);
+    if (*(int *)(&DAT_84dba2b0 + iVar8) < (int)uVar6) {
+      uVar4 = 0x10;
+    }
+    else {
+      uVar2 = (uint)param_6 & 0x1000;
+      if (uVar2 == 0x1000) {
+        piVar1[4] = *(int *)(&DAT_84dba2b0 + iVar8) - uVar6;
+      }
+      uVar4 = (**(code **)(&DAT_84dba2b8 + iVar8))(param_3,param_4,param_5,param_7 + 0x114);
+      if ((int)uVar4 == 0) {
+        iVar8 = *(int *)(&DAT_84dba2b0 + iVar8);
+        *piVar1 = (int)uVar3;
+        iVar7 = 0;
+        piVar1[2] = 0;
+        piVar1[3] = uVar2;
+        piVar1[1] = iVar8;
+        if (0 < iVar8) {
+          do {
+            *(undefined1 *)((int)piVar1 + iVar7 + 0x14) = *(undefined1 *)(iVar7 + param_2);
+            iVar7 = iVar7 + 1;
+          } while (iVar7 < piVar1[1]);
+        }
+        if ((param_6 & 0x2000) != 0) {
+          if (piVar1[3] == 0) {
+            iVar8 = 0;
+            if (0 < piVar1[4]) {
+              do {
+                cVar5 = *(char *)((int)piVar1 + iVar8 + 0x14) + '\x01';
+                *(char *)((int)piVar1 + iVar8 + 0x14) = cVar5;
+                if (cVar5 != '\0') break;
+                iVar8 = iVar8 + 1;
+              } while (iVar8 < piVar1[4]);
+            }
+          }
+          else {
+            iVar8 = piVar1[1] + -1;
+            if (piVar1[4] <= iVar8) {
+              do {
+                cVar5 = *(char *)((int)piVar1 + iVar8 + 0x14) + '\x01';
+                *(char *)((int)piVar1 + iVar8 + 0x14) = cVar5;
+                if (cVar5 != '\0') break;
+                iVar8 = iVar8 + -1;
+              } while (piVar1[4] <= iVar8);
+            }
+          }
+        }
+        uVar4 = (**(code **)(&DAT_84dba2bc + *piVar1 * 0x60))
+                          (param_7 + 0x14,param_7 + 0x94,param_7 + 0x114);
+      }
+    }
+  }
+  return uVar4;
 }
 

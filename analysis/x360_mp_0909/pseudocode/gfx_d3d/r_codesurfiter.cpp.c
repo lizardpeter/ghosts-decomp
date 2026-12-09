@@ -5,7 +5,21 @@
 void GfxCodeSurfIter__SkipToNextDrawGroup(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int iVar1;
+  uint uVar2;
+  uint *puVar3;
+  int *piVar4;
+  
+  puVar3 = (uint *)FUN_82c7e524();
+  iVar1 = *(int *)*puVar3;
+  do {
+    if (puVar3[1] <= *puVar3) {
+      MyAssertHandler(0xffffffff82242d30,0x4d,0,0xffffffff82000c0c,0xffffffff82242d8c);
+    }
+    uVar2 = *puVar3;
+    piVar4 = (int *)(uVar2 + 0x14);
+    *puVar3 = (uint)piVar4;
+  } while ((uVar2 + 0x14 != puVar3[1]) && (*piVar4 == iVar1));
+  return;
 }
 

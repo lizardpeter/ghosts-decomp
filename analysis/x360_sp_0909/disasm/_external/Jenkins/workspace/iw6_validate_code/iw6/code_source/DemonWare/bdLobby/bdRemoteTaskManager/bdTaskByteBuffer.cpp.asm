@@ -3,10 +3,61 @@
 ; 082A7CC30  bdTaskByteBuffer::bdTaskByteBuffer  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdRemoteTaskManager/bdTaskByteBuffer.cpp:44)
   082A7CC30  7D8802A6             mfspr r12,LR
   082A7CC34  480103A9             bl 0x82a8cfdc
+  082A7CC38  3BE1FF90             subi r31,r1,0x70
+  082A7CC3C  9421FF90             stwu r1,-0x70(r1)
+  082A7CC40  7C9D2378             or r29,r4,r4
+  082A7CC44  907F0084             stw r3,0x84(r31)
+  082A7CC48  38800000             li r4,0x0
+  082A7CC4C  7C7E1B78             or r30,r3,r3
+  082A7CC50  4BFEA269             bl 0x82a66eb8
+  082A7CC54  3D408225             lis r10,-0x7ddb
+  082A7CC58  39600000             li r11,0x0
+  082A7CC5C  394ABC4C             subi r10,r10,0x43b4
+  082A7CC60  917E001C             stw r11,0x1c(r30)
+  082A7CC64  7FC3F378             or r3,r30,r30
+  082A7CC68  915E0000             stw r10,0x0(r30)
+  082A7CC6C  7FA4EB78             or r4,r29,r29
+  082A7CC70  917E0020             stw r11,0x20(r30)
+  082A7CC74  917E0024             stw r11,0x24(r30)
+  082A7CC78  917E0028             stw r11,0x28(r30)
+  082A7CC7C  4BFFFF35             bl 0x82a7cbb0
+  082A7CC80  7FC3F378             or r3,r30,r30
+  082A7CC84  383F0070             addi r1,r31,0x70
+  082A7CC88  480103A4             b 0x82a8d02c
 
 ; 082A7CD10  bdTaskByteBuffer::bdTaskByteBuffer  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdRemoteTaskManager/bdTaskByteBuffer.cpp:54)
   082A7CD10  7D8802A6             mfspr r12,LR
   082A7CD14  480102C5             bl 0x82a8cfd8
+  082A7CD18  3BE1FF80             subi r31,r1,0x80
+  082A7CD1C  9421FF80             stwu r1,-0x80(r1)
+  082A7CD20  7C9D2378             or r29,r4,r4
+  082A7CD24  907F0094             stw r3,0x94(r31)
+  082A7CD28  7CBC2B78             or r28,r5,r5
+  082A7CD2C  38A00000             li r5,0x0
+  082A7CD30  38800000             li r4,0x0
+  082A7CD34  7C7E1B78             or r30,r3,r3
+  082A7CD38  4BFFD619             bl 0x82a7a350
+  082A7CD3C  3D408225             lis r10,-0x7ddb
+  082A7CD40  39600000             li r11,0x0
+  082A7CD44  394ABC4C             subi r10,r10,0x43b4
+  082A7CD48  917E001C             stw r11,0x1c(r30)
+  082A7CD4C  2B1D0000             cmplwi cr6,r29,0x0
+  082A7CD50  915E0000             stw r10,0x0(r30)
+  082A7CD54  917E0020             stw r11,0x20(r30)
+  082A7CD58  917E0024             stw r11,0x24(r30)
+  082A7CD5C  917E0028             stw r11,0x28(r30)
+  082A7CD60  419A0020             beq cr6,0x82a7cd80
+  082A7CD64  7F84E378             or r4,r28,r28
+  082A7CD68  7FC3F378             or r3,r30,r30
+  082A7CD6C  4BFFFE45             bl 0x82a7cbb0
+  082A7CD70  7F85E378             or r5,r28,r28
+  082A7CD74  7FA4EB78             or r4,r29,r29
+  082A7CD78  807E000C             lwz r3,0xc(r30)
+  082A7CD7C  48010885             bl 0x82a8d600
+LAB_82a7cd80:
+  082A7CD80  7FC3F378             or r3,r30,r30
+  082A7CD84  383F0080             addi r1,r31,0x80
+  082A7CD88  480102A0             b 0x82a8d028
 
 ; 082A7CB10  bdTaskByteBuffer::~bdTaskByteBuffer  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdRemoteTaskManager/bdTaskByteBuffer.cpp:63)
   082A7CB10  7D8802A6             mfspr r12,LR
@@ -82,6 +133,7 @@ LAB_82a7cdf8:
   082A7CAAC  38A00000             li r5,0x0
   082A7CAB0  3880005F             li r4,0x5f
   082A7CAB4  4BCD4655             bl 0x82751108
+  082A7CAB8  2B1F0005             cmplwi cr6,r31,0x5
 LAB_82a7cabc:
   082A7CABC  41980008             blt cr6,0x82a7cac4
   082A7CAC0  3BE00005             li r31,0x5

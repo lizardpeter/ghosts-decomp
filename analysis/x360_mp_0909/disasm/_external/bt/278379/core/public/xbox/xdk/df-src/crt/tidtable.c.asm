@@ -106,6 +106,61 @@ LAB_82c884d4:
 ; 082C88510  _getptd_noexit  (<external>/bt/278379/core/public/xbox/xdk/df-src/crt/tidtable.c:291)
   082C88510  7D8802A6             mfspr r12,LR
   082C88514  4BFF6019             bl 0x82c7e52c
+  082C88518  9421FF90             stwu r1,-0x70(r1)
+  082C8851C  4BF5236D             bl 0x82bda888
+  082C88520  3FC082E1             lis r30,-0x7d1f
+  082C88524  7C7D1B78             or r29,r3,r3
+  082C88528  807E7F50             lwz r3,0x7f50(r30)
+  082C8852C  48031F91             bl 0x82cba4bc
+  082C88530  7C7F1B79             or. r31,r3,r3
+  082C88534  4082008C             bne 0x82c885c0
+  082C88538  38800001             li r4,0x1
+  082C8853C  807E7F50             lwz r3,0x7f50(r30)
+  082C88540  48031F8D             bl 0x82cba4cc
+  082C88544  2C030000             cmpwi r3,0x0
+  082C88548  41820088             beq 0x82c885d0
+  082C8854C  388000C4             li r4,0xc4
+  082C88550  38600001             li r3,0x1
+  082C88554  4BCE7595             bl 0x8296fae8
+  082C88558  7C7F1B79             or. r31,r3,r3
+  082C8855C  807E7F50             lwz r3,0x7f50(r30)
+  082C88560  41820054             beq 0x82c885b4
+  082C88564  7FE4FB78             or r4,r31,r31
+  082C88568  48031F65             bl 0x82cba4cc
+  082C8856C  2C030000             cmpwi r3,0x0
+  082C88570  41820034             beq 0x82c885a4
+  082C88574  3D60822C             lis r11,-0x7dd4
+  082C88578  39400000             li r10,0x0
+  082C8857C  396BC700             subi r11,r11,0x3900
+  082C88580  39200001             li r9,0x1
+  082C88584  915F0008             stw r10,0x8(r31)
+  082C88588  917F005C             stw r11,0x5c(r31)
+  082C8858C  913F0014             stw r9,0x14(r31)
+  082C88590  4BF51A29             bl 0x82bd9fb8
+  082C88594  3960FFFF             li r11,-0x1
+  082C88598  907F0000             stw r3,0x0(r31)
+  082C8859C  917F0004             stw r11,0x4(r31)
+  082C885A0  48000030             b 0x82c885d0
+LAB_82c885a4:
+  082C885A4  7FE3FB78             or r3,r31,r31
+  082C885A8  4BCE75C1             bl 0x8296fb68
+  082C885AC  3BE00000             li r31,0x0
+  082C885B0  48000020             b 0x82c885d0
+LAB_82c885b4:
+  082C885B4  38800000             li r4,0x0
+  082C885B8  48031F15             bl 0x82cba4cc
+  082C885BC  48000014             b 0x82c885d0
+LAB_82c885c0:
+  082C885C0  397FFFFF             subi r11,r31,0x1
+  082C885C4  216B0000             subfic r11,r11,0x0
+  082C885C8  7D6B5910             subfe r11,r11,r11
+  082C885CC  7D7FF838             and r31,r11,r31
+LAB_82c885d0:
+  082C885D0  7FA3EB78             or r3,r29,r29
+  082C885D4  4BF58645             bl 0x82be0c18
+  082C885D8  7FE3FB78             or r3,r31,r31
+  082C885DC  38210070             addi r1,r1,0x70
+  082C885E0  4BFF5F9C             b 0x82c7e57c
 
 ; 082C885E8  _getptd  (<external>/bt/278379/core/public/xbox/xdk/df-src/crt/tidtable.c:376)
   082C885E8  7D8802A6             mfspr r12,LR

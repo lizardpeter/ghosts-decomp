@@ -6,7 +6,43 @@ BOOL SetFilePointerEx(HANDLE hFile,LARGE_INTEGER liDistanceToMove,PLARGE_INTEGER
                      DWORD dwMoveMethod)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4(hFile,liDistanceToMove.QuadPart,lpNewFilePointer,dwMoveMethod);
+  undefined8 uVar1;
+  int iVar2;
+  ulonglong uVar3;
+  ulonglong uVar4;
+  LARGE_INTEGER local_80;
+  undefined1 auStack_78 [8];
+  undefined1 auStack_70 [40];
+  LARGE_INTEGER local_48;
+  
+  uVar4 = (ulonglong)(int)dwMoveMethod;
+  uVar3 = (ulonglong)(int)lpNewFilePointer;
+  uVar1 = FUN_82a8cfd4(hFile);
+  if ((uVar4 & 0xffffffff) != 0) {
+    if (((uVar4 & 0xffffffff) == 1) || (2 < (uVar4 & 0xffffffff))) {
+      iVar2 = (**(code **)(PTR_DAT_82c07620 + 0x20))(uVar1,auStack_78,&local_80,8,0xe);
+      local_48 = local_80;
+    }
+    else {
+      iVar2 = (**(code **)(PTR_DAT_82c07620 + 0x20))(uVar1,auStack_78,auStack_70,0x38,0x22);
+    }
+    if (iVar2 < 0) goto LAB_829f6660;
+    liDistanceToMove.s = local_48.s + liDistanceToMove.s;
+  }
+  local_80 = liDistanceToMove;
+  if ((longlong)liDistanceToMove < 0) {
+    RtlSetLastError(0x83);
+    return 0;
+  }
+  iVar2 = (**(code **)(PTR_DAT_82c07620 + 0x24))(uVar1,auStack_78,&local_80,8,0xe);
+  if (-1 < iVar2) {
+    if ((uVar3 & 0xffffffff) != 0) {
+      *(LARGE_INTEGER *)uVar3 = local_80;
+    }
+    return 1;
+  }
+LAB_829f6660:
+  RtlSetLastNTError();
+  return 0;
 }
 

@@ -52,11 +52,72 @@ bool _LOW_PRI_STATS__SetLastLowPriFenceOfYield(longlong param_1,int param_2)
 
 // 082BCAE60  D3DDevice_InsertYieldPoint  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/lowpri.cpp:360)
 
-void D3DDevice_InsertYieldPoint(void)
+undefined8 D3DDevice_InsertYieldPoint(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined4 *puVar1;
+  int iVar2;
+  int iVar3;
+  bool bVar4;
+  longlong lVar5;
+  uint uVar7;
+  longlong lVar6;
+  uint *puVar8;
+  char in_RESERVE;
+  byte bVar9;
+  undefined4 local_40;
+  int local_3c;
+  undefined4 local_30;
+  uint local_2c;
+  undefined4 local_28;
+  
+  lVar5 = FUN_82c7e52c();
+  iVar3 = (int)lVar5;
+  bVar4 = (*(uint *)(iVar3 + 0x55cc) & 0x80000000) == 0;
+  bVar9 = bVar4 << 1;
+  local_40 = 0x10008c;
+  local_3c = iVar3;
+  if (!bVar4) {
+    PIXAddPixOpWithData(0x90008c,0,0);
+  }
+  uVar7 = *(uint *)(iVar3 + 0x30);
+  if (*(uint *)(iVar3 + 0x38) < uVar7) {
+    uVar7 = D3D__CDevice__KickOff(lVar5);
+  }
+  *(undefined4 *)(uVar7 + 4) = 0xc0006000;
+  *(undefined4 *)(uVar7 + 8) = 0xffffffff;
+  *(undefined4 *)(uVar7 + 0xc) = 0xc0006200;
+  *(undefined4 *)(uVar7 + 0x10) = 0xffffffff;
+  *(undefined4 *)(uVar7 + 0x14) = 0xc0006100;
+  *(undefined4 *)(uVar7 + 0x18) = 0;
+  *(undefined4 *)(uVar7 + 0x1c) = 0xc0006300;
+  puVar1 = (undefined4 *)(uVar7 + 0x20);
+  *puVar1 = 0;
+  iVar2 = *(int *)(&DAT_00003bf8 + iVar3);
+  *(undefined4 **)(iVar3 + 0x30) = puVar1;
+  if (puVar1 != (undefined4 *)(iVar2 + -4)) {
+    D3D__CDevice__KickOff(lVar5);
+  }
+  lVar6 = D3DDevice_GetNumPasses(lVar5);
+  do {
+    puVar8 = (uint *)(lVar5 + 0x6068);
+    if (in_RESERVE != '\0') {
+      uVar7 = storeWordConditionalIndexed(lVar6 + (ulonglong)*puVar8,0,lVar5 + 0x6068);
+      *puVar8 = uVar7;
+      bVar9 = 2;
+    }
+  } while (!(bool)(bVar9 >> 1 & 1));
+  *(byte *)(iVar3 + 0x2b40) = *(byte *)(iVar3 + 0x2b40) | 8;
+  local_30 = 0x90000000;
+  local_2c = (uint)((((ulonglong)*(uint *)(iVar3 + 0x6004) & 0xfffe) << 0x10 | param_2 & 0x7f) << 1)
+             | 0x1200 | local_2c & 0x801;
+  if (((param_3 & 1) != 0) && (*(int *)(iVar3 + 0x424c) != 0)) {
+    local_28 = *(undefined4 *)(iVar3 + 0x425c);
+    local_2c = local_2c | 0x800;
+  }
+  D3D__CDevice__QueueCommands(lVar5,&local_30,1,4,1,1);
+  D3D__GPUTimingMarkerFull___GPUTimingMarkerFull(&local_40);
+  return 0;
 }
 
 
@@ -237,11 +298,48 @@ undefined8 D3D__ProcessLowPriBlockOnFence(int param_1,int param_2)
 
 // 082BCAB58  D3D::LowPriSetGprAllocation  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/lowpri.cpp:890)
 
-void D3D__LowPriSetGprAllocation(void)
+void D3D__LowPriSetGprAllocation(undefined8 param_1,undefined8 param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int iVar1;
+  int iVar2;
+  undefined4 local_70;
+  undefined4 local_6c;
+  undefined4 local_68;
+  undefined4 local_64;
+  uint local_60;
+  undefined4 local_5c;
+  undefined4 local_58;
+  uint local_54;
+  undefined4 local_50;
+  undefined4 local_4c;
+  uint local_48;
+  undefined4 local_44;
+  undefined4 local_40;
+  
+  iVar2 = FUN_82c7e524();
+  if ((0xf < (param_3 & 0xffffffff)) && ((param_3 & 0xffffffff) < 0x71)) {
+    iVar1 = (int)param_2;
+    local_64 = *(undefined4 *)(iVar1 + 0x3784);
+    local_4c = *(undefined4 *)(iVar1 + 0x3b8c);
+    local_58 = *(undefined4 *)((int)((param_3 & 0xffffffff) << 3) + iVar1 + 0x378c);
+    local_68 = 0xc0013f00;
+    local_60 = *(uint *)(iVar1 + 0x3780) & 0xffffff;
+    local_70 = 0x57e;
+    local_54 = *(uint *)((int)((param_3 + 0x6f1 & 0xffffffff) << 3) + iVar1) & 0xffffff;
+    local_6c = 0x10019;
+    local_48 = *(uint *)(iVar1 + 0x3b88) & 0xffffff;
+    local_5c = 0xc0013f00;
+    local_50 = 0xc0013f00;
+    local_44 = 0x57e;
+    local_40 = 0x1001a;
+    if ((param_3 & 0xffffffff) != (ulonglong)*(uint *)(iVar2 + 0x188)) {
+      D3D__CDevice__AddCommandsToPrimaryBuffer(param_2,&local_70,0xd);
+      *(int *)(iVar2 + 0x188) = (int)param_3;
+      *(undefined4 *)(iVar1 + 0x2cf0) = 0;
+    }
+  }
+  return;
 }
 
 
@@ -264,23 +362,236 @@ void D3D__LowPriPrbWriteTimestamp(undefined8 param_1,uint param_2)
 }
 
 
-// 082BCB530  D3D::ExecutePendingSave  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/lowpri.cpp:1048)
+// 082BCB430  D3D::ExecuteLowPriCommandBuffer  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/lowpri.cpp:951)
 
-void D3D__ExecutePendingSave(void)
+void D3D__ExecuteLowPriCommandBuffer
+               (undefined8 param_1,undefined8 param_2,longlong param_3,int *param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  uint uVar1;
+  int iVar2;
+  int iVar3;
+  int *piVar4;
+  undefined4 local_40;
+  int local_3c;
+  undefined4 local_38;
+  int local_34;
+  
+  iVar3 = FUN_82c7e524();
+  uVar1 = (uint)param_4[4] >> 0x17 & 0x7f;
+  if ((0xf < uVar1) && (uVar1 < 0x7f)) {
+    D3D__LowPriSetGprAllocation(iVar3,param_2);
+  }
+  local_3c = *param_4;
+  local_34 = param_4[1];
+  local_40 = 0x57b;
+  local_38 = 0xc0006300;
+  D3D__CDevice__AddCommandsToPrimaryBuffer(param_2,&local_40,4);
+  if (param_4[3] != 0) {
+    D3D__LowPriPrbWriteTimestamp(param_2);
+  }
+  piVar4 = *(int **)(*param_4 + 0x74);
+  *(undefined4 *)((int)param_2 + 0x2cf0) = 0;
+  do {
+    D3D__CDevice__AddCallsToPrimaryBuffer(param_2,piVar4 + 2,piVar4[1]);
+    piVar4 = (int *)*piVar4;
+  } while (piVar4 != (int *)0x0);
+  if ((ulonglong)(uint)param_4[3] != 0) {
+    D3D__LowPriPrbWriteTimestamp(param_2,(ulonglong)(uint)param_4[3] + 4);
+    *(undefined4 *)((int)param_2 + 0x2cf0) = 1;
+  }
+  iVar2 = (int)((param_3 + 100U & 0xffffffff) << 2);
+  *(int *)(iVar2 + iVar3) = *(int *)(iVar2 + iVar3) + 1;
+  *(int *)(iVar3 + 0x18c) = (int)param_3;
+  return;
+}
+
+
+// 082BCAC40  D3D::FinishExecutingLowPriSubmission  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/lowpri.cpp:1014)
+
+void D3D__FinishExecutingLowPriSubmission(undefined8 param_1,int param_2,int param_3)
+
+{
+  undefined4 local_30;
+  undefined4 local_2c;
+  undefined4 local_28;
+  undefined4 local_24;
+  
+  local_30 = 0x57e;
+  local_28 = 0x57b;
+  local_2c = 0x1004e;
+  local_24 = 0;
+  D3D__CDevice__AddCommandsToPrimaryBuffer(param_2,&local_30,4);
+  param_2 = param_3 * 0x24 + param_2;
+  *(undefined4 *)(param_2 + 0x5ffc) = *(undefined4 *)(param_2 + 0x6000);
+  return;
+}
+
+
+// 082BCB530  D3D::ExecutePendingSave  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/lowpri.cpp:1048)
+
+void D3D__ExecutePendingSave(undefined8 param_1,undefined8 param_2,ulonglong param_3)
+
+{
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  uint uVar5;
+  ulonglong uVar6;
+  int iVar7;
+  
+  iVar3 = FUN_82c7e520();
+  uVar6 = (ulonglong)*(uint *)(iVar3 + 0x1a0);
+  if (uVar6 != (param_3 & 0xffffffff)) {
+    uVar5 = *(uint *)(iVar3 + 0x1a4);
+    iVar2 = *(uint *)(iVar3 + 0x1a0) * 0x24 + (int)param_2;
+    do {
+      iVar1 = *(int *)(iVar2 + 0x5ff4);
+      iVar4 = (*(uint *)(iVar2 + 0x6004) & uVar5) * 0x1c;
+      iVar7 = iVar4 + iVar1;
+      if (*(int *)(iVar4 + iVar1) != 0) {
+        D3D__ExecuteLowPriCommandBuffer(iVar3,param_2,uVar6,iVar7);
+      }
+      uVar5 = uVar5 + 1;
+    } while ((*(uint *)(iVar7 + 0x18) & 0x20000000) == 0);
+  }
+  *(undefined4 *)(iVar3 + 0x1a4) = 0xffffffff;
+  *(undefined4 *)(iVar3 + 0x1a0) = 0xffffffff;
+  *(undefined4 *)(iVar3 + 0x19c) = 0;
+  D3D__FinishExecutingLowPriSubmission(iVar3,param_2,uVar6);
+  return;
 }
 
 
 // 082BCB5E0  D3D::ExecuteLowPriSubmission  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/lowpri.cpp:1108)
 
-void D3D__ExecuteLowPriSubmission(void)
+void D3D__ExecuteLowPriSubmission
+               (undefined8 param_1,undefined8 param_2,ulonglong param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e508();
+  undefined4 uVar1;
+  int iVar2;
+  int iVar3;
+  bool bVar4;
+  int iVar5;
+  ulonglong uVar6;
+  uint uVar8;
+  ulonglong uVar7;
+  int iVar9;
+  int iVar10;
+  int *piVar11;
+  bool bVar12;
+  uint local_d0 [2];
+  uint local_c8;
+  int local_c4;
+  undefined4 local_c0;
+  undefined4 local_bc;
+  undefined4 local_b8;
+  undefined4 local_b4;
+  undefined4 local_b0;
+  undefined4 local_ac;
+  undefined4 local_a8;
+  undefined4 local_a4;
+  undefined4 local_a0;
+  undefined4 local_90;
+  undefined4 local_8c;
+  undefined4 local_88;
+  uint local_84;
+  int local_80;
+  undefined4 local_7c;
+  undefined4 local_78;
+  uint local_74;
+  undefined4 local_70;
+  
+  iVar5 = FUN_82c7e508();
+  D3D__TimingMarker__TimingMarker(local_d0,0x8e,1);
+  if ((param_4 & 0xffffffff) != 0) {
+    *(int *)param_4 = 0;
+  }
+  if (*(int *)(iVar5 + 0x19c) != 0) {
+    D3D__ExecutePendingSave(iVar5,param_2,param_3);
+  }
+  iVar3 = (int)param_2;
+  iVar2 = (int)param_3 * 0x24 + iVar3;
+  local_bc = 0x1004d;
+  local_c0 = 0x1857e;
+  iVar10 = (*(int *)(iVar2 + 0x6000) + 1U & *(uint *)(iVar2 + 0x6004)) * 0x1c +
+           *(int *)(iVar2 + 0x5ff4);
+  iVar9 = 0;
+  local_b8 = *(undefined4 *)(iVar10 + 0x14);
+  local_b4 = 0x5c8;
+  local_b0 = 0x20000;
+  local_ac = 0xe00;
+  local_a8 = 1;
+  local_a4 = 0xe40;
+  local_a0 = 1;
+  D3D__CDevice__AddCommandsToPrimaryBuffer(param_2,&local_c0,9);
+  bVar12 = *(uint *)(iVar5 + 0x18c) != param_3;
+  if (bVar12) {
+    *(undefined4 *)(iVar2 + 0x6010) = *(undefined4 *)(iVar10 + 0x14);
+  }
+  bVar4 = false;
+  do {
+    uVar8 = *(int *)(iVar2 + 0x6000) + 1;
+    *(uint *)(iVar2 + 0x6000) = uVar8;
+    piVar11 = (int *)((uVar8 & *(uint *)(iVar2 + 0x6004)) * 0x1c + *(int *)(iVar2 + 0x5ff4));
+    if ((piVar11[4] & 0x400000U) != 0) {
+      *(undefined4 *)(iVar5 + 0x1ac) = 1;
+    }
+    if (!bVar4) {
+      if (*piVar11 == 0) {
+LAB_82bcb774:
+        if ((piVar11[6] & 0x80000000U) != 0) {
+          local_8c = 0;
+          local_90 = 0x57b;
+          *(int *)(iVar2 + 0x600c) = piVar11[5];
+          local_80 = piVar11[5];
+          uVar7 = (param_3 + 0x19 & 0x3fffffff) * 4 + (ulonglong)*(uint *)(iVar3 + 0x2b10);
+          uVar6 = (ulonglong)*(uint *)(iVar3 + 0x2b10) + 0x74;
+          local_88 = 0xc0013d00;
+          local_78 = 0x80000003;
+          local_84 = ((int)((uVar7 & 0xffffffff) >> 0x14) + 0x200U & 0x1000) +
+                     ((uint)uVar7 & 0x1fffffff) | 2;
+          local_70 = 0xdeadbeef;
+          local_74 = ((int)((uVar6 & 0xffffffff) >> 0x14) + 0x200U & 0x1000) +
+                     ((uint)uVar6 & 0x1fffffff) | 2;
+          local_7c = 0xc0025800;
+          D3D__CDevice__AddCommandsToPrimaryBuffer(param_2,&local_90,9);
+          local_c8 = *(uint *)(iVar5 + 0x34) & 0xffffff | 0x81000000;
+          local_c4 = ((*(uint *)(iVar5 + 0x30) >> 0x14) + 0x200 & 0x1000) +
+                     (*(uint *)(iVar5 + 0x30) & 0x1fffffff);
+          D3D__CDevice__AddCallsToPrimaryBuffer(param_2,&local_c8,1);
+          *(undefined4 *)(iVar3 + 0x2cf0) = 0;
+          *(int *)(iVar3 + 0x2d2c) = *(int *)(iVar3 + 0x2d2c) + 1;
+        }
+      }
+      else if ((piVar11[4] & 0x40000000U) == 0) {
+        if (((piVar11[4] & 0x80000000U) == 0) || (bVar12)) {
+          D3D__ExecuteLowPriCommandBuffer(iVar5,param_2,param_3,piVar11);
+          iVar9 = iVar9 + 1;
+          goto LAB_82bcb774;
+        }
+      }
+      else {
+        uVar1 = *(undefined4 *)(iVar2 + 0x6000);
+        bVar4 = true;
+        *(int *)(iVar5 + 0x1a0) = (int)param_3;
+        *(undefined4 *)(iVar5 + 0x19c) = 1;
+        *(undefined4 *)(iVar5 + 0x1a4) = uVar1;
+      }
+    }
+    if ((piVar11[6] & 0x20000000U) != 0) {
+      if (!bVar4) {
+        D3D__FinishExecutingLowPriSubmission(iVar5,param_2,param_3);
+      }
+      if ((param_4 & 0xffffffff) != 0) {
+        *(int *)param_4 = iVar9;
+      }
+      PIXAddPixOpWithData(local_d0[0] | 0x400000,0,0);
+      return;
+    }
+  } while( true );
 }
 
 
@@ -349,11 +660,21 @@ LAB_82bcb998:
 
 // 082BCACC0  D3D::LowPriPrbWritePerfCounter  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/lowpri.cpp:1393)
 
-void D3D__LowPriPrbWritePerfCounter(void)
+void D3D__LowPriPrbWritePerfCounter(undefined8 param_1,ulonglong param_2,undefined4 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined8 uVar1;
+  undefined4 local_30;
+  undefined4 local_2c;
+  uint local_28;
+  
+  uVar1 = FUN_82c7e52c();
+  local_30 = 0xc0013e00;
+  local_28 = ((int)((param_2 & 0xffffffff) >> 0x14) + 0x200U & 0x1000) +
+             ((uint)param_2 & 0x1fffffff) | 2;
+  local_2c = param_3;
+  D3D__CDevice__AddCommandsToPrimaryBuffer(uVar1,&local_30,3);
+  return;
 }
 
 

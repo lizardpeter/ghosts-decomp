@@ -69,11 +69,44 @@ undefined8 R_CullSphereFromLightRegionHull(double param_1,float *param_2,float *
 
 // 082AA8D20  R_ShadowedSpotLightScore  (gfx_d3d/r_primarylights.cpp:88)
 
-void R_ShadowedSpotLightScore(void)
+double R_ShadowedSpotLightScore(undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  int iVar4;
+  double dVar5;
+  double dVar6;
+  double dVar7;
+  
+  iVar4 = FUN_82c7e524();
+  dVar5 = (double)DAT_84d0e07c;
+  dVar7 = 0.0;
+  if ((((uint)DAT_84d0e07c & 0x7f800000) == 0x7f800000) || (dVar5 < 0.0)) {
+    MyAssertHandler(dVar5,0xffffffff82259cb8,0x5f,0,0xffffffff82259e70,0xffffffff82259ea8,dVar5);
+    dVar5 = (double)DAT_84d0e07c;
+  }
+  dVar6 = (double)DAT_84d0e080;
+  if ((((uint)DAT_84d0e080 & 0x7f800000) == 0x7f800000) || (dVar6 < dVar7)) {
+    MyAssertHandler(0xffffffff82259cb8,0x60,0,0xffffffff82259dd0,0xffffffff82259e08,dVar6);
+    dVar6 = (double)DAT_84d0e080;
+    dVar5 = (double)DAT_84d0e07c;
+  }
+  fVar1 = -(float)((double)*(float *)(param_2 + 0x34) * dVar6);
+  fVar3 = *(float *)(param_2 + 0x14) * fVar1 +
+          (*(float *)(param_2 + 0x2c) -
+          (float)((double)*(float *)(iVar4 + 0x110) * dVar5 + (double)*(float *)(iVar4 + 0x104)));
+  fVar2 = *(float *)(param_2 + 0x18) * fVar1 +
+          (*(float *)(param_2 + 0x30) -
+          (float)((double)*(float *)(iVar4 + 0x114) * dVar5 + (double)*(float *)(iVar4 + 0x108)));
+  fVar1 = *(float *)(param_2 + 0x10) * fVar1 +
+          (*(float *)(param_2 + 0x28) -
+          (float)((double)*(float *)(iVar4 + 0x10c) * dVar5 + (double)*(float *)(iVar4 + 0x100)));
+  return (double)((float)((double)(*(float *)(param_2 + 0xc) * 0.114 +
+                                  *(float *)(param_2 + 8) * 0.587 + *(float *)(param_2 + 4) * 0.299)
+                         * (double)*(float *)(param_2 + 0x34)) /
+                 (SQRT(fVar1 * fVar1 + fVar2 * fVar2 + fVar3 * fVar3) + 1.0));
 }
 
 
@@ -85,7 +118,6 @@ bool R_DoesLightDirMatchSunShadowLightDir(int param_1)
   int iVar1;
   
   if (DAT_84b4ba34 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82259cb8,0x6f,0,0xffffffff82000c0c,0xffffffff82007584);
   }
   iVar1 = param_1 * 0x4c + DAT_84b4ba34;
@@ -97,11 +129,46 @@ bool R_DoesLightDirMatchSunShadowLightDir(int param_1)
 
 // 082AAAEB8  R_CullSphereFromLightRegion  (gfx_d3d/r_primarylights_cull.h:117)
 
-void R_CullSphereFromLightRegion(void)
+undefined8 R_CullSphereFromLightRegion(undefined8 param_1,float *param_2,float *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  uint uVar1;
+  uint uVar2;
+  uint *puVar4;
+  undefined8 uVar3;
+  char cVar5;
+  uint uVar6;
+  longlong lVar7;
+  undefined8 extraout_f1;
+  float local_40;
+  float local_3c;
+  float local_38;
+  
+  puVar4 = (uint *)FUN_82c7e528();
+  uVar1 = *puVar4;
+  if (uVar1 == 0) {
+LAB_82aaaed8:
+    uVar3 = 0;
+  }
+  else {
+    uVar6 = 0;
+    local_40 = *param_3 - *param_2;
+    local_3c = param_3[1] - param_2[1];
+    local_38 = param_3[2] - param_2[2];
+    if (uVar1 != 0) {
+      uVar2 = puVar4[1];
+      lVar7 = 0;
+      uVar3 = extraout_f1;
+      do {
+        cVar5 = R_CullSphereFromLightRegionHull(uVar3,lVar7 + (ulonglong)uVar2,&local_40);
+        if (cVar5 == '\0') goto LAB_82aaaed8;
+        uVar6 = uVar6 + 1;
+        lVar7 = lVar7 + 0x50;
+      } while (uVar6 < uVar1);
+    }
+    uVar3 = 1;
+  }
+  return uVar3;
 }
 
 
@@ -122,15 +189,14 @@ ulonglong R_AddPotentiallyShadowedLight
   double dVar8;
   
   lVar3 = FUN_82c7e51c();
+  dVar8 = extraout_f1;
   if (DAT_84b4ba34 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82259cb8,0x7f,0,0xffffffff82000c0c,0xffffffff82007584);
   }
   if ((param_2 & 0xffffffff) != 0) {
     if ((ulonglong)*(uint *)(DAT_84aefcf4 + 0x20) < (param_2 & 0xffffffff)) {
       if ((*(char *)((int)param_2 * 0x4c + DAT_84b4ba34 + 0x90401) != '\0') &&
          (*(char *)(DAT_84a7d550 + 0x10) != '\0')) {
-        dVar8 = extraout_f1;
         dVar7 = (double)R_ShadowedSpotLightScore(lVar3);
         dVar8 = (double)(float)(dVar7 * dVar8);
         if ((double)*(float *)(DAT_84a7d544 + 0x10) <= dVar8) {
@@ -139,7 +205,6 @@ ulonglong R_AddPotentiallyShadowedLight
             dVar7 = (double)(*(float *)(DAT_84a7d518 + 0x10) * 1048576.0);
             pcVar5 = (char *)Com_GetPrimaryLight(param_2);
             if ((*pcVar5 != '\x02') && (*pcVar5 != '\x03')) {
-                    /* WARNING: Subroutine does not return */
               MyAssertHandler(0xffffffff82259cb8,0x9d,0,0xffffffff82259f0c,0xffffffff82259f30);
             }
             cVar6 = Com_CullSphereFromPrimaryLight(dVar7,pcVar5,lVar3 + 0x100);
@@ -191,11 +256,38 @@ ulonglong R_AddPotentiallyShadowedLight
 
 // 082AA91F0  R_AddShadowsForLight  (gfx_d3d/r_primarylights.cpp:179)
 
-void R_AddShadowsForLight(void)
+void R_AddShadowsForLight(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int iVar2;
+  undefined8 uVar1;
+  longlong lVar3;
+  ulonglong uVar4;
+  undefined8 extraout_f1;
+  
+  iVar2 = FUN_82c7e524();
+  uVar4 = (ulonglong)DAT_84b4ba34;
+  uVar1 = extraout_f1;
+  if (uVar4 == 0) {
+    MyAssertHandler(0xffffffff82259cb8,0xb4,0,0xffffffff82000c0c,0xffffffff82007584);
+    uVar4 = (ulonglong)DAT_84b4ba34;
+  }
+  if (*(int *)(iVar2 + 0xc94) == 0) {
+    MyAssertHandler(0xffffffff82259cb8,0xb5,0,0xffffffff82000c0c,0xffffffff8225a030);
+    uVar4 = (ulonglong)DAT_84b4ba34;
+  }
+  if (((param_2 & 0xffffffff) < (ulonglong)*(uint *)(iVar2 + 0x1c4)) &&
+     (lVar3 = param_2 * 0x4c + uVar4, *(char *)((int)lVar3 + 0x90401) != '\0')) {
+    R_AddSpotShadowsForLight(uVar1,iVar2,lVar3 + 0x90400,param_2);
+    Com_BitSetAssert((ulonglong)DAT_84b4ba34 + 0x17c4,param_2,0x20);
+  }
+  else if ((param_2 & 0xffffffff) < (ulonglong)*(uint *)(DAT_84aefcf4 + 0x24)) {
+    uVar1 = va(0xffffffff82259fb8,param_2,(ulonglong)*(uint *)(iVar2 + 0x1c4),
+               *(undefined1 *)((int)param_2 * 0x4c + (int)uVar4 + 0x90401),
+               *(undefined4 *)(iVar2 + 0xc9c));
+    MyAssertHandler(0xffffffff82259cb8,0xbb,0,0xffffffff82001044,0xffffffff82259f8c,uVar1);
+  }
+  return;
 }
 
 
@@ -214,11 +306,94 @@ void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)
 
 // 082AA9340  R_AddShadowedLightToShadowHistory  (gfx_d3d/r_primarylights.cpp:197)
 
-void R_AddShadowedLightToShadowHistory(void)
+void R_AddShadowedLightToShadowHistory
+               (undefined8 param_1,double param_2,undefined8 param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  float fVar1;
+  uint uVar2;
+  undefined4 uVar3;
+  undefined4 uVar4;
+  undefined4 uVar5;
+  int iVar6;
+  int iVar7;
+  float fVar8;
+  longlong lVar9;
+  int iVar10;
+  ulonglong uVar11;
+  longlong lVar12;
+  longlong lVar13;
+  ulonglong uVar14;
+  double extraout_f1;
+  
+  lVar9 = FUN_82c7e524();
+  iVar6 = (int)lVar9;
+  uVar2 = *(uint *)(iVar6 + 0x50);
+  uVar11 = (ulonglong)uVar2;
+  uVar14 = 0;
+  if (uVar11 != 0) {
+    lVar12 = lVar9 + 0x20;
+    do {
+      if ((ulonglong)*(byte *)lVar12 == (param_4 & 0xffffffff)) {
+        lVar12 = (uVar14 + (uVar14 & 0x7fffffff) * 2 & 0x3fffffff) * 4 + lVar9;
+        iVar7 = (int)lVar12;
+        *(undefined1 *)(iVar7 + 0x21) = 0;
+        fVar1 = (float)((double)*(float *)(iVar7 + 0x28) + param_2);
+        *(float *)((int)((uVar14 + 3 + (uVar14 + 3 & 0x7fffffff) * 2 & 0xffffffff) << 2) + iVar6) =
+             (float)extraout_f1;
+        fVar8 = 1.0;
+        if (fVar1 - 1.0 < 0.0) {
+          fVar8 = fVar1;
+        }
+        *(float *)(iVar7 + 0x28) = fVar8;
+        goto LAB_82aa9430;
+      }
+      uVar14 = uVar14 + 1;
+      lVar12 = lVar12 + 0xc;
+    } while ((uVar14 & 0xffffffff) != (ulonglong)*(uint *)(iVar6 + 0x50));
+  }
+  if ((uVar11 < *(uint *)(DAT_84a7d548 + 0x10)) && (uVar11 < *(uint *)(DAT_84a7d54c + 0x10))) {
+    *(float *)((int)((uVar11 + 3 + (uVar11 + 3 & 0x7fffffff) * 2 & 0xffffffff) << 2) + iVar6) =
+         (float)extraout_f1;
+    if ((param_4 & 0xffffffff) != (param_4 & 0xff)) {
+      truncate_cast_assert(param_4);
+    }
+    lVar12 = (uVar11 + ((ulonglong)uVar2 & 0x7fffffff) * 2 & 0x3fffffff) * 4 + lVar9;
+    iVar7 = (int)lVar12;
+    *(char *)(iVar7 + 0x20) = (char)param_4;
+    *(undefined1 *)(iVar7 + 0x21) = 0;
+    iVar10 = Com_BitCheckAssert(lVar9,param_4,0x20);
+    if (iVar10 == 0) {
+      param_2 = 1.0;
+    }
+    *(float *)(iVar7 + 0x28) = (float)param_2;
+    *(int *)(iVar6 + 0x50) = *(int *)(iVar6 + 0x50) + 1;
+    uVar14 = uVar11;
+LAB_82aa9430:
+    if ((uVar14 & 0xffffffff) != 0) {
+      lVar13 = (uVar14 + 2 + (uVar14 + 2 & 0x7fffffff) * 2 & 0x3fffffff) * 4 + lVar9;
+      do {
+        if (((float *)lVar13)[3] <= *(float *)lVar13) {
+          return;
+        }
+        uVar14 = uVar14 - 1;
+        iVar6 = (int)lVar12;
+        lVar13 = lVar13 + -0xc;
+        uVar3 = *(undefined4 *)(iVar6 + 0x20);
+        uVar4 = *(undefined4 *)(iVar6 + 0x24);
+        uVar5 = *(undefined4 *)(iVar6 + 0x28);
+        *(undefined4 *)(iVar6 + 0x20) = *(undefined4 *)(iVar6 + 0x14);
+        *(undefined4 *)(iVar6 + 0x24) = *(undefined4 *)(iVar6 + 0x18);
+        *(undefined4 *)(iVar6 + 0x28) = *(undefined4 *)(iVar6 + 0x1c);
+        lVar12 = (uVar14 + (uVar14 & 0x7fffffff) * 2 & 0x3fffffff) * 4 + lVar9;
+        iVar6 = (int)lVar12;
+        *(undefined4 *)(iVar6 + 0x20) = uVar3;
+        *(undefined4 *)(iVar6 + 0x24) = uVar4;
+        *(undefined4 *)(iVar6 + 0x28) = uVar5;
+      } while (uVar14 != 0);
+    }
+  }
+  return;
 }
 
 
@@ -238,28 +413,31 @@ void R_FadeOutShadowHistoryEntries(undefined8 param_1,longlong param_2)
   longlong lVar9;
   byte *pbVar10;
   double extraout_f1;
+  double dVar11;
+  double dVar12;
+  double dVar13;
   
   iVar4 = FUN_82c7e4fc();
   iVar3 = (int)param_2;
   iVar6 = 0;
   if (*(int *)(iVar3 + 0x50) != 0) {
+    dVar13 = 0.009999999776482582;
+    dVar11 = 0.0;
     lVar9 = param_2 + 0x20;
     lVar7 = param_2 + 0x28;
     param_2 = param_2 + 0x15;
+    dVar12 = extraout_f1;
     do {
       pfVar8 = (float *)lVar7;
-      if (*pfVar8 <= 0.0) {
-                    /* WARNING: Subroutine does not return */
+      if ((double)*pfVar8 <= dVar11) {
         MyAssertHandler(0xffffffff82259cb8,0xf9,0,0xffffffff82000c0c,0xffffffff8225a048);
       }
       pbVar10 = (byte *)lVar9;
       bVar1 = *pbVar10;
       if (iVar4 == 0) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff82011528,0xc,0,0xffffffff82000c0c,0xffffffff82011520);
       }
       if (0x7ffffff7 < (ulonglong)bVar1) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff82011528,0xd,0,0xffffffff820114ec,(ulonglong)bVar1,0x7ffffff8);
       }
       if ((1 << (bVar1 & 0x1f) & *(uint *)(((int)(uint)bVar1 >> 5) * 4 + iVar4)) == 0) {
@@ -280,8 +458,8 @@ LAB_82aa9660:
       }
       else {
         fVar2 = *pfVar8;
-        *pfVar8 = (float)((double)fVar2 - extraout_f1);
-        if ((float)((double)fVar2 - extraout_f1) < 0.01) goto LAB_82aa9660;
+        *pfVar8 = (float)((double)fVar2 - dVar12);
+        if ((double)(float)((double)fVar2 - dVar12) < dVar13) goto LAB_82aa9660;
         iVar6 = iVar6 + 1;
         param_2 = param_2 + 0xc;
         lVar7 = lVar7 + 0xc;
@@ -298,18 +476,42 @@ LAB_82aa9660:
 void R_ClearShadowedPrimaryLightHistory(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  uint uVar1;
+  int iVar2;
+  
+  uVar1 = FUN_82c7e528();
+  iVar2 = uVar1 * 0x58;
+  *(undefined4 *)(&DAT_84b18880 + iVar2) = 0;
+  *(undefined4 *)(&DAT_84b18884 + iVar2) = 0;
+  Com_Memset(&DAT_84b18830 + iVar2,0,0x20);
+  if (uVar1 < 2) {
+    *(undefined4 *)(&DAT_84b18930 + iVar2) = 0;
+    *(undefined4 *)(&DAT_84b18934 + iVar2) = 0;
+    Com_Memset(iVar2 + -0x7b4e7720,0,0x20);
+  }
+  return;
 }
 
 
 // 082AA8B30  R_AddDynamicSceneLight  (gfx_d3d/r_primarylights.cpp:294)
 
-void R_AddDynamicSceneLight(void)
+int R_AddDynamicSceneLight(undefined8 param_1,void *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  int iVar2;
+  
+  iVar2 = FUN_82c7e528();
+  if (0xfc < *(uint *)(iVar2 + 0x1c4)) {
+    MyAssertHandler(0xffffffff82259cb8,0x129,0,0xffffffff82259c68,*(uint *)(iVar2 + 0x1c4),0xfd);
+  }
+  if (DAT_84b4ba34 == 0) {
+    MyAssertHandler(0xffffffff82259cb8,0x12a,0,0xffffffff82000c0c,0xffffffff82007584);
+  }
+  iVar1 = *(int *)(iVar2 + 0x1c4);
+  *(int *)(iVar2 + 0x1c4) = iVar1 + 1;
+  memcpy((void *)(iVar1 * 0x4c + DAT_84b4ba34 + 0x90400),param_2,0x4c);
+  return iVar1;
 }
 
 
@@ -354,7 +556,6 @@ void R_ChooseShadowedLights(undefined8 param_1,longlong param_2,undefined8 param
   
   iVar6 = FUN_82c7e4f4();
   if (DAT_84b4ba34 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82259cb8,0x14c,0,0xffffffff82000c0c,0xffffffff82007584);
   }
   iVar3 = (int)param_3;
@@ -380,7 +581,6 @@ void R_ChooseShadowedLights(undefined8 param_1,longlong param_2,undefined8 param
       } while (lVar18 != 0);
       uVar16 = 0;
       if (*(uint *)(iVar3 + 0x1c4) < *(uint *)(DAT_84aefcf4 + 0x24)) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff82259cb8,0x171,0,0xffffffff82000c0c,0xffffffff8225a114);
       }
       uVar14 = ((ulonglong)*(uint *)(iVar3 + 0x1c4) + 0x1f & 0xffffffff) >> 5;
@@ -400,7 +600,6 @@ void R_ChooseShadowedLights(undefined8 param_1,longlong param_2,undefined8 param
             }
             else {
               if (cVar8 != '\x02') {
-                    /* WARNING: Subroutine does not return */
                 MyAssertHandler(0xffffffff82259cb8,0x186,0,0xffffffff8225a0e4,0xffffffff8225a0a8);
               }
               uVar10 = uVar10 & ~(iVar1 - 1U);
@@ -458,7 +657,6 @@ void R_ChooseShadowedLights(undefined8 param_1,longlong param_2,undefined8 param
   }
 LAB_82aa99f4:
   if (*(int *)(DAT_84b4ba34 + 0x2af0) != 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82259cb8,0x1a4,1,0xffffffff8225a078,*(int *)(DAT_84b4ba34 + 0x2af0),0)
     ;
   }
@@ -494,7 +692,6 @@ undefined8 R_HasShadowedLightForModelsOnly(undefined8 param_1,int param_2)
   iVar2 = FUN_82c7e50c();
   if (0.0 < *(float *)(DAT_84a7d540 + 0x10)) {
     if (DAT_84b4ba34 == 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82259cb8,0x1b6,0,0xffffffff82000c0c,0xffffffff82007584);
     }
     uVar4 = 0;
@@ -504,11 +701,9 @@ undefined8 R_HasShadowedLightForModelsOnly(undefined8 param_1,int param_2)
       do {
         bVar1 = *pbVar5;
         if (iVar2 == 0) {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff82011528,0xc,0,0xffffffff82000c0c,0xffffffff82011520);
         }
         if (0x7ffffff7 < (ulonglong)bVar1) {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff82011528,0xd,0,0xffffffff820114ec,(ulonglong)bVar1,0x7ffffff8);
         }
         if ((1 << (bVar1 & 0x1f) & *(uint *)(((int)(uint)bVar1 >> 5) * 4 + iVar2)) != 0) {
@@ -525,21 +720,41 @@ undefined8 R_HasShadowedLightForModelsOnly(undefined8 param_1,int param_2)
 
 // 082AA8C00  R_GetPrimaryLightEntityShadowBit  (gfx_d3d/r_primarylights.cpp:458)
 
-void R_GetPrimaryLightEntityShadowBit(void)
+longlong R_GetPrimaryLightEntityShadowBit(undefined8 param_1,int param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  ulonglong uVar2;
+  longlong lVar3;
+  
+  iVar1 = FUN_82c7e528();
+  uVar2 = (ulonglong)*(uint *)(DAT_84aefcf4 + 0x20) + 1;
+  if (((param_3 & 0xffffffff) < (uVar2 & 0xffffffff)) ||
+     ((ulonglong)(*(int *)(DAT_84aefcf4 + 0x24) - 1) < (param_3 & 0xffffffff))) {
+    MyAssertHandler(0xffffffff82259cb8,0x1cf,0,0xffffffff82259d10,param_3,uVar2,
+                    (ulonglong)*(uint *)(DAT_84aefcf4 + 0x24) - 1);
+  }
+  lVar3 = (ulonglong)*(uint *)(DAT_84aefcf4 + 0x20) + 1;
+  return ((longlong)(DAT_84aed40c * iVar1 + param_2) *
+          (longlong)(*(int *)(DAT_84aefcf4 + 0x24) - (int)lVar3) - lVar3) + param_3;
 }
 
 
 // 082AA8CA8  R_GetPrimaryLightDynEntShadowBit  (gfx_d3d/r_primarylights.cpp:473)
 
-void R_GetPrimaryLightDynEntShadowBit(void)
+longlong R_GetPrimaryLightDynEntShadowBit(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  longlong lVar2;
+  
+  iVar1 = FUN_82c7e52c();
+  if ((param_2 & 0xffffffff) <= (ulonglong)*(uint *)(DAT_84aefcf4 + 0x20)) {
+    MyAssertHandler(0xffffffff82259cb8,0x1de,0,0xffffffff82259d90,param_2);
+  }
+  lVar2 = (ulonglong)*(uint *)(DAT_84aefcf4 + 0x20) + 1;
+  return ((longlong)(*(int *)(DAT_84aefcf4 + 0x24) - (int)lVar2) * (longlong)iVar1 - lVar2) +
+         param_2;
 }
 
 
@@ -595,7 +810,6 @@ void R_LinkSphereEntityToPrimaryLights(undefined8 param_1,undefined8 param_2,flo
         uVar2 = R_GetPrimaryLightEntityShadowBit(uVar1,param_2,uVar8);
         pcVar4 = (char *)Com_GetPrimaryLight(uVar8);
         if ((*pcVar4 != '\x02') && (*pcVar4 != '\x03')) {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff82259cb8,0x233,0,0xffffffff820da4b0,0xffffffff820da4c8);
         }
         if ((param_3[1] - *(float *)(pcVar4 + 0x2c)) * (param_3[1] - *(float *)(pcVar4 + 0x2c)) +
@@ -636,7 +850,6 @@ void R_LinkSphereEntityToPrimaryLights(undefined8 param_1,undefined8 param_2,flo
         if (uVar9 < *(uint *)(DAT_84aefcf4 + 0x24)) {
           pcVar4 = (char *)Com_GetPrimaryLight(uVar9);
           if ((*pcVar4 != '\x02') && (*pcVar4 != '\x03')) {
-                    /* WARNING: Subroutine does not return */
             MyAssertHandler(0xffffffff82259cb8,0x21a,0,0xffffffff820da4b0,0xffffffff820da4c8);
           }
           if (((param_3[1] - *(float *)(pcVar4 + 0x2c)) * (param_3[1] - *(float *)(pcVar4 + 0x2c)) +
@@ -662,41 +875,298 @@ void R_LinkSphereEntityToPrimaryLights(undefined8 param_1,undefined8 param_2,flo
 
 // 082AA9FB0  R_LinkBoxEntityToPrimaryLights  (gfx_d3d/r_primarylights.cpp:584)
 
-void R_LinkBoxEntityToPrimaryLights(void)
+void R_LinkBoxEntityToPrimaryLights(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e500();
+  float *pfVar1;
+  undefined8 uVar2;
+  int iVar4;
+  undefined8 uVar3;
+  char *pcVar5;
+  char cVar6;
+  byte *pbVar7;
+  uint uVar8;
+  ulonglong uVar9;
+  longlong lVar10;
+  double dVar11;
+  double dVar12;
+  double dVar13;
+  double dVar14;
+  
+  uVar2 = FUN_82c7e500();
+  pfVar1 = (float *)param_3;
+  if (*(char *)(DAT_84a7d35c + 0x10) == '\0') {
+    uVar9 = (ulonglong)*(uint *)(DAT_84aefcf4 + 0x20) + 1;
+    if ((uVar9 & 0xffffffff) < (ulonglong)*(uint *)(DAT_84aefcf4 + 0x24)) {
+      dVar14 = 0.0;
+      lVar10 = (uVar9 & 0x1fffffff) << 3;
+      do {
+        uVar3 = R_GetPrimaryLightEntityShadowBit(uVar2,param_2,uVar9);
+        pcVar5 = (char *)Com_GetPrimaryLight(uVar9);
+        if ((*pcVar5 != '\x02') && (*pcVar5 != '\x03')) {
+          MyAssertHandler(0xffffffff82259cb8,0x282,0,0xffffffff820da4b0,0xffffffff820da4c8);
+        }
+        dVar13 = (double)(ABS(*(float *)(pcVar5 + 0x28) - *pfVar1) - pfVar1[3]);
+        dVar12 = (double)(ABS(*(float *)(pcVar5 + 0x2c) - pfVar1[1]) - pfVar1[4]);
+        dVar11 = (double)(ABS(*(float *)(pcVar5 + 0x30) - pfVar1[2]) - pfVar1[5]);
+        if (dVar13 < 0.0) {
+          dVar13 = dVar14;
+        }
+        if (dVar12 < 0.0) {
+          dVar12 = dVar14;
+        }
+        if (dVar11 < 0.0) {
+          dVar11 = dVar14;
+        }
+        if ((float)(dVar11 * dVar11 +
+                   (double)(float)(dVar12 * dVar12 + (double)(float)(dVar13 * dVar13))) <
+            *(float *)(pcVar5 + 0x34) * *(float *)(pcVar5 + 0x34)) {
+          if (((*pcVar5 != '\x02') || ((double)*(float *)(pcVar5 + 0x40) < dVar14)) ||
+             (cVar6 = CullBoxFromCone(pcVar5 + 0x28,pcVar5 + 0x10), cVar6 == '\0')) {
+            iVar4 = DAT_84aefcf4;
+            cVar6 = R_CullBoxFromLightRegion
+                              ((ulonglong)*(uint *)(DAT_84aefcf4 + 0x3f0) + lVar10,pcVar5 + 0x28,
+                               param_3);
+            if (cVar6 == '\0') {
+              Com_BitSetAssert(*(undefined4 *)(iVar4 + 0x3d8),uVar3,0xfffffff);
+            }
+            else {
+              Com_BitClearAssert();
+            }
+          }
+          else {
+            Com_BitClearAssert(*(undefined4 *)(DAT_84aefcf4 + 0x3d8),uVar3,0xfffffff);
+          }
+        }
+        else {
+          Com_BitClearAssert(*(undefined4 *)(DAT_84aefcf4 + 0x3d8),uVar3,0xfffffff);
+        }
+        uVar9 = uVar9 + 1;
+        lVar10 = lVar10 + 8;
+      } while ((uVar9 & 0xffffffff) < (ulonglong)*(uint *)(DAT_84aefcf4 + 0x24));
+    }
+  }
+  else {
+    uVar8 = *(uint *)(DAT_84aefcf4 + 0x24);
+    lVar10 = (ulonglong)*(uint *)(DAT_84aefcf4 + 0x20) + 1;
+    iVar4 = CG_GetLocalClientGlobals();
+    iVar4 = *(int *)(iVar4 + 0xd2a54) * 0x58;
+    uVar3 = R_GetPrimaryLightEntityShadowBit(uVar2,param_2,lVar10);
+    ClearBits(*(undefined4 *)(DAT_84aefcf4 + 0x3d8),uVar3,(ulonglong)uVar8 - lVar10);
+    uVar8 = 0;
+    if (*(int *)(&DAT_84b18880 + iVar4) != 0) {
+      dVar14 = 0.0;
+      pbVar7 = &DAT_84b18850 + iVar4;
+      do {
+        uVar9 = (ulonglong)*pbVar7;
+        if (uVar9 < *(uint *)(DAT_84aefcf4 + 0x24)) {
+          pcVar5 = (char *)Com_GetPrimaryLight(uVar9);
+          if ((*pcVar5 != '\x02') && (*pcVar5 != '\x03')) {
+            MyAssertHandler(0xffffffff82259cb8,0x264,0,0xffffffff820da4b0,0xffffffff820da4c8);
+          }
+          dVar13 = (double)(ABS(*(float *)(pcVar5 + 0x28) - *pfVar1) - pfVar1[3]);
+          dVar12 = (double)(ABS(*(float *)(pcVar5 + 0x2c) - pfVar1[1]) - pfVar1[4]);
+          dVar11 = (double)(ABS(*(float *)(pcVar5 + 0x30) - pfVar1[2]) - pfVar1[5]);
+          if (dVar13 < 0.0) {
+            dVar13 = dVar14;
+          }
+          if (dVar12 < 0.0) {
+            dVar12 = dVar14;
+          }
+          if (dVar11 < 0.0) {
+            dVar11 = dVar14;
+          }
+          if ((((float)(dVar11 * dVar11 +
+                       (double)(float)(dVar12 * dVar12 + (double)(float)(dVar13 * dVar13))) <
+                *(float *)(pcVar5 + 0x34) * *(float *)(pcVar5 + 0x34)) &&
+              (((*pcVar5 != '\x02' || ((double)*(float *)(pcVar5 + 0x40) < dVar14)) ||
+               (cVar6 = CullBoxFromCone(pcVar5 + 0x28,pcVar5 + 0x10), cVar6 == '\0')))) &&
+             (cVar6 = R_CullBoxFromLightRegion
+                                ((ulonglong)*(uint *)(DAT_84aefcf4 + 0x3f0) + uVar9 * 8,
+                                 pcVar5 + 0x28,param_3), cVar6 == '\0')) {
+            uVar3 = R_GetPrimaryLightEntityShadowBit(uVar2,param_2,uVar9);
+            Com_BitSetAssert(*(undefined4 *)(DAT_84aefcf4 + 0x3d8),uVar3,0xfffffff);
+          }
+        }
+        uVar8 = uVar8 + 1;
+        pbVar7 = pbVar7 + 0xc;
+      } while (uVar8 < *(uint *)(&DAT_84b18880 + iVar4));
+    }
+  }
+  return;
 }
 
 
 // 082AAAFF8  R_LinkDynEntToPrimaryLightsNonOPL  (gfx_d3d/r_primarylights.cpp:673)
 
-void R_LinkDynEntToPrimaryLightsNonOPL(void)
+void R_LinkDynEntToPrimaryLightsNonOPL(undefined8 param_1,longlong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr();
+  int iVar1;
+  float *pfVar2;
+  float fVar3;
+  int iVar4;
+  int iVar5;
+  char cVar7;
+  uint uVar6;
+  longlong lVar8;
+  longlong lVar9;
+  longlong lVar10;
+  ulonglong uVar11;
+  longlong lVar12;
+  char *pcVar13;
+  double dVar14;
+  double dVar15;
+  double dVar16;
+  uint local_b0;
+  
+  iVar5 = __savegprlr();
+  dVar16 = 3.4028234663852886e+38;
+  local_b0 = 0;
+  uVar11 = (ulonglong)*(uint *)(DAT_84aefcf4 + 0x20) + 1;
+  uVar6 = 0;
+  if ((uVar11 & 0xffffffff) < (ulonglong)*(uint *)(DAT_84aefcf4 + 0x24)) {
+    lVar9 = (uVar11 + (uVar11 & 0x3fffffff) * 4 & 0xfffffff) << 4;
+    dVar15 = 0.0;
+    lVar10 = (uVar11 & 0x1fffffff) << 3;
+    do {
+      if ((uVar11 & 0xffffffff) <= (ulonglong)*(uint *)(DAT_84aefcf4 + 0x20)) {
+        MyAssertHandler(0xffffffff82259cb8,0x1de,0,0xffffffff82259d90,uVar11);
+      }
+      lVar8 = (ulonglong)*(uint *)(DAT_84aefcf4 + 0x20) + 1;
+      lVar8 = ((longlong)(*(int *)(DAT_84aefcf4 + 0x24) - (int)lVar8) * (longlong)iVar5 - lVar8) +
+              uVar11;
+      if (DAT_83be8bd8 == 0) {
+        MyAssertHandler(0xffffffff822409d0,0x30,0,0xffffffff82000c0c,"comWorld.isInUse");
+      }
+      if ((ulonglong)DAT_83be8bdc <= (uVar11 & 0xffffffff)) {
+        MyAssertHandler(0xffffffff822409d0,0x31,0,0xffffffff8204d0c0,uVar11);
+      }
+      lVar12 = lVar9 + (ulonglong)DAT_83be8be0;
+      cVar7 = *(char *)((int)lVar9 + DAT_83be8be0);
+      if ((cVar7 != '\x02') && (cVar7 != '\x03')) {
+        MyAssertHandler(0xffffffff82259cb8,0x2af,0,0xffffffff820da4b0,0xffffffff820da4c8);
+      }
+      pcVar13 = (char *)lVar12;
+      if ((*pcVar13 != '\x02') || ((double)*(float *)(pcVar13 + 0x40) < dVar15)) {
+        cVar7 = CullBoxFromSphere((double)*(float *)(pcVar13 + 0x34),lVar12 + 0x28);
+      }
+      else {
+        cVar7 = CullBoxFromConicSectionOfSphere
+                          ((double)*(float *)(pcVar13 + 0x40),(double)*(float *)(pcVar13 + 0x34),
+                           lVar12 + 0x28,lVar12 + 0x10);
+      }
+      iVar4 = DAT_84aefcf4;
+      iVar1 = (int)((param_2 + 0xf7U & 0x3fffffff) << 2);
+      if (cVar7 == '\0') {
+        cVar7 = R_CullBoxFromLightRegion
+                          ((ulonglong)*(uint *)(DAT_84aefcf4 + 0x3f0) + lVar10,lVar12 + 0x28,param_3
+                          );
+        if (cVar7 == '\0') {
+          Com_BitSetAssert(*(undefined4 *)(iVar1 + iVar4),lVar8,0xfffffff);
+          pfVar2 = (float *)param_3;
+          fVar3 = *pfVar2 - *(float *)(lVar12 + 0x28);
+          dVar14 = (double)((pfVar2[1] - *(float *)(pcVar13 + 0x2c)) *
+                            (pfVar2[1] - *(float *)(pcVar13 + 0x2c)) +
+                           fVar3 * fVar3 +
+                           (pfVar2[2] - *(float *)(pcVar13 + 0x30)) *
+                           (pfVar2[2] - *(float *)(pcVar13 + 0x30)));
+          if (dVar14 < dVar16) {
+            local_b0 = (uint)uVar11;
+            dVar16 = dVar14;
+          }
+        }
+        else {
+          Com_BitClearAssert();
+        }
+      }
+      else {
+        Com_BitClearAssert(*(undefined4 *)(iVar1 + DAT_84aefcf4),lVar8,0xfffffff);
+      }
+      uVar11 = uVar11 + 1;
+      lVar9 = lVar9 + 0x50;
+      lVar10 = lVar10 + 8;
+      uVar6 = local_b0;
+    } while ((uVar11 & 0xffffffff) < (ulonglong)*(uint *)(DAT_84aefcf4 + 0x24));
+  }
+  if ((int)param_2 == 0) {
+    if (uVar6 != (uVar6 & 0xff)) {
+      truncate_cast_assert();
+    }
+    *(char *)(*(int *)(DAT_84aefcf4 + 0x3e4) + iVar5) = (char)uVar6;
+  }
+  __restgprlr();
+  return;
 }
 
 
 // 082AAA3B0  R_UnlinkEntityFromPrimaryLights  (gfx_d3d/r_primarylights.cpp:847)
 
-void R_UnlinkEntityFromPrimaryLights(void)
+void R_UnlinkEntityFromPrimaryLights(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e508();
+  int iVar1;
+  int iVar2;
+  undefined8 uVar3;
+  ulonglong uVar4;
+  ulonglong uVar5;
+  
+  uVar3 = FUN_82c7e508();
+  uVar5 = (ulonglong)*(uint *)(DAT_84aefcf4 + 0x20) + 1;
+  if ((uVar5 & 0xffffffff) < (ulonglong)*(uint *)(DAT_84aefcf4 + 0x24)) {
+    do {
+      uVar4 = R_GetPrimaryLightEntityShadowBit(uVar3,param_2,uVar5);
+      iVar1 = *(int *)(DAT_84aefcf4 + 0x3d8);
+      if (iVar1 == 0) {
+        MyAssertHandler(0xffffffff82011528,0x1a,0,0xffffffff82000c0c,0xffffffff82011520);
+      }
+      if (0x7ffffff7 < (uVar4 & 0xffffffff)) {
+        MyAssertHandler(0xffffffff82011528,0x1b,0,0xffffffff820114ec,uVar4,0x7ffffff8);
+      }
+      iVar2 = ((int)(uint)uVar4 >> 5) * 4;
+      uVar5 = uVar5 + 1;
+      *(uint *)(iVar2 + iVar1) = *(uint *)(iVar2 + iVar1) & ~(1 << ((uint)uVar4 & 0x1f));
+    } while ((uVar5 & 0xffffffff) < (ulonglong)*(uint *)(DAT_84aefcf4 + 0x24));
+  }
+  return;
 }
 
 
 // 082AAA4A8  R_UnlinkDynEntFromPrimaryLights  (gfx_d3d/r_primarylights.cpp:861)
 
-void R_UnlinkDynEntFromPrimaryLights(void)
+void R_UnlinkDynEntFromPrimaryLights(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e500();
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  longlong lVar4;
+  ulonglong uVar5;
+  ulonglong uVar6;
+  
+  iVar3 = FUN_82c7e500();
+  uVar6 = (ulonglong)*(uint *)(DAT_84aefcf4 + 0x20) + 1;
+  if ((uVar6 & 0xffffffff) < (ulonglong)*(uint *)(DAT_84aefcf4 + 0x24)) {
+    do {
+      if ((uVar6 & 0xffffffff) <= (ulonglong)*(uint *)(DAT_84aefcf4 + 0x20)) {
+        MyAssertHandler(0xffffffff82259cb8,0x1de,0,0xffffffff82259d90,uVar6);
+      }
+      lVar4 = (ulonglong)*(uint *)(DAT_84aefcf4 + 0x20) + 1;
+      iVar1 = *(int *)((int)((param_2 + 0xf7U & 0xffffffff) << 2) + DAT_84aefcf4);
+      uVar5 = ((longlong)(*(int *)(DAT_84aefcf4 + 0x24) - (int)lVar4) * (longlong)iVar3 - lVar4) +
+              uVar6;
+      if (iVar1 == 0) {
+        MyAssertHandler(0xffffffff82011528,0x1a,0,0xffffffff82000c0c,0xffffffff82011520);
+      }
+      if (0x7ffffff7 < (uVar5 & 0xffffffff)) {
+        MyAssertHandler(0xffffffff82011528,0x1b,0,0xffffffff820114ec,uVar5,0x7ffffff8);
+      }
+      iVar2 = ((int)(uint)uVar5 >> 5) * 4;
+      uVar6 = uVar6 + 1;
+      *(uint *)(iVar2 + iVar1) = *(uint *)(iVar2 + iVar1) & ~(1 << ((uint)uVar5 & 0x1f));
+    } while ((uVar6 & 0xffffffff) < (ulonglong)*(uint *)(DAT_84aefcf4 + 0x24));
+  }
+  return;
 }
 
 
@@ -743,11 +1213,49 @@ undefined8 R_IsEntityVisibleToShadowedPrimaryLight(longlong param_1,ulonglong pa
 
 // 082AAA6B0  R_IsEntityVisibleToAnyShadowedPrimaryLight  (gfx_d3d/r_primarylights.cpp:904)
 
-void R_IsEntityVisibleToAnyShadowedPrimaryLight(void)
+undefined8 R_IsEntityVisibleToAnyShadowedPrimaryLight(undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int iVar1;
+  int iVar2;
+  longlong lVar3;
+  longlong lVar4;
+  int iVar5;
+  int iVar6;
+  uint uVar7;
+  int iVar8;
+  
+  iVar1 = FUN_82c7e524();
+  if (DAT_84b4ba34 == 0) {
+    MyAssertHandler(0xffffffff82259cb8,0x38e,0,0xffffffff82000c0c,0xffffffff82007584);
+  }
+  iVar1 = *(int *)(iVar1 + 0xca0) * DAT_84aed40c;
+  lVar4 = (ulonglong)*(uint *)(DAT_84aefcf4 + 0x20) + 1;
+  lVar3 = (ulonglong)*(uint *)(DAT_84aefcf4 + 0x24) - lVar4;
+  if ((lVar3 + 1U & 0xffffffff) < (ulonglong)*(uint *)(DAT_84b4ba34 + 0x2af0)) {
+    MyAssertHandler(0xffffffff82259cb8,0x397,0,0xffffffff8225a150);
+  }
+  uVar7 = 0;
+  if (*(int *)(DAT_84b4ba34 + 0x2af0) != 0) {
+    iVar8 = 0;
+    iVar6 = DAT_84b4ba34;
+    iVar2 = DAT_84b4ba34;
+    iVar5 = DAT_84aefcf4;
+    do {
+      if (((ulonglong)*(byte *)(iVar2 + 0x2cb0) < (ulonglong)*(uint *)(iVar5 + 0x24)) &&
+         (iVar2 = Com_BitCheckAssert(*(undefined4 *)(iVar5 + 0x3d8),
+                                     (ulonglong)*(byte *)(iVar2 + 0x2cb0) +
+                                     ((longlong)(iVar1 + param_2) * (longlong)(int)lVar3 - lVar4),
+                                     0xfffffff), iVar6 = DAT_84b4ba34, iVar5 = DAT_84aefcf4,
+         iVar2 != 0)) {
+        return 1;
+      }
+      uVar7 = uVar7 + 1;
+      iVar8 = iVar8 + 0x1d0;
+      iVar2 = iVar8 + iVar6;
+    } while (uVar7 < *(uint *)(iVar6 + 0x2af0));
+  }
+  return 0;
 }
 
 
@@ -769,11 +1277,48 @@ undefined8 R_IsDynEntVisibleToShadowedPrimaryLight(longlong param_1,int param_2,
 
 // 082AAA828  R_IsDynEntVisibleToAnyShadowedPrimaryLight  (gfx_d3d/r_primarylights.cpp:944)
 
-void R_IsDynEntVisibleToAnyShadowedPrimaryLight(void)
+undefined8 R_IsDynEntVisibleToAnyShadowedPrimaryLight(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  int iVar1;
+  int iVar2;
+  longlong lVar3;
+  longlong lVar4;
+  int iVar5;
+  int iVar6;
+  uint uVar7;
+  int iVar8;
+  
+  iVar1 = FUN_82c7e520();
+  if (DAT_84b4ba34 == 0) {
+    MyAssertHandler(0xffffffff82259cb8,0x3b6,0,0xffffffff82000c0c,0xffffffff82007584);
+  }
+  lVar4 = (ulonglong)*(uint *)(DAT_84aefcf4 + 0x20) + 1;
+  lVar3 = (ulonglong)*(uint *)(DAT_84aefcf4 + 0x24) - lVar4;
+  if ((lVar3 + 1U & 0xffffffff) < (ulonglong)*(uint *)(DAT_84b4ba34 + 0x2af0)) {
+    MyAssertHandler(0xffffffff82259cb8,0x3bc,0,0xffffffff8225a150);
+  }
+  uVar7 = 0;
+  if (*(int *)(DAT_84b4ba34 + 0x2af0) != 0) {
+    iVar8 = 0;
+    iVar6 = DAT_84b4ba34;
+    iVar2 = DAT_84b4ba34;
+    iVar5 = DAT_84aefcf4;
+    do {
+      if (((ulonglong)*(byte *)(iVar2 + 0x2cb0) < (ulonglong)*(uint *)(iVar5 + 0x24)) &&
+         (iVar2 = Com_BitCheckAssert(*(undefined4 *)
+                                      ((int)((param_2 + 0xf7U & 0xffffffff) << 2) + iVar5),
+                                     (ulonglong)*(byte *)(iVar2 + 0x2cb0) +
+                                     ((longlong)(int)lVar3 * (longlong)iVar1 - lVar4),0xfffffff),
+         iVar6 = DAT_84b4ba34, iVar5 = DAT_84aefcf4, iVar2 != 0)) {
+        return 1;
+      }
+      uVar7 = uVar7 + 1;
+      iVar8 = iVar8 + 0x1d0;
+      iVar2 = iVar8 + iVar6;
+    } while (uVar7 < *(uint *)(iVar6 + 0x2af0));
+  }
+  return 0;
 }
 
 
@@ -800,17 +1345,14 @@ ulonglong R_GetNonSunPrimaryLightForBox(void)
     lVar4 = (uVar6 & 0x1fffffff) << 3;
     do {
       if (DAT_83be8bd8 == 0) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff822409d0,0x30,0,0xffffffff82000c0c,0xffffffff8200682c);
       }
       if ((ulonglong)DAT_83be8bdc <= (uVar6 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff822409d0,0x31,0,0xffffffff8204d0c0,uVar6);
       }
       lVar7 = lVar5 + (ulonglong)DAT_83be8be0;
       cVar3 = *(char *)((int)lVar5 + DAT_83be8be0);
       if ((cVar3 != '\x02') && (cVar3 != '\x03')) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff82259cb8,0x426,0,0xffffffff820da4b0,0xffffffff820da4c8);
       }
       pcVar8 = (char *)lVar7;
@@ -863,17 +1405,14 @@ ulonglong R_GetNonSunPrimaryLightForSphere(void)
     dVar9 = extraout_f1;
     do {
       if (DAT_83be8bd8 == 0) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff822409d0,0x30,0,0xffffffff82000c0c,0xffffffff8200682c);
       }
       if ((ulonglong)DAT_83be8bdc <= (uVar6 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff822409d0,0x31,0,0xffffffff8204d0c0,uVar6,DAT_83be8bdc);
       }
       lVar7 = lVar5 + (ulonglong)DAT_83be8be0;
       cVar3 = *(char *)((int)lVar5 + DAT_83be8be0);
       if ((cVar3 != '\x02') && (cVar3 != '\x03')) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff82259cb8,0x43d,0,0xffffffff820da4b0,0xffffffff820da4c8);
       }
       pcVar1 = (char *)lVar7;

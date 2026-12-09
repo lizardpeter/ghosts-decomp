@@ -35,6 +35,122 @@ LAB_8264c99c:
 ; 08264C9A8  Glass_GetPieceDrawFlags  (EffectsCore/fx_glass_dpvs.cpp:91)
   08264C9A8  7D8802A6             mfspr r12,LR
   08264C9AC  48631B7D             bl 0x82c7e528
+  08264C9B0  3981FFD8             subi r12,r1,0x28
+  08264C9B4  48631FCD             bl 0x82c7e980
+  08264C9B8  9421FF40             stwu r1,-0xc0(r1)
+  08264C9BC  C0050004             lfs f0,0x4(r5)
+  08264C9C0  EDA10072             fmuls f13,f1,f1
+  08264C9C4  C1830014             lfs f12,0x14(r3)
+  08264C9C8  3D60820B             lis r11,-0x7df5
+  08264C9CC  EF8C0028             fsubs f28,f12,f0
+  08264C9D0  C1650008             lfs f11,0x8(r5)
+  08264C9D4  C1430018             lfs f10,0x18(r3)
+  08264C9D8  7C7C1B78             or r28,r3,r3
+  08264C9DC  EF6A5828             fsubs f27,f10,f11
+  08264C9E0  C1250000             lfs f9,0x0(r5)
+  08264C9E4  C1030010             lfs f8,0x10(r3)
+  08264C9E8  FFC00890             fmr f30,f1
+  08264C9EC  EFA84828             fsubs f29,f8,f9
+  08264C9F0  C0E3001C             lfs f7,0x1c(r3)
+  08264C9F4  C00BB354             lfs f0,-0x4cac(r11)
+  08264C9F8  7CDD3378             or r29,r6,r6
+  08264C9FC  7CFE3B78             or r30,r7,r7
+  08264CA00  3BE30010             addi r31,r3,0x10
+  08264CA04  EFE769F8             fmsubs f31,f7,f7,f13
+  08264CA08  ECDC0732             fmuls f6,f28,f28
+  08264CA0C  ECBB36FA             fmadds f5,f27,f27,f6
+  08264CA10  EF5D2F7A             fmadds f26,f29,f29,f5
+  08264CA14  EC9A0032             fmuls f4,f26,f0
+  08264CA18  FF1F2000             fcmpu cr6,f31,f4
+  08264CA1C  40980018             bge cr6,0x8264ca34
+LAB_8264ca20:
+  08264CA20  38600000             li r3,0x0
+  08264CA24  382100C0             addi r1,r1,0xc0
+  08264CA28  3981FFD8             subi r12,r1,0x28
+  08264CA2C  48631FA1             bl 0x82c7e9cc
+  08264CA30  48631B48             b 0x82c7e578
+LAB_8264ca34:
+  08264CA34  38810050             addi r4,r1,0x50
+  08264CA38  7F83E378             or r3,r28,r28
+  08264CA3C  4BDFF21D             bl 0x8244bc58
+  08264CA40  C1610058             lfs f11,0x58(r1)
+  08264CA44  C1410054             lfs f10,0x54(r1)
+  08264CA48  39200000             li r9,0x0
+  08264CA4C  C1210050             lfs f9,0x50(r1)
+  08264CA50  2B1D0000             cmplwi cr6,r29,0x0
+  08264CA54  419A0084             beq cr6,0x8264cad8
+  08264CA58  C01F0004             lfs f0,0x4(r31)
+  08264CA5C  397E0008             addi r11,r30,0x8
+  08264CA60  C1BF0000             lfs f13,0x0(r31)
+  08264CA64  C19F0008             lfs f12,0x8(r31)
+LAB_8264ca68:
+  08264CA68  C10BFFFC             lfs f8,-0x4(r11)
+  08264CA6C  39400001             li r10,0x1
+  08264CA70  C0EBFFF8             lfs f7,-0x8(r11)
+  08264CA74  ECC802B2             fmuls f6,f8,f10
+  08264CA78  ECA70372             fmuls f5,f7,f13
+  08264CA7C  C08B0000             lfs f4,0x0(r11)
+  08264CA80  C06B0004             lfs f3,0x4(r11)
+  08264CA84  EC47327A             fmadds f2,f7,f9,f6
+  08264CA88  EC28283A             fmadds f1,f8,f0,f5
+  08264CA8C  ED0412FA             fmadds f8,f4,f11,f2
+  08264CA90  ECE40B3A             fmadds f7,f4,f12,f1
+  08264CA94  FCC04210             fabs f6,f8
+  08264CA98  ECA7182A             fadds f5,f7,f3
+  08264CA9C  EC880232             fmuls f4,f8,f8
+  08264CAA0  EC662FBA             fmadds f3,f6,f30,f5
+  08264CAA4  EC44FFF8             fmsubs f2,f4,f31,f31
+  08264CAA8  FC201A10             fabs f1,f3
+  08264CAAC  ED0100F2             fmuls f8,f1,f3
+  08264CAB0  FF081000             fcmpu cr6,f8,f2
+  08264CAB4  41980008             blt cr6,0x8264cabc
+  08264CAB8  39400000             li r10,0x0
+LAB_8264cabc:
+  08264CABC  554A063E             rlwinm r10,r10,0x0,0x18,0x1f
+  08264CAC0  2B0A0000             cmplwi cr6,r10,0x0
+  08264CAC4  409AFF5C             bne cr6,0x8264ca20
+  08264CAC8  39290001             addi r9,r9,0x1
+  08264CACC  396B0010             addi r11,r11,0x10
+  08264CAD0  7F09E840             cmplw cr6,r9,r29
+  08264CAD4  4198FF94             blt cr6,0x8264ca68
+LAB_8264cad8:
+  08264CAD8  EDBAF828             fsubs f13,f26,f31
+  08264CADC  3D608200             lis r11,-0x7e00
+  08264CAE0  38600003             li r3,0x3
+  08264CAE4  C00B1214             lfs f0,0x1214(r11)
+  08264CAE8  FF0D0000             fcmpu cr6,f13,f0
+  08264CAEC  41990014             bgt cr6,0x8264cb00
+  08264CAF0  382100C0             addi r1,r1,0xc0
+  08264CAF4  3981FFD8             subi r12,r1,0x28
+  08264CAF8  48631ED5             bl 0x82c7e9cc
+  08264CAFC  48631A7C             b 0x82c7e578
+LAB_8264cb00:
+  08264CB00  ED890772             fmuls f12,f9,f29
+  08264CB04  3D60820B             lis r11,-0x7df5
+  08264CB08  C13C001C             lfs f9,0x1c(r28)
+  08264CB0C  C00BB350             lfs f0,-0x4cb0(r11)
+  08264CB10  EC0D0032             fmuls f0,f13,f0
+  08264CB14  ED0A673A             fmadds f8,f10,f28,f12
+  08264CB18  ECEB46FA             fmadds f7,f11,f27,f8
+  08264CB1C  FDA03A10             fabs f13,f7
+  08264CB20  ECC90372             fmuls f6,f9,f13
+  08264CB24  FF060000             fcmpu cr6,f6,f0
+  08264CB28  40980008             bge cr6,0x8264cb30
+  08264CB2C  38600002             li r3,0x2
+LAB_8264cb30:
+  08264CB30  EDADD37C             fnmsubs f13,f13,f13,f26
+  08264CB34  ED800032             fmuls f12,f0,f0
+  08264CB38  ED6D07B2             fmuls f11,f13,f30
+  08264CB3C  ED4B07B2             fmuls f10,f11,f30
+  08264CB40  FF0A6000             fcmpu cr6,f10,f12
+  08264CB44  4098000C             bge cr6,0x8264cb50
+  08264CB48  5463063E             rlwinm r3,r3,0x0,0x18,0x1f
+  08264CB4C  546307FA             rlwinm r3,r3,0x0,0x1f,0x1d
+LAB_8264cb50:
+  08264CB50  382100C0             addi r1,r1,0xc0
+  08264CB54  3981FFD8             subi r12,r1,0x28
+  08264CB58  48631E75             bl 0x82c7e9cc
+  08264CB5C  48631A1C             b 0x82c7e578
 
 ; 08264CDB0  FX_AddCellGlassSurfacesInFrustumCmd  (EffectsCore/fx_glass_dpvs.cpp:162)
   08264CDB0  7D8802A6             mfspr r12,LR
@@ -59,6 +175,7 @@ LAB_8264c99c:
   08264CDFC  38A00000             li r5,0x0
   08264CE00  388000C1             li r4,0xc1
   08264CE04  482A0D5D             bl 0x828edb60
+  08264CE08  817F004C             lwz r11,0x4c(r31)
 LAB_8264ce0c:
   08264CE0C  A15D0006             lhz r10,0x6(r29)
   08264CE10  39200000             li r9,0x0
@@ -127,6 +244,82 @@ LAB_8264cecc:
 ; 08264CB60  Glass_LinkPiece_Static  (EffectsCore/fx_glass_dpvs.cpp:278)
   08264CB60  7D8802A6             mfspr r12,LR
   08264CB64  486319C9             bl 0x82c7e52c
+  08264CB68  9421FF60             stwu r1,-0xa0(r1)
+  08264CB6C  548B083C             rlwinm r11,r4,0x1,0x0,0x1e
+  08264CB70  81230034             lwz r9,0x34(r3)
+  08264CB74  81030050             lwz r8,0x50(r3)
+  08264CB78  548A2834             rlwinm r10,r4,0x5,0x0,0x1a
+  08264CB7C  7D645A14             add r11,r4,r11
+  08264CB80  7FE95214             add r31,r9,r10
+  08264CB84  556B103A             rlwinm r11,r11,0x2,0x0,0x1d
+  08264CB88  7C7D1B78             or r29,r3,r3
+  08264CB8C  7D685A14             add r11,r8,r11
+  08264CB90  7C9E2378             or r30,r4,r4
+  08264CB94  C01F0010             lfs f0,0x10(r31)
+  08264CB98  C1AB0000             lfs f13,0x0(r11)
+  08264CB9C  FF006800             fcmpu cr6,f0,f13
+  08264CBA0  409A0024             bne cr6,0x8264cbc4
+  08264CBA4  C01F0014             lfs f0,0x14(r31)
+  08264CBA8  C1AB0004             lfs f13,0x4(r11)
+  08264CBAC  FF006800             fcmpu cr6,f0,f13
+  08264CBB0  409A0014             bne cr6,0x8264cbc4
+  08264CBB4  C01F0018             lfs f0,0x18(r31)
+  08264CBB8  C1AB0008             lfs f13,0x8(r11)
+  08264CBBC  FF006800             fcmpu cr6,f0,f13
+  08264CBC0  419A00C8             beq cr6,0x8264cc88
+LAB_8264cbc4:
+  08264CBC4  3D40820B             lis r10,-0x7df5
+  08264CBC8  38810050             addi r4,r1,0x50
+  08264CBCC  7FE3FB78             or r3,r31,r31
+  08264CBD0  C00A947C             lfs f0,-0x6b84(r10)
+  08264CBD4  D00B0000             stfs f0,0x0(r11)
+  08264CBD8  D00B0004             stfs f0,0x4(r11)
+  08264CBDC  D00B0008             stfs f0,0x8(r11)
+  08264CBE0  C01F0010             lfs f0,0x10(r31)
+  08264CBE4  D0010060             stfs f0,0x60(r1)
+  08264CBE8  C1BF0014             lfs f13,0x14(r31)
+  08264CBEC  D1A10064             stfs f13,0x64(r1)
+  08264CBF0  C19F0018             lfs f12,0x18(r31)
+  08264CBF4  D1810068             stfs f12,0x68(r1)
+  08264CBF8  4BDFF061             bl 0x8244bc58
+  08264CBFC  C0010054             lfs f0,0x54(r1)
+  08264CC00  C1A10058             lfs f13,0x58(r1)
+  08264CC04  ED600032             fmuls f11,f0,f0
+  08264CC08  ED4D0372             fmuls f10,f13,f13
+  08264CC0C  C1810050             lfs f12,0x50(r1)
+  08264CC10  FD206210             fabs f9,f12
+  08264CC14  811D0054             lwz r8,0x54(r29)
+  08264CC18  57C9103A             rlwinm r9,r30,0x2,0x0,0x1d
+  08264CC1C  FCE00210             fabs f7,f0
+  08264CC20  ED0C0332             fmuls f8,f12,f12
+  08264CC24  C05F001C             lfs f2,0x1c(r31)
+  08264CC28  FCC06A10             fabs f6,f13
+  08264CC2C  38810060             addi r4,r1,0x60
+  08264CC30  7FC3F378             or r3,r30,r30
+  08264CC34  80DD0010             lwz r6,0x10(r29)
+  08264CC38  80BD0048             lwz r5,0x48(r29)
+  08264CC3C  ECAA582A             fadds f5,f10,f11
+  08264CC40  EC88502A             fadds f4,f8,f10
+  08264CC44  EC68582A             fadds f3,f8,f11
+  08264CC48  7C084C2E             lfsx f0,r8,r9
+  08264CC4C  EDA90032             fmuls f13,f9,f0
+  08264CC50  EC20282C             fsqrts f1,f5
+  08264CC54  ED4168BA             fmadds f10,f1,f2,f13
+  08264CC58  D141006C             stfs f10,0x6c(r1)
+  08264CC5C  ED870032             fmuls f12,f7,f0
+  08264CC60  ED60202C             fsqrts f11,f4
+  08264CC64  C0FF001C             lfs f7,0x1c(r31)
+  08264CC68  ED260032             fmuls f9,f6,f0
+  08264CC6C  ECCB61FA             fmadds f6,f11,f7,f12
+  08264CC70  D0C10070             stfs f6,0x70(r1)
+  08264CC74  ED00182C             fsqrts f8,f3
+  08264CC78  C0BF001C             lfs f5,0x1c(r31)
+  08264CC7C  EC88497A             fmadds f4,f8,f5,f9
+  08264CC80  D0810074             stfs f4,0x74(r1)
+  08264CC84  4841D53D             bl 0x82a6a1c0
+LAB_8264cc88:
+  08264CC88  382100A0             addi r1,r1,0xa0
+  08264CC8C  486318F0             b 0x82c7e57c
 
 ; 08264CC90  Glass_LinkPiece_Dynamic  (EffectsCore/fx_glass_dpvs.cpp:310)
   08264CC90  7D8802A6             mfspr r12,LR

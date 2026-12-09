@@ -125,6 +125,176 @@ LAB_8262ac9c:
   082CB0FD4  7D8803A6             mtspr LR,r12
   082CB0FD8  4E800020             blr
 
+; 08262ACE8  DevGui_UpdateScrollStates  (devgui/devgui_input.cpp:234)
+  08262ACE8  FBC1FFF0             std r30,-0x10(r1)
+  08262ACEC  FBE1FFF8             std r31,-0x8(r1)
+  08262ACF0  7D462050             subf r10,r6,r4
+  08262ACF4  3D208200             lis r9,-0x7e00
+  08262ACF8  3C808200             lis r4,-0x7e00
+  08262ACFC  3FC08200             lis r30,-0x7e00
+  08262AD00  3BE00002             li r31,0x2
+  08262AD04  7C662850             subf r3,r6,r5
+  08262AD08  7CCB3378             or r11,r6,r6
+  08262AD0C  C1691928             lfs f11,0x1928(r9)
+  08262AD10  C184165C             lfs f12,0x165c(r4)
+  08262AD14  7FE8FB78             or r8,r31,r31
+  08262AD18  C1BE12C4             lfs f13,0x12c4(r30)
+  08262AD1C  38A00000             li r5,0x0
+  08262AD20  38C00003             li r6,0x3
+  08262AD24  38E00001             li r7,0x1
+LAB_8262ad28:
+  08262AD28  7C035C2E             lfsx f0,r3,r11
+  08262AD2C  FF006800             fcmpu cr6,f0,f13
+  08262AD30  409A0010             bne cr6,0x8262ad40
+  08262AD34  7CAA592E             stwx r5,r10,r11
+  08262AD38  D1AB0000             stfs f13,0x0(r11)
+  08262AD3C  48000058             b 0x8262ad94
+LAB_8262ad40:
+  08262AD40  7D2A582E             lwzx r9,r10,r11
+  08262AD44  2B090001             cmplwi cr6,r9,0x1
+  08262AD48  4198003C             blt cr6,0x8262ad84
+  08262AD4C  419A002C             beq cr6,0x8262ad78
+  08262AD50  C00B0000             lfs f0,0x0(r11)
+  08262AD54  2B090003             cmplwi cr6,r9,0x3
+  08262AD58  ED41002A             fadds f10,f1,f0
+  08262AD5C  D14B0000             stfs f10,0x0(r11)
+  08262AD60  40980034             bge cr6,0x8262ad94
+  08262AD64  FF0A6000             fcmpu cr6,f10,f12
+  08262AD68  4099002C             ble cr6,0x8262ad94
+  08262AD6C  7CCA592E             stwx r6,r10,r11
+  08262AD70  D1AB0000             stfs f13,0x0(r11)
+  08262AD74  48000020             b 0x8262ad94
+LAB_8262ad78:
+  08262AD78  7FEA592E             stwx r31,r10,r11
+  08262AD7C  D1AB0000             stfs f13,0x0(r11)
+  08262AD80  48000014             b 0x8262ad94
+LAB_8262ad84:
+  08262AD84  FC000210             fabs f0,f0
+  08262AD88  FF005800             fcmpu cr6,f0,f11
+  08262AD8C  40990008             ble cr6,0x8262ad94
+  08262AD90  7CEA592E             stwx r7,r10,r11
+LAB_8262ad94:
+  08262AD94  3508FFFF             subic. r8,r8,0x1
+  08262AD98  396B0004             addi r11,r11,0x4
+  08262AD9C  4082FF8C             bne 0x8262ad28
+  08262ADA0  EBC1FFF0             ld r30,-0x10(r1)
+  08262ADA4  EBE1FFF8             ld r31,-0x8(r1)
+  08262ADA8  4E800020             blr
+
+; 08262ADB0  DevGui_UpdateMenuScroll  (devgui/devgui_input.cpp:279)
+  08262ADB0  3D60838F             lis r11,-0x7c71
+  08262ADB4  38CBD428             subi r6,r11,0x2bd8
+  08262ADB8  3D608200             lis r11,-0x7e00
+  08262ADBC  396B12C4             addi r11,r11,0x12c4
+  08262ADC0  C0060044             lfs f0,0x44(r6)
+  08262ADC4  C1A60048             lfs f13,0x48(r6)
+  08262ADC8  FD800210             fabs f12,f0
+  08262ADCC  FD606A10             fabs f11,f13
+  08262ADD0  C14B0000             lfs f10,0x0(r11)
+  08262ADD4  FF0C5800             fcmpu cr6,f12,f11
+  08262ADD8  40990010             ble cr6,0x8262ade8
+  08262ADDC  D001FFF0             stfs f0,-0x10(r1)
+  08262ADE0  D141FFF4             stfs f10,-0xc(r1)
+  08262ADE4  4800000C             b 0x8262adf0
+LAB_8262ade8:
+  08262ADE8  D1A1FFF4             stfs f13,-0xc(r1)
+  08262ADEC  D141FFF0             stfs f10,-0x10(r1)
+LAB_8262adf0:
+  08262ADF0  3D408200             lis r10,-0x7e00
+  08262ADF4  3D208200             lis r9,-0x7e00
+  08262ADF8  3CE08200             lis r7,-0x7e00
+  08262ADFC  38A00000             li r5,0x0
+  08262AE00  39060054             addi r8,r6,0x54
+  08262AE04  C18A1210             lfs f12,0x1210(r10)
+  08262AE08  7CAB2B78             or r11,r5,r5
+  08262AE0C  C1A91214             lfs f13,0x1214(r9)
+  08262AE10  C16717B4             lfs f11,0x17b4(r7)
+LAB_8262ae14:
+  08262AE14  3946003C             addi r10,r6,0x3c
+  08262AE18  B0A80000             sth r5,0x0(r8)
+  08262AE1C  7D2B5214             add r9,r11,r10
+  08262AE20  8149FFE8             lwz r10,-0x18(r9)
+  08262AE24  2F0A0003             cmpwi cr6,r10,0x3
+  08262AE28  419A0014             beq cr6,0x8262ae3c
+  08262AE2C  80E90000             lwz r7,0x0(r9)
+  08262AE30  2F070003             cmpwi cr6,r7,0x3
+  08262AE34  7CA72B78             or r7,r5,r5
+  08262AE38  409A0008             bne cr6,0x8262ae40
+LAB_8262ae3c:
+  08262AE3C  38E00001             li r7,0x1
+LAB_8262ae40:
+  08262AE40  54E7063E             rlwinm r7,r7,0x0,0x18,0x1f
+  08262AE44  2F0A0001             cmpwi cr6,r10,0x1
+  08262AE48  419A0014             beq cr6,0x8262ae5c
+  08262AE4C  81490000             lwz r10,0x0(r9)
+  08262AE50  2F0A0001             cmpwi cr6,r10,0x1
+  08262AE54  7CAA2B78             or r10,r5,r5
+  08262AE58  409A0008             bne cr6,0x8262ae60
+LAB_8262ae5c:
+  08262AE5C  39400001             li r10,0x1
+LAB_8262ae60:
+  08262AE60  3881FFF0             subi r4,r1,0x10
+  08262AE64  C129FFF0             lfs f9,-0x10(r9)
+  08262AE68  54E3063E             rlwinm r3,r7,0x0,0x18,0x1f
+  08262AE6C  C0060020             lfs f0,0x20(r6)
+  08262AE70  554A063E             rlwinm r10,r10,0x0,0x18,0x1f
+  08262AE74  2B030000             cmplwi cr6,r3,0x0
+  08262AE78  7D0B242E             lfsx f8,r11,r4
+  08262AE7C  ECE8482A             fadds f7,f8,f9
+  08262AE80  EC070032             fmuls f0,f7,f0
+  08262AE84  419A0060             beq cr6,0x8262aee4
+  08262AE88  FD200210             fabs f9,f0
+  08262AE8C  39460058             addi r10,r6,0x58
+  08262AE90  7D0B542E             lfsx f8,r11,r10
+  08262AE94  ECE9407A             fmadds f7,f9,f1,f8
+  08262AE98  7CEB552E             stfsx f7,r11,r10
+  08262AE9C  FF075800             fcmpu cr6,f7,f11
+  08262AEA0  4099006C             ble cr6,0x8262af0c
+  08262AEA4  FC00636E             fsel f0,f0,f13,f12
+  08262AEA8  FD20001E             fctiwz f9,f0
+  08262AEAC  D921FFF8             stfd f9,-0x8(r1)
+  08262AEB0  80E1FFFC             lwz r7,-0x4(r1)
+LAB_8262aeb4:
+  08262AEB4  A1280000             lhz r9,0x0(r8)
+  08262AEB8  7D290734             extsh r9,r9
+  08262AEBC  7C893A14             add r4,r9,r7
+  08262AEC0  7C830734             extsh r3,r4
+  08262AEC4  B0680000             sth r3,0x0(r8)
+  08262AEC8  7C0B542E             lfsx f0,r11,r10
+  08262AECC  ED205828             fsubs f9,f0,f11
+  08262AED0  7D2B552E             stfsx f9,r11,r10
+  08262AED4  FD004890             fmr f8,f9
+  08262AED8  FF095800             fcmpu cr6,f9,f11
+  08262AEDC  4199FFD8             bgt cr6,0x8262aeb4
+  08262AEE0  4800002C             b 0x8262af0c
+LAB_8262aee4:
+  08262AEE4  554A063E             rlwinm r10,r10,0x0,0x18,0x1f
+  08262AEE8  2B0A0000             cmplwi cr6,r10,0x0
+  08262AEEC  419A0020             beq cr6,0x8262af0c
+  08262AEF0  FC00636E             fsel f0,f0,f13,f12
+  08262AEF4  39460058             addi r10,r6,0x58
+  08262AEF8  FD20001E             fctiwz f9,f0
+  08262AEFC  D921FFF8             stfd f9,-0x8(r1)
+  08262AF00  8121FFFC             lwz r9,-0x4(r1)
+  08262AF04  B1280000             sth r9,0x0(r8)
+  08262AF08  7D4B552E             stfsx f10,r11,r10
+LAB_8262af0c:
+  08262AF0C  39080002             addi r8,r8,0x2
+  08262AF10  39460058             addi r10,r6,0x58
+  08262AF14  396B0004             addi r11,r11,0x4
+  08262AF18  7F085000             cmpw cr6,r8,r10
+  08262AF1C  4198FEF8             blt cr6,0x8262ae14
+  08262AF20  4E800020             blr
+
+; 08262A830  DevGui_InputInit  (devgui/devgui_input.cpp:328)
+  08262A830  3D60838F             lis r11,-0x7c71
+  08262A834  3D408262             lis r10,-0x7d9e
+  08262A838  3D208207             lis r9,-0x7df9
+  08262A83C  38ABD414             subi r5,r11,0x2bec
+  08262A840  3869B86C             subi r3,r9,0x4794
+  08262A844  388A6E20             addi r4,r10,0x6e20
+  08262A848  48120480             b 0x8274acc8
+
 ; 08262A850  DevGui_InputShutdown  (devgui/devgui_input.cpp:337)
   08262A850  3D608207             lis r11,-0x7df9
   08262A854  386BB86C             subi r3,r11,0x4794
@@ -135,8 +305,124 @@ LAB_8262ac9c:
   08262A864  906BD428             stw r3,-0x2bd8(r11)
   08262A868  4E800020             blr
 
+; 08262A870  DevGui_InputUpdateGamepad  (devgui/devgui_input.cpp:355)
+  08262A870  7D8802A6             mfspr r12,LR
+  08262A874  9181FFF8             stw r12,-0x8(r1)
+  08262A878  FBE1FFF0             std r31,-0x10(r1)
+  08262A87C  9421FFA0             stwu r1,-0x60(r1)
+  08262A880  3D60838F             lis r11,-0x7c71
+  08262A884  3BEBD428             subi r31,r11,0x2bd8
+  08262A888  806BD428             lwz r3,-0x2bd8(r11)
+  08262A88C  2F030000             cmpwi cr6,r3,0x0
+  08262A890  907F0004             stw r3,0x4(r31)
+  08262A894  41980044             blt cr6,0x8262a8d8
+  08262A898  48347621             bl 0x82971eb8
+  08262A89C  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  08262A8A0  2B0B0000             cmplwi cr6,r11,0x0
+  08262A8A4  419A0034             beq cr6,0x8262a8d8
+  08262A8A8  3D608200             lis r11,-0x7e00
+  08262A8AC  3D408200             lis r10,-0x7e00
+  08262A8B0  38600001             li r3,0x1
+  08262A8B4  C00B2408             lfs f0,0x2408(r11)
+  08262A8B8  C1AA17B4             lfs f13,0x17b4(r10)
+  08262A8BC  D01F0068             stfs f0,0x68(r31)
+  08262A8C0  D1BF006C             stfs f13,0x6c(r31)
+  08262A8C4  38210060             addi r1,r1,0x60
+  08262A8C8  8181FFF8             lwz r12,-0x8(r1)
+  08262A8CC  7D8803A6             mtspr LR,r12
+  08262A8D0  EBE1FFF0             ld r31,-0x10(r1)
+  08262A8D4  4E800020             blr
+LAB_8262a8d8:
+  08262A8D8  3960FFFF             li r11,-0x1
+  08262A8DC  38600000             li r3,0x0
+  08262A8E0  917F0004             stw r11,0x4(r31)
+  08262A8E4  38210060             addi r1,r1,0x60
+  08262A8E8  8181FFF8             lwz r12,-0x8(r1)
+  08262A8EC  7D8803A6             mtspr LR,r12
+  08262A8F0  EBE1FFF0             ld r31,-0x10(r1)
+  08262A8F4  4E800020             blr
+
+; 08262AF28  DevGui_InputUpdate  (devgui/devgui_input.cpp:386)
+  08262AF28  7D8802A6             mfspr r12,LR
+  08262AF2C  486535F5             bl 0x82c7e520
+  08262AF30  DBC1FFB8             stfd f30,-0x48(r1)
+  08262AF34  DBE1FFC0             stfd f31,-0x40(r1)
+  08262AF38  9421FF60             stwu r1,-0xa0(r1)
+  08262AF3C  FFC00890             fmr f30,f1
+  08262AF40  4BFFF931             bl 0x8262a870
+  08262AF44  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  08262AF48  2B0B0000             cmplwi cr6,r11,0x0
+  08262AF4C  409A0018             bne cr6,0x8262af64
+  08262AF50  38600000             li r3,0x0
+  08262AF54  382100A0             addi r1,r1,0xa0
+  08262AF58  CBC1FFB8             lfd f30,-0x48(r1)
+  08262AF5C  CBE1FFC0             lfd f31,-0x40(r1)
+  08262AF60  48653610             b 0x82c7e570
+LAB_8262af64:
+  08262AF64  3D6082D1             lis r11,-0x7d2f
+  08262AF68  3D408200             lis r10,-0x7e00
+  08262AF6C  3B4BBDCC             subi r26,r11,0x4234
+  08262AF70  3B600000             li r27,0x0
+  08262AF74  3D60838F             lis r11,-0x7c71
+  08262AF78  7F7DDB78             or r29,r27,r27
+  08262AF7C  C3EA12C4             lfs f31,0x12c4(r10)
+  08262AF80  7F5CD378             or r28,r26,r26
+  08262AF84  3BCBD428             subi r30,r11,0x2bd8
+LAB_8262af88:
+  08262AF88  397E0008             addi r11,r30,0x8
+  08262AF8C  7FFD5A14             add r31,r29,r11
+  08262AF90  7D5D58AE             lbzx r10,r29,r11
+  08262AF94  995F000B             stb r10,0xb(r31)
+  08262AF98  7F7D59AE             stbx r27,r29,r11
+  08262AF9C  807E0004             lwz r3,0x4(r30)
+  08262AFA0  2F030000             cmpwi cr6,r3,0x0
+  08262AFA4  41980020             blt cr6,0x8262afc4
+  08262AFA8  809C0000             lwz r4,0x0(r28)
+  08262AFAC  4834700D             bl 0x82971fb8
+  08262AFB0  FF01F800             fcmpu cr6,f1,f31
+  08262AFB4  39600001             li r11,0x1
+  08262AFB8  41990008             bgt cr6,0x8262afc0
+  08262AFBC  7F6BDB78             or r11,r27,r27
+LAB_8262afc0:
+  08262AFC0  997F0000             stb r11,0x0(r31)
+LAB_8262afc4:
+  08262AFC4  3B9C0004             addi r28,r28,0x4
+  08262AFC8  397A002C             addi r11,r26,0x2c
+  08262AFCC  3BBD0001             addi r29,r29,0x1
+  08262AFD0  7F1C5800             cmpw cr6,r28,r11
+  08262AFD4  4198FFB4             blt cr6,0x8262af88
+  08262AFD8  4BFFFB91             bl 0x8262ab68
+  08262AFDC  38DE0034             addi r6,r30,0x34
+  08262AFE0  38BE002C             addi r5,r30,0x2c
+  08262AFE4  FC20F090             fmr f1,f30
+  08262AFE8  389E0024             addi r4,r30,0x24
+  08262AFEC  4BFFFCFD             bl 0x8262ace8
+  08262AFF0  817E0004             lwz r11,0x4(r30)
+  08262AFF4  2F0B0000             cmpwi cr6,r11,0x0
+  08262AFF8  41980014             blt cr6,0x8262b00c
+  08262AFFC  38DE004C             addi r6,r30,0x4c
+  08262B000  38BE0044             addi r5,r30,0x44
+  08262B004  389E003C             addi r4,r30,0x3c
+  08262B008  4BFFFCE1             bl 0x8262ace8
+LAB_8262b00c:
+  08262B00C  FC20F090             fmr f1,f30
+  08262B010  4BFFFDA1             bl 0x8262adb0
+  08262B014  38600001             li r3,0x1
+  08262B018  382100A0             addi r1,r1,0xa0
+  08262B01C  CBC1FFB8             lfd f30,-0x48(r1)
+  08262B020  CBE1FFC0             lfd f31,-0x40(r1)
+  08262B024  4865354C             b 0x82c7e570
+
 ; 08262A8F8  DevGui_MouseEvent  (devgui/devgui_input.cpp:475)
   08262A8F8  4E800020             blr
+
+; 08262A900  DevGui_GetMenuScroll  (devgui/devgui_input.cpp:489)
+  08262A900  3D60838F             lis r11,-0x7c71
+  08262A904  546A083C             rlwinm r10,r3,0x1,0x0,0x1e
+  08262A908  396BD428             subi r11,r11,0x2bd8
+  08262A90C  392B0054             addi r9,r11,0x54
+  08262A910  7C6A4A2E             lhzx r3,r10,r9
+  08262A914  4E800020             blr
 
 ; 08262B028  DevGui_UpdateIntScroll  (devgui/devgui_input.cpp:498)
   08262B028  7D8802A6             mfspr r12,LR
@@ -326,3 +612,170 @@ LAB_8262b2b0:
 ; 08262A918  DevGui_UpdateFloatScroll  (devgui/devgui_input.cpp:587)
   08262A918  7D8802A6             mfspr r12,LR
   08262A91C  48653C11             bl 0x82c7e52c
+  08262A920  3981FFE0             subi r12,r1,0x20
+  08262A924  48654055             bl 0x82c7e978
+  08262A928  9421FF50             stwu r1,-0xb0(r1)
+  08262A92C  EFE41828             fsubs f31,f4,f3
+  08262A930  3D208200             lis r9,-0x7e00
+  08262A934  3D60820A             lis r11,-0x7df6
+  08262A938  FFC00890             fmr f30,f1
+  08262A93C  3D408200             lis r10,-0x7e00
+  08262A940  FF001090             fmr f24,f2
+  08262A944  FF401890             fmr f26,f3
+  08262A948  7D1D4378             or r29,r8,r8
+  08262A94C  FF202090             fmr f25,f4
+  08262A950  3BEB56B0             addi r31,r11,0x56b0
+  08262A954  C38912C4             lfs f28,0x12c4(r9)
+  08262A958  FFA02890             fmr f29,f5
+  08262A95C  FF603090             fmr f27,f6
+  08262A960  3BCA0C0C             addi r30,r10,0xc0c
+  08262A964  FF1FE000             fcmpu cr6,f31,f28
+  08262A968  40980020             bge cr6,0x8262a988
+  08262A96C  3D60820A             lis r11,-0x7df6
+  08262A970  7FC6F378             or r6,r30,r30
+  08262A974  38EB56A0             addi r7,r11,0x56a0
+  08262A978  7FE3FB78             or r3,r31,r31
+  08262A97C  38A00000             li r5,0x0
+  08262A980  38800252             li r4,0x252
+  08262A984  482C31DD             bl 0x828edb60
+LAB_8262a988:
+  08262A988  FF1DE000             fcmpu cr6,f29,f28
+  08262A98C  409A0020             bne cr6,0x8262a9ac
+  08262A990  3D608202             lis r11,-0x7dfe
+  08262A994  7FC6F378             or r6,r30,r30
+  08262A998  38EBDB78             subi r7,r11,0x2488
+  08262A99C  7FE3FB78             or r3,r31,r31
+  08262A9A0  38A00000             li r5,0x0
+  08262A9A4  38800253             li r4,0x253
+  08262A9A8  482C31B9             bl 0x828edb60
+LAB_8262a9ac:
+  08262A9AC  2F1D0000             cmpwi cr6,r29,0x0
+  08262A9B0  4198000C             blt cr6,0x8262a9bc
+  08262A9B4  2F1D0002             cmpwi cr6,r29,0x2
+  08262A9B8  41980020             blt cr6,0x8262a9d8
+LAB_8262a9bc:
+  08262A9BC  3D60820A             lis r11,-0x7df6
+  08262A9C0  7FC6F378             or r6,r30,r30
+  08262A9C4  38EB566C             addi r7,r11,0x566c
+  08262A9C8  7FE3FB78             or r3,r31,r31
+  08262A9CC  38A00000             li r5,0x0
+  08262A9D0  38800254             li r4,0x254
+  08262A9D4  482C318D             bl 0x828edb60
+LAB_8262a9d8:
+  08262A9D8  3D60838F             lis r11,-0x7c71
+  08262A9DC  57AA103A             rlwinm r10,r29,0x2,0x0,0x1d
+  08262A9E0  396BD428             subi r11,r11,0x2bd8
+  08262A9E4  392B0044             addi r9,r11,0x44
+  08262A9E8  390B0024             addi r8,r11,0x24
+  08262A9EC  C00B0020             lfs f0,0x20(r11)
+  08262A9F0  C1AB0068             lfs f13,0x68(r11)
+  08262A9F4  7D8A4C2E             lfsx f12,r10,r9
+  08262A9F8  ED6C0032             fmuls f11,f12,f0
+  08262A9FC  7D2A402E             lwzx r9,r10,r8
+  08262AA00  2F090003             cmpwi cr6,r9,0x3
+  08262AA04  ED4B6824             fdivs f10,f11,f13
+  08262AA08  ED2A07F2             fmuls f9,f10,f31
+  08262AA0C  EDA907B2             fmuls f13,f9,f30
+  08262AA10  409A0054             bne cr6,0x8262aa64
+  08262AA14  3D208200             lis r9,-0x7e00
+  08262AA18  C16B006C             lfs f11,0x6c(r11)
+  08262AA1C  C18917B4             lfs f12,0x17b4(r9)
+  08262AA20  ED8C0024             fdivs f12,f12,f0
+  08262AA24  FF0C5800             fcmpu cr6,f12,f11
+  08262AA28  40990008             ble cr6,0x8262aa30
+  08262AA2C  FD805890             fmr f12,f11
+LAB_8262aa30:
+  08262AA30  C00B0060             lfs f0,0x60(r11)
+  08262AA34  EC00F02A             fadds f0,f0,f30
+  08262AA38  D00B0060             stfs f0,0x60(r11)
+  08262AA3C  FF006000             fcmpu cr6,f0,f12
+  08262AA40  40990038             ble cr6,0x8262aa78
+  08262AA44  392B002C             addi r9,r11,0x2c
+LAB_8262aa48:
+  08262AA48  EC006028             fsubs f0,f0,f12
+  08262AA4C  7D6A4C2E             lfsx f11,r10,r9
+  08262AA50  D00B0060             stfs f0,0x60(r11)
+  08262AA54  EDAB6F7A             fmadds f13,f11,f29,f13
+  08262AA58  FF006000             fcmpu cr6,f0,f12
+  08262AA5C  4199FFEC             bgt cr6,0x8262aa48
+  08262AA60  48000018             b 0x8262aa78
+LAB_8262aa64:
+  08262AA64  2F090001             cmpwi cr6,r9,0x1
+  08262AA68  409A0010             bne cr6,0x8262aa78
+  08262AA6C  396B002C             addi r11,r11,0x2c
+  08262AA70  7C0A5C2E             lfsx f0,r10,r11
+  08262AA74  EDA06F7A             fmadds f13,f0,f29,f13
+LAB_8262aa78:
+  08262AA78  FF0DE000             fcmpu cr6,f13,f28
+  08262AA7C  40980014             bge cr6,0x8262aa90
+  08262AA80  FC00D850             fneg f0,f27
+  08262AA84  FF0D0000             fcmpu cr6,f13,f0
+  08262AA88  40990008             ble cr6,0x8262aa90
+  08262AA8C  FDA00090             fmr f13,f0
+LAB_8262aa90:
+  08262AA90  FF0DE000             fcmpu cr6,f13,f28
+  08262AA94  40990010             ble cr6,0x8262aaa4
+  08262AA98  FF0DD800             fcmpu cr6,f13,f27
+  08262AA9C  40980008             bge cr6,0x8262aaa4
+  08262AAA0  FDA0D890             fmr f13,f27
+LAB_8262aaa4:
+  08262AAA4  EC2DC02A             fadds f1,f13,f24
+  08262AAA8  FF01D000             fcmpu cr6,f1,f26
+  08262AAAC  41990018             bgt cr6,0x8262aac4
+  08262AAB0  FC20D090             fmr f1,f26
+  08262AAB4  382100B0             addi r1,r1,0xb0
+  08262AAB8  3981FFE0             subi r12,r1,0x20
+  08262AABC  48653F09             bl 0x82c7e9c4
+  08262AAC0  48653ABC             b 0x82c7e57c
+LAB_8262aac4:
+  08262AAC4  FF01C800             fcmpu cr6,f1,f25
+  08262AAC8  41980008             blt cr6,0x8262aad0
+  08262AACC  FC20C890             fmr f1,f25
+LAB_8262aad0:
+  08262AAD0  382100B0             addi r1,r1,0xb0
+  08262AAD4  3981FFE0             subi r12,r1,0x20
+  08262AAD8  48653EED             bl 0x82c7e9c4
+  08262AADC  48653AA0             b 0x82c7e57c
+
+; 08262AAE0  DevGui_IsButtonDown  (devgui/devgui_input.cpp:639)
+  08262AAE0  3D60838F             lis r11,-0x7c71
+  08262AAE4  396BD428             subi r11,r11,0x2bd8
+  08262AAE8  394B0008             addi r10,r11,0x8
+  08262AAEC  7C6A18AE             lbzx r3,r10,r3
+  08262AAF0  4E800020             blr
+
+; 08262AAF8  DevGui_IsButtonPressed  (devgui/devgui_input.cpp:648)
+  08262AAF8  3D60838F             lis r11,-0x7c71
+  08262AAFC  396BD428             subi r11,r11,0x2bd8
+  08262AB00  394B0008             addi r10,r11,0x8
+  08262AB04  7D2A18AE             lbzx r9,r10,r3
+  08262AB08  2B090000             cmplwi cr6,r9,0x0
+  08262AB0C  419A0018             beq cr6,0x8262ab24
+  08262AB10  396B0013             addi r11,r11,0x13
+  08262AB14  7D4B18AE             lbzx r10,r11,r3
+  08262AB18  39600001             li r11,0x1
+  08262AB1C  2B0A0000             cmplwi cr6,r10,0x0
+  08262AB20  419A0008             beq cr6,0x8262ab28
+LAB_8262ab24:
+  08262AB24  39600000             li r11,0x0
+LAB_8262ab28:
+  08262AB28  5563063E             rlwinm r3,r11,0x0,0x18,0x1f
+  08262AB2C  4E800020             blr
+
+; 08262AB30  DevGui_IsButtonReleased  (devgui/devgui_input.cpp:657)
+  08262AB30  3D60838F             lis r11,-0x7c71
+  08262AB34  396BD428             subi r11,r11,0x2bd8
+  08262AB38  394B0008             addi r10,r11,0x8
+  08262AB3C  7D2A18AE             lbzx r9,r10,r3
+  08262AB40  2B090000             cmplwi cr6,r9,0x0
+  08262AB44  409A0018             bne cr6,0x8262ab5c
+  08262AB48  396B0013             addi r11,r11,0x13
+  08262AB4C  7D4B18AE             lbzx r10,r11,r3
+  08262AB50  39600001             li r11,0x1
+  08262AB54  2B0A0000             cmplwi cr6,r10,0x0
+  08262AB58  409A0008             bne cr6,0x8262ab60
+LAB_8262ab5c:
+  08262AB5C  39600000             li r11,0x0
+LAB_8262ab60:
+  08262AB60  5563063E             rlwinm r3,r11,0x0,0x18,0x1f
+  08262AB64  4E800020             blr

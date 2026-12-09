@@ -11,15 +11,3 @@ void FUN_8460cad2(void)
   halt_baddata();
 }
 
-
-// 0846D22AE  FUN_846d22ae  (line unknown)
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void FUN_846d22ae(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-

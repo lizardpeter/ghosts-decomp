@@ -86,6 +86,131 @@ void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)
 }
 
 
+// 0824BAAC0  DevGui_UpdateScrollStates  (devgui/devgui_input.cpp:234)
+
+void DevGui_UpdateScrollStates
+               (double param_1,undefined8 param_2,int param_3,int param_4,float *param_5)
+
+{
+  float fVar1;
+  uint uVar2;
+  longlong lVar3;
+  
+  param_3 = param_3 - (int)param_5;
+  param_4 = param_4 - (int)param_5;
+  lVar3 = 2;
+  do {
+    fVar1 = *(float *)(param_4 + (int)param_5);
+    if (fVar1 == 0.0) {
+      *(undefined4 *)(param_3 + (int)param_5) = 0;
+      *param_5 = 0.0;
+    }
+    else {
+      uVar2 = *(uint *)(param_3 + (int)param_5);
+      if (uVar2 == 0) {
+        if (0.4 < ABS(fVar1)) {
+          *(undefined4 *)(param_3 + (int)param_5) = 1;
+        }
+      }
+      else if (uVar2 == 1) {
+        *(undefined4 *)(param_3 + (int)param_5) = 2;
+        *param_5 = 0.0;
+      }
+      else {
+        fVar1 = *param_5;
+        *param_5 = (float)(param_1 + (double)fVar1);
+        if ((uVar2 < 3) && (0.25 < (float)(param_1 + (double)fVar1))) {
+          *(undefined4 *)(param_3 + (int)param_5) = 3;
+          *param_5 = 0.0;
+        }
+      }
+    }
+    lVar3 = lVar3 + -1;
+    param_5 = param_5 + 1;
+  } while (lVar3 != 0);
+  return;
+}
+
+
+// 0824BAB88  DevGui_UpdateMenuScroll  (devgui/devgui_input.cpp:279)
+
+void DevGui_UpdateMenuScroll(double param_1)
+
+{
+  float fVar1;
+  float fVar2;
+  bool bVar3;
+  bool bVar4;
+  short *psVar5;
+  int iVar6;
+  double dVar7;
+  float local_10 [2];
+  longlong local_8;
+  
+  if (ABS(DAT_836056ec) <= ABS(DAT_836056f0)) {
+    local_10[1] = DAT_836056f0;
+    local_10[0] = 0.0;
+  }
+  else {
+    local_10[0] = DAT_836056ec;
+    local_10[1] = 0.0;
+  }
+  psVar5 = &DAT_836056fc;
+  iVar6 = 0;
+  do {
+    *psVar5 = 0;
+    if ((*(int *)((int)&DAT_836056cc + iVar6) == 3) ||
+       (bVar3 = false, *(int *)((int)&DAT_836056e4 + iVar6) == 3)) {
+      bVar3 = true;
+    }
+    if ((*(int *)((int)&DAT_836056cc + iVar6) == 1) ||
+       (bVar4 = false, *(int *)((int)&DAT_836056e4 + iVar6) == 1)) {
+      bVar4 = true;
+    }
+    dVar7 = (double)((*(float *)((int)local_10 + iVar6) + *(float *)((int)&DAT_836056d4 + iVar6)) *
+                    DAT_836056c8);
+    if (bVar3) {
+      fVar1 = (float)(ABS(dVar7) * param_1 + (double)*(float *)((int)&DAT_83605700 + iVar6));
+      *(float *)((int)&DAT_83605700 + iVar6) = fVar1;
+      if (0.1 < fVar1) {
+        fVar1 = 1.0;
+        if (dVar7 < 0.0) {
+          fVar1 = -1.0;
+        }
+        local_8 = (longlong)(int)fVar1;
+        do {
+          *psVar5 = *psVar5 + (short)(int)fVar1;
+          fVar2 = *(float *)((int)&DAT_83605700 + iVar6) - 0.1;
+          *(float *)((int)&DAT_83605700 + iVar6) = fVar2;
+        } while (0.1 < fVar2);
+      }
+    }
+    else if (bVar4) {
+      fVar1 = 1.0;
+      if (dVar7 < 0.0) {
+        fVar1 = -1.0;
+      }
+      local_8 = (longlong)(int)fVar1;
+      *psVar5 = (short)(int)fVar1;
+      *(undefined4 *)((int)&DAT_83605700 + iVar6) = 0;
+    }
+    psVar5 = psVar5 + 1;
+    iVar6 = iVar6 + 4;
+  } while ((int)psVar5 < -0x7c9fa900);
+  return;
+}
+
+
+// 0824BA608  DevGui_InputInit  (devgui/devgui_input.cpp:328)
+
+void DevGui_InputInit(void)
+
+{
+  Cmd_AddCommandInternal(0xffffffff82040c8c,0xffffffff824b6bf8,0xffffffff83605694);
+  return;
+}
+
+
 // 0824BA628  DevGui_InputShutdown  (devgui/devgui_input.cpp:337)
 
 void DevGui_InputShutdown(void)
@@ -106,12 +231,84 @@ void DevGui_SelectGamepad(undefined4 param_1)
 }
 
 
+// 0824BA648  DevGui_InputUpdateGamepad  (devgui/devgui_input.cpp:355)
+
+undefined8 DevGui_InputUpdateGamepad(void)
+
+{
+  char cVar1;
+  
+  DAT_836056ac = DAT_836056a8;
+  if ((-1 < DAT_836056a8) && (cVar1 = GPad_IsActive(), cVar1 != '\0')) {
+    DAT_83605710 = 0x41200000;
+    DAT_83605714 = 0x3dcccccd;
+    return 1;
+  }
+  DAT_836056ac = 0xffffffff;
+  return 0;
+}
+
+
+// 0824BAD00  DevGui_InputUpdate  (devgui/devgui_input.cpp:386)
+
+undefined8 DevGui_InputUpdate(void)
+
+{
+  char cVar2;
+  undefined8 uVar1;
+  undefined4 *puVar3;
+  int iVar4;
+  undefined8 uVar5;
+  double dVar6;
+  double dVar7;
+  
+  uVar5 = FUN_82a8cfd0();
+  cVar2 = DevGui_InputUpdateGamepad();
+  if (cVar2 == '\0') {
+    uVar5 = 0;
+  }
+  else {
+    puVar3 = &DAT_82b0ad84;
+    iVar4 = 0;
+    dVar7 = 0.0;
+    do {
+      (&DAT_836056bb)[iVar4] = (&DAT_836056b0)[iVar4];
+      (&DAT_836056b0)[iVar4] = 0;
+      if (-1 < DAT_836056ac) {
+        dVar6 = (double)GPad_GetButton(DAT_836056ac,*puVar3);
+        (&DAT_836056b0)[iVar4] = dVar7 < dVar6;
+      }
+      puVar3 = puVar3 + 1;
+      iVar4 = iVar4 + 1;
+    } while ((int)puVar3 < -0x7d4f5250);
+    uVar1 = DevGui_UpdateScrollInputs();
+    uVar1 = DevGui_UpdateScrollStates
+                      (uVar5,uVar1,0xffffffff836056cc,0xffffffff836056d4,0xffffffff836056dc);
+    if (-1 < DAT_836056ac) {
+      DevGui_UpdateScrollStates(uVar1,0xffffffff836056e4,0xffffffff836056ec,0xffffffff836056f4);
+    }
+    DevGui_UpdateMenuScroll(uVar5);
+    uVar5 = 1;
+  }
+  return uVar5;
+}
+
+
 // 0824BA6D0  DevGui_MouseEvent  (devgui/devgui_input.cpp:475)
 
 void DevGui_MouseEvent(void)
 
 {
   return;
+}
+
+
+// 0824BA6D8  DevGui_GetMenuScroll  (devgui/devgui_input.cpp:489)
+
+undefined2 DevGui_GetMenuScroll(int param_1)
+
+{
+  return (&DAT_836056fc)[param_1];
 }
 
 
@@ -136,11 +333,9 @@ void DevGui_UpdateIntScroll
   FUN_82a8cfc8();
   dVar7 = (double)FUN_82a8d438();
   if (param_4 - param_3 < 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82057768,0x1f8,0,0xffffffff82000bdc,0xffffffff82057758);
   }
   if (((int)param_5 < 0) || (1 < (int)param_5)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82057768,0x1f9,0,0xffffffff82000bdc,0xffffffff82057724);
   }
   iVar4 = (int)(param_4 - param_3);
@@ -222,11 +417,64 @@ LAB_824baf80:
 
 // 0824BA6F0  DevGui_UpdateFloatScroll  (devgui/devgui_input.cpp:587)
 
-void DevGui_UpdateFloatScroll(void)
+void DevGui_UpdateFloatScroll
+               (undefined8 param_1,double param_2,double param_3,double param_4,double param_5,
+               double param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  float fVar2;
+  ulonglong in_r8;
+  double dVar3;
+  double dVar4;
+  double dVar5;
+  
   FUN_82a8cfdc();
+  dVar3 = (double)FUN_82a8d428();
+  dVar5 = (double)(float)(param_4 - param_3);
+  dVar4 = 0.0;
+  if (dVar5 < 0.0) {
+    MyAssertHandler(0xffffffff82057768,0x252,0,0xffffffff82000bdc,0xffffffff82057758);
+  }
+  if (param_5 == dVar4) {
+    MyAssertHandler(0xffffffff82057768,0x253,0,0xffffffff82000bdc,0xffffffff82012290);
+  }
+  if (((int)in_r8 < 0) || (1 < (int)in_r8)) {
+    MyAssertHandler(0xffffffff82057768,0x254,0,0xffffffff82000bdc,0xffffffff82057724);
+  }
+  iVar1 = (int)((in_r8 & 0x3fffffff) << 2);
+  dVar5 = (double)(float)((double)(float)((double)((*(float *)((int)&DAT_836056ec + iVar1) *
+                                                   DAT_836056c8) / DAT_83605710) * dVar5) * dVar3);
+  if (*(int *)((int)&DAT_836056cc + iVar1) == 3) {
+    fVar2 = 0.1 / DAT_836056c8;
+    if (DAT_83605714 < 0.1 / DAT_836056c8) {
+      fVar2 = DAT_83605714;
+    }
+    for (DAT_83605708 = (float)((double)DAT_83605708 + dVar3); fVar2 < DAT_83605708;
+        DAT_83605708 = DAT_83605708 - fVar2) {
+      dVar5 = (double)(float)((double)*(float *)((int)&DAT_836056d4 + iVar1) * param_5 + dVar5);
+    }
+  }
+  else if (*(int *)((int)&DAT_836056cc + iVar1) == 1) {
+    dVar5 = (double)(float)((double)*(float *)((int)&DAT_836056d4 + iVar1) * param_5 + dVar5);
+  }
+  if ((dVar5 < dVar4) && (-param_6 < dVar5)) {
+    dVar5 = -param_6;
+  }
+  if ((dVar4 < dVar5) && (dVar5 < param_6)) {
+    dVar5 = param_6;
+  }
+  dVar3 = (double)(float)(dVar5 + param_2);
+  if (param_3 < dVar3) {
+    if (param_4 <= dVar3) {
+      dVar3 = param_4;
+    }
+    FUN_82a8d474(dVar3);
+  }
+  else {
+    FUN_82a8d474(param_3);
+  }
+  return;
 }
 
 
@@ -236,5 +484,33 @@ undefined1 DevGui_IsButtonDown(int param_1)
 
 {
   return (&DAT_836056b0)[param_1];
+}
+
+
+// 0824BA8D0  DevGui_IsButtonPressed  (devgui/devgui_input.cpp:648)
+
+undefined8 DevGui_IsButtonPressed(int param_1)
+
+{
+  undefined8 uVar1;
+  
+  if (((&DAT_836056b0)[param_1] == '\0') || (uVar1 = 1, (&DAT_836056bb)[param_1] != '\0')) {
+    uVar1 = 0;
+  }
+  return uVar1;
+}
+
+
+// 0824BA908  DevGui_IsButtonReleased  (devgui/devgui_input.cpp:657)
+
+undefined8 DevGui_IsButtonReleased(int param_1)
+
+{
+  undefined8 uVar1;
+  
+  if (((&DAT_836056b0)[param_1] != '\0') || (uVar1 = 1, (&DAT_836056bb)[param_1] == '\0')) {
+    uVar1 = 0;
+  }
+  return uVar1;
 }
 

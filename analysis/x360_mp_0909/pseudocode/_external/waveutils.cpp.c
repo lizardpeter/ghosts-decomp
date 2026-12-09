@@ -2,11 +2,103 @@
 
 // 082C078A8  XAudio2WaveHelp::WaveFormatInitialize  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/shared/wavehlp.cpp:195)
 
-void XAudio2WaveHelp__WaveFormatInitialize(void)
+undefined2 *
+XAudio2WaveHelp__WaveFormatInitialize
+          (undefined8 param_1,ulonglong param_2,ulonglong param_3,ulonglong param_4,int param_5,
+          ulonglong param_6,ulonglong param_7,int param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  undefined2 *puVar1;
+  undefined2 *puVar2;
+  undefined2 *puVar3;
+  uint uVar4;
+  int iVar5;
+  longlong lVar6;
+  uint uVar7;
+  uint uVar8;
+  undefined2 uVar10;
+  undefined4 uVar9;
+  longlong lVar11;
+  ushort in_stack_00000056;
+  undefined4 local_50;
+  undefined4 local_4c;
+  undefined4 local_48;
+  undefined4 local_44;
+  
+  puVar2 = (undefined2 *)FUN_82c7e520();
+  uVar7 = (uint)(param_6 & 0xffff);
+  if ((param_6 & 0xffff) == 0) {
+    if ((param_3 & 0xffff) == 2) {
+      uVar7 = 4;
+    }
+    else {
+      uVar7 = -(uint)((param_3 & 0xffff) == 3) & 0x20;
+    }
+  }
+  puVar2[1] = (short)param_4;
+  *(int *)(puVar2 + 2) = param_5;
+  puVar2[7] = (short)uVar7;
+  puVar2[8] = (short)param_2 + -0x12;
+  param_4 = param_4 & 0xffff;
+  if ((param_3 & 0xffff) == 2) {
+    puVar2[10] = 7;
+    lVar11 = 7;
+    puVar2[9] = in_stack_00000056;
+    trapWord(6,(ulonglong)in_stack_00000056,0);
+    uVar4 = (in_stack_00000056 - 2) * (int)param_4;
+    uVar8 = uVar4 * 4;
+    uVar4 = uVar8 | uVar4 >> 0x1e;
+    puVar3 = puVar2 + 10;
+    iVar5 = 0;
+    lVar6 = (longlong)((int)uVar4 >> 3) + (ulonglong)((int)uVar4 < 0 && (uVar8 & 4) != 0) +
+            param_4 * 7;
+    puVar2[6] = (short)lVar6;
+    *(int *)(puVar2 + 4) =
+         (int)(((longlong)(int)((uint)lVar6 & 0xffff) * (longlong)param_5 & 0xffffffffU) /
+              (ulonglong)in_stack_00000056);
+    do {
+      puVar3[1] = *(undefined2 *)((int)&DAT_8228e544 + iVar5);
+      puVar1 = (undefined2 *)((int)&DAT_8228e554 + iVar5);
+      iVar5 = iVar5 + 2;
+      puVar3 = puVar3 + 2;
+      *puVar3 = *puVar1;
+      lVar11 = lVar11 + -1;
+    } while (lVar11 != 0);
+  }
+  else {
+    uVar8 = uVar7 * (int)param_4;
+    uVar8 = ((int)uVar8 >> 3) + (uint)((int)uVar8 < 0 && (uVar8 & 7) != 0);
+    puVar2[6] = (short)uVar8;
+    *(uint *)(puVar2 + 4) = (uVar8 & 0xffff) * param_5;
+  }
+  if ((param_2 & 0xffffffff) == 0x28) {
+    *puVar2 = 0xfffe;
+    local_48 = 0x800000aa;
+    local_44 = 0x389b71;
+    local_4c = 0x10;
+    local_50 = (undefined4)(param_3 & 0xffff);
+    puVar3 = memcpy(puVar2 + 0xc,&local_50,0x10);
+    uVar10 = (short)param_7;
+    if ((param_7 & 0xffff) == 0) {
+      uVar10 = (short)uVar7;
+    }
+    puVar2[9] = uVar10;
+    if (param_8 == -1) {
+      uVar9 = 0;
+      if ((param_4 != 0) && (param_4 < 9)) {
+        uVar9 = *(undefined4 *)(&DAT_82e1587c + (int)(param_4 << 2));
+      }
+      *(undefined4 *)(puVar2 + 10) = uVar9;
+    }
+    else {
+      *(int *)(puVar2 + 10) = param_8;
+    }
+  }
+  else {
+    *puVar2 = (short)param_3;
+    puVar3 = puVar2;
+  }
+  return puVar3;
 }
 
 
@@ -46,31 +138,111 @@ LAB_82c07af4:
 
 // 082C07588  XAudio2WaveHelp::WaveFormatCopy  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/shared/wavehlp.cpp:356)
 
-void XAudio2WaveHelp__WaveFormatCopy(void)
+void * XAudio2WaveHelp__WaveFormatCopy(undefined8 param_1,void *param_2,int *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  short *_Src;
+  void *pvVar2;
+  int iVar3;
+  size_t _Size;
+  
+  _Src = (short *)FUN_82c7e52c();
+  iVar1 = *param_3;
+  if (*_Src == 0x165) {
+    iVar3 = 0x20;
+  }
+  else if (*_Src == 1) {
+    iVar3 = 0x12;
+  }
+  else {
+    iVar3 = (ushort)_Src[8] + 0x12;
+  }
+  *param_3 = iVar3;
+  if (*_Src == 0x165) {
+    _Size = 0x20;
+  }
+  else if (*_Src == 1) {
+    _Size = 0x10;
+  }
+  else {
+    _Size = (ushort)_Src[8] + 0x12;
+  }
+  memcpy(param_2,_Src,_Size);
+  pvVar2 = memset((void *)(_Size + (int)param_2),0,iVar1 - _Size);
+  return pvVar2;
 }
 
 
 // 082C07738  XAudio2WaveHelp::AllocateWaveFormatCopy  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/shared/wavehlp.cpp:395)
 
-void XAudio2WaveHelp__AllocateWaveFormatCopy(void)
+longlong XAudio2WaveHelp__AllocateWaveFormatCopy(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  short sVar1;
+  short *_Src;
+  longlong lVar2;
+  size_t _Size;
+  int iVar3;
+  
+  _Src = (short *)FUN_82c7e528();
+  sVar1 = *_Src;
+  if (sVar1 == 0x165) {
+    _Size = 0x20;
+  }
+  else if (sVar1 == 1) {
+    _Size = 0x10;
+  }
+  else {
+    _Size = (ushort)_Src[8] + 0x12;
+  }
+  if (sVar1 == 0x165) {
+    iVar3 = 0x20;
+  }
+  else if (sVar1 == 1) {
+    iVar3 = 0x12;
+  }
+  else {
+    iVar3 = (ushort)_Src[8] + 0x12;
+  }
+  lVar2 = CMemoryHelper__New(0xffffffff84da6cb0,iVar3,0x20970006,0);
+  if (lVar2 != 0) {
+    memcpy((void *)lVar2,_Src,_Size);
+    memset((void *)((int)(void *)lVar2 + _Size),0,iVar3 - _Size);
+  }
+  return lVar2;
 }
 
 
 // 082C07B50  XAudio2WaveHelp::WaveFormatExtensibleCopy  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/shared/wavehlp.cpp:439)
 
-void XAudio2WaveHelp__WaveFormatExtensibleCopy(void)
+void * XAudio2WaveHelp__WaveFormatExtensibleCopy
+                 (undefined8 param_1,undefined2 *param_2,undefined4 *param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  ushort uVar1;
+  ushort *puVar2;
+  void *pvVar3;
+  undefined4 uVar4;
+  uint local_40 [16];
+  
+  puVar2 = (ushort *)FUN_82c7e524();
+  uVar1 = *puVar2;
+  pvVar3 = (void *)XAudio2WaveHelp__WaveFormatCopy();
+  if (uVar1 != 0xfffe) {
+    *param_2 = 0xfffe;
+    param_2[8] = 0x16;
+    param_2[9] = puVar2[7];
+    uVar4 = XAudio2WaveHelp__ChannelMaskFromWaveFormat(puVar2,param_4);
+    *(undefined4 *)(param_2 + 10) = uVar4;
+    local_40[3] = 0x389b71;
+    local_40[1] = 0x10;
+    local_40[2] = 0x800000aa;
+    local_40[0] = (uint)uVar1;
+    pvVar3 = memcpy(param_2 + 0xc,local_40,0x10);
+    *param_3 = 0x28;
+  }
+  return pvVar3;
 }
 
 

@@ -292,11 +292,33 @@ LAB_82bb93d4:
 
 // 082BB9428  D3D::XBMAllocateFrameMemory  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/movie.cpp:228)
 
-void D3D__XBMAllocateFrameMemory(void)
+void D3D__XBMAllocateFrameMemory
+               (undefined8 param_1,ulonglong param_2,int *param_3,undefined4 *param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  undefined8 uVar1;
+  int iVar2;
+  undefined4 uVar3;
+  
+  uVar1 = FUN_82c7e524();
+  uVar3 = 0;
+  iVar2 = MmAllocatePhysicalMemoryEx(2,uVar1,0x404,0,0xffffffffffffffff,0x1000);
+  if (iVar2 == 0) {
+    DAT_84d9a7f8 = DAT_84d9a7f8 + 1;
+    iVar2 = XMemAlloc(uVar1,0xffffffffb9800000);
+    if (iVar2 == 0) {
+      if ((param_2 & 0xffffffff) != 0) {
+        iVar2 = (int)param_2;
+        uVar3 = 2;
+      }
+    }
+    else {
+      uVar3 = 1;
+    }
+  }
+  *param_3 = iVar2;
+  *param_4 = uVar3;
+  return;
 }
 
 
@@ -361,11 +383,68 @@ void * D3D__XBMDestroyContext(int param_1)
 
 // 082BB9600  D3D::XBMCreateContext  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/movie.cpp:320)
 
-void D3D__XBMCreateContext(void)
+/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Removing unreachable block (ram,0x82bb99a0) */
+/* WARNING: Removing unreachable block (ram,0x82bb9800) */
+/* WARNING: Removing unreachable block (ram,0x82bb9998) */
+/* WARNING: Removing unreachable block (ram,0x82bb9ae4) */
+/* WARNING: Removing unreachable block (ram,0x82bb9b3c) */
+/* WARNING: Removing unreachable block (ram,0x82bb9b4c) */
+/* WARNING: Removing unreachable block (ram,0x82bb9b70) */
+/* WARNING: Removing unreachable block (ram,0x82bb9b7c) */
+/* WARNING: Removing unreachable block (ram,0x82bb9b8c) */
+/* WARNING: Removing unreachable block (ram,0x82bb9bac) */
+/* WARNING: Removing unreachable block (ram,0x82bb9bc0) */
+/* WARNING: Removing unreachable block (ram,0x82bb9bd4) */
+/* WARNING: Removing unreachable block (ram,0x82bb9bc8) */
+/* WARNING: Removing unreachable block (ram,0x82bb9bd8) */
+/* WARNING: Removing unreachable block (ram,0x82bb9bf8) */
+/* WARNING: Removing unreachable block (ram,0x82bb9c40) */
+/* WARNING: Removing unreachable block (ram,0x82bb9c48) */
+/* WARNING: Removing unreachable block (ram,0x82bb9c5c) */
+/* WARNING: Removing unreachable block (ram,0x82bb9c60) */
+/* WARNING: Removing unreachable block (ram,0x82bb9c84) */
+/* WARNING: Removing unreachable block (ram,0x82bb9c9c) */
+/* WARNING: Removing unreachable block (ram,0x82bb9c94) */
+/* WARNING: Removing unreachable block (ram,0x82bb9ca0) */
+/* WARNING: Removing unreachable block (ram,0x82bb9cb0) */
+/* WARNING: Removing unreachable block (ram,0x82bb9ce4) */
+/* WARNING: Removing unreachable block (ram,0x82bb9d20) */
+/* WARNING: Removing unreachable block (ram,0x82bb9cfc) */
+/* WARNING: Removing unreachable block (ram,0x82bb9cd8) */
+/* WARNING: Removing unreachable block (ram,0x82bb9d04) */
+/* WARNING: Removing unreachable block (ram,0x82bb9be8) */
+/* WARNING: Removing unreachable block (ram,0x82bb9d2c) */
+/* WARNING: Removing unreachable block (ram,0x82bb9808) */
+
+void D3D__XBMCreateContext(undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e500();
+  short sVar1;
+  short sVar2;
+  int iVar3;
+  undefined1 in_vs32 [16];
+  undefined1 in_vs36 [16];
+  undefined1 in_vs40 [16];
+  undefined1 in_vs41 [16];
+  undefined1 in_vs43 [16];
+  
+  iVar3 = FUN_82c7e500();
+  *(uint *)(iVar3 + 0x5f90) = *(uint *)(iVar3 + 0x5f90) & 0x1fffffff;
+  sVar2 = ((ushort)((uint)*(undefined4 *)(param_2 + 0x28) >> 0x1e) & 2) + 1;
+  sVar1 = ((ushort)*(uint *)(param_2 + 0x24) & 0x1fff) + sVar2;
+  sVar2 = ((ushort)(*(uint *)(param_2 + 0x24) >> 0xd) & 0x1fff) + sVar2;
+  *(short *)(iVar3 + 0x5ea4) = sVar1;
+  *(short *)(iVar3 + 0x5ea6) = sVar2;
+  *(ushort *)(iVar3 + 0x5ea8) = sVar1 + 0x1fU & 0xffe0;
+  *(ushort *)(iVar3 + 0x5eaa) = sVar2 + 0x1fU & 0xffe0;
+  altv207_13(in_vs32,in_vs36);
+  altv300_27(in_vs32,in_vs40);
+  altv300_29(in_vs40,in_vs43);
+  altv300_21(in_vs32,in_vs41);
+  altv300_23(in_vs43,in_vs41);
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
 }
 
 

@@ -36,7 +36,6 @@ void NetadrToSockadr(int *param_1,undefined4 *param_2)
   undefined2 uVar1;
   
   if ((*param_1 != 3) && (*param_1 != 4)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f82f0,0x65,0,0xffffffff82000c0c,0xffffffff821f8344);
   }
   *param_2 = 0;
@@ -67,7 +66,6 @@ void SockadrToNetadr(short *param_1,undefined4 *param_2)
 
 {
   if (*param_1 != 2) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f82f0,0x73,0,0xffffffff82000c0c,0xffffffff821f8374);
   }
   if (*param_1 == 2) {
@@ -87,7 +85,6 @@ int NET_InAddrToString(byte *param_1,char *param_2)
   int iVar1;
   
   if (param_1 == (byte *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f82f0,0x91,0,0xffffffff82000c0c,0xffffffff821f838c);
   }
   iVar1 = _snprintf(param_2,0x10,"%u.%u.%u.%u",(ulonglong)*param_1,(ulonglong)param_1[1],
@@ -104,7 +101,6 @@ void NET_InAddrPrint(ulonglong param_1)
   undefined1 auStack_20 [16];
   
   if ((param_1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f82f0,0xa2,0,0xffffffff82000c0c,0xffffffff821f838c);
   }
   NET_InAddrToString(param_1,auStack_20);
@@ -147,7 +143,6 @@ void NET_InAddrIsLoopback(ulonglong param_1)
 
 {
   if ((param_1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f82f0,0xb0,0,0xffffffff82000c0c,0xffffffff821f838c);
   }
   NET_CompareInAddrs(param_1,0xffffffff82e004a0);
@@ -161,7 +156,6 @@ void NET_InAddrIsBroadcast(ulonglong param_1)
 
 {
   if ((param_1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f82f0,0xb8,0,0xffffffff82000c0c,0xffffffff821f838c);
   }
   NET_CompareInAddrs(param_1,0xffffffff82e004a4);
@@ -175,7 +169,6 @@ void NET_InAddrSetLoopback(ulonglong param_1)
 
 {
   if ((param_1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f82f0,0xc0,0,0xffffffff82000c0c,0xffffffff821f838c);
   }
   Com_Memcpy(param_1,0xffffffff82e004a0,4);
@@ -189,7 +182,6 @@ void NET_InAddrSetBroadcast(ulonglong param_1)
 
 {
   if ((param_1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f82f0,199,0,0xffffffff82000c0c,0xffffffff821f838c);
   }
   Com_Memcpy(param_1,0xffffffff82e004a4,4);
@@ -203,7 +195,6 @@ void NET_InAddrToIpAddr(ulonglong param_1,undefined8 param_2)
 
 {
   if ((param_1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f82f0,0xce,0,0xffffffff82000c0c,0xffffffff821f83ac);
   }
   Com_Memcpy(param_2,param_1,4);
@@ -217,7 +208,6 @@ void NET_IpAddrToInAddr(undefined8 param_1,ulonglong param_2)
 
 {
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f82f0,0xd5,0,0xffffffff82000c0c,0xffffffff821f83ac);
   }
   Com_Memcpy(param_2,param_1,4);
@@ -227,11 +217,28 @@ void NET_IpAddrToInAddr(undefined8 param_1,ulonglong param_2)
 
 // 082907758  NET_CompareInAddrs  (universal/com_net.cpp:219)
 
-void NET_CompareInAddrs(void)
+bool NET_CompareInAddrs(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  byte *pbVar1;
+  byte *pbVar2;
+  longlong lVar3;
+  
+  pbVar1 = (byte *)FUN_82c7e528();
+  if (pbVar1 == (byte *)0x0) {
+    MyAssertHandler(0xffffffff821f82f0,0xdc,0,0xffffffff82000c0c,0xffffffff821f8690);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821f82f0,0xdd,0,0xffffffff82000c0c,0xffffffff821f8680);
+  }
+  pbVar2 = pbVar1 + 4;
+  do {
+    lVar3 = (ulonglong)*pbVar1 - (ulonglong)*(byte *)param_2;
+    if (lVar3 != 0) break;
+    pbVar1 = pbVar1 + 1;
+    param_2 = param_2 + 1;
+  } while (pbVar1 != pbVar2);
+  return (int)lVar3 == 0;
 }
 
 
@@ -388,5 +395,22 @@ undefined8 Sys_StringToSockaddr(char *param_1,undefined2 *param_2)
     return 1;
   }
   return 0;
+}
+
+
+// 0829078A8  Sys_StringToAdr  (universal/com_net.cpp:468)
+
+undefined8 Sys_StringToAdr(undefined8 param_1,undefined8 param_2)
+
+{
+  undefined8 uVar1;
+  undefined1 auStack_90 [128];
+  
+  uVar1 = Sys_StringToSockaddr(param_1,auStack_90);
+  if ((int)uVar1 == 0) {
+    return uVar1;
+  }
+  SockadrToNetadr(auStack_90,param_2);
+  return 1;
 }
 

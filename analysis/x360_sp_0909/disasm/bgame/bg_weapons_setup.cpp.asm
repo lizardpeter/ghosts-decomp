@@ -6,6 +6,105 @@
 ; 082819690  BG_GetPointerToWeaponDef  (bgame/bg_weapons_setup.cpp:69)
   082819690  7D8802A6             mfspr r12,LR
   082819694  48273941             bl 0x82a8cfd4
+  082819698  9421FF80             stwu r1,-0x80(r1)
+  08281969C  3D408425             lis r10,-0x7bdb
+  0828196A0  3D60821C             lis r11,-0x7de4
+  0828196A4  7C7F1B78             or r31,r3,r3
+  0828196A8  3B8B9050             subi r28,r11,0x6fb0
+  0828196AC  810AF050             lwz r8,-0xfb0(r10)
+  0828196B0  7F034040             cmplw cr6,r3,r8
+  0828196B4  40990020             ble cr6,0x828196d4
+  0828196B8  3D608200             lis r11,-0x7e00
+  0828196BC  7F83E378             or r3,r28,r28
+  0828196C0  38CB3078             addi r6,r11,0x3078
+  0828196C4  7FE7FB78             or r7,r31,r31
+  0828196C8  38A00000             li r5,0x0
+  0828196CC  38800046             li r4,0x46
+  0828196D0  4BF37A39             bl 0x82751108
+LAB_828196d4:
+  0828196D4  3D608425             lis r11,-0x7bdb
+  0828196D8  57FF103A             rlwinm r31,r31,0x2,0x0,0x1d
+  0828196DC  3BCBEC98             subi r30,r11,0x1368
+  0828196E0  3D608200             lis r11,-0x7e00
+  0828196E4  3BAB0BDC             addi r29,r11,0xbdc
+  0828196E8  7D5FF02E             lwzx r10,r31,r30
+  0828196EC  2B0A0000             cmplwi cr6,r10,0x0
+  0828196F0  409A0020             bne cr6,0x82819710
+  0828196F4  3D608200             lis r11,-0x7e00
+  0828196F8  7FA6EB78             or r6,r29,r29
+  0828196FC  38EB305C             addi r7,r11,0x305c
+  082819700  7F83E378             or r3,r28,r28
+  082819704  38A00000             li r5,0x0
+  082819708  38800047             li r4,0x47
+  08281970C  4BF379FD             bl 0x82751108
+LAB_82819710:
+  082819710  3D608425             lis r11,-0x7bdb
+  082819714  3B6BE8E0             subi r27,r11,0x1720
+  082819718  7D5FD82E             lwzx r10,r31,r27
+  08281971C  2B0A0000             cmplwi cr6,r10,0x0
+  082819720  409A0020             bne cr6,0x82819740
+  082819724  3D608202             lis r11,-0x7dfe
+  082819728  7FA6EB78             or r6,r29,r29
+  08281972C  38EBEA10             subi r7,r11,0x15f0
+  082819730  7F83E378             or r3,r28,r28
+  082819734  38A00000             li r5,0x0
+  082819738  38800048             li r4,0x48
+  08281973C  4BF379CD             bl 0x82751108
+LAB_82819740:
+  082819740  7D7FD82E             lwzx r11,r31,r27
+  082819744  7D5FF02E             lwzx r10,r31,r30
+  082819748  812B0004             lwz r9,0x4(r11)
+  08281974C  7F0A4840             cmplw cr6,r10,r9
+  082819750  419A0020             beq cr6,0x82819770
+  082819754  3D60821C             lis r11,-0x7de4
+  082819758  7FA6EB78             or r6,r29,r29
+  08281975C  38EB9000             subi r7,r11,0x7000
+  082819760  7F83E378             or r3,r28,r28
+  082819764  38A00000             li r5,0x0
+  082819768  38800049             li r4,0x49
+  08281976C  4BF3799D             bl 0x82751108
+LAB_82819770:
+  082819770  7C7FF02E             lwzx r3,r31,r30
+  082819774  38210080             addi r1,r1,0x80
+  082819778  482738AC             b 0x82a8d024
+
+; 082819780  BG_GetPointerToWeaponCompleteDef  (bgame/bg_weapons_setup.cpp:80)
+  082819780  7D8802A6             mfspr r12,LR
+  082819784  48273859             bl 0x82a8cfdc
+  082819788  9421FF90             stwu r1,-0x70(r1)
+  08281978C  3D408425             lis r10,-0x7bdb
+  082819790  3D60821C             lis r11,-0x7de4
+  082819794  7C7F1B78             or r31,r3,r3
+  082819798  3BAB9050             subi r29,r11,0x6fb0
+  08281979C  810AF050             lwz r8,-0xfb0(r10)
+  0828197A0  7F034040             cmplw cr6,r3,r8
+  0828197A4  40990020             ble cr6,0x828197c4
+  0828197A8  3D608200             lis r11,-0x7e00
+  0828197AC  7FA3EB78             or r3,r29,r29
+  0828197B0  38CB3078             addi r6,r11,0x3078
+  0828197B4  7FE7FB78             or r7,r31,r31
+  0828197B8  38A00000             li r5,0x0
+  0828197BC  38800051             li r4,0x51
+  0828197C0  4BF37949             bl 0x82751108
+LAB_828197c4:
+  0828197C4  3D608425             lis r11,-0x7bdb
+  0828197C8  57FE103A             rlwinm r30,r31,0x2,0x0,0x1d
+  0828197CC  3BEBE8E0             subi r31,r11,0x1720
+  0828197D0  7D5EF82E             lwzx r10,r30,r31
+  0828197D4  2B0A0000             cmplwi cr6,r10,0x0
+  0828197D8  409A0024             bne cr6,0x828197fc
+  0828197DC  3D608202             lis r11,-0x7dfe
+  0828197E0  3D408200             lis r10,-0x7e00
+  0828197E4  38EBEA10             subi r7,r11,0x15f0
+  0828197E8  38CA0BDC             addi r6,r10,0xbdc
+  0828197EC  7FA3EB78             or r3,r29,r29
+  0828197F0  38A00000             li r5,0x0
+  0828197F4  38800052             li r4,0x52
+  0828197F8  4BF37911             bl 0x82751108
+LAB_828197fc:
+  0828197FC  7C7EF82E             lwzx r3,r30,r31
+  082819800  38210070             addi r1,r1,0x70
+  082819804  48273828             b 0x82a8d02c
 
 ; 082819808  BG_StringCopy  (bgame/bg_weapons_setup.cpp:91)
   082819808  7D641850             subf r11,r4,r3
@@ -122,10 +221,161 @@ LAB_82819994:
 ; 0828199A0  BG_LoadPenetrationDepthTable  (bgame/bg_weapons_setup.cpp:123)
   0828199A0  7D8802A6             mfspr r12,LR
   0828199A4  48273639             bl 0x82a8cfdc
+  0828199A8  E981F000             ld r12,-0x1000(r1)
+  0828199AC  E981E000             ld r12,-0x2000(r1)
+  0828199B0  9421DF90             stwu r1,-0x2070(r1)
+  0828199B4  3FC08425             lis r30,-0x7bdb
+  0828199B8  897EE6E0             lbz r11,-0x1920(r30)
+  0828199BC  2B0B0000             cmplwi cr6,r11,0x0
+  0828199C0  409A0084             bne cr6,0x82819a44
+  0828199C4  3D60821C             lis r11,-0x7de4
+  0828199C8  3D40821C             lis r10,-0x7de4
+  0828199CC  3D20821C             lis r9,-0x7de4
+  0828199D0  38AB9168             subi r5,r11,0x6e98
+  0828199D4  388A914C             subi r4,r10,0x6eb4
+  0828199D8  38699130             subi r3,r9,0x6ed0
+  0828199DC  38C10050             addi r6,r1,0x50
+  0828199E0  4BE4FAB1             bl 0x82669490
+  0828199E4  3D008425             lis r8,-0x7bdb
+  0828199E8  7C7D1B78             or r29,r3,r3
+  0828199EC  3BE8E6E8             subi r31,r8,0x1918
+  0828199F0  38A001F0             li r5,0x1f0
+  0828199F4  38800000             li r4,0x0
+  0828199F8  7FE3FB78             or r3,r31,r31
+  0828199FC  4BF52625             bl 0x8276c020
+  082819A00  3CE08207             lis r7,-0x7df9
+  082819A04  7FA5EB78             or r5,r29,r29
+  082819A08  38675F54             addi r3,r7,0x5f54
+  082819A0C  389F007C             addi r4,r31,0x7c
+  082819A10  4BFFFE19             bl 0x82819828
+  082819A14  3CC08203             lis r6,-0x7dfd
+  082819A18  7FA5EB78             or r5,r29,r29
+  082819A1C  3866CD30             subi r3,r6,0x32d0
+  082819A20  389F00F8             addi r4,r31,0xf8
+  082819A24  4BFFFE05             bl 0x82819828
+  082819A28  3C80821C             lis r4,-0x7de4
+  082819A2C  7FA5EB78             or r5,r29,r29
+  082819A30  38648DD8             subi r3,r4,0x7228
+  082819A34  389F0174             addi r4,r31,0x174
+  082819A38  4BFFFDF1             bl 0x82819828
+  082819A3C  39600001             li r11,0x1
+  082819A40  997EE6E0             stb r11,-0x1920(r30)
+LAB_82819a44:
+  082819A44  38212070             addi r1,r1,0x2070
+  082819A48  482735E4             b 0x82a8d02c
 
 ; 082819A50  BG_GetSurfacePenetrationDepth  (bgame/bg_weapons_setup.cpp:143)
   082819A50  7D8802A6             mfspr r12,LR
   082819A54  4827357D             bl 0x82a8cfd0
+  082819A58  DBE1FFC0             stfd f31,-0x40(r1)
+  082819A5C  9421FF60             stwu r1,-0xa0(r1)
+  082819A60  3D60821C             lis r11,-0x7de4
+  082819A64  7C7F1B78             or r31,r3,r3
+  082819A68  7C9E2378             or r30,r4,r4
+  082819A6C  7CBA2B78             or r26,r5,r5
+  082819A70  2B05001F             cmplwi cr6,r5,0x1f
+  082819A74  3B8B9050             subi r28,r11,0x6fb0
+  082819A78  41980024             blt cr6,0x82819a9c
+  082819A7C  3D60821C             lis r11,-0x7de4
+  082819A80  7CA72B78             or r7,r5,r5
+  082819A84  7F83E378             or r3,r28,r28
+  082819A88  38CB91EC             subi r6,r11,0x6e14
+  082819A8C  3900001F             li r8,0x1f
+  082819A90  38A00000             li r5,0x0
+  082819A94  38800097             li r4,0x97
+  082819A98  4BF37671             bl 0x82751108
+LAB_82819a9c:
+  082819A9C  2F1A0000             cmpwi cr6,r26,0x0
+  082819AA0  409A0018             bne cr6,0x82819ab8
+  082819AA4  3D608202             lis r11,-0x7dfe
+  082819AA8  C02B6864             lfs f1,0x6864(r11)
+  082819AAC  382100A0             addi r1,r1,0xa0
+  082819AB0  CBE1FFC0             lfd f31,-0x40(r1)
+  082819AB4  4827356C             b 0x82a8d020
+LAB_82819ab8:
+  082819AB8  57EA063E             rlwinm r10,r31,0x0,0x18,0x1f
+  082819ABC  3D608200             lis r11,-0x7e00
+  082819AC0  2B0A0000             cmplwi cr6,r10,0x0
+  082819AC4  3B6B0BDC             addi r27,r11,0xbdc
+  082819AC8  409A0020             bne cr6,0x82819ae8
+  082819ACC  3D608204             lis r11,-0x7dfc
+  082819AD0  7F66DB78             or r6,r27,r27
+  082819AD4  38EBC534             subi r7,r11,0x3acc
+  082819AD8  7F83E378             or r3,r28,r28
+  082819ADC  38A00000             li r5,0x0
+  082819AE0  3880009B             li r4,0x9b
+  082819AE4  4BF37625             bl 0x82751108
+LAB_82819ae8:
+  082819AE8  7FC4F378             or r4,r30,r30
+  082819AEC  7FE3FB78             or r3,r31,r31
+  082819AF0  4BA8E569             bl 0x822a8058
+  082819AF4  7C7D1B78             or r29,r3,r3
+  082819AF8  7FC4F378             or r4,r30,r30
+  082819AFC  7FE3FB78             or r3,r31,r31
+  082819B00  4BB40139             bl 0x82359c38
+  082819B04  7C6B1B78             or r11,r3,r3
+  082819B08  38A10050             addi r5,r1,0x50
+  082819B0C  83BD004C             lwz r29,0x4c(r29)
+  082819B10  7FC4F378             or r4,r30,r30
+  082819B14  7FE3FB78             or r3,r31,r31
+  082819B18  C3EB0068             lfs f31,0x68(r11)
+  082819B1C  48001B25             bl 0x8281b640
+  082819B20  39400000             li r10,0x0
+  082819B24  39610050             addi r11,r1,0x50
+LAB_82819b28:
+  082819B28  812B0000             lwz r9,0x0(r11)
+  082819B2C  2B090000             cmplwi cr6,r9,0x0
+  082819B30  419A0010             beq cr6,0x82819b40
+  082819B34  81290020             lwz r9,0x20(r9)
+  082819B38  2B090000             cmplwi cr6,r9,0x0
+  082819B3C  409A0018             bne cr6,0x82819b54
+LAB_82819b40:
+  082819B40  394A0001             addi r10,r10,0x1
+  082819B44  396B0004             addi r11,r11,0x4
+  082819B48  2B0A0004             cmplwi cr6,r10,0x4
+  082819B4C  4198FFDC             blt cr6,0x82819b28
+  082819B50  4800001C             b 0x82819b6c
+LAB_82819b54:
+  082819B54  554B103A             rlwinm r11,r10,0x2,0x0,0x1d
+  082819B58  39410050             addi r10,r1,0x50
+  082819B5C  7D2B502E             lwzx r9,r11,r10
+  082819B60  81090020             lwz r8,0x20(r9)
+  082819B64  83A80000             lwz r29,0x0(r8)
+  082819B68  C3E80004             lfs f31,0x4(r8)
+LAB_82819b6c:
+  082819B6C  2F1D0000             cmpwi cr6,r29,0x0
+  082819B70  409A0024             bne cr6,0x82819b94
+  082819B74  3D60821C             lis r11,-0x7de4
+  082819B78  7F66DB78             or r6,r27,r27
+  082819B7C  38EB91C4             subi r7,r11,0x6e3c
+  082819B80  7F83E378             or r3,r28,r28
+  082819B84  38A00000             li r5,0x0
+  082819B88  388000AE             li r4,0xae
+  082819B8C  4BF3757D             bl 0x82751108
+  082819B90  4800002C             b 0x82819bbc
+LAB_82819b94:
+  082819B94  2B1D0004             cmplwi cr6,r29,0x4
+  082819B98  41980024             blt cr6,0x82819bbc
+  082819B9C  3D60821C             lis r11,-0x7de4
+  082819BA0  7F83E378             or r3,r28,r28
+  082819BA4  38CB9180             subi r6,r11,0x6e80
+  082819BA8  39000004             li r8,0x4
+  082819BAC  7FA7EB78             or r7,r29,r29
+  082819BB0  38A00000             li r5,0x0
+  082819BB4  388000AF             li r4,0xaf
+  082819BB8  4BF37551             bl 0x82751108
+LAB_82819bbc:
+  082819BBC  57AB2834             rlwinm r11,r29,0x5,0x0,0x1a
+  082819BC0  3D408425             lis r10,-0x7bdb
+  082819BC4  7D7D5850             subf r11,r29,r11
+  082819BC8  392AE6E8             subi r9,r10,0x1918
+  082819BCC  7D0BD214             add r8,r11,r26
+  082819BD0  5507103A             rlwinm r7,r8,0x2,0x0,0x1d
+  082819BD4  7C074C2E             lfsx f0,r7,r9
+  082819BD8  EC2007F2             fmuls f1,f0,f31
+  082819BDC  382100A0             addi r1,r1,0xa0
+  082819BE0  CBE1FFC0             lfd f31,-0x40(r1)
+  082819BE4  4827343C             b 0x82a8d020
 
 ; 082ABEA48  `dynamic_initializer_for_'COSINE_MELEE_ORIENT_ANGLE''  (bgame/bg_public.h:195)
   082ABEA48  7D8802A6             mfspr r12,LR
@@ -198,6 +448,77 @@ LAB_82819c90:
 ; 08281A620  BG_SetupAmmoIndexes  (bgame/bg_weapons_setup.cpp:307)
   08281A620  7D8802A6             mfspr r12,LR
   08281A624  482729B5             bl 0x82a8cfd8
+  08281A628  9421F780             stwu r1,-0x880(r1)
+  08281A62C  547D063E             rlwinm r29,r3,0x0,0x18,0x1f
+  08281A630  7C7C1B78             or r28,r3,r3
+  08281A634  7FA3EB78             or r3,r29,r29
+  08281A638  4BFFF059             bl 0x82819690
+  08281A63C  896307F8             lbz r11,0x7f8(r3)
+  08281A640  7C7E1B78             or r30,r3,r3
+  08281A644  2B0B0000             cmplwi cr6,r11,0x0
+  08281A648  419A0064             beq cr6,0x8281a6ac
+  08281A64C  3BE00001             li r31,0x1
+  08281A650  2B1D0001             cmplwi cr6,r29,0x1
+  08281A654  40990058             ble cr6,0x8281a6ac
+LAB_8281a658:
+  08281A658  7FE3FB78             or r3,r31,r31
+  08281A65C  4BFFF035             bl 0x82819690
+  08281A660  896307F8             lbz r11,0x7f8(r3)
+  08281A664  2B0B0000             cmplwi cr6,r11,0x0
+  08281A668  419A0038             beq cr6,0x8281a6a0
+  08281A66C  8163023C             lwz r11,0x23c(r3)
+  08281A670  815E023C             lwz r10,0x23c(r30)
+LAB_8281a674:
+  08281A674  892B0000             lbz r9,0x0(r11)
+  08281A678  890A0000             lbz r8,0x0(r10)
+  08281A67C  2F090000             cmpwi cr6,r9,0x0
+  08281A680  7D284850             subf r9,r8,r9
+  08281A684  419A0014             beq cr6,0x8281a698
+  08281A688  396B0001             addi r11,r11,0x1
+  08281A68C  394A0001             addi r10,r10,0x1
+  08281A690  2F090000             cmpwi cr6,r9,0x0
+  08281A694  419AFFE0             beq cr6,0x8281a674
+LAB_8281a698:
+  08281A698  2F090000             cmpwi cr6,r9,0x0
+  08281A69C  419A001C             beq cr6,0x8281a6b8
+LAB_8281a6a0:
+  08281A6A0  3BFF0001             addi r31,r31,0x1
+  08281A6A4  7F1FE840             cmplw cr6,r31,r29
+  08281A6A8  4198FFB0             blt cr6,0x8281a658
+LAB_8281a6ac:
+  08281A6AC  93BE0240             stw r29,0x240(r30)
+  08281A6B0  38210880             addi r1,r1,0x880
+  08281A6B4  48272974             b 0x82a8d028
+LAB_8281a6b8:
+  08281A6B8  3D6082DC             lis r11,-0x7d24
+  08281A6BC  57E3063E             rlwinm r3,r31,0x0,0x18,0x1f
+  08281A6C0  816BA898             lwz r11,-0x5768(r11)
+  08281A6C4  2B0B0000             cmplwi cr6,r11,0x0
+  08281A6C8  419A0054             beq cr6,0x8281a71c
+  08281A6CC  896B0010             lbz r11,0x10(r11)
+  08281A6D0  2B0B0000             cmplwi cr6,r11,0x0
+  08281A6D4  419A0048             beq cr6,0x8281a71c
+  08281A6D8  38C00400             li r6,0x400
+  08281A6DC  38A10050             addi r5,r1,0x50
+  08281A6E0  38800000             li r4,0x0
+  08281A6E4  4BFFF6A5             bl 0x82819d88
+  08281A6E8  7C7D1B78             or r29,r3,r3
+  08281A6EC  38C00400             li r6,0x400
+  08281A6F0  38A10450             addi r5,r1,0x450
+  08281A6F4  38800000             li r4,0x0
+  08281A6F8  7F83E378             or r3,r28,r28
+  08281A6FC  4BFFF68D             bl 0x82819d88
+  08281A700  3D60821C             lis r11,-0x7de4
+  08281A704  7C651B78             or r5,r3,r3
+  08281A708  80FE023C             lwz r7,0x23c(r30)
+  08281A70C  388B9318             subi r4,r11,0x6ce8
+  08281A710  7FA6EB78             or r6,r29,r29
+  08281A714  38600010             li r3,0x10
+  08281A718  4BE5E951             bl 0x82679068
+LAB_8281a71c:
+  08281A71C  93FE0240             stw r31,0x240(r30)
+  08281A720  38210880             addi r1,r1,0x880
+  08281A724  48272904             b 0x82a8d028
 
 ; 08281A728  BG_ForceAmmoSharing  (bgame/bg_weapons_setup.cpp:354)
   08281A728  7D8802A6             mfspr r12,LR
@@ -308,6 +629,70 @@ LAB_8281a898:
 ; 08281A8A0  BG_SetupSharedAmmoIndexes  (bgame/bg_weapons_setup.cpp:404)
   08281A8A0  7D8802A6             mfspr r12,LR
   08281A8A4  4827272D             bl 0x82a8cfd0
+  08281A8A8  9421F770             stwu r1,-0x890(r1)
+  08281A8AC  547B063E             rlwinm r27,r3,0x0,0x18,0x1f
+  08281A8B0  7C7A1B78             or r26,r3,r3
+  08281A8B4  7F63DB78             or r3,r27,r27
+  08281A8B8  3B800000             li r28,0x0
+  08281A8BC  4BFFEDD5             bl 0x82819690
+  08281A8C0  81430254             lwz r10,0x254(r3)
+  08281A8C4  3960FFFF             li r11,-0x1
+  08281A8C8  7C7E1B78             or r30,r3,r3
+  08281A8CC  91630258             stw r11,0x258(r3)
+  08281A8D0  892A0000             lbz r9,0x0(r10)
+  08281A8D4  2B090000             cmplwi cr6,r9,0x0
+  08281A8D8  419A004C             beq cr6,0x8281a924
+  08281A8DC  3BE00001             li r31,0x1
+  08281A8E0  2B1B0001             cmplwi cr6,r27,0x1
+  08281A8E4  4099003C             ble cr6,0x8281a920
+LAB_8281a8e8:
+  08281A8E8  7FEBFB78             or r11,r31,r31
+  08281A8EC  7FE3FB78             or r3,r31,r31
+  08281A8F0  538B002E             rlwimi r11,r28,0x0,0x0,0x17
+  08281A8F4  7D7C5B78             or r28,r11,r11
+  08281A8F8  4BFFED99             bl 0x82819690
+  08281A8FC  7C7D1B78             or r29,r3,r3
+  08281A900  809E0254             lwz r4,0x254(r30)
+  08281A904  80630254             lwz r3,0x254(r3)
+  08281A908  4BF86E41             bl 0x827a1748
+  08281A90C  2F030000             cmpwi cr6,r3,0x0
+  08281A910  419A001C             beq cr6,0x8281a92c
+  08281A914  3BFF0001             addi r31,r31,0x1
+  08281A918  7F1FD840             cmplw cr6,r31,r27
+  08281A91C  4198FFCC             blt cr6,0x8281a8e8
+LAB_8281a920:
+  08281A920  937E0258             stw r27,0x258(r30)
+LAB_8281a924:
+  08281A924  38210890             addi r1,r1,0x890
+  08281A928  482726F8             b 0x82a8d020
+LAB_8281a92c:
+  08281A92C  817E025C             lwz r11,0x25c(r30)
+  08281A930  93FE0258             stw r31,0x258(r30)
+  08281A934  815D025C             lwz r10,0x25c(r29)
+  08281A938  7F0A5800             cmpw cr6,r10,r11
+  08281A93C  419AFFE8             beq cr6,0x8281a924
+  08281A940  38C00400             li r6,0x400
+  08281A944  38A10050             addi r5,r1,0x50
+  08281A948  38800000             li r4,0x0
+  08281A94C  7F83E378             or r3,r28,r28
+  08281A950  4BFFF439             bl 0x82819d88
+  08281A954  7C7F1B78             or r31,r3,r3
+  08281A958  38C00400             li r6,0x400
+  08281A95C  38A10450             addi r5,r1,0x450
+  08281A960  38800000             li r4,0x0
+  08281A964  7F43D378             or r3,r26,r26
+  08281A968  4BFFF421             bl 0x82819d88
+  08281A96C  3D60821C             lis r11,-0x7de4
+  08281A970  7C661B78             or r6,r3,r3
+  08281A974  813D025C             lwz r9,0x25c(r29)
+  08281A978  388B9360             subi r4,r11,0x6ca0
+  08281A97C  80FE025C             lwz r7,0x25c(r30)
+  08281A980  7FE8FB78             or r8,r31,r31
+  08281A984  80BE0254             lwz r5,0x254(r30)
+  08281A988  38600001             li r3,0x1
+  08281A98C  4BE5EF45             bl 0x826798d0
+  08281A990  38210890             addi r1,r1,0x890
+  08281A994  4827268C             b 0x82a8d020
 
 ; 08281A998  BG_SetupClipIndexes  (bgame/bg_weapons_setup.cpp:445)
   08281A998  7D8802A6             mfspr r12,LR
@@ -462,22 +847,298 @@ LAB_8281aba0:
 ; 08281ABA8  BG_SetupWeaponAlts  (bgame/bg_weapons_setup.cpp:490)
   08281ABA8  7D8802A6             mfspr r12,LR
   08281ABAC  48272431             bl 0x82a8cfdc
+  08281ABB0  9421FB90             stwu r1,-0x470(r1)
+  08281ABB4  7C7E1B78             or r30,r3,r3
+  08281ABB8  5463063E             rlwinm r3,r3,0x0,0x18,0x1f
+  08281ABBC  7C9D2378             or r29,r4,r4
+  08281ABC0  4BFFEBC1             bl 0x82819780
+  08281ABC4  7C7F1B78             or r31,r3,r3
+  08281ABC8  80630074             lwz r3,0x74(r3)
+  08281ABCC  39600000             li r11,0x0
+  08281ABD0  917F0078             stw r11,0x78(r31)
+  08281ABD4  89430000             lbz r10,0x0(r3)
+  08281ABD8  2B0A0000             cmplwi cr6,r10,0x0
+  08281ABDC  419A004C             beq cr6,0x8281ac28
+  08281ABE0  7FA4EB78             or r4,r29,r29
+  08281ABE4  48000435             bl 0x8281b018
+  08281ABE8  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  08281ABEC  7C7D1B78             or r29,r3,r3
+  08281ABF0  2B0B0000             cmplwi cr6,r11,0x0
+  08281ABF4  409A0030             bne cr6,0x8281ac24
+  08281ABF8  38C00400             li r6,0x400
+  08281ABFC  38A10050             addi r5,r1,0x50
+  08281AC00  38800000             li r4,0x0
+  08281AC04  7FC3F378             or r3,r30,r30
+  08281AC08  4BFFF181             bl 0x82819d88
+  08281AC0C  3D60821C             lis r11,-0x7de4
+  08281AC10  7C661B78             or r6,r3,r3
+  08281AC14  80BF0074             lwz r5,0x74(r31)
+  08281AC18  388B9444             subi r4,r11,0x6bbc
+  08281AC1C  38600001             li r3,0x1
+  08281AC20  4BE5ECB1             bl 0x826798d0
+LAB_8281ac24:
+  08281AC24  93BF0078             stw r29,0x78(r31)
+LAB_8281ac28:
+  08281AC28  38210470             addi r1,r1,0x470
+  08281AC2C  48272400             b 0x82a8d02c
 
 ; 082819CA0  BG_ClearWeaponDef  (bgame/bg_weapons_setup.cpp:512)
   082819CA0  7D8802A6             mfspr r12,LR
   082819CA4  48273335             bl 0x82a8cfd8
+  082819CA8  9421FF80             stwu r1,-0x80(r1)
+  082819CAC  3D208425             lis r9,-0x7bdb
+  082819CB0  3D60821C             lis r11,-0x7de4
+  082819CB4  3D408200             lis r10,-0x7e00
+  082819CB8  3BAB9050             subi r29,r11,0x6fb0
+  082819CBC  3B8A0BDC             addi r28,r10,0xbdc
+  082819CC0  8169F050             lwz r11,-0xfb0(r9)
+  082819CC4  2B0B0000             cmplwi cr6,r11,0x0
+  082819CC8  419A0020             beq cr6,0x82819ce8
+  082819CCC  3D60821C             lis r11,-0x7de4
+  082819CD0  7F86E378             or r6,r28,r28
+  082819CD4  38EB9264             subi r7,r11,0x6d9c
+  082819CD8  7FA3EB78             or r3,r29,r29
+  082819CDC  38A00000             li r5,0x0
+  082819CE0  38800201             li r4,0x201
+  082819CE4  4BF37425             bl 0x82751108
+LAB_82819ce8:
+  082819CE8  3D608425             lis r11,-0x7bdb
+  082819CEC  38A003B8             li r5,0x3b8
+  082819CF0  3BEBE8E0             subi r31,r11,0x1720
+  082819CF4  38800000             li r4,0x0
+  082819CF8  7FE3FB78             or r3,r31,r31
+  082819CFC  482737A5             bl 0x82a8d4a0
+  082819D00  3D608425             lis r11,-0x7bdb
+  082819D04  38A003B8             li r5,0x3b8
+  082819D08  3BCBEC98             subi r30,r11,0x1368
+  082819D0C  38800000             li r4,0x0
+  082819D10  7FC3F378             or r3,r30,r30
+  082819D14  4827378D             bl 0x82a8d4a0
+  082819D18  4BFFF919             bl 0x82819630
+  082819D1C  907F0000             stw r3,0x0(r31)
+  082819D20  2B030000             cmplwi cr6,r3,0x0
+  082819D24  409A0024             bne cr6,0x82819d48
+  082819D28  3D60821C             lis r11,-0x7de4
+  082819D2C  7F86E378             or r6,r28,r28
+  082819D30  38EB9248             subi r7,r11,0x6db8
+  082819D34  7FA3EB78             or r3,r29,r29
+  082819D38  38A00000             li r5,0x0
+  082819D3C  38800208             li r4,0x208
+  082819D40  4BF373C9             bl 0x82751108
+  082819D44  807F0000             lwz r3,0x0(r31)
+LAB_82819d48:
+  082819D48  81630004             lwz r11,0x4(r3)
+  082819D4C  917E0000             stw r11,0x0(r30)
+  082819D50  4BFFF8C1             bl 0x82819610
+  082819D54  4BFFF8F5             bl 0x82819648
+  082819D58  38210080             addi r1,r1,0x80
+  082819D5C  482732CC             b 0x82a8d028
 
 ; 08281AC30  BG_SetupWeaponIndex  (bgame/bg_weapons_setup.cpp:533)
   08281AC30  7D8802A6             mfspr r12,LR
   08281AC34  482723A1             bl 0x82a8cfd4
+  08281AC38  9421FF80             stwu r1,-0x80(r1)
+  08281AC3C  3D608425             lis r11,-0x7bdb
+  08281AC40  90610094             stw r3,0x94(r1)
+  08281AC44  547F15BA             rlwinm r31,r3,0x2,0x16,0x1d
+  08281AC48  3BCBE8E0             subi r30,r11,0x1720
+  08281AC4C  3D408200             lis r10,-0x7e00
+  08281AC50  3D60821C             lis r11,-0x7de4
+  08281AC54  3B6A0BDC             addi r27,r10,0xbdc
+  08281AC58  7C7D1B78             or r29,r3,r3
+  08281AC5C  7D5FF02E             lwzx r10,r31,r30
+  08281AC60  3B8B9050             subi r28,r11,0x6fb0
+  08281AC64  2B0A0000             cmplwi cr6,r10,0x0
+  08281AC68  409A0020             bne cr6,0x8281ac88
+  08281AC6C  3D60821C             lis r11,-0x7de4
+  08281AC70  7F66DB78             or r6,r27,r27
+  08281AC74  38EB9494             subi r7,r11,0x6b6c
+  08281AC78  7F83E378             or r3,r28,r28
+  08281AC7C  38A00000             li r5,0x0
+  08281AC80  38800216             li r4,0x216
+  08281AC84  4BF36485             bl 0x82751108
+LAB_8281ac88:
+  08281AC88  7D7FF02E             lwzx r11,r31,r30
+  08281AC8C  3D408425             lis r10,-0x7bdb
+  08281AC90  392AEC98             subi r9,r10,0x1368
+  08281AC94  810B0004             lwz r8,0x4(r11)
+  08281AC98  2B080000             cmplwi cr6,r8,0x0
+  08281AC9C  7D1F492E             stwx r8,r31,r9
+  08281ACA0  409A0020             bne cr6,0x8281acc0
+  08281ACA4  3D60821C             lis r11,-0x7de4
+  08281ACA8  7F66DB78             or r6,r27,r27
+  08281ACAC  38EB9474             subi r7,r11,0x6b8c
+  08281ACB0  7F83E378             or r3,r28,r28
+  08281ACB4  38A00000             li r5,0x0
+  08281ACB8  38800218             li r4,0x218
+  08281ACBC  4BF3644D             bl 0x82751108
+LAB_8281acc0:
+  08281ACC0  7FA3EB78             or r3,r29,r29
+  08281ACC4  4BFFFBDD             bl 0x8281a8a0
+  08281ACC8  38610094             addi r3,r1,0x94
+  08281ACCC  4BFFFCCD             bl 0x8281a998
+  08281ACD0  7FA3EB78             or r3,r29,r29
+  08281ACD4  4BFFF94D             bl 0x8281a620
+  08281ACD8  38210080             addi r1,r1,0x80
+  08281ACDC  48272348             b 0x82a8d024
 
 ; 08281ACE0  BG_SetupWeaponDef  (bgame/bg_weapons_setup.cpp:548)
   08281ACE0  7D8802A6             mfspr r12,LR
   08281ACE4  482722F5             bl 0x82a8cfd8
+  08281ACE8  9421FF80             stwu r1,-0x80(r1)
+  08281ACEC  3D608425             lis r11,-0x7bdb
+  08281ACF0  7C7E1B78             or r30,r3,r3
+  08281ACF4  3BEBF050             subi r31,r11,0xfb0
+  08281ACF8  7C9C2378             or r28,r4,r4
+  08281ACFC  7CBD2B78             or r29,r5,r5
+  08281AD00  816BF050             lwz r11,-0xfb0(r11)
+  08281AD04  38EB0001             addi r7,r11,0x1
+  08281AD08  90FF0000             stw r7,0x0(r31)
+  08281AD0C  2B0700EE             cmplwi cr6,r7,0xee
+  08281AD10  41980024             blt cr6,0x8281ad34
+  08281AD14  3D60821C             lis r11,-0x7de4
+  08281AD18  3D40821C             lis r10,-0x7de4
+  08281AD1C  38CB94C0             subi r6,r11,0x6b40
+  08281AD20  386A9050             subi r3,r10,0x6fb0
+  08281AD24  390000EE             li r8,0xee
+  08281AD28  38A00000             li r5,0x0
+  08281AD2C  3880022A             li r4,0x22a
+  08281AD30  4BF363D9             bl 0x82751108
+LAB_8281ad34:
+  08281AD34  897F0003             lbz r11,0x3(r31)
+  08281AD38  3D408425             lis r10,-0x7bdb
+  08281AD3C  5569103E             rlwinm r9,r11,0x2,0x0,0x1f
+  08281AD40  390AE8E0             subi r8,r10,0x1720
+  08281AD44  7D635B78             or r3,r11,r11
+  08281AD48  7D7F5B78             or r31,r11,r11
+  08281AD4C  7FC9412E             stwx r30,r9,r8
+  08281AD50  4BFFFEE1             bl 0x8281ac30
+  08281AD54  57A7063E             rlwinm r7,r29,0x0,0x18,0x1f
+  08281AD58  2B070000             cmplwi cr6,r7,0x0
+  08281AD5C  409A0018             bne cr6,0x8281ad74
+  08281AD60  7F84E378             or r4,r28,r28
+  08281AD64  7FE3FB78             or r3,r31,r31
+  08281AD68  4BFFFE41             bl 0x8281aba8
+  08281AD6C  7FE3FB78             or r3,r31,r31
+  08281AD70  4BCFA889             bl 0x825155f8
+LAB_8281ad74:
+  08281AD74  2B1C0000             cmplwi cr6,r28,0x0
+  08281AD78  7FE3FB78             or r3,r31,r31
+  08281AD7C  419A0010             beq cr6,0x8281ad8c
+  08281AD80  7F8903A6             mtspr CTR,r28
+  08281AD84  4E800421             bctrl
+  08281AD88  7FE3FB78             or r3,r31,r31
+LAB_8281ad8c:
+  08281AD8C  38210080             addi r1,r1,0x80
+  08281AD90  48272298             b 0x82a8d028
 
 ; 08281AD98  BG_FillInAllWeaponItems  (bgame/bg_weapons_setup.cpp:580)
   08281AD98  7D8802A6             mfspr r12,LR
   08281AD9C  48272215             bl 0x82a8cfb0
+  08281ADA0  9421FB30             stwu r1,-0x4d0(r1)
+  08281ADA4  3D608425             lis r11,-0x7bdb
+  08281ADA8  3D408425             lis r10,-0x7bdb
+  08281ADAC  3ACBE8E0             subi r22,r11,0x1720
+  08281ADB0  3A400000             li r18,0x0
+  08281ADB4  3A6AEC98             subi r19,r10,0x1368
+  08281ADB8  816BE8E0             lwz r11,-0x1720(r11)
+  08281ADBC  2B0B0000             cmplwi cr6,r11,0x0
+  08281ADC0  419A000C             beq cr6,0x8281adcc
+  08281ADC4  816B0004             lwz r11,0x4(r11)
+  08281ADC8  48000008             b 0x8281add0
+LAB_8281adcc:
+  08281ADCC  7E4B9378             or r11,r18,r18
+LAB_8281add0:
+  08281ADD0  3E808425             lis r20,-0x7bdb
+  08281ADD4  916AEC98             stw r11,-0x1368(r10)
+  08281ADD8  3BA00001             li r29,0x1
+  08281ADDC  8174F050             lwz r11,-0xfb0(r20)
+  08281ADE0  3AAB0001             addi r21,r11,0x1
+  08281ADE4  2B150001             cmplwi cr6,r21,0x1
+  08281ADE8  4099012C             ble cr6,0x8281af14
+  08281ADEC  3BE00001             li r31,0x1
+  08281ADF0  3CC08202             lis r6,-0x7dfe
+  08281ADF4  3CE08200             lis r7,-0x7e00
+  08281ADF8  3D00821C             lis r8,-0x7de4
+  08281ADFC  3D20821C             lis r9,-0x7de4
+  08281AE00  3D408200             lis r10,-0x7e00
+  08281AE04  3D608202             lis r11,-0x7dfe
+  08281AE08  57E5103A             rlwinm r5,r31,0x2,0x0,0x1d
+  08281AE0C  3B26EA10             subi r25,r6,0x15f0
+  08281AE10  3B473078             addi r26,r7,0x3078
+  08281AE14  3B089444             subi r24,r8,0x6bbc
+  08281AE18  3B899050             subi r28,r9,0x6fb0
+  08281AE1C  3B6A0BDC             addi r27,r10,0xbdc
+  08281AE20  3AEBEB38             subi r23,r11,0x14c8
+LAB_8281ae24:
+  08281AE24  7D65982E             lwzx r11,r5,r19
+  08281AE28  2F0B0000             cmpwi cr6,r11,0x0
+  08281AE2C  409A001C             bne cr6,0x8281ae48
+  08281AE30  7EE7BB78             or r7,r23,r23
+  08281AE34  7F66DB78             or r6,r27,r27
+  08281AE38  7F83E378             or r3,r28,r28
+  08281AE3C  38A00000             li r5,0x0
+  08281AE40  38800252             li r4,0x252
+  08281AE44  4BF362C5             bl 0x82751108
+LAB_8281ae48:
+  08281AE48  7FA3EB78             or r3,r29,r29
+  08281AE4C  4BFFFDE5             bl 0x8281ac30
+  08281AE50  8114F050             lwz r8,-0xfb0(r20)
+  08281AE54  7F1F4040             cmplw cr6,r31,r8
+  08281AE58  4099001C             ble cr6,0x8281ae74
+  08281AE5C  7F46D378             or r6,r26,r26
+  08281AE60  7F83E378             or r3,r28,r28
+  08281AE64  7FE7FB78             or r7,r31,r31
+  08281AE68  38A00000             li r5,0x0
+  08281AE6C  38800051             li r4,0x51
+  08281AE70  4BF36299             bl 0x82751108
+LAB_8281ae74:
+  08281AE74  57FF103A             rlwinm r31,r31,0x2,0x0,0x1d
+  08281AE78  7D7FB02E             lwzx r11,r31,r22
+  08281AE7C  2B0B0000             cmplwi cr6,r11,0x0
+  08281AE80  409A001C             bne cr6,0x8281ae9c
+  08281AE84  7F27CB78             or r7,r25,r25
+  08281AE88  7F66DB78             or r6,r27,r27
+  08281AE8C  7F83E378             or r3,r28,r28
+  08281AE90  38A00000             li r5,0x0
+  08281AE94  38800052             li r4,0x52
+  08281AE98  4BF36271             bl 0x82751108
+LAB_8281ae9c:
+  08281AE9C  7FFFB02E             lwzx r31,r31,r22
+  08281AEA0  807F0074             lwz r3,0x74(r31)
+  08281AEA4  925F0078             stw r18,0x78(r31)
+  08281AEA8  89630000             lbz r11,0x0(r3)
+  08281AEAC  2B0B0000             cmplwi cr6,r11,0x0
+  08281AEB0  419A0048             beq cr6,0x8281aef8
+  08281AEB4  38800000             li r4,0x0
+  08281AEB8  48000161             bl 0x8281b018
+  08281AEBC  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  08281AEC0  7C7E1B78             or r30,r3,r3
+  08281AEC4  2B0B0000             cmplwi cr6,r11,0x0
+  08281AEC8  409A002C             bne cr6,0x8281aef4
+  08281AECC  38C00400             li r6,0x400
+  08281AED0  38A10050             addi r5,r1,0x50
+  08281AED4  38800000             li r4,0x0
+  08281AED8  7FA3EB78             or r3,r29,r29
+  08281AEDC  4BFFEEAD             bl 0x82819d88
+  08281AEE0  7C661B78             or r6,r3,r3
+  08281AEE4  7F04C378             or r4,r24,r24
+  08281AEE8  80BF0074             lwz r5,0x74(r31)
+  08281AEEC  38600001             li r3,0x1
+  08281AEF0  4BE5E9E1             bl 0x826798d0
+LAB_8281aef4:
+  08281AEF4  93DF0078             stw r30,0x78(r31)
+LAB_8281aef8:
+  08281AEF8  397D0001             addi r11,r29,0x1
+  08281AEFC  53AB002E             rlwimi r11,r29,0x0,0x0,0x17
+  08281AF00  557F063E             rlwinm r31,r11,0x0,0x18,0x1f
+  08281AF04  7D7D5B78             or r29,r11,r11
+  08281AF08  556515BA             rlwinm r5,r11,0x2,0x16,0x1d
+  08281AF0C  7F1FA840             cmplw cr6,r31,r21
+  08281AF10  4198FF14             blt cr6,0x8281ae24
+LAB_8281af14:
+  08281AF14  382104D0             addi r1,r1,0x4d0
+  08281AF18  482720E8             b 0x82a8d000
 
 ; 082819D60  BG_GetWeaponBaseName  (bgame/bg_weapons_setup.cpp:603)
   082819D60  7D8802A6             mfspr r12,LR
@@ -493,6 +1154,607 @@ LAB_8281aba0:
 ; 082819D88  BG_GetWeaponNameComplete  (bgame/bg_weapons_setup.cpp:612)
   082819D88  7D8802A6             mfspr r12,LR
   082819D8C  48273215             bl 0x82a8cfa0
+  082819D90  9421FF10             stwu r1,-0xf0(r1)
+  082819D94  3D60821C             lis r11,-0x7de4
+  082819D98  90C1011C             stw r6,0x11c(r1)
+  082819D9C  3D408200             lis r10,-0x7e00
+  082819DA0  7C701B78             or r16,r3,r3
+  082819DA4  7C9E2378             or r30,r4,r4
+  082819DA8  7CB32B78             or r19,r5,r5
+  082819DAC  7CDD3378             or r29,r6,r6
+  082819DB0  2B050000             cmplwi cr6,r5,0x0
+  082819DB4  39EB9050             subi r15,r11,0x6fb0
+  082819DB8  39CA0BDC             addi r14,r10,0xbdc
+  082819DBC  409A0020             bne cr6,0x82819ddc
+  082819DC0  3D608200             lis r11,-0x7e00
+  082819DC4  7DC67378             or r6,r14,r14
+  082819DC8  38EB2890             addi r7,r11,0x2890
+  082819DCC  7DE37B78             or r3,r15,r15
+  082819DD0  38A00000             li r5,0x0
+  082819DD4  3880026F             li r4,0x26f
+  082819DD8  4BF37331             bl 0x82751108
+LAB_82819ddc:
+  082819DDC  7FC4F378             or r4,r30,r30
+  082819DE0  7E038378             or r3,r16,r16
+  082819DE4  4BB3FE55             bl 0x82359c38
+  082819DE8  81630000             lwz r11,0x0(r3)
+  082819DEC  7C781B78             or r24,r3,r3
+  082819DF0  3AC00000             li r22,0x0
+  082819DF4  3AE00000             li r23,0x0
+  082819DF8  3AA00000             li r21,0x0
+  082819DFC  894B0000             lbz r10,0x0(r11)
+  082819E00  3A800000             li r20,0x0
+  082819E04  3BE00000             li r31,0x0
+  082819E08  2B0A0069             cmplwi cr6,r10,0x69
+  082819E0C  409A0038             bne cr6,0x82819e44
+  082819E10  894B0001             lbz r10,0x1(r11)
+  082819E14  2B0A0077             cmplwi cr6,r10,0x77
+  082819E18  409A002C             bne cr6,0x82819e44
+  082819E1C  894B0002             lbz r10,0x2(r11)
+  082819E20  7D4A0774             extsb r10,r10
+  082819E24  2F0A0035             cmpwi cr6,r10,0x35
+  082819E28  4198001C             blt cr6,0x82819e44
+  082819E2C  2F0A0039             cmpwi cr6,r10,0x39
+  082819E30  41990014             bgt cr6,0x82819e44
+  082819E34  896B0003             lbz r11,0x3(r11)
+  082819E38  2B0B005F             cmplwi cr6,r11,0x5f
+  082819E3C  39600001             li r11,0x1
+  082819E40  419A0008             beq cr6,0x82819e48
+LAB_82819e44:
+  082819E44  39600000             li r11,0x0
+LAB_82819e48:
+  082819E48  57CA063E             rlwinm r10,r30,0x0,0x18,0x1f
+  082819E4C  99610050             stb r11,0x50(r1)
+  082819E50  2B0A0000             cmplwi cr6,r10,0x0
+  082819E54  419A0028             beq cr6,0x82819e7c
+  082819E58  39600061             li r11,0x61
+  082819E5C  3940006C             li r10,0x6c
+  082819E60  39200074             li r9,0x74
+  082819E64  99730000             stb r11,0x0(r19)
+  082819E68  3900005F             li r8,0x5f
+  082819E6C  99530001             stb r10,0x1(r19)
+  082819E70  99330002             stb r9,0x2(r19)
+  082819E74  3BE00004             li r31,0x4
+  082819E78  99130003             stb r8,0x3(r19)
+LAB_82819e7c:
+  082819E7C  3A5DFFFF             subi r18,r29,0x1
+  082819E80  81780000             lwz r11,0x0(r24)
+  082819E84  7F1F9040             cmplw cr6,r31,r18
+  082819E88  40980024             bge cr6,0x82819eac
+LAB_82819e8c:
+  082819E8C  894B0000             lbz r10,0x0(r11)
+  082819E90  2B0A0000             cmplwi cr6,r10,0x0
+  082819E94  419A0018             beq cr6,0x82819eac
+  082819E98  7D5F99AE             stbx r10,r31,r19
+  082819E9C  3BFF0001             addi r31,r31,0x1
+  082819EA0  396B0001             addi r11,r11,0x1
+  082819EA4  7F1F9040             cmplw cr6,r31,r18
+  082819EA8  4198FFE4             blt cr6,0x82819e8c
+LAB_82819eac:
+  082819EAC  560B063E             rlwinm r11,r16,0x0,0x18,0x1f
+  082819EB0  2B0B0000             cmplwi cr6,r11,0x0
+  082819EB4  419A0054             beq cr6,0x82819f08
+  082819EB8  3D408425             lis r10,-0x7bdb
+  082819EBC  5569103A             rlwinm r9,r11,0x2,0x0,0x1d
+  082819EC0  390AE8E0             subi r8,r10,0x1720
+  082819EC4  3CE08425             lis r7,-0x7bdb
+  082819EC8  38C7EC98             subi r6,r7,0x1368
+  082819ECC  7CA9402E             lwzx r5,r9,r8
+  082819ED0  7D69302E             lwzx r11,r9,r6
+  082819ED4  80850078             lwz r4,0x78(r5)
+  082819ED8  2F040000             cmpwi cr6,r4,0x0
+  082819EDC  419A000C             beq cr6,0x82819ee8
+  082819EE0  39600000             li r11,0x0
+  082819EE4  48000024             b 0x82819f08
+LAB_82819ee8:
+  082819EE8  2B0B0000             cmplwi cr6,r11,0x0
+  082819EEC  419A0014             beq cr6,0x82819f00
+  082819EF0  896B0838             lbz r11,0x838(r11)
+  082819EF4  2B0B0000             cmplwi cr6,r11,0x0
+  082819EF8  39600001             li r11,0x1
+  082819EFC  419A0008             beq cr6,0x82819f04
+LAB_82819f00:
+  082819F00  39600000             li r11,0x0
+LAB_82819f04:
+  082819F04  556B063E             rlwinm r11,r11,0x0,0x18,0x1f
+LAB_82819f08:
+  082819F08  556B063E             rlwinm r11,r11,0x0,0x18,0x1f
+  082819F0C  2B0B0000             cmplwi cr6,r11,0x0
+  082819F10  419A06BC             beq cr6,0x8281a5cc
+  082819F14  5611977E             rlwinm r17,r16,0x12,0x1d,0x1f
+  082819F18  3D608204             lis r11,-0x7dfc
+  082819F1C  2B110000             cmplwi cr6,r17,0x0
+  082819F20  3B2BC524             subi r25,r11,0x3adc
+  082819F24  419A0038             beq cr6,0x82819f5c
+  082819F28  81580010             lwz r10,0x10(r24)
+  082819F2C  562B103A             rlwinm r11,r17,0x2,0x0,0x1d
+  082819F30  7D6A5A14             add r11,r10,r11
+  082819F34  83CBFFFC             lwz r30,-0x4(r11)
+  082819F38  2B1E0000             cmplwi cr6,r30,0x0
+  082819F3C  409A001C             bne cr6,0x82819f58
+  082819F40  7F27CB78             or r7,r25,r25
+  082819F44  7DC67378             or r6,r14,r14
+  082819F48  7DE37B78             or r3,r15,r15
+  082819F4C  38A00000             li r5,0x0
+  082819F50  3880028D             li r4,0x28d
+  082819F54  4BF371B5             bl 0x82751108
+LAB_82819f58:
+  082819F58  82DE0000             lwz r22,0x0(r30)
+LAB_82819f5c:
+  082819F5C  560A7FBE             rlwinm r10,r16,0xf,0x1e,0x1f
+  082819F60  2B0A0000             cmplwi cr6,r10,0x0
+  082819F64  419A0048             beq cr6,0x82819fac
+  082819F68  81780014             lwz r11,0x14(r24)
+  082819F6C  554A103A             rlwinm r10,r10,0x2,0x0,0x1d
+  082819F70  7D6A5A14             add r11,r10,r11
+  082819F74  83CBFFFC             lwz r30,-0x4(r11)
+  082819F78  2B1E0000             cmplwi cr6,r30,0x0
+  082819F7C  409A001C             bne cr6,0x82819f98
+  082819F80  7F27CB78             or r7,r25,r25
+  082819F84  7DC67378             or r6,r14,r14
+  082819F88  7DE37B78             or r3,r15,r15
+  082819F8C  38A00000             li r5,0x0
+  082819F90  38800294             li r4,0x294
+  082819F94  4BF37175             bl 0x82751108
+LAB_82819f98:
+  082819F98  2B160000             cmplwi cr6,r22,0x0
+  082819F9C  419A000C             beq cr6,0x82819fa8
+  082819FA0  82FE0000             lwz r23,0x0(r30)
+  082819FA4  48000008             b 0x82819fac
+LAB_82819fa8:
+  082819FA8  82DE0000             lwz r22,0x0(r30)
+LAB_82819fac:
+  082819FAC  560B6E3E             rlwinm r11,r16,0xd,0x18,0x1f
+  082819FB0  561A6CFE             rlwinm r26,r16,0xd,0x13,0x1f
+  082819FB4  2B0B0000             cmplwi cr6,r11,0x0
+  082819FB8  419A00B0             beq cr6,0x8281a068
+  082819FBC  3D60821C             lis r11,-0x7de4
+  082819FC0  3B800001             li r28,0x1
+  082819FC4  3BA00000             li r29,0x0
+  082819FC8  3B6B92E0             subi r27,r11,0x6d20
+LAB_82819fcc:
+  082819FCC  7F4BE038             and r11,r26,r28
+  082819FD0  556A063E             rlwinm r10,r11,0x0,0x18,0x1f
+  082819FD4  2B0A0000             cmplwi cr6,r10,0x0
+  082819FD8  419A0080             beq cr6,0x8281a058
+  082819FDC  2B140000             cmplwi cr6,r20,0x0
+  082819FE0  419A001C             beq cr6,0x82819ffc
+  082819FE4  7F67DB78             or r7,r27,r27
+  082819FE8  7DC67378             or r6,r14,r14
+  082819FEC  7DE37B78             or r3,r15,r15
+  082819FF0  38A00000             li r5,0x0
+  082819FF4  388002A4             li r4,0x2a4
+  082819FF8  4BF37111             bl 0x82751108
+LAB_82819ffc:
+  082819FFC  81780018             lwz r11,0x18(r24)
+  08281A000  7FCBE82E             lwzx r30,r11,r29
+  08281A004  2B1E0000             cmplwi cr6,r30,0x0
+  08281A008  409A001C             bne cr6,0x8281a024
+  08281A00C  7F27CB78             or r7,r25,r25
+  08281A010  7DC67378             or r6,r14,r14
+  08281A014  7DE37B78             or r3,r15,r15
+  08281A018  38A00000             li r5,0x0
+  08281A01C  388002A6             li r4,0x2a6
+  08281A020  4BF370E9             bl 0x82751108
+LAB_8281a024:
+  08281A024  2B160000             cmplwi cr6,r22,0x0
+  08281A028  419A002C             beq cr6,0x8281a054
+  08281A02C  2B170000             cmplwi cr6,r23,0x0
+  08281A030  419A001C             beq cr6,0x8281a04c
+  08281A034  2B150000             cmplwi cr6,r21,0x0
+  08281A038  419A000C             beq cr6,0x8281a044
+  08281A03C  829E0000             lwz r20,0x0(r30)
+  08281A040  48000018             b 0x8281a058
+LAB_8281a044:
+  08281A044  82BE0000             lwz r21,0x0(r30)
+  08281A048  48000010             b 0x8281a058
+LAB_8281a04c:
+  08281A04C  82FE0000             lwz r23,0x0(r30)
+  08281A050  48000008             b 0x8281a058
+LAB_8281a054:
+  08281A054  82DE0000             lwz r22,0x0(r30)
+LAB_8281a058:
+  08281A058  3BBD0004             addi r29,r29,0x4
+  08281A05C  579C083C             rlwinm r28,r28,0x1,0x0,0x1e
+  08281A060  2B1D0020             cmplwi cr6,r29,0x20
+  08281A064  4198FF68             blt cr6,0x82819fcc
+LAB_8281a068:
+  08281A068  39000000             li r8,0x0
+  08281A06C  2B160000             cmplwi cr6,r22,0x0
+  08281A070  419A0050             beq cr6,0x8281a0c0
+  08281A074  2B170000             cmplwi cr6,r23,0x0
+  08281A078  419A009C             beq cr6,0x8281a114
+  08281A07C  7EEABB78             or r10,r23,r23
+  08281A080  7ECBB378             or r11,r22,r22
+LAB_8281a084:
+  08281A084  892B0000             lbz r9,0x0(r11)
+  08281A088  88EA0000             lbz r7,0x0(r10)
+  08281A08C  2F090000             cmpwi cr6,r9,0x0
+  08281A090  7D274850             subf r9,r7,r9
+  08281A094  419A0014             beq cr6,0x8281a0a8
+  08281A098  396B0001             addi r11,r11,0x1
+  08281A09C  394A0001             addi r10,r10,0x1
+  08281A0A0  2F090000             cmpwi cr6,r9,0x0
+  08281A0A4  419AFFE0             beq cr6,0x8281a084
+LAB_8281a0a8:
+  08281A0A8  2F090000             cmpwi cr6,r9,0x0
+  08281A0AC  40990014             ble cr6,0x8281a0c0
+  08281A0B0  7ECBB378             or r11,r22,r22
+  08281A0B4  7EF6BB78             or r22,r23,r23
+  08281A0B8  7D775B78             or r23,r11,r11
+  08281A0BC  39000001             li r8,0x1
+LAB_8281a0c0:
+  08281A0C0  2B170000             cmplwi cr6,r23,0x0
+  08281A0C4  419A0050             beq cr6,0x8281a114
+  08281A0C8  2B150000             cmplwi cr6,r21,0x0
+  08281A0CC  419A009C             beq cr6,0x8281a168
+  08281A0D0  7EAAAB78             or r10,r21,r21
+  08281A0D4  7EEBBB78             or r11,r23,r23
+LAB_8281a0d8:
+  08281A0D8  892B0000             lbz r9,0x0(r11)
+  08281A0DC  88EA0000             lbz r7,0x0(r10)
+  08281A0E0  2F090000             cmpwi cr6,r9,0x0
+  08281A0E4  7D274850             subf r9,r7,r9
+  08281A0E8  419A0014             beq cr6,0x8281a0fc
+  08281A0EC  396B0001             addi r11,r11,0x1
+  08281A0F0  394A0001             addi r10,r10,0x1
+  08281A0F4  2F090000             cmpwi cr6,r9,0x0
+  08281A0F8  419AFFE0             beq cr6,0x8281a0d8
+LAB_8281a0fc:
+  08281A0FC  2F090000             cmpwi cr6,r9,0x0
+  08281A100  40990014             ble cr6,0x8281a114
+  08281A104  7EEBBB78             or r11,r23,r23
+  08281A108  7EB7AB78             or r23,r21,r21
+  08281A10C  7D755B78             or r21,r11,r11
+  08281A110  39000001             li r8,0x1
+LAB_8281a114:
+  08281A114  2B150000             cmplwi cr6,r21,0x0
+  08281A118  419A0050             beq cr6,0x8281a168
+  08281A11C  2B140000             cmplwi cr6,r20,0x0
+  08281A120  419A0048             beq cr6,0x8281a168
+  08281A124  7E8AA378             or r10,r20,r20
+  08281A128  7EABAB78             or r11,r21,r21
+LAB_8281a12c:
+  08281A12C  892B0000             lbz r9,0x0(r11)
+  08281A130  88EA0000             lbz r7,0x0(r10)
+  08281A134  2F090000             cmpwi cr6,r9,0x0
+  08281A138  7D274850             subf r9,r7,r9
+  08281A13C  419A0014             beq cr6,0x8281a150
+  08281A140  396B0001             addi r11,r11,0x1
+  08281A144  394A0001             addi r10,r10,0x1
+  08281A148  2F090000             cmpwi cr6,r9,0x0
+  08281A14C  419AFFE0             beq cr6,0x8281a12c
+LAB_8281a150:
+  08281A150  2F090000             cmpwi cr6,r9,0x0
+  08281A154  40990014             ble cr6,0x8281a168
+  08281A158  7EABAB78             or r11,r21,r21
+  08281A15C  7E95A378             or r21,r20,r20
+  08281A160  7D745B78             or r20,r11,r11
+  08281A164  39000001             li r8,0x1
+LAB_8281a168:
+  08281A168  550B063E             rlwinm r11,r8,0x0,0x18,0x1f
+  08281A16C  2B0B0000             cmplwi cr6,r11,0x0
+  08281A170  409AFEF8             bne cr6,0x8281a068
+  08281A174  89010050             lbz r8,0x50(r1)
+  08281A178  2B160000             cmplwi cr6,r22,0x0
+  08281A17C  419A0054             beq cr6,0x8281a1d0
+  08281A180  7F1F9040             cmplw cr6,r31,r18
+  08281A184  4098004C             bge cr6,0x8281a1d0
+  08281A188  21480000             subfic r10,r8,0x0
+  08281A18C  7D0B4378             or r11,r8,r8
+  08281A190  7D2A5110             subfe r9,r10,r10
+  08281A194  552B06BA             rlwinm r11,r9,0x0,0x1a,0x1d
+  08281A198  556B0776             rlwinm r11,r11,0x0,0x1d,0x1b
+  08281A19C  38EB002B             addi r7,r11,0x2b
+  08281A1A0  7CFF99AE             stbx r7,r31,r19
+  08281A1A4  3BFF0001             addi r31,r31,0x1
+  08281A1A8  7F1F9040             cmplw cr6,r31,r18
+  08281A1AC  40980024             bge cr6,0x8281a1d0
+  08281A1B0  7D5FB050             subf r10,r31,r22
+LAB_8281a1b4:
+  08281A1B4  7D6AF8AE             lbzx r11,r10,r31
+  08281A1B8  2B0B0000             cmplwi cr6,r11,0x0
+  08281A1BC  419A0014             beq cr6,0x8281a1d0
+  08281A1C0  7D7F99AE             stbx r11,r31,r19
+  08281A1C4  3BFF0001             addi r31,r31,0x1
+  08281A1C8  7F1F9040             cmplw cr6,r31,r18
+  08281A1CC  4198FFE8             blt cr6,0x8281a1b4
+LAB_8281a1d0:
+  08281A1D0  2B170000             cmplwi cr6,r23,0x0
+  08281A1D4  419A0054             beq cr6,0x8281a228
+  08281A1D8  7F1F9040             cmplw cr6,r31,r18
+  08281A1DC  4098004C             bge cr6,0x8281a228
+  08281A1E0  550B063E             rlwinm r11,r8,0x0,0x18,0x1f
+  08281A1E4  214B0000             subfic r10,r11,0x0
+  08281A1E8  7D2A5110             subfe r9,r10,r10
+  08281A1EC  552B06BA             rlwinm r11,r9,0x0,0x1a,0x1d
+  08281A1F0  556B0776             rlwinm r11,r11,0x0,0x1d,0x1b
+  08281A1F4  38EB002B             addi r7,r11,0x2b
+  08281A1F8  7CFF99AE             stbx r7,r31,r19
+  08281A1FC  3BFF0001             addi r31,r31,0x1
+  08281A200  7F1F9040             cmplw cr6,r31,r18
+  08281A204  40980024             bge cr6,0x8281a228
+  08281A208  7D5FB850             subf r10,r31,r23
+LAB_8281a20c:
+  08281A20C  7D6AF8AE             lbzx r11,r10,r31
+  08281A210  2B0B0000             cmplwi cr6,r11,0x0
+  08281A214  419A0014             beq cr6,0x8281a228
+  08281A218  7D7F99AE             stbx r11,r31,r19
+  08281A21C  3BFF0001             addi r31,r31,0x1
+  08281A220  7F1F9040             cmplw cr6,r31,r18
+  08281A224  4198FFE8             blt cr6,0x8281a20c
+LAB_8281a228:
+  08281A228  2B150000             cmplwi cr6,r21,0x0
+  08281A22C  419A0054             beq cr6,0x8281a280
+  08281A230  7F1F9040             cmplw cr6,r31,r18
+  08281A234  4098004C             bge cr6,0x8281a280
+  08281A238  550B063E             rlwinm r11,r8,0x0,0x18,0x1f
+  08281A23C  214B0000             subfic r10,r11,0x0
+  08281A240  7D2A5110             subfe r9,r10,r10
+  08281A244  552B06BA             rlwinm r11,r9,0x0,0x1a,0x1d
+  08281A248  556B0776             rlwinm r11,r11,0x0,0x1d,0x1b
+  08281A24C  38EB002B             addi r7,r11,0x2b
+  08281A250  7CFF99AE             stbx r7,r31,r19
+  08281A254  3BFF0001             addi r31,r31,0x1
+  08281A258  7F1F9040             cmplw cr6,r31,r18
+  08281A25C  40980024             bge cr6,0x8281a280
+  08281A260  7D5FA850             subf r10,r31,r21
+LAB_8281a264:
+  08281A264  7D6AF8AE             lbzx r11,r10,r31
+  08281A268  2B0B0000             cmplwi cr6,r11,0x0
+  08281A26C  419A0014             beq cr6,0x8281a280
+  08281A270  7D7F99AE             stbx r11,r31,r19
+  08281A274  3BFF0001             addi r31,r31,0x1
+  08281A278  7F1F9040             cmplw cr6,r31,r18
+  08281A27C  4198FFE8             blt cr6,0x8281a264
+LAB_8281a280:
+  08281A280  2B140000             cmplwi cr6,r20,0x0
+  08281A284  419A0054             beq cr6,0x8281a2d8
+  08281A288  7F1F9040             cmplw cr6,r31,r18
+  08281A28C  4098004C             bge cr6,0x8281a2d8
+  08281A290  550B063E             rlwinm r11,r8,0x0,0x18,0x1f
+  08281A294  214B0000             subfic r10,r11,0x0
+  08281A298  7D2A5110             subfe r9,r10,r10
+  08281A29C  552B06BA             rlwinm r11,r9,0x0,0x1a,0x1d
+  08281A2A0  556B0776             rlwinm r11,r11,0x0,0x1d,0x1b
+  08281A2A4  38EB002B             addi r7,r11,0x2b
+  08281A2A8  7CFF99AE             stbx r7,r31,r19
+  08281A2AC  3BFF0001             addi r31,r31,0x1
+  08281A2B0  7F1F9040             cmplw cr6,r31,r18
+  08281A2B4  40980024             bge cr6,0x8281a2d8
+  08281A2B8  7D5FA050             subf r10,r31,r20
+LAB_8281a2bc:
+  08281A2BC  7D6AF8AE             lbzx r11,r10,r31
+  08281A2C0  2B0B0000             cmplwi cr6,r11,0x0
+  08281A2C4  419A0014             beq cr6,0x8281a2d8
+  08281A2C8  7D7F99AE             stbx r11,r31,r19
+  08281A2CC  3BFF0001             addi r31,r31,0x1
+  08281A2D0  7F1F9040             cmplw cr6,r31,r18
+  08281A2D4  4198FFE8             blt cr6,0x8281a2bc
+LAB_8281a2d8:
+  08281A2D8  561EC6BE             rlwinm r30,r16,0x18,0x1a,0x1f
+  08281A2DC  2B1E0000             cmplwi cr6,r30,0x0
+  08281A2E0  419A0158             beq cr6,0x8281a438
+  08281A2E4  2B1E0040             cmplwi cr6,r30,0x40
+  08281A2E8  41980024             blt cr6,0x8281a30c
+  08281A2EC  3D60821C             lis r11,-0x7de4
+  08281A2F0  7DC67378             or r6,r14,r14
+  08281A2F4  38EB92B4             subi r7,r11,0x6d4c
+  08281A2F8  7DE37B78             or r3,r15,r15
+  08281A2FC  38A00000             li r5,0x0
+  08281A300  3880030F             li r4,0x30f
+  08281A304  4BF36E05             bl 0x82751108
+  08281A308  89010050             lbz r8,0x50(r1)
+LAB_8281a30c:
+  08281A30C  3D6082C0             lis r11,-0x7d40
+  08281A310  3D4082C0             lis r10,-0x7d40
+  08281A314  7F1F9040             cmplw cr6,r31,r18
+  08281A318  812B1C04             lwz r9,0x1c04(r11)
+  08281A31C  814A1C00             lwz r10,0x1c00(r10)
+  08281A320  409800C4             bge cr6,0x8281a3e4
+  08281A324  550B063E             rlwinm r11,r8,0x0,0x18,0x1f
+  08281A328  2B0B0000             cmplwi cr6,r11,0x0
+  08281A32C  419A000C             beq cr6,0x8281a338
+  08281A330  896A0000             lbz r11,0x0(r10)
+  08281A334  48000008             b 0x8281a33c
+LAB_8281a338:
+  08281A338  89690000             lbz r11,0x0(r9)
+LAB_8281a33c:
+  08281A33C  7D7F99AE             stbx r11,r31,r19
+  08281A340  3BFF0001             addi r31,r31,0x1
+  08281A344  7F1F9040             cmplw cr6,r31,r18
+  08281A348  4098009C             bge cr6,0x8281a3e4
+  08281A34C  550B063E             rlwinm r11,r8,0x0,0x18,0x1f
+  08281A350  2B0B0000             cmplwi cr6,r11,0x0
+  08281A354  419A000C             beq cr6,0x8281a360
+  08281A358  896A0001             lbz r11,0x1(r10)
+  08281A35C  48000008             b 0x8281a364
+LAB_8281a360:
+  08281A360  89690001             lbz r11,0x1(r9)
+LAB_8281a364:
+  08281A364  7D7F99AE             stbx r11,r31,r19
+  08281A368  3BFF0001             addi r31,r31,0x1
+  08281A36C  7F1F9040             cmplw cr6,r31,r18
+  08281A370  40980074             bge cr6,0x8281a3e4
+  08281A374  550B063E             rlwinm r11,r8,0x0,0x18,0x1f
+  08281A378  2B0B0000             cmplwi cr6,r11,0x0
+  08281A37C  419A000C             beq cr6,0x8281a388
+  08281A380  896A0002             lbz r11,0x2(r10)
+  08281A384  48000008             b 0x8281a38c
+LAB_8281a388:
+  08281A388  89690002             lbz r11,0x2(r9)
+LAB_8281a38c:
+  08281A38C  7D7F99AE             stbx r11,r31,r19
+  08281A390  3BFF0001             addi r31,r31,0x1
+  08281A394  7F1F9040             cmplw cr6,r31,r18
+  08281A398  4098004C             bge cr6,0x8281a3e4
+  08281A39C  550B063E             rlwinm r11,r8,0x0,0x18,0x1f
+  08281A3A0  2B0B0000             cmplwi cr6,r11,0x0
+  08281A3A4  419A000C             beq cr6,0x8281a3b0
+  08281A3A8  896A0003             lbz r11,0x3(r10)
+  08281A3AC  48000008             b 0x8281a3b4
+LAB_8281a3b0:
+  08281A3B0  89690003             lbz r11,0x3(r9)
+LAB_8281a3b4:
+  08281A3B4  7D7F99AE             stbx r11,r31,r19
+  08281A3B8  3BFF0001             addi r31,r31,0x1
+  08281A3BC  7F1F9040             cmplw cr6,r31,r18
+  08281A3C0  40980024             bge cr6,0x8281a3e4
+  08281A3C4  550B063E             rlwinm r11,r8,0x0,0x18,0x1f
+  08281A3C8  2B0B0000             cmplwi cr6,r11,0x0
+  08281A3CC  419A000C             beq cr6,0x8281a3d8
+  08281A3D0  896A0004             lbz r11,0x4(r10)
+  08281A3D4  48000008             b 0x8281a3dc
+LAB_8281a3d8:
+  08281A3D8  89690004             lbz r11,0x4(r9)
+LAB_8281a3dc:
+  08281A3DC  7D7F99AE             stbx r11,r31,r19
+  08281A3E0  3BFF0001             addi r31,r31,0x1
+LAB_8281a3e4:
+  08281A3E4  3D60CCCC             lis r11,-0x3334
+  08281A3E8  7F1F9040             cmplw cr6,r31,r18
+  08281A3EC  616ACCCD             ori r10,r11,0xcccd
+  08281A3F0  7D3E5016             mulhwu r9,r30,r10
+  08281A3F4  552BE8FE             rlwinm r11,r9,0x1d,0x3,0x1f
+  08281A3F8  556A103A             rlwinm r10,r11,0x2,0x0,0x1d
+  08281A3FC  7CEB5214             add r7,r11,r10
+  08281A400  54E6083C             rlwinm r6,r7,0x1,0x0,0x1e
+  08281A404  7D66F050             subf r11,r6,r30
+  08281A408  38AB0030             addi r5,r11,0x30
+  08281A40C  7CAA0774             extsb r10,r5
+  08281A410  40980028             bge cr6,0x8281a438
+  08281A414  3960000A             li r11,0xa
+  08281A418  7D7E5B96             divwu r11,r30,r11
+  08281A41C  392B0030             addi r9,r11,0x30
+  08281A420  7D3F99AE             stbx r9,r31,r19
+  08281A424  3BFF0001             addi r31,r31,0x1
+  08281A428  7F1F9040             cmplw cr6,r31,r18
+  08281A42C  4098000C             bge cr6,0x8281a438
+  08281A430  7D5F99AE             stbx r10,r31,r19
+  08281A434  3BFF0001             addi r31,r31,0x1
+LAB_8281a438:
+  08281A438  2B110000             cmplwi cr6,r17,0x0
+  08281A43C  419A0190             beq cr6,0x8281a5cc
+  08281A440  561E2F3E             rlwinm r30,r16,0x5,0x1c,0x1f
+  08281A444  2B1E0000             cmplwi cr6,r30,0x0
+  08281A448  419A0184             beq cr6,0x8281a5cc
+  08281A44C  2B1E0010             cmplwi cr6,r30,0x10
+  08281A450  41980024             blt cr6,0x8281a474
+  08281A454  3D60821C             lis r11,-0x7de4
+  08281A458  7DC67378             or r6,r14,r14
+  08281A45C  38EB9284             subi r7,r11,0x6d7c
+  08281A460  7DE37B78             or r3,r15,r15
+  08281A464  38A00000             li r5,0x0
+  08281A468  38800324             li r4,0x324
+  08281A46C  4BF36C9D             bl 0x82751108
+  08281A470  89010050             lbz r8,0x50(r1)
+LAB_8281a474:
+  08281A474  3D6082C0             lis r11,-0x7d40
+  08281A478  3D4082C0             lis r10,-0x7d40
+  08281A47C  7F1F9040             cmplw cr6,r31,r18
+  08281A480  812B1BFC             lwz r9,0x1bfc(r11)
+  08281A484  814A1BF8             lwz r10,0x1bf8(r10)
+  08281A488  409800EC             bge cr6,0x8281a574
+  08281A48C  550B063E             rlwinm r11,r8,0x0,0x18,0x1f
+  08281A490  2B0B0000             cmplwi cr6,r11,0x0
+  08281A494  419A000C             beq cr6,0x8281a4a0
+  08281A498  896A0000             lbz r11,0x0(r10)
+  08281A49C  48000008             b 0x8281a4a4
+LAB_8281a4a0:
+  08281A4A0  89690000             lbz r11,0x0(r9)
+LAB_8281a4a4:
+  08281A4A4  7D7F99AE             stbx r11,r31,r19
+  08281A4A8  3BFF0001             addi r31,r31,0x1
+  08281A4AC  7F1F9040             cmplw cr6,r31,r18
+  08281A4B0  409800C4             bge cr6,0x8281a574
+  08281A4B4  550B063E             rlwinm r11,r8,0x0,0x18,0x1f
+  08281A4B8  2B0B0000             cmplwi cr6,r11,0x0
+  08281A4BC  419A000C             beq cr6,0x8281a4c8
+  08281A4C0  896A0001             lbz r11,0x1(r10)
+  08281A4C4  48000008             b 0x8281a4cc
+LAB_8281a4c8:
+  08281A4C8  89690001             lbz r11,0x1(r9)
+LAB_8281a4cc:
+  08281A4CC  7D7F99AE             stbx r11,r31,r19
+  08281A4D0  3BFF0001             addi r31,r31,0x1
+  08281A4D4  7F1F9040             cmplw cr6,r31,r18
+  08281A4D8  4098009C             bge cr6,0x8281a574
+  08281A4DC  550B063E             rlwinm r11,r8,0x0,0x18,0x1f
+  08281A4E0  2B0B0000             cmplwi cr6,r11,0x0
+  08281A4E4  419A000C             beq cr6,0x8281a4f0
+  08281A4E8  896A0002             lbz r11,0x2(r10)
+  08281A4EC  48000008             b 0x8281a4f4
+LAB_8281a4f0:
+  08281A4F0  89690002             lbz r11,0x2(r9)
+LAB_8281a4f4:
+  08281A4F4  7D7F99AE             stbx r11,r31,r19
+  08281A4F8  3BFF0001             addi r31,r31,0x1
+  08281A4FC  7F1F9040             cmplw cr6,r31,r18
+  08281A500  40980074             bge cr6,0x8281a574
+  08281A504  550B063E             rlwinm r11,r8,0x0,0x18,0x1f
+  08281A508  2B0B0000             cmplwi cr6,r11,0x0
+  08281A50C  419A000C             beq cr6,0x8281a518
+  08281A510  896A0003             lbz r11,0x3(r10)
+  08281A514  48000008             b 0x8281a51c
+LAB_8281a518:
+  08281A518  89690003             lbz r11,0x3(r9)
+LAB_8281a51c:
+  08281A51C  7D7F99AE             stbx r11,r31,r19
+  08281A520  3BFF0001             addi r31,r31,0x1
+  08281A524  7F1F9040             cmplw cr6,r31,r18
+  08281A528  4098004C             bge cr6,0x8281a574
+  08281A52C  550B063E             rlwinm r11,r8,0x0,0x18,0x1f
+  08281A530  2B0B0000             cmplwi cr6,r11,0x0
+  08281A534  419A000C             beq cr6,0x8281a540
+  08281A538  896A0004             lbz r11,0x4(r10)
+  08281A53C  48000008             b 0x8281a544
+LAB_8281a540:
+  08281A540  89690004             lbz r11,0x4(r9)
+LAB_8281a544:
+  08281A544  7D7F99AE             stbx r11,r31,r19
+  08281A548  3BFF0001             addi r31,r31,0x1
+  08281A54C  7F1F9040             cmplw cr6,r31,r18
+  08281A550  40980024             bge cr6,0x8281a574
+  08281A554  550B063E             rlwinm r11,r8,0x0,0x18,0x1f
+  08281A558  2B0B0000             cmplwi cr6,r11,0x0
+  08281A55C  419A000C             beq cr6,0x8281a568
+  08281A560  896A0005             lbz r11,0x5(r10)
+  08281A564  48000008             b 0x8281a56c
+LAB_8281a568:
+  08281A568  89690005             lbz r11,0x5(r9)
+LAB_8281a56c:
+  08281A56C  7D7F99AE             stbx r11,r31,r19
+  08281A570  3BFF0001             addi r31,r31,0x1
+LAB_8281a574:
+  08281A574  2B1E0009             cmplwi cr6,r30,0x9
+  08281A578  40990040             ble cr6,0x8281a5b8
+  08281A57C  8161011C             lwz r11,0x11c(r1)
+  08281A580  394BFFFE             subi r10,r11,0x2
+  08281A584  7F1F5040             cmplw cr6,r31,r10
+  08281A588  40980044             bge cr6,0x8281a5cc
+  08281A58C  397F0001             addi r11,r31,0x1
+  08281A590  39200031             li r9,0x31
+  08281A594  395E0026             addi r10,r30,0x26
+  08281A598  7D3F99AE             stbx r9,r31,r19
+  08281A59C  3BEB0001             addi r31,r11,0x1
+  08281A5A0  7E639B78             or r3,r19,r19
+  08281A5A4  7D4B99AE             stbx r10,r11,r19
+  08281A5A8  39600000             li r11,0x0
+  08281A5AC  7D7F99AE             stbx r11,r31,r19
+  08281A5B0  382100F0             addi r1,r1,0xf0
+  08281A5B4  48272A3C             b 0x82a8cff0
+LAB_8281a5b8:
+  08281A5B8  7F1F9040             cmplw cr6,r31,r18
+  08281A5BC  40980010             bge cr6,0x8281a5cc
+  08281A5C0  397E0030             addi r11,r30,0x30
+  08281A5C4  7D7F99AE             stbx r11,r31,r19
+  08281A5C8  3BFF0001             addi r31,r31,0x1
+LAB_8281a5cc:
+  08281A5CC  39600000             li r11,0x0
+  08281A5D0  7E639B78             or r3,r19,r19
+  08281A5D4  7D7F99AE             stbx r11,r31,r19
+  08281A5D8  382100F0             addi r1,r1,0xf0
+  08281A5DC  48272A14             b 0x82a8cff0
 
 ; 08281A5E0  BG_GetWeaponName  (bgame/bg_weapons_setup.cpp:837)
   08281A5E0  7CA62B78             or r6,r5,r5
@@ -503,10 +1765,141 @@ LAB_8281aba0:
 ; 08281AF20  BG_FindWeaponForName  (bgame/bg_weapons_setup.cpp:843)
   08281AF20  7D8802A6             mfspr r12,LR
   08281AF24  482720B1             bl 0x82a8cfd4
+  08281AF28  9421FB80             stwu r1,-0x480(r1)
+  08281AF2C  7C7B1B78             or r27,r3,r3
+  08281AF30  38600000             li r3,0x0
+  08281AF34  2B1B0000             cmplwi cr6,r27,0x0
+  08281AF38  419A00C8             beq cr6,0x8281b000
+  08281AF3C  3D608425             lis r11,-0x7bdb
+  08281AF40  3FA08425             lis r29,-0x7bdb
+  08281AF44  3B8BF054             subi r28,r11,0xfac
+  08281AF48  8BFC0003             lbz r31,0x3(r28)
+  08281AF4C  2B1F0000             cmplwi cr6,r31,0x0
+  08281AF50  419A0048             beq cr6,0x8281af98
+  08281AF54  817DF050             lwz r11,-0xfb0(r29)
+  08281AF58  394B0001             addi r10,r11,0x1
+  08281AF5C  7F1F5040             cmplw cr6,r31,r10
+  08281AF60  4098003C             bge cr6,0x8281af9c
+  08281AF64  38C00400             li r6,0x400
+  08281AF68  38A10050             addi r5,r1,0x50
+  08281AF6C  38800000             li r4,0x0
+  08281AF70  7FE3FB78             or r3,r31,r31
+  08281AF74  4BFFEE15             bl 0x82819d88
+  08281AF78  7C641B78             or r4,r3,r3
+  08281AF7C  7F63DB78             or r3,r27,r27
+  08281AF80  4BF867C9             bl 0x827a1748
+  08281AF84  2F030000             cmpwi cr6,r3,0x0
+  08281AF88  409A0010             bne cr6,0x8281af98
+  08281AF8C  7FE3FB78             or r3,r31,r31
+  08281AF90  38210480             addi r1,r1,0x480
+  08281AF94  48272090             b 0x82a8d024
+LAB_8281af98:
+  08281AF98  817DF050             lwz r11,-0xfb0(r29)
+LAB_8281af9c:
+  08281AF9C  39400001             li r10,0x1
+  08281AFA0  392B0001             addi r9,r11,0x1
+  08281AFA4  515F063E             rlwimi r31,r10,0x0,0x18,0x1f
+  08281AFA8  57FE063E             rlwinm r30,r31,0x0,0x18,0x1f
+  08281AFAC  7F1E4840             cmplw cr6,r30,r9
+  08281AFB0  4098004C             bge cr6,0x8281affc
+LAB_8281afb4:
+  08281AFB4  38C00400             li r6,0x400
+  08281AFB8  38A10050             addi r5,r1,0x50
+  08281AFBC  38800000             li r4,0x0
+  08281AFC0  7FE3FB78             or r3,r31,r31
+  08281AFC4  4BFFEDC5             bl 0x82819d88
+  08281AFC8  7C641B78             or r4,r3,r3
+  08281AFCC  7F63DB78             or r3,r27,r27
+  08281AFD0  4BF86779             bl 0x827a1748
+  08281AFD4  2F030000             cmpwi cr6,r3,0x0
+  08281AFD8  419A0030             beq cr6,0x8281b008
+  08281AFDC  395F0001             addi r10,r31,0x1
+  08281AFE0  817DF050             lwz r11,-0xfb0(r29)
+  08281AFE4  53EA002E             rlwimi r10,r31,0x0,0x0,0x17
+  08281AFE8  392B0001             addi r9,r11,0x1
+  08281AFEC  555E063E             rlwinm r30,r10,0x0,0x18,0x1f
+  08281AFF0  7D5F5378             or r31,r10,r10
+  08281AFF4  7F1E4840             cmplw cr6,r30,r9
+  08281AFF8  4198FFBC             blt cr6,0x8281afb4
+LAB_8281affc:
+  08281AFFC  38600000             li r3,0x0
+LAB_8281b000:
+  08281B000  38210480             addi r1,r1,0x480
+  08281B004  48272020             b 0x82a8d024
+LAB_8281b008:
+  08281B008  7FE3FB78             or r3,r31,r31
+  08281B00C  93DC0000             stw r30,0x0(r28)
+  08281B010  38210480             addi r1,r1,0x480
+  08281B014  48272010             b 0x82a8d024
 
 ; 08281B018  BG_GetWeaponForName  (bgame/bg_weapons_setup.cpp:877)
   08281B018  7D8802A6             mfspr r12,LR
   08281B01C  48271FC1             bl 0x82a8cfdc
+  08281B020  9421FF90             stwu r1,-0x70(r1)
+  08281B024  89630000             lbz r11,0x0(r3)
+  08281B028  7C7F1B78             or r31,r3,r3
+  08281B02C  7C9D2378             or r29,r4,r4
+  08281B030  3BC00000             li r30,0x0
+  08281B034  2B0B0000             cmplwi cr6,r11,0x0
+  08281B038  419A00CC             beq cr6,0x8281b104
+  08281B03C  3D608200             lis r11,-0x7e00
+  08281B040  388B316C             addi r4,r11,0x316c
+  08281B044  4BF86705             bl 0x827a1748
+  08281B048  2F030000             cmpwi cr6,r3,0x0
+  08281B04C  419A00B8             beq cr6,0x8281b104
+  08281B050  7FE3FB78             or r3,r31,r31
+  08281B054  4BFFFECD             bl 0x8281af20
+  08281B058  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  08281B05C  2B0B0000             cmplwi cr6,r11,0x0
+  08281B060  409A00A8             bne cr6,0x8281b108
+  08281B064  897F0000             lbz r11,0x0(r31)
+  08281B068  2B0B0000             cmplwi cr6,r11,0x0
+  08281B06C  419A0020             beq cr6,0x8281b08c
+  08281B070  38A00001             li r5,0x1
+  08281B074  7FE4FB78             or r4,r31,r31
+  08281B078  3860001E             li r3,0x1e
+  08281B07C  4BC872E5             bl 0x824a2360
+  08281B080  7C7E1B78             or r30,r3,r3
+  08281B084  2B030000             cmplwi cr6,r3,0x0
+  08281B088  409A0028             bne cr6,0x8281b0b0
+LAB_8281b08c:
+  08281B08C  3D60821C             lis r11,-0x7de4
+  08281B090  7FE5FB78             or r5,r31,r31
+  08281B094  388B9520             subi r4,r11,0x6ae0
+  08281B098  38600011             li r3,0x11
+  08281B09C  3BE00000             li r31,0x0
+  08281B0A0  4BE5E339             bl 0x826793d8
+  08281B0A4  7FE3FB78             or r3,r31,r31
+  08281B0A8  38210070             addi r1,r1,0x70
+  08281B0AC  48271F80             b 0x82a8d02c
+LAB_8281b0b0:
+  08281B0B0  38A00001             li r5,0x1
+  08281B0B4  7FE4FB78             or r4,r31,r31
+  08281B0B8  3860001E             li r3,0x1e
+  08281B0BC  4BC872A5             bl 0x824a2360
+  08281B0C0  7FE4FB78             or r4,r31,r31
+  08281B0C4  3860001E             li r3,0x1e
+  08281B0C8  4BC7D051             bl 0x82498118
+  08281B0CC  2F030000             cmpwi cr6,r3,0x0
+  08281B0D0  419A0010             beq cr6,0x8281b0e0
+  08281B0D4  38600000             li r3,0x0
+  08281B0D8  38210070             addi r1,r1,0x70
+  08281B0DC  48271F50             b 0x82a8d02c
+LAB_8281b0e0:
+  08281B0E0  817E0004             lwz r11,0x4(r30)
+  08281B0E4  7FA4EB78             or r4,r29,r29
+  08281B0E8  7FC3F378             or r3,r30,r30
+  08281B0EC  894B0838             lbz r10,0x838(r11)
+  08281B0F0  7D490034             cntlzw r9,r10
+  08281B0F4  5525DFFE             rlwinm r5,r9,0x1b,0x1f,0x1f
+  08281B0F8  4BFFFBE9             bl 0x8281ace0
+  08281B0FC  38210070             addi r1,r1,0x70
+  08281B100  48271F2C             b 0x82a8d02c
+LAB_8281b104:
+  08281B104  7FC3F378             or r3,r30,r30
+LAB_8281b108:
+  08281B108  38210070             addi r1,r1,0x70
+  08281B10C  48271F20             b 0x82a8d02c
 
 ; 08281B110  CG_GetWeaponForName  (bgame/bg_weapons_setup.cpp:917)
   08281B110  38800000             li r4,0x0

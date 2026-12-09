@@ -3,6 +3,60 @@
 ; 082761FF0  LiveStorage_DoWeNeedOnlineStatsWrite  (qcommon/com_storage_upload.cpp:54)
   082761FF0  7D8802A6             mfspr r12,LR
   082761FF4  4851C535             bl 0x82c7e528
+  082761FF8  9421FF80             stwu r1,-0x80(r1)
+  082761FFC  7C7F1B78             or r31,r3,r3
+  082762000  3B800000             li r28,0x0
+  082762004  4BFF1465             bl 0x82753468
+  082762008  3D6083C3             lis r11,-0x7c3d
+  08276200C  3D400001             lis r10,0x1
+  082762010  3D200000             lis r9,0x0
+  082762014  390B624C             addi r8,r11,0x624c
+  082762018  6147BE38             ori r7,r10,0xbe38
+  08276201C  61269405             ori r6,r9,0x9405
+  082762020  3D680001             addis r11,r8,0x1
+  082762024  7D3F39D6             mullw r9,r31,r7
+  082762028  7D4331D6             mullw r10,r3,r6
+  08276202C  7CA95214             add r5,r9,r10
+  082762030  388B9401             subi r4,r11,0x6bff
+  082762034  7D6520AE             lbzx r11,r5,r4
+  082762038  2B0B0000             cmplwi cr6,r11,0x0
+  08276203C  419A0078             beq cr6,0x827620b4
+  082762040  2F030000             cmpwi cr6,r3,0x0
+  082762044  409A0070             bne cr6,0x827620b4
+  082762048  48221DF9             bl 0x82983e40
+  08276204C  3FA083CD             lis r29,-0x7c33
+  082762050  3FE083CD             lis r31,-0x7c33
+  082762054  394003E8             li r10,0x3e8
+  082762058  7C7E1B78             or r30,r3,r3
+  08276205C  817D8418             lwz r11,-0x7be8(r29)
+  082762060  809F8414             lwz r4,-0x7bec(r31)
+  082762064  7D2B1850             subf r9,r11,r3
+  082762068  2F040000             cmpwi cr6,r4,0x0
+  08276206C  7C6953D6             divw r3,r9,r10
+  082762070  419A001C             beq cr6,0x8276208c
+  082762074  38A0003C             li r5,0x3c
+  082762078  482EAFA1             bl 0x82a4d018
+  08276207C  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  082762080  809F8414             lwz r4,-0x7bec(r31)
+  082762084  2B0B0000             cmplwi cr6,r11,0x0
+  082762088  419A0008             beq cr6,0x82762090
+LAB_8276208c:
+  08276208C  3B800001             li r28,0x1
+LAB_82762090:
+  082762090  578B063E             rlwinm r11,r28,0x0,0x18,0x1f
+  082762094  7F83E378             or r3,r28,r28
+  082762098  2B0B0000             cmplwi cr6,r11,0x0
+  08276209C  419A001C             beq cr6,0x827620b8
+  0827620A0  39640001             addi r11,r4,0x1
+  0827620A4  93DD8418             stw r30,-0x7be8(r29)
+  0827620A8  917F8414             stw r11,-0x7bec(r31)
+  0827620AC  38210080             addi r1,r1,0x80
+  0827620B0  4851C4C8             b 0x82c7e578
+LAB_827620b4:
+  0827620B4  7F83E378             or r3,r28,r28
+LAB_827620b8:
+  0827620B8  38210080             addi r1,r1,0x80
+  0827620BC  4851C4BC             b 0x82c7e578
 
 ; 0827620C0  LiveStorage_UploadStats  (qcommon/com_storage_upload.cpp:90)
   0827620C0  7D8802A6             mfspr r12,LR

@@ -37,6 +37,18 @@ void QosPayload_Start(undefined8 *param_1)
 }
 
 
+// 08234B058  QosPayload_Init  (client_mp/qos_payload.cpp:94)
+
+void QosPayload_Init(void)
+
+{
+  DAT_82e730ba = 0;
+  DAT_82e730bc = 0;
+  DAT_82e730bb = 0;
+  return;
+}
+
+
 // 08234B080  QosPayload_NoJoinInProgressScore  (client_mp/qos_payload.cpp:102)
 
 void QosPayload_NoJoinInProgressScore(undefined1 param_1)
@@ -53,6 +65,75 @@ void QosPayload_NoJoinInProgressTime(undefined1 param_1)
 
 {
   DAT_82e730ba = param_1;
+  return;
+}
+
+
+// 08234B0A0  QosPayload_Frame  (client_mp/qos_payload.cpp:114)
+
+void QosPayload_Frame(void)
+
+{
+  bool bVar1;
+  byte bVar3;
+  uint uVar2;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  
+  FUN_82c7e518();
+  if (DAT_82e730bc != '\0') {
+    bVar1 = false;
+    if (DAT_82e730b8 >> 3 != DAT_84342e80) {
+      if (0xc < (int)DAT_84342e80) {
+        MyAssertHandler(0xffffffff8200e6c0,0x80,0,0xffffffff82000c0c,0xffffffff8200e680);
+      }
+      DAT_82e730b8 = (char)DAT_84342e80 << 3 | DAT_82e730b8 & 7;
+      Com_Printf(0x19,0xffffffff8200e650,DAT_84342e80 & 0x1f);
+      bVar1 = true;
+    }
+    bVar3 = SV_IsMigrating();
+    uVar5 = 0xffffffff8200e640;
+    if ((DAT_82e730b9 >> 5 & 1) != bVar3) {
+      bVar3 = SV_IsMigrating();
+      DAT_82e730b9 = (bVar3 & 1) << 5 | DAT_82e730b9 & 0xdf;
+      uVar4 = uVar5;
+      if ((bVar3 & 1) == 0) {
+        uVar4 = 0xffffffff8200e648;
+      }
+      Com_Printf(0x19,0xffffffff8200e618,uVar4);
+      bVar1 = true;
+    }
+    dwMatchMakingSkill_GetSkill();
+    uVar2 = dwMatchMaking_GetBucket();
+    if ((DAT_82e730b8 & 7) != uVar2) {
+      if (2 < (int)uVar2) {
+        MyAssertHandler(0xffffffff8200e6c0,0x97,0,0xffffffff82000c0c,0xffffffff8200e5ec);
+      }
+      DAT_82e730b8 = (byte)(uVar2 & 7) | DAT_82e730b8 & 0xf8;
+      Com_Printf(0x19,0xffffffff8200e5c8,uVar2 & 7);
+      bVar1 = true;
+    }
+    if ((DAT_82e730b9 >> 6 & 1) != DAT_82e730bb) {
+      DAT_82e730b9 = (DAT_82e730bb & 1) << 6 | DAT_82e730b9 & 0xbf;
+      uVar4 = uVar5;
+      if ((DAT_82e730bb & 1) == 0) {
+        uVar4 = 0xffffffff8200e648;
+      }
+      Com_Printf(0x19,0xffffffff8200e598,uVar4);
+      bVar1 = true;
+    }
+    if (DAT_82e730b9 >> 7 != DAT_82e730ba) {
+      DAT_82e730b9 = DAT_82e730ba << 7 | DAT_82e730b9 & 0x7f;
+      if ((DAT_82e730ba & 1) == 0) {
+        uVar5 = 0xffffffff8200e648;
+      }
+      Com_Printf(0x19,0xffffffff8200e568,uVar5);
+      bVar1 = true;
+    }
+    if (bVar1) {
+      QosPayload_UpdateQOS();
+    }
+  }
   return;
 }
 
@@ -77,7 +158,6 @@ undefined8 QosPayload_ValidMatch(undefined8 param_1,undefined8 param_2,byte *par
   
   if (param_3 != (byte *)0x0) {
     if (param_4 != 2) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff8200e6c0,0xc1,0,0xffffffff82000c0c,0xffffffff8200e8c8);
     }
     uVar1 = PartyClient_CountMembers(param_1);

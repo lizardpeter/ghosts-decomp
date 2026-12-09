@@ -31,3 +31,19 @@ LAB_82be669c:
 ; 082BE66A8  XUserWriteProfileSettings  (<external>/xenon/xdknov12/core/private/flash/xam/online/src/profile.cpp:110)
   082BE66A8  7D8802A6             mfspr r12,LR
   082BE66AC  48097E7D             bl 0x82c7e528
+  082BE66B0  9421FF80             stwu r1,-0x80(r1)
+  082BE66B4  7C9E2378             or r30,r4,r4
+  082BE66B8  7CBD2B78             or r29,r5,r5
+  082BE66BC  38A10050             addi r5,r1,0x50
+  082BE66C0  38800003             li r4,0x3
+  082BE66C4  7C7F1B78             or r31,r3,r3
+  082BE66C8  7CDC3378             or r28,r6,r6
+  082BE66CC  480D2F51             bl 0x82cb961c
+  082BE66D0  7F87E378             or r7,r28,r28
+  082BE66D4  7FA6EB78             or r6,r29,r29
+  082BE66D8  7FC5F378             or r5,r30,r30
+  082BE66DC  7FE4FB78             or r4,r31,r31
+  082BE66E0  38600000             li r3,0x0
+  082BE66E4  480D3569             bl 0x82cb9c4c
+  082BE66E8  38210080             addi r1,r1,0x80
+  082BE66EC  48097E8C             b 0x82c7e578

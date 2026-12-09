@@ -2,51 +2,274 @@
 
 // 082BAAE58  D3D::ConvertD24FS8ToD32FS8  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/xgshared.hpp:742)
 
-void D3D__ConvertD24FS8ToD32FS8(void)
+void D3D__ConvertD24FS8ToD32FS8(undefined8 param_1,uint *param_2,uint *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  uint uVar1;
+  uint uVar2;
+  
+  uVar1 = FUN_82c7e52c();
+  uVar2 = uVar1 >> 8;
+  if ((ulonglong)uVar2 == 0) {
+    uVar2 = 0;
+  }
+  else if ((uVar2 & 0xf00000) == 0) {
+    uVar2 = (uint)((0x71U - (LZCOUNT(uVar2 << 0xc) + 1) & 0xffffffff) << 0x17) |
+            (uVar1 >> 8) << ((int)LZCOUNT(uVar2 << 0xc) + 4U & 0x3f) & 0x7fffff;
+  }
+  else {
+    uVar2 = (uint)((0x7f - ((~(ulonglong)uVar2 & 0xffffffff) >> 0x14 & 0xf) & 0xffffffff) << 0x17) |
+            (uVar2 & 0xfffff) << 3;
+  }
+  *param_2 = uVar2;
+  *param_3 = uVar1 & 0xff;
+  return;
+}
+
+
+// 082BAAEE8  D3DDevice_GetNumPasses  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/query.cpp:930)
+
+longlong D3DDevice_GetNumPasses(int param_1)
+
+{
+  ulonglong uVar1;
+  ulonglong uVar2;
+  
+  if ((*(byte *)(param_1 + 0x2b3c) & 0x20) == 0) {
+    uVar1 = 1;
+  }
+  else {
+    uVar1 = (ulonglong)*(uint *)(param_1 + 0x3344);
+  }
+  if ((*(byte *)(param_1 + 0x2b3c) & 0x40) == 0) {
+    uVar2 = 0;
+  }
+  else {
+    uVar2 = uVar1;
+    if ((*(byte *)(param_1 + 0x2b3f) & 0x20) != 0) {
+      uVar2 = 1;
+    }
+  }
+  return uVar2 + uVar1;
 }
 
 
 // 082BAB9F0  FreeEmptyQueryBlock  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/query.cpp:1183)
 
-void FreeEmptyQueryBlock(void)
+void FreeEmptyQueryBlock(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  uint uVar1;
+  int iVar2;
+  longlong lVar3;
+  ulonglong uVar4;
+  ulonglong uVar5;
+  
+  lVar3 = FUN_82c7e52c();
+  uVar5 = lVar3 + 0x55e4U;
+  if ((lVar3 + 0x55e4U & 0xffffffff) != (param_2 & 0xffffffff)) {
+    while (uVar4 = uVar5, iVar2 = (int)uVar4, *(int *)(iVar2 + 0xc) != 0) {
+      uVar1 = *(uint *)(iVar2 + 0xc);
+      uVar5 = (ulonglong)uVar1;
+      if (uVar5 == (param_2 & 0xffffffff)) {
+        lVar3 = ((ulonglong)(*(uint *)(uVar1 + 8) >> 0x14) + 0x200 & 0x1000) +
+                ((ulonglong)*(uint *)(uVar1 + 8) & 0x1fffffff);
+        D3D__FlushCachedMemory(lVar3 + -0x40000000,lVar3 + -0x3ffff000,0);
+        XMemFree(*(undefined4 *)(uVar1 + 8),0xffffffffb1800000);
+        *(undefined4 *)(iVar2 + 0xc) = *(undefined4 *)(uVar1 + 0xc);
+        XMemFree(uVar5,0x24800000);
+        uVar5 = uVar4;
+      }
+    }
+  }
+  return;
 }
 
 
 // 082BAAF60  GetOpenQuerySlot  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/query.cpp:1219)
 
-void GetOpenQuerySlot(void)
+undefined8 GetOpenQuerySlot(undefined8 param_1,undefined4 *param_2,int *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int *piVar1;
+  int iVar2;
+  int *piVar3;
+  int iVar4;
+  uint uVar5;
+  uint uVar6;
+  
+  iVar2 = FUN_82c7e528();
+  *param_3 = 0;
+  iVar4 = *(int *)(iVar2 + 0x55e4);
+  piVar1 = (int *)(iVar2 + 0x55e4);
+  while( true ) {
+    piVar3 = piVar1;
+    if ((iVar4 != -1) || (piVar1[1] != -1)) goto LAB_82bab024;
+    piVar3 = (int *)piVar1[3];
+    if (piVar3 == (int *)0x0) break;
+    iVar4 = *piVar3;
+    piVar1 = piVar3;
+  }
+  piVar3 = (int *)XMemAlloc(0x1780,0x64800000);
+  if (piVar3 != (int *)0x0) {
+    DAT_84d9a7f8 = DAT_84d9a7f8 + 1;
+    iVar4 = XMemAlloc(0x1000,0xffffffffbc800000);
+    piVar3[2] = iVar4;
+    if (iVar4 != 0) {
+      piVar1[3] = (int)piVar3;
+LAB_82bab024:
+      uVar6 = 0;
+      do {
+        if (*(char *)(uVar6 + (int)piVar3) != -1) break;
+        uVar6 = uVar6 + 1;
+      } while (uVar6 < 8);
+      uVar5 = 0;
+      do {
+        if ((*(byte *)(uVar6 + (int)piVar3) >> (uVar5 & 0x3f) & 1) == 0) break;
+        uVar5 = uVar5 + 1;
+      } while (uVar5 < 8);
+      *param_2 = piVar3;
+      *(byte *)(uVar6 + (int)piVar3) = (byte)(1 << (uVar5 & 0x3f)) | *(byte *)(uVar6 + (int)piVar3);
+      *param_3 = (uVar6 * 8 + uVar5) * 0x40 + piVar3[2];
+      return 0;
+    }
+    XMemFree(piVar3,0x24800000);
+  }
+  return 0xffffffff8007000e;
 }
 
 
 // 082BAD888  D3DDevice_CreateQueryTiled  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/query.cpp:1312)
 
-void D3DDevice_CreateQueryTiled(void)
+int * D3DDevice_CreateQueryTiled(undefined8 param_1,int param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  int iVar1;
+  int *piVar2;
+  int iVar3;
+  uint uVar4;
+  int *piVar5;
+  
+  iVar1 = FUN_82c7e520();
+  piVar2 = (int *)XMemAlloc(0x9c,0x64800000);
+  if (piVar2 == (int *)0x0) {
+LAB_82bad8b8:
+    piVar2 = (int *)0x0;
+  }
+  else {
+    piVar2[1] = param_2;
+    *piVar2 = iVar1;
+    piVar2[3] = 1;
+    piVar2[0x25] = 1;
+    piVar2[0x26] = (int)param_3;
+    if (param_2 == 8) {
+      iVar1 = *(int *)(iVar1 + 0x2b1c);
+      *(undefined1 *)(piVar2 + 4) = 2;
+      piVar2[6] = iVar1;
+      return piVar2;
+    }
+    if (param_2 == 9) {
+      uVar4 = 0;
+      if ((param_3 & 0xffffffff) != 0) {
+        piVar5 = piVar2 + 0x16;
+        do {
+          iVar3 = GetOpenQuerySlot(iVar1,piVar5,piVar5 + -0xf);
+          if (iVar3 < 0) {
+            piVar2[0x26] = uVar4;
+            goto LAB_82bad950;
+          }
+          uVar4 = uVar4 + 1;
+          piVar5 = piVar5 + 1;
+        } while (uVar4 < (uint)piVar2[0x26]);
+      }
+    }
+    else {
+      iVar1 = GetOpenQuerySlot(iVar1,piVar2 + 0x16,piVar2 + 7);
+      if (iVar1 < 0) {
+LAB_82bad950:
+        D3DQuery_Release(piVar2);
+        goto LAB_82bad8b8;
+      }
+    }
+    *(undefined1 *)(piVar2 + 4) = 1;
+  }
+  return piVar2;
 }
 
 
 // 082BABA90  D3DQuery_Release  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/query.cpp:1423)
 
-void D3DQuery_Release(void)
+longlong D3DQuery_Release(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  int iVar2;
+  longlong lVar3;
+  int *piVar4;
+  uint *puVar5;
+  longlong lVar6;
+  int iVar7;
+  uint uVar8;
+  uint uVar9;
+  uint uVar10;
+  int *piVar11;
+  char in_RESERVE;
+  byte in_cr0;
+  
+  lVar3 = FUN_82c7e528();
+  piVar4 = (int *)lVar3;
+  iVar1 = *piVar4;
+  do {
+    puVar5 = (uint *)(lVar3 + 0xc);
+    lVar6 = (ulonglong)*puVar5 - 1;
+    if (in_RESERVE != '\0') {
+      uVar10 = storeWordConditionalIndexed(lVar6,0,lVar3 + 0xc);
+      *puVar5 = uVar10;
+      in_cr0 = 2;
+    }
+  } while (!(bool)(in_cr0 >> 1 & 1));
+  if ((int)lVar6 == 0) {
+    if (piVar4[1] == 9) {
+      uVar10 = 0;
+      if (piVar4[0x26] != 0) {
+        lVar6 = lVar3 + 0x58;
+        do {
+          piVar11 = (int *)lVar6;
+          iVar2 = *piVar11;
+          iVar7 = piVar11[-0xf] - *(int *)(iVar2 + 8);
+          uVar9 = iVar7 >> 2;
+          uVar8 = (iVar7 >> 6) + (uint)((int)uVar9 < 0 && (uVar9 & 0xf) != 0);
+          uVar9 = uVar8 >> 3;
+          *(byte *)(iVar2 + uVar9) = *(byte *)(iVar2 + uVar9) & ~(byte)(1 << (uVar8 & 7));
+          if ((*(int *)*piVar11 == 0) && (*(int *)(*piVar11 + 4) == 0)) {
+            FreeEmptyQueryBlock(iVar1);
+          }
+          uVar10 = uVar10 + 1;
+          lVar6 = lVar6 + 4;
+        } while (uVar10 < (uint)piVar4[0x26]);
+      }
+    }
+    else if (piVar4[1] == 10) {
+      if (piVar4[7] != 0) {
+        iVar2 = piVar4[0x16];
+        iVar7 = piVar4[7] - *(int *)(iVar2 + 8);
+        uVar10 = iVar7 >> 2;
+        uVar9 = (iVar7 >> 6) + (uint)((int)uVar10 < 0 && (uVar10 & 0xf) != 0);
+        uVar10 = uVar9 >> 3;
+        *(byte *)(iVar2 + uVar10) = *(byte *)(iVar2 + uVar10) & ~(byte)(1 << (uVar9 & 7));
+      }
+      if ((*(int *)piVar4[0x16] == 0) && (((int *)piVar4[0x16])[1] == 0)) {
+        FreeEmptyQueryBlock(iVar1);
+      }
+      if ((piVar4[4] & 0xff000000U) == 0x2000000) {
+        *(byte *)(iVar1 + 0x2b3f) = *(byte *)(iVar1 + 0x2b3f) & 0x7f;
+      }
+    }
+    piVar4[2] = 0x78787878;
+    XMemFree(lVar3,0x24800000);
+    lVar6 = 0;
+  }
+  return lVar6;
 }
 
 
@@ -157,11 +380,247 @@ void D3DQuery_Issue(undefined8 param_1,ulonglong param_2)
 
 // 082BABEF0  D3DQuery_GetData  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/query.cpp:1819)
 
-void D3DQuery_GetData(void)
+void D3DQuery_GetData(undefined8 param_1,longlong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr();
+  byte bVar1;
+  ushort uVar2;
+  ushort uVar3;
+  ushort uVar4;
+  ushort uVar5;
+  byte bVar6;
+  byte bVar7;
+  byte bVar8;
+  byte bVar9;
+  byte bVar10;
+  byte bVar11;
+  byte bVar12;
+  byte bVar13;
+  byte bVar14;
+  byte bVar15;
+  byte bVar16;
+  byte bVar17;
+  byte bVar18;
+  byte bVar19;
+  byte bVar20;
+  byte bVar21;
+  byte bVar22;
+  byte bVar23;
+  byte bVar24;
+  byte bVar25;
+  byte bVar26;
+  byte bVar27;
+  byte bVar28;
+  byte bVar29;
+  byte bVar30;
+  byte bVar31;
+  byte bVar32;
+  byte bVar33;
+  int iVar34;
+  int iVar35;
+  uint uVar36;
+  byte *pbVar37;
+  int *piVar39;
+  undefined8 uVar38;
+  int *_Dst;
+  uint uVar40;
+  uint uVar41;
+  longlong lVar42;
+  longlong lVar43;
+  int iVar44;
+  uint uVar45;
+  uint *puVar46;
+  longlong local_a0 [20];
+  
+  piVar39 = (int *)__savegprlr();
+  bVar1 = *(byte *)(piVar39 + 5);
+  iVar34 = *piVar39;
+  if ((bVar1 & 0x40) == 0) {
+    uVar38 = 0xffffffff8876086a;
+    goto LAB_82bac2b4;
+  }
+  iVar44 = piVar39[1];
+  _Dst = (int *)param_2;
+  if (iVar44 == 9) {
+    iVar44 = piVar39[6];
+    if ((iVar44 == 0) ||
+       (iVar35 = *(int *)(iVar34 + 0x2b1c),
+       (uint)(iVar35 - **(int **)(iVar34 + 0x2b10)) <= (uint)(iVar35 - iVar44))) {
+      *_Dst = 0;
+      if (0xf < (param_3 & 0xffffffff)) {
+        _Dst[1] = 0;
+        _Dst[2] = 0;
+        _Dst[3] = 0;
+      }
+      uVar36 = piVar39[0x25];
+      uVar45 = 0;
+      puVar46 = (uint *)(piVar39 + 7);
+      do {
+        lVar42 = ((ulonglong)(*puVar46 >> 0x14) + 0x200 & 0x1000) +
+                 ((ulonglong)*puVar46 & 0x1fffffff);
+        lVar43 = lVar42 + -0x40000000;
+        dataCacheBlockFlush(lVar43);
+        iVar44 = (int)lVar42;
+        uVar40 = *(uint *)(iVar44 + -0x3fffffec);
+        uVar41 = *(uint *)(iVar44 + -0x3ffffff0);
+        *_Dst = ((*_Dst - ((uint)*(byte *)(iVar44 + -0x3fffffcd) << 0x18 |
+                           (uint)*(byte *)(iVar44 + -0x3fffffce) << 0x10 |
+                           (uint)*(byte *)(iVar44 + -0x3fffffcf) << 8 |
+                          (uint)*(byte *)(iVar44 + -0x3fffffd0))) -
+                ((uint)*(byte *)(iVar44 + -0x3fffffc9) << 0x18 |
+                 (uint)*(byte *)(iVar44 + -0x3fffffca) << 0x10 |
+                 (uint)*(byte *)(iVar44 + -0x3fffffcb) << 8 | (uint)*(byte *)(iVar44 + -0x3fffffcc))
+                ) + (uVar40 << 0x18 | (uVar40 & 0xff00) << 8 | uVar40 >> 8 & 0xff00 | uVar40 >> 0x18
+                    ) + (uVar41 << 0x18 |
+                        (uVar41 & 0xff00) << 8 | uVar41 >> 8 & 0xff00 | uVar41 >> 0x18);
+        if (0xf < (param_3 & 0xffffffff)) {
+          pbVar37 = (byte *)lVar43;
+          bVar6 = pbVar37[3];
+          bVar13 = pbVar37[2];
+          bVar20 = pbVar37[1];
+          bVar27 = *pbVar37;
+          bVar7 = *(byte *)(iVar44 + -0x3fffffdd);
+          bVar14 = *(byte *)(iVar44 + -0x3fffffde);
+          bVar21 = *(byte *)(iVar44 + -0x3fffffdf);
+          bVar28 = *(byte *)(iVar44 + -0x3fffffe0);
+          bVar8 = *(byte *)(iVar44 + -0x3fffffc5);
+          bVar15 = *(byte *)(iVar44 + -0x3fffffc6);
+          bVar22 = *(byte *)(iVar44 + -0x3fffffc7);
+          bVar29 = *(byte *)(iVar44 + -0x3fffffc8);
+          bVar9 = *(byte *)(iVar44 + -0x3fffffc1);
+          bVar16 = *(byte *)(iVar44 + -0x3fffffc2);
+          bVar23 = *(byte *)(iVar44 + -0x3fffffc3);
+          bVar30 = *(byte *)(iVar44 + -0x3fffffc4);
+          bVar10 = *(byte *)(iVar44 + -0x3fffffd9);
+          bVar17 = *(byte *)(iVar44 + -0x3fffffda);
+          bVar24 = *(byte *)(iVar44 + -0x3fffffdb);
+          bVar31 = *(byte *)(iVar44 + -0x3fffffdc);
+          local_a0[0] = CONCAT44((byte *)(iVar44 + -0x3fffffe8),local_a0[0]._4_4_);
+          bVar11 = *(byte *)(iVar44 + -0x3fffffe1);
+          bVar18 = *(byte *)(iVar44 + -0x3fffffe2);
+          bVar25 = *(byte *)(iVar44 + -0x3fffffe3);
+          bVar32 = *(byte *)(iVar44 + -0x3fffffe4);
+          bVar12 = *(byte *)(iVar44 + -0x3ffffff9);
+          bVar19 = *(byte *)(iVar44 + -0x3ffffffa);
+          bVar26 = *(byte *)(iVar44 + -0x3ffffffb);
+          bVar33 = *(byte *)(iVar44 + -0x3ffffffc);
+          _Dst[1] = ((_Dst[1] -
+                     ((uint)*(byte *)(iVar44 + -0x3fffffd5) << 0x18 |
+                      (uint)*(byte *)(iVar44 + -0x3fffffd6) << 0x10 |
+                      (uint)*(byte *)(iVar44 + -0x3fffffd7) << 8 |
+                     (uint)*(byte *)(iVar44 + -0x3fffffd8))) -
+                    ((uint)*(byte *)(iVar44 + -0x3fffffd1) << 0x18 |
+                     (uint)*(byte *)(iVar44 + -0x3fffffd2) << 0x10 |
+                     (uint)*(byte *)(iVar44 + -0x3fffffd3) << 8 |
+                    (uint)*(byte *)(iVar44 + -0x3fffffd4))) +
+                    ((uint)*(byte *)(iVar44 + -0x3ffffff1) << 0x18 |
+                     (uint)*(byte *)(iVar44 + -0x3ffffff2) << 0x10 |
+                     (uint)*(byte *)(iVar44 + -0x3ffffff3) << 8 |
+                    (uint)*(byte *)(iVar44 + -0x3ffffff4)) +
+                    ((uint)*(byte *)(iVar44 + -0x3ffffff5) << 0x18 |
+                     (uint)*(byte *)(iVar44 + -0x3ffffff6) << 0x10 |
+                     (uint)*(byte *)(iVar44 + -0x3ffffff7) << 8 |
+                    (uint)*(byte *)(iVar44 + -0x3ffffff8));
+          _Dst[3] = ((_Dst[3] -
+                     ((uint)bVar7 << 0x18 | (uint)bVar14 << 0x10 | (uint)bVar21 << 8 | (uint)bVar28)
+                     ) - ((uint)bVar10 << 0x18 | (uint)bVar17 << 0x10 | (uint)bVar24 << 8 |
+                         (uint)bVar31)) +
+                    ((uint)bVar12 << 0x18 | (uint)bVar19 << 0x10 | (uint)bVar26 << 8 | (uint)bVar33)
+                    + ((uint)bVar6 << 0x18 | (uint)bVar13 << 0x10 | (uint)bVar20 << 8 | (uint)bVar27
+                      );
+          _Dst[2] = ((_Dst[2] -
+                     ((uint)bVar8 << 0x18 | (uint)bVar15 << 0x10 | (uint)bVar22 << 8 | (uint)bVar29)
+                     ) - ((uint)bVar9 << 0x18 | (uint)bVar16 << 0x10 | (uint)bVar23 << 8 |
+                         (uint)bVar30)) +
+                    ((uint)bVar11 << 0x18 | (uint)bVar18 << 0x10 | (uint)bVar25 << 8 | (uint)bVar32)
+                    + ((uint)*(byte *)(iVar44 + -0x3fffffe5) << 0x18 |
+                       (uint)*(byte *)(iVar44 + -0x3fffffe6) << 0x10 |
+                       (uint)*(byte *)(iVar44 + -0x3fffffe7) << 8 |
+                      (uint)*(byte *)(iVar44 + -0x3fffffe8));
+        }
+        uVar45 = uVar45 + 1;
+        puVar46 = puVar46 + 1;
+      } while (uVar45 < uVar36);
+      if ((*(byte *)(iVar34 + 0x2b3d) & 2) != 0) {
+        uVar41 = 0;
+        *_Dst = 1;
+        uVar40 = 0;
+      }
+      if ((uVar41 != 0xfffffeed) || (uVar40 != 0xfffffeed)) {
+        *(byte *)(piVar39 + 5) = bVar1 & 0x7f | 0x80;
+        goto LAB_82bac2ac;
+      }
+      *_Dst = 1;
+    }
+    else {
+      if (iVar44 == iVar35) {
+        D3D__CDevice__KickOff();
+      }
+      *_Dst = 1;
+    }
+    if (0xf < (param_3 & 0xffffffff)) {
+      _Dst[2] = 0;
+      _Dst[1] = 0;
+      _Dst[3] = 1;
+    }
+LAB_82babf90:
+    uVar38 = 1;
+  }
+  else {
+    if (iVar44 == 10) {
+      if ((*(byte *)(iVar34 + 0x2b3d) & 2) == 0) {
+        iVar44 = piVar39[6];
+        if ((uint)(*(int *)(iVar34 + 0x2b1c) - iVar44) <
+            (uint)(*(int *)(iVar34 + 0x2b1c) - **(int **)(iVar34 + 0x2b10))) {
+LAB_82bac188:
+          if (iVar44 == *(int *)(iVar34 + 0x2b1c)) {
+            D3D__CDevice__KickOff();
+          }
+          goto LAB_82babf90;
+        }
+        lVar42 = ((ulonglong)((uint)piVar39[7] >> 0x14) + 0x200 & 0x1000) +
+                 ((ulonglong)(uint)piVar39[7] & 0x1fffffff);
+        lVar43 = lVar42 + -0x40000000;
+        dataCacheBlockFlush(lVar43);
+        iVar44 = (int)lVar42;
+        uVar2 = *(ushort *)(iVar44 + -0x3ffffffa);
+        uVar3 = *(ushort *)lVar43;
+        uVar4 = *(ushort *)(iVar44 + -0x3ffffffc);
+        uVar5 = *(ushort *)(iVar34 + 0x2888);
+        _Dst[1] = (*(ushort *)(iVar44 + -0x3ffffffe) + 1) * 8;
+        *_Dst = (uint)uVar3 << 3;
+        _Dst[2] = (uint)uVar4 << 3;
+        _Dst[3] = (uVar2 + 1) * 8;
+        if ((uVar5 & 1) == 1) {
+          D3D__ConvertD24FS8ToD32FS8
+                    (((ulonglong)*(ushort *)(iVar44 + -0x3ffffff8) & 0x7ff) << 0x15,param_2 + 0x10,
+                     local_a0);
+          D3D__ConvertD24FS8ToD32FS8
+                    (((ulonglong)*(ushort *)(iVar44 + -0x3ffffff6) + 1) * 0x200000 & 0xffe00000,
+                     param_2 + 0x14,local_a0);
+        }
+        else {
+          local_a0[0] = (longlong)(int)((*(ushort *)(iVar44 + -0x3ffffff6) + 1) * 0x2000);
+          _Dst[4] = (int)(float)(longlong)(int)((uint)*(ushort *)(iVar44 + -0x3ffffff8) << 0xd);
+          _Dst[5] = (int)(float)local_a0[0];
+        }
+      }
+      else {
+        memset(_Dst,0,0x18);
+      }
+    }
+    else if (iVar44 == 8) {
+      *_Dst = 1;
+      iVar44 = piVar39[6];
+      if ((uint)(*(int *)(iVar34 + 0x2b1c) - iVar44) <
+          (uint)(*(int *)(iVar34 + 0x2b1c) - **(int **)(iVar34 + 0x2b10))) goto LAB_82bac188;
+    }
+LAB_82bac2ac:
+    uVar38 = 0;
+  }
+LAB_82bac2b4:
+  __restgprlr(uVar38);
+  return;
 }
 
 
@@ -219,11 +678,38 @@ void D3D__P_EPC(int param_1,uint param_2)
 
 // 082BAB220  D3D::P_CPC  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/query.cpp:2259)
 
-void D3D__P_CPC(void)
+ulonglong D3D__P_CPC(undefined8 param_1,undefined8 param_2,ulonglong param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined4 *puVar1;
+  undefined4 uVar2;
+  int iVar3;
+  
+  uVar2 = FUN_82c7e52c();
+  if (((param_4 & 0xffffffff) == 0) && (param_4 = XMemAlloc(0x10,0x24800000), param_4 == 0)) {
+LAB_82bab258:
+    param_4 = 0;
+  }
+  else {
+    puVar1 = (undefined4 *)param_4;
+    if ((param_3 & 0xffffffff) == 0) {
+      DAT_84d9a7f8 = DAT_84d9a7f8 + 1;
+      iVar3 = XMemAlloc(0x1e0,0xffffffffa2800000);
+      puVar1[1] = iVar3;
+      if (iVar3 == 0) {
+        XMemFree(param_4,0x24800000);
+        goto LAB_82bab258;
+      }
+    }
+    else {
+      puVar1[1] = (int)param_3;
+    }
+    D3D__FlushCachedMemory((ulonglong)(uint)puVar1[1],(ulonglong)(uint)puVar1[1] + 0x1e0,0);
+    puVar1[2] = uVar2;
+    *puVar1 = 1;
+    puVar1[3] = 0;
+  }
+  return param_4;
 }
 
 
@@ -947,13 +1433,43 @@ void D3D__P_QPC(undefined8 param_1,int param_2,ulonglong param_3)
 }
 
 
-// 082BAD810  D3DPerfCounters_GetValues  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/query.cpp:3174)
+// 082BAB8F8  D3DPerfCounters_IsBusy  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/query.cpp:3139)
 
-void D3DPerfCounters_GetValues(void)
+undefined8 D3DPerfCounters_IsBusy(int param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined8 uVar1;
+  
+  if (*(int *)(param_1 + 0xc) == 0) {
+    uVar1 = 0;
+  }
+  else {
+    uVar1 = D3DDevice_IsFencePending();
+  }
+  return uVar1;
+}
+
+
+// 082BAD810  D3DPerfCounters_GetValues  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/query.cpp:3174)
+
+undefined8
+D3DPerfCounters_GetValues(undefined8 param_1,void *param_2,undefined8 param_3,ulonglong param_4)
+
+{
+  void *_Src;
+  int iVar1;
+  
+  iVar1 = FUN_82c7e52c();
+  if (*(int *)(iVar1 + 0xc) != 0) {
+    D3DDevice_BlockOnFence();
+  }
+  _Src = *(void **)(iVar1 + 4);
+  memcpy(param_2,_Src,0x1e0);
+  D3D__FlushCachedMemory(ZEXT48(_Src),ZEXT48(_Src) + 0x1e0,0);
+  if ((param_4 & 0xffffffff) != 0) {
+    *(undefined4 *)param_4 = 0x2aaaaaaa;
+  }
+  return 0;
 }
 
 

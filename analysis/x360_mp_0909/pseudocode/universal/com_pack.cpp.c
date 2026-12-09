@@ -27,3 +27,19 @@ void __lvx(void)
   halt_baddata();
 }
 
+
+// 082907A10  Vec2UnpackTexCoords  (universal/com_pack.cpp:101)
+
+/* WARNING: Control flow encountered bad instruction data */
+
+void Vec2UnpackTexCoords(void)
+
+{
+  undefined1 in_vs32 [16];
+  undefined1 in_vs43 [16];
+  
+  altv300_21(in_vs32,in_vs43);
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
+}
+

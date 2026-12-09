@@ -94,3 +94,30 @@ LAB_82c4eebc:
 ; 082C4EED0  bdSnprintf  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdPlatform/bdPlatformString/bdplatformstring.inl:188)
   082C4EED0  7D8802A6             mfspr r12,LR
   082C4EED4  4802F651             bl 0x82c7e524
+  082C4EED8  F8C10028             std r6,0x28(r1)
+  082C4EEDC  F8E10030             std r7,0x30(r1)
+  082C4EEE0  F9010038             std r8,0x38(r1)
+  082C4EEE4  F9210040             std r9,0x40(r1)
+  082C4EEE8  F9410048             std r10,0x48(r1)
+  082C4EEEC  9421FF70             stwu r1,-0x90(r1)
+  082C4EEF0  90A100B4             stw r5,0xb4(r1)
+  082C4EEF4  39610050             addi r11,r1,0x50
+  082C4EEF8  394100B8             addi r10,r1,0xb8
+  082C4EEFC  7C7E1B78             or r30,r3,r3
+  082C4EF00  7C9D2378             or r29,r4,r4
+  082C4EF04  7CA32B78             or r3,r5,r5
+  082C4EF08  914B0000             stw r10,0x0(r11)
+  082C4EF0C  7CBC2B78             or r28,r5,r5
+  082C4EF10  83E10050             lwz r31,0x50(r1)
+  082C4EF14  7FE4FB78             or r4,r31,r31
+  082C4EF18  4803A5D1             bl 0x82c894e8
+  082C4EF1C  7C7B1B78             or r27,r3,r3
+  082C4EF20  7FE7FB78             or r7,r31,r31
+  082C4EF24  7F86E378             or r6,r28,r28
+  082C4EF28  38A0FFFF             li r5,-0x1
+  082C4EF2C  7FA4EB78             or r4,r29,r29
+  082C4EF30  7FC3F378             or r3,r30,r30
+  082C4EF34  4803605D             bl 0x82c84f90
+  082C4EF38  7F63DB78             or r3,r27,r27
+  082C4EF3C  38210090             addi r1,r1,0x90
+  082C4EF40  4802F634             b 0x82c7e574

@@ -30,8 +30,115 @@ undefined8 use_merged_upsample(int param_1)
 void jpeg_calc_output_dimensions(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  uint uVar1;
+  int *piVar2;
+  int iVar3;
+  int iVar4;
+  char cVar5;
+  int *piVar6;
+  int iVar7;
+  
+  piVar2 = (int *)FUN_82a8cfd4();
+  if (piVar2[5] != 0xca) {
+    *(undefined4 *)(*piVar2 + 0x14) = 0x14;
+    *(int *)(*piVar2 + 0x18) = piVar2[5];
+    (**(code **)*piVar2)();
+  }
+  iVar3 = piVar2[0xe];
+  uVar1 = piVar2[0xf];
+  if (uVar1 < (uint)(iVar3 << 3)) {
+    if (uVar1 < (uint)(iVar3 << 2)) {
+      if (uVar1 < (uint)(iVar3 << 1)) {
+        piVar2[0x48] = 8;
+        piVar2[0x19] = piVar2[9];
+        piVar2[0x1a] = piVar2[10];
+      }
+      else {
+        iVar3 = jdiv_round_up(piVar2[9],2);
+        piVar2[0x19] = iVar3;
+        iVar3 = jdiv_round_up(piVar2[10],2);
+        piVar2[0x1a] = iVar3;
+        piVar2[0x48] = 4;
+      }
+    }
+    else {
+      iVar3 = jdiv_round_up(piVar2[9],4);
+      piVar2[0x19] = iVar3;
+      iVar3 = jdiv_round_up(piVar2[10],4);
+      piVar2[0x1a] = iVar3;
+      piVar2[0x48] = 2;
+    }
+  }
+  else {
+    iVar3 = jdiv_round_up(piVar2[9],8);
+    piVar2[0x19] = iVar3;
+    iVar3 = jdiv_round_up(piVar2[10],8);
+    piVar2[0x1a] = iVar3;
+    piVar2[0x48] = 1;
+  }
+  iVar3 = 0;
+  if (0 < piVar2[0xb]) {
+    piVar6 = (int *)(piVar2[0x33] + -0x30);
+    do {
+      iVar4 = piVar2[0x48];
+      iVar7 = iVar4;
+      if (iVar4 < 8) {
+        do {
+          if ((piVar2[0x46] * iVar4 < piVar6[0xe] * iVar7 * 2) ||
+             (piVar2[0x47] * iVar4 < piVar6[0xf] * iVar7 * 2)) break;
+          iVar7 = iVar7 << 1;
+        } while (iVar7 < 8);
+      }
+      piVar6 = piVar6 + 0x15;
+      *piVar6 = iVar7;
+      iVar3 = iVar3 + 1;
+    } while (iVar3 < piVar2[0xb]);
+  }
+  iVar3 = 0;
+  if (0 < piVar2[0xb]) {
+    piVar6 = (int *)(piVar2[0x33] + 0x24);
+    do {
+      iVar4 = jdiv_round_up((longlong)(piVar6[-7] * *piVar6) * (longlong)piVar2[9],piVar2[0x46] << 3
+                           );
+      piVar6[1] = iVar4;
+      iVar4 = jdiv_round_up((longlong)(piVar6[-6] * *piVar6) * (longlong)piVar2[10],
+                            piVar2[0x47] << 3);
+      piVar6[2] = iVar4;
+      iVar3 = iVar3 + 1;
+      piVar6 = piVar6 + 0x15;
+    } while (iVar3 < piVar2[0xb]);
+  }
+  iVar3 = piVar2[0xd];
+  if (iVar3 - 1U < 5) {
+    if ((iVar3 != 2) && (iVar3 != 3)) {
+      if ((iVar3 == 4) || (iVar3 != 1)) {
+        piVar2[0x1b] = 4;
+      }
+      else {
+        piVar2[0x1b] = 1;
+      }
+      goto LAB_829799a8;
+    }
+    iVar3 = 3;
+  }
+  else {
+    iVar3 = piVar2[0xb];
+  }
+  piVar2[0x1b] = iVar3;
+LAB_829799a8:
+  iVar3 = 1;
+  if (*(char *)((int)piVar2 + 0x52) == '\0') {
+    iVar3 = piVar2[0x1b];
+  }
+  piVar2[0x1c] = iVar3;
+  cVar5 = use_merged_upsample(piVar2);
+  if (cVar5 == '\0') {
+    piVar2[0x1d] = 1;
+  }
+  else {
+    piVar2[0x1d] = piVar2[0x47];
+  }
+  return;
 }
 
 
@@ -73,8 +180,101 @@ void * prepare_range_limit_table(int param_1)
 void master_selection(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int iVar1;
+  int *piVar2;
+  undefined1 uVar3;
+  undefined8 uVar4;
+  int iVar5;
+  
+  piVar2 = (int *)FUN_82a8cfd8();
+  iVar1 = piVar2[0x62];
+  jpeg_calc_output_dimensions();
+  prepare_range_limit_table(piVar2);
+  *(undefined4 *)(iVar1 + 0xc) = 0;
+  uVar3 = use_merged_upsample(piVar2);
+  *(undefined1 *)(iVar1 + 0x10) = uVar3;
+  *(undefined4 *)(iVar1 + 0x14) = 0;
+  *(undefined4 *)(iVar1 + 0x18) = 0;
+  if ((*(char *)((int)piVar2 + 0x52) == '\0') || (*(char *)(piVar2 + 0x12) == '\0')) {
+    *(undefined1 *)(piVar2 + 0x18) = 0;
+    *(undefined1 *)((int)piVar2 + 0x61) = 0;
+    *(undefined1 *)((int)piVar2 + 0x62) = 0;
+  }
+  if (*(char *)((int)piVar2 + 0x52) == '\0') goto LAB_82979ba8;
+  if (*(char *)((int)piVar2 + 0x49) != '\0') {
+    *(undefined4 *)(*piVar2 + 0x14) = 0x2f;
+    (**(code **)*piVar2)(piVar2);
+  }
+  if (piVar2[0x1b] == 3) {
+    if (piVar2[0x1f] == 0) {
+      if (*(char *)(piVar2 + 0x16) == '\0') goto LAB_82979b60;
+      *(undefined1 *)((int)piVar2 + 0x62) = 1;
+    }
+    else {
+      *(undefined1 *)((int)piVar2 + 0x61) = 1;
+    }
+  }
+  else {
+    *(undefined1 *)((int)piVar2 + 0x61) = 0;
+    *(undefined1 *)((int)piVar2 + 0x62) = 0;
+    piVar2[0x1f] = 0;
+LAB_82979b60:
+    *(undefined1 *)(piVar2 + 0x18) = 1;
+  }
+  if (*(char *)(piVar2 + 0x18) != '\0') {
+    jinit_1pass_quantizer(piVar2);
+    *(int *)(iVar1 + 0x14) = piVar2[0x6c];
+  }
+  if ((*(char *)((int)piVar2 + 0x62) != '\0') || (*(char *)((int)piVar2 + 0x61) != '\0')) {
+    jinit_2pass_quantizer(piVar2);
+    *(int *)(iVar1 + 0x18) = piVar2[0x6c];
+  }
+LAB_82979ba8:
+  if (*(char *)((int)piVar2 + 0x49) == '\0') {
+    if (*(char *)(iVar1 + 0x10) == '\0') {
+      jinit_color_deconverter(piVar2);
+      jinit_upsampler(piVar2);
+    }
+    else {
+      jinit_merged_upsampler();
+    }
+    jinit_d_post_controller(piVar2,*(undefined1 *)((int)piVar2 + 0x62));
+  }
+  jinit_inverse_dct(piVar2);
+  if (*(char *)((int)piVar2 + 0xd1) == '\0') {
+    if (*(char *)(piVar2 + 0x34) == '\0') {
+      jinit_huff_decoder(piVar2);
+    }
+    else {
+      jinit_phuff_decoder();
+    }
+  }
+  else {
+    *(undefined4 *)(*piVar2 + 0x14) = 1;
+    (**(code **)*piVar2)(piVar2);
+  }
+  if ((*(char *)(piVar2[0x66] + 0x10) != '\0') || (uVar4 = 0, *(char *)(piVar2 + 0x12) != '\0')) {
+    uVar4 = 1;
+  }
+  jinit_d_coef_controller(piVar2,uVar4);
+  if (*(char *)((int)piVar2 + 0x49) == '\0') {
+    jinit_d_main_controller(piVar2,0);
+  }
+  (**(code **)(piVar2[1] + 0x18))(piVar2);
+  (**(code **)(piVar2[0x66] + 8))(piVar2);
+  if (((piVar2[2] != 0) && (*(char *)(piVar2 + 0x12) == '\0')) &&
+     (*(char *)(piVar2[0x66] + 0x10) != '\0')) {
+    iVar5 = piVar2[0xb];
+    if (*(char *)(piVar2 + 0x34) != '\0') {
+      iVar5 = iVar5 * 3 + 2;
+    }
+    *(undefined4 *)(piVar2[2] + 4) = 0;
+    *(int *)(piVar2[2] + 8) = piVar2[0x49] * iVar5;
+    *(undefined4 *)(piVar2[2] + 0xc) = 0;
+    *(uint *)(piVar2[2] + 0x10) = ((uint)LZCOUNT((uint)*(byte *)((int)piVar2 + 0x62)) >> 5 ^ 1) + 2;
+    *(int *)(iVar1 + 0xc) = *(int *)(iVar1 + 0xc) + 1;
+  }
+  return;
 }
 
 

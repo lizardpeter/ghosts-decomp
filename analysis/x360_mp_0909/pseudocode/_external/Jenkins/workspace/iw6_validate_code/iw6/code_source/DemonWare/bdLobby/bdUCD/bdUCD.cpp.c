@@ -73,12 +73,10 @@ bdUCD__getUserDetails
   puVar1 = (undefined4 *)FUN_82c7e518();
   *puVar1 = 0;
   if (*(char *)((int)param_2 + 0x2c) == '\0') {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff822b3938,0x29,0,0xffffffff82001044,0xffffffff822b3dd0,
                     0xffffffff822b3f40);
   }
   if ((param_5 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff822b3938,0x2a,0,0xffffffff82001044,0xffffffff822b3ef0,
                     0xffffffff822b3f04);
   }
@@ -145,7 +143,6 @@ void bdUCD__prepareUserLogin
   lVar4 = bdByteBuffer__getDataSize(uVar3);
   uVar10 = (lVar4 + 0x10U & 0xfffffff0) - lVar4;
   if (0x10 < (uVar10 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff822b3938,0x88,0,0xffffffff82001044,0xffffffff822b3ba0,
                     0xffffffff822b3bb4);
   }
@@ -215,8 +212,6 @@ LAB_82c5aea4:
 
 // 082C5B040  bdUCD::createAccount  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdUCD/bdUCD.cpp:183)
 
-/* WARNING: Removing unreachable block (ram,0x82c5b19c) */
-
 undefined4 *
 bdUCD__createAccount
           (undefined8 param_1,undefined8 param_2,ulonglong param_3,ulonglong param_4,
@@ -249,30 +244,30 @@ bdUCD__createAccount
   *puVar8 = 0;
   puVar3 = (undefined4 *)param_2;
   if (*(char *)(puVar3 + 0xb) == '\0') {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff822b3938,0xb9,0,0xffffffff82001044,0xffffffff822b3dd0,
                     0xffffffff822b3de0);
   }
   if ((param_3 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff822b3938,0xba,0,0xffffffff82001044,0xffffffff822b3d7c,
                     0xffffffff822b3d94);
   }
   if ((param_4 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff822b3938,0xbb,0,0xffffffff82001044,0xffffffff822b3d30,
                     0xffffffff822b3d44);
   }
   if ((param_5 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff822b3938,0xbc,0,0xffffffff82001044,0xffffffff822b3ce8,
                     0xffffffff822b3cf8);
   }
   uVar4 = bdStrnlen(param_4,0xff);
   if (0xfe < uVar4) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff822b3938,0xbf,0,0xffffffff82001044,0xffffffff822b3ca8,
                     0xffffffff822b3cbc);
+  }
+  if (((param_4 & 0xffffffff) != 0) && (0xfe < uVar4)) {
+    bdLogMessage(2,0xffffffff822afa8c,0xffffffff822b38f4,0xffffffff822b3938,0xffffffff822b3c90,0xc2,
+                 0xffffffff822b3cbc);
+    return puVar8;
   }
   if (*(char *)(puVar3 + 0xb) == '\0') {
     return puVar8;
@@ -308,7 +303,6 @@ bdUCD__createAccount
   lVar5 = bdUCD__fillByteBuffer(param_2,uVar4,param_3,param_4);
   uVar11 = (lVar5 + 0x10U & 0xfffffff0) - lVar5;
   if (0x10 < (uVar11 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff822b3938,0xcc,0,0xffffffff82001044,0xffffffff822b3ba0,
                     0xffffffff822b3bb4);
   }
@@ -379,31 +373,95 @@ LAB_82c5b3e0:
 
 // 082C5A938  bdUCD::initDefaultPublicKey  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdUCD/bdUCD.cpp:368)
 
-void bdUCD__initDefaultPublicKey(void)
+undefined4 * bdUCD__initDefaultPublicKey(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  bool bVar1;
+  uint uVar2;
+  undefined4 *puVar5;
+  ulonglong uVar3;
+  longlong lVar4;
+  uint *puVar6;
+  char in_RESERVE;
+  byte bVar7;
+  undefined1 local_40 [64];
+  
+  puVar5 = (undefined4 *)FUN_82c7e528();
+  *puVar5 = 0;
+  uVar3 = bdMemory__allocate(0x30);
+  bVar1 = (uVar3 & 0xffffffff) == 0;
+  bVar7 = bVar1 << 1;
+  if (bVar1) {
+    uVar3 = 0;
+  }
+  else {
+    uVar3 = bdTaskByteBuffer__bdTaskByteBuffer(uVar3,0x40,1);
+  }
+  if ((uVar3 & 0xffffffff) != 0) {
+    do {
+      puVar6 = (uint *)(uVar3 + 4);
+      if (in_RESERVE != '\0') {
+        uVar2 = storeWordConditionalIndexed((ulonglong)*puVar6 + 1,0,uVar3 + 4);
+        *puVar6 = uVar2;
+        bVar7 = 2;
+      }
+    } while (!(bool)(bVar7 >> 1 & 1));
+  }
+  bdRemoteTaskManager__initTaskBuffer(local_40,0x20,5);
+  lVar4 = bdRemoteTaskManager__startTask(*(undefined4 *)param_2,puVar5,local_40);
+  if (lVar4 == 0) {
+    bdUCDPublicKeyInfo__setRequestingService(param_2 + 0x30,param_2);
+    bdRemoteTask__setTaskResult(*puVar5,param_2 + 0x30,1);
+  }
+  else {
+    bdLogMessage(1,0xffffffff822afa20,0xffffffff822b38f4,0xffffffff822b3938,0xffffffff822b3ab0,0x17e
+                 ,0xffffffff822b08dc);
+  }
+  bdReference<bdTaskByteBuffer>___bdReference<bdTaskByteBuffer>(local_40);
+  return puVar5;
 }
 
 
 // 082C5A678  bdUCD::setPublicKey  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdUCD/bdUCD.cpp:389)
 
-void bdUCD__setPublicKey(void)
+undefined1 bdUCD__setPublicKey(undefined8 param_1,ulonglong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  char cVar2;
+  
+  iVar1 = FUN_82c7e528();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff822b3938,0x186,0,0xffffffff82001044,0xffffffff822b38fc,
+                    0xffffffff822b3908);
+  }
+  *(undefined1 *)(iVar1 + 0x2c) = 0;
+  if ((param_2 & 0xffffffff) != 0) {
+    cVar2 = bdRSAKey__importKey(iVar1 + 4,param_2,param_3);
+    *(char *)(iVar1 + 0x2c) = cVar2;
+    if (cVar2 == '\0') {
+      bdLogMessage(1,0xffffffff822afa20,0xffffffff822b38f4,0xffffffff822b3938,0xffffffff822b38a0,
+                   0x18e,0xffffffff822b38b4);
+    }
+  }
+  return *(undefined1 *)(iVar1 + 0x2c);
 }
 
 
 // 082C5A730  bdUCD::fillByteBuffer  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdUCD/bdUCD.cpp:423)
 
-void bdUCD__fillByteBuffer(void)
+void bdUCD__fillByteBuffer
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
   FUN_82c7e52c();
+  (**(code **)(*(int *)param_3 + 0xc))(param_3);
+  bdByteBuffer__writeString(param_2,param_4,0xff);
+  (**(code **)(*(int *)param_2 + 4))(param_2);
+  (**(code **)(*(int *)param_3 + 0xc))(param_3,param_2);
+  bdByteBuffer__writeString(param_2,param_4,0xff);
+  bdByteBuffer__getDataSize(param_2);
+  return;
 }
 
 
@@ -436,10 +494,9 @@ void bdUCD__aesEncryptPayload
 
 /* WARNING: Type propagation algorithm not settling */
 
-undefined4
-bdUCD__rsaEncryptKeyData
-          (undefined8 param_1,ulonglong param_2,ulonglong param_3,undefined8 param_4,
-          ulonglong param_5)
+int bdUCD__rsaEncryptKeyData
+              (undefined8 param_1,ulonglong param_2,ulonglong param_3,undefined8 param_4,
+              ulonglong param_5)
 
 {
   longlong lVar1;
@@ -450,17 +507,14 @@ bdUCD__rsaEncryptKeyData
   
   lVar1 = FUN_82c7e51c();
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff822b3938,0x1cb,0,0xffffffff82001044,0xffffffff822b3a68,
                     0xffffffff822b3a78);
   }
   if ((param_3 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff822b3938,0x1cc,0,0xffffffff82001044,0xffffffff822b3a10,
                     0xffffffff822b3a28);
   }
   if ((param_5 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff822b3938,0x1cd,0,0xffffffff82001044,0xffffffff822b39d0,
                     0xffffffff822b39dc);
   }
@@ -473,10 +527,9 @@ bdUCD__rsaEncryptKeyData
   local_7c[1] = 0x29;
   bdRSAKey__encrypt(lVar1 + 4,&local_70,local_7c + 1,param_5,local_7c);
   if (local_7c[0] != 0x80) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff822b3938,0x1db,0,0xffffffff82001044,0xffffffff822b3994,
                     0xffffffff822b39b4);
   }
-  return 0x80;
+  return local_7c[0];
 }
 

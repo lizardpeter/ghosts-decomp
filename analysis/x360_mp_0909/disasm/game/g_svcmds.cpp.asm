@@ -6,10 +6,132 @@
 ; 08271D378  StringToFilter  (game/g_svcmds.cpp:73)
   08271D378  7D8802A6             mfspr r12,LR
   08271D37C  485611A9             bl 0x82c7e524
+  08271D380  9421FEF0             stwu r1,-0x110(r1)
+  08271D384  39610054             addi r11,r1,0x54
+  08271D388  39410050             addi r10,r1,0x50
+  08271D38C  3BC00000             li r30,0x0
+  08271D390  7C7F1B78             or r31,r3,r3
+  08271D394  7C9B2378             or r27,r4,r4
+  08271D398  9BCB0000             stb r30,0x0(r11)
+  08271D39C  7FDDF378             or r29,r30,r30
+  08271D3A0  9BCA0000             stb r30,0x0(r10)
+  08271D3A4  3B8000FF             li r28,0xff
+  08271D3A8  9BCB0001             stb r30,0x1(r11)
+  08271D3AC  9BCA0001             stb r30,0x1(r10)
+  08271D3B0  9BCB0002             stb r30,0x2(r11)
+  08271D3B4  9BCA0002             stb r30,0x2(r10)
+  08271D3B8  9BCB0003             stb r30,0x3(r11)
+  08271D3BC  9BCA0003             stb r30,0x3(r10)
+LAB_8271d3c0:
+  08271D3C0  897F0000             lbz r11,0x0(r31)
+  08271D3C4  7D690774             extsb r9,r11
+  08271D3C8  2F090030             cmpwi cr6,r9,0x30
+  08271D3CC  4198009C             blt cr6,0x8271d468
+  08271D3D0  2F090039             cmpwi cr6,r9,0x39
+  08271D3D4  41990094             bgt cr6,0x8271d468
+  08271D3D8  39010060             addi r8,r1,0x60
+  08271D3DC  7FCAF378             or r10,r30,r30
+  08271D3E0  7D1F4050             subf r8,r31,r8
+LAB_8271d3e4:
+  08271D3E4  2F090039             cmpwi cr6,r9,0x39
+  08271D3E8  4199001C             bgt cr6,0x8271d404
+  08271D3EC  7D68F9AE             stbx r11,r8,r31
+  08271D3F0  394A0001             addi r10,r10,0x1
+  08271D3F4  8D7F0001             lbzu r11,0x1(r31)
+  08271D3F8  7D690774             extsb r9,r11
+  08271D3FC  2F090030             cmpwi cr6,r9,0x30
+  08271D400  4098FFE4             bge cr6,0x8271d3e4
+LAB_8271d404:
+  08271D404  39610060             addi r11,r1,0x60
+  08271D408  38610060             addi r3,r1,0x60
+  08271D40C  7FCA59AE             stbx r30,r10,r11
+  08271D410  48562259             bl 0x82c7f668
+  08271D414  39410050             addi r10,r1,0x50
+  08271D418  5469063E             rlwinm r9,r3,0x0,0x18,0x1f
+  08271D41C  2B090000             cmplwi cr6,r9,0x0
+  08271D420  7D3D51AE             stbx r9,r29,r10
+  08271D424  419A000C             beq cr6,0x8271d430
+  08271D428  39610054             addi r11,r1,0x54
+  08271D42C  7F9D59AE             stbx r28,r29,r11
+LAB_8271d430:
+  08271D430  897F0000             lbz r11,0x0(r31)
+  08271D434  2B0B0000             cmplwi cr6,r11,0x0
+  08271D438  419A0014             beq cr6,0x8271d44c
+  08271D43C  3BBD0001             addi r29,r29,0x1
+  08271D440  3BFF0001             addi r31,r31,0x1
+  08271D444  2F1D0004             cmpwi cr6,r29,0x4
+  08271D448  4198FF78             blt cr6,0x8271d3c0
+LAB_8271d44c:
+  08271D44C  81610054             lwz r11,0x54(r1)
+  08271D450  38600001             li r3,0x1
+  08271D454  81410050             lwz r10,0x50(r1)
+  08271D458  917B0000             stw r11,0x0(r27)
+  08271D45C  915B0004             stw r10,0x4(r27)
+  08271D460  38210110             addi r1,r1,0x110
+  08271D464  48561110             b 0x82c7e574
+LAB_8271d468:
+  08271D468  3D60820D             lis r11,-0x7df3
+  08271D46C  7FE5FB78             or r5,r31,r31
+  08271D470  388B2368             addi r4,r11,0x2368
+  08271D474  3860000F             li r3,0xf
+  08271D478  4804CA71             bl 0x82769ee8
+  08271D47C  38600000             li r3,0x0
+  08271D480  38210110             addi r1,r1,0x110
+  08271D484  485610F0             b 0x82c7e574
 
 ; 08271D558  UpdateIPBans  (game/g_svcmds.cpp:121)
   08271D558  7D8802A6             mfspr r12,LR
   08271D55C  48560FCD             bl 0x82c7e528
+  08271D560  9421FB70             stwu r1,-0x490(r1)
+  08271D564  3D6083B7             lis r11,-0x7c49
+  08271D568  3B800000             li r28,0x0
+  08271D56C  3BEB2F88             addi r31,r11,0x2f88
+  08271D570  9B810060             stb r28,0x60(r1)
+  08271D574  817FFFFC             lwz r11,-0x4(r31)
+  08271D578  2F0B0000             cmpwi cr6,r11,0x0
+  08271D57C  40990084             ble cr6,0x8271d600
+  08271D580  3D40820D             lis r10,-0x7df3
+  08271D584  3BBF0004             addi r29,r31,0x4
+  08271D588  3BCA2390             addi r30,r10,0x2390
+LAB_8271d58c:
+  08271D58C  815D0000             lwz r10,0x0(r29)
+  08271D590  2F0AFFFF             cmpwi cr6,r10,-0x1
+  08271D594  419A005C             beq cr6,0x8271d5f0
+  08271D598  39610060             addi r11,r1,0x60
+  08271D59C  91410050             stw r10,0x50(r1)
+  08271D5A0  7D6A5B78             or r10,r11,r11
+LAB_8271d5a4:
+  08271D5A4  892B0000             lbz r9,0x0(r11)
+  08271D5A8  396B0001             addi r11,r11,0x1
+  08271D5AC  2B090000             cmplwi cr6,r9,0x0
+  08271D5B0  409AFFF4             bne cr6,0x8271d5a4
+  08271D5B4  7D6A5850             subf r11,r10,r11
+  08271D5B8  88C10051             lbz r6,0x51(r1)
+  08271D5BC  88810050             lbz r4,0x50(r1)
+  08271D5C0  39410060             addi r10,r1,0x60
+  08271D5C4  38EBFFFF             subi r7,r11,0x1
+  08271D5C8  89210053             lbz r9,0x53(r1)
+  08271D5CC  7FC5F378             or r5,r30,r30
+  08271D5D0  89010052             lbz r8,0x52(r1)
+  08271D5D4  54EB003E             rlwinm r11,r7,0x0,0x0,0x1f
+  08271D5D8  7CC73378             or r7,r6,r6
+  08271D5DC  7C862378             or r6,r4,r4
+  08271D5E0  208B0400             subfic r4,r11,0x400
+  08271D5E4  7C6B5214             add r3,r11,r10
+  08271D5E8  48221BC1             bl 0x8293f1a8
+  08271D5EC  817FFFFC             lwz r11,-0x4(r31)
+LAB_8271d5f0:
+  08271D5F0  3B9C0001             addi r28,r28,0x1
+  08271D5F4  3BBD0008             addi r29,r29,0x8
+  08271D5F8  7F1C5800             cmpw cr6,r28,r11
+  08271D5FC  4198FF90             blt cr6,0x8271d58c
+LAB_8271d600:
+  08271D600  3D608395             lis r11,-0x7c6b
+  08271D604  38810060             addi r4,r1,0x60
+  08271D608  806BC428             lwz r3,-0x3bd8(r11)
+  08271D60C  4821068D             bl 0x8292dc98
+  08271D610  38210490             addi r1,r1,0x490
+  08271D614  48560F64             b 0x82c7e578
 
 ; 08271D618  AddIP  (game/g_svcmds.cpp:146)
   08271D618  7D8802A6             mfspr r12,LR
@@ -184,6 +306,7 @@ LAB_8271d7f4:
   08271D838  38A00000             li r5,0x0
   08271D83C  388000D6             li r4,0xd6
   08271D840  481D0321             bl 0x828edb60
+  08271D844  80FF0000             lwz r7,0x0(r31)
 LAB_8271d848:
   08271D848  54EB103A             rlwinm r11,r7,0x2,0x0,0x1d
   08271D84C  395F0044             addi r10,r31,0x44
@@ -230,6 +353,7 @@ LAB_8271d880:
   08271D8E8  38A00000             li r5,0x0
   08271D8EC  388000D6             li r4,0xd6
   08271D8F0  481D0271             bl 0x828edb60
+  08271D8F4  80FF0000             lwz r7,0x0(r31)
 LAB_8271d8f8:
   08271D8F8  54EB103A             rlwinm r11,r7,0x2,0x0,0x1d
   08271D8FC  395F0044             addi r10,r31,0x44

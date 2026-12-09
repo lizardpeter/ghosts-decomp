@@ -5,8 +5,45 @@
 int _close(int _FileHandle)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524(_FileHandle);
+  int iVar1;
+  uint _Filehandle;
+  ulong *puVar2;
+  int *piVar3;
+  uint uStack00000014;
+  int local_40;
+  
+  _Filehandle = FUN_82c7e524(_FileHandle);
+  uStack00000014 = _Filehandle;
+  if (_Filehandle == 0xfffffffe) {
+    puVar2 = __doserrno();
+    *puVar2 = 0;
+    piVar3 = _errno();
+    *piVar3 = 9;
+  }
+  else {
+    if ((-1 < (int)_Filehandle) && (_Filehandle < DAT_84dbbe88)) {
+      iVar1 = (_Filehandle & 0x1f) * 0x48;
+      if ((*(byte *)((&DAT_84dbbea0)[(int)_Filehandle >> 5] + iVar1 + 4) & 1) != 0) {
+        __lock_fhandle(_Filehandle);
+        if ((*(byte *)((&DAT_84dbbea0)[(int)_Filehandle >> 5] + iVar1 + 4) & 1) == 0) {
+          piVar3 = _errno();
+          *piVar3 = 9;
+          local_40 = -1;
+        }
+        else {
+          local_40 = _close_nolock(_Filehandle);
+        }
+        FUN_82c8ef68();
+        return local_40;
+      }
+    }
+    puVar2 = __doserrno();
+    *puVar2 = 0;
+    piVar3 = _errno();
+    *piVar3 = 9;
+    _invalid_parameter_noinfo();
+  }
+  return -1;
 }
 
 
@@ -15,7 +52,43 @@ int _close(int _FileHandle)
 int _close_nolock(int _FileHandle)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c(_FileHandle);
+  uint _FileHandle_00;
+  intptr_t iVar1;
+  intptr_t iVar2;
+  HANDLE hObject;
+  BOOL BVar3;
+  DWORD DVar4;
+  int iVar5;
+  
+  _FileHandle_00 = FUN_82c7e52c(_FileHandle);
+  iVar1 = _get_osfhandle(_FileHandle_00);
+  if (iVar1 != -1) {
+    if (((_FileHandle_00 == 1) && ((*(byte *)(DAT_84dbbea0 + 0x94) & 1) != 0)) ||
+       ((_FileHandle_00 == 2 && ((*(byte *)(DAT_84dbbea0 + 0x4c) & 1) != 0)))) {
+      iVar1 = _get_osfhandle(2);
+      iVar2 = _get_osfhandle(1);
+      if (iVar2 == iVar1) goto LAB_82c8ede4;
+    }
+    hObject = (HANDLE)_get_osfhandle(_FileHandle_00);
+    BVar3 = CloseHandle(hObject);
+    if (BVar3 == 0) {
+      DVar4 = GetLastError();
+      goto LAB_82c8ede8;
+    }
+  }
+LAB_82c8ede4:
+  DVar4 = 0;
+LAB_82c8ede8:
+  _free_osfhnd(_FileHandle_00);
+  *(undefined1 *)((&DAT_84dbbea0)[(int)_FileHandle_00 >> 5] + (_FileHandle_00 & 0x1f) * 0x48 + 4) =
+       0;
+  if (DVar4 == 0) {
+    iVar5 = 0;
+  }
+  else {
+    _dosmaperr(DVar4);
+    iVar5 = -1;
+  }
+  return iVar5;
 }
 

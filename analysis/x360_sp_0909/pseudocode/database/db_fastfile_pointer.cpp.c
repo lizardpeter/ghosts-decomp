@@ -11,30 +11,91 @@ undefined4 GetXFileStreamBlockMaxSize(int param_1)
 
 // 0822B18A0  DB_GetStreamPointerStreamPos  (database/db_fastfile_pointer.cpp:150)
 
-void DB_GetStreamPointerStreamPos(void)
+undefined8 DB_GetStreamPointerStreamPos(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  uint *puVar1;
+  ulonglong uVar2;
+  uint uVar3;
+  uint *puVar4;
+  
+  uVar2 = FUN_82a8cfd4();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82005c68,0x99,0,0xffffffff82000bdc,0xffffffff82005c5c);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82005c68,0x9a,0,0xffffffff82000bdc,0xffffffff82005c4c);
+  }
+  puVar1 = DAT_83518188;
+  uVar3 = 0;
+  puVar4 = DAT_83518188;
+  while (((uVar2 & 0xffffffff) < (ulonglong)*puVar4 ||
+         ((ulonglong)(puVar4[1] + *puVar4) <= (uVar2 & 0xffffffff)))) {
+    uVar3 = uVar3 + 1;
+    puVar4 = puVar4 + 2;
+    if (6 < uVar3) {
+      return 0;
+    }
+  }
+  *(uint *)param_2 = uVar3;
+  uVar2 = uVar2 - puVar1[uVar3 * 2];
+  if ((longlong)(int)uVar2 != (uVar2 & 0xffffffff)) {
+    truncate_cast_assert(uVar2);
+  }
+  *(int *)param_3 = (int)uVar2;
+  return 1;
 }
 
 
 // 0822B1700  DB_GetPackedOffsetStreamPos  (database/db_fastfile_pointer.cpp:174)
 
-void DB_GetPackedOffsetStreamPos(void)
+void DB_GetPackedOffsetStreamPos(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  uint uVar1;
+  uint uVar2;
+  uint *puVar3;
+  
+  uVar2 = FUN_82a8cfd4();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82005c68,0xb2,0,0xffffffff82000bdc,0xffffffff82005c5c);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82005c68,0xb3,0,0xffffffff82000bdc,0xffffffff82005c4c);
+  }
+  puVar3 = (uint *)param_3;
+  *puVar3 = uVar2 & 0xfffffff;
+  if ((uVar2 & 0xfffffff) == 0) {
+    MyAssertHandler(0xffffffff82005c68,0xba,0,0xffffffff82000bdc,0xffffffff82005c38);
+  }
+  uVar1 = *puVar3;
+  *puVar3 = uVar1 - 1;
+  if (0xfffffff < uVar1 - 1) {
+    MyAssertHandler(0xffffffff82005c68,0xbc,0,0xffffffff82000bdc,0xffffffff82005c04);
+  }
+  uVar2 = uVar2 >> 0x1c;
+  *(uint *)param_2 = uVar2;
+  if (6 < uVar2) {
+    MyAssertHandler(0xffffffff82005c68,0xbf,0,0xffffffff82005bc4,uVar2,7);
+  }
+  return;
 }
 
 
 // 0822B1808  DB_GetPackedOffsetFromStreamPos  (database/db_fastfile_pointer.cpp:196)
 
-void DB_GetPackedOffsetFromStreamPos(void)
+ulonglong DB_GetPackedOffsetFromStreamPos(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  ulonglong uVar1;
+  
+  uVar1 = FUN_82a8cfdc();
+  if (6 < (uVar1 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff82005c68,199,0,0xffffffff82005d00,uVar1,7);
+  }
+  if (0xfffffff < (param_2 + 1U & 0xffffffff)) {
+    MyAssertHandler(0xffffffff82005c68,200,0,0xffffffff82000bdc,0xffffffff82005cc4);
+  }
+  return (uVar1 & 0xf) << 0x1c | param_2 + 1U;
 }
 

@@ -3,6 +3,20 @@
 ; 082BDF100  XInputGetCapabilities  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/xinpapi.c:28)
   082BDF100  7D8802A6             mfspr r12,LR
   082BDF104  4809F429             bl 0x82c7e52c
+  082BDF108  9421FF90             stwu r1,-0x70(r1)
+  082BDF10C  7C7F1B78             or r31,r3,r3
+  082BDF110  7C9E2378             or r30,r4,r4
+  082BDF114  7CBD2B78             or r29,r5,r5
+  082BDF118  7DAD6B78             or r13,r13,r13
+  082BDF11C  7FA5EB78             or r5,r29,r29
+  082BDF120  7FC4F378             or r4,r30,r30
+  082BDF124  7FE3FB78             or r3,r31,r31
+  082BDF128  480DA6A5             bl 0x82cb97cc
+  082BDF12C  7C7F1B78             or r31,r3,r3
+  082BDF130  7DCE7378             or r14,r14,r14
+  082BDF134  7FE3FB78             or r3,r31,r31
+  082BDF138  38210070             addi r1,r1,0x70
+  082BDF13C  4809F440             b 0x82c7e57c
 
 ; 082BDF140  XInputGetState  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/xinpapi.c:64)
   082BDF140  7D8802A6             mfspr r12,LR
@@ -88,6 +102,27 @@ LAB_82bdf234:
 ; 082BDF278  XInputGetKeystrokeEx  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/xinpapi.c:129)
   082BDF278  7D8802A6             mfspr r12,LR
   082BDF27C  4809F2B1             bl 0x82c7e52c
+  082BDF280  9421FF90             stwu r1,-0x70(r1)
+  082BDF284  7C7F1B78             or r31,r3,r3
+  082BDF288  7C9E2378             or r30,r4,r4
+  082BDF28C  7CBD2B78             or r29,r5,r5
+  082BDF290  7DAD6B78             or r13,r13,r13
+  082BDF294  817F0000             lwz r11,0x0(r31)
+  082BDF298  2B0B00FF             cmplwi cr6,r11,0xff
+  082BDF29C  409A0010             bne cr6,0x82bdf2ac
+  082BDF2A0  39600000             li r11,0x0
+  082BDF2A4  67DE4000             oris r30,r30,0x4000
+  082BDF2A8  917F0000             stw r11,0x0(r31)
+LAB_82bdf2ac:
+  082BDF2AC  7FA5EB78             or r5,r29,r29
+  082BDF2B0  7FC4F378             or r4,r30,r30
+  082BDF2B4  7FE3FB78             or r3,r31,r31
+  082BDF2B8  480DA545             bl 0x82cb97fc
+  082BDF2BC  7C7F1B78             or r31,r3,r3
+  082BDF2C0  7DCE7378             or r14,r14,r14
+  082BDF2C4  7FE3FB78             or r3,r31,r31
+  082BDF2C8  38210070             addi r1,r1,0x70
+  082BDF2CC  4809F2B0             b 0x82c7e57c
 
 ; 082BDF2D0  XInputGetKeystroke  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/xinpapi.c:150)
   082BDF2D0  7D8802A6             mfspr r12,LR

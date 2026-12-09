@@ -13,13 +13,46 @@ undefined4 * bdUCDPublicKeyInfo__bdUCDPublicKeyInfo(undefined4 *param_1)
 }
 
 
-// 082A7D840  bdUCDPublicKeyInfo::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdUCD/bdUCDPublicKeyInfo.cpp:31)
+// 082A7D7C8  bdUCDPublicKeyInfo::~bdUCDPublicKeyInfo  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdUCD/bdUCDPublicKeyInfo.cpp:22)
 
-void bdUCDPublicKeyInfo__deserialize(void)
+void bdUCDPublicKeyInfo___bdUCDPublicKeyInfo(undefined4 *param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  *param_1 = &PTR_bdUCDPublicKeyInfo___scalar_deleting_destructor__8224bf7c;
+  bdTaskResult___bdTaskResult();
+  return;
+}
+
+
+// 082A7D840  bdUCDPublicKeyInfo::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdUCD/bdUCDPublicKeyInfo.cpp:31)
+
+ulonglong bdUCDPublicKeyInfo__deserialize(undefined8 param_1,undefined8 param_2)
+
+{
+  int iVar2;
+  ulonglong uVar1;
+  undefined1 local_40 [64];
+  
+  iVar2 = FUN_82a8cfd4();
+  uVar1 = bdByteBuffer__readBlob(*(undefined4 *)param_2,iVar2 + 8,local_40);
+  if ((uVar1 & 0xff) == 0) {
+    bdLogMessage(2,0xffffffff822430fc,0xffffffff8224bffc,0xffffffff8224c050,0xffffffff8224c010,0x24,
+                 0xffffffff8224c030);
+  }
+  else {
+    if (*(int *)(iVar2 + 4) == 0) {
+      MyAssertHandler(0xffffffff8224c050,0x28,0,0xffffffff82000fd4,0xffffffff8224bf88,
+                      0xffffffff8224bfa8);
+    }
+    if (*(int *)(iVar2 + 4) == 0) {
+      uVar1 = 0;
+    }
+    else {
+      uVar1 = bdUCD__setPublicKey(*(int *)(iVar2 + 4),iVar2 + 8,0x8c);
+    }
+  }
+  bdReference<bdRemoteTask>___bdReference<bdRemoteTask>(param_2);
+  return uVar1;
 }
 
 

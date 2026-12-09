@@ -34,7 +34,35 @@ int fclose(FILE *_File)
 int _fclose_nolock(FILE *_File)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c(_File);
+  FILE *_File_00;
+  int *piVar1;
+  int iVar2;
+  int iVar3;
+  
+  _File_00 = (FILE *)FUN_82c7e52c(_File);
+  iVar2 = -1;
+  if (_File_00 == (FILE *)0x0) {
+    piVar1 = _errno();
+    *piVar1 = 0x16;
+    _invalid_parameter_noinfo();
+    iVar2 = -1;
+  }
+  else {
+    if ((_File_00->_flag & 0x83U) != 0) {
+      iVar2 = _flush(_File_00);
+      _freebuf(_File_00);
+      iVar3 = _fileno(_File_00);
+      iVar3 = _close(iVar3);
+      if (iVar3 < 0) {
+        iVar2 = -1;
+      }
+      else if (_File_00->_tmpfname != (char *)0x0) {
+        free(_File_00->_tmpfname);
+        _File_00->_tmpfname = (char *)0x0;
+      }
+    }
+    _File_00->_flag = 0;
+  }
+  return iVar2;
 }
 

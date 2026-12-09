@@ -57,6 +57,40 @@
 ; 082C5D520  bdByteBuffer::bdByteBuffer  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdbytebuffer.inl:36)
   082C5D520  7D8802A6             mfspr r12,LR
   082C5D524  48021005             bl 0x82c7e528
+  082C5D528  3BE1FF80             subi r31,r1,0x80
+  082C5D52C  9421FF80             stwu r1,-0x80(r1)
+  082C5D530  39600000             li r11,0x0
+  082C5D534  907F0094             stw r3,0x94(r31)
+  082C5D538  7C7E1B78             or r30,r3,r3
+  082C5D53C  7C9C2378             or r28,r4,r4
+  082C5D540  91630004             stw r11,0x4(r3)
+  082C5D544  7CBD2B78             or r29,r5,r5
+  082C5D548  3D40822B             lis r10,-0x7dd5
+  082C5D54C  90A30008             stw r5,0x8(r3)
+  082C5D550  2B050000             cmplwi cr6,r5,0x0
+  082C5D554  394AFB20             subi r10,r10,0x4e0
+  082C5D558  98C30018             stb r6,0x18(r3)
+  082C5D55C  98C30019             stb r6,0x19(r3)
+  082C5D560  9163000C             stw r11,0xc(r3)
+  082C5D564  9963001A             stb r11,0x1a(r3)
+  082C5D568  91430000             stw r10,0x0(r3)
+  082C5D56C  419A0028             beq cr6,0x82c5d594
+  082C5D570  7CA32B78             or r3,r5,r5
+  082C5D574  4BFEFB25             bl 0x82c4d098
+  082C5D578  39600001             li r11,0x1
+  082C5D57C  907E000C             stw r3,0xc(r30)
+  082C5D580  7FA5EB78             or r5,r29,r29
+  082C5D584  997E001A             stb r11,0x1a(r30)
+  082C5D588  7F84E378             or r4,r28,r28
+  082C5D58C  907F0050             stw r3,0x50(r31)
+  082C5D590  480215C1             bl 0x82c7eb50
+LAB_82c5d594:
+  082C5D594  817E000C             lwz r11,0xc(r30)
+  082C5D598  917E0014             stw r11,0x14(r30)
+  082C5D59C  917E0010             stw r11,0x10(r30)
+  082C5D5A0  7FC3F378             or r3,r30,r30
+  082C5D5A4  383F0080             addi r1,r31,0x80
+  082C5D5A8  48020FD0             b 0x82c7e578
 
 ; 082C5D400  bdUCDAccountInfo::~bdUCDAccountInfo  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdUCD/bdUCDAccountInfo.cpp:40)
   082C5D400  3D60822B             lis r11,-0x7dd5

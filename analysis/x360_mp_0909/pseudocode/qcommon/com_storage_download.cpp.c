@@ -40,7 +40,6 @@ void LiveStorage_DownloadStats(void)
         Com_DPrintf(0x10,0xffffffff820dfc98,uVar2);
         puVar6 = &DAT_83c52080 + (int)uVar2 * 0x6f8e;
         if (*puVar6 == 0) {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff820dfc20,0x96,0,0xffffffff82000c0c,0xffffffff820dfc7c);
         }
         *(char **)*puVar6 = "mpdata";
@@ -99,11 +98,9 @@ undefined8 LiveStorage_StatsReadComplete(void)
   uVar5 = LargeLocal__GetBuf(auStack_78);
   iVar9 = iVar7 * 0x30;
   if ((&DAT_83cc588c)[iVar9] == '\0') {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820dfc20,0xfa,0,0xffffffff82000c0c,0xffffffff8200f760);
   }
   if ((&DAT_83cc5888)[iVar7 * 0xc] != 3) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820dfc20,0xfb,0,0xffffffff82000c0c,0xffffffff820dffc8);
   }
   iVar7 = dwGetLobbyService((&DAT_83cc588d)[iVar9]);
@@ -116,18 +113,17 @@ undefined8 LiveStorage_StatsReadComplete(void)
   iVar7 = (uint)bVar1 * 0x1be38;
   cVar10 = LiveStorage_DoWeHaveStatsForSource(bVar1,0);
   if (cVar10 != '\0') {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820dfc20,0x105,0,0xffffffff82000c0c,0xffffffff820dff80);
   }
   iVar4 = (&DAT_83c52080)[(uint)bVar1 * 0x6f8e];
-  uVar6 = dwFetchFileComplete(iVar9 + -0x7c33a79c,iVar4);
+  uVar6 = dwFetchFileComplete(&DAT_83cc5864 + iVar9,iVar4);
   iVar8 = (int)uVar6;
   if (iVar8 != 0) {
     if (iVar8 == 1) {
       DAT_83cc8404 = 0;
     }
     ClosePopupGettingData(0);
-    TaskManager_ClearTask(iVar9 + -0x7c33a79c);
+    TaskManager_ClearTask(&DAT_83cc5864 + iVar9);
     cVar10 = LiveStorage_MaySetPersistentData_ControllerIndex(bVar1);
     if (cVar10 == '\0') {
       Com_PrintWarning(0x10,0xffffffff820dff20,bVar1);
@@ -158,7 +154,6 @@ undefined8 LiveStorage_StatsReadComplete(void)
     }
     Squad_UploadInitialLeaderboardEntry(bVar1);
     if (iVar8 != 1) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff820dfc20,0x13a,0,0xffffffff8209a5a8,0xffffffff820dfe28,uVar6);
     }
     iVar9 = *(int *)(DAT_83ca5b70 + 0x10);

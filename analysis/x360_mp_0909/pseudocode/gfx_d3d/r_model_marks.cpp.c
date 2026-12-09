@@ -11,10 +11,90 @@ undefined1 R_ShouldDrawFxModelVerts(void)
 
 // 082A9CB50  R_GenerateMarkVertsForDynamicModels  (gfx_d3d/r_model_marks.cpp:57)
 
-void R_GenerateMarkVertsForDynamicModels(void)
+void R_GenerateMarkVertsForDynamicModels
+               (undefined8 param_1,undefined8 param_2,int param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e500();
+  int iVar1;
+  ulonglong uVar2;
+  uint uVar3;
+  undefined8 uVar4;
+  undefined2 *puVar5;
+  int iVar6;
+  undefined4 *puVar7;
+  int *piVar8;
+  undefined *puVar9;
+  
+  uVar4 = FUN_82c7e500();
+  iVar1 = *(int *)(param_3 + 4);
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff82258540,0x55,0,0xffffffff82000c0c,0xffffffff8225852c);
+  }
+  iVar6 = 0;
+  if (*(int *)(param_3 + 0x1c) != 0) {
+    puVar7 = &DAT_84ce0684;
+    do {
+      if ((*(byte *)(iVar6 + iVar1) & 1) != 0) {
+        uVar2 = *(ulonglong *)(puVar7 + -3) >> 0x2d & 0xfff;
+        if ((iVar6 == *(int *)(param_3 + 0x14)) || (uVar2 < *(ushort *)(param_3 + 0x28))) {
+          puVar5 = (undefined2 *)CG_GetPoseLightingHandle(*puVar7);
+          if (iVar6 == *(int *)(param_3 + 0x14)) {
+            FX_GenerateMarkVertsForViewmodelDObj();
+          }
+          else {
+            FX_GenerateMarkVertsForEntDObj
+                      (uVar4,param_2,*(undefined4 *)(param_3 + 0x10),uVar2,param_4,*puVar5,
+                       *(undefined1 *)(puVar7 + 1),*(undefined1 *)((int)puVar7 + 5));
+          }
+        }
+      }
+      iVar6 = iVar6 + 1;
+      puVar7 = puVar7 + 0x20;
+    } while (iVar6 != *(int *)(param_3 + 0x1c));
+  }
+  iVar1 = *(int *)(param_3 + 8);
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff82258540,0x89,0,0xffffffff82000c0c,0xffffffff82258518);
+  }
+  iVar6 = 0;
+  if (*(int *)(param_3 + 0x24) != 0) {
+    piVar8 = &DAT_84cf1668;
+    do {
+      if ((*(byte *)(iVar6 + iVar1) & 1) != 0) {
+        uVar3 = (uint)piVar8[-3] >> 0xd & 0xfff;
+        if ((uVar3 < *(ushort *)(param_3 + 0x28)) && (piVar8[-0xc] != 0)) {
+          if (*piVar8 == 0) {
+            MyAssertHandler(0xffffffff82258540,0x9e,0,0xffffffff82000c0c,0xffffffff822584f4);
+          }
+          FX_GenerateMarkVertsForEntXModel
+                    (uVar4,param_2,*(undefined4 *)(param_3 + 0x10),uVar3,param_4,
+                     *(undefined2 *)*piVar8,*(undefined1 *)(piVar8 + 4),
+                     *(undefined1 *)((int)piVar8 + 0x12));
+        }
+      }
+      iVar6 = iVar6 + 1;
+      piVar8 = piVar8 + 0x13;
+    } while (iVar6 != *(int *)(param_3 + 0x24));
+  }
+  iVar1 = *(int *)(param_3 + 0xc);
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff82258540,0xb6,0,0xffffffff82000c0c,0xffffffff822584e0);
+  }
+  iVar6 = 0;
+  if (*(int *)(param_3 + 0x20) != 0) {
+    puVar9 = &DAT_84d06240;
+    do {
+      if ((*(byte *)(iVar6 + iVar1) & 1) != 0) {
+        if (*(ushort *)(puVar9 + -6) < *(ushort *)(param_3 + 0x28)) {
+          FX_GenerateMarkVertsForEntBrush
+                    (uVar4,param_2,*(undefined4 *)(param_3 + 0x10),*(ushort *)(puVar9 + -6),param_4,
+                     puVar9[0x20],puVar9);
+        }
+      }
+      iVar6 = iVar6 + 1;
+      puVar9 = puVar9 + 0x2c;
+    } while (iVar6 != *(int *)(param_3 + 0x20));
+  }
+  return;
 }
 

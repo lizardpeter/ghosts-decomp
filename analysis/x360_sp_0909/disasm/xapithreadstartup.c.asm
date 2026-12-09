@@ -3,3 +3,35 @@
 ; 0829FDF38  XapiThreadStartup  (<external>/xenon/xdknov12/core/private/flash/corelibs/xrtl/xapithreadstartup.c:38)
   0829FDF38  7D8802A6             mfspr r12,LR
   0829FDF3C  4808F0A1             bl 0x82a8cfdc
+  0829FDF40  3BE1FF80             subi r31,r1,0x80
+  0829FDF44  9421FF80             stwu r1,-0x80(r1)
+  0829FDF48  7C7E1B78             or r30,r3,r3
+  0829FDF4C  7C9D2378             or r29,r4,r4
+  0829FDF50  7DAD6B78             or r13,r13,r13
+  0829FDF54  39600000             li r11,0x0
+  0829FDF58  917F0050             stw r11,0x50(r31)
+  0829FDF5C  7D084378             or r8,r8,r8
+  0829FDF60  7D084378             or r8,r8,r8
+  0829FDF64  38600001             li r3,0x1
+  0829FDF68  4BFFF879             bl 0x829fd7e0
+  0829FDF6C  7FA3EB78             or r3,r29,r29
+  0829FDF70  7FC903A6             mtspr CTR,r30
+  0829FDF74  4E800421             bctrl
+  0829FDF78  907F0050             stw r3,0x50(r31)
+  0829FDF7C  38600000             li r3,0x0
+  0829FDF80  4BFFF861             bl 0x829fd7e0
+  0829FDF84  7D084378             or r8,r8,r8
+  0829FDF88  7D084378             or r8,r8,r8
+  0829FDF8C  7D084378             or r8,r8,r8
+  0829FDF90  807F0050             lwz r3,0x50(r31)
+  0829FDF94  480C4D59             bl 0x82ac2cec
+LAB_829fdf98:
+  0829FDF98  7D8802A6             mfspr r12,LR
+  0829FDF9C  9181FFF8             stw r12,-0x8(r1)
+  0829FDFA0  9421FFA0             stwu r1,-0x60(r1)
+  0829FDFA4  4BFF7D2D             bl 0x829f5cd0
+  0829FDFA8  7D084378             or r8,r8,r8
+  0829FDFAC  80210000             lwz r1,0x0(r1)
+  0829FDFB0  8181FFF8             lwz r12,-0x8(r1)
+  0829FDFB4  7D8803A6             mtspr LR,r12
+  0829FDFB8  4E800020             blr

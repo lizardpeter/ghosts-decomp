@@ -3,6 +3,42 @@
 ; 082A97B38  vscprintf_helper  (<external>/bt/278379/core/public/xbox/xdk/df-src/crt/vsprintf.c:394)
   082A97B38  7D8802A6             mfspr r12,LR
   082A97B3C  4BFF5499             bl 0x82a8cfd4
+  082A97B40  9421FF60             stwu r1,-0xa0(r1)
+  082A97B44  7C7D1B78             or r29,r3,r3
+  082A97B48  7C9F2378             or r31,r4,r4
+  082A97B4C  7CBC2B78             or r28,r5,r5
+  082A97B50  3BC00000             li r30,0x0
+  082A97B54  38A0001C             li r5,0x1c
+  082A97B58  38800000             li r4,0x0
+  082A97B5C  93C10050             stw r30,0x50(r1)
+  082A97B60  38610054             addi r3,r1,0x54
+  082A97B64  7CDB3378             or r27,r6,r6
+  082A97B68  4BFF5939             bl 0x82a8d4a0
+  082A97B6C  2B1F0000             cmplwi cr6,r31,0x0
+  082A97B70  409A001C             bne cr6,0x82a97b8c
+  082A97B74  4BFFC6A5             bl 0x82a94218
+  082A97B78  39600016             li r11,0x16
+  082A97B7C  91630000             stw r11,0x0(r3)
+  082A97B80  48001461             bl 0x82a98fe0
+  082A97B84  3860FFFF             li r3,-0x1
+  082A97B88  48000038             b 0x82a97bc0
+LAB_82a97b8c:
+  082A97B8C  3D607FFF             lis r11,0x7fff
+  082A97B90  93C10058             stw r30,0x58(r1)
+  082A97B94  39400042             li r10,0x42
+  082A97B98  93C10050             stw r30,0x50(r1)
+  082A97B9C  616BFFFF             ori r11,r11,0xffff
+  082A97BA0  7FA903A6             mtspr CTR,r29
+  082A97BA4  9141005C             stw r10,0x5c(r1)
+  082A97BA8  7F66DB78             or r6,r27,r27
+  082A97BAC  91610054             stw r11,0x54(r1)
+  082A97BB0  7F85E378             or r5,r28,r28
+  082A97BB4  7FE4FB78             or r4,r31,r31
+  082A97BB8  38610050             addi r3,r1,0x50
+  082A97BBC  4E800421             bctrl
+LAB_82a97bc0:
+  082A97BC0  382100A0             addi r1,r1,0xa0
+  082A97BC4  4BFF5460             b 0x82a8d024
 
 ; 082A97BC8  _vscprintf  (<external>/bt/278379/core/public/xbox/xdk/df-src/crt/vsprintf.c:413)
   082A97BC8  3D6082AA             lis r11,-0x7d56

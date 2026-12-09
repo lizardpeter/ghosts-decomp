@@ -26,16 +26,39 @@ void TRACK_bg_weapons_load_obj(void)
 }
 
 
+// 0828194D8  BG_GetWeaponTypeName  (bgame/bg_weapons_load_obj.cpp:3076)
+
+undefined * BG_GetWeaponTypeName(uint param_1)
+
+{
+  if (4 < param_1) {
+    MyAssertHandler(0xffffffff821b8ec0,0xc05,0,0xffffffff821b8f20,param_1,5);
+  }
+  return (&PTR_DAT_82c01b74)[param_1];
+}
+
+
 // 082819540  BG_GetWeaponClassName  (bgame/bg_weapons_load_obj.cpp:3084)
 
 undefined * BG_GetWeaponClassName(uint param_1)
 
 {
   if (0xb < param_1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821b8ec0,0xc0d,0,0xffffffff821b8f68,param_1,0xc);
   }
   return (&PTR_s_rifle_82c01b88)[param_1];
+}
+
+
+// 0828195A8  BG_GetWeaponInventoryTypeName  (bgame/bg_weapons_load_obj.cpp:3092)
+
+undefined * BG_GetWeaponInventoryTypeName(uint param_1)
+
+{
+  if (5 < param_1) {
+    MyAssertHandler(0xffffffff821b8ec0,0xc15,0,0xffffffff821b8fb0,param_1,6);
+  }
+  return (&PTR_s_primary_82c01bb8)[param_1];
 }
 
 

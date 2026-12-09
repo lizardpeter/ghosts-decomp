@@ -40,51 +40,240 @@ undefined4 LEAPCORE__CBaseSWFilter__GetChainLength(int param_1)
 
 // 082A52738  LEAPCORE::CSWOutput::CSWOutput  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/swoutput.cpp:46)
 
-void LEAPCORE__CSWOutput__CSWOutput(void)
+undefined4 *
+LEAPCORE__CSWOutput__CSWOutput
+          (undefined8 param_1,undefined4 param_2,int param_3,undefined8 param_4,undefined4 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  undefined4 *puVar1;
+  
+  puVar1 = (undefined4 *)FUN_82a8cfd8();
+  LEAPCORE__CBaseSWFilter__CBaseSWFilter(puVar1,param_4);
+  puVar1[0x1b] = param_5;
+  puVar1[0x1d] = param_2;
+  puVar1[0x20] = param_3;
+  puVar1[0x1c] = 0;
+  *puVar1 = &PTR_LEAPCORE__CSWOutput__Process_8223eac0;
+  puVar1[0x1e] = 0;
+  puVar1[0x1f] = 0;
+  puVar1[0x24] = 0;
+  puVar1[0x25] = 0;
+  *(undefined4 *)(param_3 + 4) = 1;
+  puVar1[0x19] = 0;
+  return puVar1;
 }
 
 
 // 082A52630  LEAPCORE::CBuffer::GetPersistentSource  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/buffer.h:71)
 
-void LEAPCORE__CBuffer__GetPersistentSource(void)
+ulonglong LEAPCORE__CBuffer__GetPersistentSource
+                    (undefined8 param_1,ulonglong param_2,int param_3,int param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  uint uVar1;
+  int iVar2;
+  int iVar4;
+  code *pcVar5;
+  ulonglong uVar3;
+  ulonglong uVar6;
+  undefined4 local_70 [4];
+  undefined4 local_60;
+  undefined4 local_5c;
+  undefined4 *local_58;
+  undefined4 local_54;
+  undefined4 local_50;
+  uint local_4c;
+  undefined4 local_48;
+  undefined4 local_44;
+  undefined4 local_40;
+  undefined4 local_3c;
+  
+  iVar4 = FUN_82a8cfd4();
+  uVar1 = *(uint *)(iVar4 + 0x40);
+  uVar6 = (ulonglong)uVar1;
+  uVar3 = param_2;
+  if ((uVar1 != 0xffffffff) && (uVar3 = uVar6, param_3 != 0)) {
+    if ((param_4 != 0) && ((ulonglong)uVar1 != (param_2 & 0xffffffff))) {
+      pcVar5 = (code *)OAPIPELINE__GetOptimalMatrixMixFunction(7,1,1,7);
+      local_70[0] = 0x3f800000;
+      local_60 = *(undefined4 *)(*(int *)(iVar4 + 0x40) * 0xc + *(int *)(iVar4 + 0x38));
+      iVar2 = (int)param_2 * 0xc;
+      local_5c = *(undefined4 *)(iVar2 + *(int *)(iVar4 + 0x38));
+      local_58 = local_70;
+      local_48 = 1;
+      local_54 = 0;
+      local_4c = *(uint *)(iVar4 + 0x34) >> 2;
+      local_50 = 7;
+      local_44 = 1;
+      local_40 = 0;
+      local_3c = 1;
+      (*pcVar5)(&local_60);
+      *(undefined4 *)(*(int *)(iVar4 + 0x40) * 0xc + *(int *)(iVar4 + 0x38) + 4) = 0;
+      *(undefined4 *)(iVar2 + *(int *)(iVar4 + 0x38) + 4) = 1;
+      uVar3 = param_2;
+    }
+    *(int *)(iVar4 + 0x40) = (int)param_2;
+  }
+  return uVar3;
+}
+
+
+// 082A528A8  LEAPCORE::CSWOutput::CreateOutput  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/swoutput.cpp:108)
+
+longlong LEAPCORE__CSWOutput__CreateOutput
+                   (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+                   undefined8 param_5,undefined4 *param_6)
+
+{
+  undefined8 uVar1;
+  ulonglong uVar2;
+  int *piVar3;
+  longlong lVar4;
+  
+  uVar1 = FUN_82a8cfd0();
+  uVar2 = CMemoryHelper__New(0xffffffff84839630,0x98,0x20970006,0);
+  if ((uVar2 & 0xffffffff) == 0) {
+    piVar3 = (int *)0x0;
+  }
+  else {
+    piVar3 = (int *)LEAPCORE__CSWOutput__CSWOutput(uVar2,param_3,param_2,param_4,param_5);
+  }
+  if (piVar3 == (int *)0x0) {
+    lVar4 = -0x7ff8fff2;
+  }
+  else {
+    lVar4 = (**(code **)(*piVar3 + 0x30))(piVar3,uVar1);
+    if (lVar4 < 0) {
+      (**(code **)(*piVar3 + 0x10))(piVar3,0);
+      operator_delete();
+    }
+    else {
+      *param_6 = piVar3;
+    }
+  }
+  return lVar4;
 }
 
 
 // 082A52A60  LEAPCORE::CSWOutput::Initialize  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/swoutput.cpp:152)
 
-void LEAPCORE__CSWOutput__Initialize(void)
+undefined8 LEAPCORE__CSWOutput__Initialize(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  ushort uVar1;
+  int iVar3;
+  undefined8 uVar2;
+  int iVar4;
+  int iVar5;
+  undefined4 uVar6;
+  ulonglong uVar7;
+  undefined4 local_30;
+  undefined4 local_2c;
+  int local_28;
+  uint local_24;
+  
+  iVar3 = FUN_82a8cfdc();
+  uVar2 = LEAPCORE__CBaseSWFilter__Initialize();
+  if (-1 < (int)uVar2) {
+    iVar4 = LEAPCORE__CBufferManager__GetBufferByID
+                      (*(undefined4 *)(iVar3 + 4),*(undefined4 *)(iVar3 + 0x74));
+    iVar5 = CPointerList<LEAPCORE::CRendererConnection,1,4294967295,0>__AddTail(iVar3 + 0x10,iVar4);
+    if (iVar5 != 0) {
+      LEAPCORE__CBuffer__IncrementUserCount(iVar4);
+      *(int *)(iVar3 + 0x70) = iVar4;
+      uVar7 = (ulonglong)*(ushort *)(*(int *)(iVar4 + 0x2c) + 0xc);
+      trapWord(6,uVar7,0);
+      uVar6 = (**(code **)(**(int **)(iVar3 + 8) + 0x30))
+                        (*(int **)(iVar3 + 8),*(uint *)(iVar4 + 0x34) / uVar7);
+      *(undefined4 *)(iVar3 + 0x7c) = uVar6;
+      local_28 = *(int *)(iVar4 + 0x2c);
+      if (local_28 != 0) {
+        local_30 = (**(code **)(**(int **)(iVar3 + 0x80) + 0x1c))();
+        local_2c = *(undefined4 *)(iVar3 + 0x7c);
+        uVar1 = *(ushort *)(*(int *)(iVar4 + 0x2c) + 0xc);
+        trapWord(6,(ulonglong)uVar1,0);
+        local_24 = *(uint *)(iVar4 + 0x34) / (uint)uVar1;
+        *(undefined4 *)(iVar3 + 0x78) = *(undefined4 *)(iVar4 + 0x3c);
+        uVar2 = (**(code **)(**(int **)(iVar3 + 8) + 0x20))
+                          (*(int **)(iVar3 + 8),1,&local_28,1,&local_30);
+        return uVar2;
+      }
+    }
+    uVar2 = 0xffffffff8007000e;
+  }
+  return uVar2;
 }
 
 
 // 082A52978  LEAPCORE::CSWOutput::Process  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/swoutput.cpp:238)
 
-void LEAPCORE__CSWOutput__Process(void)
+void LEAPCORE__CSWOutput__Process(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int iVar1;
+  undefined4 uVar2;
+  int iVar3;
+  
+  iVar1 = FUN_82a8cfd8();
+  *(undefined4 *)(iVar1 + 0x88) = 0;
+  *(undefined4 *)(iVar1 + 0x8c) = 0;
+  *(undefined4 *)(iVar1 + 0x84) = 0;
+  if (*(int *)(iVar1 + 0x90) != 0) {
+    uVar2 = (**(code **)(**(int **)(iVar1 + 0x80) + 0x14))
+                      (*(int **)(iVar1 + 0x80),*(undefined4 *)(iVar1 + 0x7c));
+    *(undefined4 *)(iVar1 + 0x84) = uVar2;
+  }
+  if (*(int *)(iVar1 + 0x90) != 0) {
+    if (*(int *)(iVar1 + 0x78) != 0) {
+      if (*(int **)(iVar1 + 0x28) == (int *)0x0) {
+        iVar3 = 0;
+      }
+      else {
+        iVar3 = **(int **)(iVar1 + 0x28);
+      }
+      if (*(uint *)(iVar3 + 0x40) != 0xffffffff) {
+        param_2 = (ulonglong)*(uint *)(iVar3 + 0x40);
+      }
+    }
+    (**(code **)(**(int **)(iVar1 + 8) + 0x28))
+              (*(int **)(iVar1 + 8),1,
+               (ulonglong)*(uint *)(*(int *)(iVar1 + 0x70) + 0x38) + param_2 * 0xc,1,
+               (undefined4 *)(iVar1 + 0x84),1);
+  }
+  if (*(int *)(iVar1 + 0x90) != 0) {
+    LEAPCORE__CSWOutput__ReleaseDriverBuffer(iVar1);
+  }
+  return;
 }
 
 
 // 082A524C8  LEAPCORE::CSWOutput::GetRequiredProcessingPasses  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/swoutput.cpp:379)
 
-void LEAPCORE__CSWOutput__GetRequiredProcessingPasses(void)
+void LEAPCORE__CSWOutput__GetRequiredProcessingPasses(undefined8 param_1,undefined4 *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar1;
+  uint uVar2;
+  int iVar3;
+  undefined4 uVar4;
+  uint local_30 [12];
+  
+  iVar1 = FUN_82a8cfdc();
+  uVar2 = (**(code **)(**(int **)(iVar1 + 0x80) + 0x28))();
+  iVar3 = (**(code **)(**(int **)(iVar1 + 0x80) + 0x20))(*(int **)(iVar1 + 0x80),local_30);
+  if ((-1 < iVar3) && (*param_2 = 1, *(int *)(iVar1 + 0x90) != 0)) {
+    if (uVar2 < *(int *)(iVar1 + 0x7c) + local_30[0]) {
+      uVar4 = 0;
+    }
+    else {
+      if (uVar2 < *(int *)(iVar1 + 0x7c) * 2 + local_30[0]) {
+        return;
+      }
+      uVar4 = 2;
+    }
+    *param_2 = uVar4;
+  }
+  return;
 }
 
 
@@ -106,11 +295,20 @@ undefined8 LEAPCORE__CSWOutput__StartStreaming(int param_1)
 
 // 082A525C0  LEAPCORE::CSWOutput::StopStreaming  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/swoutput.cpp:541)
 
-void LEAPCORE__CSWOutput__StopStreaming(void)
+undefined8 LEAPCORE__CSWOutput__StopStreaming(undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar2;
+  undefined8 uVar1;
+  
+  iVar2 = FUN_82a8cfdc();
+  uVar1 = 0;
+  if (((*(int *)(iVar2 + 0x90) == 0) ||
+      (uVar1 = (**(code **)(**(int **)(iVar2 + 0x80) + 0x10))(), -1 < (int)uVar1)) &&
+     (*(undefined4 *)(iVar2 + 0x90) = 0, param_2 == 0)) {
+    *(undefined4 *)(iVar2 + 0x94) = 0;
+  }
+  return uVar1;
 }
 
 

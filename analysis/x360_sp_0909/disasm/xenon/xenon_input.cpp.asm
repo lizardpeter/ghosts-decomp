@@ -168,6 +168,54 @@ LAB_827d44ec:
 ; 0827D4508  IN_GamepadsReset  (xenon/xenon_input.cpp:356)
   0827D4508  7D8802A6             mfspr r12,LR
   0827D450C  482B8ACD             bl 0x82a8cfd8
+  0827D4510  9421FF80             stwu r1,-0x80(r1)
+  0827D4514  7C7F1B78             or r31,r3,r3
+  0827D4518  4800F401             bl 0x827e3918
+  0827D451C  7C7E1B78             or r30,r3,r3
+  0827D4520  7FE3FB78             or r3,r31,r31
+  0827D4524  7FC6F378             or r6,r30,r30
+  0827D4528  38A00000             li r5,0x0
+  0827D452C  38800000             li r4,0x0
+  0827D4530  4BC324F1             bl 0x82406a20
+  0827D4534  7FC6F378             or r6,r30,r30
+  0827D4538  7FE3FB78             or r3,r31,r31
+  0827D453C  38A00000             li r5,0x0
+  0827D4540  38800001             li r4,0x1
+  0827D4544  4BC324DD             bl 0x82406a20
+  0827D4548  7FC6F378             or r6,r30,r30
+  0827D454C  7FE3FB78             or r3,r31,r31
+  0827D4550  38A00000             li r5,0x0
+  0827D4554  38800002             li r4,0x2
+  0827D4558  4BC324C9             bl 0x82406a20
+  0827D455C  7FC6F378             or r6,r30,r30
+  0827D4560  7FE3FB78             or r3,r31,r31
+  0827D4564  38A00000             li r5,0x0
+  0827D4568  38800003             li r4,0x3
+  0827D456C  4BC324B5             bl 0x82406a20
+  0827D4570  7FC6F378             or r6,r30,r30
+  0827D4574  7FE3FB78             or r3,r31,r31
+  0827D4578  38A00000             li r5,0x0
+  0827D457C  38800005             li r4,0x5
+  0827D4580  4BC324A1             bl 0x82406a20
+  0827D4584  7FC6F378             or r6,r30,r30
+  0827D4588  38A00000             li r5,0x0
+  0827D458C  38800004             li r4,0x4
+  0827D4590  7FE3FB78             or r3,r31,r31
+  0827D4594  4BC3248D             bl 0x82406a20
+  0827D4598  3D6082C0             lis r11,-0x7d40
+  0827D459C  3BA00010             li r29,0x10
+  0827D45A0  396BF650             subi r11,r11,0x9b0
+  0827D45A4  3B8BFFFC             subi r28,r11,0x4
+LAB_827d45a8:
+  0827D45A8  7FC6F378             or r6,r30,r30
+  0827D45AC  849C0008             lwzu r4,0x8(r28)
+  0827D45B0  38A00000             li r5,0x0
+  0827D45B4  7FE3FB78             or r3,r31,r31
+  0827D45B8  4BC320E1             bl 0x82406698
+  0827D45BC  37BDFFFF             subic. r29,r29,0x1
+  0827D45C0  4082FFE8             bne 0x827d45a8
+  0827D45C4  38210080             addi r1,r1,0x80
+  0827D45C8  482B8A60             b 0x82a8d028
 
 ; 0827D45D0  IN_StartupXenonDevKeyboard  (xenon/xenon_input.cpp:381)
   0827D45D0  7D8802A6             mfspr r12,LR
@@ -286,10 +334,62 @@ LAB_827d4754:
 ; 0827D4770  IN_XenonDevKeyboardProcessKeyDown  (xenon/xenon_input.cpp:433)
   0827D4770  7D8802A6             mfspr r12,LR
   0827D4774  482B8869             bl 0x82a8cfdc
+  0827D4778  9421FF90             stwu r1,-0x70(r1)
+  0827D477C  3D408421             lis r10,-0x7bdf
+  0827D4780  39200001             li r9,0x1
+  0827D4784  390A47A8             addi r8,r10,0x47a8
+  0827D4788  7C7F1B78             or r31,r3,r3
+  0827D478C  7CBD2B78             or r29,r5,r5
+  0827D4790  7CCB3378             or r11,r6,r6
+  0827D4794  7CFE3B78             or r30,r7,r7
+  0827D4798  2F060000             cmpwi cr6,r6,0x0
+  0827D479C  7D2441AE             stbx r9,r4,r8
+  0827D47A0  419A0014             beq cr6,0x827d47b4
+  0827D47A4  7CE63B78             or r6,r7,r7
+  0827D47A8  38A00001             li r5,0x1
+  0827D47AC  7D645B78             or r4,r11,r11
+  0827D47B0  4BC31EE9             bl 0x82406698
+LAB_827d47b4:
+  0827D47B4  7FA50774             extsb r5,r29
+  0827D47B8  2F050000             cmpwi cr6,r5,0x0
+  0827D47BC  419A0020             beq cr6,0x827d47dc
+  0827D47C0  39200000             li r9,0x0
+  0827D47C4  39000000             li r8,0x0
+  0827D47C8  7FE7FB78             or r7,r31,r31
+  0827D47CC  38C00000             li r6,0x0
+  0827D47D0  38800001             li r4,0x1
+  0827D47D4  7FC3F378             or r3,r30,r30
+  0827D47D8  48006FB9             bl 0x827db790
+LAB_827d47dc:
+  0827D47DC  38210070             addi r1,r1,0x70
+  0827D47E0  482B884C             b 0x82a8d02c
 
 ; 0827D47E8  IN_XenonDevKeyboardProcessKeyRepeat  (xenon/xenon_input.cpp:445)
   0827D47E8  7D8802A6             mfspr r12,LR
   0827D47EC  482B87F1             bl 0x82a8cfdc
+  0827D47F0  9421FF90             stwu r1,-0x70(r1)
+  0827D47F4  7C9D2378             or r29,r4,r4
+  0827D47F8  7C7F1B78             or r31,r3,r3
+  0827D47FC  7CA42B78             or r4,r5,r5
+  0827D4800  7CDE3378             or r30,r6,r6
+  0827D4804  2F050000             cmpwi cr6,r5,0x0
+  0827D4808  419A000C             beq cr6,0x827d4814
+  0827D480C  38A00001             li r5,0x1
+  0827D4810  4BC31E89             bl 0x82406698
+LAB_827d4814:
+  0827D4814  7FA50774             extsb r5,r29
+  0827D4818  2F050000             cmpwi cr6,r5,0x0
+  0827D481C  419A0020             beq cr6,0x827d483c
+  0827D4820  39200000             li r9,0x0
+  0827D4824  39000000             li r8,0x0
+  0827D4828  7FE7FB78             or r7,r31,r31
+  0827D482C  38C00000             li r6,0x0
+  0827D4830  38800001             li r4,0x1
+  0827D4834  7FC3F378             or r3,r30,r30
+  0827D4838  48006F59             bl 0x827db790
+LAB_827d483c:
+  0827D483C  38210070             addi r1,r1,0x70
+  0827D4840  482B87EC             b 0x82a8d02c
 
 ; 0827D4848  IN_XenonDevKeyboardProcessKeyUp  (xenon/xenon_input.cpp:455)
   0827D4848  3D408421             lis r10,-0x7bdf
@@ -364,6 +464,91 @@ LAB_827d4938:
 ; 0827D4940  IN_XenonChatpadGenerateFakeKeys  (xenon/xenon_input.cpp:474)
   0827D4940  7D8802A6             mfspr r12,LR
   0827D4944  482B8695             bl 0x82a8cfd8
+  0827D4948  9421FE70             stwu r1,-0x190(r1)
+  0827D494C  3D60821A             lis r11,-0x7de6
+  0827D4950  7C7C1B78             or r28,r3,r3
+  0827D4954  7C9F2378             or r31,r4,r4
+  0827D4958  7CBE2B78             or r30,r5,r5
+  0827D495C  38610050             addi r3,r1,0x50
+  0827D4960  388B7C68             addi r4,r11,0x7c68
+  0827D4964  38A0010F             li r5,0x10f
+  0827D4968  7CDD3378             or r29,r6,r6
+  0827D496C  482B8C95             bl 0x82a8d600
+  0827D4970  A15C0004             lhz r10,0x4(r28)
+  0827D4974  554904E6             rlwinm r9,r10,0x0,0x13,0x13
+  0827D4978  2B090000             cmplwi cr6,r9,0x0
+  0827D497C  419A00AC             beq cr6,0x827d4a28
+  0827D4980  A17C0002             lhz r11,0x2(r28)
+  0827D4984  2F0B00E5             cmpwi cr6,r11,0xe5
+  0827D4988  41990088             bgt cr6,0x827d4a10
+  0827D498C  419A007C             beq cr6,0x827d4a08
+  0827D4990  2F0B00DF             cmpwi cr6,r11,0xdf
+  0827D4994  4199005C             bgt cr6,0x827d49f0
+  0827D4998  419A0050             beq cr6,0x827d49e8
+  0827D499C  2F0B00A1             cmpwi cr6,r11,0xa1
+  0827D49A0  419A003C             beq cr6,0x827d49dc
+  0827D49A4  2F0B00BF             cmpwi cr6,r11,0xbf
+  0827D49A8  409A0080             bne cr6,0x827d4a28
+  0827D49AC  39000001             li r8,0x1
+  0827D49B0  7FA7EB78             or r7,r29,r29
+  0827D49B4  38C00060             li r6,0x60
+  0827D49B8  38A00060             li r5,0x60
+  0827D49BC  7FC4F378             or r4,r30,r30
+  0827D49C0  7FE3FB78             or r3,r31,r31
+  0827D49C4  4BFFFEA5             bl 0x827d4868
+  0827D49C8  38610050             addi r3,r1,0x50
+  0827D49CC  4BEA487D             bl 0x82679248
+  0827D49D0  38600001             li r3,0x1
+  0827D49D4  38210190             addi r1,r1,0x190
+  0827D49D8  482B8650             b 0x82a8d028
+LAB_827d49dc:
+  0827D49DC  38C00060             li r6,0x60
+  0827D49E0  38A00060             li r5,0x60
+  0827D49E4  48000068             b 0x827d4a4c
+LAB_827d49e8:
+  0827D49E8  38C0009B             li r6,0x9b
+  0827D49EC  4800005C             b 0x827d4a48
+LAB_827d49f0:
+  0827D49F0  2F0B00E1             cmpwi cr6,r11,0xe1
+  0827D49F4  409A0034             bne cr6,0x827d4a28
+  0827D49F8  39000001             li r8,0x1
+  0827D49FC  38C00060             li r6,0x60
+  0827D4A00  38A0007E             li r5,0x7e
+  0827D4A04  4800004C             b 0x827d4a50
+LAB_827d4a08:
+  0827D4A08  38C0009A             li r6,0x9a
+  0827D4A0C  4800003C             b 0x827d4a48
+LAB_827d4a10:
+  0827D4A10  2F0B00E6             cmpwi cr6,r11,0xe6
+  0827D4A14  419A0030             beq cr6,0x827d4a44
+  0827D4A18  2F0B00E9             cmpwi cr6,r11,0xe9
+  0827D4A1C  419A0020             beq cr6,0x827d4a3c
+  0827D4A20  2F0B00F0             cmpwi cr6,r11,0xf0
+  0827D4A24  419A0010             beq cr6,0x827d4a34
+LAB_827d4a28:
+  0827D4A28  38600000             li r3,0x0
+  0827D4A2C  38210190             addi r1,r1,0x190
+  0827D4A30  482B85F8             b 0x82a8d028
+LAB_827d4a34:
+  0827D4A34  38C000A3             li r6,0xa3
+  0827D4A38  48000010             b 0x827d4a48
+LAB_827d4a3c:
+  0827D4A3C  38C000A4             li r6,0xa4
+  0827D4A40  48000008             b 0x827d4a48
+LAB_827d4a44:
+  0827D4A44  38C00009             li r6,0x9
+LAB_827d4a48:
+  0827D4A48  38A00000             li r5,0x0
+LAB_827d4a4c:
+  0827D4A4C  39000000             li r8,0x0
+LAB_827d4a50:
+  0827D4A50  7FA7EB78             or r7,r29,r29
+  0827D4A54  7FC4F378             or r4,r30,r30
+  0827D4A58  7FE3FB78             or r3,r31,r31
+  0827D4A5C  4BFFFE0D             bl 0x827d4868
+  0827D4A60  38600001             li r3,0x1
+  0827D4A64  38210190             addi r1,r1,0x190
+  0827D4A68  482B85C0             b 0x82a8d028
 
 ; 0827D4A70  IN_XenonDevKeyboard  (xenon/xenon_input.cpp:530)
   0827D4A70  7D8802A6             mfspr r12,LR

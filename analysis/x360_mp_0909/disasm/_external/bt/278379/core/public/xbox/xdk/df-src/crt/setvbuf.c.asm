@@ -3,3 +3,92 @@
 ; 082C849C0  setvbuf  (<external>/bt/278379/core/public/xbox/xdk/df-src/crt/setvbuf.c:50)
   082C849C0  7D8802A6             mfspr r12,LR
   082C849C4  4BFF9B5D             bl 0x82c7e520
+  082C849C8  3BE1FF70             subi r31,r1,0x90
+  082C849CC  9421FF70             stwu r1,-0x90(r1)
+  082C849D0  7C7E1B78             or r30,r3,r3
+  082C849D4  7C9B2378             or r27,r4,r4
+  082C849D8  7CBD2B78             or r29,r5,r5
+  082C849DC  3163FFFF             subic r11,r3,0x1
+  082C849E0  3B400000             li r26,0x0
+  082C849E4  7D6B1911             subfe. r11,r11,r3
+  082C849E8  935F0050             stw r26,0x50(r31)
+  082C849EC  4082001C             bne 0x82c84a08
+LAB_82c849f0:
+  082C849F0  48001849             bl 0x82c86238
+  082C849F4  39600016             li r11,0x16
+  082C849F8  91630000             stw r11,0x0(r3)
+  082C849FC  48005F05             bl 0x82c8a900
+  082C84A00  3860FFFF             li r3,-0x1
+  082C84A04  480000F4             b 0x82c84af8
+LAB_82c84a08:
+  082C84A08  2F1D0004             cmpwi cr6,r29,0x4
+  082C84A0C  419A0014             beq cr6,0x82c84a20
+  082C84A10  2F1D0000             cmpwi cr6,r29,0x0
+  082C84A14  419A001C             beq cr6,0x82c84a30
+  082C84A18  2F1D0040             cmpwi cr6,r29,0x40
+  082C84A1C  409AFFD4             bne cr6,0x82c849f0
+LAB_82c84a20:
+  082C84A20  2F1D0000             cmpwi cr6,r29,0x0
+  082C84A24  419A000C             beq cr6,0x82c84a30
+  082C84A28  2F1D0040             cmpwi cr6,r29,0x40
+  082C84A2C  409A001C             bne cr6,0x82c84a48
+LAB_82c84a30:
+  082C84A30  2B060002             cmplwi cr6,r6,0x2
+  082C84A34  4198FFBC             blt cr6,0x82c849f0
+  082C84A38  3D607FFF             lis r11,0x7fff
+  082C84A3C  616BFFFF             ori r11,r11,0xffff
+  082C84A40  7F065840             cmplw cr6,r6,r11
+  082C84A44  4199FFAC             bgt cr6,0x82c849f0
+LAB_82c84a48:
+  082C84A48  7FC3F378             or r3,r30,r30
+  082C84A4C  93DF0054             stw r30,0x54(r31)
+  082C84A50  54DC003C             rlwinm r28,r6,0x0,0x0,0x1e
+  082C84A54  4BFFB04D             bl 0x82c7faa0
+  082C84A58  7D084378             or r8,r8,r8
+  082C84A5C  7FC3F378             or r3,r30,r30
+  082C84A60  4BFFF0E9             bl 0x82c83b48
+  082C84A64  7FC3F378             or r3,r30,r30
+  082C84A68  4800A539             bl 0x82c8efa0
+  082C84A6C  57AB077B             rlwinm. r11,r29,0x0,0x1d,0x1d
+  082C84A70  817E000C             lwz r11,0xc(r30)
+  082C84A74  3980C2F3             li r12,-0x3d0d
+  082C84A78  7D7D6038             and r29,r11,r12
+  082C84A7C  93BE000C             stw r29,0xc(r30)
+  082C84A80  41820014             beq 0x82c84a94
+  082C84A84  63AB0004             ori r11,r29,0x4
+  082C84A88  3B7E0014             addi r27,r30,0x14
+  082C84A8C  3B800002             li r28,0x2
+  082C84A90  48000044             b 0x82c84ad4
+LAB_82c84a94:
+  082C84A94  2B1B0000             cmplwi cr6,r27,0x0
+  082C84A98  409A0038             bne cr6,0x82c84ad0
+  082C84A9C  7F83E378             or r3,r28,r28
+  082C84AA0  4BCEB129             bl 0x8296fbc8
+  082C84AA4  7C7B1B79             or. r27,r3,r3
+  082C84AA8  40820020             bne 0x82c84ac8
+  082C84AAC  3D4084DB             lis r10,-0x7b25
+  082C84AB0  3920FFFF             li r9,-0x1
+  082C84AB4  816A3498             lwz r11,0x3498(r10)
+  082C84AB8  913F0050             stw r9,0x50(r31)
+  082C84ABC  396B0001             addi r11,r11,0x1
+  082C84AC0  916A3498             stw r11,0x3498(r10)
+  082C84AC4  48000024             b 0x82c84ae8
+LAB_82c84ac8:
+  082C84AC8  63AB0408             ori r11,r29,0x408
+  082C84ACC  48000008             b 0x82c84ad4
+LAB_82c84ad0:
+  082C84AD0  63AB0500             ori r11,r29,0x500
+LAB_82c84ad4:
+  082C84AD4  917E000C             stw r11,0xc(r30)
+  082C84AD8  939E0018             stw r28,0x18(r30)
+  082C84ADC  937E0008             stw r27,0x8(r30)
+  082C84AE0  937E0000             stw r27,0x0(r30)
+  082C84AE4  935E0004             stw r26,0x4(r30)
+LAB_82c84ae8:
+  082C84AE8  7D084378             or r8,r8,r8
+  082C84AEC  399F0090             addi r12,r31,0x90
+  082C84AF0  48000011             bl 0x82c84b00
+  082C84AF4  807F0050             lwz r3,0x50(r31)
+LAB_82c84af8:
+  082C84AF8  383F0090             addi r1,r31,0x90
+  082C84AFC  4BFF9A74             b 0x82c7e570

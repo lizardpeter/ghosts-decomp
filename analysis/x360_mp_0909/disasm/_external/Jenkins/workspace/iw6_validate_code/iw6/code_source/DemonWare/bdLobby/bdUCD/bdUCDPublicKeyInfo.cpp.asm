@@ -36,6 +36,67 @@
 ; 082C6E298  bdUCDPublicKeyInfo::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdUCD/bdUCDPublicKeyInfo.cpp:31)
   082C6E298  7D8802A6             mfspr r12,LR
   082C6E29C  48010289             bl 0x82c7e524
+  082C6E2A0  3BE1FF70             subi r31,r1,0x90
+  082C6E2A4  9421FF70             stwu r1,-0x90(r1)
+  082C6E2A8  7C7D1B78             or r29,r3,r3
+  082C6E2AC  909F00AC             stw r4,0xac(r31)
+  082C6E2B0  7C9B2378             or r27,r4,r4
+  082C6E2B4  3960008C             li r11,0x8c
+  082C6E2B8  3B9D0008             addi r28,r29,0x8
+  082C6E2BC  80640000             lwz r3,0x0(r4)
+  082C6E2C0  917F0050             stw r11,0x50(r31)
+  082C6E2C4  38BF0050             addi r5,r31,0x50
+  082C6E2C8  7F84E378             or r4,r28,r28
+  082C6E2CC  4BFDFD35             bl 0x82c4e000
+  082C6E2D0  7C7E1B78             or r30,r3,r3
+  082C6E2D4  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082C6E2D8  4082003C             bne 0x82c6e314
+  082C6E2DC  3D00822C             lis r8,-0x7dd4
+  082C6E2E0  3D60822C             lis r11,-0x7dd4
+  082C6E2E4  3D40822C             lis r10,-0x7dd4
+  082C6E2E8  3CA0822C             lis r5,-0x7dd4
+  082C6E2EC  3C80822B             lis r4,-0x7dd5
+  082C6E2F0  38C89AA8             subi r6,r8,0x6558
+  082C6E2F4  392B9A88             subi r9,r11,0x6578
+  082C6E2F8  38EA9A68             subi r7,r10,0x6598
+  082C6E2FC  38A59A54             subi r5,r5,0x65ac
+  082C6E300  3884FA8C             subi r4,r4,0x574
+  082C6E304  39000024             li r8,0x24
+  082C6E308  38600002             li r3,0x2
+  082C6E30C  4800191D             bl 0x82c6fc28
+  082C6E310  48000060             b 0x82c6e370
+LAB_82c6e314:
+  082C6E314  817D0004             lwz r11,0x4(r29)
+  082C6E318  2B0B0000             cmplwi cr6,r11,0x0
+  082C6E31C  409A0030             bne cr6,0x82c6e34c
+  082C6E320  3CA0822C             lis r5,-0x7dd4
+  082C6E324  3D60822C             lis r11,-0x7dd4
+  082C6E328  3D40822C             lis r10,-0x7dd4
+  082C6E32C  3D208200             lis r9,-0x7e00
+  082C6E330  38659AA8             subi r3,r5,0x6558
+  082C6E334  390B9A00             subi r8,r11,0x6600
+  082C6E338  38EA99DC             subi r7,r10,0x6624
+  082C6E33C  38C91044             addi r6,r9,0x1044
+  082C6E340  38A00000             li r5,0x0
+  082C6E344  38800028             li r4,0x28
+  082C6E348  4BC7F819             bl 0x828edb60
+LAB_82c6e34c:
+  082C6E34C  807D0004             lwz r3,0x4(r29)
+  082C6E350  2B030000             cmplwi cr6,r3,0x0
+  082C6E354  419A0018             beq cr6,0x82c6e36c
+  082C6E358  7F84E378             or r4,r28,r28
+  082C6E35C  80BF0050             lwz r5,0x50(r31)
+  082C6E360  4BFEC319             bl 0x82c5a678
+  082C6E364  7C7E1B78             or r30,r3,r3
+  082C6E368  48000008             b 0x82c6e370
+LAB_82c6e36c:
+  082C6E36C  3BC00000             li r30,0x0
+LAB_82c6e370:
+  082C6E370  7F63DB78             or r3,r27,r27
+  082C6E374  4B6E27C5             bl 0x82350b38
+  082C6E378  7FC3F378             or r3,r30,r30
+  082C6E37C  383F0090             addi r1,r31,0x90
+  082C6E380  480101F4             b 0x82c7e574
 
 ; 082C6E230  bdUCDPublicKeyInfo::sizeOf  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdUCD/bdUCDPublicKeyInfo.cpp:54)
   082C6E230  38600094             li r3,0x94

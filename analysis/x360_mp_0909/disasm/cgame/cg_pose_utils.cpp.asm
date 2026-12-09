@@ -47,6 +47,13 @@ LAB_824d3e4c:
   0824D3E94  38A00000             li r5,0x0
   0824D3E98  38800019             li r4,0x19
   0824D3E9C  48419CC5             bl 0x828edb60
+  0824D3EA0  39000002             li r8,0x2
+  0824D3EA4  991F0003             stb r8,0x3(r31)
+  0824D3EA8  38210060             addi r1,r1,0x60
+  0824D3EAC  8181FFF8             lwz r12,-0x8(r1)
+  0824D3EB0  7D8803A6             mtspr LR,r12
+  0824D3EB4  EBE1FFF0             ld r31,-0x10(r1)
+  0824D3EB8  4E800020             blr
 LAB_824d3ebc:
   0824D3EBC  39600002             li r11,0x2
   0824D3EC0  997F0003             stb r11,0x3(r31)

@@ -27,11 +27,24 @@ void bdMailBody___bdMailBody(undefined4 *param_1)
 
 // 082C60080  bdMailBody::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdMail/bdMailBody.cpp:31)
 
-void bdMailBody__deserialize(void)
+undefined8 bdMailBody__deserialize(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  char cVar2;
+  undefined8 uVar3;
+  
+  iVar1 = FUN_82c7e52c();
+  cVar2 = bdByteBuffer__readUInt64(*(undefined4 *)param_2,iVar1 + 0x10);
+  if (cVar2 != '\0') {
+    cVar2 = bdByteBuffer__readBlob(*(undefined4 *)param_2,*(undefined4 *)(iVar1 + 4),iVar1 + 8);
+    uVar3 = 1;
+    if (cVar2 != '\0') goto LAB_82c600d0;
+  }
+  uVar3 = 0;
+LAB_82c600d0:
+  bdReference<bdByteBuffer>___bdReference<bdByteBuffer>(param_2);
+  return uVar3;
 }
 
 

@@ -20,7 +20,6 @@ void FXW_SystemUpdateElement(void)
   
   iVar5 = FUN_82c7e4f4();
   if (*(int *)(iVar5 + 0xe0) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820b14e8,0x87,0,0xffffffff82000c0c,0xffffffff820b14cc);
   }
   FX_AutoAddElemForUpdate(1);
@@ -33,22 +32,19 @@ void FXW_SystemUpdateElement(void)
       uVar3 = psVar8[1];
       uVar11 = (uint)uVar3;
       if (sVar2 == -1) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff820b14e8,0x8e,0,0xffffffff82000c0c,0xffffffff820afea4);
       }
       if (uVar11 == 0xffff) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff820b14e8,0x8f,0,0xffffffff82000c0c,0xffffffff820afe84);
       }
       piVar6 = (int *)FX_EffectFromHandle(iVar5,sVar2);
+      iVar7 = *(int *)(iVar5 + 0x4c);
       if ((0x3fff < uVar11) || ((uVar3 & 7) != 0)) {
-        uVar4 = va(0xffffffff820a6958,*(int *)(iVar5 + 0x4c),uVar11);
-                    /* WARNING: Subroutine does not return */
+        uVar4 = va(0xffffffff820a6958,iVar7,uVar11);
         MyAssertHandler(0xffffffff820a6960,0x68,0,0xffffffff82001044,0xffffffff820a6bb8,uVar4);
       }
-      pbVar12 = (byte *)(uVar11 * 4 + *(int *)(iVar5 + 0x4c));
+      pbVar12 = (byte *)(uVar11 * 4 + iVar7);
       if (*(int *)(iVar5 + 0x98) < piVar6[0xc]) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff820b14e8,0x93,0,0xffffffff82000c0c,0xffffffff820b149c);
       }
       if (((*pbVar12 & 1) != 0) &&

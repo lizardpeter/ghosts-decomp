@@ -10,7 +10,6 @@ void CMD_Heli_SetDamageStage(void)
   
   iVar1 = VehicleScript_GetVehicleEntity();
   if (*(int *)(iVar1 + 0x168) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82226498,0x14,0,0xffffffff82000c0c,0xffffffff82042c80);
   }
   iVar2 = Scr_GetInt(0);
@@ -26,21 +25,126 @@ void CMD_Heli_SetDamageStage(void)
 
 // 0829F8300  Helicopter_GetMethod  (vehicle/vehicle_helicopter_mp.cpp:42)
 
-void Helicopter_GetMethod(void)
+undefined4 Helicopter_GetMethod(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  char cVar1;
+  char cVar2;
+  undefined4 *puVar3;
+  ulonglong uVar4;
+  int iVar5;
+  int *piVar6;
+  char *pcVar7;
+  longlong lVar8;
+  char *pcVar9;
+  
+  puVar3 = (undefined4 *)FUN_82c7e52c();
+  if (puVar3 == (undefined4 *)0x0) {
+    lVar8 = 2;
+    pcVar9 = "ngles)[2])";
+    do {
+      pcVar7 = pcVar9 + 0x10;
+      pcVar9 = pcVar9 + 0xc;
+      Scr_RegisterFunction(*(undefined4 *)pcVar7,0,*(undefined4 *)pcVar9);
+      lVar8 = lVar8 + -1;
+    } while (lVar8 != 0);
+  }
+  else {
+    piVar6 = &DAT_82226480;
+    iVar5 = 0;
+    uVar4 = 0;
+    do {
+      pcVar9 = (&PTR_s_attach_82d33c98)[*piVar6 + -0x8000];
+      pcVar7 = (char *)*puVar3;
+      do {
+        cVar1 = *pcVar7;
+        cVar2 = *pcVar9;
+        if (cVar1 == '\0') break;
+        pcVar7 = pcVar7 + 1;
+        pcVar9 = pcVar9 + 1;
+      } while (cVar1 == cVar2);
+      if (cVar1 == cVar2) {
+        *puVar3 = (&PTR_s_attach_82d33c98)[(&DAT_82226480)[iVar5 * 3] + -0x8000];
+        return (&DAT_82226480)[iVar5 * 3];
+      }
+      uVar4 = uVar4 + 0xc;
+      iVar5 = iVar5 + 1;
+      piVar6 = piVar6 + 3;
+    } while ((uVar4 & 0xffffffff) < 0x18);
+  }
+  return 0;
 }
 
 
 // 0829F83F8  G_SpawnHelicopter  (vehicle/vehicle_helicopter_mp.cpp:81)
 
-void G_SpawnHelicopter(void)
+void G_SpawnHelicopter(undefined8 param_1,ulonglong param_2,ulonglong param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  undefined4 uVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  longlong lVar5;
+  int *piVar6;
+  undefined4 *puVar7;
+  undefined1 auStack_50 [8];
+  undefined4 local_48;
+  
+  iVar3 = FUN_82c7e520();
+  if (iVar3 == 0) {
+    MyAssertHandler(0xffffffff82226498,0x58,0,0xffffffff82000c0c,0xffffffff82002714);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82226498,0x59,0,0xffffffff82000c0c,0xffffffff820b4f74);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82226498,0x5a,0,0xffffffff82000c0c,0xffffffff82226560);
+  }
+  if ((param_4 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82226498,0x5b,0,0xffffffff82000c0c,0xffffffff82004268);
+  }
+  G_SetModel(iVar3,param_4);
+  Vehicle_Create(iVar3,param_3,param_2,1);
+  iVar2 = *(int *)(iVar3 + 0x168);
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff82226498,0x61,0,0xffffffff82000c0c,0xffffffff8203124c);
+  }
+  iVar4 = Vehicle_GetServerDef(*(undefined4 *)(iVar2 + 0x210));
+  if (*(int *)(iVar4 + 4) != 5) {
+    Com_Error(1,0xffffffff82226518,param_3);
+  }
+  if (*(int *)(iVar3 + 4) != 0xc) {
+    MyAssertHandler(0xffffffff82226498,0x69,0,0xffffffff82000c0c,0xffffffff822264f8);
+  }
+  puVar7 = (undefined4 *)(iVar2 + 0x178);
+  piVar6 = (int *)(iVar2 + 0x620);
+  lVar5 = 6;
+  uVar1 = *(undefined4 *)(DAT_84903848 + 0x10);
+  *(undefined4 *)(iVar2 + 0x104) = 0;
+  *(undefined4 *)(iVar2 + 0x108) = 0;
+  *(undefined4 *)(iVar2 + 0x10c) = 0;
+  *(undefined4 *)(iVar2 + 0x110) = uVar1;
+  *(undefined4 *)(iVar2 + 0x114) = uVar1;
+  *(undefined4 *)(iVar2 + 0x118) = uVar1;
+  do {
+    if (-1 < *piVar6) {
+      G_DObjGetWorldBoneIndexPos(iVar3,*piVar6,auStack_50);
+      *puVar7 = local_48;
+    }
+    lVar5 = lVar5 + -1;
+    piVar6 = piVar6 + 1;
+    puVar7 = puVar7 + 1;
+  } while (lVar5 != 0);
+  VEH_SetPosition(iVar3,(undefined4 *)(iVar2 + 0xd4),0xffffffff821fbbe8,iVar2 + 0xec);
+  *(undefined4 *)(iVar2 + 0xe0) = *(undefined4 *)(iVar2 + 0xd4);
+  *(undefined4 *)(iVar2 + 0xe4) = *(undefined4 *)(iVar2 + 0xd8);
+  *(undefined4 *)(iVar2 + 0xe8) = *(undefined4 *)(iVar2 + 0xdc);
+  *(undefined4 *)(iVar2 + 0xf8) = *(undefined4 *)(iVar2 + 0xec);
+  *(undefined4 *)(iVar2 + 0xfc) = *(undefined4 *)(iVar2 + 0xf0);
+  *(undefined4 *)(iVar2 + 0x100) = *(undefined4 *)(iVar2 + 0xf4);
+  *(undefined4 *)(iVar3 + 0x1a8) = 99999;
+  return;
 }
 
 

@@ -23,8 +23,8 @@ undefined4 Live_GetNecessaryBandwidth(int param_1)
     return *(undefined4 *)(DAT_83cd8928 + 0x10);
   }
   uVar1 = va(0xffffffff820e341c);
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff820e33c8,0x33,0,uVar1);
+  return *(undefined4 *)(DAT_83cd8928 + 0x10);
 }
 
 

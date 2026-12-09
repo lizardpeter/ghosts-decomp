@@ -21,21 +21,64 @@ bdFastArray<unsigned_char>__bdFastArray<unsigned_char>(undefined4 *param_1,undef
 
 // 082A64498  bdBitBuffer::bdBitBuffer  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdBitBuffer.cpp:23)
 
-void bdBitBuffer__bdBitBuffer(void)
+undefined4 * bdBitBuffer__bdBitBuffer(undefined8 param_1,ulonglong param_2,undefined1 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  undefined4 *puVar1;
+  undefined1 local_30 [48];
+  
+  puVar1 = (undefined4 *)FUN_82a8cfd8();
+  puVar1[1] = 0;
+  *puVar1 = &PTR_bdBitBuffer___scalar_deleting_destructor__822438e8;
+  bdFastArray<unsigned_char>__bdFastArray<unsigned_char>
+            (puVar1 + 2,(ulonglong)((param_2 & 7) != 0) + ((param_2 & 0xffffffff) >> 3));
+  *(undefined1 *)((int)puVar1 + 0x21) = param_3;
+  puVar1[5] = 0;
+  puVar1[6] = 0;
+  puVar1[7] = 0;
+  *(undefined1 *)(puVar1 + 8) = 0;
+  bdBitBuffer__writeBits(puVar1,local_30,1);
+  if (puVar1[5] != 1) {
+    MyAssertHandler(0xffffffff82243880,0x24,0,0xffffffff82000fd4,0xffffffff82243988,
+                    0xffffffff822439a0);
+  }
+  puVar1[7] = 1;
+  return puVar1;
 }
 
 
 // 082A645D8  bdBitBuffer::bdBitBuffer  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdBitBuffer.cpp:50)
 
-void bdBitBuffer__bdBitBuffer(void)
+undefined4 *
+bdBitBuffer__bdBitBuffer(undefined8 param_1,undefined8 param_2,ulonglong param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  undefined4 *puVar1;
+  undefined1 local_40 [64];
+  
+  puVar1 = (undefined4 *)FUN_82a8cfd4();
+  puVar1[1] = 0;
+  *puVar1 = &PTR_bdBitBuffer___scalar_deleting_destructor__822438e8;
+  puVar1[2] = 0;
+  puVar1[3] = 0;
+  puVar1[4] = 0;
+  puVar1[5] = 0;
+  puVar1[6] = 0;
+  puVar1[7] = 0;
+  *(undefined1 *)(puVar1 + 8) = 0;
+  *(undefined1 *)((int)puVar1 + 0x21) = 0;
+  if (((param_4 & 0xff) == 0) || ((param_3 & 0xffffffff) == 0)) {
+    bdBitBuffer__writeBits(puVar1,local_40,1);
+    bdBitBuffer__writeBits(puVar1,param_2,param_3);
+    puVar1[7] = 1;
+  }
+  else {
+    bdFastArray<unsigned_char>__pushBack();
+    puVar1[5] = (int)param_3;
+    puVar1[6] = (int)param_3;
+    bdBitBuffer__readBits(puVar1,(int)puVar1 + 0x21,1);
+  }
+  return puVar1;
 }
 
 
@@ -76,7 +119,6 @@ longlong bdFastArray<unsigned_char>__operator__(uint *param_1,ulonglong param_2)
 
 {
   if ((ulonglong)param_1[2] <= (param_2 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82243818,0x50,0,0xffffffff82000fd4,0xffffffff821dca34,
                     0xffffffff822437e4);
   }
@@ -86,21 +128,87 @@ longlong bdFastArray<unsigned_char>__operator__(uint *param_1,ulonglong param_2)
 
 // 082A64708  bdBitBuffer::writeRangedUInt32  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdBitBuffer.cpp:80)
 
-void bdBitBuffer__writeRangedUInt32(void)
+void bdBitBuffer__writeRangedUInt32
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3,ulonglong param_4,
+               ulonglong param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  int iVar1;
+  int iVar2;
+  longlong lVar3;
+  undefined1 *puVar4;
+  int iVar5;
+  longlong lVar6;
+  int local_40;
+  undefined1 auStack_3c [4];
+  undefined1 auStack_38 [56];
+  
+  iVar2 = FUN_82a8cfd4();
+  if ((param_4 & 0xffffffff) < (param_3 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff82243880,0x52,0,0xffffffff82000fd4,0xffffffff82243930,
+                    0xffffffff82243940);
+  }
+  if ((param_5 & 0xff) != 0) {
+    if (*(char *)(iVar2 + 0x21) != '\0') {
+      bdBitBuffer__writeRangedUInt32(iVar2,0xc,0,0x1f,0);
+    }
+    if (*(char *)(iVar2 + 0x21) != '\0') {
+      bdBitBuffer__writeUInt32(iVar2,param_3);
+      bdBitBuffer__writeUInt32(iVar2,param_4);
+    }
+  }
+  lVar3 = 0;
+  if (param_4 != param_3) {
+    lVar3 = bdBitOperations__highBitNumber();
+    lVar3 = lVar3 + 1;
+  }
+  if (((param_2 & 0xffffffff) <= (param_4 & 0xffffffff)) &&
+     (param_4 = param_3, (param_3 & 0xffffffff) <= (param_2 & 0xffffffff))) {
+    param_4 = param_2;
+  }
+  local_40 = (int)param_4 - (int)param_3;
+  iVar5 = 0;
+  puVar4 = auStack_38;
+  lVar6 = 4;
+  do {
+    iVar1 = iVar5 + -4;
+    iVar5 = iVar5 + 1;
+    puVar4 = puVar4 + -1;
+    *puVar4 = auStack_3c[iVar1];
+    lVar6 = lVar6 + -1;
+  } while (lVar6 != 0);
+  bdBitBuffer__writeBits(iVar2,auStack_3c,lVar3);
+  return;
 }
 
 
 // 082A63F48  bdFastArray<unsigned_char>::increaseCapacity  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdfastarray.inl:113)
 
-void bdFastArray<unsigned_char>__increaseCapacity(void)
+void bdFastArray<unsigned_char>__increaseCapacity(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined4 *puVar1;
+  void *_Dst;
+  ulonglong uVar2;
+  longlong lVar3;
+  
+  puVar1 = (undefined4 *)FUN_82a8cfdc();
+  uVar2 = (ulonglong)(uint)puVar1[1];
+  if ((param_2 & 0xffffffff) <= uVar2) {
+    param_2 = uVar2;
+  }
+  lVar3 = uVar2 + param_2;
+  _Dst = (void *)0x0;
+  if (lVar3 != 0) {
+    _Dst = (void *)bdMemory__allocate(lVar3);
+    if (puVar1[2] != 0) {
+      memcpy(_Dst,(void *)*puVar1,puVar1[2]);
+    }
+  }
+  bdMemory__deallocate(*puVar1);
+  *puVar1 = _Dst;
+  puVar1[1] = (int)lVar3;
+  return;
 }
 
 
@@ -204,21 +312,44 @@ void bdBitBuffer__writeBits(undefined8 param_1,int param_2,ulonglong param_3)
 
 // 082A641B8  bdFastArray<unsigned_char>::setGrow  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdfastarray.inl:205)
 
-void bdFastArray<unsigned_char>__setGrow(void)
+void bdFastArray<unsigned_char>__setGrow(undefined8 param_1,ulonglong param_2,undefined1 *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int *piVar1;
+  ulonglong uVar2;
+  
+  piVar1 = (int *)FUN_82a8cfd8();
+  if ((ulonglong)(uint)piVar1[2] <= (param_2 & 0xffffffff)) {
+    uVar2 = param_2 + 1;
+    if ((ulonglong)(uint)piVar1[1] < (uVar2 & 0xffffffff)) {
+      bdFastArray<unsigned_char>__increaseCapacity(piVar1,uVar2 - (uint)piVar1[1]);
+    }
+    piVar1[2] = (int)uVar2;
+  }
+  *(undefined1 *)(*piVar1 + (int)param_2) = *param_3;
+  return;
 }
 
 
 // 082A64210  bdFastArray<unsigned_char>::pushBack  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdfastarray.inl:231)
 
-void bdFastArray<unsigned_char>__pushBack(void)
+int * bdFastArray<unsigned_char>__pushBack(undefined8 param_1,void *param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int *piVar1;
+  int *piVar2;
+  
+  piVar1 = (int *)FUN_82a8cfdc();
+  piVar2 = piVar1;
+  if ((ulonglong)(uint)piVar1[1] < (param_3 + (uint)piVar1[2] & 0xffffffff)) {
+    piVar2 = (int *)bdFastArray<unsigned_char>__increaseCapacity
+                              (piVar1,(param_3 + (uint)piVar1[2]) - (ulonglong)(uint)piVar1[1]);
+  }
+  if ((param_3 & 0xffffffff) != 0) {
+    piVar2 = memcpy((void *)(*piVar1 + piVar1[2]),param_2,(size_t)param_3);
+  }
+  piVar1[2] = (size_t)param_3 + piVar1[2];
+  return piVar2;
 }
 
 

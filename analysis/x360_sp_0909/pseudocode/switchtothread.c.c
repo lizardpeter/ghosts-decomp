@@ -7,7 +7,7 @@ BOOL SwitchToThread(void)
 {
   longlong lVar1;
   
-  lVar1 = Ordinal_257();
+  lVar1 = NtYieldExecution();
   return (uint)(lVar1 != 0x40000024);
 }
 

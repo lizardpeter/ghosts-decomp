@@ -3,3 +3,168 @@
 ; 082CAD858  ctr_encrypt  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtomcrypt-1.17/src/modes/ctr/ctr_encrypt.c:30)
   082CAD858  7D8802A6             mfspr r12,LR
   082CAD85C  4BFD0CC5             bl 0x82c7e520
+  082CAD860  9421FF70             stwu r1,-0x90(r1)
+  082CAD864  7C7D1B78             or r29,r3,r3
+  082CAD868  80660000             lwz r3,0x0(r6)
+  082CAD86C  7C9E2378             or r30,r4,r4
+  082CAD870  7CBC2B78             or r28,r5,r5
+  082CAD874  7CDF3378             or r31,r6,r6
+  082CAD878  4BFFFDC9             bl 0x82cad640
+  082CAD87C  2F030000             cmpwi cr6,r3,0x0
+  082CAD880  409A0230             bne cr6,0x82cadab0
+  082CAD884  815F0004             lwz r10,0x4(r31)
+  082CAD888  2F0A0001             cmpwi cr6,r10,0x1
+  082CAD88C  41980220             blt cr6,0x82cadaac
+  082CAD890  2F0A0080             cmpwi cr6,r10,0x80
+  082CAD894  41990218             bgt cr6,0x82cadaac
+  082CAD898  817F0008             lwz r11,0x8(r31)
+  082CAD89C  2F0B0000             cmpwi cr6,r11,0x0
+  082CAD8A0  4198020C             blt cr6,0x82cadaac
+  082CAD8A4  2F0B0080             cmpwi cr6,r11,0x80
+  082CAD8A8  41990204             bgt cr6,0x82cadaac
+  082CAD8AC  554907BE             rlwinm r9,r10,0x0,0x1e,0x1f
+  082CAD8B0  2B090000             cmplwi cr6,r9,0x0
+  082CAD8B4  409A01F8             bne cr6,0x82cadaac
+  082CAD8B8  3D2084DC             lis r9,-0x7b24
+  082CAD8BC  7F0B5000             cmpw cr6,r11,r10
+  082CAD8C0  3B49A2A0             subi r26,r9,0x5d60
+  082CAD8C4  409A0064             bne cr6,0x82cad928
+  082CAD8C8  817F0000             lwz r11,0x0(r31)
+  082CAD8CC  391A0040             addi r8,r26,0x40
+  082CAD8D0  5569083C             rlwinm r9,r11,0x1,0x0,0x1e
+  082CAD8D4  7CEB4A14             add r7,r11,r9
+  082CAD8D8  54E62834             rlwinm r6,r7,0x5,0x0,0x1a
+  082CAD8DC  7D66402E             lwzx r11,r6,r8
+  082CAD8E0  2B0B0000             cmplwi cr6,r11,0x0
+  082CAD8E4  419A0044             beq cr6,0x82cad928
+  082CAD8E8  7F1C5040             cmplw cr6,r28,r10
+  082CAD8EC  4198003C             blt cr6,0x82cad928
+  082CAD8F0  391F0114             addi r8,r31,0x114
+  082CAD8F4  80FF000C             lwz r7,0xc(r31)
+  082CAD8F8  38DF0014             addi r6,r31,0x14
+  082CAD8FC  7D6903A6             mtspr CTR,r11
+  082CAD900  7CBC5396             divwu r5,r28,r10
+  082CAD904  7FC4F378             or r4,r30,r30
+  082CAD908  7FA3EB78             or r3,r29,r29
+  082CAD90C  4E800421             bctrl
+  082CAD910  2F030000             cmpwi cr6,r3,0x0
+  082CAD914  409A019C             bne cr6,0x82cadab0
+  082CAD918  817F0004             lwz r11,0x4(r31)
+  082CAD91C  7D5C5B96             divwu r10,r28,r11
+  082CAD920  7D2A59D6             mullw r9,r10,r11
+  082CAD924  7F89E050             subf r28,r9,r28
+LAB_82cad928:
+  082CAD928  2B1C0000             cmplwi cr6,r28,0x0
+  082CAD92C  419A0174             beq cr6,0x82cadaa0
+  082CAD930  3B600000             li r27,0x0
+LAB_82cad934:
+  082CAD934  815F0008             lwz r10,0x8(r31)
+  082CAD938  817F0004             lwz r11,0x4(r31)
+  082CAD93C  7F0A5800             cmpw cr6,r10,r11
+  082CAD940  409A00C4             bne cr6,0x82cada04
+  082CAD944  815F000C             lwz r10,0xc(r31)
+  082CAD948  2F0A0000             cmpwi cr6,r10,0x0
+  082CAD94C  815F0010             lwz r10,0x10(r31)
+  082CAD950  409A0040             bne cr6,0x82cad990
+  082CAD954  7F6BDB78             or r11,r27,r27
+  082CAD958  2F0A0000             cmpwi cr6,r10,0x0
+  082CAD95C  4099006C             ble cr6,0x82cad9c8
+  082CAD960  393F0014             addi r9,r31,0x14
+LAB_82cad964:
+  082CAD964  7D4958AE             lbzx r10,r9,r11
+  082CAD968  394A0001             addi r10,r10,0x1
+  082CAD96C  5548063E             rlwinm r8,r10,0x0,0x18,0x1f
+  082CAD970  7D0959AE             stbx r8,r9,r11
+  082CAD974  2B080000             cmplwi cr6,r8,0x0
+  082CAD978  409A0050             bne cr6,0x82cad9c8
+  082CAD97C  815F0010             lwz r10,0x10(r31)
+  082CAD980  396B0001             addi r11,r11,0x1
+  082CAD984  7F0B5000             cmpw cr6,r11,r10
+  082CAD988  4198FFDC             blt cr6,0x82cad964
+  082CAD98C  4800003C             b 0x82cad9c8
+LAB_82cad990:
+  082CAD990  396BFFFF             subi r11,r11,0x1
+  082CAD994  7F0B5000             cmpw cr6,r11,r10
+  082CAD998  41980030             blt cr6,0x82cad9c8
+  082CAD99C  393F0014             addi r9,r31,0x14
+LAB_82cad9a0:
+  082CAD9A0  7D4958AE             lbzx r10,r9,r11
+  082CAD9A4  394A0001             addi r10,r10,0x1
+  082CAD9A8  5548063E             rlwinm r8,r10,0x0,0x18,0x1f
+  082CAD9AC  7D0959AE             stbx r8,r9,r11
+  082CAD9B0  2B080000             cmplwi cr6,r8,0x0
+  082CAD9B4  409A0014             bne cr6,0x82cad9c8
+  082CAD9B8  815F0010             lwz r10,0x10(r31)
+  082CAD9BC  396BFFFF             subi r11,r11,0x1
+  082CAD9C0  7F0B5000             cmpw cr6,r11,r10
+  082CAD9C4  4098FFDC             bge cr6,0x82cad9a0
+LAB_82cad9c8:
+  082CAD9C8  817F0000             lwz r11,0x0(r31)
+  082CAD9CC  393A001C             addi r9,r26,0x1c
+  082CAD9D0  38BF0114             addi r5,r31,0x114
+  082CAD9D4  556A083C             rlwinm r10,r11,0x1,0x0,0x1e
+  082CAD9D8  389F0094             addi r4,r31,0x94
+  082CAD9DC  7D0B5214             add r8,r11,r10
+  082CAD9E0  387F0014             addi r3,r31,0x14
+  082CAD9E4  55072834             rlwinm r7,r8,0x5,0x0,0x1a
+  082CAD9E8  7CC7482E             lwzx r6,r7,r9
+  082CAD9EC  7CC903A6             mtspr CTR,r6
+  082CAD9F0  4E800421             bctrl
+  082CAD9F4  2F030000             cmpwi cr6,r3,0x0
+  082CAD9F8  409A00B8             bne cr6,0x82cadab0
+  082CAD9FC  937F0008             stw r27,0x8(r31)
+  082CADA00  4800000C             b 0x82cada0c
+LAB_82cada04:
+  082CADA04  2F0A0000             cmpwi cr6,r10,0x0
+  082CADA08  409A0060             bne cr6,0x82cada68
+LAB_82cada0c:
+  082CADA0C  815F0004             lwz r10,0x4(r31)
+  082CADA10  7F1C5040             cmplw cr6,r28,r10
+  082CADA14  41980054             blt cr6,0x82cada68
+  082CADA18  7F6BDB78             or r11,r27,r27
+  082CADA1C  2F0A0000             cmpwi cr6,r10,0x0
+  082CADA20  40990030             ble cr6,0x82cada50
+  082CADA24  393F0094             addi r9,r31,0x94
+  082CADA28  7D1EE850             subf r8,r30,r29
+LAB_82cada2c:
+  082CADA2C  7D4BF214             add r10,r11,r30
+  082CADA30  7CE9582E             lwzx r7,r9,r11
+  082CADA34  7CC8502E             lwzx r6,r8,r10
+  082CADA38  7CE53278             xor r5,r7,r6
+  082CADA3C  7CABF12E             stwx r5,r11,r30
+  082CADA40  396B0004             addi r11,r11,0x4
+  082CADA44  809F0004             lwz r4,0x4(r31)
+  082CADA48  7F0B2000             cmpw cr6,r11,r4
+  082CADA4C  4198FFE0             blt cr6,0x82cada2c
+LAB_82cada50:
+  082CADA50  817F0004             lwz r11,0x4(r31)
+  082CADA54  7FABEA14             add r29,r11,r29
+  082CADA58  7FCBF214             add r30,r11,r30
+  082CADA5C  7F8BE050             subf r28,r11,r28
+  082CADA60  917F0008             stw r11,0x8(r31)
+  082CADA64  48000034             b 0x82cada98
+LAB_82cada68:
+  082CADA68  817F0008             lwz r11,0x8(r31)
+  082CADA6C  3B9CFFFF             subi r28,r28,0x1
+  082CADA70  895D0000             lbz r10,0x0(r29)
+  082CADA74  3BBD0001             addi r29,r29,0x1
+  082CADA78  7D3F5A14             add r9,r31,r11
+  082CADA7C  89090094             lbz r8,0x94(r9)
+  082CADA80  7D075278             xor r7,r8,r10
+  082CADA84  98FE0000             stb r7,0x0(r30)
+  082CADA88  3BDE0001             addi r30,r30,0x1
+  082CADA8C  817F0008             lwz r11,0x8(r31)
+  082CADA90  38AB0001             addi r5,r11,0x1
+  082CADA94  90BF0008             stw r5,0x8(r31)
+LAB_82cada98:
+  082CADA98  2B1C0000             cmplwi cr6,r28,0x0
+  082CADA9C  409AFE98             bne cr6,0x82cad934
+LAB_82cadaa0:
+  082CADAA0  38600000             li r3,0x0
+  082CADAA4  38210090             addi r1,r1,0x90
+  082CADAA8  4BFD0AC8             b 0x82c7e570
+LAB_82cadaac:
+  082CADAAC  38600010             li r3,0x10
+LAB_82cadab0:
+  082CADAB0  38210090             addi r1,r1,0x90
+  082CADAB4  4BFD0ABC             b 0x82c7e570

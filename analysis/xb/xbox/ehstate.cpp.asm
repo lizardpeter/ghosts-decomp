@@ -3,6 +3,60 @@
 ; 082AA1F78  __StateFromControlPc  (<external>/bt/278379/vctools/crt/xb/xbox/ehstate.cpp:17)
   082AA1F78  7D8802A6             mfspr r12,LR
   082AA1F7C  4BFEB061             bl 0x82a8cfdc
+  082AA1F80  9421FF90             stwu r1,-0x70(r1)
+  082AA1F84  7C7E1B78             or r30,r3,r3
+  082AA1F88  7C9D2378             or r29,r4,r4
+  082AA1F8C  2B030000             cmplwi cr6,r3,0x0
+  082AA1F90  409A0008             bne cr6,0x82aa1f98
+  082AA1F94  4BFFF575             bl 0x82aa1508
+LAB_82aa1f98:
+  082AA1F98  83FE0014             lwz r31,0x14(r30)
+  082AA1F9C  2B1F0000             cmplwi cr6,r31,0x0
+  082AA1FA0  409A0008             bne cr6,0x82aa1fa8
+  082AA1FA4  4BFFF565             bl 0x82aa1508
+LAB_82aa1fa8:
+  082AA1FA8  817E0018             lwz r11,0x18(r30)
+  082AA1FAC  2B0B0000             cmplwi cr6,r11,0x0
+  082AA1FB0  409A0008             bne cr6,0x82aa1fb8
+  082AA1FB4  4BFFF555             bl 0x82aa1508
+LAB_82aa1fb8:
+  082AA1FB8  39400000             li r10,0x0
+  082AA1FBC  2B1F0000             cmplwi cr6,r31,0x0
+  082AA1FC0  419A002C             beq cr6,0x82aa1fec
+  082AA1FC4  811E0018             lwz r8,0x18(r30)
+  082AA1FC8  39600000             li r11,0x0
+LAB_82aa1fcc:
+  082AA1FCC  7D2B402E             lwzx r9,r11,r8
+  082AA1FD0  7F1D4840             cmplw cr6,r29,r9
+  082AA1FD4  419A0030             beq cr6,0x82aa2004
+  082AA1FD8  4198003C             blt cr6,0x82aa2014
+  082AA1FDC  394A0001             addi r10,r10,0x1
+  082AA1FE0  396B0008             addi r11,r11,0x8
+  082AA1FE4  7F0AF840             cmplw cr6,r10,r31
+  082AA1FE8  4198FFE4             blt cr6,0x82aa1fcc
+LAB_82aa1fec:
+  082AA1FEC  815E0018             lwz r10,0x18(r30)
+  082AA1FF0  57EB1838             rlwinm r11,r31,0x3,0x0,0x1c
+  082AA1FF4  7D6B5214             add r11,r11,r10
+LAB_82aa1ff8:
+  082AA1FF8  806BFFFC             lwz r3,-0x4(r11)
+LAB_82aa1ffc:
+  082AA1FFC  38210070             addi r1,r1,0x70
+  082AA2000  4BFEB02C             b 0x82a8d02c
+LAB_82aa2004:
+  082AA2004  554B1838             rlwinm r11,r10,0x3,0x0,0x1c
+  082AA2008  7D6B4214             add r11,r11,r8
+  082AA200C  806B0004             lwz r3,0x4(r11)
+  082AA2010  4BFFFFEC             b 0x82aa1ffc
+LAB_82aa2014:
+  082AA2014  2B0A0000             cmplwi cr6,r10,0x0
+  082AA2018  409A000C             bne cr6,0x82aa2024
+  082AA201C  3860FFFF             li r3,-0x1
+  082AA2020  4BFFFFDC             b 0x82aa1ffc
+LAB_82aa2024:
+  082AA2024  554B1838             rlwinm r11,r10,0x3,0x0,0x1c
+  082AA2028  7D6B4214             add r11,r11,r8
+  082AA202C  4BFFFFCC             b 0x82aa1ff8
 
 ; 082AA2030  GetCurrentState  (<external>/bt/278379/vctools/crt/xb/xbox/ehstate.cpp:53)
   082AA2030  8165000C             lwz r11,0xc(r5)

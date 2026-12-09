@@ -3,6 +3,80 @@
 ; 082A7EEC0  bdAddressMap::addrToCommonAddr  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdSocket/bdAddressMap-xbox.cpp:154)
   082A7EEC0  7D8802A6             mfspr r12,LR
   082A7EEC4  4800E111             bl 0x82a8cfd4
+  082A7EEC8  3BE1FF40             subi r31,r1,0xc0
+  082A7EECC  9421FF40             stwu r1,-0xc0(r1)
+  082A7EED0  81640000             lwz r11,0x0(r4)
+  082A7EED4  7C9D2378             or r29,r4,r4
+  082A7EED8  7CBB2B78             or r27,r5,r5
+  082A7EEDC  7CC53378             or r5,r6,r6
+  082A7EEE0  389F0060             addi r4,r31,0x60
+  082A7EEE4  7C7E1B78             or r30,r3,r3
+  082A7EEE8  806B0014             lwz r3,0x14(r11)
+  082A7EEEC  4BF81C65             bl 0x82a00b50
+  082A7EEF0  7C6B0034             cntlzw r11,r3
+  082A7EEF4  557CDFFF             rlwinm. r28,r11,0x1b,0x1f,0x1f
+  082A7EEF8  41820098             beq 0x82a7ef90
+  082A7EEFC  817E0000             lwz r11,0x0(r30)
+  082A7EF00  2B0B0000             cmplwi cr6,r11,0x0
+  082A7EF04  419A0074             beq cr6,0x82a7ef78
+  082A7EF08  3860003C             li r3,0x3c
+  082A7EF0C  4BFE2DD5             bl 0x82a61ce0
+  082A7EF10  907F0054             stw r3,0x54(r31)
+  082A7EF14  28030000             cmplwi r3,0x0
+  082A7EF18  41820050             beq 0x82a7ef68
+  082A7EF1C  817E0000             lwz r11,0x0(r30)
+  082A7EF20  2B0B0000             cmplwi cr6,r11,0x0
+  082A7EF24  917F0050             stw r11,0x50(r31)
+  082A7EF28  419A0024             beq cr6,0x82a7ef4c
+  082A7EF2C  396B0004             addi r11,r11,0x4
+LAB_82a7ef30:
+  082A7EF30  7D2000A6             mfmsr r9
+  082A7EF34  7DA10164             mtmsrd r13,1
+  082A7EF38  7D405828             lwarx r10,0,r11
+  082A7EF3C  394A0001             addi r10,r10,0x1
+  082A7EF40  7D40592D             stwcx. r10,0,r11
+  082A7EF44  7D210164             mtmsrd r9,1
+  082A7EF48  4082FFE8             bne 0x82a7ef30
+LAB_82a7ef4c:
+  082A7EF4C  817D0000             lwz r11,0x0(r29)
+  082A7EF50  38BF0060             addi r5,r31,0x60
+  082A7EF54  389F0050             addi r4,r31,0x50
+  082A7EF58  A0CB0018             lhz r6,0x18(r11)
+  082A7EF5C  480352F5             bl 0x82ab4250
+  082A7EF60  7C641B78             or r4,r3,r3
+  082A7EF64  48000008             b 0x82a7ef6c
+LAB_82a7ef68:
+  082A7EF68  38800000             li r4,0x0
+LAB_82a7ef6c:
+  082A7EF6C  7F63DB78             or r3,r27,r27
+  082A7EF70  4802E6D1             bl 0x82aad640
+  082A7EF74  48000050             b 0x82a7efc4
+LAB_82a7ef78:
+  082A7EF78  3D008225             lis r8,-0x7ddb
+  082A7EF7C  3D608225             lis r11,-0x7ddb
+  082A7EF80  38C8C770             subi r6,r8,0x3890
+  082A7EF84  392BC760             subi r9,r11,0x38a0
+  082A7EF88  390000A7             li r8,0xa7
+  082A7EF8C  48000018             b 0x82a7efa4
+LAB_82a7ef90:
+  082A7EF90  3D008225             lis r8,-0x7ddb
+  082A7EF94  3D608225             lis r11,-0x7ddb
+  082A7EF98  38C8C770             subi r6,r8,0x3890
+  082A7EF9C  392BC748             subi r9,r11,0x38b8
+  082A7EFA0  390000AC             li r8,0xac
+LAB_82a7efa4:
+  082A7EFA4  3D408225             lis r10,-0x7ddb
+  082A7EFA8  3CA08225             lis r5,-0x7ddb
+  082A7EFAC  3C808224             lis r4,-0x7ddc
+  082A7EFB0  38EAC728             subi r7,r10,0x38d8
+  082A7EFB4  38A5C70C             subi r5,r5,0x38f4
+  082A7EFB8  38843090             addi r4,r4,0x3090
+  082A7EFBC  38600001             li r3,0x1
+  082A7EFC0  4BFFF891             bl 0x82a7e850
+LAB_82a7efc4:
+  082A7EFC4  7F83E378             or r3,r28,r28
+  082A7EFC8  383F00C0             addi r1,r31,0xc0
+  082A7EFCC  4800E058             b 0x82a8d024
 
 ; 082A7EFF8  bdAddressMap::addrToString  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdSocket/bdAddressMap-xbox.cpp:238)
   082A7EFF8  7D8802A6             mfspr r12,LR

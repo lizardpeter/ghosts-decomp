@@ -3,3 +3,18 @@
 ; 082BDB440  XUserGetSigninInfo  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/xusergetsignininfo.c:34)
   082BDB440  7D8802A6             mfspr r12,LR
   082BDB444  480A30E9             bl 0x82c7e52c
+  082BDB448  9421FF90             stwu r1,-0x70(r1)
+  082BDB44C  7C7F1B78             or r31,r3,r3
+  082BDB450  7C9E2378             or r30,r4,r4
+  082BDB454  7CBD2B78             or r29,r5,r5
+  082BDB458  7DAD6B78             or r13,r13,r13
+  082BDB45C  7FA5EB78             or r5,r29,r29
+  082BDB460  7FC4F378             or r4,r30,r30
+  082BDB464  7FE3FB78             or r3,r31,r31
+  082BDB468  480DE2B5             bl 0x82cb971c
+  082BDB46C  4BFFD24D             bl 0x82bd86b8
+  082BDB470  7C7F1B78             or r31,r3,r3
+  082BDB474  7DCE7378             or r14,r14,r14
+  082BDB478  7FE3FB78             or r3,r31,r31
+  082BDB47C  38210070             addi r1,r1,0x70
+  082BDB480  480A30FC             b 0x82c7e57c

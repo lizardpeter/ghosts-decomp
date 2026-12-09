@@ -291,18 +291,95 @@ void emit_buffered_bits(undefined8 param_1,longlong param_2,undefined8 param_3)
 void emit_eobrun(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar1;
+  ulonglong uVar2;
+  int iVar3;
+  int iVar4;
+  ulonglong uVar5;
+  
+  iVar3 = FUN_82a8cfdc();
+  if (*(int *)(iVar3 + 0x38) != 0) {
+    iVar4 = *(int *)(iVar3 + 0x38) >> 1;
+    uVar5 = 0;
+    if (iVar4 != 0) {
+      do {
+        iVar4 = iVar4 >> 1;
+        uVar5 = uVar5 + 1;
+      } while (iVar4 != 0);
+      if (0xe < (int)uVar5) {
+        *(undefined4 *)(**(int **)(iVar3 + 0x20) + 0x14) = 0x28;
+        (**(code **)**(undefined4 **)(iVar3 + 0x20))();
+      }
+    }
+    uVar2 = uVar5 & 0xfffffff;
+    if (*(char *)(iVar3 + 0xc) == '\0') {
+      iVar4 = *(int *)((*(int *)(iVar3 + 0x34) + 0x13) * 4 + iVar3);
+      emit_bits(iVar3,*(undefined4 *)((int)(uVar2 << 6) + iVar4),
+                *(undefined1 *)(iVar4 + (int)(uVar2 << 4) + 0x400));
+    }
+    else {
+      iVar1 = (int)(uVar2 << 6);
+      iVar4 = *(int *)((*(int *)(iVar3 + 0x34) + 0x17) * 4 + iVar3);
+      *(int *)(iVar4 + iVar1) = *(int *)(iVar4 + iVar1) + 1;
+    }
+    if ((int)uVar5 != 0) {
+      emit_bits(iVar3,*(undefined4 *)(iVar3 + 0x38),uVar5);
+    }
+    *(undefined4 *)(iVar3 + 0x38) = 0;
+    emit_buffered_bits(iVar3,*(undefined4 *)(iVar3 + 0x40),*(undefined4 *)(iVar3 + 0x3c));
+    *(undefined4 *)(iVar3 + 0x3c) = 0;
+  }
+  return;
 }
 
 
 // 08296FBE0  emit_restart  (jpeg-6/jcphuff.c:348)
 
-void emit_restart(void)
+void emit_restart(undefined8 param_1,char param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar1;
+  undefined4 *puVar2;
+  longlong lVar3;
+  int iVar4;
+  
+  iVar1 = FUN_82a8cfdc();
+  emit_eobrun();
+  if (*(char *)(iVar1 + 0xc) == '\0') {
+    emit_bits(iVar1,0x7f,7);
+    *(undefined4 *)(iVar1 + 0x18) = 0;
+    *(undefined4 *)(iVar1 + 0x1c) = 0;
+    **(undefined1 **)(iVar1 + 0x10) = 0xff;
+    lVar3 = (ulonglong)*(uint *)(iVar1 + 0x14) - 1;
+    *(int *)(iVar1 + 0x10) = *(int *)(iVar1 + 0x10) + 1;
+    *(int *)(iVar1 + 0x14) = (int)lVar3;
+    if (lVar3 == 0) {
+      dump_buffer(iVar1);
+    }
+    **(char **)(iVar1 + 0x10) = param_2 + -0x30;
+    lVar3 = (ulonglong)*(uint *)(iVar1 + 0x14) - 1;
+    *(int *)(iVar1 + 0x14) = (int)lVar3;
+    *(int *)(iVar1 + 0x10) = *(int *)(iVar1 + 0x10) + 1;
+    if (lVar3 == 0) {
+      dump_buffer(iVar1);
+    }
+  }
+  if (*(int *)(*(int *)(iVar1 + 0x20) + 0x134) == 0) {
+    iVar4 = 0;
+    if (0 < *(int *)(*(int *)(iVar1 + 0x20) + 0xec)) {
+      puVar2 = (undefined4 *)(iVar1 + 0x20);
+      do {
+        puVar2 = puVar2 + 1;
+        *puVar2 = 0;
+        iVar4 = iVar4 + 1;
+      } while (iVar4 < *(int *)(*(int *)(iVar1 + 0x20) + 0xec));
+    }
+  }
+  else {
+    *(undefined4 *)(iVar1 + 0x38) = 0;
+    *(undefined4 *)(iVar1 + 0x3c) = 0;
+  }
+  return;
 }
 
 
@@ -507,11 +584,42 @@ undefined8 encode_mcu_AC_first(undefined8 param_1,int *param_2)
 
 // 082970150  encode_mcu_DC_refine  (jpeg-6/jcphuff.c:572)
 
-void encode_mcu_DC_refine(void)
+undefined8 encode_mcu_DC_refine(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  int iVar1;
+  undefined4 uVar2;
+  int iVar3;
+  int iVar4;
+  
+  iVar3 = FUN_82a8cfd4();
+  iVar1 = *(int *)(iVar3 + 0x164);
+  uVar2 = *(undefined4 *)(iVar3 + 0x140);
+  *(undefined4 *)(iVar1 + 0x10) = **(undefined4 **)(iVar3 + 0x20);
+  *(undefined4 *)(iVar1 + 0x14) = *(undefined4 *)(*(int *)(iVar3 + 0x20) + 4);
+  if ((*(int *)(iVar3 + 0xc4) != 0) && (*(int *)(iVar1 + 0x44) == 0)) {
+    emit_restart(iVar1,*(undefined4 *)(iVar1 + 0x48));
+  }
+  iVar4 = 0;
+  if (0 < *(int *)(iVar3 + 0x108)) {
+    param_2 = param_2 + -4;
+    do {
+      param_2 = param_2 + 4;
+      emit_bits(iVar1,(short)((int)*(short *)*(undefined4 *)param_2 >> ((int)(short)uVar2 & 0x3fU)),
+                1);
+      iVar4 = iVar4 + 1;
+    } while (iVar4 < *(int *)(iVar3 + 0x108));
+  }
+  **(undefined4 **)(iVar3 + 0x20) = *(undefined4 *)(iVar1 + 0x10);
+  *(undefined4 *)(*(int *)(iVar3 + 0x20) + 4) = *(undefined4 *)(iVar1 + 0x14);
+  if (*(int *)(iVar3 + 0xc4) != 0) {
+    if (*(int *)(iVar1 + 0x44) == 0) {
+      *(int *)(iVar1 + 0x44) = *(int *)(iVar3 + 0xc4);
+      *(uint *)(iVar1 + 0x48) = *(int *)(iVar1 + 0x48) + 1U & 7;
+    }
+    *(int *)(iVar1 + 0x44) = *(int *)(iVar1 + 0x44) + -1;
+  }
+  return 1;
 }
 
 

@@ -322,6 +322,62 @@ LAB_82665e90:
 ; 0826660F0  FXIW_GetTrailHandleList_Last  (EffectsCore/fx_start_effect.cpp:142)
   0826660F0  7D8802A6             mfspr r12,LR
   0826660F4  48618415             bl 0x82c7e508
+  0826660F8  9421FF40             stwu r1,-0xc0(r1)
+  0826660FC  A3C40010             lhz r30,0x10(r4)
+  082666100  7C771B78             or r23,r3,r3
+  082666104  7CD53378             or r21,r6,r6
+  082666108  7CF43B78             or r20,r7,r7
+  08266610C  3BE00000             li r31,0x0
+  082666110  2B1EFFFF             cmplwi cr6,r30,0xffff
+  082666114  419A00A8             beq cr6,0x826661bc
+  082666118  3CC0820A             lis r6,-0x7df6
+  08266611C  3CE08200             lis r7,-0x7e00
+  082666120  3D008207             lis r8,-0x7df9
+  082666124  3D20820B             lis r9,-0x7df5
+  082666128  3D40820B             lis r10,-0x7df5
+  08266612C  3D60820B             lis r11,-0x7df5
+  082666130  3AC5FFFE             subi r22,r5,0x2
+  082666134  3B466960             addi r26,r6,0x6960
+  082666138  3B270C0C             addi r25,r7,0xc0c
+  08266613C  3B085A94             addi r24,r8,0x5a94
+  082666140  3BA9F330             subi r29,r9,0xcd0
+  082666144  3B8AF4EC             subi r28,r10,0xb14
+  082666148  3B6BF4C8             subi r27,r11,0xb38
+LAB_8266614c:
+  08266614C  2B170000             cmplwi cr6,r23,0x0
+  082666150  409A001C             bne cr6,0x8266616c
+  082666154  7F07C378             or r7,r24,r24
+  082666158  7F26CB78             or r6,r25,r25
+  08266615C  7F43D378             or r3,r26,r26
+  082666160  38A00000             li r5,0x0
+  082666164  388000A0             li r4,0xa0
+  082666168  482879F9             bl 0x828edb60
+LAB_8266616c:
+  08266616C  7FC4F378             or r4,r30,r30
+  082666170  80770024             lwz r3,0x24(r23)
+  082666174  4BFD2ECD             bl 0x82639040
+  082666178  7C7E1B78             or r30,r3,r3
+  08266617C  7F1FA840             cmplw cr6,r31,r21
+  082666180  41980020             blt cr6,0x826661a0
+  082666184  7F67DB78             or r7,r27,r27
+  082666188  7F86E378             or r6,r28,r28
+  08266618C  7FA3EB78             or r3,r29,r29
+  082666190  7FE8FB78             or r8,r31,r31
+  082666194  38A00000             li r5,0x0
+  082666198  38800096             li r4,0x96
+  08266619C  482879C5             bl 0x828edb60
+LAB_826661a0:
+  0826661A0  A17E0004             lhz r11,0x4(r30)
+  0826661A4  3BFF0001             addi r31,r31,0x1
+  0826661A8  B5760002             sthu r11,0x2(r22)
+  0826661AC  A3DE0000             lhz r30,0x0(r30)
+  0826661B0  7FCAF378             or r10,r30,r30
+  0826661B4  2B1EFFFF             cmplwi cr6,r30,0xffff
+  0826661B8  409AFF94             bne cr6,0x8266614c
+LAB_826661bc:
+  0826661BC  93F40000             stw r31,0x0(r20)
+  0826661C0  382100C0             addi r1,r1,0xc0
+  0826661C4  48618394             b 0x82c7e558
 
 ; 0826661C8  FXW_ProcessRetriggerRequests  (EffectsCore/fx_start_effect.cpp:158)
   0826661C8  7D8802A6             mfspr r12,LR
@@ -492,3 +548,49 @@ LAB_82666428:
 ; 082666438  FXW_StartNewEffect  (EffectsCore/fx_start_effect.cpp:232)
   082666438  7D8802A6             mfspr r12,LR
   08266643C  486180E5             bl 0x82c7e520
+  082666440  9421FF70             stwu r1,-0x90(r1)
+  082666444  3D60820B             lis r11,-0x7df5
+  082666448  3D408200             lis r10,-0x7e00
+  08266644C  7C7F1B78             or r31,r3,r3
+  082666450  7C9D2378             or r29,r4,r4
+  082666454  7CBE2B78             or r30,r5,r5
+  082666458  7CDC3378             or r28,r6,r6
+  08266645C  2B030000             cmplwi cr6,r3,0x0
+  082666460  3B6BF330             subi r27,r11,0xcd0
+  082666464  3B4A0C0C             addi r26,r10,0xc0c
+  082666468  409A0020             bne cr6,0x82666488
+  08266646C  3D608207             lis r11,-0x7df9
+  082666470  7F46D378             or r6,r26,r26
+  082666474  38EB5A94             addi r7,r11,0x5a94
+  082666478  7F63DB78             or r3,r27,r27
+  08266647C  38A00000             li r5,0x0
+  082666480  388000EB             li r4,0xeb
+  082666484  482876DD             bl 0x828edb60
+LAB_82666488:
+  082666488  2B1E0000             cmplwi cr6,r30,0x0
+  08266648C  409A0020             bne cr6,0x826664ac
+  082666490  3D60820B             lis r11,-0x7df5
+  082666494  7F46D378             or r6,r26,r26
+  082666498  38EBEE30             subi r7,r11,0x11d0
+  08266649C  7F63DB78             or r3,r27,r27
+  0826664A0  38A00000             li r5,0x0
+  0826664A4  388000EC             li r4,0xec
+  0826664A8  482876B9             bl 0x828edb60
+LAB_826664ac:
+  0826664AC  38E00000             li r7,0x0
+  0826664B0  7F86E378             or r6,r28,r28
+  0826664B4  7FC5F378             or r5,r30,r30
+  0826664B8  7FA4EB78             or r4,r29,r29
+  0826664BC  7FE3FB78             or r3,r31,r31
+  0826664C0  4BFFF9D9             bl 0x82665e98
+  0826664C4  38E00000             li r7,0x0
+  0826664C8  7F86E378             or r6,r28,r28
+  0826664CC  7FC5F378             or r5,r30,r30
+  0826664D0  7FA4EB78             or r4,r29,r29
+  0826664D4  7FE3FB78             or r3,r31,r31
+  0826664D8  4BFFF889             bl 0x82665d60
+  0826664DC  7FC4F378             or r4,r30,r30
+  0826664E0  7FE3FB78             or r3,r31,r31
+  0826664E4  4BFF68D5             bl 0x8265cdb8
+  0826664E8  38210090             addi r1,r1,0x90
+  0826664EC  48618084             b 0x82c7e570

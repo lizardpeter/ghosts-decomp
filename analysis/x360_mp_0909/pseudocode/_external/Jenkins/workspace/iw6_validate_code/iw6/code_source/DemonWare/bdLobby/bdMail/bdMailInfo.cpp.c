@@ -32,11 +32,80 @@ void bdMailInfo___bdMailInfo(undefined4 *param_1)
 
 // 082C60280  bdMailInfo::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdMail/bdMailInfo.cpp:20)
 
-void bdMailInfo__deserialize(void)
+undefined8 bdMailInfo__deserialize(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  uint uVar1;
+  bool bVar2;
+  longlong lVar3;
+  char cVar4;
+  uint *puVar5;
+  longlong lVar6;
+  uint *puVar8;
+  undefined8 uVar7;
+  char in_RESERVE;
+  byte in_cr0;
+  undefined1 local_30 [48];
+  
+  lVar3 = FUN_82c7e52c();
+  puVar5 = (uint *)param_2;
+  if ((ulonglong)*puVar5 != 0) {
+    lVar6 = (ulonglong)*puVar5 + 4;
+    do {
+      puVar8 = (uint *)lVar6;
+      if (in_RESERVE != '\0') {
+        uVar1 = storeWordConditionalIndexed((ulonglong)*puVar8 + 1,0,lVar6);
+        *puVar8 = uVar1;
+        in_cr0 = 2;
+      }
+    } while (!(bool)(in_cr0 >> 1 & 1));
+  }
+  cVar4 = ContextSerialization__readUserID(local_30,lVar3 + 8);
+  if (cVar4 == '\0') {
+LAB_82c602fc:
+    bVar2 = false;
+  }
+  else {
+    cVar4 = bdByteBuffer__readString(*puVar5,lVar3 + 0x28,0x40);
+    bVar2 = true;
+    if (cVar4 == '\0') goto LAB_82c602fc;
+  }
+  if (bVar2) {
+    cVar4 = bdByteBuffer__readUInt64(*puVar5,lVar3 + 0x68);
+    bVar2 = true;
+    if (cVar4 == '\0') goto LAB_82c60320;
+  }
+  else {
+LAB_82c60320:
+    bVar2 = false;
+  }
+  if (bVar2) {
+    cVar4 = bdByteBuffer__readUInt32(*puVar5,lVar3 + 0x70);
+    bVar2 = true;
+    if (cVar4 == '\0') goto LAB_82c60344;
+  }
+  else {
+LAB_82c60344:
+    bVar2 = false;
+  }
+  if (bVar2) {
+    cVar4 = bdByteBuffer__readUInt32(*puVar5,lVar3 + 0x74);
+    bVar2 = true;
+    if (cVar4 == '\0') goto LAB_82c60368;
+  }
+  else {
+LAB_82c60368:
+    bVar2 = false;
+  }
+  if (bVar2) {
+    cVar4 = bdByteBuffer__readUInt16(*puVar5,lVar3 + 0x78);
+    uVar7 = 1;
+    if (cVar4 != '\0') goto LAB_82c60390;
+  }
+  uVar7 = 0;
+LAB_82c60390:
+  bdReference<bdByteBuffer>___bdReference<bdByteBuffer>(param_2);
+  return uVar7;
 }
 
 

@@ -2,61 +2,220 @@
 
 // 08254E2F8  CL_CanClient1ConnectToClient2  (client_mp/cl_voice.cpp:90)
 
-void CL_CanClient1ConnectToClient2(void)
+uint CL_CanClient1ConnectToClient2(undefined8 param_1,uint param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined8 uVar1;
+  char cVar3;
+  uint uVar2;
+  
+  uVar1 = FUN_82c7e52c();
+  cVar3 = Session_IsHost();
+  if ((cVar3 == '\0') && (cVar3 = Session_IsHost(uVar1,param_3), cVar3 == '\0')) {
+    cVar3 = Session_IsUserRegistered(uVar1,param_3);
+    if (cVar3 == '\0') {
+      uVar2 = 0;
+    }
+    else {
+      uVar2 = Session_GetClientVoiceConnectivity(uVar1,param_3);
+      uVar2 = uVar2 & 1 << (param_2 & 0x3f);
+    }
+  }
+  else {
+    uVar2 = 1;
+  }
+  return uVar2;
 }
 
 
 // 08254E388  CL_CanWeConnectToClient  (client_mp/cl_voice.cpp:103)
 
-void CL_CanWeConnectToClient(void)
+void CL_CanWeConnectToClient(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined8 uVar1;
+  
+  uVar1 = FUN_82c7e52c();
+  if ((int)param_2 == (int)param_3) {
+    MyAssertHandler(0xffffffff82073ce8,0x68,0,0xffffffff82073d3c,param_2,param_3);
+  }
+  CL_CanClient1ConnectToClient2(uVar1,param_2,param_3);
+  return;
 }
 
 
 // 08254E3E8  CL_CanClientsHearEachOther  (client_mp/cl_voice.cpp:110)
 
-void CL_CanClientsHearEachOther(void)
+ulonglong CL_CanClientsHearEachOther(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  ulonglong uVar1;
+  ulonglong uVar2;
+  longlong lVar3;
+  
+  uVar1 = FUN_82c7e528();
+  if ((uVar1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82073ce8,0x6f,0,0xffffffff82000c0c,0xffffffff82073d88);
+  }
+  if ((int)param_2 == (int)param_3) {
+    MyAssertHandler(0xffffffff82073ce8,0x70,0,0xffffffff82073d64,param_2,param_3);
+  }
+  uVar2 = CL_CanClient1ConnectToClient2(uVar1,param_2,param_3);
+  if ((int)uVar2 != 0) {
+    lVar3 = CL_CanClient1ConnectToClient2(uVar1,param_3,param_2);
+    uVar2 = (ulonglong)(lVar3 != 0);
+  }
+  return uVar2;
 }
 
 
 // 08254E498  CL_CanClientTalkToAllClientsInList  (client_mp/cl_voice.cpp:125)
 
-void CL_CanClientTalkToAllClientsInList(void)
+undefined8 CL_CanClientTalkToAllClientsInList(undefined8 param_1,uint param_2,uint param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  undefined8 uVar1;
+  char cVar3;
+  uint uVar2;
+  longlong lVar4;
+  
+  uVar1 = FUN_82c7e524();
+  lVar4 = 0;
+  while (((1 << ((uint)lVar4 & 0x3f) & param_3) == 0 ||
+         ((cVar3 = Session_IsUserRegistered(uVar1,lVar4), cVar3 != '\0' &&
+          (uVar2 = Session_GetClientVoiceConnectivity(uVar1,lVar4),
+          (uVar2 & 1 << (param_2 & 0x3f)) != 0))))) {
+    lVar4 = lVar4 + 1;
+    if (0xb < (int)lVar4) {
+      return 1;
+    }
+  }
+  return 0;
 }
 
 
 // 08254E520  CL_UpdateFailedVoiceConnectivityBitsForRemoteUser  (client_mp/cl_voice.cpp:145)
 
-void CL_UpdateFailedVoiceConnectivityBitsForRemoteUser(void)
+void CL_UpdateFailedVoiceConnectivityBitsForRemoteUser
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  ulonglong uVar1;
+  char cVar5;
+  int iVar3;
+  uint uVar4;
+  undefined8 uVar2;
+  
+  uVar1 = FUN_82c7e524();
+  if ((uVar1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82073ce8,0x92,0,0xffffffff82000c0c,0xffffffff82073d88);
+  }
+  cVar5 = Session_IsUserRegistered(uVar1,param_3);
+  if (cVar5 == '\0') {
+    MyAssertHandler(0xffffffff82073ce8,0x93,0,0xffffffff82000c0c,0xffffffff82073e28);
+  }
+  cVar5 = Session_IsUserRegistered(uVar1,param_2);
+  if (cVar5 == '\0') {
+    MyAssertHandler(0xffffffff82073ce8,0x94,0,0xffffffff82000c0c,0xffffffff82073df4);
+  }
+  iVar3 = Session_AreWeHost(uVar1);
+  if ((iVar3 == 0) && (iVar3 = Session_HasHostAddress(uVar1,param_3), iVar3 == 0)) {
+    uVar4 = Session_HostNum(uVar1);
+    if (uVar4 == (uint)param_2) {
+      uVar2 = Session_HostNum(uVar1);
+      MyAssertHandler(0xffffffff82073ce8,0xa1,0,0xffffffff82073dc0,uVar2,param_2);
+    }
+    uVar4 = Session_HostNum(uVar1);
+    if (uVar4 == (uint)param_3) {
+      uVar2 = Session_HostNum(uVar1);
+      MyAssertHandler(0xffffffff82073ce8,0xa2,0,0xffffffff82073d90,uVar2,param_3);
+    }
+    Session_RemoveClientVoiceConnectivity(uVar1,param_3,1 << ((uint)param_2 & 0x3f));
+    Session_RemoveLocalVoiceConnectivity(uVar1,1 << ((uint)param_3 & 0x3f));
+  }
+  return;
 }
 
 
 // 08254E690  CL_UpdateConnectivityBits  (client_mp/cl_voice.cpp:172)
 
-void CL_UpdateConnectivityBits(void)
+void CL_UpdateConnectivityBits(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  undefined8 uVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  int iVar5;
+  char cVar7;
+  undefined4 *puVar6;
+  undefined8 uVar4;
+  ulonglong uVar8;
+  uint uVar9;
+  undefined1 auStack_870 [8];
+  undefined4 local_868;
+  undefined4 local_85c;
+  undefined1 auStack_840 [2112];
+  
+  uVar2 = FUN_82c7e520();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82073ce8,0xb9,0,0xffffffff82000c0c,0xffffffff82073d88);
+  }
+  if (*(int *)((int)param_2 + 0x10) != 0) {
+    uVar3 = Session_HostNum(param_2);
+    iVar5 = Session_AreWeHost(param_2);
+    if (iVar5 == 0) {
+      uVar9 = (uint)uVar3;
+      if (-1 < (int)uVar9) {
+        uVar8 = Session_GetConnectivityBitsForClientAddress(param_2,uVar3);
+        param_3 = uVar8 | param_3;
+      }
+      uVar8 = Session_GetConnectivityBitsForLocalClients(param_2);
+      uVar8 = uVar8 | param_3;
+      if ((-1 < (int)uVar9) && ((1 << (uVar9 & 0x3f) & (uint)uVar8) == 0)) {
+        MyAssertHandler(0xffffffff82073ce8,0xd0,0,0xffffffff82000c0c,0xffffffff82073ecc);
+      }
+    }
+    else {
+      uVar8 = 0xfff;
+      iVar5 = Session_GetClientVoiceConnectivity(param_2,uVar3);
+      if (iVar5 != 0xfff) {
+        uVar3 = Session_GetClientVoiceConnectivity(param_2,uVar3);
+        MyAssertHandler(0xffffffff82073ce8,0xc3,0,0xffffffff82073f00,uVar3,0xfff);
+      }
+    }
+    if (*(char *)(DAT_84706d68 + 0x10) != '\0') {
+      uVar3 = Session_GetLocalVoiceConnectivity(param_2);
+      Com_Printf(0xe,0xffffffff82073e9c,uVar3,uVar8);
+    }
+    Session_SetLocalVoiceConnectivity(param_2,uVar8);
+    puVar6 = &DAT_830f3f38;
+    iVar5 = Party_InParty(0xffffffff830f3f38);
+    if ((iVar5 == 0) &&
+       ((cVar7 = Lobby_IsInRunningLobby(), cVar7 == '\0' ||
+        (puVar6 = (undefined4 *)Lobby_GetPartyData(), puVar6 == (undefined4 *)0x0)))) {
+      iVar5 = CL_GetLocalClientConnectionState(uVar2);
+      if (4 < iVar5) {
+        iVar5 = CL_GetLocalClientConnection(uVar2);
+        MSG_Init(auStack_870,auStack_840,0x800);
+        MSG_WriteString(auStack_870,0xffffffff82073e58);
+        MSG_WriteLong(auStack_870,uVar8);
+        NET_OutOfBandData(*(undefined4 *)(iVar5 + 0x40148),*(undefined8 *)(iVar5 + 0xc),
+                          *(undefined8 *)(iVar5 + 0x14),local_868,local_85c);
+      }
+    }
+    else if (puVar6[0x5b5] == 0) {
+      iVar5 = NET_IsLocalAddress(*(undefined8 *)(puVar6 + 0x583),*(undefined8 *)(puVar6 + 0x585));
+      if (iVar5 != 0) {
+        MyAssertHandler(0xffffffff82073ce8,0xe7,0,0xffffffff82000c0c,0xffffffff82073e6c);
+      }
+      uVar4 = va(0xffffffff82073e60,*(undefined4 *)(&DAT_00001694 + (int)puVar6),uVar8);
+      uVar3 = *(undefined8 *)(puVar6 + 0x583);
+      uVar1 = *(undefined8 *)(puVar6 + 0x585);
+      uVar2 = NET_GetLocalNetIDFromLocalClientNum(uVar2);
+      NET_OutOfBandPrint(uVar2,uVar3,uVar1,uVar4);
+    }
+  }
+  return;
 }
 
 
@@ -75,11 +234,20 @@ void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)
 
 // 08254E928  CL_WeNowCantHearSomeone  (client_mp/cl_voice.cpp:258)
 
-void CL_WeNowCantHearSomeone(void)
+void CL_WeNowCantHearSomeone(undefined8 param_1,undefined8 param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined8 uVar1;
+  ulonglong uVar2;
+  
+  uVar1 = FUN_82c7e52c();
+  if (0xb < (param_3 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff82073ce8,0x103,0,0xffffffff82073f8c,param_3,0xc);
+  }
+  Com_PrintWarning(0xe,0xffffffff82073f54,param_3);
+  uVar2 = Session_GetLocalVoiceConnectivity(param_2);
+  CL_UpdateConnectivityBits(uVar1,param_2,uVar2 & ~(ulonglong)(uint)(1 << ((uint)param_3 & 0x3f)));
+  return;
 }
 
 
@@ -92,12 +260,10 @@ ulonglong CL_GetLocalClientSock(ulonglong param_1,int param_2)
   int iVar2;
   
   if (1 < (param_1 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8200b010,0x54f,0,0xffffffff82000ff8,param_1,2);
   }
   if ((int)(&DAT_830d7764)[(uint)param_1 * 0x77] < param_2) {
     if (1 < (param_1 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82073ce8,0x123,0,0xffffffff82073fc8,param_1,2);
     }
   }
@@ -105,7 +271,6 @@ ulonglong CL_GetLocalClientSock(ulonglong param_1,int param_2)
     iVar2 = CL_GetLocalClientConnection(param_1);
     uVar1 = *(uint *)(iVar2 + 0x40148);
     if (uVar1 != (uint)param_1) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82073ce8,0x119,0,0xffffffff82074008,uVar1,param_1);
     }
     param_1 = (ulonglong)*(uint *)(iVar2 + 0x40148);
@@ -143,17 +308,14 @@ void CL_SendPeerConnectivityTest
   
   lVar2 = FUN_82c7e51c();
   if ((param_4 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82073ce8,0x12e,0,0xffffffff82000c0c,0xffffffff82073d88);
   }
   iVar4 = Session_AreWeHost(param_4);
   if (iVar4 != 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82073ce8,0x130,0,0xffffffff82000c0c,0xffffffff820741ac);
   }
   cVar7 = Session_IsHost(param_4,param_5);
   if (cVar7 != '\0') {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82073ce8,0x132,0,0xffffffff82000c0c,0xffffffff82074184);
   }
   iVar4 = Lobby_GetPartyData();
@@ -166,20 +328,16 @@ void CL_SendPeerConnectivityTest
     else {
       cVar7 = Live_IsSignedIn(param_2);
       if (cVar7 == '\0') {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff82073ce8,0x13f,0,0xffffffff82000c0c,0xffffffff82074110);
       }
       if ((int)param_3 < 0) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff82073ce8,0x140,0,0xffffffff82000c0c,0xffffffff820740fc);
       }
       if ((int)param_3 == (int)param_5) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff82073ce8,0x142,0,0xffffffff82071dc8,param_3,param_5);
       }
       cVar7 = Session_IsHost(param_4,param_3);
       if (cVar7 != '\0') {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff82073ce8,0x143,0,0xffffffff82000c0c,0xffffffff820740d0);
       }
       puVar5 = (undefined8 *)Session_GetPlayerAddr(&local_880,param_4,param_5);
@@ -188,7 +346,6 @@ void CL_SendPeerConnectivityTest
       local_884 = *(undefined4 *)((int)puVar5 + 0xc);
       iVar4 = NET_IsLocalAddress(*puVar5,puVar5[1]);
       if (iVar4 != 0) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff82073ce8,0x146,0,0xffffffff82000c0c,0xffffffff820740b4);
       }
       iVar4 = NET_InAddrIsLoopback(&local_88c);
@@ -211,7 +368,6 @@ void CL_SendPeerConnectivityTest
           }
           else {
             if (*(char *)(DAT_8303f784 + 0x10) != '\0') {
-                    /* WARNING: Subroutine does not return */
               MyAssertHandler(0xffffffff82073ce8,0x164,0,0xffffffff82000c0c,0xffffffff8205c8d0);
             }
             uVar3 = Live_GetOfflineXuid(param_2);
@@ -244,31 +400,188 @@ void CL_SendPeerConnectivityTest
 
 // 08254EEB8  CL_ConnectionIsEstablished  (client_mp/cl_voice.cpp:377)
 
-void CL_ConnectionIsEstablished(void)
+bool CL_ConnectionIsEstablished(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  undefined4 *puVar2;
+  bool bVar3;
+  undefined4 local_40;
+  undefined4 local_3c;
+  undefined4 local_38;
+  undefined4 local_34;
+  undefined1 auStack_30 [48];
+  
+  iVar1 = FUN_82c7e52c();
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff82073ce8,0x17d,0,0xffffffff82000c0c,0xffffffff82073d88);
+  }
+  if (0xb < (param_2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff82073ce8,0x17e,0,0xffffffff8204c1e8,param_2,0xc);
+  }
+  if (*(char *)(((int)param_2 + 2) * 0x38 + iVar1) == '\0') {
+    bVar3 = false;
+  }
+  else {
+    puVar2 = (undefined4 *)Session_GetPlayerAddr(auStack_30,iVar1,param_2);
+    local_40 = *puVar2;
+    local_3c = puVar2[1];
+    local_38 = puVar2[2];
+    local_34 = puVar2[3];
+    iVar1 = NET_GetConnectionStatus(&local_40);
+    bVar3 = iVar1 == 2;
+  }
+  return bVar3;
 }
 
 
 // 08254EF98  CL_HasConnectionFailed  (client_mp/cl_voice.cpp:394)
 
-void CL_HasConnectionFailed(void)
+bool CL_HasConnectionFailed(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  undefined4 *puVar2;
+  bool bVar3;
+  undefined4 local_50;
+  undefined4 local_4c;
+  undefined4 local_48;
+  undefined4 local_44;
+  undefined1 auStack_40 [64];
+  
+  iVar1 = FUN_82c7e528();
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff82073ce8,0x18e,0,0xffffffff82000c0c,0xffffffff82073d88);
+  }
+  if (0xb < (param_2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff82073ce8,399,0,0xffffffff8204c1e8,param_2,0xc);
+  }
+  if (*(char *)(((int)param_2 + 2) * 0x38 + iVar1) == '\0') {
+    MyAssertHandler(0xffffffff82073ce8,400,0,0xffffffff82000c0c,0xffffffff820741cc);
+  }
+  if (DAT_84706d78 == 0) {
+    MyAssertHandler(0xffffffff82050ca0,0x1a6,0,0xffffffff82000c0c,0xffffffff82050cfc);
+  }
+  if (*(char *)(DAT_84706d78 + 0x10) == '\0') {
+    puVar2 = (undefined4 *)Session_GetPlayerAddr(auStack_40,iVar1,param_2);
+    local_50 = *puVar2;
+    local_4c = puVar2[1];
+    local_48 = puVar2[2];
+    local_44 = puVar2[3];
+    iVar1 = NET_GetConnectionStatus(&local_50);
+    bVar3 = iVar1 == 3;
+  }
+  else {
+    bVar3 = false;
+  }
+  return bVar3;
 }
 
 
 // 082550010  CL_RebuildConnectionToClient  (client_mp/cl_voice.cpp:413)
 
-void CL_RebuildConnectionToClient(void)
+undefined8
+CL_RebuildConnectionToClient
+          (undefined8 param_1,ulonglong param_2,undefined8 param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  byte bVar1;
+  byte bVar2;
+  undefined4 *puVar4;
+  undefined8 *puVar5;
+  undefined8 uVar3;
+  int iVar6;
+  undefined4 *puVar7;
+  char cVar8;
+  undefined1 *_Src;
+  byte *pbVar9;
+  byte *pbVar10;
+  undefined4 local_d0;
+  undefined2 local_cc [6];
+  undefined4 local_c0;
+  undefined4 local_bc;
+  undefined4 local_b8;
+  undefined4 local_b4;
+  undefined1 auStack_b0 [8];
+  byte local_a8 [56];
+  undefined1 auStack_70 [16];
+  byte local_60 [8];
+  undefined8 local_58;
+  undefined8 local_50;
+  undefined8 local_48;
+  undefined4 local_40;
+  byte abStack_3c [60];
+  
+  puVar4 = (undefined4 *)FUN_82c7e524();
+  puVar5 = (undefined8 *)Session_GetPlayerAddr(auStack_70,puVar4,param_4);
+  local_c0 = *(undefined4 *)puVar5;
+  local_bc = *(undefined4 *)((int)puVar5 + 4);
+  local_b8 = *(undefined4 *)(puVar5 + 1);
+  local_b4 = *(undefined4 *)((int)puVar5 + 0xc);
+  uVar3 = NET_AdrToString(*puVar5,puVar5[1]);
+  Com_Printf(0x10,0xffffffff820746a8,*puVar4,param_4,
+             *(undefined8 *)(puVar4 + (int)param_4 * 0xe + 0x1e),uVar3);
+  memcpy(auStack_b0,puVar4 + 5,0x3c);
+  puVar7 = &DAT_830f3f38;
+  iVar6 = Party_InParty(0xffffffff830f3f38);
+  if (iVar6 == 0) {
+    puVar7 = (undefined4 *)Lobby_GetPartyData();
+  }
+  if (1 < (param_2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff8200b010,0x54f,0,0xffffffff82000ff8,param_2,2);
+  }
+  if ((int)(&DAT_830d7764)[(int)param_2 * 0x77] < 0xb) {
+    _Src = (undefined1 *)
+           ((int)puVar7 + (int)((param_4 + (param_4 & 0x7fffffff) * 2 & 0xffffffff) << 7) + 0x230);
+  }
+  else {
+    _Src = &DAT_83040cf8 + (int)((param_4 + (param_4 & 0x1fffffff) * 8 & 0xffffffff) << 2);
+  }
+  memcpy(local_a8,_Src,0x24);
+  pbVar10 = local_60;
+  pbVar9 = local_a8;
+  local_58 = 0;
+  local_50 = 0;
+  local_48 = 0;
+  local_40 = 0;
+  do {
+    bVar1 = *pbVar10;
+    bVar2 = *pbVar9;
+    if ((ulonglong)bVar1 - (ulonglong)bVar2 != 0) break;
+    pbVar10 = pbVar10 + 1;
+    pbVar9 = pbVar9 + 1;
+  } while (pbVar10 != abStack_3c);
+  if ((int)((ulonglong)bVar1 - (ulonglong)bVar2) == 0) {
+    Com_Printf(0x10,0xffffffff82074650,param_4);
+    uVar3 = 0;
+  }
+  else {
+    NET_UnregisterAddr(&local_c0);
+    cVar8 = Xenon_RegisterRemoteXenon(auStack_b0,&local_d0,local_cc);
+    if (cVar8 == '\0') {
+      CL_UpdateFailedVoiceConnectivityBitsForRemoteUser(puVar4,param_3,param_4);
+      Com_Printf(0x10,0xffffffff82074610);
+      uVar3 = 0;
+    }
+    else {
+      iVar6 = NET_InAddrIsLoopback(&local_d0);
+      if (iVar6 == 0) {
+        if (local_d0 == 0) {
+          MyAssertHandler(0xffffffff82073ce8,0x1d4,0,0xffffffff82000c0c,0xffffffff820745b0);
+        }
+        XNetConnect(local_d0);
+        Com_Printf(0x10,0xffffffff82074560,local_d0._0_1_,local_d0._1_1_,local_d0._2_1_,
+                   (undefined1)local_d0);
+        Session_UpdateSplitscreenMembersInAddr(puVar4,param_4,&local_d0,local_cc[0]);
+        uVar3 = 1;
+      }
+      else {
+        Com_Printf(0x10,0xffffffff820745c8);
+        uVar3 = 0;
+      }
+    }
+  }
+  return uVar3;
 }
 
 
@@ -321,11 +634,9 @@ void CL_SendVoiceTestPackets(undefined8 param_1,undefined8 param_2,longlong para
           else {
             cVar11 = Session_IsUserRegistered(lVar2,uVar4);
             if (cVar11 == '\0') {
-                    /* WARNING: Subroutine does not return */
               MyAssertHandler(0xffffffff82073ce8,0x215,0,0xffffffff82000c0c,0xffffffff82073df4);
             }
             if (iVar6 == iVar5) {
-                    /* WARNING: Subroutine does not return */
               MyAssertHandler(0xffffffff82073ce8,0x217,0,0xffffffff82074818,uVar4,uVar3);
             }
             lVar14 = 0;
@@ -338,7 +649,6 @@ void CL_SendVoiceTestPackets(undefined8 param_1,undefined8 param_2,longlong para
               local_98 = puVar7[1];
               iVar8 = NET_IsLocalAddress(*puVar7,puVar7[1]);
               if (iVar8 != 0) {
-                    /* WARNING: Subroutine does not return */
                 MyAssertHandler(0xffffffff82073ce8,0x21f,0,0xffffffff82000c0c,0xffffffff820747f8);
               }
             }
@@ -400,98 +710,103 @@ void CL_SendVoiceTestPackets(undefined8 param_1,undefined8 param_2,longlong para
 
 // 0825506A8  CL_SendPeerVoiceData_Real  (client_mp/cl_voice.cpp:605)
 
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
+
 undefined8
 CL_SendPeerVoiceData_Real
           (undefined8 param_1,ulonglong param_2,undefined8 param_3,undefined8 param_4,int param_5,
           ulonglong param_6)
 
 {
-  int iVar1;
-  undefined8 uVar2;
+  undefined4 uVar1;
+  int iVar2;
   undefined8 uVar3;
-  char cVar8;
-  undefined8 *puVar6;
-  int iVar7;
   undefined8 uVar4;
+  char cVar9;
+  undefined8 *puVar7;
+  int iVar8;
   undefined8 uVar5;
-  undefined8 local_70;
+  undefined8 uVar6;
+  char cStack_6c;
+  char cStack_6b;
+  char cStack_6a;
+  char cStack_69;
   undefined8 local_68;
   undefined1 auStack_60 [96];
   
-  uVar2 = FUN_82c7e514();
-  local_70 = 0;
+  uVar3 = FUN_82c7e514();
   local_68 = 0;
-  iVar7 = (int)param_4;
-  if ((iVar7 < 0) || (0xb < iVar7)) {
-                    /* WARNING: Subroutine does not return */
+  iVar8 = (int)param_4;
+  if ((iVar8 < 0) || (0xb < iVar8)) {
     MyAssertHandler(0xffffffff82073ce8,0x269,0,0xffffffff82074b30,0xffffffff82074b0c,param_4);
   }
-  uVar3 = CL_ControllerIndexFromClientNum(param_2);
-  cVar8 = Live_IsSignedIn();
-  if (cVar8 == '\0') {
-                    /* WARNING: Subroutine does not return */
+  uVar4 = CL_ControllerIndexFromClientNum(param_2);
+  cVar9 = Live_IsSignedIn();
+  if (cVar9 == '\0') {
     MyAssertHandler(0xffffffff82073ce8,0x26d,0,0xffffffff82000c0c,0xffffffff82074ae4);
   }
-  uVar3 = Live_GetOurClientNum(uVar3,uVar2);
-  if ((int)uVar3 == iVar7) {
-                    /* WARNING: Subroutine does not return */
+  uVar4 = Live_GetOurClientNum(uVar4,uVar3);
+  if ((int)uVar4 == iVar8) {
     MyAssertHandler(0xffffffff82073ce8,0x270,0,0xffffffff82074b30,0xffffffff82074ac8,param_4);
   }
   if (1 < (param_2 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8206cf30,0x5c,0,0xffffffff82000ff8,param_2,2);
   }
-  iVar1 = (int)param_2 * 0x1b4;
-  cVar8 = IsServerRunning();
-  iVar7 = DAT_84706d50;
-  if (cVar8 != '\0') {
-    iVar7 = DAT_84706d4c;
+  iVar2 = (int)param_2 * 0x1b4;
+  cVar9 = IsServerRunning();
+  iVar8 = DAT_84706d50;
+  if (cVar9 != '\0') {
+    iVar8 = DAT_84706d4c;
   }
-  if ((*(int *)(iVar7 + 0x10) < *(int *)(&DAT_830dc6ec + iVar1)) && ((param_6 & 0xff) != 0)) {
+  if ((*(int *)(iVar8 + 0x10) < *(int *)(&DAT_830dc6ec + iVar2)) && ((param_6 & 0xff) != 0)) {
     if (*(char *)(DAT_84706d68 + 0x10) != '\0') {
       Com_Printf(0xe,0xffffffff82074a70,param_4);
     }
 LAB_82550834:
-    uVar2 = 1;
+    uVar3 = 1;
   }
   else {
-    *(int *)(&DAT_830dc6ec + iVar1) = *(int *)(&DAT_830dc6ec + iVar1) + 1;
-    cVar8 = Session_IsUserRegistered(uVar2,param_4);
-    if (cVar8 == '\0') {
+    *(int *)(&DAT_830dc6ec + iVar2) = *(int *)(&DAT_830dc6ec + iVar2) + 1;
+    cVar9 = Session_IsUserRegistered(uVar3,param_4);
+    if (cVar9 == '\0') {
       Com_Printf(0xe,0xffffffff82074a38);
     }
     else {
-      puVar6 = (undefined8 *)Session_GetPlayerAddr(auStack_60,uVar2,param_4);
-      local_70 = *puVar6;
-      local_68 = puVar6[1];
-      iVar7 = NET_IsLocalAddress(*puVar6,puVar6[1]);
-      if ((iVar7 == 0) && (iVar7 = NET_InAddrIsLoopback((int)&local_70 + 4), iVar7 == 0)) {
-        if ((local_70._4_1_ == '\0') &&
-           (((local_70._5_1_ == '\0' && (local_70._6_1_ == '\0')) && ((char)local_70 == '\0')))) {
+      puVar7 = (undefined8 *)Session_GetPlayerAddr(auStack_60,uVar3,param_4);
+      uVar1 = *(undefined4 *)((int)puVar7 + 4);
+      uVar6 = *puVar7;
+      local_68 = puVar7[1];
+      iVar8 = NET_IsLocalAddress(*puVar7,puVar7[1]);
+      if ((iVar8 == 0) && (iVar8 = NET_InAddrIsLoopback(&cStack_6c), iVar8 == 0)) {
+        cStack_6c = (char)((uint)uVar1 >> 0x18);
+        cStack_69 = (char)uVar1;
+        cStack_6a = (char)((uint)uVar1 >> 8);
+        cStack_6b = (char)((uint)uVar1 >> 0x10);
+        if ((cStack_6c == '\0') &&
+           (((cStack_6b == '\0' && (cStack_6a == '\0')) && (cStack_69 == '\0')))) {
           Com_Printf(0xe,0xffffffff82074a0c,param_4);
           return 0;
         }
         if (*(char *)(DAT_84706d68 + 0x10) != '\0') {
-          Com_Printf(0xe,0xffffffff820749d8,local_70._4_1_,local_70._5_1_,local_70._6_1_,
-                     (char)local_70,local_68._0_2_,param_4);
+          Com_Printf(0xe,0xffffffff820749d8,cStack_6c,cStack_6b,cStack_6a,cStack_69,local_68._0_2_,
+                     param_4);
         }
-        iVar7 = NET_OutOfBandVoiceData
-                          (param_3,local_70,local_68,*(undefined4 *)(param_5 + 8),
+        iVar8 = NET_OutOfBandVoiceData
+                          (param_3,uVar6,local_68,*(undefined4 *)(param_5 + 8),
                            *(undefined4 *)(param_5 + 0x14),param_6);
-        if (iVar7 == 0) {
-          uVar4 = Session_GetXuid(uVar2,param_4);
-          uVar5 = NET_AdrToString(local_70,local_68);
-          Com_Printf(0x19,0xffffffff82074980,uVar5,uVar4);
-          cVar8 = CL_RebuildConnectionToClient(uVar2,param_2,uVar3,param_4);
-          if (cVar8 != '\0') {
-            puVar6 = (undefined8 *)Session_GetPlayerAddr(auStack_60,uVar2,param_4);
-            local_70 = *puVar6;
-            local_68 = puVar6[1];
-            iVar7 = NET_OutOfBandVoiceData
-                              (param_3,*puVar6,puVar6[1],*(undefined4 *)(param_5 + 8),
+        if (iVar8 == 0) {
+          uVar5 = Session_GetXuid(uVar3,param_4);
+          uVar6 = NET_AdrToString(uVar6,local_68);
+          Com_Printf(0x19,0xffffffff82074980,uVar6,uVar5);
+          cVar9 = CL_RebuildConnectionToClient(uVar3,param_2,uVar4,param_4);
+          if (cVar9 != '\0') {
+            puVar7 = (undefined8 *)Session_GetPlayerAddr(auStack_60,uVar3,param_4);
+            local_68 = puVar7[1];
+            iVar8 = NET_OutOfBandVoiceData
+                              (param_3,*puVar7,puVar7[1],*(undefined4 *)(param_5 + 8),
                                *(undefined4 *)(param_5 + 0x14),param_6);
-            if (iVar7 == 0) {
-              CL_UpdateFailedVoiceConnectivityBitsForRemoteUser(uVar2,uVar3,param_4);
+            if (iVar8 == 0) {
+              CL_UpdateFailedVoiceConnectivityBitsForRemoteUser(uVar3,uVar4,param_4);
               Com_PrintWarning(0xe,0xffffffff82074938);
               return 0;
             }
@@ -500,29 +815,93 @@ LAB_82550834:
         goto LAB_82550834;
       }
     }
-    uVar2 = 0;
+    uVar3 = 0;
   }
-  return uVar2;
+  return uVar3;
 }
 
 
 // 082550A70  CL_SendPeerVoiceData  (client_mp/cl_voice.cpp:725)
 
-void CL_SendPeerVoiceData(void)
+undefined8
+CL_SendPeerVoiceData(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined8 uVar1;
+  undefined8 uVar2;
+  char cVar7;
+  int iVar5;
+  undefined4 *puVar6;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  undefined1 auStack_860 [8];
+  undefined4 local_858;
+  undefined4 local_84c;
+  undefined1 auStack_830 [2096];
+  
+  uVar2 = FUN_82c7e528();
+  cVar7 = CL_SendPeerVoiceData_Real();
+  if (cVar7 == '\0') {
+    cVar7 = Session_IsHost(uVar2,param_4);
+    if (cVar7 == '\0') {
+      puVar6 = &DAT_830f3f38;
+      iVar5 = Party_InParty(0xffffffff830f3f38);
+      if ((iVar5 != 0) ||
+         ((cVar7 = Lobby_IsInRunningLobby(), cVar7 != '\0' &&
+          (puVar6 = (undefined4 *)Lobby_GetPartyData(), puVar6 != (undefined4 *)0x0)))) {
+        uVar3 = va(0xffffffff8206e798,*(undefined4 *)(&DAT_00001694 + (int)puVar6),param_4);
+        uVar2 = *(undefined8 *)(puVar6 + 0x583);
+        uVar1 = *(undefined8 *)(puVar6 + 0x585);
+        uVar4 = NET_GetLocalNetIDFromLocalClientNum(param_2);
+        cVar7 = NET_OutOfBandPrint(uVar4,uVar2,uVar1,uVar3);
+        if (cVar7 == '\0') {
+          Com_PrintError(0xe,0xffffffff8206e730,param_4);
+          return 0;
+        }
+      }
+      iVar5 = CL_GetLocalClientConnectionState(param_2);
+      if (4 < iVar5) {
+        iVar5 = CL_GetLocalClientConnection(param_2);
+        MSG_Init(auStack_860,auStack_830,0x800);
+        MSG_WriteString(auStack_860,0xffffffff82074b48);
+        MSG_WriteByte(auStack_860,param_4);
+        NET_OutOfBandData(*(undefined4 *)(iVar5 + 0x40148),*(undefined8 *)(iVar5 + 0xc),
+                          *(undefined8 *)(iVar5 + 0x14),local_858,local_84c);
+      }
+    }
+    uVar2 = 0;
+  }
+  else {
+    uVar2 = 1;
+  }
+  return uVar2;
 }
 
 
 // 08254F0D8  CL_ServerIsTheOnlyWayToTalkToClient  (client_mp/cl_voice.cpp:781)
 
-void CL_ServerIsTheOnlyWayToTalkToClient(void)
+bool CL_ServerIsTheOnlyWayToTalkToClient(undefined8 param_1,uint param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined8 uVar1;
+  undefined8 uVar2;
+  char cVar5;
+  uint uVar3;
+  uint uVar4;
+  bool bVar6;
+  
+  uVar1 = FUN_82c7e52c();
+  uVar2 = Session_HostNum();
+  cVar5 = Session_IsUserRegistered(uVar1,uVar2);
+  if (cVar5 == '\0') {
+    bVar6 = false;
+  }
+  else {
+    uVar3 = Session_GetConnectivityBitsForClientAddress(uVar1,uVar2);
+    uVar4 = Session_GetConnectivityBitsForLocalClients(uVar1);
+    bVar6 = (param_2 & ~(uVar4 | uVar3)) == 0;
+  }
+  return bVar6;
 }
 
 
@@ -655,11 +1034,295 @@ ulonglong CL_FindGoodRouteForClientNum
 
 // 082550E00  CL_BuildRouteList  (client_mp/cl_voice.cpp:916)
 
-void CL_BuildRouteList(void)
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
+
+void CL_BuildRouteList(undefined8 param_1,undefined8 param_2,uint param_3,longlong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr();
+  uint uVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  int iVar4;
+  char cVar11;
+  undefined8 *puVar5;
+  int iVar6;
+  int iVar7;
+  uint uVar8;
+  uint uVar9;
+  int iVar10;
+  uint uVar12;
+  undefined8 *puVar13;
+  ulonglong uVar14;
+  longlong lVar15;
+  int iVar16;
+  longlong lVar17;
+  uint *puVar18;
+  int iVar19;
+  longlong lVar20;
+  int iVar21;
+  uint *puVar22;
+  uint *puVar23;
+  uint auStack_134 [13];
+  undefined1 auStack_100 [16];
+  undefined1 auStack_f0 [16];
+  undefined1 auStack_e0 [12];
+  uint uStack_d4;
+  uint local_d0 [52];
+  
+  iVar4 = __savegprlr();
+  puVar18 = &uStack_d4;
+  puVar22 = auStack_134;
+  uVar12 = 0;
+  lVar15 = 0;
+  lVar20 = 0;
+  uVar14 = 1;
+  puVar13 = (undefined8 *)(iVar4 + 0x78);
+  lVar17 = param_4;
+  do {
+    uVar9 = (uint)lVar20;
+    if ((param_3 != uVar9) &&
+       (cVar11 = CL_ShouldSendPeerVoiceData(iVar4,param_2,lVar20), cVar11 != '\0')) {
+      cVar11 = Session_IsUserRegistered(iVar4,lVar20);
+      if (cVar11 == '\0') {
+        MyAssertHandler("E:\\Jenkins\\workspace\\iw6_validate_code\\iw6\\code_source\\src\\client_mp\\cl_voice.cpp"
+                        ,0x3af,0,&DAT_82000c0c,0xffffffff82074eec);
+      }
+      puVar5 = (undefined8 *)Session_GetPlayerAddr(auStack_e0,iVar4,lVar20);
+      uVar3 = *puVar5;
+      iVar16 = 0;
+      auStack_134[0] = *(uint *)((int)puVar5 + 0xc);
+      uVar2 = puVar5[1];
+      if (0 < (int)uVar12) {
+        puVar23 = auStack_134;
+        do {
+          puVar23 = puVar23 + 1;
+          puVar5 = (undefined8 *)Session_GetPlayerAddr(auStack_f0,iVar4,*puVar23);
+          iVar6 = NET_CompareIPAdr(uVar3,uVar2,*puVar5,puVar5[1]);
+          if (iVar6 != 0) {
+            if (iVar16 < (int)uVar12) goto LAB_82551098;
+            break;
+          }
+          iVar16 = iVar16 + 1;
+        } while (iVar16 < (int)uVar12);
+      }
+      iVar6 = 0;
+      iVar16 = (int)lVar15;
+      if (0 < iVar16) {
+        puVar23 = local_d0;
+        do {
+          puVar5 = (undefined8 *)Session_GetPlayerAddr(auStack_100,iVar4,*puVar23);
+          iVar7 = NET_CompareIPAdr(uVar3,uVar2,*puVar5,puVar5[1]);
+          if (iVar7 != 0) {
+            if (iVar6 < iVar16) goto LAB_82551098;
+            break;
+          }
+          iVar6 = iVar6 + 1;
+          puVar23 = puVar23 + 1;
+        } while (iVar6 < iVar16);
+      }
+      if (*(char *)(DAT_84706d68 + 0x10) != '\0') {
+        Com_Printf(0xe,0xffffffff82074f1c,lVar20,*puVar13);
+      }
+      cVar11 = Session_IsHost(iVar4,param_3);
+      if (((cVar11 == '\0') && (cVar11 = Session_IsHost(iVar4,lVar20), cVar11 == '\0')) &&
+         ((cVar11 = Session_IsUserRegistered(iVar4,lVar20), cVar11 == '\0' ||
+          (uVar8 = Session_GetClientVoiceConnectivity(iVar4,lVar20),
+          (uVar8 & 1 << (param_3 & 0x3f)) == 0)))) {
+        puVar18 = puVar18 + 1;
+        *puVar18 = uVar9;
+        lVar15 = lVar15 + 1;
+      }
+      else {
+        if (0xb < uVar12) {
+          MyAssertHandler("E:\\Jenkins\\workspace\\iw6_validate_code\\iw6\\code_source\\src\\client_mp\\cl_voice.cpp"
+                          ,0x3ce,0,0xffffffff82074f40,uVar12,0xc);
+        }
+        uVar8 = *(uint *)lVar17;
+        uVar12 = uVar12 + 1;
+        puVar22 = puVar22 + 1;
+        *puVar22 = uVar9;
+        *(uint *)lVar17 = (uint)uVar14 | uVar8;
+      }
+    }
+LAB_82551098:
+    lVar20 = lVar20 + 1;
+    puVar13 = puVar13 + 7;
+    lVar17 = lVar17 + 4;
+    uVar14 = (uVar14 & 0x7fffffff) << 1 | uVar14 >> 0x1f;
+  } while ((int)lVar20 < 0xc);
+  iVar16 = (int)param_4;
+  if (0 < (int)lVar15) {
+    puVar22 = auStack_134 + uVar12;
+    puVar18 = local_d0;
+    do {
+      uVar9 = *puVar18;
+      uVar8 = CL_FindGoodRouteForClientNum(iVar4,param_3,param_4,uVar9);
+      if (((int)uVar8 < 0) || (*(char *)((uVar8 + 2) * 0x38 + iVar4) == '\0')) {
+        Com_Printf(0xe,0xffffffff82074e60,uVar9);
+        puVar22 = puVar22 + 1;
+        *puVar22 = uVar9;
+        uVar12 = uVar12 + 1;
+        *(uint *)(uVar9 * 4 + iVar16) = 1 << (uVar9 & 0x3f) | *(uint *)(uVar9 * 4 + iVar16);
+      }
+      else {
+        if (0xb < uVar8) {
+          MyAssertHandler("E:\\Jenkins\\workspace\\iw6_validate_code\\iw6\\code_source\\src\\client_mp\\cl_voice.cpp"
+                          ,999,0,0xffffffff82074eac,uVar8,0xc);
+        }
+        if (uVar8 == param_3) {
+          MyAssertHandler("E:\\Jenkins\\workspace\\iw6_validate_code\\iw6\\code_source\\src\\client_mp\\cl_voice.cpp"
+                          ,1000,0,&DAT_82000c0c,0xffffffff82074e38);
+        }
+        if (*(char *)(DAT_84706d68 + 0x10) != '\0') {
+          Com_Printf(0xe,0xffffffff82074dd0,*(undefined8 *)(uVar9 * 0x38 + iVar4 + 0x78),uVar9,
+                     *(undefined8 *)(uVar8 * 0x38 + iVar4 + 0x78),uVar8);
+        }
+        uVar1 = *(uint *)(uVar8 * 4 + iVar16);
+        if (uVar1 == 0) {
+          puVar22[1] = uVar8;
+          uVar12 = uVar12 + 1;
+          puVar22 = puVar22 + 1;
+        }
+        *(uint *)(uVar8 * 4 + iVar16) = 1 << (uVar9 & 0x3f) | uVar1;
+      }
+      lVar15 = lVar15 + -1;
+      puVar18 = puVar18 + 1;
+    } while (lVar15 != 0);
+  }
+  cVar11 = Session_IsHost(iVar4,param_3);
+  iVar6 = (-(uint)(cVar11 != '\0') & 0xfffffffa) + 8;
+  if (iVar6 < (int)uVar12) {
+    iVar7 = 0;
+    iVar10 = 0;
+    if (0 < (int)uVar12) {
+      puVar22 = auStack_134 + uVar12 + 1;
+      puVar18 = auStack_134 + 1;
+      do {
+        if (((int)uVar12 <= iVar6) || (0xb < iVar10)) break;
+        uVar9 = *puVar18;
+        iVar10 = iVar10 + 1;
+        if ((uVar9 == 0) || (uVar8 = *(uint *)(uVar9 * 4 + iVar16), (uVar8 - 1 & uVar8) != 0)) {
+LAB_825513c4:
+          iVar7 = iVar7 + 1;
+          puVar18 = puVar18 + 1;
+        }
+        else {
+          uVar8 = CL_FindGoodRouteForClientNum(iVar4,param_3,param_4,uVar9);
+          if ((int)uVar8 < 0) {
+            Com_Printf(0xe,0xffffffff82074da0,uVar9);
+            goto LAB_825513c4;
+          }
+          if (0xb < uVar8) {
+            MyAssertHandler("E:\\Jenkins\\workspace\\iw6_validate_code\\iw6\\code_source\\src\\client_mp\\cl_voice.cpp"
+                            ,0x40b,0,
+                            "clientWhoCanRelay doesn\'t index MAX_CLIENTS\n\t%i not in [0, %i)",
+                            uVar8,0xc);
+          }
+          cVar11 = Session_IsUserRegistered(iVar4,uVar8);
+          if (cVar11 == '\0') {
+            MyAssertHandler("E:\\Jenkins\\workspace\\iw6_validate_code\\iw6\\code_source\\src\\client_mp\\cl_voice.cpp"
+                            ,0x40c,0,&DAT_82000c0c,0xffffffff82074d44);
+          }
+          if (((uVar8 == param_3) || (uVar8 == uVar9)) ||
+             (iVar21 = uVar8 * 4, *(int *)(iVar21 + iVar16) == 0)) goto LAB_825513c4;
+          if (*(char *)(DAT_84706d68 + 0x10) != '\0') {
+            Com_Printf(0xe,0xffffffff82074d7c,uVar8,uVar9);
+          }
+          puVar22 = puVar22 + -1;
+          uVar8 = *puVar22;
+          uVar12 = uVar12 - 1;
+          *(uint *)(iVar21 + iVar16) = 1 << (uVar9 & 0x3f) | *(uint *)(iVar21 + iVar16);
+          *(undefined4 *)(uVar9 * 4 + iVar16) = 0;
+          *puVar18 = uVar8;
+        }
+      } while (iVar7 < (int)uVar12);
+    }
+    iVar7 = 0;
+    iVar10 = 0;
+    if (0 < (int)uVar12) {
+      puVar22 = auStack_134 + uVar12 + 1;
+      puVar18 = auStack_134 + 1;
+      do {
+        if (((int)uVar12 <= iVar6) || (0xb < iVar10)) break;
+        iVar21 = *puVar18 * 4;
+        iVar10 = iVar10 + 1;
+        uVar14 = (((ulonglong)(*(uint *)(iVar21 + iVar16) >> 0x10) * 0x8000400020001 >> 3 &
+                  0x1111111111111111) +
+                 (((ulonglong)*(uint *)(iVar21 + iVar16) & 0xffffffff0000ffff) * 0x8000400020001 >>
+                  3 & 0x1111111111111111)) % 0xfff;
+        if (((uint)((longlong)uVar14 >> 4) & 0xf) + ((uint)uVar14 & 0xf) + (int)(uVar14 >> 8) < 3) {
+          uVar9 = CL_FindGoodRouteForClientList(iVar4,param_3,param_4);
+          if (0xb < uVar9) {
+            MyAssertHandler("E:\\Jenkins\\workspace\\iw6_validate_code\\iw6\\code_source\\src\\client_mp\\cl_voice.cpp"
+                            ,0x432,0,
+                            "clientWhoCanRelay doesn\'t index MAX_CLIENTS\n\t%i not in [0, %i)",
+                            uVar9,0xc);
+          }
+          if (*(char *)((uVar9 + 2) * 0x38 + iVar4) == '\0') {
+            MyAssertHandler("E:\\Jenkins\\workspace\\iw6_validate_code\\iw6\\code_source\\src\\client_mp\\cl_voice.cpp"
+                            ,0x433,0,&DAT_82000c0c,0xffffffff82074cd4);
+          }
+          if ((uVar9 == param_3) || (iVar19 = uVar9 * 4, *(int *)(iVar19 + iVar16) == 0))
+          goto LAB_8255160c;
+          if (*(char *)(DAT_84706d68 + 0x10) != '\0') {
+            Com_Printf(0xe,0xffffffff82074d14,uVar9);
+            lVar17 = 0;
+            uVar14 = 1;
+            do {
+              if (((uint)uVar14 & *(uint *)(iVar21 + iVar16)) != 0) {
+                Com_Printf(0xe,0xffffffff82074d08,lVar17);
+              }
+              lVar17 = lVar17 + 1;
+              uVar14 = (uVar14 & 0x7fffffff) << 1 | uVar14 >> 0x1f;
+            } while ((int)lVar17 < 0xc);
+            Com_Printf(0xe,0xffffffff820173ec);
+          }
+          uVar12 = uVar12 - 1;
+          puVar22 = puVar22 + -1;
+          uVar9 = *puVar22;
+          *(uint *)(iVar19 + iVar16) = *(uint *)(iVar21 + iVar16) | *(uint *)(iVar19 + iVar16);
+          *(undefined4 *)(iVar21 + iVar16) = 0;
+          *puVar18 = uVar9;
+        }
+        else {
+LAB_8255160c:
+          iVar7 = iVar7 + 1;
+          puVar18 = puVar18 + 1;
+        }
+      } while (iVar7 < (int)uVar12);
+    }
+    cVar11 = Session_IsHost(iVar4,param_3);
+    if ((cVar11 == '\0') && (iVar6 < (int)uVar12)) {
+      puVar22 = auStack_134 + uVar12;
+      do {
+        if (0xb < uVar12 - 1) {
+          MyAssertHandler("E:\\Jenkins\\workspace\\iw6_validate_code\\iw6\\code_source\\src\\client_mp\\cl_voice.cpp"
+                          ,0x455,0,0xffffffff82074b54,uVar12 - 1,0xc);
+        }
+        uVar9 = *puVar22;
+        if (0xb < uVar9) {
+          MyAssertHandler("E:\\Jenkins\\workspace\\iw6_validate_code\\iw6\\code_source\\src\\client_mp\\cl_voice.cpp"
+                          ,0x456,0,0xffffffff82074b98,uVar9,0xc);
+        }
+        if (*(char *)(DAT_84706d68 + 0x10) != '\0') {
+          Com_Printf(0xe,0xffffffff82074bf0,uVar12,uVar9);
+        }
+        iVar7 = uVar9 * 4;
+        uVar9 = Session_HostNum(iVar4);
+        if ((1 << (uVar9 & 0x3f) & *(uint *)(iVar7 + iVar16)) != 0) {
+          MyAssertHandler("E:\\Jenkins\\workspace\\iw6_validate_code\\iw6\\code_source\\src\\client_mp\\cl_voice.cpp"
+                          ,0x45e,0,&DAT_82000c0c,0xffffffff82074c70);
+        }
+        iVar10 = Session_HostNum(iVar4);
+        uVar12 = uVar12 - 1;
+        puVar22 = puVar22 + -1;
+        *(uint *)(iVar10 * 4 + iVar16) = *(uint *)(iVar10 * 4 + iVar16) | *(uint *)(iVar7 + iVar16);
+        *(undefined4 *)(iVar7 + iVar16) = 0;
+      } while (iVar6 < (int)uVar12);
+    }
+  }
+  __restgprlr();
+  return;
 }
 
 
@@ -668,18 +1331,296 @@ void CL_BuildRouteList(void)
 void CL_WriteVoicePacket(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr();
+  uint uVar1;
+  uint uVar5;
+  char cVar8;
+  int iVar6;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  int iVar7;
+  undefined8 uVar9;
+  byte *pbVar10;
+  undefined8 *puVar12;
+  ulonglong uVar11;
+  uint uVar13;
+  uint *puVar14;
+  undefined8 uVar15;
+  undefined8 uVar16;
+  ulonglong uVar17;
+  undefined *puVar18;
+  longlong lVar19;
+  int iVar20;
+  longlong lVar21;
+  uint local_908;
+  undefined *local_904;
+  undefined1 auStack_900 [20];
+  undefined4 local_8ec;
+  undefined8 uStack_8d8;
+  uint local_8d0 [12];
+  undefined1 auStack_8a0 [2208];
+  
+  uVar5 = __savegprlr();
+  if (1 < uVar5) {
+    MyAssertHandler(0xffffffff8200b010,0x54f,0,0xffffffff82000ff8,uVar5,2);
+  }
+  iVar7 = (&DAT_830d7764)[uVar5 * 0x77];
+  cVar8 = Lobby_IsInRunningLobby();
+  if (((cVar8 != '\0') || (iVar6 = Party_InParty(0xffffffff830f3f38), iVar6 != 0)) || (2 < iVar7)) {
+    uVar2 = Live_GetCurrentSession();
+    uVar3 = Session_HostNum();
+    if (1 < uVar5) {
+      MyAssertHandler(0xffffffff8206cf30,0x5c,0,0xffffffff82000ff8,uVar5,2);
+    }
+    uVar4 = CL_ControllerIndexFromClientNum(uVar5);
+    cVar8 = Live_IsSignedIn();
+    if (cVar8 == '\0') {
+      Com_PrintWarning(0xe,0xffffffff82075178);
+      __restgprlr();
+      return;
+    }
+    uVar4 = Live_GetOurClientNum(uVar4,uVar2);
+    iVar7 = (int)uVar4;
+    if (iVar7 < 0) {
+      Com_PrintWarning(0xe,0xffffffff82075138);
+      __restgprlr();
+      return;
+    }
+    if (0xb < iVar7) {
+      MyAssertHandler(0xffffffff82073ce8,0x4ab,0,0xffffffff8207510c,0xffffffff82075124,uVar4);
+    }
+    cVar8 = Session_IsUserRegistered(uVar2,uVar4);
+    local_904 = &DAT_82000c0c;
+    if (cVar8 == '\0') {
+      MyAssertHandler(0xffffffff82073ce8,0x4ac,0,0xffffffff82000c0c,0xffffffff82073df4);
+    }
+    cVar8 = Session_IsHost(uVar2,uVar4);
+    if (cVar8 == '\0') {
+      if (-1 < (int)uVar3) {
+        uVar15 = Session_GetConnectivityBitsForClientAddress(uVar2,uVar3);
+        Session_AddClientVoiceConnectivity(uVar2,uVar4,uVar15);
+      }
+      uVar15 = Session_GetConnectivityBitsForLocalClients(uVar2);
+      Session_AddClientVoiceConnectivity(uVar2,uVar4,uVar15);
+      if ((-1 < (int)uVar3) && (cVar8 = Session_IsUserRegistered(uVar2,uVar3), cVar8 != '\0')) {
+        Session_SetClientVoiceConnectivity(uVar2,uVar3,0xfff);
+      }
+    }
+    else if (((*(char *)(DAT_83cda9e0 + 0x10) == '\0') && (DAT_830f560c == 0)) &&
+            (cVar8 = Lobby_AreWeHost(), cVar8 == '\0')) {
+      Com_Printf(0xe,0xffffffff820750b8);
+      uVar15 = 0xffffffff82002ee0;
+      uVar3 = uVar15;
+      if (DAT_830f560c == 0) {
+        uVar3 = 0xffffffff820750b0;
+      }
+      uVar16 = uVar15;
+      if (DAT_830f5614 == 0) {
+        uVar16 = 0xffffffff820750b0;
+      }
+      iVar6 = Party_IsRunning(0xffffffff830f3f38);
+      uVar9 = uVar15;
+      if (iVar6 == 0) {
+        uVar9 = 0xffffffff820750a8;
+      }
+      Com_Printf(0xe,0xffffffff82075080,uVar9,uVar16,uVar3);
+      cVar8 = Lobby_AreWeHost();
+      uVar3 = uVar15;
+      if (cVar8 == '\0') {
+        uVar3 = 0xffffffff820750b0;
+      }
+      cVar8 = Lobby_IsInLobby();
+      uVar16 = 0xffffffff820750b0;
+      if (cVar8 != '\0') {
+        uVar16 = uVar15;
+      }
+      Lobby_GetPartyData();
+      iVar6 = Party_IsRunning();
+      if (iVar6 == 0) {
+        uVar15 = 0xffffffff820750a8;
+      }
+      Com_Printf(0xe,0xffffffff82075058,uVar15,uVar16,uVar3);
+      MyAssertHandler(0xffffffff82073ce8,0x4bc,0,0xffffffff82075008);
+    }
+    puVar12 = &uStack_8d8;
+    lVar21 = 6;
+    do {
+      puVar12 = puVar12 + 1;
+      *puVar12 = 0;
+      lVar21 = lVar21 + -1;
+    } while (lVar21 != 0);
+    CL_BuildRouteList(uVar2,uVar5,uVar4,local_8d0);
+    uVar3 = CL_ControllerIndexFromClientNum(uVar5);
+    iVar6 = Voice_GetTalkingCount(uVar2,uVar3);
+    uVar11 = (ulonglong)(uint)(&DAT_830dc6e4)[uVar5 * 0x6d];
+    uVar13 = 0;
+    if (0 < (int)(&DAT_830dc6e4)[uVar5 * 0x6d]) {
+      pbVar10 = &DAT_830dc541 + uVar5 * 0x1b4;
+      do {
+        if (((*pbVar10 & 1) == 0) || ((*(char *)(DAT_84706d64 + 0x10) == '\0' && (iVar6 < 3)))) {
+          uVar13 = uVar13 + 1;
+        }
+        pbVar10 = pbVar10 + 0x2a;
+        uVar11 = uVar11 - 1;
+      } while (uVar11 != 0);
+      if (uVar13 != 0) {
+        lVar21 = 0;
+        uVar11 = 1;
+        puVar14 = local_8d0;
+        do {
+          uVar1 = *puVar14;
+          if (uVar1 != 0) {
+            if ((int)lVar21 == iVar7) {
+              MyAssertHandler("E:\\Jenkins\\workspace\\iw6_validate_code\\iw6\\code_source\\src\\client_mp\\cl_voice.cpp"
+                              ,0x4f6,0,local_904,0xffffffff82074f7c);
+            }
+            if (*(char *)(DAT_84706d68 + 0x10) != '\0') {
+              Com_Printf(0xe,0xffffffff82074f94,lVar21);
+              if (uVar1 != (uint)uVar11) {
+                uVar3 = 0xffffffff82074fb8;
+                if ((uVar1 & (uint)uVar11) == 0) {
+                  uVar3 = 0xffffffff82074fc8;
+                }
+                Com_Printf(0xe,0xffffffff82074fd4,uVar3);
+                lVar19 = 0;
+                uVar17 = 1;
+                do {
+                  if (((int)lVar21 != (int)lVar19) && ((uVar1 & (uint)uVar17) != 0)) {
+                    Com_Printf(0xe,0xffffffff82074ff4,lVar19);
+                  }
+                  lVar19 = lVar19 + 1;
+                  uVar17 = (uVar17 & 0x7fffffff) << 1 | uVar17 >> 0x1f;
+                } while ((int)lVar19 < 0xc);
+              }
+              Com_Printf(0xe,0xffffffff820173ec);
+            }
+            MSG_Init(auStack_900,auStack_8a0,0x800);
+            MSG_WriteString(auStack_900,0xffffffff8201f808);
+            MSG_WriteByte(auStack_900,iVar7);
+            local_908 = uVar1;
+            MSG_WriteData(auStack_900,&local_908,4);
+            MSG_WriteByte(auStack_900,uVar13 & 0xff);
+            iVar20 = 0;
+            puVar18 = &DAT_830dc540 + uVar5 * 0x1b4;
+            if (0 < (int)(&DAT_830dc6e4)[uVar5 * 0x6d]) {
+              do {
+                if (((puVar18[1] & 1) == 0) ||
+                   ((*(char *)(DAT_84706d64 + 0x10) == '\0' && (iVar6 < 3)))) {
+                  MSG_WriteData(auStack_900,puVar18,0x2a);
+                }
+                iVar20 = iVar20 + 1;
+                puVar18 = puVar18 + 0x2a;
+              } while (iVar20 < (int)(&DAT_830dc6e4)[uVar5 * 0x6d]);
+            }
+            uVar3 = CL_GetLocalClientSock(uVar5,10);
+            CL_SendPeerVoiceData((int)uVar2,uVar5,uVar3,lVar21,auStack_900,1);
+            if (*(char *)(DAT_8303f7f4 + 0x10) != '\0') {
+              Com_Printf(0xe,0xffffffff82074ffc,local_8ec);
+            }
+          }
+          lVar21 = lVar21 + 1;
+          puVar14 = puVar14 + 1;
+          uVar11 = (uVar11 & 0x7fffffff) << 1 | uVar11 >> 0x1f;
+        } while ((int)lVar21 < 0xc);
+      }
+    }
+  }
+  __restgprlr();
+  return;
 }
 
 
 // 082551DA0  CL_VoiceConnectionTestPacket  (client_mp/cl_voice.cpp:1360)
 
-void CL_VoiceConnectionTestPacket(void)
+void CL_VoiceConnectionTestPacket
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  byte bVar1;
+  byte bVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  longlong lVar5;
+  undefined4 *puVar9;
+  char cVar11;
+  longlong lVar6;
+  int iVar10;
+  undefined8 uVar7;
+  ulonglong uVar8;
+  byte *pbVar12;
+  byte *pbVar13;
+  uint uVar14;
+  undefined8 local_90 [2];
+  undefined1 auStack_80 [128];
+  
+  uVar3 = FUN_82c7e520();
+  MSG_ReadData(param_2,local_90,8);
+  uVar4 = MSG_ReadByte(param_2);
+  lVar5 = MSG_ReadInt64(param_2);
+  if (*(int *)param_2 == 0) {
+    uVar14 = (uint)uVar4;
+    if (((int)uVar14 < 0) || (0xb < (int)uVar14)) {
+      Com_Printf(0xe,0xffffffff820751a8,uVar4);
+    }
+    else {
+      puVar9 = (undefined4 *)Live_GetCurrentSession();
+      pbVar12 = (byte *)local_90;
+      pbVar13 = (byte *)(puVar9 + 5);
+      do {
+        bVar1 = *pbVar13;
+        bVar2 = *pbVar12;
+        if ((ulonglong)bVar1 - (ulonglong)bVar2 != 0) break;
+        pbVar13 = pbVar13 + 1;
+        pbVar12 = pbVar12 + 1;
+      } while (pbVar13 != (byte *)(puVar9 + 7));
+      if ((int)((ulonglong)bVar1 - (ulonglong)bVar2) == 0) {
+        cVar11 = Session_IsUserRegistered(puVar9,uVar4);
+        if (cVar11 == '\0') {
+          Com_Printf(0xe,0xffffffff82075308,uVar4);
+        }
+        else {
+          cVar11 = Session_PlayerHasLoopbackAddr(puVar9,uVar4);
+          if (cVar11 == '\0') {
+            lVar6 = Session_GetXuid(puVar9,uVar4);
+            if (lVar6 == lVar5) {
+              iVar10 = Session_AreWeHost(puVar9);
+              if (iVar10 == 0) {
+                cVar11 = Session_IsHost(puVar9,uVar4);
+                if (cVar11 == '\0') {
+                  CL_GetClientName(uVar3,uVar4,auStack_80,0x40);
+                  uVar7 = NET_AdrToString(param_3,param_4);
+                  Com_Printf(0xe,0xffffffff820751d4,*puVar9,auStack_80,uVar4,uVar7);
+                  uVar8 = Session_GetLocalVoiceConnectivity(puVar9);
+                  CL_UpdateConnectivityBits(uVar3,puVar9,(uint)(1 << (uVar14 & 0x3f)) | uVar8);
+                  Session_UpdatePlayerAddr(puVar9,uVar4,param_3,param_4);
+                }
+                else {
+                  Com_Printf(0xe,0xffffffff8207520c,lVar5,uVar4);
+                }
+              }
+              else {
+                Com_Printf(0xe,0xffffffff82075244);
+              }
+            }
+            else {
+              Com_Printf(0xe,0xffffffff82075270,lVar5,uVar4);
+            }
+          }
+          else {
+            Com_PrintWarning(0xe,0xffffffff820752c0,uVar4);
+          }
+        }
+      }
+      else {
+        Com_Printf(0xe,0xffffffff82075350,uVar4,*(undefined8 *)(puVar9 + 5),local_90[0]);
+      }
+    }
+  }
+  else {
+    uVar3 = NET_AdrToString(param_3,param_4);
+    Com_Printf(0xe,0xffffffff820753a0,uVar3);
+  }
+  return;
 }
 
 
@@ -838,7 +1779,6 @@ void CL_VoicePacket(undefined8 param_1,undefined8 param_2)
                             Com_Printf(0xe,0xffffffff82075510,local_8dc,lVar16,uVar8,uVar3,uVar7);
                           }
                           if (uVar11 == (uint)lVar16) {
-                    /* WARNING: Subroutine does not return */
                             MyAssertHandler(0xffffffff82073ce8,0x68f,0,0xffffffff8207554c,uVar5,
                                             lVar16);
                           }
@@ -894,7 +1834,6 @@ longlong CL_FindRouteForClientNum
   
   uVar3 = FUN_82c7e50c();
   if ((int)param_2 == (int)param_3) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82073ce8,0x68,0,0xffffffff82073d3c,param_2,param_3);
   }
   iVar5 = CL_CanClient1ConnectToClient2(uVar3,param_2,param_3);
@@ -912,7 +1851,6 @@ longlong CL_FindRouteForClientNum
         uVar7 = (longlong)(int)uVar1 + (ulonglong)(uVar1 >> 0x1f);
         lVar8 = lVar8 + (uVar7 + (uVar7 & 0x7fffffff) * 2 & 0x3fffffff) * -4;
         if ((int)lVar8 == (int)param_2) {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff82073ce8,0x6b4,0,0xffffffff82000c0c,0xffffffff820742ec);
         }
         if (((((int)lVar8 != (int)param_3) &&
@@ -998,7 +1936,6 @@ CL_WritePeerToPeerOOBData
   uVar1 = FUN_82c7e4fc();
   iVar5 = (int)param_3;
   if ((iVar5 < 0) || (0xb < iVar5)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82073ce8,0x708,0,0xffffffff82074b30,0xffffffff82074b0c,param_3);
   }
   cVar4 = Session_IsUserRegistered(uVar1,param_3);
@@ -1018,7 +1955,6 @@ CL_WritePeerToPeerOOBData
       else {
         uVar2 = Live_GetOurClientNum(uVar2,uVar1);
         if ((int)uVar2 == iVar5) {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff82073ce8,0x727,0,0xffffffff82071dc8,uVar2,param_3);
         }
         MSG_Init(auStack_8b0,auStack_880,0x800);
@@ -1027,24 +1963,21 @@ CL_WritePeerToPeerOOBData
         do {
           uVar3 = CL_FindRouteForClientNum(uVar1,uVar2,param_3,param_7);
           if (iVar5 == (int)uVar3) {
-                    /* WARNING: Subroutine does not return */
             MyAssertHandler(0xffffffff82073ce8,0x72f,0,0xffffffff82001044,0xffffffff82075838,
                             0xffffffff82075800);
           }
           if ((int)uVar2 != (int)uVar3) {
             cVar4 = Session_IsUserRegistered(uVar1,uVar3);
             if (cVar4 == '\0') {
-                    /* WARNING: Subroutine does not return */
               MyAssertHandler(0xffffffff82073ce8,0x733,0,0xffffffff82000c0c,0xffffffff82074d44);
             }
             cVar4 = Session_PlayerHasLoopbackAddr(uVar1,uVar3);
-            if (cVar4 == '\0') {
-              Com_Printf(0xe,0xffffffff82075780,param_3,uVar3);
-              uVar1 = CL_SendRelayPacket(uVar1,param_2,uVar3,param_3,param_4,param_5,param_6);
-              return uVar1;
+            if (cVar4 != '\0') {
+              MyAssertHandler(0xffffffff82073ce8,0x734,0,0xffffffff82000c0c,0xffffffff820757c0);
             }
-                    /* WARNING: Subroutine does not return */
-            MyAssertHandler(0xffffffff82073ce8,0x734,0,0xffffffff82000c0c,0xffffffff820757c0);
+            Com_Printf(0xe,0xffffffff82075780,param_3,uVar3);
+            uVar1 = CL_SendRelayPacket(uVar1,param_2,uVar3,param_3,param_4,param_5,param_6);
+            return uVar1;
           }
           Com_Printf(0xe,0xffffffff82075858,param_3);
           uVar3 = CL_GetLocalClientSock(param_2,10);
@@ -1149,7 +2082,6 @@ undefined8 CL_VoiceTransmit(uint param_1)
   undefined8 uVar1;
   
   if (1 < param_1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8206cf30,0x5c,0,0xffffffff82000ff8,param_1,2);
   }
   iVar2 = Sys_Milliseconds();
@@ -1165,6 +2097,84 @@ undefined8 CL_VoiceTransmit(uint param_1)
     uVar1 = 1;
   }
   return uVar1;
+}
+
+
+// 082552A30  CL_VoiceFrame  (client_mp/cl_voice.cpp:2158)
+
+void CL_VoiceFrame(void)
+
+{
+  ulonglong uVar1;
+  char cVar7;
+  int iVar4;
+  ulonglong uVar2;
+  ulonglong uVar3;
+  int iVar5;
+  undefined4 uVar6;
+  
+  uVar1 = FUN_82c7e51c();
+  cVar7 = CL_IsUsingVoice();
+  if (cVar7 != '\0') {
+    iVar4 = CL_GetLocalClientVoiceCommunication(uVar1);
+    if (9 < *(int *)(iVar4 + 0x1a4)) {
+      MyAssertHandler(0xffffffff82073ce8,0x883,0,0xffffffff82000c0c,0xffffffff820759a0);
+    }
+    cVar7 = Lobby_IsInRunningLobby();
+    if (cVar7 == '\0') {
+      uVar2 = 0xffffffff830f3f38;
+      iVar5 = Party_InParty(0xffffffff830f3f38);
+      if (iVar5 == 0) {
+        cVar7 = Lobby_IsInLobby();
+        if (cVar7 == '\0') {
+          uVar2 = 0;
+        }
+        else {
+          uVar2 = Lobby_GetPartyData();
+        }
+        uVar3 = 0xffffffff84958d68;
+      }
+      else {
+        uVar3 = (ulonglong)DAT_830f3f38;
+      }
+    }
+    else {
+      uVar2 = Lobby_GetPartyData();
+      uVar3 = Lobby_GetSession();
+    }
+    iVar5 = Voice_GetLocalVoiceData(uVar3,uVar1,*(int *)(iVar4 + 0x1a4) * 0x2a + iVar4);
+    while (0 < iVar5) {
+      if (iVar5 != 0x2a) {
+        MyAssertHandler(0xffffffff82073ce8,0x8a9,0,0xffffffff82000c0c,0xffffffff82075980);
+      }
+      iVar5 = *(int *)(iVar4 + 0x1a4) + 1;
+      *(int *)(iVar4 + 0x1a4) = iVar5;
+      if (9 < iVar5) {
+        CL_VoiceTransmit(uVar1);
+      }
+      iVar5 = Voice_GetLocalVoiceData(uVar3,uVar1,*(int *)(iVar4 + 0x1a4) * 0x2a + iVar4);
+    }
+    CL_VoiceTransmit(uVar1);
+    if ((uVar2 & 0xffffffff) == 0) {
+      uVar2 = CL_ControllerIndexFromClientNum(uVar1);
+    }
+    else {
+      uVar2 = Party_GetActiveClientForLocalClientNum(uVar2,uVar1);
+      uVar1 = uVar2 >> 0x20;
+      uVar2 = uVar2 & 0xffffffff;
+    }
+    cVar7 = Live_IsSignedIn(uVar2);
+    if (cVar7 != '\0') {
+      CL_SendVoiceTestPackets(uVar3,uVar2,uVar1);
+    }
+    iVar5 = Sys_Milliseconds();
+    if (1000 < iVar5 - *(int *)(iVar4 + 0x1b0)) {
+      *(undefined4 *)(iVar4 + 0x1ac) = 0;
+      uVar6 = Sys_Milliseconds();
+      *(undefined4 *)(iVar4 + 0x1b0) = uVar6;
+    }
+  }
+  return;
 }
 
 
@@ -1194,21 +2204,90 @@ CL_IsClientBlockedByPrivacySettings(undefined8 param_1,undefined8 param_2,undefi
 
 // 08254F790  CL_IsPlayerMuted  (client_mp/cl_voice.cpp:2292)
 
-void CL_IsPlayerMuted(void)
+undefined8 CL_IsPlayerMuted(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  ulonglong uVar1;
+  longlong lVar2;
+  undefined8 uVar3;
+  char cVar5;
+  int iVar4;
+  longlong lVar6;
+  
+  uVar1 = FUN_82c7e528();
+  if ((uVar1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82073ce8,0x8f8,0,0xffffffff82000c0c,0xffffffff82073d88);
+  }
+  if (0xb < (param_2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff82073ce8,0x8f9,0,0xffffffff8207451c,param_2,0xc);
+  }
+  lVar2 = Session_GetXuidEvenIfInactive(uVar1,param_2);
+  if (lVar2 != 0) {
+    uVar3 = Live_GetPortForLocalXUID();
+    if ((-1 < (int)uVar3) &&
+       ((cVar5 = Live_IsSignedIn(), cVar5 == '\0' ||
+        (cVar5 = Live_UserIsGuest(uVar3), cVar5 != '\0')))) {
+      return 1;
+    }
+    lVar6 = 0;
+    do {
+      cVar5 = Live_IsSignedIn(lVar6);
+      if (cVar5 != '\0') {
+        iVar4 = CL_IsClientBlockedByPrivacySettings(uVar1,lVar6,param_2);
+        if (iVar4 != 0) {
+          return 1;
+        }
+        cVar5 = Voice_IsMemberMuted(uVar1,lVar6,lVar2);
+        if (cVar5 != '\0') {
+          return 1;
+        }
+      }
+      lVar6 = lVar6 + 1;
+    } while ((int)lVar6 < 4);
+  }
+  return 0;
 }
 
 
 // 08254F8B8  CL_CanChangePlayerMute  (client_mp/cl_voice.cpp:2330)
 
-void CL_CanChangePlayerMute(void)
+undefined8 CL_CanChangePlayerMute(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  ulonglong uVar1;
+  longlong lVar2;
+  undefined8 uVar3;
+  char cVar5;
+  int iVar4;
+  longlong lVar6;
+  
+  uVar1 = FUN_82c7e528();
+  if ((uVar1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82073ce8,0x91e,0,0xffffffff82000c0c,0xffffffff82073d88);
+  }
+  if (0xb < (param_2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff82073ce8,0x91f,0,0xffffffff8207451c,param_2,0xc);
+  }
+  lVar2 = Session_GetXuidEvenIfInactive(uVar1,param_2);
+  if ((lVar2 == 0) ||
+     ((uVar3 = Live_GetPortForLocalXUID(lVar2), -1 < (int)uVar3 &&
+      ((cVar5 = Live_IsSignedIn(), cVar5 == '\0' || (cVar5 = Live_UserIsGuest(uVar3), cVar5 != '\0')
+       ))))) {
+LAB_8254f93c:
+    uVar3 = 0;
+  }
+  else {
+    lVar6 = 0;
+    do {
+      cVar5 = Live_IsSignedIn(lVar6);
+      if ((cVar5 != '\0') &&
+         ((iVar4 = CL_IsClientBlockedByPrivacySettings(uVar1,lVar6,param_2), iVar4 != 0 ||
+          (cVar5 = Voice_IsMemberUnmutable(uVar1,lVar6,lVar2), cVar5 == '\0')))) goto LAB_8254f93c;
+      lVar6 = lVar6 + 1;
+    } while ((int)lVar6 < 4);
+    uVar3 = 1;
+  }
+  return uVar3;
 }
 
 
@@ -1218,7 +2297,6 @@ void CL_ResetPlayerMuting(undefined8 param_1,ulonglong param_2)
 
 {
   if (0xb < (param_2 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82073ce8,0x941,0,0xffffffff8207451c,param_2,0xc);
   }
   Voice_UnmuteMember(param_1,param_2);
@@ -1231,8 +2309,26 @@ void CL_ResetPlayerMuting(undefined8 param_1,ulonglong param_2)
 void CL_ClearMutedList(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  ulonglong uVar1;
+  char cVar2;
+  ulonglong uVar3;
+  
+  uVar1 = FUN_82c7e528();
+  if ((uVar1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82073ce8,0x94a,0,0xffffffff82000c0c,0xffffffff82073d88);
+  }
+  uVar3 = 0;
+  do {
+    cVar2 = Session_IsUserRegistered(uVar1,uVar3);
+    if (cVar2 != '\0') {
+      if (0xb < (uVar3 & 0xffffffff)) {
+        MyAssertHandler(0xffffffff82073ce8,0x941,0,0xffffffff8207451c,uVar3,0xc);
+      }
+      Voice_UnmuteMember(uVar1,uVar3);
+    }
+    uVar3 = uVar3 + 1;
+  } while ((int)uVar3 < 0xc);
+  return;
 }
 
 
@@ -1244,7 +2340,6 @@ void CL_MutePlayer(ulonglong param_1,undefined8 param_2)
   undefined8 uVar1;
   
   if ((param_1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82073ce8,0x956,0,0xffffffff82000c0c,0xffffffff82073d88);
   }
   Voice_MuteMember(param_1,param_2);
@@ -1302,7 +2397,6 @@ void CL_MuteAllPlayers(ulonglong param_1)
   longlong lVar2;
   
   if ((param_1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82073ce8,0x9a7,0,0xffffffff82000c0c,0xffffffff82073d88);
   }
   lVar2 = 0;
@@ -1328,8 +2422,32 @@ void CL_MuteAllPlayers(ulonglong param_1)
 void CL_MuteAllPlayersButParty(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  ulonglong uVar1;
+  char cVar4;
+  undefined8 uVar2;
+  int iVar3;
+  longlong lVar5;
+  
+  uVar1 = FUN_82c7e52c();
+  if ((uVar1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82073ce8,0x9c5,0,0xffffffff82000c0c,0xffffffff82073d88);
+  }
+  lVar5 = 0;
+  DAT_830dc8a8 = 2;
+  do {
+    cVar4 = Session_IsUserRegistered(uVar1,lVar5);
+    if (cVar4 != '\0') {
+      uVar2 = Session_GetXuidEvenIfInactive(uVar1,lVar5);
+      cVar4 = Live_XUIDIsLocalPlayer();
+      if ((((cVar4 == '\0') && (iVar3 = Party_IsPlayerInPrivateParty(uVar2), iVar3 == 0)) &&
+          (cVar4 = CL_IsPlayerMuted(uVar1,lVar5), cVar4 == '\0')) &&
+         (cVar4 = CL_CanChangePlayerMute(uVar1,lVar5), cVar4 != '\0')) {
+        CL_MutePlayer(uVar1,lVar5);
+      }
+    }
+    lVar5 = lVar5 + 1;
+  } while ((int)lVar5 < 0xc);
+  return;
 }
 
 
@@ -1342,7 +2460,6 @@ void CL_MuteAllPlayersButFriends(ulonglong param_1)
   longlong lVar2;
   
   if ((param_1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82073ce8,0x9e7,0,0xffffffff82000c0c,0xffffffff82073d88);
   }
   lVar2 = 0;
@@ -1370,7 +2487,6 @@ void CL_UnmuteAllPlayers(ulonglong param_1)
   longlong lVar3;
   
   if ((param_1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82073ce8,0xa03,0,0xffffffff82000c0c,0xffffffff82073d88);
   }
   lVar3 = 0;

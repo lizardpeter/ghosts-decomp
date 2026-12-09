@@ -2,11 +2,48 @@
 
 // 0828F2D80  GetTableForSize  (universal/bucketallocator.cpp:21)
 
-void GetTableForSize(void)
+ulonglong GetTableForSize(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  uint uVar1;
+  longlong lVar2;
+  longlong lVar3;
+  uint uVar4;
+  ulonglong uVar5;
+  
+  uVar1 = FUN_82c7e524();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821f62e8,0x1a,0,0xffffffff82000c0c,0xffffffff821f62e4);
+  }
+  if (0x7fff < uVar1) {
+    MyAssertHandler(0xffffffff821f62e8,0x1b,0,0xffffffff82000c0c,0xffffffff821f62bc);
+  }
+  lVar2 = 0;
+  lVar3 = 0x31;
+  do {
+    uVar4 = (int)lVar3 + (int)lVar2 >> 1;
+    uVar5 = (ulonglong)(int)uVar4;
+    uVar4 = (uint)*(ushort *)
+                   ((int)((uVar5 + ((ulonglong)uVar4 & 0x7fffffff) * 2 & 0xffffffff) << 2) +
+                    (int)param_2 + 8);
+    if (uVar4 < uVar1) {
+      lVar2 = uVar5 + 1;
+    }
+    else {
+      if (uVar4 <= uVar1) {
+        return uVar5;
+      }
+      lVar3 = uVar5 - 1;
+    }
+  } while ((int)lVar2 <= (int)lVar3);
+  if (uVar4 < uVar1) {
+    uVar5 = uVar5 + 1;
+  }
+  if (*(ushort *)((int)((uVar5 + (uVar5 & 0x7fffffff) * 2 & 0xffffffff) << 2) + (int)param_2 + 8) <
+      uVar1) {
+    MyAssertHandler(0xffffffff821f62e8,0x2d,0,0xffffffff82000c0c,0xffffffff821f6294);
+  }
+  return uVar5;
 }
 
 
@@ -16,7 +53,6 @@ void Lock(int param_1)
 
 {
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f62e8,0x34,0,0xffffffff82000c0c,0xffffffff821f62e4);
   }
   if (*(int *)(param_1 + 0x268) != 0) {
@@ -34,7 +70,6 @@ BOOL UnLock(int param_1)
   BOOL BVar1;
   
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f62e8,0x3f,0,0xffffffff82000c0c,0xffffffff821f62e4);
   }
   BVar1 = 0;
@@ -42,6 +77,40 @@ BOOL UnLock(int param_1)
     BVar1 = UnlockMutex(*(HANDLE *)(param_1 + 0x268));
   }
   return BVar1;
+}
+
+
+// 0828F3858  RedBlackTree_LeftRotate<void_*,void_*>  (universal/redblacktree.h:71)
+
+void RedBlackTree_LeftRotate<void_*,void_*>(int *param_1,int *param_2)
+
+{
+  int *piVar1;
+  int iVar2;
+  
+  piVar1 = (int *)param_2[2];
+  param_2[2] = piVar1[1];
+  if ((undefined4 *)piVar1[1] != (undefined4 *)0x0) {
+    *(undefined4 *)piVar1[1] = param_2;
+  }
+  *piVar1 = *param_2;
+  iVar2 = *param_2;
+  if (iVar2 == 0) {
+    *param_1 = (int)piVar1;
+    piVar1[1] = (int)param_2;
+    *param_2 = (int)piVar1;
+    return;
+  }
+  if (param_2 == *(int **)(iVar2 + 4)) {
+    *(int **)(iVar2 + 4) = piVar1;
+    piVar1[1] = (int)param_2;
+    *param_2 = (int)piVar1;
+    return;
+  }
+  *(int **)(iVar2 + 8) = piVar1;
+  piVar1[1] = (int)param_2;
+  *param_2 = (int)piVar1;
+  return;
 }
 
 
@@ -53,67 +122,128 @@ void BucketAllocator_Init
 
 {
   uint uVar1;
-  ulonglong uVar2;
-  int iVar3;
-  undefined4 uVar4;
-  ulonglong uVar5;
-  undefined2 *puVar6;
-  longlong lVar7;
+  uint uVar2;
+  ulonglong uVar3;
+  int iVar4;
+  undefined4 uVar5;
+  uint uVar6;
+  undefined2 *puVar7;
+  longlong lVar8;
   
-  iVar3 = FUN_82c7e51c();
-  if (iVar3 == 0) {
-                    /* WARNING: Subroutine does not return */
+  iVar4 = FUN_82c7e51c();
+  if (iVar4 == 0) {
     MyAssertHandler(0xffffffff821f62e8,0x4b,0,0xffffffff82000c0c,0xffffffff821f62e4);
   }
   if ((param_3 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f62e8,0x4c,0,0xffffffff82000c0c,0xffffffff821f64b4);
   }
-  *(int *)(iVar3 + 0x254) = (int)param_3;
-  *(undefined4 *)(iVar3 + 600) = param_4;
-  *(undefined4 *)(iVar3 + 0x26c) = param_2;
-  puVar6 = (undefined2 *)(iVar3 + -2);
-  *(undefined4 *)(iVar3 + 0x24c) = 0;
-  uVar5 = 0;
-  *(undefined4 *)(iVar3 + 0x250) = 0;
-  *(undefined4 *)(iVar3 + 0x268) = 0;
-  lVar7 = 0x31;
+  *(int *)(iVar4 + 0x254) = (int)param_3;
+  *(undefined4 *)(iVar4 + 600) = param_4;
+  *(undefined4 *)(iVar4 + 0x26c) = param_2;
+  puVar7 = (undefined2 *)(iVar4 + -2);
+  *(undefined4 *)(iVar4 + 0x24c) = 0;
+  uVar6 = 0;
+  *(undefined4 *)(iVar4 + 0x250) = 0;
+  *(undefined4 *)(iVar4 + 0x268) = 0;
+  lVar8 = 0x31;
   do {
-    uVar2 = uVar5 & 0xffffffff;
-    *(undefined4 *)(puVar6 + 1) = 0;
-    uVar1 = (uint)uVar5;
-    *(undefined4 *)(puVar6 + 3) = 0;
-    uVar5 = uVar5 + 1;
-    uVar1 = (uVar1 & 3) + 4 << ((int)(uVar2 >> 2) + 1U & 0x3f);
-    uVar2 = (ulonglong)uVar1 & 0xffff;
-    puVar6[5] = (short)uVar1;
-    trapWord(6,uVar2,0);
-    puVar6 = puVar6 + 6;
-    *puVar6 = (short)(0x10000 / (uint)uVar2);
-    lVar7 = lVar7 + -1;
-  } while (lVar7 != 0);
-  if ((undefined4 *)(iVar3 + 0x25c) == (undefined4 *)0x0) {
-                    /* WARNING: Subroutine does not return */
+    uVar1 = uVar6 >> 2;
+    *(undefined4 *)(puVar7 + 1) = 0;
+    uVar2 = uVar6 & 3;
+    *(undefined4 *)(puVar7 + 3) = 0;
+    uVar6 = uVar6 + 1;
+    uVar1 = uVar2 + 4 << (uVar1 + 1 & 0x3f);
+    uVar3 = (ulonglong)uVar1 & 0xffff;
+    puVar7[5] = (short)uVar1;
+    trapWord(6,uVar3,0);
+    puVar7 = puVar7 + 6;
+    *puVar7 = (short)(0x10000 / (uint)uVar3);
+    lVar8 = lVar8 + -1;
+  } while (lVar8 != 0);
+  if ((undefined4 *)(iVar4 + 0x25c) == (undefined4 *)0x0) {
     MyAssertHandler(0xffffffff821f6460,0x7d,0,0xffffffff82000c0c,0xffffffff82059d5c);
   }
-  *(undefined4 *)(iVar3 + 0x260) = 0;
-  *(undefined4 *)(iVar3 + 0x264) = 0;
-  *(undefined4 *)(iVar3 + 0x25c) = 0;
+  *(undefined4 *)(iVar4 + 0x260) = 0;
+  *(undefined4 *)(iVar4 + 0x264) = 0;
+  *(undefined4 *)(iVar4 + 0x25c) = 0;
   if ((param_5 & 0xff) != 0) {
-    uVar4 = NewMutex();
-    *(undefined4 *)(iVar3 + 0x268) = uVar4;
+    uVar5 = NewMutex();
+    *(undefined4 *)(iVar4 + 0x268) = uVar5;
   }
+  return;
+}
+
+
+// 0828F38C8  RedBlackTree_RightRotate<void_*,void_*>  (universal/redblacktree.h:97)
+
+void RedBlackTree_RightRotate<void_*,void_*>(undefined4 *param_1,int *param_2)
+
+{
+  int iVar1;
+  int *piVar2;
+  undefined4 *puVar3;
+  
+  iVar1 = *param_2;
+  piVar2 = (int *)param_2[1];
+  if (iVar1 == 0) {
+    *param_1 = piVar2;
+  }
+  else if (*(int **)(iVar1 + 4) == param_2) {
+    *(int **)(iVar1 + 4) = piVar2;
+  }
+  else {
+    *(int **)(iVar1 + 8) = piVar2;
+  }
+  *piVar2 = *param_2;
+  *param_2 = (int)piVar2;
+  puVar3 = (undefined4 *)piVar2[2];
+  param_2[1] = (int)puVar3;
+  if (puVar3 != (undefined4 *)0x0) {
+    *puVar3 = param_2;
+  }
+  piVar2[2] = (int)param_2;
   return;
 }
 
 
 // 0828F2F50  BucketAllocator_Shutdown  (universal/bucketallocator.cpp:100)
 
-void BucketAllocator_Shutdown(void)
+void BucketAllocator_Shutdown(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  longlong lVar2;
+  undefined2 *puVar3;
+  
+  iVar1 = FUN_82c7e52c();
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff821f62e8,0x67,0,0xffffffff82000c0c,0xffffffff821f62e4);
+  }
+  if (*(int *)(iVar1 + 0x268) != 0) {
+    FreeMutex();
+    *(undefined4 *)(iVar1 + 0x268) = 0;
+  }
+  if ((param_2 & 0xff) != 0) {
+    if (*(int *)(iVar1 + 0x24c) != 0) {
+      Com_PrintWarning(0x10,0xffffffff821f641c);
+    }
+    if (*(int *)(iVar1 + 0x250) != 0) {
+      Com_PrintWarning(0x10,0xffffffff821f63d8);
+    }
+    if (*(int *)(iVar1 + 0x25c) != 0) {
+      Com_PrintWarning(0x10,0xffffffff821f6390);
+    }
+    puVar3 = (undefined2 *)(iVar1 + 8);
+    lVar2 = 0x31;
+    do {
+      if ((*(int *)(puVar3 + -2) != 0) || (*(int *)(puVar3 + -4) != 0)) {
+        Com_PrintWarning(0x10,0xffffffff821f6348,*puVar3);
+      }
+      lVar2 = lVar2 + -1;
+      puVar3 = puVar3 + 6;
+    } while (lVar2 != 0);
+  }
+  return;
 }
 
 
@@ -135,7 +265,6 @@ undefined4 * BucketAllocator_Alloc(undefined8 param_1,ulonglong param_2)
   
   uVar5 = FUN_82c7e514();
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f62e8,0x8d,0,0xffffffff82000c0c,0xffffffff821f62e4);
   }
   iVar4 = (int)param_2;
@@ -163,7 +292,6 @@ LAB_828f3268:
       iVar4 = *(int *)(iVar4 + 0x250);
       if (*(ushort *)(iVar4 + 6) == 0x40) {
         if (0x3f < *(ushort *)(iVar4 + 8)) {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff821f62e8,0xc0,0,0xffffffff82000c0c,0xffffffff821f653c);
         }
         uVar1 = *(ushort *)(iVar4 + 8);
@@ -172,7 +300,6 @@ LAB_828f3268:
       }
       else {
         if (0x3f < *(ushort *)(iVar4 + 6)) {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff821f62e8,0xba,0,0xffffffff82000c0c,0xffffffff821f6574);
         }
         puVar7 = (undefined4 *)((uint)*(ushort *)(iVar4 + 6) * 0x2c + iVar4 + 0xc);
@@ -192,23 +319,22 @@ LAB_828f3268:
       RedBlackTree_InsertNode<void_*,void_*>(param_2 + 0x25c,puVar7 + 3);
     }
     uVar1 = *(ushort *)((int)puVar9 + 10);
+    iVar4 = puVar7[1];
     if (*(ushort *)((int)puVar7 + 0x26) == uVar1) {
       if (*(ushort *)(puVar7 + 9) == uVar1) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff821f62e8,0xe0,0,0xffffffff82000c0c,0xffffffff821f64f4);
       }
       uVar1 = *(ushort *)(puVar7 + 9);
       uVar2 = *(ushort *)(puVar9 + 2);
       *(ushort *)(puVar7 + 9) = uVar1 + 1;
-      puVar10 = (undefined4 *)((uint)uVar2 * (uint)uVar1 + puVar7[1]);
+      puVar10 = (undefined4 *)((uint)uVar2 * (uint)uVar1 + iVar4);
     }
     else {
       if (uVar1 <= *(ushort *)((int)puVar7 + 0x26)) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff821f62e8,0xda,0,0xffffffff82000c0c,0xffffffff821f6518);
       }
       puVar10 = (undefined4 *)
-                (puVar7[1] + (uint)*(ushort *)(puVar9 + 2) * (uint)*(ushort *)((int)puVar7 + 0x26));
+                (iVar4 + (uint)*(ushort *)(puVar9 + 2) * (uint)*(ushort *)((int)puVar7 + 0x26));
       *(undefined2 *)((int)puVar7 + 0x26) = *(undefined2 *)puVar10;
     }
     sVar3 = *(short *)(puVar7 + 10);
@@ -240,11 +366,189 @@ LAB_828f3290:
 
 // 0828F3920  RedBlackTree_InsertNode<void_*,void_*>  (universal/redblacktree.h:163)
 
-void RedBlackTree_InsertNode<void_*,void_*>(void)
+ulonglong RedBlackTree_InsertNode<void_*,void_*>(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  uint uVar1;
+  int iVar2;
+  int *piVar3;
+  uint *puVar4;
+  uint *puVar5;
+  ulonglong uVar6;
+  uint *puVar7;
+  uint uVar8;
+  undefined4 *puVar9;
+  int *piVar10;
+  
+  puVar7 = (uint *)FUN_82c7e520();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821f6460,0xa8,0,0xffffffff82000c0c,0xffffffff820b2aa4);
+  }
+  uVar8 = *puVar7;
+  puVar4 = (uint *)param_2;
+  do {
+    if (uVar8 == 0) {
+LAB_828f39bc:
+      *puVar4 = 0;
+      puVar4[1] = 0;
+      puVar4[2] = 0;
+      if (*puVar7 == 0) {
+        *(undefined2 *)(puVar4 + 5) = 1;
+        *puVar7 = (uint)puVar4;
+      }
+      else {
+        *(undefined2 *)(puVar4 + 5) = 0;
+        uVar8 = 0;
+        if (*puVar7 == 0) {
+          MyAssertHandler(0xffffffff821f6460,0xc4,0,0xffffffff82000c0c,0xffffffff82000e5c);
+        }
+        else {
+          uVar1 = *puVar7;
+          do {
+            uVar8 = uVar1;
+            if (puVar4[4] < *(uint *)(uVar8 + 0x10)) {
+              uVar1 = *(uint *)(uVar8 + 4);
+            }
+            else {
+              uVar1 = *(uint *)(uVar8 + 8);
+            }
+          } while (uVar1 != 0);
+        }
+        *puVar4 = uVar8;
+        if (puVar4[4] < *(uint *)(uVar8 + 0x10)) {
+          *(uint **)(uVar8 + 4) = puVar4;
+        }
+        else {
+          *(uint **)(uVar8 + 8) = puVar4;
+        }
+        piVar10 = (int *)*puVar4;
+        while ((uVar6 = ZEXT48(piVar10), uVar6 != 0 && (*(short *)(piVar10 + 5) == 0))) {
+          uVar8 = *(uint *)(*piVar10 + 4);
+          puVar9 = (undefined4 *)param_2;
+          if (uVar6 == uVar8) {
+            iVar2 = *(int *)(*piVar10 + 8);
+            if ((iVar2 == 0) || (*(short *)(iVar2 + 0x14) != 0)) {
+              piVar3 = (int *)piVar10[2];
+              if ((param_2 & 0xffffffff) == ZEXT48(piVar3)) {
+                piVar10[2] = piVar3[1];
+                if ((uint *)piVar3[1] != (uint *)0x0) {
+                  *(uint *)piVar3[1] = (uint)piVar10;
+                }
+                *piVar3 = *piVar10;
+                iVar2 = *piVar10;
+                if (iVar2 == 0) {
+                  *puVar7 = (uint)piVar3;
+                }
+                else if (uVar6 == *(uint *)(iVar2 + 4)) {
+                  *(int **)(iVar2 + 4) = piVar3;
+                }
+                else {
+                  *(int **)(iVar2 + 8) = piVar3;
+                }
+                piVar3[1] = (int)piVar10;
+                *piVar10 = (int)piVar3;
+                param_2 = uVar6;
+              }
+              piVar10 = (int *)param_2;
+              *(undefined2 *)(*piVar10 + 0x14) = 1;
+              *(undefined2 *)(*(int *)*piVar10 + 0x14) = 0;
+              puVar4 = *(uint **)*piVar10;
+              uVar8 = *puVar4;
+              puVar5 = (uint *)puVar4[1];
+              if (uVar8 == 0) {
+                *puVar7 = (uint)puVar5;
+              }
+              else if (*(uint **)(uVar8 + 4) == puVar4) {
+                *(uint **)(uVar8 + 4) = puVar5;
+              }
+              else {
+                *(uint **)(uVar8 + 8) = puVar5;
+              }
+              *puVar5 = *puVar4;
+              *puVar4 = (uint)puVar5;
+              puVar9 = (undefined4 *)puVar5[2];
+              puVar4[1] = (uint)puVar9;
+              if (puVar9 != (undefined4 *)0x0) {
+                *puVar9 = puVar4;
+              }
+              puVar5[2] = (uint)puVar4;
+            }
+            else {
+              *(undefined2 *)(piVar10 + 5) = 1;
+              *(undefined2 *)(iVar2 + 0x14) = 1;
+              *(undefined2 *)(*(int *)*puVar9 + 0x14) = 0;
+              param_2 = (ulonglong)*(uint *)*puVar9;
+            }
+          }
+          else if (((ulonglong)uVar8 == 0) || (*(short *)(uVar8 + 0x14) != 0)) {
+            piVar3 = (int *)piVar10[1];
+            if ((param_2 & 0xffffffff) == ZEXT48(piVar3)) {
+              iVar2 = *piVar10;
+              if (iVar2 == 0) {
+                *puVar7 = (uint)piVar3;
+              }
+              else if (*(uint *)(iVar2 + 4) == uVar6) {
+                *(int **)(iVar2 + 4) = piVar3;
+              }
+              else {
+                *(int **)(iVar2 + 8) = piVar3;
+              }
+              *piVar3 = *piVar10;
+              *piVar10 = (int)piVar3;
+              puVar4 = (uint *)piVar3[2];
+              piVar10[1] = (int)puVar4;
+              if (puVar4 != (uint *)0x0) {
+                *puVar4 = (uint)piVar10;
+              }
+              piVar3[2] = (int)piVar10;
+              param_2 = uVar6;
+            }
+            piVar10 = (int *)param_2;
+            *(undefined2 *)(*piVar10 + 0x14) = 1;
+            *(undefined2 *)(*(int *)*piVar10 + 0x14) = 0;
+            puVar4 = *(uint **)*piVar10;
+            puVar5 = (uint *)puVar4[2];
+            puVar4[2] = puVar5[1];
+            if ((undefined4 *)puVar5[1] != (undefined4 *)0x0) {
+              *(undefined4 *)puVar5[1] = puVar4;
+            }
+            *puVar5 = *puVar4;
+            uVar8 = *puVar4;
+            if (uVar8 == 0) {
+              *puVar7 = (uint)puVar5;
+            }
+            else if (puVar4 == *(uint **)(uVar8 + 4)) {
+              *(uint **)(uVar8 + 4) = puVar5;
+            }
+            else {
+              *(uint **)(uVar8 + 8) = puVar5;
+            }
+            puVar5[1] = (uint)puVar4;
+            *puVar4 = (uint)puVar5;
+          }
+          else {
+            *(undefined2 *)(piVar10 + 5) = 1;
+            *(undefined2 *)(uVar8 + 0x14) = 1;
+            *(undefined2 *)(*(int *)*puVar9 + 0x14) = 0;
+            param_2 = (ulonglong)*(uint *)*puVar9;
+          }
+          piVar10 = (int *)*(uint *)param_2;
+        }
+        *(undefined2 *)(*puVar7 + 0x14) = 1;
+      }
+      return param_2;
+    }
+    if (puVar4[4] == *(uint *)(uVar8 + 0x10)) {
+      MyAssertHandler(0xffffffff821f6460,0xac,0,0xffffffff82000c0c,0xffffffff821f64c4);
+      goto LAB_828f39bc;
+    }
+    if (puVar4[4] < *(uint *)(uVar8 + 0x10)) {
+      uVar8 = *(uint *)(uVar8 + 4);
+    }
+    else {
+      uVar8 = *(uint *)(uVar8 + 8);
+    }
+  } while( true );
 }
 
 
@@ -271,7 +575,6 @@ void BucketAllocator_Free(undefined8 param_1,ulonglong param_2)
   
   uVar12 = FUN_82c7e510();
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f62e8,0x113,0,0xffffffff82000c0c,0xffffffff821f62e4);
   }
   if ((uVar12 & 0xffffffff) == 0) {
@@ -299,7 +602,6 @@ LAB_828f3514:
         trapWord(6,(ulonglong)uVar1,0);
         trapWord(5,(ulonglong)uVar1 & ~(uVar14 - 1),0xffff);
         if (*(ushort *)((int)puVar8 + 10) <= uVar4) {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff821f62e8,0x120,0,0xffffffff82000c0c,0xffffffff821f65f0,uVar13,
                           (ulonglong)puVar5[1],uVar14);
         }
@@ -321,16 +623,10 @@ LAB_828f3514:
       iVar3 = *(int *)(iVar3 + 8);
     }
   }
-  puVar5 = *(uint **)(iVar7 + 0x24c);
   uVar15 = uVar12 - 4;
   uVar12 = 0;
-  do {
-    uVar13 = ZEXT48(puVar5);
-    if (uVar13 == 0) {
-LAB_828f37f8:
-                    /* WARNING: Subroutine does not return */
-      MyAssertHandler(0xffffffff821f62e8,0x16b,0,0xffffffff82000c0c,0xffffffff82075a94);
-    }
+  for (puVar5 = *(uint **)(iVar7 + 0x24c); uVar13 = ZEXT48(puVar5), uVar13 != 0;
+      puVar5 = (uint *)*puVar5) {
     if (uVar13 == (uVar15 & 0xffffffff)) {
       if (uVar13 != 0) {
         if (uVar12 == 0) {
@@ -341,95 +637,86 @@ LAB_828f37f8:
         }
         goto LAB_828f3838;
       }
-      goto LAB_828f37f8;
+      break;
     }
-    puVar5 = (uint *)*puVar5;
     uVar12 = uVar13;
-  } while( true );
+  }
+  MyAssertHandler(0xffffffff821f62e8,0x16b,0,0xffffffff82000c0c,0xffffffff82075a94);
+LAB_828f3848:
+  UnLock(param_2);
+  return;
 joined_r0x828f35f8:
   puVar9 = puVar11;
-  if (puVar9 == (uint *)0x0) {
-LAB_828f3620:
-                    /* WARNING: Subroutine does not return */
-    MyAssertHandler(0xffffffff821f62e8,0x12d,0,0xffffffff82000c0c,0xffffffff821f65e8);
-  }
+  if (puVar9 == (uint *)0x0) goto LAB_828f3620;
   if (puVar9 == puVar5) {
-    if (puVar9 != (uint *)0x0) {
-      if (puVar10 == (uint *)0x0) {
-        *puVar8 = *puVar9;
-      }
-      else {
-        *puVar10 = *puVar9;
-      }
-      RedBlackTree_DeleteNode<void_*,void_*>(param_2 + 0x25c,ZEXT48(puVar5) + 0xc);
-      (**(code **)(iVar7 + 600))(puVar5[1],*(undefined4 *)(iVar7 + 0x26c));
-      uVar12 = ((ZEXT48(puVar5) - uVar15) - 0xc & 0xffffffff) / 0x2c;
-      if (0x3f < uVar12) {
-                    /* WARNING: Subroutine does not return */
-        MyAssertHandler(0xffffffff821f62e8,0x137,0,0xffffffff82000c0c,0xffffffff821f65bc);
-      }
-      *(undefined2 *)((int)puVar5 + 0x26) = *(undefined2 *)((int)puVar6 + 6);
-      sVar2 = *(short *)(puVar6 + 1);
-      *(short *)((int)puVar6 + 6) = (short)uVar12;
-      *(short *)(puVar6 + 1) = sVar2 + -1;
-      if ((short)(sVar2 + -1) != 0) goto LAB_828f3848;
-      puVar5 = *(uint **)(iVar7 + 0x250);
-      uVar12 = 0;
-      goto joined_r0x828f36d8;
-    }
+    if (puVar9 != (uint *)0x0) goto LAB_828f363c;
     goto LAB_828f3620;
   }
   puVar11 = (uint *)*puVar9;
   puVar10 = puVar9;
   goto joined_r0x828f35f8;
-joined_r0x828f36d8:
-  uVar13 = ZEXT48(puVar5);
-  if (uVar13 == 0) {
-LAB_828f3700:
-                    /* WARNING: Subroutine does not return */
-    MyAssertHandler(0xffffffff821f62e8,0x145,0,0xffffffff82000c0c,0xffffffff821f65b0);
+LAB_828f3620:
+  MyAssertHandler(0xffffffff821f62e8,0x12d,0,0xffffffff82000c0c,0xffffffff821f65e8);
+LAB_828f363c:
+  if (puVar10 == (uint *)0x0) {
+    *puVar8 = *puVar9;
   }
-  if (uVar13 == uVar15) {
-    if (uVar13 != 0) {
-      if (uVar12 == 0) {
-        *(undefined4 *)(iVar7 + 0x250) = *puVar6;
+  else {
+    *puVar10 = *puVar9;
+  }
+  RedBlackTree_DeleteNode<void_*,void_*>(param_2 + 0x25c,ZEXT48(puVar5) + 0xc);
+  (**(code **)(iVar7 + 600))(puVar5[1],*(undefined4 *)(iVar7 + 0x26c));
+  uVar12 = ((ZEXT48(puVar5) - uVar15) - 0xc & 0xffffffff) / 0x2c;
+  if (0x3f < uVar12) {
+    MyAssertHandler(0xffffffff821f62e8,0x137,0,0xffffffff82000c0c,0xffffffff821f65bc);
+  }
+  *(undefined2 *)((int)puVar5 + 0x26) = *(undefined2 *)((int)puVar6 + 6);
+  sVar2 = *(short *)(puVar6 + 1);
+  *(short *)((int)puVar6 + 6) = (short)uVar12;
+  *(short *)(puVar6 + 1) = sVar2 + -1;
+  if ((short)(sVar2 + -1) == 0) {
+    uVar12 = 0;
+    for (puVar5 = *(uint **)(iVar7 + 0x250); uVar13 = ZEXT48(puVar5), uVar13 != 0;
+        puVar5 = (uint *)*puVar5) {
+      if (uVar13 == uVar15) {
+        if (uVar13 != 0) goto LAB_828f371c;
+        break;
       }
-      else {
-        *(undefined4 *)uVar12 = *puVar6;
-      }
-LAB_828f3838:
-      (**(code **)(iVar7 + 600))(uVar15,*(undefined4 *)(iVar7 + 0x26c));
-LAB_828f3848:
-      UnLock(param_2);
-      return;
+      uVar12 = uVar13;
     }
-    goto LAB_828f3700;
+    MyAssertHandler(0xffffffff821f62e8,0x145,0,0xffffffff82000c0c,0xffffffff821f65b0);
+LAB_828f371c:
+    if (uVar12 == 0) {
+      *(undefined4 *)(iVar7 + 0x250) = *puVar6;
+    }
+    else {
+      *(undefined4 *)uVar12 = *puVar6;
+    }
+LAB_828f3838:
+    (**(code **)(iVar7 + 600))(uVar15,*(undefined4 *)(iVar7 + 0x26c));
   }
-  puVar5 = (uint *)*puVar5;
-  uVar12 = uVar13;
-  goto joined_r0x828f36d8;
+  goto LAB_828f3848;
 joined_r0x828f3760:
   puVar9 = puVar11;
   if (puVar9 == (uint *)0x0) {
 LAB_828f3788:
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821f62e8,0x157,0,0xffffffff82000c0c,0xffffffff821f65e8);
-  }
-  if (puVar9 == puVar5) {
-    if (puVar9 != (uint *)0x0) {
-      if (puVar10 != (uint *)0x0) {
-        *puVar10 = *puVar9;
-        *puVar9 = *puVar8;
-        *puVar8 = (uint)puVar9;
-        UnLock(param_2);
-        return;
-      }
-      puVar8[1] = *puVar9;
+LAB_828f37a4:
+    if (puVar10 != (uint *)0x0) {
+      *puVar10 = *puVar9;
       *puVar9 = *puVar8;
       *puVar8 = (uint)puVar9;
       UnLock(param_2);
       return;
     }
+    puVar8[1] = *puVar9;
+    *puVar9 = *puVar8;
+    *puVar8 = (uint)puVar9;
+    UnLock(param_2);
+    return;
+  }
+  if (puVar9 == puVar5) {
+    if (puVar9 != (uint *)0x0) goto LAB_828f37a4;
     goto LAB_828f3788;
   }
   puVar11 = (uint *)*puVar9;
@@ -440,10 +727,176 @@ LAB_828f3788:
 
 // 0828F3CD8  RedBlackTree_DeleteNode<void_*,void_*>  (universal/redblacktree.h:272)
 
-void RedBlackTree_DeleteNode<void_*,void_*>(void)
+void RedBlackTree_DeleteNode<void_*,void_*>(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined2 uVar1;
+  int iVar2;
+  undefined4 *puVar3;
+  int *piVar4;
+  int *piVar5;
+  undefined4 *puVar6;
+  short sVar7;
+  int *piVar8;
+  int *piVar9;
+  int *piVar10;
+  int *piVar11;
+  
+  puVar6 = (undefined4 *)FUN_82c7e528();
+  if (puVar6 == (undefined4 *)0x0) {
+    MyAssertHandler(0xffffffff821f6460,0x118,0,0xffffffff82000c0c,0xffffffff82059d5c);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821f6460,0x119,0,0xffffffff82000c0c,0xffffffff820b2aa4);
+  }
+  piVar4 = (int *)param_2;
+  piVar8 = (int *)piVar4[1];
+  piVar11 = (int *)piVar4[2];
+  piVar10 = (int *)*piVar4;
+  piVar9 = piVar11;
+  if ((piVar8 != (int *)0x0) && (piVar9 = piVar8, piVar11 != (int *)0x0)) {
+    piVar9 = piVar11;
+    for (piVar5 = (int *)piVar11[1]; piVar5 != (int *)0x0; piVar5 = (int *)piVar5[1]) {
+      piVar9 = piVar5;
+    }
+  }
+  if (piVar10 == (int *)0x0) {
+    *puVar6 = piVar9;
+  }
+  else if ((ulonglong)(uint)piVar10[1] == (param_2 & 0xffffffff)) {
+    piVar10[1] = (int)piVar9;
+  }
+  else {
+    piVar10[2] = (int)piVar9;
+  }
+  if ((piVar8 == (int *)0x0) || (piVar11 == (int *)0x0)) {
+    sVar7 = *(short *)(piVar4 + 5);
+    piVar8 = piVar9;
+  }
+  else {
+    uVar1 = *(undefined2 *)(piVar4 + 5);
+    sVar7 = *(short *)(piVar9 + 5);
+    piVar9[1] = (int)piVar8;
+    *(undefined2 *)(piVar9 + 5) = uVar1;
+    *piVar8 = (int)piVar9;
+    piVar8 = (int *)piVar9[2];
+    if (piVar9 == piVar11) {
+      *piVar9 = (int)piVar10;
+      piVar10 = piVar9;
+    }
+    else {
+      piVar10 = (int *)*piVar9;
+      *piVar9 = *piVar4;
+      piVar10[1] = (int)piVar8;
+      piVar9[2] = (int)piVar11;
+      *piVar11 = (int)piVar9;
+    }
+  }
+  if (piVar8 != (int *)0x0) {
+    *piVar8 = (int)piVar10;
+  }
+  if (sVar7 != 0) {
+    if ((piVar8 == (int *)0x0) || (*(short *)(piVar8 + 5) != 0)) {
+      do {
+        piVar11 = piVar10;
+        if (piVar8 == (int *)*puVar6) break;
+        piVar10 = (int *)piVar11[1];
+        if (piVar8 == piVar10) {
+          piVar10 = (int *)piVar11[2];
+          if (*(short *)(piVar10 + 5) == 0) {
+            *(undefined2 *)(piVar10 + 5) = 1;
+            piVar8 = (int *)piVar11[2];
+            *(undefined2 *)(piVar11 + 5) = 0;
+            piVar11[2] = piVar8[1];
+            if ((undefined4 *)piVar8[1] != (undefined4 *)0x0) {
+              *(undefined4 *)piVar8[1] = piVar11;
+            }
+            *piVar8 = *piVar11;
+            iVar2 = *piVar11;
+            if (iVar2 == 0) {
+              *puVar6 = piVar8;
+            }
+            else if (piVar11 == *(int **)(iVar2 + 4)) {
+              *(int **)(iVar2 + 4) = piVar8;
+            }
+            else {
+              *(int **)(iVar2 + 8) = piVar8;
+            }
+            piVar8[1] = (int)piVar11;
+            *piVar11 = (int)piVar8;
+            piVar10 = (int *)piVar11[2];
+          }
+          iVar2 = piVar10[1];
+          if (((iVar2 != 0) && (*(short *)(iVar2 + 0x14) != 1)) ||
+             ((piVar10[2] != 0 && (*(short *)(piVar10[2] + 0x14) != 1)))) {
+            if ((piVar10[2] == 0) || (*(short *)(piVar10[2] + 0x14) == 1)) {
+              *(undefined2 *)(iVar2 + 0x14) = 1;
+              *(undefined2 *)(piVar10 + 5) = 0;
+              RedBlackTree_RightRotate<void_*,void_*>(puVar6,piVar10);
+              piVar10 = (int *)piVar11[2];
+            }
+            *(undefined2 *)(piVar10 + 5) = *(undefined2 *)(piVar11 + 5);
+            *(undefined2 *)(piVar11 + 5) = 1;
+            *(undefined2 *)(piVar10[2] + 0x14) = 1;
+            RedBlackTree_LeftRotate<void_*,void_*>(puVar6,piVar11);
+LAB_828f4074:
+            piVar8 = (int *)*puVar6;
+            break;
+          }
+        }
+        else {
+          if (*(short *)(piVar10 + 5) == 0) {
+            *(undefined2 *)(piVar10 + 5) = 1;
+            *(undefined2 *)(piVar11 + 5) = 0;
+            iVar2 = *piVar11;
+            piVar8 = (int *)piVar11[1];
+            if (iVar2 == 0) {
+              *puVar6 = piVar8;
+            }
+            else if (*(int **)(iVar2 + 4) == piVar11) {
+              *(int **)(iVar2 + 4) = piVar8;
+            }
+            else {
+              *(int **)(iVar2 + 8) = piVar8;
+            }
+            *piVar8 = *piVar11;
+            *piVar11 = (int)piVar8;
+            puVar3 = (undefined4 *)piVar8[2];
+            piVar11[1] = (int)puVar3;
+            if (puVar3 != (undefined4 *)0x0) {
+              *puVar3 = piVar11;
+            }
+            piVar8[2] = (int)piVar11;
+            piVar10 = (int *)piVar11[1];
+          }
+          iVar2 = piVar10[1];
+          if (((iVar2 != 0) && (*(short *)(iVar2 + 0x14) != 1)) ||
+             ((piVar10[2] != 0 && (*(short *)(piVar10[2] + 0x14) != 1)))) {
+            if ((iVar2 == 0) || (*(short *)(iVar2 + 0x14) == 1)) {
+              *(undefined2 *)(piVar10[2] + 0x14) = 1;
+              *(undefined2 *)(piVar10 + 5) = 0;
+              RedBlackTree_LeftRotate<void_*,void_*>(puVar6,piVar10);
+              piVar10 = (int *)piVar11[1];
+            }
+            *(undefined2 *)(piVar10 + 5) = *(undefined2 *)(piVar11 + 5);
+            *(undefined2 *)(piVar11 + 5) = 1;
+            *(undefined2 *)(piVar10[1] + 0x14) = 1;
+            RedBlackTree_RightRotate<void_*,void_*>(puVar6,piVar11);
+            goto LAB_828f4074;
+          }
+        }
+        *(undefined2 *)(piVar10 + 5) = 0;
+        piVar10 = (int *)*piVar11;
+        piVar8 = piVar11;
+      } while (*(short *)(piVar11 + 5) == 1);
+      if (piVar8 != (int *)0x0) {
+        *(undefined2 *)(piVar8 + 5) = 1;
+      }
+    }
+    else {
+      *(undefined2 *)(piVar8 + 5) = 1;
+    }
+  }
+  return;
 }
 

@@ -9,7 +9,6 @@ void FX_Register_FastFile(undefined8 param_1)
   
   iVar1 = I_strnicmp(param_1,0xffffffff82010478,3);
   if ((iVar1 != 0) && (iVar1 = I_strnicmp(param_1,0xffffffff82010470,4), iVar1 != 0)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820abb40,0x806,0,0xffffffff8200e320,0xffffffff820abb98,param_1);
   }
   DB_FindXAssetHeader(0x20,param_1,1);
@@ -26,7 +25,6 @@ void FX_Register(undefined8 param_1)
   
   iVar1 = I_strnicmp(param_1,0xffffffff82010478,3);
   if ((iVar1 != 0) && (iVar1 = I_strnicmp(param_1,0xffffffff82010470,4), iVar1 != 0)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820abb40,0x828,0,0xffffffff8200e320,0xffffffff820abb98,param_1);
   }
   FX_Register_FastFile(param_1);

@@ -51,6 +51,54 @@
 ; 082B43BB0  writeSimpleBlock  (WebM_atvi_opt/vpx/libmkv/WebMElement.c:43)
   082B43BB0  7D8802A6             mfspr r12,LR
   082B43BB4  4813A979             bl 0x82c7e52c
+  082B43BB8  9421FF80             stwu r1,-0x80(r1)
+  082B43BBC  21660000             subfic r11,r6,0x0
+  082B43BC0  9881009F             stb r4,0x9f(r1)
+  082B43BC4  7D3D4B78             or r29,r9,r9
+  082B43BC8  B0A100A6             sth r5,0xa6(r1)
+  082B43BCC  7D2A5110             subfe r9,r10,r10
+  082B43BD0  38C00080             li r6,0x80
+  082B43BD4  54E50E3C             rlwinm r5,r7,0x1,0x18,0x1e
+  082B43BD8  7D243038             and r4,r9,r6
+  082B43BDC  7C7E1B78             or r30,r3,r3
+  082B43BE0  5503063E             rlwinm r3,r8,0x0,0x18,0x1f
+  082B43BE4  7CAB2378             or r11,r5,r4
+  082B43BE8  7D5F5378             or r31,r10,r10
+  082B43BEC  7D691B78             or r9,r11,r3
+  082B43BF0  394A0004             addi r10,r10,0x4
+  082B43BF4  99210050             stb r9,0x50(r1)
+  082B43BF8  7FC3F378             or r3,r30,r30
+  082B43BFC  91410054             stw r10,0x54(r1)
+  082B43C00  388000A3             li r4,0xa3
+  082B43C04  4BFFF97D             bl 0x82b43580
+  082B43C08  81010054             lwz r8,0x54(r1)
+  082B43C0C  7FC3F378             or r3,r30,r30
+  082B43C10  65071000             oris r7,r8,0x1000
+  082B43C14  38A00004             li r5,0x4
+  082B43C18  90E10054             stw r7,0x54(r1)
+  082B43C1C  38810054             addi r4,r1,0x54
+  082B43C20  4BFF4131             bl 0x82b37d50
+  082B43C24  8961009F             lbz r11,0x9f(r1)
+  082B43C28  7FC3F378             or r3,r30,r30
+  082B43C2C  616A0080             ori r10,r11,0x80
+  082B43C30  38A00001             li r5,0x1
+  082B43C34  9941009F             stb r10,0x9f(r1)
+  082B43C38  3881009F             addi r4,r1,0x9f
+  082B43C3C  4BFF40CD             bl 0x82b37d08
+  082B43C40  7FC3F378             or r3,r30,r30
+  082B43C44  38A00002             li r5,0x2
+  082B43C48  388100A6             addi r4,r1,0xa6
+  082B43C4C  4BFF4105             bl 0x82b37d50
+  082B43C50  7FC3F378             or r3,r30,r30
+  082B43C54  38A00001             li r5,0x1
+  082B43C58  38810050             addi r4,r1,0x50
+  082B43C5C  4BFF40AD             bl 0x82b37d08
+  082B43C60  7FE5FB78             or r5,r31,r31
+  082B43C64  7FA4EB78             or r4,r29,r29
+  082B43C68  7FC3F378             or r3,r30,r30
+  082B43C6C  4BFF409D             bl 0x82b37d08
+  082B43C70  38210080             addi r1,r1,0x80
+  082B43C74  4813A908             b 0x82c7e57c
 
 ; 082B43C78  generateTrackID  (WebM_atvi_opt/vpx/libmkv/WebMElement.c:58)
   082B43C78  7D8802A6             mfspr r12,LR
@@ -79,6 +127,76 @@
 ; 082B43CD0  writeVideoTrack  (WebM_atvi_opt/vpx/libmkv/WebMElement.c:72)
   082B43CD0  7D8802A6             mfspr r12,LR
   082B43CD4  4813A84D             bl 0x82c7e520
+  082B43CD8  DBE1FFC0             stfd f31,-0x40(r1)
+  082B43CDC  9421FF60             stwu r1,-0xa0(r1)
+  082B43CE0  7C9F2378             or r31,r4,r4
+  082B43CE4  FFE00890             fmr f31,f1
+  082B43CE8  38A000AE             li r5,0xae
+  082B43CEC  38810058             addi r4,r1,0x58
+  082B43CF0  7C7E1B78             or r30,r3,r3
+  082B43CF4  7CDD3378             or r29,r6,r6
+  082B43CF8  7CFC3B78             or r28,r7,r7
+  082B43CFC  7D1B4378             or r27,r8,r8
+  082B43D00  4BFF4159             bl 0x82b37e58
+  082B43D04  7FC3F378             or r3,r30,r30
+  082B43D08  7FE5FB78             or r5,r31,r31
+  082B43D0C  388000D7             li r4,0xd7
+  082B43D10  4BFFF999             bl 0x82b436a8
+  082B43D14  38600000             li r3,0x0
+  082B43D18  4813D9D1             bl 0x82c816e8
+  082B43D1C  7BEB0020             rldicl r11,r31,0x0,0x20
+  082B43D20  7F4359D2             mulld r26,r3,r11
+  082B43D24  48142AD5             bl 0x82c867f8
+  082B43D28  787F07C6             rldicr r31,r3,0x20,0x1f
+  082B43D2C  48142ACD             bl 0x82c867f8
+  082B43D30  7C6B07B4             extsw r11,r3
+  082B43D34  574A003E             rlwinm r10,r26,0x0,0x0,0x1f
+  082B43D38  7D6BFA14             add r11,r11,r31
+  082B43D3C  7FC3F378             or r3,r30,r30
+  082B43D40  5569003E             rlwinm r9,r11,0x0,0x0,0x1f
+  082B43D44  388073C5             li r4,0x73c5
+  082B43D48  7D255278             xor r5,r9,r10
+  082B43D4C  4BFFF95D             bl 0x82b436a8
+  082B43D50  3D008227             lis r8,-0x7dd9
+  082B43D54  3C800025             lis r4,0x25
+  082B43D58  7FC3F378             or r3,r30,r30
+  082B43D5C  38A81390             addi r5,r8,0x1390
+  082B43D60  60848688             ori r4,r4,0x8688
+  082B43D64  4BFFFC25             bl 0x82b43988
+  082B43D68  7FC3F378             or r3,r30,r30
+  082B43D6C  38A00001             li r5,0x1
+  082B43D70  38800083             li r4,0x83
+  082B43D74  4BFFF935             bl 0x82b436a8
+  082B43D78  7FC3F378             or r3,r30,r30
+  082B43D7C  7FA5EB78             or r5,r29,r29
+  082B43D80  38800086             li r4,0x86
+  082B43D84  4BFFFC05             bl 0x82b43988
+  082B43D88  7FC3F378             or r3,r30,r30
+  082B43D8C  38A000E0             li r5,0xe0
+  082B43D90  38810050             addi r4,r1,0x50
+  082B43D94  4BFF40C5             bl 0x82b37e58
+  082B43D98  7FC3F378             or r3,r30,r30
+  082B43D9C  7F85E378             or r5,r28,r28
+  082B43DA0  388000B0             li r4,0xb0
+  082B43DA4  4BFFF905             bl 0x82b436a8
+  082B43DA8  7FC3F378             or r3,r30,r30
+  082B43DAC  7F65DB78             or r5,r27,r27
+  082B43DB0  388000BA             li r4,0xba
+  082B43DB4  4BFFF8F5             bl 0x82b436a8
+  082B43DB8  3C800023             lis r4,0x23
+  082B43DBC  7FC3F378             or r3,r30,r30
+  082B43DC0  FC20F890             fmr f1,f31
+  082B43DC4  608483E3             ori r4,r4,0x83e3
+  082B43DC8  4BFFFAC1             bl 0x82b43888
+  082B43DCC  7FC3F378             or r3,r30,r30
+  082B43DD0  38810050             addi r4,r1,0x50
+  082B43DD4  4BFF40FD             bl 0x82b37ed0
+  082B43DD8  38810058             addi r4,r1,0x58
+  082B43DDC  7FC3F378             or r3,r30,r30
+  082B43DE0  4BFF40F1             bl 0x82b37ed0
+  082B43DE4  382100A0             addi r1,r1,0xa0
+  082B43DE8  CBE1FFC0             lfd f31,-0x40(r1)
+  082B43DEC  4813A784             b 0x82c7e570
 
 ; 082B43DF0  writeAudioTrack  (WebM_atvi_opt/vpx/libmkv/WebMElement.c:96)
   082B43DF0  7D8802A6             mfspr r12,LR
@@ -158,6 +276,42 @@
 ; 082B43F18  writeSegmentInformation  (WebM_atvi_opt/vpx/libmkv/WebMElement.c:123)
   082B43F18  7D8802A6             mfspr r12,LR
   082B43F1C  4813A611             bl 0x82c7e52c
+  082B43F20  DBE1FFD8             stfd f31,-0x28(r1)
+  082B43F24  9421FF80             stwu r1,-0x80(r1)
+  082B43F28  7CBD2B78             or r29,r5,r5
+  082B43F2C  FFE00890             fmr f31,f1
+  082B43F30  3CA01549             lis r5,0x1549
+  082B43F34  7C7F1B78             or r31,r3,r3
+  082B43F38  60A5A966             ori r5,r5,0xa966
+  082B43F3C  7C9E2378             or r30,r4,r4
+  082B43F40  4BFF3F19             bl 0x82b37e58
+  082B43F44  3C80002A             lis r4,0x2a
+  082B43F48  7FE3FB78             or r3,r31,r31
+  082B43F4C  7FA5EB78             or r5,r29,r29
+  082B43F50  6084D7B1             ori r4,r4,0xd7b1
+  082B43F54  4BFFF755             bl 0x82b436a8
+  082B43F58  3D608202             lis r11,-0x7dfe
+  082B43F5C  7FE3FB78             or r3,r31,r31
+  082B43F60  38804489             li r4,0x4489
+  082B43F64  C80B8590             lfd f0,-0x7a70(r11)
+  082B43F68  FC3F0032             fmul f1,f31,f0
+  082B43F6C  4BFFF91D             bl 0x82b43888
+  082B43F70  3D408227             lis r10,-0x7dd9
+  082B43F74  7FE3FB78             or r3,r31,r31
+  082B43F78  38AA13B8             addi r5,r10,0x13b8
+  082B43F7C  38804D80             li r4,0x4d80
+  082B43F80  4BFFFA09             bl 0x82b43988
+  082B43F84  3D208227             lis r9,-0x7dd9
+  082B43F88  7FE3FB78             or r3,r31,r31
+  082B43F8C  38A9139C             addi r5,r9,0x139c
+  082B43F90  38805741             li r4,0x5741
+  082B43F94  4BFFF9F5             bl 0x82b43988
+  082B43F98  7FC4F378             or r4,r30,r30
+  082B43F9C  7FE3FB78             or r3,r31,r31
+  082B43FA0  4BFF3F31             bl 0x82b37ed0
+  082B43FA4  38210080             addi r1,r1,0x80
+  082B43FA8  CBE1FFD8             lfd f31,-0x28(r1)
+  082B43FAC  4813A5D0             b 0x82c7e57c
 
 ; 082B43AF0  time  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/xb2sdk/include/xbox/time.inl:128)
   082B43AF0  4813DBF8             b 0x82c816e8

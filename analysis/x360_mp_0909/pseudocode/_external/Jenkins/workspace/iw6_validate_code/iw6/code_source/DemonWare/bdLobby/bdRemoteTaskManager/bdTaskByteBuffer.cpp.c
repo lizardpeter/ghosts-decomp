@@ -2,21 +2,43 @@
 
 // 082C6B2F8  bdTaskByteBuffer::bdTaskByteBuffer  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdRemoteTaskManager/bdTaskByteBuffer.cpp:44)
 
-void bdTaskByteBuffer__bdTaskByteBuffer(void)
+undefined4 * bdTaskByteBuffer__bdTaskByteBuffer(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined4 *puVar1;
+  
+  puVar1 = (undefined4 *)FUN_82c7e52c();
+  bdByteBuffer__bdByteBuffer(puVar1,0);
+  puVar1[7] = 0;
+  *puVar1 = &PTR_bdTaskByteBuffer___scalar_deleting_destructor__822b89bc;
+  puVar1[8] = 0;
+  puVar1[9] = 0;
+  puVar1[10] = 0;
+  bdTaskByteBuffer__setupTaskData(puVar1,param_2);
+  return puVar1;
 }
 
 
 // 082C6B3D8  bdTaskByteBuffer::bdTaskByteBuffer  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdRemoteTaskManager/bdTaskByteBuffer.cpp:54)
 
-void bdTaskByteBuffer__bdTaskByteBuffer(void)
+undefined4 *
+bdTaskByteBuffer__bdTaskByteBuffer(undefined8 param_1,ulonglong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined4 *puVar1;
+  
+  puVar1 = (undefined4 *)FUN_82c7e528();
+  bdByteBuffer__bdByteBuffer(puVar1,0,0);
+  puVar1[7] = 0;
+  *puVar1 = &PTR_bdTaskByteBuffer___scalar_deleting_destructor__822b89bc;
+  puVar1[8] = 0;
+  puVar1[9] = 0;
+  puVar1[10] = 0;
+  if ((param_2 & 0xffffffff) != 0) {
+    bdTaskByteBuffer__setupTaskData(puVar1,param_3);
+    memcpy((void *)puVar1[3],(void *)param_2,(size_t)param_3);
+  }
+  return puVar1;
 }
 
 
@@ -62,7 +84,6 @@ void bdTaskByteBuffer__setHeaderSize(int param_1,uint param_2)
 
 {
   if (5 < param_2) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff822b8948,0x5f,0,0xffffffff82001044,0xffffffff822b8918,
                     0xffffffff822b8930);
   }

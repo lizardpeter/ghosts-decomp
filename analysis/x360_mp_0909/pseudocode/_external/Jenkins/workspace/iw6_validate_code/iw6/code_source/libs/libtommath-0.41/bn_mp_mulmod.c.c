@@ -2,10 +2,22 @@
 
 // 082C792D8  mp_mulmod  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtommath-0.41/bn_mp_mulmod.c:20)
 
-void mp_mulmod(void)
+undefined8 mp_mulmod(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined8 uVar1;
+  undefined8 uVar2;
+  undefined1 auStack_40 [64];
+  
+  uVar1 = FUN_82c7e528();
+  uVar2 = mp_init(auStack_40);
+  if ((int)uVar2 == 0) {
+    uVar2 = mp_mul(uVar1,param_2,auStack_40);
+    if ((int)uVar2 == 0) {
+      uVar2 = mp_mod(auStack_40,param_3,param_4);
+    }
+    mp_clear(auStack_40);
+  }
+  return uVar2;
 }
 

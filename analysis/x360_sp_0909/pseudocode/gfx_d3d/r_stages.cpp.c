@@ -48,7 +48,6 @@ void R_StageContainsPoint(int param_1,float *param_2)
   float local_28;
   
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821ff2b0,0x2f,0,0xffffffff82000bdc,0xffffffff821ff33c);
   }
   iVar1 = param_1 * 0x14 + DAT_83b5831c;
@@ -62,11 +61,35 @@ void R_StageContainsPoint(int param_1,float *param_2)
 
 // 08292BA50  R_GetStageIndex  (gfx_d3d/r_stages.cpp:57)
 
-void R_GetStageIndex(void)
+uint R_GetStageIndex(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  float *pfVar1;
+  int iVar2;
+  uint uVar3;
+  float local_50;
+  float local_4c;
+  float local_48;
+  
+  pfVar1 = (float *)FUN_82a8cfd0();
+  uVar3 = 1;
+  if (1 < DAT_83b58320) {
+    do {
+      if (uVar3 == 0) {
+        MyAssertHandler(0xffffffff821ff2b0,0x2f,0,0xffffffff82000bdc,0xffffffff821ff33c);
+      }
+      iVar2 = uVar3 * 0x14 + DAT_83b5831c;
+      local_50 = *pfVar1 - *(float *)(iVar2 + 4);
+      local_4c = pfVar1[1] - *(float *)(iVar2 + 8);
+      local_48 = pfVar1[2] - *(float *)(iVar2 + 0xc);
+      iVar2 = CM_TestStageTriggerContainsPoint(*(undefined2 *)(iVar2 + 0x10),&local_50);
+      if (iVar2 != 0) {
+        return uVar3;
+      }
+      uVar3 = uVar3 + 1;
+    } while (uVar3 < DAT_83b58320);
+  }
+  return 0;
 }
 
 
@@ -84,11 +107,60 @@ void * R_ClearRemapStage(void)
 
 // 08292BB30  R_RemapStage  (gfx_d3d/r_stages.cpp:76)
 
-void R_RemapStage(void)
+void R_RemapStage(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  char cVar3;
+  int iVar1;
+  undefined4 uVar2;
+  int iVar4;
+  int *piVar5;
+  undefined4 *puVar6;
+  int *piVar7;
+  
+  cVar3 = FUN_82a8cfdc();
+  iVar1 = R_GetStageIndex(param_2);
+  uVar2 = R_GetStageIndex(param_3);
+  iVar4 = 0;
+  piVar7 = &DAT_847a1a88;
+  piVar5 = piVar7;
+  do {
+    if (*piVar5 == iVar1) {
+      if (cVar3 != '\0') {
+        iVar4 = iVar4 + 1;
+        if (iVar4 < 8) {
+          iVar1 = 8 - iVar4;
+          puVar6 = (undefined4 *)(iVar4 * 8 + -0x7b85e57c);
+          do {
+            puVar6[-1] = puVar6[1];
+            *puVar6 = puVar6[2];
+            puVar6 = puVar6 + 2;
+            iVar1 = iVar1 + -1;
+          } while (iVar1 != 0);
+        }
+        DAT_847a1ac0 = 0;
+        DAT_847a1ac4 = 0;
+        return;
+      }
+      *(undefined4 *)(iVar4 * 8 + -0x7b85e574) = uVar2;
+      return;
+    }
+    piVar5 = piVar5 + 2;
+    iVar4 = iVar4 + 1;
+  } while ((int)piVar5 < -0x7b85e538);
+  if (cVar3 == '\0') {
+    iVar4 = 0;
+    do {
+      if (*piVar7 == 0) {
+        (&DAT_847a1a88)[iVar4 * 2] = iVar1;
+        *(undefined4 *)(iVar4 * 8 + -0x7b85e574) = uVar2;
+        return;
+      }
+      piVar7 = piVar7 + 2;
+      iVar4 = iVar4 + 1;
+    } while ((int)piVar7 < -0x7b85e538);
+  }
+  return;
 }
 
 
@@ -134,7 +206,6 @@ longlong R_GetStageByIndex(ulonglong param_1)
 
 {
   if ((ulonglong)DAT_83b58320 <= (param_1 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821ff2b0,0x97,0,0xffffffff821ff300,param_1);
   }
   return (param_1 + (param_1 & 0x3fffffff) * 4 & 0x3fffffff) * 4 + (ulonglong)DAT_83b5831c;
@@ -143,10 +214,31 @@ longlong R_GetStageByIndex(ulonglong param_1)
 
 // 08292BC78  R_UpdateActiveStage  (gfx_d3d/r_stages.cpp:158)
 
-void R_UpdateActiveStage(void)
+void R_UpdateActiveStage(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar1;
+  int iVar2;
+  undefined4 *puVar3;
+  undefined4 *puVar4;
+  longlong lVar5;
+  
+  iVar1 = FUN_82a8cfdc();
+  *(undefined1 *)(iVar1 + 0x14) = 1;
+  if (DAT_83b58320 == '\0') {
+    MyAssertHandler(0xffffffff821ff2b0,0xad,0,0xffffffff82000bdc,0xffffffff821ff358);
+  }
+  R_GetStageIndex(param_2);
+  iVar2 = R_RemapStageIndex();
+  puVar3 = (undefined4 *)(iVar1 + -4);
+  lVar5 = 5;
+  puVar4 = (undefined4 *)(iVar2 * 0x14 + DAT_83b5831c + -4);
+  do {
+    puVar4 = puVar4 + 1;
+    puVar3 = puVar3 + 1;
+    *puVar3 = *puVar4;
+    lVar5 = lVar5 + -1;
+  } while (lVar5 != 0);
+  return;
 }
 

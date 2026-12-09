@@ -173,6 +173,65 @@ LAB_8293c36c:
 ; 08293C390  XSurfaceGetMaterialNamePrefix  (gfx_d3d/r_xsurface.cpp:202)
   08293C390  7D8802A6             mfspr r12,LR
   08293C394  48150C49             bl 0x82a8cfdc
+  08293C398  9421FF90             stwu r1,-0x70(r1)
+  08293C39C  7C7D1B78             or r29,r3,r3
+  08293C3A0  7C9E2378             or r30,r4,r4
+  08293C3A4  7CBF2B78             or r31,r5,r5
+  08293C3A8  2B060010             cmplwi cr6,r6,0x10
+  08293C3AC  40980028             bge cr6,0x8293c3d4
+  08293C3B0  3D608220             lis r11,-0x7de0
+  08293C3B4  3D408200             lis r10,-0x7e00
+  08293C3B8  3D208220             lis r9,-0x7de0
+  08293C3BC  38EB3C68             addi r7,r11,0x3c68
+  08293C3C0  38CA0BDC             addi r6,r10,0xbdc
+  08293C3C4  38693BE0             addi r3,r9,0x3be0
+  08293C3C8  38A00000             li r5,0x0
+  08293C3CC  388000D1             li r4,0xd1
+  08293C3D0  4BE14D39             bl 0x82751108
+LAB_8293c3d4:
+  08293C3D4  3940006D             li r10,0x6d
+  08293C3D8  39600001             li r11,0x1
+  08293C3DC  995F0000             stb r10,0x0(r31)
+  08293C3E0  2B1E0007             cmplwi cr6,r30,0x7
+  08293C3E4  409A0010             bne cr6,0x8293c3f4
+  08293C3E8  39400076             li r10,0x76
+  08293C3EC  39600002             li r11,0x2
+  08293C3F0  995F0001             stb r10,0x1(r31)
+LAB_8293c3f4:
+  08293C3F4  57AA077A             rlwinm r10,r29,0x0,0x1d,0x1d
+  08293C3F8  57A9043E             rlwinm r9,r29,0x0,0x10,0x1f
+  08293C3FC  2B0A0000             cmplwi cr6,r10,0x0
+  08293C400  419A0010             beq cr6,0x8293c410
+  08293C404  39400071             li r10,0x71
+  08293C408  7D4BF9AE             stbx r10,r11,r31
+  08293C40C  396B0001             addi r11,r11,0x1
+LAB_8293c410:
+  08293C410  552807FE             rlwinm r8,r9,0x0,0x1f,0x1f
+  08293C414  39400000             li r10,0x0
+  08293C418  2B080000             cmplwi cr6,r8,0x0
+  08293C41C  419A0014             beq cr6,0x8293c430
+  08293C420  39000067             li r8,0x67
+  08293C424  39400001             li r10,0x1
+  08293C428  7D0BF9AE             stbx r8,r11,r31
+  08293C42C  396B0001             addi r11,r11,0x1
+LAB_8293c430:
+  08293C430  552907BC             rlwinm r9,r9,0x0,0x1e,0x1e
+  08293C434  2B090000             cmplwi cr6,r9,0x0
+  08293C438  409A001C             bne cr6,0x8293c454
+  08293C43C  554A063E             rlwinm r10,r10,0x0,0x18,0x1f
+  08293C440  2B0A0000             cmplwi cr6,r10,0x0
+  08293C444  409A0010             bne cr6,0x8293c454
+  08293C448  39400063             li r10,0x63
+  08293C44C  7D4BF9AE             stbx r10,r11,r31
+  08293C450  396B0001             addi r11,r11,0x1
+LAB_8293c454:
+  08293C454  7D4BFA14             add r10,r11,r31
+  08293C458  3920002F             li r9,0x2f
+  08293C45C  39000000             li r8,0x0
+  08293C460  7D2BF9AE             stbx r9,r11,r31
+  08293C464  990A0001             stb r8,0x1(r10)
+  08293C468  38210070             addi r1,r1,0x70
+  08293C46C  48150BC0             b 0x82a8d02c
 
 ; 08293C470  XSurfaceGetVert0Size  (gfx_d3d/r_xsurface.cpp:278)
   08293C470  A1630000             lhz r11,0x0(r3)

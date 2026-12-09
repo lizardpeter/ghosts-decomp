@@ -20,7 +20,6 @@ void __cdecl malloc_init(void)
 {
   pre_main();
   if (DAT_841ed9a0 != '\0') {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821a6fe0,0x41,0,0xffffffff82000bdc,0xffffffff821a703c);
   }
   HeapRegion_Init(0xffffffff841eb968,0xffffffff841eb9a0,0x2000);
@@ -57,11 +56,25 @@ void MallocOutOfMemory(undefined8 param_1)
 
 // 0827D0D88  MallocHeapAlloc  (xenon/xenon_malloc_replace.cpp:105)
 
-void MallocHeapAlloc(void)
+ulonglong MallocHeapAlloc(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined8 uVar1;
+  ulonglong uVar2;
+  
+  uVar1 = FUN_82a8cfdc();
+  if (DAT_841ed9a0 == '\0') {
+    malloc_init();
+  }
+  Sys_EnterCriticalSection(0x22);
+  uVar2 = Heap_Allocate(0xffffffff841eb978,uVar1,param_2,0);
+  Sys_LeaveCriticalSection(0x22);
+  if ((uVar2 & 0xffffffff) == 0) {
+    Com_Printf(0,0xffffffff821a7058,uVar1);
+    Heap_DebugPrintBlocks(0xffffffff841eb978);
+    Sys_OutOfMemErrorInternal(0x11,0xffffffff821a6fe0,100);
+  }
+  return uVar2;
 }
 
 
@@ -82,11 +95,25 @@ void MallocHeapFree(undefined8 param_1)
 
 // 0827D0E88  MallocHeapRealloc  (xenon/xenon_malloc_replace.cpp:137)
 
-void MallocHeapRealloc(void)
+ulonglong MallocHeapRealloc(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  undefined8 uVar1;
+  ulonglong uVar2;
+  
+  uVar1 = FUN_82a8cfd8();
+  if (DAT_841ed9a0 == '\0') {
+    malloc_init();
+  }
+  Sys_EnterCriticalSection(0x22);
+  uVar2 = Heap_Reallocate(0xffffffff841eb978,uVar1,param_2,param_3,0);
+  Sys_LeaveCriticalSection(0x22);
+  if ((uVar2 & 0xffffffff) == 0) {
+    Com_Printf(0,0xffffffff821a7058,param_2);
+    Heap_DebugPrintBlocks(0xffffffff841eb978);
+    Sys_OutOfMemErrorInternal(0x11,0xffffffff821a6fe0,100);
+  }
+  return uVar2;
 }
 
 
@@ -95,8 +122,9 @@ void MallocHeapRealloc(void)
 void MallocNotImplemented(void)
 
 {
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff821a6fe0,0x9e,0,0xffffffff821a7080);
+  Sys_OutOfMemErrorInternal(0x13,0xffffffff821a6fe0,0xa1);
+  return;
 }
 
 
@@ -109,7 +137,6 @@ void * calloc(size_t _Count,size_t _Size)
   
   uVar1 = MallocHeapAlloc((longlong)(int)_Count * (longlong)(int)_Size,0x10);
   if ((uVar1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821a6fe0,0xac,0,0xffffffff82000bdc,0xffffffff821a70b0);
   }
   Com_Memset(uVar1,0,(longlong)(int)_Count * (longlong)(int)_Size);
@@ -141,7 +168,6 @@ void * malloc(size_t _Size)
   
   pvVar1 = (void *)MallocHeapAlloc(_Size,0x10);
   if (pvVar1 == (void *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821a6fe0,0xc3,0,0xffffffff82000bdc,0xffffffff821a70b0);
   }
   return pvVar1;
@@ -157,7 +183,6 @@ void * realloc(void *_Memory,size_t _NewSize)
   
   pvVar1 = (void *)MallocHeapRealloc(_Memory,_NewSize,0x10);
   if (pvVar1 == (void *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821a6fe0,0xcd,0,0xffffffff82000bdc,0xffffffff821a70b8);
   }
   return pvVar1;
@@ -169,8 +194,9 @@ void * realloc(void *_Memory,size_t _NewSize)
 ulong _set_malloc_crt_max_wait(ulong _NewValue)
 
 {
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff821a6fe0,0x9e,0,0xffffffff821a7080);
+  Sys_OutOfMemErrorInternal(0x13,0xffffffff821a6fe0,0xa1);
+  return 0;
 }
 
 
@@ -179,11 +205,12 @@ ulong _set_malloc_crt_max_wait(ulong _NewValue)
 /* WARNING: Unknown calling convention: __cdecl */
 /* get_sbh_threshold */
 
-void __cdecl get_sbh_threshold(void)
+undefined8 __cdecl get_sbh_threshold(void)
 
 {
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff821a6fe0,0x9e,0,0xffffffff821a7080);
+  Sys_OutOfMemErrorInternal(0x13,0xffffffff821a6fe0,0xa1);
+  return 0;
 }
 
 
@@ -192,11 +219,12 @@ void __cdecl get_sbh_threshold(void)
 /* WARNING: Unknown calling convention: __cdecl */
 /* set_sbh_threshold */
 
-void __cdecl set_sbh_threshold(void)
+undefined8 __cdecl set_sbh_threshold(void)
 
 {
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff821a6fe0,0x9e,0,0xffffffff821a7080);
+  Sys_OutOfMemErrorInternal(0x13,0xffffffff821a6fe0,0xa1);
+  return 0;
 }
 
 
@@ -205,11 +233,12 @@ void __cdecl set_sbh_threshold(void)
 /* WARNING: Unknown calling convention: __cdecl */
 /* set_amblksiz */
 
-void __cdecl set_amblksiz(void)
+undefined8 __cdecl set_amblksiz(void)
 
 {
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff821a6fe0,0x9e,0,0xffffffff821a7080);
+  Sys_OutOfMemErrorInternal(0x13,0xffffffff821a6fe0,0xa1);
+  return 0;
 }
 
 
@@ -218,11 +247,12 @@ void __cdecl set_amblksiz(void)
 /* WARNING: Unknown calling convention: __cdecl */
 /* get_amblksiz */
 
-void __cdecl get_amblksiz(void)
+undefined8 __cdecl get_amblksiz(void)
 
 {
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff821a6fe0,0x9e,0,0xffffffff821a7080);
+  Sys_OutOfMemErrorInternal(0x13,0xffffffff821a6fe0,0xa1);
+  return 0;
 }
 
 
@@ -231,8 +261,9 @@ void __cdecl get_amblksiz(void)
 int _heapadd(void *_Memory,size_t _Size)
 
 {
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff821a6fe0,0x9e,0,0xffffffff821a7080);
+  Sys_OutOfMemErrorInternal(0x13,0xffffffff821a6fe0,0xa1);
+  return 0;
 }
 
 
@@ -243,8 +274,9 @@ int _heapadd(void *_Memory,size_t _Size)
 int _heapchk(void)
 
 {
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff821a6fe0,0x9e,0,0xffffffff821a7080);
+  Sys_OutOfMemErrorInternal(0x13,0xffffffff821a6fe0,0xa1);
+  return 0;
 }
 
 
@@ -255,8 +287,9 @@ int _heapchk(void)
 int _heapmin(void)
 
 {
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff821a6fe0,0x9e,0,0xffffffff821a7080);
+  Sys_OutOfMemErrorInternal(0x13,0xffffffff821a6fe0,0xa1);
+  return 0;
 }
 
 
@@ -265,8 +298,9 @@ int _heapmin(void)
 int _heapset(uint _Fill)
 
 {
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff821a6fe0,0x9e,0,0xffffffff821a7080);
+  Sys_OutOfMemErrorInternal(0x13,0xffffffff821a6fe0,0xa1);
+  return 0;
 }
 
 
@@ -275,8 +309,9 @@ int _heapset(uint _Fill)
 int _heapwalk(_HEAPINFO *_EntryInfo)
 
 {
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff821a6fe0,0x9e,0,0xffffffff821a7080);
+  Sys_OutOfMemErrorInternal(0x13,0xffffffff821a6fe0,0xa1);
+  return 0;
 }
 
 
@@ -285,8 +320,9 @@ int _heapwalk(_HEAPINFO *_EntryInfo)
 size_t _heapused(size_t *_Used,size_t *_Commit)
 
 {
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff821a6fe0,0x9e,0,0xffffffff821a7080);
+  Sys_OutOfMemErrorInternal(0x13,0xffffffff821a6fe0,0xa1);
+  return 0;
 }
 
 
@@ -297,8 +333,9 @@ size_t _heapused(size_t *_Used,size_t *_Commit)
 intptr_t _get_heap_handle(void)
 
 {
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff821a6fe0,0x9e,0,0xffffffff821a7080);
+  Sys_OutOfMemErrorInternal(0x13,0xffffffff821a6fe0,0xa1);
+  return 0;
 }
 
 
@@ -307,8 +344,9 @@ intptr_t _get_heap_handle(void)
 char * strdup(char *_Src)
 
 {
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff821a6fe0,0x9e,0,0xffffffff821a7080);
+  Sys_OutOfMemErrorInternal(0x13,0xffffffff821a6fe0,0xa1);
+  return (char *)0x0;
 }
 
 
@@ -317,8 +355,9 @@ char * strdup(char *_Src)
 void * _recalloc(void *_Memory,size_t _Count,size_t _Size)
 
 {
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff821a6fe0,0x9e,0,0xffffffff821a7080);
+  Sys_OutOfMemErrorInternal(0x13,0xffffffff821a6fe0,0xa1);
+  return (void *)0x0;
 }
 
 
@@ -327,8 +366,20 @@ void * _recalloc(void *_Memory,size_t _Count,size_t _Size)
 void _aligned_free(void *_Memory)
 
 {
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff821a6fe0,0x9e,0,0xffffffff821a7080);
+  Sys_OutOfMemErrorInternal(0x13,0xffffffff821a6fe0,0xa1);
+  return;
+}
+
+
+// 0827D1650  _aligned_malloc  (xenon/xenon_malloc_replace.cpp:331)
+
+void * _aligned_malloc(size_t _Size,size_t _Alignment)
+
+{
+  MyAssertHandler(0xffffffff821a6fe0,0x9e,0,0xffffffff821a7080);
+  Sys_OutOfMemErrorInternal(0x13,0xffffffff821a6fe0,0xa1);
+  return (void *)0x0;
 }
 
 
@@ -337,8 +388,9 @@ void _aligned_free(void *_Memory)
 void * _aligned_offset_malloc(size_t _Size,size_t _Alignment,size_t _Offset)
 
 {
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff821a6fe0,0x9e,0,0xffffffff821a7080);
+  Sys_OutOfMemErrorInternal(0x13,0xffffffff821a6fe0,0xa1);
+  return (void *)0x0;
 }
 
 
@@ -347,8 +399,9 @@ void * _aligned_offset_malloc(size_t _Size,size_t _Alignment,size_t _Offset)
 void * _aligned_realloc(void *_Memory,size_t _NewSize,size_t _Alignment)
 
 {
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff821a6fe0,0x9e,0,0xffffffff821a7080);
+  Sys_OutOfMemErrorInternal(0x13,0xffffffff821a6fe0,0xa1);
+  return (void *)0x0;
 }
 
 
@@ -357,8 +410,9 @@ void * _aligned_realloc(void *_Memory,size_t _NewSize,size_t _Alignment)
 void * _aligned_recalloc(void *_Memory,size_t _Count,size_t _Size,size_t _Alignment)
 
 {
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff821a6fe0,0x9e,0,0xffffffff821a7080);
+  Sys_OutOfMemErrorInternal(0x13,0xffffffff821a6fe0,0xa1);
+  return (void *)0x0;
 }
 
 
@@ -367,8 +421,9 @@ void * _aligned_recalloc(void *_Memory,size_t _Count,size_t _Size,size_t _Alignm
 void * _aligned_offset_realloc(void *_Memory,size_t _NewSize,size_t _Alignment,size_t _Offset)
 
 {
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff821a6fe0,0x9e,0,0xffffffff821a7080);
+  Sys_OutOfMemErrorInternal(0x13,0xffffffff821a6fe0,0xa1);
+  return (void *)0x0;
 }
 
 
@@ -378,8 +433,9 @@ void * _aligned_offset_recalloc
                  (void *_Memory,size_t _Count,size_t _Size,size_t _Alignment,size_t _Offset)
 
 {
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff821a6fe0,0x9e,0,0xffffffff821a7080,_Offset);
+  Sys_OutOfMemErrorInternal(0x13,0xffffffff821a6fe0,0xa1);
+  return (void *)0x0;
 }
 
 
@@ -388,8 +444,9 @@ void * _aligned_offset_recalloc
 size_t _aligned_msize(void *_Memory,size_t _Alignment,size_t _Offset)
 
 {
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff821a6fe0,0x9e,0,0xffffffff821a7080);
+  Sys_OutOfMemErrorInternal(0x13,0xffffffff821a6fe0,0xa1);
+  return 0;
 }
 
 
@@ -398,8 +455,9 @@ size_t _aligned_msize(void *_Memory,size_t _Alignment,size_t _Offset)
 void * _expand(void *_Memory,size_t _NewSize)
 
 {
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff821a6fe0,0x9e,0,0xffffffff821a7080);
+  Sys_OutOfMemErrorInternal(0x13,0xffffffff821a6fe0,0xa1);
+  return (void *)0x0;
 }
 
 
@@ -408,10 +466,23 @@ void * _expand(void *_Memory,size_t _NewSize)
 /* WARNING: Unknown calling convention: __cdecl */
 /* msize */
 
-void __cdecl msize(void)
+undefined4 __cdecl msize(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  ulonglong uVar1;
+  int iVar2;
+  
+  uVar1 = FUN_82a8cfdc();
+  if ((uVar1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82197b60,0x2df,0,0xffffffff82000bdc,0xffffffff82197b58);
+  }
+  iVar2 = HeapBlockHeader_GetBlockHeader(uVar1);
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff82197b60,0x2e2,0,0xffffffff82000bdc,0xffffffff82197d58);
+  }
+  if (*(int *)(iVar2 + 8) != -0x307fe01f) {
+    MyAssertHandler(0xffffffff82197b60,0x2e3,0,0xffffffff82000bdc,0xffffffff82197d28);
+  }
+  return *(undefined4 *)(iVar2 + 4);
 }
 

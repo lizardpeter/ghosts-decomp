@@ -34,11 +34,65 @@ void bdTeamInfo___bdTeamInfo(undefined4 *param_1)
 
 // 082C64370  bdTeamInfo::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdTeams/bdTeamInfo.cpp:26)
 
-void bdTeamInfo__deserialize(void)
+longlong bdTeamInfo__deserialize(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  uint uVar1;
+  bool bVar2;
+  longlong lVar3;
+  char cVar4;
+  uint *puVar5;
+  longlong lVar6;
+  uint *puVar7;
+  char in_RESERVE;
+  undefined1 local_30 [48];
+  
+  lVar3 = FUN_82c7e52c();
+  puVar5 = (uint *)param_2;
+  cVar4 = bdByteBuffer__readUInt64(*puVar5,lVar3 + 8);
+  if (cVar4 == '\0') {
+LAB_82c643bc:
+    bVar2 = false;
+  }
+  else {
+    cVar4 = bdByteBuffer__readString(*puVar5,lVar3 + 0x30,0x40);
+    bVar2 = true;
+    if (cVar4 == '\0') goto LAB_82c643bc;
+  }
+  if (bVar2) {
+    if ((ulonglong)*puVar5 != 0) {
+      lVar6 = (ulonglong)*puVar5 + 4;
+      bVar2 = false;
+      do {
+        puVar7 = (uint *)lVar6;
+        if (in_RESERVE != '\0') {
+          uVar1 = storeWordConditionalIndexed((ulonglong)*puVar7 + 1,0,lVar6);
+          *puVar7 = uVar1;
+          bVar2 = true;
+        }
+      } while (!bVar2);
+    }
+    cVar4 = ContextSerialization__readUserID(local_30,lVar3 + 0x10);
+    bVar2 = true;
+    if (cVar4 == '\0') goto LAB_82c64410;
+  }
+  else {
+LAB_82c64410:
+    bVar2 = false;
+  }
+  if (bVar2) {
+    cVar4 = bdByteBuffer__readUByte8(*puVar5,lVar3 + 0x70);
+    lVar3 = 1;
+    if (cVar4 != '\0') goto LAB_82c64438;
+  }
+  lVar3 = 0;
+LAB_82c64438:
+  if (lVar3 == 0) {
+    bdLogMessage(2,0xffffffff822afa8c,0xffffffff822b6890,0xffffffff822b68b8,0xffffffff822b689c,0x21,
+                 0xffffffff822b315c);
+  }
+  bdReference<bdByteBuffer>___bdReference<bdByteBuffer>(param_2);
+  return lVar3;
 }
 
 

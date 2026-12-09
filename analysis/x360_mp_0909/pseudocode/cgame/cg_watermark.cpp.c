@@ -2,11 +2,65 @@
 
 // 0823393E8  OutputPixel  (cgame/cg_watermark.cpp:98)
 
-void OutputPixel(void)
+void OutputPixel(undefined8 param_1,uint *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  uint uVar2;
+  longlong lVar1;
+  longlong lVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  longlong lVar7;
+  
+  uVar2 = FUN_82c7e520();
+  if ((uint)*(ushort *)(param_2[3] + 0x40) <= param_2[4] + 5) {
+    MyAssertHandler(0xffffffff82008e30,99,0,0xffffffff82008df0);
+  }
+  if ((uint)*(ushort *)(param_2[3] + 0x42) <= param_2[5] + 5) {
+    MyAssertHandler(0xffffffff82008e30,100,0,0xffffffff82008db0);
+  }
+  if (uVar2 == 0) {
+    uVar6 = 0;
+  }
+  else {
+    if (uVar2 == 1) {
+      uVar6 = 0x6b;
+      uVar5 = 0x7e;
+      uVar4 = 0x40;
+      goto LAB_823394ac;
+    }
+    if (uVar2 < 3) {
+      uVar6 = 0xef;
+      uVar5 = 0xce;
+      uVar4 = 0x74;
+      goto LAB_823394ac;
+    }
+    uVar6 = 0xff;
+  }
+  uVar4 = 0;
+  uVar5 = 0;
+LAB_823394ac:
+  lVar3 = 0;
+  do {
+    lVar7 = 0;
+    do {
+      lVar1 = UI_GetOffsetForTextureCoords
+                        ((ulonglong)param_2[4] + lVar3,lVar7 + (ulonglong)param_2[5],
+                         *(undefined2 *)(param_2[3] + 0x40),*(undefined2 *)(param_2[3] + 0x42),4,
+                         param_2[2],*(undefined1 *)(param_2 + 1));
+      UI_CopyRGBAToOutputBuffer(lVar1 + (ulonglong)*param_2,uVar6,uVar5,uVar4,0xff);
+      lVar7 = lVar7 + 1;
+    } while ((int)lVar7 < 5);
+    lVar3 = lVar3 + 1;
+  } while ((int)lVar3 < 5);
+  uVar2 = param_2[4];
+  param_2[4] = uVar2 + 5;
+  if ((uint)*(ushort *)(param_2[3] + 0x40) <= uVar2 + 10) {
+    param_2[4] = 0;
+    param_2[5] = param_2[5] + 5;
+  }
+  return;
 }
 
 
@@ -34,13 +88,119 @@ void OutputBool(char param_1,int param_2,int *param_3,undefined8 param_4)
 }
 
 
+// 0823395F8  OutputNumber  (cgame/cg_watermark.cpp:151)
+
+void OutputNumber(undefined8 param_1,longlong param_2,int param_3,int *param_4,uint *param_5)
+
+{
+  uint uVar1;
+  int iVar2;
+  ulonglong uVar3;
+  longlong lVar4;
+  ulonglong uVar5;
+  int iVar6;
+  int iVar7;
+  longlong lVar8;
+  undefined8 uVar9;
+  undefined8 uVar10;
+  undefined8 uVar11;
+  longlong lVar12;
+  
+  uVar3 = __savegprlr();
+  iVar7 = *param_4;
+  if (0 < (int)param_2) {
+    do {
+      iVar6 = iVar7 + 1;
+      iVar2 = iVar6 / 9 + (iVar6 >> 0x1f);
+      uVar5 = ((longlong)*(int *)(iVar7 * 4 + param_3) + uVar3 % 3) % 3;
+      uVar3 = uVar3 / 3;
+      iVar7 = iVar6 + (iVar2 - (iVar2 >> 0x1f)) * -9;
+      if ((uint)*(ushort *)(param_5[3] + 0x40) <= param_5[4] + 5) {
+        MyAssertHandler(0xffffffff82008e30,99,0,0xffffffff82008df0,(ulonglong)param_5[4] + 5);
+      }
+      if ((uint)*(ushort *)(param_5[3] + 0x42) <= param_5[5] + 5) {
+        MyAssertHandler(0xffffffff82008e30,100,0,0xffffffff82008db0);
+      }
+      if (uVar5 == 0) {
+        uVar11 = 0;
+LAB_82339760:
+        uVar10 = 0;
+        uVar9 = 0;
+      }
+      else if (uVar5 == 1) {
+        uVar11 = 0x6b;
+        uVar10 = 0x7e;
+        uVar9 = 0x40;
+      }
+      else {
+        if (2 < uVar5) {
+          uVar11 = 0xff;
+          goto LAB_82339760;
+        }
+        uVar11 = 0xef;
+        uVar10 = 0xce;
+        uVar9 = 0x74;
+      }
+      lVar8 = 0;
+      do {
+        lVar12 = 0;
+        do {
+          lVar4 = UI_GetOffsetForTextureCoords
+                            ((ulonglong)param_5[4] + lVar8,(ulonglong)param_5[5] + lVar12,
+                             *(undefined2 *)(param_5[3] + 0x40),*(undefined2 *)(param_5[3] + 0x42),4
+                             ,param_5[2],*(undefined1 *)(param_5 + 1));
+          UI_CopyRGBAToOutputBuffer(lVar4 + (ulonglong)*param_5,uVar11,uVar10,uVar9,0xff);
+          lVar12 = lVar12 + 1;
+        } while ((int)lVar12 < 5);
+        lVar8 = lVar8 + 1;
+      } while ((int)lVar8 < 5);
+      uVar1 = param_5[4];
+      param_5[4] = uVar1 + 5;
+      if ((uint)*(ushort *)(param_5[3] + 0x40) <= uVar1 + 10) {
+        param_5[4] = 0;
+        param_5[5] = param_5[5] + 5;
+      }
+      param_2 = param_2 + -1;
+    } while (param_2 != 0);
+  }
+  *param_4 = iVar7;
+  __restgprlr();
+  return;
+}
+
+
 // 082339818  OutputDigits  (cgame/cg_watermark.cpp:170)
 
 void OutputDigits(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar2;
+  undefined8 uVar1;
+  undefined4 *puVar3;
+  longlong lVar4;
+  undefined4 local_60 [3];
+  undefined4 uStack_54;
+  undefined1 local_50 [80];
+  
+  iVar2 = FUN_82c7e528();
+  *(undefined4 *)(iVar2 + 0x10) = 0;
+  lVar4 = 9;
+  *(undefined4 *)(iVar2 + 0x14) = 0;
+  puVar3 = &uStack_54;
+  do {
+    uVar1 = I_irand(0,3);
+    puVar3 = puVar3 + 1;
+    *puVar3 = (int)uVar1;
+    OutputPixel(uVar1,iVar2);
+    lVar4 = lVar4 + -1;
+  } while (lVar4 != 0);
+  local_60[0] = 0;
+  OutputBool(DAT_82e51ff8,local_50,local_60,iVar2);
+  OutputBool(DAT_82e51ff9,local_50,local_60,iVar2);
+  OutputNumber(DAT_82e52008,0x29,local_50,local_60,iVar2);
+  OutputNumber(DAT_82e52000,0x29,local_50,local_60,iVar2);
+  OutputNumber(DAT_82e52010,0x15,local_50,local_60,iVar2);
+  return;
 }
 
 
@@ -49,19 +209,20 @@ void OutputDigits(void)
 undefined8 UpdateWatermarkImage(void)
 
 {
+  int iVar1;
   undefined4 local_30;
   undefined1 local_2c;
   undefined4 local_28;
   int local_24;
   
-  local_24 = Image_Register(0xffffffff82008e90,0,3);
-  if (local_24 == 0) {
-                    /* WARNING: Subroutine does not return */
+  iVar1 = Image_Register(0xffffffff82008e90,0,3);
+  local_24 = iVar1;
+  if (iVar1 == 0) {
     MyAssertHandler(0xffffffff82008e30,0xcc,0,0xffffffff82000c0c,0xffffffff82008e84);
   }
-  if (((*(char *)(local_24 + 0x47) == '\0') && (*(short *)(local_24 + 0x40) == 0xc0)) &&
-     (*(short *)(local_24 + 0x42) == 0x10)) {
-    local_30 = *(undefined4 *)(local_24 + 0x48);
+  if (((*(char *)(iVar1 + 0x47) == '\0') && (*(short *)(iVar1 + 0x40) == 0xc0)) &&
+     (*(short *)(iVar1 + 0x42) == 0x10)) {
+    local_30 = *(undefined4 *)(iVar1 + 0x48);
     local_2c = 0;
     local_28 = 0;
     OutputDigits(&local_30);
@@ -131,12 +292,43 @@ void UpdateWatermarkData(void)
 }
 
 
-// 082339B68  UI_DrawWatermark  (cgame/cg_watermark.cpp:314)
+// 082339AF0  UpdateWatermark  (cgame/cg_watermark.cpp:297)
 
-void UI_DrawWatermark(void)
+void UpdateWatermark(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  int iVar2;
+  char cVar3;
+  
+  iVar2 = Sys_Milliseconds();
+  iVar1 = DAT_82e52018;
+  if (DAT_82e52018 + 0x14d <= iVar2) {
+    UpdateWatermarkData();
+    cVar3 = UpdateWatermarkImage();
+    iVar1 = iVar2;
+    if (cVar3 == '\0') {
+      Com_Error(1,0xffffffff82008ea0);
+      iVar1 = DAT_82e52018;
+    }
+  }
+  DAT_82e52018 = iVar1;
+  return;
+}
+
+
+// 082339B68  UI_DrawWatermark  (cgame/cg_watermark.cpp:314)
+
+void UI_DrawWatermark(undefined8 param_1,float *param_2)
+
+{
+  undefined8 uVar1;
+  
+  uVar1 = FUN_82c7e52c();
+  UpdateWatermark();
+  uVar1 = ScrPlace_GetActivePlacement(uVar1);
+  Material_RegisterHandle(0xffffffff82008e90,3);
+  UI_DrawHandlePic((double)*param_2,(double)param_2[1],(double)param_2[2],(double)param_2[3],uVar1);
+  return;
 }
 

@@ -46,3 +46,38 @@
 ; 0829F5618  RtlSleep  (<external>/xenon/xdknov12/core/private/flash/corelibs/xrtl/sleep.c:187)
   0829F5618  7D8802A6             mfspr r12,LR
   0829F561C  480979C1             bl 0x82a8cfdc
+  0829F5620  9421FF80             stwu r1,-0x80(r1)
+  0829F5624  7C7F1B78             or r31,r3,r3
+  0829F5628  7C9E2378             or r30,r4,r4
+  0829F562C  7DAD6B78             or r13,r13,r13
+  0829F5630  7FE4FB78             or r4,r31,r31
+  0829F5634  38610050             addi r3,r1,0x50
+  0829F5638  4BFFFF81             bl 0x829f55b8
+  0829F563C  7C7F1B79             or. r31,r3,r3
+  0829F5640  40820018             bne 0x829f5658
+  0829F5644  39600000             li r11,0x0
+  0829F5648  3D408000             lis r10,-0x8000
+  0829F564C  91610054             stw r11,0x54(r1)
+  0829F5650  3BE10050             addi r31,r1,0x50
+  0829F5654  91410050             stw r10,0x50(r1)
+LAB_829f5658:
+  0829F5658  57DD063E             rlwinm r29,r30,0x0,0x18,0x1f
+LAB_829f565c:
+  0829F565C  7FE5FB78             or r5,r31,r31
+  0829F5660  7FC4F378             or r4,r30,r30
+  0829F5664  38600001             li r3,0x1
+  0829F5668  480CD375             bl 0x82ac29dc
+  0829F566C  2B1D0000             cmplwi cr6,r29,0x0
+  0829F5670  419A000C             beq cr6,0x829f567c
+  0829F5674  2F030101             cmpwi cr6,r3,0x101
+  0829F5678  419AFFE4             beq cr6,0x829f565c
+LAB_829f567c:
+  0829F567C  3963FF40             subi r11,r3,0xc0
+  0829F5680  394000C0             li r10,0xc0
+  0829F5684  316BFFFF             subic r11,r11,0x1
+  0829F5688  7D6B5910             subfe r11,r11,r11
+  0829F568C  7D7F5038             and r31,r11,r10
+  0829F5690  7DCE7378             or r14,r14,r14
+  0829F5694  7FE3FB78             or r3,r31,r31
+  0829F5698  38210080             addi r1,r1,0x80
+  0829F569C  48097990             b 0x82a8d02c

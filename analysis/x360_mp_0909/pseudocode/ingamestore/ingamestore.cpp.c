@@ -23,11 +23,23 @@ int _dynamic_initializer_for__s_igsRecordEventTasks__(void)
 
 // 08235B188  InGameStore_CreateOverlappedTask  (ingamestore/ingamestore.cpp:25)
 
-void InGameStore_CreateOverlappedTask(void)
+undefined8
+InGameStore_CreateOverlappedTask(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined8 uVar1;
+  char cVar2;
+  
+  uVar1 = FUN_82c7e52c();
+  cVar2 = TaskManager_TaskIsInProgressForController(uVar1,param_3,param_2);
+  if (cVar2 == '\0') {
+    uVar1 = TaskManager_GetOpenTaskSlot(uVar1,param_2,param_3);
+  }
+  else {
+    Com_Printf(0x10,0xffffffff820126f0);
+    uVar1 = 0;
+  }
+  return uVar1;
 }
 
 
@@ -42,7 +54,6 @@ void InGameStore_CleanStringForRecordEvent(char *param_1)
   
   pcVar2 = param_1;
   if (param_1 == (char *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82012728,0x29,0,0xffffffff82000c0c,0xffffffff8200468c);
   }
   do {
@@ -112,11 +123,27 @@ void InGameStore_TrackCheckoutEvent(undefined8 param_1,undefined8 param_2)
 
 // 08235B3E0  InGameStore_TrackCheckoutEventComplete  (ingamestore/ingamestore.cpp:88)
 
-void InGameStore_TrackCheckoutEventComplete(void)
+undefined8 InGameStore_TrackCheckoutEventComplete(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar2;
+  undefined8 uVar1;
+  
+  iVar2 = FUN_82c7e52c();
+  if ((&DAT_82e7ac34)[iVar2 * 0x30] == '\0') {
+    MyAssertHandler(0xffffffff82012728,0x5f,0,0xffffffff82000c0c,0xffffffff8200f760);
+  }
+  if ((&DAT_82e7ac30)[iVar2 * 0xc] != 0) {
+    MyAssertHandler(0xffffffff82012728,0x60,0,0xffffffff82000c0c,0xffffffff820127d8);
+  }
+  uVar1 = dwRecordEventComplete(&DAT_82e7ac0c + iVar2 * 0xc);
+  if ((int)uVar1 != 0) {
+    if ((int)uVar1 == 2) {
+      Com_PrintWarning(0x10,0xffffffff820127b4);
+    }
+    TaskManager_ClearTask(&DAT_82e7ac0c + iVar2 * 0xc);
+  }
+  return uVar1;
 }
 
 
@@ -133,35 +160,42 @@ void InGameStore_Common_CheckOngoingStoreRecordEvents(void)
   piVar3 = &DAT_82e7ac30;
   do {
     if (*(char *)(piVar3 + 1) != '\0') {
-      if (*piVar3 != 0) {
-        uVar1 = va(0xffffffff82012828);
-                    /* WARNING: Subroutine does not return */
-        MyAssertHandler(0xffffffff82012728,0x8a,0,uVar1);
-      }
-      if (*(char *)(piVar3 + 1) == '\0') {
-                    /* WARNING: Subroutine does not return */
-        MyAssertHandler(0xffffffff82012728,0x5f,0,0xffffffff82000c0c,0xffffffff8200f760);
-      }
-      if (*piVar3 != 0) {
-                    /* WARNING: Subroutine does not return */
-        MyAssertHandler(0xffffffff82012728,0x60,0,0xffffffff82000c0c,0xffffffff820127d8);
-      }
-      iVar2 = dwRecordEventComplete(piVar3 + -9);
-      if (iVar2 != 0) {
-        if (iVar2 == 2) {
-          Com_PrintWarning(0x10,0xffffffff820127b4);
+      if (*piVar3 == 0) {
+        if (*(char *)(piVar3 + 1) == '\0') {
+          MyAssertHandler(0xffffffff82012728,0x5f,0,0xffffffff82000c0c,0xffffffff8200f760);
         }
-        TaskManager_ClearTask(piVar3 + -9);
+        if (*piVar3 != 0) {
+          MyAssertHandler(0xffffffff82012728,0x60,0,0xffffffff82000c0c,0xffffffff820127d8);
+        }
+        iVar2 = dwRecordEventComplete(piVar3 + -9);
+        if (iVar2 != 0) {
+          if (iVar2 == 2) {
+            Com_PrintWarning(0x10,0xffffffff820127b4);
+          }
+          TaskManager_ClearTask(piVar3 + -9);
+        }
+        if ((iVar2 != 0) && (iVar2 != 1)) {
+          Com_Printf(0x10,0xffffffff820127fc,0);
+        }
       }
-      if ((iVar2 != 0) && (iVar2 != 1)) {
-        Com_Printf(0x10,0xffffffff820127fc,0);
+      else {
+        uVar1 = va(0xffffffff82012828);
+        MyAssertHandler(0xffffffff82012728,0x8a,0,uVar1);
       }
     }
     piVar3 = piVar3 + 0xc;
-    if (-0x7d184dd1 < (int)piVar3) {
-      return;
-    }
-  } while( true );
+  } while ((int)piVar3 < -0x7d184dd0);
+  return;
+}
+
+
+// 08235B5E8  InGameStore_Common_Init  (ingamestore/ingamestore.cpp:145)
+
+void InGameStore_Common_Init(void)
+
+{
+  TaskManager_ConstructTaskSet(0xffffffff82e7ac08,0xffffffff82012858);
+  return;
 }
 
 

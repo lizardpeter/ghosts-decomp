@@ -3,6 +3,57 @@
 ; 082C82C98  printf  (<external>/bt/278379/core/public/xbox/xdk/df-src/crt/printf.c:49)
   082C82C98  7D8802A6             mfspr r12,LR
   082C82C9C  4BFFB891             bl 0x82c7e52c
+  082C82CA0  F8810018             std r4,0x18(r1)
+  082C82CA4  F8A10020             std r5,0x20(r1)
+  082C82CA8  F8C10028             std r6,0x28(r1)
+  082C82CAC  F8E10030             std r7,0x30(r1)
+  082C82CB0  F9010038             std r8,0x38(r1)
+  082C82CB4  F9210040             std r9,0x40(r1)
+  082C82CB8  F9410048             std r10,0x48(r1)
+  082C82CBC  3BE1FF80             subi r31,r1,0x80
+  082C82CC0  9421FF80             stwu r1,-0x80(r1)
+  082C82CC4  907F0094             stw r3,0x94(r31)
+  082C82CC8  3163FFFF             subic r11,r3,0x1
+  082C82CCC  7D6B1911             subfe. r11,r11,r3
+  082C82CD0  4082001C             bne 0x82c82cec
+  082C82CD4  48003565             bl 0x82c86238
+  082C82CD8  39600016             li r11,0x16
+  082C82CDC  91630000             stw r11,0x0(r3)
+  082C82CE0  48007C21             bl 0x82c8a900
+  082C82CE4  3860FFFF             li r3,-0x1
+  082C82CE8  48000074             b 0x82c82d5c
+LAB_82c82cec:
+  082C82CEC  397F0050             addi r11,r31,0x50
+  082C82CF0  395F0098             addi r10,r31,0x98
+  082C82CF4  914B0000             stw r10,0x0(r11)
+  082C82CF8  4BFFCC31             bl 0x82c7f928
+  082C82CFC  38830020             addi r4,r3,0x20
+  082C82D00  38600001             li r3,0x1
+  082C82D04  4BFFCE0D             bl 0x82c7fb10
+  082C82D08  7D084378             or r8,r8,r8
+  082C82D0C  4BFFCC1D             bl 0x82c7f928
+  082C82D10  38630020             addi r3,r3,0x20
+  082C82D14  480095AD             bl 0x82c8c2c0
+  082C82D18  83DF0094             lwz r30,0x94(r31)
+  082C82D1C  7C7D1B78             or r29,r3,r3
+  082C82D20  4BFFCC09             bl 0x82c7f928
+  082C82D24  38630020             addi r3,r3,0x20
+  082C82D28  80DF0050             lwz r6,0x50(r31)
+  082C82D2C  7FC4F378             or r4,r30,r30
+  082C82D30  38A00000             li r5,0x0
+  082C82D34  48008045             bl 0x82c8ad78
+  082C82D38  907F0054             stw r3,0x54(r31)
+  082C82D3C  4BFFCBED             bl 0x82c7f928
+  082C82D40  38830020             addi r4,r3,0x20
+  082C82D44  7FA3EB78             or r3,r29,r29
+  082C82D48  48009669             bl 0x82c8c3b0
+  082C82D4C  7D084378             or r8,r8,r8
+  082C82D50  399F0080             addi r12,r31,0x80
+  082C82D54  48000011             bl 0x82c82d64
+  082C82D58  807F0054             lwz r3,0x54(r31)
+LAB_82c82d5c:
+  082C82D5C  383F0080             addi r1,r31,0x80
+  082C82D60  4BFFB81C             b 0x82c7e57c
 
 ; 082C82D90  _get_printf_count_output  (<external>/bt/278379/core/public/xbox/xdk/df-src/crt/printf.c:166)
   082C82D90  3D6082E1             lis r11,-0x7d1f

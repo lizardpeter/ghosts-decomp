@@ -6,10 +6,18 @@ void XModelBad(undefined4 *param_1)
 
 {
   if (param_1 == (undefined4 *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821a67b8,0x3f,0,0xffffffff82000bdc,0xffffffff820068ac);
   }
   DB_IsXAssetDefault(4,*param_1);
+  return;
+}
+
+
+// 0827CBED0  TRACK_xmodel  (xanim/xmodel.cpp:81)
+
+void TRACK_xmodel(void)
+
+{
   return;
 }
 
@@ -106,21 +114,429 @@ ulonglong XModelCheckForValidCollision(int param_1)
 
 // 0827CF3B0  XModelTraceLineInternal  (xanim/xmodel.cpp:479)
 
-void XModelTraceLineInternal(void)
+void XModelTraceLineInternal
+               (undefined8 param_1,float *param_2,float *param_3,float *param_4,uint param_5,
+               uint param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr();
+  byte bVar1;
+  float *pfVar4;
+  ulonglong uVar2;
+  int iVar5;
+  undefined8 uVar3;
+  int iVar6;
+  byte bVar7;
+  int iVar8;
+  ulonglong uVar9;
+  int iVar10;
+  float fVar11;
+  ulonglong uVar12;
+  longlong lVar13;
+  int iVar15;
+  ulonglong uVar14;
+  undefined4 *local_130;
+  int local_128;
+  uint local_124;
+  float local_120;
+  float local_11c;
+  float local_118;
+  float local_114;
+  float local_110;
+  float local_10c;
+  float local_108;
+  undefined1 auStack_100 [64];
+  float local_c0;
+  float local_bc;
+  float local_b8;
+  float local_b0;
+  float local_ac;
+  float local_a8;
+  
+  pfVar4 = (float *)__savegprlr();
+  if (0x7f < *(byte *)((int)pfVar4 + 0xe6)) {
+    __restgprlr(0xffffffffffffffff);
+    return;
+  }
+  if (*(char *)(pfVar4 + 0x39) != '\0') {
+    MyAssertHandler(0xffffffff821a67b8,0x1f8,0,0xffffffff8205068c,0xffffffff821a6c18,*pfVar4);
+  }
+  local_c0 = *param_3;
+  local_bc = param_3[1];
+  uVar9 = 0xffffffffffffffff;
+  local_b8 = param_3[2];
+  local_b0 = *param_4;
+  local_ac = param_4[1];
+  local_a8 = param_4[2];
+  CM_CalcTraceExtents(auStack_100);
+  local_110 = local_b0 - local_c0;
+  local_10c = local_ac - local_bc;
+  local_114 = *param_2;
+  local_108 = local_a8 - local_b8;
+  fVar11 = 0.0;
+  uVar2 = XModelGetSurfaces(pfVar4,&local_128,*(undefined1 *)((int)pfVar4 + 0xe6));
+  local_130 = (undefined4 *)XModelGetSkins(pfVar4,*(undefined1 *)((int)pfVar4 + 0xe6));
+  uVar12 = 0;
+  if ((uVar2 & 0xffffffff) != 0) {
+    local_124 = param_6 & 0xff;
+    iVar8 = 0;
+    uVar14 = uVar2;
+    do {
+      iVar10 = iVar8 + local_128;
+      bVar1 = *(byte *)(iVar10 + 6);
+      if (local_124 == 0) {
+        bVar7 = 0;
+      }
+      else {
+        iVar5 = Material_FromHandle(*local_130);
+        bVar7 = ~*(byte *)(iVar5 + 0x47) & 1;
+      }
+      lVar13 = 0;
+      if (bVar1 != 0) {
+        iVar5 = (int)fVar11 * 0x24;
+        do {
+          if ((int)pfVar4[0x3a] <= (int)fVar11) {
+            uVar3 = va(0xffffffff821a6ba8,*pfVar4,fVar11,pfVar4[0x3a],uVar12,lVar13,bVar1);
+            MyAssertHandler(0xffffffff821a67b8,0x219,0,0xffffffff82000fd4,0xffffffff821a6868,uVar3);
+          }
+          if ((int)fVar11 < (int)pfVar4[0x3a]) {
+            iVar15 = (int)pfVar4[0x3b] + iVar5;
+            if (((*(uint *)(iVar15 + 0x1c) & param_5) != 0) &&
+               (iVar6 = CM_TraceBox((double)local_114,auStack_100,iVar15), iVar6 == 0)) {
+              XSurfaceTraceLineInternal(iVar10,lVar13,&local_c0,&local_110,&local_120,bVar7);
+              if (*param_2 != local_114) {
+                uVar9 = (ulonglong)*(uint *)(iVar15 + 0x18);
+                *param_2 = local_114;
+                param_2[1] = local_120;
+                param_2[2] = local_11c;
+                param_2[3] = local_118;
+                *(undefined1 *)((int)param_2 + 0x2b) = 0;
+                *(undefined1 *)((int)param_2 + 0x2a) = 0;
+                param_2[4] = *(float *)(iVar15 + 0x20);
+                param_2[5] = *(float *)(iVar15 + 0x1c);
+                param_2[0xc] = *pfVar4;
+                if ((uVar12 & 0xffffffff) != (longlong)(char)uVar12) {
+                  truncate_cast_assert(uVar12);
+                }
+                *(char *)((int)param_2 + 0x2f) = (char)uVar12;
+              }
+            }
+          }
+          lVar13 = lVar13 + 1;
+          fVar11 = (float)((int)fVar11 + 1);
+          iVar5 = iVar5 + 0x24;
+        } while ((int)lVar13 < (int)(uint)bVar1);
+        uVar14 = uVar2 & 0xffffffff;
+      }
+      uVar12 = uVar12 + 1;
+      iVar8 = iVar8 + 0x80;
+      local_130 = local_130 + 1;
+    } while ((uVar12 & 0xffffffff) < (uVar14 & 0xffffffff));
+  }
+  if (fVar11 != pfVar4[0x3a]) {
+    MyAssertHandler(0xffffffff821a67b8,0x23b,0,0xffffffff821a6814,0xffffffff821a6830,fVar11);
+  }
+  __restgprlr(uVar9);
+  return;
 }
 
 
 // 0827CF6D8  XModelTraceLineAnimated  (xanim/xmodel.cpp:586)
 
-void XModelTraceLineAnimated(void)
+void XModelTraceLineAnimated
+               (undefined8 param_1,ulonglong param_2,int param_3,float *param_4,int param_5,
+               float *param_6,float *param_7,uint param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr();
+  byte bVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  float fVar5;
+  float *pfVar6;
+  float fVar7;
+  float fVar8;
+  float fVar9;
+  float fVar10;
+  bool bVar11;
+  int iVar14;
+  ulonglong uVar12;
+  undefined8 uVar13;
+  int iVar15;
+  uint uVar16;
+  ulonglong uVar17;
+  float fVar18;
+  longlong lVar19;
+  int iVar20;
+  float *pfVar21;
+  float *pfVar22;
+  double dVar23;
+  int local_230;
+  undefined4 local_224;
+  float local_210;
+  float local_20c;
+  float local_208;
+  float local_204;
+  float local_200;
+  float local_1fc;
+  float local_1f8;
+  float local_1f4;
+  int local_1f0;
+  float local_1ec;
+  uint local_1e8;
+  float local_1e4;
+  float local_1e0;
+  float local_1dc;
+  float local_1d8;
+  int local_1d4;
+  int local_1d0;
+  undefined4 *local_1cc;
+  float local_1c8;
+  float local_1c0;
+  float local_1bc;
+  float local_1b8;
+  float local_1b4;
+  float local_1b0;
+  float local_1ac;
+  float local_1a8;
+  float local_1a4;
+  float local_1a0;
+  float local_19c;
+  float local_198;
+  float local_194;
+  float local_190;
+  float local_18c;
+  float local_188;
+  float local_180;
+  float local_17c;
+  float local_178;
+  float local_174;
+  float local_170;
+  float local_16c;
+  float local_168;
+  float local_164;
+  float local_160;
+  float local_15c;
+  float local_158;
+  float local_154;
+  float local_150;
+  float local_14c;
+  float local_148;
+  float local_144;
+  float local_140;
+  float local_13c;
+  float local_138;
+  float local_134;
+  float local_130;
+  float local_12c;
+  float local_128;
+  float local_124;
+  undefined1 auStack_120 [64];
+  float local_e0;
+  float local_dc;
+  float local_d8;
+  float local_d0;
+  float local_cc;
+  float local_c8;
+  uint auStack_c0 [48];
+  
+  iVar14 = __savegprlr();
+  pfVar6 = *(float **)(*(int *)(iVar14 + 0x98) + (int)((param_2 & 0xffffffff) << 2));
+  if (0x7f < *(byte *)((int)pfVar6 + 0xe6)) {
+    __restgprlr(0xffffffffffffffff);
+    return;
+  }
+  local_224 = 0xffffffff;
+  local_1d0 = XModelGetBasePose(pfVar6);
+  DObjGetHidePartBits(iVar14,auStack_c0);
+  local_204 = *param_4;
+  uVar17 = 0;
+  fVar18 = 0.0;
+  uVar12 = XModelGetSurfaces(pfVar6,&local_1d4,*(undefined1 *)((int)pfVar6 + 0xe6));
+  local_1e8 = (uint)uVar12;
+  if ((uVar12 & 0xffffffff) != 0) {
+    local_230 = 0;
+    dVar23 = 1.0;
+    local_1cc = &DAT_82bfd580;
+    do {
+      lVar19 = 0;
+      local_1f0 = local_230 + local_1d4;
+      bVar1 = *(byte *)(local_1f0 + 6);
+      if (bVar1 != 0) {
+        iVar14 = (int)fVar18 * 0x24;
+        do {
+          if ((int)pfVar6[0x3a] <= (int)fVar18) {
+            uVar13 = va(0xffffffff821a6858,fVar18,pfVar6[0x3a],uVar17,lVar19);
+            MyAssertHandler("E:\\Jenkins\\workspace\\iw6_validate_code\\iw6\\code_source\\src\\xanim\\xmodel.cpp"
+                            ,0x287,0,0xffffffff82000fd4,0xffffffff821a6868,uVar13);
+          }
+          iVar20 = (int)pfVar6[0x3b] + iVar14;
+          if ((param_8 & *(uint *)(iVar20 + 0x1c)) != 0) {
+            uVar16 = *(int *)(iVar20 + 0x18) + param_3;
+            if ((local_1cc[uVar16 & 0x1f] & auStack_c0[(int)uVar16 >> 5]) == 0) {
+              iVar15 = *(int *)(iVar20 + 0x18) * 0x20;
+              pfVar21 = (float *)(iVar15 + param_5);
+              pfVar22 = (float *)(iVar15 + local_1d0);
+              fVar2 = *pfVar22;
+              if ((((*pfVar21 == fVar2) && (pfVar21[1] == pfVar22[1])) && (pfVar21[2] == pfVar22[2])
+                  ) && (((pfVar21[3] == pfVar22[3] && (pfVar21[4] == pfVar22[4])) &&
+                        ((pfVar21[5] == pfVar22[5] && (pfVar21[6] == pfVar22[6])))))) {
+                local_e0 = *param_6;
+                bVar11 = false;
+                local_dc = param_6[1];
+                local_d8 = param_6[2];
+                local_d0 = *param_7;
+                local_cc = param_7[1];
+                local_c8 = param_7[2];
+              }
+              else {
+                local_1f4 = fVar2;
+                if (((uint)fVar2 & 0x7f800000) == 0x7f800000) {
+LAB_827cf9bc:
+                  MyAssertHandler(0xffffffff821a2798,0x341,0,0xffffffff82000bdc,
+                                  "!IS_NAN((mat->quat)[0]) && !IS_NAN((mat->quat)[1]) && !IS_NAN((mat->quat)[2]) && !IS_NAN((mat->quat)[3])"
+                                 );
+                }
+                else {
+                  local_1e0 = pfVar22[1];
+                  if (((uint)local_1e0 & 0x7f800000) == 0x7f800000) goto LAB_827cf9bc;
+                  local_1ec = pfVar22[2];
+                  if (((uint)local_1ec & 0x7f800000) == 0x7f800000) goto LAB_827cf9bc;
+                  local_1dc = pfVar22[3];
+                  if (((uint)local_1dc & 0x7f800000) == 0x7f800000) goto LAB_827cf9bc;
+                }
+                local_1e4 = pfVar22[7];
+                if (((uint)local_1e4 & 0x7f800000) == 0x7f800000) {
+                  MyAssertHandler(0xffffffff821a2798,0x342,0,0xffffffff82000bdc,
+                                  "!IS_NAN(mat->transWeight)");
+                }
+                fVar2 = pfVar22[2];
+                fVar3 = pfVar22[7];
+                fVar4 = pfVar22[1];
+                fVar9 = fVar4 * fVar3;
+                fVar10 = *pfVar22 * fVar3;
+                fVar5 = pfVar22[3];
+                fVar7 = fVar2 * fVar2 * fVar3;
+                fVar8 = *pfVar22 * fVar10;
+                local_174 = fVar5 * fVar2 * fVar3;
+                local_16c = fVar2 * fVar9 - fVar5 * fVar10;
+                local_17c = fVar4 * fVar10 - local_174;
+                local_174 = local_174 + fVar4 * fVar10;
+                local_178 = fVar5 * fVar9 + fVar2 * fVar10;
+                local_168 = fVar2 * fVar10 - fVar5 * fVar9;
+                local_180 = (float)(dVar23 - (double)(fVar7 + fVar4 * fVar9));
+                local_170 = (float)(dVar23 - (double)(fVar7 + fVar8));
+                local_164 = fVar2 * fVar9 + fVar5 * fVar10;
+                local_160 = (float)(dVar23 - (double)(fVar4 * fVar9 + fVar8));
+                local_15c = -(pfVar22[5] * local_174 +
+                             pfVar22[4] * local_180 + pfVar22[6] * local_168);
+                local_158 = -(pfVar22[4] * local_17c +
+                             pfVar22[6] * local_164 + pfVar22[5] * local_170);
+                local_154 = -(pfVar22[4] * local_178 +
+                             pfVar22[6] * local_160 + pfVar22[5] * local_16c);
+                local_200 = *pfVar21;
+                if (((uint)local_200 & 0x7f800000) == 0x7f800000) {
+LAB_827cfb50:
+                  MyAssertHandler(0xffffffff821a2798,0x2d9,0,0xffffffff82000bdc,
+                                  "!IS_NAN((mat->quat)[0]) && !IS_NAN((mat->quat)[1]) && !IS_NAN((mat->quat)[2]) && !IS_NAN((mat->quat)[3])"
+                                 );
+                }
+                else {
+                  local_1c8 = pfVar21[1];
+                  if (((uint)local_1c8 & 0x7f800000) == 0x7f800000) goto LAB_827cfb50;
+                  local_1d8 = pfVar21[2];
+                  if (((uint)local_1d8 & 0x7f800000) == 0x7f800000) goto LAB_827cfb50;
+                  local_1fc = pfVar21[3];
+                  if (((uint)local_1fc & 0x7f800000) == 0x7f800000) goto LAB_827cfb50;
+                }
+                local_1f8 = pfVar21[7];
+                if (((uint)local_1f8 & 0x7f800000) == 0x7f800000) {
+                  MyAssertHandler(0xffffffff821a2798,0x2da,0,0xffffffff82000bdc,
+                                  "!IS_NAN(mat->transWeight)");
+                }
+                fVar2 = pfVar21[2];
+                fVar3 = pfVar21[7];
+                fVar4 = pfVar21[1];
+                fVar9 = fVar4 * fVar3;
+                fVar10 = *pfVar21 * fVar3;
+                fVar5 = pfVar21[3];
+                fVar7 = fVar2 * fVar2 * fVar3;
+                fVar8 = *pfVar21 * fVar10;
+                local_14c = fVar5 * fVar2 * fVar3;
+                local_144 = fVar4 * fVar10 - local_14c;
+                local_13c = fVar2 * fVar9 + fVar5 * fVar10;
+                local_138 = fVar5 * fVar9 + fVar2 * fVar10;
+                local_134 = fVar2 * fVar9 - fVar5 * fVar10;
+                local_148 = fVar2 * fVar10 - fVar5 * fVar9;
+                local_150 = (float)(dVar23 - (double)(fVar7 + fVar4 * fVar9));
+                local_140 = (float)(dVar23 - (double)(fVar7 + fVar8));
+                local_14c = local_14c + fVar4 * fVar10;
+                local_130 = (float)(dVar23 - (double)(fVar4 * fVar9 + fVar8));
+                local_12c = pfVar21[4];
+                local_128 = pfVar21[5];
+                local_124 = pfVar21[6];
+                MatrixMultiply43(&local_180,&local_150,&local_1c0);
+                bVar11 = true;
+                fVar2 = param_6[2] - local_194;
+                fVar3 = param_7[2] - local_194;
+                fVar4 = *param_6 - local_19c;
+                fVar5 = *param_7 - local_19c;
+                fVar7 = param_6[1] - local_198;
+                fVar8 = param_7[1] - local_198;
+                local_d8 = local_1a4 * fVar7 + local_1a8 * fVar4 + local_1a0 * fVar2;
+                local_d0 = local_1bc * fVar8 + local_1c0 * fVar5 + local_1b8 * fVar3;
+                local_e0 = local_1bc * fVar7 + local_1c0 * fVar4 + local_1b8 * fVar2;
+                local_dc = local_1b0 * fVar7 + local_1b4 * fVar4 + local_1ac * fVar2;
+                local_cc = local_1b0 * fVar8 + local_1b4 * fVar5 + local_1ac * fVar3;
+                local_c8 = local_1a4 * fVar8 + local_1a8 * fVar5 + local_1a0 * fVar3;
+              }
+              CM_CalcTraceExtents(auStack_120);
+              iVar15 = CM_TraceBox((double)*param_4,auStack_120,iVar20);
+              if (iVar15 == 0) {
+                local_190 = local_d0 - local_e0;
+                local_18c = local_cc - local_dc;
+                local_188 = local_c8 - local_d8;
+                XSurfaceTraceLineInternal(local_1f0,lVar19,&local_e0,&local_190,&local_210,0);
+                if (*param_4 != local_204) {
+                  local_224 = *(undefined4 *)(iVar20 + 0x18);
+                  *param_4 = local_204;
+                  if (bVar11) {
+                    param_4[1] = local_20c * local_1b4 +
+                                 local_210 * local_1c0 + local_208 * local_1a8;
+                    param_4[2] = local_20c * local_1b0 +
+                                 local_1bc * local_210 + local_208 * local_1a4;
+                    param_4[3] = local_20c * local_1ac +
+                                 local_1b8 * local_210 + local_208 * local_1a0;
+                  }
+                  else {
+                    param_4[1] = local_210;
+                    param_4[2] = local_20c;
+                    param_4[3] = local_208;
+                  }
+                  *(undefined1 *)((int)param_4 + 0x2b) = 0;
+                  *(undefined1 *)((int)param_4 + 0x2a) = 0;
+                  param_4[4] = *(float *)(iVar20 + 0x20);
+                  param_4[5] = *(float *)(iVar20 + 0x1c);
+                  param_4[0xc] = *pfVar6;
+                }
+              }
+            }
+          }
+          lVar19 = lVar19 + 1;
+          fVar18 = (float)((int)fVar18 + 1);
+          iVar14 = iVar14 + 0x24;
+        } while ((int)lVar19 < (int)(uint)bVar1);
+        uVar12 = (ulonglong)local_1e8;
+      }
+      uVar17 = uVar17 + 1;
+      local_230 = local_230 + 0x80;
+    } while ((uVar17 & 0xffffffff) < (uVar12 & 0xffffffff));
+  }
+  if (fVar18 != pfVar6[0x3a]) {
+    MyAssertHandler("E:\\Jenkins\\workspace\\iw6_validate_code\\iw6\\code_source\\src\\xanim\\xmodel.cpp"
+                    ,0x2c7,0,0xffffffff821a6814,0xffffffff821a6830,fVar18);
+  }
+  __restgprlr(local_224);
+  return;
 }
 
 
@@ -165,7 +581,6 @@ void XModelTraceLineAnimatedPartBits
           do {
             if (*(int *)(iVar7 + 0xe8) <= iVar13) {
               uVar6 = va(0xffffffff821a6858,iVar13,*(int *)(iVar7 + 0xe8),uVar10,lVar11);
-                    /* WARNING: Subroutine does not return */
               MyAssertHandler(0xffffffff821a67b8,0x2fc,0,0xffffffff82000fd4,0xffffffff821a6868,uVar6
                              );
             }
@@ -189,22 +604,74 @@ void XModelTraceLineAnimatedPartBits
       } while ((uVar10 & 0xffffffff) < (uVar5 & 0xffffffff));
     }
     if (iVar13 != *(int *)(iVar7 + 0xe8)) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff821a67b8,0x30b,0,0xffffffff821a6814,0xffffffff821a6830,iVar13);
     }
   }
-  FUN_82a8cff4();
   return;
 }
 
 
 // 0827CC348  XSurfaceVisitTrianglesInAabb_ConvertAabb  (xanim/xmodel.cpp:806)
 
-void XSurfaceVisitTrianglesInAabb_ConvertAabb(void)
+void XSurfaceVisitTrianglesInAabb_ConvertAabb
+               (undefined8 param_1,float *param_2,float *param_3,undefined4 *param_4,
+               undefined4 *param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
+  float *pfVar1;
+  double dVar2;
+  double dVar3;
+  double dVar4;
+  double dVar5;
+  double dVar6;
+  double dVar7;
+  double dVar8;
+  double dVar9;
+  double dVar10;
+  double dVar11;
+  double dVar12;
+  double dVar13;
+  double dVar14;
+  double dVar15;
+  double dVar16;
+  undefined8 uVar17;
+  undefined8 uVar18;
+  
   FUN_82a8cfd8();
+  pfVar1 = (float *)FUN_82a8d428();
+  dVar9 = (double)(float)((double)*param_2 + (double)*pfVar1);
+  dVar3 = (double)(param_2[1] + pfVar1[1]);
+  dVar2 = (double)(param_2[2] + pfVar1[2]);
+  dVar6 = (double)pfVar1[3];
+  dVar10 = (double)(param_3[1] + pfVar1[1]);
+  dVar8 = (double)(param_3[2] + pfVar1[2]);
+  dVar7 = (double)pfVar1[4];
+  dVar5 = (double)pfVar1[5];
+  dVar4 = (double)(float)(dVar6 * dVar9);
+  uVar18 = 0x412e848000000000;
+  uVar17 = 0xc12e848000000000;
+  dVar13 = (double)(float)(dVar6 * (double)(float)((double)*param_3 + (double)*pfVar1));
+  dVar16 = 0.5;
+  dVar15 = (double)(float)(dVar7 * dVar3);
+  dVar14 = (double)(float)(dVar5 * dVar2);
+  dVar12 = (double)(float)(dVar7 * dVar10);
+  dVar11 = (double)(float)(dVar5 * dVar8);
+  dVar2 = (double)ClampFloat((double)(float)(dVar4 - 0.5),0xc12e848000000000,0x412e848000000000,
+                             dVar2,(double)*param_3,dVar3,dVar4,dVar5,dVar6,dVar7,dVar8,dVar9,dVar10
+                            );
+  *param_4 = (int)(longlong)dVar2;
+  dVar2 = (double)ClampFloat((double)(float)(dVar15 - dVar16),uVar17,uVar18);
+  param_4[1] = (int)(longlong)dVar2;
+  dVar2 = (double)ClampFloat((double)(float)(dVar14 - dVar16),uVar17,uVar18);
+  param_4[2] = (int)(longlong)dVar2;
+  dVar2 = (double)ClampFloat((double)(float)(dVar13 + dVar16),uVar17,uVar18);
+  *param_5 = (int)(longlong)dVar2;
+  dVar2 = (double)ClampFloat((double)(float)(dVar12 + dVar16),uVar17,uVar18);
+  param_5[1] = (int)(longlong)dVar2;
+  dVar2 = (double)ClampFloat((double)(float)(dVar11 + dVar16),uVar17,uVar18);
+  param_5[2] = (int)(longlong)dVar2;
+  FUN_82a8d474();
+  return;
 }
 
 
@@ -251,7 +718,6 @@ void PrefetchArray<unsigned_char>(ulonglong param_1,ulonglong param_2)
   ulonglong uVar3;
   
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821a67b8,0x365,0,0xffffffff82000bdc,0xffffffff821a6804);
   }
   uVar3 = param_1 & 0xffffff80;
@@ -278,7 +744,6 @@ void PrefetchArray<unsigned_short>(ulonglong param_1,ulonglong param_2)
   ulonglong uVar3;
   
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821a67b8,0x365,0,0xffffffff82000bdc,0xffffffff821a6804);
   }
   uVar3 = param_1 & 0xffffff80;
@@ -305,7 +770,6 @@ void PrefetchArray<XSurfaceCollisionLeaf>(ulonglong param_1,ulonglong param_2)
   ulonglong uVar3;
   
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821a67b8,0x365,0,0xffffffff82000bdc,0xffffffff821a6804);
   }
   uVar3 = param_1 & 0xffffff80;
@@ -332,7 +796,6 @@ void PrefetchArray<XSurfaceCollisionNode>(ulonglong param_1,ulonglong param_2)
   ulonglong uVar3;
   
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821a67b8,0x365,0,0xffffffff82000bdc,0xffffffff821a6804);
   }
   uVar3 = param_1 & 0xffffff80;
@@ -351,21 +814,75 @@ void PrefetchArray<XSurfaceCollisionNode>(ulonglong param_1,ulonglong param_2)
 
 // 0827CC5A8  XSurfaceVisitTrianglesInAabb_ProcessVertices  (xanim/xmodel.cpp:919)
 
+/* WARNING: Control flow encountered bad instruction data */
+
 void XSurfaceVisitTrianglesInAabb_ProcessVertices(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar1;
+  
+  iVar1 = FUN_82a8cfdc();
+  if ((*(uint *)(iVar1 + 0x2c) & 4) != 0) {
+                    /* WARNING: Bad instruction - Truncating control flow here */
+    halt_baddata();
+  }
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
 }
 
 
 // 0827CC860  XSurfaceVisitTrianglesInAabb_ProcessTriangles  (xanim/xmodel.cpp:1040)
 
-void XSurfaceVisitTrianglesInAabb_ProcessTriangles(void)
+undefined8 XSurfaceVisitTrianglesInAabb_ProcessTriangles(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  ushort uVar1;
+  int iVar2;
+  uint uVar3;
+  int iVar4;
+  char cVar5;
+  longlong lVar6;
+  int iVar7;
+  ulonglong uVar8;
+  int iVar9;
+  int iVar10;
+  ushort *puVar11;
+  
+  iVar4 = FUN_82a8cfd8();
+  iVar7 = *(int *)(iVar4 + 0x48);
+  iVar10 = 0;
+  iVar9 = *(int *)((iVar7 + 0x10f) * 8 + iVar4);
+  iVar2 = *(int *)(iVar7 * 8 + iVar4 + 0x87c);
+  *(uint *)(iVar4 + 0x48) = iVar7 + 1U & 3;
+  puVar11 = (ushort *)(*(int *)(iVar4 + 0x1c) + iVar9 * 6);
+  if (iVar2 != 0) {
+    do {
+      iVar7 = 0;
+      do {
+        uVar1 = *puVar11;
+        uVar8 = (longlong)(int)(uint)uVar1 * (longlong)*(int *)(iVar4 + 0x34) +
+                (ulonglong)*(uint *)(iVar4 + 0x20) & 0xffffff80;
+        lVar6 = 1;
+        do {
+          dataCacheBlockTouch(uVar8);
+          uVar8 = uVar8 + 0x80;
+          lVar6 = lVar6 + -1;
+        } while (lVar6 != 0);
+        puVar11 = puVar11 + 1;
+        iVar9 = *(int *)(iVar4 + 0x54) * 3 + iVar7;
+        iVar7 = iVar7 + 1;
+        *(ushort *)((iVar9 + 0x44c) * 2 + iVar4) = uVar1;
+      } while (iVar7 != 3);
+      uVar3 = *(int *)(iVar4 + 0x54) + 1U & 3;
+      *(uint *)(iVar4 + 0x54) = uVar3;
+      if ((*(uint *)(iVar4 + 0x50) == uVar3) &&
+         (cVar5 = XSurfaceVisitTrianglesInAabb_ProcessVertices(iVar4), cVar5 == '\0')) {
+        return 0;
+      }
+      iVar10 = iVar10 + 1;
+    } while (iVar10 != iVar2);
+  }
+  return 1;
 }
 
 
@@ -465,7 +982,6 @@ undefined8 XSurfaceVisitTrianglesInAabb_ProcessNode(void)
           piVar6[0xf] = uVar4;
           if (piVar6[0xe] == uVar4) {
             uVar5 = va(0xffffffff821a6890,0x100);
-                    /* WARNING: Subroutine does not return */
             MyAssertHandler(0xffffffff821a67b8,0x491,0,0xffffffff82000fd4,0xffffffff821a6938,uVar5);
           }
         }
@@ -525,11 +1041,9 @@ XSurfaceVisitTrianglesInAabb
   
   puVar3 = (ushort *)FUN_82a8cfcc();
   if ((*puVar3 >> 3 & 1) != 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821a67b8,0x49f,0,0xffffffff82000bdc,0xffffffff821a69e0);
   }
   if ((ulonglong)*(byte *)(puVar3 + 3) <= (param_2 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821a67b8,0x4a6,0,0xffffffff821a6994,0xffffffff821a69b0,param_2);
   }
   iVar1 = *(int *)(*(int *)(puVar3 + 0x2c) +
@@ -684,11 +1198,14 @@ void XSurface_IntersectRayWithTriangles(void)
 
 // 0827CFEE8  XSurface_IntersectRayWithMeshInternal  (xanim/xmodel.cpp:1449)
 
+/* WARNING: Control flow encountered bad instruction data */
+
 void XSurface_IntersectRayWithMeshInternal(void)
 
 {
-                    /* WARNING: Subroutine does not return */
   FUN_82a8cfd8();
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
 }
 
 
@@ -706,16 +1223,14 @@ void XSurfaceTraceLine_Leaf(void)
   FUN_82a8cfc8();
   puVar1 = (ushort *)FUN_82a95f84();
   dVar2 = (double)*(float *)(in_r7 + 0xc);
-  if ((0.0 <= dVar2) && (dVar2 <= 1.0)) {
-    if ((*puVar1 & 8) != 0) {
-                    /* WARNING: Subroutine does not return */
-      MyAssertHandler(0xffffffff821a67b8,0x643,0,0xffffffff82000bdc,0xffffffff821a6af0);
-    }
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if ((dVar2 < 0.0) || (1.0 < dVar2)) {
+    MyAssertHandler(0xffffffff821a67b8,0x63d,0,0xffffffff8203d774,0xffffffff821a6b18,dVar2);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff821a67b8,0x63d,0,0xffffffff8203d774,0xffffffff821a6b18,dVar2);
+  if ((*puVar1 & 8) != 0) {
+    MyAssertHandler(0xffffffff821a67b8,0x643,0,0xffffffff82000bdc,0xffffffff821a6af0);
+  }
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
 }
 
 
@@ -747,67 +1262,134 @@ void XSurfaceTraceLine_r(undefined8 param_1,undefined8 param_2,ulonglong param_3
   float local_6c;
   
   uVar3 = FUN_82a8cfbc();
-  if ((param_3 & 0xffffffff) < (ulonglong)*(uint *)((int)param_2 + 0x18)) {
-    lVar6 = (ulonglong)*(uint *)((int)param_2 + 0x1c) + (param_3 & 0xfffffff) * 0x10;
-    XSurfaceVisitTrianglesInAabb_UnconvertAabb(param_2,lVar6,lVar6 + 6,&local_a0,&local_94);
-    local_80 = (local_94 + local_a0) * 0.5;
-    local_7c = (local_90 + local_9c) * 0.5;
-    local_78 = (local_8c + local_98) * 0.5;
-    local_74 = local_94 - local_80;
-    if ((local_94 - local_80) - (local_80 - local_a0) < 0.0) {
-      local_74 = local_80 - local_a0;
-    }
-    local_70 = local_90 - local_7c;
-    if ((local_90 - local_7c) - (local_7c - local_9c) < 0.0) {
-      local_70 = local_7c - local_9c;
-    }
-    local_6c = local_8c - local_78;
-    if ((local_8c - local_78) - (local_78 - local_98) < 0.0) {
-      local_6c = local_78 - local_98;
-    }
-    iVar4 = CM_TraceBox((double)*(float *)((int)param_8 + 0xc),param_4,&local_80);
-    if (iVar4 == 0) {
-      uVar1 = *(ushort *)((int)lVar6 + 0xe);
-      uVar2 = *(ushort *)((int)lVar6 + 0xc);
-      uVar5 = (ulonglong)uVar2;
-      if (uVar1 < 0x8000) {
-        if ((uint)uVar2 < (uint)uVar1 + (uint)uVar2) {
-          do {
-            XSurfaceTraceLine_r(uVar3,param_2,uVar5,param_4,param_5,param_6,param_7,param_8);
-            uVar5 = uVar5 + 1;
-          } while ((int)uVar5 < (int)((uint)uVar1 + (uint)uVar2));
-        }
-      }
-      else {
-        XSurfaceTraceLine_Leaf
-                  (uVar3,param_2,uVar5,(ulonglong)uVar1 - 0x8000,param_8,in_stack_00000054,
-                   in_stack_0000005f);
-      }
-    }
-    return;
+  if ((ulonglong)*(uint *)((int)param_2 + 0x18) <= (param_3 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff821a67b8,0x6df,0,0xffffffff82000bdc,0xffffffff821a6b50);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff821a67b8,0x6df,0,0xffffffff82000bdc,0xffffffff821a6b50);
+  lVar6 = (ulonglong)*(uint *)((int)param_2 + 0x1c) + (param_3 & 0xfffffff) * 0x10;
+  XSurfaceVisitTrianglesInAabb_UnconvertAabb(param_2,lVar6,lVar6 + 6,&local_a0,&local_94);
+  local_80 = (local_94 + local_a0) * 0.5;
+  local_7c = (local_90 + local_9c) * 0.5;
+  local_78 = (local_8c + local_98) * 0.5;
+  local_74 = local_94 - local_80;
+  if ((local_94 - local_80) - (local_80 - local_a0) < 0.0) {
+    local_74 = local_80 - local_a0;
+  }
+  local_70 = local_90 - local_7c;
+  if ((local_90 - local_7c) - (local_7c - local_9c) < 0.0) {
+    local_70 = local_7c - local_9c;
+  }
+  local_6c = local_8c - local_78;
+  if ((local_8c - local_78) - (local_78 - local_98) < 0.0) {
+    local_6c = local_78 - local_98;
+  }
+  iVar4 = CM_TraceBox((double)*(float *)((int)param_8 + 0xc),param_4,&local_80);
+  if (iVar4 == 0) {
+    uVar1 = *(ushort *)((int)lVar6 + 0xe);
+    uVar2 = *(ushort *)((int)lVar6 + 0xc);
+    uVar5 = (ulonglong)uVar2;
+    if (uVar1 < 0x8000) {
+      if ((uint)uVar2 < (uint)uVar1 + (uint)uVar2) {
+        do {
+          XSurfaceTraceLine_r(uVar3,param_2,uVar5,param_4,param_5,param_6,param_7,param_8);
+          uVar5 = uVar5 + 1;
+        } while ((int)uVar5 < (int)((uint)uVar1 + (uint)uVar2));
+      }
+    }
+    else {
+      XSurfaceTraceLine_Leaf
+                (uVar3,param_2,uVar5,(ulonglong)uVar1 - 0x8000,param_8,in_stack_00000054,
+                 in_stack_0000005f);
+    }
+  }
+  return;
 }
 
 
 // 0827CD7C8  XSurfaceTraceLineTree  (xanim/xmodel.cpp:1788)
 
-void XSurfaceTraceLineTree(void)
+/* WARNING: Control flow encountered bad instruction data */
+
+void XSurfaceTraceLineTree
+               (undefined8 param_1,ulonglong param_2,float *param_3,float *param_4,ulonglong param_5
+               )
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfb0();
+  int iVar1;
+  double dVar2;
+  undefined1 in_vs32 [16];
+  undefined1 in_vs60 [16];
+  undefined1 in_vs61 [16];
+  undefined1 in_vs62 [16];
+  undefined1 auStack_f0 [64];
+  float local_b0;
+  float local_ac;
+  float local_a8;
+  float local_a0;
+  float local_9c;
+  float local_98;
+  
+  iVar1 = FUN_82a8cfb0();
+  if ((param_5 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821a67b8,0x704,0,0xffffffff82000bdc,0xffffffff8203d730);
+  }
+  dVar2 = (double)*(float *)((int)param_5 + 0xc);
+  if ((dVar2 < 0.0) || (1.0 < dVar2)) {
+    MyAssertHandler(0xffffffff821a67b8,0x705,0,0xffffffff8203d774,0xffffffff821a6b18,dVar2);
+  }
+  local_b0 = *param_3;
+  local_ac = param_3[1];
+  local_a8 = param_3[2];
+  local_a0 = *param_4 + local_b0;
+  local_9c = param_4[1] + local_ac;
+  local_98 = param_4[2] + local_a8;
+  CM_CalcTraceExtents(auStack_f0);
+  if (*(int *)(*(int *)(iVar1 + 0x58) +
+               (int)((param_2 + (param_2 & 0x7fffffff) * 2 & 0xffffffff) << 2) + 8) == 0) {
+    MyAssertHandler(0xffffffff821a67b8,0x711,0,0xffffffff82000bdc,0xffffffff82023d80);
+  }
+  altv300_21(in_vs32,in_vs62);
+  altv300_21(in_vs32,in_vs61);
+  altv300_21(in_vs32,in_vs60);
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
 }
 
 
 // 0827CDA68  XSurfaceTraceLineVerts  (xanim/xmodel.cpp:1834)
 
-void XSurfaceTraceLineVerts(void)
+/* WARNING: Control flow encountered bad instruction data */
+
+void XSurfaceTraceLineVerts
+               (undefined8 param_1,ulonglong param_2,undefined8 param_3,undefined8 param_4,
+               int param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
+  ushort *puVar1;
+  double dVar2;
+  undefined1 in_vs32 [16];
+  undefined1 in_vs54 [16];
+  undefined1 in_vs59 [16];
+  undefined1 in_vs60 [16];
+  
   FUN_82a8cfb0();
+  puVar1 = (ushort *)FUN_82a95f7c();
+  dVar2 = (double)*(float *)(param_5 + 0xc);
+  if ((dVar2 < 0.0) || (1.0 < dVar2)) {
+    MyAssertHandler(0xffffffff821a67b8,0x74f,0,0xffffffff8203d774,0xffffffff821a6b18,dVar2);
+  }
+  if ((*puVar1 & 8) != 0) {
+    MyAssertHandler(0xffffffff821a67b8,0x755,0,0xffffffff82000bdc,0xffffffff821a6af0);
+  }
+  if (*(short *)(*(int *)(puVar1 + 0x2c) +
+                 (int)((param_2 + (param_2 & 0x7fffffff) * 2 & 0xffffffff) << 2) + 6) == 0) {
+    MyAssertHandler(0xffffffff821a67b8,0x75d,0,0xffffffff821a6b80,0xffffffff821a6b94,0,
+                    *(undefined4 *)(puVar1 + 10));
+  }
+  altv300_21(in_vs32,in_vs54);
+  altv300_21(in_vs32,in_vs60);
+  altv300_21(in_vs32,in_vs59);
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
 }
 
 
@@ -871,11 +1453,48 @@ void XModelWriteInfoHeader(undefined8 param_1)
 
 // 0827CCF20  XModelWriteInfo  (xanim/xmodel.cpp:2039)
 
-void XModelWriteInfo(void)
+void XModelWriteInfo(undefined8 param_1,undefined4 *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  char cVar1;
+  undefined4 uVar2;
+  int *piVar3;
+  char *pcVar4;
+  double dVar5;
+  double dVar6;
+  char local_1040 [4160];
+  
+  piVar3 = (int *)FUN_82a8cfd4();
+  if ((DAT_841eb934 & 1) == 0) {
+    DAT_841eb934 = DAT_841eb934 | 1;
+    dVar5 = tan(22.5);
+    DAT_841eb930 = 720.0 / (float)dVar5;
+  }
+  uVar2 = *param_2;
+  if (piVar3 == (int *)0x0) {
+    MyAssertHandler(0xffffffff821a67b8,0x804,0,0xffffffff82000bdc,0xffffffff82025dd4);
+  }
+  if (*piVar3 == 0) {
+    MyAssertHandler(0xffffffff821a67b8,0x805,0,0xffffffff82000bdc,0xffffffff821a6a7c);
+  }
+  if (*(char *)((int)piVar3 + 0xe5) < '\x01') {
+    MyAssertHandler(0xffffffff821a67b8,0x806,0,0xffffffff82000bdc,0xffffffff821a6a68);
+  }
+  dVar5 = (double)(float)(piVar3 + *(char *)((int)piVar3 + 0xe5) * 10)[7];
+  if (dVar5 <= 0.0) {
+    MyAssertHandler(0xffffffff821a67b8,0x80a,0,0xffffffff82000bdc,0xffffffff821a6a58);
+  }
+  dVar6 = (double)(float)piVar3[0x3e];
+  Com_sprintf(dVar6,dVar5,local_1040,0x1000,0xffffffff821a6a3c,*piVar3,dVar6,
+              *(undefined1 *)((int)piVar3 + 0xe5),dVar5,
+              (double)((float)(dVar6 / dVar5) * DAT_841eb930));
+  pcVar4 = local_1040;
+  do {
+    cVar1 = *pcVar4;
+    pcVar4 = pcVar4 + 1;
+  } while (cVar1 != '\0');
+  FS_Write(local_1040,pcVar4 + (-1 - (int)local_1040),uVar2);
+  return;
 }
 
 

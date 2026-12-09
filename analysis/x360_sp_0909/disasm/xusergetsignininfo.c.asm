@@ -3,3 +3,18 @@
 ; 0829F9980  XUserGetSigninInfo  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/xusergetsignininfo.c:34)
   0829F9980  7D8802A6             mfspr r12,LR
   0829F9984  48093659             bl 0x82a8cfdc
+  0829F9988  9421FF90             stwu r1,-0x70(r1)
+  0829F998C  7C7F1B78             or r31,r3,r3
+  0829F9990  7C9E2378             or r30,r4,r4
+  0829F9994  7CBD2B78             or r29,r5,r5
+  0829F9998  7DAD6B78             or r13,r13,r13
+  0829F999C  7FA5EB78             or r5,r29,r29
+  0829F99A0  7FC4F378             or r4,r30,r30
+  0829F99A4  7FE3FB78             or r3,r31,r31
+  0829F99A8  480C8A15             bl 0x82ac23bc
+  0829F99AC  4BFFB815             bl 0x829f51c0
+  0829F99B0  7C7F1B78             or r31,r3,r3
+  0829F99B4  7DCE7378             or r14,r14,r14
+  0829F99B8  7FE3FB78             or r3,r31,r31
+  0829F99BC  38210070             addi r1,r1,0x70
+  0829F99C0  4809366C             b 0x82a8d02c

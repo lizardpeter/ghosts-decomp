@@ -6,8 +6,8 @@ void R_ProfBeginNamedEvent(ulonglong param_1,undefined8 param_2)
 
 {
   if ((param_1 & 0xffffffff) == (ulonglong)DAT_84af7688) {
-                    /* WARNING: Subroutine does not return */
     PIXBeginNamedEvent_Copy_NoVarArgs(0xffffffffffffffff);
+    return;
   }
   D3DDevice__PixBeginNamedEvent(param_1,0xffffffffffffffff,param_2);
   return;

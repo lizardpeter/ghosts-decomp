@@ -3,3 +3,95 @@
 ; 082BE1F50  UnicodeToUTF8  (<external>/xenon/xdknov12/core/private/flash/corelibs/xrtl/unicodetoutf8.c:32)
   082BE1F50  7D8802A6             mfspr r12,LR
   082BE1F54  4809C5D1             bl 0x82c7e524
+  082BE1F58  9421FF80             stwu r1,-0x80(r1)
+  082BE1F5C  7C7B1B78             or r27,r3,r3
+  082BE1F60  7C9E2378             or r30,r4,r4
+  082BE1F64  7CBF2B78             or r31,r5,r5
+  082BE1F68  7CDC3378             or r28,r6,r6
+  082BE1F6C  7DAD6B78             or r13,r13,r13
+  082BE1F70  3BA00000             li r29,0x0
+  082BE1F74  2F1EFFFF             cmpwi cr6,r30,-0x1
+  082BE1F78  409A0010             bne cr6,0x82be1f88
+  082BE1F7C  7F63DB78             or r3,r27,r27
+  082BE1F80  480A6421             bl 0x82c883a0
+  082BE1F84  3BC30001             addi r30,r3,0x1
+LAB_82be1f88:
+  082BE1F88  2F1E0000             cmpwi cr6,r30,0x0
+  082BE1F8C  409900D8             ble cr6,0x82be2064
+  082BE1F90  7FC903A6             mtspr CTR,r30
+  082BE1F94  39200001             li r9,0x1
+LAB_82be1f98:
+  082BE1F98  A15B0000             lhz r10,0x0(r27)
+  082BE1F9C  7D4B5378             or r11,r10,r10
+  082BE1FA0  2B0A007F             cmplwi cr6,r10,0x7f
+  082BE1FA4  41990024             bgt cr6,0x82be1fc8
+  082BE1FA8  3BBD0001             addi r29,r29,0x1
+  082BE1FAC  7F1DE000             cmpw cr6,r29,r28
+  082BE1FB0  419900AC             bgt cr6,0x82be205c
+  082BE1FB4  2B1F0000             cmplwi cr6,r31,0x0
+  082BE1FB8  419A00A4             beq cr6,0x82be205c
+  082BE1FBC  554B063E             rlwinm r11,r10,0x0,0x18,0x1f
+  082BE1FC0  997F0000             stb r11,0x0(r31)
+  082BE1FC4  48000094             b 0x82be2058
+LAB_82be1fc8:
+  082BE1FC8  2B0B07FF             cmplwi cr6,r11,0x7ff
+  082BE1FCC  397D0001             addi r11,r29,0x1
+  082BE1FD0  41990020             bgt cr6,0x82be1ff0
+  082BE1FD4  7F0BE000             cmpw cr6,r11,r28
+  082BE1FD8  41990060             bgt cr6,0x82be2038
+  082BE1FDC  2B1F0000             cmplwi cr6,r31,0x0
+  082BE1FE0  419A0058             beq cr6,0x82be2038
+  082BE1FE4  390000C0             li r8,0xc0
+  082BE1FE8  5148D6FE             rlwimi r8,r10,0x1a,0x1b,0x1f
+  082BE1FEC  48000044             b 0x82be2030
+LAB_82be1ff0:
+  082BE1FF0  7F0BE000             cmpw cr6,r11,r28
+  082BE1FF4  4199001C             bgt cr6,0x82be2010
+  082BE1FF8  2B1F0000             cmplwi cr6,r31,0x0
+  082BE1FFC  419A0014             beq cr6,0x82be2010
+  082BE2000  390000E0             li r8,0xe0
+  082BE2004  5148A73E             rlwimi r8,r10,0x14,0x1c,0x1f
+  082BE2008  991F0000             stb r8,0x0(r31)
+  082BE200C  3BFF0001             addi r31,r31,0x1
+LAB_82be2010:
+  082BE2010  396B0001             addi r11,r11,0x1
+  082BE2014  7F0BE000             cmpw cr6,r11,r28
+  082BE2018  41990020             bgt cr6,0x82be2038
+  082BE201C  2B1F0000             cmplwi cr6,r31,0x0
+  082BE2020  419A0018             beq cr6,0x82be2038
+  082BE2024  A15B0000             lhz r10,0x0(r27)
+  082BE2028  39000080             li r8,0x80
+  082BE202C  5148D6BE             rlwimi r8,r10,0x1a,0x1a,0x1f
+LAB_82be2030:
+  082BE2030  991F0000             stb r8,0x0(r31)
+  082BE2034  3BFF0001             addi r31,r31,0x1
+LAB_82be2038:
+  082BE2038  3BAB0001             addi r29,r11,0x1
+  082BE203C  7F1DE000             cmpw cr6,r29,r28
+  082BE2040  4199001C             bgt cr6,0x82be205c
+  082BE2044  2B1F0000             cmplwi cr6,r31,0x0
+  082BE2048  419A0014             beq cr6,0x82be205c
+  082BE204C  A17B0000             lhz r11,0x0(r27)
+  082BE2050  512B3832             rlwimi r11,r9,0x7,0x0,0x19
+  082BE2054  997F0000             stb r11,0x0(r31)
+LAB_82be2058:
+  082BE2058  3BFF0001             addi r31,r31,0x1
+LAB_82be205c:
+  082BE205C  3B7B0002             addi r27,r27,0x2
+  082BE2060  4200FF38             bdnz 0x82be1f98
+LAB_82be2064:
+  082BE2064  2F1C0000             cmpwi cr6,r28,0x0
+  082BE2068  419A0020             beq cr6,0x82be2088
+  082BE206C  7F1CE800             cmpw cr6,r28,r29
+  082BE2070  40980018             bge cr6,0x82be2088
+  082BE2074  3860007A             li r3,0x7a
+  082BE2078  4BFFEBA1             bl 0x82be0c18
+  082BE207C  7DCE7378             or r14,r14,r14
+  082BE2080  38600000             li r3,0x0
+  082BE2084  4800000C             b 0x82be2090
+LAB_82be2088:
+  082BE2088  7DCE7378             or r14,r14,r14
+  082BE208C  7FA3EB78             or r3,r29,r29
+LAB_82be2090:
+  082BE2090  38210080             addi r1,r1,0x80
+  082BE2094  4809C4E0             b 0x82c7e574

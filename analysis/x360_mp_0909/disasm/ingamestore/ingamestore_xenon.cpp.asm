@@ -81,6 +81,11 @@ LAB_8235b7b4:
   08235B7CC  38A00000             li r5,0x0
   08235B7D0  38800068             li r4,0x68
   08235B7D4  4859238D             bl 0x828edb60
+  08235B7D8  38600000             li r3,0x0
+  08235B7DC  38210060             addi r1,r1,0x60
+  08235B7E0  8181FFF8             lwz r12,-0x8(r1)
+  08235B7E4  7D8803A6             mtspr LR,r12
+  08235B7E8  4E800020             blr
 
 ; 08235B7F0  InGameStore_GetOfferInfoByOfferId  (ingamestore/ingamestore_xenon.cpp:110)
   08235B7F0  7D8802A6             mfspr r12,LR
@@ -122,6 +127,33 @@ LAB_8235b86c:
   08235B870  7D6B4A14             add r11,r11,r9
   08235B874  38600001             li r3,0x1
   08235B878  4BFFFFD8             b 0x8235b850
+
+; 08235B880  InGameStore_GetNumItemsByCategory  (ingamestore/ingamestore_xenon.cpp:128)
+  08235B880  7D8802A6             mfspr r12,LR
+  08235B884  9181FFF8             stw r12,-0x8(r1)
+  08235B888  9421FFA0             stwu r1,-0x60(r1)
+  08235B88C  4BFFFE55             bl 0x8235b6e0
+  08235B890  80630008             lwz r3,0x8(r3)
+  08235B894  38210060             addi r1,r1,0x60
+  08235B898  8181FFF8             lwz r12,-0x8(r1)
+  08235B89C  7D8803A6             mtspr LR,r12
+  08235B8A0  4E800020             blr
+
+; 08235B8A8  InGameStore_GetOfferIDByIndex  (ingamestore/ingamestore_xenon.cpp:134)
+  08235B8A8  7D8802A6             mfspr r12,LR
+  08235B8AC  9181FFF8             stw r12,-0x8(r1)
+  08235B8B0  FBE1FFF0             std r31,-0x10(r1)
+  08235B8B4  9421FFA0             stwu r1,-0x60(r1)
+  08235B8B8  7CBF2B78             or r31,r5,r5
+  08235B8BC  4BFFFE25             bl 0x8235b6e0
+  08235B8C0  81630004             lwz r11,0x4(r3)
+  08235B8C4  1D5F0068             mulli r10,r31,0x68
+  08235B8C8  7C6A582A             ldx r3,r10,r11
+  08235B8CC  38210060             addi r1,r1,0x60
+  08235B8D0  8181FFF8             lwz r12,-0x8(r1)
+  08235B8D4  7D8803A6             mtspr LR,r12
+  08235B8D8  EBE1FFF0             ld r31,-0x10(r1)
+  08235B8DC  4E800020             blr
 
 ; 08235B8E0  InGameStore_IsItemPurchasedByIndex  (ingamestore/ingamestore_xenon.cpp:140)
   08235B8E0  7D8802A6             mfspr r12,LR
@@ -245,6 +277,54 @@ LAB_8235ba68:
 ; 08235BA90  InGameStore_AllocMemory  (ingamestore/ingamestore_xenon.cpp:176)
   08235BA90  7D8802A6             mfspr r12,LR
   08235BA94  48922A95             bl 0x82c7e528
+  08235BA98  9421FF80             stwu r1,-0x80(r1)
+  08235BA9C  3F8082E8             lis r28,-0x7d18
+  08235BAA0  817CB3D0             lwz r11,-0x4c30(r28)
+  08235BAA4  2B0B0000             cmplwi cr6,r11,0x0
+  08235BAA8  409A00A4             bne cr6,0x8235bb4c
+  08235BAAC  3FA082E8             lis r29,-0x7d18
+  08235BAB0  817DB3D4             lwz r11,-0x4c2c(r29)
+  08235BAB4  2B0B0000             cmplwi cr6,r11,0x0
+  08235BAB8  409A0094             bne cr6,0x8235bb4c
+  08235BABC  3FC082E8             lis r30,-0x7d18
+  08235BAC0  817EB3D8             lwz r11,-0x4c28(r30)
+  08235BAC4  2B0B0000             cmplwi cr6,r11,0x0
+  08235BAC8  409A0084             bne cr6,0x8235bb4c
+  08235BACC  3FE082E8             lis r31,-0x7d18
+  08235BAD0  817FB3DC             lwz r11,-0x4c24(r31)
+  08235BAD4  2B0B0000             cmplwi cr6,r11,0x0
+  08235BAD8  409A0074             bne cr6,0x8235bb4c
+  08235BADC  3C600003             lis r3,0x3
+  08235BAE0  38C00001             li r6,0x1
+  08235BAE4  6063D9F0             ori r3,r3,0xd9f0
+  08235BAE8  38A00004             li r5,0x4
+  08235BAEC  38800004             li r4,0x4
+  08235BAF0  485DD649             bl 0x82939138
+  08235BAF4  907CB3D0             stw r3,-0x4c30(r28)
+  08235BAF8  3C600001             lis r3,0x1
+  08235BAFC  38C00001             li r6,0x1
+  08235BB00  38A00004             li r5,0x4
+  08235BB04  38800004             li r4,0x4
+  08235BB08  6063D940             ori r3,r3,0xd940
+  08235BB0C  485DD62D             bl 0x82939138
+  08235BB10  907DB3D4             stw r3,-0x4c2c(r29)
+  08235BB14  3C600000             lis r3,0x0
+  08235BB18  38C00001             li r6,0x1
+  08235BB1C  38A00004             li r5,0x4
+  08235BB20  38800004             li r4,0x4
+  08235BB24  6063ECA0             ori r3,r3,0xeca0
+  08235BB28  485DD611             bl 0x82939138
+  08235BB2C  907EB3D8             stw r3,-0x4c28(r30)
+  08235BB30  3C600003             lis r3,0x3
+  08235BB34  38C00001             li r6,0x1
+  08235BB38  38A00004             li r5,0x4
+  08235BB3C  38800004             li r4,0x4
+  08235BB40  6063D9F0             ori r3,r3,0xd9f0
+  08235BB44  485DD5F5             bl 0x82939138
+  08235BB48  907FB3DC             stw r3,-0x4c24(r31)
+LAB_8235bb4c:
+  08235BB4C  38210080             addi r1,r1,0x80
+  08235BB50  48922A28             b 0x82c7e578
 
 ; 08235BB58  InGameStore_FreeMemory  (ingamestore/ingamestore_xenon.cpp:188)
   08235BB58  3D4082E8             lis r10,-0x7d18
@@ -334,6 +414,12 @@ LAB_8235bc78:
   08235BC90  38A00000             li r5,0x0
   08235BC94  388000DC             li r4,0xdc
   08235BC98  48591EC9             bl 0x828edb60
+  08235BC9C  38600000             li r3,0x0
+  08235BCA0  38210060             addi r1,r1,0x60
+  08235BCA4  8181FFF8             lwz r12,-0x8(r1)
+  08235BCA8  7D8803A6             mtspr LR,r12
+  08235BCAC  EBE1FFF0             ld r31,-0x10(r1)
+  08235BCB0  4E800020             blr
 
 ; 08235BCB8  InGameStore_GetMarketplaceOfferingType  (ingamestore/ingamestore_xenon.cpp:226)
   08235BCB8  7D8802A6             mfspr r12,LR
@@ -485,6 +571,7 @@ LAB_8235b64c:
   08235B674  38A00000             li r5,0x0
   08235B678  3880010C             li r4,0x10c
   08235B67C  485924E5             bl 0x828edb60
+  08235B680  817F0000             lwz r11,0x0(r31)
 LAB_8235b684:
   08235B684  556A103A             rlwinm r10,r11,0x2,0x0,0x1d
   08235B688  393F0024             addi r9,r31,0x24
@@ -498,6 +585,7 @@ LAB_8235b684:
   08235B6A8  38A00000             li r5,0x0
   08235B6AC  3880010E             li r4,0x10e
   08235B6B0  485924B1             bl 0x828edb60
+  08235B6B4  817F0000             lwz r11,0x0(r31)
 LAB_8235b6b8:
   08235B6B8  556B103A             rlwinm r11,r11,0x2,0x0,0x1d
   08235B6BC  395F0024             addi r10,r31,0x24
@@ -561,6 +649,11 @@ LAB_8235bee8:
   08235BF00  38A00000             li r5,0x0
   08235BF04  38800120             li r4,0x120
   08235BF08  48591C59             bl 0x828edb60
+  08235BF0C  38600000             li r3,0x0
+  08235BF10  38210060             addi r1,r1,0x60
+  08235BF14  8181FFF8             lwz r12,-0x8(r1)
+  08235BF18  7D8803A6             mtspr LR,r12
+  08235BF1C  4E800020             blr
 
 ; 08235BF20  InGameStore_SetOfferCountByCategory  (ingamestore/ingamestore_xenon.cpp:294)
   08235BF20  2F050000             cmpwi cr6,r5,0x0
@@ -623,18 +716,251 @@ LAB_8235bfd8:
 ; 08235BFF0  InGameStore_GetXOverlappedByCategory  (ingamestore/ingamestore_xenon.cpp:321)
   08235BFF0  7D8802A6             mfspr r12,LR
   08235BFF4  48922539             bl 0x82c7e52c
+  08235BFF8  9421FF90             stwu r1,-0x70(r1)
+  08235BFFC  7CBF2B78             or r31,r5,r5
+  08235C000  7C9D2378             or r29,r4,r4
+  08235C004  7C852378             or r5,r4,r4
+  08235C008  7FE4FB78             or r4,r31,r31
+  08235C00C  7C7E1B78             or r30,r3,r3
+  08235C010  48407481             bl 0x82763490
+  08235C014  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  08235C018  7FE5FB78             or r5,r31,r31
+  08235C01C  2B0B0000             cmplwi cr6,r11,0x0
+  08235C020  419A0020             beq cr6,0x8235c040
+  08235C024  3D608201             lis r11,-0x7dff
+  08235C028  38600010             li r3,0x10
+  08235C02C  388B26F0             addi r4,r11,0x26f0
+  08235C030  4840DEB9             bl 0x82769ee8
+  08235C034  38600000             li r3,0x0
+  08235C038  38210070             addi r1,r1,0x70
+  08235C03C  48922540             b 0x82c7e57c
+LAB_8235c040:
+  08235C040  7FA4EB78             or r4,r29,r29
+  08235C044  7FC3F378             or r3,r30,r30
+  08235C048  48407231             bl 0x82763278
+  08235C04C  484076A5             bl 0x827636f0
+  08235C050  38210070             addi r1,r1,0x70
+  08235C054  48922528             b 0x82c7e57c
 
 ; 08235C058  InGameStore_GetTaskResultForOverlappedExtended  (ingamestore/ingamestore_xenon.cpp:336)
   08235C058  7D8802A6             mfspr r12,LR
   08235C05C  489224C9             bl 0x82c7e524
+  08235C060  9421FF80             stwu r1,-0x80(r1)
+  08235C064  7C7B1B78             or r27,r3,r3
+  08235C068  7C832378             or r3,r4,r4
+  08235C06C  7C9E2378             or r30,r4,r4
+  08235C070  7CBC2B78             or r28,r5,r5
+  08235C074  7CDD3378             or r29,r6,r6
+  08235C078  48407679             bl 0x827636f0
+  08235C07C  4887D4D5             bl 0x82bd9550
+  08235C080  7C7F1B78             or r31,r3,r3
+  08235C084  2B0303E4             cmplwi cr6,r3,0x3e4
+  08235C088  419A000C             beq cr6,0x8235c094
+  08235C08C  2B0303E5             cmplwi cr6,r3,0x3e5
+  08235C090  409A0040             bne cr6,0x8235c0d0
+LAB_8235c094:
+  08235C094  3D608201             lis r11,-0x7dff
+  08235C098  7FE4FB78             or r4,r31,r31
+  08235C09C  386B2B68             addi r3,r11,0x2b68
+  08235C0A0  485E3379             bl 0x8293f418
+  08235C0A4  3D408201             lis r10,-0x7dff
+  08235C0A8  3D208201             lis r9,-0x7dff
+  08235C0AC  396A2920             addi r11,r10,0x2920
+  08235C0B0  3CC08200             lis r6,-0x7e00
+  08235C0B4  7C681B78             or r8,r3,r3
+  08235C0B8  38E92B2C             addi r7,r9,0x2b2c
+  08235C0BC  38C61044             addi r6,r6,0x1044
+  08235C0C0  38A00000             li r5,0x0
+  08235C0C4  38800155             li r4,0x155
+  08235C0C8  7D635B78             or r3,r11,r11
+  08235C0CC  48591A95             bl 0x828edb60
+LAB_8235c0d0:
+  08235C0D0  7FC3F378             or r3,r30,r30
+  08235C0D4  48407265             bl 0x82763338
+  08235C0D8  2B1D0000             cmplwi cr6,r29,0x0
+  08235C0DC  419A001C             beq cr6,0x8235c0f8
+  08235C0E0  807D0000             lwz r3,0x0(r29)
+  08235C0E4  2B030000             cmplwi cr6,r3,0x0
+  08235C0E8  419A0010             beq cr6,0x8235c0f8
+  08235C0EC  4887D3FD             bl 0x82bd94e8
+  08235C0F0  39600000             li r11,0x0
+  08235C0F4  917D0000             stw r11,0x0(r29)
+LAB_8235c0f8:
+  08235C0F8  3D608007             lis r11,-0x7ff9
+  08235C0FC  616A0012             ori r10,r11,0x12
+  08235C100  7F1F5040             cmplw cr6,r31,r10
+  08235C104  409A0024             bne cr6,0x8235c128
+  08235C108  3D608201             lis r11,-0x7dff
+  08235C10C  7F85E378             or r5,r28,r28
+  08235C110  388B2AD8             addi r4,r11,0x2ad8
+  08235C114  38600010             li r3,0x10
+  08235C118  4840DDD1             bl 0x82769ee8
+LAB_8235c11c:
+  08235C11C  38600001             li r3,0x1
+  08235C120  38210080             addi r1,r1,0x80
+  08235C124  48922450             b 0x82c7e574
+LAB_8235c128:
+  08235C128  2B1F04C7             cmplwi cr6,r31,0x4c7
+  08235C12C  409A0024             bne cr6,0x8235c150
+  08235C130  3D608201             lis r11,-0x7dff
+  08235C134  7F85E378             or r5,r28,r28
+  08235C138  388B2A88             addi r4,r11,0x2a88
+  08235C13C  38600010             li r3,0x10
+  08235C140  4840DDA9             bl 0x82769ee8
+  08235C144  38600001             li r3,0x1
+  08235C148  38210080             addi r1,r1,0x80
+  08235C14C  48922428             b 0x82c7e574
+LAB_8235c150:
+  08235C150  2B1F0000             cmplwi cr6,r31,0x0
+  08235C154  419AFFC8             beq cr6,0x8235c11c
+  08235C158  7F85E378             or r5,r28,r28
+  08235C15C  38800000             li r4,0x0
+  08235C160  7F63DB78             or r3,r27,r27
+  08235C164  4BFFFDBD             bl 0x8235bf20
+  08235C168  3D608201             lis r11,-0x7dff
+  08235C16C  7F86E378             or r6,r28,r28
+  08235C170  388B2A40             addi r4,r11,0x2a40
+  08235C174  7FE5FB78             or r5,r31,r31
+  08235C178  38600010             li r3,0x10
+  08235C17C  4840E18D             bl 0x8276a308
+  08235C180  38600002             li r3,0x2
+  08235C184  38210080             addi r1,r1,0x80
+  08235C188  489223EC             b 0x82c7e574
 
 ; 08235C190  InGameStore_GetOverlappedTaskResult  (ingamestore/ingamestore_xenon.cpp:365)
   08235C190  7D8802A6             mfspr r12,LR
   08235C194  48922391             bl 0x82c7e524
+  08235C198  9421FF70             stwu r1,-0x90(r1)
+  08235C19C  7C7D1B78             or r29,r3,r3
+  08235C1A0  7C832378             or r3,r4,r4
+  08235C1A4  7C9F2378             or r31,r4,r4
+  08235C1A8  7CBC2B78             or r28,r5,r5
+  08235C1AC  7CDB3378             or r27,r6,r6
+  08235C1B0  48407541             bl 0x827636f0
+  08235C1B4  7C7E1B78             or r30,r3,r3
+  08235C1B8  2B030000             cmplwi cr6,r3,0x0
+  08235C1BC  409A0028             bne cr6,0x8235c1e4
+  08235C1C0  3D608201             lis r11,-0x7dff
+  08235C1C4  3D408200             lis r10,-0x7e00
+  08235C1C8  3D208201             lis r9,-0x7dff
+  08235C1CC  38EB2BBC             addi r7,r11,0x2bbc
+  08235C1D0  38CA0C0C             addi r6,r10,0xc0c
+  08235C1D4  38692920             addi r3,r9,0x2920
+  08235C1D8  38A00000             li r5,0x0
+  08235C1DC  38800175             li r4,0x175
+  08235C1E0  48591981             bl 0x828edb60
+LAB_8235c1e4:
+  08235C1E4  817E0000             lwz r11,0x0(r30)
+  08235C1E8  2B0B03E5             cmplwi cr6,r11,0x3e5
+  08235C1EC  409A0010             bne cr6,0x8235c1fc
+LAB_8235c1f0:
+  08235C1F0  38600000             li r3,0x0
+  08235C1F4  38210090             addi r1,r1,0x90
+  08235C1F8  4892237C             b 0x82c7e574
+LAB_8235c1fc:
+  08235C1FC  38A00000             li r5,0x0
+  08235C200  38810050             addi r4,r1,0x50
+  08235C204  7FC3F378             or r3,r30,r30
+  08235C208  4887D3B1             bl 0x82bd95b8
+  08235C20C  2B0303E4             cmplwi cr6,r3,0x3e4
+  08235C210  419AFFE0             beq cr6,0x8235c1f0
+  08235C214  7F85E378             or r5,r28,r28
+  08235C218  80810050             lwz r4,0x50(r1)
+  08235C21C  7FA3EB78             or r3,r29,r29
+  08235C220  4BFFFD01             bl 0x8235bf20
+  08235C224  7F66DB78             or r6,r27,r27
+  08235C228  7FE4FB78             or r4,r31,r31
+  08235C22C  4BFFFE2D             bl 0x8235c058
+  08235C230  38210090             addi r1,r1,0x90
+  08235C234  48922340             b 0x82c7e574
 
 ; 08235C238  InGameStore_UpdateCompleteByCategory  (ingamestore/ingamestore_xenon.cpp:391)
   08235C238  7D8802A6             mfspr r12,LR
   08235C23C  489222E5             bl 0x82c7e520
+  08235C240  9421FF70             stwu r1,-0x90(r1)
+  08235C244  3D6082E8             lis r11,-0x7d18
+  08235C248  546A083C             rlwinm r10,r3,0x1,0x0,0x1e
+  08235C24C  3BEBB3E0             subi r31,r11,0x4c20
+  08235C250  7D435214             add r10,r3,r10
+  08235C254  393F002C             addi r9,r31,0x2c
+  08235C258  555E2036             rlwinm r30,r10,0x4,0x0,0x1b
+  08235C25C  3D608201             lis r11,-0x7dff
+  08235C260  3D408200             lis r10,-0x7e00
+  08235C264  7C9D2378             or r29,r4,r4
+  08235C268  3B6B2920             addi r27,r11,0x2920
+  08235C26C  7D1E48AE             lbzx r8,r30,r9
+  08235C270  3B4A0C0C             addi r26,r10,0xc0c
+  08235C274  2B080000             cmplwi cr6,r8,0x0
+  08235C278  409A0020             bne cr6,0x8235c298
+  08235C27C  3D608201             lis r11,-0x7dff
+  08235C280  7F46D378             or r6,r26,r26
+  08235C284  38EB2CB8             addi r7,r11,0x2cb8
+  08235C288  7F63DB78             or r3,r27,r27
+  08235C28C  38A00000             li r5,0x0
+  08235C290  38800188             li r4,0x188
+  08235C294  485918CD             bl 0x828edb60
+LAB_8235c298:
+  08235C298  397F0028             addi r11,r31,0x28
+  08235C29C  7D5E582E             lwzx r10,r30,r11
+  08235C2A0  7F0AE800             cmpw cr6,r10,r29
+  08235C2A4  419A0020             beq cr6,0x8235c2c4
+  08235C2A8  3D608201             lis r11,-0x7dff
+  08235C2AC  7F46D378             or r6,r26,r26
+  08235C2B0  38EB2C84             addi r7,r11,0x2c84
+  08235C2B4  7F63DB78             or r3,r27,r27
+  08235C2B8  38A00000             li r5,0x0
+  08235C2BC  38800189             li r4,0x189
+  08235C2C0  485918A1             bl 0x828edb60
+LAB_8235c2c4:
+  08235C2C4  395F002D             addi r10,r31,0x2d
+  08235C2C8  397F0004             addi r11,r31,0x4
+  08235C2CC  3BE00000             li r31,0x0
+  08235C2D0  7F9E5A14             add r28,r30,r11
+  08235C2D4  2F1D0004             cmpwi cr6,r29,0x4
+  08235C2D8  7FDE50AE             lbzx r30,r30,r10
+  08235C2DC  419A0040             beq cr6,0x8235c31c
+  08235C2E0  7FA3EB78             or r3,r29,r29
+  08235C2E4  4BFFFB6D             bl 0x8235be50
+  08235C2E8  7C7F1B78             or r31,r3,r3
+  08235C2EC  2B030000             cmplwi cr6,r3,0x0
+  08235C2F0  419A0010             beq cr6,0x8235c300
+  08235C2F4  81630000             lwz r11,0x0(r3)
+  08235C2F8  2B0B0000             cmplwi cr6,r11,0x0
+  08235C2FC  409A0020             bne cr6,0x8235c31c
+LAB_8235c300:
+  08235C300  3D608201             lis r11,-0x7dff
+  08235C304  7F46D378             or r6,r26,r26
+  08235C308  38EB2C70             addi r7,r11,0x2c70
+  08235C30C  7F63DB78             or r3,r27,r27
+  08235C310  38A00000             li r5,0x0
+  08235C314  38800193             li r4,0x193
+  08235C318  48591849             bl 0x828edb60
+LAB_8235c31c:
+  08235C31C  7FE6FB78             or r6,r31,r31
+  08235C320  7FA5EB78             or r5,r29,r29
+  08235C324  7F84E378             or r4,r28,r28
+  08235C328  7FC3F378             or r3,r30,r30
+  08235C32C  4BFFFE65             bl 0x8235c190
+  08235C330  7C7F1B78             or r31,r3,r3
+  08235C334  2F030001             cmpwi cr6,r3,0x1
+  08235C338  409A0010             bne cr6,0x8235c348
+  08235C33C  3D608201             lis r11,-0x7dff
+  08235C340  388B2C28             addi r4,r11,0x2c28
+  08235C344  48000014             b 0x8235c358
+LAB_8235c348:
+  08235C348  2F1F0002             cmpwi cr6,r31,0x2
+  08235C34C  409A001C             bne cr6,0x8235c368
+  08235C350  3D608201             lis r11,-0x7dff
+  08235C354  388B2BD0             addi r4,r11,0x2bd0
+LAB_8235c358:
+  08235C358  7FA6EB78             or r6,r29,r29
+  08235C35C  7FC5F378             or r5,r30,r30
+  08235C360  38600010             li r3,0x10
+  08235C364  4840DB85             bl 0x82769ee8
+LAB_8235c368:
+  08235C368  7FE3FB78             or r3,r31,r31
+  08235C36C  38210090             addi r1,r1,0x90
+  08235C370  48922200             b 0x82c7e570
 
 ; 08235C378  InGameStore_GetBasePartnerNetOfferId  (ingamestore/ingamestore_xenon.cpp:421)
   08235C378  3C601055             lis r3,0x1055
@@ -1162,6 +1488,209 @@ LAB_8235cac4:
 ; 08235CAE0  InGameStore_DownloadSelectedOffer  (ingamestore/ingamestore_xenon.cpp:663)
   08235CAE0  7D8802A6             mfspr r12,LR
   08235CAE4  48921A3D             bl 0x82c7e520
+  08235CAE8  9421FF70             stwu r1,-0x90(r1)
+  08235CAEC  3D6082E8             lis r11,-0x7d18
+  08235CAF0  7CBC2B78             or r28,r5,r5
+  08235CAF4  3B4BB3E0             subi r26,r11,0x4c20
+  08235CAF8  7C7E1B78             or r30,r3,r3
+  08235CAFC  7C9D2378             or r29,r4,r4
+  08235CB00  7C651B78             or r5,r3,r3
+  08235CB04  38800004             li r4,0x4
+  08235CB08  7F43D378             or r3,r26,r26
+  08235CB0C  48406985             bl 0x82763490
+  08235CB10  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  08235CB14  38A00004             li r5,0x4
+  08235CB18  2B0B0000             cmplwi cr6,r11,0x0
+  08235CB1C  419A001C             beq cr6,0x8235cb38
+  08235CB20  3D608201             lis r11,-0x7dff
+  08235CB24  38600010             li r3,0x10
+  08235CB28  388B26F0             addi r4,r11,0x26f0
+  08235CB2C  4840D3BD             bl 0x82769ee8
+  08235CB30  38210090             addi r1,r1,0x90
+  08235CB34  48921A3C             b 0x82c7e570
+LAB_8235cb38:
+  08235CB38  7F43D378             or r3,r26,r26
+  08235CB3C  7FC4F378             or r4,r30,r30
+  08235CB40  48406739             bl 0x82763278
+  08235CB44  48406BAD             bl 0x827636f0
+  08235CB48  7C7B1B78             or r27,r3,r3
+  08235CB4C  2B030000             cmplwi cr6,r3,0x0
+  08235CB50  419A00D4             beq cr6,0x8235cc24
+  08235CB54  3D6082E8             lis r11,-0x7d18
+  08235CB58  3D408201             lis r10,-0x7dff
+  08235CB5C  3BEBB210             subi r31,r11,0x4df0
+  08235CB60  39600000             li r11,0x0
+  08235CB64  57A6003E             rlwinm r6,r29,0x0,0x0,0x1f
+  08235CB68  38AA2F3C             addi r5,r10,0x2f3c
+  08235CB6C  38800010             li r4,0x10
+  08235CB70  FBBF0000             std r29,0x0(r31)
+  08235CB74  387F0008             addi r3,r31,0x8
+  08235CB78  939F0024             stw r28,0x24(r31)
+  08235CB7C  917F0028             stw r11,0x28(r31)
+  08235CB80  48923891             bl 0x82c80410
+  08235CB84  3D608200             lis r11,-0x7e00
+  08235CB88  38C10050             addi r6,r1,0x50
+  08235CB8C  80BF0024             lwz r5,0x24(r31)
+  08235CB90  396B2EE0             addi r11,r11,0x2ee0
+  08235CB94  E89F0000             ld r4,0x0(r31)
+  08235CB98  7FC3F378             or r3,r30,r30
+  08235CB9C  917F0018             stw r11,0x18(r31)
+  08235CBA0  4BFFEC51             bl 0x8235b7f0
+  08235CBA4  5469063E             rlwinm r9,r3,0x0,0x18,0x1f
+  08235CBA8  2B090000             cmplwi cr6,r9,0x0
+  08235CBAC  419A0010             beq cr6,0x8235cbbc
+  08235CBB0  81610050             lwz r11,0x50(r1)
+  08235CBB4  816B0048             lwz r11,0x48(r11)
+  08235CBB8  917F0028             stw r11,0x28(r31)
+LAB_8235cbbc:
+  08235CBBC  3D608057             lis r11,-0x7fa9
+  08235CBC0  3D408201             lis r10,-0x7dff
+  08235CBC4  616BF003             ori r11,r11,0xf003
+  08235CBC8  7FA5EB78             or r5,r29,r29
+  08235CBCC  917F0020             stw r11,0x20(r31)
+  08235CBD0  388A2F08             addi r4,r10,0x2f08
+  08235CBD4  38600010             li r3,0x10
+  08235CBD8  4840D311             bl 0x82769ee8
+  08235CBDC  7FE5FB78             or r5,r31,r31
+  08235CBE0  7F68DB78             or r8,r27,r27
+  08235CBE4  38FF0020             addi r7,r31,0x20
+  08235CBE8  38C00001             li r6,0x1
+  08235CBEC  388003E9             li r4,0x3e9
+  08235CBF0  7FC3F378             or r3,r30,r30
+  08235CBF4  4887CABD             bl 0x82bd96b0
+  08235CBF8  7C651B78             or r5,r3,r3
+  08235CBFC  2B0303E5             cmplwi cr6,r3,0x3e5
+  08235CC00  419A0024             beq cr6,0x8235cc24
+  08235CC04  3D608201             lis r11,-0x7dff
+  08235CC08  38600010             li r3,0x10
+  08235CC0C  388B2EC8             addi r4,r11,0x2ec8
+  08235CC10  4840D6F9             bl 0x8276a308
+  08235CC14  7F43D378             or r3,r26,r26
+  08235CC18  7F64DB78             or r4,r27,r27
+  08235CC1C  484069B5             bl 0x827635d0
+  08235CC20  48406719             bl 0x82763338
+LAB_8235cc24:
+  08235CC24  38210090             addi r1,r1,0x90
+  08235CC28  48921948             b 0x82c7e570
+
+; 08235CC30  InGameStore_CheckOngoingStoreTasks  (ingamestore/ingamestore_xenon.cpp:708)
+  08235CC30  7D8802A6             mfspr r12,LR
+  08235CC34  489218ED             bl 0x82c7e520
+  08235CC38  9421FF70             stwu r1,-0x90(r1)
+  08235CC3C  3D6082E8             lis r11,-0x7d18
+  08235CC40  3D208201             lis r9,-0x7dff
+  08235CC44  3B4BB3E0             subi r26,r11,0x4c20
+  08235CC48  3D408201             lis r10,-0x7dff
+  08235CC4C  3D608201             lis r11,-0x7dff
+  08235CC50  3BE00000             li r31,0x0
+  08235CC54  3BDA0028             addi r30,r26,0x28
+  08235CC58  3B892920             addi r28,r9,0x2920
+  08235CC5C  3B6A2F70             addi r27,r10,0x2f70
+  08235CC60  3BAB2F44             addi r29,r11,0x2f44
+LAB_8235cc64:
+  08235CC64  897E0004             lbz r11,0x4(r30)
+  08235CC68  2B0B0000             cmplwi cr6,r11,0x0
+  08235CC6C  419A0104             beq cr6,0x8235cd70
+  08235CC70  809E0000             lwz r4,0x0(r30)
+  08235CC74  2B040004             cmplwi cr6,r4,0x4
+  08235CC78  419900DC             bgt cr6,0x8235cd54
+  08235CC7C  7C8903A6             mtspr CTR,r4
+  08235CC80  2F040000             cmpwi cr6,r4,0x0
+  08235CC84  405A003C             bdzf 4*cr6+eq,0x8235ccc0
+  08235CC88  405A0064             bdzf 4*cr6+eq,0x8235ccec
+  08235CC8C  405A00C8             bdzf 4*cr6+eq,0x8235cd54
+  08235CC90  409A0088             bne cr6,0x8235cd18
+  08235CC94  38800000             li r4,0x0
+  08235CC98  7FE3FB78             or r3,r31,r31
+  08235CC9C  4BFFF59D             bl 0x8235c238
+  08235CCA0  2B030001             cmplwi cr6,r3,0x1
+  08235CCA4  419800CC             blt cr6,0x8235cd70
+  08235CCA8  419A00C8             beq cr6,0x8235cd70
+  08235CCAC  7FA4EB78             or r4,r29,r29
+  08235CCB0  38A00000             li r5,0x0
+  08235CCB4  38600010             li r3,0x10
+  08235CCB8  4840D231             bl 0x82769ee8
+  08235CCBC  480000B4             b 0x8235cd70
+LAB_8235ccc0:
+  08235CCC0  38800001             li r4,0x1
+  08235CCC4  7FE3FB78             or r3,r31,r31
+  08235CCC8  4BFFF571             bl 0x8235c238
+  08235CCCC  2B030001             cmplwi cr6,r3,0x1
+  08235CCD0  419800A0             blt cr6,0x8235cd70
+  08235CCD4  419A009C             beq cr6,0x8235cd70
+  08235CCD8  7FA4EB78             or r4,r29,r29
+  08235CCDC  38A00001             li r5,0x1
+  08235CCE0  38600010             li r3,0x10
+  08235CCE4  4840D205             bl 0x82769ee8
+  08235CCE8  48000088             b 0x8235cd70
+LAB_8235ccec:
+  08235CCEC  38800002             li r4,0x2
+  08235CCF0  7FE3FB78             or r3,r31,r31
+  08235CCF4  4BFFF545             bl 0x8235c238
+  08235CCF8  2B030001             cmplwi cr6,r3,0x1
+  08235CCFC  41980074             blt cr6,0x8235cd70
+  08235CD00  419A0070             beq cr6,0x8235cd70
+  08235CD04  7FA4EB78             or r4,r29,r29
+  08235CD08  38A00002             li r5,0x2
+  08235CD0C  38600010             li r3,0x10
+  08235CD10  4840D1D9             bl 0x82769ee8
+  08235CD14  4800005C             b 0x8235cd70
+LAB_8235cd18:
+  08235CD18  38800004             li r4,0x4
+  08235CD1C  7FE3FB78             or r3,r31,r31
+  08235CD20  4BFFF519             bl 0x8235c238
+  08235CD24  2B030001             cmplwi cr6,r3,0x1
+  08235CD28  41980048             blt cr6,0x8235cd70
+  08235CD2C  2B030003             cmplwi cr6,r3,0x3
+  08235CD30  41980018             blt cr6,0x8235cd48
+  08235CD34  7FA4EB78             or r4,r29,r29
+  08235CD38  38A00004             li r5,0x4
+  08235CD3C  38600010             li r3,0x10
+  08235CD40  4840D1A9             bl 0x82769ee8
+  08235CD44  4800002C             b 0x8235cd70
+LAB_8235cd48:
+  08235CD48  887E0005             lbz r3,0x5(r30)
+  08235CD4C  4BFFFC3D             bl 0x8235c988
+  08235CD50  48000020             b 0x8235cd70
+LAB_8235cd54:
+  08235CD54  7F63DB78             or r3,r27,r27
+  08235CD58  485E26C1             bl 0x8293f418
+  08235CD5C  7C661B78             or r6,r3,r3
+  08235CD60  38A00000             li r5,0x0
+  08235CD64  38800303             li r4,0x303
+  08235CD68  7F83E378             or r3,r28,r28
+  08235CD6C  48590DF5             bl 0x828edb60
+LAB_8235cd70:
+  08235CD70  3BDE0030             addi r30,r30,0x30
+  08235CD74  397A0628             addi r11,r26,0x628
+  08235CD78  3BFF0001             addi r31,r31,0x1
+  08235CD7C  7F1E5800             cmpw cr6,r30,r11
+  08235CD80  4198FEE4             blt cr6,0x8235cc64
+  08235CD84  38210090             addi r1,r1,0x90
+  08235CD88  489217E8             b 0x82c7e570
+
+; 08235CD90  InGameStore_UpdateMapPacks_f  (ingamestore/ingamestore_xenon.cpp:777)
+  08235CD90  7D8802A6             mfspr r12,LR
+  08235CD94  9181FFF8             stw r12,-0x8(r1)
+  08235CD98  9421FFA0             stwu r1,-0x60(r1)
+  08235CD9C  4BFFE865             bl 0x8235b600
+  08235CDA0  4BFFF7D9             bl 0x8235c578
+  08235CDA4  38210060             addi r1,r1,0x60
+  08235CDA8  8181FFF8             lwz r12,-0x8(r1)
+  08235CDAC  7D8803A6             mtspr LR,r12
+  08235CDB0  4E800020             blr
+
+; 08235CDB8  InGameStore_UpdateAvatars_f  (ingamestore/ingamestore_xenon.cpp:782)
+  08235CDB8  7D8802A6             mfspr r12,LR
+  08235CDBC  9181FFF8             stw r12,-0x8(r1)
+  08235CDC0  9421FFA0             stwu r1,-0x60(r1)
+  08235CDC4  4BFFE83D             bl 0x8235b600
+  08235CDC8  38800001             li r4,0x1
+  08235CDCC  4BFFF995             bl 0x8235c760
+  08235CDD0  38210060             addi r1,r1,0x60
+  08235CDD4  8181FFF8             lwz r12,-0x8(r1)
+  08235CDD8  7D8803A6             mtspr LR,r12
+  08235CDDC  4E800020             blr
 
 ; 08235CDE0  InGameStore_UpdateThemes_f  (ingamestore/ingamestore_xenon.cpp:787)
   08235CDE0  7D8802A6             mfspr r12,LR
@@ -1199,6 +1728,48 @@ LAB_8235cac4:
   08235CE58  EBC1FFE8             ld r30,-0x18(r1)
   08235CE5C  EBE1FFF0             ld r31,-0x10(r1)
   08235CE60  4E800020             blr
+
+; 08235CE68  InGameStore_Init  (ingamestore/ingamestore_xenon.cpp:799)
+  08235CE68  7D8802A6             mfspr r12,LR
+  08235CE6C  9181FFF8             stw r12,-0x8(r1)
+  08235CE70  9421FFA0             stwu r1,-0x60(r1)
+  08235CE74  3D608201             lis r11,-0x7dff
+  08235CE78  3D4082E8             lis r10,-0x7d18
+  08235CE7C  388B2FE8             addi r4,r11,0x2fe8
+  08235CE80  386AB3E0             subi r3,r10,0x4c20
+  08235CE84  48406B8D             bl 0x82763a10
+  08235CE88  3D2082E8             lis r9,-0x7d18
+  08235CE8C  3D008236             lis r8,-0x7dca
+  08235CE90  3CE08201             lis r7,-0x7dff
+  08235CE94  38A9BA20             subi r5,r9,0x45e0
+  08235CE98  38672FD8             addi r3,r7,0x2fd8
+  08235CE9C  3888CD90             subi r4,r8,0x3270
+  08235CEA0  483EDE29             bl 0x8274acc8
+  08235CEA4  3CC082E8             lis r6,-0x7d18
+  08235CEA8  3C808236             lis r4,-0x7dca
+  08235CEAC  3C608201             lis r3,-0x7dff
+  08235CEB0  38A6BA0C             subi r5,r6,0x45f4
+  08235CEB4  38632FC8             addi r3,r3,0x2fc8
+  08235CEB8  3884CDB8             subi r4,r4,0x3248
+  08235CEBC  483EDE0D             bl 0x8274acc8
+  08235CEC0  3D6082E8             lis r11,-0x7d18
+  08235CEC4  3D408236             lis r10,-0x7dca
+  08235CEC8  3D208201             lis r9,-0x7dff
+  08235CECC  38ABB9F8             subi r5,r11,0x4608
+  08235CED0  38692FB8             addi r3,r9,0x2fb8
+  08235CED4  388ACDE0             subi r4,r10,0x3220
+  08235CED8  483EDDF1             bl 0x8274acc8
+  08235CEDC  3D0082E8             lis r8,-0x7d18
+  08235CEE0  3CE08236             lis r7,-0x7dca
+  08235CEE4  3CC08201             lis r6,-0x7dff
+  08235CEE8  38A8B9E4             subi r5,r8,0x461c
+  08235CEEC  38662FA0             addi r3,r6,0x2fa0
+  08235CEF0  3887CE08             subi r4,r7,0x31f8
+  08235CEF4  483EDDD5             bl 0x8274acc8
+  08235CEF8  38210060             addi r1,r1,0x60
+  08235CEFC  8181FFF8             lwz r12,-0x8(r1)
+  08235CF00  7D8803A6             mtspr LR,r12
+  08235CF04  4E800020             blr
 
 ; 082CB7BB0  `dynamic_atexit_destructor_for_'storeOverlappedTasks''  (line unknown)
   082CB7BB0  3D6082E8             lis r11,-0x7d18

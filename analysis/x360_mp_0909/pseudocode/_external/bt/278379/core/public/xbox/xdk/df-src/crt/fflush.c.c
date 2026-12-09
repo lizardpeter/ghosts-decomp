@@ -61,8 +61,43 @@ int _fflush_nolock(FILE *_File)
 int _flush(FILE *_File)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528(_File);
+  char *_Buf;
+  FILE *_File_00;
+  int _FileHandle;
+  uint uVar1;
+  uint _MaxCharCount;
+  uint uVar2;
+  int iVar3;
+  longlong lVar4;
+  
+  _File_00 = (FILE *)FUN_82c7e528(_File);
+  iVar3 = 0;
+  if ((_File_00->_flag & 3U) == 2) {
+    if ((_File_00->_flag & 0x108U) != 0) {
+      _Buf = _File_00->_base;
+      lVar4 = ZEXT48(_File_00->_ptr) - ZEXT48(_Buf);
+      if (0 < lVar4) {
+        _FileHandle = _fileno(_File_00);
+        _MaxCharCount = (uint)lVar4;
+        uVar1 = _write(_FileHandle,_Buf,_MaxCharCount);
+        uVar2 = _File_00->_flag;
+        if (uVar1 == _MaxCharCount) {
+          if ((uVar2 & 0x80) == 0) goto LAB_82c83bc0;
+          uVar2 = uVar2 & 0xfffffffd;
+          iVar3 = 0;
+        }
+        else {
+          iVar3 = -1;
+          uVar2 = uVar2 | 0x20;
+        }
+        _File_00->_flag = uVar2;
+      }
+    }
+  }
+LAB_82c83bc0:
+  _File_00->_cnt = 0;
+  _File_00->_ptr = _File_00->_base;
+  return iVar3;
 }
 
 
@@ -82,10 +117,50 @@ int _flushall(void)
 
 // 082C83C60  flsall  (<external>/bt/278379/core/public/xbox/xdk/df-src/crt/fflush.c:231)
 
-void flsall(void)
+int flsall(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  void *_File;
+  FILE *_File_00;
+  int iVar1;
+  int iVar2;
+  ulonglong uVar3;
+  int _Index;
+  int local_3c;
+  int local_38;
+  
+  iVar1 = FUN_82c7e524();
+  local_3c = 0;
+  local_38 = 0;
+  _lock(1);
+  uVar3 = 0xffffffff84dbbfb4;
+  for (_Index = 0; _Index < *(int *)uVar3; _Index = _Index + 1) {
+    _File = *(void **)(_Index * 4 + DAT_84dbbfb0);
+    if ((_File != (void *)0x0) && ((*(uint *)((int)_File + 0xc) & 0x83) != 0)) {
+      _lock_file2(_Index,_File);
+      _File_00 = *(FILE **)(_Index * 4 + DAT_84dbbfb0);
+      uVar3 = (ulonglong)(uint)_File_00->_flag & 0x83;
+      if ((int)uVar3 != 0) {
+        if (iVar1 == 1) {
+          iVar2 = _fflush_nolock(_File_00);
+          if (iVar2 != -1) {
+            local_3c = local_3c + 1;
+          }
+        }
+        else if ((iVar1 == 0) && ((_File_00->_flag & 2U) != 0)) {
+          iVar2 = _fflush_nolock(_File_00);
+          if (iVar2 == -1) {
+            local_38 = -1;
+          }
+        }
+      }
+      FUN_82c83dd4();
+    }
+  }
+  FUN_82c83d84();
+  if (iVar1 != 1) {
+    local_3c = local_38;
+  }
+  return local_3c;
 }
 

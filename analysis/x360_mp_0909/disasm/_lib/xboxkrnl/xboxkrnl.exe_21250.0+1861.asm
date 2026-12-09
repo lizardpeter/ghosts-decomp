@@ -37,6 +37,10 @@
   082CB9548  4E800420             bctr
 
 ; 082CB954C  XeKeysGetKey  (line unknown)
+  082CB954C  3D608200             lis r11,-0x7e00
+  082CB9550  816B07F8             lwz r11,0x7f8(r11)
+  082CB9554  7D6903A6             mtspr CTR,r11
+  082CB9558  4E800420             bctr
 
 ; 082CB955C  XeKeysGetKeyProperties  (line unknown)
   082CB955C  3D608200             lis r11,-0x7e00

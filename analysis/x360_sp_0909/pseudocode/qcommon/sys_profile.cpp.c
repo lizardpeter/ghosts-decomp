@@ -8,3 +8,12 @@ void Sys_ProfInit(void)
   return;
 }
 
+
+// 08268CC30  Sys_ProfFrameSync  (qcommon/sys_profile.cpp:54)
+
+void Sys_ProfFrameSync(void)
+
+{
+  return;
+}
+

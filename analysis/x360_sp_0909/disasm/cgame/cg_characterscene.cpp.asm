@@ -50,6 +50,20 @@
   0822B0E08  38600000             li r3,0x0
   0822B0E0C  4E800020             blr
 
+; 0822B0E10  CG_CharacterScenePlayAnim  (cgame/cg_characterscene.cpp:2463)
+  0822B0E10  38600000             li r3,0x0
+  0822B0E14  4E800020             blr
+
+; 0822B0E18  CG_CharacterScenePlayAnim  (cgame/cg_characterscene.cpp:2469)
+  0822B0E18  38600000             li r3,0x0
+  0822B0E1C  4E800020             blr
+
+; 0822B0E20  CG_CharacterSceneSetCameraRelativePosition  (cgame/cg_characterscene.cpp:2475)
+  0822B0E20  4E800020             blr
+
+; 0822B0E28  CG_CharacterSceneSetCameraRelativePosition  (cgame/cg_characterscene.cpp:2480)
+  0822B0E28  4E800020             blr
+
 ; 0822B0E30  CG_CharacterSceneSetSpinVelocity  (cgame/cg_characterscene.cpp:2484)
   0822B0E30  4E800020             blr
 

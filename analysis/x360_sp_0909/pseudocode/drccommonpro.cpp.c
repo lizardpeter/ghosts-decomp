@@ -776,8 +776,69 @@ void * xWMA__drcZero(void *param_1)
 void xWMA__drcFree(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  
+  iVar2 = FUN_82a8cfdc();
+  if (iVar2 != 0) {
+    if (*(int *)(iVar2 + 0xc0) != 0) {
+      xWMA__auFree();
+    }
+    if (*(int *)(iVar2 + 0xc4) != 0) {
+      xWMA__auFree();
+    }
+    if (*(int *)(iVar2 + 0x128) != 0) {
+      xWMA__auFree();
+    }
+    iVar3 = 0;
+    if (0 < *(int *)(iVar2 + 0x100)) {
+      iVar4 = 0;
+      do {
+        if (*(int *)(iVar2 + 0x10c) != 0) {
+          iVar1 = *(int *)(iVar4 + *(int *)(iVar2 + 0x10c));
+          if (iVar1 != 0) {
+            xWMA__auFree(iVar1);
+          }
+        }
+        if (*(int *)(iVar2 + 0x110) != 0) {
+          iVar1 = *(int *)(iVar4 + *(int *)(iVar2 + 0x110));
+          if (iVar1 != 0) {
+            xWMA__auFree(iVar1);
+          }
+        }
+        iVar3 = iVar3 + 1;
+        iVar4 = iVar4 + 4;
+      } while (iVar3 < *(int *)(iVar2 + 0x100));
+    }
+    if (*(int *)(iVar2 + 0x10c) != 0) {
+      xWMA__auFree();
+    }
+    if (*(int *)(iVar2 + 0x110) != 0) {
+      xWMA__auFree();
+    }
+    if (*(int *)(iVar2 + 0x104) != 0) {
+      xWMA__auFree();
+    }
+    if (*(int *)(iVar2 + 0x108) != 0) {
+      xWMA__auFree();
+    }
+    if (*(int *)(iVar2 + 0x118) != 0) {
+      xWMA__auFree();
+    }
+    if (*(int *)(iVar2 + 0x30) != 0) {
+      xWMA__auFree();
+    }
+    if (*(int *)(iVar2 + 0x120) != 0) {
+      xWMA__auFree();
+    }
+    if (*(int *)(iVar2 + 0x124) != 0) {
+      xWMA__auFree();
+    }
+    xWMA__drcZero(iVar2);
+  }
+  return;
 }
 
 

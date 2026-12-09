@@ -31,11 +31,76 @@ void bdFileInfo___bdFileInfo(undefined4 *param_1)
 
 // 082A65B18  bdFileInfo::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdStorage/bdFileInfo.cpp:27)
 
-void bdFileInfo__deserialize(void)
+/* WARNING: Removing unreachable block (ram,0x82a65bf4) */
+
+undefined8 bdFileInfo__deserialize(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  bool bVar1;
+  int iVar2;
+  char cVar3;
+  undefined4 *puVar4;
+  undefined8 uVar5;
+  undefined1 local_30 [48];
+  
+  iVar2 = FUN_82a8cfd8();
+  puVar4 = (undefined4 *)param_2;
+  cVar3 = bdByteBuffer__readUInt32(*puVar4,iVar2 + 0xa8);
+  if (cVar3 == '\0') {
+LAB_82a65b70:
+    bVar1 = false;
+  }
+  else {
+    cVar3 = bdByteBuffer__readUInt64(*puVar4,iVar2 + 8);
+    bVar1 = true;
+    if (cVar3 == '\0') goto LAB_82a65b70;
+  }
+  if (bVar1) {
+    cVar3 = bdByteBuffer__readUInt32(*puVar4,iVar2 + 0x10);
+    bVar1 = true;
+    if (cVar3 == '\0') goto LAB_82a65b94;
+  }
+  else {
+LAB_82a65b94:
+    bVar1 = false;
+  }
+  if (bVar1) {
+    cVar3 = bdByteBuffer__readUInt32(*puVar4,iVar2 + 0x14);
+    bVar1 = true;
+    if (cVar3 == '\0') goto LAB_82a65bb8;
+  }
+  else {
+LAB_82a65bb8:
+    bVar1 = false;
+  }
+  if (bVar1) {
+    cVar3 = bdByteBuffer__readBool(*puVar4,local_30);
+    bVar1 = true;
+    if (cVar3 == '\0') goto LAB_82a65be0;
+  }
+  else {
+LAB_82a65be0:
+    bVar1 = false;
+  }
+  *(undefined4 *)(iVar2 + 0x18) = 0;
+  if (bVar1) {
+    cVar3 = bdByteBuffer__readUInt64(*puVar4,iVar2 + 0x20);
+    bVar1 = true;
+    if (cVar3 == '\0') goto LAB_82a65c24;
+  }
+  else {
+LAB_82a65c24:
+    bVar1 = false;
+  }
+  if (bVar1) {
+    cVar3 = bdByteBuffer__readString(*puVar4,iVar2 + 0x28,0x80);
+    uVar5 = 1;
+    if (cVar3 != '\0') goto LAB_82a65c50;
+  }
+  uVar5 = 0;
+LAB_82a65c50:
+  bdReference<bdRemoteTask>___bdReference<bdRemoteTask>(param_2);
+  return uVar5;
 }
 
 

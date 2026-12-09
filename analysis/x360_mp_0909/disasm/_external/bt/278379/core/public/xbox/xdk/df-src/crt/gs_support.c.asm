@@ -3,3 +3,44 @@
 ; 082C95088  __security_init_cookie  (<external>/bt/278379/core/public/xbox/xdk/df-src/crt/gs_support.c:59)
   082C95088  7D8802A6             mfspr r12,LR
   082C9508C  4BFE94A1             bl 0x82c7e52c
+  082C95090  9421FF80             stwu r1,-0x80(r1)
+  082C95094  3FC082E1             lis r30,-0x7d1f
+  082C95098  3D60BB40             lis r11,-0x44c0
+  082C9509C  39400000             li r10,0x0
+  082C950A0  617FE64E             ori r31,r11,0xe64e
+  082C950A4  F9410050             std r10,0x50(r1)
+  082C950A8  817E7F60             lwz r11,0x7f60(r30)
+  082C950AC  7F0BF840             cmplw cr6,r11,r31
+  082C950B0  419A0014             beq cr6,0x82c950c4
+  082C950B4  3D4082E1             lis r10,-0x7d1f
+  082C950B8  7D6B58F8             nor r11,r11,r11
+  082C950BC  916A7F64             stw r11,0x7f64(r10)
+  082C950C0  48000060             b 0x82c95120
+LAB_82c950c4:
+  082C950C4  38610050             addi r3,r1,0x50
+  082C950C8  480033A1             bl 0x82c98468
+  082C950CC  81610054             lwz r11,0x54(r1)
+  082C950D0  81410050             lwz r10,0x50(r1)
+  082C950D4  7D5D5A78             xor r29,r10,r11
+  082C950D8  4BF44EE1             bl 0x82bd9fb8
+  082C950DC  7C7DEA78             xor r29,r3,r29
+  082C950E0  4BF48FF1             bl 0x82bde0d0
+  082C950E4  7C7DEA78             xor r29,r3,r29
+  082C950E8  38610058             addi r3,r1,0x58
+  082C950EC  4BF4AF25             bl 0x82be0010
+  082C950F0  8161005C             lwz r11,0x5c(r1)
+  082C950F4  81410058             lwz r10,0x58(r1)
+  082C950F8  7D4B5A78             xor r11,r10,r11
+  082C950FC  7D6BEA78             xor r11,r11,r29
+  082C95100  7F0BF840             cmplw cr6,r11,r31
+  082C95104  409A000C             bne cr6,0x82c95110
+  082C95108  3D60BB40             lis r11,-0x44c0
+  082C9510C  616BE64F             ori r11,r11,0xe64f
+LAB_82c95110:
+  082C95110  3D2082E1             lis r9,-0x7d1f
+  082C95114  917E7F60             stw r11,0x7f60(r30)
+  082C95118  7D6A58F8             nor r10,r11,r11
+  082C9511C  91497F64             stw r10,0x7f64(r9)
+LAB_82c95120:
+  082C95120  38210080             addi r1,r1,0x80
+  082C95124  4BFE9458             b 0x82c7e57c

@@ -3,6 +3,54 @@
 ; 082672460  TaskManager_AssertTaskSetIsRegistered  (qcommon/com_tasks.cpp:69)
   082672460  7D8802A6             mfspr r12,LR
   082672464  4841AB75             bl 0x82a8cfd8
+  082672468  9421FF80             stwu r1,-0x80(r1)
+  08267246C  81230000             lwz r9,0x0(r3)
+  082672470  3D60820A             lis r11,-0x7df6
+  082672474  3D408200             lis r10,-0x7e00
+  082672478  7C7F1B78             or r31,r3,r3
+  08267247C  2B090000             cmplwi cr6,r9,0x0
+  082672480  3BAB3FE0             addi r29,r11,0x3fe0
+  082672484  3B8A0BDC             addi r28,r10,0xbdc
+  082672488  409A0020             bne cr6,0x826724a8
+  08267248C  3D60820A             lis r11,-0x7df6
+  082672490  7F86E378             or r6,r28,r28
+  082672494  38EB3FC0             addi r7,r11,0x3fc0
+  082672498  7FA3EB78             or r3,r29,r29
+  08267249C  38A00000             li r5,0x0
+  0826724A0  38800046             li r4,0x46
+  0826724A4  480DEC65             bl 0x82751108
+LAB_826724a8:
+  0826724A8  815F0000             lwz r10,0x0(r31)
+  0826724AC  3D6083BB             lis r11,-0x7c45
+  0826724B0  3BCBDCA8             subi r30,r11,0x2358
+  0826724B4  5549103A             rlwinm r9,r10,0x2,0x0,0x1d
+  0826724B8  7D09F02E             lwzx r8,r9,r30
+  0826724BC  7F08F840             cmplw cr6,r8,r31
+  0826724C0  419A0020             beq cr6,0x826724e0
+  0826724C4  3D60820A             lis r11,-0x7df6
+  0826724C8  7F86E378             or r6,r28,r28
+  0826724CC  38EB3F70             addi r7,r11,0x3f70
+  0826724D0  7FA3EB78             or r3,r29,r29
+  0826724D4  38A00000             li r5,0x0
+  0826724D8  38800047             li r4,0x47
+  0826724DC  480DEC2D             bl 0x82751108
+LAB_826724e0:
+  0826724E0  817F0000             lwz r11,0x0(r31)
+  0826724E4  395E0080             addi r10,r30,0x80
+  0826724E8  5569103A             rlwinm r9,r11,0x2,0x0,0x1d
+  0826724EC  7D09502E             lwzx r8,r9,r10
+  0826724F0  2B080000             cmplwi cr6,r8,0x0
+  0826724F4  409A0020             bne cr6,0x82672514
+  0826724F8  3D60820A             lis r11,-0x7df6
+  0826724FC  7F86E378             or r6,r28,r28
+  082672500  38EB3F28             addi r7,r11,0x3f28
+  082672504  7FA3EB78             or r3,r29,r29
+  082672508  38A00000             li r5,0x0
+  08267250C  38800048             li r4,0x48
+  082672510  480DEBF9             bl 0x82751108
+LAB_82672514:
+  082672514  38210080             addi r1,r1,0x80
+  082672518  4841AB10             b 0x82a8d028
 
 ; 082672520  TaskManager_GetTaskSetListFromSet  (qcommon/com_tasks.cpp:77)
   082672520  7D8802A6             mfspr r12,LR
@@ -73,6 +121,56 @@ LAB_826725f0:
 ; 082672DC0  TaskManager_ClearOverlappedTasks  (qcommon/com_tasks.cpp:105)
   082672DC0  7D8802A6             mfspr r12,LR
   082672DC4  4841A20D             bl 0x82a8cfd0
+  082672DC8  9421FF70             stwu r1,-0x90(r1)
+  082672DCC  7C7F1B78             or r31,r3,r3
+  082672DD0  4BFFF691             bl 0x82672460
+  082672DD4  3D20820A             lis r9,-0x7df6
+  082672DD8  3D408200             lis r10,-0x7e00
+  082672DDC  3D60820A             lis r11,-0x7df6
+  082672DE0  3BFF0004             addi r31,r31,0x4
+  082672DE4  3B400020             li r26,0x20
+  082672DE8  3BC00000             li r30,0x0
+  082672DEC  3BA93FE0             addi r29,r9,0x3fe0
+  082672DF0  3B8A0BDC             addi r28,r10,0xbdc
+  082672DF4  3B6B4034             addi r27,r11,0x4034
+LAB_82672df8:
+  082672DF8  2B1F0000             cmplwi cr6,r31,0x0
+  082672DFC  409A001C             bne cr6,0x82672e18
+  082672E00  7F67DB78             or r7,r27,r27
+  082672E04  7F86E378             or r6,r28,r28
+  082672E08  7FA3EB78             or r3,r29,r29
+  082672E0C  38A00000             li r5,0x0
+  082672E10  388001B7             li r4,0x1b7
+  082672E14  480DE2F5             bl 0x82751108
+LAB_82672e18:
+  082672E18  7FE3FB78             or r3,r31,r31
+  082672E1C  4BFFF99D             bl 0x826727b8
+  082672E20  7FE3FB78             or r3,r31,r31
+  082672E24  48234EE5             bl 0x828a7d08
+  082672E28  2B1F0000             cmplwi cr6,r31,0x0
+  082672E2C  409A001C             bne cr6,0x82672e48
+  082672E30  7F67DB78             or r7,r27,r27
+  082672E34  7F86E378             or r6,r28,r28
+  082672E38  7FA3EB78             or r3,r29,r29
+  082672E3C  38A00000             li r5,0x0
+  082672E40  3880005C             li r4,0x5c
+  082672E44  480DE2C5             bl 0x82751108
+LAB_82672e48:
+  082672E48  39400008             li r10,0x8
+  082672E4C  9BDF0028             stb r30,0x28(r31)
+  082672E50  397F002C             addi r11,r31,0x2c
+  082672E54  93DF002C             stw r30,0x2c(r31)
+  082672E58  7FC9F378             or r9,r30,r30
+  082672E5C  396BFFD4             subi r11,r11,0x2c
+  082672E60  7D4903A6             mtspr CTR,r10
+LAB_82672e64:
+  082672E64  952B0004             stwu r9,0x4(r11)
+  082672E68  4200FFFC             bdnz 0x82672e64
+  082672E6C  375AFFFF             subic. r26,r26,0x1
+  082672E70  3BFF0030             addi r31,r31,0x30
+  082672E74  4082FF84             bne 0x82672df8
+  082672E78  38210090             addi r1,r1,0x90
+  082672E7C  4841A1A4             b 0x82a8d020
 
 ; 082672E80  TaskManager_ClearOverlappedTasksForController  (qcommon/com_tasks.cpp:116)
   082672E80  7D8802A6             mfspr r12,LR
@@ -171,6 +269,11 @@ LAB_82672fa4:
   082672FD0  7FE6FB78             or r6,r31,r31
   082672FD4  3880009F             li r4,0x9f
   082672FD8  480DE131             bl 0x82751108
+  082672FDC  7FE4FB78             or r4,r31,r31
+  082672FE0  38600000             li r3,0x0
+  082672FE4  480068ED             bl 0x826798d0
+  082672FE8  382100A0             addi r1,r1,0xa0
+  082672FEC  4841A028             b 0x82a8d014
 LAB_82672ff0:
   082672FF0  556A103A             rlwinm r10,r11,0x2,0x0,0x1d
   082672FF4  39380004             addi r9,r24,0x4
@@ -225,6 +328,99 @@ LAB_82673080:
 ; 0826730A8  TaskManager_CancelTask  (qcommon/com_tasks.cpp:165)
   0826730A8  7D8802A6             mfspr r12,LR
   0826730AC  48419F31             bl 0x82a8cfdc
+  0826730B0  9421FF90             stwu r1,-0x70(r1)
+  0826730B4  80830000             lwz r4,0x0(r3)
+  0826730B8  7C7F1B78             or r31,r3,r3
+  0826730BC  2F040001             cmpwi cr6,r4,0x1
+  0826730C0  409A0118             bne cr6,0x826731d8
+  0826730C4  81630004             lwz r11,0x4(r3)
+  0826730C8  2F0B0000             cmpwi cr6,r11,0x0
+  0826730CC  419A0084             beq cr6,0x82673150
+  0826730D0  81230014             lwz r9,0x14(r3)
+  0826730D4  3D60820A             lis r11,-0x7df6
+  0826730D8  3D408200             lis r10,-0x7e00
+  0826730DC  2B090000             cmplwi cr6,r9,0x0
+  0826730E0  3BCB3FE0             addi r30,r11,0x3fe0
+  0826730E4  3BAA0BDC             addi r29,r10,0xbdc
+  0826730E8  419A0020             beq cr6,0x82673108
+  0826730EC  3D60820A             lis r11,-0x7df6
+  0826730F0  7FA6EB78             or r6,r29,r29
+  0826730F4  38EB4360             addi r7,r11,0x4360
+  0826730F8  7FC3F378             or r3,r30,r30
+  0826730FC  38A00000             li r5,0x0
+  082673100  388000B8             li r4,0xb8
+  082673104  480DE005             bl 0x82751108
+LAB_82673108:
+  082673108  817F0004             lwz r11,0x4(r31)
+  08267310C  814B0004             lwz r10,0x4(r11)
+  082673110  2F0A0000             cmpwi cr6,r10,0x0
+  082673114  409A0020             bne cr6,0x82673134
+  082673118  3D60820A             lis r11,-0x7df6
+  08267311C  7FA6EB78             or r6,r29,r29
+  082673120  38EB4338             addi r7,r11,0x4338
+  082673124  7FC3F378             or r3,r30,r30
+  082673128  38A00000             li r5,0x0
+  08267312C  388000B9             li r4,0xb9
+  082673130  480DDFD9             bl 0x82751108
+LAB_82673134:
+  082673134  807F0004             lwz r3,0x4(r31)
+  082673138  483F3139             bl 0x82a66270
+  08267313C  7FE3FB78             or r3,r31,r31
+  082673140  4BFFF731             bl 0x82672870
+  082673144  38600001             li r3,0x1
+  082673148  38210070             addi r1,r1,0x70
+  08267314C  48419EE0             b 0x82a8d02c
+LAB_82673150:
+  082673150  3BDF0008             addi r30,r31,0x8
+  082673154  38A00000             li r5,0x0
+  082673158  38800000             li r4,0x0
+  08267315C  7FC3F378             or r3,r30,r30
+  082673160  48382C79             bl 0x829f5dd8
+  082673164  7C651B78             or r5,r3,r3
+  082673168  2B0303E4             cmplwi cr6,r3,0x3e4
+  08267316C  409A0034             bne cr6,0x826731a0
+  082673170  7FC3F378             or r3,r30,r30
+  082673174  4838384D             bl 0x829f69c0
+  082673178  7C651B78             or r5,r3,r3
+  08267317C  2B030000             cmplwi cr6,r3,0x0
+  082673180  419A0028             beq cr6,0x826731a8
+  082673184  3D60820A             lis r11,-0x7df6
+  082673188  38600010             li r3,0x10
+  08267318C  388B42E8             addi r4,r11,0x42e8
+  082673190  480062F9             bl 0x82679488
+  082673194  38600000             li r3,0x0
+  082673198  38210070             addi r1,r1,0x70
+  08267319C  48419E90             b 0x82a8d02c
+LAB_826731a0:
+  0826731A0  2B050000             cmplwi cr6,r5,0x0
+  0826731A4  409A0018             bne cr6,0x826731bc
+LAB_826731a8:
+  0826731A8  7FE3FB78             or r3,r31,r31
+  0826731AC  4BFFF3ED             bl 0x82672598
+  0826731B0  38600001             li r3,0x1
+  0826731B4  38210070             addi r1,r1,0x70
+  0826731B8  48419E74             b 0x82a8d02c
+LAB_826731bc:
+  0826731BC  3D60820A             lis r11,-0x7df6
+  0826731C0  38600010             li r3,0x10
+  0826731C4  388B4290             addi r4,r11,0x4290
+  0826731C8  480062C1             bl 0x82679488
+  0826731CC  38600000             li r3,0x0
+  0826731D0  38210070             addi r1,r1,0x70
+  0826731D4  48419E58             b 0x82a8d02c
+LAB_826731d8:
+  0826731D8  3D60820A             lis r11,-0x7df6
+  0826731DC  386B426C             addi r3,r11,0x426c
+  0826731E0  4812CDC1             bl 0x8279ffa0
+  0826731E4  3D40820A             lis r10,-0x7df6
+  0826731E8  7C661B78             or r6,r3,r3
+  0826731EC  386A3FE0             addi r3,r10,0x3fe0
+  0826731F0  38A00000             li r5,0x0
+  0826731F4  388000DD             li r4,0xdd
+  0826731F8  480DDF11             bl 0x82751108
+  0826731FC  38600001             li r3,0x1
+  082673200  38210070             addi r1,r1,0x70
+  082673204  48419E28             b 0x82a8d02c
 
 ; 082673208  TaskManager_CancelTasks_Core  (qcommon/com_tasks.cpp:229)
   082673208  7D8802A6             mfspr r12,LR
@@ -360,6 +556,137 @@ LAB_826733cc:
 ; 0826733D8  TaskManager_CancelTasksForController_Core  (qcommon/com_tasks.cpp:251)
   0826733D8  7D8802A6             mfspr r12,LR
   0826733DC  48419BD5             bl 0x82a8cfb0
+  0826733E0  9421FF30             stwu r1,-0xd0(r1)
+  0826733E4  7C7F1B78             or r31,r3,r3
+  0826733E8  7C922378             or r18,r4,r4
+  0826733EC  7CB42B78             or r20,r5,r5
+  0826733F0  7CD33378             or r19,r6,r6
+  0826733F4  4BFFF06D             bl 0x82672460
+  0826733F8  397F0004             addi r11,r31,0x4
+  0826733FC  3CA0820A             lis r5,-0x7df6
+  082673400  3BAB0024             addi r29,r11,0x24
+  082673404  3CC0820A             lis r6,-0x7df6
+  082673408  3CE0820A             lis r7,-0x7df6
+  08267340C  3D00820A             lis r8,-0x7df6
+  082673410  3D20820A             lis r9,-0x7df6
+  082673414  3D408200             lis r10,-0x7e00
+  082673418  3D60820A             lis r11,-0x7df6
+  08267341C  3AA00000             li r21,0x0
+  082673420  3B05426C             addi r24,r5,0x426c
+  082673424  3B464290             addi r26,r6,0x4290
+  082673428  3B2742E8             addi r25,r7,0x42e8
+  08267342C  3AE84338             addi r23,r8,0x4338
+  082673430  3B893FE0             addi r28,r9,0x3fe0
+  082673434  3B6A0BDC             addi r27,r10,0xbdc
+  082673438  3ACB4360             addi r22,r11,0x4360
+LAB_8267343c:
+  08267343C  897D0004             lbz r11,0x4(r29)
+  082673440  2B0B0000             cmplwi cr6,r11,0x0
+  082673444  419A014C             beq cr6,0x82673590
+  082673448  564B063E             rlwinm r11,r18,0x0,0x18,0x1f
+  08267344C  2B0B0000             cmplwi cr6,r11,0x0
+  082673450  409A001C             bne cr6,0x8267346c
+  082673454  817D0000             lwz r11,0x0(r29)
+  082673458  7F0BA000             cmpw cr6,r11,r20
+  08267345C  409A0134             bne cr6,0x82673590
+  082673460  897D0005             lbz r11,0x5(r29)
+  082673464  7F0B9800             cmpw cr6,r11,r19
+  082673468  409A0128             bne cr6,0x82673590
+LAB_8267346c:
+  08267346C  809DFFDC             lwz r4,-0x24(r29)
+  082673470  3BDDFFDC             subi r30,r29,0x24
+  082673474  2F040001             cmpwi cr6,r4,0x1
+  082673478  409A00EC             bne cr6,0x82673564
+  08267347C  817DFFE0             lwz r11,-0x20(r29)
+  082673480  2F0B0000             cmpwi cr6,r11,0x0
+  082673484  419A0064             beq cr6,0x826734e8
+  082673488  817DFFF0             lwz r11,-0x10(r29)
+  08267348C  2B0B0000             cmplwi cr6,r11,0x0
+  082673490  419A001C             beq cr6,0x826734ac
+  082673494  7EC7B378             or r7,r22,r22
+  082673498  7F66DB78             or r6,r27,r27
+  08267349C  7F83E378             or r3,r28,r28
+  0826734A0  38A00000             li r5,0x0
+  0826734A4  388000B8             li r4,0xb8
+  0826734A8  480DDC61             bl 0x82751108
+LAB_826734ac:
+  0826734AC  817DFFE0             lwz r11,-0x20(r29)
+  0826734B0  814B0004             lwz r10,0x4(r11)
+  0826734B4  2F0A0000             cmpwi cr6,r10,0x0
+  0826734B8  409A001C             bne cr6,0x826734d4
+  0826734BC  7EE7BB78             or r7,r23,r23
+  0826734C0  7F66DB78             or r6,r27,r27
+  0826734C4  7F83E378             or r3,r28,r28
+  0826734C8  38A00000             li r5,0x0
+  0826734CC  388000B9             li r4,0xb9
+  0826734D0  480DDC39             bl 0x82751108
+LAB_826734d4:
+  0826734D4  807DFFE0             lwz r3,-0x20(r29)
+  0826734D8  483F2D99             bl 0x82a66270
+  0826734DC  7FC3F378             or r3,r30,r30
+  0826734E0  4BFFF391             bl 0x82672870
+  0826734E4  4800009C             b 0x82673580
+LAB_826734e8:
+  0826734E8  3BFDFFE4             subi r31,r29,0x1c
+  0826734EC  38A00000             li r5,0x0
+  0826734F0  38800000             li r4,0x0
+  0826734F4  7FE3FB78             or r3,r31,r31
+  0826734F8  483828E1             bl 0x829f5dd8
+  0826734FC  7C651B78             or r5,r3,r3
+  082673500  2B0303E4             cmplwi cr6,r3,0x3e4
+  082673504  409A0038             bne cr6,0x8267353c
+  082673508  7FE3FB78             or r3,r31,r31
+  08267350C  483834B5             bl 0x829f69c0
+  082673510  7C651B78             or r5,r3,r3
+  082673514  2B030000             cmplwi cr6,r3,0x0
+  082673518  409A0010             bne cr6,0x82673528
+  08267351C  7FC3F378             or r3,r30,r30
+  082673520  4BFFF079             bl 0x82672598
+  082673524  4800005C             b 0x82673580
+LAB_82673528:
+  082673528  7F24CB78             or r4,r25,r25
+  08267352C  38600010             li r3,0x10
+  082673530  48005F59             bl 0x82679488
+  082673534  39600000             li r11,0x0
+  082673538  4800004C             b 0x82673584
+LAB_8267353c:
+  08267353C  2B050000             cmplwi cr6,r5,0x0
+  082673540  409A0010             bne cr6,0x82673550
+  082673544  7FC3F378             or r3,r30,r30
+  082673548  4BFFF051             bl 0x82672598
+  08267354C  48000034             b 0x82673580
+LAB_82673550:
+  082673550  7F44D378             or r4,r26,r26
+  082673554  38600010             li r3,0x10
+  082673558  48005F31             bl 0x82679488
+  08267355C  39600000             li r11,0x0
+  082673560  48000024             b 0x82673584
+LAB_82673564:
+  082673564  7F03C378             or r3,r24,r24
+  082673568  4812CA39             bl 0x8279ffa0
+  08267356C  7C661B78             or r6,r3,r3
+  082673570  38A00000             li r5,0x0
+  082673574  388000DD             li r4,0xdd
+  082673578  7F83E378             or r3,r28,r28
+  08267357C  480DDB8D             bl 0x82751108
+LAB_82673580:
+  082673580  39600001             li r11,0x1
+LAB_82673584:
+  082673584  556B063E             rlwinm r11,r11,0x0,0x18,0x1f
+  082673588  2B0B0000             cmplwi cr6,r11,0x0
+  08267358C  419A0020             beq cr6,0x826735ac
+LAB_82673590:
+  082673590  3AB50001             addi r21,r21,0x1
+  082673594  3BBD0030             addi r29,r29,0x30
+  082673598  2B150020             cmplwi cr6,r21,0x20
+  08267359C  4198FEA0             blt cr6,0x8267343c
+  0826735A0  38600001             li r3,0x1
+  0826735A4  382100D0             addi r1,r1,0xd0
+  0826735A8  48419A58             b 0x82a8d000
+LAB_826735ac:
+  0826735AC  38600000             li r3,0x0
+  0826735B0  382100D0             addi r1,r1,0xd0
+  0826735B4  48419A4C             b 0x82a8d000
 
 ; 0826735B8  TaskManager_DestructTaskSet_CanFail  (qcommon/com_tasks.cpp:274)
   0826735B8  7D8802A6             mfspr r12,LR
@@ -406,6 +733,42 @@ LAB_82673604:
 ; 082673658  TaskManager_DestructTaskSet  (qcommon/com_tasks.cpp:292)
   082673658  7D8802A6             mfspr r12,LR
   08267365C  4841997D             bl 0x82a8cfd8
+  082673660  9421FF80             stwu r1,-0x80(r1)
+  082673664  7C7F1B78             or r31,r3,r3
+  082673668  4BFFFF51             bl 0x826735b8
+  08267366C  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  082673670  2B0B0000             cmplwi cr6,r11,0x0
+  082673674  409A006C             bne cr6,0x826736e0
+  082673678  3D2083BB             lis r9,-0x7c45
+  08267367C  3D40820A             lis r10,-0x7df6
+  082673680  3D60820A             lis r11,-0x7df6
+  082673684  3BC9DCA8             subi r30,r9,0x2358
+  082673688  3BAA3FE0             addi r29,r10,0x3fe0
+  08267368C  3B8B4388             addi r28,r11,0x4388
+LAB_82673690:
+  082673690  7FE3FB78             or r3,r31,r31
+  082673694  4BFFEDCD             bl 0x82672460
+  082673698  815F0000             lwz r10,0x0(r31)
+  08267369C  397E0080             addi r11,r30,0x80
+  0826736A0  5549103A             rlwinm r9,r10,0x2,0x0,0x1d
+  0826736A4  7F83E378             or r3,r28,r28
+  0826736A8  7C89582E             lwzx r4,r9,r11
+  0826736AC  4812C8F5             bl 0x8279ffa0
+  0826736B0  7C661B78             or r6,r3,r3
+  0826736B4  38A00000             li r5,0x0
+  0826736B8  38800127             li r4,0x127
+  0826736BC  7FA3EB78             or r3,r29,r29
+  0826736C0  480DDA49             bl 0x82751108
+  0826736C4  38600064             li r3,0x64
+  0826736C8  48019589             bl 0x8268cc50
+  0826736CC  7FE3FB78             or r3,r31,r31
+  0826736D0  4BFFFEE9             bl 0x826735b8
+  0826736D4  5468063E             rlwinm r8,r3,0x0,0x18,0x1f
+  0826736D8  2B080000             cmplwi cr6,r8,0x0
+  0826736DC  419AFFB4             beq cr6,0x82673690
+LAB_826736e0:
+  0826736E0  38210080             addi r1,r1,0x80
+  0826736E4  48419944             b 0x82a8d028
 
 ; 0826736E8  TaskManager_CancelTasks  (qcommon/com_tasks.cpp:303)
   0826736E8  7D8802A6             mfspr r12,LR
@@ -442,10 +805,98 @@ LAB_82673730:
 ; 082673760  TaskManager_CancelTasksForController  (qcommon/com_tasks.cpp:311)
   082673760  7D8802A6             mfspr r12,LR
   082673764  48419879             bl 0x82a8cfdc
+  082673768  9421FF90             stwu r1,-0x70(r1)
+  08267376C  7C7F1B78             or r31,r3,r3
+  082673770  7C9E2378             or r30,r4,r4
+  082673774  7CBD2B78             or r29,r5,r5
+  082673778  2B030000             cmplwi cr6,r3,0x0
+  08267377C  409A0028             bne cr6,0x826737a4
+  082673780  3D60820A             lis r11,-0x7df6
+  082673784  3D408200             lis r10,-0x7e00
+  082673788  3D20820A             lis r9,-0x7df6
+  08267378C  38EB4080             addi r7,r11,0x4080
+  082673790  38CA0BDC             addi r6,r10,0xbdc
+  082673794  38693FE0             addi r3,r9,0x3fe0
+  082673798  38A00000             li r5,0x0
+  08267379C  38800138             li r4,0x138
+  0826737A0  480DD969             bl 0x82751108
+LAB_826737a4:
+  0826737A4  7FA6EB78             or r6,r29,r29
+  0826737A8  7FC5F378             or r5,r30,r30
+  0826737AC  38800000             li r4,0x0
+  0826737B0  7FE3FB78             or r3,r31,r31
+  0826737B4  4BFFFC25             bl 0x826733d8
+  0826737B8  5463063E             rlwinm r3,r3,0x0,0x18,0x1f
+  0826737BC  38210070             addi r1,r1,0x70
+  0826737C0  4841986C             b 0x82a8d02c
 
 ; 0826737C8  TaskManager_DestructAllTaskSets_CanFail  (qcommon/com_tasks.cpp:320)
   0826737C8  7D8802A6             mfspr r12,LR
   0826737CC  48419805             bl 0x82a8cfd0
+  0826737D0  9421FF70             stwu r1,-0x90(r1)
+  0826737D4  3D6083BB             lis r11,-0x7c45
+  0826737D8  3B400001             li r26,0x1
+  0826737DC  3BEBDCA8             subi r31,r11,0x2358
+  0826737E0  3B600020             li r27,0x20
+  0826737E4  3B9F0004             addi r28,r31,0x4
+  0826737E8  3BA00000             li r29,0x0
+  0826737EC  811F0000             lwz r8,0x0(r31)
+LAB_826737f0:
+  0826737F0  83DC0000             lwz r30,0x0(r28)
+  0826737F4  2B1E0000             cmplwi cr6,r30,0x0
+  0826737F8  419A0074             beq cr6,0x8267386c
+  0826737FC  7FC3F378             or r3,r30,r30
+  082673800  4BFFEC61             bl 0x82672460
+  082673804  38A00000             li r5,0x0
+  082673808  38800001             li r4,0x1
+  08267380C  7FC3F378             or r3,r30,r30
+  082673810  4BFFF9F9             bl 0x82673208
+  082673814  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  082673818  2B0B0000             cmplwi cr6,r11,0x0
+  08267381C  409A0010             bne cr6,0x8267382c
+  082673820  811F0000             lwz r8,0x0(r31)
+  082673824  7FAAEB78             or r10,r29,r29
+  082673828  48000034             b 0x8267385c
+LAB_8267382c:
+  08267382C  7FC3F378             or r3,r30,r30
+  082673830  4BFFF591             bl 0x82672dc0
+  082673834  813E0000             lwz r9,0x0(r30)
+  082673838  397F0080             addi r11,r31,0x80
+  08267383C  93BE0000             stw r29,0x0(r30)
+  082673840  5528103A             rlwinm r8,r9,0x2,0x0,0x1d
+  082673844  39400001             li r10,0x1
+  082673848  7FA8F92E             stwx r29,r8,r31
+  08267384C  7FA8592E             stwx r29,r8,r11
+  082673850  817F0000             lwz r11,0x0(r31)
+  082673854  390BFFFF             subi r8,r11,0x1
+  082673858  911F0000             stw r8,0x0(r31)
+LAB_8267385c:
+  08267385C  554B063E             rlwinm r11,r10,0x0,0x18,0x1f
+  082673860  214B0000             subfic r10,r11,0x0
+  082673864  7CE94910             subfe r7,r9,r9
+  082673868  7CFAD038             and r26,r7,r26
+LAB_8267386c:
+  08267386C  377BFFFF             subic. r27,r27,0x1
+  082673870  3B9C0004             addi r28,r28,0x4
+  082673874  4082FF7C             bne 0x826737f0
+  082673878  574B063E             rlwinm r11,r26,0x0,0x18,0x1f
+  08267387C  2B0B0000             cmplwi cr6,r11,0x0
+  082673880  419A0030             beq cr6,0x826738b0
+  082673884  2B080000             cmplwi cr6,r8,0x0
+  082673888  419A0028             beq cr6,0x826738b0
+  08267388C  3D60820A             lis r11,-0x7df6
+  082673890  3D40820A             lis r10,-0x7df6
+  082673894  3D20820A             lis r9,-0x7df6
+  082673898  38EB4418             addi r7,r11,0x4418
+  08267389C  38CA43E4             addi r6,r10,0x43e4
+  0826738A0  38693FE0             addi r3,r9,0x3fe0
+  0826738A4  38A00000             li r5,0x0
+  0826738A8  38800151             li r4,0x151
+  0826738AC  480DD85D             bl 0x82751108
+LAB_826738b0:
+  0826738B0  7F43D378             or r3,r26,r26
+  0826738B4  38210090             addi r1,r1,0x90
+  0826738B8  48419768             b 0x82a8d020
 
 ; 0826738C0  TaskManager_DestructAllTaskSets  (qcommon/com_tasks.cpp:346)
   0826738C0  7D8802A6             mfspr r12,LR
@@ -525,6 +976,9 @@ LAB_826739c4:
   0826739CC  38A00000             li r5,0x0
   0826739D0  3880015D             li r4,0x15d
   0826739D4  480DD735             bl 0x82751108
+  0826739D8  38600064             li r3,0x64
+  0826739DC  48019275             bl 0x8268cc50
+  0826739E0  4BFFFF18             b 0x826738f8
 LAB_826739e4:
   0826739E4  382100B0             addi r1,r1,0xb0
   0826739E8  48419628             b 0x82a8d010
@@ -532,6 +986,62 @@ LAB_826739e4:
 ; 082672610  TaskManager_GetOpenTaskSlot_Try  (qcommon/com_tasks.cpp:360)
   082672610  7D8802A6             mfspr r12,LR
   082672614  4841A9C5             bl 0x82a8cfd8
+  082672618  9421FF80             stwu r1,-0x80(r1)
+  08267261C  7C7F1B78             or r31,r3,r3
+  082672620  7C9E2378             or r30,r4,r4
+  082672624  7CBD2B78             or r29,r5,r5
+  082672628  7CDC3378             or r28,r6,r6
+  08267262C  4BFFFE35             bl 0x82672460
+  082672630  395F0004             addi r10,r31,0x4
+  082672634  39600000             li r11,0x0
+  082672638  392A0028             addi r9,r10,0x28
+LAB_8267263c:
+  08267263C  88E90000             lbz r7,0x0(r9)
+  082672640  2B070000             cmplwi cr6,r7,0x0
+  082672644  419A0020             beq cr6,0x82672664
+  082672648  396B0001             addi r11,r11,0x1
+  08267264C  39290030             addi r9,r9,0x30
+  082672650  2F0B0020             cmpwi cr6,r11,0x20
+  082672654  4198FFE8             blt cr6,0x8267263c
+  082672658  38600000             li r3,0x0
+  08267265C  38210080             addi r1,r1,0x80
+  082672660  4841A9C8             b 0x82a8d028
+LAB_82672664:
+  082672664  5568083C             rlwinm r8,r11,0x1,0x0,0x1e
+  082672668  39200008             li r9,0x8
+  08267266C  7D6B4214             add r11,r11,r8
+  082672670  39000000             li r8,0x0
+  082672674  556B2036             rlwinm r11,r11,0x4,0x0,0x1b
+  082672678  7FEB5214             add r31,r11,r10
+  08267267C  7D2903A6             mtspr CTR,r9
+  082672680  7FEBFB78             or r11,r31,r31
+LAB_82672684:
+  082672684  950B0004             stwu r8,0x4(r11)
+  082672688  4200FFFC             bdnz 0x82672684
+  08267268C  93BF0024             stw r29,0x24(r31)
+  082672690  2F1E0000             cmpwi cr6,r30,0x0
+  082672694  4198000C             blt cr6,0x826726a0
+  082672698  2F1E0004             cmpwi cr6,r30,0x4
+  08267269C  4198002C             blt cr6,0x826726c8
+LAB_826726a0:
+  0826726A0  3D608205             lis r11,-0x7dfb
+  0826726A4  3D408205             lis r10,-0x7dfb
+  0826726A8  3D20820A             lis r9,-0x7df6
+  0826726AC  38EBC51C             subi r7,r11,0x3ae4
+  0826726B0  38CA997C             subi r6,r10,0x6684
+  0826726B4  38693FE0             addi r3,r9,0x3fe0
+  0826726B8  7FC8F378             or r8,r30,r30
+  0826726BC  38A00000             li r5,0x0
+  0826726C0  38800177             li r4,0x177
+  0826726C4  480DEA45             bl 0x82751108
+LAB_826726c8:
+  0826726C8  39400001             li r10,0x1
+  0826726CC  939F0000             stw r28,0x0(r31)
+  0826726D0  9BDF0029             stb r30,0x29(r31)
+  0826726D4  7FE3FB78             or r3,r31,r31
+  0826726D8  995F0028             stb r10,0x28(r31)
+  0826726DC  38210080             addi r1,r1,0x80
+  0826726E0  4841A948             b 0x82a8d028
 
 ; 0826726E8  TaskManager_GetOpenTaskSlot_Internal  (qcommon/com_tasks.cpp:389)
   0826726E8  7D8802A6             mfspr r12,LR
@@ -593,6 +1103,54 @@ LAB_826727a0:
 ; 0826727B8  TaskManager_CheckTaskIsInRegisteredTaskSet  (qcommon/com_tasks.cpp:418)
   0826727B8  7D8802A6             mfspr r12,LR
   0826727BC  4841A81D             bl 0x82a8cfd8
+  0826727C0  9421FF80             stwu r1,-0x80(r1)
+  0826727C4  8BE3002A             lbz r31,0x2a(r3)
+  0826727C8  3D60820A             lis r11,-0x7df6
+  0826727CC  3D408200             lis r10,-0x7e00
+  0826727D0  7C7E1B78             or r30,r3,r3
+  0826727D4  3BAB3FE0             addi r29,r11,0x3fe0
+  0826727D8  2B1F0000             cmplwi cr6,r31,0x0
+  0826727DC  3B8A0BDC             addi r28,r10,0xbdc
+  0826727E0  409A0020             bne cr6,0x82672800
+  0826727E4  3D60820A             lis r11,-0x7df6
+  0826727E8  7F86E378             or r6,r28,r28
+  0826727EC  38EB4088             addi r7,r11,0x4088
+  0826727F0  7FA3EB78             or r3,r29,r29
+  0826727F4  38A00000             li r5,0x0
+  0826727F8  388001AA             li r4,0x1aa
+  0826727FC  480DE90D             bl 0x82751108
+LAB_82672800:
+  082672800  3D6083BB             lis r11,-0x7c45
+  082672804  57EA103A             rlwinm r10,r31,0x2,0x0,0x1d
+  082672808  392BDCA8             subi r9,r11,0x2358
+  08267280C  7FEA482E             lwzx r31,r10,r9
+  082672810  2B1F0000             cmplwi cr6,r31,0x0
+  082672814  409A0020             bne cr6,0x82672834
+  082672818  3D60820A             lis r11,-0x7df6
+  08267281C  7F86E378             or r6,r28,r28
+  082672820  38EB4080             addi r7,r11,0x4080
+  082672824  7FA3EB78             or r3,r29,r29
+  082672828  38A00000             li r5,0x0
+  08267282C  388001AC             li r4,0x1ac
+  082672830  480DE8D9             bl 0x82751108
+LAB_82672834:
+  082672834  397F0004             addi r11,r31,0x4
+  082672838  7F1E5840             cmplw cr6,r30,r11
+  08267283C  41980010             blt cr6,0x8267284c
+  082672840  397F0604             addi r11,r31,0x604
+  082672844  7F1E5840             cmplw cr6,r30,r11
+  082672848  41980020             blt cr6,0x82672868
+LAB_8267284c:
+  08267284C  3D60820A             lis r11,-0x7df6
+  082672850  7F86E378             or r6,r28,r28
+  082672854  38EB4054             addi r7,r11,0x4054
+  082672858  7FA3EB78             or r3,r29,r29
+  08267285C  38A00000             li r5,0x0
+  082672860  388001AF             li r4,0x1af
+  082672864  480DE8A5             bl 0x82751108
+LAB_82672868:
+  082672868  38210080             addi r1,r1,0x80
+  08267286C  4841A7BC             b 0x82a8d028
 
 ; 082672870  TaskManager_ClearTask  (qcommon/com_tasks.cpp:438)
   082672870  7D8802A6             mfspr r12,LR
@@ -695,6 +1253,36 @@ LAB_826729c0:
 ; 0826729C8  TaskManager_TaskIsInProgressForController  (qcommon/com_tasks.cpp:489)
   0826729C8  7D8802A6             mfspr r12,LR
   0826729CC  4841A611             bl 0x82a8cfdc
+  0826729D0  9421FF90             stwu r1,-0x70(r1)
+  0826729D4  7C7F1B78             or r31,r3,r3
+  0826729D8  7C9E2378             or r30,r4,r4
+  0826729DC  7CBD2B78             or r29,r5,r5
+  0826729E0  4BFFFA81             bl 0x82672460
+  0826729E4  397F0004             addi r11,r31,0x4
+  0826729E8  39400000             li r10,0x0
+  0826729EC  396B0024             addi r11,r11,0x24
+LAB_826729f0:
+  0826729F0  890B0004             lbz r8,0x4(r11)
+  0826729F4  2B080000             cmplwi cr6,r8,0x0
+  0826729F8  419A001C             beq cr6,0x82672a14
+  0826729FC  812B0000             lwz r9,0x0(r11)
+  082672A00  7F09F000             cmpw cr6,r9,r30
+  082672A04  409A0010             bne cr6,0x82672a14
+  082672A08  890B0005             lbz r8,0x5(r11)
+  082672A0C  7F08E800             cmpw cr6,r8,r29
+  082672A10  419A0020             beq cr6,0x82672a30
+LAB_82672a14:
+  082672A14  394A0001             addi r10,r10,0x1
+  082672A18  396B0030             addi r11,r11,0x30
+  082672A1C  2F0A0020             cmpwi cr6,r10,0x20
+  082672A20  4198FFD0             blt cr6,0x826729f0
+  082672A24  38600000             li r3,0x0
+  082672A28  38210070             addi r1,r1,0x70
+  082672A2C  4841A600             b 0x82a8d02c
+LAB_82672a30:
+  082672A30  38600001             li r3,0x1
+  082672A34  38210070             addi r1,r1,0x70
+  082672A38  4841A5F4             b 0x82a8d02c
 
 ; 082672A40  TaskManager_CountTasksInProgress  (qcommon/com_tasks.cpp:509)
   082672A40  7D8802A6             mfspr r12,LR
@@ -755,6 +1343,81 @@ LAB_82672ae4:
 ; 082672B08  TaskManager_TaskFromXOverlapped  (qcommon/com_tasks.cpp:532)
   082672B08  7D8802A6             mfspr r12,LR
   082672B0C  4841A4CD             bl 0x82a8cfd8
+  082672B10  9421FF80             stwu r1,-0x80(r1)
+  082672B14  3D60820A             lis r11,-0x7df6
+  082672B18  3D408200             lis r10,-0x7e00
+  082672B1C  7C7F1B78             or r31,r3,r3
+  082672B20  7C9D2378             or r29,r4,r4
+  082672B24  2B030000             cmplwi cr6,r3,0x0
+  082672B28  3B8B3FE0             addi r28,r11,0x3fe0
+  082672B2C  3BCA0BDC             addi r30,r10,0xbdc
+  082672B30  409A0020             bne cr6,0x82672b50
+  082672B34  3D60820A             lis r11,-0x7df6
+  082672B38  7FC6F378             or r6,r30,r30
+  082672B3C  38EB4080             addi r7,r11,0x4080
+  082672B40  7F83E378             or r3,r28,r28
+  082672B44  38A00000             li r5,0x0
+  082672B48  38800218             li r4,0x218
+  082672B4C  480DE5BD             bl 0x82751108
+LAB_82672b50:
+  082672B50  2B1D0000             cmplwi cr6,r29,0x0
+  082672B54  409A0020             bne cr6,0x82672b74
+  082672B58  3D60820A             lis r11,-0x7df6
+  082672B5C  7FC6F378             or r6,r30,r30
+  082672B60  38EB4108             addi r7,r11,0x4108
+  082672B64  7F83E378             or r3,r28,r28
+  082672B68  38A00000             li r5,0x0
+  082672B6C  38800219             li r4,0x219
+  082672B70  480DE599             bl 0x82751108
+LAB_82672b74:
+  082672B74  7FE3FB78             or r3,r31,r31
+  082672B78  4BFFF8E9             bl 0x82672460
+  082672B7C  393F0004             addi r9,r31,0x4
+  082672B80  39600000             li r11,0x0
+  082672B84  39490008             addi r10,r9,0x8
+LAB_82672b88:
+  082672B88  890A0020             lbz r8,0x20(r10)
+  082672B8C  2B080000             cmplwi cr6,r8,0x0
+  082672B90  419A0018             beq cr6,0x82672ba8
+  082672B94  810AFFF8             lwz r8,-0x8(r10)
+  082672B98  2F080001             cmpwi cr6,r8,0x1
+  082672B9C  409A000C             bne cr6,0x82672ba8
+  082672BA0  7F0AE840             cmplw cr6,r10,r29
+  082672BA4  419A0038             beq cr6,0x82672bdc
+LAB_82672ba8:
+  082672BA8  396B0001             addi r11,r11,0x1
+  082672BAC  394A0030             addi r10,r10,0x30
+  082672BB0  2F0B0020             cmpwi cr6,r11,0x20
+  082672BB4  4198FFD4             blt cr6,0x82672b88
+  082672BB8  3D60820A             lis r11,-0x7df6
+  082672BBC  7F83E378             or r3,r28,r28
+  082672BC0  38CB40F8             addi r6,r11,0x40f8
+  082672BC4  38A00000             li r5,0x0
+  082672BC8  3880022C             li r4,0x22c
+  082672BCC  480DE53D             bl 0x82751108
+  082672BD0  38600000             li r3,0x0
+  082672BD4  38210080             addi r1,r1,0x80
+  082672BD8  4841A450             b 0x82a8d028
+LAB_82672bdc:
+  082672BDC  556A083C             rlwinm r10,r11,0x1,0x0,0x1e
+  082672BE0  7D6B5214             add r11,r11,r10
+  082672BE4  556B2036             rlwinm r11,r11,0x4,0x0,0x1b
+  082672BE8  7FEB4A14             add r31,r11,r9
+  082672BEC  7D0B482E             lwzx r8,r11,r9
+  082672BF0  2F080001             cmpwi cr6,r8,0x1
+  082672BF4  419A0024             beq cr6,0x82672c18
+  082672BF8  3D60820A             lis r11,-0x7df6
+  082672BFC  3D40820A             lis r10,-0x7df6
+  082672C00  38EB40C0             addi r7,r11,0x40c0
+  082672C04  38CA4098             addi r6,r10,0x4098
+  082672C08  7F83E378             or r3,r28,r28
+  082672C0C  38A00000             li r5,0x0
+  082672C10  38800227             li r4,0x227
+  082672C14  480DE4F5             bl 0x82751108
+LAB_82672c18:
+  082672C18  7FE3FB78             or r3,r31,r31
+  082672C1C  38210080             addi r1,r1,0x80
+  082672C20  4841A408             b 0x82a8d028
 
 ; 082672C28  TaskManager_TaskToXOverlapped  (qcommon/com_tasks.cpp:564)
   082672C28  7D8802A6             mfspr r12,LR
@@ -803,7 +1466,68 @@ LAB_82672cac:
 ; 082672CC8  TaskManager_SetTaskData  (qcommon/com_tasks.cpp:576)
   082672CC8  7D8802A6             mfspr r12,LR
   082672CCC  4841A30D             bl 0x82a8cfd8
+  082672CD0  9421FF80             stwu r1,-0x80(r1)
+  082672CD4  3D60820A             lis r11,-0x7df6
+  082672CD8  3D408200             lis r10,-0x7e00
+  082672CDC  7C7F1B78             or r31,r3,r3
+  082672CE0  7C9C2378             or r28,r4,r4
+  082672CE4  2B030000             cmplwi cr6,r3,0x0
+  082672CE8  3BCB3FE0             addi r30,r11,0x3fe0
+  082672CEC  3BAA0BDC             addi r29,r10,0xbdc
+  082672CF0  409A0020             bne cr6,0x82672d10
+  082672CF4  3D60820A             lis r11,-0x7df6
+  082672CF8  7FA6EB78             or r6,r29,r29
+  082672CFC  38EB4180             addi r7,r11,0x4180
+  082672D00  7FC3F378             or r3,r30,r30
+  082672D04  38A00000             li r5,0x0
+  082672D08  38800241             li r4,0x241
+  082672D0C  480DE3FD             bl 0x82751108
+LAB_82672d10:
+  082672D10  897F0028             lbz r11,0x28(r31)
+  082672D14  2B0B0000             cmplwi cr6,r11,0x0
+  082672D18  409A0020             bne cr6,0x82672d38
+  082672D1C  3D60820A             lis r11,-0x7df6
+  082672D20  7FA6EB78             or r6,r29,r29
+  082672D24  38EB4168             addi r7,r11,0x4168
+  082672D28  7FC3F378             or r3,r30,r30
+  082672D2C  38A00000             li r5,0x0
+  082672D30  38800242             li r4,0x242
+  082672D34  480DE3D5             bl 0x82751108
+LAB_82672d38:
+  082672D38  939F002C             stw r28,0x2c(r31)
+  082672D3C  38210080             addi r1,r1,0x80
+  082672D40  4841A2E8             b 0x82a8d028
 
 ; 082672D48  TaskManager_GetTaskData  (qcommon/com_tasks.cpp:584)
   082672D48  7D8802A6             mfspr r12,LR
   082672D4C  4841A291             bl 0x82a8cfdc
+  082672D50  9421FF90             stwu r1,-0x70(r1)
+  082672D54  3D60820A             lis r11,-0x7df6
+  082672D58  3D408200             lis r10,-0x7e00
+  082672D5C  7C7F1B78             or r31,r3,r3
+  082672D60  2B030000             cmplwi cr6,r3,0x0
+  082672D64  3BCB3FE0             addi r30,r11,0x3fe0
+  082672D68  3BAA0BDC             addi r29,r10,0xbdc
+  082672D6C  409A0020             bne cr6,0x82672d8c
+  082672D70  3D60820A             lis r11,-0x7df6
+  082672D74  7FA6EB78             or r6,r29,r29
+  082672D78  38EB4180             addi r7,r11,0x4180
+  082672D7C  7FC3F378             or r3,r30,r30
+  082672D80  38A00000             li r5,0x0
+  082672D84  38800249             li r4,0x249
+  082672D88  480DE381             bl 0x82751108
+LAB_82672d8c:
+  082672D8C  897F0028             lbz r11,0x28(r31)
+  082672D90  2B0B0000             cmplwi cr6,r11,0x0
+  082672D94  409A0020             bne cr6,0x82672db4
+  082672D98  3D60820A             lis r11,-0x7df6
+  082672D9C  7FA6EB78             or r6,r29,r29
+  082672DA0  38EB4168             addi r7,r11,0x4168
+  082672DA4  7FC3F378             or r3,r30,r30
+  082672DA8  38A00000             li r5,0x0
+  082672DAC  3880024A             li r4,0x24a
+  082672DB0  480DE359             bl 0x82751108
+LAB_82672db4:
+  082672DB4  807F002C             lwz r3,0x2c(r31)
+  082672DB8  38210070             addi r1,r1,0x70
+  082672DBC  4841A270             b 0x82a8d02c

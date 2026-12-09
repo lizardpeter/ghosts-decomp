@@ -3,3 +3,51 @@
 ; 0829FFC30  XCOMPRESS::copy_data_to_output  (<external>/xenon/xdknov12/core/private/flash/corelibs/compression/codec/lzx/decoder/decout.cpp:12)
   0829FFC30  7D8802A6             mfspr r12,LR
   0829FFC34  4808D3A5             bl 0x82a8cfd8
+  0829FFC38  9421FF80             stwu r1,-0x80(r1)
+  0829FFC3C  83E32B0C             lwz r31,0x2b0c(r3)
+  0829FFC40  7C9D2378             or r29,r4,r4
+  0829FFC44  7C7E1B78             or r30,r3,r3
+  0829FFC48  7CA42B78             or r4,r5,r5
+  0829FFC4C  2B1F0000             cmplwi cr6,r31,0x0
+  0829FFC50  419A007C             beq cr6,0x829ffccc
+  0829FFC54  81632EBC             lwz r11,0x2ebc(r3)
+  0829FFC58  2B0B0000             cmplwi cr6,r11,0x0
+  0829FFC5C  419A0014             beq cr6,0x829ffc70
+  0829FFC60  81632EC4             lwz r11,0x2ec4(r3)
+  0829FFC64  3B800001             li r28,0x1
+  0829FFC68  2B0B8000             cmplwi cr6,r11,0x8000
+  0829FFC6C  41980008             blt cr6,0x829ffc74
+LAB_829ffc70:
+  0829FFC70  3B800000             li r28,0x0
+LAB_829ffc74:
+  0829FFC74  897E2FE4             lbz r11,0x2fe4(r30)
+  0829FFC78  7FA5EB78             or r5,r29,r29
+  0829FFC7C  280B0000             cmplwi r11,0x0
+  0829FFC80  41820010             beq 0x829ffc90
+  0829FFC84  2F1C0000             cmpwi cr6,r28,0x0
+  0829FFC88  419A004C             beq cr6,0x829ffcd4
+  0829FFC8C  83FE2FE8             lwz r31,0x2fe8(r30)
+LAB_829ffc90:
+  0829FFC90  7FE3FB78             or r3,r31,r31
+  0829FFC94  4BFF4CBD             bl 0x829f4950
+LAB_829ffc98:
+  0829FFC98  2F1C0000             cmpwi cr6,r28,0x0
+  0829FFC9C  419A0030             beq cr6,0x829ffccc
+  0829FFCA0  7FA5EB78             or r5,r29,r29
+  0829FFCA4  7FE4FB78             or r4,r31,r31
+  0829FFCA8  7FC3F378             or r3,r30,r30
+  0829FFCAC  4BFFE8DD             bl 0x829fe588
+  0829FFCB0  897E2FE4             lbz r11,0x2fe4(r30)
+  0829FFCB4  280B0000             cmplwi r11,0x0
+  0829FFCB8  41820014             beq 0x829ffccc
+  0829FFCBC  7FA5EB78             or r5,r29,r29
+  0829FFCC0  807E2B0C             lwz r3,0x2b0c(r30)
+  0829FFCC4  7FE4FB78             or r4,r31,r31
+  0829FFCC8  4BFF4BB9             bl 0x829f4880
+LAB_829ffccc:
+  0829FFCCC  38210080             addi r1,r1,0x80
+  0829FFCD0  4808D358             b 0x82a8d028
+LAB_829ffcd4:
+  0829FFCD4  7FE3FB78             or r3,r31,r31
+  0829FFCD8  4BFF4BA9             bl 0x829f4880
+  0829FFCDC  4BFFFFBC             b 0x829ffc98

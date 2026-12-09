@@ -5,8 +5,34 @@
 void XHV2PrepareToSwapDevices(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  longlong lVar2;
+  uint uVar3;
+  undefined *puVar4;
+  
   FUN_82a8cfd8();
+  lVar2 = 0;
+  uVar3 = 0x54;
+  puVar4 = &DAT_8484de10;
+  do {
+    RtlEnterCriticalSection(DAT_8483243c + 0xf4);
+    iVar1 = *(int *)(uVar3 + DAT_8483243c);
+    if (iVar1 == 0) {
+      iVar1 = DAT_8483243c + 0xf4;
+      *(undefined4 *)(puVar4 + -0x10) = 0;
+      RtlLeaveCriticalSection(iVar1);
+    }
+    else {
+      *(undefined4 *)(puVar4 + -0x10) = 1;
+      LocalTalkerPauseAllModes(iVar1,puVar4 + -8,puVar4,puVar4 + -0xc);
+      RtlLeaveCriticalSection(DAT_8483243c + 0xf4);
+      XHVEngineUnregisterLocalTalker(DAT_8483243c,lVar2);
+    }
+    uVar3 = uVar3 + 4;
+    lVar2 = lVar2 + 1;
+    puVar4 = puVar4 + 0x18;
+  } while (uVar3 < 100);
+  return;
 }
 
 
@@ -15,18 +41,61 @@ void XHV2PrepareToSwapDevices(void)
 void XHV2SwapDevicesComplete(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  longlong lVar2;
+  uint uVar3;
+  undefined4 *puVar4;
+  
   FUN_82a8cfd8();
+  lVar2 = 0;
+  uVar3 = 0x54;
+  puVar4 = &DAT_8484de04;
+  do {
+    if ((puVar4[-1] != 0) && (iVar1 = XHVEngineRegisterLocalTalker(DAT_8483243c,lVar2), -1 < iVar1))
+    {
+      RtlEnterCriticalSection(DAT_8483243c + 0xf4);
+      LocalTalkerResumeModes(*(undefined4 *)(uVar3 + DAT_8483243c),puVar4 + 1,puVar4 + 3,*puVar4);
+      RtlLeaveCriticalSection(DAT_8483243c + 0xf4);
+    }
+    uVar3 = uVar3 + 4;
+    lVar2 = lVar2 + 1;
+    puVar4 = puVar4 + 6;
+  } while (uVar3 < 100);
+  return;
 }
 
 
 // 082A04CF8  XHV2pCreateEngine  (<external>/xenon/xdknov12/core/private/xdk/xtl/xhv2/xhv.c:255)
 
-void XHV2pCreateEngine(void)
+longlong XHV2pCreateEngine(undefined8 param_1,undefined4 param_2,undefined4 param_3,
+                          undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int *piVar1;
+  undefined4 uVar3;
+  longlong lVar2;
+  undefined4 local_40;
+  undefined4 local_3c;
+  undefined4 local_38;
+  
+  uVar3 = FUN_82a8cfd8();
+  XMemSet(&local_40,0,0xc);
+  local_40 = uVar3;
+  local_3c = param_2;
+  local_38 = param_3;
+  lVar2 = XHVEngineCreate(&local_40,param_4);
+  if (lVar2 < 0) {
+    piVar1 = (int *)*(int *)param_4;
+    if (piVar1 != (int *)0x0) {
+      (**(code **)(*piVar1 + 4))();
+      *(int *)param_4 = 0;
+    }
+  }
+  else {
+    DAT_848323b4 = XHV2PrepareToSwapDevices;
+    DAT_848323b8 = XHV2SwapDevicesComplete;
+  }
+  return lVar2;
 }
 
 
@@ -77,10 +146,19 @@ undefined8 XHV2pVoiceGetMicArrayStatus(void)
 
 // 082A04C90  XHV2pVoiceGetDirectionalData  (<external>/xenon/xdknov12/core/private/xdk/xtl/xhv2/xhv.c:370)
 
-void XHV2pVoiceGetDirectionalData(void)
+undefined8 XHV2pVoiceGetDirectionalData(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined8 uVar1;
+  
+  uVar1 = FUN_82a8cfdc();
+  if ((DAT_848323c0 == (code *)0x0) &&
+     (GetFunctionPointer(0x31a,0xffffffff848323c0), DAT_848323c0 == (code *)0x0)) {
+    uVar1 = 0xffffffff8007048f;
+  }
+  else {
+    uVar1 = (*DAT_848323c0)(uVar1,param_2);
+  }
+  return uVar1;
 }
 

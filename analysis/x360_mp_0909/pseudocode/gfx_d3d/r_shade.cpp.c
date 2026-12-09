@@ -8,7 +8,6 @@ void R_UploadWaterTexture(double param_1,float *param_2)
   float *local_20 [4];
   
   if (param_2 == (float *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8225dee0,0x5b,0,0xffffffff82000c0c,0xffffffff822029bc);
   }
   if ((double)*param_2 != param_1) {
@@ -22,21 +21,62 @@ void R_UploadWaterTexture(double param_1,float *param_2)
 
 // 082AC0B78  R_VerifyShaderConstantVersion  (gfx_d3d/r_shade.cpp:120)
 
-void R_VerifyShaderConstantVersion(void)
+void R_VerifyShaderConstantVersion
+               (undefined8 param_1,ulonglong param_2,int param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  undefined4 uVar1;
+  undefined4 uVar2;
+  undefined4 uVar3;
+  undefined4 uVar4;
+  int iVar6;
+  undefined8 uVar5;
+  undefined8 uVar7;
+  
+  iVar6 = FUN_82c7e520();
+  if (0xbf < (param_2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff8225dee0,0x79,0,0xffffffff8225dff8,param_2,0xc0);
+  }
+  if ((iVar6 == 0) && (DAT_84d0e10c == '\0')) {
+    uVar1 = **(undefined4 **)(param_3 + 0xf8);
+    uVar2 = **(undefined4 **)(param_3 + 0x100);
+    uVar3 = **(undefined4 **)(*(int *)(param_3 + 0x104) + 0x70);
+    if ((param_4 & 0xff) == 0) {
+      uVar5 = R_GetCodeConstantName(param_2);
+      uVar5 = va(0xffffffff8225df30,uVar5,param_2,uVar1,uVar2,uVar3);
+      uVar7 = 0x7f;
+    }
+    else {
+      uVar4 = **(undefined4 **)(*(int *)(param_3 + 0x104) + 0x6c);
+      uVar5 = R_GetCodeConstantName(param_2);
+      uVar5 = va(0xffffffff8225df90,uVar5,param_2,uVar1,uVar2,uVar4,uVar3);
+      uVar7 = 0x7d;
+    }
+    MyAssertHandler(0xffffffff8225dee0,uVar7,0,0xffffffff82001044,0xffffffff820e3200,uVar5);
+  }
+  return;
 }
 
 
 // 082AC0CA0  R_GetCodeConstant  (gfx_d3d/r_shade.cpp:135)
 
-void R_GetCodeConstant(void)
+longlong R_GetCodeConstant(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int iVar1;
+  
+  iVar1 = FUN_82c7e524();
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff8225dee0,0x88,0,0xffffffff82000c0c,0xffffffff8225e050);
+  }
+  MyAssertHandler(0xffffffff8225dee0,0x89,0,0xffffffff82000c0c,0xffffffff8225e040);
+  if (0x87 < (param_2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff8225dee0,0x8a,0,0xffffffff82245610,param_2,0x88);
+  }
+  R_VerifyShaderConstantVersion
+            (*(undefined2 *)((param_2 + 0xc70 & 0xffffffff) << 1),param_2,iVar1,
+             *(int *)(*(int *)(iVar1 + 0x104) + 0x6c) != 0);
+  return (param_2 + 0xe0 & 0xfffffff) * 0x10;
 }
 
 
@@ -79,7 +119,6 @@ undefined8 R_IsShaderMatrixUpToDate(int param_1,longlong *param_2,int param_3)
     *param_2 = lVar1;
     uVar3 = (ulonglong)*(byte *)(param_3 + 7);
     if (uVar3 == 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff8225dee0,0xc9,0,0xffffffff82000c0c,0xffffffff8225e060);
     }
     while (uVar3 = uVar3 - 1, uVar3 != 0) {
@@ -94,31 +133,84 @@ undefined8 R_IsShaderMatrixUpToDate(int param_1,longlong *param_2,int param_3)
 
 // 082AC0A40  R_SetVertexShaderConstantFromLiteral  (gfx_d3d/r_setshaderconstant.h:201)
 
-void R_SetVertexShaderConstantFromLiteral(void)
+void R_SetVertexShaderConstantFromLiteral(undefined8 param_1,int param_2,undefined4 *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  ushort uVar1;
+  ulonglong *puVar2;
+  int iVar3;
+  uint uVar4;
+  
+  iVar3 = FUN_82c7e52c();
+  if (0x7f < *(ushort *)(param_2 + 2)) {
+    MyAssertHandler(0xffffffff8225ddd0,0xca,0,0xffffffff8225de30,*(ushort *)(param_2 + 2),0x80);
+  }
+  *(undefined8 *)((*(ushort *)(param_2 + 2) + 0x23) * 8 + iVar3) = 0xffffffffffffffff;
+  puVar2 = *(ulonglong **)(iVar3 + 0xc0);
+  uVar1 = *(ushort *)(param_2 + 2);
+  uVar4 = (uint)uVar1;
+  *(undefined4 *)(puVar2 + (uVar4 + 0x78) * 2) = *param_3;
+  *(undefined4 *)((int)puVar2 + uVar4 * 0x10 + 0x784) = param_3[1];
+  *(undefined4 *)(puVar2 + uVar4 * 2 + 0xf1) = param_3[2];
+  *(undefined4 *)((int)puVar2 + uVar4 * 0x10 + 0x78c) = param_3[3];
+  *puVar2 = 0x8000000000000000U >> ((ulonglong)(uVar1 >> 2) & 0x7f) | *puVar2;
+  return;
 }
 
 
 // 082AC2D00  R_SetPixelShaderConstantFromLiteral  (gfx_d3d/r_setshaderconstant.h:210)
 
-void R_SetPixelShaderConstantFromLiteral(void)
+void R_SetPixelShaderConstantFromLiteral(undefined8 param_1,int param_2,undefined4 *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  ushort uVar1;
+  int iVar2;
+  int iVar3;
+  
+  iVar2 = FUN_82c7e52c();
+  if (0xff < *(ushort *)(param_2 + 2)) {
+    MyAssertHandler(0xffffffff8225ddd0,0xd3,0,0xffffffff8225de88,*(ushort *)(param_2 + 2),0x100);
+  }
+  *(undefined8 *)((*(ushort *)(param_2 + 2) + 0xa3) * 8 + iVar2) = 0xffffffffffffffff;
+  iVar2 = *(int *)(iVar2 + 0xc0);
+  uVar1 = *(ushort *)(param_2 + 2);
+  *(undefined4 *)((uVar1 + 0x178) * 0x10 + iVar2) = *param_3;
+  iVar3 = (uint)uVar1 * 0x10 + iVar2;
+  *(undefined4 *)(iVar3 + 0x1784) = param_3[1];
+  *(undefined4 *)(iVar3 + 0x1788) = param_3[2];
+  *(undefined4 *)(iVar3 + 0x178c) = param_3[3];
+  *(ulonglong *)(iVar2 + 8) =
+       0x8000000000000000U >> ((ulonglong)(uVar1 >> 2) & 0x7f) | *(ulonglong *)(iVar2 + 8);
+  return;
 }
 
 
 // 082AC0E88  R_IsShaderConstantUpToDate  (gfx_d3d/r_shade.cpp:216)
 
-void R_IsShaderConstantUpToDate(void)
+undefined8 R_IsShaderConstantUpToDate(undefined8 param_1,longlong *param_2,int param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  longlong lVar1;
+  int iVar3;
+  undefined8 uVar2;
+  
+  iVar3 = FUN_82c7e524();
+  if (iVar3 == 0) {
+    MyAssertHandler(0xffffffff8225dee0,0xe1,0,0xffffffff82000c0c,0xffffffff820133b8);
+  }
+  lVar1 = CONCAT44(*(undefined4 *)(param_3 + 4),
+                   (uint)*(ushort *)((*(ushort *)(param_3 + 4) + 0xc70) * 2 + iVar3));
+  if (*param_2 == lVar1) {
+    uVar2 = 1;
+  }
+  else {
+    *param_2 = lVar1;
+    if (*(char *)(param_3 + 7) != '\x01') {
+      MyAssertHandler(0xffffffff8225dee0,0xff,0,0xffffffff82000c0c,0xffffffff8225e06c);
+    }
+    uVar2 = 0;
+  }
+  return uVar2;
 }
 
 
@@ -211,10 +303,11 @@ ulonglong R_UpdateStateBitsForDepthStencilMode(ulonglong param_1,ulonglong param
 
 {
   bool bVar1;
+  ulonglong uVar2;
   
   if (6 < (param_1 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
-    MyAssertHandler(0xffffffff8225dd78,0x326,0,0xffffffff82000c0c,0xffffffff822427a8);
+    uVar2 = MyAssertHandler(0xffffffff8225dd78,0x326,0,0xffffffff82000c0c,0xffffffff822427a8);
+    return uVar2;
   }
   bVar1 = (int)param_1 != 0;
   if (param_1 == 1 && bVar1) {
@@ -247,7 +340,6 @@ void R_HW_SetPixelShader(ulonglong param_1,int param_2)
   undefined4 uVar1;
   
   if ((param_1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82245008,0x503,0,0xffffffff82000c0c,0xffffffff821853a8);
   }
   if (param_2 == 0) {
@@ -267,7 +359,6 @@ void R_HW_SetVertexShader(ulonglong param_1,undefined8 param_2)
 
 {
   if ((param_1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82245008,0x50a,0,0xffffffff82000c0c,0xffffffff821853a8);
   }
   D3DDevice_SetVertexShader(param_1,param_2);
@@ -280,23 +371,20 @@ void R_HW_SetVertexShader(ulonglong param_1,undefined8 param_2)
 void R_IsVertexShaderConstantUpToDate(ulonglong param_1,int param_2)
 
 {
-  undefined4 uVar1;
   undefined4 uStack00000010;
   
   _uStack00000010 = param_1;
   if (0x7f < *(ushort *)(param_2 + 2)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8225dee0,0x5d8,0,0xffffffff8225e098,*(ushort *)(param_2 + 2),0x80);
   }
-  uStack00000010 = (undefined4)(param_1 >> 0x20);
-  uVar1 = uStack00000010;
   if (0x87 < *(ushort *)(param_2 + 4)) {
     R_IsShaderMatrixUpToDate();
     return;
   }
   R_IsShaderConstantUpToDate
-            (uVar1,((ulonglong)*(ushort *)(param_2 + 2) + 0x23) * 8 + (param_1 & 0xffffffff),param_2
-            );
+            (uStack00000010,
+             ((ulonglong)*(ushort *)(param_2 + 2) + 0x23) * 8 + (_uStack00000010 & 0xffffffff),
+             param_2);
   return;
 }
 
@@ -348,21 +436,60 @@ void R_SetVertexShaderConstantFromCode(undefined8 param_1,int param_2)
 
 // 082AC10C8  R_IsPixelShaderConstantUpToDate  (gfx_d3d/r_shade.cpp:1525)
 
-void R_IsPixelShaderConstantUpToDate(void)
+bool R_IsPixelShaderConstantUpToDate(undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  bool bVar1;
+  ushort *puVar2;
+  int iVar3;
+  longlong lVar4;
+  int iVar5;
+  
+  iVar5 = FUN_82c7e528();
+  if (0xff < *(ushort *)(param_2 + 2)) {
+    MyAssertHandler(0xffffffff8225dee0,0x5f9,0,0xffffffff8225e160,*(ushort *)(param_2 + 2),0x100);
+  }
+  if (*(char *)(param_2 + 7) != '\x01') {
+    MyAssertHandler(0xffffffff8225dee0,0x5fa,0,0xffffffff8225e100,0xffffffff8225e130);
+  }
+  MyAssertHandler(0xffffffff8225dee0,0x5fb,0,0xffffffff82000c0c,0xffffffff8225e040);
+  puVar2 = (ushort *)((*(ushort *)(param_2 + 4) + 0xc70) * 2);
+  R_VerifyShaderConstantVersion(*puVar2,(uint)*(ushort *)(param_2 + 4),iVar5,0);
+  iVar3 = (*(ushort *)(param_2 + 2) + 0xa3) * 8;
+  lVar4 = CONCAT44(*(undefined4 *)(param_2 + 4),(uint)*puVar2);
+  bVar1 = *(longlong *)(iVar3 + iVar5) != lVar4;
+  if (bVar1) {
+    *(longlong *)(iVar3 + iVar5) = lVar4;
+  }
+  return !bVar1;
 }
 
 
 // 082AC11D0  R_SetPixelShaderConstantFromCode  (gfx_d3d/r_shade.cpp:1548)
 
-void R_SetPixelShaderConstantFromCode(void)
+void R_SetPixelShaderConstantFromCode(undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  ushort uVar1;
+  int iVar3;
+  undefined8 uVar2;
+  uint uVar4;
+  
+  iVar3 = FUN_82c7e528();
+  uVar4 = (uint)*(ushort *)(param_2 + 4);
+  if (0x87 < uVar4) {
+    MyAssertHandler(0xffffffff8225dee0,0x610,0,0xffffffff8225e1c8,uVar4,0x88);
+  }
+  R_VerifyShaderConstantVersion(*(undefined2 *)((uVar4 + 0xc70) * 2),uVar4,iVar3,0);
+  uVar2 = R_GetCodeConstant(iVar3,uVar4);
+  uVar1 = *(ushort *)(param_2 + 2);
+  D3DDevice_SetPixelShaderConstantFN
+            (*(undefined4 *)(iVar3 + 0xc0),(ulonglong)uVar1,uVar2,(ulonglong)*(byte *)(param_2 + 7),
+             (ulonglong)
+             (-0x8000000000000000 >>
+             (((((ulonglong)uVar1 + (ulonglong)*(byte *)(param_2 + 7)) - 1 & 0xffffffff) >> 2) -
+              (ulonglong)(uVar1 >> 2) & 0x7f)) >> ((ulonglong)(uVar1 >> 2) & 0x7f));
+  return;
 }
 
 
@@ -383,7 +510,6 @@ void R_SetPassShaderPrimArguments(undefined8 param_1,longlong param_2,longlong p
     do {
       puVar2 = (ushort *)param_3;
       if (0x7f < puVar2[-1]) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff8225dee0,0x5d8,0,0xffffffff8225e098,puVar2[-1],0x80);
       }
       if (*puVar2 < 0x88) {
@@ -415,8 +541,8 @@ void R_SetPassShaderPrimArguments(undefined8 param_1,longlong param_2,longlong p
       }
     } while (puVar2[2] == 4);
   }
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff8225dee0,0x626,0,0xffffffff82063da4);
+  return;
 }
 
 
@@ -453,12 +579,11 @@ void R_SetPassShaderObjectArguments(undefined8 param_1,longlong param_2,longlong
           }
         } while (((undefined2 *)param_3)[3] == 5);
       }
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff8225dee0,0x653,0,0xffffffff82063da4);
+      return;
     }
     iVar3 = (int)param_3;
     if (0x7f < *(ushort *)(iVar3 + 2)) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff8225dee0,0x5d8,0,0xffffffff8225e098,*(ushort *)(iVar3 + 2),0x80);
     }
     if (*(ushort *)(iVar3 + 4) < 0x88) {
@@ -514,11 +639,31 @@ void R_SetupPassPerPrimArgs(undefined8 param_1)
 
 // 082AC2BD0  R_SetVertexDecl  (gfx_d3d/r_state.h:1630)
 
-void R_SetVertexDecl(void)
+void R_SetVertexDecl(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  int *piVar2;
+  int iVar3;
+  
+  piVar2 = (int *)FUN_82c7e52c();
+  if ((param_2 & 0xffffffff) == 0) {
+    iVar3 = 0;
+  }
+  else {
+    iVar3 = *(int *)((piVar2[2] + 1) * 4 + (int)param_2);
+  }
+  if (piVar2[0xd] != iVar3) {
+    Profile_Begin(0x5c);
+    iVar1 = *piVar2;
+    if (iVar1 == 0) {
+      MyAssertHandler(0xffffffff82245108,0x669,0,0xffffffff82000c0c,0xffffffff821853a8);
+    }
+    D3DDevice_SetVertexDeclaration(iVar1,iVar3);
+    piVar2[0xd] = iVar3;
+    Profile_EndInternal(0);
+  }
+  return;
 }
 
 
@@ -572,8 +717,8 @@ void R_SetPassPixelShaderStableArguments(undefined8 param_1,longlong param_2,lon
         if (uVar1 != 7) {
           while( true ) {
             if (uVar1 != 8) {
-                    /* WARNING: Subroutine does not return */
               MyAssertHandler(0xffffffff8225dee0,0x696,0,0xffffffff82063da4);
+              return;
             }
             R_SetPixelShaderConstantFromLiteral(iVar4,param_3,*(undefined4 *)((int)param_3 + 4));
             param_2 = param_2 + -1;
@@ -588,7 +733,6 @@ void R_SetPassPixelShaderStableArguments(undefined8 param_1,longlong param_2,lon
             piVar6 = piVar6 + 8;
             if (piVar6 == (int *)((uint)*(byte *)((int)puVar2 + 0x45) * 0x20 + puVar2[0x15])) {
               uVar3 = va(0xffffffff8225652c,*puVar2);
-                    /* WARNING: Subroutine does not return */
               MyAssertHandler(0xffffffff8225dee0,0x689,0,0xffffffff82001044,0xffffffff8225e214,uVar3
                              );
             }
@@ -617,11 +761,53 @@ void R_SetPassPixelShaderStableArguments(undefined8 param_1,longlong param_2,lon
 
 // 082AC1780  R_SetPassVertexShaderStableArguments  (gfx_d3d/r_shade.cpp:1693)
 
-void R_SetPassVertexShaderStableArguments(void)
+void R_SetPassVertexShaderStableArguments(undefined8 param_1,longlong param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  ushort uVar1;
+  int iVar3;
+  char cVar4;
+  undefined8 uVar2;
+  ushort *puVar5;
+  
+  iVar3 = FUN_82c7e520();
+  uVar1 = *(ushort *)param_3;
+  while( true ) {
+    if (3 < uVar1) {
+      if (uVar1 == 4) {
+        param_3 = param_3 + 4;
+        do {
+          cVar4 = R_IsVertexShaderConstantUpToDate(iVar3,param_3 + -4);
+          puVar5 = (ushort *)param_3;
+          if (cVar4 == '\0') {
+            if (*puVar5 < 0x88) {
+              uVar2 = R_GetCodeConstant(iVar3);
+            }
+            else {
+              uVar2 = R_GetCodeMatrix(0,*puVar5,*(undefined1 *)(puVar5 + 1));
+            }
+            uVar1 = puVar5[-1];
+            D3DDevice_SetVertexShaderConstantFN
+                      (*(undefined4 *)(iVar3 + 0xc0),(ulonglong)uVar1,uVar2,
+                       (ulonglong)*(byte *)((int)puVar5 + 3),
+                       (ulonglong)
+                       (-0x8000000000000000 >>
+                       (((((ulonglong)uVar1 + (ulonglong)*(byte *)((int)puVar5 + 3)) - 1 &
+                         0xffffffff) >> 2) - (ulonglong)(uVar1 >> 2) & 0x7f)) >>
+                       ((ulonglong)(uVar1 >> 2) & 0x7f));
+          }
+          param_2 = param_2 + -1;
+          param_3 = param_3 + 8;
+        } while ((param_2 != 0) && (puVar5[2] == 4));
+      }
+      return;
+    }
+    param_2 = param_2 + -1;
+    param_3 = param_3 + 8;
+    if (param_2 == 0) break;
+    uVar1 = *(ushort *)param_3;
+  }
+  return;
 }
 
 
@@ -690,31 +876,176 @@ void R_SetupPassVertexShaderArgs(undefined8 param_1)
 
 // 082AC1958  R_OverrideImage  (gfx_d3d/r_shade.cpp:1966)
 
-void R_OverrideImage(void)
+void R_OverrideImage(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  int *piVar3;
+  int iVar4;
+  undefined8 uVar2;
+  
+  piVar3 = (int *)FUN_82c7e528();
+  if (piVar3 == (int *)0x0) {
+    MyAssertHandler(0xffffffff8225dee0,0x7b1,0,0xffffffff82000c0c,0xffffffff82030008);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8225dee0,0x7b2,0,0xffffffff82000c0c,0xffffffff8225e398);
+  }
+  if (*(char *)(*piVar3 + 0x38) == '\x03') {
+    iVar1 = (int)param_2;
+    iVar4 = *(int *)(DAT_84a7d828 + 0x10);
+    if (iVar4 == 0) {
+      switch(*(undefined1 *)(iVar1 + 7)) {
+      case 0:
+      case 1:
+      case 10:
+      case 0xb:
+      case 0xc:
+      case 0xe:
+        break;
+      case 2:
+        if (DAT_84aed310 != 1) {
+          iVar4 = R_OverrideGrayscaleImage(DAT_84aed310,DAT_84a7d7b8);
+          *piVar3 = iVar4;
+          return;
+        }
+        break;
+      case 3:
+        if (*(int *)(DAT_84a7d7b4 + 0x10) == 0) {
+          *piVar3 = DAT_84aefc9c;
+          return;
+        }
+        if (*(int *)(DAT_84a7d7b4 + 0x10) != 1) {
+          MyAssertHandler(0xffffffff8225dee0,0x7f3,0,0xffffffff8225e2d0,0xffffffff8225e2f8);
+          return;
+        }
+        break;
+      default:
+        uVar2 = va(0xffffffff820e3c14);
+        MyAssertHandler(0xffffffff8225dee0,0x80e,1,uVar2);
+        break;
+      case 5:
+        if (*(int *)(DAT_84a7d7ac + 0x10) == 0) {
+          *piVar3 = DAT_84aefca0;
+          return;
+        }
+        if (*(int *)(DAT_84a7d7ac + 0x10) != 1) {
+          MyAssertHandler(0xffffffff8225dee0,0x7e9,0,0xffffffff8225e334,0xffffffff8225e35c);
+          return;
+        }
+        break;
+      case 8:
+        if (*(int *)(DAT_84a7d7a8 + 0x10) != 1) {
+          iVar4 = R_OverrideGrayscaleImage();
+          *piVar3 = iVar4;
+          return;
+        }
+        break;
+      case 0xd:
+        iVar4 = *(int *)(DAT_84a7d7b0 + 0x10);
+        if (iVar4 == 0) {
+          *piVar3 = DAT_84aefc94;
+          return;
+        }
+        if (iVar4 == 1) {
+          *piVar3 = DAT_84aefc90;
+          return;
+        }
+        if (iVar4 != 2) {
+          MyAssertHandler(0xffffffff8225dee0,0x802,0,0xffffffff8225e254,0xffffffff8225e288);
+          return;
+        }
+      }
+    }
+    else if (iVar4 == 1) {
+      if ((*(byte *)(iVar1 + 6) & 0x18) == 0x10) {
+        iVar4 = R_OverrideGrayscaleImage(0,DAT_84a7d7b8);
+        *piVar3 = iVar4;
+        return;
+      }
+    }
+    else if (iVar4 == 2) {
+      if ((*(byte *)(iVar1 + 6) & 0x18) == 8) {
+        iVar4 = R_OverrideGrayscaleImage(0,DAT_84a7d7b8);
+        *piVar3 = iVar4;
+        return;
+      }
+    }
+    else if ((iVar4 == 3) && ((*(byte *)(iVar1 + 6) & 0x18) == 0)) {
+      iVar4 = R_OverrideGrayscaleImage(0,DAT_84a7d7b8);
+      *piVar3 = iVar4;
+      return;
+    }
+  }
+  return;
 }
 
 
 // 082AC2C68  R_SetState  (gfx_d3d/r_state.h:2038)
 
-void R_SetState(void)
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void R_SetState(undefined8 param_1,int *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  
+  iVar1 = FUN_82c7e52c();
+  if ((*param_2 != *(int *)(iVar1 + 0xd2c)) || (_DAT_00001af8 != *(int *)(iVar1 + 0xd1c))) {
+    R_ChangeState_0(iVar1);
+    *(int *)(iVar1 + 0xd2c) = *param_2;
+  }
+  if (param_2[1] != *(int *)(iVar1 + 0xd30)) {
+    R_ChangeState_1(iVar1);
+    *(int *)(iVar1 + 0xd30) = param_2[1];
+  }
+  if (param_2[2] != *(int *)(iVar1 + 0xd34)) {
+    R_ChangeState_2(iVar1);
+    *(int *)(iVar1 + 0xd34) = param_2[2];
+  }
+  return;
 }
 
 
 // 082AC1C98  R_MarkRenderedAndOverrideStreamingImage  (gfx_d3d/r_shade.cpp:2068)
 
-void R_MarkRenderedAndOverrideStreamingImage(void)
+void R_MarkRenderedAndOverrideStreamingImage
+               (undefined8 param_1,undefined4 *param_2,int param_3,int param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
+  uint uVar1;
+  int extraout_var;
+  char cVar2;
+  int iVar3;
+  int iVar4;
+  
   FUN_82c7e528();
+  uVar1 = *(uint *)(extraout_var + 0x1734);
+  if ((ulonglong)uVar1 == 0) {
+    MyAssertHandler(0xffffffff8225dee0,0x819,0,0xffffffff82000c0c,0xffffffff8200aed8);
+  }
+  DB_MarkImageRendered(*param_2,(ulonglong)uVar1 + 0x1c2c,0xa6);
+  if ((*(char *)(DAT_84a7d814 + 0x10) != '\0') && (*(char *)(param_4 + 7) == '\x02')) {
+    cVar2 = DB_ShouldOverrideStreamingImage(*param_2);
+    if (cVar2 == '\0') {
+      iVar3 = 0;
+      if (*(char *)(param_3 + 0x44) != '\0') {
+        iVar4 = 0;
+        do {
+          cVar2 = DB_ShouldOverrideStreamingImage
+                            (*(undefined4 *)(*(int *)(param_3 + 0x50) + iVar4 + 8));
+          if (cVar2 != '\0') goto LAB_82ac1d78;
+          iVar3 = iVar3 + 1;
+          iVar4 = iVar4 + 0xc;
+        } while (iVar3 < (int)(uint)*(byte *)(param_3 + 0x44));
+      }
+    }
+    else {
+LAB_82ac1d78:
+      *param_2 = DAT_84aefcac;
+    }
+  }
+  return;
 }
 
 
@@ -743,7 +1074,6 @@ ulonglong R_SetSamplerFromMaterial
           ((ulonglong)*(byte *)(puVar1 + 0x11) * 0xc + (ulonglong)(uint)puVar1[0x14] & 0xffffffff))
       {
         uVar4 = va(0xffffffff8225e3a0,*puVar1);
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff8225dee0,0x846,1,0xffffffff82001044,0xffffffff8225e3d4,uVar4);
       }
     } while (*(int *)param_4 != *(int *)(param_3 + 4));
@@ -853,7 +1183,6 @@ void R_SetPassShaderStableArguments(undefined8 param_1,longlong param_2,longlong
         piVar6 = piVar6 + 8;
         if (piVar6 == (int *)((uint)*(byte *)((int)puVar2 + 0x45) * 0x20 + puVar2[0x15])) {
           uVar3 = va(0xffffffff8225e410,*puVar2);
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff8225dee0,0x886,0,0xffffffff82001044,0xffffffff8225e214,uVar3);
         }
       } while (*piVar6 != *(int *)((int)param_2 + 4));
@@ -874,7 +1203,6 @@ void R_SetVertexShader(int param_1,int param_2)
 
 {
   if (param_2 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8225dee0,0x9c4,0,0xffffffff82000c0c,0xffffffff8225e454);
   }
   if (*(int *)(param_1 + 0xd48) != param_2) {
@@ -887,13 +1215,60 @@ void R_SetVertexShader(int param_1,int param_2)
 }
 
 
-// 082AC2268  R_SetupPassShaders  (gfx_d3d/r_shade.cpp:2816)
+// 082AC21D8  R_SetPixelShader  (gfx_d3d/r_shade.cpp:2572)
 
-void R_SetupPassShaders(void)
+void R_SetPixelShader(int param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8225dee0,0xa0d,0,0xffffffff82000c0c,0xffffffff8225e464);
+  }
+  if ((ulonglong)*(uint *)(param_1 + 0xd44) != (param_2 & 0xffffffff)) {
+    Profile_Begin(0x5e);
+    R_HW_SetPixelShader(*(undefined4 *)(param_1 + 0xc0),param_2);
+    *(int *)(param_1 + 0xd44) = (int)param_2;
+    Profile_EndInternal(0);
+  }
+  return;
+}
+
+
+// 082AC2268  R_SetupPassShaders  (gfx_d3d/r_shade.cpp:2816)
+
+void R_SetupPassShaders(undefined8 param_1,int param_2)
+
+{
+  undefined4 *puVar1;
+  int iVar3;
+  undefined8 uVar2;
+  
+  iVar3 = FUN_82c7e52c();
+  if (*(int *)(param_2 + 0x70) == 0) {
+    MyAssertHandler(0xffffffff8225dee0,0xb12,0,0xffffffff82000c0c,0xffffffff8225e480);
+  }
+  if (*(int *)(DAT_84a7d3e8 + 0x10) < 2) goto LAB_82ac234c;
+  puVar1 = *(undefined4 **)(param_2 + 0x6c);
+  if (puVar1 == (undefined4 *)0x0) {
+    puVar1 = *(undefined4 **)((*(int *)(iVar3 + 200) + 1) * 4 + param_2);
+    if (puVar1 != (undefined4 *)0x0) goto LAB_82ac22e4;
+  }
+  else {
+LAB_82ac22e4:
+    if (puVar1 != *(undefined4 **)(iVar3 + 0xd74)) {
+      uVar2 = va(0xffffffff8225e478,*puVar1);
+      R_ProfSetMarker(*(undefined4 *)(iVar3 + 0xc0),uVar2);
+      *(undefined4 **)(iVar3 + 0xd74) = puVar1;
+    }
+  }
+  puVar1 = *(undefined4 **)(param_2 + 0x70);
+  if ((puVar1 != (undefined4 *)0x0) && (puVar1 != *(undefined4 **)(iVar3 + 0xd70))) {
+    uVar2 = va(0xffffffff8225e470,*puVar1);
+    R_ProfSetMarker(*(undefined4 *)(iVar3 + 0xc0),uVar2);
+    *(undefined4 *)(iVar3 + 0xd70) = *(undefined4 *)(param_2 + 0x70);
+  }
+LAB_82ac234c:
+  R_SetPixelShader(iVar3,*(undefined4 *)(param_2 + 0x70));
+  return;
 }
 
 
@@ -902,66 +1277,66 @@ void R_SetupPassShaders(void)
 void R_UpdateVertexDecl(void)
 
 {
-  undefined4 uVar1;
-  undefined4 uVar2;
+  uint *puVar1;
+  int iVar2;
   undefined4 uVar3;
-  int iVar5;
-  undefined8 uVar4;
-  undefined4 *puVar6;
-  longlong lVar7;
-  uint *puVar8;
+  undefined4 uVar4;
+  undefined4 uVar5;
+  int iVar7;
+  undefined8 uVar6;
+  undefined4 *puVar8;
+  longlong lVar9;
+  uint *puVar10;
   
-  iVar5 = FUN_82c7e50c();
-  puVar8 = *(uint **)(iVar5 + 0x104);
-  if (*puVar8 == 0) {
-                    /* WARNING: Subroutine does not return */
+  iVar7 = FUN_82c7e50c();
+  puVar1 = *(uint **)(iVar7 + 0x104);
+  if (*puVar1 == 0) {
     MyAssertHandler(0xffffffff8225dee0,0xb61,0,0xffffffff82000c0c,0xffffffff8225e580);
   }
-  puVar6 = (undefined4 *)puVar8[*(int *)(iVar5 + 200) + 1];
-  if (puVar6 == (undefined4 *)0x0) {
-    puVar6 = (undefined4 *)puVar8[0x1b];
-    if (puVar6 == (undefined4 *)0x0) {
-      lVar7 = 0x1a;
+  puVar8 = (undefined4 *)puVar1[*(int *)(iVar7 + 200) + 1];
+  if (puVar8 == (undefined4 *)0x0) {
+    puVar8 = (undefined4 *)puVar1[0x1b];
+    if (puVar8 == (undefined4 *)0x0) {
+      lVar9 = 0x1a;
+      puVar10 = puVar1;
       do {
-        puVar8 = puVar8 + 1;
-        if ((undefined4 *)*puVar8 != (undefined4 *)0x0) {
-          uVar1 = *(undefined4 *)*puVar8;
-          uVar2 = **(undefined4 **)(iVar5 + 0x100);
-          uVar3 = **(undefined4 **)(*(int *)(iVar5 + 0xf8) + 0x4c);
-          uVar4 = VertexDecl_GetName(*(undefined4 *)(iVar5 + 200));
-          uVar4 = va(0xffffffff8225e508,uVar4,uVar3,uVar2,uVar1);
-                    /* WARNING: Subroutine does not return */
-          MyAssertHandler(0xffffffff8225dee0,0xb77,0,uVar4);
+        puVar10 = puVar10 + 1;
+        if ((undefined4 *)*puVar10 != (undefined4 *)0x0) {
+          uVar3 = *(undefined4 *)*puVar10;
+          uVar4 = **(undefined4 **)(iVar7 + 0x100);
+          uVar5 = **(undefined4 **)(*(int *)(iVar7 + 0xf8) + 0x4c);
+          uVar6 = VertexDecl_GetName(*(undefined4 *)(iVar7 + 200));
+          uVar6 = va(0xffffffff8225e508,uVar6,uVar5,uVar4,uVar3);
+          MyAssertHandler(0xffffffff8225dee0,0xb77,0,uVar6);
         }
-        lVar7 = lVar7 + -1;
-      } while (lVar7 != 0);
-                    /* WARNING: Subroutine does not return */
+        lVar9 = lVar9 + -1;
+      } while (lVar9 != 0);
       MyAssertHandler(0xffffffff8225dee0,0xb79,0,0xffffffff82063da4);
+      MyAssertHandler(0xffffffff8225dee0,0xb7c,0,0xffffffff82000c0c,0xffffffff8225e454);
+      MyAssertHandler(0xffffffff8225dee0,0xb81,0,0xffffffff82000c0c,0xffffffff8225e454);
     }
-    R_SetVertexDecl(iVar5 + 0xc0,*puVar8);
+    R_SetVertexDecl(iVar7 + 0xc0,*puVar1);
   }
-  else if (*(int *)(iVar5 + 0xf4) != 0) {
+  else if (*(int *)(iVar7 + 0xf4) != 0) {
     Profile_Begin(0x5c);
-    if (*(int *)(iVar5 + 0xc0) == 0) {
-                    /* WARNING: Subroutine does not return */
+    iVar2 = *(int *)(iVar7 + 0xc0);
+    if (iVar2 == 0) {
       MyAssertHandler(0xffffffff82245108,0x669,0,0xffffffff82000c0c,0xffffffff821853a8);
     }
-    D3DDevice_SetVertexDeclaration(*(int *)(iVar5 + 0xc0),0);
-    *(undefined4 *)(iVar5 + 0xf4) = 0;
+    D3DDevice_SetVertexDeclaration(iVar2,0);
+    *(undefined4 *)(iVar7 + 0xf4) = 0;
     Profile_EndInternal(0);
   }
-  if (puVar8[0x1c] == 0) {
-                    /* WARNING: Subroutine does not return */
+  if (puVar1[0x1c] == 0) {
     MyAssertHandler(0xffffffff8225dee0,0xb86,0,0xffffffff82000c0c,0xffffffff8225e480);
   }
-  if ((ulonglong)*puVar8 == 0xfffffffffffffffc) {
-                    /* WARNING: Subroutine does not return */
+  if ((ulonglong)*puVar1 == 0xfffffffffffffffc) {
     MyAssertHandler(0xffffffff8225dee0,0xb89,0,0xffffffff82000c0c,0xffffffff8225e4e8);
   }
-  if (*(int *)((*(int *)(iVar5 + 200) + 1) * 4 + *puVar8) == 0) {
-    Com_Error(0,0xffffffff8225e498,*(int *)(iVar5 + 200),*puVar6,**(undefined4 **)(iVar5 + 0xf8));
+  if (*(int *)((*(int *)(iVar7 + 200) + 1) * 4 + *puVar1) == 0) {
+    Com_Error(0,0xffffffff8225e498,*(int *)(iVar7 + 200),*puVar8,**(undefined4 **)(iVar7 + 0xf8));
   }
-  R_SetVertexShader(iVar5,puVar6);
+  R_SetVertexShader(iVar7,puVar8);
   return;
 }
 
@@ -1005,7 +1380,6 @@ void R_UpdatePassStateBits(int param_1,undefined8 param_2)
       return;
     }
     if ((*(uint *)(param_1 + 4) & 1) != 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff8225dee0,0xbb4,0,0xffffffff82000c0c,0xffffffff8225e598);
     }
   }
@@ -1043,20 +1417,20 @@ void R_SetupHudOutlineInternal(undefined8 param_1,ulonglong param_2)
   byte bVar2;
   int iVar3;
   int iVar4;
-  ulonglong uVar5;
-  uint *puVar6;
+  byte bVar5;
+  ulonglong uVar6;
+  uint *puVar7;
   uint local_60;
   uint local_5c;
   uint local_58;
   
   iVar4 = FUN_82c7e518();
-  iVar3 = _DAT_00001af8;
   iVar1 = *(int *)(iVar4 + 0xf8);
   if (*(byte *)(iVar1 + 0x46) <= *(byte *)(iVar1 + *(int *)(iVar4 + 0xfc) + 0x20)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8225dee0,0xc78,0,0xffffffff8225e6e8);
   }
-  puVar6 = (uint *)(((uint)*(byte *)(iVar1 + *(int *)(iVar4 + 0xfc) + 0x20) +
+  iVar3 = _DAT_00001af8;
+  puVar7 = (uint *)(((uint)*(byte *)(iVar1 + *(int *)(iVar4 + 0xfc) + 0x20) +
                     *(int *)(iVar4 + 0x108)) * 0xc + *(int *)(iVar1 + 0x58));
   if ((_DAT_00001af8 != 3) || ((param_2 & 0xe) != 0)) {
     if (_DAT_00001af8 != 3) {
@@ -1064,42 +1438,39 @@ void R_SetupHudOutlineInternal(undefined8 param_1,ulonglong param_2)
         return;
       }
       if ((_DAT_00001af8 != 0) && (_DAT_00001af8 != 4)) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff8225dee0,0xc89,0,0xffffffff82000c0c,0xffffffff8225e630);
       }
       _DAT_00001af8 = _DAT_00001af8 + 1;
     }
     else {
       if ((param_2 & 0xe) == 0) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff8225dee0,0xc81,0,0xffffffff82000c0c,0xffffffff8225e6c4);
       }
       _DAT_00001af8 = 5;
     }
-    uVar5 = (param_2 & 0xe) << 4;
+    uVar6 = (param_2 & 0xe) << 4;
   }
   else {
-    uVar5 = 2;
+    uVar6 = 2;
   }
+  bVar5 = DAT_00001b18 | 4;
   bVar2 = DAT_00001b18 >> 2;
-  if ((&DAT_822563d0)[_DAT_00001af8] == '\x02') {
-    local_58 = puVar6[2];
-    local_5c = puVar6[1];
-    if ((_DAT_00001af8 == 3) && ((local_5c & 0x700) == 0x200)) {
-      _DAT_00001af8 = 4;
-      uVar5 = (ulonglong)(*puVar6 >> 8) & 0xffff1f | uVar5;
-    }
-    local_60 = (uint)(uVar5 << 8) & 0xff00 | *puVar6 & 0xffff00ff;
-    DAT_00001b18 = DAT_00001b18 | 4;
-    R_UpdatePassStateBits(&local_60,iVar4);
-    R_SetState(iVar4,&local_60,puVar6);
-    _DAT_00001af8 = iVar3;
-    DAT_00001b18 = (bVar2 & 1) << 2 | DAT_00001b18 & 0xfb;
-    return;
+  DAT_00001b18 = bVar5;
+  if ((&DAT_822563d0)[_DAT_00001af8] != '\x02') {
+    MyAssertHandler(0xffffffff8225dee0,0xc97,0,0xffffffff82000c0c,0xffffffff8225e5e0);
   }
-  DAT_00001b18 = DAT_00001b18 | 4;
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff8225dee0,0xc97,0,0xffffffff82000c0c,0xffffffff8225e5e0);
+  local_58 = puVar7[2];
+  local_5c = puVar7[1];
+  if ((_DAT_00001af8 == 3) && ((local_5c & 0x700) == 0x200)) {
+    _DAT_00001af8 = 4;
+    uVar6 = (ulonglong)(*puVar7 >> 8) & 0xffff1f | uVar6;
+  }
+  local_60 = (uint)(uVar6 << 8) & 0xff00 | *puVar7 & 0xffff00ff;
+  R_UpdatePassStateBits(&local_60,iVar4);
+  R_SetState(iVar4,&local_60,puVar7);
+  _DAT_00001af8 = iVar3;
+  DAT_00001b18 = (bVar2 & 1) << 2 | DAT_00001b18 & 0xfb;
+  return;
 }
 
 
@@ -1160,11 +1531,52 @@ void D3DDevice_SetVertexShaderConstantF(void)
 
 // 082AC28D8  R_SetupPass  (gfx_d3d/r_shade.cpp:3346)
 
-void R_SetupPass(void)
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void R_SetupPass(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  int iVar1;
+  int iVar2;
+  longlong lVar3;
+  longlong lVar4;
+  longlong lVar5;
+  undefined4 *puVar6;
+  undefined4 local_50;
+  undefined4 local_4c;
+  undefined4 local_48;
+  
+  iVar2 = FUN_82c7e520();
+  Profile_Begin(0x88);
+  *(int *)(iVar2 + 0x108) = (int)param_2;
+  iVar1 = *(int *)(iVar2 + 0xf8);
+  lVar3 = (ulonglong)*(uint *)(iVar2 + 0x100) + (param_2 & 0x1ffffff) * 0x80;
+  lVar4 = lVar3 + 8;
+  *(int *)(iVar2 + 0x104) = (int)lVar4;
+  if (*(byte *)(iVar1 + 0x46) <= *(byte *)(*(int *)(iVar2 + 0xfc) + iVar1 + 0x20)) {
+    MyAssertHandler(0xffffffff8225dee0,0xd1f,0,0xffffffff8225e6e8);
+  }
+  param_2 = *(byte *)(*(int *)(iVar2 + 0xfc) + iVar1 + 0x20) + param_2;
+  lVar5 = (param_2 + (param_2 & 0x7fffffff) * 2 & 0x3fffffff) * 4 +
+          (ulonglong)*(uint *)(iVar1 + 0x58);
+  if (_DAT_00001abc == 0) {
+    MyAssertHandler(0xffffffff8225dee0,0xd22,0,0xffffffff82000c0c,0xffffffff8225e754);
+  }
+  R_SetupPassShaders(iVar2,lVar4);
+  puVar6 = (undefined4 *)lVar5;
+  local_50 = *puVar6;
+  local_4c = puVar6[1];
+  local_48 = puVar6[2];
+  R_UpdatePassStateBits(&local_50,iVar2);
+  R_SetState(iVar2,&local_50,lVar5);
+  iVar1 = (int)lVar3;
+  if (*(char *)(iVar1 + 0x7e) != '\0') {
+    R_SetPassShaderStableArguments
+              (iVar2,((ulonglong)*(byte *)(iVar1 + 0x7d) + (ulonglong)*(byte *)(iVar1 + 0x7c)) * 8 +
+                     (ulonglong)*(uint *)(iVar1 + 0x84));
+  }
+  Profile_EndInternal(0);
+  return;
 }
 
 

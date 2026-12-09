@@ -27,6 +27,62 @@
 ; 082CA7988  bdRSAKey::importKey  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdCrypto/bdRSAKey.cpp:154)
   082CA7988  7D8802A6             mfspr r12,LR
   082CA798C  4BFD6B9D             bl 0x82c7e528
+  082CA7990  9421FF80             stwu r1,-0x80(r1)
+  082CA7994  3D6084DC             lis r11,-0x7b24
+  082CA7998  3D40822C             lis r10,-0x7dd4
+  082CA799C  7C7F1B78             or r31,r3,r3
+  082CA79A0  7C9E2378             or r30,r4,r4
+  082CA79A4  7CBD2B78             or r29,r5,r5
+  082CA79A8  386BBDC0             subi r3,r11,0x4240
+  082CA79AC  388AA5C8             subi r4,r10,0x5a38
+  082CA79B0  38A000C4             li r5,0xc4
+  082CA79B4  3B800001             li r28,0x1
+  082CA79B8  4BFD7199             bl 0x82c7eb50
+  082CA79BC  817F0000             lwz r11,0x0(r31)
+  082CA79C0  2F0B0000             cmpwi cr6,r11,0x0
+  082CA79C4  409A005C             bne cr6,0x82ca7a20
+  082CA79C8  3D6084DB             lis r11,-0x7b25
+  082CA79CC  38806000             li r4,0x6000
+  082CA79D0  386B4270             addi r3,r11,0x4270
+  082CA79D4  4BC9EFE5             bl 0x829469b8
+  082CA79D8  38BF0004             addi r5,r31,0x4
+  082CA79DC  7FA4EB78             or r4,r29,r29
+  082CA79E0  7FC3F378             or r3,r30,r30
+  082CA79E4  4BFCB095             bl 0x82c72a78
+  082CA79E8  7C7E1B78             or r30,r3,r3
+  082CA79EC  4BC9F065             bl 0x82946a50
+  082CA79F0  2F1E0000             cmpwi cr6,r30,0x0
+  082CA79F4  419A0020             beq cr6,0x82ca7a14
+  082CA79F8  7FC3F378             or r3,r30,r30
+  082CA79FC  48001EF5             bl 0x82ca98f0
+  082CA7A00  3D60822C             lis r11,-0x7dd4
+  082CA7A04  7C641B78             or r4,r3,r3
+  082CA7A08  386B0988             addi r3,r11,0x988
+  082CA7A0C  4BFDB28D             bl 0x82c82c98
+  082CA7A10  3B800000             li r28,0x0
+LAB_82ca7a14:
+  082CA7A14  39600001             li r11,0x1
+  082CA7A18  917F0000             stw r11,0x0(r31)
+  082CA7A1C  4800003C             b 0x82ca7a58
+LAB_82ca7a20:
+  082CA7A20  3D00822C             lis r8,-0x7dd4
+  082CA7A24  3D60822C             lis r11,-0x7dd4
+  082CA7A28  3D40822C             lis r10,-0x7dd4
+  082CA7A2C  3CA0822C             lis r5,-0x7dd4
+  082CA7A30  3C80822B             lis r4,-0x7dd5
+  082CA7A34  38C809A8             addi r6,r8,0x9a8
+  082CA7A38  392B0A1C             addi r9,r11,0xa1c
+  082CA7A3C  38EA0A08             addi r7,r10,0xa08
+  082CA7A40  38A509A0             addi r5,r5,0x9a0
+  082CA7A44  3884FA20             subi r4,r4,0x5e0
+  082CA7A48  390000B4             li r8,0xb4
+  082CA7A4C  38600001             li r3,0x1
+  082CA7A50  4BFC81D9             bl 0x82c6fc28
+  082CA7A54  3B800000             li r28,0x0
+LAB_82ca7a58:
+  082CA7A58  7F83E378             or r3,r28,r28
+  082CA7A5C  38210080             addi r1,r1,0x80
+  082CA7A60  4BFD6B18             b 0x82c7e578
 
 ; 082CA7BD8  bdRSAKey::encrypt  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdCrypto/bdRSAKey.cpp:187)
   082CA7BD8  7D8802A6             mfspr r12,LR
@@ -135,3 +191,96 @@ LAB_82ca7d50:
 ; 082CA7A68  bdRSAKey::getStatePRNG  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdCrypto/bdRSAKey.cpp:280)
   082CA7A68  7D8802A6             mfspr r12,LR
   082CA7A6C  4BFD6AB5             bl 0x82c7e520
+  082CA7A70  9421FEF0             stwu r1,-0x110(r1)
+  082CA7A74  7C9A2378             or r26,r4,r4
+  082CA7A78  3BE00001             li r31,0x1
+  082CA7A7C  4BC49195             bl 0x828f0c10
+  082CA7A80  38810050             addi r4,r1,0x50
+  082CA7A84  38A00080             li r5,0x80
+  082CA7A88  4BFA7139             bl 0x82c4ebc0
+  082CA7A8C  3D60822C             lis r11,-0x7dd4
+  082CA7A90  386B1B44             addi r3,r11,0x1b44
+  082CA7A94  48002225             bl 0x82ca9cb8
+  082CA7A98  3D60822B             lis r11,-0x7dd5
+  082CA7A9C  3D40822C             lis r10,-0x7dd4
+  082CA7AA0  3D20822C             lis r9,-0x7dd4
+  082CA7AA4  3D00822C             lis r8,-0x7dd4
+  082CA7AA8  2F03FFFF             cmpwi cr6,r3,-0x1
+  082CA7AAC  3BCBFA8C             subi r30,r11,0x574
+  082CA7AB0  3BAA09A0             addi r29,r10,0x9a0
+  082CA7AB4  3B8909A8             addi r28,r9,0x9a8
+  082CA7AB8  3B680AB8             addi r27,r8,0xab8
+  082CA7ABC  409A002C             bne cr6,0x82ca7ae8
+  082CA7AC0  3D60822C             lis r11,-0x7dd4
+  082CA7AC4  7F67DB78             or r7,r27,r27
+  082CA7AC8  392B0AA0             addi r9,r11,0xaa0
+  082CA7ACC  7F86E378             or r6,r28,r28
+  082CA7AD0  7FA5EB78             or r5,r29,r29
+  082CA7AD4  7FC4F378             or r4,r30,r30
+  082CA7AD8  39000123             li r8,0x123
+  082CA7ADC  38600002             li r3,0x2
+  082CA7AE0  4BFC8149             bl 0x82c6fc28
+  082CA7AE4  3BE00000             li r31,0x0
+LAB_82ca7ae8:
+  082CA7AE8  57EB063F             rlwinm. r11,r31,0x0,0x18,0x1f
+  082CA7AEC  41820044             beq 0x82ca7b30
+  082CA7AF0  7F43D378             or r3,r26,r26
+  082CA7AF4  48001E2D             bl 0x82ca9920
+  082CA7AF8  2C030000             cmpwi r3,0x0
+  082CA7AFC  41820034             beq 0x82ca7b30
+  082CA7B00  48001DF1             bl 0x82ca98f0
+  082CA7B04  3D60822C             lis r11,-0x7dd4
+  082CA7B08  7C6A1B78             or r10,r3,r3
+  082CA7B0C  392B0A90             addi r9,r11,0xa90
+  082CA7B10  7F67DB78             or r7,r27,r27
+  082CA7B14  7F86E378             or r6,r28,r28
+  082CA7B18  7FA5EB78             or r5,r29,r29
+  082CA7B1C  7FC4F378             or r4,r30,r30
+  082CA7B20  39000129             li r8,0x129
+  082CA7B24  38600002             li r3,0x2
+  082CA7B28  4BFC8101             bl 0x82c6fc28
+  082CA7B2C  3BE00000             li r31,0x0
+LAB_82ca7b30:
+  082CA7B30  57EB063F             rlwinm. r11,r31,0x0,0x18,0x1f
+  082CA7B34  4182004C             beq 0x82ca7b80
+  082CA7B38  7F45D378             or r5,r26,r26
+  082CA7B3C  38800080             li r4,0x80
+  082CA7B40  38610050             addi r3,r1,0x50
+  082CA7B44  48001E4D             bl 0x82ca9990
+  082CA7B48  2C030000             cmpwi r3,0x0
+  082CA7B4C  41820034             beq 0x82ca7b80
+  082CA7B50  48001DA1             bl 0x82ca98f0
+  082CA7B54  3D60822C             lis r11,-0x7dd4
+  082CA7B58  7C6A1B78             or r10,r3,r3
+  082CA7B5C  392B0A78             addi r9,r11,0xa78
+  082CA7B60  7F67DB78             or r7,r27,r27
+  082CA7B64  7F86E378             or r6,r28,r28
+  082CA7B68  7FA5EB78             or r5,r29,r29
+  082CA7B6C  7FC4F378             or r4,r30,r30
+  082CA7B70  3900012F             li r8,0x12f
+  082CA7B74  38600002             li r3,0x2
+  082CA7B78  4BFC80B1             bl 0x82c6fc28
+  082CA7B7C  3BE00000             li r31,0x0
+LAB_82ca7b80:
+  082CA7B80  57EB063F             rlwinm. r11,r31,0x0,0x18,0x1f
+  082CA7B84  41820044             beq 0x82ca7bc8
+  082CA7B88  7F43D378             or r3,r26,r26
+  082CA7B8C  48001F35             bl 0x82ca9ac0
+  082CA7B90  2C030000             cmpwi r3,0x0
+  082CA7B94  41820034             beq 0x82ca7bc8
+  082CA7B98  48001D59             bl 0x82ca98f0
+  082CA7B9C  3D60822C             lis r11,-0x7dd4
+  082CA7BA0  7C6A1B78             or r10,r3,r3
+  082CA7BA4  392B0A68             addi r9,r11,0xa68
+  082CA7BA8  7F67DB78             or r7,r27,r27
+  082CA7BAC  7F86E378             or r6,r28,r28
+  082CA7BB0  7FA5EB78             or r5,r29,r29
+  082CA7BB4  7FC4F378             or r4,r30,r30
+  082CA7BB8  39000135             li r8,0x135
+  082CA7BBC  38600002             li r3,0x2
+  082CA7BC0  4BFC8069             bl 0x82c6fc28
+  082CA7BC4  3BE00000             li r31,0x0
+LAB_82ca7bc8:
+  082CA7BC8  7FE3FB78             or r3,r31,r31
+  082CA7BCC  38210110             addi r1,r1,0x110
+  082CA7BD0  4BFD69A0             b 0x82c7e570

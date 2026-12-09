@@ -5,7 +5,48 @@
 void vp8_machine_specific_config(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr();
+  int iVar1;
+  
+  iVar1 = __savegprlr();
+  *(code **)(iVar1 + 0x6c88) = vp8_short_idct4x4llm_1_c;
+  *(code **)(iVar1 + 0x6c8c) = vp8_short_idct4x4llm_c;
+  *(code **)(iVar1 + 0x6c90) = vp8_dc_only_idct_add_c;
+  *(code **)(iVar1 + 0x6c94) = vp8_short_inv_walsh4x4_1_c;
+  *(code **)(iVar1 + 0x6c98) = vp8_short_inv_walsh4x4_c;
+  *(code **)(iVar1 + 0x6c9c) = vp8_copy_mem16x16_c;
+  *(code **)(iVar1 + 0x6ca0) = vp8_copy_mem8x8_c;
+  *(code **)(iVar1 + 0x6ca4) = vp8_copy_mem8x4_c;
+  *(code **)(iVar1 + 0x6ca8) = vp8_recon_b_c;
+  *(code **)(iVar1 + 0x6cac) = vp8_recon2b_c;
+  *(code **)(iVar1 + 0x6cb0) = vp8_recon4b_c;
+  *(code **)(iVar1 + 0x6cb4) = vp8_recon_mb_c;
+  *(code **)(iVar1 + 0x6cb8) = vp8_recon_mby_c;
+  *(code **)(iVar1 + 0x6cbc) = vp8_sixtap_predict16x16_c;
+  *(code **)(iVar1 + 0x6cc0) = vp8_sixtap_predict8x8_c;
+  *(code **)(iVar1 + 0x6cc4) = vp8_sixtap_predict8x4_c;
+  *(code **)(iVar1 + 0x6cc8) = vp8_sixtap_predict_c;
+  *(code **)(iVar1 + 0x6ccc) = vp8_bilinear_predict16x16_c;
+  *(code **)(iVar1 + 0x6cd0) = vp8_bilinear_predict8x8_c;
+  *(code **)(iVar1 + 0x6cd4) = vp8_bilinear_predict8x4_c;
+  *(code **)(iVar1 + 0x6cd8) = vp8_bilinear_predict4x4_c;
+  *(code **)(iVar1 + 0x6cdc) = vp8_loop_filter_mbv_c;
+  *(code **)(iVar1 + 0x6ce0) = vp8_loop_filter_bv_c;
+  *(code **)(iVar1 + 0x6ce4) = vp8_loop_filter_mbh_c;
+  *(code **)(iVar1 + 0x6ce8) = vp8_loop_filter_bh_c;
+  *(code **)(iVar1 + 0x6cec) = vp8_loop_filter_mbvs_c;
+  *(code **)(iVar1 + 0x6cf0) = vp8_loop_filter_bvs_c;
+  *(code **)(iVar1 + 0x6cf4) = vp8_loop_filter_mbhs_c;
+  *(code **)(iVar1 + 0x6cf8) = vp8_loop_filter_bhs_c;
+  *(code **)(iVar1 + 0x6cfc) = vp8_mbpost_proc_down_c;
+  *(code **)(iVar1 + 0x6d08) = vp8_plane_add_noise_c;
+  *(code **)(iVar1 + 0x6d00) = vp8_mbpost_proc_across_ip_c;
+  *(code **)(iVar1 + 0x6d04) = vp8_post_proc_down_and_across_c;
+  *(code **)(iVar1 + 0x6d0c) = vp8_blend_mb_inner_c;
+  *(code **)(iVar1 + 0x6d10) = vp8_blend_mb_outer_c;
+  *(code **)(iVar1 + 0x6d14) = vp8_blend_b_c;
+  DAT_84dbb554 = vp8_build_intra_predictors_mby;
+  DAT_84dbb558 = vp8_build_intra_predictors_mby_s;
+  __restgprlr();
+  return;
 }
 

@@ -3,6 +3,51 @@
 ; 082BE5EA8  NetDll_WSAStartup_Override  (<external>/xenon/xdknov12/core/private/flash/xam/net/dll/sockapi.cpp:62)
   082BE5EA8  7D8802A6             mfspr r12,LR
   082BE5EAC  48098681             bl 0x82c7e52c
+  082BE5EB0  9421FF80             stwu r1,-0x80(r1)
+  082BE5EB4  39600000             li r11,0x0
+  082BE5EB8  7C7F1B78             or r31,r3,r3
+  082BE5EBC  91610050             stw r11,0x50(r1)
+  082BE5EC0  7C9E2378             or r30,r4,r4
+  082BE5EC4  7CBD2B78             or r29,r5,r5
+  082BE5EC8  480D3745             bl 0x82cb960c
+  082BE5ECC  3D60200A             lis r11,0x200a
+  082BE5ED0  616B3200             ori r11,r11,0x3200
+  082BE5ED4  7F035840             cmplw cr6,r3,r11
+  082BE5ED8  41980044             blt cr6,0x82be5f1c
+  082BE5EDC  3D608229             lis r11,-0x7dd7
+  082BE5EE0  38810054             addi r4,r1,0x54
+  082BE5EE4  386BCA40             subi r3,r11,0x35c0
+  082BE5EE8  480D4075             bl 0x82cb9f5c
+  082BE5EEC  2C030000             cmpwi r3,0x0
+  082BE5EF0  4180002C             blt 0x82be5f1c
+  082BE5EF4  38A10050             addi r5,r1,0x50
+  082BE5EF8  80610054             lwz r3,0x54(r1)
+  082BE5EFC  38800024             li r4,0x24
+  082BE5F00  480D404D             bl 0x82cb9f4c
+  082BE5F04  546B0FFE             rlwinm r11,r3,0x1,0x1f,0x1f
+  082BE5F08  81410050             lwz r10,0x50(r1)
+  082BE5F0C  396BFFFF             subi r11,r11,0x1
+  082BE5F10  7D6B5038             and r11,r11,r10
+  082BE5F14  91610050             stw r11,0x50(r1)
+  082BE5F18  48000008             b 0x82be5f20
+LAB_82be5f1c:
+  082BE5F1C  81610050             lwz r11,0x50(r1)
+LAB_82be5f20:
+  082BE5F20  2B0B0000             cmplwi cr6,r11,0x0
+  082BE5F24  7FA5EB78             or r5,r29,r29
+  082BE5F28  7FC4F378             or r4,r30,r30
+  082BE5F2C  7FE3FB78             or r3,r31,r31
+  082BE5F30  419A0018             beq cr6,0x82be5f48
+  082BE5F34  3CC02053             lis r6,0x2053
+  082BE5F38  7D6903A6             mtspr CTR,r11
+  082BE5F3C  60C60200             ori r6,r6,0x200
+  082BE5F40  4E800421             bctrl
+  082BE5F44  48000008             b 0x82be5f4c
+LAB_82be5f48:
+  082BE5F48  480D3B75             bl 0x82cb9abc
+LAB_82be5f4c:
+  082BE5F4C  38210080             addi r1,r1,0x80
+  082BE5F50  4809862C             b 0x82c7e57c
 
 ; 082BE5F58  WSAStartup  (<external>/xenon/xdknov12/core/private/flash/xam/net/dll/sockapi.cpp:163)
   082BE5F58  7C852378             or r5,r4,r4

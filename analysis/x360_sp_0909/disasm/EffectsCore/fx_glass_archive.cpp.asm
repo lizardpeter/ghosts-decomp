@@ -3,6 +3,37 @@
 ; 0824CF288  Glass_WriteActivePiece  (EffectsCore/fx_glass_archive.cpp:19)
   0824CF288  7D8802A6             mfspr r12,LR
   0824CF28C  485BDD51             bl 0x82a8cfdc
+  0824CF290  9421FF90             stwu r1,-0x70(r1)
+  0824CF294  54AA1838             rlwinm r10,r5,0x3,0x0,0x1c
+  0824CF298  81230034             lwz r9,0x34(r3)
+  0824CF29C  54AB2834             rlwinm r11,r5,0x5,0x0,0x1a
+  0824CF2A0  81030038             lwz r8,0x38(r3)
+  0824CF2A4  7CE55214             add r7,r5,r10
+  0824CF2A8  8143003C             lwz r10,0x3c(r3)
+  0824CF2AC  7CA95A14             add r5,r9,r11
+  0824CF2B0  7C9F2378             or r31,r4,r4
+  0824CF2B4  54E9103A             rlwinm r9,r7,0x2,0x0,0x1d
+  0824CF2B8  7C832378             or r3,r4,r4
+  0824CF2BC  38800020             li r4,0x20
+  0824CF2C0  7FA85A14             add r29,r8,r11
+  0824CF2C4  7FCA4A14             add r30,r10,r9
+  0824CF2C8  482C6B09             bl 0x82795dd0
+  0824CF2CC  7FE3FB78             or r3,r31,r31
+  0824CF2D0  7FA5EB78             or r5,r29,r29
+  0824CF2D4  38800020             li r4,0x20
+  0824CF2D8  482C6AF9             bl 0x82795dd0
+  0824CF2DC  7FC5F378             or r5,r30,r30
+  0824CF2E0  38800024             li r4,0x24
+  0824CF2E4  7FE3FB78             or r3,r31,r31
+  0824CF2E8  482C6AE9             bl 0x82795dd0
+  0824CF2EC  807E0004             lwz r3,0x4(r30)
+  0824CF2F0  2F030000             cmpwi cr6,r3,0x0
+  0824CF2F4  419A000C             beq cr6,0x824cf300
+  0824CF2F8  7FE4FB78             or r4,r31,r31
+  0824CF2FC  48157F55             bl 0x82627250
+LAB_824cf300:
+  0824CF300  38210070             addi r1,r1,0x70
+  0824CF304  485BDD28             b 0x82a8d02c
 
 ; 0824CF6D0  Glass_Save  (EffectsCore/fx_glass_archive.cpp:38)
   0824CF6D0  7D8802A6             mfspr r12,LR
@@ -225,6 +256,7 @@ LAB_824cf4f0:
   0824CF520  38A00000             li r5,0x0
   0824CF524  3880006E             li r4,0x6e
   0824CF528  48281BE1             bl 0x82751108
+  0824CF52C  811F0010             lwz r8,0x10(r31)
 LAB_824cf530:
   0824CF530  3AA00000             li r21,0x0
   0824CF534  2B140000             cmplwi cr6,r20,0x0

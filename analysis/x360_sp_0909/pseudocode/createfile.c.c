@@ -7,8 +7,80 @@ HANDLE CreateFileA(LPCSTR lpFileName,DWORD dwDesiredAccess,DWORD dwShareMode,
                   DWORD dwFlagsAndAttributes,HANDLE hTemplateFile)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0(lpFileName,dwDesiredAccess,dwShareMode,lpSecurityAttributes,dwCreationDisposition,
-               dwFlagsAndAttributes,hTemplateFile);
+  bool bVar1;
+  int iVar3;
+  longlong lVar2;
+  DWORD DVar4;
+  ulonglong uVar5;
+  ulonglong uVar6;
+  ulonglong uVar7;
+  undefined8 uVar8;
+  HANDLE local_60 [2];
+  ushort local_58 [4];
+  undefined1 auStack_50 [4];
+  int local_4c;
+  undefined4 local_48;
+  ushort *local_44;
+  undefined4 local_40;
+  
+  uVar6 = (ulonglong)(int)dwFlagsAndAttributes;
+  uVar5 = (ulonglong)(int)dwCreationDisposition;
+  lVar2 = (longlong)(int)dwShareMode;
+  uVar7 = (ulonglong)(int)dwDesiredAccess;
+  iVar3 = FUN_82a8cfd0(lpFileName,uVar7,lVar2,lpSecurityAttributes,uVar5,uVar6,hTemplateFile);
+  if ((uVar5 & 0xffffffff) == 1) {
+    uVar8 = 2;
+  }
+  else if ((uVar5 & 0xffffffff) == 2) {
+    uVar8 = 5;
+  }
+  else if ((uVar5 & 0xffffffff) == 3) {
+    uVar8 = 1;
+  }
+  else if ((uVar5 & 0xffffffff) == 4) {
+    uVar8 = 3;
+  }
+  else if (((uVar5 & 0xffffffff) != 5) || (uVar8 = 4, (uVar7 & 0x40000000) == 0)) {
+    RtlSetLastNTError(0xffffffffc000000d);
+    return (HANDLE)0xffffffff;
+  }
+  RtlInitAnsiString(local_58,iVar3);
+  if ((local_58[0] < 2) || (bVar1 = true, *(char *)((uint)local_58[0] + iVar3 + -1) != '\\')) {
+    bVar1 = false;
+  }
+  local_48 = 0xfffffffd;
+  local_44 = local_58;
+  local_40 = 0x40;
+  if ((uVar6 & 0x4000000) != 0) {
+    uVar7 = uVar7 | 0x10000;
+  }
+  lVar2 = (**(code **)(PTR_DAT_82c07620 + 0xc))
+                    (local_60,uVar7 | 0x100080,&local_48,auStack_50,0,uVar6 & 0x7fa7,lVar2,uVar8);
+  if (lVar2 < 0) {
+    RtlSetLastNTError(lVar2);
+    if ((int)lVar2 == -0x3fffffcb) {
+      DVar4 = 0x50;
+    }
+    else {
+      if ((int)lVar2 != -0x3fffff46) {
+        return (HANDLE)0xffffffff;
+      }
+      DVar4 = 3;
+      if (!bVar1) {
+        DVar4 = 5;
+      }
+    }
+    SetLastError(DVar4);
+    return (HANDLE)0xffffffff;
+  }
+  if ((((uVar5 & 0xffffffff) == 2) && (local_4c == 3)) ||
+     (((uVar5 & 0xffffffff) == 4 && (local_4c == 1)))) {
+    DVar4 = 0xb7;
+  }
+  else {
+    DVar4 = 0;
+  }
+  SetLastError(DVar4);
+  return local_60[0];
 }
 

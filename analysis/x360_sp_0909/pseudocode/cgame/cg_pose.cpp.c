@@ -19,6 +19,75 @@ void PitchToQuat(double param_1,undefined8 param_2,undefined4 *param_3)
 }
 
 
+// 0823AF540  CG_Turret_DoControllers  (cgame/cg_pose.cpp:53)
+
+void CG_Turret_DoControllers(undefined8 param_1,ulonglong param_2,undefined8 param_3)
+
+{
+  undefined4 uVar1;
+  int iVar2;
+  double dVar3;
+  double dVar4;
+  double dVar5;
+  float local_130;
+  float local_12c;
+  float local_128;
+  float local_120;
+  float local_11c;
+  undefined1 auStack_110 [48];
+  undefined1 auStack_e0 [48];
+  undefined1 auStack_b0 [48];
+  undefined1 auStack_80 [128];
+  
+  iVar2 = FUN_82a8cfd0();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff820306f8,0x42,0,0xffffffff82000bdc,0xffffffff8201ff60);
+  }
+  dVar5 = 0.0;
+  if (*(char *)(iVar2 + 0x34) == '\0') {
+    dVar3 = (double)*(float *)(iVar2 + 0x30);
+    local_11c = *(float *)(iVar2 + 0x2c);
+    local_120 = (float)((double)*(float *)(iVar2 + 0x28) - dVar3);
+  }
+  else {
+    dVar3 = dVar5;
+    if (*(int *)(iVar2 + 0x28) == 0) {
+      MyAssertHandler(0xffffffff820306f8,0x46,0,0xffffffff82000bdc,0xffffffff820306dc);
+      dVar3 = dVar5;
+    }
+    uVar1 = *(undefined4 *)(iVar2 + 0x28);
+    AnglesToAxis(iVar2 + 0x1c,auStack_110);
+    MatrixTranspose(auStack_110,auStack_b0);
+    AnglesToAxis(uVar1,auStack_e0);
+    MatrixMultiply(auStack_e0,auStack_b0,auStack_80);
+    AxisToAngles(auStack_80,&local_120);
+    dVar5 = dVar3;
+  }
+  dVar4 = (double)local_120;
+  local_130 = (float)dVar5;
+  local_128 = (float)dVar5;
+  local_12c = local_11c;
+  if (*(char *)(iVar2 + 0x37) != -1) {
+    if (*(char *)(iVar2 + 0x37) == -2) {
+      MyAssertHandler(0xffffffff820306f8,0x5f,0,0xffffffff82000bdc,0xffffffff820306a4);
+    }
+    DObjSetLocalTag(param_2,param_3,*(undefined1 *)(iVar2 + 0x37),0xffffffff82193808,&local_130);
+    local_12c = (float)dVar5;
+  }
+  local_130 = (float)dVar4;
+  DObjSetLocalTag(param_2,param_3,*(undefined1 *)(iVar2 + 0x35),0xffffffff82193808,&local_130);
+  DObjSetLocalTag(param_2,param_3,*(undefined1 *)(iVar2 + 0x36),0xffffffff82193808,&local_130);
+  local_130 = (float)dVar3;
+  local_12c = (float)dVar5;
+  DObjSetLocalTag(param_2,param_3,*(undefined1 *)(iVar2 + 0x38),0xffffffff82193808,&local_130);
+  local_128 = *(float *)(iVar2 + 0x3c);
+  local_130 = (float)dVar5;
+  local_12c = (float)dVar5;
+  DObjSetLocalTag(param_2,param_3,*(undefined1 *)(iVar2 + 0x39),0xffffffff82193808,&local_130);
+  return;
+}
+
+
 // 0823B0450  RollToQuat  (universal/com_quat_inline.h:55)
 
 void RollToQuat(double param_1,undefined8 param_2,float *param_3)
@@ -62,6 +131,53 @@ void __stvx(void)
 }
 
 
+// 0823AF730  CG_Vehicle_DoControllers  (cgame/cg_pose.cpp:120)
+
+/* WARNING: Control flow encountered bad instruction data */
+
+void CG_Vehicle_DoControllers(undefined8 param_1,ulonglong param_2,ulonglong param_3)
+
+{
+  int iVar1;
+  float local_1a0 [4];
+  float local_190 [4];
+  undefined4 local_180;
+  float local_17c;
+  undefined4 local_178;
+  longlong local_170;
+  undefined1 auStack_160 [352];
+  
+  FUN_82a8cfb4();
+  FUN_82a8d438();
+  iVar1 = FUN_82a95f5c();
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff820306f8,0x8f,0,0xffffffff82000bdc,0xffffffff82024ec8);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff820306f8,0x90,0,0xffffffff82000bdc,0xffffffff8201ff60);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff820306f8,0x91,0,0xffffffff82000bdc,0xffffffff82030798);
+  }
+  local_170 = (longlong)*(short *)(iVar1 + 0x30);
+  local_180 = 0;
+  local_178 = 0;
+  local_190[1] = 0.0;
+  local_190[2] = 0.0;
+  local_1a0[1] = 0.0;
+  local_17c = (float)(longlong)*(short *)(iVar1 + 0x2a) * 0.005493164;
+  local_190[0] = (float)(longlong)*(short *)(iVar1 + 0x2e) * 0.005493164;
+  local_1a0[2] = (float)(longlong)*(short *)(iVar1 + 0x2c) * 0.005493164;
+  local_1a0[0] = (float)(longlong)*(short *)(iVar1 + 0x28) * 0.005493164;
+  DObjSetLocalTag(param_2,param_3,*(undefined1 *)(iVar1 + 0x50),0xffffffff82193808,local_1a0);
+  DObjSetLocalTag(param_2,param_3,*(undefined1 *)(iVar1 + 0x51),0xffffffff82193808,&local_180);
+  DObjSetLocalTag(param_2,param_3,*(undefined1 *)(iVar1 + 0x52),0xffffffff82193808,local_190);
+  AnglesToAxis(iVar1 + 0x1c,auStack_160);
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
+}
+
+
 // 082ABA220  `dynamic_initializer_for_'COSINE_MELEE_ORIENT_ANGLE''  (bgame/bg_public.h:195)
 
 void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)
@@ -71,6 +187,49 @@ void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)
   
   dVar1 = cos(1.0471975803375244);
   DAT_82d70b90 = (float)dVar1;
+  return;
+}
+
+
+// 0823AFBA0  CG_Actor_DoControllers  (cgame/cg_pose.cpp:222)
+
+void CG_Actor_DoControllers(undefined8 param_1,ulonglong param_2,undefined8 param_3)
+
+{
+  int iVar3;
+  ulonglong uVar1;
+  undefined8 uVar2;
+  undefined4 local_60;
+  undefined4 local_5c;
+  undefined4 local_58;
+  undefined1 auStack_50 [16];
+  undefined1 auStack_40 [64];
+  
+  iVar3 = FUN_82a8cfd4();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff820306f8,0xe2,0,0xffffffff82000bdc,0xffffffff8201ff60);
+  }
+  if ((*(char *)(iVar3 + 0x38) != '\0') &&
+     (uVar1 = DObjGetRotTransArray(param_2), (uVar1 & 0xffffffff) != 0)) {
+    uVar2 = DObjSetRotTransIndex(param_2,param_3,0);
+    if ((int)uVar2 != 0) {
+      if (*(char *)(iVar3 + 0x38) == '\x02') {
+        uVar2 = PitchToQuat((double)*(float *)(iVar3 + 0x28),uVar2,auStack_50);
+        RollToQuat((double)*(float *)(iVar3 + 0x2c),uVar2,auStack_40);
+        QuatMultiply(auStack_40,auStack_50,uVar1);
+      }
+      else {
+        if (*(char *)(iVar3 + 0x38) != '\x01') {
+          uVar2 = MyAssertHandler(0xffffffff820306f8,0xfb,0,0xffffffff820307a4,0xffffffff820307c8);
+        }
+        PitchToQuat((double)*(float *)(iVar3 + 0x28),uVar2,uVar1);
+      }
+      local_58 = *(undefined4 *)(iVar3 + 0x30);
+      local_60 = 0;
+      local_5c = 0;
+      DObjSetTrans(uVar1,&local_60);
+    }
+  }
   return;
 }
 
@@ -128,7 +287,6 @@ void CG_DoBaseOriginController(undefined8 param_1,undefined8 param_2,longlong pa
   iVar8 = FUN_82a8d424();
   iVar9 = DObjGetRootBoneCount(param_2);
   if (iVar9 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820306f8,0x114,0,0xffffffff82000bdc,0xffffffff820307fc);
   }
   uVar13 = iVar9 - 1;
@@ -189,7 +347,6 @@ LAB_823afd6c:
               }
               local_e4 = (float)dVar16;
               if (((uint)(float)dVar16 & 0x7f800000) == 0x7f800000) {
-                    /* WARNING: Subroutine does not return */
                 MyAssertHandler(0xffffffff8201fff0,0x3ce,0,0xffffffff82000bdc,0xffffffff8201ff64);
               }
               fVar1 = pfVar15[-1];
@@ -208,11 +365,9 @@ LAB_823afd6c:
                    (((uint)local_fc & 0x7f800000) == 0x7f800000)) ||
                   (((uint)local_f8 & 0x7f800000) == 0x7f800000)) ||
                  (((uint)local_f4 & 0x7f800000) == 0x7f800000)) {
-                    /* WARNING: Subroutine does not return */
                 MyAssertHandler(0xffffffff8201fff0,0x2d9,0,0xffffffff82000bdc,0xffffffff8201ff80);
               }
               if (((uint)local_e4 & 0x7f800000) == 0x7f800000) {
-                    /* WARNING: Subroutine does not return */
                 MyAssertHandler(0xffffffff8201fff0,0x2da,0,0xffffffff82000bdc,0xffffffff8201ff64);
               }
               fVar3 = local_e4 * local_fc;
@@ -262,21 +417,99 @@ LAB_823afd6c:
 
 // 0823B0168  CG_DoControllers  (cgame/cg_pose.cpp:357)
 
-void CG_DoControllers(void)
+void CG_DoControllers(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar1;
+  uint uVar2;
+  undefined1 auStack_40 [64];
+  
+  iVar1 = FUN_82a8cfdc();
+  Profile_Begin(0x152);
+  DObjGetSetBones(param_2,auStack_40);
+  uVar2 = (uint)*(byte *)(iVar1 + 2);
+  if (7 < uVar2 - 8) goto LAB_823b0200;
+  if (uVar2 != 9) {
+    if (uVar2 == 10) goto LAB_823b0200;
+    if (uVar2 != 0xb) {
+      if (uVar2 == 0xc) goto LAB_823b0200;
+      if (uVar2 != 0xd) {
+        if (uVar2 == 0xe) goto LAB_823b0200;
+        if (uVar2 == 8) {
+          CG_Turret_DoControllers(iVar1,param_2,param_3);
+          goto LAB_823b0200;
+        }
+      }
+      CG_Actor_DoControllers(iVar1,param_2,param_3);
+      goto LAB_823b0200;
+    }
+  }
+  CG_Vehicle_DoControllers(iVar1,param_2,param_3);
+LAB_823b0200:
+  CG_DoBaseOriginController(iVar1,param_2,auStack_40);
+  if ((*(char *)(iVar1 + 4) != '\0') && (*(int *)(iVar1 + 8) != 0)) {
+    Ragdoll_DoControllers(iVar1,param_2,param_3);
+  }
+  Profile_EndInternal(0);
+  return;
 }
 
 
 // 0823B0248  CG_DObjCalcPose  (cgame/cg_pose.cpp:399)
 
-void CG_DObjCalcPose(void)
+undefined4 CG_DObjCalcPose(undefined8 param_1,ulonglong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  ulonglong uVar1;
+  int iVar2;
+  undefined4 local_40 [16];
+  
+  uVar1 = FUN_82a8cfd4();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff820306f8,0x192,0,0xffffffff82000bdc,0xffffffff8201ff60);
+  }
+  if ((uVar1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff820306f8,0x193,0,0xffffffff82000bdc,0xffffffff82024ec8);
+  }
+  iVar2 = CL_DObjCreateSkelForBones(param_2,param_3,local_40);
+  if (iVar2 == 0) {
+    DObjCompleteHierarchyBits(param_2,param_3);
+    CG_DoControllers(uVar1,param_2,param_3);
+    DObjCalcSkel(param_2,param_3);
+  }
+  return local_40[0];
+}
+
+
+// 0823B0308  CG_DObjCalcPoseForMark  (cgame/cg_pose.cpp:435)
+
+undefined4 CG_DObjCalcPoseForMark(undefined8 param_1,ulonglong param_2,undefined8 param_3)
+
+{
+  ulonglong uVar1;
+  int iVar2;
+  undefined4 local_40 [16];
+  
+  uVar1 = FUN_82a8cfd4();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff820306f8,0x1b6,0,0xffffffff82000bdc,0xffffffff8201ff60);
+  }
+  if ((uVar1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff820306f8,0x1b7,0,0xffffffff82000bdc,0xffffffff82024ec8);
+  }
+  iVar2 = CL_DObjCreateSkelForBones(param_2,param_3,local_40);
+  if (iVar2 == 0) {
+    iVar2 = DObjGetTree(param_2);
+    if (iVar2 == 0) {
+      DObjCompleteHierarchyBits(param_2,param_3);
+      CG_DoControllers(uVar1,param_2,param_3);
+      DObjCalcSkelNoAnim(param_2,param_3);
+    }
+    else {
+      local_40[0] = 0;
+    }
+  }
+  return local_40[0];
 }
 
 

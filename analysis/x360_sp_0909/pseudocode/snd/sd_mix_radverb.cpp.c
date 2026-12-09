@@ -2,11 +2,10 @@
 
 // 08270FAD0  SD_MixReverb  (snd/sd_mix_radverb.cpp:20)
 
-void SD_MixReverb(int param_1,undefined8 param_2,undefined8 param_3)
+void SD_MixReverb(longlong param_1,undefined8 param_2,undefined8 param_3)
 
 {
-  SND_RvFrame(param_2,param_3,0x100,param_1,param_1 + 0x400,param_1 + 0x1000,&SUB_00001400 + param_1
-             );
+  SND_RvFrame(param_2,param_3,0x100,param_1,param_1 + 0x400,param_1 + 0x1000,param_1 + 0x1400);
   return;
 }
 
@@ -19,7 +18,6 @@ void SD_MixReverb(void)
   SND_RvFrame(DAT_82beeab0,0xffffffff82b6e800,0x100,0xffffffff82beed00,0xffffffff82bef100,
               0xffffffff82befd00,0xffffffff82bf0100);
   if (DAT_82beea80 != 0x12345678) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82181b90,0xa9,0,0xffffffff82000bdc,0xffffffff82181be8);
   }
   return;

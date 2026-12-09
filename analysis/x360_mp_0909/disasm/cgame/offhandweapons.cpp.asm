@@ -86,6 +86,95 @@ LAB_8251f04c:
 ; 08251F070  GetOffhandMaterial  (cgame/offhandweapons.cpp:90)
   08251F070  7D8802A6             mfspr r12,LR
   08251F074  4875F4B1             bl 0x82c7e524
+  08251F078  9421FF80             stwu r1,-0x80(r1)
+  08251F07C  7C7E1B78             or r30,r3,r3
+  08251F080  7C9D2378             or r29,r4,r4
+  08251F084  7CBF2B78             or r31,r5,r5
+  08251F088  3B600000             li r27,0x0
+  08251F08C  4BE01745             bl 0x823207d0
+  08251F090  7C7C1B78             or r28,r3,r3
+  08251F094  2F1D0000             cmpwi cr6,r29,0x0
+  08251F098  419A0018             beq cr6,0x8251f0b0
+  08251F09C  7FA4EB78             or r4,r29,r29
+  08251F0A0  7FC3F378             or r3,r30,r30
+  08251F0A4  4BFAA35D             bl 0x824c9400
+  08251F0A8  38210080             addi r1,r1,0x80
+  08251F0AC  4875F4C8             b 0x82c7e574
+LAB_8251f0b0:
+  08251F0B0  2F1F0000             cmpwi cr6,r31,0x0
+  08251F0B4  409A0010             bne cr6,0x8251f0c4
+LAB_8251f0b8:
+  08251F0B8  38600000             li r3,0x0
+  08251F0BC  38210080             addi r1,r1,0x80
+  08251F0C0  4875F4B4             b 0x82c7e574
+LAB_8251f0c4:
+  08251F0C4  3D608207             lis r11,-0x7df9
+  08251F0C8  3D408200             lis r10,-0x7e00
+  08251F0CC  2F1F0000             cmpwi cr6,r31,0x0
+  08251F0D0  3BCB88D0             subi r30,r11,0x7730
+  08251F0D4  3BAA0C0C             addi r29,r10,0xc0c
+  08251F0D8  41990020             bgt cr6,0x8251f0f8
+  08251F0DC  3D608207             lis r11,-0x7df9
+  08251F0E0  7FA6EB78             or r6,r29,r29
+  08251F0E4  38EB88AC             subi r7,r11,0x7754
+  08251F0E8  7FC3F378             or r3,r30,r30
+  08251F0EC  38A00000             li r5,0x0
+  08251F0F0  38800068             li r4,0x68
+  08251F0F4  483CEA6D             bl 0x828edb60
+LAB_8251f0f8:
+  08251F0F8  2F1F0006             cmpwi cr6,r31,0x6
+  08251F0FC  41980020             blt cr6,0x8251f11c
+  08251F100  3D608207             lis r11,-0x7df9
+  08251F104  7FA6EB78             or r6,r29,r29
+  08251F108  38EB8888             subi r7,r11,0x7778
+  08251F10C  7FC3F378             or r3,r30,r30
+  08251F110  38A00000             li r5,0x0
+  08251F114  38800069             li r4,0x69
+  08251F118  483CEA49             bl 0x828edb60
+LAB_8251f11c:
+  08251F11C  7FE4FB78             or r4,r31,r31
+  08251F120  7F83E378             or r3,r28,r28
+  08251F124  4BF51385             bl 0x824704a8
+  08251F128  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  08251F12C  2B0B0000             cmplwi cr6,r11,0x0
+  08251F130  409A0010             bne cr6,0x8251f140
+  08251F134  7FE4FB78             or r4,r31,r31
+  08251F138  7F83E378             or r3,r28,r28
+  08251F13C  4BF51375             bl 0x824704b0
+LAB_8251f140:
+  08251F140  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  08251F144  2B0B0000             cmplwi cr6,r11,0x0
+  08251F148  419AFF70             beq cr6,0x8251f0b8
+  08251F14C  3FDC0008             addis r30,r28,0x8
+  08251F150  3BDEF318             subi r30,r30,0xce8
+  08251F154  897E0003             lbz r11,0x3(r30)
+  08251F158  2B0B0000             cmplwi cr6,r11,0x0
+  08251F15C  419A0020             beq cr6,0x8251f17c
+  08251F160  38800000             li r4,0x0
+  08251F164  807E0000             lwz r3,0x0(r30)
+  08251F168  4BE0E051             bl 0x8232d1b8
+  08251F16C  8163005C             lwz r11,0x5c(r3)
+  08251F170  7F0BF800             cmpw cr6,r11,r31
+  08251F174  409A0008             bne cr6,0x8251f17c
+  08251F178  837E0000             lwz r27,0x0(r30)
+LAB_8251f17c:
+  08251F17C  576B063E             rlwinm r11,r27,0x0,0x18,0x1f
+  08251F180  2B0B0000             cmplwi cr6,r11,0x0
+  08251F184  409A0014             bne cr6,0x8251f198
+  08251F188  7FE4FB78             or r4,r31,r31
+  08251F18C  7F83E378             or r3,r28,r28
+  08251F190  4BFFFE59             bl 0x8251efe8
+  08251F194  7C7B1B78             or r27,r3,r3
+LAB_8251f198:
+  08251F198  576B063E             rlwinm r11,r27,0x0,0x18,0x1f
+  08251F19C  2B0B0000             cmplwi cr6,r11,0x0
+  08251F1A0  419AFF18             beq cr6,0x8251f0b8
+  08251F1A4  38800000             li r4,0x0
+  08251F1A8  7F63DB78             or r3,r27,r27
+  08251F1AC  4BE0E00D             bl 0x8232d1b8
+  08251F1B0  8063021C             lwz r3,0x21c(r3)
+  08251F1B4  38210080             addi r1,r1,0x80
+  08251F1B8  4875F3BC             b 0x82c7e574
 
 ; 08251F960  CG_DrawOffHandIcon  (cgame/offhandweapons.cpp:132)
   08251F960  7D8802A6             mfspr r12,LR
@@ -189,6 +278,121 @@ LAB_8251fabc:
 ; 08251FAD0  OffHandFlash  (cgame/offhandweapons.cpp:162)
   08251FAD0  7D8802A6             mfspr r12,LR
   08251FAD4  4875EA4D             bl 0x82c7e520
+  08251FAD8  DBE1FFC0             stfd f31,-0x40(r1)
+  08251FADC  9421FF60             stwu r1,-0xa0(r1)
+  08251FAE0  3D608207             lis r11,-0x7df9
+  08251FAE4  3D408200             lis r10,-0x7e00
+  08251FAE8  7C7A1B78             or r26,r3,r3
+  08251FAEC  7C9E2378             or r30,r4,r4
+  08251FAF0  7CBB2B78             or r27,r5,r5
+  08251FAF4  2B040000             cmplwi cr6,r4,0x0
+  08251FAF8  3BAB88D0             subi r29,r11,0x7730
+  08251FAFC  3B8A0C0C             addi r28,r10,0xc0c
+  08251FB00  409A0020             bne cr6,0x8251fb20
+  08251FB04  3D608207             lis r11,-0x7df9
+  08251FB08  7F86E378             or r6,r28,r28
+  08251FB0C  38EB8A00             subi r7,r11,0x7600
+  08251FB10  7FA3EB78             or r3,r29,r29
+  08251FB14  38A00000             li r5,0x0
+  08251FB18  388000A7             li r4,0xa7
+  08251FB1C  483CE045             bl 0x828edb60
+LAB_8251fb20:
+  08251FB20  2B1B0000             cmplwi cr6,r27,0x0
+  08251FB24  409A0020             bne cr6,0x8251fb44
+  08251FB28  3D608207             lis r11,-0x7df9
+  08251FB2C  7F86E378             or r6,r28,r28
+  08251FB30  38EB89F4             subi r7,r11,0x760c
+  08251FB34  7FA3EB78             or r3,r29,r29
+  08251FB38  38A00000             li r5,0x0
+  08251FB3C  388000A8             li r4,0xa8
+  08251FB40  483CE021             bl 0x828edb60
+LAB_8251fb44:
+  08251FB44  3D608302             lis r11,-0x7cfe
+  08251FB48  3BEBC3C0             subi r31,r11,0x3c40
+  08251FB4C  817F0004             lwz r11,0x4(r31)
+  08251FB50  2B0B0000             cmplwi cr6,r11,0x0
+  08251FB54  409A0020             bne cr6,0x8251fb74
+  08251FB58  3D608207             lis r11,-0x7df9
+  08251FB5C  7F86E378             or r6,r28,r28
+  08251FB60  38EB8870             subi r7,r11,0x7790
+  08251FB64  7FA3EB78             or r3,r29,r29
+  08251FB68  38A00000             li r5,0x0
+  08251FB6C  388000A9             li r4,0xa9
+  08251FB70  483CDFF1             bl 0x828edb60
+LAB_8251fb74:
+  08251FB74  817F0000             lwz r11,0x0(r31)
+  08251FB78  2B0B0000             cmplwi cr6,r11,0x0
+  08251FB7C  409A0024             bne cr6,0x8251fba0
+  08251FB80  3D608207             lis r11,-0x7df9
+  08251FB84  7F86E378             or r6,r28,r28
+  08251FB88  38EB87F0             subi r7,r11,0x7810
+  08251FB8C  7FA3EB78             or r3,r29,r29
+  08251FB90  38A00000             li r5,0x0
+  08251FB94  388000AA             li r4,0xaa
+  08251FB98  483CDFC9             bl 0x828edb60
+  08251FB9C  817F0000             lwz r11,0x0(r31)
+LAB_8251fba0:
+  08251FBA0  C01E0000             lfs f0,0x0(r30)
+  08251FBA4  3D400007             lis r10,0x7
+  08251FBA8  D01B0000             stfs f0,0x0(r27)
+  08251FBAC  3D200006             lis r9,0x6
+  08251FBB0  C1BE0004             lfs f13,0x4(r30)
+  08251FBB4  6148F714             ori r8,r10,0xf714
+  08251FBB8  D1BB0004             stfs f13,0x4(r27)
+  08251FBBC  6127D208             ori r7,r9,0xd208
+  08251FBC0  C19E0008             lfs f12,0x8(r30)
+  08251FBC4  80DF0004             lwz r6,0x4(r31)
+  08251FBC8  D19B0008             stfs f12,0x8(r27)
+  08251FBCC  3CA08200             lis r5,-0x7e00
+  08251FBD0  C17E000C             lfs f11,0xc(r30)
+  08251FBD4  D17B000C             stfs f11,0xc(r27)
+  08251FBD8  7C9A382E             lwzx r4,r26,r7
+  08251FBDC  C1460010             lfs f10,0x10(r6)
+  08251FBE0  7C7A402E             lwzx r3,r26,r8
+  08251FBE4  7D432050             subf r10,r3,r4
+  08251FBE8  7D4907B4             extsw r9,r10
+  08251FBEC  C00520CC             lfs f0,0x20cc(r5)
+  08251FBF0  F9210050             std r9,0x50(r1)
+  08251FBF4  C9210050             lfd f9,0x50(r1)
+  08251FBF8  FD004E9C             fcfid f8,f9
+  08251FBFC  FCE04018             frsp f7,f8
+  08251FC00  EFE70032             fmuls f31,f7,f0
+  08251FC04  FF1F5000             fcmpu cr6,f31,f10
+  08251FC08  40980078             bge cr6,0x8251fc80
+  08251FC0C  3D408200             lis r10,-0x7e00
+  08251FC10  C1AB0010             lfs f13,0x10(r11)
+  08251FC14  C00A12C4             lfs f0,0x12c4(r10)
+  08251FC18  FF0D0000             fcmpu cr6,f13,f0
+  08251FC1C  41990024             bgt cr6,0x8251fc40
+  08251FC20  3D608207             lis r11,-0x7df9
+  08251FC24  7F86E378             or r6,r28,r28
+  08251FC28  38EB89C4             subi r7,r11,0x763c
+  08251FC2C  7FA3EB78             or r3,r29,r29
+  08251FC30  38A00000             li r5,0x0
+  08251FC34  388000B1             li r4,0xb1
+  08251FC38  483CDF29             bl 0x828edb60
+  08251FC3C  817F0000             lwz r11,0x0(r31)
+LAB_8251fc40:
+  08251FC40  C00B0010             lfs f0,0x10(r11)
+  08251FC44  3D608204             lis r11,-0x7dfc
+  08251FC48  EDBF0024             fdivs f13,f31,f0
+  08251FC4C  C00BA204             lfs f0,-0x5dfc(r11)
+  08251FC50  EC2D0032             fmuls f1,f13,f0
+  08251FC54  4875EACD             bl 0x82c7e720
+  08251FC58  FD800818             frsp f12,f1
+  08251FC5C  3D408200             lis r10,-0x7e00
+  08251FC60  3D208200             lis r9,-0x7e00
+  08251FC64  C17E000C             lfs f11,0xc(r30)
+  08251FC68  C00A1214             lfs f0,0x1214(r10)
+  08251FC6C  C1A918D4             lfs f13,0x18d4(r9)
+  08251FC70  ED4C002A             fadds f10,f12,f0
+  08251FC74  ED2A0372             fmuls f9,f10,f13
+  08251FC78  ED0B0272             fmuls f8,f11,f9
+  08251FC7C  D11B000C             stfs f8,0xc(r27)
+LAB_8251fc80:
+  08251FC80  382100A0             addi r1,r1,0xa0
+  08251FC84  CBE1FFC0             lfd f31,-0x40(r1)
+  08251FC88  4875E8E8             b 0x82c7e570
 
 ; 08251F1C0  CalcOffHandAmmo  (cgame/offhandweapons.cpp:191)
   08251F1C0  7D8802A6             mfspr r12,LR
@@ -973,10 +1177,94 @@ LAB_825202a0:
 ; 0825202B8  CG_SwitchOffHandCmd  (cgame/offhandweapons.cpp:462)
   0825202B8  7D8802A6             mfspr r12,LR
   0825202BC  4875E271             bl 0x82c7e52c
+  0825202C0  9421FF90             stwu r1,-0x70(r1)
+  0825202C4  7C7D1B78             or r29,r3,r3
+  0825202C8  4BE00509             bl 0x823207d0
+  0825202CC  3D630008             addis r11,r3,0x8
+  0825202D0  7C7F1B78             or r31,r3,r3
+  0825202D4  396BF318             subi r11,r11,0xce8
+  0825202D8  894B0003             lbz r10,0x3(r11)
+  0825202DC  2B0A0000             cmplwi cr6,r10,0x0
+  0825202E0  419A0068             beq cr6,0x82520348
+  0825202E4  38800000             li r4,0x0
+  0825202E8  806B0000             lwz r3,0x0(r11)
+  0825202EC  4BE0CECD             bl 0x8232d1b8
+  0825202F0  8163005C             lwz r11,0x5c(r3)
+  0825202F4  7C7E1B78             or r30,r3,r3
+  0825202F8  2F0B0000             cmpwi cr6,r11,0x0
+  0825202FC  409A0028             bne cr6,0x82520324
+  082520300  3D608207             lis r11,-0x7df9
+  082520304  3D408200             lis r10,-0x7e00
+  082520308  3D208207             lis r9,-0x7df9
+  08252030C  38EB8A0C             subi r7,r11,0x75f4
+  082520310  38CA0C0C             addi r6,r10,0xc0c
+  082520314  386988D0             subi r3,r9,0x7730
+  082520318  38A00000             li r5,0x0
+  08252031C  388001D9             li r4,0x1d9
+  082520320  483CD841             bl 0x828edb60
+LAB_82520324:
+  082520324  7FE3FB78             or r3,r31,r31
+  082520328  809E005C             lwz r4,0x5c(r30)
+  08252032C  4BF5017D             bl 0x824704a8
+  082520330  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  082520334  7C641B78             or r4,r3,r3
+  082520338  2B0B0000             cmplwi cr6,r11,0x0
+  08252033C  419A000C             beq cr6,0x82520348
+  082520340  7FA3EB78             or r3,r29,r29
+  082520344  4BFFF555             bl 0x8251f898
+LAB_82520348:
+  082520348  38210070             addi r1,r1,0x70
+  08252034C  4875E230             b 0x82c7e57c
 
 ; 08251F668  CG_PrepOffHand  (cgame/offhandweapons.cpp:486)
   08251F668  7D8802A6             mfspr r12,LR
   08251F66C  4875EEB9             bl 0x82c7e524
+  08251F670  9421FF80             stwu r1,-0x80(r1)
+  08251F674  7C7B1B78             or r27,r3,r3
+  08251F678  7C832378             or r3,r4,r4
+  08251F67C  7C9D2378             or r29,r4,r4
+  08251F680  7CBF2B78             or r31,r5,r5
+  08251F684  7CDC3378             or r28,r6,r6
+  08251F688  4BE00FF9             bl 0x82320680
+  08251F68C  2F030000             cmpwi cr6,r3,0x0
+  08251F690  419A007C             beq cr6,0x8251f70c
+  08251F694  57FE063E             rlwinm r30,r31,0x0,0x18,0x1f
+  08251F698  2B1E0000             cmplwi cr6,r30,0x0
+  08251F69C  419A0010             beq cr6,0x8251f6ac
+  08251F6A0  4BF43F01             bl 0x824635a0
+  08251F6A4  7F1E1840             cmplw cr6,r30,r3
+  08251F6A8  4198002C             blt cr6,0x8251f6d4
+LAB_8251f6ac:
+  08251F6AC  3D608207             lis r11,-0x7df9
+  08251F6B0  3D408207             lis r10,-0x7df9
+  08251F6B4  3D208207             lis r9,-0x7df9
+  08251F6B8  38EB8980             subi r7,r11,0x7680
+  08251F6BC  38CA8960             subi r6,r10,0x76a0
+  08251F6C0  386988D0             subi r3,r9,0x7730
+  08251F6C4  7FC8F378             or r8,r30,r30
+  08251F6C8  38A00000             li r5,0x0
+  08251F6CC  388001F1             li r4,0x1f1
+  08251F6D0  483CE491             bl 0x828edb60
+LAB_8251f6d4:
+  08251F6D4  38800000             li r4,0x0
+  08251F6D8  7FE3FB78             or r3,r31,r31
+  08251F6DC  4BE0DADD             bl 0x8232d1b8
+  08251F6E0  578B063E             rlwinm r11,r28,0x0,0x18,0x1f
+  08251F6E4  2B0B0000             cmplwi cr6,r11,0x0
+  08251F6E8  419A000C             beq cr6,0x8251f6f4
+  08251F6EC  80A3008C             lwz r5,0x8c(r3)
+  08251F6F0  48000008             b 0x8251f6f8
+LAB_8251f6f4:
+  08251F6F4  80A30088             lwz r5,0x88(r3)
+LAB_8251f6f8:
+  08251F6F8  2B050000             cmplwi cr6,r5,0x0
+  08251F6FC  419A0010             beq cr6,0x8251f70c
+  08251F700  7F63DB78             or r3,r27,r27
+  08251F704  809D0000             lwz r4,0x0(r29)
+  08251F708  4BF9C201             bl 0x824bb908
+LAB_8251f70c:
+  08251F70C  38210080             addi r1,r1,0x80
+  08251F710  4875EE64             b 0x82c7e574
 
 ; 08251F718  CG_UseOffHand  (cgame/offhandweapons.cpp:518)
   08251F718  7D8802A6             mfspr r12,LR

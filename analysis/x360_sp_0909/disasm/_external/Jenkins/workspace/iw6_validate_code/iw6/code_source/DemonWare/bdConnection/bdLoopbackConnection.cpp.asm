@@ -3,3 +3,79 @@
 ; 082AAD3D8  bdLoopbackConnection::updateStatus  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdLoopbackConnection.cpp:52)
   082AAD3D8  7D8802A6             mfspr r12,LR
   082AAD3DC  4BFDFBFD             bl 0x82a8cfd8
+  082AAD3E0  9421FF80             stwu r1,-0x80(r1)
+  082AAD3E4  81630020             lwz r11,0x20(r3)
+  082AAD3E8  7C7F1B78             or r31,r3,r3
+  082AAD3EC  2F0B0001             cmpwi cr6,r11,0x1
+  082AAD3F0  419A0080             beq cr6,0x82aad470
+  082AAD3F4  2F0B0003             cmpwi cr6,r11,0x3
+  082AAD3F8  409A00EC             bne cr6,0x82aad4e4
+  082AAD3FC  81630018             lwz r11,0x18(r3)
+  082AAD400  3BC00000             li r30,0x0
+  082AAD404  2B0B0000             cmplwi cr6,r11,0x0
+  082AAD408  40990060             ble cr6,0x82aad468
+  082AAD40C  3BA30010             addi r29,r3,0x10
+  082AAD410  3B830004             addi r28,r3,0x4
+LAB_82aad414:
+  082AAD414  7FC4F378             or r4,r30,r30
+  082AAD418  7FA3EB78             or r3,r29,r29
+  082AAD41C  4BFFCCBD             bl 0x82aaa0d8
+  082AAD420  80630000             lwz r3,0x0(r3)
+  082AAD424  93E10050             stw r31,0x50(r1)
+LAB_82aad428:
+  082AAD428  7D4000A6             mfmsr r10
+  082AAD42C  7DA10164             mtmsrd r13,1
+  082AAD430  7D60E028             lwarx r11,0,r28
+  082AAD434  396B0001             addi r11,r11,0x1
+  082AAD438  7D60E12D             stwcx. r11,0,r28
+  082AAD43C  7D410164             mtmsrd r10,1
+  082AAD440  4082FFE8             bne 0x82aad428
+  082AAD444  81630000             lwz r11,0x0(r3)
+  082AAD448  38810050             addi r4,r1,0x50
+  082AAD44C  816B000C             lwz r11,0xc(r11)
+  082AAD450  7D6903A6             mtspr CTR,r11
+  082AAD454  4E800421             bctrl
+  082AAD458  817F0018             lwz r11,0x18(r31)
+  082AAD45C  3BDE0001             addi r30,r30,0x1
+  082AAD460  7F1E5840             cmplw cr6,r30,r11
+  082AAD464  4198FFB0             blt cr6,0x82aad414
+LAB_82aad468:
+  082AAD468  39600004             li r11,0x4
+  082AAD46C  48000074             b 0x82aad4e0
+LAB_82aad470:
+  082AAD470  817F0018             lwz r11,0x18(r31)
+  082AAD474  3BC00000             li r30,0x0
+  082AAD478  2B0B0000             cmplwi cr6,r11,0x0
+  082AAD47C  40990060             ble cr6,0x82aad4dc
+  082AAD480  3BBF0010             addi r29,r31,0x10
+  082AAD484  3B9F0004             addi r28,r31,0x4
+LAB_82aad488:
+  082AAD488  7FC4F378             or r4,r30,r30
+  082AAD48C  7FA3EB78             or r3,r29,r29
+  082AAD490  4BFFCC49             bl 0x82aaa0d8
+  082AAD494  80630000             lwz r3,0x0(r3)
+  082AAD498  93E10054             stw r31,0x54(r1)
+LAB_82aad49c:
+  082AAD49C  7D4000A6             mfmsr r10
+  082AAD4A0  7DA10164             mtmsrd r13,1
+  082AAD4A4  7D60E028             lwarx r11,0,r28
+  082AAD4A8  396B0001             addi r11,r11,0x1
+  082AAD4AC  7D60E12D             stwcx. r11,0,r28
+  082AAD4B0  7D410164             mtmsrd r10,1
+  082AAD4B4  4082FFE8             bne 0x82aad49c
+  082AAD4B8  81630000             lwz r11,0x0(r3)
+  082AAD4BC  38810054             addi r4,r1,0x54
+  082AAD4C0  816B0004             lwz r11,0x4(r11)
+  082AAD4C4  7D6903A6             mtspr CTR,r11
+  082AAD4C8  4E800421             bctrl
+  082AAD4CC  817F0018             lwz r11,0x18(r31)
+  082AAD4D0  3BDE0001             addi r30,r30,0x1
+  082AAD4D4  7F1E5840             cmplw cr6,r30,r11
+  082AAD4D8  4198FFB0             blt cr6,0x82aad488
+LAB_82aad4dc:
+  082AAD4DC  39600002             li r11,0x2
+LAB_82aad4e0:
+  082AAD4E0  917F0020             stw r11,0x20(r31)
+LAB_82aad4e4:
+  082AAD4E4  38210080             addi r1,r1,0x80
+  082AAD4E8  4BFDFB40             b 0x82a8d028

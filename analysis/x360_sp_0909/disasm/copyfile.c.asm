@@ -3,6 +3,24 @@
 ; 0829F6DC8  CopyFileA  (<external>/xenon/xdknov12/core/private/flash/corelibs/xrtl/copyfile.c:58)
   0829F6DC8  7D8802A6             mfspr r12,LR
   0829F6DCC  48096211             bl 0x82a8cfdc
+  0829F6DD0  9421FF90             stwu r1,-0x70(r1)
+  0829F6DD4  7C7F1B78             or r31,r3,r3
+  0829F6DD8  7C9E2378             or r30,r4,r4
+  0829F6DDC  7CBD2B78             or r29,r5,r5
+  0829F6DE0  7DAD6B78             or r13,r13,r13
+  0829F6DE4  317DFFFF             subic r11,r29,0x1
+  0829F6DE8  38E00000             li r7,0x0
+  0829F6DEC  7D0BE910             subfe r8,r11,r29
+  0829F6DF0  38C00000             li r6,0x0
+  0829F6DF4  38A00000             li r5,0x0
+  0829F6DF8  7FC4F378             or r4,r30,r30
+  0829F6DFC  7FE3FB78             or r3,r31,r31
+  0829F6E00  4BFFFC01             bl 0x829f6a00
+  0829F6E04  7C7F1B78             or r31,r3,r3
+  0829F6E08  7DCE7378             or r14,r14,r14
+  0829F6E0C  7FE3FB78             or r3,r31,r31
+  0829F6E10  38210070             addi r1,r1,0x70
+  0829F6E14  48096218             b 0x82a8d02c
 
 ; 0829F6A00  CopyFileExA  (<external>/xenon/xdknov12/core/private/flash/corelibs/xrtl/copyfile.c:120)
   0829F6A00  7D8802A6             mfspr r12,LR

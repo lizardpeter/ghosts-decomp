@@ -3,10 +3,203 @@
 ; 08266E7D8  FXIW_LimitStabilizeTimeForEffectDef_Recurse  (EffectsCore/fx_update_effect_time.cpp:16)
   08266E7D8  7D8802A6             mfspr r12,LR
   08266E7DC  4860FD45             bl 0x82c7e520
+  08266E7E0  9421FF70             stwu r1,-0x90(r1)
+  08266E7E4  7C7F1B78             or r31,r3,r3
+  08266E7E8  7C9A2378             or r26,r4,r4
+  08266E7EC  2B030000             cmplwi cr6,r3,0x0
+  08266E7F0  409A004C             bne cr6,0x8266e83c
+  08266E7F4  3D608200             lis r11,-0x7e00
+  08266E7F8  3D40820B             lis r10,-0x7df5
+  08266E7FC  3D20820B             lis r9,-0x7df5
+  08266E800  3BCB0C0C             addi r30,r11,0xc0c
+  08266E804  3BAA0C28             addi r29,r10,0xc28
+  08266E808  7FC6F378             or r6,r30,r30
+  08266E80C  7FA3EB78             or r3,r29,r29
+  08266E810  38E90C14             addi r7,r9,0xc14
+  08266E814  38A00000             li r5,0x0
+  08266E818  3880001B             li r4,0x1b
+  08266E81C  4827F345             bl 0x828edb60
+  08266E820  3D00820A             lis r8,-0x7df6
+  08266E824  7FC6F378             or r6,r30,r30
+  08266E828  38E86AD8             addi r7,r8,0x6ad8
+  08266E82C  7FA3EB78             or r3,r29,r29
+  08266E830  38A00000             li r5,0x0
+  08266E834  3880002A             li r4,0x2a
+  08266E838  4827F329             bl 0x828edb60
+LAB_8266e83c:
+  08266E83C  815F0018             lwz r10,0x18(r31)
+  08266E840  3BC00000             li r30,0x0
+  08266E844  817F0014             lwz r11,0x14(r31)
+  08266E848  3B800000             li r28,0x0
+  08266E84C  813F0010             lwz r9,0x10(r31)
+  08266E850  7D6A5A14             add r11,r10,r11
+  08266E854  7F6B4A15             add. r27,r11,r9
+  08266E858  41820040             beq 0x8266e898
+  08266E85C  3BA00000             li r29,0x0
+LAB_8266e860:
+  08266E860  817F0030             lwz r11,0x30(r31)
+  08266E864  7F45D378             or r5,r26,r26
+  08266E868  38800001             li r4,0x1
+  08266E86C  7C6BEA14             add r3,r11,r29
+  08266E870  48000041             bl 0x8266e8b0
+  08266E874  7F1E1800             cmpw cr6,r30,r3
+  08266E878  40980008             bge cr6,0x8266e880
+  08266E87C  7C7E1B78             or r30,r3,r3
+LAB_8266e880:
+  08266E880  7F1ED000             cmpw cr6,r30,r26
+  08266E884  40980020             bge cr6,0x8266e8a4
+  08266E888  3B9C0001             addi r28,r28,0x1
+  08266E88C  3BBD0104             addi r29,r29,0x104
+  08266E890  7F1CD800             cmpw cr6,r28,r27
+  08266E894  409AFFCC             bne cr6,0x8266e860
+LAB_8266e898:
+  08266E898  7FC3F378             or r3,r30,r30
+  08266E89C  38210090             addi r1,r1,0x90
+  08266E8A0  4860FCD0             b 0x82c7e570
+LAB_8266e8a4:
+  08266E8A4  7F43D378             or r3,r26,r26
+  08266E8A8  38210090             addi r1,r1,0x90
+  08266E8AC  4860FCC4             b 0x82c7e570
+
+; 08266E760  FXIW_LimitStabilizeTimeForElemDef_SelfOnly  (EffectsCore/fx_update_effect_time.cpp:79)
+  08266E760  894300B4             lbz r10,0xb4(r3)
+  08266E764  7C6B1B78             or r11,r3,r3
+  08266E768  2B0A0003             cmplwi cr6,r10,0x3
+  08266E76C  409A0010             bne cr6,0x8266e77c
+  08266E770  3C607FFF             lis r3,0x7fff
+  08266E774  6063FFFF             ori r3,r3,0xffff
+  08266E778  4E800020             blr
+LAB_8266e77c:
+  08266E77C  812B0034             lwz r9,0x34(r11)
+  08266E780  5487063E             rlwinm r7,r4,0x0,0x18,0x1f
+  08266E784  814B0038             lwz r10,0x38(r11)
+  08266E788  810B0030             lwz r8,0x30(r11)
+  08266E78C  2B070000             cmplwi cr6,r7,0x0
+  08266E790  7D4A4A14             add r10,r10,r9
+  08266E794  812B002C             lwz r9,0x2c(r11)
+  08266E798  7D4A4214             add r10,r10,r8
+  08266E79C  7D4A4A14             add r10,r10,r9
+  08266E7A0  419A0030             beq cr6,0x8266e7d0
+  08266E7A4  812B000C             lwz r9,0xc(r11)
+  08266E7A8  2F090000             cmpwi cr6,r9,0x0
+  08266E7AC  40990024             ble cr6,0x8266e7d0
+  08266E7B0  3D007FFF             lis r8,0x7fff
+  08266E7B4  6103FFFF             ori r3,r8,0xffff
+  08266E7B8  7F091800             cmpw cr6,r9,r3
+  08266E7BC  4D9A0020             beqlr cr6
+  08266E7C0  816B0008             lwz r11,0x8(r11)
+  08266E7C4  3929FFFF             subi r9,r9,0x1
+  08266E7C8  7D6959D6             mullw r11,r9,r11
+  08266E7CC  7D4B5214             add r10,r11,r10
+LAB_8266e7d0:
+  08266E7D0  7D435378             or r3,r10,r10
+  08266E7D4  4E800020             blr
 
 ; 08266E8B0  FXIW_LimitStabilizeTimeForElemDef_Recurse  (EffectsCore/fx_update_effect_time.cpp:105)
   08266E8B0  7D8802A6             mfspr r12,LR
   08266E8B4  4860FC6D             bl 0x82c7e520
+  08266E8B8  9421FF70             stwu r1,-0x90(r1)
+  08266E8BC  7C7B1B78             or r27,r3,r3
+  08266E8C0  7C9F2378             or r31,r4,r4
+  08266E8C4  7CBE2B78             or r30,r5,r5
+  08266E8C8  2B030000             cmplwi cr6,r3,0x0
+  08266E8CC  409A0028             bne cr6,0x8266e8f4
+  08266E8D0  3D60820B             lis r11,-0x7df5
+  08266E8D4  3D408200             lis r10,-0x7e00
+  08266E8D8  3D20820B             lis r9,-0x7df5
+  08266E8DC  38EB823C             subi r7,r11,0x7dc4
+  08266E8E0  38CA0C0C             addi r6,r10,0xc0c
+  08266E8E4  38690C28             addi r3,r9,0xc28
+  08266E8E8  38A00000             li r5,0x0
+  08266E8EC  38800073             li r4,0x73
+  08266E8F0  4827F271             bl 0x828edb60
+LAB_8266e8f4:
+  08266E8F4  7FE4FB78             or r4,r31,r31
+  08266E8F8  7F63DB78             or r3,r27,r27
+  08266E8FC  4BFFFE65             bl 0x8266e760
+  08266E900  7C7A1B78             or r26,r3,r3
+  08266E904  7C7F1B78             or r31,r3,r3
+  08266E908  7F03F000             cmpw cr6,r3,r30
+  08266E90C  4098003C             bge cr6,0x8266e948
+  08266E910  897B00B4             lbz r11,0xb4(r27)
+  08266E914  2B0B000E             cmplwi cr6,r11,0xe
+  08266E918  409A0080             bne cr6,0x8266e998
+  08266E91C  897B00B5             lbz r11,0xb5(r27)
+  08266E920  2B0B0001             cmplwi cr6,r11,0x1
+  08266E924  409A0030             bne cr6,0x8266e954
+  08266E928  7FC4F378             or r4,r30,r30
+  08266E92C  807B00C0             lwz r3,0xc0(r27)
+  08266E930  4BFFFEA9             bl 0x8266e7d8
+  08266E934  7F1F1800             cmpw cr6,r31,r3
+  08266E938  40980008             bge cr6,0x8266e940
+  08266E93C  7C7F1B78             or r31,r3,r3
+LAB_8266e940:
+  08266E940  7F1FF000             cmpw cr6,r31,r30
+  08266E944  41980054             blt cr6,0x8266e998
+LAB_8266e948:
+  08266E948  7FC3F378             or r3,r30,r30
+  08266E94C  38210090             addi r1,r1,0x90
+  08266E950  4860FC20             b 0x82c7e570
+LAB_8266e954:
+  08266E954  83BB00C0             lwz r29,0xc0(r27)
+  08266E958  3B800000             li r28,0x0
+  08266E95C  2F0B0000             cmpwi cr6,r11,0x0
+  08266E960  40990038             ble cr6,0x8266e998
+LAB_8266e964:
+  08266E964  7FC4F378             or r4,r30,r30
+  08266E968  807D0000             lwz r3,0x0(r29)
+  08266E96C  4BFFFE6D             bl 0x8266e7d8
+  08266E970  7F1F1800             cmpw cr6,r31,r3
+  08266E974  40980008             bge cr6,0x8266e97c
+  08266E978  7C7F1B78             or r31,r3,r3
+LAB_8266e97c:
+  08266E97C  7F1FF000             cmpw cr6,r31,r30
+  08266E980  4098FFC8             bge cr6,0x8266e948
+  08266E984  897B00B5             lbz r11,0xb5(r27)
+  08266E988  3B9C0001             addi r28,r28,0x1
+  08266E98C  3BBD0004             addi r29,r29,0x4
+  08266E990  7F1C5800             cmpw cr6,r28,r11
+  08266E994  4198FFD0             blt cr6,0x8266e964
+LAB_8266e998:
+  08266E998  807B00E0             lwz r3,0xe0(r27)
+  08266E99C  2B030000             cmplwi cr6,r3,0x0
+  08266E9A0  419A0024             beq cr6,0x8266e9c4
+  08266E9A4  7FC4F378             or r4,r30,r30
+  08266E9A8  4BFFFE31             bl 0x8266e7d8
+  08266E9AC  7D63D214             add r11,r3,r26
+  08266E9B0  7F1F5800             cmpw cr6,r31,r11
+  08266E9B4  40980008             bge cr6,0x8266e9bc
+  08266E9B8  7D7F5B78             or r31,r11,r11
+LAB_8266e9bc:
+  08266E9BC  7F1FF000             cmpw cr6,r31,r30
+  08266E9C0  4098FF88             bge cr6,0x8266e948
+LAB_8266e9c4:
+  08266E9C4  807B00DC             lwz r3,0xdc(r27)
+  08266E9C8  2B030000             cmplwi cr6,r3,0x0
+  08266E9CC  419A0024             beq cr6,0x8266e9f0
+  08266E9D0  7FC4F378             or r4,r30,r30
+  08266E9D4  4BFFFE05             bl 0x8266e7d8
+  08266E9D8  7D63D214             add r11,r3,r26
+  08266E9DC  7F1F5800             cmpw cr6,r31,r11
+  08266E9E0  40980008             bge cr6,0x8266e9e8
+  08266E9E4  7D7F5B78             or r31,r11,r11
+LAB_8266e9e8:
+  08266E9E8  7F1FF000             cmpw cr6,r31,r30
+  08266E9EC  4098FF5C             bge cr6,0x8266e948
+LAB_8266e9f0:
+  08266E9F0  807B00E4             lwz r3,0xe4(r27)
+  08266E9F4  2B030000             cmplwi cr6,r3,0x0
+  08266E9F8  419A001C             beq cr6,0x8266ea14
+  08266E9FC  7FC4F378             or r4,r30,r30
+  08266EA00  4BFFFDD9             bl 0x8266e7d8
+  08266EA04  7D63D214             add r11,r3,r26
+  08266EA08  7F1F5800             cmpw cr6,r31,r11
+  08266EA0C  40980008             bge cr6,0x8266ea14
+  08266EA10  7D7F5B78             or r31,r11,r11
+LAB_8266ea14:
+  08266EA14  7FE3FB78             or r3,r31,r31
+  08266EA18  38210090             addi r1,r1,0x90
+  08266EA1C  4860FB54             b 0x82c7e570
 
 ; 08266EA20  FXW_LimitStabilizeTimeForElemDef  (EffectsCore/fx_update_effect_time.cpp:189)
   08266EA20  7C852378             or r5,r4,r4

@@ -80,11 +80,115 @@ void vp8_fast_quantize_b_c(undefined8 param_1,int *param_2)
 
 // 082B69FD0  vp8_regular_quantize_b  (WebM_atvi_opt/vpx/vp8/encoder/quantize.c:114)
 
-void vp8_regular_quantize_b(void)
+void vp8_regular_quantize_b(undefined8 param_1,undefined4 *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e508();
+  short sVar1;
+  void *_Dst;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  void *_Dst_00;
+  int iVar7;
+  int iVar8;
+  int iVar9;
+  int iVar10;
+  int *piVar11;
+  short *psVar12;
+  int iVar13;
+  short sVar14;
+  int iVar15;
+  short *psVar16;
+  
+  iVar8 = FUN_82c7e508();
+  _Dst = (void *)*param_2;
+  iVar2 = *(int *)(iVar8 + 4);
+  iVar3 = *(int *)(iVar8 + 0x10);
+  iVar4 = *(int *)(iVar8 + 0x18);
+  iVar5 = *(int *)(iVar8 + 8);
+  psVar16 = *(short **)(iVar8 + 0x14);
+  iVar6 = *(int *)(iVar8 + 0xc);
+  _Dst_00 = (void *)param_2[1];
+  iVar7 = param_2[5];
+  sVar1 = *(short *)(iVar8 + 0x1c);
+  vpx_memset(_Dst,0,0x20);
+  vpx_memset(_Dst_00,0,0x20);
+  iVar9 = -1;
+  piVar11 = &DAT_82272304;
+  iVar10 = 2;
+  do {
+    psVar12 = psVar16 + 1;
+    iVar15 = piVar11[-1] * 2;
+    sVar14 = *(short *)(iVar15 + iVar2);
+    iVar13 = ((int)sVar14 >> 0x1f ^ (int)sVar14) - ((int)sVar14 >> 0x1f);
+    if ((int)*(short *)(iVar15 + iVar3) + (int)*psVar16 + (int)sVar1 <= iVar13) {
+      iVar13 = *(short *)(iVar15 + iVar4) + iVar13;
+      iVar13 = (*(short *)(iVar15 + iVar5) * iVar13 >> 0x10) + iVar13 >>
+               ((int)*(short *)(iVar15 + iVar6) & 0x3fU);
+      sVar14 = ((ushort)iVar13 ^ sVar14 >> 0xf) - (sVar14 >> 0xf);
+      *(short *)(iVar15 + (int)_Dst) = sVar14;
+      *(short *)(iVar15 + (int)_Dst_00) = *(short *)(iVar15 + iVar7) * sVar14;
+      if (iVar13 != 0) {
+        psVar12 = *(short **)(iVar8 + 0x14);
+        iVar9 = iVar10 + -2;
+      }
+    }
+    psVar16 = psVar12 + 1;
+    iVar15 = *piVar11 * 2;
+    sVar14 = *(short *)(iVar15 + iVar2);
+    iVar13 = ((int)sVar14 >> 0x1f ^ (int)sVar14) - ((int)sVar14 >> 0x1f);
+    if ((int)*(short *)(iVar15 + iVar3) + (int)*psVar12 + (int)sVar1 <= iVar13) {
+      iVar13 = *(short *)(iVar15 + iVar4) + iVar13;
+      iVar13 = (*(short *)(iVar15 + iVar5) * iVar13 >> 0x10) + iVar13 >>
+               ((int)*(short *)(iVar15 + iVar6) & 0x3fU);
+      sVar14 = ((ushort)iVar13 ^ sVar14 >> 0xf) - (sVar14 >> 0xf);
+      *(short *)(iVar15 + (int)_Dst) = sVar14;
+      *(short *)(iVar15 + (int)_Dst_00) = *(short *)(iVar15 + iVar7) * sVar14;
+      if (iVar13 != 0) {
+        psVar16 = *(short **)(iVar8 + 0x14);
+        iVar9 = iVar10 + -1;
+      }
+    }
+    psVar12 = psVar16 + 1;
+    iVar15 = piVar11[1] * 2;
+    sVar14 = *(short *)(iVar15 + iVar2);
+    iVar13 = ((int)sVar14 >> 0x1f ^ (int)sVar14) - ((int)sVar14 >> 0x1f);
+    if ((int)*(short *)(iVar15 + iVar3) + (int)*psVar16 + (int)sVar1 <= iVar13) {
+      iVar13 = *(short *)(iVar15 + iVar4) + iVar13;
+      iVar13 = (*(short *)(iVar15 + iVar5) * iVar13 >> 0x10) + iVar13 >>
+               ((int)*(short *)(iVar15 + iVar6) & 0x3fU);
+      sVar14 = ((ushort)iVar13 ^ sVar14 >> 0xf) - (sVar14 >> 0xf);
+      *(short *)(iVar15 + (int)_Dst) = sVar14;
+      *(short *)(iVar15 + (int)_Dst_00) = *(short *)(iVar15 + iVar7) * sVar14;
+      if (iVar13 != 0) {
+        psVar12 = *(short **)(iVar8 + 0x14);
+        iVar9 = iVar10;
+      }
+    }
+    psVar16 = psVar12 + 1;
+    iVar15 = piVar11[2] * 2;
+    sVar14 = *(short *)(iVar15 + iVar2);
+    iVar13 = ((int)sVar14 >> 0x1f ^ (int)sVar14) - ((int)sVar14 >> 0x1f);
+    if ((int)*(short *)(iVar15 + iVar3) + (int)*psVar12 + (int)sVar1 <= iVar13) {
+      iVar13 = *(short *)(iVar15 + iVar4) + iVar13;
+      iVar13 = (*(short *)(iVar15 + iVar5) * iVar13 >> 0x10) + iVar13 >>
+               ((int)*(short *)(iVar15 + iVar6) & 0x3fU);
+      sVar14 = ((ushort)iVar13 ^ sVar14 >> 0xf) - (sVar14 >> 0xf);
+      *(short *)(iVar15 + (int)_Dst) = sVar14;
+      *(short *)(iVar15 + (int)_Dst_00) = *(short *)(iVar15 + iVar7) * sVar14;
+      if (iVar13 != 0) {
+        psVar16 = *(short **)(iVar8 + 0x14);
+        iVar9 = iVar10 + 1;
+      }
+    }
+    piVar11 = piVar11 + 4;
+    iVar15 = iVar10 + 2;
+    iVar10 = iVar10 + 4;
+  } while (iVar15 < 0x10);
+  param_2[0xc] = iVar9 + 1;
+  return;
 }
 
 
@@ -195,13 +299,63 @@ void vp8_strict_quantize_b(undefined8 param_1,undefined4 *param_2)
 }
 
 
+// 082B6A530  vp8_quantize_mby  (WebM_atvi_opt/vpx/vp8/encoder/quantize.c:283)
+
+void vp8_quantize_mby(void)
+
+{
+  bool bVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  longlong lVar5;
+  
+  iVar2 = FUN_82c7e520();
+  if ((**(int **)(iVar2 + 0x1c70) == 4) || (bVar1 = true, **(int **)(iVar2 + 0x1c70) == 9)) {
+    bVar1 = false;
+  }
+  iVar3 = iVar2 + 0x640;
+  iVar4 = iVar2 + 0x162c;
+  lVar5 = 0x10;
+  do {
+    (**(code **)(iVar2 + 0xbfd0))(iVar3,iVar4);
+    lVar5 = lVar5 + -1;
+    iVar4 = iVar4 + 0x3c;
+    iVar3 = iVar3 + 0x30;
+  } while (lVar5 != 0);
+  if (bVar1) {
+    (**(code **)(iVar2 + 0xbfd0))(iVar2 + 0xac0,iVar2 + 0x1bcc);
+  }
+  return;
+}
+
+
 // 082B6A5C0  vp8_quantize_mb  (WebM_atvi_opt/vpx/vp8/encoder/quantize.c:296)
 
 void vp8_quantize_mb(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  longlong lVar2;
+  int iVar3;
+  int iVar4;
+  
+  iVar1 = FUN_82c7e528();
+  if ((**(int **)(iVar1 + 0x1c70) == 4) || (lVar2 = 1, **(int **)(iVar1 + 0x1c70) == 9)) {
+    lVar2 = 0;
+  }
+  lVar2 = lVar2 + 0x18;
+  if (lVar2 != 0) {
+    iVar3 = iVar1 + 0x640;
+    iVar4 = iVar1 + 0x162c;
+    do {
+      (**(code **)(iVar1 + 0xbfd0))(iVar3,iVar4);
+      lVar2 = lVar2 + -1;
+      iVar4 = iVar4 + 0x3c;
+      iVar3 = iVar3 + 0x30;
+    } while (lVar2 != 0);
+  }
+  return;
 }
 
 
@@ -210,7 +364,21 @@ void vp8_quantize_mb(void)
 void vp8_quantize_mbuv(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  longlong lVar4;
+  
+  iVar1 = FUN_82c7e528();
+  iVar2 = iVar1 + 0x940;
+  iVar3 = iVar1 + 0x19ec;
+  lVar4 = 8;
+  do {
+    (**(code **)(iVar1 + 0xbfd0))(iVar2,iVar3);
+    lVar4 = lVar4 + -1;
+    iVar3 = iVar3 + 0x3c;
+    iVar2 = iVar2 + 0x30;
+  } while (lVar4 != 0);
+  return;
 }
 

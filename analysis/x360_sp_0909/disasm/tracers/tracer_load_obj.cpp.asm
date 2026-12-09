@@ -31,3 +31,32 @@ LAB_82882440:
 ; 082882468  Tracer_Register  (tracers/tracer_load_obj.cpp:282)
   082882468  7D8802A6             mfspr r12,LR
   08288246C  4820AB6D             bl 0x82a8cfd8
+  082882470  9421FF80             stwu r1,-0x80(r1)
+  082882474  7C7F1B78             or r31,r3,r3
+  082882478  2B030000             cmplwi cr6,r3,0x0
+  08288247C  409A004C             bne cr6,0x828824c8
+  082882480  3D608200             lis r11,-0x7e00
+  082882484  3D408200             lis r10,-0x7e00
+  082882488  3D20821D             lis r9,-0x7de3
+  08288248C  3BCB0BE0             addi r30,r11,0xbe0
+  082882490  3BAA0BDC             addi r29,r10,0xbdc
+  082882494  3B89CA88             subi r28,r9,0x3578
+  082882498  7FC7F378             or r7,r30,r30
+  08288249C  7FA6EB78             or r6,r29,r29
+  0828824A0  7F83E378             or r3,r28,r28
+  0828824A4  38A00000             li r5,0x0
+  0828824A8  3880011B             li r4,0x11b
+  0828824AC  4BECEC5D             bl 0x82751108
+  0828824B0  7FC7F378             or r7,r30,r30
+  0828824B4  7FA6EB78             or r6,r29,r29
+  0828824B8  7F83E378             or r3,r28,r28
+  0828824BC  38A00000             li r5,0x0
+  0828824C0  3880010E             li r4,0x10e
+  0828824C4  4BECEC45             bl 0x82751108
+LAB_828824c8:
+  0828824C8  38A00001             li r5,0x1
+  0828824CC  7FE4FB78             or r4,r31,r31
+  0828824D0  3860002C             li r3,0x2c
+  0828824D4  4BC1FE8D             bl 0x824a2360
+  0828824D8  38210080             addi r1,r1,0x80
+  0828824DC  4820AB4C             b 0x82a8d028

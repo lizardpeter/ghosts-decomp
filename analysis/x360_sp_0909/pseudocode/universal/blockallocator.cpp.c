@@ -83,38 +83,212 @@ void Validate(void)
 void BlockMemMan_Init(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int *piVar1;
+  int *piVar2;
+  int iVar3;
+  
+  piVar2 = (int *)FUN_82a8cfdc();
+  if (piVar2 == (int *)0x0) {
+    MyAssertHandler(0xffffffff8218ef48,0xb5,0,0xffffffff82000bdc,0xffffffff8218ef38);
+  }
+  if (piVar2[1] == 0) {
+    MyAssertHandler(0xffffffff8218ef48,0xb6,0,0xffffffff82000bdc,0xffffffff8218ef28);
+  }
+  iVar3 = piVar2[1] + *piVar2;
+  *(undefined4 *)(iVar3 + -0xc) = 0;
+  *(undefined4 *)(iVar3 + -8) = 0;
+  *(undefined4 *)(iVar3 + -4) = 0;
+  piVar1 = (int *)piVar2[1];
+  *piVar1 = *piVar2 + -0xc;
+  piVar1[1] = *piVar2 + -0xc;
+  piVar1[2] = *piVar2 + -0xc;
+  return;
 }
 
 
 // 082755FF8  BlockMemMan_Allocate  (universal/blockallocator.cpp:205)
 
-void BlockMemMan_Allocate(void)
+uint * BlockMemMan_Allocate(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  uint uVar1;
+  int *piVar2;
+  uint *puVar3;
+  uint *puVar4;
+  int iVar5;
+  uint uVar6;
+  uint uVar7;
+  uint *puVar8;
+  int iVar9;
+  uint *puVar10;
+  
+  iVar5 = FUN_82a8cfd8();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8218ef48,0xd6,0,0xffffffff82000bdc,0xffffffff8218ef38);
+  }
+  if (iVar5 == 0) {
+    MyAssertHandler(0xffffffff8218ef48,0xd7,0,0xffffffff82000bdc,0xffffffff8218efa0);
+  }
+  piVar2 = (int *)param_2;
+  if (piVar2[1] == 0) {
+    MyAssertHandler(0xffffffff8218ef48,0xd8,0,0xffffffff82000bdc,0xffffffff8218ef28);
+  }
+  iVar9 = piVar2[1] + *piVar2;
+  uVar6 = (iVar5 + 3U & 0xfffffffc) + 4;
+  puVar8 = (uint *)(iVar9 + -0xc);
+  puVar10 = (uint *)(*(int *)(iVar9 + -8) + piVar2[1]);
+  while( true ) {
+    if (puVar10 == puVar8) {
+      return (uint *)0x0;
+    }
+    if (uVar6 <= puVar10[2]) break;
+    puVar10 = (uint *)(puVar10[1] + piVar2[1]);
+  }
+  if (puVar10 == puVar8) {
+    return (uint *)0x0;
+  }
+  iVar5 = piVar2[1];
+  *(uint *)(*puVar10 + iVar5 + 4) = puVar10[1];
+  *(uint *)(iVar5 + puVar10[1]) = *puVar10;
+  uVar7 = puVar10[2] - uVar6;
+  if (0xb < uVar7) {
+    iVar5 = piVar2[1];
+    puVar3 = (uint *)((int)puVar10 + uVar6);
+    uVar1 = *(uint *)(iVar9 + -8);
+    while ((puVar4 = (uint *)(uVar1 + iVar5), puVar4 != puVar8 && (puVar4[2] < uVar7))) {
+      uVar1 = puVar4[1];
+    }
+    puVar3[1] = (int)puVar4 - iVar5;
+    *puVar3 = *puVar4;
+    *(int *)(iVar5 + *puVar4 + 4) = (int)puVar3 - iVar5;
+    *puVar4 = (int)puVar3 - iVar5;
+    puVar3[2] = uVar7;
+    *puVar10 = uVar6;
+    return puVar10 + 1;
+  }
+  *puVar10 = puVar10[2];
+  return puVar10 + 1;
 }
 
 
 // 082756198  BlockMemMan_Free  (universal/blockallocator.cpp:279)
 
-void BlockMemMan_Free(void)
+void BlockMemMan_Free(undefined8 param_1,int *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  int *piVar1;
+  int iVar2;
+  int iVar3;
+  uint uVar4;
+  bool bVar5;
+  int *piVar6;
+  int *piVar7;
+  int *piVar8;
+  int *piVar9;
+  int *piVar10;
+  
+  piVar6 = (int *)FUN_82a8cfd0();
+  if (piVar6 == (int *)0x0) {
+    MyAssertHandler(0xffffffff8218ef48,0x122,0,0xffffffff82000bdc,0xffffffff8218efc8);
+  }
+  piVar1 = (int *)param_2[1];
+  iVar2 = *param_2;
+  piVar10 = (int *)((int)piVar1 + iVar2 + -0xc);
+  if ((piVar6 < piVar1) || (bVar5 = false, piVar10 <= piVar6)) {
+    bVar5 = true;
+  }
+  if (bVar5) {
+    MyAssertHandler(0xffffffff8218ef48,0x128,0,0xffffffff82000bdc,0xffffffff8218efbc);
+  }
+  else {
+    piVar7 = piVar6 + -1;
+    iVar3 = param_2[1];
+    uVar4 = piVar6[-1];
+    piVar9 = (int *)(iVar3 + *(int *)((int)piVar1 + iVar2 + -8));
+    for (piVar8 = piVar9; piVar8 != piVar10; piVar8 = (int *)(piVar8[1] + iVar3)) {
+      if ((int *)(piVar8[2] + (int)piVar8) == piVar7) {
+        if (piVar8 != piVar10) {
+          piVar8[2] = piVar8[2] + uVar4;
+          goto LAB_827562cc;
+        }
+        break;
+      }
+    }
+    for (; (piVar9 != piVar10 && ((uint)piVar9[2] < uVar4)); piVar9 = (int *)(piVar9[1] + iVar3)) {
+    }
+    *piVar6 = (int)piVar9 - iVar3;
+    *piVar7 = *piVar9;
+    *(int *)(*piVar9 + iVar3 + 4) = (int)piVar7 - iVar3;
+    *piVar9 = (int)piVar7 - iVar3;
+    piVar6[1] = uVar4;
+    piVar8 = piVar7;
+LAB_827562cc:
+    iVar3 = *(int *)((int)piVar1 + iVar2 + -8);
+    while (piVar6 = (int *)(param_2[1] + iVar3), piVar6 != piVar10) {
+      if (piVar6 == (int *)(piVar8[2] + (int)piVar8)) {
+        if (piVar6 != piVar10) {
+          piVar8[2] = piVar6[2] + piVar8[2];
+          iVar3 = param_2[1];
+          *(int *)(*piVar6 + iVar3 + 4) = piVar6[1];
+          *(int *)(piVar6[1] + iVar3) = *piVar6;
+        }
+        break;
+      }
+      iVar3 = piVar6[1];
+    }
+    piVar6 = (int *)(piVar8[1] + param_2[1]);
+    if ((piVar6 != piVar10) && ((uint)piVar6[2] < (uint)piVar8[2])) {
+      iVar3 = param_2[1];
+      *(int *)(*piVar8 + iVar3 + 4) = piVar8[1];
+      *(int *)(iVar3 + piVar8[1]) = *piVar8;
+      piVar6 = (int *)(*(int *)((int)piVar1 + iVar2 + -8) + param_2[1]);
+      if (piVar6 != piVar10) {
+        do {
+          if ((uint)piVar8[2] <= (uint)piVar6[2]) break;
+          piVar6 = (int *)(piVar6[1] + param_2[1]);
+        } while (piVar6 != piVar10);
+      }
+      iVar2 = param_2[1];
+      piVar8[1] = (int)piVar6 - iVar2;
+      *piVar8 = *piVar6;
+      *(int *)(*piVar6 + iVar2 + 4) = (int)piVar8 - iVar2;
+      *piVar6 = (int)piVar8 - iVar2;
+    }
+  }
+  return;
 }
 
 
 // 0827563F8  BlockMemMan_GetFreeRemaining  (universal/blockallocator.cpp:363)
 
-void BlockMemMan_GetFreeRemaining(void)
+longlong BlockMemMan_GetFreeRemaining(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  uint *puVar1;
+  int *piVar3;
+  longlong lVar2;
+  int iVar4;
+  int iVar5;
+  
+  piVar3 = (int *)FUN_82a8cfdc();
+  if (piVar3 == (int *)0x0) {
+    MyAssertHandler(0xffffffff8218ef48,0x170,0,0xffffffff82000bdc,0xffffffff8218ef38);
+  }
+  if (piVar3[1] == 0) {
+    MyAssertHandler(0xffffffff8218ef48,0x171,0,0xffffffff82000bdc,0xffffffff8218ef28);
+  }
+  lVar2 = 0;
+  iVar4 = piVar3[1] + *piVar3;
+  iVar5 = iVar4 + -0xc;
+  iVar4 = *(int *)(iVar4 + -8) + piVar3[1];
+  if (iVar4 != iVar5) {
+    do {
+      puVar1 = (uint *)(iVar4 + 8);
+      iVar4 = *(int *)(iVar4 + 4) + piVar3[1];
+      lVar2 = (ulonglong)*puVar1 + lVar2;
+    } while (iVar4 != iVar5);
+  }
+  return lVar2;
 }
 
 
@@ -123,8 +297,33 @@ void BlockMemMan_GetFreeRemaining(void)
 void BlockMemMan_GetlargestFree(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int *piVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  
+  piVar1 = (int *)FUN_82a8cfdc();
+  if (piVar1 == (int *)0x0) {
+    MyAssertHandler(0xffffffff8218ef48,0x18a,0,0xffffffff82000bdc,0xffffffff8218ef38);
+  }
+  if (piVar1[1] == 0) {
+    MyAssertHandler(0xffffffff8218ef48,0x18b,0,0xffffffff82000bdc,0xffffffff8218ef28);
+  }
+  iVar2 = 0;
+  iVar4 = piVar1[1] + *piVar1;
+  iVar3 = iVar4 + -0xc;
+  iVar4 = *(int *)(iVar4 + -8) + piVar1[1];
+  if (iVar4 != iVar3) {
+    do {
+      iVar5 = *(int *)(iVar4 + 8) + -4;
+      if (iVar2 < iVar5) {
+        iVar2 = iVar5;
+      }
+      iVar4 = *(int *)(iVar4 + 4) + piVar1[1];
+    } while (iVar4 != iVar3);
+  }
+  return;
 }
 
 
@@ -133,7 +332,28 @@ void BlockMemMan_GetlargestFree(void)
 void BlockMemMan_GetSmallestFree(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar1;
+  int *piVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  
+  piVar2 = (int *)FUN_82a8cfdc();
+  if (piVar2 == (int *)0x0) {
+    MyAssertHandler(0xffffffff8218ef48,0x1a7,0,0xffffffff82000bdc,0xffffffff8218ef38);
+  }
+  if (piVar2[1] == 0) {
+    MyAssertHandler(0xffffffff8218ef48,0x1a8,0,0xffffffff82000bdc,0xffffffff8218ef28);
+  }
+  iVar3 = *piVar2;
+  iVar4 = iVar3 + piVar2[1];
+  for (iVar1 = *(int *)(iVar4 + -8); iVar1 = iVar1 + piVar2[1], iVar1 != iVar4 + -0xc;
+      iVar1 = *(int *)(iVar1 + 4)) {
+    iVar5 = *(int *)(iVar1 + 8) + -4;
+    if ((iVar5 < iVar3) && (0 < iVar5)) {
+      iVar3 = iVar5;
+    }
+  }
+  return;
 }
 

@@ -707,6 +707,119 @@ LAB_82c10ec8:
 ; 082C10B60  LEAPFX::CAudioSRC::Process  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/effects/src_fast.cpp:658)
   082C10B60  7D8802A6             mfspr r12,LR
   082C10B64  4806D9C5             bl 0x82c7e528
+  082C10B68  DBE1FFD0             stfd f31,-0x30(r1)
+  082C10B6C  9421FF40             stwu r1,-0xc0(r1)
+  082C10B70  81650004             lwz r11,0x4(r5)
+  082C10B74  7C7F1B78             or r31,r3,r3
+  082C10B78  81030040             lwz r8,0x40(r3)
+  082C10B7C  7CBD2B78             or r29,r5,r5
+  082C10B80  7CFC3B78             or r28,r7,r7
+  082C10B84  2B0B0001             cmplwi cr6,r11,0x1
+  082C10B88  41980144             blt cr6,0x82c10ccc
+  082C10B8C  81450000             lwz r10,0x0(r5)
+  082C10B90  39630028             addi r11,r3,0x28
+  082C10B94  80E30038             lwz r7,0x38(r3)
+  082C10B98  3D208200             lis r9,-0x7e00
+  082C10B9C  3BC00001             li r30,0x1
+  082C10BA0  91430028             stw r10,0x28(r3)
+  082C10BA4  807C0000             lwz r3,0x0(r28)
+  082C10BA8  C3E91214             lfs f31,0x1214(r9)
+  082C10BAC  90E10050             stw r7,0x50(r1)
+  082C10BB0  C0010050             lfs f0,0x50(r1)
+  082C10BB4  FF00F800             fcmpu cr6,f0,f31
+  082C10BB8  907F002C             stw r3,0x2c(r31)
+  082C10BBC  409A00C4             bne cr6,0x82c10c80
+  082C10BC0  813F003C             lwz r9,0x3c(r31)
+  082C10BC4  2F090007             cmpwi cr6,r9,0x7
+  082C10BC8  419A0054             beq cr6,0x82c10c1c
+  082C10BCC  80FF0048             lwz r7,0x48(r31)
+  082C10BD0  39400000             li r10,0x0
+  082C10BD4  816B0000             lwz r11,0x0(r11)
+  082C10BD8  38C10050             addi r6,r1,0x50
+  082C10BDC  90610064             stw r3,0x64(r1)
+  082C10BE0  D3E10050             stfs f31,0x50(r1)
+  082C10BE4  90C10068             stw r6,0x68(r1)
+  082C10BE8  38610060             addi r3,r1,0x60
+  082C10BEC  9141006C             stw r10,0x6c(r1)
+  082C10BF0  91210070             stw r9,0x70(r1)
+  082C10BF4  91610060             stw r11,0x60(r1)
+  082C10BF8  91010074             stw r8,0x74(r1)
+  082C10BFC  90E10078             stw r7,0x78(r1)
+  082C10C00  90E1007C             stw r7,0x7c(r1)
+  082C10C04  91410080             stw r10,0x80(r1)
+  082C10C08  93C10084             stw r30,0x84(r1)
+  082C10C0C  817F0054             lwz r11,0x54(r31)
+  082C10C10  7D6903A6             mtspr CTR,r11
+  082C10C14  4E800421             bctrl
+  082C10C18  48000010             b 0x82c10c28
+LAB_82c10c1c:
+  082C10C1C  5505103A             rlwinm r5,r8,0x2,0x0,0x1d
+  082C10C20  808B0000             lwz r4,0x0(r11)
+  082C10C24  4BFC9035             bl 0x82bd9c58
+LAB_82c10c28:
+  082C10C28  815F0044             lwz r10,0x44(r31)
+  082C10C2C  2B0A0000             cmplwi cr6,r10,0x0
+  082C10C30  419A0094             beq cr6,0x82c10cc4
+  082C10C34  813F0048             lwz r9,0x48(r31)
+  082C10C38  817F002C             lwz r11,0x2c(r31)
+  082C10C3C  7D495050             subf r10,r9,r10
+  082C10C40  807F0030             lwz r3,0x30(r31)
+  082C10C44  5525103A             rlwinm r5,r9,0x2,0x0,0x1d
+  082C10C48  554A103A             rlwinm r10,r10,0x2,0x0,0x1d
+  082C10C4C  7C8A5A14             add r4,r10,r11
+  082C10C50  4806DF01             bl 0x82c7eb50
+  082C10C54  813F0048             lwz r9,0x48(r31)
+  082C10C58  811F0044             lwz r8,0x44(r31)
+  082C10C5C  5525103A             rlwinm r5,r9,0x2,0x0,0x1d
+  082C10C60  815F002C             lwz r10,0x2c(r31)
+  082C10C64  7D294050             subf r9,r9,r8
+  082C10C68  817F0030             lwz r11,0x30(r31)
+  082C10C6C  5529103A             rlwinm r9,r9,0x2,0x0,0x1d
+  082C10C70  7C655A14             add r3,r5,r11
+  082C10C74  7C895214             add r4,r9,r10
+  082C10C78  4806DED9             bl 0x82c7eb50
+  082C10C7C  48000048             b 0x82c10cc4
+LAB_82c10c80:
+  082C10C80  815F0050             lwz r10,0x50(r31)
+  082C10C84  7D635B78             or r3,r11,r11
+  082C10C88  7D4903A6             mtspr CTR,r10
+  082C10C8C  4E800421             bctrl
+  082C10C90  C01F005C             lfs f0,0x5c(r31)
+  082C10C94  FF00F800             fcmpu cr6,f0,f31
+  082C10C98  409A002C             bne cr6,0x82c10cc4
+  082C10C9C  C01F0060             lfs f0,0x60(r31)
+  082C10CA0  FF00F800             fcmpu cr6,f0,f31
+  082C10CA4  409A0020             bne cr6,0x82c10cc4
+  082C10CA8  3D608200             lis r11,-0x7e00
+  082C10CAC  39400000             li r10,0x0
+  082C10CB0  915F004C             stw r10,0x4c(r31)
+  082C10CB4  C00B12C4             lfs f0,0x12c4(r11)
+  082C10CB8  D0010050             stfs f0,0x50(r1)
+  082C10CBC  81610050             lwz r11,0x50(r1)
+  082C10CC0  917F0034             stw r11,0x34(r31)
+LAB_82c10cc4:
+  082C10CC4  93DF0068             stw r30,0x68(r31)
+  082C10CC8  48000024             b 0x82c10cec
+LAB_82c10ccc:
+  082C10CCC  817F0068             lwz r11,0x68(r31)
+  082C10CD0  2F0B0000             cmpwi cr6,r11,0x0
+  082C10CD4  419A0018             beq cr6,0x82c10cec
+  082C10CD8  817F0000             lwz r11,0x0(r31)
+  082C10CDC  7FE3FB78             or r3,r31,r31
+  082C10CE0  816B001C             lwz r11,0x1c(r11)
+  082C10CE4  7D6903A6             mtspr CTR,r11
+  082C10CE8  4E800421             bctrl
+LAB_82c10cec:
+  082C10CEC  815F0048             lwz r10,0x48(r31)
+  082C10CF0  817F0044             lwz r11,0x44(r31)
+  082C10CF4  0CCA0000             twllei r10,0x0
+  082C10CF8  7D6B5396             divwu r11,r11,r10
+  082C10CFC  917C0008             stw r11,0x8(r28)
+  082C10D00  817D0004             lwz r11,0x4(r29)
+  082C10D04  917C0004             stw r11,0x4(r28)
+  082C10D08  382100C0             addi r1,r1,0xc0
+  082C10D0C  CBE1FFD0             lfd f31,-0x30(r1)
+  082C10D10  4806D868             b 0x82c7e578
 
 ; 082C10D18  LEAPFX::CAudioSRC::IsInputFormatSupported  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/effects/src_fast.cpp:772)
   082C10D18  38600000             li r3,0x0
@@ -719,6 +832,41 @@ LAB_82c10ec8:
 ; 082C10D28  operator_delete  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/shared/memhlp.h:889)
   082C10D28  7D8802A6             mfspr r12,LR
   082C10D2C  4806D7F9             bl 0x82c7e524
+  082C10D30  9421FF80             stwu r1,-0x80(r1)
+  082C10D34  8163FFFC             lwz r11,-0x4(r3)
+  082C10D38  3D4084DA             lis r10,-0x7b26
+  082C10D3C  8363FFF8             lwz r27,-0x8(r3)
+  082C10D40  7FCB1850             subf r30,r11,r3
+  082C10D44  3BEA6CB0             addi r31,r10,0x6cb0
+  082C10D48  3BBEFFF8             subi r29,r30,0x8
+  082C10D4C  387F0054             addi r3,r31,0x54
+  082C10D50  817EFFF8             lwz r11,-0x8(r30)
+  082C10D54  816B0004             lwz r11,0x4(r11)
+  082C10D58  3B8BFFF8             subi r28,r11,0x8
+  082C10D5C  480A87A1             bl 0x82cb94fc
+  082C10D60  815EFFF8             lwz r10,-0x8(r30)
+  082C10D64  39600001             li r11,0x1
+  082C10D68  387F0054             addi r3,r31,0x54
+  082C10D6C  812A0000             lwz r9,0x0(r10)
+  082C10D70  810A0004             lwz r8,0x4(r10)
+  082C10D74  7D29E850             subf r9,r9,r29
+  082C10D78  80EA0008             lwz r7,0x8(r10)
+  082C10D7C  0CC80000             twllei r8,0x0
+  082C10D80  7D294396             divwu r9,r9,r8
+  082C10D84  7D6B4830             slw r11,r11,r9
+  082C10D88  7D6B3A78             xor r11,r11,r7
+  082C10D8C  916A0008             stw r11,0x8(r10)
+  082C10D90  480A875D             bl 0x82cb94ec
+  082C10D94  813F0010             lwz r9,0x10(r31)
+  082C10D98  576A147A             rlwinm r10,r27,0x2,0x11,0x1d
+  082C10D9C  397F0014             addi r11,r31,0x14
+  082C10DA0  7D3C4850             subf r9,r28,r9
+  082C10DA4  913F0010             stw r9,0x10(r31)
+  082C10DA8  7D2A582E             lwzx r9,r10,r11
+  082C10DAC  7D3C4850             subf r9,r28,r9
+  082C10DB0  7D2A592E             stwx r9,r10,r11
+  082C10DB4  38210080             addi r1,r1,0x80
+  082C10DB8  4806D7BC             b 0x82c7e574
 
 ; 082C10FA8  [thunk]:LEAPFX::CAudioSRC::AddRef`adjustor{32}'  (line unknown)
   082C10FA8  3863FFE0             subi r3,r3,0x20

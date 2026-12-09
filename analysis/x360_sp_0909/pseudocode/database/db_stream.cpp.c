@@ -43,8 +43,39 @@ void DB_SetStreamIndex(int param_1)
 void DB_PushStreamPos(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  bool bVar1;
+  uint uVar2;
+  uint uVar3;
+  ulonglong uVar4;
+  ulonglong uVar5;
+  
+  uVar3 = FUN_82a8cfd4();
+  if (6 < uVar3) {
+    MyAssertHandler(0xffffffff82053ca0,0x3d,0,0xffffffff82000bdc,0xffffffff82053c74);
+  }
+  if (6 < DAT_83518184) {
+    MyAssertHandler(0xffffffff82053ca0,0x3e,0,0xffffffff82000bdc,0xffffffff82053c40);
+  }
+  uVar5 = (ulonglong)DAT_83517f64;
+  if (0x3f < uVar5) {
+    MyAssertHandler(0xffffffff82053ca0,0x3f,0,0xffffffff82000bdc,0xffffffff82053c08);
+    uVar5 = (ulonglong)DAT_83517f64;
+  }
+  uVar2 = DAT_83518184;
+  uVar4 = uVar5 + 1;
+  DAT_83517f64 = (uint)uVar4;
+  bVar1 = uVar3 == DAT_83518184;
+  *(uint *)(&DAT_83517f6c + (int)(uVar5 << 3)) = DAT_83518184;
+  if (bVar1) {
+    *(undefined4 *)(&DAT_83517f60 + (int)((uVar4 & 0xffffffff) << 3)) = DAT_8351818c;
+  }
+  else {
+    DAT_83518184 = uVar3;
+    (&DAT_83518168)[uVar2] = DAT_8351818c;
+    DAT_8351818c = (&DAT_83518168)[uVar3];
+    *(undefined4 *)(&DAT_83517f60 + (int)((uVar4 & 0xffffffff) << 3)) = DAT_8351818c;
+  }
+  return;
 }
 
 
@@ -53,17 +84,59 @@ void DB_PushStreamPos(void)
 void DB_PopStreamPos(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  uint *puVar2;
+  ulonglong uVar3;
+  
   FUN_82a8cfd8();
+  uVar3 = (ulonglong)DAT_83517f64;
+  if (uVar3 == 0) {
+    MyAssertHandler(0xffffffff82053ca0,0x52,0,0xffffffff82053d30,0xffffffff82053d54);
+    uVar3 = (ulonglong)DAT_83517f64;
+  }
+  uVar3 = uVar3 - 1;
+  DAT_83517f64 = (uint)uVar3;
+  if (DAT_83518184 == 0) {
+    if (DAT_8351818c < *(uint *)(&DAT_83517f68 + (int)((uVar3 & 0xffffffff) << 3))) {
+      MyAssertHandler(0xffffffff82053ca0,0x67,0,0xffffffff82000bdc,0xffffffff82053cf4);
+      uVar3 = (ulonglong)DAT_83517f64;
+    }
+    DAT_8351818c = *(uint *)(&DAT_83517f68 + (int)((uVar3 & 0xffffffff) << 3));
+    DB_ClearedTempStream();
+    uVar3 = (ulonglong)DAT_83517f64;
+  }
+  iVar1 = *(int *)(&DAT_83517f6c + (int)((uVar3 & 0xffffffff) << 3));
+  if (iVar1 != DAT_83518184) {
+    puVar2 = &DAT_83518168 + DAT_83518184;
+    DAT_83518184 = iVar1;
+    *puVar2 = DAT_8351818c;
+    DAT_8351818c = (&DAT_83518168)[iVar1];
+  }
+  return;
 }
 
 
 // 0824A6E40  DB_InsertPointer  (database/db_stream.cpp:118)
 
-void DB_InsertPointer(void)
+uint DB_InsertPointer(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  uint uVar1;
+  int *piVar2;
+  
   FUN_82a8cfd8();
+  DB_PushStreamPos(3);
+  uVar1 = DAT_8351818c + 3 & 0xfffffffc;
+  DAT_8351818c = uVar1;
+  if (uVar1 == 0) {
+    MyAssertHandler(0xffffffff82053bb8,0x38,0,0xffffffff82000bdc,0xffffffff82053ba8);
+  }
+  piVar2 = (int *)(DAT_83518184 * 8 + DAT_83518188);
+  if ((uint)(piVar2[1] + *piVar2) < DAT_8351818c + 4) {
+    MyAssertHandler(0xffffffff82053bb8,0x3a,0,0xffffffff82000bdc,0xffffffff82053b30);
+  }
+  DAT_8351818c = DAT_8351818c + 4;
+  DB_PopStreamPos();
+  return uVar1;
 }
 

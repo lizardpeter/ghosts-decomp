@@ -26,10 +26,23 @@ void bdGroupCount__serialize(int param_1,undefined8 param_2)
 
 // 082A6BD08  bdGroupCount::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdGroup/bdGroupCount.cpp:24)
 
-void bdGroupCount__deserialize(void)
+undefined8 bdGroupCount__deserialize(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  longlong lVar1;
+  char cVar2;
+  undefined8 uVar3;
+  
+  lVar1 = FUN_82a8cfdc();
+  cVar2 = bdByteBuffer__readUInt32(*(undefined4 *)param_2,lVar1 + 4);
+  if (cVar2 != '\0') {
+    cVar2 = bdByteBuffer__readUInt32(*(undefined4 *)param_2,lVar1 + 8);
+    uVar3 = 1;
+    if (cVar2 != '\0') goto LAB_82a6bd60;
+  }
+  uVar3 = 0;
+LAB_82a6bd60:
+  bdReference<bdRemoteTask>___bdReference<bdRemoteTask>(param_2);
+  return uVar3;
 }
 

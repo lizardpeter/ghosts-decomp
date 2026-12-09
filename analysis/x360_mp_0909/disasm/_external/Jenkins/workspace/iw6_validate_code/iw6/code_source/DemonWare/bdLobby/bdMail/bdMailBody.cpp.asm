@@ -30,6 +30,32 @@
 ; 082C60080  bdMailBody::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdMail/bdMailBody.cpp:31)
   082C60080  7D8802A6             mfspr r12,LR
   082C60084  4801E4A9             bl 0x82c7e52c
+  082C60088  3BE1FF90             subi r31,r1,0x70
+  082C6008C  9421FF90             stwu r1,-0x70(r1)
+  082C60090  7C7E1B78             or r30,r3,r3
+  082C60094  909F008C             stw r4,0x8c(r31)
+  082C60098  7C9D2378             or r29,r4,r4
+  082C6009C  38830010             addi r4,r3,0x10
+  082C600A0  807D0000             lwz r3,0x0(r29)
+  082C600A4  4BFEDDF5             bl 0x82c4de98
+  082C600A8  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082C600AC  41820020             beq 0x82c600cc
+  082C600B0  38BE0008             addi r5,r30,0x8
+  082C600B4  807D0000             lwz r3,0x0(r29)
+  082C600B8  809E0004             lwz r4,0x4(r30)
+  082C600BC  4BFEDF45             bl 0x82c4e000
+  082C600C0  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082C600C4  39600001             li r11,0x1
+  082C600C8  40820008             bne 0x82c600d0
+LAB_82c600cc:
+  082C600CC  39600000             li r11,0x0
+LAB_82c600d0:
+  082C600D0  557E063E             rlwinm r30,r11,0x0,0x18,0x1f
+  082C600D4  7FA3EB78             or r3,r29,r29
+  082C600D8  4B6F0A61             bl 0x82350b38
+  082C600DC  7FC3F378             or r3,r30,r30
+  082C600E0  383F0070             addi r1,r31,0x70
+  082C600E4  4801E498             b 0x82c7e57c
 
 ; 082C60018  bdMailBody::sizeOf  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdMail/bdMailBody.cpp:38)
   082C60018  38600018             li r3,0x18

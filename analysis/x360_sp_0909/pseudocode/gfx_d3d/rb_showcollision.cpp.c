@@ -12,11 +12,85 @@ void TRACK_rb_showcollision(void)
 
 // 082960680  BuildFrustumPlanes  (gfx_d3d/rb_showcollision.cpp:60)
 
-void BuildFrustumPlanes(void)
+void BuildFrustumPlanes(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  float *pfVar4;
+  int iVar5;
+  undefined8 *puVar6;
+  undefined1 uVar7;
+  float *pfVar8;
+  longlong lVar9;
+  longlong lVar10;
+  double dVar11;
+  double dVar12;
+  float local_e0;
+  float local_dc;
+  float local_d8 [2];
+  undefined1 local_d0 [48];
+  undefined1 auStack_a0 [16];
+  undefined1 local_90 [8];
+  float local_88 [34];
+  
+  iVar5 = FUN_82a8cfd8();
+  if (iVar5 == 0) {
+    MyAssertHandler(0xffffffff822082d0,0x42,0,0xffffffff82000bdc,0xffffffff821e383c);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff822082d0,0x43,0,0xffffffff82000bdc,0xffffffff8209fc94);
+  }
+  pfVar8 = local_d8;
+  puVar6 = (undefined8 *)(iVar5 + 0x78);
+  lVar10 = 8;
+  do {
+    puVar6 = puVar6 + 1;
+    pfVar8 = pfVar8 + 2;
+    *(undefined8 *)pfVar8 = *puVar6;
+    lVar10 = lVar10 + -1;
+  } while (lVar10 != 0);
+  local_e0 = -*(float *)(iVar5 + 0x100);
+  local_dc = -*(float *)(iVar5 + 0x104);
+  local_d8[0] = -*(float *)(iVar5 + 0x108);
+  dVar12 = 1.0;
+  local_d8[1] = 1.0;
+  MatrixTransformVector44(&local_e0,iVar5 + 0x80,auStack_a0);
+  R_FrustumClipPlanes(local_d0,0xffffffff82208260,5,local_90);
+  lVar9 = param_2 + 0xc;
+  pfVar8 = local_88;
+  lVar10 = 5;
+  dVar11 = -1.0;
+  do {
+    fVar1 = pfVar8[1];
+    fVar2 = pfVar8[-2];
+    fVar3 = *pfVar8;
+    pfVar4 = (float *)lVar9;
+    pfVar4[-2] = pfVar8[-1];
+    pfVar4[-3] = fVar2;
+    pfVar4[-1] = fVar3;
+    *pfVar4 = fVar1;
+    *pfVar4 = (float)((double)fVar1 * dVar11);
+    if ((double)fVar2 == dVar12) {
+      uVar7 = 0;
+    }
+    else if ((double)pfVar4[-2] == dVar12) {
+      uVar7 = 1;
+    }
+    else {
+      uVar7 = 2;
+      if ((double)pfVar4[-1] != dVar12) {
+        uVar7 = 3;
+      }
+    }
+    *(undefined1 *)(pfVar4 + 1) = uVar7;
+    SetPlaneSignbits(lVar9 + -0xc);
+    lVar10 = lVar10 + -1;
+    pfVar8 = pfVar8 + 4;
+    lVar9 = lVar9 + 0x14;
+  } while (lVar10 != 0);
+  return;
 }
 
 
@@ -39,64 +113,62 @@ void RB_DrawCollisionPoly(undefined8 param_1,ulonglong param_2,undefined8 param_
   lVar3 = FUN_82a8cfc8();
   iVar4 = (int)lVar3;
   if (iVar4 < 3) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff822082d0,0x61,0,0xffffffff82000bdc,0xffffffff822082c0);
   }
-  if ((param_2 & 0xffffffff) != 0) {
-    if ((*(int *)(DAT_845221a8 + 0x10) == 2) || (*(int *)(DAT_845221a8 + 0x10) == 0)) {
-      R_ConvertColorToBytes(param_3,local_50);
-      RB_BeginSurface(DAT_845945b8,2,7);
-      uVar7 = lVar3 - 2;
-      RB_CheckTessOverflow(lVar3,uVar7 + (uVar7 & 0x7fffffff) * 2);
-      lVar8 = 0;
-      uVar5 = param_2;
-      if (0 < iVar4) {
-        do {
-          RB_SetPolyVert(uVar5,local_50[0],(ulonglong)DAT_847e760c + lVar8);
-          lVar8 = lVar8 + 1;
-          uVar5 = uVar5 + 0xc;
-        } while ((int)lVar8 < iVar4);
-      }
-      sVar6 = 2;
-      if (2 < iVar4) {
-        iVar1 = DAT_847e7608 << 1;
-        do {
-          *(short *)(&DAT_847e5e00 + iVar1) = (short)DAT_847e760c;
-          *(short *)(&DAT_847e5e02 + DAT_847e7608 * 2) = (short)DAT_847e760c + sVar6;
-          sVar2 = (short)DAT_847e760c + sVar6;
-          sVar6 = sVar6 + 1;
-          *(short *)(&DAT_847e5e04 + DAT_847e7608 * 2) = sVar2 + -1;
-          DAT_847e7608 = DAT_847e7608 + 3;
-          iVar1 = DAT_847e7608 * 2;
-          uVar7 = uVar7 - 1;
-        } while (uVar7 != 0);
-      }
-      DAT_847e760c = DAT_847e760c + iVar4;
-      RB_EndTessSurface();
-    }
-    if ((*(int *)(DAT_845221a8 + 0x10) == 1) || (*(int *)(DAT_845221a8 + 0x10) == 0)) {
-      R_ConvertColorToBytes(param_3,local_50);
-      uVar5 = 0;
-      if (0 < iVar4) {
-        lVar8 = ((lVar3 - 1U) + (lVar3 - 1U & 0x7fffffff) * 2 & 0x3fffffff) << 2;
-        lVar9 = 0;
-        do {
-          uVar5 = RB_AddDebugLine(lVar8 + param_2,lVar9 + param_2,local_50[0],
-                                  *(undefined1 *)(DAT_845221a4 + 0x10),uVar5,0x400,
-                                  0xffffffff847fc258);
-          lVar3 = lVar3 + -1;
-          lVar8 = lVar9;
-          lVar9 = lVar9 + 0xc;
-        } while (lVar3 != 0);
-      }
-      RB_EndDebugLines(*(undefined1 *)(DAT_845221a4 + 0x10),
-                       (longlong)((int)uVar5 >> 1) + (ulonglong)((int)uVar5 < 0 && (uVar5 & 1) != 0)
-                       ,0xffffffff847fc258);
-    }
-    return;
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff822082d0,0x62,0,0xffffffff82000bdc,0xffffffff82092910);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff822082d0,0x62,0,0xffffffff82000bdc,0xffffffff82092910);
+  if ((*(int *)(DAT_845221a8 + 0x10) == 2) || (*(int *)(DAT_845221a8 + 0x10) == 0)) {
+    R_ConvertColorToBytes(param_3,local_50);
+    RB_BeginSurface(DAT_845945b8,2,7);
+    uVar7 = lVar3 - 2;
+    RB_CheckTessOverflow(lVar3,uVar7 + (uVar7 & 0x7fffffff) * 2);
+    lVar8 = 0;
+    uVar5 = param_2;
+    if (0 < iVar4) {
+      do {
+        RB_SetPolyVert(uVar5,local_50[0],(ulonglong)DAT_847e760c + lVar8);
+        lVar8 = lVar8 + 1;
+        uVar5 = uVar5 + 0xc;
+      } while ((int)lVar8 < iVar4);
+    }
+    sVar6 = 2;
+    if (2 < iVar4) {
+      iVar1 = DAT_847e7608 << 1;
+      do {
+        *(short *)(&DAT_847e5e00 + iVar1) = (short)DAT_847e760c;
+        *(short *)(&DAT_847e5e02 + DAT_847e7608 * 2) = (short)DAT_847e760c + sVar6;
+        sVar2 = (short)DAT_847e760c + sVar6;
+        sVar6 = sVar6 + 1;
+        *(short *)(&DAT_847e5e04 + DAT_847e7608 * 2) = sVar2 + -1;
+        DAT_847e7608 = DAT_847e7608 + 3;
+        iVar1 = DAT_847e7608 * 2;
+        uVar7 = uVar7 - 1;
+      } while (uVar7 != 0);
+    }
+    DAT_847e760c = DAT_847e760c + iVar4;
+    RB_EndTessSurface();
+  }
+  if ((*(int *)(DAT_845221a8 + 0x10) == 1) || (*(int *)(DAT_845221a8 + 0x10) == 0)) {
+    R_ConvertColorToBytes(param_3,local_50);
+    uVar5 = 0;
+    if (0 < iVar4) {
+      lVar8 = ((lVar3 - 1U) + (lVar3 - 1U & 0x7fffffff) * 2 & 0x3fffffff) << 2;
+      lVar9 = 0;
+      do {
+        uVar5 = RB_AddDebugLine(lVar8 + param_2,lVar9 + param_2,local_50[0],
+                                *(undefined1 *)(DAT_845221a4 + 0x10),uVar5,0x400,0xffffffff847fc258)
+        ;
+        lVar3 = lVar3 + -1;
+        lVar8 = lVar9;
+        lVar9 = lVar9 + 0xc;
+      } while (lVar3 != 0);
+    }
+    RB_EndDebugLines(*(undefined1 *)(DAT_845221a4 + 0x10),
+                     (longlong)((int)uVar5 >> 1) + (ulonglong)((int)uVar5 < 0 && (uVar5 & 1) != 0),
+                     0xffffffff847fc258);
+  }
+  return;
 }
 
 
@@ -118,7 +190,6 @@ void RB_ShowCollision(ulonglong param_1)
   undefined1 local_1c;
   
   if ((param_1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff822082d0,0x92,0,0xffffffff82000bdc,0xffffffff821e383c);
   }
   if (*(int *)(DAT_845221b0 + 0x10) != 0) {

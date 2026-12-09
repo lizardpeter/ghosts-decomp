@@ -112,6 +112,24 @@ LAB_82ad0d18:
 ; 082AD0D38  R_AllocGlobalVariable  (gfx_d3d/r_utils.cpp:125)
   082AD0D38  7D8802A6             mfspr r12,LR
   082AD0D3C  481AD7F1             bl 0x82c7e52c
+  082AD0D40  9421FF90             stwu r1,-0x70(r1)
+  082AD0D44  7C7F1B78             or r31,r3,r3
+  082AD0D48  7C9E2378             or r30,r4,r4
+  082AD0D4C  4BE6804D             bl 0x82938d98
+  082AD0D50  7FE3FB78             or r3,r31,r31
+  082AD0D54  38A00004             li r5,0x4
+  082AD0D58  38800080             li r4,0x80
+  082AD0D5C  4BE689D5             bl 0x82939730
+  082AD0D60  7C7D1B78             or r29,r3,r3
+  082AD0D64  4BE680B5             bl 0x82938e18
+  082AD0D68  7FA3EB78             or r3,r29,r29
+  082AD0D6C  38C00012             li r6,0x12
+  082AD0D70  7FC5F378             or r5,r30,r30
+  082AD0D74  7FE4FB78             or r4,r31,r31
+  082AD0D78  4BCA32D1             bl 0x82774048
+  082AD0D7C  7FA3EB78             or r3,r29,r29
+  082AD0D80  38210070             addi r1,r1,0x70
+  082AD0D84  481AD7F8             b 0x82c7e57c
 
 ; 082AD0E88  R_CullPointAndRadius  (gfx_d3d/r_utils.cpp:163)
   082AD0E88  39400000             li r10,0x0
@@ -156,6 +174,55 @@ LAB_82ad0f04:
 ; 082AD0D88  R_LightEditTrace_SingleTriangle  (gfx_d3d/r_utils.cpp:197)
   082AD0D88  7D8802A6             mfspr r12,LR
   082AD0D8C  481AD7A1             bl 0x82c7e52c
+  082AD0D90  9421FF80             stwu r1,-0x80(r1)
+  082AD0D94  7D1F4378             or r31,r8,r8
+  082AD0D98  7D3E4B78             or r30,r9,r9
+  082AD0D9C  7D5D5378             or r29,r10,r10
+  082AD0DA0  39410058             addi r10,r1,0x58
+  082AD0DA4  39210054             addi r9,r1,0x54
+  082AD0DA8  39010050             addi r8,r1,0x50
+  082AD0DAC  4BC6AE25             bl 0x8273bbd0
+  082AD0DB0  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  082AD0DB4  2B0B0000             cmplwi cr6,r11,0x0
+  082AD0DB8  419A008C             beq cr6,0x82ad0e44
+  082AD0DBC  3D6084A8             lis r11,-0x7b58
+  082AD0DC0  C0010050             lfs f0,0x50(r1)
+  082AD0DC4  816BD7F0             lwz r11,-0x2810(r11)
+  082AD0DC8  C1AB0010             lfs f13,0x10(r11)
+  082AD0DCC  FF006800             fcmpu cr6,f0,f13
+  082AD0DD0  40990074             ble cr6,0x82ad0e44
+  082AD0DD4  816100D4             lwz r11,0xd4(r1)
+  082AD0DD8  C1AB0004             lfs f13,0x4(r11)
+  082AD0DDC  FF0D0000             fcmpu cr6,f13,f0
+  082AD0DE0  40990064             ble cr6,0x82ad0e44
+  082AD0DE4  D00B0004             stfs f0,0x4(r11)
+  082AD0DE8  3D408200             lis r10,-0x7e00
+  082AD0DEC  C17F0000             lfs f11,0x0(r31)
+  082AD0DF0  38600001             li r3,0x1
+  082AD0DF4  C15D0000             lfs f10,0x0(r29)
+  082AD0DF8  C0010054             lfs f0,0x54(r1)
+  082AD0DFC  C1A10058             lfs f13,0x58(r1)
+  082AD0E00  C18A1214             lfs f12,0x1214(r10)
+  082AD0E04  ED2C0028             fsubs f9,f12,f0
+  082AD0E08  C11E0000             lfs f8,0x0(r30)
+  082AD0E0C  ECE80032             fmuls f7,f8,f0
+  082AD0E10  ECC96828             fsubs f6,f9,f13
+  082AD0E14  ECAB39BA             fmadds f5,f11,f6,f7
+  082AD0E18  EC8A2B7A             fmadds f4,f10,f13,f5
+  082AD0E1C  D08B0008             stfs f4,0x8(r11)
+  082AD0E20  C07F0004             lfs f3,0x4(r31)
+  082AD0E24  C05D0004             lfs f2,0x4(r29)
+  082AD0E28  C03E0004             lfs f1,0x4(r30)
+  082AD0E2C  EC010032             fmuls f0,f1,f0
+  082AD0E30  ED8301BA             fmadds f12,f3,f6,f0
+  082AD0E34  ED62637A             fmadds f11,f2,f13,f12
+  082AD0E38  D16B000C             stfs f11,0xc(r11)
+  082AD0E3C  38210080             addi r1,r1,0x80
+  082AD0E40  481AD73C             b 0x82c7e57c
+LAB_82ad0e44:
+  082AD0E44  38600000             li r3,0x0
+  082AD0E48  38210080             addi r1,r1,0x80
+  082AD0E4C  481AD730             b 0x82c7e57c
 
 ; 082AD0F08  R_LightEditTrace_TriangleSurface  (gfx_d3d/r_utils.cpp:216)
   082AD0F08  7D8802A6             mfspr r12,LR

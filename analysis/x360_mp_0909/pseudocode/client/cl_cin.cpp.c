@@ -6,7 +6,6 @@ void CIN_PlayCinematic(undefined8 param_1,ulonglong param_2)
 
 {
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82069518,0x24,0,0xffffffff82000c0c,0xffffffff82000c10);
   }
   R_Cinematic_StartPlayback(param_2,0,0);
@@ -21,11 +20,27 @@ void CIN_PlayCinematic(undefined8 param_1,ulonglong param_2)
 
 // 082523B80  CIN_PlayMenuVideo  (client/cl_cin.cpp:50)
 
-void CIN_PlayMenuVideo(void)
+void CIN_PlayMenuVideo(undefined8 param_1,ulonglong param_2,undefined8 param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  ulonglong uVar1;
+  undefined8 uVar2;
+  
+  uVar1 = FUN_82c7e528();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82069518,0x33,0,0xffffffff82000c0c,0xffffffff82000c10);
+  }
+  if (1 < (uVar1 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff820694b8,0x54f,0,0xffffffff82000ff8,uVar1,2);
+  }
+  if ((&DAT_830d7764)[(int)uVar1 * 0x77] == 0) {
+    uVar2 = 1;
+    if ((param_4 & 2) != 0) {
+      uVar2 = 3;
+    }
+    R_Cinematic_StartPlayback(param_2,uVar2,param_3);
+  }
+  return;
 }
 
 
@@ -59,7 +74,6 @@ void CL_PlayAutoCinematic_f(void)
   
   uVar1 = Cmd_LocalClientNum();
   if (1 < (uVar1 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820694b8,0x54f,0,0xffffffff82000ff8,uVar1,2);
   }
   if ((&DAT_830d7764)[(int)uVar1 * 0x77] != 0xb) {
@@ -78,7 +92,6 @@ void CL_PlayUnskippableAutoCinematic_f(void)
   
   uVar1 = Cmd_LocalClientNum();
   if (1 < (uVar1 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820694b8,0x54f,0,0xffffffff82000ff8,uVar1,2);
   }
   if ((&DAT_830d7764)[(int)uVar1 * 0x77] != 0xb) {
@@ -96,6 +109,38 @@ void CL_PlayUnskippableCinematic_f(void)
 {
   CL_PlayCinematic_f();
   DAT_82d0a078 = 0;
+  return;
+}
+
+
+// 082523D68  CL_PlayMenuVideo_f  (client/cl_cin.cpp:117)
+
+void CL_PlayMenuVideo_f(void)
+
+{
+  char *pcVar2;
+  char *pcVar3;
+  undefined8 uVar1;
+  ulonglong uVar4;
+  
+  uVar4 = 1;
+  pcVar2 = (char *)Cmd_Argv(1);
+  pcVar3 = (char *)Cmd_Argv(2);
+  if ((pcVar2 == (char *)0x0) || (*pcVar2 == '\0')) {
+    Com_Printf(0,0xffffffff820695a4);
+  }
+  else {
+    if (pcVar3 != (char *)0x0) {
+      if (*pcVar3 == '1') {
+        uVar4 = 5;
+      }
+      if (*pcVar3 == '2') {
+        uVar4 = uVar4 | 2;
+      }
+    }
+    uVar1 = Cmd_LocalClientNum();
+    CIN_PlayMenuVideo(uVar1,pcVar2,3000,uVar4);
+  }
   return;
 }
 
@@ -128,7 +173,6 @@ void SCR_StopCinematic(ulonglong param_1)
   undefined8 uVar1;
   
   if (1 < (param_1 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820694b8,0x54f,0,0xffffffff82000ff8,param_1,2);
   }
   if ((&DAT_830d7764)[(int)param_1 * 0x77] != 1) {
@@ -191,8 +235,54 @@ void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)
 void CIN_PlayAttractModeMovie(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  char cVar1;
+  int iVar2;
+  undefined8 uVar3;
+  int iVar4;
+  char *pcVar5;
+  longlong lVar6;
+  undefined1 *puVar7;
+  undefined1 local_140 [8];
+  undefined1 auStack_138 [8];
+  undefined1 auStack_130 [304];
+  
   FUN_82c7e528();
+  LargeLocal__LargeLocal(&stack0x00000000 + -0x138,0x18000);
+  uVar3 = LargeLocal__GetBuf(&stack0x00000000 + -0x138);
+  iVar4 = DB_ReadRawFile(0xffffffff8206966c,uVar3,0x18000);
+  if (iVar4 != 0) {
+    Com_BeginParseSession(0xffffffff8206966c);
+    pcVar5 = (char *)Com_Parse(&stack0x00000000 + -0x140);
+    iVar4 = atoi(pcVar5);
+    if (7 < iVar4) {
+      MyAssertHandler(0xffffffff82069518,0xe2,0,0xffffffff82069638,0xffffffff82069654,iVar4);
+    }
+    lVar6 = 0;
+    pcVar5 = (char *)Com_Parse(&stack0x00000000 + -0x140);
+    if (*pcVar5 != '\0') {
+      puVar7 = &stack0x00000000 + -0x130;
+      do {
+        iVar2 = (int)puVar7 - (int)pcVar5;
+        do {
+          cVar1 = *pcVar5;
+          pcVar5[iVar2] = cVar1;
+          pcVar5 = pcVar5 + 1;
+        } while (cVar1 != '\0');
+        lVar6 = lVar6 + 1;
+        puVar7 = puVar7 + 0x20;
+        pcVar5 = (char *)Com_Parse(&stack0x00000000 + -0x140);
+      } while (*pcVar5 != '\0');
+    }
+    Com_EndParseSession();
+    if (iVar4 != (int)lVar6) {
+      MyAssertHandler(0xffffffff82069518,0xf2,0,0xffffffff82069600,0xffffffff82069618,lVar6);
+    }
+    iVar4 = I_irand(0,lVar6);
+    uVar3 = va(0xffffffff820695f0,&stack0x00000000 + iVar4 * 0x20 + -0x130);
+    Cbuf_AddText(0,uVar3);
+  }
+  LargeLocal___LargeLocal(&stack0x00000000 + -0x138);
+  return;
 }
 
 
@@ -202,7 +292,6 @@ void CIN_SetMovieList(undefined4 param_1)
 
 {
   if (DAT_8301c404 != 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82069518,0xfb,0,0xffffffff82000c0c,0xffffffff82069684);
   }
   DAT_8301c404 = param_1;

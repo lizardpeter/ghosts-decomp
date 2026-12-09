@@ -92,6 +92,16 @@ LAB_828b860c:
   0828B8614  7D8803A6             mtspr LR,r12
   0828B8618  4E800020             blr
 
+; 0828B8620  MatchMaking_IsRemoteClientJoining  (match_making/match_making_gamemode_specific.cpp:137)
+  0828B8620  4BF77D28             b 0x82830348
+
+; 0828B8628  MatchMaking_GetClientSessionFlags  (match_making/match_making_gamemode_specific.cpp:155)
+  0828B8628  38600622             li r3,0x622
+  0828B862C  4E800020             blr
+
+; 0828B8630  MatchMaking_StartSessionSearchTask  (match_making/match_making_gamemode_specific.cpp:172)
+  0828B8630  4BFC3308             b 0x8287b938
+
 ; 0828B8638  MatchMaking_GetMapPackFlagsForSearch  (match_making/match_making_gamemode_specific.cpp:185)
   0828B8638  3D6082DC             lis r11,-0x7d24
   0828B863C  816BA854             lwz r11,-0x57ac(r11)

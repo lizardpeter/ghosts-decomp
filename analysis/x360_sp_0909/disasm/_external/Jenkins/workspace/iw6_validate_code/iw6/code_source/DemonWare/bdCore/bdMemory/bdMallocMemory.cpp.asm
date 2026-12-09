@@ -71,6 +71,31 @@ LAB_82a64a94:
 ; 082A64AA8  bdMallocMemory::reallocate  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdMemory/bdMallocMemory.cpp:59)
   082A64AA8  7D8802A6             mfspr r12,LR
   082A64AAC  48028531             bl 0x82a8cfdc
+  082A64AB0  9421FF90             stwu r1,-0x70(r1)
+  082A64AB4  7C9E2378             or r30,r4,r4
+  082A64AB8  2B030000             cmplwi cr6,r3,0x0
+  082A64ABC  419A0040             beq cr6,0x82a64afc
+  082A64AC0  3BE3FFEC             subi r31,r3,0x14
+  082A64AC4  8163FFF0             lwz r11,-0x10(r3)
+  082A64AC8  7FE3FB78             or r3,r31,r31
+  082A64ACC  3BAB0014             addi r29,r11,0x14
+  082A64AD0  4BFFFE21             bl 0x82a648f0
+  082A64AD4  7FE3FB78             or r3,r31,r31
+  082A64AD8  38E00014             li r7,0x14
+  082A64ADC  38C00008             li r6,0x8
+  082A64AE0  38BE0014             addi r5,r30,0x14
+  082A64AE4  7FA4EB78             or r4,r29,r29
+  082A64AE8  48000431             bl 0x82a64f18
+  082A64AEC  38A00000             li r5,0x0
+  082A64AF0  7FC4F378             or r4,r30,r30
+  082A64AF4  4BFFFD55             bl 0x82a64848
+  082A64AF8  4800000C             b 0x82a64b04
+LAB_82a64afc:
+  082A64AFC  7FC3F378             or r3,r30,r30
+  082A64B00  4BFFFEE9             bl 0x82a649e8
+LAB_82a64b04:
+  082A64B04  38210070             addi r1,r1,0x70
+  082A64B08  48028524             b 0x82a8d02c
 
 ; 082A64B10  bdMallocMemory::alignedAllocate  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdMemory/bdMallocMemory.cpp:81)
   082A64B10  7D8802A6             mfspr r12,LR
@@ -127,6 +152,34 @@ LAB_82a64bb4:
 ; 082A64BC8  bdMallocMemory::alignedReallocate  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdMemory/bdMallocMemory.cpp:110)
   082A64BC8  7D8802A6             mfspr r12,LR
   082A64BCC  4802840D             bl 0x82a8cfd8
+  082A64BD0  9421FF80             stwu r1,-0x80(r1)
+  082A64BD4  7C9F2378             or r31,r4,r4
+  082A64BD8  7CBC2B78             or r28,r5,r5
+  082A64BDC  2B030000             cmplwi cr6,r3,0x0
+  082A64BE0  419A0034             beq cr6,0x82a64c14
+  082A64BE4  3BC3FFEC             subi r30,r3,0x14
+  082A64BE8  8163FFF0             lwz r11,-0x10(r3)
+  082A64BEC  7FC3F378             or r3,r30,r30
+  082A64BF0  3BAB0014             addi r29,r11,0x14
+  082A64BF4  4BFFFCFD             bl 0x82a648f0
+  082A64BF8  7FC3F378             or r3,r30,r30
+  082A64BFC  38E00014             li r7,0x14
+  082A64C00  7F86E378             or r6,r28,r28
+  082A64C04  38BF0014             addi r5,r31,0x14
+  082A64C08  7FA4EB78             or r4,r29,r29
+  082A64C0C  4800030D             bl 0x82a64f18
+  082A64C10  48000014             b 0x82a64c24
+LAB_82a64c14:
+  082A64C14  38A00014             li r5,0x14
+  082A64C18  7F84E378             or r4,r28,r28
+  082A64C1C  387F0014             addi r3,r31,0x14
+  082A64C20  48000231             bl 0x82a64e50
+LAB_82a64c24:
+  082A64C24  38A00001             li r5,0x1
+  082A64C28  7FE4FB78             or r4,r31,r31
+  082A64C2C  4BFFFC1D             bl 0x82a64848
+  082A64C30  38210080             addi r1,r1,0x80
+  082A64C34  480283F4             b 0x82a8d028
 
 ; 082A64C38  bdMallocMemory::leakCheck  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdMemory/bdMallocMemory.cpp:130)
   082A64C38  7D8802A6             mfspr r12,LR
@@ -186,6 +239,48 @@ LAB_82a64cf0:
 ; 082A64848  bdMallocMemory::recordMemory  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdMemory/bdMallocMemory.cpp:176)
   082A64848  7D8802A6             mfspr r12,LR
   082A6484C  4802878D             bl 0x82a8cfd8
+  082A64850  9421FF80             stwu r1,-0x80(r1)
+  082A64854  7C7F1B78             or r31,r3,r3
+  082A64858  7C9D2378             or r29,r4,r4
+  082A6485C  7CBC2B78             or r28,r5,r5
+  082A64860  2B030000             cmplwi cr6,r3,0x0
+  082A64864  419A007C             beq cr6,0x82a648e0
+  082A64868  3D608484             lis r11,-0x7b7c
+  082A6486C  3BCB45A8             addi r30,r11,0x45a8
+  082A64870  7FC3F378             or r3,r30,r30
+  082A64874  480005CD             bl 0x82a64e40
+  082A64878  3D608484             lis r11,-0x7b7c
+  082A6487C  3940BDBD             li r10,-0x4243
+  082A64880  93BF0004             stw r29,0x4(r31)
+  082A64884  9B9F0008             stb r28,0x8(r31)
+  082A64888  39200000             li r9,0x0
+  082A6488C  B15F0000             sth r10,0x0(r31)
+  082A64890  814B459C             lwz r10,0x459c(r11)
+  082A64894  913F000C             stw r9,0xc(r31)
+  082A64898  915F0010             stw r10,0x10(r31)
+  082A6489C  814B459C             lwz r10,0x459c(r11)
+  082A648A0  2B0A0000             cmplwi cr6,r10,0x0
+  082A648A4  419A0008             beq cr6,0x82a648ac
+  082A648A8  93EA000C             stw r31,0xc(r10)
+LAB_82a648ac:
+  082A648AC  3D208484             lis r9,-0x7b7c
+  082A648B0  93EB459C             stw r31,0x459c(r11)
+  082A648B4  3D008484             lis r8,-0x7b7c
+  082A648B8  7FC3F378             or r3,r30,r30
+  082A648BC  816945A0             lwz r11,0x45a0(r9)
+  082A648C0  814845A4             lwz r10,0x45a4(r8)
+  082A648C4  7D6BEA14             add r11,r11,r29
+  082A648C8  394A0001             addi r10,r10,0x1
+  082A648CC  916945A0             stw r11,0x45a0(r9)
+  082A648D0  914845A4             stw r10,0x45a4(r8)
+  082A648D4  48000575             bl 0x82a64e48
+  082A648D8  387F0014             addi r3,r31,0x14
+  082A648DC  48000008             b 0x82a648e4
+LAB_82a648e0:
+  082A648E0  38600000             li r3,0x0
+LAB_82a648e4:
+  082A648E4  38210080             addi r1,r1,0x80
+  082A648E8  48028740             b 0x82a8d028
 
 ; 082A648F0  bdMallocMemory::eraseMemory  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdMemory/bdMallocMemory.cpp:202)
   082A648F0  7D8802A6             mfspr r12,LR

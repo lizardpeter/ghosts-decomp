@@ -3,3 +3,82 @@
 ; 082C772A8  der_length_integer  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtomcrypt-1.17/src/pk/asn1/der/integer/der_length_integer.c:27)
   082C772A8  7D8802A6             mfspr r12,LR
   082C772AC  48007279             bl 0x82c7e524
+  082C772B0  9421FF80             stwu r1,-0x80(r1)
+  082C772B4  3D6084DC             lis r11,-0x7b24
+  082C772B8  7C9C2378             or r28,r4,r4
+  082C772BC  3BCBBDC0             subi r30,r11,0x4240
+  082C772C0  38800000             li r4,0x0
+  082C772C4  7C7F1B78             or r31,r3,r3
+  082C772C8  817E0030             lwz r11,0x30(r30)
+  082C772CC  7D6903A6             mtspr CTR,r11
+  082C772D0  4E800421             bctrl
+  082C772D4  817E0034             lwz r11,0x34(r30)
+  082C772D8  2F03FFFF             cmpwi cr6,r3,-0x1
+  082C772DC  7FE3FB78             or r3,r31,r31
+  082C772E0  7D6903A6             mtspr CTR,r11
+  082C772E4  419A0050             beq cr6,0x82c77334
+  082C772E8  4E800421             bctrl
+  082C772EC  546A077E             rlwinm r10,r3,0x0,0x1d,0x1f
+  082C772F0  2F0A0000             cmpwi cr6,r10,0x0
+  082C772F4  419A0024             beq cr6,0x82c77318
+  082C772F8  817E0030             lwz r11,0x30(r30)
+  082C772FC  38800000             li r4,0x0
+  082C77300  7FE3FB78             or r3,r31,r31
+  082C77304  7D6903A6             mtspr CTR,r11
+  082C77308  4E800421             bctrl
+  082C7730C  2F030000             cmpwi cr6,r3,0x0
+  082C77310  3BA00000             li r29,0x0
+  082C77314  409A0008             bne cr6,0x82c7731c
+LAB_82c77318:
+  082C77318  3BA00001             li r29,0x1
+LAB_82c7731c:
+  082C7731C  817E0048             lwz r11,0x48(r30)
+  082C77320  7FE3FB78             or r3,r31,r31
+  082C77324  7D6903A6             mtspr CTR,r11
+  082C77328  4E800421             bctrl
+  082C7732C  7D63EA14             add r11,r3,r29
+  082C77330  48000068             b 0x82c77398
+LAB_82c77334:
+  082C77334  4E800421             bctrl
+  082C77338  7C6A1B78             or r10,r3,r3
+  082C7733C  813E0038             lwz r9,0x38(r30)
+  082C77340  7FE3FB78             or r3,r31,r31
+  082C77344  5548077E             rlwinm r8,r10,0x0,0x1d,0x1f
+  082C77348  7D685050             subf r11,r8,r10
+  082C7734C  7D2903A6             mtspr CTR,r9
+  082C77350  3BAB0008             addi r29,r11,0x8
+  082C77354  4E800421             bctrl
+  082C77358  80FE0034             lwz r7,0x34(r30)
+  082C7735C  3B630001             addi r27,r3,0x1
+  082C77360  7FE3FB78             or r3,r31,r31
+  082C77364  7CE903A6             mtspr CTR,r7
+  082C77368  4E800421             bctrl
+  082C7736C  7F1B1800             cmpw cr6,r27,r3
+  082C77370  409A0024             bne cr6,0x82c77394
+  082C77374  817E0034             lwz r11,0x34(r30)
+  082C77378  7FE3FB78             or r3,r31,r31
+  082C7737C  7D6903A6             mtspr CTR,r11
+  082C77380  4E800421             bctrl
+  082C77384  546A077E             rlwinm r10,r3,0x0,0x1d,0x1f
+  082C77388  2F0A0000             cmpwi cr6,r10,0x0
+  082C7738C  409A0008             bne cr6,0x82c77394
+  082C77390  3BBDFFFF             subi r29,r29,0x1
+LAB_82c77394:
+  082C77394  57ABE8FE             rlwinm r11,r29,0x1d,0x3,0x1f
+LAB_82c77398:
+  082C77398  2B0B0080             cmplwi cr6,r11,0x80
+  082C7739C  394B0001             addi r10,r11,0x1
+  082C773A0  4198001C             blt cr6,0x82c773bc
+  082C773A4  2B0B0000             cmplwi cr6,r11,0x0
+  082C773A8  419A0014             beq cr6,0x82c773bc
+LAB_82c773ac:
+  082C773AC  556BC23E             rlwinm r11,r11,0x18,0x8,0x1f
+  082C773B0  394A0001             addi r10,r10,0x1
+  082C773B4  2B0B0000             cmplwi cr6,r11,0x0
+  082C773B8  409AFFF4             bne cr6,0x82c773ac
+LAB_82c773bc:
+  082C773BC  396A0001             addi r11,r10,0x1
+  082C773C0  38600000             li r3,0x0
+  082C773C4  917C0000             stw r11,0x0(r28)
+  082C773C8  38210080             addi r1,r1,0x80
+  082C773CC  480071A8             b 0x82c7e574

@@ -3,3 +3,38 @@
 ; 082CA85A0  bdEndpoint::operator==  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdSocket/bdEndpoint.cpp:26)
   082CA85A0  7D8802A6             mfspr r12,LR
   082CA85A4  4BFD5F85             bl 0x82c7e528
+  082CA85A8  9421FF80             stwu r1,-0x80(r1)
+  082CA85AC  83E30000             lwz r31,0x0(r3)
+  082CA85B0  7C7E1B78             or r30,r3,r3
+  082CA85B4  7C9D2378             or r29,r4,r4
+  082CA85B8  39600000             li r11,0x0
+  082CA85BC  2B1F0000             cmplwi cr6,r31,0x0
+  082CA85C0  419A0048             beq cr6,0x82ca8608
+  082CA85C4  80640000             lwz r3,0x0(r4)
+  082CA85C8  2B030000             cmplwi cr6,r3,0x0
+  082CA85CC  419A004C             beq cr6,0x82ca8618
+  082CA85D0  4BFFF249             bl 0x82ca7818
+  082CA85D4  7C7C1B78             or r28,r3,r3
+  082CA85D8  7FE3FB78             or r3,r31,r31
+  082CA85DC  4BFFF23D             bl 0x82ca7818
+  082CA85E0  7F03E040             cmplw cr6,r3,r28
+  082CA85E4  409A0018             bne cr6,0x82ca85fc
+  082CA85E8  E97E0004             ld r11,0x4(r30)
+  082CA85EC  E95D0004             ld r10,0x4(r29)
+  082CA85F0  7F2B5040             cmpld cr6,r11,r10
+  082CA85F4  39600001             li r11,0x1
+  082CA85F8  419A0008             beq cr6,0x82ca8600
+LAB_82ca85fc:
+  082CA85FC  39600000             li r11,0x0
+LAB_82ca8600:
+  082CA8600  556B063E             rlwinm r11,r11,0x0,0x18,0x1f
+  082CA8604  48000014             b 0x82ca8618
+LAB_82ca8608:
+  082CA8608  815D0000             lwz r10,0x0(r29)
+  082CA860C  2B0A0000             cmplwi cr6,r10,0x0
+  082CA8610  409A0008             bne cr6,0x82ca8618
+  082CA8614  39600001             li r11,0x1
+LAB_82ca8618:
+  082CA8618  7D635B78             or r3,r11,r11
+  082CA861C  38210080             addi r1,r1,0x80
+  082CA8620  4BFD5F58             b 0x82c7e578

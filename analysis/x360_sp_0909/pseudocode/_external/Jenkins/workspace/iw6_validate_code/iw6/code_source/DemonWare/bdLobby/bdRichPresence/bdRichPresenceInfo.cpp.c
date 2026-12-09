@@ -2,11 +2,26 @@
 
 // 082A73060  bdRichPresenceInfo::bdRichPresenceInfo  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdRichPresence/bdRichPresenceInfo.cpp:13)
 
-void bdRichPresenceInfo__bdRichPresenceInfo(void)
+undefined4 *
+bdRichPresenceInfo__bdRichPresenceInfo(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined4 *puVar1;
+  size_t _Size;
+  
+  puVar1 = (undefined4 *)FUN_82a8cfdc();
+  bdTaskResult___bdTaskResult();
+  *(undefined1 *)(puVar1 + 1) = 0;
+  *puVar1 = &PTR_bdTimeStamp___scalar_deleting_destructor__82248918;
+  _Size = (size_t)param_3;
+  if (0x1f < (param_3 & 0xffffffff)) {
+    _Size = 0x20;
+  }
+  puVar1[10] = _Size;
+  if ((param_2 & 0xffffffff) != 0) {
+    memcpy((void *)((int)puVar1 + 5),(void *)param_2,_Size);
+  }
+  return puVar1;
 }
 
 
@@ -31,10 +46,24 @@ void bdRichPresenceInfo__serialize(int param_1,undefined8 param_2)
 
 // 082A730F0  bdRichPresenceInfo::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdRichPresence/bdRichPresenceInfo.cpp:30)
 
-void bdRichPresenceInfo__deserialize(void)
+undefined8 bdRichPresenceInfo__deserialize(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int iVar1;
+  char cVar2;
+  undefined8 uVar3;
+  
+  iVar1 = FUN_82a8cfd8();
+  *(undefined4 *)(iVar1 + 0x28) = 0x20;
+  cVar2 = bdByteBuffer__readBool(*(undefined4 *)param_2,iVar1 + 4);
+  if (cVar2 != '\0') {
+    cVar2 = bdByteBuffer__readBlob(*(undefined4 *)param_2,iVar1 + 5,iVar1 + 0x28);
+    uVar3 = 1;
+    if (cVar2 != '\0') goto LAB_82a73158;
+  }
+  uVar3 = 0;
+LAB_82a73158:
+  bdReference<bdRemoteTask>___bdReference<bdRemoteTask>(param_2);
+  return uVar3;
 }
 

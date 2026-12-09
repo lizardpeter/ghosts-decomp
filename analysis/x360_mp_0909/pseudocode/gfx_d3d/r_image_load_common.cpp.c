@@ -37,13 +37,11 @@ void Image_TrackTexture(undefined8 param_1,ulonglong param_2,undefined8 param_3,
   }
   else {
     if (uVar1 != 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82250c90,0x2c7,1,0xffffffff82000c0c,0xffffffff82250cec);
     }
     iVar3 = XGSetTextureHeader(param_4,param_5,uVar4,0,param_3,0,0,0xffffffffffffffff);
   }
   if ((*(int *)(iVar2 + 0x3c) != 0) && (*(int *)(iVar2 + 0x3c) != iVar3)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82250c90,0xc6,0,0xffffffff82000c0c,0xffffffff82250d50);
   }
   *(int *)(iVar2 + 0x3c) = iVar3;
@@ -53,21 +51,92 @@ void Image_TrackTexture(undefined8 param_1,ulonglong param_2,undefined8 param_3,
 
 // 082A86D18  Image_GetCardMemoryAmount  (gfx_d3d/r_image_load_common.cpp:693)
 
-void Image_GetCardMemoryAmount(void)
+void Image_GetCardMemoryAmount
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  ulonglong uVar1;
+  ulonglong uVar2;
+  undefined1 auStack_120 [192];
+  undefined1 auStack_60 [96];
+  
+  uVar2 = FUN_82c7e528();
+  uVar1 = uVar2 & 0x38000;
+  uVar2 = (uVar2 & 0xffffffff) >> 1 & 1;
+  if (uVar1 == 0x8000) {
+    XGSetCubeTextureHeader(param_3,uVar2,0,param_2,0,0,0xffffffffffffffff,auStack_60);
+  }
+  else if ((uVar1 - 0x10000 & 0xffffffff) == 0) {
+    XGSetVolumeTextureHeader(param_3,param_4,param_5,uVar2,0,param_2,0,0);
+  }
+  else if ((uVar1 - 0x10000 & 0xffffffff) == 0x8000) {
+    XGSetLineTextureHeader(param_3,uVar2,0,param_2,0,0,0xffffffffffffffff,auStack_120);
+  }
+  else {
+    if (uVar1 != 0) {
+      MyAssertHandler(0xffffffff82250c90,0x2c7,1,0xffffffff82000c0c,0xffffffff82250cec);
+    }
+    XGSetTextureHeader(param_3,param_4,uVar2,0,param_2,0,0,0xffffffffffffffff);
+  }
+  return;
 }
 
 
 // 082A87230  Image_MipLevelBaseAddress  (gfx_d3d/r_image_load_common.cpp:1978)
 
-void Image_MipLevelBaseAddress(void)
+longlong Image_MipLevelBaseAddress
+                   (undefined8 param_1,undefined8 param_2,ulonglong param_3,undefined8 param_4,
+                   ulonglong param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e508();
+  undefined2 uVar1;
+  undefined2 uVar2;
+  undefined2 uVar3;
+  int iVar9;
+  longlong lVar4;
+  ulonglong uVar5;
+  longlong lVar6;
+  longlong lVar7;
+  undefined8 uVar8;
+  undefined4 local_70;
+  
+  iVar9 = FUN_82c7e508();
+  uVar1 = *(undefined2 *)(iVar9 + 0x40);
+  uVar2 = *(undefined2 *)(iVar9 + 0x42);
+  uVar3 = *(undefined2 *)(iVar9 + 0x44);
+  if ((param_5 & 0xffffffff) == 0) {
+    lVar4 = XGGetMipLevelOffset(param_2,param_4);
+  }
+  else {
+    uVar5 = XGGetMipTailBaseLevel(uVar1,uVar2,0);
+    if ((uVar5 & 0xffffffff) < (param_5 & 0xffffffff)) {
+      lVar6 = XGGetMipLevelOffset(param_2,param_4,uVar5);
+      lVar7 = XGGetMipTailLevelOffset(uVar1,uVar2,uVar3,uVar5,param_3 & 0x3f,1,0);
+      lVar4 = XGGetMipTailLevelOffset(uVar1,uVar2,uVar3,param_5,param_3 & 0x3f,1,0);
+      lVar4 = lVar4 + (lVar6 - lVar7);
+    }
+    else {
+      lVar4 = XGGetMipLevelOffset(param_2,param_4,param_5);
+    }
+    if ((uVar5 & 0xffffffff) != 0) {
+      if (*(char *)(iVar9 + 0x38) == '\x03') {
+        XGSetTextureHeader(uVar1,uVar2,0,0,param_3,0,0,0xffffffffffffffff);
+      }
+      else {
+        if (*(char *)(iVar9 + 0x38) != '\x05') {
+          MyAssertHandler(0xffffffff82250c90,0x7e2,0,0xffffffff820a2444,0xffffffff82250ec4);
+        }
+        XGSetCubeTextureHeader(uVar1,0,0,param_3,0,0,0xffffffffffffffff,0);
+      }
+      lVar4 = (ulonglong)local_70 + lVar4;
+    }
+    if (((int)lVar4 < 0) || (*(int *)(iVar9 + 0x3c) <= (int)lVar4)) {
+      uVar8 = va(0xffffffff82250e00,param_5,param_2,param_4,param_5,uVar1,uVar2,uVar3);
+      MyAssertHandler(0xffffffff82250c90,0x7ec,0,0xffffffff82001044,0xffffffff82250db0,uVar8);
+    }
+  }
+  return lVar4;
 }
 
 
@@ -95,7 +164,6 @@ void * Image_Upload2D_CopyData_Xbox
   
   iVar3 = FUN_82c7e510();
   if (*(int *)(iVar3 + 0x48) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82250c90,0x806,0,0xffffffff82000c0c,0xffffffff820a3510);
   }
   lVar2 = Image_MipLevelBaseAddress(iVar3,iVar3,param_2,param_3,param_4);
@@ -111,11 +179,9 @@ void * Image_Upload2D_CopyData_Xbox
     uVar9 = 1;
   }
   if ((param_5 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82250c90,0x80b,0,0xffffffff82000c0c,0xffffffff82004af0);
   }
   if ((uVar5 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82250c90,0x80c,0,0xffffffff82000c0c,0xffffffff820121f0);
   }
   param_2 = param_2 & 0x3f;
@@ -183,7 +249,6 @@ void Image_Upload3D_CopyData_Xbox
   bVar1 = (&DAT_820d8128)[(int)(param_2 & 0x3f)];
   XGGetTextureDesc(iVar5,param_3,auStack_90);
   if ((local_5c & 1) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82250c90,0x91e,0,0xffffffff82000c0c,0xffffffff82250ee8);
   }
   if ((local_5c & 2) == 0) {
@@ -295,21 +360,18 @@ void Image_Setup(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefi
   
   iVar1 = FUN_82c7e510();
   if (iVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82250c90,0xb41,0,0xffffffff82000c0c,0xffffffff82030008);
   }
   if (*(int *)(iVar1 + 0x6c) == 0) {
     *(undefined4 *)(iVar1 + 0x6c) = param_8;
   }
   if (*(int *)(iVar1 + 0x6c) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82250c90,0xb45,0,0xffffffff82000c0c,0xffffffff82250f74);
   }
   *(short *)(iVar1 + 0x40) = (short)param_2;
   *(short *)(iVar1 + 0x42) = (short)param_3;
   *(short *)(iVar1 + 0x44) = (short)param_4;
   if (*(int *)(iVar1 + 0x3c) != 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82250c90,0xb53,0,0xffffffff82000c0c,0xffffffff82250f40);
   }
   uVar3 = (param_6 & 0xffffffff) >> 1 & 1;
@@ -328,7 +390,6 @@ void Image_Setup(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefi
   }
   else {
     if (iVar2 != 0x18000) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82250c90,0xbe9,1,0xffffffff82000c0c,0xffffffff82250f04);
     }
     *(undefined1 *)(iVar1 + 0x38) = 2;
@@ -347,11 +408,21 @@ void Image_Setup(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefi
 
 // 082A87A10  Image_SetupAndLoad  (gfx_d3d/r_image_load_common.cpp:3167)
 
-void Image_SetupAndLoad(void)
+void Image_SetupAndLoad(undefined8 param_1,undefined2 param_2,undefined2 param_3,undefined2 param_4,
+                       ulonglong param_5,undefined4 param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  int iVar1;
+  
+  iVar1 = FUN_82c7e520();
+  Image_Setup();
+  *(undefined4 *)(iVar1 + 0x34) = param_6;
+  *(undefined2 *)(iVar1 + 0x40) = param_2;
+  *(byte *)(iVar1 + 0x46) = (byte)((param_5 & 0xffffffff) >> 1) & 1;
+  *(undefined2 *)(iVar1 + 0x42) = param_3;
+  *(undefined2 *)(iVar1 + 0x44) = param_4;
+  Load_Texture(iVar1);
+  return;
 }
 
 
@@ -361,7 +432,6 @@ ulonglong Image_CubemapFace(ulonglong param_1)
 
 {
   if (5 < (param_1 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82250c90,0xca9,0,0xffffffff82250d28,0xffffffff82250d40,param_1);
   }
   return param_1;

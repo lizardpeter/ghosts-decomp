@@ -15,6 +15,12 @@
   082738704  3889816C             subi r4,r9,0x7e94
   082738708  60A579A1             ori r5,r5,0x79a1
   08273870C  4854F7A5             bl 0x82c87eb0
+  082738710  7FE3FB78             or r3,r31,r31
+  082738714  38210060             addi r1,r1,0x60
+  082738718  8181FFF8             lwz r12,-0x8(r1)
+  08273871C  7D8803A6             mtspr LR,r12
+  082738720  EBE1FFF0             ld r31,-0x10(r1)
+  082738724  4E800020             blr
 
 ; 082738728  getBuildNumberAsInt  (qcommon/buildNumber_mp.c:12)
   082738728  3C600009             lis r3,0x9

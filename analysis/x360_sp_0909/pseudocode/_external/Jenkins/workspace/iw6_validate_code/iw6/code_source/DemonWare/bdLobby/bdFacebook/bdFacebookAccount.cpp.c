@@ -25,11 +25,24 @@ void bdFacebookAccount___bdFacebookAccount(undefined4 *param_1)
 
 // 082A729E8  bdFacebookAccount::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdFacebook/bdFacebookAccount.cpp:21)
 
-void bdFacebookAccount__deserialize(void)
+undefined8 bdFacebookAccount__deserialize(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  longlong lVar1;
+  char cVar2;
+  undefined8 uVar3;
+  
+  lVar1 = FUN_82a8cfdc();
+  cVar2 = bdByteBuffer__readUInt64(*(undefined4 *)param_2,lVar1 + 8);
+  if (cVar2 != '\0') {
+    cVar2 = bdByteBuffer__readString(*(undefined4 *)param_2,lVar1 + 0x10,0x80);
+    uVar3 = 1;
+    if (cVar2 != '\0') goto LAB_82a72a44;
+  }
+  uVar3 = 0;
+LAB_82a72a44:
+  bdReference<bdRemoteTask>___bdReference<bdRemoteTask>(param_2);
+  return uVar3;
 }
 
 

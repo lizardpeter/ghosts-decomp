@@ -54,6 +54,34 @@ LAB_82ca208c:
 ; 082CA2308  bdUnreliableSendWindow::add  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdWindow/bdUnreliableSendWindow.cpp:24)
   082CA2308  7D8802A6             mfspr r12,LR
   082CA230C  4BFDC221             bl 0x82c7e52c
+  082CA2310  3BE1FF90             subi r31,r1,0x70
+  082CA2314  9421FF90             stwu r1,-0x70(r1)
+  082CA2318  7C7D1B78             or r29,r3,r3
+  082CA231C  909F008C             stw r4,0x8c(r31)
+  082CA2320  7C9E2378             or r30,r4,r4
+  082CA2324  81640000             lwz r11,0x0(r4)
+  082CA2328  2B0B0000             cmplwi cr6,r11,0x0
+  082CA232C  409A0030             bne cr6,0x82ca235c
+  082CA2330  3CA0822C             lis r5,-0x7dd4
+  082CA2334  3D60822C             lis r11,-0x7dd4
+  082CA2338  3D40822C             lis r10,-0x7dd4
+  082CA233C  3D208200             lis r9,-0x7e00
+  082CA2340  3865F8E0             subi r3,r5,0x720
+  082CA2344  390BF8C4             subi r8,r11,0x73c
+  082CA2348  38EAF494             subi r7,r10,0xb6c
+  082CA234C  38C91044             addi r6,r9,0x1044
+  082CA2350  38A00000             li r5,0x0
+  082CA2354  38800019             li r4,0x19
+  082CA2358  4BC4B809             bl 0x828edb60
+LAB_82ca235c:
+  082CA235C  387D0008             addi r3,r29,0x8
+  082CA2360  809D000C             lwz r4,0xc(r29)
+  082CA2364  7FC5F378             or r5,r30,r30
+  082CA2368  4BFFFBC9             bl 0x82ca1f30
+  082CA236C  7FC3F378             or r3,r30,r30
+  082CA2370  4BFF99D1             bl 0x82c9bd40
+  082CA2374  383F0070             addi r1,r31,0x70
+  082CA2378  4BFDC204             b 0x82c7e57c
 
 ; 082CA1E70  bdQueue<bdReference<bdDataChunk>_>::peek  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdqueue.inl:26)
   082CA1E70  7D8802A6             mfspr r12,LR
@@ -164,6 +192,28 @@ LAB_82ca21dc:
 ; 082CA1ED8  bdLinkedList<bdReference<bdDataChunk>_>::clear  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdlinkedlist.inl:39)
   082CA1ED8  7D8802A6             mfspr r12,LR
   082CA1EDC  4BFDC651             bl 0x82c7e52c
+  082CA1EE0  9421FF90             stwu r1,-0x70(r1)
+  082CA1EE4  7C7F1B78             or r31,r3,r3
+  082CA1EE8  48000028             b 0x82ca1f10
+LAB_82ca1eec:
+  082CA1EEC  83DF0000             lwz r30,0x0(r31)
+  082CA1EF0  281E0000             cmplwi r30,0x0
+  082CA1EF4  83BE0004             lwz r29,0x4(r30)
+  082CA1EF8  41820014             beq 0x82ca1f0c
+  082CA1EFC  7FC3F378             or r3,r30,r30
+  082CA1F00  4BFF9E41             bl 0x82c9bd40
+  082CA1F04  7FC3F378             or r3,r30,r30
+  082CA1F08  4BFAB209             bl 0x82c4d110
+LAB_82ca1f0c:
+  082CA1F0C  93BF0000             stw r29,0x0(r31)
+LAB_82ca1f10:
+  082CA1F10  817F0000             lwz r11,0x0(r31)
+  082CA1F14  2B0B0000             cmplwi cr6,r11,0x0
+  082CA1F18  409AFFD4             bne cr6,0x82ca1eec
+  082CA1F1C  917F0004             stw r11,0x4(r31)
+  082CA1F20  917F0008             stw r11,0x8(r31)
+  082CA1F24  38210070             addi r1,r1,0x70
+  082CA1F28  4BFDC654             b 0x82c7e57c
 
 ; 082CA2218  bdUnreliableSendWindow::reset  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdWindow/bdUnreliableSendWindow.cpp:50)
   082CA2218  7D8802A6             mfspr r12,LR
@@ -272,6 +322,83 @@ LAB_82ca1e58:
 ; 082CA1F30  bdLinkedList<bdReference<bdDataChunk>_>::insertAfter  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdlinkedlist.inl:346)
   082CA1F30  7D8802A6             mfspr r12,LR
   082CA1F34  4BFDC5F9             bl 0x82c7e52c
+  082CA1F38  9421FF90             stwu r1,-0x70(r1)
+  082CA1F3C  7C7E1B78             or r30,r3,r3
+  082CA1F40  3860000C             li r3,0xc
+  082CA1F44  7C9D2378             or r29,r4,r4
+  082CA1F48  7CBF2B78             or r31,r5,r5
+  082CA1F4C  4BFAB14D             bl 0x82c4d098
+  082CA1F50  28030000             cmplwi r3,0x0
+  082CA1F54  4182003C             beq 0x82ca1f90
+  082CA1F58  817F0000             lwz r11,0x0(r31)
+  082CA1F5C  2B0B0000             cmplwi cr6,r11,0x0
+  082CA1F60  91630000             stw r11,0x0(r3)
+  082CA1F64  419A0024             beq cr6,0x82ca1f88
+  082CA1F68  396B0004             addi r11,r11,0x4
+LAB_82ca1f6c:
+  082CA1F6C  7D2000A6             mfmsr r9
+  082CA1F70  7DA10164             mtmsrd r13,1
+  082CA1F74  7D405828             lwarx r10,0,r11
+  082CA1F78  394A0001             addi r10,r10,0x1
+  082CA1F7C  7D40592D             stwcx. r10,0,r11
+  082CA1F80  7D210164             mtmsrd r9,1
+  082CA1F84  4082FFE8             bne 0x82ca1f6c
+LAB_82ca1f88:
+  082CA1F88  7C7F1B78             or r31,r3,r3
+  082CA1F8C  48000008             b 0x82ca1f94
+LAB_82ca1f90:
+  082CA1F90  3BE00000             li r31,0x0
+LAB_82ca1f94:
+  082CA1F94  2B1D0000             cmplwi cr6,r29,0x0
+  082CA1F98  419A0068             beq cr6,0x82ca2000
+  082CA1F9C  817D0004             lwz r11,0x4(r29)
+  082CA1FA0  93BF0008             stw r29,0x8(r31)
+  082CA1FA4  917F0004             stw r11,0x4(r31)
+  082CA1FA8  817D0004             lwz r11,0x4(r29)
+  082CA1FAC  2B0B0000             cmplwi cr6,r11,0x0
+  082CA1FB0  419A000C             beq cr6,0x82ca1fbc
+  082CA1FB4  93EB0008             stw r31,0x8(r11)
+  082CA1FB8  48000040             b 0x82ca1ff8
+LAB_82ca1fbc:
+  082CA1FBC  817E0004             lwz r11,0x4(r30)
+  082CA1FC0  7F1D5840             cmplw cr6,r29,r11
+  082CA1FC4  419A0030             beq cr6,0x82ca1ff4
+  082CA1FC8  3CA0822B             lis r5,-0x7dd5
+  082CA1FCC  3D60822B             lis r11,-0x7dd5
+  082CA1FD0  3D40822B             lis r10,-0x7dd5
+  082CA1FD4  3D208200             lis r9,-0x7e00
+  082CA1FD8  38655DD0             addi r3,r5,0x5dd0
+  082CA1FDC  390B5E48             addi r8,r11,0x5e48
+  082CA1FE0  38EA5E38             addi r7,r10,0x5e38
+  082CA1FE4  38C91044             addi r6,r9,0x1044
+  082CA1FE8  38A00000             li r5,0x0
+  082CA1FEC  3880016B             li r4,0x16b
+  082CA1FF0  4BC4BB71             bl 0x828edb60
+LAB_82ca1ff4:
+  082CA1FF4  93FE0004             stw r31,0x4(r30)
+LAB_82ca1ff8:
+  082CA1FF8  93FD0004             stw r31,0x4(r29)
+  082CA1FFC  48000030             b 0x82ca202c
+LAB_82ca2000:
+  082CA2000  39600000             li r11,0x0
+  082CA2004  917F0004             stw r11,0x4(r31)
+  082CA2008  817E0004             lwz r11,0x4(r30)
+  082CA200C  917F0008             stw r11,0x8(r31)
+  082CA2010  817E0004             lwz r11,0x4(r30)
+  082CA2014  2B0B0000             cmplwi cr6,r11,0x0
+  082CA2018  419A000C             beq cr6,0x82ca2024
+  082CA201C  93EB0004             stw r31,0x4(r11)
+  082CA2020  48000008             b 0x82ca2028
+LAB_82ca2024:
+  082CA2024  93FE0000             stw r31,0x0(r30)
+LAB_82ca2028:
+  082CA2028  93FE0004             stw r31,0x4(r30)
+LAB_82ca202c:
+  082CA202C  817E0008             lwz r11,0x8(r30)
+  082CA2030  396B0001             addi r11,r11,0x1
+  082CA2034  917E0008             stw r11,0x8(r30)
+  082CA2038  38210070             addi r1,r1,0x70
+  082CA203C  4BFDC540             b 0x82c7e57c
 
 ; 082CA22A0  bdUnreliableSendWindow::`scalar_deleting_destructor'  (line unknown)
   082CA22A0  7D8802A6             mfspr r12,LR

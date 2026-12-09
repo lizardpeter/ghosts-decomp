@@ -2,10 +2,73 @@
 
 // 082C77600  pkcs_1_mgf1  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtomcrypt-1.17/src/pk/pkcs1/pkcs_1_mgf1.c:32)
 
-void pkcs_1_mgf1(void)
+undefined8
+pkcs_1_mgf1(undefined8 param_1,undefined8 param_2,undefined8 param_3,longlong param_4,
+           ulonglong param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e508();
+  uint uVar1;
+  undefined1 *puVar2;
+  int iVar5;
+  undefined8 uVar3;
+  ulonglong uVar4;
+  undefined1 *puVar6;
+  uint uVar7;
+  longlong lVar8;
+  
+  iVar5 = FUN_82c7e508();
+  uVar3 = hash_is_valid();
+  if ((int)uVar3 == 0) {
+    iVar5 = iVar5 * 0x68;
+    uVar1 = *(uint *)(&DAT_84db2298 + iVar5);
+    uVar4 = tom_game_malloc(0x70);
+    puVar6 = (undefined1 *)tom_game_malloc(uVar1);
+    if ((uVar4 & 0xffffffff) == 0) {
+      if (puVar6 != (undefined1 *)0x0) {
+        tom_game_free(puVar6);
+      }
+      uVar3 = 0xd;
+    }
+    else if (puVar6 == (undefined1 *)0x0) {
+      tom_game_free(uVar4);
+      uVar3 = 0xd;
+    }
+    else {
+      lVar8 = 0;
+      if ((param_5 & 0xffffffff) != 0) {
+        param_4 = param_4 + -1;
+        do {
+          puVar6[3] = (char)lVar8;
+          *puVar6 = (char)((ulonglong)lVar8 >> 0x18);
+          puVar6[1] = (char)((ulonglong)lVar8 >> 0x10);
+          puVar6[2] = (char)((ulonglong)lVar8 >> 8);
+          lVar8 = lVar8 + 1;
+          uVar3 = (**(code **)(&DAT_84db22e4 + iVar5))(uVar4);
+          if (((((int)uVar3 != 0) ||
+               (uVar3 = (**(code **)(&DAT_84db22e8 + iVar5))(uVar4,param_2,param_3), (int)uVar3 != 0
+               )) || (uVar3 = (**(code **)(&DAT_84db22e8 + iVar5))(uVar4,puVar6,4), (int)uVar3 != 0)
+              ) || (uVar3 = (**(code **)(&DAT_84db22ec + iVar5))(uVar4,puVar6), (int)uVar3 != 0))
+          goto LAB_82c77760;
+          uVar7 = 0;
+          if (uVar1 != 0) {
+            do {
+              if ((param_5 & 0xffffffff) == 0) goto LAB_82c7775c;
+              puVar2 = puVar6 + uVar7;
+              uVar7 = uVar7 + 1;
+              param_5 = param_5 - 1;
+              param_4 = param_4 + 1;
+              *(undefined1 *)param_4 = *puVar2;
+            } while (uVar7 < uVar1);
+          }
+        } while ((param_5 & 0xffffffff) != 0);
+      }
+LAB_82c7775c:
+      uVar3 = 0;
+LAB_82c77760:
+      tom_game_free(puVar6);
+      tom_game_free(uVar4);
+    }
+  }
+  return uVar3;
 }
 

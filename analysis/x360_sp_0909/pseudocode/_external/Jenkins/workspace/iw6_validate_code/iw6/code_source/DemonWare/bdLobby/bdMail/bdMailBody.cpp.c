@@ -14,13 +14,37 @@ undefined4 * bdMailBody__bdMailBody(undefined4 *param_1)
 }
 
 
-// 082A75BA0  bdMailBody::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdMail/bdMailBody.cpp:31)
+// 082A75B30  bdMailBody::~bdMailBody  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdMail/bdMailBody.cpp:27)
 
-void bdMailBody__deserialize(void)
+void bdMailBody___bdMailBody(undefined4 *param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  *param_1 = &PTR_bdMailBody___scalar_deleting_destructor__822495d0;
+  bdTaskResult___bdTaskResult();
+  return;
+}
+
+
+// 082A75BA0  bdMailBody::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdMail/bdMailBody.cpp:31)
+
+undefined8 bdMailBody__deserialize(undefined8 param_1,undefined8 param_2)
+
+{
+  int iVar1;
+  char cVar2;
+  undefined8 uVar3;
+  
+  iVar1 = FUN_82a8cfdc();
+  cVar2 = bdByteBuffer__readUInt64(*(undefined4 *)param_2,iVar1 + 0x10);
+  if (cVar2 != '\0') {
+    cVar2 = bdByteBuffer__readBlob(*(undefined4 *)param_2,*(undefined4 *)(iVar1 + 4),iVar1 + 8);
+    uVar3 = 1;
+    if (cVar2 != '\0') goto LAB_82a75bf0;
+  }
+  uVar3 = 0;
+LAB_82a75bf0:
+  bdReference<bdRemoteTask>___bdReference<bdRemoteTask>(param_2);
+  return uVar3;
 }
 
 

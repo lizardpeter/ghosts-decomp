@@ -6,7 +6,6 @@ void dwClearTask(int param_1)
 
 {
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821d7b38,0xd,0,0xffffffff82000bdc,0xffffffff820a4034);
   }
   if (*(int *)(param_1 + 4) != 0) {
@@ -25,7 +24,6 @@ undefined8 dwGetTaskStatus(int param_1)
   undefined8 uVar2;
   
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821d7b38,0x18,0,0xffffffff82000bdc,0xffffffff820a4034);
   }
   piVar1 = *(int **)(param_1 + 4);
@@ -40,10 +38,28 @@ undefined8 dwGetTaskStatus(int param_1)
 
 // 0828A7C28  dwHandleTaskError  (DW/dwTasks.cpp:35)
 
-void dwHandleTaskError(void)
+undefined8 dwHandleTaskError(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int iVar1;
+  undefined1 auStack_70 [112];
+  
+  iVar1 = FUN_82a8cfd8();
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff821d7b38,0x24,0,0xffffffff82000bdc,0xffffffff820a4034);
+  }
+  Com_Printf(0x10,0xffffffff821d70f4,0xffffffff821d7b24);
+  dwLobbyErrorCodeToString(param_2,auStack_70,0x40);
+  if ((int)param_2 == 2) {
+    Com_Printf(0x10,0xffffffff821d7aa8,*(undefined4 *)(iVar1 + 0x24),2,auStack_70);
+  }
+  else {
+    Com_PrintError(0x10,0xffffffff821d7afc,*(undefined4 *)(iVar1 + 0x24),param_2);
+  }
+  TaskManager_ClearTask(iVar1);
+  if ((int)param_2 == 1) {
+    MyAssertHandler(0xffffffff821d7b38,0x39,0,0xffffffff82000bdc,0xffffffff821d70a0);
+  }
+  return 2;
 }
 

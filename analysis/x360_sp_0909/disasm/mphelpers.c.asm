@@ -3,3 +3,56 @@
 ; 0829FA2E8  XMarketplaceGetDownloadStatus  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/mphelpers.c:48)
   0829FA2E8  7D8802A6             mfspr r12,LR
   0829FA2EC  48092CED             bl 0x82a8cfd8
+  0829FA2F0  9421FD20             stwu r1,-0x2e0(r1)
+  0829FA2F4  7C7E1B78             or r30,r3,r3
+  0829FA2F8  7C9C2378             or r28,r4,r4
+  0829FA2FC  7CBD2B78             or r29,r5,r5
+  0829FA300  7DAD6B78             or r13,r13,r13
+  0829FA304  3BE00000             li r31,0x0
+  0829FA308  38A0024C             li r5,0x24c
+  0829FA30C  38800000             li r4,0x0
+  0829FA310  93E10060             stw r31,0x60(r1)
+  0829FA314  38610064             addi r3,r1,0x64
+  0829FA318  48093189             bl 0x82a8d4a0
+  0829FA31C  FB810090             std r28,0x90(r1)
+  0829FA320  93E10058             stw r31,0x58(r1)
+  0829FA324  39210054             addi r9,r1,0x54
+  0829FA328  93E10050             stw r31,0x50(r1)
+  0829FA32C  39010050             addi r8,r1,0x50
+  0829FA330  93E10054             stw r31,0x54(r1)
+  0829FA334  38E10058             addi r7,r1,0x58
+  0829FA338  38C00001             li r6,0x1
+  0829FA33C  38A00000             li r5,0x0
+  0829FA340  38810060             addi r4,r1,0x60
+  0829FA344  7FC3F378             or r3,r30,r30
+  0829FA348  480C8135             bl 0x82ac247c
+  0829FA34C  81610058             lwz r11,0x58(r1)
+  0829FA350  2F0B0000             cmpwi cr6,r11,0x0
+  0829FA354  409A002C             bne cr6,0x829fa380
+  0829FA358  81610050             lwz r11,0x50(r1)
+  0829FA35C  2F0B0000             cmpwi cr6,r11,0x0
+  0829FA360  409A0020             bne cr6,0x829fa380
+  0829FA364  81610054             lwz r11,0x54(r1)
+  0829FA368  2F0B0000             cmpwi cr6,r11,0x0
+  0829FA36C  419A000C             beq cr6,0x829fa378
+  0829FA370  907D0000             stw r3,0x0(r29)
+  0829FA374  48000030             b 0x829fa3a4
+LAB_829fa378:
+  0829FA378  39600490             li r11,0x490
+  0829FA37C  48000024             b 0x829fa3a0
+LAB_829fa380:
+  0829FA380  38A00001             li r5,0x1
+  0829FA384  38810060             addi r4,r1,0x60
+  0829FA388  7FC3F378             or r3,r30,r30
+  0829FA38C  480C80E1             bl 0x82ac246c
+  0829FA390  907D0000             stw r3,0x0(r29)
+  0829FA394  2B030070             cmplwi cr6,r3,0x70
+  0829FA398  419A000C             beq cr6,0x829fa3a4
+  0829FA39C  396003E5             li r11,0x3e5
+LAB_829fa3a0:
+  0829FA3A0  917D0000             stw r11,0x0(r29)
+LAB_829fa3a4:
+  0829FA3A4  7DCE7378             or r14,r14,r14
+  0829FA3A8  38600000             li r3,0x0
+  0829FA3AC  382102E0             addi r1,r1,0x2e0
+  0829FA3B0  48092C78             b 0x82a8d028

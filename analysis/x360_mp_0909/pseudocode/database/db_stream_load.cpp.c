@@ -2,54 +2,54 @@
 
 // 082617418  Load_Stream  (database/db_stream_load.cpp:24)
 
-void * Load_Stream(undefined8 param_1,ulonglong param_2,ulonglong param_3)
+void Load_Stream(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-  void *pvVar1;
+  char cVar1;
   uint *puVar2;
   ulonglong uVar3;
+  void *pvVar4;
   undefined1 auStack_c0 [192];
   
-  pvVar1 = (void *)FUN_82c7e51c();
-  if (((uint)pvVar1 & 0xff) != (uint)(DAT_837f729c == (void *)param_2)) {
-                    /* WARNING: Subroutine does not return */
+  cVar1 = FUN_82c7e51c();
+  if ((bool)cVar1 != (DAT_837f729c == (void *)param_2)) {
     MyAssertHandler(0xffffffff820a1d98,0x1e,0,0xffffffff82000c0c,0xffffffff820a1e18);
   }
-  if ((((uint)pvVar1 & 0xff) != 0) && ((param_3 & 0xffffffff) != 0)) {
+  if ((cVar1 != '\0') && ((param_3 & 0xffffffff) != 0)) {
     if (DAT_837f7294 == 2) {
-      pvVar1 = memset((void *)param_2,0,(size_t)param_3);
+      memset((void *)param_2,0,(size_t)param_3);
     }
     else {
       if (DAT_837f7294 == 6) {
-        if ((param_2 & 0xffffffff) == 0) {
-          do {
-            uVar3 = param_3;
-            if (0x80 < (param_3 & 0xffffffff)) {
-              uVar3 = 0x80;
-            }
-            pvVar1 = (void *)DB_ReadXFile(auStack_c0,uVar3,0);
-            param_3 = param_3 - uVar3;
-          } while (param_3 != 0);
-          return pvVar1;
+        if ((param_2 & 0xffffffff) != 0) {
+          MyAssertHandler(0xffffffff820a1d98,0x35,0,0xffffffff82000c0c,0xffffffff820a1e10);
         }
-                    /* WARNING: Subroutine does not return */
-        MyAssertHandler(0xffffffff820a1d98,0x35,0,0xffffffff82000c0c,0xffffffff820a1e10);
+        do {
+          uVar3 = param_3;
+          if (0x80 < (param_3 & 0xffffffff)) {
+            uVar3 = 0x80;
+          }
+          DB_ReadXFile(auStack_c0,uVar3,0);
+          param_3 = param_3 - uVar3;
+        } while (param_3 != 0);
+        return;
       }
-      pvVar1 = (void *)DB_ReadXFile(param_2,param_3,0);
+      DB_ReadXFile(param_2,param_3,0);
     }
-    if (ZEXT48(DAT_837f729c) == 0) {
-                    /* WARNING: Subroutine does not return */
+    uVar3 = ZEXT48(DAT_837f729c);
+    if (uVar3 == 0) {
       MyAssertHandler(0xffffffff820a1be0,0x38,0,0xffffffff82000c0c,0xffffffff820a1bd0);
+      uVar3 = ZEXT48(DAT_837f729c);
     }
     puVar2 = (uint *)(DAT_837f7294 * 8 + DAT_837f7298);
-    if (((ulonglong)puVar2[1] + (ulonglong)*puVar2 & 0xffffffff) <
-        (ZEXT48(DAT_837f729c) + param_3 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
+    pvVar4 = (void *)uVar3;
+    if (((ulonglong)puVar2[1] + (ulonglong)*puVar2 & 0xffffffff) < (uVar3 + param_3 & 0xffffffff)) {
       MyAssertHandler(0xffffffff820a1be0,0x3a,0,0xffffffff82000c0c,0xffffffff820a1b58);
+      pvVar4 = DAT_837f729c;
     }
-    DAT_837f729c = (void *)((int)DAT_837f729c + (size_t)param_3);
+    DAT_837f729c = (void *)((int)pvVar4 + (size_t)param_3);
   }
-  return pvVar1;
+  return;
 }
 
 
@@ -58,14 +58,15 @@ void * Load_Stream(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 void DB_ConvertOffsetToAlias(int *param_1)
 
 {
+  int iVar1;
   int local_20;
   int local_1c;
   
-  if (*param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
+  iVar1 = *param_1;
+  if (iVar1 == 0) {
     MyAssertHandler(0xffffffff820a1d98,0x96,0,0xffffffff82000c0c,0xffffffff820a1df0);
   }
-  DB_GetPackedOffsetStreamPos(*param_1,&local_20,&local_1c);
+  DB_GetPackedOffsetStreamPos(iVar1,&local_20,&local_1c);
   *param_1 = *(int *)(*(int *)(local_20 * 8 + DAT_837f7298) + local_1c);
   return;
 }
@@ -85,13 +86,47 @@ void DB_ConvertOffsetToPointer(int *param_1)
 }
 
 
+// 0826172A0  DB_ClearedTempStream  (database/db_stream_load.cpp:208)
+
+void DB_ClearedTempStream(void)
+
+{
+  return;
+}
+
+
 // 0826172A8  Load_XStringCustom  (database/db_stream_load.cpp:216)
 
 void Load_XStringCustom(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  char *pcVar1;
+  undefined4 *puVar2;
+  int *piVar3;
+  char *pcVar4;
+  
+  puVar2 = (undefined4 *)FUN_82c7e528();
+  pcVar1 = (char *)*puVar2;
+  DB_ReadXFile(pcVar1,1,0);
+  pcVar4 = pcVar1;
+  if (*pcVar1 != '\0') {
+    do {
+      pcVar4 = pcVar4 + 1;
+      DB_ReadXFile(pcVar4,1,0);
+    } while (*pcVar4 != '\0');
+    if (pcVar4 < pcVar1) {
+      MyAssertHandler(0xffffffff820a1d98,0xe4,0,0xffffffff82000c0c,0xffffffff820a1e04);
+    }
+  }
+  if (DAT_837f729c == (char *)0x0) {
+    MyAssertHandler(0xffffffff820a1be0,0x38,0,0xffffffff82000c0c,0xffffffff820a1bd0);
+  }
+  piVar3 = (int *)(DAT_837f7294 * 8 + DAT_837f7298);
+  if ((char *)(piVar3[1] + *piVar3) < pcVar4 + (int)DAT_837f729c + (1 - (int)pcVar1)) {
+    MyAssertHandler(0xffffffff820a1be0,0x3a,0,0xffffffff82000c0c,0xffffffff820a1b58);
+  }
+  DAT_837f729c = pcVar4 + (int)DAT_837f729c + (1 - (int)pcVar1);
+  return;
 }
 
 

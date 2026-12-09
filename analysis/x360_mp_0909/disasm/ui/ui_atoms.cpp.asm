@@ -96,9 +96,55 @@ LAB_828a3e1c:
   0828A3E5C  7D8803A6             mtspr LR,r12
   0828A3E60  4E800020             blr
 
+; 0828A3E68  UI_LoadBarProgress  (ui/ui_atoms.cpp:114)
+  0828A3E68  7D8802A6             mfspr r12,LR
+  0828A3E6C  9181FFF8             stw r12,-0x8(r1)
+  0828A3E70  9421FFA0             stwu r1,-0x60(r1)
+  0828A3E74  4BAA87B5             bl 0x8234c628
+  0828A3E78  4BAA7BC1             bl 0x8234ba38
+  0828A3E7C  38210060             addi r1,r1,0x60
+  0828A3E80  8181FFF8             lwz r12,-0x8(r1)
+  0828A3E84  7D8803A6             mtspr LR,r12
+  0828A3E88  4E800020             blr
+
 ; 0828A3E90  UI_DrawLoadBar  (ui/ui_atoms.cpp:120)
   0828A3E90  7D8802A6             mfspr r12,LR
   0828A3E94  483DA695             bl 0x82c7e528
+  0828A3E98  3981FFD8             subi r12,r1,0x28
+  0828A3E9C  483DAAED             bl 0x82c7e988
+  0828A3EA0  9421FF40             stwu r1,-0xc0(r1)
+  0828A3EA4  7C7F1B78             or r31,r3,r3
+  0828A3EA8  FFE00890             fmr f31,f1
+  0828A3EAC  FFC01090             fmr f30,f2
+  0828A3EB0  7D1E4378             or r30,r8,r8
+  0828A3EB4  FFA01890             fmr f29,f3
+  0828A3EB8  7D3D4B78             or r29,r9,r9
+  0828A3EBC  FF802090             fmr f28,f4
+  0828A3EC0  7D5C5378             or r28,r10,r10
+  0828A3EC4  4BAA8765             bl 0x8234c628
+  0828A3EC8  4BAA7B71             bl 0x8234ba38
+  0828A3ECC  FC000890             fmr f0,f1
+  0828A3ED0  3D608200             lis r11,-0x7e00
+  0828A3ED4  80E10114             lwz r7,0x114(r1)
+  0828A3ED8  3D408200             lis r10,-0x7e00
+  0828A3EDC  9381006C             stw r28,0x6c(r1)
+  0828A3EE0  7FA9EB78             or r9,r29,r29
+  0828A3EE4  FC80E090             fmr f4,f28
+  0828A3EE8  7FC8F378             or r8,r30,r30
+  0828A3EEC  FC40F090             fmr f2,f30
+  0828A3EF0  7FE3FB78             or r3,r31,r31
+  0828A3EF4  FC20F890             fmr f1,f31
+  0828A3EF8  C0CB12C4             lfs f6,0x12c4(r11)
+  0828A3EFC  90E10074             stw r7,0x74(r1)
+  0828A3F00  C10A1214             lfs f8,0x1214(r10)
+  0828A3F04  FCA03090             fmr f5,f6
+  0828A3F08  FCE00090             fmr f7,f0
+  0828A3F0C  EC600772             fmuls f3,f0,f29
+  0828A3F10  4BC7D779             bl 0x82521688
+  0828A3F14  382100C0             addi r1,r1,0xc0
+  0828A3F18  3981FFD8             subi r12,r1,0x28
+  0828A3F1C  483DAAB9             bl 0x82c7e9d4
+  0828A3F20  483DA658             b 0x82c7e578
 
 ; 0828A3F28  UI_FillRectPhysical  (ui/ui_atoms.cpp:147)
   0828A3F28  7D8802A6             mfspr r12,LR

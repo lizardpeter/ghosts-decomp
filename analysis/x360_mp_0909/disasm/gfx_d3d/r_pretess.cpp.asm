@@ -3,6 +3,41 @@
 ; 082AA8928  R_InitDrawList  (gfx_d3d/r_pretess.cpp:659)
   082AA8928  7D8802A6             mfspr r12,LR
   082AA892C  481D5C01             bl 0x82c7e52c
+  082AA8930  9421FF90             stwu r1,-0x70(r1)
+  082AA8934  7C7D1B78             or r29,r3,r3
+  082AA8938  4BCE85B1             bl 0x82790ee8
+  082AA893C  5469063E             rlwinm r9,r3,0x0,0x18,0x1f
+  082AA8940  3D608226             lis r11,-0x7dda
+  082AA8944  3D408200             lis r10,-0x7e00
+  082AA8948  2B090000             cmplwi cr6,r9,0x0
+  082AA894C  3BEB9B18             subi r31,r11,0x64e8
+  082AA8950  3BCA0C0C             addi r30,r10,0xc0c
+  082AA8954  409A0020             bne cr6,0x82aa8974
+  082AA8958  3D60820A             lis r11,-0x7df6
+  082AA895C  7FC6F378             or r6,r30,r30
+  082AA8960  38EB2220             addi r7,r11,0x2220
+  082AA8964  7FE3FB78             or r3,r31,r31
+  082AA8968  38A00000             li r5,0x0
+  082AA896C  38800296             li r4,0x296
+  082AA8970  4BE451F1             bl 0x828edb60
+LAB_82aa8974:
+  082AA8974  38A001F8             li r5,0x1f8
+  082AA8978  38800000             li r4,0x0
+  082AA897C  7FA3EB78             or r3,r29,r29
+  082AA8980  481D6071             bl 0x82c7e9f0
+  082AA8984  817D0064             lwz r11,0x64(r29)
+  082AA8988  2B0B0000             cmplwi cr6,r11,0x0
+  082AA898C  419A0020             beq cr6,0x82aa89ac
+  082AA8990  3D608226             lis r11,-0x7dda
+  082AA8994  7FC6F378             or r6,r30,r30
+  082AA8998  38EB9AE8             subi r7,r11,0x6518
+  082AA899C  7FE3FB78             or r3,r31,r31
+  082AA89A0  38A00000             li r5,0x0
+  082AA89A4  3880029E             li r4,0x29e
+  082AA89A8  4BE451B9             bl 0x828edb60
+LAB_82aa89ac:
+  082AA89AC  38210070             addi r1,r1,0x70
+  082AA89B0  481D5BCC             b 0x82c7e57c
 
 ; 082AA89B8  R_EmitDrawSurfList  (gfx_d3d/r_pretess.cpp:759)
   082AA89B8  7D8802A6             mfspr r12,LR
@@ -45,6 +80,10 @@ LAB_82aa8a0c:
   082AA8A48  38A00000             li r5,0x0
   082AA8A4C  38800302             li r4,0x302
   082AA8A50  4BE45111             bl 0x828edb60
+  082AA8A54  38600000             li r3,0x0
+  082AA8A58  4B8779C1             bl 0x82320418
+  082AA8A5C  38210090             addi r1,r1,0x90
+  082AA8A60  481D5B0C             b 0x82c7e56c
 LAB_82aa8a64:
   082AA8A64  3D600000             lis r11,0x0
   082AA8A68  93FD0020             stw r31,0x20(r29)

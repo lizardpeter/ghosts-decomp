@@ -24,10 +24,22 @@ DWORD SleepEx(DWORD dwMilliseconds,BOOL bAlertable)
 
 // 0829F5618  RtlSleep  (<external>/xenon/xdknov12/core/private/flash/corelibs/xrtl/sleep.c:187)
 
-void RtlSleep(void)
+byte RtlSleep(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined8 uVar1;
+  longlong lVar2;
+  longlong lVar3;
+  
+  uVar1 = FUN_82a8cfdc();
+  lVar2 = XapiFormatTimeOut(ZEXT48(&stack0x00000000) - 0x30,uVar1);
+  if (lVar2 == 0) {
+    lVar2 = ZEXT48(&stack0x00000000) - 0x30;
+  }
+  do {
+    lVar3 = KeDelayExecutionThread(1,param_2,lVar2);
+    if ((param_2 & 0xff) == 0) break;
+  } while ((int)lVar3 == 0x101);
+  return -(lVar3 == 0xc0) & 0xc0;
 }
 

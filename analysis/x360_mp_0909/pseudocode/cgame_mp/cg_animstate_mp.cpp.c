@@ -31,11 +31,136 @@ undefined1 CG_AnimationState_GetSoundSurfaceType(int param_1)
 
 // 082339C18  CG_AnimationState_HandleSoundOption  (cgame_mp/cg_animstate_mp.cpp:33)
 
-void CG_AnimationState_HandleSoundOption(void)
+void CG_AnimationState_HandleSoundOption
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  ulonglong uVar1;
+  undefined8 uVar2;
+  int iVar4;
+  undefined8 uVar3;
+  byte bVar5;
+  
+  uVar2 = FUN_82c7e524();
+  iVar4 = CG_GetEntity();
+  uVar1 = param_4 & 0xffff;
+  if ((((uVar1 != DAT_83b777b2) && (uVar1 != DAT_83b777b0)) && (uVar1 != DAT_83b777b4)) &&
+     (uVar1 != DAT_83b777b6)) {
+    uVar2 = SL_ConvertToString(param_4);
+    Com_PrintWarning(1,0xffffffff82008f14,uVar2);
+    return;
+  }
+  bVar5 = *(byte *)(iVar4 + 0x1ca);
+  if (bVar5 < 0x17) {
+    if ((bVar5 == 0x16) || (bVar5 == 5)) goto LAB_82339cd4;
+    if ((bVar5 < 0xd) || (0xe < bVar5)) goto LAB_82339d4c;
+  }
+  else if (bVar5 != 0x1c) {
+LAB_82339d4c:
+    bVar5 = 6;
+    goto LAB_82339cd4;
+  }
+  bVar5 = 0xd;
+LAB_82339cd4:
+  if (((((uVar1 == DAT_83b777b0) && (bVar5 == 5)) || ((uVar1 == DAT_83b777b4 && (bVar5 == 0xd)))) ||
+      ((uVar1 == DAT_83b777b6 && (bVar5 == 0x16)))) || ((uVar1 == DAT_83b777b2 && (bVar5 == 6)))) {
+    uVar3 = SL_ConvertToString(param_3);
+    CG_PlaySoundAliasByName2(uVar2,param_2,iVar4 + 0xdc,uVar3);
+  }
+  return;
+}
+
+
+// 082339D58  CG_AnimationState_UpdateNotetrack  (cgame_mp/cg_animstate_mp.cpp:65)
+
+void CG_AnimationState_UpdateNotetrack(undefined8 param_1,ulonglong param_2,undefined8 param_3)
+
+{
+  short sVar1;
+  undefined4 uVar2;
+  undefined8 uVar3;
+  int iVar5;
+  int iVar6;
+  int iVar7;
+  short sVar9;
+  int iVar8;
+  undefined8 uVar4;
+  undefined4 *puVar10;
+  int iVar11;
+  int iVar12;
+  undefined1 local_a0 [16];
+  undefined1 auStack_90 [144];
+  
+  uVar3 = FUN_82c7e508();
+  if (0x33 < (param_2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff82008fc0,0x4b,0,0xffffffff82008f78,param_2,0x34);
+  }
+  iVar5 = CG_GetEntity(uVar3,param_2);
+  puVar10 = (undefined4 *)(iVar5 + 0xc4);
+  iVar6 = BG_AnimationState_GetClass(puVar10);
+  if (iVar6 == 0) {
+    MyAssertHandler(0xffffffff82008fc0,0x50,0,0xffffffff82000c0c,0xffffffff82002a5c);
+  }
+  iVar7 = I_stricmp(param_3,0xffffffff82008f74);
+  if (iVar7 != 0) {
+    sVar9 = SL_FindLowercaseString(param_3);
+    if (sVar9 != 0) {
+      iVar7 = 0;
+      if (*(short *)(iVar6 + 0x14) != 0) {
+        iVar11 = 0;
+        do {
+          if ((sVar9 == *(short *)(iVar11 + *(int *)(iVar6 + 0x18))) &&
+             (sVar1 = *(short *)(*(int *)(iVar6 + 0x1c) + iVar11), sVar1 != 0)) {
+            if (*(short *)(*(int *)(iVar6 + 0x20) + iVar11) == 0) {
+              uVar4 = SL_ConvertToString(sVar1);
+              CG_PlaySoundAliasByName2(uVar3,param_2,iVar5 + 0xdc,uVar4);
+            }
+            else {
+              CG_AnimationState_HandleSoundOption(uVar3,param_2);
+            }
+          }
+          iVar7 = iVar7 + 1;
+          iVar11 = iVar11 + 2;
+        } while (iVar7 < (int)(uint)*(ushort *)(iVar6 + 0x14));
+      }
+      iVar7 = 0;
+      if (*(short *)(iVar6 + 0x16) != 0) {
+        iVar12 = 0;
+        iVar11 = 0;
+        do {
+          if ((sVar9 == *(short *)(iVar11 + *(int *)(iVar6 + 0x24))) &&
+             (*(int *)(*(int *)(iVar6 + 0x28) + iVar12) != 0)) {
+            if (*(short *)(iVar11 + *(int *)(iVar6 + 0x2c)) == 0) {
+              AnglesToAxis(iVar5 + 0x100,auStack_90);
+              iVar8 = CG_GetLocalClientGlobals(uVar3);
+              FX_PlayOrientedEffect
+                        (uVar3,*(undefined4 *)(*(int *)(iVar6 + 0x28) + iVar12),
+                         *(undefined4 *)(iVar8 + 0x6d208),iVar5 + 0x14,auStack_90);
+            }
+            else {
+              local_a0[0] = 0xfe;
+              iVar8 = CG_GetBoneIndex(uVar3,*puVar10,
+                                      *(undefined2 *)(iVar11 + *(int *)(iVar6 + 0x2c)),local_a0);
+              if (iVar8 == 0) {
+                uVar2 = **(undefined4 **)(*(int *)(iVar6 + 0x28) + iVar12);
+                uVar4 = SL_ConvertToStringSafe(*(undefined2 *)(iVar11 + *(int *)(iVar6 + 0x2c)));
+                Com_PrintWarning(0xe,0xffffffff82008f38,uVar4,uVar2);
+              }
+              else {
+                iVar8 = CG_GetLocalClientGlobals(uVar3);
+                FX_PlayBoltedEffect(uVar3,*(undefined4 *)(*(int *)(iVar6 + 0x28) + iVar12),
+                                    *(undefined4 *)(iVar8 + 0x6d208),*puVar10,local_a0[0]);
+              }
+            }
+          }
+          iVar7 = iVar7 + 1;
+          iVar11 = iVar11 + 2;
+          iVar12 = iVar12 + 4;
+        } while (iVar7 < (int)(uint)*(ushort *)(iVar6 + 0x16));
+      }
+    }
+  }
+  return;
 }
 
 

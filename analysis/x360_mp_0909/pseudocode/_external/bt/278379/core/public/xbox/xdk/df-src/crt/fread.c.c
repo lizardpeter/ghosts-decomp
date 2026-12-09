@@ -5,8 +5,36 @@
 size_t fread_s(void *_DstBuf,size_t _DstSize,size_t _ElementSize,size_t _Count,FILE *_File)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520(_DstBuf,_DstSize,_ElementSize,_Count,_File);
+  void *_DstBuf_00;
+  int *piVar1;
+  size_t sVar2;
+  ulonglong uVar3;
+  ulonglong uVar4;
+  ulonglong uVar5;
+  FILE *_File_00;
+  FILE *pFStack00000034;
+  
+  uVar5 = (ulonglong)(int)_File;
+  uVar4 = (ulonglong)(int)_Count;
+  uVar3 = (ulonglong)(int)_ElementSize;
+  _DstBuf_00 = (void *)FUN_82c7e520(_DstBuf);
+  _File_00 = (FILE *)uVar5;
+  if (((uVar3 & 0xffffffff) != 0) && ((uVar4 & 0xffffffff) != 0)) {
+    pFStack00000034 = _File_00;
+    if ((uVar5 & 0xffffffff) != 0) {
+      _lock_file(_File_00);
+      sVar2 = _fread_nolock_s(_DstBuf_00,_DstSize,(size_t)uVar3,(size_t)uVar4,_File_00);
+      FUN_82c83af4();
+      return sVar2;
+    }
+    if (_DstSize != 0xffffffff) {
+      memset(_DstBuf_00,0,_DstSize);
+    }
+    piVar1 = _errno();
+    *piVar1 = 0x16;
+    _invalid_parameter_noinfo();
+  }
+  return 0;
 }
 
 
@@ -15,8 +43,152 @@ size_t fread_s(void *_DstBuf,size_t _DstSize,size_t _ElementSize,size_t _Count,F
 size_t _fread_nolock_s(void *_DstBuf,size_t _DstSize,size_t _ElementSize,size_t _Count,FILE *_File)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e508(_DstBuf,_DstSize,_ElementSize,_Count,_File);
+  FILE *_File_00;
+  ulonglong uVar1;
+  int *piVar3;
+  void *_Dst;
+  undefined1 *_DstBuf_00;
+  int iVar4;
+  longlong lVar2;
+  ulonglong uVar5;
+  rsize_t _MaxCount;
+  uint uVar6;
+  size_t sVar7;
+  size_t sVar8;
+  ulonglong uVar9;
+  ulonglong uVar10;
+  ulonglong uVar11;
+  ulonglong uVar12;
+  ulonglong uVar13;
+  
+  uVar10 = (ulonglong)(int)_File;
+  uVar9 = (ulonglong)(int)_Count;
+  uVar5 = (ulonglong)(int)_ElementSize;
+  uVar11 = (ulonglong)(int)_DstSize;
+  uVar1 = FUN_82c7e508(_DstBuf);
+  if (((uVar5 & 0xffffffff) != 0) && ((uVar9 & 0xffffffff) != 0)) {
+    if ((uVar1 & 0xffffffff) != 0) {
+      sVar7 = (size_t)uVar11;
+      _Dst = (void *)uVar1;
+      if (((uVar10 & 0xffffffff) != 0) &&
+         (trapWord(6,uVar5,0), (uVar9 & 0xffffffff) <= 0xffffffff / (uVar5 & 0xffffffff))) {
+LAB_82c83830:
+        _File_00 = (FILE *)uVar10;
+        sVar8 = (size_t)uVar9;
+        uVar9 = (longlong)(int)uVar5 * (longlong)(int)sVar8;
+        if ((_File_00->_flag & 0x10cU) == 0) {
+          uVar10 = 0x1000;
+        }
+        else {
+          uVar10 = (ulonglong)(uint)_File_00->_bufsiz;
+        }
+        if ((uVar9 & 0xffffffff) == 0) {
+          return sVar8;
+        }
+        uVar13 = uVar9;
+        do {
+          _DstBuf_00 = (undefined1 *)uVar1;
+          if ((_File_00->_flag & 0x10cU) == 0) {
+LAB_82c838d4:
+            if ((uVar13 & 0xffffffff) < uVar10) {
+              iVar4 = _filbuf(_File_00);
+              if (iVar4 == -1) {
+                sVar7 = (size_t)((uVar9 - uVar13 & 0xffffffff) / (uVar5 & 0xffffffff));
+LAB_82c839d8:
+                trapWord(6,uVar5,0);
+                return sVar7;
+              }
+              if ((uVar11 & 0xffffffff) == 0) goto LAB_82c839a4;
+              *_DstBuf_00 = (char)iVar4;
+              uVar13 = uVar13 - 1;
+              uVar10 = (ulonglong)(uint)_File_00->_bufsiz;
+              uVar1 = uVar1 + 1;
+              uVar11 = uVar11 - 1;
+            }
+            else {
+              if (uVar10 == 0) {
+                uVar12 = 0x7fffffff;
+                if ((uVar13 & 0xffffffff) < 0x80000000) {
+                  uVar12 = uVar13;
+                }
+              }
+              else {
+                trapWord(6,uVar10,0);
+                if ((uVar13 & 0xffffffff) < 0x80000000) {
+                  uVar12 = (longlong)(int)((uVar13 & 0xffffffff) / uVar10) * (longlong)(int)uVar10;
+                }
+                else {
+                  uVar12 = (longlong)(int)(0x7fffffff / uVar10) * (longlong)(int)uVar10;
+                }
+              }
+              if ((uVar11 & 0xffffffff) < (uVar12 & 0xffffffff)) {
+LAB_82c839a4:
+                if (sVar7 != 0xffffffff) {
+                  memset(_Dst,0,sVar7);
+                }
+                piVar3 = _errno();
+                iVar4 = 0x22;
+                goto LAB_82c837d0;
+              }
+              iVar4 = _fileno(_File_00);
+              iVar4 = _read(iVar4,_DstBuf_00,(uint)uVar12);
+              lVar2 = (longlong)iVar4;
+              if (iVar4 == 0) {
+                uVar6 = _File_00->_flag | 0x10;
+LAB_82c839e8:
+                _File_00->_flag = uVar6;
+                trapWord(6,uVar5,0);
+                return (size_t)((uVar9 - uVar13 & 0xffffffff) / (uVar5 & 0xffffffff));
+              }
+              if (iVar4 == -1) {
+                uVar6 = _File_00->_flag | 0x20;
+                goto LAB_82c839e8;
+              }
+              uVar13 = uVar13 - lVar2;
+              uVar1 = lVar2 + uVar1;
+              uVar11 = uVar11 - lVar2;
+            }
+          }
+          else {
+            uVar6 = _File_00->_cnt;
+            if (uVar6 == 0) goto LAB_82c838d4;
+            if ((int)uVar6 < 0) {
+              _File_00->_flag = _File_00->_flag | 0x20;
+              sVar7 = (size_t)((uVar9 - uVar13 & 0xffffffff) / (uVar5 & 0xffffffff));
+              goto LAB_82c839d8;
+            }
+            uVar12 = (ulonglong)uVar6;
+            if ((uVar13 & 0xffffffff) < (ulonglong)uVar6) {
+              uVar12 = uVar13;
+            }
+            if ((uVar11 & 0xffffffff) < (uVar12 & 0xffffffff)) goto LAB_82c839a4;
+            _MaxCount = (rsize_t)uVar12;
+            memcpy_s(_DstBuf_00,(rsize_t)uVar11,_File_00->_ptr,_MaxCount);
+            uVar13 = uVar13 - uVar12;
+            uVar1 = uVar12 + uVar1;
+            _File_00->_ptr = _File_00->_ptr + _MaxCount;
+            uVar11 = uVar11 - uVar12;
+            _File_00->_cnt = _File_00->_cnt - _MaxCount;
+          }
+          if ((uVar13 & 0xffffffff) == 0) {
+            return sVar8;
+          }
+        } while( true );
+      }
+      if (sVar7 != 0xffffffff) {
+        memset(_Dst,0,sVar7);
+      }
+      if (((uVar10 & 0xffffffff) != 0) &&
+         (trapWord(6,uVar5,0), (uVar9 & 0xffffffff) <= 0xffffffff / (uVar5 & 0xffffffff)))
+      goto LAB_82c83830;
+    }
+    piVar3 = _errno();
+    iVar4 = 0x16;
+LAB_82c837d0:
+    *piVar3 = iVar4;
+    _invalid_parameter_noinfo();
+  }
+  return 0;
 }
 
 

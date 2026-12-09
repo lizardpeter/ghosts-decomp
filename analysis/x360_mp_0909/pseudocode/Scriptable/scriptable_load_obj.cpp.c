@@ -6,7 +6,6 @@ void Scriptable_LoadDef_FastFile(ulonglong param_1)
 
 {
   if ((param_1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820f6198,0xd9e,0,0xffffffff82000c0c,0xffffffff82000c10);
   }
   DB_FindXAssetHeader(0x32,param_1,1);
@@ -19,8 +18,15 @@ void Scriptable_LoadDef_FastFile(ulonglong param_1)
 void Scriptable_LoadDef(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  ulonglong uVar1;
+  
+  uVar1 = FUN_82c7e528();
+  if ((uVar1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff820f6198,0xdb1,0,0xffffffff82000c0c,0xffffffff82000c10);
+    MyAssertHandler(0xffffffff820f6198,0xd9e,0,0xffffffff82000c0c,0xffffffff82000c10);
+  }
+  DB_FindXAssetHeader(0x32,uVar1,1);
+  return;
 }
 
 
@@ -30,7 +36,6 @@ undefined4 ScriptableInst_GetDef(undefined4 *param_1)
 
 {
   if (param_1 == (undefined4 *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820f6198,0xdb8,0,0xffffffff82000c0c,0xffffffff820f2a98);
   }
   return *param_1;
@@ -39,71 +44,154 @@ undefined4 ScriptableInst_GetDef(undefined4 *param_1)
 
 // 08279FED8  ScriptableInst_GetPartCount  (Scriptable/scriptable_load_obj.cpp:3518)
 
-void ScriptableInst_GetPartCount(void)
+undefined1 ScriptableInst_GetPartCount(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined1 uVar1;
+  int *piVar2;
+  
+  piVar2 = (int *)FUN_82c7e52c();
+  if (piVar2 == (int *)0x0) {
+    MyAssertHandler(0xffffffff820f6198,0xdbf,0,0xffffffff82000c0c,0xffffffff820f2a98);
+  }
+  if (*piVar2 == 0) {
+    MyAssertHandler(0xffffffff820f6198,0xdc0,0,0xffffffff82000c0c,0xffffffff820f2d8c);
+    uVar1 = *(undefined1 *)(*piVar2 + 0x1d);
+  }
+  else {
+    uVar1 = *(undefined1 *)(*piVar2 + 0x1d);
+  }
+  return uVar1;
 }
 
 
 // 08279FF68  ScriptableInst_GetPartDef  (Scriptable/scriptable_load_obj.cpp:3526)
 
-void ScriptableInst_GetPartDef(void)
+longlong ScriptableInst_GetPartDef(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int *piVar1;
+  
+  piVar1 = (int *)FUN_82c7e528();
+  if (piVar1 == (int *)0x0) {
+    MyAssertHandler(0xffffffff820f6198,0xdc7,0,0xffffffff82000c0c,0xffffffff820f2a98);
+  }
+  if (*piVar1 == 0) {
+    MyAssertHandler(0xffffffff820f6198,0xdc8,0,0xffffffff82000c0c,0xffffffff820f2d8c);
+  }
+  if ((ulonglong)*(byte *)(*piVar1 + 0x1d) <= (param_2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff820f6198,0xdc9,0,0xffffffff820f61f8,param_2);
+  }
+  return (ulonglong)*(uint *)(*piVar1 + 0x10) +
+         (param_2 + (param_2 & 0x7fffffff) * 2 & 0x3fffffff) * 4;
 }
 
 
 // 0827A0028  ScriptableInst_GetPartState  (Scriptable/scriptable_load_obj.cpp:3535)
 
-void ScriptableInst_GetPartState(void)
+longlong ScriptableInst_GetPartState(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int *piVar1;
+  
+  piVar1 = (int *)FUN_82c7e528();
+  if (piVar1 == (int *)0x0) {
+    MyAssertHandler(0xffffffff820f6198,0xdd0,0,0xffffffff82000c0c,0xffffffff820f2a98);
+  }
+  if (piVar1[0xb] == 0) {
+    MyAssertHandler(0xffffffff820f6198,0xdd1,0,0xffffffff82000c0c,0xffffffff820f623c);
+  }
+  if ((ulonglong)*(byte *)(*piVar1 + 0x1d) <= (param_2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff820f6198,0xdd2,0,0xffffffff820f61f8,param_2);
+  }
+  return (param_2 & 0x3fffffff) * 4 + (ulonglong)(uint)piVar1[0xb];
 }
 
 
 // 0827A00D8  ScriptableInst_GetActiveStateDef  (Scriptable/scriptable_load_obj.cpp:3544)
 
-void ScriptableInst_GetActiveStateDef(void)
+longlong ScriptableInst_GetActiveStateDef(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  ulonglong uVar1;
+  uint *puVar2;
+  int iVar3;
+  
+  uVar1 = FUN_82c7e524();
+  if ((uVar1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff820f6198,0xdd9,0,0xffffffff82000c0c,0xffffffff820f2a98);
+  }
+  puVar2 = (uint *)ScriptableInst_GetPartDef(uVar1,param_2);
+  iVar3 = ScriptableInst_GetPartState(uVar1,param_2);
+  if (*(byte *)((int)puVar2 + 6) <= *(byte *)(iVar3 + 3)) {
+    MyAssertHandler(0xffffffff820f6198,0xdde,0,0xffffffff820f3238);
+  }
+  if (*puVar2 == 0) {
+    MyAssertHandler(0xffffffff820f6198,0xddf,0,0xffffffff82000c0c,0xffffffff820f6254);
+  }
+  return (ulonglong)*(byte *)(iVar3 + 3) * 0x10 + (ulonglong)*puVar2;
 }
 
 
 // 0827A01A8  ScriptableInst_GetEventStreamBuf  (Scriptable/scriptable_load_obj.cpp:3557)
 
-void ScriptableInst_GetEventStreamBuf(void)
+longlong ScriptableInst_GetEventStreamBuf(undefined8 param_1,ulonglong param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int *piVar1;
+  
+  piVar1 = (int *)FUN_82c7e524();
+  if (piVar1 == (int *)0x0) {
+    MyAssertHandler(0xffffffff820f6198,0xde6,0,0xffffffff82000c0c,0xffffffff820f2a98);
+  }
+  if (piVar1[0xc] == 0) {
+    MyAssertHandler(0xffffffff820f6198,0xde7,0,0xffffffff82000c0c,0xffffffff820f62c4);
+  }
+  if ((((ulonglong)*(byte *)(*piVar1 + 0x21) - param_3) + 1 & 0xffffffff) <= (param_2 & 0xffffffff))
+  {
+    MyAssertHandler(0xffffffff820f6198,0xde8,0,0xffffffff820f6268,param_2);
+  }
+  return (uint)piVar1[0xc] + param_2;
 }
 
 
 // 0827A0260  ScriptableInst_GetEventConstantsBuf  (Scriptable/scriptable_load_obj.cpp:3566)
 
-void ScriptableInst_GetEventConstantsBuf(void)
+longlong ScriptableInst_GetEventConstantsBuf(undefined8 param_1,ulonglong param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int *piVar1;
+  
+  piVar1 = (int *)FUN_82c7e524();
+  if (piVar1 == (int *)0x0) {
+    MyAssertHandler(0xffffffff820f6198,0xdef,0,0xffffffff82000c0c,0xffffffff820f2a98);
+  }
+  if (piVar1[1] == 0) {
+    MyAssertHandler(0xffffffff820f6198,0xdf0,0,0xffffffff82000c0c,0xffffffff820f633c);
+  }
+  if ((((ulonglong)*(byte *)(*piVar1 + 0x22) - param_3) + 1 & 0xffffffff) <= (param_2 & 0xffffffff))
+  {
+    MyAssertHandler(0xffffffff820f6198,0xdf1,0,0xffffffff820f62e0,param_2);
+  }
+  return (uint)piVar1[1] + param_2;
 }
 
 
 // 0827A0318  ScriptableInst_HasModel  (Scriptable/scriptable_load_obj.cpp:3575)
 
-void ScriptableInst_HasModel(void)
+bool ScriptableInst_HasModel(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int *piVar1;
+  
+  piVar1 = (int *)FUN_82c7e52c();
+  if (piVar1 == (int *)0x0) {
+    MyAssertHandler(0xffffffff820f6198,0xdf8,0,0xffffffff82000c0c,0xffffffff820f2a98);
+  }
+  if (*piVar1 == 0) {
+    MyAssertHandler(0xffffffff820f6198,0xdf9,0,0xffffffff82000c0c,0xffffffff820f2d8c);
+  }
+  return *(int *)(*piVar1 + 4) != 0;
 }
 
 
@@ -113,7 +201,6 @@ ulonglong ScriptableInst_HasShadow(int param_1)
 
 {
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820f6198,0xe00,0,0xffffffff82000c0c,0xffffffff820f2a98);
   }
   return (~(ulonglong)*(byte *)(param_1 + 0x26) & 0xffffffff) >> 1 & 1;

@@ -50,10 +50,24 @@ ulonglong LFReleaseSemaphore(HANDLE param_1,LONG param_2)
 
 // 082C4BDA0  LFWaitForSingleObjectEx  (<external>/xenon/xdknov12/core/private/flash/corelibs/xmcore/winhelper.cpp:150)
 
-void LFWaitForSingleObjectEx(void)
+ulonglong LFWaitForSingleObjectEx(undefined8 param_1,ulonglong param_2,BOOL param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  HANDLE hHandle;
+  ulonglong uVar1;
+  DWORD DVar2;
+  
+  hHandle = (HANDLE)FUN_82c7e52c();
+  if ((param_2 & 0xffffffff) == 0) {
+    uVar1 = 0x102;
+  }
+  else {
+    DVar2 = WaitForSingleObjectEx(hHandle,(DWORD)param_2,param_3);
+    uVar1 = (ulonglong)(int)DVar2;
+    if (0 < (int)DVar2) {
+      uVar1 = (ulonglong)DVar2 & 0xffff | 0x80070000;
+    }
+  }
+  return uVar1;
 }
 

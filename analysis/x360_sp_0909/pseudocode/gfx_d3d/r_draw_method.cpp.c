@@ -179,7 +179,6 @@ void R_UpdateDrawMethod(undefined8 param_1,int param_2)
   
   iVar1 = FUN_82a8cfc0();
   if (0xfd < *(uint *)(param_2 + 0x1c4)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821e57b0,0xbd,0,0xffffffff821e5754,0xffffffff821e577c);
   }
   uVar6 = 0;
@@ -190,14 +189,12 @@ void R_UpdateDrawMethod(undefined8 param_1,int param_2)
       if ((*(int *)(param_2 + 0xc94) != 0) &&
          (iVar2 = Com_BitCheckAssert(iVar1 + 0x1524,uVar6,0x20), iVar2 != 0)) {
         if (uVar7 == 0) {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff821e57b0,0xc4,0,0xffffffff82000bdc,0xffffffff821e5708);
         }
         uVar7 = uVar7 + 3;
       }
       if (uVar7 == 5) {
         if (*piVar5 == 0) {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff821e57b0,0xca,0,0xffffffff82000bdc,0xffffffff821e572c);
         }
         if (*(int *)(*piVar5 + 0xc) != 0) {

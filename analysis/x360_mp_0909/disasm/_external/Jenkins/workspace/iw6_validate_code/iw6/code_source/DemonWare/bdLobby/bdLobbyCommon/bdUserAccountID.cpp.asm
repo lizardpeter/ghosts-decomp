@@ -199,14 +199,82 @@ LAB_82c59110:
 ; 082C59270  ContextSerialization::writeUserID  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdLobbyCommon/bdUserAccountID.cpp:86)
   082C59270  7D8802A6             mfspr r12,LR
   082C59274  480252B9             bl 0x82c7e52c
+  082C59278  3BE1FF90             subi r31,r1,0x70
+  082C5927C  9421FF90             stwu r1,-0x70(r1)
+  082C59280  7C7E1B78             or r30,r3,r3
+  082C59284  907F0084             stw r3,0x84(r31)
+  082C59288  7C9D2378             or r29,r4,r4
+  082C5928C  80630000             lwz r3,0x0(r3)
+  082C59290  E8840018             ld r4,0x18(r4)
+  082C59294  4BFF480D             bl 0x82c4daa0
+  082C59298  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082C5929C  41820020             beq 0x82c592bc
+  082C592A0  38A0000A             li r5,0xa
+  082C592A4  807E0000             lwz r3,0x0(r30)
+  082C592A8  389D0008             addi r4,r29,0x8
+  082C592AC  4BFF51BD             bl 0x82c4e468
+  082C592B0  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082C592B4  39600001             li r11,0x1
+  082C592B8  40820008             bne 0x82c592c0
+LAB_82c592bc:
+  082C592BC  39600000             li r11,0x0
+LAB_82c592c0:
+  082C592C0  557D063E             rlwinm r29,r11,0x0,0x18,0x1f
+  082C592C4  7FC3F378             or r3,r30,r30
+  082C592C8  4BFF73C9             bl 0x82c50690
+  082C592CC  7FA3EB78             or r3,r29,r29
+  082C592D0  383F0070             addi r1,r31,0x70
+  082C592D4  480252A8             b 0x82c7e57c
 
 ; 082C59308  ContextSerialization::writeContext  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdLobbyCommon/bdUserAccountID.cpp:98)
   082C59308  7D8802A6             mfspr r12,LR
   082C5930C  48025221             bl 0x82c7e52c
+  082C59310  3BE1FF90             subi r31,r1,0x70
+  082C59314  9421FF90             stwu r1,-0x70(r1)
+  082C59318  7C7E1B78             or r30,r3,r3
+  082C5931C  907F0084             stw r3,0x84(r31)
+  082C59320  38A00010             li r5,0x10
+  082C59324  80630000             lwz r3,0x0(r3)
+  082C59328  4BFF5141             bl 0x82c4e468
+  082C5932C  7C7D1B78             or r29,r3,r3
+  082C59330  7FC3F378             or r3,r30,r30
+  082C59334  4BFF735D             bl 0x82c50690
+  082C59338  7FA3EB78             or r3,r29,r29
+  082C5933C  383F0070             addi r1,r31,0x70
+  082C59340  4802523C             b 0x82c7e57c
 
 ; 082C59378  ContextSerialization::readUserID  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdLobbyCommon/bdUserAccountID.cpp:109)
   082C59378  7D8802A6             mfspr r12,LR
   082C5937C  480251B1             bl 0x82c7e52c
+  082C59380  3BE1FF90             subi r31,r1,0x70
+  082C59384  9421FF90             stwu r1,-0x70(r1)
+  082C59388  7C7E1B78             or r30,r3,r3
+  082C5938C  907F0084             stw r3,0x84(r31)
+  082C59390  7C9D2378             or r29,r4,r4
+  082C59394  38840018             addi r4,r4,0x18
+  082C59398  80630000             lwz r3,0x0(r3)
+  082C5939C  4BFF4AFD             bl 0x82c4de98
+  082C593A0  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  082C593A4  314BFFFF             subic r10,r11,0x1
+  082C593A8  7D6A5910             subfe r11,r10,r11
+  082C593AC  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  082C593B0  41820020             beq 0x82c593d0
+  082C593B4  38A0000A             li r5,0xa
+  082C593B8  807E0000             lwz r3,0x0(r30)
+  082C593BC  389D0008             addi r4,r29,0x8
+  082C593C0  4BFF4BA9             bl 0x82c4df68
+  082C593C4  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082C593C8  39600001             li r11,0x1
+  082C593CC  40820008             bne 0x82c593d4
+LAB_82c593d0:
+  082C593D0  39600000             li r11,0x0
+LAB_82c593d4:
+  082C593D4  557D063E             rlwinm r29,r11,0x0,0x18,0x1f
+  082C593D8  7FC3F378             or r3,r30,r30
+  082C593DC  4B6F775D             bl 0x82350b38
+  082C593E0  7FA3EB78             or r3,r29,r29
+  082C593E4  383F0070             addi r1,r31,0x70
+  082C593E8  48025194             b 0x82c7e57c
 
 ; 082C59120  bdUserAccountID::`scalar_deleting_destructor'  (line unknown)
   082C59120  7D8802A6             mfspr r12,LR

@@ -2,31 +2,64 @@
 
 // 082569D18  LocalToWorldOriginAndAngles  (game/g_animscripted.cpp:13)
 
-void LocalToWorldOriginAndAngles(void)
+void LocalToWorldOriginAndAngles
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined8 uVar1;
+  undefined1 auStack_80 [48];
+  undefined1 auStack_50 [80];
+  
+  uVar1 = FUN_82a8cfdc();
+  MatrixTransformVector43(param_2,uVar1,param_4);
+  QuatToAxis(param_3,auStack_80);
+  MatrixMultiply(auStack_80,uVar1,auStack_50);
+  AxisToAngles(auStack_50,param_5);
+  return;
 }
 
 
 // 082569D70  CalcDeltaOriginAndAngles  (game/g_animscripted.cpp:27)
 
-void CalcDeltaOriginAndAngles(void)
+void CalcDeltaOriginAndAngles
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined1 auStack_a0 [16];
+  undefined1 auStack_90 [16];
+  undefined1 auStack_80 [48];
+  undefined1 auStack_50 [80];
+  
   FUN_82a8cfdc();
+  XAnimCalcAbsDelta();
+  MatrixTransformVector43(auStack_a0,param_3,param_4);
+  QuatToAxis(auStack_90,auStack_80);
+  MatrixMultiply(auStack_80,param_3,auStack_50);
+  AxisToAngles(auStack_50,param_5);
+  return;
 }
 
 
 // 082569DD8  GetDeltaOriginAndAngles  (game/g_animscripted.cpp:38)
 
-void GetDeltaOriginAndAngles(void)
+void GetDeltaOriginAndAngles
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5,undefined8 param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined1 auStack_90 [16];
+  undefined1 auStack_80 [48];
+  undefined1 auStack_50 [80];
+  
   FUN_82a8cfd8();
+  XAnimGetAbsDelta(0x3ff0000000000000);
+  MatrixTransformVector43(param_4,param_3,param_5);
+  QuatToAxis(auStack_90,auStack_80);
+  MatrixMultiply(auStack_80,param_3,auStack_50);
+  AxisToAngles(auStack_50,param_6);
+  return;
 }
 
 
@@ -133,11 +166,48 @@ void G_Animscripted_DeathPlant
 
 // 082569E48  G_AnimScripted_ClearAnimWeights  (game/g_animscripted.cpp:112)
 
-void G_AnimScripted_ClearAnimWeights(void)
+void G_AnimScripted_ClearAnimWeights
+               (undefined8 param_1,undefined8 param_2,ulonglong param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined2 uVar1;
+  int iVar2;
+  undefined8 uVar3;
+  undefined8 extraout_f1;
+  undefined8 uVar4;
+  double dVar5;
+  undefined8 uVar6;
+  double dVar7;
+  undefined8 uVar8;
+  
   FUN_82a8cfd8();
+  uVar3 = FUN_82a8d438();
+  uVar6 = extraout_f1;
+  if ((((param_4 & 0xffffffff) != 0) &&
+      (iVar2 = (int)param_4, dVar7 = 0.0, *(float *)(iVar2 + 0x10dc) != 0.0)) &&
+     (*(char *)(iVar2 + 0x10f7) != '\0')) {
+    uVar4 = XAnimGetWeight(param_2,*(undefined2 *)(iVar2 + 0x10f0));
+    dVar5 = (double)XAnimGetWeight(param_2,*(undefined2 *)(iVar2 + 0x10f2));
+    uVar8 = 0x3ff0000000000000;
+    if (dVar5 <= dVar7) {
+      dVar5 = (double)XAnimGetWeight(param_2,*(undefined2 *)(iVar2 + 0x10f4));
+      if (dVar7 < dVar5) {
+        uVar1 = *(undefined2 *)(iVar2 + 0x10f4);
+        goto LAB_82569ee4;
+      }
+    }
+    else {
+      uVar1 = *(undefined2 *)(iVar2 + 0x10f2);
+LAB_82569ee4:
+      XAnimSetGoalWeightKnob(dVar5,uVar6,uVar8,uVar3,uVar1);
+    }
+    XAnimSetCompleteGoalWeight(uVar4,uVar6,uVar8,uVar3,*(undefined2 *)(iVar2 + 0x10f0));
+    if ((param_3 & 0xffffffff) == 0) goto LAB_82569f3c;
+  }
+  XAnimClearTreeGoalWeightsStrict(uVar6,param_2,param_3);
+LAB_82569f3c:
+  FUN_82a8d484();
+  return;
 }
 
 
@@ -174,7 +244,6 @@ void G_Animscripted(undefined8 param_1,undefined8 param_2,undefined8 param_3,und
   }
   uVar2 = GScr_GetEntAnimTree(iVar4);
   if ((uVar2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82071960,0xa3,0,0xffffffff82000bdc,0xffffffff8203c1fc);
   }
   iVar5 = *(int *)(iVar4 + 0x1dc);
@@ -286,13 +355,155 @@ void G_ReduceOriginError(double param_1,float *param_2,float *param_3)
 }
 
 
-// 08256A7F8  G_AnimScripted_UpdateEntityOriginAndAngles  (game/g_animscripted.cpp:313)
+// 082569F50  G_ReduceAnglesError  (game/g_animscripted.cpp:240)
 
-void G_AnimScripted_UpdateEntityOriginAndAngles(void)
+void G_ReduceAnglesError(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int iVar1;
+  longlong lVar2;
+  float *pfVar3;
+  double dVar4;
+  double extraout_f1;
+  double dVar5;
+  double dVar6;
+  
+  iVar1 = FUN_82a8cfdc();
+  iVar1 = iVar1 - (int)param_2;
+  lVar2 = 3;
+  dVar5 = 0.0;
+  dVar6 = extraout_f1;
+  do {
+    pfVar3 = (float *)param_2;
+    dVar4 = (double)*pfVar3;
+    if (dVar4 != dVar5) {
+      if (dVar4 <= dVar6) {
+        if (-dVar6 <= dVar4) {
+          *(float *)(iVar1 + (int)pfVar3) = (float)(dVar4 + (double)*(float *)(iVar1 + (int)pfVar3))
+          ;
+          *pfVar3 = (float)dVar5;
+        }
+        else {
+          *pfVar3 = (float)(dVar4 + dVar6);
+          dVar4 = (double)AngleNormalize360((double)(float)((double)*(float *)(iVar1 + (int)pfVar3)
+                                                           - dVar6));
+          *(float *)(iVar1 + (int)pfVar3) = (float)dVar4;
+        }
+      }
+      else {
+        *pfVar3 = (float)(dVar4 - dVar6);
+        dVar4 = (double)AngleNormalize360((double)(float)(dVar6 + (double)*(float *)(iVar1 + (int)
+                                                  pfVar3)));
+        *(float *)(iVar1 + (int)pfVar3) = (float)dVar4;
+      }
+    }
+    lVar2 = lVar2 + -1;
+    param_2 = param_2 + 4;
+  } while (lVar2 != 0);
+  return;
+}
+
+
+// 08256A690  G_AnimScripted_Think_DeathPlant  (game/g_animscripted.cpp:268)
+
+void G_AnimScripted_Think_DeathPlant
+               (undefined8 param_1,undefined8 param_2,float *param_3,float *param_4)
+
+{
+  int iVar1;
+  float fVar2;
+  int iVar3;
+  double dVar4;
+  float local_80;
+  float local_7c;
+  float local_78;
+  float local_70;
+  float local_6c;
+  float local_68;
+  float local_60 [10];
+  char local_36;
+  
+  iVar3 = FUN_82a8cfd8();
+  iVar1 = *(int *)(iVar3 + 0x1dc);
+  local_80 = *param_3;
+  local_7c = param_3[1];
+  local_78 = *(float *)(iVar1 + 0x50) + param_3[2] + 18.0;
+  local_68 = (*(float *)(iVar1 + 0x50) - 18.0) + param_3[2];
+  local_70 = local_80;
+  local_6c = local_7c;
+  G_TraceCapsule(local_60,&local_80,&local_70,0xffffffff82090ee8,*(undefined2 *)(iVar3 + 0x84),
+                 0x820015);
+  if ((local_36 == '\0') && (local_60[0] < 1.0)) {
+    fVar2 = (local_68 - local_78) * local_60[0] + local_78;
+    *(float *)(iVar1 + 0x50) = fVar2 - param_3[2];
+    *param_3 = (local_70 - local_80) * local_60[0] + local_80;
+    param_3[1] = (local_6c - local_7c) * local_60[0] + local_7c;
+    param_3[2] = fVar2;
+  }
+  if (0.0 <= *(float *)(iVar1 + 0x5c)) {
+    fVar2 = *(float *)(iVar1 + 0x5c) + 0.05;
+    *(float *)(iVar1 + 0x5c) = fVar2;
+    if (1.0 < fVar2) {
+      *(undefined4 *)(iVar1 + 0x5c) = 0x3f800000;
+    }
+    dVar4 = (double)*(float *)(iVar1 + 0x5c);
+  }
+  else {
+    dVar4 = (double)XAnimGetTime(param_2,*(undefined2 *)(iVar1 + 0x48));
+  }
+  *param_4 = (float)((double)*(float *)(iVar1 + 0x54) * dVar4 + (double)*param_4);
+  param_4[2] = (float)((double)*(float *)(iVar1 + 0x58) * dVar4 + (double)param_4[2]);
+  return;
+}
+
+
+// 08256A7F8  G_AnimScripted_UpdateEntityOriginAndAngles  (game/g_animscripted.cpp:313)
+
+void G_AnimScripted_UpdateEntityOriginAndAngles
+               (undefined8 param_1,undefined4 *param_2,undefined8 param_3)
+
+{
+  int iVar1;
+  char cVar2;
+  undefined4 *puVar3;
+  undefined1 auStack_c0 [36];
+  undefined4 local_9c;
+  undefined4 local_98;
+  undefined4 local_94;
+  undefined1 auStack_90 [36];
+  undefined4 local_6c;
+  undefined4 local_68;
+  undefined4 local_64;
+  undefined1 auStack_60 [96];
+  
+  iVar1 = FUN_82a8cfd8();
+  if (*(int *)(iVar1 + 0x1d4) == 0) {
+    *(undefined4 *)(iVar1 + 0xec) = *param_2;
+    *(undefined4 *)(iVar1 + 0xf0) = param_2[1];
+    *(undefined4 *)(iVar1 + 0xf4) = param_2[2];
+    puVar3 = (undefined4 *)param_3;
+    *(undefined4 *)(iVar1 + 0xf8) = *puVar3;
+    *(undefined4 *)(iVar1 + 0xfc) = puVar3[1];
+    *(undefined4 *)(iVar1 + 0x100) = puVar3[2];
+  }
+  else {
+    G_CalcTagParentRelAxis(iVar1,auStack_60);
+    local_6c = *param_2;
+    local_68 = param_2[1];
+    local_64 = param_2[2];
+    AnglesToAxis(param_3,auStack_90);
+    MatrixMultiply43(auStack_90,auStack_60,auStack_c0);
+    *(undefined4 *)(iVar1 + 0xec) = local_9c;
+    *(undefined4 *)(iVar1 + 0xf0) = local_98;
+    *(undefined4 *)(iVar1 + 0xf4) = local_94;
+    AxisToAngles(auStack_c0,iVar1 + 0xf8);
+    G_CalcTagAxis(iVar1,0);
+  }
+  cVar2 = CoOp_ValidateDemoAsserts();
+  if (cVar2 != '\0') {
+    CoOp_CheckSumVec3(iVar1 + 0xec,0xffffffff82071960,0x150);
+  }
+  return;
 }
 
 
@@ -301,8 +512,53 @@ void G_AnimScripted_UpdateEntityOriginAndAngles(void)
 void G_Animscripted_Think(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int iVar1;
+  int iVar2;
+  int iVar5;
+  ulonglong uVar3;
+  undefined8 uVar4;
+  char cVar6;
+  undefined1 auStack_50 [16];
+  undefined1 auStack_40 [64];
+  
+  iVar5 = FUN_82a8cfd8();
+  iVar1 = *(int *)(iVar5 + 0x1dc);
+  if (iVar1 != 0) {
+    uVar3 = G_GetEntAnimTree();
+    if (((uVar3 & 0xffffffff) == 0) || (*(short *)(iVar1 + 0x48) == 0)) {
+      MT_Free(iVar1,0x60);
+      *(undefined4 *)(iVar5 + 0x1dc) = 0;
+    }
+    else {
+      uVar4 = Com_GetServerDObjForEnt(iVar5);
+      CalcDeltaOriginAndAngles(uVar4,*(undefined2 *)(iVar1 + 0x48),iVar1,auStack_40,auStack_50);
+      if (*(char *)(iVar1 + 0x4d) == '\x01') {
+        G_AnimScripted_Think_DeathPlant(iVar5,uVar3,auStack_40,auStack_50);
+      }
+      G_ReduceOriginError(0x3fd0000000000000,auStack_40,iVar1 + 0x30);
+      G_ReduceAnglesError((double)(*(float *)(iVar5 + 0x264) * 0.05),auStack_50,iVar1 + 0x3c);
+      G_AnimScripted_UpdateEntityOriginAndAngles(iVar5,auStack_40,auStack_50);
+      iVar2 = *(int *)(iVar5 + 0x110);
+      if (iVar2 != 0) {
+        *(undefined4 *)(iVar2 + 0x1300) = *(undefined4 *)(iVar5 + 0xec);
+        *(undefined4 *)(iVar2 + 0x1304) = *(undefined4 *)(iVar5 + 0xf0);
+        *(undefined4 *)(iVar2 + 0x1308) = *(undefined4 *)(iVar5 + 0xf4);
+        Actor_Physics_GroundTraceOnly((ulonglong)*(uint *)(iVar5 + 0x110) + 0x1300);
+      }
+      if (*(char *)(iVar1 + 0x4c) == '\0') {
+        *(undefined1 *)(iVar1 + 0x4c) = 1;
+      }
+      else {
+        cVar6 = XAnimHasFinished(uVar3,*(undefined2 *)(iVar1 + 0x48));
+        if (cVar6 != '\0') {
+          XAnimSetCompleteGoalWeight
+                    (0x3ff0000000000000,0x3fc99999a0000000,uVar4,*(undefined2 *)(iVar1 + 0x48));
+          *(undefined2 *)(iVar1 + 0x48) = 0;
+        }
+      }
+    }
+  }
+  return;
 }
 
 
@@ -420,7 +676,8 @@ void GScr_GetCycleOriginOffset(void)
   local_98 = local_a8 - local_b8;
   local_94 = local_a4 - local_b4;
   local_90 = local_a0 - local_b0;
-                    /* WARNING: Subroutine does not return */
   MatrixTransformVector(&local_98,auStack_50,auStack_78);
+  Scr_AddVector(auStack_78);
+  return;
 }
 

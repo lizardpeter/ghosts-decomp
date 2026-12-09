@@ -3,7 +3,67 @@
 ; 082AA66B8  CreateSemaphoreA  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/synch.c:177)
   082AA66B8  7D8802A6             mfspr r12,LR
   082AA66BC  4BFE6921             bl 0x82a8cfdc
+  082AA66C0  9421FF70             stwu r1,-0x90(r1)
+  082AA66C4  7C9E2378             or r30,r4,r4
+  082AA66C8  7CBD2B78             or r29,r5,r5
+  082AA66CC  7CDF3378             or r31,r6,r6
+  082AA66D0  7DAD6B78             or r13,r13,r13
+  082AA66D4  2B1F0000             cmplwi cr6,r31,0x0
+  082AA66D8  419A001C             beq cr6,0x82aa66f4
+  082AA66DC  7FE5FB78             or r5,r31,r31
+  082AA66E0  38810058             addi r4,r1,0x58
+  082AA66E4  38610060             addi r3,r1,0x60
+  082AA66E8  4BF56AD1             bl 0x829fd1b8
+  082AA66EC  7C641B78             or r4,r3,r3
+  082AA66F0  48000008             b 0x82aa66f8
+LAB_82aa66f4:
+  082AA66F4  38800000             li r4,0x0
+LAB_82aa66f8:
+  082AA66F8  7FA6EB78             or r6,r29,r29
+  082AA66FC  7FC5F378             or r5,r30,r30
+  082AA6700  38610050             addi r3,r1,0x50
+  082AA6704  4801CAE9             bl 0x82ac31ec
+  082AA6708  2C030000             cmpwi r3,0x0
+  082AA670C  41800028             blt 0x82aa6734
+  082AA6710  3D604000             lis r11,0x4000
+  082AA6714  7F035800             cmpw cr6,r3,r11
+  082AA6718  386000B7             li r3,0xb7
+  082AA671C  419A0008             beq cr6,0x82aa6724
+  082AA6720  38600000             li r3,0x0
+LAB_82aa6724:
+  082AA6724  4BF565BD             bl 0x829fcce0
+  082AA6728  7DCE7378             or r14,r14,r14
+  082AA672C  80610050             lwz r3,0x50(r1)
+  082AA6730  48000010             b 0x82aa6740
+LAB_82aa6734:
+  082AA6734  4BF564FD             bl 0x829fcc30
+  082AA6738  7DCE7378             or r14,r14,r14
+  082AA673C  38600000             li r3,0x0
+LAB_82aa6740:
+  082AA6740  38210090             addi r1,r1,0x90
+  082AA6744  4BFE68E8             b 0x82a8d02c
 
 ; 082AA6748  ReleaseSemaphore  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/synch.c:299)
   082AA6748  7D8802A6             mfspr r12,LR
   082AA674C  4BFE6891             bl 0x82a8cfdc
+  082AA6750  9421FF90             stwu r1,-0x70(r1)
+  082AA6754  7C7F1B78             or r31,r3,r3
+  082AA6758  7C9E2378             or r30,r4,r4
+  082AA675C  7CBD2B78             or r29,r5,r5
+  082AA6760  7DAD6B78             or r13,r13,r13
+  082AA6764  7FA5EB78             or r5,r29,r29
+  082AA6768  7FC4F378             or r4,r30,r30
+  082AA676C  7FE3FB78             or r3,r31,r31
+  082AA6770  4801CA8D             bl 0x82ac31fc
+  082AA6774  2C030000             cmpwi r3,0x0
+  082AA6778  41800010             blt 0x82aa6788
+  082AA677C  7DCE7378             or r14,r14,r14
+  082AA6780  38600001             li r3,0x1
+  082AA6784  48000010             b 0x82aa6794
+LAB_82aa6788:
+  082AA6788  4BF564A9             bl 0x829fcc30
+  082AA678C  7DCE7378             or r14,r14,r14
+  082AA6790  38600000             li r3,0x0
+LAB_82aa6794:
+  082AA6794  38210070             addi r1,r1,0x70
+  082AA6798  4BFE6894             b 0x82a8d02c

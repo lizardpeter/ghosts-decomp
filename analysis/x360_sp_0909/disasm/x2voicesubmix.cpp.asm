@@ -79,6 +79,25 @@
 ; 082A20B38  XAUDIO2::CX2SubmixVoice::CX2SubmixVoice  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/x2voicesubmix.cpp:44)
   082A20B38  7D8802A6             mfspr r12,LR
   082A20B3C  4806C4A1             bl 0x82a8cfdc
+  082A20B40  9421FF90             stwu r1,-0x70(r1)
+  082A20B44  7C7F1B78             or r31,r3,r3
+  082A20B48  7CBE2B78             or r30,r5,r5
+  082A20B4C  7CDD3378             or r29,r6,r6
+  082A20B50  38630004             addi r3,r3,0x4
+  082A20B54  7D064378             or r6,r8,r8
+  082A20B58  7CE53B78             or r5,r7,r7
+  082A20B5C  4800BAF5             bl 0x82a2c650
+  082A20B60  3D608222             lis r11,-0x7dde
+  082A20B64  3D408222             lis r10,-0x7dde
+  082A20B68  93BF00B4             stw r29,0xb4(r31)
+  082A20B6C  396B1CA8             addi r11,r11,0x1ca8
+  082A20B70  93DF00B8             stw r30,0xb8(r31)
+  082A20B74  394A1CF8             addi r10,r10,0x1cf8
+  082A20B78  917F0000             stw r11,0x0(r31)
+  082A20B7C  7FE3FB78             or r3,r31,r31
+  082A20B80  915F0004             stw r10,0x4(r31)
+  082A20B84  38210070             addi r1,r1,0x70
+  082A20B88  4806C4A4             b 0x82a8d02c
 
 ; 082A20D00  XAUDIO2::CX2SubmixVoice::~CX2SubmixVoice  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/x2voicesubmix.h:48)
   082A20D00  7D8802A6             mfspr r12,LR
@@ -189,6 +208,79 @@ LAB_82a20cdc:
 ; 082A20A18  XAUDIO2::CX2SubmixVoice::Initialize  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/x2voicesubmix.cpp:66)
   082A20A18  7D8802A6             mfspr r12,LR
   082A20A1C  4806C5BD             bl 0x82a8cfd8
+  082A20A20  9421FF80             stwu r1,-0x80(r1)
+  082A20A24  7C7F1B78             or r31,r3,r3
+  082A20A28  2B050000             cmplwi cr6,r5,0x0
+  082A20A2C  409A000C             bne cr6,0x82a20a38
+  082A20A30  81630058             lwz r11,0x58(r3)
+  082A20A34  38AB0254             addi r5,r11,0x254
+LAB_82a20a38:
+  082A20A38  3BBF0004             addi r29,r31,0x4
+  082A20A3C  7FA3EB78             or r3,r29,r29
+  082A20A40  4800C709             bl 0x82a2d148
+  082A20A44  7C7E1B79             or. r30,r3,r3
+  082A20A48  418000E4             blt 0x82a20b2c
+  082A20A4C  3D601337             lis r11,0x1337
+  082A20A50  7FA3EB78             or r3,r29,r29
+  082A20A54  617CF001             ori r28,r11,0xf001
+  082A20A58  7F84E378             or r4,r28,r28
+  082A20A5C  4800AB6D             bl 0x82a2b5c8
+  082A20A60  7C7E1B79             or. r30,r3,r3
+  082A20A64  418000C8             blt 0x82a20b2c
+  082A20A68  817D0000             lwz r11,0x0(r29)
+  082A20A6C  38800000             li r4,0x0
+  082A20A70  7FA3EB78             or r3,r29,r29
+  082A20A74  816B005C             lwz r11,0x5c(r11)
+  082A20A78  7D6903A6             mtspr CTR,r11
+  082A20A7C  4E800421             bctrl
+  082A20A80  807F00B0             lwz r3,0xb0(r31)
+  082A20A84  2B030000             cmplwi cr6,r3,0x0
+  082A20A88  419A001C             beq cr6,0x82a20aa4
+  082A20A8C  81630000             lwz r11,0x0(r3)
+  082A20A90  7F84E378             or r4,r28,r28
+  082A20A94  816B0000             lwz r11,0x0(r11)
+  082A20A98  7D6903A6             mtspr CTR,r11
+  082A20A9C  4E800421             bctrl
+  082A20AA0  7C7E1B78             or r30,r3,r3
+LAB_82a20aa4:
+  082A20AA4  2F1E0000             cmpwi cr6,r30,0x0
+  082A20AA8  41980084             blt cr6,0x82a20b2c
+  082A20AAC  817D0000             lwz r11,0x0(r29)
+  082A20AB0  7FA3EB78             or r3,r29,r29
+  082A20AB4  816B006C             lwz r11,0x6c(r11)
+  082A20AB8  7D6903A6             mtspr CTR,r11
+  082A20ABC  4E800421             bctrl
+  082A20AC0  7C7E1B79             or. r30,r3,r3
+  082A20AC4  41800068             blt 0x82a20b2c
+  082A20AC8  817F0058             lwz r11,0x58(r31)
+  082A20ACC  7F84E378             or r4,r28,r28
+  082A20AD0  806B00B4             lwz r3,0xb4(r11)
+  082A20AD4  81630000             lwz r11,0x0(r3)
+  082A20AD8  816B0048             lwz r11,0x48(r11)
+  082A20ADC  7D6903A6             mtspr CTR,r11
+  082A20AE0  4E800421             bctrl
+  082A20AE4  7C7E1B79             or. r30,r3,r3
+  082A20AE8  41800044             blt 0x82a20b2c
+  082A20AEC  817F0058             lwz r11,0x58(r31)
+  082A20AF0  814B0018             lwz r10,0x18(r11)
+  082A20AF4  394A0001             addi r10,r10,0x1
+  082A20AF8  914B0018             stw r10,0x18(r11)
+  082A20AFC  817F0058             lwz r11,0x58(r31)
+  082A20B00  815F00AC             lwz r10,0xac(r31)
+  082A20B04  312AFFFF             subic r9,r10,0x1
+  082A20B08  7D295110             subfe r9,r9,r10
+  082A20B0C  814B0024             lwz r10,0x24(r11)
+  082A20B10  7D495214             add r10,r9,r10
+  082A20B14  914B0024             stw r10,0x24(r11)
+  082A20B18  817F0058             lwz r11,0x58(r31)
+  082A20B1C  815F0050             lwz r10,0x50(r31)
+  082A20B20  812B0028             lwz r9,0x28(r11)
+  082A20B24  7D4A4A14             add r10,r10,r9
+  082A20B28  914B0028             stw r10,0x28(r11)
+LAB_82a20b2c:
+  082A20B2C  7FC3F378             or r3,r30,r30
+  082A20B30  38210080             addi r1,r1,0x80
+  082A20B34  4806C4F4             b 0x82a8d028
 
 ; 082A20BC8  XAUDIO2::CX2SubmixVoice::ProcessingStage  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/x2voicesource.h:82)
   082A20BC8  806300B4             lwz r3,0xb4(r3)

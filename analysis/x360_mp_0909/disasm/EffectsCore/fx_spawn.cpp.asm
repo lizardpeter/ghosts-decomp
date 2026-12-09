@@ -277,6 +277,7 @@ LAB_8265f518:
   08265F5D8  38800093             li r4,0x93
   08265F5DC  7E439378             or r3,r18,r18
   08265F5E0  4828E581             bl 0x828edb60
+  08265F5E4  4800000C             b 0x8265f5f0
 LAB_8265f5e8:
   08265F5E8  387F0020             addi r3,r31,0x20
   08265F5EC  480130F5             bl 0x826726e0
@@ -346,9 +347,80 @@ LAB_8265f648:
   08265F6D4  EBE1FFF0             ld r31,-0x10(r1)
   08265F6D8  4E800020             blr
 
+; 08265F6E0  FXW_ElemEmitEffect  (EffectsCore/fx_spawn.cpp:183)
+  08265F6E0  7D8802A6             mfspr r12,LR
+  08265F6E4  4861EE49             bl 0x82c7e52c
+  08265F6E8  9421FF30             stwu r1,-0xd0(r1)
+  08265F6EC  7D1F4378             or r31,r8,r8
+  08265F6F0  83C10124             lwz r30,0x124(r1)
+  08265F6F4  7D284B78             or r8,r9,r9
+  08265F6F8  B0E10086             sth r7,0x86(r1)
+  08265F6FC  392007FF             li r9,0x7ff
+  08265F700  91410064             stw r10,0x64(r1)
+  08265F704  7CC73378             or r7,r6,r6
+  08265F708  9101005C             stw r8,0x5c(r1)
+  08265F70C  7CA62B78             or r6,r5,r5
+  08265F710  9121008C             stw r9,0x8c(r1)
+  08265F714  39600000             li r11,0x0
+  08265F718  9121007C             stw r9,0x7c(r1)
+  08265F71C  7C852378             or r5,r4,r4
+  08265F720  93C1006C             stw r30,0x6c(r1)
+  08265F724  3BA00FFF             li r29,0xfff
+  08265F728  B16100AE             sth r11,0xae(r1)
+  08265F72C  39400001             li r10,0x1
+  08265F730  916100A4             stw r11,0xa4(r1)
+  08265F734  3920FFFF             li r9,-0x1
+  08265F738  9961009F             stb r11,0x9f(r1)
+  08265F73C  3900FFFF             li r8,-0x1
+  08265F740  99610097             stb r11,0x97(r1)
+  08265F744  38800000             li r4,0x0
+  08265F748  93A10074             stw r29,0x74(r1)
+  08265F74C  93E10054             stw r31,0x54(r1)
+  08265F750  4BFFFB81             bl 0x8265f2d0
+  08265F754  382100D0             addi r1,r1,0xd0
+  08265F758  4861EE24             b 0x82c7e57c
+
 ; 08265F008  FX_AddRefToEffect  (EffectsCore/fx_system.h:187)
   08265F008  7D8802A6             mfspr r12,LR
   08265F00C  4861F515             bl 0x82c7e520
+  08265F010  9421FF70             stwu r1,-0x90(r1)
+  08265F014  7C7C1B78             or r28,r3,r3
+  08265F018  7C9B2378             or r27,r4,r4
+  08265F01C  4800996D             bl 0x82668988
+  08265F020  3D60820A             lis r11,-0x7df6
+  08265F024  547F04FE             rlwinm r31,r3,0x0,0x13,0x1f
+  08265F028  3D40820B             lis r10,-0x7df5
+  08265F02C  7C7A1B78             or r26,r3,r3
+  08265F030  2B1F0000             cmplwi cr6,r31,0x0
+  08265F034  3BCB6A48             addi r30,r11,0x6a48
+  08265F038  3BAAE1B0             subi r29,r10,0x1e50
+  08265F03C  409A0024             bne cr6,0x8265f060
+  08265F040  3D60820B             lis r11,-0x7df5
+  08265F044  7FA6EB78             or r6,r29,r29
+  08265F048  38EBE184             subi r7,r11,0x1e7c
+  08265F04C  7FC3F378             or r3,r30,r30
+  08265F050  7FE8FB78             or r8,r31,r31
+  08265F054  38A00000             li r5,0x0
+  08265F058  388000C9             li r4,0xc9
+  08265F05C  4828EB05             bl 0x828edb60
+LAB_8265f060:
+  08265F060  2B1F1FFF             cmplwi cr6,r31,0x1fff
+  08265F064  41980024             blt cr6,0x8265f088
+  08265F068  3D60820B             lis r11,-0x7df5
+  08265F06C  7FA6EB78             or r6,r29,r29
+  08265F070  38EBE140             subi r7,r11,0x1ec0
+  08265F074  7FC3F378             or r3,r30,r30
+  08265F078  7FE8FB78             or r8,r31,r31
+  08265F07C  38A00000             li r5,0x0
+  08265F080  388000CA             li r4,0xca
+  08265F084  4828EADD             bl 0x828edb60
+LAB_8265f088:
+  08265F088  38BA0001             addi r5,r26,0x1
+  08265F08C  7F64DB78             or r4,r27,r27
+  08265F090  7F83E378             or r3,r28,r28
+  08265F094  4800996D             bl 0x82668a00
+  08265F098  38210090             addi r1,r1,0x90
+  08265F09C  4861F4D4             b 0x82c7e570
 
 ; 08265F190  FXW_SpawnEffect  (EffectsCore/fx_spawn.cpp:193)
   08265F190  7D8802A6             mfspr r12,LR

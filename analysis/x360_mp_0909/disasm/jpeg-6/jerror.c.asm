@@ -151,6 +151,7 @@ LAB_82b15e30:
   082B15E3C  419A0010             beq cr6,0x82b15e4c
   082B15E40  38AB0018             addi r5,r11,0x18
   082B15E44  4817206D             bl 0x82c87eb0
+  082B15E48  48000030             b 0x82b15e78
 LAB_82b15e4c:
   082B15E4C  83EB0034             lwz r31,0x34(r11)
   082B15E50  83CB0030             lwz r30,0x30(r11)
@@ -163,6 +164,13 @@ LAB_82b15e4c:
   082B15E6C  93E1005C             stw r31,0x5c(r1)
   082B15E70  93C10054             stw r30,0x54(r1)
   082B15E74  4817203D             bl 0x82c87eb0
+LAB_82b15e78:
+  082B15E78  38210080             addi r1,r1,0x80
+  082B15E7C  8181FFF8             lwz r12,-0x8(r1)
+  082B15E80  7D8803A6             mtspr LR,r12
+  082B15E84  EBC1FFE8             ld r30,-0x18(r1)
+  082B15E88  EBE1FFF0             ld r31,-0x10(r1)
+  082B15E8C  4E800020             blr
 
 ; 082B15E90  reset_error_mgr  (jpeg-6/jerror.c:218)
   082B15E90  81430000             lwz r10,0x0(r3)

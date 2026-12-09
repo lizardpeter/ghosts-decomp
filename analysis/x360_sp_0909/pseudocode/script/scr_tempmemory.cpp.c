@@ -40,6 +40,16 @@ void TempMallocAlign32(void)
 }
 
 
+// 0826DD348  TempMallocAlignStrict  (script/scr_tempmemory.cpp:53)
+
+void TempMallocAlignStrict(undefined8 param_1)
+
+{
+  Hunk_UserAllocAlignStrict(DAT_83ee9584,param_1);
+  return;
+}
+
+
 // 0826DD358  TempMemorySetPos  (script/scr_tempmemory.cpp:75)
 
 void TempMemorySetPos(undefined8 param_1)

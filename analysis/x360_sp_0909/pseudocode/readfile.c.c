@@ -6,7 +6,73 @@ BOOL ReadFile(HANDLE hFile,LPVOID lpBuffer,DWORD nNumberOfBytesToRead,LPDWORD lp
              LPOVERLAPPED lpOverlapped)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0(hFile,lpBuffer,nNumberOfBytesToRead,lpNumberOfBytesRead,lpOverlapped);
+  undefined4 *puVar1;
+  undefined8 uVar2;
+  ulonglong uVar3;
+  int iVar4;
+  longlong lVar5;
+  longlong lVar6;
+  ulonglong uVar7;
+  undefined4 *puVar8;
+  uint local_50;
+  undefined4 local_4c;
+  undefined4 local_48;
+  undefined4 local_44;
+  
+  uVar3 = (ulonglong)(int)lpOverlapped;
+  uVar7 = (ulonglong)(int)lpNumberOfBytesRead;
+  lVar6 = (longlong)(int)nNumberOfBytesToRead;
+  lVar5 = (longlong)(int)lpBuffer;
+  uVar2 = FUN_82a8cfd0(hFile,lVar5,lVar6);
+  puVar8 = (undefined4 *)uVar7;
+  if ((uVar7 & 0xffffffff) != 0) {
+    *puVar8 = 0;
+  }
+  if ((uVar3 & 0xffffffff) == 0) {
+    uVar3 = (**(code **)(PTR_DAT_82c07620 + 0x10))(uVar2,0,0,0,&local_50,lVar5,lVar6,0);
+    if ((int)uVar3 == 0x103) {
+      uVar3 = NtWaitForSingleObjectEx(uVar2,1,0,0);
+      if (-1 < (int)uVar3) {
+        uVar3 = (ulonglong)local_50;
+        goto LAB_829f6834;
+      }
+    }
+    else {
+LAB_829f6834:
+      if (-1 < (int)uVar3) goto LAB_829f67b0;
+    }
+    if ((int)uVar3 != -0x3fffffef) {
+      if ((uVar3 & 0xc0000000) == 0x80000000) {
+        *puVar8 = local_4c;
+      }
+LAB_829f6874:
+      RtlSetLastNTError(uVar3);
+      return 0;
+    }
+    *puVar8 = 0;
+  }
+  else {
+    puVar1 = (undefined4 *)uVar3;
+    local_44 = puVar1[2];
+    local_48 = puVar1[3];
+    *puVar1 = 0x103;
+    uVar3 = (**(code **)(PTR_DAT_82c07620 + 0x10))
+                      (uVar2,puVar1[4],0,-(ulonglong)((puVar1[4] & 1) == 0) & uVar3,uVar3,lVar5,
+                       lVar6,&local_48);
+    iVar4 = (int)uVar3;
+    if ((iVar4 < 0) || (iVar4 == 0x103)) {
+      if ((iVar4 == -0x3fffffef) && (uVar3 = 0xffffffffc0000011, (uVar7 & 0xffffffff) != 0)) {
+        *puVar8 = 0;
+      }
+      goto LAB_829f6874;
+    }
+    if ((uVar7 & 0xffffffff) == 0) {
+      return 1;
+    }
+    local_4c = puVar1[1];
+LAB_829f67b0:
+    *puVar8 = local_4c;
+  }
+  return 1;
 }
 

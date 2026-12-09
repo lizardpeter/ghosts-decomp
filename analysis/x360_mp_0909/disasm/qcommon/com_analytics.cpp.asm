@@ -26,10 +26,94 @@
 ; 08274C468  Com_ServerAnalytics_WaitWriteComplete  (qcommon/com_analytics.cpp:35)
   08274C468  7D8802A6             mfspr r12,LR
   08274C46C  485320C1             bl 0x82c7e52c
+  08274C470  9421FF90             stwu r1,-0x70(r1)
+  08274C474  48044A05             bl 0x82790e78
+  08274C478  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  08274C47C  2B0B0000             cmplwi cr6,r11,0x0
+  08274C480  419A0010             beq cr6,0x8274c490
+  08274C484  38600001             li r3,0x1
+  08274C488  38210070             addi r1,r1,0x70
+  08274C48C  485320F0             b 0x82c7e57c
+LAB_8274c490:
+  08274C490  3BE00000             li r31,0x0
+  08274C494  3D6083BF             lis r11,-0x7c41
+  08274C498  3FC082D1             lis r30,-0x7d2f
+  08274C49C  3FA082D1             lis r29,-0x7d2f
+LAB_8274c4a0:
+  08274C4A0  816B8BD0             lwz r11,-0x7430(r11)
+  08274C4A4  2F0B0000             cmpwi cr6,r11,0x0
+  08274C4A8  419A0048             beq cr6,0x8274c4f0
+  08274C4AC  817EE0A0             lwz r11,-0x1f60(r30)
+  08274C4B0  38600001             li r3,0x1
+  08274C4B4  815DE0AC             lwz r10,-0x1f54(r29)
+  08274C4B8  392BFFFF             subi r9,r11,0x1
+  08274C4BC  7F0A4840             cmplw cr6,r10,r9
+  08274C4C0  41990034             bgt cr6,0x8274c4f4
+  08274C4C4  480434B5             bl 0x8278f978
+  08274C4C8  3BFF0001             addi r31,r31,0x1
+  08274C4CC  3D6083BF             lis r11,-0x7c41
+  08274C4D0  2B1F00C8             cmplwi cr6,r31,0xc8
+  08274C4D4  4198FFCC             blt cr6,0x8274c4a0
+  08274C4D8  817EE0A0             lwz r11,-0x1f60(r30)
+  08274C4DC  3D40820E             lis r10,-0x7df2
+  08274C4E0  3860000F             li r3,0xf
+  08274C4E4  388AA1F8             subi r4,r10,0x5e08
+  08274C4E8  38AB0001             addi r5,r11,0x1
+  08274C4EC  4801D9FD             bl 0x82769ee8
+LAB_8274c4f0:
+  08274C4F0  38600000             li r3,0x0
+LAB_8274c4f4:
+  08274C4F4  38210070             addi r1,r1,0x70
+  08274C4F8  48532084             b 0x82c7e57c
 
 ; 08274C500  Com_ServerAnalytics_WaitCompressComplete  (qcommon/com_analytics.cpp:62)
   08274C500  7D8802A6             mfspr r12,LR
   08274C504  48532029             bl 0x82c7e52c
+  08274C508  9421FF90             stwu r1,-0x70(r1)
+  08274C50C  4804496D             bl 0x82790e78
+  08274C510  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  08274C514  2B0B0000             cmplwi cr6,r11,0x0
+  08274C518  409A0028             bne cr6,0x8274c540
+  08274C51C  3D608200             lis r11,-0x7e00
+  08274C520  3D408200             lis r10,-0x7e00
+  08274C524  3D20820E             lis r9,-0x7df2
+  08274C528  38EB649C             addi r7,r11,0x649c
+  08274C52C  38CA0C0C             addi r6,r10,0xc0c
+  08274C530  3869A2A8             subi r3,r9,0x5d58
+  08274C534  38A00000             li r5,0x0
+  08274C538  38800041             li r4,0x41
+  08274C53C  481A1625             bl 0x828edb60
+LAB_8274c540:
+  08274C540  3BE00000             li r31,0x0
+  08274C544  3D6083BF             lis r11,-0x7c41
+  08274C548  3FA082D1             lis r29,-0x7d2f
+  08274C54C  3FC082D1             lis r30,-0x7d2f
+LAB_8274c550:
+  08274C550  816B8BD0             lwz r11,-0x7430(r11)
+  08274C554  2F0B0000             cmpwi cr6,r11,0x0
+  08274C558  419A0048             beq cr6,0x8274c5a0
+  08274C55C  817EE0A8             lwz r11,-0x1f58(r30)
+  08274C560  38600001             li r3,0x1
+  08274C564  815DE0A4             lwz r10,-0x1f5c(r29)
+  08274C568  392B0001             addi r9,r11,0x1
+  08274C56C  7F095040             cmplw cr6,r9,r10
+  08274C570  40990034             ble cr6,0x8274c5a4
+  08274C574  48043405             bl 0x8278f978
+  08274C578  3BFF0001             addi r31,r31,0x1
+  08274C57C  3D6083BF             lis r11,-0x7c41
+  08274C580  2B1F00C8             cmplwi cr6,r31,0xc8
+  08274C584  4198FFCC             blt cr6,0x8274c550
+  08274C588  817EE0A8             lwz r11,-0x1f58(r30)
+  08274C58C  3D40820E             lis r10,-0x7df2
+  08274C590  3860000E             li r3,0xe
+  08274C594  388AA258             subi r4,r10,0x5da8
+  08274C598  38AB0001             addi r5,r11,0x1
+  08274C59C  4801D94D             bl 0x82769ee8
+LAB_8274c5a0:
+  08274C5A0  38600000             li r3,0x0
+LAB_8274c5a4:
+  08274C5A4  38210070             addi r1,r1,0x70
+  08274C5A8  48531FD4             b 0x82c7e57c
 
 ; 08274C5B0  Com_ServerAnalytics_Enable  (qcommon/com_analytics.cpp:85)
   08274C5B0  3D6083BF             lis r11,-0x7c41
@@ -40,6 +124,21 @@
   08274C5C0  3D6083BF             lis r11,-0x7c41
   08274C5C4  806B8BD0             lwz r3,-0x7430(r11)
   08274C5C8  4E800020             blr
+
+; 08274C5D0  Com_ServerAnalytics_Initialize  (qcommon/com_analytics.cpp:97)
+  08274C5D0  3D2082D1             lis r9,-0x7d2f
+  08274C5D4  3D0083BF             lis r8,-0x7c41
+  08274C5D8  38E9E0A0             subi r7,r9,0x1f60
+  08274C5DC  39600002             li r11,0x2
+  08274C5E0  38C88BC8             subi r6,r8,0x7438
+  08274C5E4  39400000             li r10,0x0
+  08274C5E8  9169E0A0             stw r11,-0x1f60(r9)
+  08274C5EC  91670004             stw r11,0x4(r7)
+  08274C5F0  91670008             stw r11,0x8(r7)
+  08274C5F4  91488BC8             stw r10,-0x7438(r8)
+  08274C5F8  9167000C             stw r11,0xc(r7)
+  08274C5FC  91460004             stw r10,0x4(r6)
+  08274C600  4E800020             blr
 
 ; 08274C608  Com_ServerAnalytics_WritePending  (qcommon/com_analytics.cpp:111)
   08274C608  3D6083BF             lis r11,-0x7c41
@@ -74,10 +173,88 @@ LAB_8274c620:
 ; 08274C668  Com_ServerAnalytics_GetWriteBuffer  (qcommon/com_analytics.cpp:132)
   08274C668  7D8802A6             mfspr r12,LR
   08274C66C  48531EC1             bl 0x82c7e52c
+  08274C670  9421FF90             stwu r1,-0x70(r1)
+  08274C674  48044805             bl 0x82790e78
+  08274C678  5469063E             rlwinm r9,r3,0x0,0x18,0x1f
+  08274C67C  3D60820E             lis r11,-0x7df2
+  08274C680  3D408200             lis r10,-0x7e00
+  08274C684  2B090000             cmplwi cr6,r9,0x0
+  08274C688  3BEBA2A8             subi r31,r11,0x5d58
+  08274C68C  3BCA0C0C             addi r30,r10,0xc0c
+  08274C690  409A0020             bne cr6,0x8274c6b0
+  08274C694  3D608200             lis r11,-0x7e00
+  08274C698  7FC6F378             or r6,r30,r30
+  08274C69C  38EB649C             addi r7,r11,0x649c
+  08274C6A0  7FE3FB78             or r3,r31,r31
+  08274C6A4  38A00000             li r5,0x0
+  08274C6A8  38800085             li r4,0x85
+  08274C6AC  481A14B5             bl 0x828edb60
+LAB_8274c6b0:
+  08274C6B0  3D6082D1             lis r11,-0x7d2f
+  08274C6B4  3FA082D1             lis r29,-0x7d2f
+  08274C6B8  816BE0AC             lwz r11,-0x1f54(r11)
+  08274C6BC  815DE0A8             lwz r10,-0x1f58(r29)
+  08274C6C0  392B0001             addi r9,r11,0x1
+  08274C6C4  7F0A4840             cmplw cr6,r10,r9
+  08274C6C8  419A0020             beq cr6,0x8274c6e8
+  08274C6CC  3D60820E             lis r11,-0x7df2
+  08274C6D0  7FC6F378             or r6,r30,r30
+  08274C6D4  38EBA300             subi r7,r11,0x5d00
+  08274C6D8  7FE3FB78             or r3,r31,r31
+  08274C6DC  38A00000             li r5,0x0
+  08274C6E0  38800086             li r4,0x86
+  08274C6E4  481A147D             bl 0x828edb60
+LAB_8274c6e8:
+  08274C6E8  817DE0A8             lwz r11,-0x1f58(r29)
+  08274C6EC  3D4083BB             lis r10,-0x7c45
+  08274C6F0  394A8BC8             subi r10,r10,0x7438
+  08274C6F4  556B8B9C             rlwinm r11,r11,0x11,0xe,0xe
+  08274C6F8  7C6B5214             add r3,r11,r10
+  08274C6FC  38210070             addi r1,r1,0x70
+  08274C700  48531E7C             b 0x82c7e57c
 
 ; 08274C708  Com_ServerAnalytics_GetWriteBufferSize  (qcommon/com_analytics.cpp:140)
   08274C708  7D8802A6             mfspr r12,LR
   08274C70C  48531E21             bl 0x82c7e52c
+  08274C710  9421FF90             stwu r1,-0x70(r1)
+  08274C714  48044765             bl 0x82790e78
+  08274C718  5469063E             rlwinm r9,r3,0x0,0x18,0x1f
+  08274C71C  3D60820E             lis r11,-0x7df2
+  08274C720  3D408200             lis r10,-0x7e00
+  08274C724  2B090000             cmplwi cr6,r9,0x0
+  08274C728  3BEBA2A8             subi r31,r11,0x5d58
+  08274C72C  3BCA0C0C             addi r30,r10,0xc0c
+  08274C730  409A0020             bne cr6,0x8274c750
+  08274C734  3D608200             lis r11,-0x7e00
+  08274C738  7FC6F378             or r6,r30,r30
+  08274C73C  38EB649C             addi r7,r11,0x649c
+  08274C740  7FE3FB78             or r3,r31,r31
+  08274C744  38A00000             li r5,0x0
+  08274C748  3880008D             li r4,0x8d
+  08274C74C  481A1415             bl 0x828edb60
+LAB_8274c750:
+  08274C750  3D6082D1             lis r11,-0x7d2f
+  08274C754  3FA082D1             lis r29,-0x7d2f
+  08274C758  816BE0AC             lwz r11,-0x1f54(r11)
+  08274C75C  815DE0A8             lwz r10,-0x1f58(r29)
+  08274C760  392B0001             addi r9,r11,0x1
+  08274C764  7F0A4840             cmplw cr6,r10,r9
+  08274C768  419A0020             beq cr6,0x8274c788
+  08274C76C  3D60820E             lis r11,-0x7df2
+  08274C770  7FC6F378             or r6,r30,r30
+  08274C774  38EBA300             subi r7,r11,0x5d00
+  08274C778  7FE3FB78             or r3,r31,r31
+  08274C77C  38A00000             li r5,0x0
+  08274C780  3880008E             li r4,0x8e
+  08274C784  481A13DD             bl 0x828edb60
+LAB_8274c788:
+  08274C788  817DE0A8             lwz r11,-0x1f58(r29)
+  08274C78C  3D4083BF             lis r10,-0x7c41
+  08274C790  392A8BC8             subi r9,r10,0x7438
+  08274C794  5568177A             rlwinm r8,r11,0x2,0x1d,0x1d
+  08274C798  7C68482E             lwzx r3,r8,r9
+  08274C79C  38210070             addi r1,r1,0x70
+  08274C7A0  48531DDC             b 0x82c7e57c
 
 ; 08274C7A8  Com_ServerAnalytics_SetWriteBufferSize  (qcommon/com_analytics.cpp:148)
   08274C7A8  7D8802A6             mfspr r12,LR
@@ -155,6 +332,52 @@ LAB_8274c9a8:
   08274C9B0  8181FFF8             lwz r12,-0x8(r1)
   08274C9B4  7D8803A6             mtspr LR,r12
   08274C9B8  4E800020             blr
+
+; 08274C820  Com_ServerAnalytics_EndWrite  (qcommon/com_analytics.cpp:175)
+  08274C820  7D8802A6             mfspr r12,LR
+  08274C824  9181FFF8             stw r12,-0x8(r1)
+  08274C828  FBC1FFE8             std r30,-0x18(r1)
+  08274C82C  FBE1FFF0             std r31,-0x10(r1)
+  08274C830  9421FF90             stwu r1,-0x70(r1)
+  08274C834  48044645             bl 0x82790e78
+  08274C838  5469063E             rlwinm r9,r3,0x0,0x18,0x1f
+  08274C83C  3D60820E             lis r11,-0x7df2
+  08274C840  3D408200             lis r10,-0x7e00
+  08274C844  2B090000             cmplwi cr6,r9,0x0
+  08274C848  3BEBA2A8             subi r31,r11,0x5d58
+  08274C84C  3BCA0C0C             addi r30,r10,0xc0c
+  08274C850  409A0020             bne cr6,0x8274c870
+  08274C854  3D608200             lis r11,-0x7e00
+  08274C858  7FC6F378             or r6,r30,r30
+  08274C85C  38EB649C             addi r7,r11,0x649c
+  08274C860  7FE3FB78             or r3,r31,r31
+  08274C864  38A00000             li r5,0x0
+  08274C868  388000B0             li r4,0xb0
+  08274C86C  481A12F5             bl 0x828edb60
+LAB_8274c870:
+  08274C870  3D4082D1             lis r10,-0x7d2f
+  08274C874  3D2082D1             lis r9,-0x7d2f
+  08274C878  816AE0AC             lwz r11,-0x1f54(r10)
+  08274C87C  390B0001             addi r8,r11,0x1
+  08274C880  910AE0AC             stw r8,-0x1f54(r10)
+  08274C884  80E9E0A8             lwz r7,-0x1f58(r9)
+  08274C888  80CAE0AC             lwz r6,-0x1f54(r10)
+  08274C88C  7F063840             cmplw cr6,r6,r7
+  08274C890  419A0020             beq cr6,0x8274c8b0
+  08274C894  3D60820E             lis r11,-0x7df2
+  08274C898  7FC6F378             or r6,r30,r30
+  08274C89C  38EBA378             subi r7,r11,0x5c88
+  08274C8A0  7FE3FB78             or r3,r31,r31
+  08274C8A4  38A00001             li r5,0x1
+  08274C8A8  388000B4             li r4,0xb4
+  08274C8AC  481A12B5             bl 0x828edb60
+LAB_8274c8b0:
+  08274C8B0  38210070             addi r1,r1,0x70
+  08274C8B4  8181FFF8             lwz r12,-0x8(r1)
+  08274C8B8  7D8803A6             mtspr LR,r12
+  08274C8BC  EBC1FFE8             ld r30,-0x18(r1)
+  08274C8C0  EBE1FFF0             ld r31,-0x10(r1)
+  08274C8C4  4E800020             blr
 
 ; 08274C9C0  Com_ServerAnalytics_BeginCompress  (qcommon/com_analytics.cpp:185)
   08274C9C0  7D8802A6             mfspr r12,LR

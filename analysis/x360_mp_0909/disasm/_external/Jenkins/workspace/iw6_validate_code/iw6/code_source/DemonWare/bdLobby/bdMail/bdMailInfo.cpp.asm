@@ -49,6 +49,90 @@
 ; 082C60280  bdMailInfo::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdMail/bdMailInfo.cpp:20)
   082C60280  7D8802A6             mfspr r12,LR
   082C60284  4801E2A9             bl 0x82c7e52c
+  082C60288  3BE1FF80             subi r31,r1,0x80
+  082C6028C  9421FF80             stwu r1,-0x80(r1)
+  082C60290  7C7E1B78             or r30,r3,r3
+  082C60294  909F009C             stw r4,0x9c(r31)
+  082C60298  7C9D2378             or r29,r4,r4
+  082C6029C  81640000             lwz r11,0x0(r4)
+  082C602A0  2B0B0000             cmplwi cr6,r11,0x0
+  082C602A4  917F0050             stw r11,0x50(r31)
+  082C602A8  419A0024             beq cr6,0x82c602cc
+  082C602AC  396B0004             addi r11,r11,0x4
+LAB_82c602b0:
+  082C602B0  7D2000A6             mfmsr r9
+  082C602B4  7DA10164             mtmsrd r13,1
+  082C602B8  7D405828             lwarx r10,0,r11
+  082C602BC  394A0001             addi r10,r10,0x1
+  082C602C0  7D40592D             stwcx. r10,0,r11
+  082C602C4  7D210164             mtmsrd r9,1
+  082C602C8  4082FFE8             bne 0x82c602b0
+LAB_82c602cc:
+  082C602CC  389E0008             addi r4,r30,0x8
+  082C602D0  387F0050             addi r3,r31,0x50
+  082C602D4  4BFF90A5             bl 0x82c59378
+  082C602D8  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082C602DC  41820020             beq 0x82c602fc
+  082C602E0  38A00040             li r5,0x40
+  082C602E4  807D0000             lwz r3,0x0(r29)
+  082C602E8  389E0028             addi r4,r30,0x28
+  082C602EC  4BFEDC7D             bl 0x82c4df68
+  082C602F0  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082C602F4  39600001             li r11,0x1
+  082C602F8  40820008             bne 0x82c60300
+LAB_82c602fc:
+  082C602FC  39600000             li r11,0x0
+LAB_82c60300:
+  082C60300  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  082C60304  4182001C             beq 0x82c60320
+  082C60308  389E0068             addi r4,r30,0x68
+  082C6030C  807D0000             lwz r3,0x0(r29)
+  082C60310  4BFEDB89             bl 0x82c4de98
+  082C60314  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082C60318  39600001             li r11,0x1
+  082C6031C  40820008             bne 0x82c60324
+LAB_82c60320:
+  082C60320  39600000             li r11,0x0
+LAB_82c60324:
+  082C60324  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  082C60328  4182001C             beq 0x82c60344
+  082C6032C  389E0070             addi r4,r30,0x70
+  082C60330  807D0000             lwz r3,0x0(r29)
+  082C60334  4BFEDA95             bl 0x82c4ddc8
+  082C60338  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082C6033C  39600001             li r11,0x1
+  082C60340  40820008             bne 0x82c60348
+LAB_82c60344:
+  082C60344  39600000             li r11,0x0
+LAB_82c60348:
+  082C60348  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  082C6034C  4182001C             beq 0x82c60368
+  082C60350  389E0074             addi r4,r30,0x74
+  082C60354  807D0000             lwz r3,0x0(r29)
+  082C60358  4BFEDA71             bl 0x82c4ddc8
+  082C6035C  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082C60360  39600001             li r11,0x1
+  082C60364  40820008             bne 0x82c6036c
+LAB_82c60368:
+  082C60368  39600000             li r11,0x0
+LAB_82c6036c:
+  082C6036C  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  082C60370  4182001C             beq 0x82c6038c
+  082C60374  389E0078             addi r4,r30,0x78
+  082C60378  807D0000             lwz r3,0x0(r29)
+  082C6037C  4BFED97D             bl 0x82c4dcf8
+  082C60380  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082C60384  39600001             li r11,0x1
+  082C60388  40820008             bne 0x82c60390
+LAB_82c6038c:
+  082C6038C  39600000             li r11,0x0
+LAB_82c60390:
+  082C60390  557E063E             rlwinm r30,r11,0x0,0x18,0x1f
+  082C60394  7FA3EB78             or r3,r29,r29
+  082C60398  4B6F07A1             bl 0x82350b38
+  082C6039C  7FC3F378             or r3,r30,r30
+  082C603A0  383F0080             addi r1,r31,0x80
+  082C603A4  4801E1D8             b 0x82c7e57c
 
 ; 082C60220  bdMailInfo::sizeOf  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdMail/bdMailInfo.cpp:32)
   082C60220  38600080             li r3,0x80

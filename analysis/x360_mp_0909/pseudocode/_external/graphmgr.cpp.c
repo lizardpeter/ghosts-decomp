@@ -96,11 +96,41 @@ void LEAPCORE__CGraphManager___CGraphManager(undefined4 *param_1)
 
 // 082C214E8  CThreadBase::Initialize  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/shared/threading.h:114)
 
-void CThreadBase__Initialize(void)
+undefined8 CThreadBase__Initialize(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  int iVar2;
+  
+  iVar1 = FUN_82c7e528();
+  RtlInitializeCriticalSection(iVar1 + 0x18);
+  iVar2 = CreateXboxEvent(0,0);
+  *(int *)(iVar1 + 0x14) = iVar2;
+  if ((iVar2 != 0) && (iVar2 != -1)) {
+    iVar2 = CreateXboxEvent(0,0);
+    *(int *)(iVar1 + 0x10) = iVar2;
+    if ((iVar2 != 0) && (iVar2 != -1)) {
+      iVar2 = CreateXboxEvent(1,0);
+      *(int *)(iVar1 + 0xc) = iVar2;
+      if ((iVar2 != 0) && (iVar2 != -1)) {
+        *(undefined4 *)(iVar1 + 8) = 1;
+        return 0;
+      }
+    }
+  }
+  if ((*(int *)(iVar1 + 0xc) != 0) && (*(int *)(iVar1 + 0xc) != -1)) {
+    CloseXboxEventHandle();
+    *(undefined4 *)(iVar1 + 0xc) = 0;
+  }
+  if ((*(int *)(iVar1 + 0x10) != 0) && (*(int *)(iVar1 + 0x10) != -1)) {
+    CloseXboxEventHandle();
+    *(undefined4 *)(iVar1 + 0x10) = 0;
+  }
+  if ((*(int *)(iVar1 + 0x14) != 0) && (*(int *)(iVar1 + 0x14) != -1)) {
+    CloseXboxEventHandle();
+    *(undefined4 *)(iVar1 + 0x14) = 0;
+  }
+  return 0xffffffff8007000e;
 }
 
 
@@ -420,18 +450,111 @@ void CPointerList<LEAPCORE::IGraphNode,16,4294967295,0>___CPointerList<LEAPCORE:
                (void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  int *piVar2;
+  int iVar3;
+  int *piVar4;
+  
+  piVar4 = (int *)FUN_82c7e528();
+  while (piVar4[0x33] != 0) {
+    iVar3 = piVar4[0x33];
+    iVar1 = *(int *)(iVar3 + 4);
+    *(int *)(iVar3 + 4) = *piVar4;
+    *piVar4 = iVar3;
+    piVar4[0x33] = iVar1;
+  }
+  piVar4[0x35] = 0;
+  piVar4[0x34] = 0;
+  if (piVar4[1] != 0) {
+    do {
+      piVar2 = (int *)piVar4[1];
+      iVar3 = *piVar2;
+      if ((piVar2 != piVar4 + 2) && (piVar2 != (int *)0x0)) {
+        operator_delete();
+        piVar4[1] = 0;
+      }
+      piVar4[1] = iVar3;
+    } while (iVar3 != 0);
+  }
+  return;
 }
 
 
 // 082C221A8  LEAPCORE::CGraphManager::RebuildActiveList  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/graphmgr.cpp:292)
 
-void LEAPCORE__CGraphManager__RebuildActiveList(void)
+ulonglong LEAPCORE__CGraphManager__RebuildActiveList(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  int iVar1;
+  int iVar3;
+  int iVar4;
+  longlong lVar2;
+  int *piVar5;
+  ulonglong uVar6;
+  int *piVar7;
+  undefined4 *puVar8;
+  undefined4 *puVar9;
+  
+  iVar3 = FUN_82c7e520();
+  uVar6 = 0;
+  if (*(int *)(iVar3 + 0x280) == 2) {
+    iVar4 = *(int *)(iVar3 + 0x250);
+    piVar5 = (int *)(iVar3 + 0x184);
+    while (iVar4 != 0) {
+      iVar1 = *(int *)(iVar3 + 0x250);
+      iVar4 = *(int *)(iVar1 + 4);
+      *(int *)(iVar1 + 4) = *piVar5;
+      *piVar5 = iVar1;
+      *(int *)(iVar3 + 0x250) = iVar4;
+    }
+    *(undefined4 *)(iVar3 + 600) = 0;
+    *(undefined4 *)(iVar3 + 0x254) = 0;
+    puVar8 = *(undefined4 **)(iVar3 + 0x174);
+    if (puVar8 == (undefined4 *)0x0) goto LAB_82c222e4;
+    do {
+      if ((int)uVar6 < 0) {
+        return uVar6;
+      }
+      if (puVar8 == (undefined4 *)0x0) {
+        piVar7 = (int *)0x0;
+      }
+      else {
+        piVar7 = (int *)*puVar8;
+        puVar8 = (undefined4 *)puVar8[1];
+      }
+      iVar4 = (**(code **)(*piVar7 + 8))(piVar7);
+      if (iVar4 != 0) {
+        lVar2 = CPointerList<LEAPCORE::IGraphNode,16,4294967295,0>__AddTail(piVar5,piVar7);
+        uVar6 = -(ulonglong)(lVar2 == 0) & 0xffffffff8007000e;
+      }
+    } while (puVar8 != (undefined4 *)0x0);
+  }
+  else {
+    if ((*(int *)(iVar3 + 0x280) != 1) ||
+       (puVar8 = *(undefined4 **)(iVar3 + 0x250),
+       *(undefined4 **)(iVar3 + 0x250) == (undefined4 *)0x0)) goto LAB_82c222e4;
+    do {
+      if (puVar8 == (undefined4 *)0x0) {
+        piVar5 = (int *)0x0;
+        puVar9 = puVar8;
+      }
+      else {
+        piVar5 = (int *)*puVar8;
+        puVar9 = (undefined4 *)puVar8[1];
+      }
+      iVar4 = (**(code **)(*piVar5 + 8))();
+      if (iVar4 == 0) {
+        CPointerList<LEAPCORE::IGraphNode,16,4294967295,0>__RemoveAt(iVar3 + 0x184,puVar8);
+      }
+      puVar8 = puVar9;
+    } while (puVar9 != (undefined4 *)0x0);
+  }
+  if ((int)uVar6 < 0) {
+    return uVar6;
+  }
+LAB_82c222e4:
+  *(undefined4 *)(iVar3 + 0x280) = 0;
+  return uVar6;
 }
 
 
@@ -440,8 +563,52 @@ void LEAPCORE__CGraphManager__RebuildActiveList(void)
 void CThreadBase__StopThread(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  undefined4 *puVar1;
+  HANDLE pvVar2;
+  int iVar3;
+  int iVar4;
+  uint uVar5;
+  int iVar6;
+  
+  iVar4 = FUN_82c7e520();
+  RtlEnterCriticalSection(iVar4 + 0x18);
+  if (*(int **)(iVar4 + 0x34) != (int *)0x0) {
+    if (**(int **)(iVar4 + 0x34) != 0) {
+      KeSetEvent(*(undefined4 *)(iVar4 + 0xc),1,0);
+      WaitForSingleObject((HANDLE)**(undefined4 **)(iVar4 + 0x34),0xffffffff);
+      puVar1 = *(undefined4 **)(iVar4 + 0x34);
+      pvVar2 = (HANDLE)*puVar1;
+      if ((pvVar2 != (HANDLE)0x0) && (pvVar2 != (HANDLE)0xffffffff)) {
+        CloseHandle(pvVar2);
+        *puVar1 = 0;
+      }
+    }
+    uVar5 = 1;
+    if (1 < *(uint *)(iVar4 + 0x3c)) {
+      iVar6 = 4;
+      do {
+        iVar3 = *(int *)(iVar4 + 0x34);
+        pvVar2 = *(HANDLE *)(iVar6 + iVar3);
+        if ((pvVar2 != (HANDLE)0x0) && (pvVar2 != (HANDLE)0xffffffff)) {
+          CloseHandle(pvVar2);
+          *(undefined4 *)(iVar6 + iVar3) = 0;
+        }
+        uVar5 = uVar5 + 1;
+        iVar6 = iVar6 + 4;
+      } while (uVar5 < *(uint *)(iVar4 + 0x3c));
+    }
+    if (*(int *)(iVar4 + 0x34) != 0) {
+      operator_delete();
+      *(undefined4 *)(iVar4 + 0x34) = 0;
+    }
+  }
+  if (*(int *)(iVar4 + 0x38) != 0) {
+    operator_delete();
+    *(undefined4 *)(iVar4 + 0x38) = 0;
+  }
+  *(undefined4 *)(iVar4 + 0x3c) = 0;
+  RtlLeaveCriticalSection(iVar4 + 0x18);
+  return;
 }
 
 
@@ -504,21 +671,84 @@ CPointerList<LEAPCORE::IGraphNode,16,4294967295,0>__RemoveAt
 
 // 082C222F8  LEAPCORE::CGraphManager::Create  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/graphmgr.cpp:356)
 
-void LEAPCORE__CGraphManager__Create(void)
+undefined8
+LEAPCORE__CGraphManager__Create
+          (undefined8 param_1,undefined8 param_2,int param_3,undefined8 param_4,ulonglong param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  undefined4 uVar1;
+  int iVar4;
+  longlong lVar2;
+  HANDLE pvVar5;
+  undefined8 uVar3;
+  
+  iVar4 = FUN_82c7e520();
+  *(int *)(iVar4 + 0x9c) = param_3;
+  uVar1 = *(undefined4 *)(iVar4 + 0xa4);
+  lVar2 = (**(code **)(**(int **)(param_3 + 0x80) + 8))();
+  if ((lVar2 == 0) || ((int)lVar2 == -1)) {
+    *(undefined4 *)(iVar4 + 0xa0) = 0;
+  }
+  else {
+    CThreadBase__SetWakeEvent(iVar4);
+    *(undefined4 *)(iVar4 + 0xa0) = 1;
+  }
+  *(undefined4 *)(iVar4 + 0xa4) = 2;
+  *(undefined4 *)(iVar4 + 0x280) = 2;
+  uVar3 = TBLr;
+  *(undefined8 *)(iVar4 + 0x2e8) = uVar3;
+  *(undefined8 *)(iVar4 + 0x2f0) = uVar3;
+  memset((void *)(iVar4 + 0x288),0,0x50);
+  *(undefined4 *)(iVar4 + 0x2e0) = 0;
+  *(undefined4 *)(iVar4 + 0x27c) = 0;
+  *(undefined4 *)(iVar4 + 0x274) = 0;
+  if ((param_5 & 0xffffffff) < 2) {
+LAB_82c223e4:
+    uVar3 = CThreadBase__StartThread(iVar4,param_4,param_5,param_2);
+    if (-1 < (int)uVar3) {
+      return uVar3;
+    }
+  }
+  else {
+    pvVar5 = CreateSemaphoreA((LPSECURITY_ATTRIBUTES)0x0,0,(int)param_5 + -1,(LPCSTR)0x0);
+    *(HANDLE *)(iVar4 + 0x260) = pvVar5;
+    if (pvVar5 != (HANDLE)0x0) {
+      pvVar5 = CreateEventA((LPSECURITY_ATTRIBUTES)0x0,1,0,(LPCSTR)0x0);
+      *(HANDLE *)(iVar4 + 0x264) = pvVar5;
+      if (pvVar5 != (HANDLE)0x0) goto LAB_82c223e4;
+    }
+    uVar3 = 0xffffffff8007000e;
+  }
+  *(undefined4 *)(iVar4 + 0xa4) = uVar1;
+  return uVar3;
 }
 
 
 // 082C21738  CThreadBase::SetWakeEvent  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/shared/threading.h:388)
 
-void CThreadBase__SetWakeEvent(void)
+void CThreadBase__SetWakeEvent(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  uint uVar1;
+  int iVar2;
+  uint *puVar3;
+  char in_RESERVE;
+  byte in_cr0;
+  
+  iVar2 = FUN_82c7e52c();
+  RtlEnterCriticalSection(iVar2 + 0x18);
+  CloseXboxEventHandle(*(undefined4 *)(iVar2 + 0x14));
+  do {
+    puVar3 = (uint *)(param_2 + 0x10);
+    if (in_RESERVE != '\0') {
+      uVar1 = storeWordConditionalIndexed((ulonglong)*puVar3 + 1,0,param_2 + 0x10);
+      *puVar3 = uVar1;
+      in_cr0 = 2;
+    }
+  } while (!(bool)(in_cr0 >> 1 & 1));
+  *(int *)(iVar2 + 0x14) = (int)param_2;
+  RtlLeaveCriticalSection(iVar2 + 0x18);
+  return;
 }
 
 
@@ -556,11 +786,62 @@ LAB_82c20cf8:
 
 // 082C218A0  LEAPCORE::CGraphManager::Stop  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/graphmgr.cpp:439)
 
-void LEAPCORE__CGraphManager__Stop(void)
+void LEAPCORE__CGraphManager__Stop(undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined8 uVar1;
+  undefined8 *puVar2;
+  int iVar3;
+  int *piVar4;
+  undefined8 *puVar5;
+  undefined4 *puVar6;
+  longlong lVar7;
+  undefined8 uStack_78;
+  undefined1 local_70 [4];
+  undefined4 uStack_6c;
+  undefined4 local_68;
+  int local_64;
+  undefined4 local_60;
+  
+  iVar3 = FUN_82c7e528();
+  if (*(int *)(iVar3 + 0xa4) != 0) {
+    CThreadBase__StopThread();
+    *(undefined4 *)(iVar3 + 0x2e4) = 0;
+    if (param_2 == 0) {
+      *(undefined4 *)(iVar3 + 0xa4) = 1;
+    }
+    else {
+      puVar6 = *(undefined4 **)(iVar3 + 0x174);
+      *(undefined4 *)(iVar3 + 0xa4) = 0;
+      while (puVar6 != (undefined4 *)0x0) {
+        if (puVar6 == (undefined4 *)0x0) {
+          piVar4 = (int *)0x0;
+        }
+        else {
+          piVar4 = (int *)*puVar6;
+          puVar6 = (undefined4 *)puVar6[1];
+        }
+        (**(code **)(*piVar4 + 4))();
+      }
+    }
+    *(undefined4 *)(iVar3 + 0x9c) = 0;
+    lVar7 = 7;
+    puVar2 = &uStack_78;
+    do {
+      puVar5 = puVar2;
+      puVar2 = puVar5 + 1;
+      *puVar2 = 0;
+      lVar7 = lVar7 + -1;
+    } while (lVar7 != 0);
+    *(undefined4 *)(puVar5 + 2) = 0;
+    uVar1 = TBLr;
+    local_60 = 1;
+    uStack_6c = (undefined4)((ulonglong)uVar1 >> 0x20);
+    local_68 = (undefined4)uVar1;
+    local_64 = iVar3;
+    PIXSubmitDrPixCounters(0x58417532,local_70,0x3c);
+  }
+  return;
 }
 
 
@@ -588,11 +869,36 @@ undefined8 CThreadBase__StaticWorkerThreadProc(int *param_1)
 
 // 082C21B78  CPointerList<LEAPCORE::IGraphNode,16,4294967295,0>::InsertAfter  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/shared/simplist.h:489)
 
-void CPointerList<LEAPCORE::IGraphNode,16,4294967295,0>__InsertAfter(void)
+void CPointerList<LEAPCORE::IGraphNode,16,4294967295,0>__InsertAfter
+               (undefined8 param_1,ulonglong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  undefined4 *puVar2;
+  int iVar3;
+  
+  iVar1 = FUN_82c7e52c();
+  if ((param_2 & 0xffffffff) == 0) {
+    CPointerList<LEAPCORE::IGraphNode,16,4294967295,0>__AddHead(iVar1,param_3);
+  }
+  else {
+    puVar2 = (undefined4 *)CPointerList<LEAPCORE::IGraphNode,16,4294967295,0>__AcquireNode();
+    if (puVar2 != (undefined4 *)0x0) {
+      *puVar2 = (int)param_3;
+      iVar3 = (int)param_2;
+      puVar2[2] = iVar3;
+      puVar2[1] = *(undefined4 *)(iVar3 + 4);
+      if (*(int *)(iVar3 + 4) == 0) {
+        *(undefined4 **)(iVar1 + 0xd0) = puVar2;
+      }
+      else {
+        *(undefined4 **)(*(int *)(iVar3 + 4) + 8) = puVar2;
+      }
+      *(undefined4 **)(iVar3 + 4) = puVar2;
+      *(int *)(iVar1 + 0xd4) = *(int *)(iVar1 + 0xd4) + 1;
+    }
+  }
+  return;
 }
 
 
@@ -674,11 +980,44 @@ int LEAPCORE__CGraphManager__GraphThreadProc(void)
 
 // 082C20AE0  CMemoryHelper::BucketUsage  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/shared/memhlp.h:561)
 
-void CMemoryHelper__BucketUsage(void)
+undefined8 CMemoryHelper__BucketUsage(undefined8 param_1,longlong param_2,undefined4 *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  uint uVar1;
+  longlong lVar2;
+  longlong lVar3;
+  uint *puVar4;
+  undefined4 uVar5;
+  char in_RESERVE;
+  byte in_cr0;
+  
+  lVar2 = FUN_82c7e528();
+  lVar3 = lVar2 + 0xc;
+  do {
+    puVar4 = (uint *)lVar3;
+    if (*puVar4 != 0) {
+      if (in_RESERVE != '\0') {
+        uVar1 = storeWordConditionalIndexed((ulonglong)*puVar4,0,lVar3);
+        *puVar4 = uVar1;
+      }
+      break;
+    }
+    if (in_RESERVE != '\0') {
+      uVar1 = storeWordConditionalIndexed(0,0,lVar3);
+      *puVar4 = uVar1;
+      in_cr0 = 2;
+    }
+  } while (!(bool)(in_cr0 >> 1 & 1));
+  RtlEnterCriticalSection(0xffffffff84da6d04);
+  if ((int)param_2 == -1) {
+    uVar5 = *(undefined4 *)((int)lVar2 + 0x10);
+  }
+  else {
+    uVar5 = *(undefined4 *)((int)((param_2 + 5U & 0xffffffff) << 2) + (int)lVar2);
+  }
+  *param_3 = uVar5;
+  RtlLeaveCriticalSection(0xffffffff84da6d04);
+  return 0;
 }
 
 
@@ -734,31 +1073,182 @@ void CPointerList<LEAPCORE::IGraphNode,16,4294967295,0>__AddTail(int param_1,und
 
 // 082C21978  LEAPCORE::CGraphManager::WorkerThreadProc  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/graphmgr.cpp:677)
 
-void LEAPCORE__CGraphManager__WorkerThreadProc(void)
+DWORD LEAPCORE__CGraphManager__WorkerThreadProc(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  uint uVar1;
+  longlong lVar2;
+  DWORD DVar3;
+  ulonglong uVar4;
+  uint *puVar5;
+  char in_RESERVE;
+  byte in_cr0;
+  
+  lVar2 = FUN_82c7e52c();
+  do {
+    puVar5 = (uint *)(lVar2 + 0x274);
+    uVar4 = (ulonglong)*puVar5;
+    if (in_RESERVE != '\0') {
+      uVar1 = storeWordConditionalIndexed(uVar4 + 1,0,lVar2 + 0x274);
+      *puVar5 = uVar1;
+      in_cr0 = 2;
+    }
+  } while (!(bool)(in_cr0 >> 1 & 1));
+  while( true ) {
+    DVar3 = WaitForSingleObject(*(HANDLE *)((int)lVar2 + 0x260),0xffffffff);
+    if (*(int *)((int)lVar2 + 0x27c) != 0) break;
+    LEAPCORE__CGraphManager__ProcessVoiceChains(lVar2,uVar4);
+  }
+  return DVar3;
 }
 
 
 // 082C22410  LEAPCORE::CGraphManager::ProcessGraph  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/graphmgr.cpp:704)
 
-void LEAPCORE__CGraphManager__ProcessGraph(void)
+ulonglong LEAPCORE__CGraphManager__ProcessGraph(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  longlong lVar1;
+  ulonglong uVar2;
+  int iVar4;
+  ulonglong uVar3;
+  int iVar5;
+  int *piVar6;
+  
+  iVar4 = FUN_82c7e524();
+  piVar6 = (int *)(iVar4 + 0x40);
+  (**(code **)(*(int *)(iVar4 + 0x40) + 8))(piVar6);
+  lVar1 = TBLr;
+  (**(code **)**(undefined4 **)(iVar4 + 0x90))();
+  uVar3 = LEAPCORE__CCommandManager__ExecuteCommands(*(undefined4 *)(iVar4 + 0x98));
+  if (-1 < (longlong)uVar3) {
+    if (*(int *)(iVar4 + 0x280) != 0) {
+      uVar3 = LEAPCORE__CGraphManager__RebuildActiveList(iVar4);
+    }
+    if ((-1 < (int)uVar3) &&
+       (uVar3 = LEAPCORE__CBufferManager__ResetAllBuffers(*(undefined4 *)(iVar4 + 0x94)),
+       -1 < (longlong)uVar3)) {
+      iVar5 = *(int *)(iVar4 + 0x250);
+      *(undefined4 *)(iVar4 + 0x26c) = 0;
+      *(int *)(iVar4 + 0x268) = iVar5;
+      while (iVar5 != 0) {
+        *(undefined4 *)(iVar4 + 0x278) = 0;
+        if (1 < *(uint *)(iVar4 + 0x3c)) {
+          *(undefined4 *)(iVar4 + 0x270) = 0;
+          ResetEvent(*(HANDLE *)(iVar4 + 0x264));
+          ReleaseSemaphore(*(HANDLE *)(iVar4 + 0x260),*(int *)(iVar4 + 0x3c) + -1,(LPLONG)0x0);
+        }
+        LEAPCORE__CGraphManager__ProcessVoiceChains(iVar4,param_2);
+        if ((1 < *(uint *)(iVar4 + 0x3c)) &&
+           (WaitForSingleObject(*(HANDLE *)(iVar4 + 0x264),0xffffffff), *(int *)(iVar4 + 0x268) != 0
+           )) {
+          LEAPCORE__CBufferManager__MergeBuffers(*(undefined4 *)(iVar4 + 0x94));
+        }
+        iVar5 = *(int *)(iVar4 + 0x268);
+      }
+      uVar3 = (ulonglong)*(uint *)(iVar4 + 0x26c);
+      if (-1 < (int)*(uint *)(iVar4 + 0x26c)) {
+        (**(code **)(**(int **)(iVar4 + 0x90) + 4))();
+      }
+    }
+  }
+  uVar2 = TBLr;
+  if (uVar2 - lVar1 < 0x100000000) {
+    LEAPCORE__CGraphManager__UpdatePerformanceData
+              (iVar4,uVar2 - lVar1 & 0xffffffff,uVar2 & 0xffffffff);
+  }
+  (**(code **)(*piVar6 + 0x14))(piVar6);
+  return uVar3;
 }
 
 
 // 082C20DE0  LEAPCORE::CGraphManager::ProcessVoiceChains  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/graphmgr.cpp:845)
 
-void LEAPCORE__CGraphManager__ProcessVoiceChains(void)
+BOOL LEAPCORE__CGraphManager__ProcessVoiceChains(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  int iVar1;
+  uint uVar2;
+  int iVar3;
+  longlong lVar4;
+  BOOL BVar5;
+  ulonglong uVar6;
+  longlong lVar7;
+  uint *puVar8;
+  longlong lVar9;
+  int *piVar10;
+  undefined4 *puVar11;
+  int *piVar12;
+  char in_RESERVE;
+  byte in_cr0;
+  
+  lVar4 = FUN_82c7e520();
+  iVar3 = (int)lVar4;
+  iVar1 = *(int *)(iVar3 + 100);
+  lVar9 = lVar4 + 100;
+  while( true ) {
+    (**(code **)(iVar1 + 8))(lVar9);
+    piVar10 = (int *)lVar9;
+    if ((*(int *)(iVar3 + 0x268) == 0) || (*(int *)(iVar3 + 0x278) != 0)) break;
+    puVar11 = *(undefined4 **)(iVar3 + 0x268);
+    if (puVar11 == (undefined4 *)0x0) {
+      piVar12 = (int *)0x0;
+    }
+    else {
+      *(undefined4 *)(iVar3 + 0x268) = puVar11[1];
+      piVar12 = (int *)*puVar11;
+    }
+    uVar6 = (**(code **)(*piVar12 + 0xc))(piVar12);
+    puVar11 = *(undefined4 **)(iVar3 + 0x268);
+    if ((int)uVar6 == -1) {
+      uVar6 = 0;
+      *(undefined4 *)(iVar3 + 0x278) = 1;
+    }
+    else {
+      lVar7 = uVar6 - 1;
+      in_cr0 = (lVar7 == 0) << 1;
+      if (lVar7 != 0) {
+        do {
+          if (*(int *)(iVar3 + 0x268) != 0) {
+            *(undefined4 *)(iVar3 + 0x268) = *(undefined4 *)(*(int *)(iVar3 + 0x268) + 4);
+          }
+          lVar7 = lVar7 + -1;
+        } while (lVar7 != 0);
+      }
+    }
+    (**(code **)(*piVar10 + 0x14))(lVar9);
+    if ((uVar6 & 0xffffffff) != 0) {
+      do {
+        (**(code **)*piVar12)(piVar12,param_2);
+        if (puVar11 == (undefined4 *)0x0) {
+          piVar12 = (int *)0x0;
+        }
+        else {
+          piVar12 = (int *)*puVar11;
+          puVar11 = (undefined4 *)puVar11[1];
+        }
+        uVar6 = uVar6 - 1;
+        in_cr0 = (uVar6 == 0) << 1;
+      } while (uVar6 != 0);
+    }
+    iVar1 = *piVar10;
+  }
+  BVar5 = (**(code **)(*piVar10 + 0x14))(lVar9);
+  if (1 < *(uint *)(iVar3 + 0x3c)) {
+    do {
+      puVar8 = (uint *)(lVar4 + 0x270);
+      uVar6 = (ulonglong)*puVar8 + 1;
+      if (in_RESERVE != '\0') {
+        uVar2 = storeWordConditionalIndexed(uVar6,0,lVar4 + 0x270);
+        *puVar8 = uVar2;
+        in_cr0 = 2;
+      }
+    } while (!(bool)(in_cr0 >> 1 & 1));
+    if ((uVar6 & 0xffffffff) == (ulonglong)*(uint *)(iVar3 + 0x3c)) {
+      BVar5 = SetEvent(*(HANDLE *)(iVar3 + 0x264));
+    }
+  }
+  return BVar5;
 }
 
 
@@ -767,8 +1257,24 @@ void LEAPCORE__CGraphManager__ProcessVoiceChains(void)
 void operator_delete(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  uint uVar1;
+  int *piVar2;
+  int iVar3;
+  int iVar4;
+  
+  iVar3 = FUN_82c7e524();
+  uVar1 = *(uint *)(iVar3 + -8);
+  iVar3 = iVar3 - *(int *)(iVar3 + -4);
+  iVar4 = *(int *)(*(int *)(iVar3 + -8) + 4) + -8;
+  RtlEnterCriticalSection(0xffffffff84da6d04);
+  piVar2 = *(int **)(iVar3 + -8);
+  trapWord(6,(ulonglong)(uint)piVar2[1],0);
+  piVar2[2] = 1 << ((uint)((iVar3 + -8) - *piVar2) / (uint)piVar2[1] & 0x3f) ^ piVar2[2];
+  RtlLeaveCriticalSection(0xffffffff84da6d04);
+  iVar3 = (uVar1 & 0x1fff) * 4;
+  DAT_84da6cc0 = DAT_84da6cc0 - iVar4;
+  *(int *)(&DAT_84da6cc4 + iVar3) = *(int *)(&DAT_84da6cc4 + iVar3) - iVar4;
+  return;
 }
 
 

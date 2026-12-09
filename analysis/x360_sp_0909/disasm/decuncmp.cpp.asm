@@ -48,7 +48,6 @@ LAB_829feb84:
   0829FEBB0  396B0001             addi r11,r11,0x1
   0829FEBB4  7D6903A6             mtspr CTR,r11
   0829FEBB8  39600030             li r11,0x30
-LAB_829febbc:
   0829FEBBC  38C00080             li r6,0x80
   0829FEBC0  7C06F22C             dcbt r6,r30
   0829FEBC4  7C06FA2C             dcbt r6,r31
@@ -62,7 +61,6 @@ LAB_829fec24:
   0829FEC34  556BE13E             rlwinm r11,r11,0x1c,0x4,0x1f
   0829FEC38  396B0001             addi r11,r11,0x1
   0829FEC3C  7D6903A6             mtspr CTR,r11
-LAB_829fec40:
   0829FEC40  13E0F407             vcmpneb. v31,v0,v30
   0829FEC44  13C8F447             vcmpneh. v30,v8,v30
   0829FEC48  3BDE0010             addi r30,r30,0x10

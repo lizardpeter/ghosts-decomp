@@ -3,6 +3,59 @@
 ; 082A963B0  vscan_fn  (<external>/bt/278379/core/public/xbox/xdk/df-src/crt/sscanf.c:42)
   082A963B0  7D8802A6             mfspr r12,LR
   082A963B4  4BFF6C21             bl 0x82a8cfd4
+  082A963B8  9421FF60             stwu r1,-0xa0(r1)
+  082A963BC  7C7D1B78             or r29,r3,r3
+  082A963C0  7C9F2378             or r31,r4,r4
+  082A963C4  7CBE2B78             or r30,r5,r5
+  082A963C8  39600000             li r11,0x0
+  082A963CC  38A0001C             li r5,0x1c
+  082A963D0  38800000             li r4,0x0
+  082A963D4  91610050             stw r11,0x50(r1)
+  082A963D8  38610054             addi r3,r1,0x54
+  082A963DC  7CDC3378             or r28,r6,r6
+  082A963E0  7CFB3B78             or r27,r7,r7
+  082A963E4  4BFF70BD             bl 0x82a8d4a0
+  082A963E8  2B1F0000             cmplwi cr6,r31,0x0
+  082A963EC  409A001C             bne cr6,0x82a96408
+LAB_82a963f0:
+  082A963F0  4BFFDE29             bl 0x82a94218
+  082A963F4  39600016             li r11,0x16
+  082A963F8  91630000             stw r11,0x0(r3)
+  082A963FC  48002BE5             bl 0x82a98fe0
+  082A96400  3860FFFF             li r3,-0x1
+  082A96404  4800006C             b 0x82a96470
+LAB_82a96408:
+  082A96408  2B1E0000             cmplwi cr6,r30,0x0
+  082A9640C  419AFFE4             beq cr6,0x82a963f0
+  082A96410  7FEBFB78             or r11,r31,r31
+LAB_82a96414:
+  082A96414  894B0000             lbz r10,0x0(r11)
+  082A96418  396B0001             addi r11,r11,0x1
+  082A9641C  2B0A0000             cmplwi cr6,r10,0x0
+  082A96420  409AFFF4             bne cr6,0x82a96414
+  082A96424  7D5F5850             subf r10,r31,r11
+  082A96428  93E10058             stw r31,0x58(r1)
+  082A9642C  3D607FFF             lis r11,0x7fff
+  082A96430  93E10050             stw r31,0x50(r1)
+  082A96434  394AFFFF             subi r10,r10,0x1
+  082A96438  616BFFFF             ori r11,r11,0xffff
+  082A9643C  39200049             li r9,0x49
+  082A96440  554A003E             rlwinm r10,r10,0x0,0x0,0x1f
+  082A96444  91610054             stw r11,0x54(r1)
+  082A96448  9121005C             stw r9,0x5c(r1)
+  082A9644C  7F0A5840             cmplw cr6,r10,r11
+  082A96450  41990008             bgt cr6,0x82a96458
+  082A96454  91410054             stw r10,0x54(r1)
+LAB_82a96458:
+  082A96458  7F66DB78             or r6,r27,r27
+  082A9645C  7FA903A6             mtspr CTR,r29
+  082A96460  7F85E378             or r5,r28,r28
+  082A96464  7FC4F378             or r4,r30,r30
+  082A96468  38610050             addi r3,r1,0x50
+  082A9646C  4E800421             bctrl
+LAB_82a96470:
+  082A96470  382100A0             addi r1,r1,0xa0
+  082A96474  4BFF6BB0             b 0x82a8d024
 
 ; 082A96478  sscanf  (<external>/bt/278379/core/public/xbox/xdk/df-src/crt/sscanf.c:157)
   082A96478  7D8802A6             mfspr r12,LR

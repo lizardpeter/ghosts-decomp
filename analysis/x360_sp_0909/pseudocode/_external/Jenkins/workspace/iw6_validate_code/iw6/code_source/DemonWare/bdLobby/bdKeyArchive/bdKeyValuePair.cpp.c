@@ -16,10 +16,23 @@ undefined4 * bdKeyValuePair__bdKeyValuePair(undefined4 *param_1)
 
 // 082A71F40  bdKeyValuePair::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdKeyArchive/bdKeyValuePair.cpp:21)
 
-void bdKeyValuePair__deserialize(void)
+undefined8 bdKeyValuePair__deserialize(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  longlong lVar1;
+  char cVar2;
+  undefined8 uVar3;
+  
+  lVar1 = FUN_82a8cfdc();
+  cVar2 = bdByteBuffer__readUInt16(*(undefined4 *)param_2,lVar1 + 6);
+  if (cVar2 != '\0') {
+    cVar2 = bdByteBuffer__readInt64(*(undefined4 *)param_2,lVar1 + 8);
+    uVar3 = 1;
+    if (cVar2 != '\0') goto LAB_82a71f98;
+  }
+  uVar3 = 0;
+LAB_82a71f98:
+  bdReference<bdRemoteTask>___bdReference<bdRemoteTask>(param_2);
+  return uVar3;
 }
 

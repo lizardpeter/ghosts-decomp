@@ -11,11 +11,39 @@ void TRACK_xenon_net(void)
 
 // 0827DF248  NET_SendPacketToSocket  (xenon/xenon_net.cpp:60)
 
-void NET_SendPacketToSocket(void)
+longlong NET_SendPacketToSocket
+                   (undefined8 param_1,longlong param_2,undefined8 param_3,sockaddr *param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  undefined8 uVar1;
+  int iVar4;
+  longlong lVar2;
+  undefined8 uVar3;
+  int len;
+  
+  uVar1 = FUN_82a8cfd4();
+  Profile_Begin(0x1a);
+  len = (int)param_3;
+  iVar4 = sendto((SOCKET)uVar1,(char *)param_2,len,0,param_4,0x10);
+  lVar2 = (longlong)iVar4;
+  Profile_EndInternal(0);
+  if (iVar4 != len) {
+    if (iVar4 == -1) {
+      lVar2 = WSAGetLastError();
+      uVar3 = NET_ErrorString();
+      Com_Printf(0x10,0xffffffff821ab5f0,param_4->sa_data[2],param_4->sa_data[3],param_4->sa_data[4]
+                 ,param_4->sa_data[5],uVar1,uVar3);
+      if (7 < len) {
+        Com_Printf(0x10,0xffffffff821ab5d8,param_2 + 6,param_3);
+      }
+      lVar2 = -(ulonglong)(lVar2 == 0x2751);
+    }
+    else {
+      Com_Printf(0x10,0xffffffff821ab580,param_3,lVar2);
+      lVar2 = 0;
+    }
+  }
+  return lVar2;
 }
 
 
@@ -46,11 +74,31 @@ void Xenon_BroadcastPacket(undefined8 param_1,undefined8 param_2)
 
 // 0827DF3C0  NET_GetPacketFromSocket  (xenon/xenon_net.cpp:133)
 
-void NET_GetPacketFromSocket(void)
+int NET_GetPacketFromSocket(undefined8 param_1,char *param_2,int param_3,sockaddr *param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  SOCKET s;
+  int iVar2;
+  undefined8 uVar1;
+  int local_30 [12];
+  
+  s = FUN_82a8cfd8();
+  local_30[0] = 0x10;
+  if (s == 0xffffffff) {
+    Com_Error(1,0xffffffff821ab664);
+  }
+  Profile_Begin(0x19);
+  iVar2 = recvfrom(s,param_2,param_3,0,param_4,local_30);
+  Profile_EndInternal(0);
+  if (iVar2 == -1) {
+    iVar2 = WSAGetLastError();
+    if (iVar2 != 0x2733) {
+      uVar1 = NET_ErrorString();
+      Com_Error(1,0xffffffff821ab638,uVar1);
+    }
+    iVar2 = 0;
+  }
+  return iVar2;
 }
 
 
@@ -67,11 +115,9 @@ longlong Xenon_GetPacket(undefined8 param_1,undefined8 param_2,undefined8 param_
   
   _Dst = (short *)FUN_82a8cfc4();
   if ((param_4 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821ab6e8,0xc2,0,0xffffffff82000bdc,0xffffffff821ab6d8);
   }
   if ((param_5 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821ab6e8,0xc3,0,0xffffffff82000bdc,0xffffffff821ab6cc);
   }
   lVar2 = NET_GetPacketFromSocket(DAT_82bffe20,_Dst,param_2,param_3);
@@ -86,7 +132,6 @@ longlong Xenon_GetPacket(undefined8 param_1,undefined8 param_2,undefined8 param_
     *(undefined4 *)param_5 = 2;
     *(undefined4 *)param_4 = 2;
     if ((sVar1 != 1) && ((int)sVar1 != iVar3 + -2)) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff821ab6e8,0xd8,0,0xffffffff82000bdc,0xffffffff821ab694);
     }
     memmove(_Dst,(void *)((int)_Dst + 3),iVar3 - 3);
@@ -98,21 +143,80 @@ longlong Xenon_GetPacket(undefined8 param_1,undefined8 param_2,undefined8 param_
 
 // 0827DF598  NET_ConvertNetAdrToInAddr  (xenon/xenon_net.cpp:250)
 
-void NET_ConvertNetAdrToInAddr(void)
+void NET_ConvertNetAdrToInAddr(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int *piVar1;
+  undefined8 *puVar2;
+  int iVar3;
+  
+  puVar2 = (undefined8 *)FUN_82a8cfd8();
+  if (puVar2 == (undefined8 *)0x0) {
+    MyAssertHandler(0xffffffff821ab6e8,0xfb,0,0xffffffff82000bdc,0xffffffff821ab87c);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821ab6e8,0xfc,0,0xffffffff82000bdc,0xffffffff821ab870);
+  }
+  iVar3 = NET_IsLocalAddress(*puVar2,(ulonglong)*(uint *)(puVar2 + 1) << 0x20);
+  piVar1 = (int *)param_2;
+  if (iVar3 == 0) {
+    if ((((*(char *)((int)puVar2 + 4) == '\0') && (*(char *)((int)puVar2 + 5) == '\0')) &&
+        (*(char *)((int)puVar2 + 6) == '\0')) && (*(char *)((int)puVar2 + 7) == '\0')) {
+      MyAssertHandler(0xffffffff821ab6e8,0x107,0,0xffffffff82000bdc,0xffffffff821ab818);
+    }
+    *piVar1 = *(int *)((int)puVar2 + 4);
+    if (*(char *)piVar1 != *(char *)((int)puVar2 + 4)) {
+      MyAssertHandler(0xffffffff821ab6e8,0x109,0,0xffffffff82000bdc,0xffffffff821ab7e4);
+    }
+    if (*(char *)((int)piVar1 + 1) != *(char *)((int)puVar2 + 5)) {
+      MyAssertHandler(0xffffffff821ab6e8,0x10a,0,0xffffffff82000bdc,0xffffffff821ab7b4);
+    }
+    if (*(char *)((int)piVar1 + 2) != *(char *)((int)puVar2 + 6)) {
+      MyAssertHandler(0xffffffff821ab6e8,0x10b,0,0xffffffff82000bdc,0xffffffff821ab784);
+    }
+    if ((char)*piVar1 != *(char *)((int)puVar2 + 7)) {
+      MyAssertHandler(0xffffffff821ab6e8,0x10c,0,0xffffffff82000bdc,0xffffffff821ab754);
+    }
+  }
+  else {
+    *(char *)((int)piVar1 + 1) = '\0';
+    *(char *)piVar1 = '\x7f';
+    *(char *)((int)piVar1 + 2) = '\0';
+    *(char *)((int)piVar1 + 3) = '\x01';
+  }
+  if (*piVar1 == 0) {
+    MyAssertHandler(0xffffffff821ab6e8,0x10f,0,0xffffffff82000bdc,0xffffffff821ab738);
+  }
+  return;
 }
 
 
 // 0827DF770  NET_ConvertInAddrToServerNetAddr  (xenon/xenon_net.cpp:276)
 
-void NET_ConvertInAddrToServerNetAddr(void)
+void NET_ConvertInAddrToServerNetAddr(undefined8 param_1,undefined2 param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  undefined4 *puVar1;
+  int *piVar2;
+  
+  piVar2 = (int *)FUN_82a8cfd4();
+  if (piVar2 == (int *)0x0) {
+    MyAssertHandler(0xffffffff821ab6e8,0x115,0,0xffffffff82000bdc,0xffffffff821ab8ac);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821ab6e8,0x116,0,0xffffffff82000bdc,0xffffffff821ab8a0);
+  }
+  if (*piVar2 == 0) {
+    MyAssertHandler(0xffffffff821ab6e8,0x118,0,0xffffffff82000bdc,0xffffffff821ab884);
+  }
+  puVar1 = (undefined4 *)param_3;
+  *(undefined2 *)(puVar1 + 2) = param_2;
+  *puVar1 = 4;
+  *(undefined1 *)(puVar1 + 1) = *(undefined1 *)piVar2;
+  *(undefined1 *)((int)puVar1 + 5) = *(undefined1 *)((int)piVar2 + 1);
+  *(undefined1 *)((int)puVar1 + 6) = *(undefined1 *)((int)piVar2 + 2);
+  *(char *)((int)puVar1 + 7) = (char)*piVar2;
+  return;
 }
 
 
@@ -124,7 +228,6 @@ undefined8 NET_IsLoopbackInAddr(char *param_1)
   undefined8 uVar1;
   
   if (param_1 == (char *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821ab6e8,0x127,0,0xffffffff82000bdc,0xffffffff82048bd4);
   }
   if ((((*param_1 != '\x7f') || (param_1[1] != '\0')) || (param_1[2] != '\0')) ||
@@ -137,11 +240,30 @@ undefined8 NET_IsLoopbackInAddr(char *param_1)
 
 // 0827DF8D0  NET_GetXnAddrForNetAddr  (xenon/xenon_net.cpp:301)
 
-void NET_GetXnAddrForNetAddr(void)
+bool NET_GetXnAddrForNetAddr(undefined8 param_1,ulonglong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  bool bVar1;
+  undefined8 *puVar4;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  undefined4 local_40 [16];
+  
+  puVar4 = (undefined8 *)FUN_82a8cfd4();
+  if (puVar4 == (undefined8 *)0x0) {
+    MyAssertHandler(0xffffffff821ab6e8,0x131,0,0xffffffff82000bdc,0xffffffff821ab87c);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821ab6e8,0x132,0,0xffffffff82000bdc,0xffffffff820a8d5c);
+  }
+  NET_ConvertNetAdrToInAddr(puVar4,local_40);
+  uVar2 = XNetInAddrToXnAddr(local_40[0],param_2,param_3);
+  bVar1 = (int)uVar2 != 0;
+  if (bVar1) {
+    uVar3 = NET_AdrToString(*puVar4,(ulonglong)*(uint *)(puVar4 + 1) << 0x20);
+    Com_PrintWarning(0x19,0xffffffff821ab8b4,uVar2,uVar3,local_40[0]);
+  }
+  return !bVar1;
 }
 
 
@@ -183,11 +305,47 @@ void NET_GetConnectionStatus(undefined8 param_1)
   
   NET_ConvertNetAdrToInAddr(param_1,local_20);
   if (local_20[0] == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821ab6e8,0x151,0,0xffffffff82000bdc,0xffffffff821ab8f0);
   }
   XNetGetConnectStatus(local_20[0]);
   return;
+}
+
+
+// 0827DFA18  NET_UnregisterAddr  (xenon/xenon_net.cpp:343)
+
+bool NET_UnregisterAddr(void)
+
+{
+  undefined8 *puVar2;
+  int iVar3;
+  undefined8 uVar1;
+  bool bVar4;
+  int local_30 [12];
+  
+  puVar2 = (undefined8 *)FUN_82a8cfdc();
+  if (puVar2 == (undefined8 *)0x0) {
+    MyAssertHandler(0xffffffff821ab6e8,0x15b,0,0xffffffff82000bdc,0xffffffff821ab87c);
+  }
+  iVar3 = NET_IsLocalAddress(*puVar2,(ulonglong)*(uint *)(puVar2 + 1) << 0x20);
+  if (iVar3 == 0) {
+    NET_ConvertNetAdrToInAddr(puVar2,local_30);
+    iVar3 = NET_IsLoopbackInAddr(local_30);
+    if (iVar3 != 0) {
+      MyAssertHandler(0xffffffff821ab6e8,0x164,0,0xffffffff82000bdc,0xffffffff821ab908);
+    }
+    if (local_30[0] == 0) {
+      MyAssertHandler(0xffffffff821ab6e8,0x165,0,0xffffffff82000bdc,0xffffffff821ab8f0);
+    }
+    iVar3 = XNetUnregisterInAddr(local_30[0]);
+    bVar4 = iVar3 == 0;
+  }
+  else {
+    uVar1 = NET_AdrToString(*puVar2,(ulonglong)*(uint *)(puVar2 + 1) << 0x20);
+    Com_Printf(0x10,0xffffffff821ab92c,uVar1);
+    bVar4 = true;
+  }
+  return bVar4;
 }
 
 
@@ -254,13 +412,46 @@ void NET_Init(void)
 }
 
 
-// 0827DFCC8  Xenon_GetXNAddrForLive  (xenon/xenon_net.cpp:458)
+// 0827DFC78  Xenon_GetXNAddrForAny  (xenon/xenon_net.cpp:441)
 
-void Xenon_GetXNAddrForLive(void)
+ulonglong Xenon_GetXNAddrForAny(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  uint uVar1;
+  
+  do {
+    uVar1 = XNetGetTitleXnAddr(0xffffffff8421b5ec);
+  } while (uVar1 == 0);
+  return -(ulonglong)((uVar1 & 1) == 0) & 0xffffffff8421b5ec;
+}
+
+
+// 0827DFCC8  Xenon_GetXNAddrForLive  (xenon/xenon_net.cpp:458)
+
+undefined8 Xenon_GetXNAddrForLive(void)
+
+{
+  ulonglong uVar1;
+  undefined8 uVar2;
+  
   FUN_82a8cfdc();
+  uVar2 = 0xffffffff8421b5ec;
+  uVar1 = (ulonglong)DAT_8421b5e8;
+  if (uVar1 == 0) {
+    do {
+      uVar1 = XNetGetTitleXnAddr(0xffffffff8421b5ec);
+    } while ((uVar1 & 0xffffffff) == 0);
+    if ((uVar1 & 1) != 0) {
+      Com_Error(0,0xffffffff821aba9c);
+    }
+    uVar1 = (uVar1 & 0xffffffff) >> 7 & 1;
+    DAT_8421b5e8 = (byte)uVar1;
+  }
+  if (uVar1 == 0) {
+    Com_Error(1,0xffffffff821aba68);
+    uVar2 = 0;
+  }
+  return uVar2;
 }
 
 
@@ -276,11 +467,37 @@ void NET_ClearLiveAddrCache(void)
 
 // 0827DFD68  Sys_GetPacket  (xenon/xenon_net.cpp:500)
 
-void Sys_GetPacket(void)
+undefined8 Sys_GetPacket(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int iVar1;
+  ulonglong uVar2;
+  int iVar3;
+  undefined1 auStack_50 [4];
+  undefined1 auStack_4c [12];
+  undefined1 auStack_40 [64];
+  
+  uVar2 = FUN_82a8cfd8();
+  if ((uVar2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821ab6e8,0x1fb,0,0xffffffff82000bdc,0xffffffff821abac4);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821ab6e8,0x1fc,0,0xffffffff82000bdc,0xffffffff821abab8);
+  }
+  if (DAT_8421b610 != 0) {
+    iVar1 = (int)param_2;
+    if (*(int *)(iVar1 + 8) == 0) {
+      MyAssertHandler(0xffffffff821ab6e8,0x201,0,0xffffffff82000bdc,0xffffffff820a79d4);
+    }
+    iVar3 = Xenon_GetPacket(*(undefined4 *)(iVar1 + 8),*(undefined4 *)(iVar1 + 0xc),auStack_40,
+                            auStack_4c,auStack_50);
+    if (0 < iVar3) {
+      *(int *)(iVar1 + 0x10) = iVar3;
+      SockadrToNetadr(auStack_40,uVar2);
+      return 1;
+    }
+  }
+  return 0;
 }
 
 
@@ -291,9 +508,8 @@ void Sys_SendVoiceDataPacket
                undefined8 param_5,undefined8 param_6,undefined8 param_7)
 
 {
-  bool bVar1;
-  ulonglong uVar2;
-  undefined8 uVar3;
+  ulonglong uVar1;
+  undefined8 uVar2;
   int iStack00000040;
   char cStack00000044;
   char cStack00000045;
@@ -306,20 +522,16 @@ void Sys_SendVoiceDataPacket
   undefined1 auStack_540 [16];
   undefined1 auStack_530 [1328];
   
-  uVar2 = FUN_82a8cfcc();
+  uVar1 = FUN_82a8cfcc();
   _iStack00000040 = param_6;
   in_stack_00000048 = param_7;
   if (DAT_8421b614 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821ab6e8,0x221,0,0xffffffff82000bdc,0xffffffff821abba0);
   }
-  iStack00000040 = (int)((ulonglong)param_6 >> 0x20);
   if (iStack00000040 == 3) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821ab6e8,0x225,0,0xffffffff82000bdc,0xffffffff821abb88);
   }
-  bVar1 = iStack00000040 != 4;
-  if (bVar1) {
+  if (iStack00000040 != 4) {
     Com_Error(1,0xffffffff821abb5c);
   }
   if ((((cStack00000044 == '\x7f') && (cStack00000045 == '\0')) && (cStack00000046 == '\0')) &&
@@ -329,7 +541,7 @@ void Sys_SendVoiceDataPacket
   NetadrToSockadr(&stack0x00000040,auStack_540);
   MSG_Init(local_560,auStack_530,0x4f0);
   MSG_WriteShort(local_560,param_2 + 1);
-  MSG_WriteByte(local_560,uVar2 | 0x20);
+  MSG_WriteByte(local_560,uVar1 | 0x20);
   if ((int)param_2 != 0) {
     MSG_WriteData(local_560,param_3,param_2);
   }
@@ -337,9 +549,8 @@ void Sys_SendVoiceDataPacket
     MSG_WriteData(local_560,param_5,param_4);
   }
   if (local_560[0] != 0) {
-    uVar3 = va(0xffffffff821abae8,param_4,param_2);
-                    /* WARNING: Subroutine does not return */
-    MyAssertHandler(0xffffffff821ab6e8,0x24a,0,0xffffffff82000fd4,0xffffffff821abad0,uVar3);
+    uVar2 = va(0xffffffff821abae8,param_4,param_2);
+    MyAssertHandler(0xffffffff821ab6e8,0x24a,0,0xffffffff82000fd4,0xffffffff821abad0,uVar2);
   }
   NET_SendPacketToSocket(DAT_82bffe20,local_558,local_550,auStack_540);
   return;
@@ -348,11 +559,36 @@ void Sys_SendVoiceDataPacket
 
 // 0827E0008  Sys_SendPacket  (xenon/xenon_net.cpp:595)
 
-void Sys_SendPacket(void)
+ulonglong Sys_SendPacket(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4
+                        ,ulonglong param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  undefined8 in_r0;
+  undefined8 uVar1;
+  ulonglong uVar2;
+  int iStack00000030;
+  
+  uVar1 = FUN_82a8cfd4();
+  if (DAT_8421b614 == 0) {
+    MyAssertHandler(0xffffffff821ab6e8,599,0,0xffffffff82000bdc,0xffffffff821abba0);
+  }
+  iStack00000030 = (int)((ulonglong)param_4 >> 0x20);
+  if (iStack00000030 == 3) {
+    Xenon_BroadcastPacket(param_3,param_2);
+    uVar2 = 1;
+  }
+  else {
+    if (iStack00000030 != 4) {
+      Com_Error(1,0xffffffff821abbb4);
+    }
+    uVar2 = Sys_SendVoiceDataPacket(uVar1,param_2,param_3,0,0,param_4,param_5 & 0xffffffff00000000);
+    if (DAT_8421b618 != 0) {
+      MyAssertHandler(0xffffffff821ab6e8,0x267,0,0xffffffff82038718);
+      trapWord(0x1f,in_r0,0x16);
+    }
+    uVar2 = (uVar2 & 0xffffffff) >> 0x1f ^ 1;
+  }
+  return uVar2;
 }
 
 
@@ -378,13 +614,113 @@ void NET_GetLocalAddress(void)
 }
 
 
+// 0827E0150  NET_IPSocket  (xenon/xenon_net.cpp:650)
+
+SOCKET NET_IPSocket(undefined8 param_1,undefined8 param_2,int param_3)
+
+{
+  ulonglong uVar1;
+  SOCKET s;
+  int iVar3;
+  undefined8 uVar2;
+  u_long local_40 [4];
+  sockaddr local_30 [3];
+  
+  uVar1 = FUN_82a8cfdc();
+  if ((param_3 != 0x11) && (param_3 != 0xfe)) {
+    MyAssertHandler(0xffffffff821ab6e8,0x290,0,0xffffffff82000bdc,0xffffffff821abc98);
+  }
+  if ((uVar1 & 0xffffffff) == 0) {
+    Com_Printf(0x10,0xffffffff821abc58,param_2);
+  }
+  else {
+    Com_Printf(0x10,0xffffffff821abc7c,uVar1,param_2);
+  }
+  s = socket(2,2,param_3);
+  if (s == 0xffffffff) {
+    iVar3 = WSAGetLastError();
+    if (iVar3 != 0x273f) {
+      uVar2 = NET_ErrorString();
+      Com_PrintWarning(0x10,0xffffffff821abc30,uVar2);
+    }
+    s = 0;
+  }
+  else {
+    local_30[0].sa_data._0_2_ = (undefined2)param_2;
+    local_30[0].sa_family = 2;
+    local_30[0].sa_data[2] = '\0';
+    local_30[0].sa_data[3] = '\0';
+    local_30[0].sa_data[4] = '\0';
+    local_30[0].sa_data[5] = '\0';
+    iVar3 = bind(s,local_30,0x10);
+    if (iVar3 != 0) {
+      uVar2 = WSAGetLastError();
+      Com_Error(0,0xffffffff821abc0c,uVar2);
+    }
+    local_40[0] = 1;
+    iVar3 = ioctlsocket(s,-0x7ffb9982,local_40);
+    if (iVar3 != 0) {
+      uVar2 = WSAGetLastError();
+      Com_Error(0,0xffffffff821abbdc,uVar2);
+    }
+  }
+  return s;
+}
+
+
 // 0827E02A8  NET_OpenIP  (xenon/xenon_net.cpp:705)
 
 void NET_OpenIP(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  uint uVar3;
+  int iVar4;
+  undefined8 uVar1;
+  undefined8 uVar2;
+  char local_1c0 [16];
+  WSADATA local_1b0;
+  
   FUN_82a8cfdc();
+  do {
+    uVar3 = XNetGetTitleXnAddr(0xffffffff8421b5ec);
+  } while (uVar3 == 0);
+  if ((uVar3 & 1) != 0) {
+    Com_Error(0,0xffffffff821aba9c);
+  }
+  iVar4 = XNetStartup(0);
+  if (iVar4 != 0) {
+    Com_Error(0,0xffffffff821abdbc);
+  }
+  iVar4 = WSAStartup(0x202,&local_1b0);
+  if (iVar4 != 0) {
+    Com_Error(0,0xffffffff821abd9c,iVar4);
+  }
+  if (local_1b0.wVersion != 0x202) {
+    Com_Error(0,0xffffffff821abd64,local_1b0.wVersion & 0xff,local_1b0.wVersion >> 8);
+  }
+  iVar4 = Dvar_RegisterString(0xffffffff821abd48,0xffffffff82043280,2,0xffffffff821abd50);
+  uVar1 = Dvar_RegisterInt(0xffffffff821abd3c,1000,0,0xffff,2,0xffffffff821abd2c);
+  DAT_82bffe20 = NET_IPSocket(*(undefined4 *)(iVar4 + 0x10),1000,0xfe);
+  if (DAT_82bffe20 == 0) {
+    Com_Error(0,0xffffffff821abccc);
+  }
+  else {
+    Sys_InitChecksumSocket(*(undefined4 *)(iVar4 + 0x10));
+    DAT_82bffe24 = NET_IPSocket(*(undefined4 *)(iVar4 + 0x10),0x3e9,0x11);
+    if (DAT_82bffe24 != 0) {
+      local_1c0[0] = '\0';
+      local_1c0[1] = '\0';
+      local_1c0[2] = '\0';
+      local_1c0[3] = '\x01';
+      iVar4 = setsockopt(DAT_82bffe24,0xffff,0x20,local_1c0,4);
+      if (iVar4 != 0) {
+        uVar2 = WSAGetLastError();
+        Com_Error(0,0xffffffff821abcf4,uVar2);
+      }
+    }
+    Dvar_SetInt(uVar1,1000);
+  }
+  return;
 }
 
 
@@ -393,8 +729,33 @@ void NET_OpenIP(void)
 void NET_Config(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  ulonglong uVar1;
+  int iVar2;
+  int iVar3;
+  
+  uVar1 = FUN_82a8cfdc();
+  iVar2 = (int)uVar1;
+  if (iVar2 != DAT_8421b614) {
+    DAT_8421b614 = iVar2;
+    if (iVar2 == 0) {
+      if ((DAT_82bffe20 != 0) && (DAT_82bffe20 != 0xffffffff)) {
+        closesocket(DAT_82bffe20);
+        DAT_82bffe20 = 0;
+        DAT_8421b610 = 0;
+      }
+      uVar1 = (ulonglong)DAT_82bffe24;
+      if ((uVar1 != 0) && (DAT_82bffe24 != 0xffffffff)) {
+        iVar3 = closesocket(DAT_82bffe24);
+        uVar1 = (ulonglong)iVar3;
+        DAT_82bffe24 = 0;
+      }
+    }
+    if (iVar2 != 0) {
+      NET_OpenIP(uVar1);
+      DAT_8421b610 = 1;
+    }
+  }
+  return;
 }
 
 

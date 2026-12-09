@@ -2,3 +2,21 @@
 
 ; 0828C9048  TRACK_r_devgui  (gfx_d3d/r_devgui.cpp:10)
   0828C9048  4E800020             blr
+
+; 0828C9050  R_CreateDevGui  (gfx_d3d/r_devgui.cpp:16)
+  0828C9050  7D8802A6             mfspr r12,LR
+  0828C9054  9181FFF8             stw r12,-0x8(r1)
+  0828C9058  9421FFA0             stwu r1,-0x60(r1)
+  0828C905C  3D60821E             lis r11,-0x7de2
+  0828C9060  38600000             li r3,0x0
+  0828C9064  388B2E68             addi r4,r11,0x2e68
+  0828C9068  4BD9C041             bl 0x826650a8
+  0828C906C  3D40821E             lis r10,-0x7de2
+  0828C9070  38600000             li r3,0x0
+  0828C9074  388A2E50             addi r4,r10,0x2e50
+  0828C9078  4BD9C031             bl 0x826650a8
+  0828C907C  48088CC5             bl 0x82951d40
+  0828C9080  38210060             addi r1,r1,0x60
+  0828C9084  8181FFF8             lwz r12,-0x8(r1)
+  0828C9088  7D8803A6             mtspr LR,r12
+  0828C908C  4E800020             blr

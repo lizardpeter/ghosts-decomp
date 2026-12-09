@@ -29,6 +29,24 @@ short __cdecl get_exp(undefined8 param_1)
 }
 
 
+// 082A98E18  add_exp  (<external>/bt/278379/vctools/crt/src/fpw32/tran/util.c:51)
+
+/* WARNING: Unknown calling convention: __cdecl */
+/* add_exp */
+
+undefined8 __cdecl add_exp(undefined8 param_1,undefined8 param_2,short param_3)
+
+{
+  ushort uStack00000010;
+  undefined8 local_10;
+  
+  uStack00000010 = (ushort)((ulonglong)param_1 >> 0x30);
+  local_10 = CONCAT26(((uStack00000010 >> 4 & 0x7ff) + param_3) * 0x10 | uStack00000010 & 0x800f,
+                      (int6)param_1);
+  return local_10;
+}
+
+
 // 082A98E50  sptype  (<external>/bt/278379/vctools/crt/src/fpw32/tran/util.c:67)
 
 /* WARNING: Unknown calling convention: __cdecl */

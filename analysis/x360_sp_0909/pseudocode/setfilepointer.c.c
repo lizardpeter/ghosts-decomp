@@ -6,7 +6,68 @@ DWORD SetFilePointer(HANDLE hFile,LONG lDistanceToMove,PLONG lpDistanceToMoveHig
                     )
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4(hFile,lDistanceToMove,lpDistanceToMoveHigh,dwMoveMethod);
+  undefined8 uVar1;
+  int iVar2;
+  ulonglong uVar3;
+  undefined4 *puVar4;
+  ulonglong uVar5;
+  ulonglong uVar6;
+  undefined8 local_80;
+  undefined1 auStack_78 [8];
+  undefined1 auStack_70 [40];
+  ulonglong local_48;
+  
+  uVar5 = (ulonglong)(int)dwMoveMethod;
+  uVar3 = (ulonglong)(int)lpDistanceToMoveHigh;
+  uVar1 = FUN_82a8cfd4(hFile);
+  puVar4 = (undefined4 *)uVar3;
+  if ((uVar3 & 0xffffffff) == 0) {
+    uVar6 = (ulonglong)lDistanceToMove;
+  }
+  else {
+    local_80 = CONCAT44(*puVar4,lDistanceToMove);
+    uVar6 = local_80;
+  }
+  if ((uVar5 & 0xffffffff) != 0) {
+    if (((uVar5 & 0xffffffff) == 1) || (2 < (uVar5 & 0xffffffff))) {
+      iVar2 = (**(code **)(PTR_DAT_82c07620 + 0x20))(uVar1,auStack_78,&local_80,8,0xe);
+      local_48 = local_80;
+    }
+    else {
+      iVar2 = (**(code **)(PTR_DAT_82c07620 + 0x20))(uVar1,auStack_78,auStack_70,0x38,0x22);
+    }
+    if (iVar2 < 0) {
+      RtlSetLastNTError();
+      return 0xffffffff;
+    }
+    uVar6 = local_48 + uVar6;
+  }
+  local_80 = uVar6;
+  if ((longlong)uVar6 < 0) {
+    uVar1 = 0x83;
+  }
+  else {
+    if (((uVar3 & 0xffffffff) != 0) || ((uVar6 & 0x7fffffff00000000) == 0)) {
+      iVar2 = (**(code **)(PTR_DAT_82c07620 + 0x24))(uVar1,auStack_78,&local_80,8,0xe);
+      if (-1 < iVar2) {
+        if ((uVar3 & 0xffffffff) != 0) {
+          *puVar4 = local_80._0_4_;
+        }
+        if (local_80._4_4_ == -1) {
+          SetLastError(0);
+        }
+        return local_80._4_4_;
+      }
+      RtlSetLastNTError();
+      if ((uVar3 & 0xffffffff) == 0) {
+        return 0xffffffff;
+      }
+      *puVar4 = 0xffffffff;
+      return 0xffffffff;
+    }
+    uVar1 = 0x57;
+  }
+  RtlSetLastError(uVar1);
+  return 0xffffffff;
 }
 

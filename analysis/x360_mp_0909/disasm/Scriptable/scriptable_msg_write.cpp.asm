@@ -29,10 +29,96 @@ LAB_827a0a00:
 ; 0827A0A20  ScriptableMsg_WritePartState  (Scriptable/scriptable_msg_write.cpp:25)
   0827A0A20  7D8802A6             mfspr r12,LR
   0827A0A24  484DDB05             bl 0x82c7e528
+  0827A0A28  9421FF80             stwu r1,-0x80(r1)
+  0827A0A2C  81640000             lwz r11,0x0(r4)
+  0827A0A30  7C7D1B78             or r29,r3,r3
+  0827A0A34  81450000             lwz r10,0x0(r5)
+  0827A0A38  7C9E2378             or r30,r4,r4
+  0827A0A3C  7CBC2B78             or r28,r5,r5
+  0827A0A40  7CDF3378             or r31,r6,r6
+  0827A0A44  7F0B5040             cmplw cr6,r11,r10
+  0827A0A48  419A0068             beq cr6,0x827a0ab0
+  0827A0A4C  4BFD4A55             bl 0x827754a0
+  0827A0A50  38A00007             li r5,0x7
+  0827A0A54  7FA3EB78             or r3,r29,r29
+  0827A0A58  809F0000             lwz r4,0x0(r31)
+  0827A0A5C  4BFD5CAD             bl 0x82776708
+  0827A0A60  815E0000             lwz r10,0x0(r30)
+  0827A0A64  813C0000             lwz r9,0x0(r28)
+  0827A0A68  3BE00000             li r31,0x0
+  0827A0A6C  39610050             addi r11,r1,0x50
+  0827A0A70  7D484A78             xor r8,r10,r9
+  0827A0A74  91010050             stw r8,0x50(r1)
+LAB_827a0a78:
+  0827A0A78  7FDF58AE             lbzx r30,r31,r11
+  0827A0A7C  7FA3EB78             or r3,r29,r29
+  0827A0A80  2B1E0000             cmplwi cr6,r30,0x0
+  0827A0A84  419A0018             beq cr6,0x827a0a9c
+  0827A0A88  4BFD4A19             bl 0x827754a0
+  0827A0A8C  7FC4F378             or r4,r30,r30
+  0827A0A90  7FA3EB78             or r3,r29,r29
+  0827A0A94  4BFD4C45             bl 0x827756d8
+  0827A0A98  48000008             b 0x827a0aa0
+LAB_827a0a9c:
+  0827A0A9C  4BFD493D             bl 0x827753d8
+LAB_827a0aa0:
+  0827A0AA0  3BFF0001             addi r31,r31,0x1
+  0827A0AA4  39610050             addi r11,r1,0x50
+  0827A0AA8  2F1F0004             cmpwi cr6,r31,0x4
+  0827A0AAC  4198FFCC             blt cr6,0x827a0a78
+LAB_827a0ab0:
+  0827A0AB0  38210080             addi r1,r1,0x80
+  0827A0AB4  484DDAC4             b 0x82c7e578
 
 ; 0827A0AB8  ScriptableMsg_WriteTotalPartCount  (Scriptable/scriptable_msg_write.cpp:58)
   0827A0AB8  7D8802A6             mfspr r12,LR
   0827A0ABC  484DDA69             bl 0x82c7e524
+  0827A0AC0  9421FF80             stwu r1,-0x80(r1)
+  0827A0AC4  3D60820F             lis r11,-0x7df1
+  0827A0AC8  3D408200             lis r10,-0x7e00
+  0827A0ACC  7C7F1B78             or r31,r3,r3
+  0827A0AD0  7C9B2378             or r27,r4,r4
+  0827A0AD4  7CBC2B78             or r28,r5,r5
+  0827A0AD8  2B030000             cmplwi cr6,r3,0x0
+  0827A0ADC  3BCB66D8             addi r30,r11,0x66d8
+  0827A0AE0  3BAA0C0C             addi r29,r10,0xc0c
+  0827A0AE4  409A0020             bne cr6,0x827a0b04
+  0827A0AE8  3D608200             lis r11,-0x7e00
+  0827A0AEC  7FA6EB78             or r6,r29,r29
+  0827A0AF0  38EB468C             addi r7,r11,0x468c
+  0827A0AF4  7FC3F378             or r3,r30,r30
+  0827A0AF8  38A00000             li r5,0x0
+  0827A0AFC  3880003B             li r4,0x3b
+  0827A0B00  4814D061             bl 0x828edb60
+LAB_827a0b04:
+  0827A0B04  2B1C0000             cmplwi cr6,r28,0x0
+  0827A0B08  409A0020             bne cr6,0x827a0b28
+  0827A0B0C  3D608200             lis r11,-0x7e00
+  0827A0B10  7FA6EB78             or r6,r29,r29
+  0827A0B14  38EB12C8             addi r7,r11,0x12c8
+  0827A0B18  7FC3F378             or r3,r30,r30
+  0827A0B1C  38A00000             li r5,0x0
+  0827A0B20  3880003C             li r4,0x3c
+  0827A0B24  4814D03D             bl 0x828edb60
+LAB_827a0b28:
+  0827A0B28  2B1B0000             cmplwi cr6,r27,0x0
+  0827A0B2C  419A0024             beq cr6,0x827a0b50
+  0827A0B30  A17B0000             lhz r11,0x0(r27)
+  0827A0B34  A15C0000             lhz r10,0x0(r28)
+  0827A0B38  7F0B5040             cmplw cr6,r11,r10
+  0827A0B3C  409A0014             bne cr6,0x827a0b50
+  0827A0B40  7FE3FB78             or r3,r31,r31
+  0827A0B44  4BFD4895             bl 0x827753d8
+  0827A0B48  38210080             addi r1,r1,0x80
+  0827A0B4C  484DDA28             b 0x82c7e574
+LAB_827a0b50:
+  0827A0B50  7FE3FB78             or r3,r31,r31
+  0827A0B54  4BFD494D             bl 0x827754a0
+  0827A0B58  7FE3FB78             or r3,r31,r31
+  0827A0B5C  A09C0000             lhz r4,0x0(r28)
+  0827A0B60  4BFD5389             bl 0x82775ee8
+  0827A0B64  38210080             addi r1,r1,0x80
+  0827A0B68  484DDA0C             b 0x82c7e574
 
 ; 0827A0B70  ScriptableMsg_WriteWorldSnapshot  (Scriptable/scriptable_msg_write.cpp:76)
   0827A0B70  7D8802A6             mfspr r12,LR

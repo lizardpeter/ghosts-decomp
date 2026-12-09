@@ -38,21 +38,93 @@ undefined4 * LEAPFX__CAudioClip__CAudioClip(undefined4 *param_1)
 
 // 082C11668  LEAPFX::CAudioClip::LockForProcess  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/effects/clipper.cpp:122)
 
-void LEAPFX__CAudioClip__LockForProcess(void)
+longlong LEAPFX__CAudioClip__LockForProcess
+                   (undefined8 param_1,undefined8 param_2,int *param_3,undefined8 param_4,
+                   int *param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  short sVar1;
+  int iVar4;
+  longlong lVar2;
+  undefined4 uVar5;
+  short sVar6;
+  undefined8 uVar3;
+  short sVar7;
+  
+  iVar4 = FUN_82c7e520();
+  *(undefined4 *)(iVar4 + 0x20) = 0;
+  sVar1 = *(short *)(*param_5 + 0xe);
+  lVar2 = CXAPOBase__LockForProcess(iVar4,1);
+  if (-1 < lVar2) {
+    *(uint *)(iVar4 + 0x28) = (uint)*(ushort *)(*param_3 + 2);
+    sVar7 = sVar1;
+    if (*(short *)*param_5 == -2) {
+      sVar7 = ((short *)*param_5)[9];
+    }
+    uVar5 = OAPIPELINE__GetOptimalControlFPFunction();
+    *(undefined4 *)(iVar4 + 0x24) = uVar5;
+    sVar6 = XAudio2WaveHelp__TagFromWaveFormat(*param_5);
+    if (sVar6 == 1) {
+      if (sVar1 == 0x20) {
+        if (sVar7 == 0x20) {
+          uVar3 = 6;
+        }
+        else if (sVar7 == 0x18) {
+          uVar3 = 5;
+        }
+        else {
+          uVar3 = 3;
+        }
+      }
+      else if (sVar1 == 0x18) {
+        if (sVar7 == 0x18) {
+          uVar3 = 4;
+        }
+        else {
+          uVar3 = 2;
+        }
+      }
+      else if (sVar1 == 0x10) {
+        uVar3 = 1;
+      }
+      else {
+        uVar3 = 0;
+      }
+    }
+    else {
+      uVar3 = 7;
+    }
+    uVar5 = OAPIPELINE__GetOptimalClipFunction(uVar3);
+    *(undefined4 *)(iVar4 + 0x20) = uVar5;
+  }
+  return lVar2;
 }
 
 
 // 082C11768  LEAPFX::CAudioClip::Process  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/effects/clipper.cpp:219)
 
-void LEAPFX__CAudioClip__Process(void)
+void LEAPFX__CAudioClip__Process
+               (undefined8 param_1,undefined8 param_2,undefined4 *param_3,undefined8 param_4,
+               undefined4 *param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  undefined4 uVar1;
+  undefined4 uVar2;
+  int iVar4;
+  undefined8 uVar3;
+  
+  iVar4 = FUN_82c7e520();
+  if (param_3[1] == 1) {
+    uVar1 = *param_3;
+    uVar2 = *param_5;
+    uVar3 = (**(code **)(iVar4 + 0x24))(0xffffffffffffffff,1);
+    (**(code **)(iVar4 + 0x20))
+              (uVar2,uVar1,(longlong)(int)param_3[2] * (longlong)*(int *)(iVar4 + 0x28));
+    (**(code **)(iVar4 + 0x24))(uVar3,1);
+  }
+  param_5[2] = param_3[2];
+  param_5[1] = param_3[1];
+  return;
 }
 
 
@@ -79,8 +151,24 @@ undefined8 LEAPFX__CAudioClip__IsOutputFormatSupported(void)
 void operator_delete(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  uint uVar1;
+  int *piVar2;
+  int iVar3;
+  int iVar4;
+  
+  iVar3 = FUN_82c7e524();
+  uVar1 = *(uint *)(iVar3 + -8);
+  iVar3 = iVar3 - *(int *)(iVar3 + -4);
+  iVar4 = *(int *)(*(int *)(iVar3 + -8) + 4) + -8;
+  RtlEnterCriticalSection(0xffffffff84da6d04);
+  piVar2 = *(int **)(iVar3 + -8);
+  trapWord(6,(ulonglong)(uint)piVar2[1],0);
+  piVar2[2] = 1 << ((uint)((iVar3 + -8) - *piVar2) / (uint)piVar2[1] & 0x3f) ^ piVar2[2];
+  RtlLeaveCriticalSection(0xffffffff84da6d04);
+  iVar3 = (uVar1 & 0x1fff) * 4;
+  DAT_84da6cc0 = DAT_84da6cc0 - iVar4;
+  *(int *)(&DAT_84da6cc4 + iVar3) = *(int *)(&DAT_84da6cc4 + iVar3) - iVar4;
+  return;
 }
 
 

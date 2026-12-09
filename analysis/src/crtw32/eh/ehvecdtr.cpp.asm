@@ -3,7 +3,65 @@
 ; 082A97D00  __ArrayUnwind  (<external>/bt/278379/vctools/crt/src/crtw32/eh/ehvecdtr.cpp:131)
   082A97D00  7D8802A6             mfspr r12,LR
   082A97D04  4BFF52D1             bl 0x82a8cfd4
+  082A97D08  3BE1FF70             subi r31,r1,0x90
+  082A97D0C  9421FF70             stwu r1,-0x90(r1)
+  082A97D10  7C7E1B78             or r30,r3,r3
+  082A97D14  7C9D2378             or r29,r4,r4
+  082A97D18  7CBB2B78             or r27,r5,r5
+  082A97D1C  7CDC3378             or r28,r6,r6
+  082A97D20  7D084378             or r8,r8,r8
+  082A97D24  7D084378             or r8,r8,r8
+LAB_82a97d28:
+  082A97D28  377BFFFF             subic. r27,r27,0x1
+  082A97D2C  937F00B4             stw r27,0xb4(r31)
+  082A97D30  41800020             blt 0x82a97d50
+  082A97D34  7FDDF050             subf r30,r29,r30
+  082A97D38  7F8903A6             mtspr CTR,r28
+  082A97D3C  93DF00A4             stw r30,0xa4(r31)
+  082A97D40  7FC3F378             or r3,r30,r30
+  082A97D44  4E800421             bctrl
+  082A97D48  7D084378             or r8,r8,r8
+  082A97D4C  4BFFFFDC             b 0x82a97d28
+LAB_82a97d50:
+  082A97D50  7D084378             or r8,r8,r8
+  082A97D54  7D084378             or r8,r8,r8
+  082A97D58  7D084378             or r8,r8,r8
+  082A97D5C  383F0090             addi r1,r31,0x90
+  082A97D60  4BFF52C4             b 0x82a8d024
 
 ; 082A97DD8  `eh_vector_destructor_iterator'  (line unknown)
   082A97DD8  7D8802A6             mfspr r12,LR
   082A97DDC  4BFF51F9             bl 0x82a8cfd4
+  082A97DE0  3BE1FF70             subi r31,r1,0x90
+  082A97DE4  9421FF70             stwu r1,-0x90(r1)
+  082A97DE8  7C9E2378             or r30,r4,r4
+  082A97DEC  909F00AC             stw r4,0xac(r31)
+  082A97DF0  7CBC2B78             or r28,r5,r5
+  082A97DF4  90BF00B4             stw r5,0xb4(r31)
+  082A97DF8  7D6429D6             mullw r11,r4,r5
+  082A97DFC  39400000             li r10,0x0
+  082A97E00  7CDB3378             or r27,r6,r6
+  082A97E04  7FAB1A14             add r29,r11,r3
+  082A97E08  915F0050             stw r10,0x50(r31)
+  082A97E0C  90DF00BC             stw r6,0xbc(r31)
+  082A97E10  93BF00A4             stw r29,0xa4(r31)
+  082A97E14  7D084378             or r8,r8,r8
+LAB_82a97e18:
+  082A97E18  379CFFFF             subic. r28,r28,0x1
+  082A97E1C  939F00B4             stw r28,0xb4(r31)
+  082A97E20  41800020             blt 0x82a97e40
+  082A97E24  7FBEE850             subf r29,r30,r29
+  082A97E28  7F6903A6             mtspr CTR,r27
+  082A97E2C  93BF00A4             stw r29,0xa4(r31)
+  082A97E30  7FA3EB78             or r3,r29,r29
+  082A97E34  4E800421             bctrl
+  082A97E38  7D084378             or r8,r8,r8
+  082A97E3C  4BFFFFDC             b 0x82a97e18
+LAB_82a97e40:
+  082A97E40  39600001             li r11,0x1
+  082A97E44  917F0050             stw r11,0x50(r31)
+  082A97E48  7D084378             or r8,r8,r8
+  082A97E4C  399F0090             addi r12,r31,0x90
+  082A97E50  48000045             bl 0x82a97e94
+  082A97E54  383F0090             addi r1,r31,0x90
+  082A97E58  4BFF51CC             b 0x82a8d024

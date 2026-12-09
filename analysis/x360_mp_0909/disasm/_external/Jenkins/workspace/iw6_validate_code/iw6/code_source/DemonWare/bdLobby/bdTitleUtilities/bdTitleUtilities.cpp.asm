@@ -12,6 +12,77 @@
 ; 082C5E918  bdTitleUtilities::getServerTime  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdTitleUtilities/bdTitleUtilities.cpp:153)
   082C5E918  7D8802A6             mfspr r12,LR
   082C5E91C  4801FC09             bl 0x82c7e524
+  082C5E920  3BE1FF70             subi r31,r1,0x90
+  082C5E924  9421FF70             stwu r1,-0x90(r1)
+  082C5E928  7C7D1B78             or r29,r3,r3
+  082C5E92C  907F00A4             stw r3,0xa4(r31)
+  082C5E930  7C9C2378             or r28,r4,r4
+  082C5E934  7CBB2B78             or r27,r5,r5
+  082C5E938  3BC00000             li r30,0x0
+  082C5E93C  93DF0054             stw r30,0x54(r31)
+  082C5E940  93C30000             stw r30,0x0(r3)
+  082C5E944  39600001             li r11,0x1
+  082C5E948  38600030             li r3,0x30
+  082C5E94C  917F0054             stw r11,0x54(r31)
+  082C5E950  4BFEE749             bl 0x82c4d098
+  082C5E954  907F0058             stw r3,0x58(r31)
+  082C5E958  28030000             cmplwi r3,0x0
+  082C5E95C  41820014             beq 0x82c5e970
+  082C5E960  38A00001             li r5,0x1
+  082C5E964  38800040             li r4,0x40
+  082C5E968  4800C991             bl 0x82c6b2f8
+  082C5E96C  48000008             b 0x82c5e974
+LAB_82c5e970:
+  082C5E970  7FC3F378             or r3,r30,r30
+LAB_82c5e974:
+  082C5E974  907F0050             stw r3,0x50(r31)
+  082C5E978  2B030000             cmplwi cr6,r3,0x0
+  082C5E97C  419A0024             beq cr6,0x82c5e9a0
+  082C5E980  39630004             addi r11,r3,0x4
+LAB_82c5e984:
+  082C5E984  7D2000A6             mfmsr r9
+  082C5E988  7DA10164             mtmsrd r13,1
+  082C5E98C  7D405828             lwarx r10,0,r11
+  082C5E990  394A0001             addi r10,r10,0x1
+  082C5E994  7D40592D             stwcx. r10,0,r11
+  082C5E998  7D210164             mtmsrd r9,1
+  082C5E99C  4082FFE8             bne 0x82c5e984
+LAB_82c5e9a0:
+  082C5E9A0  38A00006             li r5,0x6
+  082C5E9A4  3880000C             li r4,0xc
+  082C5E9A8  387F0050             addi r3,r31,0x50
+  082C5E9AC  480035A5             bl 0x82c61f50
+  082C5E9B0  38BF0050             addi r5,r31,0x50
+  082C5E9B4  7FA4EB78             or r4,r29,r29
+  082C5E9B8  807C0000             lwz r3,0x0(r28)
+  082C5E9BC  48004C35             bl 0x82c635f0
+  082C5E9C0  7C6A1B79             or. r10,r3,r3
+  082C5E9C4  4182003C             beq 0x82c5ea00
+  082C5E9C8  3D00822B             lis r8,-0x7dd5
+  082C5E9CC  3D60822B             lis r11,-0x7dd5
+  082C5E9D0  3CC0822B             lis r6,-0x7dd5
+  082C5E9D4  3CA0822B             lis r5,-0x7dd5
+  082C5E9D8  3C80822B             lis r4,-0x7dd5
+  082C5E9DC  38E84DA8             addi r7,r8,0x4da8
+  082C5E9E0  392B08DC             addi r9,r11,0x8dc
+  082C5E9E4  38C64D38             addi r6,r6,0x4d38
+  082C5E9E8  38A54D28             addi r5,r5,0x4d28
+  082C5E9EC  3884FA20             subi r4,r4,0x5e0
+  082C5E9F0  390000A3             li r8,0xa3
+  082C5E9F4  38600001             li r3,0x1
+  082C5E9F8  48011231             bl 0x82c6fc28
+  082C5E9FC  48000014             b 0x82c5ea10
+LAB_82c5ea00:
+  082C5EA00  38A00001             li r5,0x1
+  082C5EA04  807D0000             lwz r3,0x0(r29)
+  082C5EA08  7F64DB78             or r4,r27,r27
+  082C5EA0C  4BFF2E3D             bl 0x82c51848
+LAB_82c5ea10:
+  082C5EA10  387F0050             addi r3,r31,0x50
+  082C5EA14  4BFF1C7D             bl 0x82c50690
+  082C5EA18  7FA3EB78             or r3,r29,r29
+  082C5EA1C  383F0090             addi r1,r31,0x90
+  082C5EA20  4801FB54             b 0x82c7e574
 
 ; 082C5EAC0  bdTitleUtilities::getUserNames  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdTitleUtilities/bdTitleUtilities.cpp:257)
   082C5EAC0  7D8802A6             mfspr r12,LR

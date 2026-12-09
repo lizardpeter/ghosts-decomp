@@ -7,8 +7,49 @@ int WideCharToMultiByte(UINT CodePage,DWORD dwFlags,LPCWSTR lpWideCharStr,int cc
                        LPBOOL lpUsedDefaultChar)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520(CodePage,dwFlags,lpWideCharStr,cchWideChar,lpMultiByteStr,cbMultiByte,lpDefaultChar,
-               lpUsedDefaultChar);
+  int iVar1;
+  size_t sVar2;
+  int iVar3;
+  DWORD dwErrCode;
+  longlong lVar4;
+  longlong lVar5;
+  longlong lVar6;
+  ulonglong uVar7;
+  ulonglong uVar8;
+  
+  uVar7 = (ulonglong)(int)lpUsedDefaultChar;
+  lVar6 = (longlong)cbMultiByte;
+  lVar5 = (longlong)(int)lpMultiByteStr;
+  uVar8 = (ulonglong)cchWideChar;
+  lVar4 = (longlong)(int)lpWideCharStr;
+  iVar1 = FUN_82c7e520(CodePage,dwFlags,lVar4,uVar8,lVar5,lVar6,lpDefaultChar);
+  if ((uVar7 & 0xffffffff) != 0) {
+    *(undefined4 *)uVar7 = 0;
+  }
+  if (iVar1 == 0xfde9) {
+    iVar1 = UnicodeToUTF8(lVar4,uVar8,lVar5,lVar6);
+  }
+  else {
+    if ((int)uVar8 == -1) {
+      sVar2 = wcslen((wchar_t *)lVar4);
+      uVar8 = (longlong)(int)sVar2 + 1;
+    }
+    iVar1 = (int)uVar8;
+    if ((int)lVar6 != 0) {
+      if ((iVar1 < 0) || ((int)lVar6 < iVar1)) {
+        dwErrCode = 0x7a;
+      }
+      else {
+        iVar3 = RtlUnicodeToMultiByteN(lVar5,lVar6,0,lVar4,(uVar8 & 0x7fffffff) << 1);
+        if (-1 < iVar3) {
+          return iVar1;
+        }
+        dwErrCode = RtlNtStatusToDosError();
+      }
+      SetLastError(dwErrCode);
+      iVar1 = 0;
+    }
+  }
+  return iVar1;
 }
 

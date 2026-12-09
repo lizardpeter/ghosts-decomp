@@ -403,10 +403,22 @@ undefined4 Com_RealTime(int param_1,int *param_2)
 
 // 082907EF8  Com_Memcpy128  (universal/com_shared.cpp:230)
 
-void Com_Memcpy128(void)
+void Com_Memcpy128(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  ulonglong uVar1;
+  
+  uVar1 = FUN_82c7e524();
+  if ((param_3 & 0x7f) != 0) {
+    MyAssertHandler(0xffffffff821f8c28,0xe7,0,0xffffffff82000c0c,0xffffffff821f8c10);
+  }
+  if ((param_2 & 0xf) != 0) {
+    MyAssertHandler(0xffffffff821f8c28,0xe8,0,0xffffffff82000c0c,0xffffffff821f8bf0);
+  }
+  if ((uVar1 & 0x7f) != 0) {
+    MyAssertHandler(0xffffffff821f8c28,0xe9,0,0xffffffff82000c0c,0xffffffff821f8bd0);
+  }
+  XMemCpy128(uVar1,param_2,param_3);
+  return;
 }
 

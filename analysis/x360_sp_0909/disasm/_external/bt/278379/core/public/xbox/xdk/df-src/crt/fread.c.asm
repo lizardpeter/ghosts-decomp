@@ -3,6 +3,53 @@
 ; 082A916A0  fread_s  (<external>/bt/278379/core/public/xbox/xdk/df-src/crt/fread.c:84)
   082A916A0  7D8802A6             mfspr r12,LR
   082A916A4  4BFFB92D             bl 0x82a8cfd0
+  082A916A8  3BE1FF70             subi r31,r1,0x90
+  082A916AC  9421FF70             stwu r1,-0x90(r1)
+  082A916B0  7C7A1B78             or r26,r3,r3
+  082A916B4  7C9C2378             or r28,r4,r4
+  082A916B8  7CBD2B78             or r29,r5,r5
+  082A916BC  7CDB3378             or r27,r6,r6
+  082A916C0  7CFE3B78             or r30,r7,r7
+  082A916C4  90FF00C4             stw r7,0xc4(r31)
+  082A916C8  39600000             li r11,0x0
+  082A916CC  2B050000             cmplwi cr6,r5,0x0
+  082A916D0  917F0050             stw r11,0x50(r31)
+  082A916D4  419A0038             beq cr6,0x82a9170c
+  082A916D8  2B060000             cmplwi cr6,r6,0x0
+  082A916DC  419A0030             beq cr6,0x82a9170c
+  082A916E0  2B070000             cmplwi cr6,r7,0x0
+  082A916E4  409A0034             bne cr6,0x82a91718
+  082A916E8  2F04FFFF             cmpwi cr6,r4,-0x1
+  082A916EC  419A0010             beq cr6,0x82a916fc
+  082A916F0  7C852378             or r5,r4,r4
+  082A916F4  38800000             li r4,0x0
+  082A916F8  4BFFBDA9             bl 0x82a8d4a0
+LAB_82a916fc:
+  082A916FC  48002B1D             bl 0x82a94218
+  082A91700  39600016             li r11,0x16
+  082A91704  91630000             stw r11,0x0(r3)
+  082A91708  480078D9             bl 0x82a98fe0
+LAB_82a9170c:
+  082A9170C  38600000             li r3,0x0
+LAB_82a91710:
+  082A91710  383F0090             addi r1,r31,0x90
+  082A91714  4BFFB90C             b 0x82a8d020
+LAB_82a91718:
+  082A91718  7FC3F378             or r3,r30,r30
+  082A9171C  4BFFEE15             bl 0x82a90530
+  082A91720  7D084378             or r8,r8,r8
+  082A91724  7FC7F378             or r7,r30,r30
+  082A91728  7F66DB78             or r6,r27,r27
+  082A9172C  7FA5EB78             or r5,r29,r29
+  082A91730  7F84E378             or r4,r28,r28
+  082A91734  7F43D378             or r3,r26,r26
+  082A91738  4BFFFCD1             bl 0x82a91408
+  082A9173C  907F0050             stw r3,0x50(r31)
+  082A91740  7D084378             or r8,r8,r8
+  082A91744  399F0090             addi r12,r31,0x90
+  082A91748  4800002D             bl 0x82a91774
+  082A9174C  807F0050             lwz r3,0x50(r31)
+  082A91750  4BFFFFC0             b 0x82a91710
 
 ; 082A91408  _fread_nolock_s  (<external>/bt/278379/core/public/xbox/xdk/df-src/crt/fread.c:127)
   082A91408  7D8802A6             mfspr r12,LR

@@ -2,10 +2,81 @@
 
 // 082A85008  der_length_utf8_string  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtomcrypt-1.17/src/pk/asn1/der/utf8/der_length_utf8_string.c:45)
 
-void der_length_utf8_string(void)
+undefined8 der_length_utf8_string(undefined8 param_1,uint param_2,int *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  ushort *puVar2;
+  undefined8 uVar1;
+  int iVar3;
+  uint uVar4;
+  ushort *puVar5;
+  int iVar6;
+  int iVar7;
+  int iVar8;
+  
+  puVar2 = (ushort *)FUN_82a8cfdc();
+  iVar8 = 0;
+  iVar3 = 0;
+  iVar7 = 0;
+  uVar4 = 0;
+  if (1 < (int)param_2) {
+    puVar5 = puVar2;
+    do {
+      if (*puVar5 < 0x80) {
+        iVar6 = 1;
+      }
+      else if (*puVar5 < 0x800) {
+        iVar6 = 2;
+      }
+      else {
+        iVar6 = 3;
+      }
+      iVar8 = iVar8 + iVar6;
+      if (puVar5[1] < 0x80) {
+        iVar6 = 1;
+      }
+      else if (puVar5[1] < 0x800) {
+        iVar6 = 2;
+      }
+      else {
+        iVar6 = 3;
+      }
+      uVar4 = uVar4 + 2;
+      iVar3 = iVar3 + iVar6;
+      puVar5 = puVar5 + 2;
+    } while (uVar4 < param_2 - 1);
+  }
+  if (uVar4 < param_2) {
+    if (puVar2[uVar4] < 0x80) {
+      iVar7 = 1;
+    }
+    else if (puVar2[uVar4] < 0x800) {
+      iVar7 = 2;
+    }
+    else {
+      iVar7 = 3;
+    }
+  }
+  uVar4 = iVar3 + iVar8 + iVar7;
+  if (uVar4 < 0x80) {
+    uVar1 = 0;
+    *param_3 = uVar4 + 2;
+  }
+  else if (uVar4 < 0x100) {
+    uVar1 = 0;
+    *param_3 = uVar4 + 3;
+  }
+  else if (uVar4 < 0x10000) {
+    uVar1 = 0;
+    *param_3 = uVar4 + 4;
+  }
+  else if (uVar4 < 0x1000000) {
+    uVar1 = 0;
+    *param_3 = uVar4 + 5;
+  }
+  else {
+    uVar1 = 0x10;
+  }
+  return uVar1;
 }
 

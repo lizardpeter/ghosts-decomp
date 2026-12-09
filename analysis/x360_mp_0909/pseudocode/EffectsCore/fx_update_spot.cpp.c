@@ -13,16 +13,13 @@ void FXIW_UpdateSpotLightEffectPartial
   
   iVar2 = FUN_82c7e51c();
   if (*(int *)(iVar2 + 0x88) != 1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820b15a8,0x1a,0,0xffffffff82000c0c,0xffffffff820b1580);
   }
   if ((param_3 & 0xffff) != (ulonglong)*(ushort *)(iVar2 + 0x90)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820b15a8,0x1b,0,0xffffffff82000c0c,0xffffffff820b154c);
   }
   iVar1 = *(int *)((int)param_2 + 0x30);
   if ((int)param_5 < iVar1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820b15a8,0x1c,0,0xffffffff820b0908,(double)(longlong)iVar1,
                     (double)(longlong)(int)param_5);
   }
@@ -38,31 +35,93 @@ void FXIW_UpdateSpotLightEffectPartial
 
 // 082671C60  FXIW_UpdateSpotLightForDraw  (EffectsCore/fx_update_spot.cpp:41)
 
-void FXIW_UpdateSpotLightForDraw(void)
+void FXIW_UpdateSpotLightForDraw(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  int iVar2;
+  undefined4 *puVar3;
+  
+  iVar2 = FUN_82c7e52c();
+  iVar1 = (int)param_2;
+  if (((*(uint *)(iVar1 + 4) & 0x1fff) != 0) && (*(int *)(iVar1 + 0x30) <= *(int *)(iVar2 + 0x98)))
+  {
+    if (*(char *)(iVar1 + 0x26) == -1) {
+      *(undefined2 *)(iVar2 + 0x94) = 0xfff;
+    }
+    else {
+      puVar3 = (undefined4 *)FX_BoltFromHandle(iVar2);
+      *(ushort *)(iVar2 + 0x94) = (ushort)((uint)*puVar3 >> 0x14);
+    }
+    if (*(char *)(iVar1 + 0x26) != -1) {
+      FXW_UpdateEffectBolt(iVar2,param_2);
+    }
+    FXIW_UpdateSpotLightEffectPartial
+              (iVar2,param_2,param_3,*(undefined4 *)(iVar1 + 0x30),*(undefined4 *)(iVar2 + 0x98));
+  }
+  return;
+}
+
+
+// 082671D00  FXW_UpdateSpotLightForDraw  (EffectsCore/fx_update_spot.cpp:67)
+
+void FXW_UpdateSpotLightForDraw(void)
+
+{
+  int iVar2;
+  undefined8 uVar1;
+  
+  iVar2 = FUN_82c7e52c();
+  if ((*(uint *)(iVar2 + 0xc4) & 1) != 0) {
+    MyAssertHandler(0xffffffff820b15a8,0x48,0,0xffffffff82000c0c,0xffffffff820b1604);
+  }
+  if (0 < *(int *)(iVar2 + 0x88)) {
+    if (*(int *)(iVar2 + 0x88) != 1) {
+      MyAssertHandler(0xffffffff820b15a8,0x4c,0,0xffffffff82000c0c,0xffffffff820a78d0);
+    }
+    uVar1 = FX_EffectFromHandle(iVar2,*(undefined2 *)(iVar2 + 0x90));
+    FXIW_UpdateSpotLightForDraw(iVar2,uVar1,*(undefined2 *)(iVar2 + 0x90));
+  }
+  return;
 }
 
 
 // 082671DA0  FXIW_FinalizeSpotLightElem  (EffectsCore/fx_update_spot.cpp:85)
 
-void FXIW_FinalizeSpotLightElem(void)
+void FXIW_FinalizeSpotLightElem(undefined8 param_1,undefined8 param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int iVar1;
+  byte *pbVar2;
+  
+  iVar1 = FUN_82c7e524();
+  if (*(int *)(iVar1 + 0x88) != 1) {
+    MyAssertHandler(0xffffffff820b15a8,0x5a,0,0xffffffff82000c0c,0xffffffff820b1580);
+  }
+  if ((param_3 & 0xffff) != (ulonglong)*(ushort *)(iVar1 + 0x90)) {
+    MyAssertHandler(0xffffffff820b15a8,0x5b,0,0xffffffff82000c0c,0xffffffff820b154c);
+  }
+  if (*(int *)(iVar1 + 0x8c) != 0) {
+    pbVar2 = (byte *)FX_ElemFromHandle(iVar1,*(undefined2 *)(iVar1 + 0x92));
+    if ((*pbVar2 & 2) != 0) {
+      FXW_FreeSpotLightElem(iVar1,*(undefined2 *)(iVar1 + 0x92),param_2);
+    }
+  }
+  return;
 }
 
 
 // 082671E60  FXIW_FinalizeSpotLightEffect  (EffectsCore/fx_update_spot.cpp:103)
 
-void FXIW_FinalizeSpotLightEffect(void)
+void FXIW_FinalizeSpotLightEffect(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined8 uVar1;
+  
+  uVar1 = FUN_82c7e52c();
+  FXW_UpdateEffect(uVar1,0,param_2,param_3);
+  FXIW_FinalizeSpotLightElem(uVar1,param_2,param_3);
+  return;
 }
 
 
@@ -71,8 +130,24 @@ void FXIW_FinalizeSpotLightEffect(void)
 void FXW_FinalizeSpotLight(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined2 uVar1;
+  int iVar3;
+  undefined8 uVar2;
+  
+  iVar3 = FUN_82c7e52c();
+  if ((*(uint *)(iVar3 + 0xc4) & 1) != 0) {
+    MyAssertHandler(0xffffffff820b15a8,0x73,0,0xffffffff82000c0c,0xffffffff820b1604);
+  }
+  if (0 < *(int *)(iVar3 + 0x88)) {
+    if (*(int *)(iVar3 + 0x88) != 1) {
+      MyAssertHandler(0xffffffff820b15a8,0x77,0,0xffffffff82000c0c,0xffffffff820a78d0);
+    }
+    uVar2 = FX_EffectFromHandle(iVar3,*(undefined2 *)(iVar3 + 0x90));
+    uVar1 = *(undefined2 *)(iVar3 + 0x90);
+    FXW_UpdateEffect(iVar3,0,uVar2,uVar1);
+    FXIW_FinalizeSpotLightElem(iVar3,uVar2,uVar1);
+  }
+  return;
 }
 
 

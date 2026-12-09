@@ -5,128 +5,141 @@
 void NewDeleteNotImplemented(void)
 
 {
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff822011f0,0x19,0,0xffffffff822011bc);
+  Sys_OutOfMemErrorInternal(0x18,0xffffffff822011f0,0x1a);
+  return;
 }
 
 
 // 0829358E0  operator_new  (universal/new_delete_replace.cpp:31)
 
-void operator_new(void)
+undefined8 operator_new(void)
 
 {
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff822011f0,0x19,0,0xffffffff822011bc);
+  Sys_OutOfMemErrorInternal(0x18,0xffffffff822011f0,0x1a);
+  return 0;
 }
 
 
 // 082935938  operator_new[]  (universal/new_delete_replace.cpp:42)
 
-void operator_new__(void)
+undefined8 operator_new__(void)
 
 {
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff822011f0,0x19,0,0xffffffff822011bc);
+  Sys_OutOfMemErrorInternal(0x18,0xffffffff822011f0,0x1a);
+  return 0;
 }
 
 
 // 082935990  operator_new  (universal/new_delete_replace.cpp:49)
 
-void operator_new(void)
+undefined8 operator_new(void)
 
 {
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff822011f0,0x19,0,0xffffffff822011bc);
+  Sys_OutOfMemErrorInternal(0x18,0xffffffff822011f0,0x1a);
+  return 0;
 }
 
 
 // 0829359E8  operator_new[]  (universal/new_delete_replace.cpp:56)
 
-void operator_new__(void)
+undefined8 operator_new__(void)
 
 {
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff822011f0,0x19,0,0xffffffff822011bc);
+  Sys_OutOfMemErrorInternal(0x18,0xffffffff822011f0,0x1a);
+  return 0;
 }
 
 
 // 082935A40  operator_new[]  (universal/new_delete_replace.cpp:63)
 
-void operator_new__(void)
+undefined8 operator_new__(void)
 
 {
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff822011f0,0x19,0,0xffffffff822011bc);
+  Sys_OutOfMemErrorInternal(0x18,0xffffffff822011f0,0x1a);
+  return 0;
 }
 
 
 // 082935A98  operator_new[]  (universal/new_delete_replace.cpp:70)
 
-void operator_new__(void)
+undefined8 operator_new__(void)
 
 {
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff822011f0,0x19,0,0xffffffff822011bc);
+  Sys_OutOfMemErrorInternal(0x18,0xffffffff822011f0,0x1a);
+  return 0;
 }
 
 
 // 082935AF0  operator_new  (universal/new_delete_replace.cpp:78)
 
-void operator_new(void)
+undefined8 operator_new(void)
 
 {
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff822011f0,0x19,0,0xffffffff822011bc);
+  Sys_OutOfMemErrorInternal(0x18,0xffffffff822011f0,0x1a);
+  return 0;
 }
 
 
 // 082935B48  operator_new  (universal/new_delete_replace.cpp:85)
 
-void operator_new(void)
+undefined8 operator_new(void)
 
 {
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff822011f0,0x19,0,0xffffffff822011bc);
+  Sys_OutOfMemErrorInternal(0x18,0xffffffff822011f0,0x1a);
+  return 0;
 }
 
 
 // 082935BA0  operator_new[]  (universal/new_delete_replace.cpp:92)
 
-void operator_new__(void)
+undefined8 operator_new__(void)
 
 {
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff822011f0,0x19,0,0xffffffff822011bc);
+  Sys_OutOfMemErrorInternal(0x18,0xffffffff822011f0,0x1a);
+  return 0;
 }
 
 
 // 082935BF8  operator_new  (universal/new_delete_replace.cpp:99)
 
-void operator_new(void)
+undefined8 operator_new(void)
 
 {
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff822011f0,0x19,0,0xffffffff822011bc);
+  Sys_OutOfMemErrorInternal(0x18,0xffffffff822011f0,0x1a);
+  return 0;
 }
 
 
 // 082935C50  operator_new[]  (universal/new_delete_replace.cpp:106)
 
-void operator_new__(void)
+undefined8 operator_new__(void)
 
 {
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff822011f0,0x19,0,0xffffffff822011bc);
+  Sys_OutOfMemErrorInternal(0x18,0xffffffff822011f0,0x1a);
+  return 0;
 }
 
 
 // 082935CA8  operator_new  (universal/new_delete_replace.cpp:113)
 
-void operator_new(void)
+undefined8 operator_new(void)
 
 {
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff822011f0,0x19,0,0xffffffff822011bc);
+  Sys_OutOfMemErrorInternal(0x18,0xffffffff822011f0,0x1a);
+  return 0;
 }
 
 
@@ -135,8 +148,9 @@ void operator_new(void)
 void operator_delete(void)
 
 {
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff822011f0,0x19,0,0xffffffff822011bc);
+  Sys_OutOfMemErrorInternal(0x18,0xffffffff822011f0,0x1a);
+  return;
 }
 
 
@@ -145,8 +159,9 @@ void operator_delete(void)
 void operator_delete__(void)
 
 {
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff822011f0,0x19,0,0xffffffff822011bc);
+  Sys_OutOfMemErrorInternal(0x18,0xffffffff822011f0,0x1a);
+  return;
 }
 
 
@@ -155,8 +170,9 @@ void operator_delete__(void)
 void operator_delete(void)
 
 {
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff822011f0,0x19,0,0xffffffff822011bc);
+  Sys_OutOfMemErrorInternal(0x18,0xffffffff822011f0,0x1a);
+  return;
 }
 
 
@@ -165,8 +181,9 @@ void operator_delete(void)
 void operator_delete__(void)
 
 {
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff822011f0,0x19,0,0xffffffff822011bc);
+  Sys_OutOfMemErrorInternal(0x18,0xffffffff822011f0,0x1a);
+  return;
 }
 
 
@@ -175,8 +192,9 @@ void operator_delete__(void)
 void operator_delete__(void)
 
 {
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff822011f0,0x19,0,0xffffffff822011bc);
+  Sys_OutOfMemErrorInternal(0x18,0xffffffff822011f0,0x1a);
+  return;
 }
 
 
@@ -185,8 +203,9 @@ void operator_delete__(void)
 void operator_delete(void)
 
 {
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff822011f0,0x19,0,0xffffffff822011bc);
+  Sys_OutOfMemErrorInternal(0x18,0xffffffff822011f0,0x1a);
+  return;
 }
 
 
@@ -195,8 +214,9 @@ void operator_delete(void)
 void operator_delete__(void)
 
 {
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff822011f0,0x19,0,0xffffffff822011bc);
+  Sys_OutOfMemErrorInternal(0x18,0xffffffff822011f0,0x1a);
+  return;
 }
 
 
@@ -205,17 +225,19 @@ void operator_delete__(void)
 void operator_delete(void)
 
 {
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff822011f0,0x19,0,0xffffffff822011bc);
+  Sys_OutOfMemErrorInternal(0x18,0xffffffff822011f0,0x1a);
+  return;
 }
 
 
 // 082935FC0  std::set_new_handler  (universal/new_delete_replace.cpp:181)
 
-void std__set_new_handler(void)
+undefined8 std__set_new_handler(void)
 
 {
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff822011f0,0x19,0,0xffffffff822011bc);
+  Sys_OutOfMemErrorInternal(0x18,0xffffffff822011f0,0x1a);
+  return 0;
 }
 

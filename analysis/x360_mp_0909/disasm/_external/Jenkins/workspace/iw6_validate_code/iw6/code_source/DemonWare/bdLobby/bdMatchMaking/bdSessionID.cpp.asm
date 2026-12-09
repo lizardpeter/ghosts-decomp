@@ -55,6 +55,23 @@
 ; 082C514C8  bdSessionID::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdMatchMaking/bdSessionID.cpp:23)
   082C514C8  7D8802A6             mfspr r12,LR
   082C514CC  4802D061             bl 0x82c7e52c
+  082C514D0  3BE1FF80             subi r31,r1,0x80
+  082C514D4  9421FF80             stwu r1,-0x80(r1)
+  082C514D8  7C6B1B78             or r11,r3,r3
+  082C514DC  909F009C             stw r4,0x9c(r31)
+  082C514E0  7C9E2378             or r30,r4,r4
+  082C514E4  39400008             li r10,0x8
+  082C514E8  80640000             lwz r3,0x0(r4)
+  082C514EC  38BF0050             addi r5,r31,0x50
+  082C514F0  915F0050             stw r10,0x50(r31)
+  082C514F4  388B0004             addi r4,r11,0x4
+  082C514F8  4BFFCB09             bl 0x82c4e000
+  082C514FC  7C7D1B78             or r29,r3,r3
+  082C51500  7FC3F378             or r3,r30,r30
+  082C51504  4B6FF635             bl 0x82350b38
+  082C51508  7FA3EB78             or r3,r29,r29
+  082C5150C  383F0080             addi r1,r31,0x80
+  082C51510  4802D06C             b 0x82c7e57c
 
 ; 082C51450  bdSessionID::serialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdMatchMaking/bdSessionID.cpp:33)
   082C51450  7C6B1B78             or r11,r3,r3

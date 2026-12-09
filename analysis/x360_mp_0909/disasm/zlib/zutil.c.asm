@@ -20,6 +20,55 @@
 ; 08298DF68  Zip_InitThreadMemory  (zlib/zutil.c:93)
   08298DF68  7D8802A6             mfspr r12,LR
   08298DF6C  482F05B9             bl 0x82c7e524
+  08298DF70  9421FF80             stwu r1,-0x80(r1)
+  08298DF74  81230028             lwz r9,0x28(r3)
+  08298DF78  3D608221             lis r11,-0x7ddf
+  08298DF7C  3D408200             lis r10,-0x7e00
+  08298DF80  7C7E1B78             or r30,r3,r3
+  08298DF84  7C9F2378             or r31,r4,r4
+  08298DF88  7CBD2B78             or r29,r5,r5
+  08298DF8C  3B8B7200             addi r28,r11,0x7200
+  08298DF90  3B6A0C0C             addi r27,r10,0xc0c
+  08298DF94  2B090000             cmplwi cr6,r9,0x0
+  08298DF98  419A0020             beq cr6,0x8298dfb8
+  08298DF9C  3D608221             lis r11,-0x7ddf
+  08298DFA0  7F66DB78             or r6,r27,r27
+  08298DFA4  38EB738C             addi r7,r11,0x738c
+  08298DFA8  7F83E378             or r3,r28,r28
+  08298DFAC  38A00000             li r5,0x0
+  08298DFB0  38800060             li r4,0x60
+  08298DFB4  4BF5FBAD             bl 0x828edb60
+LAB_8298dfb8:
+  08298DFB8  3D600001             lis r11,0x1
+  08298DFBC  7F1D5800             cmpw cr6,r29,r11
+  08298DFC0  419A002C             beq cr6,0x8298dfec
+  08298DFC4  3D600006             lis r11,0x6
+  08298DFC8  7F1D5800             cmpw cr6,r29,r11
+  08298DFCC  419A0020             beq cr6,0x8298dfec
+  08298DFD0  3D608221             lis r11,-0x7ddf
+  08298DFD4  7F66DB78             or r6,r27,r27
+  08298DFD8  38EB7354             addi r7,r11,0x7354
+  08298DFDC  7F83E378             or r3,r28,r28
+  08298DFE0  38A00000             li r5,0x0
+  08298DFE4  38800061             li r4,0x61
+  08298DFE8  4BF5FB79             bl 0x828edb60
+LAB_8298dfec:
+  08298DFEC  3D408299             lis r10,-0x7d67
+  08298DFF0  3D208299             lis r9,-0x7d67
+  08298DFF4  39600000             li r11,0x0
+  08298DFF8  391DFDF4             subi r8,r29,0x20c
+  08298DFFC  38FF020C             addi r7,r31,0x20c
+  08298E000  917F0000             stw r11,0x0(r31)
+  08298E004  38CADEA0             subi r6,r10,0x2160
+  08298E008  911F0204             stw r8,0x204(r31)
+  08298E00C  38A9DEF8             subi r5,r9,0x2108
+  08298E010  90FF0208             stw r7,0x208(r31)
+  08298E014  917F0004             stw r11,0x4(r31)
+  08298E018  90DE0020             stw r6,0x20(r30)
+  08298E01C  90BE0024             stw r5,0x24(r30)
+  08298E020  93FE0028             stw r31,0x28(r30)
+  08298E024  38210080             addi r1,r1,0x80
+  08298E028  482F054C             b 0x82c7e574
 
 ; 08298DC70  Zip_ShutdownThreadMemory  (zlib/zutil.c:112)
   08298DC70  7D8802A6             mfspr r12,LR
@@ -53,14 +102,151 @@ LAB_8298dcb4:
 ; 08298DCD8  Zip_Alloc  (zlib/zutil.c:121)
   08298DCD8  7D8802A6             mfspr r12,LR
   08298DCDC  482F084D             bl 0x82c7e528
+  08298DCE0  9421FF80             stwu r1,-0x80(r1)
+  08298DCE4  3D608221             lis r11,-0x7ddf
+  08298DCE8  3D408200             lis r10,-0x7e00
+  08298DCEC  7C7F1B78             or r31,r3,r3
+  08298DCF0  7C9D2378             or r29,r4,r4
+  08298DCF4  2B030000             cmplwi cr6,r3,0x0
+  08298DCF8  3B8B7200             addi r28,r11,0x7200
+  08298DCFC  3BCA0C0C             addi r30,r10,0xc0c
+  08298DD00  409A0020             bne cr6,0x8298dd20
+  08298DD04  3D608221             lis r11,-0x7ddf
+  08298DD08  7FC6F378             or r6,r30,r30
+  08298DD0C  38EB72C4             addi r7,r11,0x72c4
+  08298DD10  7F83E378             or r3,r28,r28
+  08298DD14  38A00000             li r5,0x0
+  08298DD18  3880007D             li r4,0x7d
+  08298DD1C  4BF5FE45             bl 0x828edb60
+LAB_8298dd20:
+  08298DD20  2F1D0000             cmpwi cr6,r29,0x0
+  08298DD24  409A0020             bne cr6,0x8298dd44
+  08298DD28  3D608201             lis r11,-0x7dff
+  08298DD2C  7FC6F378             or r6,r30,r30
+  08298DD30  38EBCFDC             subi r7,r11,0x3024
+  08298DD34  7F83E378             or r3,r28,r28
+  08298DD38  38A00000             li r5,0x0
+  08298DD3C  3880007E             li r4,0x7e
+  08298DD40  4BF5FE21             bl 0x828edb60
+LAB_8298dd44:
+  08298DD44  817F0000             lwz r11,0x0(r31)
+  08298DD48  2B0B007F             cmplwi cr6,r11,0x7f
+  08298DD4C  41980020             blt cr6,0x8298dd6c
+  08298DD50  3D608221             lis r11,-0x7ddf
+  08298DD54  7FC6F378             or r6,r30,r30
+  08298DD58  38EB7288             addi r7,r11,0x7288
+  08298DD5C  7F83E378             or r3,r28,r28
+  08298DD60  38A00000             li r5,0x0
+  08298DD64  3880007F             li r4,0x7f
+  08298DD68  4BF5FDF9             bl 0x828edb60
+LAB_8298dd6c:
+  08298DD6C  817F0000             lwz r11,0x0(r31)
+  08298DD70  815F0208             lwz r10,0x208(r31)
+  08298DD74  396B0001             addi r11,r11,0x1
+  08298DD78  813F0204             lwz r9,0x204(r31)
+  08298DD7C  5568103A             rlwinm r8,r11,0x2,0x0,0x1d
+  08298DD80  7D68F82E             lwzx r11,r8,r31
+  08298DD84  7FCBEA14             add r30,r11,r29
+  08298DD88  7FAA5A14             add r29,r10,r11
+  08298DD8C  7F1E4800             cmpw cr6,r30,r9
+  08298DD90  40990028             ble cr6,0x8298ddb8
+  08298DD94  3D608221             lis r11,-0x7ddf
+  08298DD98  3D408221             lis r10,-0x7ddf
+  08298DD9C  38EB726C             addi r7,r11,0x726c
+  08298DDA0  38CA7258             addi r6,r10,0x7258
+  08298DDA4  7F83E378             or r3,r28,r28
+  08298DDA8  7FC8F378             or r8,r30,r30
+  08298DDAC  38A00000             li r5,0x0
+  08298DDB0  38800085             li r4,0x85
+  08298DDB4  4BF5FDAD             bl 0x828edb60
+LAB_8298ddb8:
+  08298DDB8  817F0000             lwz r11,0x0(r31)
+  08298DDBC  7FA3EB78             or r3,r29,r29
+  08298DDC0  396B0001             addi r11,r11,0x1
+  08298DDC4  394B0001             addi r10,r11,0x1
+  08298DDC8  917F0000             stw r11,0x0(r31)
+  08298DDCC  5549103A             rlwinm r9,r10,0x2,0x0,0x1d
+  08298DDD0  7FC9F92E             stwx r30,r9,r31
+  08298DDD4  38210080             addi r1,r1,0x80
+  08298DDD8  482F07A0             b 0x82c7e578
 
 ; 08298DDE0  Zip_Free  (zlib/zutil.c:142)
   08298DDE0  7D8802A6             mfspr r12,LR
   08298DDE4  482F0745             bl 0x82c7e528
+  08298DDE8  9421FF80             stwu r1,-0x80(r1)
+  08298DDEC  3D608221             lis r11,-0x7ddf
+  08298DDF0  3D408200             lis r10,-0x7e00
+  08298DDF4  7C7F1B78             or r31,r3,r3
+  08298DDF8  7C9D2378             or r29,r4,r4
+  08298DDFC  2B030000             cmplwi cr6,r3,0x0
+  08298DE00  3BCB7200             addi r30,r11,0x7200
+  08298DE04  3B8A0C0C             addi r28,r10,0xc0c
+  08298DE08  409A0020             bne cr6,0x8298de28
+  08298DE0C  3D608221             lis r11,-0x7ddf
+  08298DE10  7F86E378             or r6,r28,r28
+  08298DE14  38EB72C4             addi r7,r11,0x72c4
+  08298DE18  7FC3F378             or r3,r30,r30
+  08298DE1C  38A00000             li r5,0x0
+  08298DE20  3880008F             li r4,0x8f
+  08298DE24  4BF5FD3D             bl 0x828edb60
+LAB_8298de28:
+  08298DE28  811F0000             lwz r8,0x0(r31)
+  08298DE2C  2F080000             cmpwi cr6,r8,0x0
+  08298DE30  41990024             bgt cr6,0x8298de54
+  08298DE34  3D608221             lis r11,-0x7ddf
+  08298DE38  3D408221             lis r10,-0x7ddf
+  08298DE3C  38EB7338             addi r7,r11,0x7338
+  08298DE40  38CA7318             addi r6,r10,0x7318
+  08298DE44  7FC3F378             or r3,r30,r30
+  08298DE48  38A00000             li r5,0x0
+  08298DE4C  38800090             li r4,0x90
+  08298DE50  4BF5FD11             bl 0x828edb60
+LAB_8298de54:
+  08298DE54  817F0000             lwz r11,0x0(r31)
+  08298DE58  815F0208             lwz r10,0x208(r31)
+  08298DE5C  396BFFFF             subi r11,r11,0x1
+  08298DE60  7D2AE850             subf r9,r10,r29
+  08298DE64  390B0001             addi r8,r11,0x1
+  08298DE68  917F0000             stw r11,0x0(r31)
+  08298DE6C  5507103A             rlwinm r7,r8,0x2,0x0,0x1d
+  08298DE70  7CC7F82E             lwzx r6,r7,r31
+  08298DE74  7F093000             cmpw cr6,r9,r6
+  08298DE78  419A0020             beq cr6,0x8298de98
+  08298DE7C  3D608221             lis r11,-0x7ddf
+  08298DE80  7F86E378             or r6,r28,r28
+  08298DE84  38EB72D0             addi r7,r11,0x72d0
+  08298DE88  7FC3F378             or r3,r30,r30
+  08298DE8C  38A00000             li r5,0x0
+  08298DE90  38800092             li r4,0x92
+  08298DE94  4BF5FCCD             bl 0x828edb60
+LAB_8298de98:
+  08298DE98  38210080             addi r1,r1,0x80
+  08298DE9C  482F06DC             b 0x82c7e578
 
 ; 08298DEA0  zcalloc  (zlib/zutil.c:154)
   08298DEA0  7D8802A6             mfspr r12,LR
   08298DEA4  482F0689             bl 0x82c7e52c
+  08298DEA8  9421FF90             stwu r1,-0x70(r1)
+  08298DEAC  7C7F1B78             or r31,r3,r3
+  08298DEB0  7C9E2378             or r30,r4,r4
+  08298DEB4  7CBD2B78             or r29,r5,r5
+  08298DEB8  2B030000             cmplwi cr6,r3,0x0
+  08298DEBC  409A0028             bne cr6,0x8298dee4
+  08298DEC0  3D608221             lis r11,-0x7ddf
+  08298DEC4  3D408200             lis r10,-0x7e00
+  08298DEC8  3D208221             lis r9,-0x7ddf
+  08298DECC  38EB72C4             addi r7,r11,0x72c4
+  08298DED0  38CA0C0C             addi r6,r10,0xc0c
+  08298DED4  38697200             addi r3,r9,0x7200
+  08298DED8  38A00000             li r5,0x0
+  08298DEDC  388000A0             li r4,0xa0
+  08298DEE0  4BF5FC81             bl 0x828edb60
+LAB_8298dee4:
+  08298DEE4  7C9EE9D6             mullw r4,r30,r29
+  08298DEE8  7FE3FB78             or r3,r31,r31
+  08298DEEC  4BFFFDED             bl 0x8298dcd8
+  08298DEF0  38210070             addi r1,r1,0x70
+  08298DEF4  482F0688             b 0x82c7e57c
 
 ; 08298DEF8  zcfree  (zlib/zutil.c:173)
   08298DEF8  7D8802A6             mfspr r12,LR

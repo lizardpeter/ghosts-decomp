@@ -3,3 +3,55 @@
 ; 082A18A88  LEAPCORE::LeapCreate  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/leaplib.cpp:23)
   082A18A88  7D8802A6             mfspr r12,LR
   082A18A8C  4807454D             bl 0x82a8cfd8
+  082A18A90  9421FF80             stwu r1,-0x80(r1)
+  082A18A94  3D608484             lis r11,-0x7b7c
+  082A18A98  7C7D1B78             or r29,r3,r3
+  082A18A9C  3B8B9630             subi r28,r11,0x69d0
+  082A18AA0  7F83E378             or r3,r28,r28
+  082A18AA4  4BFFB515             bl 0x82a13fb8
+  082A18AA8  2B1D0000             cmplwi cr6,r29,0x0
+  082A18AAC  409A0010             bne cr6,0x82a18abc
+  082A18AB0  3FC08000             lis r30,-0x8000
+  082A18AB4  63DE4003             ori r30,r30,0x4003
+  082A18AB8  4800007C             b 0x82a18b34
+LAB_82a18abc:
+  082A18ABC  3CA02097             lis r5,0x2097
+  082A18AC0  7F83E378             or r3,r28,r28
+  082A18AC4  38C00000             li r6,0x0
+  082A18AC8  60A50006             ori r5,r5,0x6
+  082A18ACC  38800184             li r4,0x184
+  082A18AD0  4BFFB601             bl 0x82a140d0
+  082A18AD4  28030000             cmplwi r3,0x0
+  082A18AD8  41820010             beq 0x82a18ae8
+  082A18ADC  4800E14D             bl 0x82a26c28
+  082A18AE0  7C7F1B78             or r31,r3,r3
+  082A18AE4  48000008             b 0x82a18aec
+LAB_82a18ae8:
+  082A18AE8  3BE00000             li r31,0x0
+LAB_82a18aec:
+  082A18AEC  2B1F0000             cmplwi cr6,r31,0x0
+  082A18AF0  409A0010             bne cr6,0x82a18b00
+  082A18AF4  3FC08007             lis r30,-0x7ff9
+  082A18AF8  63DE000E             ori r30,r30,0xe
+  082A18AFC  48000038             b 0x82a18b34
+LAB_82a18b00:
+  082A18B00  7FE3FB78             or r3,r31,r31
+  082A18B04  4800CFAD             bl 0x82a25ab0
+  082A18B08  7C7E1B79             or. r30,r3,r3
+  082A18B0C  4180000C             blt 0x82a18b18
+  082A18B10  93FD0000             stw r31,0x0(r29)
+  082A18B14  48000020             b 0x82a18b34
+LAB_82a18b18:
+  082A18B18  817F0010             lwz r11,0x10(r31)
+  082A18B1C  387F0010             addi r3,r31,0x10
+  082A18B20  38800000             li r4,0x0
+  082A18B24  816B000C             lwz r11,0xc(r11)
+  082A18B28  7D6903A6             mtspr CTR,r11
+  082A18B2C  4E800421             bctrl
+  082A18B30  4800F7A1             bl 0x82a282d0
+LAB_82a18b34:
+  082A18B34  7F83E378             or r3,r28,r28
+  082A18B38  4BFFB519             bl 0x82a14050
+  082A18B3C  7FC3F378             or r3,r30,r30
+  082A18B40  38210080             addi r1,r1,0x80
+  082A18B44  480744E4             b 0x82a8d028

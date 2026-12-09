@@ -28,3 +28,36 @@ LAB_82a94104:
 ; 082A94128  strerror_s  (<external>/bt/278379/core/public/xbox/xdk/df-src/crt/strerror.c:119)
   082A94128  7D8802A6             mfspr r12,LR
   082A9412C  4BFF8EB1             bl 0x82a8cfdc
+  082A94130  9421FF90             stwu r1,-0x70(r1)
+  082A94134  7C7E1B78             or r30,r3,r3
+  082A94138  7C9F2378             or r31,r4,r4
+  082A9413C  2B030000             cmplwi cr6,r3,0x0
+  082A94140  409A0020             bne cr6,0x82a94160
+LAB_82a94144:
+  082A94144  480000D5             bl 0x82a94218
+  082A94148  39600016             li r11,0x16
+  082A9414C  91630000             stw r11,0x0(r3)
+  082A94150  48004E91             bl 0x82a98fe0
+  082A94154  38600016             li r3,0x16
+LAB_82a94158:
+  082A94158  38210070             addi r1,r1,0x70
+  082A9415C  4BFF8ED0             b 0x82a8d02c
+LAB_82a94160:
+  082A94160  2B1F0000             cmplwi cr6,r31,0x0
+  082A94164  419AFFE0             beq cr6,0x82a94144
+  082A94168  7CA32B78             or r3,r5,r5
+  082A9416C  3BBFFFFF             subi r29,r31,0x1
+  082A94170  4BFFFF61             bl 0x82a940d0
+  082A94174  7C651B78             or r5,r3,r3
+  082A94178  7FE4FB78             or r4,r31,r31
+  082A9417C  7FC3F378             or r3,r30,r30
+  082A94180  7FA6EB78             or r6,r29,r29
+  082A94184  4BFFE62D             bl 0x82a927b0
+  082A94188  2C030000             cmpwi r3,0x0
+  082A9418C  38600000             li r3,0x0
+  082A94190  4182FFC8             beq 0x82a94158
+  082A94194  38E00000             li r7,0x0
+  082A94198  38C00000             li r6,0x0
+  082A9419C  38A00000             li r5,0x0
+  082A941A0  38800000             li r4,0x0
+  082A941A4  48004F15             bl 0x82a990b8

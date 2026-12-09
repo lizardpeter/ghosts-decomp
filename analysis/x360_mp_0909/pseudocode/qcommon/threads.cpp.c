@@ -17,7 +17,6 @@ void Sys_Sleep(DWORD param_1)
   int *in_r13;
   
   if ((param_1 != 0) && (*(int *)(*in_r13 + 0xe0) != 0)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820f1d90,0x1ae,0,0xffffffff82000c0c,0xffffffff820f1de0);
   }
   Sleep(param_1);
@@ -34,7 +33,6 @@ DWORD Sys_GetCurrentThreadId(void)
   
   DVar1 = GetCurrentThreadId();
   if (DVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820f1d90,0x1bb,0,0xffffffff82000c0c,0xffffffff8202ff88);
   }
   return DVar1;
@@ -86,11 +84,25 @@ bool Sys_WaitForSingleObjectTimeout(undefined4 *param_1,DWORD param_2)
   DWORD DVar1;
   
   if (param_2 == 0xffffffff) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820f1d90,0x1d5,0,0xffffffff82000c0c,0xffffffff820f1e00);
   }
   DVar1 = WaitForSingleObject((HANDLE)*param_1,param_2);
   return DVar1 == 0;
+}
+
+
+// 08278FB10  Sys_WaitForSingleObject  (qcommon/threads.cpp:475)
+
+void Sys_WaitForSingleObject(undefined4 *param_1)
+
+{
+  DWORD DVar1;
+  
+  DVar1 = WaitForSingleObject((HANDLE)*param_1,0xffffffff);
+  if (DVar1 != 0) {
+    MyAssertHandler(0xffffffff820f1d90,0x1df,0,0xffffffff8209a5a8,0xffffffff820f1e14,DVar1);
+  }
+  return;
 }
 
 
@@ -118,45 +130,43 @@ void Sys_FreezeCheckThread(void)
   FUN_82c7e50c();
   iVar1 = *in_r13;
   do {
-    lVar4 = 2000;
-    do {
-      if (*(int *)(iVar1 + 0xe0) != 0) {
-                    /* WARNING: Subroutine does not return */
-        MyAssertHandler(0xffffffff820f1d90,0x1ae,0,0xffffffff82000c0c,0xffffffff820f1de0);
-      }
-      Sleep(10);
-      lVar4 = lVar4 + -1;
-    } while (lVar4 != 0);
-    if (DAT_83d7cd64 == 0) {
-      DAT_83d7cd60 = Sys_Milliseconds();
-      puVar5 = &DAT_83d7cdc4;
-      lVar4 = 0xd;
+    while( true ) {
+      lVar4 = 2000;
       do {
-        DVar2 = 0;
-        if ((HANDLE)*puVar5 != (HANDLE)0x0) {
-          DVar2 = SuspendThread((HANDLE)*puVar5);
+        if (*(int *)(iVar1 + 0xe0) != 0) {
+          MyAssertHandler(0xffffffff820f1d90,0x1ae,0,0xffffffff82000c0c,0xffffffff820f1de0);
         }
+        Sleep(10);
         lVar4 = lVar4 + -1;
-        puVar5 = puVar5 + 1;
       } while (lVar4 != 0);
-      DAT_83d7cd5c = Sys_Milliseconds(DVar2);
-      iVar3 = LUI_CoD_IsDebuggerStepping();
-      if (iVar3 == 0) {
-        uRam00000000 = 0;
-      }
-      puVar5 = &DAT_83d7cdc4;
-      lVar4 = 0xd;
-      do {
-        if ((HANDLE)*puVar5 != (HANDLE)0x0) {
-          ResumeThread((HANDLE)*puVar5);
-        }
-        lVar4 = lVar4 + -1;
-        puVar5 = puVar5 + 1;
-      } while (lVar4 != 0);
-    }
-    else {
+      if (DAT_83d7cd64 == 0) break;
       DAT_83d7cd64 = 0;
     }
+    DAT_83d7cd60 = Sys_Milliseconds();
+    puVar5 = &DAT_83d7cdc4;
+    lVar4 = 0xd;
+    do {
+      DVar2 = 0;
+      if ((HANDLE)*puVar5 != (HANDLE)0x0) {
+        DVar2 = SuspendThread((HANDLE)*puVar5);
+      }
+      lVar4 = lVar4 + -1;
+      puVar5 = puVar5 + 1;
+    } while (lVar4 != 0);
+    DAT_83d7cd5c = Sys_Milliseconds(DVar2);
+    iVar3 = LUI_CoD_IsDebuggerStepping();
+    if (iVar3 == 0) {
+      uRam00000000 = 0;
+    }
+    puVar5 = &DAT_83d7cdc4;
+    lVar4 = 0xd;
+    do {
+      if ((HANDLE)*puVar5 != (HANDLE)0x0) {
+        ResumeThread((HANDLE)*puVar5);
+      }
+      lVar4 = lVar4 + -1;
+      puVar5 = puVar5 + 1;
+    } while (lVar4 != 0);
   } while( true );
 }
 
@@ -186,6 +196,25 @@ BOOL Sys_InitFreezeThread(void)
 }
 
 
+// 08278FCC8  SetThreadName  (qcommon/threads.cpp:1345)
+
+void SetThreadName(undefined4 param_1,undefined4 param_2)
+
+{
+  ULONG_PTR local_20;
+  undefined4 local_1c;
+  undefined4 local_18;
+  undefined4 local_14;
+  
+  local_20 = 0x1000;
+  local_14 = 0;
+  local_1c = param_2;
+  local_18 = param_1;
+  RaiseException(0x406d1388,0,4,&local_20);
+  return;
+}
+
+
 // 08278FD40  Sys_InitMainThread  (qcommon/threads.cpp:1374)
 
 BOOL Sys_InitMainThread(void)
@@ -198,7 +227,6 @@ BOOL Sys_InitMainThread(void)
   
   DVar1 = GetCurrentThreadId();
   if (DVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820f1d90,0x1bb,0,0xffffffff82000c0c,0xffffffff8202ff88);
   }
   DAT_83d7ce38 = DVar1;
@@ -219,8 +247,23 @@ BOOL Sys_InitMainThread(void)
 void Sys_CheckSuspendThread(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  char cVar1;
+  undefined8 in_r13;
+  
   FUN_82c7e52c();
+  if (DAT_83d7ce30 == 0) {
+    return;
+  }
+  cVar1 = Sys_IsRenderThread();
+  if (cVar1 != '\0') {
+    R_ForceReleaseDeviceOwnership();
+  }
+  do {
+    if (*(int *)(*(int *)in_r13 + 0xe0) != 0) {
+      MyAssertHandler(0xffffffff820f1d90,0x1ae,0,0xffffffff82000c0c,0xffffffff820f1de0);
+    }
+    Sleep(1);
+  } while( true );
 }
 
 
@@ -229,18 +272,40 @@ void Sys_CheckSuspendThread(void)
 void Sys_InitThread(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  int iVar2;
+  int *in_r13;
+  
+  iVar2 = FUN_82c7e52c();
+  iVar1 = *in_r13;
+  if (*(int *)(iVar1 + 0xdc) != 0) {
+    MyAssertHandler(0xffffffff820f1d90,0x61f,0,0xffffffff82000c0c,0xffffffff820f1e40);
+  }
+  *(undefined **)(iVar1 + 0xdc) = &DAT_83d7ce70 + iVar2 * 0x10;
+  Com_InitThreadData(iVar2);
+  Profile_InitContext(iVar2);
+  return;
 }
 
 
 // 08278FE90  Sys_ThreadMain  (qcommon/threads.cpp:1583)
 
-void Sys_ThreadMain(void)
+undefined8 Sys_ThreadMain(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  uint uVar1;
+  
+  uVar1 = FUN_82c7e528();
+  if (0xc < uVar1) {
+    MyAssertHandler(0xffffffff820f1d90,0x640,0,0xffffffff820f1e70,uVar1,0xd);
+  }
+  if (*(int *)(&DAT_83d7cdf8 + uVar1 * 4) == 0) {
+    MyAssertHandler(0xffffffff820f1d90,0x641,0,0xffffffff82000c0c,0xffffffff820f1e50);
+  }
+  SetThreadName(0xffffffffffffffff,(&PTR_DAT_82d0f6bc)[uVar1]);
+  Sys_InitThread(uVar1);
+  (**(code **)(&DAT_83d7cdf8 + uVar1 * 4))(uVar1);
+  return 0;
 }
 
 
@@ -256,11 +321,9 @@ void Sys_CreateThread(undefined8 param_1,ulonglong param_2)
   uVar2 = FUN_82c7e51c();
   iVar1 = (int)((param_2 & 0x3fffffff) << 2);
   if (*(int *)(&DAT_83d7cdf8 + iVar1) != 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820f1d90,0x65d,0,0xffffffff82000c0c,0xffffffff820f1edc);
   }
   if (0xc < (param_2 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820f1d90,0x65e,0,0xffffffff82000c0c,0xffffffff820f1eb4);
   }
   *(undefined4 *)(&DAT_83d7cdf8 + iVar1) = uVar2;
@@ -276,8 +339,26 @@ void Sys_CreateThread(undefined8 param_1,ulonglong param_2)
 void Sys_TitleServerThreadData(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  DWORD DVar1;
+  int *in_r13;
+  
   FUN_82c7e524();
+  DVar1 = GetCurrentThreadId();
+  if (DVar1 == 0) {
+    MyAssertHandler(0xffffffff820f1d90,0x1bb,0,0xffffffff82000c0c,0xffffffff8202ff88);
+  }
+  if ((DAT_83d7ce54 != DVar1) || (*(int *)(*in_r13 + 0xdc) == 0)) {
+    DVar1 = GetCurrentThreadId();
+    if (DVar1 == 0) {
+      MyAssertHandler(0xffffffff820f1d90,0x1bb,0,0xffffffff82000c0c,0xffffffff8202ff88);
+    }
+    DAT_83d7ce54 = DVar1;
+    Sys_InitThread(7);
+  }
+  if (*(undefined **)(*in_r13 + 0xdc) != &DAT_83d7cee0) {
+    MyAssertHandler(0xffffffff820f1d90,0x6dc,0,0xffffffff82000c0c,0xffffffff820f1f00);
+  }
+  return;
 }
 
 
@@ -293,7 +374,6 @@ bool Sys_SpawnRenderThread(undefined4 param_1)
   DAT_83d7cd78 = CreateEventA((LPSECURITY_ATTRIBUTES)0x0,1,1,(LPCSTR)0x0);
   DAT_83d7cd74 = CreateEventA((LPSECURITY_ATTRIBUTES)0x0,0,0,(LPCSTR)0x0);
   if (DAT_83d7cdfc != 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820f1d90,0x65d,0,0xffffffff82000c0c,0xffffffff820f1edc);
   }
   DAT_83d7cdfc = param_1;
@@ -325,11 +405,30 @@ BOOL Sys_InitServerEvents(void)
 
 // 0827925E0  Sys_SpawnServerThread  (qcommon/threads.cpp:1825)
 
-void Sys_SpawnServerThread(void)
+bool Sys_SpawnServerThread(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  bool bVar1;
+  undefined4 uVar2;
+  
+  uVar2 = FUN_82c7e52c();
+  if (DAT_83d7cdbc != 0) {
+    MyAssertHandler(0xffffffff820f1d90,0x722,0,0xffffffff820f2544,0xffffffff820f2568,DAT_83d7cdbc);
+  }
+  DAT_83d7cdb4 = CreateEventA((LPSECURITY_ATTRIBUTES)0x0,1,1,(LPCSTR)0x0);
+  DAT_83d7cdb0 = CreateEventA((LPSECURITY_ATTRIBUTES)0x0,1,1,(LPCSTR)0x0);
+  if (DAT_83d7ce0c != 0) {
+    MyAssertHandler(0xffffffff820f1d90,0x65d,0,0xffffffff82000c0c,0xffffffff820f1edc);
+  }
+  DAT_83d7ce0c = uVar2;
+  DAT_83d7cdd8 = CreateThread((LPSECURITY_ATTRIBUTES)0x0,0,Sys_ThreadMain,(LPVOID)0x5,4,
+                              &DAT_83d7ce4c);
+  bVar1 = DAT_83d7cdd8 != (HANDLE)0x0;
+  if (bVar1) {
+    XSetThreadProcessor(DAT_83d7cdd8,5);
+    Sys_ResumeThread(5);
+  }
+  return bVar1;
 }
 
 
@@ -344,7 +443,6 @@ bool Sys_SpawnDatabaseThread(undefined4 param_1)
   DAT_83d7cda8 = CreateEventA((LPSECURITY_ATTRIBUTES)0x0,1,1,(LPCSTR)0x0);
   DAT_83d7cda4 = CreateEventA((LPSECURITY_ATTRIBUTES)0x0,1,1,(LPCSTR)0x0);
   if (DAT_83d7ce18 != 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820f1d90,0x65d,0,0xffffffff82000c0c,0xffffffff820f1edc);
   }
   DAT_83d7ce18 = param_1;
@@ -368,20 +466,44 @@ void Sys_WaitDatabaseThread(void)
   
   DVar1 = WaitForSingleObject(DAT_83d7cda4,0xffffffff);
   if (DVar1 != 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820f1d90,0x1df,0,0xffffffff8209a5a8,0xffffffff820f1e14,DVar1);
   }
   return;
 }
 
 
-// 0827901F8  Sys_SpawnWorkerThread  (qcommon/threads.cpp:1934)
+// 082790198  Sys_InitCmdEvents  (qcommon/threads.cpp:1921)
 
-void Sys_SpawnWorkerThread(void)
+void Sys_InitCmdEvents(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  DAT_83d7cd70 = CreateEventA((LPSECURITY_ATTRIBUTES)0x0,1,0,(LPCSTR)0x0);
+  DAT_83d7cda0 = CreateEventA((LPSECURITY_ATTRIBUTES)0x0,1,1,(LPCSTR)0x0);
+  return;
+}
+
+
+// 0827901F8  Sys_SpawnWorkerThread  (qcommon/threads.cpp:1934)
+
+bool Sys_SpawnWorkerThread(undefined8 param_1,ulonglong param_2)
+
+{
+  int iVar1;
+  undefined8 uVar2;
+  ulonglong uVar3;
+  
+  uVar2 = FUN_82c7e524();
+  uVar3 = param_2 + 2;
+  iVar1 = (int)((uVar3 & 0xffffffff) << 2);
+  if (*(int *)((int)&DAT_83d7cdc4 + iVar1) != 0) {
+    MyAssertHandler(0xffffffff820f1d90,0x7a8,0,0xffffffff820f1f48,0xffffffff820f1f64,uVar3);
+  }
+  Sys_CreateThread(uVar2,uVar3);
+  iVar1 = *(int *)((int)&DAT_83d7cdc4 + iVar1);
+  if (iVar1 != 0) {
+    XSetThreadProcessor(iVar1,*(undefined4 *)(&DAT_820f1f3c + (int)((param_2 & 0xffffffff) << 2)));
+  }
+  return iVar1 != 0;
 }
 
 
@@ -393,7 +515,6 @@ DWORD Sys_SuspendThread(int param_1)
   DWORD DVar1;
   
   if ((&DAT_83d7cdc4)[param_1] == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820f1d90,0x7bf,0,0xffffffff82000c0c,0xffffffff820f1f84);
   }
   DVar1 = SuspendThread((HANDLE)(&DAT_83d7cdc4)[param_1]);
@@ -409,11 +530,31 @@ DWORD Sys_ResumeThread(int param_1)
   DWORD DVar1;
   
   if ((&DAT_83d7cdc4)[param_1] == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820f1d90,0x7d5,0,0xffffffff82000c0c,0xffffffff820f1f84);
   }
   DVar1 = ResumeThread((HANDLE)(&DAT_83d7cdc4)[param_1]);
   return DVar1;
+}
+
+
+// 082790370  Sys_RendererSleep  (qcommon/threads.cpp:2026)
+
+undefined4 Sys_RendererSleep(void)
+
+{
+  undefined4 uVar1;
+  char in_RESERVE;
+  byte in_cr0;
+  
+  do {
+    uVar1 = DAT_83d7cd68;
+    if (in_RESERVE != '\0') {
+      DAT_83d7cd68 = storeWordConditionalIndexed(0,0,0xffffffff83d7cd68);
+      in_cr0 = 2;
+    }
+  } while (!(bool)(in_cr0 >> 1 & 1));
+  sync(1);
+  return uVar1;
 }
 
 
@@ -427,7 +568,6 @@ BOOL Sys_RenderCompleted(void)
   byte in_cr0;
   
   if ((DAT_83d7cd80 != 1) && (DAT_83d7cd80 != 2)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820f1d90,0x7fe,0,0xffffffff820f2090,0xffffffff820f259c);
   }
   sync(1);
@@ -447,8 +587,44 @@ BOOL Sys_RenderCompleted(void)
 void Sys_FrontEndSleep(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  DWORD DVar1;
+  longlong lVar2;
+  undefined8 in_MSR;
+  char in_RESERVE;
+  byte in_cr0;
+  
   FUN_82c7e524();
+  Sys_ProfBeginNamedEvent(0xffffffffffffffff,0xffffffff820f2080);
+  DVar1 = WaitForSingleObject(DAT_83d7cd7c,0);
+  if (DVar1 != 0) {
+    MyAssertHandler(0xffffffff820f1d90,0x818,0,0xffffffff82000c0c,0xffffffff820f2040);
+  }
+  Sys_ProfBeginNamedEvent(0xffffffffffffffff,0xffffffff820f200c);
+  DVar1 = WaitForSingleObject(DAT_83d7cd78,0xffffffff);
+  if (DVar1 != 0) {
+    MyAssertHandler(0xffffffff820f1d90,0x1df,0,0xffffffff8209a5a8,0xffffffff820f1e14,DVar1);
+  }
+  Sys_ProfEndNamedEvent();
+  ResetEvent(DAT_83d7cd7c);
+  SetEvent(DAT_83d7cd74);
+  do {
+    lVar2 = (ulonglong)DAT_83d7cd6c - 1;
+    if (in_RESERVE != '\0') {
+      DAT_83d7cd6c = storeWordConditionalIndexed(lVar2,0,0xffffffff83d7cd6c);
+      in_cr0 = 2;
+    }
+  } while (!(bool)(in_cr0 >> 1 & 1));
+  if (((int)lVar2 != -1) && ((int)lVar2 != 0)) {
+    MyAssertHandler(0xffffffff820f1d90,0x820,0,0xffffffff820f1fd0,0xffffffff820f1fe4,lVar2,in_MSR);
+  }
+  Sys_ProfBeginNamedEvent(0xffffffffffffffff,0xffffffff820f1fa0);
+  DVar1 = WaitForSingleObject(DAT_83d7cd84,0xffffffff);
+  if (DVar1 != 0) {
+    MyAssertHandler(0xffffffff820f1d90,0x1df,0,0xffffffff8209a5a8,0xffffffff820f1e14,DVar1);
+  }
+  Sys_ProfEndNamedEvent();
+  Sys_ProfEndNamedEvent();
+  return;
 }
 
 
@@ -467,10 +643,42 @@ int Sys_IsRendererReady2(void)
 
 {
   if (((DAT_83d7cd80 != 0) && (DAT_83d7cd80 != 1)) && (DAT_83d7cd80 != 2)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820f1d90,0x83d,0,0xffffffff820f2090,0xffffffff820f20b0);
   }
   return (uint)(DAT_83d7cd80 < 2) - ((int)DAT_83d7cd80 >> 0x1f);
+}
+
+
+// 082792870  Sys_WakeRenderer  (qcommon/threads.cpp:2122)
+
+BOOL Sys_WakeRenderer(void)
+
+{
+  undefined4 uVar1;
+  BOOL BVar2;
+  char in_RESERVE;
+  byte in_cr0;
+  
+  uVar1 = FUN_82c7e52c();
+  if ((DAT_83d7cd80 != 0) && (DAT_83d7cd80 != 1)) {
+    MyAssertHandler(0xffffffff820f1d90,0x84f,0,0xffffffff820f2090,0xffffffff820f25e8);
+  }
+  do {
+    if (in_RESERVE != '\0') {
+      DAT_83d7cd80 = storeWordConditionalIndexed((ulonglong)DAT_83d7cd80 + 1,0,0xffffffff83d7cd80);
+      in_cr0 = 2;
+    }
+  } while (!(bool)(in_cr0 >> 1 & 1));
+  sync(1);
+  if (DAT_83d7cd68 != 0) {
+    MyAssertHandler(0xffffffff820f1d90,0x854,0,0xffffffff82000c0c,0xffffffff820f25dc);
+  }
+  DAT_83d7cd68 = uVar1;
+  Sys_ProfBeginNamedEvent(0xffffffffffffffff,0xffffffff820f25d0);
+  Sys_ProfEndNamedEvent();
+  SetEvent(DAT_83d7cd74);
+  BVar2 = SetEvent(DAT_83d7cd70);
+  return BVar2;
 }
 
 
@@ -482,11 +690,20 @@ BOOL Sys_NotifyRenderer(void)
   BOOL BVar1;
   
   if (DAT_83d7cd74 == (HANDLE)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820f1d90,0x86a,0,0xffffffff82000c0c,0xffffffff820f2100);
   }
   BVar1 = SetEvent(DAT_83d7cd74);
   return BVar1;
+}
+
+
+// 082790610  Sys_SleepServer  (qcommon/threads.cpp:2169)
+
+void Sys_SleepServer(void)
+
+{
+  DAT_83d7cdb8 = 1;
+  return;
 }
 
 
@@ -513,16 +730,66 @@ undefined8 Sys_WaitServer(void)
       in_cr0 = 2;
     }
   } while (!(bool)(in_cr0 >> 1 & 1));
-  if (uVar1 != 1) {
-    sync(1);
-    return 1;
-  }
-  if (*(int *)(*in_r13 + 0xe0) == 0) {
+  if (uVar1 == 1) {
+    if (*(int *)(*in_r13 + 0xe0) != 0) {
+      MyAssertHandler(0xffffffff820f1d90,0x1ae,0,0xffffffff82000c0c,0xffffffff820f1de0);
+    }
     Sleep(1);
     return 0;
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff820f1d90,0x1ae,0,0xffffffff82000c0c,0xffffffff820f1de0);
+  sync(1);
+  return 1;
+}
+
+
+// 0827906E0  Sys_WakeServer  (qcommon/threads.cpp:2211)
+
+void Sys_WakeServer(void)
+
+{
+  char in_RESERVE;
+  byte in_cr0;
+  
+  sync(1);
+  DAT_83d7cdb8 = 0;
+  do {
+    if (DAT_83d7cdbc != 2) {
+      if (in_RESERVE != '\0') {
+        DAT_83d7cdbc = storeWordConditionalIndexed((ulonglong)DAT_83d7cdbc,0,0xffffffff83d7cdbc);
+      }
+      return;
+    }
+    if (in_RESERVE != '\0') {
+      DAT_83d7cdbc = storeWordConditionalIndexed(0,0,0xffffffff83d7cdbc);
+      in_cr0 = 2;
+    }
+  } while (!(bool)(in_cr0 >> 1 & 1));
+  return;
+}
+
+
+// 082790730  Sys_ServerCompleted  (qcommon/threads.cpp:2229)
+
+void Sys_ServerCompleted(void)
+
+{
+  char in_RESERVE;
+  byte in_cr0;
+  
+  sync(1);
+  do {
+    if (DAT_83d7cdbc != 1) {
+      if (in_RESERVE != '\0') {
+        DAT_83d7cdbc = storeWordConditionalIndexed((ulonglong)DAT_83d7cdbc,0,0xffffffff83d7cdbc);
+      }
+      return;
+    }
+    if (in_RESERVE != '\0') {
+      DAT_83d7cdbc = storeWordConditionalIndexed(0,0,0xffffffff83d7cdbc);
+      in_cr0 = 2;
+    }
+  } while (!(bool)(in_cr0 >> 1 & 1));
+  return;
 }
 
 
@@ -598,7 +865,6 @@ undefined8 Sys_WaitStartServer(void)
       return 0;
     }
     if (*(int *)(*(int *)in_r13 + 0xe0) != 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff820f1d90,0x1ae,0,0xffffffff82000c0c,0xffffffff820f1de0);
     }
     Sleep(1);
@@ -619,20 +885,49 @@ bool Sys_IsServerThread(void)
   
   DVar1 = GetCurrentThreadId();
   if (DVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820f1d90,0x1bb,0,0xffffffff82000c0c,0xffffffff8202ff88);
   }
   return DAT_83d7ce4c == DVar1;
 }
 
 
-// 082790988  Sys_DatabaseCompleted  (qcommon/threads.cpp:2596)
+// 082790978  Sys_StartDatabase  (qcommon/threads.cpp:2585)
 
-void Sys_DatabaseCompleted(void)
+BOOL Sys_StartDatabase(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  BOOL BVar1;
+  
+  BVar1 = ResetEvent(DAT_83d7cdac);
+  return BVar1;
+}
+
+
+// 082790988  Sys_DatabaseCompleted  (qcommon/threads.cpp:2596)
+
+BOOL Sys_DatabaseCompleted(void)
+
+{
+  int iVar1;
+  BOOL BVar2;
+  int *in_r13;
+  
+  iVar1 = FUN_82c7e520();
+  if (iVar1 != 0) {
+    DAT_83d7ce34 = 1;
+    if (DAT_83d7cdbc == 1) {
+      iVar1 = *in_r13;
+      do {
+        if (*(int *)(iVar1 + 0xe0) != 0) {
+          MyAssertHandler(0xffffffff820f1d90,0x1ae,0,0xffffffff82000c0c,0xffffffff820f1de0);
+        }
+        Sleep(1);
+      } while (DAT_83d7cdbc == 1);
+    }
+    sync(1);
+  }
+  BVar2 = SetEvent(DAT_83d7cda8);
+  return BVar2;
 }
 
 
@@ -642,6 +937,21 @@ undefined4 Sys_DatabaseStopServer(void)
 
 {
   return DAT_83d7ce34;
+}
+
+
+// 082790A38  Sys_WaitStartDatabase  (qcommon/threads.cpp:2639)
+
+void Sys_WaitStartDatabase(void)
+
+{
+  DWORD DVar1;
+  
+  DVar1 = WaitForSingleObject(DAT_83d7cdac,0xffffffff);
+  if (DVar1 != 0) {
+    MyAssertHandler(0xffffffff820f1d90,0x1df,0,0xffffffff8209a5a8,0xffffffff820f1e14,DVar1);
+  }
+  return;
 }
 
 
@@ -673,14 +983,37 @@ void Sys_SyncDatabaseInternal(void)
     }
     DVar1 = WaitForSingleObject(DAT_83d7cda8,0xffffffff);
     if (DVar1 != 0) {
-                    /* WARNING: Subroutine does not return */
-      MyAssertHandler(0xffffffff820f1d90,0x1df,0,0xffffffff8209a5a8,0xffffffff820f1e14);
+      MyAssertHandler(0xffffffff820f1d90,0x1df,0,0xffffffff8209a5a8,0xffffffff820f1e14,DVar1);
     }
     if (iVar2 != 0) {
       R_AcquireDeviceOwnershipInternal();
     }
   }
   return;
+}
+
+
+// 082790B80  Sys_CheckDatabase  (qcommon/threads.cpp:2730)
+
+bool Sys_CheckDatabase(void)
+
+{
+  DWORD DVar1;
+  
+  DVar1 = WaitForSingleObject(DAT_83d7cda8,0);
+  return DVar1 == 0;
+}
+
+
+// 082790BB8  Sys_WakeDatabase  (qcommon/threads.cpp:2743)
+
+BOOL Sys_WakeDatabase(void)
+
+{
+  BOOL BVar1;
+  
+  BVar1 = ResetEvent(DAT_83d7cda8);
+  return BVar1;
 }
 
 
@@ -731,6 +1064,31 @@ undefined4 Sys_IsDatabaseReady2(void)
 }
 
 
+// 082790C48  Sys_WakeDatabase2  (qcommon/threads.cpp:2819)
+
+void Sys_WakeDatabase2(void)
+
+{
+  sync(1);
+  DAT_82d0f6f0 = 0;
+  return;
+}
+
+
+// 082790C60  Sys_FinishRenderer  (qcommon/threads.cpp:2834)
+
+bool Sys_FinishRenderer(void)
+
+{
+  DWORD DVar1;
+  
+  Sys_ProfBeginNamedEvent(0xffffffffffffffff,0xffffffff820f2140);
+  DVar1 = WaitForSingleObject(DAT_83d7cd7c,0);
+  Sys_ProfEndNamedEvent();
+  return (uint)LZCOUNT(DVar1) >> 5 == 0;
+}
+
+
 // 082790CB8  Sys_IsMainThreadReady  (qcommon/threads.cpp:2846)
 
 bool Sys_IsMainThreadReady(void)
@@ -743,6 +1101,44 @@ bool Sys_IsMainThreadReady(void)
 }
 
 
+// 082790CF0  Sys_StopRenderer  (qcommon/threads.cpp:2866)
+
+BOOL Sys_StopRenderer(void)
+
+{
+  BOOL BVar1;
+  longlong lVar2;
+  char in_RESERVE;
+  byte in_cr0;
+  
+  do {
+    lVar2 = (ulonglong)DAT_83d7cd6c + 1;
+    if (in_RESERVE != '\0') {
+      DAT_83d7cd6c = storeWordConditionalIndexed(lVar2,0,0xffffffff83d7cd6c);
+      in_cr0 = 2;
+    }
+  } while (!(bool)(in_cr0 >> 1 & 1));
+  if (((int)lVar2 != 0) && ((int)lVar2 != 1)) {
+    MyAssertHandler(0xffffffff820f1d90,0xb37,0,0xffffffff820f1fd0,0xffffffff820f2150,lVar2);
+  }
+  ResetEvent(DAT_83d7cd78);
+  BVar1 = SetEvent(DAT_83d7cd84);
+  return BVar1;
+}
+
+
+// 082790D88  Sys_StartRenderer  (qcommon/threads.cpp:2884)
+
+BOOL Sys_StartRenderer(void)
+
+{
+  BOOL BVar1;
+  
+  BVar1 = SetEvent(DAT_83d7cd78);
+  return BVar1;
+}
+
+
 // 082790D98  Sys_IsRenderThread  (qcommon/threads.cpp:2895)
 
 bool Sys_IsRenderThread(void)
@@ -752,7 +1148,6 @@ bool Sys_IsRenderThread(void)
   
   DVar1 = GetCurrentThreadId();
   if (DVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820f1d90,0x1bb,0,0xffffffff82000c0c,0xffffffff8202ff88);
   }
   return DAT_83d7ce3c == DVar1;
@@ -768,7 +1163,6 @@ bool Sys_IsDatabaseThread(void)
   
   DVar1 = GetCurrentThreadId();
   if (DVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820f1d90,0x1bb,0,0xffffffff82000c0c,0xffffffff8202ff88);
   }
   return DAT_83d7ce58 == DVar1;
@@ -784,7 +1178,6 @@ bool Sys_IsMainThread(void)
   
   DVar1 = GetCurrentThreadId();
   if (DVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820f1d90,0x1bb,0,0xffffffff82000c0c,0xffffffff8202ff88);
   }
   return DAT_83d7ce38 == DVar1;
@@ -810,21 +1203,38 @@ undefined8 Sys_IsMainThread2(void)
 
 // 082790F38  Sys_SetValue  (qcommon/threads.cpp:2944)
 
-void Sys_SetValue(void)
+void Sys_SetValue(undefined8 param_1,undefined4 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  int iVar2;
+  int *in_r13;
+  
+  iVar2 = FUN_82c7e528();
+  iVar1 = *in_r13;
+  if (*(int *)(iVar1 + 0xdc) == 0) {
+    MyAssertHandler(0xffffffff820f1d90,0xb83,0,0xffffffff82000c0c,0xffffffff820f2178);
+  }
+  *(undefined4 *)(iVar2 * 4 + *(int *)(iVar1 + 0xdc)) = param_2;
+  return;
 }
 
 
 // 082790F98  Sys_GetValue  (qcommon/threads.cpp:2959)
 
-void Sys_GetValue(void)
+undefined4 Sys_GetValue(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  int iVar2;
+  int *in_r13;
+  
+  iVar2 = FUN_82c7e52c();
+  iVar1 = *in_r13;
+  if (*(int *)(iVar1 + 0xdc) == 0) {
+    MyAssertHandler(0xffffffff820f1d90,0xb92,0,0xffffffff82000c0c,0xffffffff820f2178);
+  }
+  return *(undefined4 *)(iVar2 * 4 + *(int *)(iVar1 + 0xdc));
 }
 
 
@@ -869,8 +1279,20 @@ BOOL Sys_ResetWorkerCmdEvent(void)
 void Sys_YieldWorkerCmd(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  DWORD DVar1;
+  
   Sys_ProfBeginNamedEvent(0xffffffffffffffff,0xffffffff820f2190);
+  SetEvent(DAT_83d7cd70);
+  Sleep(0);
+  DVar1 = GetCurrentProcessorNumber();
+  if (DVar1 == 1) {
+    DVar1 = WaitForSingleObject(DAT_83d7cda0,0xffffffff);
+    if (DVar1 != 0) {
+      MyAssertHandler(0xffffffff820f1d90,0x1df,0,0xffffffff8209a5a8,0xffffffff820f1e14,DVar1);
+    }
+  }
+  Sys_ProfEndNamedEvent();
+  return;
 }
 
 
@@ -884,7 +1306,6 @@ DWORD Sys_SuspendWorkerCmd(void)
   DVar1 = GetCurrentProcessorNumber();
   if (DVar1 == 1) {
     if (DAT_83d7cd58 != 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff820f1d90,0xc0a,0,0xffffffff82000c0c,0xffffffff820f21a0);
     }
     DAT_83d7cd58 = 1;
@@ -905,7 +1326,6 @@ void Sys_ResumeWorkerCmd(void)
   DVar1 = GetCurrentProcessorNumber();
   if (DVar1 == 1) {
     if (DAT_83d7cd58 == 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff820f1d90,0xc1a,0,0xffffffff82000c0c,0xffffffff820f21c0);
     }
     DAT_83d7cd58 = 0;
@@ -918,21 +1338,52 @@ void Sys_ResumeWorkerCmd(void)
 
 // 0827911F8  Sys_BlockDatabaseThread  (qcommon/threads.cpp:3113)
 
-void Sys_BlockDatabaseThread(void)
+BOOL Sys_BlockDatabaseThread(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  DWORD DVar2;
+  BOOL BVar3;
+  int *in_r13;
+  
   FUN_82c7e528();
+  DVar2 = GetCurrentProcessorNumber();
+  if (DVar2 != 1) {
+    MyAssertHandler(0xffffffff820f1d90,0xc2a,0,0xffffffff82000c0c,0xffffffff820f21f8);
+  }
+  iVar1 = *in_r13;
+  if (*(int *)(iVar1 + 0xe0) != 0) {
+    MyAssertHandler(0xffffffff820f1d90,0xc2b,0,0xffffffff82000c0c,0xffffffff820f21e0);
+  }
+  *(undefined4 *)(iVar1 + 0xe0) = 1;
+  BVar3 = ResetEvent(DAT_83d7cda0);
+  return BVar3;
 }
 
 
 // 082791288  Sys_UnblockDatabaseThread  (qcommon/threads.cpp:3125)
 
-void Sys_UnblockDatabaseThread(void)
+BOOL Sys_UnblockDatabaseThread(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  HANDLE hEvent;
+  DWORD DVar1;
+  BOOL BVar2;
+  int *in_r13;
+  
   FUN_82c7e52c();
+  DVar1 = GetCurrentProcessorNumber();
+  if (DVar1 != 1) {
+    MyAssertHandler(0xffffffff820f1d90,0xc36,0,0xffffffff82000c0c,0xffffffff820f21f8);
+  }
+  if ((DAT_83d7cdc0 != 0) && (*(int *)(*in_r13 + 0xe0) == 0)) {
+    MyAssertHandler(0xffffffff820f1d90,0xc37,0,0xffffffff82000c0c,0xffffffff820f2230);
+  }
+  hEvent = DAT_83d7cda0;
+  DAT_83d7cdc0 = 1;
+  *(undefined4 *)(*in_r13 + 0xe0) = 0;
+  BVar2 = SetEvent(hEvent);
+  return BVar2;
 }
 
 
@@ -946,17 +1397,16 @@ void Sys_CheckPauseWorkerCmd(void)
   
   DVar1 = GetCurrentProcessorNumber();
   if (DVar1 != 1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820f1d90,0xc43,0,0xffffffff82000c0c,0xffffffff820f21f8);
   }
   iVar2 = Sys_HasDeviceOwnership();
   if (iVar2 != 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820f1d90,0xc44,0,0xffffffff82000c0c,0xffffffff820f262c);
   }
   if ((DAT_83d7cd58 != 0) && (DAT_83d7ce2c == 0)) {
-                    /* WARNING: Subroutine does not return */
     Sys_ProfBeginNamedEvent(0xffffffffffffffff,0xffffffff820f261c);
+    Sleep(0);
+    Sys_ProfEndNamedEvent();
   }
   return;
 }
@@ -992,11 +1442,52 @@ void Sys_WaitBackendEvent(void)
 
 // 082792A98  Sys_SuspendOtherThreads  (qcommon/threads.cpp:3191)
 
-void Sys_SuspendOtherThreads(void)
+ulonglong Sys_SuspendOtherThreads(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar2;
+  char cVar5;
+  DWORD DVar3;
+  ulonglong uVar1;
+  DWORD DVar4;
+  uint uVar6;
+  
   FUN_82c7e528();
+  Sys_EnterCriticalSection(0x29);
+  DAT_83d7ce30 = 1;
+  R_Cinematic_SuspendPlayback();
+  iVar2 = Sys_HasDeviceOwnership();
+  if (iVar2 == 0) {
+    cVar5 = Sys_IsMainThread();
+    if (((((cVar5 != '\0') && (DAT_84ae7958 != 0)) && (DAT_84ae7949 != '\0')) &&
+        ((DAT_84ae795c == '\0' && (DAT_84ae7964 == 0)))) && (DAT_84ae7960 == 0)) {
+      Com_Printf(0x10,0xffffffff820f2648);
+      R_IssueRenderCommandsEnd();
+      Sys_RenderCompleted();
+      R_BeginRemoteScreenUpdate();
+    }
+    R_AcquireDeviceOwnershipInternal();
+  }
+  DVar3 = GetCurrentThreadId();
+  uVar1 = (ulonglong)(int)DVar3;
+  if (DVar3 == 0) {
+    uVar1 = MyAssertHandler(0xffffffff820f1d90,0x1bb,0,0xffffffff82000c0c,0xffffffff8202ff88);
+  }
+  iVar2 = 0;
+  uVar6 = 0;
+  do {
+    if (iVar2 != 10) {
+      uVar1 = ZEXT48(*(HANDLE *)((int)&DAT_83d7cdc4 + uVar6));
+      if (((uVar1 != 0) && (*(DWORD *)((int)&DAT_83d7ce38 + uVar6) != 0)) &&
+         (*(DWORD *)((int)&DAT_83d7ce38 + uVar6) != DVar3)) {
+        DVar4 = SuspendThread(*(HANDLE *)((int)&DAT_83d7cdc4 + uVar6));
+        uVar1 = (ulonglong)(int)DVar4;
+      }
+    }
+    uVar6 = uVar6 + 4;
+    iVar2 = iVar2 + 1;
+  } while (uVar6 < 0x34);
+  return uVar1;
 }
 
 
@@ -1006,6 +1497,23 @@ undefined4 Sys_AreThreadsSuspended(void)
 
 {
   return DAT_83d7ce30;
+}
+
+
+// 082791348  Sys_ReleaseThreadOwnership  (qcommon/threads.cpp:3343)
+
+BOOL Sys_ReleaseThreadOwnership(void)
+
+{
+  DWORD DVar1;
+  BOOL BVar2;
+  
+  DVar1 = WaitForSingleObject(DAT_83d7cd7c,0);
+  if (DVar1 == 0) {
+    MyAssertHandler(0xffffffff820f1d90,0xd10,0,0xffffffff82000c0c,0xffffffff820f2268);
+  }
+  BVar2 = SetEvent(DAT_83d7cd7c);
+  return BVar2;
 }
 
 
@@ -1027,7 +1535,6 @@ bool Sys_SpawnStreamThread(undefined4 param_1)
   
   DAT_83d7cd98 = CreateEventA((LPSECURITY_ATTRIBUTES)0x0,1,0,(LPCSTR)0x0);
   if (DAT_83d7ce1c != 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820f1d90,0x65d,0,0xffffffff82000c0c,0xffffffff820f1edc);
   }
   DAT_83d7ce1c = param_1;
@@ -1047,8 +1554,22 @@ bool Sys_SpawnStreamThread(undefined4 param_1)
 void Sys_SpawnMixThread(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined4 uVar1;
+  
+  uVar1 = FUN_82c7e528();
+  if (DAT_83d7ce24 != 0) {
+    MyAssertHandler(0xffffffff820f1d90,0x65d,0,0xffffffff82000c0c,0xffffffff820f1edc);
+  }
+  DAT_83d7ce24 = uVar1;
+  DAT_83d7cdf0 = CreateThread((LPSECURITY_ATTRIBUTES)0x0,0,Sys_ThreadMain,(LPVOID)0xb,4,
+                              &DAT_83d7ce64);
+  if (DAT_83d7cdf0 == (HANDLE)0x0) {
+    MyAssertHandler(0xffffffff820f1d90,0xd8d,0,0xffffffff82000c0c,0xffffffff820f22a8);
+  }
+  SetThreadPriority(DAT_83d7cdf0,0xf);
+  XSetThreadProcessor(DAT_83d7cdf0,4);
+  Sys_ResumeThread(0xb);
+  return;
 }
 
 
@@ -1061,20 +1582,54 @@ bool Sys_IsMixThread(void)
   
   DVar1 = GetCurrentThreadId();
   if (DVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820f1d90,0x1bb,0,0xffffffff82000c0c,0xffffffff8202ff88);
   }
   return DAT_83d7ce64 == DVar1;
 }
 
 
-// 0827915E8  Sys_InitStreamPacketCallbackThreadData  (qcommon/threads.cpp:3571)
+// 0827915C8  Sys_ClearMixThread  (qcommon/threads.cpp:3496)
 
-void Sys_InitStreamPacketCallbackThreadData(void)
+void Sys_ClearMixThread(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  DAT_83d7cdf0 = 0;
+  DAT_83d7ce24 = 0;
+  return;
+}
+
+
+// 0827915E8  Sys_InitStreamPacketCallbackThreadData  (qcommon/threads.cpp:3571)
+
+undefined8 Sys_InitStreamPacketCallbackThreadData(void)
+
+{
+  char cVar2;
+  DWORD DVar1;
+  int *in_r13;
+  
   FUN_82c7e524();
+  cVar2 = Sys_IsMainThread();
+  if ((cVar2 != '\0') || (cVar2 = Sys_IsRenderThread(), cVar2 != '\0')) {
+    MyAssertHandler(0xffffffff820f1d90,0xdf4,0,0xffffffff82000c0c,0xffffffff820f2368);
+  }
+  DVar1 = GetCurrentThreadId();
+  if (DVar1 == 0) {
+    MyAssertHandler(0xffffffff820f1d90,0x1bb,0,0xffffffff82000c0c,0xffffffff8202ff88);
+  }
+  if (DAT_83d7ce60 == DVar1) {
+    MyAssertHandler(0xffffffff820f1d90,0xdf5,0,0xffffffff82000c0c,0xffffffff820f2318);
+  }
+  DVar1 = GetCurrentThreadId();
+  if (DVar1 == 0) {
+    MyAssertHandler(0xffffffff820f1d90,0x1bb,0,0xffffffff82000c0c,0xffffffff8202ff88);
+  }
+  DAT_83d7ce60 = DVar1;
+  Sys_InitThread(10);
+  if (*(undefined **)(*in_r13 + 0xdc) != &DAT_83d7cf10) {
+    MyAssertHandler(0xffffffff820f1d90,0xdfa,0,0xffffffff82000c0c,0xffffffff820f22d0);
+  }
+  return 1;
 }
 
 
@@ -1091,7 +1646,7 @@ int Sys_StreamSleep(void)
   
   BVar1 = FUN_82c7e518();
   bVar3 = false;
-  while( true ) {
+  do {
     iVar4 = 0;
     do {
       iVar5 = (DAT_83d7cf40 + 1 + iVar4) % 0xe;
@@ -1106,12 +1661,12 @@ int Sys_StreamSleep(void)
       iVar4 = iVar4 + 1;
     } while (iVar4 < 0xe);
     DVar2 = WaitForSingleObject(DAT_83d7cd98,0xffffffff);
-    if (DVar2 != 0) break;
+    if (DVar2 != 0) {
+      MyAssertHandler(0xffffffff820f1d90,0x1df,0,0xffffffff8209a5a8,0xffffffff820f1e14,DVar2);
+    }
     BVar1 = ResetEvent(DAT_83d7cd98);
     bVar3 = true;
-  }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff820f1d90,0x1df,0,0xffffffff8209a5a8,0xffffffff820f1e14,DVar2);
+  } while( true );
 }
 
 
@@ -1120,8 +1675,22 @@ int Sys_StreamSleep(void)
 void Sys_WaitForStream(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  DWORD DVar2;
+  undefined8 in_r13;
+  
+  iVar1 = FUN_82c7e528();
+  if (iVar1 != 0) {
+    memset(&DAT_83d7cd88,0,0xe);
+  }
+  SetEvent(DAT_83d7cd98);
+  while (DVar2 = WaitForSingleObject(DAT_83d7cd98,0), DVar2 == 0) {
+    if (*(int *)(*(int *)in_r13 + 0xe0) != 0) {
+      MyAssertHandler(0xffffffff820f1d90,0x1ae,0,0xffffffff82000c0c,0xffffffff820f1de0);
+    }
+    Sleep(1);
+  }
+  return;
 }
 
 
@@ -1133,14 +1702,13 @@ BOOL Sys_WakeStream(int param_1)
   HANDLE hEvent;
   BOOL BVar1;
   
-  hEvent = DAT_83d7cd98;
-  if ((-1 < param_1) && (param_1 < 0xe)) {
-    (&DAT_83d7cd88)[param_1] = 1;
-    BVar1 = SetEvent(hEvent);
-    return BVar1;
+  if ((param_1 < 0) || (0xd < param_1)) {
+    MyAssertHandler(0xffffffff820f1d90,0xe74,0,0xffffffff820f2398,0xffffffff820f23b0,param_1);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff820f1d90,0xe74,0,0xffffffff820f2398,0xffffffff820f23b0,param_1);
+  hEvent = DAT_83d7cd98;
+  (&DAT_83d7cd88)[param_1] = 1;
+  BVar1 = SetEvent(hEvent);
+  return BVar1;
 }
 
 
@@ -1153,7 +1721,6 @@ bool Sys_IsSndStreamPacketCallbackThread(void)
   
   DVar1 = GetCurrentThreadId();
   if (DVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820f1d90,0x1bb,0,0xffffffff82000c0c,0xffffffff8202ff88);
   }
   return DAT_83d7ce60 == DVar1;
@@ -1168,7 +1735,6 @@ bool Sys_SpawnCinematicsThread(undefined4 param_1)
   bool bVar1;
   
   if (DAT_83d7ce10 != 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820f1d90,0x65d,0,0xffffffff82000c0c,0xffffffff820f1edc);
   }
   DAT_83d7ce10 = param_1;
@@ -1222,8 +1788,21 @@ BOOL Sys_ResetServerAllowNetworkEvent(void)
 void Sys_SetServerNetworkCompletedEvent(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  DWORD DVar1;
+  
   FUN_82c7e528();
+  Sys_EnterCriticalSection(0x24);
+  DVar1 = GetCurrentThreadId();
+  if (DVar1 == 0) {
+    MyAssertHandler(0xffffffff820f1d90,0x1bb,0,0xffffffff82000c0c,0xffffffff8202ff88);
+  }
+  if ((DAT_83d7cd9c != DVar1) && (DAT_83d7cd9c != 0)) {
+    MyAssertHandler(0xffffffff820f1d90,0xf5f,0,0xffffffff82000c0c,0xffffffff820f23f0);
+  }
+  DAT_83d7cd9c = 0;
+  SetEvent(DAT_83d7cdb0);
+  Sys_LeaveCriticalSection(0x24);
+  return;
 }
 
 
@@ -1232,8 +1811,21 @@ void Sys_SetServerNetworkCompletedEvent(void)
 void Sys_ResetServerNetworkCompletedEvent(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  DWORD DVar1;
+  
   FUN_82c7e528();
+  Sys_EnterCriticalSection(0x24);
+  if (DAT_83d7cd9c != 0) {
+    MyAssertHandler(0xffffffff820f1d90,0xf70,0,0xffffffff82000c0c,0xffffffff820f2444);
+  }
+  DVar1 = GetCurrentThreadId();
+  if (DVar1 == 0) {
+    MyAssertHandler(0xffffffff820f1d90,0x1bb,0,0xffffffff82000c0c,0xffffffff8202ff88);
+  }
+  DAT_83d7cd9c = DVar1;
+  ResetEvent(DAT_83d7cdb0);
+  Sys_LeaveCriticalSection(0x24);
+  return;
 }
 
 
@@ -1246,7 +1838,6 @@ bool Sys_HaveSuspendedNetworkCompleteThread(void)
   
   DVar1 = GetCurrentThreadId();
   if (DVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820f1d90,0x1bb,0,0xffffffff82000c0c,0xffffffff8202ff88);
   }
   return DVar1 == DAT_83d7cd9c;
@@ -1263,12 +1854,10 @@ void Sys_WaitAllowServerNetworkLoop(void)
   
   cVar2 = Sys_IsServerThread();
   if (cVar2 == '\0') {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820f1d90,0xf82,0,0xffffffff82000c0c,0xffffffff820ba42c);
   }
   DVar1 = WaitForSingleObject(DAT_83d7cdb4,0xffffffff);
   if (DVar1 != 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820f1d90,0x1df,0,0xffffffff8209a5a8,0xffffffff820f1e14,DVar1);
   }
   return;
@@ -1285,12 +1874,10 @@ void Sys_WaitServerNetworkCompleted(void)
   
   cVar2 = Sys_IsMainThread();
   if (cVar2 == '\0') {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820f1d90,0xf89,0,0xffffffff82000c0c,0xffffffff8200649c);
   }
   DVar1 = WaitForSingleObject(DAT_83d7cdb0,0xffffffff);
   if (DVar1 != 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820f1d90,0x1df,0,0xffffffff8209a5a8,0xffffffff820f1e14,DVar1);
   }
   return;
@@ -1302,8 +1889,23 @@ void Sys_WaitServerNetworkCompleted(void)
 void Sys_SetDeviceOwner(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined4 uVar1;
+  DWORD DVar2;
+  int *in_r13;
+  
   FUN_82c7e528();
+  uVar1 = Sys_Milliseconds();
+  *(undefined4 *)(*in_r13 + 0xe8) = uVar1;
+  Sys_EnterCriticalSection(0x34);
+  if (DAT_83d7ce2c != 0) {
+    MyAssertHandler(0xffffffff820f1d90,0x1035,0,0xffffffff82000c0c,0xffffffff820f2460);
+  }
+  DVar2 = GetCurrentThreadId();
+  if (DVar2 == 0) {
+    MyAssertHandler(0xffffffff820f1d90,0x1bb,0,0xffffffff82000c0c,0xffffffff8202ff88);
+  }
+  DAT_83d7ce2c = DVar2;
+  return;
 }
 
 
@@ -1312,8 +1914,19 @@ void Sys_SetDeviceOwner(void)
 void Sys_ResetDeviceOwner(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  DWORD DVar1;
+  
   FUN_82c7e528();
+  DVar1 = GetCurrentThreadId();
+  if (DVar1 == 0) {
+    MyAssertHandler(0xffffffff820f1d90,0x1bb,0,0xffffffff82000c0c,0xffffffff8202ff88);
+  }
+  if (DAT_83d7ce2c != DVar1) {
+    MyAssertHandler(0xffffffff820f1d90,0x103c,0,0xffffffff82000c0c,0xffffffff820f2470);
+  }
+  DAT_83d7ce2c = 0;
+  Sys_LeaveCriticalSection(0x34);
+  return;
 }
 
 
@@ -1326,7 +1939,6 @@ bool Sys_HasDeviceOwnership(void)
   
   DVar1 = GetCurrentThreadId();
   if (DVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820f1d90,0x1bb,0,0xffffffff82000c0c,0xffffffff8202ff88);
   }
   return DVar1 == DAT_83d7ce2c;
@@ -1341,13 +1953,13 @@ void Sys_WaitFileRead(void)
   int iVar1;
   longlong lVar2;
   undefined8 in_r13;
+  DWORD dwMilliseconds;
   
   FUN_82c7e51c();
   if (DAT_83d7cd54 != 0) {
     iVar1 = *(int *)in_r13;
     do {
       if (*(int *)(iVar1 + 0xe0) != 0) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff820f1d90,0x1ae,0,0xffffffff82000c0c,0xffffffff820f1de0);
       }
       Sleep(1);
@@ -1355,22 +1967,18 @@ void Sys_WaitFileRead(void)
   }
   sync(1);
   lVar2 = Sys_Milliseconds();
-  lVar2 = (ulonglong)DAT_83d7cd50 - lVar2;
-  while( true ) {
-    if (99 < (lVar2 - 1U & 0xffffffff)) {
-      return;
-    }
-    if ((int)(DWORD)lVar2 < 1) break;
-    if (*(int *)(*(int *)in_r13 + 0xe0) != 0) {
-                    /* WARNING: Subroutine does not return */
+  for (lVar2 = (ulonglong)DAT_83d7cd50 - lVar2; (lVar2 - 1U & 0xffffffff) < 100;
+      lVar2 = (ulonglong)DAT_83d7cd50 - lVar2) {
+    dwMilliseconds = (DWORD)lVar2;
+    if (((0 < (int)dwMilliseconds) ||
+        (MyAssertHandler(0xffffffff820f1d90,0x10f9,0,0xffffffff820f24ac,0xffffffff820f249c,lVar2),
+        dwMilliseconds != 0)) && (*(int *)(*(int *)in_r13 + 0xe0) != 0)) {
       MyAssertHandler(0xffffffff820f1d90,0x1ae,0,0xffffffff82000c0c,0xffffffff820f1de0);
     }
-    Sleep((DWORD)lVar2);
+    Sleep(dwMilliseconds);
     lVar2 = Sys_Milliseconds();
-    lVar2 = (ulonglong)DAT_83d7cd50 - lVar2;
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff820f1d90,0x10f9,0,0xffffffff820f24ac,0xffffffff820f249c,lVar2);
+  return;
 }
 
 
@@ -1404,7 +2012,6 @@ void Sys_LockFileRead(void)
     iVar1 = *in_r13;
     do {
       if (*(int *)(iVar1 + 0xe0) != 0) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff820f1d90,0x1ae,0,0xffffffff82000c0c,0xffffffff820f1de0);
       }
       Sleep(1);
@@ -1437,7 +2044,6 @@ void Sys_UnlockFileRead(int param_1)
   int iVar1;
   
   if (DAT_83d7cd54 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820f1d90,&SUB_00001108,0,0xffffffff82000c0c,0xffffffff820f24c0);
   }
   iVar1 = Sys_Milliseconds();
@@ -1453,8 +2059,34 @@ void Sys_UnlockFileRead(int param_1)
 void Sys_EnterUIOwnership(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  DWORD DVar1;
+  ulonglong uVar2;
+  char in_RESERVE;
+  byte in_cr0;
+  
   FUN_82c7e528();
+  do {
+    uVar2 = (ulonglong)DAT_83d7cd4c;
+    if (in_RESERVE != '\0') {
+      DAT_83d7cd4c = storeWordConditionalIndexed(uVar2 + 1,0,0xffffffff83d7cd4c);
+      in_cr0 = 2;
+    }
+  } while (!(bool)(in_cr0 >> 1 & 1));
+  if ((int)(uVar2 + 1) == 1) {
+    if (DAT_83d7cd48 != 0) {
+      MyAssertHandler(0xffffffff820f1d90,0x111f,0,0xffffffff820f2520,0xffffffff820f2504,DAT_83d7cd48
+                     );
+    }
+    DAT_83d7cd48 = Sys_GetCurrentThreadId();
+  }
+  DVar1 = GetCurrentThreadId();
+  if (DVar1 == 0) {
+    MyAssertHandler(0xffffffff820f1d90,0x1bb,0,0xffffffff82000c0c,0xffffffff8202ff88);
+  }
+  if (DAT_83d7cd48 != DVar1) {
+    MyAssertHandler(0xffffffff820f1d90,0x1122,0,0xffffffff820f2520,0xffffffff820f24d0,DAT_83d7cd48);
+  }
+  return;
 }
 
 
@@ -1463,8 +2095,30 @@ void Sys_EnterUIOwnership(void)
 void Sys_LeaveUIOwnership(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  DWORD DVar1;
+  ulonglong uVar2;
+  char in_RESERVE;
+  byte in_cr0;
+  
   FUN_82c7e52c();
+  DVar1 = GetCurrentThreadId();
+  if (DVar1 == 0) {
+    MyAssertHandler(0xffffffff820f1d90,0x1bb,0,0xffffffff82000c0c,0xffffffff8202ff88);
+  }
+  if (DAT_83d7cd48 != DVar1) {
+    MyAssertHandler(0xffffffff820f1d90,0x112a,0,0xffffffff820f2520,0xffffffff820f24d0,DAT_83d7cd48);
+  }
+  do {
+    uVar2 = (ulonglong)DAT_83d7cd4c;
+    if (in_RESERVE != '\0') {
+      DAT_83d7cd4c = storeWordConditionalIndexed(uVar2 - 1,0,0xffffffff83d7cd4c);
+      in_cr0 = 2;
+    }
+  } while (!(bool)(in_cr0 >> 1 & 1));
+  if ((int)(uVar2 - 1) == 0) {
+    DAT_83d7cd48 = 0;
+  }
+  return;
 }
 
 
@@ -1488,8 +2142,9 @@ void Sys_SetUpdateScreenThread(void)
   
   DVar1 = GetCurrentThreadId();
   if (DVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820f1d90,0x1bb,0,0xffffffff82000c0c,0xffffffff8202ff88);
+    DAT_83d7cd44 = DVar1;
+    return;
   }
   DAT_83d7cd44 = DVar1;
   return;
@@ -1515,7 +2170,6 @@ bool Sys_IsUpdateScreenThread(void)
   
   DVar1 = GetCurrentThreadId();
   if (DVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820f1d90,0x1bb,0,0xffffffff82000c0c,0xffffffff8202ff88);
   }
   return DVar1 == DAT_83d7cd44;

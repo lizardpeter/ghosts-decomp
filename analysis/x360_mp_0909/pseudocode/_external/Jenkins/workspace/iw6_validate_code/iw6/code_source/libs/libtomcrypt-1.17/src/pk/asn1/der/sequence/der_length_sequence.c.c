@@ -2,10 +2,94 @@
 
 // 082C75F80  der_length_sequence  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtomcrypt-1.17/src/pk/asn1/der/sequence/der_length_sequence.c:29)
 
-void der_length_sequence(void)
+undefined8 der_length_sequence(undefined8 param_1,ulonglong param_2,int *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  undefined4 uVar1;
+  undefined4 *puVar2;
+  int iVar4;
+  undefined8 uVar3;
+  ulonglong uVar5;
+  undefined4 *puVar6;
+  uint uVar7;
+  int local_40 [16];
+  
+  iVar4 = FUN_82c7e524();
+  uVar7 = 0;
+  uVar5 = 0;
+  if ((param_2 & 0xffffffff) != 0) {
+    puVar6 = (undefined4 *)(iVar4 + 4);
+    do {
+      uVar1 = puVar6[1];
+      puVar2 = (undefined4 *)*puVar6;
+      if (puVar6[-1] == 0) break;
+      switch(puVar6[-1]) {
+      case 1:
+        uVar3 = der_length_boolean(local_40);
+        break;
+      case 2:
+        uVar3 = der_length_integer(puVar2,local_40);
+        break;
+      case 3:
+        uVar3 = der_length_short_integer(*puVar2,local_40);
+        break;
+      case 4:
+        uVar3 = der_length_bit_string(uVar1,local_40);
+        break;
+      case 5:
+        uVar3 = der_length_octet_string(uVar1,local_40);
+        break;
+      case 6:
+        uVar7 = uVar7 + 2;
+        goto LAB_82c760d4;
+      case 7:
+        uVar3 = der_length_object_identifier(puVar2,uVar1,local_40);
+        break;
+      case 8:
+        uVar3 = der_length_ia5_string(puVar2,uVar1,local_40);
+        break;
+      case 9:
+        uVar3 = der_length_printable_string(puVar2,uVar1,local_40);
+        break;
+      case 10:
+        uVar3 = der_length_utf8_string(puVar2,uVar1,local_40);
+        break;
+      case 0xb:
+        uVar3 = der_length_utctime(puVar2,local_40);
+        break;
+      default:
+        goto switchD_823be224_default;
+      case 0xd:
+      case 0xe:
+      case 0xf:
+        uVar3 = der_length_sequence(puVar2,uVar1,local_40);
+      }
+      if ((int)uVar3 != 0) {
+        return uVar3;
+      }
+      uVar7 = local_40[0] + uVar7;
+LAB_82c760d4:
+      uVar5 = uVar5 + 1;
+      puVar6 = puVar6 + 8;
+    } while ((uVar5 & 0xffffffff) < (param_2 & 0xffffffff));
+    if (0x7f < uVar7) {
+      if (uVar7 < 0x100) {
+        *param_3 = uVar7 + 3;
+        return 0;
+      }
+      if (uVar7 < 0x10000) {
+        *param_3 = uVar7 + 4;
+        return 0;
+      }
+      if (uVar7 < 0x1000000) {
+        *param_3 = uVar7 + 5;
+        return 0;
+      }
+switchD_823be224_default:
+      return 0x10;
+    }
+  }
+  *param_3 = uVar7 + 2;
+  return 0;
 }
 

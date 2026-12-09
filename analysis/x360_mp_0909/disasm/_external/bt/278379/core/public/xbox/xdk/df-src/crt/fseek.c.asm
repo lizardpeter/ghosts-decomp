@@ -3,7 +3,99 @@
 ; 082C83030  fseek  (<external>/bt/278379/core/public/xbox/xdk/df-src/crt/fseek.c:96)
   082C83030  7D8802A6             mfspr r12,LR
   082C83034  4BFFB4F5             bl 0x82c7e528
+  082C83038  3BE1FF80             subi r31,r1,0x80
+  082C8303C  9421FF80             stwu r1,-0x80(r1)
+  082C83040  7C7E1B78             or r30,r3,r3
+  082C83044  907F0094             stw r3,0x94(r31)
+  082C83048  7C9C2378             or r28,r4,r4
+  082C8304C  7CBD2B78             or r29,r5,r5
+  082C83050  3163FFFF             subic r11,r3,0x1
+  082C83054  7D6B1911             subfe. r11,r11,r3
+  082C83058  4082001C             bne 0x82c83074
+LAB_82c8305c:
+  082C8305C  480031DD             bl 0x82c86238
+  082C83060  39600016             li r11,0x16
+  082C83064  91630000             stw r11,0x0(r3)
+  082C83068  48007899             bl 0x82c8a900
+  082C8306C  3860FFFF             li r3,-0x1
+  082C83070  4800004C             b 0x82c830bc
+LAB_82c83074:
+  082C83074  2F1D0000             cmpwi cr6,r29,0x0
+  082C83078  419A0014             beq cr6,0x82c8308c
+  082C8307C  2F1D0001             cmpwi cr6,r29,0x1
+  082C83080  419A000C             beq cr6,0x82c8308c
+  082C83084  2F1D0002             cmpwi cr6,r29,0x2
+  082C83088  409AFFD4             bne cr6,0x82c8305c
+LAB_82c8308c:
+  082C8308C  7FC3F378             or r3,r30,r30
+  082C83090  4BFFCA11             bl 0x82c7faa0
+  082C83094  7D084378             or r8,r8,r8
+  082C83098  7FA5EB78             or r5,r29,r29
+  082C8309C  7F84E378             or r4,r28,r28
+  082C830A0  7FC3F378             or r3,r30,r30
+  082C830A4  4BFFFEBD             bl 0x82c82f60
+  082C830A8  907F0050             stw r3,0x50(r31)
+  082C830AC  7D084378             or r8,r8,r8
+  082C830B0  399F0080             addi r12,r31,0x80
+  082C830B4  48000031             bl 0x82c830e4
+  082C830B8  807F0050             lwz r3,0x50(r31)
+LAB_82c830bc:
+  082C830BC  383F0080             addi r1,r31,0x80
+  082C830C0  4BFFB4B8             b 0x82c7e578
 
 ; 082C82F60  _fseek_nolock  (<external>/bt/278379/core/public/xbox/xdk/df-src/crt/fseek.c:136)
   082C82F60  7D8802A6             mfspr r12,LR
   082C82F64  4BFFB5C9             bl 0x82c7e52c
+  082C82F68  9421FF90             stwu r1,-0x70(r1)
+  082C82F6C  8163000C             lwz r11,0xc(r3)
+  082C82F70  7C7F1B78             or r31,r3,r3
+  082C82F74  7C9D2378             or r29,r4,r4
+  082C82F78  716A0083             andi. r10,r11,0x83
+  082C82F7C  7CBE2B78             or r30,r5,r5
+  082C82F80  2C0A0000             cmpwi r10,0x0
+  082C82F84  4082001C             bne 0x82c82fa0
+  082C82F88  480032B1             bl 0x82c86238
+  082C82F8C  7C6B1B78             or r11,r3,r3
+  082C82F90  39400016             li r10,0x16
+  082C82F94  3860FFFF             li r3,-0x1
+  082C82F98  914B0000             stw r10,0x0(r11)
+  082C82F9C  48000084             b 0x82c83020
+LAB_82c82fa0:
+  082C82FA0  556B0734             rlwinm r11,r11,0x0,0x1c,0x1a
+  082C82FA4  2F1E0001             cmpwi cr6,r30,0x1
+  082C82FA8  917F000C             stw r11,0xc(r31)
+  082C82FAC  409A0014             bne cr6,0x82c82fc0
+  082C82FB0  7FE3FB78             or r3,r31,r31
+  082C82FB4  4800016D             bl 0x82c83120
+  082C82FB8  7FA3EA14             add r29,r3,r29
+  082C82FBC  3BC00000             li r30,0x0
+LAB_82c82fc0:
+  082C82FC0  7FE3FB78             or r3,r31,r31
+  082C82FC4  48000B85             bl 0x82c83b48
+  082C82FC8  817F000C             lwz r11,0xc(r31)
+  082C82FCC  556A0631             rlwinm. r10,r11,0x0,0x18,0x18
+  082C82FD0  41820010             beq 0x82c82fe0
+  082C82FD4  556B003A             rlwinm r11,r11,0x0,0x0,0x1d
+  082C82FD8  917F000C             stw r11,0xc(r31)
+  082C82FDC  48000024             b 0x82c83000
+LAB_82c82fe0:
+  082C82FE0  556A07FF             rlwinm. r10,r11,0x0,0x1f,0x1f
+  082C82FE4  4182001C             beq 0x82c83000
+  082C82FE8  556A0739             rlwinm. r10,r11,0x0,0x1c,0x1c
+  082C82FEC  41820014             beq 0x82c83000
+  082C82FF0  556B056B             rlwinm. r11,r11,0x0,0x15,0x15
+  082C82FF4  4082000C             bne 0x82c83000
+  082C82FF8  39600200             li r11,0x200
+  082C82FFC  917F0018             stw r11,0x18(r31)
+LAB_82c83000:
+  082C83000  7FE3FB78             or r3,r31,r31
+  082C83004  48009575             bl 0x82c8c578
+  082C83008  7FA4EB78             or r4,r29,r29
+  082C8300C  7FC5F378             or r5,r30,r30
+  082C83010  4800C0B9             bl 0x82c8f0c8
+  082C83014  39630001             addi r11,r3,0x1
+  082C83018  316BFFFF             subic r11,r11,0x1
+  082C8301C  7C6B5910             subfe r3,r11,r11
+LAB_82c83020:
+  082C83020  38210070             addi r1,r1,0x70
+  082C83024  4BFFB558             b 0x82c7e57c

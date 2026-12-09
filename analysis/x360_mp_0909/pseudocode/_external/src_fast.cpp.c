@@ -507,11 +507,80 @@ void LEAPFX__CAudioSRC__CalcMaxOutputFrames(void)
 
 // 082C10B60  LEAPFX::CAudioSRC::Process  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/effects/src_fast.cpp:658)
 
-void LEAPFX__CAudioSRC__Process(void)
+int * LEAPFX__CAudioSRC__Process
+                (undefined8 param_1,undefined8 param_2,int *param_3,undefined8 param_4,int *param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  size_t _Size;
+  int *piVar2;
+  int *piVar3;
+  double dVar4;
+  float local_70 [4];
+  int local_60;
+  int local_5c;
+  float *local_58;
+  undefined4 local_54;
+  int local_50;
+  int local_4c;
+  int local_48;
+  int local_44;
+  undefined4 local_40;
+  undefined4 local_3c;
+  
+  piVar2 = (int *)FUN_82c7e528();
+  if (param_3[1] == 0) {
+    piVar3 = piVar2;
+    if (piVar2[0x1a] != 0) {
+      piVar3 = (int *)(**(code **)(*piVar2 + 0x1c))(piVar2);
+    }
+  }
+  else {
+    piVar3 = piVar2 + 10;
+    local_70[0] = (float)piVar2[0xe];
+    piVar2[10] = *param_3;
+    iVar1 = *param_5;
+    dVar4 = 1.0;
+    piVar2[0xb] = iVar1;
+    if (local_70[0] == 1.0) {
+      if (piVar2[0xf] == 7) {
+        piVar3 = (int *)XMemCpy(iVar1,*piVar3,piVar2[0x10] << 2);
+      }
+      else {
+        local_48 = piVar2[0x12];
+        local_60 = *piVar3;
+        local_58 = local_70;
+        local_70[0] = 1.0;
+        local_54 = 0;
+        local_40 = 0;
+        local_3c = 1;
+        local_5c = iVar1;
+        local_50 = piVar2[0xf];
+        local_4c = piVar2[0x10];
+        local_44 = local_48;
+        piVar3 = (int *)(*(code *)piVar2[0x15])(&local_60);
+      }
+      if (piVar2[0x11] != 0) {
+        memcpy((void *)piVar2[0xc],(void *)((piVar2[0x11] - piVar2[0x12]) * 4 + piVar2[0xb]),
+               piVar2[0x12] << 2);
+        _Size = piVar2[0x12] * 4;
+        piVar3 = memcpy((void *)(_Size + piVar2[0xc]),
+                        (void *)((piVar2[0x11] - piVar2[0x12]) * 4 + piVar2[0xb]),_Size);
+      }
+    }
+    else {
+      piVar3 = (int *)(*(code *)piVar2[0x14])(piVar3);
+      if (((double)(float)piVar2[0x17] == dVar4) && ((double)(float)piVar2[0x18] == dVar4)) {
+        piVar2[0x13] = 0;
+        piVar2[0xd] = 0;
+      }
+    }
+    piVar2[0x1a] = 1;
+  }
+  trapWord(6,(ulonglong)(uint)piVar2[0x12],0);
+  param_5[2] = (uint)piVar2[0x11] / (uint)piVar2[0x12];
+  param_5[1] = param_3[1];
+  return piVar3;
 }
 
 
@@ -538,8 +607,24 @@ undefined8 LEAPFX__CAudioSRC__IsOutputFormatSupported(void)
 void operator_delete(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  uint uVar1;
+  int *piVar2;
+  int iVar3;
+  int iVar4;
+  
+  iVar3 = FUN_82c7e524();
+  uVar1 = *(uint *)(iVar3 + -8);
+  iVar3 = iVar3 - *(int *)(iVar3 + -4);
+  iVar4 = *(int *)(*(int *)(iVar3 + -8) + 4) + -8;
+  RtlEnterCriticalSection(0xffffffff84da6d04);
+  piVar2 = *(int **)(iVar3 + -8);
+  trapWord(6,(ulonglong)(uint)piVar2[1],0);
+  piVar2[2] = 1 << ((uint)((iVar3 + -8) - *piVar2) / (uint)piVar2[1] & 0x3f) ^ piVar2[2];
+  RtlLeaveCriticalSection(0xffffffff84da6d04);
+  iVar3 = (uVar1 & 0x1fff) * 4;
+  DAT_84da6cc0 = DAT_84da6cc0 - iVar4;
+  *(int *)(&DAT_84da6cc4 + iVar3) = *(int *)(&DAT_84da6cc4 + iVar3) - iVar4;
+  return;
 }
 
 

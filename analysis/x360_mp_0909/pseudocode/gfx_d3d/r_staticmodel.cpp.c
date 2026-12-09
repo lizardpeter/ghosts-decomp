@@ -20,11 +20,51 @@ undefined8 R_StaticModelGetMemoryUsageInst(void)
 
 // 082ACBE20  R_StaticModelGetMemoryUsage  (gfx_d3d/r_staticmodel.cpp:32)
 
-void R_StaticModelGetMemoryUsage(void)
+longlong R_StaticModelGetMemoryUsage(undefined8 param_1,int *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  int iVar2;
+  longlong lVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  int iVar7;
+  int iVar8;
+  
+  iVar2 = FUN_82c7e52c();
+  *param_2 = 0;
+  lVar3 = 0;
+  if (DAT_84aefcf4 == 0) {
+    lVar3 = 0;
+  }
+  else {
+    iVar7 = 0;
+    if (0 < *(int *)(DAT_84aefcf4 + 0x38)) {
+      iVar8 = 0;
+      iVar6 = DAT_84aefcf4;
+      do {
+        iVar4 = 0;
+        iVar1 = *(int *)(*(int *)(iVar6 + 0x4c) + iVar8);
+        if (*(short *)(iVar1 + 0x1e) != 0) {
+          iVar5 = 0;
+          do {
+            if (*(int *)((uint)*(ushort *)(*(int *)(iVar1 + 0x20) + iVar5) * 0x58 +
+                         *(int *)(iVar6 + 0x44c) + 0x1c) == iVar2) {
+              lVar3 = lVar3 + 0x58;
+              *param_2 = *param_2 + 1;
+              iVar6 = DAT_84aefcf4;
+            }
+            iVar4 = iVar4 + 1;
+            iVar5 = iVar5 + 2;
+          } while (iVar4 < (int)(uint)*(ushort *)(iVar1 + 0x1e));
+        }
+        iVar7 = iVar7 + 1;
+        iVar8 = iVar8 + 4;
+      } while (iVar7 < *(int *)(iVar6 + 0x38));
+    }
+  }
+  return lVar3;
 }
 
 
@@ -33,7 +73,50 @@ void R_StaticModelGetMemoryUsage(void)
 void R_ResetStaticModelCullDist(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  char cVar1;
+  uint uVar2;
+  int iVar3;
+  int iVar4;
+  double dVar5;
+  double dVar6;
+  double dVar7;
+  double dVar8;
+  double dVar9;
+  double dVar10;
+  undefined2 uStack_5a;
+  
   FUN_82c7e524();
+  cVar1 = FUN_82c7e988();
+  if ((DAT_84ae7940 != (uint *)0x0) && (uVar2 = 0, *DAT_84ae7940 != 0)) {
+    iVar3 = 0;
+    dVar9 = 1.0;
+    dVar10 = 65536.0;
+    dVar6 = 0.0;
+    do {
+      iVar4 = DAT_84ae7940[0x16] + iVar3;
+      dVar8 = (double)*(float *)(iVar4 + 0x18);
+      dVar7 = dVar6;
+      if (cVar1 == '\0') {
+        dVar6 = (double)XModelGetLodOutDist(*(undefined4 *)(iVar4 + 0x1c));
+        dVar5 = (double)(float)(dVar6 * dVar8);
+        dVar8 = dVar10;
+        if ((float)(dVar5 - dVar10) < 0.0) {
+          dVar8 = dVar5;
+        }
+        dVar6 = dVar9;
+        if ((float)(dVar9 - dVar5) < 0.0) {
+          dVar6 = dVar8;
+        }
+      }
+      dVar6 = ceil(dVar6);
+      uStack_5a = (undefined2)(longlong)dVar6;
+      *(undefined2 *)(iVar4 + 0x4e) = uStack_5a;
+      uVar2 = uVar2 + 1;
+      iVar3 = iVar3 + 0x58;
+      dVar6 = dVar7;
+    } while (uVar2 < *DAT_84ae7940);
+  }
+  FUN_82c7e9d4();
+  return;
 }
 

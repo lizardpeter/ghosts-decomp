@@ -45,7 +45,6 @@ void Profile_Init(void)
   ppuVar7 = &PTR_DAT_82e01608;
   do {
     if (*ppuVar7 == (undefined *)0x0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82205660,0x186,0,0xffffffff82205630,0xffffffff82205590,*ppuVar8);
     }
     pcVar4 = *ppuVar7;
@@ -59,7 +58,6 @@ void Profile_Init(void)
     } while (cVar1 == cVar2);
     if (cVar1 != cVar2) {
       uVar3 = va(0xffffffff822056b4);
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82205660,0x187,0,0xffffffff82001044,0xffffffff822055c8,uVar3);
     }
     iVar6 = iVar6 + 1;
@@ -71,7 +69,6 @@ void Profile_Init(void)
   ppuVar7 = &PTR_s_default_82e01450;
   do {
     if (*ppuVar7 == (undefined *)0x0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82205660,0x18c,0,0xffffffff82205560,0xffffffff822054bc,*ppuVar8);
     }
     pcVar4 = *ppuVar7;
@@ -85,7 +82,6 @@ void Profile_Init(void)
     } while (cVar1 == cVar2);
     if (cVar1 != cVar2) {
       uVar3 = va(0xffffffff822056b4);
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82205660,0x18d,0,0xffffffff82001044,0xffffffff822054f8,uVar3);
     }
     iVar6 = iVar6 + 1;
@@ -112,18 +108,75 @@ void Profile_Init(void)
 void Profile_InitContext(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  ulonglong uVar1;
+  ulonglong uVar2;
+  int iVar3;
+  undefined4 *puVar4;
+  longlong lVar5;
+  ulonglong uVar6;
+  double dVar7;
+  
+  iVar3 = FUN_82c7e524();
+  iVar3 = iVar3 * 0x5014;
+  Sys_SetValue(0,&DAT_8457ee28 + iVar3);
+  *(undefined **)(&DAT_8457ee50 + iVar3) = &DAT_8457ee28 + iVar3;
+  *(undefined **)(&DAT_8457f250 + iVar3) = &DAT_8457ee50 + iVar3;
+  *(undefined4 *)(&DAT_84583d2c + iVar3) = 0;
+  *(undefined4 *)(&DAT_84583d30 + iVar3) = 0;
+  *(undefined4 *)(&DAT_84583e34 + iVar3) = 0;
+  *(undefined4 *)(&DAT_84583e38 + iVar3) = 0;
+  Profile_Begin(0);
+  Profile_EndInternal(0);
+  *(undefined4 *)(&DAT_8457f268 + iVar3) = 0;
+  *(undefined4 *)(&DAT_8457ee3c + iVar3) = 0;
+  *(undefined4 *)(&DAT_8457ee40 + iVar3) = 0;
+  lVar5 = 1000;
+  uVar6 = 0;
+  do {
+    uVar1 = TBLr;
+    Profile_Begin(0);
+    Profile_EndInternal(0);
+    uVar2 = TBLr;
+    lVar5 = lVar5 + -1;
+    uVar6 = ((uVar2 & 0xffffffff) - (uVar1 & 0xffffffff)) + uVar6;
+  } while (lVar5 != 0);
+  *(int *)(&DAT_84583d30 + iVar3) = (int)((uVar6 & 0xffffffff) / 1000);
+  *(uint *)(&DAT_84583d2c + iVar3) = *(uint *)(&DAT_8457f268 + iVar3) / 1000;
+  dVar7 = (double)__u64tod(1);
+  puVar4 = (undefined4 *)(iVar3 + -0x7ba80dd4);
+  lVar5 = 0x1df;
+  *(float *)(&DAT_84583e38 + iVar3) = (float)(DAT_8469c098 * dVar7);
+  do {
+    puVar4 = puVar4 + 10;
+    *puVar4 = 0xffffffff;
+    lVar5 = lVar5 + -1;
+  } while (lVar5 != 0);
+  return;
 }
 
 
 // 08293A9F0  Profile_GetProbeIndexFromName  (universal/profile.cpp:485)
 
-void Profile_GetProbeIndexFromName(void)
+ulonglong Profile_GetProbeIndexFromName(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined8 uVar1;
+  int iVar2;
+  ulonglong uVar3;
+  undefined **ppuVar4;
+  
+  uVar1 = FUN_82c7e52c();
+  uVar3 = 1;
+  ppuVar4 = &PTR_s_Probe1_82e00554;
+  do {
+    iVar2 = I_stricmp(*ppuVar4,uVar1);
+    if (iVar2 == 0) {
+      return uVar3;
+    }
+    uVar3 = uVar3 + 1;
+    ppuVar4 = ppuVar4 + 1;
+  } while ((uVar3 & 0xffffffff) < 0x1df);
+  return 0;
 }
 
 
@@ -196,7 +249,6 @@ void Profile_ResetCounters(void)
       puVar5 = &DAT_8457e284;
       do {
         if (0xff < uVar6) {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff82205660,0x23e,0,0xffffffff82205bb8,uVar6,0x100);
         }
         uVar4 = Profile_EndInternal(0);
@@ -226,11 +278,42 @@ void Profile_ResetCounters(void)
 
 // 08293AA88  Profile_ResetScriptCounters  (universal/profile.cpp:598)
 
-void Profile_ResetScriptCounters(void)
+void * Profile_ResetScriptCounters(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  char cVar1;
+  float *pfVar2;
+  float *pfVar3;
+  int iVar4;
+  void *pvVar5;
+  float *pfVar6;
+  float *pfVar7;
+  double dVar8;
+  
   FUN_82c7e524();
+  pfVar7 = (float *)0x845c069c;
+  pfVar6 = (float *)&DAT_845c03a8;
+  cVar1 = *(char *)(DAT_84a7d858 + 0x10);
+  dVar8 = 0.0;
+  do {
+    pfVar7[-0x5f] = *pfVar6;
+    if ((cVar1 == '\0') || (dVar8 < (double)(uint)pfVar7[-0x5f])) {
+      pfVar7[-0x3f] =
+           (float)((((ulonglong)(uint)pfVar7[-0x3f] & 0x3fffffff) * 4 +
+                    (ulonglong)(uint)pfVar7[-0x5f] & 0xffffffff) / 5);
+    }
+    if ((uint)pfVar7[-0x1f] < (uint)pfVar7[-0x5f]) {
+      pfVar7[-0x1f] = pfVar7[-0x5f];
+    }
+    iVar4 = Sys_GetValue(0);
+    pfVar2 = pfVar7 + 1;
+    pfVar3 = pfVar7 + -0x5f;
+    pfVar6 = pfVar6 + 3;
+    pfVar7 = pfVar7 + 1;
+    *pfVar7 = (float)(uint)*pfVar3 * *(float *)(iVar4 + 0x5010) + *pfVar2;
+  } while ((int)pfVar6 < -0x7ba3fad8);
+  pvVar5 = memset(&DAT_845c03a0,0,0x180);
+  return pvVar5;
 }
 
 
@@ -281,10 +364,50 @@ undefined4 Profile_GetEnumParity(uint param_1)
 
 {
   if (0x1de < param_1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82205660,0x28d,0,0xffffffff822056c0,param_1,0x1df);
   }
   return *(undefined4 *)(&DAT_8457e68c + (&DAT_82e00cd0)[param_1] * 4);
+}
+
+
+// 08293ACA8  Profile_MissingEnd  (universal/profile.cpp:660)
+
+undefined8 Profile_MissingEnd(void)
+
+{
+  int iVar2;
+  undefined8 uVar1;
+  ulonglong uVar3;
+  int *piVar4;
+  longlong lVar5;
+  undefined **ppuVar6;
+  
+  FUN_82c7e528();
+  iVar2 = Sys_GetValue(0);
+  uVar3 = 0;
+  ppuVar6 = &PTR_DAT_82e00550;
+  piVar4 = (int *)(iVar2 + 0x42c);
+  lVar5 = 0x1df;
+  do {
+    if (-1 < *piVar4) {
+      if ((uVar3 & 0xffffffff) == 0) {
+        uVar3 = ZEXT48(*ppuVar6);
+      }
+      else {
+        uVar3 = va(0xffffffff8220574c,uVar3,*ppuVar6);
+      }
+    }
+    lVar5 = lVar5 + -1;
+    piVar4 = piVar4 + 10;
+    ppuVar6 = ppuVar6 + 1;
+  } while (lVar5 != 0);
+  if ((uVar3 & 0xffffffff) == 0) {
+    uVar1 = 0xffffffff8220570c;
+  }
+  else {
+    uVar1 = va(0xffffffff82205730);
+  }
+  return uVar1;
 }
 
 
@@ -293,8 +416,26 @@ undefined4 Profile_GetEnumParity(uint param_1)
 void Profile_Unguard(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar2;
+  int iVar3;
+  undefined8 uVar1;
+  int iVar4;
+  
+  iVar2 = FUN_82c7e528();
+  iVar3 = Sys_GetValue(0);
+  if (*(int *)(iVar3 + 0x500c) < 1) {
+    MyAssertHandler(0xffffffff82205660,0x2b7,0,0xffffffff82000c0c,0xffffffff82205818);
+  }
+  iVar4 = *(int *)(iVar3 + 0x500c) + -1;
+  *(int *)(iVar3 + 0x500c) = iVar4;
+  if (*(int *)(iVar4 * 8 + iVar3 + 0x4f0c) != iVar2) {
+    MyAssertHandler(0xffffffff82205660,699,0,0xffffffff82000c0c,0xffffffff822057d8);
+  }
+  if (*(int *)((*(int *)(iVar3 + 0x500c) + 0x9e2) * 8 + iVar3) != *(int *)(iVar3 + 0x428)) {
+    uVar1 = Profile_MissingEnd();
+    MyAssertHandler(0xffffffff82205660,700,0,0xffffffff82205754,0xffffffff82205778,uVar1);
+  }
+  return;
 }
 
 
@@ -316,6 +457,89 @@ undefined8 Profile_GetScript(void)
 }
 
 
+// 08293BB30  Profile_BeginScripts  (universal/profile.cpp:732)
+
+void Profile_BeginScripts(undefined8 param_1,ulonglong param_2)
+
+{
+  undefined8 uVar1;
+  ulonglong uVar2;
+  char cVar3;
+  ulonglong uVar4;
+  int iVar5;
+  char cVar6;
+  int *piVar7;
+  char cVar8;
+  char local_80 [128];
+  
+  uVar4 = FUN_82c7e50c();
+  if ((uVar4 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82205660,0x2e1,0,0xffffffff82000c0c,0xffffffff82205c08);
+  }
+  cVar8 = '\0';
+  iVar5 = 0;
+  do {
+    cVar6 = (char)iVar5 + '\x01';
+    local_80[iVar5] = '\0';
+    iVar5 = (int)cVar6;
+  } while (cVar6 < ' ');
+  do {
+    if ((uVar4 & 1) == 0) {
+      if ((uVar4 & 0xe) != 0) goto LAB_8293bc2c;
+      uVar2 = uVar4 & 0xffffffff;
+      uVar4 = uVar2 >> 4;
+      cVar6 = cVar8 + '\x04';
+      if ((uVar4 & 0xff) == 0) {
+        uVar4 = uVar2 >> 0xc;
+        cVar6 = cVar8 + '\f';
+      }
+    }
+    else {
+      if ('\x1f' < cVar8) {
+        MyAssertHandler(0xffffffff82205b68,0x18a,0,0xffffffff82000c0c,0xffffffff821b8f04);
+      }
+      piVar7 = &DAT_845c03a0 + cVar8 * 3;
+      (&DAT_845c09a0)[cVar8] = 0xff;
+      if (*piVar7 == 0) {
+        uVar1 = TBLr;
+        (&DAT_845c03a4)[cVar8 * 3] = (int)uVar1;
+      }
+      *piVar7 = *piVar7 + 1;
+      local_80[cVar8] = '\x01';
+LAB_8293bc2c:
+      uVar4 = (uVar4 & 0xffffffff) >> 1;
+      cVar6 = cVar8 + '\x01';
+    }
+    cVar8 = cVar6;
+  } while (uVar4 != 0);
+  if ((param_2 & 0xffffffff) != 0) {
+    iVar5 = 0;
+    do {
+      cVar8 = (char)iVar5;
+      if (local_80[iVar5] != '\0') break;
+      cVar6 = (char)iVar5 + '\x01';
+      iVar5 = (int)cVar6;
+      cVar8 = -1;
+    } while (cVar6 < ' ');
+    cVar6 = cVar8;
+    cVar3 = cVar8 + '\x01';
+    if ((char)(cVar8 + '\x01') < ' ') {
+      do {
+        cVar6 = cVar3;
+        if ((local_80[cVar6] != '\0') && ((&DAT_845c09a0)[cVar6] == cVar8)) goto LAB_8293bd20;
+        cVar3 = cVar6 + '\x01';
+      } while ((char)(cVar6 + '\x01') < ' ');
+      *(char *)param_2 = cVar8;
+    }
+    else {
+LAB_8293bd20:
+      *(char *)param_2 = cVar6;
+    }
+  }
+  return;
+}
+
+
 // 08293BD30  Profile_EndScripts  (universal/profile.cpp:809)
 
 void Profile_EndScripts(void)
@@ -332,7 +556,6 @@ void Profile_EndScripts(void)
   
   uVar6 = FUN_82c7e51c();
   if ((uVar6 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82205660,0x32c,0,0xffffffff82000c0c,0xffffffff82205c08);
   }
   puVar8 = &DAT_845c03a0;
@@ -353,7 +576,6 @@ void Profile_EndScripts(void)
     else {
       uVar2 = TBLr;
       if (0x1f < iVar7) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff82205b68,0x19f,0,0xffffffff82000c0c,0xffffffff821b8f04);
       }
       uVar1 = *puVar8;
@@ -377,11 +599,37 @@ LAB_8293bde4:
 
 // 08293AE48  Profile_AddScriptName  (universal/profile.cpp:845)
 
-void Profile_AddScriptName(void)
+int Profile_AddScriptName(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  undefined8 uVar1;
+  int iVar2;
+  uint uVar3;
+  int iVar4;
+  char *pcVar5;
+  
+  uVar1 = FUN_82c7e520();
+  iVar4 = 0;
+  uVar3 = 0;
+  pcVar5 = &DAT_845c0720;
+  while( true ) {
+    iVar2 = I_strnicmp(uVar1,pcVar5,0x13);
+    if (iVar2 == 0) {
+      return iVar4;
+    }
+    if (*pcVar5 == '\0') break;
+    uVar3 = uVar3 + 0x14;
+    iVar4 = iVar4 + 1;
+    pcVar5 = pcVar5 + 0x14;
+    if (0x27f < uVar3) {
+      return -1;
+    }
+  }
+  I_strncpyz(pcVar5,uVar1,0x14);
+  (&DAT_845c05a0)[iVar4] = 0;
+  (&DAT_845c0620)[iVar4] = 0;
+  (&DAT_845c06a0)[iVar4] = 0;
+  return iVar4;
 }
 
 
@@ -404,7 +652,6 @@ undefined4 Profile_GetDisplayThread(void)
 
 {
   if (DAT_8457e284 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82205660,0x377,0,0xffffffff82000c0c,0xffffffff82205408);
   }
   return *(undefined4 *)(DAT_8457e284 + 0x10);
@@ -425,15 +672,14 @@ void Profile_Recover(void)
   iVar2 = FUN_82c7e51c();
   iVar3 = Sys_GetValue(0);
   if (*(int *)(iVar3 + 0x500c) < 1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82205660,0x3ad,0,0xffffffff82000c0c,0xffffffff82205818);
   }
   iVar4 = *(int *)(iVar3 + 0x500c);
   do {
     iVar1 = iVar4;
     if (iVar1 < 1) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82205660,0x3c0,0,0xffffffff822058bc);
+      return;
     }
     iVar4 = iVar1 + -1;
     *(int *)(iVar3 + 0x500c) = iVar4;
@@ -441,19 +687,16 @@ void Profile_Recover(void)
   if (*(int *)(iVar3 + 0x428) != *(int *)((iVar1 + 0x9e1) * 8 + iVar3)) {
     do {
       if (2 < *(uint *)**(undefined4 **)(iVar3 + 0x428)) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff82205660,0x3b6,0,0xffffffff82205838,
                         *(uint *)**(undefined4 **)(iVar3 + 0x428),3);
       }
       if (*(uint *)(iVar3 + 0x428) <= iVar3 + 0x28U) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff82205660,0x3b7,0,0xffffffff82000c0c,0xffffffff82000cec);
       }
       *(int *)**(undefined4 **)(iVar3 + 0x428) = *(int *)**(undefined4 **)(iVar3 + 0x428) + -1;
       uVar5 = *(int *)(iVar3 + 0x428) - 4;
       *(uint *)(iVar3 + 0x428) = uVar5;
       if (uVar5 < iVar3 + 0x28U) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff82205660,0x3ba,0,0xffffffff82000c0c,0xffffffff82000d20);
       }
     } while (*(int *)(iVar3 + 0x428) != *(int *)((*(int *)(iVar3 + 0x500c) + 0x9e2) * 8 + iVar3));
@@ -606,6 +849,18 @@ void Profile2_ServerUpdate(void)
     }
   }
   return;
+}
+
+
+// 08293B140  Profile2_Recover  (universal/profile.cpp:1160)
+
+void * Profile2_Recover(void)
+
+{
+  void *pvVar1;
+  
+  pvVar1 = memset(&DAT_845c0228,0,0x174);
+  return pvVar1;
 }
 
 

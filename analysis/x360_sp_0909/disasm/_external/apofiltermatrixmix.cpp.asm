@@ -446,6 +446,66 @@ LAB_82a2983c:
   082A29840  61EF0057             ori r15,r15,0x57
   082A29844  4BFFFFBC             b 0x82a29800
 
+; 082A29EE8  LEAPFX::CAudioFilterMatrixMix::CAudioFilterMatrixMix  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/effects/apofiltermatrixmix.cpp:131)
+  082A29EE8  7D8802A6             mfspr r12,LR
+  082A29EEC  9181FFF8             stw r12,-0x8(r1)
+  082A29EF0  FBE1FFF0             std r31,-0x10(r1)
+  082A29EF4  9421FFA0             stwu r1,-0x60(r1)
+  082A29EF8  3D6082C1             lis r11,-0x7d3f
+  082A29EFC  7C7F1B78             or r31,r3,r3
+  082A29F00  388B2E50             addi r4,r11,0x2e50
+  082A29F04  4BFEEB55             bl 0x82a18a58
+  082A29F08  3D408222             lis r10,-0x7dde
+  082A29F0C  3D208222             lis r9,-0x7dde
+  082A29F10  39600000             li r11,0x0
+  082A29F14  394A1F5C             addi r10,r10,0x1f5c
+  082A29F18  39291F48             addi r9,r9,0x1f48
+  082A29F1C  917F00B8             stw r11,0xb8(r31)
+  082A29F20  915F0000             stw r10,0x0(r31)
+  082A29F24  3D408484             lis r10,-0x7b7c
+  082A29F28  913F0020             stw r9,0x20(r31)
+  082A29F2C  917F00BC             stw r11,0xbc(r31)
+  082A29F30  386A9630             subi r3,r10,0x69d0
+  082A29F34  917F00C0             stw r11,0xc0(r31)
+  082A29F38  917F00C4             stw r11,0xc4(r31)
+  082A29F3C  917F00C8             stw r11,0xc8(r31)
+  082A29F40  917F00CC             stw r11,0xcc(r31)
+  082A29F44  917F00D0             stw r11,0xd0(r31)
+  082A29F48  917F00D4             stw r11,0xd4(r31)
+  082A29F4C  917F00D8             stw r11,0xd8(r31)
+  082A29F50  917F00DC             stw r11,0xdc(r31)
+  082A29F54  917F00E0             stw r11,0xe0(r31)
+  082A29F58  917F00E4             stw r11,0xe4(r31)
+  082A29F5C  917F00E8             stw r11,0xe8(r31)
+  082A29F60  917F00EC             stw r11,0xec(r31)
+  082A29F64  917F00F0             stw r11,0xf0(r31)
+  082A29F68  917F00F4             stw r11,0xf4(r31)
+  082A29F6C  917F00F8             stw r11,0xf8(r31)
+  082A29F70  917F00FC             stw r11,0xfc(r31)
+  082A29F74  917F0100             stw r11,0x100(r31)
+  082A29F78  917F0104             stw r11,0x104(r31)
+  082A29F7C  917F0108             stw r11,0x108(r31)
+  082A29F80  917F010C             stw r11,0x10c(r31)
+  082A29F84  4BFEA035             bl 0x82a13fb8
+  082A29F88  387F004C             addi r3,r31,0x4c
+  082A29F8C  38A00024             li r5,0x24
+  082A29F90  38800000             li r4,0x0
+  082A29F94  4806350D             bl 0x82a8d4a0
+  082A29F98  387F0024             addi r3,r31,0x24
+  082A29F9C  38A00028             li r5,0x28
+  082A29FA0  38800000             li r4,0x0
+  082A29FA4  480634FD             bl 0x82a8d4a0
+  082A29FA8  387F0070             addi r3,r31,0x70
+  082A29FAC  38A00048             li r5,0x48
+  082A29FB0  38800000             li r4,0x0
+  082A29FB4  480634ED             bl 0x82a8d4a0
+  082A29FB8  7FE3FB78             or r3,r31,r31
+  082A29FBC  38210060             addi r1,r1,0x60
+  082A29FC0  8181FFF8             lwz r12,-0x8(r1)
+  082A29FC4  7D8803A6             mtspr LR,r12
+  082A29FC8  EBE1FFF0             ld r31,-0x10(r1)
+  082A29FCC  4E800020             blr
+
 ; 082A29FF8  LEAPFX::CAudioFilterMatrixMix::~CAudioFilterMatrixMix  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/effects/apofiltermatrixmix.cpp:159)
   082A29FF8  7D8802A6             mfspr r12,LR
   082A29FFC  9181FFF8             stw r12,-0x8(r1)

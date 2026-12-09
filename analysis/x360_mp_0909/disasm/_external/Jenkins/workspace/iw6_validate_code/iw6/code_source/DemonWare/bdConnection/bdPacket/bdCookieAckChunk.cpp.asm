@@ -23,10 +23,111 @@
 ; 082CA4EA0  bdCookieAckChunk::serialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdPacket/bdCookieAckChunk.cpp:29)
   082CA4EA0  7D8802A6             mfspr r12,LR
   082CA4EA4  4BFD9685             bl 0x82c7e528
+  082CA4EA8  9421FF70             stwu r1,-0x90(r1)
+  082CA4EAC  3BA00000             li r29,0x0
+  082CA4EB0  7C7C1B78             or r28,r3,r3
+  082CA4EB4  93A10058             stw r29,0x58(r1)
+  082CA4EB8  7C9F2378             or r31,r4,r4
+  082CA4EBC  7CBE2B78             or r30,r5,r5
+  082CA4EC0  48001DA1             bl 0x82ca6c60
+  082CA4EC4  817C0010             lwz r11,0x10(r28)
+  082CA4EC8  90610058             stw r3,0x58(r1)
+  082CA4ECC  7C651B78             or r5,r3,r3
+  082CA4ED0  39000001             li r8,0x1
+  082CA4ED4  38E10050             addi r7,r1,0x50
+  082CA4ED8  38C10058             addi r6,r1,0x58
+  082CA4EDC  99610050             stb r11,0x50(r1)
+  082CA4EE0  7FC4F378             or r4,r30,r30
+  082CA4EE4  7FE3FB78             or r3,r31,r31
+  082CA4EE8  4BFAA069             bl 0x82c4ef50
+  082CA4EEC  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  082CA4EF0  B3A10052             sth r29,0x52(r1)
+  082CA4EF4  314BFFFF             subic r10,r11,0x1
+  082CA4EF8  7D6A5910             subfe r11,r10,r11
+  082CA4EFC  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  082CA4F00  41820044             beq 0x82ca4f44
+  082CA4F04  39200002             li r9,0x2
+  082CA4F08  7FABEB78             or r11,r29,r29
+  082CA4F0C  39410056             addi r10,r1,0x56
+  082CA4F10  7D2903A6             mtspr CTR,r9
+LAB_82ca4f14:
+  082CA4F14  39210052             addi r9,r1,0x52
+  082CA4F18  7D2B48AE             lbzx r9,r11,r9
+  082CA4F1C  396B0001             addi r11,r11,0x1
+  082CA4F20  9D2AFFFF             stbu r9,-0x1(r10)
+  082CA4F24  4200FFF0             bdnz 0x82ca4f14
+  082CA4F28  39000002             li r8,0x2
+  082CA4F2C  80A10058             lwz r5,0x58(r1)
+  082CA4F30  38E10054             addi r7,r1,0x54
+  082CA4F34  38C10058             addi r6,r1,0x58
+  082CA4F38  7FC4F378             or r4,r30,r30
+  082CA4F3C  7FE3FB78             or r3,r31,r31
+  082CA4F40  4BFAA011             bl 0x82c4ef50
+LAB_82ca4f44:
+  082CA4F44  80610058             lwz r3,0x58(r1)
+  082CA4F48  38210090             addi r1,r1,0x90
+  082CA4F4C  4BFD962C             b 0x82c7e578
 
 ; 082CA4F50  bdCookieAckChunk::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdPacket/bdCookieAckChunk.cpp:51)
   082CA4F50  7D8802A6             mfspr r12,LR
   082CA4F54  4BFD95D1             bl 0x82c7e524
+  082CA4F58  9421FF70             stwu r1,-0x90(r1)
+  082CA4F5C  81660000             lwz r11,0x0(r6)
+  082CA4F60  7CDB3378             or r27,r6,r6
+  082CA4F64  38C10054             addi r6,r1,0x54
+  082CA4F68  7C7F1B78             or r31,r3,r3
+  082CA4F6C  7C9E2378             or r30,r4,r4
+  082CA4F70  7CBD2B78             or r29,r5,r5
+  082CA4F74  91610054             stw r11,0x54(r1)
+  082CA4F78  48001D39             bl 0x82ca6cb0
+  082CA4F7C  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  082CA4F80  3B800000             li r28,0x0
+  082CA4F84  314BFFFF             subic r10,r11,0x1
+  082CA4F88  7D6A5910             subfe r11,r10,r11
+  082CA4F8C  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  082CA4F90  41820038             beq 0x82ca4fc8
+  082CA4F94  39000001             li r8,0x1
+  082CA4F98  80A10054             lwz r5,0x54(r1)
+  082CA4F9C  38E10050             addi r7,r1,0x50
+  082CA4FA0  38C10054             addi r6,r1,0x54
+  082CA4FA4  7FA4EB78             or r4,r29,r29
+  082CA4FA8  7FC3F378             or r3,r30,r30
+  082CA4FAC  4BFAA0AD             bl 0x82c4f058
+  082CA4FB0  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082CA4FB4  41820008             beq 0x82ca4fbc
+  082CA4FB8  8B810050             lbz r28,0x50(r1)
+LAB_82ca4fbc:
+  082CA4FBC  2B0B0000             cmplwi cr6,r11,0x0
+  082CA4FC0  39600001             li r11,0x1
+  082CA4FC4  409A0008             bne cr6,0x82ca4fcc
+LAB_82ca4fc8:
+  082CA4FC8  39600000             li r11,0x0
+LAB_82ca4fcc:
+  082CA4FCC  578A063E             rlwinm r10,r28,0x0,0x18,0x1f
+  082CA4FD0  39200000             li r9,0x0
+  082CA4FD4  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  082CA4FD8  915F0010             stw r10,0x10(r31)
+  082CA4FDC  B1210052             sth r9,0x52(r1)
+  082CA4FE0  41820028             beq 0x82ca5008
+  082CA4FE4  38E10052             addi r7,r1,0x52
+  082CA4FE8  80A10054             lwz r5,0x54(r1)
+  082CA4FEC  38C10054             addi r6,r1,0x54
+  082CA4FF0  7FA4EB78             or r4,r29,r29
+  082CA4FF4  7FC3F378             or r3,r30,r30
+  082CA4FF8  4BFA9E79             bl 0x82c4ee70
+  082CA4FFC  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082CA5000  39600001             li r11,0x1
+  082CA5004  40820008             bne 0x82ca500c
+LAB_82ca5008:
+  082CA5008  39600000             li r11,0x0
+LAB_82ca500c:
+  082CA500C  5563063F             rlwinm. r3,r11,0x0,0x18,0x1f
+  082CA5010  4182000C             beq 0x82ca501c
+  082CA5014  81610054             lwz r11,0x54(r1)
+  082CA5018  917B0000             stw r11,0x0(r27)
+LAB_82ca501c:
+  082CA501C  38210090             addi r1,r1,0x90
+  082CA5020  4BFD9554             b 0x82c7e574
 
 ; 082CA4E48  bdCookieAckChunk::`scalar_deleting_destructor'  (line unknown)
   082CA4E48  7D8802A6             mfspr r12,LR

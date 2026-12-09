@@ -5,8 +5,35 @@
 void Stream_Thread(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  ulonglong uVar1;
+  DWORD _Seed;
+  int iVar2;
+  
+  uVar1 = FUN_82a8cfd4();
+  if ((uVar1 & 0xffffffff) != 9) {
+    MyAssertHandler(0xffffffff821ad098,0x19,0,0xffffffff821ad064,uVar1,9);
+  }
+  _Seed = Sys_MillisecondsRaw();
+  srand(_Seed);
+  Sys_GetValue(2);
+  iVar2 = setjmp();
+  while (iVar2 != 0) {
+    Profile_Recover(1);
+    Sys_GetValue(2);
+    iVar2 = setjmp();
+  }
+  Profile_Guard(1);
+  do {
+    uVar1 = Sys_StreamSleep();
+    if (0xd < (uVar1 & 0xffffffff)) {
+      MyAssertHandler(0xffffffff821ad098,0x2a,0,0xffffffff821ad008,uVar1,0xe);
+    }
+    Sys_ProfBeginNamedEvent(0xffffffffffffffff,0xffffffff821ad04c);
+    Sys_EnterCriticalSection(10);
+    SND_ExecuteStreamRead(uVar1);
+    Sys_LeaveCriticalSection(10);
+    Sys_ProfEndNamedEvent();
+  } while( true );
 }
 
 
@@ -19,7 +46,6 @@ void Stream_Init(void)
   
   cVar1 = Sys_SpawnStreamThread(0xffffffff827e4bb0);
   if (cVar1 == '\0') {
-                    /* WARNING: Subroutine does not return */
     Sys_Error(0xffffffff821ad0ec);
   }
   return;

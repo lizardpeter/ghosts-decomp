@@ -281,6 +281,40 @@ LAB_82b72dd8:
 ; 082B72DE8  vpx_img_flip  (WebM_atvi_opt/vpx/vpx/src/vpx_image.c:236)
   082B72DE8  7D8802A6             mfspr r12,LR
   082B72DEC  4810B73D             bl 0x82c7e528
+  082B72DF0  81430010             lwz r10,0x10(r3)
+  082B72DF4  81230018             lwz r9,0x18(r3)
+  082B72DF8  396AFFFF             subi r11,r10,0x1
+  082B72DFC  83E3002C             lwz r31,0x2c(r3)
+  082B72E00  7D4A4C30             srw r10,r10,r9
+  082B72E04  83C30030             lwz r30,0x30(r3)
+  082B72E08  394AFFFF             subi r10,r10,0x1
+  082B72E0C  83A30034             lwz r29,0x34(r3)
+  082B72E10  8103001C             lwz r8,0x1c(r3)
+  082B72E14  7CFF59D6             mullw r7,r31,r11
+  082B72E18  83830038             lwz r28,0x38(r3)
+  082B72E1C  80C30020             lwz r6,0x20(r3)
+  082B72E20  80830024             lwz r4,0x24(r3)
+  082B72E24  81230028             lwz r9,0x28(r3)
+  082B72E28  7CBE51D6             mullw r5,r30,r10
+  082B72E2C  7D074214             add r8,r7,r8
+  082B72E30  7D5D51D6             mullw r10,r29,r10
+  082B72E34  9103001C             stw r8,0x1c(r3)
+  082B72E38  7D7C59D6             mullw r11,r28,r11
+  082B72E3C  7CC53214             add r6,r5,r6
+  082B72E40  7C8A2214             add r4,r10,r4
+  082B72E44  7CFF00D0             neg r7,r31
+  082B72E48  90C30020             stw r6,0x20(r3)
+  082B72E4C  7CBE00D0             neg r5,r30
+  082B72E50  90830024             stw r4,0x24(r3)
+  082B72E54  7D5D00D0             neg r10,r29
+  082B72E58  90E3002C             stw r7,0x2c(r3)
+  082B72E5C  7D2B4A14             add r9,r11,r9
+  082B72E60  90A30030             stw r5,0x30(r3)
+  082B72E64  7D1C00D0             neg r8,r28
+  082B72E68  91430034             stw r10,0x34(r3)
+  082B72E6C  91230028             stw r9,0x28(r3)
+  082B72E70  91030038             stw r8,0x38(r3)
+  082B72E74  4810B704             b 0x82c7e578
 
 ; 082B72E78  vpx_img_free  (WebM_atvi_opt/vpx/vpx/src/vpx_image.c:259)
   082B72E78  7D8802A6             mfspr r12,LR

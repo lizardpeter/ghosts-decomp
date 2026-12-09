@@ -3,6 +3,81 @@
 ; 082A18230  XAPOAllocateWaveFormatExtensibleCopy  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/xapo/source/base/xapobase.cpp:98)
   082A18230  7D8802A6             mfspr r12,LR
   082A18234  48074DA5             bl 0x82a8cfd8
+  082A18238  9421FF70             stwu r1,-0x90(r1)
+  082A1823C  A1630000             lhz r11,0x0(r3)
+  082A18240  7C7F1B78             or r31,r3,r3
+  082A18244  2B0B0165             cmplwi cr6,r11,0x165
+  082A18248  419A001C             beq cr6,0x82a18264
+  082A1824C  2B0B0001             cmplwi cr6,r11,0x1
+  082A18250  419A0014             beq cr6,0x82a18264
+  082A18254  A1630010             lhz r11,0x10(r3)
+  082A18258  3B8B0012             addi r28,r11,0x12
+  082A1825C  2B1C0028             cmplwi cr6,r28,0x28
+  082A18260  40980008             bge cr6,0x82a18268
+LAB_82a18264:
+  082A18264  3B800028             li r28,0x28
+LAB_82a18268:
+  082A18268  3C802097             lis r4,0x2097
+  082A1826C  7F83E378             or r3,r28,r28
+  082A18270  4BD82359             bl 0x8279a5c8
+  082A18274  7C7D1B79             or. r29,r3,r3
+  082A18278  418200C8             beq 0x82a18340
+  082A1827C  A17F0000             lhz r11,0x0(r31)
+  082A18280  2B0B0165             cmplwi cr6,r11,0x165
+  082A18284  409A000C             bne cr6,0x82a18290
+  082A18288  3BC00020             li r30,0x20
+  082A1828C  4800001C             b 0x82a182a8
+LAB_82a18290:
+  082A18290  2B0B0001             cmplwi cr6,r11,0x1
+  082A18294  409A000C             bne cr6,0x82a182a0
+  082A18298  3BC00010             li r30,0x10
+  082A1829C  4800000C             b 0x82a182a8
+LAB_82a182a0:
+  082A182A0  A17F0010             lhz r11,0x10(r31)
+  082A182A4  3BCB0012             addi r30,r11,0x12
+LAB_82a182a8:
+  082A182A8  7FC5F378             or r5,r30,r30
+  082A182AC  7FE4FB78             or r4,r31,r31
+  082A182B0  7FA3EB78             or r3,r29,r29
+  082A182B4  4807534D             bl 0x82a8d600
+  082A182B8  7CBEE050             subf r5,r30,r28
+  082A182BC  38800000             li r4,0x0
+  082A182C0  7C7EEA14             add r3,r30,r29
+  082A182C4  480751DD             bl 0x82a8d4a0
+  082A182C8  A17F0000             lhz r11,0x0(r31)
+  082A182CC  2B0BFFFE             cmplwi cr6,r11,0xfffe
+  082A182D0  419A0070             beq cr6,0x82a18340
+  082A182D4  A17F000E             lhz r11,0xe(r31)
+  082A182D8  38800001             li r4,0x1
+  082A182DC  7FE3FB78             or r3,r31,r31
+  082A182E0  B17D0012             sth r11,0x12(r29)
+  082A182E4  4BFFF02D             bl 0x82a17310
+  082A182E8  3D608222             lis r11,-0x7dde
+  082A182EC  39400016             li r10,0x16
+  082A182F0  907D0014             stw r3,0x14(r29)
+  082A182F4  392B1848             addi r9,r11,0x1848
+  082A182F8  3900FFFE             li r8,-0x2
+  082A182FC  B15D0010             sth r10,0x10(r29)
+  082A18300  39410050             addi r10,r1,0x50
+  082A18304  B11D0000             sth r8,0x0(r29)
+  082A18308  387D0018             addi r3,r29,0x18
+  082A1830C  816B1848             lwz r11,0x1848(r11)
+  082A18310  38810050             addi r4,r1,0x50
+  082A18314  80E90008             lwz r7,0x8(r9)
+  082A18318  38A00010             li r5,0x10
+  082A1831C  80C9000C             lwz r6,0xc(r9)
+  082A18320  81290004             lwz r9,0x4(r9)
+  082A18324  A11F0000             lhz r8,0x0(r31)
+  082A18328  90EA0008             stw r7,0x8(r10)
+  082A1832C  916A0000             stw r11,0x0(r10)
+  082A18330  912A0004             stw r9,0x4(r10)
+  082A18334  90CA000C             stw r6,0xc(r10)
+  082A18338  91010050             stw r8,0x50(r1)
+  082A1833C  480752C5             bl 0x82a8d600
+LAB_82a18340:
+  082A18340  7FA3EB78             or r3,r29,r29
+  082A18344  38210090             addi r1,r1,0x90
+  082A18348  48074CE0             b 0x82a8d028
 
 ; 082A17848  SetMixFromAngles  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/shared/channelmatrix.cpp:130)
   082A17848  7D8802A6             mfspr r12,LR
@@ -356,6 +431,17 @@ LAB_82a17d1c:
   082A17D1C  3C802097             lis r4,0x2097
   082A17D20  7E038378             or r3,r16,r16
   082A17D24  4BD816C5             bl 0x827993e8
+  082A17D28  3C802097             lis r4,0x2097
+  082A17D2C  7EA3AB78             or r3,r21,r21
+  082A17D30  4BD816B9             bl 0x827993e8
+  082A17D34  3C802097             lis r4,0x2097
+  082A17D38  7E639B78             or r3,r19,r19
+  082A17D3C  4BD816AD             bl 0x827993e8
+  082A17D40  7DE37B78             or r3,r15,r15
+  082A17D44  38210130             addi r1,r1,0x130
+  082A17D48  3981FF70             subi r12,r1,0x90
+  082A17D4C  4807572D             bl 0x82a8d478
+  082A17D50  480752A4             b 0x82a8cff4
 LAB_82a17d54:
   082A17D54  3DE08007             lis r15,-0x7ff9
   082A17D58  61EF0057             ori r15,r15,0x57
@@ -385,6 +471,8 @@ LAB_82a17d54:
   082A17224  419A0014             beq cr6,0x82a17238
   082A17228  3C802097             lis r4,0x2097
   082A1722C  4BD821BD             bl 0x827993e8
+  082A17230  39600000             li r11,0x0
+  082A17234  917F000C             stw r11,0xc(r31)
 LAB_82a17238:
   082A17238  38210060             addi r1,r1,0x60
   082A1723C  8181FFF8             lwz r12,-0x8(r1)
@@ -395,6 +483,28 @@ LAB_82a17238:
 ; 082A17250  CXAPOBase::GetRegistrationProperties  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/xapo/source/base/xapobase.cpp:215)
   082A17250  7D8802A6             mfspr r12,LR
   082A17254  48075D85             bl 0x82a8cfd8
+  082A17258  9421FF80             stwu r1,-0x80(r1)
+  082A1725C  7C7E1B78             or r30,r3,r3
+  082A17260  7C9D2378             or r29,r4,r4
+  082A17264  3C802097             lis r4,0x2097
+  082A17268  3860042C             li r3,0x42c
+  082A1726C  4BD8335D             bl 0x8279a5c8
+  082A17270  7C7F1B79             or. r31,r3,r3
+  082A17274  41820028             beq 0x82a1729c
+  082A17278  38A0042C             li r5,0x42c
+  082A1727C  809E0004             lwz r4,0x4(r30)
+  082A17280  7FE3FB78             or r3,r31,r31
+  082A17284  3B800000             li r28,0x0
+  082A17288  48076379             bl 0x82a8d600
+  082A1728C  93FD0000             stw r31,0x0(r29)
+LAB_82a17290:
+  082A17290  7F83E378             or r3,r28,r28
+  082A17294  38210080             addi r1,r1,0x80
+  082A17298  48075D90             b 0x82a8d028
+LAB_82a1729c:
+  082A1729C  3F808007             lis r28,-0x7ff9
+  082A172A0  639C000E             ori r28,r28,0xe
+  082A172A4  4BFFFFEC             b 0x82a17290
 
 ; 082A17D60  SetMixFromChannelMask  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/shared/channelmatrix.cpp:239)
   082A17D60  7D8802A6             mfspr r12,LR
@@ -738,6 +848,11 @@ LAB_82a181fc:
   082A181FC  3C802097             lis r4,0x2097
   082A18200  7F43D378             or r3,r26,r26
   082A18204  4BD811E5             bl 0x827993e8
+  082A18208  3C802097             lis r4,0x2097
+  082A1820C  7F23CB78             or r3,r25,r25
+  082A18210  4BD811D9             bl 0x827993e8
+  082A18214  7FE3FB78             or r3,r31,r31
+  082A18218  4800000C             b 0x82a18224
 LAB_82a1821c:
   082A1821C  3C608007             lis r3,-0x7ff9
   082A18220  60630057             ori r3,r3,0x57
@@ -749,6 +864,113 @@ LAB_82a18224:
 ; 082A18350  CXAPOBase::ValidateFormatDefault  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/xapo/source/base/xapobase.cpp:259)
   082A18350  7D8802A6             mfspr r12,LR
   082A18354  48074C85             bl 0x82a8cfd8
+  082A18358  9421FF70             stwu r1,-0x90(r1)
+  082A1835C  7C832378             or r3,r4,r4
+  082A18360  7C9F2378             or r31,r4,r4
+  082A18364  7CBD2B78             or r29,r5,r5
+  082A18368  3BC00000             li r30,0x0
+  082A1836C  4BFFF2C5             bl 0x82a17630
+  082A18370  2C030000             cmpwi r3,0x0
+  082A18374  40820010             bne 0x82a18384
+  082A18378  3FC08007             lis r30,-0x7ff9
+  082A1837C  63DE0057             ori r30,r30,0x57
+  082A18380  48000150             b 0x82a184d0
+LAB_82a18384:
+  082A18384  7FE3FB78             or r3,r31,r31
+  082A18388  4BFFEC41             bl 0x82a16fc8
+  082A1838C  546B043E             rlwinm r11,r3,0x0,0x10,0x1f
+  082A18390  3D408897             lis r10,-0x7769
+  082A18394  2B0B0003             cmplwi cr6,r11,0x3
+  082A18398  615C0001             ori r28,r10,0x1
+  082A1839C  419A006C             beq cr6,0x82a18408
+  082A183A0  7F9EE378             or r30,r28,r28
+  082A183A4  2F1D0000             cmpwi cr6,r29,0x0
+  082A183A8  419A0060             beq cr6,0x82a18408
+  082A183AC  A17F0000             lhz r11,0x0(r31)
+  082A183B0  2B0BFFFE             cmplwi cr6,r11,0xfffe
+  082A183B4  409A004C             bne cr6,0x82a18400
+  082A183B8  3D608222             lis r11,-0x7dde
+  082A183BC  39410050             addi r10,r1,0x50
+  082A183C0  392B1848             addi r9,r11,0x1848
+  082A183C4  39000003             li r8,0x3
+  082A183C8  387F0018             addi r3,r31,0x18
+  082A183CC  816B1848             lwz r11,0x1848(r11)
+  082A183D0  38810050             addi r4,r1,0x50
+  082A183D4  38A00010             li r5,0x10
+  082A183D8  80E90004             lwz r7,0x4(r9)
+  082A183DC  80C90008             lwz r6,0x8(r9)
+  082A183E0  8129000C             lwz r9,0xc(r9)
+  082A183E4  916A0000             stw r11,0x0(r10)
+  082A183E8  90EA0004             stw r7,0x4(r10)
+  082A183EC  90CA0008             stw r6,0x8(r10)
+  082A183F0  912A000C             stw r9,0xc(r10)
+  082A183F4  91010050             stw r8,0x50(r1)
+  082A183F8  48075209             bl 0x82a8d600
+  082A183FC  4800000C             b 0x82a18408
+LAB_82a18400:
+  082A18400  39600003             li r11,0x3
+  082A18404  B17F0000             sth r11,0x0(r31)
+LAB_82a18408:
+  082A18408  A17F0002             lhz r11,0x2(r31)
+  082A1840C  2B0B0001             cmplwi cr6,r11,0x1
+  082A18410  40980018             bge cr6,0x82a18428
+  082A18414  7F9EE378             or r30,r28,r28
+  082A18418  2F1D0000             cmpwi cr6,r29,0x0
+  082A1841C  419A0028             beq cr6,0x82a18444
+  082A18420  39600001             li r11,0x1
+  082A18424  4800001C             b 0x82a18440
+LAB_82a18428:
+  082A18428  2B0B0040             cmplwi cr6,r11,0x40
+  082A1842C  40990018             ble cr6,0x82a18444
+  082A18430  7F9EE378             or r30,r28,r28
+  082A18434  2F1D0000             cmpwi cr6,r29,0x0
+  082A18438  419A000C             beq cr6,0x82a18444
+  082A1843C  39600040             li r11,0x40
+LAB_82a18440:
+  082A18440  B17F0002             sth r11,0x2(r31)
+LAB_82a18444:
+  082A18444  817F0004             lwz r11,0x4(r31)
+  082A18448  2B0B03E8             cmplwi cr6,r11,0x3e8
+  082A1844C  4098001C             bge cr6,0x82a18468
+  082A18450  7F9EE378             or r30,r28,r28
+  082A18454  2F1D0000             cmpwi cr6,r29,0x0
+  082A18458  419A0030             beq cr6,0x82a18488
+  082A1845C  396003E8             li r11,0x3e8
+  082A18460  917F0004             stw r11,0x4(r31)
+  082A18464  48000024             b 0x82a18488
+LAB_82a18468:
+  082A18468  3D400003             lis r10,0x3
+  082A1846C  614A0D40             ori r10,r10,0xd40
+  082A18470  7F0B5040             cmplw cr6,r11,r10
+  082A18474  40990014             ble cr6,0x82a18488
+  082A18478  7F9EE378             or r30,r28,r28
+  082A1847C  2F1D0000             cmpwi cr6,r29,0x0
+  082A18480  419A0008             beq cr6,0x82a18488
+  082A18484  915F0004             stw r10,0x4(r31)
+LAB_82a18488:
+  082A18488  A15F000E             lhz r10,0xe(r31)
+  082A1848C  39600020             li r11,0x20
+  082A18490  2B0A0020             cmplwi cr6,r10,0x20
+  082A18494  419A0014             beq cr6,0x82a184a8
+  082A18498  7F9EE378             or r30,r28,r28
+  082A1849C  2F1D0000             cmpwi cr6,r29,0x0
+  082A184A0  419A0008             beq cr6,0x82a184a8
+  082A184A4  B17F000E             sth r11,0xe(r31)
+LAB_82a184a8:
+  082A184A8  A15F0000             lhz r10,0x0(r31)
+  082A184AC  2B0AFFFE             cmplwi cr6,r10,0xfffe
+  082A184B0  409A0020             bne cr6,0x82a184d0
+  082A184B4  A15F0012             lhz r10,0x12(r31)
+  082A184B8  2B0A0020             cmplwi cr6,r10,0x20
+  082A184BC  419A0014             beq cr6,0x82a184d0
+  082A184C0  7F9EE378             or r30,r28,r28
+  082A184C4  2F1D0000             cmpwi cr6,r29,0x0
+  082A184C8  419A0008             beq cr6,0x82a184d0
+  082A184CC  B17F0012             sth r11,0x12(r31)
+LAB_82a184d0:
+  082A184D0  7FC3F378             or r3,r30,r30
+  082A184D4  38210090             addi r1,r1,0x90
+  082A184D8  48074B50             b 0x82a8d028
 
 ; 082A184E0  CXAPOBase::ValidateFormatPair  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/xapo/source/base/xapobase.cpp:359)
   082A184E0  81630004             lwz r11,0x4(r3)
@@ -829,6 +1051,83 @@ LAB_82a185cc:
 ; 082A185F0  CXAPOBase::IsOutputFormatSupported  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/xapo/source/base/xapobase.cpp:472)
   082A185F0  7D8802A6             mfspr r12,LR
   082A185F4  480749DD             bl 0x82a8cfd0
+  082A185F8  9421FF70             stwu r1,-0x90(r1)
+  082A185FC  81630000             lwz r11,0x0(r3)
+  082A18600  7CBD2B78             or r29,r5,r5
+  082A18604  38A00000             li r5,0x0
+  082A18608  7C7E1B78             or r30,r3,r3
+  082A1860C  7C9B2378             or r27,r4,r4
+  082A18610  7CDA3378             or r26,r6,r6
+  082A18614  816B0034             lwz r11,0x34(r11)
+  082A18618  3B800000             li r28,0x0
+  082A1861C  7D6903A6             mtspr CTR,r11
+  082A18620  4E800421             bctrl
+  082A18624  7C7F1B79             or. r31,r3,r3
+  082A18628  40800010             bge 0x82a18638
+  082A1862C  3FE08007             lis r31,-0x7ff9
+  082A18630  63FF0057             ori r31,r31,0x57
+  082A18634  480000AC             b 0x82a186e0
+LAB_82a18638:
+  082A18638  7FA3EB78             or r3,r29,r29
+  082A1863C  4BFFEFF5             bl 0x82a17630
+  082A18640  2C030000             cmpwi r3,0x0
+  082A18644  4082000C             bne 0x82a18650
+  082A18648  3FE08007             lis r31,-0x7ff9
+  082A1864C  63FF0057             ori r31,r31,0x57
+LAB_82a18650:
+  082A18650  2F1F0000             cmpwi cr6,r31,0x0
+  082A18654  4198008C             blt cr6,0x82a186e0
+  082A18658  2B1A0000             cmplwi cr6,r26,0x0
+  082A1865C  419A0028             beq cr6,0x82a18684
+  082A18660  7FA3EB78             or r3,r29,r29
+  082A18664  4BFFFBCD             bl 0x82a18230
+  082A18668  3D608007             lis r11,-0x7ff9
+  082A1866C  3143FFFF             subic r10,r3,0x1
+  082A18670  616B000E             ori r11,r11,0xe
+  082A18674  7D4A5110             subfe r10,r10,r10
+  082A18678  7C7D1B78             or r29,r3,r3
+  082A1867C  3B800001             li r28,0x1
+  082A18680  7D5F5838             and r31,r10,r11
+LAB_82a18684:
+  082A18684  2F1F0000             cmpwi cr6,r31,0x0
+  082A18688  41980064             blt cr6,0x82a186ec
+  082A1868C  817E0000             lwz r11,0x0(r30)
+  082A18690  7F85E378             or r5,r28,r28
+  082A18694  7FA4EB78             or r4,r29,r29
+  082A18698  7FC3F378             or r3,r30,r30
+  082A1869C  816B0034             lwz r11,0x34(r11)
+  082A186A0  7D6903A6             mtspr CTR,r11
+  082A186A4  4E800421             bctrl
+  082A186A8  7C7F1B79             or. r31,r3,r3
+  082A186AC  41800040             blt 0x82a186ec
+  082A186B0  7F86E378             or r6,r28,r28
+  082A186B4  7FA5EB78             or r5,r29,r29
+  082A186B8  7F64DB78             or r4,r27,r27
+  082A186BC  7FC3F378             or r3,r30,r30
+  082A186C0  4BFFFE21             bl 0x82a184e0
+  082A186C4  7C7F1B79             or. r31,r3,r3
+  082A186C8  41800024             blt 0x82a186ec
+  082A186CC  2F1C0000             cmpwi cr6,r28,0x0
+  082A186D0  419A0010             beq cr6,0x82a186e0
+LAB_82a186d4:
+  082A186D4  3C802097             lis r4,0x2097
+  082A186D8  7FA3EB78             or r3,r29,r29
+  082A186DC  4BD80D0D             bl 0x827993e8
+LAB_82a186e0:
+  082A186E0  7FE3FB78             or r3,r31,r31
+  082A186E4  38210090             addi r1,r1,0x90
+  082A186E8  48074938             b 0x82a8d020
+LAB_82a186ec:
+  082A186EC  2F1C0000             cmpwi cr6,r28,0x0
+  082A186F0  419AFFF0             beq cr6,0x82a186e0
+  082A186F4  2B1D0000             cmplwi cr6,r29,0x0
+  082A186F8  419AFFE8             beq cr6,0x82a186e0
+  082A186FC  3D608897             lis r11,-0x7769
+  082A18700  616B0001             ori r11,r11,0x1
+  082A18704  7F1F5800             cmpw cr6,r31,r11
+  082A18708  409AFFCC             bne cr6,0x82a186d4
+  082A1870C  93BA0000             stw r29,0x0(r26)
+  082A18710  4BFFFFD0             b 0x82a186e0
 
 ; 082A16FC8  XAPOBaseWaveHlpNameSpace::TagFromWaveFormat  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/shared/wavehlp.cpp:535)
   082A16FC8  7D8802A6             mfspr r12,LR
@@ -967,6 +1266,7 @@ LAB_82a187c4:
   082A187CC  419A0010             beq cr6,0x82a187dc
   082A187D0  3C802097             lis r4,0x2097
   082A187D4  4BD80C15             bl 0x827993e8
+  082A187D8  935F000C             stw r26,0xc(r31)
 LAB_82a187dc:
   082A187DC  39600007             li r11,0x7
   082A187E0  935F0008             stw r26,0x8(r31)
@@ -1078,6 +1378,8 @@ LAB_82a1894c:
   082A18954  3C802097             lis r4,0x2097
   082A18958  807F000C             lwz r3,0xc(r31)
   082A1895C  4BD80A8D             bl 0x827993e8
+  082A18960  935F000C             stw r26,0xc(r31)
+  082A18964  92BF0014             stw r21,0x14(r31)
 LAB_82a18968:
   082A18968  80790000             lwz r3,0x0(r25)
   082A1896C  4BFFE65D             bl 0x82a16fc8
@@ -1217,6 +1519,7 @@ LAB_82a170b8:
   082A172D0  419A0010             beq cr6,0x82a172e0
   082A172D4  3C802097             lis r4,0x2097
   082A172D8  4BD82111             bl 0x827993e8
+  082A172DC  93DF000C             stw r30,0xc(r31)
 LAB_82a172e0:
   082A172E0  39600007             li r11,0x7
   082A172E4  93DF0008             stw r30,0x8(r31)

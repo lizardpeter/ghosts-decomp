@@ -45,6 +45,56 @@
 ; 082C40228  LEAPCORE::CBaseSWFilter::~CBaseSWFilter  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/baseswfilter.cpp:52)
   082C40228  7D8802A6             mfspr r12,LR
   082C4022C  4803E301             bl 0x82c7e52c
+  082C40230  9421FF90             stwu r1,-0x70(r1)
+  082C40234  7C7F1B78             or r31,r3,r3
+  082C40238  3D60822B             lis r11,-0x7dd5
+  082C4023C  3BA30008             addi r29,r3,0x8
+  082C40240  80630008             lwz r3,0x8(r3)
+  082C40244  396BB4E8             subi r11,r11,0x4b18
+  082C40248  2B030000             cmplwi cr6,r3,0x0
+  082C4024C  917F0000             stw r11,0x0(r31)
+  082C40250  419A0014             beq cr6,0x82c40264
+  082C40254  81630000             lwz r11,0x0(r3)
+  082C40258  816B0024             lwz r11,0x24(r11)
+  082C4025C  7D6903A6             mtspr CTR,r11
+  082C40260  4E800421             bctrl
+LAB_82c40264:
+  082C40264  817F0030             lwz r11,0x30(r31)
+  082C40268  2B0B0000             cmplwi cr6,r11,0x0
+  082C4026C  419A0020             beq cr6,0x82c4028c
+  082C40270  3BDF0010             addi r30,r31,0x10
+LAB_82c40274:
+  082C40274  7FC3F378             or r3,r30,r30
+  082C40278  4BFE0309             bl 0x82c20580
+  082C4027C  4BFFD0D5             bl 0x82c3d350
+  082C40280  817F0030             lwz r11,0x30(r31)
+  082C40284  2B0B0000             cmplwi cr6,r11,0x0
+  082C40288  409AFFEC             bne cr6,0x82c40274
+LAB_82c4028c:
+  082C4028C  817F0058             lwz r11,0x58(r31)
+  082C40290  2B0B0000             cmplwi cr6,r11,0x0
+  082C40294  419A0020             beq cr6,0x82c402b4
+  082C40298  3BDF0038             addi r30,r31,0x38
+LAB_82c4029c:
+  082C4029C  7FC3F378             or r3,r30,r30
+  082C402A0  4BFE02E1             bl 0x82c20580
+  082C402A4  4BFFD0AD             bl 0x82c3d350
+  082C402A8  817F0058             lwz r11,0x58(r31)
+  082C402AC  2B0B0000             cmplwi cr6,r11,0x0
+  082C402B0  409AFFEC             bne cr6,0x82c4029c
+LAB_82c402b4:
+  082C402B4  7FA3EB78             or r3,r29,r29
+  082C402B8  4BFFE2E1             bl 0x82c3e598
+  082C402BC  387F000C             addi r3,r31,0xc
+  082C402C0  4BFFE329             bl 0x82c3e5e8
+  082C402C4  39600000             li r11,0x0
+  082C402C8  387F0038             addi r3,r31,0x38
+  082C402CC  917F0000             stw r11,0x0(r31)
+  082C402D0  4BFE0501             bl 0x82c207d0
+  082C402D4  387F0010             addi r3,r31,0x10
+  082C402D8  4BFE04F9             bl 0x82c207d0
+  082C402DC  38210070             addi r1,r1,0x70
+  082C402E0  4803E29C             b 0x82c7e57c
 
 ; 082C400F0  LEAPCORE::CBaseSWFilter::Initialize  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/baseswfilter.cpp:95)
   082C400F0  7D8802A6             mfspr r12,LR
@@ -138,6 +188,41 @@ LAB_82c4016c:
 ; 082C40058  operator_delete  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/shared/memhlp.h:889)
   082C40058  7D8802A6             mfspr r12,LR
   082C4005C  4803E4C9             bl 0x82c7e524
+  082C40060  9421FF80             stwu r1,-0x80(r1)
+  082C40064  8163FFFC             lwz r11,-0x4(r3)
+  082C40068  3D4084DA             lis r10,-0x7b26
+  082C4006C  8363FFF8             lwz r27,-0x8(r3)
+  082C40070  7FCB1850             subf r30,r11,r3
+  082C40074  3BEA6CB0             addi r31,r10,0x6cb0
+  082C40078  3BBEFFF8             subi r29,r30,0x8
+  082C4007C  387F0054             addi r3,r31,0x54
+  082C40080  817EFFF8             lwz r11,-0x8(r30)
+  082C40084  816B0004             lwz r11,0x4(r11)
+  082C40088  3B8BFFF8             subi r28,r11,0x8
+  082C4008C  48079471             bl 0x82cb94fc
+  082C40090  815EFFF8             lwz r10,-0x8(r30)
+  082C40094  39600001             li r11,0x1
+  082C40098  387F0054             addi r3,r31,0x54
+  082C4009C  812A0000             lwz r9,0x0(r10)
+  082C400A0  810A0004             lwz r8,0x4(r10)
+  082C400A4  7D29E850             subf r9,r9,r29
+  082C400A8  80EA0008             lwz r7,0x8(r10)
+  082C400AC  0CC80000             twllei r8,0x0
+  082C400B0  7D294396             divwu r9,r9,r8
+  082C400B4  7D6B4830             slw r11,r11,r9
+  082C400B8  7D6B3A78             xor r11,r11,r7
+  082C400BC  916A0008             stw r11,0x8(r10)
+  082C400C0  4807942D             bl 0x82cb94ec
+  082C400C4  813F0010             lwz r9,0x10(r31)
+  082C400C8  576A147A             rlwinm r10,r27,0x2,0x11,0x1d
+  082C400CC  397F0014             addi r11,r31,0x14
+  082C400D0  7D3C4850             subf r9,r28,r9
+  082C400D4  913F0010             stw r9,0x10(r31)
+  082C400D8  7D2A582E             lwzx r9,r10,r11
+  082C400DC  7D3C4850             subf r9,r28,r9
+  082C400E0  7D2A592E             stwx r9,r10,r11
+  082C400E4  38210080             addi r1,r1,0x80
+  082C400E8  4803E48C             b 0x82c7e574
 
 ; 082C402E8  LEAPCORE::CBaseSWFilter::`scalar_deleting_destructor'  (line unknown)
   082C402E8  7D8802A6             mfspr r12,LR

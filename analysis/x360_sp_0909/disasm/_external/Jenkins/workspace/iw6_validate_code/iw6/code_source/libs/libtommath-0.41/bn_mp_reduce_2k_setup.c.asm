@@ -3,3 +3,44 @@
 ; 082A8C770  mp_reduce_2k_setup  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtommath-0.41/bn_mp_reduce_2k_setup.c:20)
   082A8C770  7D8802A6             mfspr r12,LR
   082A8C774  48000869             bl 0x82a8cfdc
+  082A8C778  9421FF80             stwu r1,-0x80(r1)
+  082A8C77C  7C7F1B78             or r31,r3,r3
+  082A8C780  38610050             addi r3,r1,0x50
+  082A8C784  7C9D2378             or r29,r4,r4
+  082A8C788  4BFF9CD1             bl 0x82a86458
+  082A8C78C  2F030000             cmpwi cr6,r3,0x0
+  082A8C790  409A0078             bne cr6,0x82a8c808
+  082A8C794  7FE3FB78             or r3,r31,r31
+  082A8C798  4BFFA081             bl 0x82a86818
+  082A8C79C  7C641B78             or r4,r3,r3
+  082A8C7A0  38610050             addi r3,r1,0x50
+  082A8C7A4  4BFFA14D             bl 0x82a868f0
+  082A8C7A8  7C7E1B78             or r30,r3,r3
+  082A8C7AC  2F030000             cmpwi cr6,r3,0x0
+  082A8C7B0  38610050             addi r3,r1,0x50
+  082A8C7B4  419A0014             beq cr6,0x82a8c7c8
+  082A8C7B8  4BFF9D29             bl 0x82a864e0
+  082A8C7BC  7FC3F378             or r3,r30,r30
+  082A8C7C0  38210080             addi r1,r1,0x80
+  082A8C7C4  48000868             b 0x82a8d02c
+LAB_82a8c7c8:
+  082A8C7C8  38A10050             addi r5,r1,0x50
+  082A8C7CC  7FE4FB78             or r4,r31,r31
+  082A8C7D0  4BFFC311             bl 0x82a88ae0
+  082A8C7D4  7C7F1B78             or r31,r3,r3
+  082A8C7D8  2F030000             cmpwi cr6,r3,0x0
+  082A8C7DC  38610050             addi r3,r1,0x50
+  082A8C7E0  419A0014             beq cr6,0x82a8c7f4
+  082A8C7E4  4BFF9CFD             bl 0x82a864e0
+  082A8C7E8  7FE3FB78             or r3,r31,r31
+  082A8C7EC  38210080             addi r1,r1,0x80
+  082A8C7F0  4800083C             b 0x82a8d02c
+LAB_82a8c7f4:
+  082A8C7F4  8161005C             lwz r11,0x5c(r1)
+  082A8C7F8  814B0000             lwz r10,0x0(r11)
+  082A8C7FC  915D0000             stw r10,0x0(r29)
+  082A8C800  4BFF9CE1             bl 0x82a864e0
+  082A8C804  38600000             li r3,0x0
+LAB_82a8c808:
+  082A8C808  38210080             addi r1,r1,0x80
+  082A8C80C  48000820             b 0x82a8d02c

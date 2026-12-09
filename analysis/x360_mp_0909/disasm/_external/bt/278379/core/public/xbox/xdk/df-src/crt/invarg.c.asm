@@ -36,3 +36,42 @@ LAB_82c8a92c:
 ; 082C8A938  _call_reportfault  (<external>/bt/278379/core/public/xbox/xdk/df-src/crt/invarg.c:139)
   082C8A938  7D8802A6             mfspr r12,LR
   082C8A93C  4BFF3BF1             bl 0x82c7e52c
+  082C8A940  9421F4F0             stwu r1,-0xb10(r1)
+  082C8A944  7C7F1B78             or r31,r3,r3
+  082C8A948  7C9E2378             or r30,r4,r4
+  082C8A94C  7CBD2B78             or r29,r5,r5
+  082C8A950  2F03FFFF             cmpwi cr6,r3,-0x1
+  082C8A954  419A0008             beq cr6,0x82c8a95c
+  082C8A958  4800ACC9             bl 0x82c95620
+LAB_82c8a95c:
+  082C8A95C  39600000             li r11,0x0
+  082C8A960  38A0004C             li r5,0x4c
+  082C8A964  38800000             li r4,0x0
+  082C8A968  91610060             stw r11,0x60(r1)
+  082C8A96C  38610064             addi r3,r1,0x64
+  082C8A970  4BFF4081             bl 0x82c7e9f0
+  082C8A974  39610060             addi r11,r1,0x60
+  082C8A978  394100B0             addi r10,r1,0xb0
+  082C8A97C  38A00A40             li r5,0xa40
+  082C8A980  91610050             stw r11,0x50(r1)
+  082C8A984  38800000             li r4,0x0
+  082C8A988  91410054             stw r10,0x54(r1)
+  082C8A98C  386100B0             addi r3,r1,0xb0
+  082C8A990  4BFF4061             bl 0x82c7e9f0
+  082C8A994  81610B08             lwz r11,0xb08(r1)
+  082C8A998  93C10060             stw r30,0x60(r1)
+  082C8A99C  38600000             li r3,0x0
+  082C8A9A0  93A10064             stw r29,0x64(r1)
+  082C8A9A4  9161006C             stw r11,0x6c(r1)
+  082C8A9A8  4BF53981             bl 0x82bde328
+  082C8A9AC  38610050             addi r3,r1,0x50
+  082C8A9B0  4BF53AC1             bl 0x82bde470
+  082C8A9B4  28030000             cmplwi r3,0x0
+  082C8A9B8  40820014             bne 0x82c8a9cc
+  082C8A9BC  2F1FFFFF             cmpwi cr6,r31,-0x1
+  082C8A9C0  419A000C             beq cr6,0x82c8a9cc
+  082C8A9C4  7FE3FB78             or r3,r31,r31
+  082C8A9C8  4800AC59             bl 0x82c95620
+LAB_82c8a9cc:
+  082C8A9CC  38210B10             addi r1,r1,0xb10
+  082C8A9D0  4BFF3BAC             b 0x82c7e57c

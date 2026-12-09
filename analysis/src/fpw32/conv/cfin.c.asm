@@ -3,3 +3,51 @@
 ; 082AA0440  _fltin2  (<external>/bt/278379/vctools/crt/src/fpw32/conv/cfin.c:46)
   082AA0440  7D8802A6             mfspr r12,LR
   082AA0444  4BFECB91             bl 0x82a8cfd4
+  082AA0448  9421FF60             stwu r1,-0xa0(r1)
+  082AA044C  7CAA2B78             or r10,r5,r5
+  082AA0450  7C7D1B78             or r29,r3,r3
+  082AA0454  7C9C2378             or r28,r4,r4
+  082AA0458  7C852378             or r5,r4,r4
+  082AA045C  3B600000             li r27,0x0
+  082AA0460  39200000             li r9,0x0
+  082AA0464  39000000             li r8,0x0
+  082AA0468  38E00000             li r7,0x0
+  082AA046C  38C00000             li r6,0x0
+  082AA0470  38810050             addi r4,r1,0x50
+  082AA0474  38610060             addi r3,r1,0x60
+  082AA0478  7F7EDB78             or r30,r27,r27
+  082AA047C  4800118D             bl 0x82aa1608
+  082AA0480  7C7F1B78             or r31,r3,r3
+  082AA0484  546B077B             rlwinm. r11,r3,0x0,0x1d,0x1d
+  082AA0488  41820014             beq 0x82aa049c
+  082AA048C  3BC00200             li r30,0x200
+  082AA0490  93610058             stw r27,0x58(r1)
+  082AA0494  9361005C             stw r27,0x5c(r1)
+  082AA0498  48000038             b 0x82aa04d0
+LAB_82aa049c:
+  082AA049C  38810058             addi r4,r1,0x58
+  082AA04A0  38610060             addi r3,r1,0x60
+  082AA04A4  48003ECD             bl 0x82aa4370
+  082AA04A8  57EB07BD             rlwinm. r11,r31,0x0,0x1e,0x1e
+  082AA04AC  4082000C             bne 0x82aa04b8
+  082AA04B0  2F030001             cmpwi cr6,r3,0x1
+  082AA04B4  409A0008             bne cr6,0x82aa04bc
+LAB_82aa04b8:
+  082AA04B8  3BC00080             li r30,0x80
+LAB_82aa04bc:
+  082AA04BC  57EB07FF             rlwinm. r11,r31,0x0,0x1f,0x1f
+  082AA04C0  4082000C             bne 0x82aa04cc
+  082AA04C4  2F030002             cmpwi cr6,r3,0x2
+  082AA04C8  409A0008             bne cr6,0x82aa04d0
+LAB_82aa04cc:
+  082AA04CC  63DE0100             ori r30,r30,0x100
+LAB_82aa04d0:
+  082AA04D0  81610050             lwz r11,0x50(r1)
+  082AA04D4  7FA3EB78             or r3,r29,r29
+  082AA04D8  E9410058             ld r10,0x58(r1)
+  082AA04DC  7D7C5850             subf r11,r28,r11
+  082AA04E0  93DD0000             stw r30,0x0(r29)
+  082AA04E4  917D0004             stw r11,0x4(r29)
+  082AA04E8  F95D0010             std r10,0x10(r29)
+  082AA04EC  382100A0             addi r1,r1,0xa0
+  082AA04F0  4BFECB34             b 0x82a8d024

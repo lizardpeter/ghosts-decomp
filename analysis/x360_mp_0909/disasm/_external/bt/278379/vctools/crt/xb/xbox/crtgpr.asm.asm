@@ -29,7 +29,7 @@ LAB_82c7e56c:
   082C7E56C  EB21FFC0             ld r25,-0x40(r1)
 default:
   082C7E570  EB41FFC8             ld r26,-0x38(r1)
-LAB_82c7e574:
+default:
   082C7E574  EB61FFD0             ld r27,-0x30(r1)
 LAB_82c7e578:
   082C7E578  EB81FFD8             ld r28,-0x28(r1)

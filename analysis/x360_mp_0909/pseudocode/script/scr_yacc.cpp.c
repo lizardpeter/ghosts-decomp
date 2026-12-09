@@ -94,11 +94,27 @@ undefined8 IntegerValue(undefined8 param_1)
 
 // 0827F4308  Scr_CreateFunctionCall1  (scr_yacc.txt:56)
 
-void Scr_CreateFunctionCall1(void)
+void Scr_CreateFunctionCall1
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  undefined8 uVar1;
+  undefined2 uVar4;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  
+  uVar1 = FUN_82c7e524();
+  uVar4 = SL_GetString_(uVar1,DAT_83fdcdb3,0xf);
+  uVar1 = node2(0x17,uVar4,param_4);
+  uVar1 = node2(0x15,uVar1,param_4);
+  uVar1 = node2(0x1d,uVar1,param_4);
+  uVar2 = node0(0);
+  uVar3 = node2_(param_2,param_3);
+  uVar2 = prepend_node(uVar3,uVar2);
+  uVar1 = node3(0x1a,uVar1,uVar2,param_4);
+  uVar1 = node1(0x16,uVar1);
+  node2(7,uVar1,param_4);
+  return;
 }
 
 
@@ -162,11 +178,18 @@ void Scr_ConvertVariableToExpression(undefined8 param_1,undefined8 param_2)
 
 // 0827F44E0  Scr_ConvertExpressionToPrimitiveExpression  (scr_yacc.txt:107)
 
-void Scr_ConvertExpressionToPrimitiveExpression(void)
+void Scr_ConvertExpressionToPrimitiveExpression(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined8 uVar1;
+  undefined8 uVar2;
+  
+  uVar1 = FUN_82c7e52c();
+  uVar2 = node0(0);
+  uVar1 = node2_(uVar1,param_2);
+  uVar1 = prepend_node(uVar1,uVar2);
+  node2(0x34,uVar1,param_2);
+  return;
 }
 
 
@@ -191,56 +214,55 @@ void Scr_CreateForEachStatement
   undefined1 auStack_b0 [176];
   
   uVar1 = FUN_82c7e504();
-  if (DAT_83d810c0 != 0) {
-    Com_sprintf(auStack_b0,0x40,0xffffffff821c5eb8,DAT_83fdcddc);
-    DAT_83fdcddc = DAT_83fdcddc + 1;
-    uVar8 = SL_GetString_(auStack_b0,DAT_83fdcdb3,0xf);
-    SL_AddRefToString(uVar8);
-    SL_AddRefToString(uVar8);
-    uVar2 = node2(5,uVar8,param_7);
-    uVar3 = node4(2,uVar2,param_3,param_7,param_7);
-    uVar4 = node2(0x14,uVar2,param_7);
-    uVar4 = node2(7,uVar4,param_7);
-    uVar5 = node1(8,uVar4);
-    uVar6 = Scr_CreateFunctionCall1(0xffffffff820fef68,uVar5,param_7,param_5);
-    uVar7 = node1(0x12,uVar1);
-    uVar6 = node4(2,uVar7,uVar6,param_5,param_5);
-    node0(0);
-    uVar7 = linked_list_end();
-    uVar3 = append_node(uVar7,uVar3);
-    uVar3 = append_node(uVar3,uVar6);
-    uVar3 = node3(0x32,uVar3,param_5,param_5);
-    uVar6 = node2(0x14,uVar1,param_6);
-    uVar6 = node2(7,uVar6,param_6);
-    uVar6 = node1(8,uVar6);
-    uVar7 = Scr_CreateFunctionCall1(0xffffffff8201391c,uVar6,param_6,param_5);
-    uVar7 = node1(0x47,uVar7);
-    uVar4 = Scr_CreateFunctionCall2(0xffffffff820fef58,uVar4,uVar6,param_7,param_6,param_5);
-    uVar1 = node4(2,uVar1,uVar4,param_5,param_5);
-    uVar4 = node0(0);
-    uVar5 = node2_(uVar5,param_7);
-    uVar4 = prepend_node(uVar5,uVar4);
-    uVar4 = node2(0x34,uVar4,param_7);
-    uVar4 = node4(0xf,uVar4,uVar6,param_7,param_6);
-    uVar4 = node2(0x14,uVar4,param_5);
-    uVar4 = node2(7,uVar4,param_5);
-    uVar4 = node4(2,param_2,uVar4,param_5,param_5);
-    node0(0);
-    uVar5 = linked_list_end();
-    uVar4 = append_node(uVar5,uVar4);
-    uVar4 = append_node(uVar4,param_4);
-    uVar4 = node3(0x32,uVar4,param_5,param_5);
-    uVar1 = node8(0x2e,uVar3,uVar7,uVar1,uVar4,param_5,param_5);
-    node0(0);
-    uVar3 = linked_list_end();
-    uVar1 = append_node(uVar3,uVar1);
-    uVar2 = node1(3,uVar2);
-    uVar1 = append_node(uVar1,uVar2);
-    node3(0x32,uVar1,param_5,param_5);
-    return;
+  if (DAT_83d810c0 == 0) {
+    MyAssertHandler(0xffffffff821c5ebc,0x87,0,0xffffffff82000c0c,0xffffffff821bae34);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff821c5ebc,0x87,0,0xffffffff82000c0c,0xffffffff821bae34);
+  Com_sprintf(auStack_b0,0x40,0xffffffff821c5eb8,DAT_83fdcddc);
+  DAT_83fdcddc = DAT_83fdcddc + 1;
+  uVar8 = SL_GetString_(auStack_b0,DAT_83fdcdb3,0xf);
+  SL_AddRefToString(uVar8);
+  SL_AddRefToString(uVar8);
+  uVar2 = node2(5,uVar8,param_7);
+  uVar3 = node4(2,uVar2,param_3,param_7,param_7);
+  uVar4 = node2(0x14,uVar2,param_7);
+  uVar4 = node2(7,uVar4,param_7);
+  uVar5 = node1(8,uVar4);
+  uVar6 = Scr_CreateFunctionCall1(0xffffffff820fef68,uVar5,param_7,param_5);
+  uVar7 = node1(0x12,uVar1);
+  uVar6 = node4(2,uVar7,uVar6,param_5,param_5);
+  node0(0);
+  uVar7 = linked_list_end();
+  uVar3 = append_node(uVar7,uVar3);
+  uVar3 = append_node(uVar3,uVar6);
+  uVar3 = node3(0x32,uVar3,param_5,param_5);
+  uVar6 = node2(0x14,uVar1,param_6);
+  uVar6 = node2(7,uVar6,param_6);
+  uVar6 = node1(8,uVar6);
+  uVar7 = Scr_CreateFunctionCall1(0xffffffff8201391c,uVar6,param_6,param_5);
+  uVar7 = node1(0x47,uVar7);
+  uVar4 = Scr_CreateFunctionCall2(0xffffffff820fef58,uVar4,uVar6,param_7,param_6,param_5);
+  uVar1 = node4(2,uVar1,uVar4,param_5,param_5);
+  uVar4 = node0(0);
+  uVar5 = node2_(uVar5,param_7);
+  uVar4 = prepend_node(uVar5,uVar4);
+  uVar4 = node2(0x34,uVar4,param_7);
+  uVar4 = node4(0xf,uVar4,uVar6,param_7,param_6);
+  uVar4 = node2(0x14,uVar4,param_5);
+  uVar4 = node2(7,uVar4,param_5);
+  uVar4 = node4(2,param_2,uVar4,param_5,param_5);
+  node0(0);
+  uVar5 = linked_list_end();
+  uVar4 = append_node(uVar5,uVar4);
+  uVar4 = append_node(uVar4,param_4);
+  uVar4 = node3(0x32,uVar4,param_5,param_5);
+  uVar1 = node8(0x2e,uVar3,uVar7,uVar1,uVar4,param_5,param_5);
+  node0(0);
+  uVar3 = linked_list_end();
+  uVar1 = append_node(uVar3,uVar1);
+  uVar2 = node1(3,uVar2);
+  uVar1 = append_node(uVar1,uVar2);
+  node3(0x32,uVar1,param_5,param_5);
+  return;
 }
 
 
@@ -260,23 +282,22 @@ void Scr_CreateForEachStatementNoKey
   undefined1 auStack_80 [128];
   
   uVar1 = FUN_82c7e51c();
-  if (DAT_83d810c0 != 0) {
-    Com_sprintf(auStack_80,0x40,0xffffffff821c5eb8,DAT_83fdcddc);
-    DAT_83fdcddc = DAT_83fdcddc + 1;
-    uVar4 = SL_GetString_(auStack_80,DAT_83fdcdb3,0xf);
-    SL_AddRefToString(uVar4);
-    uVar2 = node2(5,uVar4,param_5);
-    uVar1 = Scr_CreateForEachStatement(uVar2,uVar1,param_2,param_3,param_4,param_4,param_5);
-    node0(0);
-    uVar3 = linked_list_end();
-    uVar1 = append_node(uVar3,uVar1);
-    uVar2 = node1(3,uVar2);
-    uVar1 = append_node(uVar1,uVar2);
-    node3(0x32,uVar1,param_4,param_4);
-    return;
+  if (DAT_83d810c0 == 0) {
+    MyAssertHandler(0xffffffff821c5ebc,0xbf,0,0xffffffff82000c0c,0xffffffff821bae34);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff821c5ebc,0xbf,0,0xffffffff82000c0c,0xffffffff821bae34);
+  Com_sprintf(auStack_80,0x40,0xffffffff821c5eb8,DAT_83fdcddc);
+  DAT_83fdcddc = DAT_83fdcddc + 1;
+  uVar4 = SL_GetString_(auStack_80,DAT_83fdcdb3,0xf);
+  SL_AddRefToString(uVar4);
+  uVar2 = node2(5,uVar4,param_5);
+  uVar1 = Scr_CreateForEachStatement(uVar2,uVar1,param_2,param_3,param_4,param_4,param_5);
+  node0(0);
+  uVar3 = linked_list_end();
+  uVar1 = append_node(uVar3,uVar1);
+  uVar2 = node1(3,uVar2);
+  uVar1 = append_node(uVar1,uVar2);
+  node3(0x32,uVar1,param_4,param_4);
+  return;
 }
 
 
@@ -302,51 +323,50 @@ void Scr_CreateExtractArrayStatement
   undefined1 auStack_a0 [160];
   
   iVar8 = FUN_82c7e510();
-  if (DAT_83d810c0 != 0) {
-    Com_sprintf(auStack_a0,0x40,0xffffffff821c5eb8,DAT_83fdcddc);
-    DAT_83fdcddc = DAT_83fdcddc + 1;
-    uVar9 = SL_GetString_(auStack_a0,DAT_83fdcdb3,0xf);
-    SL_AddRefToString(uVar9);
-    uVar4 = node2(5,uVar9,param_4);
-    uVar5 = node4(2,uVar4,param_2,param_4,param_4);
-    node0(0);
-    uVar6 = linked_list_end();
-    uVar5 = append_node(uVar6,uVar5);
-    lVar10 = 0;
-    for (puVar1 = (undefined4 *)**(undefined4 **)(iVar8 + 4); puVar1 != (undefined4 *)0x0;
-        puVar1 = (undefined4 *)puVar1[1]) {
-      piVar2 = *(int **)*puVar1;
-      if (*piVar2 != 7) {
-        CompileError(param_3,0xffffffff821c5ecc);
-      }
-      piVar2 = (int *)piVar2[1];
-      if (*piVar2 != 0x14) {
-        CompileError(param_3,0xffffffff821c5ecc);
-      }
-      iVar8 = piVar2[1];
-      uVar3 = *(undefined4 *)(iVar8 + 8);
-      uVar6 = node2(9,lVar10,uVar3);
-      uVar6 = node2(7,uVar6,uVar3);
-      lVar10 = lVar10 + 1;
-      SL_AddRefToString(uVar9);
-      uVar7 = node2(0x14,uVar4,uVar3);
-      uVar6 = node4(0xf,uVar7,uVar6,uVar3,uVar3);
-      uVar6 = node2(0x14,uVar6,uVar3);
-      uVar6 = node2(7,uVar6,uVar3);
-      uVar6 = node4(2,iVar8,uVar6,uVar3,uVar3);
-      uVar5 = append_node(uVar5,uVar6);
-    }
-    uVar5 = node3(0x32,uVar5,param_3,param_3);
-    node0(0);
-    uVar6 = linked_list_end();
-    uVar5 = append_node(uVar6,uVar5);
-    uVar4 = node1(3,uVar4);
-    uVar5 = append_node(uVar5,uVar4);
-    node3(0x32,uVar5,param_3,param_3);
-    return;
+  if (DAT_83d810c0 == 0) {
+    MyAssertHandler(0xffffffff821c5ebc,0xe4,0,0xffffffff82000c0c,0xffffffff821bae34);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff821c5ebc,0xe4,0,0xffffffff82000c0c,0xffffffff821bae34);
+  Com_sprintf(auStack_a0,0x40,0xffffffff821c5eb8,DAT_83fdcddc);
+  DAT_83fdcddc = DAT_83fdcddc + 1;
+  uVar9 = SL_GetString_(auStack_a0,DAT_83fdcdb3,0xf);
+  SL_AddRefToString(uVar9);
+  uVar4 = node2(5,uVar9,param_4);
+  uVar5 = node4(2,uVar4,param_2,param_4,param_4);
+  node0(0);
+  uVar6 = linked_list_end();
+  uVar5 = append_node(uVar6,uVar5);
+  lVar10 = 0;
+  for (puVar1 = (undefined4 *)**(undefined4 **)(iVar8 + 4); puVar1 != (undefined4 *)0x0;
+      puVar1 = (undefined4 *)puVar1[1]) {
+    piVar2 = *(int **)*puVar1;
+    if (*piVar2 != 7) {
+      CompileError(param_3,0xffffffff821c5ecc);
+    }
+    piVar2 = (int *)piVar2[1];
+    if (*piVar2 != 0x14) {
+      CompileError(param_3,0xffffffff821c5ecc);
+    }
+    iVar8 = piVar2[1];
+    uVar3 = *(undefined4 *)(iVar8 + 8);
+    uVar6 = node2(9,lVar10,uVar3);
+    uVar6 = node2(7,uVar6,uVar3);
+    lVar10 = lVar10 + 1;
+    SL_AddRefToString(uVar9);
+    uVar7 = node2(0x14,uVar4,uVar3);
+    uVar6 = node4(0xf,uVar7,uVar6,uVar3,uVar3);
+    uVar6 = node2(0x14,uVar6,uVar3);
+    uVar6 = node2(7,uVar6,uVar3);
+    uVar6 = node4(2,iVar8,uVar6,uVar3,uVar3);
+    uVar5 = append_node(uVar5,uVar6);
+  }
+  uVar5 = node3(0x32,uVar5,param_3,param_3);
+  node0(0);
+  uVar6 = linked_list_end();
+  uVar5 = append_node(uVar6,uVar5);
+  uVar4 = node1(3,uVar4);
+  uVar5 = append_node(uVar5,uVar4);
+  node3(0x32,uVar5,param_3,param_3);
+  return;
 }
 
 
@@ -370,11 +390,928 @@ void __yy_memcpy(undefined1 *param_1,int param_2,longlong param_3)
 
 // 0827F6E88  yyparse  (bison.simple:465)
 
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
 void yyparse(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  short sVar1;
+  uint uVar2;
+  uint uVar3;
+  uint uVar4;
+  int iVar5;
+  int iVar6;
+  undefined8 uVar7;
+  undefined8 uVar8;
+  uint uVar11;
+  undefined8 uVar9;
+  undefined8 uVar10;
+  undefined4 uVar12;
+  longlong lVar13;
+  longlong lVar14;
+  longlong lVar15;
+  int iVar16;
+  ulonglong uVar17;
+  longlong lVar18;
+  longlong lVar19;
+  ulonglong uVar20;
+  ulonglong uVar21;
+  ulonglong uVar22;
+  ulonglong uVar23;
+  longlong lVar24;
+  uint *puVar25;
+  longlong lVar26;
+  longlong lVar27;
+  undefined8 local_890;
+  
+  uVar22 = ZEXT48(&stack0x00000000);
   __savegprlr();
+  lVar26 = uVar22 - 0x8f0;
+  *(BADSPACEBASE **)(int)lVar26 = register0x0000000c;
+  uVar21 = uVar22 - 0x872;
+  iVar16 = 0;
+  DAT_83fdcdcc = 0;
+  DAT_83fdcdd8 = 0xfffffffe;
+  local_890 = local_890 & 0xffffffff00000000;
+  uVar20 = uVar22 - 0x870;
+  uVar17 = 200;
+  lVar24 = uVar22 - 0x6e0;
+  lVar18 = uVar22 - 0x6e0;
+  uVar22 = 0;
+LAB_827f6f28:
+  do {
+    uVar23 = (uVar17 & 0x7fffffff) * 2;
+    uVar21 = uVar21 + 2;
+    *(undefined2 *)uVar21 = (short)uVar22;
+    lVar19 = lVar18;
+    if (((uVar23 + uVar20) - 2 & 0xffffffff) <= (uVar21 & 0xffffffff)) {
+      if ((uVar21 & 0xffffffff) < (uVar20 & 0xffffffff)) {
+        MyAssertHandler("bison.simple",0x223,0,&DAT_82000c0c,"yyssp >= yyss");
+      }
+      iVar5 = (int)uVar20;
+      uVar21 = (longlong)((int)(undefined2 *)uVar21 - iVar5 >> 1) + 1;
+      if (9999 < (int)uVar17) {
+        if (DAT_83fdcdd8 == 0) {
+          CompileError(DAT_83fdcde4,"unexpected end of file found");
+          __restgprlr(2);
+          return;
+        }
+        if (DAT_83fdcdd8 != 0x101) {
+          CompileError(-(ulonglong)((ulonglong)DAT_83fdcde4 != 0xffffffffffffffff) &
+                       (ulonglong)DAT_83fdcde4,0xffffffff821c5e8c);
+        }
+        __restgprlr(2);
+        return;
+      }
+      if (10000 < (int)uVar23) {
+        uVar23 = 10000;
+      }
+      lVar13 = (uVar23 & 0x7fffffff) * 2;
+      uVar17 = (uVar23 & 0x7fffffff) * -2 & 0xfffffff0;
+      FUN_82c87fa4();
+      lVar14 = (uVar21 & 0x7fffffff) << 1;
+      lVar24 = lVar26 + uVar17;
+      *(undefined4 *)lVar24 = *(undefined4 *)lVar26;
+      uVar20 = lVar24 + 0x60;
+      if (0 < (int)lVar14) {
+        uVar17 = uVar20;
+        lVar26 = lVar14;
+        do {
+          *(undefined1 *)uVar17 = ((undefined1 *)uVar17)[iVar5 - (int)uVar20];
+          uVar17 = uVar17 + 1;
+          lVar26 = lVar26 + -1;
+        } while (lVar26 != 0);
+      }
+      uVar17 = (uVar23 & 0x1fffffff) * -8 & 0xfffffff0;
+      FUN_82c87fa4();
+      lVar15 = (uVar21 & 0x1fffffff) * 8;
+      lVar26 = lVar24 + uVar17;
+      *(undefined4 *)lVar26 = *(undefined4 *)lVar24;
+      lVar19 = lVar26 + 0x60;
+      if (0 < (int)lVar15) {
+        lVar24 = lVar19;
+        lVar27 = lVar15;
+        do {
+          *(undefined1 *)lVar24 = ((undefined1 *)lVar24)[(int)lVar18 - (int)lVar19];
+          lVar24 = lVar24 + 1;
+          lVar27 = lVar27 + -1;
+        } while (lVar27 != 0);
+      }
+      uVar21 = (lVar14 + uVar20) - 2;
+      lVar24 = lVar15 + lVar19 + -8;
+      uVar17 = uVar23;
+      if (((lVar13 + uVar20) - 2 & 0xffffffff) <= (uVar21 & 0xffffffff)) goto LAB_827f8a90;
+    }
+    iVar5 = (int)((uVar22 & 0xffffffff) << 1);
+    sVar1 = *(short *)((int)&DAT_821c2fc0 + iVar5);
+    lVar18 = lVar19;
+    if (sVar1 == -0x8000) {
+LAB_827f7390:
+      uVar23 = (ulonglong)*(short *)(&DAT_821c2d40 + iVar5);
+      if (*(short *)(&DAT_821c2d40 + iVar5) == 0) {
+LAB_827f73a4:
+        if (iVar16 == 0) {
+          DAT_83fdcdcc = DAT_83fdcdcc + 1;
+          if (DAT_83fdcdd8 == 0) {
+            CompileError(DAT_83fdcde4,"unexpected end of file found");
+          }
+          else if (DAT_83fdcdd8 != 0x101) {
+            CompileError(-(ulonglong)((ulonglong)DAT_83fdcde4 != 0xffffffffffffffff) &
+                         (ulonglong)DAT_83fdcde4,0xffffffff821c5e8c);
+          }
+        }
+        else if (iVar16 == 3) {
+          if (DAT_83fdcdd8 == 0) {
+LAB_827f8a90:
+            __restgprlr(1);
+            return;
+          }
+          DAT_83fdcdd8 = 0xfffffffe;
+        }
+        iVar16 = 3;
+        do {
+          sVar1 = *(short *)((int)&DAT_821c2fc0 + (int)((uVar22 & 0xffffffff) << 1));
+          if (((sVar1 != -0x8000) && (uVar22 = (longlong)sVar1 + 1, -1 < (longlong)uVar22)) &&
+             (((int)uVar22 < 0x5f2 &&
+              (iVar5 = (int)((uVar22 & 0xffffffff) << 1), *(short *)(&DAT_821c3e28 + iVar5) == 1))))
+          {
+            sVar1 = *(short *)(&DAT_821c3240 + iVar5);
+            if (sVar1 < 0) {
+              if (sVar1 != -0x8000) goto code_r0x827f7470;
+            }
+            else if (sVar1 != 0) {
+              if (sVar1 == 0x121) goto LAB_827f8a84;
+              lVar24 = lVar24 + 8;
+              *(undefined8 *)lVar24 = _DAT_83fdcdd0;
+              uVar22 = (longlong)sVar1;
+              goto LAB_827f6f28;
+            }
+          }
+          if ((uVar21 & 0xffffffff) == (uVar20 & 0xffffffff)) goto LAB_827f8a90;
+          uVar21 = uVar21 - 2;
+          lVar24 = lVar24 + -8;
+          uVar22 = (ulonglong)*(short *)uVar21;
+        } while( true );
+      }
+      goto LAB_827f70d8;
+    }
+    if (DAT_83fdcdd8 == 0xfffffffe) {
+      DAT_83fdcdd8 = yylex();
+    }
+    if ((int)DAT_83fdcdd8 < 1) {
+      lVar19 = 0;
+      DAT_83fdcdd8 = 0;
+    }
+    else if (DAT_83fdcdd8 < 0x15f) {
+      lVar19 = (longlong)(char)(&DAT_821c29a0)[DAT_83fdcdd8];
+    }
+    else {
+      lVar19 = 0x7e;
+    }
+    uVar23 = sVar1 + lVar19;
+    if ((((longlong)uVar23 < 0) || (0x5f1 < (int)uVar23)) ||
+       (iVar6 = (int)((uVar23 & 0xffffffff) << 1),
+       (int)*(short *)(&DAT_821c3e28 + iVar6) != (int)lVar19)) goto LAB_827f7390;
+    sVar1 = *(short *)(&DAT_821c3240 + iVar6);
+    uVar23 = (ulonglong)sVar1;
+    if (sVar1 < 0) {
+      if (sVar1 == -0x8000) goto LAB_827f73a4;
+      uVar23 = -uVar23;
+      goto LAB_827f70d8;
+    }
+    if (sVar1 == 0) goto LAB_827f73a4;
+    if (sVar1 == 0x121) {
+LAB_827f8a84:
+      __restgprlr(0);
+      return;
+    }
+    if (DAT_83fdcdd8 != 0) {
+      DAT_83fdcdd8 = 0xfffffffe;
+    }
+    lVar24 = lVar24 + 8;
+    *(undefined8 *)lVar24 = _DAT_83fdcdd0;
+    uVar22 = uVar23;
+    if (iVar16 != 0) {
+      iVar16 = iVar16 + -1;
+    }
+  } while( true );
+code_r0x827f7470:
+  uVar23 = -(longlong)sVar1;
+LAB_827f70d8:
+  iVar5 = (int)((uVar23 & 0xffffffff) << 1);
+  uVar22 = (ulonglong)*(short *)(&DAT_821c2c20 + iVar5);
+  puVar25 = (uint *)lVar24;
+  if (0 < *(short *)(&DAT_821c2c20 + iVar5)) {
+    local_890 = *(ulonglong *)((int)puVar25 + (8 - (int)((uVar22 & 0xffffffff) << 3)));
+  }
+  switch((int)uVar23 + -1) {
+  case 0:
+    DAT_83fdcdec = node2_(puVar25[-2],*puVar25);
+    goto switchD_827f7120_caseD_3b;
+  case 1:
+    DAT_83fdcdec = node1(0x47,*puVar25);
+    goto switchD_827f7120_caseD_3b;
+  case 2:
+  case 3:
+    DAT_83fdcdec = node1(0x59,*puVar25);
+    goto switchD_827f7120_caseD_3b;
+  case 4:
+    uVar10 = node_pos(puVar25[1]);
+    uVar12 = node2(7,*puVar25,uVar10);
+    break;
+  case 5:
+    uVar10 = node_pos(puVar25[-1]);
+    uVar9 = node_pos(puVar25[1]);
+    uVar7 = node_pos(puVar25[-3]);
+    uVar12 = node5(0x35,puVar25[-4],*puVar25,uVar7,uVar9,uVar10);
+    local_890 = (ulonglong)puVar25[-1];
+    break;
+  case 6:
+    uVar10 = node_pos(puVar25[-1]);
+    uVar9 = node_pos(puVar25[1]);
+    uVar7 = node_pos(puVar25[-3]);
+    uVar12 = node5(0x36,puVar25[-4],*puVar25,uVar7,uVar9,uVar10);
+    local_890 = (ulonglong)puVar25[-1];
+    break;
+  case 7:
+    uVar10 = node_pos(puVar25[-1]);
+    uVar9 = node1_(0x2c);
+    uVar12 = node4(0x37,puVar25[-4],*puVar25,uVar9,uVar10);
+    local_890 = (ulonglong)puVar25[-1];
+    break;
+  case 8:
+    uVar10 = node_pos(puVar25[-1]);
+    uVar9 = node1_(0xb5);
+    uVar12 = node4(0x37,puVar25[-4],*puVar25,uVar9,uVar10);
+    local_890 = (ulonglong)puVar25[-1];
+    break;
+  case 9:
+    uVar10 = node_pos(puVar25[-1]);
+    uVar9 = node1_(0xac);
+    uVar12 = node4(0x37,puVar25[-4],*puVar25,uVar9,uVar10);
+    local_890 = (ulonglong)puVar25[-1];
+    break;
+  case 10:
+    uVar10 = node_pos(puVar25[-1]);
+    uVar9 = node1_(0x2d);
+    uVar12 = node4(0x37,puVar25[-4],*puVar25,uVar9,uVar10);
+    local_890 = (ulonglong)puVar25[-1];
+    break;
+  case 0xb:
+    uVar10 = node_pos(puVar25[-1]);
+    uVar9 = node1_(0xb3);
+    uVar12 = node4(0x37,puVar25[-4],*puVar25,uVar9,uVar10);
+    local_890 = (ulonglong)puVar25[-1];
+    break;
+  case 0xc:
+    uVar10 = node_pos(puVar25[-1]);
+    uVar9 = node1_(0x93);
+    uVar12 = node4(0x37,puVar25[-4],*puVar25,uVar9,uVar10);
+    local_890 = (ulonglong)puVar25[-1];
+    break;
+  case 0xd:
+    uVar10 = node_pos(puVar25[-1]);
+    uVar9 = node1_(0x27);
+    uVar12 = node4(0x37,puVar25[-4],*puVar25,uVar9,uVar10);
+    local_890 = (ulonglong)puVar25[-1];
+    break;
+  case 0xe:
+    uVar10 = node_pos(puVar25[-1]);
+    uVar9 = node1_(0x5a);
+    uVar12 = node4(0x37,puVar25[-4],*puVar25,uVar9,uVar10);
+    local_890 = (ulonglong)puVar25[-1];
+    break;
+  case 0xf:
+    uVar10 = node_pos(puVar25[-1]);
+    uVar9 = node1_(0x70);
+    uVar12 = node4(0x37,puVar25[-4],*puVar25,uVar9,uVar10);
+    local_890 = (ulonglong)puVar25[-1];
+    break;
+  case 0x10:
+    uVar10 = node_pos(puVar25[-1]);
+    uVar9 = node1_(0x4a);
+    uVar12 = node4(0x37,puVar25[-4],*puVar25,uVar9,uVar10);
+    local_890 = (ulonglong)puVar25[-1];
+    break;
+  case 0x11:
+    uVar10 = node_pos(puVar25[-1]);
+    uVar9 = node1_(0x29);
+    uVar12 = node4(0x37,puVar25[-4],*puVar25,uVar9,uVar10);
+    local_890 = (ulonglong)puVar25[-1];
+    break;
+  case 0x12:
+    uVar10 = node_pos(puVar25[-1]);
+    uVar9 = node1_(0x1f);
+    uVar12 = node4(0x37,puVar25[-4],*puVar25,uVar9,uVar10);
+    local_890 = (ulonglong)puVar25[-1];
+    break;
+  case 0x13:
+    uVar10 = node_pos(puVar25[-1]);
+    uVar9 = node1_(0x6b);
+    uVar12 = node4(0x37,puVar25[-4],*puVar25,uVar9,uVar10);
+    local_890 = (ulonglong)puVar25[-1];
+    break;
+  case 0x14:
+    uVar10 = node_pos(puVar25[-1]);
+    uVar9 = node1_(0xa7);
+    uVar12 = node4(0x37,puVar25[-4],*puVar25,uVar9,uVar10);
+    local_890 = (ulonglong)puVar25[-1];
+    break;
+  case 0x15:
+    uVar10 = node_pos(puVar25[-1]);
+    uVar9 = node1_(0xa4);
+    uVar12 = node4(0x37,puVar25[-4],*puVar25,uVar9,uVar10);
+    local_890 = (ulonglong)puVar25[-1];
+    break;
+  case 0x16:
+    uVar10 = node_pos(puVar25[-1]);
+    uVar9 = node1_(0x81);
+    uVar12 = node4(0x37,puVar25[-4],*puVar25,uVar9,uVar10);
+    local_890 = (ulonglong)puVar25[-1];
+    break;
+  case 0x17:
+    uVar10 = node_pos(puVar25[1]);
+    uVar12 = node2(0x38,*puVar25,uVar10);
+    break;
+  case 0x18:
+    uVar10 = node_pos(puVar25[1]);
+    uVar12 = node2(0x39,*puVar25,uVar10);
+    break;
+  case 0x19:
+    uVar12 = node1(0x47,*puVar25);
+    break;
+  case 0x1a:
+  case 99:
+  case 0x6f:
+  case 0x78:
+    uVar12 = node0(0);
+    break;
+  case 0x1b:
+    uVar11 = *puVar25 & 0xffff;
+    if (*puVar25 != uVar11) {
+      truncate_cast_assert();
+    }
+    uVar11 = SL_ConvertToLowercase(uVar11,DAT_83fdcdb3,0xf);
+    local_890 = CONCAT44(uVar11,local_890._4_4_) & 0xffffffffffff;
+    *puVar25 = uVar11 & 0xffff;
+    goto switchD_827f7120_caseD_3b;
+  case 0x1c:
+    uVar11 = *puVar25 & 0xffff;
+    if (*puVar25 != uVar11) {
+      truncate_cast_assert();
+    }
+    uVar11 = SL_ConvertToLowercase(uVar11,DAT_83fdcdb3,0xf);
+    local_890 = CONCAT44(uVar11,local_890._4_4_) & 0xffffffffffff;
+    *puVar25 = uVar11 & 0xffff;
+    goto switchD_827f7120_caseD_3b;
+  case 0x1d:
+    uVar11 = *puVar25 & 0xffff;
+    if (*puVar25 != uVar11) {
+      truncate_cast_assert();
+    }
+    uVar11 = SL_ConvertToLowercase(uVar11,DAT_83fdcdb3,0xf);
+    *puVar25 = uVar11 & 0xffff;
+    uVar10 = node_pos(puVar25[-3]);
+    uVar12 = node3(0x18,puVar25[-4],*puVar25,uVar10);
+    DAT_83d8109c = DAT_83d8109c + 1;
+    break;
+  case 0x1e:
+    uVar11 = *puVar25 & 0xffff;
+    if (*puVar25 != uVar11) {
+      truncate_cast_assert();
+    }
+    uVar11 = SL_ConvertToLowercase(uVar11,DAT_83fdcdb3,0xf);
+    *puVar25 = uVar11 & 0xffff;
+    uVar10 = node_pos(puVar25[1]);
+    uVar12 = node2(0x17,*puVar25,uVar10);
+    break;
+  case 0x1f:
+    uVar11 = *puVar25 & 0xffff;
+    if (*puVar25 != uVar11) {
+      truncate_cast_assert();
+    }
+    uVar11 = SL_ConvertToLowercase(uVar11,DAT_83fdcdb3,0xf);
+    *puVar25 = uVar11 & 0xffff;
+    uVar10 = node_pos(puVar25[-3]);
+    uVar12 = node3(0x18,puVar25[-4],*puVar25,uVar10);
+    DAT_83d8109c = DAT_83d8109c + 1;
+    local_890 = (ulonglong)puVar25[-1];
+    break;
+  case 0x20:
+    uVar11 = *puVar25 & 0xffff;
+    if (*puVar25 != uVar11) {
+      truncate_cast_assert();
+    }
+    uVar11 = SL_ConvertToLowercase(uVar11,DAT_83fdcdb3,0xf);
+    *puVar25 = uVar11 & 0xffff;
+    uVar10 = node_pos(puVar25[-1]);
+    uVar12 = node2(0x17,*puVar25,uVar10);
+    break;
+  case 0x21:
+  case 0x3a:
+    uVar10 = node_pos(puVar25[1]);
+    uVar12 = node2(0x15,*puVar25,uVar10);
+    break;
+  case 0x22:
+    uVar10 = node_pos(puVar25[-3]);
+    uVar12 = node2(0x19,puVar25[-4],uVar10);
+    break;
+  case 0x23:
+    uVar10 = node_pos(puVar25[1]);
+    uVar12 = node2(0x1d,*puVar25,uVar10);
+    break;
+  case 0x24:
+    uVar10 = node_pos(puVar25[1]);
+    uVar9 = node_pos(puVar25[-1]);
+    uVar12 = node3(0x21,*puVar25,uVar9,uVar10);
+    local_890 = (ulonglong)puVar25[1];
+    break;
+  case 0x25:
+    uVar10 = node_pos(puVar25[1]);
+    uVar9 = node_pos(puVar25[-1]);
+    uVar12 = node3(0x22,*puVar25,uVar9,uVar10);
+    local_890 = (ulonglong)puVar25[1];
+    break;
+  case 0x26:
+    uVar10 = node_pos(puVar25[-3]);
+    uVar12 = node2(0x23,puVar25[-4],uVar10);
+    local_890 = (ulonglong)puVar25[-3];
+    break;
+  case 0x27:
+    uVar10 = node_pos(puVar25[-3]);
+    uVar12 = node3(0x1a,puVar25[-6],puVar25[-2],uVar10);
+    local_890 = (ulonglong)puVar25[-3];
+    break;
+  case 0x28:
+    uVar10 = node_pos(puVar25[-3]);
+    uVar9 = node_pos(puVar25[-7]);
+    uVar12 = node5(0x1b,puVar25[-8],puVar25[-6],puVar25[-2],uVar9,uVar10);
+    local_890 = (ulonglong)puVar25[-3];
+    break;
+  case 0x29:
+    uVar10 = node_pos(puVar25[-3]);
+    uVar9 = node_reverse_list(puVar25[-2]);
+    uVar12 = node2(0x48,uVar9,uVar10);
+    break;
+  case 0x2a:
+    uVar10 = node_pos(puVar25[-3]);
+    uVar12 = node2(0x34,puVar25[-2],uVar10);
+    break;
+  case 0x2b:
+    uVar10 = node_pos(puVar25[1]);
+    uVar12 = node2(9,*puVar25,uVar10);
+    break;
+  case 0x2c:
+    uVar10 = node_pos(puVar25[1]);
+    uVar12 = node2(10,*puVar25,uVar10);
+    break;
+  case 0x2d:
+    uVar10 = node_pos(puVar25[-1]);
+    uVar12 = node2(0xb,*puVar25,uVar10);
+    break;
+  case 0x2e:
+    uVar10 = node_pos(puVar25[-1]);
+    uVar12 = node2(0xc,*puVar25,uVar10);
+    break;
+  case 0x2f:
+    uVar10 = node_pos(puVar25[1]);
+    uVar12 = node2(0xd,*puVar25,uVar10);
+    break;
+  case 0x30:
+    uVar10 = node_pos(puVar25[1]);
+    uVar12 = node2(0xe,*puVar25,uVar10);
+    break;
+  case 0x31:
+    uVar12 = node1(0x16,*puVar25);
+    break;
+  case 0x32:
+    uVar10 = node_pos(puVar25[1]);
+    uVar12 = node2(0x14,*puVar25,uVar10);
+    break;
+  case 0x33:
+    uVar10 = node_pos(puVar25[1]);
+    uVar12 = node1(0x24,uVar10);
+    break;
+  case 0x34:
+    uVar10 = node_pos(puVar25[1]);
+    uVar12 = node1(0x25,uVar10);
+    break;
+  case 0x35:
+    uVar10 = node_pos(puVar25[1]);
+    uVar12 = node1(0x27,uVar10);
+    break;
+  case 0x36:
+    uVar10 = node_pos(puVar25[1]);
+    uVar12 = node1(0x28,uVar10);
+    break;
+  case 0x37:
+    uVar10 = node_pos(puVar25[1]);
+    uVar12 = node1(0x29,uVar10);
+    break;
+  case 0x38:
+    uVar10 = node_pos(puVar25[1]);
+    uVar12 = node1(0x2a,uVar10);
+    break;
+  case 0x39:
+    uVar10 = node_pos(puVar25[-1]);
+    uVar12 = node2(0x3a,puVar25[-2],uVar10);
+    local_890 = (ulonglong)puVar25[1];
+    break;
+  default:
+    goto switchD_827f7120_caseD_3b;
+  case 0x3c:
+    uVar11 = *puVar25 & 0xffff;
+    if (*puVar25 != uVar11) {
+      truncate_cast_assert();
+    }
+    uVar11 = SL_ConvertToLowercase(uVar11,DAT_83fdcdb3,0xf);
+    *puVar25 = uVar11 & 0xffff;
+    uVar10 = node_pos(puVar25[1]);
+    uVar12 = node2(0x49,*puVar25,uVar10);
+    break;
+  case 0x3d:
+    uVar10 = node_pos(puVar25[1]);
+    uVar12 = node1(0x4e,uVar10);
+    break;
+  case 0x3e:
+    uVar10 = node_pos(puVar25[1]);
+    uVar12 = node1(0x4f,uVar10);
+    break;
+  case 0x3f:
+    uVar10 = node_pos(puVar25[1]);
+    uVar12 = node1(0x50,uVar10);
+    break;
+  case 0x40:
+    uVar10 = node_pos(puVar25[-5]);
+    uVar12 = node3(0x51,puVar25[-8],puVar25[-2],uVar10);
+    break;
+  case 0x41:
+    uVar11 = *puVar25 & 0xffff;
+    if (*puVar25 != uVar11) {
+      truncate_cast_assert();
+    }
+    uVar11 = SL_ConvertToLowercase(uVar11,DAT_83fdcdb3,0xf);
+    *puVar25 = uVar11 & 0xffff;
+    uVar10 = node_pos(puVar25[-3]);
+    uVar12 = node3(0x11,puVar25[-4],*puVar25,uVar10);
+    local_890 = (ulonglong)puVar25[1];
+    break;
+  case 0x42:
+    uVar10 = node_pos(puVar25[-1]);
+    uVar9 = node_pos(puVar25[-5]);
+    uVar12 = node4(0xf,puVar25[-6],puVar25[-2],uVar9,uVar10);
+    local_890 = (ulonglong)puVar25[-3];
+    break;
+  case 0x43:
+    uVar11 = *puVar25 & 0xffff;
+    if (*puVar25 != uVar11) {
+      truncate_cast_assert();
+    }
+    uVar11 = SL_ConvertToLowercase(uVar11,DAT_83fdcdb3,0xf);
+    *puVar25 = uVar11 & 0xffff;
+    uVar10 = node_pos(puVar25[1]);
+    uVar12 = node2(5,*puVar25,uVar10);
+    break;
+  case 0x44:
+    uVar11 = *puVar25 & 0xffff;
+    if (*puVar25 != uVar11) {
+      truncate_cast_assert();
+    }
+    uVar11 = SL_ConvertToLowercase(uVar11,DAT_83fdcdb3,0xf);
+    *puVar25 = uVar11 & 0xffff;
+    uVar10 = node_pos(puVar25[-1]);
+    uVar12 = node2(0x56,*puVar25,uVar10);
+    break;
+  case 0x45:
+    uVar10 = node_pos(puVar25[-3]);
+    uVar12 = node2(0x3b,puVar25[-4],uVar10);
+    local_890 = (ulonglong)puVar25[1];
+    break;
+  case 0x46:
+    uVar10 = node_pos(puVar25[1]);
+    uVar9 = node_pos(puVar25[-1]);
+    uVar12 = node4(2,puVar25[-4],*puVar25,uVar9,uVar10);
+    break;
+  case 0x47:
+    uVar10 = node_pos(puVar25[1]);
+    uVar9 = node_pos(puVar25[-3]);
+    uVar12 = Scr_CreateExtractArrayStatement(puVar25[-4],*puVar25,uVar9,uVar10);
+    break;
+  case 0x48:
+    uVar10 = node_pos(puVar25[-1]);
+    uVar12 = node2(0x1e,*puVar25,uVar10);
+    break;
+  case 0x49:
+    uVar10 = node_pos(puVar25[1]);
+    uVar12 = node1(0x1f,uVar10);
+    break;
+  case 0x4a:
+    uVar10 = node_pos(puVar25[-1]);
+    uVar9 = node_pos(puVar25[1]);
+    uVar12 = node3(0x20,*puVar25,uVar9,uVar10);
+    break;
+  case 0x4b:
+    uVar10 = node_pos(puVar25[-1]);
+    uVar12 = node2(0x2f,puVar25[-2],uVar10);
+    break;
+  case 0x4c:
+    uVar10 = node_pos(puVar25[-1]);
+    uVar12 = node2(0x30,puVar25[-2],uVar10);
+    break;
+  case 0x4d:
+    uVar10 = node_pos(puVar25[-1]);
+    uVar9 = node1_(0x2c);
+    uVar12 = node4(0x31,puVar25[-4],*puVar25,uVar9,uVar10);
+    break;
+  case 0x4e:
+    uVar10 = node_pos(puVar25[-1]);
+    uVar9 = node1_(0xb5);
+    uVar12 = node4(0x31,puVar25[-4],*puVar25,uVar9,uVar10);
+    break;
+  case 0x4f:
+    uVar10 = node_pos(puVar25[-1]);
+    uVar9 = node1_(0xac);
+    uVar12 = node4(0x31,puVar25[-4],*puVar25,uVar9,uVar10);
+    break;
+  case 0x50:
+    uVar10 = node_pos(puVar25[-1]);
+    uVar9 = node1_(0x4a);
+    uVar12 = node4(0x31,puVar25[-4],*puVar25,uVar9,uVar10);
+    break;
+  case 0x51:
+    uVar10 = node_pos(puVar25[-1]);
+    uVar9 = node1_(0x29);
+    uVar12 = node4(0x31,puVar25[-4],*puVar25,uVar9,uVar10);
+    break;
+  case 0x52:
+    uVar10 = node_pos(puVar25[-1]);
+    uVar9 = node1_(0x1f);
+    uVar12 = node4(0x31,puVar25[-4],*puVar25,uVar9,uVar10);
+    break;
+  case 0x53:
+    uVar10 = node_pos(puVar25[-1]);
+    uVar9 = node1_(0x6b);
+    uVar12 = node4(0x31,puVar25[-4],*puVar25,uVar9,uVar10);
+    break;
+  case 0x54:
+    uVar10 = node_pos(puVar25[-1]);
+    uVar9 = node1_(0xa7);
+    uVar12 = node4(0x31,puVar25[-4],*puVar25,uVar9,uVar10);
+    break;
+  case 0x55:
+    uVar10 = node_pos(puVar25[-1]);
+    uVar9 = node1_(0xa4);
+    uVar12 = node4(0x31,puVar25[-4],*puVar25,uVar9,uVar10);
+    break;
+  case 0x56:
+    uVar10 = node_pos(puVar25[-1]);
+    uVar9 = node1_(0x81);
+    uVar12 = node4(0x31,puVar25[-4],*puVar25,uVar9,uVar10);
+    break;
+  case 0x57:
+    uVar10 = node_pos(puVar25[-5]);
+    uVar9 = node_pos(puVar25[-7]);
+    uVar12 = node4(0x3d,puVar25[-8],puVar25[-2],uVar9,uVar10);
+    break;
+  case 0x58:
+    uVar10 = node_pos(puVar25[-5]);
+    uVar9 = node_pos(puVar25[-7]);
+    uVar12 = node4(0x3e,puVar25[-8],puVar25[-2],uVar9,uVar10);
+    break;
+  case 0x59:
+    uVar10 = node_pos(puVar25[1]);
+    uVar12 = node1(0x3f,uVar10);
+    break;
+  case 0x5a:
+    uVar10 = node_pos(puVar25[-5]);
+    uVar9 = node_pos(puVar25[-7]);
+    uVar12 = node4(0x40,puVar25[-8],puVar25[-2],uVar9,uVar10);
+    break;
+  case 0x5b:
+    uVar10 = node_pos(puVar25[-1]);
+    uVar9 = node_pos(puVar25[-7]);
+    uVar12 = node4(0x41,puVar25[-8],puVar25[-2],uVar9,uVar10);
+    break;
+  case 0x5c:
+    uVar10 = node_pos(puVar25[1]);
+    uVar12 = node1(0x45,uVar10);
+    break;
+  case 0x5d:
+    uVar10 = node_pos(puVar25[1]);
+    uVar12 = node1(0x46,uVar10);
+    break;
+  case 0x5e:
+    uVar10 = node_pos(puVar25[1]);
+    uVar12 = node1(0x52,uVar10);
+    break;
+  case 0x5f:
+    uVar10 = node_pos(puVar25[-5]);
+    uVar12 = node2(0x53,puVar25[-2],uVar10);
+    break;
+  case 0x60:
+    uVar10 = node_pos(puVar25[-5]);
+    uVar12 = node2(0x54,puVar25[-2],uVar10);
+    break;
+  case 0x61:
+    uVar12 = node1(0x1c,*puVar25);
+    break;
+  case 0x66:
+    uVar10 = node_pos(puVar25[1]);
+    uVar9 = node_pos(puVar25[-3]);
+    uVar12 = node3(0x32,puVar25[-2],uVar9,uVar10);
+    break;
+  case 0x67:
+    uVar10 = node_pos(puVar25[-3]);
+    uVar12 = node4(0x2b,puVar25[-4],*puVar25,uVar10,DAT_83fdcde0);
+    break;
+  case 0x68:
+    uVar10 = node_pos(puVar25[-1]);
+    uVar9 = node_pos(puVar25[-7]);
+    uVar12 = node7(0x2c,puVar25[-8],puVar25[-4],*puVar25,uVar9,uVar10,DAT_83fdcde0);
+    break;
+  case 0x69:
+    uVar10 = node_pos(puVar25[-7]);
+    uVar9 = node_pos(puVar25[-3]);
+    uVar12 = node5(0x2d,puVar25[-4],*puVar25,uVar9,uVar10,DAT_83fdcde0);
+    break;
+  case 0x6a:
+    uVar10 = node_pos(puVar25[-0xd]);
+    uVar9 = node_pos(puVar25[-7]);
+    uVar11 = *puVar25;
+    uVar2 = puVar25[-4];
+    uVar3 = puVar25[-8];
+    uVar4 = puVar25[-10];
+    *(undefined4 *)((int)lVar26 + 0x54) = DAT_83fdcde0;
+    uVar12 = node8(0x2e,uVar4,uVar3,uVar2,uVar11,uVar9,uVar10);
+    break;
+  case 0x6b:
+    node_pos(puVar25[-1]);
+    node_pos(puVar25[-5]);
+    uVar10 = node_pos(puVar25[-3]);
+    uVar9 = node_pos(puVar25[-0xb]);
+    uVar7 = node_pos(puVar25[-0xf]);
+    uVar12 = Scr_CreateForEachStatement
+                       (puVar25[-0xc],puVar25[-8],puVar25[-4],*puVar25,uVar7,uVar9,uVar10);
+    break;
+  case 0x6c:
+    uVar10 = node_pos(puVar25[-1]);
+    uVar9 = node_pos(puVar25[-5]);
+    uVar7 = node_pos(puVar25[-3]);
+    uVar8 = node_pos(puVar25[-0xb]);
+    uVar12 = Scr_CreateForEachStatementNoKey
+                       (puVar25[-8],puVar25[-4],*puVar25,uVar8,uVar7,uVar9,uVar10);
+    break;
+  case 0x6d:
+    uVar10 = node_pos(puVar25[-7]);
+    uVar12 = node3(0x42,puVar25[-8],puVar25[-2],uVar10);
+    break;
+  case 0x6e:
+    uVar10 = node_pos(puVar25[-3]);
+    uVar12 = node3(0x33,puVar25[-2],uVar10,DAT_83fdcde0);
+    break;
+  case 0x70:
+    uVar10 = node_pos(puVar25[-3]);
+    uVar12 = node3(0x43,puVar25[-2],uVar10,DAT_83fdcde0);
+    break;
+  case 0x71:
+    uVar10 = node_pos(puVar25[-1]);
+    uVar12 = node2(0x44,uVar10,DAT_83fdcde0);
+    break;
+  case 0x73:
+    uVar12 = append_node(puVar25[-2],*puVar25);
+    break;
+  case 0x74:
+  case 0x7c:
+  case 0x89:
+  case 0x8c:
+    node0(0);
+    uVar12 = linked_list_end();
+    break;
+  case 0x75:
+  case 0x81:
+    uVar10 = node_pos(puVar25[1]);
+    uVar10 = node2_(*puVar25,uVar10);
+    uVar12 = prepend_node(uVar10,puVar25[-4]);
+    break;
+  case 0x76:
+  case 0x82:
+    uVar10 = node0(0);
+    uVar9 = node_pos(puVar25[1]);
+    uVar9 = node2_(*puVar25,uVar9);
+    uVar12 = prepend_node(uVar9,uVar10);
+    break;
+  case 0x79:
+    uVar11 = *puVar25 & 0xffff;
+    if (*puVar25 != uVar11) {
+      truncate_cast_assert();
+    }
+    uVar11 = SL_ConvertToLowercase(uVar11,DAT_83fdcdb3,0xf);
+    *puVar25 = uVar11 & 0xffff;
+    uVar10 = node_pos(puVar25[1]);
+    uVar10 = node2_(*puVar25,uVar10);
+    uVar12 = append_node(puVar25[-4],uVar10);
+    break;
+  case 0x7a:
+    uVar11 = *puVar25 & 0xffff;
+    if (*puVar25 != uVar11) {
+      truncate_cast_assert();
+    }
+    uVar11 = SL_ConvertToLowercase(uVar11,DAT_83fdcdb3,0xf);
+    *puVar25 = uVar11 & 0xffff;
+    uVar10 = node_pos(puVar25[1]);
+    uVar10 = node2_(*puVar25,uVar10);
+    node0(0);
+    uVar9 = linked_list_end();
+    uVar12 = append_node(uVar9,uVar10);
+    break;
+  case 0x7d:
+    uVar11 = *puVar25 & 0xffff;
+    if (*puVar25 != uVar11) {
+      truncate_cast_assert();
+    }
+    uVar11 = SL_ConvertToLowercase(uVar11,DAT_83fdcdb3,0xf);
+    *puVar25 = uVar11 & 0xffff;
+    uVar10 = node_pos(puVar25[1]);
+    uVar10 = node2_(*puVar25,uVar10);
+    uVar12 = append_node(puVar25[-4],uVar10);
+    break;
+  case 0x7e:
+  case 0x80:
+    uVar10 = node_pos(puVar25[1]);
+    uVar10 = node2_(*puVar25,uVar10);
+    node0(0);
+    uVar9 = linked_list_end();
+    uVar12 = append_node(uVar9,uVar10);
+    break;
+  case 0x7f:
+    uVar10 = node_pos(puVar25[1]);
+    uVar10 = node2_(*puVar25,uVar10);
+    uVar12 = append_node(puVar25[-4],uVar10);
+    break;
+  case 0x83:
+    uVar11 = puVar25[-0xc] & 0xffff;
+    if (puVar25[-0xc] != uVar11) {
+      truncate_cast_assert();
+    }
+    uVar11 = SL_ConvertToLowercase(uVar11,DAT_83fdcdb3,0xf);
+    puVar25[-0xc] = uVar11 & 0xffff;
+    uVar10 = node_pos(puVar25[1]);
+    uVar9 = node_pos(puVar25[-0xb]);
+    uVar12 = node6(0x4a,puVar25[-0xc],puVar25[-8],puVar25[-2],uVar9,uVar10,DAT_83fdcde0);
+    break;
+  case 0x84:
+    uVar10 = node_pos(puVar25[-3]);
+    uVar9 = node_pos(puVar25[-7]);
+    uVar12 = node3(0x4d,puVar25[-4],uVar9,uVar10);
+    break;
+  case 0x85:
+    uVar10 = node_pos(puVar25[1]);
+    uVar12 = node1(0x4b,uVar10);
+    break;
+  case 0x86:
+    uVar10 = node_pos(puVar25[1]);
+    uVar12 = node1(0x4c,uVar10);
+    break;
+  case 0x87:
+    uVar11 = puVar25[-6] & 0xffff;
+    if (puVar25[-6] != uVar11) {
+      truncate_cast_assert();
+    }
+    uVar11 = SL_ConvertToLowercase(uVar11,DAT_83fdcdb3,0xf);
+    puVar25[-6] = uVar11 & 0xffff;
+    uVar10 = node_pos(puVar25[-1]);
+    uVar9 = node_pos(puVar25[-5]);
+    uVar12 = node4(0x5e,puVar25[-6],puVar25[-2],uVar9,uVar10);
+    break;
+  case 0x88:
+    uVar12 = append_node(puVar25[-2],*puVar25);
+    DAT_83fdcddc = 0;
+    break;
+  case 0x8a:
+    uVar10 = node_pos(puVar25[-1]);
+    uVar12 = node2(0x5c,*puVar25,uVar10);
+    DAT_83d8109c = DAT_83d8109c + 1;
+    break;
+  case 0x8b:
+    uVar12 = append_node(puVar25[-4],puVar25[-2]);
+  }
+  local_890 = CONCAT44(uVar12,local_890._4_4_);
+switchD_827f7120_caseD_3b:
+  lVar19 = lVar24 + (uVar22 & 0x1fffffff) * -8;
+  uVar21 = uVar21 + (uVar22 & 0x7fffffff) * -2;
+  lVar24 = lVar19 + 8;
+  *(ulonglong *)((int)lVar19 + 8) = local_890;
+  iVar5 = (*(short *)(&DAT_821c2b00 + iVar5) + -0x61) * 2;
+  uVar22 = (longlong)*(short *)(&DAT_821c3204 + iVar5) + (longlong)*(short *)uVar21;
+  if ((((longlong)uVar22 < 0) || (0x5f1 < (int)uVar22)) ||
+     (iVar6 = (int)((uVar22 & 0xffffffff) << 1),
+     *(short *)(&DAT_821c3e28 + iVar6) != *(short *)uVar21)) {
+    uVar22 = (longlong)*(short *)(&DAT_821c2f84 + iVar5);
+  }
+  else {
+    uVar22 = (longlong)*(short *)(&DAT_821c3240 + iVar6);
+  }
+  goto LAB_827f6f28;
 }
 
 
@@ -1226,11 +2163,108 @@ switchD_827f5b1c_caseD_0:
 
 // 0827F56D0  yy_get_next_buffer  (scr_lex.h:1540)
 
-void yy_get_next_buffer(void)
+char yy_get_next_buffer(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  void *_Memory;
+  FILE *pFVar1;
+  void *pvVar2;
+  longlong lVar3;
+  ulonglong uVar4;
+  longlong lVar5;
+  ulonglong uVar6;
+  int iVar7;
+  longlong lVar8;
+  char cVar9;
+  int iVar10;
+  longlong lVar11;
+  
   FUN_82c7e520();
+  iVar10 = DAT_83fdcdf0;
+  uVar4 = (ulonglong)DAT_83fdcdf4;
+  if (((ulonglong)*(uint *)(DAT_83fdcdf0 + 4) + (ulonglong)DAT_83fdcdc8 + 1 & 0xffffffff) < uVar4) {
+    pFVar1 = __iob_func();
+    fprintf(pFVar1 + 2,"%s\n",0xffffffff821c5fb8);
+                    /* WARNING: Subroutine does not return */
+    exit(2);
+  }
+  if (*(int *)(DAT_83fdcdf0 + 0x20) == 0) {
+    return (DAT_83fdcdf4 - DAT_83fdcdb4 != 1) + '\x01';
+  }
+  lVar8 = (uVar4 - DAT_83fdcdb4) + -1;
+  if (0 < lVar8) {
+    lVar5 = (ulonglong)DAT_83fdcdb4 - 1;
+    lVar3 = (ulonglong)*(uint *)(DAT_83fdcdf0 + 4) - 1;
+    lVar11 = lVar8;
+    do {
+      lVar5 = lVar5 + 1;
+      lVar3 = lVar3 + 1;
+      *(undefined1 *)lVar3 = *(undefined1 *)lVar5;
+      lVar11 = lVar11 + -1;
+    } while (lVar11 != 0);
+  }
+  if (*(int *)(iVar10 + 0x24) == 2) {
+    iVar7 = 0;
+    *(undefined4 *)(iVar10 + 0x10) = 0;
+    DAT_83fdcdc8 = 0;
+  }
+  else {
+    uVar6 = (ulonglong)*(uint *)(iVar10 + 0xc);
+    lVar5 = uVar6 - lVar8;
+    while (lVar5 = lVar5 + -1, lVar5 < 1) {
+      _Memory = *(void **)(iVar10 + 4);
+      if (*(int *)(iVar10 + 0x14) == 0) {
+        *(undefined4 *)(iVar10 + 4) = 0;
+LAB_827f586c:
+        pFVar1 = __iob_func();
+        fprintf(pFVar1 + 2,"%s\n",0xffffffff821c5f8c);
+                    /* WARNING: Subroutine does not return */
+        exit(2);
+      }
+      iVar7 = (int)(uVar6 << 1);
+      if (iVar7 < 1) {
+        *(uint *)(iVar10 + 0xc) = ((uint)uVar6 >> 3) + (uint)uVar6;
+      }
+      else {
+        *(int *)(iVar10 + 0xc) = iVar7;
+      }
+      pvVar2 = realloc(_Memory,*(int *)(iVar10 + 0xc) + 2);
+      *(void **)(iVar10 + 4) = pvVar2;
+      if (pvVar2 == (void *)0x0) goto LAB_827f586c;
+      uVar6 = (ulonglong)*(uint *)(iVar10 + 0xc);
+      uVar4 = (longlong)(int)pvVar2 + (uVar4 - ZEXT48(_Memory));
+      DAT_83fdcdf4 = (uint)uVar4;
+      lVar5 = uVar6 - lVar8;
+    }
+    if (0x2000 < (int)lVar5) {
+      lVar5 = 0x2000;
+    }
+    iVar7 = Scr_ScanFile(lVar8 + (ulonglong)*(uint *)(iVar10 + 4),lVar5);
+    iVar10 = DAT_83fdcdf0;
+    DAT_83fdcdc8 = iVar7;
+    *(int *)(DAT_83fdcdf0 + 0x10) = iVar7;
+    if (iVar7 != 0) {
+      cVar9 = '\0';
+      goto LAB_827f58a4;
+    }
+  }
+  if ((int)lVar8 == 0) {
+    cVar9 = '\x01';
+    yyrestart(DAT_83fdcdfc);
+    iVar10 = DAT_83fdcdf0;
+    iVar7 = DAT_83fdcdc8;
+  }
+  else {
+    cVar9 = '\x02';
+    *(undefined4 *)(iVar10 + 0x24) = 2;
+  }
+LAB_827f58a4:
+  iVar7 = iVar7 + (int)lVar8;
+  DAT_83fdcdc8 = iVar7;
+  *(undefined1 *)(iVar7 + *(int *)(iVar10 + 4)) = 0;
+  *(undefined1 *)(iVar7 + *(int *)(iVar10 + 4) + 1) = 0;
+  DAT_83fdcdb4 = *(undefined4 *)(iVar10 + 4);
+  return cVar9;
 }
 
 
@@ -1315,8 +2349,23 @@ ulonglong yy_try_NUL_trans(int param_1)
 void yyrestart(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined4 uVar1;
+  undefined4 *puVar2;
+  
+  uVar1 = FUN_82c7e52c();
+  if (DAT_83fdcdf0 == 0) {
+    DAT_83fdcdf0 = yy_create_buffer(DAT_83fdcdfc,0x4000);
+  }
+  puVar2 = (undefined4 *)yy_flush_buffer();
+  *puVar2 = uVar1;
+  puVar2[8] = 1;
+  puVar2[6] = 0;
+  DAT_83fdcdb4 = (undefined1 *)puVar2[2];
+  DAT_83fdcdfc = *puVar2;
+  DAT_83fdcdf4 = DAT_83fdcdb4;
+  DAT_83fdcdc8 = puVar2[4];
+  DAT_83fdcdb2 = *DAT_83fdcdb4;
+  return;
 }
 
 
@@ -1360,11 +2409,39 @@ void yy_load_buffer_state(void)
 
 // 0827F54C0  yy_create_buffer  (scr_lex.h:1917)
 
-void yy_create_buffer(void)
+void yy_create_buffer(undefined8 param_1,int param_2)
 
 {
+  undefined4 uVar1;
+  undefined4 *puVar2;
+  FILE *pFVar3;
+  void *pvVar4;
+  undefined4 uVar5;
+  
+  uVar1 = FUN_82c7e52c();
+  puVar2 = malloc(0x28);
+  if (puVar2 == (undefined4 *)0x0) {
+    pFVar3 = __iob_func();
+    fprintf(pFVar3 + 2,"%s\n",0xffffffff821c5f60);
                     /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+    exit(2);
+  }
+  puVar2[3] = param_2;
+  pvVar4 = malloc(param_2 + 2);
+  puVar2[1] = pvVar4;
+  if (pvVar4 == (void *)0x0) {
+    pFVar3 = __iob_func();
+    fprintf(pFVar3 + 2,"%s\n",0xffffffff821c5f60);
+                    /* WARNING: Subroutine does not return */
+    exit(2);
+  }
+  uVar5 = 1;
+  puVar2[5] = 1;
+  yy_flush_buffer(puVar2);
+  *puVar2 = uVar1;
+  puVar2[8] = uVar5;
+  puVar2[6] = 0;
+  return;
 }
 
 
@@ -1468,18 +2545,92 @@ undefined8 yy_scan_buffer(int param_1,uint param_2)
 void yy_scan_string(void)
 
 {
+  char cVar1;
+  char *pcVar2;
+  undefined1 *puVar3;
+  FILE *pFVar4;
+  int iVar5;
+  undefined1 *puVar6;
+  int iVar7;
+  
+  pcVar2 = (char *)FUN_82c7e528();
+  iVar5 = 0;
+  cVar1 = *pcVar2;
+  while (cVar1 != '\0') {
+    iVar5 = iVar5 + 1;
+    cVar1 = pcVar2[iVar5];
+  }
+  puVar3 = malloc(iVar5 + 2U);
+  if (puVar3 == (undefined1 *)0x0) {
+    pFVar4 = __iob_func();
+    fprintf(pFVar4 + 2,"%s\n",0xffffffff821c5f34);
                     /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+    exit(2);
+  }
+  if (0 < iVar5) {
+    iVar7 = iVar5;
+    puVar6 = puVar3;
+    do {
+      *puVar6 = puVar6[(int)pcVar2 - (int)puVar3];
+      puVar6 = puVar6 + 1;
+      iVar7 = iVar7 + -1;
+    } while (iVar7 != 0);
+  }
+  puVar3[iVar5] = 0;
+  puVar3[iVar5 + 1] = 0;
+  iVar5 = yy_scan_buffer(puVar3,iVar5 + 2U);
+  if (iVar5 != 0) {
+    *(undefined4 *)(iVar5 + 0x14) = 1;
+    return;
+  }
+  pFVar4 = __iob_func();
+  fprintf(pFVar4 + 2,"%s\n",0xffffffff821c5f14);
+                    /* WARNING: Subroutine does not return */
+  exit(2);
 }
 
 
 // 0827F53F8  yy_scan_bytes  (scr_lex.h:2087)
 
-void yy_scan_bytes(void)
+void yy_scan_bytes(undefined8 param_1,longlong param_2)
 
 {
+  int iVar1;
+  undefined1 *puVar2;
+  FILE *pFVar3;
+  undefined1 *puVar4;
+  longlong lVar5;
+  int iVar6;
+  
+  iVar1 = FUN_82c7e52c();
+  lVar5 = param_2 + 2;
+  puVar2 = malloc((size_t)lVar5);
+  if (puVar2 == (undefined1 *)0x0) {
+    pFVar3 = __iob_func();
+    fprintf(pFVar3 + 2,"%s\n",0xffffffff821c5f34);
                     /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+    exit(2);
+  }
+  iVar6 = (int)param_2;
+  if (0 < iVar6) {
+    puVar4 = puVar2;
+    do {
+      *puVar4 = puVar4[iVar1 - (int)puVar2];
+      puVar4 = puVar4 + 1;
+      param_2 = param_2 + -1;
+    } while (param_2 != 0);
+  }
+  puVar2[iVar6] = 0;
+  puVar2[iVar6 + 1] = 0;
+  iVar1 = yy_scan_buffer(puVar2,lVar5);
+  if (iVar1 == 0) {
+    pFVar3 = __iob_func();
+    fprintf(pFVar3 + 2,"%s\n",0xffffffff821c5f14);
+                    /* WARNING: Subroutine does not return */
+    exit(2);
+  }
+  *(undefined4 *)(iVar1 + 0x14) = 1;
+  return;
 }
 
 

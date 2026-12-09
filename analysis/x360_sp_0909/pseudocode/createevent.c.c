@@ -6,7 +6,37 @@ HANDLE CreateEventA(LPSECURITY_ATTRIBUTES lpEventAttributes,BOOL bManualReset,BO
                    LPCSTR lpName)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc(lpEventAttributes,bManualReset,bInitialState,lpName);
+  undefined8 uVar1;
+  int iVar2;
+  longlong lVar3;
+  ulonglong uVar4;
+  ulonglong uVar5;
+  HANDLE local_40 [2];
+  undefined1 auStack_38 [8];
+  undefined1 auStack_30 [48];
+  
+  uVar5 = (ulonglong)(int)lpName;
+  uVar4 = (ulonglong)bInitialState;
+  lVar3 = (longlong)bManualReset;
+  FUN_82a8cfdc(lpEventAttributes,lVar3,uVar4);
+  if ((uVar5 & 0xffffffff) == 0) {
+    uVar1 = 0;
+  }
+  else {
+    uVar1 = XapiFormatObjectAttributes(auStack_30,auStack_38,uVar5);
+  }
+  iVar2 = NtCreateEvent(local_40,uVar1,(int)lVar3 == 0,uVar4 & 0xff);
+  if (iVar2 < 0) {
+    RtlSetLastNTError();
+    local_40[0] = (HANDLE)0x0;
+  }
+  else {
+    uVar1 = 0xb7;
+    if (iVar2 != 0x40000000) {
+      uVar1 = 0;
+    }
+    RtlSetLastError(uVar1);
+  }
+  return local_40[0];
 }
 

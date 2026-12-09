@@ -57,7 +57,6 @@ undefined4 * NET_AllocNode(void)
   Sys_EnterCriticalSection(0x15);
   puVar1 = DAT_84725f44;
   if (DAT_84725f44 == (undefined4 *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82214db0,0xdc,0,0xffffffff82001044,0xffffffff820b2aa4,
                     0xffffffff82214d60);
   }
@@ -104,8 +103,70 @@ void NET_InitStringNodes(void)
   if (DAT_84727f40 == 0) {
     return;
   }
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff82214db0,0xfa,0,0xffffffff82000c0c,0xffffffff82214e04);
+  return;
+}
+
+
+// 0829825F0  RConsCmdListBuildCallback  (xenon/xenon_remote.cpp:257)
+
+void RConsCmdListBuildCallback(void)
+
+{
+  char cVar1;
+  char *pcVar2;
+  char *pcVar3;
+  char *pcVar4;
+  
+  pcVar2 = (char *)FUN_82c7e528();
+  pcVar3 = pcVar2;
+  if (pcVar2 == (char *)0x0) {
+    MyAssertHandler(0xffffffff82214db0,0x104,0,0xffffffff82000c0c,0xffffffff82038aac);
+  }
+  do {
+    cVar1 = *pcVar3;
+    pcVar3 = pcVar3 + 1;
+  } while (cVar1 != '\0');
+  pcVar3 = pcVar3 + (-1 - (int)pcVar2);
+  if (DAT_84725f3c <= (int)(pcVar3 + (int)DAT_84725f40 + 1)) {
+    MyAssertHandler(0xffffffff82214db0,0x107,0,0xffffffff821bc1d0,0xffffffff82214e90,pcVar3);
+  }
+  pcVar2 = pcVar2 + -1;
+  pcVar4 = (char *)(DAT_84725f38 + (int)DAT_84725f40 + -1);
+  do {
+    pcVar2 = pcVar2 + 1;
+    cVar1 = *pcVar2;
+    pcVar4 = pcVar4 + 1;
+    *pcVar4 = cVar1;
+  } while (cVar1 != '\0');
+  DAT_84725f40 = pcVar3 + (int)DAT_84725f40 + 1;
+  DAT_84725f40[DAT_84725f38 + -1] = ',';
+  DAT_84725f40[DAT_84725f38] = '\0';
+  return;
+}
+
+
+// 082982740  RConsCmdListBuild  (xenon/xenon_remote.cpp:273)
+
+void RConsCmdListBuild(void)
+
+{
+  char *pcVar1;
+  char *pcVar2;
+  
+  DAT_8470df30 = 0;
+  DAT_84725f38 = &DAT_8470df30;
+  DAT_84725f3c = 0x18000;
+  DAT_84725f40 = 0;
+  Cmd_ForEach(0xffffffff829825f0);
+  Dvar_ForEachName(0xffffffff829825f0);
+  pcVar1 = &DAT_8470df30;
+  do {
+    pcVar2 = pcVar1;
+    pcVar1 = pcVar2 + 1;
+  } while (*pcVar2 != '\0');
+  DAT_8470df2c = pcVar2 + 0x7b8f20d0;
+  return;
 }
 
 
@@ -173,6 +234,133 @@ void RConsViewPosBuild(void)
 }
 
 
+// 082982948  RConsGetDVar  (xenon/xenon_remote.cpp:322)
+
+void RConsGetDVar(void)
+
+{
+  char cVar1;
+  uint uVar2;
+  float fVar3;
+  int iVar4;
+  byte bVar5;
+  undefined4 *puVar6;
+  undefined8 uVar7;
+  undefined4 *puVar8;
+  char *pcVar9;
+  undefined1 *puVar10;
+  char *pcVar11;
+  undefined *puVar12;
+  longlong lVar13;
+  char *local_30;
+  float fStack_2c;
+  
+  FUN_82c7e52c();
+  puVar6 = (undefined4 *)Dvar_FindVar();
+  if (puVar6 == (undefined4 *)0x0) {
+    DAT_8470df30 = 0;
+    pcVar11 = &DAT_8470df30;
+    do {
+      pcVar9 = pcVar11;
+      pcVar11 = pcVar9 + 1;
+    } while (*pcVar9 != '\0');
+  }
+  else {
+    uVar2 = puVar6[4];
+    lVar13 = *(longlong *)(puVar6 + 4);
+    puVar8 = puVar6 + 4;
+    fVar3 = (float)puVar6[6];
+    local_30._0_1_ = (byte)((ulonglong)lVar13 >> 0x38);
+    bVar5 = local_30._0_1_;
+    fStack_2c = (float)lVar13;
+    local_30 = (char *)((ulonglong)lVar13 >> 0x20);
+    switch(*(undefined1 *)(puVar6 + 3)) {
+    case 0:
+      if (bVar5 == 0) {
+        uVar7 = 0xffffffff8206fcb8;
+      }
+      else {
+        uVar7 = 0xffffffff8206fcbc;
+      }
+      Com_sprintf(0xffffffff8470df30,0x18000,0xffffffff82000c0c,uVar7,puVar8);
+      break;
+    case 1:
+      Com_sprintf(0xffffffff8470df30,0x18000,0xffffffff8202c6c0,(double)(float)local_30,puVar8);
+      break;
+    case 2:
+      Com_sprintf(0xffffffff8470df30,0x18000,0xffffffff821fe884,(double)(float)local_30,
+                  (double)fStack_2c);
+      break;
+    case 3:
+    case 9:
+      Com_sprintf(0xffffffff8470df30,0x18000,0xffffffff8205be04,(double)(float)local_30,
+                  (double)fStack_2c,(double)fVar3);
+      break;
+    case 4:
+      Com_sprintf(0xffffffff8470df30,0x18000,0xffffffff8204207c,(double)(float)local_30,
+                  (double)fStack_2c,(double)fVar3,(double)(float)puVar6[7]);
+      break;
+    case 5:
+      Com_sprintf(0xffffffff8470df30,0x18000,0xffffffff82004e64,local_30,puVar8);
+      break;
+    case 6:
+      if ((lVar13 < 0) || (((int)puVar6[0x10] <= (int)local_30 && (local_30 != (char *)0x0)))) {
+        MyAssertHandler(0xffffffff82214db0,0x168,0,0xffffffff821fe804,0xffffffff821fe820,local_30);
+      }
+      if (puVar6[0x10] == 0) {
+        DAT_8470df30 = 0;
+      }
+      else {
+        pcVar9 = (char *)((int)&DAT_8470df2c + 3);
+        pcVar11 = (char *)(*(int *)(puVar6[0x11] + (int)local_30 * 4) + -1);
+        do {
+          pcVar11 = pcVar11 + 1;
+          cVar1 = *pcVar11;
+          pcVar9 = pcVar9 + 1;
+          *pcVar9 = cVar1;
+        } while (cVar1 != '\0');
+      }
+      break;
+    case 7:
+      Com_sprintf(0xffffffff8470df30,0x18000,0xffffffff82002ee0,fVar3,puVar8);
+      if (local_30 == (char *)0x0) {
+        MyAssertHandler(0xffffffff82214db0,0x170,0,0xffffffff820583a8,0xffffffff821fe7f4,*puVar6);
+      }
+      iVar4 = (int)&DAT_8470df30 - (int)local_30;
+      do {
+        cVar1 = *local_30;
+        local_30[iVar4] = cVar1;
+        local_30 = local_30 + 1;
+      } while (cVar1 != '\0');
+      break;
+    case 8:
+      Com_sprintf(0xffffffff8470df30,0x18000,0xffffffff8204207c,(double)((float)bVar5 * 0.003921569)
+                  ,(double)((float)(uVar2 >> 0x10 & 0xff) * 0.003921569),
+                  (double)((float)(uVar2 >> 8 & 0xff) * 0.003921569),
+                  (double)((float)(uVar2 & 0xff) * 0.003921569));
+      break;
+    default:
+      puVar10 = (undefined1 *)((int)&DAT_8470df2c + 3);
+      puVar12 = &UNK_82214edf;
+      lVar13 = 0x13;
+      do {
+        puVar12 = puVar12 + 1;
+        puVar10 = puVar10 + 1;
+        *puVar10 = *puVar12;
+        lVar13 = lVar13 + -1;
+      } while (lVar13 != 0);
+    }
+    pcVar11 = &DAT_8470df30;
+    do {
+      pcVar9 = pcVar11;
+      pcVar11 = pcVar9 + 1;
+    } while (*pcVar9 != '\0');
+  }
+  DAT_8470df2c = pcVar9 + 0x7b8f20d0;
+  return;
+}
+
+
 // 082982DA8  RConsSendHandler  (xenon/xenon_remote.cpp:408)
 
 undefined8 RConsSendHandler(int param_1,int param_2)
@@ -183,7 +371,6 @@ undefined8 RConsSendHandler(int param_1,int param_2)
   int iVar3;
   
   if (param_2 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82214db0,0x19b,0,0xffffffff82000c0c,0xffffffff82214ef4);
   }
   RtlEnterCriticalSection(0xffffffff8470df10);
@@ -222,7 +409,6 @@ undefined8 RConsBeginBufferSend(undefined4 *param_1)
   int iVar2;
   
   if (DAT_84725f30 != '\0') {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82214db0,0x1b9,0,0xffffffff82000c0c,0xffffffff82214f00);
   }
   if (DAT_8470df2c == 0) {
@@ -253,41 +439,130 @@ void RConsWriteTextToRemote(void)
 
 // 082982330  RConsBlockUntilBinSent  (xenon/xenon_remote.cpp:496)
 
-void RConsBlockUntilBinSent(void)
+byte RConsBlockUntilBinSent(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  DWORD DVar1;
+  byte bVar2;
+  
   FUN_82c7e52c();
+  if (DAT_84725f30 == '\0') {
+    bVar2 = 1;
+  }
+  else {
+    RtlLeaveCriticalSection(0xffffffff8470df10);
+    DVar1 = WaitForSingleObject(DAT_84725f34,6000);
+    RtlEnterCriticalSection(0xffffffff8470df10);
+    bVar2 = -(DVar1 != 0x102) & 1;
+  }
+  return bVar2;
 }
 
 
 // 082982F78  RConsBinarySendJob  (xenon/xenon_remote.cpp:515)
 
-void RConsBinarySendJob(void)
+undefined8 RConsBinarySendJob(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  code *pcVar2;
+  char cVar3;
+  undefined8 uVar1;
+  
+  pcVar2 = (code *)FUN_82c7e52c();
+  RtlEnterCriticalSection(0xffffffff8470df10);
+  cVar3 = RConsBlockUntilBinSent();
+  if (cVar3 == '\0') {
+    RtlLeaveCriticalSection(0xffffffff8470df10);
+    uVar1 = 0x2da0000;
+  }
+  else {
+    (*pcVar2)();
+    uVar1 = RConsBeginBufferSend(param_2);
+    RtlLeaveCriticalSection(0xffffffff8470df10);
+  }
+  return uVar1;
 }
 
 
 // 082982FE8  RConsBinarySendJobArg  (xenon/xenon_remote.cpp:534)
 
-void RConsBinarySendJobArg(void)
+undefined8 RConsBinarySendJobArg(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  code *pcVar2;
+  char cVar3;
+  undefined8 uVar1;
+  
+  pcVar2 = (code *)FUN_82c7e528();
+  RtlEnterCriticalSection(0xffffffff8470df10);
+  cVar3 = RConsBlockUntilBinSent();
+  if (cVar3 == '\0') {
+    RtlLeaveCriticalSection(0xffffffff8470df10);
+    uVar1 = 0x2da0000;
+  }
+  else {
+    (*pcVar2)(param_2);
+    uVar1 = RConsBeginBufferSend(param_3);
+    RtlLeaveCriticalSection(0xffffffff8470df10);
+  }
+  return uVar1;
 }
 
 
 // 082983060  NET_CmdProcessorRemoteConsole  (xenon/xenon_remote.cpp:553)
 
-void NET_CmdProcessorRemoteConsole(void)
+undefined8 NET_CmdProcessorRemoteConsole(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar2;
+  _ptiddata _Ptd;
+  undefined8 uVar1;
+  undefined8 in_r6;
+  char *pcVar3;
+  
+  iVar2 = FUN_82c7e52c();
+  _Ptd = _getptd_noexit();
+  switch(*(undefined1 *)(iVar2 + 5)) {
+  case 100:
+    if (*(char *)(iVar2 + 6) == '.') {
+      Com_Printf(0x10,0xffffffff82214f20,iVar2 + 7);
+      uVar1 = RConsBinarySendJobArg(0xffffffff82982948,iVar2 + 7,in_r6);
+      _freeptd(_Ptd);
+      return uVar1;
+    }
+  default:
+    _freeptd(_Ptd);
+    uVar1 = 0xffffffff82da0000;
+    break;
+  case 0x6d:
+    uVar1 = RConsBinarySendJob(0xffffffff829827e0,in_r6);
+    _freeptd(_Ptd);
+    break;
+  case 0x6e:
+    uVar1 = RConsBinarySendJob(0xffffffff82982848,in_r6);
+    _freeptd(_Ptd);
+    break;
+  case 0x73:
+    uVar1 = RConsBinarySendJob(0xffffffff82982740,in_r6);
+    _freeptd(_Ptd);
+    break;
+  case 0x76:
+    uVar1 = RConsBinarySendJob(0xffffffff829828b0,in_r6);
+    _freeptd(_Ptd);
+    break;
+  case 0x79:
+    pcVar3 = (char *)(iVar2 + 6);
+    if (*pcVar3 == '^') {
+      pcVar3 = (char *)(iVar2 + 7);
+    }
+    else {
+      Com_Printf(0x10,0xffffffff8201f558,pcVar3);
+    }
+    Cbuf_AddText(0,pcVar3);
+    _freeptd(_Ptd);
+    uVar1 = 0x2da0000;
+  }
+  return uVar1;
 }
 
 
@@ -317,11 +592,22 @@ void RConsInit(void)
 
 // 0829823A8  NET_CmdProcessorRadiant  (xenon/xenon_remote.cpp:625)
 
-void NET_CmdProcessorRadiant(void)
+undefined8 NET_CmdProcessorRadiant(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined8 uVar1;
+  _ptiddata _Ptd;
+  char cVar2;
+  
+  uVar1 = FUN_82c7e528();
+  _Ptd = _getptd_noexit();
+  cVar2 = AddRadiantCmd(uVar1,param_2,param_3);
+  uVar1 = 0x2da0000;
+  if (cVar2 == '\0') {
+    uVar1 = 0xffffffff82da0000;
+  }
+  _freeptd(_Ptd);
+  return uVar1;
 }
 
 
@@ -345,11 +631,86 @@ void RadiantCmdInit(void)
 
 // 082983308  NET_DebugConsoleCmdProcessor  (xenon/xenon_remote.cpp:657)
 
-void NET_DebugConsoleCmdProcessor(void)
+undefined8 NET_DebugConsoleCmdProcessor(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  byte bVar1;
+  HANDLE pvVar2;
+  int iVar3;
+  _ptiddata _Ptd;
+  undefined *puVar4;
+  undefined4 *in_r6;
+  
+  iVar3 = FUN_82c7e528();
+  _Ptd = _getptd_noexit();
+  bVar1 = *(byte *)(iVar3 + 2);
+  if (bVar1 < 100) {
+    if (bVar1 == 99) {
+      if (DAT_84729f78 != 0) {
+        puVar4 = (undefined *)NET_AllocNode();
+        iVar3 = CopyString(iVar3 + 3,0xffffffff82214fa0,0);
+        *(int *)(puVar4 + 4) = iVar3;
+        if (iVar3 == 0) {
+          MyAssertHandler(0xffffffff82214db0,0x2c9,0,0xffffffff82000c0c,0xffffffff82214f94);
+        }
+        RtlEnterCriticalSection(0xffffffff84727f58);
+        pvVar2 = DAT_84727f48;
+        *(undefined **)PTR_DAT_82e025e8 = puVar4;
+        PTR_DAT_82e025e8 = puVar4;
+        SetEvent(pvVar2);
+LAB_829834e8:
+        RtlLeaveCriticalSection(0xffffffff84727f58);
+        _freeptd(_Ptd);
+        return 0x2da0000;
+      }
+    }
+    else {
+      if (bVar1 == 0x61) {
+        DAT_84727f74 = 1;
+        Sys_TitleServerThreadData();
+        NET_InitStringNodes();
+        if (DAT_84729f78 != 0) {
+          _freeptd(_Ptd);
+          return 0xffffffff82da0000;
+        }
+        goto LAB_82983534;
+      }
+      if (bVar1 == 0x62) {
+        RtlEnterCriticalSection(0xffffffff84727f58);
+        if (DAT_84727f54 != '\0') {
+          MyAssertHandler(0xffffffff82214db0,0x2a6,0,0xffffffff82000c0c,0xffffffff82214fc0);
+        }
+        pvVar2 = DAT_84727f4c;
+        if (DAT_84729f7c != 0) {
+          iVar3 = DAT_84729f7c + 4;
+          DAT_84727f78 = DAT_84729f7c << 0x18 |
+                         (DAT_84729f7c & 0xff00) << 8 |
+                         DAT_84729f7c >> 8 & 0xff00 | DAT_84729f7c >> 0x18;
+          in_r6[2] = &DAT_84727f78;
+          *in_r6 = NET_DebugConsoleBinarySendHandler;
+          DAT_84727f54 = 1;
+          in_r6[3] = iVar3;
+          in_r6[5] = iVar3;
+          in_r6[4] = 0;
+          ResetEvent(pvVar2);
+          RtlLeaveCriticalSection(0xffffffff84727f58);
+          _freeptd(_Ptd);
+          return 0x2da0003;
+        }
+        if ((DAT_84727f74 != 0) || (DAT_84729f78 != 0)) goto LAB_829834e8;
+        RtlLeaveCriticalSection(0xffffffff84727f58);
+      }
+    }
+  }
+  else if (bVar1 == 0x7a) {
+    Com_Printf(0x10,0xffffffff82214f88,iVar3 + 3);
+    Cbuf_AddText(0,iVar3 + 3);
+LAB_82983534:
+    _freeptd(_Ptd);
+    return 0x2da0000;
+  }
+  _freeptd(_Ptd);
+  return 0xffffffff82da0000;
 }
 
 
@@ -510,7 +871,6 @@ int Sys_ReadDebugSocketInt(void)
   
   uVar1 = Sys_ReadDebugSocketString();
   if ((uVar1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82214db0,0x360,0,0xffffffff82000c0c,0xffffffff82069d74);
   }
   iVar2 = atoi((char *)uVar1);
@@ -527,50 +887,50 @@ void Sys_WriteDebugSocketData(undefined8 param_1,longlong param_2)
   longlong lVar1;
   char cVar3;
   DWORD DVar2;
-  uint uVar4;
-  longlong lVar5;
+  ulonglong uVar4;
+  uint uVar5;
+  longlong lVar6;
   
   lVar1 = FUN_82c7e514();
   cVar3 = Com_ErrorEntered();
-  if (((cVar3 != '\0') || (DAT_84729f78 == 0)) || ((int)param_2 == 0)) {
-    return;
-  }
-  while( true ) {
-    RtlEnterCriticalSection(0xffffffff84727f58);
-    if (DAT_84727f54 != '\0') {
+  if (((cVar3 == '\0') && (DAT_84729f78 != 0)) && ((int)param_2 != 0)) {
+    while( true ) {
+      RtlEnterCriticalSection(0xffffffff84727f58);
+      if (DAT_84727f54 != '\0') {
+        RtlLeaveCriticalSection(0xffffffff84727f58);
+        DVar2 = WaitForSingleObject(DAT_84727f4c,15000);
+        if (DVar2 == 0x102) {
+          Sys_DebugSocketError(0xffffffff8221504c);
+          return;
+        }
+        RtlEnterCriticalSection(0xffffffff84727f58);
+      }
+      uVar5 = DAT_84729f7c;
+      uVar4 = (ulonglong)DAT_84729f7c;
+      if ((int)param_2 < 1) {
+        MyAssertHandler(0xffffffff82214db0,0x386,0,0xffffffff82000c0c,0xffffffff82071ef0);
+      }
+      lVar6 = param_2;
+      if ((int)(0x1ffc - uVar4) < (int)param_2) {
+        lVar6 = 0x1ffc - uVar4;
+      }
+      memcpy((void *)(uVar5 + 0x84727f7c),(void *)lVar1,(size_t)lVar6);
+      uVar5 = (size_t)lVar6 + uVar5;
+      lVar1 = lVar6 + lVar1;
+      param_2 = param_2 - lVar6;
+      DAT_84729f7c = uVar5;
       RtlLeaveCriticalSection(0xffffffff84727f58);
-      DVar2 = WaitForSingleObject(DAT_84727f4c,15000);
-      if (DVar2 == 0x102) {
-        Sys_DebugSocketError(0xffffffff8221504c);
+      if (0x1ffc < (int)uVar5) {
+        MyAssertHandler(0xffffffff82214db0,0x394,0,0xffffffff82000c0c,0xffffffff8221507c);
+      }
+      if ((uVar5 == 0x1ffc) && (cVar3 = Sys_BlockUntilSend(), cVar3 == '\0')) break;
+      if ((int)param_2 == 0) {
         return;
       }
-      RtlEnterCriticalSection(0xffffffff84727f58);
     }
-    uVar4 = DAT_84729f7c;
-    if ((int)param_2 < 1) break;
-    lVar5 = param_2;
-    if ((int)(0x1ffc - (ulonglong)DAT_84729f7c) < (int)param_2) {
-      lVar5 = 0x1ffc - (ulonglong)DAT_84729f7c;
-    }
-    memcpy((void *)(DAT_84729f7c + 0x84727f7c),(void *)lVar1,(size_t)lVar5);
-    uVar4 = (size_t)lVar5 + uVar4;
-    lVar1 = lVar5 + lVar1;
-    param_2 = param_2 - lVar5;
-    DAT_84729f7c = uVar4;
-    RtlLeaveCriticalSection(0xffffffff84727f58);
-    if (0x1ffc < (int)uVar4) {
-                    /* WARNING: Subroutine does not return */
-      MyAssertHandler(0xffffffff82214db0,0x394,0,0xffffffff82000c0c,0xffffffff8221507c);
-    }
-    if ((uVar4 == 0x1ffc) && (cVar3 = Sys_BlockUntilSend(), cVar3 == '\0')) {
-      return;
-    }
-    if ((int)param_2 == 0) {
-      return;
-    }
+    return;
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff82214db0,0x386,0,0xffffffff82000c0c,0xffffffff82071ef0);
+  return;
 }
 
 
@@ -678,7 +1038,6 @@ uint Sys_UpdateDebugSocket(void)
       uVar1 = Sys_ReadDebugSocketInt();
       uVar1 = uVar1 & 0xff;
       if (0x2f < uVar1) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff82214db0,0x3dd,0,0xffffffff82000c0c,0xffffffff822150f0);
       }
     }
@@ -690,21 +1049,64 @@ uint Sys_UpdateDebugSocket(void)
 
 // 082983DB8  Sys_ReadDebugSocketStringBuffer  (xenon/xenon_remote.cpp:998)
 
-void Sys_ReadDebugSocketStringBuffer(void)
+void Sys_ReadDebugSocketStringBuffer(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined8 uVar1;
+  undefined8 uVar2;
+  
+  uVar1 = FUN_82c7e52c();
+  uVar2 = Sys_ReadDebugSocketString();
+  I_strncpyz(uVar1,uVar2,param_2);
+  FreeString(uVar2,0);
+  return;
 }
 
 
 // 082983AE0  Sys_ReadDebugSocketString  (xenon/xenon_remote.cpp:1008)
 
-void Sys_ReadDebugSocketString(void)
+ulonglong Sys_ReadDebugSocketString(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  ulonglong uVar1;
+  DWORD DVar2;
+  int *piVar3;
+  
   FUN_82c7e52c();
+  if (DAT_84729f78 == 0) {
+    uVar1 = CopyString(0xffffffff82002ee0,0xffffffff822150d4,0);
+  }
+  else {
+    RtlEnterCriticalSection(0xffffffff84727f58);
+    piVar3 = DAT_84729f88;
+    if (DAT_84729f88 == (int *)0x0) {
+      RtlLeaveCriticalSection(0xffffffff84727f58);
+      DVar2 = WaitForSingleObject(DAT_84727f48,15000);
+      if (DVar2 == 0x102) {
+        Sys_DebugSocketError(0xffffffff822150a4);
+        uVar1 = CopyString(0xffffffff82002ee0,0xffffffff822150d4,0);
+        return uVar1;
+      }
+      RtlEnterCriticalSection(0xffffffff84727f58);
+      piVar3 = DAT_84729f88;
+      if (DAT_84729f88 == (int *)0x0) {
+        MyAssertHandler(0xffffffff82214db0,0x404,0,0xffffffff82000c0c,0xffffffff8221509c);
+        piVar3 = DAT_84729f88;
+      }
+    }
+    uVar1 = (ulonglong)(uint)piVar3[1];
+    DAT_84729f88 = (int *)*piVar3;
+    if (DAT_84729f88 == (int *)0x0) {
+      PTR_DAT_82e025e8 = (undefined *)&DAT_84729f88;
+      ResetEvent(DAT_84727f48);
+    }
+    RtlLeaveCriticalSection(0xffffffff84727f58);
+    Sys_EnterCriticalSection(0x15);
+    *piVar3 = (int)DAT_84725f44;
+    DAT_84725f44 = piVar3;
+    Sys_LeaveCriticalSection(0x15);
+  }
+  return uVar1;
 }
 
 
@@ -713,8 +1115,27 @@ void Sys_ReadDebugSocketString(void)
 void NET_ShutdownDebug(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined4 uVar1;
+  undefined4 *puVar2;
+  
   FUN_82c7e52c();
+  RtlEnterCriticalSection(0xffffffff84727f58);
+  puVar2 = DAT_84729f88;
+  while (puVar2 != (undefined4 *)0x0) {
+    uVar1 = puVar2[1];
+    DAT_84729f88 = (undefined4 *)*puVar2;
+    Sys_EnterCriticalSection(0x15);
+    *puVar2 = DAT_84725f44;
+    DAT_84725f44 = puVar2;
+    Sys_LeaveCriticalSection(0x15);
+    FreeString(uVar1,0);
+    puVar2 = DAT_84729f88;
+  }
+  PTR_DAT_82e025e8 = (undefined *)&DAT_84729f88;
+  DAT_84729f88 = puVar2;
+  ResetEvent(DAT_84727f48);
+  RtlLeaveCriticalSection(0xffffffff84727f58);
+  return;
 }
 
 

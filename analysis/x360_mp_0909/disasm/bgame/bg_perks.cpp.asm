@@ -3,6 +3,31 @@
 ; 08243D448  BG_GetPerkCodeIndexForName  (bgame/bg_perks.cpp:116)
   08243D448  7D8802A6             mfspr r12,LR
   08243D44C  488410E1             bl 0x82c7e52c
+  08243D450  9421FF90             stwu r1,-0x70(r1)
+  08243D454  7C7D1B78             or r29,r3,r3
+  08243D458  2B030000             cmplwi cr6,r3,0x0
+  08243D45C  409A0010             bne cr6,0x8243d46c
+  08243D460  38600035             li r3,0x35
+  08243D464  38210070             addi r1,r1,0x70
+  08243D468  48841114             b 0x82c7e57c
+LAB_8243d46c:
+  08243D46C  3D6082D1             lis r11,-0x7d2f
+  08243D470  3BC00000             li r30,0x0
+  08243D474  3BEB9288             subi r31,r11,0x6d78
+LAB_8243d478:
+  08243D478  7FA3EB78             or r3,r29,r29
+  08243D47C  809F0000             lwz r4,0x0(r31)
+  08243D480  48503729             bl 0x82940ba8
+  08243D484  2F030000             cmpwi cr6,r3,0x0
+  08243D488  419A0014             beq cr6,0x8243d49c
+  08243D48C  3BDE0001             addi r30,r30,0x1
+  08243D490  3BFF0004             addi r31,r31,0x4
+  08243D494  2B1E0035             cmplwi cr6,r30,0x35
+  08243D498  4198FFE0             blt cr6,0x8243d478
+LAB_8243d49c:
+  08243D49C  7FC3F378             or r3,r30,r30
+  08243D4A0  38210070             addi r1,r1,0x70
+  08243D4A4  488410D8             b 0x82c7e57c
 
 ; 08243D4A8  BG_GetPerkNameForCodeIndex  (bgame/bg_perks.cpp:136)
   08243D4A8  7D8802A6             mfspr r12,LR
@@ -489,6 +514,30 @@ LAB_8243d4e8:
 ; 08243DC20  Perk_GetSlotIndex  (bgame/bg_perks.cpp:199)
   08243DC20  7D8802A6             mfspr r12,LR
   08243DC24  48840905             bl 0x82c7e528
+  08243DC28  9421FF80             stwu r1,-0x80(r1)
+  08243DC2C  3D6082D1             lis r11,-0x7d2f
+  08243DC30  7C7C1B78             or r28,r3,r3
+  08243DC34  3BAB935C             subi r29,r11,0x6ca4
+  08243DC38  3BC00000             li r30,0x0
+  08243DC3C  7FBFEB78             or r31,r29,r29
+LAB_8243dc40:
+  08243DC40  7F83E378             or r3,r28,r28
+  08243DC44  809F0000             lwz r4,0x0(r31)
+  08243DC48  48502F61             bl 0x82940ba8
+  08243DC4C  2F030000             cmpwi cr6,r3,0x0
+  08243DC50  419A0024             beq cr6,0x8243dc74
+  08243DC54  3BFF0004             addi r31,r31,0x4
+  08243DC58  397D0024             addi r11,r29,0x24
+  08243DC5C  3BDE0001             addi r30,r30,0x1
+  08243DC60  7F1F5800             cmpw cr6,r31,r11
+  08243DC64  4198FFDC             blt cr6,0x8243dc40
+  08243DC68  38600009             li r3,0x9
+  08243DC6C  38210080             addi r1,r1,0x80
+  08243DC70  48840908             b 0x82c7e578
+LAB_8243dc74:
+  08243DC74  7FC3F378             or r3,r30,r30
+  08243DC78  38210080             addi r1,r1,0x80
+  08243DC7C  488408FC             b 0x82c7e578
 
 ; 08243DC80  Perk_GetIndex  (bgame/bg_perks.cpp:225)
   08243DC80  7D8802A6             mfspr r12,LR

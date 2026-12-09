@@ -22,11 +22,88 @@ void CG_VehRegisterDvars(void)
 
 // 0824F6700  VehicleGetFxInfo  (cgame_mp/cg_vehicles_mp.cpp:47)
 
-void VehicleGetFxInfo(void)
+longlong VehicleGetFxInfo(undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  ulonglong uVar2;
+  undefined4 uVar3;
+  longlong lVar4;
+  ulonglong uVar5;
+  longlong lVar6;
+  longlong lVar7;
+  
+  uVar2 = FUN_82c7e528();
+  lVar4 = 0;
+  uVar2 = (uVar2 & 0x1fffffff) * 8;
+  do {
+    lVar6 = (uVar2 + lVar4 + (uVar2 + lVar4 & 0x3fffffff) * 4 & 0x1fffffff) * 8;
+    iVar1 = (int)lVar6;
+    if ((&DAT_8301aa58)[iVar1] == '\0') break;
+    if (*(int *)(&DAT_8301aa60 + iVar1) == param_2) {
+      uVar3 = Sys_Milliseconds();
+      *(undefined4 *)(&DAT_8301aa5c + iVar1) = uVar3;
+      return lVar6 + -0x7cfe55a8;
+    }
+    lVar4 = lVar4 + 1;
+  } while ((int)lVar4 < 8);
+  uVar5 = 0;
+  do {
+    if ((&DAT_8301aa58)[(int)((uVar2 + uVar5 + (uVar2 + uVar5 & 0x3fffffff) * 4 & 0xffffffff) << 3)]
+        == '\0') {
+      if ((int)uVar5 < 8) goto LAB_824f68f0;
+      break;
+    }
+    uVar5 = uVar5 + 1;
+  } while ((int)uVar5 < 8);
+  iVar1 = (int)((uVar2 + 1 + ((uVar2 + 1) * 4 & 0xfffffffc) & 0x1fffffff) << 3);
+  uVar5 = (ulonglong)
+          (*(int *)(&DAT_8301aa5c + iVar1) <
+          *(int *)(&DAT_8301aa5c + (int)((uVar2 + (uVar2 & 0x3fffffff) * 4 & 0xffffffff) << 3)));
+  if (*(int *)(&DAT_8301aa84 + iVar1) <
+      *(int *)(&DAT_8301aa5c +
+              (int)((uVar2 + uVar5 + ((uVar2 + uVar5) * 4 & 0xfffffffc) & 0xffffffff) << 3))) {
+    uVar5 = 2;
+  }
+  if (*(int *)(&DAT_8301aaac + iVar1) <
+      *(int *)(&DAT_8301aa5c +
+              (int)((uVar2 + uVar5 + ((uVar2 + uVar5) * 4 & 0xfffffffc) & 0xffffffff) << 3))) {
+    uVar5 = 3;
+  }
+  if (*(int *)(&DAT_8301aad4 + iVar1) <
+      *(int *)(&DAT_8301aa5c +
+              (int)((uVar2 + uVar5 + ((uVar2 + uVar5) * 4 & 0xfffffffc) & 0xffffffff) << 3))) {
+    uVar5 = 4;
+  }
+  if (*(int *)(&DAT_8301aafc + iVar1) <
+      *(int *)(&DAT_8301aa5c +
+              (int)((uVar2 + uVar5 + ((uVar2 + uVar5) * 4 & 0xfffffffc) & 0xffffffff) << 3))) {
+    uVar5 = 5;
+  }
+  if (*(int *)(&DAT_8301ab24 + iVar1) <
+      *(int *)(&DAT_8301aa5c +
+              (int)((uVar2 + uVar5 + ((uVar2 + uVar5) * 4 & 0xfffffffc) & 0xffffffff) << 3))) {
+    uVar5 = 6;
+  }
+  if (*(int *)(&DAT_8301ab4c + iVar1) <
+      *(int *)(&DAT_8301aa5c +
+              (int)((uVar2 + uVar5 + ((uVar2 + uVar5) * 4 & 0xfffffffc) & 0xffffffff) << 3))) {
+    uVar5 = 7;
+  }
+LAB_824f68f0:
+  lVar6 = (uVar2 + uVar5 + (uVar2 + uVar5 & 0x3fffffff) * 4 & 0x1fffffff) * 8;
+  lVar7 = 10;
+  lVar4 = lVar6 + -0x7cfe55ac;
+  do {
+    lVar4 = lVar4 + 4;
+    *(undefined4 *)lVar4 = 0;
+    lVar7 = lVar7 + -1;
+  } while (lVar7 != 0);
+  *(undefined1 *)(lVar6 + -0x7cfe55a8) = 1;
+  uVar3 = Sys_Milliseconds();
+  *(undefined4 *)(&DAT_8301aa5c + (int)lVar6) = uVar3;
+  *(int *)(&DAT_8301aa60 + (int)lVar6) = param_2;
+  return lVar6 + -0x7cfe55a8;
 }
 
 
@@ -61,6 +138,24 @@ double Veh_GetTurretBarrelRoll(undefined8 param_1,int param_2)
 }
 
 
+// 0824F6A38  Veh_IncTurretBarrelRoll  (cgame_mp/cg_vehicles_mp.cpp:116)
+
+void Veh_IncTurretBarrelRoll(double param_1)
+
+{
+  float fVar1;
+  int iVar2;
+  
+  iVar2 = VehicleGetFxInfo();
+  fVar1 = (float)((double)*(float *)(iVar2 + 0x18) + param_1);
+  if (*(float *)(DAT_8301aa50 + 0x10) - fVar1 < 0.0) {
+    fVar1 = *(float *)(DAT_8301aa50 + 0x10);
+  }
+  *(float *)(iVar2 + 0x18) = fVar1;
+  return;
+}
+
+
 // 0824F6A88  VehicleFXTest  (cgame_mp/cg_vehicles_mp.cpp:126)
 
 void VehicleFXTest(undefined8 param_1,undefined8 param_2,longlong param_3)
@@ -86,6 +181,7 @@ void VehicleFXTest(undefined8 param_1,undefined8 param_2,longlong param_3)
   double dVar18;
   double dVar19;
   double dVar20;
+  double dVar21;
   float local_140;
   float local_13c;
   float local_138;
@@ -111,17 +207,16 @@ void VehicleFXTest(undefined8 param_1,undefined8 param_2,longlong param_3)
   uVar5 = FUN_82c7e978();
   uVar6 = VehicleCl_GetClient(uVar5,param_3);
   if ((uVar6 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82061d50,0x95,0,0xffffffff82000c0c,0xffffffff8203124c);
   }
   iVar10 = (int)param_3;
   if ((*(int *)(iVar10 + 200) == 0xc) &&
      (iVar7 = VehicleCl_GetClientDef(uVar6), *(int *)(iVar7 + 0x1f8) != 0)) {
-    dVar19 = (double)*(float *)(iVar7 + 0x210);
-    dVar18 = 0.0;
+    dVar20 = (double)*(float *)(iVar7 + 0x210);
+    dVar19 = 0.0;
     dVar16 = 1.0;
-    if ((dVar19 == 0.0) && (*(float *)(iVar7 + 0x214) == 0.0)) {
-      dVar19 = 350.0;
+    if ((dVar20 == 0.0) && (*(float *)(iVar7 + 0x214) == 0.0)) {
+      dVar20 = 350.0;
       fVar1 = 1200.0;
       fVar2 = 0.15;
       fVar3 = 0.05;
@@ -133,24 +228,25 @@ void VehicleFXTest(undefined8 param_1,undefined8 param_2,longlong param_3)
       fVar3 = *(float *)(iVar7 + 0x20c);
       dVar14 = (double)*(float *)(iVar7 + 0x204);
     }
-    dVar20 = (double)fVar1;
-    dVar17 = (double)fVar3;
+    dVar21 = (double)fVar1;
+    dVar18 = (double)fVar3;
     dVar15 = (double)fVar2;
     uVar4 = *(undefined4 *)(iVar10 + 0xc4);
     iVar8 = VehicleGetFxInfo(uVar5,uVar4);
     iVar9 = Sys_Milliseconds();
     if (*(int *)(iVar8 + 0xc) <= iVar9) {
-      local_138 = (float)((double)*(float *)(iVar10 + 0x74) - dVar20);
+      local_138 = (float)((double)*(float *)(iVar10 + 0x74) - dVar21);
       local_13c = *(float *)(iVar10 + 0x70);
       local_140 = *(float *)(iVar10 + 0x6c);
-      local_110 = (float)dVar18;
-      local_10c = (float)dVar18;
-      local_108 = (float)dVar18;
+      local_110 = (float)dVar19;
+      local_10c = (float)dVar19;
+      local_108 = (float)dVar19;
       local_104 = 0x3f000000;
       local_100 = 0x3f000000;
       local_fc = 0x3f000000;
       CG_TraceCapsule(local_c0,param_3 + 0x6c,&local_140,&local_110,uVar4,0x831);
       dVar11 = (double)local_c0[0];
+      dVar17 = 1000.0;
       iVar9 = (int)(dVar14 * 1000.0);
       local_130 = (longlong)iVar9;
       if (dVar11 < dVar16) {
@@ -165,18 +261,19 @@ void VehicleFXTest(undefined8 param_1,undefined8 param_2,longlong param_3)
         dVar12 = (double)SQRT((float)((double)local_128 - dVar12) *
                               (float)((double)local_128 - dVar12) +
                               (float)(dVar14 * dVar14 + (double)(float)(dVar11 * dVar11)));
-        if (dVar12 < dVar20) {
-          if (dVar20 <= dVar19) {
-                    /* WARNING: Subroutine does not return */
-            MyAssertHandler(0xffffffff82061d50,0xc0,0,0xffffffff82000c0c,0xffffffff82061d2c);
+        if (dVar12 < dVar21) {
+          if (dVar21 <= dVar20) {
+            MyAssertHandler(dVar14,dVar11,dVar13,0xffffffff82061d50,0xc0,0,0xffffffff82000c0c,
+                            0xffffffff82061d2c);
           }
-          local_f0 = (float)dVar18;
-          local_ec = (float)dVar18;
+          local_f0 = (float)dVar19;
+          local_ec = (float)dVar19;
           local_e8 = (float)dVar16;
-          iVar9 = (int)((float)((double)((float)(dVar12 - dVar19) / (float)(dVar20 - dVar19)) *
-                                (double)(float)(dVar15 - dVar17) + dVar17) * 1000.0);
+          iVar9 = (int)((double)(float)((double)((float)(dVar12 - dVar20) / (float)(dVar21 - dVar20)
+                                                ) * (double)(float)(dVar15 - dVar18) + dVar18) *
+                       dVar17);
           local_130 = (longlong)iVar9;
-          Vec3Basis_RightHanded(dVar14,dVar11,dVar13,&local_f0,auStack_e4,auStack_d8);
+          Vec3Basis_RightHanded(&local_f0,auStack_e4,auStack_d8);
           if ((local_b0 & 0x1f00000) == 0x1500000) {
             iVar10 = *(int *)(iVar7 + 0x200);
             if (*(int *)(iVar7 + 0x200) == 0) {

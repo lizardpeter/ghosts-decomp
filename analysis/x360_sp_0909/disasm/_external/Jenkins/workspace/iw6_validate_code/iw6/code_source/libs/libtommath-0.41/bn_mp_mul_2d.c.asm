@@ -3,3 +3,83 @@
 ; 082A88530  mp_mul_2d  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtommath-0.41/bn_mp_mul_2d.c:20)
   082A88530  7D8802A6             mfspr r12,LR
   082A88534  48004AA9             bl 0x82a8cfdc
+  082A88538  9421FF90             stwu r1,-0x70(r1)
+  082A8853C  7C9E2378             or r30,r4,r4
+  082A88540  7CBF2B78             or r31,r5,r5
+  082A88544  7F032840             cmplw cr6,r3,r5
+  082A88548  419A0014             beq cr6,0x82a8855c
+  082A8854C  7CA42B78             or r4,r5,r5
+  082A88550  4BFFE091             bl 0x82a865e0
+  082A88554  2F030000             cmpwi cr6,r3,0x0
+  082A88558  409A0100             bne cr6,0x82a88658
+LAB_82a8855c:
+  082A8855C  3940001C             li r10,0x1c
+  082A88560  817F0000             lwz r11,0x0(r31)
+  082A88564  813F0004             lwz r9,0x4(r31)
+  082A88568  7FBE53D6             divw r29,r30,r10
+  082A8856C  7D7D5A14             add r11,r29,r11
+  082A88570  388B0001             addi r4,r11,0x1
+  082A88574  7F092000             cmpw cr6,r9,r4
+  082A88578  40980014             bge cr6,0x82a8858c
+  082A8857C  7FE3FB78             or r3,r31,r31
+  082A88580  4BFFFEB1             bl 0x82a88430
+  082A88584  2F030000             cmpwi cr6,r3,0x0
+  082A88588  409A00D0             bne cr6,0x82a88658
+LAB_82a8858c:
+  082A8858C  2F1E001C             cmpwi cr6,r30,0x1c
+  082A88590  41980018             blt cr6,0x82a885a8
+  082A88594  7FA4EB78             or r4,r29,r29
+  082A88598  7FE3FB78             or r3,r31,r31
+  082A8859C  4800212D             bl 0x82a8a6c8
+  082A885A0  2F030000             cmpwi cr6,r3,0x0
+  082A885A4  409A00B4             bne cr6,0x82a88658
+LAB_82a885a8:
+  082A885A8  3D609249             lis r11,-0x6db7
+  082A885AC  616A2493             ori r10,r11,0x2493
+  082A885B0  7D7E5096             mulhw r11,r30,r10
+  082A885B4  7D2BF214             add r9,r11,r30
+  082A885B8  7D2B2670             srawi r11,r9,0x4
+  082A885BC  556A0FFE             rlwinm r10,r11,0x1,0x1f,0x1f
+  082A885C0  7D0B5214             add r8,r11,r10
+  082A885C4  1CE8001C             mulli r7,r8,0x1c
+  082A885C8  7D27F051             subf. r9,r7,r30
+  082A885CC  41820080             beq 0x82a8864c
+  082A885D0  39600001             li r11,0x1
+  082A885D4  80BF0000             lwz r5,0x0(r31)
+  082A885D8  815F000C             lwz r10,0xc(r31)
+  082A885DC  20C9001C             subfic r6,r9,0x1c
+  082A885E0  7D6B4830             slw r11,r11,r9
+  082A885E4  38EBFFFF             subi r7,r11,0x1
+  082A885E8  39000000             li r8,0x0
+  082A885EC  39600000             li r11,0x0
+  082A885F0  2F050000             cmpwi cr6,r5,0x0
+  082A885F4  40990058             ble cr6,0x82a8864c
+  082A885F8  394AFFFC             subi r10,r10,0x4
+LAB_82a885fc:
+  082A885FC  80AA0004             lwz r5,0x4(r10)
+  082A88600  396B0001             addi r11,r11,0x1
+  082A88604  7CA44830             slw r4,r5,r9
+  082A88608  7C834378             or r3,r4,r8
+  082A8860C  7CA83430             srw r8,r5,r6
+  082A88610  5465013E             rlwinm r5,r3,0x0,0x4,0x1f
+  082A88614  7D083838             and r8,r8,r7
+  082A88618  94AA0004             stwu r5,0x4(r10)
+  082A8861C  809F0000             lwz r4,0x0(r31)
+  082A88620  7F0B2000             cmpw cr6,r11,r4
+  082A88624  4198FFD8             blt cr6,0x82a885fc
+  082A88628  2B080000             cmplwi cr6,r8,0x0
+  082A8862C  419A0020             beq cr6,0x82a8864c
+  082A88630  548B003E             rlwinm r11,r4,0x0,0x0,0x1f
+  082A88634  815F000C             lwz r10,0xc(r31)
+  082A88638  5569103A             rlwinm r9,r11,0x2,0x0,0x1d
+  082A8863C  7D09512E             stwx r8,r9,r10
+  082A88640  817F0000             lwz r11,0x0(r31)
+  082A88644  390B0001             addi r8,r11,0x1
+  082A88648  911F0000             stw r8,0x0(r31)
+LAB_82a8864c:
+  082A8864C  7FE3FB78             or r3,r31,r31
+  082A88650  4BFFFE91             bl 0x82a884e0
+  082A88654  38600000             li r3,0x0
+LAB_82a88658:
+  082A88658  38210070             addi r1,r1,0x70
+  082A8865C  480049D0             b 0x82a8d02c

@@ -2,10 +2,22 @@
 
 // 082C79348  mp_sqrmod  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtommath-0.41/bn_mp_sqrmod.c:21)
 
-void mp_sqrmod(void)
+undefined8 mp_sqrmod(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined8 uVar1;
+  undefined8 uVar2;
+  undefined1 auStack_30 [48];
+  
+  uVar1 = FUN_82c7e52c();
+  uVar2 = mp_init(auStack_30);
+  if ((int)uVar2 == 0) {
+    uVar2 = mp_sqr(uVar1,auStack_30);
+    if ((int)uVar2 == 0) {
+      uVar2 = mp_mod(auStack_30,param_2,param_3);
+    }
+    mp_clear(auStack_30);
+  }
+  return uVar2;
 }
 

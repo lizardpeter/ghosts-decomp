@@ -335,3 +335,51 @@ LAB_82b722cc:
 ; 082B722E0  vpx_codec_set_mem_map  (WebM_atvi_opt/vpx/vpx/src/vpx_decoder.c:216)
   082B722E0  7D8802A6             mfspr r12,LR
   082B722E4  4810C245             bl 0x82c7e528
+  082B722E8  9421FF80             stwu r1,-0x80(r1)
+  082B722EC  7C7D1B78             or r29,r3,r3
+  082B722F0  7C9F2378             or r31,r4,r4
+  082B722F4  7CBC2B78             or r28,r5,r5
+  082B722F8  38600002             li r3,0x2
+  082B722FC  2B1D0000             cmplwi cr6,r29,0x0
+  082B72300  419A007C             beq cr6,0x82b7237c
+  082B72304  2B040000             cmplwi cr6,r4,0x0
+  082B72308  419A0074             beq cr6,0x82b7237c
+  082B7230C  817D0004             lwz r11,0x4(r29)
+  082B72310  2B0B0000             cmplwi cr6,r11,0x0
+  082B72314  419A0068             beq cr6,0x82b7237c
+  082B72318  816B0008             lwz r11,0x8(r11)
+  082B7231C  556A077A             rlwinm r10,r11,0x0,0x1d,0x1d
+  082B72320  2F0A0000             cmpwi cr6,r10,0x0
+  082B72324  409A000C             bne cr6,0x82b72330
+  082B72328  38600001             li r3,0x1
+  082B7232C  48000054             b 0x82b72380
+LAB_82b72330:
+  082B72330  3BC00000             li r30,0x0
+  082B72334  2B1C0000             cmplwi cr6,r28,0x0
+  082B72338  419A0048             beq cr6,0x82b72380
+LAB_82b7233c:
+  082B7233C  817F0010             lwz r11,0x10(r31)
+  082B72340  2B0B0000             cmplwi cr6,r11,0x0
+  082B72344  419A003C             beq cr6,0x82b72380
+  082B72348  817D0004             lwz r11,0x4(r29)
+  082B7234C  7FE4FB78             or r4,r31,r31
+  082B72350  7FA3EB78             or r3,r29,r29
+  082B72354  814B001C             lwz r10,0x1c(r11)
+  082B72358  7D4903A6             mtspr CTR,r10
+  082B7235C  4E800421             bctrl
+  082B72360  2F030000             cmpwi cr6,r3,0x0
+  082B72364  409A001C             bne cr6,0x82b72380
+  082B72368  3BDE0001             addi r30,r30,0x1
+  082B7236C  3BFF001C             addi r31,r31,0x1c
+  082B72370  7F1EE040             cmplw cr6,r30,r28
+  082B72374  4198FFC8             blt cr6,0x82b7233c
+  082B72378  48000008             b 0x82b72380
+LAB_82b7237c:
+  082B7237C  38600008             li r3,0x8
+LAB_82b72380:
+  082B72380  2B1D0000             cmplwi cr6,r29,0x0
+  082B72384  419A0008             beq cr6,0x82b7238c
+  082B72388  907D0008             stw r3,0x8(r29)
+LAB_82b7238c:
+  082B7238C  38210080             addi r1,r1,0x80
+  082B72390  4810C1E8             b 0x82c7e578

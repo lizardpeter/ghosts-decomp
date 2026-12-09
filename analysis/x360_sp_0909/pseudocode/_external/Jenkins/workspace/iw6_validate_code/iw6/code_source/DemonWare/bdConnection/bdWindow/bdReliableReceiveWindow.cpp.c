@@ -17,6 +17,101 @@ int bdReliableReceiveWindow__bdReliableReceiveWindow(int param_1)
 }
 
 
+// 082AAD788  bdReliableReceiveWindow::~bdReliableReceiveWindow  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdWindow/bdReliableReceiveWindow.cpp:26)
+
+void bdReliableReceiveWindow___bdReliableReceiveWindow(longlong param_1)
+
+{
+  undefined4 uStack00000014;
+  
+  uStack00000014 = (undefined4)param_1;
+  bdReference<bdTaskByteBuffer>___bdReference<bdTaskByteBuffer>(param_1 + 0x218);
+  _eh_vector_destructor_iterator_(param_1 + 0xc,4,0x80,0xffffffff82aa98d0);
+  return;
+}
+
+
+// 082AADED0  bdReliableReceiveWindow::add  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdWindow/bdReliableReceiveWindow.cpp:30)
+
+undefined8 bdReliableReceiveWindow__add(undefined8 param_1,undefined8 param_2)
+
+{
+  undefined4 *puVar1;
+  undefined2 uVar4;
+  int iVar2;
+  char cVar7;
+  uint uVar3;
+  short sVar5;
+  short sVar6;
+  int *piVar9;
+  undefined8 uVar8;
+  undefined8 uVar10;
+  undefined8 uVar11;
+  int iVar12;
+  undefined8 uVar13;
+  undefined4 local_50;
+  undefined1 auStack_4c [4];
+  undefined1 local_48 [72];
+  
+  puVar1 = (undefined4 *)FUN_82a8cfcc();
+  piVar9 = (int *)param_2;
+  uVar13 = 1;
+  if (*piVar9 == 0) {
+    MyAssertHandler(0xffffffff822514e0,0x22,0,0xffffffff82000fd4,0xffffffff8225176c,
+                    0xffffffff8225177c);
+  }
+  uVar4 = bdDataChunk__getSequenceNumber(*piVar9);
+  bdSequenceNumber__bdSequenceNumber(&local_50,puVar1,uVar4,0x10);
+  iVar2 = (**(code **)(*(int *)*piVar9 + 0x10))();
+  cVar7 = bdSequenceNumber__operator<(&local_50,puVar1);
+  if ((cVar7 == '\0') && ((int)puVar1[0x84] < puVar1[0x85] + iVar2)) {
+    uVar11 = 0xffffffff8225174c;
+    uVar10 = 0x4b;
+LAB_82aadf9c:
+    uVar13 = 0;
+    uVar8 = 0xffffffff82244748;
+  }
+  else {
+    bdUserGroups__bdUserGroups(auStack_4c,0x80);
+    uVar8 = bdSequenceNumber__operator_(local_48,puVar1 + 2,auStack_4c);
+    cVar7 = bdSequenceNumber__operator>(&local_50,uVar8);
+    if (cVar7 != '\0') {
+      uVar11 = 0xffffffff8225172c;
+      uVar10 = 0x30;
+      goto LAB_82aadf9c;
+    }
+    cVar7 = bdSequenceNumber__operator>(&local_50,puVar1 + 2);
+    if (cVar7 == '\0') goto LAB_82aae0d0;
+    uVar3 = get_digit_count(&local_50);
+    iVar12 = (uVar3 & 0x7f) + 3;
+    iVar2 = puVar1[iVar12];
+    if (iVar2 == 0) {
+      iVar2 = (**(code **)(*(int *)*piVar9 + 0x10))();
+      puVar1[0x85] = iVar2 + puVar1[0x85];
+      bdReference<bdMessage>__operator_(puVar1 + iVar12,param_2);
+      cVar7 = bdSequenceNumber__operator>(&local_50,puVar1);
+      if (cVar7 != '\0') {
+        *puVar1 = local_50;
+      }
+      goto LAB_82aae0d0;
+    }
+    sVar5 = bdDataChunk__getSequenceNumber();
+    sVar6 = bdDataChunk__getSequenceNumber(iVar2);
+    if (sVar6 == sVar5) goto LAB_82aae0d0;
+    uVar11 = 0xffffffff82251710;
+    uVar8 = 0xffffffff822430fc;
+    uVar10 = 0x44;
+    uVar13 = 2;
+  }
+  bdLogMessage(uVar13,uVar8,0xffffffff82251480,0xffffffff822514e0,0xffffffff822516f0,uVar10,uVar11);
+  uVar13 = 0;
+LAB_82aae0d0:
+  bdReliableReceiveWindow__calculateAck(puVar1);
+  bdReference<bdTaskByteBuffer>___bdReference<bdTaskByteBuffer>(param_2);
+  return uVar13;
+}
+
+
 // 082AAD820  bdReliableReceiveWindow::getDataToSend  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdWindow/bdReliableReceiveWindow.cpp:87)
 
 void bdReliableReceiveWindow__getDataToSend(int param_1,undefined8 param_2)
@@ -54,10 +149,192 @@ void bdReliableReceiveWindow__getDataToSend(int param_1,undefined8 param_2)
 
 // 082AAD8E0  bdReliableReceiveWindow::getNextToRead  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdWindow/bdReliableReceiveWindow.cpp:105)
 
-void bdReliableReceiveWindow__getNextToRead(void)
+undefined4 * bdReliableReceiveWindow__getNextToRead(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  int iVar1;
+  int iVar2;
+  undefined4 *puVar5;
+  longlong lVar3;
+  undefined2 uVar6;
+  char cVar7;
+  undefined8 uVar4;
+  longlong lVar8;
+  longlong lVar9;
+  undefined1 local_40 [4];
+  undefined1 auStack_3c [60];
+  
+  puVar5 = (undefined4 *)FUN_82a8cfd4();
+  *puVar5 = 0;
+  lVar9 = param_2 + 8;
+  lVar3 = get_digit_count(lVar9);
+  bdUserGroups__bdUserGroups(local_40,1);
+  bdSequenceNumber__operator_(auStack_3c,lVar9,local_40);
+  lVar3 = ((lVar3 + 1U & 0x7f) + 3) * 4;
+  lVar8 = lVar3 + param_2;
+  iVar2 = (int)param_2;
+  iVar1 = *(int *)((int)lVar3 + iVar2);
+  if (iVar1 != 0) {
+    uVar6 = bdDataChunk__getSequenceNumber();
+    bdSequenceNumber__bdSequenceNumber(local_40,lVar9,uVar6,0x10);
+    cVar7 = bdSequenceNumber__operator__(auStack_3c,local_40);
+    if (cVar7 == '\0') {
+      get_digit_count(local_40);
+      uVar4 = get_digit_count(auStack_3c);
+      bdLogMessage(0,0xffffffff82244748,0xffffffff82251480,0xffffffff822514e0,0xffffffff82251578,
+                   0x86,0xffffffff82251554,uVar4);
+    }
+    else {
+      bdReference<bdMessage>__operator_(puVar5,lVar8);
+      bdReference<bdTaskByteBuffer>__operator_(lVar8,0);
+      *(int *)lVar9 = iVar1;
+      lVar3 = (**(code **)(*(int *)*puVar5 + 0x10))();
+      lVar3 = (ulonglong)*(uint *)(iVar2 + 0x214) - lVar3;
+      *(int *)(iVar2 + 0x214) = (int)lVar3;
+      if (*(int *)(iVar2 + 0x218) == 0) {
+        bdLogMessage(2,0xffffffff822430fc,0xffffffff82251480,0xffffffff822514e0,0xffffffff82251578,
+                     0x81,0xffffffff822515a0);
+      }
+      else {
+        bdSAckChunk__setWindowCredit
+                  (*(int *)(iVar2 + 0x218),(ulonglong)*(uint *)(iVar2 + 0x210) - lVar3);
+      }
+    }
+  }
+  return puVar5;
+}
+
+
+// 082AADAD0  bdReliableReceiveWindow::calculateAck  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdWindow/bdReliableReceiveWindow.cpp:142)
+
+void bdReliableReceiveWindow__calculateAck(void)
+
+{
+  int iVar1;
+  int iVar4;
+  char cVar12;
+  undefined4 *puVar5;
+  undefined8 uVar2;
+  ulonglong uVar3;
+  uint uVar7;
+  undefined4 uVar8;
+  short sVar9;
+  short sVar10;
+  undefined2 uVar11;
+  undefined1 *puVar13;
+  undefined4 *puVar14;
+  undefined1 local_b0 [4];
+  undefined1 local_ac [4];
+  undefined1 auStack_a8 [4];
+  undefined1 auStack_a4 [4];
+  undefined1 auStack_a0 [4];
+  undefined1 auStack_9c [4];
+  undefined1 local_98 [4];
+  undefined1 auStack_94 [4];
+  undefined1 auStack_90 [4];
+  undefined1 auStack_8c [4];
+  undefined1 auStack_88 [4];
+  undefined1 auStack_84 [4];
+  undefined1 auStack_80 [4];
+  undefined1 auStack_7c [4];
+  int local_78 [30];
+  undefined1 *puVar6;
+  
+  iVar4 = FUN_82a8cfb4();
+  puVar5 = (undefined4 *)(iVar4 + 8);
+  puVar14 = (undefined4 *)(iVar4 + 4);
+  cVar12 = bdSequenceNumber__operator>(puVar14,puVar5);
+  if (cVar12 == '\0') {
+    bdUserGroups__bdUserGroups(local_ac,1);
+    puVar13 = local_ac;
+    puVar6 = auStack_9c;
+  }
+  else {
+    bdUserGroups__bdUserGroups(auStack_a8,1);
+    puVar13 = auStack_a8;
+    puVar6 = local_98;
+    puVar5 = puVar14;
+  }
+  puVar5 = (undefined4 *)bdSequenceNumber__operator_(puVar6,puVar5,puVar13);
+  uVar8 = *puVar5;
+  while ((cVar12 = bdSequenceNumber__operator<_(local_b0,iVar4), cVar12 != '\0' &&
+         (uVar7 = get_digit_count(local_b0), *(int *)(((uVar7 & 0x7f) + 3) * 4 + iVar4) != 0))) {
+    *puVar14 = uVar8;
+    bdSequenceNumber__operator__(local_98,local_b0,0);
+  }
+  uVar2 = bdUserGroups__bdUserGroups(local_98,0xffffffffffffffff);
+  cVar12 = bdSequenceNumber__operator__(puVar14,uVar2);
+  if (cVar12 != '\0') {
+    uVar3 = bdMemory__allocate(0x28);
+    if ((uVar3 & 0xffffffff) == 0) {
+      uVar2 = 0;
+    }
+    else {
+      uVar2 = bdSAckChunk__bdSAckChunk
+                        (uVar3,(ulonglong)*(uint *)(iVar4 + 0x210) -
+                               (ulonglong)*(uint *)(iVar4 + 0x214),0);
+    }
+    puVar5 = (undefined4 *)(iVar4 + 0x218);
+    bdReference<bdTaskByteBuffer>__operator_(puVar5,uVar2);
+    local_78[0] = 0;
+    bdUserGroups__bdUserGroups(auStack_a8,1);
+    bdSequenceNumber__operator_(local_98,puVar14,auStack_a8);
+    cVar12 = bdSequenceNumber__operator<_(local_b0,iVar4);
+    while (cVar12 != '\0') {
+      uVar7 = get_digit_count(local_b0);
+      if (*(int *)(((uVar7 & 0x7f) + 3) * 4 + iVar4) == 0) {
+        if (local_78[0] != 0) {
+          bdUserGroups__bdUserGroups(auStack_a4,1);
+          uVar2 = bdSequenceNumber__operator_(auStack_90,local_b0,auStack_a4);
+          bdSequenceNumber__operator_(auStack_8c,uVar2,puVar14);
+          uVar8 = get_digit_count();
+          bdSAckChunk__addGap(*puVar5,local_78);
+          bdUserGroups__bdUserGroups(auStack_a0,local_78[0]);
+          bdSequenceNumber__operator_(auStack_88,puVar14,auStack_a0);
+          uVar2 = get_digit_count();
+          bdUserGroups__bdUserGroups(local_98,uVar2);
+          bdUserGroups__bdUserGroups(auStack_9c,uVar8);
+          bdSequenceNumber__operator_(auStack_84,puVar14,auStack_9c);
+          uVar2 = get_digit_count();
+          bdUserGroups__bdUserGroups(auStack_a8,uVar2);
+          while (cVar12 = bdSequenceNumber__operator<(local_ac,auStack_a8), cVar12 != '\0') {
+            uVar7 = get_digit_count(local_ac);
+            iVar1 = (uVar7 + (((int)uVar7 >> 7) + (uint)((int)uVar7 < 0 && (uVar7 & 0x7f) != 0) &
+                             0x1ffffff) * -0x80 + 3) * 4;
+            if (*(int *)(iVar1 + iVar4) == 0) {
+              MyAssertHandler(0xffffffff822514e0,0xc6,0,0xffffffff82000fd4,0xffffffff82251604,
+                              0xffffffff822515f0);
+            }
+            uVar8 = *(undefined4 *)(iVar1 + iVar4);
+            sVar9 = get_digit_count(local_ac);
+            sVar10 = bdDataChunk__getSequenceNumber(uVar8);
+            if (sVar10 != sVar9) {
+              MyAssertHandler(0xffffffff822514e0,200,0,0xffffffff82000fd4,0xffffffff82251638,
+                              0xffffffff82251620);
+            }
+            bdSequenceNumber__operator__(auStack_80,local_ac,0);
+          }
+          local_78[0] = 0;
+        }
+      }
+      else if (local_78[0] == 0) {
+        bdSequenceNumber__operator_(auStack_94,local_b0,puVar14);
+        local_78[0] = get_digit_count();
+      }
+      bdSequenceNumber__operator__(auStack_7c,local_b0,0);
+      cVar12 = bdSequenceNumber__operator<_(local_b0,iVar4);
+    }
+    if (local_78[0] != 0) {
+      bdUserGroups__bdUserGroups(local_98,1);
+      uVar2 = bdSequenceNumber__operator_(auStack_7c,local_b0,local_98);
+      bdSequenceNumber__operator_(auStack_80,uVar2,puVar14);
+      get_digit_count();
+      bdSAckChunk__addGap(*puVar5,local_78);
+    }
+    uVar8 = *puVar5;
+    uVar11 = get_digit_count(puVar14);
+    bdSAckChunk__setCumulativeAck(uVar8,uVar11);
+  }
+  return;
 }
 

@@ -5,7 +5,28 @@
 void GfxSparkSurfIter__SkipToNextDrawGroup(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  uint uVar1;
+  short sVar2;
+  uint *puVar3;
+  undefined4 *puVar4;
+  short local_40;
+  
+  puVar3 = (uint *)FUN_82c7e524();
+  local_40 = (short)((uint)*(undefined4 *)*puVar3 >> 0x10);
+  sVar2 = local_40;
+  while( true ) {
+    if (puVar3[1] <= *puVar3) {
+      MyAssertHandler(0xffffffff8225f098,0x55,0,0xffffffff82000c0c,0xffffffff8225f0f4);
+    }
+    uVar1 = *puVar3;
+    puVar4 = (undefined4 *)(uVar1 + 4);
+    *puVar3 = (uint)puVar4;
+    if (uVar1 + 4 == puVar3[1]) break;
+    local_40 = (short)((uint)*puVar4 >> 0x10);
+    if (local_40 != sVar2) {
+      return;
+    }
+  }
+  return;
 }
 

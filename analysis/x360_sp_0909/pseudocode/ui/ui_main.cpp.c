@@ -19,8 +19,8 @@ undefined8 UI_GetClientInfo(undefined8 param_1)
 
 {
   if ((int)param_1 != 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82188950,0x10e,0,0xffffffff82000f5c,0xffffffff82000f78,param_1);
+    return 0xffffffff83f6b1c8;
   }
   return 0xffffffff83f6b1c8;
 }
@@ -32,7 +32,6 @@ undefined8 UI_GetLocalVarsContext(undefined8 param_1)
 
 {
   if ((int)param_1 != 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82188950,0x10e,0,0xffffffff82000f5c,0xffffffff82000f78,param_1);
   }
   return 0xffffffff83f6b4ec;
@@ -45,8 +44,8 @@ undefined8 UI_GetClientDC(undefined8 param_1)
 
 {
   if ((int)param_1 != 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82188950,0x10e,0,0xffffffff82000f5c,0xffffffff82000f78,param_1);
+    return 0xffffffff83f6b1c8;
   }
   return 0xffffffff83f6b1c8;
 }
@@ -139,8 +138,28 @@ void TRACK_ui_main(void)
 void UI_AssetCache(void)
 
 {
-                    /* WARNING: Subroutine does not return */
   FUN_82a8cfdc();
+  DAT_83f6b190 = Material_RegisterHandle(0xffffffff82018d74,3);
+  DAT_83f6b180 = Material_RegisterHandle(0xffffffff821892d8,3);
+  DAT_83f6b174 = Material_RegisterHandle(0xffffffff821892bc,3);
+  DAT_83f6b170 = Material_RegisterHandle(0xffffffff821892a4,3);
+  DAT_83f6b178 = Material_RegisterHandle(0xffffffff8218928c,3);
+  DAT_83f6b17c = Material_RegisterHandle(0xffffffff82189270,3);
+  DAT_83f6b184 = Material_RegisterHandle(0xffffffff821892d8,3);
+  DAT_83f6b188 = Material_RegisterHandle(0xffffffff82189264,3);
+  DAT_83f6b18c = Material_RegisterHandle(0xffffffff82189254,3);
+  DAT_83f6b198 = Material_RegisterHandle(0xffffffff82189240,3);
+  DAT_83f6b19c = Material_RegisterHandle(0xffffffff82189228,3);
+  DAT_83f6b1a0 = CL_RegisterFont(0xffffffff82189218,0);
+  DAT_83f6b1a4 = CL_RegisterFont(0xffffffff82189208,0);
+  DAT_83f6b1a8 = CL_RegisterFont(0xffffffff8204fcb4,0);
+  DAT_83f6b1ac = CL_RegisterFont(0xffffffff821891f8,0);
+  DAT_83f6b1b0 = CL_RegisterFont(0xffffffff821891e4,0);
+  DAT_83f6b1b4 = CL_RegisterFont(0xffffffff821891d0,0);
+  DAT_83f6b1b8 = CL_RegisterFont(0xffffffff821891bc,0);
+  DAT_83f6b1bc = CL_RegisterFont(0xffffffff821891a8,0);
+  DAT_83f6b1c0 = CL_RegisterFont(0xffffffff82189194,0);
+  return;
 }
 
 
@@ -168,33 +187,168 @@ void UI_SetScissorRect(double param_1,double param_2,double param_3,double param
 }
 
 
-// 082730B08  UI_DrawRect  (ui/ui_main.cpp:463)
+// 082730988  UI_DrawSides  (ui/ui_main.cpp:442)
 
-void UI_DrawRect(void)
+void UI_DrawSides(undefined8 param_1,undefined8 param_2,double param_3,undefined8 param_4,
+                 double param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 uVar1;
+  double extraout_f1;
+  double dVar2;
+  undefined8 uVar3;
+  
+  FUN_82a8cfd4();
+  uVar1 = FUN_82a8d430();
+  uVar3 = 0;
+  dVar2 = extraout_f1;
+  CL_DrawStretchPic();
+  CL_DrawStretchPic((double)(float)((double)(float)(dVar2 + param_3) - param_5),param_2,param_5,
+                    param_4,uVar3,uVar3,uVar3,uVar3,uVar1);
+  FUN_82a8d47c();
+  return;
+}
+
+
+// 082730A48  UI_DrawTopBottom  (ui/ui_main.cpp:449)
+
+void UI_DrawTopBottom(undefined8 param_1,double param_2,undefined8 param_3,double param_4,
+                     double param_5)
+
+{
+  undefined8 uVar1;
+  undefined8 extraout_f1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  
+  FUN_82a8cfd4();
+  uVar1 = FUN_82a8d430();
+  uVar3 = 0;
+  uVar2 = extraout_f1;
+  CL_DrawStretchPic();
+  CL_DrawStretchPic(uVar2,(double)(float)((double)(float)(param_2 + param_4) - param_5),param_3,
+                    param_5,uVar3,uVar3,uVar3,uVar3,uVar1);
+  FUN_82a8d47c();
+  return;
+}
+
+
+// 082730B08  UI_DrawRect  (ui/ui_main.cpp:463)
+
+void UI_DrawRect(undefined8 param_1,double param_2,undefined8 param_3,double param_4,double param_5)
+
+{
+  undefined8 uVar1;
+  undefined8 extraout_f1;
+  undefined8 uVar2;
+  
   FUN_82a8cfd8();
+  uVar1 = FUN_82a8d434();
+  uVar2 = extraout_f1;
+  UI_DrawTopBottom();
+  UI_DrawSides(uVar2,(double)(float)(param_2 + param_5),param_3,
+               -(double)(float)(param_5 * 2.0 - param_4),param_5,uVar1);
+  FUN_82a8d480();
+  return;
 }
 
 
 // 082733B50  UI_DrawHighlightRect  (ui/ui_main.cpp:470)
 
-void UI_DrawHighlightRect(void)
+/* WARNING: Type propagation algorithm not settling */
+
+void UI_DrawHighlightRect
+               (undefined8 param_1,double param_2,double param_3,double param_4,double param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined4 uVar1;
+  undefined8 uVar2;
+  undefined8 in_r8;
+  undefined8 in_r9;
+  double extraout_f1;
+  float in_stack_0000001c;
+  float in_stack_00000024;
+  float in_stack_0000002c;
+  float in_stack_00000034;
+  undefined4 in_stack_00000054;
+  undefined4 in_stack_0000005c;
+  float local_60;
+  float local_5c [4];
+  float local_4c;
+  float local_48;
+  float local_44;
+  float local_40;
+  float local_3c;
+  float local_38;
+  float local_34;
+  
+  uVar2 = FUN_82a8cfdc();
+  in_stack_0000001c = (float)extraout_f1;
+  in_stack_00000024 = (float)param_2;
+  in_stack_0000002c = (float)param_3;
+  in_stack_00000034 = (float)param_4;
+  ScrPlace_ApplyRect(uVar2,&stack0x0000001c,&stack0x00000024,&stack0x0000002c,&stack0x00000034);
+  local_5c[0] = (float)param_5;
+  local_60 = (float)param_5;
+  local_5c[1] = 0.0;
+  local_5c[2] = 0.0;
+  ScrPlace_ApplyRect(uVar2,local_5c + 1,local_5c + 2,local_5c,&local_60,in_r8,in_r9);
+  uVar1 = in_stack_00000054;
+  local_44 = in_stack_00000024;
+  local_48 = in_stack_0000001c + in_stack_0000002c;
+  local_38 = local_5c[0] + in_stack_0000001c;
+  local_3c = local_60 + in_stack_00000024;
+  local_5c[3] = in_stack_0000001c;
+  local_40 = local_48 - local_5c[0];
+  local_4c = in_stack_00000024;
+  local_34 = local_3c;
+  R_AddCmdDrawQuadPic(local_5c + 3,in_stack_00000054,DAT_83f6b190);
+  local_34 = in_stack_00000024 + in_stack_00000034;
+  local_48 = local_5c[0] + in_stack_0000001c;
+  local_5c[3] = in_stack_0000001c;
+  local_44 = local_60 + in_stack_00000024;
+  local_38 = in_stack_0000001c;
+  local_4c = in_stack_00000024;
+  local_3c = local_34 - local_60;
+  local_40 = local_48;
+  R_AddCmdDrawQuadPic(local_5c + 3,uVar1,DAT_83f6b190);
+  uVar1 = in_stack_0000005c;
+  local_5c[3] = in_stack_0000001c;
+  local_4c = in_stack_00000024 + in_stack_00000034;
+  local_38 = in_stack_0000001c + in_stack_0000002c;
+  local_48 = local_5c[0] + in_stack_0000001c;
+  local_44 = local_4c - local_60;
+  local_40 = local_38 - local_5c[0];
+  local_3c = local_44;
+  local_34 = local_4c;
+  R_AddCmdDrawQuadPic(local_5c + 3,in_stack_0000005c,DAT_83f6b190);
+  local_44 = in_stack_00000024 + in_stack_00000034;
+  local_5c[3] = in_stack_0000001c + in_stack_0000002c;
+  local_34 = local_60 + in_stack_00000024;
+  local_4c = in_stack_00000024;
+  local_3c = local_44 - local_60;
+  local_40 = local_5c[3] - local_5c[0];
+  local_48 = local_5c[3];
+  local_38 = local_40;
+  R_AddCmdDrawQuadPic(local_5c + 3,uVar1,DAT_83f6b190);
+  return;
 }
 
 
 // 082730B88  UI_TextWidth  (ui/ui_main.cpp:512)
 
-void UI_TextWidth(void)
+int UI_TextWidth(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined8 uVar1;
+  int iVar2;
+  double dVar3;
+  
+  uVar1 = FUN_82a8cfdc();
+  dVar3 = (double)R_NormalizedTextScale(param_3);
+  iVar2 = R_TextWidth(uVar1,param_2,param_3);
+  dVar3 = floor((double)(float)((double)(longlong)iVar2 * dVar3 + 0.5));
+  return (int)dVar3;
 }
 
 
@@ -239,7 +393,6 @@ char * UI_TruncateEscapeCharacterTextWithEllipsis
       pcVar6 = pcVar6 + 1;
     } while (cVar1 != '\0');
     if ((char *)0x3ff < pcVar6 + (-1 - (int)pcVar4)) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82188950,0x224,0,0xffffffff82000bdc,0xffffffff82189ad4);
     }
     I_strncpyz(acStack_450,pcVar4,0x400);
@@ -349,8 +502,8 @@ undefined4 UI_GetLocalClientUIContextMilliseconds(undefined8 param_1)
 
 {
   if ((int)param_1 != 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82188950,0x10e,0,0xffffffff82000f5c,0xffffffff82000f78,param_1);
+    return DAT_83f6b1d0;
   }
   return DAT_83f6b1d0;
 }
@@ -358,41 +511,155 @@ undefined4 UI_GetLocalClientUIContextMilliseconds(undefined8 param_1)
 
 // 082730CF0  UI_DrawText  (ui/ui_main.cpp:635)
 
-void UI_DrawText(void)
+void UI_DrawText(undefined8 param_1,double param_2,undefined8 param_3,undefined8 param_4,
+                undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
+                undefined8 param_9,undefined8 param_10,undefined8 param_11)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  undefined8 uVar1;
+  double extraout_f1;
+  double dVar2;
+  double dVar3;
+  float in_stack_00000034;
+  float in_stack_0000003c;
+  undefined4 in_stack_00000064;
+  float local_50;
+  float local_4c [19];
+  
+  uVar1 = FUN_82a8cfd0();
+  in_stack_00000034 = (float)extraout_f1;
+  in_stack_0000003c = (float)param_2;
+  dVar2 = (double)R_NormalizedTextScale(param_3,param_7);
+  local_4c[0] = (float)dVar2;
+  local_50 = (float)dVar2;
+  ScrPlace_ApplyRect(uVar1,&stack0x00000034,&stack0x0000003c,local_4c,&local_50,param_10,param_11);
+  dVar3 = 0.5;
+  dVar2 = floor((double)(in_stack_00000034 + 0.5));
+  in_stack_00000034 = (float)dVar2;
+  dVar2 = floor((double)(float)((double)in_stack_0000003c + dVar3));
+  in_stack_0000003c = (float)dVar2;
+  CL_DrawTextPhysical((double)in_stack_00000034,(double)in_stack_0000003c,(double)local_4c[0],
+                      (double)local_50,param_5,param_6,param_7);
+  return;
 }
 
 
 // 082730DB8  UI_DrawTextWithGlow  (ui/ui_main.cpp:652)
 
-void UI_DrawTextWithGlow(void)
+void UI_DrawTextWithGlow(undefined8 param_1,double param_2,undefined8 param_3,undefined8 param_4,
+                        undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
+                        undefined8 param_9,undefined8 param_10,undefined8 param_11)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  undefined8 uVar1;
+  double extraout_f1;
+  double dVar2;
+  double dVar3;
+  float in_stack_00000034;
+  float in_stack_0000003c;
+  undefined4 in_stack_0000005c;
+  undefined4 in_stack_00000064;
+  undefined4 in_stack_0000006c;
+  char in_stack_00000077;
+  undefined1 in_stack_0000007f;
+  undefined4 in_stack_00000084;
+  undefined4 in_stack_0000008c;
+  undefined4 in_stack_00000094;
+  undefined4 in_stack_0000009c;
+  undefined4 in_stack_000000a4;
+  undefined4 in_stack_000000ac;
+  float local_50;
+  float local_4c [19];
+  
+  uVar1 = FUN_82a8cfd0();
+  in_stack_00000034 = (float)extraout_f1;
+  in_stack_0000003c = (float)param_2;
+  dVar2 = (double)R_NormalizedTextScale(param_3,param_7);
+  local_4c[0] = (float)dVar2;
+  local_50 = (float)dVar2;
+  ScrPlace_ApplyRect(uVar1,&stack0x00000034,&stack0x0000003c,local_4c,&local_50,param_10,param_11);
+  dVar3 = 0.5;
+  dVar2 = floor((double)(in_stack_00000034 + 0.5));
+  in_stack_00000034 = (float)dVar2;
+  dVar2 = floor((double)(float)((double)in_stack_0000003c + dVar3));
+  in_stack_0000003c = (float)dVar2;
+  if (in_stack_00000077 == '\0') {
+    CL_DrawTextPhysicalWithEffects
+              ((double)in_stack_00000034,(double)in_stack_0000003c,(double)local_4c[0],
+               (double)local_50,param_5,param_6,param_7);
+  }
+  else {
+    R_AddCmdDrawTextSubtitle();
+  }
+  return;
 }
 
 
 // 082730F00  UI_DrawTextNoSnap  (ui/ui_main.cpp:672)
 
-void UI_DrawTextNoSnap(void)
+void UI_DrawTextNoSnap(undefined8 param_1,double param_2,undefined8 param_3,undefined8 param_4,
+                      undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
+                      undefined8 param_9,undefined8 param_10,undefined8 param_11)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  undefined8 uVar1;
+  double extraout_f1;
+  double dVar2;
+  float in_stack_00000034;
+  float in_stack_0000003c;
+  undefined4 in_stack_00000064;
+  float local_40;
+  float local_3c [15];
+  
+  uVar1 = FUN_82a8cfd0();
+  in_stack_00000034 = (float)extraout_f1;
+  in_stack_0000003c = (float)param_2;
+  dVar2 = (double)R_NormalizedTextScale(param_3,param_7);
+  local_3c[0] = (float)dVar2;
+  local_40 = (float)dVar2;
+  ScrPlace_ApplyRect(uVar1,&stack0x00000034,&stack0x0000003c,local_3c,&local_40,param_10,param_11);
+  CL_DrawTextPhysical((double)in_stack_00000034,(double)in_stack_0000003c,(double)local_3c[0],
+                      (double)local_40,param_5,param_6,param_7);
+  return;
 }
 
 
 // 082730F98  UI_DrawTextWithCursor  (ui/ui_main.cpp:685)
 
-void UI_DrawTextWithCursor(void)
+void UI_DrawTextWithCursor
+               (undefined8 param_1,double param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
+               undefined8 param_9,undefined8 param_10,undefined8 param_11)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  undefined8 uVar1;
+  double extraout_f1;
+  double dVar2;
+  double dVar3;
+  float in_stack_00000034;
+  float in_stack_0000003c;
+  undefined4 in_stack_00000064;
+  undefined4 in_stack_0000006c;
+  undefined1 in_stack_00000077;
+  float local_50;
+  float local_4c [19];
+  
+  uVar1 = FUN_82a8cfd0();
+  in_stack_00000034 = (float)extraout_f1;
+  in_stack_0000003c = (float)param_2;
+  dVar2 = (double)R_NormalizedTextScale(param_3,param_7);
+  local_4c[0] = (float)dVar2;
+  local_50 = (float)dVar2;
+  ScrPlace_ApplyRect(uVar1,&stack0x00000034,&stack0x0000003c,local_4c,&local_50,param_10,param_11);
+  dVar3 = 0.5;
+  dVar2 = floor((double)(in_stack_00000034 + 0.5));
+  in_stack_00000034 = (float)dVar2;
+  dVar2 = floor((double)(float)((double)in_stack_0000003c + dVar3));
+  in_stack_0000003c = (float)dVar2;
+  CL_DrawTextPhysicalWithCursor
+            ((double)in_stack_00000034,(double)in_stack_0000003c,(double)local_4c[0],
+             (double)local_50,param_5,param_6,param_7);
+  return;
 }
 
 
@@ -401,8 +668,46 @@ void UI_DrawTextWithCursor(void)
 void UI_DrawCinematicSubtitle(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  undefined8 uVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  char *pcVar4;
+  undefined1 *puVar5;
+  undefined8 uVar6;
+  undefined1 local_490 [80];
+  char local_440;
+  char local_43f;
+  undefined1 auStack_43e [1086];
+  
+  uVar1 = FUN_82a8cfd4();
+  uVar6 = 0xc06c200000000000;
+  uVar2 = ScrPlace_GetActivePlacement();
+  uVar3 = R_RegisterFont(0xffffffff821891e4,1);
+  if ((int)uVar1 != 0) {
+    MyAssertHandler(0xffffffff82188950,0x10e,0,0xffffffff82000f5c,0xffffffff82000f78,uVar1);
+  }
+  if (DAT_83f6ccec == 0) {
+    StringTable_GetAsset(0xffffffff82189718,0xffffffff83f6ccec);
+  }
+  UI_GetSubtitleText(uVar1,DAT_83f6ccec,&stack0x00000000 + -0x440,0x400);
+  pcVar4 = &stack0x00000000 + -0x440;
+  if (local_440 == '@') {
+    puVar5 = &stack0x00000000 + -0x43f;
+    if (local_43f == '\x1f') {
+      puVar5 = &stack0x00000000 + -0x43e;
+      uVar1 = 0;
+    }
+    else {
+      uVar1 = SEH_StringEd_GetString(&stack0x00000000 + -0x43f);
+    }
+    pcVar4 = (char *)UI_CheckStringTranslation(puVar5,uVar1);
+  }
+  if (*pcVar4 != '\0') {
+    UI_DrawWrappedTextSubtitled
+              (uVar6,0x4074500000000000,0x3fd851eb80000000,uVar2,pcVar4,&stack0x00000000 + -0x490,
+               uVar3);
+  }
+  return;
 }
 
 
@@ -487,10 +792,9 @@ void UI_UpdateSaveUI(void)
       Dvar_SetBool(DAT_83f6afa4,0);
       if (*(char *)(DAT_83f6b004 + 0x10) == '\0') {
         if (DAT_83f6b01c == 0) {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff82188950,0x342,0,0xffffffff82000bdc,0xffffffff8218930c);
         }
-        Menus_CloseByName(0xffffffff83f6b1c8);
+        Menus_CloseByName(0xffffffff83f6b1c8,DAT_83f6b01c);
       }
       else {
         LUI_SaveEvent(0,1,DAT_82c1a820);
@@ -511,7 +815,6 @@ void UI_UpdateTime(undefined8 param_1,int param_2)
   longlong lVar1;
   
   if ((int)param_1 != 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82188950,0x10e,0,0xffffffff82000f5c,0xffffffff82000f78,param_1);
   }
   DAT_83f6b1d4 = param_2 - DAT_83f6b1d0;
@@ -536,11 +839,32 @@ void UI_UpdateTime(undefined8 param_1,int param_2)
 
 // 0827314E8  AnyActiveControllersDisconnected  (ui/ui_main.cpp:875)
 
-void AnyActiveControllersDisconnected(void)
+undefined8 AnyActiveControllersDisconnected(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined4 *puVar1;
+  char cVar2;
+  longlong lVar3;
+  undefined4 local_30 [12];
+  
+  puVar1 = (undefined4 *)FUN_82a8cfdc();
+  if (puVar1 == (undefined4 *)0x0) {
+    MyAssertHandler(0xffffffff82188950,0x36f,0,0xffffffff82000bdc,0xffffffff8204c580);
+  }
+  lVar3 = 0;
+  while ((((cVar2 = GPad_IsActive(lVar3), cVar2 != '\0' ||
+           (cVar2 = CL_IsControllerActive(lVar3), cVar2 == '\0')) ||
+          ((DAT_82b09bb0 != 0 && (cVar2 = CL_IsSplitscreenControllerActive(lVar3), cVar2 == '\0'))))
+         || ((cVar2 = CL_DoesControllerIndexHaveALocalClientNum(lVar3,local_30), cVar2 == '\0' ||
+             (cVar2 = CL_IsLocalClientActive(local_30[0]), cVar2 == '\0'))))) {
+    lVar3 = lVar3 + 1;
+    if (3 < (int)lVar3) {
+      *puVar1 = 0xffffffff;
+      return 0;
+    }
+  }
+  *puVar1 = local_30[0];
+  return 1;
 }
 
 
@@ -569,7 +893,6 @@ void UI_CheckPendingInvitation(void)
   
   cVar1 = Menu_IsMenuOpenAndVisible(0,0xffffffff82189b50);
   if (cVar1 != '\0') {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82188950,0x39f,0,0xffffffff82000bdc,0xffffffff82189b00);
   }
   cVar1 = Live_HasPendingInvitation();
@@ -589,7 +912,6 @@ void UI_PlayerStart(void)
   undefined4 local_20 [4];
   
   if ((DAT_83f6b124 != 3) && (DAT_83f6b124 != 1)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82188950,0x3ae,0,0xffffffff82189b68,0xffffffff82189b98);
   }
   UI_SetActiveMenu(0,0);
@@ -604,7 +926,6 @@ void UI_PlayerStart(void)
   }
   cVar1 = Menu_IsMenuOpenAndVisible(0,0xffffffff82189b50);
   if (cVar1 != '\0') {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82188950,0x39f,0,0xffffffff82000bdc,0xffffffff82189b00);
   }
   cVar1 = Live_HasPendingInvitation();
@@ -615,14 +936,89 @@ void UI_PlayerStart(void)
 }
 
 
-// 082731750  UI_RefreshFullscreen  (ui/ui_main.cpp:1082)
+// 082731618  UI_DrawBuildNumber  (ui/ui_main.cpp:979)
 
-void UI_RefreshFullscreen(int param_1)
+void UI_DrawBuildNumber(void)
 
 {
-  if (param_1 != 0) {
-                    /* WARNING: Subroutine does not return */
-    MyAssertHandler(0xffffffff82188950,0x10e,0,0xffffffff82000f5c,0xffffffff82000f78);
+  undefined8 uVar1;
+  int iVar3;
+  undefined8 uVar2;
+  undefined8 in_r7;
+  undefined4 uVar4;
+  double dVar5;
+  double dVar6;
+  double dVar7;
+  
+  uVar1 = FUN_82a8cfdc();
+  dVar6 = (double)*(float *)(DAT_83f6afa8 + 0x10);
+  ScrPlace_GetActivePlacement();
+  dVar6 = (double)(float)((double)DAT_82e7cdc0 * dVar6);
+  iVar3 = R_IsHiDef();
+  if (iVar3 != 0) {
+    dVar6 = (double)(float)(dVar6 * 1.5);
+  }
+  uVar4 = DAT_83f6b1a4;
+  if ((((double)*(float *)(DAT_83f6b000 + 0x10) < dVar6) &&
+      (uVar4 = DAT_83f6b1b4, dVar6 < (double)*(float *)(DAT_83f6aff8 + 0x10))) &&
+     (uVar4 = DAT_83f6b1b0, (double)*(float *)(DAT_83f6affc + 0x10) <= dVar6)) {
+    uVar4 = DAT_83f6b1a0;
+  }
+  dVar7 = (double)*(float *)(DAT_83f6afa8 + 0x10);
+  dVar5 = (double)*(float *)(DAT_83f6afac + 0x14);
+  dVar6 = (double)*(float *)(DAT_83f6afac + 0x10);
+  uVar2 = UI_FormattedBuildNumber();
+  uVar1 = ScrPlace_GetActivePlacement(uVar1);
+  UI_DrawText(dVar6,dVar5,dVar7,uVar1,uVar2,0x40,uVar4,in_r7,0xffffffff8219f5f0,3,0);
+  return;
+}
+
+
+// 082735A30  UI_RefreshViewport  (ui/ui_main.cpp:1001)
+
+void UI_RefreshViewport(undefined8 param_1)
+
+{
+  int iVar1;
+  char cVar2;
+  
+  UI_UpdateSaveUI();
+  if ((int)param_1 != 0) {
+    MyAssertHandler(0xffffffff82188950,0x10e,0,0xffffffff82000f5c,0xffffffff82000f78,param_1);
+  }
+  iVar1 = Menu_Count(0xffffffff83f6b1c8);
+  if (iVar1 < 1) goto LAB_82735b18;
+  Menu_PaintViewport(0xffffffff83f6b1c8);
+  if ((DAT_83f6b124 == 3) &&
+     (cVar2 = Menu_IsMenuOpenAndVisible(0,0xffffffff82189c04), cVar2 != '\0')) {
+    if (DAT_82db6a50 == '\0') {
+      cVar2 = R_Cinematic_IsFinished();
+      if (cVar2 != '\0') goto LAB_82735af8;
+    }
+    else {
+      cVar2 = CoOp_IsPaused();
+      if (cVar2 == '\0') {
+LAB_82735af8:
+        UI_PlayerStart();
+      }
+    }
+  }
+  if (DAT_82e51208 == 0) {
+    UI_DrawBuildNumber(0);
+  }
+LAB_82735b18:
+  UI_KeyboardUpdate(DAT_83f6b1c8);
+  return;
+}
+
+
+// 082731750  UI_RefreshFullscreen  (ui/ui_main.cpp:1082)
+
+void UI_RefreshFullscreen(undefined8 param_1)
+
+{
+  if ((int)param_1 != 0) {
+    MyAssertHandler(0xffffffff82188950,0x10e,0,0xffffffff82000f5c,0xffffffff82000f78,param_1);
   }
   Menu_PaintFullscreen(0xffffffff83f6b1c8);
   return;
@@ -631,12 +1027,11 @@ void UI_RefreshFullscreen(int param_1)
 
 // 0827317A8  UI_ShutdownPerClient  (ui/ui_main.cpp:1091)
 
-void UI_ShutdownPerClient(int param_1)
+void UI_ShutdownPerClient(undefined8 param_1)
 
 {
-  if (param_1 != 0) {
-                    /* WARNING: Subroutine does not return */
-    MyAssertHandler(0xffffffff82188950,0x10e,0,0xffffffff82000f5c,0xffffffff82000f78);
+  if ((int)param_1 != 0) {
+    MyAssertHandler(0xffffffff82188950,0x10e,0,0xffffffff82000f5c,0xffffffff82000f78,param_1);
   }
   Menus_CloseAll(0xffffffff83f6b1c8);
   UILocalVar_Shutdown(0xffffffff83f6b4ec);
@@ -692,11 +1087,31 @@ ulonglong Load_ScriptMenu(undefined8 param_1,undefined8 param_2,undefined8 param
 
 // 082731948  UI_SavegameIndexFromFilename  (ui/ui_main.cpp:1166)
 
-void UI_SavegameIndexFromFilename(void)
+longlong UI_SavegameIndexFromFilename(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  ulonglong uVar1;
+  int iVar2;
+  longlong lVar3;
+  int *piVar4;
+  
+  uVar1 = FUN_82a8cfd8();
+  if ((uVar1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82188950,0x492,0,0xffffffff82000bdc,0xffffffff82044a20);
+  }
+  lVar3 = 0;
+  if (0 < DAT_83f74cf8) {
+    piVar4 = &DAT_83f74d04;
+    do {
+      iVar2 = I_stricmp(uVar1,*(undefined4 *)(&DAT_83f6ccf8 + *piVar4 * 0x40));
+      if (iVar2 == 0) {
+        return lVar3;
+      }
+      lVar3 = lVar3 + 1;
+      piVar4 = piVar4 + 1;
+    } while ((int)lVar3 < DAT_83f74cf8);
+  }
+  return -1;
 }
 
 
@@ -717,11 +1132,32 @@ ulonglong UI_SavegameIndexFromFilename2(void)
 
 // 082731A58  UI_DrawSaveGameShot  (ui/ui_main.cpp:1206)
 
-void UI_DrawSaveGameShot(void)
+void UI_DrawSaveGameShot(undefined8 param_1,float *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  undefined8 uVar1;
+  int iVar2;
+  int iVar3;
+  
+  uVar1 = FUN_82a8cfd0();
+  iVar2 = UI_SavegameIndexFromFilename(0xffffffff83f75119);
+  if ((iVar2 < 0) || (iVar2 = (&DAT_83f74d04)[iVar2], iVar2 < 0)) {
+    Material_RegisterHandle(0xffffffff82189380,3);
+  }
+  else if (((DAT_83f7525c == 0) || (*(int *)(&DAT_83f6cd00 + iVar2 * 0x40) == 0)) ||
+          (iVar3 = I_strnicmp(*(int *)(&DAT_83f6cd00 + iVar2 * 0x40),0xffffffff83f75260,0x40),
+          iVar3 != 0)) {
+    iVar2 = iVar2 * 0x40;
+    if (*(int *)(&DAT_83f6cd00 + iVar2) != 0) {
+      DAT_83f7525c = Material_RegisterRawImage(*(int *)(&DAT_83f6cd00 + iVar2),3);
+    }
+    if ((*(int *)(&DAT_83f6cd00 + iVar2) == 0) || (DAT_83f7525c == 0)) {
+      DAT_83f7525c = Material_RegisterHandle(0xffffffff82189380,3);
+    }
+    I_strncpyz(0xffffffff83f75260,*(undefined4 *)(&DAT_83f6cd00 + iVar2),0x40);
+  }
+  UI_DrawHandlePic((double)*param_2,(double)param_2[1],(double)param_2[2],(double)param_2[3],uVar1);
+  return;
 }
 
 
@@ -764,11 +1200,35 @@ void UI_DrawCinematic(void)
 
 // 0827341D8  UI_DrawKeyBindStatus  (ui/ui_main.cpp:1271)
 
-void UI_DrawKeyBindStatus(void)
+void UI_DrawKeyBindStatus(undefined8 param_1,float *param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  undefined8 uVar1;
+  int iVar2;
+  char *pcVar3;
+  undefined8 uVar4;
+  undefined8 extraout_f1;
+  undefined8 uVar5;
+  
+  uVar1 = FUN_82a8cfd0();
+  uVar5 = extraout_f1;
+  iVar2 = Display_KeyBindPending();
+  if (iVar2 == 0) {
+    pcVar3 = "EXE_KEYCHANGE";
+  }
+  else {
+    pcVar3 = "EXE_KEYWAIT";
+  }
+  if (*pcVar3 == '\x1f') {
+    pcVar3 = pcVar3 + 1;
+    uVar4 = 0;
+  }
+  else {
+    uVar4 = SEH_StringEd_GetString();
+  }
+  uVar4 = UI_CheckStringTranslation(pcVar3,uVar4);
+  UI_DrawText((double)*param_2,(double)param_2[1],uVar5,uVar1,uVar4,0x7fffffff,param_3);
+  return;
 }
 
 
@@ -854,12 +1314,10 @@ void UI_LoadIngameMenus(void)
       if (cVar3 != '\0') {
         iVar2 = CoOp_GetLocalClientNumForServerClientNum(lVar4);
         if ((&DAT_83f6b128)[iVar2] != '\0') {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff82188950,0x547,0,0xffffffff82000bdc,0xffffffff8218938c);
         }
         (&DAT_83f6b128)[iVar2] = 1;
         if (iVar2 != 0) {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff82188950,0x10e,0,0xffffffff82000f5c,0xffffffff82000f78,iVar2);
         }
         uVar1 = UI_LoadMenus(0xffffffff821893b4,3);
@@ -924,12 +1382,10 @@ void UI_OwnerDraw(undefined8 param_1,double param_2,double param_3,double param_
   local_a8 = (float)param_3;
   local_a4 = (float)param_4;
   if ((in_r8 & 0xff) != in_r8) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82188950,0x575,0,0xffffffff82000bdc,0xffffffff820301bc);
   }
   local_9f = (undefined1)in_r9;
   if ((in_r9 & 0xff) != in_r9) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82188950,0x577,0,0xffffffff82000bdc,0xffffffff820301a0);
   }
   if (in_stack_0000005c < 0x175) {
@@ -964,6 +1420,15 @@ void UI_OwnerDraw(undefined8 param_1,double param_2,double param_3,double param_
   }
   FUN_82a8d474();
   return;
+}
+
+
+// 082731D00  UI_OwnerDrawVisible  (ui/ui_main.cpp:1428)
+
+undefined8 UI_OwnerDrawVisible(void)
+
+{
+  return 1;
 }
 
 
@@ -1061,6 +1526,43 @@ void * UI_SavegameSort(void *param_1,int param_2)
 }
 
 
+// 082731E30  UI_Update  (ui/ui_main.cpp:1803)
+
+void UI_Update(undefined8 param_1)
+
+{
+  float fVar1;
+  int iVar3;
+  undefined8 uVar2;
+  char cVar4;
+  
+  iVar3 = I_stricmp(param_1,0xffffffff821893f0);
+  if (iVar3 == 0) {
+    uVar2 = Dvar_GetString(0xffffffff821893e8);
+    Dvar_SetStringByName(0xffffffff82000be0,uVar2);
+    return;
+  }
+  iVar3 = I_stricmp(param_1,0xffffffff821893dc);
+  if (iVar3 == 0) {
+    uVar2 = Dvar_GetString(0xffffffff82000be0);
+    Dvar_SetStringByName(0xffffffff821893e8,uVar2);
+    return;
+  }
+  iVar3 = I_stricmp(param_1,0xffffffff82189164);
+  if (iVar3 == 0) {
+    cVar4 = Dvar_GetBool(param_1);
+    if (cVar4 == '\0') {
+      fVar1 = 0.022;
+    }
+    else {
+      fVar1 = -0.022;
+    }
+    Dvar_SetFloatByName((double)fVar1,0xffffffff82043c5c);
+  }
+  return;
+}
+
+
 // 082731F30  UI_SaveComplete  (ui/ui_main.cpp:1838)
 
 void * UI_SaveComplete(void)
@@ -1118,18 +1620,92 @@ void * UI_SaveRevert(void)
 void UI_VerifyLanguage(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar2;
+  int iVar3;
+  undefined8 uVar1;
+  
   FUN_82a8cfdc();
+  iVar2 = Dvar_GetInt(0xffffffff82043630);
+  iVar3 = Dvar_GetInt(0xffffffff82189410);
+  uVar1 = SEH_VerifyLanguageSelection();
+  if ((int)uVar1 != iVar3) {
+    Dvar_SetIntByName(0xffffffff82189410,uVar1);
+  }
+  Dvar_SetBoolByName(0xffffffff821893fc,iVar3 != iVar2);
+  return;
+}
+
+
+// 0827320D8  UI_GetOpenOrCloseMenuOnDvarArgs  (ui/ui_main.cpp:1908)
+
+undefined8
+UI_GetOpenOrCloseMenuOnDvarArgs
+          (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+          undefined8 param_5)
+
+{
+  undefined8 uVar1;
+  int iVar2;
+  
+  uVar1 = FUN_82a8cfd8();
+  iVar2 = String_Parse(uVar1,param_3,0x400);
+  if (iVar2 == 0) {
+    Com_Printf(0xd,0xffffffff82189450,param_2);
+    uVar1 = 0;
+  }
+  else {
+    iVar2 = String_Parse(uVar1,param_4,0x400);
+    if (iVar2 == 0) {
+      Com_Printf(0xd,0xffffffff82189434,param_2);
+      uVar1 = 0;
+    }
+    else {
+      iVar2 = String_Parse(uVar1,param_5,0x400);
+      if (iVar2 == 0) {
+        Com_Printf(0xd,0xffffffff8218941c,param_2);
+        uVar1 = 0;
+      }
+      else {
+        uVar1 = 1;
+      }
+    }
+  }
+  return uVar1;
 }
 
 
 // 0827321A8  UI_DvarValueTest  (ui/ui_main.cpp:1932)
 
-void UI_DvarValueTest(void)
+bool UI_DvarValueTest(undefined8 param_1,ulonglong param_2,ulonglong param_3,uint param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  ulonglong uVar1;
+  int iVar3;
+  undefined8 uVar2;
+  undefined4 uVar4;
+  bool bVar5;
+  
+  uVar1 = FUN_82a8cfd0();
+  if ((uVar1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82188950,0x791,0,0xffffffff82000bdc,0xffffffff82043094);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82188950,0x792,0,0xffffffff82000bdc,0xffffffff820a75c0);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82188950,0x793,0,0xffffffff82000bdc,0xffffffff82189484);
+  }
+  iVar3 = Dvar_FindVar(param_2);
+  if (iVar3 == 0) {
+    Com_Printf(0xd,0xffffffff82189468,uVar1,param_2);
+    bVar5 = false;
+  }
+  else {
+    uVar2 = Dvar_GetVariantString(param_2);
+    uVar4 = I_stricmp(param_3,uVar2);
+    bVar5 = (param_4 & 0xff) == (uint)LZCOUNT(uVar4) >> 5;
+  }
+  return bVar5;
 }
 
 
@@ -1145,16 +1721,13 @@ void UI_OpenMenuOnDvar(undefined8 param_1,ulonglong param_2,ulonglong param_3,un
   
   uVar1 = FUN_82a8cfc8();
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82188950,0x7a6,0,0xffffffff82000bdc,0xffffffff82043094);
   }
   iVar2 = I_stricmp(param_2,0xffffffff82189514);
   if ((iVar2 != 0) && (iVar2 = I_stricmp(param_2,0xffffffff82189500), iVar2 != 0)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82188950,0x7a7,0,0xffffffff8218949c,0xffffffff821894b0,param_2);
   }
   if ((param_3 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82188950,0x7a8,0,0xffffffff82000bdc,0xffffffff82189490);
   }
   iVar2 = I_stricmp(param_2,0xffffffff82189514);
@@ -1166,13 +1739,134 @@ void UI_OpenMenuOnDvar(undefined8 param_1,ulonglong param_2,ulonglong param_3,un
 }
 
 
-// 082734398  UI_RefreshSOMapsFeederSelection  (ui/ui_main.cpp:2008)
+// 0827323C0  UI_CloseMenuOnDvar  (ui/ui_main.cpp:1969)
 
-void UI_RefreshSOMapsFeederSelection(void)
+void UI_CloseMenuOnDvar(undefined8 param_1,ulonglong param_2,ulonglong param_3,undefined8 param_4,
+                       undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  undefined8 uVar1;
+  int iVar2;
+  char cVar3;
+  
+  uVar1 = FUN_82a8cfc8();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82188950,0x7b4,0,0xffffffff82000bdc,0xffffffff82043094);
+  }
+  iVar2 = I_stricmp(param_2,0xffffffff82189590);
+  if ((iVar2 != 0) && (iVar2 = I_stricmp(param_2,0xffffffff8218957c), iVar2 != 0)) {
+    MyAssertHandler(0xffffffff82188950,0x7b5,0,0xffffffff8218949c,0xffffffff82189528,param_2);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82188950,0x7b6,0,0xffffffff82000bdc,0xffffffff82189490);
+  }
+  iVar2 = I_stricmp(param_2,0xffffffff82189590);
+  cVar3 = UI_DvarValueTest(param_2,param_4,param_5,iVar2 == 0);
+  if (cVar3 != '\0') {
+    Menus_CloseByName(uVar1,param_3);
+  }
+  return;
+}
+
+
+// 0827324D8  UI_ResetVScroll  (ui/ui_main.cpp:1983)
+
+void UI_ResetVScroll(undefined8 param_1,undefined8 param_2)
+
+{
+  int iVar2;
+  ulonglong uVar1;
+  int iVar3;
+  undefined4 *puVar4;
+  longlong lVar5;
+  
+  iVar2 = FUN_82a8cfdc();
+  lVar5 = 0;
+  uVar1 = Menu_GetTopOfStack(iVar2,0);
+  while( true ) {
+    if ((uVar1 & 0xffffffff) == 0) {
+      return;
+    }
+    iVar3 = Menu_FindItemByName(uVar1,param_2);
+    if ((iVar3 != 0) && (*(int *)(iVar3 + 0x100) == 0x15)) break;
+    lVar5 = lVar5 + 1;
+    uVar1 = Menu_GetTopOfStack(iVar2,lVar5);
+  }
+  puVar4 = (undefined4 *)Item_GetTextScrollDef();
+  *puVar4 = *(undefined4 *)(iVar2 + 8);
+  return;
+}
+
+
+// 082734398  UI_RefreshSOMapsFeederSelection  (ui/ui_main.cpp:2008)
+
+void UI_RefreshSOMapsFeederSelection(undefined8 param_1,int param_2)
+
+{
+  undefined8 uVar1;
+  undefined8 uVar2;
+  char cVar5;
+  int iVar3;
+  char *_Str;
+  long lVar4;
+  
+  uVar1 = FUN_82a8cfd4();
+  Dvar_SetBoolByName(0xffffffff82189824,0);
+  if (*(char *)(DAT_83f6af84 + 0x10) == '\0') {
+    uVar2 = 0xffffffff82189810;
+  }
+  else {
+    uVar2 = 0xffffffff8218981c;
+  }
+  uVar2 = va(uVar2,*(undefined4 *)(DAT_83f6af88 + 0x10));
+  Dvar_SetString(DAT_83f6af7c,uVar2);
+  if (param_2 == 0x2f) {
+    if (*(char *)(DAT_83f6af84 + 0x10) == '\0') {
+      uVar2 = 0xffffffff821897e0;
+    }
+    else {
+      uVar2 = 0xffffffff821897f4;
+    }
+  }
+  else if (*(char *)(DAT_83f6af84 + 0x10) == '\0') {
+    uVar2 = 0xffffffff821897b8;
+  }
+  else {
+    uVar2 = 0xffffffff821897cc;
+  }
+  Dvar_SetStringByName(0xffffffff82189808,uVar2);
+  cVar5 = Dvar_GetBool(0xffffffff82189798);
+  if (cVar5 != '\0') {
+    LB_ClearLeaderboard();
+  }
+  iVar3 = I_stricmp(0xffffffff8218978c,*(undefined4 *)(DAT_83f6af88 + 0x10));
+  if (iVar3 == 0) {
+    UI_CloseMenu(uVar1,0xffffffff8218977c);
+  }
+  else {
+    cVar5 = Dvar_GetBool(0xffffffff82189798);
+    if (cVar5 != '\0') {
+      CL_ControllerIndexFromClientNum(uVar1);
+      cVar5 = Live_IsUserSignedInToDemonware();
+      if (cVar5 != '\0') {
+        if (*(char *)(DAT_83f6af84 + 0x10) != '\0') {
+          _Str = (char *)Scr_TableLookupInternal
+                                   (0xffffffff821866a8,1,*(undefined4 *)(DAT_83f6af88 + 0x10),0xb);
+          lVar4 = atol(_Str);
+          if (1 < lVar4) {
+            return;
+          }
+        }
+        UI_OpenMenu(uVar1,0xffffffff8218977c);
+        Dvar_SetString(DAT_843de3d0,0xffffffff82189774);
+        Dvar_SetString(DAT_83f6af80,0xffffffff82189768);
+        LB_OpenLeaderboardExt
+                  (*(undefined4 *)(DAT_83f6af7c + 0x10),*(undefined4 *)(DAT_83f6af80 + 0x10));
+        Dvar_SetInt(DAT_843de3c8,0x4e2);
+      }
+    }
+  }
+  return;
 }
 
 
@@ -1187,11 +1881,422 @@ bool UI_AutoContinue(void)
 
 // 082735C60  UI_RunMenuScript  (ui/ui_main.cpp:2070)
 
-void UI_RunMenuScript(void)
+void UI_RunMenuScript(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  undefined8 uVar1;
+  int iVar4;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  char *pcVar5;
+  char *pcVar6;
+  char cVar7;
+  char *pcVar8;
+  undefined4 local_1540 [4];
+  undefined1 auStack_1530 [1024];
+  undefined1 auStack_1130 [128];
+  undefined1 auStack_10b0 [128];
+  undefined1 auStack_1030 [1024];
+  undefined1 auStack_c30 [1024];
+  undefined1 auStack_830 [1024];
+  undefined1 auStack_430 [1072];
+  
+  uVar1 = FUN_82a8cfd8();
+  if ((int)uVar1 == -1) {
+    MyAssertHandler(0xffffffff82188950,0x81e,0,0xffffffff82000bdc,0xffffffff8218a12c);
+  }
+  iVar4 = String_Parse(param_2,auStack_1530,0x400);
+  if (iVar4 != 0) {
+    uVar2 = UI_GetClientInfo(uVar1);
+    iVar4 = I_stricmp(auStack_1530,0xffffffff8218a120);
+    if (iVar4 == 0) {
+      UIScript_ClearError(uVar1);
+      Dvar_SetBool(DAT_82dba864,0);
+      if (*(char *)(DAT_82dba868 + 0x10) != '\0') {
+        Cbuf_AddText(0,0xffffffff8218a10c);
+      }
+    }
+    else {
+      iVar4 = I_stricmp(auStack_1530,0xffffffff8218a100);
+      if (iVar4 == 0) {
+        UI_PlayerStart();
+      }
+      else {
+        iVar4 = I_stricmp(auStack_1530,0xffffffff8218a0f4);
+        if (iVar4 == 0) {
+          uVar1 = CL_ShouldPauseSimulationWithMenu();
+          Dvar_SetIntByName(0xffffffff820280fc,uVar1);
+          Key_SetCatcher(0,0x10);
+          Menus_CloseAll(uVar2);
+          Menus_OpenByName(uVar2,0xffffffff8218a0e8);
+        }
+        else {
+          uVar3 = I_stricmp(auStack_1530,0xffffffff8218a0e0);
+          if ((int)uVar3 == 0) {
+            Cbuf_AddText(uVar3,0xffffffff8207ae20);
+            Key_SetCatcher(0,0x10);
+            Menus_CloseAll(uVar2);
+            Menus_OpenByName(uVar2,0xffffffff8200e890);
+          }
+          else {
+            iVar4 = I_stricmp(auStack_1530,0xffffffff8218a0d4);
+            if (iVar4 == 0) {
+              Key_RemoveCatcher(uVar1,0xffffffffffffffef);
+              Key_ClearStates(uVar1);
+              Dvar_SetIntByName(0xffffffff820280fc,0);
+              Menus_CloseAll(uVar2);
+            }
+            else {
+              iVar4 = I_stricmp(auStack_1530,0xffffffff820632b8);
+              if (iVar4 == 0) {
+                iVar4 = String_Parse(param_2,auStack_1030,0x400);
+                if (iVar4 != 0) {
+                  UI_Update(auStack_1030);
+                }
+              }
+              else {
+                iVar4 = I_stricmp(auStack_1530,0xffffffff8218a0c0);
+                if ((iVar4 == 0) || (iVar4 = I_stricmp(auStack_1530,0xffffffff8201c584), iVar4 == 0)
+                   ) {
+                  Cbuf_AddText(0,0xffffffff8218a0ac);
+                }
+                else {
+                  uVar3 = I_stricmp(auStack_1530,0xffffffff8201c598);
+                  if ((int)uVar3 == 0) {
+                    Cbuf_AddText(uVar3,0xffffffff8218a09c);
+                  }
+                  else {
+                    iVar4 = I_stricmp(auStack_1530,0xffffffff8218a090);
+                    if (iVar4 == 0) {
+                      uVar1 = Dvar_GetInt(0xffffffff82043630);
+                      Dvar_SetIntByName(0xffffffff82189410,uVar1);
+                    }
+                    else {
+                      iVar4 = I_stricmp(auStack_1530,0xffffffff8218a080);
+                      if (iVar4 != 0) {
+                        iVar4 = I_stricmp(auStack_1530,0xffffffff8218a070);
+                        if (iVar4 == 0) {
+                          UI_SaveComplete(uVar1);
+                          return;
+                        }
+                        iVar4 = I_stricmp(auStack_1530,0xffffffff8218a064);
+                        if (iVar4 == 0) {
+                          UI_SaveRevert();
+                          return;
+                        }
+                        iVar4 = I_stricmp(auStack_1530,0xffffffff82189514);
+                        if ((iVar4 == 0) ||
+                           (iVar4 = I_stricmp(auStack_1530,0xffffffff82189500), iVar4 == 0)) {
+                          cVar7 = UI_GetOpenOrCloseMenuOnDvarArgs
+                                            (param_2,auStack_1530,auStack_c30,auStack_830,
+                                             auStack_430);
+                          if (cVar7 == '\0') {
+                            return;
+                          }
+                          UI_OpenMenuOnDvar(uVar2,auStack_1530,auStack_430,auStack_c30,auStack_830);
+                          return;
+                        }
+                        iVar4 = I_stricmp(auStack_1530,0xffffffff82189590);
+                        if ((iVar4 == 0) ||
+                           (iVar4 = I_stricmp(auStack_1530,0xffffffff8218957c), iVar4 == 0)) {
+                          cVar7 = UI_GetOpenOrCloseMenuOnDvarArgs
+                                            (param_2,auStack_1530,auStack_c30,auStack_830,
+                                             auStack_430);
+                          if (cVar7 == '\0') {
+                            return;
+                          }
+                          UI_CloseMenuOnDvar(uVar2,auStack_1530,auStack_430,auStack_c30,auStack_830)
+                          ;
+                          return;
+                        }
+                        iVar4 = I_stricmp(auStack_1530,0xffffffff8218a054);
+                        if (iVar4 == 0) {
+                          iVar4 = String_Parse(param_2,auStack_1030,0x400);
+                          if (iVar4 == 0) {
+                            return;
+                          }
+                          UI_ResetVScroll(uVar2,auStack_1030);
+                          return;
+                        }
+                        iVar4 = I_stricmp(auStack_1530,0xffffffff8218a040);
+                        if (iVar4 == 0) {
+                          LB_ForceRefresh();
+                          return;
+                        }
+                        iVar4 = I_stricmp(auStack_1530,0xffffffff8218a030);
+                        if (iVar4 == 0) {
+                          LB_OnSelect(uVar1);
+                          return;
+                        }
+                        iVar4 = I_stricmp(auStack_1530,0xffffffff8218a020);
+                        if (iVar4 == 0) {
+                          iVar4 = String_Parse(param_2,auStack_1130,0x80);
+                          if (iVar4 != 0) {
+                            LB_OpenLeaderboard(auStack_1130);
+                            return;
+                          }
+                          Com_PrintError(0xd,0xffffffff82189fe0);
+                          return;
+                        }
+                        iVar4 = I_stricmp(auStack_1530,0xffffffff82189fcc);
+                        if (iVar4 == 0) {
+                          iVar4 = String_Parse(param_2,auStack_1130,0x80);
+                          if ((iVar4 == 0) ||
+                             (iVar4 = String_Parse(param_2,auStack_10b0,0x80), iVar4 == 0)) {
+                            Com_PrintError(0xd,0xffffffff82189ee8);
+                            return;
+                          }
+                          pcVar5 = (char *)Dvar_GetString(auStack_1130);
+                          pcVar6 = (char *)Dvar_GetString(auStack_10b0);
+                          pcVar8 = pcVar5;
+                          if (pcVar5 != (char *)0x0) {
+                            do {
+                              cVar7 = *pcVar8;
+                              pcVar8 = pcVar8 + 1;
+                            } while (cVar7 != '\0');
+                            if (((int)pcVar8 - (int)pcVar5 != 1) &&
+                               (pcVar8 = pcVar6, pcVar6 != (char *)0x0)) {
+                              do {
+                                cVar7 = *pcVar8;
+                                pcVar8 = pcVar8 + 1;
+                              } while (cVar7 != '\0');
+                              if ((int)pcVar8 - (int)pcVar6 != 1) {
+                                Com_Printf(0xd,0xffffffff82189fac,pcVar5,pcVar6);
+                                LB_OpenLeaderboardExt(pcVar5,pcVar6);
+                                return;
+                              }
+                            }
+                          }
+                          Com_PrintError(0xd,0xffffffff82189f30);
+                          return;
+                        }
+                        iVar4 = I_stricmp(auStack_1530,0xffffffff82189ed4);
+                        if (iVar4 == 0) {
+                          LB_ClearLeaderboard();
+                          return;
+                        }
+                        iVar4 = I_stricmp(auStack_1530,0xffffffff82189ec4);
+                        if (iVar4 == 0) {
+                          CL_ControllerIndexFromClientNum(uVar1);
+                          FriendsMenu_FeederStoreXUID();
+                          return;
+                        }
+                        iVar4 = I_stricmp(auStack_1530,0xffffffff82189eb4);
+                        if (iVar4 == 0) {
+                          CL_ControllerIndexFromClientNum(uVar1);
+                          FriendsMenu_FeederClearXUID();
+                          return;
+                        }
+                        iVar4 = I_stricmp(auStack_1530,0xffffffff82189ea4);
+                        if (iVar4 == 0) {
+                          CL_ControllerIndexFromClientNum(uVar1);
+                          FriendsMenu_FeederOnInviteRequest();
+                          return;
+                        }
+                        iVar4 = I_stricmp(auStack_1530,0xffffffff82189e98);
+                        if (iVar4 == 0) {
+                          CL_ControllerIndexFromClientNum(uVar1);
+                          FriendsMenu_FeederOnJoinRequest();
+                          return;
+                        }
+                        iVar4 = I_stricmp(auStack_1530,0xffffffff82189e88);
+                        if (iVar4 == 0) {
+                          CL_ControllerIndexFromClientNum(uVar1);
+                          FriendsMenu_FeederOnShowCard();
+                          return;
+                        }
+                        iVar4 = I_stricmp(auStack_1530,0xffffffff82189e70);
+                        if (iVar4 == 0) {
+                          CL_ControllerIndexFromClientNum(uVar1);
+                          MeetPlayer_FeederStoreXUID();
+                          return;
+                        }
+                        iVar4 = I_stricmp(auStack_1530,0xffffffff82189e58);
+                        if (iVar4 == 0) {
+                          CL_ControllerIndexFromClientNum(uVar1);
+                          MeetPlayer_FeederClearXUID();
+                          return;
+                        }
+                        iVar4 = I_stricmp(auStack_1530,0xffffffff82189e40);
+                        if (iVar4 == 0) {
+                          CL_ControllerIndexFromClientNum(uVar1);
+                          MeetPlayer_FeederOnShowCard();
+                          return;
+                        }
+                        iVar4 = I_stricmp(auStack_1530,0xffffffff82189e24);
+                        if (iVar4 == 0) {
+                          CL_ControllerIndexFromClientNum(uVar1);
+                          MeetPlayer_FeederOnFriendRequest();
+                          return;
+                        }
+                        iVar4 = I_stricmp(auStack_1530,0xffffffff82189e0c);
+                        if (iVar4 == 0) {
+                          uVar2 = CL_ControllerIndexFromClientNum(uVar1);
+                          MeetPlayer_FeederOnShowGroups(uVar1,uVar2);
+                          return;
+                        }
+                        iVar4 = I_stricmp(auStack_1530,0xffffffff82189df8);
+                        if (iVar4 == 0) {
+                          CL_ControllerIndexFromClientNum(uVar1);
+                          MeetPlayer_FeederOnJoinRequest();
+                          return;
+                        }
+                        iVar4 = I_stricmp(auStack_1530,0xffffffff82189de4);
+                        if (iVar4 == 0) {
+                          CL_ControllerIndexFromClientNum(uVar1);
+                          MeetPlayer_FeederOnInviteRequest();
+                          return;
+                        }
+                        iVar4 = I_stricmp(auStack_1530,0xffffffff82189dd0);
+                        if (iVar4 == 0) {
+                          CL_ControllerIndexFromClientNum(uVar1);
+                          LiveParty_StoreXUID();
+                          return;
+                        }
+                        iVar4 = I_stricmp(auStack_1530,0xffffffff82189dbc);
+                        if (iVar4 == 0) {
+                          CL_ControllerIndexFromClientNum(uVar1);
+                          LiveParty_ClearXUID();
+                          return;
+                        }
+                        iVar4 = I_stricmp(auStack_1530,0xffffffff82189da8);
+                        if (iVar4 == 0) {
+                          CL_ControllerIndexFromClientNum(uVar1);
+                          LiveParty_FeederOnShowCard();
+                          return;
+                        }
+                        iVar4 = I_stricmp(auStack_1530,0xffffffff82189d98);
+                        if (iVar4 == 0) {
+                          CL_ControllerIndexFromClientNum(uVar1);
+                          LiveParty_FeederOnInviteRequest();
+                          return;
+                        }
+                        iVar4 = I_stricmp(auStack_1530,0xffffffff82189d84);
+                        if (iVar4 == 0) {
+                          CL_ControllerIndexFromClientNum(uVar1);
+                          LiveParty_InviteAll();
+                          return;
+                        }
+                        iVar4 = I_stricmp(auStack_1530,0xffffffff82189d74);
+                        if (iVar4 == 0) {
+                          CL_ControllerIndexFromClientNum(uVar1);
+                          LiveParty_FeederOnJoinRequest();
+                          return;
+                        }
+                        iVar4 = I_stricmp(auStack_1530,0xffffffff82189d68);
+                        if (iVar4 == 0) {
+                          CL_ControllerIndexFromClientNum(uVar1);
+                          LiveParty_OpenUI();
+                          return;
+                        }
+                        iVar4 = I_stricmp(auStack_1530,0xffffffff82189d54);
+                        if (iVar4 == 0) {
+                          CL_ControllerIndexFromClientNum(uVar1);
+                          Facebook_FeederStoreXUID();
+                          return;
+                        }
+                        iVar4 = I_stricmp(auStack_1530,0xffffffff82189d40);
+                        if (iVar4 == 0) {
+                          CL_ControllerIndexFromClientNum(uVar1);
+                          Facebook_FeederClearXUID();
+                          return;
+                        }
+                        iVar4 = I_stricmp(auStack_1530,0xffffffff82189d2c);
+                        if (iVar4 == 0) {
+                          CL_ControllerIndexFromClientNum(uVar1);
+                          Facebook_FeederOnShowCard();
+                          return;
+                        }
+                        iVar4 = I_stricmp(auStack_1530,0xffffffff82189d14);
+                        if (iVar4 == 0) {
+                          CL_ControllerIndexFromClientNum(uVar1);
+                          Facebook_FeederOnFriendRequest();
+                          return;
+                        }
+                        iVar4 = I_stricmp(auStack_1530,0xffffffff82189d00);
+                        if (iVar4 == 0) {
+                          CL_ControllerIndexFromClientNum(uVar1);
+                          Facebook_FeederPageRight();
+                          return;
+                        }
+                        iVar4 = I_stricmp(auStack_1530,0xffffffff82189cec);
+                        if (iVar4 != 0) {
+                          iVar4 = I_stricmp(auStack_1530,0xffffffff82189cdc);
+                          if (iVar4 == 0) {
+                            CL_ControllerIndexFromClientNum(uVar1);
+                            Facebook_FeederJoin();
+                            return;
+                          }
+                          iVar4 = I_stricmp(auStack_1530,0xffffffff82189ccc);
+                          if (iVar4 == 0) {
+                            CL_ControllerIndexFromClientNum(uVar1);
+                            Facebook_FeederInvite();
+                            return;
+                          }
+                          iVar4 = I_stricmp(auStack_1530,0xffffffff82189cb8);
+                          if (iVar4 == 0) {
+                            CL_ControllerIndexFromClientNum(uVar1);
+                            EliteClan_FeederStoreXUID();
+                            return;
+                          }
+                          iVar4 = I_stricmp(auStack_1530,0xffffffff82189ca4);
+                          if (iVar4 == 0) {
+                            CL_ControllerIndexFromClientNum(uVar1);
+                            EliteClan_FeederClearXUID();
+                            return;
+                          }
+                          iVar4 = I_stricmp(auStack_1530,0xffffffff82189c90);
+                          if (iVar4 == 0) {
+                            CL_ControllerIndexFromClientNum(uVar1);
+                            EliteClan_FeederOnShowCard();
+                            return;
+                          }
+                          iVar4 = I_stricmp(auStack_1530,0xffffffff82189c78);
+                          if (iVar4 == 0) {
+                            CL_ControllerIndexFromClientNum(uVar1);
+                            EliteClan_FeederOnFriendRequest();
+                            return;
+                          }
+                          iVar4 = I_stricmp(auStack_1530,0xffffffff82189c68);
+                          if (iVar4 == 0) {
+                            CL_ControllerIndexFromClientNum(uVar1);
+                            EliteClan_FeederOnJoin();
+                            return;
+                          }
+                          iVar4 = I_stricmp(auStack_1530,0xffffffff82189c58);
+                          if (iVar4 != 0) {
+                            iVar4 = I_stricmp(auStack_1530,0xffffffff82189c40);
+                            if (iVar4 != 0) {
+                              Com_Printf(0xd,0xffffffff82189c1c,auStack_1530,param_3);
+                              return;
+                            }
+                            iVar4 = Int_Parse(param_2,local_1540);
+                            if (iVar4 == 0) {
+                              return;
+                            }
+                            UserGroups_ShowCoopGroups(uVar1,local_1540[0]);
+                            return;
+                          }
+                          CL_ControllerIndexFromClientNum(uVar1);
+                          EliteClan_FeederOnInvite();
+                          return;
+                        }
+                        CL_ControllerIndexFromClientNum(uVar1);
+                        Facebook_FeederPageLeft();
+                        return;
+                      }
+                    }
+                    UI_VerifyLanguage();
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  return;
 }
 
 
@@ -1217,7 +2322,6 @@ void UI_OverrideCursorPos(undefined8 param_1,longlong param_2)
   if (*(float *)(iVar8 + 0x178) == 26.0) {
     uVar4 = Item_GetListBoxDef(param_2);
     if ((uVar4 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82188950,0xa27,0,0xffffffff82000bdc,0xffffffff82189930);
     }
     uVar5 = Item_ListBox_Viewmax(uVar3,param_2);
@@ -1227,7 +2331,6 @@ void UI_OverrideCursorPos(undefined8 param_1,longlong param_2)
   if (*(float *)(iVar8 + 0x178) == 29.0) {
     uVar4 = Item_GetListBoxDef(param_2);
     if ((uVar4 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82188950,0xa35,0,0xffffffff82000bdc,0xffffffff82189930);
     }
     uVar5 = Item_ListBox_Viewmax(uVar3,param_2);
@@ -1239,7 +2342,6 @@ void UI_OverrideCursorPos(undefined8 param_1,longlong param_2)
   if (*(float *)(iVar8 + 0x178) == 31.0) {
     uVar4 = Item_GetListBoxDef(param_2);
     if ((uVar4 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82188950,0xa43,0,0xffffffff82000bdc,0xffffffff82189930);
     }
     uVar5 = Item_ListBox_Viewmax(uVar3,param_2);
@@ -1251,7 +2353,6 @@ void UI_OverrideCursorPos(undefined8 param_1,longlong param_2)
   if (*(float *)(iVar8 + 0x178) == 32.0) {
     uVar4 = Item_GetListBoxDef(param_2);
     if ((uVar4 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82188950,0xa51,0,0xffffffff82000bdc,0xffffffff82189930);
     }
     uVar5 = Item_ListBox_Viewmax(uVar3,param_2);
@@ -1261,7 +2362,6 @@ void UI_OverrideCursorPos(undefined8 param_1,longlong param_2)
   if (*(float *)(iVar8 + 0x178) == 33.0) {
     uVar4 = Item_GetListBoxDef(param_2);
     if ((uVar4 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82188950,0xa5f,0,0xffffffff82000bdc,0xffffffff82189930);
     }
     uVar5 = Item_ListBox_Viewmax(uVar3,param_2);
@@ -1273,7 +2373,6 @@ void UI_OverrideCursorPos(undefined8 param_1,longlong param_2)
   if (*(float *)(iVar8 + 0x178) == 34.0) {
     uVar4 = Item_GetListBoxDef(param_2);
     if ((uVar4 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82188950,0xa6d,0,0xffffffff82000bdc,0xffffffff82189930);
     }
     uVar5 = Item_ListBox_Viewmax(uVar3,param_2);
@@ -1320,7 +2419,6 @@ void UI_OverrideCursorPos(undefined8 param_1,longlong param_2)
       iVar8 = UI_GetFeederIndexForMapLoadName_SO_Mission(*(undefined4 *)(DAT_83f6af88 + 0x10));
       if (iVar8 != (int)uVar5) {
         uVar6 = UI_GetFeederIndexForMapLoadName_SO_Mission(*(undefined4 *)(DAT_83f6af88 + 0x10));
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff82188950,0xa91,0,0xffffffff821898b0,uVar6,uVar5);
       }
       uVar5 = 0x2e;
@@ -1342,7 +2440,6 @@ void UI_OverrideCursorPos(undefined8 param_1,longlong param_2)
   iVar8 = UI_GetFeederIndexForMapLoadName_SO_Survival(*(undefined4 *)(DAT_83f6af88 + 0x10));
   if (iVar8 != (int)uVar5) {
     uVar6 = UI_GetFeederIndexForMapLoadName_SO_Survival(*(undefined4 *)(DAT_83f6af88 + 0x10));
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82188950,0xa9a,0,0xffffffff82189840,uVar6,uVar5);
   }
   uVar5 = 0x2f;
@@ -1431,11 +2528,114 @@ undefined8 UI_FeederCount(double param_1,undefined8 param_2)
 
 // 0827327A0  UI_FeederItemText  (ui/ui_main.cpp:2824)
 
-void UI_FeederItemText(void)
+undefined8
+UI_FeederItemText(undefined8 param_1,undefined8 param_2,undefined8 param_3,ulonglong param_4,
+                 undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  undefined4 uVar1;
+  int iVar2;
+  undefined8 uVar3;
+  ulonglong uVar4;
+  undefined8 uVar5;
+  int iVar6;
+  int iVar7;
+  double extraout_f1;
+  double dVar8;
+  undefined4 *in_stack_0000005c;
+  
+  uVar3 = FUN_82a8cfd4();
+  *in_stack_0000005c = 0;
+  if (extraout_f1 == 1.0) {
+    uVar3 = UI_FeederItemText_Maps();
+  }
+  else if (extraout_f1 == 46.0) {
+    uVar3 = UI_FeederItemText_Maps_SO_Mission(uVar3,param_2,param_4,param_5,in_stack_0000005c);
+  }
+  else if (extraout_f1 == 47.0) {
+    uVar3 = UI_FeederItemText_Maps_SO_Survival(uVar3,param_2,param_4,param_5,in_stack_0000005c);
+  }
+  else if (extraout_f1 == 26.0) {
+    uVar3 = LB_FeederItemText(uVar3,param_4,param_5,in_stack_0000005c);
+  }
+  else if (extraout_f1 == 35.0) {
+    uVar3 = LB_FeederItemText_Player(uVar3,param_5,in_stack_0000005c);
+  }
+  else {
+    iVar7 = (int)param_4;
+    iVar2 = (int)param_2;
+    if (extraout_f1 == 29.0) {
+      if (-1 < iVar7) {
+        CL_ControllerIndexFromClientNum(uVar3);
+        uVar4 = Friends_GetNumFriends();
+        if ((param_4 & 0xffffffff) < (uVar4 & 0xffffffff)) {
+          dVar8 = (double)*(float *)(iVar2 + 0x11c);
+          uVar1 = *(undefined4 *)(iVar2 + 0x10c);
+          uVar5 = ScrPlace_GetActivePlacement(uVar3);
+          uVar5 = UI_GetFontHandle(dVar8,uVar5,uVar1);
+          uVar3 = CL_ControllerIndexFromClientNum(uVar3);
+          uVar3 = FriendsMenu_FeederItemText(dVar8,uVar3,param_4,param_5,uVar5);
+          return uVar3;
+        }
+      }
+    }
+    else if (extraout_f1 == 31.0) {
+      if (-1 < iVar7) {
+        CL_ControllerIndexFromClientNum(uVar3);
+        iVar6 = MeetPlayer_GetCount();
+        if (iVar7 < iVar6) {
+          dVar8 = (double)*(float *)(iVar2 + 0x11c);
+          uVar1 = *(undefined4 *)(iVar2 + 0x10c);
+          uVar5 = ScrPlace_GetActivePlacement(uVar3);
+          uVar5 = UI_GetFontHandle(dVar8,uVar5,uVar1);
+          uVar3 = CL_ControllerIndexFromClientNum(uVar3);
+          uVar3 = MeetPlayer_FeederItemText(dVar8,uVar3,param_4,param_5,uVar5);
+          return uVar3;
+        }
+      }
+    }
+    else if (extraout_f1 == 32.0) {
+      if ((-1 < iVar7) && (iVar6 = LiveParty_GetCount(), iVar7 < iVar6)) {
+        dVar8 = (double)*(float *)(iVar2 + 0x11c);
+        uVar1 = *(undefined4 *)(iVar2 + 0x10c);
+        uVar5 = ScrPlace_GetActivePlacement(uVar3);
+        uVar5 = UI_GetFontHandle(dVar8,uVar5,uVar1);
+        uVar3 = CL_ControllerIndexFromClientNum(uVar3);
+        uVar3 = LiveParty_FeederItemText(dVar8,uVar3,param_4,param_5,uVar5);
+        return uVar3;
+      }
+    }
+    else if (extraout_f1 == 33.0) {
+      if (-1 < iVar7) {
+        CL_ControllerIndexFromClientNum(uVar3);
+        iVar6 = Facebook_GetCount();
+        if (iVar7 < iVar6) {
+          dVar8 = (double)*(float *)(iVar2 + 0x11c);
+          uVar1 = *(undefined4 *)(iVar2 + 0x10c);
+          uVar5 = ScrPlace_GetActivePlacement(uVar3);
+          uVar5 = UI_GetFontHandle(dVar8,uVar5,uVar1);
+          uVar3 = CL_ControllerIndexFromClientNum(uVar3);
+          uVar3 = Facebook_FeederItemText(dVar8,uVar3,param_4,param_5,in_stack_0000005c,uVar5);
+          return uVar3;
+        }
+      }
+    }
+    else if ((extraout_f1 == 34.0) && (-1 < iVar7)) {
+      CL_ControllerIndexFromClientNum(uVar3);
+      iVar6 = EliteClan_GetCount();
+      if (iVar7 < iVar6) {
+        dVar8 = (double)*(float *)(iVar2 + 0x11c);
+        uVar1 = *(undefined4 *)(iVar2 + 0x10c);
+        uVar5 = ScrPlace_GetActivePlacement(uVar3);
+        uVar5 = UI_GetFontHandle(dVar8,uVar5,uVar1);
+        uVar3 = CL_ControllerIndexFromClientNum(uVar3);
+        uVar3 = EliteClan_FeederItemText(dVar8,uVar3,param_4,param_5,uVar5);
+        return uVar3;
+      }
+    }
+    uVar3 = 0xffffffff82005e90;
+  }
+  return uVar3;
 }
 
 
@@ -1488,21 +2688,96 @@ void UI_FeederGetColorPulsed(undefined8 param_1,float *param_2)
 
 // 082734A90  UI_FeederItemColor  (ui/ui_main.cpp:2980)
 
-void UI_FeederItemColor(void)
+void UI_FeederItemColor(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
+                       undefined8 param_5,undefined8 param_6,ulonglong param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  undefined8 uVar1;
+  char cVar2;
+  undefined4 *puVar3;
+  double extraout_f1;
+  double dVar4;
+  
+  uVar1 = FUN_82a8cfd4();
+  dVar4 = extraout_f1;
+  if ((extraout_f1 != 33.0) ||
+     (cVar2 = Facebook_FeederItemColor(uVar1,param_4,param_5,param_6), cVar2 == '\0')) {
+    puVar3 = (undefined4 *)param_6;
+    if ((dVar4 == 46.0) || (dVar4 == 47.0)) {
+      if ((*(char *)(DAT_83bb5ffc + 0x10) == '\0') || ((int)param_4 != 0)) {
+        *puVar3 = *(undefined4 *)(param_2 + 0x5c);
+        puVar3[1] = *(undefined4 *)(param_2 + 0x60);
+        puVar3[2] = *(undefined4 *)(param_2 + 100);
+        puVar3[3] = *(undefined4 *)(param_2 + 0x68);
+      }
+      else {
+        *puVar3 = 0x3f7df3b6;
+        puVar3[1] = 0x3f68b439;
+        puVar3[2] = 0x3e53f7cf;
+        puVar3[3] = 0x3f800000;
+      }
+      if ((param_7 & 0xff) != 0) {
+        UI_FeederGetColorPulsed(uVar1,param_6);
+      }
+    }
+    else {
+      *puVar3 = *(undefined4 *)(param_2 + 0x5c);
+      puVar3[1] = *(undefined4 *)(param_2 + 0x60);
+      puVar3[2] = *(undefined4 *)(param_2 + 100);
+      puVar3[3] = *(undefined4 *)(param_2 + 0x68);
+    }
+  }
+  return;
+}
+
+
+// 082734BC0  UI_FeederBackColor  (ui/ui_main.cpp:3027)
+
+void UI_FeederBackColor(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
+                       undefined4 *param_5)
+
+{
+  *param_5 = *(undefined4 *)(param_2 + 0x6c);
+  param_5[1] = *(undefined4 *)(param_2 + 0x70);
+  param_5[2] = *(undefined4 *)(param_2 + 0x74);
+  param_5[3] = *(undefined4 *)(param_2 + 0x78);
+  return;
 }
 
 
 // 082734BE8  UI_FeederData  (ui/ui_main.cpp:3032)
 
-void UI_FeederData(void)
+undefined8
+UI_FeederData(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined4 *param_4,
+             float *param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  ulonglong uVar1;
+  int iVar2;
+  int iVar3;
+  
+  uVar1 = FUN_82a8cfd4();
+  *param_4 = 0;
+  iVar2 = Item_GetListBoxDef(param_2);
+  if (iVar2 != 0) {
+    iVar3 = I_stricmp(param_3,0xffffffff82012270);
+    if (iVar3 == 0) {
+      iVar2 = UI_FeederCount((double)*(float *)((int)param_2 + 0x178),uVar1);
+      *param_5 = (float)(longlong)iVar2;
+      return 1;
+    }
+    iVar3 = I_stricmp(param_3,0xffffffff82189948);
+    if (iVar3 == 0) {
+      *param_5 = (float)(longlong)*(int *)((int)((uVar1 + 0x5f & 0xffffffff) << 2) + (int)param_2);
+      return 1;
+    }
+    iVar3 = I_stricmp(param_3,0xffffffff82002f30);
+    if (iVar3 == 0) {
+      *param_5 = (float)(longlong)*(int *)((int)((uVar1 & 0xffffffff) << 2) + iVar2);
+      return 1;
+    }
+  }
+  return 0;
 }
 
 
@@ -1517,11 +2792,54 @@ undefined8 UI_FeederDataExtended(void)
 
 // 082734D00  UI_FeederSelection  (ui/ui_main.cpp:3070)
 
-void UI_FeederSelection(void)
+void UI_FeederSelection(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined8 uVar1;
+  undefined8 uVar2;
+  int iVar3;
+  double extraout_f1;
+  double dVar4;
+  
+  uVar1 = FUN_82a8cfdc();
+  dVar4 = extraout_f1;
+  if (extraout_f1 == 26.0) {
+    LB_FeederSelection(uVar1,param_3);
+  }
+  if (dVar4 == 29.0) {
+    uVar2 = CL_ControllerIndexFromClientNum(uVar1);
+    FriendsMenu_FeederSelection(uVar2,param_3);
+  }
+  if (dVar4 == 31.0) {
+    uVar2 = CL_ControllerIndexFromClientNum(uVar1);
+    MeetPlayer_FeederSelection(uVar2,param_3);
+  }
+  if (dVar4 == 32.0) {
+    LiveParty_FeederSelection(param_3);
+  }
+  if (dVar4 == 33.0) {
+    uVar2 = CL_ControllerIndexFromClientNum(uVar1);
+    Facebook_FeederSelection(uVar2,param_3);
+  }
+  if (dVar4 == 34.0) {
+    uVar2 = CL_ControllerIndexFromClientNum(uVar1);
+    EliteClan_FeederSelection(uVar2,param_3);
+  }
+  if (dVar4 == 47.0) {
+    uVar2 = UI_GetMapLoadNameForCurrentIndex_SO_Survival(param_3);
+  }
+  else {
+    if (dVar4 != 46.0) {
+      return;
+    }
+    uVar2 = UI_GetMapLoadNameForCurrentIndex_SO_Mission(param_3);
+  }
+  iVar3 = I_stricmp(*(undefined4 *)(DAT_83f6af88 + 0x10),uVar2);
+  if (iVar3 != 0) {
+    Dvar_SetString(DAT_83f6af88,uVar2);
+    UI_RefreshSOMapsFeederSelection(uVar1,(int)dVar4);
+  }
+  return;
 }
 
 
@@ -1566,7 +2884,6 @@ void UI_OpenMenu_f(void)
   Cmd_ArgsBuffer(1,auStack_50,0x40);
   cVar1 = Sys_IsMainThread();
   if (cVar1 == '\0') {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82188758,0xef,0,0xffffffff82000bdc,0xffffffff820049cc);
   }
   Menus_OpenByName(0xffffffff83f6b1c8,auStack_50);
@@ -1585,7 +2902,6 @@ void UI_CloseMenu_f(void)
   Cmd_ArgsBuffer(1,auStack_50,0x40);
   cVar1 = Sys_IsMainThread();
   if (cVar1 == '\0') {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82188758,0xef,0,0xffffffff82000bdc,0xffffffff820049cc);
   }
   Menus_CloseByName(0xffffffff83f6b1c8,auStack_50);
@@ -1595,22 +2911,39 @@ void UI_CloseMenu_f(void)
 
 // 082734E50  LUI_OpenMenu  (ui/ui_main.cpp:3206)
 
-void LUI_OpenMenu(void)
+void LUI_OpenMenu(undefined8 param_1,undefined8 param_2,int param_3,int param_4,undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  undefined8 uVar1;
+  undefined8 uVar2;
+  char cVar3;
+  
+  uVar1 = FUN_82a8cfd0();
+  uVar2 = CL_ControllerIndexFromClientNum();
+  cVar3 = LUI_CoD_IsLUIKeyCatcherActive(uVar1);
+  if (cVar3 == '\0') {
+    UI_OpenMenu(uVar1,param_2);
+  }
+  else if (param_3 == 0) {
+    LUI_RestoreMenu(uVar1,param_2,0,param_5,DAT_82c1a820);
+  }
+  else if (param_4 == 0) {
+    LUI_RestorePopup(uVar2,param_2,param_5,DAT_82c1a820);
+  }
+  else {
+    LUI_OpenModalPopup(uVar2,param_2,DAT_82c1a820);
+  }
+  return;
 }
 
 
 // 082732D48  UI_OpenMenu  (ui/ui_main.cpp:3245)
 
-void UI_OpenMenu(int param_1,undefined8 param_2)
+void UI_OpenMenu(undefined8 param_1,undefined8 param_2)
 
 {
-  if (param_1 != 0) {
-                    /* WARNING: Subroutine does not return */
-    MyAssertHandler(0xffffffff82188950,0x10e,0,0xffffffff82000f5c,0xffffffff82000f78);
+  if ((int)param_1 != 0) {
+    MyAssertHandler(0xffffffff82188950,0x10e,0,0xffffffff82000f5c,0xffffffff82000f78,param_1);
   }
   Menus_OpenByName(0xffffffff83f6b1c8,param_2);
   return;
@@ -1619,22 +2952,33 @@ void UI_OpenMenu(int param_1,undefined8 param_2)
 
 // 082734EF8  LUI_CloseMenu  (ui/ui_main.cpp:3266)
 
-void LUI_CloseMenu(void)
+void LUI_CloseMenu(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  undefined8 uVar1;
+  undefined8 uVar2;
+  char cVar3;
+  
+  uVar1 = FUN_82a8cfd8();
+  uVar2 = CL_ControllerIndexFromClientNum();
+  cVar3 = LUI_CoD_IsLUIKeyCatcherActive(uVar1);
+  if (cVar3 == '\0') {
+    UI_CloseMenu(uVar1,param_2);
+  }
+  else {
+    LUI_LeaveMenuByName(uVar2,param_2,param_3,DAT_82c1a820);
+  }
+  return;
 }
 
 
 // 082732DB0  UI_CloseMenu  (ui/ui_main.cpp:3284)
 
-void UI_CloseMenu(int param_1,undefined8 param_2)
+void UI_CloseMenu(undefined8 param_1,undefined8 param_2)
 
 {
-  if (param_1 != 0) {
-                    /* WARNING: Subroutine does not return */
-    MyAssertHandler(0xffffffff82188950,0x10e,0,0xffffffff82000f5c,0xffffffff82000f78);
+  if ((int)param_1 != 0) {
+    MyAssertHandler(0xffffffff82188950,0x10e,0,0xffffffff82000f5c,0xffffffff82000f78,param_1);
   }
   Menus_CloseByName(0xffffffff83f6b1c8,param_2);
   return;
@@ -1649,14 +2993,13 @@ void UI_InitPerClient(int param_1)
   undefined8 uVar1;
   
   if (param_1 != 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82188950,0x10e,0,0xffffffff82000f5c,0xffffffff82000f78,param_1);
   }
   memset(&DAT_83f6b1c8,0,0xa0d8);
-  DAT_83f6b128 = 0;
-  DAT_83f6b124 = 0;
-  DAT_83f75118 = 1;
   DAT_83f6b1c8 = param_1;
+  (&DAT_83f6b128)[param_1] = 0;
+  (&DAT_83f6b124)[param_1] = 0;
+  DAT_83f75118 = 1;
   Menu_Setup(0xffffffff83f6b1c8);
   CL_GetScreenDimensions(0xffffffff83f6b1e8,0xffffffff83f6b1ec,0xffffffff83f6b1f0);
   if (DAT_83f6b1ec * 0x280 < DAT_83f6b1e8 * 0x1e0) {
@@ -1695,11 +3038,64 @@ void UI_Init(void)
 
 // 082734F60  UI_KeyEvent  (ui/ui_main.cpp:3382)
 
-void UI_KeyEvent(void)
+void UI_KeyEvent(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  undefined8 uVar1;
+  int iVar2;
+  char cVar4;
+  int *piVar3;
+  longlong lVar5;
+  
+  uVar1 = FUN_82a8cfd0();
+  if ((int)uVar1 != 0) {
+    MyAssertHandler(0xffffffff82188950,0x10e,0,0xffffffff82000f5c,0xffffffff82000f78,uVar1);
+  }
+  iVar2 = Menu_Count(0xffffffff83f6b1c8);
+  if ((((iVar2 != 0) && (cVar4 = Sys_IsMainThread(), cVar4 != '\0')) &&
+      (iVar2 = R_IsInRemoteScreenUpdate(), iVar2 == 0)) &&
+     (((*(char *)(DAT_837eebac + 0x10) == '\0' || (cVar4 = CL_IsPauseMenuOpen(uVar1), cVar4 != '\0')
+       ) || ((cVar4 = CL_IsAnyClientsPauseMenuOpen(), cVar4 == '\0' ||
+             (iVar2 = CL_ShouldPauseSimulationWithMenu(), iVar2 == 0)))))) {
+    piVar3 = (int *)Menu_GetFocused(0xffffffff83f6b1c8);
+    if (piVar3 != (int *)0x0) {
+      if ((((int)param_2 == 2) && ((int)param_3 != 0)) &&
+         ((iVar2 = Menus_AnyFullScreenVisible(0xffffffff83f6b1c8), iVar2 == 0 &&
+          (*(int *)(*piVar3 + 0x24) == 0)))) {
+        Menus_CloseAll(0xffffffff83f6b1c8);
+      }
+      else {
+        Menu_HandleKey(0xffffffff83f6b1c8,piVar3,param_2,param_3);
+      }
+      iVar2 = Menu_GetFocused(0xffffffff83f6b1c8);
+      if (iVar2 != 0) {
+        return;
+      }
+    }
+    Key_RemoveCatcher(uVar1,0xffffffffffffffef);
+    Key_ClearStatesExceptTriggers(uVar1);
+    lVar5 = 0;
+    piVar3 = &DAT_83f6b124;
+    do {
+      UI_GetClientInfo(lVar5);
+      iVar2 = Menu_GetFocused();
+      if (iVar2 != 0) {
+        if (*(char *)(DAT_837eebac + 0x10) == '\0') {
+          return;
+        }
+        if (*piVar3 != 9) {
+          return;
+        }
+      }
+      piVar3 = piVar3 + 1;
+      lVar5 = lVar5 + 1;
+    } while ((int)piVar3 < -0x7c094ed8);
+    cVar4 = Key_IsCatcherActive(uVar1,0x40);
+    if (cVar4 == '\0') {
+      Dvar_SetIntByName(0xffffffff820280fc,0);
+    }
+  }
+  return;
 }
 
 
@@ -1734,11 +3130,30 @@ undefined8 UI_ActiveMenuOverridesKeycatcher(void)
 
 // 0827330A0  UI_GetTopActiveMenuName  (ui/ui_main.cpp:3522)
 
-void UI_GetTopActiveMenuName(void)
+undefined4 UI_GetTopActiveMenuName(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar1;
+  undefined8 uVar2;
+  undefined4 uVar3;
+  ulonglong uVar4;
+  
+  uVar2 = FUN_82a8cfdc();
+  if ((int)uVar2 != 0) {
+    MyAssertHandler(0xffffffff82188950,0x10e,0,0xffffffff82000f5c,0xffffffff82000f78,uVar2);
+  }
+  uVar4 = (ulonglong)DAT_83f6b4e8 - 1;
+  if (((longlong)uVar4 < 0) || (DAT_83f6b4a4 <= (int)uVar4)) {
+    uVar3 = 0;
+  }
+  else {
+    iVar1 = (int)((uVar4 & 0xffffffff) << 2);
+    if (*(int *)(&DAT_83f6b4a8 + iVar1) == 0) {
+      MyAssertHandler(0xffffffff82188950,0xdcc,0,0xffffffff82000bdc,0xffffffff82189650);
+    }
+    uVar3 = *(undefined4 *)(*(int *)(&DAT_83f6b4a8 + iVar1) + 4);
+  }
+  return uVar3;
 }
 
 
@@ -1765,12 +3180,11 @@ void UI_ShowAcceptInviteWarning(undefined8 param_1)
 
 // 082733150  UI_EscMenu  (ui/ui_main.cpp:3559)
 
-void UI_EscMenu(int param_1,undefined8 param_2)
+void UI_EscMenu(undefined8 param_1,undefined8 param_2)
 
 {
-  if (param_1 != 0) {
-                    /* WARNING: Subroutine does not return */
-    MyAssertHandler(0xffffffff82188950,0x10e,0,0xffffffff82000f5c,0xffffffff82000f78);
+  if ((int)param_1 != 0) {
+    MyAssertHandler(0xffffffff82188950,0x10e,0,0xffffffff82000f5c,0xffffffff82000f78,param_1);
   }
   Menus_EscByName(0xffffffff83f6b1c8,param_2);
   return;
@@ -1828,7 +3242,6 @@ void UI_BeginReadingDeviceUI(undefined8 param_1)
   iVar2 = Sys_Milliseconds();
   if (iVar2 < DAT_83f752a0) {
     uVar1 = Sys_Milliseconds();
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82188950,0xe19,0,0xffffffff82189978,DAT_83f752a0,uVar1);
   }
   UI_ShowReadingSaveDevicePopup(param_1);
@@ -1857,8 +3270,10 @@ void UI_EndReadingSaveDeviceUI(void)
   Sys_Sleep(lVar1);
 LAB_82735360:
   DAT_83f752a0 = 0;
-                    /* WARNING: Subroutine does not return */
   R_EndRemoteScreenUpdate();
+  LUI_LeaveMenuByName(0,0xffffffff8218967c,0,DAT_82c1a820);
+  Menus_CloseByName(0xffffffff83f6b1c8,0xffffffff8218967c);
+  return;
 }
 
 
@@ -1867,19 +3282,42 @@ LAB_82735360:
 void UI_ReturnToSplitScreenMenu(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  undefined8 uVar1;
+  char cVar5;
+  ulonglong uVar2;
+  ulonglong uVar3;
+  ulonglong uVar4;
+  longlong lVar6;
+  
+  uVar1 = FUN_82a8cfd8();
+  cVar5 = Menu_IsMenuOpenAndVisible(uVar1,0xffffffff821899b8);
+  if (cVar5 != '\0') {
+    uVar1 = UI_GetClientInfo(uVar1);
+    uVar2 = Menus_FindByName(uVar1,0xffffffff821899b8);
+    uVar3 = Menus_FindByName(uVar1,0xffffffff8218967c);
+    lVar6 = 0;
+    uVar4 = Menu_GetTopOfStack(uVar1,0);
+    while (((uVar4 & 0xffffffff) != 0 && ((uVar4 & 0xffffffff) != (uVar2 & 0xffffffff)))) {
+      if ((uVar4 & 0xffffffff) == (uVar3 & 0xffffffff)) {
+        lVar6 = lVar6 + 1;
+      }
+      else {
+        Menus_ForceClose(uVar1,uVar4);
+      }
+      uVar4 = Menu_GetTopOfStack(uVar1,lVar6);
+    }
+  }
+  return;
 }
 
 
 // 082733210  UI_CloseAllMenus  (ui/ui_main.cpp:3718)
 
-void UI_CloseAllMenus(int param_1)
+void UI_CloseAllMenus(undefined8 param_1)
 
 {
-  if (param_1 != 0) {
-                    /* WARNING: Subroutine does not return */
-    MyAssertHandler(0xffffffff82188950,0x10e,0,0xffffffff82000f5c,0xffffffff82000f78);
+  if ((int)param_1 != 0) {
+    MyAssertHandler(0xffffffff82188950,0x10e,0,0xffffffff82000f5c,0xffffffff82000f78,param_1);
   }
   Menus_CloseAll(0xffffffff83f6b1c8);
   return;
@@ -1887,9 +3325,6 @@ void UI_CloseAllMenus(int param_1)
 
 
 // 0827368C0  UI_SetActiveMenu  (ui/ui_main.cpp:3727)
-
-/* WARNING: Removing unreachable block (ram,0x827370a4) */
-/* WARNING: Removing unreachable block (ram,0x827371a8) */
 
 undefined8 UI_SetActiveMenu(undefined8 param_1,int param_2)
 
@@ -1899,14 +3334,15 @@ undefined8 UI_SetActiveMenu(undefined8 param_1,int param_2)
   ulonglong uVar3;
   int iVar6;
   undefined8 uVar4;
-  char cVar8;
+  char cVar9;
   char *pcVar7;
+  int iVar8;
   undefined8 uVar5;
-  longlong lVar9;
+  longlong lVar10;
   
   uVar3 = FUN_82a8cfc4();
-  if ((int)uVar3 != 0) {
-                    /* WARNING: Subroutine does not return */
+  iVar8 = (int)uVar3;
+  if (iVar8 != 0) {
     MyAssertHandler(0xffffffff82188950,0x10e,0,0xffffffff82000f5c,0xffffffff82000f78,uVar3);
   }
   iVar6 = Menu_Count(0xffffffff83f6b1c8);
@@ -1920,7 +3356,6 @@ switchD_827369a8_caseD_5:
     }
   }
   else if (param_2 == 9) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82188950,0xea0,0,0xffffffff82000bdc,0xffffffff8218a2a0);
   }
   iVar1 = (int)((uVar3 & 0x3fffffff) << 2);
@@ -1940,8 +3375,8 @@ switchD_827369a8_caseD_5:
     Key_SetCatcher(uVar3,0x10);
     R_Cinematic_BeginPreloadedFiles();
     LiveStorage_RequireOfflineStats(0);
-    cVar8 = LUI_CoD_InFrontend();
-    if (cVar8 != '\0') {
+    cVar9 = LUI_CoD_InFrontend();
+    if (cVar9 != '\0') {
       CL_ForceSplitscreenControl(0xffffffff8218a288);
       uVar2 = DAT_82c1a820;
       if (*(char *)(DAT_83bc00e0 + 0x10) == '\0') {
@@ -1958,11 +3393,11 @@ switchD_827369a8_caseD_5:
     if ((*pcVar7 != '\0') &&
        (pcVar7 = (char *)Menu_IsMenuOpenAndVisible(uVar3,0xffffffff8218a268),
        ((uint)pcVar7 & 0xff) == 0)) {
-      cVar8 = Menu_IsMenuOpenAndVisible(uVar3,0xffffffff8218a250);
-      if (cVar8 == '\0') {
+      cVar9 = Menu_IsMenuOpenAndVisible(uVar3,0xffffffff8218a250);
+      if (cVar9 == '\0') {
         uVar4 = CL_ControllerIndexFromClientNum(uVar3);
-        cVar8 = LUI_CoD_IsLUIKeyCatcherActive(uVar3);
-        if (cVar8 == '\0') {
+        cVar9 = LUI_CoD_IsLUIKeyCatcherActive(uVar3);
+        if (cVar9 == '\0') {
           UI_OpenMenu(uVar3,0xffffffff8218a240);
         }
         else {
@@ -2033,8 +3468,8 @@ switchD_827369a8_caseD_5:
     Key_SetCatcher(uVar3,0x10);
     Key_SetCatcher(uVar3,0x40);
     uVar4 = CL_ControllerIndexFromClientNum(uVar3);
-    cVar8 = LUI_CoD_IsLUIKeyCatcherActive(uVar3);
-    if (cVar8 == '\0') {
+    cVar9 = LUI_CoD_IsLUIKeyCatcherActive(uVar3);
+    if (cVar9 == '\0') {
       UI_OpenMenu(uVar3,0xffffffff8218a1c4);
     }
     else {
@@ -2042,12 +3477,11 @@ switchD_827369a8_caseD_5:
     }
     break;
   case 10:
-    cVar8 = SaveMemory_IsRecentlyLoaded();
-    uVar2 = DAT_82c1a820;
-    if (cVar8 != '\0') {
-                    /* WARNING: Subroutine does not return */
+    cVar9 = SaveMemory_IsRecentlyLoaded();
+    if (cVar9 != '\0') {
       MyAssertHandler(0xffffffff82188950,0xf54,0,0xffffffff82000bdc,0xffffffff8218a1f0);
     }
+    uVar2 = DAT_82c1a820;
     if (*(char *)(DAT_83f6b004 + 0x10) != '\0') {
       uVar4 = CL_ControllerIndexFromClientNum(uVar3);
       LUI_SaveEvent(uVar4,0,uVar2);
@@ -2060,9 +3494,9 @@ switchD_827369a8_caseD_5:
       Dvar_SetIntByName(0xffffffff820280fc,uVar4);
       Key_SetCatcher(uVar3,0x10);
     }
-    iVar6 = Menu_GetFocused(0xffffffff83f6b1c8);
+    iVar8 = Menu_GetFocused(0xffffffff83f6b1c8);
     uVar2 = DAT_82c1a820;
-    if ((iVar6 == 0) || (*(int *)((int)&DAT_83f6b124 + iVar1) == 0)) {
+    if ((iVar8 == 0) || (*(int *)((int)&DAT_83f6b124 + iVar1) == 0)) {
       if (*(char *)(DAT_837eebac + 0x10) != '\0') {
         Menus_OpenByName(0xffffffff83f6b1c8,0xffffffff8218a210);
         return 1;
@@ -2091,23 +3525,26 @@ switchD_827369a8_caseD_5:
     }
     break;
   case 0xd:
+    if (iVar8 != 0) {
+      MyAssertHandler(0xffffffff82188950,0xfad,0,0xffffffff82000f5c,0xffffffff82000f78,uVar3);
+    }
     Key_SetCatcher(uVar3,0x10);
     LiveStorage_RequireOfflineStats(1);
     if (DAT_82b09bb0 != 0) {
       GPad_UpdateAll();
-      lVar9 = 0;
+      lVar10 = 0;
       do {
-        cVar8 = CL_IsSplitscreenControllerActive(lVar9);
-        if (cVar8 != '\0') {
-          uVar4 = GPad_IsActive(lVar9);
-          uVar5 = CL_LocalClientNumFromControllerIndex(lVar9);
+        cVar9 = CL_IsSplitscreenControllerActive(lVar10);
+        if (cVar9 != '\0') {
+          uVar4 = GPad_IsActive(lVar10);
+          uVar5 = CL_LocalClientNumFromControllerIndex(lVar10);
           CL_SetLocalClientActive(uVar5,uVar4);
         }
-        lVar9 = lVar9 + 1;
-      } while ((int)lVar9 < 4);
+        lVar10 = lVar10 + 1;
+      } while ((int)lVar10 < 4);
     }
-    cVar8 = Menu_IsMenuOpenAndVisible(uVar3,0xffffffff8218a18c);
-    if (cVar8 == '\0') {
+    cVar9 = Menu_IsMenuOpenAndVisible(uVar3,0xffffffff8218a18c);
+    if (cVar9 == '\0') {
       Menus_OpenByName(0xffffffff83f6b1c8,0xffffffff8218a18c);
     }
     pcVar7 = (char *)Dvar_GetString(0xffffffff820149e8);
@@ -2118,12 +3555,15 @@ switchD_827369a8_caseD_5:
     SND_FadeAllSounds(0x3ff0000000000000,uVar4,1000);
     break;
   case 0xe:
+    if (iVar8 != 0) {
+      MyAssertHandler(0xffffffff82188950,0xfd3,0,0xffffffff82000f5c,0xffffffff82000f78,uVar3);
+    }
     uVar4 = Key_SetCatcher(uVar3,0x10);
     SND_FadeAllSounds(0x3ff0000000000000,uVar4,1000);
     CL_StopControllerRumbles();
     LiveStorage_RequireOfflineStats(1);
-    cVar8 = Menu_IsMenuOpenAndVisible(uVar3,0xffffffff8218a178);
-    if (cVar8 == '\0') {
+    cVar9 = Menu_IsMenuOpenAndVisible(uVar3,0xffffffff8218a178);
+    if (cVar9 == '\0') {
       Menus_OpenByName(0xffffffff83f6b1c8,0xffffffff8218a178);
     }
     CL_ForceNoSplitscreenControl(0xffffffff8218a154,DAT_82e7cddc);
@@ -2144,8 +3584,8 @@ switchD_827369a8_caseD_5:
     CL_StopControllerRumbles();
     CL_SetLocalClientActive(uVar3,1);
     LiveStorage_RequireOfflineStats(1);
-    cVar8 = Menu_IsMenuOpenAndVisible(uVar3,0xffffffff820a5bfc);
-    if (cVar8 == '\0') {
+    cVar9 = Menu_IsMenuOpenAndVisible(uVar3,0xffffffff820a5bfc);
+    if (cVar9 == '\0') {
       Menus_OpenByName(0xffffffff83f6b1c8,0xffffffff820a5bfc);
     }
     pcVar7 = (char *)Dvar_GetString(0xffffffff820149e8);
@@ -2160,12 +3600,11 @@ switchD_827369a8_caseD_5:
 
 // 082733268  UI_IsFullscreen  (ui/ui_main.cpp:4085)
 
-void UI_IsFullscreen(int param_1)
+void UI_IsFullscreen(undefined8 param_1)
 
 {
-  if (param_1 != 0) {
-                    /* WARNING: Subroutine does not return */
-    MyAssertHandler(0xffffffff82188950,0x10e,0,0xffffffff82000f5c,0xffffffff82000f78);
+  if ((int)param_1 != 0) {
+    MyAssertHandler(0xffffffff82188950,0x10e,0,0xffffffff82000f5c,0xffffffff82000f78,param_1);
   }
   Menus_AnyFullScreenVisible(0xffffffff83f6b1c8);
   return;
@@ -2188,8 +3627,8 @@ double UI_GetBlurRadius(undefined8 param_1)
 
 {
   if ((int)param_1 != 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82188950,0x10e,0,0xffffffff82000f5c,0xffffffff82000f78,param_1);
+    return (double)DAT_83f6b1f8;
   }
   return (double)DAT_83f6b1f8;
 }
@@ -2206,12 +3645,12 @@ ulonglong UI_CheckStringTranslation(char *param_1,ulonglong param_2)
   undefined *puVar4;
   longlong lVar5;
   
+  iVar1 = DAT_83f5ecac;
   if ((param_2 & 0xffffffff) == 0) {
     if (DAT_83f5ecac == 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82000dc8,0x192,0,0xffffffff82000bdc,0xffffffff82000e24);
     }
-    if (*(char *)(DAT_83f5ecac + 0x10) == '\0') {
+    if (*(char *)(iVar1 + 0x10) == '\0') {
       iVar1 = (int)&DAT_83f752d0 - (int)param_1;
       do {
         cVar2 = *param_1;
@@ -2280,12 +3719,11 @@ void UI_SafeLocalizeTextMessage(undefined8 param_1)
 
 // 082733520  UI_AnyFullScreenMenuVisible  (ui/ui_main.cpp:4182)
 
-void UI_AnyFullScreenMenuVisible(int param_1)
+void UI_AnyFullScreenMenuVisible(undefined8 param_1)
 
 {
-  if (param_1 != 0) {
-                    /* WARNING: Subroutine does not return */
-    MyAssertHandler(0xffffffff82188950,0x10e,0,0xffffffff82000f5c,0xffffffff82000f78);
+  if ((int)param_1 != 0) {
+    MyAssertHandler(0xffffffff82188950,0x10e,0,0xffffffff82000f5c,0xffffffff82000f78,param_1);
   }
   Menus_AnyFullScreenVisible(0xffffffff83f6b1c8);
   return;
@@ -2364,6 +3802,132 @@ void UI_ReplaceConversionInt(undefined8 param_1,undefined8 param_2)
 }
 
 
+// 082737370  UI_ReplaceConversionInts  (ui/ui_main.cpp:4236)
+
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
+
+void UI_ReplaceConversionInts(undefined8 param_1,ulonglong param_2,int param_3)
+
+{
+  char cVar1;
+  char *pcVar2;
+  char *_Str;
+  char *pcVar3;
+  char *pcVar4;
+  int iVar5;
+  char *pcVar6;
+  int iVar7;
+  ulonglong uVar8;
+  char *pcVar9;
+  undefined4 *puVar10;
+  char *pcVar11;
+  undefined4 uStack_6ac;
+  undefined8 local_6a8;
+  undefined8 local_6a0;
+  undefined8 local_698;
+  undefined8 local_690;
+  char acStack_681 [1025];
+  char acStack_280 [640];
+  
+  _Str = (char *)FUN_82a8cfac();
+  local_6a8 = 0;
+  local_6a0 = 0;
+  local_698 = 0;
+  local_690 = 0;
+  if (0 < (int)param_2) {
+    puVar10 = &uStack_6ac;
+    pcVar3 = acStack_280;
+    uVar8 = param_2;
+    do {
+      sprintf(pcVar3,"%d",(ulonglong)*(uint *)((param_3 - (int)&uStack_6ac) + (int)puVar10));
+      *puVar10 = pcVar3;
+      uVar8 = uVar8 - 1;
+      pcVar3 = pcVar3 + 0x20;
+      puVar10 = puVar10 + 1;
+    } while (uVar8 != 0);
+    param_2 = param_2 & 0xffffffff;
+  }
+  if (_Str == (char *)0x0) {
+    MyAssertHandler(0xffffffff82188950,0x10c6,0,0xffffffff82000bdc,0xffffffff82189ab4);
+  }
+  pcVar3 = strstr(_Str,"&&");
+  if (pcVar3 == (char *)0x0) {
+    I_strncpyz(acStack_681 + 1,_Str,0x400);
+    va(0xffffffff82000bdc,acStack_681 + 1);
+  }
+  else {
+    pcVar3 = _Str;
+    if (9 < (int)param_2) {
+      MyAssertHandler(0xffffffff82188950,0x10cf,0,0xffffffff82189a6c,0xffffffff82189a8c,param_2);
+    }
+    do {
+      cVar1 = *pcVar3;
+      pcVar3 = pcVar3 + 1;
+    } while (cVar1 != '\0');
+    pcVar3 = pcVar3 + (-1 - (int)_Str);
+    if ((int)pcVar3 < 1) {
+      MyAssertHandler(0xffffffff82188950,0x10d3,0,0xffffffff82189a30,0xffffffff82189a50,pcVar3);
+    }
+    memset(acStack_681 + 1,0,0x400);
+    pcVar6 = (char *)0x0;
+    iVar7 = 0;
+    if (0 < (int)pcVar3) {
+      do {
+        pcVar4 = _Str + iVar7;
+        iVar5 = strncmp(pcVar4,"&&",2);
+        if (iVar5 == 0) {
+          iVar5 = isdigit((int)(_Str + iVar7)[2]);
+          if (iVar5 == 0) goto LAB_8273762c;
+          uVar8 = (longlong)(_Str + iVar7)[2] - 0x31;
+          if (((longlong)uVar8 < 0) || ((int)param_2 <= (int)uVar8)) {
+            MyAssertHandler(0xffffffff82188950,0x10e1,0,0xffffffff82017de8,0xffffffff821899d0,uVar8)
+            ;
+          }
+          if (8 < (int)uVar8) {
+            MyAssertHandler(0xffffffff82188950,0x10e2,0,0xffffffff82017de8,0xffffffff82189a04,uVar8)
+            ;
+          }
+          pcVar4 = *(char **)((int)&uStack_6ac + (int)((uVar8 & 0xffffffff) << 2));
+          pcVar11 = pcVar4;
+          if (pcVar4 == (char *)0x0) {
+            MyAssertHandler(0xffffffff82188950,0x10e4,0,0xffffffff82000bdc,0xffffffff82189a14);
+          }
+          do {
+            cVar1 = *pcVar11;
+            pcVar11 = pcVar11 + 1;
+          } while (cVar1 != '\0');
+          iVar5 = 0;
+          pcVar11 = pcVar11 + (-1 - (int)pcVar4);
+          pcVar9 = pcVar6;
+          if (0 < (int)pcVar11) {
+            pcVar9 = pcVar11 + (int)pcVar6;
+            pcVar6 = acStack_681 + (int)pcVar6;
+            do {
+              pcVar2 = pcVar4 + iVar5;
+              iVar5 = iVar5 + 1;
+              pcVar6 = pcVar6 + 1;
+              *pcVar6 = *pcVar2;
+              pcVar11 = pcVar11 + -1;
+            } while (pcVar11 != (char *)0x0);
+          }
+          iVar7 = iVar7 + 3;
+          pcVar6 = pcVar9;
+        }
+        else {
+LAB_8273762c:
+          iVar7 = iVar7 + 1;
+          acStack_681[(int)(pcVar6 + 1)] = *pcVar4;
+          pcVar6 = pcVar6 + 1;
+        }
+      } while (iVar7 < (int)pcVar3);
+    }
+    UI_FilterStringForButtonAnimation(acStack_681 + 1,0x400);
+    va(0xffffffff82000bdc,acStack_681 + 1);
+  }
+  return;
+}
+
+
 // 082733628  UI_FilterStringForButtonAnimation  (ui/ui_main.cpp:4259)
 
 void UI_FilterStringForButtonAnimation(char *param_1,uint param_2)
@@ -2414,7 +3978,6 @@ void UI_ReplaceConversions
   
   _Str = (char *)FUN_82a8cfa8();
   if (_Str == (char *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82188950,0x10c6,0,0xffffffff82000bdc,0xffffffff82189ab4);
   }
   pcVar3 = strstr(_Str,"&&");
@@ -2423,13 +3986,11 @@ void UI_ReplaceConversions
   }
   else {
     if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82188950,0x10ce,0,0xffffffff82000bdc,0xffffffff82189aa8);
     }
     piVar6 = (int *)param_2;
     pcVar3 = _Str;
     if (9 < *piVar6) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82188950,0x10cf,0,0xffffffff82189a6c,0xffffffff82189a8c);
     }
     do {
@@ -2438,7 +3999,6 @@ void UI_ReplaceConversions
     } while (cVar1 != '\0');
     pcVar3 = pcVar3 + (-1 - (int)_Str);
     if ((int)pcVar3 < 1) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82188950,0x10d3,0,0xffffffff82189a30,0xffffffff82189a50,pcVar3);
     }
     _Dst = (void *)param_3;
@@ -2455,18 +4015,15 @@ void UI_ReplaceConversions
           lVar7 = (longlong)(_Str + iVar9)[2];
           lVar11 = lVar7 + -0x31;
           if ((lVar11 < 0) || (*piVar6 <= (int)lVar11)) {
-                    /* WARNING: Subroutine does not return */
             MyAssertHandler(0xffffffff82188950,0x10e1,0,0xffffffff82017de8,0xffffffff821899d0,lVar11
                            );
           }
           if (8 < (int)lVar11) {
-                    /* WARNING: Subroutine does not return */
             MyAssertHandler(0xffffffff82188950,0x10e2,0,0xffffffff82017de8,0xffffffff82189a04,lVar11
                            );
           }
           iVar5 = (int)((lVar7 - 0x30U & 0x3fffffff) << 2);
           if (*(int *)(iVar5 + (int)piVar6) == 0) {
-                    /* WARNING: Subroutine does not return */
             MyAssertHandler(0xffffffff82188950,0x10e4,0,0xffffffff82000bdc,0xffffffff82189a14);
           }
           pcVar4 = *(char **)(iVar5 + (int)piVar6);
@@ -2496,6 +4053,25 @@ LAB_827356d8:
       } while (iVar9 < (int)pcVar3);
     }
     UI_FilterStringForButtonAnimation(param_3,param_4);
+  }
+  return;
+}
+
+
+// 0827336E0  UI_CloseFocusedMenu  (ui/ui_main.cpp:4349)
+
+void UI_CloseFocusedMenu(undefined8 param_1)
+
+{
+  int iVar1;
+  
+  if ((int)param_1 != 0) {
+    MyAssertHandler(0xffffffff82188950,0x10e,0,0xffffffff82000f5c,0xffffffff82000f78,param_1);
+  }
+  iVar1 = Menu_Count(0xffffffff83f6b1c8);
+  if (((0 < iVar1) && (iVar1 = Menu_GetFocused(0xffffffff83f6b1c8), iVar1 != 0)) &&
+     (iVar1 = Menus_AnyFullScreenVisible(0xffffffff83f6b1c8), iVar1 == 0)) {
+    Menus_CloseAll(0xffffffff83f6b1c8);
   }
   return;
 }
@@ -2556,21 +4132,95 @@ undefined8 UI_Popup(undefined8 param_1,undefined8 param_2)
 
 // 082733818  UI_PopupScriptMenu  (ui/ui_main.cpp:4410)
 
-void UI_PopupScriptMenu(void)
+undefined8 UI_PopupScriptMenu(undefined8 param_1,undefined8 param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  ulonglong uVar1;
+  int iVar3;
+  undefined8 uVar2;
+  
+  uVar1 = FUN_82a8cfd8();
+  if ((int)uVar1 != 0) {
+    MyAssertHandler(0xffffffff82188950,0x10e,0,0xffffffff82000f5c,0xffffffff82000f78,uVar1);
+  }
+  iVar3 = Menu_GetFocused(0xffffffff83f6b1c8);
+  if (DAT_83f6b124 == 6) {
+LAB_8273387c:
+    uVar2 = 0;
+  }
+  else {
+    if (iVar3 == 0) {
+LAB_827338b8:
+      *(undefined4 *)((int)&DAT_83f6b124 + (int)((uVar1 & 0xffffffff) << 2)) = 9;
+      if ((param_3 & 0xff) == 0) {
+        DAT_83f6b1d8 = 0x441fc000;
+        DAT_83f6b1dc = 0x43ef8000;
+      }
+      else {
+        DAT_83f6b1d8 = 0x43a00000;
+        DAT_83f6b1dc = 0x43700000;
+      }
+      Key_SetCatcher(uVar1,0x10);
+      Menus_CloseAll(0xffffffff83f6b1c8);
+      Menus_OpenByName(0xffffffff83f6b1c8,param_2);
+    }
+    else {
+      if (*(int *)((int)&DAT_83f6b124 + (int)((uVar1 & 0xffffffff) << 2)) != 9) goto LAB_8273387c;
+      iVar3 = I_stricmp(*(undefined4 *)(iVar3 + 4),param_2);
+      if (iVar3 != 0) goto LAB_827338b8;
+    }
+    uVar2 = 1;
+  }
+  return uVar2;
 }
 
 
 // 082733930  UI_ClosePopupScriptMenu  (ui/ui_main.cpp:4451)
 
-void UI_ClosePopupScriptMenu(void)
+void UI_ClosePopupScriptMenu(undefined8 param_1,undefined1 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar1;
+  int iVar2;
+  char cVar3;
+  
+  iVar1 = FUN_82a8cfdc();
+  if (iVar1 != 0) {
+    MyAssertHandler(0xffffffff82188950,0x10e,0,0xffffffff82000f5c,0xffffffff82000f78,iVar1);
+  }
+  if ((&DAT_83f6b124)[iVar1] == 9) {
+    DAT_83f75118 = param_2;
+    UI_CloseFocusedMenu(iVar1);
+    DAT_83f75118 = 1;
+    iVar2 = Menu_GetFocused(0xffffffff83f6b1c8);
+    if ((iVar2 == 0) && (cVar3 = Key_IsCatcherActive(iVar1,0x10), cVar3 != '\0')) {
+      Key_RemoveCatcher(iVar1,0xffffffffffffffef);
+    }
+  }
+  return;
+}
+
+
+// 0827339F8  UI_AllowScriptMenuResponse  (ui/ui_main.cpp:4468)
+
+undefined1 UI_AllowScriptMenuResponse(undefined8 param_1)
+
+{
+  if ((int)param_1 != 0) {
+    MyAssertHandler(0xffffffff82188950,0x10e,0,0xffffffff82000f5c,0xffffffff82000f78,param_1);
+    return DAT_83f75118;
+  }
+  return DAT_83f75118;
+}
+
+
+// 082733A80  UI_MyChangesSaveDynamicFlags  (ui/ui_main.cpp:4475)
+
+void UI_MyChangesSaveDynamicFlags(void)
+
+{
+  UI_MyChangesSaveDynamicFlagsForClient(0xffffffff83f6b1c8,0);
+  return;
 }
 
 
@@ -2594,7 +4244,6 @@ void UI_ErrorCleanup(void)
   Dvar_SetString(DAT_83bbe068,0xffffffff82005e90);
   if (DAT_82dba9e8 != 0) {
     if (DAT_83f6af8c == 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82188950,0x11ad,0,0xffffffff82000bdc,0xffffffff82188ab4);
     }
     Dvar_SetBool(DAT_83f6af8c,0);

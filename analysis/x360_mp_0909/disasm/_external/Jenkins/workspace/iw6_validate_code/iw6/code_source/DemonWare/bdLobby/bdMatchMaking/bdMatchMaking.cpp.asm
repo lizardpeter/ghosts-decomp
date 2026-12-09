@@ -230,6 +230,77 @@ LAB_82c50a28:
 ; 082C50AD8  bdMatchMaking::deleteSession  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdMatchMaking/bdMatchMaking.cpp:102)
   082C50AD8  7D8802A6             mfspr r12,LR
   082C50ADC  4802DA49             bl 0x82c7e524
+  082C50AE0  3BE1FF70             subi r31,r1,0x90
+  082C50AE4  9421FF70             stwu r1,-0x90(r1)
+  082C50AE8  7C7D1B78             or r29,r3,r3
+  082C50AEC  907F00A4             stw r3,0xa4(r31)
+  082C50AF0  7C9B2378             or r27,r4,r4
+  082C50AF4  7CBC2B78             or r28,r5,r5
+  082C50AF8  3BC00000             li r30,0x0
+  082C50AFC  93DF0054             stw r30,0x54(r31)
+  082C50B00  93C30000             stw r30,0x0(r3)
+  082C50B04  39600001             li r11,0x1
+  082C50B08  38600030             li r3,0x30
+  082C50B0C  917F0054             stw r11,0x54(r31)
+  082C50B10  4BFFC589             bl 0x82c4d098
+  082C50B14  907F0058             stw r3,0x58(r31)
+  082C50B18  28030000             cmplwi r3,0x0
+  082C50B1C  41820014             beq 0x82c50b30
+  082C50B20  38A00001             li r5,0x1
+  082C50B24  3880004D             li r4,0x4d
+  082C50B28  4801A7D1             bl 0x82c6b2f8
+  082C50B2C  48000008             b 0x82c50b34
+LAB_82c50b30:
+  082C50B30  7FC3F378             or r3,r30,r30
+LAB_82c50b34:
+  082C50B34  907F0050             stw r3,0x50(r31)
+  082C50B38  2B030000             cmplwi cr6,r3,0x0
+  082C50B3C  419A0024             beq cr6,0x82c50b60
+  082C50B40  39630004             addi r11,r3,0x4
+LAB_82c50b44:
+  082C50B44  7D2000A6             mfmsr r9
+  082C50B48  7DA10164             mtmsrd r13,1
+  082C50B4C  7D405828             lwarx r10,0,r11
+  082C50B50  394A0001             addi r10,r10,0x1
+  082C50B54  7D40592D             stwcx. r10,0,r11
+  082C50B58  7D210164             mtmsrd r9,1
+  082C50B5C  4082FFE8             bne 0x82c50b44
+LAB_82c50b60:
+  082C50B60  38A00003             li r5,0x3
+  082C50B64  38800015             li r4,0x15
+  082C50B68  387F0050             addi r3,r31,0x50
+  082C50B6C  480113E5             bl 0x82c61f50
+  082C50B70  817C0000             lwz r11,0x0(r28)
+  082C50B74  7F83E378             or r3,r28,r28
+  082C50B78  809F0050             lwz r4,0x50(r31)
+  082C50B7C  816B000C             lwz r11,0xc(r11)
+  082C50B80  7D6903A6             mtspr CTR,r11
+  082C50B84  4E800421             bctrl
+  082C50B88  38BF0050             addi r5,r31,0x50
+  082C50B8C  807B0000             lwz r3,0x0(r27)
+  082C50B90  7FA4EB78             or r4,r29,r29
+  082C50B94  48012A5D             bl 0x82c635f0
+  082C50B98  7C6A1B79             or. r10,r3,r3
+  082C50B9C  41820038             beq 0x82c50bd4
+  082C50BA0  3D00822B             lis r8,-0x7dd5
+  082C50BA4  3D60822B             lis r11,-0x7dd5
+  082C50BA8  3CC0822B             lis r6,-0x7dd5
+  082C50BAC  3CA0822B             lis r5,-0x7dd5
+  082C50BB0  3C80822B             lis r4,-0x7dd5
+  082C50BB4  38E80A20             addi r7,r8,0xa20
+  082C50BB8  392B08DC             addi r9,r11,0x8dc
+  082C50BBC  38C60870             addi r6,r6,0x870
+  082C50BC0  38A50860             addi r5,r5,0x860
+  082C50BC4  3884FA20             subi r4,r4,0x5e0
+  082C50BC8  39000071             li r8,0x71
+  082C50BCC  38600001             li r3,0x1
+  082C50BD0  4801F059             bl 0x82c6fc28
+LAB_82c50bd4:
+  082C50BD4  387F0050             addi r3,r31,0x50
+  082C50BD8  4BFFFAB9             bl 0x82c50690
+  082C50BDC  7FA3EB78             or r3,r29,r29
+  082C50BE0  383F0090             addi r1,r31,0x90
+  082C50BE4  4802D990             b 0x82c7e574
 
 ; 082C50C80  bdMatchMaking::findSessionsTwoPass  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdMatchMaking/bdMatchMaking.cpp:301)
   082C50C80  7D8802A6             mfspr r12,LR

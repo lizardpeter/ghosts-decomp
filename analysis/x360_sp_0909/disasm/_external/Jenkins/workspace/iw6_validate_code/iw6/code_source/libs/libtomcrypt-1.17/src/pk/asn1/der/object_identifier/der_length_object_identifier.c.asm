@@ -3,3 +3,88 @@
 ; 082A85740  der_length_object_identifier  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtomcrypt-1.17/src/pk/asn1/der/object_identifier/der_length_object_identifier.c:41)
   082A85740  7D8802A6             mfspr r12,LR
   082A85744  48007891             bl 0x82a8cfd4
+  082A85748  2B040002             cmplwi cr6,r4,0x2
+  082A8574C  41980124             blt cr6,0x82a85870
+  082A85750  81630000             lwz r11,0x0(r3)
+  082A85754  2B0B0003             cmplwi cr6,r11,0x3
+  082A85758  41990118             bgt cr6,0x82a85870
+  082A8575C  2B0B0002             cmplwi cr6,r11,0x2
+  082A85760  40980010             bge cr6,0x82a85770
+  082A85764  81430004             lwz r10,0x4(r3)
+  082A85768  2B0A0027             cmplwi cr6,r10,0x27
+  082A8576C  41990104             bgt cr6,0x82a85870
+LAB_82a85770:
+  082A85770  556A103A             rlwinm r10,r11,0x2,0x0,0x1d
+  082A85774  81230004             lwz r9,0x4(r3)
+  082A85778  38E00000             li r7,0x0
+  082A8577C  7D6B5214             add r11,r11,r10
+  082A85780  3BE00001             li r31,0x1
+  082A85784  556B1838             rlwinm r11,r11,0x3,0x0,0x1c
+  082A85788  2B040001             cmplwi cr6,r4,0x1
+  082A8578C  7CCB4A14             add r6,r11,r9
+  082A85790  4099009C             ble cr6,0x82a8582c
+  082A85794  3D602492             lis r11,0x2492
+  082A85798  3B830008             addi r28,r3,0x8
+  082A8579C  3BC4FFFF             subi r30,r4,0x1
+  082A857A0  3BA00007             li r29,0x7
+  082A857A4  61634925             ori r3,r11,0x4925
+LAB_82a857a8:
+  082A857A8  7CCA3378             or r10,r6,r6
+  082A857AC  39600000             li r11,0x0
+  082A857B0  2B060000             cmplwi cr6,r6,0x0
+  082A857B4  419A0014             beq cr6,0x82a857c8
+LAB_82a857b8:
+  082A857B8  554AF87E             rlwinm r10,r10,0x1f,0x1,0x1f
+  082A857BC  396B0001             addi r11,r11,0x1
+  082A857C0  2B0A0000             cmplwi cr6,r10,0x0
+  082A857C4  409AFFF4             bne cr6,0x82a857b8
+LAB_82a857c8:
+  082A857C8  7D4B1816             mulhwu r10,r11,r3
+  082A857CC  7D2A5850             subf r9,r10,r11
+  082A857D0  7CDB0034             cntlzw r27,r6
+  082A857D4  5528F87E             rlwinm r8,r9,0x1f,0x1,0x1f
+  082A857D8  5769DFFE             rlwinm r9,r27,0x1b,0x1f,0x1f
+  082A857DC  7D085214             add r8,r8,r10
+  082A857E0  7D4BEB96             divwu r10,r11,r29
+  082A857E4  5508F0BE             rlwinm r8,r8,0x1e,0x2,0x1f
+  082A857E8  7F1FF040             cmplw cr6,r31,r30
+  082A857EC  551B1838             rlwinm r27,r8,0x3,0x0,0x1c
+  082A857F0  7D08D850             subf r8,r8,r27
+  082A857F4  7D685850             subf r11,r8,r11
+  082A857F8  310BFFFF             subic r8,r11,0x1
+  082A857FC  7D685910             subfe r11,r8,r11
+  082A85800  7D6B4A14             add r11,r11,r9
+  082A85804  7D6B5214             add r11,r11,r10
+  082A85808  7CEB3A14             add r7,r11,r7
+  082A8580C  40980008             bge cr6,0x82a85814
+  082A85810  80DC0000             lwz r6,0x0(r28)
+LAB_82a85814:
+  082A85814  3BFF0001             addi r31,r31,0x1
+  082A85818  3B9C0004             addi r28,r28,0x4
+  082A8581C  7F1F2040             cmplw cr6,r31,r4
+  082A85820  4198FF88             blt cr6,0x82a857a8
+  082A85824  2B070080             cmplwi cr6,r7,0x80
+  082A85828  40980014             bge cr6,0x82a8583c
+LAB_82a8582c:
+  082A8582C  39670002             addi r11,r7,0x2
+  082A85830  38600000             li r3,0x0
+  082A85834  91650000             stw r11,0x0(r5)
+  082A85838  480077EC             b 0x82a8d024
+LAB_82a8583c:
+  082A8583C  2B070100             cmplwi cr6,r7,0x100
+  082A85840  40980014             bge cr6,0x82a85854
+  082A85844  39670003             addi r11,r7,0x3
+  082A85848  38600000             li r3,0x0
+  082A8584C  91650000             stw r11,0x0(r5)
+  082A85850  480077D4             b 0x82a8d024
+LAB_82a85854:
+  082A85854  3D600001             lis r11,0x1
+  082A85858  7F075840             cmplw cr6,r7,r11
+  082A8585C  40980014             bge cr6,0x82a85870
+  082A85860  39670004             addi r11,r7,0x4
+  082A85864  38600000             li r3,0x0
+  082A85868  91650000             stw r11,0x0(r5)
+  082A8586C  480077B8             b 0x82a8d024
+LAB_82a85870:
+  082A85870  38600010             li r3,0x10
+  082A85874  480077B0             b 0x82a8d024

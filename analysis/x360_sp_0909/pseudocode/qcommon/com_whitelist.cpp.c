@@ -28,11 +28,39 @@ int _dynamic_initializer_for__s_whitelist__(void)
 
 // 0826739F0  LiveStorage_WhitelistGetIpAndPort  (qcommon/com_whitelist.cpp:350)
 
-void LiveStorage_WhitelistGetIpAndPort(void)
+undefined8 LiveStorage_WhitelistGetIpAndPort(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  ulonglong uVar1;
+  undefined1 *puVar2;
+  undefined4 uVar3;
+  long lVar4;
+  undefined2 uVar5;
+  undefined8 uVar6;
+  undefined1 auStack_240 [576];
+  
+  uVar1 = FUN_82a8cfd0();
+  uVar5 = 0;
+  uVar6 = 0;
+  uVar3 = 0;
+  if ((uVar1 & 0xffffffff) != 0) {
+    I_strncpyz(auStack_240,uVar1,0x200);
+    puVar2 = (undefined1 *)I_stristr(auStack_240,0xffffffff820a44e0);
+    if (puVar2 != (undefined1 *)0x0) {
+      *puVar2 = 0;
+      uVar6 = 1;
+      uVar3 = inet_addr(auStack_240);
+      lVar4 = atol(puVar2 + 1);
+      uVar5 = (undefined2)lVar4;
+    }
+  }
+  if ((param_2 & 0xffffffff) != 0) {
+    *(undefined4 *)param_2 = uVar3;
+  }
+  if ((param_3 & 0xffffffff) != 0) {
+    *(undefined2 *)param_3 = uVar5;
+  }
+  return uVar6;
 }
 
 
@@ -62,15 +90,12 @@ LiveStorage_WhitelistGetGamerInfoForController
   
   uVar1 = FUN_82a8cfc8();
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820a4528,0x1a4,0,0xffffffff82000bdc,0xffffffff820a4514);
   }
   if ((param_3 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820a4528,0x1a5,0,0xffffffff82000bdc,0xffffffff820a4500);
   }
   if ((int)param_4 < 2) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820a4528,0x1a6,0,0xffffffff82000bdc,0xffffffff820a44e4);
   }
   cVar3 = Live_GetOnlineUserName(uVar1,param_3,param_4);
@@ -114,11 +139,30 @@ ulonglong LiveStorage_WhitelistGetAnySignedInUser(void)
 
 // 082673C28  LiveStorage_WhitelistGetGamerInfo  (qcommon/com_whitelist.cpp:483)
 
-void LiveStorage_WhitelistGetGamerInfo(void)
+void LiveStorage_WhitelistGetGamerInfo(undefined8 param_1,ulonglong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  undefined8 *puVar2;
+  undefined8 uVar1;
+  int iVar3;
+  
+  puVar2 = (undefined8 *)FUN_82a8cfd4();
+  if (puVar2 == (undefined8 *)0x0) {
+    MyAssertHandler(0xffffffff820a4528,0x1e6,0,0xffffffff82000bdc,0xffffffff820a4514);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff820a4528,0x1e7,0,0xffffffff82000bdc,0xffffffff820a4500);
+  }
+  if ((int)param_3 < 2) {
+    MyAssertHandler(0xffffffff820a4528,0x1e8,0,0xffffffff82000bdc,0xffffffff820a44e4);
+  }
+  uVar1 = LiveStorage_WhitelistGetAnySignedInUser();
+  iVar3 = LiveStorage_WhitelistGetGamerInfoForController(uVar1,puVar2,param_2,param_3);
+  if (iVar3 == 0) {
+    *puVar2 = 0;
+    I_strncpyz(param_2,0xffffffff820a4580,param_3);
+  }
+  return;
 }
 
 
@@ -183,7 +227,6 @@ void LiveStorage_WhitelistUdpSocketInit(undefined4 *param_1)
 
 {
   if (param_1 == (undefined4 *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820a4528,0x242,0,0xffffffff82000bdc,0xffffffff820a459c);
   }
   *param_1 = 0;
@@ -200,7 +243,6 @@ int LiveStorage_WhitelistUdpSocketSetup(int *param_1)
   SOCKET SVar1;
   
   if (param_1 == (int *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820a4528,0x24c,0,0xffffffff82000bdc,0xffffffff820a459c);
   }
   if (*param_1 == 0) {
@@ -221,11 +263,11 @@ int * LiveStorage_WhitelistUdpSocketTeardown(int *param_1)
 {
   int *piVar1;
   
-  if (param_1 == (int *)0x0) {
-                    /* WARNING: Subroutine does not return */
-    MyAssertHandler(0xffffffff820a4528,0x28c,0,0xffffffff82000bdc,0xffffffff820a459c);
-  }
   piVar1 = param_1;
+  if (param_1 == (int *)0x0) {
+    piVar1 = (int *)MyAssertHandler(0xffffffff820a4528,0x28c,0,0xffffffff82000bdc,0xffffffff820a459c
+                                   );
+  }
   if (*param_1 != 0) {
     piVar1 = (int *)closesocket(param_1[1]);
   }
@@ -247,38 +289,88 @@ LiveStorage_WhitelistUdpSocketSendPacket
   int iVar2;
   sockaddr local_60 [6];
   
-  local_60[0].sa_data._2_4_ = param_2;
-  local_60[0].sa_data._0_2_ = param_3;
   piVar1 = (int *)FUN_82a8cfc8();
   if (piVar1 == (int *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820a4528,0x2b3,0,0xffffffff82000bdc,0xffffffff820a459c);
   }
-  if ((param_4 & 0xffffffff) != 0) {
-    if (*piVar1 != 0) {
-      local_60[0].sa_family = 2;
-      iVar2 = sendto(piVar1[1],(char *)param_4,param_5,0,local_60,0x10);
-      if (iVar2 != -1) {
-        if ((param_6 & 0xffffffff) != 0) {
-          *(int *)param_6 = iVar2;
-        }
-        return 1;
-      }
-    }
-    return 0;
+  if ((param_4 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff820a4528,0x2b4,0,0xffffffff82000bdc,0xffffffff820a45b4);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff820a4528,0x2b4,0,0xffffffff82000bdc,0xffffffff820a45b4);
+  if (*piVar1 != 0) {
+    local_60[0].sa_family = 2;
+    local_60[0].sa_data._0_2_ = param_3;
+    local_60[0].sa_data._2_4_ = param_2;
+    iVar2 = sendto(piVar1[1],(char *)param_4,param_5,0,local_60,0x10);
+    if (iVar2 != -1) {
+      if ((param_6 & 0xffffffff) != 0) {
+        *(int *)param_6 = iVar2;
+      }
+      return 1;
+    }
+  }
+  return 0;
+}
+
+
+// 082674078  LiveStorage_WhitelistUdpSocketIsSocketReadable  (qcommon/com_whitelist.cpp:745)
+
+undefined8 LiveStorage_WhitelistUdpSocketIsSocketReadable(int *param_1)
+
+{
+  int iVar1;
+  timeval local_130 [2];
+  fd_set local_120;
+  
+  if (param_1 == (int *)0x0) {
+    MyAssertHandler(0xffffffff820a4528,0x2ee,0,0xffffffff82000bdc,0xffffffff820a459c);
+  }
+  if (*param_1 != 0) {
+    local_120.fd_array[0] = param_1[1];
+    local_130[0].tv_sec = 0;
+    local_120.fd_count = 1;
+    local_130[0].tv_usec = 0;
+    iVar1 = select(0,&local_120,(fd_set *)0x0,(fd_set *)0x0,local_130);
+    if ((iVar1 != -1) && (iVar1 = __WSAFDIsSet(param_1[1],&local_120), iVar1 != 0)) {
+      return 1;
+    }
+  }
+  return 0;
 }
 
 
 // 082674130  LiveStorage_WhitelistUdpSocketGetPacket  (qcommon/com_whitelist.cpp:796)
 
-void LiveStorage_WhitelistUdpSocketGetPacket(void)
+undefined8
+LiveStorage_WhitelistUdpSocketGetPacket
+          (undefined8 param_1,ulonglong param_2,int param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  int iVar2;
+  int iVar3;
+  undefined8 uVar1;
+  
+  iVar2 = FUN_82a8cfd0();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff820a4528,0x321,0,0xffffffff82000bdc,0xffffffff820a459c);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff820a4528,0x322,0,0xffffffff82000bdc,0xffffffff820a45d4);
+  }
+  if (param_3 < 2) {
+    MyAssertHandler(0xffffffff820a4528,0x323,0,0xffffffff82000bdc,0xffffffff820a45c0);
+  }
+  iVar3 = LiveStorage_WhitelistUdpSocketIsSocketReadable(iVar2);
+  if ((iVar3 == 0) || (iVar2 = recv(*(SOCKET *)(iVar2 + 4),(char *)param_2,param_3,0), iVar2 == -1))
+  {
+    uVar1 = 0;
+  }
+  else {
+    uVar1 = 1;
+    if ((param_4 & 0xffffffff) != 0) {
+      *(int *)param_4 = iVar2;
+    }
+  }
+  return uVar1;
 }
 
 
@@ -287,8 +379,63 @@ void LiveStorage_WhitelistUdpSocketGetPacket(void)
 void LiveStorage_WhitelistWriteLogFileHeader(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  char cVar1;
+  undefined8 uVar2;
+  char *pcVar3;
+  longlong lVar4;
+  int *piVar5;
+  int iVar6;
+  char local_440 [1088];
+  
+  uVar2 = FUN_82a8cfd0();
+  I_strncpyz(local_440,0xffffffff820a4768,0x400);
+  pcVar3 = local_440;
+  do {
+    cVar1 = *pcVar3;
+    pcVar3 = pcVar3 + 1;
+  } while (cVar1 != '\0');
+  FS_Write(local_440,pcVar3 + (-1 - (int)local_440),uVar2);
+  lVar4 = 3;
+  piVar5 = &DAT_83bade0c;
+  do {
+    I_strncpyz(local_440,0xffffffff820a4748,0x400);
+    pcVar3 = local_440;
+    do {
+      cVar1 = *pcVar3;
+      pcVar3 = pcVar3 + 1;
+    } while (cVar1 != '\0');
+    FS_Write(local_440,pcVar3 + (-1 - (int)local_440),uVar2);
+    iVar6 = 0;
+    if (0 < *piVar5) {
+      do {
+        I_strncpyz(local_440,0xffffffff820a4738,0x400);
+        pcVar3 = local_440;
+        do {
+          cVar1 = *pcVar3;
+          pcVar3 = pcVar3 + 1;
+        } while (cVar1 != '\0');
+        FS_Write(local_440,pcVar3 + (-1 - (int)local_440),uVar2);
+        iVar6 = iVar6 + 1;
+      } while (iVar6 < *piVar5);
+    }
+    lVar4 = lVar4 + -1;
+    piVar5 = piVar5 + 0x1c;
+  } while (lVar4 != 0);
+  I_strncpyz(local_440,0xffffffff820a472c,0x400);
+  pcVar3 = local_440;
+  do {
+    cVar1 = *pcVar3;
+    pcVar3 = pcVar3 + 1;
+  } while (cVar1 != '\0');
+  FS_Write(local_440,pcVar3 + (-1 - (int)local_440),uVar2);
+  I_strncpyz(local_440,0xffffffff82012160,0x400);
+  pcVar3 = local_440;
+  do {
+    cVar1 = *pcVar3;
+    pcVar3 = pcVar3 + 1;
+  } while (cVar1 != '\0');
+  FS_Write(local_440,pcVar3 + (-1 - (int)local_440),uVar2);
+  return;
 }
 
 
@@ -391,11 +538,91 @@ LAB_82674384:
 
 // 082674ED0  LiveStorage_WhitelistWriteLogFileEntry  (qcommon/com_whitelist.cpp:1044)
 
-void LiveStorage_WhitelistWriteLogFileEntry(void)
+void LiveStorage_WhitelistWriteLogFileEntry(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfb0();
+  char cVar1;
+  undefined8 uVar2;
+  int iVar3;
+  undefined8 uVar4;
+  char *pcVar5;
+  longlong lVar6;
+  undefined8 uVar7;
+  int *piVar8;
+  int iVar9;
+  undefined1 auStack_730 [8];
+  undefined1 auStack_728 [8];
+  undefined1 auStack_720 [16];
+  undefined1 auStack_710 [16];
+  undefined1 auStack_700 [32];
+  undefined1 auStack_6e0 [64];
+  undefined1 auStack_6a0 [32];
+  char local_680 [1024];
+  undefined1 auStack_280 [640];
+  
+  uVar2 = FUN_82a8cfb0();
+  LiveStorage_WhitelistGetCodeString(auStack_6e0,0x40);
+  LiveStorage_WhitelistGetGamerInfo(auStack_720,auStack_710,0x10);
+  LiveStorage_WhitelistGetMachineInfo(0,auStack_728,auStack_730,auStack_6a0,0x20,auStack_700,0x20);
+  local_680[0] = '\0';
+  I_strncat(local_680,0x400,param_2);
+  I_strncat(local_680,0x400,0xffffffff82012150);
+  I_strncat(local_680,0x400,auStack_6e0);
+  I_strncat(local_680,0x400,0xffffffff82012150);
+  I_strncat(local_680,0x400,0xffffffff820a4658);
+  I_strncat(local_680,0x400,0xffffffff82012150);
+  I_strncat(local_680,0x400,0xffffffff82024e28);
+  I_strncat(local_680,0x400,0xffffffff82012150);
+  I_strncat(local_680,0x400,0xffffffff8207941c);
+  I_strncat(local_680,0x400,0xffffffff82011a1c);
+  I_strncat(local_680,0x400,0xffffffff820a4638);
+  I_strncat(local_680,0x400,0xffffffff82012150);
+  iVar3 = 0;
+  lVar6 = 3;
+  piVar8 = &DAT_83bade0c;
+  uVar7 = 0xffffffff820a4788;
+  do {
+    uVar4 = 0xffffffff820a460c;
+    if ((piVar8[-3] != 0) && (uVar4 = 0xffffffff820a4788, piVar8[-3] != 1)) {
+      uVar4 = 0xffffffff820a4790;
+    }
+    Com_sprintf(auStack_280,0x200,0xffffffff820a4798,uVar4);
+    I_strncat(local_680,0x400,auStack_280);
+    uVar4 = 0xffffffff820a479c;
+    if (piVar8[-2] == 0) {
+      uVar4 = 0xffffffff820a47a0;
+    }
+    Com_sprintf(auStack_280,0x200,0xffffffff820a47a4,uVar4,*piVar8);
+    I_strncat(local_680,0x400,auStack_280);
+    iVar9 = 0;
+    if (0 < *piVar8) {
+      do {
+        Com_sprintf(auStack_280,0x200,0xffffffff820a47ac,(&DAT_83bade20)[(iVar3 + iVar9) * 4]);
+        I_strncat(local_680,0x400,auStack_280);
+        iVar9 = iVar9 + 1;
+      } while (iVar9 < *piVar8);
+    }
+    lVar6 = lVar6 + -1;
+    iVar3 = iVar3 + 7;
+    piVar8 = piVar8 + 0x1c;
+  } while (lVar6 != 0);
+  iVar3 = LiveAntiCheat_ReportConsoleDetails_GetStatus();
+  if (iVar3 == 0) {
+    uVar7 = 0xffffffff820a4784;
+  }
+  else if (iVar3 != 1) {
+    uVar7 = 0xffffffff820a4790;
+  }
+  Com_sprintf(auStack_280,0x200,0xffffffff820a4798,uVar7);
+  I_strncat(local_680,0x400,auStack_280);
+  I_strncat(local_680,0x400,0xffffffff82012160);
+  pcVar5 = local_680;
+  do {
+    cVar1 = *pcVar5;
+    pcVar5 = pcVar5 + 1;
+  } while (cVar1 != '\0');
+  FS_Write(local_680,pcVar5 + (-1 - (int)local_680),uVar2);
+  return;
 }
 
 
@@ -517,11 +744,36 @@ void LiveStorage_WhitelistGetDWLogString(undefined8 param_1,undefined8 param_2,u
 
 // 0826752E8  LiveStorage_WhitelistSendStringToDW  (qcommon/com_whitelist.cpp:1262)
 
-void LiveStorage_WhitelistSendStringToDW(void)
+void LiveStorage_WhitelistSendStringToDW(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined8 uVar1;
+  int iVar3;
+  ulonglong uVar2;
+  undefined4 *puVar4;
+  undefined1 auStack_30 [48];
+  
+  uVar1 = FUN_82a8cfdc();
+  iVar3 = dwGetLobbyService(0);
+  if (iVar3 == 0) {
+    Com_PrintWarning(0x10,0xffffffff820a47e8);
+  }
+  else {
+    uVar2 = bdLobbyService__getEventLog();
+    if ((uVar2 & 0xffffffff) == 0) {
+      Com_PrintWarning(0x10,0xffffffff820a4820);
+    }
+    else {
+      puVar4 = (undefined4 *)bdEventLog__recordEvent(auStack_30,uVar2,uVar1,param_2,param_3,0);
+      DAT_83baddb0 = (int *)*puVar4;
+      bdReference<bdRemoteTask>___bdReference<bdRemoteTask>(auStack_30);
+      if ((DAT_83baddb0 == (int *)0x0) || (iVar3 = (**(code **)(*DAT_83baddb0 + 4))(), iVar3 != 1))
+      {
+        Com_PrintWarning(0x10,0xffffffff820a4850);
+      }
+    }
+  }
+  return;
 }
 
 
@@ -548,6 +800,23 @@ void LiveStorage_WhitelistReportSuccessToDW(void)
 {
   undefined1 auStack_410 [1024];
   
+  if (DAT_83baddf4 == 0) {
+    LiveStorage_WhitelistGetDWLogString(0xffffffff820a4788,auStack_410,0x400);
+    LiveStorage_WhitelistSendStringToDW(auStack_410,0x400,6);
+    DAT_83baddf4 = 1;
+  }
+  return;
+}
+
+
+// 082675490  LiveStorage_WhitelistSuccess  (qcommon/com_whitelist.cpp:1321)
+
+void LiveStorage_WhitelistSuccess(void)
+
+{
+  undefined1 auStack_410 [1024];
+  
+  LiveStorage_WhitelistWriteSuccessLog();
   if (DAT_83baddf4 == 0) {
     LiveStorage_WhitelistGetDWLogString(0xffffffff820a4788,auStack_410,0x400);
     LiveStorage_WhitelistSendStringToDW(auStack_410,0x400,6);
@@ -673,13 +942,52 @@ undefined8 LiveStorage_WhitelistAnyServersMatchThis(int param_1)
 }
 
 
-// 082674820  LiveStorage_WhitelistGenerateWash  (qcommon/com_whitelist.cpp:1542)
+// 0826747C8  LiveStorage_WhitelistAllServersMatchThis  (qcommon/com_whitelist.cpp:1517)
 
-void LiveStorage_WhitelistGenerateWash(void)
+undefined8 LiveStorage_WhitelistAllServersMatchThis(int param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  char cVar1;
+  
+  cVar1 = param_1 == DAT_83bade00;
+  if (param_1 == DAT_83bade70) {
+    cVar1 = cVar1 + '\x01';
+  }
+  if (param_1 == DAT_83badee0) {
+    cVar1 = cVar1 + '\x01';
+  }
+  if (cVar1 != '\x03') {
+    return 0;
+  }
+  return 1;
+}
+
+
+// 082674820  LiveStorage_WhitelistGenerateWash  (qcommon/com_whitelist.cpp:1542)
+
+bool LiveStorage_WhitelistGenerateWash(undefined8 param_1,undefined8 param_2,undefined8 param_3)
+
+{
+  bool bVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  undefined1 auStack_b0 [176];
+  
+  uVar2 = FUN_82a8cfd0();
+  uVar3 = sha256_init(auStack_b0);
+  if ((int)uVar3 != 0) {
+    MyAssertHandler(0xffffffff820a4528,0x60b,0,0xffffffff8204d4c0,0xffffffff820a46c8,uVar3);
+  }
+  uVar2 = sha256_process(auStack_b0,uVar2,param_2);
+  if ((int)uVar2 != 0) {
+    MyAssertHandler(0xffffffff820a4528,0x60d,0,0xffffffff8204d4c0,0xffffffff820a46c8,uVar2);
+  }
+  uVar2 = sha256_done(auStack_b0,param_3);
+  bVar1 = (int)uVar2 == 0;
+  if (!bVar1) {
+    MyAssertHandler(0xffffffff820a4528,0x60f,0,0xffffffff8204d4c0,0xffffffff820a46c8,uVar2);
+  }
+  return bVar1;
 }
 
 
@@ -716,7 +1024,6 @@ int LiveStorage_WhitelistCheckForServerReplies(void)
   uVar4 = FUN_82a8cfcc();
   if (((int)uVar4 < 0) || (2 < uVar4)) {
     uVar3 = va(0xffffffff820a4a08,uVar4,3);
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820a4528,0x629,0,0xffffffff82000fd4,0xffffffff820a49c0,uVar3);
   }
   iVar5 = LiveStorage_WhitelistUdpSocketGetPacket
@@ -788,76 +1095,75 @@ void LiveStorage_WhitelistPumpServers(void)
   char local_24e [590];
   
   uVar3 = FUN_82a8cfc4();
-  if ((-1 < (int)uVar3) && ((uVar3 & 0xffffffff) < 3)) {
-    iVar2 = (int)(uVar3 * 0x70);
-    if (*(int *)((int)&DAT_83bade00 + iVar2) == 0) {
-      if (*(int *)((int)&DAT_83bade0c + iVar2) < 5) {
-        if (0 < *(int *)((int)&DAT_83bade10 + iVar2)) {
-          iVar5 = *(int *)((int)&DAT_83bade10 + iVar2) + 1;
-          *(int *)((int)&DAT_83bade10 + iVar2) = iVar5;
-          if (iVar5 < 0xb4) {
-            return;
-          }
-          *(undefined4 *)((int)&DAT_83bade10 + iVar2) = 0;
-        }
-        local_2c0 = 0;
-        bdRandom__nextUBytes(0xffffffff83baddb8,&local_2c0,8);
-        lVar7 = uVar3 * 0x70 + -0x7c4521fc;
-        lVar8 = (uVar3 & 0x1fffffff) * 8 - uVar3;
-        *(undefined8 *)
-         ((int)&DAT_83bade18 +
-         (int)(((ulonglong)*(uint *)((int)&DAT_83bade0c + iVar2) + lVar8 & 0xffffffff) << 4)) =
-             local_2c0;
-        if (*(int *)lVar7 == 0) {
-          LiveStorage_WhitelistUdpSocketSetup(lVar7);
-        }
-        if ((*(longlong *)
-              ((int)&DAT_83bade18 +
-              (int)(((ulonglong)*(uint *)((int)&DAT_83bade0c + iVar2) + lVar8 & 0xffffffff) << 4))
-             != 0) && (*(int *)lVar7 != 0)) {
-          local_2b8 = 0;
-          local_2a0[0] = 0;
-          local_290[0] = 0;
-          local_270[0] = 0;
-          local_2c0 = 0;
-          local_2b0[0] = 0;
-          LiveStorage_WhitelistGetGamerInfo(&local_2b8,local_2a0,0x10);
-          LiveStorage_WhitelistGetMachineInfo(0,&local_2c0,local_2b0,local_290,0x20,local_270,0x20);
-          Com_sprintf(local_24e,0x1fe,0xffffffff820a4a64,0xffffffff820a4a9c,0xffffffff820a4aa8,
-                      *(undefined8 *)
-                       ((int)&DAT_83bade18 +
-                       (int)(((ulonglong)*(uint *)((int)&DAT_83bade0c + iVar2) + lVar8 & 0xffffffff)
-                            << 4)),DAT_83baddc0,local_2c0);
-          pcVar6 = local_24e;
-          do {
-            cVar1 = *pcVar6;
-            pcVar6 = pcVar6 + 1;
-          } while (cVar1 != '\0');
-          iVar5 = (int)pcVar6 - (int)local_24e;
-          local_250 = (short)iVar5 + -1;
-          iVar5 = LiveStorage_WhitelistUdpSocketSendPacket
-                            (lVar7,*(undefined4 *)((int)&DAT_83baddf8 + iVar2),
-                             *(undefined2 *)((int)&DAT_83baddfc + iVar2),&local_250,iVar5 + 1,
-                             &local_2c0);
-          if (iVar5 != 0) {
-            *(undefined4 *)
-             ((int)&DAT_83bade20 +
-             (int)(((ulonglong)*(uint *)((int)&DAT_83bade0c + iVar2) + lVar8 & 0xffffffff) << 4)) =
-                 local_2c0._0_4_;
-          }
-        }
-        *(undefined4 *)((int)&DAT_83bade10 + iVar2) = 1;
-        *(int *)((int)&DAT_83bade0c + iVar2) = *(int *)((int)&DAT_83bade0c + iVar2) + 1;
-      }
-      else {
-        *(undefined4 *)((int)&DAT_83bade00 + iVar2) = 2;
-      }
-    }
-    return;
+  if (((int)uVar3 < 0) || (2 < (uVar3 & 0xffffffff))) {
+    uVar4 = va(0xffffffff820a4ab0,uVar3,3);
+    MyAssertHandler(0xffffffff820a4528,0x679,0,0xffffffff82000fd4,0xffffffff820a49c0,uVar4);
   }
-  uVar4 = va(0xffffffff820a4ab0,uVar3,3);
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff820a4528,0x679,0,0xffffffff82000fd4,0xffffffff820a49c0,uVar4);
+  iVar2 = (int)(uVar3 * 0x70);
+  if (*(int *)((int)&DAT_83bade00 + iVar2) == 0) {
+    if (*(int *)((int)&DAT_83bade0c + iVar2) < 5) {
+      if (0 < *(int *)((int)&DAT_83bade10 + iVar2)) {
+        iVar5 = *(int *)((int)&DAT_83bade10 + iVar2) + 1;
+        *(int *)((int)&DAT_83bade10 + iVar2) = iVar5;
+        if (iVar5 < 0xb4) {
+          return;
+        }
+        *(undefined4 *)((int)&DAT_83bade10 + iVar2) = 0;
+      }
+      local_2c0 = 0;
+      bdRandom__nextUBytes(0xffffffff83baddb8,&local_2c0,8);
+      lVar7 = uVar3 * 0x70 + -0x7c4521fc;
+      lVar8 = (uVar3 & 0x1fffffff) * 8 - uVar3;
+      *(undefined8 *)
+       ((int)&DAT_83bade18 +
+       (int)(((ulonglong)*(uint *)((int)&DAT_83bade0c + iVar2) + lVar8 & 0xffffffff) << 4)) =
+           local_2c0;
+      if (*(int *)lVar7 == 0) {
+        LiveStorage_WhitelistUdpSocketSetup(lVar7);
+      }
+      if ((*(longlong *)
+            ((int)&DAT_83bade18 +
+            (int)(((ulonglong)*(uint *)((int)&DAT_83bade0c + iVar2) + lVar8 & 0xffffffff) << 4)) !=
+           0) && (*(int *)lVar7 != 0)) {
+        local_2b8 = 0;
+        local_2a0[0] = 0;
+        local_290[0] = 0;
+        local_270[0] = 0;
+        local_2c0 = 0;
+        local_2b0[0] = 0;
+        LiveStorage_WhitelistGetGamerInfo(&local_2b8,local_2a0,0x10);
+        LiveStorage_WhitelistGetMachineInfo(0,&local_2c0,local_2b0,local_290,0x20,local_270,0x20);
+        Com_sprintf(local_24e,0x1fe,0xffffffff820a4a64,0xffffffff820a4a9c,0xffffffff820a4aa8,
+                    *(undefined8 *)
+                     ((int)&DAT_83bade18 +
+                     (int)(((ulonglong)*(uint *)((int)&DAT_83bade0c + iVar2) + lVar8 & 0xffffffff)
+                          << 4)),DAT_83baddc0,local_2c0);
+        pcVar6 = local_24e;
+        do {
+          cVar1 = *pcVar6;
+          pcVar6 = pcVar6 + 1;
+        } while (cVar1 != '\0');
+        iVar5 = (int)pcVar6 - (int)local_24e;
+        local_250 = (short)iVar5 + -1;
+        iVar5 = LiveStorage_WhitelistUdpSocketSendPacket
+                          (lVar7,*(undefined4 *)((int)&DAT_83baddf8 + iVar2),
+                           *(undefined2 *)((int)&DAT_83baddfc + iVar2),&local_250,iVar5 + 1,
+                           &local_2c0);
+        if (iVar5 != 0) {
+          *(undefined4 *)
+           ((int)&DAT_83bade20 +
+           (int)(((ulonglong)*(uint *)((int)&DAT_83bade0c + iVar2) + lVar8 & 0xffffffff) << 4)) =
+               local_2c0._0_4_;
+        }
+      }
+      *(undefined4 *)((int)&DAT_83bade10 + iVar2) = 1;
+      *(int *)((int)&DAT_83bade0c + iVar2) = *(int *)((int)&DAT_83bade0c + iVar2) + 1;
+    }
+    else {
+      *(undefined4 *)((int)&DAT_83bade00 + iVar2) = 2;
+    }
+  }
+  return;
 }
 
 
@@ -866,8 +1172,59 @@ void LiveStorage_WhitelistPumpServers(void)
 void LiveStorage_WhitelistUpdateStatus(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  bool bVar1;
+  bool bVar2;
+  longlong lVar3;
+  int iVar4;
+  int *piVar5;
+  uint uVar6;
+  
   FUN_82a8cfdc();
+  if (DAT_83badde4 != 0) {
+    return;
+  }
+  bVar2 = false;
+  bVar1 = true;
+  piVar5 = &DAT_83bade00;
+  uVar6 = 0;
+  do {
+    if (*piVar5 == 1) {
+      bVar2 = true;
+      goto LAB_82674954;
+    }
+    uVar6 = uVar6 + 0x70;
+    piVar5 = piVar5 + 0x1c;
+  } while (uVar6 < 0x150);
+  lVar3 = LiveStorage_WhitelistAllServersMatchThis(2);
+  bVar1 = lVar3 != 0;
+LAB_82674954:
+  if (DAT_83badf48 == 0) {
+    iVar4 = LiveAntiCheat_ReportConsoleDetails_GetStatus();
+    if (iVar4 == 1) {
+      DAT_83badde4 = 1;
+      DAT_83badf48 = 1;
+      return;
+    }
+    if (iVar4 == -1) {
+      DAT_83badf48 = 2;
+      goto LAB_826749b8;
+    }
+  }
+  if (DAT_83badf48 == 1) {
+    DAT_83badde4 = 1;
+    return;
+  }
+  bVar1 = (bool)(DAT_83badf48 == 2 & bVar1);
+LAB_826749b8:
+  if (bVar2) {
+    DAT_83badde4 = 1;
+    return;
+  }
+  if (bVar1) {
+    DAT_83badde4 = 2;
+    return;
+  }
+  return;
 }
 
 
@@ -896,8 +1253,67 @@ void LiveStorage_WhitelistUserSignedOut(void)
 void LiveStorage_CheckWhitelist(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  char cVar2;
+  int iVar1;
+  int *piVar3;
+  longlong lVar4;
+  longlong lVar5;
+  
   FUN_82a8cfd8();
+  if (DAT_83badde4 == 0) {
+    cVar2 = Live_IsSystemUiActive();
+    if (cVar2 != '\0') {
+      return;
+    }
+    iVar1 = LiveAntiCheat_MaxRateGovernor_IsOkToRun(0xffffffff83badf4c);
+    if (iVar1 == 0) {
+      return;
+    }
+    cVar2 = Live_HasNetConnection();
+    if (cVar2 == '\0') {
+      DAT_83badde0 = 3;
+      DAT_83badde4 = 2;
+      return;
+    }
+    DAT_83baddc8 = DAT_83baddc8 + 1;
+    if (0 < (int)DAT_83baddcc) {
+      lVar4 = 0;
+      do {
+        cVar2 = Live_IsUserSignedInToLive(lVar4);
+        lVar4 = lVar4 + 1;
+        DAT_83baddcc = -(uint)(cVar2 == '\0') & DAT_83baddcc;
+      } while ((int)lVar4 < 4);
+      if ((0 < (int)DAT_83baddcc) && (DAT_83baddcc = DAT_83baddcc + 1, 0x4b0 < (int)DAT_83baddcc)) {
+        DAT_83badde4 = 2;
+        DAT_83badde0 = 2;
+        goto LAB_82675d58;
+      }
+    }
+  }
+  if (DAT_83badde4 == 1) {
+    return;
+  }
+LAB_82675d58:
+  lVar4 = 0;
+  lVar5 = 3;
+  piVar3 = &DAT_83bade00;
+  do {
+    if (*piVar3 == 0) {
+      LiveStorage_WhitelistCheckForServerReplies(lVar4);
+      LiveStorage_WhitelistPumpServers(lVar4);
+    }
+    lVar5 = lVar5 + -1;
+    lVar4 = lVar4 + 1;
+    piVar3 = piVar3 + 0x1c;
+  } while (lVar5 != 0);
+  LiveStorage_WhitelistUpdateStatus();
+  if (DAT_83badde4 == 2) {
+    LiveStorage_WhitelistFailure();
+  }
+  else if (DAT_83badde4 == 1) {
+    LiveStorage_WhitelistSuccess();
+  }
+  return;
 }
 
 
@@ -941,25 +1357,31 @@ void LiveStorage_WhitelistInit(void)
   puVar10 = &DAT_83baddf0;
   lVar8 = 3;
   DAT_83baddc0 = local_2a0[0];
-  while( true ) {
+  do {
     puVar1 = *ppuVar7;
-    if (puVar1 == (undefined *)0x0) break;
-    I_strncpyz(auStack_290,puVar1,0x200);
-    puVar4 = (undefined1 *)I_stristr(auStack_290,0xffffffff820a44e0);
-    if (puVar4 == (undefined1 *)0x0) break;
-    *puVar4 = 0;
-    iVar5 = inet_addr(auStack_290);
-    lVar6 = atol(puVar4 + 1);
-    if (iVar5 == 0) {
-      uVar2 = va(0xffffffff820a46e0,puVar1);
-                    /* WARNING: Subroutine does not return */
-      MyAssertHandler(0xffffffff820a4528,0x87e,0,uVar2);
+    if (puVar1 == (undefined *)0x0) {
+LAB_82674b74:
+      uVar2 = va(0xffffffff820a4700,puVar1);
+      MyAssertHandler(0xffffffff820a4528,0x885,0,uVar2);
+      *piVar9 = 0;
+      *(undefined2 *)(piVar9 + 1) = 0;
     }
-    *piVar9 = iVar5;
-    *(short *)(piVar9 + 1) = (short)lVar6;
+    else {
+      I_strncpyz(auStack_290,puVar1,0x200);
+      puVar4 = (undefined1 *)I_stristr(auStack_290,0xffffffff820a44e0);
+      if (puVar4 == (undefined1 *)0x0) goto LAB_82674b74;
+      *puVar4 = 0;
+      iVar5 = inet_addr(auStack_290);
+      lVar6 = atol(puVar4 + 1);
+      if (iVar5 == 0) {
+        uVar2 = va(0xffffffff820a46e0,puVar1);
+        MyAssertHandler(0xffffffff820a4528,0x87e,0,uVar2);
+      }
+      *piVar9 = iVar5;
+      *(short *)(piVar9 + 1) = (short)lVar6;
+    }
     piVar9[2] = 0;
     if (piVar9 + 3 == (int *)0x0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff820a4528,0x242,0,0xffffffff82000bdc,0xffffffff820a459c);
     }
     piVar9[4] = -1;
@@ -983,13 +1405,9 @@ void LiveStorage_WhitelistInit(void)
     if (lVar8 == 0) {
       DAT_83badf48 = 0;
       LiveAntiCheat_MaxRateGovernor_Init(0xffffffff83badf4c,0x3c);
-      FUN_82a8cff4();
       return;
     }
-  }
-  uVar2 = va(0xffffffff820a4700,puVar1);
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff820a4528,0x885,0,uVar2);
+  } while( true );
 }
 
 
@@ -1010,8 +1428,7 @@ int LiveStorage_WhitelistReset(void)
   do {
     if (piVar4[-1] != 1) {
       if (piVar4 == (int *)0x0) {
-                    /* WARNING: Subroutine does not return */
-        MyAssertHandler(0xffffffff820a4528,0x28c,0,0xffffffff82000bdc,0xffffffff820a459c);
+        iVar2 = MyAssertHandler(0xffffffff820a4528,0x28c,0,0xffffffff82000bdc,0xffffffff820a459c);
       }
       if (*piVar4 != 0) {
         iVar2 = closesocket(piVar4[1]);

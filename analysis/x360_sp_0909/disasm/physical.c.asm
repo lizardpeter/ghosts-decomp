@@ -3,10 +3,62 @@
 ; 0829F5818  XPhysicalAlloc  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/physical.c:33)
   0829F5818  7D8802A6             mfspr r12,LR
   0829F581C  480977BD             bl 0x82a8cfd8
+  0829F5820  9421FF80             stwu r1,-0x80(r1)
+  0829F5824  7C7D1B78             or r29,r3,r3
+  0829F5828  7C9F2378             or r31,r4,r4
+  0829F582C  7CBE2B78             or r30,r5,r5
+  0829F5830  7CDC3378             or r28,r6,r6
+  0829F5834  7DAD6B78             or r13,r13,r13
+  0829F5838  3D608483             lis r11,-0x7b7d
+  0829F583C  816B2348             lwz r11,0x2348(r11)
+  0829F5840  2F0B0000             cmpwi cr6,r11,0x0
+  0829F5844  419A0008             beq cr6,0x829f584c
+  0829F5848  579C00C2             rlwinm r28,r28,0x0,0x3,0x1
+LAB_829f584c:
+  0829F584C  2F1FFFFF             cmpwi cr6,r31,-0x1
+  0829F5850  419A0018             beq cr6,0x829f5868
+  0829F5854  7D7DFA14             add r11,r29,r31
+  0829F5858  7FE6FB78             or r6,r31,r31
+  0829F585C  38EBFFFF             subi r7,r11,0x1
+  0829F5860  3BC00000             li r30,0x0
+  0829F5864  4800000C             b 0x829f5870
+LAB_829f5868:
+  0829F5868  38C00000             li r6,0x0
+  0829F586C  38E0FFFF             li r7,-0x1
+LAB_829f5870:
+  0829F5870  7FC8F378             or r8,r30,r30
+  0829F5874  7F85E378             or r5,r28,r28
+  0829F5878  7FA4EB78             or r4,r29,r29
+  0829F587C  38600000             li r3,0x0
+  0829F5880  480CCF2D             bl 0x82ac27ac
+  0829F5884  7C7F1B79             or. r31,r3,r3
+  0829F5888  4082000C             bne 0x829f5894
+  0829F588C  38600008             li r3,0x8
+  0829F5890  48007451             bl 0x829fcce0
+LAB_829f5894:
+  0829F5894  7DCE7378             or r14,r14,r14
+  0829F5898  7FE3FB78             or r3,r31,r31
+  0829F589C  38210080             addi r1,r1,0x80
+  0829F58A0  48097788             b 0x82a8d028
 
 ; 0829F58A8  XPhysicalProtect  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/physical.c:131)
   0829F58A8  7D8802A6             mfspr r12,LR
   0829F58AC  48097731             bl 0x82a8cfdc
+  0829F58B0  9421FF90             stwu r1,-0x70(r1)
+  0829F58B4  7C7E1B78             or r30,r3,r3
+  0829F58B8  7C9F2378             or r31,r4,r4
+  0829F58BC  7CBD2B78             or r29,r5,r5
+  0829F58C0  7DAD6B78             or r13,r13,r13
+  0829F58C4  2B1F0000             cmplwi cr6,r31,0x0
+  0829F58C8  419A0014             beq cr6,0x829f58dc
+  0829F58CC  7FA5EB78             or r5,r29,r29
+  0829F58D0  7FE4FB78             or r4,r31,r31
+  0829F58D4  7FC3F378             or r3,r30,r30
+  0829F58D8  480CD115             bl 0x82ac29ec
+LAB_829f58dc:
+  0829F58DC  7DCE7378             or r14,r14,r14
+  0829F58E0  38210070             addi r1,r1,0x70
+  0829F58E4  48097748             b 0x82a8d02c
 
 ; 0829F58E8  XPhysicalFree  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/physical.c:146)
   0829F58E8  7D8802A6             mfspr r12,LR

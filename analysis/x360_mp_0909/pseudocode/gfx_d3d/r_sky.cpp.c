@@ -67,11 +67,14 @@ void R_RegisterSunDvars(void)
 void R_SetSunFlarePosition(undefined8 param_1)
 
 {
-  if ((ulonglong)DAT_84aefcf4 == 0) {
-                    /* WARNING: Subroutine does not return */
+  ulonglong uVar1;
+  
+  uVar1 = (ulonglong)DAT_84aefcf4;
+  if (uVar1 == 0) {
     MyAssertHandler(0xffffffff8225ed78,0x78,0,0xffffffff82000c0c,0xffffffff82240bbc);
+    uVar1 = (ulonglong)DAT_84aefcf4;
   }
-  AngleVectors(param_1,(ulonglong)DAT_84aefcf4 + 0x378,0,0);
+  AngleVectors(param_1,uVar1 + 0x378,0,0);
   return;
 }
 
@@ -89,7 +92,6 @@ void R_SetSunFromDvars(undefined1 *param_1)
   double dVar6;
   
   if (param_1 == (undefined1 *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8225ed78,0x80,0,0xffffffff82000c0c,0xffffffff820f57a8);
   }
   pcVar1 = *(char **)(DAT_84d0e164 + 0x10);
@@ -154,11 +156,41 @@ void R_SetSunFromDvars(undefined1 *param_1)
 
 // 082AC35F0  R_LoadSunThroughDvars  (gfx_d3d/r_sky.cpp:169)
 
-void R_LoadSunThroughDvars(void)
+void R_LoadSunThroughDvars(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  ulonglong uVar1;
+  undefined8 uVar2;
+  char cVar4;
+  int iVar3;
+  undefined4 local_30 [12];
+  
+  uVar1 = FUN_82c7e528();
+  if ((uVar1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8225ed78,0xae,0,0xffffffff82000c0c,0xffffffff8225edfc);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8225ed78,0xaf,0,0xffffffff82000c0c,0xffffffff820f57a8);
+  }
+  uVar2 = va(0xffffffff8225edf0,uVar1);
+  cVar4 = FS_IsUsingRemotePCSharing();
+  if (cVar4 == '\0') {
+    iVar3 = FS_ReadFile(uVar2,local_30);
+  }
+  else {
+    iVar3 = FS_ReadRemoteFile(uVar2,0,local_30);
+  }
+  if (iVar3 < 0) {
+    Com_Printf(8,0xffffffff8225edc8,uVar2);
+  }
+  else {
+    iVar3 = Com_LoadDvarsFromBuffer(0xffffffff82e057a0,0x15,local_30[0],uVar2);
+    if (iVar3 != 0) {
+      R_SetSunFromDvars(param_2);
+    }
+    FS_FreeFile(local_30[0]);
+  }
+  return;
 }
 
 

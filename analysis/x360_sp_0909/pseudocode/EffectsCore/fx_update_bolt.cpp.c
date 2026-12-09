@@ -17,11 +17,38 @@ uint FX_GetBoltTemporalBits(undefined8 param_1,int param_2)
 
 // 0824F94B0  FXI_FreePool_Generic<FxBolt>  (EffectsCore/fx_pool.h:25)
 
-void FXI_FreePool_Generic<FxBolt>(void)
+void FXI_FreePool_Generic<FxBolt>(undefined8 param_1,uint *param_2,int param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  uint uVar1;
+  uint uVar2;
+  uint *puVar3;
+  
+  puVar3 = (uint *)FUN_82a8cfd4();
+  uVar2 = (int)puVar3 - param_3 >> 5;
+  if (0xfe < uVar2) {
+    MyAssertHandler(0xffffffff82060748,0x25,0,0xffffffff820607d8,uVar2,0xff);
+  }
+  uVar1 = *param_2;
+  if (((int)uVar1 < -1) || (0xfe < (int)uVar1)) {
+    MyAssertHandler(0xffffffff82060748,0x28,0,0xffffffff82000bdc,0xffffffff8206079c);
+  }
+  *puVar3 = uVar1;
+  *param_2 = uVar2;
+  return;
+}
+
+
+// 0824F9440  FX_UpdateBoltSceneStatus  (EffectsCore/fx_update_bolt.cpp:45)
+
+void FX_UpdateBoltSceneStatus(int param_1,ulonglong param_2)
+
+{
+  if (0x801 < (param_2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff820627f8,0x32,0,0xffffffff82026608,param_2,0x802);
+  }
+  *(uint *)(param_1 + 4) = *(uint *)(param_1 + 4) & 0xffffdfff;
+  return;
 }
 
 
@@ -32,37 +59,37 @@ FXIW_StopBoltedEffectRequested(undefined8 param_1,longlong param_2,int param_3,u
 
 {
   byte bVar1;
-  uint uVar2;
-  uint *puVar3;
-  int iVar5;
-  undefined8 uVar4;
+  int iVar2;
+  uint uVar3;
+  uint *puVar4;
   int iVar6;
+  undefined8 uVar5;
+  int iVar7;
   
-  iVar5 = FUN_82a8cfb4();
-  iVar6 = 0;
+  iVar6 = FUN_82a8cfb4();
+  iVar7 = 0;
   if (0 < param_3) {
     param_2 = param_2 + 8;
     do {
-      puVar3 = (uint *)param_2;
-      if (*param_4 == puVar3[-2]) {
+      puVar4 = (uint *)param_2;
+      if (*param_4 == puVar4[-2]) {
         bVar1 = *(byte *)((int)param_4 + 0x26);
-        if (iVar5 == 0) {
-                    /* WARNING: Subroutine does not return */
+        if (iVar6 == 0) {
           MyAssertHandler(0xffffffff82058a38,0xa7,0,0xffffffff82000bdc,0xffffffff82047260);
         }
+        iVar2 = *(int *)(iVar6 + 0x28);
         if (0xfe < bVar1) {
-          uVar4 = va(0xffffffff82058a30,*(int *)(iVar5 + 0x28),bVar1);
-                    /* WARNING: Subroutine does not return */
-          MyAssertHandler(0xffffffff82058a38,0x68,0,0xffffffff82000fd4,0xffffffff82058c90,uVar4);
+          uVar5 = va(0xffffffff82058a30,iVar2,bVar1);
+          MyAssertHandler(0xffffffff82058a38,0x68,0,0xffffffff82000fd4,0xffffffff82058c90,uVar5);
         }
-        uVar2 = *(uint *)((uint)bVar1 * 0x20 + *(int *)(iVar5 + 0x28));
-        if ((uVar2 >> 0x14 == puVar3[-1]) && ((uVar2 >> 7 & 0x7fe) == (*puVar3 & 0xfffffffe))) {
+        uVar3 = *(uint *)((uint)bVar1 * 0x20 + iVar2);
+        if ((uVar3 >> 0x14 == puVar4[-1]) && ((uVar3 >> 7 & 0x7fe) == (*puVar4 & 0xfffffffe))) {
           return 1;
         }
       }
-      iVar6 = iVar6 + 1;
+      iVar7 = iVar7 + 1;
       param_2 = param_2 + 0xc;
-    } while (iVar6 < param_3);
+    } while (iVar7 < param_3);
   }
   return 0;
 }
@@ -70,21 +97,163 @@ FXIW_StopBoltedEffectRequested(undefined8 param_1,longlong param_2,int param_3,u
 
 // 0824F9660  FXW_UpdateEffectBolt  (EffectsCore/fx_update_bolt.cpp:96)
 
-void FXW_UpdateEffectBolt(void)
+void FXW_UpdateEffectBolt(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  undefined1 uVar1;
+  undefined4 uVar2;
+  uint uVar3;
+  int iVar4;
+  bool bVar5;
+  int iVar7;
+  uint *puVar8;
+  int iVar9;
+  char cVar10;
+  undefined8 uVar6;
+  uint uVar11;
+  uint *puVar12;
+  longlong lVar13;
+  float local_a0;
+  float local_9c;
+  float local_98;
+  float local_94;
+  undefined1 auStack_90 [16];
+  float local_80;
+  float local_7c;
+  float local_78;
+  float local_70;
+  float local_6c;
+  float local_68;
+  undefined1 auStack_64 [100];
+  
+  iVar7 = FUN_82a8cfd0();
+  iVar4 = (int)param_2;
+  if (*(char *)(iVar4 + 0x26) == -1) {
+    MyAssertHandler(0xffffffff820627f8,0x69,0,0xffffffff82000bdc,0xffffffff82062854);
+  }
+  uVar1 = *(undefined1 *)(iVar4 + 0x26);
+  if (iVar7 == 0) {
+    MyAssertHandler(0xffffffff82058a38,0xae,0,0xffffffff82000bdc,0xffffffff82047260);
+  }
+  puVar8 = (uint *)FX_PoolFromHandle_Generic<FxBolt>(*(undefined4 *)(iVar7 + 0x28),uVar1);
+  if (*puVar8 >> 0x14 != 0xfff) {
+    uVar2 = *(undefined4 *)(iVar7 + 0xa8);
+    FX_UpdateBoltSceneStatus(param_2);
+    if (*puVar8 >> 0x14 < 0x7fe) {
+      iVar9 = CG_GetEntity(uVar2);
+      uVar11 = *(uint *)(iVar9 + 0x134) & 3;
+    }
+    else {
+      uVar11 = 0;
+    }
+    uVar3 = *puVar8;
+    bVar5 = false;
+    if ((*(ushort *)(iVar4 + 0x24) & 0x400) == 0) {
+      cVar10 = FX_GetBoneOrientation(uVar2,uVar3 >> 0x14,uVar3 >> 8 & 0x3ff,&local_70);
+    }
+    else {
+      iVar9 = CG_GetPoseExtended(uVar2,uVar3 >> 0x14,1);
+      if (iVar9 == 0) {
+        bVar5 = true;
+        cVar10 = '\0';
+      }
+      else {
+        local_70 = *(float *)(iVar9 + 0x10);
+        local_6c = *(float *)(iVar9 + 0x14);
+        local_68 = *(float *)(iVar9 + 0x18);
+        AnglesToAxis(iVar9 + 0x1c,auStack_64);
+        cVar10 = '\x01';
+      }
+    }
+    if (((uVar3 >> 0x12 & 3) == uVar11) && (cVar10 != '\0')) {
+      if (((*(ushort *)(iVar4 + 0x24) & 0x400) == 0) || ((*(ushort *)(iVar4 + 0x24) & 0x40) != 0)) {
+        local_80 = local_70;
+        local_7c = local_6c;
+        local_78 = local_68;
+        AxisToQuat(auStack_64,auStack_90);
+        FX_SpatialFrameMultiply(puVar8 + 1,auStack_90,param_2 + 0x54);
+      }
+      else {
+        MatrixTransformVector(puVar8 + 5,auStack_64,param_2 + 100);
+        *(float *)(iVar4 + 100) = local_70 + *(float *)(iVar4 + 100);
+        *(float *)(iVar4 + 0x68) = *(float *)(iVar4 + 0x68) + local_6c;
+        *(float *)(iVar4 + 0x6c) = *(float *)(iVar4 + 0x6c) + local_68;
+      }
+      local_a0 = -*(float *)(iVar4 + 0x70);
+      local_9c = -*(float *)(iVar4 + 0x74);
+      local_98 = -*(float *)(iVar4 + 0x78);
+      local_94 = -*(float *)(iVar4 + 0x7c);
+      iVar7 = VecNCompareCustomEpsilon(0x3f50624de0000000,param_2 + 0x54,&local_a0);
+      if (iVar7 != 0) {
+        *(undefined4 *)(iVar4 + 0x70) = *(undefined4 *)(param_2 + 0x54);
+        *(undefined4 *)(iVar4 + 0x74) = *(undefined4 *)(iVar4 + 0x58);
+        *(undefined4 *)(iVar4 + 0x78) = *(undefined4 *)(iVar4 + 0x5c);
+        *(undefined4 *)(iVar4 + 0x7c) = *(undefined4 *)(iVar4 + 0x60);
+      }
+    }
+    else {
+      FXW_PreventRewind(iVar7,param_2);
+      if (bVar5) {
+        uVar6 = FX_EffectToHandle();
+        FXW_KillEffect(iVar7,param_2,uVar6,0);
+      }
+      else {
+        FXW_StopEffect(iVar7,param_2);
+      }
+      puVar12 = puVar8 + -1;
+      *(undefined1 *)(iVar4 + 0x26) = 0xff;
+      lVar13 = 8;
+      do {
+        puVar12 = puVar12 + 1;
+        *puVar12 = 0;
+        lVar13 = lVar13 + -1;
+      } while (lVar13 != 0);
+      FXI_FreePool_Generic<FxBolt>(puVar8,iVar7 + 0x38,*(undefined4 *)(iVar7 + 0x28));
+      *(int *)(iVar7 + 0x464) = *(int *)(iVar7 + 0x464) + -1;
+    }
+  }
+  return;
 }
 
 
 // 0824F9958  FXW_UpdatePass4ProcessStopBoltedEffectRequests  (EffectsCore/fx_update_bolt.cpp:187)
 
-void FXW_UpdatePass4ProcessStopBoltedEffectRequests(void)
+void FXW_UpdatePass4ProcessStopBoltedEffectRequests(undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  int iVar1;
+  int iVar2;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  undefined8 uVar3;
+  uint uVar7;
+  
+  iVar4 = FUN_82a8cfd4();
+  iVar1 = *(int *)(param_2 + 0x30);
+  iVar2 = *(int *)(param_2 + 0x1c);
+  if (((*(uint *)(iVar4 + 0xc4) & 1) == 0) && (iVar1 != 0)) {
+    uVar7 = *(uint *)(iVar4 + 0x78);
+    if (uVar7 != *(uint *)(iVar4 + 0x7c)) {
+      do {
+        iVar5 = FX_EffectFromHandle(iVar4,*(undefined2 *)
+                                           ((uVar7 & 0x3ff) * 2 + *(int *)(iVar4 + 0x84)));
+        if ((*(char *)(iVar5 + 0x26) != -1) &&
+           (iVar6 = FXIW_StopBoltedEffectRequested(iVar4,iVar2,iVar1,iVar5), iVar6 != 0)) {
+          FXW_PreventRewind(iVar4,iVar5);
+          if ((*(uint *)(iVar2 + 8) & 1) == 0) {
+            FXW_StopEffect(iVar4,iVar5);
+          }
+          else {
+            uVar3 = FX_EffectToHandle();
+            FXW_KillEffect(iVar4,iVar5,uVar3,0);
+          }
+        }
+        uVar7 = uVar7 + 1;
+      } while (uVar7 != *(uint *)(iVar4 + 0x7c));
+    }
+  }
+  return;
 }
 
 

@@ -2,11 +2,35 @@
 
 // 082A0C660  CreateAPOXHV  (<external>/xenon/xdknov12/core/private/xdk/xtl/xhv2/apoxhv.cpp:22)
 
-void CreateAPOXHV(void)
+undefined8 CreateAPOXHV(undefined8 param_1,undefined4 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int *piVar1;
+  int iVar2;
+  undefined8 uVar3;
+  
+  piVar1 = (int *)FUN_82a8cfdc();
+  uVar3 = 0;
+  if (piVar1 == (int *)0x0) {
+    uVar3 = 0xffffffff80004003;
+  }
+  else {
+    iVar2 = XMemAlloc(0x854,0x608a2002);
+    if (iVar2 == 0) {
+      iVar2 = 0;
+    }
+    else {
+      iVar2 = CAPOXHV__CAPOXHV();
+    }
+    if (iVar2 == 0) {
+      uVar3 = 0xffffffff8007000e;
+    }
+    else {
+      *(undefined4 *)(iVar2 + 0x20) = param_2;
+      *piVar1 = iVar2;
+    }
+  }
+  return uVar3;
 }
 
 
@@ -40,6 +64,24 @@ void * _dynamic_initializer_for__CAPOXHV__sm_RegistrationProperties__(void)
   DAT_82c0f4a4 = 1;
   DAT_82c0f4a8 = 1;
   return pvVar1;
+}
+
+
+// 082A0BD50  CAPOXHV::CAPOXHV  (<external>/xenon/xdknov12/core/private/xdk/xtl/xhv2/apoxhv.cpp:84)
+
+undefined4 * CAPOXHV__CAPOXHV(undefined4 *param_1)
+
+{
+  CXAPOBase__CXAPOBase(param_1,0xffffffff82c0f080);
+  param_1[8] = 0;
+  *param_1 = &PTR_CXAPOBase__QueryInterface_82221548;
+  XMemSet(param_1 + 9,0,0x810);
+  XMemSet(param_1 + 0x20d,0,0x10);
+  param_1[0x212] = 0;
+  param_1[0x213] = 0;
+  param_1[0x214] = 0;
+  param_1[0x211] = 0x3f800000;
+  return param_1;
 }
 
 
@@ -151,11 +193,15 @@ undefined8 CXAPOBase__CalcOutputFrames(undefined8 param_1,undefined8 param_2)
 
 // 082A0BFD0  CAPOXHV::Process  (<external>/xenon/xdknov12/core/private/xdk/xtl/xhv2/apoxhv.cpp:247)
 
+/* WARNING: Control flow encountered bad instruction data */
+
 void CAPOXHV__Process(void)
 
 {
-                    /* WARNING: Subroutine does not return */
   FUN_82a8cfb0();
+  FUN_82a8d434();
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
 }
 
 
@@ -167,7 +213,6 @@ undefined4 * CAPOXHV___scalar_deleting_destructor_(undefined4 *param_1,ulonglong
   *param_1 = &PTR_CXAPOBase__QueryInterface_82221548;
   CXAPOBase___CXAPOBase();
   if ((param_2 & 1) != 0) {
-                    /* WARNING: Subroutine does not return */
     XMemFree(param_1,0x608a2002);
   }
   return param_1;

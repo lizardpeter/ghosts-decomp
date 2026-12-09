@@ -3,6 +3,75 @@
 ; 082A93588  _fsopen  (<external>/bt/278379/core/public/xbox/xdk/df-src/crt/fopen.c:50)
   082A93588  7D8802A6             mfspr r12,LR
   082A9358C  4BFF9A45             bl 0x82a8cfd0
+  082A93590  3BE1FF60             subi r31,r1,0xa0
+  082A93594  9421FF60             stwu r1,-0xa0(r1)
+  082A93598  7C7E1B78             or r30,r3,r3
+  082A9359C  7C9D2378             or r29,r4,r4
+  082A935A0  7CBB2B78             or r27,r5,r5
+  082A935A4  3163FFFF             subic r11,r3,0x1
+  082A935A8  3B400000             li r26,0x0
+  082A935AC  7D6B1911             subfe. r11,r11,r3
+  082A935B0  935F0050             stw r26,0x50(r31)
+  082A935B4  4082001C             bne 0x82a935d0
+LAB_82a935b8:
+  082A935B8  48000C61             bl 0x82a94218
+  082A935BC  39600016             li r11,0x16
+  082A935C0  91630000             stw r11,0x0(r3)
+  082A935C4  48005A1D             bl 0x82a98fe0
+  082A935C8  38600000             li r3,0x0
+  082A935CC  480000B8             b 0x82a93684
+LAB_82a935d0:
+  082A935D0  317DFFFF             subic r11,r29,0x1
+  082A935D4  7D6BE911             subfe. r11,r11,r29
+  082A935D8  4182FFE0             beq 0x82a935b8
+  082A935DC  897D0000             lbz r11,0x0(r29)
+  082A935E0  314BFFFF             subic r10,r11,0x1
+  082A935E4  7D6A5911             subfe. r11,r10,r11
+  082A935E8  4182FFD0             beq 0x82a935b8
+  082A935EC  4800D155             bl 0x82aa0740
+  082A935F0  7C7C1B79             or. r28,r3,r3
+  082A935F4  939F0054             stw r28,0x54(r31)
+  082A935F8  4082001C             bne 0x82a93614
+  082A935FC  48000C1D             bl 0x82a94218
+  082A93600  7C6B1B78             or r11,r3,r3
+  082A93604  39400018             li r10,0x18
+  082A93608  38600000             li r3,0x0
+  082A9360C  914B0000             stw r10,0x0(r11)
+  082A93610  48000074             b 0x82a93684
+LAB_82a93614:
+  082A93614  60000000             ori r0,r0,0x0
+  082A93618  7D084378             or r8,r8,r8
+  082A9361C  897E0000             lbz r11,0x0(r30)
+  082A93620  280B0000             cmplwi r11,0x0
+  082A93624  40820030             bne 0x82a93654
+  082A93628  48000BF1             bl 0x82a94218
+  082A9362C  7C6B1B78             or r11,r3,r3
+  082A93630  3D4082A9             lis r10,-0x7d57
+  082A93634  39200016             li r9,0x16
+  082A93638  387F00A0             addi r3,r31,0xa0
+  082A9363C  388A3680             addi r4,r10,0x3680
+  082A93640  912B0000             stw r9,0x0(r11)
+  082A93644  935F0058             stw r26,0x58(r31)
+  082A93648  4800D2A9             bl 0x82aa08f0
+  082A9364C  7D084378             or r8,r8,r8
+  082A93650  48000030             b 0x82a93680
+LAB_82a93654:
+  082A93654  7F86E378             or r6,r28,r28
+  082A93658  7F65DB78             or r5,r27,r27
+  082A9365C  7FA4EB78             or r4,r29,r29
+  082A93660  7FC3F378             or r3,r30,r30
+  082A93664  4800CE95             bl 0x82aa04f8
+  082A93668  907F0050             stw r3,0x50(r31)
+  082A9366C  7D084378             or r8,r8,r8
+  082A93670  399F00A0             addi r12,r31,0xa0
+  082A93674  48000039             bl 0x82a936ac
+  082A93678  807F0050             lwz r3,0x50(r31)
+  082A9367C  48000008             b 0x82a93684
+LAB_82a93680:
+  082A93680  807F0058             lwz r3,0x58(r31)
+LAB_82a93684:
+  082A93684  383F00A0             addi r1,r31,0xa0
+  082A93688  4BFF9998             b 0x82a8d020
 
 ; 082A936E8  fopen  (<external>/bt/278379/core/public/xbox/xdk/df-src/crt/fopen.c:124)
   082A936E8  38A00040             li r5,0x40

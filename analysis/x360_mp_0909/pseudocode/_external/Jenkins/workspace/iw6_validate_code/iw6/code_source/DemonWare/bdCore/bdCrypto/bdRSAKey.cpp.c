@@ -22,11 +22,32 @@ void bdRSAKey___bdRSAKey(void)
 
 // 082CA7988  bdRSAKey::importKey  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdCrypto/bdRSAKey.cpp:154)
 
-void bdRSAKey__importKey(void)
+bool bdRSAKey__importKey(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int *piVar2;
+  undefined8 uVar1;
+  bool bVar3;
+  
+  piVar2 = (int *)FUN_82c7e528();
+  memcpy(&DAT_84dbbdc0,&PTR_s_LibTomMath_822ba5c8,0xc4);
+  if (*piVar2 == 0) {
+    tom_game_mem_begin(0xffffffff84db4270,0x6000);
+    uVar1 = rsa_import(param_2,param_3,piVar2 + 1);
+    tom_game_mem_end();
+    bVar3 = (int)uVar1 == 0;
+    if (!bVar3) {
+      uVar1 = error_to_string(uVar1);
+      printf("rsa_import %s",uVar1);
+    }
+    *piVar2 = 1;
+  }
+  else {
+    bdLogMessage(1,0xffffffff822afa20,0xffffffff822c09a0,0xffffffff822c09a8,0xffffffff822c0a08,0xb4,
+                 0xffffffff822c0a1c);
+    bVar3 = false;
+  }
+  return bVar3;
 }
 
 
@@ -93,10 +114,44 @@ bdRSAKey__encrypt(undefined8 param_1,undefined8 param_2,uint *param_3,undefined8
 
 // 082CA7A68  bdRSAKey::getStatePRNG  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdCrypto/bdRSAKey.cpp:280)
 
-void bdRSAKey__getStatePRNG(void)
+bool bdRSAKey__getStatePRNG(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 uVar1;
+  int iVar2;
+  bool bVar3;
+  undefined1 auStack_c0 [192];
+  
   FUN_82c7e520();
+  uVar1 = bdSingleton<bdTrulyRandomImpl>__getInstance();
+  bdTrulyRandomImpl__getRandomUByte8(uVar1,auStack_c0,0x80);
+  iVar2 = register_prng(0xffffffff822c1b44);
+  bVar3 = iVar2 != -1;
+  if (bVar3) {
+    iVar2 = yarrow_start(param_2);
+    if (iVar2 != 0) {
+      uVar1 = error_to_string();
+      bdLogMessage(2,0xffffffff822afa8c,0xffffffff822c09a0,0xffffffff822c09a8,0xffffffff822c0ab8,
+                   0x129,0xffffffff822c0a90,uVar1);
+      bVar3 = false;
+    }
+  }
+  else {
+    bdLogMessage(2,0xffffffff822afa8c,0xffffffff822c09a0,0xffffffff822c09a8,0xffffffff822c0ab8,0x123
+                 ,0xffffffff822c0aa0);
+  }
+  if ((bVar3 != false) && (iVar2 = yarrow_add_entropy(auStack_c0,0x80,param_2), iVar2 != 0)) {
+    uVar1 = error_to_string();
+    bdLogMessage(2,0xffffffff822afa8c,0xffffffff822c09a0,0xffffffff822c09a8,0xffffffff822c0ab8,0x12f
+                 ,0xffffffff822c0a78,uVar1);
+    bVar3 = false;
+  }
+  if ((bVar3 != false) && (iVar2 = yarrow_ready(param_2), iVar2 != 0)) {
+    uVar1 = error_to_string();
+    bdLogMessage(2,0xffffffff822afa8c,0xffffffff822c09a0,0xffffffff822c09a8,0xffffffff822c0ab8,0x135
+                 ,0xffffffff822c0a68,uVar1);
+    bVar3 = false;
+  }
+  return bVar3;
 }
 

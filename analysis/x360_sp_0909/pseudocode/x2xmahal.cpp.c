@@ -171,7 +171,6 @@ undefined8 XMAHALDestroy(int param_1)
   }
   XMAHALFreeContexts(param_1);
   if ((*(uint *)(param_1 + 4) & 2) == 0) {
-                    /* WARNING: Subroutine does not return */
     XMemFree(param_1,0xffffffffa7970000);
   }
   return 0;
@@ -263,21 +262,94 @@ longlong XMAHALAllocateContexts(void)
 
 // 082A1FB58  XMAHALFreeContexts  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/x2xmahal.cpp:554)
 
-void XMAHALFreeContexts(void)
+undefined8 XMAHALFreeContexts(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  uint *puVar1;
+  uint uVar2;
+  int iVar3;
+  
+  puVar1 = (uint *)FUN_82a8cfdc();
+  uVar2 = 0;
+  if (*puVar1 != 0) {
+    iVar3 = 0;
+    do {
+      if (*(int *)(iVar3 + puVar1[2] + 0x40) != 0) {
+        XMAReleaseContext();
+        *(undefined4 *)(iVar3 + puVar1[2] + 0x40) = 0;
+      }
+      uVar2 = uVar2 + 1;
+      iVar3 = iVar3 + 0x60;
+    } while (uVar2 < *puVar1);
+  }
+  puVar1[1] = puVar1[1] & 0xfffbffff;
+  return 0;
 }
 
 
 // 082A20580  XMAHALSubmitData  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/x2xmahal.cpp:602)
 
-void XMAHALSubmitData(void)
+undefined8 XMAHALSubmitData(undefined8 param_1,int param_2,undefined8 param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  ulonglong uVar1;
+  int iVar2;
+  uint uVar3;
+  uint uVar4;
+  uint *puVar5;
+  uint *puVar6;
+  
+  iVar2 = FUN_82a8cfd4();
+  uVar4 = *(uint *)(param_2 * 0x60 + *(int *)(iVar2 + 8)) >> 0x14;
+  puVar6 = (uint *)(param_2 * 0x60 + *(int *)(iVar2 + 8));
+  uVar1 = (param_4 & 0xffffffff) >> 0xb;
+  puVar5 = (uint *)param_3;
+  if ((uVar4 & 1) == 0) {
+    uVar3 = MmGetPhysicalAddress(param_3);
+    if (puVar6[5] != uVar3) {
+      uVar3 = MmGetPhysicalAddress(param_3);
+      puVar6[5] = uVar3;
+      puVar6[0xd] = 1;
+    }
+    if (((ulonglong)*puVar6 & 0xfff) != uVar1) {
+      puVar6[0xc] = 1;
+      *puVar6 = (uint)uVar1 & 0xfff | *puVar6 & 0xfffff000;
+    }
+    uVar3 = *puVar6;
+    if ((uVar3 & 0x300000) != (uVar3 & 0x200000 | 0x100000)) {
+      puVar6[0xc] = 1;
+      *puVar6 = uVar3 | 0x100000;
+    }
+    puVar6[0x15] = (uint)puVar5;
+  }
+  else {
+    if ((uVar4 & 2) != 0) {
+      return 0xffffffff80070005;
+    }
+    uVar3 = MmGetPhysicalAddress(param_3);
+    if (puVar6[6] != uVar3) {
+      uVar3 = MmGetPhysicalAddress(param_3);
+      puVar6[6] = uVar3;
+      puVar6[0xd] = 1;
+    }
+    if (((ulonglong)puVar6[1] & 0xfff) != uVar1) {
+      puVar6[0xc] = 1;
+      puVar6[1] = (uint)uVar1 & 0xfff | puVar6[1] & 0xfffff000;
+    }
+    uVar3 = *puVar6;
+    if ((uVar3 & 0x300000) != (uVar3 & 0x100000 | 0x200000)) {
+      puVar6[0xc] = 1;
+      *puVar6 = uVar3 | 0x200000;
+    }
+    puVar6[0x16] = (uint)puVar5;
+  }
+  if (((((uVar4 & 3) == 0) && (*puVar5 != 0x7fff)) &&
+      (uVar4 = (*puVar5 >> 0xb & 0x7fff) + 0x20, uVar4 != 0)) && ((puVar6[2] & 0x3ffffff) != uVar4))
+  {
+    puVar6[0xc] = 1;
+    puVar6[2] = puVar6[2] & 0xfc000000 | uVar4;
+  }
+  return 0;
 }
 
 
@@ -298,13 +370,126 @@ bool XMAHALIsIdle(int param_1,int param_2)
 }
 
 
-// 082A1FC98  XMAHALConsumeDecodedData  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/x2xmahal.cpp:1139)
+// 082A1FC18  XMAHALQueryAvailableData  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/x2xmahal.cpp:1049)
 
-void XMAHALConsumeDecodedData(void)
+uint XMAHALQueryAvailableData(int param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  uint uVar1;
+  uint *puVar2;
+  uint *puVar3;
+  uint uVar4;
+  
+  puVar2 = (uint *)(param_2 * 0x60 + *(int *)(param_1 + 8));
+  puVar3 = puVar2;
+  if ((*(uint *)(param_1 + 4) & 0x20000) == 0) {
+    puVar3 = (uint *)puVar2[0x10];
+  }
+  if ((puVar3[1] & 0x80000000) == 0) {
+    uVar4 = *puVar3 >> 0x16 & 0x1f;
+  }
+  else {
+    uVar4 = *puVar3 >> 0x1b;
+    uVar1 = puVar3[9] & 0x1f;
+    if (uVar4 < uVar1) {
+      uVar4 = ((*puVar3 >> 0x16 & 0x1f) - uVar1) + uVar4;
+    }
+    else {
+      uVar4 = uVar4 - uVar1;
+    }
+  }
+  return uVar4 * 0x100 - (uint)*(ushort *)((int)puVar2 + 0x52) >> (puVar3[1] >> 0x1d & 1) + 1;
+}
+
+
+// 082A1FC98  XMAHALConsumeDecodedData  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/x2xmahal.cpp:1139)
+
+void XMAHALConsumeDecodedData(undefined8 param_1,int param_2,int param_3,int *param_4)
+
+{
+  ushort uVar1;
+  uint uVar2;
+  uint *puVar3;
+  ulonglong uVar4;
+  bool bVar5;
+  int iVar6;
+  uint uVar7;
+  ulonglong uVar8;
+  ulonglong uVar9;
+  ulonglong uVar10;
+  uint uVar11;
+  uint uVar12;
+  
+  iVar6 = FUN_82a8cfd4();
+  param_2 = param_2 * 0x60;
+  puVar3 = (uint *)(param_2 + *(int *)(iVar6 + 8));
+  bVar5 = false;
+  uVar1 = *(ushort *)((int)puVar3 + 0x52);
+  *param_4 = (puVar3[9] & 0x1f) * 0x100 + puVar3[0x11] + (uint)uVar1;
+  uVar2 = param_3 << (puVar3[1] >> 0x1d & 1) + 1;
+  uVar7 = 0;
+  uVar12 = uVar2;
+  if (uVar1 != 0) {
+    uVar7 = 0x100 - uVar1;
+    if (uVar2 < uVar7) {
+      uVar12 = 0;
+      *(ushort *)(param_2 + *(int *)(iVar6 + 8) + 0x52) = (short)uVar2 + uVar1;
+      uVar7 = uVar2;
+    }
+    else {
+      *(undefined2 *)(param_2 + *(int *)(iVar6 + 8) + 0x52) = 0;
+      uVar12 = puVar3[9] & 0x1f;
+      uVar11 = uVar12 + 1;
+      uVar11 = -(uint)(uVar11 < (*puVar3 >> 0x16 & 0x1f)) & uVar11;
+      if (uVar12 != uVar11) {
+        puVar3[0xe] = 1;
+        puVar3[9] = uVar11 & 0x1f | puVar3[9] & 0xffffffe0;
+      }
+      if ((puVar3[1] & 0x80000000) != 0x80000000) {
+        puVar3[0xc] = 1;
+        puVar3[1] = puVar3[1] | 0x80000000;
+      }
+      bVar5 = uVar11 == 0;
+      uVar12 = -(uint)!bVar5 & uVar2 - uVar7;
+    }
+  }
+  uVar10 = (ulonglong)(uVar12 >> 8);
+  uVar2 = *puVar3;
+  uVar12 = uVar12 & 0xff;
+  uVar4 = (ulonglong)puVar3[9] & 0x1f;
+  uVar9 = (ulonglong)(uVar2 >> 0x1b);
+  uVar8 = 0;
+  if (uVar9 <= uVar4) {
+    if (uVar4 <= uVar9) {
+      if (((puVar3[1] & 0x80000000) != 0) && (bVar5)) goto LAB_82a1fddc;
+    }
+    uVar9 = (ulonglong)(uVar2 >> 0x16) & 0x1f;
+  }
+  uVar8 = uVar9 - uVar4;
+LAB_82a1fddc:
+  if (uVar10 != 0) {
+    if ((uVar8 & 0xffffffff) <= uVar10) {
+      uVar10 = uVar8;
+    }
+    uVar8 = uVar8 - uVar10;
+    uVar7 = (int)((uVar10 & 0xffffffff) << 8) + uVar7;
+    uVar10 = -(ulonglong)(uVar4 + uVar10 < ((ulonglong)(uVar2 >> 0x16) & 0x1f)) & uVar4 + uVar10;
+    if (uVar4 != (uVar10 & 0xffffffff)) {
+      puVar3[0xe] = 1;
+      puVar3[9] = (uint)uVar10 & 0x1f | puVar3[9] & 0xffffffe0;
+    }
+    if ((puVar3[1] & 0x80000000) != 0x80000000) {
+      puVar3[0xc] = 1;
+      puVar3[1] = puVar3[1] | 0x80000000;
+    }
+  }
+  if ((uVar12 != 0) && ((uVar8 & 0xffffffff) != 0)) {
+    uVar7 = uVar12 + uVar7;
+    *(short *)(param_2 + *(int *)(iVar6 + 8) + 0x52) = (short)uVar12;
+  }
+  param_2 = param_2 + *(int *)(iVar6 + 8);
+  *(uint *)(param_2 + 0x4c) = *(int *)(param_2 + 0x4c) + (uVar7 >> (puVar3[1] >> 0x1d & 1) + 1);
+  return;
 }
 
 
@@ -467,6 +652,23 @@ undefined8 XMAHALSetLoop(int param_1,int param_2,uint *param_3)
     puVar3[4] = uVar2 & 0x3ffffff | puVar3[4] & 0xfc000000;
   }
   return 0;
+}
+
+
+// 082A20190  XMAHALGetRemainingLoopCount  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/x2xmahal.cpp:1574)
+
+uint XMAHALGetRemainingLoopCount(int param_1,int param_2)
+
+{
+  uint uVar1;
+  
+  if ((*(uint *)(param_1 + 4) & 0x20000) == 0) {
+    uVar1 = **(uint **)(param_2 * 0x60 + *(int *)(param_1 + 8) + 0x40);
+  }
+  else {
+    uVar1 = *(uint *)(param_2 * 0x60 + *(int *)(param_1 + 8));
+  }
+  return uVar1 >> 0xc & 0xff;
 }
 
 

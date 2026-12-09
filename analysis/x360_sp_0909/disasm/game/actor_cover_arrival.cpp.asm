@@ -134,6 +134,125 @@ LAB_8251db24:
 ; 08251DB50  Actor_CheckCoverApproach  (game/actor_cover_arrival.cpp:76)
   08251DB50  7D8802A6             mfspr r12,LR
   08251DB54  4856F485             bl 0x82a8cfd8
+  08251DB58  9421FF50             stwu r1,-0xb0(r1)
+  08251DB5C  7C7F1B78             or r31,r3,r3
+  08251DB60  4BFE5D99             bl 0x825038f8
+  08251DB64  3D608206             lis r11,-0x7dfa
+  08251DB68  3D408200             lis r10,-0x7e00
+  08251DB6C  7C7C1B78             or r28,r3,r3
+  08251DB70  2B1F0000             cmplwi cr6,r31,0x0
+  08251DB74  3BCB7B60             addi r30,r11,0x7b60
+  08251DB78  3BAA0BDC             addi r29,r10,0xbdc
+  08251DB7C  409A0020             bne cr6,0x8251db9c
+  08251DB80  3D608200             lis r11,-0x7e00
+  08251DB84  7FA6EB78             or r6,r29,r29
+  08251DB88  38EB2AD4             addi r7,r11,0x2ad4
+  08251DB8C  7FC3F378             or r3,r30,r30
+  08251DB90  38A00000             li r5,0x0
+  08251DB94  38800053             li r4,0x53
+  08251DB98  48233571             bl 0x82751108
+LAB_8251db9c:
+  08251DB9C  817F0004             lwz r11,0x4(r31)
+  08251DBA0  2B0B0000             cmplwi cr6,r11,0x0
+  08251DBA4  409A0020             bne cr6,0x8251dbc4
+  08251DBA8  3D608200             lis r11,-0x7e00
+  08251DBAC  7FA6EB78             or r6,r29,r29
+  08251DBB0  38EB6570             addi r7,r11,0x6570
+  08251DBB4  7FC3F378             or r3,r30,r30
+  08251DBB8  38A00000             li r5,0x0
+  08251DBBC  38800054             li r4,0x54
+  08251DBC0  48233549             bl 0x82751108
+LAB_8251dbc4:
+  08251DBC4  817F1188             lwz r11,0x1188(r31)
+  08251DBC8  2F0B0000             cmpwi cr6,r11,0x0
+  08251DBCC  419A0010             beq cr6,0x8251dbdc
+LAB_8251dbd0:
+  08251DBD0  38600000             li r3,0x0
+  08251DBD4  382100B0             addi r1,r1,0xb0
+  08251DBD8  4856F450             b 0x82a8d028
+LAB_8251dbdc:
+  08251DBDC  897F0EAB             lbz r11,0xeab(r31)
+  08251DBE0  895F0EA8             lbz r10,0xea8(r31)
+  08251DBE4  7D640774             extsb r4,r11
+  08251DBE8  7D490774             extsb r9,r10
+  08251DBEC  7D044850             subf r8,r4,r9
+  08251DBF0  2F080004             cmpwi cr6,r8,0x4
+  08251DBF4  4199FFDC             bgt cr6,0x8251dbd0
+  08251DBF8  579D063E             rlwinm r29,r28,0x0,0x18,0x1f
+  08251DBFC  2B1D0000             cmplwi cr6,r29,0x0
+  08251DC00  419A0054             beq cr6,0x8251dc54
+  08251DC04  38A10050             addi r5,r1,0x50
+  08251DC08  7FE3FB78             or r3,r31,r31
+  08251DC0C  4BD96395             bl 0x822b3fa0
+  08251DC10  817F0000             lwz r11,0x0(r31)
+  08251DC14  C1A10050             lfs f13,0x50(r1)
+  08251DC18  3D408200             lis r10,-0x7e00
+  08251DC1C  C1410058             lfs f10,0x58(r1)
+  08251DC20  C0E10054             lfs f7,0x54(r1)
+  08251DC24  C18B00EC             lfs f12,0xec(r11)
+  08251DC28  ED6C6828             fsubs f11,f12,f13
+  08251DC2C  C12B00F4             lfs f9,0xf4(r11)
+  08251DC30  ED095028             fsubs f8,f9,f10
+  08251DC34  C0CB00F0             lfs f6,0xf0(r11)
+  08251DC38  ECA63828             fsubs f5,f6,f7
+  08251DC3C  C00A65F0             lfs f0,0x65f0(r10)
+  08251DC40  EC8B02F2             fmuls f4,f11,f11
+  08251DC44  EC68223A             fmadds f3,f8,f8,f4
+  08251DC48  EC45197A             fmadds f2,f5,f5,f3
+  08251DC4C  FF020000             fcmpu cr6,f2,f0
+  08251DC50  4199FF80             bgt cr6,0x8251dbd0
+LAB_8251dc54:
+  08251DC54  39600000             li r11,0x0
+  08251DC58  387F0B28             addi r3,r31,0xb28
+  08251DC5C  917F1184             stw r11,0x1184(r31)
+  08251DC60  48016221             bl 0x82533e80
+  08251DC64  546A063E             rlwinm r10,r3,0x0,0x18,0x1f
+  08251DC68  2B0A0000             cmplwi cr6,r10,0x0
+  08251DC6C  419A0010             beq cr6,0x8251dc7c
+LAB_8251dc70:
+  08251DC70  38600001             li r3,0x1
+  08251DC74  382100B0             addi r1,r1,0xb0
+  08251DC78  4856F3B0             b 0x82a8d028
+LAB_8251dc7c:
+  08251DC7C  817F0004             lwz r11,0x4(r31)
+  08251DC80  83CB0060             lwz r30,0x60(r11)
+  08251DC84  2B1E0000             cmplwi cr6,r30,0x0
+  08251DC88  419A0074             beq cr6,0x8251dcfc
+  08251DC8C  A17E0000             lhz r11,0x0(r30)
+  08251DC90  39400001             li r10,0x1
+  08251DC94  3D8003C8             lis r12,0x3c8
+  08251DC98  7D495830             slw r9,r10,r11
+  08251DC9C  618C3DFC             ori r12,r12,0x3dfc
+  08251DCA0  7D286038             and r8,r9,r12
+  08251DCA4  2F080000             cmpwi cr6,r8,0x0
+  08251DCA8  419A0054             beq cr6,0x8251dcfc
+  08251DCAC  2B1D0000             cmplwi cr6,r29,0x0
+  08251DCB0  419A004C             beq cr6,0x8251dcfc
+  08251DCB4  38810060             addi r4,r1,0x60
+  08251DCB8  7FE3FB78             or r3,r31,r31
+  08251DCBC  4BD9626D             bl 0x822b3f28
+  08251DCC0  38810070             addi r4,r1,0x70
+  08251DCC4  7FC3F378             or r3,r30,r30
+  08251DCC8  480D4081             bl 0x825f1d48
+  08251DCCC  C0010060             lfs f0,0x60(r1)
+  08251DCD0  C1A10070             lfs f13,0x70(r1)
+  08251DCD4  FF006800             fcmpu cr6,f0,f13
+  08251DCD8  409A0024             bne cr6,0x8251dcfc
+  08251DCDC  C0010064             lfs f0,0x64(r1)
+  08251DCE0  C1A10074             lfs f13,0x74(r1)
+  08251DCE4  FF006800             fcmpu cr6,f0,f13
+  08251DCE8  409A0014             bne cr6,0x8251dcfc
+  08251DCEC  C0010068             lfs f0,0x68(r1)
+  08251DCF0  C1A10078             lfs f13,0x78(r1)
+  08251DCF4  FF006800             fcmpu cr6,f0,f13
+  08251DCF8  419AFF78             beq cr6,0x8251dc70
+LAB_8251dcfc:
+  08251DCFC  387F11B4             addi r3,r31,0x11b4
+  08251DD00  4BD961A1             bl 0x822b3ea0
+  08251DD04  3163FFFF             subic r11,r3,0x1
+  08251DD08  7C6B1910             subfe r3,r11,r3
+  08251DD0C  382100B0             addi r1,r1,0xb0
+  08251DD10  4856F318             b 0x82a8d028
 
 ; 08251DD18  Actor_CoverApproachNotify  (game/actor_cover_arrival.cpp:129)
   08251DD18  7D8802A6             mfspr r12,LR
@@ -473,6 +592,186 @@ LAB_8251e1bc:
   082ABB5F8  8181FFF8             lwz r12,-0x8(r1)
   082ABB5FC  7D8803A6             mtspr LR,r12
   082ABB600  4E800020             blr
+
+; 08251E1D0  Actor_CheckPathAroundCornerToArrivalPos  (game/actor_cover_arrival.cpp:269)
+  08251E1D0  7D8802A6             mfspr r12,LR
+  08251E1D4  4856EDF5             bl 0x82a8cfc8
+  08251E1D8  3981FFB8             subi r12,r1,0x48
+  08251E1DC  4856F251             bl 0x82a8d42c
+  08251E1E0  9421FF00             stwu r1,-0x100(r1)
+  08251E1E4  3D608206             lis r11,-0x7dfa
+  08251E1E8  3D408200             lis r10,-0x7e00
+  08251E1EC  7C7C1B78             or r28,r3,r3
+  08251E1F0  2B030000             cmplwi cr6,r3,0x0
+  08251E1F4  3BEB7B60             addi r31,r11,0x7b60
+  08251E1F8  3B0A0BDC             addi r24,r10,0xbdc
+  08251E1FC  409A0020             bne cr6,0x8251e21c
+  08251E200  3D608200             lis r11,-0x7e00
+  08251E204  7F06C378             or r6,r24,r24
+  08251E208  38EB2AD4             addi r7,r11,0x2ad4
+  08251E20C  7FE3FB78             or r3,r31,r31
+  08251E210  38A00000             li r5,0x0
+  08251E214  38800116             li r4,0x116
+  08251E218  48232EF1             bl 0x82751108
+LAB_8251e21c:
+  08251E21C  7F83E378             or r3,r28,r28
+  08251E220  4BFE56D9             bl 0x825038f8
+  08251E224  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  08251E228  2B0B0000             cmplwi cr6,r11,0x0
+  08251E22C  409A0020             bne cr6,0x8251e24c
+  08251E230  3D608200             lis r11,-0x7e00
+  08251E234  7F06C378             or r6,r24,r24
+  08251E238  38EB658C             addi r7,r11,0x658c
+  08251E23C  7FE3FB78             or r3,r31,r31
+  08251E240  38A00000             li r5,0x0
+  08251E244  38800117             li r4,0x117
+  08251E248  48232EC1             bl 0x82751108
+LAB_8251e24c:
+  08251E24C  817C0004             lwz r11,0x4(r28)
+  08251E250  83AB0060             lwz r29,0x60(r11)
+  08251E254  2B1D0000             cmplwi cr6,r29,0x0
+  08251E258  419A0204             beq cr6,0x8251e45c
+  08251E25C  A17D0000             lhz r11,0x0(r29)
+  08251E260  3BE00001             li r31,0x1
+  08251E264  7FEA5830             slw r10,r31,r11
+  08251E268  554901F2             rlwinm r9,r10,0x0,0x7,0x19
+  08251E26C  55290610             rlwinm r9,r9,0x0,0x18,0x8
+  08251E270  2F090000             cmpwi cr6,r9,0x0
+  08251E274  419A01E8             beq cr6,0x8251e45c
+  08251E278  38810060             addi r4,r1,0x60
+  08251E27C  7FA3EB78             or r3,r29,r29
+  08251E280  480D3AC9             bl 0x825f1d48
+  08251E284  38810058             addi r4,r1,0x58
+  08251E288  7FA3EB78             or r3,r29,r29
+  08251E28C  480D175D             bl 0x825ef9e8
+  08251E290  C1610060             lfs f11,0x60(r1)
+  08251E294  C19C118C             lfs f12,0x118c(r28)
+  08251E298  3D608206             lis r11,-0x7dfa
+  08251E29C  ED8B6028             fsubs f12,f11,f12
+  08251E2A0  C0010058             lfs f0,0x58(r1)
+  08251E2A4  C15C1190             lfs f10,0x1190(r28)
+  08251E2A8  C1210064             lfs f9,0x64(r1)
+  08251E2AC  ED695028             fsubs f11,f9,f10
+  08251E2B0  C1A1005C             lfs f13,0x5c(r1)
+  08251E2B4  C34B7BCC             lfs f26,0x7bcc(r11)
+  08251E2B8  D1810050             stfs f12,0x50(r1)
+  08251E2BC  D1610054             stfs f11,0x54(r1)
+  08251E2C0  ED0C0032             fmuls f8,f12,f0
+  08251E2C4  ECEB437A             fmadds f7,f11,f13,f8
+  08251E2C8  FF07D000             fcmpu cr6,f7,f26
+  08251E2CC  41990190             bgt cr6,0x8251e45c
+  08251E2D0  A17D0000             lhz r11,0x0(r29)
+  08251E2D4  7FEA5830             slw r10,r31,r11
+  08251E2D8  554901F0             rlwinm r9,r10,0x0,0x7,0x18
+  08251E2DC  5529060E             rlwinm r9,r9,0x0,0x18,0x7
+  08251E2E0  2F090000             cmpwi cr6,r9,0x0
+  08251E2E4  419A0010             beq cr6,0x8251e2f4
+  08251E2E8  FFE06850             fneg f31,f13
+  08251E2EC  FFC00090             fmr f30,f0
+  08251E2F0  4800000C             b 0x8251e2fc
+LAB_8251e2f4:
+  08251E2F4  FFE06890             fmr f31,f13
+  08251E2F8  FFC00050             fneg f30,f0
+LAB_8251e2fc:
+  08251E2FC  3D608202             lis r11,-0x7dfe
+  08251E300  895C0EA8             lbz r10,0xea8(r28)
+  08251E304  7D490774             extsb r9,r10
+  08251E308  2F090001             cmpwi cr6,r9,0x1
+  08251E30C  C3AB6864             lfs f29,0x6864(r11)
+  08251E310  FF80E890             fmr f28,f29
+  08251E314  40990148             ble cr6,0x8251e45c
+  08251E318  3D208202             lis r9,-0x7dfe
+  08251E31C  3D008200             lis r8,-0x7e00
+  08251E320  3D608200             lis r11,-0x7e00
+  08251E324  3D408200             lis r10,-0x7e00
+  08251E328  3B3C0B28             addi r25,r28,0xb28
+  08251E32C  C3696484             lfs f27,0x6484(r9)
+  08251E330  3BDC0B5C             addi r30,r28,0xb5c
+  08251E334  C32865F8             lfs f25,0x65f8(r8)
+  08251E338  3B6B64B8             addi r27,r11,0x64b8
+  08251E33C  3B4A6500             addi r26,r10,0x6500
+LAB_8251e340:
+  08251E340  7F83E378             or r3,r28,r28
+  08251E344  4BFE55B5             bl 0x825038f8
+  08251E348  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  08251E34C  2B0B0000             cmplwi cr6,r11,0x0
+  08251E350  409A001C             bne cr6,0x8251e36c
+  08251E354  7F47D378             or r7,r26,r26
+  08251E358  7F06C378             or r6,r24,r24
+  08251E35C  7F63DB78             or r3,r27,r27
+  08251E360  38A00000             li r5,0x0
+  08251E364  388002CA             li r4,0x2ca
+  08251E368  48232DA1             bl 0x82751108
+LAB_8251e36c:
+  08251E36C  38A10070             addi r5,r1,0x70
+  08251E370  7FE4FB78             or r4,r31,r31
+  08251E374  7F23CB78             or r3,r25,r25
+  08251E378  48017259             bl 0x825355d0
+  08251E37C  38810070             addi r4,r1,0x70
+  08251E380  38610060             addi r3,r1,0x60
+  08251E384  482410BD             bl 0x8275f440
+  08251E388  FF01C800             fcmpu cr6,f1,f25
+  08251E38C  419900D0             bgt cr6,0x8251e45c
+  08251E390  FF1CD800             fcmpu cr6,f28,f27
+  08251E394  419900C8             bgt cr6,0x8251e45c
+  08251E398  817E0000             lwz r11,0x0(r30)
+  08251E39C  2F0B0000             cmpwi cr6,r11,0x0
+  08251E3A0  419800A4             blt cr6,0x8251e444
+  08251E3A4  C0010060             lfs f0,0x60(r1)
+  08251E3A8  38610050             addi r3,r1,0x50
+  08251E3AC  C1A10070             lfs f13,0x70(r1)
+  08251E3B0  C1810064             lfs f12,0x64(r1)
+  08251E3B4  ED606828             fsubs f11,f0,f13
+  08251E3B8  C1410074             lfs f10,0x74(r1)
+  08251E3BC  ED2C5028             fsubs f9,f12,f10
+  08251E3C0  D1610050             stfs f11,0x50(r1)
+  08251E3C4  D1210054             stfs f9,0x54(r1)
+  08251E3C8  482412C9             bl 0x8275f690
+  08251E3CC  C0010050             lfs f0,0x50(r1)
+  08251E3D0  C1010058             lfs f8,0x58(r1)
+  08251E3D4  ECE00232             fmuls f7,f0,f8
+  08251E3D8  C1A10054             lfs f13,0x54(r1)
+  08251E3DC  C0C1005C             lfs f6,0x5c(r1)
+  08251E3E0  ECAD39BA             fmadds f5,f13,f6,f7
+  08251E3E4  FF05D000             fcmpu cr6,f5,f26
+  08251E3E8  40990054             ble cr6,0x8251e43c
+  08251E3EC  EC1F0032             fmuls f0,f31,f0
+  08251E3F0  EDBE037A             fmadds f13,f30,f13,f0
+  08251E3F4  FF0DE800             fcmpu cr6,f13,f29
+  08251E3F8  40990044             ble cr6,0x8251e43c
+  08251E3FC  A0FD003C             lhz r7,0x3c(r29)
+  08251E400  39400000             li r10,0x0
+  08251E404  2F070000             cmpwi cr6,r7,0x0
+  08251E408  40990034             ble cr6,0x8251e43c
+  08251E40C  811D0040             lwz r8,0x40(r29)
+  08251E410  39600000             li r11,0x0
+  08251E414  80DE0000             lwz r6,0x0(r30)
+  08251E418  7D2B4214             add r9,r11,r8
+LAB_8251e41c:
+  08251E41C  A1290004             lhz r9,0x4(r9)
+  08251E420  7F064800             cmpw cr6,r6,r9
+  08251E424  419A0038             beq cr6,0x8251e45c
+  08251E428  394A0001             addi r10,r10,0x1
+  08251E42C  396B000C             addi r11,r11,0xc
+  08251E430  7F0A3800             cmpw cr6,r10,r7
+  08251E434  7D2B4214             add r9,r11,r8
+  08251E438  4198FFE4             blt cr6,0x8251e41c
+LAB_8251e43c:
+  08251E43C  C01EFFFC             lfs f0,-0x4(r30)
+  08251E440  EF80E02A             fadds f28,f0,f28
+LAB_8251e444:
+  08251E444  897C0EA8             lbz r11,0xea8(r28)
+  08251E448  3BFF0001             addi r31,r31,0x1
+  08251E44C  3BDE001C             addi r30,r30,0x1c
+  08251E450  7D6A0774             extsb r10,r11
+  08251E454  7F1F5000             cmpw cr6,r31,r10
+  08251E458  4198FEE8             blt cr6,0x8251e340
+LAB_8251e45c:
+  08251E45C  38600001             li r3,0x1
+  08251E460  38210100             addi r1,r1,0x100
+  08251E464  3981FFB8             subi r12,r1,0x48
+  08251E468  4856F011             bl 0x82a8d478
+  08251E46C  4856EBAC             b 0x82a8d018
 
 ; 08251D8F0  Actor_CoverArrival_Start  (game/actor_cover_arrival.cpp:346)
   08251D8F0  7D8802A6             mfspr r12,LR

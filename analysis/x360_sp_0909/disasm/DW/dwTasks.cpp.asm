@@ -70,3 +70,61 @@ LAB_828a7de4:
 ; 0828A7C28  dwHandleTaskError  (DW/dwTasks.cpp:35)
   0828A7C28  7D8802A6             mfspr r12,LR
   0828A7C2C  481E53AD             bl 0x82a8cfd8
+  0828A7C30  9421FF40             stwu r1,-0xc0(r1)
+  0828A7C34  3D60821D             lis r11,-0x7de3
+  0828A7C38  3D408200             lis r10,-0x7e00
+  0828A7C3C  7C7F1B78             or r31,r3,r3
+  0828A7C40  7C9E2378             or r30,r4,r4
+  0828A7C44  2B030000             cmplwi cr6,r3,0x0
+  0828A7C48  3BAB7B38             addi r29,r11,0x7b38
+  0828A7C4C  3B8A0BDC             addi r28,r10,0xbdc
+  0828A7C50  409A0020             bne cr6,0x828a7c70
+  0828A7C54  3D60820A             lis r11,-0x7df6
+  0828A7C58  7F86E378             or r6,r28,r28
+  0828A7C5C  38EB4034             addi r7,r11,0x4034
+  0828A7C60  7FA3EB78             or r3,r29,r29
+  0828A7C64  38A00000             li r5,0x0
+  0828A7C68  38800024             li r4,0x24
+  0828A7C6C  4BEA949D             bl 0x82751108
+LAB_828a7c70:
+  0828A7C70  3D60821D             lis r11,-0x7de3
+  0828A7C74  3D40821D             lis r10,-0x7de3
+  0828A7C78  38AB7B24             addi r5,r11,0x7b24
+  0828A7C7C  388A70F4             addi r4,r10,0x70f4
+  0828A7C80  38600010             li r3,0x10
+  0828A7C84  4BDD13E5             bl 0x82679068
+  0828A7C88  38A00040             li r5,0x40
+  0828A7C8C  38810050             addi r4,r1,0x50
+  0828A7C90  7FC3F378             or r3,r30,r30
+  0828A7C94  480011B5             bl 0x828a8e48
+  0828A7C98  80BF0024             lwz r5,0x24(r31)
+  0828A7C9C  2F1E0002             cmpwi cr6,r30,0x2
+  0828A7CA0  38E10050             addi r7,r1,0x50
+  0828A7CA4  38600010             li r3,0x10
+  0828A7CA8  419A0018             beq cr6,0x828a7cc0
+  0828A7CAC  3D60821D             lis r11,-0x7de3
+  0828A7CB0  7FC6F378             or r6,r30,r30
+  0828A7CB4  388B7AFC             addi r4,r11,0x7afc
+  0828A7CB8  4BDD17D1             bl 0x82679488
+  0828A7CBC  48000014             b 0x828a7cd0
+LAB_828a7cc0:
+  0828A7CC0  3D60821D             lis r11,-0x7de3
+  0828A7CC4  38C00002             li r6,0x2
+  0828A7CC8  388B7AA8             addi r4,r11,0x7aa8
+  0828A7CCC  4BDD139D             bl 0x82679068
+LAB_828a7cd0:
+  0828A7CD0  7FE3FB78             or r3,r31,r31
+  0828A7CD4  4BDCAB9D             bl 0x82672870
+  0828A7CD8  2F1E0001             cmpwi cr6,r30,0x1
+  0828A7CDC  409A0020             bne cr6,0x828a7cfc
+  0828A7CE0  3D60821D             lis r11,-0x7de3
+  0828A7CE4  7F86E378             or r6,r28,r28
+  0828A7CE8  38EB70A0             addi r7,r11,0x70a0
+  0828A7CEC  7FA3EB78             or r3,r29,r29
+  0828A7CF0  38A00000             li r5,0x0
+  0828A7CF4  38800039             li r4,0x39
+  0828A7CF8  4BEA9411             bl 0x82751108
+LAB_828a7cfc:
+  0828A7CFC  38600002             li r3,0x2
+  0828A7D00  382100C0             addi r1,r1,0xc0
+  0828A7D04  481E5324             b 0x82a8d028

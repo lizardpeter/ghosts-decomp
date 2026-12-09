@@ -3,3 +3,46 @@
 ; 082BD95B8  XGetOverlappedResult  (<external>/xenon/xdknov12/core/private/flash/corelibs/xrtl/xgetoverlappedresult.c:50)
   082BD95B8  7D8802A6             mfspr r12,LR
   082BD95BC  480A4F71             bl 0x82c7e52c
+  082BD95C0  9421FF90             stwu r1,-0x70(r1)
+  082BD95C4  7C7E1B78             or r30,r3,r3
+  082BD95C8  7C9D2378             or r29,r4,r4
+  082BD95CC  7CBF2B78             or r31,r5,r5
+  082BD95D0  7DAD6B78             or r13,r13,r13
+  082BD95D4  817E0000             lwz r11,0x0(r30)
+  082BD95D8  2B0B03E5             cmplwi cr6,r11,0x3e5
+  082BD95DC  409A0058             bne cr6,0x82bd9634
+  082BD95E0  2F1F0000             cmpwi cr6,r31,0x0
+  082BD95E4  419A001C             beq cr6,0x82bd9600
+  082BD95E8  807E000C             lwz r3,0xc(r30)
+  082BD95EC  2B030000             cmplwi cr6,r3,0x0
+  082BD95F0  419A0010             beq cr6,0x82bd9600
+  082BD95F4  3880FFFF             li r4,-0x1
+  082BD95F8  48005061             bl 0x82bde658
+  082BD95FC  48000008             b 0x82bd9604
+LAB_82bd9600:
+  082BD9600  38600102             li r3,0x102
+LAB_82bd9604:
+  082BD9604  2B030102             cmplwi cr6,r3,0x102
+  082BD9608  409A0010             bne cr6,0x82bd9618
+  082BD960C  7DCE7378             or r14,r14,r14
+  082BD9610  386003E4             li r3,0x3e4
+  082BD9614  48000038             b 0x82bd964c
+LAB_82bd9618:
+  082BD9618  2B030000             cmplwi cr6,r3,0x0
+  082BD961C  419A0018             beq cr6,0x82bd9634
+  082BD9620  48001269             bl 0x82bda888
+  082BD9624  7C7F1B78             or r31,r3,r3
+  082BD9628  7DCE7378             or r14,r14,r14
+  082BD962C  7FE3FB78             or r3,r31,r31
+  082BD9630  4800001C             b 0x82bd964c
+LAB_82bd9634:
+  082BD9634  2B1D0000             cmplwi cr6,r29,0x0
+  082BD9638  419A000C             beq cr6,0x82bd9644
+  082BD963C  817E0004             lwz r11,0x4(r30)
+  082BD9640  917D0000             stw r11,0x0(r29)
+LAB_82bd9644:
+  082BD9644  7DCE7378             or r14,r14,r14
+  082BD9648  807E0000             lwz r3,0x0(r30)
+LAB_82bd964c:
+  082BD964C  38210070             addi r1,r1,0x70
+  082BD9650  480A4F2C             b 0x82c7e57c

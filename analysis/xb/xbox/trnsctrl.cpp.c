@@ -83,11 +83,45 @@ LAB_82a975d8:
 
 // 082A975F8  __FrameUnwindToEmptyState  (<external>/bt/278379/vctools/crt/xb/xbox/trnsctrl.cpp:146)
 
-void __FrameUnwindToEmptyState(void)
+void __FrameUnwindToEmptyState(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  longlong lVar4;
+  int iVar5;
+  int iVar6;
+  int iVar7;
+  int iVar8;
+  
+  iVar2 = FUN_82a8cfdc();
+  iVar1 = (int)param_3;
+  if ((*(int *)(iVar1 + 0xc) != 0) && (*(int *)(iVar2 + 4) != 0)) {
+    iVar2 = *(int *)(*(int *)(iVar2 + 4) + 4);
+  }
+  iVar3 = __StateFromControlPc(param_3,*(undefined4 *)param_2);
+  iVar6 = *(int *)(iVar1 + 0xc);
+  if (iVar6 != 0) {
+    iVar5 = iVar6 * 0x14;
+    do {
+      iVar7 = iVar5 + *(int *)(iVar1 + 0x10);
+      iVar8 = iVar7 + -0x14;
+      if ((*(int *)(iVar7 + -0x10) < iVar3) && (iVar3 <= *(int *)(iVar7 + -0xc))) goto LAB_82a97680;
+      iVar6 = iVar6 + -1;
+      iVar5 = iVar5 + -0x14;
+    } while (iVar6 != 0);
+  }
+  iVar8 = 0;
+LAB_82a97680:
+  if (iVar8 == 0) {
+    lVar4 = -1;
+  }
+  else {
+    lVar4 = (ulonglong)*(uint *)(iVar8 + 4) + 1;
+  }
+  __FrameUnwindToState(iVar2,param_2,param_3,lVar4);
+  return;
 }
 
 
@@ -128,11 +162,17 @@ __SehTransFilter(undefined8 param_1,BOOL param_2,undefined8 param_3,undefined8 p
 
 // 082A97768  _CallSETranslator  (<external>/bt/278379/vctools/crt/xb/xbox/trnsctrl.cpp:222)
 
-void _CallSETranslator(void)
+undefined4 _CallSETranslator(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined4 *puVar1;
+  _ptiddata p_Var2;
+  undefined1 local_28 [40];
+  
+  puVar1 = (undefined4 *)FUN_82a8cfdc();
+  p_Var2 = _getptd();
+  (*(code *)p_Var2->_NLG_dwCode)(*puVar1,local_28);
+  return 0;
 }
 
 

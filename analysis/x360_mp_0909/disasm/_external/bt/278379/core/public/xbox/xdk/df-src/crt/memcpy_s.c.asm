@@ -3,3 +3,52 @@
 ; 082C88BC8  memcpy_s  (<external>/bt/278379/core/public/xbox/xdk/df-src/crt/memcpy_s.c:47)
   082C88BC8  7D8802A6             mfspr r12,LR
   082C88BCC  4BFF5961             bl 0x82c7e52c
+  082C88BD0  9421FF90             stwu r1,-0x70(r1)
+  082C88BD4  7C9E2378             or r30,r4,r4
+  082C88BD8  7CBD2B78             or r29,r5,r5
+  082C88BDC  7CDF3378             or r31,r6,r6
+  082C88BE0  2B060000             cmplwi cr6,r6,0x0
+  082C88BE4  409A000C             bne cr6,0x82c88bf0
+LAB_82c88be8:
+  082C88BE8  38600000             li r3,0x0
+  082C88BEC  48000020             b 0x82c88c0c
+LAB_82c88bf0:
+  082C88BF0  2B030000             cmplwi cr6,r3,0x0
+  082C88BF4  409A0020             bne cr6,0x82c88c14
+  082C88BF8  4BFFD641             bl 0x82c86238
+  082C88BFC  39600016             li r11,0x16
+  082C88C00  91630000             stw r11,0x0(r3)
+  082C88C04  48001CFD             bl 0x82c8a900
+LAB_82c88c08:
+  082C88C08  38600016             li r3,0x16
+LAB_82c88c0c:
+  082C88C0C  38210070             addi r1,r1,0x70
+  082C88C10  4BFF596C             b 0x82c7e57c
+LAB_82c88c14:
+  082C88C14  2B1D0000             cmplwi cr6,r29,0x0
+  082C88C18  419A001C             beq cr6,0x82c88c34
+  082C88C1C  7F1EF840             cmplw cr6,r30,r31
+  082C88C20  41980014             blt cr6,0x82c88c34
+  082C88C24  7FE5FB78             or r5,r31,r31
+  082C88C28  7FA4EB78             or r4,r29,r29
+  082C88C2C  4BFF5F25             bl 0x82c7eb50
+  082C88C30  4BFFFFB8             b 0x82c88be8
+LAB_82c88c34:
+  082C88C34  7FC5F378             or r5,r30,r30
+  082C88C38  38800000             li r4,0x0
+  082C88C3C  4BFF5DB5             bl 0x82c7e9f0
+  082C88C40  2B1D0000             cmplwi cr6,r29,0x0
+  082C88C44  409A001C             bne cr6,0x82c88c60
+  082C88C48  4BFFD5F1             bl 0x82c86238
+  082C88C4C  3BE00016             li r31,0x16
+LAB_82c88c50:
+  082C88C50  93E30000             stw r31,0x0(r3)
+  082C88C54  48001CAD             bl 0x82c8a900
+  082C88C58  7FE3FB78             or r3,r31,r31
+  082C88C5C  4BFFFFB0             b 0x82c88c0c
+LAB_82c88c60:
+  082C88C60  7F1EF840             cmplw cr6,r30,r31
+  082C88C64  4098FFA4             bge cr6,0x82c88c08
+  082C88C68  4BFFD5D1             bl 0x82c86238
+  082C88C6C  3BE00022             li r31,0x22
+  082C88C70  4BFFFFE0             b 0x82c88c50

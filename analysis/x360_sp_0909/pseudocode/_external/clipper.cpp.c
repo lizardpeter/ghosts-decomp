@@ -21,23 +21,110 @@ void * _dynamic_initializer_for__LEAPFX__CAudioClip__sm_RegistrationProperties__
 }
 
 
-// 082A27FD8  LEAPFX::CAudioClip::LockForProcess  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/effects/clipper.cpp:122)
+// 082A27F78  LEAPFX::CAudioClip::CAudioClip  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/effects/clipper.cpp:49)
 
-void LEAPFX__CAudioClip__LockForProcess(void)
+undefined4 * LEAPFX__CAudioClip__CAudioClip(undefined4 *param_1)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  CXAPOBase__CXAPOBase(param_1,0xffffffff82c125f0);
+  param_1[8] = 0;
+  *param_1 = &PTR_CXAPOBase__QueryInterface_82221ebc;
+  param_1[9] = 0;
+  param_1[10] = 0;
+  CMemoryHelper__AddRef(0xffffffff84839630);
+  return param_1;
+}
+
+
+// 082A27FD8  LEAPFX::CAudioClip::LockForProcess  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/effects/clipper.cpp:122)
+
+longlong LEAPFX__CAudioClip__LockForProcess
+                   (undefined8 param_1,undefined8 param_2,int *param_3,undefined8 param_4,
+                   int *param_5)
+
+{
+  short sVar1;
+  int iVar4;
+  longlong lVar2;
+  undefined4 uVar5;
+  short sVar6;
+  undefined8 uVar3;
+  short sVar7;
+  
+  iVar4 = FUN_82a8cfd0();
+  *(undefined4 *)(iVar4 + 0x20) = 0;
+  sVar1 = *(short *)(*param_5 + 0xe);
+  lVar2 = CXAPOBase__LockForProcess(iVar4,1);
+  if (-1 < lVar2) {
+    *(uint *)(iVar4 + 0x28) = (uint)*(ushort *)(*param_3 + 2);
+    sVar7 = sVar1;
+    if (*(short *)*param_5 == -2) {
+      sVar7 = ((short *)*param_5)[9];
+    }
+    uVar5 = OAPIPELINE__GetOptimalControlFPFunction();
+    *(undefined4 *)(iVar4 + 0x24) = uVar5;
+    sVar6 = XAudio2WaveHelp__TagFromWaveFormat(*param_5);
+    if (sVar6 == 1) {
+      if (sVar1 == 0x20) {
+        if (sVar7 == 0x20) {
+          uVar3 = 6;
+        }
+        else if (sVar7 == 0x18) {
+          uVar3 = 5;
+        }
+        else {
+          uVar3 = 3;
+        }
+      }
+      else if (sVar1 == 0x18) {
+        if (sVar7 == 0x18) {
+          uVar3 = 4;
+        }
+        else {
+          uVar3 = 2;
+        }
+      }
+      else if (sVar1 == 0x10) {
+        uVar3 = 1;
+      }
+      else {
+        uVar3 = 0;
+      }
+    }
+    else {
+      uVar3 = 7;
+    }
+    uVar5 = OAPIPELINE__GetOptimalClipFunction(uVar3);
+    *(undefined4 *)(iVar4 + 0x20) = uVar5;
+  }
+  return lVar2;
 }
 
 
 // 082A280D8  LEAPFX::CAudioClip::Process  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/effects/clipper.cpp:219)
 
-void LEAPFX__CAudioClip__Process(void)
+void LEAPFX__CAudioClip__Process
+               (undefined8 param_1,undefined8 param_2,undefined4 *param_3,undefined8 param_4,
+               undefined4 *param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  undefined4 uVar1;
+  undefined4 uVar2;
+  int iVar4;
+  undefined8 uVar3;
+  
+  iVar4 = FUN_82a8cfd0();
+  if (param_3[1] == 1) {
+    uVar1 = *param_3;
+    uVar2 = *param_5;
+    uVar3 = (**(code **)(iVar4 + 0x24))(0xffffffffffffffff,1);
+    (**(code **)(iVar4 + 0x20))
+              (uVar2,uVar1,(longlong)(int)param_3[2] * (longlong)*(int *)(iVar4 + 0x28));
+    (**(code **)(iVar4 + 0x24))(uVar3,1);
+  }
+  param_5[2] = param_3[2];
+  param_5[1] = param_3[1];
+  return;
 }
 
 

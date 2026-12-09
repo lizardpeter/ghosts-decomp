@@ -39,7 +39,6 @@ void VoiceMute_UserSet(undefined8 *param_1,undefined8 param_2)
 
 {
   if (param_1 == (undefined8 *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82099bf8,0x46,0,0xffffffff82000c0c,0xffffffff82004ae8);
   }
   *param_1 = param_2;
@@ -49,21 +48,76 @@ void VoiceMute_UserSet(undefined8 *param_1,undefined8 param_2)
 
 // 0825A0300  VoiceMute_FindUserIndex  (client_mp/voicemute.cpp:79)
 
-void VoiceMute_FindUserIndex(void)
+ulonglong VoiceMute_FindUserIndex(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  longlong lVar1;
+  ulonglong uVar2;
+  longlong lVar3;
+  
+  lVar1 = FUN_82c7e52c();
+  if (lVar1 == 0) {
+    MyAssertHandler(0xffffffff82099bf8,0x55,0,0xffffffff82000c0c,0xffffffff82099c8c);
+  }
+  uVar2 = (ulonglong)DAT_830f94e8;
+  if (0x80 < uVar2) {
+    MyAssertHandler(0xffffffff82099bf8,0x59,0,0xffffffff82099c4c,0xffffffff82099c6c,uVar2);
+    uVar2 = (ulonglong)DAT_830f94e8;
+  }
+  uVar2 = uVar2 - 1;
+  if (-1 < (longlong)uVar2) {
+    lVar3 = (uVar2 & 0x1fffffff) * 8 + -0x7cf06b10;
+    do {
+      if (*(longlong *)lVar3 == lVar1) {
+        return uVar2;
+      }
+      uVar2 = uVar2 - 1;
+      lVar3 = lVar3 + -8;
+    } while (-1 < (longlong)uVar2);
+  }
+  return 0x80;
 }
 
 
 // 0825A03B8  VoiceMute_ObliterateUser  (client_mp/voicemute.cpp:107)
 
-void VoiceMute_ObliterateUser(void)
+void * VoiceMute_ObliterateUser(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  ulonglong uVar1;
+  void *pvVar2;
+  ulonglong uVar3;
+  
+  uVar1 = FUN_82c7e520();
+  if ((uVar1 & 0xffffffff) == 0x80) {
+    MyAssertHandler(0xffffffff82099bf8,0x6e,0,0xffffffff82000c0c,0xffffffff82099ce8);
+  }
+  uVar3 = (ulonglong)DAT_830f94e8;
+  if (uVar3 <= (uVar1 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff82099bf8,0x72,0,0xffffffff82099c4c,0xffffffff82099cc4,uVar3);
+    uVar3 = (ulonglong)DAT_830f94e8;
+  }
+  if (0x80 < uVar3) {
+    MyAssertHandler(0xffffffff82099bf8,0x73,0,0xffffffff82099c4c,0xffffffff82099c6c);
+    uVar3 = (ulonglong)DAT_830f94e8;
+  }
+  pvVar2 = memmove(&DAT_830f94f0 + (int)((uVar1 & 0xffffffff) << 3),
+                   &DAT_830f94f8 + (int)((uVar1 & 0xffffffff) << 3),
+                   (size_t)(((uVar3 - uVar1) - 1 & 0xffffffff) << 3));
+  DAT_830f94e8 = DAT_830f94e8 - 1;
+  if ((uVar1 & 0xffffffff) == 0x80) {
+    pvVar2 = (void *)MyAssertHandler(0xffffffff82099bf8,0x7a,0,0xffffffff82000c0c,0xffffffff82099ce8
+                                    );
+  }
+  if ((undefined8 *)(&DAT_830f94f0 + (uint)DAT_830f94e8 * 8) == (undefined8 *)0x0) {
+    pvVar2 = (void *)MyAssertHandler(0xffffffff82099bf8,0x46,0,0xffffffff82000c0c,0xffffffff82004ae8
+                                    );
+    uRam00000000 = 0;
+  }
+  else {
+    *(undefined8 *)(&DAT_830f94f0 + (uint)DAT_830f94e8 * 8) = 0;
+  }
+  return pvVar2;
 }
 
 
@@ -72,8 +126,27 @@ void VoiceMute_ObliterateUser(void)
 void VoiceMute_InsertUser(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  longlong lVar1;
+  uint uVar2;
+  
+  lVar1 = FUN_82c7e524();
+  if (lVar1 == 0) {
+    MyAssertHandler(0xffffffff82099bf8,0x86,0,0xffffffff82000c0c,0xffffffff82099c8c);
+  }
+  uVar2 = (uint)DAT_830f94e8;
+  if (0x7f < uVar2) {
+    MyAssertHandler(0xffffffff82099bf8,0x8a,0,0xffffffff82099d10,uVar2,0x80);
+    uVar2 = (uint)DAT_830f94e8;
+  }
+  if ((longlong *)(&DAT_830f94f0 + uVar2 * 8) == (longlong *)0x0) {
+    MyAssertHandler(0xffffffff82099bf8,0x46,0,0xffffffff82000c0c,0xffffffff82004ae8);
+  }
+  *(longlong *)(&DAT_830f94f0 + uVar2 * 8) = lVar1;
+  DAT_830f94e8 = DAT_830f94e8 + 1;
+  if (0x80 < DAT_830f94e8) {
+    MyAssertHandler(0xffffffff82099bf8,0x8f,1,0xffffffff82099c4c,0xffffffff82099c6c,DAT_830f94e8);
+  }
+  return;
 }
 
 
@@ -82,8 +155,26 @@ void VoiceMute_InsertUser(void)
 void VoiceMute_AddUser(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  longlong lVar1;
+  int iVar2;
+  
+  lVar1 = FUN_82c7e528();
+  if (lVar1 == 0) {
+    MyAssertHandler(0xffffffff82099bf8,0x9a,0,0xffffffff82000c0c,0xffffffff82099c8c);
+  }
+  if (0x80 < DAT_830f94e8) {
+    MyAssertHandler(0xffffffff82099bf8,0x9e,0,0xffffffff82099c4c,0xffffffff82099c6c);
+  }
+  iVar2 = VoiceMute_FindUserIndex(lVar1);
+  if (iVar2 != 0x80) {
+    MyAssertHandler(0xffffffff82099bf8,0xa1,0,0xffffffff82000c0c,0xffffffff82099d80);
+  }
+  if (DAT_830f94e8 == 0x80) {
+    VoiceMute_ObliterateUser(0);
+  }
+  VoiceMute_InsertUser(lVar1);
+  Com_Printf(0xe,0xffffffff82099d5c,lVar1);
+  return;
 }
 
 
@@ -95,7 +186,6 @@ void VoiceMute_RemoveUser(longlong param_1)
   int iVar1;
   
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82099bf8,0xb3,0,0xffffffff82000c0c,0xffffffff82099c8c);
   }
   iVar1 = VoiceMute_FindUserIndex(param_1);
@@ -109,11 +199,39 @@ void VoiceMute_RemoveUser(longlong param_1)
 
 // 0825A0760  VoiceMute_QueryAndRefreshUserStatus  (client_mp/voicemute.cpp:195)
 
-void VoiceMute_QueryAndRefreshUserStatus(void)
+undefined8 VoiceMute_QueryAndRefreshUserStatus(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  longlong lVar1;
+  ulonglong uVar2;
+  undefined8 uVar3;
+  undefined8 in_r8;
+  undefined8 in_r9;
+  ulonglong uVar4;
+  
+  lVar1 = FUN_82c7e524();
+  if (lVar1 == 0) {
+    MyAssertHandler(0xffffffff82099bf8,199,0,0xffffffff82000c0c,0xffffffff82099c8c);
+  }
+  uVar2 = VoiceMute_FindUserIndex(lVar1);
+  if ((uVar2 & 0xffffffff) == 0x80) {
+    uVar3 = 0;
+  }
+  else {
+    uVar4 = (ulonglong)DAT_830f94e8;
+    if (uVar4 <= (uVar2 & 0xffffffff)) {
+      MyAssertHandler(0xffffffff82099bf8,0xd2,1,0xffffffff82000c0c,0xffffffff82099e08,in_r8,in_r9,
+                      uVar4);
+      uVar4 = (ulonglong)DAT_830f94e8;
+    }
+    if (0xc < (uVar4 - uVar2 & 0xffffffff)) {
+      VoiceMute_ObliterateUser(uVar2);
+      VoiceMute_InsertUser(lVar1);
+      Com_Printf(0xe,0xffffffff82099de0,lVar1);
+    }
+    uVar3 = 1;
+  }
+  return uVar3;
 }
 
 

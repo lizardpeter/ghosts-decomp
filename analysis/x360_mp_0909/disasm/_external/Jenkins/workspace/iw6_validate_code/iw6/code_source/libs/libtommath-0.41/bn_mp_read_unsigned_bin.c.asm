@@ -3,3 +3,45 @@
 ; 082C78220  mp_read_unsigned_bin  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtommath-0.41/bn_mp_read_unsigned_bin.c:20)
   082C78220  7D8802A6             mfspr r12,LR
   082C78224  48006309             bl 0x82c7e52c
+  082C78228  9421FF90             stwu r1,-0x70(r1)
+  082C7822C  81630004             lwz r11,0x4(r3)
+  082C78230  7C7F1B78             or r31,r3,r3
+  082C78234  7C9D2378             or r29,r4,r4
+  082C78238  7CBE2B78             or r30,r5,r5
+  082C7823C  2F0B0002             cmpwi cr6,r11,0x2
+  082C78240  40980014             bge cr6,0x82c78254
+  082C78244  38800002             li r4,0x2
+  082C78248  48001731             bl 0x82c79978
+  082C7824C  2F030000             cmpwi cr6,r3,0x0
+  082C78250  409A0068             bne cr6,0x82c782b8
+LAB_82c78254:
+  082C78254  7FE3FB78             or r3,r31,r31
+  082C78258  48001951             bl 0x82c79ba8
+  082C7825C  2F1E0000             cmpwi cr6,r30,0x0
+  082C78260  4099004C             ble cr6,0x82c782ac
+  082C78264  3BBDFFFF             subi r29,r29,0x1
+LAB_82c78268:
+  082C78268  7FE5FB78             or r5,r31,r31
+  082C7826C  38800008             li r4,0x8
+  082C78270  7FE3FB78             or r3,r31,r31
+  082C78274  3BDEFFFF             subi r30,r30,0x1
+  082C78278  48001801             bl 0x82c79a78
+  082C7827C  2F030000             cmpwi cr6,r3,0x0
+  082C78280  409A0038             bne cr6,0x82c782b8
+  082C78284  815F000C             lwz r10,0xc(r31)
+  082C78288  2F1E0000             cmpwi cr6,r30,0x0
+  082C7828C  8D3D0001             lbzu r9,0x1(r29)
+  082C78290  810A0000             lwz r8,0x0(r10)
+  082C78294  7D274378             or r7,r9,r8
+  082C78298  90EA0000             stw r7,0x0(r10)
+  082C7829C  817F0000             lwz r11,0x0(r31)
+  082C782A0  38CB0001             addi r6,r11,0x1
+  082C782A4  90DF0000             stw r6,0x0(r31)
+  082C782A8  4199FFC0             bgt cr6,0x82c78268
+LAB_82c782ac:
+  082C782AC  7FE3FB78             or r3,r31,r31
+  082C782B0  48001779             bl 0x82c79a28
+  082C782B4  38600000             li r3,0x0
+LAB_82c782b8:
+  082C782B8  38210070             addi r1,r1,0x70
+  082C782BC  480062C0             b 0x82c7e57c

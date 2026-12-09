@@ -45,6 +45,56 @@
 ; 082A54F08  LEAPCORE::CBaseSWFilter::~CBaseSWFilter  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/baseswfilter.cpp:52)
   082A54F08  7D8802A6             mfspr r12,LR
   082A54F0C  480380D1             bl 0x82a8cfdc
+  082A54F10  9421FF90             stwu r1,-0x70(r1)
+  082A54F14  7C7F1B78             or r31,r3,r3
+  082A54F18  3D608224             lis r11,-0x7ddc
+  082A54F1C  3BA30008             addi r29,r3,0x8
+  082A54F20  80630008             lwz r3,0x8(r3)
+  082A54F24  396BEB60             subi r11,r11,0x14a0
+  082A54F28  2B030000             cmplwi cr6,r3,0x0
+  082A54F2C  917F0000             stw r11,0x0(r31)
+  082A54F30  419A0014             beq cr6,0x82a54f44
+  082A54F34  81630000             lwz r11,0x0(r3)
+  082A54F38  816B0024             lwz r11,0x24(r11)
+  082A54F3C  7D6903A6             mtspr CTR,r11
+  082A54F40  4E800421             bctrl
+LAB_82a54f44:
+  082A54F44  817F0030             lwz r11,0x30(r31)
+  082A54F48  2B0B0000             cmplwi cr6,r11,0x0
+  082A54F4C  419A0020             beq cr6,0x82a54f6c
+  082A54F50  3BDF0010             addi r30,r31,0x10
+LAB_82a54f54:
+  082A54F54  7FC3F378             or r3,r30,r30
+  082A54F58  4BFE1571             bl 0x82a364c8
+  082A54F5C  4BFFD385             bl 0x82a522e0
+  082A54F60  817F0030             lwz r11,0x30(r31)
+  082A54F64  2B0B0000             cmplwi cr6,r11,0x0
+  082A54F68  409AFFEC             bne cr6,0x82a54f54
+LAB_82a54f6c:
+  082A54F6C  817F0058             lwz r11,0x58(r31)
+  082A54F70  2B0B0000             cmplwi cr6,r11,0x0
+  082A54F74  419A0020             beq cr6,0x82a54f94
+  082A54F78  3BDF0038             addi r30,r31,0x38
+LAB_82a54f7c:
+  082A54F7C  7FC3F378             or r3,r30,r30
+  082A54F80  4BFE1549             bl 0x82a364c8
+  082A54F84  4BFFD35D             bl 0x82a522e0
+  082A54F88  817F0058             lwz r11,0x58(r31)
+  082A54F8C  2B0B0000             cmplwi cr6,r11,0x0
+  082A54F90  409AFFEC             bne cr6,0x82a54f7c
+LAB_82a54f94:
+  082A54F94  7FA3EB78             or r3,r29,r29
+  082A54F98  4BFFE461             bl 0x82a533f8
+  082A54F9C  387F000C             addi r3,r31,0xc
+  082A54FA0  4BFFE459             bl 0x82a533f8
+  082A54FA4  39600000             li r11,0x0
+  082A54FA8  387F0038             addi r3,r31,0x38
+  082A54FAC  917F0000             stw r11,0x0(r31)
+  082A54FB0  4BFC55E9             bl 0x82a1a598
+  082A54FB4  387F0010             addi r3,r31,0x10
+  082A54FB8  4BFC55E1             bl 0x82a1a598
+  082A54FBC  38210070             addi r1,r1,0x70
+  082A54FC0  4803806C             b 0x82a8d02c
 
 ; 082A54DD0  LEAPCORE::CBaseSWFilter::Initialize  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/baseswfilter.cpp:95)
   082A54DD0  7D8802A6             mfspr r12,LR

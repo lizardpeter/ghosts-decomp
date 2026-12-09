@@ -2,11 +2,62 @@
 
 // 08276C670  SND_GetSndCurveValue  (universal/com_sndalias.cpp:176)
 
-void SND_GetSndCurveValue(void)
+void SND_GetSndCurveValue(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  double extraout_f1;
+  double dVar4;
+  undefined8 uVar5;
+  double dVar6;
+  double dVar7;
+  double dVar8;
+  
   FUN_82a8cfdc();
+  iVar2 = FUN_82a8d438();
+  uVar5 = 0xbff0000000000000;
+  dVar8 = extraout_f1;
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82191888,0xb5,0,0xffffffff82000bdc,0xffffffff8218fee0);
+  }
+  if (iVar2 < 2) {
+    MyAssertHandler(0xffffffff82191888,0xb6,0,0xffffffff8218feb4,0xffffffff8218fecc,iVar2);
+  }
+  dVar6 = 0.0;
+  dVar7 = 1.0;
+  if ((dVar8 < 0.0) || (1.0 < dVar8)) {
+    MyAssertHandler(dVar8,0xffffffff82191888,0xb7,0,0xffffffff8218fe78,0xffffffff8218fe8c,dVar8);
+  }
+  iVar1 = (int)param_2;
+  dVar4 = (double)*(float *)(iVar2 * 8 + iVar1 + -8);
+  if (dVar4 != dVar7) {
+    MyAssertHandler(0xffffffff82191888,0xb8,0,0xffffffff8218fe30,0xffffffff8218fe54,dVar4);
+  }
+  iVar3 = 1;
+  if (1 < iVar2) {
+    do {
+      param_2 = param_2 + 8;
+      if (dVar8 <= (double)*(float *)param_2) {
+        iVar2 = iVar3 * 8 + iVar1;
+        dVar8 = (double)((float)(dVar8 - (double)*(float *)(iVar2 + -8)) /
+                        (float)((double)*(float *)(iVar3 * 8 + iVar1) -
+                               (double)*(float *)(iVar2 + -8)));
+        if ((dVar8 < dVar6) || (dVar7 < dVar8)) {
+          MyAssertHandler(dVar8,0xffffffff82191888,0xc0,0,0xffffffff8218fd88,0xffffffff8218fda0,
+                          dVar8);
+        }
+        FUN_82a8d484((double)(float)((double)(float)((double)*(float *)(iVar2 + 4) -
+                                                    (double)*(float *)(iVar2 + -4)) * dVar8 +
+                                    (double)*(float *)(iVar2 + -4)));
+        return;
+      }
+      iVar3 = iVar3 + 1;
+    } while (iVar3 < iVar2);
+  }
+  FUN_82a8d484(uVar5);
+  return;
 }
 
 
@@ -31,19 +82,19 @@ double SND_GetDistanceCurveFraction(double param_1,double param_2,double param_3
   double dVar1;
   double dVar2;
   
-  dVar2 = 0.0;
-  if (0.0 < (float)(param_1 - param_2)) {
+  dVar2 = (double)(float)(param_1 - param_2);
+  dVar1 = 0.0;
+  if (0.0 < dVar2) {
     if (param_3 <= param_2) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82191888,0xd3,0,0xffffffff82000bdc,0xffffffff821918e0);
     }
-    dVar1 = (double)((float)(param_1 - param_2) / (float)(param_3 - param_2));
-    dVar2 = 1.0;
-    if (dVar1 < 1.0) {
-      dVar2 = dVar1;
+    dVar2 = (double)(float)(dVar2 / (double)(float)(param_3 - param_2));
+    dVar1 = 1.0;
+    if (dVar2 < 1.0) {
+      dVar1 = dVar2;
     }
   }
-  return dVar2;
+  return dVar1;
 }
 
 
@@ -69,27 +120,91 @@ undefined2 Com_GetVolumeFalloffCurve(int param_1,int *param_2)
 
 // 08276C8F0  Com_VolumeFalloffCurveGraphEventCallback  (universal/com_sndalias.cpp:254)
 
-void Com_VolumeFalloffCurveGraphEventCallback(void)
+void Com_VolumeFalloffCurveGraphEventCallback(undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int *piVar1;
+  int iVar2;
+  ulonglong uVar3;
+  int iVar4;
+  undefined1 auStack_2050 [32];
+  char acStack_2030 [8240];
+  
+  piVar1 = (int *)FUN_82a8cfd8();
+  if (piVar1 == (int *)0x0) {
+    MyAssertHandler(0xffffffff82191888,0x104,0,0xffffffff82000bdc,0xffffffff82030cf8);
+  }
+  uVar3 = (ulonglong)(uint)piVar1[6];
+  if (0x3f < uVar3) {
+    MyAssertHandler(0xffffffff82191888,0x106,0,0xffffffff82191920,uVar3,0x40);
+  }
+  if (param_2 == 2) {
+    sprintf(acStack_2030,"Volume Falloff Curve #%02d\nKnot Count: %d\n",uVar3,
+            (ulonglong)*(ushort *)piVar1[1]);
+    iVar4 = 0;
+    if (*(short *)piVar1[1] != 0) {
+      iVar2 = 0;
+      do {
+        Com_sprintf(auStack_2050,0x20,0xffffffff82031230,(double)*(float *)(*piVar1 + iVar2),
+                    (double)((float *)(*piVar1 + iVar2))[1]);
+        I_strncat(acStack_2030,0x2000,auStack_2050);
+        iVar4 = iVar4 + 1;
+        iVar2 = iVar2 + 8;
+      } while (iVar4 < (int)(uint)*(ushort *)piVar1[1]);
+    }
+    Com_Printf(9,0xffffffff82066ba4,acStack_2030);
+  }
+  return;
 }
 
 
 // 08276CA20  Com_GetGraphList  (universal/com_sndalias.cpp:310)
 
-void Com_GetGraphList(void)
+void Com_GetGraphList(undefined8 param_1,uint *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  uint uVar1;
+  int iVar2;
+  int iVar3;
+  char acStack_130 [304];
+  
+  iVar2 = FUN_82a8cfd8();
+  uVar1 = *param_2;
+  if ((int)uVar1 < 0x40) {
+    iVar3 = uVar1 * 0x20;
+    if (**(char **)(iVar2 + 4) != '\0') {
+      sprintf(acStack_130,"Main:1/Snd:6/Volume Falloff Curves/%s:%d",*(char **)(iVar2 + 4),
+              (ulonglong)uVar1);
+      *(uint *)(&DAT_83fab8f4 + iVar3) = uVar1;
+      *(undefined2 *)(&DAT_83fab8e4 + iVar3) = 0x10;
+      *(int *)(&DAT_83fab8dc + iVar3) = iVar2 + 0xc;
+      *(int *)(&DAT_83fab8e0 + iVar3) = iVar2 + 8;
+      *(code **)(&DAT_83fab8ec + iVar3) = Com_VolumeFalloffCurveGraphEventCallback;
+      (&DAT_83fab8f8)[iVar3] = 1;
+      DevGui_AddGraph(acStack_130,&DAT_83fab8dc + iVar3);
+      *param_2 = *param_2 + 1;
+    }
+  }
+  return;
 }
 
 
 // 08276CAC8  Com_InitSoundDevGuiGraphs_FastFile  (universal/com_sndalias.cpp:340)
 
 void Com_InitSoundDevGuiGraphs_FastFile(void)
+
+{
+  undefined4 local_10 [4];
+  
+  local_10[0] = 0;
+  DB_EnumXAssets(10,0xffffffff8276ca20,local_10,0);
+  return;
+}
+
+
+// 08276CB08  Com_InitSoundDevGuiGraphs  (universal/com_sndalias.cpp:350)
+
+void Com_InitSoundDevGuiGraphs(void)
 
 {
   undefined4 local_10 [4];
@@ -108,7 +223,6 @@ longlong Com_GetSpeakerMap(longlong param_1,longlong param_2)
   char cVar1;
   
   if (((int)param_2 != 1) && ((int)param_2 != 2)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82191888,0x1d2,0,0xffffffff82191994,0xffffffff821919b4,param_2);
   }
   cVar1 = SND_IsMultiChannel();
@@ -127,7 +241,6 @@ ulonglong Com_TryFindSoundAlias_FastFile(ulonglong param_1)
   int iVar2;
   
   if ((param_1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82191888,0x29c,0,0xffffffff82000bdc,0xffffffff82000be0);
   }
   uVar1 = DB_FindXAssetHeader(9,param_1,0);
@@ -146,16 +259,15 @@ ulonglong Com_FindSoundAlias_FastFile(ulonglong param_1)
   ulonglong uVar1;
   int iVar2;
   
-  if ((param_1 & 0xffffffff) != 0) {
-    uVar1 = DB_FindXAssetHeader(9,param_1,0);
-    if (((uVar1 & 0xffffffff) == 0) || (iVar2 = DB_IsXAssetDefault(9,param_1), iVar2 != 0)) {
-      Com_PrintError(10,0xffffffff821919ec,param_1);
-      uVar1 = 0;
-    }
-    return uVar1;
+  if ((param_1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82191888,0x2aa,0,0xffffffff82000bdc,0xffffffff82000be0);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff82191888,0x2aa,0,0xffffffff82000bdc,0xffffffff82000be0);
+  uVar1 = DB_FindXAssetHeader(9,param_1,0);
+  if (((uVar1 & 0xffffffff) == 0) || (iVar2 = DB_IsXAssetDefault(9,param_1), iVar2 != 0)) {
+    Com_PrintError(10,0xffffffff821919ec,param_1);
+    uVar1 = 0;
+  }
+  return uVar1;
 }
 
 
@@ -164,18 +276,56 @@ ulonglong Com_FindSoundAlias_FastFile(ulonglong param_1)
 void Load_SndAliasCustom(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int *piVar1;
+  int iVar2;
+  
+  piVar1 = (int *)FUN_82a8cfd8();
+  if (piVar1 == (int *)0x0) {
+    MyAssertHandler(0xffffffff82191888,0x2ca,0,0xffffffff82000bdc,0xffffffff821887f8);
+  }
+  if (*piVar1 != 0) {
+    DAT_82fe72f8 = piVar1;
+    Load_XStringPtr(0);
+    if (*DAT_82fe72f8 == 0) {
+      MyAssertHandler(0xffffffff82191888,0x2d2,0,0xffffffff82000bdc,0xffffffff82191a08);
+    }
+    iVar2 = DB_FindXAssetHeader(9,*(undefined4 *)*DAT_82fe72f8,1);
+    *piVar1 = iVar2;
+  }
+  return;
 }
 
 
 // 08276CDF0  SND_GetAliasOffset  (universal/com_sndalias.cpp:734)
 
-void SND_GetAliasOffset(void)
+longlong SND_GetAliasOffset(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int *piVar2;
+  int iVar3;
+  longlong lVar1;
+  int *piVar4;
+  
+  piVar2 = (int *)FUN_82a8cfd8();
+  if (*piVar2 == 0) {
+    MyAssertHandler(0xffffffff82191888,0x2e3,0,0xffffffff82000bdc,0xffffffff82191a18);
+  }
+  iVar3 = Com_FindSoundAlias_FastFile(*piVar2);
+  if (iVar3 == 0) {
+    MyAssertHandler(0xffffffff82191888,0x2e6,0,0xffffffff82000bdc,0xffffffff820873cc);
+  }
+  lVar1 = 0;
+  piVar4 = *(int **)(iVar3 + 4);
+  if (0 < *(int *)(iVar3 + 8)) {
+    do {
+      if (piVar4 == piVar2) {
+        return lVar1;
+      }
+      lVar1 = lVar1 + 1;
+      piVar4 = piVar4 + 0x22;
+    } while ((int)lVar1 < *(int *)(iVar3 + 8));
+  }
+  return 0;
 }
 
 
@@ -190,7 +340,6 @@ ulonglong SND_GetAliasWithOffset(ulonglong param_1,undefined8 param_2)
   int iVar4;
   
   if ((param_1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82191888,0x2fd,0,0xffffffff82000bdc,0xffffffff82000be0);
   }
   iVar2 = Com_FindSoundAlias_FastFile(param_1);
@@ -218,17 +367,50 @@ ulonglong SND_GetAliasWithOffset(ulonglong param_1,undefined8 param_2)
 
 // 08276CF70  Com_GetSoundFileName  (universal/com_sndalias.cpp:830)
 
-void Com_GetSoundFileName(void)
+void Com_GetSoundFileName(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  char *pcVar1;
+  int iVar2;
+  
+  iVar2 = FUN_82a8cfd4();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff82191888,0x341,0,0xffffffff82000bdc,0xffffffff8202cc40);
+  }
+  if (*(int *)(iVar2 + 0x14) == 0) {
+    MyAssertHandler(0xffffffff82191888,0x342,0,0xffffffff82000bdc,0xffffffff82191a78);
+  }
+  pcVar1 = *(char **)(iVar2 + 0x14);
+  if (*pcVar1 == '\x01') {
+    I_strncpyz(param_2,**(undefined4 **)(pcVar1 + 4));
+  }
+  else {
+    StreamFileNameGetName(pcVar1 + 4,param_2,param_3);
+  }
+  return;
+}
+
+
+// 08276D028  Com_GetSoundAliasSeed  (universal/com_sndalias.cpp:1173)
+
+undefined4 Com_GetSoundAliasSeed(void)
+
+{
+  return DAT_83fac0dc;
+}
+
+
+// 08276D038  Com_SetSoundAliasSeed  (universal/com_sndalias.cpp:1179)
+
+void Com_SetSoundAliasSeed(undefined4 param_1)
+
+{
+  DAT_83fac0dc = param_1;
+  return;
 }
 
 
 // 08276D048  Com_SoundAliasRand  (universal/com_sndalias.cpp:1185)
-
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 ushort Com_SoundAliasRand(void)
 
@@ -236,22 +418,94 @@ ushort Com_SoundAliasRand(void)
   ushort uVar1;
   int iVar2;
   
-  _DAT_83fac0dc = _DAT_83fac0dc * 0x343fd + 0x269ec3;
-  iVar2 = _DAT_83fac0dc;
-  DAT_83fac0dc = (ushort)((uint)_DAT_83fac0dc >> 0x10);
-  uVar1 = DAT_83fac0dc & 0x7fff;
-  _DAT_83fac0dc = iVar2;
+  DAT_83fac0dc = DAT_83fac0dc * 0x343fd + 0x269ec3;
+  iVar2 = DAT_83fac0dc;
+  DAT_83fac0dc._0_2_ = (ushort)((uint)DAT_83fac0dc >> 0x10);
+  uVar1 = DAT_83fac0dc._0_2_ & 0x7fff;
+  DAT_83fac0dc = iVar2;
   return uVar1;
 }
 
 
 // 08276D078  Com_PickSoundAliasFromListInternal  (universal/com_sndalias.cpp:1192)
 
-void Com_PickSoundAliasFromListInternal(void)
+float * Com_PickSoundAliasFromListInternal(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  float fVar1;
+  float fVar2;
+  ushort uVar3;
+  undefined4 *puVar4;
+  int iVar5;
+  int iVar6;
+  int iVar7;
+  int iVar8;
+  float *pfVar9;
+  float *pfVar10;
+  float *pfVar11;
+  float fVar12;
+  
+  puVar4 = (undefined4 *)FUN_82a8cfdc();
+  if (puVar4 != (undefined4 *)0x0) {
+    iVar5 = DB_IsXAssetDefault(9,*puVar4);
+    if (iVar5 == 0) {
+      pfVar9 = (float *)puVar4[1];
+      pfVar11 = pfVar9 + 0x13;
+      fVar1 = *pfVar11;
+      fVar12 = pfVar9[6];
+      iVar6 = 1;
+      iVar5 = 1;
+      pfVar10 = pfVar9 + 6;
+      iVar8 = DAT_83fac0dc;
+      if (puVar4[2] != 1) {
+        do {
+          iVar7 = iVar8 * 0x343fd;
+          fVar1 = pfVar10[0x2f] + fVar1;
+          iVar8 = iVar8 * 0x343fd + 0x269ec3;
+          iVar7 = iVar7 + 0x269ec3;
+          DAT_83fac0dc._0_2_ = (ushort)((uint)iVar7 >> 0x10);
+          if ((float)(DAT_83fac0dc._0_2_ & 0x7fff) * fVar1 < pfVar10[0x2f] * 32768.0) {
+            pfVar9 = pfVar10 + 0x1c;
+          }
+          fVar2 = pfVar10[0x22];
+          if ((int)fVar12 < (int)fVar2) {
+            fVar12 = fVar2;
+          }
+          iVar5 = puVar4[2];
+          iVar6 = iVar6 + 1;
+          pfVar10 = pfVar10 + 0x22;
+          DAT_83fac0dc = iVar7;
+        } while (iVar6 != iVar5);
+      }
+      if ((2 < iVar5) && (fVar12 == pfVar9[6])) {
+        iVar6 = 0;
+        fVar1 = 0.0;
+        iVar8 = DAT_83fac0dc;
+        if (0 < iVar5) {
+          do {
+            if (fVar12 != pfVar11[-0xd]) {
+              fVar1 = *pfVar11 + fVar1;
+              iVar8 = iVar8 * 0x343fd + 0x269ec3;
+              DAT_83fac0dc._0_2_ = (ushort)((uint)iVar8 >> 0x10);
+              uVar3 = DAT_83fac0dc._0_2_ & 0x7fff;
+              DAT_83fac0dc = iVar8;
+              if ((float)uVar3 * fVar1 < *pfVar11 * 32768.0) {
+                pfVar9 = pfVar11 + -0x13;
+              }
+            }
+            iVar6 = iVar6 + 1;
+            pfVar11 = pfVar11 + 0x22;
+          } while (iVar6 < (int)puVar4[2]);
+        }
+      }
+      pfVar9[6] = (float)((int)fVar12 + 1);
+      return pfVar9;
+    }
+    if ((param_2 & 0xff) != 0) {
+      Com_PrintWarning(9,0xffffffff82191a8c,*puVar4);
+    }
+  }
+  return (float *)0x0;
 }
 
 
@@ -261,6 +515,16 @@ void Com_PickSoundAliasFromList(undefined8 param_1)
 
 {
   Com_PickSoundAliasFromListInternal(param_1,1);
+  return;
+}
+
+
+// 08276D230  Com_PickSoundAliasFromListNoError  (universal/com_sndalias.cpp:1262)
+
+void Com_PickSoundAliasFromListNoError(undefined8 param_1)
+
+{
+  Com_PickSoundAliasFromListInternal(param_1,0);
   return;
 }
 

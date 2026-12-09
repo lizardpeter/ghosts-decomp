@@ -6,7 +6,6 @@ void CG_UsedDObjCalcPose(int param_1)
 
 {
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82030810,0x23,0,0xffffffff82000bdc,0xffffffff82024ec8);
   }
   if (*(char *)(DAT_82c7d7e0 + param_1 + 3) == '\0') {
@@ -22,7 +21,6 @@ void CG_CullIn(int param_1)
 
 {
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82030810,0x35,0,0xffffffff82000bdc,0xffffffff82024ec8);
   }
   *(undefined1 *)(DAT_82c7d7e0 + param_1 + 3) = 2;

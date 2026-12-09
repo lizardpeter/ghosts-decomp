@@ -15,11 +15,81 @@ void R_ShutdownDaltonize(void)
 
 // 0822B74F8  R_DaltonizeColor  (gfx_d3d/rb_daltonize.cpp:62)
 
-void R_DaltonizeColor(void)
+void R_DaltonizeColor(undefined8 param_1,int param_2,int param_3,undefined8 param_4,float *param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8d434();
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  float fVar5;
+  float fVar6;
+  int iVar7;
+  float *pfVar8;
+  double extraout_f1;
+  float local_40;
+  float local_3c;
+  float local_38;
+  
+  pfVar8 = (float *)FUN_82a8d434();
+  fVar1 = *pfVar8;
+  fVar2 = pfVar8[1];
+  fVar3 = pfVar8[2];
+  fVar5 = fVar3 * 4.11935 + fVar2 * 43.5161 + fVar1 * 17.8824;
+  fVar4 = fVar3 * 3.86714 + fVar2 * 27.1554 + fVar1 * 3.45565;
+  fVar1 = fVar3 * 1.46709 + fVar2 * 0.184309 + fVar1 * 0.0299566;
+  if (param_2 == 0) {
+    if (param_3 != 0) {
+      local_40 = (float)(&DAT_82b06b7c)[param_3 * 9] * fVar1 +
+                 (float)(&DAT_82b06b78)[param_3 * 9] * fVar4 +
+                 (float)(&DAT_82b06b74)[param_3 * 9] * fVar5;
+      local_3c = (float)(&DAT_82b06b88)[param_3 * 9] * fVar1 +
+                 (float)(&DAT_82b06b84)[param_3 * 9] * fVar4 +
+                 (float)(&DAT_82b06b80)[param_3 * 9] * fVar5;
+      local_38 = (float)(&DAT_82b06b94)[param_3 * 9] * fVar1 +
+                 (float)(&DAT_82b06b90)[param_3 * 9] * fVar4 +
+                 (float)(&DAT_82b06b8c)[param_3 * 9] * fVar5;
+    }
+  }
+  else {
+    iVar7 = param_2 * 0x24;
+    fVar2 = fVar5 - ((float)(&DAT_82b06b7c)[param_2 * 9] * fVar1 +
+                    (float)(&DAT_82b06b78)[param_2 * 9] * fVar4 +
+                    (float)(&DAT_82b06b74)[param_2 * 9] * fVar5);
+    fVar3 = fVar4 - ((float)(&DAT_82b06b88)[param_2 * 9] * fVar1 +
+                    (float)(&DAT_82b06b84)[param_2 * 9] * fVar4 +
+                    fVar5 * (float)(&DAT_82b06b80)[param_2 * 9]);
+    fVar6 = fVar1 - ((float)(&DAT_82b06b94)[param_2 * 9] * fVar1 +
+                    (float)(&DAT_82b06b90)[param_2 * 9] * fVar4 +
+                    (float)(&DAT_82b06b8c)[param_2 * 9] * fVar5);
+    local_40 = (float)((double)(*(float *)(&DAT_82b06bec + iVar7) * fVar6 +
+                               *(float *)(&DAT_82b06be8 + iVar7) * fVar3 +
+                               *(float *)(&DAT_82b06be4 + iVar7) * fVar2) * extraout_f1) + fVar5;
+    local_3c = (float)((double)(*(float *)(&DAT_82b06bf8 + iVar7) * fVar6 +
+                               *(float *)(&DAT_82b06bf4 + iVar7) * fVar3 +
+                               *(float *)(&DAT_82b06bf0 + iVar7) * fVar2) * extraout_f1) + fVar4;
+    fVar1 = (float)((double)(*(float *)(&DAT_82b06c04 + iVar7) * fVar6 +
+                            *(float *)(&DAT_82b06c00 + iVar7) * fVar3 +
+                            *(float *)(&DAT_82b06bfc + iVar7) * fVar2) * extraout_f1) + fVar1;
+    local_38 = fVar1;
+    if (param_3 != 0) {
+      fVar2 = (float)(&DAT_82b06b78)[param_3 * 9] * local_3c;
+      local_38 = (float)(&DAT_82b06b94)[param_3 * 9] * fVar1 +
+                 (float)(&DAT_82b06b90)[param_3 * 9] * local_3c +
+                 (float)(&DAT_82b06b8c)[param_3 * 9] * local_40;
+      local_3c = (float)(&DAT_82b06b88)[param_3 * 9] * fVar1 +
+                 (float)(&DAT_82b06b84)[param_3 * 9] * local_3c +
+                 (float)(&DAT_82b06b80)[param_3 * 9] * local_40;
+      local_40 = (float)(&DAT_82b06b7c)[param_3 * 9] * fVar1 +
+                 fVar2 + (float)(&DAT_82b06b74)[param_3 * 9] * local_40;
+    }
+  }
+  param_5[3] = 1.0;
+  *param_5 = local_38 * 0.116721064 + (local_40 * 0.08094445 - local_3c * 0.13050441);
+  param_5[1] = -(local_38 * 0.11361471 - (local_3c * 0.05401933 - local_40 * 0.010248533));
+  param_5[2] = local_38 * 0.6935114 + (local_3c * -0.0041216146 - local_40 * 0.00036529693);
+  FUN_82a8d480();
+  return;
 }
 
 

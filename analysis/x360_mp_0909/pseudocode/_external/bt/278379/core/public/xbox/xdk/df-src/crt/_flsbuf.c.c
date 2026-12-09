@@ -5,7 +5,88 @@
 int _flsbuf(int _Ch,FILE *_File)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528(_Ch,_File);
+  char *_Buf;
+  uint _FileHandle;
+  int *piVar2;
+  FILE *pFVar3;
+  int iVar4;
+  int iVar5;
+  longlong lVar1;
+  ulonglong uVar6;
+  uint uVar7;
+  undefined *puVar8;
+  longlong lVar9;
+  uint uStack00000014;
+  FILE *_File_00;
+  
+  uVar6 = (ulonglong)(int)_File;
+  uStack00000014 = FUN_82c7e528(_Ch);
+  _File_00 = (FILE *)uVar6;
+  _FileHandle = _fileno(_File_00);
+  uVar7 = _File_00->_flag;
+  if ((uVar7 & 0x82) == 0) {
+    piVar2 = _errno();
+    iVar5 = 9;
+LAB_82c8aa70:
+    *piVar2 = iVar5;
+  }
+  else {
+    if ((uVar7 & 0x40) != 0) {
+      piVar2 = _errno();
+      iVar5 = 0x22;
+      goto LAB_82c8aa70;
+    }
+    if ((uVar7 & 1) != 0) {
+      _File_00->_cnt = 0;
+      if ((uVar7 & 0x10) == 0) goto LAB_82c8aa7c;
+      _File_00->_flag = uVar7 & 0xfffffffe;
+      _File_00->_ptr = _File_00->_base;
+    }
+    uVar7 = _File_00->_flag;
+    iVar5 = 0;
+    _File_00->_cnt = 0;
+    _File_00->_flag = uVar7 & 0xffffffef | 2;
+    if (((uVar7 & 0x10c) == 0) &&
+       (((pFVar3 = __iob_func(),
+         (uVar6 & 0xffffffff) != ((longlong)(int)pFVar3 + 0x20U & 0xffffffff) &&
+         (pFVar3 = __iob_func(),
+         (uVar6 & 0xffffffff) != ((longlong)(int)pFVar3 + 0x40U & 0xffffffff))) ||
+        (iVar4 = _isatty(_FileHandle), iVar4 == 0)))) {
+      _getbuf(_File_00);
+    }
+    if ((_File_00->_flag & 0x108U) == 0) {
+      lVar9 = 1;
+      iVar5 = _write(_FileHandle,&stack0x00000014,1);
+LAB_82c8abf4:
+      if (iVar5 == (int)lVar9) {
+        return uStack00000014 & 0xff;
+      }
+    }
+    else {
+      _Buf = _File_00->_base;
+      lVar9 = ZEXT48(_File_00->_ptr) - ZEXT48(_Buf);
+      _File_00->_cnt = _File_00->_bufsiz + -1;
+      _File_00->_ptr = _Buf + 1;
+      if (0 < lVar9) {
+        iVar5 = _write(_FileHandle,_Buf,(uint)lVar9);
+LAB_82c8abcc:
+        *_File_00->_base = (char)uStack00000014;
+        goto LAB_82c8abf4;
+      }
+      if ((_FileHandle == 0xffffffff) || (_FileHandle == 0xfffffffe)) {
+        puVar8 = &DAT_82e18210;
+      }
+      else {
+        puVar8 = (undefined *)((&DAT_84dbbea0)[(int)_FileHandle >> 5] + (_FileHandle & 0x1f) * 0x48)
+        ;
+      }
+      if (((puVar8[4] & 0x20) == 0) || (lVar1 = _lseeki64(_FileHandle,0,2), lVar1 != -1))
+      goto LAB_82c8abcc;
+    }
+  }
+  uVar7 = _File_00->_flag;
+LAB_82c8aa7c:
+  _File_00->_flag = uVar7 | 0x20;
+  return -1;
 }
 

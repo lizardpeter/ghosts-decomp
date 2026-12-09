@@ -25,11 +25,32 @@ void bdLogSubscriber___bdLogSubscriber(undefined4 *param_1)
 
 // 082A7E680  bdLogSubscriber::addChannel  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdPlatform/bdPlatformLog/bdPlatformLog.cpp:45)
 
-void bdLogSubscriber__addChannel(void)
+longlong bdLogSubscriber__addChannel(undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar1;
+  char cVar2;
+  uint uVar3;
+  int *piVar4;
+  longlong lVar5;
+  
+  iVar1 = FUN_82a8cfdc();
+  lVar5 = 0;
+  uVar3 = 0;
+  piVar4 = (int *)(iVar1 + 0x10);
+  do {
+    if (4 < uVar3) break;
+    if (*piVar4 == 0) {
+      lVar5 = 1;
+      *piVar4 = param_2;
+    }
+    uVar3 = uVar3 + 1;
+    piVar4 = piVar4 + 1;
+  } while (lVar5 == 0);
+  if ((lVar5 != 0) && (cVar2 = bdLinkable__find(DAT_84844c0c,iVar1), cVar2 == '\0')) {
+    bdLinkable__link(iVar1,0xffffffff84844c0c);
+  }
+  return lVar5;
 }
 
 

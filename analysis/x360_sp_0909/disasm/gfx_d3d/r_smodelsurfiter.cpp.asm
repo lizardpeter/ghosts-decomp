@@ -3,3 +3,84 @@
 ; 08292A1A8  GfxSModelSurfIter::SkipToNextDrawGroup  (gfx_d3d/r_smodelsurfiter.cpp:9)
   08292A1A8  7D8802A6             mfspr r12,LR
   08292A1AC  48162E25             bl 0x82a8cfd0
+  08292A1B0  9421FF70             stwu r1,-0x90(r1)
+  08292A1B4  81630004             lwz r11,0x4(r3)
+  08292A1B8  7C7E1B78             or r30,r3,r3
+  08292A1BC  81410050             lwz r10,0x50(r1)
+  08292A1C0  A10B0000             lhz r8,0x0(r11)
+  08292A1C4  892B0002             lbz r9,0x2(r11)
+  08292A1C8  510A909A             rlwimi r10,r8,0x12,0x2,0xd
+  08292A1CC  2B0900FF             cmplwi cr6,r9,0xff
+  08292A1D0  554A00BE             rlwinm r10,r10,0x0,0x2,0x1f
+  08292A1D4  409A0014             bne cr6,0x8292a1e8
+  08292A1D8  890B0003             lbz r8,0x3(r11)
+  08292A1DC  2B0800FF             cmplwi cr6,r8,0xff
+  08292A1E0  39000001             li r8,0x1
+  08292A1E4  419A0008             beq cr6,0x8292a1ec
+LAB_8292a1e8:
+  08292A1E8  39000000             li r8,0x0
+LAB_8292a1ec:
+  08292A1EC  510A83DE             rlwimi r10,r8,0x10,0xf,0xf
+  08292A1F0  83E10050             lwz r31,0x50(r1)
+  08292A1F4  554803DE             rlwinm r8,r10,0x0,0xf,0xf
+  08292A1F8  5547001E             rlwinm r7,r10,0x0,0x0,0xf
+  08292A1FC  30C8FFFF             subic r6,r8,0x1
+  08292A200  54E703DA             rlwinm r7,r7,0x0,0xf,0xd
+  08292A204  7C852910             subfe r4,r5,r5
+  08292A208  3D00821E             lis r8,-0x7de2
+  08292A20C  7C834838             and r3,r4,r9
+  08292A210  3D208200             lis r9,-0x7e00
+  08292A214  546A442E             rlwinm r10,r3,0x8,0x10,0x17
+  08292A218  3B890BDC             addi r28,r9,0xbdc
+  08292A21C  7D5A3B78             or r26,r10,r7
+  08292A220  3D40821E             lis r10,-0x7de2
+  08292A224  3B685E30             addi r27,r8,0x5e30
+  08292A228  3BAA5DD0             addi r29,r10,0x5dd0
+LAB_8292a22c:
+  08292A22C  A14B0000             lhz r10,0x0(r11)
+  08292A230  813E0008             lwz r9,0x8(r30)
+  08292A234  554AA33E             rlwinm r10,r10,0x14,0xc,0x1f
+  08292A238  390A0003             addi r8,r10,0x3
+  08292A23C  550A083C             rlwinm r10,r8,0x1,0x0,0x1e
+  08292A240  7D6A5A14             add r11,r10,r11
+  08292A244  917E0004             stw r11,0x4(r30)
+  08292A248  7F0B4840             cmplw cr6,r11,r9
+  08292A24C  4099001C             ble cr6,0x8292a268
+  08292A250  7F67DB78             or r7,r27,r27
+  08292A254  7F86E378             or r6,r28,r28
+  08292A258  7FA3EB78             or r3,r29,r29
+  08292A25C  38A00000             li r5,0x0
+  08292A260  388000C8             li r4,0xc8
+  08292A264  4BE26EA5             bl 0x82751108
+LAB_8292a268:
+  08292A268  817E0004             lwz r11,0x4(r30)
+  08292A26C  815E0008             lwz r10,0x8(r30)
+  08292A270  7F0B5040             cmplw cr6,r11,r10
+  08292A274  419A005C             beq cr6,0x8292a2d0
+  08292A278  A14B0000             lhz r10,0x0(r11)
+  08292A27C  890B0002             lbz r8,0x2(r11)
+  08292A280  515F909A             rlwimi r31,r10,0x12,0x2,0xd
+  08292A284  2B0800FF             cmplwi cr6,r8,0xff
+  08292A288  57EA00BE             rlwinm r10,r31,0x0,0x2,0x1f
+  08292A28C  409A0014             bne cr6,0x8292a2a0
+  08292A290  892B0003             lbz r9,0x3(r11)
+  08292A294  2B0900FF             cmplwi cr6,r9,0xff
+  08292A298  39200001             li r9,0x1
+  08292A29C  419A0008             beq cr6,0x8292a2a4
+LAB_8292a2a0:
+  08292A2A0  39200000             li r9,0x0
+LAB_8292a2a4:
+  08292A2A4  512A83DE             rlwimi r10,r9,0x10,0xf,0xf
+  08292A2A8  554903DE             rlwinm r9,r10,0x0,0xf,0xf
+  08292A2AC  5547001E             rlwinm r7,r10,0x0,0x0,0xf
+  08292A2B0  30C9FFFF             subic r6,r9,0x1
+  08292A2B4  54E703DA             rlwinm r7,r7,0x0,0xf,0xd
+  08292A2B8  7C852910             subfe r4,r5,r5
+  08292A2BC  7C834038             and r3,r4,r8
+  08292A2C0  546A442E             rlwinm r10,r3,0x8,0x10,0x17
+  08292A2C4  7D5F3B78             or r31,r10,r7
+  08292A2C8  7F1FD040             cmplw cr6,r31,r26
+  08292A2CC  419AFF60             beq cr6,0x8292a22c
+LAB_8292a2d0:
+  08292A2D0  38210090             addi r1,r1,0x90
+  08292A2D4  48162D4C             b 0x82a8d020

@@ -38,8 +38,145 @@ void * R_ReactiveMotion_ToggleFrame(void)
 void R_ReactiveMotion_UpdateExplosions(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  uint uVar1;
+  uint uVar2;
+  float *pfVar3;
+  double dVar4;
+  double dVar5;
+  double _X;
+  double dVar6;
+  double dVar7;
+  
   FUN_82a8cfd8();
+  dVar5 = (double)FUN_82a8d438();
+  uVar2 = 0;
+  if (DAT_82c19f84 != 0) {
+    pfVar3 = (float *)&DAT_82c19f48;
+    dVar6 = 0.0;
+    dVar7 = 1.0;
+    uVar1 = DAT_82c19f84;
+    do {
+      dVar4 = (double)((float)(dVar5 - (double)pfVar3[-1]) / *pfVar3);
+      if ((dVar7 < dVar4) || (dVar4 < dVar6)) {
+        if (2 - uVar2 != 0) {
+          memmove(pfVar3 + -6,pfVar3 + 1,(2 - uVar2) * 0x1c);
+          uVar1 = DAT_82c19f84;
+        }
+        uVar1 = uVar1 - 1;
+        DAT_82c19f84 = uVar1;
+      }
+      else {
+        _X = (double)(float)(dVar7 - dVar4);
+        dVar4 = sin(_X);
+        uVar1 = DAT_82c19f84;
+        pfVar3[-2] = (float)((double)pfVar3[-3] * _X + (double)((float)dVar4 * 40.0));
+      }
+      uVar2 = uVar2 + 1;
+      pfVar3 = pfVar3 + 7;
+    } while (uVar2 < uVar1);
+  }
+  FUN_82a8d484();
+  return;
+}
+
+
+// 08232EBD8  R_ReactiveMotion_ExplosionEvent  (gfx_d3d/r_reactive_motion.cpp:158)
+
+void R_ReactiveMotion_ExplosionEvent
+               (double param_1,undefined4 *param_2,undefined8 param_3,int param_4)
+
+{
+  undefined4 uVar1;
+  int iVar2;
+  uint uVar3;
+  double dVar4;
+  
+  uVar3 = DAT_82c19f84;
+  if (DAT_82c19f84 < 3) {
+    (&DAT_82c19f30)[DAT_82c19f84 * 7] = *param_2;
+    iVar2 = DAT_82c19f84 * 7;
+    DAT_82c19f84 = DAT_82c19f84 + 1;
+    (&DAT_82c19f34)[iVar2] = param_2[1];
+    uVar1 = param_2[2];
+    (&DAT_82c19f3c)[uVar3 * 7] = (float)param_1;
+    (&DAT_82c19f38)[uVar3 * 7] = uVar1;
+    dVar4 = fmod((double)(float)((double)(longlong)param_4 * 0.001),43200.0);
+    (&DAT_82c19f44)[uVar3 * 7] = (float)dVar4;
+    (&DAT_82c19f48)[uVar3 * 7] = 0x3fd9999a;
+    (&DAT_82c19f40)[uVar3 * 7] = 0;
+  }
+  return;
+}
+
+
+// 08232EBA8  CompareReactiveMotionSpheres  (gfx_d3d/r_reactive_motion.cpp:176)
+
+undefined8 CompareReactiveMotionSpheres(int param_1,int param_2)
+
+{
+  if (*(float *)(param_1 + 0x20) < *(float *)(param_2 + 0x20)) {
+    return 0xffffffffffffffff;
+  }
+  if (*(float *)(param_2 + 0x20) < *(float *)(param_1 + 0x20)) {
+    return 1;
+  }
+  return 0;
+}
+
+
+// 08232EC88  R_ReactiveMotion_SortEffectors  (gfx_d3d/r_reactive_motion.cpp:194)
+
+void R_ReactiveMotion_SortEffectors(float *param_1)
+
+{
+  float *pfVar1;
+  float *pfVar2;
+  float *pfVar3;
+  size_t _NumOfElements;
+  uint uVar4;
+  int iVar5;
+  float *pfVar6;
+  
+  _NumOfElements = DAT_82c19f88;
+  uVar4 = 0;
+  if (3 < (int)DAT_82c19f88) {
+    pfVar6 = (float *)0x82c19980;
+    do {
+      uVar4 = uVar4 + 4;
+      pfVar6[0xc] = (param_1[1] - pfVar6[5]) * (param_1[1] - pfVar6[5]) +
+                    (*param_1 - pfVar6[4]) * (*param_1 - pfVar6[4]) +
+                    (param_1[2] - pfVar6[6]) * (param_1[2] - pfVar6[6]);
+      pfVar6[0x18] = (param_1[1] - pfVar6[0x11]) * (param_1[1] - pfVar6[0x11]) +
+                     (*param_1 - pfVar6[0x10]) * (*param_1 - pfVar6[0x10]) +
+                     (param_1[2] - pfVar6[0x12]) * (param_1[2] - pfVar6[0x12]);
+      pfVar6[0x24] = (param_1[1] - pfVar6[0x1d]) * (param_1[1] - pfVar6[0x1d]) +
+                     (*param_1 - pfVar6[0x1c]) * (*param_1 - pfVar6[0x1c]) +
+                     (param_1[2] - pfVar6[0x1e]) * (param_1[2] - pfVar6[0x1e]);
+      pfVar1 = pfVar6 + 0x28;
+      pfVar2 = pfVar6 + 0x29;
+      pfVar3 = pfVar6 + 0x2a;
+      pfVar6 = pfVar6 + 0x30;
+      *pfVar6 = (param_1[1] - *pfVar2) * (param_1[1] - *pfVar2) +
+                (*param_1 - *pfVar1) * (*param_1 - *pfVar1) +
+                (param_1[2] - *pfVar3) * (param_1[2] - *pfVar3);
+    } while (uVar4 < _NumOfElements - 3);
+  }
+  if (uVar4 < _NumOfElements) {
+    iVar5 = _NumOfElements - uVar4;
+    pfVar6 = (float *)(uVar4 * 0x30 + -0x7d3e6680);
+    do {
+      pfVar1 = pfVar6 + 6;
+      pfVar2 = pfVar6 + 4;
+      pfVar3 = pfVar6 + 5;
+      pfVar6 = pfVar6 + 0xc;
+      *pfVar6 = (param_1[1] - *pfVar3) * (param_1[1] - *pfVar3) +
+                (*param_1 - *pfVar2) * (*param_1 - *pfVar2) +
+                (param_1[2] - *pfVar1) * (param_1[2] - *pfVar1);
+      iVar5 = iVar5 + -1;
+    } while (iVar5 != 0);
+  }
+  qsort(&DAT_82c19990,_NumOfElements,0x30,CompareReactiveMotionSpheres);
+  return;
 }
 
 
@@ -53,21 +190,25 @@ void R_ReactiveMotion_AddEffector(undefined4 *param_1,float *param_2,undefined4 
   float fVar3;
   float fVar4;
   int iVar5;
-  int iVar6;
+  uint uVar6;
   int iVar7;
+  int iVar8;
+  int iVar9;
   
-  iVar6 = DAT_84521f48;
-  iVar5 = DAT_84521f44;
+  iVar8 = DAT_84521f48;
+  iVar7 = DAT_84521f44;
+  uVar6 = DAT_82c19f88;
   if (DAT_82c19f88 < 0x1e) {
-    iVar7 = DAT_82c19f88 * 0x30;
+    iVar9 = DAT_82c19f88 * 0x30;
+    (&DAT_82c19990)[DAT_82c19f88 * 0xc] = *param_1;
+    iVar5 = DAT_82c19f88 * 0xc;
     DAT_82c19f88 = DAT_82c19f88 + 1;
-    *(undefined4 *)(&DAT_82c19990 + iVar7) = *param_1;
-    *(undefined4 *)(&DAT_82c19994 + iVar7) = param_1[1];
+    (&DAT_82c19994)[iVar5] = param_1[1];
     fVar1 = (float)param_1[2];
-    *(float *)(&DAT_82c19998 + iVar7) = fVar1;
-    fVar2 = *(float *)(iVar6 + 0x10);
-    *(float *)(&DAT_82c19998 + iVar7) = fVar1 + fVar2;
-    *(float *)(&DAT_82c1999c + iVar7) = fVar2;
+    (&DAT_82c19998)[uVar6 * 0xc] = fVar1;
+    fVar2 = *(float *)(iVar8 + 0x10);
+    (&DAT_82c19998)[uVar6 * 0xc] = fVar1 + fVar2;
+    (&DAT_82c1999c)[uVar6 * 0xc] = fVar2;
     fVar1 = *param_2;
     fVar2 = param_2[1];
     fVar4 = SQRT(fVar1 * fVar1 + fVar2 * fVar2);
@@ -76,28 +217,419 @@ void R_ReactiveMotion_AddEffector(undefined4 *param_1,float *param_2,undefined4 
       fVar3 = fVar4;
     }
     fVar3 = 1.0 / fVar3;
-    *(float *)(&DAT_82c199a0 + iVar7) = fVar3 * fVar1;
-    *(float *)(&DAT_82c199a4 + iVar7) = fVar3 * fVar2;
-    *(float *)(&DAT_82c199a8 + iVar7) = fVar3 * 0.0;
-    *(float *)(&DAT_82c199ac + iVar7) = fVar4;
-    fVar1 = *(float *)(iVar5 + 0x10);
+    (&DAT_82c199a0)[uVar6 * 0xc] = fVar3 * fVar1;
+    (&DAT_82c199a4)[uVar6 * 0xc] = fVar3 * fVar2;
+    (&DAT_82c199a8)[uVar6 * 0xc] = fVar3 * 0.0;
+    (&DAT_82c199ac)[uVar6 * 0xc] = fVar4;
+    fVar1 = *(float *)(iVar7 + 0x10);
     if (fVar1 - fVar4 < 0.0) {
       fVar4 = fVar1;
     }
-    *(undefined4 *)(&DAT_82c199b4 + iVar7) = param_3;
-    *(float *)(&DAT_82c199ac + iVar7) = fVar4 / fVar1;
+    *(undefined4 *)(&DAT_82c199b4 + iVar9) = param_3;
+    (&DAT_82c199ac)[uVar6 * 0xc] = fVar4 / fVar1;
   }
+  return;
+}
+
+
+// 08232EED0  R_ReactiveMotion_AddWindTunnel  (gfx_d3d/r_reactive_motion.cpp:240)
+
+void R_ReactiveMotion_AddWindTunnel(undefined4 *param_1)
+
+{
+  undefined4 uVar1;
+  undefined4 uVar2;
+  int iVar3;
+  
+  if (0x1d < DAT_82c19f8c) {
+    return;
+  }
+  iVar3 = DAT_82c19f8c * 0x20;
+  DAT_82c19f8c = DAT_82c19f8c + 1;
+  uVar1 = *(undefined4 *)(DAT_84521f30 + 0x10);
+  uVar2 = *(undefined4 *)(DAT_84521f2c + 0x10);
+  *(undefined4 *)(&DAT_82c195d0 + iVar3) = *param_1;
+  *(undefined4 *)(&DAT_82c195d4 + iVar3) = param_1[1];
+  *(undefined4 *)(&DAT_82c195d8 + iVar3) = param_1[2];
+  *(undefined4 *)(&DAT_82c195e0 + iVar3) = uVar2;
+  *(undefined4 *)(&DAT_82c195e4 + iVar3) = uVar2;
+  *(undefined4 *)(&DAT_82c195e8 + iVar3) = uVar2;
+  *(undefined4 *)(&DAT_82c195ec + iVar3) = uVar2;
+  *(undefined4 *)(&DAT_82c195dc + iVar3) = uVar1;
+  return;
+}
+
+
+// 08232EF40  R_DebugCircle  (gfx_d3d/r_reactive_motion.cpp:261)
+
+void R_DebugCircle(undefined8 param_1,undefined8 param_2,float *param_3,undefined8 param_4)
+
+{
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  float *pfVar4;
+  float *pfVar5;
+  uint uVar6;
+  undefined1 *puVar7;
+  float *pfVar8;
+  double extraout_f1;
+  double dVar9;
+  double _X;
+  double dVar10;
+  double dVar11;
+  double dVar12;
+  double dVar13;
+  double dVar14;
+  double dVar15;
+  undefined8 local_150;
+  float local_148;
+  float local_140;
+  float local_13c;
+  float local_138;
+  float local_130;
+  float local_12c;
+  float local_128;
+  float fStack_124;
+  undefined1 local_120 [288];
+  
+  FUN_82a8cfd8();
+  pfVar5 = (float *)FUN_82a8d430();
+  local_13c = param_3[1];
+  local_140 = *param_3;
+  fVar1 = param_3[2];
+  fVar2 = SQRT(fVar1 * fVar1 + local_140 * local_140 + local_13c * local_13c);
+  local_138 = 1.0;
+  if (-fVar2 < 0.0) {
+    local_138 = fVar2;
+  }
+  local_138 = 1.0 / local_138;
+  local_140 = local_140 * local_138;
+  local_13c = local_138 * local_13c;
+  local_138 = local_138 * fVar1;
+  dVar15 = extraout_f1;
+  PerpendicularVector(&local_140,&local_130);
+  Vec3Cross(&local_140,&local_130,&local_150);
+  uVar6 = 0;
+  pfVar8 = &fStack_124;
+  dVar14 = 0.39269909262657166;
+  dVar13 = (double)local_148;
+  dVar12 = (double)local_150._4_4_;
+  dVar11 = (double)local_150._0_4_;
+  do {
+    local_150 = (ulonglong)uVar6;
+    _X = (double)(float)((double)local_150 * dVar14);
+    dVar9 = sin(_X);
+    dVar10 = (double)(float)((double)(float)dVar9 * dVar15);
+    dVar9 = cos(_X);
+    fVar1 = (float)(dVar11 * dVar10 + (double)*pfVar5);
+    fVar2 = pfVar5[1];
+    fVar3 = pfVar5[2];
+    pfVar8[1] = fVar1;
+    uVar6 = uVar6 + 1;
+    pfVar8[2] = (float)(dVar12 * dVar10 + (double)fVar2);
+    pfVar8[3] = (float)(dVar13 * dVar10 + (double)fVar3);
+    fVar2 = (float)((double)(float)dVar9 * dVar15);
+    pfVar8[1] = local_130 * fVar2 + fVar1;
+    pfVar8[2] = local_12c * fVar2 + pfVar8[2];
+    pfVar4 = pfVar8 + 3;
+    pfVar8 = pfVar8 + 3;
+    *pfVar8 = local_128 * fVar2 + *pfVar4;
+  } while (uVar6 < 0x10);
+  uVar6 = 0;
+  puVar7 = local_120;
+  do {
+    uVar6 = uVar6 + 1;
+    R_AddDebugLine((ulonglong)DAT_845dfd34 + 0x1934,puVar7,
+                   local_120 + ((uVar6 & 0xf) + (uVar6 & 0xf) * 2) * 4,param_4);
+    puVar7 = puVar7 + 0xc;
+  } while (uVar6 < 0x10);
+  FUN_82a8d47c();
   return;
 }
 
 
 // 08232F0E0  R_ReactiveMotion_Update  (gfx_d3d/r_reactive_motion.cpp:296)
 
-void R_ReactiveMotion_Update(void)
+void R_ReactiveMotion_Update(undefined8 param_1,double param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
+  float fVar1;
+  float fVar2;
+  undefined4 uVar3;
+  undefined4 uVar4;
+  undefined4 uVar5;
+  undefined4 uVar6;
+  undefined4 uVar7;
+  undefined4 uVar8;
+  undefined4 *puVar9;
+  void *pvVar10;
+  longlong in_r6;
+  uint uVar11;
+  undefined4 *puVar12;
+  undefined4 *puVar13;
+  uint uVar14;
+  int iVar15;
+  uint uVar16;
+  int iVar17;
+  double dVar18;
+  double dVar19;
+  double dVar20;
+  double dVar21;
+  double dVar22;
+  
   FUN_82a8cfd8();
+  FUN_82a8d434();
+  iVar15 = (int)in_r6;
+  dVar22 = (double)*(float *)(iVar15 + 0x18);
+  dVar20 = (double)*(float *)(iVar15 + 0x1c);
+  dVar21 = (double)(*(float *)(iVar15 + 0x20) + *(float *)(DAT_84521f4c + 0x10));
+  R_ReactiveMotion_UpdateExplosions();
+  fVar2 = *(float *)(DAT_84521f64 + 0x10);
+  dVar19 = (double)SQRT(*(float *)(DAT_84521f64 + 0x18) * *(float *)(DAT_84521f64 + 0x18) +
+                        fVar2 * fVar2 +
+                        *(float *)(DAT_84521f64 + 0x14) * *(float *)(DAT_84521f64 + 0x14));
+  dVar18 = 1.0;
+  if (-dVar19 < 0.0) {
+    dVar18 = dVar19;
+  }
+  fVar1 = (float)(1.0 / dVar18);
+  DAT_82c193a0 = fVar2 * fVar1;
+  DAT_82c193a4 = *(float *)(DAT_84521f64 + 0x14) * fVar1;
+  DAT_82c193a8 = *(float *)(DAT_84521f64 + 0x18) * fVar1;
+  DAT_82c193ac = *(undefined4 *)(DAT_84521f60 + 0x10);
+  DAT_82c193b0 = *(undefined4 *)(DAT_84521f5c + 0x10);
+  DAT_82c193b4 = *(undefined4 *)(DAT_84521f58 + 0x10);
+  dVar18 = fmod((double)(float)((double)*(float *)(DAT_84521f54 + 0x10) * param_2 +
+                               (double)DAT_82c193b8),43200.0);
+  DAT_82c193b8 = (float)dVar18;
+  DAT_82c193bc = *(undefined4 *)(DAT_84521f40 + 0x10);
+  DAT_82c193c0 = *(undefined4 *)(DAT_84521f3c + 0x10);
+  R_ReactiveMotion_SortEffectors(in_r6 + 0x18);
+  uVar16 = DAT_82c19f84;
+  DAT_82c193d0 = (float)dVar22;
+  DAT_82c193d4 = (float)dVar20;
+  DAT_82c193d8 = (float)dVar21;
+  DAT_82c193c8 = 1;
+  uVar11 = 0;
+  DAT_82c193dc = *(undefined4 *)(DAT_84521f50 + 0x10);
+  DAT_82c193e0 = 0;
+  DAT_82c193e4 = 0;
+  DAT_82c193e8 = 0;
+  DAT_82c193ec = 0;
+  if (3 < (int)DAT_82c19f84) {
+    puVar13 = (undefined4 *)0x82c19f24;
+    puVar12 = &DAT_82c193f0;
+    uVar14 = DAT_82c193c8;
+    do {
+      DAT_82c193c8 = uVar14;
+      if (0xe < uVar14) goto LAB_8232f3e8;
+      uVar3 = puVar13[4];
+      DAT_82c193c8 = uVar14 + 1;
+      uVar4 = puVar13[5];
+      uVar5 = puVar13[7];
+      *puVar12 = puVar13[3];
+      puVar12[1] = uVar3;
+      puVar12[2] = uVar4;
+      puVar12[3] = uVar5;
+      puVar12[4] = 0;
+      puVar12[5] = 0;
+      puVar12[6] = 0;
+      puVar12[7] = 0;
+      if (0xe < DAT_82c193c8) goto LAB_8232f3e8;
+      uVar3 = puVar13[0xb];
+      DAT_82c193c8 = uVar14 + 2;
+      uVar4 = puVar13[0xc];
+      uVar5 = puVar13[0xe];
+      puVar12[8] = puVar13[10];
+      puVar12[9] = uVar3;
+      puVar12[10] = uVar4;
+      puVar12[0xb] = uVar5;
+      puVar12[0xc] = 0;
+      puVar12[0xd] = 0;
+      puVar12[0xe] = 0;
+      puVar12[0xf] = 0;
+      if (0xe < DAT_82c193c8) goto LAB_8232f3e8;
+      DAT_82c193c8 = uVar14 + 3;
+      puVar12[0x10] = puVar13[0x11];
+      puVar12[0x11] = puVar13[0x12];
+      puVar12[0x12] = puVar13[0x13];
+      puVar12[0x13] = puVar13[0x15];
+      puVar12[0x14] = 0;
+      puVar12[0x15] = 0;
+      puVar12[0x16] = 0;
+      puVar12[0x17] = 0;
+      if (0xe < DAT_82c193c8) goto LAB_8232f3e8;
+      uVar11 = uVar11 + 4;
+      puVar12[0x18] = puVar13[0x18];
+      DAT_82c193c8 = uVar14 + 4;
+      puVar12[0x19] = puVar13[0x19];
+      puVar12[0x1a] = puVar13[0x1a];
+      puVar13 = puVar13 + 0x1c;
+      puVar12[0x1b] = *puVar13;
+      puVar12[0x1c] = 0;
+      puVar12[0x1d] = 0;
+      puVar12[0x1e] = 0;
+      puVar12[0x1f] = 0;
+      puVar12 = puVar12 + 0x20;
+      uVar14 = DAT_82c193c8;
+    } while (uVar11 < uVar16 - 3);
+  }
+  if (uVar11 < uVar16) {
+    puVar13 = (undefined4 *)(uVar11 * 0x1c + -0x7d3e60dc);
+    iVar15 = uVar11 - DAT_82c193c8;
+    puVar12 = &DAT_82c193d0 + DAT_82c193c8 * 8;
+    do {
+      if (0xe < DAT_82c193c8) break;
+      puVar9 = puVar13 + 3;
+      DAT_82c193c8 = DAT_82c193c8 + 1;
+      uVar3 = puVar13[4];
+      uVar4 = puVar13[5];
+      puVar13 = puVar13 + 7;
+      uVar5 = *puVar13;
+      *puVar12 = *puVar9;
+      puVar12[1] = uVar3;
+      puVar12[2] = uVar4;
+      puVar12[3] = uVar5;
+      puVar12[4] = 0;
+      puVar12[5] = 0;
+      puVar12[6] = 0;
+      puVar12[7] = 0;
+      puVar12 = puVar12 + 8;
+    } while (iVar15 + DAT_82c193c8 < uVar16);
+  }
+LAB_8232f3e8:
+  uVar16 = DAT_82c19f88;
+  uVar11 = 0;
+  if (3 < (int)DAT_82c19f88) {
+    puVar13 = (undefined4 *)0x82c1997c;
+    uVar14 = DAT_82c193c8;
+    puVar12 = &DAT_82c193d0 + DAT_82c193c8 * 8;
+    do {
+      DAT_82c193c8 = uVar14;
+      if (0xe < uVar14) goto LAB_8232f5f8;
+      uVar3 = puVar13[6];
+      DAT_82c193c8 = uVar14 + 1;
+      uVar4 = puVar13[7];
+      uVar5 = puVar13[8];
+      uVar6 = puVar13[9];
+      *puVar12 = puVar13[5];
+      puVar12[1] = uVar3;
+      puVar12[2] = uVar4;
+      puVar12[3] = uVar5;
+      uVar3 = puVar13[10];
+      puVar12[4] = uVar6;
+      uVar4 = puVar13[0xb];
+      puVar12[5] = uVar3;
+      uVar3 = puVar13[0xc];
+      puVar12[6] = uVar4;
+      puVar12[7] = uVar3;
+      if (0xe < DAT_82c193c8) goto LAB_8232f5f8;
+      uVar3 = puVar13[0x12];
+      DAT_82c193c8 = uVar14 + 2;
+      uVar4 = puVar13[0x13];
+      uVar5 = puVar13[0x14];
+      uVar6 = puVar13[0x15];
+      puVar12[8] = puVar13[0x11];
+      puVar12[9] = uVar3;
+      puVar12[10] = uVar4;
+      puVar12[0xb] = uVar5;
+      uVar3 = puVar13[0x16];
+      puVar12[0xc] = uVar6;
+      uVar4 = puVar13[0x17];
+      puVar12[0xd] = uVar3;
+      uVar3 = puVar13[0x18];
+      puVar12[0xe] = uVar4;
+      puVar12[0xf] = uVar3;
+      if (0xe < DAT_82c193c8) goto LAB_8232f5f8;
+      DAT_82c193c8 = uVar14 + 3;
+      puVar12[0x10] = puVar13[0x1d];
+      puVar12[0x11] = puVar13[0x1e];
+      puVar12[0x12] = puVar13[0x1f];
+      uVar3 = puVar13[0x21];
+      puVar12[0x13] = puVar13[0x20];
+      uVar4 = puVar13[0x22];
+      puVar12[0x14] = uVar3;
+      uVar3 = puVar13[0x23];
+      puVar12[0x15] = uVar4;
+      uVar4 = puVar13[0x24];
+      puVar12[0x16] = uVar3;
+      puVar12[0x17] = uVar4;
+      if (0xe < DAT_82c193c8) goto LAB_8232f5f8;
+      uVar11 = uVar11 + 4;
+      puVar12[0x18] = puVar13[0x29];
+      DAT_82c193c8 = uVar14 + 4;
+      puVar12[0x19] = puVar13[0x2a];
+      uVar3 = puVar13[0x2c];
+      puVar12[0x1a] = puVar13[0x2b];
+      uVar4 = puVar13[0x2d];
+      puVar12[0x1b] = uVar3;
+      uVar3 = puVar13[0x2e];
+      puVar12[0x1c] = uVar4;
+      uVar4 = puVar13[0x2f];
+      puVar12[0x1d] = uVar3;
+      puVar13 = puVar13 + 0x30;
+      uVar3 = *puVar13;
+      puVar12[0x1e] = uVar4;
+      puVar12[0x1f] = uVar3;
+      uVar14 = DAT_82c193c8;
+      puVar12 = puVar12 + 0x20;
+    } while (uVar11 < uVar16 - 3);
+  }
+  if (uVar11 < uVar16) {
+    puVar13 = (undefined4 *)(uVar11 * 0x30 + -0x7d3e6684);
+    iVar15 = uVar11 - DAT_82c193c8;
+    puVar12 = &DAT_82c193d0 + DAT_82c193c8 * 8;
+    do {
+      if (0xe < DAT_82c193c8) break;
+      DAT_82c193c8 = DAT_82c193c8 + 1;
+      uVar3 = puVar13[6];
+      uVar4 = puVar13[7];
+      uVar5 = puVar13[8];
+      uVar6 = puVar13[9];
+      uVar7 = puVar13[10];
+      uVar8 = puVar13[0xb];
+      *puVar12 = puVar13[5];
+      puVar12[1] = uVar3;
+      puVar12[2] = uVar4;
+      puVar12[3] = uVar5;
+      puVar13 = puVar13 + 0xc;
+      uVar3 = *puVar13;
+      puVar12[4] = uVar6;
+      puVar12[5] = uVar7;
+      puVar12[6] = uVar8;
+      puVar12[7] = uVar3;
+      puVar12 = puVar12 + 8;
+    } while (iVar15 + DAT_82c193c8 < uVar16);
+  }
+LAB_8232f5f8:
+  if (*(char *)(DAT_84521f38 + 0x10) != '\0') {
+    uVar16 = 0;
+    if (DAT_82c193c8 != 0) {
+      puVar13 = &DAT_82c193d0;
+      do {
+        R_DebugCircle((double)(float)puVar13[3],puVar13);
+        R_DebugCircle((double)(float)puVar13[3],puVar13);
+        R_DebugCircle((double)(float)puVar13[3],puVar13);
+        uVar16 = uVar16 + 1;
+        puVar13 = puVar13 + 8;
+      } while (uVar16 < DAT_82c193c8);
+    }
+  }
+  DAT_82c19f88 = 0;
+  iVar15 = DAT_82c19f8c;
+  if (1 < DAT_82c19f8c) {
+    iVar15 = 1;
+  }
+  iVar17 = *(int *)(DAT_84521f34 + 0x10);
+  if (iVar15 <= *(int *)(DAT_84521f34 + 0x10)) {
+    iVar17 = iVar15;
+  }
+  pvVar10 = memcpy(&DAT_82c195b0,&DAT_82c195d0,iVar17 << 5);
+  DAT_82c19f8c = 0;
+  DAT_82c193cc = iVar17;
+  FUN_82a8d480(pvVar10);
+  return;
 }
 
 
@@ -148,19 +680,15 @@ void R_ReactiveMotion_CalcModelParts(void)
   FUN_82a8cfb4();
   iVar1 = FUN_82a95f0c();
   if ((*(byte *)(iVar1 + 0xe7) & 8) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82013410,0x21d,0,0xffffffff82000bdc,0xffffffff820133e4);
   }
   if (*(char *)(iVar1 + 7) == '\0') {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82013410,0x21e,0,0xffffffff82000bdc,0xffffffff820133c4);
   }
   if (*(int *)(iVar1 + 0x3c) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82013410,0x21f,0,0xffffffff82000bdc,0xffffffff820133a8);
   }
   if ((*(uint *)(iVar1 + 0x3c) & 0xf) != 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82013410,0x220,0,0xffffffff82000bdc,0xffffffff82013360);
   }
                     /* WARNING: Bad instruction - Truncating control flow here */

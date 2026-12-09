@@ -28,3 +28,32 @@
 ; 082A70490  bdProfileInfo::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdProfiles/bdProfileInfo.cpp:28)
   082A70490  7D8802A6             mfspr r12,LR
   082A70494  4801CB49             bl 0x82a8cfdc
+  082A70498  3BE1FF90             subi r31,r1,0x70
+  082A7049C  9421FF90             stwu r1,-0x70(r1)
+  082A704A0  7C9E2378             or r30,r4,r4
+  082A704A4  909F008C             stw r4,0x8c(r31)
+  082A704A8  38830008             addi r4,r3,0x8
+  082A704AC  807E0000             lwz r3,0x0(r30)
+  082A704B0  4BFF23B9             bl 0x82a62868
+  082A704B4  7C7D1B78             or r29,r3,r3
+  082A704B8  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082A704BC  40820038             bne 0x82a704f4
+  082A704C0  3D008224             lis r8,-0x7ddc
+  082A704C4  3D608224             lis r11,-0x7ddc
+  082A704C8  3D408224             lis r10,-0x7ddc
+  082A704CC  3CA08224             lis r5,-0x7ddc
+  082A704D0  3C808224             lis r4,-0x7ddc
+  082A704D4  38C87B58             addi r6,r8,0x7b58
+  082A704D8  392B3EFC             addi r9,r11,0x3efc
+  082A704DC  38EA7B38             addi r7,r10,0x7b38
+  082A704E0  38A57B28             addi r5,r5,0x7b28
+  082A704E4  388430FC             addi r4,r4,0x30fc
+  082A704E8  39000020             li r8,0x20
+  082A704EC  38600002             li r3,0x2
+  082A704F0  4800E361             bl 0x82a7e850
+LAB_82a704f4:
+  082A704F4  7FC3F378             or r3,r30,r30
+  082A704F8  4BE309E9             bl 0x828a0ee0
+  082A704FC  7FA3EB78             or r3,r29,r29
+  082A70500  383F0070             addi r1,r31,0x70
+  082A70504  4801CB28             b 0x82a8d02c

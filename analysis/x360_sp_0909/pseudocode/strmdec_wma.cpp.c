@@ -235,11 +235,53 @@ void xWMA__ibstrmLoadBits(int param_1,uint param_2)
 
 // 082A47620  xWMA::ibstrmFlushBits  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/wma/codecv10/wmaudio/decoder/strmdec_wma.cpp:710)
 
-void xWMA__ibstrmFlushBits(void)
+undefined8 xWMA__ibstrmFlushBits(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined1 uVar1;
+  int iVar2;
+  uint uVar3;
+  ulonglong uVar4;
+  uint uVar5;
+  uint uVar6;
+  undefined8 uVar7;
+  
+  iVar2 = FUN_82a8cfdc();
+  uVar6 = *(uint *)(iVar2 + 0x28);
+  uVar7 = 0;
+  if ((ulonglong)uVar6 < (param_2 & 0xffffffff)) {
+    uVar3 = *(uint *)(iVar2 + 0x30);
+    if ((ulonglong)uVar3 != 0) {
+      uVar4 = 0x20 - (ulonglong)uVar6;
+      uVar5 = (uint)uVar4;
+      if ((ulonglong)uVar3 <= (uVar4 & 0xffffffff)) {
+        uVar5 = uVar3;
+      }
+      uVar3 = uVar3 - uVar5;
+      *(uint *)(iVar2 + 0x30) = uVar3;
+      *(uint *)(iVar2 + 0x24) =
+           *(uint *)(iVar2 + 0x2c) >> (uVar3 & 0x3f) | *(int *)(iVar2 + 0x24) << (uVar5 & 0x3f);
+      *(uint *)(iVar2 + 0x2c) = (1 << (uVar3 & 0x3f)) - 1U & *(uint *)(iVar2 + 0x2c);
+      *(uint *)(iVar2 + 0x28) = uVar6 + uVar5;
+    }
+    uVar6 = *(uint *)(iVar2 + 0x28);
+    while ((uVar6 < 0x19 && (*(int *)(iVar2 + 0x20) != 0))) {
+      *(int *)(iVar2 + 0x24) = *(int *)(iVar2 + 0x24) << 8;
+      uVar1 = **(undefined1 **)(iVar2 + 0x1c);
+      *(undefined1 **)(iVar2 + 0x1c) = *(undefined1 **)(iVar2 + 0x1c) + 1;
+      uVar3 = (**(code **)(iVar2 + 0x54))(uVar1);
+      uVar6 = *(int *)(iVar2 + 0x28) + 8;
+      *(int *)(iVar2 + 0x20) = *(int *)(iVar2 + 0x20) + -1;
+      *(uint *)(iVar2 + 0x28) = uVar6;
+      *(uint *)(iVar2 + 0x24) = uVar3 & 0xff | *(uint *)(iVar2 + 0x24);
+    }
+    if (((ulonglong)*(uint *)(iVar2 + 0x28) < (param_2 & 0xffffffff)) &&
+       (uVar7 = xWMA__ibstrmGetMoreData(iVar2,2,param_2), (int)uVar7 < 0)) {
+      return uVar7;
+    }
+  }
+  *(int *)(iVar2 + 0x28) = *(int *)(iVar2 + 0x28) - (int)param_2;
+  return uVar7;
 }
 
 
@@ -308,11 +350,73 @@ LAB_82a46c84:
 
 // 082A47320  xWMA::ibstrmGetMoreData  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/wma/codecv10/wmaudio/decoder/strmdec_wma.cpp:784)
 
-void xWMA__ibstrmGetMoreData(void)
+undefined8 xWMA__ibstrmGetMoreData(undefined8 param_1,int param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  undefined4 *puVar1;
+  longlong lVar2;
+  undefined8 uVar3;
+  undefined8 local_60;
+  undefined8 local_58;
+  undefined8 local_50;
+  undefined8 local_48;
+  undefined8 local_40;
+  
+  puVar1 = (undefined4 *)FUN_82a8cfd4();
+  uVar3 = 0;
+  if ((*(int *)(puVar1[2] + 0x2c0) != 0) &&
+     ((uint)(puVar1[7] + puVar1[8]) < (uint)(puVar1[6] + puVar1[5]))) {
+    xWMA__ibstrmProcessGap();
+    if (param_2 == 0) {
+      lVar2 = ((ulonglong)(uint)puVar1[8] & 0x1fffffff) * 8 + (ulonglong)(uint)puVar1[0xc];
+    }
+    else {
+      lVar2 = 0;
+    }
+    if ((param_3 & 0xffffffff) <= ((ulonglong)(uint)puVar1[10] + lVar2 & 0xffffffff)) {
+      return 0;
+    }
+  }
+  if (puVar1[0x13] == 0) {
+    if ((code *)*puVar1 == (code *)0x0) {
+      return 0xffffffff80040004;
+    }
+    local_60 = 0;
+    local_58 = 0;
+    local_50 = 0;
+    local_48 = 0;
+    local_40 = 0;
+    uVar3 = (*(code *)*puVar1)(puVar1[1],&local_60);
+    if ((int)uVar3 < 0) {
+      return uVar3;
+    }
+    uVar3 = xWMA__prvNewInputBuffer(puVar1[2],&local_60);
+    if ((int)uVar3 < 0) {
+      return uVar3;
+    }
+    if ((((uint)puVar1[10] < 0x18) && (*(int *)(puVar1[2] + 0x2c0) != 0)) &&
+       ((uint)(puVar1[8] + puVar1[7]) < (uint)(puVar1[6] + puVar1[5]))) {
+      xWMA__ibstrmProcessGap(puVar1);
+    }
+  }
+  if (param_2 == 0) {
+    lVar2 = ((ulonglong)(uint)puVar1[8] & 0x1fffffff) * 8 + (ulonglong)(uint)puVar1[0xc];
+  }
+  else {
+    lVar2 = 0;
+  }
+  if ((param_3 & 0xffffffff) <= ((ulonglong)(uint)puVar1[10] + lVar2 & 0xffffffff)) {
+    return uVar3;
+  }
+  if (puVar1[0x13] != 0) {
+    if (param_2 == 0) {
+      return uVar3;
+    }
+    if (param_2 == 1) {
+      return uVar3;
+    }
+  }
+  return 0xffffffff80040004;
 }
 
 
@@ -478,10 +582,60 @@ LAB_82a46f4c:
 
 // 082A474B0  xWMA::ibstrmGetBits  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/wma/codecv10/wmaudio/decoder/strmdec_wma.cpp:1054)
 
-void xWMA__ibstrmGetBits(void)
+undefined8 xWMA__ibstrmGetBits(undefined8 param_1,ulonglong param_2,uint *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  undefined1 uVar1;
+  int iVar2;
+  uint uVar3;
+  uint uVar4;
+  ulonglong uVar5;
+  uint uVar6;
+  undefined8 uVar7;
+  
+  iVar2 = FUN_82a8cfd8();
+  uVar7 = 0;
+  if ((param_2 & 0xffffffff) < 0x19) {
+    uVar3 = *(uint *)(iVar2 + 0x28);
+    if ((ulonglong)uVar3 < (param_2 & 0xffffffff)) {
+      uVar4 = *(uint *)(iVar2 + 0x30);
+      if ((ulonglong)uVar4 != 0) {
+        uVar5 = 0x20 - (ulonglong)uVar3;
+        uVar6 = (uint)uVar5;
+        if ((ulonglong)uVar4 <= (uVar5 & 0xffffffff)) {
+          uVar6 = uVar4;
+        }
+        uVar4 = uVar4 - uVar6;
+        *(uint *)(iVar2 + 0x30) = uVar4;
+        *(uint *)(iVar2 + 0x24) =
+             *(int *)(iVar2 + 0x24) << (uVar6 & 0x3f) | *(uint *)(iVar2 + 0x2c) >> (uVar4 & 0x3f);
+        *(uint *)(iVar2 + 0x2c) = (1 << (uVar4 & 0x3f)) - 1U & *(uint *)(iVar2 + 0x2c);
+        *(uint *)(iVar2 + 0x28) = uVar3 + uVar6;
+      }
+      uVar3 = *(uint *)(iVar2 + 0x28);
+      while ((uVar3 < 0x19 && (*(int *)(iVar2 + 0x20) != 0))) {
+        *(int *)(iVar2 + 0x24) = *(int *)(iVar2 + 0x24) << 8;
+        uVar1 = **(undefined1 **)(iVar2 + 0x1c);
+        *(undefined1 **)(iVar2 + 0x1c) = *(undefined1 **)(iVar2 + 0x1c) + 1;
+        uVar4 = (**(code **)(iVar2 + 0x54))(uVar1);
+        uVar3 = *(int *)(iVar2 + 0x28) + 8;
+        *(int *)(iVar2 + 0x20) = *(int *)(iVar2 + 0x20) + -1;
+        *(uint *)(iVar2 + 0x28) = uVar3;
+        *(uint *)(iVar2 + 0x24) = uVar4 & 0xff | *(uint *)(iVar2 + 0x24);
+      }
+      if (((ulonglong)*(uint *)(iVar2 + 0x28) < (param_2 & 0xffffffff)) &&
+         (uVar7 = xWMA__ibstrmGetMoreData(iVar2,2,param_2), (int)uVar7 < 0)) {
+        return uVar7;
+      }
+    }
+    uVar3 = *(int *)(iVar2 + 0x28) - (int)param_2;
+    *(uint *)(iVar2 + 0x28) = uVar3;
+    *param_3 = *(uint *)(iVar2 + 0x24) >> (uVar3 & 0x3f) &
+               *(uint *)(&DAT_82226d00 + (int)((param_2 & 0xffffffff) << 2));
+  }
+  else {
+    uVar7 = 0xffffffff80070057;
+  }
+  return uVar7;
 }
 

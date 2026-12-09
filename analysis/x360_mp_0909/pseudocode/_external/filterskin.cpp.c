@@ -62,11 +62,34 @@ undefined8 LEAPCORE__CBaseSkin__OnPauseGraph(void)
 
 // 082C22CC8  LEAPCORE::CFilterSkin::Create  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/filterskin.cpp:95)
 
-void LEAPCORE__CFilterSkin__Create(void)
+void LEAPCORE__CFilterSkin__Create
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined4 *param_4,
+               undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined8 uVar1;
+  int iVar2;
+  undefined4 in_stack_00000054;
+  undefined4 in_stack_0000005c;
+  undefined4 in_stack_00000064;
+  undefined4 in_stack_0000006c;
+  undefined4 in_stack_00000074;
+  undefined4 local_30;
+  undefined4 local_2c [11];
+  
+  uVar1 = FUN_82c7e52c();
+  local_30 = 0;
+  local_2c[0] = 0;
+  iVar2 = LEAPCORE__CSWFilter__CreateFilter
+                    (param_2,param_5,param_6,param_7,param_8,in_stack_00000054,in_stack_0000005c,
+                     &local_30);
+  if ((-1 < iVar2) &&
+     (iVar2 = LEAPCORE__CBaseSkin__CreateSkin<LEAPCORE::CFilterSkin,LEAPCORE::CSWFilter>
+                        (uVar1,in_stack_0000006c,param_3,local_30,in_stack_00000064,
+                         in_stack_00000074,local_2c), -1 < iVar2)) {
+    *param_4 = local_2c[0];
+  }
+  return;
 }
 
 
@@ -125,11 +148,17 @@ undefined8 LEAPCORE__CFilterSkin__Start(int param_1,undefined8 param_2)
 
 // 082C227D0  LEAPCORE::CFilterSkin::Stop  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/filterskin.cpp:171)
 
-void LEAPCORE__CFilterSkin__Stop(void)
+undefined8 LEAPCORE__CFilterSkin__Stop(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar2;
+  undefined8 uVar1;
+  
+  iVar2 = FUN_82c7e52c();
+  (**(code **)(**(int **)(iVar2 + 0xc) + 8))();
+  uVar1 = LEAPCORE__CBaseSkin__Stop(iVar2 + 4,param_2,param_3);
+  (**(code **)(**(int **)(iVar2 + 0xc) + 0x14))(*(int **)(iVar2 + 0xc));
+  return uVar1;
 }
 
 
@@ -183,11 +212,18 @@ undefined8 LEAPCORE__CFilterSkin__DisableEffect(int param_1,undefined8 param_2,u
 
 // 082C22948  LEAPCORE::CFilterSkin::SetChainLength  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/filterskin.cpp:306)
 
-void LEAPCORE__CFilterSkin__SetChainLength(void)
+undefined8
+LEAPCORE__CFilterSkin__SetChainLength(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar2;
+  undefined8 uVar1;
+  
+  iVar2 = FUN_82c7e52c();
+  (**(code **)(**(int **)(iVar2 + 0xc) + 8))();
+  uVar1 = LEAPCORE__CBaseSkin__SetChainLength(iVar2 + 4,param_2,param_3);
+  (**(code **)(**(int **)(iVar2 + 0xc) + 0x14))(*(int **)(iVar2 + 0xc));
+  return uVar1;
 }
 
 
@@ -210,8 +246,24 @@ undefined8 LEAPCORE__CFilterSkin__IsEnabled(int param_1)
 void operator_delete(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  uint uVar1;
+  int *piVar2;
+  int iVar3;
+  int iVar4;
+  
+  iVar3 = FUN_82c7e524();
+  uVar1 = *(uint *)(iVar3 + -8);
+  iVar3 = iVar3 - *(int *)(iVar3 + -4);
+  iVar4 = *(int *)(*(int *)(iVar3 + -8) + 4) + -8;
+  RtlEnterCriticalSection(0xffffffff84da6d04);
+  piVar2 = *(int **)(iVar3 + -8);
+  trapWord(6,(ulonglong)(uint)piVar2[1],0);
+  piVar2[2] = 1 << ((uint)((iVar3 + -8) - *piVar2) / (uint)piVar2[1] & 0x3f) ^ piVar2[2];
+  RtlLeaveCriticalSection(0xffffffff84da6d04);
+  iVar3 = (uVar1 & 0x1fff) * 4;
+  DAT_84da6cc0 = DAT_84da6cc0 - iVar4;
+  *(int *)(&DAT_84da6cc4 + iVar3) = *(int *)(&DAT_84da6cc4 + iVar3) - iVar4;
+  return;
 }
 
 

@@ -3,6 +3,33 @@
 ; 082A389F8  LEAPCORE::CVoiceSkin::CVoiceSkin  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/voiceskin.cpp:33)
   082A389F8  7D8802A6             mfspr r12,LR
   082A389FC  480545E1             bl 0x82a8cfdc
+  082A38A00  9421FF90             stwu r1,-0x70(r1)
+  082A38A04  7C7F1B78             or r31,r3,r3
+  082A38A08  38630004             addi r3,r3,0x4
+  082A38A0C  7CFE3B78             or r30,r7,r7
+  082A38A10  480009F1             bl 0x82a39400
+  082A38A14  93DF0094             stw r30,0x94(r31)
+  082A38A18  3D608222             lis r11,-0x7dde
+  082A38A1C  3D408222             lis r10,-0x7dde
+  082A38A20  3BDF001C             addi r30,r31,0x1c
+  082A38A24  396B5E68             addi r11,r11,0x5e68
+  082A38A28  394A5E2C             addi r10,r10,0x5e2c
+  082A38A2C  38A0003C             li r5,0x3c
+  082A38A30  917F0000             stw r11,0x0(r31)
+  082A38A34  38800000             li r4,0x0
+  082A38A38  915F0004             stw r10,0x4(r31)
+  082A38A3C  7FC3F378             or r3,r30,r30
+  082A38A40  48054A61             bl 0x82a8d4a0
+  082A38A44  3BBF0058             addi r29,r31,0x58
+  082A38A48  38A0003C             li r5,0x3c
+  082A38A4C  38800000             li r4,0x0
+  082A38A50  7FA3EB78             or r3,r29,r29
+  082A38A54  48054A4D             bl 0x82a8d4a0
+  082A38A58  93DF0054             stw r30,0x54(r31)
+  082A38A5C  93BF0090             stw r29,0x90(r31)
+  082A38A60  7FE3FB78             or r3,r31,r31
+  082A38A64  38210070             addi r1,r1,0x70
+  082A38A68  480545C4             b 0x82a8d02c
 
 ; 082A38868  LEAPCORE::CBaseSkin::CanExecuteNow  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/baseskin.h:70)
   082A38868  7D8802A6             mfspr r12,LR
@@ -37,6 +64,42 @@ LAB_82a388a8:
 ; 082A39268  LEAPCORE::CVoiceSkin::Create  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/voiceskin.cpp:106)
   082A39268  7D8802A6             mfspr r12,LR
   082A3926C  48053D6D             bl 0x82a8cfd8
+  082A39270  9421FF80             stwu r1,-0x80(r1)
+  082A39274  39600000             li r11,0x0
+  082A39278  7C7E1B78             or r30,r3,r3
+  082A3927C  91610050             stw r11,0x50(r1)
+  082A39280  7C9D2378             or r29,r4,r4
+  082A39284  7CC33378             or r3,r6,r6
+  082A39288  91610054             stw r11,0x54(r1)
+  082A3928C  7CBC2B78             or r28,r5,r5
+  082A39290  7CE43B78             or r4,r7,r7
+  082A39294  7D264B78             or r6,r9,r9
+  082A39298  7D054378             or r5,r8,r8
+  082A3929C  810100D4             lwz r8,0xd4(r1)
+  082A392A0  39210050             addi r9,r1,0x50
+  082A392A4  7D475378             or r7,r10,r10
+  082A392A8  4801B779             bl 0x82a54a20
+  082A392AC  7C7F1B79             or. r31,r3,r3
+  082A392B0  41800040             blt 0x82a392f0
+  082A392B4  39210054             addi r9,r1,0x54
+  082A392B8  810100F4             lwz r8,0xf4(r1)
+  082A392BC  7FA5EB78             or r5,r29,r29
+  082A392C0  80E100DC             lwz r7,0xdc(r1)
+  082A392C4  7FC3F378             or r3,r30,r30
+  082A392C8  80C10050             lwz r6,0x50(r1)
+  082A392CC  808100EC             lwz r4,0xec(r1)
+  082A392D0  4BFFFEB9             bl 0x82a39188
+  082A392D4  7C7F1B79             or. r31,r3,r3
+  082A392D8  41800018             blt 0x82a392f0
+  082A392DC  808100E4             lwz r4,0xe4(r1)
+  082A392E0  80610050             lwz r3,0x50(r1)
+  082A392E4  4801A10D             bl 0x82a533f0
+  082A392E8  81610054             lwz r11,0x54(r1)
+  082A392EC  917C0000             stw r11,0x0(r28)
+LAB_82a392f0:
+  082A392F0  7FE3FB78             or r3,r31,r31
+  082A392F4  38210080             addi r1,r1,0x80
+  082A392F8  48053D30             b 0x82a8d028
 
 ; 082A39188  LEAPCORE::CBaseSkin::CreateSkin<LEAPCORE::CVoiceSkin,LEAPCORE::CSWVoice>  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/baseskin.h:134)
   082A39188  7D8802A6             mfspr r12,LR
@@ -134,6 +197,29 @@ LAB_82a39258:
 ; 082A38240  LEAPCORE::CVoiceSkin::Stop  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/voiceskin.cpp:182)
   082A38240  7D8802A6             mfspr r12,LR
   082A38244  48054D99             bl 0x82a8cfdc
+  082A38248  9421FF90             stwu r1,-0x70(r1)
+  082A3824C  7C7F1B78             or r31,r3,r3
+  082A38250  8063000C             lwz r3,0xc(r3)
+  082A38254  7C9E2378             or r30,r4,r4
+  082A38258  7CBD2B78             or r29,r5,r5
+  082A3825C  81630000             lwz r11,0x0(r3)
+  082A38260  816B0008             lwz r11,0x8(r11)
+  082A38264  7D6903A6             mtspr CTR,r11
+  082A38268  4E800421             bctrl
+  082A3826C  387F0004             addi r3,r31,0x4
+  082A38270  7FA5EB78             or r5,r29,r29
+  082A38274  7FC4F378             or r4,r30,r30
+  082A38278  480013B9             bl 0x82a39630
+  082A3827C  817F000C             lwz r11,0xc(r31)
+  082A38280  7C7F1B78             or r31,r3,r3
+  082A38284  7D635B78             or r3,r11,r11
+  082A38288  814B0000             lwz r10,0x0(r11)
+  082A3828C  816A0014             lwz r11,0x14(r10)
+  082A38290  7D6903A6             mtspr CTR,r11
+  082A38294  4E800421             bctrl
+  082A38298  7FE3FB78             or r3,r31,r31
+  082A3829C  38210070             addi r1,r1,0x70
+  082A382A0  48054D8C             b 0x82a8d02c
 
 ; 082A385F8  LEAPCORE::CVoiceSkin::SetEffectParameters  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/voiceskin.cpp:210)
   082A385F8  38630004             addi r3,r3,0x4
@@ -146,14 +232,83 @@ LAB_82a39258:
 ; 082A38608  LEAPCORE::CVoiceSkin::EnableEffect  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/voiceskin.cpp:261)
   082A38608  7D8802A6             mfspr r12,LR
   082A3860C  480549D1             bl 0x82a8cfdc
+  082A38610  9421FF90             stwu r1,-0x70(r1)
+  082A38614  7C7F1B78             or r31,r3,r3
+  082A38618  8063000C             lwz r3,0xc(r3)
+  082A3861C  7C9E2378             or r30,r4,r4
+  082A38620  7CBD2B78             or r29,r5,r5
+  082A38624  81630000             lwz r11,0x0(r3)
+  082A38628  816B0008             lwz r11,0x8(r11)
+  082A3862C  7D6903A6             mtspr CTR,r11
+  082A38630  4E800421             bctrl
+  082A38634  387F0004             addi r3,r31,0x4
+  082A38638  7FA5EB78             or r5,r29,r29
+  082A3863C  7FC4F378             or r4,r30,r30
+  082A38640  48001199             bl 0x82a397d8
+  082A38644  817F000C             lwz r11,0xc(r31)
+  082A38648  7C7F1B78             or r31,r3,r3
+  082A3864C  7D635B78             or r3,r11,r11
+  082A38650  814B0000             lwz r10,0x0(r11)
+  082A38654  816A0014             lwz r11,0x14(r10)
+  082A38658  7D6903A6             mtspr CTR,r11
+  082A3865C  4E800421             bctrl
+  082A38660  7FE3FB78             or r3,r31,r31
+  082A38664  38210070             addi r1,r1,0x70
+  082A38668  480549C4             b 0x82a8d02c
 
 ; 082A38670  LEAPCORE::CVoiceSkin::DisableEffect  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/voiceskin.cpp:289)
   082A38670  7D8802A6             mfspr r12,LR
   082A38674  48054969             bl 0x82a8cfdc
+  082A38678  9421FF90             stwu r1,-0x70(r1)
+  082A3867C  7C7F1B78             or r31,r3,r3
+  082A38680  8063000C             lwz r3,0xc(r3)
+  082A38684  7C9E2378             or r30,r4,r4
+  082A38688  7CBD2B78             or r29,r5,r5
+  082A3868C  81630000             lwz r11,0x0(r3)
+  082A38690  816B0008             lwz r11,0x8(r11)
+  082A38694  7D6903A6             mtspr CTR,r11
+  082A38698  4E800421             bctrl
+  082A3869C  387F0004             addi r3,r31,0x4
+  082A386A0  7FA5EB78             or r5,r29,r29
+  082A386A4  7FC4F378             or r4,r30,r30
+  082A386A8  480011F1             bl 0x82a39898
+  082A386AC  817F000C             lwz r11,0xc(r31)
+  082A386B0  7C7F1B78             or r31,r3,r3
+  082A386B4  7D635B78             or r3,r11,r11
+  082A386B8  814B0000             lwz r10,0x0(r11)
+  082A386BC  816A0014             lwz r11,0x14(r10)
+  082A386C0  7D6903A6             mtspr CTR,r11
+  082A386C4  4E800421             bctrl
+  082A386C8  7FE3FB78             or r3,r31,r31
+  082A386CC  38210070             addi r1,r1,0x70
+  082A386D0  4805495C             b 0x82a8d02c
 
 ; 082A38330  LEAPCORE::CVoiceSkin::SetChainLength  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/voiceskin.cpp:317)
   082A38330  7D8802A6             mfspr r12,LR
   082A38334  48054CA9             bl 0x82a8cfdc
+  082A38338  9421FF90             stwu r1,-0x70(r1)
+  082A3833C  7C7F1B78             or r31,r3,r3
+  082A38340  8063000C             lwz r3,0xc(r3)
+  082A38344  7C9E2378             or r30,r4,r4
+  082A38348  7CBD2B78             or r29,r5,r5
+  082A3834C  81630000             lwz r11,0x0(r3)
+  082A38350  816B0008             lwz r11,0x8(r11)
+  082A38354  7D6903A6             mtspr CTR,r11
+  082A38358  4E800421             bctrl
+  082A3835C  387F0004             addi r3,r31,0x4
+  082A38360  7FA5EB78             or r5,r29,r29
+  082A38364  7FC4F378             or r4,r30,r30
+  082A38368  480015F1             bl 0x82a39958
+  082A3836C  817F000C             lwz r11,0xc(r31)
+  082A38370  7C7F1B78             or r31,r3,r3
+  082A38374  7D635B78             or r3,r11,r11
+  082A38378  814B0000             lwz r10,0x0(r11)
+  082A3837C  816A0014             lwz r11,0x14(r10)
+  082A38380  7D6903A6             mtspr CTR,r11
+  082A38384  4E800421             bctrl
+  082A38388  7FE3FB78             or r3,r31,r31
+  082A3838C  38210070             addi r1,r1,0x70
+  082A38390  48054C9C             b 0x82a8d02c
 
 ; 082A386D8  LEAPCORE::CVoiceSkin::IsEnabled  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/voiceskin.cpp:341)
   082A386D8  7D8802A6             mfspr r12,LR
@@ -333,26 +488,352 @@ LAB_82a38c68:
 ; 082A38C78  LEAPCORE::CVoiceSkin::CancelAllPendingPackets  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/voiceskin.cpp:507)
   082A38C78  7D8802A6             mfspr r12,LR
   082A38C7C  4805435D             bl 0x82a8cfd8
+  082A38C80  9421FF80             stwu r1,-0x80(r1)
+  082A38C84  7C7E1B78             or r30,r3,r3
+  082A38C88  8063000C             lwz r3,0xc(r3)
+  082A38C8C  7C9D2378             or r29,r4,r4
+  082A38C90  81630000             lwz r11,0x0(r3)
+  082A38C94  816B0008             lwz r11,0x8(r11)
+  082A38C98  7D6903A6             mtspr CTR,r11
+  082A38C9C  4E800421             bctrl
+  082A38CA0  817E0018             lwz r11,0x18(r30)
+  082A38CA4  3B800000             li r28,0x0
+  082A38CA8  2B0B0000             cmplwi cr6,r11,0x0
+  082A38CAC  409A0018             bne cr6,0x82a38cc4
+  082A38CB0  2B1D0000             cmplwi cr6,r29,0x0
+  082A38CB4  409A0010             bne cr6,0x82a38cc4
+  082A38CB8  807E0094             lwz r3,0x94(r30)
+  082A38CBC  4801B07D             bl 0x82a53d38
+  082A38CC0  48000070             b 0x82a38d30
+LAB_82a38cc4:
+  082A38CC4  3D608484             lis r11,-0x7b7c
+  082A38CC8  3CA02097             lis r5,0x2097
+  082A38CCC  38C00000             li r6,0x0
+  082A38CD0  386B9630             subi r3,r11,0x69d0
+  082A38CD4  60A50006             ori r5,r5,0x6
+  082A38CD8  38800010             li r4,0x10
+  082A38CDC  4BFDB3F5             bl 0x82a140d0
+  082A38CE0  7C7F1B79             or. r31,r3,r3
+  082A38CE4  40820010             bne 0x82a38cf4
+  082A38CE8  3F808007             lis r28,-0x7ff9
+  082A38CEC  639C000E             ori r28,r28,0xe
+  082A38CF0  48000040             b 0x82a38d30
+LAB_82a38cf4:
+  082A38CF4  317DFFFF             subic r11,r29,0x1
+  082A38CF8  93BF0004             stw r29,0x4(r31)
+  082A38CFC  39400008             li r10,0x8
+  082A38D00  7D6BE910             subfe r11,r11,r29
+  082A38D04  393E0004             addi r9,r30,0x4
+  082A38D08  915F0008             stw r10,0x8(r31)
+  082A38D0C  917F0000             stw r11,0x0(r31)
+  082A38D10  7FE4FB78             or r4,r31,r31
+  082A38D14  913F000C             stw r9,0xc(r31)
+  082A38D18  807E0014             lwz r3,0x14(r30)
+  082A38D1C  48000D45             bl 0x82a39a60
+  082A38D20  7C7C1B79             or. r28,r3,r3
+  082A38D24  4080000C             bge 0x82a38d30
+  082A38D28  7FE3FB78             or r3,r31,r31
+  082A38D2C  4BFEF5A5             bl 0x82a282d0
+LAB_82a38d30:
+  082A38D30  807E000C             lwz r3,0xc(r30)
+  082A38D34  81630000             lwz r11,0x0(r3)
+  082A38D38  816B0014             lwz r11,0x14(r11)
+  082A38D3C  7D6903A6             mtspr CTR,r11
+  082A38D40  4E800421             bctrl
+  082A38D44  7F83E378             or r3,r28,r28
+  082A38D48  38210080             addi r1,r1,0x80
+  082A38D4C  480542DC             b 0x82a8d028
 
 ; 082A38D50  LEAPCORE::CVoiceSkin::BreakLoop  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/voiceskin.cpp:562)
   082A38D50  7D8802A6             mfspr r12,LR
   082A38D54  48054281             bl 0x82a8cfd4
+  082A38D58  9421FF80             stwu r1,-0x80(r1)
+  082A38D5C  7C7D1B78             or r29,r3,r3
+  082A38D60  8063000C             lwz r3,0xc(r3)
+  082A38D64  7C9E2378             or r30,r4,r4
+  082A38D68  81630000             lwz r11,0x0(r3)
+  082A38D6C  816B0008             lwz r11,0x8(r11)
+  082A38D70  7D6903A6             mtspr CTR,r11
+  082A38D74  4E800421             bctrl
+  082A38D78  3B7D0004             addi r27,r29,0x4
+  082A38D7C  7FC4F378             or r4,r30,r30
+  082A38D80  7F63DB78             or r3,r27,r27
+  082A38D84  3B800000             li r28,0x0
+  082A38D88  4BFFFAE1             bl 0x82a38868
+  082A38D8C  2C030000             cmpwi r3,0x0
+  082A38D90  41820010             beq 0x82a38da0
+  082A38D94  807D0094             lwz r3,0x94(r29)
+  082A38D98  4801A801             bl 0x82a53598
+  082A38D9C  4800006C             b 0x82a38e08
+LAB_82a38da0:
+  082A38DA0  3D608484             lis r11,-0x7b7c
+  082A38DA4  3CA02097             lis r5,0x2097
+  082A38DA8  38C00000             li r6,0x0
+  082A38DAC  386B9630             subi r3,r11,0x69d0
+  082A38DB0  60A50006             ori r5,r5,0x6
+  082A38DB4  38800010             li r4,0x10
+  082A38DB8  4BFDB319             bl 0x82a140d0
+  082A38DBC  7C7F1B79             or. r31,r3,r3
+  082A38DC0  40820010             bne 0x82a38dd0
+  082A38DC4  3F808007             lis r28,-0x7ff9
+  082A38DC8  639C000E             ori r28,r28,0xe
+  082A38DCC  4800003C             b 0x82a38e08
+LAB_82a38dd0:
+  082A38DD0  317EFFFF             subic r11,r30,0x1
+  082A38DD4  93DF0004             stw r30,0x4(r31)
+  082A38DD8  39400009             li r10,0x9
+  082A38DDC  937F000C             stw r27,0xc(r31)
+  082A38DE0  7D6BF110             subfe r11,r11,r30
+  082A38DE4  915F0008             stw r10,0x8(r31)
+  082A38DE8  7FE4FB78             or r4,r31,r31
+  082A38DEC  917F0000             stw r11,0x0(r31)
+  082A38DF0  807D0014             lwz r3,0x14(r29)
+  082A38DF4  48000C6D             bl 0x82a39a60
+  082A38DF8  7C7C1B79             or. r28,r3,r3
+  082A38DFC  4080000C             bge 0x82a38e08
+  082A38E00  7FE3FB78             or r3,r31,r31
+  082A38E04  4BFEF4CD             bl 0x82a282d0
+LAB_82a38e08:
+  082A38E08  807D000C             lwz r3,0xc(r29)
+  082A38E0C  81630000             lwz r11,0x0(r3)
+  082A38E10  816B0014             lwz r11,0x14(r11)
+  082A38E14  7D6903A6             mtspr CTR,r11
+  082A38E18  4E800421             bctrl
+  082A38E1C  7F83E378             or r3,r28,r28
+  082A38E20  38210080             addi r1,r1,0x80
+  082A38E24  48054200             b 0x82a8d024
 
 ; 082A38E28  LEAPCORE::CVoiceSkin::Discontinuity  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/voiceskin.cpp:612)
   082A38E28  7D8802A6             mfspr r12,LR
   082A38E2C  480541B1             bl 0x82a8cfdc
+  082A38E30  9421FF90             stwu r1,-0x70(r1)
+  082A38E34  7C7E1B78             or r30,r3,r3
+  082A38E38  8063000C             lwz r3,0xc(r3)
+  082A38E3C  81630000             lwz r11,0x0(r3)
+  082A38E40  816B0008             lwz r11,0x8(r11)
+  082A38E44  7D6903A6             mtspr CTR,r11
+  082A38E48  4E800421             bctrl
+  082A38E4C  817E0018             lwz r11,0x18(r30)
+  082A38E50  3BA00000             li r29,0x0
+  082A38E54  2B0B0000             cmplwi cr6,r11,0x0
+  082A38E58  409A0010             bne cr6,0x82a38e68
+  082A38E5C  807E0094             lwz r3,0x94(r30)
+  082A38E60  4801A771             bl 0x82a535d0
+  082A38E64  48000068             b 0x82a38ecc
+LAB_82a38e68:
+  082A38E68  3D608484             lis r11,-0x7b7c
+  082A38E6C  3CA02097             lis r5,0x2097
+  082A38E70  38C00000             li r6,0x0
+  082A38E74  386B9630             subi r3,r11,0x69d0
+  082A38E78  60A50006             ori r5,r5,0x6
+  082A38E7C  38800010             li r4,0x10
+  082A38E80  4BFDB251             bl 0x82a140d0
+  082A38E84  7C7F1B79             or. r31,r3,r3
+  082A38E88  40820010             bne 0x82a38e98
+  082A38E8C  3FA08007             lis r29,-0x7ff9
+  082A38E90  63BD000E             ori r29,r29,0xe
+  082A38E94  48000038             b 0x82a38ecc
+LAB_82a38e98:
+  082A38E98  3960000A             li r11,0xa
+  082A38E9C  93BF0000             stw r29,0x0(r31)
+  082A38EA0  395E0004             addi r10,r30,0x4
+  082A38EA4  93BF0004             stw r29,0x4(r31)
+  082A38EA8  917F0008             stw r11,0x8(r31)
+  082A38EAC  7FE4FB78             or r4,r31,r31
+  082A38EB0  915F000C             stw r10,0xc(r31)
+  082A38EB4  807E0014             lwz r3,0x14(r30)
+  082A38EB8  48000BA9             bl 0x82a39a60
+  082A38EBC  7C7D1B79             or. r29,r3,r3
+  082A38EC0  4080000C             bge 0x82a38ecc
+  082A38EC4  7FE3FB78             or r3,r31,r31
+  082A38EC8  4BFEF409             bl 0x82a282d0
+LAB_82a38ecc:
+  082A38ECC  807E000C             lwz r3,0xc(r30)
+  082A38ED0  81630000             lwz r11,0x0(r3)
+  082A38ED4  816B0014             lwz r11,0x14(r11)
+  082A38ED8  7D6903A6             mtspr CTR,r11
+  082A38EDC  4E800421             bctrl
+  082A38EE0  7FA3EB78             or r3,r29,r29
+  082A38EE4  38210070             addi r1,r1,0x70
+  082A38EE8  48054144             b 0x82a8d02c
 
 ; 082A38EF0  LEAPCORE::CVoiceSkin::RedirectOutput  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/voiceskin.cpp:665)
   082A38EF0  7D8802A6             mfspr r12,LR
   082A38EF4  480540E5             bl 0x82a8cfd8
+  082A38EF8  9421FF80             stwu r1,-0x80(r1)
+  082A38EFC  7C7E1B78             or r30,r3,r3
+  082A38F00  8063000C             lwz r3,0xc(r3)
+  082A38F04  7C9C2378             or r28,r4,r4
+  082A38F08  7CBD2B78             or r29,r5,r5
+  082A38F0C  81630000             lwz r11,0x0(r3)
+  082A38F10  816B0008             lwz r11,0x8(r11)
+  082A38F14  7D6903A6             mtspr CTR,r11
+  082A38F18  4E800421             bctrl
+  082A38F1C  817E0018             lwz r11,0x18(r30)
+  082A38F20  2B0B0000             cmplwi cr6,r11,0x0
+  082A38F24  409A0020             bne cr6,0x82a38f44
+  082A38F28  2B1D0000             cmplwi cr6,r29,0x0
+  082A38F2C  409A0018             bne cr6,0x82a38f44
+  082A38F30  7F84E378             or r4,r28,r28
+  082A38F34  807E0094             lwz r3,0x94(r30)
+  082A38F38  4801B659             bl 0x82a54590
+  082A38F3C  7C7D1B78             or r29,r3,r3
+  082A38F40  48000074             b 0x82a38fb4
+LAB_82a38f44:
+  082A38F44  3D608484             lis r11,-0x7b7c
+  082A38F48  3CA02097             lis r5,0x2097
+  082A38F4C  38C00000             li r6,0x0
+  082A38F50  386B9630             subi r3,r11,0x69d0
+  082A38F54  60A50006             ori r5,r5,0x6
+  082A38F58  38800014             li r4,0x14
+  082A38F5C  4BFDB175             bl 0x82a140d0
+  082A38F60  7C7F1B79             or. r31,r3,r3
+  082A38F64  40820010             bne 0x82a38f74
+  082A38F68  3FA08007             lis r29,-0x7ff9
+  082A38F6C  63BD000E             ori r29,r29,0xe
+  082A38F70  48000044             b 0x82a38fb4
+LAB_82a38f74:
+  082A38F74  317DFFFF             subic r11,r29,0x1
+  082A38F78  93BF0004             stw r29,0x4(r31)
+  082A38F7C  3940000B             li r10,0xb
+  082A38F80  7D6BE910             subfe r11,r11,r29
+  082A38F84  393E0004             addi r9,r30,0x4
+  082A38F88  915F0008             stw r10,0x8(r31)
+  082A38F8C  917F0000             stw r11,0x0(r31)
+  082A38F90  7FE4FB78             or r4,r31,r31
+  082A38F94  913F000C             stw r9,0xc(r31)
+  082A38F98  939F0010             stw r28,0x10(r31)
+  082A38F9C  807E0014             lwz r3,0x14(r30)
+  082A38FA0  48000AC1             bl 0x82a39a60
+  082A38FA4  7C7D1B79             or. r29,r3,r3
+  082A38FA8  4080000C             bge 0x82a38fb4
+  082A38FAC  7FE3FB78             or r3,r31,r31
+  082A38FB0  4BFEF321             bl 0x82a282d0
+LAB_82a38fb4:
+  082A38FB4  807E000C             lwz r3,0xc(r30)
+  082A38FB8  81630000             lwz r11,0x0(r3)
+  082A38FBC  816B0014             lwz r11,0x14(r11)
+  082A38FC0  7D6903A6             mtspr CTR,r11
+  082A38FC4  4E800421             bctrl
+  082A38FC8  7FA3EB78             or r3,r29,r29
+  082A38FCC  38210080             addi r1,r1,0x80
+  082A38FD0  48054058             b 0x82a8d028
 
 ; 082A38FD8  LEAPCORE::CVoiceSkin::SetInputSampleRate  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/voiceskin.cpp:725)
   082A38FD8  7D8802A6             mfspr r12,LR
   082A38FDC  48054001             bl 0x82a8cfdc
+  082A38FE0  9421FF90             stwu r1,-0x70(r1)
+  082A38FE4  7C7E1B78             or r30,r3,r3
+  082A38FE8  8063000C             lwz r3,0xc(r3)
+  082A38FEC  7C9D2378             or r29,r4,r4
+  082A38FF0  81630000             lwz r11,0x0(r3)
+  082A38FF4  816B0008             lwz r11,0x8(r11)
+  082A38FF8  7D6903A6             mtspr CTR,r11
+  082A38FFC  4E800421             bctrl
+  082A39000  817E0018             lwz r11,0x18(r30)
+  082A39004  2B0B0000             cmplwi cr6,r11,0x0
+  082A39008  409A0018             bne cr6,0x82a39020
+  082A3900C  7FA4EB78             or r4,r29,r29
+  082A39010  807E0094             lwz r3,0x94(r30)
+  082A39014  4801B69D             bl 0x82a546b0
+  082A39018  7C7D1B78             or r29,r3,r3
+  082A3901C  48000070             b 0x82a3908c
+LAB_82a39020:
+  082A39020  3D608484             lis r11,-0x7b7c
+  082A39024  3CA02097             lis r5,0x2097
+  082A39028  38C00000             li r6,0x0
+  082A3902C  386B9630             subi r3,r11,0x69d0
+  082A39030  60A50006             ori r5,r5,0x6
+  082A39034  38800014             li r4,0x14
+  082A39038  4BFDB099             bl 0x82a140d0
+  082A3903C  7C7F1B79             or. r31,r3,r3
+  082A39040  40820010             bne 0x82a39050
+  082A39044  3FA08007             lis r29,-0x7ff9
+  082A39048  63BD000E             ori r29,r29,0xe
+  082A3904C  48000040             b 0x82a3908c
+LAB_82a39050:
+  082A39050  39600000             li r11,0x0
+  082A39054  3940000C             li r10,0xc
+  082A39058  393E0004             addi r9,r30,0x4
+  082A3905C  917F0000             stw r11,0x0(r31)
+  082A39060  917F0004             stw r11,0x4(r31)
+  082A39064  7FE4FB78             or r4,r31,r31
+  082A39068  915F0008             stw r10,0x8(r31)
+  082A3906C  913F000C             stw r9,0xc(r31)
+  082A39070  93BF0010             stw r29,0x10(r31)
+  082A39074  807E0014             lwz r3,0x14(r30)
+  082A39078  480009E9             bl 0x82a39a60
+  082A3907C  7C7D1B79             or. r29,r3,r3
+  082A39080  4080000C             bge 0x82a3908c
+  082A39084  7FE3FB78             or r3,r31,r31
+  082A39088  4BFEF249             bl 0x82a282d0
+LAB_82a3908c:
+  082A3908C  807E000C             lwz r3,0xc(r30)
+  082A39090  81630000             lwz r11,0x0(r3)
+  082A39094  816B0014             lwz r11,0x14(r11)
+  082A39098  7D6903A6             mtspr CTR,r11
+  082A3909C  4E800421             bctrl
+  082A390A0  7FA3EB78             or r3,r29,r29
+  082A390A4  38210070             addi r1,r1,0x70
+  082A390A8  48053F84             b 0x82a8d02c
 
 ; 082A390B0  LEAPCORE::CVoiceSkin::SubmitMessage  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/voiceskin.cpp:778)
   082A390B0  7D8802A6             mfspr r12,LR
   082A390B4  48053F29             bl 0x82a8cfdc
+  082A390B8  9421FF90             stwu r1,-0x70(r1)
+  082A390BC  7C7E1B78             or r30,r3,r3
+  082A390C0  8063000C             lwz r3,0xc(r3)
+  082A390C4  7C9D2378             or r29,r4,r4
+  082A390C8  81630000             lwz r11,0x0(r3)
+  082A390CC  816B0008             lwz r11,0x8(r11)
+  082A390D0  7D6903A6             mtspr CTR,r11
+  082A390D4  4E800421             bctrl
+  082A390D8  817E0018             lwz r11,0x18(r30)
+  082A390DC  2B0B0000             cmplwi cr6,r11,0x0
+  082A390E0  409A0018             bne cr6,0x82a390f8
+  082A390E4  7FA4EB78             or r4,r29,r29
+  082A390E8  807E0094             lwz r3,0x94(r30)
+  082A390EC  4801B6F5             bl 0x82a547e0
+  082A390F0  7C7D1B78             or r29,r3,r3
+  082A390F4  48000070             b 0x82a39164
+LAB_82a390f8:
+  082A390F8  3D608484             lis r11,-0x7b7c
+  082A390FC  3CA02097             lis r5,0x2097
+  082A39100  38C00000             li r6,0x0
+  082A39104  386B9630             subi r3,r11,0x69d0
+  082A39108  60A50006             ori r5,r5,0x6
+  082A3910C  38800014             li r4,0x14
+  082A39110  4BFDAFC1             bl 0x82a140d0
+  082A39114  7C7F1B79             or. r31,r3,r3
+  082A39118  40820010             bne 0x82a39128
+  082A3911C  3FA08007             lis r29,-0x7ff9
+  082A39120  63BD000E             ori r29,r29,0xe
+  082A39124  48000040             b 0x82a39164
+LAB_82a39128:
+  082A39128  39600000             li r11,0x0
+  082A3912C  3940000D             li r10,0xd
+  082A39130  393E0004             addi r9,r30,0x4
+  082A39134  917F0000             stw r11,0x0(r31)
+  082A39138  917F0004             stw r11,0x4(r31)
+  082A3913C  7FE4FB78             or r4,r31,r31
+  082A39140  915F0008             stw r10,0x8(r31)
+  082A39144  913F000C             stw r9,0xc(r31)
+  082A39148  93BF0010             stw r29,0x10(r31)
+  082A3914C  807E0014             lwz r3,0x14(r30)
+  082A39150  48000911             bl 0x82a39a60
+  082A39154  7C7D1B79             or. r29,r3,r3
+  082A39158  4080000C             bge 0x82a39164
+  082A3915C  7FE3FB78             or r3,r31,r31
+  082A39160  4BFEF171             bl 0x82a282d0
+LAB_82a39164:
+  082A39164  807E000C             lwz r3,0xc(r30)
+  082A39168  81630000             lwz r11,0x0(r3)
+  082A3916C  816B0014             lwz r11,0x14(r11)
+  082A39170  7D6903A6             mtspr CTR,r11
+  082A39174  4E800421             bctrl
+  082A39178  7FA3EB78             or r3,r29,r29
+  082A3917C  38210070             addi r1,r1,0x70
+  082A39180  48053EAC             b 0x82a8d02c
 
 ; 082A38750  LEAPCORE::CVoiceSkin::GetPosition  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/voiceskin.cpp:832)
   082A38750  7D8802A6             mfspr r12,LR

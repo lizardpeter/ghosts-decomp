@@ -84,10 +84,165 @@ LAB_82a4ed10:
 ; 082A4ED28  xWMA::prvDecodeCoefficientStereo  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/wma/codecv10/wmaudio/decoder/entropydecstd.cpp:106)
   082A4ED28  7D8802A6             mfspr r12,LR
   082A4ED2C  4803E2A5             bl 0x82a8cfd0
+  082A4ED30  9421FF70             stwu r1,-0x90(r1)
+  082A4ED34  83A30000             lwz r29,0x0(r3)
+  082A4ED38  3B400000             li r26,0x0
+  082A4ED3C  A1630096             lhz r11,0x96(r3)
+  082A4ED40  7C7F1B78             or r31,r3,r3
+  082A4ED44  7F43D378             or r3,r26,r26
+  082A4ED48  7D6A0734             extsh r10,r11
+  082A4ED4C  A13D0244             lhz r9,0x244(r29)
+  082A4ED50  7D280734             extsh r8,r9
+  082A4ED54  7F0A4000             cmpw cr6,r10,r8
+  082A4ED58  409800E0             bge cr6,0x82a4ee38
+LAB_82a4ed5c:
+  082A4ED5C  A17F0096             lhz r11,0x96(r31)
+  082A4ED60  7F5BD378             or r27,r26,r26
+  082A4ED64  813D0248             lwz r9,0x248(r29)
+  082A4ED68  7D680734             extsh r8,r11
+  082A4ED6C  815D0140             lwz r10,0x140(r29)
+  082A4ED70  839F0000             lwz r28,0x0(r31)
+  082A4ED74  5507083C             rlwinm r7,r8,0x1,0x0,0x1e
+  082A4ED78  7CC74A2E             lhzx r6,r7,r9
+  082A4ED7C  7CC50734             extsh r5,r6
+  082A4ED80  1D6506F0             mulli r11,r5,0x6f0
+  082A4ED84  7FCB5214             add r30,r11,r10
+  082A4ED88  809E0028             lwz r4,0x28(r30)
+  082A4ED8C  2F040000             cmpwi cr6,r4,0x0
+  082A4ED90  419A0044             beq cr6,0x82a4edd4
+  082A4ED94  38A00000             li r5,0x0
+  082A4ED98  80DE0024             lwz r6,0x24(r30)
+  082A4ED9C  7FC4F378             or r4,r30,r30
+  082A4EDA0  7FE3FB78             or r3,r31,r31
+  082A4EDA4  4BFFF955             bl 0x82a4e6f8
+  082A4EDA8  7C7B1B78             or r27,r3,r3
+  082A4EDAC  2F030000             cmpwi cr6,r3,0x0
+  082A4EDB0  41980084             blt cr6,0x82a4ee34
+  082A4EDB4  A17E01EA             lhz r11,0x1ea(r30)
+  082A4EDB8  A15C02DA             lhz r10,0x2da(r28)
+  082A4EDBC  7D695B78             or r9,r11,r11
+  082A4EDC0  7D485378             or r8,r10,r10
+  082A4EDC4  7F0A5840             cmplw cr6,r10,r11
+  082A4EDC8  40990008             ble cr6,0x82a4edd0
+  082A4EDCC  7D4B5378             or r11,r10,r10
+LAB_82a4edd0:
+  082A4EDD0  B17C02DA             sth r11,0x2da(r28)
+LAB_82a4edd4:
+  082A4EDD4  2F1B0000             cmpwi cr6,r27,0x0
+  082A4EDD8  4198005C             blt cr6,0x82a4ee34
+  082A4EDDC  817D003C             lwz r11,0x3c(r29)
+  082A4EDE0  2F0B0001             cmpwi cr6,r11,0x1
+  082A4EDE4  409A0018             bne cr6,0x82a4edfc
+  082A4EDE8  815F0108             lwz r10,0x108(r31)
+  082A4EDEC  397F00E0             addi r11,r31,0xe0
+  082A4EDF0  5549077E             rlwinm r9,r10,0x0,0x1d,0x1f
+  082A4EDF4  7D095050             subf r8,r9,r10
+  082A4EDF8  911F0108             stw r8,0x108(r31)
+LAB_82a4edfc:
+  082A4EDFC  B35D00CA             sth r26,0xca(r29)
+  082A4EE00  7FE3FB78             or r3,r31,r31
+  082A4EE04  4BFE1745             bl 0x82a30548
+  082A4EE08  A17F0096             lhz r11,0x96(r31)
+  082A4EE0C  7D6B0734             extsh r11,r11
+  082A4EE10  394B0001             addi r10,r11,0x1
+  082A4EE14  7D490734             extsh r9,r10
+  082A4EE18  5527043E             rlwinm r7,r9,0x0,0x10,0x1f
+  082A4EE1C  B13F0096             sth r9,0x96(r31)
+  082A4EE20  A11D0244             lhz r8,0x244(r29)
+  082A4EE24  7D050734             extsh r5,r8
+  082A4EE28  7CE60734             extsh r6,r7
+  082A4EE2C  7F062800             cmpw cr6,r6,r5
+  082A4EE30  4198FF2C             blt cr6,0x82a4ed5c
+LAB_82a4ee34:
+  082A4EE34  7F63DB78             or r3,r27,r27
+LAB_82a4ee38:
+  082A4EE38  38210090             addi r1,r1,0x90
+  082A4EE3C  4803E1E4             b 0x82a8d020
 
 ; 082A4E6F8  xWMA::prvDecodeRunLevel  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/wma/codecv10/wmaudio/decoder/entropydecstd.cpp:375)
   082A4E6F8  7D8802A6             mfspr r12,LR
   082A4E6FC  4803E8D5             bl 0x82a8cfd0
+  082A4E700  9421FF70             stwu r1,-0x90(r1)
+  082A4E704  3B400000             li r26,0x0
+  082A4E708  83E30000             lwz r31,0x0(r3)
+  082A4E70C  3946FFFF             subi r10,r6,0x1
+  082A4E710  83840000             lwz r28,0x0(r4)
+  082A4E714  7C7D1B78             or r29,r3,r3
+  082A4E718  7C9B2378             or r27,r4,r4
+  082A4E71C  7CDE3378             or r30,r6,r6
+  082A4E720  7F43D378             or r3,r26,r26
+  082A4E724  7F4BD378             or r11,r26,r26
+  082A4E728  2B0A0001             cmplwi cr6,r10,0x1
+  082A4E72C  40990014             ble cr6,0x82a4e740
+LAB_82a4e730:
+  082A4E730  396B0001             addi r11,r11,0x1
+  082A4E734  7D495C30             srw r9,r10,r11
+  082A4E738  2B090001             cmplwi cr6,r9,0x1
+  082A4E73C  4199FFF4             bgt cr6,0x82a4e730
+LAB_82a4e740:
+  082A4E740  396B0001             addi r11,r11,0x1
+  082A4E744  B17D0138             sth r11,0x138(r29)
+  082A4E748  A13F00CA             lhz r9,0xca(r31)
+  082A4E74C  7D280734             extsh r8,r9
+  082A4E750  7F08F000             cmpw cr6,r8,r30
+  082A4E754  4098008C             bge cr6,0x82a4e7e0
+LAB_82a4e758:
+  082A4E758  7F64DB78             or r4,r27,r27
+  082A4E75C  7FA3EB78             or r3,r29,r29
+  082A4E760  48002CB1             bl 0x82a51410
+  082A4E764  2F030000             cmpwi cr6,r3,0x0
+  082A4E768  419800B8             blt cr6,0x82a4e820
+  082A4E76C  815F0018             lwz r10,0x18(r31)
+  082A4E770  813F0014             lwz r9,0x14(r31)
+  082A4E774  817F0010             lwz r11,0x10(r31)
+  082A4E778  7D285278             xor r8,r9,r10
+  082A4E77C  7CEA4050             subf r7,r10,r8
+  082A4E780  90FF0014             stw r7,0x14(r31)
+  082A4E784  A0DF00CA             lhz r6,0xca(r31)
+  082A4E788  7CCA0734             extsh r10,r6
+  082A4E78C  7CAA5A14             add r5,r10,r11
+  082A4E790  7F05F000             cmpw cr6,r5,r30
+  082A4E794  40980064             bge cr6,0x82a4e7f8
+  082A4E798  54CA043E             rlwinm r10,r6,0x0,0x10,0x1f
+  082A4E79C  7D2A5A14             add r9,r10,r11
+  082A4E7A0  7D280734             extsh r8,r9
+  082A4E7A4  5505103A             rlwinm r5,r8,0x2,0x0,0x1d
+  082A4E7A8  B11F00CA             sth r8,0xca(r31)
+  082A4E7AC  80DF0014             lwz r6,0x14(r31)
+  082A4E7B0  7D074378             or r7,r8,r8
+  082A4E7B4  7CC5E12E             stwx r6,r5,r28
+  082A4E7B8  A09F00CA             lhz r4,0xca(r31)
+  082A4E7BC  7C8B0734             extsh r11,r4
+  082A4E7C0  396B0001             addi r11,r11,0x1
+  082A4E7C4  7D6A0734             extsh r10,r11
+  082A4E7C8  B15F00CA             sth r10,0xca(r31)
+  082A4E7CC  935D0038             stw r26,0x38(r29)
+  082A4E7D0  A13F00CA             lhz r9,0xca(r31)
+  082A4E7D4  7D280734             extsh r8,r9
+  082A4E7D8  7F08F000             cmpw cr6,r8,r30
+  082A4E7DC  4198FF7C             blt cr6,0x82a4e758
+LAB_82a4e7e0:
+  082A4E7E0  817F0014             lwz r11,0x14(r31)
+  082A4E7E4  2F0B0000             cmpwi cr6,r11,0x0
+  082A4E7E8  419A0020             beq cr6,0x82a4e808
+  082A4E7EC  B3DB01EA             sth r30,0x1ea(r27)
+  082A4E7F0  38210090             addi r1,r1,0x90
+  082A4E7F4  4803E82C             b 0x82a8d020
+LAB_82a4e7f8:
+  082A4E7F8  3C608004             lis r3,-0x7ffc
+  082A4E7FC  60630002             ori r3,r3,0x2
+  082A4E800  38210090             addi r1,r1,0x90
+  082A4E804  4803E81C             b 0x82a8d020
+LAB_82a4e808:
+  082A4E808  A17F00CA             lhz r11,0xca(r31)
+  082A4E80C  815F0010             lwz r10,0x10(r31)
+  082A4E810  7D2A5850             subf r9,r10,r11
+  082A4E814  3D090001             addis r8,r9,0x1
+  082A4E818  3908FFFF             subi r8,r8,0x1
+  082A4E81C  B11B01EA             sth r8,0x1ea(r27)
+LAB_82a4e820:
+  082A4E820  38210090             addi r1,r1,0x90
+  082A4E824  4803E7FC             b 0x82a8d020
 
 ; 082A4E828  xWMA::prvSetDecTable  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/wma/codecv10/wmaudio/decoder/entropydecstd.cpp:444)
   082A4E828  81630000             lwz r11,0x0(r3)

@@ -83,6 +83,23 @@ LAB_82c6eb9c:
 ; 082C6ECB0  bdConsoleID::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdAntiCheat/bdConsoleID.cpp:40)
   082C6ECB0  7D8802A6             mfspr r12,LR
   082C6ECB4  4800F879             bl 0x82c7e52c
+  082C6ECB8  3BE1FF80             subi r31,r1,0x80
+  082C6ECBC  9421FF80             stwu r1,-0x80(r1)
+  082C6ECC0  7C6B1B78             or r11,r3,r3
+  082C6ECC4  909F009C             stw r4,0x9c(r31)
+  082C6ECC8  7C9E2378             or r30,r4,r4
+  082C6ECCC  39400008             li r10,0x8
+  082C6ECD0  80640000             lwz r3,0x0(r4)
+  082C6ECD4  38BF0050             addi r5,r31,0x50
+  082C6ECD8  915F0050             stw r10,0x50(r31)
+  082C6ECDC  388B0004             addi r4,r11,0x4
+  082C6ECE0  4BFDF321             bl 0x82c4e000
+  082C6ECE4  7C7D1B78             or r29,r3,r3
+  082C6ECE8  7FC3F378             or r3,r30,r30
+  082C6ECEC  4B6E1E4D             bl 0x82350b38
+  082C6ECF0  7FA3EB78             or r3,r29,r29
+  082C6ECF4  383F0080             addi r1,r31,0x80
+  082C6ECF8  4800F884             b 0x82c7e57c
 
 ; 082C6EBC8  bdConsoleID::sizeOf  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdAntiCheat/bdConsoleID.cpp:46)
   082C6EBC8  3860000C             li r3,0xc

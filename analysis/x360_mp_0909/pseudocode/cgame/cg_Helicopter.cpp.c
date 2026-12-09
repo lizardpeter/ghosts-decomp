@@ -5,18 +5,86 @@
 void CG_GetVehicleDef(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  uint uVar1;
+  int iVar3;
+  undefined8 uVar2;
+  
+  iVar3 = FUN_82c7e52c();
+  if (iVar3 == 0) {
+    MyAssertHandler(0xffffffff820065f8,0x1e,0,0xffffffff82000c0c,0xffffffff82000f94);
+  }
+  if (*(int *)(iVar3 + 0xbc) == 0x7ff) {
+    MyAssertHandler(0xffffffff820065f8,0x1f,0,0xffffffff82000c0c,0xffffffff820065cc);
+  }
+  uVar1 = DAT_82fc47a8;
+  if (DAT_830d7704 <= DAT_82fc47a8) {
+    MyAssertHandler(0xffffffff820065f8,0x22,0,0xffffffff82005dc8,DAT_82fc47a8);
+  }
+  uVar2 = CG_GetEntity(uVar1,*(undefined4 *)(iVar3 + 0xbc));
+  VehicleCl_GetClient(uVar1,uVar2);
+  VehicleCl_GetClientDef();
+  return;
 }
 
 
 // 082333068  CG_VehicleHelicopter_DebugDraw  (cgame/cg_Helicopter.cpp:47)
 
-void CG_VehicleHelicopter_DebugDraw(void)
+void CG_VehicleHelicopter_DebugDraw(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  int iVar2;
+  uint uVar3;
+  uint uVar4;
+  double dVar5;
+  double dVar6;
+  undefined8 uVar7;
+  ushort local_60;
+  float local_5c;
+  undefined1 auStack_58 [88];
+  
   FUN_82c7e520();
+  iVar1 = CG_GetLocalClientGlobals();
+  if ((((iVar1 != 0) && (*(int *)(iVar1 + 0xbc) != 0x7ff)) && (*(int *)(iVar1 + 0xbc) != 0)) &&
+     (((*(int *)(iVar1 + 0x2eb4) == *(int *)(iVar1 + 0x17c) &&
+       (iVar2 = CG_GetVehicleDef(), *(int *)(iVar2 + 0x184) != 0)) &&
+      (*(char *)(DAT_8490c578 + 0x10) != '\0')))) {
+    uVar7 = 0;
+    CG_DrawStringExt(0,0x4048000000000000,0x4028000000000000,param_2);
+    va(0xffffffff820066e8,*(undefined4 *)(iVar1 + 0x110));
+    CG_DrawStringExt(uVar7,0x404e000000000000,0x4028000000000000,param_2);
+    va(0xffffffff820066cc,*(undefined4 *)(iVar1 + 0x114));
+    CG_DrawStringExt(uVar7,0x4052000000000000,0x4028000000000000,param_2);
+    va(0xffffffff820066ac,(double)*(float *)(iVar1 + 0x118));
+    CG_DrawStringExt(uVar7,0x4055000000000000,0x4028000000000000,param_2);
+    va(0xffffffff82006680,(double)*(float *)(iVar1 + 0x11c),(double)*(float *)(iVar1 + 0x120));
+    CG_DrawStringExt(uVar7,0x4058000000000000,0x4028000000000000,param_2);
+    va(0xffffffff8200665c,(double)*(float *)(iVar1 + 0xf8),(double)*(float *)(iVar1 + 0xfc));
+    CG_DrawStringExt(uVar7,0x405b000000000000,0x4028000000000000,param_2);
+    uVar4 = *(uint *)(iVar1 + 0x114) & 0xffff;
+    uVar3 = Com_GetCSplinePointCount(*(uint *)(iVar1 + 0x110) & 0xffff);
+    if ((int)uVar4 < (int)((uVar3 & 0xffff) - 1)) {
+      dVar6 = (double)(*(float *)(iVar2 + 0x19c) * 17.6 * 3.0);
+      Com_CalcCSplinePosition
+                ((double)*(float *)(iVar1 + 0x118),*(uint *)(iVar1 + 0x110) & 0xffff,uVar4);
+      uVar7 = 0x4024000000000000;
+      CG_DebugSphere(0x4024000000000000,auStack_58);
+      dVar5 = 1000.0;
+      if ((float)(dVar6 - 1000.0) < 0.0) {
+        dVar5 = dVar6;
+      }
+      Com_CalcCSplineAccuratePointAlongSpline
+                (dVar5,(double)*(float *)(iVar1 + 0x118),0x3fe0000000000000,
+                 *(uint *)(iVar1 + 0x110) & 0xffff,0xffffffff82000000,
+                 *(uint *)(iVar1 + 0x114) & 0xffff);
+      uVar4 = Com_GetCSplinePointCount(*(uint *)(iVar1 + 0x110) & 0xffff);
+      if ((int)(uint)local_60 < (int)((uVar4 & 0xffff) - 1)) {
+        Com_CalcCSplinePosition((double)local_5c,*(uint *)(iVar1 + 0x110) & 0xffff);
+        CG_DebugSphere(uVar7,auStack_58);
+      }
+    }
+  }
+  return;
 }
 
 

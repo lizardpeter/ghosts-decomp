@@ -2,51 +2,308 @@
 
 // 082A233A0  dwFetchPublisherFile  (DW/dwStorage.cpp:21)
 
-void dwFetchPublisherFile(void)
+undefined8 dwFetchPublisherFile(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar3;
+  ulonglong uVar1;
+  undefined8 uVar2;
+  int *piVar4;
+  int local_80 [4];
+  undefined1 auStack_70 [112];
+  
+  iVar3 = FUN_82c7e528();
+  if (iVar3 == 0) {
+    MyAssertHandler(0xffffffff82231450,0x16,0,0xffffffff82000c0c,0xffffffff820e0994);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82231450,0x17,0,0xffffffff82000c0c,0xffffffff822314c8);
+  }
+  piVar4 = (int *)param_2;
+  if (*piVar4 == 0) {
+    MyAssertHandler(0xffffffff82231450,0x18,0,0xffffffff82000c0c,0xffffffff822314b0);
+  }
+  if (piVar4[0x62] == 0) {
+    MyAssertHandler(0xffffffff82231450,0x19,0,0xffffffff82000c0c,0xffffffff8223149c);
+  }
+  uVar1 = dwGetStorage(*(undefined1 *)(iVar3 + 0x29),0xffffffff82002ee0);
+  if ((uVar1 & 0xffffffff) == 0) {
+    Com_Printf(0x10,0xffffffff82230844,0xffffffff82231434);
+    dwLobbyErrorCodeToString(2,auStack_70,0x40);
+    Com_Printf(0x10,0xffffffff822313a8,*(undefined4 *)(iVar3 + 0x24),2,auStack_70);
+    TaskManager_ClearTask(iVar3);
+    uVar2 = 0;
+  }
+  else {
+    piVar4[2] = 0;
+    piVar4[0x5f] = piVar4[0x62];
+    piVar4[0x60] = piVar4[0x61];
+    bdStorage__getPublisherFile(local_80,uVar1,*piVar4,param_2 + 0x178);
+    if (local_80[0] == 0) {
+      Com_Printf(0x10,0xffffffff82230844,0xffffffff82231434);
+      dwLobbyErrorCodeToString(5,auStack_70,0x40);
+      Com_PrintError(0x10,0xffffffff82231404,*(undefined4 *)(iVar3 + 0x24),5,auStack_70);
+      TaskManager_ClearTask(iVar3);
+      bdReference<bdRemoteTask>___bdReference<bdRemoteTask>(local_80);
+      uVar2 = 0;
+    }
+    else {
+      bdReference<bdRemoteTask>__operator_(iVar3 + 4,local_80);
+      bdReference<bdRemoteTask>___bdReference<bdRemoteTask>(local_80);
+      uVar2 = 1;
+    }
+  }
+  return uVar2;
 }
 
 
 // 082A23588  dwFetchUserFile  (DW/dwStorage.cpp:51)
 
-void dwFetchUserFile(void)
+undefined8 dwFetchUserFile(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar3;
+  ulonglong uVar1;
+  undefined8 uVar2;
+  char cVar4;
+  int *piVar5;
+  int local_80 [2];
+  undefined1 auStack_78 [8];
+  undefined1 auStack_70 [112];
+  
+  iVar3 = FUN_82c7e528();
+  if (iVar3 == 0) {
+    MyAssertHandler(0xffffffff82231450,0x34,0,0xffffffff82000c0c,0xffffffff820e0994);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82231450,0x35,0,0xffffffff82000c0c,0xffffffff822314c8);
+  }
+  piVar5 = (int *)param_2;
+  if (*piVar5 == 0) {
+    MyAssertHandler(0xffffffff82231450,0x36,0,0xffffffff82000c0c,0xffffffff822314b0);
+  }
+  if (piVar5[0x62] == 0) {
+    MyAssertHandler(0xffffffff82231450,0x37,0,0xffffffff82000c0c,0xffffffff8223149c);
+  }
+  uVar1 = dwGetStorage(*(undefined1 *)(iVar3 + 0x29),param_2 + 0x18c);
+  if ((uVar1 & 0xffffffff) == 0) {
+    Com_Printf(0x10,0xffffffff82230844,0xffffffff82231434);
+    dwLobbyErrorCodeToString(2,auStack_70,0x40);
+    Com_Printf(0x10,0xffffffff822313a8,*(undefined4 *)(iVar3 + 0x24),2,auStack_70);
+    TaskManager_ClearTask(iVar3);
+    uVar2 = 0;
+  }
+  else {
+    cVar4 = dwGetOnlineUserID(*(undefined1 *)(iVar3 + 0x29),auStack_78);
+    if (cVar4 == '\0') {
+      Com_Printf(0x10,0xffffffff82231520);
+      Com_Printf(0x10,0xffffffff82230844,0xffffffff82231434);
+      dwLobbyErrorCodeToString(5,auStack_70,0x40);
+      Com_PrintError(0x10,0xffffffff82231404,*(undefined4 *)(iVar3 + 0x24),5,auStack_70);
+      TaskManager_ClearTask(iVar3);
+      uVar2 = 0;
+    }
+    else {
+      piVar5[2] = 0;
+      piVar5[0x5f] = piVar5[0x62];
+      piVar5[0x60] = piVar5[0x61];
+      bdStorage__getFile(local_80,uVar1,*piVar5,param_2 + 0x178,param_2 + 0x1a0);
+      if (local_80[0] == 0) {
+        dwStorageHandleTaskError(iVar3,5);
+        bdReference<bdRemoteTask>___bdReference<bdRemoteTask>(local_80);
+        uVar2 = 0;
+      }
+      else {
+        Com_Printf(0x10,0xffffffff822314d8,*piVar5,param_2 + 0x18c,*(undefined8 *)(piVar5 + 0x6e),
+                   param_2 + 0x1a8);
+        bdReference<bdRemoteTask>__operator_(iVar3 + 4,local_80);
+        bdReference<bdRemoteTask>___bdReference<bdRemoteTask>(local_80);
+        uVar2 = 1;
+      }
+    }
+  }
+  return uVar2;
 }
 
 
 // 082A237D8  dwFetchFileComplete  (DW/dwStorage.cpp:91)
 
-void dwFetchFileComplete(void)
+undefined8 dwFetchFileComplete(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  bool bVar1;
+  int iVar4;
+  undefined8 uVar2;
+  int iVar5;
+  undefined8 uVar3;
+  int iVar6;
+  int iVar7;
+  undefined1 auStack_70 [112];
+  
+  iVar4 = FUN_82c7e524();
+  if (iVar4 == 0) {
+    MyAssertHandler(0xffffffff82231450,0x5c,0,0xffffffff82000c0c,0xffffffff820e0994);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82231450,0x5d,0,0xffffffff82000c0c,0xffffffff822314c8);
+  }
+  if (*(int *)(iVar4 + 4) == 0) {
+    Com_Printf(0x10,0xffffffff82231564);
+    Com_Printf(0x10,0xffffffff82230844,0xffffffff82231434);
+    dwLobbyErrorCodeToString(4,auStack_70,0x40);
+    Com_PrintError(0x10,0xffffffff82231404,*(undefined4 *)(iVar4 + 0x24),4,auStack_70);
+    TaskManager_ClearTask(iVar4);
+    uVar2 = 2;
+  }
+  else {
+    iVar5 = dwGetStorage(*(undefined1 *)(iVar4 + 0x29),param_2 + 0x18c);
+    if (iVar5 == 0) {
+      Com_Printf(0x10,0xffffffff82230844,0xffffffff82231434);
+      dwLobbyErrorCodeToString(2,auStack_70,0x40);
+      Com_Printf(0x10,0xffffffff822313a8,*(undefined4 *)(iVar4 + 0x24),2,auStack_70);
+      TaskManager_ClearTask(iVar4);
+      uVar2 = 2;
+    }
+    else {
+      dwLobbyPump(*(undefined1 *)(iVar4 + 0x29));
+      uVar3 = (**(code **)(**(int **)(iVar4 + 4) + 4))();
+      uVar2 = bdRemoteTask__getErrorCode(*(undefined4 *)(iVar4 + 4));
+      bVar1 = false;
+      iVar5 = (int)param_2;
+      iVar6 = (int)uVar2;
+      *(int *)(iVar5 + 4) = iVar6;
+      if (((int)uVar3 == 2) &&
+         (iVar7 = bdRemoteTask__getNumResults(*(undefined4 *)(iVar4 + 4)), iVar7 == 1)) {
+        bVar1 = true;
+        *(undefined4 *)(iVar5 + 8) = *(undefined4 *)(iVar5 + 0x180);
+      }
+      if ((iVar6 == 0) || (iVar6 == 1000)) {
+        uVar2 = dwTaskStatusConvert(uVar3,uVar2);
+        if (((int)uVar3 == 2) && (!bVar1)) {
+          uVar2 = 2;
+        }
+      }
+      else {
+        uVar2 = dwStorageHandleTaskError(iVar4,uVar2);
+      }
+    }
+  }
+  return uVar2;
 }
 
 
 // 082A239D0  dwCreateFile  (DW/dwStorage.cpp:138)
 
-void dwCreateFile(void)
+undefined8 dwCreateFile(undefined8 param_1,ulonglong param_2,undefined8 param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  int iVar1;
+  int iVar4;
+  ulonglong uVar2;
+  undefined8 uVar3;
+  int *piVar5;
+  undefined1 auStack_90 [8];
+  undefined8 local_88;
+  undefined1 auStack_80 [128];
+  
+  iVar4 = FUN_82c7e520();
+  if (iVar4 == 0) {
+    MyAssertHandler(0xffffffff82231450,0x8b,0,0xffffffff82000c0c,0xffffffff820e0994);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82231450,0x8c,0,0xffffffff82000c0c,0xffffffff822314c8);
+  }
+  piVar5 = (int *)param_2;
+  if (*piVar5 == 0) {
+    MyAssertHandler(0xffffffff82231450,0x8d,0,0xffffffff82000c0c,0xffffffff822314b0);
+  }
+  if (piVar5[0x62] == 0) {
+    MyAssertHandler(0xffffffff82231450,0x8e,0,0xffffffff82000c0c,0xffffffff8223149c);
+  }
+  uVar2 = dwGetStorage(*(undefined1 *)(iVar4 + 0x29),param_2 + 0x18c);
+  if ((uVar2 & 0xffffffff) == 0) {
+    Com_Printf(0x10,0xffffffff82230844,0xffffffff82231434);
+    dwLobbyErrorCodeToString(2,auStack_80,0x40);
+    Com_Printf(0x10,0xffffffff822313a8,*(undefined4 *)(iVar4 + 0x24),2,auStack_80);
+    TaskManager_ClearTask(iVar4);
+    uVar3 = 0;
+  }
+  else {
+    Com_Printf(0x10,0xffffffff8223158c,*piVar5);
+    local_88 = 0;
+    bdUserAccountID__bdUserAccountID(auStack_80,&local_88);
+    piVar5 = (int *)bdStorage__uploadFile
+                              (auStack_90,uVar2,*piVar5,param_3,param_4,0,auStack_80,param_2 + 0x10)
+    ;
+    iVar1 = *piVar5;
+    bdReference<bdRemoteTask>___bdReference<bdRemoteTask>(auStack_90);
+    bdUserAccountID___bdUserAccountID(auStack_80);
+    if (iVar1 == 0) {
+      Com_Printf(0x10,0xffffffff82230844,0xffffffff82231434);
+      dwLobbyErrorCodeToString(5,auStack_80,0x40);
+      Com_PrintError(0x10,0xffffffff82231404,*(undefined4 *)(iVar4 + 0x24),5,auStack_80);
+      TaskManager_ClearTask(iVar4);
+      uVar3 = 0;
+    }
+    else {
+      bdReference<bdRemoteTask>__operator_(iVar4 + 4,iVar1);
+      uVar3 = 1;
+    }
+  }
+  return uVar3;
 }
 
 
 // 082A23BE0  dwCreateFileComplete  (DW/dwStorage.cpp:169)
 
-void dwCreateFileComplete(void)
+undefined8 dwCreateFileComplete(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar2;
+  undefined8 uVar1;
+  int iVar3;
+  int iVar4;
+  undefined1 auStack_60 [96];
+  
+  iVar2 = FUN_82c7e52c();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff82231450,0xaa,0,0xffffffff82000c0c,0xffffffff820e0994);
+  }
+  if (*(int *)(iVar2 + 4) == 0) {
+    Com_Printf(0x10,0xffffffff822315ac);
+    Com_Printf(0x10,0xffffffff82230844,0xffffffff82231434);
+    dwLobbyErrorCodeToString(4,auStack_60,0x40);
+    Com_PrintError(0x10,0xffffffff82231404,*(undefined4 *)(iVar2 + 0x24),4,auStack_60);
+    TaskManager_ClearTask(iVar2);
+    uVar1 = 2;
+  }
+  else {
+    iVar3 = dwGetStorage(*(undefined1 *)(iVar2 + 0x29),param_2 + 0x18c);
+    if (iVar3 == 0) {
+      Com_Printf(0x10,0xffffffff82230844,0xffffffff82231434);
+      dwLobbyErrorCodeToString(2,auStack_60,0x40);
+      Com_Printf(0x10,0xffffffff822313a8,*(undefined4 *)(iVar2 + 0x24),2,auStack_60);
+      TaskManager_ClearTask(iVar2);
+      uVar1 = 2;
+    }
+    else {
+      dwLobbyPump(*(undefined1 *)(iVar2 + 0x29));
+      uVar1 = (**(code **)(**(int **)(iVar2 + 4) + 4))();
+      iVar4 = bdRemoteTask__getErrorCode(*(undefined4 *)(iVar2 + 4));
+      iVar3 = (int)param_2;
+      *(int *)(iVar3 + 4) = iVar4;
+      if ((int)uVar1 == 2) {
+        *(undefined4 *)(iVar3 + 8) = *(undefined4 *)(iVar3 + 0xc0);
+      }
+      if (iVar4 == 0) {
+        uVar1 = dwTaskStatusConvert(uVar1,0);
+      }
+      else {
+        uVar1 = dwStorageHandleTaskError(iVar2);
+      }
+    }
+  }
+  return uVar1;
 }
 
 
@@ -65,80 +322,400 @@ void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)
 
 // 082A23D70  dwUpdateFile  (DW/dwStorage.cpp:207)
 
-void dwUpdateFile(void)
+undefined8 dwUpdateFile(undefined8 param_1,ulonglong param_2,undefined8 param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  int iVar1;
+  int iVar4;
+  ulonglong uVar2;
+  undefined8 uVar3;
+  int *piVar5;
+  undefined1 auStack_90 [16];
+  undefined1 auStack_80 [128];
+  
+  iVar4 = FUN_82c7e520();
+  if (iVar4 == 0) {
+    MyAssertHandler(0xffffffff82231450,0xd0,0,0xffffffff82000c0c,0xffffffff820e0994);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82231450,0xd1,0,0xffffffff82000c0c,0xffffffff822314c8);
+  }
+  piVar5 = (int *)param_2;
+  if (*piVar5 == 0) {
+    MyAssertHandler(0xffffffff82231450,0xd2,0,0xffffffff82000c0c,0xffffffff822314b0);
+  }
+  if (piVar5[0x62] == 0) {
+    MyAssertHandler(0xffffffff82231450,0xd3,0,0xffffffff82000c0c,0xffffffff8223149c);
+  }
+  uVar2 = dwGetStorage(*(undefined1 *)(iVar4 + 0x29),param_2 + 0x18c);
+  if ((uVar2 & 0xffffffff) == 0) {
+    Com_Printf(0x10,0xffffffff82230844,0xffffffff82231434);
+    dwLobbyErrorCodeToString(2,auStack_80,0x40);
+    Com_Printf(0x10,0xffffffff822313a8,*(undefined4 *)(iVar4 + 0x24),2,auStack_80);
+    TaskManager_ClearTask(iVar4);
+    uVar3 = 0;
+  }
+  else {
+    Com_Printf(0x10,0xffffffff822315d4,*piVar5);
+    piVar5 = (int *)bdStorage__uploadFile
+                              (auStack_90,uVar2,*piVar5,param_3,param_4,0,param_2 + 0x1a0,
+                               param_2 + 0x10);
+    iVar1 = *piVar5;
+    bdReference<bdRemoteTask>___bdReference<bdRemoteTask>(auStack_90);
+    if (iVar1 == 0) {
+      Com_Printf(0x10,0xffffffff82230844,0xffffffff82231434);
+      dwLobbyErrorCodeToString(5,auStack_80,0x40);
+      Com_PrintError(0x10,0xffffffff82231404,*(undefined4 *)(iVar4 + 0x24),5,auStack_80);
+      TaskManager_ClearTask(iVar4);
+      uVar3 = 0;
+    }
+    else {
+      bdReference<bdRemoteTask>__operator_(iVar4 + 4,iVar1);
+      uVar3 = 1;
+    }
+  }
+  return uVar3;
 }
 
 
 // 082A23F60  dwUpdateFileComplete  (DW/dwStorage.cpp:237)
 
-void dwUpdateFileComplete(void)
+undefined8 dwUpdateFileComplete(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar3;
+  undefined8 uVar1;
+  int iVar4;
+  undefined8 uVar2;
+  undefined1 auStack_60 [96];
+  
+  iVar3 = FUN_82c7e52c();
+  if (iVar3 == 0) {
+    MyAssertHandler(0xffffffff82231450,0xee,0,0xffffffff82000c0c,0xffffffff820e0994);
+  }
+  if (*(int *)(iVar3 + 4) == 0) {
+    Com_Printf(0x10,0xffffffff822315f4);
+    Com_Printf(0x10,0xffffffff82230844,0xffffffff82231434);
+    dwLobbyErrorCodeToString(4,auStack_60,0x40);
+    Com_PrintError(0x10,0xffffffff82231404,*(undefined4 *)(iVar3 + 0x24),4,auStack_60);
+    TaskManager_ClearTask(iVar3);
+    uVar1 = 2;
+  }
+  else {
+    iVar4 = dwGetStorage(*(undefined1 *)(iVar3 + 0x29),param_2 + 0x18c);
+    if (iVar4 == 0) {
+      Com_Printf(0x10,0xffffffff82230844,0xffffffff82231434);
+      dwLobbyErrorCodeToString(2,auStack_60,0x40);
+      Com_Printf(0x10,0xffffffff822313a8,*(undefined4 *)(iVar3 + 0x24),2,auStack_60);
+      TaskManager_ClearTask(iVar3);
+      uVar1 = 2;
+    }
+    else {
+      dwLobbyPump(*(undefined1 *)(iVar3 + 0x29));
+      uVar1 = (**(code **)(**(int **)(iVar3 + 4) + 4))();
+      uVar2 = bdRemoteTask__getErrorCode(*(undefined4 *)(iVar3 + 4));
+      *(int *)((int)param_2 + 4) = (int)uVar2;
+      if ((int)uVar2 == 0) {
+        uVar1 = dwTaskStatusConvert(uVar1,0);
+      }
+      else {
+        uVar1 = dwStorageHandleTaskError(iVar3,uVar2);
+      }
+    }
+  }
+  return uVar1;
 }
 
 
 // 082A240E0  dwFetchFileInfoPersonalStorage  (DW/dwStorage.cpp:270)
 
-void dwFetchFileInfoPersonalStorage(void)
+undefined8 dwFetchFileInfoPersonalStorage(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  int iVar3;
+  ulonglong uVar2;
+  int *piVar4;
+  undefined1 auStack_80 [8];
+  undefined8 local_78;
+  undefined1 auStack_70 [112];
+  
+  iVar3 = FUN_82c7e528();
+  if (iVar3 == 0) {
+    MyAssertHandler(0xffffffff82231450,0x10f,0,0xffffffff82000c0c,0xffffffff820e0994);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82231450,0x110,0,0xffffffff82000c0c,0xffffffff822314c8);
+  }
+  piVar4 = (int *)param_2;
+  if (*piVar4 == 0) {
+    MyAssertHandler(0xffffffff82231450,0x111,0,0xffffffff82000c0c,0xffffffff822314b0);
+  }
+  uVar2 = dwGetStorage(*(undefined1 *)(iVar3 + 0x29),param_2 + 0x18c);
+  if ((uVar2 & 0xffffffff) == 0) {
+    Com_Printf(0x10,0xffffffff82230844,0xffffffff82231434);
+    dwLobbyErrorCodeToString(2,auStack_70,0x40);
+    Com_Printf(0x10,0xffffffff822313a8,*(undefined4 *)(iVar3 + 0x24),2,auStack_70);
+    TaskManager_ClearTask(iVar3);
+  }
+  else {
+    Com_Printf(0x10,0xffffffff8223161c,*piVar4);
+    if (*piVar4 != 0) {
+      local_78 = 0;
+      bdUserAccountID__bdUserAccountID(auStack_70,&local_78);
+      piVar4 = (int *)bdStorage__listFilesByOwner
+                                (auStack_80,uVar2,auStack_70,0,param_2 + 0x10,1,0,*piVar4);
+      iVar1 = *piVar4;
+      bdReference<bdRemoteTask>___bdReference<bdRemoteTask>(auStack_80);
+      bdUserAccountID___bdUserAccountID(auStack_70);
+      if (iVar1 != 0) {
+        bdReference<bdRemoteTask>__operator_(iVar3 + 4,iVar1);
+        return 1;
+      }
+    }
+    Com_Printf(0x10,0xffffffff82230844,0xffffffff82231434);
+    dwLobbyErrorCodeToString(5,auStack_70,0x40);
+    Com_PrintError(0x10,0xffffffff82231404,*(undefined4 *)(iVar3 + 0x24),5,auStack_70);
+    TaskManager_ClearTask(iVar3);
+  }
+  return 0;
 }
 
 
 // 082A242C8  dwFetchFileInfo  (DW/dwStorage.cpp:302)
 
-void dwFetchFileInfo(void)
+undefined8 dwFetchFileInfo(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  int iVar3;
+  ulonglong uVar2;
+  int *piVar4;
+  undefined1 auStack_80 [16];
+  undefined1 auStack_70 [112];
+  
+  iVar3 = FUN_82c7e528();
+  if (iVar3 == 0) {
+    MyAssertHandler(0xffffffff82231450,0x12f,0,0xffffffff82000c0c,0xffffffff820e0994);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82231450,0x130,0,0xffffffff82000c0c,0xffffffff822314c8);
+  }
+  piVar4 = (int *)param_2;
+  if (*piVar4 == 0) {
+    MyAssertHandler(0xffffffff82231450,0x131,0,0xffffffff82000c0c,0xffffffff822314b0);
+  }
+  uVar2 = dwGetStorage(*(undefined1 *)(iVar3 + 0x29),param_2 + 0x18c);
+  if ((uVar2 & 0xffffffff) == 0) {
+    Com_Printf(0x10,0xffffffff82230844,0xffffffff82231434);
+    dwLobbyErrorCodeToString(2,auStack_70,0x40);
+    Com_Printf(0x10,0xffffffff822313a8,*(undefined4 *)(iVar3 + 0x24),2,auStack_70);
+    TaskManager_ClearTask(iVar3);
+  }
+  else {
+    Com_Printf(0x10,0xffffffff8223161c,*piVar4);
+    if (*piVar4 != 0) {
+      piVar4 = (int *)bdStorage__listAllPublisherFiles(auStack_80,uVar2,0,param_2 + 200,1,0);
+      iVar1 = *piVar4;
+      bdReference<bdRemoteTask>___bdReference<bdRemoteTask>(auStack_80);
+      if (iVar1 != 0) {
+        bdReference<bdRemoteTask>__operator_(iVar3 + 4,iVar1);
+        return 1;
+      }
+    }
+    Com_Printf(0x10,0xffffffff82230844,0xffffffff82231434);
+    dwLobbyErrorCodeToString(5,auStack_70,0x40);
+    Com_PrintError(0x10,0xffffffff82231404,*(undefined4 *)(iVar3 + 0x24),5,auStack_70);
+    TaskManager_ClearTask(iVar3);
+  }
+  return 0;
 }
 
 
 // 082A24490  dwFetchFileInfoComplete  (DW/dwStorage.cpp:334)
 
-void dwFetchFileInfoComplete(void)
+undefined8 dwFetchFileInfoComplete(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar3;
+  undefined8 uVar1;
+  int iVar4;
+  undefined8 uVar2;
+  undefined1 auStack_60 [96];
+  
+  iVar3 = FUN_82c7e52c();
+  if (iVar3 == 0) {
+    MyAssertHandler(0xffffffff82231450,0x14f,0,0xffffffff82000c0c,0xffffffff820e0994);
+  }
+  if (*(int *)(iVar3 + 4) == 0) {
+    Com_Printf(0x10,0xffffffff82231648);
+    Com_Printf(0x10,0xffffffff82230844,0xffffffff82231434);
+    dwLobbyErrorCodeToString(4,auStack_60,0x40);
+    Com_PrintError(0x10,0xffffffff82231404,*(undefined4 *)(iVar3 + 0x24),4,auStack_60);
+    TaskManager_ClearTask(iVar3);
+    uVar1 = 2;
+  }
+  else {
+    iVar4 = dwGetStorage(*(undefined1 *)(iVar3 + 0x29),param_2 + 0x18c);
+    if (iVar4 == 0) {
+      Com_Printf(0x10,0xffffffff82230844,0xffffffff82231434);
+      dwLobbyErrorCodeToString(2,auStack_60,0x40);
+      Com_Printf(0x10,0xffffffff822313a8,*(undefined4 *)(iVar3 + 0x24),2,auStack_60);
+      TaskManager_ClearTask(iVar3);
+      uVar1 = 2;
+    }
+    else {
+      dwLobbyPump(*(undefined1 *)(iVar3 + 0x29));
+      uVar1 = (**(code **)(**(int **)(iVar3 + 4) + 4))();
+      uVar2 = bdRemoteTask__getErrorCode(*(undefined4 *)(iVar3 + 4));
+      *(int *)((int)param_2 + 4) = (int)uVar2;
+      if ((int)uVar2 == 0) {
+        uVar1 = dwTaskStatusConvert(uVar1,0);
+      }
+      else {
+        uVar1 = dwStorageHandleTaskError(iVar3,uVar2);
+      }
+    }
+  }
+  return uVar1;
 }
 
 
 // 082A232C0  dwStorageHandleTaskError  (DW/dwStorage.cpp:368)
 
-void dwStorageHandleTaskError(void)
+undefined8 dwStorageHandleTaskError(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  undefined1 auStack_70 [112];
+  
+  iVar1 = FUN_82c7e528();
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff82231450,0x171,0,0xffffffff82000c0c,0xffffffff820e0994);
+  }
+  Com_Printf(0x10,0xffffffff82230844,0xffffffff82231434);
+  dwLobbyErrorCodeToString(param_2,auStack_70,0x40);
+  if ((int)param_2 == 2) {
+    Com_Printf(0x10,0xffffffff822313a8,*(undefined4 *)(iVar1 + 0x24),2,auStack_70);
+  }
+  else {
+    Com_PrintError(0x10,0xffffffff82231404,*(undefined4 *)(iVar1 + 0x24),param_2);
+  }
+  TaskManager_ClearTask(iVar1);
+  if ((int)param_2 == 1) {
+    MyAssertHandler(0xffffffff82231450,0x186,0,0xffffffff82000c0c,0xffffffff822307f0);
+  }
+  return 2;
 }
 
 
 // 082A24610  dwDeleteFile  (DW/dwStorage.cpp:397)
 
-void dwDeleteFile(void)
+undefined8 dwDeleteFile(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar3;
+  ulonglong uVar1;
+  undefined8 uVar2;
+  char cVar4;
+  int local_70 [2];
+  undefined1 auStack_68 [8];
+  undefined1 auStack_60 [96];
+  
+  iVar3 = FUN_82c7e52c();
+  if (iVar3 == 0) {
+    MyAssertHandler(0xffffffff82231450,0x18e,0,0xffffffff82000c0c,0xffffffff820e0994);
+  }
+  uVar1 = dwGetStorage(*(undefined1 *)(iVar3 + 0x29),param_3);
+  if ((uVar1 & 0xffffffff) == 0) {
+    Com_Printf(0x10,0xffffffff82230844,0xffffffff82231434);
+    dwLobbyErrorCodeToString(2,auStack_60,0x40);
+    Com_Printf(0x10,0xffffffff822313a8,*(undefined4 *)(iVar3 + 0x24),2,auStack_60);
+    TaskManager_ClearTask(iVar3);
+    uVar2 = 0;
+  }
+  else {
+    cVar4 = dwGetOnlineUserID(*(undefined1 *)(iVar3 + 0x29),auStack_68);
+    if (cVar4 == '\0') {
+      Com_Printf(0x10,0xffffffff82230844,0xffffffff82231434);
+      dwLobbyErrorCodeToString(5,auStack_60,0x40);
+      Com_PrintError(0x10,0xffffffff82231404,*(undefined4 *)(iVar3 + 0x24),5,auStack_60);
+      TaskManager_ClearTask(iVar3);
+      uVar2 = 0;
+    }
+    else {
+      uVar2 = bdUserAccountID__bdUserAccountID(auStack_60);
+      bdStorage__removeFile(local_70,uVar1,param_2,uVar2);
+      bdUserAccountID___bdUserAccountID(auStack_60);
+      if (local_70[0] == 0) {
+        dwStorageHandleTaskError(iVar3,5);
+        bdReference<bdRemoteTask>___bdReference<bdRemoteTask>(local_70);
+        uVar2 = 0;
+      }
+      else {
+        bdReference<bdRemoteTask>__operator_(iVar3 + 4,local_70);
+        bdReference<bdRemoteTask>___bdReference<bdRemoteTask>(local_70);
+        uVar2 = 1;
+      }
+    }
+  }
+  return uVar2;
 }
 
 
 // 082A247A8  dwDeleteFileComplete  (DW/dwStorage.cpp:428)
 
-void dwDeleteFileComplete(void)
+undefined8 dwDeleteFileComplete(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  bool bVar1;
+  int iVar4;
+  undefined8 uVar2;
+  int iVar5;
+  undefined8 uVar3;
+  undefined1 auStack_70 [112];
+  
+  iVar4 = FUN_82c7e528();
+  if (iVar4 == 0) {
+    MyAssertHandler(0xffffffff82231450,0x1ad,0,0xffffffff82000c0c,0xffffffff820e0994);
+  }
+  if (*(int *)(iVar4 + 4) == 0) {
+    Com_Printf(0x10,0xffffffff82231564);
+    Com_Printf(0x10,0xffffffff82230844,0xffffffff82231434);
+    dwLobbyErrorCodeToString(4,auStack_70,0x40);
+    Com_PrintError(0x10,0xffffffff82231404,*(undefined4 *)(iVar4 + 0x24),4,auStack_70);
+    TaskManager_ClearTask(iVar4);
+    uVar2 = 2;
+  }
+  else {
+    iVar5 = dwGetStorage(*(undefined1 *)(iVar4 + 0x29),param_2);
+    if (iVar5 == 0) {
+      Com_Printf(0x10,0xffffffff82230844,0xffffffff82231434);
+      dwLobbyErrorCodeToString(2,auStack_70,0x40);
+      Com_Printf(0x10,0xffffffff822313a8,*(undefined4 *)(iVar4 + 0x24),2,auStack_70);
+      TaskManager_ClearTask(iVar4);
+      uVar2 = 2;
+    }
+    else {
+      dwLobbyPump(*(undefined1 *)(iVar4 + 0x29));
+      uVar3 = (**(code **)(**(int **)(iVar4 + 4) + 4))();
+      uVar2 = bdRemoteTask__getErrorCode(*(undefined4 *)(iVar4 + 4));
+      bVar1 = false;
+      if (((int)uVar3 == 2) &&
+         (iVar5 = bdRemoteTask__getNumResults(*(undefined4 *)(iVar4 + 4)), iVar5 == 1)) {
+        bVar1 = true;
+      }
+      if (((int)uVar2 == 0) || ((int)uVar2 == 1000)) {
+        uVar2 = dwTaskStatusConvert(uVar3,uVar2);
+        if (((int)uVar3 == 2) && (!bVar1)) {
+          uVar2 = 2;
+        }
+      }
+      else {
+        uVar2 = dwStorageHandleTaskError(iVar4,uVar2);
+      }
+    }
+  }
+  return uVar2;
 }
 

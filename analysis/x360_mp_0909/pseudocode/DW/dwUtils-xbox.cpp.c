@@ -2,11 +2,63 @@
 
 // 082A24F50  dwGetLobbyService  (DW/dwUtils-xbox.cpp:26)
 
-void dwGetLobbyService(void)
+undefined4 dwGetLobbyService(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  bool bVar1;
+  int iVar2;
+  ulonglong uVar3;
+  char cVar7;
+  int iVar5;
+  ulonglong uVar4;
+  undefined4 uVar6;
+  
+  uVar3 = FUN_82c7e528();
+  if (3 < (uVar3 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff822318f8,0x1b,0,0xffffffff8206f5b8,uVar3,4);
+  }
+  cVar7 = Live_UserIsGuest(uVar3);
+  if (cVar7 == '\0') {
+    iVar2 = (int)uVar3 * 0x9c;
+    if (*(int *)(&DAT_84967a58 + iVar2) == 0) {
+      iVar5 = bdMemory__allocate(0x248);
+      if (iVar5 == 0) {
+        uVar4 = 0;
+      }
+      else {
+        uVar4 = bdLobbyService__bdLobbyService();
+      }
+      *(int *)(&DAT_84967a58 + iVar2) = (int)uVar4;
+      if ((uVar4 & 0xffffffff) != 0) {
+        if ((uVar3 & 0xffffffff) < 4) {
+          bVar1 = (int)uVar3 != 0;
+          if (uVar3 == 1 && bVar1) {
+            bdLobbyService__registerEventHandler(uVar4,0xffffffff8496516c);
+          }
+          else if (uVar3 == 2 && bVar1) {
+            bdLobbyService__registerEventHandler(uVar4,0xffffffff84965170);
+          }
+          else if (bVar1) {
+            bdLobbyService__registerEventHandler(uVar4,0xffffffff84965174);
+          }
+          else {
+            bdLobbyService__registerEventHandler(uVar4,0xffffffff84965168);
+          }
+        }
+        else {
+          MyAssertHandler(0xffffffff822318f8,0x3e,0,0xffffffff822318cc);
+        }
+      }
+    }
+    if (*(int *)(&DAT_84967a58 + iVar2) == 0) {
+      MyAssertHandler(0xffffffff822318f8,0x44,0,0xffffffff82000c0c,0xffffffff822318a0);
+    }
+    uVar6 = *(undefined4 *)(&DAT_84967a58 + iVar2);
+  }
+  else {
+    uVar6 = 0;
+  }
+  return uVar6;
 }
 
 
@@ -33,7 +85,6 @@ void dwResetLogonAttempts(ulonglong param_1)
 
 {
   if (3 < (param_1 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff822318f8,0x57,0,0xffffffff8206f5b8,param_1,4);
   }
   DAT_84998c64 = 0;
@@ -49,7 +100,6 @@ undefined4 dwGetNumLogonAttempts(ulonglong param_1)
 
 {
   if (3 < (param_1 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff822318f8,0x61,0,0xffffffff8206f5b8,param_1,4);
   }
   return (&DAT_84967aec)[(int)param_1 * 0x27];
@@ -62,7 +112,6 @@ void dwSetLogonStatus(ulonglong param_1,undefined4 param_2)
 
 {
   if (3 < (param_1 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff822318f8,0x69,0,0xffffffff8206f5b8,param_1,4);
   }
   (&DAT_84967a5c)[(int)param_1 * 0x27] = param_2;
@@ -75,8 +124,23 @@ void dwSetLogonStatus(ulonglong param_1,undefined4 param_2)
 void dwLobbyPump(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined8 uVar1;
+  ulonglong uVar2;
+  int iVar3;
+  
+  uVar1 = FUN_82c7e528();
+  (&DAT_84967a5c)[(int)uVar1 * 0x27] = 0;
+  uVar2 = dwGetLobbyService();
+  if ((uVar2 & 0xffffffff) != 0) {
+    bdLobbyService__pump();
+    iVar3 = bdLobbyService__getStatus(uVar2);
+    if (iVar3 == 2) {
+      (&DAT_84967a5c)[(int)uVar1 * 0x27] = 8;
+      LiveAntiCheat_Pump(uVar1);
+      LiveRegionInfo_Pump(uVar1);
+    }
+  }
+  return;
 }
 
 

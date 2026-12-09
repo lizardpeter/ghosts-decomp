@@ -177,7 +177,150 @@ LAB_82c8675c:
 ; 082C86318  init_namebuf  (<external>/bt/278379/core/public/xbox/xdk/df-src/crt/tmpfile.c:468)
   082C86318  7D8802A6             mfspr r12,LR
   082C8631C  4BFF820D             bl 0x82c7e528
+  082C86320  9421FF80             stwu r1,-0x80(r1)
+  082C86324  7C7E1B78             or r30,r3,r3
+  082C86328  3B800000             li r28,0x0
+  082C8632C  2B030001             cmplwi cr6,r3,0x1
+  082C86330  41980038             blt cr6,0x82c86368
+  082C86334  419A0020             beq cr6,0x82c86354
+  082C86338  2B030003             cmplwi cr6,r3,0x3
+  082C8633C  4098003C             bge cr6,0x82c86378
+  082C86340  3D6084DB             lis r11,-0x7b25
+  082C86344  3B800014             li r28,0x14
+  082C86348  396B34B0             addi r11,r11,0x34b0
+  082C8634C  3BEB0024             addi r31,r11,0x24
+  082C86350  4800002C             b 0x82c8637c
+LAB_82c86354:
+  082C86354  3D6084DB             lis r11,-0x7b25
+  082C86358  3B800014             li r28,0x14
+  082C8635C  396B34B0             addi r11,r11,0x34b0
+  082C86360  3BEB0010             addi r31,r11,0x10
+  082C86364  48000018             b 0x82c8637c
+LAB_82c86368:
+  082C86368  3D6084DB             lis r11,-0x7b25
+  082C8636C  3B800010             li r28,0x10
+  082C86370  3BEB34B0             addi r31,r11,0x34b0
+  082C86374  48000008             b 0x82c8637c
+LAB_82c86378:
+  082C86378  83E10050             lwz r31,0x50(r1)
+LAB_82c8637c:
+  082C8637C  3D60822C             lis r11,-0x7dd4
+  082C86380  7F84E378             or r4,r28,r28
+  082C86384  38ABB450             subi r5,r11,0x4bb0
+  082C86388  7FE3FB78             or r3,r31,r31
+  082C8638C  48002985             bl 0x82c88d10
+  082C86390  2C030000             cmpwi r3,0x0
+  082C86394  408200B0             bne 0x82c86444
+  082C86398  895F0002             lbz r10,0x2(r31)
+  082C8639C  397F0003             addi r11,r31,0x3
+  082C863A0  7D4A0774             extsb r10,r10
+  082C863A4  2F0A005C             cmpwi cr6,r10,0x5c
+  082C863A8  419A0018             beq cr6,0x82c863c0
+  082C863AC  2F0A002F             cmpwi cr6,r10,0x2f
+  082C863B0  419A0010             beq cr6,0x82c863c0
+  082C863B4  3940005C             li r10,0x5c
+  082C863B8  994B0000             stb r10,0x0(r11)
+  082C863BC  396B0001             addi r11,r11,0x1
+LAB_82c863c0:
+  082C863C0  2F1E0001             cmpwi cr6,r30,0x1
+  082C863C4  3BCB0001             addi r30,r11,0x1
+  082C863C8  39400074             li r10,0x74
+  082C863CC  419A0008             beq cr6,0x82c863d4
+  082C863D0  39400073             li r10,0x73
+LAB_82c863d4:
+  082C863D4  994B0000             stb r10,0x0(r11)
+  082C863D8  7FBEF850             subf r29,r30,r31
+  082C863DC  4BF53BDD             bl 0x82bd9fb8
+  082C863E0  7FC4F378             or r4,r30,r30
+  082C863E4  7CBDE214             add r5,r29,r28
+  082C863E8  38C00020             li r6,0x20
+  082C863EC  4800CA9D             bl 0x82c92e88
+  082C863F0  2C030000             cmpwi r3,0x0
+  082C863F4  40820038             bne 0x82c8642c
+  082C863F8  3D608205             lis r11,-0x7dfb
+  082C863FC  7F84E378             or r4,r28,r28
+  082C86400  38AB021C             addi r5,r11,0x21c
+  082C86404  7FE3FB78             or r3,r31,r31
+  082C86408  4800CC29             bl 0x82c93030
+  082C8640C  2C030000             cmpwi r3,0x0
+  082C86410  4182004C             beq 0x82c8645c
+  082C86414  38E00000             li r7,0x0
+  082C86418  38C00000             li r6,0x0
+  082C8641C  38A00000             li r5,0x0
+  082C86420  38800000             li r4,0x0
+  082C86424  38600000             li r3,0x0
+  082C86428  480045B1             bl 0x82c8a9d8
+LAB_82c8642c:
+  082C8642C  38E00000             li r7,0x0
+  082C86430  38C00000             li r6,0x0
+  082C86434  38A00000             li r5,0x0
+  082C86438  38800000             li r4,0x0
+  082C8643C  38600000             li r3,0x0
+  082C86440  48004599             bl 0x82c8a9d8
+LAB_82c86444:
+  082C86444  38E00000             li r7,0x0
+  082C86448  38C00000             li r6,0x0
+  082C8644C  38A00000             li r5,0x0
+  082C86450  38800000             li r4,0x0
+  082C86454  38600000             li r3,0x0
+  082C86458  48004581             bl 0x82c8a9d8
+LAB_82c8645c:
+  082C8645C  38210080             addi r1,r1,0x80
+  082C86460  4BFF8118             b 0x82c7e578
 
 ; 082C86468  genfname  (<external>/bt/278379/core/public/xbox/xdk/df-src/crt/tmpfile.c:544)
   082C86468  7D8802A6             mfspr r12,LR
   082C8646C  4BFF80BD             bl 0x82c7e528
+  082C86470  9421FF80             stwu r1,-0x80(r1)
+  082C86474  7C9D2378             or r29,r4,r4
+  082C86478  3880002E             li r4,0x2e
+  082C8647C  7C7E1B78             or r30,r3,r3
+  082C86480  7CBC2B78             or r28,r5,r5
+  082C86484  4800CBA5             bl 0x82c93028
+  082C86488  3BE30001             addi r31,r3,0x1
+  082C8648C  7F1FF040             cmplw cr6,r31,r30
+  082C86490  41980010             blt cr6,0x82c864a0
+  082C86494  7D7EF850             subf r11,r30,r31
+  082C86498  7F1D5840             cmplw cr6,r29,r11
+  082C8649C  41990014             bgt cr6,0x82c864b0
+LAB_82c864a0:
+  082C864A0  48004461             bl 0x82c8a900
+LAB_82c864a4:
+  082C864A4  3860FFFF             li r3,-0x1
+LAB_82c864a8:
+  082C864A8  38210080             addi r1,r1,0x80
+  082C864AC  4BFF80CC             b 0x82c7e578
+LAB_82c864b0:
+  082C864B0  38A00020             li r5,0x20
+  082C864B4  38800000             li r4,0x0
+  082C864B8  7FE3FB78             or r3,r31,r31
+  082C864BC  4BFFA455             bl 0x82c80910
+  082C864C0  38630001             addi r3,r3,0x1
+  082C864C4  7F03E040             cmplw cr6,r3,r28
+  082C864C8  4098FFDC             bge cr6,0x82c864a4
+  082C864CC  38C00020             li r6,0x20
+  082C864D0  38A00008             li r5,0x8
+  082C864D4  38810050             addi r4,r1,0x50
+  082C864D8  4800C9B1             bl 0x82c92e88
+  082C864DC  2C030000             cmpwi r3,0x0
+  082C864E0  40820038             bne 0x82c86518
+  082C864E4  7D7FF050             subf r11,r31,r30
+  082C864E8  38A10050             addi r5,r1,0x50
+  082C864EC  7C8BEA14             add r4,r11,r29
+  082C864F0  7FE3FB78             or r3,r31,r31
+  082C864F4  4800281D             bl 0x82c88d10
+  082C864F8  2C030000             cmpwi r3,0x0
+  082C864FC  38600000             li r3,0x0
+  082C86500  4182FFA8             beq 0x82c864a8
+  082C86504  38E00000             li r7,0x0
+  082C86508  38C00000             li r6,0x0
+  082C8650C  38A00000             li r5,0x0
+  082C86510  38800000             li r4,0x0
+  082C86514  480044C5             bl 0x82c8a9d8
+LAB_82c86518:
+  082C86518  38E00000             li r7,0x0
+  082C8651C  38C00000             li r6,0x0
+  082C86520  38A00000             li r5,0x0
+  082C86524  38800000             li r4,0x0
+  082C86528  38600000             li r3,0x0
+  082C8652C  480044AD             bl 0x82c8a9d8

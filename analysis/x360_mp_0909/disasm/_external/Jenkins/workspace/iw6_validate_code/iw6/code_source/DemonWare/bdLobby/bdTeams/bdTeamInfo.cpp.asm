@@ -53,6 +53,83 @@
 ; 082C64370  bdTeamInfo::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdTeams/bdTeamInfo.cpp:26)
   082C64370  7D8802A6             mfspr r12,LR
   082C64374  4801A1B9             bl 0x82c7e52c
+  082C64378  3BE1FF80             subi r31,r1,0x80
+  082C6437C  9421FF80             stwu r1,-0x80(r1)
+  082C64380  7C7E1B78             or r30,r3,r3
+  082C64384  909F009C             stw r4,0x9c(r31)
+  082C64388  7C9D2378             or r29,r4,r4
+  082C6438C  38830008             addi r4,r3,0x8
+  082C64390  807D0000             lwz r3,0x0(r29)
+  082C64394  4BFE9B05             bl 0x82c4de98
+  082C64398  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082C6439C  41820020             beq 0x82c643bc
+  082C643A0  38A00040             li r5,0x40
+  082C643A4  807D0000             lwz r3,0x0(r29)
+  082C643A8  389E0030             addi r4,r30,0x30
+  082C643AC  4BFE9BBD             bl 0x82c4df68
+  082C643B0  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082C643B4  39600001             li r11,0x1
+  082C643B8  40820008             bne 0x82c643c0
+LAB_82c643bc:
+  082C643BC  39600000             li r11,0x0
+LAB_82c643c0:
+  082C643C0  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  082C643C4  4182004C             beq 0x82c64410
+  082C643C8  817D0000             lwz r11,0x0(r29)
+  082C643CC  2B0B0000             cmplwi cr6,r11,0x0
+  082C643D0  917F0050             stw r11,0x50(r31)
+  082C643D4  419A0024             beq cr6,0x82c643f8
+  082C643D8  396B0004             addi r11,r11,0x4
+LAB_82c643dc:
+  082C643DC  7D2000A6             mfmsr r9
+  082C643E0  7DA10164             mtmsrd r13,1
+  082C643E4  7D405828             lwarx r10,0,r11
+  082C643E8  394A0001             addi r10,r10,0x1
+  082C643EC  7D40592D             stwcx. r10,0,r11
+  082C643F0  7D210164             mtmsrd r9,1
+  082C643F4  4082FFE8             bne 0x82c643dc
+LAB_82c643f8:
+  082C643F8  389E0010             addi r4,r30,0x10
+  082C643FC  387F0050             addi r3,r31,0x50
+  082C64400  4BFF4F79             bl 0x82c59378
+  082C64404  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082C64408  39600001             li r11,0x1
+  082C6440C  40820008             bne 0x82c64414
+LAB_82c64410:
+  082C64410  39600000             li r11,0x0
+LAB_82c64414:
+  082C64414  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  082C64418  4182001C             beq 0x82c64434
+  082C6441C  389E0070             addi r4,r30,0x70
+  082C64420  807D0000             lwz r3,0x0(r29)
+  082C64424  4BFEA205             bl 0x82c4e628
+  082C64428  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082C6442C  39600001             li r11,0x1
+  082C64430  40820008             bne 0x82c64438
+LAB_82c64434:
+  082C64434  39600000             li r11,0x0
+LAB_82c64438:
+  082C64438  557E063F             rlwinm. r30,r11,0x0,0x18,0x1f
+  082C6443C  40820038             bne 0x82c64474
+  082C64440  3D00822B             lis r8,-0x7dd5
+  082C64444  3D60822B             lis r11,-0x7dd5
+  082C64448  3D40822B             lis r10,-0x7dd5
+  082C6444C  3CA0822B             lis r5,-0x7dd5
+  082C64450  3C80822B             lis r4,-0x7dd5
+  082C64454  38C868B8             addi r6,r8,0x68b8
+  082C64458  392B315C             addi r9,r11,0x315c
+  082C6445C  38EA689C             addi r7,r10,0x689c
+  082C64460  38A56890             addi r5,r5,0x6890
+  082C64464  3884FA8C             subi r4,r4,0x574
+  082C64468  39000021             li r8,0x21
+  082C6446C  38600002             li r3,0x2
+  082C64470  4800B7B9             bl 0x82c6fc28
+LAB_82c64474:
+  082C64474  7FA3EB78             or r3,r29,r29
+  082C64478  4B6EC6C1             bl 0x82350b38
+  082C6447C  7FC3F378             or r3,r30,r30
+  082C64480  383F0080             addi r1,r31,0x80
+  082C64484  4801A0F8             b 0x82c7e57c
 
 ; 082C64310  bdTeamInfo::sizeOf  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdTeams/bdTeamInfo.cpp:39)
   082C64310  38600078             li r3,0x78

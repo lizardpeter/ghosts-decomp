@@ -2,10 +2,14 @@
 
 // 082BDB440  XUserGetSigninInfo  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/xusergetsignininfo.c:34)
 
-void XUserGetSigninInfo(void)
+undefined8 XUserGetSigninInfo(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined8 uVar1;
+  
+  uVar1 = FUN_82c7e52c();
+  XamUserGetSigninInfo(uVar1,param_2,param_3);
+  uVar1 = Win32FromHRESULT();
+  return uVar1;
 }
 

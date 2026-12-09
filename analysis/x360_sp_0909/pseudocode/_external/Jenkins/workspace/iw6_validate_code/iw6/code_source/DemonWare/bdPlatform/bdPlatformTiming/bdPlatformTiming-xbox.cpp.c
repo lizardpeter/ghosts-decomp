@@ -14,11 +14,19 @@ LARGE_INTEGER bdPlatformTiming__getHiResTimeStamp(void)
 
 // 082A7E580  bdPlatformTiming::getElapsedTime  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdPlatform/bdPlatformTiming/bdPlatformTiming-xbox.cpp:21)
 
-void bdPlatformTiming__getElapsedTime(void)
+double bdPlatformTiming__getElapsedTime(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  longlong lVar1;
+  double dVar2;
+  
+  lVar1 = FUN_82a8cfd8();
+  if (DAT_84844c08 == '\0') {
+    QueryPerformanceFrequency((LARGE_INTEGER *)&DAT_84844c00);
+    DAT_84844c08 = '\x01';
+  }
+  dVar2 = (double)__u64tod(param_2 - lVar1);
+  return (double)((float)dVar2 / (float)DAT_84844c00);
 }
 
 

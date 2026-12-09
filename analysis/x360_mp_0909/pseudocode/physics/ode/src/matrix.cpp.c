@@ -8,21 +8,36 @@ void dSetZero(int param_1,ulonglong param_2)
   ulonglong uVar1;
   undefined4 *puVar2;
   
-  if ((param_1 != 0) && (-1 < (int)param_2)) {
-    if (0 < (int)param_2) {
-      puVar2 = (undefined4 *)(param_1 + -4);
-      uVar1 = param_2 & 0xffffffff;
-      while (uVar1 != 0) {
-        puVar2 = puVar2 + 1;
-        *puVar2 = 0;
-        param_2 = param_2 - 1;
-        uVar1 = param_2;
-      }
-    }
-    return;
+  if ((param_1 == 0) || ((int)param_2 < 0)) {
+    MyAssertHandler(0xffffffff8221ea38,0x1f,0,0xffffffff82000c0c,0xffffffff8221ea90);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff8221ea38,0x1f,0,0xffffffff82000c0c,0xffffffff8221ea90);
+  if (0 < (int)param_2) {
+    puVar2 = (undefined4 *)(param_1 + -4);
+    uVar1 = param_2 & 0xffffffff;
+    while (uVar1 != 0) {
+      puVar2 = puVar2 + 1;
+      *puVar2 = 0;
+      param_2 = param_2 - 1;
+      uVar1 = param_2;
+    }
+  }
+  return;
+}
+
+
+// 0829C6FD0  dSetValue  (physics/ode/src/matrix.cpp:40)
+
+void dSetValue(double param_1,float *param_2,int param_3)
+
+{
+  if ((param_2 == (float *)0x0) || (param_3 < 0)) {
+    MyAssertHandler(0xffffffff8221ea38,0x29,0,0xffffffff82000c0c,0xffffffff8221ea90);
+  }
+  if (0 < param_3) {
+    *param_2 = (float)param_1;
+    blkmov(param_2 + 1,param_2,param_3 * 4 + -4);
+  }
+  return;
 }
 
 
@@ -44,8 +59,11 @@ undefined8 dFactorCholesky3(void)
   int iVar11;
   float *pfVar12;
   longlong lVar13;
+  double dVar14;
   undefined8 in_f30;
+  double dVar15;
   undefined8 in_f31;
+  double dVar16;
   float fStack_74;
   float local_70 [4];
   undefined8 local_60;
@@ -55,14 +73,15 @@ undefined8 dFactorCholesky3(void)
   local_60 = in_f30;
   local_58 = in_f31;
   if (pfVar2 == (float *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8221ea38,0x42,0,0xffffffff82000c0c,0xffffffff820c53cc);
   }
   pfVar7 = &fStack_74;
+  dVar15 = 1.0;
   lVar10 = 0;
+  dVar16 = 0.0;
   iVar8 = 0;
   pfVar9 = pfVar2;
-  do {
+  while( true ) {
     lVar5 = 0;
     iVar11 = (int)lVar10;
     pfVar12 = pfVar2;
@@ -87,32 +106,32 @@ undefined8 dFactorCholesky3(void)
         pfVar12 = pfVar12 + 1;
       } while ((int)lVar5 < iVar11);
     }
-    fVar1 = *pfVar12;
+    dVar14 = (double)*pfVar12;
     if (iVar11 != 0) {
       pfVar3 = pfVar9 + -1;
       lVar5 = lVar10;
       do {
         pfVar3 = pfVar3 + 1;
-        fVar1 = -(*pfVar3 * *pfVar3 - fVar1);
+        dVar14 = -(double)(float)((double)*pfVar3 * (double)*pfVar3 - dVar14);
         lVar5 = lVar5 + -1;
       } while (lVar5 != 0);
     }
-    if (fVar1 <= 0.0) {
-      return 0;
-    }
-    *pfVar12 = SQRT(fVar1);
-    if (SQRT(fVar1) <= 0.0) {
-                    /* WARNING: Subroutine does not return */
+    if (dVar14 <= dVar16) break;
+    *pfVar12 = (float)SQRT(dVar14);
+    if ((double)(float)SQRT(dVar14) <= dVar16) {
       MyAssertHandler(0xffffffff8221ea38,0x5c,0,0xffffffff82000c0c,0xffffffff8221eacc);
     }
     lVar10 = lVar10 + 1;
     pfVar7 = pfVar7 + 1;
-    *pfVar7 = 1.0 / *pfVar12;
+    *pfVar7 = (float)(dVar15 / (double)*pfVar12);
     pfVar9 = pfVar9 + 4;
     iVar8 = iVar8 + -0x10;
     pfVar2 = pfVar2 + 4;
-  } while ((int)lVar10 < 3);
-  return 1;
+    if (2 < (int)lVar10) {
+      return 1;
+    }
+  }
+  return 0;
 }
 
 
@@ -124,124 +143,160 @@ void dSolveCholesky3(undefined8 param_1,ulonglong param_2)
 
 {
   float *pfVar1;
-  float fVar2;
+  int iVar2;
   int iVar3;
-  float fVar4;
-  float fVar5;
-  float fVar6;
-  int iVar7;
-  ulonglong uVar8;
-  longlong lVar9;
+  ulonglong uVar4;
+  longlong lVar5;
+  ulonglong uVar6;
+  float *pfVar7;
+  float *pfVar9;
+  longlong lVar8;
   ulonglong uVar10;
-  float *pfVar11;
-  float *pfVar13;
+  longlong lVar11;
   longlong lVar12;
-  ulonglong uVar14;
-  longlong lVar15;
-  longlong lVar16;
-  int iVar17;
-  longlong lVar18;
+  int iVar13;
+  longlong lVar14;
+  double dVar15;
+  double dVar16;
+  double dVar17;
+  double dVar18;
   float fStack_84;
   float local_80 [32];
   
-  uVar8 = FUN_82c7e50c();
-  if (((uVar8 & 0xffffffff) != 0) && ((param_2 & 0xffffffff) != 0)) {
-    iVar3 = (int)param_2;
-    iVar17 = 0;
-    lVar18 = 0;
-    fVar4 = 0.0;
-    lVar16 = uVar8 - 0x14;
-    while( true ) {
-      uVar14 = 0;
-      iVar7 = (int)uVar8;
-      fVar5 = fVar4;
-      fVar6 = fVar4;
-      if (1 < iVar17) {
-        pfVar13 = &fStack_84;
-        do {
-          uVar10 = lVar18 + uVar14;
-          pfVar1 = pfVar13 + 1;
-          uVar14 = uVar14 + 2;
-          pfVar13 = pfVar13 + 2;
-          pfVar11 = (float *)((int)((uVar10 & 0xffffffff) << 2) + iVar7);
-          fVar5 = *pfVar1 * *pfVar11 + fVar5;
-          fVar6 = pfVar11[1] * *pfVar13 + fVar6;
-        } while ((int)uVar14 < iVar17 + -1);
-      }
-      fVar2 = fVar4;
-      if ((int)uVar14 < iVar17) {
-        fVar2 = *(float *)((int)((lVar18 + uVar14 & 0xffffffff) << 2) + iVar7) *
-                *(float *)((int)local_80 + (int)((uVar14 & 0xffffffff) << 2));
-      }
-      if (*(float *)((int)lVar16 + 0x14) == 0.0) break;
-      lVar16 = lVar16 + 0x14;
-      iVar17 = iVar17 + 1;
-      pfVar13 = (float *)((int)local_80 + (int)lVar18);
-      lVar18 = lVar18 + 4;
-      *pfVar13 = (*(float *)((iVar3 - (int)local_80) + (int)pfVar13) - (fVar6 + fVar5 + fVar2)) /
-                 *(float *)lVar16;
-      if (0xb < (int)lVar18) {
-        lVar16 = uVar8 + 0x3c;
-        lVar18 = 0xc;
-        iVar17 = 0;
-        uVar14 = 3;
-        while( true ) {
-          fVar5 = fVar4;
-          if ((int)uVar14 < 3) {
-            uVar10 = uVar14;
-            fVar6 = fVar4;
-            fVar2 = fVar4;
-            if (1 < iVar17) {
-              lVar15 = ((1 - uVar14 & 0xffffffff) >> 1) + 1;
-              lVar9 = lVar18 + param_2 + -4;
-              lVar12 = ((uVar14 + lVar18) - 5 & 0x3fffffff) * 4 + uVar8;
-              uVar10 = (lVar15 * 2 & 0xfffffffeU) + uVar14;
-              do {
-                fVar6 = *(float *)((int)lVar12 + 0x10) * *(float *)((int)lVar9 + 4) + fVar6;
-                lVar12 = lVar12 + 0x20;
-                lVar9 = lVar9 + 8;
-                fVar2 = *(float *)lVar12 * *(float *)lVar9 + fVar2;
-                lVar15 = lVar15 + -1;
-              } while (lVar15 != 0);
-            }
-            if ((int)uVar10 < 3) {
-              lVar12 = (uVar10 & 0x3fffffff) * 4;
-              fVar5 = *(float *)((int)((uVar14 + lVar12 & 0xffffffff) << 2) + iVar7 + -4) *
-                      *(float *)((int)lVar12 + iVar3);
-            }
-            fVar5 = fVar2 + fVar6 + fVar5;
-          }
-          if (*(float *)((int)lVar16 + -0x14) == 0.0) break;
-          lVar16 = lVar16 + -0x14;
-          lVar12 = uVar14 - 2;
-          iVar17 = iVar17 + 1;
-          *(float *)(iVar3 + -4 + (int)lVar18) =
-               (*(float *)((int)&fStack_84 + (int)lVar18) - fVar5) / *(float *)lVar16;
-          lVar18 = lVar18 + -4;
-          uVar14 = uVar14 - 1;
-          if (lVar12 < 0) {
-            return;
-          }
-        }
-                    /* WARNING: Subroutine does not return */
-        MyAssertHandler(0xffffffff8221ea38,0x80,0,0xffffffff82000c0c,0xffffffff8221ea9c);
-      }
-    }
-                    /* WARNING: Subroutine does not return */
-    MyAssertHandler(0xffffffff8221ea38,0x78,0,0xffffffff82000c0c,0xffffffff8221eab0);
+  uVar4 = FUN_82c7e50c();
+  if (((uVar4 & 0xffffffff) == 0) || ((param_2 & 0xffffffff) == 0)) {
+    MyAssertHandler(0xffffffff8221ea38,0x70,0,0xffffffff82000c0c,0xffffffff8221eac4);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff8221ea38,0x70,0,0xffffffff82000c0c,0xffffffff8221eac4);
+  iVar2 = (int)param_2;
+  iVar13 = 0;
+  lVar14 = 0;
+  dVar18 = 0.0;
+  lVar12 = uVar4 - 0x14;
+  do {
+    uVar10 = 0;
+    iVar3 = (int)uVar4;
+    dVar15 = dVar18;
+    dVar17 = dVar18;
+    if (1 < iVar13) {
+      pfVar9 = &fStack_84;
+      do {
+        uVar6 = lVar14 + uVar10;
+        pfVar1 = pfVar9 + 1;
+        uVar10 = uVar10 + 2;
+        pfVar9 = pfVar9 + 2;
+        pfVar7 = (float *)((int)((uVar6 & 0xffffffff) << 2) + iVar3);
+        dVar15 = (double)(float)((double)*pfVar1 * (double)*pfVar7 + dVar15);
+        dVar17 = (double)(float)((double)pfVar7[1] * (double)*pfVar9 + dVar17);
+      } while ((int)uVar10 < iVar13 + -1);
+    }
+    dVar16 = dVar18;
+    if ((int)uVar10 < iVar13) {
+      dVar16 = (double)(*(float *)((int)((lVar14 + uVar10 & 0xffffffff) << 2) + iVar3) *
+                       *(float *)((int)local_80 + (int)((uVar10 & 0xffffffff) << 2)));
+    }
+    dVar15 = (double)(float)((double)(float)(dVar17 + dVar15) + dVar16);
+    if ((double)*(float *)((int)lVar12 + 0x14) == dVar18) {
+      MyAssertHandler(0xffffffff8221ea38,0x78,0,0xffffffff82000c0c,0xffffffff8221eab0);
+    }
+    lVar12 = lVar12 + 0x14;
+    iVar13 = iVar13 + 1;
+    pfVar9 = (float *)((int)local_80 + (int)lVar14);
+    lVar14 = lVar14 + 4;
+    *pfVar9 = (float)((double)*(float *)((iVar2 - (int)local_80) + (int)pfVar9) - dVar15) /
+              *(float *)lVar12;
+  } while ((int)lVar14 < 0xc);
+  lVar12 = uVar4 + 0x3c;
+  lVar14 = 0xc;
+  iVar13 = 0;
+  uVar10 = 3;
+  do {
+    dVar15 = dVar18;
+    if ((int)uVar10 < 3) {
+      uVar6 = uVar10;
+      dVar17 = dVar18;
+      if (1 < iVar13) {
+        lVar11 = ((1 - uVar10 & 0xffffffff) >> 1) + 1;
+        lVar5 = lVar14 + param_2 + -4;
+        lVar8 = ((uVar10 + lVar14) - 5 & 0x3fffffff) * 4 + uVar4;
+        uVar6 = (lVar11 * 2 & 0xfffffffeU) + uVar10;
+        do {
+          dVar15 = (double)(float)((double)*(float *)((int)lVar8 + 0x10) *
+                                   (double)*(float *)((int)lVar5 + 4) + dVar15);
+          lVar8 = lVar8 + 0x20;
+          lVar5 = lVar5 + 8;
+          dVar17 = (double)(float)((double)*(float *)lVar8 * (double)*(float *)lVar5 + dVar17);
+          lVar11 = lVar11 + -1;
+        } while (lVar11 != 0);
+      }
+      dVar16 = dVar18;
+      if ((int)uVar6 < 3) {
+        lVar8 = (uVar6 & 0x3fffffff) * 4;
+        dVar16 = (double)(*(float *)((int)((uVar10 + lVar8 & 0xffffffff) << 2) + iVar3 + -4) *
+                         *(float *)((int)lVar8 + iVar2));
+      }
+      dVar15 = (double)(float)((double)(float)(dVar17 + dVar15) + dVar16);
+    }
+    if ((double)*(float *)((int)lVar12 + -0x14) == dVar18) {
+      MyAssertHandler(0xffffffff8221ea38,0x80,0,0xffffffff82000c0c,0xffffffff8221ea9c);
+    }
+    lVar12 = lVar12 + -0x14;
+    lVar8 = uVar10 - 2;
+    iVar13 = iVar13 + 1;
+    *(float *)(iVar2 + -4 + (int)lVar14) =
+         (float)((double)*(float *)((int)&fStack_84 + (int)lVar14) - dVar15) / *(float *)lVar12;
+    lVar14 = lVar14 + -4;
+    uVar10 = uVar10 - 1;
+  } while (-1 < lVar8);
+  return;
 }
 
 
 // 0829C7448  dInvertPDMatrix3  (physics/ode/src/matrix.cpp:135)
 
-void dInvertPDMatrix3(void)
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
+
+undefined8 dInvertPDMatrix3(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  void *_Src;
+  undefined8 uVar1;
+  float *pfVar2;
+  longlong lVar3;
+  longlong lVar4;
+  double dVar5;
+  float fStack_74;
+  undefined1 local_70 [4];
+  undefined4 local_6c;
+  undefined4 local_68;
+  undefined1 auStack_60 [96];
+  
+  _Src = (void *)FUN_82c7e528();
+  if ((_Src == (void *)0x0) || ((param_2 & 0xffffffff) == 0)) {
+    MyAssertHandler(0xffffffff8221ea38,0x8f,0,0xffffffff82000c0c,0xffffffff8221eadc);
+  }
+  memcpy(auStack_60,_Src,0x30);
+  uVar1 = dFactorCholesky3(auStack_60);
+  if ((int)uVar1 != 0) {
+    dSetZero(param_2,0xc);
+    lVar4 = param_2 + 0x1c;
+    pfVar2 = &fStack_74;
+    lVar3 = 3;
+    dVar5 = 1.0;
+    do {
+      local_6c = 0;
+      local_68 = 0;
+      pfVar2 = pfVar2 + 1;
+      *pfVar2 = (float)dVar5;
+      dSolveCholesky3(auStack_60,local_70);
+      lVar3 = lVar3 + -1;
+      *(undefined4 *)((int)lVar4 + -0x1c) = 0;
+      *(undefined4 *)((int)lVar4 + -0xc) = local_6c;
+      lVar4 = lVar4 + 4;
+      *(undefined4 *)lVar4 = local_68;
+    } while (lVar3 != 0);
+    uVar1 = 1;
+  }
+  return uVar1;
 }
 
 
@@ -253,7 +308,6 @@ void dIsPositiveDefinite3(void *param_1)
   undefined1 auStack_40 [48];
   
   if (param_1 == (void *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8221ea38,0xa9,0,0xffffffff82000c0c,0xffffffff820c53cc);
   }
   memcpy(auStack_40,param_1,0x30);

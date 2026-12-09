@@ -14,11 +14,18 @@ void __lvx(void)
 
 // 082A6E248  R_AddAabbTreeSurfacesInFrustum_r  (gfx_d3d/r_dpvs_static.cpp:420)
 
+/* WARNING: Control flow encountered bad instruction data */
+
 void R_AddAabbTreeSurfacesInFrustum_r(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined1 in_vs32 [16];
+  undefined1 in_vs35 [16];
+  
   FUN_82c7e500();
+  altv300_21(in_vs32,in_vs35);
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
 }
 
 
@@ -49,6 +56,7 @@ void R_AddCellStaticSurfacesInFrustum(void)
 {
   byte bVar1;
   int iVar2;
+  int iVar3;
   undefined1 in_vs32 [16];
   undefined1 in_vs39 [16];
   undefined1 in_vs43 [16];
@@ -56,15 +64,14 @@ void R_AddCellStaticSurfacesInFrustum(void)
   undefined1 local_2c0 [64];
   undefined4 local_280;
   
-  iVar2 = FUN_82c7e504();
-  if (*(int *)(iVar2 + 4) != 0) {
-    bVar1 = *(byte *)(iVar2 + 8);
+  iVar3 = FUN_82c7e504();
+  iVar2 = *(int *)(iVar3 + 4);
+  if (iVar2 != 0) {
+    bVar1 = *(byte *)(iVar3 + 8);
     if (0x10 < bVar1) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82244e38,0x32a,0,0xffffffff82244e00,0xffffffff82244e18,bVar1);
     }
     if (bVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82244e38,0x32b,0,0xffffffff82000c0c,0xffffffff82244df0);
     }
     if (3 < bVar1) {
@@ -80,7 +87,7 @@ void R_AddCellStaticSurfacesInFrustum(void)
       halt_baddata();
     }
     local_280 = 0;
-    R_AddAabbTreeSurfacesInFrustum_r(*(int *)(iVar2 + 4),local_2c0);
+    R_AddAabbTreeSurfacesInFrustum_r(iVar2,local_2c0);
   }
   return;
 }
@@ -107,10 +114,92 @@ void R_AddCellStaticSurfacesInFrustumCmd(int param_1)
 
 // 082A6EA68  R_AddSkySurfacesDpvs  (gfx_d3d/r_dpvs_static.cpp:1072)
 
-void R_AddSkySurfacesDpvs(void)
+/* WARNING: Control flow encountered bad instruction data */
+
+void R_AddSkySurfacesDpvs(undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  uint uVar2;
+  char cVar4;
+  undefined8 uVar3;
+  uint uVar5;
+  char *pcVar6;
+  int *piVar7;
+  int *in_r13;
+  int iVar8;
+  int iVar9;
+  int iVar10;
+  int iVar11;
+  int iVar12;
+  undefined1 in_vs32 [16];
+  undefined1 in_vs38 [16];
+  undefined1 in_vs39 [16];
+  undefined1 in_vs43 [16];
+  undefined1 in_vs59 [16];
+  undefined1 in_vs62 [16];
+  undefined1 in_vs63 [16];
+  
   __savegprlr();
+  cVar4 = Sys_IsMainThread();
+  uVar3 = 0xffffffff82244e38;
+  if (cVar4 == '\0') {
+    uVar3 = MyAssertHandler(0xffffffff82244e38,0x437,0,0xffffffff82000c0c,0xffffffff8200649c);
+  }
+  iVar9 = DAT_84aefcf4;
+  if (*(int *)(DAT_84aefcf4 + 0x18) != 0) {
+    iVar8 = *(int *)(DAT_84aefcf4 + 0x430);
+    piVar7 = (int *)(*in_r13 + 0x104);
+    *(undefined4 *)(*in_r13 + 0x100) = *(undefined4 *)(DAT_84aefcf4 + 0x424);
+    *piVar7 = iVar8;
+    if (3 < param_2) {
+      altv300_23(in_vs63,in_vs39);
+      altv300_21(in_vs32,in_vs39);
+      altv300_21(in_vs32,in_vs38);
+                    /* WARNING: Bad instruction - Truncating control flow here */
+      halt_baddata();
+    }
+    if (0 < param_2) {
+      altv300_21(in_vs32,in_vs43);
+      altv300_23(in_vs59,in_vs43);
+                    /* WARNING: Bad instruction - Truncating control flow here */
+      halt_baddata();
+    }
+    iVar8 = 0;
+    if (0 < *(int *)(iVar9 + 0x18)) {
+      uVar3 = 0xffffffff82200000;
+      pcVar6 = "egister multiple Allocators";
+      iVar10 = 0;
+      do {
+        iVar1 = *(int *)(iVar9 + 0x1c);
+        iVar11 = 0;
+        if (0 < *(int *)(iVar10 + iVar1)) {
+          iVar12 = 0;
+          do {
+            uVar2 = *(uint *)(*(int *)(iVar10 + iVar1 + 4) + iVar12);
+            uVar5 = (uint)*(ushort *)(*(int *)(iVar9 + 0x2fc) + 0x36);
+            if (uVar5 <= uVar2) {
+              uVar3 = MyAssertHandler("E:\\Jenkins\\workspace\\iw6_validate_code\\iw6\\code_source\\src\\gfx_d3d\\r_dpvs_static.cpp"
+                                      ,0x453,0,0xffffffff82244e90,uVar2,uVar5,pcVar6);
+              iVar9 = DAT_84aefcf4;
+            }
+            pcVar6 = (char *)*piVar7;
+            if (pcVar6[*(ushort *)(*(int *)(iVar9 + 0x43c) + uVar2 * 2)] == '\0') {
+              altv207_13(in_vs32,in_vs62);
+                    /* WARNING: Bad instruction - Truncating control flow here */
+              halt_baddata();
+            }
+            iVar1 = *(int *)(iVar9 + 0x1c);
+            iVar11 = iVar11 + 1;
+            iVar12 = iVar12 + 4;
+          } while (iVar11 < *(int *)(iVar10 + iVar1));
+        }
+        iVar8 = iVar8 + 1;
+        iVar10 = iVar10 + 0x10;
+      } while (iVar8 < *(int *)(iVar9 + 0x18));
+    }
+  }
+  __restgprlr(uVar3);
+  return;
 }
 

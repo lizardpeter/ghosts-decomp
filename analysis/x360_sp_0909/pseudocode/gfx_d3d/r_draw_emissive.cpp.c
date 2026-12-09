@@ -2,31 +2,75 @@
 
 // 0828D7B80  R_DrawEmissiveCallback  (gfx_d3d/r_draw_emissive.cpp:152)
 
-void R_DrawEmissiveCallback(void)
+void R_DrawEmissiveCallback(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int iVar1;
+  int iVar2;
+  int *piVar3;
+  int iStack00000018;
+  
+  piVar3 = (int *)FUN_82a8cfd8();
+  iVar1 = *piVar3;
+  iVar2 = piVar3[1];
+  R_SetRenderTarget(param_2,*(undefined4 *)(iVar1 + 0xc90));
+  iStack00000018 = (int)(param_2 >> 0x20);
+  R_Set3D(iStack00000018);
+  R_HW_EnableScissor(param_2,iVar1 + 0x170);
+  Sys_ProfBeginNamedEvent(0xffffffffffffffff,0xffffffff821e50c4);
+  if (*(int *)(iStack00000018 + 0x1b14) != 0x29) {
+    MyAssertHandler(0xffffffff821e4d80,0x597,0,0xffffffff82000bdc,0xffffffff821e5064);
+  }
+  *(undefined4 *)(iStack00000018 + 0x1b14) = 0x15;
+  R_DrawSurfs_Camera(param_2,iVar2);
+  R_EndDrawList(param_2);
+  Sys_ProfEndNamedEvent();
+  R_ShowAllDrawListTris(param_2,iVar1);
+  R_HW_DisableScissor(param_2 & 0xffffffff);
+  return;
 }
 
 
 // 0828D7C40  R_DrawEmissivePreWeave  (gfx_d3d/r_draw_emissive.cpp:248)
 
-void R_DrawEmissivePreWeave(void)
+void R_DrawEmissivePreWeave
+               (undefined8 param_1,undefined4 param_2,undefined8 param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar1;
+  int local_1b60;
+  undefined4 local_1b5c;
+  undefined1 auStack_1b50 [5824];
+  undefined4 local_490;
+  undefined4 local_30;
+  
+  iVar1 = FUN_82a8cfdc();
+  local_1b60 = iVar1;
+  local_1b5c = param_2;
+  R_InitCmdBufSourceState(auStack_1b50,iVar1 + 0x350,1);
+  if (*(int *)(iVar1 + 0xc90) == 8) {
+    local_490 = DAT_84709934;
+  }
+  R_SetRenderTargetSize(auStack_1b50);
+  R_SetViewportStruct(auStack_1b50,iVar1 + 0x150);
+  local_30 = 4;
+  R_DrawCall(param_4,&local_1b60,auStack_1b50,iVar1 + 0x180,iVar1,param_3);
+  return;
 }
 
 
 // 0828D7CD0  R_DrawEmissive  (gfx_d3d/r_draw_emissive.cpp:288)
 
-void R_DrawEmissive(void)
+void R_DrawEmissive(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined8 uVar1;
+  
+  uVar1 = FUN_82a8cfdc();
+  Sys_ProfBeginNamedEvent(0xffffffffffffffff,0xffffffff821e50d0);
+  R_DrawEmissivePreWeave(uVar1,param_2,param_3,0xffffffff828d7b80);
+  Sys_ProfEndNamedEvent();
+  return;
 }
 
 
@@ -35,13 +79,16 @@ void R_DrawEmissive(void)
 void R_EndDrawList(undefined8 param_1)
 
 {
+  int iVar1;
   int iStack00000010;
   
   iStack00000010 = (int)((ulonglong)param_1 >> 0x20);
+  iVar1 = iStack00000010;
   if (*(int *)(iStack00000010 + 0x1b14) == 0x29) {
     _iStack00000010 = param_1;
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821e4d80,0x59e,0,0xffffffff82000bdc,0xffffffff821e5094);
+    *(undefined4 *)(iVar1 + 0x1b14) = 0x29;
+    return;
   }
   *(undefined4 *)(iStack00000010 + 0x1b14) = 0x29;
   return;

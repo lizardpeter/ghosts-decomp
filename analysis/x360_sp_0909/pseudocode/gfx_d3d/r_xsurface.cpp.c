@@ -15,7 +15,6 @@ undefined2 XSurfaceGetNumVerts(int param_1)
 
 {
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82203be0,0x17,0,0xffffffff82000bdc,0xffffffff820cf998);
   }
   return *(undefined2 *)(param_1 + 2);
@@ -28,7 +27,6 @@ undefined2 XSurfaceGetNumTris(int param_1)
 
 {
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82203be0,0x1e,0,0xffffffff82000bdc,0xffffffff820cf998);
   }
   return *(undefined2 *)(param_1 + 4);
@@ -45,7 +43,6 @@ char XSurfaceGetModelVertDeclForSurfaceFlags(uint param_1)
   }
   if ((param_1 & 8) != 0) {
     if ((param_1 & 0x10) != 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82203be0,0x59,0,0xffffffff82000bdc,0xffffffff82203c34);
     }
     return ((param_1 & 3) != 0) + '\v';
@@ -75,7 +72,6 @@ char XSurfaceGetModelSkinnedCachedVertDeclForSurfaceFlags(uint param_1)
   char cVar1;
   
   if ((param_1 & 0x10) != 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82203be0,0x8b,0,0xffffffff82000bdc,0xffffffff82203c34);
   }
   if ((param_1 & 4) == 0) {
@@ -100,11 +96,40 @@ void XSurfaceGetModelSkinnedCachedVertDecl(undefined2 *param_1)
 
 // 08293C390  XSurfaceGetMaterialNamePrefix  (gfx_d3d/r_xsurface.cpp:202)
 
-void XSurfaceGetMaterialNamePrefix(void)
+void XSurfaceGetMaterialNamePrefix
+               (undefined8 param_1,ulonglong param_2,undefined1 *param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  bool bVar1;
+  ulonglong uVar2;
+  int iVar3;
+  
+  uVar2 = FUN_82a8cfdc();
+  if ((param_4 & 0xffffffff) < 0x10) {
+    MyAssertHandler(0xffffffff82203be0,0xd1,0,0xffffffff82000bdc,0xffffffff82203c68);
+  }
+  iVar3 = 1;
+  *param_3 = 0x6d;
+  if ((param_2 & 0xffffffff) == 7) {
+    iVar3 = 2;
+    param_3[1] = 0x76;
+  }
+  if ((uVar2 & 4) != 0) {
+    param_3[iVar3] = 0x71;
+    iVar3 = iVar3 + 1;
+  }
+  bVar1 = (uVar2 & 1) != 0;
+  if (bVar1) {
+    param_3[iVar3] = 0x67;
+    iVar3 = iVar3 + 1;
+  }
+  if (((uVar2 & 2) == 0) && (!bVar1)) {
+    param_3[iVar3] = 99;
+    iVar3 = iVar3 + 1;
+  }
+  param_3[iVar3] = 0x2f;
+  param_3[iVar3 + 1] = 0;
+  return;
 }
 
 

@@ -5,8 +5,32 @@
 HANDLE HeapCreate(DWORD flOptions,SIZE_T dwInitialSize,SIZE_T dwMaximumSize)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c(flOptions,dwInitialSize,dwMaximumSize);
+  ulonglong uVar1;
+  ulonglong uVar2;
+  longlong lVar3;
+  ulonglong uVar4;
+  ulonglong uVar5;
+  
+  uVar5 = (ulonglong)(int)dwMaximumSize;
+  uVar4 = (ulonglong)(int)dwInitialSize;
+  uVar1 = FUN_82c7e52c(flOptions);
+  uVar2 = uVar1 & 5 | 0x1000;
+  if ((uVar5 & 0xffffffff) < 0x10000) {
+    if ((uVar5 & 0xffffffff) == 0) {
+      uVar2 = uVar1 & 5 | 0x1002;
+      goto LAB_82bde040;
+    }
+    uVar5 = 0x10000;
+  }
+  if ((uVar5 & 0xffffffff) < (uVar4 & 0xffffffff)) {
+    uVar5 = uVar4;
+  }
+LAB_82bde040:
+  lVar3 = RtlCreateHeap(uVar2,0,uVar5,uVar4,0,0);
+  if (lVar3 == 0) {
+    SetLastError(8);
+  }
+  return (HANDLE)lVar3;
 }
 
 

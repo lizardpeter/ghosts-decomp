@@ -2,10 +2,30 @@
 
 // 082A86C30  mp_to_unsigned_bin  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtommath-0.41/bn_mp_to_unsigned_bin.c:20)
 
-void mp_to_unsigned_bin(void)
+undefined8 mp_to_unsigned_bin(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined8 uVar1;
+  int iVar2;
+  int local_30 [3];
+  undefined4 *local_24;
+  
+  uVar1 = FUN_82a8cfdc();
+  uVar1 = mp_init_copy(local_30,uVar1);
+  if ((int)uVar1 == 0) {
+    iVar2 = 0;
+    do {
+      if (local_30[0] == 0) {
+        bn_reverse(param_2,iVar2);
+        mp_clear(local_30);
+        return 0;
+      }
+      *(char *)(iVar2 + (int)param_2) = (char)*local_24;
+      iVar2 = iVar2 + 1;
+      uVar1 = mp_div_2d(local_30,8,local_30,0);
+    } while ((int)uVar1 == 0);
+    mp_clear(local_30);
+  }
+  return uVar1;
 }
 

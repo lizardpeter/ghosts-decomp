@@ -2,30 +2,34 @@
 
 // 082A7AEB8  bdSingleton<bdNetImpl>::getInstance  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdsingleton.inl:11)
 
-int bdSingleton<bdNetImpl>__getInstance(void)
+undefined4 * bdSingleton<bdNetImpl>__getInstance(void)
 
 {
   int iVar2;
   undefined8 uVar1;
   char cVar3;
   
-  if (DAT_84844bf8 == 0) {
+  if (DAT_84844bf8 == (undefined4 *)0x0) {
     iVar2 = bdMemory__allocate(0x238);
     if (iVar2 == 0) {
-      DAT_84844bf8 = 0;
+      DAT_84844bf8 = (undefined4 *)0x0;
     }
     else {
-      DAT_84844bf8 = bdNetImpl__bdNetImpl();
+      DAT_84844bf8 = (undefined4 *)bdNetImpl__bdNetImpl();
     }
-    if (DAT_84844bf8 == 0) {
-                    /* WARNING: Subroutine does not return */
+    if (DAT_84844bf8 == (undefined4 *)0x0) {
       MyAssertHandler(0xffffffff8218ecf0,0x1d,0,0xffffffff8200882c);
     }
-    uVar1 = bdSingleton<bdSingletonRegistryImpl>__getInstance();
-    cVar3 = bdSingletonRegistryImpl__add(uVar1,0xffffffff82a7a2f8);
-    if (cVar3 == '\0') {
-                    /* WARNING: Subroutine does not return */
-      MyAssertHandler(0xffffffff8218ecf0,0x14,0,0xffffffff8200882c);
+    else {
+      uVar1 = bdSingleton<bdSingletonRegistryImpl>__getInstance();
+      cVar3 = bdSingletonRegistryImpl__add(uVar1,0xffffffff82a7a2f8);
+      if (cVar3 == '\0') {
+        MyAssertHandler(0xffffffff8218ecf0,0x14,0,0xffffffff8200882c);
+        if (DAT_84844bf8 != (undefined4 *)0x0) {
+          (**(code **)*DAT_84844bf8)(DAT_84844bf8,1);
+        }
+        DAT_84844bf8 = (undefined4 *)0x0;
+      }
     }
   }
   return DAT_84844bf8;
@@ -40,7 +44,6 @@ void bdQueue<bdPendingBufferTransfer>__dequeue(undefined4 *param_1)
   undefined4 local_20 [4];
   
   if (param_1[2] == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8224b038,0x14,0,0xffffffff82000fd4,0xffffffff8224aff8,
                     0xffffffff8224b0e0);
   }
@@ -52,11 +55,30 @@ void bdQueue<bdPendingBufferTransfer>__dequeue(undefined4 *param_1)
 
 // 082A7A350  bdByteBuffer::bdByteBuffer  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdbytebuffer.inl:36)
 
-void bdByteBuffer__bdByteBuffer(void)
+undefined4 *
+bdByteBuffer__bdByteBuffer(undefined8 param_1,void *param_2,ulonglong param_3,undefined1 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  undefined4 *puVar1;
+  void *_Dst;
+  
+  puVar1 = (undefined4 *)FUN_82a8cfd8();
+  puVar1[1] = 0;
+  puVar1[2] = (size_t)param_3;
+  *(undefined1 *)(puVar1 + 6) = param_4;
+  *(undefined1 *)((int)puVar1 + 0x19) = param_4;
+  puVar1[3] = 0;
+  *(undefined1 *)((int)puVar1 + 0x1a) = 0;
+  *puVar1 = &PTR_bdByteBuffer___scalar_deleting_destructor__82243190;
+  if ((param_3 & 0xffffffff) != 0) {
+    _Dst = (void *)bdMemory__allocate(param_3);
+    puVar1[3] = _Dst;
+    *(undefined1 *)((int)puVar1 + 0x1a) = 1;
+    memcpy(_Dst,param_2,(size_t)param_3);
+  }
+  puVar1[5] = puVar1[3];
+  puVar1[4] = puVar1[3];
+  return puVar1;
 }
 
 
@@ -65,8 +87,24 @@ void bdByteBuffer__bdByteBuffer(void)
 void bdLinkedList<bdPendingBufferTransfer>__clear(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar1;
+  int iVar2;
+  int *piVar3;
+  
+  piVar3 = (int *)FUN_82a8cfdc();
+  while( true ) {
+    if (*piVar3 == 0) break;
+    iVar1 = *piVar3;
+    iVar2 = *(int *)(iVar1 + 0x14);
+    if (iVar1 != 0) {
+      bdPendingBufferTransfer___bdPendingBufferTransfer(iVar1);
+      bdMemory__deallocate(iVar1);
+    }
+    *piVar3 = iVar2;
+  }
+  piVar3[1] = 0;
+  piVar3[2] = 0;
+  return;
 }
 
 
@@ -190,11 +228,40 @@ uint * bdReference<bdByteBuffer>__operator_<bdTaskByteBuffer>(uint *param_1,uint
 
 // 082A7B058  bdLobbyConnection::bdLobbyConnection  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdLobbyConnection.cpp:138)
 
-void bdLobbyConnection__bdLobbyConnection(void)
+undefined4 *
+bdLobbyConnection__bdLobbyConnection
+          (undefined8 param_1,undefined8 param_2,undefined4 param_3,undefined4 param_4,
+          undefined4 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  undefined4 *puVar1;
+  
+  puVar1 = (undefined4 *)FUN_82a8cfd0();
+  puVar1[1] = 0;
+  *puVar1 = &PTR_bdLobbyConnection___scalar_deleting_destructor__8224b110;
+  puVar1[2] = 0;
+  puVar1[3] = param_3;
+  puVar1[4] = param_4;
+  puVar1[5] = 0;
+  puVar1[7] = 0;
+  *(undefined1 *)(puVar1 + 8) = 0;
+  puVar1[9] = 0;
+  puVar1[10] = 0;
+  puVar1[0xb] = 0;
+  puVar1[0xc] = 0;
+  puVar1[0xd] = 0;
+  puVar1[0xe] = 0;
+  bdStreamSocket__bdStreamSocket(puVar1 + 0xf);
+  puVar1[0x11] = param_5;
+  bdAddr__bdAddr(puVar1 + 0x14);
+  puVar1[0x36] = 0;
+  bdStopwatch__reset(puVar1 + 0x38);
+  bdStopwatch__reset(puVar1 + 0x3a);
+  bdStopwatch__reset(puVar1 + 0x3c);
+  memcpy(puVar1 + 0x14,(void *)param_2,0x88);
+  bdStreamSocket__create(puVar1 + 0xf,0);
+  bdInetAddr___bdInetAddr(param_2);
+  return puVar1;
 }
 
 
@@ -203,8 +270,20 @@ void bdLobbyConnection__bdLobbyConnection(void)
 void bdLobbyConnection___bdLobbyConnection(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  undefined4 *puVar1;
+  
+  puVar1 = (undefined4 *)FUN_82a8cfd8();
+  *puVar1 = &PTR_bdLobbyConnection___scalar_deleting_destructor__8224b110;
+  bdStreamSocket__close((int)(puVar1 + 0xf));
+  bdReference<bdTaskByteBuffer>__operator_(puVar1 + 2,0);
+  bdInetAddr___bdInetAddr(puVar1 + 0x14);
+  xWMA__prvMCLMSPredictorUpdate_I32_C(puVar1 + 0xf);
+  bdLinkedList<bdPendingBufferTransfer>__clear(puVar1 + 0xc);
+  bdReference<bdTaskByteBuffer>___bdReference<bdTaskByteBuffer>(puVar1 + 0xb);
+  bdReference<bdTaskByteBuffer>___bdReference<bdTaskByteBuffer>(puVar1 + 10);
+  bdReference<bdTaskByteBuffer>___bdReference<bdTaskByteBuffer>(puVar1 + 2);
+  bdReferencable___bdReferencable(puVar1);
+  return;
 }
 
 
@@ -249,21 +328,135 @@ undefined4 bdLobbyConnection__getStatus(int param_1)
 
 // 082A7B890  bdLobbyConnection::sendTask  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdLobbyConnection.cpp:267)
 
-void bdLobbyConnection__sendTask(void)
+longlong bdLobbyConnection__sendTask(undefined8 param_1,undefined8 param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  bool bVar1;
+  uint uVar2;
+  int iVar3;
+  int iVar5;
+  undefined8 uVar4;
+  char cVar6;
+  uint *puVar7;
+  undefined1 *puVar8;
+  int iVar9;
+  longlong lVar10;
+  longlong lVar11;
+  char in_RESERVE;
+  undefined1 local_60 [4];
+  undefined1 local_5c [4];
+  uint local_58;
+  undefined1 auStack_54 [4];
+  undefined1 auStack_50 [80];
+  
+  iVar5 = FUN_82a8cfd0();
+  puVar7 = (uint *)param_2;
+  lVar11 = 0;
+  if ((ulonglong)*(uint *)(iVar5 + 0xc) < (param_3 & 0xffffffff)) {
+    bdLogMessage(2,0xffffffff822430fc,0xffffffff8224b258,0xffffffff8224ad30,0xffffffff8224b4b8,0x112
+                 ,0xffffffff8224b4d4);
+    goto LAB_82a7ba18;
+  }
+  if ((*(int *)(iVar5 + 0x40) != 2) && (*(int *)(iVar5 + 0x40) != 1)) goto LAB_82a7ba18;
+  local_58 = (int)param_3 + 1;
+  bdTaskByteBuffer__setHeaderSize(*puVar7,5);
+  uVar4 = bdTaskByteBuffer__getHeaderStart(*puVar7);
+  iVar9 = 0;
+  puVar8 = auStack_50;
+  lVar11 = 4;
+  do {
+    iVar3 = iVar9 + -4;
+    iVar9 = iVar9 + 1;
+    puVar8 = puVar8 + -1;
+    *puVar8 = auStack_54[iVar3];
+    lVar11 = lVar11 + -1;
+  } while (lVar11 != 0);
+  cVar6 = bdBytePacker__appendBuffer(uVar4,5,0,local_5c,auStack_54,4);
+  if (cVar6 == '\0') {
+LAB_82a7b9b4:
+    lVar11 = 0;
+  }
+  else {
+    cVar6 = bdBytePacker__appendBuffer(uVar4,5,0,local_5c,local_60,1);
+    lVar11 = 1;
+    if (cVar6 == '\0') goto LAB_82a7b9b4;
+  }
+  bVar1 = lVar11 == 0;
+  if (!bVar1) {
+    local_58 = *puVar7;
+    if ((ulonglong)local_58 != 0) {
+      lVar10 = (ulonglong)local_58 + 4;
+      do {
+        puVar7 = (uint *)lVar10;
+        if (in_RESERVE != '\0') {
+          uVar2 = storeWordConditionalIndexed((ulonglong)*puVar7 + 1,0,lVar10);
+          *puVar7 = uVar2;
+          bVar1 = true;
+        }
+      } while (!bVar1);
+    }
+    bdPendingBufferTransfer__bdPendingBufferTransfer(auStack_50,&local_58,param_3 + 5);
+    bdLinkedList<bdPendingBufferTransfer>__insertAfter
+              (iVar5 + 0x30,*(undefined4 *)(iVar5 + 0x34),auStack_50);
+    bdPendingBufferTransfer___bdPendingBufferTransfer(auStack_50);
+  }
+LAB_82a7ba18:
+  bdLobbyConnection__pump(iVar5);
+  bdReference<bdTaskByteBuffer>___bdReference<bdTaskByteBuffer>(param_2);
+  return lVar11;
 }
 
 
 // 082A7AD70  bdLinkedList<bdPendingBufferTransfer>::insertAfter  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdContainers/bdlinkedlist.inl:346)
 
-void bdLinkedList<bdPendingBufferTransfer>__insertAfter(void)
+void bdLinkedList<bdPendingBufferTransfer>__insertAfter
+               (undefined8 param_1,ulonglong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined4 uVar1;
+  int iVar2;
+  int *piVar4;
+  ulonglong uVar3;
+  int iVar5;
+  
+  piVar4 = (int *)FUN_82a8cfdc();
+  uVar3 = bdMemory__allocate(0x1c);
+  if ((uVar3 & 0xffffffff) == 0) {
+    iVar5 = 0;
+  }
+  else {
+    iVar5 = bdPendingBufferTransfer__bdPendingBufferTransfer(uVar3,param_3);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    *(undefined4 *)(iVar5 + 0x14) = 0;
+    *(int *)(iVar5 + 0x18) = piVar4[1];
+    if (piVar4[1] == 0) {
+      *piVar4 = iVar5;
+    }
+    else {
+      *(int *)(piVar4[1] + 0x14) = iVar5;
+    }
+    piVar4[1] = iVar5;
+  }
+  else {
+    iVar2 = (int)param_2;
+    uVar1 = *(undefined4 *)(iVar2 + 0x14);
+    *(int *)(iVar5 + 0x18) = iVar2;
+    *(undefined4 *)(iVar5 + 0x14) = uVar1;
+    if (*(int *)(iVar2 + 0x14) == 0) {
+      if ((param_2 & 0xffffffff) != (ulonglong)(uint)piVar4[1]) {
+        MyAssertHandler(0xffffffff82249d30,0x16b,0,0xffffffff82000fd4,0xffffffff82249d98,
+                        0xffffffff82249da8);
+      }
+      piVar4[1] = iVar5;
+    }
+    else {
+      *(int *)(*(int *)(iVar2 + 0x14) + 0x18) = iVar5;
+    }
+    *(int *)(iVar2 + 0x14) = iVar5;
+  }
+  piVar4[2] = piVar4[2] + 1;
+  return;
 }
 
 
@@ -272,18 +465,92 @@ void bdLinkedList<bdPendingBufferTransfer>__insertAfter(void)
 int bdLobbyConnection__send(SOCKET s,char *buf,int len,int flags)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4(s,buf,len,flags);
+  bool bVar1;
+  uint uVar2;
+  int *piVar4;
+  ulonglong uVar3;
+  int iVar5;
+  longlong lVar6;
+  longlong lVar7;
+  longlong lVar8;
+  uint *puVar9;
+  char in_RESERVE;
+  byte bVar10;
+  undefined1 local_40 [4];
+  undefined1 local_3c [60];
+  
+  lVar8 = (longlong)flags;
+  lVar7 = (longlong)len;
+  lVar6 = (longlong)(int)buf;
+  piVar4 = (int *)FUN_82a8cfd4(s,lVar6,lVar7,lVar8);
+  uVar3 = bdMemory__allocate(0x30);
+  bVar1 = (uVar3 & 0xffffffff) == 0;
+  bVar10 = bVar1 << 1;
+  if (bVar1) {
+    uVar3 = 0;
+  }
+  else {
+    uVar3 = bdTaskByteBuffer__bdTaskByteBuffer(uVar3,lVar6,lVar7,0);
+  }
+  if ((uVar3 & 0xffffffff) != 0) {
+    do {
+      puVar9 = (uint *)(uVar3 + 4);
+      if (in_RESERVE != '\0') {
+        uVar2 = storeWordConditionalIndexed((ulonglong)*puVar9 + 1,0,uVar3 + 4);
+        *puVar9 = uVar2;
+        bVar10 = 2;
+      }
+    } while (!(bool)(bVar10 >> 1 & 1));
+  }
+  if ((uVar3 & 0xffffffff) != 0) {
+    do {
+      puVar9 = (uint *)(uVar3 + 4);
+      if (in_RESERVE != '\0') {
+        uVar2 = storeWordConditionalIndexed((ulonglong)*puVar9 + 1,0,uVar3 + 4);
+        *puVar9 = uVar2;
+        bVar10 = 2;
+      }
+    } while (!(bool)(bVar10 >> 1 & 1));
+  }
+  iVar5 = (**(code **)(*piVar4 + 4))(piVar4,local_40,lVar7,lVar8);
+  bdReference<bdTaskByteBuffer>___bdReference<bdTaskByteBuffer>(local_3c);
+  return iVar5;
 }
 
 
 // 082A7BA90  bdLobbyConnection::sendRaw  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdLobbyConnection.cpp:425)
 
-void bdLobbyConnection__sendRaw(void)
+void bdLobbyConnection__sendRaw(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  uint uVar1;
+  int iVar2;
+  longlong lVar3;
+  uint *puVar4;
+  char in_RESERVE;
+  byte in_cr0;
+  undefined1 local_50 [16];
+  undefined1 auStack_40 [64];
+  
+  iVar2 = FUN_82a8cfdc();
+  if ((ulonglong)*(uint *)param_2 != 0) {
+    lVar3 = (ulonglong)*(uint *)param_2 + 4;
+    do {
+      puVar4 = (uint *)lVar3;
+      if (in_RESERVE != '\0') {
+        uVar1 = storeWordConditionalIndexed((ulonglong)*puVar4 + 1,0,lVar3);
+        *puVar4 = uVar1;
+        in_cr0 = 2;
+      }
+    } while (!(bool)(in_cr0 >> 1 & 1));
+  }
+  bdPendingBufferTransfer__bdPendingBufferTransfer(auStack_40,local_50);
+  bdLinkedList<bdPendingBufferTransfer>__insertAfter
+            (iVar2 + 0x30,*(undefined4 *)(iVar2 + 0x34),auStack_40);
+  bdLobbyConnection__pump(iVar2);
+  bdPendingBufferTransfer___bdPendingBufferTransfer(auStack_40);
+  bdReference<bdRemoteTask>___bdReference<bdRemoteTask>(param_2);
+  return;
 }
 
 
@@ -293,45 +560,47 @@ ulonglong bdLobbyConnection__getMessageToDispatch
                     (undefined8 param_1,undefined1 *param_2,undefined8 param_3)
 
 {
-  int iVar3;
-  ulonglong uVar1;
-  char cVar4;
-  undefined8 uVar2;
+  uint uVar1;
+  int iVar4;
+  ulonglong uVar2;
+  char cVar5;
+  undefined8 uVar3;
   undefined1 local_60 [4];
   undefined4 local_5c [23];
   
-  iVar3 = FUN_82a8cfc4();
-  if (*(int *)(iVar3 + 0x40) == 4) {
-    uVar1 = 0;
+  iVar4 = FUN_82a8cfc4();
+  if (*(int *)(iVar4 + 0x40) == 4) {
+    uVar2 = 0;
   }
   else {
-    bdLobbyConnection__pump(iVar3);
-    uVar1 = 0;
-    if (((*(int *)(iVar3 + 0x40) == 2) &&
-        (cVar4 = bdLobbyConnection__recvMessageData(iVar3), cVar4 != '\0')) &&
-       (*(int *)(iVar3 + 0x14) == 4)) {
-      uVar2 = bdTaskByteBuffer__getHeaderStart(*(undefined4 *)(iVar3 + 0x28));
+    bdLobbyConnection__pump(iVar4);
+    uVar2 = 0;
+    if (((*(int *)(iVar4 + 0x40) == 2) &&
+        (cVar5 = bdLobbyConnection__recvMessageData(iVar4), cVar5 != '\0')) &&
+       (*(int *)(iVar4 + 0x14) == 4)) {
+      uVar2 = 1;
+      uVar3 = bdTaskByteBuffer__getHeaderStart(*(undefined4 *)(iVar4 + 0x28));
+      uVar1 = *(uint *)(iVar4 + 0x24);
       local_5c[0] = 0;
-      if ((*(char *)(iVar3 + 0x20) == '\x01') || (*(char *)(iVar3 + 0x20) == '\x02')) {
-                    /* WARNING: Subroutine does not return */
+      if ((*(char *)(iVar4 + 0x20) == '\x01') || (*(char *)(iVar4 + 0x20) == '\x02')) {
         MyAssertHandler(0xffffffff8224ad30,0x20a,0,0xffffffff8224b848);
       }
-      if ((ulonglong)*(uint *)(*(int *)(iVar3 + 0x28) + 8) !=
-          ((ulonglong)*(uint *)(iVar3 + 0x24) - 2 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
-        MyAssertHandler(0xffffffff8224ad30,0x212,0,0xffffffff82000fd4,0xffffffff8224b860,
-                        0xffffffff8224b888);
+      else {
+        if ((ulonglong)*(uint *)(*(int *)(iVar4 + 0x28) + 8) != ((ulonglong)uVar1 - 2 & 0xffffffff))
+        {
+          MyAssertHandler(0xffffffff8224ad30,0x212,0,0xffffffff82000fd4,0xffffffff8224b860,
+                          0xffffffff8224b888);
+        }
+        uVar2 = bdBytePacker__removeBuffer(uVar3,(ulonglong)uVar1 - 1,0,local_5c,local_60,1);
+        if ((uVar2 & 0xff) != 0) {
+          *param_2 = local_60[0];
+          bdReference<bdByteBuffer>__operator_<bdTaskByteBuffer>(param_3,(int *)(iVar4 + 0x28));
+        }
       }
-      uVar1 = bdBytePacker__removeBuffer
-                        (uVar2,(ulonglong)*(uint *)(iVar3 + 0x24) - 1,0,local_5c,local_60,1);
-      if ((uVar1 & 0xff) != 0) {
-        *param_2 = local_60[0];
-        bdReference<bdByteBuffer>__operator_<bdTaskByteBuffer>(param_3,(int *)(iVar3 + 0x28));
-      }
-      *(undefined4 *)(iVar3 + 0x14) = 0;
+      *(undefined4 *)(iVar4 + 0x14) = 0;
     }
   }
-  return uVar1;
+  return uVar2;
 }
 
 
@@ -351,100 +620,134 @@ bool bdLobbyConnection__recvMessageData(void)
   uint uVar7;
   
   _FileHandle = FUN_82a8cfc0();
-  iVar2 = *(int *)(_FileHandle + 0x40);
-  do {
-    if (iVar2 != 2) {
-      return false;
-    }
-    uVar7 = *(uint *)(_FileHandle + 0x14);
-    if (uVar7 == 0) {
-      *(undefined4 *)(_FileHandle + 0x1c) = 0;
-      *(undefined1 *)(_FileHandle + 0x20) = 0;
-      *(undefined4 *)(_FileHandle + 0x24) = 0;
-      bdReference<bdTaskByteBuffer>__operator_(_FileHandle + 0x28,0);
-      bdReference<bdTaskByteBuffer>__operator_(_FileHandle + 0x2c,0);
-      uVar7 = 0;
-      *(undefined4 *)(_FileHandle + 0x14) = 1;
+  if (*(int *)(_FileHandle + 0x40) == 2) {
+    do {
+      uVar7 = *(uint *)(_FileHandle + 0x14);
+      if (uVar7 == 0) {
+        *(undefined4 *)(_FileHandle + 0x1c) = 0;
+        *(undefined1 *)(_FileHandle + 0x20) = 0;
+        *(undefined4 *)(_FileHandle + 0x24) = 0;
+        bdReference<bdTaskByteBuffer>__operator_(_FileHandle + 0x28,0);
+        bdReference<bdTaskByteBuffer>__operator_(_FileHandle + 0x2c,0);
+        uVar7 = 0;
+        *(undefined4 *)(_FileHandle + 0x14) = 1;
 LAB_82a7bf28:
-      iVar2 = bdLobbyConnection__recvMessageSize(_FileHandle);
+        iVar2 = bdLobbyConnection__recvMessageSize(_FileHandle);
 LAB_82a7bf34:
-      if (0 < iVar2) {
-        bdStopwatch__reset(_FileHandle + 0xe8);
-        bdStopwatch__start(_FileHandle + 0xe8);
-      }
-    }
-    else {
-      if (uVar7 == 1) goto LAB_82a7bf28;
-      if (uVar7 < 3) {
-        iVar2 = bdLobbyConnection__recvEncryptType(_FileHandle);
-        goto LAB_82a7bf34;
-      }
-      if (uVar7 != 3) {
-        return true;
-      }
-      if (*(int *)(*(int *)(_FileHandle + 0x2c) + 0x10) == 0) {
-                    /* WARNING: Subroutine does not return */
-        MyAssertHandler(0xffffffff8224ad30,0x242,0,0xffffffff82000fd4,0xffffffff8224b828,
-                        0xffffffff8224b80c);
-      }
-      iVar2 = bdStreamSocket__recv
-                        (_FileHandle + 0x3c,*(char **)(*(int *)(_FileHandle + 0x2c) + 0xc),
-                         *(int *)(*(int *)(_FileHandle + 0x2c) + 0x10),(int)in_r6);
-      if (0 < iVar2) {
-        iVar3 = bdPendingBufferTransfer__updateTransfer(*(undefined4 *)(_FileHandle + 0x2c),iVar2);
-        if (iVar3 == 0) {
-          *(undefined4 *)(_FileHandle + 0x14) = 4;
+        if (0 < iVar2) {
+          bdStopwatch__reset(_FileHandle + 0xe8);
+          bdStopwatch__start(_FileHandle + 0xe8);
         }
-        goto LAB_82a7bf34;
-      }
-    }
-    if (*(uint *)(_FileHandle + 0x14) == uVar7) {
-      if ((((0 < iVar2) || (*(uint *)(_FileHandle + 0x14) == 4)) || (iVar2 == -0xb)) ||
-         ((iVar2 == -9 || (iVar2 == -8)))) goto LAB_82a7c09c;
-      if (iVar2 == -6) {
-        uVar6 = 0xffffffff8224b73c;
-        uVar4 = 0xffffffff82243090;
-        uVar5 = 0x270;
-        uVar1 = 1;
       }
       else {
-        if (iVar2 == -5) {
-          bdLogMessage(0,0xffffffff82244748,0xffffffff8224b258,0xffffffff8224ad30,0xffffffff8224b7e8
-                       ,0x26b,0xffffffff8224b768);
-          bdLobbyConnection__close(_FileHandle);
-          goto LAB_82a7c09c;
+        if (uVar7 == 1) goto LAB_82a7bf28;
+        if (uVar7 < 3) {
+          iVar2 = bdLobbyConnection__recvEncryptType(_FileHandle);
+          goto LAB_82a7bf34;
         }
-        if (iVar2 == -2) goto LAB_82a7c09c;
-        if (iVar2 != 0) {
-          bdLogMessage(1,0xffffffff82243090,0xffffffff8224b258,0xffffffff8224ad30,0xffffffff8224b7e8
-                       ,0x27d,0xffffffff8224b7d0,iVar2);
-          goto LAB_82a7c09c;
+        if (uVar7 != 3) {
+          return true;
         }
-        *(undefined4 *)(_FileHandle + 0x40) = 3;
-        bdLobbyConnection__callListenersDisconnect(_FileHandle);
-        *(undefined4 *)(_FileHandle + 0x40) = 4;
-        uVar6 = 0xffffffff8224b79c;
-        uVar4 = 0xffffffff82244748;
-        uVar5 = 0x267;
-        uVar1 = 0;
+        if (*(int *)(*(int *)(_FileHandle + 0x2c) + 0x10) == 0) {
+          in_r6 = 0xffffffff82000fd4;
+          MyAssertHandler(0xffffffff8224ad30,0x242,0,0xffffffff82000fd4,0xffffffff8224b828,
+                          0xffffffff8224b80c);
+        }
+        iVar2 = bdStreamSocket__recv
+                          (_FileHandle + 0x3c,*(char **)(*(int *)(_FileHandle + 0x2c) + 0xc),
+                           *(int *)(*(int *)(_FileHandle + 0x2c) + 0x10),(int)in_r6);
+        if (0 < iVar2) {
+          iVar3 = bdPendingBufferTransfer__updateTransfer(*(undefined4 *)(_FileHandle + 0x2c),iVar2)
+          ;
+          if (iVar3 == 0) {
+            *(undefined4 *)(_FileHandle + 0x14) = 4;
+          }
+          goto LAB_82a7bf34;
+        }
       }
-      bdLogMessage(uVar1,uVar4,0xffffffff8224b258,0xffffffff8224ad30,0xffffffff8224b7e8,uVar5,uVar6)
-      ;
+      if (*(uint *)(_FileHandle + 0x14) == uVar7) {
+        if ((((0 < iVar2) || (*(uint *)(_FileHandle + 0x14) == 4)) || (iVar2 == -0xb)) ||
+           ((iVar2 == -9 || (iVar2 == -8)))) goto LAB_82a7c09c;
+        if (iVar2 == -6) {
+          uVar6 = 0xffffffff8224b73c;
+          uVar4 = 0xffffffff82243090;
+          uVar5 = 0x270;
+          uVar1 = 1;
+        }
+        else {
+          if (iVar2 == -5) {
+            bdLogMessage(0,0xffffffff82244748,0xffffffff8224b258,0xffffffff8224ad30,
+                         0xffffffff8224b7e8,0x26b,0xffffffff8224b768);
+            bdLobbyConnection__close(_FileHandle);
+            goto LAB_82a7c09c;
+          }
+          if (iVar2 == -2) goto LAB_82a7c09c;
+          if (iVar2 != 0) {
+            bdLogMessage(1,0xffffffff82243090,0xffffffff8224b258,0xffffffff8224ad30,
+                         0xffffffff8224b7e8,0x27d,0xffffffff8224b7d0,iVar2);
+            goto LAB_82a7c09c;
+          }
+          *(undefined4 *)(_FileHandle + 0x40) = 3;
+          bdLobbyConnection__callListenersDisconnect(_FileHandle);
+          *(undefined4 *)(_FileHandle + 0x40) = 4;
+          uVar6 = 0xffffffff8224b79c;
+          uVar4 = 0xffffffff82244748;
+          uVar5 = 0x267;
+          uVar1 = 0;
+        }
+        bdLogMessage(uVar1,uVar4,0xffffffff8224b258,0xffffffff8224ad30,0xffffffff8224b7e8,uVar5,
+                     uVar6);
 LAB_82a7c09c:
-      return *(int *)(_FileHandle + 0x40) == 2;
-    }
-    iVar2 = *(int *)(_FileHandle + 0x40);
-  } while( true );
+        return *(int *)(_FileHandle + 0x40) == 2;
+      }
+    } while (*(int *)(_FileHandle + 0x40) == 2);
+  }
+  return false;
 }
 
 
 // 082A7BB68  bdLobbyConnection::recvMessageSize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdLobbyConnection.cpp:646)
 
-void bdLobbyConnection__recvMessageSize(void)
+int bdLobbyConnection__recvMessageSize(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  uint uVar1;
+  int _FileHandle;
+  int iVar2;
+  char *in_r6;
+  int iVar3;
+  undefined4 local_40 [16];
+  
+  _FileHandle = FUN_82a8cfd4();
+  if ((*(int *)(_FileHandle + 0x24) != 0) || (3 < *(uint *)(_FileHandle + 0x1c))) {
+    in_r6 = "%s\n\t%s";
+    MyAssertHandler(0xffffffff8224ad30,0x287,0,0xffffffff82000fd4,0xffffffff8224b628,
+                    0xffffffff8224b64c);
+  }
+  iVar2 = bdStreamSocket__recv
+                    (_FileHandle + 0x3c,(char *)(*(int *)(_FileHandle + 0x1c) + _FileHandle + 0x18),
+                     4 - *(int *)(_FileHandle + 0x1c),(int)in_r6);
+  if ((0 < iVar2) &&
+     (iVar3 = iVar2 + *(int *)(_FileHandle + 0x1c), *(int *)(_FileHandle + 0x1c) = iVar3, iVar3 == 4
+     )) {
+    local_40[0] = 0;
+    bdBytePacker__removeBasicType<unsigned_int>
+              (_FileHandle + 0x18,4,0,local_40,(uint *)(_FileHandle + 0x24));
+    uVar1 = *(uint *)(_FileHandle + 0x24);
+    if (uVar1 == 0) {
+      *(undefined4 *)(_FileHandle + 0x14) = 0;
+    }
+    else if (*(uint *)(_FileHandle + 0x10) < uVar1) {
+      bdLogMessage(1,0xffffffff82243090,0xffffffff8224b258,0xffffffff8224ad30,0xffffffff8224b5c8,
+                   0x29b,0xffffffff8224b5ec);
+      bdLobbyConnection__close(_FileHandle);
+      iVar2 = -0xb;
+    }
+    else {
+      *(undefined4 *)(_FileHandle + 0x14) = 2;
+    }
+  }
+  return iVar2;
 }
 
 
@@ -472,12 +775,10 @@ int bdLobbyConnection__recvEncryptType(void)
   if (0 < iVar6) {
     puVar7 = (uint *)(iVar5 + 0x28);
     if ((*(int *)(iVar5 + 0x28) != 0) || (*(int *)(iVar5 + 0x2c) != 0)) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff8224ad30,0x2ae,0,0xffffffff82000fd4,0xffffffff8224af38,
                       0xffffffff8224af68);
     }
     if (*buf != '\0') {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff8224ad30,0x2b0,0,0xffffffff82000fd4,0xffffffff8224af04,
                       0xffffffff8224af20);
     }
@@ -486,7 +787,6 @@ int bdLobbyConnection__recvEncryptType(void)
       lVar8 = 9;
     }
     if ((ulonglong)*(uint *)(iVar5 + 0x24) < lVar8 + 1U) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff8224ad30,0x2c2,0,0xffffffff82000fd4,0xffffffff8224aed0,
                       0xffffffff8224aeec);
     }
@@ -697,21 +997,135 @@ void bdLobbyConnection__callListenersDisconnect(longlong param_1)
 
 // 082A7B510  bdLobbyConnection::pump  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdLobbyConnection.cpp:879)
 
-void bdLobbyConnection__pump(void)
+/* WARNING: Switch with 1 destination removed at 0x82a7b738 */
+
+bool bdLobbyConnection__pump(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int _FileHandle;
+  char cVar4;
+  int iVar2;
+  longlong lVar1;
+  undefined8 in_r6;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  double dVar7;
+  int local_30 [12];
+  int iVar3;
+  
+  _FileHandle = FUN_82a8cfd8();
+  if (*(int *)(_FileHandle + 0x40) != 1) {
+LAB_82a7b660:
+    while ((iVar2 = (int)in_r6, *(int *)(_FileHandle + 0x40) == 2 &&
+           (*(int *)(_FileHandle + 0x38) != 0))) {
+      iVar2 = bdQueue<bdUnicastConnection::bdControlChunkStore>__peek(_FileHandle + 0x30);
+      iVar3 = bdStreamSocket__send
+                        (_FileHandle + 0x3c,*(char **)(iVar2 + 0xc),*(int *)(iVar2 + 0x10),
+                         (int)in_r6);
+      lVar1 = (longlong)iVar3;
+      if (lVar1 < 1) {
+        if ((lVar1 + 0xbU & 0xffffffff) < 0xb) {
+          uVar6 = 0xffffffff8224b3f4;
+          uVar5 = 0x3a2;
+        }
+        else {
+          uVar5 = 0x3c6;
+          uVar6 = 0xffffffff8224b2d4;
+        }
+        bdLogMessage(1,0xffffffff82243090,0xffffffff8224b258,0xffffffff8224ad30,0xffffffff8224b4a0,
+                     uVar5,uVar6);
+        bdLobbyConnection__close(_FileHandle);
+        return *(int *)(_FileHandle + 0x40) == 2;
+      }
+      bdStopwatch__start(_FileHandle + 0xe0);
+      iVar2 = bdPendingBufferTransfer__updateTransfer(iVar2,lVar1);
+      if (iVar2 == 0) {
+        bdQueue<bdPendingBufferTransfer>__dequeue(_FileHandle + 0x30);
+      }
+    }
+    dVar7 = (double)bdStopwatch__getElapsedTimeInSeconds(_FileHandle + 0xe0);
+    if (40.0 < dVar7) {
+      local_30[0] = 0;
+      bdStreamSocket__send(_FileHandle + 0x3c,(char *)local_30,4,iVar2);
+      bdStopwatch__start(_FileHandle + 0xe0);
+    }
+    dVar7 = (double)bdStopwatch__getElapsedTimeInSeconds(_FileHandle + 0xe8);
+    if (dVar7 <= 120.0) {
+      return true;
+    }
+    bdLogMessage(1,0xffffffff82243090,0xffffffff8224b258,0xffffffff8224ad30,0xffffffff8224b4a0,0x3d7
+                 ,0xffffffff8224b420);
+    bdLobbyConnection__close(_FileHandle);
+    return true;
+  }
+  local_30[0] = 1;
+  cVar4 = bdStreamSocket__isWritable(_FileHandle + 0x3c,local_30);
+  if (cVar4 == '\0') {
+    if (local_30[0] != 1) goto LAB_82a7b56c;
+  }
+  else {
+    if (local_30[0] == 1) {
+      *(undefined4 *)(_FileHandle + 0x40) = 2;
+      bdLobbyConnection__callListenersConnect(_FileHandle,1);
+      goto LAB_82a7b660;
+    }
+LAB_82a7b56c:
+    if (local_30[0] != -2) {
+      bdLogMessage(1,0xffffffff82243090,0xffffffff8224b258,0xffffffff8224ad30,0xffffffff8224b4a0,
+                   0x37d,0xffffffff8224b468);
+      goto LAB_82a7b5a8;
+    }
+  }
+  dVar7 = (double)bdStopwatch__getElapsedTimeInSeconds(_FileHandle + 0xf0);
+  if (dVar7 <= 30.0) {
+    return true;
+  }
+  bdLogMessage(1,0xffffffff82243090,0xffffffff8224b258,0xffffffff8224ad30,0xffffffff8224b4a0,899,
+               0xffffffff8224b438);
+LAB_82a7b5a8:
+  bdLobbyConnection__close(_FileHandle);
+  return false;
 }
 
 
 // 082A7A698  bdPendingBufferTransfer::bdPendingBufferTransfer  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdLobbyConnection.cpp:1040)
 
-void bdPendingBufferTransfer__bdPendingBufferTransfer(void)
+undefined4 *
+bdPendingBufferTransfer__bdPendingBufferTransfer(undefined8 param_1,undefined8 param_2,uint param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  uint uVar1;
+  undefined4 *puVar2;
+  undefined4 uVar3;
+  uint *puVar4;
+  longlong lVar5;
+  uint *puVar6;
+  char in_RESERVE;
+  byte in_cr0;
+  
+  puVar4 = (uint *)param_2;
+  uVar3 = (undefined4)((ulonglong)param_2 >> 0x20);
+  puVar2 = (undefined4 *)FUN_82a8cfd8();
+  puVar2[1] = 0;
+  *puVar2 = &PTR_bdPendingBufferTransfer___scalar_deleting_destructor__8224ae20;
+  uVar1 = *puVar4;
+  puVar2[2] = uVar1;
+  if ((ulonglong)uVar1 != 0) {
+    lVar5 = (ulonglong)uVar1 + 4;
+    do {
+      puVar6 = (uint *)lVar5;
+      if (in_RESERVE != '\0') {
+        uVar1 = storeWordConditionalIndexed((ulonglong)*puVar6 + 1,0,lVar5);
+        *puVar6 = uVar1;
+        in_cr0 = 2;
+      }
+    } while (!(bool)(in_cr0 >> 1 & 1));
+  }
+  lVar5 = bdTaskByteBuffer__getHeaderStart(*puVar4);
+  puVar2[3] = (int)lVar5;
+  puVar2[4] = -(uint)(lVar5 != 0) & param_3;
+  bdReference<bdTaskByteBuffer>___bdReference<bdTaskByteBuffer>(CONCAT44(uVar3,puVar4));
+  return puVar2;
 }
 
 
@@ -751,6 +1165,38 @@ bdPendingBufferTransfer__bdPendingBufferTransfer(undefined4 *param_1,uint *param
 }
 
 
+// 082A7A850  bdPendingBufferTransfer::bdPendingBufferTransfer  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdLobbyConnection.cpp:1055)
+
+void bdPendingBufferTransfer__bdPendingBufferTransfer(undefined4 *param_1,int param_2)
+
+{
+  uint uVar1;
+  longlong lVar2;
+  uint *puVar3;
+  char in_RESERVE;
+  byte in_cr0;
+  
+  param_1[1] = 0;
+  *param_1 = &PTR_bdPendingBufferTransfer___scalar_deleting_destructor__8224ae20;
+  uVar1 = *(uint *)(param_2 + 8);
+  param_1[2] = uVar1;
+  if ((ulonglong)uVar1 != 0) {
+    lVar2 = (ulonglong)uVar1 + 4;
+    do {
+      puVar3 = (uint *)lVar2;
+      if (in_RESERVE != '\0') {
+        uVar1 = storeWordConditionalIndexed((ulonglong)*puVar3 + 1,0,lVar2);
+        *puVar3 = uVar1;
+        in_cr0 = 2;
+      }
+    } while (!(bool)(in_cr0 >> 1 & 1));
+  }
+  param_1[3] = *(undefined4 *)(param_2 + 0xc);
+  param_1[4] = *(undefined4 *)(param_2 + 0x10);
+  return;
+}
+
+
 // 082A7A8B0  bdPendingBufferTransfer::~bdPendingBufferTransfer  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdLobbyConnection.cpp:1059)
 
 void bdPendingBufferTransfer___bdPendingBufferTransfer(undefined4 *param_1)
@@ -774,7 +1220,6 @@ void bdPendingBufferTransfer__updateTransfer(int param_1,uint param_2)
   uint uVar1;
   
   if (*(uint *)(param_1 + 0x10) < param_2) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8224ad30,0x432,0,0xffffffff82000fd4,0xffffffff8224acec,
                     0xffffffff8224ad0c);
   }

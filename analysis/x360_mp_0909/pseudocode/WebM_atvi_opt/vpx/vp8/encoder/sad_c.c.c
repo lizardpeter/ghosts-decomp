@@ -167,8 +167,18 @@ void vp8_sad4x4_c(void)
 void vp8_sad16x16x3_c(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  undefined8 uVar1;
+  undefined4 uVar2;
+  undefined4 *in_r7;
+  
+  uVar1 = FUN_82c7e520();
+  uVar2 = vp8_sad16x16_c();
+  *in_r7 = uVar2;
+  uVar2 = vp8_sad16x16_c(uVar1);
+  in_r7[1] = uVar2;
+  uVar2 = vp8_sad16x16_c(uVar1);
+  in_r7[2] = uVar2;
+  return;
 }
 
 
@@ -177,8 +187,28 @@ void vp8_sad16x16x3_c(void)
 void vp8_sad16x16x8_c(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  undefined8 uVar1;
+  undefined2 uVar2;
+  undefined2 *in_r7;
+  
+  uVar1 = FUN_82c7e520();
+  uVar2 = vp8_sad16x16_c();
+  *in_r7 = uVar2;
+  uVar2 = vp8_sad16x16_c(uVar1);
+  in_r7[1] = uVar2;
+  uVar2 = vp8_sad16x16_c(uVar1);
+  in_r7[2] = uVar2;
+  uVar2 = vp8_sad16x16_c(uVar1);
+  in_r7[3] = uVar2;
+  uVar2 = vp8_sad16x16_c(uVar1);
+  in_r7[4] = uVar2;
+  uVar2 = vp8_sad16x16_c(uVar1);
+  in_r7[5] = uVar2;
+  uVar2 = vp8_sad16x16_c(uVar1);
+  in_r7[6] = uVar2;
+  uVar2 = vp8_sad16x16_c(uVar1);
+  in_r7[7] = uVar2;
+  return;
 }
 
 
@@ -187,8 +217,18 @@ void vp8_sad16x16x8_c(void)
 void vp8_sad16x8x3_c(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  undefined8 uVar1;
+  undefined4 uVar2;
+  undefined4 *in_r7;
+  
+  uVar1 = FUN_82c7e524();
+  uVar2 = sad_mx_n_c();
+  *in_r7 = uVar2;
+  uVar2 = sad_mx_n_c(uVar1);
+  in_r7[1] = uVar2;
+  uVar2 = sad_mx_n_c(uVar1);
+  in_r7[2] = uVar2;
+  return;
 }
 
 
@@ -197,8 +237,28 @@ void vp8_sad16x8x3_c(void)
 void vp8_sad16x8x8_c(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  undefined8 uVar1;
+  undefined2 uVar2;
+  undefined2 *in_r7;
+  
+  uVar1 = FUN_82c7e524();
+  uVar2 = sad_mx_n_c();
+  *in_r7 = uVar2;
+  uVar2 = sad_mx_n_c(uVar1);
+  in_r7[1] = uVar2;
+  uVar2 = sad_mx_n_c(uVar1);
+  in_r7[2] = uVar2;
+  uVar2 = sad_mx_n_c(uVar1);
+  in_r7[3] = uVar2;
+  uVar2 = sad_mx_n_c(uVar1);
+  in_r7[4] = uVar2;
+  uVar2 = sad_mx_n_c(uVar1);
+  in_r7[5] = uVar2;
+  uVar2 = sad_mx_n_c(uVar1);
+  in_r7[6] = uVar2;
+  uVar2 = sad_mx_n_c(uVar1);
+  in_r7[7] = uVar2;
+  return;
 }
 
 
@@ -207,8 +267,18 @@ void vp8_sad16x8x8_c(void)
 void vp8_sad8x8x3_c(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  undefined8 uVar1;
+  undefined4 uVar2;
+  undefined4 *in_r7;
+  
+  uVar1 = FUN_82c7e524();
+  uVar2 = sad_mx_n_c();
+  *in_r7 = uVar2;
+  uVar2 = sad_mx_n_c(uVar1);
+  in_r7[1] = uVar2;
+  uVar2 = sad_mx_n_c(uVar1);
+  in_r7[2] = uVar2;
+  return;
 }
 
 
@@ -217,8 +287,28 @@ void vp8_sad8x8x3_c(void)
 void vp8_sad8x8x8_c(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  undefined8 uVar1;
+  undefined2 uVar2;
+  undefined2 *in_r7;
+  
+  uVar1 = FUN_82c7e524();
+  uVar2 = sad_mx_n_c();
+  *in_r7 = uVar2;
+  uVar2 = sad_mx_n_c(uVar1);
+  in_r7[1] = uVar2;
+  uVar2 = sad_mx_n_c(uVar1);
+  in_r7[2] = uVar2;
+  uVar2 = sad_mx_n_c(uVar1);
+  in_r7[3] = uVar2;
+  uVar2 = sad_mx_n_c(uVar1);
+  in_r7[4] = uVar2;
+  uVar2 = sad_mx_n_c(uVar1);
+  in_r7[5] = uVar2;
+  uVar2 = sad_mx_n_c(uVar1);
+  in_r7[6] = uVar2;
+  uVar2 = sad_mx_n_c(uVar1);
+  in_r7[7] = uVar2;
+  return;
 }
 
 
@@ -227,8 +317,18 @@ void vp8_sad8x8x8_c(void)
 void vp8_sad8x16x3_c(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  undefined8 uVar1;
+  undefined4 uVar2;
+  undefined4 *in_r7;
+  
+  uVar1 = FUN_82c7e524();
+  uVar2 = sad_mx_n_c();
+  *in_r7 = uVar2;
+  uVar2 = sad_mx_n_c(uVar1);
+  in_r7[1] = uVar2;
+  uVar2 = sad_mx_n_c(uVar1);
+  in_r7[2] = uVar2;
+  return;
 }
 
 
@@ -237,8 +337,28 @@ void vp8_sad8x16x3_c(void)
 void vp8_sad8x16x8_c(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  undefined8 uVar1;
+  undefined2 uVar2;
+  undefined2 *in_r7;
+  
+  uVar1 = FUN_82c7e524();
+  uVar2 = sad_mx_n_c();
+  *in_r7 = uVar2;
+  uVar2 = sad_mx_n_c(uVar1);
+  in_r7[1] = uVar2;
+  uVar2 = sad_mx_n_c(uVar1);
+  in_r7[2] = uVar2;
+  uVar2 = sad_mx_n_c(uVar1);
+  in_r7[3] = uVar2;
+  uVar2 = sad_mx_n_c(uVar1);
+  in_r7[4] = uVar2;
+  uVar2 = sad_mx_n_c(uVar1);
+  in_r7[5] = uVar2;
+  uVar2 = sad_mx_n_c(uVar1);
+  in_r7[6] = uVar2;
+  uVar2 = sad_mx_n_c(uVar1);
+  in_r7[7] = uVar2;
+  return;
 }
 
 
@@ -247,8 +367,18 @@ void vp8_sad8x16x8_c(void)
 void vp8_sad4x4x3_c(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  undefined8 uVar1;
+  undefined4 uVar2;
+  undefined4 *in_r7;
+  
+  uVar1 = FUN_82c7e524();
+  uVar2 = sad_mx_n_c();
+  *in_r7 = uVar2;
+  uVar2 = sad_mx_n_c(uVar1);
+  in_r7[1] = uVar2;
+  uVar2 = sad_mx_n_c(uVar1);
+  in_r7[2] = uVar2;
+  return;
 }
 
 
@@ -257,8 +387,28 @@ void vp8_sad4x4x3_c(void)
 void vp8_sad4x4x8_c(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  undefined8 uVar1;
+  undefined2 uVar2;
+  undefined2 *in_r7;
+  
+  uVar1 = FUN_82c7e524();
+  uVar2 = sad_mx_n_c();
+  *in_r7 = uVar2;
+  uVar2 = sad_mx_n_c(uVar1);
+  in_r7[1] = uVar2;
+  uVar2 = sad_mx_n_c(uVar1);
+  in_r7[2] = uVar2;
+  uVar2 = sad_mx_n_c(uVar1);
+  in_r7[3] = uVar2;
+  uVar2 = sad_mx_n_c(uVar1);
+  in_r7[4] = uVar2;
+  uVar2 = sad_mx_n_c(uVar1);
+  in_r7[5] = uVar2;
+  uVar2 = sad_mx_n_c(uVar1);
+  in_r7[6] = uVar2;
+  uVar2 = sad_mx_n_c(uVar1);
+  in_r7[7] = uVar2;
+  return;
 }
 
 
@@ -267,8 +417,20 @@ void vp8_sad4x4x8_c(void)
 void vp8_sad16x16x4d_c(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  undefined8 uVar1;
+  undefined4 uVar2;
+  undefined4 *in_r7;
+  
+  uVar1 = FUN_82c7e520();
+  uVar2 = vp8_sad16x16_c();
+  *in_r7 = uVar2;
+  uVar2 = vp8_sad16x16_c(uVar1);
+  in_r7[1] = uVar2;
+  uVar2 = vp8_sad16x16_c(uVar1);
+  in_r7[2] = uVar2;
+  uVar2 = vp8_sad16x16_c(uVar1);
+  in_r7[3] = uVar2;
+  return;
 }
 
 
@@ -277,8 +439,20 @@ void vp8_sad16x16x4d_c(void)
 void vp8_sad16x8x4d_c(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  undefined8 uVar1;
+  undefined4 uVar2;
+  undefined4 *in_r7;
+  
+  uVar1 = FUN_82c7e524();
+  uVar2 = sad_mx_n_c();
+  *in_r7 = uVar2;
+  uVar2 = sad_mx_n_c(uVar1);
+  in_r7[1] = uVar2;
+  uVar2 = sad_mx_n_c(uVar1);
+  in_r7[2] = uVar2;
+  uVar2 = sad_mx_n_c(uVar1);
+  in_r7[3] = uVar2;
+  return;
 }
 
 
@@ -287,8 +461,20 @@ void vp8_sad16x8x4d_c(void)
 void vp8_sad8x8x4d_c(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  undefined8 uVar1;
+  undefined4 uVar2;
+  undefined4 *in_r7;
+  
+  uVar1 = FUN_82c7e524();
+  uVar2 = sad_mx_n_c();
+  *in_r7 = uVar2;
+  uVar2 = sad_mx_n_c(uVar1);
+  in_r7[1] = uVar2;
+  uVar2 = sad_mx_n_c(uVar1);
+  in_r7[2] = uVar2;
+  uVar2 = sad_mx_n_c(uVar1);
+  in_r7[3] = uVar2;
+  return;
 }
 
 
@@ -297,8 +483,20 @@ void vp8_sad8x8x4d_c(void)
 void vp8_sad8x16x4d_c(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  undefined8 uVar1;
+  undefined4 uVar2;
+  undefined4 *in_r7;
+  
+  uVar1 = FUN_82c7e524();
+  uVar2 = sad_mx_n_c();
+  *in_r7 = uVar2;
+  uVar2 = sad_mx_n_c(uVar1);
+  in_r7[1] = uVar2;
+  uVar2 = sad_mx_n_c(uVar1);
+  in_r7[2] = uVar2;
+  uVar2 = sad_mx_n_c(uVar1);
+  in_r7[3] = uVar2;
+  return;
 }
 
 
@@ -307,7 +505,19 @@ void vp8_sad8x16x4d_c(void)
 void vp8_sad4x4x4d_c(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  undefined8 uVar1;
+  undefined4 uVar2;
+  undefined4 *in_r7;
+  
+  uVar1 = FUN_82c7e524();
+  uVar2 = sad_mx_n_c();
+  *in_r7 = uVar2;
+  uVar2 = sad_mx_n_c(uVar1);
+  in_r7[1] = uVar2;
+  uVar2 = sad_mx_n_c(uVar1);
+  in_r7[2] = uVar2;
+  uVar2 = sad_mx_n_c(uVar1);
+  in_r7[3] = uVar2;
+  return;
 }
 

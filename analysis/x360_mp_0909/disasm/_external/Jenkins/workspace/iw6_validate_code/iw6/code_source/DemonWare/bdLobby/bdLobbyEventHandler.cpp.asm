@@ -27,6 +27,26 @@
 ; 082C5F930  bdLobbyEventHandler::onChatChannelUpdate  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdLobbyEventHandler.cpp:54)
   082C5F930  7D8802A6             mfspr r12,LR
   082C5F934  4801EBF5             bl 0x82c7e528
+  082C5F938  9421FF40             stwu r1,-0xc0(r1)
+  082C5F93C  7CBF2B78             or r31,r5,r5
+  082C5F940  7C7E1B78             or r30,r3,r3
+  082C5F944  7C9D2378             or r29,r4,r4
+  082C5F948  38A00040             li r5,0x40
+  082C5F94C  389F0010             addi r4,r31,0x10
+  082C5F950  38610050             addi r3,r1,0x50
+  082C5F954  7CDC3378             or r28,r6,r6
+  082C5F958  4801F1F9             bl 0x82c7eb50
+  082C5F95C  817E0000             lwz r11,0x0(r30)
+  082C5F960  7F87E378             or r7,r28,r28
+  082C5F964  E8BF0008             ld r5,0x8(r31)
+  082C5F968  38C10050             addi r6,r1,0x50
+  082C5F96C  E89D0008             ld r4,0x8(r29)
+  082C5F970  7FC3F378             or r3,r30,r30
+  082C5F974  816B0014             lwz r11,0x14(r11)
+  082C5F978  7D6903A6             mtspr CTR,r11
+  082C5F97C  4E800421             bctrl
+  082C5F980  382100C0             addi r1,r1,0xc0
+  082C5F984  4801EBF4             b 0x82c7e578
 
 ; 082C5F988  bdLobbyEventHandler::onChatChannelMessage  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdLobbyEventHandler.cpp:68)
   082C5F988  4E800020             blr

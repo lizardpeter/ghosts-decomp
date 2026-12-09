@@ -58,11 +58,18 @@ void bdLobbyEventHandler__onChatChannelUpdate(void)
 
 // 082C5F930  bdLobbyEventHandler::onChatChannelUpdate  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdLobbyEventHandler.cpp:54)
 
-void bdLobbyEventHandler__onChatChannelUpdate(void)
+void bdLobbyEventHandler__onChatChannelUpdate
+               (undefined8 param_1,int param_2,int param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int *piVar1;
+  undefined1 auStack_70 [112];
+  
+  piVar1 = (int *)FUN_82c7e528();
+  memcpy(auStack_70,(void *)(param_3 + 0x10),0x40);
+  (**(code **)(*piVar1 + 0x14))
+            (piVar1,*(undefined8 *)(param_2 + 8),*(undefined8 *)(param_3 + 8),auStack_70,param_4);
+  return;
 }
 
 

@@ -2,10 +2,31 @@
 
 // 082BD95B8  XGetOverlappedResult  (<external>/xenon/xdknov12/core/private/flash/corelibs/xrtl/xgetoverlappedresult.c:50)
 
-void XGetOverlappedResult(void)
+ulonglong XGetOverlappedResult(undefined8 param_1,ulonglong param_2,int param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  uint *puVar1;
+  DWORD DVar2;
+  
+  puVar1 = (uint *)FUN_82c7e52c();
+  if (*puVar1 == 0x3e5) {
+    if ((param_3 == 0) || ((HANDLE)puVar1[3] == (HANDLE)0x0)) {
+      DVar2 = 0x102;
+    }
+    else {
+      DVar2 = WaitForSingleObject((HANDLE)puVar1[3],0xffffffff);
+    }
+    if (DVar2 == 0x102) {
+      return 0x3e4;
+    }
+    if (DVar2 != 0) {
+      DVar2 = GetLastError();
+      return (longlong)(int)DVar2;
+    }
+  }
+  if ((param_2 & 0xffffffff) != 0) {
+    *(uint *)param_2 = puVar1[1];
+  }
+  return (ulonglong)*puVar1;
 }
 

@@ -34,11 +34,200 @@ errno_t _sopen_helper(char *_Filename,int _OFlag,int _ShFlag,int _PMode,int *_PF
 /* WARNING: Unknown calling convention: __cdecl */
 /* tsopen_nolock */
 
-void __cdecl tsopen_nolock(void)
+int __cdecl
+tsopen_nolock(undefined8 param_1,uint *param_2,LPCSTR param_3,ulonglong param_4,int param_5,
+             ulonglong param_6)
 
 {
+  ulonglong uVar1;
+  undefined4 *puVar2;
+  errno_t eVar3;
+  ulong *puVar4;
+  int *piVar5;
+  uint uVar6;
+  HANDLE pvVar7;
+  DWORD DVar8;
+  long lVar9;
+  int iVar10;
+  uint dwShareMode;
+  uint dwDesiredAccess;
+  DWORD dwFlagsAndAttributes;
+  byte bVar11;
+  char local_70 [4];
+  int local_6c [27];
+  
+  puVar2 = (undefined4 *)FUN_82c7e508();
+  local_6c[0] = 0;
+  bVar11 = 0;
+  eVar3 = _get_fmode(local_6c);
+  if (eVar3 != 0) {
                     /* WARNING: Subroutine does not return */
-  FUN_82c7e508();
+    _invoke_watson((wchar_t *)0x0,(wchar_t *)0x0,(wchar_t *)0x0,0,0);
+  }
+  if ((param_4 & 0x8000) == 0) {
+    bVar11 = 0x80;
+  }
+  uVar1 = param_4 & 3;
+  if (uVar1 == 0) {
+    dwDesiredAccess = 0x80000000;
+  }
+  else if (uVar1 == 1) {
+    dwDesiredAccess = 0x40000000;
+  }
+  else {
+    if (2 < uVar1) goto LAB_82c93258;
+    dwDesiredAccess = 0xc0000000;
+  }
+  if (param_5 == 0x10) {
+    dwShareMode = 0;
+  }
+  else if (param_5 == 0x20) {
+    dwShareMode = 1;
+  }
+  else if (param_5 == 0x30) {
+    dwShareMode = 2;
+  }
+  else if (param_5 == 0x40) {
+    dwShareMode = 3;
+  }
+  else {
+    if (param_5 != 0x80) goto LAB_82c93258;
+    dwShareMode = (uint)(dwDesiredAccess == 0x80000000);
+  }
+  uVar6 = (uint)param_4 & 0x700;
+  if (uVar6 < 0x401) {
+    if ((uVar6 == 0x400) || ((param_4 & 0x700) == 0)) {
+      DVar8 = 3;
+    }
+    else if (uVar6 == 0x100) {
+      DVar8 = 4;
+    }
+    else {
+      if (uVar6 == 0x200) goto LAB_82c933a8;
+      if (uVar6 != 0x300) goto LAB_82c93258;
+      DVar8 = 2;
+    }
+  }
+  else {
+    if (uVar6 != 0x500) {
+      if (uVar6 == 0x600) {
+LAB_82c933a8:
+        DVar8 = 5;
+        goto LAB_82c93354;
+      }
+      if (uVar6 != 0x700) {
+LAB_82c93258:
+        puVar4 = __doserrno();
+        *puVar4 = 0;
+        *param_2 = 0xffffffff;
+        piVar5 = _errno();
+        *piVar5 = 0x16;
+        _invalid_parameter_noinfo();
+        return 0x16;
+      }
+    }
+    DVar8 = 1;
+  }
+LAB_82c93354:
+  dwFlagsAndAttributes = 0x80;
+  if (((param_4 & 0x100) != 0) && ((param_6 & ~(ulonglong)DAT_84db34e8 & 0x80) == 0)) {
+    dwFlagsAndAttributes = 1;
+  }
+  if ((param_4 & 0x40) != 0) {
+    dwFlagsAndAttributes = dwFlagsAndAttributes | 0x4000000;
+    dwDesiredAccess = dwDesiredAccess | 0x10000;
+    dwShareMode = dwShareMode | 4;
+  }
+  if ((param_4 & 0x1000) != 0) {
+    dwFlagsAndAttributes = dwFlagsAndAttributes | 0x100;
+  }
+  if ((param_4 & 0x20) == 0) {
+    if ((param_4 & 0x10) != 0) {
+      dwFlagsAndAttributes = dwFlagsAndAttributes | 0x10000000;
+    }
+  }
+  else {
+    dwFlagsAndAttributes = dwFlagsAndAttributes | 0x8000000;
+  }
+  uVar6 = _alloc_osfhnd();
+  *param_2 = uVar6;
+  if (uVar6 == 0xffffffff) {
+    puVar4 = __doserrno();
+    *puVar4 = 0;
+    *param_2 = 0xffffffff;
+    piVar5 = _errno();
+    *piVar5 = 0x18;
+    piVar5 = _errno();
+    return *piVar5;
+  }
+  *puVar2 = 1;
+  pvVar7 = CreateFileA(param_3,dwDesiredAccess,dwShareMode,(LPSECURITY_ATTRIBUTES)0x0,DVar8,
+                       dwFlagsAndAttributes,(HANDLE)0x0);
+  if (pvVar7 == (HANDLE)0xffffffff) {
+    if (((dwDesiredAccess & 0xc0000000) == 0xc0000000) && ((param_4 & 1) != 0)) {
+      dwDesiredAccess = dwDesiredAccess & 0x7fffffff;
+      pvVar7 = CreateFileA(param_3,dwDesiredAccess,dwShareMode,(LPSECURITY_ATTRIBUTES)0x0,DVar8,
+                           dwFlagsAndAttributes,(HANDLE)0x0);
+      if (pvVar7 != (HANDLE)0xffffffff) goto LAB_82c934b4;
+    }
+    iVar10 = (&DAT_84dbbea0)[(int)*param_2 >> 5] + (*param_2 & 0x1f) * 0x48;
+    *(byte *)(iVar10 + 4) = *(byte *)(iVar10 + 4) & 0xfe;
+    DVar8 = GetLastError();
+    _dosmaperr(DVar8);
+    goto LAB_82c934a8;
+  }
+LAB_82c934b4:
+  _set_osfhnd(*param_2,(intptr_t)pvVar7);
+  *(byte *)((&DAT_84dbbea0)[(int)*param_2 >> 5] + (*param_2 & 0x1f) * 0x48 + 4) = bVar11 | 1;
+  iVar10 = (&DAT_84dbbea0)[(int)*param_2 >> 5] + (*param_2 & 0x1f) * 0x48;
+  *(byte *)(iVar10 + 0x28) = *(byte *)(iVar10 + 0x28) & 1;
+  if ((((longlong)(char)(bVar11 | 1) & 0x80U) != 0) && ((param_4 & 2) != 0)) {
+    lVar9 = _lseek_nolock(*param_2,-1,2);
+    if (lVar9 == -1) {
+      puVar4 = __doserrno();
+      if (*puVar4 != 0x83) {
+LAB_82c93560:
+        _close_nolock(*param_2);
+        goto LAB_82c934a8;
+      }
+    }
+    else {
+      local_70[0] = '\0';
+      iVar10 = _read_nolock(*param_2,local_70,1);
+      if ((((iVar10 == 0) && (local_70[0] == '\x1a')) &&
+          (iVar10 = _chsize_nolock(*param_2,(longlong)lVar9), iVar10 == -1)) ||
+         (lVar9 = _lseek_nolock(*param_2,0,0), lVar9 == -1)) goto LAB_82c93560;
+    }
+  }
+  iVar10 = (&DAT_84dbbea0)[(int)*param_2 >> 5] + (*param_2 & 0x1f) * 0x48;
+  *(byte *)(iVar10 + 0x28) = *(byte *)(iVar10 + 0x28) & 1;
+  iVar10 = (&DAT_84dbbea0)[(int)*param_2 >> 5] + (*param_2 & 0x1f) * 0x48;
+  *(byte *)(iVar10 + 0x28) = *(byte *)(iVar10 + 0x28) & 0xfe;
+  if ((param_4 & 8) != 0) {
+    iVar10 = (&DAT_84dbbea0)[(int)*param_2 >> 5] + (*param_2 & 0x1f) * 0x48;
+    *(byte *)(iVar10 + 4) = *(byte *)(iVar10 + 4) | 0x20;
+  }
+  if ((dwDesiredAccess & 0xc0000000) != 0xc0000000) {
+    return 0;
+  }
+  if ((param_4 & 1) == 0) {
+    return 0;
+  }
+  CloseHandle(pvVar7);
+  pvVar7 = CreateFileA(param_3,dwDesiredAccess & 0x7fffffff,dwShareMode,(LPSECURITY_ATTRIBUTES)0x0,3
+                       ,dwFlagsAndAttributes,(HANDLE)0x0);
+  if (pvVar7 != (HANDLE)0xffffffff) {
+    *(HANDLE *)((&DAT_84dbbea0)[(int)*param_2 >> 5] + (*param_2 & 0x1f) * 0x48) = pvVar7;
+    return 0;
+  }
+  DVar8 = GetLastError();
+  _dosmaperr(DVar8);
+  iVar10 = (&DAT_84dbbea0)[(int)*param_2 >> 5] + (*param_2 & 0x1f) * 0x48;
+  *(byte *)(iVar10 + 4) = *(byte *)(iVar10 + 4) & 0xfe;
+  _free_osfhnd(*param_2);
+LAB_82c934a8:
+  piVar5 = _errno();
+  return *piVar5;
 }
 
 

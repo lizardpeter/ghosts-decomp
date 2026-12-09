@@ -3,3 +3,50 @@
 ; 082C7BF18  mp_mod  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtommath-0.41/bn_mp_mod.c:21)
   082C7BF18  7D8802A6             mfspr r12,LR
   082C7BF1C  48002611             bl 0x82c7e52c
+  082C7BF20  9421FF80             stwu r1,-0x80(r1)
+  082C7BF24  7C7E1B78             or r30,r3,r3
+  082C7BF28  38610050             addi r3,r1,0x50
+  082C7BF2C  7C9F2378             or r31,r4,r4
+  082C7BF30  7CBD2B78             or r29,r5,r5
+  082C7BF34  4BFFBA6D             bl 0x82c779a0
+  082C7BF38  2F030000             cmpwi cr6,r3,0x0
+  082C7BF3C  409A008C             bne cr6,0x82c7bfc8
+  082C7BF40  38C10050             addi r6,r1,0x50
+  082C7BF44  38A00000             li r5,0x0
+  082C7BF48  7FE4FB78             or r4,r31,r31
+  082C7BF4C  7FC3F378             or r3,r30,r30
+  082C7BF50  4BFFCA49             bl 0x82c78998
+  082C7BF54  7C7E1B78             or r30,r3,r3
+  082C7BF58  2F030000             cmpwi cr6,r3,0x0
+  082C7BF5C  419A0018             beq cr6,0x82c7bf74
+  082C7BF60  38610050             addi r3,r1,0x50
+  082C7BF64  4BFFBAC5             bl 0x82c77a28
+  082C7BF68  7FC3F378             or r3,r30,r30
+  082C7BF6C  38210080             addi r1,r1,0x80
+  082C7BF70  4800260C             b 0x82c7e57c
+LAB_82c7bf74:
+  082C7BF74  817F0008             lwz r11,0x8(r31)
+  082C7BF78  81410058             lwz r10,0x58(r1)
+  082C7BF7C  7F0A5800             cmpw cr6,r10,r11
+  082C7BF80  419A002C             beq cr6,0x82c7bfac
+  082C7BF84  7FA5EB78             or r5,r29,r29
+  082C7BF88  38810050             addi r4,r1,0x50
+  082C7BF8C  7FE3FB78             or r3,r31,r31
+  082C7BF90  4BFFC331             bl 0x82c782c0
+  082C7BF94  7C7F1B78             or r31,r3,r3
+  082C7BF98  38610050             addi r3,r1,0x50
+  082C7BF9C  4BFFBA8D             bl 0x82c77a28
+  082C7BFA0  7FE3FB78             or r3,r31,r31
+  082C7BFA4  38210080             addi r1,r1,0x80
+  082C7BFA8  480025D4             b 0x82c7e57c
+LAB_82c7bfac:
+  082C7BFAC  7FA4EB78             or r4,r29,r29
+  082C7BFB0  38610050             addi r3,r1,0x50
+  082C7BFB4  3BE00000             li r31,0x0
+  082C7BFB8  4BFFFB59             bl 0x82c7bb10
+  082C7BFBC  38610050             addi r3,r1,0x50
+  082C7BFC0  4BFFBA69             bl 0x82c77a28
+  082C7BFC4  7FE3FB78             or r3,r31,r31
+LAB_82c7bfc8:
+  082C7BFC8  38210080             addi r1,r1,0x80
+  082C7BFCC  480025B0             b 0x82c7e57c

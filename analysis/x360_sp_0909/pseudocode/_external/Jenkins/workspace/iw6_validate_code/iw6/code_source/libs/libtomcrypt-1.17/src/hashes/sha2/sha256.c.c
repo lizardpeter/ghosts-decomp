@@ -2,11 +2,756 @@
 
 // 082A7F148  sha256_compress  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtomcrypt-1.17/src/hashes/sha2/sha256.c:73)
 
-void sha256_compress(void)
+void sha256_compress(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr();
+  undefined1 uVar1;
+  undefined1 uVar2;
+  uint uVar3;
+  uint uVar4;
+  uint uVar5;
+  uint uVar6;
+  uint uVar7;
+  uint uVar8;
+  uint uVar9;
+  uint uVar10;
+  uint uVar11;
+  uint uVar12;
+  uint uVar13;
+  uint uVar14;
+  uint uVar15;
+  int iVar16;
+  undefined1 *puVar17;
+  int iVar18;
+  undefined2 uVar19;
+  undefined4 uVar20;
+  undefined4 uVar21;
+  ulonglong uVar22;
+  ulonglong uVar23;
+  uint uVar25;
+  ulonglong uVar24;
+  ulonglong uVar26;
+  ulonglong uVar27;
+  ulonglong uVar28;
+  ulonglong uVar29;
+  ulonglong uVar30;
+  uint *puVar32;
+  ulonglong uVar31;
+  longlong lVar33;
+  longlong lVar34;
+  uint local_1b0 [2];
+  undefined8 local_1a8;
+  undefined1 local_1a0 [4];
+  undefined1 local_19c [4];
+  undefined1 local_198 [4];
+  uint local_194 [5];
+  uint local_180;
+  uint local_17c [14];
+  uint local_144;
+  uint local_140;
+  uint local_13c;
+  uint local_138;
+  uint local_134;
+  uint local_130;
+  uint local_12c;
+  uint local_128;
+  uint local_124;
+  uint local_120;
+  uint local_11c;
+  uint local_118;
+  uint local_114;
+  uint local_110;
+  uint local_10c;
+  uint local_108;
+  uint local_104;
+  uint local_100;
+  uint local_fc;
+  uint local_f8;
+  uint local_f4;
+  uint local_f0;
+  uint local_ec;
+  uint local_e8;
+  uint local_e4;
+  uint local_e0;
+  uint local_dc;
+  uint local_d8;
+  uint local_d4;
+  uint local_d0;
+  uint local_cc;
+  uint local_c8;
+  uint local_c4;
+  uint local_c0;
+  uint local_bc;
+  uint local_b8;
+  uint local_b4;
+  uint local_b0;
+  uint local_ac;
+  uint local_a8;
+  int local_a4;
+  uintptr_t local_a0;
+  
+  local_1a8 = __savegprlr();
+  iVar16 = (int)local_1a8;
+  uVar3 = *(uint *)(iVar16 + 8);
+  uVar28 = (ulonglong)uVar3;
+  uVar4 = *(uint *)(iVar16 + 0xc);
+  uVar5 = *(uint *)(iVar16 + 0x10);
+  uVar6 = *(uint *)(iVar16 + 0x14);
+  uVar7 = *(uint *)(iVar16 + 0x18);
+  uVar22 = (ulonglong)uVar7;
+  lVar34 = 4;
+  iVar18 = (int)param_2;
+  uVar8 = *(uint *)(iVar16 + 0x1c);
+  puVar32 = local_1b0;
+  uVar9 = *(uint *)(iVar16 + 0x20);
+  param_2 = param_2 + 2;
+  uVar10 = *(uint *)(iVar16 + 0x24);
+  local_a0 = DAT_82c14860;
+  do {
+    puVar17 = (undefined1 *)param_2;
+    uVar19 = *(undefined2 *)(puVar17 + -2);
+    uVar1 = *puVar17;
+    uVar20 = *(undefined4 *)(puVar17 + 6);
+    uVar21 = *(undefined4 *)(puVar17 + 10);
+    uVar2 = puVar17[1];
+    *(undefined4 *)(puVar17 + (int)(local_1a0 + (2 - iVar18))) = *(undefined4 *)(puVar17 + 2);
+    *(undefined4 *)(puVar17 + (int)(local_19c + (2 - iVar18))) = uVar20;
+    *(undefined4 *)(puVar17 + (int)local_194 + (-2 - iVar18)) = uVar21;
+    param_2 = param_2 + 0x10;
+    puVar32 = puVar32 + 4;
+    *puVar32 = CONCAT31(CONCAT21(uVar19,uVar1),uVar2);
+    lVar34 = lVar34 + -1;
+  } while (lVar34 != 0);
+  puVar32 = local_17c + 5;
+  lVar34 = 0xc;
+  do {
+    uVar11 = puVar32[-0xd];
+    uVar25 = *puVar32;
+    uVar12 = puVar32[1];
+    uVar13 = puVar32[-0xc];
+    local_1b0[0] = uVar12 << 0xf | uVar12 >> 0x11;
+    uVar14 = puVar32[-0xb];
+    uVar15 = puVar32[-10];
+    uVar26 = ((((ulonglong)uVar25 & 0x7ffff) << 0xd | (ulonglong)(uVar25 >> 0x13)) ^
+              (((ulonglong)uVar25 & 0x1ffff) << 0xf | (ulonglong)(uVar25 >> 0x11)) ^
+             (ulonglong)(uVar25 >> 10)) +
+             ((((ulonglong)uVar11 & 0x3ffff) << 0xe | (ulonglong)(uVar11 >> 0x12)) ^
+              (((ulonglong)uVar11 & 0x7f) << 0x19 | (ulonglong)(uVar11 >> 7)) ^
+             (ulonglong)(uVar11 >> 3)) + (ulonglong)puVar32[-0xe] + (ulonglong)puVar32[-5];
+    uVar23 = ((((ulonglong)uVar13 & 0x3ffff) << 0xe | (ulonglong)(uVar13 >> 0x12)) ^
+              (((ulonglong)uVar13 & 0x7f) << 0x19 | (ulonglong)(uVar13 >> 7)) ^
+             (ulonglong)(uVar13 >> 3)) +
+             ((((ulonglong)uVar12 & 0x7ffff) << 0xd | (ulonglong)(uVar12 >> 0x13)) ^
+              (ulonglong)local_1b0[0] ^ (ulonglong)(uVar12 >> 10)) + (ulonglong)puVar32[-4] +
+             (ulonglong)uVar11;
+    uVar11 = (uint)uVar26;
+    puVar32[2] = uVar11;
+    uVar25 = (uint)uVar23;
+    puVar32[3] = uVar25;
+    puVar32[4] = (((uint)((uVar26 & 0xffffffff) << 0xd) | uVar11 >> 0x13) ^
+                  ((uint)((uVar26 & 0xffffffff) << 0xf) | uVar11 >> 0x11) ^ uVar11 >> 10) +
+                 ((uVar14 << 0xe | uVar14 >> 0x12) ^ (uVar14 << 0x19 | uVar14 >> 7) ^ uVar14 >> 3) +
+                 puVar32[-3] + uVar13;
+    puVar32[5] = ((uVar15 << 0xe | uVar15 >> 0x12) ^ (uVar15 << 0x19 | uVar15 >> 7) ^ uVar15 >> 3) +
+                 (((uint)((uVar23 & 0xffffffff) << 0xd) | uVar25 >> 0x13) ^
+                  ((uint)((uVar23 & 0xffffffff) << 0xf) | uVar25 >> 0x11) ^ uVar25 >> 10) +
+                 puVar32[-2] + uVar14;
+    puVar32 = puVar32 + 4;
+    lVar34 = lVar34 + -1;
+  } while (lVar34 != 0);
+  lVar34 = ((((ulonglong)uVar7 & 0x1ffffff) << 7 | (ulonglong)(uVar7 >> 0x19)) ^
+            (((ulonglong)uVar7 & 0x7ff) << 0x15 | (ulonglong)(uVar7 >> 0xb)) ^
+           (((ulonglong)uVar7 & 0x3f) << 0x1a | (ulonglong)(uVar7 >> 6))) +
+           (ulonglong)((uVar8 ^ uVar9) & uVar7 ^ uVar9) + (ulonglong)(uint)local_1a0 +
+           (ulonglong)uVar10 + 0x428a2f98;
+  uVar27 = (ulonglong)uVar6 + lVar34;
+  uVar31 = ((((ulonglong)uVar3 & 0x3fffff) << 10 | (ulonglong)(uVar3 >> 0x16)) ^
+            (((ulonglong)uVar3 & 0x1fff) << 0x13 | (ulonglong)(uVar3 >> 0xd)) ^
+           (((ulonglong)uVar3 & 3) << 0x1e | (ulonglong)(uVar3 >> 2))) +
+           (ulonglong)((uVar4 | uVar3) & uVar5 | uVar4 & uVar3) + lVar34;
+  lVar34 = (((uVar27 & 0x1ffffff) << 7 | (uVar27 & 0xffffffff) >> 0x19) ^
+            ((uVar27 & 0x7ff) << 0x15 | (uVar27 & 0xffffffff) >> 0xb) ^
+           ((uVar27 & 0x3f) << 0x1a | (uVar27 & 0xffffffff) >> 6)) +
+           ((uVar8 ^ uVar7) & uVar27 ^ (ulonglong)uVar8) + (ulonglong)(uint)local_19c +
+           (ulonglong)uVar9 + 0x71374491;
+  uVar24 = (ulonglong)uVar5 + lVar34;
+  uVar30 = (((uVar31 & 0x3fffff) << 10 | (uVar31 & 0xffffffff) >> 0x16) ^
+            ((uVar31 & 0x1fff) << 0x13 | (uVar31 & 0xffffffff) >> 0xd) ^
+           ((uVar31 & 3) << 0x1e | (uVar31 & 0xffffffff) >> 2)) +
+           ((uVar28 | uVar31) & (ulonglong)uVar4 | uVar28 & uVar31) + lVar34;
+  lVar34 = (((uVar24 & 0x1ffffff) << 7 | (uVar24 & 0xffffffff) >> 0x19) ^
+            ((uVar24 & 0x7ff) << 0x15 | (uVar24 & 0xffffffff) >> 0xb) ^
+           ((uVar24 & 0x3f) << 0x1a | (uVar24 & 0xffffffff) >> 6)) +
+           ((uVar27 ^ uVar22) & uVar24 ^ uVar22) + (ulonglong)(uint)local_198 + (ulonglong)uVar8 +
+           -0x4a3f0431;
+  uVar23 = (ulonglong)uVar4 + lVar34;
+  uVar26 = (((uVar30 & 0x3fffff) << 10 | (uVar30 & 0xffffffff) >> 0x16) ^
+            ((uVar30 & 0x1fff) << 0x13 | (uVar30 & 0xffffffff) >> 0xd) ^
+           ((uVar30 & 3) << 0x1e | (uVar30 & 0xffffffff) >> 2)) +
+           ((uVar30 | uVar31) & uVar28 | uVar30 & uVar31) + lVar34;
+  lVar34 = (((uVar23 & 0x1ffffff) << 7 | (uVar23 & 0xffffffff) >> 0x19) ^
+            ((uVar23 & 0x7ff) << 0x15 | (uVar23 & 0xffffffff) >> 0xb) ^
+           ((uVar23 & 0x3f) << 0x1a | (uVar23 & 0xffffffff) >> 6)) +
+           ((uVar27 ^ uVar24) & uVar23 ^ uVar27) + (ulonglong)local_194[0] + uVar22 + -0x164a245b;
+  uVar28 = uVar28 + lVar34;
+  uVar22 = (((uVar26 & 0x3fffff) << 10 | (uVar26 & 0xffffffff) >> 0x16) ^
+            ((uVar26 & 0x1fff) << 0x13 | (uVar26 & 0xffffffff) >> 0xd) ^
+           ((uVar26 & 3) << 0x1e | (uVar26 & 0xffffffff) >> 2)) +
+           ((uVar26 | uVar30) & uVar31 | uVar26 & uVar30) + lVar34;
+  lVar34 = (((uVar28 & 0x1ffffff) << 7 | (uVar28 & 0xffffffff) >> 0x19) ^
+            ((uVar28 & 0x7ff) << 0x15 | (uVar28 & 0xffffffff) >> 0xb) ^
+           ((uVar28 & 0x3f) << 0x1a | (uVar28 & 0xffffffff) >> 6)) +
+           ((uVar24 ^ uVar23) & uVar28 ^ uVar24) + (ulonglong)local_194[1] + uVar27 + 0x3956c25b;
+  uVar31 = uVar31 + lVar34;
+  uVar27 = (((uVar22 & 0x3fffff) << 10 | (uVar22 & 0xffffffff) >> 0x16) ^
+            ((uVar22 & 0x1fff) << 0x13 | (uVar22 & 0xffffffff) >> 0xd) ^
+           ((uVar22 & 3) << 0x1e | (uVar22 & 0xffffffff) >> 2)) +
+           ((uVar26 | uVar22) & uVar30 | uVar26 & uVar22) + lVar34;
+  lVar34 = (((uVar31 & 0x1ffffff) << 7 | (uVar31 & 0xffffffff) >> 0x19) ^
+            ((uVar31 & 0x7ff) << 0x15 | (uVar31 & 0xffffffff) >> 0xb) ^
+           ((uVar31 & 0x3f) << 0x1a | (uVar31 & 0xffffffff) >> 6)) +
+           ((uVar23 ^ uVar28) & uVar31 ^ uVar23) + (ulonglong)local_194[2] + uVar24 + 0x59f111f1;
+  uVar30 = uVar30 + lVar34;
+  uVar24 = (((uVar27 & 0x3fffff) << 10 | (uVar27 & 0xffffffff) >> 0x16) ^
+            ((uVar27 & 0x1fff) << 0x13 | (uVar27 & 0xffffffff) >> 0xd) ^
+           ((uVar27 & 3) << 0x1e | (uVar27 & 0xffffffff) >> 2)) +
+           ((uVar27 | uVar22) & uVar26 | uVar27 & uVar22) + lVar34;
+  lVar34 = (((uVar30 & 0x1ffffff) << 7 | (uVar30 & 0xffffffff) >> 0x19) ^
+            ((uVar30 & 0x7ff) << 0x15 | (uVar30 & 0xffffffff) >> 0xb) ^
+           ((uVar30 & 0x3f) << 0x1a | (uVar30 & 0xffffffff) >> 6)) +
+           ((uVar28 ^ uVar31) & uVar30 ^ uVar28) + (ulonglong)local_194[3] + uVar23 + -0x6dc07d5c;
+  uVar26 = uVar26 + lVar34;
+  uVar23 = (((uVar24 & 0x3fffff) << 10 | (uVar24 & 0xffffffff) >> 0x16) ^
+            ((uVar24 & 0x1fff) << 0x13 | (uVar24 & 0xffffffff) >> 0xd) ^
+           ((uVar24 & 3) << 0x1e | (uVar24 & 0xffffffff) >> 2)) +
+           ((uVar27 | uVar24) & uVar22 | uVar27 & uVar24) + lVar34;
+  lVar34 = (((uVar26 & 0x1ffffff) << 7 | (uVar26 & 0xffffffff) >> 0x19) ^
+            ((uVar26 & 0x7ff) << 0x15 | (uVar26 & 0xffffffff) >> 0xb) ^
+           ((uVar26 & 0x3f) << 0x1a | (uVar26 & 0xffffffff) >> 6)) +
+           ((uVar30 ^ uVar31) & uVar26 ^ uVar31) + (ulonglong)local_194[4] + uVar28 + -0x54e3a12b;
+  uVar22 = uVar22 + lVar34;
+  uVar28 = (((uVar23 & 0x3fffff) << 10 | (uVar23 & 0xffffffff) >> 0x16) ^
+            ((uVar23 & 0x1fff) << 0x13 | (uVar23 & 0xffffffff) >> 0xd) ^
+           ((uVar23 & 3) << 0x1e | (uVar23 & 0xffffffff) >> 2)) +
+           ((uVar24 | uVar23) & uVar27 | uVar24 & uVar23) + lVar34;
+  lVar34 = (((uVar22 & 0x1ffffff) << 7 | (uVar22 & 0xffffffff) >> 0x19) ^
+            ((uVar22 & 0x7ff) << 0x15 | (uVar22 & 0xffffffff) >> 0xb) ^
+           ((uVar22 & 0x3f) << 0x1a | (uVar22 & 0xffffffff) >> 6)) +
+           ((uVar26 ^ uVar30) & uVar22 ^ uVar30) + (ulonglong)local_180 + uVar31 + -0x27f85568;
+  uVar27 = uVar27 + lVar34;
+  uVar31 = (((uVar28 & 0x3fffff) << 10 | (uVar28 & 0xffffffff) >> 0x16) ^
+            ((uVar28 & 0x1fff) << 0x13 | (uVar28 & 0xffffffff) >> 0xd) ^
+           ((uVar28 & 3) << 0x1e | (uVar28 & 0xffffffff) >> 2)) +
+           ((uVar23 | uVar28) & uVar24 | uVar23 & uVar28) + lVar34;
+  lVar34 = (((uVar27 & 0x1ffffff) << 7 | (uVar27 & 0xffffffff) >> 0x19) ^
+            ((uVar27 & 0x7ff) << 0x15 | (uVar27 & 0xffffffff) >> 0xb) ^
+           ((uVar27 & 0x3f) << 0x1a | (uVar27 & 0xffffffff) >> 6)) +
+           ((uVar26 ^ uVar22) & uVar27 ^ uVar26) + (ulonglong)local_17c[0] + uVar30 + 0x12835b01;
+  uVar24 = uVar24 + lVar34;
+  uVar30 = (((uVar31 & 0x3fffff) << 10 | (uVar31 & 0xffffffff) >> 0x16) ^
+            ((uVar31 & 0x1fff) << 0x13 | (uVar31 & 0xffffffff) >> 0xd) ^
+           ((uVar31 & 3) << 0x1e | (uVar31 & 0xffffffff) >> 2)) +
+           ((uVar28 | uVar31) & uVar23 | uVar28 & uVar31) + lVar34;
+  lVar34 = (((uVar24 & 0x1ffffff) << 7 | (uVar24 & 0xffffffff) >> 0x19) ^
+            ((uVar24 & 0x7ff) << 0x15 | (uVar24 & 0xffffffff) >> 0xb) ^
+           ((uVar24 & 0x3f) << 0x1a | (uVar24 & 0xffffffff) >> 6)) +
+           ((uVar27 ^ uVar22) & uVar24 ^ uVar22) + (ulonglong)local_17c[1] + uVar26 + 0x243185be;
+  uVar23 = uVar23 + lVar34;
+  uVar26 = (((uVar30 & 0x3fffff) << 10 | (uVar30 & 0xffffffff) >> 0x16) ^
+            ((uVar30 & 0x1fff) << 0x13 | (uVar30 & 0xffffffff) >> 0xd) ^
+           ((uVar30 & 3) << 0x1e | (uVar30 & 0xffffffff) >> 2)) +
+           ((uVar30 | uVar31) & uVar28 | uVar30 & uVar31) + lVar34;
+  lVar34 = (((uVar23 & 0x1ffffff) << 7 | (uVar23 & 0xffffffff) >> 0x19) ^
+            ((uVar23 & 0x7ff) << 0x15 | (uVar23 & 0xffffffff) >> 0xb) ^
+           ((uVar23 & 0x3f) << 0x1a | (uVar23 & 0xffffffff) >> 6)) +
+           ((uVar27 ^ uVar24) & uVar23 ^ uVar27) + (ulonglong)local_17c[2] + uVar22 + 0x550c7dc3;
+  uVar28 = uVar28 + lVar34;
+  uVar22 = (((uVar26 & 0x3fffff) << 10 | (uVar26 & 0xffffffff) >> 0x16) ^
+            ((uVar26 & 0x1fff) << 0x13 | (uVar26 & 0xffffffff) >> 0xd) ^
+           ((uVar26 & 3) << 0x1e | (uVar26 & 0xffffffff) >> 2)) +
+           ((uVar26 | uVar30) & uVar31 | uVar26 & uVar30) + lVar34;
+  lVar34 = (((uVar28 & 0x1ffffff) << 7 | (uVar28 & 0xffffffff) >> 0x19) ^
+            ((uVar28 & 0x7ff) << 0x15 | (uVar28 & 0xffffffff) >> 0xb) ^
+           ((uVar28 & 0x3f) << 0x1a | (uVar28 & 0xffffffff) >> 6)) +
+           ((uVar24 ^ uVar23) & uVar28 ^ uVar24) + (ulonglong)local_17c[3] + uVar27 + 0x72be5d74;
+  uVar31 = uVar31 + lVar34;
+  uVar27 = (((uVar22 & 0x3fffff) << 10 | (uVar22 & 0xffffffff) >> 0x16) ^
+            ((uVar22 & 0x1fff) << 0x13 | (uVar22 & 0xffffffff) >> 0xd) ^
+           ((uVar22 & 3) << 0x1e | (uVar22 & 0xffffffff) >> 2)) +
+           ((uVar26 | uVar22) & uVar30 | uVar26 & uVar22) + lVar34;
+  lVar34 = (((uVar31 & 0x1ffffff) << 7 | (uVar31 & 0xffffffff) >> 0x19) ^
+            ((uVar31 & 0x7ff) << 0x15 | (uVar31 & 0xffffffff) >> 0xb) ^
+           ((uVar31 & 0x3f) << 0x1a | (uVar31 & 0xffffffff) >> 6)) +
+           ((uVar23 ^ uVar28) & uVar31 ^ uVar23) + (ulonglong)local_17c[4] + uVar24 + -0x7f214e02;
+  uVar30 = uVar30 + lVar34;
+  uVar24 = (((uVar27 & 0x3fffff) << 10 | (uVar27 & 0xffffffff) >> 0x16) ^
+            ((uVar27 & 0x1fff) << 0x13 | (uVar27 & 0xffffffff) >> 0xd) ^
+           ((uVar27 & 3) << 0x1e | (uVar27 & 0xffffffff) >> 2)) +
+           ((uVar27 | uVar22) & uVar26 | uVar27 & uVar22) + lVar34;
+  lVar34 = (((uVar30 & 0x1ffffff) << 7 | (uVar30 & 0xffffffff) >> 0x19) ^
+            ((uVar30 & 0x7ff) << 0x15 | (uVar30 & 0xffffffff) >> 0xb) ^
+           ((uVar30 & 0x3f) << 0x1a | (uVar30 & 0xffffffff) >> 6)) +
+           ((uVar28 ^ uVar31) & uVar30 ^ uVar28) + (ulonglong)local_17c[5] + uVar23 + -0x6423f959;
+  uVar26 = uVar26 + lVar34;
+  uVar23 = (((uVar24 & 0x3fffff) << 10 | (uVar24 & 0xffffffff) >> 0x16) ^
+            ((uVar24 & 0x1fff) << 0x13 | (uVar24 & 0xffffffff) >> 0xd) ^
+           ((uVar24 & 3) << 0x1e | (uVar24 & 0xffffffff) >> 2)) +
+           ((uVar27 | uVar24) & uVar22 | uVar27 & uVar24) + lVar34;
+  lVar34 = (((uVar26 & 0x1ffffff) << 7 | (uVar26 & 0xffffffff) >> 0x19) ^
+            ((uVar26 & 0x7ff) << 0x15 | (uVar26 & 0xffffffff) >> 0xb) ^
+           ((uVar26 & 0x3f) << 0x1a | (uVar26 & 0xffffffff) >> 6)) +
+           ((uVar30 ^ uVar31) & uVar26 ^ uVar31) + (ulonglong)local_17c[6] + uVar28 + -0x3e640e8c;
+  uVar22 = uVar22 + lVar34;
+  uVar28 = (((uVar23 & 0x3fffff) << 10 | (uVar23 & 0xffffffff) >> 0x16) ^
+            ((uVar23 & 0x1fff) << 0x13 | (uVar23 & 0xffffffff) >> 0xd) ^
+           ((uVar23 & 3) << 0x1e | (uVar23 & 0xffffffff) >> 2)) +
+           ((uVar24 | uVar23) & uVar27 | uVar24 & uVar23) + lVar34;
+  lVar34 = (((uVar22 & 0x1ffffff) << 7 | (uVar22 & 0xffffffff) >> 0x19) ^
+            ((uVar22 & 0x7ff) << 0x15 | (uVar22 & 0xffffffff) >> 0xb) ^
+           ((uVar22 & 0x3f) << 0x1a | (uVar22 & 0xffffffff) >> 6)) +
+           ((uVar26 ^ uVar30) & uVar22 ^ uVar30) + (ulonglong)local_17c[7] + uVar31 + -0x1b64963f;
+  uVar27 = uVar27 + lVar34;
+  uVar31 = (((uVar28 & 0x3fffff) << 10 | (uVar28 & 0xffffffff) >> 0x16) ^
+            ((uVar28 & 0x1fff) << 0x13 | (uVar28 & 0xffffffff) >> 0xd) ^
+           ((uVar28 & 3) << 0x1e | (uVar28 & 0xffffffff) >> 2)) +
+           ((uVar23 | uVar28) & uVar24 | uVar23 & uVar28) + lVar34;
+  lVar34 = (((uVar27 & 0x1ffffff) << 7 | (uVar27 & 0xffffffff) >> 0x19) ^
+            ((uVar27 & 0x7ff) << 0x15 | (uVar27 & 0xffffffff) >> 0xb) ^
+           ((uVar27 & 0x3f) << 0x1a | (uVar27 & 0xffffffff) >> 6)) +
+           ((uVar26 ^ uVar22) & uVar27 ^ uVar26) + (ulonglong)local_17c[8] + uVar30 + -0x1041b87a;
+  uVar24 = uVar24 + lVar34;
+  uVar30 = (((uVar31 & 0x3fffff) << 10 | (uVar31 & 0xffffffff) >> 0x16) ^
+            ((uVar31 & 0x1fff) << 0x13 | (uVar31 & 0xffffffff) >> 0xd) ^
+           ((uVar31 & 3) << 0x1e | (uVar31 & 0xffffffff) >> 2)) +
+           ((uVar28 | uVar31) & uVar23 | uVar28 & uVar31) + lVar34;
+  lVar34 = (((uVar24 & 0x1ffffff) << 7 | (uVar24 & 0xffffffff) >> 0x19) ^
+            ((uVar24 & 0x7ff) << 0x15 | (uVar24 & 0xffffffff) >> 0xb) ^
+           ((uVar24 & 0x3f) << 0x1a | (uVar24 & 0xffffffff) >> 6)) +
+           ((uVar27 ^ uVar22) & uVar24 ^ uVar22) + (ulonglong)local_17c[9] + uVar26 + 0xfc19dc6;
+  uVar23 = uVar23 + lVar34;
+  uVar26 = (((uVar30 & 0x3fffff) << 10 | (uVar30 & 0xffffffff) >> 0x16) ^
+            ((uVar30 & 0x1fff) << 0x13 | (uVar30 & 0xffffffff) >> 0xd) ^
+           ((uVar30 & 3) << 0x1e | (uVar30 & 0xffffffff) >> 2)) +
+           ((uVar30 | uVar31) & uVar28 | uVar30 & uVar31) + lVar34;
+  lVar34 = (((uVar23 & 0x1ffffff) << 7 | (uVar23 & 0xffffffff) >> 0x19) ^
+            ((uVar23 & 0x7ff) << 0x15 | (uVar23 & 0xffffffff) >> 0xb) ^
+           ((uVar23 & 0x3f) << 0x1a | (uVar23 & 0xffffffff) >> 6)) +
+           ((uVar27 ^ uVar24) & uVar23 ^ uVar27) + (ulonglong)local_17c[10] + uVar22 + 0x240ca1cc;
+  uVar28 = uVar28 + lVar34;
+  uVar22 = (((uVar26 & 0x3fffff) << 10 | (uVar26 & 0xffffffff) >> 0x16) ^
+            ((uVar26 & 0x1fff) << 0x13 | (uVar26 & 0xffffffff) >> 0xd) ^
+           ((uVar26 & 3) << 0x1e | (uVar26 & 0xffffffff) >> 2)) +
+           ((uVar26 | uVar30) & uVar31 | uVar26 & uVar30) + lVar34;
+  lVar34 = (((uVar28 & 0x1ffffff) << 7 | (uVar28 & 0xffffffff) >> 0x19) ^
+            ((uVar28 & 0x7ff) << 0x15 | (uVar28 & 0xffffffff) >> 0xb) ^
+           ((uVar28 & 0x3f) << 0x1a | (uVar28 & 0xffffffff) >> 6)) +
+           ((uVar24 ^ uVar23) & uVar28 ^ uVar24) + (ulonglong)local_17c[0xb] + uVar27 + 0x2de92c6f;
+  uVar31 = uVar31 + lVar34;
+  uVar27 = (((uVar22 & 0x3fffff) << 10 | (uVar22 & 0xffffffff) >> 0x16) ^
+            ((uVar22 & 0x1fff) << 0x13 | (uVar22 & 0xffffffff) >> 0xd) ^
+           ((uVar22 & 3) << 0x1e | (uVar22 & 0xffffffff) >> 2)) +
+           ((uVar26 | uVar22) & uVar30 | uVar26 & uVar22) + lVar34;
+  lVar34 = (((uVar31 & 0x1ffffff) << 7 | (uVar31 & 0xffffffff) >> 0x19) ^
+            ((uVar31 & 0x7ff) << 0x15 | (uVar31 & 0xffffffff) >> 0xb) ^
+           ((uVar31 & 0x3f) << 0x1a | (uVar31 & 0xffffffff) >> 6)) +
+           ((uVar23 ^ uVar28) & uVar31 ^ uVar23) + (ulonglong)local_17c[0xc] + uVar24 + 0x4a7484aa;
+  uVar30 = uVar30 + lVar34;
+  uVar24 = (((uVar27 & 0x3fffff) << 10 | (uVar27 & 0xffffffff) >> 0x16) ^
+            ((uVar27 & 0x1fff) << 0x13 | (uVar27 & 0xffffffff) >> 0xd) ^
+           ((uVar27 & 3) << 0x1e | (uVar27 & 0xffffffff) >> 2)) +
+           ((uVar27 | uVar22) & uVar26 | uVar27 & uVar22) + lVar34;
+  lVar34 = (((uVar30 & 0x1ffffff) << 7 | (uVar30 & 0xffffffff) >> 0x19) ^
+            ((uVar30 & 0x7ff) << 0x15 | (uVar30 & 0xffffffff) >> 0xb) ^
+           ((uVar30 & 0x3f) << 0x1a | (uVar30 & 0xffffffff) >> 6)) +
+           ((uVar28 ^ uVar31) & uVar30 ^ uVar28) + (ulonglong)local_17c[0xd] + uVar23 + 0x5cb0a9dc;
+  uVar26 = uVar26 + lVar34;
+  uVar29 = (((uVar24 & 0x3fffff) << 10 | (uVar24 & 0xffffffff) >> 0x16) ^
+            ((uVar24 & 0x1fff) << 0x13 | (uVar24 & 0xffffffff) >> 0xd) ^
+           ((uVar24 & 3) << 0x1e | (uVar24 & 0xffffffff) >> 2)) +
+           ((uVar27 | uVar24) & uVar22 | uVar27 & uVar24) + lVar34;
+  lVar34 = (((uVar26 & 0x1ffffff) << 7 | (uVar26 & 0xffffffff) >> 0x19) ^
+            ((uVar26 & 0x7ff) << 0x15 | (uVar26 & 0xffffffff) >> 0xb) ^
+           ((uVar26 & 0x3f) << 0x1a | (uVar26 & 0xffffffff) >> 6)) +
+           ((uVar30 ^ uVar31) & uVar26 ^ uVar31) + (ulonglong)local_144 + uVar28 + 0x76f988da;
+  uVar22 = uVar22 + lVar34;
+  uVar28 = (((uVar29 & 0x3fffff) << 10 | (uVar29 & 0xffffffff) >> 0x16) ^
+            ((uVar29 & 0x1fff) << 0x13 | (uVar29 & 0xffffffff) >> 0xd) ^
+           ((uVar29 & 3) << 0x1e | (uVar29 & 0xffffffff) >> 2)) +
+           ((uVar24 | uVar29) & uVar27 | uVar24 & uVar29) + lVar34;
+  lVar33 = (((uVar22 & 0x1ffffff) << 7 | (uVar22 & 0xffffffff) >> 0x19) ^
+            ((uVar22 & 0x7ff) << 0x15 | (uVar22 & 0xffffffff) >> 0xb) ^
+           ((uVar22 & 0x3f) << 0x1a | (uVar22 & 0xffffffff) >> 6)) +
+           ((uVar26 ^ uVar30) & uVar22 ^ uVar30) + (ulonglong)local_140 + uVar31 + -0x67c1aeae;
+  uVar27 = uVar27 + lVar33;
+  lVar34 = (((uVar27 & 0x1ffffff) << 7 | (uVar27 & 0xffffffff) >> 0x19) ^
+            ((uVar27 & 0x7ff) << 0x15 | (uVar27 & 0xffffffff) >> 0xb) ^
+           ((uVar27 & 0x3f) << 0x1a | (uVar27 & 0xffffffff) >> 6)) +
+           ((uVar26 ^ uVar22) & uVar27 ^ uVar26) + (ulonglong)local_13c + uVar30 + -0x57ce3993;
+  uVar31 = (((uVar28 & 0x3fffff) << 10 | (uVar28 & 0xffffffff) >> 0x16) ^
+            ((uVar28 & 0x1fff) << 0x13 | (uVar28 & 0xffffffff) >> 0xd) ^
+           ((uVar28 & 3) << 0x1e | (uVar28 & 0xffffffff) >> 2)) +
+           ((uVar29 | uVar28) & uVar24 | uVar29 & uVar28) + lVar33;
+  uVar24 = uVar24 + lVar34;
+  lVar33 = (((uVar24 & 0x1ffffff) << 7 | (uVar24 & 0xffffffff) >> 0x19) ^
+            ((uVar24 & 0x7ff) << 0x15 | (uVar24 & 0xffffffff) >> 0xb) ^
+           ((uVar24 & 0x3f) << 0x1a | (uVar24 & 0xffffffff) >> 6)) +
+           ((uVar27 ^ uVar22) & uVar24 ^ uVar22) + (ulonglong)local_138 + uVar26 + -0x4ffcd838;
+  uVar23 = uVar29 + lVar33;
+  uVar30 = (((uVar31 & 0x3fffff) << 10 | (uVar31 & 0xffffffff) >> 0x16) ^
+            ((uVar31 & 0x1fff) << 0x13 | (uVar31 & 0xffffffff) >> 0xd) ^
+           ((uVar31 & 3) << 0x1e | (uVar31 & 0xffffffff) >> 2)) +
+           ((uVar28 | uVar31) & uVar29 | uVar28 & uVar31) + lVar34;
+  uVar26 = (((uVar30 & 0x3fffff) << 10 | (uVar30 & 0xffffffff) >> 0x16) ^
+            ((uVar30 & 0x1fff) << 0x13 | (uVar30 & 0xffffffff) >> 0xd) ^
+           ((uVar30 & 3) << 0x1e | (uVar30 & 0xffffffff) >> 2)) +
+           ((uVar30 | uVar31) & uVar28 | uVar30 & uVar31) + lVar33;
+  lVar34 = (((uVar23 & 0x1ffffff) << 7 | (uVar23 & 0xffffffff) >> 0x19) ^
+            ((uVar23 & 0x7ff) << 0x15 | (uVar23 & 0xffffffff) >> 0xb) ^
+           ((uVar23 & 0x3f) << 0x1a | (uVar23 & 0xffffffff) >> 6)) +
+           ((uVar27 ^ uVar24) & uVar23 ^ uVar27) + (ulonglong)local_134 + uVar22 + -0x40a68039;
+  uVar28 = uVar28 + lVar34;
+  uVar22 = (((uVar26 & 0x3fffff) << 10 | (uVar26 & 0xffffffff) >> 0x16) ^
+            ((uVar26 & 0x1fff) << 0x13 | (uVar26 & 0xffffffff) >> 0xd) ^
+           ((uVar26 & 3) << 0x1e | (uVar26 & 0xffffffff) >> 2)) +
+           ((uVar26 | uVar30) & uVar31 | uVar26 & uVar30) + lVar34;
+  lVar34 = (((uVar28 & 0x1ffffff) << 7 | (uVar28 & 0xffffffff) >> 0x19) ^
+            ((uVar28 & 0x7ff) << 0x15 | (uVar28 & 0xffffffff) >> 0xb) ^
+           ((uVar28 & 0x3f) << 0x1a | (uVar28 & 0xffffffff) >> 6)) +
+           ((uVar24 ^ uVar23) & uVar28 ^ uVar24) + (ulonglong)local_130 + uVar27 + -0x391ff40d;
+  uVar31 = uVar31 + lVar34;
+  uVar27 = (((uVar22 & 0x3fffff) << 10 | (uVar22 & 0xffffffff) >> 0x16) ^
+            ((uVar22 & 0x1fff) << 0x13 | (uVar22 & 0xffffffff) >> 0xd) ^
+           ((uVar22 & 3) << 0x1e | (uVar22 & 0xffffffff) >> 2)) +
+           ((uVar26 | uVar22) & uVar30 | uVar26 & uVar22) + lVar34;
+  lVar34 = (((uVar31 & 0x1ffffff) << 7 | (uVar31 & 0xffffffff) >> 0x19) ^
+            ((uVar31 & 0x7ff) << 0x15 | (uVar31 & 0xffffffff) >> 0xb) ^
+           ((uVar31 & 0x3f) << 0x1a | (uVar31 & 0xffffffff) >> 6)) +
+           ((uVar23 ^ uVar28) & uVar31 ^ uVar23) + (ulonglong)local_12c + uVar24 + -0x2a586eb9;
+  uVar30 = uVar30 + lVar34;
+  uVar24 = (((uVar27 & 0x3fffff) << 10 | (uVar27 & 0xffffffff) >> 0x16) ^
+            ((uVar27 & 0x1fff) << 0x13 | (uVar27 & 0xffffffff) >> 0xd) ^
+           ((uVar27 & 3) << 0x1e | (uVar27 & 0xffffffff) >> 2)) +
+           ((uVar27 | uVar22) & uVar26 | uVar27 & uVar22) + lVar34;
+  lVar34 = (((uVar30 & 0x1ffffff) << 7 | (uVar30 & 0xffffffff) >> 0x19) ^
+            ((uVar30 & 0x7ff) << 0x15 | (uVar30 & 0xffffffff) >> 0xb) ^
+           ((uVar30 & 0x3f) << 0x1a | (uVar30 & 0xffffffff) >> 6)) +
+           ((uVar28 ^ uVar31) & uVar30 ^ uVar28) + (ulonglong)local_128 + uVar23 + 0x6ca6351;
+  uVar26 = uVar26 + lVar34;
+  uVar23 = (((uVar24 & 0x3fffff) << 10 | (uVar24 & 0xffffffff) >> 0x16) ^
+            ((uVar24 & 0x1fff) << 0x13 | (uVar24 & 0xffffffff) >> 0xd) ^
+           ((uVar24 & 3) << 0x1e | (uVar24 & 0xffffffff) >> 2)) +
+           ((uVar27 | uVar24) & uVar22 | uVar27 & uVar24) + lVar34;
+  lVar34 = (((uVar26 & 0x1ffffff) << 7 | (uVar26 & 0xffffffff) >> 0x19) ^
+            ((uVar26 & 0x7ff) << 0x15 | (uVar26 & 0xffffffff) >> 0xb) ^
+           ((uVar26 & 0x3f) << 0x1a | (uVar26 & 0xffffffff) >> 6)) +
+           ((uVar30 ^ uVar31) & uVar26 ^ uVar31) + (ulonglong)local_124 + uVar28 + 0x14292967;
+  uVar22 = uVar22 + lVar34;
+  uVar28 = (((uVar23 & 0x3fffff) << 10 | (uVar23 & 0xffffffff) >> 0x16) ^
+            ((uVar23 & 0x1fff) << 0x13 | (uVar23 & 0xffffffff) >> 0xd) ^
+           ((uVar23 & 3) << 0x1e | (uVar23 & 0xffffffff) >> 2)) +
+           ((uVar24 | uVar23) & uVar27 | uVar24 & uVar23) + lVar34;
+  lVar34 = (((uVar22 & 0x1ffffff) << 7 | (uVar22 & 0xffffffff) >> 0x19) ^
+            ((uVar22 & 0x7ff) << 0x15 | (uVar22 & 0xffffffff) >> 0xb) ^
+           ((uVar22 & 0x3f) << 0x1a | (uVar22 & 0xffffffff) >> 6)) +
+           ((uVar26 ^ uVar30) & uVar22 ^ uVar30) + (ulonglong)local_120 + uVar31 + 0x27b70a85;
+  uVar27 = uVar27 + lVar34;
+  uVar31 = (((uVar28 & 0x3fffff) << 10 | (uVar28 & 0xffffffff) >> 0x16) ^
+            ((uVar28 & 0x1fff) << 0x13 | (uVar28 & 0xffffffff) >> 0xd) ^
+           ((uVar28 & 3) << 0x1e | (uVar28 & 0xffffffff) >> 2)) +
+           ((uVar23 | uVar28) & uVar24 | uVar23 & uVar28) + lVar34;
+  lVar34 = (((uVar27 & 0x1ffffff) << 7 | (uVar27 & 0xffffffff) >> 0x19) ^
+            ((uVar27 & 0x7ff) << 0x15 | (uVar27 & 0xffffffff) >> 0xb) ^
+           ((uVar27 & 0x3f) << 0x1a | (uVar27 & 0xffffffff) >> 6)) +
+           ((uVar26 ^ uVar22) & uVar27 ^ uVar26) + (ulonglong)local_11c + uVar30 + 0x2e1b2138;
+  uVar24 = uVar24 + lVar34;
+  uVar30 = (((uVar31 & 0x3fffff) << 10 | (uVar31 & 0xffffffff) >> 0x16) ^
+            ((uVar31 & 0x1fff) << 0x13 | (uVar31 & 0xffffffff) >> 0xd) ^
+           ((uVar31 & 3) << 0x1e | (uVar31 & 0xffffffff) >> 2)) +
+           ((uVar28 | uVar31) & uVar23 | uVar28 & uVar31) + lVar34;
+  lVar34 = (((uVar24 & 0x1ffffff) << 7 | (uVar24 & 0xffffffff) >> 0x19) ^
+            ((uVar24 & 0x7ff) << 0x15 | (uVar24 & 0xffffffff) >> 0xb) ^
+           ((uVar24 & 0x3f) << 0x1a | (uVar24 & 0xffffffff) >> 6)) +
+           ((uVar27 ^ uVar22) & uVar24 ^ uVar22) + (ulonglong)local_118 + uVar26 + 0x4d2c6dfc;
+  uVar23 = uVar23 + lVar34;
+  uVar26 = (((uVar30 & 0x3fffff) << 10 | (uVar30 & 0xffffffff) >> 0x16) ^
+            ((uVar30 & 0x1fff) << 0x13 | (uVar30 & 0xffffffff) >> 0xd) ^
+           ((uVar30 & 3) << 0x1e | (uVar30 & 0xffffffff) >> 2)) +
+           ((uVar30 | uVar31) & uVar28 | uVar30 & uVar31) + lVar34;
+  lVar34 = (((uVar23 & 0x1ffffff) << 7 | (uVar23 & 0xffffffff) >> 0x19) ^
+            ((uVar23 & 0x7ff) << 0x15 | (uVar23 & 0xffffffff) >> 0xb) ^
+           ((uVar23 & 0x3f) << 0x1a | (uVar23 & 0xffffffff) >> 6)) +
+           ((uVar27 ^ uVar24) & uVar23 ^ uVar27) + (ulonglong)local_114 + uVar22 + 0x53380d13;
+  uVar28 = uVar28 + lVar34;
+  uVar22 = (((uVar26 & 0x3fffff) << 10 | (uVar26 & 0xffffffff) >> 0x16) ^
+            ((uVar26 & 0x1fff) << 0x13 | (uVar26 & 0xffffffff) >> 0xd) ^
+           ((uVar26 & 3) << 0x1e | (uVar26 & 0xffffffff) >> 2)) +
+           ((uVar26 | uVar30) & uVar31 | uVar26 & uVar30) + lVar34;
+  lVar34 = (((uVar28 & 0x1ffffff) << 7 | (uVar28 & 0xffffffff) >> 0x19) ^
+            ((uVar28 & 0x7ff) << 0x15 | (uVar28 & 0xffffffff) >> 0xb) ^
+           ((uVar28 & 0x3f) << 0x1a | (uVar28 & 0xffffffff) >> 6)) +
+           ((uVar24 ^ uVar23) & uVar28 ^ uVar24) + (ulonglong)local_110 + uVar27 + 0x650a7354;
+  uVar31 = uVar31 + lVar34;
+  uVar27 = (((uVar22 & 0x3fffff) << 10 | (uVar22 & 0xffffffff) >> 0x16) ^
+            ((uVar22 & 0x1fff) << 0x13 | (uVar22 & 0xffffffff) >> 0xd) ^
+           ((uVar22 & 3) << 0x1e | (uVar22 & 0xffffffff) >> 2)) +
+           ((uVar26 | uVar22) & uVar30 | uVar26 & uVar22) + lVar34;
+  lVar34 = (((uVar31 & 0x1ffffff) << 7 | (uVar31 & 0xffffffff) >> 0x19) ^
+            ((uVar31 & 0x7ff) << 0x15 | (uVar31 & 0xffffffff) >> 0xb) ^
+           ((uVar31 & 0x3f) << 0x1a | (uVar31 & 0xffffffff) >> 6)) +
+           ((uVar23 ^ uVar28) & uVar31 ^ uVar23) + (ulonglong)local_10c + uVar24 + 0x766a0abb;
+  uVar30 = uVar30 + lVar34;
+  uVar29 = (((uVar27 & 0x3fffff) << 10 | (uVar27 & 0xffffffff) >> 0x16) ^
+            ((uVar27 & 0x1fff) << 0x13 | (uVar27 & 0xffffffff) >> 0xd) ^
+           ((uVar27 & 3) << 0x1e | (uVar27 & 0xffffffff) >> 2)) +
+           ((uVar27 | uVar22) & uVar26 | uVar27 & uVar22) + lVar34;
+  lVar34 = (((uVar30 & 0x1ffffff) << 7 | (uVar30 & 0xffffffff) >> 0x19) ^
+            ((uVar30 & 0x7ff) << 0x15 | (uVar30 & 0xffffffff) >> 0xb) ^
+           ((uVar30 & 0x3f) << 0x1a | (uVar30 & 0xffffffff) >> 6)) +
+           ((uVar28 ^ uVar31) & uVar30 ^ uVar28) + (ulonglong)local_108 + uVar23 + -0x7e3d36d2;
+  uVar26 = uVar26 + lVar34;
+  uVar23 = (((uVar29 & 0x3fffff) << 10 | (uVar29 & 0xffffffff) >> 0x16) ^
+            ((uVar29 & 0x1fff) << 0x13 | (uVar29 & 0xffffffff) >> 0xd) ^
+           ((uVar29 & 3) << 0x1e | (uVar29 & 0xffffffff) >> 2)) +
+           ((uVar27 | uVar29) & uVar22 | uVar27 & uVar29) + lVar34;
+  lVar34 = (((uVar26 & 0x1ffffff) << 7 | (uVar26 & 0xffffffff) >> 0x19) ^
+            ((uVar26 & 0x7ff) << 0x15 | (uVar26 & 0xffffffff) >> 0xb) ^
+           ((uVar26 & 0x3f) << 0x1a | (uVar26 & 0xffffffff) >> 6)) +
+           ((uVar30 ^ uVar31) & uVar26 ^ uVar31) + (ulonglong)local_104 + uVar28 + -0x6d8dd37b;
+  uVar22 = uVar22 + lVar34;
+  uVar28 = (((uVar23 & 0x3fffff) << 10 | (uVar23 & 0xffffffff) >> 0x16) ^
+            ((uVar23 & 0x1fff) << 0x13 | (uVar23 & 0xffffffff) >> 0xd) ^
+           ((uVar23 & 3) << 0x1e | (uVar23 & 0xffffffff) >> 2)) +
+           ((uVar29 | uVar23) & uVar27 | uVar29 & uVar23) + lVar34;
+  lVar33 = (((uVar22 & 0x1ffffff) << 7 | (uVar22 & 0xffffffff) >> 0x19) ^
+            ((uVar22 & 0x7ff) << 0x15 | (uVar22 & 0xffffffff) >> 0xb) ^
+           ((uVar22 & 0x3f) << 0x1a | (uVar22 & 0xffffffff) >> 6)) +
+           ((uVar26 ^ uVar30) & uVar22 ^ uVar30) + (ulonglong)local_100 + uVar31 + -0x5d40175f;
+  uVar27 = uVar27 + lVar33;
+  lVar34 = (((uVar27 & 0x1ffffff) << 7 | (uVar27 & 0xffffffff) >> 0x19) ^
+            ((uVar27 & 0x7ff) << 0x15 | (uVar27 & 0xffffffff) >> 0xb) ^
+           ((uVar27 & 0x3f) << 0x1a | (uVar27 & 0xffffffff) >> 6)) +
+           ((uVar26 ^ uVar22) & uVar27 ^ uVar26) + (ulonglong)local_fc + uVar30 + -0x57e599b5;
+  uVar24 = uVar29 + lVar34;
+  uVar31 = (((uVar28 & 0x3fffff) << 10 | (uVar28 & 0xffffffff) >> 0x16) ^
+            ((uVar28 & 0x1fff) << 0x13 | (uVar28 & 0xffffffff) >> 0xd) ^
+           ((uVar28 & 3) << 0x1e | (uVar28 & 0xffffffff) >> 2)) +
+           ((uVar23 | uVar28) & uVar29 | uVar23 & uVar28) + lVar33;
+  lVar33 = (((uVar24 & 0x1ffffff) << 7 | (uVar24 & 0xffffffff) >> 0x19) ^
+            ((uVar24 & 0x7ff) << 0x15 | (uVar24 & 0xffffffff) >> 0xb) ^
+           ((uVar24 & 0x3f) << 0x1a | (uVar24 & 0xffffffff) >> 6)) +
+           ((uVar27 ^ uVar22) & uVar24 ^ uVar22) + (ulonglong)local_f8 + uVar26 + -0x3db47490;
+  uVar30 = (((uVar31 & 0x3fffff) << 10 | (uVar31 & 0xffffffff) >> 0x16) ^
+            ((uVar31 & 0x1fff) << 0x13 | (uVar31 & 0xffffffff) >> 0xd) ^
+           ((uVar31 & 3) << 0x1e | (uVar31 & 0xffffffff) >> 2)) +
+           ((uVar28 | uVar31) & uVar23 | uVar28 & uVar31) + lVar34;
+  uVar23 = uVar23 + lVar33;
+  uVar26 = (((uVar30 & 0x3fffff) << 10 | (uVar30 & 0xffffffff) >> 0x16) ^
+            ((uVar30 & 0x1fff) << 0x13 | (uVar30 & 0xffffffff) >> 0xd) ^
+           ((uVar30 & 3) << 0x1e | (uVar30 & 0xffffffff) >> 2)) +
+           ((uVar30 | uVar31) & uVar28 | uVar30 & uVar31) + lVar33;
+  lVar34 = (((uVar23 & 0x1ffffff) << 7 | (uVar23 & 0xffffffff) >> 0x19) ^
+            ((uVar23 & 0x7ff) << 0x15 | (uVar23 & 0xffffffff) >> 0xb) ^
+           ((uVar23 & 0x3f) << 0x1a | (uVar23 & 0xffffffff) >> 6)) +
+           ((uVar27 ^ uVar24) & uVar23 ^ uVar27) + (ulonglong)local_f4 + uVar22 + -0x3893ae5d;
+  uVar28 = uVar28 + lVar34;
+  uVar22 = (((uVar26 & 0x3fffff) << 10 | (uVar26 & 0xffffffff) >> 0x16) ^
+            ((uVar26 & 0x1fff) << 0x13 | (uVar26 & 0xffffffff) >> 0xd) ^
+           ((uVar26 & 3) << 0x1e | (uVar26 & 0xffffffff) >> 2)) +
+           ((uVar26 | uVar30) & uVar31 | uVar26 & uVar30) + lVar34;
+  lVar34 = (((uVar28 & 0x1ffffff) << 7 | (uVar28 & 0xffffffff) >> 0x19) ^
+            ((uVar28 & 0x7ff) << 0x15 | (uVar28 & 0xffffffff) >> 0xb) ^
+           ((uVar28 & 0x3f) << 0x1a | (uVar28 & 0xffffffff) >> 6)) +
+           ((uVar24 ^ uVar23) & uVar28 ^ uVar24) + (ulonglong)local_f0 + uVar27 + -0x2e6d17e7;
+  uVar31 = uVar31 + lVar34;
+  uVar27 = (((uVar22 & 0x3fffff) << 10 | (uVar22 & 0xffffffff) >> 0x16) ^
+            ((uVar22 & 0x1fff) << 0x13 | (uVar22 & 0xffffffff) >> 0xd) ^
+           ((uVar22 & 3) << 0x1e | (uVar22 & 0xffffffff) >> 2)) +
+           ((uVar26 | uVar22) & uVar30 | uVar26 & uVar22) + lVar34;
+  lVar34 = (((uVar31 & 0x1ffffff) << 7 | (uVar31 & 0xffffffff) >> 0x19) ^
+            ((uVar31 & 0x7ff) << 0x15 | (uVar31 & 0xffffffff) >> 0xb) ^
+           ((uVar31 & 0x3f) << 0x1a | (uVar31 & 0xffffffff) >> 6)) +
+           ((uVar23 ^ uVar28) & uVar31 ^ uVar23) + (ulonglong)local_ec + uVar24 + -0x2966f9dc;
+  uVar30 = uVar30 + lVar34;
+  uVar24 = (((uVar27 & 0x3fffff) << 10 | (uVar27 & 0xffffffff) >> 0x16) ^
+            ((uVar27 & 0x1fff) << 0x13 | (uVar27 & 0xffffffff) >> 0xd) ^
+           ((uVar27 & 3) << 0x1e | (uVar27 & 0xffffffff) >> 2)) +
+           ((uVar27 | uVar22) & uVar26 | uVar27 & uVar22) + lVar34;
+  lVar34 = (((uVar30 & 0x1ffffff) << 7 | (uVar30 & 0xffffffff) >> 0x19) ^
+            ((uVar30 & 0x7ff) << 0x15 | (uVar30 & 0xffffffff) >> 0xb) ^
+           ((uVar30 & 0x3f) << 0x1a | (uVar30 & 0xffffffff) >> 6)) +
+           ((uVar28 ^ uVar31) & uVar30 ^ uVar28) + (ulonglong)local_e8 + uVar23 + -0xbf1ca7b;
+  uVar26 = uVar26 + lVar34;
+  uVar23 = (((uVar24 & 0x3fffff) << 10 | (uVar24 & 0xffffffff) >> 0x16) ^
+            ((uVar24 & 0x1fff) << 0x13 | (uVar24 & 0xffffffff) >> 0xd) ^
+           ((uVar24 & 3) << 0x1e | (uVar24 & 0xffffffff) >> 2)) +
+           ((uVar27 | uVar24) & uVar22 | uVar27 & uVar24) + lVar34;
+  lVar34 = (((uVar26 & 0x1ffffff) << 7 | (uVar26 & 0xffffffff) >> 0x19) ^
+            ((uVar26 & 0x7ff) << 0x15 | (uVar26 & 0xffffffff) >> 0xb) ^
+           ((uVar26 & 0x3f) << 0x1a | (uVar26 & 0xffffffff) >> 6)) +
+           ((uVar30 ^ uVar31) & uVar26 ^ uVar31) + (ulonglong)local_e4 + uVar28 + 0x106aa070;
+  uVar22 = uVar22 + lVar34;
+  uVar28 = (((uVar23 & 0x3fffff) << 10 | (uVar23 & 0xffffffff) >> 0x16) ^
+            ((uVar23 & 0x1fff) << 0x13 | (uVar23 & 0xffffffff) >> 0xd) ^
+           ((uVar23 & 3) << 0x1e | (uVar23 & 0xffffffff) >> 2)) +
+           ((uVar24 | uVar23) & uVar27 | uVar24 & uVar23) + lVar34;
+  lVar34 = (((uVar22 & 0x1ffffff) << 7 | (uVar22 & 0xffffffff) >> 0x19) ^
+            ((uVar22 & 0x7ff) << 0x15 | (uVar22 & 0xffffffff) >> 0xb) ^
+           ((uVar22 & 0x3f) << 0x1a | (uVar22 & 0xffffffff) >> 6)) +
+           ((uVar26 ^ uVar30) & uVar22 ^ uVar30) + (ulonglong)local_e0 + uVar31 + 0x19a4c116;
+  uVar27 = uVar27 + lVar34;
+  uVar31 = (((uVar28 & 0x3fffff) << 10 | (uVar28 & 0xffffffff) >> 0x16) ^
+            ((uVar28 & 0x1fff) << 0x13 | (uVar28 & 0xffffffff) >> 0xd) ^
+           ((uVar28 & 3) << 0x1e | (uVar28 & 0xffffffff) >> 2)) +
+           ((uVar23 | uVar28) & uVar24 | uVar23 & uVar28) + lVar34;
+  lVar34 = (((uVar27 & 0x1ffffff) << 7 | (uVar27 & 0xffffffff) >> 0x19) ^
+            ((uVar27 & 0x7ff) << 0x15 | (uVar27 & 0xffffffff) >> 0xb) ^
+           ((uVar27 & 0x3f) << 0x1a | (uVar27 & 0xffffffff) >> 6)) +
+           ((uVar26 ^ uVar22) & uVar27 ^ uVar26) + (ulonglong)local_dc + uVar30 + 0x1e376c08;
+  uVar24 = uVar24 + lVar34;
+  uVar30 = (((uVar31 & 0x3fffff) << 10 | (uVar31 & 0xffffffff) >> 0x16) ^
+            ((uVar31 & 0x1fff) << 0x13 | (uVar31 & 0xffffffff) >> 0xd) ^
+           ((uVar31 & 3) << 0x1e | (uVar31 & 0xffffffff) >> 2)) +
+           ((uVar28 | uVar31) & uVar23 | uVar28 & uVar31) + lVar34;
+  lVar34 = (((uVar24 & 0x1ffffff) << 7 | (uVar24 & 0xffffffff) >> 0x19) ^
+            ((uVar24 & 0x7ff) << 0x15 | (uVar24 & 0xffffffff) >> 0xb) ^
+           ((uVar24 & 0x3f) << 0x1a | (uVar24 & 0xffffffff) >> 6)) +
+           ((uVar27 ^ uVar22) & uVar24 ^ uVar22) + (ulonglong)local_d8 + uVar26 + 0x2748774c;
+  uVar23 = uVar23 + lVar34;
+  uVar26 = (((uVar30 & 0x3fffff) << 10 | (uVar30 & 0xffffffff) >> 0x16) ^
+            ((uVar30 & 0x1fff) << 0x13 | (uVar30 & 0xffffffff) >> 0xd) ^
+           ((uVar30 & 3) << 0x1e | (uVar30 & 0xffffffff) >> 2)) +
+           ((uVar30 | uVar31) & uVar28 | uVar30 & uVar31) + lVar34;
+  lVar34 = (((uVar23 & 0x1ffffff) << 7 | (uVar23 & 0xffffffff) >> 0x19) ^
+            ((uVar23 & 0x7ff) << 0x15 | (uVar23 & 0xffffffff) >> 0xb) ^
+           ((uVar23 & 0x3f) << 0x1a | (uVar23 & 0xffffffff) >> 6)) +
+           ((uVar27 ^ uVar24) & uVar23 ^ uVar27) + (ulonglong)local_d4 + uVar22 + 0x34b0bcb5;
+  uVar28 = uVar28 + lVar34;
+  uVar22 = (((uVar26 & 0x3fffff) << 10 | (uVar26 & 0xffffffff) >> 0x16) ^
+            ((uVar26 & 0x1fff) << 0x13 | (uVar26 & 0xffffffff) >> 0xd) ^
+           ((uVar26 & 3) << 0x1e | (uVar26 & 0xffffffff) >> 2)) +
+           ((uVar26 | uVar30) & uVar31 | uVar26 & uVar30) + lVar34;
+  lVar34 = (((uVar28 & 0x1ffffff) << 7 | (uVar28 & 0xffffffff) >> 0x19) ^
+            ((uVar28 & 0x7ff) << 0x15 | (uVar28 & 0xffffffff) >> 0xb) ^
+           ((uVar28 & 0x3f) << 0x1a | (uVar28 & 0xffffffff) >> 6)) +
+           ((uVar24 ^ uVar23) & uVar28 ^ uVar24) + (ulonglong)local_d0 + uVar27 + 0x391c0cb3;
+  uVar31 = uVar31 + lVar34;
+  uVar27 = (((uVar22 & 0x3fffff) << 10 | (uVar22 & 0xffffffff) >> 0x16) ^
+            ((uVar22 & 0x1fff) << 0x13 | (uVar22 & 0xffffffff) >> 0xd) ^
+           ((uVar22 & 3) << 0x1e | (uVar22 & 0xffffffff) >> 2)) +
+           ((uVar26 | uVar22) & uVar30 | uVar26 & uVar22) + lVar34;
+  lVar34 = (((uVar31 & 0x1ffffff) << 7 | (uVar31 & 0xffffffff) >> 0x19) ^
+            ((uVar31 & 0x7ff) << 0x15 | (uVar31 & 0xffffffff) >> 0xb) ^
+           ((uVar31 & 0x3f) << 0x1a | (uVar31 & 0xffffffff) >> 6)) +
+           ((uVar23 ^ uVar28) & uVar31 ^ uVar23) + (ulonglong)local_cc + uVar24 + 0x4ed8aa4a;
+  uVar30 = uVar30 + lVar34;
+  uVar24 = (((uVar27 & 0x3fffff) << 10 | (uVar27 & 0xffffffff) >> 0x16) ^
+            ((uVar27 & 0x1fff) << 0x13 | (uVar27 & 0xffffffff) >> 0xd) ^
+           ((uVar27 & 3) << 0x1e | (uVar27 & 0xffffffff) >> 2)) +
+           ((uVar27 | uVar22) & uVar26 | uVar27 & uVar22) + lVar34;
+  lVar34 = (((uVar30 & 0x1ffffff) << 7 | (uVar30 & 0xffffffff) >> 0x19) ^
+            ((uVar30 & 0x7ff) << 0x15 | (uVar30 & 0xffffffff) >> 0xb) ^
+           ((uVar30 & 0x3f) << 0x1a | (uVar30 & 0xffffffff) >> 6)) +
+           ((uVar28 ^ uVar31) & uVar30 ^ uVar28) + (ulonglong)local_c8 + uVar23 + 0x5b9cca4f;
+  uVar26 = uVar26 + lVar34;
+  uVar23 = (((uVar24 & 0x3fffff) << 10 | (uVar24 & 0xffffffff) >> 0x16) ^
+            ((uVar24 & 0x1fff) << 0x13 | (uVar24 & 0xffffffff) >> 0xd) ^
+           ((uVar24 & 3) << 0x1e | (uVar24 & 0xffffffff) >> 2)) +
+           ((uVar27 | uVar24) & uVar22 | uVar27 & uVar24) + lVar34;
+  lVar34 = (((uVar26 & 0x1ffffff) << 7 | (uVar26 & 0xffffffff) >> 0x19) ^
+            ((uVar26 & 0x7ff) << 0x15 | (uVar26 & 0xffffffff) >> 0xb) ^
+           ((uVar26 & 0x3f) << 0x1a | (uVar26 & 0xffffffff) >> 6)) +
+           ((uVar30 ^ uVar31) & uVar26 ^ uVar31) + (ulonglong)local_c4 + uVar28 + 0x682e6ff3;
+  uVar22 = uVar22 + lVar34;
+  uVar29 = (((uVar23 & 0x3fffff) << 10 | (uVar23 & 0xffffffff) >> 0x16) ^
+            ((uVar23 & 0x1fff) << 0x13 | (uVar23 & 0xffffffff) >> 0xd) ^
+           ((uVar23 & 3) << 0x1e | (uVar23 & 0xffffffff) >> 2)) +
+           ((uVar24 | uVar23) & uVar27 | uVar24 & uVar23) + lVar34;
+  lVar34 = (((uVar22 & 0x1ffffff) << 7 | (uVar22 & 0xffffffff) >> 0x19) ^
+            ((uVar22 & 0x7ff) << 0x15 | (uVar22 & 0xffffffff) >> 0xb) ^
+           ((uVar22 & 0x3f) << 0x1a | (uVar22 & 0xffffffff) >> 6)) +
+           ((uVar26 ^ uVar30) & uVar22 ^ uVar30) + (ulonglong)local_c0 + uVar31 + 0x748f82ee;
+  uVar27 = uVar27 + lVar34;
+  uVar31 = (((uVar29 & 0x3fffff) << 10 | (uVar29 & 0xffffffff) >> 0x16) ^
+            ((uVar29 & 0x1fff) << 0x13 | (uVar29 & 0xffffffff) >> 0xd) ^
+           ((uVar29 & 3) << 0x1e | (uVar29 & 0xffffffff) >> 2)) +
+           ((uVar23 | uVar29) & uVar24 | uVar23 & uVar29) + lVar34;
+  lVar34 = (((uVar27 & 0x1ffffff) << 7 | (uVar27 & 0xffffffff) >> 0x19) ^
+            ((uVar27 & 0x7ff) << 0x15 | (uVar27 & 0xffffffff) >> 0xb) ^
+           ((uVar27 & 0x3f) << 0x1a | (uVar27 & 0xffffffff) >> 6)) +
+           ((uVar26 ^ uVar22) & uVar27 ^ uVar26) + (ulonglong)local_bc + uVar30 + 0x78a5636f;
+  uVar24 = uVar24 + lVar34;
+  uVar28 = (((uVar31 & 0x3fffff) << 10 | (uVar31 & 0xffffffff) >> 0x16) ^
+            ((uVar31 & 0x1fff) << 0x13 | (uVar31 & 0xffffffff) >> 0xd) ^
+           ((uVar31 & 3) << 0x1e | (uVar31 & 0xffffffff) >> 2)) +
+           ((uVar29 | uVar31) & uVar23 | uVar29 & uVar31) + lVar34;
+  lVar34 = (((uVar24 & 0x1ffffff) << 7 | (uVar24 & 0xffffffff) >> 0x19) ^
+            ((uVar24 & 0x7ff) << 0x15 | (uVar24 & 0xffffffff) >> 0xb) ^
+           ((uVar24 & 0x3f) << 0x1a | (uVar24 & 0xffffffff) >> 6)) +
+           ((uVar27 ^ uVar22) & uVar24 ^ uVar22) + (ulonglong)local_b8 + uVar26 + -0x7b3787ec;
+  uVar23 = uVar23 + lVar34;
+  uVar26 = (((uVar28 & 0x3fffff) << 10 | (uVar28 & 0xffffffff) >> 0x16) ^
+            ((uVar28 & 0x1fff) << 0x13 | (uVar28 & 0xffffffff) >> 0xd) ^
+           ((uVar28 & 3) << 0x1e | (uVar28 & 0xffffffff) >> 2)) +
+           ((uVar28 | uVar31) & uVar29 | uVar28 & uVar31) + lVar34;
+  lVar34 = (((uVar23 & 0x1ffffff) << 7 | (uVar23 & 0xffffffff) >> 0x19) ^
+            ((uVar23 & 0x7ff) << 0x15 | (uVar23 & 0xffffffff) >> 0xb) ^
+           ((uVar23 & 0x3f) << 0x1a | (uVar23 & 0xffffffff) >> 6)) +
+           ((uVar27 ^ uVar24) & uVar23 ^ uVar27) + (ulonglong)local_b4 + uVar22 + -0x7338fdf8;
+  uVar29 = uVar29 + lVar34;
+  uVar22 = (((uVar26 & 0x3fffff) << 10 | (uVar26 & 0xffffffff) >> 0x16) ^
+            ((uVar26 & 0x1fff) << 0x13 | (uVar26 & 0xffffffff) >> 0xd) ^
+           ((uVar26 & 3) << 0x1e | (uVar26 & 0xffffffff) >> 2)) +
+           ((uVar26 | uVar28) & uVar31 | uVar26 & uVar28) + lVar34;
+  lVar34 = (((uVar29 & 0x1ffffff) << 7 | (uVar29 & 0xffffffff) >> 0x19) ^
+            ((uVar29 & 0x7ff) << 0x15 | (uVar29 & 0xffffffff) >> 0xb) ^
+           ((uVar29 & 0x3f) << 0x1a | (uVar29 & 0xffffffff) >> 6)) +
+           ((uVar24 ^ uVar23) & uVar29 ^ uVar24) + (ulonglong)local_b0 + uVar27 + -0x6f410006;
+  uVar31 = uVar31 + lVar34;
+  uVar30 = (((uVar22 & 0x3fffff) << 10 | (uVar22 & 0xffffffff) >> 0x16) ^
+            ((uVar22 & 0x1fff) << 0x13 | (uVar22 & 0xffffffff) >> 0xd) ^
+           ((uVar22 & 3) << 0x1e | (uVar22 & 0xffffffff) >> 2)) +
+           ((uVar26 | uVar22) & uVar28 | uVar26 & uVar22) + lVar34;
+  lVar34 = (((uVar31 & 0x1ffffff) << 7 | (uVar31 & 0xffffffff) >> 0x19) ^
+            ((uVar31 & 0x7ff) << 0x15 | (uVar31 & 0xffffffff) >> 0xb) ^
+           ((uVar31 & 0x3f) << 0x1a | (uVar31 & 0xffffffff) >> 6)) +
+           ((uVar23 ^ uVar29) & uVar31 ^ uVar23) + (ulonglong)local_ac + uVar24 + -0x5baf9315;
+  uVar28 = uVar28 + lVar34;
+  uVar24 = (((uVar30 & 0x3fffff) << 10 | (uVar30 & 0xffffffff) >> 0x16) ^
+            ((uVar30 & 0x1fff) << 0x13 | (uVar30 & 0xffffffff) >> 0xd) ^
+           ((uVar30 & 3) << 0x1e | (uVar30 & 0xffffffff) >> 2)) +
+           ((uVar30 | uVar22) & uVar26 | uVar30 & uVar22) + lVar34;
+  uVar5 = (uint)uVar31;
+  *(uint *)(iVar16 + 0x20) = *(int *)(iVar16 + 0x20) + (uint)uVar28;
+  lVar34 = (((uVar28 & 0x1ffffff) << 7 | (uVar28 & 0xffffffff) >> 0x19) ^
+            ((uVar28 & 0x7ff) << 0x15 | (uVar28 & 0xffffffff) >> 0xb) ^
+           ((uVar28 & 0x3f) << 0x1a | (uVar28 & 0xffffffff) >> 6)) +
+           ((uVar29 ^ uVar31) & uVar28 ^ uVar29) + (ulonglong)local_a8 + uVar23 + -0x41065c09;
+  uVar26 = uVar26 + lVar34;
+  *(uint *)(iVar16 + 0x24) = *(int *)(iVar16 + 0x24) + uVar5;
+  uVar23 = (((uVar24 & 0x3fffff) << 10 | (uVar24 & 0xffffffff) >> 0x16) ^
+            ((uVar24 & 0x1fff) << 0x13 | (uVar24 & 0xffffffff) >> 0xd) ^
+           ((uVar24 & 3) << 0x1e | (uVar24 & 0xffffffff) >> 2)) +
+           ((uVar30 | uVar24) & uVar22 | uVar30 & uVar24) + lVar34;
+  uVar3 = (uint)uVar24;
+  uVar4 = (uint)uVar23;
+  *(uint *)(iVar16 + 0x14) = *(int *)(iVar16 + 0x14) + (uint)uVar30;
+  *(uint *)(iVar16 + 0x10) = *(int *)(iVar16 + 0x10) + uVar3;
+  *(uint *)(iVar16 + 0x1c) = *(int *)(iVar16 + 0x1c) + (uint)uVar26;
+  iVar18 = (((uint)((uVar26 & 0xffffffff) << 7) | (uint)((uVar26 & 0xffffffff) >> 0x19)) ^
+            ((uint)((uVar26 & 0xffffffff) << 0x15) | (uint)((uVar26 & 0xffffffff) >> 0xb)) ^
+           ((uint)((uVar26 & 0xffffffff) << 0x1a) | (uint)((uVar26 & 0xffffffff) >> 6))) +
+           (((uint)uVar28 ^ uVar5) & (uint)uVar26 ^ uVar5) + local_a4 + (int)uVar29 + -0x398e870e;
+  *(uint *)(iVar16 + 0xc) = *(int *)(iVar16 + 0xc) + uVar4;
+  *(int *)(iVar16 + 0x18) = (int)uVar22 + iVar18 + *(int *)(iVar16 + 0x18);
+  *(uint *)(iVar16 + 8) =
+       *(int *)(iVar16 + 8) +
+       (((uint)((uVar23 & 0xffffffff) << 10) | uVar4 >> 0x16) ^
+        ((uint)((uVar23 & 0xffffffff) << 0x13) | uVar4 >> 0xd) ^
+       ((uint)((uVar23 & 0xffffffff) << 0x1e) | uVar4 >> 2)) +
+       ((uVar3 | uVar4) & (uint)uVar30 | uVar3 & uVar4) + iVar18;
+  __security_check_cookie(local_a0);
+  __restgprlr(0);
+  return;
 }
 
 
@@ -31,20 +776,134 @@ undefined8 sha256_init(undefined8 *param_1)
 
 // 082A80E90  sha256_process  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtomcrypt-1.17/src/hashes/sha2/sha256.c:230)
 
-void sha256_process(void)
+undefined8 sha256_process(undefined8 param_1,longlong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  uint uVar1;
+  longlong *plVar3;
+  undefined8 uVar2;
+  int iVar4;
+  ulonglong uVar5;
+  
+  plVar3 = (longlong *)FUN_82a8cfd4();
+  if (0x40 < *(uint *)(plVar3 + 5)) {
+    return 0x10;
+  }
+joined_r0x82a80ec4:
+  if ((param_3 & 0xffffffff) == 0) {
+    return 0;
+  }
+  uVar1 = *(uint *)(plVar3 + 5);
+  if (((ulonglong)uVar1 != 0) || ((param_3 & 0xffffffff) < 0x40)) goto LAB_82a80f00;
+  uVar2 = sha256_compress(plVar3,param_2);
+  if ((int)uVar2 != 0) {
+    return uVar2;
+  }
+  param_2 = param_2 + 0x40;
+  param_3 = param_3 - 0x40;
+  goto LAB_82a80f58;
+LAB_82a80f00:
+  uVar5 = 0x40 - (ulonglong)uVar1;
+  if ((param_3 & 0xffffffff) < (uVar5 & 0xffffffff)) {
+    uVar5 = param_3;
+  }
+  memcpy((void *)((int)plVar3 + uVar1 + 0x2c),(void *)param_2,(size_t)uVar5);
+  param_2 = uVar5 + param_2;
+  iVar4 = (size_t)uVar5 + *(int *)(plVar3 + 5);
+  param_3 = param_3 - uVar5;
+  *(int *)(plVar3 + 5) = iVar4;
+  if (iVar4 == 0x40) {
+    uVar2 = sha256_compress(plVar3,(int)plVar3 + 0x2c);
+    if ((int)uVar2 != 0) {
+      return uVar2;
+    }
+    *(undefined4 *)(plVar3 + 5) = 0;
+LAB_82a80f58:
+    *plVar3 = *plVar3 + 0x200;
+  }
+  goto joined_r0x82a80ec4;
 }
 
 
 // 082A80F78  sha256_done  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtomcrypt-1.17/src/hashes/sha2/sha256.c:239)
 
-void sha256_done(void)
+undefined8 sha256_done(undefined8 param_1,undefined1 *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar1;
+  longlong *plVar3;
+  undefined8 uVar2;
+  uint uVar4;
+  
+  plVar3 = (longlong *)FUN_82a8cfdc();
+  uVar4 = *(uint *)(plVar3 + 5);
+  if (uVar4 < 0x40) {
+    *plVar3 = ((ulonglong)uVar4 & 0x1fffffff) * 8 + *plVar3;
+    ((undefined1 *)(uVar4 + (int)plVar3))[0x2c] = 0x80;
+    uVar4 = *(int *)(plVar3 + 5) + 1;
+    *(uint *)(plVar3 + 5) = uVar4;
+    if (0x38 < uVar4) {
+      while (uVar4 < 0x40) {
+        ((undefined1 *)((int)plVar3 + *(int *)(plVar3 + 5)))[0x2c] = 0;
+        iVar1 = *(int *)(plVar3 + 5);
+        *(int *)(plVar3 + 5) = iVar1 + 1;
+        uVar4 = iVar1 + 1;
+      }
+      sha256_compress(plVar3,(undefined1 *)((int)plVar3 + 0x2c));
+      *(undefined4 *)(plVar3 + 5) = 0;
+    }
+    uVar4 = *(uint *)(plVar3 + 5);
+    while (uVar4 < 0x38) {
+      ((undefined1 *)((int)plVar3 + *(int *)(plVar3 + 5)))[0x2c] = 0;
+      uVar4 = *(int *)(plVar3 + 5) + 1;
+      *(uint *)(plVar3 + 5) = uVar4;
+    }
+    *(undefined1 *)((int)plVar3 + 100) = *(undefined1 *)plVar3;
+    *(undefined1 *)((int)plVar3 + 0x65) = *(undefined1 *)((int)plVar3 + 1);
+    *(undefined1 *)((int)plVar3 + 0x66) = *(undefined1 *)((int)plVar3 + 2);
+    *(undefined1 *)((int)plVar3 + 0x67) = *(undefined1 *)((int)plVar3 + 3);
+    *(undefined1 *)(plVar3 + 0xd) = *(undefined1 *)((int)plVar3 + 4);
+    *(undefined1 *)((int)plVar3 + 0x69) = *(undefined1 *)((int)plVar3 + 5);
+    *(undefined1 *)((int)plVar3 + 0x6a) = *(undefined1 *)((int)plVar3 + 6);
+    *(char *)((int)plVar3 + 0x6b) = (char)*plVar3;
+    sha256_compress(plVar3,(undefined1 *)((int)plVar3 + 0x2c));
+    uVar2 = 0;
+    *param_2 = *(undefined1 *)(plVar3 + 1);
+    param_2[1] = *(undefined1 *)((int)plVar3 + 9);
+    param_2[2] = *(undefined1 *)((int)plVar3 + 10);
+    param_2[3] = (char)*(undefined4 *)(plVar3 + 1);
+    param_2[4] = *(undefined1 *)((int)plVar3 + 0xc);
+    param_2[5] = *(undefined1 *)((int)plVar3 + 0xd);
+    param_2[6] = *(undefined1 *)((int)plVar3 + 0xe);
+    param_2[7] = (char)*(undefined4 *)((int)plVar3 + 0xc);
+    param_2[8] = *(undefined1 *)(plVar3 + 2);
+    param_2[9] = *(undefined1 *)((int)plVar3 + 0x11);
+    param_2[10] = *(undefined1 *)((int)plVar3 + 0x12);
+    param_2[0xb] = (char)*(undefined4 *)(plVar3 + 2);
+    param_2[0xc] = *(undefined1 *)((int)plVar3 + 0x14);
+    param_2[0xd] = *(undefined1 *)((int)plVar3 + 0x15);
+    param_2[0xe] = *(undefined1 *)((int)plVar3 + 0x16);
+    param_2[0xf] = (char)*(undefined4 *)((int)plVar3 + 0x14);
+    param_2[0x10] = *(undefined1 *)(plVar3 + 3);
+    param_2[0x11] = *(undefined1 *)((int)plVar3 + 0x19);
+    param_2[0x12] = *(undefined1 *)((int)plVar3 + 0x1a);
+    param_2[0x13] = (char)*(undefined4 *)(plVar3 + 3);
+    param_2[0x14] = *(undefined1 *)((int)plVar3 + 0x1c);
+    param_2[0x15] = *(undefined1 *)((int)plVar3 + 0x1d);
+    param_2[0x16] = *(undefined1 *)((int)plVar3 + 0x1e);
+    param_2[0x17] = (char)*(undefined4 *)((int)plVar3 + 0x1c);
+    param_2[0x18] = *(undefined1 *)(plVar3 + 4);
+    param_2[0x19] = *(undefined1 *)((int)plVar3 + 0x21);
+    param_2[0x1a] = *(undefined1 *)((int)plVar3 + 0x22);
+    param_2[0x1b] = (char)*(undefined4 *)(plVar3 + 4);
+    param_2[0x1c] = *(undefined1 *)((int)plVar3 + 0x24);
+    param_2[0x1d] = *(undefined1 *)((int)plVar3 + 0x25);
+    param_2[0x1e] = *(undefined1 *)((int)plVar3 + 0x26);
+    param_2[0x1f] = (char)*(undefined4 *)((int)plVar3 + 0x24);
+  }
+  else {
+    uVar2 = 0x10;
+  }
+  return uVar2;
 }
 

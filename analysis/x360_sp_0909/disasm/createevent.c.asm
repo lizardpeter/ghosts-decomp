@@ -3,3 +3,43 @@
 ; 0829F96F0  CreateEventA  (<external>/xenon/xdknov12/core/private/flash/corelibs/xrtl/createevent.c:80)
   0829F96F0  7D8802A6             mfspr r12,LR
   0829F96F4  480938E9             bl 0x82a8cfdc
+  0829F96F8  9421FF70             stwu r1,-0x90(r1)
+  0829F96FC  7C9E2378             or r30,r4,r4
+  0829F9700  7CBD2B78             or r29,r5,r5
+  0829F9704  7CDF3378             or r31,r6,r6
+  0829F9708  7DAD6B78             or r13,r13,r13
+  0829F970C  2B1F0000             cmplwi cr6,r31,0x0
+  0829F9710  419A001C             beq cr6,0x829f972c
+  0829F9714  7FE5FB78             or r5,r31,r31
+  0829F9718  38810058             addi r4,r1,0x58
+  0829F971C  38610060             addi r3,r1,0x60
+  0829F9720  48003A99             bl 0x829fd1b8
+  0829F9724  7C641B78             or r4,r3,r3
+  0829F9728  48000008             b 0x829f9730
+LAB_829f972c:
+  0829F972C  38800000             li r4,0x0
+LAB_829f9730:
+  0829F9730  7FCB0034             cntlzw r11,r30
+  0829F9734  57A6063E             rlwinm r6,r29,0x0,0x18,0x1f
+  0829F9738  5565DFFE             rlwinm r5,r11,0x1b,0x1f,0x1f
+  0829F973C  38610050             addi r3,r1,0x50
+  0829F9740  480C93ED             bl 0x82ac2b2c
+  0829F9744  2C030000             cmpwi r3,0x0
+  0829F9748  41800028             blt 0x829f9770
+  0829F974C  3D604000             lis r11,0x4000
+  0829F9750  7F035800             cmpw cr6,r3,r11
+  0829F9754  386000B7             li r3,0xb7
+  0829F9758  419A0008             beq cr6,0x829f9760
+  0829F975C  38600000             li r3,0x0
+LAB_829f9760:
+  0829F9760  48003261             bl 0x829fc9c0
+  0829F9764  7DCE7378             or r14,r14,r14
+  0829F9768  80610050             lwz r3,0x50(r1)
+  0829F976C  48000010             b 0x829f977c
+LAB_829f9770:
+  0829F9770  48003299             bl 0x829fca08
+  0829F9774  7DCE7378             or r14,r14,r14
+  0829F9778  38600000             li r3,0x0
+LAB_829f977c:
+  0829F977C  38210090             addi r1,r1,0x90
+  0829F9780  480938AC             b 0x82a8d02c

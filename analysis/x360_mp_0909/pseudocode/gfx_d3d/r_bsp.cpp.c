@@ -6,7 +6,6 @@ void R_SetSunLightOverride(undefined4 *param_1)
 
 {
   if (param_1 == (undefined4 *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82240a30,0x82,0,0xffffffff82000c0c,0xffffffff82240be8);
   }
   DAT_84aed2c2 = 1;
@@ -23,7 +22,6 @@ undefined8 R_GetSunLightOverride(undefined4 *param_1)
 
 {
   if (param_1 == (undefined4 *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82240a30,0x8b,0,0xffffffff82000c0c,0xffffffff82240bf4);
   }
   if (DAT_84aed2c2 == '\0') {
@@ -63,7 +61,6 @@ undefined8 R_GetSunIntensityOverride(undefined4 *param_1)
 
 {
   if (param_1 == (undefined4 *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82240a30,0xa4,0,0xffffffff82000c0c,0xffffffff82240a80);
   }
   if (DAT_84aed2c3 == '\0') {
@@ -90,7 +87,6 @@ void R_SetSunDirectionOverride(undefined4 *param_1,longlong param_2)
 
 {
   if (param_1 == (undefined4 *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82240a30,0xb6,0,0xffffffff82000c0c,0xffffffff82240c00);
   }
   DAT_84aed2c4 = 1;
@@ -114,11 +110,9 @@ void R_LerpSunDirectionOverride
   
   puVar1 = (undefined4 *)FUN_82c7e514();
   if (puVar1 == (undefined4 *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82240a30,0xc1,0,0xffffffff82000c0c,0xffffffff82240c14);
   }
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82240a30,0xc2,0,0xffffffff82000c0c,0xffffffff82240c08);
   }
   DAT_84aed2c4 = 1;
@@ -160,7 +154,6 @@ undefined8 R_GetSunDirectionOverride(undefined8 param_1,undefined4 *param_2)
   undefined8 uVar1;
   
   if (param_2 == (undefined4 *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82240a30,0xd2,0,0xffffffff82000c0c,0xffffffff82240cf8);
   }
   if (DAT_84aed2c4 == '\0') {
@@ -216,6 +209,10 @@ void R_LerpSunDir(undefined8 param_1,float *param_2,longlong param_3,longlong pa
   double dVar16;
   double dVar17;
   double dVar18;
+  double dVar19;
+  double dVar20;
+  double dVar21;
+  double dVar22;
   float local_e0;
   float local_dc;
   float local_d8;
@@ -234,7 +231,6 @@ void R_LerpSunDir(undefined8 param_1,float *param_2,longlong param_3,longlong pa
   iVar7 = (int)param_3;
   iVar8 = (int)param_4;
   if (iVar8 <= iVar7) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82240a30,0xf8,0,0xffffffff82000c0c,0xffffffff82240cdc);
   }
   iVar11 = (int)param_5;
@@ -242,36 +238,33 @@ void R_LerpSunDir(undefined8 param_1,float *param_2,longlong param_3,longlong pa
   pfVar5 = (float *)param_8;
   if (iVar11 < 1) {
     if (iVar10 < 1) {
-      dVar15 = 1.0;
+      dVar17 = 1.0;
       dVar12 = (double)((float)(longlong)((int)param_7 - iVar7) / (float)(longlong)(iVar8 - iVar7));
-      dVar13 = dVar15;
+      dVar14 = dVar17;
       if ((float)(dVar12 - 1.0) < 0.0) {
-        dVar13 = dVar12;
+        dVar14 = dVar12;
       }
-      dVar14 = 0.0;
+      dVar15 = 0.0;
       if (-dVar12 < 0.0) {
-        dVar14 = dVar13;
+        dVar15 = dVar14;
       }
-      *pfVar5 = (float)((double)(float)((double)*param_2 - (double)*pfVar6) * dVar14 +
+      *pfVar5 = (float)((double)(float)((double)*param_2 - (double)*pfVar6) * dVar15 +
                        (double)*pfVar6);
-      pfVar5[1] = (float)((double)(float)((double)param_2[1] - (double)pfVar6[1]) * dVar14 +
+      pfVar5[1] = (float)((double)(float)((double)param_2[1] - (double)pfVar6[1]) * dVar15 +
                          (double)pfVar6[1]);
-      pfVar5[2] = (float)((double)(float)((double)param_2[2] - (double)pfVar6[2]) * dVar14 +
+      pfVar5[2] = (float)((double)(float)((double)param_2[2] - (double)pfVar6[2]) * dVar15 +
                          (double)pfVar6[2]);
       goto LAB_82a5810c;
     }
     if (iVar11 < 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82240a30,0xfe,0,0xffffffff82240ca8,0xffffffff82240cc4,param_5);
     }
   }
   if (iVar10 < 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82240a30,0xff,0,0xffffffff82240c74,0xffffffff82240c90,param_6);
   }
   iVar9 = iVar8 - iVar7;
   if (iVar9 < iVar11 + iVar10) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82240a30,0x100,0,0xffffffff82000c0c,0xffffffff82240c30);
   }
   if (iVar8 <= (int)param_7) {
@@ -280,35 +273,37 @@ void R_LerpSunDir(undefined8 param_1,float *param_2,longlong param_3,longlong pa
   if ((int)param_7 <= iVar7) {
     param_7 = param_3;
   }
-  fVar2 = *param_2 - *pfVar6;
-  fVar3 = param_2[2] - pfVar6[2];
-  fVar4 = param_2[1] - pfVar6[1];
-  dVar13 = (double)((float)(longlong)iVar10 * 0.001);
-  dVar14 = (double)((float)(longlong)iVar9 * 0.001);
+  dVar21 = (double)(*param_2 - *pfVar6);
+  dVar20 = (double)(param_2[2] - pfVar6[2]);
+  dVar19 = (double)(param_2[1] - pfVar6[1]);
+  dVar18 = 2.0;
+  dVar14 = (double)((float)(longlong)iVar10 * 0.001);
+  dVar15 = (double)((float)(longlong)iVar9 * 0.001);
   dVar12 = (double)((float)(longlong)iVar11 * 0.001);
-  dVar17 = (double)SQRT(fVar4 * fVar4 + fVar3 * fVar3 + fVar2 * fVar2);
-  local_b0 = (float)((double)(float)(dVar14 * 2.0 - dVar12) - dVar13);
-  if (local_b0 == 0.0) {
-                    /* WARNING: Subroutine does not return */
+  dVar22 = (double)SQRT((float)(dVar19 * dVar19 +
+                               (double)(float)(dVar20 * dVar20 + (double)(float)(dVar21 * dVar21))))
+  ;
+  dVar16 = (double)(float)((double)(float)(dVar15 * 2.0 - dVar12) - dVar14);
+  if (dVar16 == 0.0) {
     MyAssertHandler(0xffffffff82240a30,0x10a,0,0xffffffff82000c0c,0xffffffff82240c20);
   }
   local_c4 = *pfVar6;
   local_c0 = pfVar6[1];
   local_bc = pfVar6[2];
   local_d0 = 7;
-  dVar15 = 1.0;
-  dVar16 = dVar15;
-  if (-dVar17 < 0.0) {
-    dVar16 = dVar17;
+  dVar17 = 1.0;
+  dVar13 = dVar17;
+  if (-dVar22 < 0.0) {
+    dVar13 = dVar22;
   }
-  local_b0 = (float)(dVar17 * 2.0) / local_b0;
-  fVar1 = (float)(1.0 / dVar16);
-  local_b8 = fVar1 * fVar2 * local_b0;
-  dVar18 = (double)local_b8;
-  local_b4 = fVar1 * fVar4 * local_b0;
-  dVar16 = (double)local_b4;
-  local_b0 = fVar3 * fVar1 * local_b0;
-  dVar17 = (double)local_b0;
+  local_b0 = (float)((double)(float)(dVar22 * dVar18) / dVar16);
+  dVar16 = (double)(float)(1.0 / dVar13);
+  local_b8 = (float)(dVar16 * dVar21) * local_b0;
+  dVar21 = (double)local_b8;
+  local_b4 = (float)(dVar16 * dVar19) * local_b0;
+  dVar18 = (double)local_b4;
+  local_b0 = (float)(dVar20 * dVar16) * local_b0;
+  dVar16 = (double)local_b0;
   local_cc = iVar7;
   local_c8 = iVar11;
   if ((int)param_7 - iVar7 < iVar11) {
@@ -344,10 +339,10 @@ void R_LerpSunDir(undefined8 param_1,float *param_2,longlong param_3,longlong pa
     else {
       local_cc = iVar8 - iVar10;
       local_d0 = 8;
-      dVar13 = (double)(float)((double)(float)(dVar14 - dVar12) - dVar13);
-      local_c4 = (float)(dVar13 * dVar18 + (double)local_e0);
-      local_c0 = (float)(dVar16 * dVar13 + (double)local_dc);
-      local_bc = (float)(dVar17 * dVar13 + (double)local_d8);
+      dVar14 = (double)(float)((double)(float)(dVar15 - dVar12) - dVar14);
+      local_c4 = (float)(dVar14 * dVar21 + (double)local_e0);
+      local_c0 = (float)(dVar18 * dVar14 + (double)local_dc);
+      local_bc = (float)(dVar16 * dVar14 + (double)local_d8);
       local_c8 = iVar10;
       BG_EvaluateTrajectory(&local_d0,param_7,param_8);
     }
@@ -357,11 +352,11 @@ LAB_82a5810c:
   fVar3 = *pfVar5;
   fVar4 = pfVar5[2];
   dVar12 = (double)SQRT(fVar4 * fVar4 + fVar3 * fVar3 + fVar2 * fVar2);
-  dVar13 = dVar15;
+  dVar14 = dVar17;
   if (-dVar12 < 0.0) {
-    dVar13 = dVar12;
+    dVar14 = dVar12;
   }
-  fVar1 = (float)(dVar15 / dVar13);
+  fVar1 = (float)(dVar17 / dVar14);
   *pfVar5 = fVar3 * fVar1;
   pfVar5[1] = fVar2 * fVar1;
   pfVar5[2] = fVar4 * fVar1;
@@ -372,11 +367,24 @@ LAB_82a5810c:
 
 // 082A57358  R_GetActivePrimarySunLight  (gfx_d3d/r_bsp.cpp:329)
 
-void R_GetActivePrimarySunLight(void)
+undefined1 R_GetActivePrimarySunLight(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  char *pcVar2;
+  
+  iVar1 = FUN_82c7e52c();
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff82240a30,0x14a,0,0xffffffff82000c0c,0xffffffff82240b50);
+  }
+  if (*(char *)(iVar1 + 0x14) == '\0') {
+    MyAssertHandler(0xffffffff82240a30,0x14b,0,0xffffffff82000c0c,0xffffffff82240b34);
+  }
+  if ((*(char *)(iVar1 + 0x12) != '\0') &&
+     (pcVar2 = (char *)Com_GetPrimaryLight(), *pcVar2 != '\x01')) {
+    MyAssertHandler(0xffffffff82240a30,0x14c,0,0xffffffff82000c0c,0xffffffff82240a90);
+  }
+  return *(undefined1 *)(iVar1 + 0x12);
 }
 
 
@@ -395,18 +403,49 @@ void R_InitDynamicData(void)
 void R_SetWorldPtr_Internal(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  
+  iVar1 = FUN_82c7e528();
+  if (DAT_84aefcf4 != 0) {
+    MyAssertHandler(0xffffffff82240a30,0x15a,0,0xffffffff82000c0c,0xffffffff82240b6c);
+  }
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff82240a30,0x15b,0,0xffffffff82000c0c,0xffffffff82240b5c);
+  }
+  DAT_84aefcf4 = iVar1;
+  return;
 }
 
 
 // 082A574A0  R_SetWorldPtr_FastFile  (gfx_d3d/r_bsp.cpp:366)
 
-void R_SetWorldPtr_FastFile(void)
+void * R_SetWorldPtr_FastFile(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined8 uVar1;
+  void *pvVar2;
+  
+  uVar1 = FUN_82c7e528();
+  DB_FindXAssetHeader(0x15,uVar1,1);
+  pvVar2 = (void *)R_SetWorldPtr_Internal();
+  if ((DAT_83b7a080 == 0) || (*(int *)(DAT_83b7a080 + 0x28) == 0)) {
+    sync(1);
+  }
+  else {
+    if (DAT_84aefcf4 == 0) {
+      MyAssertHandler(0xffffffff82240a30,0x177,0,0xffffffff82000c0c,0xffffffff82240bbc);
+    }
+    if (*(uint *)(DAT_83b7a080 + 0x28) < *(uint *)(DAT_84aefcf4 + 0x2f8)) {
+      MyAssertHandler(0xffffffff82240a30,0x178,0,0xffffffff82000c0c,0xffffffff82240b80);
+    }
+    pvVar2 = memcpy(*(void **)(DAT_83b7a080 + 0x30),*(void **)(DAT_84aefcf4 + 0x2fc),
+                    *(int *)(DAT_84aefcf4 + 0x2f8) * 0x38);
+    *(undefined4 *)(DAT_84aefcf4 + 0x2fc) = *(undefined4 *)(DAT_83b7a080 + 0x30);
+    *(undefined4 *)(DAT_84aefcf4 + 0x2f8) = *(undefined4 *)(DAT_83b7a080 + 0x28);
+    sync(1);
+  }
+  DAT_84aefc80 = 1;
+  return pvVar2;
 }
 
 
@@ -426,62 +465,61 @@ undefined4 R_SetCharacterSceneBsp(void)
   
   uVar1 = FUN_82c7e518();
   uVar2 = _snprintf(acStack_150,0x100,"maps/mp/%s.d3dbsp",uVar1);
-  if (uVar2 < 0x100) {
-    iVar3 = DB_FindXAssetHeader(0x15,acStack_150,1);
-    uVar5 = 0;
-    if (iVar3 != 0) {
-      if (DAT_84aefcf4 != iVar3) {
-        R_SetWorldPtr_Internal();
-        DAT_84ae7944 = DAT_84aefcf4 + 0x38;
-        DAT_84ae7940 = DAT_84aefcf4 + 0x3f4;
-        DAT_84ae7930 = (uint *)(DAT_84aefcf4 + 0x54);
-        DAT_84ae793c = *(undefined4 *)(DAT_84aefcf4 + 0x4c);
-        DAT_84ae7938 = *(int *)(DAT_84aefcf4 + 0x38) + 1;
-        DAT_84ae7934 = *(undefined4 *)(DAT_84aefcf4 + 0x3c);
-        pvVar4 = memcpy(&DAT_84d41000,(void *)(DAT_84aefcf4 + 900),0x40);
-        R_InitLightTweaks(pvVar4);
-        R_FlushSun();
-        R_InitStaticModelLighting(*(undefined4 *)(DAT_84aefcf4 + 0x3f4));
-        R_SetupModelLightingGlobals(1);
-        R_SkyOverride_InitForWorld();
-        R_ResetModelLighting();
-        RB_SetBspImages();
-        DynEntCl_InitFilter();
-        R_GenerateShadowMapCasterCells();
-        iVar3 = 0;
-        uVar2 = 0;
-        if (*DAT_84ae7930 != 0) {
-          iVar6 = 0;
-          iVar7 = 0;
-          do {
-            memcpy((void *)(DAT_84ae7930[3] + iVar6),*(void **)(DAT_84ae7930[1] + iVar7),0x34);
-            uVar2 = uVar2 + 1;
-            iVar7 = iVar7 + 4;
-            iVar6 = iVar6 + 0x34;
-          } while (uVar2 < *DAT_84ae7930);
-        }
-        DAT_84ae7930[0xb] = 0;
-        iVar6 = 0;
-        DAT_84ae7930[0xc] = 0;
-        if (0 < (int)DAT_84ae7930[7]) {
-          iVar7 = 0;
-          do {
-            memcpy((void *)(DAT_84ae7930[9] + iVar7),*(void **)(DAT_84ae7930[8] + iVar3),0x34);
-            memcpy((void *)(DAT_84ae7930[10] + iVar7),*(void **)(DAT_84ae7930[8] + iVar3 + 4),0x34);
-            iVar6 = iVar6 + 1;
-            iVar3 = iVar3 + 8;
-            iVar7 = iVar7 + 0x34;
-          } while (iVar6 < (int)DAT_84ae7930[7]);
-        }
-        sync(1);
-        DAT_84aefc80 = 1;
-      }
-      uVar5 = 1;
-    }
-    return uVar5;
+  if (0xff < uVar2) {
+    MyAssertHandler(0xffffffff82240a30,0x196,0,0xffffffff82000c0c,0xffffffff82240bc8);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff82240a30,0x196,0,0xffffffff82000c0c,0xffffffff82240bc8);
+  iVar3 = DB_FindXAssetHeader(0x15,acStack_150,1);
+  uVar5 = 0;
+  if (iVar3 != 0) {
+    if (DAT_84aefcf4 != iVar3) {
+      R_SetWorldPtr_Internal();
+      DAT_84ae7944 = DAT_84aefcf4 + 0x38;
+      DAT_84ae7940 = DAT_84aefcf4 + 0x3f4;
+      DAT_84ae7930 = (uint *)(DAT_84aefcf4 + 0x54);
+      DAT_84ae793c = *(undefined4 *)(DAT_84aefcf4 + 0x4c);
+      DAT_84ae7938 = *(int *)(DAT_84aefcf4 + 0x38) + 1;
+      DAT_84ae7934 = *(undefined4 *)(DAT_84aefcf4 + 0x3c);
+      pvVar4 = memcpy(&DAT_84d41000,(void *)(DAT_84aefcf4 + 900),0x40);
+      R_InitLightTweaks(pvVar4);
+      R_FlushSun();
+      R_InitStaticModelLighting(*(undefined4 *)(DAT_84aefcf4 + 0x3f4));
+      R_SetupModelLightingGlobals(1);
+      R_SkyOverride_InitForWorld();
+      R_ResetModelLighting();
+      RB_SetBspImages();
+      DynEntCl_InitFilter();
+      R_GenerateShadowMapCasterCells();
+      iVar3 = 0;
+      uVar2 = 0;
+      if (*DAT_84ae7930 != 0) {
+        iVar6 = 0;
+        iVar7 = 0;
+        do {
+          memcpy((void *)(DAT_84ae7930[3] + iVar6),*(void **)(DAT_84ae7930[1] + iVar7),0x34);
+          uVar2 = uVar2 + 1;
+          iVar7 = iVar7 + 4;
+          iVar6 = iVar6 + 0x34;
+        } while (uVar2 < *DAT_84ae7930);
+      }
+      DAT_84ae7930[0xb] = 0;
+      iVar6 = 0;
+      DAT_84ae7930[0xc] = 0;
+      if (0 < (int)DAT_84ae7930[7]) {
+        iVar7 = 0;
+        do {
+          memcpy((void *)(DAT_84ae7930[9] + iVar7),*(void **)(DAT_84ae7930[8] + iVar3),0x34);
+          memcpy((void *)(DAT_84ae7930[10] + iVar7),*(void **)(DAT_84ae7930[8] + iVar3 + 4),0x34);
+          iVar6 = iVar6 + 1;
+          iVar3 = iVar3 + 8;
+          iVar7 = iVar7 + 0x34;
+        } while (iVar6 < (int)DAT_84ae7930[7]);
+      }
+      sync(1);
+      DAT_84aefc80 = 1;
+    }
+    uVar5 = 1;
+  }
+  return uVar5;
 }
 
 
@@ -500,7 +538,6 @@ void R_LoadWorld(undefined8 param_1,ulonglong param_2)
   
   uVar1 = FUN_82c7e51c();
   if (DAT_84aefcf4 != 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82240a30,0x1e9,0,0xffffffff82000c0c,0xffffffff82240bdc);
   }
   iVar6 = 0;
@@ -562,11 +599,33 @@ void R_LoadWorld(undefined8 param_1,ulonglong param_2)
 
 // 082A579C0  R_GetDebugReflectionProbeLocs  (gfx_d3d/r_bsp.cpp:689)
 
-void R_GetDebugReflectionProbeLocs(void)
+void R_GetDebugReflectionProbeLocs(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined4 *puVar1;
+  int iVar2;
+  int iVar3;
+  
+  puVar1 = (undefined4 *)FUN_82c7e52c();
+  if (DAT_84ae7930 == (uint *)0x0) {
+    MyAssertHandler(0xffffffff82240a30,0x2b5,0,0xffffffff82000c0c,0xffffffff8222cf98);
+  }
+  if (((ulonglong)*DAT_84ae7930 - 1 & 0xffffffff) < (param_2 & 0xffffffff)) {
+    param_2 = (ulonglong)*DAT_84ae7930 - 1;
+  }
+  if ((param_2 & 0xffffffff) != 0) {
+    iVar3 = 0;
+    do {
+      param_2 = param_2 - 1;
+      iVar2 = DAT_84ae7930[2] + iVar3;
+      iVar3 = iVar3 + 0x14;
+      *puVar1 = *(undefined4 *)(iVar2 + 0x14);
+      puVar1[1] = *(undefined4 *)(iVar2 + 0x18);
+      puVar1[2] = *(undefined4 *)(iVar2 + 0x1c);
+      puVar1 = puVar1 + 3;
+    } while (param_2 != 0);
+  }
+  return;
 }
 
 

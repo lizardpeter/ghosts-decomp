@@ -2,11 +2,53 @@
 
 // 08251E750  Actor_Death_Start  (game/actor_death.cpp:18)
 
-void Actor_Death_Start(void)
+undefined8 Actor_Death_Start(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  uint uVar1;
+  int iVar2;
+  undefined4 uVar3;
+  int *piVar5;
+  ulonglong uVar4;
+  char cVar6;
+  
+  piVar5 = (int *)FUN_82a8cfdc();
+  if (piVar5 == (int *)0x0) {
+    MyAssertHandler(0xffffffff82067c10,0x18,0,0xffffffff82000bdc,0xffffffff82002ad4);
+  }
+  if (*piVar5 == 0) {
+    MyAssertHandler(0xffffffff82067c10,0x19,0,0xffffffff82000bdc,0xffffffff82006580);
+  }
+  if (0 < *(int *)(*piVar5 + 0x154)) {
+    va(0xffffffff82067c60,*(undefined2 *)(*piVar5 + 0x84));
+    Scr_Error();
+    *(undefined4 *)(*piVar5 + 0x154) = 0;
+  }
+  uVar1 = *(uint *)(piVar5[1] + 8);
+  if (((1 << (uVar1 & 0x3f) & 0xeU) != 0) &&
+     (uVar4 = Sentient_NearestNode(), (uVar4 & 0xffffffff) != 0)) {
+    Path_MarkAllConnectedNodesDangerous(uVar4,uVar1);
+  }
+  Actor_ClearKeepClaimedNode(piVar5);
+  Sentient_ClaimNode(piVar5[1],0);
+  Actor_ClearLookAtEntity(piVar5);
+  *(uint *)(*piVar5 + 0x140) = *(uint *)(*piVar5 + 0x140) & 0xfffffffb;
+  piVar5[0x4e7] = piVar5[0x4e7] & 0xfffffffb;
+  if (piVar5[0x4be] != 8) {
+    if ((*(int *)(*piVar5 + 0x1d4) == 0) &&
+       (cVar6 = Com_IsRagdollTrajectory(*piVar5 + 0x10), uVar3 = DAT_83828770, cVar6 == '\0')) {
+      iVar2 = *piVar5;
+      piVar5[0x42b] = 0;
+      piVar5[0x42c] = 0;
+      *(undefined1 *)((int)piVar5 + 0x109e) = 1;
+      *(undefined1 *)(piVar5 + 0x427) = 1;
+      piVar5[0x429] = 500;
+      *(undefined4 *)(&SUB_000010a0 + (int)piVar5) = uVar3;
+      Actor_OrientCorpseToGround(iVar2,0);
+    }
+  }
+  Actor_SetSubState(piVar5,200);
+  return 1;
 }
 
 
@@ -15,8 +57,26 @@ void Actor_Death_Start(void)
 void Actor_Death_Cleanup(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int iVar1;
+  
+  iVar1 = FUN_82a8cfd8();
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff82067c10,0x4c,0,0xffffffff82000bdc,0xffffffff82002ad4);
+  }
+  if (*(int *)(iVar1 + 4) == 0) {
+    MyAssertHandler(0xffffffff82067c10,0x4d,0,0xffffffff82000bdc,0xffffffff82006570);
+  }
+  Actor_BroadcastTeamEvent(*(undefined4 *)(iVar1 + 4),7);
+  Actor_Grenade_DropIfHeld(iVar1);
+  Sentient_Dissociate(*(undefined4 *)(iVar1 + 4));
+  if (*(int *)(iVar1 + 4) == 0) {
+    MyAssertHandler(0xffffffff82067c10,0x56,0,0xffffffff82000bdc,0xffffffff82006570);
+  }
+  if (*(int *)(iVar1 + 0x1368) != 0) {
+    MyAssertHandler(0xffffffff82067c10,0x57,0,0xffffffff82000bdc,0xffffffff82067bf8);
+  }
+  Actor_ClearPath(iVar1);
+  return;
 }
 
 
@@ -76,7 +136,6 @@ undefined8 Actor_Death_Think(int *param_1)
   undefined8 uVar1;
   
   if (param_1 == (int *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82067c10,0x84,0,0xffffffff82000bdc,0xffffffff82002ad4);
   }
   param_1[0x585] = (int)"death";

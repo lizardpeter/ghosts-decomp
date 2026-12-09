@@ -3,6 +3,97 @@
 ; 082A24F50  dwGetLobbyService  (DW/dwUtils-xbox.cpp:26)
   082A24F50  7D8802A6             mfspr r12,LR
   082A24F54  482595D5             bl 0x82c7e528
+  082A24F58  9421FF80             stwu r1,-0x80(r1)
+  082A24F5C  3D608223             lis r11,-0x7ddd
+  082A24F60  7C7F1B78             or r31,r3,r3
+  082A24F64  2B030004             cmplwi cr6,r3,0x4
+  082A24F68  3B8B18F8             addi r28,r11,0x18f8
+  082A24F6C  41980024             blt cr6,0x82a24f90
+  082A24F70  3D608207             lis r11,-0x7df9
+  082A24F74  7F83E378             or r3,r28,r28
+  082A24F78  38CBF5B8             subi r6,r11,0xa48
+  082A24F7C  39000004             li r8,0x4
+  082A24F80  7FE7FB78             or r7,r31,r31
+  082A24F84  38A00000             li r5,0x0
+  082A24F88  3880001B             li r4,0x1b
+  082A24F8C  4BEC8BD5             bl 0x828edb60
+LAB_82a24f90:
+  082A24F90  7FE3FB78             or r3,r31,r31
+  082A24F94  4BF51CAD             bl 0x82976c40
+  082A24F98  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  082A24F9C  2B0B0000             cmplwi cr6,r11,0x0
+  082A24FA0  419A0010             beq cr6,0x82a24fb0
+  082A24FA4  38600000             li r3,0x0
+  082A24FA8  38210080             addi r1,r1,0x80
+  082A24FAC  482595CC             b 0x82c7e578
+LAB_82a24fb0:
+  082A24FB0  3D608496             lis r11,-0x7b6a
+  082A24FB4  1FBF009C             mulli r29,r31,0x9c
+  082A24FB8  3BCB7A58             addi r30,r11,0x7a58
+  082A24FBC  7D5DF02E             lwzx r10,r29,r30
+  082A24FC0  2B0A0000             cmplwi cr6,r10,0x0
+  082A24FC4  409A00A0             bne cr6,0x82a25064
+  082A24FC8  38600248             li r3,0x248
+  082A24FCC  482280CD             bl 0x82c4d098
+  082A24FD0  2B030000             cmplwi cr6,r3,0x0
+  082A24FD4  419A000C             beq cr6,0x82a24fe0
+  082A24FD8  48233211             bl 0x82c581e8
+  082A24FDC  48000008             b 0x82a24fe4
+LAB_82a24fe0:
+  082A24FE0  38600000             li r3,0x0
+LAB_82a24fe4:
+  082A24FE4  7C7DF12E             stwx r3,r29,r30
+  082A24FE8  2B030000             cmplwi cr6,r3,0x0
+  082A24FEC  419A0078             beq cr6,0x82a25064
+  082A24FF0  2B1F0003             cmplwi cr6,r31,0x3
+  082A24FF4  41990058             bgt cr6,0x82a2504c
+  082A24FF8  7FE903A6             mtspr CTR,r31
+  082A24FFC  2F1F0000             cmpwi cr6,r31,0x0
+  082A25000  405A001C             bdzf 4*cr6+eq,0x82a2501c
+  082A25004  405A0028             bdzf 4*cr6+eq,0x82a2502c
+  082A25008  409A0034             bne cr6,0x82a2503c
+  082A2500C  3D608496             lis r11,-0x7b6a
+  082A25010  388B5168             addi r4,r11,0x5168
+  082A25014  4822DEED             bl 0x82c52f00
+  082A25018  4800004C             b 0x82a25064
+LAB_82a2501c:
+  082A2501C  3D608496             lis r11,-0x7b6a
+  082A25020  388B516C             addi r4,r11,0x516c
+  082A25024  4822DEDD             bl 0x82c52f00
+  082A25028  4800003C             b 0x82a25064
+LAB_82a2502c:
+  082A2502C  3D608496             lis r11,-0x7b6a
+  082A25030  388B5170             addi r4,r11,0x5170
+  082A25034  4822DECD             bl 0x82c52f00
+  082A25038  4800002C             b 0x82a25064
+LAB_82a2503c:
+  082A2503C  3D608496             lis r11,-0x7b6a
+  082A25040  388B5174             addi r4,r11,0x5174
+  082A25044  4822DEBD             bl 0x82c52f00
+  082A25048  4800001C             b 0x82a25064
+LAB_82a2504c:
+  082A2504C  3D608223             lis r11,-0x7ddd
+  082A25050  7F83E378             or r3,r28,r28
+  082A25054  38CB18CC             addi r6,r11,0x18cc
+  082A25058  38A00000             li r5,0x0
+  082A2505C  3880003E             li r4,0x3e
+  082A25060  4BEC8B01             bl 0x828edb60
+LAB_82a25064:
+  082A25064  7D7DF02E             lwzx r11,r29,r30
+  082A25068  2B0B0000             cmplwi cr6,r11,0x0
+  082A2506C  409A0024             bne cr6,0x82a25090
+  082A25070  3D608223             lis r11,-0x7ddd
+  082A25074  3D408200             lis r10,-0x7e00
+  082A25078  38EB18A0             addi r7,r11,0x18a0
+  082A2507C  38CA0C0C             addi r6,r10,0xc0c
+  082A25080  7F83E378             or r3,r28,r28
+  082A25084  38A00000             li r5,0x0
+  082A25088  38800044             li r4,0x44
+  082A2508C  4BEC8AD5             bl 0x828edb60
+LAB_82a25090:
+  082A25090  7C7DF02E             lwzx r3,r29,r30
+  082A25094  38210080             addi r1,r1,0x80
+  082A25098  482594E0             b 0x82c7e578
 
 ; 082A250A0  dwLobbyServiceCleanup  (DW/dwUtils-xbox.cpp:75)
   082A250A0  7D8802A6             mfspr r12,LR
@@ -132,6 +223,32 @@ LAB_82a25238:
 ; 082A25268  dwLobbyPump  (DW/dwUtils-xbox.cpp:112)
   082A25268  7D8802A6             mfspr r12,LR
   082A2526C  482592BD             bl 0x82c7e528
+  082A25270  9421FF80             stwu r1,-0x80(r1)
+  082A25274  3D608496             lis r11,-0x7b6a
+  082A25278  1FA3009C             mulli r29,r3,0x9c
+  082A2527C  396B7A58             addi r11,r11,0x7a58
+  082A25280  39400000             li r10,0x0
+  082A25284  3B8B0004             addi r28,r11,0x4
+  082A25288  7C7F1B78             or r31,r3,r3
+  082A2528C  7D5DE12E             stwx r10,r29,r28
+  082A25290  4BFFFCC1             bl 0x82a24f50
+  082A25294  7C7E1B78             or r30,r3,r3
+  082A25298  2B030000             cmplwi cr6,r3,0x0
+  082A2529C  419A0030             beq cr6,0x82a252cc
+  082A252A0  482318E9             bl 0x82c56b88
+  082A252A4  7FC3F378             or r3,r30,r30
+  082A252A8  4822E221             bl 0x82c534c8
+  082A252AC  2F030002             cmpwi cr6,r3,0x2
+  082A252B0  409A001C             bne cr6,0x82a252cc
+  082A252B4  39600008             li r11,0x8
+  082A252B8  7FE3FB78             or r3,r31,r31
+  082A252BC  7D7DE12E             stwx r11,r29,r28
+  082A252C0  48025F59             bl 0x82a4b218
+  082A252C4  7FE3FB78             or r3,r31,r31
+  082A252C8  4BFFCE81             bl 0x82a22148
+LAB_82a252cc:
+  082A252CC  38210080             addi r1,r1,0x80
+  082A252D0  482592A8             b 0x82c7e578
 
 ; 082A252D8  dwGetOnlineUserID  (DW/dwUtils-xbox.cpp:144)
   082A252D8  7D8802A6             mfspr r12,LR

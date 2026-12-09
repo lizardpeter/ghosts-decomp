@@ -50,6 +50,34 @@
 ; 082C5A278  bdTag::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdTags/bdTag.cpp:34)
   082C5A278  7D8802A6             mfspr r12,LR
   082C5A27C  480242B1             bl 0x82c7e52c
+  082C5A280  3BE1FF90             subi r31,r1,0x70
+  082C5A284  9421FF90             stwu r1,-0x70(r1)
+  082C5A288  7C7E1B78             or r30,r3,r3
+  082C5A28C  909F008C             stw r4,0x8c(r31)
+  082C5A290  7C9D2378             or r29,r4,r4
+  082C5A294  38830008             addi r4,r3,0x8
+  082C5A298  807D0000             lwz r3,0x0(r29)
+  082C5A29C  4BFF3BFD             bl 0x82c4de98
+  082C5A2A0  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  082C5A2A4  314BFFFF             subic r10,r11,0x1
+  082C5A2A8  7D6A5910             subfe r11,r10,r11
+  082C5A2AC  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  082C5A2B0  4182001C             beq 0x82c5a2cc
+  082C5A2B4  389E0010             addi r4,r30,0x10
+  082C5A2B8  807D0000             lwz r3,0x0(r29)
+  082C5A2BC  4BFF3BDD             bl 0x82c4de98
+  082C5A2C0  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082C5A2C4  39600001             li r11,0x1
+  082C5A2C8  40820008             bne 0x82c5a2d0
+LAB_82c5a2cc:
+  082C5A2CC  39600000             li r11,0x0
+LAB_82c5a2d0:
+  082C5A2D0  557E063E             rlwinm r30,r11,0x0,0x18,0x1f
+  082C5A2D4  7FA3EB78             or r3,r29,r29
+  082C5A2D8  4B6F6861             bl 0x82350b38
+  082C5A2DC  7FC3F378             or r3,r30,r30
+  082C5A2E0  383F0070             addi r1,r31,0x70
+  082C5A2E4  48024298             b 0x82c7e57c
 
 ; 082C5A1E8  bdTag::sizeOf  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdTags/bdTag.cpp:42)
   082C5A1E8  38600018             li r3,0x18

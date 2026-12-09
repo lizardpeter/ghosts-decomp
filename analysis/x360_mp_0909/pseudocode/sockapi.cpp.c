@@ -2,11 +2,35 @@
 
 // 082BE5EA8  NetDll_WSAStartup_Override  (<external>/xenon/xdknov12/core/private/flash/xam/net/dll/sockapi.cpp:62)
 
-void NetDll_WSAStartup_Override(void)
+void NetDll_WSAStartup_Override(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined8 uVar1;
+  uint uVar3;
+  int iVar4;
+  ulonglong uVar2;
+  uint local_30;
+  undefined4 local_2c [11];
+  
+  uVar1 = FUN_82c7e52c();
+  local_30 = 0;
+  uVar3 = XamGetSystemVersion();
+  if ((uVar3 < 0x200a3200) || (iVar4 = XexGetModuleHandle(0xffffffff8228ca40,local_2c), iVar4 < 0))
+  {
+    uVar2 = (ulonglong)local_30;
+  }
+  else {
+    uVar2 = XexGetProcedureAddress(local_2c[0],0x24,&local_30);
+    uVar2 = ((uVar2 & 0xffffffff) >> 0x1f) - 1 & (ulonglong)local_30;
+    local_30 = (uint)uVar2;
+  }
+  if (uVar2 == 0) {
+    NetDll_WSAStartup(uVar1,param_2,param_3);
+  }
+  else {
+    (*(code *)uVar2)();
+  }
+  return;
 }
 
 

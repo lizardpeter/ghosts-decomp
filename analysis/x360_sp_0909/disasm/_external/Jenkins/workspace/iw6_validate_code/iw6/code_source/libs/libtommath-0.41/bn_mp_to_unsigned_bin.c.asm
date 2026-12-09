@@ -3,3 +3,46 @@
 ; 082A86C30  mp_to_unsigned_bin  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtommath-0.41/bn_mp_to_unsigned_bin.c:20)
   082A86C30  7D8802A6             mfspr r12,LR
   082A86C34  480063A9             bl 0x82a8cfdc
+  082A86C38  9421FF80             stwu r1,-0x80(r1)
+  082A86C3C  7C9D2378             or r29,r4,r4
+  082A86C40  7C641B78             or r4,r3,r3
+  082A86C44  38610050             addi r3,r1,0x50
+  082A86C48  48001CC1             bl 0x82a88908
+  082A86C4C  2F030000             cmpwi cr6,r3,0x0
+  082A86C50  409A0068             bne cr6,0x82a86cb8
+  082A86C54  81610050             lwz r11,0x50(r1)
+  082A86C58  3BE00000             li r31,0x0
+  082A86C5C  2F0B0000             cmpwi cr6,r11,0x0
+  082A86C60  419A0040             beq cr6,0x82a86ca0
+LAB_82a86c64:
+  082A86C64  8161005C             lwz r11,0x5c(r1)
+  082A86C68  38C00000             li r6,0x0
+  082A86C6C  38A10050             addi r5,r1,0x50
+  082A86C70  38800008             li r4,0x8
+  082A86C74  38610050             addi r3,r1,0x50
+  082A86C78  814B0000             lwz r10,0x0(r11)
+  082A86C7C  7D5FE9AE             stbx r10,r31,r29
+  082A86C80  3BFF0001             addi r31,r31,0x1
+  082A86C84  48001CD5             bl 0x82a88958
+  082A86C88  7C7E1B78             or r30,r3,r3
+  082A86C8C  2F030000             cmpwi cr6,r3,0x0
+  082A86C90  409A0030             bne cr6,0x82a86cc0
+  082A86C94  81610050             lwz r11,0x50(r1)
+  082A86C98  2F0B0000             cmpwi cr6,r11,0x0
+  082A86C9C  409AFFC8             bne cr6,0x82a86c64
+LAB_82a86ca0:
+  082A86CA0  7FE4FB78             or r4,r31,r31
+  082A86CA4  7FA3EB78             or r3,r29,r29
+  082A86CA8  48001A79             bl 0x82a88720
+  082A86CAC  38610050             addi r3,r1,0x50
+  082A86CB0  4BFFF831             bl 0x82a864e0
+  082A86CB4  38600000             li r3,0x0
+LAB_82a86cb8:
+  082A86CB8  38210080             addi r1,r1,0x80
+  082A86CBC  48006370             b 0x82a8d02c
+LAB_82a86cc0:
+  082A86CC0  38610050             addi r3,r1,0x50
+  082A86CC4  4BFFF81D             bl 0x82a864e0
+  082A86CC8  7FC3F378             or r3,r30,r30
+  082A86CCC  38210080             addi r1,r1,0x80
+  082A86CD0  4800635C             b 0x82a8d02c

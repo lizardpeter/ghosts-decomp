@@ -2,10 +2,90 @@
 
 // 0829CB720  D3DDevice_PersistDisplay  (<external>/xenon/xdknov12/core/private/xdk/xtl/graphics/d3d/api/persist.cpp:21)
 
-void D3DDevice_PersistDisplay(void)
+undefined8 D3DDevice_PersistDisplay(undefined8 param_1,longlong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  int iVar1;
+  uint uVar2;
+  undefined8 *puVar3;
+  longlong lVar4;
+  undefined8 uVar5;
+  longlong lVar6;
+  void *_Dst;
+  undefined8 *puVar7;
+  int iVar8;
+  int iVar9;
+  undefined4 uVar10;
+  uint local_a0;
+  undefined1 auStack_9c [4];
+  undefined1 auStack_98 [8];
+  undefined1 auStack_90 [4];
+  void *local_8c;
+  void *local_88;
+  undefined2 local_84;
+  undefined2 local_82;
+  undefined4 local_80;
+  undefined8 uStack_78;
+  undefined1 local_70 [32];
+  uint local_50;
+  
+  lVar4 = FUN_82a8cfd0();
+  D3D__GetTextureSizes(param_2 + 0x1c,auStack_98,&local_a0,auStack_9c);
+  iVar1 = (int)param_2;
+  iVar8 = (*(uint *)(iVar1 + 0x28) >> 0x1e & 2) + 1;
+  iVar9 = (*(uint *)(iVar1 + 0x24) & 0x1fff) + iVar8;
+  iVar8 = (*(uint *)(iVar1 + 0x24) >> 0xd & 0x1fff) + iVar8;
+  if (local_a0 < 0x398001) {
+    lVar6 = MmAllocatePhysicalMemoryEx(1,0x398000,0x404,0,0x7fffffff,0x1000);
+    if (lVar6 == 0) {
+      uVar5 = 0xffffffff8007000e;
+    }
+    else {
+      D3DDevice_BlockUntilIdle(lVar4);
+      D3DTexture_LockRect(param_2,0,auStack_90,0,0x10);
+      _Dst = (void *)lVar6;
+      memcpy(_Dst,local_8c,local_a0);
+      D3DVolumeTexture_UnlockBox(param_2,0);
+      sync(0);
+      uVar2 = *(uint *)(iVar1 + 0x20) & 0x3f;
+      if ((uVar2 == 6) || (uVar2 == 0x3e)) {
+        uVar10 = 0x28280106;
+      }
+      else {
+        uVar10 = 0x28280136;
+      }
+      lVar6 = 6;
+      puVar3 = &uStack_78;
+      do {
+        puVar7 = puVar3;
+        puVar3 = puVar7 + 1;
+        *puVar3 = 0;
+        lVar6 = lVar6 + -1;
+      } while (lVar6 != 0);
+      *(undefined4 *)(puVar7 + 2) = 0;
+      D3D__SetTextureHeader(3,iVar9,iVar8,1,1,0,uVar10,2);
+      local_50 = local_50 & 0xfff | (uint)_Dst & 0xfffff000;
+      if ((param_3 & 0xffffffff) == 0) {
+        param_3 = lVar4 + 0x36f0;
+      }
+      iVar1 = (int)lVar4;
+      if (*(int *)(iVar1 + 0x6060) == 0) {
+        D3DDevice_SynchronizeToPresentationInterval(lVar4);
+      }
+      D3DDevice_Swap(lVar4,local_70,param_3);
+      D3DDevice_BlockUntilIdle(lVar4);
+      local_84 = (undefined2)iVar9;
+      local_82 = (undefined2)iVar8;
+      *(byte *)(iVar1 + 0x2b3d) = *(byte *)(iVar1 + 0x2b3d) | 8;
+      local_88 = _Dst;
+      local_80 = uVar10;
+      VdPersistDisplay(&local_88,0);
+      uVar5 = 0;
+    }
+  }
+  else {
+    uVar5 = 0xffffffff80070057;
+  }
+  return uVar5;
 }
 

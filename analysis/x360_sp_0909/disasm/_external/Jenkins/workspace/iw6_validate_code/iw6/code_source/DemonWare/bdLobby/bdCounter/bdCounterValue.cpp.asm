@@ -44,3 +44,31 @@
 ; 082A74648  bdCounterValue::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdCounter/bdCounterValue.cpp:24)
   082A74648  7D8802A6             mfspr r12,LR
   082A7464C  48018991             bl 0x82a8cfdc
+  082A74650  3BE1FF90             subi r31,r1,0x70
+  082A74654  9421FF90             stwu r1,-0x70(r1)
+  082A74658  7C7E1B78             or r30,r3,r3
+  082A7465C  909F008C             stw r4,0x8c(r31)
+  082A74660  7C9D2378             or r29,r4,r4
+  082A74664  38830004             addi r4,r3,0x4
+  082A74668  807D0000             lwz r3,0x0(r29)
+  082A7466C  4BFEE12D             bl 0x82a62798
+  082A74670  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  082A74674  314BFFFF             subic r10,r11,0x1
+  082A74678  7D6A5910             subfe r11,r10,r11
+  082A7467C  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  082A74680  4182001C             beq 0x82a7469c
+  082A74684  389E0008             addi r4,r30,0x8
+  082A74688  807D0000             lwz r3,0x0(r29)
+  082A7468C  4BFEE175             bl 0x82a62800
+  082A74690  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082A74694  39600001             li r11,0x1
+  082A74698  40820008             bne 0x82a746a0
+LAB_82a7469c:
+  082A7469C  39600000             li r11,0x0
+LAB_82a746a0:
+  082A746A0  557E063E             rlwinm r30,r11,0x0,0x18,0x1f
+  082A746A4  7FA3EB78             or r3,r29,r29
+  082A746A8  4BE2C839             bl 0x828a0ee0
+  082A746AC  7FC3F378             or r3,r30,r30
+  082A746B0  383F0070             addi r1,r31,0x70
+  082A746B4  48018978             b 0x82a8d02c

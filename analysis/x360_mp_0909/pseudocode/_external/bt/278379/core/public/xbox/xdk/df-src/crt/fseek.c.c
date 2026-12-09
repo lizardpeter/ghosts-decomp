@@ -5,8 +5,27 @@
 int fseek(FILE *_File,long _Offset,int _Origin)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528(_File,_Offset,_Origin);
+  longlong lVar1;
+  FILE *_File_00;
+  int *piVar2;
+  int iVar3;
+  FILE *pFStack00000014;
+  
+  lVar1 = FUN_82c7e528(_File);
+  _File_00 = (FILE *)lVar1;
+  pFStack00000014 = _File_00;
+  if ((lVar1 == 0) || (((_Origin != 0 && (_Origin != 1)) && (_Origin != 2)))) {
+    piVar2 = _errno();
+    *piVar2 = 0x16;
+    _invalid_parameter_noinfo();
+    iVar3 = -1;
+  }
+  else {
+    _lock_file(_File_00);
+    iVar3 = _fseek_nolock(_File_00,_Offset,_Origin);
+    FUN_82c830e4();
+  }
+  return iVar3;
 }
 
 
@@ -15,7 +34,41 @@ int fseek(FILE *_File,long _Offset,int _Origin)
 int _fseek_nolock(FILE *_File,long _Offset,int _Origin)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c(_File,_Offset,_Origin);
+  uint uVar1;
+  FILE *_File_00;
+  int *piVar2;
+  long lVar3;
+  int iVar4;
+  
+  _File_00 = (FILE *)FUN_82c7e52c(_File);
+  if ((_File_00->_flag & 0x83U) == 0) {
+    piVar2 = _errno();
+    iVar4 = -1;
+    *piVar2 = 0x16;
+  }
+  else {
+    _File_00->_flag = _File_00->_flag & 0xffffffef;
+    if (_Origin == 1) {
+      lVar3 = _ftell_nolock(_File_00);
+      _Offset = lVar3 + _Offset;
+      _Origin = 0;
+    }
+    _flush(_File_00);
+    uVar1 = _File_00->_flag;
+    if ((uVar1 & 0x80) == 0) {
+      if ((uVar1 & 1) != 0) {
+        if (((uVar1 & 8) != 0) && ((uVar1 & 0x400) == 0)) {
+          _File_00->_bufsiz = 0x200;
+        }
+      }
+    }
+    else {
+      _File_00->_flag = uVar1 & 0xfffffffc;
+    }
+    iVar4 = _fileno(_File_00);
+    lVar3 = _lseek(iVar4,_Offset,_Origin);
+    iVar4 = -(uint)(lVar3 == -1);
+  }
+  return iVar4;
 }
 

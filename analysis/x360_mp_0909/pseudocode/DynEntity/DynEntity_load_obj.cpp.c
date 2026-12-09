@@ -19,11 +19,9 @@ longlong DynEnt_GetEntityProps(ulonglong param_1)
 
 {
   if ((int)param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820a6848,0x415,0,0xffffffff82000c0c,0xffffffff820a68a4);
   }
-  if (6 < (param_1 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
+  else if (6 < (param_1 & 0xffffffff)) {
     MyAssertHandler(0xffffffff820a6848,0x416,0,0xffffffff820a6804,param_1,7);
   }
   return (param_1 + (param_1 & 0x7fffffff) * 2 & 0x3fffffff) * 4 + -0x7df59850;
@@ -44,7 +42,6 @@ longlong DynEnt_GetXModelUsageCount(int param_1)
   int iVar7;
   
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820a6848,0x423,0,0xffffffff82000c0c,0xffffffff820a68c8);
   }
   lVar1 = 0;

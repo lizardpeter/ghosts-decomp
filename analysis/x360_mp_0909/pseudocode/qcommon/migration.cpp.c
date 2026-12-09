@@ -16,7 +16,6 @@ void Migration_Init(void)
 
 {
   if (DAT_83cfab90 != (undefined *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820e5680,0x30,0,0xffffffff82000c0c,0xffffffff820e56d4);
   }
   DAT_83cfab94 = 0x1a7000;

@@ -59,21 +59,110 @@ undefined8 xWMA__prvDecodeCoefficientMono(int *param_1,int param_2)
 
 // 082A4ED28  xWMA::prvDecodeCoefficientStereo  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/wma/codecv10/wmaudio/decoder/entropydecstd.cpp:106)
 
-void xWMA__prvDecodeCoefficientStereo(void)
+undefined8 xWMA__prvDecodeCoefficientStereo(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  ushort uVar1;
+  short sVar2;
+  int iVar3;
+  int iVar4;
+  int *piVar6;
+  undefined8 uVar5;
+  ushort uVar7;
+  int iVar8;
+  
+  piVar6 = (int *)FUN_82a8cfd0();
+  iVar3 = *piVar6;
+  uVar5 = 0;
+  if (*(short *)((int)piVar6 + 0x96) < *(short *)(iVar3 + 0x244)) {
+    do {
+      uVar5 = 0;
+      iVar4 = *piVar6;
+      iVar8 = *(short *)(*(short *)((int)piVar6 + 0x96) * 2 + *(int *)(iVar3 + 0x248)) * 0x6f0 +
+              *(int *)(iVar3 + 0x140);
+      if (*(int *)(iVar8 + 0x28) != 0) {
+        uVar5 = xWMA__prvDecodeRunLevel(piVar6,iVar8,0,*(undefined4 *)(iVar8 + 0x24));
+        if ((int)uVar5 < 0) {
+          return uVar5;
+        }
+        uVar1 = *(ushort *)(iVar4 + 0x2da);
+        uVar7 = *(ushort *)(iVar8 + 0x1ea);
+        if (*(ushort *)(iVar8 + 0x1ea) < uVar1) {
+          uVar7 = uVar1;
+        }
+        *(ushort *)(iVar4 + 0x2da) = uVar7;
+      }
+      if ((int)uVar5 < 0) {
+        return uVar5;
+      }
+      if (*(int *)(iVar3 + 0x3c) == 1) {
+        piVar6[0x42] = piVar6[0x42] - (piVar6[0x42] & 7U);
+      }
+      *(undefined2 *)(iVar3 + 0xca) = 0;
+      xWMA__prvResetRunLevelState(piVar6);
+      sVar2 = *(short *)((int)piVar6 + 0x96);
+      *(short *)((int)piVar6 + 0x96) = sVar2 + 1;
+    } while ((short)(sVar2 + 1) < *(short *)(iVar3 + 0x244));
+  }
+  return uVar5;
 }
 
 
 // 082A4E6F8  xWMA::prvDecodeRunLevel  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/wma/codecv10/wmaudio/decoder/entropydecstd.cpp:375)
 
-void xWMA__prvDecodeRunLevel(void)
+undefined8
+xWMA__prvDecodeRunLevel(undefined8 param_1,undefined8 param_2,undefined8 param_3,longlong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  int iVar1;
+  int iVar2;
+  int *piVar4;
+  undefined8 uVar3;
+  int *piVar5;
+  short sVar6;
+  uint uVar7;
+  
+  piVar4 = (int *)FUN_82a8cfd0();
+  iVar1 = *piVar4;
+  piVar5 = (int *)param_2;
+  iVar2 = *piVar5;
+  uVar3 = 0;
+  uVar7 = 0;
+  sVar6 = 0;
+  if (1 < (param_4 - 1U & 0xffffffff)) {
+    do {
+      uVar7 = uVar7 + 1;
+      sVar6 = (short)uVar7;
+    } while (1 < (uint)(param_4 - 1U) >> (uVar7 & 0x3f));
+  }
+  *(short *)(piVar4 + 0x4e) = sVar6 + 1;
+  sVar6 = *(short *)(iVar1 + 0xca);
+  while( true ) {
+    if ((int)param_4 <= (int)sVar6) {
+      if (*(int *)(iVar1 + 0x14) == 0) {
+        *(short *)((int)piVar5 + 0x1ea) =
+             (*(short *)(iVar1 + 0xca) - (short)*(undefined4 *)(iVar1 + 0x10)) + -1;
+      }
+      else {
+        *(short *)((int)piVar5 + 0x1ea) = (short)param_4;
+      }
+      return uVar3;
+    }
+    uVar3 = xWMA__prvGetNextRunDEC(piVar4,param_2);
+    if ((int)uVar3 < 0) break;
+    *(uint *)(iVar1 + 0x14) =
+         (*(uint *)(iVar1 + 0x14) ^ *(uint *)(iVar1 + 0x18)) - *(uint *)(iVar1 + 0x18);
+    if ((int)param_4 <= (int)*(short *)(iVar1 + 0xca) + *(int *)(iVar1 + 0x10)) {
+      return 0xffffffff80040002;
+    }
+    sVar6 = *(short *)(iVar1 + 0xca) + (short)*(int *)(iVar1 + 0x10);
+    *(short *)(iVar1 + 0xca) = sVar6;
+    *(undefined4 *)(sVar6 * 4 + iVar2) = *(undefined4 *)(iVar1 + 0x14);
+    *(short *)(iVar1 + 0xca) = *(short *)(iVar1 + 0xca) + 1;
+    piVar4[0xe] = 0;
+    sVar6 = *(short *)(iVar1 + 0xca);
+  }
+  return uVar3;
 }
 
 

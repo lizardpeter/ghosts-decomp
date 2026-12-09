@@ -5,8 +5,32 @@
 void R_Stats_PrintBspTess(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  uint *puVar1;
+  int iVar2;
+  undefined4 *puVar3;
+  undefined **ppuVar4;
+  double dVar5;
+  double dVar6;
+  
+  iVar2 = FUN_82c7e524();
+  Com_Printf(8,0xffffffff822613dc);
+  Com_Printf(8,0xffffffff822613a8);
+  Com_Printf(8,0xffffffff82261374);
+  Com_Printf(8,0xffffffff822613a8);
+  puVar3 = (undefined4 *)(iVar2 + -4);
+  ppuVar4 = &PTR_s_lighting_82e06220;
+  dVar6 = 100.0;
+  dVar5 = (double)(uint)(*(int *)(iVar2 + 0x24) + *(int *)(iVar2 + 0x20) + *(int *)(iVar2 + 0x1c) +
+                         *(int *)(iVar2 + 0x18) + *(int *)(iVar2 + 0x14));
+  do {
+    puVar1 = puVar3 + 6;
+    puVar3 = puVar3 + 1;
+    Com_Printf(8,0xffffffff82261354,*ppuVar4,*puVar1,
+               (double)(float)((double)(float)((double)*puVar1 / dVar5) * dVar6),*puVar3);
+    ppuVar4 = ppuVar4 + 1;
+  } while ((int)ppuVar4 < -0x7d1f9dcc);
+  Com_Printf(8,0xffffffff822613a8);
+  return;
 }
 
 

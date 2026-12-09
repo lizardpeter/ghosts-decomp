@@ -35,11 +35,77 @@ void Actor_Negotiation_Finish(int param_1,int param_2)
 
 // 082544248  Actor_Negotiation_Think  (game/actor_negotiation.cpp:44)
 
-void Actor_Negotiation_Think(void)
+undefined8 Actor_Negotiation_Think(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  int iVar3;
+  char cVar5;
+  undefined8 uVar1;
+  int iVar4;
+  ulonglong uVar2;
+  undefined8 uVar6;
+  
+  iVar3 = FUN_82a8cfd4();
+  iVar4 = *(int *)(iVar3 + 0x12ec);
+  uVar6 = 6;
+  if (iVar4 == 1) {
+    uVar6 = 4;
+  }
+  else if (iVar4 == 3) {
+    uVar6 = 5;
+  }
+  else if (iVar4 != 2) {
+    uVar1 = va(0xffffffff8206c334);
+    MyAssertHandler(0xffffffff8206c360,0x3a,0,uVar1);
+  }
+  cVar5 = CoOp_ValidateDemoAsserts();
+  if (cVar5 != '\0') {
+    CoOp_CheckSumInt(uVar6,0xffffffff8206c360,0x3c);
+  }
+  if (*(int *)(iVar3 + 0x12e0) == 0) {
+    uVar1 = SL_ConvertToString(*(undefined2 *)(iVar3 + 0x12e8));
+    uVar1 = va(0xffffffff8206c314,uVar1);
+    MyAssertHandler(0xffffffff8206c360,0x3f,0,0xffffffff82000fd4,0xffffffff8206c2f4,uVar1);
+  }
+  Actor_AnimSpecific(iVar3,iVar3 + 0x12e0,uVar6,1);
+  *(undefined1 *)(iVar3 + 0x15a6) = 0;
+  *(undefined1 *)(iVar3 + 0xae6) = 1;
+  iVar4 = Actor_IsAnimScriptAlive(iVar3);
+  if (iVar4 == 0) {
+    uVar2 = Path_HasNegotiationNode(iVar3 + 0xb28);
+    if ((uVar2 & 0xff) != 0) {
+      if (*(char *)(iVar3 + 0xea8) <= *(char *)(iVar3 + 0xeab)) {
+        MyAssertHandler(0xffffffff8206c360,0x4a,0,0xffffffff82000bdc,0xffffffff8206c2b8);
+      }
+      if (*(int *)(*(char *)(iVar3 + 0xeab) * 0x1c + iVar3 + 0xb24) < 0) {
+        MyAssertHandler(0xffffffff8206c360,0x4b,0,0xffffffff82000bdc,0xffffffff8206c270);
+      }
+      uVar2 = Path_ConvertIndexToNode
+                        (*(undefined4 *)(*(char *)(iVar3 + 0xeab) * 0x1c + iVar3 + 0xb24));
+      *(int *)(*(int *)(iVar3 + 4) + 0x68) = (int)uVar2;
+      *(undefined1 *)(*(int *)(iVar3 + 4) + 0x6d) = 0;
+      *(undefined1 *)(*(int *)(iVar3 + 4) + 0x6c) = 1;
+    }
+    if (*(int *)(iVar3 + 0xf34) != 1) {
+      *(undefined4 *)(iVar3 + 0x135c) = 0;
+      *(undefined4 *)(iVar3 + 0x1360) = 0;
+      *(undefined4 *)(iVar3 + 0x1364) = 0;
+      *(undefined4 *)(iVar3 + 0x130c) = 0;
+      *(undefined4 *)(iVar3 + 0x1310) = 0;
+      *(undefined4 *)(iVar3 + 0x1314) = 0;
+    }
+    YawVectors2D((double)*(float *)(iVar3 + 0xad0),uVar2,iVar3 + 0x1488,0);
+    Actor_RecalcPath(iVar3,1);
+    Actor_PopState(iVar3);
+    uVar6 = 1;
+  }
+  else {
+    *(char **)(iVar3 + 0x1614) = "negotiation";
+    Actor_PreThink(iVar3);
+    Actor_UpdateOriginAndAngles(iVar3);
+    uVar6 = 0;
+  }
+  return uVar6;
 }
 
 

@@ -12,6 +12,18 @@ void FUN_82a95f0c(void)
 }
 
 
+// 082A95F5C  FUN_82a95f5c  (line unknown)
+
+/* WARNING: Control flow encountered bad instruction data */
+
+void FUN_82a95f5c(void)
+
+{
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
+}
+
+
 // 082A95F64  FUN_82a95f64  (line unknown)
 
 /* WARNING: Control flow encountered bad instruction data */
@@ -77,18 +89,6 @@ void FUN_82a95f84(void)
 /* WARNING: Control flow encountered bad instruction data */
 
 void FUN_82a961a4(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-// 082A961F4  FUN_82a961f4  (line unknown)
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void FUN_82a961f4(void)
 
 {
                     /* WARNING: Bad instruction - Truncating control flow here */

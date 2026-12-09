@@ -30,6 +30,24 @@
   082AC2224  7D6903A6             mtspr CTR,r11
   082AC2228  4E800420             bctr
 
+; 082AC222C  XeKeysGetConsoleID  (line unknown)
+  082AC222C  3D608200             lis r11,-0x7e00
+  082AC2230  816B0A14             lwz r11,0xa14(r11)
+  082AC2234  7D6903A6             mtspr CTR,r11
+  082AC2238  4E800420             bctr
+
+; 082AC223C  XeKeysGetKey  (line unknown)
+  082AC223C  3D608200             lis r11,-0x7e00
+  082AC2240  816B0A10             lwz r11,0xa10(r11)
+  082AC2244  7D6903A6             mtspr CTR,r11
+  082AC2248  4E800420             bctr
+
+; 082AC224C  XeKeysGetKeyProperties  (line unknown)
+  082AC224C  3D608200             lis r11,-0x7e00
+  082AC2250  816B0A0C             lwz r11,0xa0c(r11)
+  082AC2254  7D6903A6             mtspr CTR,r11
+  082AC2258  4E800420             bctr
+
 ; 082AC262C  DbgPrint  (line unknown)
   082AC262C  3D608200             lis r11,-0x7e00
   082AC2630  816B0A08             lwz r11,0xa08(r11)
@@ -65,6 +83,18 @@
   082AC2680  816B09E4             lwz r11,0x9e4(r11)
   082AC2684  7D6903A6             mtspr CTR,r11
   082AC2688  4E800420             bctr
+
+; 082AC268C  KeReleaseSpinLockFromRaisedIrql  (line unknown)
+  082AC268C  3D608200             lis r11,-0x7e00
+  082AC2690  816B09E0             lwz r11,0x9e0(r11)
+  082AC2694  7D6903A6             mtspr CTR,r11
+  082AC2698  4E800420             bctr
+
+; 082AC269C  KeAcquireSpinLockAtRaisedIrql  (line unknown)
+  082AC269C  3D608200             lis r11,-0x7e00
+  082AC26A0  816B09DC             lwz r11,0x9dc(r11)
+  082AC26A4  7D6903A6             mtspr CTR,r11
+  082AC26A8  4E800420             bctr
 
 ; 082AC26AC  KeSetEvent  (line unknown)
   082AC26AC  3D608200             lis r11,-0x7e00
@@ -113,6 +143,12 @@
   082AC2720  816B09BC             lwz r11,0x9bc(r11)
   082AC2724  7D6903A6             mtspr CTR,r11
   082AC2728  4E800420             bctr
+
+; 082AC272C  VdSetSystemCommandBufferGpuIdentifierAddress  (line unknown)
+  082AC272C  3D608200             lis r11,-0x7e00
+  082AC2730  816B09B8             lwz r11,0x9b8(r11)
+  082AC2734  7D6903A6             mtspr CTR,r11
+  082AC2738  4E800420             bctr
 
 ; 082AC273C  KeQueryPerformanceFrequency  (line unknown)
   082AC273C  3D608200             lis r11,-0x7e00
@@ -175,6 +211,10 @@
   082AC27D8  4E800420             bctr
 
 ; 082AC27DC  VdQueryVideoFlags  (line unknown)
+  082AC27DC  3D608200             lis r11,-0x7e00
+  082AC27E0  816B098C             lwz r11,0x98c(r11)
+  082AC27E4  7D6903A6             mtspr CTR,r11
+  082AC27E8  4E800420             bctr
 
 ; 082AC27EC  VdCallGraphicsNotificationRoutines  (line unknown)
   082AC27EC  3D608200             lis r11,-0x7e00
@@ -253,6 +293,18 @@
   082AC28B0  816B0950             lwz r11,0x950(r11)
   082AC28B4  7D6903A6             mtspr CTR,r11
   082AC28B8  4E800420             bctr
+
+; 082AC28BC  VdSetDisplayMode  (line unknown)
+  082AC28BC  3D608200             lis r11,-0x7e00
+  082AC28C0  816B094C             lwz r11,0x94c(r11)
+  082AC28C4  7D6903A6             mtspr CTR,r11
+  082AC28C8  4E800420             bctr
+
+; 082AC28CC  VdSetDisplayModeOverride  (line unknown)
+  082AC28CC  3D608200             lis r11,-0x7e00
+  082AC28D0  816B0948             lwz r11,0x948(r11)
+  082AC28D4  7D6903A6             mtspr CTR,r11
+  082AC28D8  4E800420             bctr
 
 ; 082AC28DC  VdShutdownEngines  (line unknown)
   082AC28DC  3D608200             lis r11,-0x7e00
@@ -349,6 +401,18 @@
   082AC29D0  816B0900             lwz r11,0x900(r11)
   082AC29D4  7D6903A6             mtspr CTR,r11
   082AC29D8  4E800420             bctr
+
+; 082AC29DC  KeDelayExecutionThread  (line unknown)
+  082AC29DC  3D608200             lis r11,-0x7e00
+  082AC29E0  816B08FC             lwz r11,0x8fc(r11)
+  082AC29E4  7D6903A6             mtspr CTR,r11
+  082AC29E8  4E800420             bctr
+
+; 082AC29EC  MmSetAddressProtect  (line unknown)
+  082AC29EC  3D608200             lis r11,-0x7e00
+  082AC29F0  816B08F8             lwz r11,0x8f8(r11)
+  082AC29F4  7D6903A6             mtspr CTR,r11
+  082AC29F8  4E800420             bctr
 
 ; 082AC29FC  KeQueryBasePriorityThread  (line unknown)
   082AC29FC  3D608200             lis r11,-0x7e00
@@ -464,11 +528,23 @@
   082AC2B24  7D6903A6             mtspr CTR,r11
   082AC2B28  4E800420             bctr
 
+; 082AC2B2C  NtCreateEvent  (line unknown)
+  082AC2B2C  3D608200             lis r11,-0x7e00
+  082AC2B30  816B08A4             lwz r11,0x8a4(r11)
+  082AC2B34  7D6903A6             mtspr CTR,r11
+  082AC2B38  4E800420             bctr
+
 ; 082AC2B3C  NtResumeThread  (line unknown)
   082AC2B3C  3D608200             lis r11,-0x7e00
   082AC2B40  816B08A0             lwz r11,0x8a0(r11)
   082AC2B44  7D6903A6             mtspr CTR,r11
   082AC2B48  4E800420             bctr
+
+; 082AC2B4C  NtDuplicateObject  (line unknown)
+  082AC2B4C  3D608200             lis r11,-0x7e00
+  082AC2B50  816B089C             lwz r11,0x89c(r11)
+  082AC2B54  7D6903A6             mtspr CTR,r11
+  082AC2B58  4E800420             bctr
 
 ; 082AC2B5C  RtlNtStatusToDosError  (line unknown)
   082AC2B5C  3D608200             lis r11,-0x7e00
@@ -483,6 +559,10 @@
   082AC2B78  4E800420             bctr
 
 ; 082AC2B7C  RtlUnicodeToMultiByteN  (line unknown)
+  082AC2B7C  3D608200             lis r11,-0x7e00
+  082AC2B80  816B07D4             lwz r11,0x7d4(r11)
+  082AC2B84  7D6903A6             mtspr CTR,r11
+  082AC2B88  4E800420             bctr
 
 ; 082AC2B8C  MmQueryStatistics  (line unknown)
   082AC2B8C  3D608200             lis r11,-0x7e00
@@ -539,6 +619,10 @@
   082AC2C18  4E800420             bctr
 
 ; 082AC2C1C  NtQueryVolumeInformationFile  (line unknown)
+  082AC2C1C  3D608200             lis r11,-0x7e00
+  082AC2C20  816B07FC             lwz r11,0x7fc(r11)
+  082AC2C24  7D6903A6             mtspr CTR,r11
+  082AC2C28  4E800420             bctr
 
 ; 082AC2C2C  NtQueryInformationFile  (line unknown)
   082AC2C2C  3D608200             lis r11,-0x7e00
@@ -575,6 +659,12 @@
   082AC2C80  816B0814             lwz r11,0x814(r11)
   082AC2C84  7D6903A6             mtspr CTR,r11
   082AC2C88  4E800420             bctr
+
+; 082AC2C8C  NtQueryDirectoryFile  (line unknown)
+  082AC2C8C  3D608200             lis r11,-0x7e00
+  082AC2C90  816B0818             lwz r11,0x818(r11)
+  082AC2C94  7D6903A6             mtspr CTR,r11
+  082AC2C98  4E800420             bctr
 
 ; 082AC2C9C  NtReadFileScatter  (line unknown)
 
@@ -674,6 +764,18 @@
   082AC2DA4  7D6903A6             mtspr CTR,r11
   082AC2DA8  4E800420             bctr
 
+; 082AC2DAC  XAudioSubmitRenderDriverFrame  (line unknown)
+  082AC2DAC  3D608200             lis r11,-0x7e00
+  082AC2DB0  816B0868             lwz r11,0x868(r11)
+  082AC2DB4  7D6903A6             mtspr CTR,r11
+  082AC2DB8  4E800420             bctr
+
+; 082AC2DBC  XAudioUnregisterRenderDriverClient  (line unknown)
+  082AC2DBC  3D608200             lis r11,-0x7e00
+  082AC2DC0  816B086C             lwz r11,0x86c(r11)
+  082AC2DC4  7D6903A6             mtspr CTR,r11
+  082AC2DC8  4E800420             bctr
+
 ; 082AC2DCC  XAudioRegisterRenderDriverClient  (line unknown)
   082AC2DCC  3D608200             lis r11,-0x7e00
   082AC2DD0  816B0870             lwz r11,0x870(r11)
@@ -746,7 +848,19 @@
   082AC31E4  7D6903A6             mtspr CTR,r11
   082AC31E8  4E800420             bctr
 
-; 082AC320C  Ordinal_257  (line unknown)
+; 082AC31EC  NtCreateSemaphore  (line unknown)
+  082AC31EC  3D608200             lis r11,-0x7e00
+  082AC31F0  816B0A3C             lwz r11,0xa3c(r11)
+  082AC31F4  7D6903A6             mtspr CTR,r11
+  082AC31F8  4E800420             bctr
+
+; 082AC31FC  NtReleaseSemaphore  (line unknown)
+  082AC31FC  3D608200             lis r11,-0x7e00
+  082AC3200  816B0A40             lwz r11,0xa40(r11)
+  082AC3204  7D6903A6             mtspr CTR,r11
+  082AC3208  4E800420             bctr
+
+; 082AC320C  NtYieldExecution  (line unknown)
   082AC320C  3D608200             lis r11,-0x7e00
   082AC3210  816B0A44             lwz r11,0xa44(r11)
   082AC3214  7D6903A6             mtspr CTR,r11

@@ -3,6 +3,172 @@
 ; 082A8EF60  sinh  (<external>/bt/278379/vctools/crt/src/fpw32/tran/sincosh.c:71)
   082A8EF60  7D8802A6             mfspr r12,LR
   082A8EF64  4BFFE079             bl 0x82a8cfdc
+  082A8EF68  DBC1FFD0             stfd f30,-0x30(r1)
+  082A8EF6C  DBE1FFD8             stfd f31,-0x28(r1)
+  082A8EF70  9421FF70             stwu r1,-0x90(r1)
+  082A8EF74  3D60C007             lis r11,-0x3ff9
+  082A8EF78  D82100A0             stfd f1,0xa0(r1)
+  082A8EF7C  386000F8             li r3,0xf8
+  082A8EF80  FFE00890             fmr f31,f1
+  082A8EF84  617DFEFF             ori r29,r11,0xfeff
+  082A8EF88  7FA4EB78             or r4,r29,r29
+  082A8EF8C  4800B605             bl 0x82a9a590
+  082A8EF90  A16100A0             lhz r11,0xa0(r1)
+  082A8EF94  7C7F1B78             or r31,r3,r3
+  082A8EF98  556B0476             rlwinm r11,r11,0x0,0x11,0x1b
+  082A8EF9C  2B0B7FF0             cmplwi cr6,r11,0x7ff0
+  082A8EFA0  409A0060             bne cr6,0x82a8f000
+  082A8EFA4  FC20F890             fmr f1,f31
+  082A8EFA8  48009EA9             bl 0x82a98e50
+  082A8EFAC  2C030000             cmpwi r3,0x0
+  082A8EFB0  4081003C             ble 0x82a8efec
+  082A8EFB4  2F030002             cmpwi cr6,r3,0x2
+  082A8EFB8  40990020             ble cr6,0x82a8efd8
+  082A8EFBC  2F030003             cmpwi cr6,r3,0x3
+  082A8EFC0  409A002C             bne cr6,0x82a8efec
+  082A8EFC4  7FE5FB78             or r5,r31,r31
+  082A8EFC8  FC20F890             fmr f1,f31
+  082A8EFCC  3860001F             li r3,0x1f
+  082A8EFD0  4800B2F9             bl 0x82a9a2c8
+  082A8EFD4  480001E0             b 0x82a8f1b4
+LAB_82a8efd8:
+  082A8EFD8  7FA4EB78             or r4,r29,r29
+  082A8EFDC  7FE3FB78             or r3,r31,r31
+  082A8EFE0  4800B5B1             bl 0x82a9a590
+  082A8EFE4  FC20F890             fmr f1,f31
+  082A8EFE8  480001CC             b 0x82a8f1b4
+LAB_82a8efec:
+  082A8EFEC  3D608200             lis r11,-0x7e00
+  082A8EFF0  38600008             li r3,0x8
+  082A8EFF4  C80B2638             lfd f0,0x2638(r11)
+  082A8EFF8  FC5F002A             fadd f2,f31,f0
+  082A8EFFC  480001A8             b 0x82a8f1a4
+LAB_82a8f000:
+  082A8F000  3D608200             lis r11,-0x7e00
+  082A8F004  C80B2630             lfd f0,0x2630(r11)
+  082A8F008  FF1F0000             fcmpu cr6,f31,f0
+  082A8F00C  419AFFCC             beq cr6,0x82a8efd8
+  082A8F010  FC20FA10             fabs f1,f31
+  082A8F014  3BC0FFFF             li r30,-0x1
+  082A8F018  FF1F0000             fcmpu cr6,f31,f0
+  082A8F01C  41980008             blt cr6,0x82a8f024
+  082A8F020  3BC00001             li r30,0x1
+LAB_82a8f024:
+  082A8F024  3D608200             lis r11,-0x7e00
+  082A8F028  CBCB2638             lfd f30,0x2638(r11)
+  082A8F02C  3D608225             lis r11,-0x7ddb
+  082A8F030  FF01F000             fcmpu cr6,f1,f30
+  082A8F034  396BD4E8             subi r11,r11,0x2b18
+  082A8F038  409900A0             ble cr6,0x82a8f0d8
+  082A8F03C  C80B0008             lfd f0,0x8(r11)
+  082A8F040  FF010000             fcmpu cr6,f1,f0
+  082A8F044  40990060             ble cr6,0x82a8f0a4
+  082A8F048  C80B0010             lfd f0,0x10(r11)
+  082A8F04C  FF010000             fcmpu cr6,f1,f0
+  082A8F050  40990018             ble cr6,0x82a8f068
+  082A8F054  3D6082C1             lis r11,-0x7d3f
+  082A8F058  38600011             li r3,0x11
+  082A8F05C  C80B4890             lfd f0,0x4890(r11)
+  082A8F060  FC4007F2             fmul f2,f0,f31
+  082A8F064  48000140             b 0x82a8f1a4
+LAB_82a8f068:
+  082A8F068  38810050             addi r4,r1,0x50
+  082A8F06C  48000405             bl 0x82a8f470
+  082A8F070  81610050             lwz r11,0x50(r1)
+  082A8F074  388BFFFF             subi r4,r11,0x1
+  082A8F078  90810050             stw r4,0x50(r1)
+  082A8F07C  2F040400             cmpwi cr6,r4,0x400
+  082A8F080  40990018             ble cr6,0x82a8f098
+  082A8F084  3884FA00             subi r4,r4,0x600
+  082A8F088  48009D51             bl 0x82a98dd8
+  082A8F08C  FC400890             fmr f2,f1
+  082A8F090  38600011             li r3,0x11
+  082A8F094  48000110             b 0x82a8f1a4
+LAB_82a8f098:
+  082A8F098  48009D41             bl 0x82a98dd8
+  082A8F09C  FFC00890             fmr f30,f1
+  082A8F0A0  48000028             b 0x82a8f0c8
+LAB_82a8f0a4:
+  082A8F0A4  38810050             addi r4,r1,0x50
+  082A8F0A8  480003C9             bl 0x82a8f470
+  082A8F0AC  80810050             lwz r4,0x50(r1)
+  082A8F0B0  48009D29             bl 0x82a98dd8
+  082A8F0B4  FDBE0824             fdiv f13,f30,f1
+  082A8F0B8  3D608208             lis r11,-0x7df8
+  082A8F0BC  C80B6838             lfd f0,0x6838(r11)
+  082A8F0C0  FDA16828             fsub f13,f1,f13
+  082A8F0C4  FFCD0032             fmul f30,f13,f0
+LAB_82a8f0c8:
+  082A8F0C8  2F1E0000             cmpwi cr6,r30,0x0
+  082A8F0CC  409800B4             bge cr6,0x82a8f180
+  082A8F0D0  FFC0F050             fneg f30,f30
+  082A8F0D4  480000AC             b 0x82a8f180
+LAB_82a8f0d8:
+  082A8F0D8  C80B0000             lfd f0,0x0(r11)
+  082A8F0DC  FF010000             fcmpu cr6,f1,f0
+  082A8F0E0  40980048             bge cr6,0x82a8f128
+  082A8F0E4  DBE10058             stfd f31,0x58(r1)
+  082A8F0E8  A1610058             lhz r11,0x58(r1)
+  082A8F0EC  FFC0F890             fmr f30,f31
+  082A8F0F0  556B0477             rlwinm. r11,r11,0x0,0x11,0x1b
+  082A8F0F4  4082008C             bne 0x82a8f180
+  082A8F0F8  81610058             lwz r11,0x58(r1)
+  082A8F0FC  556B033F             rlwinm. r11,r11,0x0,0xc,0x1f
+  082A8F100  40820010             bne 0x82a8f110
+  082A8F104  8161005C             lwz r11,0x5c(r1)
+  082A8F108  2B0B0000             cmplwi cr6,r11,0x0
+  082A8F10C  419A0074             beq cr6,0x82a8f180
+LAB_82a8f110:
+  082A8F110  38800600             li r4,0x600
+  082A8F114  FC20F890             fmr f1,f31
+  082A8F118  48009D01             bl 0x82a98e18
+  082A8F11C  38600012             li r3,0x12
+  082A8F120  FC400890             fmr f2,f1
+  082A8F124  48000080             b 0x82a8f1a4
+LAB_82a8f128:
+  082A8F128  FCFF07F2             fmul f7,f31,f31
+  082A8F12C  3D408225             lis r10,-0x7ddb
+  082A8F130  3D208225             lis r9,-0x7ddb
+  082A8F134  C9AB0028             lfd f13,0x28(r11)
+  082A8F138  3D008225             lis r8,-0x7ddb
+  082A8F13C  C94B0040             lfd f10,0x40(r11)
+  082A8F140  3D608225             lis r11,-0x7ddb
+  082A8F144  3CE08225             lis r7,-0x7ddb
+  082A8F148  C80AD558             lfd f0,-0x2aa8(r10)
+  082A8F14C  C989D550             lfd f12,-0x2ab0(r9)
+  082A8F150  C968D548             lfd f11,-0x2ab8(r8)
+  082A8F154  C92BD540             lfd f9,-0x2ac0(r11)
+  082A8F158  C907D538             lfd f8,-0x2ac8(r7)
+  082A8F15C  FC07683C             fnmsub f0,f7,f0,f13
+  082A8F160  FDA76028             fsub f13,f7,f12
+  082A8F164  FC0059F8             fmsub f0,f0,f7,f11
+  082A8F168  FDAD51FA             fmadd f13,f13,f7,f10
+  082A8F16C  FC0049F8             fmsub f0,f0,f7,f9
+  082A8F170  FDAD41F8             fmsub f13,f13,f7,f8
+  082A8F174  FC006824             fdiv f0,f0,f13
+  082A8F178  FC00F1FA             fmadd f0,f0,f7,f30
+  082A8F17C  FFC007F2             fmul f30,f0,f31
+LAB_82a8f180:
+  082A8F180  57EB0739             rlwinm. r11,r31,0x0,0x1c,0x1c
+  082A8F184  41820018             beq 0x82a8f19c
+  082A8F188  7FA4EB78             or r4,r29,r29
+  082A8F18C  7FE3FB78             or r3,r31,r31
+  082A8F190  4800B401             bl 0x82a9a590
+  082A8F194  FC20F090             fmr f1,f30
+  082A8F198  4800001C             b 0x82a8f1b4
+LAB_82a8f19c:
+  082A8F19C  FC40F090             fmr f2,f30
+  082A8F1A0  38600010             li r3,0x10
+LAB_82a8f1a4:
+  082A8F1A4  7FE7FB78             or r7,r31,r31
+  082A8F1A8  FC20F890             fmr f1,f31
+  082A8F1AC  3880001F             li r4,0x1f
+  082A8F1B0  4800B221             bl 0x82a9a3d0
+LAB_82a8f1b4:
+  082A8F1B4  38210090             addi r1,r1,0x90
+  082A8F1B8  CBC1FFD0             lfd f30,-0x30(r1)
+  082A8F1BC  CBE1FFD8             lfd f31,-0x28(r1)
+  082A8F1C0  4BFFDE6C             b 0x82a8d02c
 
 ; 082A8F1C8  cosh  (<external>/bt/278379/vctools/crt/src/fpw32/tran/sincosh.c:168)
   082A8F1C8  7D8802A6             mfspr r12,LR

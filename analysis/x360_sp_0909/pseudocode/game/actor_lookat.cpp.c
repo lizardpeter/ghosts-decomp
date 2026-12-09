@@ -6,7 +6,6 @@ void Actor_ClearLookAtEntity(int *param_1)
 
 {
   if (param_1 == (int *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8206ae48,0x1a,0,0xffffffff82000bdc,0xffffffff82002ad4);
   }
   *(undefined4 *)(*param_1 + 0x5c) = 0x7ff;
@@ -35,11 +34,32 @@ void Actor_InitLookAt(int param_1)
 
 // 082532A88  Actor_SetLookAtAnimNodes  (game/actor_lookat.cpp:54)
 
-void Actor_SetLookAtAnimNodes(void)
+void Actor_SetLookAtAnimNodes
+               (undefined8 param_1,undefined2 param_2,undefined2 param_3,undefined2 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  undefined4 uVar1;
+  undefined4 *puVar4;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  double dVar5;
+  
+  puVar4 = (undefined4 *)FUN_82a8cfd8();
+  uVar2 = G_GetActorAnimTree();
+  *(undefined2 *)(puVar4 + 0x43c) = param_2;
+  *(undefined2 *)((int)puVar4 + 0x10f2) = param_3;
+  *(undefined2 *)(puVar4 + 0x43d) = param_4;
+  uVar3 = Com_GetServerDObjForEnt(*puVar4);
+  dVar5 = 0.0;
+  XAnimClearTreeGoalWeights(0,uVar2,*(undefined2 *)((int)puVar4 + 0x10f2));
+  XAnimClearTreeGoalWeights(dVar5,uVar2,*(undefined2 *)(puVar4 + 0x43d));
+  XAnimSetCompleteGoalWeight(0x3ff0000000000000,dVar5,uVar3,*(undefined2 *)(puVar4 + 0x43c));
+  puVar4[0x43f] = (float)dVar5;
+  puVar4[0x440] = (float)dVar5;
+  uVar1 = DAT_83828770;
+  *(undefined1 *)((int)puVar4 + 0x10f7) = 1;
+  puVar4[0x43e] = uVar1;
+  return;
 }
 
 
@@ -60,6 +80,50 @@ void Actor_SetLookAt(double param_1,int param_2,undefined4 *param_3)
   }
   *(undefined4 *)(param_2 + 0x10e4) = 0x41a00000;
   return;
+}
+
+
+// 082532B50  Actor_CurrentLookAtAnimYawMax  (game/actor_lookat.cpp:101)
+
+double Actor_CurrentLookAtAnimYawMax(int param_1)
+
+{
+  uint uVar1;
+  double dVar2;
+  
+  uVar1 = *(int *)(param_1 + 0x10f8) - DAT_83828770;
+  dVar2 = -(double)(*(float *)(param_1 + 0x10fc) *
+                    (float)(longlong)(int)(-((int)uVar1 >> 0x1f) - 1U & uVar1) -
+                   *(float *)(param_1 + 0x10e8));
+  if (dVar2 < 0.0) {
+    return 0.0;
+  }
+  if (180.0 < dVar2) {
+    return 180.0;
+  }
+  return dVar2;
+}
+
+
+// 082532BB8  Actor_CurrentLookAtYawMax  (game/actor_lookat.cpp:125)
+
+double Actor_CurrentLookAtYawMax(int param_1)
+
+{
+  uint uVar1;
+  double dVar2;
+  
+  uVar1 = *(int *)(param_1 + 0x10f8) - DAT_83828770;
+  dVar2 = -(double)(*(float *)(param_1 + 0x1100) *
+                    (float)(longlong)(int)(-((int)uVar1 >> 0x1f) - 1U & uVar1) -
+                   *(float *)(param_1 + 0x10ec));
+  if (dVar2 < 0.0) {
+    return 0.0;
+  }
+  if (180.0 < dVar2) {
+    return 180.0;
+  }
+  return dVar2;
 }
 
 
@@ -140,7 +204,168 @@ void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)
 void Actor_UpdateLookAt(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  float fVar1;
+  undefined2 uVar2;
+  bool bVar3;
+  int *piVar6;
+  ulonglong uVar4;
+  undefined8 uVar5;
+  double dVar7;
+  double dVar8;
+  double dVar9;
+  double dVar10;
+  double dVar11;
+  double dVar12;
+  double dVar13;
+  double dVar14;
+  double dVar15;
+  float local_70;
+  float local_6c;
+  float local_68;
+  float local_60;
+  float local_5c;
+  float local_58;
+  undefined1 auStack_50 [4];
+  float local_4c;
+  
   FUN_82a8cfdc();
+  piVar6 = (int *)FUN_82a8d438();
+  bVar3 = false;
+  if ((*(char *)((int)piVar6 + 0x10f7) == '\0') ||
+     ((((dVar11 = 0.0, *(char *)((int)piVar6 + 0x10f6) == '\0' || ((float)piVar6[0x43a] == 0.0)) ||
+       ((float)piVar6[0x43b] == 0.0)) && ((float)piVar6[0x437] == 0.0)))) goto LAB_82533248;
+  dVar8 = (double)Actor_CurrentLookAtYawMax(piVar6);
+  Sentient_GetEyePosition(piVar6[1],&local_70);
+  local_60 = (float)piVar6[0x434] - local_70;
+  local_5c = (float)piVar6[0x435] - local_6c;
+  local_58 = (float)piVar6[0x436] - local_68;
+  vectoangles(&local_60,auStack_50);
+  dVar15 = dVar11;
+  if (((*(char *)((int)piVar6 + 0x10f6) != '\0') && ((double)(float)piVar6[0x43a] != dVar11)) &&
+     ((double)(float)piVar6[0x43b] != dVar11)) {
+    dVar9 = (double)AngleSubtract((double)*(float *)(*piVar6 + 0xfc),(double)local_4c);
+    dVar11 = -dVar8;
+    if ((dVar11 <= dVar9) && (dVar11 = dVar9, dVar8 < dVar9)) {
+      dVar11 = dVar8;
+    }
+  }
+  dVar8 = (double)(float)piVar6[0x437];
+  dVar9 = (double)(float)(dVar11 - dVar8);
+  dVar12 = 1.0;
+  dVar14 = 0.5;
+  dVar13 = -1.0;
+  if (ABS(dVar9) < 1.0) {
+LAB_82533094:
+    piVar6[0x437] = (int)(float)dVar11;
+    piVar6[0x438] = (int)(float)dVar15;
+  }
+  else {
+    fVar1 = (float)piVar6[0x438];
+    if (dVar11 < dVar15) {
+LAB_82532f70:
+      fVar1 = fVar1 * -1.0;
+      bVar3 = true;
+      dVar11 = (double)(float)(dVar11 * -1.0);
+      dVar9 = (double)(float)(dVar9 * -1.0);
+LAB_82532f80:
+      if (dVar15 <= dVar9) goto LAB_82532fe8;
+      if (dVar9 < (double)(fVar1 * -0.1)) {
+        dVar10 = -(double)((float)piVar6[0x439] * 0.05 - fVar1);
+      }
+      else {
+        dVar7 = (double)(fVar1 * 1.5);
+        dVar10 = -10.0;
+        if ((dVar7 <= -10.0) &&
+           (dVar10 = dVar7, dVar9 < (double)(float)(dVar7 * -0.10000000149011612))) {
+          dVar10 = (double)(float)(dVar9 * -10.0 - 0.10000000149011612);
+        }
+      }
+    }
+    else {
+      if (dVar11 != dVar15) goto LAB_82532f80;
+      if (dVar9 < dVar15) goto LAB_82532f70;
+LAB_82532fe8:
+      if ((double)(fVar1 * 0.1) < dVar9) {
+        dVar10 = (double)((float)piVar6[0x439] * 0.05 + fVar1);
+      }
+      else {
+        dVar7 = -(double)(fVar1 * 0.5 - fVar1);
+        dVar10 = 10.0;
+        if ((10.0 <= dVar7) &&
+           (dVar10 = dVar7, (double)(float)(dVar7 * 0.10000000149011612) < dVar9)) {
+          dVar10 = (double)(float)(dVar9 * 10.0 + 0.10000000149011612);
+        }
+      }
+    }
+    if ((double)((float)piVar6[0x439] * 0.22) < dVar10) {
+      dVar10 = (double)((float)piVar6[0x439] * 0.22);
+    }
+    if (bVar3) {
+      dVar10 = (double)(float)(dVar10 * -1.0);
+      dVar11 = (double)(float)(dVar11 * -1.0);
+    }
+    piVar6[0x438] = (int)(float)dVar10;
+    if (dVar11 <= dVar8) {
+      fVar1 = (float)(dVar10 * 0.05000000074505806 + (double)(float)piVar6[0x437]);
+      piVar6[0x437] = (int)fVar1;
+      if ((double)fVar1 <= dVar11) goto LAB_82533094;
+    }
+    else {
+      fVar1 = (float)(dVar10 * 0.05000000074505806 + dVar8);
+      piVar6[0x437] = (int)fVar1;
+      if (dVar11 <= (double)fVar1) goto LAB_82533094;
+    }
+  }
+  uVar4 = G_GetEntAnimTree(*piVar6);
+  if ((uVar4 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8206ae48,0x14a,0,0xffffffff82000bdc,0xffffffff8203c1fc);
+  }
+  dVar11 = (double)Actor_CurrentLookAtAnimYawMax(piVar6);
+  dVar8 = (double)(float)((double)(float)((double)(float)piVar6[0x437] / dVar11) * dVar14);
+  dVar11 = dVar12;
+  if ((dVar8 <= dVar12) && (dVar11 = dVar8, dVar8 < dVar13)) {
+    dVar11 = dVar13;
+  }
+  uVar5 = Com_GetServerDObjForEnt(*piVar6);
+  if (dVar11 <= dVar15) {
+    dVar11 = (double)(float)(dVar11 * dVar13);
+    dVar8 = (double)XAnimGetWeight(uVar4,*(undefined2 *)((int)piVar6 + 0x10f2));
+    dVar9 = 0.07500000298023224;
+    if (dVar11 != dVar8) {
+      XAnimSetCompleteGoalWeight
+                (dVar11,(double)(0.075 / ABS((float)(dVar11 - dVar8))),dVar12,uVar5,
+                 *(undefined2 *)((int)piVar6 + 0x10f2));
+    }
+    dVar8 = (double)XAnimGetWeight(uVar4,*(undefined2 *)(piVar6 + 0x43d));
+    if (dVar8 != dVar15) {
+      uVar2 = *(undefined2 *)(piVar6 + 0x43d);
+      goto LAB_825331e4;
+    }
+  }
+  else {
+    dVar8 = (double)XAnimGetWeight(uVar4,*(undefined2 *)(piVar6 + 0x43d));
+    dVar9 = 0.07500000298023224;
+    if (dVar11 != dVar8) {
+      XAnimSetCompleteGoalWeight
+                (dVar11,(double)(0.075 / ABS((float)(dVar11 - dVar8))),dVar12,uVar5,
+                 *(undefined2 *)(piVar6 + 0x43d));
+    }
+    dVar8 = (double)XAnimGetWeight(uVar4,*(undefined2 *)((int)piVar6 + 0x10f2));
+    if (dVar8 != dVar15) {
+      uVar2 = *(undefined2 *)((int)piVar6 + 0x10f2);
+LAB_825331e4:
+      XAnimSetCompleteGoalWeight(dVar15,(double)(float)(dVar9 / dVar8),dVar12,uVar5,uVar2);
+    }
+  }
+  dVar15 = (double)(float)(dVar12 - dVar11);
+  dVar11 = (double)XAnimGetWeight(uVar4,*(undefined2 *)(piVar6 + 0x43c));
+  if (dVar15 != dVar11) {
+    XAnimSetCompleteGoalWeight
+              (dVar15,(double)(float)(dVar9 / ABS((double)(float)(dVar15 - dVar11))),dVar12,uVar5,
+               *(undefined2 *)(piVar6 + 0x43c));
+  }
+LAB_82533248:
+  FUN_82a8d484();
+  return;
 }
 

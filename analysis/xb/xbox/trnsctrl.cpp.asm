@@ -81,6 +81,58 @@ LAB_82a975d8:
 ; 082A975F8  __FrameUnwindToEmptyState  (<external>/bt/278379/vctools/crt/xb/xbox/trnsctrl.cpp:146)
   082A975F8  7D8802A6             mfspr r12,LR
   082A975FC  4BFF59E1             bl 0x82a8cfdc
+  082A97600  9421FF90             stwu r1,-0x70(r1)
+  082A97604  8165000C             lwz r11,0xc(r5)
+  082A97608  7C9E2378             or r30,r4,r4
+  082A9760C  7CBF2B78             or r31,r5,r5
+  082A97610  2B0B0000             cmplwi cr6,r11,0x0
+  082A97614  419A0018             beq cr6,0x82a9762c
+  082A97618  81630004             lwz r11,0x4(r3)
+  082A9761C  2B0B0000             cmplwi cr6,r11,0x0
+  082A97620  419A000C             beq cr6,0x82a9762c
+  082A97624  83AB0004             lwz r29,0x4(r11)
+  082A97628  48000008             b 0x82a97630
+LAB_82a9762c:
+  082A9762C  7C7D1B78             or r29,r3,r3
+LAB_82a97630:
+  082A97630  7FE3FB78             or r3,r31,r31
+  082A97634  809E0000             lwz r4,0x0(r30)
+  082A97638  4800A941             bl 0x82aa1f78
+  082A9763C  815F000C             lwz r10,0xc(r31)
+  082A97640  2B0A0000             cmplwi cr6,r10,0x0
+  082A97644  419A0038             beq cr6,0x82a9767c
+  082A97648  811F0010             lwz r8,0x10(r31)
+  082A9764C  1D2A0014             mulli r9,r10,0x14
+LAB_82a97650:
+  082A97650  7D694214             add r11,r9,r8
+  082A97654  396BFFEC             subi r11,r11,0x14
+  082A97658  80EB0004             lwz r7,0x4(r11)
+  082A9765C  7F033800             cmpw cr6,r3,r7
+  082A97660  40990010             ble cr6,0x82a97670
+  082A97664  80EB0008             lwz r7,0x8(r11)
+  082A97668  7F033800             cmpw cr6,r3,r7
+  082A9766C  40990014             ble cr6,0x82a97680
+LAB_82a97670:
+  082A97670  354AFFFF             subic. r10,r10,0x1
+  082A97674  3929FFEC             subi r9,r9,0x14
+  082A97678  4082FFD8             bne 0x82a97650
+LAB_82a9767c:
+  082A9767C  39600000             li r11,0x0
+LAB_82a97680:
+  082A97680  2B0B0000             cmplwi cr6,r11,0x0
+  082A97684  409A000C             bne cr6,0x82a97690
+  082A97688  38C0FFFF             li r6,-0x1
+  082A9768C  4800000C             b 0x82a97698
+LAB_82a97690:
+  082A97690  816B0004             lwz r11,0x4(r11)
+  082A97694  38CB0001             addi r6,r11,0x1
+LAB_82a97698:
+  082A97698  7FE5FB78             or r5,r31,r31
+  082A9769C  7FC4F378             or r4,r30,r30
+  082A976A0  7FA3EB78             or r3,r29,r29
+  082A976A4  4800AB2D             bl 0x82aa21d0
+  082A976A8  38210070             addi r1,r1,0x70
+  082A976AC  4BFF5980             b 0x82a8d02c
 
 ; 082A976B0  __CxxFrameHandler  (<external>/bt/278379/vctools/crt/xb/xbox/trnsctrl.cpp:180)
   082A976B0  81660004             lwz r11,0x4(r6)
@@ -133,6 +185,34 @@ LAB_82a976d8:
 ; 082A97768  _CallSETranslator  (<external>/bt/278379/vctools/crt/xb/xbox/trnsctrl.cpp:222)
   082A97768  7D8802A6             mfspr r12,LR
   082A9776C  4BFF5871             bl 0x82a8cfdc
+  082A97770  3BE1FF80             subi r31,r1,0x80
+  082A97774  9421FF80             stwu r1,-0x80(r1)
+  082A97778  7C7E1B78             or r30,r3,r3
+  082A9777C  907F0094             stw r3,0x94(r31)
+  082A97780  90BF00A4             stw r5,0xa4(r31)
+  082A97784  3BA00000             li r29,0x0
+  082A97788  909F009C             stw r4,0x9c(r31)
+  082A9778C  90DF00AC             stw r6,0xac(r31)
+  082A97790  90FF00B4             stw r7,0xb4(r31)
+  082A97794  93BF0050             stw r29,0x50(r31)
+  082A97798  907F0058             stw r3,0x58(r31)
+  082A9779C  90BF005C             stw r5,0x5c(r31)
+  082A977A0  7D084378             or r8,r8,r8
+  082A977A4  7D084378             or r8,r8,r8
+  082A977A8  4BFFF781             bl 0x82a96f28
+  082A977AC  7C6B1B78             or r11,r3,r3
+  082A977B0  389F0058             addi r4,r31,0x58
+  082A977B4  807E0000             lwz r3,0x0(r30)
+  082A977B8  816B0074             lwz r11,0x74(r11)
+  082A977BC  7D6903A6             mtspr CTR,r11
+  082A977C0  4E800421             bctrl
+  082A977C4  93BF0050             stw r29,0x50(r31)
+  082A977C8  7D084378             or r8,r8,r8
+  082A977CC  7D084378             or r8,r8,r8
+  082A977D0  7D084378             or r8,r8,r8
+  082A977D4  807F0050             lwz r3,0x50(r31)
+  082A977D8  383F0080             addi r1,r31,0x80
+  082A977DC  4BFF5850             b 0x82a8d02c
 
 ; 082A97828  _GetRangeOfTrysToCheck  (<external>/bt/278379/vctools/crt/xb/xbox/trnsctrl.cpp:269)
   082A97828  7D8802A6             mfspr r12,LR

@@ -5,8 +5,52 @@
 int _stbuf(FILE *_File)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc(_File);
+  char *pcVar1;
+  FILE *_File_00;
+  int iVar2;
+  FILE *pFVar3;
+  void *pvVar4;
+  
+  _File_00 = (FILE *)FUN_82a8cfdc(_File);
+  iVar2 = _fileno(_File_00);
+  iVar2 = xWMA__prvResetLMSPredictor(iVar2);
+  if (iVar2 == 0) {
+    return 0;
+  }
+  pFVar3 = __iob_func();
+  if (_File_00 == pFVar3 + 1) {
+    iVar2 = 0;
+  }
+  else {
+    pFVar3 = __iob_func();
+    if (_File_00 != pFVar3 + 2) {
+      return 0;
+    }
+    iVar2 = 1;
+  }
+  DAT_84845e14 = DAT_84845e14 + 1;
+  if ((_File_00->_flag & 0x10cU) != 0) {
+    return 0;
+  }
+  if ((&DAT_84845f64)[iVar2] == 0) {
+    pvVar4 = malloc(0x1000);
+    (&DAT_84845f64)[iVar2] = pvVar4;
+    if (pvVar4 == (void *)0x0) {
+      _File_00->_bufsiz = 2;
+      _File_00->_base = (char *)&_File_00->_charbuf;
+      _File_00->_ptr = (char *)&_File_00->_charbuf;
+      _File_00->_cnt = 2;
+      goto LAB_82a9a8c4;
+    }
+  }
+  pcVar1 = (char *)(&DAT_84845f64)[iVar2];
+  _File_00->_bufsiz = 0x1000;
+  _File_00->_cnt = 0x1000;
+  _File_00->_base = pcVar1;
+  _File_00->_ptr = pcVar1;
+LAB_82a9a8c4:
+  _File_00->_flag = _File_00->_flag | 0x1102;
+  return 1;
 }
 
 

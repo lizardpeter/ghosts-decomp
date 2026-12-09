@@ -38,13 +38,145 @@
   082AC0B88  EBE1FFF0             ld r31,-0x10(r1)
   082AC0B8C  4E800020             blr
 
+; 082A27F78  LEAPFX::CAudioClip::CAudioClip  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/effects/clipper.cpp:49)
+  082A27F78  7D8802A6             mfspr r12,LR
+  082A27F7C  9181FFF8             stw r12,-0x8(r1)
+  082A27F80  FBE1FFF0             std r31,-0x10(r1)
+  082A27F84  9421FFA0             stwu r1,-0x60(r1)
+  082A27F88  3D6082C1             lis r11,-0x7d3f
+  082A27F8C  7C7F1B78             or r31,r3,r3
+  082A27F90  388B25F0             addi r4,r11,0x25f0
+  082A27F94  4BFF0AC5             bl 0x82a18a58
+  082A27F98  3D408222             lis r10,-0x7dde
+  082A27F9C  39600000             li r11,0x0
+  082A27FA0  394A1EBC             addi r10,r10,0x1ebc
+  082A27FA4  917F0020             stw r11,0x20(r31)
+  082A27FA8  3D208484             lis r9,-0x7b7c
+  082A27FAC  915F0000             stw r10,0x0(r31)
+  082A27FB0  917F0024             stw r11,0x24(r31)
+  082A27FB4  38699630             subi r3,r9,0x69d0
+  082A27FB8  917F0028             stw r11,0x28(r31)
+  082A27FBC  4BFEBFFD             bl 0x82a13fb8
+  082A27FC0  7FE3FB78             or r3,r31,r31
+  082A27FC4  38210060             addi r1,r1,0x60
+  082A27FC8  8181FFF8             lwz r12,-0x8(r1)
+  082A27FCC  7D8803A6             mtspr LR,r12
+  082A27FD0  EBE1FFF0             ld r31,-0x10(r1)
+  082A27FD4  4E800020             blr
+
 ; 082A27FD8  LEAPFX::CAudioClip::LockForProcess  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/effects/clipper.cpp:122)
   082A27FD8  7D8802A6             mfspr r12,LR
   082A27FDC  48064FF5             bl 0x82a8cfd0
+  082A27FE0  9421FF70             stwu r1,-0x90(r1)
+  082A27FE4  39600000             li r11,0x0
+  082A27FE8  38C00001             li r6,0x1
+  082A27FEC  91630020             stw r11,0x20(r3)
+  082A27FF0  38800001             li r4,0x1
+  082A27FF4  81670000             lwz r11,0x0(r7)
+  082A27FF8  7C7F1B78             or r31,r3,r3
+  082A27FFC  7CBD2B78             or r29,r5,r5
+  082A28000  7CFE3B78             or r30,r7,r7
+  082A28004  A38B000E             lhz r28,0xe(r11)
+  082A28008  7F9BE378             or r27,r28,r28
+  082A2800C  4BFF070D             bl 0x82a18718
+  082A28010  7C7A1B79             or. r26,r3,r3
+  082A28014  418000B4             blt 0x82a280c8
+  082A28018  817D0000             lwz r11,0x0(r29)
+  082A2801C  A16B0002             lhz r11,0x2(r11)
+  082A28020  917F0028             stw r11,0x28(r31)
+  082A28024  817E0000             lwz r11,0x0(r30)
+  082A28028  A14B0000             lhz r10,0x0(r11)
+  082A2802C  2B0AFFFE             cmplwi cr6,r10,0xfffe
+  082A28030  409A0008             bne cr6,0x82a28038
+  082A28034  A36B0012             lhz r27,0x12(r11)
+LAB_82a28038:
+  082A28038  480181F9             bl 0x82a40230
+  082A2803C  907F0024             stw r3,0x24(r31)
+  082A28040  807E0000             lwz r3,0x0(r30)
+  082A28044  4BFF6A4D             bl 0x82a1ea90
+  082A28048  546B043E             rlwinm r11,r3,0x0,0x10,0x1f
+  082A2804C  2B0B0001             cmplwi cr6,r11,0x1
+  082A28050  409A006C             bne cr6,0x82a280bc
+  082A28054  2B1C0020             cmplwi cr6,r28,0x20
+  082A28058  409A002C             bne cr6,0x82a28084
+  082A2805C  2B1B0020             cmplwi cr6,r27,0x20
+  082A28060  409A000C             bne cr6,0x82a2806c
+  082A28064  38600006             li r3,0x6
+  082A28068  48000058             b 0x82a280c0
+LAB_82a2806c:
+  082A2806C  2B1B0018             cmplwi cr6,r27,0x18
+  082A28070  409A000C             bne cr6,0x82a2807c
+  082A28074  38600005             li r3,0x5
+  082A28078  48000048             b 0x82a280c0
+LAB_82a2807c:
+  082A2807C  38600003             li r3,0x3
+  082A28080  48000040             b 0x82a280c0
+LAB_82a28084:
+  082A28084  2B1C0018             cmplwi cr6,r28,0x18
+  082A28088  409A001C             bne cr6,0x82a280a4
+  082A2808C  2B1B0018             cmplwi cr6,r27,0x18
+  082A28090  409A000C             bne cr6,0x82a2809c
+  082A28094  38600004             li r3,0x4
+  082A28098  48000028             b 0x82a280c0
+LAB_82a2809c:
+  082A2809C  38600002             li r3,0x2
+  082A280A0  48000020             b 0x82a280c0
+LAB_82a280a4:
+  082A280A4  2B1C0010             cmplwi cr6,r28,0x10
+  082A280A8  409A000C             bne cr6,0x82a280b4
+  082A280AC  38600001             li r3,0x1
+  082A280B0  48000010             b 0x82a280c0
+LAB_82a280b4:
+  082A280B4  38600000             li r3,0x0
+  082A280B8  48000008             b 0x82a280c0
+LAB_82a280bc:
+  082A280BC  38600007             li r3,0x7
+LAB_82a280c0:
+  082A280C0  480180E9             bl 0x82a401a8
+  082A280C4  907F0020             stw r3,0x20(r31)
+LAB_82a280c8:
+  082A280C8  7F43D378             or r3,r26,r26
+  082A280CC  38210090             addi r1,r1,0x90
+  082A280D0  48064F50             b 0x82a8d020
 
 ; 082A280D8  LEAPFX::CAudioClip::Process  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/effects/clipper.cpp:219)
   082A280D8  7D8802A6             mfspr r12,LR
   082A280DC  48064EF5             bl 0x82a8cfd0
+  082A280E0  9421FF70             stwu r1,-0x90(r1)
+  082A280E4  81650004             lwz r11,0x4(r5)
+  082A280E8  7C7E1B78             or r30,r3,r3
+  082A280EC  7CBF2B78             or r31,r5,r5
+  082A280F0  7CFD3B78             or r29,r7,r7
+  082A280F4  2F0B0001             cmpwi cr6,r11,0x1
+  082A280F8  409A0058             bne cr6,0x82a28150
+  082A280FC  81630024             lwz r11,0x24(r3)
+  082A28100  38800001             li r4,0x1
+  082A28104  3860FFFF             li r3,-0x1
+  082A28108  83850000             lwz r28,0x0(r5)
+  082A2810C  83670000             lwz r27,0x0(r7)
+  082A28110  7D6903A6             mtspr CTR,r11
+  082A28114  4E800421             bctrl
+  082A28118  817E0020             lwz r11,0x20(r30)
+  082A2811C  7C7A1B78             or r26,r3,r3
+  082A28120  815F0008             lwz r10,0x8(r31)
+  082A28124  7F84E378             or r4,r28,r28
+  082A28128  813E0028             lwz r9,0x28(r30)
+  082A2812C  7F63DB78             or r3,r27,r27
+  082A28130  7CAA49D6             mullw r5,r10,r9
+  082A28134  7D6903A6             mtspr CTR,r11
+  082A28138  4E800421             bctrl
+  082A2813C  817E0024             lwz r11,0x24(r30)
+  082A28140  7D6903A6             mtspr CTR,r11
+  082A28144  38800001             li r4,0x1
+  082A28148  7F43D378             or r3,r26,r26
+  082A2814C  4E800421             bctrl
+LAB_82a28150:
+  082A28150  817F0008             lwz r11,0x8(r31)
+  082A28154  917D0008             stw r11,0x8(r29)
+  082A28158  817F0004             lwz r11,0x4(r31)
+  082A2815C  917D0004             stw r11,0x4(r29)
+  082A28160  38210090             addi r1,r1,0x90
+  082A28164  48064EBC             b 0x82a8d020
 
 ; 082A28168  LEAPFX::CAudioClip::`scalar_deleting_destructor'  (line unknown)
   082A28168  7D8802A6             mfspr r12,LR

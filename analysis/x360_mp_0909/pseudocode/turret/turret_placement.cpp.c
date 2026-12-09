@@ -25,13 +25,251 @@ void Turret_PlaceSentry_RegisterDvars(void)
 }
 
 
-// 082A18F40  Turret_PlaceSentry_UpdateFooting  (turret/turret_placement.cpp:122)
+// 082A18EB0  Turret_PlaceSentry_Trace  (turret/turret_placement.cpp:85)
 
-void Turret_PlaceSentry_UpdateFooting(void)
+void Turret_PlaceSentry_Trace
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5,undefined8 param_6,undefined8 param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr();
+  uint uVar1;
+  
+  uVar1 = FUN_82c7e51c();
+  if (1 < uVar1) {
+    MyAssertHandler(0xffffffff8222d8d0,0x56,0,0xffffffff8222d928,uVar1,2);
+  }
+  (*(code *)(&PTR_CG_TraceCapsule_82e044e8)[uVar1])(param_2,param_3,param_4,param_5,param_6,param_7)
+  ;
+  return;
+}
+
+
+// 082A18F40  Turret_PlaceSentry_UpdateFooting  (turret/turret_placement.cpp:122)
+
+void Turret_PlaceSentry_UpdateFooting
+               (undefined8 param_1,undefined4 param_2,ulonglong param_3,ulonglong param_4,
+               ulonglong param_5)
+
+{
+  char cVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  float fVar5;
+  float fVar6;
+  float fVar7;
+  float fVar8;
+  float fVar9;
+  float fVar10;
+  undefined4 *puVar11;
+  int iVar12;
+  int iVar13;
+  uint uVar14;
+  short sVar15;
+  float *pfVar16;
+  float *pfVar17;
+  longlong lVar18;
+  ulonglong uVar19;
+  float *pfVar20;
+  float *pfVar21;
+  uint uVar22;
+  longlong lVar23;
+  float *pfVar24;
+  float *pfVar25;
+  double dVar26;
+  double dVar27;
+  double dVar28;
+  undefined4 local_130;
+  char *local_12c;
+  undefined4 *local_128;
+  undefined4 *local_124;
+  float local_120;
+  float local_11c;
+  float local_118;
+  float fStack_114;
+  float local_110;
+  float local_10c;
+  float local_108;
+  float local_104;
+  float local_100;
+  float local_fc;
+  float local_f8;
+  float local_f4;
+  float local_f0;
+  float local_ec;
+  float local_e0;
+  float local_dc;
+  float local_d8;
+  float local_d4;
+  float local_d0;
+  float local_cc;
+  float local_c8;
+  float local_c4;
+  float local_c0;
+  float local_bc;
+  float local_b8;
+  float local_b4;
+  
+  uVar14 = __savegprlr();
+  local_12c = 
+  "E:\\Jenkins\\workspace\\iw6_validate_code\\iw6\\code_source\\src\\turret\\turret_placement.cpp";
+  if ((param_3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8222d8d0,0x85,0,0xffffffff82000c0c,0xffffffff82009c94);
+  }
+  if ((param_4 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8222d8d0,0x86,0,0xffffffff82000c0c,0xffffffff82224b68);
+  }
+  if ((param_5 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8222d8d0,0x87,0,0xffffffff82000c0c,0xffffffff8222dac0);
+  }
+  pfVar16 = (float *)param_4;
+  local_130 = *pfVar16;
+  if (((((uint)local_130 & 0x7f800000) == 0x7f800000) ||
+      (local_130 = pfVar16[1], ((uint)local_130 & 0x7f800000) == 0x7f800000)) ||
+     (local_130 = pfVar16[2], ((uint)local_130 & 0x7f800000) == 0x7f800000)) {
+    MyAssertHandler(0xffffffff8222d8d0,0x88,0,0xffffffff82000c0c,0xffffffff8222da70);
+  }
+  pfVar17 = (float *)param_5;
+  local_130 = *pfVar17;
+  if (((((uint)local_130 & 0x7f800000) == 0x7f800000) ||
+      (local_130 = pfVar17[1], ((uint)local_130 & 0x7f800000) == 0x7f800000)) ||
+     (local_130 = pfVar17[2], ((uint)local_130 & 0x7f800000) == 0x7f800000)) {
+    MyAssertHandler(0xffffffff8222d8d0,0x89,0,0xffffffff82000c0c,0xffffffff8222da18);
+  }
+  local_130 = pfVar17[3];
+  lVar18 = param_5 + 0xc;
+  if (((((uint)local_130 & 0x7f800000) == 0x7f800000) ||
+      (local_130 = pfVar17[4], ((uint)local_130 & 0x7f800000) == 0x7f800000)) ||
+     (local_130 = pfVar17[5], ((uint)local_130 & 0x7f800000) == 0x7f800000)) {
+    MyAssertHandler(0xffffffff8222d8d0,0x8a,0,0xffffffff82000c0c,0xffffffff8222d9c0);
+  }
+  local_130 = pfVar17[6];
+  lVar23 = param_5 + 0x18;
+  if (((((uint)local_130 & 0x7f800000) == 0x7f800000) ||
+      (local_130 = pfVar17[7], ((uint)local_130 & 0x7f800000) == 0x7f800000)) ||
+     (local_130 = pfVar17[8], ((uint)local_130 & 0x7f800000) == 0x7f800000)) {
+    MyAssertHandler(0xffffffff8222d8d0,0x8b,0,0xffffffff82000c0c,0xffffffff8222d968);
+  }
+  fVar2 = *pfVar17;
+  fVar3 = pfVar17[1];
+  fVar4 = pfVar17[2];
+  pfVar21 = &fStack_114;
+  pfVar24 = (float *)lVar23;
+  fVar5 = *pfVar24;
+  fVar6 = *(float *)(DAT_84962524 + 0x10);
+  uVar19 = 0;
+  fVar7 = *(float *)(DAT_84962524 + 0x14);
+  uVar22 = 0;
+  fVar8 = pfVar17[7];
+  pfVar25 = &local_e0;
+  fVar9 = pfVar17[8];
+  fVar10 = *(float *)(DAT_84962524 + 0x18);
+  local_e0 = fVar5 * fVar10 + *(float *)lVar18 * fVar7 + fVar2 * fVar6 + *pfVar16;
+  local_dc = fVar8 * fVar10 + pfVar17[4] * fVar7 + fVar3 * fVar6 + pfVar16[1];
+  local_d8 = fVar9 * fVar10 + pfVar17[5] * fVar7 + fVar4 * fVar6 + pfVar16[2];
+  fVar6 = *(float *)(DAT_84962524 + 0x10) * -2.0;
+  local_d4 = fVar2 * fVar6 + local_e0;
+  local_d0 = fVar3 * fVar6 + local_dc;
+  local_cc = fVar4 * fVar6 + local_d8;
+  fVar6 = *(float *)(DAT_84962524 + 0x14) * -2.0;
+  local_c8 = *(float *)lVar18 * fVar6 + local_d4;
+  local_c4 = pfVar17[4] * fVar6 + local_d0;
+  local_c0 = pfVar17[5] * fVar6 + local_cc;
+  fVar6 = *(float *)(DAT_84962524 + 0x10) * 2.0;
+  dVar27 = 0.0;
+  local_bc = fVar2 * fVar6 + local_c8;
+  local_b8 = fVar3 * fVar6 + local_c4;
+  local_b4 = fVar4 * fVar6 + local_c0;
+  dVar28 = -1.0;
+  local_128 = &DAT_82207de0;
+  local_124 = &DAT_82207dd0;
+  do {
+    pfVar20 = pfVar25 + 2;
+    fVar2 = (float)((double)*(float *)(DAT_84962520 + 0x10) * dVar28);
+    local_120 = fVar5 * fVar2 + *pfVar25;
+    local_11c = fVar8 * fVar2 + pfVar25[1];
+    local_118 = fVar9 * fVar2 + pfVar25[2];
+    if (1 < uVar14) {
+      MyAssertHandler(local_12c,0x56,0,0xffffffff8222d928,uVar14,2);
+    }
+    (*(code *)(&PTR_CG_TraceCapsule_82e044e8)[uVar14])
+              (param_3,pfVar25,&local_120,0xffffffff821f627c,param_2,0x2814011);
+    if ((((float *)param_3)[6] == 0.0) ||
+       (sVar15 = Trace_GetGlassHitId(param_3), iVar13 = DAT_84962528, iVar12 = DAT_84962524,
+       sVar15 != 0)) {
+      iVar12 = DAT_84962528;
+      pfVar21[1] = (float)dVar27;
+      uVar19 = uVar19 + 1;
+      cVar1 = *(char *)(iVar12 + 0x10);
+      *(undefined1 *)((int)&local_130 + uVar22) = 0;
+      puVar11 = local_124;
+    }
+    else {
+      fVar2 = *(float *)param_3;
+      fVar3 = *(float *)(DAT_84962520 + 0x10);
+      *(undefined1 *)((int)&local_130 + uVar22) = 1;
+      cVar1 = *(char *)(iVar13 + 0x10);
+      pfVar21[1] = fVar3 * fVar2 - *(float *)(iVar12 + 0x18);
+      puVar11 = local_128;
+    }
+    if (cVar1 != '\0') {
+      G_DebugLine(pfVar25,&local_120,puVar11,0);
+    }
+    pfVar21 = pfVar21 + 1;
+    uVar22 = uVar22 + 1;
+    fVar2 = (float)((double)*pfVar21 * dVar28);
+    fVar5 = *pfVar24;
+    fVar8 = pfVar17[7];
+    fVar9 = pfVar17[8];
+    *pfVar25 = fVar5 * fVar2 + *pfVar25;
+    pfVar25[1] = fVar8 * fVar2 + pfVar25[1];
+    pfVar25 = pfVar25 + 3;
+    *pfVar20 = fVar9 * fVar2 + *pfVar20;
+  } while (uVar22 < 4);
+  fVar2 = local_110;
+  if (local_130._0_1_ == '\0') {
+    fVar2 = local_108;
+  }
+  fVar3 = local_10c;
+  if (local_130._1_1_ == '\0') {
+    fVar3 = local_104;
+  }
+  fVar4 = local_108;
+  if (local_130._2_1_ == '\0') {
+    fVar4 = fVar2;
+  }
+  if ((char)local_130 == '\0') {
+    local_104 = fVar3;
+  }
+  local_100 = local_e0 - local_c8;
+  local_fc = local_dc - local_c4;
+  local_f8 = local_d8 - local_c0;
+  dVar26 = (double)((fVar3 + local_104) * 0.5);
+  dVar27 = (double)((fVar2 + fVar4) * 0.5);
+  local_f4 = local_d4 - local_bc;
+  local_f0 = local_d0 - local_b8;
+  local_ec = local_cc - local_b4;
+  if ((float)(dVar27 - dVar26) < 0.0) {
+    dVar27 = dVar26;
+  }
+  fVar2 = (float)(dVar27 * dVar28);
+  *pfVar16 = fVar5 * fVar2 + *pfVar16;
+  pfVar16[1] = pfVar17[7] * fVar2 + pfVar16[1];
+  pfVar16[2] = fVar2 * pfVar17[8] + pfVar16[2];
+  Vec3Cross(&local_100,&local_f4,&local_110);
+  fVar3 = SQRT(local_110 * local_110 + local_108 * local_108 + local_10c * local_10c);
+  fVar2 = 1.0;
+  if (-fVar3 < 0.0) {
+    fVar2 = fVar3;
+  }
+  fVar2 = 1.0 / fVar2;
+  *pfVar24 = local_110 * fVar2;
+  pfVar17[7] = local_10c * fVar2;
+  pfVar17[8] = local_108 * fVar2;
+  Vec3Cross(lVar23,param_5,lVar18);
+  Vec3Cross(lVar18,lVar23,param_5);
+  __restgprlr(-((ulonglong)(1 < uVar19) - 1));
+  return;
 }
 
 
@@ -50,11 +288,193 @@ void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)
 
 // 082A195E8  Turret_PlaceSentry_Internal  (turret/turret_placement.cpp:217)
 
-void Turret_PlaceSentry_Internal(void)
+undefined8
+Turret_PlaceSentry_Internal
+          (undefined8 param_1,undefined8 param_2,ulonglong param_3,float *param_4,undefined8 param_5
+          ,int param_6,ulonglong param_7,ulonglong param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e508();
+  float fVar1;
+  undefined4 *puVar2;
+  undefined8 uVar3;
+  int iVar4;
+  short sVar6;
+  uint uVar5;
+  float *pfVar7;
+  double extraout_f1;
+  double dVar8;
+  double dVar9;
+  double dVar10;
+  uint *in_stack_00000054;
+  float local_1a0;
+  float local_19c;
+  float local_198;
+  float local_190;
+  float local_18c;
+  float local_188;
+  float local_180;
+  float local_17c;
+  float local_178;
+  float local_170;
+  float local_16c;
+  float local_168;
+  float local_164;
+  float local_160;
+  float local_15c;
+  longlong local_158;
+  float local_150;
+  float local_14c;
+  float local_148;
+  float local_140;
+  float local_13c;
+  float local_138;
+  undefined1 auStack_134 [12];
+  undefined4 local_128;
+  undefined4 local_124;
+  float local_120;
+  undefined4 local_118;
+  undefined4 local_114;
+  undefined4 local_110;
+  float local_100;
+  undefined4 local_fc;
+  undefined4 local_f8;
+  float local_f4;
+  char local_d6;
+  char local_d5;
+  undefined1 auStack_c0 [192];
+  
+  uVar3 = FUN_82c7e508();
+  dVar9 = extraout_f1;
+  if (0xb < (param_3 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff8222d8d0,0xe7,0,0xffffffff8222dac8,param_3,0xc);
+  }
+  if ((param_7 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8222d8d0,0xe8,0,0xffffffff82000c0c,0xffffffff82224b68);
+  }
+  if ((param_8 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8222d8d0,0xe9,0,0xffffffff82000c0c,0xffffffff82009d84);
+  }
+  if (in_stack_00000054 != (uint *)0x0) {
+    *in_stack_00000054 = 0x7ff;
+  }
+  dVar10 = 0.0;
+  puVar2 = (undefined4 *)param_8;
+  puVar2[1] = 0;
+  *puVar2 = 0;
+  puVar2[2] = 0;
+  puVar2[1] = *(undefined4 *)(param_6 + 4);
+  if (dVar9 < 0.0) {
+    dVar9 = (double)*(float *)(DAT_8496251c + 0x10);
+  }
+  local_114 = *(undefined4 *)(param_6 + 4);
+  local_118 = *(undefined4 *)(DAT_84962510 + 0x10);
+  dVar8 = (double)(*(float *)(DAT_84962518 + 0x10) + *(float *)(DAT_84962514 + 0x10));
+  local_110 = 0;
+  AngleVectors(&local_118,&local_180,0,0);
+  local_1a0 = *param_4;
+  local_19c = param_4[1];
+  local_198 = param_4[2];
+  iVar4 = BG_GetStandingViewHeight();
+  local_158 = (longlong)iVar4;
+  local_1a0 = (float)((double)local_180 * dVar8 + (double)local_1a0);
+  local_19c = (float)((double)local_17c * dVar8 + (double)local_19c);
+  local_198 = (float)((double)local_178 * dVar8 + (double)((float)local_158 + local_198));
+  local_190 = local_1a0;
+  local_18c = local_19c;
+  local_188 = local_198;
+  iVar4 = BG_GetStandingViewHeight();
+  local_158 = (longlong)iVar4;
+  local_150 = (float)((double)local_180 * dVar9 + (double)local_1a0);
+  local_14c = (float)((double)local_17c * dVar9 + (double)local_19c);
+  local_148 = local_198;
+  local_170 = (float)dVar10;
+  local_16c = (float)dVar10;
+  local_188 = local_188 - (float)local_158;
+  local_168 = (float)dVar10;
+  local_164 = (float)dVar10;
+  local_160 = (float)dVar10;
+  local_15c = (float)dVar10;
+  if (*(char *)(DAT_84962528 + 0x10) != '\0') {
+    G_DebugLine(param_5,&local_150,0xffffffff82207e00,0);
+  }
+  Turret_PlaceSentry_Trace(uVar3,&local_100,param_5,&local_150,&local_170,param_3,0x2814011);
+  pfVar7 = (float *)param_7;
+  if (((local_d5 == '\0') && (local_d6 == '\0')) &&
+     (sVar6 = Trace_GetEntityHitId(&local_100), sVar6 == 0x7ff)) {
+    local_160 = (float)dVar9;
+    local_164 = (float)dVar9;
+    local_15c = (float)dVar9;
+    if (*(char *)(DAT_84962528 + 0x10) != '\0') {
+      G_DebugLine(&local_1a0,&local_190,0xffffffff82207e00,0);
+      G_DebugBox((double)*(float *)(param_6 + 4),&local_1a0,&local_170);
+      G_DebugBox((double)*(float *)(param_6 + 4),&local_190,&local_170);
+    }
+    Turret_PlaceSentry_Trace(uVar3,&local_100,&local_1a0,&local_190,&local_170,param_3,0x2814011);
+    *pfVar7 = (local_190 - local_1a0) * local_100 + local_1a0;
+    pfVar7[1] = (local_18c - local_19c) * local_100 + local_19c;
+    fVar1 = (local_188 - local_198) * local_100 + local_198;
+    pfVar7[2] = fVar1;
+    if (((local_d5 == '\0') && (local_d6 == '\0')) && (*(float *)(DAT_8496250c + 0x10) <= local_f4))
+    {
+      pfVar7[2] = (float)((double)fVar1 - dVar9);
+      uVar5 = Trace_GetEntityHitId(&local_100);
+      uVar5 = uVar5 & 0xffff;
+      if (0x7ff < uVar5) {
+        MyAssertHandler(0xffffffff8222d8d0,0x13b,0,0xffffffff82224ae4,uVar5,0x800);
+      }
+      if (uVar5 == 0x7fe) {
+        if (in_stack_00000054 != (uint *)0x0) {
+          local_188 = local_188 - 20.0;
+          Turret_PlaceSentry_Trace
+                    (uVar3,auStack_c0,&local_1a0,&local_190,0xffffffff821f627c,param_3,0x2814011);
+          uVar5 = Trace_GetEntityHitId(auStack_c0);
+          uVar5 = uVar5 & 0xffff;
+          if ((0x33 < uVar5) && (uVar5 < 0x7fe)) {
+            *in_stack_00000054 = uVar5;
+          }
+        }
+      }
+      else {
+        if (in_stack_00000054 == (uint *)0x0) {
+          return 0;
+        }
+        if (uVar5 < 0x34) {
+          return 0;
+        }
+        if (0x7fd < uVar5) {
+          return 0;
+        }
+        *in_stack_00000054 = uVar5;
+      }
+      sVar6 = Trace_GetGlassHitId(&local_100);
+      if (sVar6 != 0) {
+        return 0;
+      }
+      local_140 = local_180;
+      local_13c = local_17c;
+      local_138 = local_178;
+      local_128 = local_fc;
+      local_124 = local_f8;
+      local_120 = local_f4;
+      Vec3Cross(&local_128,&local_140,auStack_134);
+      Vec3Cross(auStack_134,&local_128,&local_140);
+      AxisToAngles(&local_140,param_8);
+      iVar4 = Turret_PlaceSentry_UpdateFooting(uVar3,param_3,&local_100,param_7,&local_140);
+      if (iVar4 == 0) {
+        return 0;
+      }
+      AxisToAngles(&local_140,param_8);
+      return 1;
+    }
+    fVar1 = param_4[2];
+  }
+  else {
+    fVar1 = param_4[2];
+    *pfVar7 = local_1a0;
+    pfVar7[1] = local_19c;
+  }
+  pfVar7[2] = fVar1;
+  return 0;
 }
 
 
@@ -83,33 +503,27 @@ void Turret_PlaceSentry_Client
   undefined4 local_60;
   
   uVar3 = FUN_82c7e518();
+  uVar7 = extraout_f1;
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8222d8d0,0x187,0,0xffffffff82000c0c,0xffffffff82000f90);
   }
   if ((param_3 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8222d8d0,0x188,0,0xffffffff82000c0c,0xffffffff82224b68);
   }
   if ((param_4 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8222d8d0,0x189,0,0xffffffff82000c0c,0xffffffff82009d84);
   }
   puVar2 = (undefined4 *)param_2;
   if (*(char *)(puVar2 + 0x1c) != '\0') {
     uVar1 = puVar2[0x1e];
     if ((ulonglong)DAT_830d7704 <= (uVar3 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff8222d8d0,0x199,0,0xffffffff82005dc8,uVar3);
     }
-    uVar7 = extraout_f1;
     iVar4 = CG_GetLocalClientGlobals(uVar3);
     if (iVar4 == 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff8222d8d0,0x19b,0,0xffffffff82000c0c,0xffffffff82002178);
     }
     if (0xb < uVar1) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff8222d8d0,0x19e,0,0xffffffff8222dbd0,uVar1,0xc);
     }
     if (((uVar1 == *(uint *)(iVar4 + 0x17c)) && (*(int *)(iVar4 + 0x6d224) == 0)) &&
@@ -127,7 +541,6 @@ void Turret_PlaceSentry_Client
     else {
       iVar4 = CG_GetEntity(uVar3,uVar1);
       if (iVar4 == 0) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff8222d8d0,0x1b0,1,0xffffffff82000c0c,0xffffffff8222dbc4);
       }
       iVar5 = CG_GetCharacterInfo(uVar3,iVar4);
@@ -169,7 +582,6 @@ void Turret_PlaceSentry_MakeSolid(int param_1)
 
 {
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8222d8d0,0x1e3,0,0xffffffff82000c0c,0xffffffff82002714);
   }
   *(byte *)(param_1 + 0x102) = *(byte *)(param_1 + 0x102) | 4;
@@ -187,10 +599,27 @@ void Turret_PlaceSentry_MakeSolid(int param_1)
 
 // 082A19F10  Turret_PlaceSentry_Server  (turret/turret_placement.cpp:526)
 
-void Turret_PlaceSentry_Server(void)
+void Turret_PlaceSentry_Server(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  undefined8 extraout_f1;
+  undefined8 uVar2;
+  undefined4 local_40;
+  undefined4 local_3c;
+  float local_38;
+  
+  iVar1 = FUN_82c7e528();
+  uVar2 = extraout_f1;
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff8222d8d0,0x211,0,0xffffffff82000c0c,0xffffffff82000f94);
+  }
+  local_40 = *(undefined4 *)(iVar1 + 0x1c);
+  local_3c = *(undefined4 *)(iVar1 + 0x20);
+  local_38 = *(float *)(iVar1 + 0x24) + *(float *)(iVar1 + 0x194);
+  Turret_PlaceSentry_Internal
+            (uVar2,1,0xffffffffffffffff,*(undefined4 *)(iVar1 + 0x17c),iVar1 + 0x1c,&local_40,
+             iVar1 + 0x184,param_2,param_3);
+  return;
 }
 

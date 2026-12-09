@@ -29,6 +29,72 @@
 ; 082A72B48  bdFacebookFriend::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdFacebook/bdFacebookFriend.cpp:22)
   082A72B48  7D8802A6             mfspr r12,LR
   082A72B4C  4801A491             bl 0x82a8cfdc
+  082A72B50  3BE1FF90             subi r31,r1,0x70
+  082A72B54  9421FF90             stwu r1,-0x70(r1)
+  082A72B58  7C7E1B78             or r30,r3,r3
+  082A72B5C  909F008C             stw r4,0x8c(r31)
+  082A72B60  7C9D2378             or r29,r4,r4
+  082A72B64  38830008             addi r4,r3,0x8
+  082A72B68  807D0000             lwz r3,0x0(r29)
+  082A72B6C  4BFEFCFD             bl 0x82a62868
+  082A72B70  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  082A72B74  314BFFFF             subic r10,r11,0x1
+  082A72B78  7D6A5910             subfe r11,r10,r11
+  082A72B7C  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  082A72B80  41820020             beq 0x82a72ba0
+  082A72B84  38A00080             li r5,0x80
+  082A72B88  807D0000             lwz r3,0x0(r29)
+  082A72B8C  389E0010             addi r4,r30,0x10
+  082A72B90  4BFEFDA9             bl 0x82a62938
+  082A72B94  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082A72B98  39600001             li r11,0x1
+  082A72B9C  40820008             bne 0x82a72ba4
+LAB_82a72ba0:
+  082A72BA0  39600000             li r11,0x0
+LAB_82a72ba4:
+  082A72BA4  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  082A72BA8  4182001C             beq 0x82a72bc4
+  082A72BAC  389E0090             addi r4,r30,0x90
+  082A72BB0  807D0000             lwz r3,0x0(r29)
+  082A72BB4  4BFEFCB5             bl 0x82a62868
+  082A72BB8  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082A72BBC  39600001             li r11,0x1
+  082A72BC0  40820008             bne 0x82a72bc8
+LAB_82a72bc4:
+  082A72BC4  39600000             li r11,0x0
+LAB_82a72bc8:
+  082A72BC8  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  082A72BCC  41820020             beq 0x82a72bec
+  082A72BD0  38A00040             li r5,0x40
+  082A72BD4  807D0000             lwz r3,0x0(r29)
+  082A72BD8  389E0098             addi r4,r30,0x98
+  082A72BDC  4BFEFD5D             bl 0x82a62938
+  082A72BE0  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082A72BE4  39600001             li r11,0x1
+  082A72BE8  40820008             bne 0x82a72bf0
+LAB_82a72bec:
+  082A72BEC  39600000             li r11,0x0
+LAB_82a72bf0:
+  082A72BF0  39400040             li r10,0x40
+  082A72BF4  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  082A72BF8  38BE0118             addi r5,r30,0x118
+  082A72BFC  915E0118             stw r10,0x118(r30)
+  082A72C00  4182001C             beq 0x82a72c1c
+  082A72C04  389E00D8             addi r4,r30,0xd8
+  082A72C08  807D0000             lwz r3,0x0(r29)
+  082A72C0C  4BFEFDC5             bl 0x82a629d0
+  082A72C10  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082A72C14  39600001             li r11,0x1
+  082A72C18  40820008             bne 0x82a72c20
+LAB_82a72c1c:
+  082A72C1C  39600000             li r11,0x0
+LAB_82a72c20:
+  082A72C20  557E063E             rlwinm r30,r11,0x0,0x18,0x1f
+  082A72C24  7FA3EB78             or r3,r29,r29
+  082A72C28  4BE2E2B9             bl 0x828a0ee0
+  082A72C2C  7FC3F378             or r3,r30,r30
+  082A72C30  383F0070             addi r1,r31,0x70
+  082A72C34  4801A3F8             b 0x82a8d02c
 
 ; 082A72AE0  bdFacebookFriend::sizeOf  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdFacebook/bdFacebookFriend.cpp:36)
   082A72AE0  38600120             li r3,0x120

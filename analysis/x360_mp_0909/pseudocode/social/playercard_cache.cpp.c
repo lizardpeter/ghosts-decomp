@@ -34,11 +34,72 @@ int _dynamic_initializer_for__g_DWPlayercardCacheDownloadTask__(void)
 
 // 082CB6950  `dynamic_initializer_for_'g_PlayercardCacheStore''  (social/playercard_cache.cpp:65)
 
-void _dynamic_initializer_for__g_PlayercardCacheStore__(void)
+int _dynamic_initializer_for__g_PlayercardCacheStore__(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  longlong lVar2;
+  undefined4 *puVar3;
+  
   FUN_82c7e52c();
+  lVar2 = 3;
+  puVar3 = &DAT_849f5100;
+  do {
+    bdProfileInfo__bdProfileInfo(puVar3);
+    *puVar3 = &PTR_PublicProfileInfo___scalar_deleting_destructor__82236f20;
+    _vector_constructor_iterator_(puVar3 + 0x8ae,0x58,0x14,0xffffffff82a38300);
+    lVar2 = lVar2 + -1;
+    puVar3 = puVar3 + 0xa94;
+  } while (-1 < lVar2);
+  iVar1 = atexit(_dynamic_atexit_destructor_for__g_PlayercardCacheStore__);
+  return iVar1;
+}
+
+
+// 082A378A8  PlayercardCache_Init  (social/playercard_cache.cpp:87)
+
+void PlayercardCache_Init(void)
+
+{
+  undefined1 *puVar1;
+  longlong lVar2;
+  
+  FUN_82c7e52c();
+  DAT_849f4be0 = Dvar_RegisterBool(0xffffffff82236e10,0,0x2000,0xffffffff82236e30);
+  DAT_849f4be4 = 0;
+  DAT_849f50a8 = 2;
+  DAT_849f50b8 = 2;
+  DAT_849f4bf4 = 0;
+  DAT_849f4c04 = 0;
+  DAT_849f4c14 = 0;
+  lVar2 = 4;
+  DAT_849f50ac = 2;
+  DAT_849f50bc = 2;
+  DAT_849f4be8 = 0;
+  DAT_849f4bf8 = 0;
+  DAT_849f4c08 = 0;
+  DAT_849f4c18 = 0;
+  DAT_849f50b0 = 2;
+  DAT_849f50c0 = 2;
+  DAT_849f4bec = 0;
+  DAT_849f4bfc = 0;
+  DAT_849f4c0c = 0;
+  DAT_849f4c1c = 0;
+  DAT_849f50b4 = 2;
+  DAT_849f50c4 = 2;
+  DAT_849f4bf0 = 0;
+  puVar1 = (undefined1 *)0x849f50ec;
+  DAT_849f4c00 = 0;
+  DAT_849f4c10 = 0;
+  DAT_849f4c20 = 0;
+  do {
+    *(undefined4 *)(puVar1 + 4) = 0;
+    *(undefined4 *)(puVar1 + 0x2a4c) = 0;
+    puVar1 = puVar1 + 0x2a50;
+    *puVar1 = 1;
+    lVar2 = lVar2 + -1;
+  } while (lVar2 != 0);
+  return;
 }
 
 
@@ -67,11 +128,11 @@ void * PlayercardCache_UserSignedOut(void)
   (&DAT_849f7b38)[iVar2 * 0xa94] = 0;
   (&DAT_849f7b3c)[iVar2 * 0x2a50] = 1;
   *(undefined4 *)((int)&DAT_849f4c14 + iVar1) = 0;
-  *(undefined4 *)(&DAT_849f4c04 + iVar1) = 0;
+  *(undefined4 *)((int)&DAT_849f4c04 + iVar1) = 0;
   *(undefined4 *)((int)&DAT_849f4bf4 + iVar1) = 0;
-  *(undefined4 *)(&DAT_849f4be4 + iVar1) = 0;
+  *(undefined4 *)((int)&DAT_849f4be4 + iVar1) = 0;
   memset(&DAT_849f4f48 + (int)((uVar3 & 0xffffffff) << 6) + iVar2,0,0x41);
-  pvVar4 = memset((void *)(iVar2 * 0x2a50 + -0x7b60aea8),0,0x2260);
+  pvVar4 = memset(&DAT_849f5158 + iVar2 * 0x2a50,0,0x2260);
   return pvVar4;
 }
 
@@ -81,28 +142,138 @@ void * PlayercardCache_UserSignedOut(void)
 void PlayercardCache_Shutdown(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  uint uVar1;
+  undefined4 *puVar2;
+  uint uVar3;
+  longlong lVar4;
+  uint *puVar5;
+  int iVar6;
+  char in_RESERVE;
+  byte in_cr0;
+  
   FUN_82c7e528();
+  iVar6 = 0;
+  do {
+    uVar1 = *(uint *)((int)&DAT_849f50cc + iVar6);
+    if (uVar1 != 0) {
+      if (uVar1 != 0) {
+        do {
+          puVar5 = (uint *)((ulonglong)uVar1 + 4);
+          lVar4 = (ulonglong)*puVar5 - 1;
+          if (in_RESERVE != '\0') {
+            uVar3 = storeWordConditionalIndexed(lVar4,0,(ulonglong)uVar1 + 4);
+            *puVar5 = uVar3;
+            in_cr0 = 2;
+          }
+        } while (!(bool)(in_cr0 >> 1 & 1));
+        if ((int)lVar4 == 0) {
+          puVar2 = *(undefined4 **)((int)&DAT_849f50cc + iVar6);
+          if (puVar2 != (undefined4 *)0x0) {
+            (**(code **)*puVar2)(puVar2,1);
+          }
+        }
+      }
+      *(undefined4 *)((int)&DAT_849f50cc + iVar6) = 0;
+    }
+    uVar1 = *(uint *)((int)&DAT_849f50dc + iVar6);
+    if (uVar1 != 0) {
+      if (uVar1 != 0) {
+        do {
+          puVar5 = (uint *)((ulonglong)uVar1 + 4);
+          lVar4 = (ulonglong)*puVar5 - 1;
+          if (in_RESERVE != '\0') {
+            uVar3 = storeWordConditionalIndexed(lVar4,0,(ulonglong)uVar1 + 4);
+            *puVar5 = uVar3;
+            in_cr0 = 2;
+          }
+        } while (!(bool)(in_cr0 >> 1 & 1));
+        if ((int)lVar4 == 0) {
+          puVar2 = *(undefined4 **)((int)&DAT_849f50dc + iVar6);
+          if (puVar2 != (undefined4 *)0x0) {
+            (**(code **)*puVar2)(puVar2,1);
+          }
+        }
+      }
+      *(undefined4 *)((int)&DAT_849f50dc + iVar6) = 0;
+    }
+    iVar6 = iVar6 + 4;
+  } while (iVar6 < 0x10);
+  return;
 }
 
 
 // 082A37990  Playercard_AddToCache  (social/playercard_cache.cpp:150)
 
-void Playercard_AddToCache(void)
+void * Playercard_AddToCache(undefined8 param_1,longlong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int iVar1;
+  int iVar2;
+  void *pvVar3;
+  ulonglong uVar4;
+  int iVar5;
+  int iVar6;
+  ulonglong uVar7;
+  ulonglong uVar8;
+  
+  iVar2 = FUN_82c7e524();
+  iVar5 = 0x7fffffff;
+  uVar4 = 0;
+  iVar6 = 0;
+  uVar7 = 0xffffffffffffffff;
+  do {
+    iVar1 = iVar6 + iVar2 * 0x2a50;
+    uVar8 = uVar4;
+    if ((param_2 == *(longlong *)(&DAT_849f5160 + iVar1)) ||
+       ((iVar1 = *(int *)(&DAT_849f51ac + iVar1), uVar8 = uVar7, iVar1 <= iVar5 &&
+        (uVar8 = uVar4, iVar5 = iVar1, iVar1 == 0)))) break;
+    iVar6 = iVar6 + 0x58;
+    uVar4 = uVar4 + 1;
+    uVar7 = uVar8;
+  } while (iVar6 < 0x2260);
+  if (99 < (uVar8 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff82236e68,0xaf,0,0xffffffff82236ec0,uVar8,100);
+  }
+  iVar5 = (int)uVar8 * 0x58 + iVar2 * 0x2a50;
+  pvVar3 = (void *)Sys_Milliseconds();
+  *(void **)(&DAT_849f51ac + iVar5) = pvVar3;
+  *(longlong *)(&DAT_849f5160 + iVar5) = param_2;
+  if ((param_3 & 0xffffffff) == 0) {
+    (&DAT_849f5158)[iVar5] = 0;
+  }
+  else {
+    (&DAT_849f5158)[iVar5] = 1;
+    pvVar3 = memcpy((void *)(iVar5 + -0x7b60ae98),(void *)param_3,0x41);
+  }
+  return pvVar3;
 }
 
 
 // 082A37AA0  PlayercardCache_IsCachedUserValid  (social/playercard_cache.cpp:193)
 
-void PlayercardCache_IsCachedUserValid(void)
+bool PlayercardCache_IsCachedUserValid(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  
+  iVar1 = FUN_82c7e52c();
+  iVar1 = iVar1 * 0x2a50;
+  iVar3 = 0;
+  iVar4 = 0;
+  iVar2 = iVar1;
+  do {
+    if (*(longlong *)(&DAT_849f5160 + iVar2) == param_2) {
+      iVar2 = Sys_Milliseconds();
+      return iVar2 < *(int *)(&DAT_849f51ac + iVar4 * 0x58 + iVar1) + *(int *)(DAT_849ffab8 + 0x10);
+    }
+    iVar3 = iVar3 + 0x58;
+    iVar4 = iVar4 + 1;
+    iVar2 = iVar3 + iVar1;
+  } while (iVar3 < 0x2260);
+  return false;
 }
 
 
@@ -121,11 +292,46 @@ void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)
 
 // 082A37B30  PlayercardCache_AddToDownload  (social/playercard_cache.cpp:211)
 
-void PlayercardCache_AddToDownload(void)
+void PlayercardCache_AddToDownload(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  
+  iVar1 = FUN_82c7e520();
+  iVar5 = iVar1 * 0x2a50;
+  iVar2 = 0;
+  if (0 < (int)(&DAT_849f7b38)[iVar1 * 0xa94]) {
+    do {
+      if (*(longlong *)(&DAT_849f7a98 + (iVar1 * 0x54a + iVar2) * 8) == param_2) {
+        return;
+      }
+      iVar2 = iVar2 + 1;
+    } while (iVar2 < (int)(&DAT_849f7b38)[iVar1 * 0xa94]);
+  }
+  iVar3 = 0;
+  iVar4 = 0;
+  iVar2 = iVar5;
+  do {
+    if (*(longlong *)(&DAT_849f5160 + iVar2) == param_2) {
+      iVar2 = Sys_Milliseconds();
+      if (iVar2 < *(int *)(&DAT_849f51ac + iVar4 * 0x58 + iVar5) + *(int *)(DAT_849ffab8 + 0x10)) {
+        return;
+      }
+      break;
+    }
+    iVar3 = iVar3 + 0x58;
+    iVar4 = iVar4 + 1;
+    iVar2 = iVar3 + iVar5;
+  } while (iVar3 < 0x2260);
+  if ((&DAT_849f7b38)[iVar1 * 0xa94] != 0x14) {
+    *(longlong *)(&DAT_849f7a98 + (iVar1 * 0x54a + (&DAT_849f7b38)[iVar1 * 0xa94]) * 8) = param_2;
+    (&DAT_849f7b38)[iVar1 * 0xa94] = (&DAT_849f7b38)[iVar1 * 0xa94] + 1;
+  }
+  return;
 }
 
 
@@ -154,11 +360,66 @@ ulonglong PlayercardCache_IsPivotWithinThreshold(int param_1,longlong param_2,lo
 
 // 082A37C28  PlayercardCache_GetPivotandSize  (social/playercard_cache.cpp:253)
 
-void PlayercardCache_GetPivotandSize(void)
+void PlayercardCache_GetPivotandSize
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  bool bVar1;
+  int iVar2;
+  ulonglong uVar3;
+  uint uVar4;
+  undefined4 *puVar5;
+  uint *puVar6;
+  
+  uVar3 = FUN_82c7e520();
+  if ((param_3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82236e68,0xfe,0,0xffffffff82000c0c,0xffffffff821424dc);
+  }
+  if ((param_4 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82236e68,0xff,0,0xffffffff82000c0c,0xffffffff8200cfdc);
+  }
+  puVar5 = (undefined4 *)param_3;
+  *puVar5 = 0;
+  puVar6 = (uint *)param_4;
+  *puVar6 = 0;
+  if ((param_2 & 0xffffffff) < 6) {
+    bVar1 = (int)param_2 != 0;
+    if (param_2 == 1 && bVar1) {
+      iVar2 = (int)((uVar3 & 0xffffffff) << 0xb);
+      *puVar5 = *(undefined4 *)(&DAT_84a00c00 + iVar2);
+      *puVar6 = *(uint *)((int)&DAT_84a00c20 + iVar2);
+    }
+    else {
+      iVar2 = (int)uVar3;
+      if (param_2 == 2 && bVar1) {
+        *puVar5 = *(undefined4 *)
+                   ((int)&DAT_84a18ef8 + (int)((uVar3 + (uVar3 & 0x7fffffff) * 2 & 0xffffffff) << 3)
+                   );
+        *puVar6 = (uint)(byte)(&DAT_84a10b80)[iVar2 * 0x2bd0];
+      }
+      else if (param_2 == 3 && bVar1) {
+        *puVar5 = DAT_83b79de8._4_4_;
+        uVar4 = LiveParty_GetCount();
+        *puVar6 = uVar4;
+      }
+      else if (param_2 == 4 && bVar1) {
+        *puVar5 = *(undefined4 *)(&DAT_849defd8 + iVar2 * 0x70a0);
+        *puVar6 = *(uint *)(&DAT_849defc8 + iVar2 * 0x70a0);
+      }
+      else if (bVar1) {
+        *puVar5 = *(undefined4 *)(&DAT_849a5fe8 + iVar2 * 0x9110);
+        *puVar6 = *(uint *)(&DAT_849a5fe4 + iVar2 * 0x9110);
+      }
+      else {
+        *puVar5 = 0;
+        *puVar6 = 0;
+      }
+    }
+  }
+  else {
+    MyAssertHandler(0xffffffff82236e68,0x12f,0,0xffffffff82236f00);
+  }
+  return;
 }
 
 
@@ -195,11 +456,9 @@ void PlayercardCache_UpdateCachingInternal(undefined8 param_1,ulonglong param_2,
     uVar6 = uVar4;
     do {
       if ((param_3 & 0xffffffff) <= (uVar8 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff82236e68,0x14c,0,0xffffffff82236f30,uVar8,param_3);
       }
       if ((param_3 & 0xffffffff) <= (uVar6 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff82236e68,0x14d,0,0xffffffff82236f5c,uVar6,param_3);
       }
       PlayercardCache_AddToDownload(iVar1,*(undefined8 *)lVar7);
@@ -256,7 +515,7 @@ void PlayercardCache_UpdateOnlineFriendsCaching(ulonglong param_1)
   uVar2 = *(uint *)((int)&DAT_84a00c20 + iVar3);
   uVar5 = (ulonglong)uVar2;
   if (0 < (int)uVar2) {
-    puVar7 = (undefined8 *)0x849f4c20;
+    puVar7 = (undefined8 *)&DAT_849f4c20;
     uVar9 = uVar5;
     do {
       uVar6 = (param_1 & 0x7fffff) * 0x200 + lVar8;
@@ -321,7 +580,7 @@ void PlayercardCache_UpdateRecentPlayersCaching(int param_1)
   uVar2 = (&DAT_84a18ef8)[param_1 * 6];
   if (bVar1 != 0) {
     iVar9 = 0;
-    puVar5 = (undefined8 *)0x849f4c20;
+    puVar5 = (undefined8 *)&DAT_849f4c20;
     uVar10 = uVar4;
     iVar6 = iVar7;
     do {
@@ -366,8 +625,60 @@ void PlayercardCache_UpdateRecentPlayersCaching(int param_1)
 void PlayercardCache_UpdateLivePartyFriendsCaching(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int iVar1;
+  int iVar2;
+  uint uVar3;
+  undefined8 uVar4;
+  longlong lVar5;
+  int iVar7;
+  undefined8 uVar6;
+  ulonglong uVar8;
+  ulonglong uVar9;
+  ulonglong uVar10;
+  undefined8 *puVar11;
+  longlong lVar12;
+  
+  uVar4 = FUN_82c7e524();
+  uVar3 = DAT_83b79de8._4_4_;
+  uVar10 = (ulonglong)DAT_83b79de8._4_4_;
+  lVar5 = LiveParty_GetCount();
+  lVar12 = 0;
+  iVar7 = (int)lVar5;
+  if (0 < iVar7) {
+    puVar11 = (undefined8 *)&DAT_849f4c20;
+    do {
+      uVar6 = LiveParty_GetXUID(lVar12);
+      lVar12 = lVar12 + 1;
+      puVar11 = puVar11 + 1;
+      *puVar11 = uVar6;
+    } while ((int)lVar12 < iVar7);
+  }
+  iVar2 = (int)uVar4;
+  iVar1 = iVar2 * 0x2a50;
+  if ((&DAT_849f50f0)[iVar2 * 0xa94] == 3) {
+    uVar8 = *(uint *)(&DAT_849f50f4 + iVar1) - uVar10;
+    if ((longlong)uVar8 < 0) {
+      uVar8 = uVar8 + lVar5;
+    }
+    uVar9 = uVar10 - *(uint *)(&DAT_849f50f4 + iVar1);
+    if ((longlong)uVar9 < 0) {
+      uVar9 = uVar9 + lVar5;
+    }
+    if ((int)uVar8 <= (int)uVar9) {
+      uVar9 = uVar8;
+    }
+    if (((((~uVar9 & 0xffffffff) >> 0x1f) + (ulonglong)(5 < uVar9) & 1) != 0) &&
+       (*(int *)(&DAT_849f50f8 + iVar1) == iVar7)) {
+      return;
+    }
+  }
+  else {
+    *(uint *)(&DAT_849f50f4 + iVar1) = uVar3;
+    (&DAT_849f50f0)[iVar2 * 0xa94] = 3;
+    *(int *)(&DAT_849f50f8 + iVar1) = iVar7;
+  }
+  PlayercardCache_UpdateCachingInternal(uVar4,uVar10,lVar5);
+  return;
 }
 
 
@@ -393,7 +704,7 @@ void PlayercardCache_UpdateFacebookFriendsCaching(int param_1)
   uVar2 = *(uint *)(&DAT_849defd8 + iVar7);
   if (0 < (int)uVar1) {
     iVar9 = 0;
-    puVar5 = (undefined8 *)0x849f4c20;
+    puVar5 = (undefined8 *)&DAT_849f4c20;
     uVar10 = uVar4;
     iVar6 = iVar7;
     do {
@@ -455,7 +766,7 @@ void PlayercardCache_UpdateEliteClanFriendsCaching(int param_1)
   uVar2 = *(uint *)(&DAT_849a5fe8 + iVar7);
   if (0 < (int)uVar1) {
     iVar9 = 0;
-    puVar5 = (undefined8 *)0x849f4c20;
+    puVar5 = (undefined8 *)&DAT_849f4c20;
     uVar10 = uVar4;
     iVar6 = iVar7;
     do {
@@ -500,8 +811,49 @@ void PlayercardCache_UpdateEliteClanFriendsCaching(int param_1)
 void PlayercardCache_InitCaching(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  uint uVar1;
+  int iVar2;
+  int iVar3;
+  ulonglong uVar4;
+  undefined4 uVar5;
+  ulonglong uVar6;
+  ulonglong uVar7;
+  undefined8 *puVar8;
+  longlong lVar9;
+  ulonglong uVar10;
+  
+  uVar4 = FUN_82c7e524();
+  iVar2 = (int)uVar4 * 0x2a50;
+  uVar5 = 0;
+  uVar6 = 0;
+  (&DAT_849f50f0)[(int)uVar4 * 0xa94] = 0;
+  if ((&DAT_849f7b3c)[iVar2] != '\0') {
+    iVar3 = (int)((uVar4 & 0xffffffff) << 0xb);
+    uVar5 = *(undefined4 *)(&DAT_84a00c00 + iVar3);
+    uVar1 = *(uint *)((int)&DAT_84a00c20 + iVar3);
+    uVar6 = (ulonglong)uVar1;
+    if (0 < (int)uVar1) {
+      lVar9 = 0;
+      *(undefined4 *)(&DAT_849f50f4 + iVar2) = uVar5;
+      if (0 < (int)uVar1) {
+        puVar8 = (undefined8 *)&DAT_849f4c20;
+        uVar10 = uVar6;
+        do {
+          uVar7 = (uVar4 & 0x7fffff) * 0x200 + lVar9;
+          lVar9 = lVar9 + 1;
+          puVar8 = puVar8 + 1;
+          *puVar8 = *(undefined8 *)
+                     (&DAT_84a00c28 +
+                     (int)(((ulonglong)*(uint *)(&DAT_84a010d8 + (int)((uVar7 & 0xffffffff) << 2)) +
+                            (uVar4 & 0xffffff) * 0x100 & 0xffffffff) << 3));
+          uVar10 = uVar10 - 1;
+        } while (uVar10 != 0);
+      }
+    }
+    (&DAT_849f7b3c)[iVar2] = 0;
+  }
+  PlayercardCache_UpdateCachingInternal(uVar4,uVar5,uVar6);
+  return;
 }
 
 
@@ -510,8 +862,23 @@ void PlayercardCache_InitCaching(void)
 void PlayercardCache_RetryUpload(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  
+  iVar2 = FUN_82c7e52c();
+  iVar1 = DAT_849ffab4;
+  iVar3 = DAT_849ffab0;
+  iVar4 = (&DAT_849f4c04)[iVar2];
+  (&DAT_849f4c04)[iVar2] = iVar4 + 1U;
+  iVar4 = (1 << (iVar4 + 1U & 0x3f)) * *(int *)(iVar3 + 0x10);
+  if (*(int *)(iVar1 + 0x10) <= iVar4) {
+    iVar4 = *(int *)(iVar1 + 0x10);
+  }
+  iVar3 = Sys_Milliseconds();
+  (&DAT_849f4c14)[iVar2] = iVar3 + iVar4;
+  return;
 }
 
 
@@ -520,8 +887,23 @@ void PlayercardCache_RetryUpload(void)
 void PlayercardCache_RetryDownload(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  
+  iVar2 = FUN_82c7e52c();
+  iVar1 = DAT_849ffaac;
+  iVar3 = DAT_849ffaa8;
+  iVar4 = (&DAT_849f4be4)[iVar2];
+  (&DAT_849f4be4)[iVar2] = iVar4 + 1U;
+  iVar4 = (1 << (iVar4 + 1U & 0x3f)) * *(int *)(iVar3 + 0x10);
+  if (*(int *)(iVar1 + 0x10) <= iVar4) {
+    iVar4 = *(int *)(iVar1 + 0x10);
+  }
+  iVar3 = Sys_Milliseconds();
+  (&DAT_849f4bf4)[iVar2] = iVar3 + iVar4;
+  return;
 }
 
 
@@ -680,6 +1062,34 @@ LAB_82a38f7c:
 }
 
 
+// 082A37EC8  PlayercardCache_CompressToBuffer  (social/playercard_cache.cpp:712)
+
+void PlayercardCache_CompressToBuffer(int param_1,undefined1 *param_2)
+
+{
+  *param_2 = 4;
+  *(short *)(param_2 + 1) = (short)*(undefined4 *)(param_1 + 0x50);
+  *(short *)(param_2 + 3) = (short)*(undefined4 *)(param_1 + 0x54);
+  param_2[5] = (char)*(undefined4 *)(param_1 + 4);
+  param_2[6] = (char)*(undefined4 *)(param_1 + 8);
+  param_2[7] = (char)*(undefined4 *)(param_1 + 0xc);
+  param_2[8] = (char)*(undefined4 *)(param_1 + 0x10);
+  param_2[9] = *(undefined1 *)(param_1 + 0x38);
+  param_2[10] = *(undefined1 *)(param_1 + 0x39);
+  param_2[0xb] = *(undefined1 *)(param_1 + 0x3a);
+  param_2[0xc] = *(undefined1 *)(param_1 + 0x3b);
+  param_2[0xd] = *(undefined1 *)(param_1 + 0x3c);
+  param_2[0xe] = *(undefined1 *)(param_1 + 0x45);
+  param_2[0xf] = *(undefined1 *)(param_1 + 0x46);
+  param_2[0x10] = *(undefined1 *)(param_1 + 0x47);
+  param_2[0x11] = *(undefined1 *)(param_1 + 0x48);
+  param_2[0x12] = *(undefined1 *)(param_1 + 0x49);
+  param_2[0x13] = *(undefined1 *)(param_1 + 0x44);
+  *(short *)(param_2 + 0x14) = (short)*(undefined4 *)(param_1 + 0x4c);
+  return;
+}
+
+
 // 082A37F68  PlayercardCache_TouchMaterials  (social/playercard_cache.cpp:841)
 
 void PlayercardCache_TouchMaterials(void)
@@ -700,13 +1110,241 @@ undefined8 PlayercardCache_DefaultCard(undefined8 param_1)
 }
 
 
-// 082A381B8  PlayercardCache_AddFromParty  (social/playercard_cache.cpp:1054)
+// 082A37FD0  PlayercardCache_GetPlayercard  (social/playercard_cache.cpp:914)
 
-void PlayercardCache_AddFromParty(void)
+undefined8 PlayercardCache_GetPlayercard(undefined8 param_1,longlong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar2;
+  undefined8 uVar1;
+  byte *pbVar3;
+  int iVar4;
+  int iVar5;
+  undefined1 *puVar6;
+  byte *pbVar7;
+  undefined1 *puVar8;
+  int iVar9;
+  longlong lVar10;
+  
+  iVar2 = FUN_82c7e528();
+  memset(&DAT_849f5050,0,0x58);
+  I_strncpyz(0xffffffff849f5068,param_3,0x20);
+  iVar2 = iVar2 * 0x2a50;
+  iVar9 = 0;
+  iVar5 = 0;
+  iVar4 = iVar2;
+  while (*(longlong *)(&DAT_849f5160 + iVar4) != param_2) {
+    iVar9 = iVar9 + 0x58;
+    iVar5 = iVar5 + 1;
+    iVar4 = iVar9 + iVar2;
+    if (0x225f < iVar9) {
+      return 0xffffffff849f5050;
+    }
+  }
+  iVar2 = iVar5 * 0x58 + iVar2;
+  if ((&DAT_849f5158)[iVar2] == '\0') {
+    if (*(char *)(DAT_849f4be0 + 0x10) != '\0') {
+      I_strncpyz(0xffffffff849f5095,0xffffffff82236f18,5);
+      DAT_849f5094 = 1;
+    }
+  }
+  else if (*(char *)(iVar2 + -0x7b60ae98) == '\x04') {
+    if (*(ushort *)(iVar2 + -0x7b60ae97) < 0x400) {
+      DAT_849f50a0 = (uint)*(ushort *)(iVar2 + -0x7b60ae97);
+      if (*(ushort *)(iVar2 + -0x7b60ae95) < 0x100) {
+        pbVar3 = (byte *)0x849f5087;
+        DAT_849f50a4 = (uint)*(ushort *)(iVar2 + -0x7b60ae95);
+        lVar10 = 5;
+        DAT_849f5054 = (uint)*(byte *)(iVar2 + -0x7b60ae93);
+        DAT_849f5058 = (uint)*(byte *)(iVar2 + -0x7b60ae92);
+        pbVar7 = (byte *)(iVar2 + -0x7b60ae90);
+        DAT_849f505c = (uint)*(byte *)(iVar2 + -0x7b60ae91);
+        DAT_849f5060 = (uint)*pbVar7;
+        do {
+          pbVar7 = pbVar7 + 1;
+          pbVar3 = pbVar3 + 1;
+          *pbVar3 = *pbVar7;
+          lVar10 = lVar10 + -1;
+        } while (lVar10 != 0);
+        puVar6 = &DAT_849f5094;
+        puVar8 = (undefined1 *)(iVar2 + -0x7b60ae8b);
+        lVar10 = 5;
+        do {
+          puVar8 = puVar8 + 1;
+          puVar6 = puVar6 + 1;
+          *puVar6 = *puVar8;
+          lVar10 = lVar10 + -1;
+        } while (lVar10 != 0);
+        DAT_849f509c = (uint)*(ushort *)(iVar2 + -0x7b60ae84);
+        DAT_849f5094 = *(undefined1 *)(iVar2 + -0x7b60ae85);
+        return 0xffffffff849f5050;
+      }
+    }
+    uVar1 = PlayercardCache_DefaultCard(param_3);
+    return uVar1;
+  }
+  return 0xffffffff849f5050;
+}
+
+
+// 082A390F0  PlayercardCache_Upload  (social/playercard_cache.cpp:999)
+
+byte * PlayercardCache_Upload(void)
+
+{
+  byte bVar1;
+  byte bVar2;
+  byte *_Dst;
+  byte *pbVar4;
+  undefined8 uVar3;
+  byte *pbVar5;
+  byte *pbVar6;
+  longlong lVar7;
+  byte *_Src;
+  
+  _Dst = (byte *)FUN_82c7e518();
+  if (*(char *)(DAT_8303f784 + 0x10) != '\0') {
+    lVar7 = 0;
+    do {
+      _Dst = (byte *)CL_IsLocalClientActive(lVar7);
+      if (((uint)_Dst & 0xff) != 0) {
+        pbVar4 = (byte *)CL_ControllerIndexFromClientNum(lVar7);
+        _Dst = pbVar4;
+        if ((&DAT_849f50b8)[(int)pbVar4] == 2) {
+          uVar3 = PlayerCards_GetLiveProfileDataForController();
+          _Src = &DAT_849f5110 + (int)pbVar4 * 0x2a50;
+          PlayercardCache_CompressToBuffer(uVar3,_Src);
+          _Dst = &DAT_849f4f48 + (int)pbVar4 * 0x41;
+          pbVar6 = _Dst;
+          pbVar5 = _Src;
+          do {
+            bVar1 = *pbVar6;
+            bVar2 = *pbVar5;
+            if ((ulonglong)bVar1 - (ulonglong)bVar2 != 0) break;
+            pbVar6 = pbVar6 + 1;
+            pbVar5 = pbVar5 + 1;
+          } while (pbVar6 != (byte *)((int)pbVar4 * 0x41 + -0x7b60b077));
+          if ((int)((ulonglong)bVar1 - (ulonglong)bVar2) != 0) {
+            _Dst = memcpy(_Dst,_Src,0x41);
+            (&DAT_849f50b8)[(int)pbVar4] = 0;
+          }
+        }
+      }
+      lVar7 = lVar7 + 1;
+    } while ((int)lVar7 < 2);
+  }
+  return _Dst;
+}
+
+
+// 082A38170  PlayercardCache_Download  (social/playercard_cache.cpp:1042)
+
+void PlayercardCache_Download(void)
+
+{
+  int iVar1;
+  
+  Cmd_LocalClientNum();
+  iVar1 = CL_ControllerIndexFromClientNum();
+  if ((&DAT_849f50a8)[iVar1] == 2) {
+    (&DAT_849f50a8)[iVar1] = 0;
+  }
+  return;
+}
+
+
+// 082A381B8  PlayercardCache_AddFromParty  (social/playercard_cache.cpp:1054)
+
+void PlayercardCache_AddFromParty(undefined8 param_1,undefined8 param_2,longlong param_3)
+
+{
+  int iVar1;
+  undefined8 uVar2;
+  undefined1 *puVar3;
+  undefined8 *puVar4;
+  undefined1 *puVar5;
+  longlong lVar6;
+  undefined8 uStack_c8;
+  undefined4 uStack_bc;
+  undefined4 local_b8;
+  undefined4 local_b4;
+  undefined4 local_b0;
+  undefined1 auStack_a8 [31];
+  undefined1 uStack_89;
+  undefined1 local_88 [12];
+  undefined1 local_7c;
+  undefined1 local_7b [7];
+  undefined4 local_74;
+  undefined4 local_70;
+  undefined4 local_6c;
+  undefined8 uStack_68;
+  undefined1 local_60;
+  undefined2 uStack_5f;
+  undefined2 uStack_5d;
+  undefined1 uStack_5b;
+  undefined1 uStack_5a;
+  undefined1 uStack_59;
+  undefined1 local_58 [5];
+  undefined1 auStack_53 [6];
+  undefined1 local_4d;
+  undefined2 local_4c;
+  
+  uVar2 = FUN_82c7e52c();
+  puVar4 = &uStack_c8;
+  lVar6 = 0xb;
+  do {
+    puVar4 = puVar4 + 1;
+    *puVar4 = 0;
+    lVar6 = lVar6 + -1;
+  } while (lVar6 != 0);
+  puVar4 = &uStack_68;
+  lVar6 = 8;
+  do {
+    puVar4 = puVar4 + 1;
+    *puVar4 = 0;
+    lVar6 = lVar6 + -1;
+  } while (lVar6 != 0);
+  iVar1 = (int)param_3;
+  uStack_bc = *(undefined4 *)(iVar1 + 8);
+  local_b8 = *(undefined4 *)(iVar1 + 0xc);
+  local_b4 = *(undefined4 *)(iVar1 + 0x10);
+  local_b0 = *(undefined4 *)(iVar1 + 0x14);
+  I_strncpyz(auStack_a8,param_3 + 0x40,0x20);
+  I_strncpyz(local_88,param_3 + 0x60,5);
+  local_7c = *(undefined1 *)(iVar1 + 0x6c);
+  I_strncpyz(local_7b,param_3 + 0x6d,5);
+  local_6c = *(undefined4 *)(iVar1 + 0x20);
+  local_74 = *(undefined4 *)(iVar1 + 0x74);
+  puVar3 = local_58;
+  local_60 = 4;
+  puVar5 = &uStack_89;
+  lVar6 = 5;
+  uStack_5d = (undefined2)local_6c;
+  uStack_5b = (undefined1)uStack_bc;
+  uStack_5a = (undefined1)local_b8;
+  local_58[0] = (undefined1)local_b0;
+  local_70 = *(undefined4 *)(iVar1 + 0x1c);
+  uStack_59 = (undefined1)local_b4;
+  uStack_5f = (undefined2)local_70;
+  do {
+    puVar5 = puVar5 + 1;
+    puVar3 = puVar3 + 1;
+    *puVar3 = *puVar5;
+    lVar6 = lVar6 + -1;
+  } while (lVar6 != 0);
+  puVar5 = &local_7c;
+  puVar3 = auStack_53;
+  lVar6 = 5;
+  do {
+    puVar5 = puVar5 + 1;
+    puVar3 = puVar3 + 1;
+    *puVar3 = *puVar5;
+    lVar6 = lVar6 + -1;
+  } while (lVar6 != 0);
+  local_4c = (undefined2)local_74;
+  local_4d = local_7c;
+  Playercard_AddToCache(uVar2,param_2,&local_60);
+  return;
 }
 
 
@@ -718,6 +1356,17 @@ void PlayercardCache_RegisterCommands(void)
   Cmd_AddCommandInternal(0xffffffff82236f9c,0xffffffff82a390f0,0xffffffff849ffa44);
   Cmd_AddCommandInternal(0xffffffff82236f88,0xffffffff82a38170,0xffffffff849ffa30);
   return;
+}
+
+
+// 082A38300  PublicProfileInfo::PublicProfileInfo  (social/playercard_cache.cpp:1092)
+
+undefined4 * PublicProfileInfo__PublicProfileInfo(undefined4 *param_1)
+
+{
+  bdProfileInfo__bdProfileInfo();
+  *param_1 = &PTR_PublicProfileInfo___scalar_deleting_destructor__82236f20;
+  return param_1;
 }
 
 
@@ -783,13 +1432,62 @@ undefined8 PublicProfileInfo__sizeOf(void)
 }
 
 
+// 082A392F0  PublicProfileInfo::`scalar_deleting_destructor'  (line unknown)
+
+undefined8 PublicProfileInfo___scalar_deleting_destructor_(undefined8 param_1,ulonglong param_2)
+
+{
+  bdProfileInfo___bdProfileInfo();
+  if ((param_2 & 1) != 0) {
+    bdMemory__deallocate(param_1);
+  }
+  return param_1;
+}
+
+
 // 082CB8EE0  `dynamic_atexit_destructor_for_'g_DWPlayercardCacheUploadTask''  (line unknown)
 
 void _dynamic_atexit_destructor_for__g_DWPlayercardCacheUploadTask__(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined4 *puVar1;
+  uint uVar2;
+  longlong lVar3;
+  longlong lVar4;
+  uint *puVar5;
+  longlong lVar6;
+  uint *puVar7;
+  char in_RESERVE;
+  byte in_cr0;
+  
   FUN_82c7e52c();
+  lVar6 = 3;
+  puVar7 = &DAT_849f50dc;
+  do {
+    puVar7 = puVar7 + -1;
+    if ((ulonglong)*puVar7 != 0) {
+      lVar4 = (ulonglong)*puVar7 + 4;
+      do {
+        puVar5 = (uint *)lVar4;
+        lVar3 = (ulonglong)*puVar5 - 1;
+        if (in_RESERVE != '\0') {
+          uVar2 = storeWordConditionalIndexed(lVar3,0,lVar4);
+          *puVar5 = uVar2;
+          in_cr0 = 2;
+        }
+      } while (!(bool)(in_cr0 >> 1 & 1));
+      if ((int)lVar3 == 0) {
+        puVar1 = (undefined4 *)*puVar7;
+        if (puVar1 != (undefined4 *)0x0) {
+          (**(code **)*puVar1)(puVar1,1);
+        }
+        *puVar7 = 0;
+      }
+    }
+    lVar6 = lVar6 + -1;
+    in_cr0 = (lVar6 == 0) << 1;
+  } while (-1 < lVar6);
+  return;
 }
 
 
@@ -798,8 +1496,44 @@ void _dynamic_atexit_destructor_for__g_DWPlayercardCacheUploadTask__(void)
 void _dynamic_atexit_destructor_for__g_DWPlayercardCacheDownloadTask__(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined4 *puVar1;
+  uint uVar2;
+  longlong lVar3;
+  longlong lVar4;
+  uint *puVar5;
+  longlong lVar6;
+  uint *puVar7;
+  char in_RESERVE;
+  byte in_cr0;
+  
   FUN_82c7e52c();
+  lVar6 = 3;
+  puVar7 = (uint *)0x849f50ec;
+  do {
+    puVar7 = puVar7 + -1;
+    if ((ulonglong)*puVar7 != 0) {
+      lVar4 = (ulonglong)*puVar7 + 4;
+      do {
+        puVar5 = (uint *)lVar4;
+        lVar3 = (ulonglong)*puVar5 - 1;
+        if (in_RESERVE != '\0') {
+          uVar2 = storeWordConditionalIndexed(lVar3,0,lVar4);
+          *puVar5 = uVar2;
+          in_cr0 = 2;
+        }
+      } while (!(bool)(in_cr0 >> 1 & 1));
+      if ((int)lVar3 == 0) {
+        puVar1 = (undefined4 *)*puVar7;
+        if (puVar1 != (undefined4 *)0x0) {
+          (**(code **)*puVar1)(puVar1,1);
+        }
+        *puVar7 = 0;
+      }
+    }
+    lVar6 = lVar6 + -1;
+    in_cr0 = (lVar6 == 0) << 1;
+  } while (-1 < lVar6);
+  return;
 }
 
 

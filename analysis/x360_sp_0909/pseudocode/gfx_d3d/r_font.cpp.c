@@ -11,30 +11,30 @@ int R_GetCharacterGlyph(int param_1,uint param_2)
   int iVar4;
   
   if ((0x1f < param_2) && (param_2 < 0x80)) {
+    iVar1 = *(int *)(param_1 + 0x14);
     iVar2 = (param_2 - 0x20) * 0x18;
-    if (*(ushort *)(iVar2 + *(int *)(param_1 + 0x14)) != param_2) {
-                    /* WARNING: Subroutine does not return */
+    if (*(ushort *)(iVar2 + iVar1) != param_2) {
       MyAssertHandler(0xffffffff821ee400,0x38,0,0xffffffff82000bdc,0xffffffff821ee450);
     }
-    return iVar2 + *(int *)(param_1 + 0x14);
+    return iVar2 + iVar1;
   }
-  iVar2 = 0x60;
-  iVar1 = *(int *)(param_1 + 8) + -1;
-  if (0x5f < iVar1) {
+  iVar1 = 0x60;
+  iVar2 = *(int *)(param_1 + 8) + -1;
+  if (0x5f < iVar2) {
     do {
-      uVar3 = iVar2 + iVar1;
+      uVar3 = iVar1 + iVar2;
       iVar4 = ((int)uVar3 >> 1) + (uint)((int)uVar3 < 0 && (uVar3 & 1) != 0);
       uVar3 = (uint)*(ushort *)(iVar4 * 0x18 + *(int *)(param_1 + 0x14));
       if (uVar3 == param_2) {
         return iVar4 * 0x18 + *(int *)(param_1 + 0x14);
       }
       if (uVar3 < param_2) {
-        iVar2 = iVar4 + 1;
+        iVar1 = iVar4 + 1;
       }
       else {
-        iVar1 = iVar4 + -1;
+        iVar2 = iVar4 + -1;
       }
-    } while (iVar2 <= iVar1);
+    } while (iVar1 <= iVar2);
   }
   return *(int *)(param_1 + 0x14) + 0x150;
 }
@@ -55,11 +55,108 @@ undefined8 R_IsSpace(uint param_1)
 
 // 0828E5FD8  GetGlyphFromUTF8  (gfx_d3d/r_font.cpp:98)
 
-void GetGlyphFromUTF8(void)
+ulonglong GetGlyphFromUTF8(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  byte *pbVar1;
+  uint uVar2;
+  undefined4 *puVar3;
+  ulonglong uVar4;
+  
+  pbVar1 = (byte *)FUN_82a8cfd8();
+  if (pbVar1 == (byte *)0x0) {
+    MyAssertHandler(0xffffffff821ee400,0x65,0,0xffffffff82000bdc,0xffffffff821ee47c);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821ee400,0x66,0,0xffffffff82000bdc,0xffffffff821ee468);
+  }
+  puVar3 = (undefined4 *)param_2;
+  *puVar3 = 0;
+  uVar4 = (ulonglong)*pbVar1;
+  if ((*pbVar1 & 0x80) == 0) {
+    *puVar3 = 1;
+  }
+  else {
+    if ((uVar4 & 0xe0) == 0xc0) {
+      uVar4 = (ulonglong)pbVar1[1] & 0x7f | (uVar4 & 0x1f) << 6;
+      if (0x7f < (uint)uVar4) {
+        *puVar3 = 2;
+        return uVar4;
+      }
+    }
+    else if ((uVar4 & 0xf0) == 0xe0) {
+      uVar4 = ((uVar4 & 0xf) << 6 | (ulonglong)pbVar1[1]) << 6 | (ulonglong)pbVar1[2] & 0x7f;
+      uVar2 = (uint)uVar4;
+      if ((0x7ff < uVar2) && ((uVar2 < 0xd800 || (0xdfff < uVar2)))) {
+        *puVar3 = 3;
+        return uVar4;
+      }
+    }
+    else if ((uVar4 & 0xf8) == 0xf0) {
+      uVar4 = (((uVar4 & 0xf) << 6 | (ulonglong)pbVar1[1]) << 6 | (ulonglong)pbVar1[2]) << 6 |
+              (ulonglong)pbVar1[3] & 0x7f;
+      uVar2 = (uint)uVar4;
+      if ((0xffff < uVar2) && (uVar2 < 0x10ffff)) {
+        *puVar3 = 4;
+        return uVar4;
+      }
+    }
+    uVar4 = 0xffffffffffffffff;
+  }
+  return uVar4;
+}
+
+
+// 0828E6AF0  MakeUTF8NameSafeForAllLanguages  (gfx_d3d/r_font.cpp:147)
+
+longlong MakeUTF8NameSafeForAllLanguages(undefined8 param_1,int param_2)
+
+{
+  char cVar1;
+  bool bVar2;
+  char *pcVar4;
+  ulonglong uVar3;
+  uint uVar5;
+  short *psVar6;
+  longlong lVar7;
+  uint local_30 [12];
+  
+  pcVar4 = (char *)FUN_82a8cfd8();
+  if (pcVar4 == (char *)0x0) {
+    MyAssertHandler(0xffffffff821ee400,0x98,0,0xffffffff82000bdc,0xffffffff82000be0);
+  }
+  if (0x400 < param_2) {
+    MyAssertHandler(0xffffffff821ee400,0x99,0,0xffffffff82000bdc,0xffffffff821ee504);
+  }
+  lVar7 = 0;
+  uVar3 = DB_FindXAssetHeader(0x18,0xffffffff821891e4,0);
+  cVar1 = *pcVar4;
+  while( true ) {
+    if (cVar1 == '\0') {
+      return lVar7;
+    }
+    uVar5 = GetGlyphFromUTF8(pcVar4,local_30);
+    if (uVar5 == 0xffffffff) break;
+    if ((lVar7 == 0) && (uVar5 != 0x5f)) {
+      if (((uVar5 == 9) ||
+          ((((uVar5 == 0xd || (uVar5 == 10)) || (uVar5 == 0x20)) || (uVar5 == 0xa0)))) ||
+         ((0x1fff < uVar5 && (uVar5 < 0x200c)))) {
+        bVar2 = true;
+      }
+      else {
+        bVar2 = false;
+      }
+      if (((!bVar2) && (uVar5 != 0x2e)) &&
+         (((uVar3 & 0xffffffff) == 0 ||
+          ((psVar6 = (short *)R_GetCharacterGlyph(uVar3), psVar6 == (short *)0x0 ||
+           (*psVar6 != 0x2e)))))) {
+        lVar7 = 1;
+      }
+    }
+    pcVar4 = pcVar4 + local_30[0];
+    cVar1 = *pcVar4;
+  }
+  return lVar7;
 }
 
 
@@ -81,11 +178,9 @@ MakeWideCharNameSafeForAllLanguages(undefined8 param_1,ulonglong param_2,longlon
   
   uVar3 = FUN_82a8cfc4();
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821ee400,0xbb,0,0xffffffff82000bdc,0xffffffff82000be0);
   }
   if ((uVar3 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821ee400,0xbc,0,0xffffffff82000bdc,0xffffffff821ee524);
   }
   uVar8 = (uVar3 + param_3) - 1;
@@ -162,11 +257,22 @@ void R_RegisterFont(undefined8 param_1,longlong param_2)
 
 // 0828E6230  R_NormalizedTextScale  (gfx_d3d/r_font.cpp:325)
 
-void R_NormalizedTextScale(void)
+double R_NormalizedTextScale(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar1;
+  double extraout_f1;
+  double dVar2;
+  
+  iVar1 = FUN_82a8cfdc();
+  dVar2 = extraout_f1;
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff821ee400,0x146,0,0xffffffff82000bdc,0xffffffff820141fc);
+  }
+  if (*(int *)(iVar1 + 4) < 1) {
+    MyAssertHandler(0xffffffff821ee400,0x147,0,0xffffffff82000bdc,0xffffffff821ee4c8);
+  }
+  return (double)((float)(dVar2 * 48.0) / (float)(longlong)*(int *)(iVar1 + 4));
 }
 
 
@@ -184,11 +290,56 @@ undefined1 R_LetterWidth(undefined8 param_1,undefined8 param_2)
 
 // 0828E6308  R_TextWidth  (gfx_d3d/r_font.cpp:339)
 
-void R_TextWidth(void)
+longlong R_TextWidth(undefined8 param_1,int param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  char cVar1;
+  int iVar2;
+  int iVar3;
+  longlong lVar4;
+  longlong lVar5;
+  char *in_stack_00000014;
+  
+  in_stack_00000014 = (char *)FUN_82a8cfd4();
+  if (in_stack_00000014 == (char *)0x0) {
+    MyAssertHandler(0xffffffff821ee400,0x159,0,0xffffffff82000bdc,0xffffffff82013ec0);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821ee400,0x15a,0,0xffffffff82000bdc,0xffffffff820141fc);
+  }
+  lVar5 = 0;
+  lVar4 = 0;
+  if (param_2 < 1) {
+    param_2 = 0x7fffffff;
+  }
+  cVar1 = *in_stack_00000014;
+  iVar3 = 0;
+  do {
+    if ((cVar1 == '\0') || (param_2 <= iVar3)) {
+      return lVar4;
+    }
+    iVar2 = SEH_ReadCharFromString(&stack0x00000014);
+    if ((iVar2 == 0xd) || (iVar2 == 10)) {
+      lVar5 = 0;
+    }
+    else if (iVar2 == 0x5e) {
+      if ((in_stack_00000014 == (char *)0x0) ||
+         (((cVar1 = *in_stack_00000014, cVar1 == '^' || (cVar1 < '0')) || (';' < cVar1)))) {
+LAB_828e641c:
+        iVar2 = R_GetCharacterGlyph(param_3);
+        lVar5 = (ulonglong)*(byte *)(iVar2 + 4) + lVar5;
+        if ((int)lVar4 < (int)lVar5) {
+          lVar4 = lVar5;
+        }
+        iVar3 = iVar3 + 1;
+      }
+      else {
+        in_stack_00000014 = in_stack_00000014 + 1;
+      }
+    }
+    else if ((iVar2 != 0x1f) && (iVar2 != 0x1e)) goto LAB_828e641c;
+    cVar1 = *in_stack_00000014;
+  } while( true );
 }
 
 
@@ -198,7 +349,6 @@ undefined4 R_TextHeight(int param_1)
 
 {
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821ee400,0x181,0,0xffffffff82000bdc,0xffffffff820141fc);
   }
   return *(undefined4 *)(param_1 + 4);
@@ -241,8 +391,8 @@ char * R_TextLineWrapPosition(undefined8 param_1,int param_2,int param_3,ulonglo
   longlong local_60;
   
   pcVar5 = (char *)FUN_82a8cfc8();
+  dVar11 = extraout_f1;
   if (pcVar5 == (char *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821ee400,0x194,0,0xffffffff82000bdc,0xffffffff82013ec0);
   }
   iVar10 = 0;
@@ -251,7 +401,6 @@ char * R_TextLineWrapPosition(undefined8 param_1,int param_2,int param_3,ulonglo
   }
   pcVar8 = (char *)0x0;
   cVar1 = *pcVar5;
-  dVar11 = extraout_f1;
   local_70[0] = pcVar5;
   pcVar3 = (char *)0x0;
   while (pcVar9 = local_70[0], cVar1 != '\0') {
@@ -327,20 +476,141 @@ LAB_828e6738:
 
 // 0828E6758  R_TextLineBreakPosition  (gfx_d3d/r_font.cpp:464)
 
-void R_TextLineBreakPosition(void)
+char * R_TextLineBreakPosition
+                 (undefined8 param_1,int param_2,ulonglong param_3,undefined8 param_4,
+                 ulonglong param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  char cVar1;
+  char *pcVar3;
+  ulonglong uVar2;
+  int iVar4;
+  uint uVar5;
+  int *piVar6;
+  int iVar7;
+  double extraout_f1;
+  double dVar8;
+  char *local_60 [2];
+  longlong local_58;
+  longlong local_50;
+  
+  pcVar3 = (char *)FUN_82a8cfd0();
+  dVar8 = extraout_f1;
+  if (pcVar3 == (char *)0x0) {
+    MyAssertHandler(0xffffffff821ee400,0x1d6,0,0xffffffff82000bdc,0xffffffff82013ec0);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821ee400,0x1d7,0,0xffffffff82000bdc,0xffffffff820141fc);
+  }
+  if ((param_5 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821ee400,0x1d8,0,0xffffffff82000bdc,0xffffffff821ee4e0);
+  }
+  iVar7 = 0;
+  piVar6 = (int *)param_5;
+  *piVar6 = 0;
+  cVar1 = *pcVar3;
+  do {
+    local_60[0] = pcVar3;
+    if (((cVar1 == '\0') || (uVar2 = SEH_ReadCharFromString(local_60), (uVar2 & 0xffffffff) == 10))
+       || ((uVar2 & 0xffffffff) == 0xd)) {
+      return local_60[0];
+    }
+    if ((uVar2 & 0xffffffff) == 0x5e) {
+      if (((local_60[0] == (char *)0x0) || (cVar1 = *local_60[0], cVar1 == '^')) ||
+         ((cVar1 < '0' || (';' < cVar1)))) {
+        if ((*local_60[0] != '\x01') && (*local_60[0] != '\x02')) goto LAB_828e68c4;
+        uVar5 = (local_60[0][1] + -0x10) * *(int *)((int)param_3 + 4) + 0x10;
+        local_60[0] = local_60[0] + local_60[0][3] + 4;
+        uVar5 = ((int)uVar5 >> 5) + (uint)((int)uVar5 < 0 && (uVar5 & 0x1f) != 0);
+        goto LAB_828e68d4;
+      }
+      local_60[0] = local_60[0] + 1;
+    }
+    else {
+LAB_828e68c4:
+      iVar4 = R_GetCharacterGlyph(param_3,uVar2);
+      uVar5 = (uint)*(byte *)(iVar4 + 4);
+LAB_828e68d4:
+      iVar7 = uVar5 + iVar7;
+      local_58 = (longlong)param_2;
+      local_50 = (longlong)iVar7;
+      if ((float)local_58 < (float)((double)local_50 * dVar8)) {
+        return pcVar3;
+      }
+      *piVar6 = *piVar6 + 1;
+    }
+    cVar1 = *local_60[0];
+    pcVar3 = local_60[0];
+  } while( true );
 }
 
 
 // 0828E6958  R_ConsoleTextWidth  (gfx_d3d/r_font.cpp:513)
 
-void R_ConsoleTextWidth(void)
+longlong R_ConsoleTextWidth(undefined8 param_1,longlong param_2,ulonglong param_3,int param_4,
+                           undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  char cVar1;
+  uint uVar2;
+  uint uVar3;
+  int iVar4;
+  longlong lVar5;
+  ulonglong uVar6;
+  int iVar7;
+  uint uVar8;
+  char *pcVar9;
+  longlong lVar10;
+  ulonglong uVar11;
+  uint local_50;
+  undefined1 local_4c [2];
+  undefined1 local_4a;
+  undefined1 local_49;
+  undefined1 local_48;
+  
+  lVar5 = FUN_82a8cfd0();
+  uVar11 = param_2 - 1;
+  uVar2 = (uint)uVar11;
+  if ((uVar2 & (uint)param_2) != 0) {
+    MyAssertHandler(0xffffffff821ee400,0x209,0,0xffffffff82000bdc,0xffffffff821ee4ec);
+  }
+  uVar8 = (uint)param_3;
+  uVar3 = uVar8 + param_4;
+  lVar10 = 0;
+  local_48 = 0;
+  do {
+    if (uVar8 == (uVar3 & uVar2)) {
+      return lVar10;
+    }
+    iVar7 = (int)param_3;
+    iVar4 = (int)lVar5;
+    local_4c[0] = *(undefined1 *)(iVar7 + iVar4);
+    local_4a = *(undefined1 *)((iVar7 + 2U & uVar2) + iVar4);
+    local_49 = *(undefined1 *)((iVar7 + 3U & uVar2) + iVar4);
+    uVar6 = SEH_DecodeLetter(local_4c,&local_50);
+    param_3 = local_50 + param_3 & uVar11;
+    if ((uVar6 & 0xffffffff) == 0x5e) {
+      pcVar9 = (char *)(param_3 + lVar5);
+      if ((((param_3 + lVar5 == 0) || (cVar1 = *pcVar9, cVar1 == '^')) || (cVar1 < '0')) ||
+         (';' < cVar1)) {
+        cVar1 = *pcVar9;
+        if ((cVar1 != '\x01') && (cVar1 != '\x02')) goto LAB_828e6ac8;
+        uVar8 = (*(char *)(((int)param_3 + 1U & uVar2) + iVar4) + -0x10) *
+                *(int *)((int)param_5 + 4) + 0x10;
+        param_3 = (longlong)*(char *)(((int)param_3 + 3U & uVar2) + iVar4) + param_3 + 4 & uVar11;
+        uVar6 = (longlong)((int)uVar8 >> 5) + (ulonglong)((int)uVar8 < 0 && (uVar8 & 0x1f) != 0);
+        goto LAB_828e6ad4;
+      }
+      param_3 = param_3 + 1 & uVar11;
+    }
+    else {
+LAB_828e6ac8:
+      iVar7 = R_GetCharacterGlyph(param_5,uVar6);
+      uVar6 = (ulonglong)*(byte *)(iVar7 + 4);
+LAB_828e6ad4:
+      lVar10 = uVar6 + lVar10;
+    }
+    uVar8 = (uint)param_3;
+  } while( true );
 }
 

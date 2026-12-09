@@ -20,6 +20,239 @@ LAB_82a40af8:
 ; 082A40240  OAPIPELINE::FilterFl32GeneralSafe  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/oapipeline/source/core/oapfilter.cpp:157)
   082A40240  7D8802A6             mfspr r12,LR
   082A40244  4804CD99             bl 0x82a8cfdc
+  082A40248  8143001C             lwz r10,0x1c(r3)
+  082A4024C  3D208202             lis r9,-0x7dfe
+  082A40250  80C30020             lwz r6,0x20(r3)
+  082A40254  80E30018             lwz r7,0x18(r3)
+  082A40258  81630004             lwz r11,0x4(r3)
+  082A4025C  81030000             lwz r8,0x0(r3)
+  082A40260  2B070001             cmplwi cr6,r7,0x1
+  082A40264  9141FFD0             stw r10,-0x30(r1)
+  082A40268  C1892004             lfs f12,0x2004(r9)
+  082A4026C  C001FFD0             lfs f0,-0x30(r1)
+  082A40270  90C1FFD0             stw r6,-0x30(r1)
+  082A40274  C1A1FFD0             lfs f13,-0x30(r1)
+  082A40278  83A30008             lwz r29,0x8(r3)
+  082A4027C  8143000C             lwz r10,0xc(r3)
+  082A40280  ED8C0028             fsubs f12,f12,f0
+  082A40284  80C30010             lwz r6,0x10(r3)
+  082A40288  81230014             lwz r9,0x14(r3)
+  082A4028C  41980280             blt cr6,0x82a4050c
+  082A40290  419A01FC             beq cr6,0x82a4048c
+  082A40294  2B070003             cmplwi cr6,r7,0x3
+  082A40298  41980174             blt cr6,0x82a4040c
+  082A4029C  419A00EC             beq cr6,0x82a40388
+  082A402A0  2B070005             cmplwi cr6,r7,0x5
+  082A402A4  41980078             blt cr6,0x82a4031c
+  082A402A8  409A02E0             bne cr6,0x82a40588
+  082A402AC  7D464B97             divwu. r10,r6,r9
+  082A402B0  0CC90000             twllei r9,0x0
+  082A402B4  418202D4             beq 0x82a40588
+  082A402B8  5523103A             rlwinm r3,r9,0x2,0x0,0x1d
+  082A402BC  7CAB4050             subf r5,r11,r8
+  082A402C0  7D445378             or r4,r10,r10
+LAB_82a402c4:
+  082A402C4  2B090000             cmplwi cr6,r9,0x0
+  082A402C8  419A0044             beq cr6,0x82a4030c
+  082A402CC  7D1D2850             subf r8,r29,r5
+  082A402D0  7D2903A6             mtspr CTR,r9
+  082A402D4  38EB0020             addi r7,r11,0x20
+  082A402D8  7FAAEB78             or r10,r29,r29
+  082A402DC  7D085A14             add r8,r8,r11
+  082A402E0  7CDD5850             subf r6,r29,r11
+LAB_82a402e4:
+  082A402E4  7DA8542E             lfsx f13,r8,r10
+  082A402E8  ED6D0032             fmuls f11,f13,f0
+  082A402EC  C14A0000             lfs f10,0x0(r10)
+  082A402F0  ED6A5B3A             fmadds f11,f10,f12,f11
+  082A402F4  7C003A2C             dcbt 0,r7
+  082A402F8  EDAD5828             fsubs f13,f13,f11
+  082A402FC  D16A0000             stfs f11,0x0(r10)
+  082A40300  7DA6552E             stfsx f13,r6,r10
+  082A40304  394A0004             addi r10,r10,0x4
+  082A40308  4200FFDC             bdnz 0x82a402e4
+LAB_82a4030c:
+  082A4030C  3484FFFF             subic. r4,r4,0x1
+  082A40310  7D635A14             add r11,r3,r11
+  082A40314  4082FFB0             bne 0x82a402c4
+  082A40318  48000270             b 0x82a40588
+LAB_82a4031c:
+  082A4031C  7D464B97             divwu. r10,r6,r9
+  082A40320  0CC90000             twllei r9,0x0
+  082A40324  41820264             beq 0x82a40588
+  082A40328  5523103A             rlwinm r3,r9,0x2,0x0,0x1d
+  082A4032C  7CAB4050             subf r5,r11,r8
+  082A40330  7D445378             or r4,r10,r10
+LAB_82a40334:
+  082A40334  2B090000             cmplwi cr6,r9,0x0
+  082A40338  419A0040             beq cr6,0x82a40378
+  082A4033C  7D1D2850             subf r8,r29,r5
+  082A40340  7D2903A6             mtspr CTR,r9
+  082A40344  38EB0020             addi r7,r11,0x20
+  082A40348  7FAAEB78             or r10,r29,r29
+  082A4034C  7D085A14             add r8,r8,r11
+  082A40350  7CDD5850             subf r6,r29,r11
+LAB_82a40354:
+  082A40354  C1AA0000             lfs f13,0x0(r10)
+  082A40358  EDAD0332             fmuls f13,f13,f12
+  082A4035C  7D6A442E             lfsx f11,r10,r8
+  082A40360  EDAB683A             fmadds f13,f11,f0,f13
+  082A40364  7C003A2C             dcbt 0,r7
+  082A40368  D1AA0000             stfs f13,0x0(r10)
+  082A4036C  7DAA352E             stfsx f13,r10,r6
+  082A40370  394A0004             addi r10,r10,0x4
+  082A40374  4200FFE0             bdnz 0x82a40354
+LAB_82a40378:
+  082A40378  3484FFFF             subic. r4,r4,0x1
+  082A4037C  7D635A14             add r11,r3,r11
+  082A40380  4082FFB4             bne 0x82a40334
+  082A40384  48000204             b 0x82a40588
+LAB_82a40388:
+  082A40388  7CE64B97             divwu. r7,r6,r9
+  082A4038C  0CC90000             twllei r9,0x0
+  082A40390  418201F8             beq 0x82a40588
+  082A40394  553E103A             rlwinm r30,r9,0x2,0x0,0x1d
+  082A40398  7C6B4050             subf r3,r11,r8
+  082A4039C  7CFF3B78             or r31,r7,r7
+LAB_82a403a0:
+  082A403A0  2B090000             cmplwi cr6,r9,0x0
+  082A403A4  419A0058             beq cr6,0x82a403fc
+  082A403A8  7CEA1850             subf r7,r10,r3
+  082A403AC  7D2903A6             mtspr CTR,r9
+  082A403B0  38CB0020             addi r6,r11,0x20
+  082A403B4  7CA75A14             add r5,r7,r11
+  082A403B8  7D485378             or r8,r10,r10
+  082A403BC  7CEAE850             subf r7,r10,r29
+  082A403C0  7C8A5850             subf r4,r10,r11
+LAB_82a403c4:
+  082A403C4  7D87442E             lfsx f12,r7,r8
+  082A403C8  7D65442E             lfsx f11,r5,r8
+  082A403CC  ED6B6028             fsubs f11,f11,f12
+  082A403D0  C1480000             lfs f10,0x0(r8)
+  082A403D4  ED6A5B7C             fnmsubs f11,f10,f13,f11
+  082A403D8  ED4B503A             fmadds f10,f11,f0,f10
+  082A403DC  ED8A603A             fmadds f12,f10,f0,f12
+  082A403E0  7C00322C             dcbt 0,r6
+  082A403E4  ED6C582A             fadds f11,f12,f11
+  082A403E8  D1480000             stfs f10,0x0(r8)
+  082A403EC  7D87452E             stfsx f12,r7,r8
+  082A403F0  7D64452E             stfsx f11,r4,r8
+  082A403F4  39080004             addi r8,r8,0x4
+  082A403F8  4200FFCC             bdnz 0x82a403c4
+LAB_82a403fc:
+  082A403FC  37FFFFFF             subic. r31,r31,0x1
+  082A40400  7D7E5A14             add r11,r30,r11
+  082A40404  4082FF9C             bne 0x82a403a0
+  082A40408  48000180             b 0x82a40588
+LAB_82a4040c:
+  082A4040C  7CE64B97             divwu. r7,r6,r9
+  082A40410  0CC90000             twllei r9,0x0
+  082A40414  41820174             beq 0x82a40588
+  082A40418  553E103A             rlwinm r30,r9,0x2,0x0,0x1d
+  082A4041C  7C6B4050             subf r3,r11,r8
+  082A40420  7CFF3B78             or r31,r7,r7
+LAB_82a40424:
+  082A40424  2B090000             cmplwi cr6,r9,0x0
+  082A40428  419A0054             beq cr6,0x82a4047c
+  082A4042C  7CEA1850             subf r7,r10,r3
+  082A40430  7D2903A6             mtspr CTR,r9
+  082A40434  38CB0020             addi r6,r11,0x20
+  082A40438  7CA75A14             add r5,r7,r11
+  082A4043C  7D485378             or r8,r10,r10
+  082A40440  7CEAE850             subf r7,r10,r29
+  082A40444  7C8A5850             subf r4,r10,r11
+LAB_82a40448:
+  082A40448  7D883C2E             lfsx f12,r8,r7
+  082A4044C  7D682C2E             lfsx f11,r8,r5
+  082A40450  ED6B6028             fsubs f11,f11,f12
+  082A40454  C1480000             lfs f10,0x0(r8)
+  082A40458  ED6A5B7C             fnmsubs f11,f10,f13,f11
+  082A4045C  ED4B503A             fmadds f10,f11,f0,f10
+  082A40460  7C00322C             dcbt 0,r6
+  082A40464  ED8A603A             fmadds f12,f10,f0,f12
+  082A40468  D1480000             stfs f10,0x0(r8)
+  082A4046C  7D883D2E             stfsx f12,r8,r7
+  082A40470  7D68252E             stfsx f11,r8,r4
+  082A40474  39080004             addi r8,r8,0x4
+  082A40478  4200FFD0             bdnz 0x82a40448
+LAB_82a4047c:
+  082A4047C  37FFFFFF             subic. r31,r31,0x1
+  082A40480  7D7E5A14             add r11,r30,r11
+  082A40484  4082FFA0             bne 0x82a40424
+  082A40488  48000100             b 0x82a40588
+LAB_82a4048c:
+  082A4048C  7CE64B97             divwu. r7,r6,r9
+  082A40490  0CC90000             twllei r9,0x0
+  082A40494  418200F4             beq 0x82a40588
+  082A40498  553E103A             rlwinm r30,r9,0x2,0x0,0x1d
+  082A4049C  7C6B4050             subf r3,r11,r8
+  082A404A0  7CFF3B78             or r31,r7,r7
+LAB_82a404a4:
+  082A404A4  2B090000             cmplwi cr6,r9,0x0
+  082A404A8  419A0054             beq cr6,0x82a404fc
+  082A404AC  7CEA1850             subf r7,r10,r3
+  082A404B0  7D2903A6             mtspr CTR,r9
+  082A404B4  38CB0020             addi r6,r11,0x20
+  082A404B8  7CA75A14             add r5,r7,r11
+  082A404BC  7D485378             or r8,r10,r10
+  082A404C0  7CEAE850             subf r7,r10,r29
+  082A404C4  7C8A5850             subf r4,r10,r11
+LAB_82a404c8:
+  082A404C8  7D883C2E             lfsx f12,r8,r7
+  082A404CC  7D682C2E             lfsx f11,r8,r5
+  082A404D0  ED6B6028             fsubs f11,f11,f12
+  082A404D4  C1480000             lfs f10,0x0(r8)
+  082A404D8  ED6A5B7C             fnmsubs f11,f10,f13,f11
+  082A404DC  ED6B503A             fmadds f11,f11,f0,f10
+  082A404E0  7C00322C             dcbt 0,r6
+  082A404E4  ED8B603A             fmadds f12,f11,f0,f12
+  082A404E8  D1680000             stfs f11,0x0(r8)
+  082A404EC  7D883D2E             stfsx f12,r8,r7
+  082A404F0  7D68252E             stfsx f11,r8,r4
+  082A404F4  39080004             addi r8,r8,0x4
+  082A404F8  4200FFD0             bdnz 0x82a404c8
+LAB_82a404fc:
+  082A404FC  37FFFFFF             subic. r31,r31,0x1
+  082A40500  7D7E5A14             add r11,r30,r11
+  082A40504  4082FFA0             bne 0x82a404a4
+  082A40508  48000080             b 0x82a40588
+LAB_82a4050c:
+  082A4050C  7CE64B97             divwu. r7,r6,r9
+  082A40510  0CC90000             twllei r9,0x0
+  082A40514  41820074             beq 0x82a40588
+  082A40518  553E103A             rlwinm r30,r9,0x2,0x0,0x1d
+  082A4051C  7C6B4050             subf r3,r11,r8
+  082A40520  7CFF3B78             or r31,r7,r7
+LAB_82a40524:
+  082A40524  2B090000             cmplwi cr6,r9,0x0
+  082A40528  419A0054             beq cr6,0x82a4057c
+  082A4052C  7CEA1850             subf r7,r10,r3
+  082A40530  7D2903A6             mtspr CTR,r9
+  082A40534  38CB0020             addi r6,r11,0x20
+  082A40538  7CA75A14             add r5,r7,r11
+  082A4053C  7D485378             or r8,r10,r10
+  082A40540  7CEAE850             subf r7,r10,r29
+  082A40544  7C8A5850             subf r4,r10,r11
+LAB_82a40548:
+  082A40548  7D883C2E             lfsx f12,r8,r7
+  082A4054C  7D682C2E             lfsx f11,r8,r5
+  082A40550  ED6B6028             fsubs f11,f11,f12
+  082A40554  C1480000             lfs f10,0x0(r8)
+  082A40558  ED6A5B7C             fnmsubs f11,f10,f13,f11
+  082A4055C  ED6B503A             fmadds f11,f11,f0,f10
+  082A40560  ED8B603A             fmadds f12,f11,f0,f12
+  082A40564  7C00322C             dcbt 0,r6
+  082A40568  D1680000             stfs f11,0x0(r8)
+  082A4056C  7D883D2E             stfsx f12,r8,r7
+  082A40570  7D88252E             stfsx f12,r8,r4
+  082A40574  39080004             addi r8,r8,0x4
+  082A40578  4200FFD0             bdnz 0x82a40548
+LAB_82a4057c:
+  082A4057C  37FFFFFF             subic. r31,r31,0x1
+  082A40580  7D7E5A14             add r11,r30,r11
+  082A40584  4082FFA0             bne 0x82a40524
+LAB_82a40588:
+  082A40588  4804CAA4             b 0x82a8d02c
 
 ; 082A40590  OAPIPELINE::FilterFl32MonoSafe  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/oapipeline/source/core/oapfilter.cpp:363)
   082A40590  8163001C             lwz r11,0x1c(r3)

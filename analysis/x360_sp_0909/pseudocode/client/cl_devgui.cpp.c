@@ -9,6 +9,21 @@ void CL_DevGuiFrame(void)
 }
 
 
+// 082404FA8  CL_CreateDevGui  (client/cl_devgui.cpp:178)
+
+void CL_CreateDevGui(void)
+
+{
+  R_CreateDevGui();
+  Cbuf_InsertText(0,0xffffffff820406f0);
+  Cbuf_InsertText(0,0xffffffff820406dc);
+  Cbuf_InsertText(0,0xffffffff820406c8);
+  Com_InitSoundDevGuiGraphs();
+  CG_InitVisionSetsMenu();
+  return;
+}
+
+
 // 082ABA760  `dynamic_initializer_for_'COSINE_MELEE_ORIENT_ANGLE''  (bgame/bg_public.h:195)
 
 void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)

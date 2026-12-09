@@ -23,6 +23,94 @@
   082AB05E4  EBE1FFF0             ld r31,-0x10(r1)
   082AB05E8  4E800020             blr
 
+; 082AB05F8  bdUnreliableReceiveWindow::add  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdWindow/bdUnreliableReceiveWindow.cpp:24)
+  082AB05F8  7D8802A6             mfspr r12,LR
+  082AB05FC  4BFDC9DD             bl 0x82a8cfd8
+  082AB0600  3BE1FF80             subi r31,r1,0x80
+  082AB0604  9421FF80             stwu r1,-0x80(r1)
+  082AB0608  7C7E1B78             or r30,r3,r3
+  082AB060C  909F009C             stw r4,0x9c(r31)
+  082AB0610  7C9C2378             or r28,r4,r4
+  082AB0614  80640000             lwz r3,0x0(r4)
+  082AB0618  3BBE0004             addi r29,r30,0x4
+  082AB061C  4BFFEFA5             bl 0x82aaf5c0
+  082AB0620  5465043E             rlwinm r5,r3,0x0,0x10,0x1f
+  082AB0624  7FA4EB78             or r4,r29,r29
+  082AB0628  387F0050             addi r3,r31,0x50
+  082AB062C  38C00010             li r6,0x10
+  082AB0630  48004011             bl 0x82ab4640
+  082AB0634  7FA4EB78             or r4,r29,r29
+  082AB0638  387F0050             addi r3,r31,0x50
+  082AB063C  48003F75             bl 0x82ab45b0
+  082AB0640  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082AB0644  4182001C             beq 0x82ab0660
+  082AB0648  387E0008             addi r3,r30,0x8
+  082AB064C  809E000C             lwz r4,0xc(r30)
+  082AB0650  7F85E378             or r5,r28,r28
+  082AB0654  4BFF70F5             bl 0x82aa7748
+  082AB0658  817F0050             lwz r11,0x50(r31)
+  082AB065C  917D0000             stw r11,0x0(r29)
+LAB_82ab0660:
+  082AB0660  7F83E378             or r3,r28,r28
+  082AB0664  4BFF926D             bl 0x82aa98d0
+  082AB0668  38600001             li r3,0x1
+  082AB066C  383F0080             addi r1,r31,0x80
+  082AB0670  4BFDC9B8             b 0x82a8d028
+
 ; 082AB0488  bdUnreliableReceiveWindow::getNextToRead  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdWindow/bdUnreliableReceiveWindow.cpp:38)
   082AB0488  7D8802A6             mfspr r12,LR
   082AB048C  4BFDCB51             bl 0x82a8cfdc
+  082AB0490  3BE1FF80             subi r31,r1,0x80
+  082AB0494  9421FF80             stwu r1,-0x80(r1)
+  082AB0498  7C7E1B78             or r30,r3,r3
+  082AB049C  907F0094             stw r3,0x94(r31)
+  082AB04A0  39600000             li r11,0x0
+  082AB04A4  917F0050             stw r11,0x50(r31)
+  082AB04A8  91630000             stw r11,0x0(r3)
+  082AB04AC  81440010             lwz r10,0x10(r4)
+  082AB04B0  39600001             li r11,0x1
+  082AB04B4  2B0A0000             cmplwi cr6,r10,0x0
+  082AB04B8  917F0050             stw r11,0x50(r31)
+  082AB04BC  419A0024             beq cr6,0x82ab04e0
+  082AB04C0  3BA40008             addi r29,r4,0x8
+  082AB04C4  7FA3EB78             or r3,r29,r29
+  082AB04C8  4BFCA799             bl 0x82a7ac60
+  082AB04CC  7C641B78             or r4,r3,r3
+  082AB04D0  7FC3F378             or r3,r30,r30
+  082AB04D4  4BFB5DE5             bl 0x82a662b8
+  082AB04D8  7FA3EB78             or r3,r29,r29
+  082AB04DC  4BFF7E7D             bl 0x82aa8358
+LAB_82ab04e0:
+  082AB04E0  7FC3F378             or r3,r30,r30
+  082AB04E4  383F0080             addi r1,r31,0x80
+  082AB04E8  4BFDCB44             b 0x82a8d02c
+
+; 082AB0530  bdUnreliableReceiveWindow::reset  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdWindow/bdUnreliableReceiveWindow.cpp:52)
+  082AB0530  7D8802A6             mfspr r12,LR
+  082AB0534  9181FFF8             stw r12,-0x8(r1)
+  082AB0538  FBC1FFE8             std r30,-0x18(r1)
+  082AB053C  FBE1FFF0             std r31,-0x10(r1)
+  082AB0540  9421FF90             stwu r1,-0x70(r1)
+  082AB0544  7C7F1B78             or r31,r3,r3
+  082AB0548  3880FFFF             li r4,-0x1
+  082AB054C  38610050             addi r3,r1,0x50
+  082AB0550  4BFC59A1             bl 0x82a75ef0
+  082AB0554  81610050             lwz r11,0x50(r1)
+  082AB0558  815F0010             lwz r10,0x10(r31)
+  082AB055C  2B0A0000             cmplwi cr6,r10,0x0
+  082AB0560  917F0004             stw r11,0x4(r31)
+  082AB0564  419A001C             beq cr6,0x82ab0580
+  082AB0568  3BDF0008             addi r30,r31,0x8
+LAB_82ab056c:
+  082AB056C  7FC3F378             or r3,r30,r30
+  082AB0570  4BFF7DE9             bl 0x82aa8358
+  082AB0574  817F0010             lwz r11,0x10(r31)
+  082AB0578  2B0B0000             cmplwi cr6,r11,0x0
+  082AB057C  409AFFF0             bne cr6,0x82ab056c
+LAB_82ab0580:
+  082AB0580  38210070             addi r1,r1,0x70
+  082AB0584  8181FFF8             lwz r12,-0x8(r1)
+  082AB0588  7D8803A6             mtspr LR,r12
+  082AB058C  EBC1FFE8             ld r30,-0x18(r1)
+  082AB0590  EBE1FFF0             ld r31,-0x10(r1)
+  082AB0594  4E800020             blr

@@ -48,7 +48,6 @@ undefined8 CheckTransientFilename(ulonglong param_1)
   char *pcVar3;
   
   if ((param_1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8217f478,0x3e,0,0xffffffff82000bdc,0xffffffff82000be0);
   }
   pcVar2 = (char *)I_stristr(param_1,0xffffffff8217f648);
@@ -71,21 +70,50 @@ undefined8 CheckTransientFilename(ulonglong param_1)
 
 // 0827004B0  SetTransientState  (server/sv_transients.cpp:87)
 
-void SetTransientState(void)
+void SetTransientState(undefined8 param_1,ulonglong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  uint uVar1;
+  int iVar2;
+  
+  iVar2 = FUN_82a8cfdc();
+  if (iVar2 != 0) {
+    MyAssertHandler(0xffffffff8217f478,0x58,0,0xffffffff820446e4,iVar2,1);
+  }
+  if ((param_2 & 0xffffffff) != 0) {
+    I_strncpyz(&DAT_838327f8 + iVar2 * 0x40,param_2,0x40);
+    I_strlwr(&DAT_838327f8 + iVar2 * 0x40);
+  }
+  uVar1 = (uint)param_3 & 0xff;
+  if ((uint)param_3 != uVar1) {
+    truncate_cast_assert(param_3);
+  }
+  (&DAT_83f4bb08)[iVar2] = uVar1;
+  return;
 }
 
 
 // 0826FFF20  FindLoadedTransient  (server/sv_transients.cpp:100)
 
-void FindLoadedTransient(void)
+longlong FindLoadedTransient(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  undefined8 uVar1;
+  int iVar2;
+  longlong lVar3;
+  char *pcVar4;
+  
+  uVar1 = FUN_82a8cfd8();
+  lVar3 = 0;
+  pcVar4 = &DAT_838327f8;
+  while ((*pcVar4 == '\0' || (iVar2 = I_stricmp(pcVar4,uVar1), iVar2 != 0))) {
+    pcVar4 = pcVar4 + 0x40;
+    lVar3 = lVar3 + 1;
+    if (-0x7c7cd7c9 < (int)pcVar4) {
+      return 1;
+    }
+  }
+  return lVar3;
 }
 
 
@@ -148,8 +176,81 @@ void WaitForClientToDoProcessing(void)
 void SV_ProcessTransients(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  char cVar5;
+  undefined8 uVar1;
+  int iVar3;
+  int iVar4;
+  undefined8 uVar2;
+  
   FUN_82a8cfd8();
+  if (DAT_83829288 != 0) {
+    MyAssertHandler(0xffffffff8217f478,0xc5,0,0xffffffff82000bdc,0xffffffff8217f6d8);
+  }
+  AssertDemoTransientState();
+  cVar5 = CoOp_ValidateDemoAsserts();
+  if (cVar5 != '\0') {
+    CoOp_CheckSumInt(0x1f54,0xffffffff8217f478,0xc9);
+  }
+  cVar5 = SV_IsDemoPlaying();
+  if (cVar5 == '\0') {
+    uVar1 = 0;
+  }
+  else {
+    uVar1 = SV_DemoGetTransientState();
+    if (((int)uVar1 != 0) && (iVar3 = CL_TransientVerbosePrint(), iVar3 != 0)) {
+      Com_Printf(0xf,0xffffffff8217f6a4,uVar1);
+    }
+  }
+  CL_TransientDemoSetSync(uVar1);
+  cVar5 = SV_IsDemoPlaying();
+  if (cVar5 != '\0') {
+    CL_TransientDemoPlaybackSyncBegin();
+  }
+  iVar3 = 0;
+  do {
+    Sys_TransientServerAllowsClientPush();
+    iVar4 = SV_DemoPlaybackForwardFrame();
+    if (iVar4 == 0) {
+      R_ProcessWorkerCmdsWithTimeout(0xffffffff826fff98,1);
+    }
+    else {
+      CL_ProcessTransients();
+    }
+    Sys_TransientServerAllowsClientPop();
+    uVar2 = CL_TransientDemoGetSyncResult();
+    cVar5 = SV_IsDemoPlaying();
+    iVar4 = (int)uVar2;
+    if ((cVar5 == '\0') || ((int)uVar1 == iVar4)) break;
+    Sys_Sleep(1);
+    iVar3 = iVar3 + 1;
+  } while (iVar3 < 5000);
+  cVar5 = SV_IsDemoPlaying();
+  if (cVar5 == '\0') {
+    SV_RecordTransientState(uVar2);
+  }
+  else {
+    CL_TransientDemoPlaybackSyncEnd();
+    if ((int)uVar1 != iVar4) {
+      MyAssertHandler(0xffffffff8217f478,0x110,0,0xffffffff8217f680,uVar1,uVar2);
+    }
+  }
+  if (iVar4 != 0) {
+    cVar5 = CoOp_ValidateDemoAsserts();
+    if (cVar5 != '\0') {
+      CoOp_CheckSumInt(0x1f56,0xffffffff8217f478,0x11c);
+    }
+    iVar3 = CL_TransientVerbosePrint();
+    if (iVar3 != 0) {
+      Com_Printf(0xf,0xffffffff8217f64c,uVar2);
+    }
+    UpdateTransientStateFromClient();
+    AssertDemoTransientState();
+  }
+  cVar5 = CoOp_ValidateDemoAsserts();
+  if (cVar5 != '\0') {
+    CoOp_CheckSumInt(0x1f55,0xffffffff8217f478,0x127);
+  }
+  return;
 }
 
 
@@ -175,11 +276,31 @@ void SV_ClearTransients(void)
   
   cVar1 = Sys_IsMainThread();
   if (cVar1 == '\0') {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8217f478,0x136,0,0xffffffff82000bdc,0xffffffff820049cc);
   }
   CL_ClearTransients();
   DAT_83f4bb08 = 0;
+  return;
+}
+
+
+// 082700860  SV_SyncTransients  (server/sv_transients.cpp:325)
+
+void SV_SyncTransients(void)
+
+{
+  char cVar1;
+  
+  cVar1 = Sys_IsMainThread();
+  if (cVar1 == '\0') {
+    MyAssertHandler(0xffffffff8217f478,0x146,0,0xffffffff82000bdc,0xffffffff820049cc);
+  }
+  CL_SyncTransients(0);
+  cVar1 = CoOp_ValidateDemoAsserts();
+  if (cVar1 != '\0') {
+    CoOp_CheckSumInt(0x1f5a,0xffffffff8217f478,0x14a);
+  }
+  UpdateTransientStateFromClient();
   return;
 }
 
@@ -227,7 +348,6 @@ void Scr_LoadTransient(void)
   }
   uVar1 = Scr_GetString(0);
   if ((uVar1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8217f478,0x17c,0,0xffffffff82000bdc,0xffffffff82044a20);
   }
   cVar5 = CheckTransientFilename(uVar1);
@@ -263,14 +383,12 @@ LAB_82700a00:
     }
     else {
       if (iVar6 != 0) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff8217f478,0x1a3,0,0xffffffff8217f760,iVar6,1);
       }
-      if (DAT_838327f8 != '\0') {
-                    /* WARNING: Subroutine does not return */
+      if ((&DAT_838327f8)[iVar6 * 0x40] != '\0') {
         MyAssertHandler(0xffffffff8217f478,0x1a4,0,0xffffffff82000bdc,0xffffffff8217f73c);
       }
-      SetTransientState(0,uVar1,1);
+      SetTransientState(iVar6,uVar1,1);
       iVar3 = CL_TransientVerbosePrint();
       if (iVar3 != 0) {
         Com_Printf(0xf,0xffffffff8217f70c,uVar1);
@@ -296,8 +414,65 @@ LAB_82700a00:
 void Scr_UnloadTransient(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar3;
+  char cVar4;
+  ulonglong uVar1;
+  undefined8 uVar2;
+  longlong lVar5;
+  longlong lVar6;
+  
   FUN_82a8cfd4();
+  iVar3 = Scr_GetNumParam();
+  if (iVar3 != 1) {
+    Scr_Error(0xffffffff8217f89c);
+  }
+  cVar4 = CoOp_ValidateDemoAsserts();
+  if (cVar4 != '\0') {
+    CoOp_CheckSumInt(0x1f41,0xffffffff8217f478,0x1cd);
+  }
+  uVar1 = Scr_GetString(0);
+  if ((uVar1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8217f478,0x1d0,0,0xffffffff82000bdc,0xffffffff82044a20);
+  }
+  cVar4 = CheckTransientFilename(uVar1);
+  if (cVar4 != '\0') {
+    lVar5 = 0;
+    lVar6 = -0x7c7cd808;
+    do {
+      iVar3 = I_stricmp(lVar6,uVar1);
+      if (iVar3 == 0) {
+        SetTransientState(lVar5,0xffffffff82005e90,1);
+        break;
+      }
+      lVar6 = lVar6 + 0x40;
+      lVar5 = lVar5 + 1;
+    } while ((int)lVar6 < -0x7c7cd7c8);
+    cVar4 = CoOp_ValidateDemoAsserts();
+    if (cVar4 != '\0') {
+      CoOp_CheckSumInt(lVar5,0xffffffff8217f478,0x1e1);
+    }
+    if ((int)lVar5 != 1) {
+      iVar3 = CL_TransientVerbosePrint();
+      if (iVar3 != 0) {
+        Com_Printf(0xf,0xffffffff8217f834,uVar1);
+      }
+      iVar3 = SV_DemoPlaybackForwardFrame();
+      if (iVar3 != 0) {
+        CL_QueueTransientUnload(uVar1);
+        Scr_AddBool(1);
+        return;
+      }
+      uVar2 = va(0xffffffff8217f820,uVar1);
+      SV_GameSendServerCommand(0xffffffffffffffff,uVar2);
+      Scr_AddBool(1);
+      return;
+    }
+    Com_Printf(0xf,0xffffffff8217f4dc);
+    Com_Printf(0xf,0xffffffff8217f4cc,0,0xffffffff838327f8,DAT_83f4bb08);
+    Com_PrintError(0x18,0xffffffff8217f868,uVar1);
+  }
+  Scr_AddBool(0);
+  return;
 }
 
 
@@ -306,8 +481,59 @@ void Scr_UnloadTransient(void)
 void Scr_UnloadAllTransients(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar2;
+  char cVar3;
+  undefined8 uVar1;
+  longlong lVar4;
+  
   FUN_82a8cfdc();
+  iVar2 = Scr_GetNumParam();
+  if (iVar2 != 0) {
+    Scr_Error(0xffffffff8217f944);
+  }
+  cVar3 = CoOp_ValidateDemoAsserts();
+  if (cVar3 != '\0') {
+    CoOp_CheckSumInt(0x1f42,0xffffffff8217f478,0x20d);
+  }
+  lVar4 = 0;
+  if (DAT_838327f8 != '\0') {
+    cVar3 = CoOp_ValidateDemoAsserts();
+    if (cVar3 != '\0') {
+      CoOp_CheckSumInt(0,0xffffffff8217f478,0x215);
+    }
+    I_strncpyz(0xffffffff838327f8,0xffffffff82005e90,0x40);
+    I_strlwr(0xffffffff838327f8);
+    lVar4 = 1;
+    DAT_83f4bb08 = 1;
+  }
+  cVar3 = CoOp_ValidateDemoAsserts();
+  if (cVar3 != '\0') {
+    CoOp_CheckSumInt(lVar4,0xffffffff8217f478,0x21b);
+  }
+  if (lVar4 == 0) {
+    iVar2 = CL_TransientVerbosePrint();
+    if (iVar2 != 0) {
+      Com_Printf(0xf,0xffffffff8217f8c0);
+    }
+    Scr_AddBool(0);
+  }
+  else {
+    iVar2 = CL_TransientVerbosePrint();
+    if (iVar2 != 0) {
+      Com_Printf(0xf,0xffffffff8217f908);
+    }
+    iVar2 = SV_DemoPlaybackForwardFrame();
+    if (iVar2 == 0) {
+      uVar1 = va(0xffffffff8217f8f4);
+      SV_GameSendServerCommand(0xffffffffffffffff,uVar1);
+      Scr_AddBool(1);
+    }
+    else {
+      CL_QueueTransientUnloadAll();
+      Scr_AddBool(1);
+    }
+  }
+  return;
 }
 
 
@@ -316,8 +542,59 @@ void Scr_UnloadAllTransients(void)
 void Scr_SyncTransients(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar2;
+  uint uVar3;
+  char cVar4;
+  undefined8 uVar1;
+  int *piVar5;
+  
   FUN_82a8cfdc();
+  iVar2 = CL_TransientVerbosePrint();
+  if (iVar2 != 0) {
+    Com_Printf(0xf,0xffffffff8217f59c);
+  }
+  uVar3 = Scr_GetNumParam();
+  if (1 < uVar3) {
+    Scr_Error(0xffffffff8217f578);
+  }
+  cVar4 = CoOp_ValidateDemoAsserts();
+  if (cVar4 != '\0') {
+    CoOp_CheckSumInt(0x1f43,0xffffffff8217f478,0x24c);
+  }
+  iVar2 = 0;
+  piVar5 = &DAT_83f4bb08;
+  do {
+    if (*piVar5 != 0) {
+      iVar2 = 1;
+      break;
+    }
+    piVar5 = piVar5 + 1;
+  } while ((int)piVar5 < -0x7c0b44f4);
+  cVar4 = CoOp_ValidateDemoAsserts();
+  if (cVar4 != '\0') {
+    CoOp_CheckSumInt(iVar2,0xffffffff8217f478,0x259);
+  }
+  if (iVar2 == 0) {
+    DAT_83f4bb04 = 0;
+    Scr_AddBool(1);
+  }
+  else {
+    if (DAT_83f4bb04 == 0) {
+      DAT_83f4bb04 = 1;
+      Com_Error(4,0xffffffff8217f518);
+    }
+    iVar2 = SV_DemoPlaybackForwardFrame();
+    if (iVar2 == 0) {
+      uVar1 = va(0xffffffff8217f504);
+      SV_GameSendServerCommand(0xffffffffffffffff,uVar1);
+      Scr_AddBool(0);
+    }
+    else {
+      CL_SyncTransients(1);
+      Scr_AddBool(0);
+    }
+  }
+  return;
 }
 
 
@@ -340,7 +617,6 @@ void Scr_IsTransientQueued(void)
   }
   uVar1 = Scr_GetString(0);
   if ((uVar1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8217f478,0x295,0,0xffffffff82000bdc,0xffffffff82044a20);
   }
   cVar3 = CoOp_ValidateDemoAsserts();
@@ -377,7 +653,6 @@ void Scr_IsTransientLoaded(void)
   }
   uVar1 = Scr_GetString(0);
   if ((uVar1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8217f478,700,0,0xffffffff82000bdc,0xffffffff82044a20);
   }
   cVar3 = CoOp_ValidateDemoAsserts();
@@ -403,7 +678,52 @@ void Scr_IsTransientLoaded(void)
 void Scr_LoadStartPointTransient(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  char cVar3;
+  int iVar1;
+  char *pcVar2;
+  
   FUN_82a8cfdc();
+  cVar3 = Sys_IsMainThread();
+  if (cVar3 == '\0') {
+    Scr_Error(0xffffffff8217f9d8);
+  }
+  iVar1 = Scr_GetNumParam();
+  if (iVar1 != 1) {
+    Scr_Error(0xffffffff8217f9a8);
+  }
+  cVar3 = CoOp_ValidateDemoAsserts();
+  if (cVar3 != '\0') {
+    CoOp_CheckSumInt(0x1f46,0xffffffff8217f478,0x2e3);
+  }
+  pcVar2 = (char *)Scr_GetString(0);
+  if (pcVar2 == (char *)0x0) {
+    MyAssertHandler(0xffffffff8217f478,0x2e6,0,0xffffffff82000bdc,0xffffffff8217f998);
+  }
+  cVar3 = CoOp_ValidateDemoAsserts();
+  if (cVar3 != '\0') {
+    CoOp_CheckSumString(pcVar2,0xffffffff8217f478,0x2e8);
+  }
+  CL_QueueTransientUnloadAll();
+  I_strncpyz(0xffffffff838327f8,0xffffffff82005e90,0x40);
+  I_strlwr(0xffffffff838327f8);
+  DAT_83f4bb08 = 0;
+  if (*pcVar2 != '\0') {
+    cVar3 = CheckTransientFilename(pcVar2);
+    if (cVar3 == '\0') {
+      Scr_AddBool(0);
+      return;
+    }
+    iVar1 = CL_TransientVerbosePrint();
+    if (iVar1 != 0) {
+      Com_Printf(0xf,0xffffffff8217f96c,pcVar2);
+    }
+    CL_QueueTransientLoad(pcVar2);
+    I_strncpyz(0xffffffff838327f8,pcVar2,0x40);
+    I_strlwr(0xffffffff838327f8);
+  }
+  DAT_83f4bb08 = 0;
+  CL_SyncTransients(0);
+  Scr_AddBool(1);
+  return;
 }
 

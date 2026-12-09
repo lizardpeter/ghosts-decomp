@@ -2,11 +2,31 @@
 
 // 08288F710  SD_MixMaster  (snd/sd_mix_master.cpp:58)
 
-void SD_MixMaster(void)
+void SD_MixMaster(undefined8 param_1,undefined8 param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  longlong lVar1;
+  
+  lVar1 = FUN_82c7e520();
+  if (DAT_8434f6f8 != '\0') {
+    XTraceStopRecording();
+    DAT_8434f6f8 = '\0';
+  }
+  SND_DspSum(0x600,lVar1,lVar1 + 0x1800);
+  XMemCpy128(param_3,lVar1 + 0x1800,0x1800);
+  SND_DspInterleave(6,0x100,param_3,param_2);
+  if (DAT_8434f6f8 != '\0') {
+    XTraceStartRecording(0xffffffff821e22a4);
+  }
+  lVar1 = 0x600;
+  do {
+    if ((*(uint *)param_3 & 0x7f800000) == 0x7f800000) {
+      MyAssertHandler(0xffffffff821e2250,0x5a,0,0xffffffff82000c0c,0xffffffff821e2234);
+    }
+    lVar1 = lVar1 + -1;
+    param_3 = param_3 + 4;
+  } while (lVar1 != 0);
+  return;
 }
 
 

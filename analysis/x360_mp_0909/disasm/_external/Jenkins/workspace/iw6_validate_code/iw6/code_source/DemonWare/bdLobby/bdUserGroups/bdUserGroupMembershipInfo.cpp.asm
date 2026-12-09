@@ -30,6 +30,69 @@
 ; 082C69BE8  bdUserGroupMembershipInfo::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdUserGroups/bdUserGroupMembershipInfo.cpp:26)
   082C69BE8  7D8802A6             mfspr r12,LR
   082C69BEC  48014941             bl 0x82c7e52c
+  082C69BF0  3BE1FF90             subi r31,r1,0x70
+  082C69BF4  9421FF90             stwu r1,-0x70(r1)
+  082C69BF8  7C7E1B78             or r30,r3,r3
+  082C69BFC  909F008C             stw r4,0x8c(r31)
+  082C69C00  7C9D2378             or r29,r4,r4
+  082C69C04  38830008             addi r4,r3,0x8
+  082C69C08  807D0000             lwz r3,0x0(r29)
+  082C69C0C  4BFE428D             bl 0x82c4de98
+  082C69C10  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082C69C14  41820020             beq 0x82c69c34
+  082C69C18  38A00040             li r5,0x40
+  082C69C1C  807D0000             lwz r3,0x0(r29)
+  082C69C20  389E0010             addi r4,r30,0x10
+  082C69C24  4BFE4345             bl 0x82c4df68
+  082C69C28  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082C69C2C  39600001             li r11,0x1
+  082C69C30  40820008             bne 0x82c69c38
+LAB_82c69c34:
+  082C69C34  39600000             li r11,0x0
+LAB_82c69c38:
+  082C69C38  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  082C69C3C  4182001C             beq 0x82c69c58
+  082C69C40  389E0050             addi r4,r30,0x50
+  082C69C44  807D0000             lwz r3,0x0(r29)
+  082C69C48  4BFE4251             bl 0x82c4de98
+  082C69C4C  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082C69C50  39600001             li r11,0x1
+  082C69C54  40820008             bne 0x82c69c5c
+LAB_82c69c58:
+  082C69C58  39600000             li r11,0x0
+LAB_82c69c5c:
+  082C69C5C  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  082C69C60  4182001C             beq 0x82c69c7c
+  082C69C64  389E0058             addi r4,r30,0x58
+  082C69C68  807D0000             lwz r3,0x0(r29)
+  082C69C6C  4BFE4025             bl 0x82c4dc90
+  082C69C70  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082C69C74  39600001             li r11,0x1
+  082C69C78  40820008             bne 0x82c69c80
+LAB_82c69c7c:
+  082C69C7C  39600000             li r11,0x0
+LAB_82c69c80:
+  082C69C80  557E063F             rlwinm. r30,r11,0x0,0x18,0x1f
+  082C69C84  40820038             bne 0x82c69cbc
+  082C69C88  3D00822C             lis r8,-0x7dd4
+  082C69C8C  3D60822B             lis r11,-0x7dd5
+  082C69C90  3D40822C             lis r10,-0x7dd4
+  082C69C94  3CA0822C             lis r5,-0x7dd4
+  082C69C98  3C80822B             lis r4,-0x7dd5
+  082C69C9C  38C883B8             subi r6,r8,0x7c48
+  082C69CA0  392B315C             addi r9,r11,0x315c
+  082C69CA4  38EA838C             subi r7,r10,0x7c74
+  082C69CA8  38A5837C             subi r5,r5,0x7c84
+  082C69CAC  3884FA8C             subi r4,r4,0x574
+  082C69CB0  39000021             li r8,0x21
+  082C69CB4  38600002             li r3,0x2
+  082C69CB8  48005F71             bl 0x82c6fc28
+LAB_82c69cbc:
+  082C69CBC  7FA3EB78             or r3,r29,r29
+  082C69CC0  4B6E6E79             bl 0x82350b38
+  082C69CC4  7FC3F378             or r3,r30,r30
+  082C69CC8  383F0070             addi r1,r31,0x70
+  082C69CCC  480148B0             b 0x82c7e57c
 
 ; 082C69B80  bdUserGroupMembershipInfo::sizeOf  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdUserGroups/bdUserGroupMembershipInfo.cpp:39)
   082C69B80  38600060             li r3,0x60

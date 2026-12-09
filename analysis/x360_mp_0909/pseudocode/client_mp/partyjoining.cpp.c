@@ -5,7 +5,7 @@
 void PartyAtomic_Init(void)
 
 {
-  DAT_830f8f20 = Dvar_RegisterInt(0xffffffff8208f90c,0xfa,0,&LAB_00001388,0,0xffffffff8208f928);
+  DAT_830f8f20 = Dvar_RegisterInt(0xffffffff8208f90c,0xfa,0,5000,0,0xffffffff8208f928);
   DAT_830f8f2c = Dvar_RegisterInt(0xffffffff8208f8ec,0,0,2,0,0xffffffff8208f888);
   DAT_830f8f28 = Dvar_RegisterInt(0xffffffff8208f804,0,0,2,0,0xffffffff8208f820);
   DAT_830f8f24 = Dvar_RegisterInt(0xffffffff8208f788,0,0,2,0,0xffffffff8208f7a8);
@@ -15,11 +15,27 @@ void PartyAtomic_Init(void)
 
 // 0825883B8  PartyAtomic_GetPartyFromJoinInfo  (client_mp/partyjoining.cpp:104)
 
-void PartyAtomic_GetPartyFromJoinInfo(void)
+undefined8 PartyAtomic_GetPartyFromJoinInfo(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar2;
+  undefined8 uVar1;
+  
+  iVar2 = FUN_82c7e52c();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x69,0,0xffffffff82000c0c,0xffffffff8207dbf0);
+  }
+  iVar2 = *(int *)(iVar2 + 8);
+  if (iVar2 == 1) {
+    uVar1 = 0xffffffff830f3f38;
+  }
+  else {
+    if ((iVar2 != 2) && (iVar2 != 0)) {
+      MyAssertHandler(0xffffffff8208f9d0,0x6e,0,0xffffffff82000c0c,0xffffffff8208f970);
+    }
+    uVar1 = Lobby_GetPartyData();
+  }
+  return uVar1;
 }
 
 
@@ -31,7 +47,6 @@ void * PartyAtomic_ResetPartyJoinInfo(void *param_1,undefined4 param_2)
   void *pvVar1;
   
   if (param_1 == (void *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8208f9d0,0x75,0,0xffffffff82000c0c,0xffffffff8207dbf0);
   }
   pvVar1 = memset(param_1,0,0x2678);
@@ -42,31 +57,88 @@ void * PartyAtomic_ResetPartyJoinInfo(void *param_1,undefined4 param_2)
 
 // 082589A70  PartyAtomic_IsJoiningActive  (client_mp/partyjoining.cpp:124)
 
-void PartyAtomic_IsJoiningActive(void)
+bool PartyAtomic_IsJoiningActive(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int *piVar1;
+  
+  piVar1 = (int *)FUN_82c7e528();
+  if (piVar1 == (int *)0x0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x7d,0,0xffffffff82000c0c,0xffffffff8207dbf0);
+    MyAssertHandler(0xffffffff8208f9d0,0xaca,0,0xffffffff82000c0c,0xffffffff8207dbf0);
+  }
+  return *piVar1 != 0;
 }
 
 
 // 082589AE8  PartyAtomic_IsJoiningActiveForSpecificParty  (client_mp/partyjoining.cpp:131)
 
-void PartyAtomic_IsJoiningActiveForSpecificParty(void)
+ulonglong PartyAtomic_IsJoiningActiveForSpecificParty(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int iVar2;
+  ulonglong uVar1;
+  
+  iVar2 = FUN_82c7e524();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x86,0,0xffffffff82000c0c,0xffffffff8207dbf0);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x87,0,0xffffffff82000c0c,0xffffffff82028cb4);
+  }
+  uVar1 = PartyAtomic_IsJoiningActive(iVar2);
+  if ((int)uVar1 != 0) {
+    if ((*(int *)(iVar2 + 100) == 0) ||
+       (*(int *)(&DAT_00001694 + *(int *)(iVar2 + 100)) != *(int *)(&DAT_00001694 + (int)param_2)))
+    {
+      iVar2 = PartyAtomic_GetPartyFromJoinInfo(iVar2);
+      if (iVar2 == 0) {
+        MyAssertHandler(0xffffffff8208f9d0,0x90,0,0xffffffff82000c0c,0xffffffff82090444);
+      }
+      if ((param_2 & 0xffffffff) == 0) {
+        MyAssertHandler(0xffffffff8208f9d0,0x91,0,0xffffffff82000c0c,0xffffffff82028cb4);
+      }
+      uVar1 = (ulonglong)(*(int *)(&DAT_00001694 + (int)param_2) == *(int *)(&DAT_00001694 + iVar2))
+      ;
+    }
+    else {
+      uVar1 = 1;
+    }
+  }
+  return uVar1;
 }
 
 
 // 082589C08  PartyAtomic_IsJoiningActiveForSpecificSession  (client_mp/partyjoining.cpp:151)
 
-void PartyAtomic_IsJoiningActiveForSpecificSession(void)
+ulonglong PartyAtomic_IsJoiningActiveForSpecificSession(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar2;
+  ulonglong uVar1;
+  longlong lVar3;
+  byte *pbVar4;
+  
+  iVar2 = FUN_82c7e528();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x98,0,0xffffffff82000c0c,0xffffffff8207dbf0);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x99,0,0xffffffff82000c0c,0xffffffff82073d88);
+  }
+  uVar1 = PartyAtomic_IsJoiningActive(iVar2);
+  if ((int)uVar1 != 0) {
+    pbVar4 = (byte *)(iVar2 + 0x10);
+    iVar2 = (int)param_2;
+    do {
+      lVar3 = (ulonglong)*(byte *)param_2 - (ulonglong)*pbVar4;
+      if (lVar3 != 0) break;
+      param_2 = param_2 + 1;
+      pbVar4 = pbVar4 + 1;
+    } while ((int)param_2 != iVar2 + 0x3c);
+    uVar1 = (ulonglong)((int)lVar3 == 0);
+  }
+  return uVar1;
 }
 
 
@@ -78,7 +150,6 @@ undefined8 PartyAtomic_IsJoiningOnPresence(int param_1)
   undefined8 uVar1;
   
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8208f9d0,0xa4,0,0xffffffff82000c0c,0xffffffff8207dbf0);
   }
   uVar1 = PartyAtomic_IsJoiningActive(param_1);
@@ -86,6 +157,27 @@ undefined8 PartyAtomic_IsJoiningOnPresence(int param_1)
     return uVar1;
   }
   if ((*(int *)(param_1 + 4) == 2) || (uVar1 = 0, *(int *)(param_1 + 4) == 1)) {
+    uVar1 = 1;
+  }
+  return uVar1;
+}
+
+
+// 082589D60  PartyAtomic_IsJoiningOnHostequest  (client_mp/partyjoining.cpp:174)
+
+undefined8 PartyAtomic_IsJoiningOnHostequest(int param_1)
+
+{
+  undefined8 uVar1;
+  
+  if (param_1 == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0xaf,0,0xffffffff82000c0c,0xffffffff8207dbf0);
+  }
+  uVar1 = PartyAtomic_IsJoiningActive(param_1);
+  if ((int)uVar1 == 0) {
+    return uVar1;
+  }
+  if ((*(int *)(param_1 + 4) == 3) || (uVar1 = 0, *(int *)(param_1 + 4) == 4)) {
     uVar1 = 1;
   }
   return uVar1;
@@ -100,7 +192,6 @@ void PartyAtomic_FillSubPartyInfoForLocalClients(int param_1)
   char cVar1;
   
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8208f9d0,0xba,0,0xffffffff82000c0c,0xffffffff8208fa28);
   }
   *(undefined1 *)(param_1 + 0x201) = 1;
@@ -126,31 +217,192 @@ void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)
 
 // 082588540  PartyAtomic_FillSubPartyInfoForParty  (client_mp/partyjoining.cpp:202)
 
-void PartyAtomic_FillSubPartyInfoForParty(void)
+void PartyAtomic_FillSubPartyInfoForParty(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e508();
+  uint uVar1;
+  int iVar2;
+  int iVar3;
+  int iVar8;
+  ulonglong uVar4;
+  ulonglong uVar5;
+  undefined8 uVar6;
+  longlong lVar7;
+  ulonglong uVar9;
+  longlong lVar10;
+  int iVar11;
+  uint uVar12;
+  undefined8 uVar13;
+  
+  iVar8 = FUN_82c7e508();
+  if (iVar8 == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0xd1,0,0xffffffff82000c0c,0xffffffff8208fa28);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0xd2,0,0xffffffff82000c0c,0xffffffff8208fb88);
+  }
+  iVar2 = (int)param_2;
+  if (*(int *)(iVar2 + 0x16d4) == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0xd3,0,0xffffffff82000c0c,0xffffffff8208fb70);
+  }
+  uVar4 = PartyClient_CountMembersEvenIfInactive(param_2);
+  uVar1 = *(uint *)(iVar2 + 0x1608);
+  if (0xb < uVar1) {
+    MyAssertHandler(0xffffffff8208f9d0,0xdd,0,0xffffffff8208be1c,0xffffffff8208fb58,uVar1);
+  }
+  if (uVar1 == 0) {
+    if ((uVar4 & 0xffffffff) != 0) {
+      MyAssertHandler(0xffffffff8208f9d0,0xe2,0,0xffffffff8208bde8,0xffffffff8208fb44,uVar4);
+    }
+    PartyAtomic_FillSubPartyInfoForLocalClients(iVar8);
+  }
+  else {
+    uVar9 = 0;
+    uVar12 = 0;
+    if (uVar1 != 0) {
+      do {
+        uVar5 = Party_CountActivePlayersInSubparty(param_2,uVar12);
+        uVar9 = uVar5 + uVar9;
+        if (0xc < (uVar5 & 0xffffffff)) {
+          MyAssertHandler(0xffffffff8208f9d0,0xee,0,0xffffffff8208fb24,0xffffffff8208fb08,uVar5);
+        }
+        *(char *)(iVar8 + 0x202 + uVar12) = (char)uVar5;
+        uVar12 = uVar12 + 1;
+      } while (uVar12 < uVar1);
+    }
+    if (0xc < (uVar4 & 0xffffffff)) {
+      MyAssertHandler(0xffffffff8208f9d0,0xf2,0,0xffffffff8208bde8,0xffffffff8208faf4,uVar4);
+    }
+    if (0xc < uVar1) {
+      MyAssertHandler(0xffffffff8208f9d0,0xf3,0,0xffffffff8208be1c,0xffffffff8208fadc,uVar1);
+    }
+    *(char *)(iVar8 + 0x200) = (char)uVar4;
+    *(char *)(iVar8 + 0x201) = (char)uVar1;
+    if ((uVar9 & 0xffffffff) != (uVar4 & 0xffffffff)) {
+      uVar9 = 0;
+      uVar5 = 0;
+      if (*(int *)(iVar2 + 0x1608) != 0) {
+        iVar8 = 0x4ce;
+        lVar10 = param_2 + 0x1368;
+        do {
+          iVar11 = 0;
+          if (0 < *(int *)lVar10) {
+            do {
+              uVar1 = *(uint *)((iVar8 + iVar11) * 4 + iVar2);
+              if (0xb < uVar1) {
+                MyAssertHandler(0xffffffff8208f9d0,0x106,0,0xffffffff82080138,uVar1,0xc);
+              }
+              iVar3 = uVar1 * 0x180 + iVar2;
+              if (4 < *(byte *)(iVar3 + 0x138)) {
+                uVar13 = *(undefined8 *)(iVar3 + 0x280);
+                uVar6 = Party_GetMemberName(param_2,uVar1);
+                Com_PrintError(0x10,0xffffffff8208fa9c,uVar5,uVar6,uVar13);
+              }
+              iVar11 = iVar11 + 1;
+            } while (iVar11 < *(int *)lVar10);
+          }
+          lVar7 = Party_CountActivePlayersInSubparty(param_2,uVar5);
+          uVar9 = lVar7 + uVar9;
+          Com_PrintError(0x10,0xffffffff8208fac0,lVar7,uVar5);
+          uVar5 = uVar5 + 1;
+          iVar8 = iVar8 + 0xf;
+          lVar10 = lVar10 + 0x3c;
+        } while ((uVar5 & 0xffffffff) < (ulonglong)*(uint *)(iVar2 + 0x1608));
+      }
+      if ((uVar9 & 0xffffffff) != (uVar4 & 0xffffffff)) {
+        uVar6 = va(0xffffffff8208fa60,uVar9,uVar4);
+        MyAssertHandler(0xffffffff8208f9d0,0x10f,0,0xffffffff82001044,0xffffffff8208fa3c,uVar6);
+      }
+    }
+  }
+  return;
 }
 
 
 // 082589DF8  PartyAtomic_FixupAddressForPotentialHost  (client_mp/partyjoining.cpp:278)
 
-void PartyAtomic_FixupAddressForPotentialHost(void)
+undefined8 PartyAtomic_FixupAddressForPotentialHost(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int *piVar1;
+  
+  piVar1 = (int *)FUN_82c7e52c();
+  if (piVar1 == (int *)0x0) {
+    MyAssertHandler(0xffffffff8208f9d0,0xaca,0,0xffffffff82000c0c,0xffffffff8207dbf0);
+  }
+  if (*piVar1 == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x117,0,0xffffffff82000c0c,0xffffffff82090458);
+  }
+  return 0;
 }
 
 
 // 082589E70  PartyAtomic_PacketIsFromPotentialHost  (client_mp/partyjoining.cpp:298)
 
-void PartyAtomic_PacketIsFromPotentialHost(void)
+bool PartyAtomic_PacketIsFromPotentialHost(undefined8 param_1,int param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int *piVar2;
+  int iVar3;
+  longlong lVar1;
+  bool bVar4;
+  
+  piVar2 = (int *)FUN_82c7e524();
+  if (piVar2 == (int *)0x0) {
+    MyAssertHandler(0xffffffff8208f9d0,299,0,0xffffffff82000c0c,0xffffffff8207dbf0);
+  }
+  if (piVar2[0x13] == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,300,0,0xffffffff82000c0c,0xffffffff8208fe80);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x12d,0,0xffffffff82000c0c,0xffffffff820012cc);
+  }
+  if ((*piVar2 == 0) || ((piVar2[2] != 2 && (piVar2[2] != param_2)))) {
+    bVar4 = false;
+  }
+  else {
+    iVar3 = NET_CompareAdr(*(undefined8 *)(piVar2 + 0x15),*(undefined8 *)(piVar2 + 0x17),
+                           *(undefined8 *)param_3,((undefined8 *)param_3)[1]);
+    if ((iVar3 == 0) &&
+       (iVar3 = NET_XnAddrAndNetAddrAreSamePerson((ulonglong)(uint)piVar2[0x13] + 0x1c,param_3),
+       iVar3 == 0)) {
+      lVar1 = PartyAtomic_FixupAddressForPotentialHost(piVar2);
+      bVar4 = lVar1 != 0;
+    }
+    else {
+      bVar4 = true;
+    }
+  }
+  return bVar4;
+}
+
+
+// 082589F90  PartyAtomic_PacketIsFromJoiningHost  (client_mp/partyjoining.cpp:323)
+
+undefined8
+PartyAtomic_PacketIsFromJoiningHost(undefined8 param_1,undefined8 param_2,ulonglong param_3)
+
+{
+  int *piVar2;
+  undefined8 uVar1;
+  
+  piVar2 = (int *)FUN_82c7e520();
+  if (piVar2 == (int *)0x0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x144,0,0xffffffff82000c0c,0xffffffff8207dbf0);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x145,0,0xffffffff82000c0c,0xffffffff820012cc);
+  }
+  if (piVar2 == (int *)0x0) {
+    MyAssertHandler(0xffffffff8208f9d0,0xaca,0,0xffffffff82000c0c,0xffffffff8207dbf0);
+  }
+  if ((*piVar2 == 9) || (*piVar2 == 10)) {
+    uVar1 = PartyAtomic_PacketIsFromPotentialHost(piVar2,param_2,param_3);
+  }
+  else {
+    uVar1 = 0;
+  }
+  return uVar1;
 }
 
 
@@ -164,7 +416,6 @@ undefined8 PartyAtomicJoin_GetMainActiveClient(int param_1,ulonglong param_2)
   undefined4 uStack_1c;
   
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8208f9d0,0x153,0,0xffffffff82000c0c,0xffffffff8207dbf0);
   }
   iVar1 = PartyAtomic_IsJoiningActive(param_1);
@@ -185,11 +436,34 @@ undefined8 PartyAtomicJoin_GetMainActiveClient(int param_1,ulonglong param_2)
 
 // 082588878  PartyAtomicJoin_GetSecondaryActiveClient  (client_mp/partyjoining.cpp:361)
 
-void PartyAtomicJoin_GetSecondaryActiveClient(void)
+undefined8 PartyAtomicJoin_GetSecondaryActiveClient(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar2;
+  undefined8 uVar1;
+  
+  iVar2 = FUN_82c7e528();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x16a,0,0xffffffff82000c0c,0xffffffff8207dbf0);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x16b,0,0xffffffff82000c0c,0xffffffff8208229c);
+  }
+  if (*(int *)(iVar2 + 0x220) == 0) {
+    uVar1 = 0;
+  }
+  else {
+    if (*(int *)(iVar2 + 0x22c) == *(int *)(iVar2 + 0x21c)) {
+      MyAssertHandler(0xffffffff8208f9d0,0x170,0,0xffffffff8208fc30,0xffffffff8208fc70);
+    }
+    if (*(int *)(iVar2 + 0x228) == *(int *)(iVar2 + 0x218)) {
+      MyAssertHandler(0xffffffff8208f9d0,0x171,0,0xffffffff8208fb98,0xffffffff8208fbd0);
+    }
+    uVar1 = 1;
+    ((undefined4 *)param_2)[1] = *(undefined4 *)(iVar2 + 0x22c);
+    *(undefined4 *)param_2 = *(undefined4 *)(iVar2 + 0x228);
+  }
+  return uVar1;
 }
 
 
@@ -210,8 +484,29 @@ undefined8 PartyAtomic_GetDesiredDialog(void)
 void PartyAtomic_AssertNoPendingMemberMessages(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar2;
+  undefined8 uVar1;
+  longlong lVar3;
+  undefined4 *puVar4;
+  
+  iVar2 = FUN_82c7e528();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x19e,0,0xffffffff82000c0c,0xffffffff8208fd48);
+  }
+  puVar4 = (undefined4 *)(iVar2 + 0x88);
+  lVar3 = 0xc;
+  do {
+    if (puVar4[-6] != 0) {
+      iVar2 = RMsg_GetSendStatusFromHandle(*puVar4);
+      if (iVar2 != 0) {
+        uVar1 = RMsg_GetSendStatusFromHandle(*puVar4);
+        MyAssertHandler(0xffffffff8208f9d0,0x1a6,0,0xffffffff8208fce0,uVar1,0);
+      }
+    }
+    lVar3 = lVar3 + -1;
+    puVar4 = puVar4 + 8;
+  } while (lVar3 != 0);
+  return;
 }
 
 
@@ -225,7 +520,6 @@ void PartyAtomic_CancelMemberResponseMessage(int param_1)
   undefined4 *puVar3;
   
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8208f9d0,0x1ae,0,0xffffffff82000c0c,0xffffffff8208fd88);
   }
   Com_PrintWarning(0xe,0xffffffff8208fd54,*(undefined8 *)(param_1 + 8));
@@ -235,7 +529,6 @@ void PartyAtomic_CancelMemberResponseMessage(int param_1)
   iVar2 = RMsg_GetSendStatusFromHandle(*puVar3);
   if (iVar2 != 0) {
     uVar1 = RMsg_GetSendStatusFromHandle(*puVar3);
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8208f9d0,0x1b3,0,0xffffffff8208fce0,uVar1,0);
   }
   return;
@@ -247,8 +540,69 @@ void PartyAtomic_CancelMemberResponseMessage(int param_1)
 void PartyAtomic_CancelAllMemberMessages(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int iVar2;
+  undefined8 uVar1;
+  longlong lVar3;
+  undefined4 *puVar4;
+  
+  iVar2 = FUN_82c7e524();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x1bc,0,0xffffffff82000c0c,0xffffffff8208fd48);
+  }
+  Com_PrintWarning(0xe,0xffffffff8208fd98);
+  puVar4 = (undefined4 *)(iVar2 + 0x88);
+  lVar3 = 0xc;
+  do {
+    if (puVar4[-6] != 0) {
+      Com_PrintWarning(0xe,0xffffffff8208fd54,*(undefined8 *)(puVar4 + -4));
+      RMsg_MarkHandleMsgReceived(*puVar4);
+      RMsg_ReleaseHandle(puVar4);
+      iVar2 = RMsg_GetSendStatusFromHandle(*puVar4);
+      if (iVar2 != 0) {
+        uVar1 = RMsg_GetSendStatusFromHandle(*puVar4);
+        MyAssertHandler(0xffffffff8208f9d0,0x1b3,0,0xffffffff8208fce0,uVar1,0);
+      }
+    }
+    lVar3 = lVar3 + -1;
+    puVar4 = puVar4 + 8;
+  } while (lVar3 != 0);
+  return;
+}
+
+
+// 08258A150  PartyAtomic_SendDisconnectMessage  (client_mp/partyjoining.cpp:467)
+
+void PartyAtomic_SendDisconnectMessage(int param_1)
+
+{
+  undefined8 uVar1;
+  undefined8 uVar2;
+  int iVar3;
+  undefined8 local_30;
+  undefined1 auStack_28 [16];
+  
+  if (param_1 == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x1d7,0,0xffffffff82000c0c,0xffffffff8208fd48);
+  }
+  if (*(char *)(param_1 + 0x50) != '\0') {
+    if (*(int *)(param_1 + 0x54) != 4) {
+      MyAssertHandler(0xffffffff8208f9d0,0x1dd,0,0xffffffff82090544,0xffffffff82090564);
+    }
+    uVar1 = Sys_Milliseconds();
+    uVar2 = NET_AdrToString(*(undefined8 *)(param_1 + 0x54),*(undefined8 *)(param_1 + 0x5c));
+    Com_Printf(0x19,0xffffffff82090500,uVar2,uVar1);
+    local_30 = PartyAtomicJoin_GetMainActiveClient(param_1,*(undefined4 *)(param_1 + 0xc));
+    PartyClient_SendDisconnectMessage
+              (&local_30,*(undefined4 *)(param_1 + 8),*(undefined8 *)(param_1 + 0x54),
+               *(undefined8 *)(param_1 + 0x5c),param_1 + 0x10);
+    iVar3 = PartyAtomicJoin_GetSecondaryActiveClient(param_1,auStack_28);
+    if (iVar3 != 0) {
+      PartyClient_SendDisconnectMessage
+                (auStack_28,*(undefined4 *)(param_1 + 8),*(undefined8 *)(param_1 + 0x54),
+                 *(undefined8 *)(param_1 + 0x5c),param_1 + 0x10);
+    }
+  }
+  return;
 }
 
 
@@ -257,8 +611,21 @@ void PartyAtomic_CancelAllMemberMessages(void)
 void PartyAtomic_DisconnectFromJoiningSession(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  int iVar2;
+  
+  iVar1 = FUN_82c7e52c();
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x1ea,0,0xffffffff82000c0c,0xffffffff8207dbf0);
+  }
+  iVar2 = PartyAtomic_IsJoiningActive(iVar1);
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x1eb,0,0xffffffff82000c0c,0xffffffff8208a60c);
+  }
+  PartyAtomic_SendDisconnectMessage(iVar1);
+  Session_DeleteSessionDelayed(*(undefined4 *)(iVar1 + 0x4c));
+  Session_ClearSession(*(undefined4 *)(iVar1 + 0x4c));
+  return;
 }
 
 
@@ -271,7 +638,6 @@ void PartyAtomic_AbortJoinAttempt(ulonglong param_1)
   undefined8 uVar1;
   
   if ((param_1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8208f9d0,0x1f7,0,0xffffffff82000c0c,0xffffffff8207dbf0);
   }
   iVar2 = PartyAtomic_IsJoiningActive(param_1);
@@ -303,33 +669,212 @@ void PartyAtomic_AbortJoinAttemptForParty(undefined8 param_1)
 }
 
 
-// 08258A300  PartyAtomicClient_ShouldHandleJoinFailed  (client_mp/partyjoining.cpp:536)
+// 08258EEF0  PartyAtomic_HandleComError  (client_mp/partyjoining.cpp:530)
 
-void PartyAtomicClient_ShouldHandleJoinFailed(void)
+void PartyAtomic_HandleComError(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  PartyAtomic_AbortJoinAttempt(0xffffffff830f18c0);
+  return;
+}
+
+
+// 08258A300  PartyAtomicClient_ShouldHandleJoinFailed  (client_mp/partyjoining.cpp:536)
+
+undefined8 PartyAtomicClient_ShouldHandleJoinFailed(void)
+
+{
+  undefined4 *puVar1;
+  int iVar2;
+  
+  puVar1 = (undefined4 *)FUN_82c7e528();
+  iVar2 = PartyAtomic_IsJoiningActive();
+  if (iVar2 != 0) {
+    if (puVar1 == (undefined4 *)0x0) {
+      MyAssertHandler(0xffffffff8208f9d0,0x21c,0,0xffffffff82000c0c,0xffffffff8207dbf0);
+      MyAssertHandler(0xffffffff8208f9d0,0xaca,0,0xffffffff82000c0c,0xffffffff8207dbf0);
+    }
+    switch(*puVar1) {
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    case 9:
+    case 10:
+      return 1;
+    }
+  }
+  return 0;
 }
 
 
 // 08258A3D8  PartyAtomic_JoinAttemptFailed  (client_mp/partyjoining.cpp:558)
 
-void PartyAtomic_JoinAttemptFailed(void)
+void PartyAtomic_JoinAttemptFailed(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int *piVar2;
+  undefined8 uVar1;
+  
+  piVar2 = (int *)FUN_82c7e524();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x22f,0,0xffffffff82000c0c,0xffffffff82090610);
+  }
+  if (piVar2 == (int *)0x0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x230,0,0xffffffff82000c0c,0xffffffff8207dbf0);
+    MyAssertHandler(0xffffffff8208f9d0,0xaca,0,0xffffffff82000c0c,0xffffffff8207dbf0);
+  }
+  if (*piVar2 == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x231,0,0xffffffff82000c0c,0xffffffff82090458);
+  }
+  uVar1 = Sys_Milliseconds();
+  Com_Printf(0x19,0xffffffff820905d0,param_2,uVar1);
+  if (piVar2[0x99c] != 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x235,0,0xffffffff82090584,0xffffffff820905ac);
+  }
+  piVar2[0x99c] = (int)param_2;
+  return;
 }
 
 
 // 08258A4E0  PartyAtomic_HasErrorOccured  (client_mp/partyjoining.cpp:571)
 
-void PartyAtomic_HasErrorOccured(void)
+bool PartyAtomic_HasErrorOccured(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int *piVar1;
+  
+  piVar1 = (int *)FUN_82c7e528();
+  if (piVar1 == (int *)0x0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x23c,0,0xffffffff82000c0c,0xffffffff8207dbf0);
+    MyAssertHandler(0xffffffff8208f9d0,0xaca,0,0xffffffff82000c0c,0xffffffff8207dbf0);
+  }
+  if (*piVar1 == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x23d,0,0xffffffff82000c0c,0xffffffff82090458);
+  }
+  return piVar1[0x99c] != 0;
+}
+
+
+// 082588BC0  PartyAtomicClient_CopyPartyState  (client_mp/partyjoining.cpp:585)
+
+void * PartyAtomicClient_CopyPartyState(undefined8 param_1,ulonglong param_2)
+
+{
+  void *pvVar1;
+  uint *_Dst;
+  longlong lVar2;
+  int iVar3;
+  longlong lVar4;
+  
+  pvVar1 = (void *)FUN_82c7e528();
+  if (pvVar1 == (void *)0x0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x24c,0,0xffffffff82000c0c,0xffffffff8208fe3c);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x24d,0,0xffffffff82000c0c,0xffffffff8208fe28);
+  }
+  _Dst = (uint *)param_2;
+  pvVar1 = memcpy(_Dst,pvVar1,0x241c);
+  if (6 < *_Dst) {
+    pvVar1 = (void *)MyAssertHandler(0xffffffff8208f9d0,0x252,0,0xffffffff8208fdd0,*_Dst,7);
+  }
+  iVar3 = 0;
+  if (0 < (int)*_Dst) {
+    lVar2 = param_2 - 8;
+    lVar4 = param_2 + 0x170;
+    do {
+      iVar3 = iVar3 + 1;
+      lVar2 = lVar2 + 0x30;
+      *(undefined4 *)lVar2 = (int)lVar4;
+      lVar4 = lVar4 + 0x4f0;
+    } while (iVar3 < (int)*_Dst);
+  }
+  return pvVar1;
+}
+
+
+// 082588CA0  PartyAtomicClient_MoveJoinSessionToParty  (client_mp/partyjoining.cpp:601)
+
+void PartyAtomicClient_MoveJoinSessionToParty(undefined8 param_1,ulonglong param_2)
+
+{
+  int iVar1;
+  int iVar2;
+  
+  iVar2 = FUN_82c7e528();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x25a,0,0xffffffff82000c0c,0xffffffff82028cb4);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x25b,0,0xffffffff82000c0c,0xffffffff8207dbf0);
+  }
+  iVar1 = (int)param_2;
+  if (*(int *)(iVar1 + 0x4c) == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x25d,0,0xffffffff82000c0c,0xffffffff8208fe80);
+  }
+  if (*(int *)(*(int *)(iVar1 + 0x4c) + 0x10) == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x25e,0,0xffffffff82000c0c,0xffffffff8208fe54);
+  }
+  Session_MoveSession(*(undefined4 *)(iVar1 + 0x4c),*(undefined4 *)(iVar2 + 4));
+  Session_ClearSession(*(undefined4 *)(iVar1 + 0x4c));
+  return;
+}
+
+
+// 08258A580  PartyAtomicClient_SetUpPartyHostFromJoinInfo  (client_mp/partyjoining.cpp:614)
+
+void PartyAtomicClient_SetUpPartyHostFromJoinInfo(undefined8 param_1,ulonglong param_2)
+
+{
+  int iVar1;
+  int iVar3;
+  undefined8 uVar2;
+  undefined4 uVar4;
+  longlong lVar5;
+  longlong lVar6;
+  byte *pbVar7;
+  byte local_40 [8];
+  byte abStack_38 [56];
+  
+  iVar3 = FUN_82c7e524();
+  if (iVar3 == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x267,0,0xffffffff82000c0c,0xffffffff82028cb4);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x268,0,0xffffffff82000c0c,0xffffffff8207dbf0);
+  }
+  if (DAT_84706d78 == 0) {
+    MyAssertHandler(0xffffffff82050ca0,0x1a6,0,0xffffffff82000c0c,0xffffffff82050cfc);
+  }
+  if (*(char *)(DAT_84706d78 + 0x10) == '\0') {
+    pbVar7 = local_40;
+    lVar6 = param_2 + 0x10;
+    do {
+      lVar5 = (ulonglong)*pbVar7 - (ulonglong)*(byte *)lVar6;
+      if (lVar5 != 0) break;
+      pbVar7 = pbVar7 + 1;
+      lVar6 = lVar6 + 1;
+    } while (pbVar7 != abStack_38);
+    if ((int)lVar5 == 0) {
+      MyAssertHandler(0xffffffff8208f9d0,0x26e,0,0xffffffff82000c0c,0xffffffff8207d9f0);
+    }
+  }
+  iVar1 = (int)param_2;
+  uVar2 = NET_AdrToString(*(undefined8 *)(iVar1 + 0x54),*(undefined8 *)(iVar1 + 0x5c));
+  Com_Printf(0xe,0xffffffff82090650,uVar2);
+  if (*(int *)(iVar1 + 0x60) != 2) {
+    MyAssertHandler(0xffffffff8208f9d0,0x275,0,0xffffffff8209061c,*(int *)(iVar1 + 0x60),2);
+  }
+  memset((void *)(iVar3 + 0x160c),0,100);
+  Party_UpdateHostAddr(iVar3,*(undefined8 *)(iVar1 + 0x54),*(undefined8 *)(iVar1 + 0x5c));
+  *(undefined4 *)(iVar3 + 0x1664) = *(undefined4 *)(iVar1 + 0x1fc);
+  *(undefined4 *)(iVar3 + 0x1660) = *(undefined4 *)(iVar1 + 0x1f8);
+  uVar4 = Party_HostNum(iVar3);
+  *(undefined4 *)(iVar3 + 0x1668) = uVar4;
+  uVar4 = Sys_Milliseconds();
+  *(undefined4 *)(iVar3 + 0x1658) = uVar4;
+  return;
 }
 
 
@@ -342,7 +887,6 @@ void PartyAtomic_ReturnToPartyScreen_StopPartiesAndStartPrivate(int param_1)
   undefined4 local_20;
   
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8208f9d0,0x287,0,0xffffffff82000c0c,0xffffffff8207dbf0);
   }
   Lobby_GetPartyData();
@@ -355,43 +899,336 @@ void PartyAtomic_ReturnToPartyScreen_StopPartiesAndStartPrivate(int param_1)
 }
 
 
+// 08258A7A8  PartyAtomic_ReturnToPartyScreen  (client_mp/partyjoining.cpp:661)
+
+void PartyAtomic_ReturnToPartyScreen(undefined8 param_1,ulonglong param_2)
+
+{
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x296,0,0xffffffff82000c0c,0xffffffff82090688);
+  }
+  PartyAtomic_ReturnToPartyScreen_StopPartiesAndStartPrivate(param_1);
+  Com_SetErrorMessage(param_2);
+  UI_SetActiveMenu(0,9);
+  return;
+}
+
+
+// 082588D80  PartyAtomic_PotentiallyChangeCodPlayMode  (client_mp/partyjoining.cpp:674)
+
+undefined8 PartyAtomic_PotentiallyChangeCodPlayMode(undefined8 param_1)
+
+{
+  int iVar1;
+  int iVar2;
+  
+  iVar1 = Com_GetCurrentCoDPlayMode();
+  iVar2 = (int)param_1;
+  if (iVar1 == iVar2) {
+    return 1;
+  }
+  if (iVar2 == 2) {
+    DAT_8470c2e6 = 0;
+  }
+  else {
+    if (iVar2 == 3) {
+      DAT_8470c2e5 = 1;
+      DAT_8470c2e6 = 0;
+      goto LAB_82588e18;
+    }
+    if (iVar2 != 4) {
+      Com_PrintWarning(0,0xffffffff8208fe98,param_1);
+      return 0;
+    }
+    DAT_8470c2e6 = 1;
+  }
+  DAT_8470c2e5 = 0;
+LAB_82588e18:
+  Com_ExecCodPlayModeSwitchScripts();
+  return 1;
+}
+
+
+// 082588E40  PartyAtomic_UpdateMenuStateAfterJoin  (client_mp/partyjoining.cpp:724)
+
+void PartyAtomic_UpdateMenuStateAfterJoin(undefined8 param_1)
+
+{
+  int iVar1;
+  undefined8 uVar2;
+  
+  UI_SetActiveMenu(0,0);
+  if ((int)param_1 == 0) {
+    if (*(char *)(DAT_847069ec + 0x10) == '\0') {
+      if (*(char *)(DAT_84365380 + 0x10) == '\0') {
+        uVar2 = 10;
+      }
+      else {
+        uVar2 = 0xe;
+      }
+    }
+    else {
+      uVar2 = 0xb;
+    }
+  }
+  else {
+    if ((int)param_1 != 1) {
+      MyAssertHandler(0xffffffff8208f9d0,0x2f5,0,0xffffffff8208ff14,0xffffffff8208ff2c,param_1);
+    }
+    iVar1 = Party_IsRunning(0xffffffff830f3f38);
+    if (iVar1 == 0) {
+      MyAssertHandler(0xffffffff8208f9d0,0x2f7,0,0xffffffff82000c0c,0xffffffff8208fef4);
+    }
+    uVar2 = 9;
+  }
+  UI_SetActiveMenu(0,uVar2);
+  Live_TryCloseDialog(0,1);
+  return;
+}
+
+
+// 08258A828  PartyAtomicClient_SetSplitscreenDataForJoiningParty  (client_mp/partyjoining.cpp:773)
+
+void PartyAtomicClient_SetSplitscreenDataForJoiningParty(undefined8 param_1,ulonglong param_2)
+
+{
+  int iVar1;
+  longlong lVar2;
+  longlong lVar3;
+  undefined4 *puVar4;
+  byte *pbVar5;
+  
+  iVar1 = FUN_82c7e528();
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x306,0,0xffffffff82000c0c,0xffffffff82028cb4);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x307,0,0xffffffff82000c0c,0xffffffff8207dbf0);
+  }
+  if (*(int *)(iVar1 + 0x16dc) != 0) {
+    if (*(int *)(iVar1 + 0x16a0) != *(int *)((int)param_2 + 0x220)) {
+      MyAssertHandler(0xffffffff8208f9d0,0x30d,0,0xffffffff82090710);
+    }
+    if (*(int *)(iVar1 + 0x16a0) != 0) {
+      pbVar5 = (byte *)(iVar1 + 0x1698);
+      lVar3 = param_2 + 0x218;
+      do {
+        lVar2 = (ulonglong)*pbVar5 - (ulonglong)*(byte *)lVar3;
+        if (lVar2 != 0) break;
+        pbVar5 = pbVar5 + 1;
+        lVar3 = lVar3 + 1;
+      } while (pbVar5 != (byte *)(iVar1 + 0x16b0));
+      if ((int)lVar2 != 0) {
+        MyAssertHandler(0xffffffff8208f9d0,0x30f,0,0xffffffff82000c0c,0xffffffff82090698);
+      }
+    }
+  }
+  lVar3 = param_2 + 0x214;
+  puVar4 = (undefined4 *)(&DAT_00001694 + iVar1);
+  lVar2 = 6;
+  do {
+    lVar3 = lVar3 + 4;
+    puVar4 = puVar4 + 1;
+    *puVar4 = *(undefined4 *)lVar3;
+    lVar2 = lVar2 + -1;
+  } while (lVar2 != 0);
+  return;
+}
+
+
 // 08258A948  PartyAtomic_MovePotentialStateToActiveState  (client_mp/partyjoining.cpp:793)
 
 void PartyAtomic_MovePotentialStateToActiveState(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined4 uVar1;
+  undefined4 *puVar3;
+  undefined8 uVar2;
+  undefined4 *puVar4;
+  int iVar5;
+  undefined8 local_30;
+  
+  puVar3 = (undefined4 *)FUN_82c7e52c();
+  if (puVar3[2] != 0) {
+    if ((puVar3[1] != 2) && (puVar3[1] != 1)) {
+      MyAssertHandler(0xffffffff8208f9d0,0x31d,0,0xffffffff82090894,0xffffffff820908b8);
+    }
+  }
+  if (puVar3[2] == 1) {
+    puVar4 = &DAT_830f3f38;
+    uVar2 = Lobby_GetPartyData();
+  }
+  else {
+    if (puVar3[2] != 0) {
+      MyAssertHandler(0xffffffff8208f9d0,0x326,0,0xffffffff82000c0c,0xffffffff82090868);
+    }
+    puVar4 = (undefined4 *)Lobby_GetPartyData();
+    uVar2 = 0xffffffff830f3f38;
+    Voice_DisableLocalMics(DAT_830f3f38);
+  }
+  dwMatchMakingManager_ResetTimers();
+  PartyAtomicClient_CopyPartyState(puVar3 + 0x92,puVar4 + 0x5ca);
+  PartyAtomicClient_MoveJoinSessionToParty(puVar4,puVar3);
+  PartyAtomicClient_SetUpPartyHostFromJoinInfo(puVar4,puVar3);
+  PartyAtomicClient_SetSplitscreenDataForJoiningParty(puVar4,puVar3);
+  local_30 = PartyAtomicJoin_GetMainActiveClient(puVar3,puVar3[3]);
+  Com_Printf(0x19,0xffffffff82090400,*puVar3,0,0);
+  *puVar3 = 0;
+  puVar3[0x999] = 0;
+  PartyAtomicClient_CommitNewPartyState
+            (puVar4,&local_30,*(undefined8 *)(puVar3 + 0x15),*(undefined8 *)(puVar3 + 0x17));
+  if (puVar4[0x5b7] == 0) {
+    Com_Printf(0x19,0xffffffff82090810);
+    PartyAtomic_ReturnToPartyScreen(puVar3,0xffffffff8207b5e0);
+  }
+  else {
+    iVar5 = PartyAtomic_PotentiallyChangeCodPlayMode(puVar3[0x84]);
+    if (iVar5 == 0) {
+      Com_Printf(0x19,0xffffffff820907b0);
+      PartyAtomic_ReturnToPartyScreen(puVar3,0xffffffff8207b5e0);
+    }
+    else {
+      uVar1 = puVar4[0x5c8];
+      Party_Sleep(uVar2);
+      Party_Awake(puVar4,local_30._4_4_,1);
+      puVar4[0x5c8] = uVar1;
+      PartyAtomic_UpdateMenuStateAfterJoin(puVar3[2]);
+      uVar2 = NET_AdrToString(*(undefined8 *)(puVar3 + 0x15),*(undefined8 *)(puVar3 + 0x17));
+      Com_Printf(0x19,0xffffffff82090778,uVar2);
+    }
+  }
+  return;
+}
+
+
+// 08258AB40  PartyAtomic_HandleSuccessfulJoinAttempt  (client_mp/partyjoining.cpp:866)
+
+void PartyAtomic_HandleSuccessfulJoinAttempt(void)
+
+{
+  int *piVar1;
+  
+  piVar1 = (int *)FUN_82c7e528();
+  if (piVar1 == (int *)0x0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x363,0,0xffffffff82000c0c,0xffffffff8207dbf0);
+    MyAssertHandler(0xffffffff8208f9d0,0xaca,0,0xffffffff82000c0c,0xffffffff8207dbf0);
+  }
+  if (*piVar1 != 0xf) {
+    MyAssertHandler(0xffffffff8208f9d0,0x364,0,0xffffffff82000c0c,0xffffffff82090998);
+  }
+  dwMatchMakingTelemtery_LogSuccessfulJoinAttempt();
+  PartyAtomic_MovePotentialStateToActiveState(piVar1);
+  if (*(int *)(piVar1[0x13] + 0x10) != 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x375,0,0xffffffff82001044,0xffffffff82090940,
+                    0xffffffff8209096c);
+  }
+  return;
 }
 
 
 // 082588F48  PartyAtomic_WriteJoinIdentifier  (client_mp/partyjoining.cpp:890)
 
-void PartyAtomic_WriteJoinIdentifier(void)
+void PartyAtomic_WriteJoinIdentifier(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  ulonglong uVar1;
+  
+  uVar1 = FUN_82c7e528();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x37b,0,0xffffffff82000c0c,0xffffffff8208fd48);
+  }
+  if ((uVar1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x37c,0,0xffffffff82000c0c,0xffffffff82087794);
+  }
+  MSG_WriteData(uVar1,param_2 + 0x10,8);
+  MSG_WriteData(uVar1,param_2 + 0x240,6);
+  return;
 }
 
 
 // 082588FE0  PartyAtomic_ReadJoinIdentifier  (client_mp/partyjoining.cpp:900)
 
-void PartyAtomic_ReadJoinIdentifier(void)
+void PartyAtomic_ReadJoinIdentifier(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  ulonglong uVar1;
+  
+  uVar1 = FUN_82c7e524();
+  if ((uVar1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x385,0,0xffffffff82000c0c,0xffffffff8200468c);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x386,0,0xffffffff82000c0c,0xffffffff8206fce0);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x387,0,0xffffffff82000c0c,0xffffffff8208ff4c);
+  }
+  MSG_ReadData(uVar1,param_3,8);
+  MSG_ReadData(uVar1,param_2,6);
+  return;
 }
 
 
 // 08258AC18  PartyAtomic_ReadAndVerifyJoinIdentifier  (client_mp/partyjoining.cpp:911)
 
-void PartyAtomic_ReadAndVerifyJoinIdentifier(void)
+undefined8 PartyAtomic_ReadAndVerifyJoinIdentifier(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int *piVar2;
+  undefined8 uVar1;
+  longlong lVar3;
+  longlong lVar4;
+  byte *pbVar5;
+  byte local_40 [6];
+  byte abStack_3a [2];
+  undefined8 local_38;
+  byte abStack_30 [48];
+  
+  piVar2 = (int *)FUN_82c7e528();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x393,0,0xffffffff82000c0c,0xffffffff8208fd48);
+  }
+  if (piVar2 == (int *)0x0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x394,0,0xffffffff82000c0c,0xffffffff8200468c);
+  }
+  MSG_ReadData(piVar2,&local_38,8);
+  MSG_ReadData(piVar2,local_40,6);
+  if (*piVar2 == 0) {
+    pbVar5 = (byte *)&local_38;
+    lVar4 = param_2 + 0x10;
+    do {
+      lVar3 = (ulonglong)*pbVar5 - (ulonglong)*(byte *)lVar4;
+      if (lVar3 != 0) break;
+      pbVar5 = pbVar5 + 1;
+      lVar4 = lVar4 + 1;
+    } while (pbVar5 != abStack_30);
+    if ((int)lVar3 == 0) {
+      lVar4 = param_2 + 0x240;
+      pbVar5 = local_40;
+      do {
+        lVar3 = (ulonglong)*pbVar5 - (ulonglong)*(byte *)lVar4;
+        if (lVar3 != 0) break;
+        pbVar5 = pbVar5 + 1;
+        lVar4 = lVar4 + 1;
+      } while (pbVar5 != abStack_3a);
+      if ((int)lVar3 == 0) {
+        uVar1 = 1;
+      }
+      else {
+        Com_Printf(0x19,0xffffffff820909d8,local_40);
+        uVar1 = 0;
+      }
+    }
+    else {
+      Com_Printf(0x19,0xffffffff82090a40,local_38,*(undefined8 *)(param_2 + 0x10));
+      uVar1 = 0;
+    }
+  }
+  else {
+    Com_Printf(0x19,0xffffffff82090aa8);
+    uVar1 = 0;
+  }
+  return uVar1;
 }
 
 
@@ -402,68 +1239,57 @@ void PartyAtomicClient_SendMemberActionResponse_Internal
 
 {
   uint uVar1;
-  uint uVar2;
-  uint *puVar3;
-  undefined4 *puVar6;
+  uint *puVar2;
+  undefined4 *puVar5;
+  undefined8 uVar3;
   undefined8 uVar4;
-  undefined8 uVar5;
-  int iVar7;
+  int iVar6;
   undefined1 auStack_90 [16];
   undefined1 auStack_80 [128];
   
-  puVar6 = (undefined4 *)FUN_82c7e518();
+  puVar5 = (undefined4 *)FUN_82c7e518();
   LargeLocal__LargeLocal(auStack_90,0x800);
-  uVar4 = LargeLocal__GetBuf(auStack_90);
-  if (puVar6 == (undefined4 *)0x0) {
-                    /* WARNING: Subroutine does not return */
+  uVar3 = LargeLocal__GetBuf(auStack_90);
+  if (puVar5 == (undefined4 *)0x0) {
     MyAssertHandler(0xffffffff8208f9d0,0x3ba,0,0xffffffff82000c0c,0xffffffff820794c0);
   }
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8208f9d0,0x3bb,0,0xffffffff82000c0c,0xffffffff8208fd48);
   }
-  puVar3 = (uint *)param_2;
-  if (puVar3[1] != 4) {
-                    /* WARNING: Subroutine does not return */
+  puVar2 = (uint *)param_2;
+  if (puVar2[1] != 4) {
     MyAssertHandler(0xffffffff8208f9d0,0x3bc,0,0xffffffff82000c0c,0xffffffff82090c58);
   }
   if ((int)param_3 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8208f9d0,0x3bd,0,0xffffffff82000c0c,0xffffffff82090c38);
   }
-  if (0x2f < (param_3 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
+  else if (0x2f < (param_3 & 0xffffffff)) {
     MyAssertHandler(0xffffffff8208f9d0,0x3be,0,0xffffffff82087c44,param_3,0x30);
   }
-  if (puVar3[0x19] == 0) {
-                    /* WARNING: Subroutine does not return */
+  if (puVar2[0x19] == 0) {
     MyAssertHandler(0xffffffff8208f9d0,0x3bf,0,0xffffffff82000c0c,0xffffffff82090c20);
   }
-  uVar1 = puVar3[0x19];
-  uVar2 = *puVar3;
-  iVar7 = ((int)uVar2 >> 0x1f) + (uint)(8 < (ulonglong)uVar2);
+  uVar1 = puVar2[0x19];
+  iVar6 = ((int)*puVar2 >> 0x1f) + (uint)(8 < *puVar2);
   if (*(int *)(uVar1 + 0x160c) != 4) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8208f9d0,0x3c4,0,0xffffffff82000c0c,0xffffffff82090c04);
   }
-  if (puVar3[iVar7 + 0x7c] == 1) {
-                    /* WARNING: Subroutine does not return */
+  if (puVar2[iVar6 + 0x7c] == 1) {
     MyAssertHandler(0xffffffff8208f9d0,0x3c5,0,0xffffffff82001044,0xffffffff82090b78,
                     0xffffffff82090bb8);
   }
-  uVar5 = NET_AdrToString(*(undefined8 *)(uVar1 + 0x160c),*(undefined8 *)(uVar1 + 0x1614),4,
-                          (ulonglong)uVar2 - 9);
-  Com_Printf(0x19,0xffffffff82090b08,param_3,iVar7,uVar5);
-  MSG_Init(auStack_80,uVar4,0x800);
-  uVar4 = va(0xffffffff82090aec,puVar3[2]);
-  MSG_WriteString(auStack_80,uVar4);
+  uVar4 = NET_AdrToString(*(undefined8 *)(uVar1 + 0x160c),*(undefined8 *)(uVar1 + 0x1614));
+  Com_Printf(0x19,0xffffffff82090b08,param_3,iVar6,uVar4);
+  MSG_Init(auStack_80,uVar3,0x800);
+  uVar3 = va(0xffffffff82090aec,puVar2[2]);
+  MSG_WriteString(auStack_80,uVar3);
   PartyAtomic_WriteJoinIdentifier(auStack_80,param_2);
-  MSG_WriteByte(auStack_80,iVar7);
-  uVar4 = Live_GetXuid(puVar6[1]);
-  MSG_WriteInt64(auStack_80,uVar4);
+  MSG_WriteByte(auStack_80,iVar6);
+  uVar3 = Live_GetXuid(puVar5[1]);
+  MSG_WriteInt64(auStack_80,uVar3);
   MSG_WriteLong(auStack_80,param_3);
-  uVar4 = NET_GetLocalNetIDFromLocalClientNum(*puVar6);
-  RMsg_AddMessage((undefined8 *)(uVar1 + 0x160c),auStack_80,uVar4);
+  uVar3 = NET_GetLocalNetIDFromLocalClientNum(*puVar5);
+  RMsg_AddMessage((undefined8 *)(uVar1 + 0x160c),auStack_80,uVar3);
   LargeLocal___LargeLocal(auStack_90);
   return;
 }
@@ -478,7 +1304,6 @@ void PartyAtomicClient_SendMemberActionResponse(int param_1,undefined8 param_2)
   undefined8 local_20;
   
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8208f9d0,0x3d8,0,0xffffffff82000c0c,0xffffffff8208fd48);
   }
   local_20 = PartyAtomicJoin_GetMainActiveClient(param_1,*(undefined4 *)(param_1 + 0xc));
@@ -487,6 +1312,56 @@ void PartyAtomicClient_SendMemberActionResponse(int param_1,undefined8 param_2)
   if (iVar1 != 0) {
     PartyAtomicClient_SendMemberActionResponse_Internal(&local_20,param_1,param_2);
   }
+  return;
+}
+
+
+// 08258B098  PartyAtomic_HandleFailedJoinAttempt  (client_mp/partyjoining.cpp:995)
+
+void PartyAtomic_HandleFailedJoinAttempt(void)
+
+{
+  int iVar1;
+  int *piVar4;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  
+  piVar4 = (int *)FUN_82c7e528();
+  if (piVar4 == (int *)0x0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x3e4,0,0xffffffff82000c0c,0xffffffff8207dbf0);
+    MyAssertHandler(0xffffffff8208f9d0,0xaca,0,0xffffffff82000c0c,0xffffffff8207dbf0);
+  }
+  if (*piVar4 != 0x10) {
+    MyAssertHandler(0xffffffff8208f9d0,0x3e5,0,0xffffffff82000c0c,0xffffffff82090d20);
+  }
+  if (piVar4[0x99c] == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x3e6,0,0xffffffff82000c0c,0xffffffff82090d04);
+  }
+  uVar2 = Sys_Milliseconds();
+  uVar3 = NET_AdrToString(*(undefined8 *)(piVar4 + 0x15),*(undefined8 *)(piVar4 + 0x17));
+  Com_Printf(0x19,0xffffffff82090cb8,uVar3,uVar2);
+  PartyAtomic_DisconnectFromJoiningSession(piVar4);
+  Com_Printf(0x19,0xffffffff82090400,*piVar4,0,0);
+  *piVar4 = 0;
+  piVar4[0x999] = 0;
+  iVar1 = piVar4[1];
+  if (4 < iVar1 - 1U) {
+    MyAssertHandler(0xffffffff8208f9d0,0x411,0,0xffffffff82090c80);
+    return;
+  }
+  if (iVar1 != 2) {
+    if (iVar1 == 3) {
+      PartyAtomic_ReturnToPartyScreen(piVar4,0xffffffff82090c9c);
+      return;
+    }
+    if (iVar1 == 4) {
+      return;
+    }
+    if (iVar1 != 1) {
+      return;
+    }
+  }
+  PartyAtomic_ReturnToPartyScreen(piVar4,piVar4[0x99c]);
   return;
 }
 
@@ -517,84 +1392,74 @@ void PartyAtomic_AskToJoinParty_Internal(undefined8 param_1,ulonglong param_2)
   LargeLocal__LargeLocal(auStack_a0,0x800);
   uVar2 = LargeLocal__GetBuf(auStack_a0);
   if (puVar5 == (undefined4 *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8208f9d0,0x420,0,0xffffffff82000c0c,0xffffffff820794c0);
   }
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8208f9d0,0x421,0,0xffffffff82000c0c,0xffffffff8208fd48);
   }
   cVar7 = Session_SearchInProgress();
   if (cVar7 != '\0') {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8208f9d0,0x422,0,0xffffffff82000c0c,0xffffffff820891f0);
   }
   DAT_84705d28 = 0;
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8208f9d0,0xaca,0,0xffffffff82000c0c,0xffffffff8207dbf0);
   }
   piVar8 = (int *)param_2;
   if (*piVar8 != 1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8208f9d0,0x428,0,0xffffffff82000c0c,0xffffffff82090eb0);
   }
   if (*(char *)(piVar8 + 0x14) == '\0') {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8208f9d0,0x429,0,0xffffffff82000c0c,0xffffffff82090e94);
   }
   bVar1 = *(byte *)(piVar8 + 0x80);
   if ((bVar1 == 0) || (0xc < bVar1)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8208f9d0,0x42c,0,0xffffffff82090e50,bVar1,1,0xc);
   }
   bVar1 = *(byte *)((int)piVar8 + 0x201);
-  if ((bVar1 != 0) && (bVar1 < 0xd)) {
-    uVar3 = Sys_Milliseconds();
-    iVar6 = piVar8[1];
-    uVar4 = NET_AdrToString(*(undefined8 *)(piVar8 + 0x15),*(undefined8 *)(piVar8 + 0x17));
-    Com_Printf(0x19,0xffffffff82090db8,*(undefined1 *)(piVar8 + 0x80),uVar4,iVar6,uVar3);
-    MSG_Init(auStack_80,uVar2,0x800);
-    uVar2 = va(0xffffffff82090da0,piVar8[2]);
-    MSG_WriteString(auStack_80,uVar2);
-    uVar2 = GetProtocolVersion();
-    MSG_WriteLong(auStack_80,uVar2);
-    uVar2 = Content_GetAvailableContentPacks();
-    MSG_WriteLong(auStack_80,uVar2);
-    iVar6 = LiveStorage_ShouldUseFFoTD();
-    if (iVar6 == 0) {
-                    /* WARNING: Subroutine does not return */
-      MyAssertHandler(0xffffffff8208f9d0,0x43c,0,0xffffffff82000c0c,0xffffffff8208cc4c);
-    }
-    uVar2 = LiveStorage_GetFFotDChecksum();
-    MSG_WriteLong(auStack_80,uVar2);
-    uVar2 = Live_GetXuid(puVar5[1]);
-    MSG_WriteInt64(auStack_80,uVar2);
-    iVar6 = piVar8[1];
-    if ((-1 < iVar6) && (iVar6 < 0x100)) {
-      MSG_WriteByte(auStack_80,piVar8[1]);
-      uVar2 = Playlist_GetVersionNumber();
-      MSG_WriteLong(auStack_80,uVar2);
-      MSG_WriteLong(auStack_80,*(undefined4 *)(DAT_8303f82c + 0x10));
-      MSG_WriteByte(auStack_80,*(undefined1 *)(piVar8 + 0x80));
-      MSG_WriteByte(auStack_80,*(undefined1 *)((int)piVar8 + 0x201));
-      MSG_WriteData(auStack_80,param_2 + 0x202,*(undefined1 *)((int)piVar8 + 0x201));
-      MSG_WriteShort(auStack_80,*(undefined2 *)(piVar8 + 0x85));
-      local_90 = piVar8[0x15];
-      iStack_8c = piVar8[0x16];
-      local_88 = piVar8[0x17];
-      iStack_84 = piVar8[0x18];
-      uVar2 = NET_GetLocalNetIDFromLocalClientNum(*puVar5);
-      NET_OutOfBandData(uVar2,CONCAT44(local_90,iStack_8c),CONCAT44(local_88,iStack_84),local_78,
-                        local_6c);
-      LargeLocal___LargeLocal(auStack_a0);
-      return;
-    }
-                    /* WARNING: Subroutine does not return */
+  if ((bVar1 == 0) || (0xc < bVar1)) {
+    MyAssertHandler(0xffffffff8208f9d0,0x42d,0,0xffffffff82090e08,bVar1,1,0xc);
+  }
+  uVar3 = Sys_Milliseconds();
+  iVar6 = piVar8[1];
+  uVar4 = NET_AdrToString(*(undefined8 *)(piVar8 + 0x15),*(undefined8 *)(piVar8 + 0x17));
+  Com_Printf(0x19,0xffffffff82090db8,*(undefined1 *)(piVar8 + 0x80),uVar4,iVar6,uVar3);
+  MSG_Init(auStack_80,uVar2,0x800);
+  uVar2 = va(0xffffffff82090da0,piVar8[2]);
+  MSG_WriteString(auStack_80,uVar2);
+  uVar2 = GetProtocolVersion();
+  MSG_WriteLong(auStack_80,uVar2);
+  uVar2 = Content_GetAvailableContentPacks();
+  MSG_WriteLong(auStack_80,uVar2);
+  iVar6 = LiveStorage_ShouldUseFFoTD();
+  if (iVar6 == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x43c,0,0xffffffff82000c0c,0xffffffff8208cc4c);
+  }
+  uVar2 = LiveStorage_GetFFotDChecksum();
+  MSG_WriteLong(auStack_80,uVar2);
+  uVar2 = Live_GetXuid(puVar5[1]);
+  MSG_WriteInt64(auStack_80,uVar2);
+  iVar6 = piVar8[1];
+  if ((iVar6 < 0) || (0xff < iVar6)) {
     MyAssertHandler(0xffffffff8208f9d0,0x447,0,0xffffffff82090d60,iVar6,0,0xff);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff8208f9d0,0x42d,0,0xffffffff82090e08,bVar1,1,0xc);
+  MSG_WriteByte(auStack_80,piVar8[1]);
+  uVar2 = Playlist_GetVersionNumber();
+  MSG_WriteLong(auStack_80,uVar2);
+  MSG_WriteLong(auStack_80,*(undefined4 *)(DAT_8303f82c + 0x10));
+  MSG_WriteByte(auStack_80,*(undefined1 *)(piVar8 + 0x80));
+  MSG_WriteByte(auStack_80,*(undefined1 *)((int)piVar8 + 0x201));
+  MSG_WriteData(auStack_80,param_2 + 0x202,*(undefined1 *)((int)piVar8 + 0x201));
+  MSG_WriteShort(auStack_80,*(undefined2 *)(piVar8 + 0x85));
+  local_90 = piVar8[0x15];
+  iStack_8c = piVar8[0x16];
+  local_88 = piVar8[0x17];
+  iStack_84 = piVar8[0x18];
+  uVar2 = NET_GetLocalNetIDFromLocalClientNum(*puVar5);
+  NET_OutOfBandData(uVar2,CONCAT44(local_90,iStack_8c),CONCAT44(local_88,iStack_84),local_78,
+                    local_6c);
+  LargeLocal___LargeLocal(auStack_a0);
+  return;
 }
 
 
@@ -606,7 +1471,6 @@ void PartyAtomic_AskToJoinParty(int param_1)
   undefined8 local_20 [2];
   
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8208f9d0,0x46f,0,0xffffffff82000c0c,0xffffffff8207dbf0);
   }
   local_20[0] = PartyAtomicJoin_GetMainActiveClient(param_1,*(undefined4 *)(param_1 + 0xc));
@@ -621,7 +1485,6 @@ undefined8 PartyAtomic_JoinInfoToString(int param_1)
 
 {
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8208f9d0,0x47d,0,0xffffffff82000c0c,0xffffffff8208fd48);
   }
   Com_sprintf(0xffffffff830f8f38,0x40,0xffffffff8208ff58,*(undefined4 *)(param_1 + 8),
@@ -632,11 +1495,19 @@ undefined8 PartyAtomic_JoinInfoToString(int param_1)
 
 // 082589128  PartyAtomicClient_HasClientJoinedAcceptedParty  (client_mp/partyjoining.cpp:1160)
 
-void PartyAtomicClient_HasClientJoinedAcceptedParty(void)
+undefined4 PartyAtomicClient_HasClientJoinedAcceptedParty(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  
+  iVar1 = FUN_82c7e52c();
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x489,0,0xffffffff82000c0c,0xffffffff8207dbf0);
+  }
+  if (1 < (param_2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff8208f9d0,0x48a,0,0xffffffff82000ff8,param_2,2);
+  }
+  return *(undefined4 *)((int)((param_2 + 0x8c & 0xffffffff) << 2) + iVar1);
 }
 
 
@@ -651,7 +1522,6 @@ undefined8 PartyAtomicClient_HaveAllClientsJoinedAcceptedParty(int param_1)
   undefined8 local_20 [2];
   
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8208f9d0,0x493,0,0xffffffff82000c0c,0xffffffff8207dbf0);
   }
   uVar2 = PartyAtomicJoin_GetMainActiveClient(param_1,*(undefined4 *)(param_1 + 0xc));
@@ -673,23 +1543,166 @@ undefined8 PartyAtomicClient_HaveAllClientsJoinedAcceptedParty(int param_1)
 }
 
 
+// 08258B6B0  PartyAtomicClient_JoinAcceptedParty_Internal  (client_mp/partyjoining.cpp:1188)
+
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
+
+void PartyAtomicClient_JoinAcceptedParty_Internal
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3)
+
+{
+  ulonglong uVar1;
+  undefined8 uVar2;
+  char cVar5;
+  int iVar3;
+  undefined2 uVar4;
+  undefined4 *puVar6;
+  int *piVar7;
+  undefined1 auStack_140 [16];
+  undefined1 auStack_130 [8];
+  undefined4 local_128;
+  int local_11c;
+  int local_110;
+  int iStack_fc;
+  int local_f8;
+  int iStack_f4;
+  undefined1 auStack_f0 [240];
+  
+  uVar1 = FUN_82c7e51c();
+  LargeLocal__LargeLocal(auStack_140,0x800);
+  uVar2 = LargeLocal__GetBuf(auStack_140);
+  cVar5 = CL_AllLocalClientsInactive();
+  if (cVar5 != '\0') {
+    MyAssertHandler(0xffffffff8208f9d0,0x4b0,0,0xffffffff82000c0c,0xffffffff82079db8);
+  }
+  if ((uVar1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x4b1,0,0xffffffff82000c0c,0xffffffff82028cb4);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x4b2,0,0xffffffff82000c0c,0xffffffff8207dbf0);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x4b3,0,0xffffffff82000c0c,0xffffffff82091084);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0xaca,0,0xffffffff82000c0c,0xffffffff8207dbf0);
+  }
+  piVar7 = (int *)param_3;
+  if (*piVar7 != 3) {
+    MyAssertHandler(0xffffffff8208f9d0,0x4b5,0,0xffffffff82091028,0xffffffff82091044,param_3);
+  }
+  Party_CheckValidAddress(*(undefined8 *)(piVar7 + 0x15),*(undefined8 *)(piVar7 + 0x17));
+  puVar6 = (undefined4 *)param_2;
+  iVar3 = PartyAtomicClient_HasClientJoinedAcceptedParty(param_3,*puVar6);
+  if (iVar3 == 0) {
+    cVar5 = Live_UserIsGuest(puVar6[1]);
+    if (cVar5 == '\0') {
+      GamerProfile_UpdateSystemVarsFromProfile(puVar6[1]);
+    }
+    MSG_Init(auStack_130,uVar2,0x800);
+    if (local_11c != 0) {
+      MyAssertHandler(0xffffffff8208f9d0,0x4c6,0,0xffffffff82000c0c,0xffffffff82090fc8);
+    }
+    if (local_110 != 0) {
+      MyAssertHandler(0xffffffff8208f9d0,0x4c7,0,0xffffffff82000c0c,0xffffffff82090fb8);
+    }
+    uVar2 = PartyAtomic_JoinInfoToString(param_3);
+    Com_Printf(0x19,0xffffffff82090f88,*puVar6,uVar2);
+    uVar2 = va(0xffffffff82090f78,piVar7[2]);
+    MSG_WriteString(auStack_130,uVar2);
+    PartyAtomic_WriteJoinIdentifier(auStack_130,param_3);
+    uVar2 = Live_GetXuid(puVar6[1]);
+    MSG_WriteInt64(auStack_130,uVar2);
+    uVar2 = Live_UserIsGuest(puVar6[1]);
+    MSG_WriteBool(auStack_130,uVar2);
+    uVar2 = Xenon_GetXNAddrForLive();
+    MSG_WriteData(auStack_130,uVar2,0x24);
+    iVar3 = Live_GetLocalNatType();
+    if (iVar3 < 1) {
+      uVar2 = Live_GetLocalNatType();
+      MyAssertHandler(0xffffffff8208f9d0,0x4d4,0,0xffffffff82090f34,0xffffffff82090f58,uVar2);
+    }
+    uVar2 = Live_GetLocalNatType();
+    MSG_WriteBits(auStack_130,uVar2,2);
+    iVar3 = piVar7[1];
+    if ((iVar3 < 0) || (0xff < iVar3)) {
+      MyAssertHandler(0xffffffff8208f9d0,0x4d8,0,0xffffffff82090ef0,iVar3,0,0xff);
+    }
+    MSG_WriteByte(auStack_130,piVar7[1]);
+    memset(auStack_f0,0,0xb0);
+    Party_FillInOurMemberInfo(uVar1,puVar6[1],auStack_f0);
+    cVar5 = IsServerRunning();
+    if (cVar5 != '\0') {
+      MyAssertHandler(0xffffffff8208f9d0,0x4dd,0,0xffffffff82000c0c,0xffffffff8205bbc8);
+    }
+    Party_WriteMemberInfo(uVar1,auStack_130,auStack_f0);
+    uVar4 = dwMatchMakingSkill_GetSkill();
+    MSG_WriteShort(auStack_130,uVar4);
+    iVar3 = piVar7[0x15];
+    iStack_fc = piVar7[0x16];
+    local_f8 = piVar7[0x17];
+    iStack_f4 = piVar7[0x18];
+    uVar2 = NET_GetLocalNetIDFromLocalClientNum(*puVar6);
+    NET_OutOfBandData(uVar2,CONCAT44(iVar3,iStack_fc),CONCAT44(local_f8,iStack_f4),local_128,
+                      local_11c);
+    LargeLocal___LargeLocal(auStack_140);
+  }
+  else {
+    Com_Printf(0x19,0xffffffff82090fe0,*puVar6);
+    LargeLocal___LargeLocal(auStack_140);
+  }
+  return;
+}
+
+
 // 08258BA70  PartyAtomicClient_JoinAcceptedParty  (client_mp/partyjoining.cpp:1288)
 
 void PartyAtomicClient_JoinAcceptedParty(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  int iVar2;
+  undefined8 uVar3;
+  undefined8 local_30 [6];
+  
+  iVar1 = FUN_82c7e52c();
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x50c,0,0xffffffff82000c0c,0xffffffff8207dbf0);
+  }
+  if (*(int *)(iVar1 + 8) == 2) {
+    MyAssertHandler(0xffffffff8208f9d0,0x50f,0,0xffffffff82000c0c,0xffffffff82091098);
+  }
+  if (*(int *)(iVar1 + 8) == 1) {
+    uVar3 = 0xffffffff830f3f38;
+  }
+  else {
+    uVar3 = Lobby_GetPartyData();
+  }
+  local_30[0] = PartyAtomicJoin_GetMainActiveClient(iVar1,*(undefined4 *)(iVar1 + 0xc));
+  PartyAtomicClient_JoinAcceptedParty_Internal(uVar3,local_30,iVar1);
+  iVar2 = PartyAtomicJoin_GetSecondaryActiveClient(iVar1,local_30);
+  if (iVar2 != 0) {
+    PartyAtomicClient_JoinAcceptedParty_Internal(uVar3,local_30,iVar1);
+  }
+  return;
 }
 
 
 // 0825891A8  PartyAtomicClient_IsClientCommittingToParty  (client_mp/partyjoining.cpp:1310)
 
-void PartyAtomicClient_IsClientCommittingToParty(void)
+undefined4 PartyAtomicClient_IsClientCommittingToParty(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  
+  iVar1 = FUN_82c7e52c();
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x51f,0,0xffffffff82000c0c,0xffffffff8207dbf0);
+  }
+  if (1 < (param_2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff8208f9d0,0x520,0,0xffffffff82000ff8,param_2,2);
+  }
+  return *(undefined4 *)((int)((param_2 + 0x8e & 0xffffffff) << 2) + iVar1);
 }
 
 
@@ -704,7 +1717,6 @@ undefined8 PartyAtomicClient_AreAllClientsCommittingToParty(int param_1)
   undefined8 local_20 [2];
   
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8208f9d0,0x529,0,0xffffffff82000c0c,0xffffffff8207dbf0);
   }
   uVar2 = PartyAtomicJoin_GetMainActiveClient(param_1,*(undefined4 *)(param_1 + 0xc));
@@ -728,11 +1740,82 @@ undefined8 PartyAtomicClient_AreAllClientsCommittingToParty(int param_1)
 
 // 08258BC10  PartyAtomicClient_CommitToJoinedParty_Internal  (client_mp/partyjoining.cpp:1338)
 
-void PartyAtomicClient_CommitToJoinedParty_Internal(void)
+void PartyAtomicClient_CommitToJoinedParty_Internal(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  undefined4 *puVar2;
+  undefined8 uVar1;
+  char cVar3;
+  int *piVar4;
+  undefined1 auStack_90 [16];
+  int local_80;
+  int iStack_7c;
+  int local_78;
+  int iStack_74;
+  undefined1 auStack_70 [8];
+  undefined4 local_68;
+  undefined4 local_5c;
+  
+  puVar2 = (undefined4 *)FUN_82c7e520();
+  LargeLocal__LargeLocal(auStack_90,0x800);
+  uVar1 = LargeLocal__GetBuf(auStack_90);
+  cVar3 = CL_AllLocalClientsInactive();
+  if (cVar3 != '\0') {
+    MyAssertHandler(0xffffffff8208f9d0,0x53e,0,0xffffffff82000c0c,0xffffffff82079db8);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x53f,0,0xffffffff82000c0c,0xffffffff8207dbf0);
+  }
+  if (puVar2 == (undefined4 *)0x0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x540,0,0xffffffff82000c0c,0xffffffff820794c0);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0xaca,0,0xffffffff82000c0c,0xffffffff8207dbf0);
+  }
+  piVar4 = (int *)param_2;
+  if (*piVar4 != 9) {
+    MyAssertHandler(0xffffffff8208f9d0,0x542,0,0xffffffff82091028,0xffffffff82091108,param_2);
+  }
+  Party_CheckValidAddress(*(undefined8 *)(piVar4 + 0x15),*(undefined8 *)(piVar4 + 0x17));
+  MSG_Init(auStack_70,uVar1,0x800);
+  uVar1 = PartyAtomic_JoinInfoToString(param_2);
+  Com_Printf(0x19,0xffffffff820910d8,uVar1);
+  uVar1 = va(0xffffffff820910c4,piVar4[2]);
+  MSG_WriteString(auStack_70,uVar1);
+  uVar1 = Live_GetXuid(puVar2[1]);
+  MSG_WriteInt64(auStack_70,uVar1);
+  uVar1 = Party_GetOurPrivatePartyId();
+  MSG_WriteData(auStack_70,uVar1,8);
+  local_80 = piVar4[0x15];
+  iStack_7c = piVar4[0x16];
+  local_78 = piVar4[0x17];
+  iStack_74 = piVar4[0x18];
+  uVar1 = NET_GetLocalNetIDFromLocalClientNum(*puVar2);
+  NET_OutOfBandData(uVar1,CONCAT44(local_80,iStack_7c),CONCAT44(local_78,iStack_74),local_68,
+                    local_5c);
+  LargeLocal___LargeLocal(auStack_90);
+  return;
+}
+
+
+// 08258BDF0  PartyAtomicClient_CommitToJoinedParty  (client_mp/partyjoining.cpp:1364)
+
+void PartyAtomicClient_CommitToJoinedParty(int param_1)
+
+{
+  int iVar1;
+  undefined8 local_20 [2];
+  
+  if (param_1 == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x557,0,0xffffffff82000c0c,0xffffffff8207dbf0);
+  }
+  local_20[0] = PartyAtomicJoin_GetMainActiveClient(param_1,*(undefined4 *)(param_1 + 0xc));
+  PartyAtomicClient_CommitToJoinedParty_Internal(local_20,param_1);
+  iVar1 = PartyAtomicJoin_GetSecondaryActiveClient(param_1,local_20);
+  if (iVar1 != 0) {
+    PartyAtomicClient_CommitToJoinedParty_Internal(local_20,param_1);
+  }
+  return;
 }
 
 
@@ -744,20 +1827,41 @@ bool PartyAtomicClient_CheckForJoinAbort(int param_1)
   bool bVar1;
   
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8208f9d0,0x563,0,0xffffffff82000c0c,0xffffffff8207dbf0);
   }
-  if (*(int *)(param_1 + 0x1f0) != 1) {
-    bVar1 = *(int *)(param_1 + 0x1f0) != 0;
-    if (bVar1) {
-      Com_Printf(0x19,0xffffffff82091148);
-      PartyAtomic_JoinAttemptFailed(param_1,0xffffffff8207b5e0);
-    }
-    return bVar1;
+  if (*(int *)(param_1 + 0x1f0) == 1) {
+    MyAssertHandler(0xffffffff8208f9d0,0x565,0,0xffffffff82001044,0xffffffff82091190,
+                    0xffffffff820911d8);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff8208f9d0,0x565,0,0xffffffff82001044,0xffffffff82091190,
-                  0xffffffff820911d8);
+  bVar1 = *(int *)(param_1 + 0x1f0) != 0;
+  if (bVar1) {
+    Com_Printf(0x19,0xffffffff82091148);
+    PartyAtomic_JoinAttemptFailed(param_1,0xffffffff8207b5e0);
+  }
+  return bVar1;
+}
+
+
+// 08258BF50  PartyAtomicClient_CheckForCommitAbort  (client_mp/partyjoining.cpp:1392)
+
+bool PartyAtomicClient_CheckForCommitAbort(int param_1)
+
+{
+  bool bVar1;
+  
+  if (param_1 == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x571,0,0xffffffff82000c0c,0xffffffff8207dbf0);
+  }
+  if (*(int *)(param_1 + 500) == 1) {
+    MyAssertHandler(0xffffffff8208f9d0,0x573,0,0xffffffff82001044,0xffffffff82091268,
+                    0xffffffff820911d8);
+  }
+  bVar1 = *(int *)(param_1 + 500) != 0;
+  if (bVar1) {
+    Com_Printf(0x19,0xffffffff82091220);
+    PartyAtomic_JoinAttemptFailed(param_1,0xffffffff8207b5e0);
+  }
+  return bVar1;
 }
 
 
@@ -780,190 +1884,481 @@ PartyAtomic_SetupPotentialHostForJoining
   
   uVar1 = FUN_82c7e514();
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8208f9d0,0x583,0,0xffffffff82000c0c,0xffffffff8206f96c);
   }
   if ((param_7 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8208f9d0,0x584,0,0xffffffff82000c0c,0xffffffff820914d0);
   }
   if (0xc < (param_4 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8208f9d0,0x585,0,0xffffffff8209149c,0xffffffff820914b8,param_4);
   }
-  if ((param_5 & 0xffffffff) < 0xd) {
-    if (0xc < (param_4 + param_5 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
-      MyAssertHandler(0xffffffff8208f9d0,0x587,0,0xffffffff8209140c,0xffffffff8209143c);
-    }
-    iVar2 = PartyAtomic_IsJoiningActive(param_7);
-    if (iVar2 != 0) {
-                    /* WARNING: Subroutine does not return */
-      MyAssertHandler(0xffffffff8208f9d0,0x589,0,0xffffffff82001044,0xffffffff820913b4,
-                      0xffffffff820913e8);
-    }
-    iVar2 = (int)param_7;
-    PartyAtomic_ResetPartyJoinInfo(param_7,*(undefined4 *)(iVar2 + 0x210));
-    lVar6 = param_7 + 0x10;
-    pvVar3 = memcpy((void *)lVar6,(void *)param_2,0x3c);
-    *(int *)(iVar2 + 0xc) = (int)uVar1;
-    *(int *)(iVar2 + 0x1fc) = (int)param_4;
-    *(int *)(iVar2 + 0x1f8) = (int)param_5;
-    uVar5 = dwMatchMakingSkill_GetSkill(pvVar3);
-    *(undefined2 *)(iVar2 + 0x214) = uVar5;
-    *(undefined4 *)(iVar2 + 8) = param_3;
-    *(undefined4 **)(iVar2 + 0x4c) = &DAT_84959150;
-    if (*(char *)(iVar2 + 0x50) != '\0') {
-                    /* WARNING: Subroutine does not return */
-      MyAssertHandler(0xffffffff8208f9d0,0x5a6,0,0xffffffff82000c0c,0xffffffff82091390);
-    }
-    uVar1 = Session_JoinPotentialHost
-                      (uVar1,lVar6,0x2e,*(undefined4 *)(iVar2 + 0x1fc),
-                       *(undefined4 *)(iVar2 + 0x1f8),*(undefined4 *)(iVar2 + 0x4c),auStack_5c,
-                       local_60);
-    if ((int)uVar1 != 0) {
-      iVar4 = Session_CompareSessionInfo(lVar6,(ulonglong)*(uint *)(iVar2 + 0x4c) + 0x14);
-      if (iVar4 != 0) {
-                    /* WARNING: Subroutine does not return */
-        MyAssertHandler(0xffffffff8208f9d0,0x5ad,0,0xffffffff82000c0c,0xffffffff82091320);
-      }
-      NET_ConvertInAddrToServerNetAddr(auStack_5c,local_60[0],param_7 + 0x54);
-      if (*(int *)(iVar2 + 0x54) != 4) {
-                    /* WARNING: Subroutine does not return */
-        MyAssertHandler(0xffffffff8208f9d0,0x5b3,0,0xffffffff82000c0c,0xffffffff820912f4);
-      }
-      iVar4 = NET_InAddrIsLoopback(param_7 + 0x58);
-      if (iVar4 != 0) {
-                    /* WARNING: Subroutine does not return */
-        MyAssertHandler(0xffffffff8208f9d0,0x5b4,0,0xffffffff82000c0c,0xffffffff820912b0);
-      }
-      uVar1 = 1;
-      *(undefined1 *)(iVar2 + 0x50) = 1;
-    }
-    return uVar1;
+  if (0xc < (param_5 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff8208f9d0,0x586,0,0xffffffff82091468,0xffffffff82091484,param_5);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff8208f9d0,0x586,0,0xffffffff82091468,0xffffffff82091484,param_5);
+  if (0xc < (param_4 + param_5 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff8208f9d0,0x587,0,0xffffffff8209140c,0xffffffff8209143c);
+  }
+  iVar2 = PartyAtomic_IsJoiningActive(param_7);
+  if (iVar2 != 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x589,0,0xffffffff82001044,0xffffffff820913b4,
+                    0xffffffff820913e8);
+  }
+  iVar2 = (int)param_7;
+  PartyAtomic_ResetPartyJoinInfo(param_7,*(undefined4 *)(iVar2 + 0x210));
+  lVar6 = param_7 + 0x10;
+  pvVar3 = memcpy((void *)lVar6,(void *)param_2,0x3c);
+  *(int *)(iVar2 + 0xc) = (int)uVar1;
+  *(int *)(iVar2 + 0x1fc) = (int)param_4;
+  *(int *)(iVar2 + 0x1f8) = (int)param_5;
+  uVar5 = dwMatchMakingSkill_GetSkill(pvVar3);
+  *(undefined2 *)(iVar2 + 0x214) = uVar5;
+  *(undefined4 *)(iVar2 + 8) = param_3;
+  *(undefined4 **)(iVar2 + 0x4c) = &DAT_84959150;
+  if (*(char *)(iVar2 + 0x50) != '\0') {
+    MyAssertHandler(0xffffffff8208f9d0,0x5a6,0,0xffffffff82000c0c,0xffffffff82091390);
+  }
+  uVar1 = Session_JoinPotentialHost
+                    (uVar1,lVar6,0x2e,*(undefined4 *)(iVar2 + 0x1fc),*(undefined4 *)(iVar2 + 0x1f8),
+                     *(undefined4 *)(iVar2 + 0x4c),auStack_5c,local_60);
+  if ((int)uVar1 != 0) {
+    iVar4 = Session_CompareSessionInfo(lVar6,(ulonglong)*(uint *)(iVar2 + 0x4c) + 0x14);
+    if (iVar4 != 0) {
+      MyAssertHandler(0xffffffff8208f9d0,0x5ad,0,0xffffffff82000c0c,0xffffffff82091320);
+    }
+    NET_ConvertInAddrToServerNetAddr(auStack_5c,local_60[0],param_7 + 0x54);
+    if (*(int *)(iVar2 + 0x54) != 4) {
+      MyAssertHandler(0xffffffff8208f9d0,0x5b3,0,0xffffffff82000c0c,0xffffffff820912f4);
+    }
+    iVar4 = NET_InAddrIsLoopback(param_7 + 0x58);
+    if (iVar4 != 0) {
+      MyAssertHandler(0xffffffff8208f9d0,0x5b4,0,0xffffffff82000c0c,0xffffffff820912b0);
+    }
+    uVar1 = 1;
+    *(undefined1 *)(iVar2 + 0x50) = 1;
+  }
+  return uVar1;
+}
+
+
+// 08258C2A8  PartyAtomicHost_BuildJoinLobbyMessage  (client_mp/partyjoining.cpp:1469)
+
+void PartyAtomicHost_BuildJoinLobbyMessage
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,longlong param_4,
+               undefined8 param_5,undefined8 param_6,ulonglong param_7)
+
+{
+  undefined8 *puVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  longlong lVar4;
+  undefined8 *puVar5;
+  byte *pbVar6;
+  longlong lVar7;
+  undefined8 uStack_98;
+  byte local_90 [60];
+  byte abStack_54 [84];
+  
+  uVar2 = FUN_82c7e514();
+  lVar7 = 7;
+  puVar1 = &uStack_98;
+  do {
+    puVar5 = puVar1;
+    puVar1 = puVar5 + 1;
+    *puVar1 = 0;
+    lVar7 = lVar7 + -1;
+  } while (lVar7 != 0);
+  pbVar6 = local_90;
+  *(undefined4 *)(puVar5 + 2) = 0;
+  lVar7 = param_4;
+  do {
+    lVar4 = (ulonglong)*pbVar6 - (ulonglong)*(byte *)lVar7;
+    if (lVar4 != 0) break;
+    pbVar6 = pbVar6 + 1;
+    lVar7 = lVar7 + 1;
+  } while (pbVar6 != abStack_54);
+  if ((int)lVar4 == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x5c2,0,0xffffffff82000c0c,0xffffffff82091584);
+  }
+  if (((int)param_5 < 0) || (0xff < (int)param_5)) {
+    MyAssertHandler(0xffffffff8208f9d0,0x5c4,0,0xffffffff8208b524,0xffffffff8209155c,param_5);
+  }
+  if (((int)param_6 < 0) || (0xff < (int)param_6)) {
+    MyAssertHandler(0xffffffff8208f9d0,0x5c5,0,0xffffffff82091518,0xffffffff82091530,param_6);
+  }
+  if ((int)param_2 != 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x5c8,0,0xffffffff82000c0c,0xffffffff820914fc);
+  }
+  uVar3 = va(0xffffffff820914e4,param_2);
+  MSG_WriteString(uVar2,uVar3);
+  MSG_WriteData(uVar2,param_3,6);
+  MSG_WriteData(uVar2,param_4,0x3c);
+  MSG_WriteByte(uVar2,param_5);
+  MSG_WriteByte(uVar2,param_6);
+  MSG_WriteByte(uVar2,param_7 & 0xff);
+  return;
 }
 
 
 // 082589228  PartyAtomicJoin_SetupMemberJoinInfo  (client_mp/partyjoining.cpp:1492)
 
-void * PartyAtomicJoin_SetupMemberJoinInfo(void)
+void PartyAtomicJoin_SetupMemberJoinInfo(void)
 
 {
   undefined4 *puVar1;
   int iVar3;
-  void *pvVar4;
-  char cVar5;
+  char cVar4;
   undefined8 uVar2;
-  longlong lVar6;
-  int *piVar7;
-  undefined8 *puVar8;
+  longlong lVar5;
+  int *piVar6;
+  undefined8 *puVar7;
   
   iVar3 = FUN_82c7e4fc();
   if (iVar3 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8208f9d0,0x5da,0,0xffffffff82000c0c,0xffffffff8208fd48);
   }
   if (*(int *)(iVar3 + 8) != 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8208f9d0,0x5db,0,0xffffffff82000c0c,0xffffffff82090110);
   }
   puVar1 = *(undefined4 **)(iVar3 + 100);
   if (puVar1 == (undefined4 *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8208f9d0,0x5de,0,0xffffffff82000c0c,0xffffffff82090100);
   }
   if (puVar1[0x5b7] == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8208f9d0,0x5df,0,0xffffffff82000c0c,0xffffffff820900e8);
   }
   if (puVar1[0x5b5] == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8208f9d0,0x5e0,0,0xffffffff82000c0c,0xffffffff820900cc);
   }
-  pvVar4 = memset((void *)(iVar3 + 0x70),0,0x180);
-  lVar6 = 0;
+  memset((void *)(iVar3 + 0x70),0,0x180);
+  lVar5 = 0;
   *(undefined4 *)(iVar3 + 0x68) = 0;
-  puVar8 = (undefined8 *)(puVar1 + 0xa0);
-  piVar7 = (int *)(iVar3 + 0x84);
+  puVar7 = (undefined8 *)(puVar1 + 0xa0);
+  piVar6 = (int *)(iVar3 + 0x84);
   do {
-    if (piVar7[-5] != 0) {
-                    /* WARNING: Subroutine does not return */
+    if (piVar6[-5] != 0) {
       MyAssertHandler(0xffffffff8208f9d0,0x5ea,0,0xffffffff82001044,0xffffffff8208ff98,
                       0xffffffff8208ff68);
     }
-    if (piVar7[-1] != 0) {
-                    /* WARNING: Subroutine does not return */
+    if (piVar6[-1] != 0) {
       MyAssertHandler(0xffffffff8208f9d0,0x5eb,0,0xffffffff82001044,0xffffffff8208ffb0,
                       0xffffffff8208ff68);
     }
-    if (*piVar7 != 0) {
-                    /* WARNING: Subroutine does not return */
+    if (*piVar6 != 0) {
       MyAssertHandler(0xffffffff8208f9d0,0x5ec,0,0xffffffff82001044,0xffffffff8208fff8,
                       0xffffffff8208ff68);
     }
-    if ((*(char *)(puVar8 + -0x29) == '\x05') &&
-       (pvVar4 = (void *)Party_IsHost(puVar1,lVar6), ((uint)pvVar4 & 0xff) == 0)) {
-      pvVar4 = (void *)Live_XUIDIsLocalPlayer(*puVar8);
-      if (((uint)pvVar4 & 0xff) == 0) {
-        cVar5 = Session_IsUserRegistered(*puVar1,lVar6);
-        if (cVar5 == '\0') {
-                    /* WARNING: Subroutine does not return */
+    if ((*(char *)(puVar7 + -0x29) == '\x05') && (cVar4 = Party_IsHost(puVar1,lVar5), cVar4 == '\0')
+       ) {
+      cVar4 = Live_XUIDIsLocalPlayer(*puVar7);
+      if (cVar4 == '\0') {
+        cVar4 = Session_IsUserRegistered(*puVar1,lVar5);
+        if (cVar4 == '\0') {
           MyAssertHandler(0xffffffff8208f9d0,0x5f9,0,0xffffffff82000c0c,0xffffffff82090040);
         }
         uVar2 = PartyAtomic_JoinInfoToString(iVar3);
-        pvVar4 = (void *)Com_Printf(0x10,0xffffffff82090088,puVar8 + -0x20,*puVar8,uVar2);
-        piVar7[-5] = 1;
-        *(undefined8 *)(piVar7 + -3) = *puVar8;
+        Com_Printf(0x10,0xffffffff82090088,puVar7 + -0x20,*puVar7,uVar2);
+        piVar6[-5] = 1;
+        *(undefined8 *)(piVar6 + -3) = *puVar7;
       }
     }
-    lVar6 = lVar6 + 1;
-    puVar8 = puVar8 + 0x30;
-    piVar7 = piVar7 + 8;
-  } while ((int)lVar6 < 0xc);
-  return pvVar4;
+    lVar5 = lVar5 + 1;
+    puVar7 = puVar7 + 0x30;
+    piVar6 = piVar6 + 8;
+  } while ((int)lVar5 < 0xc);
+  return;
 }
 
 
 // 082589490  PartyAtomicHost_CheckForMemberDisconnect  (client_mp/partyjoining.cpp:1540)
 
-void PartyAtomicHost_CheckForMemberDisconnect(void)
+undefined8
+PartyAtomicHost_CheckForMemberDisconnect(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  char cVar1;
+  int iVar2;
+  ulonglong uVar3;
+  undefined8 uVar4;
+  longlong lVar5;
+  longlong lVar6;
+  
+  uVar3 = FUN_82c7e520();
+  if ((uVar3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x609,0,0xffffffff82000c0c,0xffffffff8208fd48);
+  }
+  if (0xb < (param_2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff8208f9d0,0x60a,0,0xffffffff82078430,param_2,0xc);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x60b,0,0xffffffff82000c0c,0xffffffff82088e2c);
+  }
+  iVar2 = *(int *)((int)uVar3 + 100);
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x60e,0,0xffffffff82000c0c,0xffffffff82090100);
+  }
+  if (*(int *)(iVar2 + 0x16dc) == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x60f,0,0xffffffff82000c0c,0xffffffff820900e8);
+  }
+  if (*(int *)(iVar2 + 0x16d4) == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x610,0,0xffffffff82000c0c,0xffffffff820900cc);
+  }
+  lVar5 = (param_2 & 0x7ffffff) * 0x20 + uVar3;
+  lVar6 = lVar5 + 0x70;
+  iVar2 = (int)((param_2 + (param_2 & 0x7fffffff) * 2 & 0xffffffff) << 7) + iVar2;
+  cVar1 = *(char *)(iVar2 + 0x138);
+  if (cVar1 == '\x05') {
+    if (*(longlong *)(iVar2 + 0x280) != *(longlong *)((int)lVar5 + 0x78)) {
+      MyAssertHandler(0xffffffff8208f9d0,0x622,0,0xffffffff82001044,0xffffffff82090138,
+                      0xffffffff82090164);
+    }
+    uVar4 = 0;
+  }
+  else {
+    if (cVar1 == '\x01') {
+      MyAssertHandler(0xffffffff8208f9d0,0x618,0,0xffffffff82001044,0xffffffff8209020c,
+                      0xffffffff82090238);
+    }
+    Com_PrintWarning(0x19,0xffffffff820901a0,param_3,param_2);
+    *(undefined4 *)lVar6 = 0;
+    PartyAtomic_CancelMemberResponseMessage(lVar6);
+    uVar4 = 1;
+  }
+  return uVar4;
 }
 
 
 // 08258C440  PartyAtomicHost_BroadcastLobbyJoin  (client_mp/partyjoining.cpp:1576)
 
-void PartyAtomicHost_BroadcastLobbyJoin(void)
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
+
+void PartyAtomicHost_BroadcastLobbyJoin(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr();
+  undefined4 *puVar1;
+  longlong *plVar2;
+  undefined8 uVar3;
+  int iVar7;
+  undefined8 uVar4;
+  int iVar8;
+  char cVar10;
+  int *piVar9;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  longlong lVar11;
+  char *pcVar12;
+  longlong lVar13;
+  undefined1 auStack_100 [20];
+  int iStack_ec;
+  int local_e8;
+  int iStack_e4;
+  undefined1 auStack_e0 [16];
+  undefined1 auStack_d0 [8];
+  undefined4 local_c8;
+  undefined4 local_bc;
+  
+  iVar7 = __savegprlr();
+  LargeLocal__LargeLocal(auStack_100,0x800);
+  uVar4 = LargeLocal__GetBuf(auStack_100);
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x630,0,0xffffffff82000c0c,0xffffffff8208fd48);
+  }
+  iVar8 = (int)param_2;
+  if (*(int *)(iVar8 + 8) != 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x631,0,0xffffffff82000c0c,0xffffffff82090110);
+  }
+  if (*(int *)(iVar8 + 0x68) <= iVar7) {
+    puVar1 = *(undefined4 **)(iVar8 + 100);
+    *(int *)(iVar8 + 0x68) = iVar7 + 300;
+    if (puVar1 == (undefined4 *)0x0) {
+      MyAssertHandler(0xffffffff8208f9d0,0x639,0,0xffffffff82000c0c,0xffffffff82090100);
+    }
+    if (puVar1[0x5b7] == 0) {
+      MyAssertHandler(0xffffffff8208f9d0,0x63a,0,0xffffffff82000c0c,0xffffffff820900e8);
+    }
+    if (puVar1[0x5b5] == 0) {
+      MyAssertHandler(0xffffffff8208f9d0,0x63b,0,0xffffffff82000c0c,0xffffffff820900cc);
+    }
+    MSG_Init(auStack_d0,uVar4,0x800);
+    uVar4 = Session_IsPrivateSession(*(undefined4 *)(iVar8 + 0x4c));
+    PartyAtomicHost_BuildJoinLobbyMessage
+              (auStack_d0,*(undefined4 *)(iVar8 + 8),param_2 + 0x240,param_2 + 0x10,
+               *(undefined4 *)(iVar8 + 0x1fc),*(undefined4 *)(iVar8 + 0x1f8),uVar4);
+    lVar13 = 0;
+    pcVar12 = (char *)(puVar1 + 0x4e);
+    lVar11 = param_2 + 0x78;
+    do {
+      plVar2 = (longlong *)lVar11;
+      if (((*(int *)(plVar2 + -1) != 0) &&
+          (iVar8 = PartyAtomicHost_CheckForMemberDisconnect(param_2,lVar13,0xffffffff820915c0),
+          iVar8 == 0)) && (*(int *)(plVar2 + 1) == 0)) {
+        if (*plVar2 != *(longlong *)(pcVar12 + 0x148)) {
+          MyAssertHandler(0xffffffff8208f9d0,0x64c,0,0xffffffff82000c0c,0xffffffff820915d8);
+        }
+        if (*pcVar12 != '\x05') {
+          MyAssertHandler(0xffffffff8208f9d0,0x64d,0,0xffffffff82091628,*pcVar12,5);
+        }
+        cVar10 = Party_IsHost(puVar1,lVar13);
+        if (cVar10 != '\0') {
+          MyAssertHandler(0xffffffff8208f9d0,0x64e,0,0xffffffff82000c0c,0xffffffff82091678);
+        }
+        cVar10 = Session_IsUserRegistered(*puVar1,lVar13);
+        if (cVar10 == '\0') {
+          MyAssertHandler(0xffffffff8208f9d0,0x64f,0,0xffffffff82000c0c,0xffffffff82090040);
+        }
+        piVar9 = (int *)Session_GetPlayerAddr(auStack_e0,*puVar1,lVar13);
+        iVar8 = *piVar9;
+        iStack_ec = piVar9[1];
+        local_e8 = piVar9[2];
+        iStack_e4 = piVar9[3];
+        if (iVar8 == 0) {
+          MyAssertHandler(0xffffffff8208f9d0,0x652,0,0xffffffff82000c0c,0xffffffff820916a8);
+        }
+        uVar4 = CONCAT44(iVar8,iStack_ec);
+        uVar3 = CONCAT44(local_e8,iStack_e4);
+        iVar8 = NET_IsLocalAddress(uVar4,uVar3);
+        if (iVar8 != 0) {
+          MyAssertHandler(0xffffffff8208f9d0,0x654,0,0xffffffff82000c0c,0xffffffff820916c4);
+        }
+        uVar5 = PartyAtomic_JoinInfoToString(param_2);
+        uVar6 = NET_AdrToString(uVar4,uVar3);
+        Com_Printf(0x10,0xffffffff820916e8,pcVar12 + 0x48,uVar6,uVar5,iVar7);
+        NET_OutOfBandData(2,uVar4,uVar3,local_c8,local_bc);
+      }
+      lVar13 = lVar13 + 1;
+      lVar11 = lVar11 + 0x20;
+      pcVar12 = pcVar12 + 0x180;
+    } while ((int)lVar13 < 0xc);
+  }
+  LargeLocal___LargeLocal(auStack_100);
+  __restgprlr();
+  return;
 }
 
 
 // 082589670  PartyAtomicHost_SendJoinHostResponse  (client_mp/partyjoining.cpp:1629)
 
-void PartyAtomicHost_SendJoinHostResponse(void)
+void PartyAtomicHost_SendJoinHostResponse
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  undefined8 uVar1;
+  undefined8 uVar2;
+  int local_a0 [12];
+  undefined1 auStack_70 [112];
+  
+  uVar1 = FUN_82c7e524();
+  MSG_Init(local_a0,auStack_70,0x40);
+  uVar2 = va(0xffffffff82090278,*(undefined4 *)((int)param_2 + 8));
+  MSG_WriteString(local_a0,uVar2);
+  PartyAtomic_WriteJoinIdentifier(local_a0,param_2);
+  MSG_WriteByte(local_a0,param_4);
+  MSG_WriteLong(local_a0,param_3);
+  if (local_a0[0] != 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x666,0,0xffffffff82000c0c,0xffffffff82090258);
+  }
+  RMsg_AddMessageWithHandle(uVar1,local_a0,param_5,2);
+  return;
 }
 
 
 // 08258C7B8  PartyAtomicHost_BroadcastActionResponse  (client_mp/partyjoining.cpp:1646)
 
-void PartyAtomicHost_BroadcastActionResponse(void)
+void PartyAtomicHost_BroadcastActionResponse(undefined8 param_1,undefined8 param_2,int param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr();
+  undefined4 *puVar1;
+  uint *puVar3;
+  int iVar4;
+  char cVar6;
+  undefined8 *puVar5;
+  undefined8 uVar2;
+  longlong lVar7;
+  int iVar8;
+  uint *puVar9;
+  uint *puVar10;
+  char *pcVar11;
+  undefined4 local_c0;
+  undefined4 uStack_bc;
+  undefined4 local_b8;
+  undefined4 uStack_b4;
+  undefined1 auStack_b0 [176];
+  
+  puVar3 = (uint *)__savegprlr();
+  if (puVar3 == (uint *)0x0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x679,0,0xffffffff82000c0c,0xffffffff8208fd48);
+  }
+  if (puVar3[2] != 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x67a,0,0xffffffff82000c0c,0xffffffff82090110);
+  }
+  puVar1 = (undefined4 *)puVar3[0x19];
+  if (puVar1 == (undefined4 *)0x0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x67d,0,0xffffffff82000c0c,0xffffffff82090100);
+  }
+  if (puVar1[0x5b7] == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x67e,0,0xffffffff82000c0c,0xffffffff820900e8);
+  }
+  if (puVar1[0x5b5] == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x67f,0,0xffffffff82000c0c,0xffffffff820900cc);
+  }
+  lVar7 = (longlong)((int)*puVar3 >> 0x1f) + (ulonglong)(8 < *puVar3);
+  iVar8 = (int)lVar7;
+  Com_Printf(0x10,0xffffffff82091910,lVar7,param_2,puVar1[0x5a5]);
+  pcVar11 = (char *)(puVar1 + 0x4e);
+  lVar7 = 0;
+  puVar10 = puVar3 + 0x22;
+  do {
+    if ((puVar10[-6] != 0) &&
+       (iVar4 = PartyAtomicHost_CheckForMemberDisconnect(puVar3,lVar7,0xffffffff82091734),
+       iVar4 == 0)) {
+      if (((puVar10 + -6)[iVar8 + 4] != 1) && ((int)param_2 == 1)) {
+        MyAssertHandler(0xffffffff8208f9d0,0x693,0,0xffffffff82001044,0xffffffff82091788,
+                        0xffffffff8209174c);
+      }
+      if (*(longlong *)(puVar10 + -4) != *(longlong *)(pcVar11 + 0x148)) {
+        MyAssertHandler(0xffffffff8208f9d0,0x694,0,0xffffffff82001044,0xffffffff820915d8,
+                        0xffffffff820917f4);
+      }
+      if (*pcVar11 != '\x05') {
+        MyAssertHandler(0xffffffff8208f9d0,0x695,0,0xffffffff82001044,0xffffffff8205ca44,
+                        0xffffffff820918b8);
+      }
+      cVar6 = Party_IsHost(puVar1,lVar7);
+      if (cVar6 != '\0') {
+        MyAssertHandler(0xffffffff8208f9d0,0x696,0,&DAT_82000c0c,0xffffffff82091678);
+      }
+      cVar6 = Session_IsUserRegistered(*puVar1,lVar7);
+      if (cVar6 == '\0') {
+        MyAssertHandler(0xffffffff8208f9d0,0x698,0,&DAT_82000c0c,0xffffffff82090040);
+      }
+      puVar5 = (undefined8 *)Session_GetPlayerAddr(auStack_b0,*puVar1,lVar7);
+      local_c0 = *(undefined4 *)puVar5;
+      uStack_bc = *(undefined4 *)((int)puVar5 + 4);
+      local_b8 = *(undefined4 *)(puVar5 + 1);
+      uStack_b4 = *(undefined4 *)((int)puVar5 + 0xc);
+      iVar4 = NET_IsLocalAddress(*puVar5,puVar5[1]);
+      if (iVar4 == 0) {
+        if (param_3 == 0) {
+          puVar9 = (uint *)0x0;
+        }
+        else {
+          iVar4 = RMsg_GetSendStatusFromHandle(*puVar10);
+          puVar9 = puVar10;
+          if (iVar4 != 0) {
+            MyAssertHandler(0xffffffff8208f9d0,0x6a0,0,&DAT_82000c0c,0xffffffff82091820);
+          }
+        }
+        PartyAtomicHost_SendJoinHostResponse(&local_c0,puVar3,(int)param_2,iVar8,puVar9);
+        uVar2 = NET_AdrToString(CONCAT44(local_c0,uStack_bc),CONCAT44(local_b8,uStack_b4));
+        Com_Printf(0x10,0xffffffff82091880,pcVar11 + 0x48,uVar2,param_3);
+      }
+    }
+    lVar7 = lVar7 + 1;
+    puVar10 = puVar10 + 8;
+    pcVar11 = pcVar11 + 0x180;
+  } while ((int)lVar7 < 0xc);
+  __restgprlr();
+  return;
 }
 
 
@@ -984,11 +2379,10 @@ undefined8 PartyAtomicHost_WaitForMembersToRespond(void)
   
   puVar3 = (uint *)FUN_82c7e50c();
   if (puVar3 == (uint *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8208f9d0,0x6b9,0,0xffffffff82000c0c,0xffffffff8208fd48);
+    MyAssertHandler(0xffffffff8208f9d0,0xaca,0,0xffffffff82000c0c,0xffffffff8207dbf0);
   }
   if ((*puVar3 != 7) && (*puVar3 != 0xd)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8208f9d0,0x6ba,0,0xffffffff82000c0c,0xffffffff82091a10);
   }
   uVar1 = *puVar3;
@@ -1010,7 +2404,6 @@ undefined8 PartyAtomicHost_WaitForMembersToRespond(void)
       }
       else {
         if ((int)uVar2 < 2) {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff8208f9d0,0x6e2,0,0xffffffff82000c0c,0xffffffff820919d0);
         }
         uVar7 = uVar7 + 1;
@@ -1048,12 +2441,11 @@ bool PartyAtomicHost_WaitForMembersToAckOurResponse(undefined8 param_1,ulonglong
   
   iVar3 = FUN_82c7e50c();
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8208f9d0,0x6fe,0,0xffffffff82000c0c,0xffffffff8208fd48);
+    MyAssertHandler(0xffffffff8208f9d0,0xaca,0,0xffffffff82000c0c,0xffffffff8207dbf0);
   }
   iVar5 = *(int *)param_2;
   if ((iVar5 != 8) && (iVar5 != 0xe)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8208f9d0,0x6ff,0,0xffffffff82000c0c,0xffffffff82091bb0);
   }
   iVar5 = 0;
@@ -1083,31 +2475,49 @@ bool PartyAtomicHost_WaitForMembersToAckOurResponse(undefined8 param_1,ulonglong
         iVar4 = RMsg_GetSendStatusFromHandle(*puVar1);
         if (iVar4 != 0) {
           uVar2 = RMsg_GetSendStatusFromHandle(*puVar1);
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff8208f9d0,0x723,0,0xffffffff8208fce0,uVar2,0);
         }
       }
     }
     uVar6 = uVar6 + 1;
     lVar7 = lVar7 + 0x20;
-    if (0xb < (uVar6 & 0xffffffff)) {
-      if (iVar5 == 0) {
-        PartyAtomic_AssertNoPendingMemberMessages(param_2);
-        Com_Printf(0x19,0xffffffff82091a98);
-      }
-      return iVar5 == 0;
-    }
-  } while( true );
+  } while ((uVar6 & 0xffffffff) < 0xc);
+  if (iVar5 == 0) {
+    PartyAtomic_AssertNoPendingMemberMessages(param_2);
+    Com_Printf(0x19,0xffffffff82091a98);
+  }
+  return iVar5 == 0;
 }
 
 
 // 08258CEE0  PartyClientAtomic_HandleHostResponse  (client_mp/partyjoining.cpp:1842)
 
-void PartyClientAtomic_HandleHostResponse(void)
+undefined8 PartyClientAtomic_HandleHostResponse(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  uint uVar1;
+  uint *puVar2;
+  int iVar3;
+  
+  puVar2 = (uint *)FUN_82c7e52c();
+  if (puVar2 == (uint *)0x0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x735,0,0xffffffff82000c0c,0xffffffff8208fd48);
+    MyAssertHandler(0xffffffff8208f9d0,0xaca,0,0xffffffff82000c0c,0xffffffff8207dbf0);
+  }
+  if ((*puVar2 != 6) && (*puVar2 != 0xc)) {
+    MyAssertHandler(0xffffffff8208f9d0,0x736,0,0xffffffff82000c0c,0xffffffff82091cd0);
+  }
+  uVar1 = *puVar2;
+  iVar3 = ((int)uVar1 >> 0x1f) + (uint)(8 < (ulonglong)uVar1) + 0x7c;
+  if (puVar2[iVar3] != 0) {
+    if (puVar2[iVar3] == 1) {
+      Com_Printf(0x19,0xffffffff82091c40,iVar3 * 4,iVar3,(ulonglong)uVar1 - 9);
+      return 1;
+    }
+    Com_PrintError(0x19,0xffffffff82091c90);
+    PartyAtomic_JoinAttemptFailed(puVar2,0xffffffff8207b5e0);
+  }
+  return 0;
 }
 
 
@@ -1117,7 +2527,6 @@ void PartyAtomic_SendAbortNotice(int param_1)
 
 {
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8208f9d0,0x74d,0,0xffffffff82000c0c,0xffffffff8208fd48);
   }
   if (*(int *)(param_1 + 4) == 4) {
@@ -1147,7 +2556,6 @@ ulonglong PartyAtomic_NeedsToCreatePrivateParty(int param_1)
       local_20 = (undefined4)(uVar1 >> 0x20);
       PartyHost_StartPrivateParty(local_20,uVar1 & 0xffffffff,0);
       if (DAT_830f5614 == 0) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff8208f9d0,0x76a,0,0xffffffff82000c0c,0xffffffff82079134);
       }
     }
@@ -1178,141 +2586,485 @@ void PartyAtomic_AssertHasConnectivity(void)
 
 // 08258D130  PartyAtomic_OnFrame_CheckTimeout  (client_mp/partyjoining.cpp:1952)
 
-void PartyAtomic_OnFrame_CheckTimeout(void)
+void PartyAtomic_OnFrame_CheckTimeout(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  undefined4 *puVar1;
+  int iVar2;
+  
+  iVar2 = FUN_82c7e524();
+  puVar1 = (undefined4 *)param_3;
+  if ((int)puVar1[0x999] < 1) {
+    MyAssertHandler(0xffffffff8208f9d0,0x7a3,0,0xffffffff82000c0c,0xffffffff82091e2c);
+  }
+  if ((int)puVar1[0x99a] < 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x7a4,0,0xffffffff82000c0c,0xffffffff82091e04);
+  }
+  if ((int)puVar1[0x999] <= iVar2) {
+    if ((int)puVar1[0x99a] < 1) {
+      Com_PrintError(0xe,0xffffffff82091d60,param_2);
+      PartyAtomic_JoinAttemptFailed(param_3,0xffffffff8206dc9c);
+    }
+    else {
+      Com_PrintWarning(0xe,0xffffffff82091db8);
+      puVar1[0x99a] = puVar1[0x99a] + -1;
+      Com_Printf(0x19,0xffffffff82090400,*puVar1,param_2,0);
+      *puVar1 = (int)param_2;
+      puVar1[0x999] = 0;
+    }
+  }
+  return;
 }
 
 
 // 08258D238  PartyAtomic_OnFrame_Request  (client_mp/partyjoining.cpp:1976)
 
-void PartyAtomic_OnFrame_Request(void)
+void PartyAtomic_OnFrame_Request(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  
   FUN_82c7e52c();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0xaca,0,0xffffffff82000c0c,0xffffffff8207dbf0);
+  }
+  if (*(int *)param_2 != 1) {
+    MyAssertHandler(0xffffffff8208f9d0,0x7b9,0,0xffffffff82000c0c,0xffffffff82091ec4);
+  }
+  if (((int *)param_2)[1] == 4) {
+    MyAssertHandler(0xffffffff8208f9d0,0x7ba,0,0xffffffff82001044,0xffffffff82091e4c,
+                    0xffffffff82091e78);
+  }
+  iVar1 = PartyAtomic_NeedsToCreatePrivateParty(param_2);
+  if (iVar1 == 0) {
+    PartyAtomic_AskToJoinParty(param_2);
+    PartyAtomic_SetJoinState(param_2,2,*(undefined4 *)(DAT_830f1888 + 0x10));
+  }
+  return;
 }
 
 
 // 08258D310  PartyAtomic_OnFrame_Requested  (client_mp/partyjoining.cpp:2000)
 
-void PartyAtomic_OnFrame_Requested(void)
+void PartyAtomic_OnFrame_Requested(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined8 uVar1;
+  
+  uVar1 = FUN_82c7e528();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0xaca,0,0xffffffff82000c0c,0xffffffff8207dbf0);
+  }
+  if (*(int *)param_2 != 2) {
+    MyAssertHandler(0xffffffff8208f9d0,0x7d1,0,0xffffffff82000c0c,0xffffffff82091f08);
+  }
+  if (((int *)param_2)[1] == 4) {
+    MyAssertHandler(0xffffffff8208f9d0,0x7d2,0,0xffffffff82001044,0xffffffff82091e4c,
+                    0xffffffff82091e78);
+  }
+  PartyAtomic_OnFrame_CheckTimeout(uVar1,1,param_2);
+  return;
 }
 
 
 // 08258D3D0  PartyAtomic_OnFrame_Join  (client_mp/partyjoining.cpp:2009)
 
-void PartyAtomic_OnFrame_Join(void)
+void PartyAtomic_OnFrame_Join(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
+  char cVar2;
+  int iVar1;
+  
   FUN_82c7e52c();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0xaca,0,0xffffffff82000c0c,0xffffffff8207dbf0);
+  }
+  if (*(int *)param_2 != 3) {
+    MyAssertHandler(0xffffffff8208f9d0,0x7da,0,0xffffffff82000c0c,0xffffffff82091fa4);
+  }
+  if (((*(int *)(DAT_830f8f2c + 0x10) < 1) || (((int *)param_2)[1] != 4)) ||
+     ((*(int *)(DAT_830f8f2c + 0x10) != 1 && (cVar2 = Lobby_IsInLobby(), cVar2 == '\0')))) {
+    iVar1 = PartyAtomicClient_CheckForJoinAbort(param_2);
+    if (iVar1 == 0) {
+      PartyAtomicClient_JoinAcceptedParty(param_2);
+      PartyAtomic_SetJoinState(param_2,4,*(undefined4 *)(DAT_830f1888 + 0x10));
+    }
+  }
+  else {
+    Com_Printf(0xe,0xffffffff82091f50);
+    PartyAtomic_JoinAttemptFailed(param_2,0xffffffff8207b5e0);
+  }
+  return;
 }
 
 
 // 08258D4D8  PartyAtomic_OnFrame_Joining  (client_mp/partyjoining.cpp:2036)
 
-void PartyAtomic_OnFrame_Joining(void)
+void PartyAtomic_OnFrame_Joining(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined8 uVar1;
+  int iVar2;
+  int *piVar3;
+  
+  uVar1 = FUN_82c7e528();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0xaca,0,0xffffffff82000c0c,0xffffffff8207dbf0);
+  }
+  piVar3 = (int *)param_2;
+  if (*piVar3 != 4) {
+    MyAssertHandler(0xffffffff8208f9d0,0x7f5,0,0xffffffff82000c0c,0xffffffff82091fe0);
+  }
+  iVar2 = PartyAtomicClient_CheckForJoinAbort(param_2);
+  if (iVar2 == 0) {
+    iVar2 = PartyAtomicClient_HaveAllClientsJoinedAcceptedParty(param_2);
+    if (iVar2 == 0) {
+      PartyAtomic_OnFrame_CheckTimeout(uVar1,3,param_2);
+    }
+    else {
+      Com_Printf(0x19,0xffffffff82090400,*piVar3,5,0);
+      *piVar3 = 5;
+      piVar3[0x999] = 0;
+    }
+  }
+  return;
 }
 
 
 // 08258D5B8  PartyAtomic_OnFrame_Joined  (client_mp/partyjoining.cpp:2053)
 
-void PartyAtomic_OnFrame_Joined(void)
+void PartyAtomic_OnFrame_Joined(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  int *piVar2;
+  
   FUN_82c7e52c();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0xaca,0,0xffffffff82000c0c,0xffffffff8207dbf0);
+  }
+  piVar2 = (int *)param_2;
+  if (*piVar2 != 5) {
+    MyAssertHandler(0xffffffff8208f9d0,0x806,0,0xffffffff82000c0c,0xffffffff8209206c);
+  }
+  iVar1 = piVar2[1];
+  if (iVar1 - 1U < 5) {
+    if (iVar1 != 2) {
+      if (iVar1 == 3) goto LAB_8258d764;
+      if (iVar1 == 4) {
+        iVar1 = PartyAtomicClient_CheckForJoinAbort(param_2);
+        if (iVar1 != 0) {
+          return;
+        }
+        PartyAtomicClient_SendMemberActionResponse(param_2,1);
+        Com_Printf(0x19,0xffffffff82090400,*piVar2,6,0);
+        *piVar2 = 6;
+        piVar2[0x999] = 0;
+        return;
+      }
+      if (iVar1 != 1) {
+        iVar1 = PartyAtomicClient_CheckForJoinAbort(param_2);
+        if (iVar1 != 0) {
+          MyAssertHandler(0xffffffff8208f9d0,0x819,0,0xffffffff82000c0c,0xffffffff82092034);
+        }
+        PartyAtomicJoin_SetupMemberJoinInfo(param_2);
+        Com_Printf(0x19,0xffffffff82090400,*piVar2,7,0);
+        *piVar2 = 7;
+        piVar2[0x999] = 0;
+        return;
+      }
+    }
+    iVar1 = PartyAtomicClient_CheckForJoinAbort(param_2);
+    if (iVar1 != 0) {
+      MyAssertHandler(0xffffffff8208f9d0,0x80c,0,0xffffffff82000c0c,0xffffffff82092034);
+    }
+    Com_Printf(0x19,0xffffffff82090400,*piVar2,9,0);
+    *piVar2 = 9;
+    piVar2[0x999] = 0;
+  }
+  else {
+LAB_8258d764:
+    MyAssertHandler(0xffffffff8208f9d0,0x81f,0,0xffffffff82092020);
+  }
+  return;
 }
 
 
 // 08258D788  PartyAtomic_OnFrame_ClientWait  (client_mp/partyjoining.cpp:2086)
 
-void PartyAtomic_OnFrame_ClientWait(void)
+void PartyAtomic_OnFrame_ClientWait(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  int iVar2;
+  int *piVar3;
+  
   FUN_82c7e52c();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0xaca,0,0xffffffff82000c0c,0xffffffff8207dbf0);
+  }
+  piVar3 = (int *)param_2;
+  iVar1 = *piVar3;
+  if ((iVar1 != 6) && (iVar1 != 0xc)) {
+    MyAssertHandler(0xffffffff8208f9d0,0x828,0,0xffffffff820920cc,0xffffffff820920e8,iVar1);
+  }
+  iVar2 = PartyClientAtomic_HandleHostResponse(param_2);
+  if (iVar2 != 0) {
+    if (iVar1 == 6) {
+      Com_Printf(0x19,0xffffffff82090400,*piVar3,9,0);
+      *piVar3 = 9;
+      piVar3[0x999] = 0;
+    }
+    else if (iVar1 == 0xc) {
+      Com_Printf(0x19,0xffffffff82090400,*piVar3,0xf,0);
+      *piVar3 = 0xf;
+      piVar3[0x999] = 0;
+    }
+    else {
+      MyAssertHandler(0xffffffff8208f9d0,0x837,0,0xffffffff820920ac);
+    }
+  }
+  return;
 }
 
 
 // 08258D8A8  PartyAtomic_OnFrame_WaitHost  (client_mp/partyjoining.cpp:2110)
 
-void PartyAtomic_OnFrame_WaitHost(void)
+void PartyAtomic_OnFrame_WaitHost(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined8 uVar1;
+  int iVar2;
+  int *piVar3;
+  
+  uVar1 = FUN_82c7e528();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0xaca,0,0xffffffff82000c0c,0xffffffff8207dbf0);
+  }
+  piVar3 = (int *)param_2;
+  if (*piVar3 != 7) {
+    MyAssertHandler(0xffffffff8208f9d0,0x83f,0,0xffffffff82000c0c,0xffffffff82092140);
+  }
+  PartyAtomicHost_BroadcastLobbyJoin(uVar1,param_2);
+  iVar2 = PartyAtomicHost_WaitForMembersToRespond(param_2);
+  if (iVar2 != 0) {
+    Com_Printf(0x19,0xffffffff82090400,*piVar3,8,0);
+    *piVar3 = 8;
+    piVar3[0x999] = 0;
+  }
+  return;
 }
 
 
 // 08258D968  PartyAtomic_OnFrame_WaitHostPrimed  (client_mp/partyjoining.cpp:2121)
 
-void PartyAtomic_OnFrame_WaitHostPrimed(void)
+void PartyAtomic_OnFrame_WaitHostPrimed(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  int *piVar2;
+  
   FUN_82c7e52c();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0xaca,0,0xffffffff82000c0c,0xffffffff8207dbf0);
+  }
+  piVar2 = (int *)param_2;
+  if (*piVar2 != 0xd) {
+    MyAssertHandler(0xffffffff8208f9d0,0x84a,0,0xffffffff82000c0c,0xffffffff82092188);
+  }
+  iVar1 = PartyAtomicHost_WaitForMembersToRespond(param_2);
+  if (iVar1 != 0) {
+    Com_Printf(0x19,0xffffffff82090400,*piVar2,0xe,6000);
+    *piVar2 = 0xe;
+    iVar1 = Sys_Milliseconds();
+    piVar2[0x999] = iVar1 + 6000;
+  }
+  return;
 }
 
 
 // 08258DA20  PartyAtomic_OnFrame_WaitHostAck  (client_mp/partyjoining.cpp:2132)
 
-void PartyAtomic_OnFrame_WaitHostAck(void)
+void PartyAtomic_OnFrame_WaitHostAck(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  undefined8 uVar2;
+  int iVar3;
+  int *piVar4;
+  
+  uVar2 = FUN_82c7e528();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0xaca,0,0xffffffff82000c0c,0xffffffff8207dbf0);
+  }
+  piVar4 = (int *)param_2;
+  iVar1 = *piVar4;
+  if ((iVar1 != 8) && (iVar1 != 0xe)) {
+    MyAssertHandler(0xffffffff8208f9d0,0x856,0,0xffffffff820920cc,0xffffffff820921f0,iVar1);
+  }
+  iVar3 = PartyAtomicHost_WaitForMembersToAckOurResponse(uVar2,param_2);
+  if (iVar3 != 0) {
+    if (iVar1 == 8) {
+      Com_Printf(0x19,0xffffffff82090400,*piVar4,9,0);
+      *piVar4 = 9;
+      piVar4[0x999] = 0;
+    }
+    else if (iVar1 == 0xe) {
+      Com_Printf(0x19,0xffffffff82090400,*piVar4,0xf,0);
+      *piVar4 = 0xf;
+      piVar4[0x999] = 0;
+    }
+    else {
+      MyAssertHandler(0xffffffff8208f9d0,0x865,0,0xffffffff820921d0);
+    }
+  }
+  return;
 }
 
 
 // 08258DB48  PartyAtomic_OnFrame_Commit  (client_mp/partyjoining.cpp:2156)
 
-void PartyAtomic_OnFrame_Commit(void)
+void PartyAtomic_OnFrame_Commit(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  char cVar2;
+  
   FUN_82c7e52c();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0xaca,0,0xffffffff82000c0c,0xffffffff8207dbf0);
+  }
+  if (*(int *)param_2 != 9) {
+    MyAssertHandler(0xffffffff8208f9d0,0x86d,0,0xffffffff82000c0c,0xffffffff8209224c);
+  }
+  iVar1 = PartyAtomicClient_CheckForCommitAbort(param_2);
+  if (iVar1 == 0) {
+    if (((*(int *)(DAT_830f8f28 + 0x10) < 1) ||
+        (iVar1 = PartyAtomic_IsJoiningOnHostequest(param_2), iVar1 == 0)) ||
+       ((*(int *)(DAT_830f8f28 + 0x10) != 1 && (cVar2 = Lobby_IsInLobby(), cVar2 == '\0')))) {
+      PartyAtomicClient_CommitToJoinedParty(param_2);
+      PartyAtomic_SetJoinState(param_2,10,*(undefined4 *)(DAT_830f1888 + 0x10));
+    }
+    else {
+      Com_Printf(0xe,0xffffffff82091f50);
+      PartyAtomic_JoinAttemptFailed(param_2,0xffffffff8207b5e0);
+    }
+  }
+  return;
 }
 
 
 // 08258DC58  PartyAtomic_OnFrame_Committing  (client_mp/partyjoining.cpp:2184)
 
-void PartyAtomic_OnFrame_Committing(void)
+void PartyAtomic_OnFrame_Committing(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined8 uVar1;
+  int iVar2;
+  int *piVar3;
+  
+  uVar1 = FUN_82c7e528();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0xaca,0,0xffffffff82000c0c,0xffffffff8207dbf0);
+  }
+  piVar3 = (int *)param_2;
+  if (*piVar3 != 10) {
+    MyAssertHandler(0xffffffff8208f9d0,0x889,0,0xffffffff82000c0c,0xffffffff82092290);
+  }
+  iVar2 = PartyAtomicClient_CheckForCommitAbort(param_2);
+  if (iVar2 == 0) {
+    iVar2 = PartyClient_HaveAllPacketsForPartyState(param_2 + 0x248);
+    if ((iVar2 == 0) ||
+       (iVar2 = PartyAtomicClient_AreAllClientsCommittingToParty(param_2), iVar2 == 0)) {
+      PartyAtomic_OnFrame_CheckTimeout(uVar1,9,param_2);
+    }
+    else {
+      Com_Printf(0x19,0xffffffff82090400,*piVar3,0xb,0);
+      *piVar3 = 0xb;
+      piVar3[0x999] = 0;
+    }
+  }
+  return;
 }
 
 
 // 08258DD48  PartyAtomic_OnFrame_Committed  (client_mp/partyjoining.cpp:2203)
 
-void PartyAtomic_OnFrame_Committed(void)
+void PartyAtomic_OnFrame_Committed(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  int *piVar2;
+  
   FUN_82c7e52c();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0xaca,0,0xffffffff82000c0c,0xffffffff8207dbf0);
+  }
+  piVar2 = (int *)param_2;
+  if (*piVar2 != 0xb) {
+    MyAssertHandler(0xffffffff8208f9d0,0x89c,0,0xffffffff82000c0c,0xffffffff82092310);
+  }
+  iVar1 = piVar2[1];
+  if (4 < iVar1 - 1U) {
+    MyAssertHandler(0xffffffff8208f9d0,0x8b6,0,0xffffffff82092020);
+    return;
+  }
+  if ((iVar1 != 2) && (iVar1 != 3)) {
+    if (iVar1 == 4) {
+      iVar1 = PartyAtomicClient_CheckForCommitAbort(param_2);
+      if (iVar1 != 0) {
+        return;
+      }
+      PartyAtomicClient_SendMemberActionResponse(param_2,1);
+      Com_Printf(0x19,0xffffffff82090400,*piVar2,0xc,0);
+      *piVar2 = 0xc;
+      piVar2[0x999] = 0;
+      return;
+    }
+    if (iVar1 != 1) {
+      iVar1 = PartyAtomicClient_CheckForCommitAbort(param_2);
+      if (iVar1 != 0) {
+        MyAssertHandler(0xffffffff8208f9d0,0x8b1,0,0xffffffff82000c0c,0xffffffff820922d4);
+      }
+      Com_Printf(0x19,0xffffffff82090400,*piVar2,0xd,0);
+      *piVar2 = 0xd;
+      piVar2[0x999] = 0;
+      return;
+    }
+  }
+  iVar1 = PartyAtomicClient_CheckForCommitAbort(param_2);
+  if (iVar1 != 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x8a4,0,0xffffffff82000c0c,0xffffffff820922d4);
+  }
+  Com_Printf(0x19,0xffffffff82090400,*piVar2,0xf,0);
+  *piVar2 = 0xf;
+  piVar2[0x999] = 0;
+  return;
 }
 
 
 // 08258DF10  PartyAtomic_OnFrame_Success  (client_mp/partyjoining.cpp:2238)
 
-void PartyAtomic_OnFrame_Success(void)
+void PartyAtomic_OnFrame_Success(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int *piVar1;
+  
   FUN_82c7e52c();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0xaca,0,0xffffffff82000c0c,0xffffffff8207dbf0);
+  }
+  piVar1 = (int *)param_2;
+  if (*piVar1 != 0xf) {
+    MyAssertHandler(0xffffffff8208f9d0,0x8bf,0,0xffffffff82000c0c,0xffffffff82090998);
+  }
+  PartyAtomic_AssertNoPendingMemberMessages(param_2);
+  PartyAtomic_HandleSuccessfulJoinAttempt(param_2);
+  PartyAtomic_ResetPartyJoinInfo(param_2,piVar1[0x84]);
+  if (*piVar1 != 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x8c6,1,0xffffffff82000c0c,0xffffffff8207c730);
+  }
+  return;
 }
 
 
@@ -1325,7 +3077,6 @@ void PartyAtomic_OnError_FailedToJoin(undefined8 param_1,undefined4 *param_2)
   
   iVar1 = PartyAtomic_HasErrorOccured(param_2);
   if (iVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8208f9d0,0x8d1,0,0xffffffff82000c0c,0xffffffff820923a4);
   }
   PartyAtomic_AssertNoPendingMemberMessages(param_2);
@@ -1346,51 +3097,186 @@ void PartyAtomic_OnError_FailedToJoin(undefined8 param_1,undefined4 *param_2)
 
 // 08258E0C0  PartyAtomic_OnError_ClientWaitFailed  (client_mp/partyjoining.cpp:2278)
 
-void PartyAtomic_OnError_ClientWaitFailed(void)
+void PartyAtomic_OnError_ClientWaitFailed(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  undefined4 *puVar2;
+  
   FUN_82c7e52c();
+  iVar1 = PartyAtomic_HasErrorOccured(param_2);
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x8e7,0,0xffffffff82000c0c,0xffffffff820923a4);
+  }
+  Com_Printf(0xe,0xffffffff820923d4);
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0xad1,0,0xffffffff82000c0c,0xffffffff8207dbf0);
+  }
+  puVar2 = (undefined4 *)param_2;
+  Com_Printf(0x19,0xffffffff82090400,*puVar2,0x10,0);
+  *puVar2 = 0x10;
+  puVar2[0x999] = 0;
+  return;
 }
 
 
 // 08258E178  PartyAtomic_OnError_TellPartyToAbortJoin  (client_mp/partyjoining.cpp:2287)
 
-void PartyAtomic_OnError_TellPartyToAbortJoin(void)
+void PartyAtomic_OnError_TellPartyToAbortJoin(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  int *piVar2;
+  
   FUN_82c7e52c();
+  iVar1 = PartyAtomic_HasErrorOccured(param_2);
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x8f0,0,0xffffffff82000c0c,0xffffffff820923a4);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0xaca,0,0xffffffff82000c0c,0xffffffff8207dbf0);
+  }
+  piVar2 = (int *)param_2;
+  if (8 < *piVar2) {
+    MyAssertHandler(0xffffffff8208f9d0,0x8f1,0,0xffffffff8207da6c,0xffffffff82092464);
+  }
+  Com_Printf(0xe,0xffffffff82092418);
+  PartyAtomicHost_BroadcastActionResponse(param_2,6,1);
+  Com_Printf(0x19,0xffffffff82090400,*piVar2,8,6000);
+  *piVar2 = 8;
+  iVar1 = Sys_Milliseconds();
+  piVar2[0x999] = iVar1 + 6000;
+  return;
+}
+
+
+// 08258E270  PartyAtomic_OnError_TellPartyToAbortCommit  (client_mp/partyjoining.cpp:2299)
+
+void PartyAtomic_OnError_TellPartyToAbortCommit(undefined8 param_1,ulonglong param_2)
+
+{
+  int iVar1;
+  int *piVar2;
+  
+  FUN_82c7e52c();
+  iVar1 = PartyAtomic_HasErrorOccured(param_2);
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x8fc,0,0xffffffff82000c0c,0xffffffff820923a4);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0xaca,0,0xffffffff82000c0c,0xffffffff8207dbf0);
+  }
+  piVar2 = (int *)param_2;
+  if (*piVar2 < 9) {
+    MyAssertHandler(0xffffffff8208f9d0,0x8fd,0,0xffffffff8207da6c,0xffffffff820924f8);
+  }
+  Com_Printf(0xe,0xffffffff820924a8);
+  PartyAtomicHost_BroadcastActionResponse(param_2,6,1);
+  Com_Printf(0x19,0xffffffff82090400,*piVar2,0xe,6000);
+  *piVar2 = 0xe;
+  iVar1 = Sys_Milliseconds();
+  piVar2[0x999] = iVar1 + 6000;
+  return;
 }
 
 
 // 08258E368  PartyAtomic_OnError_WaitHostAckFailed  (client_mp/partyjoining.cpp:2311)
 
-void PartyAtomic_OnError_WaitHostAckFailed(void)
+void PartyAtomic_OnError_WaitHostAckFailed(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined8 uVar1;
+  int iVar2;
+  int *piVar3;
+  
+  uVar1 = FUN_82c7e528();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0xaca,0,0xffffffff82000c0c,0xffffffff8207dbf0);
+  }
+  piVar3 = (int *)param_2;
+  if ((*piVar3 != 8) && (*piVar3 != 0xe)) {
+    MyAssertHandler(0xffffffff8208f9d0,0x908,0,0xffffffff82000c0c,0xffffffff82092538);
+  }
+  iVar2 = PartyAtomic_HasErrorOccured(param_2);
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x909,0,0xffffffff82000c0c,0xffffffff820923a4);
+  }
+  iVar2 = PartyAtomicHost_WaitForMembersToAckOurResponse(uVar1,param_2);
+  if (iVar2 != 0) {
+    Com_Printf(0x19,0xffffffff82090400,*piVar3,0x10,0);
+    *piVar3 = 0x10;
+    piVar3[0x999] = 0;
+  }
+  return;
 }
 
 
 // 08258E458  PartyAtomic_OnError_CommitFailed  (client_mp/partyjoining.cpp:2321)
 
-void PartyAtomic_OnError_CommitFailed(void)
+void PartyAtomic_OnError_CommitFailed(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined8 uVar1;
+  int iVar2;
+  int *piVar3;
+  
+  uVar1 = FUN_82c7e528();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0xaca,0,0xffffffff82000c0c,0xffffffff8207dbf0);
+  }
+  piVar3 = (int *)param_2;
+  if ((*piVar3 < 9) || (0xb < *piVar3)) {
+    MyAssertHandler(0xffffffff8208f9d0,0x912,0,0xffffffff8207da6c,0xffffffff82092618);
+  }
+  iVar2 = PartyAtomic_HasErrorOccured(param_2);
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x913,0,0xffffffff82000c0c,0xffffffff820923a4);
+  }
+  PartyAtomic_AssertNoPendingMemberMessages(param_2);
+  if (piVar3[1] == 4) {
+    Com_Printf(0xe,0xffffffff820925d0);
+    PartyAtomicClient_SendMemberActionResponse(param_2,6);
+    Com_Printf(0x19,0xffffffff82090400,*piVar3,0xc,0);
+    *piVar3 = 0xc;
+    piVar3[0x999] = 0;
+  }
+  else if (piVar3[1] == 5) {
+    PartyAtomic_OnError_TellPartyToAbortCommit(uVar1,param_2);
+  }
+  else {
+    Com_Printf(0x19,0xffffffff82090400,*piVar3,0x10,0);
+    *piVar3 = 0x10;
+    piVar3[0x999] = 0;
+  }
+  return;
 }
 
 
 // 08258E5B8  PartyAtomic_OnError_Failed  (client_mp/partyjoining.cpp:2347)
 
-void PartyAtomic_OnError_Failed(void)
+void PartyAtomic_OnError_Failed(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int *piVar1;
+  
   FUN_82c7e52c();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0xaca,0,0xffffffff82000c0c,0xffffffff8207dbf0);
+  }
+  piVar1 = (int *)param_2;
+  if (*piVar1 != 0x10) {
+    MyAssertHandler(0xffffffff8208f9d0,0x92c,0,0xffffffff82000c0c,0xffffffff82090d20);
+  }
+  if (piVar1[0x99c] == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x92d,0,0xffffffff82000c0c,0xffffffff82090d04);
+  }
+  PartyAtomic_AssertNoPendingMemberMessages(param_2);
+  PartyAtomic_HandleFailedJoinAttempt(param_2);
+  PartyAtomic_ResetPartyJoinInfo(param_2,piVar1[0x84]);
+  if (*piVar1 != 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x934,1,0xffffffff82000c0c,0xffffffff8207c730);
+  }
+  return;
 }
 
 
@@ -1399,8 +3285,156 @@ void PartyAtomic_OnError_Failed(void)
 void PartyAtomic_UpdateFakeLatency(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int *piVar1;
+  
+  piVar1 = (int *)FUN_82c7e524();
+  if (piVar1 == (int *)0x0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x961,0,0xffffffff82000c0c,0xffffffff8207dbf0);
+  }
+  if (*(int *)(DAT_830f8f20 + 0x10) != 0) {
+    if (piVar1 == (int *)0x0) {
+      MyAssertHandler(0xffffffff8208f9d0,0xaca,0,0xffffffff82000c0c,0xffffffff8207dbf0);
+    }
+    if (*piVar1 == 0) {
+      if (*(int *)(DAT_83ceb9f0 + 0x10) == *(int *)(DAT_830f8f20 + 0x10)) {
+        Dvar_Reset(DAT_83ceb9f0,0);
+      }
+    }
+    else if ((*(int *)(DAT_83ceb9f0 + 0x10) == *(int *)(DAT_83ceb9f0 + 0x30)) &&
+            (*(int *)(DAT_83ceb9f0 + 0x10) != *(int *)(DAT_830f8f20 + 0x10))) {
+      Dvar_SetInt();
+    }
+  }
+  return;
+}
+
+
+// 08258E778  PartyAtomic_PartySanityCheck  (client_mp/partyjoining.cpp:2425)
+
+void PartyAtomic_PartySanityCheck(void)
+
+{
+  undefined4 *puVar1;
+  int *piVar3;
+  int iVar4;
+  undefined8 uVar2;
+  char cVar7;
+  undefined4 *puVar5;
+  uint uVar6;
+  
+  piVar3 = (int *)FUN_82c7e51c();
+  if (piVar3 == (int *)0x0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x97c,0,0xffffffff82000c0c,0xffffffff8207dbf0);
+    MyAssertHandler(0xffffffff8208f9d0,0xaca,0,0xffffffff82000c0c,0xffffffff8207dbf0);
+  }
+  if (*piVar3 == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x97d,0,0xffffffff82000c0c,0xffffffff82090458);
+  }
+  puVar1 = (undefined4 *)piVar3[0x19];
+  if (puVar1 != (undefined4 *)0x0) {
+    if (puVar1[0x5b7] == 0) {
+      MyAssertHandler(0xffffffff8208f9d0,0x982,0,0xffffffff82000c0c,0xffffffff820900e8);
+    }
+    iVar4 = PartyMigrate_MigrateActive(puVar1);
+    if (iVar4 != 0) {
+      MyAssertHandler(0xffffffff8208f9d0,0x984,0,0xffffffff82001044,0xffffffff82092834,
+                      0xffffffff82092864);
+    }
+    uVar2 = Party_HostNum(puVar1);
+    iVar4 = Party_IsMemberIndexDataAvailable(puVar1,uVar2);
+    if (iVar4 == 0) {
+      MyAssertHandler(0xffffffff8208f9d0,0x986,0,0xffffffff82001044,0xffffffff820927b0,
+                      0xffffffff82092804);
+    }
+  }
+  if ((piVar3[1] == 4) || (piVar3[1] == 3)) {
+    puVar5 = &DAT_830f3f38;
+    iVar4 = Party_AreWeHost(0xffffffff830f3f38);
+    if (iVar4 != 0) {
+      MyAssertHandler(0xffffffff8208f9d0,0x98f,0,0xffffffff82000c0c,0xffffffff8209276c);
+    }
+    Lobby_GetPartyData();
+    iVar4 = Party_AreWeHost();
+    if (iVar4 != 0) {
+      MyAssertHandler(0xffffffff8208f9d0,0x990,0,0xffffffff82000c0c,0xffffffff82092740);
+    }
+    if (piVar3[1] == 4) {
+      cVar7 = Lobby_IsInRunningLobby();
+      if (cVar7 == '\0') {
+        MyAssertHandler(0xffffffff8208f9d0,0x993,0,0xffffffff82000c0c,0xffffffff82092790);
+      }
+      puVar5 = (undefined4 *)Lobby_GetPartyData();
+    }
+    else if (DAT_830f5614 == 0) {
+      MyAssertHandler(0xffffffff8208f9d0,0x998,0,0xffffffff82000c0c,0xffffffff82079134);
+    }
+    if (puVar1 != puVar5) {
+      MyAssertHandler(0xffffffff8208f9d0,0x99b,0,0xffffffff82000c0c,0xffffffff82092728);
+    }
+    uVar6 = Party_HostNum(puVar5);
+    if (0xb < uVar6) {
+      MyAssertHandler(0xffffffff8208f9d0,0x99e,0,0xffffffff820926ec,uVar6,0xc);
+    }
+    iVar4 = Party_IsMemberDataAvailable(puVar5 + uVar6 * 0x60 + 0x4e);
+    if (iVar4 == 0) {
+      MyAssertHandler(0xffffffff8208f9d0,0x9a0,0,0xffffffff82000c0c,0xffffffff820926c8);
+    }
+  }
+  if (piVar3[1] == 5) {
+    puVar5 = (undefined4 *)Lobby_GetPartyData();
+    if (puVar1 != puVar5) {
+      MyAssertHandler(0xffffffff8208f9d0,0x9a4,0,0xffffffff82000c0c,0xffffffff820926a0);
+    }
+    cVar7 = Lobby_IsInRunningLobby();
+    if (cVar7 == '\0') {
+      MyAssertHandler(0xffffffff8208f9d0,0x9a5,0,0xffffffff82000c0c,0xffffffff82092790);
+    }
+  }
+  return;
+}
+
+
+// 08258EA90  PartyAtomic_PartyJoinFrame  (client_mp/partyjoining.cpp:2477)
+
+void PartyAtomic_PartyJoinFrame(void)
+
+{
+  code *pcVar1;
+  uint uVar2;
+  undefined8 uVar3;
+  int iVar4;
+  int iVar5;
+  
+  FUN_82c7e508();
+  uVar3 = Sys_Milliseconds();
+  PartyAtomic_UpdateFakeLatency(0xffffffff830f18c0);
+  do {
+    if (DAT_830f18c0 == 0) {
+      return;
+    }
+    PartyAtomic_PartySanityCheck(0xffffffff830f18c0);
+    uVar2 = DAT_830f18c0;
+    iVar4 = PartyAtomic_HasErrorOccured(0xffffffff830f18c0);
+    if (0x10 < uVar2) {
+      MyAssertHandler(0xffffffff8208f9d0,0x9c6,0,0xffffffff8209289c,uVar2,0x11);
+    }
+    iVar5 = uVar2 * 8;
+    if (iVar4 == 0) {
+      if (*(int *)(&DAT_82d0afe0 + iVar5) == 0) {
+        MyAssertHandler(0xffffffff8208f9d0,0x9cf,0,0xffffffff82000c0c,0xffffffff82092908);
+      }
+      pcVar1 = *(code **)(&DAT_82d0afe0 + iVar5);
+    }
+    else {
+      if (*(int *)(&DAT_82d0afe4 + iVar5) == 0) {
+        MyAssertHandler(0xffffffff8208f9d0,0x9ca,0,0xffffffff82000c0c,0xffffffff820928dc);
+      }
+      pcVar1 = *(code **)(&DAT_82d0afe4 + iVar5);
+    }
+    (*pcVar1)(uVar3,0xffffffff830f18c0);
+  } while ((uVar2 != DAT_830f18c0) ||
+          (iVar5 = PartyAtomic_HasErrorOccured(0xffffffff830f18c0), iVar4 != iVar5));
+  return;
 }
 
 
@@ -1425,11 +3459,58 @@ void PartyAtomic_Shutdown(void)
 
 // 0825897B8  PartyAtomic_SetupSplitscreenControllersForInvite  (client_mp/partyjoining.cpp:2552)
 
-void PartyAtomic_SetupSplitscreenControllersForInvite(void)
+void PartyAtomic_SetupSplitscreenControllersForInvite
+               (undefined8 param_1,int param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int iVar1;
+  ulonglong uVar2;
+  int iVar4;
+  undefined8 uVar3;
+  char cVar5;
+  
+  uVar2 = FUN_82c7e524();
+  if (3 < (uVar2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff8208f9d0,0x9fb,0,0xffffffff820903b0,uVar2,4);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff8208f9d0,0x9fc,0,0xffffffff82000c0c,0xffffffff82082108);
+  }
+  iVar1 = (int)param_3;
+  if (param_2 == 0) {
+    CL_ForceNoSplitscreenControl(0xffffffff82090330,uVar2);
+    CL_UnMapInactiveClientControllers();
+    Dvar_SetBool(DAT_8303f774,0);
+    Party_SetupSplitscreenData(param_3,uVar2,0);
+    if (*(int *)(iVar1 + 8) != 0) {
+      MyAssertHandler(0xffffffff8208f9d0,0xa18,0,0xffffffff82000c0c,0xffffffff8209030c);
+    }
+  }
+  else {
+    CL_EnsureClientIsActive(uVar2);
+    iVar4 = CL_GetLocalClientActiveCount();
+    if (2 < iVar4) {
+      uVar3 = CL_GetLocalClientActiveCount();
+      MyAssertHandler(0xffffffff8208f9d0,0xa04,0,0xffffffff82090368,uVar3,2);
+    }
+    uVar2 = CL_ControllerIndexFromClientNum(0);
+    CL_EnsureClientIsActive();
+    Party_SetupSplitscreenData(param_3,uVar2,0);
+    if (*(int *)(iVar1 + 8) == 0) {
+      CL_ForceNoSplitscreenControl(0xffffffff82090330,uVar2);
+    }
+  }
+  cVar5 = CL_IsLocalClientActive(0);
+  if (cVar5 == '\0') {
+    MyAssertHandler(0xffffffff8208f9d0,0xa1b,0,0xffffffff82000c0c,0xffffffff820902e0);
+  }
+  cVar5 = CL_IsLocalClientActive(1);
+  if ((cVar5 != '\0') && (*(int *)(iVar1 + 8) == 0)) {
+    MyAssertHandler(0xffffffff8208f9d0,0xa1c,0,0xffffffff82000c0c,0xffffffff82090290);
+  }
+  CL_UnMapInactiveClientControllers();
+  CL_EnsureClientIsActive(uVar2);
+  return;
 }
 
 
@@ -1454,21 +3535,17 @@ void PartyAtomic_AcceptInviteMP
   uVar1 = FUN_82c7e518();
   cVar4 = Live_AreWeAcceptingInvite();
   if (cVar4 != '\0') {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8208f9d0,0xa34,0,0xffffffff82000c0c,0xffffffff82092a68);
   }
   cVar4 = Live_HasAcceptedInvitation();
   if (cVar4 == '\0') {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8208f9d0,0xa35,0,0xffffffff82000c0c,0xffffffff82092a48);
   }
   cVar4 = CL_AllLocalClientsDisconnected();
   if (cVar4 == '\0') {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8208f9d0,0xa36,0,0xffffffff82000c0c,0xffffffff8206ec48);
   }
   if (DAT_830f18c0 != 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8208f9d0,0xa37,0,0xffffffff820929c8,0xffffffff82092a00);
   }
   uVar2 = Sys_Milliseconds();
@@ -1481,7 +3558,6 @@ void PartyAtomic_AcceptInviteMP
   Live_SetCurrentGametype();
   PartyAtomic_Shutdown();
   if (DAT_830d7710 == '\0') {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8208f9d0,0xa55,0,0xffffffff82000c0c,0xffffffff8209295c);
   }
   DAT_830d7774 = param_3 == 1;
@@ -1516,7 +3592,6 @@ undefined4 PartyAtomic_GetJoinState(undefined4 *param_1)
 
 {
   if (param_1 == (undefined4 *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8208f9d0,0xaca,0,0xffffffff82000c0c,0xffffffff8207dbf0);
   }
   return *param_1;
@@ -1525,10 +3600,25 @@ undefined4 PartyAtomic_GetJoinState(undefined4 *param_1)
 
 // 0825899E0  PartyAtomic_SetJoinState  (client_mp/partyjoining.cpp:2768)
 
-void PartyAtomic_SetJoinState(void)
+void PartyAtomic_SetJoinState(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined4 *puVar1;
+  int iVar2;
+  
+  puVar1 = (undefined4 *)FUN_82c7e52c();
+  if (puVar1 == (undefined4 *)0x0) {
+    MyAssertHandler(0xffffffff8208f9d0,0xad1,0,0xffffffff82000c0c,0xffffffff8207dbf0);
+  }
+  Com_Printf(0x19,0xffffffff82090400,*puVar1,param_2,param_3);
+  *puVar1 = (int)param_2;
+  if ((int)param_3 < 1) {
+    puVar1[0x999] = 0;
+  }
+  else {
+    iVar2 = Sys_Milliseconds();
+    puVar1[0x999] = iVar2 + (int)param_3;
+  }
+  return;
 }
 

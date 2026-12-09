@@ -112,6 +112,130 @@ bool fileExist(undefined8 param_1)
 }
 
 
+// 08232E5F0  getNextFile  (lua_integration/lua_cod_support.cpp:74)
+
+longlong getNextFile(undefined8 param_1,longlong param_2,longlong param_3,undefined8 param_4)
+
+{
+  char cVar1;
+  ulonglong uVar2;
+  longlong lVar3;
+  longlong lVar4;
+  undefined4 uVar5;
+  uint uVar6;
+  char *pcVar8;
+  longlong lVar7;
+  
+  uVar6 = (uint)param_4;
+  uVar5 = (undefined4)((ulonglong)param_4 >> 0x20);
+  lVar3 = FUN_82a8cfcc();
+  lVar7 = param_3;
+  do {
+    pcVar8 = (char *)lVar7;
+    lVar7 = lVar7 + 1;
+  } while (*pcVar8 != '\0');
+  uVar2 = (lVar7 - param_3) - 1U & 0xffffffff;
+  lVar7 = lVar3;
+  do {
+    pcVar8 = (char *)lVar7;
+    lVar7 = lVar7 + 1;
+  } while (*pcVar8 != '\0');
+  if ((ulonglong)uVar6 < ((lVar7 - lVar3) - 1U & 0xffffffff)) {
+    for (lVar7 = lVar3 + CONCAT44(uVar5,uVar6);
+        (((cVar1 = *(char *)lVar7, cVar1 == ';' || (cVar1 == ' ')) || (cVar1 == '\n')) ||
+        ((cVar1 == '\r' || (lVar4 = lVar7, cVar1 == '\t')))); lVar7 = lVar7 + 1) {
+    }
+    while ((cVar1 != '\0' && (cVar1 != '?'))) {
+      if (cVar1 == ';') goto LAB_8232e72c;
+      cVar1 = *(char *)(lVar4 + 1);
+      lVar4 = lVar4 + 1;
+    }
+    XMemCpy(param_2,lVar7,lVar4 - lVar7);
+    param_2 = (lVar4 - lVar7) + param_2;
+    XMemCpy(param_2,param_3,uVar2);
+    param_2 = param_2 + uVar2;
+    *(undefined1 *)param_2 = 0;
+    if (*(char *)lVar4 != '\0') {
+      lVar7 = lVar4 + 1;
+      cVar1 = *(char *)lVar7;
+      lVar4 = lVar7;
+      while ((cVar1 != '\0' && (cVar1 != ';'))) {
+        lVar4 = lVar4 + 1;
+        cVar1 = *(char *)lVar4;
+      }
+LAB_8232e72c:
+      XMemCpy(param_2,lVar7,lVar4 - lVar7);
+      *(undefined1 *)((int)(lVar4 - lVar7) + (int)param_2) = 0;
+    }
+    lVar4 = lVar4 - lVar3;
+  }
+  else {
+    lVar4 = -1;
+  }
+  return lVar4;
+}
+
+
+// 08232E750  LuaCoD_VmLoader  (lua_integration/lua_cod_support.cpp:135)
+
+undefined8 LuaCoD_VmLoader(void)
+
+{
+  char cVar1;
+  uint uVar2;
+  int iVar5;
+  char *pcVar6;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  int iVar7;
+  char *pcVar8;
+  char local_a0 [64];
+  undefined1 auStack_60 [96];
+  
+  iVar5 = FUN_82a8cfdc();
+  pcVar6 = (char *)luaL_checklstring(iVar5,1,0);
+  hksi_lua_getglobal(iVar5,0xffffffff82007b34);
+  if ((*(int *)(iVar5 + 0x24) - 8U < *(uint *)(iVar5 + 0x28)) ||
+     ((uVar2 = *(uint *)(*(int *)(iVar5 + 0x24) + -4) & 0xf, uVar2 != 5 && (uVar2 != 0xc)))) {
+    luaL_error(iVar5,0xffffffff8200ff90);
+  }
+  hksi_lua_getfield(iVar5,0xffffffffffffffff,0xffffffff8200fff8);
+  uVar3 = luaL_checklstring(iVar5,0xffffffffffffffff,0);
+  *(int *)(iVar5 + 0x24) = *(int *)(iVar5 + 0x24) + -0x10;
+  pcVar8 = pcVar6;
+  do {
+    cVar1 = *pcVar8;
+    pcVar8 = pcVar8 + 1;
+  } while (cVar1 != '\0');
+  XMemCpy(local_a0,pcVar6,(int)pcVar8 - (int)pcVar6);
+  pcVar6 = local_a0;
+  while (local_a0[0] != '\0') {
+    if (*pcVar6 == '.') {
+      *pcVar6 = '/';
+    }
+    pcVar6 = pcVar6 + 1;
+    local_a0[0] = *pcVar6;
+  }
+  uVar4 = getNextFile(uVar3,auStack_60,local_a0,0);
+  iVar7 = (int)uVar4;
+  while( true ) {
+    if (iVar7 == -1) {
+      return 0;
+    }
+    iVar7 = DB_FindXAssetHeader(0x31,auStack_60,0);
+    if (iVar7 != 0) break;
+    uVar4 = getNextFile(uVar3,auStack_60,local_a0,uVar4);
+    iVar7 = (int)uVar4;
+  }
+  iVar7 = luaL_loadfile_FastFile(iVar5,auStack_60);
+  if (iVar7 != 0) {
+    *(int *)(iVar5 + 0x24) = *(int *)(iVar5 + 0x24) + -8;
+    return 0;
+  }
+  return 1;
+}
+
+
 // 08232E8E8  LuaCoD_SetLuaLoader  (lua_integration/lua_cod_support.cpp:185)
 
 void LuaCoD_SetLuaLoader(int param_1)

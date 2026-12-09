@@ -12,11 +12,98 @@ void TRACK_ui_gameinfo(void)
 
 // 0828BAA88  GameInfo_ParseArenas  (ui_mp/ui_gameinfo_mp.cpp:84)
 
-void GameInfo_ParseArenas(void)
+longlong GameInfo_ParseArenas(undefined8 param_1,int param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e500();
+  char cVar1;
+  char cVar2;
+  char *pcVar3;
+  char *pcVar4;
+  char *pcVar5;
+  longlong lVar6;
+  undefined4 in_stack_00000014;
+  char acStack_881 [1025];
+  undefined1 auStack_480 [1152];
+  
+  in_stack_00000014 = FUN_82c7e500();
+  lVar6 = 0;
+  pcVar3 = (char *)Com_Parse(&stack0x00000014);
+  if (*pcVar3 != '\0') {
+    pcVar5 = "{";
+    pcVar4 = pcVar3;
+LAB_828bab0c:
+    do {
+      cVar1 = *pcVar4;
+      cVar2 = *pcVar5;
+      if (cVar1 != '\0') {
+        pcVar5 = pcVar5 + 1;
+        pcVar4 = pcVar4 + 1;
+        if (cVar1 == cVar2) goto LAB_828bab0c;
+      }
+      if (cVar1 != cVar2) {
+        Com_PrintError(0xd,0xffffffff821eb320,pcVar3);
+        return lVar6;
+      }
+      if ((int)lVar6 == param_2) {
+        Com_PrintError(0xd,0xffffffff821eb30c);
+        return lVar6;
+      }
+      acStack_881[1] = 0;
+      pcVar3 = (char *)Com_Parse(&stack0x00000014);
+      cVar1 = *pcVar3;
+      while (pcVar5 = "}", pcVar4 = pcVar3, cVar1 != '\0') {
+        do {
+          cVar1 = *pcVar4;
+          cVar2 = *pcVar5;
+          if (cVar1 == '\0') break;
+          pcVar5 = pcVar5 + 1;
+          pcVar4 = pcVar4 + 1;
+        } while (cVar1 == cVar2);
+        if (cVar1 == cVar2) goto LAB_828babe4;
+        I_strncpyz(auStack_480,pcVar3,0x400);
+        pcVar3 = (char *)Com_ParseOnLine(&stack0x00000014);
+        if (*pcVar3 == '\0') {
+          pcVar3 = "<NULL>";
+        }
+        Info_SetValueForKey(acStack_881 + 1,auStack_480,pcVar3);
+        pcVar3 = (char *)Com_Parse(&stack0x00000014);
+        cVar1 = *pcVar3;
+      }
+      Com_PrintError(0xd,0xffffffff821eb34c);
+LAB_828babe4:
+      *(int *)param_3 = (int)(DAT_8438f840 + -0x7bc707b8);
+      pcVar3 = acStack_881 + 1;
+      do {
+        cVar1 = *pcVar3;
+        pcVar3 = pcVar3 + 1;
+      } while (cVar1 != '\0');
+      pcVar4 = (char *)va(0xffffffff820048dc,0x40);
+      pcVar5 = pcVar4;
+      do {
+        cVar1 = *pcVar5;
+        pcVar5 = pcVar5 + 1;
+      } while (cVar1 != '\0');
+      DAT_8438f840 = pcVar3 + (int)(DAT_8438f840 +
+                                   (int)(pcVar5 + (-(int)pcVar4 - (int)(acStack_881 + 1)) + 4));
+      if (0x8000 < (int)DAT_8438f840) {
+        Com_Error(1,0xffffffff821eb36c);
+      }
+      pcVar3 = acStack_881;
+      pcVar5 = (char *)(*(int *)param_3 + -1);
+      do {
+        pcVar3 = pcVar3 + 1;
+        cVar1 = *pcVar3;
+        pcVar5 = pcVar5 + 1;
+        *pcVar5 = cVar1;
+      } while (cVar1 != '\0');
+      lVar6 = lVar6 + 1;
+      param_3 = param_3 + 4;
+      pcVar3 = (char *)Com_Parse(&stack0x00000014);
+      pcVar5 = "{";
+      pcVar4 = pcVar3;
+    } while (*pcVar3 != '\0');
+  }
+  return lVar6;
 }
 
 
@@ -33,6 +120,35 @@ void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)
 }
 
 
+// 0828BACF0  UI_LoadArenasFromFile_FastFile  (ui_mp/ui_gameinfo_mp.cpp:200)
+
+void UI_LoadArenasFromFile_FastFile(void)
+
+{
+  undefined8 uVar1;
+  ulonglong uVar2;
+  int iVar3;
+  undefined1 auStack_20 [16];
+  
+  LargeLocal__LargeLocal(auStack_20,0x18000);
+  uVar1 = LargeLocal__GetBuf(auStack_20);
+  DAT_8438f844 = 0;
+  DAT_8438f840 = 0;
+  uVar2 = DB_ReadRawFile(0xffffffff821eb3b0,uVar1,0x18000);
+  if ((uVar2 & 0xffffffff) == 0) {
+    Com_PrintError(0xd,0xffffffff821eb388);
+  }
+  else {
+    iVar3 = GameInfo_ParseArenas
+                      (uVar2,0x40 - (ulonglong)DAT_8438f844,
+                       ((ulonglong)DAT_8438f844 & 0x3fffffff) * 4 + -0x7bc687b8);
+    DAT_8438f844 = iVar3 + DAT_8438f844;
+  }
+  LargeLocal___LargeLocal(auStack_20);
+  return;
+}
+
+
 // 0828BA778  GameInfo_SortArenas  (ui_mp/ui_gameinfo_mp.cpp:223)
 
 void GameInfo_SortArenas(void)
@@ -42,7 +158,7 @@ void GameInfo_SortArenas(void)
   undefined8 uVar2;
   int iVar3;
   int *piVar4;
-  undefined1 *puVar5;
+  longlong lVar5;
   int *piVar6;
   int iVar7;
   uint *puVar8;
@@ -52,10 +168,10 @@ void GameInfo_SortArenas(void)
   if (DAT_84427ec0 == '\0') {
     iVar9 = 0;
     if (0 < DAT_8439aebc) {
-      puVar5 = &DAT_8439aec0;
+      lVar5 = -0x7bc65140;
       piVar6 = &DAT_84427cc0;
       do {
-        uVar1 = UI_SafeTranslateString(puVar5);
+        uVar1 = UI_SafeTranslateString(lVar5);
         *piVar6 = iVar9;
         iVar7 = 0;
         if (0 < iVar9) {
@@ -77,7 +193,7 @@ LAB_828ba7e0:
         }
 LAB_828ba850:
         iVar9 = iVar9 + 1;
-        puVar5 = &DAT_0000119c + (int)puVar5;
+        lVar5 = lVar5 + 0x119c;
         piVar6 = piVar6 + 1;
       } while (iVar9 < DAT_8439aebc);
     }
@@ -104,21 +220,305 @@ longlong UI_GetMapInfo_Sorted(int param_1)
 
 // 0828BA8D0  UI_UpdateArenas_CustomCamoType  (ui_mp/ui_gameinfo_mp.cpp:289)
 
-void UI_UpdateArenas_CustomCamoType(void)
+void UI_UpdateArenas_CustomCamoType(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  ulonglong uVar1;
+  undefined8 uVar2;
+  
+  uVar1 = FUN_82c7e528();
+  if ((uVar1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821eb2b8,0x122,0,0xffffffff82000c0c,0xffffffff821eb2ac);
+  }
+  if (0x3f < (param_2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff821eb2b8,0x123,0,0xffffffff821eb260,param_2,0x40);
+  }
+  if (1 < (param_3 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff821eb2b8,0x124,0,0xffffffff821eb210,param_3,2);
+    MyAssertHandler(0xffffffff821eb2b8,0x125,0,0xffffffff821eb1b8,param_3,2);
+  }
+  uVar2 = Info_ValueForKey(*(undefined4 *)((int)&DAT_84397848 + (int)((param_2 & 0xffffffff) << 2)),
+                           *(undefined4 *)
+                            ((int)&PTR_s_camoally_82dffc00 + (int)((param_3 & 0xffffffff) << 2)));
+  I_strncpyz((param_3 & 0xfffffff) * 0x10 + uVar1 + 0xa74,uVar2,0x10);
+  return;
 }
 
 
 // 0828BADA8  UI_UpdateArenas  (ui_mp/ui_gameinfo_mp.cpp:302)
 
+/* WARNING: Type propagation algorithm not settling */
+
 void UI_UpdateArenas(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  bool bVar1;
+  char *pcVar3;
+  undefined8 uVar2;
+  char *pcVar4;
+  int iVar5;
+  int iVar6;
+  int iVar7;
+  int iVar8;
+  char *pcVar9;
+  char *pcVar10;
+  char cVar11;
+  longlong lVar12;
+  undefined4 *puVar13;
+  ulonglong uVar14;
+  ulonglong uVar15;
+  longlong lVar16;
+  longlong lVar17;
+  longlong lVar18;
+  undefined1 *puVar19;
+  char *pcVar20;
+  int local_f0;
+  char *local_ec;
+  char *local_e8;
+  char *local_e4;
+  char *local_e0;
+  char *local_dc;
+  char *local_d8;
+  longlong local_d0;
+  longlong local_c8;
+  longlong local_c0;
+  longlong local_b8;
+  longlong local_b0;
+  longlong local_a8;
+  
   __savegprlr();
+  if (DAT_8439aeb8 != 0) {
+    DAT_8439aebc = 0;
+    DAT_84427ec0 = 0;
+    UI_LoadArenasFromFile_FastFile();
+    StringTable_GetAsset(0xffffffff821eb51c,&local_f0);
+    lVar12 = 0;
+    if (0 < DAT_8438f844) {
+      puVar13 = &DAT_84397848;
+      pcVar9 = "Aliens";
+      local_d8 = "Aliens";
+      local_dc = "UI_UpdateArenas: invalid field value for map \'%s\' exceeded.\n";
+      local_e0 = "UI_UpdateArenas: invalid field key for map \'%s\' exceeded.\n";
+      local_e4 = "UI_UpdateArenas: max number of field for map \'%s\' exceeded.\n";
+      local_e8 = ".arena files : %s";
+LAB_828bae8c:
+      iVar7 = DAT_8439aebc;
+      iVar6 = DAT_8439aebc * 0x119c;
+      puVar19 = &DAT_8439aec0 + iVar6;
+      pcVar3 = (char *)Info_ValueForKey(*puVar13,0xffffffff82081b30);
+      pcVar4 = pcVar3;
+      do {
+        cVar11 = *pcVar4;
+        pcVar4 = pcVar4 + 1;
+      } while (cVar11 != '\0');
+      if ((char *)0x10 < pcVar4 + (-1 - (int)pcVar3)) {
+        uVar2 = Info_ValueForKey(*puVar13,0xffffffff82081b30);
+        Com_PrintError(0xd,0xffffffff821eb3c8,uVar2,0xffffffff82081b30,0x10);
+      }
+      pcVar3 = (char *)Info_ValueForKey(*puVar13,0xffffffff821eb418);
+      pcVar4 = pcVar3;
+      do {
+        cVar11 = *pcVar4;
+        pcVar4 = pcVar4 + 1;
+      } while (cVar11 != '\0');
+      if ((char *)0x20 < pcVar4 + (-1 - (int)pcVar3)) {
+        uVar2 = Info_ValueForKey(*puVar13,0xffffffff821eb418);
+        Com_PrintError(0xd,0xffffffff821eb3c8,uVar2,0xffffffff821eb418,0x20);
+      }
+      pcVar3 = (char *)Info_ValueForKey(*puVar13,0xffffffff821eb424);
+      pcVar4 = pcVar3;
+      do {
+        cVar11 = *pcVar4;
+        pcVar4 = pcVar4 + 1;
+      } while (cVar11 != '\0');
+      if ((char *)0x20 < pcVar4 + (-1 - (int)pcVar3)) {
+        uVar2 = Info_ValueForKey(*puVar13,0xffffffff821eb424);
+        Com_PrintError(0xd,0xffffffff821eb3c8,uVar2,0xffffffff821eb424,0x20);
+      }
+      pcVar3 = (char *)Info_ValueForKey(*puVar13,0xffffffff821eb430);
+      pcVar4 = pcVar3;
+      do {
+        cVar11 = *pcVar4;
+        pcVar4 = pcVar4 + 1;
+      } while (cVar11 != '\0');
+      if ((char *)0x20 < pcVar4 + (-1 - (int)pcVar3)) {
+        uVar2 = Info_ValueForKey(*puVar13,0xffffffff821eb430);
+        Com_PrintError(0xd,0xffffffff821eb3c8,uVar2,0xffffffff821eb430,0x20);
+      }
+      uVar2 = Info_ValueForKey(*puVar13,0xffffffff82081b30);
+      I_strncpyz(&DAT_8439aee0 + iVar6,uVar2,0x10);
+      uVar2 = Info_ValueForKey(*puVar13,0xffffffff821eb418);
+      I_strncpyz(puVar19,uVar2,0x20);
+      uVar2 = Info_ValueForKey(*puVar13,0xffffffff821eb424);
+      I_strncpyz(&DAT_8439aef0 + iVar6,uVar2,0x20);
+      uVar2 = Info_ValueForKey(*puVar13,0xffffffff821eb430);
+      I_strncpyz(&DAT_8439af10 + iVar6,uVar2,0x20);
+      UI_UpdateArenas_CustomCamoType(puVar19,lVar12,0);
+      UI_UpdateArenas_CustomCamoType(puVar19,lVar12,1);
+      pcVar4 = (char *)Info_ValueForKey(*puVar13,0xffffffff821eb43c);
+      if ((pcVar4 == (char *)0x0) || (*pcVar4 == '\0')) {
+        iVar5 = -1;
+      }
+      else {
+        iVar5 = atoi(pcVar4);
+      }
+      (&DAT_8439b958)[iVar7 * 0x467] = iVar5;
+      pcVar4 = (char *)Info_ValueForKey(*puVar13,0xffffffff8206ed1c);
+      if ((pcVar4 != (char *)0x0) && (*pcVar4 != '\0')) {
+        va(local_e8,&DAT_8439aee0 + iVar6);
+        Com_BeginParseSession();
+        local_ec = pcVar4;
+        pcVar4 = (char *)Com_Parse(&local_ec);
+        while ((pcVar4 != (char *)0x0 && (*pcVar4 != '\0'))) {
+          iVar6 = I_stricmp(pcVar4,pcVar9);
+          if (iVar6 == 0) {
+            (&DAT_8439b954)[iVar7 * 0x467] = 1;
+          }
+          pcVar4 = (char *)Com_Parse(&local_ec);
+        }
+        Com_EndParseSession();
+      }
+      iVar7 = DAT_8439aebc;
+      pcVar4 = (char *)*puVar13;
+      iVar6 = DAT_8439aebc * 0x119c;
+      (&DAT_8439b930)[DAT_8439aebc * 0x467] = 0;
+      if (pcVar4 != (char *)0x0) {
+        while (*pcVar4 != '\0') {
+          pcVar3 = local_e4;
+          if (((&DAT_8439b930)[iVar7 * 0x467] == 0x20) ||
+             (pcVar10 = pcVar4 + 1, pcVar3 = local_e0, *pcVar4 != '\\')) {
+LAB_828bb254:
+            Com_PrintWarning(0xd,pcVar3,&DAT_8439aee0 + iVar6);
+            break;
+          }
+          cVar11 = *pcVar10;
+          pcVar20 = pcVar10;
+          while ((cVar11 != '\\' && (bVar1 = cVar11 != '\0', cVar11 = '\0', bVar1))) {
+            pcVar20 = pcVar20 + 1;
+            cVar11 = *pcVar20;
+          }
+          pcVar20 = pcVar20 + 1;
+          pcVar3 = local_dc;
+          if (cVar11 != '\\') goto LAB_828bb254;
+          iVar5 = (int)pcVar20 - (int)pcVar10;
+          if (0xf < iVar5) {
+            iVar5 = 0x10;
+          }
+          I_strncpyz(&DAT_8439aec0 + ((&DAT_8439b930)[iVar7 * 0x467] + 7) * 0x10 + iVar6,pcVar10,
+                     iVar5);
+          cVar11 = *pcVar20;
+          pcVar4 = pcVar20;
+          while ((cVar11 != '\\' && (cVar11 != '\0'))) {
+            pcVar4 = pcVar4 + 1;
+            cVar11 = *pcVar4;
+          }
+          pcVar3 = pcVar4 + (1 - (int)pcVar20);
+          if (0x3f < (int)pcVar3) {
+            pcVar3 = (char *)0x40;
+          }
+          I_strncpyz(&DAT_8439aec0 + (&DAT_8439b930)[iVar7 * 0x467] * 0x40 + iVar6 + 0x270,pcVar20,
+                     pcVar3);
+          (&DAT_8439b930)[iVar7 * 0x467] = (&DAT_8439b930)[iVar7 * 0x467] + 1;
+        }
+      }
+      memset(&DAT_8439b95c + iVar7 * 0x467,0,0x700);
+      if (local_f0 != 0) {
+        iVar7 = StringTable_GetRowCount();
+        lVar16 = 0;
+        if (0 < iVar7) {
+          do {
+            uVar2 = StringTable_GetColumnValueForRow(local_f0,lVar16,0);
+            iVar5 = I_stricmp(uVar2,&DAT_8439aee0 + iVar6);
+            if (iVar5 == 0) {
+              iVar5 = (int)lVar16;
+              lVar17 = lVar16;
+              iVar8 = iVar5;
+              if (-1 < iVar5) goto joined_r0x828bb2d8;
+              break;
+            }
+            lVar16 = lVar16 + 1;
+          } while ((int)lVar16 < iVar7);
+        }
+      }
+      goto LAB_828bb4c0;
+    }
+LAB_828bb4ec:
+    DAT_8439aeb8 = 0;
+  }
+  __restgprlr();
+  return;
+joined_r0x828bb2d8:
+  if (iVar7 <= iVar8) goto joined_r0x828bb314;
+  uVar2 = StringTable_GetColumnValueForRow(local_f0,lVar17,0);
+  iVar8 = I_stricmp(uVar2,&DAT_8439aee0 + iVar6);
+  if (iVar8 != 0) {
+    iVar7 = (int)lVar17;
+    goto joined_r0x828bb314;
+  }
+  lVar17 = lVar17 + 1;
+  iVar8 = (int)lVar17;
+  goto joined_r0x828bb2d8;
+joined_r0x828bb314:
+  while (iVar5 < iVar7) {
+    uVar2 = StringTable_GetColumnValueForRow(local_f0,lVar16,1);
+    uVar14 = 0;
+    if (0 < DAT_84397e2c) {
+      lVar17 = -0x7bc681d0;
+LAB_828bb340:
+      iVar5 = I_stricmp(uVar2,lVar17);
+      if (iVar5 != 0) goto code_r0x828bb354;
+      iVar5 = (int)uVar14 * 0x38 + iVar6;
+      pcVar9 = (char *)StringTable_GetColumnValueForRow(local_f0,lVar16,2);
+      iVar8 = atoi(pcVar9);
+      local_d0 = (longlong)iVar8;
+      *(float *)(&DAT_8439aec0 + iVar5 + 0xa9c) = (float)local_d0;
+      pcVar9 = (char *)StringTable_GetColumnValueForRow(local_f0,lVar16,3);
+      iVar8 = atoi(pcVar9);
+      local_c8 = (longlong)iVar8;
+      *(float *)(&DAT_8439aec0 + iVar5 + 0xaa0) = (float)local_c8;
+      pcVar9 = (char *)StringTable_GetColumnValueForRow(local_f0,lVar16,4);
+      iVar8 = atoi(pcVar9);
+      local_c0 = (longlong)iVar8;
+      *(float *)(&DAT_8439aec0 + iVar5 + 0xaa4) = (float)local_c0;
+      pcVar9 = (char *)StringTable_GetColumnValueForRow(local_f0,lVar16,5);
+      iVar8 = atoi(pcVar9);
+      local_b8 = (longlong)iVar8;
+      lVar17 = 6;
+      *(float *)(&DAT_8439aec0 + iVar5 + 0xaa8) = (float)local_b8;
+      lVar18 = 0;
+      do {
+        uVar15 = ((uVar14 & 0x1fffffff) * 8 - uVar14) + lVar18;
+        pcVar9 = (char *)StringTable_GetColumnValueForRow(local_f0,lVar16,lVar17);
+        iVar5 = atoi(pcVar9);
+        local_b0 = (longlong)iVar5;
+        *(float *)(&DAT_8439aec0 + (int)((uVar15 & 0xffffffff) << 3) + iVar6 + 0xaac) =
+             (float)local_b0;
+        pcVar9 = (char *)StringTable_GetColumnValueForRow(local_f0,lVar16,lVar17 + 1);
+        iVar5 = atoi(pcVar9);
+        local_a8 = (longlong)iVar5;
+        lVar18 = lVar18 + 1;
+        *(float *)(&DAT_8439aec0 + (int)((uVar15 + 0x156 & 0xffffffff) << 3) + iVar6) =
+             (float)local_a8;
+        lVar17 = lVar17 + 2;
+      } while ((int)lVar18 < 5);
+    }
+LAB_828bb4b0:
+    lVar16 = lVar16 + 1;
+    pcVar9 = local_d8;
+    iVar5 = (int)lVar16;
+  }
+LAB_828bb4c0:
+  DAT_8439aebc = DAT_8439aebc + 1;
+  if (0x7f < DAT_8439aebc) goto LAB_828bb4ec;
+  lVar12 = lVar12 + 1;
+  puVar13 = puVar13 + 1;
+  if (DAT_8438f844 <= (int)lVar12) goto LAB_828bb4ec;
+  goto LAB_828bae8c;
+code_r0x828bb354:
+  uVar14 = uVar14 + 1;
+  lVar17 = lVar17 + 0x6c;
+  if (DAT_84397e2c <= (int)uVar14) goto LAB_828bb4b0;
+  goto LAB_828bb340;
 }
 
 
@@ -139,20 +539,67 @@ void UI_LoadArenas(void)
 
 // 0828BAA10  UI_GameInfo_GetIndexForMapName  (ui_mp/ui_gameinfo_mp.cpp:542)
 
-void UI_GameInfo_GetIndexForMapName(void)
+undefined8 UI_GameInfo_GetIndexForMapName(undefined8 param_1,int *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  undefined8 uVar1;
+  int iVar2;
+  longlong lVar3;
+  int iVar4;
+  
+  uVar1 = FUN_82c7e524();
+  iVar4 = 0;
+  if (0 < DAT_8439aebc) {
+    lVar3 = -0x7bc65120;
+    do {
+      iVar2 = I_stricmp(lVar3,uVar1);
+      if (iVar2 == 0) {
+        *param_2 = iVar4;
+        return 1;
+      }
+      iVar4 = iVar4 + 1;
+      lVar3 = lVar3 + 0x119c;
+    } while (iVar4 < DAT_8439aebc);
+  }
+  return 0;
 }
 
 
 // 0828BB4F8  UI_GameInfo_GetMapCamoTypes  (ui_mp/ui_gameinfo_mp.cpp:559)
 
-void UI_GameInfo_GetMapCamoTypes(void)
+undefined8 UI_GameInfo_GetMapCamoTypes(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  uint uVar1;
+  ulonglong uVar2;
+  int iVar3;
+  uint local_40 [16];
+  
+  uVar2 = FUN_82c7e524();
+  if ((uVar2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821eb2b8,0x233,0,0xffffffff82000c0c,0xffffffff82031024);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821eb2b8,0x234,0,0xffffffff82000c0c,0xffffffff821eb590);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821eb2b8,0x235,0,0xffffffff82000c0c,0xffffffff821eb580);
+  }
+  UI_UpdateArenas();
+  local_40[0] = 0;
+  iVar3 = UI_GameInfo_GetIndexForMapName(uVar2,local_40);
+  uVar1 = local_40[0];
+  if (iVar3 != 0) {
+    if (0x7f < local_40[0]) {
+      MyAssertHandler(0xffffffff821eb2b8,0x23d,0,0xffffffff821eb530,local_40[0],0x80);
+    }
+    iVar3 = uVar1 * 0x119c;
+    if (((&DAT_8439b934)[iVar3] != '\0') && ((&DAT_8439b944)[iVar3] != '\0')) {
+      *(undefined4 *)param_2 = &DAT_8439b934 + iVar3;
+      *(undefined4 *)param_3 = &DAT_8439b944 + iVar3;
+      return 1;
+    }
+  }
+  return 0;
 }
 

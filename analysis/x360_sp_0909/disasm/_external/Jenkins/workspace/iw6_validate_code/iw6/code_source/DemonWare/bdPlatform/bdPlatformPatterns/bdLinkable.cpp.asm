@@ -67,6 +67,21 @@ LAB_82a7ec40:
   082A7EC4C  9163000C             stw r11,0xc(r3)
   082A7EC50  4E800020             blr
 
+; 082A7EC58  bdLinkable::find  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdPlatform/bdPlatformPatterns/bdLinkable.cpp:82)
+  082A7EC58  7C6B1B78             or r11,r3,r3
+  082A7EC5C  39400000             li r10,0x0
+LAB_82a7ec60:
+  082A7EC60  2B0B0000             cmplwi cr6,r11,0x0
+  082A7EC64  419A0018             beq cr6,0x82a7ec7c
+  082A7EC68  7D4B2050             subf r10,r11,r4
+  082A7EC6C  816B0008             lwz r11,0x8(r11)
+  082A7EC70  7D4A0034             cntlzw r10,r10
+  082A7EC74  554ADFFF             rlwinm. r10,r10,0x1b,0x1f,0x1f
+  082A7EC78  4182FFE8             beq 0x82a7ec60
+LAB_82a7ec7c:
+  082A7EC7C  7D435378             or r3,r10,r10
+  082A7EC80  4E800020             blr
+
 ; 082A7ECE8  bdLinkable::`scalar_deleting_destructor'  (line unknown)
   082A7ECE8  7D8802A6             mfspr r12,LR
   082A7ECEC  9181FFF8             stw r12,-0x8(r1)

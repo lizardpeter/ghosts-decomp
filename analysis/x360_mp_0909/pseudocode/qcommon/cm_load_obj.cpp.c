@@ -6,7 +6,6 @@ undefined4 CM_EntityString(void)
 
 {
   if (DAT_83b79f98 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820d83b8,0xcc9,0,0xffffffff82000c0c,0xffffffff820d840c);
   }
   return *(undefined4 *)(DAT_83b79f98 + 4);
@@ -28,10 +27,40 @@ void CM_ClientAnchorName(uint param_1)
 
 {
   if (DAT_83b79fe8 <= param_1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820d83b8,0xcd7,0,0xffffffff820d8418,param_1);
   }
   SL_ConvertToStringSafe(*(undefined2 *)(param_1 * 2 + DAT_83b79fec));
   return;
+}
+
+
+// 082739130  CM_FindAnchorIndexFromName  (qcommon/cm_load_obj.cpp:3293)
+
+ulonglong CM_FindAnchorIndexFromName(void)
+
+{
+  char *pcVar2;
+  short sVar3;
+  ulonglong uVar1;
+  short *psVar4;
+  
+  pcVar2 = (char *)FUN_82c7e52c();
+  if (pcVar2 == (char *)0x0) {
+    MyAssertHandler(0xffffffff820d83b8,0xce1,0,0xffffffff82000c0c,0xffffffff820d846c);
+  }
+  if (*pcVar2 == '\0') {
+    MyAssertHandler(0xffffffff820d83b8,0xce2,0,0xffffffff82000c0c,0xffffffff820d845c);
+  }
+  sVar3 = SL_FindLowercaseString(pcVar2);
+  if ((sVar3 != 0) && (uVar1 = 0, psVar4 = DAT_83b79fec, DAT_83b79fe8 != 0)) {
+    do {
+      if (sVar3 == *psVar4) {
+        return uVar1;
+      }
+      uVar1 = uVar1 + 1;
+      psVar4 = psVar4 + 1;
+    } while ((uVar1 & 0xffffffff) < (ulonglong)DAT_83b79fe8);
+  }
+  return 0xffffffffffffffff;
 }
 

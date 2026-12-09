@@ -13,10 +13,31 @@ undefined4 * bdRSAKey__bdRSAKey(undefined4 *param_1)
 
 // 082AB3F70  bdRSAKey::importKey  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdCrypto/bdRSAKey.cpp:154)
 
-void bdRSAKey__importKey(void)
+bool bdRSAKey__importKey(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int *piVar2;
+  undefined8 uVar1;
+  bool bVar3;
+  
+  piVar2 = (int *)FUN_82a8cfd8();
+  memcpy(&DAT_8484de60,&PTR_s_LibTomMath_8224c920,0xc4);
+  if (*piVar2 == 0) {
+    tom_game_mem_begin(0xffffffff84846bf0,0x6000);
+    uVar1 = rsa_import(param_2,param_3,piVar2 + 1);
+    tom_game_mem_end();
+    bVar3 = (int)uVar1 == 0;
+    if (!bVar3) {
+      uVar1 = error_to_string(uVar1);
+      printf("rsa_import %s",uVar1);
+    }
+    *piVar2 = 1;
+  }
+  else {
+    bdLogMessage(1,0xffffffff82243090,0xffffffff82252de8,0xffffffff82252df0,0xffffffff82252e50,0xb4,
+                 0xffffffff82252e64);
+    bVar3 = false;
+  }
+  return bVar3;
 }
 

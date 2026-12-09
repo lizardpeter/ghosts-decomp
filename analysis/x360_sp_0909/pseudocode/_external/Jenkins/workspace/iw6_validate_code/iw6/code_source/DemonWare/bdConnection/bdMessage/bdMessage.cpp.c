@@ -74,11 +74,46 @@ undefined1 bdMessage__getType(int param_1)
 
 // 082AB0310  bdMessage::getPayload  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdMessage/bdMessage.cpp:51)
 
-void bdMessage__getPayload(void)
+uint * bdMessage__getPayload(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  bool bVar1;
+  uint uVar2;
+  uint *puVar5;
+  ulonglong uVar3;
+  undefined8 uVar4;
+  longlong lVar6;
+  uint *puVar7;
+  char in_RESERVE;
+  byte in_cr0;
+  
+  puVar5 = (uint *)FUN_82a8cfd8();
+  if (*(int *)((int)param_2 + 0xc) == 0) {
+    uVar3 = bdMemory__allocate(0x24);
+    bVar1 = (uVar3 & 0xffffffff) == 0;
+    in_cr0 = bVar1 << 1;
+    if (bVar1) {
+      uVar4 = 0;
+    }
+    else {
+      uVar4 = bdBitBuffer__bdBitBuffer(uVar3,0,*(undefined1 *)((int)param_2 + 0x10));
+    }
+    bdReference<bdTaskByteBuffer>__operator_(param_2 + 0xc,uVar4);
+  }
+  uVar2 = *(uint *)(param_2 + 0xc);
+  *puVar5 = uVar2;
+  if ((ulonglong)uVar2 != 0) {
+    lVar6 = (ulonglong)uVar2 + 4;
+    do {
+      puVar7 = (uint *)lVar6;
+      if (in_RESERVE != '\0') {
+        uVar2 = storeWordConditionalIndexed((ulonglong)*puVar7 + 1,0,lVar6);
+        *puVar7 = uVar2;
+        in_cr0 = 2;
+      }
+    } while (!(bool)(in_cr0 >> 1 & 1));
+  }
+  return puVar5;
 }
 
 

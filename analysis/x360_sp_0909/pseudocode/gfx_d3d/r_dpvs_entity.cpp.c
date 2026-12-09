@@ -102,7 +102,58 @@ LAB_828d595c:
 void R_AddEntitySurfacesInFrustumCmd(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  undefined4 uVar1;
+  undefined4 *puVar3;
+  ulonglong uVar2;
+  int iVar4;
+  int iVar5;
+  float *pfVar6;
+  int local_40;
+  undefined4 local_3c [15];
+  
+  puVar3 = (undefined4 *)FUN_82a8cfd0();
+  iVar4 = DAT_845945f4;
+  uVar1 = *puVar3;
+  uVar2 = R_UpdateSceneEntBounds(uVar1,&local_40,local_3c,1);
+  if ((uVar2 & 0xffffffff) == 0) {
+    if (local_40 != 0) {
+      CG_UsedDObjCalcPose(*(undefined4 *)(local_40 + 0x74));
+    }
+  }
+  else {
+    if (local_40 == 0) {
+      MyAssertHandler(0xffffffff821e4790,0x144,0,0xffffffff82000bdc,0xffffffff821e32e8);
+    }
+    sync(1);
+    pfVar6 = (float *)puVar3[1];
+    iVar5 = 0;
+    if (*(ushort *)(puVar3 + 2) != 0) {
+      do {
+        if (*(float *)(local_40 + 0x34) * pfVar6[2] +
+            *(float *)(local_40 + 0x30) * pfVar6[1] +
+            *(float *)(local_40 + 0x2c) * *pfVar6 +
+            ABS(pfVar6[2]) * *(float *)(local_40 + 0x40) +
+            ABS(*pfVar6) * *(float *)(local_40 + 0x38) +
+            ABS(pfVar6[1]) * *(float *)(local_40 + 0x3c) + pfVar6[3] <= 0.0) goto LAB_828d5c54;
+        iVar5 = iVar5 + 1;
+        pfVar6 = pfVar6 + 4;
+      } while (iVar5 < (int)(uint)*(ushort *)(puVar3 + 2));
+    }
+    iVar4 = R_BoundsInCell(*(undefined4 *)(iVar4 + 0x40),*(undefined2 *)((int)puVar3 + 10));
+    if (iVar4 == 0) {
+LAB_828d5c54:
+      CG_UsedDObjCalcPose(*(undefined4 *)(local_40 + 0x74));
+    }
+    else {
+      CG_CullIn(*(undefined4 *)(local_40 + 0x74));
+      R_SkinSceneDObj(uVar1,local_40,local_3c[0],uVar2);
+      if ((*(ulonglong *)(local_40 + 0x68) >> 0x2d & 0xfff) == (ulonglong)DAT_84591d50) {
+        MyAssertHandler(0xffffffff821e4790,0x15d,0,0xffffffff82000bdc,0xffffffff821e4760);
+      }
+      *(undefined1 *)
+       (((uint)((ulonglong)*(undefined8 *)(local_40 + 0x68) >> 0x2d) & 0xfff) + puVar3[3]) = 1;
+    }
+  }
+  return;
 }
 

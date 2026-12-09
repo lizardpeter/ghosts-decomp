@@ -33,11 +33,16 @@ void bdTeamProfile__serialize(void)
 
 // 082C63EB8  bdTeamProfile::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdTeams/bdTeamProfile.cpp:26)
 
-void bdTeamProfile__deserialize(void)
+undefined8 bdTeamProfile__deserialize(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  longlong lVar1;
+  undefined8 uVar2;
+  
+  lVar1 = FUN_82c7e52c();
+  uVar2 = bdByteBuffer__readUInt64(*(undefined4 *)param_2,lVar1 + 8);
+  bdReference<bdByteBuffer>___bdReference<bdByteBuffer>(param_2);
+  return uVar2;
 }
 
 

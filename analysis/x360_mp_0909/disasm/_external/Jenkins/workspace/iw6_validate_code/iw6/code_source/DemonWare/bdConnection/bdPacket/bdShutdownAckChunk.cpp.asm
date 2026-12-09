@@ -23,10 +23,108 @@
 ; 082CA5710  bdShutdownAckChunk::serialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdPacket/bdShutdownAckChunk.cpp:29)
   082CA5710  7D8802A6             mfspr r12,LR
   082CA5714  4BFD8E15             bl 0x82c7e528
+  082CA5718  9421FF70             stwu r1,-0x90(r1)
+  082CA571C  3BA00000             li r29,0x0
+  082CA5720  7C7C1B78             or r28,r3,r3
+  082CA5724  93A10058             stw r29,0x58(r1)
+  082CA5728  7C9F2378             or r31,r4,r4
+  082CA572C  7CBE2B78             or r30,r5,r5
+  082CA5730  48001531             bl 0x82ca6c60
+  082CA5734  817C0010             lwz r11,0x10(r28)
+  082CA5738  90610058             stw r3,0x58(r1)
+  082CA573C  7C651B78             or r5,r3,r3
+  082CA5740  39000001             li r8,0x1
+  082CA5744  38E10050             addi r7,r1,0x50
+  082CA5748  38C10058             addi r6,r1,0x58
+  082CA574C  99610050             stb r11,0x50(r1)
+  082CA5750  7FC4F378             or r4,r30,r30
+  082CA5754  7FE3FB78             or r3,r31,r31
+  082CA5758  4BFA97F9             bl 0x82c4ef50
+  082CA575C  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  082CA5760  B3A10052             sth r29,0x52(r1)
+  082CA5764  314BFFFF             subic r10,r11,0x1
+  082CA5768  7D6A5910             subfe r11,r10,r11
+  082CA576C  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  082CA5770  41820044             beq 0x82ca57b4
+  082CA5774  39200002             li r9,0x2
+  082CA5778  7FABEB78             or r11,r29,r29
+  082CA577C  39410056             addi r10,r1,0x56
+  082CA5780  7D2903A6             mtspr CTR,r9
+LAB_82ca5784:
+  082CA5784  39210052             addi r9,r1,0x52
+  082CA5788  7D2B48AE             lbzx r9,r11,r9
+  082CA578C  396B0001             addi r11,r11,0x1
+  082CA5790  9D2AFFFF             stbu r9,-0x1(r10)
+  082CA5794  4200FFF0             bdnz 0x82ca5784
+  082CA5798  39000002             li r8,0x2
+  082CA579C  80A10058             lwz r5,0x58(r1)
+  082CA57A0  38E10054             addi r7,r1,0x54
+  082CA57A4  38C10058             addi r6,r1,0x58
+  082CA57A8  7FC4F378             or r4,r30,r30
+  082CA57AC  7FE3FB78             or r3,r31,r31
+  082CA57B0  4BFA97A1             bl 0x82c4ef50
+LAB_82ca57b4:
+  082CA57B4  80610058             lwz r3,0x58(r1)
+  082CA57B8  38210090             addi r1,r1,0x90
+  082CA57BC  4BFD8DBC             b 0x82c7e578
 
 ; 082CA57C0  bdShutdownAckChunk::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdPacket/bdShutdownAckChunk.cpp:50)
   082CA57C0  7D8802A6             mfspr r12,LR
   082CA57C4  4BFD8D61             bl 0x82c7e524
+  082CA57C8  9421FF70             stwu r1,-0x90(r1)
+  082CA57CC  81660000             lwz r11,0x0(r6)
+  082CA57D0  7CDB3378             or r27,r6,r6
+  082CA57D4  38C10054             addi r6,r1,0x54
+  082CA57D8  7C7F1B78             or r31,r3,r3
+  082CA57DC  7C9E2378             or r30,r4,r4
+  082CA57E0  7CBD2B78             or r29,r5,r5
+  082CA57E4  91610054             stw r11,0x54(r1)
+  082CA57E8  3B800000             li r28,0x0
+  082CA57EC  480014C5             bl 0x82ca6cb0
+  082CA57F0  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082CA57F4  41820038             beq 0x82ca582c
+  082CA57F8  39000001             li r8,0x1
+  082CA57FC  80A10054             lwz r5,0x54(r1)
+  082CA5800  38E10050             addi r7,r1,0x50
+  082CA5804  38C10054             addi r6,r1,0x54
+  082CA5808  7FA4EB78             or r4,r29,r29
+  082CA580C  7FC3F378             or r3,r30,r30
+  082CA5810  4BFA9849             bl 0x82c4f058
+  082CA5814  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082CA5818  41820008             beq 0x82ca5820
+  082CA581C  8B810050             lbz r28,0x50(r1)
+LAB_82ca5820:
+  082CA5820  2B0B0000             cmplwi cr6,r11,0x0
+  082CA5824  39600001             li r11,0x1
+  082CA5828  409A0008             bne cr6,0x82ca5830
+LAB_82ca582c:
+  082CA582C  39600000             li r11,0x0
+LAB_82ca5830:
+  082CA5830  578A063E             rlwinm r10,r28,0x0,0x18,0x1f
+  082CA5834  39200000             li r9,0x0
+  082CA5838  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  082CA583C  915F0010             stw r10,0x10(r31)
+  082CA5840  B1210052             sth r9,0x52(r1)
+  082CA5844  41820028             beq 0x82ca586c
+  082CA5848  38E10052             addi r7,r1,0x52
+  082CA584C  80A10054             lwz r5,0x54(r1)
+  082CA5850  38C10054             addi r6,r1,0x54
+  082CA5854  7FA4EB78             or r4,r29,r29
+  082CA5858  7FC3F378             or r3,r30,r30
+  082CA585C  4BFA9615             bl 0x82c4ee70
+  082CA5860  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082CA5864  39600001             li r11,0x1
+  082CA5868  40820008             bne 0x82ca5870
+LAB_82ca586c:
+  082CA586C  39600000             li r11,0x0
+LAB_82ca5870:
+  082CA5870  5563063F             rlwinm. r3,r11,0x0,0x18,0x1f
+  082CA5874  4182000C             beq 0x82ca5880
+  082CA5878  81610054             lwz r11,0x54(r1)
+  082CA587C  917B0000             stw r11,0x0(r27)
+LAB_82ca5880:
+  082CA5880  38210090             addi r1,r1,0x90
+  082CA5884  4BFD8CF0             b 0x82c7e574
 
 ; 082CA56B8  bdShutdownAckChunk::`scalar_deleting_destructor'  (line unknown)
   082CA56B8  7D8802A6             mfspr r12,LR

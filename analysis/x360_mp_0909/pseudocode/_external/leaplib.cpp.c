@@ -2,11 +2,42 @@
 
 // 082BFF9A0  LEAPCORE::LeapCreate  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/leaplib.cpp:23)
 
-void LEAPCORE__LeapCreate(void)
+longlong LEAPCORE__LeapCreate(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int *piVar1;
+  int iVar2;
+  longlong lVar3;
+  
+  piVar1 = (int *)FUN_82c7e528();
+  CMemoryHelper__AddRef(0xffffffff84da6cb0);
+  if (piVar1 == (int *)0x0) {
+    lVar3 = -0x7fffbffd;
+  }
+  else {
+    iVar2 = CMemoryHelper__New(0xffffffff84da6cb0,0x184,0x20970006,0);
+    if (iVar2 == 0) {
+      iVar2 = 0;
+    }
+    else {
+      iVar2 = LEAPCORE__CLeapSystem__CLeapSystem();
+    }
+    if (iVar2 == 0) {
+      lVar3 = -0x7ff8fff2;
+    }
+    else {
+      lVar3 = LEAPCORE__CLeapSystem__InitializeLock(iVar2);
+      if (lVar3 < 0) {
+        (**(code **)(*(int *)(iVar2 + 0x10) + 0xc))(iVar2 + 0x10,0);
+        operator_delete();
+      }
+      else {
+        *piVar1 = iVar2;
+      }
+    }
+  }
+  CMemoryHelper__Release(0xffffffff84da6cb0);
+  return lVar3;
 }
 
 
@@ -15,7 +46,23 @@ void LEAPCORE__LeapCreate(void)
 void operator_delete(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  uint uVar1;
+  int *piVar2;
+  int iVar3;
+  int iVar4;
+  
+  iVar3 = FUN_82c7e524();
+  uVar1 = *(uint *)(iVar3 + -8);
+  iVar3 = iVar3 - *(int *)(iVar3 + -4);
+  iVar4 = *(int *)(*(int *)(iVar3 + -8) + 4) + -8;
+  RtlEnterCriticalSection(0xffffffff84da6d04);
+  piVar2 = *(int **)(iVar3 + -8);
+  trapWord(6,(ulonglong)(uint)piVar2[1],0);
+  piVar2[2] = 1 << ((uint)((iVar3 + -8) - *piVar2) / (uint)piVar2[1] & 0x3f) ^ piVar2[2];
+  RtlLeaveCriticalSection(0xffffffff84da6d04);
+  iVar3 = (uVar1 & 0x1fff) * 4;
+  DAT_84da6cc0 = DAT_84da6cc0 - iVar4;
+  *(int *)(&DAT_84da6cc4 + iVar3) = *(int *)(&DAT_84da6cc4 + iVar3) - iVar4;
+  return;
 }
 

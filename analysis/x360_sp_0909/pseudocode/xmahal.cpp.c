@@ -130,11 +130,37 @@ undefined8 XMAPlaybackDestroy(int param_1)
 
 // 082A60A98  XMAPlaybackGetRequiredBufferSize  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xmahardwareabstraction/xmahal.cpp:336)
 
-void XMAPlaybackGetRequiredBufferSize(void)
+int XMAPlaybackGetRequiredBufferSize(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int iVar1;
+  uint uVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  uint uVar6;
+  longlong lVar7;
+  
+  uVar2 = FUN_82a8cfd8();
+  iVar5 = 0;
+  iVar4 = 0;
+  iVar3 = 0;
+  uVar6 = 0;
+  if (1 < (int)uVar2) {
+    lVar7 = param_2 + -8;
+    do {
+      iVar1 = (int)lVar7;
+      uVar6 = uVar6 + 2;
+      lVar7 = lVar7 + 0x18;
+      iVar5 = (*(int *)(iVar1 + 0xc) + 0x80) * (uint)*(byte *)(iVar1 + 0x10) * 2 + iVar5;
+      iVar4 = (*(int *)lVar7 + 0x80) * (uint)*(byte *)(iVar1 + 0x1c) * 2 + iVar4;
+    } while (uVar6 < uVar2 - 1);
+  }
+  if (uVar6 < uVar2) {
+    iVar3 = uVar6 * 0xc + (int)param_2;
+    iVar3 = (*(int *)(iVar3 + 4) + 0x80) * (uint)*(byte *)(iVar3 + 8) * 2;
+  }
+  return iVar4 + iVar5 + iVar3 + (uVar2 * 0x60 + 0x8f & 0xffffff80);
 }
 
 
@@ -184,31 +210,99 @@ undefined8 XMAPlaybackAllocateContexts(void)
 
 // 082A60C38  XMAPlaybackFreeContexts  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xmahardwareabstraction/xmahal.cpp:434)
 
-void XMAPlaybackFreeContexts(void)
+undefined8 XMAPlaybackFreeContexts(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  uint *puVar1;
+  uint uVar2;
+  int iVar3;
+  
+  puVar1 = (uint *)FUN_82a8cfd8();
+  uVar2 = 0;
+  if (*puVar1 != 0) {
+    iVar3 = 0;
+    do {
+      if (*(int *)(iVar3 + puVar1[2] + 0x40) != 0) {
+        XMAReleaseContext();
+        *(undefined4 *)(iVar3 + puVar1[2] + 0x40) = 0;
+      }
+      uVar2 = uVar2 + 1;
+      iVar3 = iVar3 + 0x60;
+    } while (uVar2 < *puVar1);
+  }
+  puVar1[1] = puVar1[1] & 0xfffbffff;
+  return 0;
 }
 
 
 // 082A617D8  XMAPlaybackSubmitData  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xmahardwareabstraction/xmahal.cpp:478)
 
-void XMAPlaybackSubmitData(void)
+undefined8
+XMAPlaybackSubmitData(undefined8 param_1,int param_2,undefined8 param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  uint uVar1;
+  int iVar2;
+  uint uVar3;
+  uint uVar4;
+  undefined4 *puVar5;
+  uint *puVar6;
+  
+  iVar2 = FUN_82a8cfd8();
+  uVar4 = (uint)((param_4 & 0xffffffff) >> 0xb);
+  puVar6 = (uint *)(param_2 * 0x60 + *(int *)(iVar2 + 8));
+  uVar1 = *(uint *)(param_2 * 0x60 + *(int *)(iVar2 + 8)) >> 0x14;
+  puVar5 = (undefined4 *)param_3;
+  if ((uVar1 & 1) == 0) {
+    uVar3 = MmGetPhysicalAddress(param_3);
+    puVar6[5] = uVar3;
+    *puVar6 = *puVar6 & 0xfffff000 | uVar4 & 0xfff | 0x100000;
+    puVar6[0x15] = (uint)puVar5;
+  }
+  else {
+    if ((uVar1 & 2) != 0) {
+      return 0xffffffff80070005;
+    }
+    uVar3 = MmGetPhysicalAddress(param_3);
+    puVar6[6] = uVar3;
+    puVar6[1] = puVar6[1] & 0xfffff000 | uVar4 & 0xfff;
+    *puVar6 = *puVar6 | 0x200000;
+    puVar6[0x16] = (uint)puVar5;
+  }
+  if (((uVar1 & 3) == 0) && (uVar4 = XMAPlaybackGetFrameOffsetFromPacketHeader(*puVar5), uVar4 != 0)
+     ) {
+    puVar6[2] = puVar6[2] & 0xfc000000 | uVar4 & 0x3ffffff;
+  }
+  return 0;
 }
 
 
 // 082A60CB8  XMAPlaybackQueryInputDataPending  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xmahardwareabstraction/xmahal.cpp:549)
 
-void XMAPlaybackQueryInputDataPending(void)
+undefined8 XMAPlaybackQueryInputDataPending(undefined8 param_1,int param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  uint uVar1;
+  int iVar3;
+  undefined8 uVar2;
+  uint *puVar4;
+  
+  iVar3 = FUN_82a8cfdc();
+  puVar4 = (uint *)(param_2 * 0x60 + *(int *)(iVar3 + 8));
+  if ((*(uint *)(iVar3 + 4) & 0x20000) == 0) {
+    uVar1 = *(uint *)puVar4[0x10];
+  }
+  else {
+    uVar1 = *puVar4;
+  }
+  if ((((uVar1 >> 0x14 & 1) == 0) || ((ulonglong)puVar4[0x15] != (param_3 & 0xffffffff))) &&
+     (((uVar1 >> 0x14 & 2) == 0 || ((ulonglong)puVar4[0x16] != (param_3 & 0xffffffff))))) {
+    uVar2 = 0;
+  }
+  else {
+    uVar2 = 1;
+  }
+  return uVar2;
 }
 
 
@@ -273,11 +367,42 @@ undefined8 XMAPlaybackRequestModifyLock(uint *param_1)
 
 // 082A618C8  XMAPlaybackWaitUntilModifyLockObtained  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xmahardwareabstraction/xmahal.cpp:690)
 
-void XMAPlaybackWaitUntilModifyLockObtained(void)
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined8 XMAPlaybackWaitUntilModifyLockObtained(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  longlong lVar1;
+  longlong lVar2;
+  uint *puVar4;
+  int iVar5;
+  ulonglong uVar3;
+  
+  puVar4 = (uint *)FUN_82a8cfdc();
+  lVar1 = TBLr;
+  iVar5 = XMAPlaybackQueryModifyLockObtained(puVar4);
+  while( true ) {
+    if (iVar5 != 0) {
+      return 0;
+    }
+    lVar2 = TBLr;
+    uVar3 = KeQueryPerformanceFrequency();
+    if (uVar3 >> 3 < (ulonglong)(lVar2 - lVar1)) break;
+    iVar5 = XMAPlaybackQueryModifyLockObtained(puVar4);
+  }
+  uVar3 = 0;
+  enforceInOrderExecutionIO();
+  _DAT_7fea1804 = 0x3000000;
+  enforceInOrderExecutionIO();
+  XMAPlaybackQueryModifyLockObtained(puVar4);
+  if (*puVar4 != 0) {
+    do {
+      XMAPlaybackFlushData(puVar4,uVar3);
+      uVar3 = uVar3 + 1;
+    } while ((uVar3 & 0xffffffff) < (ulonglong)*puVar4);
+  }
+  puVar4[1] = puVar4[1] | 0x80000;
+  return 1;
 }
 
 
@@ -422,11 +547,74 @@ uint XMAPlaybackQueryAvailableData(int param_1,int param_2)
 
 // 082A61258  XMAPlaybackConsumeDecodedData  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xmahardwareabstraction/xmahal.cpp:1004)
 
-void XMAPlaybackConsumeDecodedData(void)
+uint XMAPlaybackConsumeDecodedData(undefined8 param_1,int param_2,int param_3,int *param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  ushort uVar1;
+  ulonglong uVar2;
+  uint uVar3;
+  uint *puVar4;
+  ulonglong uVar5;
+  int iVar6;
+  ulonglong uVar7;
+  uint uVar8;
+  uint uVar10;
+  ulonglong uVar9;
+  
+  iVar6 = FUN_82a8cfd8();
+  param_2 = param_2 * 0x60;
+  puVar4 = (uint *)(param_2 + *(int *)(iVar6 + 8));
+  uVar1 = *(ushort *)((int)puVar4 + 0x52);
+  *param_4 = (puVar4[9] & 0x1f) * 0x100 + puVar4[0x11] + (uint)uVar1;
+  uVar3 = param_3 << (puVar4[1] >> 0x1d & 1) + 1;
+  uVar8 = 0;
+  uVar10 = uVar3;
+  if (uVar1 != 0) {
+    uVar8 = 0x100 - uVar1;
+    if (uVar3 < uVar8) {
+      uVar10 = 0;
+      *(ushort *)(param_2 + *(int *)(iVar6 + 8) + 0x52) = (short)uVar3 + uVar1;
+      uVar8 = uVar3;
+    }
+    else {
+      *(undefined2 *)(param_2 + *(int *)(iVar6 + 8) + 0x52) = 0;
+      uVar10 = (puVar4[9] & 0x1f) + 1;
+      puVar4[1] = puVar4[1] | 0x80000000;
+      uVar10 = -(uint)(uVar10 < (*puVar4 >> 0x16 & 0x1f)) & uVar10;
+      puVar4[9] = uVar10 & 0x1f | puVar4[9] & 0xffffffe0;
+      uVar10 = -(uint)(uVar10 != 0) & uVar3 - uVar8;
+    }
+  }
+  uVar7 = (ulonglong)(uVar10 >> 8);
+  uVar3 = *puVar4;
+  uVar10 = uVar10 & 0xff;
+  uVar5 = (ulonglong)puVar4[9] & 0x1f;
+  uVar2 = (ulonglong)(uVar3 >> 0x1b);
+  uVar9 = 0;
+  if (uVar5 < uVar2) {
+    uVar9 = uVar2 - uVar5;
+  }
+  else if ((uVar2 < uVar5) || ((puVar4[1] & 0x80000000) == 0)) {
+    uVar9 = ((ulonglong)(uVar3 >> 0x16) & 0x1f) - uVar5;
+  }
+  if (uVar7 != 0) {
+    if ((uVar9 & 0xffffffff) <= uVar7) {
+      uVar7 = uVar9;
+    }
+    uVar8 = (int)((uVar7 & 0xffffffff) << 8) + uVar8;
+    puVar4[1] = puVar4[1] | 0x80000000;
+    uVar9 = uVar9 - uVar7;
+    puVar4[9] = -(uint)(uVar5 + uVar7 < ((ulonglong)(uVar3 >> 0x16) & 0x1f)) & (uint)(uVar5 + uVar7)
+                & 0x1f | puVar4[9] & 0xffffffe0;
+  }
+  if ((uVar10 != 0) && ((uVar9 & 0xffffffff) != 0)) {
+    uVar8 = uVar10 + uVar8;
+    *(short *)(param_2 + *(int *)(iVar6 + 8) + 0x52) = (short)uVar10;
+  }
+  param_2 = param_2 + *(int *)(iVar6 + 8);
+  uVar8 = uVar8 >> (puVar4[1] >> 0x1d & 1) + 1;
+  *(uint *)(param_2 + 0x4c) = *(int *)(param_2 + 0x4c) + uVar8;
+  return uVar8;
 }
 
 
@@ -504,21 +692,41 @@ uint XMAPlaybackGetParseError(int param_1,int param_2)
 
 // 082A61618  XMAPlaybackSetLoop  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xmahardwareabstraction/xmahal.cpp:1394)
 
-void XMAPlaybackSetLoop(void)
+undefined8 XMAPlaybackSetLoop(undefined8 param_1,int param_2,uint *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  uint uVar1;
+  uint uVar2;
+  int iVar3;
+  uint *puVar4;
+  
+  iVar3 = FUN_82a8cfdc();
+  puVar4 = (uint *)(param_2 * 0x60 + *(int *)(iVar3 + 8));
+  uVar1 = puVar4[1];
+  *puVar4 = (uint)*(byte *)((int)param_3 + 10) << 0xc | *puVar4 & 0xfff00fff;
+  uVar2 = (*(byte *)(param_3 + 2) & 3) << 0xc;
+  puVar4[1] = uVar2 | uVar1 & 0xffffcfff;
+  puVar4[1] = (*(byte *)((int)param_3 + 9) & 7) << 0x11 | uVar2 | uVar1 & 0xfff1cfff;
+  puVar4[3] = *param_3 & 0x3ffffff | puVar4[3] & 0xfc000000;
+  puVar4[4] = puVar4[4] & 0xfc000000 | param_3[1] & 0x3ffffff;
+  return 0;
 }
 
 
 // 082A616B0  XMAPlaybackSetDecodePosition  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xmahardwareabstraction/xmahal.cpp:1513)
 
-void XMAPlaybackSetDecodePosition(void)
+undefined8
+XMAPlaybackSetDecodePosition(undefined8 param_1,int param_2,uint param_3,ulonglong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int iVar1;
+  
+  iVar1 = FUN_82a8cfd8();
+  iVar1 = param_2 * 0x60 + *(int *)(iVar1 + 8);
+  *(uint *)(iVar1 + 8) = *(uint *)(iVar1 + 8) & 0xfc000000 | param_3 & 0x3ffffff;
+  *(uint *)(iVar1 + 4) =
+       (uint)((param_4 & 0xffffffff) << 0x18) & 0x7000000 | *(uint *)(iVar1 + 4) & 0xf8ffffff;
+  return 0;
 }
 
 

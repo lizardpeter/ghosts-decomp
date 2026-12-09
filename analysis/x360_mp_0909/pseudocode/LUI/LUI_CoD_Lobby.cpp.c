@@ -97,11 +97,34 @@ longlong GetLobbyMemberTypeForTeams(int param_1,int param_2,int param_3)
 
 // 0823F3BF0  GetLobbyMemberSquadInfo  (LUI/LUI_CoD_Lobby.cpp:491)
 
-void GetLobbyMemberSquadInfo(void)
+undefined8
+GetLobbyMemberSquadInfo(undefined8 param_1,longlong param_2,int param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  undefined8 uVar1;
+  int iVar2;
+  
+  uVar1 = FUN_82c7e524();
+  iVar2 = GetLobbyMemberTypeForTeams(param_2,uVar1);
+  if (iVar2 != 4) {
+    MyAssertHandler(0xffffffff820270d8,0x1ee,0,0xffffffff82000c0c,0xffffffff82027088);
+  }
+  if (param_3 == 0) {
+    if (5 < (int)param_2) {
+      uVar1 = Squads_GetEnemySquadMemberInfoForLobby(param_2 + -6);
+      return uVar1;
+    }
+  }
+  else if (param_3 != 2) {
+    if (param_3 == 1) {
+      uVar1 = Squads_GetEnemySquadMemberInfoForLobby(param_2);
+      return uVar1;
+    }
+    MyAssertHandler(0xffffffff820270d8,0x1fd,0,0xffffffff82027050);
+    return 0;
+  }
+  uVar1 = Squads_GetPlayerSquadMemberInfoForLobby(param_4,param_2);
+  return uVar1;
 }
 
 
@@ -175,121 +198,1173 @@ undefined8 LUI_CoD_LuaCall_GetNonPlayingLocalClientText(int param_1)
 
 // 0823F3E70  LUI_CoD_LuaCall_IsMemberHeadsetConnected  (LUI/LUI_CoD_Lobby.cpp:566)
 
-void LUI_CoD_LuaCall_IsMemberHeadsetConnected(void)
+undefined8 LUI_CoD_LuaCall_IsMemberHeadsetConnected(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  bool bVar1;
+  uint *puVar2;
+  byte bVar3;
+  int iVar6;
+  int iVar7;
+  int iVar8;
+  longlong lVar4;
+  char cVar9;
+  undefined8 uVar5;
+  ulonglong uVar10;
+  int iVar11;
+  int iVar12;
+  double dVar13;
+  int local_40 [2];
+  longlong local_38 [7];
+  
+  iVar6 = FUN_82c7e524();
+  bVar3 = 0;
+  if ((((int)(*(uint *)(iVar6 + 0x24) - *(uint *)(iVar6 + 0x28) & 0xfffffff8) < 0x18) ||
+      (*(uint *)(iVar6 + 0x24) <= *(uint *)(iVar6 + 0x28))) ||
+     (iVar7 = hks_obj_isnumber(), iVar7 == 0)) {
+LAB_823f3ef8:
+    luaL_error(iVar6,0xffffffff820271a0);
+  }
+  else {
+    if ((*(uint *)(iVar6 + 0x24) <= *(int *)(iVar6 + 0x28) + 8U) ||
+       (iVar7 = hks_obj_isnumber(iVar6), iVar7 == 0)) goto LAB_823f3ef8;
+    if ((*(uint *)(iVar6 + 0x24) <= *(int *)(iVar6 + 0x28) + 0x10U) ||
+       (iVar7 = hks_obj_isnumber(iVar6), iVar7 == 0)) goto LAB_823f3ef8;
+  }
+  if (((0x17 < (int)(*(uint *)(iVar6 + 0x24) - *(uint *)(iVar6 + 0x28) & 0xfffffff8)) &&
+      (*(uint *)(iVar6 + 0x28) < *(uint *)(iVar6 + 0x24))) &&
+     (iVar7 = hks_obj_isnumber(iVar6), iVar7 != 0)) {
+    if ((*(int *)(iVar6 + 0x28) + 8U < *(uint *)(iVar6 + 0x24)) &&
+       (iVar7 = hks_obj_isnumber(iVar6), iVar7 != 0)) {
+      if ((*(int *)(iVar6 + 0x28) + 0x10U < *(uint *)(iVar6 + 0x24)) &&
+         (iVar7 = hks_obj_isnumber(iVar6), iVar7 != 0)) {
+        if (*(uint *)(iVar6 + 0x28) < *(uint *)(iVar6 + 0x24)) {
+          dVar13 = (double)hks_obj_tonumber(iVar6);
+          iVar7 = (int)dVar13;
+          local_38[0] = (longlong)iVar7;
+        }
+        else {
+          iVar7 = 0;
+        }
+        if (*(int *)(iVar6 + 0x28) + 8U < *(uint *)(iVar6 + 0x24)) {
+          dVar13 = (double)hks_obj_tonumber(iVar6);
+          iVar11 = (int)dVar13;
+          local_38[0] = (longlong)iVar11;
+        }
+        else {
+          iVar11 = 0;
+        }
+        if (*(int *)(iVar6 + 0x28) + 0x10U < *(uint *)(iVar6 + 0x24)) {
+          dVar13 = (double)hks_obj_tonumber(iVar6);
+          iVar12 = (int)dVar13;
+          local_38[0] = (longlong)iVar12;
+        }
+        else {
+          iVar12 = 0;
+        }
+        if ((*(int *)(iVar6 + 0x28) + 0x18U < *(uint *)(iVar6 + 0x24)) &&
+           (iVar8 = hks_obj_isnumber(iVar6), iVar8 != 0)) {
+          if (*(int *)(iVar6 + 0x28) + 0x18U < *(uint *)(iVar6 + 0x24)) {
+            dVar13 = (double)hks_obj_tonumber(iVar6);
+            local_40[0] = (int)dVar13;
+            local_38[0] = (longlong)local_40[0];
+          }
+          else {
+            local_40[0] = 0;
+          }
+        }
+        else {
+          LUI_CoD_AttemptInferLocalClientAndController(local_38,local_40);
+        }
+        lVar4 = GetLobbyMemberTypeForTeams(iVar11,iVar7,iVar12);
+        uVar10 = lVar4 - 1;
+        if ((uVar10 & 0xffffffff) < 4) {
+          bVar1 = (int)uVar10 != 0;
+          if (lVar4 != 2 || !bVar1) {
+            if (uVar10 == 2 && bVar1) {
+              cVar9 = Lobby_IsInLobby();
+              iVar8 = local_40[0];
+              if (cVar9 != '\0') {
+                if (iVar7 == 3) {
+                  uVar5 = Lobby_GetPartyData();
+                  iVar8 = Party_CountTeamMembers(uVar5,iVar12);
+                  iVar7 = local_40[0];
+                  if (iVar11 < iVar8) {
+                    uVar5 = Lobby_GetPartyData();
+                    cVar9 = PartyUI_TeamMemberHasHeadset(uVar5,iVar7,iVar12,iVar11);
+                    if (cVar9 != '\0') {
+                      bVar3 = 1;
+                    }
+                  }
+                }
+                else {
+                  uVar5 = Lobby_GetPartyData();
+                  cVar9 = PartyUI_MemberHasHeadset(uVar5,iVar8,iVar11);
+                  if (cVar9 != '\0') {
+                    bVar3 = 1;
+                  }
+                }
+              }
+              goto LAB_823f4168;
+            }
+            if (bVar1) {
+              bVar3 = 0;
+              goto LAB_823f4168;
+            }
+          }
+          iVar7 = Party_CountUIVisibleMembers(0xffffffff830f3f38);
+          if ((iVar11 < iVar7) &&
+             (cVar9 = PartyUI_MemberHasHeadset(0xffffffff830f3f38,local_40[0],iVar11), cVar9 != '\0'
+             )) {
+            bVar3 = 1;
+          }
+        }
+      }
+    }
+  }
+LAB_823f4168:
+  puVar2 = *(uint **)(iVar6 + 0x24);
+  *puVar2 = (uint)bVar3;
+  puVar2[1] = 1;
+  *(uint **)(iVar6 + 0x24) = puVar2 + 2;
+  return 1;
 }
 
 
 // 0823F4198  LUI_CoD_LuaCall_IsMemberTalking  (LUI/LUI_CoD_Lobby.cpp:643)
 
-void LUI_CoD_LuaCall_IsMemberTalking(void)
+undefined8 LUI_CoD_LuaCall_IsMemberTalking(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  bool bVar1;
+  uint *puVar2;
+  byte bVar3;
+  int iVar6;
+  int iVar7;
+  int iVar8;
+  longlong lVar4;
+  char cVar9;
+  undefined8 uVar5;
+  ulonglong uVar10;
+  int iVar11;
+  int iVar12;
+  double dVar13;
+  int local_40 [2];
+  longlong local_38 [7];
+  
+  iVar6 = FUN_82c7e524();
+  bVar3 = 0;
+  if ((((int)(*(uint *)(iVar6 + 0x24) - *(uint *)(iVar6 + 0x28) & 0xfffffff8) < 0x18) ||
+      (*(uint *)(iVar6 + 0x24) <= *(uint *)(iVar6 + 0x28))) ||
+     (iVar7 = hks_obj_isnumber(), iVar7 == 0)) {
+LAB_823f4220:
+    luaL_error(iVar6,0xffffffff820271f8);
+  }
+  else {
+    if ((*(uint *)(iVar6 + 0x24) <= *(int *)(iVar6 + 0x28) + 8U) ||
+       (iVar7 = hks_obj_isnumber(iVar6), iVar7 == 0)) goto LAB_823f4220;
+    if ((*(uint *)(iVar6 + 0x24) <= *(int *)(iVar6 + 0x28) + 0x10U) ||
+       (iVar7 = hks_obj_isnumber(iVar6), iVar7 == 0)) goto LAB_823f4220;
+  }
+  if (((0x17 < (int)(*(uint *)(iVar6 + 0x24) - *(uint *)(iVar6 + 0x28) & 0xfffffff8)) &&
+      (*(uint *)(iVar6 + 0x28) < *(uint *)(iVar6 + 0x24))) &&
+     (iVar7 = hks_obj_isnumber(iVar6), iVar7 != 0)) {
+    if ((*(int *)(iVar6 + 0x28) + 8U < *(uint *)(iVar6 + 0x24)) &&
+       (iVar7 = hks_obj_isnumber(iVar6), iVar7 != 0)) {
+      if ((*(int *)(iVar6 + 0x28) + 0x10U < *(uint *)(iVar6 + 0x24)) &&
+         (iVar7 = hks_obj_isnumber(iVar6), iVar7 != 0)) {
+        if (*(uint *)(iVar6 + 0x28) < *(uint *)(iVar6 + 0x24)) {
+          dVar13 = (double)hks_obj_tonumber(iVar6);
+          iVar7 = (int)dVar13;
+          local_38[0] = (longlong)iVar7;
+        }
+        else {
+          iVar7 = 0;
+        }
+        if (*(int *)(iVar6 + 0x28) + 8U < *(uint *)(iVar6 + 0x24)) {
+          dVar13 = (double)hks_obj_tonumber(iVar6);
+          iVar11 = (int)dVar13;
+          local_38[0] = (longlong)iVar11;
+        }
+        else {
+          iVar11 = 0;
+        }
+        if (*(int *)(iVar6 + 0x28) + 0x10U < *(uint *)(iVar6 + 0x24)) {
+          dVar13 = (double)hks_obj_tonumber(iVar6);
+          iVar12 = (int)dVar13;
+          local_38[0] = (longlong)iVar12;
+        }
+        else {
+          iVar12 = 0;
+        }
+        if ((*(int *)(iVar6 + 0x28) + 0x18U < *(uint *)(iVar6 + 0x24)) &&
+           (iVar8 = hks_obj_isnumber(iVar6), iVar8 != 0)) {
+          if (*(int *)(iVar6 + 0x28) + 0x18U < *(uint *)(iVar6 + 0x24)) {
+            dVar13 = (double)hks_obj_tonumber(iVar6);
+            local_40[0] = (int)dVar13;
+            local_38[0] = (longlong)local_40[0];
+          }
+          else {
+            local_40[0] = 0;
+          }
+        }
+        else {
+          LUI_CoD_AttemptInferLocalClientAndController(local_38,local_40);
+        }
+        lVar4 = GetLobbyMemberTypeForTeams(iVar11,iVar7,iVar12);
+        uVar10 = lVar4 - 1;
+        if ((uVar10 & 0xffffffff) < 4) {
+          bVar1 = (int)uVar10 != 0;
+          if (lVar4 != 2 || !bVar1) {
+            if (uVar10 == 2 && bVar1) {
+              cVar9 = Lobby_IsInLobby();
+              iVar8 = local_40[0];
+              if (cVar9 != '\0') {
+                if (iVar7 == 3) {
+                  uVar5 = Lobby_GetPartyData();
+                  iVar8 = Party_CountTeamMembers(uVar5,iVar12);
+                  iVar7 = local_40[0];
+                  if (iVar11 < iVar8) {
+                    uVar5 = Lobby_GetPartyData();
+                    cVar9 = PartyUI_IsTeamMemberTalking(uVar5,iVar7,iVar12,iVar11);
+                    if (cVar9 != '\0') {
+                      bVar3 = 1;
+                    }
+                  }
+                }
+                else {
+                  uVar5 = Lobby_GetPartyData();
+                  cVar9 = PartyUI_IsMemberTalking(uVar5,iVar8,iVar11);
+                  if (cVar9 != '\0') {
+                    bVar3 = 1;
+                  }
+                }
+              }
+              goto LAB_823f4490;
+            }
+            if (bVar1) {
+              bVar3 = 0;
+              goto LAB_823f4490;
+            }
+          }
+          iVar7 = Party_CountUIVisibleMembers(0xffffffff830f3f38);
+          if ((iVar11 < iVar7) &&
+             (cVar9 = PartyUI_IsMemberTalking(0xffffffff830f3f38,local_40[0],iVar11), cVar9 != '\0')
+             ) {
+            bVar3 = 1;
+          }
+        }
+      }
+    }
+  }
+LAB_823f4490:
+  puVar2 = *(uint **)(iVar6 + 0x24);
+  *puVar2 = (uint)bVar3;
+  puVar2[1] = 1;
+  *(uint **)(iVar6 + 0x24) = puVar2 + 2;
+  return 1;
 }
 
 
 // 0823F44C0  LUI_CoD_LuaCall_IsMemberMuted  (LUI/LUI_CoD_Lobby.cpp:720)
 
-void LUI_CoD_LuaCall_IsMemberMuted(void)
+undefined8 LUI_CoD_LuaCall_IsMemberMuted(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  bool bVar1;
+  uint *puVar2;
+  byte bVar3;
+  int iVar6;
+  int iVar7;
+  int iVar8;
+  longlong lVar4;
+  char cVar9;
+  undefined8 uVar5;
+  ulonglong uVar10;
+  int iVar11;
+  int iVar12;
+  double dVar13;
+  int local_40 [2];
+  longlong local_38 [7];
+  
+  iVar6 = FUN_82c7e524();
+  bVar3 = 0;
+  if ((((int)(*(uint *)(iVar6 + 0x24) - *(uint *)(iVar6 + 0x28) & 0xfffffff8) < 0x18) ||
+      (*(uint *)(iVar6 + 0x24) <= *(uint *)(iVar6 + 0x28))) ||
+     (iVar7 = hks_obj_isnumber(), iVar7 == 0)) {
+LAB_823f4548:
+    luaL_error(iVar6,0xffffffff82027248);
+  }
+  else {
+    if ((*(uint *)(iVar6 + 0x24) <= *(int *)(iVar6 + 0x28) + 8U) ||
+       (iVar7 = hks_obj_isnumber(iVar6), iVar7 == 0)) goto LAB_823f4548;
+    if ((*(uint *)(iVar6 + 0x24) <= *(int *)(iVar6 + 0x28) + 0x10U) ||
+       (iVar7 = hks_obj_isnumber(iVar6), iVar7 == 0)) goto LAB_823f4548;
+  }
+  if (((0x17 < (int)(*(uint *)(iVar6 + 0x24) - *(uint *)(iVar6 + 0x28) & 0xfffffff8)) &&
+      (*(uint *)(iVar6 + 0x28) < *(uint *)(iVar6 + 0x24))) &&
+     (iVar7 = hks_obj_isnumber(iVar6), iVar7 != 0)) {
+    if ((*(int *)(iVar6 + 0x28) + 8U < *(uint *)(iVar6 + 0x24)) &&
+       (iVar7 = hks_obj_isnumber(iVar6), iVar7 != 0)) {
+      if ((*(int *)(iVar6 + 0x28) + 0x10U < *(uint *)(iVar6 + 0x24)) &&
+         (iVar7 = hks_obj_isnumber(iVar6), iVar7 != 0)) {
+        if (*(uint *)(iVar6 + 0x28) < *(uint *)(iVar6 + 0x24)) {
+          dVar13 = (double)hks_obj_tonumber(iVar6);
+          iVar7 = (int)dVar13;
+          local_38[0] = (longlong)iVar7;
+        }
+        else {
+          iVar7 = 0;
+        }
+        if (*(int *)(iVar6 + 0x28) + 8U < *(uint *)(iVar6 + 0x24)) {
+          dVar13 = (double)hks_obj_tonumber(iVar6);
+          iVar11 = (int)dVar13;
+          local_38[0] = (longlong)iVar11;
+        }
+        else {
+          iVar11 = 0;
+        }
+        if (*(int *)(iVar6 + 0x28) + 0x10U < *(uint *)(iVar6 + 0x24)) {
+          dVar13 = (double)hks_obj_tonumber(iVar6);
+          iVar12 = (int)dVar13;
+          local_38[0] = (longlong)iVar12;
+        }
+        else {
+          iVar12 = 0;
+        }
+        if ((*(int *)(iVar6 + 0x28) + 0x18U < *(uint *)(iVar6 + 0x24)) &&
+           (iVar8 = hks_obj_isnumber(iVar6), iVar8 != 0)) {
+          if (*(int *)(iVar6 + 0x28) + 0x18U < *(uint *)(iVar6 + 0x24)) {
+            dVar13 = (double)hks_obj_tonumber(iVar6);
+            local_40[0] = (int)dVar13;
+            local_38[0] = (longlong)local_40[0];
+          }
+          else {
+            local_40[0] = 0;
+          }
+        }
+        else {
+          LUI_CoD_AttemptInferLocalClientAndController(local_38,local_40);
+        }
+        lVar4 = GetLobbyMemberTypeForTeams(iVar11,iVar7,iVar12);
+        uVar10 = lVar4 - 1;
+        if ((uVar10 & 0xffffffff) < 4) {
+          bVar1 = (int)uVar10 != 0;
+          if (lVar4 != 2 || !bVar1) {
+            if (uVar10 == 2 && bVar1) {
+              cVar9 = Lobby_IsInLobby();
+              iVar8 = local_40[0];
+              if (cVar9 != '\0') {
+                if (iVar7 == 3) {
+                  uVar5 = Lobby_GetPartyData();
+                  iVar8 = Party_CountTeamMembers(uVar5,iVar12);
+                  iVar7 = local_40[0];
+                  if (iVar11 < iVar8) {
+                    uVar5 = Lobby_GetPartyData();
+                    cVar9 = PartyUI_IsTeamMemberMuted(uVar5,iVar7,iVar12,iVar11);
+                    if (cVar9 != '\0') {
+                      bVar3 = 1;
+                    }
+                  }
+                }
+                else {
+                  uVar5 = Lobby_GetPartyData();
+                  cVar9 = PartyUI_IsMemberMuted(uVar5,iVar8,iVar11);
+                  if (cVar9 != '\0') {
+                    bVar3 = 1;
+                  }
+                }
+              }
+              goto LAB_823f47b8;
+            }
+            if (bVar1) {
+              bVar3 = 0;
+              goto LAB_823f47b8;
+            }
+          }
+          iVar7 = Party_CountUIVisibleMembers(0xffffffff830f3f38);
+          if ((iVar11 < iVar7) &&
+             (cVar9 = PartyUI_IsMemberMuted(0xffffffff830f3f38,local_40[0],iVar11), cVar9 != '\0'))
+          {
+            bVar3 = 1;
+          }
+        }
+      }
+    }
+  }
+LAB_823f47b8:
+  puVar2 = *(uint **)(iVar6 + 0x24);
+  *puVar2 = (uint)bVar3;
+  puVar2[1] = 1;
+  *(uint **)(iVar6 + 0x24) = puVar2 + 2;
+  return 1;
 }
 
 
 // 0823F47E8  LUI_CoD_LuaCall_MemberToggleMute  (LUI/LUI_CoD_Lobby.cpp:797)
 
-void LUI_CoD_LuaCall_MemberToggleMute(void)
+undefined8 LUI_CoD_LuaCall_MemberToggleMute(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  uint *puVar1;
+  byte bVar2;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  char cVar7;
+  undefined8 uVar3;
+  int iVar8;
+  int iVar9;
+  double dVar10;
+  int local_40 [2];
+  longlong local_38 [7];
+  
+  iVar4 = FUN_82c7e524();
+  bVar2 = 0;
+  if ((((((int)(*(uint *)(iVar4 + 0x24) - *(uint *)(iVar4 + 0x28) & 0xfffffff8) < 0x18) ||
+        (*(uint *)(iVar4 + 0x24) <= *(uint *)(iVar4 + 0x28))) ||
+       (iVar5 = hks_obj_isnumber(), iVar5 == 0)) ||
+      ((*(uint *)(iVar4 + 0x24) <= *(int *)(iVar4 + 0x28) + 8U ||
+       (iVar5 = hks_obj_isnumber(iVar4), iVar5 == 0)))) ||
+     ((*(uint *)(iVar4 + 0x24) <= *(int *)(iVar4 + 0x28) + 0x10U ||
+      (iVar5 = hks_obj_isnumber(iVar4), iVar5 == 0)))) {
+    luaL_error(iVar4,0xffffffff82027298);
+  }
+  if (((((int)(*(uint *)(iVar4 + 0x24) - *(uint *)(iVar4 + 0x28) & 0xfffffff8) < 0x18) ||
+       (*(uint *)(iVar4 + 0x24) <= *(uint *)(iVar4 + 0x28))) ||
+      ((iVar5 = hks_obj_isnumber(iVar4), iVar5 == 0 ||
+       (((*(uint *)(iVar4 + 0x24) <= *(int *)(iVar4 + 0x28) + 8U ||
+         (iVar5 = hks_obj_isnumber(iVar4), iVar5 == 0)) ||
+        (*(uint *)(iVar4 + 0x24) <= *(int *)(iVar4 + 0x28) + 0x10U)))))) ||
+     (iVar5 = hks_obj_isnumber(iVar4), iVar5 == 0)) goto LAB_823f4a9c;
+  if (*(uint *)(iVar4 + 0x28) < *(uint *)(iVar4 + 0x24)) {
+    dVar10 = (double)hks_obj_tonumber(iVar4);
+    iVar5 = (int)dVar10;
+    local_38[0] = (longlong)iVar5;
+  }
+  else {
+    iVar5 = 0;
+  }
+  if (*(int *)(iVar4 + 0x28) + 8U < *(uint *)(iVar4 + 0x24)) {
+    dVar10 = (double)hks_obj_tonumber(iVar4);
+    iVar8 = (int)dVar10;
+    local_38[0] = (longlong)iVar8;
+  }
+  else {
+    iVar8 = 0;
+  }
+  if (*(int *)(iVar4 + 0x28) + 0x10U < *(uint *)(iVar4 + 0x24)) {
+    dVar10 = (double)hks_obj_tonumber(iVar4);
+    iVar9 = (int)dVar10;
+    local_38[0] = (longlong)iVar9;
+  }
+  else {
+    iVar9 = 0;
+  }
+  if ((*(int *)(iVar4 + 0x28) + 0x18U < *(uint *)(iVar4 + 0x24)) &&
+     (iVar6 = hks_obj_isnumber(iVar4), iVar6 != 0)) {
+    if (*(int *)(iVar4 + 0x28) + 0x18U < *(uint *)(iVar4 + 0x24)) {
+      dVar10 = (double)hks_obj_tonumber(iVar4);
+      local_40[0] = (int)dVar10;
+      local_38[0] = (longlong)local_40[0];
+    }
+    else {
+      local_40[0] = 0;
+    }
+  }
+  else {
+    LUI_CoD_AttemptInferLocalClientAndController(local_38,local_40);
+  }
+  iVar6 = GetLobbyMemberTypeForTeams(iVar8,iVar5,iVar9);
+  if (iVar6 < 1) goto LAB_823f4a9c;
+  if (iVar6 < 3) {
+    uVar3 = 0xffffffff830f3f38;
+    iVar5 = Party_CountUIVisibleMembers(0xffffffff830f3f38);
+    iVar6 = local_40[0];
+    if (iVar5 <= iVar8) goto LAB_823f4a9c;
+LAB_823f4a90:
+    PartyUI_MemberToggleMute(uVar3,iVar6,iVar8);
+  }
+  else {
+    if ((iVar6 != 3) || (cVar7 = Lobby_IsInLobby(), iVar6 = local_40[0], cVar7 == '\0'))
+    goto LAB_823f4a9c;
+    if (iVar5 != 3) {
+      uVar3 = Lobby_GetPartyData();
+      goto LAB_823f4a90;
+    }
+    uVar3 = Lobby_GetPartyData();
+    iVar6 = Party_CountTeamMembers(uVar3,iVar9);
+    iVar5 = local_40[0];
+    if (iVar6 <= iVar8) goto LAB_823f4a9c;
+    uVar3 = Lobby_GetPartyData();
+    PartyUI_TeamMemberToggleMute(uVar3,iVar5,iVar9,iVar8);
+  }
+  bVar2 = 1;
+LAB_823f4a9c:
+  puVar1 = *(uint **)(iVar4 + 0x24);
+  *puVar1 = (uint)bVar2;
+  puVar1[1] = 1;
+  *(uint **)(iVar4 + 0x24) = puVar1 + 2;
+  return 1;
 }
 
 
 // 0823F4AC8  LUI_CoD_LuaCall_AddBot  (LUI/LUI_CoD_Lobby.cpp:871)
 
-void LUI_CoD_LuaCall_AddBot(void)
+undefined8 LUI_CoD_LuaCall_AddBot(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar2;
+  int iVar3;
+  char cVar4;
+  undefined8 uVar1;
+  int iVar5;
+  double dVar6;
+  
+  iVar2 = FUN_82c7e52c();
+  if (((0x17 < (int)(*(uint *)(iVar2 + 0x24) - *(uint *)(iVar2 + 0x28) & 0xfffffff8)) &&
+      (*(uint *)(iVar2 + 0x28) < *(uint *)(iVar2 + 0x24))) &&
+     (iVar3 = hks_obj_isnumber(), iVar3 != 0)) {
+    if ((*(int *)(iVar2 + 0x28) + 8U < *(uint *)(iVar2 + 0x24)) &&
+       (iVar3 = hks_obj_isnumber(iVar2), iVar3 != 0)) {
+      if ((*(int *)(iVar2 + 0x28) + 0x10U < *(uint *)(iVar2 + 0x24)) &&
+         (iVar3 = hks_obj_isnumber(iVar2), iVar3 != 0)) goto LAB_823f4b5c;
+    }
+  }
+  luaL_error(iVar2,0xffffffff820272e0);
+LAB_823f4b5c:
+  if (((0x17 < (int)(*(uint *)(iVar2 + 0x24) - *(uint *)(iVar2 + 0x28) & 0xfffffff8)) &&
+      (*(uint *)(iVar2 + 0x28) < *(uint *)(iVar2 + 0x24))) &&
+     (iVar3 = hks_obj_isnumber(iVar2), iVar3 != 0)) {
+    if ((*(int *)(iVar2 + 0x28) + 8U < *(uint *)(iVar2 + 0x24)) &&
+       (iVar3 = hks_obj_isnumber(iVar2), iVar3 != 0)) {
+      if ((*(int *)(iVar2 + 0x28) + 0x10U < *(uint *)(iVar2 + 0x24)) &&
+         (iVar3 = hks_obj_isnumber(iVar2), iVar3 != 0)) {
+        if (*(uint *)(iVar2 + 0x28) < *(uint *)(iVar2 + 0x24)) {
+          dVar6 = (double)hks_obj_tonumber(iVar2);
+          iVar3 = (int)dVar6;
+        }
+        else {
+          iVar3 = 0;
+        }
+        if (*(int *)(iVar2 + 0x28) + 8U < *(uint *)(iVar2 + 0x24)) {
+          dVar6 = (double)hks_obj_tonumber(iVar2);
+          iVar5 = (int)dVar6;
+        }
+        else {
+          iVar5 = 0;
+        }
+        if (*(int *)(iVar2 + 0x28) + 0x10U < *(uint *)(iVar2 + 0x24)) {
+          dVar6 = (double)hks_obj_tonumber(iVar2);
+          iVar2 = (int)dVar6;
+        }
+        else {
+          iVar2 = 0;
+        }
+        cVar4 = Lobby_IsInLobby();
+        if (cVar4 != '\0') {
+          uVar1 = Lobby_GetPartyData();
+          PartyHost_AddBot(uVar1,iVar3,iVar5,iVar2);
+        }
+      }
+    }
+  }
+  return 0;
 }
 
 
 // 0823F4C90  LUI_CoD_LuaCall_RemoveMemberBot  (LUI/LUI_CoD_Lobby.cpp:894)
 
-void LUI_CoD_LuaCall_RemoveMemberBot(void)
+undefined8 LUI_CoD_LuaCall_RemoveMemberBot(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar2;
+  int iVar3;
+  char cVar4;
+  undefined8 uVar1;
+  int iVar5;
+  double dVar6;
+  
+  iVar2 = FUN_82c7e52c();
+  if (((((int)(*(uint *)(iVar2 + 0x24) - *(uint *)(iVar2 + 0x28) & 0xfffffff8) < 0x18) ||
+       (*(uint *)(iVar2 + 0x24) <= *(uint *)(iVar2 + 0x28))) ||
+      (iVar3 = hks_obj_isnumber(), iVar3 == 0)) ||
+     (((*(uint *)(iVar2 + 0x24) <= *(int *)(iVar2 + 0x28) + 8U ||
+       (iVar3 = hks_obj_isnumber(iVar2), iVar3 == 0)) ||
+      ((*(uint *)(iVar2 + 0x24) <= *(int *)(iVar2 + 0x28) + 0x10U ||
+       (iVar3 = hks_obj_isnumber(iVar2), iVar3 == 0)))))) {
+    luaL_error(iVar2,0xffffffff82027320);
+  }
+  if ((((0x17 < (int)(*(uint *)(iVar2 + 0x24) - *(uint *)(iVar2 + 0x28) & 0xfffffff8)) &&
+       (*(uint *)(iVar2 + 0x28) < *(uint *)(iVar2 + 0x24))) &&
+      ((iVar3 = hks_obj_isnumber(iVar2), iVar3 != 0 &&
+       (((*(int *)(iVar2 + 0x28) + 8U < *(uint *)(iVar2 + 0x24) &&
+         (iVar3 = hks_obj_isnumber(iVar2), iVar3 != 0)) &&
+        (*(int *)(iVar2 + 0x28) + 0x10U < *(uint *)(iVar2 + 0x24))))))) &&
+     (iVar3 = hks_obj_isnumber(iVar2), iVar3 != 0)) {
+    if (*(uint *)(iVar2 + 0x28) < *(uint *)(iVar2 + 0x24)) {
+      dVar6 = (double)hks_obj_tonumber(iVar2);
+      iVar3 = (int)dVar6;
+    }
+    else {
+      iVar3 = 0;
+    }
+    if (*(int *)(iVar2 + 0x28) + 8U < *(uint *)(iVar2 + 0x24)) {
+      dVar6 = (double)hks_obj_tonumber(iVar2);
+      iVar5 = (int)dVar6;
+    }
+    else {
+      iVar5 = 0;
+    }
+    if (*(int *)(iVar2 + 0x28) + 0x10U < *(uint *)(iVar2 + 0x24)) {
+      dVar6 = (double)hks_obj_tonumber(iVar2);
+      iVar2 = (int)dVar6;
+    }
+    else {
+      iVar2 = 0;
+    }
+    cVar4 = Lobby_IsInLobby();
+    if (cVar4 != '\0') {
+      if (iVar3 == 3) {
+        uVar1 = Lobby_GetPartyData();
+        PartyHost_RemoveBotFromTeam(uVar1,iVar5,iVar2);
+      }
+      else {
+        uVar1 = Lobby_GetPartyData();
+        PartyHost_RemoveBot(uVar1,iVar5);
+      }
+    }
+  }
+  return 0;
 }
 
 
 // 0823F4E78  LUI_CoD_LuaCall_IsMemberABot  (LUI/LUI_CoD_Lobby.cpp:925)
 
-void LUI_CoD_LuaCall_IsMemberABot(void)
+undefined8 LUI_CoD_LuaCall_IsMemberABot(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  uint *puVar1;
+  undefined4 *puVar2;
+  int iVar5;
+  int iVar6;
+  int iVar7;
+  longlong lVar3;
+  undefined8 uVar4;
+  char cVar8;
+  ulonglong uVar9;
+  int iVar10;
+  int iVar11;
+  double dVar12;
+  int local_40 [2];
+  longlong local_38 [7];
+  
+  iVar5 = FUN_82c7e524();
+  if (((((int)(*(uint *)(iVar5 + 0x24) - *(uint *)(iVar5 + 0x28) & 0xfffffff8) < 0x18) ||
+       (*(uint *)(iVar5 + 0x24) <= *(uint *)(iVar5 + 0x28))) ||
+      (iVar6 = hks_obj_isnumber(), iVar6 == 0)) ||
+     (((*(uint *)(iVar5 + 0x24) <= *(int *)(iVar5 + 0x28) + 8U ||
+       (iVar6 = hks_obj_isnumber(iVar5), iVar6 == 0)) ||
+      ((*(uint *)(iVar5 + 0x24) <= *(int *)(iVar5 + 0x28) + 0x10U ||
+       (iVar6 = hks_obj_isnumber(iVar5), iVar6 == 0)))))) {
+    luaL_error(iVar5,0xffffffff8202735c);
+  }
+  if ((((int)(*(uint *)(iVar5 + 0x24) - *(uint *)(iVar5 + 0x28) & 0xfffffff8) < 0x18) ||
+      (*(uint *)(iVar5 + 0x24) <= *(uint *)(iVar5 + 0x28))) ||
+     ((iVar6 = hks_obj_isnumber(iVar5), iVar6 == 0 ||
+      ((((*(uint *)(iVar5 + 0x24) <= *(int *)(iVar5 + 0x28) + 8U ||
+         (iVar6 = hks_obj_isnumber(iVar5), iVar6 == 0)) ||
+        (*(uint *)(iVar5 + 0x24) <= *(int *)(iVar5 + 0x28) + 0x10U)) ||
+       (iVar6 = hks_obj_isnumber(iVar5), iVar6 == 0)))))) {
+    puVar2 = *(undefined4 **)(iVar5 + 0x24);
+    *puVar2 = 0;
+    puVar2[1] = 1;
+    *(undefined4 **)(iVar5 + 0x24) = puVar2 + 2;
+    return 1;
+  }
+  if (*(uint *)(iVar5 + 0x28) < *(uint *)(iVar5 + 0x24)) {
+    dVar12 = (double)hks_obj_tonumber(iVar5);
+    iVar6 = (int)dVar12;
+    local_38[0] = (longlong)iVar6;
+  }
+  else {
+    iVar6 = 0;
+  }
+  if (*(int *)(iVar5 + 0x28) + 8U < *(uint *)(iVar5 + 0x24)) {
+    dVar12 = (double)hks_obj_tonumber(iVar5);
+    iVar10 = (int)dVar12;
+    local_38[0] = (longlong)iVar10;
+  }
+  else {
+    iVar10 = 0;
+  }
+  if (*(int *)(iVar5 + 0x28) + 0x10U < *(uint *)(iVar5 + 0x24)) {
+    dVar12 = (double)hks_obj_tonumber(iVar5);
+    iVar11 = (int)dVar12;
+    local_38[0] = (longlong)iVar11;
+  }
+  else {
+    iVar11 = 0;
+  }
+  if ((*(int *)(iVar5 + 0x28) + 0x18U < *(uint *)(iVar5 + 0x24)) &&
+     (iVar7 = hks_obj_isnumber(iVar5), iVar7 != 0)) {
+    if (*(int *)(iVar5 + 0x28) + 0x18U < *(uint *)(iVar5 + 0x24)) {
+      dVar12 = (double)hks_obj_tonumber(iVar5);
+      local_40[0] = (int)dVar12;
+      local_38[0] = (longlong)local_40[0];
+    }
+    else {
+      local_40[0] = 0;
+    }
+  }
+  else {
+    LUI_CoD_AttemptInferLocalClientAndController(local_38,local_40);
+  }
+  cVar8 = '\0';
+  lVar3 = GetLobbyMemberTypeForTeams(iVar10,iVar6,iVar11);
+  iVar7 = local_40[0];
+  uVar9 = lVar3 - 1;
+  if (3 < (uVar9 & 0xffffffff)) goto LAB_823f512c;
+  if ((int)uVar9 != 0) {
+    if (lVar3 == 2) {
+      cVar8 = PartyUI_IsMemberABot(0xffffffff830f3f38,local_40[0],iVar10);
+      goto LAB_823f512c;
+    }
+    if (uVar9 == 2) {
+      if (iVar6 == 3) {
+        uVar4 = Lobby_GetPartyData();
+        iVar7 = Party_CountTeamMembers(uVar4,iVar11);
+        iVar6 = local_40[0];
+        if (iVar10 < iVar7) {
+          uVar4 = Lobby_GetPartyData();
+          cVar8 = PartyUI_IsTeamMemberABot(uVar4,iVar6,iVar11,iVar10);
+        }
+      }
+      else {
+        uVar4 = Lobby_GetPartyData();
+        cVar8 = PartyUI_IsMemberABot(uVar4,iVar7,iVar10);
+      }
+      goto LAB_823f512c;
+    }
+  }
+  cVar8 = '\0';
+LAB_823f512c:
+  puVar1 = *(uint **)(iVar5 + 0x24);
+  puVar1[1] = 1;
+  *puVar1 = (uint)(cVar8 != '\0');
+  *(uint **)(iVar5 + 0x24) = puVar1 + 2;
+  return 1;
 }
 
 
 // 0823F5188  LUI_CoD_LuaCall_GetMemberBotDifficulty  (LUI/LUI_CoD_Lobby.cpp:995)
 
-void LUI_CoD_LuaCall_GetMemberBotDifficulty(void)
+undefined8 LUI_CoD_LuaCall_GetMemberBotDifficulty(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  longlong lVar1;
+  undefined8 uVar2;
+  int iVar6;
+  ulonglong uVar7;
+  float *pfVar8;
+  int iVar9;
+  int iVar10;
+  double dVar11;
+  int local_40 [2];
+  longlong local_38 [7];
+  
+  iVar3 = FUN_82c7e524();
+  if (((((int)(*(uint *)(iVar3 + 0x24) - *(uint *)(iVar3 + 0x28) & 0xfffffff8) < 0x18) ||
+       (*(uint *)(iVar3 + 0x24) <= *(uint *)(iVar3 + 0x28))) ||
+      (iVar4 = hks_obj_isnumber(), iVar4 == 0)) ||
+     (((*(uint *)(iVar3 + 0x24) <= *(int *)(iVar3 + 0x28) + 8U ||
+       (iVar4 = hks_obj_isnumber(iVar3), iVar4 == 0)) ||
+      ((*(uint *)(iVar3 + 0x24) <= *(int *)(iVar3 + 0x28) + 0x10U ||
+       (iVar4 = hks_obj_isnumber(iVar3), iVar4 == 0)))))) {
+    luaL_error(iVar3,0xffffffff82027398);
+  }
+  if ((((int)(*(uint *)(iVar3 + 0x24) - *(uint *)(iVar3 + 0x28) & 0xfffffff8) < 0x18) ||
+      (*(uint *)(iVar3 + 0x24) <= *(uint *)(iVar3 + 0x28))) ||
+     ((iVar4 = hks_obj_isnumber(iVar3), iVar4 == 0 ||
+      ((((*(uint *)(iVar3 + 0x24) <= *(int *)(iVar3 + 0x28) + 8U ||
+         (iVar4 = hks_obj_isnumber(iVar3), iVar4 == 0)) ||
+        (*(uint *)(iVar3 + 0x24) <= *(int *)(iVar3 + 0x28) + 0x10U)) ||
+       (iVar4 = hks_obj_isnumber(iVar3), iVar4 == 0)))))) {
+    pfVar8 = *(float **)(iVar3 + 0x24);
+    *pfVar8 = 1.0;
+    goto LAB_823f546c;
+  }
+  if (*(uint *)(iVar3 + 0x28) < *(uint *)(iVar3 + 0x24)) {
+    dVar11 = (double)hks_obj_tonumber(iVar3);
+    iVar4 = (int)dVar11;
+    local_38[0] = (longlong)iVar4;
+  }
+  else {
+    iVar4 = 0;
+  }
+  if (*(int *)(iVar3 + 0x28) + 8U < *(uint *)(iVar3 + 0x24)) {
+    dVar11 = (double)hks_obj_tonumber(iVar3);
+    iVar9 = (int)dVar11;
+    local_38[0] = (longlong)iVar9;
+  }
+  else {
+    iVar9 = 0;
+  }
+  if (*(int *)(iVar3 + 0x28) + 0x10U < *(uint *)(iVar3 + 0x24)) {
+    dVar11 = (double)hks_obj_tonumber(iVar3);
+    iVar10 = (int)dVar11;
+    local_38[0] = (longlong)iVar10;
+  }
+  else {
+    iVar10 = 0;
+  }
+  if ((*(int *)(iVar3 + 0x28) + 0x18U < *(uint *)(iVar3 + 0x24)) &&
+     (iVar5 = hks_obj_isnumber(iVar3), iVar5 != 0)) {
+    if (*(int *)(iVar3 + 0x28) + 0x18U < *(uint *)(iVar3 + 0x24)) {
+      dVar11 = (double)hks_obj_tonumber(iVar3);
+      local_40[0] = (int)dVar11;
+      local_38[0] = (longlong)local_40[0];
+    }
+    else {
+      local_40[0] = 0;
+    }
+  }
+  else {
+    LUI_CoD_AttemptInferLocalClientAndController(local_38,local_40);
+  }
+  iVar6 = 1;
+  lVar1 = GetLobbyMemberTypeForTeams(iVar9,iVar4,iVar10);
+  iVar5 = local_40[0];
+  uVar7 = lVar1 - 1;
+  if ((uVar7 & 0xffffffff) < 4) {
+    if ((int)uVar7 == 0) {
+LAB_823f5438:
+      iVar6 = 1;
+    }
+    else if (lVar1 == 2) {
+      iVar6 = PartyUI_GetMemberBotDifficulty(0xffffffff830f3f38,local_40[0],iVar9);
+    }
+    else {
+      if (uVar7 != 2) goto LAB_823f5438;
+      if (iVar4 == 3) {
+        uVar2 = Lobby_GetPartyData();
+        iVar5 = Party_CountTeamMembers(uVar2,iVar10);
+        iVar4 = local_40[0];
+        if (iVar9 < iVar5) {
+          uVar2 = Lobby_GetPartyData();
+          iVar6 = PartyUI_GetTeamMemberBotDifficulty(uVar2,iVar4,iVar10,iVar9);
+        }
+      }
+      else {
+        uVar2 = Lobby_GetPartyData();
+        iVar6 = PartyUI_GetMemberBotDifficulty(uVar2,iVar5,iVar9);
+      }
+    }
+  }
+  pfVar8 = *(float **)(iVar3 + 0x24);
+  *pfVar8 = (float)(longlong)iVar6;
+LAB_823f546c:
+  pfVar8[1] = 4.2039e-45;
+  *(float **)(iVar3 + 0x24) = pfVar8 + 2;
+  return 1;
 }
 
 
 // 0823F5488  LUI_CoD_LuaCall_SetMemberBotDifficulty  (LUI/LUI_CoD_Lobby.cpp:1066)
 
-void LUI_CoD_LuaCall_SetMemberBotDifficulty(void)
+undefined8 LUI_CoD_LuaCall_SetMemberBotDifficulty(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar2;
+  int iVar3;
+  char cVar4;
+  undefined8 uVar1;
+  int iVar5;
+  double dVar6;
+  
+  iVar2 = FUN_82c7e52c();
+  if (((0x17 < (int)(*(uint *)(iVar2 + 0x24) - *(uint *)(iVar2 + 0x28) & 0xfffffff8)) &&
+      (*(uint *)(iVar2 + 0x28) < *(uint *)(iVar2 + 0x24))) &&
+     (iVar3 = hks_obj_isnumber(), iVar3 != 0)) {
+    if ((*(int *)(iVar2 + 0x28) + 8U < *(uint *)(iVar2 + 0x24)) &&
+       (iVar3 = hks_obj_isnumber(iVar2), iVar3 != 0)) {
+      if ((*(int *)(iVar2 + 0x28) + 0x10U < *(uint *)(iVar2 + 0x24)) &&
+         (iVar3 = hks_obj_isnumber(iVar2), iVar3 != 0)) goto LAB_823f551c;
+    }
+  }
+  luaL_error(iVar2,0xffffffff820273dc);
+LAB_823f551c:
+  if (((0x17 < (int)(*(uint *)(iVar2 + 0x24) - *(uint *)(iVar2 + 0x28) & 0xfffffff8)) &&
+      (*(uint *)(iVar2 + 0x28) < *(uint *)(iVar2 + 0x24))) &&
+     (iVar3 = hks_obj_isnumber(iVar2), iVar3 != 0)) {
+    if ((*(int *)(iVar2 + 0x28) + 8U < *(uint *)(iVar2 + 0x24)) &&
+       (iVar3 = hks_obj_isnumber(iVar2), iVar3 != 0)) {
+      if ((*(int *)(iVar2 + 0x28) + 0x10U < *(uint *)(iVar2 + 0x24)) &&
+         (iVar3 = hks_obj_isnumber(iVar2), iVar3 != 0)) {
+        if (*(uint *)(iVar2 + 0x28) < *(uint *)(iVar2 + 0x24)) {
+          dVar6 = (double)hks_obj_tonumber(iVar2);
+          iVar3 = (int)dVar6;
+        }
+        else {
+          iVar3 = 0;
+        }
+        if (*(int *)(iVar2 + 0x28) + 8U < *(uint *)(iVar2 + 0x24)) {
+          dVar6 = (double)hks_obj_tonumber(iVar2);
+          iVar5 = (int)dVar6;
+        }
+        else {
+          iVar5 = 0;
+        }
+        if (*(int *)(iVar2 + 0x28) + 0x10U < *(uint *)(iVar2 + 0x24)) {
+          dVar6 = (double)hks_obj_tonumber(iVar2);
+          iVar2 = (int)dVar6;
+        }
+        else {
+          iVar2 = 0;
+        }
+        cVar4 = Lobby_IsInLobby();
+        if (cVar4 != '\0') {
+          uVar1 = Lobby_GetPartyData();
+          PartyHost_SetBotDifficulty(uVar1,iVar3,iVar5,iVar2);
+        }
+      }
+    }
+  }
+  return 0;
 }
 
 
 // 0823F5650  LUI_CoD_LuaCall_GetMemberBotPersonality  (LUI/LUI_CoD_Lobby.cpp:1089)
 
-void LUI_CoD_LuaCall_GetMemberBotPersonality(void)
+undefined8 LUI_CoD_LuaCall_GetMemberBotPersonality(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  longlong lVar1;
+  undefined8 uVar2;
+  int iVar6;
+  ulonglong uVar7;
+  float *pfVar8;
+  int iVar9;
+  int iVar10;
+  double dVar11;
+  int local_40 [2];
+  longlong local_38 [7];
+  
+  iVar3 = FUN_82c7e524();
+  if (((((int)(*(uint *)(iVar3 + 0x24) - *(uint *)(iVar3 + 0x28) & 0xfffffff8) < 0x18) ||
+       (*(uint *)(iVar3 + 0x24) <= *(uint *)(iVar3 + 0x28))) ||
+      (iVar4 = hks_obj_isnumber(), iVar4 == 0)) ||
+     (((*(uint *)(iVar3 + 0x24) <= *(int *)(iVar3 + 0x28) + 8U ||
+       (iVar4 = hks_obj_isnumber(iVar3), iVar4 == 0)) ||
+      ((*(uint *)(iVar3 + 0x24) <= *(int *)(iVar3 + 0x28) + 0x10U ||
+       (iVar4 = hks_obj_isnumber(iVar3), iVar4 == 0)))))) {
+    luaL_error(iVar3,0xffffffff8202741c);
+  }
+  if ((((int)(*(uint *)(iVar3 + 0x24) - *(uint *)(iVar3 + 0x28) & 0xfffffff8) < 0x18) ||
+      (*(uint *)(iVar3 + 0x24) <= *(uint *)(iVar3 + 0x28))) ||
+     ((iVar4 = hks_obj_isnumber(iVar3), iVar4 == 0 ||
+      ((((*(uint *)(iVar3 + 0x24) <= *(int *)(iVar3 + 0x28) + 8U ||
+         (iVar4 = hks_obj_isnumber(iVar3), iVar4 == 0)) ||
+        (*(uint *)(iVar3 + 0x24) <= *(int *)(iVar3 + 0x28) + 0x10U)) ||
+       (iVar4 = hks_obj_isnumber(iVar3), iVar4 == 0)))))) {
+    pfVar8 = *(float **)(iVar3 + 0x24);
+    *pfVar8 = 1.0;
+    goto LAB_823f5934;
+  }
+  if (*(uint *)(iVar3 + 0x28) < *(uint *)(iVar3 + 0x24)) {
+    dVar11 = (double)hks_obj_tonumber(iVar3);
+    iVar4 = (int)dVar11;
+    local_38[0] = (longlong)iVar4;
+  }
+  else {
+    iVar4 = 0;
+  }
+  if (*(int *)(iVar3 + 0x28) + 8U < *(uint *)(iVar3 + 0x24)) {
+    dVar11 = (double)hks_obj_tonumber(iVar3);
+    iVar9 = (int)dVar11;
+    local_38[0] = (longlong)iVar9;
+  }
+  else {
+    iVar9 = 0;
+  }
+  if (*(int *)(iVar3 + 0x28) + 0x10U < *(uint *)(iVar3 + 0x24)) {
+    dVar11 = (double)hks_obj_tonumber(iVar3);
+    iVar10 = (int)dVar11;
+    local_38[0] = (longlong)iVar10;
+  }
+  else {
+    iVar10 = 0;
+  }
+  if ((*(int *)(iVar3 + 0x28) + 0x18U < *(uint *)(iVar3 + 0x24)) &&
+     (iVar5 = hks_obj_isnumber(iVar3), iVar5 != 0)) {
+    if (*(int *)(iVar3 + 0x28) + 0x18U < *(uint *)(iVar3 + 0x24)) {
+      dVar11 = (double)hks_obj_tonumber(iVar3);
+      local_40[0] = (int)dVar11;
+      local_38[0] = (longlong)local_40[0];
+    }
+    else {
+      local_40[0] = 0;
+    }
+  }
+  else {
+    LUI_CoD_AttemptInferLocalClientAndController(local_38,local_40);
+  }
+  iVar6 = 1;
+  lVar1 = GetLobbyMemberTypeForTeams(iVar9,iVar4,iVar10);
+  iVar5 = local_40[0];
+  uVar7 = lVar1 - 1;
+  if ((uVar7 & 0xffffffff) < 4) {
+    if ((int)uVar7 == 0) {
+LAB_823f5900:
+      iVar6 = 1;
+    }
+    else if (lVar1 == 2) {
+      iVar6 = PartyUI_GetMemberBotPersonality(0xffffffff830f3f38,local_40[0],iVar9);
+    }
+    else {
+      if (uVar7 != 2) goto LAB_823f5900;
+      if (iVar4 == 3) {
+        uVar2 = Lobby_GetPartyData();
+        iVar5 = Party_CountTeamMembers(uVar2,iVar10);
+        iVar4 = local_40[0];
+        if (iVar9 < iVar5) {
+          uVar2 = Lobby_GetPartyData();
+          iVar6 = PartyUI_GetTeamMemberBotPersonality(uVar2,iVar4,iVar10,iVar9);
+        }
+      }
+      else {
+        uVar2 = Lobby_GetPartyData();
+        iVar6 = PartyUI_GetMemberBotPersonality(uVar2,iVar5,iVar9);
+      }
+    }
+  }
+  pfVar8 = *(float **)(iVar3 + 0x24);
+  *pfVar8 = (float)(longlong)iVar6;
+LAB_823f5934:
+  pfVar8[1] = 4.2039e-45;
+  *(float **)(iVar3 + 0x24) = pfVar8 + 2;
+  return 1;
 }
 
 
 // 0823F5950  LUI_CoD_LuaCall_SetMemberBotPersonality  (LUI/LUI_CoD_Lobby.cpp:1160)
 
-void LUI_CoD_LuaCall_SetMemberBotPersonality(void)
+undefined8 LUI_CoD_LuaCall_SetMemberBotPersonality(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar2;
+  int iVar3;
+  char cVar4;
+  undefined8 uVar1;
+  int iVar5;
+  double dVar6;
+  
+  iVar2 = FUN_82c7e52c();
+  if (((0x17 < (int)(*(uint *)(iVar2 + 0x24) - *(uint *)(iVar2 + 0x28) & 0xfffffff8)) &&
+      (*(uint *)(iVar2 + 0x28) < *(uint *)(iVar2 + 0x24))) &&
+     (iVar3 = hks_obj_isnumber(), iVar3 != 0)) {
+    if ((*(int *)(iVar2 + 0x28) + 8U < *(uint *)(iVar2 + 0x24)) &&
+       (iVar3 = hks_obj_isnumber(iVar2), iVar3 != 0)) {
+      if ((*(int *)(iVar2 + 0x28) + 0x10U < *(uint *)(iVar2 + 0x24)) &&
+         (iVar3 = hks_obj_isnumber(iVar2), iVar3 != 0)) goto LAB_823f59e4;
+    }
+  }
+  luaL_error(iVar2,0xffffffff8202744c);
+LAB_823f59e4:
+  if (((0x17 < (int)(*(uint *)(iVar2 + 0x24) - *(uint *)(iVar2 + 0x28) & 0xfffffff8)) &&
+      (*(uint *)(iVar2 + 0x28) < *(uint *)(iVar2 + 0x24))) &&
+     (iVar3 = hks_obj_isnumber(iVar2), iVar3 != 0)) {
+    if ((*(int *)(iVar2 + 0x28) + 8U < *(uint *)(iVar2 + 0x24)) &&
+       (iVar3 = hks_obj_isnumber(iVar2), iVar3 != 0)) {
+      if ((*(int *)(iVar2 + 0x28) + 0x10U < *(uint *)(iVar2 + 0x24)) &&
+         (iVar3 = hks_obj_isnumber(iVar2), iVar3 != 0)) {
+        if (*(uint *)(iVar2 + 0x28) < *(uint *)(iVar2 + 0x24)) {
+          dVar6 = (double)hks_obj_tonumber(iVar2);
+          iVar3 = (int)dVar6;
+        }
+        else {
+          iVar3 = 0;
+        }
+        if (*(int *)(iVar2 + 0x28) + 8U < *(uint *)(iVar2 + 0x24)) {
+          dVar6 = (double)hks_obj_tonumber(iVar2);
+          iVar5 = (int)dVar6;
+        }
+        else {
+          iVar5 = 0;
+        }
+        if (*(int *)(iVar2 + 0x28) + 0x10U < *(uint *)(iVar2 + 0x24)) {
+          dVar6 = (double)hks_obj_tonumber(iVar2);
+          iVar2 = (int)dVar6;
+        }
+        else {
+          iVar2 = 0;
+        }
+        cVar4 = Lobby_IsInLobby();
+        if (cVar4 != '\0') {
+          uVar1 = Lobby_GetPartyData();
+          PartyHost_SetBotPersonality(uVar1,iVar3,iVar5,iVar2);
+        }
+      }
+    }
+  }
+  return 0;
 }
 
 
 // 0823F5B18  LUI_CoD_LuaCall_IsMemberMLGSpectator  (LUI/LUI_CoD_Lobby.cpp:1184)
 
-void LUI_CoD_LuaCall_IsMemberMLGSpectator(void)
+undefined8 LUI_CoD_LuaCall_IsMemberMLGSpectator(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  uint *puVar1;
+  byte bVar2;
+  int iVar4;
+  int iVar5;
+  char cVar7;
+  uint uVar6;
+  undefined8 uVar3;
+  uint uVar8;
+  double dVar9;
+  
+  iVar4 = FUN_82c7e52c();
+  bVar2 = 0;
+  if ((*(uint *)(iVar4 + 0x24) <= *(uint *)(iVar4 + 0x28)) ||
+     (iVar5 = hks_obj_isnumber(), iVar5 == 0)) {
+    luaL_error(iVar4,0xffffffff8202748c);
+  }
+  if ((*(uint *)(iVar4 + 0x28) < *(uint *)(iVar4 + 0x24)) &&
+     (iVar5 = hks_obj_isnumber(iVar4), iVar5 != 0)) {
+    if (*(uint *)(iVar4 + 0x28) < *(uint *)(iVar4 + 0x24)) {
+      dVar9 = (double)hks_obj_tonumber(iVar4);
+      uVar8 = (uint)dVar9;
+    }
+    else {
+      uVar8 = 0;
+    }
+    cVar7 = Lobby_IsInLobby();
+    if (cVar7 != '\0') {
+      Lobby_GetPartyData();
+      uVar6 = Party_CountUIVisibleMembers();
+      if (uVar8 < uVar6) {
+        uVar3 = Lobby_GetPartyData();
+        iVar5 = PartyUI_IsMLGSpectator(uVar3,uVar8);
+        if (iVar5 != 0) {
+          bVar2 = 1;
+        }
+      }
+    }
+  }
+  puVar1 = *(uint **)(iVar4 + 0x24);
+  *puVar1 = (uint)bVar2;
+  puVar1[1] = 1;
+  *(uint **)(iVar4 + 0x24) = puVar1 + 2;
+  return 1;
 }
 
 
@@ -445,11 +1520,62 @@ LAB_823fefb8:
 
 // 0823F5D68  LUI_CoD_LuaCall_IsActiveMemberSlot  (LUI/LUI_CoD_Lobby.cpp:1325)
 
-void LUI_CoD_LuaCall_IsActiveMemberSlot(void)
+undefined8 LUI_CoD_LuaCall_IsActiveMemberSlot(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  bool bVar1;
+  undefined4 *puVar2;
+  int iVar4;
+  int iVar5;
+  longlong lVar3;
+  char cVar6;
+  ulonglong uVar7;
+  double dVar8;
+  
+  iVar4 = FUN_82c7e52c();
+  if ((((int)(*(uint *)(iVar4 + 0x24) - *(uint *)(iVar4 + 0x28) & 0xfffffff8) < 8) ||
+      (*(uint *)(iVar4 + 0x24) <= *(uint *)(iVar4 + 0x28))) ||
+     (iVar5 = hks_obj_isnumber(), iVar5 == 0)) {
+    luaL_error(iVar4,0xffffffff82000c0c,0xffffffff820274ac);
+  }
+  if (*(uint *)(iVar4 + 0x28) < *(uint *)(iVar4 + 0x24)) {
+    dVar8 = (double)hks_obj_tonumber(iVar4);
+    iVar5 = (int)dVar8;
+  }
+  else {
+    iVar5 = 0;
+  }
+  lVar3 = GetLobbyMemberTypeByIndex(iVar5);
+  uVar7 = lVar3 - 1;
+  if ((uVar7 & 0xffffffff) < 4) {
+    bVar1 = (int)uVar7 != 0;
+    if (((lVar3 == 2 && bVar1) || (uVar7 == 2 && bVar1)) ||
+       ((!bVar1 || (cVar6 = Squads_FoundMatch(), cVar6 != '\0')))) {
+      puVar2 = *(undefined4 **)(iVar4 + 0x24);
+      *puVar2 = 1;
+      puVar2[1] = 1;
+      *(undefined4 **)(iVar4 + 0x24) = puVar2 + 2;
+    }
+    else if (iVar5 < 6) {
+      puVar2 = *(undefined4 **)(iVar4 + 0x24);
+      *puVar2 = 1;
+      puVar2[1] = 1;
+      *(undefined4 **)(iVar4 + 0x24) = puVar2 + 2;
+    }
+    else {
+      puVar2 = *(undefined4 **)(iVar4 + 0x24);
+      *puVar2 = 0;
+      puVar2[1] = 1;
+      *(undefined4 **)(iVar4 + 0x24) = puVar2 + 2;
+    }
+  }
+  else {
+    puVar2 = *(undefined4 **)(iVar4 + 0x24);
+    *puVar2 = 0;
+    puVar2[1] = 1;
+    *(undefined4 **)(iVar4 + 0x24) = puVar2 + 2;
+  }
+  return 1;
 }
 
 
@@ -485,31 +1611,300 @@ undefined8 LUI_CoD_LuaCall_GetControllerForSplitScreenSlot(int param_1)
 
 // 0823F5F88  LUI_CoD_LuaCall_GetLocalPlayerTeam  (LUI/LUI_CoD_Lobby.cpp:1399)
 
-void LUI_CoD_LuaCall_GetLocalPlayerTeam(void)
+undefined8 LUI_CoD_LuaCall_GetLocalPlayerTeam(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  float *pfVar1;
+  int iVar3;
+  int iVar4;
+  undefined8 uVar2;
+  int iVar5;
+  double dVar6;
+  
+  iVar3 = FUN_82c7e528();
+  if (((((int)(*(uint *)(iVar3 + 0x24) - *(uint *)(iVar3 + 0x28) & 0xfffffff8) < 0x10) ||
+       (*(uint *)(iVar3 + 0x24) <= *(uint *)(iVar3 + 0x28))) ||
+      (iVar4 = hks_obj_isnumber(), iVar4 == 0)) ||
+     ((*(uint *)(iVar3 + 0x24) <= *(int *)(iVar3 + 0x28) + 8U ||
+      (iVar4 = hks_obj_isnumber(iVar3), iVar4 == 0)))) {
+    luaL_error(iVar3,0xffffffff8202751c);
+  }
+  if (((0xf < (int)(*(uint *)(iVar3 + 0x24) - *(uint *)(iVar3 + 0x28) & 0xfffffff8)) &&
+      (*(uint *)(iVar3 + 0x28) < *(uint *)(iVar3 + 0x24))) &&
+     ((iVar4 = hks_obj_isnumber(iVar3), iVar4 != 0 &&
+      ((*(int *)(iVar3 + 0x28) + 8U < *(uint *)(iVar3 + 0x24) &&
+       (iVar4 = hks_obj_isnumber(iVar3), iVar4 != 0)))))) {
+    if (*(uint *)(iVar3 + 0x28) < *(uint *)(iVar3 + 0x24)) {
+      dVar6 = (double)hks_obj_tonumber(iVar3);
+      iVar4 = (int)dVar6;
+    }
+    else {
+      iVar4 = 0;
+    }
+    if (*(int *)(iVar3 + 0x28) + 8U < *(uint *)(iVar3 + 0x24)) {
+      dVar6 = (double)hks_obj_tonumber(iVar3);
+      iVar5 = (int)dVar6;
+    }
+    else {
+      iVar5 = 0;
+    }
+    if (iVar4 == 3) {
+      uVar2 = Lobby_GetPartyData();
+      iVar4 = PartyUI_GetTeam(uVar2,iVar5);
+      pfVar1 = *(float **)(iVar3 + 0x24);
+      *pfVar1 = (float)(longlong)iVar4;
+      pfVar1[1] = 4.2039e-45;
+      *(float **)(iVar3 + 0x24) = pfVar1 + 2;
+      return 1;
+    }
+  }
+  return 0;
 }
 
 
 // 0823F6108  LUI_CoD_LuaCall_GetMemberControllerIndex  (LUI/LUI_CoD_Lobby.cpp:1425)
 
-void LUI_CoD_LuaCall_GetMemberControllerIndex(void)
+undefined8 LUI_CoD_LuaCall_GetMemberControllerIndex(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  bool bVar1;
+  float *pfVar2;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  longlong lVar3;
+  int iVar7;
+  ulonglong uVar8;
+  undefined8 uVar9;
+  int iVar10;
+  double dVar11;
+  int local_50 [2];
+  longlong local_48 [9];
+  
+  iVar4 = FUN_82c7e520();
+  if (((((int)(*(uint *)(iVar4 + 0x24) - *(uint *)(iVar4 + 0x28) & 0xfffffff8) < 0x10) ||
+       (*(uint *)(iVar4 + 0x24) <= *(uint *)(iVar4 + 0x28))) ||
+      (iVar5 = hks_obj_isnumber(), iVar5 == 0)) ||
+     ((*(uint *)(iVar4 + 0x24) <= *(int *)(iVar4 + 0x28) + 8U ||
+      (iVar5 = hks_obj_isnumber(iVar4), iVar5 == 0)))) {
+    luaL_error(iVar4,0xffffffff82000c0c,0xffffffff82027550);
+  }
+  uVar9 = 0;
+  if (*(uint *)(iVar4 + 0x28) < *(uint *)(iVar4 + 0x24)) {
+    dVar11 = (double)hks_obj_tonumber(iVar4);
+    iVar5 = (int)dVar11;
+    local_48[0] = (longlong)iVar5;
+  }
+  else {
+    iVar5 = 0;
+  }
+  if (*(int *)(iVar4 + 0x28) + 8U < *(uint *)(iVar4 + 0x24)) {
+    dVar11 = (double)hks_obj_tonumber(iVar4);
+    iVar10 = (int)dVar11;
+    local_48[0] = (longlong)iVar10;
+  }
+  else {
+    iVar10 = 0;
+  }
+  iVar6 = 0;
+  if (iVar5 == 3) {
+    if ((*(uint *)(iVar4 + 0x24) <= *(int *)(iVar4 + 0x28) + 0x10U) ||
+       (iVar6 = hks_obj_isnumber(iVar4), iVar6 == 0)) {
+      luaL_error(iVar4,0xffffffff82000c0c,0xffffffff820206e4);
+    }
+    if (*(int *)(iVar4 + 0x28) + 0x10U < *(uint *)(iVar4 + 0x24)) {
+      dVar11 = (double)hks_obj_tonumber(iVar4);
+      iVar6 = (int)dVar11;
+      local_48[0] = (longlong)iVar6;
+    }
+    else {
+      iVar6 = 0;
+    }
+  }
+  local_50[0] = 0;
+  lVar3 = GetLobbyMemberTypeForTeams(iVar10,iVar5,iVar6);
+  uVar8 = lVar3 - 1;
+  if (3 < (uVar8 & 0xffffffff)) goto LAB_823f62a0;
+  bVar1 = (int)uVar8 != 0;
+  if (lVar3 == 2 && bVar1) {
+    iVar5 = PartyUI_GetMember(0xffffffff830f3f38,iVar10);
+    local_50[0] = Live_GetPortForLocalXUID(*(undefined8 *)(iVar5 + 0x148));
+    uVar9 = 1;
+    goto LAB_823f62a0;
+  }
+  if (uVar8 != 2 || !bVar1) {
+    if (bVar1) {
+      local_50[0] = -1;
+      uVar9 = 1;
+    }
+    else {
+      LUI_CoD_AttemptInferLocalClientAndController(local_48,local_50);
+      uVar9 = 1;
+    }
+    goto LAB_823f62a0;
+  }
+  if (iVar5 == 3) {
+    uVar9 = Lobby_GetPartyData();
+    iVar7 = Party_CountTeamMembers(uVar9,iVar6);
+    iVar5 = local_50[0];
+    if (iVar10 < iVar7) {
+      uVar9 = Lobby_GetPartyData();
+      iVar5 = PartyUI_GetTeamMember(uVar9,iVar5,iVar6,iVar10);
+      goto LAB_823f633c;
+    }
+  }
+  else {
+    uVar9 = Lobby_GetPartyData();
+    iVar5 = PartyUI_GetMember(uVar9,iVar10);
+LAB_823f633c:
+    if (iVar5 != 0) {
+      local_50[0] = Live_GetPortForLocalXUID(*(undefined8 *)(iVar5 + 0x148));
+      uVar9 = 1;
+      goto LAB_823f62a0;
+    }
+  }
+  uVar9 = 1;
+LAB_823f62a0:
+  pfVar2 = *(float **)(iVar4 + 0x24);
+  *pfVar2 = (float)(longlong)local_50[0];
+  pfVar2[1] = 4.2039e-45;
+  *(float **)(iVar4 + 0x24) = pfVar2 + 2;
+  return uVar9;
 }
 
 
 // 0823F6370  LUI_CoD_LuaCall_GetMemberName  (LUI/LUI_CoD_Lobby.cpp:1513)
 
-void LUI_CoD_LuaCall_GetMemberName(void)
+undefined8 LUI_CoD_LuaCall_GetMemberName(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  bool bVar1;
+  char cVar2;
+  int iVar5;
+  int iVar6;
+  int iVar7;
+  longlong lVar3;
+  char *pcVar8;
+  undefined8 uVar4;
+  ulonglong uVar9;
+  char *pcVar10;
+  char *pcVar11;
+  int iVar12;
+  int iVar13;
+  double dVar14;
+  int local_50 [2];
+  longlong local_48 [9];
+  
+  iVar5 = FUN_82c7e520();
+  if ((((((int)(*(uint *)(iVar5 + 0x24) - *(uint *)(iVar5 + 0x28) & 0xfffffff8) < 0x18) ||
+        (*(uint *)(iVar5 + 0x24) <= *(uint *)(iVar5 + 0x28))) ||
+       (iVar6 = hks_obj_isnumber(), iVar6 == 0)) ||
+      ((*(uint *)(iVar5 + 0x24) <= *(int *)(iVar5 + 0x28) + 8U ||
+       (iVar6 = hks_obj_isnumber(iVar5), iVar6 == 0)))) ||
+     ((*(uint *)(iVar5 + 0x24) <= *(int *)(iVar5 + 0x28) + 0x10U ||
+      (iVar6 = hks_obj_isnumber(iVar5), iVar6 == 0)))) {
+    luaL_error(iVar5,0xffffffff82000c0c,0xffffffff820275b8);
+  }
+  if (*(uint *)(iVar5 + 0x28) < *(uint *)(iVar5 + 0x24)) {
+    dVar14 = (double)hks_obj_tonumber(iVar5);
+    iVar6 = (int)dVar14;
+    local_48[0] = (longlong)iVar6;
+  }
+  else {
+    iVar6 = 0;
+  }
+  if (*(int *)(iVar5 + 0x28) + 8U < *(uint *)(iVar5 + 0x24)) {
+    dVar14 = (double)hks_obj_tonumber(iVar5);
+    iVar12 = (int)dVar14;
+    local_48[0] = (longlong)iVar12;
+  }
+  else {
+    iVar12 = 0;
+  }
+  if (*(int *)(iVar5 + 0x28) + 0x10U < *(uint *)(iVar5 + 0x24)) {
+    dVar14 = (double)hks_obj_tonumber(iVar5);
+    iVar13 = (int)dVar14;
+    local_48[0] = (longlong)iVar13;
+  }
+  else {
+    iVar13 = 0;
+  }
+  if ((*(int *)(iVar5 + 0x28) + 0x18U < *(uint *)(iVar5 + 0x24)) &&
+     (iVar7 = hks_obj_isnumber(iVar5), iVar7 != 0)) {
+    if (*(int *)(iVar5 + 0x28) + 0x18U < *(uint *)(iVar5 + 0x24)) {
+      dVar14 = (double)hks_obj_tonumber(iVar5);
+      local_50[0] = (int)dVar14;
+      local_48[0] = (longlong)local_50[0];
+    }
+    else {
+      local_50[0] = 0;
+    }
+  }
+  else {
+    LUI_CoD_AttemptInferLocalClientAndController(local_48,local_50);
+  }
+  pcVar11 = "";
+  lVar3 = GetLobbyMemberTypeForTeams(iVar12,iVar6,iVar13);
+  iVar7 = local_50[0];
+  uVar9 = lVar3 - 1;
+  pcVar10 = pcVar11;
+  if (3 < (uVar9 & 0xffffffff)) goto LAB_823f6670;
+  bVar1 = (int)uVar9 != 0;
+  if (lVar3 == 2 && bVar1) {
+    iVar6 = PartyUI_ShowTruePlayerInfo(0xffffffff830f3f38,local_50[0],iVar12);
+    if (iVar6 != 0) {
+      iVar6 = PartyUI_GetMember(0xffffffff830f3f38,iVar12);
+      if (iVar6 == 0) goto LAB_823f6670;
+      cVar2 = *(char *)(iVar6 + 0x48);
+      goto joined_r0x823f6588;
+    }
+LAB_823f6594:
+    pcVar8 = (char *)UI_SafeTranslateString(0xffffffff820275a4);
+  }
+  else if (uVar9 == 2 && bVar1) {
+    uVar4 = Lobby_GetPartyData();
+    iVar7 = PartyUI_ShowTruePlayerInfo(uVar4,iVar7,iVar12);
+    if (iVar7 == 0) goto LAB_823f6594;
+    if (iVar6 == 3) {
+      uVar4 = Lobby_GetPartyData();
+      iVar7 = Party_CountTeamMembers(uVar4,iVar13);
+      iVar6 = local_50[0];
+      if (iVar7 <= iVar12) goto LAB_823f6670;
+      uVar4 = Lobby_GetPartyData();
+      iVar6 = PartyUI_GetTeamMember(uVar4,iVar6,iVar13,iVar12);
+    }
+    else {
+      uVar4 = Lobby_GetPartyData();
+      iVar6 = PartyUI_GetMember(uVar4,iVar12);
+    }
+    if (iVar6 == 0) goto LAB_823f6670;
+    cVar2 = *(char *)(iVar6 + 0x48);
+joined_r0x823f6588:
+    pcVar8 = (char *)(iVar6 + 0x48);
+    if (cVar2 == '\0') goto LAB_823f6670;
+  }
+  else if (bVar1) {
+    pcVar8 = (char *)GetLobbyMemberSquadInfo(iVar6,iVar12,iVar13,local_50[0]);
+    if (pcVar8 == (char *)0x0) goto LAB_823f6670;
+  }
+  else {
+    pcVar8 = (char *)CL_GetUsernameForLocalClient(local_50[0]);
+  }
+  pcVar11 = pcVar8;
+  pcVar10 = pcVar8;
+  if (pcVar8 == (char *)0x0) {
+    iVar6 = *(int *)(iVar5 + 0x24);
+    *(undefined4 *)(iVar6 + 4) = 0;
+    *(int *)(iVar5 + 0x24) = iVar6 + 8;
+    return 1;
+  }
+LAB_823f6670:
+  do {
+    cVar2 = *pcVar10;
+    pcVar10 = pcVar10 + 1;
+  } while (cVar2 != '\0');
+  hksi_lua_pushlstring(iVar5,pcVar11,pcVar10 + (-1 - (int)pcVar11));
+  return 1;
 }
 
 
@@ -662,51 +2057,674 @@ LAB_823f695c:
 
 // 0823F69D8  LUI_CoD_LuaCall_IsMemberALocalPlayer  (LUI/LUI_CoD_Lobby.cpp:1774)
 
-void LUI_CoD_LuaCall_IsMemberALocalPlayer(void)
+undefined8 LUI_CoD_LuaCall_IsMemberALocalPlayer(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  bool bVar1;
+  uint *puVar2;
+  int iVar5;
+  int iVar6;
+  int iVar7;
+  longlong lVar3;
+  undefined8 uVar4;
+  char cVar8;
+  ulonglong uVar9;
+  int iVar10;
+  int iVar11;
+  double dVar12;
+  undefined4 local_40;
+  int local_3c;
+  longlong local_38;
+  
+  iVar5 = FUN_82c7e524();
+  if (((int)(*(uint *)(iVar5 + 0x24) - *(uint *)(iVar5 + 0x28) & 0xfffffff8) < 0x18) ||
+     (*(uint *)(iVar5 + 0x24) <= *(uint *)(iVar5 + 0x28))) {
+LAB_823f6a5c:
+    luaL_error(iVar5,0xffffffff82000c0c,0xffffffff820275b8);
+  }
+  else {
+    iVar6 = hks_obj_isnumber();
+    if (iVar6 == 0) goto LAB_823f6a5c;
+    if ((*(uint *)(iVar5 + 0x24) <= *(int *)(iVar5 + 0x28) + 8U) ||
+       (iVar6 = hks_obj_isnumber(iVar5), iVar6 == 0)) goto LAB_823f6a5c;
+    if ((*(uint *)(iVar5 + 0x24) <= *(int *)(iVar5 + 0x28) + 0x10U) ||
+       (iVar6 = hks_obj_isnumber(iVar5), iVar6 == 0)) goto LAB_823f6a5c;
+  }
+  if (*(uint *)(iVar5 + 0x28) < *(uint *)(iVar5 + 0x24)) {
+    dVar12 = (double)hks_obj_tonumber(iVar5);
+    iVar6 = (int)dVar12;
+    local_38 = (longlong)iVar6;
+  }
+  else {
+    iVar6 = 0;
+  }
+  if (*(int *)(iVar5 + 0x28) + 8U < *(uint *)(iVar5 + 0x24)) {
+    dVar12 = (double)hks_obj_tonumber(iVar5);
+    iVar10 = (int)dVar12;
+    local_38 = (longlong)iVar10;
+  }
+  else {
+    iVar10 = 0;
+  }
+  if (*(int *)(iVar5 + 0x28) + 0x10U < *(uint *)(iVar5 + 0x24)) {
+    dVar12 = (double)hks_obj_tonumber(iVar5);
+    iVar11 = (int)dVar12;
+    local_38 = (longlong)iVar11;
+  }
+  else {
+    iVar11 = 0;
+  }
+  if ((*(int *)(iVar5 + 0x28) + 0x18U < *(uint *)(iVar5 + 0x24)) &&
+     (iVar7 = hks_obj_isnumber(iVar5), iVar7 != 0)) {
+    if (*(int *)(iVar5 + 0x28) + 0x18U < *(uint *)(iVar5 + 0x24)) {
+      dVar12 = (double)hks_obj_tonumber(iVar5);
+      local_3c = (int)dVar12;
+      local_38 = (longlong)local_3c;
+      local_40 = CL_LocalClientNumFromControllerIndex();
+    }
+    else {
+      local_3c = 0;
+      local_40 = CL_LocalClientNumFromControllerIndex();
+    }
+  }
+  else {
+    LUI_CoD_AttemptInferLocalClientAndController(&local_40,&local_3c);
+  }
+  bVar1 = false;
+  lVar3 = GetLobbyMemberTypeForTeams(iVar10,iVar6,iVar11);
+  uVar9 = lVar3 - 1;
+  if ((uVar9 & 0xffffffff) < 4) {
+    bVar1 = (int)uVar9 != 0;
+    if (lVar3 == 2 && bVar1) {
+      GetPartyMemberXuid(local_40,iVar10);
+      cVar8 = Live_XUIDIsLocalPlayer();
+      bVar1 = cVar8 != '\0';
+    }
+    else {
+      if (uVar9 == 2 && bVar1) {
+        if (iVar6 != 3) {
+          GetLobbyMemberXuid(local_40,iVar10);
+          cVar8 = Live_XUIDIsLocalPlayer();
+          bVar1 = cVar8 != '\0';
+          goto LAB_823f6c3c;
+        }
+        uVar4 = Lobby_GetPartyData();
+        iVar6 = Party_CountTeamMembers(uVar4,iVar11);
+        if (iVar10 < iVar6) {
+          GetTeamMemberXuid(local_40,iVar11,iVar10);
+          cVar8 = Live_XUIDIsLocalPlayer();
+          bVar1 = cVar8 != '\0';
+          goto LAB_823f6c3c;
+        }
+      }
+      else if (!bVar1) {
+        bVar1 = true;
+        goto LAB_823f6c3c;
+      }
+      bVar1 = false;
+    }
+  }
+LAB_823f6c3c:
+  puVar2 = *(uint **)(iVar5 + 0x24);
+  puVar2[1] = 1;
+  *puVar2 = (uint)bVar1;
+  *(uint **)(iVar5 + 0x24) = puVar2 + 2;
+  return 1;
 }
 
 
 // 0823F6C70  LUI_CoD_LuaCall_IsMemberInPrivateParty  (LUI/LUI_CoD_Lobby.cpp:1854)
 
-void LUI_CoD_LuaCall_IsMemberInPrivateParty(void)
+undefined8 LUI_CoD_LuaCall_IsMemberInPrivateParty(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  uint *puVar1;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  longlong lVar2;
+  undefined8 uVar3;
+  ulonglong uVar7;
+  int iVar8;
+  int iVar9;
+  bool bVar10;
+  double dVar11;
+  undefined4 local_40;
+  int local_3c;
+  longlong local_38;
+  
+  iVar4 = FUN_82c7e524();
+  if (((((int)(*(uint *)(iVar4 + 0x24) - *(uint *)(iVar4 + 0x28) & 0xfffffff8) < 0x18) ||
+       (*(uint *)(iVar4 + 0x24) <= *(uint *)(iVar4 + 0x28))) ||
+      (iVar5 = hks_obj_isnumber(), iVar5 == 0)) ||
+     (((*(uint *)(iVar4 + 0x24) <= *(int *)(iVar4 + 0x28) + 8U ||
+       (iVar5 = hks_obj_isnumber(iVar4), iVar5 == 0)) ||
+      ((*(uint *)(iVar4 + 0x24) <= *(int *)(iVar4 + 0x28) + 0x10U ||
+       (iVar5 = hks_obj_isnumber(iVar4), iVar5 == 0)))))) {
+    luaL_error(iVar4,0xffffffff82027628);
+  }
+  if ((((int)(*(uint *)(iVar4 + 0x24) - *(uint *)(iVar4 + 0x28) & 0xfffffff8) < 0x18) ||
+      (*(uint *)(iVar4 + 0x24) <= *(uint *)(iVar4 + 0x28))) ||
+     ((iVar5 = hks_obj_isnumber(iVar4), iVar5 == 0 ||
+      ((((*(uint *)(iVar4 + 0x24) <= *(int *)(iVar4 + 0x28) + 8U ||
+         (iVar5 = hks_obj_isnumber(iVar4), iVar5 == 0)) ||
+        (*(uint *)(iVar4 + 0x24) <= *(int *)(iVar4 + 0x28) + 0x10U)) ||
+       (iVar5 = hks_obj_isnumber(iVar4), iVar5 == 0)))))) {
+    return 0;
+  }
+  if (*(uint *)(iVar4 + 0x28) < *(uint *)(iVar4 + 0x24)) {
+    dVar11 = (double)hks_obj_tonumber(iVar4);
+    iVar5 = (int)dVar11;
+    local_38 = (longlong)iVar5;
+  }
+  else {
+    iVar5 = 0;
+  }
+  if (*(int *)(iVar4 + 0x28) + 8U < *(uint *)(iVar4 + 0x24)) {
+    dVar11 = (double)hks_obj_tonumber(iVar4);
+    iVar8 = (int)dVar11;
+    local_38 = (longlong)iVar8;
+  }
+  else {
+    iVar8 = 0;
+  }
+  if (*(int *)(iVar4 + 0x28) + 0x10U < *(uint *)(iVar4 + 0x24)) {
+    dVar11 = (double)hks_obj_tonumber(iVar4);
+    iVar9 = (int)dVar11;
+    local_38 = (longlong)iVar9;
+  }
+  else {
+    iVar9 = 0;
+  }
+  if ((*(int *)(iVar4 + 0x28) + 0x18U < *(uint *)(iVar4 + 0x24)) &&
+     (iVar6 = hks_obj_isnumber(iVar4), iVar6 != 0)) {
+    if (*(int *)(iVar4 + 0x28) + 0x18U < *(uint *)(iVar4 + 0x24)) {
+      dVar11 = (double)hks_obj_tonumber(iVar4);
+      local_3c = (int)dVar11;
+      local_38 = (longlong)local_3c;
+      local_40 = CL_LocalClientNumFromControllerIndex();
+    }
+    else {
+      local_3c = 0;
+      local_40 = CL_LocalClientNumFromControllerIndex();
+    }
+  }
+  else {
+    LUI_CoD_AttemptInferLocalClientAndController(&local_40,&local_3c);
+  }
+  bVar10 = false;
+  lVar2 = GetLobbyMemberTypeForTeams(iVar8,iVar5,iVar9);
+  uVar7 = lVar2 - 1;
+  if (3 < (uVar7 & 0xffffffff)) goto LAB_823f6f24;
+  if ((int)uVar7 != 0) {
+    if (lVar2 == 2) {
+      bVar10 = true;
+      goto LAB_823f6f24;
+    }
+    if (uVar7 == 2) {
+      if (iVar5 != 3) {
+        GetLobbyMemberXuid(local_40,iVar8);
+        lVar2 = Party_IsPlayerInPrivateParty();
+        bVar10 = lVar2 != 0;
+        goto LAB_823f6f24;
+      }
+      uVar3 = Lobby_GetPartyData();
+      iVar5 = Party_CountTeamMembers(uVar3,iVar9);
+      if (iVar8 < iVar5) {
+        GetTeamMemberXuid(local_40,iVar9,iVar8);
+        lVar2 = Party_IsPlayerInPrivateParty();
+        bVar10 = lVar2 != 0;
+        goto LAB_823f6f24;
+      }
+    }
+  }
+  bVar10 = false;
+LAB_823f6f24:
+  puVar1 = *(uint **)(iVar4 + 0x24);
+  puVar1[1] = 1;
+  *puVar1 = (uint)bVar10;
+  *(uint **)(iVar4 + 0x24) = puVar1 + 2;
+  return 1;
 }
 
 
 // 0823F6F60  LUI_CoD_LuaCall_ShowMemberPrivatePartyHostIcon  (LUI/LUI_CoD_Lobby.cpp:1934)
 
-void LUI_CoD_LuaCall_ShowMemberPrivatePartyHostIcon(void)
+undefined8 LUI_CoD_LuaCall_ShowMemberPrivatePartyHostIcon(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  uint *puVar1;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  longlong lVar2;
+  int iVar7;
+  undefined8 uVar3;
+  ulonglong uVar8;
+  int iVar9;
+  int iVar10;
+  bool bVar11;
+  double dVar12;
+  int local_40 [2];
+  longlong local_38 [7];
+  
+  iVar4 = FUN_82c7e524();
+  if ((((((int)(*(uint *)(iVar4 + 0x24) - *(uint *)(iVar4 + 0x28) & 0xfffffff8) < 0x18) ||
+        (*(uint *)(iVar4 + 0x24) <= *(uint *)(iVar4 + 0x28))) ||
+       (iVar5 = hks_obj_isnumber(), iVar5 == 0)) ||
+      ((*(uint *)(iVar4 + 0x24) <= *(int *)(iVar4 + 0x28) + 8U ||
+       (iVar5 = hks_obj_isnumber(iVar4), iVar5 == 0)))) ||
+     ((*(uint *)(iVar4 + 0x24) <= *(int *)(iVar4 + 0x28) + 0x10U ||
+      (iVar5 = hks_obj_isnumber(iVar4), iVar5 == 0)))) {
+    luaL_error(iVar4,0xffffffff82027680);
+  }
+  if (((((int)(*(uint *)(iVar4 + 0x24) - *(uint *)(iVar4 + 0x28) & 0xfffffff8) < 0x18) ||
+       (*(uint *)(iVar4 + 0x24) <= *(uint *)(iVar4 + 0x28))) ||
+      ((iVar5 = hks_obj_isnumber(iVar4), iVar5 == 0 ||
+       (((*(uint *)(iVar4 + 0x24) <= *(int *)(iVar4 + 0x28) + 8U ||
+         (iVar5 = hks_obj_isnumber(iVar4), iVar5 == 0)) ||
+        (*(uint *)(iVar4 + 0x24) <= *(int *)(iVar4 + 0x28) + 0x10U)))))) ||
+     (iVar5 = hks_obj_isnumber(iVar4), iVar5 == 0)) {
+    return 0;
+  }
+  if (*(uint *)(iVar4 + 0x28) < *(uint *)(iVar4 + 0x24)) {
+    dVar12 = (double)hks_obj_tonumber(iVar4);
+    iVar5 = (int)dVar12;
+    local_38[0] = (longlong)iVar5;
+  }
+  else {
+    iVar5 = 0;
+  }
+  if (*(int *)(iVar4 + 0x28) + 8U < *(uint *)(iVar4 + 0x24)) {
+    dVar12 = (double)hks_obj_tonumber(iVar4);
+    iVar9 = (int)dVar12;
+    local_38[0] = (longlong)iVar9;
+  }
+  else {
+    iVar9 = 0;
+  }
+  if (*(int *)(iVar4 + 0x28) + 0x10U < *(uint *)(iVar4 + 0x24)) {
+    dVar12 = (double)hks_obj_tonumber(iVar4);
+    iVar10 = (int)dVar12;
+    local_38[0] = (longlong)iVar10;
+  }
+  else {
+    iVar10 = 0;
+  }
+  if ((*(int *)(iVar4 + 0x28) + 0x18U < *(uint *)(iVar4 + 0x24)) &&
+     (iVar6 = hks_obj_isnumber(iVar4), iVar6 != 0)) {
+    if (*(int *)(iVar4 + 0x28) + 0x18U < *(uint *)(iVar4 + 0x24)) {
+      dVar12 = (double)hks_obj_tonumber(iVar4);
+      local_40[0] = (int)dVar12;
+      local_38[0] = (longlong)local_40[0];
+    }
+    else {
+      local_40[0] = 0;
+    }
+  }
+  else {
+    LUI_CoD_AttemptInferLocalClientAndController(local_38,local_40);
+  }
+  bVar11 = false;
+  lVar2 = GetLobbyMemberTypeForTeams(iVar9,iVar5,iVar10);
+  uVar8 = lVar2 - 1;
+  if (3 < (uVar8 & 0xffffffff)) goto LAB_823f7254;
+  bVar11 = (int)uVar8 != 0;
+  if (lVar2 == 2 && bVar11) {
+LAB_823f719c:
+    iVar5 = Party_CountUIVisibleMembers(0xffffffff830f3f38);
+    if ((iVar5 != 0) && (iVar5 = Party_CountUIVisibleMembers(0xffffffff830f3f38), iVar9 < iVar5)) {
+      lVar2 = PartyUI_ShowMemberPrivatePartyHostIcon(0xffffffff830f3f38,local_40[0],iVar9);
+      bVar11 = lVar2 != 0;
+      goto LAB_823f7254;
+    }
+  }
+  else if (uVar8 == 2 && bVar11) {
+    Lobby_GetPartyData();
+    iVar7 = Party_CountUIVisibleMembers();
+    iVar6 = local_40[0];
+    if (iVar7 != 0) {
+      if (iVar5 != 3) {
+        uVar3 = Lobby_GetPartyData();
+        lVar2 = PartyUI_ShowMemberPrivatePartyHostIcon(uVar3,iVar6,iVar9);
+        bVar11 = lVar2 != 0;
+        goto LAB_823f7254;
+      }
+      uVar3 = Lobby_GetPartyData();
+      iVar6 = Party_CountTeamMembers(uVar3,iVar10);
+      iVar5 = local_40[0];
+      if (iVar9 < iVar6) {
+        uVar3 = Lobby_GetPartyData();
+        lVar2 = PartyUI_ShowTeamMemberPrivatePartyHostIcon(uVar3,iVar5,iVar10,iVar9);
+        bVar11 = lVar2 != 0;
+        goto LAB_823f7254;
+      }
+    }
+  }
+  else if (!bVar11) goto LAB_823f719c;
+  bVar11 = false;
+LAB_823f7254:
+  puVar1 = *(uint **)(iVar4 + 0x24);
+  puVar1[1] = 1;
+  *puVar1 = (uint)bVar11;
+  *(uint **)(iVar4 + 0x24) = puVar1 + 2;
+  return 1;
 }
 
 
 // 0823F7290  LUI_CoD_LuaCall_ShowMemberInfo  (LUI/LUI_CoD_Lobby.cpp:2022)
 
-void LUI_CoD_LuaCall_ShowMemberInfo(void)
+undefined8 LUI_CoD_LuaCall_ShowMemberInfo(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  uint *puVar1;
+  byte bVar2;
+  int iVar5;
+  int iVar6;
+  int iVar7;
+  longlong lVar3;
+  undefined8 uVar4;
+  int iVar8;
+  ulonglong uVar9;
+  int iVar10;
+  double dVar11;
+  int local_40 [2];
+  longlong local_38 [7];
+  
+  iVar5 = FUN_82c7e524();
+  if (((((int)(*(uint *)(iVar5 + 0x24) - *(uint *)(iVar5 + 0x28) & 0xfffffff8) < 0x18) ||
+       (*(uint *)(iVar5 + 0x24) <= *(uint *)(iVar5 + 0x28))) ||
+      (iVar6 = hks_obj_isnumber(), iVar6 == 0)) ||
+     (((*(uint *)(iVar5 + 0x24) <= *(int *)(iVar5 + 0x28) + 8U ||
+       (iVar6 = hks_obj_isnumber(iVar5), iVar6 == 0)) ||
+      ((*(uint *)(iVar5 + 0x24) <= *(int *)(iVar5 + 0x28) + 0x10U ||
+       (iVar6 = hks_obj_isnumber(iVar5), iVar6 == 0)))))) {
+    luaL_error(iVar5,0xffffffff820276e0);
+  }
+  if ((((int)(*(uint *)(iVar5 + 0x24) - *(uint *)(iVar5 + 0x28) & 0xfffffff8) < 0x18) ||
+      (*(uint *)(iVar5 + 0x24) <= *(uint *)(iVar5 + 0x28))) ||
+     ((iVar6 = hks_obj_isnumber(iVar5), iVar6 == 0 ||
+      ((((*(uint *)(iVar5 + 0x24) <= *(int *)(iVar5 + 0x28) + 8U ||
+         (iVar6 = hks_obj_isnumber(iVar5), iVar6 == 0)) ||
+        (*(uint *)(iVar5 + 0x24) <= *(int *)(iVar5 + 0x28) + 0x10U)) ||
+       (iVar6 = hks_obj_isnumber(iVar5), iVar6 == 0)))))) {
+    return 0;
+  }
+  if (*(uint *)(iVar5 + 0x28) < *(uint *)(iVar5 + 0x24)) {
+    dVar11 = (double)hks_obj_tonumber(iVar5);
+    iVar6 = (int)dVar11;
+    local_38[0] = (longlong)iVar6;
+  }
+  else {
+    iVar6 = 0;
+  }
+  if (*(int *)(iVar5 + 0x28) + 8U < *(uint *)(iVar5 + 0x24)) {
+    dVar11 = (double)hks_obj_tonumber(iVar5);
+    iVar10 = (int)dVar11;
+    local_38[0] = (longlong)iVar10;
+  }
+  else {
+    iVar10 = 0;
+  }
+  if (*(int *)(iVar5 + 0x28) + 0x10U < *(uint *)(iVar5 + 0x24)) {
+    dVar11 = (double)hks_obj_tonumber(iVar5);
+    iVar8 = (int)dVar11;
+    local_38[0] = (longlong)iVar8;
+  }
+  else {
+    iVar8 = 0;
+  }
+  if ((*(int *)(iVar5 + 0x28) + 0x18U < *(uint *)(iVar5 + 0x24)) &&
+     (iVar7 = hks_obj_isnumber(iVar5), iVar7 != 0)) {
+    if (*(int *)(iVar5 + 0x28) + 0x18U < *(uint *)(iVar5 + 0x24)) {
+      dVar11 = (double)hks_obj_tonumber(iVar5);
+      local_40[0] = (int)dVar11;
+      local_38[0] = (longlong)local_40[0];
+    }
+    else {
+      local_40[0] = 0;
+    }
+  }
+  else {
+    LUI_CoD_AttemptInferLocalClientAndController(local_38,local_40);
+  }
+  bVar2 = 0;
+  lVar3 = GetLobbyMemberTypeForTeams(iVar10,iVar6,iVar8);
+  uVar9 = lVar3 - 1;
+  if (3 < (uVar9 & 0xffffffff)) goto LAB_823f7554;
+  if ((int)uVar9 != 0) {
+    if (lVar3 == 2) {
+      uVar4 = 0xffffffff830f3f38;
+      iVar8 = Party_CountUIVisibleMembers(0xffffffff830f3f38);
+      iVar6 = local_40[0];
+      if (iVar8 <= iVar10) goto LAB_823f7554;
+LAB_823f7540:
+      iVar6 = PartyUI_ShowTruePlayerInfo(uVar4,iVar6,iVar10);
+      if (iVar6 == 0) goto LAB_823f7554;
+    }
+    else if (uVar9 == 2) {
+      Lobby_GetPartyData();
+      iVar7 = Party_CountUIVisibleMembers();
+      if (iVar7 == 0) goto LAB_823f7554;
+      if (iVar6 != 3) {
+        Lobby_GetPartyData();
+        iVar8 = Party_CountUIVisibleMembers();
+        iVar6 = local_40[0];
+        if (iVar8 <= iVar10) goto LAB_823f7554;
+        uVar4 = Lobby_GetPartyData();
+        goto LAB_823f7540;
+      }
+      uVar4 = Lobby_GetPartyData();
+      iVar6 = Party_CountTeamMembers(uVar4,iVar8);
+      if (iVar6 <= iVar10) goto LAB_823f7554;
+    }
+  }
+  bVar2 = 1;
+LAB_823f7554:
+  puVar1 = *(uint **)(iVar5 + 0x24);
+  puVar1[1] = 1;
+  *puVar1 = (uint)bVar2;
+  *(uint **)(iVar5 + 0x24) = puVar1 + 2;
+  return 1;
 }
 
 
 // 0823F7590  LUI_CoD_LuaCall_GetMemberPartModelName  (LUI/LUI_CoD_Lobby.cpp:2110)
 
-void LUI_CoD_LuaCall_GetMemberPartModelName(void)
+undefined8 LUI_CoD_LuaCall_GetMemberPartModelName(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  bool bVar1;
+  char cVar2;
+  int iVar5;
+  int iVar6;
+  int iVar7;
+  longlong lVar3;
+  undefined2 uVar9;
+  int iVar8;
+  undefined8 uVar4;
+  char *pcVar10;
+  ulonglong uVar11;
+  char *pcVar12;
+  int iVar13;
+  int iVar14;
+  int iVar15;
+  double dVar16;
+  int local_90 [2];
+  longlong local_88;
+  char local_80 [128];
+  
+  iVar5 = FUN_82c7e520();
+  if (((((((int)(*(uint *)(iVar5 + 0x24) - *(uint *)(iVar5 + 0x28) & 0xfffffff8) < 0x20) ||
+         (*(uint *)(iVar5 + 0x24) <= *(uint *)(iVar5 + 0x28))) ||
+        (iVar6 = hks_obj_isnumber(), iVar6 == 0)) ||
+       ((*(uint *)(iVar5 + 0x24) <= *(int *)(iVar5 + 0x28) + 8U ||
+        (iVar6 = hks_obj_isnumber(iVar5), iVar6 == 0)))) ||
+      ((*(uint *)(iVar5 + 0x24) <= *(int *)(iVar5 + 0x28) + 0x10U ||
+       ((iVar6 = hks_obj_isnumber(iVar5), iVar6 == 0 ||
+        (*(uint *)(iVar5 + 0x24) <= *(int *)(iVar5 + 0x28) + 0x18U)))))) ||
+     (iVar6 = hks_obj_isnumber(iVar5), iVar6 == 0)) {
+    luaL_error(iVar5,0xffffffff82027780);
+  }
+  if ((int)(*(uint *)(iVar5 + 0x24) - *(uint *)(iVar5 + 0x28) & 0xfffffff8) < 0x20) {
+    return 0;
+  }
+  if (*(uint *)(iVar5 + 0x24) <= *(uint *)(iVar5 + 0x28)) {
+    return 0;
+  }
+  iVar6 = hks_obj_isnumber(iVar5);
+  if (iVar6 == 0) {
+    return 0;
+  }
+  if (*(uint *)(iVar5 + 0x24) <= *(int *)(iVar5 + 0x28) + 8U) {
+    return 0;
+  }
+  iVar6 = hks_obj_isnumber(iVar5);
+  if (iVar6 == 0) {
+    return 0;
+  }
+  if (*(uint *)(iVar5 + 0x24) <= *(int *)(iVar5 + 0x28) + 0x10U) {
+    return 0;
+  }
+  iVar6 = hks_obj_isnumber(iVar5);
+  if (iVar6 == 0) {
+    return 0;
+  }
+  if (*(uint *)(iVar5 + 0x24) <= *(int *)(iVar5 + 0x28) + 0x18U) {
+    return 0;
+  }
+  iVar6 = hks_obj_isnumber(iVar5);
+  if (iVar6 == 0) {
+    return 0;
+  }
+  if (*(uint *)(iVar5 + 0x28) < *(uint *)(iVar5 + 0x24)) {
+    dVar16 = (double)hks_obj_tonumber(iVar5);
+    iVar6 = (int)dVar16;
+    local_88 = (longlong)iVar6;
+  }
+  else {
+    iVar6 = 0;
+  }
+  if (*(int *)(iVar5 + 0x28) + 8U < *(uint *)(iVar5 + 0x24)) {
+    dVar16 = (double)hks_obj_tonumber(iVar5);
+    iVar15 = (int)dVar16;
+    local_88 = (longlong)iVar15;
+  }
+  else {
+    iVar15 = 0;
+  }
+  if (*(int *)(iVar5 + 0x28) + 0x10U < *(uint *)(iVar5 + 0x24)) {
+    dVar16 = (double)hks_obj_tonumber(iVar5);
+    iVar14 = (int)dVar16;
+    local_88 = (longlong)iVar14;
+  }
+  else {
+    iVar14 = 0;
+  }
+  if (*(int *)(iVar5 + 0x28) + 0x18U < *(uint *)(iVar5 + 0x24)) {
+    dVar16 = (double)hks_obj_tonumber(iVar5);
+    iVar13 = (int)dVar16;
+    local_88 = (longlong)iVar13;
+  }
+  else {
+    iVar13 = 0;
+  }
+  if ((*(int *)(iVar5 + 0x28) + 0x20U < *(uint *)(iVar5 + 0x24)) &&
+     (iVar7 = hks_obj_isnumber(iVar5), iVar7 != 0)) {
+    if (*(int *)(iVar5 + 0x28) + 0x20U < *(uint *)(iVar5 + 0x24)) {
+      dVar16 = (double)hks_obj_tonumber(iVar5);
+      local_90[0] = (int)dVar16;
+      local_88 = (longlong)local_90[0];
+    }
+    else {
+      local_90[0] = 0;
+    }
+  }
+  else {
+    LUI_CoD_AttemptInferLocalClientAndController(&local_88,local_90);
+  }
+  uVar9 = 0;
+  lVar3 = GetLobbyMemberTypeForTeams(iVar15,iVar6,iVar14);
+  uVar11 = lVar3 - 1;
+  if (3 < (uVar11 & 0xffffffff)) goto LAB_823f79b4;
+  bVar1 = (int)uVar11 != 0;
+  if (lVar3 != 2 || !bVar1) {
+    if (uVar11 == 2 && bVar1) {
+      Lobby_GetPartyData();
+      iVar7 = Party_CountUIVisibleMembers();
+      if (iVar7 != 0) {
+        Lobby_GetPartyData();
+        iVar8 = Party_CountUIVisibleMembers();
+        iVar7 = local_90[0];
+        if (iVar15 < iVar8) {
+          if (iVar6 == 3) {
+            uVar4 = Lobby_GetPartyData();
+            iVar7 = Party_CountTeamMembers(uVar4,iVar14);
+            iVar6 = local_90[0];
+            if (iVar15 < iVar7) {
+              uVar4 = Lobby_GetPartyData();
+              uVar9 = PartyUI_TeamMemberCustomizationIndex(uVar4,iVar6,iVar14,iVar15,iVar13);
+            }
+          }
+          else {
+            uVar4 = Lobby_GetPartyData();
+            uVar9 = PartyUI_MemberCustomizationIndex(uVar4,iVar7,iVar15,iVar13);
+          }
+        }
+      }
+      goto LAB_823f79b4;
+    }
+    if (bVar1) {
+      iVar6 = GetLobbyMemberSquadInfo(iVar6,iVar15,iVar14,local_90[0]);
+      if (iVar6 != 0) {
+        if (iVar13 == 0) {
+          BG_Customization_GetCompleteHeadModelName
+                    (*(undefined2 *)(iVar6 + 0x1c),*(undefined2 *)(iVar6 + 0x1e),local_80,0x40);
+          pcVar12 = local_80;
+          do {
+            cVar2 = *pcVar12;
+            pcVar12 = pcVar12 + 1;
+          } while (cVar2 != '\0');
+          hksi_lua_pushlstring(iVar5,local_80,pcVar12 + (-1 - (int)local_80));
+          return 1;
+        }
+        if (iVar13 == 1) {
+          uVar9 = *(undefined2 *)(iVar6 + 0x20);
+        }
+        else {
+          MyAssertHandler(0xffffffff820270d8,0x88f,0,0xffffffff82027728);
+        }
+      }
+      goto LAB_823f79b4;
+    }
+  }
+  iVar6 = Party_CountUIVisibleMembers(0xffffffff830f3f38);
+  if ((iVar6 != 0) && (iVar6 = Party_CountUIVisibleMembers(0xffffffff830f3f38), iVar15 < iVar6)) {
+    uVar9 = PartyUI_MemberCustomizationIndex(0xffffffff830f3f38,local_90[0],iVar15,iVar13);
+  }
+LAB_823f79b4:
+  local_80[0] = '\0';
+  iVar6 = BG_Customization_IsEnabled();
+  if (iVar6 != 0) {
+    Party_GetMapName();
+    BG_Customization_InitCamoVariations();
+    BG_Customization_GetModelName(iVar13,uVar9,iVar14 == 1,local_80,0x40);
+  }
+  if (local_80[0] == '\0') {
+    pcVar12 = (char *)0x0;
+    pcVar10 = "";
+  }
+  else {
+    pcVar12 = local_80;
+    do {
+      cVar2 = *pcVar12;
+      pcVar12 = pcVar12 + 1;
+    } while (cVar2 != '\0');
+    pcVar10 = local_80;
+    pcVar12 = pcVar12 + (-1 - (int)local_80);
+  }
+  hksi_lua_pushlstring(iVar5,pcVar10,pcVar12);
+  return 1;
 }
 
 
@@ -743,11 +2761,114 @@ undefined8 LUI_CoD_LuaCall_GetHostName(undefined8 param_1)
 
 // 0823F7AE8  LUI_CoD_LuaCall_IsInClan  (LUI/LUI_CoD_Lobby.cpp:2254)
 
-void LUI_CoD_LuaCall_IsInClan(void)
+undefined8 LUI_CoD_LuaCall_IsInClan(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  uint *puVar1;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  undefined8 uVar2;
+  ulonglong uVar6;
+  int iVar7;
+  int iVar8;
+  double dVar9;
+  int local_40 [2];
+  longlong local_38 [7];
+  
+  iVar3 = FUN_82c7e524();
+  uVar6 = 0;
+  if (((int)(*(uint *)(iVar3 + 0x24) - *(uint *)(iVar3 + 0x28) & 0xfffffff8) < 0x10) ||
+     (*(uint *)(iVar3 + 0x24) <= *(uint *)(iVar3 + 0x28))) {
+LAB_823f7b4c:
+    luaL_error(iVar3,0xffffffff82000c0c,0xffffffff82027550);
+  }
+  else {
+    iVar4 = hks_obj_isnumber();
+    if (iVar4 == 0) goto LAB_823f7b4c;
+    if ((*(uint *)(iVar3 + 0x24) <= *(int *)(iVar3 + 0x28) + 8U) ||
+       (iVar4 = hks_obj_isnumber(iVar3), iVar4 == 0)) goto LAB_823f7b4c;
+  }
+  if (*(uint *)(iVar3 + 0x28) < *(uint *)(iVar3 + 0x24)) {
+    dVar9 = (double)hks_obj_tonumber(iVar3);
+    iVar4 = (int)dVar9;
+    local_38[0] = (longlong)iVar4;
+  }
+  else {
+    iVar4 = 0;
+  }
+  if (*(int *)(iVar3 + 0x28) + 8U < *(uint *)(iVar3 + 0x24)) {
+    dVar9 = (double)hks_obj_tonumber(iVar3);
+    iVar7 = (int)dVar9;
+    local_38[0] = (longlong)iVar7;
+  }
+  else {
+    iVar7 = 0;
+  }
+  if (*(int *)(iVar3 + 0x28) + 0x10U < *(uint *)(iVar3 + 0x24)) {
+    dVar9 = (double)hks_obj_tonumber(iVar3);
+    iVar8 = (int)dVar9;
+    local_38[0] = (longlong)iVar8;
+  }
+  else {
+    iVar8 = 0;
+  }
+  if ((*(int *)(iVar3 + 0x28) + 0x18U < *(uint *)(iVar3 + 0x24)) &&
+     (iVar5 = hks_obj_isnumber(iVar3), iVar5 != 0)) {
+    if (*(int *)(iVar3 + 0x28) + 0x18U < *(uint *)(iVar3 + 0x24)) {
+      dVar9 = (double)hks_obj_tonumber(iVar3);
+      local_40[0] = (int)dVar9;
+      local_38[0] = (longlong)local_40[0];
+    }
+    else {
+      local_40[0] = 0;
+    }
+  }
+  else {
+    LUI_CoD_AttemptInferLocalClientAndController(local_38,local_40);
+  }
+  iVar5 = GetLobbyMemberTypeForTeams(iVar7,iVar4,iVar8);
+  if (iVar5 == 1) {
+    uVar6 = GamerProfile_GetEliteClanLevel(local_40[0]);
+    uVar6 = (-uVar6 & ~uVar6 & 0xffffffff) >> 0x1f;
+    goto LAB_823f7d38;
+  }
+  if (iVar5 == 2) {
+    iVar4 = PartyUI_GetMember(0xffffffff830f3f38,iVar7);
+    if (iVar4 != 0) {
+      uVar6 = (-(ulonglong)*(uint *)(iVar4 + 0x7c) & ~(ulonglong)*(uint *)(iVar4 + 0x7c) &
+              0xffffffff) >> 0x1f;
+      goto LAB_823f7d38;
+    }
+  }
+  else {
+    if (iVar5 != 3) goto LAB_823f7d38;
+    if (iVar4 == 3) {
+      uVar2 = Lobby_GetPartyData();
+      iVar5 = Party_CountTeamMembers(uVar2,iVar8);
+      iVar4 = local_40[0];
+      if (iVar5 <= iVar7) goto LAB_823f7d18;
+      uVar2 = Lobby_GetPartyData();
+      iVar4 = PartyUI_GetTeamMember(uVar2,iVar4,iVar8,iVar7);
+    }
+    else {
+      uVar2 = Lobby_GetPartyData();
+      iVar4 = PartyUI_GetMember(uVar2,iVar7);
+    }
+    if (iVar4 != 0) {
+      uVar6 = (-(ulonglong)*(uint *)(iVar4 + 0x7c) & ~(ulonglong)*(uint *)(iVar4 + 0x7c) &
+              0xffffffff) >> 0x1f;
+      goto LAB_823f7d38;
+    }
+  }
+LAB_823f7d18:
+  uVar6 = 0;
+LAB_823f7d38:
+  puVar1 = *(uint **)(iVar3 + 0x24);
+  puVar1[1] = 1;
+  *puVar1 = (uint)(uVar6 != 0);
+  *(uint **)(iVar3 + 0x24) = puVar1 + 2;
+  return 1;
 }
 
 
@@ -906,11 +3027,135 @@ LAB_823f8044:
 
 // 0823F80F0  LUI_CoD_LuaCall_GetMemberPatch  (LUI/LUI_CoD_Lobby.cpp:2467)
 
-void LUI_CoD_LuaCall_GetMemberPatch(void)
+undefined8 LUI_CoD_LuaCall_GetMemberPatch(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  bool bVar1;
+  float *pfVar2;
+  int iVar5;
+  int iVar6;
+  int iVar7;
+  longlong lVar3;
+  undefined8 uVar4;
+  ulonglong uVar8;
+  int iVar9;
+  int iVar10;
+  double dVar11;
+  int local_40 [2];
+  longlong local_38 [7];
+  
+  iVar5 = FUN_82c7e528();
+  if (((((int)(*(uint *)(iVar5 + 0x24) - *(uint *)(iVar5 + 0x28) & 0xfffffff8) < 0x18) ||
+       (*(uint *)(iVar5 + 0x24) <= *(uint *)(iVar5 + 0x28))) ||
+      (iVar6 = hks_obj_isnumber(), iVar6 == 0)) ||
+     (((*(uint *)(iVar5 + 0x24) <= *(int *)(iVar5 + 0x28) + 8U ||
+       (iVar6 = hks_obj_isnumber(iVar5), iVar6 == 0)) ||
+      ((*(uint *)(iVar5 + 0x24) <= *(int *)(iVar5 + 0x28) + 0x10U ||
+       (iVar6 = hks_obj_isnumber(iVar5), iVar6 == 0)))))) {
+    luaL_error(iVar5,0xffffffff820277d8);
+  }
+  if (((0x17 < (int)(*(uint *)(iVar5 + 0x24) - *(uint *)(iVar5 + 0x28) & 0xfffffff8)) &&
+      (*(uint *)(iVar5 + 0x28) < *(uint *)(iVar5 + 0x24))) &&
+     ((iVar6 = hks_obj_isnumber(iVar5), iVar6 != 0 &&
+      ((((*(int *)(iVar5 + 0x28) + 8U < *(uint *)(iVar5 + 0x24) &&
+         (iVar6 = hks_obj_isnumber(iVar5), iVar6 != 0)) &&
+        (*(int *)(iVar5 + 0x28) + 0x10U < *(uint *)(iVar5 + 0x24))) &&
+       (iVar6 = hks_obj_isnumber(iVar5), iVar6 != 0)))))) {
+    if (*(uint *)(iVar5 + 0x28) < *(uint *)(iVar5 + 0x24)) {
+      dVar11 = (double)hks_obj_tonumber(iVar5);
+      iVar6 = (int)dVar11;
+      local_38[0] = (longlong)iVar6;
+    }
+    else {
+      iVar6 = 0;
+    }
+    if (*(int *)(iVar5 + 0x28) + 8U < *(uint *)(iVar5 + 0x24)) {
+      dVar11 = (double)hks_obj_tonumber(iVar5);
+      iVar9 = (int)dVar11;
+      local_38[0] = (longlong)iVar9;
+    }
+    else {
+      iVar9 = 0;
+    }
+    if (*(int *)(iVar5 + 0x28) + 0x10U < *(uint *)(iVar5 + 0x24)) {
+      dVar11 = (double)hks_obj_tonumber(iVar5);
+      iVar10 = (int)dVar11;
+      local_38[0] = (longlong)iVar10;
+    }
+    else {
+      iVar10 = 0;
+    }
+    if ((*(int *)(iVar5 + 0x28) + 0x18U < *(uint *)(iVar5 + 0x24)) &&
+       (iVar7 = hks_obj_isnumber(iVar5), iVar7 != 0)) {
+      if (*(int *)(iVar5 + 0x28) + 0x18U < *(uint *)(iVar5 + 0x24)) {
+        dVar11 = (double)hks_obj_tonumber(iVar5);
+        local_40[0] = (int)dVar11;
+        local_38[0] = (longlong)local_40[0];
+      }
+      else {
+        local_40[0] = 0;
+      }
+    }
+    else {
+      LUI_CoD_AttemptInferLocalClientAndController(local_38,local_40);
+    }
+    lVar3 = GetLobbyMemberTypeForTeams(iVar9,iVar6,iVar10);
+    uVar8 = lVar3 - 1;
+    if ((uVar8 & 0xffffffff) < 4) {
+      bVar1 = (int)uVar8 != 0;
+      if (lVar3 == 2 && bVar1) {
+        iVar6 = PartyUI_GetMember(0xffffffff830f3f38,iVar9);
+        pfVar2 = *(float **)(iVar5 + 0x24);
+        iVar6 = *(int *)(iVar6 + 0x24);
+        pfVar2[1] = 4.2039e-45;
+        *pfVar2 = (float)(longlong)iVar6;
+        *(float **)(iVar5 + 0x24) = pfVar2 + 2;
+        return 1;
+      }
+      if (uVar8 == 2 && bVar1) {
+        if (iVar6 == 3) {
+          uVar4 = Lobby_GetPartyData();
+          iVar7 = Party_CountTeamMembers(uVar4,iVar10);
+          iVar6 = local_40[0];
+          if (iVar7 <= iVar9) {
+            return 0;
+          }
+          uVar4 = Lobby_GetPartyData();
+          iVar6 = PartyUI_GetTeamMember(uVar4,iVar6,iVar10,iVar9);
+        }
+        else {
+          uVar4 = Lobby_GetPartyData();
+          iVar6 = PartyUI_GetMember(uVar4,iVar9);
+        }
+        if (iVar6 != 0) {
+          pfVar2 = *(float **)(iVar5 + 0x24);
+          *pfVar2 = (float)(longlong)*(int *)(iVar6 + 0x24);
+          pfVar2[1] = 4.2039e-45;
+          *(float **)(iVar5 + 0x24) = pfVar2 + 2;
+          return 1;
+        }
+      }
+      else {
+        if (!bVar1) {
+          iVar6 = Live_GetPlayerCardPatchHandle(local_40[0]);
+          pfVar2 = *(float **)(iVar5 + 0x24);
+          *pfVar2 = (float)(longlong)iVar6;
+          pfVar2[1] = 4.2039e-45;
+          *(float **)(iVar5 + 0x24) = pfVar2 + 2;
+          return 1;
+        }
+        iVar6 = GetLobbyMemberSquadInfo(iVar6,iVar9,iVar10,local_40[0]);
+        if (iVar6 != 0) {
+          pfVar2 = *(float **)(iVar5 + 0x24);
+          *pfVar2 = (float)(longlong)*(short *)(iVar6 + 0x22);
+          pfVar2[1] = 4.2039e-45;
+          *(float **)(iVar5 + 0x24) = pfVar2 + 2;
+          return 1;
+        }
+      }
+    }
+  }
+  return 0;
 }
 
 
@@ -931,61 +3176,730 @@ undefined8 LUI_CoD_LuaCall_GetMemberPatchbacking(int param_1)
 
 // 0823F84D0  LUI_CoD_LuaCall_GetMemberBackground  (LUI/LUI_CoD_Lobby.cpp:2550)
 
-void LUI_CoD_LuaCall_GetMemberBackground(void)
+undefined8 LUI_CoD_LuaCall_GetMemberBackground(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  bool bVar1;
+  float *pfVar2;
+  int iVar5;
+  int iVar6;
+  int iVar7;
+  longlong lVar3;
+  undefined8 uVar4;
+  ulonglong uVar8;
+  int iVar9;
+  int iVar10;
+  double dVar11;
+  int local_40 [2];
+  longlong local_38 [7];
+  
+  iVar5 = FUN_82c7e528();
+  if (((((int)(*(uint *)(iVar5 + 0x24) - *(uint *)(iVar5 + 0x28) & 0xfffffff8) < 0x18) ||
+       (*(uint *)(iVar5 + 0x24) <= *(uint *)(iVar5 + 0x28))) ||
+      (iVar6 = hks_obj_isnumber(), iVar6 == 0)) ||
+     (((*(uint *)(iVar5 + 0x24) <= *(int *)(iVar5 + 0x28) + 8U ||
+       (iVar6 = hks_obj_isnumber(iVar5), iVar6 == 0)) ||
+      ((*(uint *)(iVar5 + 0x24) <= *(int *)(iVar5 + 0x28) + 0x10U ||
+       (iVar6 = hks_obj_isnumber(iVar5), iVar6 == 0)))))) {
+    luaL_error(iVar5,0xffffffff82027838);
+  }
+  if (((0x17 < (int)(*(uint *)(iVar5 + 0x24) - *(uint *)(iVar5 + 0x28) & 0xfffffff8)) &&
+      (*(uint *)(iVar5 + 0x28) < *(uint *)(iVar5 + 0x24))) &&
+     ((iVar6 = hks_obj_isnumber(iVar5), iVar6 != 0 &&
+      ((((*(int *)(iVar5 + 0x28) + 8U < *(uint *)(iVar5 + 0x24) &&
+         (iVar6 = hks_obj_isnumber(iVar5), iVar6 != 0)) &&
+        (*(int *)(iVar5 + 0x28) + 0x10U < *(uint *)(iVar5 + 0x24))) &&
+       (iVar6 = hks_obj_isnumber(iVar5), iVar6 != 0)))))) {
+    if (*(uint *)(iVar5 + 0x28) < *(uint *)(iVar5 + 0x24)) {
+      dVar11 = (double)hks_obj_tonumber(iVar5);
+      iVar6 = (int)dVar11;
+      local_38[0] = (longlong)iVar6;
+    }
+    else {
+      iVar6 = 0;
+    }
+    if (*(int *)(iVar5 + 0x28) + 8U < *(uint *)(iVar5 + 0x24)) {
+      dVar11 = (double)hks_obj_tonumber(iVar5);
+      iVar9 = (int)dVar11;
+      local_38[0] = (longlong)iVar9;
+    }
+    else {
+      iVar9 = 0;
+    }
+    if (*(int *)(iVar5 + 0x28) + 0x10U < *(uint *)(iVar5 + 0x24)) {
+      dVar11 = (double)hks_obj_tonumber(iVar5);
+      iVar10 = (int)dVar11;
+      local_38[0] = (longlong)iVar10;
+    }
+    else {
+      iVar10 = 0;
+    }
+    if ((*(int *)(iVar5 + 0x28) + 0x18U < *(uint *)(iVar5 + 0x24)) &&
+       (iVar7 = hks_obj_isnumber(iVar5), iVar7 != 0)) {
+      if (*(int *)(iVar5 + 0x28) + 0x18U < *(uint *)(iVar5 + 0x24)) {
+        dVar11 = (double)hks_obj_tonumber(iVar5);
+        local_40[0] = (int)dVar11;
+        local_38[0] = (longlong)local_40[0];
+      }
+      else {
+        local_40[0] = 0;
+      }
+    }
+    else {
+      LUI_CoD_AttemptInferLocalClientAndController(local_38,local_40);
+    }
+    lVar3 = GetLobbyMemberTypeForTeams(iVar9,iVar6,iVar10);
+    uVar8 = lVar3 - 1;
+    if ((uVar8 & 0xffffffff) < 4) {
+      bVar1 = (int)uVar8 != 0;
+      if (lVar3 == 2 && bVar1) {
+        iVar6 = PartyUI_GetMember(0xffffffff830f3f38,iVar9);
+        pfVar2 = *(float **)(iVar5 + 0x24);
+        iVar6 = *(int *)(iVar6 + 0x28);
+        pfVar2[1] = 4.2039e-45;
+        *pfVar2 = (float)(longlong)iVar6;
+        *(float **)(iVar5 + 0x24) = pfVar2 + 2;
+        return 1;
+      }
+      if (uVar8 == 2 && bVar1) {
+        if (iVar6 == 3) {
+          uVar4 = Lobby_GetPartyData();
+          iVar7 = Party_CountTeamMembers(uVar4,iVar10);
+          iVar6 = local_40[0];
+          if (iVar7 <= iVar9) {
+            return 0;
+          }
+          uVar4 = Lobby_GetPartyData();
+          iVar6 = PartyUI_GetTeamMember(uVar4,iVar6,iVar10,iVar9);
+        }
+        else {
+          uVar4 = Lobby_GetPartyData();
+          iVar6 = PartyUI_GetMember(uVar4,iVar9);
+        }
+        if (iVar6 != 0) {
+          pfVar2 = *(float **)(iVar5 + 0x24);
+          *pfVar2 = (float)(longlong)*(int *)(iVar6 + 0x28);
+          pfVar2[1] = 4.2039e-45;
+          *(float **)(iVar5 + 0x24) = pfVar2 + 2;
+          return 1;
+        }
+      }
+      else {
+        if (!bVar1) {
+          iVar6 = Live_GetPlayerCardBackgroundHandle(local_40[0]);
+          pfVar2 = *(float **)(iVar5 + 0x24);
+          *pfVar2 = (float)(longlong)iVar6;
+          pfVar2[1] = 4.2039e-45;
+          *(float **)(iVar5 + 0x24) = pfVar2 + 2;
+          return 1;
+        }
+        iVar6 = GetLobbyMemberSquadInfo(iVar6,iVar9,iVar10,local_40[0]);
+        if (iVar6 != 0) {
+          pfVar2 = *(float **)(iVar5 + 0x24);
+          *pfVar2 = (float)(longlong)*(short *)(iVar6 + 0x26);
+          pfVar2[1] = 4.2039e-45;
+          *(float **)(iVar5 + 0x24) = pfVar2 + 2;
+          return 1;
+        }
+      }
+    }
+  }
+  return 0;
 }
 
 
 // 0823F8880  LUI_CoD_LuaCall_GetMemberRank  (LUI/LUI_CoD_Lobby.cpp:2625)
 
-void LUI_CoD_LuaCall_GetMemberRank(void)
+undefined8 LUI_CoD_LuaCall_GetMemberRank(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  bool bVar1;
+  float *pfVar2;
+  int iVar5;
+  int iVar6;
+  int iVar7;
+  longlong lVar3;
+  undefined8 uVar4;
+  int iVar8;
+  ulonglong uVar9;
+  int iVar10;
+  int iVar11;
+  double dVar12;
+  int local_50 [2];
+  longlong local_48 [9];
+  
+  iVar5 = FUN_82c7e520();
+  if (((int)(*(uint *)(iVar5 + 0x24) - *(uint *)(iVar5 + 0x28) & 0xfffffff8) < 0x18) ||
+     (*(uint *)(iVar5 + 0x24) <= *(uint *)(iVar5 + 0x28))) {
+LAB_823f8904:
+    luaL_error(iVar5,0xffffffff82000c0c,0xffffffff820275b8);
+  }
+  else {
+    iVar6 = hks_obj_isnumber();
+    if (iVar6 == 0) goto LAB_823f8904;
+    if ((*(uint *)(iVar5 + 0x24) <= *(int *)(iVar5 + 0x28) + 8U) ||
+       (iVar6 = hks_obj_isnumber(iVar5), iVar6 == 0)) goto LAB_823f8904;
+    if ((*(uint *)(iVar5 + 0x24) <= *(int *)(iVar5 + 0x28) + 0x10U) ||
+       (iVar6 = hks_obj_isnumber(iVar5), iVar6 == 0)) goto LAB_823f8904;
+  }
+  if (*(uint *)(iVar5 + 0x28) < *(uint *)(iVar5 + 0x24)) {
+    dVar12 = (double)hks_obj_tonumber(iVar5);
+    iVar6 = (int)dVar12;
+    local_48[0] = (longlong)iVar6;
+  }
+  else {
+    iVar6 = 0;
+  }
+  if (*(int *)(iVar5 + 0x28) + 8U < *(uint *)(iVar5 + 0x24)) {
+    dVar12 = (double)hks_obj_tonumber(iVar5);
+    iVar10 = (int)dVar12;
+    local_48[0] = (longlong)iVar10;
+  }
+  else {
+    iVar10 = 0;
+  }
+  if (*(int *)(iVar5 + 0x28) + 0x10U < *(uint *)(iVar5 + 0x24)) {
+    dVar12 = (double)hks_obj_tonumber(iVar5);
+    iVar11 = (int)dVar12;
+    local_48[0] = (longlong)iVar11;
+  }
+  else {
+    iVar11 = 0;
+  }
+  if ((*(int *)(iVar5 + 0x28) + 0x18U < *(uint *)(iVar5 + 0x24)) &&
+     (iVar7 = hks_obj_isnumber(iVar5), iVar7 != 0)) {
+    if (*(int *)(iVar5 + 0x28) + 0x18U < *(uint *)(iVar5 + 0x24)) {
+      dVar12 = (double)hks_obj_tonumber(iVar5);
+      local_50[0] = (int)dVar12;
+      local_48[0] = (longlong)local_50[0];
+    }
+    else {
+      local_50[0] = 0;
+    }
+  }
+  else {
+    LUI_CoD_AttemptInferLocalClientAndController(local_48,local_50);
+  }
+  iVar7 = 0;
+  lVar3 = GetLobbyMemberTypeForTeams(iVar10,iVar6,iVar11);
+  iVar8 = local_50[0];
+  uVar9 = lVar3 - 1;
+  if ((uVar9 & 0xffffffff) < 4) {
+    bVar1 = (int)uVar9 != 0;
+    if (lVar3 == 2 && bVar1) {
+      iVar6 = PartyUI_ShowTruePlayerInfo(0xffffffff830f3f38,local_50[0],iVar10);
+      if (iVar6 != 0) {
+        iVar6 = PartyUI_GetMember(0xffffffff830f3f38,iVar10);
+        iVar7 = *(int *)(iVar6 + 0x10);
+      }
+    }
+    else if (uVar9 == 2 && bVar1) {
+      uVar4 = Lobby_GetPartyData();
+      iVar8 = PartyUI_ShowTruePlayerInfo(uVar4,iVar8,iVar10);
+      if (iVar8 != 0) {
+        if (iVar6 == 3) {
+          uVar4 = Lobby_GetPartyData();
+          iVar8 = Party_CountTeamMembers(uVar4,iVar11);
+          iVar6 = local_50[0];
+          if (iVar8 <= iVar10) goto LAB_823f8b1c;
+          uVar4 = Lobby_GetPartyData();
+          iVar6 = PartyUI_GetTeamMember(uVar4,iVar6,iVar11,iVar10);
+        }
+        else {
+          uVar4 = Lobby_GetPartyData();
+          iVar6 = PartyUI_GetMember(uVar4,iVar10);
+        }
+        if (iVar6 != 0) {
+          iVar7 = *(int *)(iVar6 + 0x10);
+        }
+      }
+    }
+    else if (bVar1) {
+      iVar6 = GetLobbyMemberSquadInfo(iVar6,iVar10,iVar11,local_50[0]);
+      if (iVar6 != 0) {
+        iVar7 = *(int *)(iVar6 + 0x14);
+      }
+    }
+    else {
+      iVar7 = Live_GetRankMP(local_50[0]);
+    }
+  }
+LAB_823f8b1c:
+  pfVar2 = *(float **)(iVar5 + 0x24);
+  *pfVar2 = (float)(longlong)iVar7;
+  pfVar2[1] = 4.2039e-45;
+  *(float **)(iVar5 + 0x24) = pfVar2 + 2;
+  return 1;
 }
 
 
 // 0823F8B58  LUI_CoD_LuaCall_GetMemberAlienRank  (LUI/LUI_CoD_Lobby.cpp:2722)
 
-void LUI_CoD_LuaCall_GetMemberAlienRank(void)
+undefined8 LUI_CoD_LuaCall_GetMemberAlienRank(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  float *pfVar1;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  undefined8 uVar2;
+  int iVar7;
+  int iVar8;
+  int iVar9;
+  double dVar10;
+  int local_50 [2];
+  longlong local_48 [9];
+  
+  iVar3 = FUN_82c7e520();
+  if (((int)(*(uint *)(iVar3 + 0x24) - *(uint *)(iVar3 + 0x28) & 0xfffffff8) < 0x18) ||
+     (*(uint *)(iVar3 + 0x24) <= *(uint *)(iVar3 + 0x28))) {
+LAB_823f8bdc:
+    luaL_error(iVar3,0xffffffff82000c0c,0xffffffff820275b8);
+  }
+  else {
+    iVar4 = hks_obj_isnumber();
+    if (iVar4 == 0) goto LAB_823f8bdc;
+    if ((*(uint *)(iVar3 + 0x24) <= *(int *)(iVar3 + 0x28) + 8U) ||
+       (iVar4 = hks_obj_isnumber(iVar3), iVar4 == 0)) goto LAB_823f8bdc;
+    if ((*(uint *)(iVar3 + 0x24) <= *(int *)(iVar3 + 0x28) + 0x10U) ||
+       (iVar4 = hks_obj_isnumber(iVar3), iVar4 == 0)) goto LAB_823f8bdc;
+  }
+  if (*(uint *)(iVar3 + 0x28) < *(uint *)(iVar3 + 0x24)) {
+    dVar10 = (double)hks_obj_tonumber(iVar3);
+    iVar4 = (int)dVar10;
+    local_48[0] = (longlong)iVar4;
+  }
+  else {
+    iVar4 = 0;
+  }
+  if (*(int *)(iVar3 + 0x28) + 8U < *(uint *)(iVar3 + 0x24)) {
+    dVar10 = (double)hks_obj_tonumber(iVar3);
+    iVar8 = (int)dVar10;
+    local_48[0] = (longlong)iVar8;
+  }
+  else {
+    iVar8 = 0;
+  }
+  if (*(int *)(iVar3 + 0x28) + 0x10U < *(uint *)(iVar3 + 0x24)) {
+    dVar10 = (double)hks_obj_tonumber(iVar3);
+    iVar9 = (int)dVar10;
+    local_48[0] = (longlong)iVar9;
+  }
+  else {
+    iVar9 = 0;
+  }
+  if ((*(int *)(iVar3 + 0x28) + 0x18U < *(uint *)(iVar3 + 0x24)) &&
+     (iVar5 = hks_obj_isnumber(iVar3), iVar5 != 0)) {
+    if (*(int *)(iVar3 + 0x28) + 0x18U < *(uint *)(iVar3 + 0x24)) {
+      dVar10 = (double)hks_obj_tonumber(iVar3);
+      local_50[0] = (int)dVar10;
+      local_48[0] = (longlong)local_50[0];
+    }
+    else {
+      local_50[0] = 0;
+    }
+  }
+  else {
+    LUI_CoD_AttemptInferLocalClientAndController(local_48,local_50);
+  }
+  iVar5 = 0;
+  iVar6 = GetLobbyMemberTypeForTeams(iVar8,iVar4,iVar9);
+  iVar7 = local_50[0];
+  if (iVar6 == 1) {
+    iVar5 = Live_GetRankAlien(local_50[0]);
+  }
+  else if (iVar6 == 2) {
+    iVar4 = PartyUI_ShowTruePlayerInfo(0xffffffff830f3f38,local_50[0],iVar8);
+    if (iVar4 != 0) {
+      iVar4 = PartyUI_GetMember(0xffffffff830f3f38,iVar8);
+      iVar5 = *(int *)(iVar4 + 0x18);
+    }
+  }
+  else if (iVar6 == 3) {
+    uVar2 = Lobby_GetPartyData();
+    iVar7 = PartyUI_ShowTruePlayerInfo(uVar2,iVar7,iVar8);
+    if (iVar7 != 0) {
+      if (iVar4 == 3) {
+        uVar2 = Lobby_GetPartyData();
+        iVar7 = Party_CountTeamMembers(uVar2,iVar9);
+        iVar4 = local_50[0];
+        if (iVar7 <= iVar8) goto LAB_823f8dc8;
+        uVar2 = Lobby_GetPartyData();
+        iVar4 = PartyUI_GetTeamMember(uVar2,iVar4,iVar9,iVar8);
+      }
+      else {
+        uVar2 = Lobby_GetPartyData();
+        iVar4 = PartyUI_GetMember(uVar2,iVar8);
+      }
+      if (iVar4 != 0) {
+        iVar5 = *(int *)(iVar4 + 0x18);
+      }
+    }
+  }
+LAB_823f8dc8:
+  pfVar1 = *(float **)(iVar3 + 0x24);
+  pfVar1[1] = 4.2039e-45;
+  *pfVar1 = (float)(longlong)iVar5;
+  *(float **)(iVar3 + 0x24) = pfVar1 + 2;
+  return 1;
 }
 
 
 // 0823F8E00  LUI_CoD_LuaCall_GetMemberStat  (LUI/LUI_CoD_Lobby.cpp:2808)
 
-void LUI_CoD_LuaCall_GetMemberStat(void)
+undefined8 LUI_CoD_LuaCall_GetMemberStat(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  char cVar1;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  undefined8 uVar2;
+  char *pcVar7;
+  char *pcVar8;
+  int iVar9;
+  int iVar10;
+  int iVar11;
+  double dVar12;
+  int local_50;
+  undefined4 local_4c;
+  longlong local_48;
+  
+  iVar3 = FUN_82c7e520();
+  if (((((((int)(*(uint *)(iVar3 + 0x24) - *(uint *)(iVar3 + 0x28) & 0xfffffff8) < 0x20) ||
+         (*(uint *)(iVar3 + 0x24) <= *(uint *)(iVar3 + 0x28))) ||
+        (iVar4 = hks_obj_isnumber(), iVar4 == 0)) ||
+       ((*(uint *)(iVar3 + 0x24) <= *(int *)(iVar3 + 0x28) + 8U ||
+        (iVar4 = hks_obj_isnumber(iVar3), iVar4 == 0)))) ||
+      ((*(uint *)(iVar3 + 0x24) <= *(int *)(iVar3 + 0x28) + 0x10U ||
+       ((iVar4 = hks_obj_isnumber(iVar3), iVar4 == 0 ||
+        (*(uint *)(iVar3 + 0x24) <= *(int *)(iVar3 + 0x28) + 0x18U)))))) ||
+     (iVar4 = hks_obj_isnumber(iVar3), iVar4 == 0)) {
+    luaL_error(iVar3,0xffffffff82027898);
+  }
+  if ((int)(*(uint *)(iVar3 + 0x24) - *(uint *)(iVar3 + 0x28) & 0xfffffff8) < 0x20) {
+    return 0;
+  }
+  if (*(uint *)(iVar3 + 0x24) <= *(uint *)(iVar3 + 0x28)) {
+    return 0;
+  }
+  iVar4 = hks_obj_isnumber(iVar3);
+  if (iVar4 == 0) {
+    return 0;
+  }
+  if (*(uint *)(iVar3 + 0x24) <= *(int *)(iVar3 + 0x28) + 8U) {
+    return 0;
+  }
+  iVar4 = hks_obj_isnumber(iVar3);
+  if (iVar4 == 0) {
+    return 0;
+  }
+  if (*(uint *)(iVar3 + 0x24) <= *(int *)(iVar3 + 0x28) + 0x10U) {
+    return 0;
+  }
+  iVar4 = hks_obj_isnumber(iVar3);
+  if (iVar4 == 0) {
+    return 0;
+  }
+  if (*(uint *)(iVar3 + 0x24) <= *(int *)(iVar3 + 0x28) + 0x18U) {
+    return 0;
+  }
+  iVar4 = hks_obj_isnumber(iVar3);
+  if (iVar4 == 0) {
+    return 0;
+  }
+  if (*(uint *)(iVar3 + 0x28) < *(uint *)(iVar3 + 0x24)) {
+    dVar12 = (double)hks_obj_tonumber(iVar3);
+    iVar4 = (int)dVar12;
+    local_48 = (longlong)iVar4;
+  }
+  else {
+    iVar4 = 0;
+  }
+  if (*(int *)(iVar3 + 0x28) + 8U < *(uint *)(iVar3 + 0x24)) {
+    dVar12 = (double)hks_obj_tonumber(iVar3);
+    iVar10 = (int)dVar12;
+    local_48 = (longlong)iVar10;
+  }
+  else {
+    iVar10 = 0;
+  }
+  if (*(int *)(iVar3 + 0x28) + 0x10U < *(uint *)(iVar3 + 0x24)) {
+    dVar12 = (double)hks_obj_tonumber(iVar3);
+    iVar11 = (int)dVar12;
+    local_48 = (longlong)iVar11;
+  }
+  else {
+    iVar11 = 0;
+  }
+  if (*(int *)(iVar3 + 0x28) + 0x18U < *(uint *)(iVar3 + 0x24)) {
+    dVar12 = (double)hks_obj_tonumber(iVar3);
+    iVar9 = (int)dVar12;
+    local_48 = (longlong)iVar9;
+  }
+  else {
+    iVar9 = 0;
+  }
+  if ((*(int *)(iVar3 + 0x28) + 0x20U < *(uint *)(iVar3 + 0x24)) &&
+     (iVar5 = hks_obj_isnumber(iVar3), iVar5 != 0)) {
+    if (*(int *)(iVar3 + 0x28) + 0x20U < *(uint *)(iVar3 + 0x24)) {
+      dVar12 = (double)hks_obj_tonumber(iVar3);
+      local_50 = (int)dVar12;
+      local_48 = (longlong)local_50;
+      local_4c = CL_LocalClientNumFromControllerIndex();
+    }
+    else {
+      local_50 = 0;
+      local_4c = CL_LocalClientNumFromControllerIndex();
+    }
+  }
+  else {
+    LUI_CoD_AttemptInferLocalClientAndController(&local_4c,&local_50);
+  }
+  pcVar7 = "";
+  iVar6 = GetLobbyMemberTypeForTeams(iVar10,iVar4,iVar11);
+  iVar5 = local_50;
+  if (iVar6 < 1) goto LAB_823f9154;
+  if (iVar6 < 3) {
+    uVar2 = 0xffffffff830f3f38;
+    iVar4 = Party_CountUIVisibleMembers(0xffffffff830f3f38);
+    if (iVar4 <= iVar10) goto LAB_823f9154;
+    iVar5 = local_50;
+    if (iVar9 == 0) {
+      pcVar7 = (char *)PartyUI_GetEmptyClientStat(local_4c,0);
+      goto LAB_823f9154;
+    }
+  }
+  else {
+    if (iVar6 != 3) goto LAB_823f9154;
+    if (iVar4 == 3) {
+      uVar2 = Lobby_GetPartyData();
+      iVar5 = Party_CountTeamMembers(uVar2,iVar11);
+      iVar4 = local_50;
+      if (iVar10 < iVar5) {
+        uVar2 = Lobby_GetPartyData();
+        pcVar7 = (char *)PartyUI_GetTeamMemberStat(uVar2,iVar4,iVar11,iVar10,iVar9);
+      }
+      goto LAB_823f9154;
+    }
+    uVar2 = Lobby_GetPartyData();
+  }
+  pcVar7 = (char *)PartyUI_GetMemberStat(uVar2,iVar5,iVar10,iVar9);
+LAB_823f9154:
+  pcVar8 = pcVar7;
+  if (pcVar7 == (char *)0x0) {
+    iVar4 = *(int *)(iVar3 + 0x24);
+    *(undefined4 *)(iVar4 + 4) = 0;
+    *(int *)(iVar3 + 0x24) = iVar4 + 8;
+  }
+  else {
+    do {
+      cVar1 = *pcVar8;
+      pcVar8 = pcVar8 + 1;
+    } while (cVar1 != '\0');
+    hksi_lua_pushlstring(iVar3,pcVar7,pcVar8 + (-1 - (int)pcVar7));
+  }
+  return 1;
 }
 
 
 // 0823F91B8  LUI_CoD_LuaCall_GetMemberPerk  (LUI/LUI_CoD_Lobby.cpp:2892)
 
-void LUI_CoD_LuaCall_GetMemberPerk(void)
+undefined8 LUI_CoD_LuaCall_GetMemberPerk(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  char cVar1;
+  undefined4 uVar2;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  ulonglong uVar3;
+  char *pcVar7;
+  char *pcVar8;
+  int iVar9;
+  double dVar10;
+  undefined4 local_40 [2];
+  longlong local_38;
+  
+  iVar4 = FUN_82c7e528();
+  if (((((*(uint *)(iVar4 + 0x24) - *(uint *)(iVar4 + 0x28) & 0xfffffff8) != 0x10) ||
+       (*(uint *)(iVar4 + 0x24) <= *(uint *)(iVar4 + 0x28))) ||
+      (iVar5 = hks_obj_isnumber(), iVar5 == 0)) ||
+     ((*(uint *)(iVar4 + 0x24) <= *(int *)(iVar4 + 0x28) + 8U ||
+      (iVar5 = hks_obj_isnumber(iVar4), iVar5 == 0)))) {
+    luaL_error(iVar4,0xffffffff8202795c);
+  }
+  if (*(uint *)(iVar4 + 0x28) < *(uint *)(iVar4 + 0x24)) {
+    dVar10 = (double)hks_obj_tonumber(iVar4);
+    iVar5 = (int)dVar10;
+    local_38 = (longlong)iVar5;
+  }
+  else {
+    iVar5 = 0;
+  }
+  if (*(int *)(iVar4 + 0x28) + 8U < *(uint *)(iVar4 + 0x24)) {
+    dVar10 = (double)hks_obj_tonumber(iVar4);
+    iVar9 = (int)dVar10;
+    local_38 = (longlong)iVar9;
+    if ((iVar9 != 0) && (iVar9 != 1)) {
+      MyAssertHandler(0xffffffff820270d8,0xb57,0,0xffffffff82000c0c,0xffffffff8202793c);
+    }
+  }
+  else {
+    iVar9 = 0;
+  }
+  iVar6 = GetLobbyMemberTypeByIndex(iVar5);
+  if (iVar6 < 1) {
+LAB_823f9328:
+    Com_PrintWarning(0x10,0xffffffff82027904);
+  }
+  else {
+    if (iVar6 < 3) {
+      uVar3 = 0xffffffff830f3f38;
+    }
+    else {
+      if (iVar6 != 3) goto LAB_823f9328;
+      uVar3 = Lobby_GetPartyData();
+      if ((uVar3 & 0xffffffff) == 0) {
+        return 0;
+      }
+    }
+    iVar6 = Party_CountUIVisibleMembers(uVar3);
+    if ((iVar5 < iVar6) && (iVar5 = PartyUI_GetMember(uVar3,iVar5), iVar5 != 0)) {
+      if (iVar9 == 0) {
+        uVar2 = *(undefined4 *)(iVar5 + 0x2c);
+      }
+      else {
+        uVar2 = *(undefined4 *)(iVar5 + 0x30);
+      }
+      StringTable_GetAsset(0xffffffff820278ec,local_40);
+      pcVar7 = (char *)StringTable_GetColumnValueForRow(local_40[0],uVar2,1);
+      pcVar8 = pcVar7;
+      if (pcVar7 != (char *)0x0) {
+        do {
+          cVar1 = *pcVar8;
+          pcVar8 = pcVar8 + 1;
+        } while (cVar1 != '\0');
+        hksi_lua_pushlstring(iVar4,pcVar7,pcVar8 + (-1 - (int)pcVar7));
+        return 1;
+      }
+      iVar5 = *(int *)(iVar4 + 0x24);
+      *(undefined4 *)(iVar5 + 4) = 0;
+      *(int *)(iVar4 + 0x24) = iVar5 + 8;
+      return 1;
+    }
+  }
+  return 0;
 }
 
 
 // 0823F93C8  LUI_CoD_LuaCall_GetMemberAbility  (LUI/LUI_CoD_Lobby.cpp:2944)
 
-void LUI_CoD_LuaCall_GetMemberAbility(void)
+undefined8 LUI_CoD_LuaCall_GetMemberAbility(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  char cVar1;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  ulonglong uVar2;
+  char *pcVar6;
+  char *pcVar7;
+  int iVar8;
+  undefined4 uVar9;
+  double dVar10;
+  undefined4 local_40 [2];
+  longlong local_38;
+  
+  iVar3 = FUN_82c7e528();
+  if (((((*(uint *)(iVar3 + 0x24) - *(uint *)(iVar3 + 0x28) & 0xfffffff8) != 0x10) ||
+       (*(uint *)(iVar3 + 0x24) <= *(uint *)(iVar3 + 0x28))) ||
+      (iVar4 = hks_obj_isnumber(), iVar4 == 0)) ||
+     ((*(uint *)(iVar3 + 0x24) <= *(int *)(iVar3 + 0x28) + 8U ||
+      (iVar4 = hks_obj_isnumber(iVar3), iVar4 == 0)))) {
+    luaL_error(iVar3,0xffffffff82027a58);
+  }
+  if (*(uint *)(iVar3 + 0x28) < *(uint *)(iVar3 + 0x24)) {
+    dVar10 = (double)hks_obj_tonumber(iVar3);
+    iVar4 = (int)dVar10;
+    local_38 = (longlong)iVar4;
+  }
+  else {
+    iVar4 = 0;
+  }
+  if (*(int *)(iVar3 + 0x28) + 8U < *(uint *)(iVar3 + 0x24)) {
+    dVar10 = (double)hks_obj_tonumber(iVar3);
+    iVar8 = (int)dVar10;
+    local_38 = (longlong)iVar8;
+    if (((iVar8 != 0) && (iVar8 != 100)) && ((iVar8 != 200 && (iVar8 != 300)))) {
+      MyAssertHandler(0xffffffff820270d8,0xb8c,0,0xffffffff82000c0c,0xffffffff820279e0);
+    }
+  }
+  else {
+    iVar8 = 0;
+  }
+  iVar5 = GetLobbyMemberTypeByIndex(iVar4);
+  if (iVar5 < 1) {
+LAB_823f9560:
+    Com_PrintWarning(0x10,0xffffffff82027904);
+    return 0;
+  }
+  if (iVar5 < 3) {
+    uVar2 = 0xffffffff830f3f38;
+  }
+  else {
+    if (iVar5 != 3) goto LAB_823f9560;
+    uVar2 = Lobby_GetPartyData();
+    if ((uVar2 & 0xffffffff) == 0) {
+      return 0;
+    }
+  }
+  iVar5 = Party_CountUIVisibleMembers(uVar2);
+  if (iVar5 <= iVar4) {
+    return 0;
+  }
+  iVar4 = PartyUI_GetMember(uVar2,iVar4);
+  if (iVar4 == 0) {
+    return 0;
+  }
+  uVar9 = 0;
+  if (iVar8 < 0xc9) {
+    if (iVar8 == 200) {
+      uVar9 = *(undefined4 *)(iVar4 + 0x40);
+      goto LAB_823f95ac;
+    }
+    if (iVar8 == 0) {
+      uVar9 = *(undefined4 *)(iVar4 + 0x34);
+      goto LAB_823f95ac;
+    }
+    if (iVar8 == 100) {
+      uVar9 = *(undefined4 *)(iVar4 + 0x38);
+      goto LAB_823f95ac;
+    }
+  }
+  else if (iVar8 == 300) {
+    uVar9 = *(undefined4 *)(iVar4 + 0x3c);
+    goto LAB_823f95ac;
+  }
+  Com_PrintWarning(0x10,0xffffffff820279a8);
+LAB_823f95ac:
+  StringTable_GetAsset(0xffffffff82027990,local_40);
+  pcVar6 = (char *)StringTable_GetColumnValueForRow(local_40[0],uVar9,1);
+  pcVar7 = pcVar6;
+  if (pcVar6 != (char *)0x0) {
+    do {
+      cVar1 = *pcVar7;
+      pcVar7 = pcVar7 + 1;
+    } while (cVar1 != '\0');
+    hksi_lua_pushlstring(iVar3,pcVar6,pcVar7 + (-1 - (int)pcVar6));
+    return 1;
+  }
+  iVar4 = *(int *)(iVar3 + 0x24);
+  *(undefined4 *)(iVar4 + 4) = 0;
+  *(int *)(iVar3 + 0x24) = iVar4 + 8;
+  return 1;
 }
 
 
@@ -1057,11 +3971,110 @@ undefined8 LUI_COD_LuaCall_ClearLocalReadyUpFlag(int param_1)
 
 // 0823F97B0  LUI_COD_LuaCall_GetMemberReadyUpFlag  (LUI/LUI_CoD_Lobby.cpp:3055)
 
-void LUI_COD_LuaCall_GetMemberReadyUpFlag(void)
+undefined8 LUI_COD_LuaCall_GetMemberReadyUpFlag(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  uint *puVar1;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  longlong lVar2;
+  ulonglong uVar6;
+  undefined8 uVar7;
+  int iVar8;
+  int iVar9;
+  bool bVar10;
+  double dVar11;
+  int local_50 [2];
+  longlong local_48 [9];
+  
+  iVar3 = FUN_82c7e520();
+  if ((((((int)(*(uint *)(iVar3 + 0x24) - *(uint *)(iVar3 + 0x28) & 0xfffffff8) < 0x18) ||
+        (*(uint *)(iVar3 + 0x24) <= *(uint *)(iVar3 + 0x28))) ||
+       (iVar4 = hks_obj_isnumber(), iVar4 == 0)) ||
+      ((*(uint *)(iVar3 + 0x24) <= *(int *)(iVar3 + 0x28) + 8U ||
+       (iVar4 = hks_obj_isnumber(iVar3), iVar4 == 0)))) ||
+     ((*(uint *)(iVar3 + 0x24) <= *(int *)(iVar3 + 0x28) + 0x10U ||
+      (iVar4 = hks_obj_isnumber(iVar3), iVar4 == 0)))) {
+    luaL_error(iVar3,0xffffffff82000c0c,0xffffffff820275b8);
+  }
+  uVar7 = 0;
+  if (*(uint *)(iVar3 + 0x28) < *(uint *)(iVar3 + 0x24)) {
+    dVar11 = (double)hks_obj_tonumber(iVar3);
+    iVar4 = (int)dVar11;
+    local_48[0] = (longlong)iVar4;
+  }
+  else {
+    iVar4 = 0;
+  }
+  if (*(int *)(iVar3 + 0x28) + 8U < *(uint *)(iVar3 + 0x24)) {
+    dVar11 = (double)hks_obj_tonumber(iVar3);
+    iVar8 = (int)dVar11;
+    local_48[0] = (longlong)iVar8;
+  }
+  else {
+    iVar8 = 0;
+  }
+  if (*(int *)(iVar3 + 0x28) + 0x10U < *(uint *)(iVar3 + 0x24)) {
+    dVar11 = (double)hks_obj_tonumber(iVar3);
+    iVar9 = (int)dVar11;
+    local_48[0] = (longlong)iVar9;
+  }
+  else {
+    iVar9 = 0;
+  }
+  if ((*(int *)(iVar3 + 0x28) + 0x18U < *(uint *)(iVar3 + 0x24)) &&
+     (iVar5 = hks_obj_isnumber(iVar3), iVar5 != 0)) {
+    if (*(int *)(iVar3 + 0x28) + 0x18U < *(uint *)(iVar3 + 0x24)) {
+      dVar11 = (double)hks_obj_tonumber(iVar3);
+      local_50[0] = (int)dVar11;
+      local_48[0] = (longlong)local_50[0];
+    }
+    else {
+      local_50[0] = 0;
+    }
+  }
+  else {
+    LUI_CoD_AttemptInferLocalClientAndController(local_48,local_50);
+  }
+  bVar10 = false;
+  lVar2 = GetLobbyMemberTypeForTeams(iVar8,iVar4,iVar9);
+  uVar6 = lVar2 - 1;
+  if (3 < (uVar6 & 0xffffffff)) goto LAB_823f9a04;
+  if ((int)uVar6 == 0) {
+LAB_823f99fc:
+    bVar10 = false;
+  }
+  else if (lVar2 == 2) {
+    iVar4 = PartyUI_GetMember(0xffffffff830f3f38,iVar8);
+    bVar10 = *(int *)(iVar4 + 0x44) != 0;
+  }
+  else {
+    if (uVar6 != 2) goto LAB_823f99fc;
+    if (iVar4 == 3) {
+      uVar7 = Lobby_GetPartyData();
+      iVar5 = Party_CountTeamMembers(uVar7,iVar9);
+      iVar4 = local_50[0];
+      if (iVar5 <= iVar8) goto LAB_823f9a00;
+      uVar7 = Lobby_GetPartyData();
+      iVar4 = PartyUI_GetTeamMember(uVar7,iVar4,iVar9,iVar8);
+    }
+    else {
+      uVar7 = Lobby_GetPartyData();
+      iVar4 = PartyUI_GetMember(uVar7,iVar8);
+    }
+    if (iVar4 != 0) {
+      bVar10 = *(int *)(iVar4 + 0x44) != 0;
+    }
+  }
+LAB_823f9a00:
+  uVar7 = 1;
+LAB_823f9a04:
+  puVar1 = *(uint **)(iVar3 + 0x24);
+  puVar1[1] = 1;
+  *puVar1 = (uint)bVar10;
+  *(uint **)(iVar3 + 0x24) = puVar1 + 2;
+  return uVar7;
 }
 
 
@@ -1217,21 +4230,239 @@ undefined8 LUI_CoD_LuaCall_GetPlayerPrestigeLevel(int param_1)
 
 // 0823F9E60  LUI_CoD_LuaCall_GetMemberPrestigeLevel  (LUI/LUI_CoD_Lobby.cpp:3237)
 
-void LUI_CoD_LuaCall_GetMemberPrestigeLevel(void)
+undefined8 LUI_CoD_LuaCall_GetMemberPrestigeLevel(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  bool bVar1;
+  float *pfVar2;
+  int iVar5;
+  int iVar6;
+  int iVar7;
+  longlong lVar3;
+  undefined8 uVar4;
+  int iVar8;
+  ulonglong uVar9;
+  int iVar10;
+  int iVar11;
+  double dVar12;
+  int local_50 [2];
+  longlong local_48 [9];
+  
+  iVar5 = FUN_82c7e520();
+  if (((int)(*(uint *)(iVar5 + 0x24) - *(uint *)(iVar5 + 0x28) & 0xfffffff8) < 0x18) ||
+     (*(uint *)(iVar5 + 0x24) <= *(uint *)(iVar5 + 0x28))) {
+LAB_823f9ee4:
+    luaL_error(iVar5,0xffffffff82000c0c,0xffffffff820275b8);
+  }
+  else {
+    iVar6 = hks_obj_isnumber();
+    if (iVar6 == 0) goto LAB_823f9ee4;
+    if ((*(uint *)(iVar5 + 0x24) <= *(int *)(iVar5 + 0x28) + 8U) ||
+       (iVar6 = hks_obj_isnumber(iVar5), iVar6 == 0)) goto LAB_823f9ee4;
+    if ((*(uint *)(iVar5 + 0x24) <= *(int *)(iVar5 + 0x28) + 0x10U) ||
+       (iVar6 = hks_obj_isnumber(iVar5), iVar6 == 0)) goto LAB_823f9ee4;
+  }
+  if (*(uint *)(iVar5 + 0x28) < *(uint *)(iVar5 + 0x24)) {
+    dVar12 = (double)hks_obj_tonumber(iVar5);
+    iVar6 = (int)dVar12;
+    local_48[0] = (longlong)iVar6;
+  }
+  else {
+    iVar6 = 0;
+  }
+  if (*(int *)(iVar5 + 0x28) + 8U < *(uint *)(iVar5 + 0x24)) {
+    dVar12 = (double)hks_obj_tonumber(iVar5);
+    iVar10 = (int)dVar12;
+    local_48[0] = (longlong)iVar10;
+  }
+  else {
+    iVar10 = 0;
+  }
+  if (*(int *)(iVar5 + 0x28) + 0x10U < *(uint *)(iVar5 + 0x24)) {
+    dVar12 = (double)hks_obj_tonumber(iVar5);
+    iVar11 = (int)dVar12;
+    local_48[0] = (longlong)iVar11;
+  }
+  else {
+    iVar11 = 0;
+  }
+  if ((*(int *)(iVar5 + 0x28) + 0x18U < *(uint *)(iVar5 + 0x24)) &&
+     (iVar7 = hks_obj_isnumber(iVar5), iVar7 != 0)) {
+    if (*(int *)(iVar5 + 0x28) + 0x18U < *(uint *)(iVar5 + 0x24)) {
+      dVar12 = (double)hks_obj_tonumber(iVar5);
+      local_50[0] = (int)dVar12;
+      local_48[0] = (longlong)local_50[0];
+    }
+    else {
+      local_50[0] = 0;
+    }
+  }
+  else {
+    LUI_CoD_AttemptInferLocalClientAndController(local_48,local_50);
+  }
+  iVar7 = 0;
+  lVar3 = GetLobbyMemberTypeForTeams(iVar10,iVar6,iVar11);
+  iVar8 = local_50[0];
+  uVar9 = lVar3 - 1;
+  if ((uVar9 & 0xffffffff) < 4) {
+    bVar1 = (int)uVar9 != 0;
+    if (lVar3 == 2 && bVar1) {
+      iVar6 = PartyUI_ShowTruePlayerInfo(0xffffffff830f3f38,local_50[0],iVar10);
+      if (iVar6 != 0) {
+        iVar6 = PartyUI_GetMember(0xffffffff830f3f38,iVar10);
+        iVar7 = *(int *)(iVar6 + 0x14);
+      }
+    }
+    else if (uVar9 == 2 && bVar1) {
+      uVar4 = Lobby_GetPartyData();
+      iVar8 = PartyUI_ShowTruePlayerInfo(uVar4,iVar8,iVar10);
+      if (iVar8 != 0) {
+        if (iVar6 == 3) {
+          uVar4 = Lobby_GetPartyData();
+          iVar8 = Party_CountTeamMembers(uVar4,iVar11);
+          iVar6 = local_50[0];
+          if (iVar8 <= iVar10) goto LAB_823fa0fc;
+          uVar4 = Lobby_GetPartyData();
+          iVar6 = PartyUI_GetTeamMember(uVar4,iVar6,iVar11,iVar10);
+        }
+        else {
+          uVar4 = Lobby_GetPartyData();
+          iVar6 = PartyUI_GetMember(uVar4,iVar10);
+        }
+        if (iVar6 != 0) {
+          iVar7 = *(int *)(iVar6 + 0x14);
+        }
+      }
+    }
+    else if (bVar1) {
+      iVar6 = GetLobbyMemberSquadInfo(iVar6,iVar10,iVar11,local_50[0]);
+      if (iVar6 != 0) {
+        iVar7 = *(int *)(iVar6 + 0x18);
+      }
+    }
+    else {
+      iVar7 = Live_GetPrestigeMP(local_50[0]);
+    }
+  }
+LAB_823fa0fc:
+  pfVar2 = *(float **)(iVar5 + 0x24);
+  *pfVar2 = (float)(longlong)iVar7;
+  pfVar2[1] = 4.2039e-45;
+  *(float **)(iVar5 + 0x24) = pfVar2 + 2;
+  return 1;
 }
 
 
 // 0823FA138  LUI_CoD_LuaCall_GetMemberAlienPrestigeLevel  (LUI/LUI_CoD_Lobby.cpp:3335)
 
-void LUI_CoD_LuaCall_GetMemberAlienPrestigeLevel(void)
+undefined8 LUI_CoD_LuaCall_GetMemberAlienPrestigeLevel(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  float *pfVar1;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  undefined8 uVar2;
+  int iVar7;
+  int iVar8;
+  int iVar9;
+  double dVar10;
+  int local_50 [2];
+  longlong local_48 [9];
+  
+  iVar3 = FUN_82c7e520();
+  if (((int)(*(uint *)(iVar3 + 0x24) - *(uint *)(iVar3 + 0x28) & 0xfffffff8) < 0x18) ||
+     (*(uint *)(iVar3 + 0x24) <= *(uint *)(iVar3 + 0x28))) {
+LAB_823fa1bc:
+    luaL_error(iVar3,0xffffffff82000c0c,0xffffffff820275b8);
+  }
+  else {
+    iVar4 = hks_obj_isnumber();
+    if (iVar4 == 0) goto LAB_823fa1bc;
+    if ((*(uint *)(iVar3 + 0x24) <= *(int *)(iVar3 + 0x28) + 8U) ||
+       (iVar4 = hks_obj_isnumber(iVar3), iVar4 == 0)) goto LAB_823fa1bc;
+    if ((*(uint *)(iVar3 + 0x24) <= *(int *)(iVar3 + 0x28) + 0x10U) ||
+       (iVar4 = hks_obj_isnumber(iVar3), iVar4 == 0)) goto LAB_823fa1bc;
+  }
+  if (*(uint *)(iVar3 + 0x28) < *(uint *)(iVar3 + 0x24)) {
+    dVar10 = (double)hks_obj_tonumber(iVar3);
+    iVar4 = (int)dVar10;
+    local_48[0] = (longlong)iVar4;
+  }
+  else {
+    iVar4 = 0;
+  }
+  if (*(int *)(iVar3 + 0x28) + 8U < *(uint *)(iVar3 + 0x24)) {
+    dVar10 = (double)hks_obj_tonumber(iVar3);
+    iVar8 = (int)dVar10;
+    local_48[0] = (longlong)iVar8;
+  }
+  else {
+    iVar8 = 0;
+  }
+  if (*(int *)(iVar3 + 0x28) + 0x10U < *(uint *)(iVar3 + 0x24)) {
+    dVar10 = (double)hks_obj_tonumber(iVar3);
+    iVar9 = (int)dVar10;
+    local_48[0] = (longlong)iVar9;
+  }
+  else {
+    iVar9 = 0;
+  }
+  if ((*(int *)(iVar3 + 0x28) + 0x18U < *(uint *)(iVar3 + 0x24)) &&
+     (iVar5 = hks_obj_isnumber(iVar3), iVar5 != 0)) {
+    if (*(int *)(iVar3 + 0x28) + 0x18U < *(uint *)(iVar3 + 0x24)) {
+      dVar10 = (double)hks_obj_tonumber(iVar3);
+      local_50[0] = (int)dVar10;
+      local_48[0] = (longlong)local_50[0];
+    }
+    else {
+      local_50[0] = 0;
+    }
+  }
+  else {
+    LUI_CoD_AttemptInferLocalClientAndController(local_48,local_50);
+  }
+  iVar5 = 0;
+  iVar6 = GetLobbyMemberTypeForTeams(iVar8,iVar4,iVar9);
+  iVar7 = local_50[0];
+  if (iVar6 == 1) {
+    iVar5 = Live_GetPrestigeAlien(local_50[0]);
+  }
+  else if (iVar6 == 2) {
+    iVar4 = PartyUI_ShowTruePlayerInfo(0xffffffff830f3f38,local_50[0],iVar8);
+    if (iVar4 != 0) {
+      iVar4 = PartyUI_GetMember(0xffffffff830f3f38,iVar8);
+      iVar5 = *(int *)(iVar4 + 0x1c);
+    }
+  }
+  else if (iVar6 == 3) {
+    uVar2 = Lobby_GetPartyData();
+    iVar7 = PartyUI_ShowTruePlayerInfo(uVar2,iVar7,iVar8);
+    if (iVar7 != 0) {
+      if (iVar4 == 3) {
+        uVar2 = Lobby_GetPartyData();
+        iVar7 = Party_CountTeamMembers(uVar2,iVar9);
+        iVar4 = local_50[0];
+        if (iVar7 <= iVar8) goto LAB_823fa3a8;
+        uVar2 = Lobby_GetPartyData();
+        iVar4 = PartyUI_GetTeamMember(uVar2,iVar4,iVar9,iVar8);
+      }
+      else {
+        uVar2 = Lobby_GetPartyData();
+        iVar4 = PartyUI_GetMember(uVar2,iVar8);
+      }
+      if (iVar4 != 0) {
+        iVar5 = *(int *)(iVar4 + 0x1c);
+      }
+    }
+  }
+LAB_823fa3a8:
+  pfVar1 = *(float **)(iVar3 + 0x24);
+  pfVar1[1] = 4.2039e-45;
+  *pfVar1 = (float)(longlong)iVar5;
+  *(float **)(iVar3 + 0x24) = pfVar1 + 2;
+  return 1;
 }
 
 
@@ -1288,21 +4519,57 @@ undefined8 LUI_CoD_LuaCall_IsPrivatePartyHost(int param_1)
 
 // 0823FA4A8  LUI_CoD_LuaCall_IsPartyHostWaitingOnMembers  (LUI/LUI_CoD_Lobby.cpp:3460)
 
-void LUI_CoD_LuaCall_IsPartyHostWaitingOnMembers(void)
+undefined8 LUI_CoD_LuaCall_IsPartyHostWaitingOnMembers(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  uint *puVar1;
+  int iVar3;
+  char cVar5;
+  undefined8 uVar2;
+  int iVar4;
+  longlong lVar6;
+  
+  iVar3 = FUN_82c7e52c();
+  lVar6 = 0;
+  cVar5 = Lobby_IsInRunningLobby();
+  if (cVar5 == '\0') {
+    uVar2 = 0xffffffff830f3f38;
+    iVar4 = Party_InParty(0xffffffff830f3f38);
+    if (iVar4 == 0) goto LAB_823fa4f8;
+  }
+  else {
+    uVar2 = Lobby_GetPartyData();
+  }
+  lVar6 = Party_IsWaitingForMembers(uVar2);
+LAB_823fa4f8:
+  puVar1 = *(uint **)(iVar3 + 0x24);
+  *puVar1 = (uint)(lVar6 != 0);
+  puVar1[1] = 1;
+  *(uint **)(iVar3 + 0x24) = puVar1 + 2;
+  return 1;
 }
 
 
 // 0823FA528  LUI_CoD_LuaCall_IsAloneInPrivateParty  (LUI/LUI_CoD_Lobby.cpp:3481)
 
-void LUI_CoD_LuaCall_IsAloneInPrivateParty(void)
+undefined8 LUI_CoD_LuaCall_IsAloneInPrivateParty(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  bool bVar1;
+  int *piVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  
+  iVar3 = FUN_82c7e528();
+  iVar4 = Party_CountAllMembersEvenIfInactive(0xffffffff830f3f38);
+  iVar5 = PartyClient_CountLocalMembers(0xffffffff830f3f38);
+  bVar1 = iVar4 == iVar5;
+  piVar2 = *(int **)(iVar3 + 0x24);
+  *piVar2 = (uint)bVar1 + (-(uint)!bVar1 - (bVar1 - 1));
+  piVar2[1] = 1;
+  *(int **)(iVar3 + 0x24) = piVar2 + 2;
+  return 1;
 }
 
 
@@ -1548,7 +4815,6 @@ undefined8 LUI_CoD_LuaCall_SetBotsConnectType(int param_1)
     goto LAB_823fabf8;
   }
   if (*(char *)(DAT_8406efa0 + 0xc) != '\x06') {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820270d8,0xe63,0,0xffffffff82000c0c,0xffffffff82027e44);
   }
   if (*(uint *)(param_1 + 0x28) < *(uint *)(param_1 + 0x24)) {
@@ -1582,7 +4848,6 @@ undefined8 LUI_CoD_LuaCall_GetBotsConnectTypeCount(int param_1)
     luaL_error(param_1,0xffffffff82027f4c);
   }
   if (*(char *)(DAT_8406efa0 + 0xc) != '\x06') {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820270d8,0xe75,0,0xffffffff82000c0c,0xffffffff82027e44);
   }
   pfVar1 = *(float **)(param_1 + 0x24);
@@ -1860,11 +5125,51 @@ undefined8 LUI_CoD_LuaCall_SetBotsTeamLimit(int param_1)
 
 // 0823FB378  LUI_CoD_LuaCall_GetMapImage  (LUI/LUI_CoD_Lobby.cpp:3896)
 
-void LUI_CoD_LuaCall_GetMapImage(void)
+undefined8 LUI_CoD_LuaCall_GetMapImage(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  char cVar1;
+  int iVar3;
+  undefined8 uVar2;
+  int iVar4;
+  char *pcVar5;
+  char *pcVar6;
+  int iVar7;
+  
+  iVar3 = FUN_82c7e520();
+  if (*(char *)(DAT_84365380 + 0x10) == '\0') {
+    pcVar5 = (char *)UI_GetCurrentMapImage();
+  }
+  else {
+    pcVar5 = "";
+    uVar2 = Squads_GetEnemySquadBase();
+    iVar7 = 0;
+    pcVar6 = pcVar5;
+    if (DAT_8439aebc < 1) goto LAB_823fb42c;
+    pcVar6 = &DAT_8439af10;
+    do {
+      iVar4 = I_stricmp(uVar2,pcVar6 + -0x30);
+      if (iVar4 == 0) {
+        pcVar5 = pcVar6;
+      }
+      iVar7 = iVar7 + 1;
+      pcVar6 = pcVar6 + 0x119c;
+    } while (iVar7 < DAT_8439aebc);
+  }
+  pcVar6 = pcVar5;
+  if (pcVar5 == (char *)0x0) {
+    iVar7 = *(int *)(iVar3 + 0x24);
+    *(undefined4 *)(iVar7 + 4) = 0;
+    *(int *)(iVar3 + 0x24) = iVar7 + 8;
+    return 1;
+  }
+LAB_823fb42c:
+  do {
+    cVar1 = *pcVar5;
+    pcVar5 = pcVar5 + 1;
+  } while (cVar1 != '\0');
+  hksi_lua_pushlstring(iVar3,pcVar6,pcVar5 + (-1 - (int)pcVar6));
+  return 1;
 }
 
 
@@ -1881,7 +5186,7 @@ undefined8 LUI_CoD_LuaCall_GetVoteMapImage(void)
   int iVar6;
   char *pcVar7;
   char *pcVar8;
-  undefined1 *puVar9;
+  longlong lVar9;
   double dVar10;
   
   iVar4 = FUN_82c7e51c();
@@ -1923,14 +5228,14 @@ LAB_823fb4a0:
     iVar5 = 0;
     pcVar8 = pcVar7;
     if (DAT_8439aebc < 1) goto LAB_823fb634;
-    puVar9 = &DAT_8439af10;
+    lVar9 = -0x7bc650f0;
     do {
-      iVar6 = I_stricmp(uVar3,puVar9 + -0x30);
+      iVar6 = I_stricmp(uVar3,lVar9 + -0x30);
       if (iVar6 == 0) {
-        pcVar7 = (char *)va(0xffffffff820281e0,puVar9);
+        pcVar7 = (char *)va(0xffffffff820281e0,lVar9);
       }
       iVar5 = iVar5 + 1;
-      puVar9 = &DAT_0000119c + (int)puVar9;
+      lVar9 = lVar9 + 0x119c;
     } while (iVar5 < DAT_8439aebc);
   }
   pcVar8 = pcVar7;
@@ -2146,41 +5451,228 @@ LAB_823fbab8:
 
 // 0823FBAE0  LUI_CoD_LuaCall_GetMapName  (LUI/LUI_CoD_Lobby.cpp:4124)
 
-void LUI_CoD_LuaCall_GetMapName(void)
+undefined8 LUI_CoD_LuaCall_GetMapName(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  int iVar2;
+  char *pcVar3;
+  char cVar5;
+  undefined8 uVar1;
+  int iVar4;
+  char *pcVar6;
+  int iVar7;
+  longlong lVar8;
+  
+  iVar2 = FUN_82c7e520();
+  pcVar3 = (char *)UI_GetCurrentMapName();
+  if ((*(char *)(DAT_84365380 + 0x10) != '\0') && (cVar5 = Squads_FoundMatch(), cVar5 != '\0')) {
+    uVar1 = Squads_GetEnemySquadBase();
+    pcVar3 = "";
+    iVar7 = 0;
+    pcVar6 = pcVar3;
+    if (DAT_8439aebc < 1) goto LAB_823fbba8;
+    lVar8 = -0x7bc65140;
+    do {
+      iVar4 = I_stricmp(uVar1,lVar8 + 0x20);
+      if (iVar4 == 0) {
+        pcVar3 = (char *)UI_SafeTranslateString(lVar8);
+      }
+      iVar7 = iVar7 + 1;
+      lVar8 = lVar8 + 0x119c;
+    } while (iVar7 < DAT_8439aebc);
+  }
+  pcVar6 = pcVar3;
+  if (pcVar3 == (char *)0x0) {
+    iVar7 = *(int *)(iVar2 + 0x24);
+    *(undefined4 *)(iVar7 + 4) = 0;
+    *(int *)(iVar2 + 0x24) = iVar7 + 8;
+    return 1;
+  }
+LAB_823fbba8:
+  do {
+    cVar5 = *pcVar3;
+    pcVar3 = pcVar3 + 1;
+  } while (cVar5 != '\0');
+  hksi_lua_pushlstring(iVar2,pcVar6,pcVar3 + (-1 - (int)pcVar6));
+  return 1;
 }
 
 
 // 0823FBBE0  LUI_CoD_LuaCall_GameTypeNameAbbreviated  (LUI/LUI_CoD_Lobby.cpp:4153)
 
-void LUI_CoD_LuaCall_GameTypeNameAbbreviated(void)
+undefined8 LUI_CoD_LuaCall_GameTypeNameAbbreviated(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  uint uVar1;
+  undefined8 uVar2;
+  longlong lVar3;
+  int iVar5;
+  undefined8 uVar4;
+  char *pcVar6;
+  char cVar7;
+  char *pcVar8;
+  uint local_30;
+  undefined4 local_2c [11];
+  
+  uVar2 = FUN_82c7e52c();
+  LUI_CoD_AttemptInferLocalClientAndController(&local_30,local_2c);
+  uVar1 = local_30;
+  if (1 < local_30) {
+    MyAssertHandler(0xffffffff82025560,0x524,0,0xffffffff82000ff8,local_30,2);
+  }
+  if (*(char *)(DAT_84365380 + 0x10) == '\0') {
+    if (((&DAT_830d7713)[uVar1 * 0x1dc] == '\0') ||
+       (iVar5 = CL_GetLocalClientConnectionState(local_30), iVar5 < 9)) {
+      cVar7 = Lobby_IsInLobby();
+      if ((cVar7 != '\0') && (*(char *)(DAT_847069ec + 0x10) == '\0')) {
+        Lobby_GetPartyData();
+        uVar4 = Party_GetPlaylistEntry();
+        pcVar6 = (char *)Playlist_GetLocalizedGametypeAbbrv(local_2c[0],uVar4);
+        goto LAB_823fbd0c;
+      }
+      lVar3 = Party_GetGametype();
+    }
+    else {
+      lVar3 = CG_GetLocalClientStaticGlobals(local_30);
+      if ((*(char *)(DAT_8303f784 + 0x10) != '\0') && (*(char *)(DAT_847069ec + 0x10) == '\0')) {
+        Lobby_GetPartyData();
+        uVar4 = Party_GetPlaylistEntry();
+        pcVar6 = (char *)Playlist_GetLocalizedGametypeAbbrv(local_2c[0],uVar4);
+        goto LAB_823fbd0c;
+      }
+      lVar3 = lVar3 + 0x24;
+    }
+  }
+  else {
+    lVar3 = Squads_GetEnemySquadMode();
+  }
+  pcVar6 = (char *)UI_GetGameTypeDisplayName(lVar3);
+LAB_823fbd0c:
+  if (((*(char *)(DAT_84365380 + 0x10) != '\0') && (cVar7 = Squads_FoundMatch(), cVar7 == '\0')) ||
+     (pcVar8 = pcVar6, pcVar6 == (char *)0x0)) {
+    pcVar6 = "";
+    pcVar8 = pcVar6;
+  }
+  do {
+    cVar7 = *pcVar6;
+    pcVar6 = pcVar6 + 1;
+  } while (cVar7 != '\0');
+  hksi_lua_pushlstring(uVar2,pcVar8,pcVar6 + (-1 - (int)pcVar8));
+  return 1;
 }
 
 
 // 0823FF000  LUI_CoD_LuaCall_SafeToStartLobbyTransition  (LUI/LUI_CoD_Lobby.cpp:4214)
 
-void LUI_CoD_LuaCall_SafeToStartLobbyTransition(void)
+undefined8 LUI_CoD_LuaCall_SafeToStartLobbyTransition(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  uint *puVar1;
+  int iVar3;
+  char cVar5;
+  int iVar4;
+  longlong lVar2;
+  ulonglong uVar6;
+  
+  iVar3 = FUN_82c7e52c();
+  uVar6 = 1;
+  cVar5 = Lobby_IsInRunningLobby();
+  if (cVar5 != '\0') {
+    iVar4 = Lobby_GetPartyData();
+    lVar2 = PartyClient_CountMembers();
+    if ((int)lVar2 < 2) {
+      lVar2 = 1;
+    }
+    uVar6 = (ulonglong)*(uint *)(DAT_830f17f8 + 0x10) - lVar2;
+    uVar6 = -(ulonglong)((*(uint *)(iVar4 + 0x1720) & 0x7c) != 0x40) &
+            -((ulonglong)(uVar6 == 0) + ((uVar6 & 0xffffffff) >> 0x1f)) & 1;
+  }
+  puVar1 = *(uint **)(iVar3 + 0x24);
+  puVar1[1] = 1;
+  *puVar1 = (uint)(uVar6 != 0);
+  *(uint **)(iVar3 + 0x24) = puVar1 + 2;
+  return 1;
 }
 
 
 // 0823FBD78  LUI_CoD_LuaCall_GetPartyStatus  (LUI/LUI_CoD_Lobby.cpp:4244)
 
-void LUI_CoD_LuaCall_GetPartyStatus(void)
+undefined8 LUI_CoD_LuaCall_GetPartyStatus(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  float *pfVar1;
+  uint uVar2;
+  int iVar4;
+  char cVar9;
+  undefined8 uVar3;
+  char *pcVar5;
+  char *pcVar6;
+  int iVar7;
+  char *pcVar8;
+  ulonglong uVar10;
+  uint local_30 [12];
+  
+  iVar4 = FUN_82c7e52c();
+  cVar9 = Lobby_IsInRunningLobby();
+  pcVar6 = "";
+  if (cVar9 == '\0') {
+    uVar3 = 0xffffffff830f3f38;
+    iVar7 = Party_InParty(0xffffffff830f3f38);
+    if (iVar7 != 0) goto LAB_823fbda4;
+    pcVar5 = "";
+    local_30[0] = 0xffffffff;
+LAB_823fbe18:
+    pcVar8 = pcVar6;
+    if (*pcVar5 != '\0') {
+      iVar7 = Sys_Milliseconds();
+      uVar2 = iVar7 / 500 & 3;
+      if (uVar2 == 1) {
+        uVar10 = 0xffffffff820283c8;
+        uVar3 = 0xffffffff82003ad8;
+      }
+      else if (uVar2 == 2) {
+        uVar10 = 0xffffffff820283cc;
+        uVar3 = 0xffffffff82003ad8;
+      }
+      else if (uVar2 == 3) {
+        uVar10 = 0xffffffff82013f08;
+        uVar3 = 0xffffffff82003ad8;
+      }
+      else {
+        uVar10 = 0xffffffff820283d0;
+        uVar3 = 0xffffffff82003ad8;
+      }
+      goto LAB_823fbdc4;
+    }
+  }
+  else {
+    uVar3 = Lobby_GetPartyData();
+LAB_823fbda4:
+    pcVar5 = (char *)Party_GetStatus(uVar3,local_30);
+    uVar10 = (ulonglong)local_30[0];
+    if ((int)local_30[0] < 1) goto LAB_823fbe18;
+    uVar3 = 0xffffffff820283d4;
+LAB_823fbdc4:
+    pcVar6 = (char *)va(uVar3,pcVar5,uVar10);
+    pcVar8 = pcVar6;
+    if (pcVar6 == (char *)0x0) {
+      iVar7 = *(int *)(iVar4 + 0x24);
+      *(undefined4 *)(iVar7 + 4) = 0;
+      *(int *)(iVar4 + 0x24) = iVar7 + 8;
+      goto LAB_823fbecc;
+    }
+  }
+  do {
+    cVar9 = *pcVar6;
+    pcVar6 = pcVar6 + 1;
+  } while (cVar9 != '\0');
+  hksi_lua_pushlstring(iVar4,pcVar8,pcVar6 + (-1 - (int)pcVar8));
+LAB_823fbecc:
+  pfVar1 = *(float **)(iVar4 + 0x24);
+  *pfVar1 = (float)(longlong)(int)local_30[0];
+  pfVar1[1] = 4.2039e-45;
+  *(float **)(iVar4 + 0x24) = pfVar1 + 2;
+  return 2;
 }
 
 
@@ -2214,11 +5706,69 @@ undefined8 LUI_CoD_LuaCall_GetSerachStatus(int param_1)
 
 // 0823FF0A8  LUI_CoD_LuaCall_GetSearchWidgetStatus  (LUI/LUI_CoD_Lobby.cpp:4324)
 
-void LUI_CoD_LuaCall_GetSearchWidgetStatus(void)
+undefined8 LUI_CoD_LuaCall_GetSearchWidgetStatus(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  bool bVar1;
+  float *pfVar2;
+  int iVar5;
+  ulonglong uVar3;
+  int iVar6;
+  int iVar7;
+  longlong lVar4;
+  
+  iVar5 = FUN_82c7e52c();
+  iVar7 = 0;
+  uVar3 = Party_GetLobbyMatchmakingStatus();
+  if ((uVar3 & 0xffffffff) < 4) {
+    bVar1 = (int)uVar3 != 0;
+    if (uVar3 == 1 && bVar1) {
+      iVar7 = 1;
+    }
+    else if (uVar3 == 2 && bVar1) {
+      iVar7 = 2;
+    }
+    else if (bVar1) {
+      iVar7 = 3;
+    }
+    else {
+      iVar6 = Lobby_GetPartyData();
+      if (iVar6 == 0) {
+        MyAssertHandler(0xffffffff820270d8,&DAT_000010f4,0,0xffffffff82000c0c,0xffffffff82028cb4);
+      }
+      if ((*(uint *)(iVar6 + 0x1720) & 0x7c) == 0x20) {
+        iVar7 = Sys_Milliseconds();
+        if (*(int *)(DAT_830f18b4 + 0x10) <
+            (int)((double)(longlong)(*(int *)(iVar6 + 0x16c8) - iVar7) * 0.001)) {
+          iVar7 = 6;
+        }
+        else {
+          iVar7 = 7;
+        }
+      }
+      else {
+        iVar7 = 3;
+        lVar4 = PartyClient_CountMembers(iVar6);
+        if ((int)lVar4 < 2) {
+          lVar4 = 1;
+        }
+        if (((longlong)((ulonglong)*(uint *)(DAT_830f17f8 + 0x10) - lVar4) < 1) &&
+           ((*(uint *)(iVar6 + 0x1720) & 0x80) != 0)) {
+          if ((*(uint *)(iVar6 + 0x1720) & 0x100) != 0) {
+            iVar7 = 5;
+          }
+        }
+        else {
+          iVar7 = 4;
+        }
+      }
+    }
+  }
+  pfVar2 = *(float **)(iVar5 + 0x24);
+  *pfVar2 = (float)(longlong)iVar7;
+  pfVar2[1] = 4.2039e-45;
+  *(float **)(iVar5 + 0x24) = pfVar2 + 2;
+  return 1;
 }
 
 
@@ -2329,21 +5879,120 @@ undefined8 LUI_CoD_LuaCall_IsItemUnlocked(int param_1)
 
 // 0823FC248  LUI_CoD_LuaCall_IsItemOfTypeUnlocked  (LUI/LUI_CoD_Lobby.cpp:4433)
 
-void LUI_CoD_LuaCall_IsItemOfTypeUnlocked(void)
+undefined8 LUI_CoD_LuaCall_IsItemOfTypeUnlocked(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  uint *puVar1;
+  uint uVar2;
+  int iVar4;
+  int iVar5;
+  undefined8 uVar3;
+  char cVar6;
+  ulonglong uVar7;
+  undefined8 uVar8;
+  undefined8 uVar9;
+  double dVar10;
+  
+  iVar4 = FUN_82c7e52c();
+  if ((((*(uint *)(iVar4 + 0x24) - *(uint *)(iVar4 + 0x28) & 0xfffffff8) == 0x18) &&
+      (*(uint *)(iVar4 + 0x28) < *(uint *)(iVar4 + 0x24))) &&
+     (iVar5 = hks_obj_isnumber(), iVar5 != 0)) {
+    iVar5 = *(int *)(iVar4 + 0x28);
+    if ((((iVar5 + 8U < *(uint *)(iVar4 + 0x24)) &&
+         ((uVar2 = *(uint *)(iVar5 + 0xc) & 0xf, uVar2 == 4 || (uVar2 == 3)))) &&
+        (iVar5 + 0x10U < *(uint *)(iVar4 + 0x24))) &&
+       ((uVar2 = *(uint *)(iVar5 + 0x14) & 0xf, uVar2 == 4 || (uVar2 == 3)))) goto LAB_823fc2e4;
+  }
+  luaL_error(iVar4,0xffffffff82028478);
+LAB_823fc2e4:
+  if (*(uint *)(iVar4 + 0x28) < *(uint *)(iVar4 + 0x24)) {
+    dVar10 = (double)hks_obj_tonumber(iVar4);
+    iVar5 = (int)dVar10;
+  }
+  else {
+    iVar5 = 0;
+  }
+  uVar3 = CL_LocalClientNumFromControllerIndex(iVar5);
+  uVar7 = (ulonglong)*(uint *)(iVar4 + 0x28) + 0x10;
+  if ((uVar7 & 0xffffffff) < (ulonglong)*(uint *)(iVar4 + 0x24)) {
+    uVar9 = hks_obj_tolstring(iVar4,uVar7,0);
+  }
+  else {
+    uVar9 = 0;
+  }
+  uVar7 = (ulonglong)*(uint *)(iVar4 + 0x28) + 8;
+  if ((uVar7 & 0xffffffff) < (ulonglong)*(uint *)(iVar4 + 0x24)) {
+    uVar8 = hks_obj_tolstring(iVar4,uVar7,0);
+  }
+  else {
+    uVar8 = 0;
+  }
+  cVar6 = GetIsItemOfTypeUnlockedStr(uVar3,uVar8,uVar9);
+  puVar1 = *(uint **)(iVar4 + 0x24);
+  *puVar1 = (uint)(cVar6 != '\0');
+  puVar1[1] = 1;
+  *(uint **)(iVar4 + 0x24) = puVar1 + 2;
+  return 1;
 }
 
 
 // 0823FC3B0  LUI_CoD_LuaCall_GetItemsUnlockedLastGame  (LUI/LUI_CoD_Lobby.cpp:4449)
 
-void LUI_CoD_LuaCall_GetItemsUnlockedLastGame(void)
+undefined8 LUI_CoD_LuaCall_GetItemsUnlockedLastGame(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  ushort uVar1;
+  float *pfVar2;
+  int iVar3;
+  int iVar4;
+  uint uVar5;
+  longlong lVar6;
+  ushort *puVar7;
+  double dVar8;
+  
+  iVar3 = FUN_82c7e524();
+  if ((((*(uint *)(iVar3 + 0x24) - *(uint *)(iVar3 + 0x28) & 0xfffffff8) != 8) ||
+      (*(uint *)(iVar3 + 0x24) <= *(uint *)(iVar3 + 0x28))) ||
+     (iVar4 = hks_obj_isnumber(), iVar4 == 0)) {
+    luaL_error(iVar3,0xffffffff820284bc);
+  }
+  if (*(uint *)(iVar3 + 0x28) < *(uint *)(iVar3 + 0x24)) {
+    dVar8 = (double)hks_obj_tonumber(iVar3);
+    iVar4 = (int)dVar8;
+  }
+  else {
+    iVar4 = 0;
+  }
+  uVar5 = CL_LocalClientNumFromControllerIndex(iVar4);
+  CG_FindItemsUnlockedLastGame();
+  if (1 < uVar5) {
+    MyAssertHandler(0xffffffff82025560,0x524,0,0xffffffff82000ff8,uVar5,2);
+  }
+  iVar4 = uVar5 * 0x1dc;
+  if (*(int *)(&DAT_830d78d8 + iVar4) < 1) {
+    iVar4 = *(int *)(iVar3 + 0x24);
+    *(undefined4 *)(iVar4 + 4) = 0;
+    *(int *)(iVar3 + 0x24) = iVar4 + 8;
+  }
+  else {
+    lua_createtable(iVar3,*(int *)(&DAT_830d78d8 + iVar4),0);
+    lVar6 = 0;
+    if (0 < *(int *)(&DAT_830d78d8 + iVar4)) {
+      puVar7 = (ushort *)(&DAT_830d78b6 + iVar4);
+      do {
+        puVar7 = puVar7 + 1;
+        uVar1 = *puVar7;
+        lVar6 = lVar6 + 1;
+        pfVar2 = *(float **)(iVar3 + 0x24);
+        pfVar2[1] = 4.2039e-45;
+        *pfVar2 = (float)uVar1;
+        *(float **)(iVar3 + 0x24) = pfVar2 + 2;
+        hks_obj_rawseti(iVar3,pfVar2 + -2,lVar6,pfVar2);
+        *(int *)(iVar3 + 0x24) = *(int *)(iVar3 + 0x24) + -8;
+      } while ((int)lVar6 < *(int *)(&DAT_830d78d8 + iVar4));
+    }
+  }
+  return 1;
 }
 
 
@@ -2580,11 +6229,65 @@ undefined8 LUI_CoD_LuaCall_GetServerCount(int param_1)
 
 // 0823FCB58  LUI_CoD_LuaCall_GetServerData  (LUI/LUI_CoD_Lobby.cpp:4592)
 
-void LUI_CoD_LuaCall_GetServerData(void)
+undefined8 LUI_CoD_LuaCall_GetServerData(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  char cVar1;
+  int iVar3;
+  int iVar4;
+  undefined8 uVar2;
+  char *pcVar5;
+  char *pcVar6;
+  double dVar7;
+  
+  iVar3 = FUN_82c7e524();
+  pcVar5 = "";
+  if (((((*(uint *)(iVar3 + 0x24) - *(uint *)(iVar3 + 0x28) & 0xfffffff8) != 0x18) ||
+       (*(uint *)(iVar3 + 0x24) <= *(uint *)(iVar3 + 0x28))) ||
+      (iVar4 = hks_obj_isnumber(), iVar4 == 0)) ||
+     (((*(uint *)(iVar3 + 0x24) <= *(int *)(iVar3 + 0x28) + 8U ||
+       (iVar4 = hks_obj_isnumber(iVar3), iVar4 == 0)) ||
+      ((*(uint *)(iVar3 + 0x24) <= *(int *)(iVar3 + 0x28) + 0x10U ||
+       (iVar4 = hks_obj_isnumber(iVar3), iVar4 == 0)))))) {
+    luaL_error(iVar3,0xffffffff8202865c);
+  }
+  pcVar6 = pcVar5;
+  if (((((*(uint *)(iVar3 + 0x24) - *(uint *)(iVar3 + 0x28) & 0xfffffff8) == 0x18) &&
+       (*(uint *)(iVar3 + 0x28) < *(uint *)(iVar3 + 0x24))) &&
+      ((iVar4 = hks_obj_isnumber(iVar3), iVar4 != 0 &&
+       (((*(int *)(iVar3 + 0x28) + 8U < *(uint *)(iVar3 + 0x24) &&
+         (iVar4 = hks_obj_isnumber(iVar3), iVar4 != 0)) &&
+        (*(int *)(iVar3 + 0x28) + 0x10U < *(uint *)(iVar3 + 0x24))))))) &&
+     (iVar4 = hks_obj_isnumber(iVar3), iVar4 != 0)) {
+    if (*(uint *)(iVar3 + 0x28) < *(uint *)(iVar3 + 0x24)) {
+      dVar7 = (double)hks_obj_tonumber(iVar3);
+      iVar4 = (int)dVar7;
+    }
+    else {
+      iVar4 = 0;
+    }
+    if (*(int *)(iVar3 + 0x28) + 8U < *(uint *)(iVar3 + 0x24)) {
+      hks_obj_tonumber(iVar3);
+    }
+    if (*(int *)(iVar3 + 0x28) + 0x10U < *(uint *)(iVar3 + 0x24)) {
+      hks_obj_tonumber(iVar3);
+    }
+    uVar2 = CL_LocalClientNumFromControllerIndex(iVar4);
+    pcVar5 = (char *)UI_FeederItemText(0x4000000000000000,0,uVar2,0);
+    pcVar6 = pcVar5;
+    if (pcVar5 == (char *)0x0) {
+      iVar4 = *(int *)(iVar3 + 0x24);
+      *(undefined4 *)(iVar4 + 4) = 0;
+      *(int *)(iVar3 + 0x24) = iVar4 + 8;
+      return 1;
+    }
+  }
+  do {
+    cVar1 = *pcVar5;
+    pcVar5 = pcVar5 + 1;
+  } while (cVar1 != '\0');
+  hksi_lua_pushlstring(iVar3,pcVar6,pcVar5 + (-1 - (int)pcVar6));
+  return 1;
 }
 
 
@@ -2948,61 +6651,496 @@ undefined8 LUI_CoD_LuaCall_GetMapImageByIndex(int param_1)
 
 // 0823FD6E8  LUI_CoD_LuaCall_IncludeMapInRotation  (LUI/LUI_CoD_Lobby.cpp:4772)
 
-void LUI_CoD_LuaCall_IncludeMapInRotation(void)
+undefined8 LUI_CoD_LuaCall_IncludeMapInRotation(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  uint uVar1;
+  uint uVar2;
+  int iVar3;
+  undefined4 uVar4;
+  uint uVar5;
+  bool bVar6;
+  int iVar8;
+  ulonglong uVar7;
+  undefined8 uVar9;
+  
+  iVar8 = FUN_82c7e52c();
+  uVar1 = *(uint *)(iVar8 + 0x28);
+  uVar2 = *(uint *)(iVar8 + 0x24);
+  if (((((uVar2 - uVar1 & 0xfffffff8) != 0x10) || (uVar2 <= uVar1)) ||
+      ((uVar5 = *(uint *)(uVar1 + 4) & 0xf, uVar5 != 4 && (uVar5 != 3)))) ||
+     ((uVar2 <= uVar1 + 8 || ((*(uint *)(uVar1 + 0xc) & 0xf) != 1)))) {
+    luaL_error(iVar8,0xffffffff820288e0);
+  }
+  uVar1 = *(uint *)(iVar8 + 0x28);
+  uVar2 = *(uint *)(iVar8 + 0x24);
+  if (((((uVar2 - uVar1 & 0xfffffff8) == 0x10) && (uVar1 < uVar2)) &&
+      ((uVar5 = *(uint *)(uVar1 + 4) & 0xf, uVar5 == 4 || (uVar5 == 3)))) &&
+     ((uVar1 + 8 < uVar2 && ((*(uint *)(uVar1 + 0xc) & 0xf) == 1)))) {
+    if (uVar1 < uVar2) {
+      uVar9 = hks_obj_tolstring(iVar8,uVar1,0);
+    }
+    else {
+      uVar9 = 0;
+    }
+    iVar3 = *(int *)(iVar8 + 0x28);
+    if (((iVar3 + 8U < *(uint *)(iVar8 + 0x24)) &&
+        (uVar1 = *(uint *)(iVar3 + 0xc) & 0xf, uVar1 != 0)) &&
+       ((uVar1 != 1 || (*(int *)(iVar3 + 8) != 0)))) {
+      bVar6 = true;
+    }
+    else {
+      bVar6 = false;
+    }
+    iVar8 = GameStateInfo_Get();
+    uVar4 = *(undefined4 *)(iVar8 + 0x18);
+    if (bVar6) {
+      uVar7 = PrivateMapRotation_AddNewEntry();
+      if ((uVar7 & 0xffffffff) != 0xffff) {
+        PrivateMapRotation_SetInitialMapSelection(uVar4,uVar7);
+      }
+    }
+    else {
+      PrivateMapRotation_RemoveEntry(uVar4,uVar9);
+    }
+  }
+  return 0;
 }
 
 
 // 0823FD860  LUI_CoD_LuaCall_IsMapInRotation  (LUI/LUI_CoD_Lobby.cpp:4805)
 
-void LUI_CoD_LuaCall_IsMapInRotation(void)
+undefined8 LUI_CoD_LuaCall_IsMapInRotation(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  uint uVar1;
+  uint *puVar2;
+  uint uVar3;
+  byte bVar4;
+  int iVar5;
+  int iVar6;
+  undefined8 uVar7;
+  uint uVar8;
+  uint *puVar9;
+  
+  iVar5 = FUN_82c7e520();
+  uVar8 = *(uint *)(iVar5 + 0x28);
+  bVar4 = 0;
+  if ((((*(uint *)(iVar5 + 0x24) - uVar8 & 0xfffffff8) != 8) || (*(uint *)(iVar5 + 0x24) <= uVar8))
+     || ((uVar8 = *(uint *)(uVar8 + 4) & 0xf, uVar8 != 4 && (uVar8 != 3)))) {
+    luaL_error(iVar5,0xffffffff82028918);
+  }
+  uVar8 = *(uint *)(iVar5 + 0x28);
+  uVar1 = *(uint *)(iVar5 + 0x24);
+  if ((((uVar1 - uVar8 & 0xfffffff8) == 8) && (uVar8 < uVar1)) &&
+     ((uVar3 = *(uint *)(uVar8 + 4) & 0xf, uVar3 == 4 || (uVar3 == 3)))) {
+    if (uVar8 < uVar1) {
+      uVar7 = hks_obj_tolstring(iVar5,uVar8,0);
+    }
+    else {
+      uVar7 = 0;
+    }
+    iVar6 = GameStateInfo_Get();
+    puVar2 = *(uint **)(iVar6 + 0x18);
+    bVar4 = 0;
+    uVar8 = 0;
+    if (*puVar2 != 0) {
+      puVar9 = puVar2 + 1;
+      do {
+        iVar6 = I_strncmp(uVar7,puVar9,0x10);
+        if (iVar6 == 0) {
+          bVar4 = 1;
+          break;
+        }
+        uVar8 = uVar8 + 1;
+        puVar9 = puVar9 + 5;
+      } while (uVar8 < *puVar2);
+    }
+  }
+  puVar2 = *(uint **)(iVar5 + 0x24);
+  puVar2[1] = 1;
+  *puVar2 = (uint)bVar4;
+  *(uint **)(iVar5 + 0x24) = puVar2 + 2;
+  return 1;
 }
 
 
 // 0823FD998  LUI_CoD_LuaCall_GetSquadMemberWeaponName  (LUI/LUI_CoD_Lobby.cpp:4835)
 
-void LUI_CoD_LuaCall_GetSquadMemberWeaponName(void)
+undefined8 LUI_CoD_LuaCall_GetSquadMemberWeaponName(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  char cVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  char *pcVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  char *pcVar8;
+  int iVar9;
+  int iVar10;
+  double dVar11;
+  int local_40 [2];
+  longlong local_38 [7];
+  
+  iVar2 = FUN_82c7e524();
+  pcVar5 = "";
+  if ((((((int)(*(uint *)(iVar2 + 0x24) - *(uint *)(iVar2 + 0x28) & 0xfffffff8) < 0x18) ||
+        (*(uint *)(iVar2 + 0x24) <= *(uint *)(iVar2 + 0x28))) ||
+       (iVar3 = hks_obj_isnumber(), iVar3 == 0)) ||
+      ((*(uint *)(iVar2 + 0x24) <= *(int *)(iVar2 + 0x28) + 8U ||
+       (iVar3 = hks_obj_isnumber(iVar2), iVar3 == 0)))) ||
+     ((*(uint *)(iVar2 + 0x24) <= *(int *)(iVar2 + 0x28) + 0x10U ||
+      (iVar3 = hks_obj_isnumber(iVar2), iVar3 == 0)))) {
+    luaL_error(iVar2,0xffffffff82000c0c,0xffffffff820275b8);
+  }
+  if (*(uint *)(iVar2 + 0x28) < *(uint *)(iVar2 + 0x24)) {
+    dVar11 = (double)hks_obj_tonumber(iVar2);
+    iVar3 = (int)dVar11;
+    local_38[0] = (longlong)iVar3;
+  }
+  else {
+    iVar3 = 0;
+  }
+  if (*(int *)(iVar2 + 0x28) + 8U < *(uint *)(iVar2 + 0x24)) {
+    dVar11 = (double)hks_obj_tonumber(iVar2);
+    iVar9 = (int)dVar11;
+    local_38[0] = (longlong)iVar9;
+  }
+  else {
+    iVar9 = 0;
+  }
+  if (*(int *)(iVar2 + 0x28) + 0x10U < *(uint *)(iVar2 + 0x24)) {
+    dVar11 = (double)hks_obj_tonumber(iVar2);
+    iVar10 = (int)dVar11;
+    local_38[0] = (longlong)iVar10;
+  }
+  else {
+    iVar10 = 0;
+  }
+  if ((*(int *)(iVar2 + 0x28) + 0x18U < *(uint *)(iVar2 + 0x24)) &&
+     (iVar4 = hks_obj_isnumber(iVar2), iVar4 != 0)) {
+    if (*(int *)(iVar2 + 0x28) + 0x18U < *(uint *)(iVar2 + 0x24)) {
+      dVar11 = (double)hks_obj_tonumber(iVar2);
+      local_40[0] = (int)dVar11;
+      local_38[0] = (longlong)local_40[0];
+    }
+    else {
+      local_40[0] = 0;
+    }
+  }
+  else {
+    LUI_CoD_AttemptInferLocalClientAndController(local_38,local_40);
+  }
+  iVar4 = GetLobbyMemberTypeForTeams(iVar9,iVar3,iVar10);
+  pcVar8 = pcVar5;
+  if (iVar4 < 1) {
+LAB_823fdc00:
+    uVar7 = 0xffffffff82028940;
+    uVar6 = 0x1314;
+  }
+  else {
+    if (3 < iVar4) {
+      if (iVar4 == 4) {
+        iVar3 = GetLobbyMemberSquadInfo(iVar3,iVar9,iVar10,local_40[0]);
+        if ((iVar3 != 0) &&
+           (pcVar5 = (char *)Squads_GetWeaponNameFromIndex(*(undefined4 *)(iVar3 + 0x28)),
+           pcVar8 = pcVar5, pcVar5 == (char *)0x0)) {
+          iVar3 = *(int *)(iVar2 + 0x24);
+          *(undefined4 *)(iVar3 + 4) = 0;
+          *(int *)(iVar2 + 0x24) = iVar3 + 8;
+          return 1;
+        }
+        goto LAB_823fdbcc;
+      }
+      goto LAB_823fdc00;
+    }
+    uVar7 = 0xffffffff82028998;
+    uVar6 = 0x1301;
+  }
+  MyAssertHandler(0xffffffff820270d8,uVar6,0,uVar7);
+LAB_823fdbcc:
+  do {
+    cVar1 = *pcVar5;
+    pcVar5 = pcVar5 + 1;
+  } while (cVar1 != '\0');
+  hksi_lua_pushlstring(iVar2,pcVar8,pcVar5 + (-1 - (int)pcVar8));
+  return 1;
 }
 
 
 // 0823FDC20  LUI_CoD_LuaCall_GetSquadMemberPlayercardInfo  (LUI/LUI_CoD_Lobby.cpp:4900)
 
-void LUI_CoD_LuaCall_GetSquadMemberPlayercardInfo(void)
+undefined8 LUI_CoD_LuaCall_GetSquadMemberPlayercardInfo(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  char cVar1;
+  short sVar2;
+  float *pfVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  char *pcVar7;
+  undefined8 uVar8;
+  undefined8 uVar9;
+  char *pcVar10;
+  int iVar11;
+  int iVar12;
+  double dVar13;
+  int local_40 [2];
+  longlong local_38 [7];
+  
+  iVar4 = FUN_82c7e524();
+  if ((((((int)(*(uint *)(iVar4 + 0x24) - *(uint *)(iVar4 + 0x28) & 0xfffffff8) < 0x18) ||
+        (*(uint *)(iVar4 + 0x24) <= *(uint *)(iVar4 + 0x28))) ||
+       (iVar5 = hks_obj_isnumber(), iVar5 == 0)) ||
+      ((*(uint *)(iVar4 + 0x24) <= *(int *)(iVar4 + 0x28) + 8U ||
+       (iVar5 = hks_obj_isnumber(iVar4), iVar5 == 0)))) ||
+     ((*(uint *)(iVar4 + 0x24) <= *(int *)(iVar4 + 0x28) + 0x10U ||
+      (iVar5 = hks_obj_isnumber(iVar4), iVar5 == 0)))) {
+    luaL_error(iVar4,0xffffffff82000c0c,0xffffffff820275b8);
+  }
+  if (*(uint *)(iVar4 + 0x28) < *(uint *)(iVar4 + 0x24)) {
+    dVar13 = (double)hks_obj_tonumber(iVar4);
+    iVar5 = (int)dVar13;
+    local_38[0] = (longlong)iVar5;
+  }
+  else {
+    iVar5 = 0;
+  }
+  if (*(int *)(iVar4 + 0x28) + 8U < *(uint *)(iVar4 + 0x24)) {
+    dVar13 = (double)hks_obj_tonumber(iVar4);
+    iVar11 = (int)dVar13;
+    local_38[0] = (longlong)iVar11;
+  }
+  else {
+    iVar11 = 0;
+  }
+  if (*(int *)(iVar4 + 0x28) + 0x10U < *(uint *)(iVar4 + 0x24)) {
+    dVar13 = (double)hks_obj_tonumber(iVar4);
+    iVar12 = (int)dVar13;
+    local_38[0] = (longlong)iVar12;
+  }
+  else {
+    iVar12 = 0;
+  }
+  if ((*(int *)(iVar4 + 0x28) + 0x18U < *(uint *)(iVar4 + 0x24)) &&
+     (iVar6 = hks_obj_isnumber(iVar4), iVar6 != 0)) {
+    if (*(int *)(iVar4 + 0x28) + 0x18U < *(uint *)(iVar4 + 0x24)) {
+      dVar13 = (double)hks_obj_tonumber(iVar4);
+      local_40[0] = (int)dVar13;
+      local_38[0] = (longlong)local_40[0];
+    }
+    else {
+      local_40[0] = 0;
+    }
+  }
+  else {
+    LUI_CoD_AttemptInferLocalClientAndController(local_38,local_40);
+  }
+  iVar6 = GetLobbyMemberTypeForTeams(iVar11,iVar5,iVar12);
+  if (0 < iVar6) {
+    if (iVar6 < 4) {
+      uVar8 = 0x1341;
+      uVar9 = 0xffffffff82028a48;
+      goto LAB_823fdf24;
+    }
+    if (iVar6 == 4) {
+      pcVar7 = (char *)GetLobbyMemberSquadInfo(iVar5,iVar11,iVar12,local_40[0]);
+      pcVar10 = pcVar7;
+      if (pcVar7 == (char *)0x0) {
+        return 0;
+      }
+      do {
+        cVar1 = *pcVar10;
+        pcVar10 = pcVar10 + 1;
+      } while (cVar1 != '\0');
+      hksi_lua_pushlstring(iVar4,pcVar7,pcVar10 + (-1 - (int)pcVar7));
+      pfVar3 = *(float **)(iVar4 + 0x24);
+      *pfVar3 = (float)(longlong)*(int *)(pcVar7 + 0x14);
+      pfVar3[1] = 4.2039e-45;
+      *(float **)(iVar4 + 0x24) = pfVar3 + 2;
+      iVar5 = *(int *)(pcVar7 + 0x18);
+      pfVar3[3] = 4.2039e-45;
+      pfVar3[2] = (float)(longlong)iVar5;
+      *(float **)(iVar4 + 0x24) = pfVar3 + 4;
+      sVar2 = *(short *)(pcVar7 + 0x22);
+      pfVar3[5] = 4.2039e-45;
+      pfVar3[4] = (float)(longlong)sVar2;
+      *(float **)(iVar4 + 0x24) = pfVar3 + 6;
+      sVar2 = *(short *)(pcVar7 + 0x24);
+      pfVar3[7] = 4.2039e-45;
+      pfVar3[6] = (float)(longlong)sVar2;
+      *(float **)(iVar4 + 0x24) = pfVar3 + 8;
+      sVar2 = *(short *)(pcVar7 + 0x26);
+      pfVar3[9] = 4.2039e-45;
+      pfVar3[8] = (float)(longlong)sVar2;
+      *(float **)(iVar4 + 0x24) = pfVar3 + 10;
+      return 6;
+    }
+  }
+  uVar8 = 0x1366;
+  uVar9 = 0xffffffff820289f8;
+LAB_823fdf24:
+  MyAssertHandler(0xffffffff820270d8,uVar8,0,uVar9);
+  return 0;
 }
 
 
 // 0823FDF40  LUI_CoD_LuaCall_GetSquadMemberInfo  (LUI/LUI_CoD_Lobby.cpp:4979)
 
-void LUI_CoD_LuaCall_GetSquadMemberInfo(void)
+undefined4 LUI_CoD_LuaCall_GetSquadMemberInfo(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  uint uVar1;
+  bool bVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  undefined4 uVar6;
+  double dVar7;
+  
+  iVar3 = FUN_82c7e52c();
+  uVar6 = 0;
+  if ((((*(uint *)(iVar3 + 0x24) - *(uint *)(iVar3 + 0x28) & 0xfffffff8) == 0x18) &&
+      (*(uint *)(iVar3 + 0x28) < *(uint *)(iVar3 + 0x24))) &&
+     (iVar4 = hks_obj_isnumber(), iVar4 != 0)) {
+    iVar4 = *(int *)(iVar3 + 0x28);
+    if (((iVar4 + 8U < *(uint *)(iVar3 + 0x24)) && ((*(uint *)(iVar4 + 0xc) & 0xf) == 1)) &&
+       ((iVar4 + 0x10U < *(uint *)(iVar3 + 0x24) && (iVar4 = hks_obj_isnumber(iVar3), iVar4 != 0))))
+    goto LAB_823fdfd0;
+  }
+  luaL_error(iVar3,0xffffffff82028ad8);
+LAB_823fdfd0:
+  if ((((*(uint *)(iVar3 + 0x24) - *(uint *)(iVar3 + 0x28) & 0xfffffff8) == 0x18) &&
+      (*(uint *)(iVar3 + 0x28) < *(uint *)(iVar3 + 0x24))) &&
+     (iVar4 = hks_obj_isnumber(iVar3), iVar4 != 0)) {
+    iVar4 = *(int *)(iVar3 + 0x28);
+    if ((((iVar4 + 8U < *(uint *)(iVar3 + 0x24)) && ((*(uint *)(iVar4 + 0xc) & 0xf) == 1)) &&
+        (iVar4 + 0x10U < *(uint *)(iVar3 + 0x24))) && (iVar4 = hks_obj_isnumber(iVar3), iVar4 != 0))
+    {
+      if (*(uint *)(iVar3 + 0x28) < *(uint *)(iVar3 + 0x24)) {
+        dVar7 = (double)hks_obj_tonumber(iVar3);
+        iVar4 = (int)dVar7;
+      }
+      else {
+        iVar4 = 0;
+      }
+      iVar5 = *(int *)(iVar3 + 0x28);
+      if (((iVar5 + 8U < *(uint *)(iVar3 + 0x24)) &&
+          (uVar1 = *(uint *)(iVar5 + 0xc) & 0xf, uVar1 != 0)) &&
+         ((uVar1 != 1 || (*(int *)(iVar5 + 8) != 0)))) {
+        bVar2 = true;
+      }
+      else {
+        bVar2 = false;
+      }
+      if (iVar5 + 0x10U < *(uint *)(iVar3 + 0x24)) {
+        dVar7 = (double)hks_obj_tonumber(iVar3);
+        iVar5 = (int)dVar7;
+      }
+      else {
+        iVar5 = 0;
+      }
+      if (bVar2) {
+        iVar4 = Squads_GetEnemySquadMemberInfoForLobby(iVar4);
+      }
+      else {
+        iVar4 = Squads_GetPlayerSquadMemberInfoForLobby(iVar5,iVar4);
+      }
+      uVar6 = 0;
+      if (iVar4 != 0) {
+        lua_createtable(iVar3,0,0);
+        uVar6 = 1;
+        LUI_SetTableString(0xffffffff82028ac8,iVar4,iVar3);
+        LUI_SetTableInt(0xffffffff820260dc,*(undefined4 *)(iVar4 + 0x14),iVar3);
+        LUI_SetTableInt(0xffffffff82028abc,*(undefined4 *)(iVar4 + 0x18),iVar3);
+        LUI_SetTableInt(0xffffffff82002f58,*(undefined2 *)(iVar4 + 0x1c),iVar3);
+        LUI_SetTableInt(0xffffffff82028ab4,*(undefined2 *)(iVar4 + 0x1e),iVar3);
+        LUI_SetTableInt(0xffffffff82002f50,*(undefined2 *)(iVar4 + 0x20),iVar3);
+        LUI_SetTableInt(0xffffffff82025ad4,*(undefined2 *)(iVar4 + 0x22),iVar3);
+        LUI_SetTableInt(0xffffffff82028aa4,*(undefined2 *)(iVar4 + 0x24),iVar3);
+        LUI_SetTableInt(0xffffffff82025ab8,*(undefined2 *)(iVar4 + 0x26),iVar3);
+        LUI_SetTableInt(0xffffffff82028a9c,*(undefined4 *)(iVar4 + 0x28),iVar3);
+      }
+    }
+  }
+  return uVar6;
 }
 
 
 // 0823FE208  LUI_CoD_LuaCall_IsMemberAISquadMember  (LUI/LUI_CoD_Lobby.cpp:5024)
 
-void LUI_CoD_LuaCall_IsMemberAISquadMember(void)
+undefined8 LUI_CoD_LuaCall_IsMemberAISquadMember(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined4 *puVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  undefined8 uVar5;
+  int iVar6;
+  double dVar7;
+  
+  iVar2 = FUN_82c7e528();
+  uVar5 = 0;
+  if (((((int)(*(uint *)(iVar2 + 0x24) - *(uint *)(iVar2 + 0x28) & 0xfffffff8) < 0x18) ||
+       (*(uint *)(iVar2 + 0x24) <= *(uint *)(iVar2 + 0x28))) ||
+      (iVar3 = hks_obj_isnumber(), iVar3 == 0)) ||
+     (((*(uint *)(iVar2 + 0x24) <= *(int *)(iVar2 + 0x28) + 8U ||
+       (iVar3 = hks_obj_isnumber(iVar2), iVar3 == 0)) ||
+      ((*(uint *)(iVar2 + 0x24) <= *(int *)(iVar2 + 0x28) + 0x10U ||
+       (iVar3 = hks_obj_isnumber(iVar2), iVar3 == 0)))))) {
+    luaL_error(iVar2,0xffffffff82028b20);
+  }
+  if ((((0x17 < (int)(*(uint *)(iVar2 + 0x24) - *(uint *)(iVar2 + 0x28) & 0xfffffff8)) &&
+       (*(uint *)(iVar2 + 0x28) < *(uint *)(iVar2 + 0x24))) &&
+      ((iVar3 = hks_obj_isnumber(iVar2), iVar3 != 0 &&
+       (((*(int *)(iVar2 + 0x28) + 8U < *(uint *)(iVar2 + 0x24) &&
+         (iVar3 = hks_obj_isnumber(iVar2), iVar3 != 0)) &&
+        (*(int *)(iVar2 + 0x28) + 0x10U < *(uint *)(iVar2 + 0x24))))))) &&
+     (iVar3 = hks_obj_isnumber(iVar2), iVar3 != 0)) {
+    if (*(uint *)(iVar2 + 0x28) < *(uint *)(iVar2 + 0x24)) {
+      dVar7 = (double)hks_obj_tonumber(iVar2);
+      iVar3 = (int)dVar7;
+    }
+    else {
+      iVar3 = 0;
+    }
+    if (*(int *)(iVar2 + 0x28) + 8U < *(uint *)(iVar2 + 0x24)) {
+      dVar7 = (double)hks_obj_tonumber(iVar2);
+      iVar6 = (int)dVar7;
+    }
+    else {
+      iVar6 = 0;
+    }
+    if (*(int *)(iVar2 + 0x28) + 0x10U < *(uint *)(iVar2 + 0x24)) {
+      dVar7 = (double)hks_obj_tonumber(iVar2);
+      iVar4 = (int)dVar7;
+    }
+    else {
+      iVar4 = 0;
+    }
+    iVar3 = GetLobbyMemberTypeForTeams(iVar6,iVar3,iVar4);
+    if (0 < iVar3) {
+      if (iVar3 < 4) {
+        puVar1 = *(undefined4 **)(iVar2 + 0x24);
+        uVar5 = 1;
+        *puVar1 = 0;
+        puVar1[1] = 1;
+        *(undefined4 **)(iVar2 + 0x24) = puVar1 + 2;
+      }
+      else if (iVar3 == 4) {
+        puVar1 = *(undefined4 **)(iVar2 + 0x24);
+        uVar5 = 1;
+        *puVar1 = 1;
+        puVar1[1] = 1;
+        *(undefined4 **)(iVar2 + 0x24) = puVar1 + 2;
+      }
+    }
+  }
+  return uVar5;
 }
 
 
@@ -3371,11 +7509,90 @@ undefined8 LUI_CoD_LuaCall_SelectedMember_InviteToClan(int param_1)
 
 // 0823FEAA8  LUI_CoD_LuaCall_SelectMember  (LUI/LUI_CoD_Lobby.cpp:5344)
 
-void LUI_CoD_LuaCall_SelectMember(void)
+undefined8 LUI_CoD_LuaCall_SelectMember(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int iVar4;
+  int iVar5;
+  undefined8 uVar1;
+  int iVar6;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  int iVar7;
+  int iVar8;
+  double dVar9;
+  
+  iVar4 = FUN_82c7e524();
+  if (((((((*(uint *)(iVar4 + 0x24) - *(uint *)(iVar4 + 0x28) & 0xfffffff8) != 0x20) ||
+         (*(uint *)(iVar4 + 0x24) <= *(uint *)(iVar4 + 0x28))) ||
+        (iVar5 = hks_obj_isnumber(), iVar5 == 0)) ||
+       ((*(uint *)(iVar4 + 0x24) <= *(int *)(iVar4 + 0x28) + 8U ||
+        (iVar5 = hks_obj_isnumber(iVar4), iVar5 == 0)))) ||
+      ((*(uint *)(iVar4 + 0x24) <= *(int *)(iVar4 + 0x28) + 0x10U ||
+       ((iVar5 = hks_obj_isnumber(iVar4), iVar5 == 0 ||
+        (*(uint *)(iVar4 + 0x24) <= *(int *)(iVar4 + 0x28) + 0x18U)))))) ||
+     (iVar5 = hks_obj_isnumber(iVar4), iVar5 == 0)) {
+    luaL_error(iVar4,0xffffffff82028c48);
+  }
+  if (*(uint *)(iVar4 + 0x28) < *(uint *)(iVar4 + 0x24)) {
+    dVar9 = (double)hks_obj_tonumber(iVar4);
+    iVar5 = (int)dVar9;
+  }
+  else {
+    iVar5 = 0;
+  }
+  uVar1 = CL_LocalClientNumFromControllerIndex(iVar5);
+  if (*(int *)(iVar4 + 0x28) + 8U < *(uint *)(iVar4 + 0x24)) {
+    dVar9 = (double)hks_obj_tonumber(iVar4);
+    iVar7 = (int)dVar9;
+  }
+  else {
+    iVar7 = 0;
+  }
+  if (*(int *)(iVar4 + 0x28) + 0x10U < *(uint *)(iVar4 + 0x24)) {
+    dVar9 = (double)hks_obj_tonumber(iVar4);
+    iVar8 = (int)dVar9;
+  }
+  else {
+    iVar8 = 0;
+  }
+  if (*(int *)(iVar4 + 0x28) + 0x18U < *(uint *)(iVar4 + 0x24)) {
+    dVar9 = (double)hks_obj_tonumber(iVar4);
+    iVar4 = (int)dVar9;
+  }
+  else {
+    iVar4 = 0;
+  }
+  iVar6 = GetLobbyMemberTypeForTeams(iVar8,iVar7,iVar4);
+  if (0 < iVar6) {
+    if (iVar6 < 3) {
+      iVar4 = Party_CountUIVisibleMembers(0xffffffff830f3f38);
+      if ((iVar8 < 0) || (iVar4 <= iVar8)) {
+        DAT_84427ec8 = Live_GetXuid(iVar5);
+      }
+      else {
+        DAT_84427ec8 = GetPartyMemberXuid(uVar1,iVar8);
+      }
+      DAT_84427ed0 = DAT_84427ec8;
+      PartyUI_UpdatePartyDvars(uVar1,iVar8,0xffffffff830f3f38);
+      return 0;
+    }
+    if (iVar6 == 3) {
+      if (iVar7 == 3) {
+        uVar2 = GetTeamMemberXuid(uVar1,iVar4,iVar8);
+      }
+      else {
+        uVar2 = GetLobbyMemberXuid(uVar1,iVar8);
+      }
+      DAT_84427ec8 = uVar2;
+      DAT_84427ed0 = uVar2;
+      uVar3 = Lobby_GetPartyData();
+      PartyUI_UpdatePartyDvars(uVar1,iVar8,uVar3,uVar2);
+      return 0;
+    }
+  }
+  Com_PrintWarning(0x10,0xffffffff82028c08);
+  return 0;
 }
 
 

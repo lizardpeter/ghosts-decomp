@@ -2,11 +2,21 @@
 
 // 082C597F0  bdContextUserStorageFileInfo::bdContextUserStorageFileInfo  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdStorage/bdContextUserStorageFileInfo.cpp:16)
 
-void bdContextUserStorageFileInfo__bdContextUserStorageFileInfo(void)
+undefined4 * bdContextUserStorageFileInfo__bdContextUserStorageFileInfo(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined4 *puVar1;
+  
+  puVar1 = (undefined4 *)FUN_82c7e52c();
+  bdTaskResult__bdTaskResult();
+  puVar1[1] = 0;
+  *puVar1 = &PTR_bdContextUserStorageFileInfo___scalar_deleting_destructor__822b3480;
+  puVar1[2] = 0;
+  puVar1[3] = 2;
+  bdUserAccountID__bdUserAccountID(puVar1 + 4);
+  puVar1[0x2c] = 0;
+  memset(puVar1 + 0xc,0,0x80);
+  return puVar1;
 }
 
 
@@ -27,11 +37,84 @@ void bdContextUserStorageFileInfo___bdContextUserStorageFileInfo(undefined4 *par
 
 // 082C59968  bdContextUserStorageFileInfo::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdStorage/bdContextUserStorageFileInfo.cpp:25)
 
-void bdContextUserStorageFileInfo__deserialize(void)
+/* WARNING: Removing unreachable block (ram,0x82c59a20) */
+
+undefined8 bdContextUserStorageFileInfo__deserialize(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  uint uVar1;
+  bool bVar2;
+  int iVar3;
+  char cVar4;
+  uint *puVar5;
+  longlong lVar6;
+  uint *puVar8;
+  undefined8 uVar7;
+  char in_RESERVE;
+  undefined1 local_30 [4];
+  undefined1 local_2c [44];
+  
+  iVar3 = FUN_82c7e528();
+  puVar5 = (uint *)param_2;
+  cVar4 = bdByteBuffer__readUInt32(*puVar5,iVar3 + 0xb0);
+  if (cVar4 == '\0') {
+LAB_82c599c0:
+    bVar2 = false;
+  }
+  else {
+    cVar4 = bdByteBuffer__readUInt32(*puVar5,iVar3 + 4);
+    bVar2 = true;
+    if (cVar4 == '\0') goto LAB_82c599c0;
+  }
+  if (bVar2) {
+    cVar4 = bdByteBuffer__readUInt32(*puVar5,iVar3 + 8);
+    bVar2 = true;
+    if (cVar4 == '\0') goto LAB_82c599e4;
+  }
+  else {
+LAB_82c599e4:
+    bVar2 = false;
+  }
+  if (bVar2) {
+    cVar4 = bdByteBuffer__readBool(*puVar5,local_30);
+    bVar2 = true;
+    if (cVar4 == '\0') goto LAB_82c59a0c;
+  }
+  else {
+LAB_82c59a0c:
+    bVar2 = false;
+  }
+  *(undefined4 *)(iVar3 + 0xc) = 0;
+  if (bVar2) {
+    if ((ulonglong)*puVar5 != 0) {
+      lVar6 = (ulonglong)*puVar5 + 4;
+      bVar2 = false;
+      do {
+        puVar8 = (uint *)lVar6;
+        if (in_RESERVE != '\0') {
+          uVar1 = storeWordConditionalIndexed((ulonglong)*puVar8 + 1,0,lVar6);
+          *puVar8 = uVar1;
+          bVar2 = true;
+        }
+      } while (!bVar2);
+    }
+    cVar4 = ContextSerialization__readUserID(local_2c,iVar3 + 0x10);
+    bVar2 = true;
+    if (cVar4 == '\0') goto LAB_82c59a80;
+  }
+  else {
+LAB_82c59a80:
+    bVar2 = false;
+  }
+  if (bVar2) {
+    cVar4 = bdByteBuffer__readString(*puVar5,iVar3 + 0x30,0x80);
+    uVar7 = 1;
+    if (cVar4 != '\0') goto LAB_82c59aac;
+  }
+  uVar7 = 0;
+LAB_82c59aac:
+  bdReference<bdByteBuffer>___bdReference<bdByteBuffer>(param_2);
+  return uVar7;
 }
 
 

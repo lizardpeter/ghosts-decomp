@@ -5,7 +5,83 @@
 char * fgets(char *_Buf,int _MaxCount,FILE *_File)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0(_Buf,_MaxCount,_File);
+  char *pcVar1;
+  int *piVar2;
+  uint uVar3;
+  int iVar4;
+  undefined *puVar5;
+  undefined *puVar6;
+  longlong lVar7;
+  longlong lVar8;
+  char *pcVar9;
+  FILE *_File_00;
+  char *local_50;
+  
+  lVar7 = (longlong)(int)_File;
+  lVar8 = (longlong)_MaxCount;
+  pcVar1 = (char *)FUN_82a8cfd0(_Buf);
+  iVar4 = (int)lVar8;
+  if ((((pcVar1 == (char *)0x0) && (iVar4 != 0)) || (iVar4 < 0)) ||
+     (lVar7 == lVar7 + -1 + (ulonglong)(lVar7 == 0))) {
+    piVar2 = _errno();
+    *piVar2 = 0x16;
+    _invalid_parameter_noinfo();
+  }
+  else if (iVar4 != 0) {
+    _File_00 = (FILE *)lVar7;
+    _lock_file(_File_00);
+    local_50 = pcVar1;
+    if ((_File_00->_flag & 0x40U) == 0) {
+      uVar3 = _fileno(_File_00);
+      if ((uVar3 == 0xffffffff) || (uVar3 == 0xfffffffe)) {
+        puVar5 = &DAT_82c14ad0;
+      }
+      else {
+        puVar5 = (undefined *)((&DAT_8484df40)[(int)uVar3 >> 5] + (uVar3 & 0x1f) * 0x48);
+      }
+      puVar6 = &DAT_82c14ad0;
+      if ((puVar5[0x28] & 0xfe) == 0) {
+        if ((uVar3 != 0xffffffff) && (uVar3 != 0xfffffffe)) {
+          puVar6 = (undefined *)((&DAT_8484df40)[(int)uVar3 >> 5] + (uVar3 & 0x1f) * 0x48);
+        }
+        if ((puVar6[0x28] & 1) == 0) goto LAB_82a92318;
+      }
+      piVar2 = _errno();
+      *piVar2 = 0x16;
+      _invalid_parameter_noinfo();
+      local_50 = (char *)0x0;
+    }
+LAB_82a92318:
+    pcVar9 = pcVar1;
+    if (local_50 != (char *)0x0) {
+      do {
+        lVar8 = lVar8 + -1;
+        if (lVar8 == 0) break;
+        lVar7 = (ulonglong)(uint)_File_00->_cnt - 1;
+        _File_00->_cnt = (int)lVar7;
+        if (lVar7 < 0) {
+          uVar3 = _filbuf(_File_00);
+        }
+        else {
+          uVar3 = (uint)(byte)*_File_00->_ptr;
+          _File_00->_ptr = _File_00->_ptr + 1;
+        }
+        if (uVar3 == 0xffffffff) {
+          if (pcVar9 == pcVar1) {
+            local_50 = (char *)0x0;
+            goto LAB_82a9239c;
+          }
+          break;
+        }
+        *pcVar9 = (char)uVar3;
+        pcVar9 = pcVar9 + 1;
+      } while ((char)uVar3 != '\n');
+      *pcVar9 = '\0';
+    }
+LAB_82a9239c:
+    FUN_82a923d4();
+    return local_50;
+  }
+  return (char *)0x0;
 }
 

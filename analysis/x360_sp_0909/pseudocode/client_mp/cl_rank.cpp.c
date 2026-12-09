@@ -19,25 +19,21 @@ long CL_GetRankForXpTable(undefined8 param_1,ulonglong param_2)
   
   iVar2 = FUN_82a8cfc4();
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82045358,0x1d,0,0xffffffff82000bdc,0xffffffff82045344);
   }
   StringTable_GetAsset(param_2,local_60);
   if (local_60[0] == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82045358,0x20,0,0xffffffff82000bdc,0xffffffff82007b24);
   }
   lVar1 = StringTable_LookupRowNumForValue(local_60[0],0,0xffffffff8204533c);
   lVar1 = lVar1 + 1;
   iVar9 = (int)lVar1;
   if (iVar9 < 1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82045358,0x23,0,0xffffffff82000bdc,0xffffffff8204532c);
   }
   lVar7 = (ulonglong)*(uint *)(local_60[0] + 8) - 1;
   iVar8 = (int)lVar7;
   if (iVar8 < iVar9) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82045358,0x25,0,0xffffffff82000bdc,0xffffffff82045318);
   }
   uVar6 = iVar8 - iVar9;
@@ -49,7 +45,6 @@ long CL_GetRankForXpTable(undefined8 param_1,ulonglong param_2)
       pcVar3 = (char *)StringTable_GetColumnValueForRow(local_60[0],lVar10,7);
       lVar5 = atol(pcVar3);
       if (lVar5 < lVar4) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff82045358,0x30,0,0xffffffff82000bdc,0xffffffff82045308);
       }
       if (iVar2 < lVar4) {
@@ -64,13 +59,12 @@ long CL_GetRankForXpTable(undefined8 param_1,ulonglong param_2)
       ;
     } while ((int)lVar1 < (int)lVar7);
   }
-  if ((-1 < (int)lVar10) && ((int)lVar10 < *(int *)(local_60[0] + 8))) {
-    pcVar3 = (char *)StringTable_GetColumnValueForRow(local_60[0],lVar10,0);
-    lVar4 = atol(pcVar3);
-    return lVar4;
+  if (((int)lVar10 < 0) || (*(int *)(local_60[0] + 8) <= (int)lVar10)) {
+    MyAssertHandler(0xffffffff82045358,0x3b,0,0xffffffff820452d4,0xffffffff820452e4,lVar10);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff82045358,0x3b,0,0xffffffff820452d4,0xffffffff820452e4,lVar10);
+  pcVar3 = (char *)StringTable_GetColumnValueForRow(local_60[0],lVar10,0);
+  lVar4 = atol(pcVar3);
+  return lVar4;
 }
 
 
@@ -106,11 +100,31 @@ void CL_GetRankForXpSO(undefined8 param_1)
 
 // 082417D00  CL_GetXpForRankTable  (client_mp/cl_rank.cpp:84)
 
-void CL_GetXpForRankTable(void)
+long CL_GetXpForRankTable(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  undefined8 uVar1;
+  char *_Str;
+  long lVar2;
+  int local_30 [12];
+  
+  uVar1 = FUN_82a8cfd8();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82045358,0x58,0,0xffffffff82000bdc,0xffffffff82045344);
+  }
+  StringTable_GetAsset(param_2,local_30);
+  if (local_30[0] == 0) {
+    MyAssertHandler(0xffffffff82045358,0x5b,0,0xffffffff82000bdc,0xffffffff82007b24);
+  }
+  uVar1 = va(0xffffffff82011a24,uVar1);
+  _Str = (char *)StringTable_Lookup(local_30[0],0,uVar1,2);
+  if (*_Str == '\0') {
+    lVar2 = 100000000;
+  }
+  else {
+    lVar2 = atol(_Str);
+  }
+  return lVar2;
 }
 
 
@@ -146,11 +160,27 @@ void CL_GetXpForRankSO(undefined8 param_1)
 
 // 082417DF8  CL_GetRankDataFromTable  (client_mp/cl_rank.cpp:124)
 
-void CL_GetRankDataFromTable(void)
+void CL_GetRankDataFromTable(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  undefined8 uVar1;
+  int local_40;
+  undefined1 auStack_3c [60];
+  
+  uVar1 = FUN_82a8cfd4();
+  if (0x11 < (param_2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff82045358,0x81,0,0xffffffff820453ec,param_2,0x12);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82045358,0x82,0,0xffffffff82000bdc,0xffffffff82045344);
+  }
+  StringTable_GetAsset(param_3,&local_40);
+  if (local_40 == 0) {
+    MyAssertHandler(0xffffffff82045358,0x85,0,0xffffffff82000bdc,0xffffffff82007b24);
+  }
+  Com_sprintf(auStack_3c,4,0xffffffff82024d4c,uVar1);
+  StringTable_Lookup(local_40,0,auStack_3c,param_2);
+  return;
 }
 
 
@@ -184,23 +214,75 @@ void CL_GetRankDataSO(undefined8 param_1,undefined8 param_2)
 }
 
 
-// 082418040  CL_GetAlienRankIcon  (client_mp/cl_rank.cpp:194)
+// 082417F08  CL_GetRankIcon  (client_mp/cl_rank.cpp:161)
 
-void CL_GetAlienRankIcon(void)
+void CL_GetRankIcon(undefined8 param_1,undefined8 param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 uVar1;
+  undefined4 uVar2;
+  char cVar3;
+  int local_30;
+  undefined1 auStack_2c [44];
+  
+  uVar1 = FUN_82a8cfd8();
+  if ((int)uVar1 < 0) {
+    MyAssertHandler(0xffffffff82045358,0xa6,0,0xffffffff82045448,0xffffffff82045458,uVar1);
+  }
+  if ((int)param_2 < 0) {
+    MyAssertHandler(0xffffffff82045358,0xa7,0,0xffffffff82045424,0xffffffff82045438,param_2);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82045358,0xa8,0,0xffffffff82000bdc,0xffffffff82004784);
+  }
+  StringTable_GetAsset(0xffffffff820453d8,&local_30);
+  if (local_30 == 0) {
+    MyAssertHandler(0xffffffff82045358,0xb0,0,0xffffffff82000bdc,0xffffffff82007b24);
+  }
+  Com_sprintf(auStack_2c,4,0xffffffff82024d4c,uVar1);
+  uVar1 = StringTable_Lookup(local_30,0,auStack_2c,6);
+  uVar2 = Material_RegisterHandle(uVar1,7);
+  *(undefined4 *)param_3 = uVar2;
+  cVar3 = Material_IsDefault();
+  if (cVar3 != '\0') {
+    *(undefined4 *)param_3 = 0;
+  }
+  return;
+}
+
+
+// 082418040  CL_GetAlienRankIcon  (client_mp/cl_rank.cpp:194)
+
+void CL_GetAlienRankIcon(undefined8 param_1,undefined8 param_2,undefined4 *param_3)
+
+{
   MyAssertHandler(0xffffffff82045358,0xd8,0,0xffffffff82045464);
+  *param_3 = 0;
+  return;
 }
 
 
 // 082418090  CL_GetMaxRankFromFile  (client_mp/cl_rank.cpp:223)
 
-void CL_GetMaxRankFromFile(void)
+longlong CL_GetMaxRankFromFile(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  ulonglong uVar1;
+  char *_Str;
+  long lVar2;
+  int local_30 [12];
+  
+  uVar1 = FUN_82a8cfdc();
+  if ((uVar1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82045358,0xe3,0,0xffffffff82000bdc,0xffffffff82045344);
+  }
+  StringTable_GetAsset(uVar1,local_30);
+  if (local_30[0] == 0) {
+    MyAssertHandler(0xffffffff82045358,0xe6,0,0xffffffff82000bdc,0xffffffff82007b24);
+  }
+  _Str = (char *)StringTable_Lookup(local_30[0],0,0xffffffff8204533c,1);
+  lVar2 = atol(_Str);
+  return (longlong)lVar2 + 1;
 }
 
 
@@ -236,11 +318,27 @@ void CL_GetMaxRankSO(void)
 
 // 082418160  CL_GetMaxXPFromFile  (client_mp/cl_rank.cpp:257)
 
-void CL_GetMaxXPFromFile(void)
+long CL_GetMaxXPFromFile(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  ulonglong uVar1;
+  undefined8 uVar2;
+  char *_Str;
+  long lVar3;
+  int local_30 [12];
+  
+  uVar1 = FUN_82a8cfdc();
+  if ((uVar1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82045358,0x106,0,0xffffffff82000bdc,0xffffffff82045344);
+  }
+  StringTable_GetAsset(uVar1,local_30);
+  if (local_30[0] == 0) {
+    MyAssertHandler(0xffffffff82045358,0x109,0,0xffffffff82000bdc,0xffffffff82007b24);
+  }
+  uVar2 = StringTable_Lookup(local_30[0],0,0xffffffff8204533c,1);
+  _Str = (char *)StringTable_Lookup(local_30[0],0,uVar2,7);
+  lVar3 = atol(_Str);
+  return lVar3;
 }
 
 

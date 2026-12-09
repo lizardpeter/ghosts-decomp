@@ -72,6 +72,90 @@
   0824BB1A8  EBE1FFF0             ld r31,-0x10(r1)
   0824BB1AC  4E800020             blr
 
+; 0824BB440  DevGui_GetScreenLeft  (devgui/devgui_util.cpp:48)
+  0824BB440  7D8802A6             mfspr r12,LR
+  0824BB444  9181FFF8             stw r12,-0x8(r1)
+  0824BB448  9421FFA0             stwu r1,-0x60(r1)
+  0824BB44C  3D608202             lis r11,-0x7dfe
+  0824BB450  38A00001             li r5,0x1
+  0824BB454  C02B6864             lfs f1,0x6864(r11)
+  0824BB458  4BF74101             bl 0x8242f558
+  0824BB45C  3D408200             lis r10,-0x7e00
+  0824BB460  C00A1C94             lfs f0,0x1c94(r10)
+  0824BB464  EC21002A             fadds f1,f1,f0
+  0824BB468  485D1E49             bl 0x82a8d2b0
+  0824BB46C  FC000818             frsp f0,f1
+  0824BB470  FDA0001E             fctiwz f13,f0
+  0824BB474  D9A10050             stfd f13,0x50(r1)
+  0824BB478  80610054             lwz r3,0x54(r1)
+  0824BB47C  38210060             addi r1,r1,0x60
+  0824BB480  8181FFF8             lwz r12,-0x8(r1)
+  0824BB484  7D8803A6             mtspr LR,r12
+  0824BB488  4E800020             blr
+
+; 0824BB490  DevGui_GetScreenTop  (devgui/devgui_util.cpp:60)
+  0824BB490  7D8802A6             mfspr r12,LR
+  0824BB494  9181FFF8             stw r12,-0x8(r1)
+  0824BB498  9421FFA0             stwu r1,-0x60(r1)
+  0824BB49C  3D608202             lis r11,-0x7dfe
+  0824BB4A0  38A00001             li r5,0x1
+  0824BB4A4  C02B6864             lfs f1,0x6864(r11)
+  0824BB4A8  4BF740B1             bl 0x8242f558
+  0824BB4AC  3D408200             lis r10,-0x7e00
+  0824BB4B0  C00A1C94             lfs f0,0x1c94(r10)
+  0824BB4B4  EC21002A             fadds f1,f1,f0
+  0824BB4B8  485D1DF9             bl 0x82a8d2b0
+  0824BB4BC  FC000818             frsp f0,f1
+  0824BB4C0  FDA0001E             fctiwz f13,f0
+  0824BB4C4  D9A10050             stfd f13,0x50(r1)
+  0824BB4C8  80610054             lwz r3,0x54(r1)
+  0824BB4CC  38210060             addi r1,r1,0x60
+  0824BB4D0  8181FFF8             lwz r12,-0x8(r1)
+  0824BB4D4  7D8803A6             mtspr LR,r12
+  0824BB4D8  4E800020             blr
+
+; 0824BB4E0  DevGui_GetScreenRight  (devgui/devgui_util.cpp:72)
+  0824BB4E0  7D8802A6             mfspr r12,LR
+  0824BB4E4  9181FFF8             stw r12,-0x8(r1)
+  0824BB4E8  9421FFA0             stwu r1,-0x60(r1)
+  0824BB4EC  3D608202             lis r11,-0x7dfe
+  0824BB4F0  38A00003             li r5,0x3
+  0824BB4F4  C02B6864             lfs f1,0x6864(r11)
+  0824BB4F8  4BF74061             bl 0x8242f558
+  0824BB4FC  3D408200             lis r10,-0x7e00
+  0824BB500  C00A1C94             lfs f0,0x1c94(r10)
+  0824BB504  EC21002A             fadds f1,f1,f0
+  0824BB508  485D1DA9             bl 0x82a8d2b0
+  0824BB50C  FC000818             frsp f0,f1
+  0824BB510  FDA0001E             fctiwz f13,f0
+  0824BB514  D9A10050             stfd f13,0x50(r1)
+  0824BB518  80610054             lwz r3,0x54(r1)
+  0824BB51C  38210060             addi r1,r1,0x60
+  0824BB520  8181FFF8             lwz r12,-0x8(r1)
+  0824BB524  7D8803A6             mtspr LR,r12
+  0824BB528  4E800020             blr
+
+; 0824BB530  DevGui_GetScreenBottom  (devgui/devgui_util.cpp:93)
+  0824BB530  7D8802A6             mfspr r12,LR
+  0824BB534  9181FFF8             stw r12,-0x8(r1)
+  0824BB538  9421FFA0             stwu r1,-0x60(r1)
+  0824BB53C  3D608202             lis r11,-0x7dfe
+  0824BB540  38A00003             li r5,0x3
+  0824BB544  C02B6864             lfs f1,0x6864(r11)
+  0824BB548  4BF741B9             bl 0x8242f700
+  0824BB54C  3D408200             lis r10,-0x7e00
+  0824BB550  C00A1C94             lfs f0,0x1c94(r10)
+  0824BB554  EC21002A             fadds f1,f1,f0
+  0824BB558  485D1D59             bl 0x82a8d2b0
+  0824BB55C  FC000818             frsp f0,f1
+  0824BB560  FDA0001E             fctiwz f13,f0
+  0824BB564  D9A10050             stfd f13,0x50(r1)
+  0824BB568  80610054             lwz r3,0x54(r1)
+  0824BB56C  38210060             addi r1,r1,0x60
+  0824BB570  8181FFF8             lwz r12,-0x8(r1)
+  0824BB574  7D8803A6             mtspr LR,r12
+  0824BB578  4E800020             blr
+
 ; 0824BB1B0  DevGui_DrawBox  (devgui/devgui_util.cpp:114)
   0824BB1B0  7D8802A6             mfspr r12,LR
   0824BB1B4  485D1E19             bl 0x82a8cfcc
@@ -428,14 +512,262 @@ LAB_824bb638:
 ; 0824BB908  DevGui_DrawLine  (devgui/devgui_util.cpp:243)
   0824BB908  7D8802A6             mfspr r12,LR
   0824BB90C  485D16CD             bl 0x82a8cfd8
+  0824BB910  3981FFD8             subi r12,r1,0x28
+  0824BB914  485D1B21             bl 0x82a8d434
+  0824BB918  9421FF10             stwu r1,-0xf0(r1)
+  0824BB91C  C0040000             lfs f0,0x0(r4)
+  0824BB920  3D608202             lis r11,-0x7dfe
+  0824BB924  C1A30000             lfs f13,0x0(r3)
+  0824BB928  3D408200             lis r10,-0x7e00
+  0824BB92C  ED806828             fsubs f12,f0,f13
+  0824BB930  C1640004             lfs f11,0x4(r4)
+  0824BB934  C1430004             lfs f10,0x4(r3)
+  0824BB938  ED206828             fsubs f9,f0,f13
+  0824BB93C  ECCD0028             fsubs f6,f13,f0
+  0824BB940  7C7D1B78             or r29,r3,r3
+  0824BB944  ED0B5028             fsubs f8,f11,f10
+  0824BB948  C3EB2004             lfs f31,0x2004(r11)
+  0824BB94C  ECEB5028             fsubs f7,f11,f10
+  0824BB950  C3CA1C94             lfs f30,0x1c94(r10)
+  0824BB954  ECAA5828             fsubs f5,f10,f11
+  0824BB958  7C9C2378             or r28,r4,r4
+  0824BB95C  7CBE2B78             or r30,r5,r5
+  0824BB960  7CDF3378             or r31,r6,r6
+  0824BB964  EC8C0332             fmuls f4,f12,f12
+  0824BB968  FC69036E             fsel f3,f9,f13,f0
+  0824BB96C  FC26036E             fsel f1,f6,f13,f0
+  0824BB970  FC475AAE             fsel f2,f7,f10,f11
+  0824BB974  FC055AAE             fsel f0,f5,f10,f11
+  0824BB978  EDA8223A             fmadds f13,f8,f8,f4
+  0824BB97C  ED611828             fsubs f11,f1,f3
+  0824BB980  ED401028             fsubs f10,f0,f2
+  0824BB984  ED20682C             fsqrts f9,f13
+  0824BB988  FD004850             fneg f8,f9
+  0824BB98C  EF8B1FBA             fmadds f28,f11,f30,f3
+  0824BB990  EF6A17BA             fmadds f27,f10,f30,f2
+  0824BB994  EFA0682C             fsqrts f29,f13
+  0824BB998  FCE84FEE             fsel f7,f8,f31,f9
+  0824BB99C  ECDF3824             fdivs f6,f31,f7
+  0824BB9A0  EC260332             fmuls f1,f6,f12
+  0824BB9A4  485D32DD             bl 0x82a8ec80
+  0824BB9A8  FCA00818             frsp f5,f1
+  0824BB9AC  3D208200             lis r9,-0x7e00
+  0824BB9B0  C09C0004             lfs f4,0x4(r28)
+  0824BB9B4  C07D0004             lfs f3,0x4(r29)
+  0824BB9B8  FF041800             fcmpu cr6,f4,f3
+  0824BB9BC  C0096418             lfs f0,0x6418(r9)
+  0824BB9C0  ED250032             fmuls f9,f5,f0
+  0824BB9C4  40980008             bge cr6,0x824bb9cc
+  0824BB9C8  FD204850             fneg f9,f9
+LAB_824bb9cc:
+  0824BB9CC  3D608202             lis r11,-0x7dfe
+  0824BB9D0  C0CB6864             lfs f6,0x6864(r11)
+  0824BB9D4  FF093000             fcmpu cr6,f9,f6
+  0824BB9D8  40980018             bge cr6,0x824bb9f0
+  0824BB9DC  3D608200             lis r11,-0x7e00
+  0824BB9E0  C00B2464             lfs f0,0x2464(r11)
+LAB_824bb9e4:
+  0824BB9E4  ED29002A             fadds f9,f9,f0
+  0824BB9E8  FF093000             fcmpu cr6,f9,f6
+  0824BB9EC  4198FFF8             blt cr6,0x824bb9e4
+LAB_824bb9f0:
+  0824BB9F0  7FC807B4             extsw r8,r30
+  0824BB9F4  887F0001             lbz r3,0x1(r31)
+  0824BB9F8  7FCB0E70             srawi r11,r30,0x1
+  0824BB9FC  889F0000             lbz r4,0x0(r31)
+  0824BBA00  F9010070             std r8,0x70(r1)
+  0824BBA04  C8010070             lfd f0,0x70(r1)
+  0824BBA08  891F0002             lbz r8,0x2(r31)
+  0824BBA0C  7CCB0194             addze r6,r11
+  0824BBA10  88BF0003             lbz r5,0x3(r31)
+  0824BBA14  3CE082DC             lis r7,-0x7d24
+  0824BBA18  F8610080             std r3,0x80(r1)
+  0824BBA1C  C9610080             lfd f11,0x80(r1)
+  0824BBA20  7CCB07B4             extsw r11,r6
+  0824BBA24  F8810078             std r4,0x78(r1)
+  0824BBA28  C9810078             lfd f12,0x78(r1)
+  0824BBA2C  38C7A8D8             subi r6,r7,0x5728
+  0824BBA30  F9010080             std r8,0x80(r1)
+  0824BBA34  C9010080             lfd f8,0x80(r1)
+  0824BBA38  F9610078             std r11,0x78(r1)
+  0824BBA3C  C9410078             lfd f10,0x78(r1)
+  0824BBA40  F8A10070             std r5,0x70(r1)
+  0824BBA44  C9A10070             lfd f13,0x70(r1)
+  0824BBA48  FCE0469C             fcfid f7,f8
+  0824BBA4C  81660188             lwz r11,0x188(r6)
+  0824BBA50  FC805E9C             fcfid f4,f11
+  0824BBA54  39210090             addi r9,r1,0x90
+  0824BBA58  FC60669C             fcfid f3,f12
+  0824BBA5C  9121005C             stw r9,0x5c(r1)
+  0824BBA60  FC406E9C             fcfid f2,f13
+  0824BBA64  91610064             stw r11,0x64(r1)
+  0824BBA68  FC20569C             fcfid f1,f10
+  0824BBA6C  3CA08201             lis r5,-0x7dff
+  0824BBA70  FDA03818             frsp f13,f7
+  0824BBA74  FD80069C             fcfid f12,f0
+  0824BBA78  FD602018             frsp f11,f4
+  0824BBA7C  FD401818             frsp f10,f3
+  0824BBA80  FC401018             frsp f2,f2
+  0824BBA84  C0057E0C             lfs f0,0x7e0c(r5)
+  0824BBA88  FD00F890             fmr f8,f31
+  0824BBA8C  FCE0F890             fmr f7,f31
+  0824BBA90  FCA03090             fmr f5,f6
+  0824BBA94  FC60E890             fmr f3,f29
+  0824BBA98  FFE00818             frsp f31,f1
+  0824BBA9C  EC2D0032             fmuls f1,f13,f0
+  0824BBAA0  D0210098             stfs f1,0x98(r1)
+  0824BBAA4  FC806018             frsp f4,f12
+  0824BBAA8  EDAB0032             fmuls f13,f11,f0
+  0824BBAAC  D1A10094             stfs f13,0x94(r1)
+  0824BBAB0  ED8A0032             fmuls f12,f10,f0
+  0824BBAB4  D1810090             stfs f12,0x90(r1)
+  0824BBAB8  ED620032             fmuls f11,f2,f0
+  0824BBABC  D161009C             stfs f11,0x9c(r1)
+  0824BBAC0  EC3DE7BC             fnmsubs f1,f29,f30,f28
+  0824BBAC4  EC5BF828             fsubs f2,f27,f31
+  0824BBAC8  484591D9             bl 0x82914ca0
+  0824BBACC  382100F0             addi r1,r1,0xf0
+  0824BBAD0  3981FFD8             subi r12,r1,0x28
+  0824BBAD4  485D19AD             bl 0x82a8d480
+  0824BBAD8  485D1550             b 0x82a8d028
 
 ; 0824BBAE0  DevGui_DrawFont  (devgui/devgui_util.cpp:286)
   0824BBAE0  7D8802A6             mfspr r12,LR
   0824BBAE4  485D14F5             bl 0x82a8cfd8
+  0824BBAE8  9421FF50             stwu r1,-0xb0(r1)
+  0824BBAEC  7C7D1B78             or r29,r3,r3
+  0824BBAF0  7C9C2378             or r28,r4,r4
+  0824BBAF4  7CBF2B78             or r31,r5,r5
+  0824BBAF8  7CDE3378             or r30,r6,r6
+  0824BBAFC  2B060000             cmplwi cr6,r6,0x0
+  0824BBB00  409A0028             bne cr6,0x824bbb28
+  0824BBB04  3D608201             lis r11,-0x7dff
+  0824BBB08  3D408200             lis r10,-0x7e00
+  0824BBB0C  3D208205             lis r9,-0x7dfb
+  0824BBB10  38EB3EC0             addi r7,r11,0x3ec0
+  0824BBB14  38CA0BDC             addi r6,r10,0xbdc
+  0824BBB18  386977C0             addi r3,r9,0x77c0
+  0824BBB1C  38A00000             li r5,0x0
+  0824BBB20  38800122             li r4,0x122
+  0824BBB24  482955E5             bl 0x82751108
+LAB_824bbb28:
+  0824BBB28  897E0000             lbz r11,0x0(r30)
+  0824BBB2C  2B0B0000             cmplwi cr6,r11,0x0
+  0824BBB30  419A00F0             beq cr6,0x824bbc20
+  0824BBB34  88DF0003             lbz r6,0x3(r31)
+  0824BBB38  3D408201             lis r10,-0x7dff
+  0824BBB3C  887F0001             lbz r3,0x1(r31)
+  0824BBB40  3D0082DC             lis r8,-0x7d24
+  0824BBB44  88BF0000             lbz r5,0x0(r31)
+  0824BBB48  897F0002             lbz r11,0x2(r31)
+  0824BBB4C  3BE8A8D8             subi r31,r8,0x5728
+  0824BBB50  F8C10060             std r6,0x60(r1)
+  0824BBB54  C9A10060             lfd f13,0x60(r1)
+  0824BBB58  F8610060             std r3,0x60(r1)
+  0824BBB5C  C9610060             lfd f11,0x60(r1)
+  0824BBB60  F8A10068             std r5,0x68(r1)
+  0824BBB64  C9810068             lfd f12,0x68(r1)
+  0824BBB68  F9610068             std r11,0x68(r1)
+  0824BBB6C  C9410068             lfd f10,0x68(r1)
+  0824BBB70  FD005E9C             fcfid f8,f11
+  0824BBB74  C00A7E0C             lfs f0,0x7e0c(r10)
+  0824BBB78  FCE0669C             fcfid f7,f12
+  0824BBB7C  807F0148             lwz r3,0x148(r31)
+  0824BBB80  FCC06E9C             fcfid f6,f13
+  0824BBB84  FD20569C             fcfid f9,f10
+  0824BBB88  FC804018             frsp f4,f8
+  0824BBB8C  FC603818             frsp f3,f7
+  0824BBB90  FC403018             frsp f2,f6
+  0824BBB94  FCA04818             frsp f5,f9
+  0824BBB98  EDA40032             fmuls f13,f4,f0
+  0824BBB9C  D1A10074             stfs f13,0x74(r1)
+  0824BBBA0  ED830032             fmuls f12,f3,f0
+  0824BBBA4  D1810070             stfs f12,0x70(r1)
+  0824BBBA8  ED620032             fmuls f11,f2,f0
+  0824BBBAC  D161007C             stfs f11,0x7c(r1)
+  0824BBBB0  EC250032             fmuls f1,f5,f0
+  0824BBBB4  D0210078             stfs f1,0x78(r1)
+  0824BBBB8  4842A8A9             bl 0x828e6460
+  0824BBBBC  7D43E214             add r10,r3,r28
+  0824BBBC0  7FA707B4             extsw r7,r29
+  0824BBBC4  80BF0148             lwz r5,0x148(r31)
+  0824BBBC8  7D4807B4             extsw r8,r10
+  0824BBBCC  3D208202             lis r9,-0x7dfe
+  0824BBBD0  F9010068             std r8,0x68(r1)
+  0824BBBD4  C9410068             lfd f10,0x68(r1)
+  0824BBBD8  F8E10068             std r7,0x68(r1)
+  0824BBBDC  C9210068             lfd f9,0x68(r1)
+  0824BBBE0  FCE0569C             fcfid f7,f10
+  0824BBBE4  3CC08202             lis r6,-0x7dfe
+  0824BBBE8  FD004E9C             fcfid f8,f9
+  0824BBBEC  38600000             li r3,0x0
+  0824BBBF0  3C807FFF             lis r4,0x7fff
+  0824BBBF4  C0892004             lfs f4,0x2004(r9)
+  0824BBBF8  39610070             addi r11,r1,0x70
+  0824BBBFC  9061005C             stw r3,0x5c(r1)
+  0824BBC00  6084FFFF             ori r4,r4,0xffff
+  0824BBC04  C0A66864             lfs f5,0x6864(r6)
+  0824BBC08  7FC3F378             or r3,r30,r30
+  0824BBC0C  91610054             stw r11,0x54(r1)
+  0824BBC10  FC602090             fmr f3,f4
+  0824BBC14  FC403818             frsp f2,f7
+  0824BBC18  FC204018             frsp f1,f8
+  0824BBC1C  4845B585             bl 0x829171a0
+LAB_824bbc20:
+  0824BBC20  382100B0             addi r1,r1,0xb0
+  0824BBC24  485D1404             b 0x82a8d028
 
 ; 0824BBC28  DevGui_DrawFontCentered  (devgui/devgui_util.cpp:306)
   0824BBC28  7D8802A6             mfspr r12,LR
   0824BBC2C  485D13A9             bl 0x82a8cfd4
+  0824BBC30  9421FF80             stwu r1,-0x80(r1)
+  0824BBC34  7C7E1B78             or r30,r3,r3
+  0824BBC38  7C9D2378             or r29,r4,r4
+  0824BBC3C  7CBC2B78             or r28,r5,r5
+  0824BBC40  7CDF3378             or r31,r6,r6
+  0824BBC44  2B060000             cmplwi cr6,r6,0x0
+  0824BBC48  419A0010             beq cr6,0x824bbc58
+  0824BBC4C  89660000             lbz r11,0x0(r6)
+  0824BBC50  2B0B0000             cmplwi cr6,r11,0x0
+  0824BBC54  409A0028             bne cr6,0x824bbc7c
+LAB_824bbc58:
+  0824BBC58  3D608205             lis r11,-0x7dfb
+  0824BBC5C  3D408200             lis r10,-0x7e00
+  0824BBC60  3D208205             lis r9,-0x7dfb
+  0824BBC64  38EB7854             addi r7,r11,0x7854
+  0824BBC68  38CA0BDC             addi r6,r10,0xbdc
+  0824BBC6C  386977C0             addi r3,r9,0x77c0
+  0824BBC70  38A00000             li r5,0x0
+  0824BBC74  38800133             li r4,0x133
+  0824BBC78  48295491             bl 0x82751108
+LAB_824bbc7c:
+  0824BBC7C  3D6082DC             lis r11,-0x7d24
+  0824BBC80  38800000             li r4,0x0
+  0824BBC84  3B6BA8D8             subi r27,r11,0x5728
+  0824BBC88  7FE3FB78             or r3,r31,r31
+  0824BBC8C  80BB0148             lwz r5,0x148(r27)
+  0824BBC90  4842A679             bl 0x828e6308
+  0824BBC94  7C6A0E70             srawi r10,r3,0x1
+  0824BBC98  807B0148             lwz r3,0x148(r27)
+  0824BBC9C  7D2A0194             addze r9,r10
+  0824BBCA0  7FC9F050             subf r30,r9,r30
+  0824BBCA4  4842A7BD             bl 0x828e6460
+  0824BBCA8  7C680E70             srawi r8,r3,0x1
+  0824BBCAC  7FE6FB78             or r6,r31,r31
+  0824BBCB0  7CE80194             addze r7,r8
+  0824BBCB4  7F85E378             or r5,r28,r28
+  0824BBCB8  7C87E850             subf r4,r7,r29
+  0824BBCBC  7FC3F378             or r3,r30,r30
+  0824BBCC0  4BFFFE21             bl 0x824bbae0
+  0824BBCC4  38210080             addi r1,r1,0x80
+  0824BBCC8  485D135C             b 0x82a8d024
+
+; 0824BB350  DevGui_GetFontWidth  (devgui/devgui_util.cpp:320)
+  0824BB350  3D6082DC             lis r11,-0x7d24
+  0824BB354  38800000             li r4,0x0
+  0824BB358  394BA8D8             subi r10,r11,0x5728
+  0824BB35C  80AA0148             lwz r5,0x148(r10)
+  0824BB360  4842AFA8             b 0x828e6308
 
 ; 0824BB368  DevGui_GetFontHeight  (devgui/devgui_util.cpp:333)
   0824BB368  3D6082DC             lis r11,-0x7d24

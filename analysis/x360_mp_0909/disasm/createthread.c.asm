@@ -3,3 +3,24 @@
 ; 082BDE708  CreateThread  (<external>/xenon/xdknov12/core/private/flash/corelibs/xrtl/createthread.c:109)
   082BDE708  7D8802A6             mfspr r12,LR
   082BDE70C  4809FE15             bl 0x82c7e520
+  082BDE710  9421FF70             stwu r1,-0x90(r1)
+  082BDE714  7C7F1B78             or r31,r3,r3
+  082BDE718  7C9E2378             or r30,r4,r4
+  082BDE71C  7CBD2B78             or r29,r5,r5
+  082BDE720  7CDC3378             or r28,r6,r6
+  082BDE724  7CFB3B78             or r27,r7,r7
+  082BDE728  7D1A4378             or r26,r8,r8
+  082BDE72C  7DAD6B78             or r13,r13,r13
+  082BDE730  7F49D378             or r9,r26,r26
+  082BDE734  3900FFFF             li r8,-0x1
+  082BDE738  7F67DB78             or r7,r27,r27
+  082BDE73C  7F86E378             or r6,r28,r28
+  082BDE740  7FA5EB78             or r5,r29,r29
+  082BDE744  7FC4F378             or r4,r30,r30
+  082BDE748  7FE3FB78             or r3,r31,r31
+  082BDE74C  480042A5             bl 0x82be29f0
+  082BDE750  7C7F1B78             or r31,r3,r3
+  082BDE754  7DCE7378             or r14,r14,r14
+  082BDE758  7FE3FB78             or r3,r31,r31
+  082BDE75C  38210090             addi r1,r1,0x90
+  082BDE760  4809FE10             b 0x82c7e570

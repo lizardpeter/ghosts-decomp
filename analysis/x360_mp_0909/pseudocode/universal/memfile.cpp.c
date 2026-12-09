@@ -2,11 +2,47 @@
 
 // 082935240  SegmentSentinelWrite  (universal/memfile.cpp:65)
 
-void SegmentSentinelWrite(void)
+void SegmentSentinelWrite(undefined8 param_1,undefined1 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined8 uVar1;
+  undefined1 local_30 [48];
+  
+  uVar1 = FUN_82c7e52c();
+  local_30[0] = 0x58;
+  MemFile_WriteData(uVar1,1,local_30);
+  local_30[0] = 0x58;
+  MemFile_WriteData(uVar1,1,local_30);
+  local_30[0] = param_2;
+  MemFile_WriteData(uVar1,1,local_30);
+  local_30[0] = 0x58;
+  MemFile_WriteData(uVar1,1,local_30);
+  local_30[0] = 0x58;
+  MemFile_WriteData(uVar1,1,local_30);
+  return;
+}
+
+
+// 082933F90  SegmentSentinelReadAndVerify  (universal/memfile.cpp:75)
+
+void SegmentSentinelReadAndVerify(undefined8 param_1)
+
+{
+  char local_20;
+  char local_1f;
+  char local_1e;
+  char local_1d;
+  undefined1 local_1c [12];
+  
+  MemFile_ReadData(param_1,1,&local_20);
+  MemFile_ReadData(param_1,1,&local_1f);
+  MemFile_ReadData(param_1,1,local_1c);
+  MemFile_ReadData(param_1,1,&local_1e);
+  MemFile_ReadData(param_1,1,&local_1d);
+  if ((((local_20 != 'X') || (local_1f != 'X')) || (local_1e != 'X')) || (local_1d != 'X')) {
+    Com_Error(1,0xffffffff82200c98,local_20,local_1f,local_1c[0],local_1e,local_1d);
+  }
+  return;
 }
 
 
@@ -33,15 +69,12 @@ void MemFile_CommonInit(undefined8 param_1,ulonglong param_2,ulonglong param_3,u
   
   puVar1 = (undefined4 *)FUN_82c7e51c();
   if (puVar1 == (undefined4 *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82200a28,0x67,0,0xffffffff82000c0c,0xffffffff820011a8);
   }
   if ((param_3 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82200a28,0x68,0,0xffffffff82000c0c,0xffffffff82015fa0);
   }
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82200a28,0x69,0,0xffffffff82000c0c,0xffffffff8220088c);
   }
   *puVar1 = (int)param_3;
@@ -54,6 +87,19 @@ void MemFile_CommonInit(undefined8 param_1,ulonglong param_2,ulonglong param_3,u
   puVar1[5] = 0;
   puVar1[6] = 0;
   *(undefined1 *)((int)puVar1 + 0x1e) = param_5;
+  return;
+}
+
+
+// 082933398  TRACK_memfile  (universal/memfile.cpp:183)
+
+void TRACK_memfile(void)
+
+{
+  track_static_alloc_internal(0xffffffff844f6f80,0x34,0xffffffff82200aa8,9);
+  track_static_alloc_internal(0xffffffff84517000,0x60000,0xffffffff82200a9c,9);
+  track_static_alloc_internal(0xffffffff844f4f80,0x2000,0xffffffff82200a8c,9);
+  track_static_alloc_internal(0xffffffff844f6fc0,0x20000,0xffffffff82200a7c,9);
   return;
 }
 
@@ -104,7 +150,6 @@ void AssertStreamMode(int param_1)
     uVar1 = va(0xffffffff82200ab0,(&PTR_s_default_82e00508)[param_1],
                (&PTR_s_default_82e00508)[DAT_844f6fb8],
                (&PTR_s_unknown__see_memfile_cpp__82e00514)[DAT_844f6fb4]);
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82200a28,0x101,0,uVar1);
   }
   return;
@@ -129,7 +174,7 @@ void MemFile_InitForWriting(int param_1)
 
 {
   MemFile_CommonInit();
-  *(undefined1 **)(param_1 + 0x20) = &MemFile_WriteDataForArchive;
+  *(code **)(param_1 + 0x20) = MemFile_WriteDataForArchive;
   MemFile_StartSegment(param_1,0);
   return;
 }
@@ -144,7 +189,6 @@ void MemFile_Shutdown(int param_1)
   longlong lVar2;
   
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82200a28,0x11a,0,0xffffffff82000c0c,0xffffffff820011a8);
   }
   puVar1 = (undefined4 *)(param_1 + -4);
@@ -160,31 +204,133 @@ void MemFile_Shutdown(int param_1)
 
 // 082934060  MemFile_WriteCompressedData  (universal/memfile.cpp:292)
 
-void MemFile_WriteCompressedData(void)
+longlong MemFile_WriteCompressedData
+                   (undefined8 param_1,undefined4 param_2,longlong param_3,undefined4 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined8 *puVar1;
+  undefined4 uVar3;
+  undefined8 uVar2;
+  undefined8 *puVar4;
+  longlong lVar5;
+  undefined8 uStack_68;
+  undefined4 local_60;
+  undefined4 uStack_5c;
+  uint local_54;
+  undefined4 local_50;
+  
+  uVar3 = FUN_82c7e528();
+  AssertStreamMode(0);
+  lVar5 = 6;
+  puVar1 = &uStack_68;
+  do {
+    puVar4 = puVar1;
+    puVar1 = puVar4 + 1;
+    *puVar1 = 0;
+    lVar5 = lVar5 + -1;
+  } while (lVar5 != 0);
+  *(undefined4 *)(puVar4 + 2) = 0;
+  Zip_InitThreadMemory(&local_60,0xffffffff84517000,0x60000);
+  local_54 = (uint)param_3;
+  local_60 = uVar3;
+  uStack_5c = param_2;
+  local_50 = param_4;
+  uVar2 = deflateInit_(&local_60,9,0xffffffff8209a69c,0x34);
+  if ((int)uVar2 != 0) {
+    MyAssertHandler(0xffffffff82200a28,0x13c,0,0xffffffff820a0174,0xffffffff82200d00,uVar2);
+  }
+  uVar2 = deflate(&local_60,4);
+  if ((int)uVar2 != 1) {
+    MyAssertHandler(0xffffffff82200a28,0x142,0,0xffffffff820a0174,0xffffffff82200cf4,uVar2);
+  }
+  uVar2 = deflateEnd(&local_60);
+  if ((int)uVar2 != 0) {
+    MyAssertHandler(0xffffffff82200a28,0x148,0,0xffffffff820a0174,0xffffffff82200d00,uVar2);
+  }
+  Zip_ShutdownThreadMemory(&local_60);
+  return (ulonglong)local_54 - param_3;
 }
 
 
 // 082934190  MemFile_ReadCompressedData  (universal/memfile.cpp:339)
 
-void MemFile_ReadCompressedData(void)
+longlong MemFile_ReadCompressedData
+                   (undefined8 param_1,undefined4 param_2,longlong param_3,undefined4 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined8 *puVar1;
+  undefined4 uVar3;
+  undefined8 uVar2;
+  undefined8 *puVar5;
+  ulonglong uVar4;
+  longlong lVar6;
+  undefined1 auStack_70 [8];
+  undefined8 uStack_68;
+  undefined4 local_60;
+  undefined4 uStack_5c;
+  uint local_54;
+  undefined4 local_50;
+  
+  uVar3 = FUN_82c7e528();
+  LargeLocal__LargeLocal(auStack_70,0x10000);
+  uVar2 = LargeLocal__GetBuf(auStack_70);
+  lVar6 = 6;
+  puVar1 = &uStack_68;
+  do {
+    puVar5 = puVar1;
+    puVar1 = puVar5 + 1;
+    *puVar1 = 0;
+    lVar6 = lVar6 + -1;
+  } while (lVar6 != 0);
+  *(undefined4 *)(puVar5 + 2) = 0;
+  Zip_InitThreadMemory(&local_60,uVar2,0x10000);
+  local_54 = (uint)param_3;
+  local_60 = uVar3;
+  uStack_5c = param_2;
+  local_50 = param_4;
+  uVar2 = inflateInit_(&local_60,0xffffffff8209a69c,0x34);
+  if ((int)uVar2 != 0) {
+    MyAssertHandler(0xffffffff82200a28,0x16c,0,0xffffffff820a0174,0xffffffff82200d00,uVar2);
+  }
+  uVar2 = inflate(&local_60,2);
+  if ((int)uVar2 != 1) {
+    MyAssertHandler(0xffffffff82200a28,0x172,0,0xffffffff820a0174,0xffffffff82200cf4,uVar2);
+  }
+  uVar2 = inflateEnd(&local_60);
+  if ((int)uVar2 != 0) {
+    MyAssertHandler(0xffffffff82200a28,0x178,0,0xffffffff820a0174,0xffffffff82200d00,uVar2);
+  }
+  Zip_ShutdownThreadMemory(&local_60);
+  uVar4 = (ulonglong)local_54;
+  LargeLocal___LargeLocal(auStack_70);
+  return uVar4 - param_3;
 }
 
 
 // 0829342D0  MemFile_deflateInit  (universal/memfile.cpp:389)
 
-void MemFile_deflateInit(void)
+void MemFile_deflateInit(undefined8 param_1,undefined4 param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined4 uVar1;
+  int iVar2;
+  
+  uVar1 = FUN_82c7e528();
+  AssertStreamMode(0);
+  if ((param_3 & 0xff) != 0) {
+    memset(&DAT_844f6f80,0,0x34);
+    Zip_InitThreadMemory(0xffffffff844f6f80,0xffffffff84517000,0x60000);
+    DAT_844f6f8c = uVar1;
+    DAT_844f6f90 = param_2;
+    iVar2 = deflateInit_(0xffffffff844f6f80,1,0xffffffff8209a69c,0x34);
+    if (iVar2 != 0) {
+      MyAssertHandler(0xffffffff82200a28,0x19d,0,0xffffffff82000c0c,0xffffffff82200b10);
+    }
+  }
+  DAT_844f6fb8 = 2;
+  DAT_844f6fb4 = GetThreadID();
+  DAT_84516fcc = (char)param_3;
+  return;
 }
 
 
@@ -211,11 +357,63 @@ undefined8 MemFile_deflateEnd(char param_1)
 
 // 0829355C8  MemFile_StartSegment  (universal/memfile.cpp:448)
 
-void MemFile_StartSegment(void)
+void MemFile_StartSegment(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  uint uVar1;
+  uint *puVar2;
+  uint uVar3;
+  
+  puVar2 = (uint *)FUN_82c7e524();
+  uVar3 = (uint)param_2;
+  if ((uVar3 != 0xffffffff) && (((int)uVar3 < 0 || (4 < (int)uVar3)))) {
+    MyAssertHandler(0xffffffff82200a28,0x1c3,0,0xffffffff8203abe0,0xffffffff82201158,param_2);
+  }
+  if (puVar2 == (uint *)0x0) {
+    MyAssertHandler(0xffffffff82200a28,0x2ef,0,0xffffffff82000c0c,0xffffffff820011a8);
+  }
+  if ((code *)puVar2[8] != MemFile_WriteDataForArchive) {
+    MyAssertHandler(0xffffffff82200a28,0x1c4,0,0xffffffff82000c0c,0xffffffff820c7114);
+  }
+  if ((*(char *)((int)puVar2 + 0x1d) == '\0') &&
+     ((uVar1 = puVar2[4], uVar1 == 0xffffffff ||
+      (MemFile_EndSegment(puVar2), *(char *)((int)puVar2 + 0x1d) == '\0')))) {
+    puVar2[4] = uVar3;
+    if (uVar3 == 0xffffffff) {
+      puVar2[1] = puVar2[3];
+    }
+    else {
+      if (uVar1 + 1 != uVar3) {
+        MyAssertHandler(0xffffffff82200a28,0x1d8,0,0xffffffff82000c0c,0xffffffff82201138);
+      }
+      memset(&DAT_844f6fc0,0,0x20000);
+      DAT_844f6fbc = 4;
+      uVar3 = puVar2[3];
+      puVar2[5] = uVar3;
+      if (puVar2[1] < uVar3 + 0x45) {
+        if (*(char *)(puVar2 + 7) != '\0') {
+          Com_Error(1,0xffffffff82201114);
+        }
+        Com_Printf(10,0xffffffff822010ec);
+        *(undefined1 *)((int)puVar2 + 0x1d) = 1;
+      }
+      else {
+        puVar2[3] = uVar3 + 4;
+        if (*(char *)((int)puVar2 + 0x1d) != '\0') {
+          MyAssertHandler(0xffffffff82200a28,0x1e9,0,0xffffffff82000c0c,0xffffffff82200b50);
+        }
+        MemFile_deflateInit((ulonglong)*puVar2 + (ulonglong)puVar2[3],
+                            (ulonglong)puVar2[1] - (ulonglong)puVar2[3],
+                            *(undefined1 *)((int)puVar2 + 0x1e));
+        DAT_84516fd0 = 1;
+        DAT_84516fc8 = 0;
+        DAT_84516fc4 = 0;
+        DAT_84516fc0 = 0xffffffff;
+        SegmentSentinelWrite(puVar2,param_2);
+      }
+    }
+  }
+  return;
 }
 
 
@@ -224,18 +422,99 @@ void MemFile_StartSegment(void)
 void MemFile_EndSegment(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int *piVar2;
+  int iVar3;
+  undefined8 uVar1;
+  uint uVar4;
+  ulonglong uVar5;
+  
+  piVar2 = (int *)FUN_82c7e524();
+  if (*(char *)((int)piVar2 + 0x1d) != '\0') {
+    MyAssertHandler(0xffffffff82200a28,0x1ff,0,0xffffffff82000c0c,0xffffffff82200b50);
+  }
+  if (*(char *)((int)piVar2 + 0x1d) == '\0') {
+    if ((piVar2[4] < 0) || (4 < piVar2[4])) {
+      MyAssertHandler(0xffffffff82200a28,0x206,0,0xffffffff8203abe0,0xffffffff82200b6c);
+    }
+    if (1 < DAT_84516fd0) {
+      if (DAT_84516fc0 < 0) {
+        MyAssertHandler(0xffffffff82200a28,0x20b,0,0xffffffff82000c0c,0xffffffff822010d4);
+      }
+      iVar3 = MemFile_WriteDataInternal(piVar2,DAT_84516fd0,DAT_84516fc8,DAT_84516fc0,0);
+      if (iVar3 == 0) {
+        MemFile_WriteError(piVar2);
+        return;
+      }
+      DAT_84516fd0 = 0;
+    }
+    AssertStreamMode(2);
+    if (*(char *)((int)piVar2 + 0x1e) != '\0') {
+      DAT_844f6f80 = &DAT_844f4f80;
+      if (piVar2[3] + *piVar2 != DAT_844f6f8c) {
+        MyAssertHandler(0xffffffff82200a28,0x21b,0,0xffffffff82000c0c,0xffffffff82200d88);
+      }
+      uVar1 = deflate(0xffffffff844f6f80,4);
+      iVar3 = (int)uVar1;
+      if ((iVar3 != 0) && (iVar3 != 1)) {
+        MyAssertHandler(0xffffffff82200a28,0x21e,0,0xffffffff820a0174,0xffffffff82200bbc,uVar1);
+      }
+      uVar4 = DAT_844f6f8c - *piVar2;
+      piVar2[3] = uVar4;
+      if ((uint)piVar2[1] < uVar4) {
+        MyAssertHandler(0xffffffff82200a28,0x221,0,0xffffffff82000c0c,0xffffffff82200dc0);
+      }
+      if (iVar3 != 1) {
+        if (DAT_844f6f90 != 0) {
+          MyAssertHandler(0xffffffff82200a28,0x225,0,0xffffffff822010a4,0xffffffff822010c0);
+        }
+        MemFile_deflateEnd(*(undefined1 *)((int)piVar2 + 0x1e));
+        if (*(char *)(piVar2 + 7) != '\0') {
+          Com_Error(1,0xffffffff82200d3c);
+        }
+        Com_Printf(10,0xffffffff82200d3c);
+        *(undefined1 *)((int)piVar2 + 0x1d) = 1;
+        return;
+      }
+    }
+    iVar3 = MemFile_deflateEnd(*(undefined1 *)((int)piVar2 + 0x1e));
+    if (iVar3 != 0) {
+      MyAssertHandler(0xffffffff82200a28,0x237,0,0xffffffff82000c0c,0xffffffff82200b10);
+    }
+    piVar2[4] = -1;
+    uVar5 = (ulonglong)(uint)piVar2[3] - (ulonglong)(uint)piVar2[5];
+    if ((uVar5 & 0xffffffff) != (longlong)(int)uVar5) {
+      truncate_cast_assert(uVar5);
+    }
+    *(int *)(*piVar2 + piVar2[5]) = (int)uVar5;
+  }
+  return;
 }
 
 
 // 082933678  MemFile_inflateInit  (universal/memfile.cpp:576)
 
-void MemFile_inflateInit(void)
+void MemFile_inflateInit(undefined8 param_1,undefined4 param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  undefined4 uVar1;
+  int iVar2;
+  
+  uVar1 = FUN_82c7e524();
+  AssertStreamMode(0);
+  if ((param_3 & 0xff) != 0) {
+    memset(&DAT_844f6f80,0,0x34);
+    Zip_InitThreadMemory(0xffffffff844f6f80,0xffffffff84517000,0x60000);
+    DAT_844f6f80 = uVar1;
+    DAT_844f6f84 = param_2;
+    iVar2 = inflateInit_(0xffffffff844f6f80,0xffffffff8209a69c,0x34);
+    if (iVar2 != 0) {
+      MyAssertHandler(0xffffffff82200a28,599,0,0xffffffff82000c0c,0xffffffff82200b10);
+    }
+  }
+  DAT_844f6fb8 = 1;
+  DAT_844f6fb4 = GetThreadID();
+  DAT_84516fcc = (char)param_3;
+  return;
 }
 
 
@@ -262,11 +541,35 @@ undefined8 MemFile_inflateEnd(char param_1)
 
 // 0829337C8  MemFile_GetSegmentAddress  (universal/memfile.cpp:634)
 
-void MemFile_GetSegmentAddress(void)
+int MemFile_GetSegmentAddress(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  int *piVar1;
+  int iVar2;
+  int iVar3;
+  
+  piVar1 = (int *)FUN_82c7e520();
+  iVar2 = (int)param_2;
+  if ((iVar2 < 0) || (4 < iVar2)) {
+    MyAssertHandler(0xffffffff82200a28,0x27d,0,0xffffffff8203abe0,0xffffffff82200b6c,param_2);
+  }
+  if (*(char *)((int)piVar1 + 0x1d) != '\0') {
+    MyAssertHandler(0xffffffff82200a28,0x27e,0,0xffffffff82000c0c,0xffffffff82200b50);
+  }
+  iVar3 = 0;
+  if (iVar2 != 0) {
+    do {
+      if ((uint)piVar1[1] < iVar3 + 4U) {
+        MyAssertHandler(0xffffffff82200a28,0x283,0,0xffffffff82000c0c,0xffffffff82200b1c);
+      }
+      param_2 = param_2 + -1;
+      iVar3 = *(int *)(*piVar1 + iVar3) + iVar3;
+    } while (param_2 != 0);
+  }
+  if ((uint)piVar1[1] < iVar3 + 4U) {
+    MyAssertHandler(0xffffffff82200a28,0x288,0,0xffffffff82000c0c,0xffffffff82200b1c);
+  }
+  return *piVar1 + iVar3;
 }
 
 
@@ -281,21 +584,74 @@ bool MemFile_AtEnd(int param_1)
 
 // 0829343A0  MemFile_MoveToSegment  (universal/memfile.cpp:660)
 
-void MemFile_MoveToSegment(void)
+void MemFile_MoveToSegment(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  uint uVar1;
+  int *piVar2;
+  int iVar3;
+  uint *puVar4;
+  int iVar5;
+  
+  piVar2 = (int *)FUN_82c7e528();
+  if (piVar2 == (int *)0x0) {
+    MyAssertHandler(0xffffffff82200a28,0x2e8,0,0xffffffff82000c0c,0xffffffff820011a8);
+  }
+  if ((code *)piVar2[8] != MemFile_ReadData) {
+    MyAssertHandler(0xffffffff82200a28,0x29b,0,0xffffffff82000c0c,0xffffffff82200c70);
+  }
+  iVar5 = (int)param_2;
+  if ((iVar5 < -1) || (4 < iVar5)) {
+    MyAssertHandler(0xffffffff82200a28,0x29c,0,0xffffffff8203abe0,0xffffffff82200d0c,param_2);
+  }
+  if (*(char *)((int)piVar2 + 0x1d) == '\0') {
+    if ((-1 < piVar2[4]) &&
+       (iVar3 = MemFile_inflateEnd(*(undefined1 *)((int)piVar2 + 0x1e)), iVar3 != 0)) {
+      MyAssertHandler(0xffffffff82200a28,0x2a7,0,0xffffffff82000c0c,0xffffffff82200b10);
+    }
+    piVar2[4] = iVar5;
+    if (iVar5 < 0) {
+      SL_ShutdownSystem(0x10);
+    }
+    else {
+      memset(&DAT_844f6fc0,0,0x20000);
+      DAT_844f6fbc = 4;
+      puVar4 = (uint *)MemFile_GetSegmentAddress(piVar2,param_2);
+      iVar5 = (int)puVar4 - *piVar2;
+      piVar2[5] = iVar5;
+      iVar5 = iVar5 + 4;
+      uVar1 = *puVar4;
+      piVar2[3] = iVar5;
+      piVar2[6] = uVar1;
+      MemFile_inflateInit(iVar5 + *piVar2,(ulonglong)uVar1 - 4,*(undefined1 *)((int)piVar2 + 0x1e));
+      DAT_84516fc4 = 0;
+      DAT_84516fc8 = 0;
+      SegmentSentinelReadAndVerify(piVar2);
+    }
+  }
+  return;
 }
 
 
 // 0829338E8  MemFile_CopySegments  (universal/memfile.cpp:710)
 
-void MemFile_CopySegments(void)
+longlong MemFile_CopySegments(undefined8 param_1,undefined8 param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  uint *puVar2;
+  longlong lVar1;
+  longlong lVar3;
+  
+  puVar2 = (uint *)FUN_82c7e52c();
+  if (*(char *)((int)puVar2 + 0x1d) != '\0') {
+    MyAssertHandler(0xffffffff82200a28,0x2ca,0,0xffffffff82000c0c,0xffffffff82200b50);
+  }
+  lVar1 = MemFile_GetSegmentAddress(puVar2,param_2);
+  lVar3 = ((ulonglong)puVar2[1] - lVar1) + (ulonglong)*puVar2;
+  if ((param_3 & 0xffffffff) != 0) {
+    memcpy((void *)param_3,(void *)lVar1,(size_t)lVar3);
+  }
+  return lVar3;
 }
 
 
@@ -322,7 +678,6 @@ bool MemFile_IsReading(int param_1)
 
 {
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82200a28,0x2e8,0,0xffffffff82000c0c,0xffffffff820011a8);
   }
   return *(code **)(param_1 + 0x20) == MemFile_ReadData;
@@ -335,10 +690,9 @@ bool MemFile_IsWriting(int param_1)
 
 {
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82200a28,0x2ef,0,0xffffffff82000c0c,0xffffffff820011a8);
   }
-  return *(undefined1 **)(param_1 + 0x20) == &MemFile_WriteDataForArchive;
+  return *(code **)(param_1 + 0x20) == MemFile_WriteDataForArchive;
 }
 
 
@@ -348,7 +702,6 @@ void MemFile_WriteError(int param_1)
 
 {
   if (*(char *)(param_1 + 0x1d) != '\0') {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82200a28,0x2f6,0,0xffffffff82000c0c,0xffffffff82200b50);
   }
   MemFile_deflateEnd(*(undefined1 *)(param_1 + 0x1e));
@@ -365,11 +718,103 @@ void MemFile_WriteError(int param_1)
 
 // 0829345E0  MemFile_WriteDataInternal  (universal/memfile.cpp:774)
 
-void MemFile_WriteDataInternal(void)
+undefined8
+MemFile_WriteDataInternal
+          (undefined8 param_1,ulonglong param_2,ulonglong param_3,char param_4,undefined1 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e500();
+  int *piVar2;
+  int iVar3;
+  undefined8 uVar1;
+  uint uVar4;
+  ulonglong uVar5;
+  longlong lVar6;
+  undefined1 *_Src;
+  
+  piVar2 = (int *)FUN_82c7e500();
+  if (piVar2 == (int *)0x0) {
+    MyAssertHandler(0xffffffff82200a28,0x310,0,0xffffffff82000c0c,0xffffffff820011a8);
+    MyAssertHandler(0xffffffff82200a28,0x2ef,0,0xffffffff82000c0c,0xffffffff820011a8);
+  }
+  if ((code *)piVar2[8] != MemFile_WriteDataForArchive) {
+    MyAssertHandler(0xffffffff82200a28,0x311,0,0xffffffff82000c0c,0xffffffff820c7114);
+  }
+  if (*piVar2 == 0) {
+    MyAssertHandler(0xffffffff82200a28,0x312,0,0xffffffff82000c0c,0xffffffff82200c60);
+  }
+  if ((uint)piVar2[1] < (uint)piVar2[3]) {
+    MyAssertHandler(0xffffffff82200a28,0x313,0,0xffffffff82200c2c);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82200a28,0x314,0,0xffffffff82000c0c,0xffffffff82200df8);
+  }
+  AssertStreamMode(2);
+  if (*(char *)((int)piVar2 + 0x1d) != '\0') {
+    MyAssertHandler(0xffffffff82200a28,0x316,0,0xffffffff82000c0c,0xffffffff82200b50);
+  }
+  if (*(char *)((int)piVar2 + 0x1e) == '\0') {
+    *(char *)(*piVar2 + piVar2[3]) = (char)((param_3 & 0xffffffff) << 6) + param_4;
+    uVar4 = piVar2[3];
+    iVar3 = (int)(param_2 + uVar4);
+    piVar2[3] = iVar3;
+    if ((ulonglong)(uint)piVar2[1] < (param_2 + uVar4 + 0x41 & 0xffffffff)) {
+LAB_8293491c:
+      uVar1 = 0;
+    }
+    else {
+      uVar1 = 1;
+      *(undefined1 *)(*piVar2 + iVar3 + 1) = param_5;
+    }
+  }
+  else {
+    lVar6 = -0x7ba89000;
+    _Src = &DAT_84577000;
+    DAT_84577000 = (char)((param_3 & 0xffffffff) << 6) + param_4;
+    uVar5 = (ulonglong)DAT_844f6f84;
+    param_2 = uVar5 + param_2;
+    if (param_2 == 0) {
+      MyAssertHandler(0xffffffff82200a28,799,0,0xffffffff82000c0c,0xffffffff82200dec);
+    }
+    else {
+      _Src = &DAT_84577000;
+      if (0x1fff < (param_2 & 0xffffffff)) {
+        while( true ) {
+          if (0x1fff < uVar5) {
+            MyAssertHandler(0xffffffff82200a28,0x329,0,0xffffffff82000c0c,0xffffffff82200d60);
+            uVar5 = (ulonglong)DAT_844f6f84;
+          }
+          memcpy(&DAT_844f4f80 + (int)uVar5,(void *)lVar6,(size_t)(0x2000 - uVar5));
+          DAT_844f6f80 = &DAT_844f4f80;
+          param_2 = param_2 - 0x2000;
+          DAT_844f6f84 = 0x2000;
+          lVar6 = (0x2000 - uVar5) + lVar6;
+          _Src = (undefined1 *)lVar6;
+          if (*piVar2 + piVar2[3] != DAT_844f6f8c) {
+            MyAssertHandler(0xffffffff82200a28,0x332,0,0xffffffff82000c0c,0xffffffff82200d88);
+          }
+          iVar3 = deflate(0xffffffff844f6f80,2);
+          if (iVar3 != 0) {
+            MyAssertHandler(0xffffffff82200a28,0x338,0,0xffffffff82000c0c,0xffffffff82200b10);
+          }
+          uVar4 = DAT_844f6f8c - *piVar2;
+          piVar2[3] = uVar4;
+          if ((uint)piVar2[1] < uVar4) {
+            MyAssertHandler(0xffffffff82200a28,0x33b,0,0xffffffff82000c0c,0xffffffff82200dc0);
+          }
+          if (DAT_844f6f90 == 0) goto LAB_8293491c;
+          if ((param_2 & 0xffffffff) == 0) goto LAB_829348c4;
+          if ((param_2 & 0xffffffff) < 0x2000) break;
+          uVar5 = (ulonglong)DAT_844f6f84;
+        }
+      }
+    }
+    memcpy(&DAT_844f4f80 + DAT_844f6f84,_Src,(uint)param_2 - DAT_844f6f84);
+    DAT_844f6f84 = (uint)param_2;
+LAB_829348c4:
+    uVar1 = 1;
+    DAT_84577001 = param_5;
+  }
+  return uVar1;
 }
 
 
@@ -379,7 +824,6 @@ undefined4 MemFile_GetUsedSize(int param_1)
 
 {
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82200a28,0x357,0,0xffffffff82000c0c,0xffffffff820011a8);
   }
   return *(undefined4 *)(param_1 + 0xc);
@@ -388,11 +832,187 @@ undefined4 MemFile_GetUsedSize(int param_1)
 
 // 082934928  MemFile_WriteData  (universal/memfile.cpp:876)
 
-void MemFile_WriteData(void)
+void MemFile_WriteData(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr();
+  char cVar1;
+  int *piVar2;
+  int iVar3;
+  uint uVar4;
+  ulonglong uVar5;
+  uint uVar6;
+  ulonglong uVar7;
+  int iVar8;
+  uint uVar9;
+  
+  piVar2 = (int *)__savegprlr();
+  uVar4 = (uint)param_2;
+  if (piVar2 == (int *)0x0) {
+    MyAssertHandler(0xffffffff82200a28,0x376,0,0xffffffff82000c0c,0xffffffff820011a8);
+    MyAssertHandler(0xffffffff82200a28,0x2ef,0,0xffffffff82000c0c,0xffffffff820011a8);
+  }
+  if ((code *)piVar2[8] != MemFile_WriteDataForArchive) {
+    MyAssertHandler(0xffffffff82200a28,0x377,0,0xffffffff82000c0c,0xffffffff820c7114);
+  }
+  if (*piVar2 == 0) {
+    MyAssertHandler(0xffffffff82200a28,0x378,0,0xffffffff82000c0c,0xffffffff82200c60);
+  }
+  if ((uint)piVar2[1] < (uint)piVar2[3]) {
+    MyAssertHandler(0xffffffff82200a28,0x379,0,0xffffffff82200c2c);
+  }
+  if (*(char *)((int)piVar2 + 0x1d) == '\0') {
+    if ((param_3 & 0xffffffff) == 0) {
+      MyAssertHandler(0xffffffff82200a28,0x37e,0,0xffffffff82000c0c,0xffffffff82200c90);
+    }
+    uVar9 = 0;
+    uVar5 = (ulonglong)DAT_84516fc8;
+    uVar7 = (ulonglong)DAT_84516fc0;
+    uVar6 = DAT_84516fc4;
+    iVar3 = DAT_84516fd0;
+    if ((param_2 & 0xffffffff) != 0) {
+LAB_82934af4:
+      if ((int)uVar5 == 0) {
+        if (uVar4 <= uVar9) {
+          MyAssertHandler(0xffffffff82200a28,0x3af,0,0xffffffff82000c0c,"i < byteCount");
+        }
+        do {
+          iVar8 = (int)uVar7;
+          cVar1 = *(char *)(uVar9 + (int)param_3);
+          if (iVar8 == 0x3f) {
+            iVar3 = MemFile_WriteDataInternal(piVar2,iVar3,0,0x3f,cVar1);
+            if (iVar3 == 0) goto LAB_82934ea8;
+            uVar7 = 0;
+            uVar5 = 0;
+            iVar3 = 2;
+            uVar6 = (uint)(cVar1 == '\0');
+          }
+          else {
+            if (cVar1 == '\0') {
+              uVar6 = uVar6 + 1;
+              if (iVar8 < 3) {
+                if (-1 < iVar8) goto code_r0x82934ccc;
+              }
+              else {
+                if (iVar3 < 3) {
+                  MyAssertHandler(0xffffffff82200a28,0x3ca,0,0xffffffff82000c0c,0xffffffff82200e04);
+                }
+                if (2 < (int)uVar6) {
+                  if (uVar6 != 3) {
+                    MyAssertHandler(0xffffffff82200a28,0x3cd,0,0xffffffff82000c0c,"zeroCount == 3");
+                  }
+                  if (iVar3 < 5) {
+                    MyAssertHandler(0xffffffff82200a28,0x3ce,0,0xffffffff82200ff4,"(cacheSize > 4)",
+                                    iVar3);
+                  }
+                  iVar8 = iVar3 + -3;
+                  if (*(char *)((int)piVar2 + 0x1e) == '\0') {
+                    iVar3 = *piVar2 + iVar8 + piVar2[3];
+                    if ((*(char *)(iVar3 + 1) != '\0') || (*(char *)(iVar3 + 2) != '\0')) {
+                      MyAssertHandler(0xffffffff82200a28,0x3db,0,0xffffffff82000c0c,
+                                      "memFile->buffer[memFile->bytesUsed + cacheSize + 1] == 0 && memFile->buffer[memFile->bytesUsed + cacheSize + 2] == 0"
+                                     );
+                    }
+                    cVar1 = *(char *)(*piVar2 + iVar8 + piVar2[3]);
+                  }
+                  else {
+                    if ((*(char *)(iVar3 + -0x7ba89002) != '\0') || ((&DAT_84576fff)[iVar3] != '\0')
+                       ) {
+                      MyAssertHandler(0xffffffff82200a28,0x3d5,0,0xffffffff82000c0c,
+                                      "g_cacheBuffer[cacheSize + 1] == 0 && g_cacheBuffer[cacheSize + 2] == 0"
+                                     );
+                    }
+                    cVar1 = *(char *)(iVar3 + -0x7ba89003);
+                  }
+                  if (cVar1 == '\0') {
+                    MyAssertHandler(0xffffffff82200a28,0x3df,0,0xffffffff82000c0c,"moveByte");
+                  }
+                  iVar3 = MemFile_WriteDataInternal(piVar2,iVar8,0,uVar7 - 3,cVar1);
+                  if (iVar3 == 0) goto LAB_82934ea8;
+                  uVar7 = 2;
+                  uVar5 = 1;
+                  iVar3 = 2;
+                  uVar6 = 0;
+                  goto LAB_82934cd8;
+                }
+                if (*(char *)((int)piVar2 + 0x1e) == '\0') {
+                  iVar8 = *piVar2 + iVar3 + piVar2[3];
+                  if ((*(char *)(iVar8 + -2) == '\0') && (*(char *)(iVar8 + -1) == '\0')) {
+                    MyAssertHandler(0xffffffff82200a28,0x3f2,0,0xffffffff82000c0c,0xffffffff82200e60
+                                   );
+                  }
+                }
+                else if ((*(char *)(iVar3 + -0x7ba89002) == '\0') &&
+                        ((&DAT_84576fff)[iVar3] == '\0')) {
+                  MyAssertHandler(0xffffffff82200a28,0x3ef,0,0xffffffff82000c0c,0xffffffff82200e18);
+                }
+              }
+            }
+            else {
+              uVar6 = 0;
+            }
+            uVar7 = uVar7 + 1;
+            if (0x40 < iVar3) {
+              MyAssertHandler(0xffffffff82200a28,0x404,0,0xffffffff82200ff4,0xffffffff82200ed8,iVar3
+                             );
+            }
+            if (iVar3 < 1) {
+              MyAssertHandler(0xffffffff82200a28,0x405,0,0xffffffff82200ff4,0xffffffff8220100c,iVar3
+                             );
+            }
+            if (*(char *)((int)piVar2 + 0x1e) == '\0') {
+              *(char *)(*piVar2 + iVar3 + piVar2[3]) = cVar1;
+            }
+            else {
+              (&DAT_84577000)[iVar3] = cVar1;
+            }
+            iVar3 = iVar3 + 1;
+          }
+          uVar9 = uVar9 + 1;
+          if (uVar4 <= uVar9) goto LAB_82934b48;
+        } while( true );
+      }
+      if (uVar4 <= uVar9) {
+        MyAssertHandler(0xffffffff82200a28,0x38c,0,0xffffffff82000c0c,"i < byteCount");
+      }
+      while (*(char *)(uVar9 + (int)param_3) == '\0') {
+        uVar6 = uVar6 + 1;
+        if ((int)uVar7 == 0x3f) {
+          uVar6 = 1;
+          goto LAB_82934b6c;
+        }
+        uVar9 = uVar9 + 1;
+        uVar7 = uVar7 + 1;
+        if (uVar4 <= uVar9) goto LAB_82934b48;
+      }
+      uVar6 = 0;
+LAB_82934b6c:
+      iVar3 = MemFile_WriteDataInternal(piVar2,iVar3,uVar5,uVar7);
+      if (iVar3 == 0) {
+LAB_82934ea8:
+        MemFile_WriteError(piVar2);
+        __restgprlr();
+        return;
+      }
+      uVar5 = 0;
+      iVar3 = 2;
+      goto LAB_82934cd4;
+    }
+LAB_82934b48:
+    DAT_84516fd0 = iVar3;
+    DAT_84516fc8 = (uint)uVar5;
+    DAT_84516fc0 = (uint)uVar7;
+    DAT_84516fc4 = uVar6;
+  }
+  __restgprlr();
+  return;
+code_r0x82934ccc:
+  uVar5 = uVar7 + 1;
+LAB_82934cd4:
+  uVar7 = 0;
+LAB_82934cd8:
+  uVar9 = uVar9 + 1;
+  if (uVar4 <= uVar9) goto LAB_82934b48;
+  goto LAB_82934af4;
 }
 
 
@@ -432,7 +1052,6 @@ void MemFile_WriteCString(undefined8 param_1,ulonglong param_2)
         return;
       }
       if (0xffff < DAT_844f6fbc) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff82200a28,0x43b,0,0xffffffff8220101c,DAT_844f6fbc,0x10000);
       }
       *(short *)(&DAT_844f6fc0 + (uint)uVar3 * 2) = (short)DAT_844f6fbc;
@@ -465,70 +1084,114 @@ char * MemFile_ReadCString(void)
   
   piVar2 = (int *)FUN_82c7e518();
   if (piVar2 == (int *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82200a28,0x452,0,0xffffffff82000c0c,0xffffffff820011a8);
   }
   if (*piVar2 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82200a28,0x453,0,0xffffffff82000c0c,0xffffffff82200c60);
   }
   if ((uint)piVar2[1] < (uint)piVar2[3]) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82200a28,0x454,0,0xffffffff82200c2c);
   }
   MemFile_ReadData(piVar2,2,local_50);
-  if (*(char *)((int)piVar2 + 0x1d) == '\0') {
-    if (local_50[0] < 4) {
-      if (local_50[0] == 1) {
-        pcVar3 = "";
-      }
-      else if ((local_50[0] == 2) || (local_50[0] != 0)) {
-        pcVar3 = &DAT_844f4f80;
-        pcVar5 = pcVar3;
-        while( true ) {
-          MemFile_ReadData(piVar2,1,pcVar5);
-          if (*(char *)((int)piVar2 + 0x1d) != '\0') {
-                    /* WARNING: Subroutine does not return */
-            MyAssertHandler(0xffffffff82200a28,0x46e,0,0xffffffff82000c0c,0xffffffff82200b50);
-          }
-          if (*pcVar5 == '\0') break;
-          pcVar5 = pcVar5 + 1;
-          if ((char *)0x844f6f7f < pcVar5) {
-            Com_Error(1,0xffffffff82200b9c);
-          }
+  if (*(char *)((int)piVar2 + 0x1d) != '\0') {
+    MyAssertHandler(0xffffffff82200a28,0x457,0,0xffffffff82000c0c,0xffffffff82200b50);
+  }
+  if (local_50[0] < 4) {
+    if (local_50[0] == 1) {
+      pcVar3 = "";
+    }
+    else if ((local_50[0] == 2) || (local_50[0] != 0)) {
+      pcVar3 = &DAT_844f4f80;
+      pcVar5 = pcVar3;
+      while( true ) {
+        MemFile_ReadData(piVar2,1,pcVar5);
+        if (*(char *)((int)piVar2 + 0x1d) != '\0') {
+          MyAssertHandler(0xffffffff82200a28,0x46e,0,0xffffffff82000c0c,0xffffffff82200b50);
         }
-        if (local_50[0] == 2) {
-          if (0xffff < DAT_844f6fbc) {
-                    /* WARNING: Subroutine does not return */
-            MyAssertHandler(0xffffffff82200a28,0x479,0,0xffffffff8220101c,DAT_844f6fbc,0x10000);
-          }
-          uVar4 = SL_GetString(0xffffffff844f4f80,0x10);
-          iVar1 = DAT_844f6fbc * 2;
-          DAT_844f6fbc = DAT_844f6fbc + 1;
-          *(undefined2 *)(&DAT_844f6fc0 + iVar1) = uVar4;
+        if (*pcVar5 == '\0') break;
+        pcVar5 = pcVar5 + 1;
+        if ((char *)0x844f6f7f < pcVar5) {
+          Com_Error(1,0xffffffff82200b9c);
         }
       }
-      else {
-        pcVar3 = (char *)0x0;
+      if (local_50[0] == 2) {
+        if (0xffff < DAT_844f6fbc) {
+          MyAssertHandler(0xffffffff82200a28,0x479,0,0xffffffff8220101c,DAT_844f6fbc,0x10000);
+        }
+        uVar4 = SL_GetString(0xffffffff844f4f80,0x10);
+        iVar1 = DAT_844f6fbc * 2;
+        DAT_844f6fbc = DAT_844f6fbc + 1;
+        *(undefined2 *)(&DAT_844f6fc0 + iVar1) = uVar4;
       }
     }
     else {
-      pcVar3 = (char *)SL_ConvertToString(*(undefined2 *)(&DAT_844f6fc0 + (uint)local_50[0] * 2));
+      pcVar3 = (char *)0x0;
     }
-    return pcVar3;
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff82200a28,0x457,0,0xffffffff82000c0c,0xffffffff82200b50);
+  else {
+    pcVar3 = (char *)SL_ConvertToString(*(undefined2 *)(&DAT_844f6fc0 + (uint)local_50[0] * 2));
+  }
+  return pcVar3;
 }
 
 
 // 082933B10  MemFile_ReadByteInternal  (universal/memfile.cpp:1155)
 
-void MemFile_ReadByteInternal(void)
+undefined1 MemFile_ReadByteInternal(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined1 uVar1;
+  uint uVar2;
+  int *piVar4;
+  undefined8 uVar3;
+  undefined1 local_30 [48];
+  
+  piVar4 = (int *)FUN_82c7e528();
+  if (piVar4 == (int *)0x0) {
+    MyAssertHandler(0xffffffff82200a28,0x489,0,0xffffffff82000c0c,0xffffffff820011a8);
+    MyAssertHandler(0xffffffff82200a28,0x2e8,0,0xffffffff82000c0c,0xffffffff820011a8);
+  }
+  if ((code *)piVar4[8] != MemFile_ReadData) {
+    MyAssertHandler(0xffffffff82200a28,0x48a,0,0xffffffff82000c0c,0xffffffff82200c70);
+  }
+  if (*piVar4 == 0) {
+    MyAssertHandler(0xffffffff82200a28,0x48b,0,0xffffffff82000c0c,0xffffffff82200c60);
+  }
+  if ((uint)piVar4[1] < (uint)piVar4[3]) {
+    MyAssertHandler(0xffffffff82200a28,0x48c,0,0xffffffff82200c2c);
+  }
+  if (*(char *)((int)piVar4 + 0x1d) != '\0') {
+    MyAssertHandler(0xffffffff82200a28,0x48d,0,0xffffffff82000c0c,0xffffffff82200b50);
+  }
+  if (*(char *)(piVar4 + 7) == '\0') {
+    MyAssertHandler(0xffffffff82200a28,0x48e,0,0xffffffff82000c0c,0xffffffff82200c10);
+  }
+  AssertStreamMode(1);
+  if (*(char *)((int)piVar4 + 0x1e) == '\0') {
+    uVar2 = piVar4[3];
+    if (uVar2 < (uint)piVar4[1]) {
+      uVar1 = *(undefined1 *)(uVar2 + *piVar4);
+      piVar4[3] = uVar2 + 1;
+      return uVar1;
+    }
+  }
+  else {
+    DAT_844f6f8c = local_30;
+    DAT_844f6f90 = 1;
+    if (*piVar4 + piVar4[3] != DAT_844f6f80) {
+      MyAssertHandler(0xffffffff82200a28,0x498,0,0xffffffff82000c0c,0xffffffff82200bd8);
+    }
+    uVar3 = inflate(0xffffffff844f6f80,2);
+    if (((int)uVar3 != 0) && ((int)uVar3 != 1)) {
+      MyAssertHandler(0xffffffff82200a28,0x49e,0,0xffffffff820a0174,0xffffffff82200bbc,uVar3);
+    }
+    piVar4[3] = DAT_844f6f80 - *piVar4;
+    if (DAT_844f6f90 == 0) {
+      return local_30[0];
+    }
+  }
+  Com_Error(1,0xffffffff82200b9c);
+  return 0;
 }
 
 
@@ -547,29 +1210,26 @@ void MemFile_ReadData(undefined8 param_1,ulonglong param_2,ulonglong param_3)
   
   piVar2 = (int *)FUN_82c7e514();
   if (piVar2 == (int *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82200a28,0x4ba,0,0xffffffff82000c0c,0xffffffff820011a8);
+    MyAssertHandler(0xffffffff82200a28,0x2e8,0,0xffffffff82000c0c,0xffffffff820011a8);
   }
   if ((code *)piVar2[8] != MemFile_ReadData) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82200a28,0x4bb,0,0xffffffff82000c0c,0xffffffff82200c70);
   }
   if (*piVar2 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82200a28,0x4bc,0,0xffffffff82000c0c,0xffffffff82200c60);
   }
-  if ((uint)piVar2[3] <= (uint)piVar2[1]) {
-    if (((param_2 & 0xffffffff) == 0) || (*(char *)((int)piVar2 + 0x1d) != '\0')) {
-      return;
-    }
+  if ((uint)piVar2[1] < (uint)piVar2[3]) {
+    MyAssertHandler(0xffffffff82200a28,0x4bd,0,0xffffffff82200c2c);
+  }
+  if (((param_2 & 0xffffffff) != 0) && (*(char *)((int)piVar2 + 0x1d) == '\0')) {
     if ((param_3 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82200a28,0x4c5,0,0xffffffff82000c0c,0xffffffff82200c90);
     }
     lVar7 = param_3 - 1;
     uVar5 = (ulonglong)DAT_84516fc4;
     uVar4 = (ulonglong)DAT_84516fc8;
-    while( true ) {
+    do {
       if ((int)uVar4 != 0) {
         do {
           DAT_84516fc8 = (int)uVar4 - 1;
@@ -578,7 +1238,6 @@ void MemFile_ReadData(undefined8 param_1,ulonglong param_2,ulonglong param_3)
           *(undefined1 *)((int)lVar7 + 1) = uVar3;
           lVar7 = lVar7 + 1;
           if (*(char *)((int)piVar2 + 0x1d) != '\0') {
-                    /* WARNING: Subroutine does not return */
             MyAssertHandler(0xffffffff82200a28,0x4cf,0,0xffffffff82000c0c,0xffffffff82200b50);
           }
           if ((param_2 & 0xffffffff) == 0) {
@@ -601,7 +1260,9 @@ void MemFile_ReadData(undefined8 param_1,ulonglong param_2,ulonglong param_3)
         }
       }
       uVar1 = MemFile_ReadByteInternal(piVar2);
-      if (*(char *)((int)piVar2 + 0x1d) != '\0') break;
+      if (*(char *)((int)piVar2 + 0x1d) != '\0') {
+        MyAssertHandler(0xffffffff82200a28,0x4de,0,0xffffffff82000c0c,0xffffffff82200b50);
+      }
       if ((uVar1 & 0xc0) == 0) {
         DAT_84516fc4 = 0;
         uVar5 = 0;
@@ -614,11 +1275,8 @@ void MemFile_ReadData(undefined8 param_1,ulonglong param_2,ulonglong param_3)
         DAT_84516fc8 = (uint)uVar4;
         DAT_84516fc4 = (uint)uVar5;
       }
-    }
-                    /* WARNING: Subroutine does not return */
-    MyAssertHandler(0xffffffff82200a28,0x4de,0,0xffffffff82000c0c,0xffffffff82200b50);
+    } while( true );
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff82200a28,0x4bd,0,0xffffffff82200c2c);
+  return;
 }
 

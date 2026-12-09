@@ -22,7 +22,30 @@ char * _get_sys_err_msg(int m)
 errno_t strerror_s(char *_Buf,size_t _SizeInBytes,int _ErrNum)
 
 {
+  char *_Dst;
+  int *piVar1;
+  errno_t eVar2;
+  char *_Src;
+  errno_t eVar3;
+  ulonglong uVar4;
+  
+  uVar4 = (ulonglong)(int)_SizeInBytes;
+  _Dst = (char *)FUN_82c7e52c(_Buf);
+  if ((_Dst == (char *)0x0) || ((uVar4 & 0xffffffff) == 0)) {
+    piVar1 = _errno();
+    *piVar1 = 0x16;
+    _invalid_parameter_noinfo();
+    eVar2 = 0x16;
+  }
+  else {
+    _Src = _get_sys_err_msg(_ErrNum);
+    eVar3 = strncpy_s(_Dst,(rsize_t)uVar4,_Src,(rsize_t)uVar4 - 1);
+    eVar2 = 0;
+    if (eVar3 != 0) {
                     /* WARNING: Subroutine does not return */
-  FUN_82c7e52c(_Buf,_SizeInBytes,_ErrNum);
+      _invoke_watson((wchar_t *)0x0,(wchar_t *)0x0,(wchar_t *)0x0,0,0);
+    }
+  }
+  return eVar2;
 }
 

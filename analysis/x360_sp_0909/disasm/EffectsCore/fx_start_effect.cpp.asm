@@ -548,3 +548,49 @@ LAB_824f3e00:
 ; 0824F3E10  FXW_StartNewEffect  (EffectsCore/fx_start_effect.cpp:232)
   0824F3E10  7D8802A6             mfspr r12,LR
   0824F3E14  485991BD             bl 0x82a8cfd0
+  0824F3E18  9421FF70             stwu r1,-0x90(r1)
+  0824F3E1C  3D608206             lis r11,-0x7dfa
+  0824F3E20  3D408200             lis r10,-0x7e00
+  0824F3E24  7C7F1B78             or r31,r3,r3
+  0824F3E28  7C9D2378             or r29,r4,r4
+  0824F3E2C  7CBE2B78             or r30,r5,r5
+  0824F3E30  7CDC3378             or r28,r6,r6
+  0824F3E34  2B030000             cmplwi cr6,r3,0x0
+  0824F3E38  3B6B1618             addi r27,r11,0x1618
+  0824F3E3C  3B4A0BDC             addi r26,r10,0xbdc
+  0824F3E40  409A0020             bne cr6,0x824f3e60
+  0824F3E44  3D608204             lis r11,-0x7dfc
+  0824F3E48  7F46D378             or r6,r26,r26
+  0824F3E4C  38EB7260             addi r7,r11,0x7260
+  0824F3E50  7F63DB78             or r3,r27,r27
+  0824F3E54  38A00000             li r5,0x0
+  0824F3E58  388000EB             li r4,0xeb
+  0824F3E5C  4825D2AD             bl 0x82751108
+LAB_824f3e60:
+  0824F3E60  2B1E0000             cmplwi cr6,r30,0x0
+  0824F3E64  409A0020             bne cr6,0x824f3e84
+  0824F3E68  3D608206             lis r11,-0x7dfa
+  0824F3E6C  7F46D378             or r6,r26,r26
+  0824F3E70  38EB1118             addi r7,r11,0x1118
+  0824F3E74  7F63DB78             or r3,r27,r27
+  0824F3E78  38A00000             li r5,0x0
+  0824F3E7C  388000EC             li r4,0xec
+  0824F3E80  4825D289             bl 0x82751108
+LAB_824f3e84:
+  0824F3E84  38E00000             li r7,0x0
+  0824F3E88  7F86E378             or r6,r28,r28
+  0824F3E8C  7FC5F378             or r5,r30,r30
+  0824F3E90  7FA4EB78             or r4,r29,r29
+  0824F3E94  7FE3FB78             or r3,r31,r31
+  0824F3E98  4BFFF9D9             bl 0x824f3870
+  0824F3E9C  38E00000             li r7,0x0
+  0824F3EA0  7F86E378             or r6,r28,r28
+  0824F3EA4  7FC5F378             or r5,r30,r30
+  0824F3EA8  7FA4EB78             or r4,r29,r29
+  0824F3EAC  7FE3FB78             or r3,r31,r31
+  0824F3EB0  4BFFF889             bl 0x824f3738
+  0824F3EB4  7FC4F378             or r4,r30,r30
+  0824F3EB8  7FE3FB78             or r3,r31,r31
+  0824F3EBC  4BFF6545             bl 0x824ea400
+  0824F3EC0  38210090             addi r1,r1,0x90
+  0824F3EC4  4859915C             b 0x82a8d020

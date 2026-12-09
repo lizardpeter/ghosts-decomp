@@ -34,6 +34,88 @@ LAB_827ed72c:
   0827ED72C  38600001             li r3,0x1
   0827ED730  4E800020             blr
 
+; 0827ED738  BG_ActorGoalIsProne  (bgame/bg_actor_prone.cpp:58)
+  0827ED738  89630002             lbz r11,0x2(r3)
+  0827ED73C  2B0B0000             cmplwi cr6,r11,0x0
+  0827ED740  419A002C             beq cr6,0x827ed76c
+  0827ED744  89630000             lbz r11,0x0(r3)
+  0827ED748  2B0B0000             cmplwi cr6,r11,0x0
+  0827ED74C  409A0020             bne cr6,0x827ed76c
+  0827ED750  89630001             lbz r11,0x1(r3)
+  0827ED754  2B0B0000             cmplwi cr6,r11,0x0
+  0827ED758  409A0014             bne cr6,0x827ed76c
+  0827ED75C  81630008             lwz r11,0x8(r3)
+  0827ED760  38600001             li r3,0x1
+  0827ED764  2F0B0000             cmpwi cr6,r11,0x0
+  0827ED768  4C980020             bgelr cr6
+LAB_827ed76c:
+  0827ED76C  38600000             li r3,0x0
+  0827ED770  4E800020             blr
+
+; 0827ED778  BG_GetActorProneFraction  (bgame/bg_actor_prone.cpp:71)
+  0827ED778  89630002             lbz r11,0x2(r3)
+  0827ED77C  2B0B0000             cmplwi cr6,r11,0x0
+  0827ED780  419A002C             beq cr6,0x827ed7ac
+  0827ED784  81630008             lwz r11,0x8(r3)
+  0827ED788  2F0B0000             cmpwi cr6,r11,0x0
+  0827ED78C  419A00C4             beq cr6,0x827ed850
+  0827ED790  81430004             lwz r10,0x4(r3)
+  0827ED794  40980068             bge cr6,0x827ed7fc
+  0827ED798  7D2B5050             subf r9,r11,r10
+  0827ED79C  7F092000             cmpw cr6,r9,r4
+  0827ED7A0  40980018             bge cr6,0x827ed7b8
+  0827ED7A4  39400000             li r10,0x0
+  0827ED7A8  99430002             stb r10,0x2(r3)
+LAB_827ed7ac:
+  0827ED7AC  3D608202             lis r11,-0x7dfe
+  0827ED7B0  C02B6864             lfs f1,0x6864(r11)
+  0827ED7B4  4E800020             blr
+LAB_827ed7b8:
+  0827ED7B8  7D6B00D0             neg r11,r11
+  0827ED7BC  7D4A2050             subf r10,r10,r4
+  0827ED7C0  7D6907B4             extsw r9,r11
+  0827ED7C4  7D4807B4             extsw r8,r10
+  0827ED7C8  F921FFF0             std r9,-0x10(r1)
+  0827ED7CC  C801FFF0             lfd f0,-0x10(r1)
+  0827ED7D0  F901FFF0             std r8,-0x10(r1)
+  0827ED7D4  C9A1FFF0             lfd f13,-0x10(r1)
+  0827ED7D8  FD60069C             fcfid f11,f0
+  0827ED7DC  3CE08202             lis r7,-0x7dfe
+  0827ED7E0  FD806E9C             fcfid f12,f13
+  0827ED7E4  C0072004             lfs f0,0x2004(r7)
+  0827ED7E8  FD205818             frsp f9,f11
+  0827ED7EC  FD406018             frsp f10,f12
+  0827ED7F0  ED0A4824             fdivs f8,f10,f9
+  0827ED7F4  EC204028             fsubs f1,f0,f8
+  0827ED7F8  4E800020             blr
+LAB_827ed7fc:
+  0827ED7FC  7D2A5A14             add r9,r10,r11
+  0827ED800  7F092000             cmpw cr6,r9,r4
+  0827ED804  40980018             bge cr6,0x827ed81c
+  0827ED808  3D608202             lis r11,-0x7dfe
+  0827ED80C  39400000             li r10,0x0
+  0827ED810  91430008             stw r10,0x8(r3)
+  0827ED814  C02B2004             lfs f1,0x2004(r11)
+  0827ED818  4E800020             blr
+LAB_827ed81c:
+  0827ED81C  7D6907B4             extsw r9,r11
+  0827ED820  7D4A2050             subf r10,r10,r4
+  0827ED824  F921FFF0             std r9,-0x10(r1)
+  0827ED828  7D4807B4             extsw r8,r10
+  0827ED82C  C801FFF0             lfd f0,-0x10(r1)
+  0827ED830  F901FFF0             std r8,-0x10(r1)
+  0827ED834  FDA0069C             fcfid f13,f0
+  0827ED838  FD606818             frsp f11,f13
+  0827ED83C  C981FFF0             lfd f12,-0x10(r1)
+  0827ED840  FD40669C             fcfid f10,f12
+  0827ED844  FD205018             frsp f9,f10
+  0827ED848  EC295824             fdivs f1,f9,f11
+  0827ED84C  4E800020             blr
+LAB_827ed850:
+  0827ED850  3D608202             lis r11,-0x7dfe
+  0827ED854  C02B2004             lfs f1,0x2004(r11)
+  0827ED858  4E800020             blr
+
 ; 082ABE7E0  `dynamic_initializer_for_'COSINE_MELEE_ORIENT_ANGLE''  (bgame/bg_public.h:195)
   082ABE7E0  7D8802A6             mfspr r12,LR
   082ABE7E4  9181FFF8             stw r12,-0x8(r1)

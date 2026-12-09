@@ -15,11 +15,17 @@ undefined4 * bdFileData__bdFileData(undefined4 *param_1)
 
 // 082A65910  bdFileData::bdFileData  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdStorage/bdFileData.cpp:20)
 
-void bdFileData__bdFileData(void)
+undefined4 * bdFileData__bdFileData(undefined8 param_1,undefined4 param_2,undefined4 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined4 *puVar1;
+  
+  puVar1 = (undefined4 *)FUN_82a8cfdc();
+  bdTaskResult___bdTaskResult();
+  puVar1[1] = param_2;
+  puVar1[2] = param_3;
+  *puVar1 = &PTR_bdFileData___scalar_deleting_destructor__822440e8;
+  return puVar1;
 }
 
 
@@ -36,11 +42,16 @@ void bdFileData___bdFileData(undefined4 *param_1)
 
 // 082A659C0  bdFileData::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdStorage/bdFileData.cpp:28)
 
-void bdFileData__deserialize(void)
+undefined8 bdFileData__deserialize(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar2;
+  undefined8 uVar1;
+  
+  iVar2 = FUN_82a8cfdc();
+  uVar1 = bdByteBuffer__readBlob(*(undefined4 *)param_2,*(undefined4 *)(iVar2 + 4),iVar2 + 8);
+  bdReference<bdRemoteTask>___bdReference<bdRemoteTask>(param_2);
+  return uVar1;
 }
 
 

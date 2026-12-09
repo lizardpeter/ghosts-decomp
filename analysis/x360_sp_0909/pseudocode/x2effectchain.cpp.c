@@ -31,132 +31,170 @@ void XAUDIO2__CX2EffectChain__CX2EffectChain(undefined4 *param_1,undefined4 para
 void XAUDIO2__CX2EffectChain___CX2EffectChain(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  uint *puVar1;
+  uint uVar2;
+  int iVar3;
+  undefined4 *puVar4;
+  char in_RESERVE;
+  
+  iVar3 = FUN_82a8cfdc();
+  while( true ) {
+    puVar4 = (undefined4 *)CPointerList<unsigned_int,1,4294967295,0>__RemoveHead(iVar3 + 0x14);
+    if (puVar4 == (undefined4 *)0x0) break;
+    (**(code **)(*(int *)*puVar4 + 4))((int *)*puVar4,0,0x1337f001);
+    XAUDIO2__CX2Engine__AddToDestroyList(*(undefined4 *)(*(int *)(iVar3 + 0x10) + 0x54),*puVar4);
+    operator_delete(puVar4);
+  }
+  puVar1 = *(uint **)(iVar3 + 8);
+  if (ZEXT48(puVar1) != 0) {
+    if (in_RESERVE != '\0') {
+      uVar2 = storeWordConditionalIndexed((ulonglong)*puVar1 - 1,0,ZEXT48(puVar1));
+      *puVar1 = uVar2;
+    }
+    *(undefined4 *)(iVar3 + 8) = 0;
+  }
+  CPointerList<void,1,64,0>___CPointerList<void,1,64,0>(iVar3 + 0x14);
+  return;
 }
 
 
 // 082A2B078  XAUDIO2::CX2EffectChain::Initialize  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/x2effectchain.cpp:199)
 
-longlong XAUDIO2__CX2EffectChain__Initialize(undefined8 param_1,uint *param_2)
+ulonglong XAUDIO2__CX2EffectChain__Initialize(undefined8 param_1,uint *param_2)
 
 {
   undefined4 *puVar1;
-  int *piVar2;
-  int *piVar3;
+  bool bVar2;
   int *piVar4;
-  int iVar5;
-  int iVar6;
-  uint uVar7;
+  int *piVar5;
+  ulonglong uVar3;
+  int *piVar6;
+  int iVar7;
   int iVar8;
-  ulonglong uVar9;
-  uint *puVar10;
-  longlong lVar11;
-  undefined4 *puVar12;
+  uint uVar9;
+  int iVar10;
+  ulonglong uVar11;
+  uint *puVar12;
+  uint uVar13;
+  ulonglong uVar14;
+  undefined4 *puVar15;
   char in_RESERVE;
   byte in_cr0;
   int *local_90;
   int *local_8c;
-  undefined4 local_88 [34];
+  int local_88 [34];
   
-  piVar2 = (int *)FUN_82a8cfac();
-  lVar11 = 0;
-  piVar3 = (int *)((int *)piVar2[4])[0x2b];
-  if (piVar3 == (int *)0x0) {
-    piVar3 = (int *)(**(code **)(*(int *)piVar2[4] + 0x70))();
+  piVar4 = (int *)FUN_82a8cfac();
+  uVar14 = 0;
+  piVar5 = (int *)((int *)piVar4[4])[0x2b];
+  if (piVar5 == (int *)0x0) {
+    piVar5 = (int *)(**(code **)(*(int *)piVar4[4] + 0x70))();
   }
-  uVar7 = 0;
-  uVar9 = (ulonglong)*(uint *)(piVar2[4] + 0xa0);
-  iVar6 = *(int *)(piVar2[4] + 100);
+  uVar9 = 0;
+  uVar11 = (ulonglong)*(uint *)(piVar4[4] + 0xa0);
+  iVar8 = *(int *)(piVar4[4] + 100);
   if (*param_2 != 0) {
-    iVar8 = 0;
+    iVar10 = 0;
     do {
-      if ((int)lVar11 < 0) {
-        return lVar11;
+      if ((int)uVar14 < 0) {
+        return uVar14;
       }
       local_8c = (int *)0x0;
       local_88[0] = 0;
-      puVar12 = (undefined4 *)(param_2[1] + iVar8);
-      puVar1 = *(undefined4 **)(param_2[1] + iVar8);
-      lVar11 = (**(code **)*puVar1)(puVar1,0xffffffff82221594,&local_8c);
-      in_cr0 = (lVar11 == 0) << 1;
-      if (-1 < lVar11) {
-        lVar11 = (**(code **)(*local_8c + 0xc))(local_8c,local_88);
-        in_cr0 = (lVar11 == 0) << 1;
-        if (-1 < lVar11) {
-                    /* WARNING: Subroutine does not return */
+      uVar13 = 0;
+      puVar15 = (undefined4 *)(param_2[1] + iVar10);
+      puVar1 = *(undefined4 **)(param_2[1] + iVar10);
+      uVar14 = (**(code **)*puVar1)(puVar1,0xffffffff82221594,&local_8c);
+      in_cr0 = (uVar14 == 0) << 1;
+      if (-1 < (longlong)uVar14) {
+        uVar14 = (**(code **)(*local_8c + 0xc))(local_8c,local_88);
+        in_cr0 = (uVar14 == 0) << 1;
+        uVar3 = 0;
+        if (-1 < (longlong)uVar14) {
+          uVar13 = *(uint *)(local_88[0] + 0x418);
           XMemFree(local_88[0],0x20970000);
+          bVar2 = (uVar13 & 0x20) == 0;
+          in_cr0 = bVar2 << 1;
+          uVar3 = uVar11;
+          if ((bVar2) &&
+             ((bVar2 = (uVar13 & 0x10) == 0, in_cr0 = bVar2 << 1, bVar2 || (iVar8 != puVar15[2]))))
+          {
+            uVar3 = XAUDIO2__CLeapBufferPool__GetBuffer
+                              ((ulonglong)*(uint *)(piVar4[4] + 0x54) + 0x25c,0,puVar15[2],0,
+                               *(undefined4 *)(piVar4[4] + 0x68));
+            uVar14 = -(ulonglong)(uVar3 == 0) & 0xffffffff8007000e;
+          }
         }
         (**(code **)(*local_8c + 8))();
-        if (-1 < (int)lVar11) {
+        if (-1 < (int)uVar14) {
           local_90 = (int *)0x0;
-          lVar11 = XAUDIO2__CX2Voice__CreateLeapFilter
-                             (piVar2[4],*puVar12,piVar3,*(undefined4 *)((int)uVar9 + 4),uRam00000004
-                              ,0,&local_90);
-          in_cr0 = (lVar11 == 0) << 1;
-          if (-1 < lVar11) {
-            if (puVar12[1] == 0) {
-              lVar11 = (**(code **)(*local_90 + 0x14))(local_90,0,0x1337f001);
+          uVar14 = XAUDIO2__CX2Voice__CreateLeapFilter
+                             (piVar4[4],*puVar15,piVar5,*(undefined4 *)((int)uVar11 + 4),
+                              *(undefined4 *)((int)uVar3 + 4),uVar13,&local_90);
+          in_cr0 = (uVar14 == 0) << 1;
+          if (-1 < (longlong)uVar14) {
+            if (puVar15[1] == 0) {
+              uVar14 = (**(code **)(*local_90 + 0x14))(local_90,0,0x1337f001);
             }
-            if (-1 < (int)lVar11) {
-              piVar4 = (int *)CMemoryHelper__New(0xffffffff84839630,8,0x20970004,0);
-              in_cr0 = (piVar4 == (int *)0x0) << 1;
-              if (piVar4 == (int *)0x0) {
-                piVar4 = (int *)0x0;
+            if (-1 < (int)uVar14) {
+              piVar6 = (int *)CMemoryHelper__New(0xffffffff84839630,8,0x20970004,0);
+              in_cr0 = (piVar6 == (int *)0x0) << 1;
+              if (piVar6 == (int *)0x0) {
+                piVar6 = (int *)0x0;
               }
               else {
-                piVar4[1] = puVar12[2];
-                *piVar4 = (int)local_90;
+                piVar6[1] = puVar15[2];
+                *piVar6 = (int)local_90;
               }
-              lVar11 = -0x7ff8fff2;
-              if (piVar4 != (int *)0x0) {
-                iVar5 = CPointerList<unsigned_int,1,4294967295,0>__AddTail(piVar2 + 5,piVar4);
-                in_cr0 = (iVar5 == 0) << 1;
-                if (iVar5 != 0) {
-                  lVar11 = 0;
-                  iVar6 = puVar12[2];
-                  uVar9 = 0;
-                  piVar2[3] = (int)local_90;
-                  piVar3 = local_90;
+              uVar14 = 0xffffffff8007000e;
+              if (piVar6 != (int *)0x0) {
+                iVar7 = CPointerList<unsigned_int,1,4294967295,0>__AddTail(piVar4 + 5,piVar6);
+                in_cr0 = (iVar7 == 0) << 1;
+                if (iVar7 != 0) {
+                  uVar14 = 0;
+                  iVar8 = puVar15[2];
+                  piVar4[3] = (int)local_90;
+                  uVar11 = uVar3;
+                  piVar5 = local_90;
                   goto LAB_82a2b2d8;
                 }
-                operator_delete(piVar4);
-                lVar11 = -0x7ff8fff2;
+                operator_delete(piVar6);
+                uVar14 = 0xffffffff8007000e;
               }
             }
-            XAUDIO2__CX2Engine__AddToDestroyList(*(undefined4 *)(piVar2[4] + 0x54),local_90);
+            XAUDIO2__CX2Engine__AddToDestroyList(*(undefined4 *)(piVar4[4] + 0x54),local_90);
           }
         }
       }
 LAB_82a2b2d8:
-      uVar7 = uVar7 + 1;
-      iVar8 = iVar8 + 0xc;
-    } while (uVar7 < *param_2);
-    if ((int)lVar11 < 0) {
-      return lVar11;
+      uVar9 = uVar9 + 1;
+      iVar10 = iVar10 + 0xc;
+    } while (uVar9 < *param_2);
+    if ((int)uVar14 < 0) {
+      return uVar14;
     }
   }
   do {
-    puVar10 = (uint *)uVar9;
+    puVar12 = (uint *)uVar11;
     if (in_RESERVE != '\0') {
-      uVar7 = storeWordConditionalIndexed((ulonglong)*puVar10 + 1,0,uVar9);
-      *puVar10 = uVar7;
+      uVar9 = storeWordConditionalIndexed((ulonglong)*puVar12 + 1,0,uVar11);
+      *puVar12 = uVar9;
       in_cr0 = 2;
     }
   } while (!(bool)(in_cr0 >> 1 & 1));
-  *piVar2 = iVar6;
-  piVar2[2] = (int)puVar10;
-  if (iVar6 == ((int *)piVar2[4])[0x19]) {
-    iVar6 = (**(code **)(*(int *)piVar2[4] + 0x74))();
+  *piVar4 = iVar8;
+  piVar4[2] = (int)puVar12;
+  if (iVar8 == ((int *)piVar4[4])[0x19]) {
+    iVar8 = (**(code **)(*(int *)piVar4[4] + 0x74))();
   }
   else {
-    iVar6 = XAudio2WaveHelp__GetPseudoChannelMask(iVar6);
+    iVar8 = XAudio2WaveHelp__GetPseudoChannelMask(iVar8);
   }
-  piVar2[1] = iVar6;
-  if (*(int *)(piVar2[4] + 0x28) != 1) {
-    lVar11 = XAUDIO2__CX2EffectChain__Start(piVar2,0x1337f001);
+  piVar4[1] = iVar8;
+  if (*(int *)(piVar4[4] + 0x28) != 1) {
+    uVar14 = XAUDIO2__CX2EffectChain__Start(piVar4,0x1337f001);
   }
-  return lVar11;
+  return uVar14;
 }
 
 
@@ -215,6 +253,90 @@ void XAUDIO2__CX2EffectChain__Stop(int param_1,undefined8 param_2)
     }
     iVar1 = (**(code **)(*(int *)*puVar2 + 4))((int *)*puVar2,0,param_2);
   }
+  return;
+}
+
+
+// 082A2ADD8  XAUDIO2::CX2EffectChain::EnableEffect  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/x2effectchain.cpp:479)
+
+void XAUDIO2__CX2EffectChain__EnableEffect(int param_1,ulonglong param_2)
+
+{
+  ulonglong uVar1;
+  undefined4 *puVar2;
+  
+  if ((param_2 & 0xffffffff) < (ulonglong)*(uint *)(param_1 + 0x34)) {
+    puVar2 = *(undefined4 **)(param_1 + 0x2c);
+    uVar1 = param_2 & 0xffffffff;
+    while (uVar1 != 0) {
+      puVar2 = (undefined4 *)puVar2[1];
+      param_2 = param_2 - 1;
+      uVar1 = param_2;
+    }
+    puVar2 = (undefined4 *)*puVar2;
+  }
+  else {
+    puVar2 = (undefined4 *)0x0;
+  }
+                    /* WARNING: Could not recover jumptable at 0x82a2ae1c. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)(*(int *)*puVar2 + 0x10))((int *)*puVar2,0);
+  return;
+}
+
+
+// 082A2AE20  XAUDIO2::CX2EffectChain::DisableEffect  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/x2effectchain.cpp:508)
+
+void XAUDIO2__CX2EffectChain__DisableEffect(int param_1,ulonglong param_2)
+
+{
+  ulonglong uVar1;
+  undefined4 *puVar2;
+  
+  if ((param_2 & 0xffffffff) < (ulonglong)*(uint *)(param_1 + 0x34)) {
+    puVar2 = *(undefined4 **)(param_1 + 0x2c);
+    uVar1 = param_2 & 0xffffffff;
+    while (uVar1 != 0) {
+      puVar2 = (undefined4 *)puVar2[1];
+      param_2 = param_2 - 1;
+      uVar1 = param_2;
+    }
+    puVar2 = (undefined4 *)*puVar2;
+  }
+  else {
+    puVar2 = (undefined4 *)0x0;
+  }
+                    /* WARNING: Could not recover jumptable at 0x82a2ae64. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)(*(int *)*puVar2 + 0x14))((int *)*puVar2,0);
+  return;
+}
+
+
+// 082A2AE68  XAUDIO2::CX2EffectChain::GetEffectState  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/x2effectchain.cpp:536)
+
+void XAUDIO2__CX2EffectChain__GetEffectState(int param_1,ulonglong param_2,undefined4 *param_3)
+
+{
+  ulonglong uVar1;
+  undefined4 uVar2;
+  undefined4 *puVar3;
+  
+  if ((param_2 & 0xffffffff) < (ulonglong)*(uint *)(param_1 + 0x34)) {
+    puVar3 = *(undefined4 **)(param_1 + 0x2c);
+    uVar1 = param_2 & 0xffffffff;
+    while (uVar1 != 0) {
+      puVar3 = (undefined4 *)puVar3[1];
+      param_2 = param_2 - 1;
+      uVar1 = param_2;
+    }
+    puVar3 = (undefined4 *)*puVar3;
+  }
+  else {
+    puVar3 = (undefined4 *)0x0;
+  }
+  uVar2 = (**(code **)(*(int *)*puVar3 + 0x18))((int *)*puVar3,0);
+  *param_3 = uVar2;
   return;
 }
 

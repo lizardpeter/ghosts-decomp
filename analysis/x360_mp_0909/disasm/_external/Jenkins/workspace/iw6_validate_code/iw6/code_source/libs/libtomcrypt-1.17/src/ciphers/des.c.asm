@@ -643,6 +643,52 @@ LAB_82cabdb8:
 ; 082CABDD0  des3_setup  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtomcrypt-1.17/src/ciphers/des.c:1557)
   082CABDD0  7D8802A6             mfspr r12,LR
   082CABDD4  4BFD2755             bl 0x82c7e528
+  082CABDD8  9421FF80             stwu r1,-0x80(r1)
+  082CABDDC  7C7E1B78             or r30,r3,r3
+  082CABDE0  7CDF3378             or r31,r6,r6
+  082CABDE4  2F050000             cmpwi cr6,r5,0x0
+  082CABDE8  419A0018             beq cr6,0x82cabe00
+  082CABDEC  2F050010             cmpwi cr6,r5,0x10
+  082CABDF0  419A0010             beq cr6,0x82cabe00
+  082CABDF4  38600004             li r3,0x4
+  082CABDF8  38210080             addi r1,r1,0x80
+  082CABDFC  4BFD277C             b 0x82c7e578
+LAB_82cabe00:
+  082CABE00  2F040018             cmpwi cr6,r4,0x18
+  082CABE04  419A0010             beq cr6,0x82cabe14
+  082CABE08  38600003             li r3,0x3
+  082CABE0C  38210080             addi r1,r1,0x80
+  082CABE10  4BFD2768             b 0x82c7e578
+LAB_82cabe14:
+  082CABE14  7FE5FB78             or r5,r31,r31
+  082CABE18  38800000             li r4,0x0
+  082CABE1C  7FC3F378             or r3,r30,r30
+  082CABE20  4BFFFAC9             bl 0x82cab8e8
+  082CABE24  3BBE0008             addi r29,r30,0x8
+  082CABE28  38BF0080             addi r5,r31,0x80
+  082CABE2C  7FA3EB78             or r3,r29,r29
+  082CABE30  38800001             li r4,0x1
+  082CABE34  4BFFFAB5             bl 0x82cab8e8
+  082CABE38  3B9E0010             addi r28,r30,0x10
+  082CABE3C  38BF0100             addi r5,r31,0x100
+  082CABE40  7F83E378             or r3,r28,r28
+  082CABE44  38800000             li r4,0x0
+  082CABE48  4BFFFAA1             bl 0x82cab8e8
+  082CABE4C  38BF0280             addi r5,r31,0x280
+  082CABE50  38800001             li r4,0x1
+  082CABE54  7FC3F378             or r3,r30,r30
+  082CABE58  4BFFFA91             bl 0x82cab8e8
+  082CABE5C  38BF0200             addi r5,r31,0x200
+  082CABE60  38800000             li r4,0x0
+  082CABE64  7FA3EB78             or r3,r29,r29
+  082CABE68  4BFFFA81             bl 0x82cab8e8
+  082CABE6C  38BF0180             addi r5,r31,0x180
+  082CABE70  38800001             li r4,0x1
+  082CABE74  7F83E378             or r3,r28,r28
+  082CABE78  4BFFFA71             bl 0x82cab8e8
+  082CABE7C  38600000             li r3,0x0
+  082CABE80  38210080             addi r1,r1,0x80
+  082CABE84  4BFD26F4             b 0x82c7e578
 
 ; 082CAB4D8  des_ecb_encrypt  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtomcrypt-1.17/src/ciphers/des.c:1588)
   082CAB4D8  7D8802A6             mfspr r12,LR

@@ -5,18 +5,105 @@
 void xWMA__prvDeleteBarkResampleMatrix(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  
+  iVar2 = FUN_82c7e520();
+  if (*(int *)(iVar2 + 0x15c) != 0) {
+    iVar3 = 0;
+    if (0 < *(int *)(iVar2 + 0xf4)) {
+      iVar5 = 0;
+      do {
+        if (*(int *)(iVar5 + *(int *)(iVar2 + 0x15c)) != 0) {
+          iVar4 = 0;
+          if (0 < *(int *)(iVar2 + 0xf4)) {
+            iVar6 = 0;
+            do {
+              iVar1 = *(int *)(*(int *)(iVar5 + *(int *)(iVar2 + 0x15c)) + iVar6);
+              if (iVar1 != 0) {
+                xWMA__auFree(iVar1);
+                *(undefined4 *)(*(int *)(iVar5 + *(int *)(iVar2 + 0x15c)) + iVar6) = 0;
+              }
+              iVar4 = iVar4 + 1;
+              iVar6 = iVar6 + 4;
+            } while (iVar4 < *(int *)(iVar2 + 0xf4));
+          }
+          iVar4 = *(int *)(iVar5 + *(int *)(iVar2 + 0x15c));
+          if (iVar4 != 0) {
+            xWMA__auFree(iVar4);
+            *(undefined4 *)(iVar5 + *(int *)(iVar2 + 0x15c)) = 0;
+          }
+        }
+        iVar3 = iVar3 + 1;
+        iVar5 = iVar5 + 4;
+      } while (iVar3 < *(int *)(iVar2 + 0xf4));
+    }
+    if (*(int *)(iVar2 + 0x15c) != 0) {
+      xWMA__auFree();
+      *(undefined4 *)(iVar2 + 0x15c) = 0;
+    }
+  }
+  return;
 }
 
 
 // 082C306B0  xWMA::prvAllocateBarkResampleMatrix  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/wma/codecv10/wmaudio/common/msaudiopro.cpp:77)
 
-void xWMA__prvAllocateBarkResampleMatrix(void)
+undefined8 xWMA__prvAllocateBarkResampleMatrix(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  int iVar1;
+  void *pvVar2;
+  undefined4 uVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  int iVar7;
+  
+  iVar1 = FUN_82c7e520();
+  if (2 < *(int *)(iVar1 + 0x3c)) {
+    pvVar2 = (void *)xWMA__auMalloc(*(int *)(iVar1 + 0xf4) << 2);
+    *(void **)(iVar1 + 0x15c) = pvVar2;
+    if (pvVar2 == (void *)0x0) {
+      return 0xffffffff8007000e;
+    }
+    memset(pvVar2,0,*(int *)(iVar1 + 0xf4) << 2);
+    iVar4 = 0;
+    if (0 < *(int *)(iVar1 + 0xf4)) {
+      iVar6 = 0;
+      do {
+        uVar3 = xWMA__auMalloc(*(int *)(iVar1 + 0xf4) << 2);
+        *(undefined4 *)(iVar6 + *(int *)(iVar1 + 0x15c)) = uVar3;
+        pvVar2 = *(void **)(iVar6 + *(int *)(iVar1 + 0x15c));
+        if (pvVar2 == (void *)0x0) {
+          return 0xffffffff8007000e;
+        }
+        memset(pvVar2,0,*(int *)(iVar1 + 0xf4) << 2);
+        iVar5 = 0;
+        if (0 < *(int *)(iVar1 + 0xf4)) {
+          iVar7 = 0;
+          do {
+            uVar3 = xWMA__auMalloc(0x1c);
+            *(undefined4 *)(*(int *)(iVar6 + *(int *)(iVar1 + 0x15c)) + iVar7) = uVar3;
+            pvVar2 = *(void **)(*(int *)(iVar6 + *(int *)(iVar1 + 0x15c)) + iVar7);
+            if (pvVar2 == (void *)0x0) {
+              return 0xffffffff8007000e;
+            }
+            memset(pvVar2,0,0x1c);
+            iVar5 = iVar5 + 1;
+            iVar7 = iVar7 + 4;
+          } while (iVar5 < *(int *)(iVar1 + 0xf4));
+        }
+        iVar4 = iVar4 + 1;
+        iVar6 = iVar6 + 4;
+      } while (iVar4 < *(int *)(iVar1 + 0xf4));
+    }
+  }
+  return 0;
 }
 
 
@@ -25,8 +112,43 @@ void xWMA__prvAllocateBarkResampleMatrix(void)
 void xWMA__prvSetSubWooferCutOffs(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  uint uVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  uint uVar6;
+  double dVar7;
+  double dVar8;
+  double dVar9;
+  double dVar10;
+  
+  iVar2 = FUN_82c7e524();
+  uVar6 = 0;
+  dVar8 = (double)(1.0 / (float)(longlong)*(int *)(iVar2 + 0x50));
+  if (0 < *(int *)(iVar2 + 0xf4)) {
+    iVar5 = 0;
+    dVar9 = 0.5;
+    dVar10 = 220.0;
+    do {
+      uVar1 = *(int *)(iVar2 + 0xfc) / (1 << (uVar6 & 0x3f));
+      dVar7 = ceil((double)(float)((double)(float)((double)(longlong)(int)uVar1 * dVar8) * dVar10 +
+                                  dVar9));
+      iVar4 = (int)dVar7;
+      if (iVar4 < 4) {
+        iVar4 = 4;
+      }
+      iVar3 = ((int)uVar1 >> 1) + (uint)((int)uVar1 < 0 && (uVar1 & 1) != 0);
+      if (iVar3 <= iVar4) {
+        iVar4 = iVar3;
+      }
+      uVar6 = uVar6 + 1;
+      *(int *)(*(int *)(iVar2 + 0x160) + iVar5) = iVar4;
+      iVar5 = iVar5 + 4;
+    } while ((int)uVar6 < *(int *)(iVar2 + 0xf4));
+  }
+  *(undefined4 *)(iVar2 + 0x138) = **(undefined4 **)(iVar2 + 0x160);
+  return;
 }
 
 
@@ -56,11 +178,99 @@ undefined8 xWMA__auPostScaleCoeffsV3(void)
 
 // 082C30960  xWMA::auInvWeightSpectrumV3  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/wma/codecv10/wmaudio/common/msaudiopro.cpp:533)
 
-void xWMA__auInvWeightSpectrumV3(void)
+undefined8 xWMA__auInvWeightSpectrumV3(undefined8 param_1,int param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e508();
+  float fVar1;
+  short sVar2;
+  int iVar3;
+  uint *puVar4;
+  uint *puVar5;
+  float *pfVar6;
+  int iVar7;
+  ulonglong uVar8;
+  uint uVar9;
+  int iVar10;
+  ulonglong uVar11;
+  float *pfVar12;
+  uint uVar13;
+  uint *puVar14;
+  uint uVar15;
+  double dVar16;
+  double _X;
+  double dVar17;
+  
+  iVar7 = FUN_82c7e508();
+  iVar3 = *(int *)(param_2 + 0x38);
+  if (0 < *(int *)(param_2 + 0x1ac)) {
+    sVar2 = *(short *)(param_2 + 0x76);
+    if (0 < sVar2) {
+      puVar4 = *(uint **)(iVar7 + 0x134);
+      uVar8 = (ulonglong)*(uint *)(iVar7 + 0x130);
+      uVar13 = (int)sVar2;
+      if ((int)(uint)*(ushort *)(iVar7 + 0x2da) <= (int)sVar2) {
+        uVar13 = (uint)*(ushort *)(iVar7 + 0x2da);
+      }
+      if (0 < (int)*(uint *)(iVar7 + 0x130)) {
+        _X = 10.0;
+        dVar17 = 0.05000000074505806;
+        puVar5 = puVar4;
+        do {
+          puVar14 = puVar5 + 1;
+          uVar9 = *puVar5;
+          uVar15 = uVar13;
+          if ((int)*puVar14 <= (int)uVar13) {
+            uVar15 = *puVar14;
+          }
+          if ((param_3 & 0xff) == 0) {
+            iVar10 = *(int *)(param_2 + 8);
+          }
+          else {
+            iVar10 = *(int *)(param_2 + 4);
+          }
+          uVar11 = ((ulonglong)*(byte *)(param_2 + 0xb4) -
+                   (longlong)
+                   (*(int *)(param_2 + 0x40) - *(int *)(iVar10 + (-4 - (int)puVar4) + (int)puVar14))
+                   * (longlong)*(int *)(param_2 + 0x1b4)) + (ulonglong)*(uint *)(iVar7 + 0x128);
+          if (((longlong)uVar11 < 0) || (0xbf < (int)uVar11)) {
+            dVar16 = pow(_X,(double)(float)((double)(longlong)(int)uVar11 * dVar17));
+            fVar1 = (float)dVar16;
+          }
+          else {
+            fVar1 = *(float *)(&DAT_822ace78 + (int)((uVar11 & 0xffffffff) << 2));
+          }
+          if ((int)uVar9 < (int)uVar15) {
+            if (3 < (int)(uVar15 - uVar9)) {
+              pfVar12 = (float *)(uVar9 * 4 + iVar3 + -4);
+              do {
+                uVar9 = uVar9 + 4;
+                pfVar6 = pfVar12 + 4;
+                pfVar12[1] = pfVar12[1] * fVar1;
+                pfVar12[2] = pfVar12[2] * fVar1;
+                pfVar12[3] = pfVar12[3] * fVar1;
+                pfVar12 = pfVar12 + 4;
+                *pfVar12 = *pfVar6 * fVar1;
+              } while ((int)uVar9 < (int)(uVar15 - 3));
+            }
+            if ((int)uVar9 < (int)uVar15) {
+              iVar10 = uVar15 - uVar9;
+              pfVar12 = (float *)(uVar9 * 4 + iVar3 + -4);
+              do {
+                pfVar6 = pfVar12 + 1;
+                pfVar12 = pfVar12 + 1;
+                *pfVar12 = *pfVar6 * fVar1;
+                iVar10 = iVar10 + -1;
+              } while (iVar10 != 0);
+            }
+          }
+          uVar8 = uVar8 - 1;
+          puVar5 = puVar14;
+        } while (uVar8 != 0);
+      }
+      return 0;
+    }
+  }
+  return 0xffffffff80040002;
 }
 
 
@@ -142,7 +352,7 @@ undefined8 xWMA__prvMultiXIDCTAllocate(void)
     pvVar3 = (void *)xWMA__auMalloc(sVar9);
     *(void **)(iVar2 + 0x224) = pvVar3;
     if (pvVar3 == (void *)0x0) {
-code_r0x82c30d28:
+LAB_82c30d28:
       uVar5 = 0xffffffff8007000e;
     }
     else {
@@ -155,7 +365,7 @@ code_r0x82c30d28:
           uVar4 = xWMA__auMalloc(sVar9);
           *(undefined4 *)(sVar9 + *(int *)(iVar2 + 0x224)) = uVar4;
           pvVar3 = *(void **)(sVar9 + *(int *)(iVar2 + 0x224));
-          if (pvVar3 == (void *)0x0) goto code_r0x82c30d28;
+          if (pvVar3 == (void *)0x0) goto LAB_82c30d28;
           memset(pvVar3,0,sVar9);
           if ((6 < iVar6) && (iVar7 = 0, 0 < iVar6)) {
             iVar8 = 0;
@@ -163,7 +373,7 @@ code_r0x82c30d28:
               uVar4 = xWMA__auMalloc(sVar9);
               *(undefined4 *)(*(int *)(sVar9 + *(int *)(iVar2 + 0x224)) + iVar8) = uVar4;
               pvVar3 = *(void **)(*(int *)(sVar9 + *(int *)(iVar2 + 0x224)) + iVar8);
-              if (pvVar3 == (void *)0x0) goto code_r0x82c30d28;
+              if (pvVar3 == (void *)0x0) goto LAB_82c30d28;
               memset(pvVar3,0,sVar9);
               iVar7 = iVar7 + 1;
               iVar8 = iVar8 + 4;
@@ -574,21 +784,124 @@ LAB_82c314a0:
 
 // 082C314B0  xWMA::prvDeleteChannelGrpInfo  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/wma/codecv10/wmaudio/common/msaudiopro.cpp:1115)
 
-void xWMA__prvDeleteChannelGrpInfo(void)
+void xWMA__prvDeleteChannelGrpInfo(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int *piVar1;
+  undefined4 uVar2;
+  int iVar3;
+  longlong lVar4;
+  int iVar5;
+  
+  iVar3 = (int)param_2;
+  uVar2 = (undefined4)((ulonglong)param_2 >> 0x20);
+  piVar1 = (int *)FUN_82c7e524();
+  if ((piVar1 != (int *)0x0) && (*piVar1 != 0)) {
+    if (0 < iVar3) {
+      iVar5 = 0;
+      lVar4 = CONCAT44(uVar2,iVar3);
+      do {
+        iVar3 = *piVar1 + iVar5;
+        if (*(int *)(iVar3 + 4) != 0) {
+          xWMA__auFree();
+          *(undefined4 *)(iVar3 + 4) = 0;
+        }
+        if (*(int *)(iVar3 + 0x88) != 0) {
+          xWMA__auFree();
+          *(undefined4 *)(iVar3 + 0x88) = 0;
+        }
+        if (*(int *)(iVar3 + 0x8c) != 0) {
+          xWMA__auFree();
+          *(undefined4 *)(iVar3 + 0x8c) = 0;
+        }
+        if (*(int *)(iVar3 + 0x90) != 0) {
+          xWMA__auFree();
+          *(undefined4 *)(iVar3 + 0x90) = 0;
+        }
+        if (*(int *)(iVar3 + 0x94) != 0) {
+          xWMA__auFree();
+          *(undefined4 *)(iVar3 + 0x94) = 0;
+        }
+        lVar4 = lVar4 + -1;
+        iVar5 = iVar5 + 0x98;
+      } while (lVar4 != 0);
+    }
+    if (*piVar1 != 0) {
+      xWMA__auFree();
+      *piVar1 = 0;
+    }
+  }
+  return;
 }
 
 
 // 082C31580  xWMA::prvGivensMultiplyFactors  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/wma/codecv10/wmaudio/common/msaudiopro.cpp:1142)
 
-void xWMA__prvGivensMultiplyFactors(void)
+void xWMA__prvGivensMultiplyFactors
+               (undefined8 param_1,longlong param_2,ulonglong param_3,ulonglong param_4,
+               void *param_5,longlong param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr();
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int *piVar4;
+  int iVar5;
+  size_t _Size;
+  int iVar7;
+  ulonglong uVar6;
+  longlong lVar8;
+  longlong lVar9;
+  int iVar10;
+  int iVar11;
+  ulonglong uVar12;
+  longlong lVar13;
+  ulonglong uVar14;
+  ulonglong uVar15;
+  
+  iVar7 = __savegprlr();
+  if (1 < (int)param_3) {
+    iVar11 = 0;
+    if (0 < (longlong)(param_3 - 1)) {
+      iVar10 = (int)(param_3 - 1);
+      uVar12 = (longlong)iVar10 * (longlong)(int)param_4;
+      iVar5 = (int)param_2;
+      _Size = (size_t)((param_3 & 0xffffffff) << 2);
+      lVar13 = 0;
+      do {
+        iVar2 = *(char *)(iVar11 + iVar7) * 4;
+        iVar1 = *(int *)(&DAT_822ad448 + iVar2);
+        iVar2 = *(int *)(&DAT_822ad548 + iVar2);
+        memcpy(param_5,(void *)param_2,_Size);
+        memcpy((void *)param_6,(void *)((int)((uVar12 & 0xffffffff) << 2) + iVar5),_Size);
+        lVar8 = 0;
+        if (0 < (int)param_3) {
+          iVar3 = (int)param_5 - (int)(void *)param_6;
+          lVar9 = param_6;
+          uVar15 = param_3;
+          do {
+            piVar4 = (int *)lVar9;
+            uVar6 = lVar13 + lVar8;
+            uVar14 = uVar12 + lVar8;
+            lVar8 = lVar8 + 1;
+            *(int *)((int)((uVar6 & 0xffffffff) << 2) + iVar5) =
+                 (int)((longlong)*(int *)(iVar3 + (int)piVar4) * (longlong)iVar1 >> 0x1e) +
+                 (int)((longlong)*piVar4 * (longlong)iVar2 >> 0x1e);
+            lVar9 = lVar9 + 4;
+            *(int *)((int)((uVar14 & 0xffffffff) << 2) + iVar5) =
+                 (int)((longlong)*piVar4 * (longlong)iVar1 >> 0x1e) +
+                 (int)((longlong)*(int *)(iVar3 + (int)piVar4) * (longlong)-iVar2 >> 0x1e);
+            uVar15 = uVar15 - 1;
+          } while (uVar15 != 0);
+        }
+        iVar11 = iVar11 + 1;
+        lVar13 = lVar13 + param_4;
+        param_2 = (param_4 & 0x3fffffff) * 4 + param_2;
+      } while (iVar11 < iVar10);
+    }
+  }
+  __restgprlr(0);
+  return;
 }
 
 
@@ -692,10 +1005,44 @@ xWMA__auGetTransformFromGivensFactors
 
 // 082C31918  xWMA::prvLLMVerBResetAllCom_MLLM  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/wma/codecv10/wmaudio/common/msaudiopro.cpp:1272)
 
-void xWMA__prvLLMVerBResetAllCom_MLLM(void)
+undefined8 xWMA__prvLLMVerBResetAllCom_MLLM(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  short sVar4;
+  longlong lVar5;
+  longlong lVar6;
+  
+  iVar2 = FUN_82c7e520();
+  *(undefined4 *)(iVar2 + 0x2cc) = 0;
+  *(undefined4 *)(iVar2 + 0x288) = 1;
+  if (0 < *(short *)(iVar2 + 0x244)) {
+    iVar3 = 0;
+    iVar1 = 0;
+    do {
+      lVar6 = (longlong)*(short *)(iVar1 + *(int *)(iVar2 + 0x248)) * 0x6f0 + param_2;
+      iVar1 = (int)lVar6;
+      memset((void *)(iVar1 + 0x650),0,0xa0);
+      *(undefined4 *)(iVar1 + 0x1d4) = 0;
+      *(undefined4 *)(iVar1 + 0x1d8) = 0;
+      *(undefined4 *)(iVar1 + 0x1dc) = 0;
+      *(undefined4 *)(iVar1 + 0x1e0) = 0;
+      if (0 < *(short *)(iVar1 + 0xb6)) {
+        lVar5 = 0;
+        do {
+          xWMA__prvResetLMSPredictor(iVar2,lVar5 * 0x38 + lVar6 + 200);
+          sVar4 = (short)lVar5 + 1;
+          lVar5 = (longlong)sVar4;
+        } while (sVar4 < *(short *)(iVar1 + 0xb6));
+      }
+      sVar4 = (short)iVar3 + 1;
+      *(undefined4 *)(iVar1 + 0xbc) = 0;
+      iVar3 = (int)sVar4;
+      iVar1 = iVar3 << 1;
+    } while (sVar4 < *(short *)(iVar2 + 0x244));
+  }
+  return 0;
 }
 

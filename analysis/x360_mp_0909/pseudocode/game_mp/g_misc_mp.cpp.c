@@ -15,18 +15,96 @@ void SP_info_notnull(longlong param_1)
 void SP_light(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined4 uVar1;
+  int iVar2;
+  int iVar3;
+  double dVar4;
+  uint local_60 [2];
+  float local_58;
+  float local_54;
+  float local_50;
+  undefined1 auStack_48 [16];
+  undefined1 auStack_38 [56];
+  
+  iVar2 = FUN_82c7e528();
+  if (DAT_83a12c38 == '\0') {
+    MyAssertHandler(0xffffffff820c3a18,0x1a,0,0xffffffff82000c0c,0xffffffff820b8ba8);
+  }
+  iVar3 = G_SpawnInt(1,0xffffffff8206fcb8,local_60);
+  if (iVar3 == 0) {
+    G_FreeEntity(iVar2);
+  }
+  else {
+    iVar3 = Com_GetPrimaryLight(local_60[0]);
+    *(uint *)(iVar2 + 0x8c) = local_60[0] & 0xffff;
+    if ((local_60[0] & 0xffff) != local_60[0]) {
+      MyAssertHandler(0xffffffff820c3a18,0x24,1,0xffffffff820c39e0);
+    }
+    dVar4 = (double)ColorNormalize(iVar3 + 4,auStack_48);
+    *(float *)(iVar2 + 0x58) = (float)dVar4;
+    Byte4PackRgba(auStack_48,iVar2 + 0x54);
+    *(undefined1 *)(iVar2 + 0x57) = *(undefined1 *)(iVar3 + 2);
+    *(undefined4 *)(iVar2 + 0x5c) = *(undefined4 *)(iVar3 + 0x34);
+    *(undefined4 *)(iVar2 + 0x60) = *(undefined4 *)(iVar3 + 0x38);
+    *(undefined4 *)(iVar2 + 100) = *(undefined4 *)(iVar3 + 0x3c);
+    local_58 = -*(float *)(iVar3 + 0x10);
+    local_54 = -*(float *)(iVar3 + 0x14);
+    local_50 = -*(float *)(iVar3 + 0x18);
+    vectoangles(&local_58,auStack_38);
+    G_SetAngle(iVar2,auStack_38);
+    G_SetOrigin(iVar2,iVar3 + 0x28);
+    uVar1 = *(undefined4 *)(iVar3 + 0x34);
+    *(undefined4 *)(iVar2 + 0x104) = 0;
+    *(undefined4 *)(iVar2 + 0x108) = 0;
+    *(undefined4 *)(iVar2 + 0x10c) = 0;
+    *(undefined4 *)(iVar2 + 0x110) = uVar1;
+    *(undefined4 *)(iVar2 + 0x114) = uVar1;
+    *(undefined4 *)(iVar2 + 0x118) = uVar1;
+    *(undefined4 *)(iVar2 + 4) = 10;
+    if (*(int *)(iVar2 + 0x11c) != 0) {
+      MyAssertHandler(0xffffffff820c3a18,0x36,1,0xffffffff82000c0c,0xffffffff820c39c8);
+    }
+    *(undefined1 *)(iVar2 + 0x175) = 0x13;
+    SV_LinkEntity(iVar2);
+  }
+  return;
 }
 
 
 // 0826DCAD0  TeleportPlayer  (game_mp/g_misc_mp.cpp:68)
 
-void TeleportPlayer(void)
+void TeleportPlayer(undefined8 param_1,undefined4 *param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int iVar1;
+  int iVar2;
+  
+  iVar2 = FUN_82c7e524();
+  if (*(int *)(iVar2 + 0x158) == 0) {
+    MyAssertHandler(0xffffffff820c3a18,0x45,0,0xffffffff82000c0c,0xffffffff820b9bd4);
+  }
+  if (*(int *)(*(int *)(iVar2 + 0x158) + 0x2e9c) == 0) {
+    MyAssertHandler(0xffffffff820c3a18,0x46,0,0xffffffff82000c0c,0xffffffff820c3a6c);
+  }
+  iVar1 = *(int *)(iVar2 + 0x158);
+  *(undefined4 *)(iVar1 + 0x1c) = *param_2;
+  *(undefined4 *)(iVar1 + 0x20) = param_2[1];
+  *(undefined4 *)(iVar1 + 0x24) = param_2[2];
+  *(float *)(*(int *)(iVar2 + 0x158) + 0x24) = *(float *)(*(int *)(iVar2 + 0x158) + 0x24) + 1.0;
+  *(uint *)(*(int *)(iVar2 + 0x158) + 0x124) = *(uint *)(*(int *)(iVar2 + 0x158) + 0x124) ^ 2;
+  SetClientViewAngle(iVar2,param_3);
+  if (*(int *)(iVar2 + 0x218) == 0) {
+    *(undefined4 *)(iVar2 + 0x144) = 0;
+  }
+  BG_PlayerStateToEntityState(*(undefined4 *)(iVar2 + 0x158),iVar2,1);
+  iVar1 = *(int *)(iVar2 + 0x158);
+  *(undefined4 *)(iVar2 + 0x138) = *(undefined4 *)(iVar1 + 0x1c);
+  *(undefined4 *)(iVar2 + 0x13c) = *(undefined4 *)(iVar1 + 0x20);
+  *(undefined4 *)(iVar2 + 0x140) = *(undefined4 *)(iVar1 + 0x24);
+  if (*(char *)(iVar2 + 0x100) != '\0') {
+    SV_LinkEntity(iVar2);
+  }
+  return;
 }
 
 

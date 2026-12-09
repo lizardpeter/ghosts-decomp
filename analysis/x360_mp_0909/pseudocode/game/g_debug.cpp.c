@@ -42,32 +42,165 @@ void G_DebugStarWithText(void)
 
 // 0826CA830  G_DebugBox  (game/g_debug.cpp:51)
 
-void G_DebugBox(void)
+void G_DebugBox(undefined8 param_1,float *param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5,undefined8 param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
+  float fVar1;
+  int *piVar2;
+  float *pfVar3;
+  longlong lVar4;
+  int *piVar5;
+  double extraout_f1;
+  double dVar6;
+  double dVar7;
+  double dVar8;
+  double dVar9;
+  double dVar10;
+  double dVar11;
+  float local_f0 [4];
+  float local_e0;
+  float local_dc;
+  float local_d8;
+  float local_d4;
+  float local_d0;
+  float local_cc;
+  float local_c8;
+  float local_c4;
+  float local_c0;
+  float local_bc;
+  float local_b8;
+  float local_b4;
+  float local_b0;
+  float local_ac;
+  float local_a8;
+  float local_a4;
+  float local_a0;
+  float local_9c;
+  float local_98;
+  float local_94;
+  
   FUN_82c7e524();
+  pfVar3 = (float *)FUN_82c7e96c();
+  dVar11 = (double)(float)(extraout_f1 * 0.01745329238474369);
+  dVar6 = sin(dVar11);
+  dVar10 = (double)(float)dVar6;
+  dVar6 = cos(dVar11);
+  dVar8 = (double)(float)dVar6;
+  dVar7 = (double)(param_2[1] - param_2[4]);
+  dVar6 = (double)(param_2[1] + param_2[4]);
+  dVar11 = (double)(*param_2 - param_2[3]);
+  dVar9 = (double)(*param_2 + param_2[3]);
+  local_c4 = param_2[2] - param_2[5];
+  local_94 = pfVar3[2];
+  fVar1 = param_2[2] + param_2[5];
+  local_9c = *pfVar3;
+  local_98 = pfVar3[1];
+  local_f0[2] = local_94 + local_c4;
+  local_dc = local_94 + local_c4;
+  local_d0 = local_94 + local_c4;
+  local_c4 = local_94 + local_c4;
+  local_b8 = local_94 + fVar1;
+  local_f0[0] = local_9c + (float)(dVar11 * dVar8 - (double)(float)(dVar7 * dVar10));
+  local_f0[3] = local_9c + (float)(dVar9 * dVar8 - (double)(float)(dVar7 * dVar10));
+  local_cc = local_9c + (float)(dVar9 * dVar8 - (double)(float)(dVar6 * dVar10));
+  local_f0[1] = local_98 + (float)(dVar11 * dVar10 + (double)(float)(dVar7 * dVar8));
+  local_e0 = local_98 + (float)(dVar9 * dVar10 + (double)(float)(dVar7 * dVar8));
+  local_d8 = local_9c + (float)(dVar11 * dVar8 - (double)(float)(dVar6 * dVar10));
+  local_d4 = local_98 + (float)(dVar11 * dVar10 + (double)(float)(dVar6 * dVar8));
+  lVar4 = 0xc;
+  piVar5 = (int *)0x820befc4;
+  local_ac = local_94 + fVar1;
+  local_c8 = local_98 + (float)(dVar9 * dVar10 + (double)(float)(dVar6 * dVar8));
+  local_c0 = local_9c + (float)(dVar11 * dVar8 - (double)(float)(dVar7 * dVar10));
+  local_bc = local_98 + (float)(dVar11 * dVar10 + (double)(float)(dVar7 * dVar8));
+  local_a0 = local_94 + fVar1;
+  local_94 = local_94 + fVar1;
+  local_b4 = local_9c + (float)(dVar9 * dVar8 - (double)(float)(dVar7 * dVar10));
+  local_b0 = local_98 + (float)(dVar9 * dVar10 + (double)(float)(dVar7 * dVar8));
+  local_a4 = local_98 + (float)(dVar11 * dVar10 + (double)(float)(dVar6 * dVar8));
+  local_a8 = local_9c + (float)(dVar11 * dVar8 - (double)(float)(dVar6 * dVar10));
+  local_9c = local_9c + (float)(dVar9 * dVar8 - (double)(float)(dVar6 * dVar10));
+  local_98 = local_98 + (float)(dVar9 * dVar10 + (double)(float)(dVar6 * dVar8));
+  do {
+    piVar2 = piVar5 + 1;
+    piVar5 = piVar5 + 2;
+    CL_AddDebugLine(local_f0 + *piVar2 * 3,local_f0 + *piVar5 * 3,param_4,param_5,param_6,1);
+    lVar4 = lVar4 + -1;
+  } while (lVar4 != 0);
+  FUN_82c7e9b8();
+  return;
 }
 
 
 // 0826CAA98  G_DebugBoxOriented  (game/g_debug.cpp:93)
 
-/* WARNING: Removing unreachable block (ram,0x826cab14) */
-/* WARNING: Removing unreachable block (ram,0x826caae8) */
-/* WARNING: Removing unreachable block (ram,0x826cab3c) */
-
-void G_DebugBoxOriented(undefined8 param_1,float *param_2,undefined8 param_3)
+void G_DebugBoxOriented(undefined8 param_1,float *param_2,undefined8 param_3,undefined8 param_4,
+                       undefined8 param_5,undefined8 param_6)
 
 {
-  undefined1 local_d0 [16];
-  float local_c0;
-  float local_bc;
+  float fVar1;
+  float fVar2;
+  int *piVar3;
+  float *pfVar4;
+  float *pfVar5;
+  uint uVar7;
+  longlong lVar6;
+  float *pfVar8;
+  int *piVar9;
+  double dVar10;
+  double dVar11;
+  double dVar12;
+  float local_d0;
+  float local_cc;
+  float local_c8;
+  undefined1 local_c0 [8];
+  float local_b8 [46];
   
-  FUN_82c7e514();
-  local_c0 = param_2[3] * -1.0 + *param_2;
-  local_bc = param_2[4] * -1.0 + param_2[1];
-                    /* WARNING: Subroutine does not return */
-  MatrixTransformVector(&local_c0,param_3,local_d0);
+  pfVar4 = (float *)FUN_82c7e514();
+  dVar11 = -1.0;
+  dVar12 = 1.0;
+  uVar7 = 0;
+  pfVar8 = local_b8;
+  do {
+    dVar10 = dVar11;
+    if ((uVar7 & 1) != 0) {
+      dVar10 = dVar12;
+    }
+    pfVar5 = pfVar8 + -2;
+    pfVar8[-2] = (float)((double)param_2[3] * dVar10 + (double)*param_2);
+    dVar10 = dVar11;
+    if ((uVar7 & 2) != 0) {
+      dVar10 = dVar12;
+    }
+    pfVar8[-1] = (float)((double)param_2[4] * dVar10 + (double)param_2[1]);
+    dVar10 = dVar11;
+    if ((uVar7 & 4) != 0) {
+      dVar10 = dVar12;
+    }
+    *pfVar8 = (float)((double)param_2[5] * dVar10 + (double)param_2[2]);
+    MatrixTransformVector(pfVar5,param_3,&local_d0);
+    fVar1 = *pfVar4;
+    uVar7 = uVar7 + 1;
+    pfVar8[-1] = local_cc;
+    *pfVar8 = local_c8;
+    *pfVar5 = local_d0;
+    fVar2 = pfVar4[1];
+    *pfVar5 = local_d0 + fVar1;
+    fVar1 = pfVar4[2];
+    pfVar8[-1] = pfVar8[-1] + fVar2;
+    *pfVar8 = *pfVar8 + fVar1;
+    pfVar8 = pfVar8 + 3;
+  } while (uVar7 < 8);
+  lVar6 = 0xc;
+  piVar9 = (int *)&UNK_820bf024;
+  do {
+    piVar3 = piVar9 + 1;
+    piVar9 = piVar9 + 2;
+    CL_AddDebugLine(local_c0 + *piVar3 * 0xc,local_c0 + *piVar9 * 0xc,param_4,param_5,param_6,1);
+    lVar6 = lVar6 + -1;
+  } while (lVar6 != 0);
+  return;
 }
 
 
@@ -98,21 +231,128 @@ void G_DebugCircle(float *param_1,undefined8 param_2,undefined8 param_3,undefine
 
 // 0826CAC30  G_DebugCircleEx  (game/g_debug.cpp:151)
 
-void G_DebugCircleEx(void)
+void G_DebugCircleEx(undefined8 param_1,undefined8 param_2,float *param_3,undefined8 param_4,
+                    undefined8 param_5,undefined8 param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  float *pfVar4;
+  float *pfVar5;
+  uint uVar6;
+  undefined1 *puVar7;
+  float *pfVar8;
+  double extraout_f1;
+  double dVar9;
+  double _X;
+  double dVar10;
+  double dVar11;
+  double dVar12;
+  double dVar13;
+  double dVar14;
+  double dVar15;
+  undefined8 local_160;
+  float local_158;
+  float local_150;
+  float local_14c;
+  float local_148;
+  float local_140;
+  float local_13c;
+  float local_138;
+  float fStack_134;
+  undefined1 local_130 [304];
+  
   FUN_82c7e520();
+  pfVar5 = (float *)FUN_82c7e980();
+  local_14c = param_3[1];
+  local_150 = *param_3;
+  fVar1 = param_3[2];
+  fVar2 = SQRT(fVar1 * fVar1 + local_150 * local_150 + local_14c * local_14c);
+  local_148 = 1.0;
+  if (-fVar2 < 0.0) {
+    local_148 = fVar2;
+  }
+  local_148 = 1.0 / local_148;
+  local_150 = local_150 * local_148;
+  local_14c = local_148 * local_14c;
+  local_148 = local_148 * fVar1;
+  dVar15 = extraout_f1;
+  PerpendicularVector(&local_150,&local_140);
+  Vec3Cross(&local_150,&local_140,&local_160);
+  uVar6 = 0;
+  pfVar8 = &fStack_134;
+  dVar14 = 0.39269909262657166;
+  dVar13 = (double)local_158;
+  dVar12 = (double)local_160._4_4_;
+  dVar11 = (double)local_160._0_4_;
+  do {
+    local_160 = (ulonglong)uVar6;
+    _X = (double)(float)((double)local_160 * dVar14);
+    dVar9 = sin(_X);
+    dVar10 = (double)(float)((double)(float)dVar9 * dVar15);
+    dVar9 = cos(_X);
+    fVar1 = (float)(dVar11 * dVar10 + (double)*pfVar5);
+    fVar2 = pfVar5[1];
+    fVar3 = pfVar5[2];
+    pfVar8[1] = fVar1;
+    uVar6 = uVar6 + 1;
+    pfVar8[2] = (float)(dVar12 * dVar10 + (double)fVar2);
+    pfVar8[3] = (float)(dVar13 * dVar10 + (double)fVar3);
+    fVar2 = (float)((double)(float)dVar9 * dVar15);
+    pfVar8[1] = local_140 * fVar2 + fVar1;
+    pfVar8[2] = local_13c * fVar2 + pfVar8[2];
+    pfVar4 = pfVar8 + 3;
+    pfVar8 = pfVar8 + 3;
+    *pfVar8 = local_138 * fVar2 + *pfVar4;
+  } while (uVar6 < 0x10);
+  uVar6 = 0;
+  puVar7 = local_130;
+  do {
+    uVar6 = uVar6 + 1;
+    CL_AddDebugLine(puVar7,local_130 + ((uVar6 & 0xf) + (uVar6 & 0xf) * 2) * 4,param_4,param_5,
+                    param_6,1);
+    puVar7 = puVar7 + 0xc;
+  } while (uVar6 < 0x10);
+  FUN_82c7e9cc();
+  return;
 }
 
 
 // 0826CADD8  G_DebugSphere  (game/g_debug.cpp:185)
 
-void G_DebugSphere(void)
+void G_DebugSphere(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+                  undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined8 uVar1;
+  undefined8 extraout_f1;
+  undefined8 uVar2;
+  undefined4 local_60;
+  undefined4 local_5c;
+  undefined4 local_58;
+  undefined4 local_54;
+  undefined4 local_50;
+  undefined4 local_4c;
+  undefined4 local_48;
+  undefined4 local_44;
+  undefined4 local_40;
+  
+  uVar1 = FUN_82c7e528();
+  local_60 = 0x3f800000;
+  local_5c = 0;
+  local_58 = 0;
+  local_54 = 0;
+  local_50 = 0x3f800000;
+  local_4c = 0;
+  local_48 = 0;
+  local_44 = 0;
+  local_40 = 0x3f800000;
+  uVar2 = extraout_f1;
+  G_DebugCircleEx(uVar1,param_2,&local_60,param_3,param_4,param_5);
+  G_DebugCircleEx(uVar2,uVar1,param_2,&local_54,param_3,param_4,param_5);
+  G_DebugCircleEx(uVar2,uVar1,param_2,&local_48,param_3,param_4,param_5);
+  return;
 }
 
 
@@ -131,71 +371,366 @@ void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)
 
 // 0826CAE88  G_DebugCylinder  (game/g_debug.cpp:199)
 
-void G_DebugCylinder(void)
+void G_DebugCylinder(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+                    undefined8 param_5,undefined8 param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  float *pfVar4;
+  float *pfVar5;
+  double extraout_f1;
+  double dVar6;
+  double dVar7;
+  float local_110;
+  float local_10c;
+  float local_108;
+  float local_104;
+  float local_100;
+  float local_fc;
+  float local_f8;
+  float local_f4;
+  float local_f0;
+  float local_e0;
+  float local_dc;
+  float local_d8;
+  float local_d4;
+  float local_d0;
+  float local_cc;
+  float local_c8;
+  float local_c4;
+  float local_c0;
+  float local_bc;
+  float local_b8;
+  float local_b4;
+  float local_b0;
+  float local_ac;
+  float local_a8;
+  float local_a4;
+  float local_a0;
+  float local_9c;
+  float local_98;
+  float local_94;
+  float local_90;
+  float local_8c;
+  float local_88;
+  float local_84;
+  
   FUN_82c7e524();
+  pfVar5 = (float *)FUN_82c7e974();
+  pfVar4 = (float *)param_2;
+  local_f4 = pfVar4[1] - pfVar5[1];
+  local_f0 = pfVar4[2] - pfVar5[2];
+  local_f8 = *pfVar4 - *pfVar5;
+  fVar2 = SQRT(local_f8 * local_f8 + local_f0 * local_f0 + local_f4 * local_f4);
+  fVar1 = 1.0;
+  if (-fVar2 < 0.0) {
+    fVar1 = fVar2;
+  }
+  fVar1 = 1.0 / fVar1;
+  local_f8 = local_f8 * fVar1;
+  local_f4 = local_f4 * fVar1;
+  local_f0 = local_f0 * fVar1;
+  dVar7 = extraout_f1;
+  PerpendicularVector(&local_f8,&local_110);
+  Vec3Cross(&local_f8,&local_110,&local_104);
+  G_DebugCircleEx(dVar7,pfVar5);
+  G_DebugCircleEx(dVar7,param_2);
+  dVar6 = -dVar7;
+  local_e0 = (float)((double)local_110 * dVar7);
+  local_dc = (float)((double)local_10c * dVar7);
+  local_d8 = (float)((double)local_108 * dVar7);
+  local_c8 = (float)((double)local_104 * dVar7);
+  local_c4 = (float)((double)local_100 * dVar7);
+  local_c0 = (float)((double)local_fc * dVar7);
+  local_d4 = (float)(dVar6 * (double)local_110);
+  local_d0 = (float)(dVar6 * (double)local_10c);
+  local_cc = (float)(dVar6 * (double)local_108);
+  local_bc = (float)(dVar6 * (double)local_104);
+  local_b8 = (float)(dVar6 * (double)local_100);
+  local_b4 = (float)(dVar6 * (double)local_fc);
+  local_8c = *pfVar5;
+  local_88 = pfVar5[1];
+  local_b0 = local_e0 + local_8c;
+  local_90 = pfVar5[2];
+  local_ac = local_88 + local_dc;
+  fVar1 = *pfVar4;
+  local_a8 = local_90 + local_d8;
+  fVar2 = pfVar4[1];
+  local_a4 = local_d4 + local_8c;
+  fVar3 = pfVar4[2];
+  local_a0 = local_d0 + local_88;
+  local_9c = local_cc + local_90;
+  local_94 = local_c4 + local_88;
+  local_88 = local_b8 + local_88;
+  local_98 = local_c8 + local_8c;
+  local_e0 = local_e0 + fVar1;
+  local_dc = fVar2 + local_dc;
+  local_8c = local_bc + local_8c;
+  local_d8 = fVar3 + local_d8;
+  local_d4 = local_d4 + fVar1;
+  local_84 = local_b4 + local_90;
+  local_90 = local_c0 + local_90;
+  local_d0 = local_d0 + fVar2;
+  local_cc = local_cc + fVar3;
+  local_c8 = local_c8 + fVar1;
+  local_c4 = local_c4 + fVar2;
+  local_c0 = local_c0 + fVar3;
+  local_bc = local_bc + fVar1;
+  local_b8 = local_b8 + fVar2;
+  local_b4 = local_b4 + fVar3;
+  CL_AddDebugLine(&local_b0,&local_e0,param_4,param_5,param_6,1);
+  CL_AddDebugLine(&local_a4,&local_d4,param_4,param_5,param_6,1);
+  CL_AddDebugLine(&local_98,&local_c8,param_4,param_5,param_6,1);
+  CL_AddDebugLine(&local_8c,&local_bc,param_4,param_5,param_6,1);
+  FUN_82c7e9c0();
+  return;
 }
 
 
 // 0826CB110  G_DebugCapsule  (game/g_debug.cpp:230)
 
-void G_DebugCapsule(void)
+void G_DebugCapsule(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  undefined8 uVar1;
+  undefined8 extraout_f1;
+  undefined8 uVar2;
+  
+  uVar1 = FUN_82c7e524();
+  uVar2 = extraout_f1;
+  G_DebugCylinder();
+  G_DebugSphere(uVar2,uVar1);
+  G_DebugSphere(uVar2,param_2);
+  return;
 }
 
 
 // 0826CB178  G_DebugArc  (game/g_debug.cpp:238)
 
-void G_DebugArc(void)
+void G_DebugArc(undefined8 param_1,double param_2,double param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
+  float fVar1;
+  float fVar2;
+  float *pfVar3;
+  undefined1 *puVar4;
+  undefined8 in_r7;
+  undefined8 in_r8;
+  undefined8 in_r9;
+  float *pfVar5;
+  uint uVar7;
+  longlong lVar6;
+  double extraout_f1;
+  double dVar8;
+  double dVar9;
+  double _X;
+  double dVar10;
+  double dVar11;
+  double dVar12;
+  float fStack_134;
+  undefined1 local_130 [304];
+  
   FUN_82c7e520();
+  pfVar3 = (float *)FUN_82c7e980();
+  dVar12 = (double)((float)(param_3 - param_2) * 0.06666667);
+  if (dVar12 < 0.0) {
+    param_2 = (double)(float)(param_2 - 360.0);
+    dVar12 = (double)((float)(param_3 - param_2) * 0.06666667);
+  }
+  uVar7 = 0;
+  pfVar5 = &fStack_134;
+  dVar10 = 0.01745329238474369;
+  dVar11 = extraout_f1;
+  do {
+    _X = (double)(float)((double)(float)((double)uVar7 * dVar12 + param_2) * dVar10);
+    dVar8 = sin(_X);
+    dVar9 = (double)(float)dVar8;
+    dVar8 = cos(_X);
+    fVar1 = *pfVar3;
+    uVar7 = uVar7 + 1;
+    fVar2 = pfVar3[2];
+    pfVar5[2] = (float)(dVar9 * dVar11 + (double)pfVar3[1]);
+    pfVar5[1] = (float)((double)(float)dVar8 * dVar11 + (double)fVar1);
+    pfVar5 = pfVar5 + 3;
+    *pfVar5 = fVar2;
+  } while (uVar7 < 0x10);
+  lVar6 = 0xf;
+  puVar4 = local_130;
+  do {
+    CL_AddDebugLine(puVar4,puVar4 + 0xc,in_r7,in_r8,in_r9,1);
+    lVar6 = lVar6 + -1;
+    puVar4 = puVar4 + 0xc;
+  } while (lVar6 != 0);
+  FUN_82c7e9cc();
+  return;
 }
 
 
 // 0826CB290  G_DebugPlane  (game/g_debug.cpp:270)
 
-void G_DebugPlane(void)
+void G_DebugPlane(undefined8 param_1,double param_2,undefined8 param_3,undefined8 param_4,
+                 float *param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
+                 undefined8 param_9)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  float fVar1;
+  float *pfVar2;
+  double extraout_f1;
+  double dVar3;
+  double dVar4;
+  float local_80;
+  float local_7c;
+  float local_78;
+  float local_74;
+  float local_70;
+  float local_68;
+  float local_64;
+  float local_60;
+  float local_58;
+  float local_54;
+  float local_50;
+  float local_48;
+  float local_44;
+  float local_40;
+  
+  pfVar2 = (float *)FUN_82c7e528();
+  local_7c = pfVar2[1];
+  local_80 = *pfVar2;
+  dVar4 = (double)(float)(extraout_f1 - (double)(*param_5 * local_80 + param_5[1] * local_7c));
+  dVar3 = (double)Vec2Normalize(&local_80);
+  fVar1 = (float)(dVar4 / dVar3);
+  dVar3 = (double)(float)(param_2 * 0.5);
+  local_48 = local_80 * fVar1 + *param_5;
+  local_44 = local_7c * fVar1 + param_5[1];
+  local_70 = (float)(dVar3 + (double)param_5[2]);
+  local_78 = -fVar1 * local_80 + local_48;
+  local_74 = -fVar1 * local_7c + local_44;
+  local_40 = local_70;
+  CL_AddDebugLine(&local_48,&local_78,param_6,param_8,param_9,1);
+  local_70 = param_5[2];
+  local_68 = (float)(dVar3 * -(double)local_7c + (double)local_48);
+  local_78 = (float)((double)(float)(param_2 * -0.5) * -(double)local_7c + (double)local_48);
+  local_64 = (float)(dVar3 * (double)local_80 + (double)local_44);
+  local_74 = (float)((double)(float)(param_2 * -0.5) * (double)local_80 + (double)local_44);
+  local_60 = local_70;
+  CL_AddDebugLine(&local_68,&local_78,param_6,param_8,param_9,1);
+  local_60 = (float)((double)local_60 + param_2);
+  local_70 = (float)((double)local_70 + param_2);
+  CL_AddDebugLine(&local_68,&local_78,param_6,param_8,param_9,1);
+  local_50 = (float)((double)local_60 - param_2);
+  local_58 = local_68;
+  local_54 = local_64;
+  CL_AddDebugLine(&local_68,&local_58,param_6,param_8,param_9,1);
+  local_50 = (float)((double)local_70 - param_2);
+  local_58 = local_78;
+  local_54 = local_74;
+  CL_AddDebugLine(&local_78,&local_58,param_6,param_8,param_9,1);
+  return;
 }
 
 
 // 0826CB478  G_DebugAxis  (game/g_debug.cpp:328)
 
-void G_DebugAxis(void)
+void G_DebugAxis(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+                undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  float *pfVar1;
+  float *pfVar2;
+  double extraout_f1;
+  double dVar3;
+  float local_40;
+  float local_3c;
+  float local_38;
+  
+  pfVar1 = (float *)FUN_82c7e528();
+  pfVar2 = (float *)param_2;
+  local_40 = (float)((double)*pfVar1 * extraout_f1 + (double)*pfVar2);
+  local_3c = (float)((double)pfVar1[1] * extraout_f1 + (double)pfVar2[1]);
+  local_38 = (float)((double)pfVar1[2] * extraout_f1 + (double)pfVar2[2]);
+  dVar3 = extraout_f1;
+  CL_AddDebugLine(param_2,&local_40,0xffffffff82207e00);
+  local_40 = (float)(dVar3 * (double)pfVar1[3] + (double)*pfVar2);
+  local_3c = (float)((double)pfVar1[4] * dVar3 + (double)pfVar2[1]);
+  local_38 = (float)((double)pfVar1[5] * dVar3 + (double)pfVar2[2]);
+  CL_AddDebugLine(param_2,&local_40,0xffffffff82207dd0,param_4,param_5,1);
+  local_40 = (float)((double)pfVar1[6] * dVar3 + (double)*pfVar2);
+  local_3c = (float)((double)pfVar1[7] * dVar3 + (double)pfVar2[1]);
+  local_38 = (float)((double)pfVar1[8] * dVar3 + (double)pfVar2[2]);
+  CL_AddDebugLine(param_2,&local_40,0xffffffff82207de0,param_4,param_5,1);
+  return;
 }
 
 
 // 0826CB590  DrawBrushPoly  (game/g_debug.cpp:354)
 
-void DrawBrushPoly(void)
+void DrawBrushPoly(undefined8 param_1,longlong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  longlong lVar1;
+  longlong lVar2;
+  undefined4 local_50;
+  undefined4 local_4c;
+  undefined4 local_48;
+  undefined4 local_40;
+  undefined4 local_3c;
+  undefined4 local_38;
+  
+  lVar2 = FUN_82c7e524();
+  MatrixTransformVector43(param_2,0xffffffff8391e250,&local_40);
+  lVar2 = lVar2 + -1;
+  lVar1 = param_2;
+  if (0 < lVar2) {
+    do {
+      MatrixTransformVector43(lVar1 + 0xc,0xffffffff8391e250,&local_50);
+      CL_AddDebugLine(&local_40,&local_50,param_3,DAT_8391e248,DAT_8391e24c,1);
+      lVar2 = lVar2 + -1;
+      local_40 = local_50;
+      local_3c = local_4c;
+      local_38 = local_48;
+      lVar1 = lVar1 + 0xc;
+    } while (lVar2 != 0);
+  }
+  MatrixTransformVector43(param_2,0xffffffff8391e250,&local_50);
+  CL_AddDebugLine(&local_40,&local_50,param_3,DAT_8391e248,DAT_8391e24c,1);
+  return;
 }
 
 
 // 0826CB650  G_DebugDrawBrush_r  (game/g_debug.cpp:374)
 
-void G_DebugDrawBrush_r(void)
+void G_DebugDrawBrush_r(undefined8 param_1,ulonglong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  int iVar1;
+  int iVar2;
+  ushort *puVar3;
+  int iVar4;
+  
+  iVar2 = FUN_82c7e520();
+  while( true ) {
+    if ((param_2 & 0xffffffff) == 0) {
+      MyAssertHandler(0xffffffff820bef30,0x17b,0,0xffffffff82000c0c,0xffffffff820b2aa4);
+    }
+    iVar1 = (int)param_2;
+    if (0 < *(short *)(iVar1 + 2)) break;
+    param_2 = param_2 + 0x14;
+  }
+  iVar4 = 0;
+  if (0 < *(short *)(iVar1 + 2)) {
+    puVar3 = (ushort *)(*(int *)(iVar1 + 8) + -2);
+    do {
+      puVar3 = puVar3 + 1;
+      CM_ShowSingleBrushCollision
+                ((ulonglong)*puVar3 * 0x18 + (ulonglong)*(uint *)(iVar2 + 0x38),
+                 (ulonglong)*puVar3 * 0x24 + (ulonglong)*(uint *)(iVar2 + 0x34),param_3,
+                 0xffffffff826cb590);
+      iVar4 = iVar4 + 1;
+    } while (iVar4 < *(short *)(iVar1 + 2));
+  }
+  return;
 }
 
 
@@ -210,11 +745,9 @@ void G_DebugDrawBrushModel
   
   iVar2 = FUN_82c7e518();
   if (iVar2 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820bef30,0x191,0,0xffffffff82000c0c,0xffffffff82010c34);
   }
   if (*(char *)(iVar2 + 0x101) != '\x04') {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820bef30,0x192,0,0xffffffff82000c0c,0xffffffff820bf09c);
   }
   iVar1 = *(int *)(iVar2 + 0x8c);
@@ -227,11 +760,9 @@ void G_DebugDrawBrushModel
     DAT_8391e27c = *(undefined4 *)(iVar2 + 0x140);
     iVar2 = CM_GetBrushModel(iVar1);
     if (iVar2 == 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff820bef30,0x19f,0,0xffffffff82000c0c,0xffffffff820bf094);
     }
     if (*(int *)(iVar2 + 0x1c) == 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff820bef30,0x1a0,0,0xffffffff82000c0c,0xffffffff820bf088);
     }
     G_DebugDrawBrush_r(*(int *)(iVar2 + 0x1c),
@@ -256,13 +787,14 @@ void G_DebugDrawTriggerModel(undefined8 param_1,undefined8 param_2,undefined4 pa
   int iVar6;
   int iVar7;
   ulonglong uVar8;
-  float *pfVar9;
-  undefined4 *puVar10;
-  float *pfVar11;
-  double dVar12;
+  ulonglong uVar9;
+  float *pfVar10;
+  undefined4 *puVar11;
+  float *pfVar12;
+  double dVar13;
   short local_2c0 [2];
-  undefined4 *local_2bc;
-  undefined4 auStack_290 [34];
+  undefined1 *local_2bc;
+  undefined1 auStack_290 [136];
   float afStack_208 [2];
   undefined4 local_200 [128];
   
@@ -275,11 +807,10 @@ void G_DebugDrawTriggerModel(undefined8 param_1,undefined8 param_2,undefined4 pa
   DAT_8391e27c = *(undefined4 *)(iVar1 + 0x140);
   DAT_8391e248 = param_3;
   if (*(short *)(iVar3 + 4) != 0) {
-    dVar12 = -1.0;
+    dVar13 = -1.0;
     uVar5 = 0;
     do {
       if (*(uint *)(iVar2 + 8) <= *(ushort *)(iVar3 + 6) + uVar5) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff820bef30,0x1bc,0,0xffffffff82000c0c,0xffffffff820bf0c8);
       }
       local_2bc = auStack_290;
@@ -289,37 +820,37 @@ void G_DebugDrawTriggerModel(undefined8 param_1,undefined8 param_2,undefined4 pa
       local_2c0[0] = *(short *)(iVar1 + 0x1c) << 1;
       if (*(short *)(iVar1 + 0x1c) != 0) {
         iVar6 = 0;
-        puVar10 = local_200;
-        pfVar9 = afStack_208;
+        puVar11 = local_200;
+        pfVar10 = afStack_208;
         do {
           if (*(uint *)(iVar2 + 0x10) <= (uint)*(ushort *)(iVar1 + 0x1e) + iVar7) {
-                    /* WARNING: Subroutine does not return */
             MyAssertHandler(0xffffffff820bef30,0x1c4,0,0xffffffff82000c0c,0xffffffff820bf118);
           }
           if (0x11 < (uVar8 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
             MyAssertHandler(0xffffffff820bef30,0x1c5,0,0xffffffff820bf160,uVar8,0x12);
+            MyAssertHandler(0xffffffff820bef30,0x1c6,0,0xffffffff820bf1a0,uVar8,0x12);
           }
+          uVar9 = uVar8 + 1;
           iVar4 = ((uint)*(ushort *)(iVar1 + 0x1e) + iVar7) * 0x14;
-          pfVar11 = (float *)(iVar4 + *(int *)(iVar2 + 0x14));
-          *puVar10 = *(undefined4 *)(iVar4 + *(int *)(iVar2 + 0x14));
-          puVar10[1] = pfVar11[1];
-          puVar10[2] = pfVar11[2];
-          pfVar9[5] = pfVar11[4] + pfVar11[3];
-          *(undefined4 **)((int)local_2bc + iVar6) = puVar10;
-          if (0x11 < (uVar8 + 1 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
-            MyAssertHandler(0xffffffff820bef30,0x1cc,0,0xffffffff820bf160,uVar8 + 1,0x12);
+          pfVar12 = (float *)(iVar4 + *(int *)(iVar2 + 0x14));
+          *puVar11 = *(undefined4 *)(iVar4 + *(int *)(iVar2 + 0x14));
+          puVar11[1] = pfVar12[1];
+          puVar11[2] = pfVar12[2];
+          pfVar10[5] = pfVar12[4] + pfVar12[3];
+          *(undefined4 **)(local_2bc + iVar6) = puVar11;
+          if (0x11 < (uVar9 & 0xffffffff)) {
+            MyAssertHandler(0xffffffff820bef30,0x1cc,0,0xffffffff820bf160,uVar9,0x12);
+            MyAssertHandler(0xffffffff820bef30,0x1cd,0,0xffffffff820bf1a0,uVar9,0x12);
           }
-          puVar10[5] = (float)((double)*pfVar11 * dVar12);
-          puVar10[6] = (float)((double)pfVar11[1] * dVar12);
+          puVar11[5] = (float)((double)*pfVar12 * dVar13);
+          puVar11[6] = (float)((double)pfVar12[1] * dVar13);
           iVar7 = iVar7 + 1;
-          puVar10[7] = (float)((double)pfVar11[2] * dVar12);
+          puVar11[7] = (float)((double)pfVar12[2] * dVar13);
           uVar8 = uVar8 + 2;
-          pfVar9 = pfVar9 + 10;
-          *pfVar9 = pfVar11[4] - pfVar11[3];
-          *(undefined4 **)((int)local_2bc + iVar6 + 8) = puVar10 + 5;
-          puVar10 = puVar10 + 10;
+          pfVar10 = pfVar10 + 10;
+          *pfVar10 = pfVar12[4] - pfVar12[3];
+          *(undefined4 **)(local_2bc + iVar6 + 8) = puVar11 + 5;
+          puVar11 = puVar11 + 10;
           iVar6 = iVar6 + 0x10;
         } while (iVar7 < (int)(uint)*(ushort *)(iVar1 + 0x1c));
       }
@@ -333,11 +864,45 @@ void G_DebugDrawTriggerModel(undefined8 param_1,undefined8 param_2,undefined4 pa
 
 // 0826CBB28  G_DrawTriggerGeometry  (game/g_debug.cpp:473)
 
-void G_DrawTriggerGeometry(void)
+void G_DrawTriggerGeometry(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  char *_Str2;
+  int iVar2;
+  double dVar3;
+  undefined4 local_50;
+  undefined4 local_4c;
+  float local_48;
+  undefined4 local_40;
+  undefined4 local_3c;
+  float local_38;
+  
+  iVar1 = FUN_82c7e528();
+  _Str2 = (char *)SL_ConvertToString(*(undefined2 *)(iVar1 + 0x17a));
+  iVar2 = strncmp("trigger_radius",_Str2,0xe);
+  if (iVar2 == 0) {
+    local_38 = *(float *)(iVar1 + 0x140);
+    local_50 = *(undefined4 *)(iVar1 + 0x138);
+    local_4c = *(undefined4 *)(iVar1 + 0x13c);
+    local_48 = *(float *)(iVar1 + 0x118) * 2.0 + local_38;
+    dVar3 = (double)*(float *)(iVar1 + 0x110);
+    local_40 = local_50;
+    local_3c = local_4c;
+    G_DebugCircleEx(dVar3,&local_40);
+    G_DebugCircleEx(dVar3,&local_50);
+    CL_AddDebugLine(&local_40,&local_50,param_2,param_3,0,1);
+  }
+  else {
+    iVar2 = strncmp("trigger_disk",_Str2,0xc);
+    if (iVar2 == 0) {
+      G_DebugCircleEx((double)*(float *)(iVar1 + 0x110),iVar1 + 0x138);
+    }
+    else {
+      G_DebugDrawTriggerModel(iVar1,param_2,param_3,0);
+    }
+  }
+  return;
 }
 
 
@@ -402,7 +967,6 @@ void G_DrawTriggers(void)
   dVar17 = dVar11;
   uVar5 = CG_GetLocalClientGlobals(*(undefined4 *)(DAT_83a154d8 + 0x17c));
   if ((uVar5 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820bef30,0x21f,0,0xffffffff82000c0c,0xffffffff82002178);
   }
   G_GetPlayerViewOrigin(uVar5,&local_b8);
@@ -483,8 +1047,8 @@ void G_DebugDrawVolumeModel(int param_1)
     return;
   }
   if (*(char *)(param_1 + 0x101) != '\x04') {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820bef30,0x25e,0,0xffffffff820bf208);
+    return;
   }
   G_DebugDrawBrushModel();
   return;
@@ -496,8 +1060,75 @@ void G_DebugDrawVolumeModel(int param_1)
 void EntInfoLine(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e508();
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  int iVar8;
+  uint *puVar9;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  ulonglong uVar10;
+  double dVar11;
+  undefined1 local_80 [128];
+  
+  iVar8 = FUN_82c7e508();
+  if ((&DAT_83a154f0)[iVar8 * 0x140] == 0) {
+    puVar9 = (uint *)0x0;
+  }
+  else {
+    puVar9 = (uint *)G_GetModel();
+  }
+  uVar10 = 0xffffffff82002ee0;
+  fVar1 = (float)(&DAT_83a154c0)[iVar8 * 0xa0] - *(float *)(DAT_8301adc8 + 0x18);
+  fVar2 = (float)(&DAT_83a154b8)[iVar8 * 0xa0] - *(float *)(DAT_8301adc8 + 0x10);
+  fVar3 = (float)(&DAT_83a154bc)[iVar8 * 0xa0] - *(float *)(DAT_8301adc8 + 0x14);
+  dVar11 = (double)SQRT(fVar3 * fVar3 + fVar2 * fVar2 + fVar1 * fVar1);
+  if ((&DAT_83a154d8)[iVar8 * 0xa0] != 0) {
+    CG_GetTeamName(*(undefined4 *)((&DAT_83a154d8)[iVar8 * 0xa0] + 0x2f60));
+  }
+  if ((undefined4 *)(&DAT_83a15598)[iVar8 * 0xa0] == (undefined4 *)0x0) {
+    local_80[0] = 0;
+  }
+  else {
+    Com_sprintf(local_80,5,0xffffffff82004e64,**(undefined4 **)(&DAT_83a15598)[iVar8 * 0xa0]);
+  }
+  if ((&DAT_83a154fe)[iVar8 * 0x140] != 0) {
+    SL_ConvertToString();
+  }
+  if ((&DAT_83a15500)[iVar8 * 0x140] != 0) {
+    SL_ConvertToString();
+  }
+  if ((&DAT_83a15502)[iVar8 * 0x140] == 0) {
+    uVar4 = 0xffffffff82002ee0;
+  }
+  else {
+    uVar4 = SL_ConvertToString();
+  }
+  if (puVar9 != (uint *)0x0) {
+    uVar10 = (ulonglong)*puVar9;
+  }
+  if ((&DAT_83a154fc)[iVar8 * 0x140] == 0) {
+    uVar5 = 0xffffffff82002ee0;
+  }
+  else {
+    uVar5 = SL_ConvertToString();
+  }
+  if ((&DAT_83a154fa)[iVar8 * 0x140] == 0) {
+    uVar6 = 0xffffffff82002ee0;
+  }
+  else {
+    uVar6 = SL_ConvertToString();
+  }
+  if (*(int *)((int)&DAT_83a15380 + iVar8 * 0x280 + 4) < 0x14) {
+    uVar7 = G_GetEntityTypeName(&DAT_83a15380 + iVar8 * 0x50);
+  }
+  else {
+    uVar7 = 0xffffffff820bf280;
+  }
+  va(dVar11,0xffffffff820bf238,iVar8,uVar7,dVar11,uVar6,uVar5,uVar10,uVar4);
+  return;
 }
 
 
@@ -536,7 +1167,6 @@ void G_DumpEntityDebugInfoToCSV(void)
         pcVar4 = (char *)EntInfoLine(lVar7);
         pcVar6 = pcVar4;
         if (pcVar4 == (char *)0x0) {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff820bef30,0x2c2,0,0xffffffff82000c0c,0xffffffff8201c678);
         }
         do {
@@ -544,7 +1174,6 @@ void G_DumpEntityDebugInfoToCSV(void)
           pcVar6 = pcVar6 + 1;
         } while (cVar1 != '\0');
         if (pcVar6 + (-1 - (int)pcVar4) == (char *)0x0) {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff820bef30,0x2c4,0,0xffffffff82000c0c,0xffffffff820bf29c);
         }
         FS_Write(pcVar4,pcVar6 + (-1 - (int)pcVar4),uVar2);
@@ -564,8 +1193,99 @@ void G_DumpEntityDebugInfoToCSV(void)
 void G_DumpEntityDebugInfoToConsole(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr();
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  char cVar10;
+  uint *puVar9;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  ulonglong uVar8;
+  longlong lVar11;
+  longlong lVar12;
+  short *psVar13;
+  double dVar14;
+  undefined1 local_b0 [176];
+  
+  cVar10 = __savegprlr();
+  lVar11 = (-(ulonglong)(cVar10 != '\0') << 0x20 | -(ulonglong)(cVar10 != '\0') & 0xfffffff7) + 0xf;
+  Com_Printf(lVar11);
+  Com_Printf(lVar11,0xffffffff820bf328);
+  Com_Printf(lVar11,0xffffffff820bee98);
+  lVar12 = 0;
+  psVar13 = &DAT_83a154f0;
+  do {
+    if (*(char *)((int)psVar13 + -0x6d) != '\0') {
+      if (*psVar13 == 0) {
+        puVar9 = (uint *)0x0;
+      }
+      else {
+        puVar9 = (uint *)G_GetModel();
+      }
+      fVar1 = *(float *)(psVar13 + -0x18) - *(float *)(DAT_8301adc8 + 0x18);
+      fVar2 = *(float *)(psVar13 + -0x1c) - *(float *)(DAT_8301adc8 + 0x10);
+      fVar3 = *(float *)(psVar13 + -0x1a) - *(float *)(DAT_8301adc8 + 0x14);
+      dVar14 = (double)SQRT(fVar3 * fVar3 + fVar2 * fVar2 + fVar1 * fVar1);
+      if (*(int *)(psVar13 + -0xc) != 0) {
+        CG_GetTeamName(*(undefined4 *)(*(int *)(psVar13 + -0xc) + 0x2f60));
+      }
+      if (*(undefined4 **)(psVar13 + 0x54) == (undefined4 *)0x0) {
+        local_b0[0] = 0;
+      }
+      else {
+        Com_sprintf(local_b0,5,&DAT_82004e64,*(undefined4 *)**(undefined4 **)(psVar13 + 0x54));
+      }
+      if (psVar13[7] != 0) {
+        SL_ConvertToString();
+      }
+      if (psVar13[8] != 0) {
+        SL_ConvertToString();
+      }
+      if (psVar13[9] == 0) {
+        uVar4 = 0xffffffff82002ee0;
+      }
+      else {
+        uVar4 = SL_ConvertToString();
+      }
+      uVar8 = 0xffffffff82002ee0;
+      if (puVar9 != (uint *)0x0) {
+        uVar8 = (ulonglong)*puVar9;
+      }
+      if (psVar13[6] == 0) {
+        uVar5 = 0xffffffff82002ee0;
+      }
+      else {
+        uVar5 = SL_ConvertToString();
+      }
+      if (psVar13[5] == 0) {
+        uVar6 = 0xffffffff82002ee0;
+      }
+      else {
+        uVar6 = SL_ConvertToString();
+      }
+      if (*(int *)(psVar13 + -0xb6) < 0x14) {
+        uVar7 = G_GetEntityTypeName(psVar13 + -0xb8);
+      }
+      else {
+        uVar7 = 0xffffffff820bf280;
+      }
+      uVar8 = va(dVar14,0xffffffff820bf238,lVar12,uVar7,dVar14,uVar6,uVar5,uVar8,uVar4);
+      if ((uVar8 & 0xffffffff) == 0) {
+        MyAssertHandler(0xffffffff820bef30,0x2df,0,0xffffffff82000c0c,0xffffffff8201c678);
+      }
+      Com_Printf(lVar11,uVar8);
+    }
+    psVar13 = psVar13 + 0x140;
+    lVar12 = lVar12 + 1;
+  } while ((int)psVar13 < -0x7c4aab10);
+  Com_Printf(lVar11,0xffffffff820bf308);
+  Com_Printf(lVar11,
+             "=====================================================================================\n"
+            );
+  __restgprlr();
+  return;
 }
 
 
@@ -606,6 +1326,28 @@ bool CanStartCounting(void)
 }
 
 
+// 0826CA380  G_LogDebugEntInfoStart  (game/g_debug.cpp:796)
+
+void G_LogDebugEntInfoStart(void)
+
+{
+  bool bVar1;
+  
+  bVar1 = false;
+  if (DAT_83036144 != 0) {
+    bVar1 = *(int *)(DAT_83036144 + 0x10) == 3;
+  }
+  if (bVar1) {
+    if (DAT_8391de9c == 0) {
+      MyAssertHandler(0xffffffff820bef30,800,0,0xffffffff82000c0c,0xffffffff820bef7c);
+    }
+    Com_Memset(DAT_8391de9c,0,0x5c);
+    DAT_8391e280 = 1;
+  }
+  return;
+}
+
+
 // 0826CA420  G_LogDebugEntInfoEnd  (game/g_debug.cpp:808)
 
 void G_LogDebugEntInfoEnd(void)
@@ -617,12 +1359,11 @@ void G_LogDebugEntInfoEnd(void)
   int *piVar4;
   longlong lVar5;
   
-  puVar2 = DAT_8391de9c;
   if (DAT_8391e280 != '\0') {
     if (DAT_8391de9c == (undefined *)0x0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff820bef30,0x32e,0,0xffffffff82000c0c,0xffffffff820bef7c);
     }
+    puVar2 = DAT_8391de9c;
     piVar4 = (int *)(DAT_8391de9c + -4);
     *(undefined4 *)(DAT_8391de9c + 0x58) = 0;
     lVar5 = 4;
@@ -663,6 +1404,25 @@ void G_LogDebugEntInfoEnd(void)
 }
 
 
+// 0826CA550  G_LogDebugEntInfo  (game/g_debug.cpp:841)
+
+void G_LogDebugEntInfo(int param_1)
+
+{
+  int iVar1;
+  
+  if (DAT_8391e280 == '\0') {
+    return;
+  }
+  iVar1 = *(int *)(param_1 + 4);
+  if (0x13 < iVar1) {
+    iVar1 = 0x14;
+  }
+  *(int *)(iVar1 * 4 + DAT_8391de9c) = *(int *)(iVar1 * 4 + DAT_8391de9c) + 1;
+  return;
+}
+
+
 // 0826CA590  GetName  (game/g_debug.cpp:856)
 
 ulonglong GetName(int param_1)
@@ -681,6 +1441,70 @@ ulonglong GetName(int param_1)
     return 0xffffffff820bef94;
   }
   return 0xffffffff8206d5c8;
+}
+
+
+// 0826CA5F8  G_LogDebugEntInfoResults  (game/g_debug.cpp:870)
+
+undefined4 G_LogDebugEntInfoResults(void)
+
+{
+  int iVar1;
+  int iVar2;
+  float fVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  undefined4 uVar7;
+  ulonglong uVar8;
+  char *pcVar9;
+  
+  FUN_82c7e524();
+  iVar6 = DAT_8391de3c;
+  if (DAT_8391de3c == 0) {
+    uVar7 = 0;
+  }
+  else {
+    uVar8 = 0;
+    do {
+      iVar5 = (int)uVar8;
+      if (iVar5 < 0x14) {
+        pcVar9 = *(char **)((int)&PTR_s_ET_GENERAL_82d0e028 + (int)((uVar8 & 0xffffffff) << 2));
+      }
+      else if (iVar5 == 0x14) {
+        pcVar9 = "ET_EVENTS";
+      }
+      else if (iVar5 == 0x15) {
+        pcVar9 = "Total Standard Ents";
+      }
+      else {
+        pcVar9 = "FX-Entities";
+        if (iVar5 != 0x16) {
+          pcVar9 = "UNKNOWN";
+        }
+      }
+      (&DAT_8391e020)[iVar5 * 6] = pcVar9;
+      iVar4 = (int)((uVar8 & 0x3fffffff) << 2);
+      iVar1 = *(int *)((int)&DAT_8391de40 + iVar4);
+      iVar2 = *(int *)((int)&DAT_8391dea0 + iVar4);
+      (&DAT_8391e024)[iVar5 * 6] = *(undefined4 *)(iVar4 + iVar6);
+      (&DAT_8391e028)[iVar5 * 6] = iVar2;
+      (&DAT_8391e02c)[iVar5 * 6] = iVar1;
+      fVar3 = 0.0;
+      if (iVar1 != 0) {
+        fVar3 = (float)(longlong)*(int *)(iVar4 + iVar6) / (float)(longlong)iVar1;
+      }
+      (&DAT_8391e030)[iVar5 * 6] = fVar3;
+      fVar3 = 0.0;
+      if (iVar1 != 0) {
+        fVar3 = (float)(longlong)iVar2 / (float)(longlong)iVar1;
+      }
+      uVar8 = uVar8 + 1;
+      (&DAT_8391e034)[iVar5 * 6] = fVar3;
+    } while ((int)uVar8 < 0x17);
+    uVar7 = 1;
+  }
+  return uVar7;
 }
 
 

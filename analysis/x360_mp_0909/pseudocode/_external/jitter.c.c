@@ -202,28 +202,206 @@ LAB_82bf0c48:
 void JBpRecomputeParameters(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  int *piVar1;
+  int iVar2;
+  bool bVar3;
+  int iVar4;
+  int iVar5;
+  ulonglong uVar6;
+  int *piVar7;
+  int *piVar8;
+  double dVar9;
+  double dVar10;
+  
+  iVar4 = FUN_82c7e520();
+  dVar9 = (double)*(uint *)(iVar4 + 0x130);
+  uVar6 = (ulonglong)*(ushort *)(iVar4 + 0x44) - (ulonglong)*(ushort *)(iVar4 + 0x48);
+  dVar10 = 1.0;
+  if ((double)*(uint *)(iVar4 + 0x138) / dVar9 < 1.0) {
+    dVar10 = (double)*(uint *)(iVar4 + 0x138) / dVar9;
+  }
+  dVar9 = *(double *)(iVar4 + 0x120) * dVar9;
+  if (1.0 <= dVar9) {
+    dVar9 = 1.0;
+  }
+  *(double *)(iVar4 + 0x128) = dVar9;
+  iVar2 = (int)((uVar6 + 10 & 0x1fffffff) << 3);
+  *(double *)(iVar2 + iVar4) = (1.0 - dVar9) * *(double *)(iVar2 + iVar4) + dVar9 * dVar10;
+  dVar9 = *(double *)(iVar4 + 0x118);
+  *(undefined4 *)(iVar4 + 0x130) = 0;
+  *(undefined4 *)(iVar4 + 0x138) = 0;
+  dVar10 = *(double *)(iVar2 + iVar4);
+  if (dVar9 <= dVar10) {
+    if ((((uVar6 + 1 & 0xffffffff) < 0x19) &&
+        (ABS(*(double *)((int)((uVar6 + 0xb & 0xffffffff) << 3) + iVar4) - dVar9) <
+         ABS(dVar10 - dVar9))) && (*(longlong *)(iVar4 + 0x10) != 0)) {
+      uVar6 = *(longlong *)(iVar4 + 0x28) + 0x14;
+      *(longlong *)(iVar4 + 0x10) = *(longlong *)(iVar4 + 0x10) + -0x14;
+      *(ulonglong *)(iVar4 + 0x28) = uVar6;
+      *(short *)(iVar4 + 0x44) = (short)(uVar6 / 0x14);
+    }
+  }
+  else if (((uVar6 & 0xffffffff) != 0) &&
+          (ABS(*(double *)((int)((uVar6 + 9 & 0xffffffff) << 3) + iVar4) - dVar9) <
+           ABS(dVar10 - dVar9))) {
+    piVar1 = *(int **)(iVar4 + 0x188);
+    piVar8 = (int *)(iVar4 + 0x188);
+    uVar6 = *(longlong *)(iVar4 + 0x28) - 0x14;
+    *(ulonglong *)(iVar4 + 0x28) = uVar6;
+    *(short *)(iVar4 + 0x44) = (short)(uVar6 / 0x14);
+    if (piVar1 != (int *)0x0) {
+      iVar2 = *piVar1;
+      uVar6 = *(ulonglong *)(iVar2 + 0x18);
+      *(longlong *)(iVar4 + 0x10) = *(longlong *)(iVar4 + 0x10) + 0x14;
+      iVar5 = PacketQueueLength(piVar8);
+      if ((iVar5 != 0) && (uVar6 < *(ulonglong *)(iVar4 + 0x10))) {
+        piVar7 = (int *)*piVar8;
+        uVar6 = uVar6 + 0x14;
+        bVar3 = false;
+        if (piVar7 != (int *)0x0) {
+          do {
+            if (uVar6 < *(ulonglong *)(*piVar7 + 0x18)) break;
+            if (*(ulonglong *)(*piVar7 + 0x18) == uVar6) {
+              bVar3 = true;
+            }
+            piVar7 = (int *)piVar7[1];
+          } while (piVar7 != (int *)0x0);
+          if (bVar3) {
+            iVar2 = *piVar8;
+            if (iVar2 != 0) {
+              if (iVar2 == *(int *)(iVar4 + 0x18c)) {
+                *(undefined4 *)(iVar4 + 0x18c) = 0;
+              }
+              *piVar8 = *(int *)(iVar2 + 4);
+              *(undefined4 *)(iVar2 + 4) = 0;
+            }
+            piVar1[1] = 0;
+            if (*(int *)(iVar4 + 0x184) == 0) {
+              *(int **)(iVar4 + 0x180) = piVar1;
+            }
+            else {
+              *(int **)(*(int *)(iVar4 + 0x184) + 4) = piVar1;
+            }
+            *(int **)(iVar4 + 0x184) = piVar1;
+            return;
+          }
+        }
+        *(longlong *)(iVar2 + 0x18) = *(longlong *)(iVar2 + 0x18) + 0x14;
+      }
+    }
+  }
+  return;
 }
 
 
 // 082BF1070  JBpSubmitCodecPacket  (<external>/xenon/xdknov12/core/private/xdk/xtl/xhv2/jitter.c:529)
 
-void JBpSubmitCodecPacket(void)
+void JBpSubmitCodecPacket(undefined8 param_1,int *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  
+  iVar2 = FUN_82c7e52c();
+  iVar1 = *param_2;
+  *(int *)(iVar1 + 8) = *(int *)(iVar1 + 8) + 2;
+  *(int *)(iVar1 + 0xc) = *(int *)(iVar1 + 0xc) + -2;
+  iVar3 = CodecSubmit(*(undefined4 *)(iVar2 + 0x19c),2,iVar1);
+  if (iVar3 < 0) {
+    *(int *)(iVar1 + 8) = *(int *)(iVar1 + 8) + -2;
+    *(int *)(iVar1 + 0xc) = *(int *)(iVar1 + 0xc) + 2;
+  }
+  else {
+    param_2[1] = 0;
+    if (*(int *)(iVar2 + 0x194) == 0) {
+      *(int **)(iVar2 + 400) = param_2;
+    }
+    else {
+      *(int **)(*(int *)(iVar2 + 0x194) + 4) = param_2;
+    }
+    *(int **)(iVar2 + 0x194) = param_2;
+  }
+  return;
 }
 
 
 // 082BF1640  JitterBufCreate  (<external>/xenon/xdknov12/core/private/xdk/xtl/xhv2/jitter.c:601)
 
-void JitterBufCreate(void)
+longlong JitterBufCreate(undefined8 param_1,undefined4 *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  int *piVar2;
+  uint uVar3;
+  int *piVar4;
+  int iVar5;
+  longlong lVar6;
+  
+  iVar1 = FUN_82c7e528();
+  piVar2 = (int *)XMemAlloc(0x1a0,0x618a8013);
+  if (piVar2 == (int *)0x0) {
+LAB_82bf1670:
+    lVar6 = -0x7ff8fff2;
+  }
+  else {
+    piVar2[0x67] = iVar1;
+    piVar2[0x10] = 0;
+    piVar2[0xc] = 0;
+    piVar2[0xd] = 0xf0;
+    piVar2[10] = 0;
+    piVar2[0xb] = 0xf0;
+    piVar2[0x48] = 0x3f45d867;
+    piVar2[0x49] = -0x3c131d5b;
+    piVar2[2] = 0x1c;
+    piVar2[0x46] = 0x3f747ae1;
+    piVar2[0x47] = 0x47ae147b;
+    *(undefined2 *)(piVar2 + 0x11) = 0xc;
+    *(undefined2 *)(piVar2 + 0x12) = 4;
+    piVar4 = piVar2 + 0x12;
+    *(undefined2 *)((int)piVar2 + 0x46) = 0x1c;
+    lVar6 = 0x19;
+    piVar2[0x5f] = 10;
+    piVar2[0x51] = 1;
+    do {
+      piVar4 = piVar4 + 2;
+      *(undefined8 *)piVar4 = *(undefined8 *)(piVar2 + 0x46);
+      lVar6 = lVar6 + -1;
+    } while (lVar6 != 0);
+    lVar6 = PacketBufferCreate((ulonglong)*(uint *)(*(int *)(iVar1 + 0x18) + 0x18) + 2,0x20,
+                               piVar2[2],0,piVar2);
+    if (-1 < lVar6) {
+      iVar1 = XMemAlloc(piVar2[2] << 3,0x618a0003);
+      piVar2[1] = iVar1;
+      if (iVar1 != 0) {
+        uVar3 = 0;
+        if (piVar2[2] != 0) {
+          iVar1 = 0;
+          do {
+            *(uint *)(piVar2[1] + iVar1) = *(int *)(*piVar2 + 8) * uVar3 + *(int *)(*piVar2 + 4);
+            iVar5 = piVar2[1] + iVar1;
+            *(undefined4 *)(iVar5 + 4) = 0;
+            if (piVar2[0x61] == 0) {
+              piVar2[0x60] = iVar5;
+            }
+            else {
+              *(int *)(piVar2[0x61] + 4) = iVar5;
+            }
+            uVar3 = uVar3 + 1;
+            piVar2[0x61] = iVar5;
+            iVar1 = iVar1 + 8;
+          } while (uVar3 < (uint)piVar2[2]);
+        }
+        goto LAB_82bf1684;
+      }
+      goto LAB_82bf1670;
+    }
+  }
+  JitterBufDestroy(piVar2);
+  piVar2 = (int *)0x0;
+LAB_82bf1684:
+  *param_2 = piVar2;
+  return lVar6;
 }
 
 
@@ -242,6 +420,124 @@ void JitterBufDestroy(undefined4 *param_1)
     XMemFree(param_1,0x618a8013);
   }
   return;
+}
+
+
+// 082BF1180  JitterBufProcess  (<external>/xenon/xdknov12/core/private/xdk/xtl/xhv2/jitter.c:742)
+
+undefined8 JitterBufProcess(void)
+
+{
+  int *piVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  longlong lVar5;
+  int *piVar6;
+  
+  iVar3 = FUN_82c7e524();
+  lVar5 = -0x7fffbffb;
+  iVar4 = JBpIsHWMReached();
+  if (iVar4 == 0) {
+LAB_82bf12f4:
+    *(undefined8 *)(iVar3 + 0x38) = 0;
+  }
+  else {
+    piVar1 = *(int **)(iVar3 + 0x188);
+    piVar6 = (int *)(iVar3 + 0x188);
+    if (piVar1 == (int *)0x0) {
+      *(undefined4 *)(iVar3 + 0x4c) = 0;
+      goto LAB_82bf12f4;
+    }
+    iVar4 = *piVar1;
+    if (*(longlong *)(iVar4 + 0x18) == *(longlong *)(iVar3 + 0x10)) {
+      iVar2 = *piVar6;
+      if (iVar2 != 0) {
+        if (iVar2 == *(int *)(iVar3 + 0x18c)) {
+          *(undefined4 *)(iVar3 + 0x18c) = 0;
+        }
+        *piVar6 = *(int *)(iVar2 + 4);
+        *(undefined4 *)(iVar2 + 4) = 0;
+      }
+      memcpy((void *)(iVar3 + 0x148),*(void **)(iVar4 + 8),*(size_t *)(iVar4 + 0xc));
+      *(undefined4 *)(iVar3 + 0x174) = 1;
+      lVar5 = JBpSubmitCodecPacket(iVar3,piVar1);
+      if (lVar5 < 0) {
+        piVar1[1] = *piVar6;
+        *piVar6 = (int)piVar1;
+        if (*(int *)(iVar3 + 0x18c) == 0) {
+          *(int **)(iVar3 + 0x18c) = piVar1;
+        }
+      }
+      else {
+        *(longlong *)(iVar3 + 0x38) = *(longlong *)(iVar3 + 0x38) + 0x14;
+      }
+    }
+    else {
+      *(int *)(iVar3 + 0x13c) = *(int *)(iVar3 + 0x13c) + 1;
+      if (*(int *)(iVar3 + 0x174) == 0) {
+        lVar5 = 0;
+      }
+      else {
+        piVar1 = *(int **)(iVar3 + 0x180);
+        piVar6 = (int *)(iVar3 + 0x180);
+        if (piVar1 == (int *)0x0) goto LAB_82bf1328;
+        if (piVar1 == *(int **)(iVar3 + 0x184)) {
+          *(undefined4 *)(iVar3 + 0x184) = 0;
+        }
+        *piVar6 = piVar1[1];
+        piVar1[1] = 0;
+        memcpy(*(void **)(*piVar1 + 8),(void *)(iVar3 + 0x148),0x2a);
+        *(undefined4 *)(*piVar1 + 4) = 0x2a;
+        lVar5 = JBpSubmitCodecPacket(iVar3,piVar1);
+        if (lVar5 < 0) {
+          *(undefined4 *)(*piVar1 + 4) = 0;
+          piVar1[1] = *piVar6;
+          *piVar6 = (int)piVar1;
+          if (*(int *)(iVar3 + 0x184) == 0) {
+            *(int **)(iVar3 + 0x184) = piVar1;
+          }
+        }
+        else {
+          *(undefined4 *)(iVar3 + 0x174) = 0;
+        }
+      }
+    }
+  }
+  if (-1 < (int)lVar5) {
+    *(longlong *)(iVar3 + 0x10) = *(longlong *)(iVar3 + 0x10) + 0x14;
+    *(int *)(iVar3 + 0x140) = *(int *)(iVar3 + 0x140) + 1;
+  }
+LAB_82bf1328:
+  if (0 < *(longlong *)(iVar3 + 0x38)) {
+    *(longlong *)(iVar3 + 0x38) = *(longlong *)(iVar3 + 0x38) + -0x14;
+  }
+  piVar6 = (int *)(iVar3 + 400);
+  piVar1 = *(int **)(iVar3 + 400);
+  while ((piVar1 != (int *)0x0 && (*(int *)*piVar1 != 0x103))) {
+    iVar4 = *piVar6;
+    if (iVar4 != 0) {
+      if (iVar4 == *(int *)(iVar3 + 0x194)) {
+        *(undefined4 *)(iVar3 + 0x194) = 0;
+      }
+      *piVar6 = *(int *)(iVar4 + 4);
+      *(undefined4 *)(iVar4 + 4) = 0;
+    }
+    *(int *)(*piVar1 + 8) = *(int *)(*piVar1 + 8) + -2;
+    *(int *)(*piVar1 + 0xc) = *(int *)(*piVar1 + 0xc) + 2;
+    *(undefined4 *)(*piVar1 + 4) = 0;
+    XMemSet(*(undefined4 *)(*piVar1 + 8),0,*(undefined4 *)(*piVar1 + 0xc));
+    piVar1[1] = 0;
+    if (*(int *)(iVar3 + 0x184) == 0) {
+      *(int **)(iVar3 + 0x180) = piVar1;
+    }
+    else {
+      *(int **)(*(int *)(iVar3 + 0x184) + 4) = piVar1;
+    }
+    *(int **)(iVar3 + 0x184) = piVar1;
+    piVar1 = (int *)*piVar6;
+  }
+  return 0;
 }
 
 

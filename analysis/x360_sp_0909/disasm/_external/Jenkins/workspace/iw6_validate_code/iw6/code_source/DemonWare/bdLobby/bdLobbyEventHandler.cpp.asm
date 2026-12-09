@@ -9,6 +9,26 @@
 ; 082A746F0  bdLobbyEventHandler::onChatChannelUpdate  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdLobbyEventHandler.cpp:54)
   082A746F0  7D8802A6             mfspr r12,LR
   082A746F4  480188E5             bl 0x82a8cfd8
+  082A746F8  9421FF40             stwu r1,-0xc0(r1)
+  082A746FC  7CBF2B78             or r31,r5,r5
+  082A74700  7C7E1B78             or r30,r3,r3
+  082A74704  7C9D2378             or r29,r4,r4
+  082A74708  38A00040             li r5,0x40
+  082A7470C  389F0010             addi r4,r31,0x10
+  082A74710  38610050             addi r3,r1,0x50
+  082A74714  7CDC3378             or r28,r6,r6
+  082A74718  48018EE9             bl 0x82a8d600
+  082A7471C  817E0000             lwz r11,0x0(r30)
+  082A74720  7F87E378             or r7,r28,r28
+  082A74724  E8BF0008             ld r5,0x8(r31)
+  082A74728  38C10050             addi r6,r1,0x50
+  082A7472C  E89D0008             ld r4,0x8(r29)
+  082A74730  7FC3F378             or r3,r30,r30
+  082A74734  816B0014             lwz r11,0x14(r11)
+  082A74738  7D6903A6             mtspr CTR,r11
+  082A7473C  4E800421             bctrl
+  082A74740  382100C0             addi r1,r1,0xc0
+  082A74744  480188E4             b 0x82a8d028
 
 ; 082A74798  bdLobbyEventHandler::onNotifyLeave  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdLobbyEventHandler.cpp:115)
   082A74798  7CA32B78             or r3,r5,r5

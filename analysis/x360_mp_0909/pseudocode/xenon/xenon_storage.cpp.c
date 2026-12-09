@@ -50,21 +50,42 @@ bool LiveStorage_IsStatsValidUser(undefined8 param_1)
 
 // 0829841B8  GetStatsFilename  (xenon/xenon_storage.cpp:135)
 
-void GetStatsFilename(void)
+void GetStatsFilename(undefined8 param_1,undefined8 param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  undefined8 uVar1;
+  char *pcVar2;
+  
+  uVar1 = FUN_82c7e524();
+  if ((param_3 & 0xffffffff) < 0x1a) {
+    MyAssertHandler(0xffffffff822151f8,0x89,0,0xffffffff822151a0,param_3,0x1a);
+  }
+  pcVar2 = (char *)Live_GetLocalClientOfflineXuidString(uVar1);
+  if (pcVar2 == (char *)0x0) {
+    MyAssertHandler(0xffffffff822151f8,0x8b,0,0xffffffff82000c0c,0xffffffff82215190);
+  }
+  if (*pcVar2 == '\0') {
+    MyAssertHandler(0xffffffff822151f8,0x8c,0,0xffffffff82000c0c,0xffffffff82215180);
+  }
+  Com_sprintf(param_2,param_3,0xffffffff82044328,0xffffffff820dfc18,pcVar2);
+  return;
 }
 
 
 // 082984288  GetStatsFileDescription  (xenon/xenon_storage.cpp:146)
 
-void GetStatsFileDescription(void)
+void GetStatsFileDescription(undefined8 param_1,undefined8 param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined8 uVar1;
+  
+  uVar1 = FUN_82c7e52c();
+  if ((param_3 & 0xffffffff) < 0x15) {
+    MyAssertHandler(0xffffffff822151f8,0x93,0,0xffffffff82215264,param_3,0x14);
+  }
+  uVar1 = Live_GetLocalClientName(uVar1);
+  Com_sprintf(param_2,param_3,0xffffffff8221524c,uVar1);
+  return;
 }
 
 
@@ -154,7 +175,6 @@ void LiveStorage_ReadStats(void)
         iVar7 = Memcard_GetOpenError();
         Com_Printf(0x10,0xffffffff82215430,auStack_c0,uVar1,*(undefined4 *)(iVar7 + 8));
         if ((uVar4 & 0xffffffff) != 0) {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff822151f8,0xdd,0,0xffffffff82000c0c,0xffffffff82215420);
         }
         UI_EndReadingSaveDeviceUI(uVar2);
@@ -191,8 +211,83 @@ void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)
 void LiveStorage_WriteStats_Thread(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined4 uVar1;
+  int iVar2;
+  HANDLE hEvent;
+  longlong lVar3;
+  char *pcVar7;
+  undefined8 uVar4;
+  int iVar8;
+  longlong lVar5;
+  BOOL BVar9;
+  longlong lVar6;
+  int iVar10;
+  HANDLE local_130;
+  char *local_12c;
+  char *local_128;
+  char *local_124;
+  char *local_120;
+  DWORD local_11c;
+  char *local_118;
+  undefined1 auStack_110 [48];
+  undefined1 auStack_e0 [224];
+  
   __savegprlr();
+  Sys_InitThread(0xc);
+  local_128 = "offlineXuid[0]";
+  local_12c = "offlineXuid";
+  local_118 = "controllerStatData[controllerIndex].writeStatsBufferInUse";
+  local_120 = "Failed to write stats into file \"%s\" for controller %i";
+  local_124 = "Unable to open stats file \"%s\" for write for controller %i (error: %s)\n";
+  do {
+    if (DAT_84729fa0 == (HANDLE)0x0) {
+      MyAssertHandler(0xffffffff822151f8,299,0,0xffffffff82000c0c,0xffffffff822154b8);
+    }
+    WaitForSingleObject(DAT_84729fa0,0xffffffff);
+    Sys_EnterCriticalSection(0x29);
+    lVar3 = Sys_Milliseconds();
+    iVar2 = DAT_83c36248;
+    iVar10 = DAT_83c36248 * 0x1be38;
+    uVar1 = *(undefined4 *)(&DAT_83c51e60 + iVar10);
+    pcVar7 = (char *)Live_GetLocalClientOfflineXuidString(DAT_83c36248);
+    if (pcVar7 == (char *)0x0) {
+      MyAssertHandler(0xffffffff822151f8,0x8b,0,0xffffffff82000c0c,local_12c);
+    }
+    if (*pcVar7 == '\0') {
+      MyAssertHandler(0xffffffff822151f8,0x8c,0,0xffffffff82000c0c,local_128);
+    }
+    Com_sprintf(auStack_110,0x21,0xffffffff82044328,0xffffffff820dfc18,pcVar7);
+    uVar4 = Live_GetLocalClientName(iVar2);
+    Com_sprintf(auStack_e0,0x40,0xffffffff8221524c,uVar4);
+    Memcard_OpenFile(&local_130,auStack_110,auStack_e0,1,iVar2,uVar1);
+    if (local_130 == (HANDLE)0xffffffff) {
+      iVar8 = Memcard_GetOpenError();
+      Com_Printf(0x10,local_124,auStack_110,iVar2,*(undefined4 *)(iVar8 + 8));
+    }
+    else {
+      lVar5 = Sys_Milliseconds();
+      BVar9 = WriteFile(local_130,&DAT_83c48a58 + iVar10,0x9405,&local_11c,(LPOVERLAPPED)0x0);
+      CloseContextFile(local_130);
+      if (BVar9 == 0) {
+        Com_Printf(0x10,local_120,auStack_110,iVar2);
+      }
+      else {
+        if (local_11c != 0x9405) {
+          MyAssertHandler(0xffffffff822151f8,0x14c,0,0xffffffff82215524,0xffffffff822154d0);
+        }
+        lVar6 = Sys_Milliseconds();
+        Com_Printf(0x10,0xffffffff82215540,auStack_110,iVar2,lVar5 - lVar3,lVar6 - lVar3);
+      }
+    }
+    sync(1);
+    if ((&DAT_83c48a56)[iVar10] == '\0') {
+      MyAssertHandler(0xffffffff822151f8,0x153,0,0xffffffff82000c0c,local_118);
+    }
+    hEvent = DAT_84729fa0;
+    (&DAT_83c48a56)[iVar10] = 0;
+    ResetEvent(hEvent);
+    Sys_LeaveCriticalSection(0x29);
+  } while( true );
 }
 
 
@@ -204,7 +299,6 @@ HANDLE LiveStorage_InitWriteStatsThread(void)
   HANDLE pvVar1;
   
   if (DAT_84729fa0 != (HANDLE)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff822151f8,0x15f,0,0xffffffff82000c0c,0xffffffff8221564c);
   }
   DAT_84729fa0 = CreateEventA((LPSECURITY_ATTRIBUTES)0x0,1,0,(LPCSTR)0x0);
@@ -266,8 +360,151 @@ undefined8 LiveStorage_LocalClientOfflineProfileCanSave(undefined8 param_1)
 void LiveStorage_CheckForLostDevice(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  ulonglong uVar1;
+  char cVar3;
+  int iVar2;
+  
+  uVar1 = FUN_82c7e528();
+  if (3 < (uVar1 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff822151f8,0x19e,0,0xffffffff8206f5b8,uVar1,4);
+  }
+  iVar2 = (int)uVar1 * 0x1be38;
+  if (((&DAT_83c48a55)[iVar2] != '\0') &&
+     (cVar3 = Memcard_HasLostSelectedSaveDevice(uVar1), cVar3 != '\0')) {
+    (&DAT_83c48a55)[iVar2] = 0;
+    Com_Printf(0x10,0xffffffff822157a4,uVar1);
+    CL_LocalClientNumFromControllerIndex(uVar1);
+    cVar3 = CL_IsLocalClientActive();
+    if ((cVar3 != '\0') && (cVar3 = LiveStorage_ShouldReadOfflineStats(uVar1), cVar3 != '\0')) {
+      iVar2 = LiveStorage_GetActiveStatsSource(uVar1);
+      if (iVar2 != 1) {
+        MyAssertHandler(0xffffffff822151f8,0x1ae,0,0xffffffff82000c0c,0xffffffff82215760);
+      }
+      if ((*(char *)(DAT_8303f77c + 0x10) == '\0') &&
+         (((*(char *)(DAT_8303f774 + 0x10) == '\0' || (*(char *)(DAT_8303f784 + 0x10) != '\0')) &&
+          (iVar2 = Live_OnlinePlayEvenIfDown(), iVar2 == 0)))) {
+        MyAssertHandler(0xffffffff822151f8,0x1b0,0,0xffffffff82000c0c,0xffffffff822156e0);
+      }
+      Com_Error(1,0xffffffff820e1488);
+    }
+  }
+  return;
+}
+
+
+// 082984CE8  LiveStorage_WriteStats  (xenon/xenon_storage.cpp:440)
+
+BOOL LiveStorage_WriteStats(void)
+
+{
+  HANDLE hHandle;
+  byte *pbVar1;
+  byte *pbVar2;
+  byte *pbVar3;
+  byte *pbVar4;
+  byte *pbVar5;
+  undefined8 uVar6;
+  BOOL BVar8;
+  char cVar12;
+  undefined8 uVar7;
+  int iVar9;
+  undefined4 uVar10;
+  DWORD DVar11;
+  ulonglong uVar13;
+  byte *pbVar14;
+  int iVar15;
+  longlong lVar16;
+  
+  uVar6 = FUN_82c7e514();
+  iVar15 = (int)uVar6 * 0x1be38;
+  if ((&DAT_83c48a51)[iVar15] == '\0') {
+    BVar8 = Com_Printf(6,0xffffffff822158c0,uVar6);
+  }
+  else if ((&DAT_83c48a53)[iVar15] == '\0') {
+    BVar8 = Com_Printf(6,0xffffffff8221588c,uVar6);
+  }
+  else if ((&DAT_83c48a55)[iVar15] == '\0') {
+    BVar8 = Com_Printf(6,0xffffffff82215690,uVar6);
+  }
+  else {
+    cVar12 = Live_IsSignedIn(uVar6);
+    if (cVar12 == '\0') {
+      BVar8 = Com_Printf(6,0xffffffff82215660,uVar6);
+    }
+    else if ((&DAT_83c48a56)[iVar15] == '\0') {
+      sync(1);
+      uVar13 = 0xffffffffffffffff;
+      pbVar14 = &DAT_83c3f654 + iVar15;
+      lVar16 = 0x18aa;
+      do {
+        pbVar1 = pbVar14 + 1;
+        pbVar2 = pbVar14 + 2;
+        pbVar3 = pbVar14 + 3;
+        pbVar4 = pbVar14 + 4;
+        pbVar5 = pbVar14 + 5;
+        pbVar14 = pbVar14 + 6;
+        uVar13 = (ulonglong)
+                 *(uint *)(&DAT_82e03df8 + (int)((uVar13 & 0xff ^ (ulonglong)*pbVar1) << 2)) ^
+                 (uVar13 & 0xffffffff) >> 8;
+        uVar13 = (ulonglong)
+                 *(uint *)(&DAT_82e03df8 + (int)((uVar13 & 0xff ^ (ulonglong)*pbVar2) << 2)) ^
+                 uVar13 >> 8;
+        uVar13 = (ulonglong)
+                 *(uint *)(&DAT_82e03df8 + (int)((uVar13 & 0xff ^ (ulonglong)*pbVar3) << 2)) ^
+                 uVar13 >> 8;
+        uVar13 = (ulonglong)
+                 *(uint *)(&DAT_82e03df8 + (int)((uVar13 & 0xff ^ (ulonglong)*pbVar4) << 2)) ^
+                 uVar13 >> 8;
+        uVar13 = (ulonglong)
+                 *(uint *)(&DAT_82e03df8 + (int)((uVar13 & 0xff ^ (ulonglong)*pbVar5) << 2)) ^
+                 uVar13 >> 8;
+        uVar13 = (ulonglong)
+                 *(uint *)(&DAT_82e03df8 + (int)((uVar13 & 0xff ^ (ulonglong)*pbVar14) << 2)) ^
+                 uVar13 >> 8;
+        lVar16 = lVar16 + -1;
+      } while (lVar16 != 0);
+      uVar13 = ~uVar13;
+      (&DAT_83c3f651)[iVar15] = (char)uVar13;
+      (&DAT_83c3f652)[iVar15] = (char)(uVar13 >> 8);
+      (&DAT_83c3f653)[iVar15] = (char)(uVar13 >> 0x10);
+      (&DAT_83c3f654)[iVar15] = (char)(uVar13 >> 0x18);
+      uVar7 = CL_LocalClientNumFromControllerIndex(uVar6);
+      UI_ShowReadingSaveDevicePopup();
+      iVar9 = LiveStorage_IsStatsValidUser(uVar6);
+      if ((iVar9 == 0) || (cVar12 = Memcard_SelectSaveDevice(uVar6,0,0x9405), cVar12 == '\0')) {
+        (&DAT_83c48a53)[iVar15] = 0;
+        Com_Printf(0x10,0xffffffff822157e4);
+        BVar8 = UI_HideReadingSaveDevicePopup(uVar7);
+      }
+      else {
+        UI_HideReadingSaveDevicePopup(uVar7);
+        Com_Printf(0x10,0xffffffff82215824,uVar6);
+        (&DAT_83c48a56)[iVar15] = 1;
+        *(undefined4 *)(&DAT_83c48a58 + iVar15) = 2;
+        Com_Memcpy(iVar15 + -0x7c3b75a4,&DAT_83c3f651 + iVar15,0x9400);
+        uVar10 = Memcard_GetSelectedDeviceID(uVar6);
+        hHandle = DAT_84729fa0;
+        *(undefined4 *)(&DAT_83c51e60 + iVar15) = uVar10;
+        (&DAT_83c48a53)[iVar15] = 0;
+        (&DAT_83c48a54)[iVar15] = 0;
+        if (hHandle == (HANDLE)0x0) {
+          MyAssertHandler(0xffffffff822151f8,0x215,0,0xffffffff82000c0c,0xffffffff822154b8);
+          hHandle = DAT_84729fa0;
+        }
+        DVar11 = WaitForSingleObject(hHandle,0);
+        while (DVar11 == 0) {
+          Sys_Sleep(1);
+          DVar11 = WaitForSingleObject(DAT_84729fa0,0);
+        }
+        DAT_83c36248 = (int)uVar6;
+        BVar8 = SetEvent(DAT_84729fa0);
+      }
+    }
+    else {
+      BVar8 = Com_Printf(6,0xffffffff82215858,uVar6);
+    }
+  }
+  return BVar8;
 }
 
 
@@ -276,8 +513,29 @@ void LiveStorage_CheckForLostDevice(void)
 void LiveStorage_SplitScreenReselectSaveDevice(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined8 uVar1;
+  char cVar3;
+  undefined8 uVar2;
+  
+  uVar1 = FUN_82c7e52c();
+  cVar3 = Live_IsSignedIn();
+  if (cVar3 != '\0') {
+    uVar2 = CL_LocalClientNumFromControllerIndex(uVar1);
+    UI_BeginReadingDeviceUI();
+    cVar3 = Memcard_SelectSaveDevice(uVar1,1,0x9405);
+    UI_EndReadingSaveDeviceUI(uVar2);
+    if (cVar3 != '\0') {
+      cVar3 = LiveStorage_ShouldReadOnlineStats(uVar1);
+      if ((cVar3 != '\0') && (cVar3 = LiveStorage_DoWeHaveStatsForSource(uVar1,0), cVar3 == '\0')) {
+        LiveStorage_DownloadStats(uVar1);
+      }
+      cVar3 = LiveStorage_ShouldReadOfflineStats(uVar1);
+      if (cVar3 != '\0') {
+        LiveStorage_ReadStats(uVar1);
+      }
+    }
+  }
+  return;
 }
 
 
@@ -309,15 +567,12 @@ Xenon_StorageBuildServerPath
   
   uVar1 = FUN_82c7e51c();
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff822151f8,600,0,0xffffffff82000c0c,0xffffffff8200ac88);
   }
   if ((param_4 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff822151f8,0x259,0,0xffffffff82000c0c,0xffffffff82215988);
   }
   if ((param_5 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff822151f8,0x25a,0,0xffffffff82000c0c,0xffffffff82215974);
   }
   MultiByteToWideChar(0xfde9,0,(LPCSTR)param_2,-1,aWStack_240,0x100);

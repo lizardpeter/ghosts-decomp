@@ -3,6 +3,41 @@
 ; 08290F918  R_InitDrawList  (gfx_d3d/r_pretess.cpp:659)
   08290F918  7D8802A6             mfspr r12,LR
   08290F91C  4817D6C1             bl 0x82a8cfdc
+  08290F920  9421FF90             stwu r1,-0x70(r1)
+  08290F924  7C7D1B78             or r29,r3,r3
+  08290F928  4BD7EB99             bl 0x8268e4c0
+  08290F92C  5469063E             rlwinm r9,r3,0x0,0x18,0x1f
+  08290F930  3D608220             lis r11,-0x7de0
+  08290F934  3D408200             lis r10,-0x7e00
+  08290F938  2B090000             cmplwi cr6,r9,0x0
+  08290F93C  3BEB9818             subi r31,r11,0x67e8
+  08290F940  3BCA0BDC             addi r30,r10,0xbdc
+  08290F944  409A0020             bne cr6,0x8290f964
+  08290F948  3D608205             lis r11,-0x7dfb
+  08290F94C  7FC6F378             or r6,r30,r30
+  08290F950  38EB41A4             addi r7,r11,0x41a4
+  08290F954  7FE3FB78             or r3,r31,r31
+  08290F958  38A00000             li r5,0x0
+  08290F95C  38800296             li r4,0x296
+  08290F960  4BE417A9             bl 0x82751108
+LAB_8290f964:
+  08290F964  38A001F8             li r5,0x1f8
+  08290F968  38800000             li r4,0x0
+  08290F96C  7FA3EB78             or r3,r29,r29
+  08290F970  4817DB31             bl 0x82a8d4a0
+  08290F974  817D0064             lwz r11,0x64(r29)
+  08290F978  2B0B0000             cmplwi cr6,r11,0x0
+  08290F97C  419A0020             beq cr6,0x8290f99c
+  08290F980  3D608220             lis r11,-0x7de0
+  08290F984  7FC6F378             or r6,r30,r30
+  08290F988  38EB97E8             subi r7,r11,0x6818
+  08290F98C  7FE3FB78             or r3,r31,r31
+  08290F990  38A00000             li r5,0x0
+  08290F994  3880029E             li r4,0x29e
+  08290F998  4BE41771             bl 0x82751108
+LAB_8290f99c:
+  08290F99C  38210070             addi r1,r1,0x70
+  08290F9A0  4817D68C             b 0x82a8d02c
 
 ; 08290F9A8  R_EmitDrawSurfList  (gfx_d3d/r_pretess.cpp:759)
   08290F9A8  7D8802A6             mfspr r12,LR
@@ -45,6 +80,10 @@ LAB_8290f9fc:
   08290FA38  38A00000             li r5,0x0
   08290FA3C  38800302             li r4,0x302
   08290FA40  4BE416C9             bl 0x82751108
+  08290FA44  38600000             li r3,0x0
+  08290FA48  4B9908C9             bl 0x822a0310
+  08290FA4C  38210090             addi r1,r1,0x90
+  08290FA50  4817D5CC             b 0x82a8d01c
 LAB_8290fa54:
   08290FA54  3D600000             lis r11,0x0
   08290FA58  93FD0020             stw r31,0x20(r29)

@@ -74,6 +74,72 @@ LAB_825667c8:
 ; 082566828  EntHandle::Shutdown  (game/enthandle.cpp:82)
   082566828  7D8802A6             mfspr r12,LR
   08256682C  485267A9             bl 0x82a8cfd4
+  082566830  9421FF80             stwu r1,-0x80(r1)
+  082566834  3D60837E             lis r11,-0x7c82
+  082566838  3B8BB128             subi r28,r11,0x4ed8
+  08256683C  817CEF8C             lwz r11,-0x1074(r28)
+  082566840  2B0B0000             cmplwi cr6,r11,0x0
+  082566844  419A00DC             beq cr6,0x82566920
+  082566848  3D608207             lis r11,-0x7df9
+  08256684C  38600001             li r3,0x1
+  082566850  388B13F4             addi r4,r11,0x13f4
+  082566854  48112815             bl 0x82679068
+  082566858  3D608207             lis r11,-0x7df9
+  08256685C  3BC00000             li r30,0x0
+  082566860  3BA00FFF             li r29,0xfff
+  082566864  3BFC0008             addi r31,r28,0x8
+  082566868  3B6B13F0             addi r27,r11,0x13f0
+LAB_8256686c:
+  08256686C  817F0000             lwz r11,0x0(r31)
+  082566870  2B0B0000             cmplwi cr6,r11,0x0
+  082566874  419A0018             beq cr6,0x8256688c
+  082566878  7F64DB78             or r4,r27,r27
+  08256687C  7FE5FB78             or r5,r31,r31
+  082566880  38600001             li r3,0x1
+  082566884  481127E5             bl 0x82679068
+  082566888  3BDE0001             addi r30,r30,0x1
+LAB_8256688c:
+  08256688C  37BDFFFF             subic. r29,r29,0x1
+  082566890  3BFF0008             addi r31,r31,0x8
+  082566894  4082FFD8             bne 0x8256686c
+  082566898  3D608207             lis r11,-0x7df9
+  08256689C  38600001             li r3,0x1
+  0825668A0  388B13E0             addi r4,r11,0x13e0
+  0825668A4  481127C5             bl 0x82679068
+  0825668A8  811CEF8C             lwz r8,-0x1074(r28)
+  0825668AC  3D608207             lis r11,-0x7df9
+  0825668B0  7F1E4040             cmplw cr6,r30,r8
+  0825668B4  3BEB1390             addi r31,r11,0x1390
+  0825668B8  419A0040             beq cr6,0x825668f8
+  0825668BC  3D608207             lis r11,-0x7df9
+  0825668C0  7D054378             or r5,r8,r8
+  0825668C4  386B1388             addi r3,r11,0x1388
+  0825668C8  7FC4F378             or r4,r30,r30
+  0825668CC  482396D5             bl 0x8279ffa0
+  0825668D0  3D408207             lis r10,-0x7df9
+  0825668D4  3D208200             lis r9,-0x7e00
+  0825668D8  7C681B78             or r8,r3,r3
+  0825668DC  38EA1364             addi r7,r10,0x1364
+  0825668E0  38C90FD4             addi r6,r9,0xfd4
+  0825668E4  38A00000             li r5,0x0
+  0825668E8  38800068             li r4,0x68
+  0825668EC  7FE3FB78             or r3,r31,r31
+  0825668F0  481EA819             bl 0x82751108
+  0825668F4  811CEF8C             lwz r8,-0x1074(r28)
+LAB_825668f8:
+  0825668F8  2B080000             cmplwi cr6,r8,0x0
+  0825668FC  419A0024             beq cr6,0x82566920
+  082566900  3D608207             lis r11,-0x7df9
+  082566904  3D408207             lis r10,-0x7df9
+  082566908  38EB1350             addi r7,r11,0x1350
+  08256690C  38CA1334             addi r6,r10,0x1334
+  082566910  7FE3FB78             or r3,r31,r31
+  082566914  38A00000             li r5,0x0
+  082566918  38800069             li r4,0x69
+  08256691C  481EA7ED             bl 0x82751108
+LAB_82566920:
+  082566920  38210080             addi r1,r1,0x80
+  082566924  48526700             b 0x82a8d024
 
 ; 082566928  SentientHandle::Init  (game/enthandle.cpp:112)
   082566928  3D60837E             lis r11,-0x7c82
@@ -189,9 +255,95 @@ LAB_82566aa0:
   082566AC0  EBE1FFF0             ld r31,-0x10(r1)
   082566AC4  4E800020             blr
 
+; 082566AC8  SentientHandleDissociate  (game/enthandle.cpp:167)
+  082566AC8  3D608383             lis r11,-0x7c7d
+  082566ACC  39400078             li r10,0x78
+  082566AD0  392B2838             addi r9,r11,0x2838
+  082566AD4  3D00837E             lis r8,-0x7c82
+  082566AD8  7CE91850             subf r7,r9,r3
+  082566ADC  3968A0B8             subi r11,r8,0x5f48
+  082566AE0  7CC753D6             divw r6,r7,r10
+  082566AE4  54CA083C             rlwinm r10,r6,0x1,0x0,0x1e
+  082566AE8  7C6A5A14             add r3,r10,r11
+  082566AEC  4BFFFE54             b 0x82566940
+
 ; 082566AF0  RemoveEntHandleInfo  (game/enthandle.cpp:174)
   082566AF0  7D8802A6             mfspr r12,LR
   082566AF4  485264E1             bl 0x82a8cfd4
+  082566AF8  9421FF80             stwu r1,-0x80(r1)
+  082566AFC  7C9D2378             or r29,r4,r4
+  082566B00  2B040000             cmplwi cr6,r4,0x0
+  082566B04  419A0104             beq cr6,0x82566c08
+  082566B08  A1430000             lhz r10,0x0(r3)
+  082566B0C  3D60837E             lis r11,-0x7c82
+  082566B10  7F0A2040             cmplw cr6,r10,r4
+  082566B14  3B8BB128             subi r28,r11,0x4ed8
+  082566B18  409A0024             bne cr6,0x82566b3c
+  082566B1C  548B1838             rlwinm r11,r4,0x3,0x0,0x1c
+  082566B20  395C0004             addi r10,r28,0x4
+  082566B24  7D2B522E             lhzx r9,r11,r10
+  082566B28  7D092050             subf r8,r9,r4
+  082566B2C  20E80000             subfic r7,r8,0x0
+  082566B30  7CA63110             subfe r5,r6,r6
+  082566B34  7CA44838             and r4,r5,r9
+  082566B38  B0830000             sth r4,0x0(r3)
+LAB_82566b3c:
+  082566B3C  57AB1838             rlwinm r11,r29,0x3,0x0,0x1c
+  082566B40  3D408207             lis r10,-0x7df9
+  082566B44  7FEBE214             add r31,r11,r28
+  082566B48  3B6A1390             addi r27,r10,0x1390
+  082566B4C  7D6BE02E             lwzx r11,r11,r28
+  082566B50  2B0B0000             cmplwi cr6,r11,0x0
+  082566B54  409A003C             bne cr6,0x82566b90
+  082566B58  3D608207             lis r11,-0x7df9
+  082566B5C  7FE5FB78             or r5,r31,r31
+  082566B60  386B1408             addi r3,r11,0x1408
+  082566B64  7FA4EB78             or r4,r29,r29
+  082566B68  48239439             bl 0x8279ffa0
+  082566B6C  3D408207             lis r10,-0x7df9
+  082566B70  3D208200             lis r9,-0x7e00
+  082566B74  7C681B78             or r8,r3,r3
+  082566B78  38EA1410             addi r7,r10,0x1410
+  082566B7C  38C90FD4             addi r6,r9,0xfd4
+  082566B80  38A00000             li r5,0x0
+  082566B84  388000C1             li r4,0xc1
+  082566B88  7F63DB78             or r3,r27,r27
+  082566B8C  481EA57D             bl 0x82751108
+LAB_82566b90:
+  082566B90  3D60837E             lis r11,-0x7c82
+  082566B94  39400000             li r10,0x0
+  082566B98  3BCBB120             subi r30,r11,0x4ee0
+  082566B9C  915F0000             stw r10,0x0(r31)
+  082566BA0  817EEF94             lwz r11,-0x106c(r30)
+  082566BA4  2B0B0000             cmplwi cr6,r11,0x0
+  082566BA8  409A0028             bne cr6,0x82566bd0
+  082566BAC  3D608207             lis r11,-0x7df9
+  082566BB0  3D408200             lis r10,-0x7e00
+  082566BB4  38EB1420             addi r7,r11,0x1420
+  082566BB8  38CA0BDC             addi r6,r10,0xbdc
+  082566BBC  7F63DB78             or r3,r27,r27
+  082566BC0  38A00000             li r5,0x0
+  082566BC4  388000C3             li r4,0xc3
+  082566BC8  481EA541             bl 0x82751108
+  082566BCC  817EEF94             lwz r11,-0x106c(r30)
+LAB_82566bd0:
+  082566BD0  A11F0006             lhz r8,0x6(r31)
+  082566BD4  396BFFFF             subi r11,r11,0x1
+  082566BD8  A0FF0004             lhz r7,0x4(r31)
+  082566BDC  38DC0006             addi r6,r28,0x6
+  082566BE0  5509183E             rlwinm r9,r8,0x3,0x0,0x1f
+  082566BE4  917EEF94             stw r11,-0x106c(r30)
+  082566BE8  54E5183E             rlwinm r5,r7,0x3,0x0,0x1f
+  082566BEC  815E0000             lwz r10,0x0(r30)
+  082566BF0  7D69E214             add r11,r9,r28
+  082566BF4  93BE0000             stw r29,0x0(r30)
+  082566BF8  7D05332E             sthx r8,r5,r6
+  082566BFC  A07F0004             lhz r3,0x4(r31)
+  082566C00  B06B0004             sth r3,0x4(r11)
+  082566C04  B15F0004             sth r10,0x4(r31)
+LAB_82566c08:
+  082566C08  38210080             addi r1,r1,0x80
+  082566C0C  48526418             b 0x82a8d024
 
 ; 082ABBBF0  `dynamic_initializer_for_'COSINE_MELEE_ORIENT_ANGLE''  (bgame/bg_public.h:195)
   082ABBBF0  7D8802A6             mfspr r12,LR
@@ -211,14 +363,161 @@ LAB_82566aa0:
 ; 082566C10  AddEntHandleInfo  (game/enthandle.cpp:212)
   082566C10  7D8802A6             mfspr r12,LR
   082566C14  485263C5             bl 0x82a8cfd8
+  082566C18  9421FF80             stwu r1,-0x80(r1)
+  082566C1C  3D60837E             lis r11,-0x7c82
+  082566C20  7C7D1B78             or r29,r3,r3
+  082566C24  3BEBB128             subi r31,r11,0x4ed8
+  082566C28  7C9C2378             or r28,r4,r4
+  082566C2C  83DFFFF8             lwz r30,-0x8(r31)
+  082566C30  2B1E0000             cmplwi cr6,r30,0x0
+  082566C34  409A0014             bne cr6,0x82566c48
+  082566C38  3D608207             lis r11,-0x7df9
+  082566C3C  38600001             li r3,0x1
+  082566C40  388B1430             addi r4,r11,0x1430
+  082566C44  48112C8D             bl 0x826798d0
+LAB_82566c48:
+  082566C48  57CB1838             rlwinm r11,r30,0x3,0x0,0x1c
+  082566C4C  3CC0837E             lis r6,-0x7c82
+  082566C50  7D6BFA14             add r11,r11,r31
+  082566C54  3D20837E             lis r9,-0x7c82
+  082566C58  8146A0B4             lwz r10,-0x5f4c(r6)
+  082566C5C  A10B0004             lhz r8,0x4(r11)
+  082566C60  80E9A0B0             lwz r7,-0x5f50(r9)
+  082566C64  394A0001             addi r10,r10,0x1
+  082566C68  9146A0B4             stw r10,-0x5f4c(r6)
+  082566C6C  7F075000             cmpw cr6,r7,r10
+  082566C70  911FFFF8             stw r8,-0x8(r31)
+  082566C74  40980008             bge cr6,0x82566c7c
+  082566C78  9149A0B0             stw r10,-0x5f50(r9)
+LAB_82566c7c:
+  082566C7C  938B0000             stw r28,0x0(r11)
+  082566C80  7FC3F378             or r3,r30,r30
+  082566C84  A15D0000             lhz r10,0x0(r29)
+  082566C88  2B0A0000             cmplwi cr6,r10,0x0
+  082566C8C  419A003C             beq cr6,0x82566cc8
+  082566C90  55491838             rlwinm r9,r10,0x3,0x0,0x1c
+  082566C94  7D485378             or r8,r10,r10
+  082566C98  7D49FA14             add r10,r9,r31
+  082566C9C  38FF0006             addi r7,r31,0x6
+  082566CA0  57C6043E             rlwinm r6,r30,0x0,0x10,0x1f
+  082566CA4  A0AA0004             lhz r5,0x4(r10)
+  082566CA8  B10B0006             sth r8,0x6(r11)
+  082566CAC  B0AB0004             sth r5,0x4(r11)
+  082566CB0  A08A0004             lhz r4,0x4(r10)
+  082566CB4  548B183E             rlwinm r11,r4,0x3,0x0,0x1f
+  082566CB8  7CCB3B2E             sthx r6,r11,r7
+  082566CBC  B0CA0004             sth r6,0x4(r10)
+  082566CC0  38210080             addi r1,r1,0x80
+  082566CC4  48526364             b 0x82a8d028
+LAB_82566cc8:
+  082566CC8  57CA043E             rlwinm r10,r30,0x0,0x10,0x1f
+  082566CCC  B14B0004             sth r10,0x4(r11)
+  082566CD0  B14B0006             sth r10,0x6(r11)
+  082566CD4  B15D0000             sth r10,0x0(r29)
+  082566CD8  38210080             addi r1,r1,0x80
+  082566CDC  4852634C             b 0x82a8d028
 
 ; 082566CE0  EntHandle::setEnt  (game/enthandle.cpp:256)
   082566CE0  7D8802A6             mfspr r12,LR
   082566CE4  485262F5             bl 0x82a8cfd8
+  082566CE8  9421FF80             stwu r1,-0x80(r1)
+  082566CEC  7C7F1B78             or r31,r3,r3
+  082566CF0  7C9E2378             or r30,r4,r4
+  082566CF4  4BD4D1AD             bl 0x822b3ea0
+  082566CF8  3D60837E             lis r11,-0x7c82
+  082566CFC  2F030000             cmpwi cr6,r3,0x0
+  082566D00  3BABA120             subi r29,r11,0x5ee0
+  082566D04  419A0048             beq cr6,0x82566d4c
+  082566D08  7FE3FB78             or r3,r31,r31
+  082566D0C  4BF9AAFD             bl 0x82501808
+  082566D10  7F1E1840             cmplw cr6,r30,r3
+  082566D14  419A0084             beq cr6,0x82566d98
+  082566D18  A39F0002             lhz r28,0x2(r31)
+  082566D1C  4BFFF995             bl 0x825666b0
+  082566D20  546B083C             rlwinm r11,r3,0x1,0x0,0x1e
+  082566D24  7F84E378             or r4,r28,r28
+  082566D28  7C6BEA14             add r3,r11,r29
+  082566D2C  4BFFFDC5             bl 0x82566af0
+  082566D30  2B1E0000             cmplwi cr6,r30,0x0
+  082566D34  409A0020             bne cr6,0x82566d54
+  082566D38  39600000             li r11,0x0
+  082566D3C  B17F0000             sth r11,0x0(r31)
+  082566D40  B17F0002             sth r11,0x2(r31)
+  082566D44  38210080             addi r1,r1,0x80
+  082566D48  485262E0             b 0x82a8d028
+LAB_82566d4c:
+  082566D4C  2B1E0000             cmplwi cr6,r30,0x0
+  082566D50  419A0048             beq cr6,0x82566d98
+LAB_82566d54:
+  082566D54  7FC3F378             or r3,r30,r30
+  082566D58  4BFFF959             bl 0x825666b0
+  082566D5C  546B083C             rlwinm r11,r3,0x1,0x0,0x1e
+  082566D60  7FE4FB78             or r4,r31,r31
+  082566D64  7C6BEA14             add r3,r11,r29
+  082566D68  4BFFFEA9             bl 0x82566c10
+  082566D6C  7C6B1B78             or r11,r3,r3
+  082566D70  7FC3F378             or r3,r30,r30
+  082566D74  B17F0002             sth r11,0x2(r31)
+  082566D78  4BFFF939             bl 0x825666b0
+  082566D7C  38630001             addi r3,r3,0x1
+  082566D80  547E043E             rlwinm r30,r3,0x0,0x10,0x1f
+  082566D84  7C6A07B4             extsw r10,r3
+  082566D88  7F2AF000             cmpd cr6,r10,r30
+  082566D8C  419A0008             beq cr6,0x82566d94
+  082566D90  481EA691             bl 0x82751420
+LAB_82566d94:
+  082566D94  B3DF0000             sth r30,0x0(r31)
+LAB_82566d98:
+  082566D98  38210080             addi r1,r1,0x80
+  082566D9C  4852628C             b 0x82a8d028
 
 ; 082566DA0  SentientHandle::setSentient  (game/enthandle.cpp:290)
   082566DA0  7D8802A6             mfspr r12,LR
   082566DA4  48526231             bl 0x82a8cfd4
+  082566DA8  9421FF80             stwu r1,-0x80(r1)
+  082566DAC  7C7F1B78             or r31,r3,r3
+  082566DB0  7C9E2378             or r30,r4,r4
+  082566DB4  4BF9AB55             bl 0x82501908
+  082566DB8  3D40837E             lis r10,-0x7c82
+  082566DBC  3D608383             lis r11,-0x7c7d
+  082566DC0  3B600078             li r27,0x78
+  082566DC4  2F030000             cmpwi cr6,r3,0x0
+  082566DC8  3BAAA0B8             subi r29,r10,0x5f48
+  082566DCC  3B8B2838             addi r28,r11,0x2838
+  082566DD0  419A0048             beq cr6,0x82566e18
+  082566DD4  7FE3FB78             or r3,r31,r31
+  082566DD8  4BF9ABF1             bl 0x825019c8
+  082566DDC  7F1E1840             cmplw cr6,r30,r3
+  082566DE0  419A0064             beq cr6,0x82566e44
+  082566DE4  7D7C1850             subf r11,r28,r3
+  082566DE8  A09F0002             lhz r4,0x2(r31)
+  082566DEC  7D4BDBD6             divw r10,r11,r27
+  082566DF0  554B083C             rlwinm r11,r10,0x1,0x0,0x1e
+  082566DF4  7C6BEA14             add r3,r11,r29
+  082566DF8  4BFFFCF9             bl 0x82566af0
+  082566DFC  2B1E0000             cmplwi cr6,r30,0x0
+  082566E00  409A0020             bne cr6,0x82566e20
+  082566E04  39600000             li r11,0x0
+  082566E08  B17F0000             sth r11,0x0(r31)
+  082566E0C  B17F0002             sth r11,0x2(r31)
+  082566E10  38210080             addi r1,r1,0x80
+  082566E14  48526210             b 0x82a8d024
+LAB_82566e18:
+  082566E18  2B1E0000             cmplwi cr6,r30,0x0
+  082566E1C  419A0028             beq cr6,0x82566e44
+LAB_82566e20:
+  082566E20  7D7CF050             subf r11,r28,r30
+  082566E24  7FE4FB78             or r4,r31,r31
+  082566E28  7FCBDBD6             divw r30,r11,r27
+  082566E2C  57CB083C             rlwinm r11,r30,0x1,0x0,0x1e
+  082566E30  7C6BEA14             add r3,r11,r29
+  082566E34  4BFFFDDD             bl 0x82566c10
+  082566E38  395E0001             addi r10,r30,0x1
+  082566E3C  B07F0002             sth r3,0x2(r31)
+  082566E40  B15F0000             sth r10,0x0(r31)
+LAB_82566e44:
+  082566E44  38210080             addi r1,r1,0x80
+  082566E48  485261DC             b 0x82a8d024
 
 ; 0825666B0  G_GetEntityIndex  (game/g_public.h:438)
   0825666B0  7D8802A6             mfspr r12,LR

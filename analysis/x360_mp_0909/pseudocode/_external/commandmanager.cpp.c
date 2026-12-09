@@ -48,21 +48,68 @@ bool CNonBlockingQueue<LEAPCORE::Command_*>__Pop(undefined4 *param_1,undefined4 
 
 // 082C247F0  LEAPCORE::CCommandManager::ParseRegistrationQueue  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/commandmanager.cpp:149)
 
-void LEAPCORE__CCommandManager__ParseRegistrationQueue(void)
+undefined8 LEAPCORE__CCommandManager__ParseRegistrationQueue(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  longlong lVar2;
+  int iVar3;
+  undefined8 uVar4;
+  int local_30 [12];
+  
+  lVar2 = FUN_82c7e52c();
+  local_30[0] = 0;
+  do {
+    uVar4 = 0;
+    while( true ) {
+      iVar3 = CNonBlockingQueue<LEAPCORE::Command_*>__Pop(lVar2,local_30);
+      iVar1 = local_30[0];
+      if ((iVar3 == 0) || ((int)uVar4 < 0)) {
+        return uVar4;
+      }
+      iVar3 = CPointerList<LEAPCORE::Command,16,4294967295,4>__AddTail(lVar2 + 8,local_30[0]);
+      if (iVar3 != 0) break;
+      uVar4 = 0xffffffff8007000e;
+      if (*(int *)(iVar1 + 8) != 6) {
+        operator_delete(iVar1);
+      }
+    }
+  } while( true );
 }
 
 
 // 082C24870  LEAPCORE::CCommandManager::RemoveCommandsForSink  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/commandmanager.cpp:185)
 
-void LEAPCORE__CCommandManager__RemoveCommandsForSink(void)
+void LEAPCORE__CCommandManager__RemoveCommandsForSink(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  undefined4 *puVar2;
+  undefined4 *puVar3;
+  int *piVar4;
+  
+  iVar1 = FUN_82c7e528();
+  LEAPCORE__CCommandManager__ParseRegistrationQueue();
+  puVar2 = *(undefined4 **)(iVar1 + 0xd4);
+  while (puVar3 = puVar2, puVar3 != (undefined4 *)0x0) {
+    if (puVar3 == (undefined4 *)0x0) {
+      piVar4 = (int *)0x0;
+      puVar2 = puVar3;
+    }
+    else {
+      piVar4 = (int *)*puVar3;
+      puVar2 = (undefined4 *)puVar3[1];
+    }
+    if ((((ulonglong)(uint)piVar4[3] == (param_2 & 0xffffffff)) ||
+        ((*piVar4 == 2 &&
+         (((ulonglong)(uint)piVar4[5] == (param_2 & 0xffffffff) ||
+          ((ulonglong)(uint)piVar4[4] == (param_2 & 0xffffffff))))))) &&
+       (CPointerList<LEAPCORE::Command,16,4294967295,4>__RemoveAt(iVar1 + 8,puVar3), piVar4[2] != 6)
+       ) {
+      operator_delete(piVar4);
+    }
+  }
+  return;
 }
 
 
@@ -125,11 +172,59 @@ void LEAPCORE__CCommandManager__ExecuteCommands(undefined8 param_1)
 
 // 082C24970  LEAPCORE::CCommandManager::ProcessCommandList  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/commandmanager.cpp:305)
 
-void LEAPCORE__CCommandManager__ProcessCommandList(void)
+undefined8 LEAPCORE__CCommandManager__ProcessCommandList(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int *piVar1;
+  int iVar2;
+  int iVar4;
+  undefined8 uVar3;
+  undefined8 uVar5;
+  int *piVar6;
+  int *piVar7;
+  
+  iVar4 = FUN_82c7e524();
+  uVar5 = 0;
+  piVar7 = *(int **)(iVar4 + 0xd4);
+  do {
+    do {
+      while( true ) {
+        if (piVar7 == (int *)0x0) {
+          return uVar5;
+        }
+        piVar6 = (int *)piVar7[1];
+        piVar1 = (int *)*piVar7;
+        piVar7 = piVar6;
+        if (*piVar1 != 0) break;
+        CPointerList<LEAPCORE::Command,16,4294967295,4>__RemoveAt(iVar4 + 8);
+        uVar3 = LEAPCORE__CCommandManager__ExecuteAndDeleteCommand(iVar4,piVar1);
+        if ((int)uVar3 < 0) {
+          uVar5 = uVar3;
+        }
+      }
+    } while (*piVar1 != 3);
+    iVar2 = piVar1[1];
+    piVar6 = *(int **)(iVar4 + 0xd4);
+    while( true ) {
+      do {
+        if (piVar6 == (int *)0x0) {
+          return uVar5;
+        }
+        piVar7 = (int *)piVar6[1];
+        piVar1 = (int *)*piVar6;
+        piVar6 = piVar7;
+      } while ((piVar1[1] != iVar2) && (iVar2 != 0));
+      CPointerList<LEAPCORE::Command,16,4294967295,4>__RemoveAt(iVar4 + 8);
+      if (*piVar1 == 3) break;
+      uVar3 = LEAPCORE__CCommandManager__ExecuteAndDeleteCommand(iVar4,piVar1);
+      if ((int)uVar3 < 0) {
+        uVar5 = uVar3;
+      }
+    }
+    if (piVar1[2] != 6) {
+      operator_delete(piVar1);
+    }
+  } while( true );
 }
 
 
@@ -163,11 +258,34 @@ CPointerList<LEAPCORE::Command,16,4294967295,4>__RemoveAt(undefined4 *param_1,un
 
 // 082C24A68  LEAPCORE::CCommandManager::CommitOperation  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/commandmanager.cpp:399)
 
-void LEAPCORE__CCommandManager__CommitOperation(void)
+undefined8 LEAPCORE__CCommandManager__CommitOperation(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int iVar2;
+  undefined8 uVar1;
+  int iVar3;
+  int *piVar4;
+  int *piVar5;
+  
+  iVar2 = FUN_82c7e524();
+  uVar1 = LEAPCORE__CCommandManager__ParseRegistrationQueue();
+  piVar4 = *(int **)(iVar2 + 0xd4);
+  while (piVar5 = piVar4, piVar5 != (int *)0x0) {
+    if (piVar5 == (int *)0x0) {
+      iVar3 = 0;
+      piVar4 = piVar5;
+    }
+    else {
+      iVar3 = *piVar5;
+      piVar4 = (int *)piVar5[1];
+    }
+    if (((ulonglong)*(uint *)(iVar3 + 4) == (param_2 & 0xffffffff)) || ((param_2 & 0xffffffff) == 0)
+       ) {
+      CPointerList<LEAPCORE::Command,16,4294967295,4>__RemoveAt(iVar2 + 8,piVar5);
+      uVar1 = LEAPCORE__CCommandManager__ExecuteAndDeleteCommand(iVar2,iVar3);
+    }
+  }
+  return uVar1;
 }
 
 
@@ -245,7 +363,23 @@ undefined4 CPointerList<LEAPCORE::Command,16,4294967295,4>__RemoveHead(int *para
 void operator_delete(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  uint uVar1;
+  int *piVar2;
+  int iVar3;
+  int iVar4;
+  
+  iVar3 = FUN_82c7e524();
+  uVar1 = *(uint *)(iVar3 + -8);
+  iVar3 = iVar3 - *(int *)(iVar3 + -4);
+  iVar4 = *(int *)(*(int *)(iVar3 + -8) + 4) + -8;
+  RtlEnterCriticalSection(0xffffffff84da6d04);
+  piVar2 = *(int **)(iVar3 + -8);
+  trapWord(6,(ulonglong)(uint)piVar2[1],0);
+  piVar2[2] = 1 << ((uint)((iVar3 + -8) - *piVar2) / (uint)piVar2[1] & 0x3f) ^ piVar2[2];
+  RtlLeaveCriticalSection(0xffffffff84da6d04);
+  iVar3 = (uVar1 & 0x1fff) * 4;
+  DAT_84da6cc0 = DAT_84da6cc0 - iVar4;
+  *(int *)(&DAT_84da6cc4 + iVar3) = *(int *)(&DAT_84da6cc4 + iVar3) - iVar4;
+  return;
 }
 

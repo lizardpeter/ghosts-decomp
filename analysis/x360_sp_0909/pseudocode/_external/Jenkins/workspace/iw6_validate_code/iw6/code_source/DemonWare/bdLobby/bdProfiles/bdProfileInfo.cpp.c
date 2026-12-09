@@ -25,10 +25,19 @@ void bdProfileInfo___bdProfileInfo(undefined4 *param_1)
 
 // 082A70490  bdProfileInfo::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdProfiles/bdProfileInfo.cpp:28)
 
-void bdProfileInfo__deserialize(void)
+ulonglong bdProfileInfo__deserialize(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  longlong lVar1;
+  ulonglong uVar2;
+  
+  lVar1 = FUN_82a8cfdc();
+  uVar2 = bdByteBuffer__readUInt64(*(undefined4 *)param_2,lVar1 + 8);
+  if ((uVar2 & 0xff) == 0) {
+    bdLogMessage(2,0xffffffff822430fc,0xffffffff82247b28,0xffffffff82247b58,0xffffffff82247b38,0x20,
+                 0xffffffff82243efc);
+  }
+  bdReference<bdRemoteTask>___bdReference<bdRemoteTask>(param_2);
+  return uVar2;
 }
 

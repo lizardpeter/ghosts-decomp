@@ -6,18 +6,15 @@ HANDLE FileWrapper_OpenWriteReadBinary(LPCSTR param_1)
 
 {
   HANDLE pvVar1;
-  HANDLE pvVar2;
   
   pvVar1 = CreateFileA(param_1,0xc0000000,0,(LPSECURITY_ATTRIBUTES)0x0,2,0,(HANDLE)0x0);
   if (pvVar1 == (HANDLE)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820da9c0,0x2d,0,0xffffffff82000c0c,0xffffffff820461ec);
   }
-  pvVar2 = (HANDLE)0x0;
-  if (pvVar1 != (HANDLE)0xffffffff) {
-    pvVar2 = pvVar1;
+  else if (pvVar1 == (HANDLE)0xffffffff) {
+    return (HANDLE)0x0;
   }
-  return pvVar2;
+  return pvVar1;
 }
 
 
@@ -27,18 +24,15 @@ HANDLE FileWrapper_OpenReadWriteBinary(LPCSTR param_1)
 
 {
   HANDLE pvVar1;
-  HANDLE pvVar2;
   
   pvVar1 = CreateFileA(param_1,0xc0000000,0,(LPSECURITY_ATTRIBUTES)0x0,3,0,(HANDLE)0x0);
   if (pvVar1 == (HANDLE)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820da9c0,0x3d,0,0xffffffff82000c0c,0xffffffff820461ec);
   }
-  pvVar2 = (HANDLE)0x0;
-  if (pvVar1 != (HANDLE)0xffffffff) {
-    pvVar2 = pvVar1;
+  else if (pvVar1 == (HANDLE)0xffffffff) {
+    return (HANDLE)0x0;
   }
-  return pvVar2;
+  return pvVar1;
 }
 
 
@@ -48,18 +42,15 @@ HANDLE FileWrapper_OpenReadBinary_Core(LPCSTR param_1,DWORD param_2)
 
 {
   HANDLE pvVar1;
-  HANDLE pvVar2;
   
   pvVar1 = CreateFileA(param_1,0x80000000,0,(LPSECURITY_ATTRIBUTES)0x0,3,param_2,(HANDLE)0x0);
   if (pvVar1 == (HANDLE)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820da9c0,0x4d,0,0xffffffff82000c0c,0xffffffff820461ec);
   }
-  pvVar2 = (HANDLE)0x0;
-  if (pvVar1 != (HANDLE)0xffffffff) {
-    pvVar2 = pvVar1;
+  else if (pvVar1 == (HANDLE)0xffffffff) {
+    return (HANDLE)0x0;
   }
-  return pvVar2;
+  return pvVar1;
 }
 
 
@@ -69,18 +60,15 @@ HANDLE FileWrapper_OpenReadText(LPCSTR param_1)
 
 {
   HANDLE pvVar1;
-  HANDLE pvVar2;
   
   pvVar1 = CreateFileA(param_1,0x80000000,0,(LPSECURITY_ATTRIBUTES)0x0,3,0,(HANDLE)0x0);
   if (pvVar1 == (HANDLE)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820da9c0,0x6d,0,0xffffffff82000c0c,0xffffffff820461ec);
   }
-  pvVar2 = (HANDLE)0x0;
-  if (pvVar1 != (HANDLE)0xffffffff) {
-    pvVar2 = pvVar1;
+  else if (pvVar1 == (HANDLE)0xffffffff) {
+    return (HANDLE)0x0;
   }
-  return pvVar2;
+  return pvVar1;
 }
 
 
@@ -90,28 +78,69 @@ HANDLE FileWrapper_OpenWriteBinary(LPCSTR param_1)
 
 {
   HANDLE pvVar1;
-  HANDLE pvVar2;
   
   pvVar1 = CreateFileA(param_1,0x40000000,0,(LPSECURITY_ATTRIBUTES)0x0,2,0,(HANDLE)0x0);
   if (pvVar1 == (HANDLE)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820da9c0,0x7d,0,0xffffffff82000c0c,0xffffffff820461ec);
   }
-  pvVar2 = (HANDLE)0x0;
-  if (pvVar1 != (HANDLE)0xffffffff) {
-    pvVar2 = pvVar1;
+  else if (pvVar1 == (HANDLE)0xffffffff) {
+    return (HANDLE)0x0;
   }
-  return pvVar2;
+  return pvVar1;
 }
 
 
 // 08274E488  FileWrapper_Rotate  (universal/com_files_wrapper_ms.h:133)
 
-void FileWrapper_Rotate(void)
+bool FileWrapper_Rotate(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined8 uVar1;
+  HANDLE pvVar2;
+  LONG LVar3;
+  BOOL BVar4;
+  longlong lVar5;
+  longlong lVar6;
+  longlong lVar7;
+  bool bVar8;
+  FILETIME local_280 [2];
+  char acStack_270 [256];
+  _WIN32_FIND_DATAA _Stack_170;
+  
+  uVar1 = FUN_82c7e528();
+  pvVar2 = FindFirstFileA((LPCSTR)uVar1,&_Stack_170);
+  if (pvVar2 == (HANDLE)0xffffffff) {
+    bVar8 = false;
+  }
+  else {
+    CloseHandle(pvVar2);
+    lVar7 = 0;
+    lVar5 = -1;
+    local_280[0].dwLowDateTime = 0;
+    local_280[0].dwHighDateTime = 0;
+    do {
+      sprintf(acStack_270,"%s.%03i",uVar1,lVar7);
+      pvVar2 = FindFirstFileA(acStack_270,&_Stack_170);
+      lVar6 = lVar7;
+      if (pvVar2 == (HANDLE)0xffffffff) break;
+      CloseHandle(pvVar2);
+      if (((int)lVar5 == -1) ||
+         (LVar3 = CompareFileTime(local_280,&_Stack_170.ftLastWriteTime), 0 < LVar3)) {
+        local_280[0] = _Stack_170.ftLastWriteTime;
+        lVar5 = lVar7;
+      }
+      lVar7 = lVar7 + 1;
+      lVar6 = lVar5;
+    } while ((int)lVar7 < 0x14);
+    if ((int)lVar6 < 0) {
+      MyAssertHandler(0xffffffff820da9c0,0xba,0,0xffffffff82000c0c,0xffffffff820daa2c);
+    }
+    sprintf(acStack_270,"%s.%03i",uVar1,lVar6);
+    DeleteFileA(acStack_270);
+    BVar4 = MoveFileExA((LPCSTR)uVar1,acStack_270,3);
+    bVar8 = BVar4 != 0;
+  }
+  return bVar8;
 }
 
 
@@ -131,18 +160,15 @@ HANDLE FileWrapper_OpenWriteText(LPCSTR param_1)
 
 {
   HANDLE pvVar1;
-  HANDLE pvVar2;
   
   pvVar1 = CreateFileA(param_1,0x40000000,0,(LPSECURITY_ATTRIBUTES)0x0,2,0,(HANDLE)0x0);
   if (pvVar1 == (HANDLE)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820da9c0,0xdb,0,0xffffffff82000c0c,0xffffffff820461ec);
   }
-  pvVar2 = (HANDLE)0x0;
-  if (pvVar1 != (HANDLE)0xffffffff) {
-    pvVar2 = pvVar1;
+  else if (pvVar1 == (HANDLE)0xffffffff) {
+    return (HANDLE)0x0;
   }
-  return pvVar2;
+  return pvVar1;
 }
 
 
@@ -155,13 +181,14 @@ HANDLE FileWrapper_OpenAppendText(LPCSTR param_1)
   
   hFile = CreateFileA(param_1,0x40000000,0,(LPSECURITY_ATTRIBUTES)0x0,4,0,(HANDLE)0x0);
   if (hFile == (HANDLE)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff820da9c0,0xec,0,0xffffffff82000c0c,0xffffffff820461ec);
   }
-  if (hFile == (HANDLE)0xffffffff) {
-    return (HANDLE)0x0;
+  else {
+    if (hFile == (HANDLE)0xffffffff) {
+      return (HANDLE)0x0;
+    }
+    SetFilePointerEx(hFile,(LARGE_INTEGER)0x0,(PLARGE_INTEGER)0x0,2);
   }
-  SetFilePointerEx(hFile,(LARGE_INTEGER)0x0,(PLARGE_INTEGER)0x0,2);
   return hFile;
 }
 
@@ -181,11 +208,9 @@ ulonglong FileWrapper_GetFileSize(HANDLE param_1)
   }
   else {
     if (local_20.s.LowPart != 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff820da9c0,0x10c,1,0xffffffff82000c0c,0xffffffff820daa68);
     }
     if (0x7fffffff < (uint)local_20.s.HighPart) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff820da9c0,0x10d,0,0xffffffff82000c0c,0xffffffff820daa48);
     }
     uVar1 = (ulonglong)(uint)local_20.s.HighPart;
@@ -213,8 +238,8 @@ bool FileWrapper_Seek(HANDLE param_1,uint param_2,ulonglong param_3)
   else {
     if (2 < (param_3 & 0xffffffff)) {
       uVar1 = va(0xffffffff820daa80,param_3);
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff820da9c0,0x124,0,uVar1);
+      return false;
     }
     dwMoveMethod = 0;
   }
@@ -242,11 +267,9 @@ ulonglong FileWrapper_Tell(HANDLE param_1)
   }
   else {
     if (local_20.s.LowPart != 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff820da9c0,0x143,0,0xffffffff82000c0c,0xffffffff820daac4);
     }
     if (0x7fffffff < (uint)local_20.s.HighPart) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff820da9c0,0x144,0,0xffffffff82000c0c,0xffffffff820daa9c);
     }
     uVar1 = (ulonglong)(uint)local_20.s.HighPart;
@@ -257,20 +280,46 @@ ulonglong FileWrapper_Tell(HANDLE param_1)
 
 // 08274E960  FileWrapper_Read  (universal/com_files_wrapper_ms.h:330)
 
-void FileWrapper_Read(void)
+uint FileWrapper_Read(undefined8 param_1,ulonglong param_2,HANDLE param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  LPVOID lpBuffer;
+  uint local_40 [16];
+  
+  lpBuffer = (LPVOID)FUN_82c7e520();
+  if (0xffffffff < (param_2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff820da9c0,0x14e,0,0xffffffff82000c0c,0xffffffff820dab14);
+  }
+  if (0x7fffffff < (param_2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff820da9c0,0x14f,0,0xffffffff82000c0c,0xffffffff820dab00);
+  }
+  ReadFile(param_3,lpBuffer,(DWORD)param_2,local_40,(LPOVERLAPPED)0x0);
+  if (0x7fffffff < local_40[0]) {
+    MyAssertHandler(0xffffffff820da9c0,0x152,0,0xffffffff82000c0c,0xffffffff820daae4);
+  }
+  return local_40[0];
 }
 
 
 // 08274EA28  FileWrapper_Write  (universal/com_files_wrapper_ms.h:344)
 
-void FileWrapper_Write(void)
+uint FileWrapper_Write(undefined8 param_1,ulonglong param_2,HANDLE param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  LPCVOID lpBuffer;
+  uint local_40 [16];
+  
+  lpBuffer = (LPCVOID)FUN_82c7e520();
+  if (0xffffffff < (param_2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff820da9c0,0x15c,0,0xffffffff82000c0c,0xffffffff820dab14);
+  }
+  if (0x7fffffff < (param_2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff820da9c0,0x15d,0,0xffffffff82000c0c,0xffffffff820dab00);
+  }
+  WriteFile(param_3,lpBuffer,(DWORD)param_2,local_40,(LPOVERLAPPED)0x0);
+  if (0x7fffffff < local_40[0]) {
+    MyAssertHandler(0xffffffff820da9c0,0x160,0,0xffffffff82000c0c,0xffffffff820dab28);
+  }
+  return local_40[0];
 }
 

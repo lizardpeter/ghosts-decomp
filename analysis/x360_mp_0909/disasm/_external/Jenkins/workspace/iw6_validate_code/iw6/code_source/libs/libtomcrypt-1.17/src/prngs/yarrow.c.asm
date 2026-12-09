@@ -34,6 +34,83 @@ LAB_82ca997c:
 ; 082CA9990  yarrow_add_entropy  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtomcrypt-1.17/src/prngs/yarrow.c:136)
   082CA9990  7D8802A6             mfspr r12,LR
   082CA9994  4BFD4B8D             bl 0x82c7e520
+  082CA9998  9421FF00             stwu r1,-0x100(r1)
+  082CA999C  3D6082E1             lis r11,-0x7d1f
+  082CA99A0  7C7B1B78             or r27,r3,r3
+  082CA99A4  80650004             lwz r3,0x4(r5)
+  082CA99A8  7C9A2378             or r26,r4,r4
+  082CA99AC  7CBF2B78             or r31,r5,r5
+  082CA99B0  814B7F60             lwz r10,0x7f60(r11)
+  082CA99B4  914100C0             stw r10,0xc0(r1)
+  082CA99B8  4BFCB981             bl 0x82c75338
+  082CA99BC  7C7E1B78             or r30,r3,r3
+  082CA99C0  2F030000             cmpwi cr6,r3,0x0
+  082CA99C4  419A0018             beq cr6,0x82ca99dc
+  082CA99C8  806100C0             lwz r3,0xc0(r1)
+  082CA99CC  4BFDFEAD             bl 0x82c89878
+  082CA99D0  7FC3F378             or r3,r30,r30
+  082CA99D4  38210100             addi r1,r1,0x100
+  082CA99D8  4BFD4B98             b 0x82c7e570
+LAB_82ca99dc:
+  082CA99DC  3D6084DB             lis r11,-0x7b25
+  082CA99E0  815F0004             lwz r10,0x4(r31)
+  082CA99E4  38610050             addi r3,r1,0x50
+  082CA99E8  3BCB2290             addi r30,r11,0x2290
+  082CA99EC  1D2A0068             mulli r9,r10,0x68
+  082CA99F0  391E0054             addi r8,r30,0x54
+  082CA99F4  7CE9402E             lwzx r7,r9,r8
+  082CA99F8  7CE903A6             mtspr CTR,r7
+  082CA99FC  4E800421             bctrl
+  082CA9A00  7C7D1B78             or r29,r3,r3
+  082CA9A04  2F030000             cmpwi cr6,r3,0x0
+  082CA9A08  419A0018             beq cr6,0x82ca9a20
+LAB_82ca9a0c:
+  082CA9A0C  806100C0             lwz r3,0xc0(r1)
+  082CA9A10  4BFDFE69             bl 0x82c89878
+  082CA9A14  7FA3EB78             or r3,r29,r29
+  082CA9A18  38210100             addi r1,r1,0x100
+  082CA9A1C  4BFD4B54             b 0x82c7e570
+LAB_82ca9a20:
+  082CA9A20  817F0004             lwz r11,0x4(r31)
+  082CA9A24  395E0058             addi r10,r30,0x58
+  082CA9A28  393E0008             addi r9,r30,0x8
+  082CA9A2C  1D0B0068             mulli r8,r11,0x68
+  082CA9A30  7CE8502E             lwzx r7,r8,r10
+  082CA9A34  7CA8482E             lwzx r5,r8,r9
+  082CA9A38  3B9F0008             addi r28,r31,0x8
+  082CA9A3C  38610050             addi r3,r1,0x50
+  082CA9A40  7F84E378             or r4,r28,r28
+  082CA9A44  7CE903A6             mtspr CTR,r7
+  082CA9A48  4E800421             bctrl
+  082CA9A4C  7C7D1B78             or r29,r3,r3
+  082CA9A50  2F030000             cmpwi cr6,r3,0x0
+  082CA9A54  409AFFB8             bne cr6,0x82ca9a0c
+  082CA9A58  817F0004             lwz r11,0x4(r31)
+  082CA9A5C  395E0058             addi r10,r30,0x58
+  082CA9A60  7F45D378             or r5,r26,r26
+  082CA9A64  1D2B0068             mulli r9,r11,0x68
+  082CA9A68  7D09502E             lwzx r8,r9,r10
+  082CA9A6C  7F64DB78             or r4,r27,r27
+  082CA9A70  38610050             addi r3,r1,0x50
+  082CA9A74  7D0903A6             mtspr CTR,r8
+  082CA9A78  4E800421             bctrl
+  082CA9A7C  7C7D1B78             or r29,r3,r3
+  082CA9A80  2F030000             cmpwi cr6,r3,0x0
+  082CA9A84  409AFF88             bne cr6,0x82ca9a0c
+  082CA9A88  817F0004             lwz r11,0x4(r31)
+  082CA9A8C  395E005C             addi r10,r30,0x5c
+  082CA9A90  7F84E378             or r4,r28,r28
+  082CA9A94  1D2B0068             mulli r9,r11,0x68
+  082CA9A98  7D09502E             lwzx r8,r9,r10
+  082CA9A9C  38610050             addi r3,r1,0x50
+  082CA9AA0  7D0903A6             mtspr CTR,r8
+  082CA9AA4  4E800421             bctrl
+  082CA9AA8  7C7F1B78             or r31,r3,r3
+  082CA9AAC  806100C0             lwz r3,0xc0(r1)
+  082CA9AB0  4BFDFDC9             bl 0x82c89878
+  082CA9AB4  7FE3FB78             or r3,r31,r31
+  082CA9AB8  38210100             addi r1,r1,0x100
+  082CA9ABC  4BFD4AB4             b 0x82c7e570
 
 ; 082CA9AC0  yarrow_ready  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtomcrypt-1.17/src/prngs/yarrow.c:185)
   082CA9AC0  7D8802A6             mfspr r12,LR
@@ -87,6 +164,21 @@ LAB_82ca9b64:
 ; 082CA9B78  yarrow_read  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtomcrypt-1.17/src/prngs/yarrow.c:229)
   082CA9B78  7D8802A6             mfspr r12,LR
   082CA9B7C  4BFD49B1             bl 0x82c7e52c
+  082CA9B80  9421FF90             stwu r1,-0x70(r1)
+  082CA9B84  7C7E1B78             or r30,r3,r3
+  082CA9B88  7C9D2378             or r29,r4,r4
+  082CA9B8C  7CBF2B78             or r31,r5,r5
+  082CA9B90  4BFCDA51             bl 0x82c775e0
+  082CA9B94  7FC4F378             or r4,r30,r30
+  082CA9B98  38DF0088             addi r6,r31,0x88
+  082CA9B9C  7FA5EB78             or r5,r29,r29
+  082CA9BA0  7FC3F378             or r3,r30,r30
+  082CA9BA4  48003CB5             bl 0x82cad858
+  082CA9BA8  3163FFFF             subic r11,r3,0x1
+  082CA9BAC  7D2A5110             subfe r9,r10,r10
+  082CA9BB0  7D23E838             and r3,r9,r29
+  082CA9BB4  38210070             addi r1,r1,0x70
+  082CA9BB8  4BFD49C4             b 0x82c7e57c
 
 ; 082CA9BC0  yarrow_done  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtomcrypt-1.17/src/prngs/yarrow.c:253)
   082CA9BC0  38630088             addi r3,r3,0x88
@@ -95,6 +187,38 @@ LAB_82ca9b64:
 ; 082CA9BC8  yarrow_export  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtomcrypt-1.17/src/prngs/yarrow.c:276)
   082CA9BC8  7D8802A6             mfspr r12,LR
   082CA9BCC  4BFD4961             bl 0x82c7e52c
+  082CA9BD0  9421FF90             stwu r1,-0x70(r1)
+  082CA9BD4  81640000             lwz r11,0x0(r4)
+  082CA9BD8  7C7F1B78             or r31,r3,r3
+  082CA9BDC  7C9E2378             or r30,r4,r4
+  082CA9BE0  7CBD2B78             or r29,r5,r5
+  082CA9BE4  2B0B0040             cmplwi cr6,r11,0x40
+  082CA9BE8  40980018             bge cr6,0x82ca9c00
+  082CA9BEC  39600040             li r11,0x40
+  082CA9BF0  38600006             li r3,0x6
+  082CA9BF4  91640000             stw r11,0x0(r4)
+  082CA9BF8  38210070             addi r1,r1,0x70
+  082CA9BFC  4BFD4980             b 0x82c7e57c
+LAB_82ca9c00:
+  082CA9C00  38800040             li r4,0x40
+  082CA9C04  7FE3FB78             or r3,r31,r31
+  082CA9C08  4BFCD9D9             bl 0x82c775e0
+  082CA9C0C  38DD0088             addi r6,r29,0x88
+  082CA9C10  38A00040             li r5,0x40
+  082CA9C14  7FE4FB78             or r4,r31,r31
+  082CA9C18  7FE3FB78             or r3,r31,r31
+  082CA9C1C  48003C3D             bl 0x82cad858
+  082CA9C20  2F030000             cmpwi cr6,r3,0x0
+  082CA9C24  419A0010             beq cr6,0x82ca9c34
+  082CA9C28  38600009             li r3,0x9
+  082CA9C2C  38210070             addi r1,r1,0x70
+  082CA9C30  4BFD494C             b 0x82c7e57c
+LAB_82ca9c34:
+  082CA9C34  39600040             li r11,0x40
+  082CA9C38  38600000             li r3,0x0
+  082CA9C3C  917E0000             stw r11,0x0(r30)
+  082CA9C40  38210070             addi r1,r1,0x70
+  082CA9C44  4BFD4938             b 0x82c7e57c
 
 ; 082CA9C48  yarrow_import  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtomcrypt-1.17/src/prngs/yarrow.c:307)
   082CA9C48  7D8802A6             mfspr r12,LR

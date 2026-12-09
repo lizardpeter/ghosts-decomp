@@ -36,6 +36,38 @@
 ; 082C24FE0  LEAPCORE::COutputSkin::Create  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/outputskin.cpp:93)
   082C24FE0  7D8802A6             mfspr r12,LR
   082C24FE4  48059549             bl 0x82c7e52c
+  082C24FE8  9421FF80             stwu r1,-0x80(r1)
+  082C24FEC  39600000             li r11,0x0
+  082C24FF0  7C7F1B78             or r31,r3,r3
+  082C24FF4  91610050             stw r11,0x50(r1)
+  082C24FF8  7C832378             or r3,r4,r4
+  082C24FFC  7CA42B78             or r4,r5,r5
+  082C25000  91610054             stw r11,0x54(r1)
+  082C25004  7CDE3378             or r30,r6,r6
+  082C25008  7CE53B78             or r5,r7,r7
+  082C2500C  7D064378             or r6,r8,r8
+  082C25010  39010050             addi r8,r1,0x50
+  082C25014  7D475378             or r7,r10,r10
+  082C25018  7D3D4B78             or r29,r9,r9
+  082C2501C  48018995             bl 0x82c3d9b0
+  082C25020  2C030000             cmpwi r3,0x0
+  082C25024  41800038             blt 0x82c2505c
+  082C25028  39210054             addi r9,r1,0x54
+  082C2502C  810100E4             lwz r8,0xe4(r1)
+  082C25030  7FA7EB78             or r7,r29,r29
+  082C25034  80C10050             lwz r6,0x50(r1)
+  082C25038  7FC5F378             or r5,r30,r30
+  082C2503C  808100DC             lwz r4,0xdc(r1)
+  082C25040  7FE3FB78             or r3,r31,r31
+  082C25044  4BFFFEBD             bl 0x82c24f00
+  082C25048  2C030000             cmpwi r3,0x0
+  082C2504C  41800010             blt 0x82c2505c
+  082C25050  816100D4             lwz r11,0xd4(r1)
+  082C25054  81410054             lwz r10,0x54(r1)
+  082C25058  914B0000             stw r10,0x0(r11)
+LAB_82c2505c:
+  082C2505C  38210080             addi r1,r1,0x80
+  082C25060  4805951C             b 0x82c7e57c
 
 ; 082C24F00  LEAPCORE::CBaseSkin::CreateSkin<LEAPCORE::COutputSkin,LEAPCORE::CSWOutput>  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/baseskin.h:134)
   082C24F00  7D8802A6             mfspr r12,LR
@@ -184,6 +216,29 @@ LAB_82c24fd0:
 ; 082C24C50  LEAPCORE::COutputSkin::SetChainLength  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/outputskin.cpp:294)
   082C24C50  7D8802A6             mfspr r12,LR
   082C24C54  480598D9             bl 0x82c7e52c
+  082C24C58  9421FF90             stwu r1,-0x70(r1)
+  082C24C5C  7C7F1B78             or r31,r3,r3
+  082C24C60  8063000C             lwz r3,0xc(r3)
+  082C24C64  7C9E2378             or r30,r4,r4
+  082C24C68  7CBD2B78             or r29,r5,r5
+  082C24C6C  81630000             lwz r11,0x0(r3)
+  082C24C70  816B0008             lwz r11,0x8(r11)
+  082C24C74  7D6903A6             mtspr CTR,r11
+  082C24C78  4E800421             bctrl
+  082C24C7C  387F0004             addi r3,r31,0x4
+  082C24C80  7FA5EB78             or r5,r29,r29
+  082C24C84  7FC4F378             or r4,r30,r30
+  082C24C88  4BFFF6C1             bl 0x82c24348
+  082C24C8C  817F000C             lwz r11,0xc(r31)
+  082C24C90  7C7F1B78             or r31,r3,r3
+  082C24C94  7D635B78             or r3,r11,r11
+  082C24C98  814B0000             lwz r10,0x0(r11)
+  082C24C9C  816A0014             lwz r11,0x14(r10)
+  082C24CA0  7D6903A6             mtspr CTR,r11
+  082C24CA4  4E800421             bctrl
+  082C24CA8  7FE3FB78             or r3,r31,r31
+  082C24CAC  38210070             addi r1,r1,0x70
+  082C24CB0  480598CC             b 0x82c7e57c
 
 ; 082C24CB8  LEAPCORE::COutputSkin::IsEnabled  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/outputskin.cpp:318)
   082C24CB8  7D8802A6             mfspr r12,LR
@@ -231,6 +286,41 @@ LAB_82c24fd0:
 ; 082C24D90  operator_delete  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/shared/memhlp.h:889)
   082C24D90  7D8802A6             mfspr r12,LR
   082C24D94  48059791             bl 0x82c7e524
+  082C24D98  9421FF80             stwu r1,-0x80(r1)
+  082C24D9C  8163FFFC             lwz r11,-0x4(r3)
+  082C24DA0  3D4084DA             lis r10,-0x7b26
+  082C24DA4  8363FFF8             lwz r27,-0x8(r3)
+  082C24DA8  7FCB1850             subf r30,r11,r3
+  082C24DAC  3BEA6CB0             addi r31,r10,0x6cb0
+  082C24DB0  3BBEFFF8             subi r29,r30,0x8
+  082C24DB4  387F0054             addi r3,r31,0x54
+  082C24DB8  817EFFF8             lwz r11,-0x8(r30)
+  082C24DBC  816B0004             lwz r11,0x4(r11)
+  082C24DC0  3B8BFFF8             subi r28,r11,0x8
+  082C24DC4  48094739             bl 0x82cb94fc
+  082C24DC8  815EFFF8             lwz r10,-0x8(r30)
+  082C24DCC  39600001             li r11,0x1
+  082C24DD0  387F0054             addi r3,r31,0x54
+  082C24DD4  812A0000             lwz r9,0x0(r10)
+  082C24DD8  810A0004             lwz r8,0x4(r10)
+  082C24DDC  7D29E850             subf r9,r9,r29
+  082C24DE0  80EA0008             lwz r7,0x8(r10)
+  082C24DE4  0CC80000             twllei r8,0x0
+  082C24DE8  7D294396             divwu r9,r9,r8
+  082C24DEC  7D6B4830             slw r11,r11,r9
+  082C24DF0  7D6B3A78             xor r11,r11,r7
+  082C24DF4  916A0008             stw r11,0x8(r10)
+  082C24DF8  480946F5             bl 0x82cb94ec
+  082C24DFC  813F0010             lwz r9,0x10(r31)
+  082C24E00  576A147A             rlwinm r10,r27,0x2,0x11,0x1d
+  082C24E04  397F0014             addi r11,r31,0x14
+  082C24E08  7D3C4850             subf r9,r28,r9
+  082C24E0C  913F0010             stw r9,0x10(r31)
+  082C24E10  7D2A582E             lwzx r9,r10,r11
+  082C24E14  7D3C4850             subf r9,r28,r9
+  082C24E18  7D2A592E             stwx r9,r10,r11
+  082C24E1C  38210080             addi r1,r1,0x80
+  082C24E20  48059754             b 0x82c7e574
 
 ; 082C24D48  [thunk]:LEAPCORE::COutputSkin::DisableEffect`adjustor{4}'  (line unknown)
   082C24D48  3863FFFC             subi r3,r3,0x4

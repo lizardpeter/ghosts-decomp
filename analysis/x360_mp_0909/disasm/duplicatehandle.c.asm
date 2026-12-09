@@ -3,3 +3,24 @@
 ; 082BDE7F8  DuplicateHandle  (<external>/xenon/xdknov12/core/private/flash/corelibs/xrtl/duplicatehandle.c:103)
   082BDE7F8  7D8802A6             mfspr r12,LR
   082BDE7FC  4809FD31             bl 0x82c7e52c
+  082BDE800  9421FF90             stwu r1,-0x70(r1)
+  082BDE804  7C9F2378             or r31,r4,r4
+  082BDE808  7CDE3378             or r30,r6,r6
+  082BDE80C  7D3D4B78             or r29,r9,r9
+  082BDE810  7DAD6B78             or r13,r13,r13
+  082BDE814  7FA5EB78             or r5,r29,r29
+  082BDE818  7FC4F378             or r4,r30,r30
+  082BDE81C  7FE3FB78             or r3,r31,r31
+  082BDE820  480DBA2D             bl 0x82cba24c
+  082BDE824  2C030000             cmpwi r3,0x0
+  082BDE828  41800010             blt 0x82bde838
+  082BDE82C  7DCE7378             or r14,r14,r14
+  082BDE830  38600001             li r3,0x1
+  082BDE834  48000010             b 0x82bde844
+LAB_82bde838:
+  082BDE838  48002461             bl 0x82be0c98
+  082BDE83C  7DCE7378             or r14,r14,r14
+  082BDE840  38600000             li r3,0x0
+LAB_82bde844:
+  082BDE844  38210070             addi r1,r1,0x70
+  082BDE848  4809FD34             b 0x82c7e57c

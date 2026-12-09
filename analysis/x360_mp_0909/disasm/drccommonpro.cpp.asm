@@ -998,6 +998,100 @@ LAB_82c37778:
 ; 082C378B8  xWMA::drcFree  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/wma/codecv10/wmaudio/common/drccommonpro.cpp:716)
   082C378B8  7D8802A6             mfspr r12,LR
   082C378BC  48046C71             bl 0x82c7e52c
+  082C378C0  9421FF90             stwu r1,-0x70(r1)
+  082C378C4  7C7E1B78             or r30,r3,r3
+  082C378C8  2B030000             cmplwi cr6,r3,0x0
+  082C378CC  419A0124             beq cr6,0x82c379f0
+  082C378D0  806300C0             lwz r3,0xc0(r3)
+  082C378D4  2B030000             cmplwi cr6,r3,0x0
+  082C378D8  419A0008             beq cr6,0x82c378e0
+  082C378DC  4BFF5585             bl 0x82c2ce60
+LAB_82c378e0:
+  082C378E0  807E00C4             lwz r3,0xc4(r30)
+  082C378E4  2B030000             cmplwi cr6,r3,0x0
+  082C378E8  419A0008             beq cr6,0x82c378f0
+  082C378EC  4BFF5575             bl 0x82c2ce60
+LAB_82c378f0:
+  082C378F0  807E0128             lwz r3,0x128(r30)
+  082C378F4  2B030000             cmplwi cr6,r3,0x0
+  082C378F8  419A0008             beq cr6,0x82c37900
+  082C378FC  4BFF5565             bl 0x82c2ce60
+LAB_82c37900:
+  082C37900  817E0100             lwz r11,0x100(r30)
+  082C37904  3BA00000             li r29,0x0
+  082C37908  2F0B0000             cmpwi cr6,r11,0x0
+  082C3790C  4099005C             ble cr6,0x82c37968
+  082C37910  3BE00000             li r31,0x0
+LAB_82c37914:
+  082C37914  817E010C             lwz r11,0x10c(r30)
+  082C37918  2B0B0000             cmplwi cr6,r11,0x0
+  082C3791C  419A0018             beq cr6,0x82c37934
+  082C37920  7D5F582E             lwzx r10,r31,r11
+  082C37924  2B0A0000             cmplwi cr6,r10,0x0
+  082C37928  419A000C             beq cr6,0x82c37934
+  082C3792C  5543003E             rlwinm r3,r10,0x0,0x0,0x1f
+  082C37930  4BFF5531             bl 0x82c2ce60
+LAB_82c37934:
+  082C37934  817E0110             lwz r11,0x110(r30)
+  082C37938  2B0B0000             cmplwi cr6,r11,0x0
+  082C3793C  419A0018             beq cr6,0x82c37954
+  082C37940  7D5F582E             lwzx r10,r31,r11
+  082C37944  2B0A0000             cmplwi cr6,r10,0x0
+  082C37948  419A000C             beq cr6,0x82c37954
+  082C3794C  5543003E             rlwinm r3,r10,0x0,0x0,0x1f
+  082C37950  4BFF5511             bl 0x82c2ce60
+LAB_82c37954:
+  082C37954  817E0100             lwz r11,0x100(r30)
+  082C37958  3BBD0001             addi r29,r29,0x1
+  082C3795C  3BFF0004             addi r31,r31,0x4
+  082C37960  7F1D5800             cmpw cr6,r29,r11
+  082C37964  4198FFB0             blt cr6,0x82c37914
+LAB_82c37968:
+  082C37968  807E010C             lwz r3,0x10c(r30)
+  082C3796C  2B030000             cmplwi cr6,r3,0x0
+  082C37970  419A0008             beq cr6,0x82c37978
+  082C37974  4BFF54ED             bl 0x82c2ce60
+LAB_82c37978:
+  082C37978  807E0110             lwz r3,0x110(r30)
+  082C3797C  2B030000             cmplwi cr6,r3,0x0
+  082C37980  419A0008             beq cr6,0x82c37988
+  082C37984  4BFF54DD             bl 0x82c2ce60
+LAB_82c37988:
+  082C37988  807E0104             lwz r3,0x104(r30)
+  082C3798C  2B030000             cmplwi cr6,r3,0x0
+  082C37990  419A0008             beq cr6,0x82c37998
+  082C37994  4BFF54CD             bl 0x82c2ce60
+LAB_82c37998:
+  082C37998  807E0108             lwz r3,0x108(r30)
+  082C3799C  2B030000             cmplwi cr6,r3,0x0
+  082C379A0  419A0008             beq cr6,0x82c379a8
+  082C379A4  4BFF54BD             bl 0x82c2ce60
+LAB_82c379a8:
+  082C379A8  807E0118             lwz r3,0x118(r30)
+  082C379AC  2B030000             cmplwi cr6,r3,0x0
+  082C379B0  419A0008             beq cr6,0x82c379b8
+  082C379B4  4BFF54AD             bl 0x82c2ce60
+LAB_82c379b8:
+  082C379B8  807E0030             lwz r3,0x30(r30)
+  082C379BC  2B030000             cmplwi cr6,r3,0x0
+  082C379C0  419A0008             beq cr6,0x82c379c8
+  082C379C4  4BFF549D             bl 0x82c2ce60
+LAB_82c379c8:
+  082C379C8  807E0120             lwz r3,0x120(r30)
+  082C379CC  2B030000             cmplwi cr6,r3,0x0
+  082C379D0  419A0008             beq cr6,0x82c379d8
+  082C379D4  4BFF548D             bl 0x82c2ce60
+LAB_82c379d8:
+  082C379D8  807E0124             lwz r3,0x124(r30)
+  082C379DC  2B030000             cmplwi cr6,r3,0x0
+  082C379E0  419A0008             beq cr6,0x82c379e8
+  082C379E4  4BFF547D             bl 0x82c2ce60
+LAB_82c379e8:
+  082C379E8  7FC3F378             or r3,r30,r30
+  082C379EC  4BFFFDC5             bl 0x82c377b0
+LAB_82c379f0:
+  082C379F0  38210070             addi r1,r1,0x70
+  082C379F4  48046B88             b 0x82c7e57c
 
 ; 082C379F8  xWMA::drcApplyDrcCurve  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/wma/codecv10/wmaudio/common/drccommonpro.cpp:757)
   082C379F8  81230034             lwz r9,0x34(r3)

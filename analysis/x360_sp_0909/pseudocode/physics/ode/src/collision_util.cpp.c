@@ -2,22 +2,143 @@
 
 // 08263CAE0  dCollideSpheres  (physics/ode/src/collision_util.cpp:39)
 
-void dCollideSpheres(void)
+undefined8
+dCollideSpheres(undefined8 param_1,double param_2,undefined8 param_3,undefined8 param_4,
+               float *param_5,undefined8 param_6,float *param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  float fVar5;
+  float fVar6;
+  float fVar7;
+  float *pfVar8;
+  double extraout_f1;
+  
+  pfVar8 = (float *)FUN_82a8cfd8();
+  fVar1 = (float)(extraout_f1 + param_2);
+  fVar4 = *pfVar8 - *param_5;
+  fVar7 = SQRT((pfVar8[2] - param_5[2]) * (pfVar8[2] - param_5[2]) +
+               fVar4 * fVar4 + (pfVar8[1] - param_5[1]) * (pfVar8[1] - param_5[1]));
+  if (fVar7 <= fVar1) {
+    if (0.0 < fVar7) {
+      fVar3 = 1.0 / fVar7;
+      param_7[3] = fVar4 * fVar3;
+      fVar5 = (pfVar8[1] - param_5[1]) * fVar3;
+      param_7[4] = fVar5;
+      fVar2 = ((float)(param_2 - extraout_f1) - fVar7) * 0.5;
+      fVar6 = (pfVar8[2] - param_5[2]) * fVar3;
+      param_7[5] = fVar6;
+      *param_7 = fVar4 * fVar3 * fVar2 + *pfVar8;
+      param_7[1] = fVar5 * fVar2 + pfVar8[1];
+      param_7[2] = fVar6 * fVar2 + pfVar8[2];
+      param_7[6] = fVar1 - fVar7;
+    }
+    else {
+      *param_7 = *pfVar8;
+      param_7[1] = pfVar8[1];
+      param_7[2] = pfVar8[2];
+      param_7[3] = 1.0;
+      param_7[4] = 0.0;
+      param_7[5] = 0.0;
+      param_7[6] = fVar1;
+    }
+    if (((((uint)param_7[3] & 0x7f800000) == 0x7f800000) ||
+        (((uint)param_7[4] & 0x7f800000) == 0x7f800000)) ||
+       (((uint)param_7[5] & 0x7f800000) == 0x7f800000)) {
+      MyAssertHandler(0xffffffff8209cab8,0x43,0,0xffffffff82000bdc,0xffffffff8209ca68);
+    }
+    if (((((uint)*param_7 & 0x7f800000) == 0x7f800000) ||
+        (((uint)param_7[1] & 0x7f800000) == 0x7f800000)) ||
+       (((uint)param_7[2] & 0x7f800000) == 0x7f800000)) {
+      MyAssertHandler(0xffffffff8209cab8,0x44,0,0xffffffff82000bdc,0xffffffff8209ca20);
+    }
+    return 1;
+  }
+  return 0;
 }
 
 
 // 08263CCE8  dLineClosestApproach  (physics/ode/src/collision_util.cpp:76)
 
-void dLineClosestApproach(void)
+void dLineClosestApproach
+               (undefined8 param_1,float *param_2,float *param_3,float *param_4,float *param_5,
+               float *param_6)
 
 {
+  float *pfVar1;
+  double dVar2;
+  double dVar3;
+  double dVar4;
+  double dVar5;
+  double dVar6;
+  double dVar7;
+  
   FUN_82a8cfc4();
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8d434();
+  pfVar1 = (float *)FUN_82a8d434();
+  if (((uint)*pfVar1 & 0x7f800000) == 0x7f800000) {
+LAB_8263cd70:
+    MyAssertHandler(0xffffffff8209cab8,0x4f,0,0xffffffff82000bdc,0xffffffff8209cc08);
+  }
+  else {
+    if (((uint)pfVar1[1] & 0x7f800000) == 0x7f800000) goto LAB_8263cd70;
+    if (((uint)pfVar1[2] & 0x7f800000) == 0x7f800000) goto LAB_8263cd70;
+  }
+  if (((uint)*param_3 & 0x7f800000) == 0x7f800000) {
+LAB_8263cdd4:
+    MyAssertHandler(0xffffffff8209cab8,0x50,0,0xffffffff82000bdc,0xffffffff8209cbcc);
+  }
+  else {
+    if (((uint)param_3[1] & 0x7f800000) == 0x7f800000) goto LAB_8263cdd4;
+    if (((uint)param_3[2] & 0x7f800000) == 0x7f800000) goto LAB_8263cdd4;
+  }
+  if (((uint)*param_2 & 0x7f800000) == 0x7f800000) {
+LAB_8263ce38:
+    MyAssertHandler(0xffffffff8209cab8,0x51,0,0xffffffff82000bdc,0xffffffff8209cb90);
+  }
+  else {
+    if (((uint)param_2[1] & 0x7f800000) == 0x7f800000) goto LAB_8263ce38;
+    if (((uint)param_2[2] & 0x7f800000) == 0x7f800000) goto LAB_8263ce38;
+  }
+  if (((uint)*param_4 & 0x7f800000) != 0x7f800000) {
+    if (((uint)param_4[1] & 0x7f800000) != 0x7f800000) {
+      if (((uint)param_4[2] & 0x7f800000) != 0x7f800000) goto LAB_8263ceb8;
+    }
+  }
+  MyAssertHandler(0xffffffff8209cab8,0x52,0,0xffffffff82000bdc,0xffffffff8209cb54);
+LAB_8263ceb8:
+  dVar4 = 1.0;
+  dVar7 = (double)(*param_4 * *param_2 + param_4[1] * param_2[1] + param_4[2] * param_2[2]);
+  dVar5 = -(double)(float)(dVar7 * dVar7 - 1.0);
+  dVar3 = (double)(*param_2 * (*param_3 - *pfVar1) +
+                  param_2[1] * (param_3[1] - pfVar1[1]) + param_2[2] * (param_3[2] - pfVar1[2]));
+  dVar2 = -(double)(*param_4 * (*param_3 - *pfVar1) +
+                   param_4[1] * (param_3[1] - pfVar1[1]) + param_4[2] * (param_3[2] - pfVar1[2]));
+  if (9.999999747378752e-05 < dVar5) {
+    if (dVar5 <= 0.0) {
+      MyAssertHandler(0xffffffff8209cab8,99,0,0xffffffff82000bdc,0xffffffff8209cb44);
+    }
+    dVar6 = (double)(float)(dVar4 / dVar5);
+    if (((uint)(float)(dVar4 / dVar5) & 0x7f800000) == 0x7f800000) {
+      MyAssertHandler(0xffffffff8209cab8,0x65,0,0xffffffff82000bdc,0xffffffff8209cb38);
+    }
+    *param_5 = (float)((double)(float)(dVar2 * dVar7 + dVar3) * dVar6);
+    *param_6 = (float)((double)(float)(dVar3 * dVar7 + dVar2) * dVar6);
+  }
+  else {
+    *param_5 = 0.0;
+    *param_6 = 0.0;
+  }
+  if (((uint)*param_5 & 0x7f800000) == 0x7f800000) {
+    MyAssertHandler(0xffffffff8209cab8,0x69,0,0xffffffff82000bdc,0xffffffff8209cb28);
+  }
+  if (((uint)*param_6 & 0x7f800000) == 0x7f800000) {
+    MyAssertHandler(0xffffffff8209cab8,0x6a,0,0xffffffff82000bdc,0xffffffff8209cb18);
+  }
+  FUN_82a8d480();
+  return;
 }
 
 
@@ -348,6 +469,21 @@ void dBoxTouchesBox(undefined8 param_1,float *param_2,float *param_3,float *para
     }
   }
   __restfpr(0);
+  return;
+}
+
+
+// 08263CAB0  dInfiniteAABB  (physics/ode/src/collision_util.cpp:325)
+
+void dInfiniteAABB(undefined8 param_1,undefined4 *param_2)
+
+{
+  *param_2 = 0xff7fffff;
+  param_2[1] = 0x7f7fffff;
+  param_2[2] = 0xff7fffff;
+  param_2[3] = 0x7f7fffff;
+  param_2[4] = 0xff7fffff;
+  param_2[5] = 0x7f7fffff;
   return;
 }
 

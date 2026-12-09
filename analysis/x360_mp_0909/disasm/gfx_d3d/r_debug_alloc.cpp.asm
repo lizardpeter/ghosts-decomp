@@ -3,6 +3,69 @@
 ; 082A60DC0  R_DebugAlloc  (gfx_d3d/r_debug_alloc.cpp:7)
   082A60DC0  7D8802A6             mfspr r12,LR
   082A60DC4  4821D761             bl 0x82c7e524
+  082A60DC8  9421FF80             stwu r1,-0x80(r1)
+  082A60DCC  3D608224             lis r11,-0x7ddc
+  082A60DD0  3D408200             lis r10,-0x7e00
+  082A60DD4  7C7D1B78             or r29,r3,r3
+  082A60DD8  7C9C2378             or r28,r4,r4
+  082A60DDC  7CBB2B78             or r27,r5,r5
+  082A60DE0  2B030000             cmplwi cr6,r3,0x0
+  082A60DE4  3BEB3198             addi r31,r11,0x3198
+  082A60DE8  3BCA0C0C             addi r30,r10,0xc0c
+  082A60DEC  409A0020             bne cr6,0x82a60e0c
+  082A60DF0  3D608224             lis r11,-0x7ddc
+  082A60DF4  7FC6F378             or r6,r30,r30
+  082A60DF8  38EB3190             addi r7,r11,0x3190
+  082A60DFC  7FE3FB78             or r3,r31,r31
+  082A60E00  38A00000             li r5,0x0
+  082A60E04  38800008             li r4,0x8
+  082A60E08  4BE8CD59             bl 0x828edb60
+LAB_82a60e0c:
+  082A60E0C  817D0000             lwz r11,0x0(r29)
+  082A60E10  2B0B0000             cmplwi cr6,r11,0x0
+  082A60E14  419A0020             beq cr6,0x82a60e34
+  082A60E18  3D608224             lis r11,-0x7ddc
+  082A60E1C  7FC6F378             or r6,r30,r30
+  082A60E20  38EB3184             addi r7,r11,0x3184
+  082A60E24  7FE3FB78             or r3,r31,r31
+  082A60E28  38A00000             li r5,0x0
+  082A60E2C  38800009             li r4,0x9
+  082A60E30  4BE8CD31             bl 0x828edb60
+LAB_82a60e34:
+  082A60E34  2F1C0000             cmpwi cr6,r28,0x0
+  082A60E38  41990020             bgt cr6,0x82a60e58
+  082A60E3C  3D608220             lis r11,-0x7de0
+  082A60E40  7FC6F378             or r6,r30,r30
+  082A60E44  38EB088C             addi r7,r11,0x88c
+  082A60E48  7FE3FB78             or r3,r31,r31
+  082A60E4C  38A00000             li r5,0x0
+  082A60E50  3880000A             li r4,0xa
+  082A60E54  4BE8CD0D             bl 0x828edb60
+LAB_82a60e58:
+  082A60E58  578B07BE             rlwinm r11,r28,0x0,0x1e,0x1f
+  082A60E5C  2F0B0000             cmpwi cr6,r11,0x0
+  082A60E60  419A0020             beq cr6,0x82a60e80
+  082A60E64  3D608224             lis r11,-0x7ddc
+  082A60E68  7FC6F378             or r6,r30,r30
+  082A60E6C  38EB3170             addi r7,r11,0x3170
+  082A60E70  7FE3FB78             or r3,r31,r31
+  082A60E74  38A00000             li r5,0x0
+  082A60E78  3880000B             li r4,0xb
+  082A60E7C  4BE8CCE5             bl 0x828edb60
+LAB_82a60e80:
+  082A60E80  38A00000             li r5,0x0
+  082A60E84  7F64DB78             or r4,r27,r27
+  082A60E88  7F83E378             or r3,r28,r28
+  082A60E8C  4BEA560D             bl 0x82906498
+  082A60E90  907D0000             stw r3,0x0(r29)
+  082A60E94  2B030000             cmplwi cr6,r3,0x0
+  082A60E98  409A0010             bne cr6,0x82a60ea8
+  082A60E9C  7F64DB78             or r4,r27,r27
+  082A60EA0  38600033             li r3,0x33
+  082A60EA4  48070A5D             bl 0x82ad1900
+LAB_82a60ea8:
+  082A60EA8  38210080             addi r1,r1,0x80
+  082A60EAC  4821D6C8             b 0x82c7e574
 
 ; 082A60EB0  R_DebugFree  (gfx_d3d/r_debug_alloc.cpp:21)
   082A60EB0  7D8802A6             mfspr r12,LR

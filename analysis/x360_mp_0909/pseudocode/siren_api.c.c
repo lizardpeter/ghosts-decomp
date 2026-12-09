@@ -21,3 +21,73 @@ undefined8 Siren7_InitDecoderContext(longlong param_1)
   return 0;
 }
 
+
+// 082BF4638  Siren7_EncodeFrame  (<external>/xenon/xdknov12/core/private/flash/xam/codecs/siren/src/siren_api.c:822)
+
+/* WARNING: Control flow encountered bad instruction data */
+
+undefined8 Siren7_EncodeFrame(undefined8 param_1,uint param_2)
+
+{
+  undefined1 in_vs32 [16];
+  undefined1 in_vs37 [16];
+  
+  FUN_82c7e4f8();
+  if (((param_2 != 0) && (param_2 != 1)) && (2 < param_2)) {
+    return 3;
+  }
+  altv207_13(in_vs32,in_vs37);
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
+}
+
+
+// 082BF4D08  Siren7_DecodeFrame  (<external>/xenon/xdknov12/core/private/flash/xam/codecs/siren/src/siren_api.c:1429)
+
+/* WARNING: Control flow encountered bad instruction data */
+
+undefined8 Siren7_DecodeFrame(undefined8 param_1,ulonglong param_2,undefined8 param_3)
+
+{
+  longlong lVar1;
+  undefined8 uVar2;
+  undefined1 in_vs32 [16];
+  undefined1 in_vs38 [16];
+  undefined1 in_vs39 [16];
+  undefined1 in_vs40 [16];
+  undefined1 in_vs41 [16];
+  undefined1 in_vs42 [16];
+  undefined1 in_vs43 [16];
+  undefined1 auStack_1e70 [1280];
+  undefined1 auStack_1970 [1280];
+  undefined1 auStack_1470 [2560];
+  undefined1 auStack_a70 [2672];
+  
+  lVar1 = FUN_82c7e504();
+  if ((param_2 & 0xffffffff) == 0) {
+    uVar2 = 16000;
+  }
+  else if ((param_2 & 0xffffffff) == 1) {
+    uVar2 = 24000;
+  }
+  else {
+    if (2 < (param_2 & 0xffffffff)) {
+      return 3;
+    }
+    uVar2 = 32000;
+  }
+  uVar2 = si_decoder(lVar1 + 0x280,1,uVar2,param_3,auStack_1970);
+  if ((int)uVar2 != 0) {
+    return uVar2;
+  }
+  si_rmlt_coefs_to_samples(auStack_a70,auStack_1470,auStack_1970,lVar1,0x140,auStack_1e70);
+  altv207_13(in_vs32,in_vs43);
+  altv207_13(in_vs32,in_vs42);
+  altv207_13(in_vs32,in_vs41);
+  altv207_13(in_vs32,in_vs40);
+  altv207_13(in_vs32,in_vs39);
+  altv207_13(in_vs32,in_vs38);
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
+}
+

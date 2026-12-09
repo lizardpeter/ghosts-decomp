@@ -35,7 +35,6 @@ longlong Live_GetGameModeContextForPlaylist(void)
   
   uVar1 = Playlist_GetPlaylistIdForNum();
   if (0x27 < (uVar1 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8200ef60,0x49,0,0xffffffff8200efc8,uVar1,0x28);
   }
   return uVar1 + 2;
@@ -44,11 +43,71 @@ longlong Live_GetGameModeContextForPlaylist(void)
 
 // 08234CE38  Live_SetPlaylistNum  (dwMatchMaking/dwMatchMakingProperties.cpp:81)
 
-void Live_SetPlaylistNum(void)
+void Live_SetPlaylistNum(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined8 uVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  
+  uVar1 = FUN_82c7e52c();
+  if ((DAT_84706d6c != 0) && (*(char *)(DAT_84706d6c + 0x10) != '\0')) {
+    uVar2 = Playlist_GetPlaylistIdForNum();
+    uVar3 = va(0xffffffff8200f0c4,uVar2);
+    ComGroups_JoinGroup(uVar1,uVar3);
+    Com_Printf(0x10,0xffffffff8200f098,uVar2,uVar1);
+    XUserSetContext(uVar1,6,uVar2);
+    if (0x27 < (param_2 & 0xffffffff)) {
+      MyAssertHandler(0xffffffff8200ef60,0x60,0,0xffffffff8200f048,param_2,0x28);
+    }
+    uVar3 = Live_GetGameModeContextForPlaylist(uVar1,param_2);
+    Com_Printf(0x10,0xffffffff8200f018,uVar3,uVar1);
+    uVar3 = Live_GetGameModeContextForPlaylist(uVar1,param_2);
+    XUserSetContext(uVar1,0x800b,uVar3);
+    MatchMakingInfo__setPlaylist(0xffffffff84342d54,uVar2);
+    DAT_8303f7d4 = (undefined4)param_2;
+  }
+  return;
+}
+
+
+// 08234CF48  Live_SetCountryCode  (dwMatchMaking/dwMatchMakingProperties.cpp:110)
+
+void Live_SetCountryCode(undefined8 param_1)
+
+{
+  if ((DAT_84706d6c != 0) && (*(char *)(DAT_84706d6c + 0x10) != '\0')) {
+    LiveRegionInfo_GetCountryCode(0xffffffff84342e88);
+    XUserSetProperty(param_1,0x10000042,4,0xffffffff84342e88);
+    DAT_84342ec9 = 1;
+  }
+  return;
+}
+
+
+// 08234CFC8  Live_SetLatLong  (dwMatchMaking/dwMatchMakingProperties.cpp:128)
+
+void Live_SetLatLong(void)
+
+{
+  if ((DAT_84706d6c != 0) && (*(char *)(DAT_84706d6c + 0x10) != '\0')) {
+    LiveRegionInfo_GetCartesian2DLatLong(0xffffffff84342e90,0xffffffff84342e94);
+    DAT_84342ec9 = 1;
+  }
+  return;
+}
+
+
+// 08234D028  Live_SetASN  (dwMatchMaking/dwMatchMakingProperties.cpp:141)
+
+void Live_SetASN(void)
+
+{
+  if ((DAT_84706d6c != 0) && (*(char *)(DAT_84706d6c + 0x10) != '\0')) {
+    LiveRegionInfo_GetASN(0xffffffff84342e8c);
+    DAT_84342ec9 = 1;
+  }
+  return;
 }
 
 
@@ -78,33 +137,32 @@ void Live_SetMapPacks(uint param_1)
   longlong local_28;
   
   uStack00000014 = param_1;
-  if (1 < (int)param_1) {
-    DAT_82e7330c = param_1;
-    Com_Printf(0x10,0xffffffff8200f0d4);
-    lVar5 = 0;
-    dVar6 = 0.0625;
-    do {
-      cVar2 = CL_IsLocalClientActive(lVar5);
-      if (cVar2 != '\0') {
-        uVar1 = CL_ControllerIndexFromClientNum(lVar5);
-        XUserSetProperty(uVar1,0x10000015,4,&stack0x00000014);
-        iVar3 = 0;
-        for (uVar4 = uStack00000014; uVar4 != 0; uVar4 = uVar4 - 1 & uVar4) {
-          iVar3 = iVar3 + 1;
-        }
-        local_28 = (longlong)iVar3;
-        local_30[0] = (float)((double)local_28 * dVar6);
-        uVar1 = CL_ControllerIndexFromClientNum(lVar5);
-        XUserSetProperty(uVar1,0x50000056,4,local_30);
-      }
-      lVar5 = lVar5 + 1;
-    } while ((int)lVar5 < 2);
-    DAT_84342e7c = uStack00000014;
-    DAT_84342ec9 = 1;
-    return;
+  if ((int)param_1 < 2) {
+    MyAssertHandler(0xffffffff8200ef60,0xab,0,0xffffffff82000c0c,0xffffffff8200f0f0);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff8200ef60,0xab,0,0xffffffff82000c0c,0xffffffff8200f0f0);
+  DAT_82e7330c = uStack00000014;
+  Com_Printf(0x10,0xffffffff8200f0d4);
+  lVar5 = 0;
+  dVar6 = 0.0625;
+  do {
+    cVar2 = CL_IsLocalClientActive(lVar5);
+    if (cVar2 != '\0') {
+      uVar1 = CL_ControllerIndexFromClientNum(lVar5);
+      XUserSetProperty(uVar1,0x10000015,4,&stack0x00000014);
+      iVar3 = 0;
+      for (uVar4 = uStack00000014; uVar4 != 0; uVar4 = uVar4 - 1 & uVar4) {
+        iVar3 = iVar3 + 1;
+      }
+      local_28 = (longlong)iVar3;
+      local_30[0] = (float)((double)local_28 * dVar6);
+      uVar1 = CL_ControllerIndexFromClientNum(lVar5);
+      XUserSetProperty(uVar1,0x50000056,4,local_30);
+    }
+    lVar5 = lVar5 + 1;
+  } while ((int)lVar5 < 2);
+  DAT_84342e7c = uStack00000014;
+  DAT_84342ec9 = 1;
+  return;
 }
 
 

@@ -3,3 +3,56 @@
 ; 082BDEE88  XMarketplaceGetDownloadStatus  (<external>/xenon/xdknov12/core/private/xdk/xtl/xapi/mphelpers.c:48)
   082BDEE88  7D8802A6             mfspr r12,LR
   082BDEE8C  4809F69D             bl 0x82c7e528
+  082BDEE90  9421FD20             stwu r1,-0x2e0(r1)
+  082BDEE94  7C7E1B78             or r30,r3,r3
+  082BDEE98  7C9C2378             or r28,r4,r4
+  082BDEE9C  7CBD2B78             or r29,r5,r5
+  082BDEEA0  7DAD6B78             or r13,r13,r13
+  082BDEEA4  3BE00000             li r31,0x0
+  082BDEEA8  38A0024C             li r5,0x24c
+  082BDEEAC  38800000             li r4,0x0
+  082BDEEB0  93E10060             stw r31,0x60(r1)
+  082BDEEB4  38610064             addi r3,r1,0x64
+  082BDEEB8  4809FB39             bl 0x82c7e9f0
+  082BDEEBC  FB810090             std r28,0x90(r1)
+  082BDEEC0  93E10058             stw r31,0x58(r1)
+  082BDEEC4  39210054             addi r9,r1,0x54
+  082BDEEC8  93E10050             stw r31,0x50(r1)
+  082BDEECC  39010050             addi r8,r1,0x50
+  082BDEED0  93E10054             stw r31,0x54(r1)
+  082BDEED4  38E10058             addi r7,r1,0x58
+  082BDEED8  38C00001             li r6,0x1
+  082BDEEDC  38A00000             li r5,0x0
+  082BDEEE0  38810060             addi r4,r1,0x60
+  082BDEEE4  7FC3F378             or r3,r30,r30
+  082BDEEE8  480DA8D5             bl 0x82cb97bc
+  082BDEEEC  81610058             lwz r11,0x58(r1)
+  082BDEEF0  2F0B0000             cmpwi cr6,r11,0x0
+  082BDEEF4  409A002C             bne cr6,0x82bdef20
+  082BDEEF8  81610050             lwz r11,0x50(r1)
+  082BDEEFC  2F0B0000             cmpwi cr6,r11,0x0
+  082BDEF00  409A0020             bne cr6,0x82bdef20
+  082BDEF04  81610054             lwz r11,0x54(r1)
+  082BDEF08  2F0B0000             cmpwi cr6,r11,0x0
+  082BDEF0C  419A000C             beq cr6,0x82bdef18
+  082BDEF10  907D0000             stw r3,0x0(r29)
+  082BDEF14  48000030             b 0x82bdef44
+LAB_82bdef18:
+  082BDEF18  39600490             li r11,0x490
+  082BDEF1C  48000024             b 0x82bdef40
+LAB_82bdef20:
+  082BDEF20  38A00001             li r5,0x1
+  082BDEF24  38810060             addi r4,r1,0x60
+  082BDEF28  7FC3F378             or r3,r30,r30
+  082BDEF2C  480DA881             bl 0x82cb97ac
+  082BDEF30  907D0000             stw r3,0x0(r29)
+  082BDEF34  2B030070             cmplwi cr6,r3,0x70
+  082BDEF38  419A000C             beq cr6,0x82bdef44
+  082BDEF3C  396003E5             li r11,0x3e5
+LAB_82bdef40:
+  082BDEF40  917D0000             stw r11,0x0(r29)
+LAB_82bdef44:
+  082BDEF44  7DCE7378             or r14,r14,r14
+  082BDEF48  38600000             li r3,0x0
+  082BDEF4C  382102E0             addi r1,r1,0x2e0
+  082BDEF50  4809F628             b 0x82c7e578

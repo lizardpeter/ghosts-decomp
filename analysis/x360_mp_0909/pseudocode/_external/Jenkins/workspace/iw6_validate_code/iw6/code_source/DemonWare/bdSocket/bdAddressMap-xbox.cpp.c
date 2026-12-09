@@ -52,11 +52,61 @@ uint * bdReference<bdAddrHandle>__operator_(uint *param_1,uint *param_2)
 
 // 082C703F0  bdAddressMap::addrToCommonAddr  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdSocket/bdAddressMap-xbox.cpp:154)
 
-void bdAddressMap__addrToCommonAddr(void)
+bool bdAddressMap__addrToCommonAddr
+               (undefined8 param_1,int *param_2,undefined8 param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  uint uVar1;
+  bool bVar2;
+  bool bVar3;
+  uint *puVar6;
+  int iVar7;
+  ulonglong uVar4;
+  undefined8 uVar5;
+  undefined8 uVar8;
+  longlong lVar9;
+  char in_RESERVE;
+  undefined1 local_70 [16];
+  undefined1 auStack_60 [96];
+  
+  puVar6 = (uint *)FUN_82c7e524();
+  iVar7 = XNetInAddrToXnAddr(*(undefined4 *)(*param_2 + 0x14),auStack_60,param_4);
+  bVar2 = iVar7 == 0;
+  if (bVar2) {
+    if (*puVar6 != 0) {
+      uVar4 = bdMemory__allocate(0x3c);
+      if ((uVar4 & 0xffffffff) == 0) {
+        uVar5 = 0;
+      }
+      else {
+        if ((ulonglong)*puVar6 != 0) {
+          lVar9 = (ulonglong)*puVar6 + 4;
+          bVar3 = false;
+          do {
+            puVar6 = (uint *)lVar9;
+            if (in_RESERVE != '\0') {
+              uVar1 = storeWordConditionalIndexed((ulonglong)*puVar6 + 1,0,lVar9);
+              *puVar6 = uVar1;
+              bVar3 = true;
+            }
+          } while (!bVar3);
+        }
+        uVar5 = bdCommonAddr__bdCommonAddr
+                          (uVar4,local_70,auStack_60,*(undefined2 *)(*param_2 + 0x18));
+      }
+      bdReference<bdCommonAddr>__operator_(param_3,uVar5);
+      return bVar2;
+    }
+    uVar8 = 0xffffffff822ba408;
+    uVar5 = 0xa7;
+  }
+  else {
+    uVar8 = 0xffffffff822ba3f0;
+    uVar5 = 0xac;
+  }
+  bdLogMessage(1,0xffffffff822afa20,0xffffffff822ba3b4,0xffffffff822ba418,0xffffffff822ba3d0,uVar5,
+               uVar8);
+  return bVar2;
 }
 
 

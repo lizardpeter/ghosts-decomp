@@ -20,11 +20,46 @@ void CL_DrawEstrangedClientName(undefined8 param_1,undefined8 param_2,int param_
 
 // 08241CE00  CL_DrawClientsWeCantTalkTo  (client_mp/cl_voice_debug.cpp:59)
 
-void CL_DrawClientsWeCantTalkTo(void)
+void CL_DrawClientsWeCantTalkTo(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  undefined8 uVar1;
+  undefined8 uVar2;
+  char cVar5;
+  undefined8 uVar3;
+  int iVar4;
+  
+  uVar1 = FUN_82a8cfd8();
+  if (*(char *)(DAT_82e6b884 + 0x10) != '\0') {
+    uVar2 = Live_GetCurrentSession();
+    cVar5 = Live_IsSignedIn(param_2);
+    if (cVar5 != '\0') {
+      uVar1 = ScrPlace_GetActivePlacement(uVar1);
+      if (DAT_82c84770 == 0) {
+        DAT_82c84770 = CL_RegisterFont(0xffffffff82018d60,1);
+      }
+      uVar3 = Live_GetOurClientNum(param_2,uVar2);
+      if ((int)uVar3 < 0) {
+        CL_DrawText((double)*(float *)(DAT_82e6b880 + 0x10),(double)*(float *)(DAT_82e6b880 + 0x14),
+                    (double)*(float *)(DAT_82e6b878 + 0x10),(double)*(float *)(DAT_82e6b878 + 0x10),
+                    uVar1,0xffffffff820471c4,0x7fffffff,DAT_82c84770,0xffffffff82040000,DAT_82e6b878
+                    ,1,1);
+      }
+      else {
+        cVar5 = Session_IsUserRegistered(uVar2,0);
+        if (((cVar5 != '\0') && ((int)uVar3 != 0)) &&
+           (iVar4 = CL_CanWeConnectToClient(uVar2,uVar3,0), iVar4 == 0)) {
+          CL_DrawText((double)*(float *)(DAT_82e6b880 + 0x10),
+                      (double)*(float *)(DAT_82e6b880 + 0x14),
+                      (double)*(float *)(DAT_82e6b878 + 0x10),
+                      (double)*(float *)(DAT_82e6b878 + 0x10),uVar1,0xffffffff820471ac,0x7fffffff,
+                      DAT_82c84770,0xffffffff82040000,DAT_82e6b878,1,1);
+          CL_DrawEstrangedClientName(uVar1,0,0);
+        }
+      }
+    }
+  }
+  return;
 }
 
 

@@ -2,11 +2,31 @@
 
 // 0828C8F08  R_DebugAlloc  (gfx_d3d/r_debug_alloc.cpp:7)
 
-void R_DebugAlloc(void)
+void R_DebugAlloc(undefined8 param_1,ulonglong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  int *piVar1;
+  int iVar2;
+  
+  piVar1 = (int *)FUN_82a8cfd4();
+  if (piVar1 == (int *)0x0) {
+    MyAssertHandler(0xffffffff821e2df8,8,0,0xffffffff82000bdc,0xffffffff821e2dec);
+  }
+  if (*piVar1 != 0) {
+    MyAssertHandler(0xffffffff821e2df8,9,0,0xffffffff82000bdc,0xffffffff821e2de0);
+  }
+  if ((int)param_2 < 1) {
+    MyAssertHandler(0xffffffff821e2df8,10,0,0xffffffff82000bdc,0xffffffff8219851c);
+  }
+  if ((param_2 & 3) != 0) {
+    MyAssertHandler(0xffffffff821e2df8,0xb,0,0xffffffff82000bdc,0xffffffff821e2dcc);
+  }
+  iVar2 = Z_TryVirtualAlloc(param_2,param_3,0);
+  *piVar1 = iVar2;
+  if (iVar2 == 0) {
+    R_WarnOncePerFrame(0x33,param_3);
+  }
+  return;
 }
 
 

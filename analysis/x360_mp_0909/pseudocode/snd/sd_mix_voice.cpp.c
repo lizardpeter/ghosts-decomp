@@ -41,50 +41,478 @@ void ShortToFloatStereo(void)
 
 // 08288F9E8  SD_DecodePitchMono  (snd/sd_mix_voice.cpp:219)
 
-void SD_DecodePitchMono(void)
+/* WARNING: Control flow encountered bad instruction data */
+
+void SD_DecodePitchMono(undefined8 param_1,int param_2,undefined8 param_3,float *param_4,
+                       undefined8 param_5,ulonglong param_6,ulonglong param_7,longlong param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr();
+  undefined2 uVar1;
+  undefined2 uVar2;
+  int iVar3;
+  ulonglong uVar4;
+  int iVar6;
+  ulonglong uVar5;
+  ulonglong uVar7;
+  undefined2 *puVar8;
+  ulonglong uVar9;
+  ulonglong uVar10;
+  ulonglong uVar11;
+  double extraout_f1;
+  double dVar12;
+  undefined1 in_vs32 [16];
+  undefined1 in_vs63 [16];
+  int in_stack_00000054;
+  
+  iVar6 = __savegprlr();
+  dVar12 = extraout_f1;
+  Sys_ProfBeginNamedEvent(0xffff00,0xffffffff82013c18);
+  XMemSet128(param_7,0,0x200);
+  XMemSet128(param_8,0,0x200);
+  XMemSet128(in_stack_00000054,0,0x200);
+  uVar9 = (ulonglong)*(uint *)(iVar6 + 4) - (ulonglong)*(uint *)(iVar6 + 8) & 0x3ff;
+  uVar7 = uVar9 + 1;
+  uVar5 = (longlong)(dVar12 * 32768.0) & 0xffffffff;
+  uVar10 = (((ulonglong)*(uint *)(iVar6 + 8) & 0x1ffff) << 0xf) / uVar5;
+  uVar11 = (longlong)(*param_4 * 32768.0) & 0xffffffff;
+  trapWord(6,uVar5,0);
+  if (uVar10 < 5) {
+    *(undefined4 *)(iVar6 + 8) = 0;
+    Sys_ProfEndNamedEvent();
+    __restgprlr();
+    return;
+  }
+  if ((param_6 & 0xffffffff) <= uVar10) {
+    uVar10 = (param_6 & 0x7fffffff) * 2 + param_7;
+    if ((param_7 & 0xffffffff) != (uVar10 & 0xffffffff)) {
+      puVar8 = (undefined2 *)(in_stack_00000054 + -2);
+      param_8 = param_8 + -2;
+      do {
+        uVar1 = *(undefined2 *)((int)(uVar9 << 1) + param_2);
+        uVar2 = *(undefined2 *)((int)((uVar7 & 0x3ff) << 1) + param_2);
+        uVar4 = (uVar5 + uVar11 & 0xffffffff) >> 0xf;
+        iVar3 = *(int *)(iVar6 + 8);
+        puVar8 = puVar8 + 1;
+        *puVar8 = (short)uVar11;
+        uVar11 = uVar5 + uVar11 & 0x7fff;
+        uVar7 = uVar4 + (uVar7 & 0x3ff);
+        *(undefined2 *)param_7 = uVar1;
+        param_8 = param_8 + 2;
+        *(undefined2 *)param_8 = uVar2;
+        param_7 = param_7 + 2;
+        uVar9 = uVar4 + uVar9 & 0x3ff;
+        *(int *)(iVar6 + 8) = iVar3 - (int)uVar4;
+      } while ((param_7 & 0xffffffff) != (uVar10 & 0xffffffff));
+    }
+    if (0x400 < *(uint *)(iVar6 + 8)) {
+      MyAssertHandler(0xffffffff821e2380,0x115,0,0xffffffff82000c0c,0xffffffff821e19e8);
+    }
+    if ((*(uint *)(iVar6 + 8) < 3) || (0x400 < *(uint *)(iVar6 + 8))) {
+      *(undefined4 *)(iVar6 + 8) = 0;
+    }
+    *param_4 = (float)uVar11 * 3.0517578e-05;
+    Sys_ProfEndNamedEvent();
+    Sys_ProfBeginNamedEvent(0xffff00,0xffffffff8205f238);
+    altv207_13(in_vs32,in_vs63);
+                    /* WARNING: Bad instruction - Truncating control flow here */
+    halt_baddata();
+  }
+  Sys_ProfEndNamedEvent();
+  __restgprlr();
+  return;
 }
 
 
 // 082890A60  SD_DecodePitchStereo  (snd/sd_mix_voice.cpp:312)
 
-void SD_DecodePitchStereo(void)
+/* WARNING: Control flow encountered bad instruction data */
+
+void SD_DecodePitchStereo
+               (undefined8 param_1,int param_2,undefined8 param_3,float *param_4,undefined8 param_5,
+               ulonglong param_6,ulonglong param_7,longlong param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  __savegprlr();
+  undefined2 uVar1;
+  undefined2 uVar2;
+  undefined2 uVar3;
+  int iVar4;
+  ulonglong uVar5;
+  undefined2 uVar6;
+  int iVar7;
+  int iVar8;
+  undefined2 *puVar9;
+  undefined2 *puVar10;
+  ulonglong uVar11;
+  ulonglong uVar12;
+  undefined2 *puVar13;
+  ulonglong uVar14;
+  ulonglong uVar15;
+  longlong lVar16;
+  longlong lVar17;
+  ulonglong uVar18;
+  double extraout_f1;
+  double dVar19;
+  undefined1 in_vs32 [16];
+  undefined1 in_vs63 [16];
+  int in_stack_00000054;
+  
+  iVar8 = __savegprlr();
+  dVar19 = extraout_f1;
+  Sys_ProfBeginNamedEvent(0xffff00,0xffffffff82013c18);
+  XMemSet128(param_7,0,0x400);
+  XMemSet128(param_8,0,0x400);
+  XMemSet128(in_stack_00000054,0,0x400);
+  uVar12 = (ulonglong)*(uint *)(iVar8 + 4) - (ulonglong)*(uint *)(iVar8 + 8) & 0x1ff;
+  uVar11 = uVar12 + 1;
+  uVar15 = (longlong)(dVar19 * 32768.0) & 0xffffffff;
+  uVar14 = (((ulonglong)*(uint *)(iVar8 + 8) & 0x1ffff) << 0xf) / uVar15;
+  uVar18 = (longlong)(*param_4 * 32768.0) & 0xffffffff;
+  trapWord(6,uVar15,0);
+  if (uVar14 < 5) {
+    *(undefined4 *)(iVar8 + 8) = 0;
+    Sys_ProfEndNamedEvent();
+    __restgprlr();
+    return;
+  }
+  if (uVar14 <= (param_6 & 0xffffffff)) {
+    param_6 = uVar14;
+  }
+  uVar14 = (param_6 & 0x7fffffff) * 2 + param_7;
+  if ((param_7 & 0xffffffff) != (uVar14 & 0xffffffff)) {
+    puVar9 = (undefined2 *)(in_stack_00000054 + 0x1fe);
+    puVar10 = (undefined2 *)(in_stack_00000054 + -2);
+    lVar16 = param_8 + 0x1fe;
+    param_8 = param_8 + -2;
+    lVar17 = param_7 + 0x1fe;
+    do {
+      iVar7 = (int)(uVar12 << 2);
+      iVar4 = *(int *)(iVar8 + 8);
+      puVar13 = (undefined2 *)((int)((uVar11 & 0x1ff) << 2) + param_2);
+      uVar6 = (undefined2)uVar18;
+      uVar5 = (uVar18 + uVar15 & 0xffffffff) >> 0xf;
+      uVar18 = uVar18 + uVar15 & 0x7fff;
+      uVar1 = *(undefined2 *)(iVar7 + param_2 + 2);
+      uVar2 = *puVar13;
+      uVar3 = puVar13[1];
+      *(undefined2 *)param_7 = *(undefined2 *)(iVar7 + param_2);
+      uVar11 = uVar5 + (uVar11 & 0x1ff);
+      param_7 = param_7 + 2;
+      puVar10 = puVar10 + 1;
+      *puVar10 = uVar6;
+      puVar9 = puVar9 + 1;
+      *puVar9 = uVar6;
+      uVar12 = uVar5 + uVar12 & 0x1ff;
+      param_8 = param_8 + 2;
+      *(undefined2 *)param_8 = uVar2;
+      lVar17 = lVar17 + 2;
+      *(undefined2 *)lVar17 = uVar1;
+      lVar16 = lVar16 + 2;
+      *(undefined2 *)lVar16 = uVar3;
+      *(int *)(iVar8 + 8) = iVar4 - (int)uVar5;
+    } while ((param_7 & 0xffffffff) != (uVar14 & 0xffffffff));
+  }
+  if (0x200 < *(uint *)(iVar8 + 8)) {
+    MyAssertHandler(0xffffffff821e2380,0x17e,0,0xffffffff82000c0c,0xffffffff821e19e8);
+  }
+  if ((*(uint *)(iVar8 + 8) < 3) || (0x200 < *(uint *)(iVar8 + 8))) {
+    *(undefined4 *)(iVar8 + 8) = 0;
+  }
+  *param_4 = (float)uVar18 * 3.0517578e-05;
+  Sys_ProfEndNamedEvent();
+  Sys_ProfBeginNamedEvent(0xffff00,0xffffffff8205f238);
+  altv207_13(in_vs32,in_vs63);
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
 }
 
 
 // 082892A08  SD_DecoderRead  (snd/sd_mix_voice.cpp:413)
 
-void SD_DecoderRead(void)
+/* WARNING: Control flow encountered bad instruction data */
+
+undefined8
+SD_DecoderRead(undefined8 param_1,ulonglong param_2,ulonglong param_3,undefined8 param_4,
+              undefined8 param_5,longlong param_6,longlong param_7,longlong param_8)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e508();
+  uint uVar1;
+  int iVar2;
+  longlong lVar3;
+  ulonglong uVar4;
+  ulonglong uVar5;
+  ulonglong uVar6;
+  longlong lVar7;
+  double extraout_f1;
+  double dVar8;
+  undefined1 in_vs32 [16];
+  undefined1 in_vs43 [16];
+  
+  iVar2 = FUN_82c7e508();
+  uVar1 = *(uint *)(iVar2 + 0x70);
+  uVar4 = (longlong)(extraout_f1 * 32768.0) & 0xffffffff;
+  uVar6 = (((ulonglong)uVar1 & 0x1ffff) << 0xf) / uVar4;
+  trapWord(6,uVar4,0);
+  if (uVar6 < 0x100) {
+    if (param_6 == 0) {
+      return 0;
+    }
+    if ((param_2 & 0xff) == 0) {
+      *(undefined4 *)(iVar2 + 0x3bc) = 1;
+      *(int *)(iVar2 + 0x74) = *(int *)(iVar2 + 0x74) + 1;
+    }
+  }
+  else {
+    *(undefined4 *)(iVar2 + 0x74) = 0;
+    uVar6 = 0x100;
+  }
+  dVar8 = extraout_f1;
+  Sys_ProfBeginNamedEvent(0xffff00,0xffffffff821e23f0);
+  *(undefined4 *)(iVar2 + 0x78) = 0;
+  if ((param_3 & 0xff) == 0) {
+    *(undefined4 *)(iVar2 + 0x74) = 0;
+    uVar4 = 0x400 / (ulonglong)*(uint *)(iVar2 + 0x3b4);
+    trapWord(6,(ulonglong)*(uint *)(iVar2 + 0x3b4),0);
+    if (uVar4 <= *(uint *)(iVar2 + 0x6c)) {
+      MyAssertHandler(0xffffffff821e2380,0x1e8,0,0xffffffff82000c0c,0xffffffff821e19c8);
+    }
+    if (uVar4 < *(uint *)(iVar2 + 0x70)) {
+      MyAssertHandler(0xffffffff821e2380,0x1e9,0,0xffffffff82000c0c,0xffffffff821e19e8);
+    }
+    if (*(uint *)(iVar2 + 0x70) < uVar6) {
+      MyAssertHandler(0xffffffff821e2380,0x1ea,0,0xffffffff82000c0c,0xffffffff821e23d0);
+    }
+    lVar3 = 0;
+    for (; uVar6 != 0; uVar6 = uVar6 - uVar5) {
+      trapWord(6,uVar4,0);
+      uVar5 = ((ulonglong)*(uint *)(iVar2 + 0x6c) - (ulonglong)*(uint *)(iVar2 + 0x70)) + uVar4;
+      lVar7 = uVar5 - (longlong)(int)((uVar5 & 0xffffffff) / uVar4) * (longlong)(int)uVar4;
+      uVar5 = uVar4 - lVar7;
+      if ((uVar6 & 0xffffffff) < (uVar5 & 0xffffffff)) {
+        uVar5 = uVar6;
+      }
+      if (*(int *)(iVar2 + 0x3b4) == 1) {
+        if ((uVar5 & 0xffffffff) >> 3 != 0) {
+          altv207_13(in_vs32,in_vs43);
+                    /* WARNING: Bad instruction - Truncating control flow here */
+          halt_baddata();
+        }
+      }
+      else {
+        ShortToFloatStereo(((longlong)*(int *)(iVar2 + 0x3b4) * (longlong)(int)lVar7 & 0x7fffffffU)
+                           * 2 + param_7,(lVar3 + 0xb00U & 0x3fffffff) * 4 + param_8,
+                           (lVar3 + 0xc00U & 0x3fffffff) * 4 + param_8);
+      }
+      lVar3 = uVar5 + lVar3;
+      *(int *)(iVar2 + 0x70) = *(int *)(iVar2 + 0x70) - (int)uVar5;
+    }
+    if (uVar4 <= *(uint *)(iVar2 + 0x6c)) {
+      MyAssertHandler(0xffffffff821e2380,0x20b,0,0xffffffff82000c0c,0xffffffff821e19c8);
+    }
+    if (uVar4 < *(uint *)(iVar2 + 0x70)) {
+      MyAssertHandler(0xffffffff821e2380,0x20c,0,0xffffffff82000c0c,0xffffffff821e19e8);
+    }
+  }
+  else if (*(int *)(iVar2 + 0x3b4) == 1) {
+    SD_DecodePitchMono();
+  }
+  else {
+    SD_DecodePitchStereo(dVar8,iVar2 + 0x68,param_7);
+  }
+  *(ulonglong *)(iVar2 + 0x18) =
+       ((ulonglong)uVar1 - (ulonglong)*(uint *)(iVar2 + 0x70) & 0xffffffff) +
+       *(longlong *)(iVar2 + 0x18);
+  Sys_ProfEndNamedEvent();
+  return 1;
 }
 
 
 // 082892D50  SD_MixVoice  (snd/sd_mix_voice.cpp:541)
 
-void SD_MixVoice(void)
+undefined8
+SD_MixVoice(undefined8 param_1,ulonglong param_2,longlong param_3,undefined8 param_4,int param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e500();
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  float fVar5;
+  float fVar6;
+  float fVar7;
+  float fVar8;
+  float fVar9;
+  float fVar10;
+  float fVar11;
+  float fVar12;
+  int iVar13;
+  int iVar14;
+  undefined4 *puVar15;
+  int iVar16;
+  float fVar17;
+  int iVar18;
+  ulonglong uVar19;
+  int *piVar21;
+  char cVar22;
+  undefined8 uVar20;
+  int iVar24;
+  ulonglong uVar23;
+  longlong lVar25;
+  longlong lVar26;
+  longlong lVar27;
+  longlong lVar28;
+  float local_e0 [12];
+  float local_b0 [44];
+  
+  uVar23 = ZEXT48(&stack0x00000000);
+  piVar21 = (int *)FUN_82c7e500();
+  puVar15 = (undefined4 *)(uVar23 - 0x140);
+  *puVar15 = register0x0000000c;
+  if ((((*piVar21 == 2) && (piVar21[1] == 0)) && ((param_2 & 0xffffffff) != 0)) &&
+     ((iVar16 = (int)param_2, *(int *)(iVar16 + 0xd0) == 0 &&
+      (((*(longlong *)(piVar21 + 4) != 0 || (0x1ff < (uint)piVar21[0x1c])) || (piVar21[0x14] != 0)))
+      ))) {
+    lVar25 = -0x3880;
+    FUN_82c87fa4();
+    lVar25 = (uVar23 - 0x140) + lVar25;
+    *(undefined4 *)lVar25 = *puVar15;
+    uVar19 = lVar25 + 0xd0U & 0xffffff80;
+    XMemSet128(uVar19,0,0x3800);
+    Sys_ProfBeginNamedEvent
+              (0xff00,*(undefined4 *)
+                       (&DAT_82dfee8c +
+                       ((-(uint)(*(int *)(iVar16 + 0xd4) != 0) & 2) + piVar21[0xed]) * 4));
+    iVar13 = piVar21[0x109];
+    fVar1 = *(float *)(iVar16 + 0xcc);
+    if (param_5 == 0) {
+      lVar28 = param_2 + 0x6c;
+      lVar25 = param_2 + 0x9c;
+    }
+    else {
+      iVar14 = piVar21[0x10a];
+      lVar25 = param_2 + 0x98;
+      iVar24 = 0;
+      lVar28 = 2;
+      fVar17 = (float)(1 - iVar14) * 0.5;
+      do {
+        iVar18 = (int)lVar25;
+        fVar2 = *(float *)(iVar18 + 4);
+        fVar3 = *(float *)(iVar18 + -0x28);
+        fVar4 = *(float *)(iVar18 + 8);
+        fVar5 = *(float *)(iVar18 + -0x24);
+        fVar6 = *(float *)(iVar18 + 0xc);
+        fVar7 = *(float *)(iVar18 + -0x20);
+        fVar8 = *(float *)(iVar18 + 0x10);
+        fVar9 = *(float *)(iVar18 + -0x1c);
+        fVar10 = *(float *)(iVar18 + 0x14);
+        fVar11 = *(float *)(iVar18 + -0x18);
+        lVar25 = lVar25 + 0x18;
+        fVar12 = *(float *)lVar25;
+        *(float *)((int)local_e0 + iVar24) = *(float *)(iVar18 + -0x2c) * fVar17;
+        *(float *)((int)local_b0 + iVar24) = fVar2 * fVar17;
+        *(float *)((int)local_e0 + iVar24 + 4) = fVar3 * fVar17;
+        *(float *)((int)local_b0 + iVar24 + 4) = fVar4 * fVar17;
+        *(float *)((int)local_e0 + iVar24 + 8) = fVar5 * fVar17;
+        *(float *)((int)local_b0 + iVar24 + 8) = fVar6 * fVar17;
+        *(float *)((int)local_e0 + iVar24 + 0xc) = fVar7 * fVar17;
+        *(float *)((int)local_b0 + iVar24 + 0xc) = fVar8 * fVar17;
+        *(float *)((int)local_e0 + iVar24 + 0x10) = fVar9 * fVar17;
+        *(float *)((int)local_b0 + iVar24 + 0x10) = fVar10 * fVar17;
+        *(float *)((int)local_e0 + iVar24 + 0x14) = fVar11 * fVar17;
+        *(float *)((int)local_b0 + iVar24 + 0x14) = fVar12 * fVar17;
+        iVar24 = iVar24 + 0x18;
+        lVar28 = lVar28 + -1;
+      } while (lVar28 != 0);
+      lVar28 = uVar23 - 0xe0;
+      lVar25 = uVar23 - 0xb0;
+      piVar21[0x10a] = iVar14 + 1;
+    }
+    uVar23 = (ulonglong)*(uint *)(iVar16 + 0xd4);
+    cVar22 = SD_DecoderRead((double)((float)(longlong)iVar13 * 2.0833333e-05 * fVar1),piVar21,
+                            piVar21[0x19] == 0,uVar23 - ((uVar23 - 1) + (ulonglong)(uVar23 == 0)),
+                            uVar23 - 1,piVar21 + 8,*(undefined8 *)(piVar21 + 4),param_4,uVar19);
+    if (cVar22 == '\0') {
+      if (5 < (uint)piVar21[0x1d]) {
+        piVar21[0xee] = 1;
+      }
+      Sys_ProfEndNamedEvent();
+      uVar20 = 1;
+    }
+    else {
+      *(longlong *)(piVar21 + 4) = *(longlong *)(piVar21 + 4) + 0x100;
+      if (*(int *)(iVar16 + 0xc) != piVar21[0x1f]) {
+        SDI_SetFilterParams(param_2,piVar21,48000);
+        piVar21[0x1f] = *(int *)(iVar16 + 0xc);
+      }
+      Sys_ProfBeginNamedEvent(0xff00,0xffffffff821e2418);
+      if (*(float *)(iVar16 + 0x18) != -1.0) {
+        if (piVar21[0xed] == 1) {
+          OnePoleLPF_ProcessArray(piVar21 + 0xe4,uVar19 + 0x2c00,0x100);
+        }
+        else {
+          OnePoleLPF_ProcessArrayStereoBlock(piVar21 + 0xe4,uVar19 + 0x2c00,uVar19 + 0x3000,0x100);
+        }
+      }
+      Sys_ProfEndNamedEvent();
+      Sys_ProfBeginNamedEvent(0xff00,0xffffffff821e2410);
+      lVar27 = uVar19 + 0x2c00;
+      if (DAT_8434f6f4 == 0) {
+        EQBANK_ProcessInplaceArrayBlock
+                  (piVar21 + 0x20,param_2 + 0x14,lVar27,uVar19 + 0x3000,0x100,piVar21[0xed]);
+      }
+      else {
+        EQBANK_ProcessSingleEQ();
+      }
+      Sys_ProfEndNamedEvent();
+      Sys_ProfBeginNamedEvent(0xff00,0xffffffff821e2400);
+      lVar26 = uVar19 + 0x3400;
+      if (piVar21[0xed] == 1) {
+        SND_DspFadePanSumMono();
+        SND_DspFadePanSumMono(0x100,6,lVar27,lVar26,param_3,piVar21 + 0xfc,lVar25);
+      }
+      else {
+        SND_DspFadePanSumStereo(0x100,6,lVar27,lVar26,param_3 + 0x1800,piVar21 + 0xf0,lVar28);
+        SND_DspFadePanSumStereo(0x100,6,lVar27,lVar26,param_3,piVar21 + 0xfc,lVar25);
+      }
+      Com_Memcpy(piVar21 + 0xf0,lVar28,0x30);
+      Com_Memcpy(piVar21 + 0xfc,lVar25,0x30);
+      Sys_ProfEndNamedEvent();
+      Sys_ProfEndNamedEvent();
+      uVar20 = 1;
+    }
+  }
+  else {
+    uVar20 = 0;
+  }
+  return uVar20;
 }
 
 
 // 082893198  SD_MixVoices  (snd/sd_mix_voice.cpp:957)
 
-void SD_MixVoices(void)
+void SD_MixVoices(undefined8 param_1,longlong param_2,longlong param_3,undefined8 param_4,
+                 longlong param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  int iVar1;
+  int iVar2;
+  ulonglong uVar3;
+  
+  uVar3 = FUN_82c7e520();
+  XMemSet128(0xffffffff82df1400,0,0x3000);
+  if ((uVar3 & 0xffffffff) != 0) {
+    iVar2 = (int)param_3;
+    do {
+      iVar1 = *(int *)param_3;
+      if ((iVar1 != 0) && (*(int *)((int)param_2 + 0x42c) == 0)) {
+        SD_MixVoice(param_2,iVar1,param_4,param_5,
+                    *(undefined4 *)(((int)&DAT_82d50c00 - iVar2) + (int)(int *)param_3));
+      }
+      uVar3 = uVar3 - 1;
+      param_5 = param_5 + 0x800;
+      param_3 = param_3 + 4;
+      param_2 = param_2 + 0x430;
+    } while (uVar3 != 0);
+  }
+  return;
 }
 

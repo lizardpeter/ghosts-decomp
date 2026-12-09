@@ -3,3 +3,40 @@
 ; 0829F9898  RaiseException  (<external>/xenon/xdknov12/core/private/flash/corelibs/xrtl/raiseexception.c:62)
   0829F9898  7D8802A6             mfspr r12,LR
   0829F989C  4809373D             bl 0x82a8cfd8
+  0829F98A0  9421FF30             stwu r1,-0xd0(r1)
+  0829F98A4  7C7D1B78             or r29,r3,r3
+  0829F98A8  7C9C2378             or r28,r4,r4
+  0829F98AC  7CBF2B78             or r31,r5,r5
+  0829F98B0  7CDE3378             or r30,r6,r6
+  0829F98B4  7DAD6B78             or r13,r13,r13
+  0829F98B8  3D4082A0             lis r10,-0x7d60
+  0829F98BC  93A10050             stw r29,0x50(r1)
+  0829F98C0  39600000             li r11,0x0
+  0829F98C4  578907FE             rlwinm r9,r28,0x0,0x1f,0x1f
+  0829F98C8  394A9898             subi r10,r10,0x6768
+  0829F98CC  91610058             stw r11,0x58(r1)
+  0829F98D0  91210054             stw r9,0x54(r1)
+  0829F98D4  2B1E0000             cmplwi cr6,r30,0x0
+  0829F98D8  9141005C             stw r10,0x5c(r1)
+  0829F98DC  419A0034             beq cr6,0x829f9910
+  0829F98E0  7FEBFB78             or r11,r31,r31
+  0829F98E4  2B1F000F             cmplwi cr6,r31,0xf
+  0829F98E8  40990008             ble cr6,0x829f98f0
+  0829F98EC  3960000F             li r11,0xf
+LAB_829f98f0:
+  0829F98F0  91610060             stw r11,0x60(r1)
+  0829F98F4  2B0B0000             cmplwi cr6,r11,0x0
+  0829F98F8  419A001C             beq cr6,0x829f9914
+  0829F98FC  7FC4F378             or r4,r30,r30
+  0829F9900  38610064             addi r3,r1,0x64
+  0829F9904  5565103A             rlwinm r5,r11,0x2,0x0,0x1d
+  0829F9908  48094181             bl 0x82a8da88
+  0829F990C  48000008             b 0x829f9914
+LAB_829f9910:
+  0829F9910  91610060             stw r11,0x60(r1)
+LAB_829f9914:
+  0829F9914  38610050             addi r3,r1,0x50
+  0829F9918  480C91E5             bl 0x82ac2afc
+  0829F991C  7DCE7378             or r14,r14,r14
+  0829F9920  382100D0             addi r1,r1,0xd0
+  0829F9924  48093704             b 0x82a8d028

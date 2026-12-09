@@ -2,11 +2,52 @@
 
 // 082818390  BG_AmmoForWeapon  (bgame/bg_weapons_ammo.cpp:9)
 
-void BG_AmmoForWeapon(void)
+ulonglong BG_AmmoForWeapon(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  bool bVar1;
+  ulonglong uVar2;
+  int iVar3;
+  char cVar4;
+  ulonglong uVar5;
+  
+  uVar2 = FUN_82a8cfdc();
+  iVar3 = BG_WeaponDef();
+  uVar5 = (ulonglong)*(uint *)(iVar3 + 0x240);
+  if (*(uint *)(iVar3 + 0x240) != 0) {
+    if ((param_2 & 0xff) != 0) {
+      cVar4 = BG_HasUnderbarrelAmmo(uVar2);
+      bVar1 = true;
+      if (cVar4 != '\0') goto LAB_82818444;
+    }
+    bVar1 = false;
+LAB_82818444:
+    if (!bVar1) {
+      return uVar5;
+    }
+    cVar4 = BG_IsIW5Weapon(uVar2);
+    if (cVar4 == '\0') {
+      return uVar5;
+    }
+    cVar4 = BG_AltSharesAmmo(uVar2);
+    if (cVar4 != '\0') {
+      return uVar5;
+    }
+    return uVar5 | 0x80000000;
+  }
+  if ((param_2 & 0xff) != 0) {
+    cVar4 = BG_HasUnderbarrelAmmo(uVar2);
+    bVar1 = true;
+    if (cVar4 != '\0') goto LAB_828183dc;
+  }
+  bVar1 = false;
+LAB_828183dc:
+  if ((bVar1) &&
+     ((cVar4 = BG_IsIW5Weapon(uVar2), cVar4 == '\0' ||
+      (cVar4 = BG_AltSharesAmmo(uVar2), cVar4 == '\0')))) {
+    uVar2 = uVar2 | 0x80000000;
+  }
+  return uVar2;
 }
 
 
@@ -65,11 +106,24 @@ bool BG_WeaponAllowsAmmoPickup(void)
 
 // 082818E28  BG_WeaponAmmo  (bgame/bg_weapons_ammo.cpp:90)
 
-void BG_WeaponAmmo(void)
+longlong BG_WeaponAmmo(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  undefined8 uVar1;
+  longlong lVar2;
+  longlong lVar3;
+  int iVar4;
+  
+  uVar1 = FUN_82a8cfd8();
+  lVar2 = BG_GetAmmoInClipForWeapon();
+  lVar3 = BG_GetAmmoNotInClip(uVar1,param_2,param_3);
+  lVar3 = lVar3 + lVar2;
+  iVar4 = BG_PlayerDualWieldingWeapon(uVar1,param_2);
+  if (iVar4 != 0) {
+    lVar2 = BG_GetAmmoInClipForWeapon(uVar1,param_2,param_3,1);
+    lVar3 = lVar2 + lVar3;
+  }
+  return lVar3;
 }
 
 
@@ -324,6 +378,62 @@ LAB_828191ec:
 }
 
 
+// 0828186C0  WeaponValidForSustainAmmoCheat  (bgame/bg_weapons_ammo.cpp:302)
+
+undefined8 WeaponValidForSustainAmmoCheat(undefined8 param_1,undefined8 param_2)
+
+{
+  int iVar1;
+  undefined1 auStack_420 [1032];
+  
+  iVar1 = BG_GetWeaponType();
+  if (iVar1 != 1) {
+    BG_GetWeaponName(param_1,auStack_420,0x400);
+    iVar1 = BG_GetWeaponType(param_1,param_2);
+    if (iVar1 == 2) {
+      iVar1 = I_stricmp(0xffffffff821b8bc8,auStack_420);
+      if ((iVar1 != 0) && (iVar1 = I_stricmp(0xffffffff821b8bb8,auStack_420), iVar1 != 0)) {
+        return 0;
+      }
+    }
+    else {
+      iVar1 = BG_GetWeaponType(param_1,param_2);
+      if (iVar1 == 3) {
+        iVar1 = I_stricmpwild(0xffffffff821b8bb0,auStack_420);
+        if (iVar1 == 0) {
+          return 0;
+        }
+        iVar1 = I_stricmpwild(0xffffffff821b8ba4,auStack_420);
+        if (iVar1 == 0) {
+          return 0;
+        }
+        iVar1 = I_stricmpwild(0xffffffff821b8b98,auStack_420);
+        if (iVar1 == 0) {
+          return 0;
+        }
+        iVar1 = I_stricmp(0xffffffff821b8b84,auStack_420);
+        if (iVar1 == 0) {
+          return 0;
+        }
+        iVar1 = I_stricmp(0xffffffff821b8b70,auStack_420);
+        if (iVar1 == 0) {
+          return 0;
+        }
+        iVar1 = I_stricmp(0xffffffff821b8b64,auStack_420);
+        if (iVar1 == 0) {
+          return 0;
+        }
+        iVar1 = I_stricmp(0xffffffff821b8b48,auStack_420);
+        if (iVar1 == 0) {
+          return 0;
+        }
+      }
+    }
+  }
+  return 1;
+}
+
+
 // 082818820  BG_GetClipAmmoPtr  (bgame/bg_weapons_ammo.cpp:339)
 
 int * BG_GetClipAmmoPtr(int param_1,int param_2)
@@ -333,7 +443,6 @@ int * BG_GetClipAmmoPtr(int param_1,int param_2)
   int iVar2;
   
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821b8bd8,0x157,0,0xffffffff82000bdc,0xffffffff82000f58);
   }
   iVar2 = 0;
@@ -351,11 +460,70 @@ int * BG_GetClipAmmoPtr(int param_1,int param_2)
 
 // 0828188A8  BG_GetFreeClipAmmoPtr  (bgame/bg_weapons_ammo.cpp:355)
 
-void BG_GetFreeClipAmmoPtr(void)
+int * BG_GetFreeClipAmmoPtr(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfb0();
+  int iVar1;
+  bool bVar2;
+  int iVar4;
+  int *piVar5;
+  int iVar6;
+  undefined8 uVar3;
+  int iVar7;
+  int *piVar8;
+  longlong lVar9;
+  undefined4 *puVar10;
+  undefined1 auStack_480 [1152];
+  
+  iVar4 = FUN_82a8cfb0();
+  if (iVar4 == 0) {
+    MyAssertHandler(0xffffffff821b8bd8,0x16a,0,0xffffffff82000bdc,0xffffffff82000f58);
+  }
+  piVar8 = (int *)(iVar4 + 0x4bc);
+  iVar7 = 0;
+  piVar5 = piVar8;
+  do {
+    if (*piVar5 == 0) {
+      *piVar5 = 0;
+      piVar5[1] = 0;
+      piVar5[2] = 0;
+      return piVar5;
+    }
+    iVar7 = iVar7 + 1;
+    piVar5 = piVar5 + 3;
+  } while (iVar7 < 0xf);
+  lVar9 = 0xf;
+  piVar5 = piVar8;
+  do {
+    bVar2 = false;
+    if (*piVar5 == 0) {
+      MyAssertHandler(0xffffffff821b8bd8,0x17b,0,0xffffffff82000bdc,0xffffffff821b8c50);
+    }
+    iVar7 = 0;
+    puVar10 = (undefined4 *)(iVar4 + 0x2e8);
+    do {
+      iVar6 = BG_ClipForWeapon(*puVar10,0);
+      if ((iVar6 == *piVar5) || (iVar6 = BG_ClipForWeapon(*puVar10,1), iVar6 == *piVar5)) {
+        iVar6 = piVar5[1];
+        iVar1 = piVar5[2];
+        bVar2 = true;
+        uVar3 = BG_GetWeaponName(*(undefined4 *)((iVar7 + 0xba) * 4 + iVar4),auStack_480,0x400);
+        Com_PrintError(0x10,0xffffffff821b8c70,iVar6,iVar1,uVar3);
+        break;
+      }
+      iVar7 = iVar7 + 1;
+      puVar10 = puVar10 + 1;
+    } while (iVar7 < 0xf);
+    if (!bVar2) {
+      Com_PrintError(0x10,0xffffffff821b8c98,piVar5[1],piVar5[2],*piVar5);
+    }
+    lVar9 = lVar9 + -1;
+    piVar5 = piVar5 + 3;
+    if (lVar9 == 0) {
+      MyAssertHandler(0xffffffff821b8bd8,0x193,0,0xffffffff821b8c30);
+      return piVar8;
+    }
+  } while( true );
 }
 
 
@@ -391,7 +559,6 @@ void BG_RemoveClipAmmo(undefined8 param_1,undefined8 param_2,undefined8 param_3)
     piVar2[1] = 0;
     piVar2[2] = 0;
     if (*piVar2 != 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff821b8bd8,0x1b1,0,0xffffffff82000bdc,0xffffffff821b8cf8);
     }
   }
@@ -401,31 +568,84 @@ void BG_RemoveClipAmmo(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 // 082818B30  BG_AddClipAmmo  (bgame/bg_weapons_ammo.cpp:438)
 
-void BG_AddClipAmmo(void)
+void BG_AddClipAmmo(undefined8 param_1,undefined8 param_2,longlong param_3,int param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  int iVar1;
+  ulonglong uVar2;
+  undefined4 *puVar4;
+  undefined8 uVar3;
+  
+  uVar2 = FUN_82a8cfd0();
+  if ((uVar2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821b8bd8,0x1b9,0,0xffffffff82000bdc,0xffffffff82000f58);
+  }
+  puVar4 = (undefined4 *)BG_GetClipAmmoPtr(uVar2,param_2);
+  if (puVar4 == (undefined4 *)0x0) {
+    puVar4 = (undefined4 *)BG_GetFreeClipAmmoPtr(uVar2);
+    *puVar4 = (int)param_2;
+  }
+  if (param_4 < 0) {
+    if (*(int *)((int)((param_3 + 1U & 0xffffffff) << 2) + (int)puVar4) < -param_4) {
+      uVar3 = va(0xffffffff821b8d50);
+      MyAssertHandler(0xffffffff821b8bd8,0x1bc,0,0xffffffff82000fd4,0xffffffff821b8d18,uVar3);
+    }
+  }
+  iVar1 = (int)((param_3 + 1U & 0xffffffff) << 2);
+  *(int *)(iVar1 + (int)puVar4) = *(int *)(iVar1 + (int)puVar4) + param_4;
+  return;
 }
 
 
 // 082818C10  BG_SetClipAmmo  (bgame/bg_weapons_ammo.cpp:450)
 
-void BG_SetClipAmmo(void)
+void BG_SetClipAmmo(undefined8 param_1,undefined8 param_2,longlong param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  ulonglong uVar1;
+  undefined4 *puVar3;
+  undefined8 uVar2;
+  
+  uVar1 = FUN_82a8cfd0();
+  if ((uVar1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821b8bd8,0x1c5,0,0xffffffff82000bdc,0xffffffff82000f58);
+  }
+  puVar3 = (undefined4 *)BG_GetClipAmmoPtr(uVar1,param_2);
+  if (puVar3 == (undefined4 *)0x0) {
+    puVar3 = (undefined4 *)BG_GetFreeClipAmmoPtr(uVar1);
+    *puVar3 = (int)param_2;
+  }
+  if ((int)param_4 < 0) {
+    uVar2 = va(0xffffffff821b8da0,param_4);
+    MyAssertHandler(0xffffffff821b8bd8,0x1c8,0,0xffffffff82000fd4,0xffffffff821b8d94,uVar2);
+  }
+  *(int *)((int)((param_3 + 1U & 0xffffffff) << 2) + (int)puVar3) = (int)param_4;
+  return;
 }
 
 
 // 082818CD8  PM_WeaponUseAmmo  (bgame/bg_weapons_ammo.cpp:463)
 
-void PM_WeaponUseAmmo(void)
+void PM_WeaponUseAmmo(undefined8 param_1,undefined8 param_2,undefined8 param_3,longlong param_4,
+                     undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  int iVar1;
+  undefined8 uVar2;
+  char cVar4;
+  undefined8 uVar3;
+  
+  uVar2 = FUN_82a8cfd0();
+  iVar1 = DAT_84238330;
+  if (DAT_84238330 == 0) {
+    MyAssertHandler(0xffffffff82000dc8,0x192,0,0xffffffff82000bdc,0xffffffff82000e24);
+  }
+  if ((*(char *)(iVar1 + 0x10) == '\0') ||
+     (cVar4 = WeaponValidForSustainAmmoCheat(param_2,param_3), cVar4 == '\0')) {
+    uVar3 = BG_ClipForWeapon(param_2,param_3);
+    BG_AddClipAmmo(uVar2,uVar3,param_5,-param_4);
+  }
+  return;
 }
 
 
@@ -469,11 +689,28 @@ LAB_828192cc:
 
 // 082818D78  PM_AddAmmoToClip  (bgame/bg_weapons_ammo.cpp:489)
 
-void PM_AddAmmoToClip(void)
+void PM_AddAmmoToClip(undefined8 param_1,undefined8 param_2,longlong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int iVar2;
+  undefined8 uVar1;
+  undefined8 uVar3;
+  
+  iVar2 = FUN_82a8cfd8();
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff821b8bd8,0x1ee,0,0xffffffff82000bdc,0xffffffff82000f58);
+  }
+  else {
+    uVar3 = 1;
+    if ((*(uint *)(iVar2 + 0x424) & 0x4000) != 0) goto LAB_82818dd8;
+  }
+  uVar3 = 0;
+LAB_82818dd8:
+  uVar1 = BG_AmmoForWeapon(*(undefined4 *)(iVar2 + 0x420),uVar3);
+  uVar3 = BG_ClipForWeapon(*(undefined4 *)(iVar2 + 0x420),uVar3);
+  BG_AddClipAmmo(iVar2,uVar3,param_2,param_3);
+  BG_AddGlobalAmmoForAmmoType(iVar2,uVar1,-param_3);
+  return;
 }
 
 

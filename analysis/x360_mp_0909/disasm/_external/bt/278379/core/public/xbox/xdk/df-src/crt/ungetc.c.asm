@@ -123,3 +123,32 @@ LAB_82c8444c:
 ; 082C84480  ungetc  (<external>/bt/278379/core/public/xbox/xdk/df-src/crt/ungetc.c:44)
   082C84480  7D8802A6             mfspr r12,LR
   082C84484  4BFFA0A9             bl 0x82c7e52c
+  082C84488  3BE1FF80             subi r31,r1,0x80
+  082C8448C  9421FF80             stwu r1,-0x80(r1)
+  082C84490  7C7D1B78             or r29,r3,r3
+  082C84494  7C9E2378             or r30,r4,r4
+  082C84498  909F009C             stw r4,0x9c(r31)
+  082C8449C  3164FFFF             subic r11,r4,0x1
+  082C844A0  7D6B2111             subfe. r11,r11,r4
+  082C844A4  4082001C             bne 0x82c844c0
+  082C844A8  48001D91             bl 0x82c86238
+  082C844AC  39600016             li r11,0x16
+  082C844B0  91630000             stw r11,0x0(r3)
+  082C844B4  4800644D             bl 0x82c8a900
+  082C844B8  3860FFFF             li r3,-0x1
+  082C844BC  48000030             b 0x82c844ec
+LAB_82c844c0:
+  082C844C0  7FC3F378             or r3,r30,r30
+  082C844C4  4BFFB5DD             bl 0x82c7faa0
+  082C844C8  7D084378             or r8,r8,r8
+  082C844CC  7FC4F378             or r4,r30,r30
+  082C844D0  7FA3EB78             or r3,r29,r29
+  082C844D4  4BFFFDFD             bl 0x82c842d0
+  082C844D8  907F0050             stw r3,0x50(r31)
+  082C844DC  7D084378             or r8,r8,r8
+  082C844E0  399F0080             addi r12,r31,0x80
+  082C844E4  48000031             bl 0x82c84514
+  082C844E8  807F0050             lwz r3,0x50(r31)
+LAB_82c844ec:
+  082C844EC  383F0080             addi r1,r31,0x80
+  082C844F0  4BFFA08C             b 0x82c7e57c

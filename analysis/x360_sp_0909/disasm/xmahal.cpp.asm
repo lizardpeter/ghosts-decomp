@@ -205,6 +205,59 @@ LAB_82a617b8:
 ; 082A60A98  XMAPlaybackGetRequiredBufferSize  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xmahardwareabstraction/xmahal.cpp:336)
   082A60A98  7D8802A6             mfspr r12,LR
   082A60A9C  4802C53D             bl 0x82a8cfd8
+  082A60AA0  9421FF80             stwu r1,-0x80(r1)
+  082A60AA4  7C7F1B78             or r31,r3,r3
+  082A60AA8  7C9E2378             or r30,r4,r4
+  082A60AAC  7DAD6B78             or r13,r13,r13
+  082A60AB0  57EB083C             rlwinm r11,r31,0x1,0x0,0x1e
+  082A60AB4  39200000             li r9,0x0
+  082A60AB8  7D7F5A14             add r11,r31,r11
+  082A60ABC  39000000             li r8,0x0
+  082A60AC0  556B2834             rlwinm r11,r11,0x5,0x0,0x1a
+  082A60AC4  38800000             li r4,0x0
+  082A60AC8  38EB008F             addi r7,r11,0x8f
+  082A60ACC  39400000             li r10,0x0
+  082A60AD0  54E30030             rlwinm r3,r7,0x0,0x0,0x18
+  082A60AD4  2F1F0002             cmpwi cr6,r31,0x2
+  082A60AD8  41980048             blt cr6,0x82a60b20
+  082A60ADC  38BFFFFF             subi r5,r31,0x1
+  082A60AE0  397EFFF8             subi r11,r30,0x8
+LAB_82a60ae4:
+  082A60AE4  80CB000C             lwz r6,0xc(r11)
+  082A60AE8  394A0002             addi r10,r10,0x2
+  082A60AEC  8BAB0010             lbz r29,0x10(r11)
+  082A60AF0  8B8B001C             lbz r28,0x1c(r11)
+  082A60AF4  38C60080             addi r6,r6,0x80
+  082A60AF8  84EB0018             lwzu r7,0x18(r11)
+  082A60AFC  7F0A2840             cmplw cr6,r10,r5
+  082A60B00  7CC6E9D6             mullw r6,r6,r29
+  082A60B04  38E70080             addi r7,r7,0x80
+  082A60B08  54C6083C             rlwinm r6,r6,0x1,0x0,0x1e
+  082A60B0C  7CE7E1D6             mullw r7,r7,r28
+  082A60B10  54E7083C             rlwinm r7,r7,0x1,0x0,0x1e
+  082A60B14  7D264A14             add r9,r6,r9
+  082A60B18  7D074214             add r8,r7,r8
+  082A60B1C  4198FFC8             blt cr6,0x82a60ae4
+LAB_82a60b20:
+  082A60B20  7F0AF840             cmplw cr6,r10,r31
+  082A60B24  40980028             bge cr6,0x82a60b4c
+  082A60B28  554B083C             rlwinm r11,r10,0x1,0x0,0x1e
+  082A60B2C  7D6A5A14             add r11,r10,r11
+  082A60B30  556B103A             rlwinm r11,r11,0x2,0x0,0x1d
+  082A60B34  7D6BF214             add r11,r11,r30
+  082A60B38  814B0004             lwz r10,0x4(r11)
+  082A60B3C  88EB0008             lbz r7,0x8(r11)
+  082A60B40  38CA0080             addi r6,r10,0x80
+  082A60B44  7CA639D6             mullw r5,r6,r7
+  082A60B48  54A4083C             rlwinm r4,r5,0x1,0x0,0x1e
+LAB_82a60b4c:
+  082A60B4C  7D684A14             add r11,r8,r9
+  082A60B50  7D6B2214             add r11,r11,r4
+  082A60B54  7FEB1A14             add r31,r11,r3
+  082A60B58  7DCE7378             or r14,r14,r14
+  082A60B5C  7FE3FB78             or r3,r31,r31
+  082A60B60  38210080             addi r1,r1,0x80
+  082A60B64  4802C4C4             b 0x82a8d028
 
 ; 082A60B68  XMAPlaybackAllocateContexts  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xmahardwareabstraction/xmahal.cpp:388)
   082A60B68  7D8802A6             mfspr r12,LR
@@ -267,14 +320,153 @@ LAB_82a60c28:
 ; 082A60C38  XMAPlaybackFreeContexts  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xmahardwareabstraction/xmahal.cpp:434)
   082A60C38  7D8802A6             mfspr r12,LR
   082A60C3C  4802C39D             bl 0x82a8cfd8
+  082A60C40  9421FF80             stwu r1,-0x80(r1)
+  082A60C44  7C7E1B78             or r30,r3,r3
+  082A60C48  7DAD6B78             or r13,r13,r13
+  082A60C4C  817E0000             lwz r11,0x0(r30)
+  082A60C50  3B800000             li r28,0x0
+  082A60C54  2B0B0000             cmplwi cr6,r11,0x0
+  082A60C58  7F9DE378             or r29,r28,r28
+  082A60C5C  40990040             ble cr6,0x82a60c9c
+  082A60C60  7F9FE378             or r31,r28,r28
+LAB_82a60c64:
+  082A60C64  817E0008             lwz r11,0x8(r30)
+  082A60C68  7D7F5A14             add r11,r31,r11
+  082A60C6C  806B0040             lwz r3,0x40(r11)
+  082A60C70  2B030000             cmplwi cr6,r3,0x0
+  082A60C74  419A0014             beq cr6,0x82a60c88
+  082A60C78  48062115             bl 0x82ac2d8c
+  082A60C7C  817E0008             lwz r11,0x8(r30)
+  082A60C80  7D7F5A14             add r11,r31,r11
+  082A60C84  938B0040             stw r28,0x40(r11)
+LAB_82a60c88:
+  082A60C88  817E0000             lwz r11,0x0(r30)
+  082A60C8C  3BBD0001             addi r29,r29,0x1
+  082A60C90  3BFF0060             addi r31,r31,0x60
+  082A60C94  7F1D5840             cmplw cr6,r29,r11
+  082A60C98  4198FFCC             blt cr6,0x82a60c64
+LAB_82a60c9c:
+  082A60C9C  817E0004             lwz r11,0x4(r30)
+  082A60CA0  556A0398             rlwinm r10,r11,0x0,0xe,0xc
+  082A60CA4  915E0004             stw r10,0x4(r30)
+  082A60CA8  7DCE7378             or r14,r14,r14
+  082A60CAC  38600000             li r3,0x0
+  082A60CB0  38210080             addi r1,r1,0x80
+  082A60CB4  4802C374             b 0x82a8d028
 
 ; 082A617D8  XMAPlaybackSubmitData  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xmahardwareabstraction/xmahal.cpp:478)
   082A617D8  7D8802A6             mfspr r12,LR
   082A617DC  4802B7FD             bl 0x82a8cfd8
+  082A617E0  9421FF80             stwu r1,-0x80(r1)
+  082A617E4  7C7E1B78             or r30,r3,r3
+  082A617E8  7C9F2378             or r31,r4,r4
+  082A617EC  7CBD2B78             or r29,r5,r5
+  082A617F0  7CDC3378             or r28,r6,r6
+  082A617F4  7DAD6B78             or r13,r13,r13
+  082A617F8  57EB083C             rlwinm r11,r31,0x1,0x0,0x1e
+  082A617FC  815E0008             lwz r10,0x8(r30)
+  082A61800  579EAAFE             rlwinm r30,r28,0x15,0xb,0x1f
+  082A61804  7D7F5A14             add r11,r31,r11
+  082A61808  556B2834             rlwinm r11,r11,0x5,0x0,0x1a
+  082A6180C  7FEB5214             add r31,r11,r10
+  082A61810  7D4B502E             lwzx r10,r11,r10
+  082A61814  555C67BE             rlwinm r28,r10,0xc,0x1e,0x1f
+  082A61818  578907FE             rlwinm r9,r28,0x0,0x1f,0x1f
+  082A6181C  2B090000             cmplwi cr6,r9,0x0
+  082A61820  409A0028             bne cr6,0x82a61848
+  082A61824  7FA3EB78             or r3,r29,r29
+  082A61828  48060EF5             bl 0x82ac271c
+  082A6182C  817F0000             lwz r11,0x0(r31)
+  082A61830  907F0014             stw r3,0x14(r31)
+  082A61834  517E0026             rlwimi r30,r11,0x0,0x0,0x13
+  082A61838  67CA0010             oris r10,r30,0x10
+  082A6183C  915F0000             stw r10,0x0(r31)
+  082A61840  93BF0054             stw r29,0x54(r31)
+  082A61844  48000038             b 0x82a6187c
+LAB_82a61848:
+  082A61848  578B07BC             rlwinm r11,r28,0x0,0x1e,0x1e
+  082A6184C  2B0B0000             cmplwi cr6,r11,0x0
+  082A61850  409A0060             bne cr6,0x82a618b0
+  082A61854  7FA3EB78             or r3,r29,r29
+  082A61858  48060EC5             bl 0x82ac271c
+  082A6185C  817F0004             lwz r11,0x4(r31)
+  082A61860  815F0000             lwz r10,0x0(r31)
+  082A61864  517E0026             rlwimi r30,r11,0x0,0x0,0x13
+  082A61868  907F0018             stw r3,0x18(r31)
+  082A6186C  65490020             oris r9,r10,0x20
+  082A61870  93DF0004             stw r30,0x4(r31)
+  082A61874  913F0000             stw r9,0x0(r31)
+  082A61878  93BF0058             stw r29,0x58(r31)
+LAB_82a6187c:
+  082A6187C  2B1C0000             cmplwi cr6,r28,0x0
+  082A61880  409A0020             bne cr6,0x82a618a0
+  082A61884  807D0000             lwz r3,0x0(r29)
+  082A61888  4BFFFE89             bl 0x82a61710
+  082A6188C  2B030000             cmplwi cr6,r3,0x0
+  082A61890  419A0010             beq cr6,0x82a618a0
+  082A61894  817F0008             lwz r11,0x8(r31)
+  082A61898  5163000A             rlwimi r3,r11,0x0,0x0,0x5
+  082A6189C  907F0008             stw r3,0x8(r31)
+LAB_82a618a0:
+  082A618A0  7DCE7378             or r14,r14,r14
+  082A618A4  38600000             li r3,0x0
+  082A618A8  38210080             addi r1,r1,0x80
+  082A618AC  4802B77C             b 0x82a8d028
+LAB_82a618b0:
+  082A618B0  7DCE7378             or r14,r14,r14
+  082A618B4  3C608007             lis r3,-0x7ff9
+  082A618B8  60630005             ori r3,r3,0x5
+  082A618BC  38210080             addi r1,r1,0x80
+  082A618C0  4802B768             b 0x82a8d028
 
 ; 082A60CB8  XMAPlaybackQueryInputDataPending  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xmahardwareabstraction/xmahal.cpp:549)
   082A60CB8  7D8802A6             mfspr r12,LR
   082A60CBC  4802C321             bl 0x82a8cfdc
+  082A60CC0  9421FF90             stwu r1,-0x70(r1)
+  082A60CC4  7C7D1B78             or r29,r3,r3
+  082A60CC8  7C9F2378             or r31,r4,r4
+  082A60CCC  7CBE2B78             or r30,r5,r5
+  082A60CD0  7DAD6B78             or r13,r13,r13
+  082A60CD4  57EB083C             rlwinm r11,r31,0x1,0x0,0x1e
+  082A60CD8  813D0004             lwz r9,0x4(r29)
+  082A60CDC  815D0008             lwz r10,0x8(r29)
+  082A60CE0  7D1F5A14             add r8,r31,r11
+  082A60CE4  5527039C             rlwinm r7,r9,0x0,0xe,0xe
+  082A60CE8  550B2834             rlwinm r11,r8,0x5,0x0,0x1a
+  082A60CEC  2B070000             cmplwi cr6,r7,0x0
+  082A60CF0  7D6B5214             add r11,r11,r10
+  082A60CF4  419A0010             beq cr6,0x82a60d04
+  082A60CF8  814B0000             lwz r10,0x0(r11)
+  082A60CFC  554A67BE             rlwinm r10,r10,0xc,0x1e,0x1f
+  082A60D00  48000010             b 0x82a60d10
+LAB_82a60d04:
+  082A60D04  814B0040             lwz r10,0x40(r11)
+  082A60D08  812A0000             lwz r9,0x0(r10)
+  082A60D0C  552A67BE             rlwinm r10,r9,0xc,0x1e,0x1f
+LAB_82a60d10:
+  082A60D10  554907FE             rlwinm r9,r10,0x0,0x1f,0x1f
+  082A60D14  2B090000             cmplwi cr6,r9,0x0
+  082A60D18  419A0020             beq cr6,0x82a60d38
+  082A60D1C  812B0054             lwz r9,0x54(r11)
+  082A60D20  7F09F040             cmplw cr6,r9,r30
+  082A60D24  409A0014             bne cr6,0x82a60d38
+LAB_82a60d28:
+  082A60D28  7DCE7378             or r14,r14,r14
+  082A60D2C  38600001             li r3,0x1
+  082A60D30  38210070             addi r1,r1,0x70
+  082A60D34  4802C2F8             b 0x82a8d02c
+LAB_82a60d38:
+  082A60D38  554A07BC             rlwinm r10,r10,0x0,0x1e,0x1e
+  082A60D3C  2B0A0000             cmplwi cr6,r10,0x0
+  082A60D40  419A0010             beq cr6,0x82a60d50
+  082A60D44  816B0058             lwz r11,0x58(r11)
+  082A60D48  7F0BF040             cmplw cr6,r11,r30
+  082A60D4C  419AFFDC             beq cr6,0x82a60d28
+LAB_82a60d50:
+  082A60D50  7DCE7378             or r14,r14,r14
+  082A60D54  38600000             li r3,0x0
+  082A60D58  38210070             addi r1,r1,0x70
+  082A60D5C  4802C2D0             b 0x82a8d02c
 
 ; 082A60D60  XMAPlaybackQueryReadyForMoreData  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xmahardwareabstraction/xmahal.cpp:584)
   082A60D60  7D8802A6             mfspr r12,LR
@@ -374,6 +566,63 @@ LAB_82a60e9c:
 ; 082A618C8  XMAPlaybackWaitUntilModifyLockObtained  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xmahardwareabstraction/xmahal.cpp:690)
   082A618C8  7D8802A6             mfspr r12,LR
   082A618CC  4802B711             bl 0x82a8cfdc
+  082A618D0  9421FF90             stwu r1,-0x70(r1)
+  082A618D4  7C7F1B78             or r31,r3,r3
+  082A618D8  7DAD6B78             or r13,r13,r13
+  082A618DC  7FCC42E6             mftb r30,TBLr
+  082A618E0  7FE3FB78             or r3,r31,r31
+  082A618E4  4BFFF5D5             bl 0x82a60eb8
+  082A618E8  2F030000             cmpwi cr6,r3,0x0
+  082A618EC  409A0030             bne cr6,0x82a6191c
+LAB_82a618f0:
+  082A618F0  7D6C42E6             mftb r11,TBLr
+  082A618F4  7FBE5850             subf r29,r30,r11
+  082A618F8  48060E45             bl 0x82ac273c
+  082A618FC  786AE8C2             rldicl r10,r3,0x3d,0x3
+  082A61900  7F3D5040             cmpld cr6,r29,r10
+  082A61904  41990028             bgt cr6,0x82a6192c
+  082A61908  7FFFFB78             or r31,r31,r31
+  082A6190C  7FE3FB78             or r3,r31,r31
+  082A61910  4BFFF5A9             bl 0x82a60eb8
+  082A61914  2F030000             cmpwi cr6,r3,0x0
+  082A61918  419AFFD8             beq cr6,0x82a618f0
+LAB_82a6191c:
+  082A6191C  7DCE7378             or r14,r14,r14
+  082A61920  38600000             li r3,0x0
+  082A61924  38210070             addi r1,r1,0x70
+  082A61928  4802B704             b 0x82a8d02c
+LAB_82a6192c:
+  082A6192C  3D607FEA             lis r11,0x7fea
+  082A61930  3BC00000             li r30,0x0
+  082A61934  616A1804             ori r10,r11,0x1804
+  082A61938  7FC0512E             stwx r30,0,r10
+  082A6193C  7C0006AC             eieio
+  082A61940  3D207FEA             lis r9,0x7fea
+  082A61944  3D000300             lis r8,0x300
+  082A61948  61271804             ori r7,r9,0x1804
+  082A6194C  7D00392E             stwx r8,0,r7
+  082A61950  7C0006AC             eieio
+  082A61954  7FE3FB78             or r3,r31,r31
+  082A61958  4BFFF561             bl 0x82a60eb8
+  082A6195C  80DF0000             lwz r6,0x0(r31)
+  082A61960  2B060000             cmplwi cr6,r6,0x0
+  082A61964  40990020             ble cr6,0x82a61984
+LAB_82a61968:
+  082A61968  7FC4F378             or r4,r30,r30
+  082A6196C  7FE3FB78             or r3,r31,r31
+  082A61970  4BFFFAC1             bl 0x82a61430
+  082A61974  817F0000             lwz r11,0x0(r31)
+  082A61978  3BDE0001             addi r30,r30,0x1
+  082A6197C  7F1E5840             cmplw cr6,r30,r11
+  082A61980  4198FFE8             blt cr6,0x82a61968
+LAB_82a61984:
+  082A61984  817F0004             lwz r11,0x4(r31)
+  082A61988  656A0008             oris r10,r11,0x8
+  082A6198C  915F0004             stw r10,0x4(r31)
+  082A61990  7DCE7378             or r14,r14,r14
+  082A61994  38600001             li r3,0x1
+  082A61998  38210070             addi r1,r1,0x70
+  082A6199C  4802B690             b 0x82a8d02c
 
 ; 082A60EB8  XMAPlaybackQueryModifyLockObtained  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xmahardwareabstraction/xmahal.cpp:774)
   082A60EB8  7D8802A6             mfspr r12,LR
@@ -415,7 +664,6 @@ LAB_82a60f34:
   082A60F40  39000020             li r8,0x20
   082A60F44  7C892378             or r9,r4,r4
   082A60F48  39400010             li r10,0x10
-LAB_82a60f4c:
   082A60F4C  817F0008             lwz r11,0x8(r31)
   082A60F50  7D695A14             add r11,r9,r11
   082A60F54  38EB0010             addi r7,r11,0x10
@@ -591,6 +839,129 @@ LAB_82a6121c:
 ; 082A61258  XMAPlaybackConsumeDecodedData  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xmahardwareabstraction/xmahal.cpp:1004)
   082A61258  7D8802A6             mfspr r12,LR
   082A6125C  4802BD7D             bl 0x82a8cfd8
+  082A61260  9421FF80             stwu r1,-0x80(r1)
+  082A61264  7C7E1B78             or r30,r3,r3
+  082A61268  7C9F2378             or r31,r4,r4
+  082A6126C  7CBD2B78             or r29,r5,r5
+  082A61270  7CDC3378             or r28,r6,r6
+  082A61274  7DAD6B78             or r13,r13,r13
+  082A61278  57EB083C             rlwinm r11,r31,0x1,0x0,0x1e
+  082A6127C  39000000             li r8,0x0
+  082A61280  7D5F5A14             add r10,r31,r11
+  082A61284  817E0008             lwz r11,0x8(r30)
+  082A61288  55432834             rlwinm r3,r10,0x5,0x0,0x1a
+  082A6128C  7D635A14             add r11,r3,r11
+  082A61290  812B0024             lwz r9,0x24(r11)
+  082A61294  814B0044             lwz r10,0x44(r11)
+  082A61298  552744EE             rlwinm r7,r9,0x8,0x13,0x17
+  082A6129C  A12B0052             lhz r9,0x52(r11)
+  082A612A0  7D475214             add r10,r7,r10
+  082A612A4  2B090000             cmplwi cr6,r9,0x0
+  082A612A8  7CEA4A14             add r7,r10,r9
+  082A612AC  90FC0000             stw r7,0x0(r28)
+  082A612B0  80CB0004             lwz r6,0x4(r11)
+  082A612B4  54CA1FFE             rlwinm r10,r6,0x3,0x1f,0x1f
+  082A612B8  38AA0001             addi r5,r10,0x1
+  082A612BC  7FAA2830             slw r10,r29,r5
+  082A612C0  419A0084             beq cr6,0x82a61344
+  082A612C4  21090100             subfic r8,r9,0x100
+  082A612C8  7F0A4040             cmplw cr6,r10,r8
+  082A612CC  40980020             bge cr6,0x82a612ec
+  082A612D0  80FE0008             lwz r7,0x8(r30)
+  082A612D4  7D2A4A14             add r9,r10,r9
+  082A612D8  7D485378             or r8,r10,r10
+  082A612DC  7CE33A14             add r7,r3,r7
+  082A612E0  39400000             li r10,0x0
+  082A612E4  B1270052             sth r9,0x52(r7)
+  082A612E8  4800005C             b 0x82a61344
+LAB_82a612ec:
+  082A612EC  813E0008             lwz r9,0x8(r30)
+  082A612F0  38E00000             li r7,0x0
+  082A612F4  7CC85050             subf r6,r8,r10
+  082A612F8  7CA34A14             add r5,r3,r9
+  082A612FC  B0E50052             sth r7,0x52(r5)
+  082A61300  808B0000             lwz r4,0x0(r11)
+  082A61304  812B0004             lwz r9,0x4(r11)
+  082A61308  80EB0024             lwz r7,0x24(r11)
+  082A6130C  54EA06FE             rlwinm r10,r7,0x0,0x1b,0x1f
+  082A61310  394A0001             addi r10,r10,0x1
+  082A61314  548556FE             rlwinm r5,r4,0xa,0x1b,0x1f
+  082A61318  7C855010             subfc r4,r5,r10
+  082A6131C  65248000             oris r4,r9,0x8000
+  082A61320  7D252910             subfe r9,r5,r5
+  082A61324  908B0004             stw r4,0x4(r11)
+  082A61328  7D2A5038             and r10,r9,r10
+  082A6132C  392A0000             addi r9,r10,0x0
+  082A61330  514706FE             rlwimi r7,r10,0x0,0x1b,0x1f
+  082A61334  20A90000             subfic r5,r9,0x0
+  082A61338  90EB0024             stw r7,0x24(r11)
+  082A6133C  7D442110             subfe r10,r4,r4
+  082A61340  7D4A3038             and r10,r10,r6
+LAB_82a61344:
+  082A61344  80CB0024             lwz r6,0x24(r11)
+  082A61348  5547C23E             rlwinm r7,r10,0x18,0x8,0x1f
+  082A6134C  808B0000             lwz r4,0x0(r11)
+  082A61350  555F063E             rlwinm r31,r10,0x0,0x18,0x1f
+  082A61354  54C906FE             rlwinm r9,r6,0x0,0x1b,0x1f
+  082A61358  54852EFE             rlwinm r5,r4,0x5,0x1b,0x1f
+  082A6135C  39400000             li r10,0x0
+  082A61360  7F054840             cmplw cr6,r5,r9
+  082A61364  4099000C             ble cr6,0x82a61370
+  082A61368  7D492850             subf r10,r9,r5
+  082A6136C  48000020             b 0x82a6138c
+LAB_82a61370:
+  082A61370  41980014             blt cr6,0x82a61384
+  082A61374  80AB0004             lwz r5,0x4(r11)
+  082A61378  54A50000             rlwinm r5,r5,0x0,0x0,0x0
+  082A6137C  2B050000             cmplwi cr6,r5,0x0
+  082A61380  409A000C             bne cr6,0x82a6138c
+LAB_82a61384:
+  082A61384  548A56FE             rlwinm r10,r4,0xa,0x1b,0x1f
+  082A61388  7D495050             subf r10,r9,r10
+LAB_82a6138c:
+  082A6138C  2B070000             cmplwi cr6,r7,0x0
+  082A61390  419A0044             beq cr6,0x82a613d4
+  082A61394  7F075040             cmplw cr6,r7,r10
+  082A61398  41980008             blt cr6,0x82a613a0
+  082A6139C  7D475378             or r7,r10,r10
+LAB_82a613a0:
+  082A613A0  7D293A14             add r9,r9,r7
+  082A613A4  83AB0004             lwz r29,0x4(r11)
+  082A613A8  548456FE             rlwinm r4,r4,0xa,0x1b,0x1f
+  082A613AC  54E5402E             rlwinm r5,r7,0x8,0x0,0x17
+  082A613B0  7C844810             subfc r4,r4,r9
+  082A613B4  67BD8000             oris r29,r29,0x8000
+  082A613B8  7C842110             subfe r4,r4,r4
+  082A613BC  7D054214             add r8,r5,r8
+  082A613C0  93AB0004             stw r29,0x4(r11)
+  082A613C4  7C894838             and r9,r4,r9
+  082A613C8  7D475050             subf r10,r7,r10
+  082A613CC  512606FE             rlwimi r6,r9,0x0,0x1b,0x1f
+  082A613D0  90CB0024             stw r6,0x24(r11)
+LAB_82a613d4:
+  082A613D4  2B1F0000             cmplwi cr6,r31,0x0
+  082A613D8  419A001C             beq cr6,0x82a613f4
+  082A613DC  2B0A0000             cmplwi cr6,r10,0x0
+  082A613E0  419A0014             beq cr6,0x82a613f4
+  082A613E4  815E0008             lwz r10,0x8(r30)
+  082A613E8  7D1F4214             add r8,r31,r8
+  082A613EC  7CE35214             add r7,r3,r10
+  082A613F0  B3E70052             sth r31,0x52(r7)
+LAB_82a613f4:
+  082A613F4  815E0008             lwz r10,0x8(r30)
+  082A613F8  812B0004             lwz r9,0x4(r11)
+  082A613FC  7D635214             add r11,r3,r10
+  082A61400  55291FFE             rlwinm r9,r9,0x3,0x1f,0x1f
+  082A61404  394B004C             addi r10,r11,0x4c
+  082A61408  38E90001             addi r7,r9,0x1
+  082A6140C  814B004C             lwz r10,0x4c(r11)
+  082A61410  7D1F3C30             srw r31,r8,r7
+  082A61414  7CCAFA14             add r6,r10,r31
+  082A61418  90CB004C             stw r6,0x4c(r11)
+  082A6141C  7DCE7378             or r14,r14,r14
+  082A61420  7FE3FB78             or r3,r31,r31
+  082A61424  38210080             addi r1,r1,0x80
+  082A61428  4802BC00             b 0x82a8d028
 
 ; 082A61430  XMAPlaybackFlushData  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xmahardwareabstraction/xmahal.cpp:1260)
   082A61430  7D8802A6             mfspr r12,LR
@@ -727,10 +1098,67 @@ LAB_82a615f4:
 ; 082A61618  XMAPlaybackSetLoop  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xmahardwareabstraction/xmahal.cpp:1394)
   082A61618  7D8802A6             mfspr r12,LR
   082A6161C  4802B9C1             bl 0x82a8cfdc
+  082A61620  9421FF90             stwu r1,-0x70(r1)
+  082A61624  7C7E1B78             or r30,r3,r3
+  082A61628  7C9F2378             or r31,r4,r4
+  082A6162C  7CBD2B78             or r29,r5,r5
+  082A61630  7DAD6B78             or r13,r13,r13
+  082A61634  57EB083C             rlwinm r11,r31,0x1,0x0,0x1e
+  082A61638  815E0008             lwz r10,0x8(r30)
+  082A6163C  893D000A             lbz r9,0xa(r29)
+  082A61640  7D7F5A14             add r11,r31,r11
+  082A61644  5528603E             rlwinm r8,r9,0xc,0x0,0x1f
+  082A61648  556B2834             rlwinm r11,r11,0x5,0x0,0x1a
+  082A6164C  7D6B5214             add r11,r11,r10
+  082A61650  80EB0000             lwz r7,0x0(r11)
+  082A61654  80CB0004             lwz r6,0x4(r11)
+  082A61658  54E50516             rlwinm r5,r7,0x0,0x14,0xb
+  082A6165C  808B000C             lwz r4,0xc(r11)
+  082A61660  806B0010             lwz r3,0x10(r11)
+  082A61664  7D0A2B78             or r10,r8,r5
+  082A61668  914B0000             stw r10,0x0(r11)
+  082A6166C  893D0008             lbz r9,0x8(r29)
+  082A61670  512664A6             rlwimi r6,r9,0xc,0x12,0x13
+  082A61674  7CC83378             or r8,r6,r6
+  082A61678  90CB0004             stw r6,0x4(r11)
+  082A6167C  88FD0009             lbz r7,0x9(r29)
+  082A61680  50E88B1C             rlwimi r8,r7,0x11,0xc,0xe
+  082A61684  910B0004             stw r8,0x4(r11)
+  082A61688  80DD0000             lwz r6,0x0(r29)
+  082A6168C  50C401BE             rlwimi r4,r6,0x0,0x6,0x1f
+  082A61690  908B000C             stw r4,0xc(r11)
+  082A61694  80BD0004             lwz r5,0x4(r29)
+  082A61698  5065000A             rlwimi r5,r3,0x0,0x0,0x5
+  082A6169C  90AB0010             stw r5,0x10(r11)
+  082A616A0  7DCE7378             or r14,r14,r14
+  082A616A4  38600000             li r3,0x0
+  082A616A8  38210070             addi r1,r1,0x70
+  082A616AC  4802B980             b 0x82a8d02c
 
 ; 082A616B0  XMAPlaybackSetDecodePosition  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xmahardwareabstraction/xmahal.cpp:1513)
   082A616B0  7D8802A6             mfspr r12,LR
   082A616B4  4802B925             bl 0x82a8cfd8
+  082A616B8  9421FF80             stwu r1,-0x80(r1)
+  082A616BC  7C7E1B78             or r30,r3,r3
+  082A616C0  7C9F2378             or r31,r4,r4
+  082A616C4  7CBD2B78             or r29,r5,r5
+  082A616C8  7CDC3378             or r28,r6,r6
+  082A616CC  7DAD6B78             or r13,r13,r13
+  082A616D0  57EB083C             rlwinm r11,r31,0x1,0x0,0x1e
+  082A616D4  815E0008             lwz r10,0x8(r30)
+  082A616D8  7D7F5A14             add r11,r31,r11
+  082A616DC  556B2834             rlwinm r11,r11,0x5,0x0,0x1a
+  082A616E0  7D6B5214             add r11,r11,r10
+  082A616E4  814B0008             lwz r10,0x8(r11)
+  082A616E8  812B0004             lwz r9,0x4(r11)
+  082A616EC  515D000A             rlwimi r29,r10,0x0,0x0,0x5
+  082A616F0  5389C14E             rlwimi r9,r28,0x18,0x5,0x7
+  082A616F4  93AB0008             stw r29,0x8(r11)
+  082A616F8  912B0004             stw r9,0x4(r11)
+  082A616FC  7DCE7378             or r14,r14,r14
+  082A61700  38600000             li r3,0x0
+  082A61704  38210080             addi r1,r1,0x80
+  082A61708  4802B920             b 0x82a8d028
 
 ; 082A61710  XMAPlaybackGetFrameOffsetFromPacketHeader  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xmahardwareabstraction/xmahal.cpp:1538)
   082A61710  7D8802A6             mfspr r12,LR

@@ -79,3 +79,33 @@ LAB_82c4bd88:
 ; 082C4BDA0  LFWaitForSingleObjectEx  (<external>/xenon/xdknov12/core/private/flash/corelibs/xmcore/winhelper.cpp:150)
   082C4BDA0  7D8802A6             mfspr r12,LR
   082C4BDA4  48032789             bl 0x82c7e52c
+  082C4BDA8  9421FF90             stwu r1,-0x70(r1)
+  082C4BDAC  7C7E1B78             or r30,r3,r3
+  082C4BDB0  7C9F2378             or r31,r4,r4
+  082C4BDB4  7CBD2B78             or r29,r5,r5
+  082C4BDB8  7DAD6B78             or r13,r13,r13
+  082C4BDBC  2B1F0000             cmplwi cr6,r31,0x0
+  082C4BDC0  409A0014             bne cr6,0x82c4bdd4
+  082C4BDC4  7DCE7378             or r14,r14,r14
+  082C4BDC8  38600102             li r3,0x102
+  082C4BDCC  38210070             addi r1,r1,0x70
+  082C4BDD0  480327AC             b 0x82c7e57c
+LAB_82c4bdd4:
+  082C4BDD4  7FA5EB78             or r5,r29,r29
+  082C4BDD8  7FE4FB78             or r4,r31,r31
+  082C4BDDC  7FC3F378             or r3,r30,r30
+  082C4BDE0  4BF96B91             bl 0x82be2970
+  082C4BDE4  2F030000             cmpwi cr6,r3,0x0
+  082C4BDE8  41990018             bgt cr6,0x82c4be00
+  082C4BDEC  7C7F1B78             or r31,r3,r3
+  082C4BDF0  7DCE7378             or r14,r14,r14
+  082C4BDF4  7FE3FB78             or r3,r31,r31
+  082C4BDF8  38210070             addi r1,r1,0x70
+  082C4BDFC  48032780             b 0x82c7e57c
+LAB_82c4be00:
+  082C4BE00  546B043E             rlwinm r11,r3,0x0,0x10,0x1f
+  082C4BE04  657F8007             oris r31,r11,0x8007
+  082C4BE08  7DCE7378             or r14,r14,r14
+  082C4BE0C  7FE3FB78             or r3,r31,r31
+  082C4BE10  38210070             addi r1,r1,0x70
+  082C4BE14  48032768             b 0x82c7e57c

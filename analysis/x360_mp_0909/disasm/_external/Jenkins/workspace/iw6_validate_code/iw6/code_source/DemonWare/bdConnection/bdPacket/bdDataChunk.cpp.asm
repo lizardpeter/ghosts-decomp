@@ -28,6 +28,110 @@
 ; 082CA24D8  bdDataChunk::bdDataChunk  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdPacket/bdDataChunk.cpp:26)
   082CA24D8  7D8802A6             mfspr r12,LR
   082CA24DC  4BFDC045             bl 0x82c7e520
+  082CA24E0  3BE1FF70             subi r31,r1,0x90
+  082CA24E4  9421FF70             stwu r1,-0x90(r1)
+  082CA24E8  3B600000             li r27,0x0
+  082CA24EC  907F00A4             stw r3,0xa4(r31)
+  082CA24F0  7C7D1B78             or r29,r3,r3
+  082CA24F4  909F00AC             stw r4,0xac(r31)
+  082CA24F8  7C9A2378             or r26,r4,r4
+  082CA24FC  937F0050             stw r27,0x50(r31)
+  082CA2500  7CBC2B78             or r28,r5,r5
+  082CA2504  38800002             li r4,0x2
+  082CA2508  48004629             bl 0x82ca6b30
+  082CA250C  3D60822C             lis r11,-0x7dd4
+  082CA2510  3BDD0010             addi r30,r29,0x10
+  082CA2514  396BF9E8             subi r11,r11,0x618
+  082CA2518  93DF0050             stw r30,0x50(r31)
+  082CA251C  917D0000             stw r11,0x0(r29)
+  082CA2520  817A0000             lwz r11,0x0(r26)
+  082CA2524  2B0B0000             cmplwi cr6,r11,0x0
+  082CA2528  917D0010             stw r11,0x10(r29)
+  082CA252C  419A0028             beq cr6,0x82ca2554
+  082CA2530  917F0050             stw r11,0x50(r31)
+  082CA2534  396B0004             addi r11,r11,0x4
+LAB_82ca2538:
+  082CA2538  7D2000A6             mfmsr r9
+  082CA253C  7DA10164             mtmsrd r13,1
+  082CA2540  7D405828             lwarx r10,0,r11
+  082CA2544  394A0001             addi r10,r10,0x1
+  082CA2548  7D40592D             stwcx. r10,0,r11
+  082CA254C  7D210164             mtmsrd r9,1
+  082CA2550  4082FFE8             bne 0x82ca2538
+LAB_82ca2554:
+  082CA2554  807E0000             lwz r3,0x0(r30)
+  082CA2558  39400000             li r10,0x0
+  082CA255C  9B9D0014             stb r28,0x14(r29)
+  082CA2560  2B030000             cmplwi cr6,r3,0x0
+  082CA2564  B15D0016             sth r10,0x16(r29)
+  082CA2568  419A00DC             beq cr6,0x82ca2644
+  082CA256C  907F0050             stw r3,0x50(r31)
+  082CA2570  48000D19             bl 0x82ca3288
+  082CA2574  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082CA2578  41820030             beq 0x82ca25a8
+  082CA257C  387F0050             addi r3,r31,0x50
+  082CA2580  809E0000             lwz r4,0x0(r30)
+  082CA2584  48000C3D             bl 0x82ca31c0
+  082CA2588  81630000             lwz r11,0x0(r3)
+  082CA258C  3B600001             li r27,0x1
+  082CA2590  816B0018             lwz r11,0x18(r11)
+  082CA2594  2B0B0000             cmplwi cr6,r11,0x0
+  082CA2598  419A0010             beq cr6,0x82ca25a8
+  082CA259C  356BFFFF             subic. r11,r11,0x1
+  082CA25A0  39600001             li r11,0x1
+  082CA25A4  40820008             bne 0x82ca25ac
+LAB_82ca25a8:
+  082CA25A8  39600000             li r11,0x0
+LAB_82ca25ac:
+  082CA25AC  576A07FF             rlwinm. r10,r27,0x0,0x1f,0x1f
+  082CA25B0  557C063E             rlwinm r28,r11,0x0,0x18,0x1f
+  082CA25B4  41820010             beq 0x82ca25c4
+  082CA25B8  387F0050             addi r3,r31,0x50
+  082CA25BC  577B003C             rlwinm r27,r27,0x0,0x0,0x1e
+  082CA25C0  4BFB0C01             bl 0x82c531c0
+LAB_82ca25c4:
+  082CA25C4  578B063F             rlwinm. r11,r28,0x0,0x18,0x1f
+  082CA25C8  41820010             beq 0x82ca25d8
+  082CA25CC  897D0014             lbz r11,0x14(r29)
+  082CA25D0  616B0002             ori r11,r11,0x2
+  082CA25D4  997D0014             stb r11,0x14(r29)
+LAB_82ca25d8:
+  082CA25D8  807E0000             lwz r3,0x0(r30)
+  082CA25DC  48000CF5             bl 0x82ca32d0
+  082CA25E0  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082CA25E4  41820034             beq 0x82ca2618
+  082CA25E8  387F0050             addi r3,r31,0x50
+  082CA25EC  809E0000             lwz r4,0x0(r30)
+  082CA25F0  48000CA9             bl 0x82ca3298
+  082CA25F4  81630000             lwz r11,0x0(r3)
+  082CA25F8  637B0002             ori r27,r27,0x2
+  082CA25FC  814B000C             lwz r10,0xc(r11)
+  082CA2600  812B0010             lwz r9,0x10(r11)
+  082CA2604  816B0008             lwz r11,0x8(r11)
+  082CA2608  7D495050             subf r10,r9,r10
+  082CA260C  7D6A5A15             add. r11,r10,r11
+  082CA2610  39600001             li r11,0x1
+  082CA2614  40820008             bne 0x82ca261c
+LAB_82ca2618:
+  082CA2618  39600000             li r11,0x0
+LAB_82ca261c:
+  082CA261C  576A07BD             rlwinm. r10,r27,0x0,0x1e,0x1e
+  082CA2620  557E063E             rlwinm r30,r11,0x0,0x18,0x1f
+  082CA2624  4182000C             beq 0x82ca2630
+  082CA2628  387F0050             addi r3,r31,0x50
+  082CA262C  4B6AE50D             bl 0x82350b38
+LAB_82ca2630:
+  082CA2630  57CB063F             rlwinm. r11,r30,0x0,0x18,0x1f
+  082CA2634  41820010             beq 0x82ca2644
+  082CA2638  897D0014             lbz r11,0x14(r29)
+  082CA263C  616B0004             ori r11,r11,0x4
+  082CA2640  997D0014             stb r11,0x14(r29)
+LAB_82ca2644:
+  082CA2644  7F43D378             or r3,r26,r26
+  082CA2648  4BFF8B79             bl 0x82c9b1c0
+  082CA264C  7FA3EB78             or r3,r29,r29
+  082CA2650  383F0090             addi r1,r31,0x90
+  082CA2654  4BFDBF1C             b 0x82c7e570
 
 ; 082CA26E0  bdDataChunk::~bdDataChunk  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdPacket/bdDataChunk.cpp:46)
   082CA26E0  7D8802A6             mfspr r12,LR
@@ -135,6 +239,57 @@ LAB_82ca2468:
 ; 082CA27A0  bdDataChunk::serializeUnencrypted  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdPacket/bdDataChunk.cpp:72)
   082CA27A0  7D8802A6             mfspr r12,LR
   082CA27A4  4BFDBD81             bl 0x82c7e524
+  082CA27A8  3BE1FF70             subi r31,r1,0x90
+  082CA27AC  9421FF70             stwu r1,-0x90(r1)
+  082CA27B0  89630014             lbz r11,0x14(r3)
+  082CA27B4  7C7E1B78             or r30,r3,r3
+  082CA27B8  7C9D2378             or r29,r4,r4
+  082CA27BC  7CBC2B78             or r28,r5,r5
+  082CA27C0  3B600000             li r27,0x0
+  082CA27C4  556B077B             rlwinm. r11,r11,0x0,0x1d,0x1d
+  082CA27C8  41820094             beq 0x82ca285c
+  082CA27CC  80630010             lwz r3,0x10(r3)
+  082CA27D0  48000B01             bl 0x82ca32d0
+  082CA27D4  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082CA27D8  40820030             bne 0x82ca2808
+  082CA27DC  3CA0822C             lis r5,-0x7dd4
+  082CA27E0  3D60822C             lis r11,-0x7dd4
+  082CA27E4  3D40822C             lis r10,-0x7dd4
+  082CA27E8  3D208200             lis r9,-0x7e00
+  082CA27EC  3865FB00             subi r3,r5,0x500
+  082CA27F0  390BFAC4             subi r8,r11,0x53c
+  082CA27F4  38EAFAA0             subi r7,r10,0x560
+  082CA27F8  38C91044             addi r6,r9,0x1044
+  082CA27FC  38A00000             li r5,0x0
+  082CA2800  3880004C             li r4,0x4c
+  082CA2804  4BC4B35D             bl 0x828edb60
+LAB_82ca2808:
+  082CA2808  387F0054             addi r3,r31,0x54
+  082CA280C  809E0010             lwz r4,0x10(r30)
+  082CA2810  48000A89             bl 0x82ca3298
+  082CA2814  807F0054             lwz r3,0x54(r31)
+  082CA2818  2B030000             cmplwi cr6,r3,0x0
+  082CA281C  419A0038             beq cr6,0x82ca2854
+  082CA2820  83C3000C             lwz r30,0xc(r3)
+  082CA2824  4BFAA95D             bl 0x82c4d180
+  082CA2828  937F0050             stw r27,0x50(r31)
+  082CA282C  7C681B78             or r8,r3,r3
+  082CA2830  7FC7F378             or r7,r30,r30
+  082CA2834  38DF0050             addi r6,r31,0x50
+  082CA2838  38A00000             li r5,0x0
+  082CA283C  7F84E378             or r4,r28,r28
+  082CA2840  7FA3EB78             or r3,r29,r29
+  082CA2844  4BFAC70D             bl 0x82c4ef50
+  082CA2848  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082CA284C  41820008             beq 0x82ca2854
+  082CA2850  837F0050             lwz r27,0x50(r31)
+LAB_82ca2854:
+  082CA2854  387F0054             addi r3,r31,0x54
+  082CA2858  4B6AE2E1             bl 0x82350b38
+LAB_82ca285c:
+  082CA285C  7F63DB78             or r3,r27,r27
+  082CA2860  383F0090             addi r1,r31,0x90
+  082CA2864  4BFDBD10             b 0x82c7e574
 
 ; 082CA2890  bdDataChunk::getSerializedSize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdPacket/bdDataChunk.cpp:98)
   082CA2890  7D8802A6             mfspr r12,LR

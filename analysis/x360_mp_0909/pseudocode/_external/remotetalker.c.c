@@ -2,11 +2,28 @@
 
 // 082BEF318  RTpFindProcMode  (<external>/xenon/xdknov12/core/private/xdk/xtl/xhv2/remotetalker.c:34)
 
-void RTpFindProcMode(void)
+undefined4 RTpFindProcMode(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar2;
+  ulonglong uVar1;
+  undefined4 *puVar3;
+  uint uVar4;
+  
+  iVar2 = FUN_82c7e528();
+  uVar4 = 0;
+  if (*(int *)(iVar2 + 0x14) != 0) {
+    puVar3 = (undefined4 *)(iVar2 + 0xc);
+    do {
+      uVar1 = (**(code **)(*(int *)*puVar3 + 0x18))();
+      if ((param_2 & 0xffffffff) == (uVar1 & 0xffffffff)) {
+        return *(undefined4 *)((uVar4 + 3) * 4 + iVar2);
+      }
+      uVar4 = uVar4 + 1;
+      puVar3 = puVar3 + 1;
+    } while (uVar4 < *(uint *)(iVar2 + 0x14));
+  }
+  return 0;
 }
 
 
@@ -130,11 +147,116 @@ longlong RTpInitXAudio2(undefined8 param_1,undefined8 param_2,undefined8 param_3
 
 // 082BEF6A8  RemoteTalkerSetOutputVolumes  (<external>/xenon/xdknov12/core/private/xdk/xtl/xhv2/remotetalker.c:268)
 
-void RemoteTalkerSetOutputVolumes(void)
+undefined8 RemoteTalkerSetOutputVolumes(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e508();
+  int iVar1;
+  bool bVar2;
+  bool bVar3;
+  bool bVar4;
+  bool bVar5;
+  int iVar7;
+  undefined8 uVar6;
+  int iVar8;
+  uint uVar9;
+  double dVar10;
+  double dVar11;
+  int aiStack_f4 [4];
+  float afStack_e4 [13];
+  int local_b0 [4];
+  undefined4 local_a0;
+  undefined4 local_9c;
+  undefined4 local_98;
+  undefined4 local_94;
+  undefined4 local_90 [2];
+  undefined4 local_88;
+  undefined4 local_84;
+  
+  iVar7 = FUN_82c7e508();
+  dVar10 = 0.0;
+  uVar6 = 0;
+  local_90[0] = 0;
+  local_88 = 0;
+  bVar5 = false;
+  local_84 = 0;
+  bVar2 = false;
+  if (*(int *)(iVar7 + 0x4c) == 0) {
+    iVar8 = *(int *)(iVar7 + 0x44);
+    local_a0 = 1;
+    bVar3 = true;
+    local_9c = 1;
+    uVar9 = 0x54;
+    local_98 = 1;
+    local_94 = 1;
+    do {
+      iVar1 = *(int *)(uVar9 + *(int *)(iVar7 + 8));
+      if (iVar1 != 0) {
+        if (0xffff < *(uint *)(iVar7 + -0x30 + uVar9)) {
+          bVar5 = true;
+        }
+        if ((*(uint *)(iVar1 + 0xd4) & 0xf0000) == 0) {
+          bVar2 = true;
+LAB_82bef7bc:
+          *(undefined4 *)((int)aiStack_f4 + uVar9) = 0;
+        }
+        else if (((*(uint *)(iVar1 + 0xd4) & 0xf0000) == 0x10000) ||
+                ((iVar8 != 0 && (*(int *)(iVar1 + 4) == 0)))) {
+          local_b0[0] = 0;
+          XamUserAreUsersFriends(**(undefined4 **)(uVar9 + *(int *)(iVar7 + 8)),iVar7,1,local_b0,0);
+          if (local_b0[0] == 0) {
+            bVar3 = false;
+            goto LAB_82bef7bc;
+          }
+        }
+      }
+      uVar9 = uVar9 + 4;
+    } while (uVar9 < 100);
+    uVar9 = 0x54;
+    dVar11 = 1.0;
+    do {
+      iVar8 = *(int *)(uVar9 + *(int *)(iVar7 + 8));
+      if (((iVar8 == 0) || (*(int *)(iVar8 + 4) != 0)) ||
+         (bVar4 = true, *(int *)(iVar8 + 0xcc) == 0)) {
+        bVar4 = false;
+      }
+      if (bVar2) {
+        iVar8 = *(int *)(uVar9 + *(int *)(iVar7 + 8));
+        *(uint *)(iVar8 + 0xd4) = *(uint *)(iVar8 + 0xd4) & 0xfffffffd;
+        XHVEngineSetLocalTalkerOutput
+                  (*(int *)(iVar7 + 8),*(undefined4 *)(uVar9 + *(int *)(iVar7 + 8)));
+      }
+      if (!bVar3) {
+        iVar8 = *(int *)(uVar9 + *(int *)(iVar7 + 8));
+        if (((iVar8 != 0) && (*(int *)(iVar8 + 4) == 0)) &&
+           (((*(uint *)(iVar8 + 0xd4) & 2) != 0 ||
+            ((iVar8 = LocalTalkerDeviceType(), iVar8 == 0x70000000 || (!bVar4)))))) {
+          *(undefined4 *)((int)aiStack_f4 + uVar9) = 0;
+        }
+      }
+      iVar8 = XamVoiceIsActiveProcess();
+      if (iVar8 != 0) {
+        if (((*(int *)((int)aiStack_f4 + uVar9) != 0) &&
+            (*(uint *)(uVar9 + iVar7 + -0x30) < 0x10000)) &&
+           ((iVar8 = *(int *)(uVar9 + *(int *)(iVar7 + 8)), iVar8 == 0 || (*(int *)(iVar8 + 4) == 0)
+            ))) {
+          *(float *)((int)afStack_e4 + uVar9) = (float)dVar11;
+        }
+        if (bVar5) {
+          iVar8 = *(int *)(uVar9 + *(int *)(iVar7 + 8));
+          if (iVar8 != 0) {
+            if ((((*(uint *)(iVar8 + 0xd4) & 2) != 0) ||
+                (iVar8 = LocalTalkerDeviceType(), iVar8 == 0x70000000)) || (!bVar4)) {
+              *(float *)((int)afStack_e4 + uVar9) = (float)dVar10;
+            }
+          }
+        }
+      }
+      uVar9 = uVar9 + 4;
+    } while (uVar9 < 100);
+    uVar6 = (**(code **)(**(int **)(iVar7 + 0x48) + 0x40))
+                      (*(int **)(iVar7 + 0x48),*(undefined4 *)(iVar7 + 0x50),1,4,local_90,0);
+  }
+  return uVar6;
 }
 
 
@@ -257,68 +379,260 @@ LAB_82bf02a0:
 void RemoteTalkerDestroy(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  uint uVar2;
+  undefined4 *puVar3;
+  undefined4 local_40 [2];
+  undefined4 local_38;
+  undefined4 *local_34;
+  
+  iVar1 = FUN_82c7e528();
+  local_34 = local_40;
+  local_40[0] = 0;
+  local_38 = 1;
+  if (iVar1 != 0) {
+    uVar2 = 0;
+    if (*(int *)(iVar1 + 0x20) != 0) {
+      puVar3 = (undefined4 *)(iVar1 + 0x14);
+      do {
+        CodecDestroy(puVar3[1]);
+        uVar2 = uVar2 + 1;
+        puVar3 = puVar3 + 1;
+        *puVar3 = 0;
+      } while (uVar2 < *(uint *)(iVar1 + 0x20));
+    }
+    uVar2 = 0;
+    if (*(int *)(iVar1 + 0x14) != 0) {
+      puVar3 = (undefined4 *)(iVar1 + 8);
+      do {
+        (**(code **)(*(int *)puVar3[1] + 4))();
+        uVar2 = uVar2 + 1;
+        puVar3 = puVar3 + 1;
+        *puVar3 = 0;
+      } while (uVar2 < *(uint *)(iVar1 + 0x14));
+    }
+    if (*(int *)(iVar1 + 0x4c) != 0) {
+      if (*(int **)(iVar1 + 0x48) != (int *)0x0) {
+        (**(code **)(**(int **)(iVar1 + 0x48) + 0x30))(0);
+        (**(code **)(**(int **)(iVar1 + 0x48) + 8))(*(int **)(iVar1 + 0x48),0);
+        (**(code **)(**(int **)(iVar1 + 0x48) + 4))(*(int **)(iVar1 + 0x48),&local_38);
+      }
+      *(undefined4 *)(iVar1 + 0x4c) = 0;
+    }
+    if (*(int **)(iVar1 + 0x48) != (int *)0x0) {
+      (**(code **)(**(int **)(iVar1 + 0x48) + 0x48))();
+      *(undefined4 *)(iVar1 + 0x48) = 0;
+    }
+    if (*(int **)(iVar1 + 0x50) != (int *)0x0) {
+      (**(code **)(**(int **)(iVar1 + 0x50) + 0x48))();
+      *(undefined4 *)(iVar1 + 0x50) = 0;
+    }
+    XMemFree(iVar1,0x618a8010);
+  }
+  return;
 }
 
 
 // 082BEFAC8  RemoteTalkerProcess  (<external>/xenon/xdknov12/core/private/xdk/xtl/xhv2/remotetalker.c:724)
 
-void RemoteTalkerProcess(void)
+undefined8 RemoteTalkerProcess(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined8 *puVar1;
+  uint uVar2;
+  undefined8 *puVar3;
+  undefined4 *puVar4;
+  undefined4 local_30;
+  undefined4 local_2c [11];
+  
+  puVar1 = (undefined8 *)FUN_82c7e52c();
+  uVar2 = 0;
+  if (*(int *)(puVar1 + 4) != 0) {
+    puVar4 = (undefined4 *)((int)puVar1 + 0x14);
+    do {
+      XHVEngineGetRemoteCodecWork
+                (*(undefined4 *)(puVar1 + 1),*puVar1,*(undefined4 *)(puVar4[1] + 0x18),local_2c,
+                 &local_30);
+      puVar4 = puVar4 + 1;
+      CodecProcess(*puVar4,local_2c[0],local_30);
+      uVar2 = uVar2 + 1;
+    } while (uVar2 < *(uint *)(puVar1 + 4));
+  }
+  uVar2 = 0;
+  if (*(int *)((int)puVar1 + 0x14) != 0) {
+    puVar3 = puVar1 + 1;
+    do {
+      puVar3 = (undefined8 *)((int)puVar3 + 4);
+      (**(code **)(**(int **)puVar3 + 0x10))();
+      uVar2 = uVar2 + 1;
+    } while (uVar2 < *(uint *)((int)puVar1 + 0x14));
+  }
+  return 0;
 }
 
 
 // 082BEFB70  RemoteTalkerStartModes  (<external>/xenon/xdknov12/core/private/xdk/xtl/xhv2/remotetalker.c:790)
 
-void RemoteTalkerStartModes(void)
+longlong RemoteTalkerStartModes(undefined8 param_1,longlong param_2,uint param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  undefined8 uVar1;
+  int *piVar2;
+  longlong lVar3;
+  uint uVar4;
+  
+  uVar1 = FUN_82c7e524();
+  uVar4 = 0;
+  lVar3 = -0x7ff8ffa9;
+  if (param_3 != 0) {
+    do {
+      piVar2 = (int *)RTpFindProcMode(uVar1,*(undefined4 *)param_2);
+      if (piVar2 == (int *)0x0) {
+        return lVar3;
+      }
+      lVar3 = (**(code **)(*piVar2 + 8))();
+      if (lVar3 < 0) {
+        return lVar3;
+      }
+      uVar4 = uVar4 + 1;
+      param_2 = param_2 + 4;
+    } while (uVar4 < param_3);
+  }
+  return lVar3;
 }
 
 
 // 082BEFBE8  RemoteTalkerStopModes  (<external>/xenon/xdknov12/core/private/xdk/xtl/xhv2/remotetalker.c:847)
 
-void RemoteTalkerStopModes(void)
+longlong RemoteTalkerStopModes(undefined8 param_1,longlong param_2,uint param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  undefined8 uVar1;
+  int *piVar2;
+  longlong lVar3;
+  uint uVar4;
+  
+  uVar1 = FUN_82c7e524();
+  uVar4 = 0;
+  lVar3 = -0x7ff8ffa9;
+  if (param_3 != 0) {
+    do {
+      piVar2 = (int *)RTpFindProcMode(uVar1,*(undefined4 *)param_2);
+      if (piVar2 == (int *)0x0) {
+        return lVar3;
+      }
+      lVar3 = (**(code **)(*piVar2 + 0xc))();
+      if (lVar3 < 0) {
+        return lVar3;
+      }
+      uVar4 = uVar4 + 1;
+      param_2 = param_2 + 4;
+    } while (uVar4 < param_3);
+  }
+  return lVar3;
 }
 
 
 // 082BEFC60  RemoteTalkerRegister  (<external>/xenon/xdknov12/core/private/xdk/xtl/xhv2/remotetalker.c:913)
 
-void RemoteTalkerRegister(void)
+void RemoteTalkerRegister
+               (undefined8 param_1,undefined8 param_2,ulonglong param_3,ulonglong param_4,
+               undefined8 param_5,undefined1 param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  undefined8 *puVar1;
+  int iVar2;
+  
+  puVar1 = (undefined8 *)FUN_82c7e520();
+  XMemSet((int)puVar1 + 0x24,0,0x10);
+  *puVar1 = param_2;
+  *(undefined1 *)(puVar1 + 8) = param_6;
+  if (((param_3 & 0xffffffff) == 0) && ((param_4 & 0xffffffff) == 0)) {
+    iVar2 = RemoteTalkerSetOutputVoice(puVar1,param_5);
+    if (iVar2 == 1) {
+      iVar2 = RemoteTalkerSetOutputVolumes(puVar1);
+    }
+  }
+  else {
+    iVar2 = RTpInitXAudio2(puVar1,param_3,param_4,param_5);
+    if (iVar2 < 0) {
+      return;
+    }
+  }
+  if (-1 < iVar2) {
+    (**(code **)(**(int **)(puVar1 + 9) + 0x30))(0x3ff0000000000000);
+  }
+  *(undefined4 *)(*(int *)(puVar1 + 1) + 0x118) = 1;
+  return;
 }
 
 
 // 082BEFD28  RemoteTalkerUnregister  (<external>/xenon/xdknov12/core/private/xdk/xtl/xhv2/remotetalker.c:996)
 
-void RemoteTalkerUnregister(void)
+longlong RemoteTalkerUnregister(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  int iVar1;
+  longlong lVar2;
+  undefined4 *puVar3;
+  uint uVar4;
+  undefined4 local_50 [2];
+  undefined4 local_48;
+  undefined4 *local_44;
+  
+  iVar1 = FUN_82c7e520();
+  local_44 = local_50;
+  local_50[0] = 0;
+  local_48 = 1;
+  lVar2 = 0;
+  XMemSet(iVar1,0,8);
+  uVar4 = 0;
+  if (*(int *)(iVar1 + 0x14) != 0) {
+    puVar3 = (undefined4 *)(iVar1 + 8);
+    do {
+      puVar3 = puVar3 + 1;
+      (**(code **)(*(int *)*puVar3 + 0xc))();
+      uVar4 = uVar4 + 1;
+    } while (uVar4 < *(uint *)(iVar1 + 0x14));
+  }
+  if (*(int *)(iVar1 + 0x4c) != 0) {
+    if (*(int **)(iVar1 + 0x48) != (int *)0x0) {
+      lVar2 = (**(code **)(**(int **)(iVar1 + 0x48) + 0x30))(0);
+      if ((-1 < lVar2) &&
+         (lVar2 = (**(code **)(**(int **)(iVar1 + 0x48) + 8))(*(int **)(iVar1 + 0x48),0), -1 < lVar2
+         )) {
+        lVar2 = (**(code **)(**(int **)(iVar1 + 0x48) + 4))(*(int **)(iVar1 + 0x48),&local_48);
+      }
+    }
+    *(undefined4 *)(iVar1 + 0x4c) = 0;
+  }
+  *(undefined4 *)(*(int *)(iVar1 + 8) + 0x118) = 1;
+  return lVar2;
 }
 
 
 // 082BEFE38  RemoteTalkerSubmitChatData  (<external>/xenon/xdknov12/core/private/xdk/xtl/xhv2/remotetalker.c:1063)
 
-void RemoteTalkerSubmitChatData(void)
+undefined8 RemoteTalkerSubmitChatData(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  uint uVar1;
+  int iVar3;
+  longlong lVar2;
+  undefined8 uVar4;
+  
+  iVar3 = FUN_82c7e524();
+  uVar4 = 0xffffffff80004005;
+  lVar2 = RTpFindProcMode(iVar3,VoiceChatCreateWrapper);
+  if (lVar2 != 0) {
+    uVar1 = *(ushort *)param_2 & 1;
+    if (*(uint *)(iVar3 + 0x44) != uVar1) {
+      *(uint *)(iVar3 + 0x44) = uVar1;
+      RemoteTalkerSetOutputVolumes(iVar3);
+    }
+    uVar4 = VoiceChatSubmitPackets(lVar2,param_2,param_3);
+  }
+  return uVar4;
 }
 
 
@@ -420,20 +734,86 @@ void RemoteTalkerSetEffectParam
 
 // 082BEFED8  RemoteTalkerIsTalking  (<external>/xenon/xdknov12/core/private/xdk/xtl/xhv2/remotetalker.c:1316)
 
-void RemoteTalkerIsTalking(void)
+undefined4 RemoteTalkerIsTalking(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  int iVar2;
+  DWORD DVar3;
+  undefined4 *puVar4;
+  uint uVar5;
+  
+  iVar1 = FUN_82c7e528();
+  uVar5 = 0;
+  *(undefined4 *)(iVar1 + 0x34) = 0;
+  if (*(int *)(iVar1 + 0x14) != 0) {
+    puVar4 = (undefined4 *)(iVar1 + 0xc);
+    do {
+      iVar2 = (**(code **)(*(int *)*puVar4 + 0x24))();
+      if (iVar2 == 1) {
+        *(undefined4 *)(iVar1 + 0x34) = 1;
+      }
+      uVar5 = uVar5 + 1;
+      puVar4 = puVar4 + 1;
+    } while (uVar5 < *(uint *)(iVar1 + 0x14));
+  }
+  if (*(int *)(iVar1 + 0x34) == 0) {
+    if (0 < *(int *)(iVar1 + 0x38)) {
+      if (*(int *)(iVar1 + 0x3c) != 0) {
+        DVar3 = GetTickCount();
+        *(DWORD *)(iVar1 + 0x38) = (*(int *)(iVar1 + 0x3c) - DVar3) + *(int *)(iVar1 + 0x38);
+      }
+      *(undefined4 *)(iVar1 + 0x34) = 1;
+    }
+  }
+  else {
+    *(undefined4 *)(iVar1 + 0x38) = 200;
+  }
+  DVar3 = GetTickCount();
+  *(DWORD *)(iVar1 + 0x3c) = DVar3;
+  return *(undefined4 *)(iVar1 + 0x34);
 }
 
 
 // 082BEFF98  RemoteTalkerCodecWork  (<external>/xenon/xdknov12/core/private/xdk/xtl/xhv2/remotetalker.c:1373)
 
-void RemoteTalkerCodecWork(void)
+void RemoteTalkerCodecWork(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  undefined4 uVar4;
+  uint uVar5;
+  int *piVar6;
+  uint uVar7;
+  int *piVar8;
+  
+  iVar3 = FUN_82c7e524();
+  XMemSet(param_2,0,0xc);
+  uVar7 = 0;
+  if (*(int *)(iVar3 + 0x20) != 0) {
+    piVar8 = (int *)(iVar3 + 0x18);
+    do {
+      iVar1 = *piVar8;
+      uVar5 = 0;
+      piVar6 = (int *)(iVar1 + 0x10);
+      iVar2 = *(int *)(*(int *)(iVar1 + 0x18) + 0xc);
+      do {
+        if ((piVar6[-2] != 0) && (*piVar6 == 1)) {
+          uVar4 = PacketQueueLength((ulonglong)*(uint *)(iVar1 + 4) + 8);
+          goto LAB_82bf0010;
+        }
+        uVar5 = uVar5 + 1;
+        piVar6 = piVar6 + 1;
+      } while (uVar5 < 2);
+      uVar4 = 0;
+LAB_82bf0010:
+      uVar7 = uVar7 + 1;
+      piVar8 = piVar8 + 1;
+      *(undefined4 *)(iVar2 * 4 + (int)param_2) = uVar4;
+    } while (uVar7 < *(uint *)(iVar3 + 0x20));
+  }
+  return;
 }
 

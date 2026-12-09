@@ -76,11 +76,52 @@ undefined8 CConformanceList__ReleaseConformanceInfo(int param_1,uint param_2)
 
 // 082A04890  CConformanceList::GetConformingScopeAndValue  (<external>/xenon/xdknov12/core/private/flash/xam/online/common/marshsup.cpp:106)
 
-void CConformanceList__GetConformingScopeAndValue(void)
+undefined8
+CConformanceList__GetConformingScopeAndValue
+          (undefined8 param_1,ulonglong param_2,undefined8 param_3,undefined8 param_4,
+          undefined4 *param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  int iVar2;
+  undefined8 uVar1;
+  byte *pbVar3;
+  uint *puVar4;
+  int local_40;
+  uint local_3c [15];
+  
+  iVar2 = FUN_82a8cfd4();
+  uVar1 = CSchemaAccess__GetConformingInfo(param_3,param_4);
+  if (-1 < (int)uVar1) {
+    pbVar3 = (byte *)param_4;
+    if ((*pbVar3 & 0x3f) != 0x3f) {
+      if ((*pbVar3 & 0x80) != 0) {
+        uVar1 = CBaseEndianBuffer__GetWord(param_3,&local_40);
+        if ((int)uVar1 < 0) {
+          return uVar1;
+        }
+        uVar1 = CSchemaData__LookupConstantFromTable
+                          (*(undefined4 *)((int)param_3 + 0x14),local_40._0_2_,local_3c);
+        if ((int)uVar1 < 0) {
+          return uVar1;
+        }
+        if ((0x3f < (*pbVar3 & 0x3f)) || (3 < (param_2 & 3))) {
+          return 0xffffffff80070057;
+        }
+        puVar4 = (uint *)((*pbVar3 & 0x3f) * 0x10 + iVar2);
+        if ((*puVar4 & 0x40000000) != 0) {
+          return 0xffffffff80004005;
+        }
+        puVar4[1] = 0;
+        *puVar4 = (uint)(param_2 & 3) | 0x80000000;
+        *(ulonglong *)(puVar4 + 2) = (ulonglong)local_3c[0];
+      }
+      uVar1 = CConformanceList__AcquireConformanceInfo(iVar2,*pbVar3 & 0x3f,&local_40);
+      if (-1 < (int)uVar1) {
+        *param_5 = (int)*(undefined8 *)(local_40 + 8);
+      }
+    }
+  }
+  return uVar1;
 }
 
 

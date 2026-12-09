@@ -14,11 +14,31 @@ void TRACK_rb_debug(void)
 
 // 082AE4588  RB_AddDebugLine  (gfx_d3d/rb_debug.cpp:36)
 
-void RB_AddDebugLine(void)
+longlong RB_AddDebugLine(undefined8 param_1,undefined4 *param_2,undefined4 param_3,ulonglong param_4
+                        ,ulonglong param_5,int param_6,undefined8 param_7)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  undefined4 *puVar2;
+  undefined4 *puVar3;
+  
+  puVar3 = (undefined4 *)FUN_82c7e528();
+  iVar1 = (int)param_5;
+  if (param_6 < iVar1 + 2) {
+    RB_DrawLines3D((longlong)(iVar1 >> 1) + (ulonglong)(iVar1 < 0 && (param_5 & 1) != 0),1,param_7,
+                   param_4 & 0xff);
+    param_5 = 0;
+  }
+  puVar2 = (undefined4 *)((int)param_5 * 0x10 + (int)param_7);
+  puVar2[3] = param_3;
+  puVar2[7] = param_3;
+  *puVar2 = *puVar3;
+  puVar2[1] = puVar3[1];
+  puVar2[2] = puVar3[2];
+  puVar2[4] = *param_2;
+  puVar2[5] = param_2[1];
+  puVar2[6] = param_2[2];
+  return param_5 + 2;
 }
 
 
@@ -73,7 +93,6 @@ void RB_DrawPolyInteriors(void)
   
   FUN_82c7e518();
   if (*(int *)(DAT_84d4068c + 0x1be8) < 1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82265330,0x53,0,0xffffffff82000c0c,0xffffffff82265380);
   }
   RB_BeginSurface(DAT_84aefcb8,2,7);
@@ -138,8 +157,73 @@ void RB_DrawPolyInteriors(void)
 void RB_DrawPolyOutlines(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined4 uVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  int iVar7;
+  int iVar8;
+  int iVar9;
+  int iVar10;
+  undefined4 *puVar11;
+  undefined4 *puVar12;
+  undefined4 local_70 [28];
+  
   FUN_82c7e508();
+  if (*(int *)(DAT_84d4068c + 0x1be8) < 1) {
+    MyAssertHandler(0xffffffff82265330,0x7c,0,0xffffffff82000c0c,0xffffffff82265380);
+  }
+  iVar9 = 0;
+  iVar5 = 0;
+  if (0 < *(int *)(DAT_84d4068c + 0x1be8)) {
+    iVar6 = 0;
+    iVar3 = DAT_84d4068c;
+    do {
+      iVar8 = *(int *)(iVar3 + 0x1be4) + iVar6;
+      if (*(char *)(iVar8 + 0x18) != '\0') {
+        iVar7 = *(int *)(iVar8 + 0x10) * 0xc + *(int *)(iVar3 + 0x1bd8);
+        R_ConvertColorToBytes(iVar8,local_70);
+        iVar10 = 0;
+        iVar3 = DAT_84d4068c;
+        if (0 < *(int *)(iVar8 + 0x14)) {
+          puVar12 = (undefined4 *)(iVar7 + 8);
+          iVar2 = (*(int *)(iVar8 + 0x14) + -1) * 0xc;
+          iVar4 = iVar9;
+          do {
+            uVar1 = local_70[0];
+            puVar11 = (undefined4 *)(iVar2 + iVar7);
+            if (0x400 < iVar4 + 2) {
+              RB_DrawLines3D(iVar4 >> 1,1,0xffffffff84d5bd40,0);
+              iVar4 = 0;
+            }
+            iVar10 = iVar10 + 1;
+            iVar2 = (-8 - iVar7) + (int)puVar12;
+            iVar9 = iVar4 + 2;
+            (&DAT_84d5bd4c)[iVar4 * 4] = uVar1;
+            (&DAT_84d5bd5c)[iVar4 * 4] = uVar1;
+            (&DAT_84d5bd40)[iVar4 * 4] = *puVar11;
+            (&DAT_84d5bd44)[iVar4 * 4] = puVar11[1];
+            (&DAT_84d5bd48)[iVar4 * 4] = puVar11[2];
+            (&DAT_84d5bd50)[iVar4 * 4] = puVar12[-2];
+            (&DAT_84d5bd54)[iVar4 * 4] = puVar12[-1];
+            uVar1 = *puVar12;
+            puVar12 = puVar12 + 3;
+            (&DAT_84d5bd58)[iVar4 * 4] = uVar1;
+            iVar3 = DAT_84d4068c;
+            iVar4 = iVar9;
+          } while (iVar10 < *(int *)(iVar8 + 0x14));
+        }
+      }
+      iVar5 = iVar5 + 1;
+      iVar6 = iVar6 + 0x1c;
+    } while (iVar5 < *(int *)(iVar3 + 0x1be8));
+  }
+  if (iVar9 >> 1 != 0) {
+    RB_DrawLines3D(iVar9 >> 1,1,0xffffffff84d5bd40,0);
+  }
+  return;
 }
 
 
@@ -161,21 +245,97 @@ void RB_DrawDebugPolys(void)
 
 // 082AE4AF0  RB_DrawDebugLines  (gfx_d3d/rb_debug.cpp:159)
 
-void RB_DrawDebugLines(void)
+void RB_DrawDebugLines(undefined8 param_1,longlong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  undefined4 uVar1;
+  undefined4 *puVar2;
+  int iVar3;
+  int iVar4;
+  undefined4 *puVar5;
+  bool bVar6;
+  
+  iVar3 = FUN_82c7e524();
+  if ((int)param_2 != 0) {
+    RB_EndSurfaceIfNeeded();
+    R_Set3D(0xffffffff84d6d2f0);
+    iVar4 = 0;
+    bVar6 = *(int *)(iVar3 + 0x1c) != 0;
+    if (0 < (int)param_2) {
+      puVar5 = (undefined4 *)(iVar3 + -0xc);
+      iVar4 = 0;
+      do {
+        iVar3 = puVar5[10];
+        if (bVar6 != (iVar3 != 0)) {
+          if (iVar4 >> 1 != 0) {
+            RB_DrawLines3D(iVar4 >> 1,1,param_3);
+          }
+          iVar4 = 0;
+          bVar6 = iVar3 != 0;
+        }
+        uVar1 = puVar5[9];
+        if (0x400 < iVar4 + 2) {
+          RB_DrawLines3D(iVar4 >> 1,1,param_3,bVar6);
+          iVar4 = 0;
+        }
+        param_2 = param_2 + -1;
+        puVar2 = (undefined4 *)(iVar4 * 0x10 + (int)param_3);
+        iVar4 = iVar4 + 2;
+        puVar2[3] = uVar1;
+        puVar2[7] = uVar1;
+        *puVar2 = puVar5[3];
+        puVar2[1] = puVar5[4];
+        puVar2[2] = puVar5[5];
+        puVar2[4] = puVar5[6];
+        puVar2[5] = puVar5[7];
+        puVar5 = puVar5 + 8;
+        puVar2[6] = *puVar5;
+      } while (param_2 != 0);
+    }
+    if (iVar4 >> 1 != 0) {
+      RB_DrawLines3D(iVar4 >> 1,1,param_3,bVar6);
+    }
+  }
+  return;
 }
 
 
 // 082AE4C18  RB_DrawDebugStrings  (gfx_d3d/rb_debug.cpp:199)
 
-void RB_DrawDebugStrings(void)
+void RB_DrawDebugStrings(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  float *pfVar2;
+  float local_50;
+  float local_4c;
+  float local_48;
+  float local_40;
+  float local_3c;
+  float local_38;
+  
+  iVar1 = FUN_82c7e528();
+  if ((int)param_2 != 0) {
+    RB_EndSurfaceIfNeeded();
+    R_Set3D(0xffffffff84d6d2f0);
+    if (0 < (int)param_2) {
+      pfVar2 = (float *)(iVar1 + 0x10);
+      do {
+        local_38 = -*pfVar2;
+        local_50 = DAT_84d6eb48 * local_38;
+        local_4c = DAT_84d6eb4c * local_38;
+        local_48 = DAT_84d6eb50 * local_38;
+        local_40 = DAT_84d6eb54 * local_38;
+        local_3c = DAT_84d6eb58 * local_38;
+        local_38 = DAT_84d6eb5c * local_38;
+        RB_DrawTextInSpace(pfVar2 + 1,DAT_84d40698,pfVar2 + -4,&local_50,&local_40,pfVar2[-1]);
+        param_2 = param_2 + -1;
+        pfVar2 = pfVar2 + 0x18;
+      } while (param_2 != 0);
+    }
+    RB_EndSurfaceIfNeeded();
+  }
+  return;
 }
 
 
@@ -184,8 +344,70 @@ void RB_DrawDebugStrings(void)
 void RB_AddPlumeStrings(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  float fVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  ulonglong uVar5;
+  int iVar6;
+  float *pfVar7;
+  int iVar8;
+  int iVar9;
+  double dVar10;
+  double dVar11;
+  double dVar12;
+  double dVar13;
+  undefined8 uVar14;
+  double dVar15;
+  double dVar16;
+  double dVar17;
+  float local_80;
+  float local_7c;
+  float local_78;
+  
   FUN_82c7e520();
+  iVar3 = FUN_82c7e97c();
+  iVar8 = 0;
+  if (0 < *(int *)(DAT_84d4068c + 0x1c24)) {
+    uVar14 = 0x3fe0000000000000;
+    dVar15 = 0.06400000303983688;
+    dVar16 = 4.0;
+    dVar17 = 0.012566370889544487;
+    iVar9 = 0;
+    dVar13 = 2.0;
+    dVar12 = 1.0;
+    iVar4 = DAT_84d4068c;
+    do {
+      iVar2 = iVar9 + *(int *)(iVar4 + 0x1c20);
+      uVar5 = (ulonglong)DAT_84d6edb0 - (ulonglong)*(uint *)(iVar2 + 0x20);
+      if ((-1 < (longlong)uVar5) && (iVar6 = (int)uVar5, iVar6 <= *(int *)(iVar2 + 0x24))) {
+        iVar2 = iVar9 + *(int *)(iVar4 + 0x1c20);
+        *(float *)(iVar2 + 0x18) = (float)dVar12;
+        if (*(int *)(iVar2 + 0x24) < (int)((uVar5 & 0xffffffff) << 1)) {
+          iVar4 = iVar9 + *(int *)(iVar4 + 0x1c20);
+          *(float *)(iVar4 + 0x18) =
+               (float)(dVar13 - (double)((float)((double)(longlong)iVar6 * dVar13) /
+                                        (float)(longlong)*(int *)(iVar4 + 0x24)));
+        }
+        dVar11 = (double)(longlong)iVar6;
+        dVar10 = sin((double)(float)(dVar11 * dVar17 + (double)(longlong)iVar8));
+        pfVar7 = (float *)(iVar9 + *(int *)(DAT_84d4068c + 0x1c20));
+        fVar1 = (float)((double)(float)dVar10 * dVar16);
+        local_80 = fVar1 * *(float *)(iVar3 + 0x118) + *pfVar7;
+        local_7c = *(float *)(iVar3 + 0x11c) * fVar1 + pfVar7[1];
+        local_78 = (float)(dVar11 * dVar15 + (double)(*(float *)(iVar3 + 0x120) * fVar1 + pfVar7[2])
+                          );
+        va(0xffffffff82004e64,*(undefined4 *)(iVar9 + *(int *)(DAT_84d4068c + 0x1c20) + 0x1c));
+        R_AddDebugString(uVar14,DAT_84d4068c + 0x1bd8,&local_80,
+                         *(int *)(DAT_84d4068c + 0x1c20) + iVar9 + 0xc);
+        iVar4 = DAT_84d4068c;
+      }
+      iVar8 = iVar8 + 1;
+      iVar9 = iVar9 + 0x28;
+    } while (iVar8 < *(int *)(iVar4 + 0x1c24));
+  }
+  FUN_82c7e9c8();
+  return;
 }
 
 
@@ -195,7 +417,6 @@ void RB_DrawDebug(ulonglong param_1)
 
 {
   if ((param_1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82265330,0xfb,0,0xffffffff82000c0c,0xffffffff820565e0);
   }
   RB_AddPlumeStrings(param_1);

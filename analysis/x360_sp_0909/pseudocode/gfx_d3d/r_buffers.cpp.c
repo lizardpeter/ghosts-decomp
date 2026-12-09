@@ -12,11 +12,22 @@ void TRACK_r_buffers(void)
 
 // 0828C0620  R_AllocPhysicalBuffer  (gfx_d3d/r_buffers.cpp:36)
 
-void R_AllocPhysicalBuffer(void)
+ulonglong R_AllocPhysicalBuffer(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  ulonglong uVar1;
+  ulonglong uVar2;
+  
+  uVar1 = FUN_82a8cfdc();
+  if (((uVar1 & 0xffffffff) == 0) || (0x1000000 < (uVar1 & 0xffffffff))) {
+    MyAssertHandler(0xffffffff821e0ca8,0x27,0,0xffffffff821e0cfc,0xffffffff821e0d14,uVar1);
+  }
+  uVar2 = PMem_Alloc_NoDebug(uVar1,4,0x404);
+  if ((uVar2 & 0xffffffff) == 0) {
+    Com_Error(1,0xffffffff821e0c78,uVar1);
+  }
+  track_static_alloc_internal(uVar2,uVar1,param_2,0x12);
+  return uVar2;
 }
 
 
@@ -46,21 +57,33 @@ void Load_VertexBuffer(undefined8 param_1,ulonglong param_2,undefined8 param_3)
 
 // 0828C0900  R_AllocDynamicVertexBuffer  (gfx_d3d/r_buffers.cpp:66)
 
-void R_AllocDynamicVertexBuffer(void)
+undefined8 R_AllocDynamicVertexBuffer(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined8 uVar1;
+  undefined8 uVar2;
+  
+  uVar1 = FUN_82a8cfdc();
+  uVar2 = R_AllocPhysicalBuffer(param_2,param_3);
+  XGSetVertexBufferHeader(param_2,0,0,0,uVar1);
+  XGOffsetResourceAddress(uVar1,uVar2);
+  return uVar2;
 }
 
 
 // 0828C0778  R_AllocStaticVertexBuffer  (gfx_d3d/r_buffers.cpp:72)
 
-void R_AllocStaticVertexBuffer(void)
+undefined8 R_AllocStaticVertexBuffer(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined8 uVar1;
+  undefined8 uVar2;
+  
+  uVar1 = FUN_82a8cfdc();
+  uVar2 = R_AllocPhysicalBuffer(param_2,param_3);
+  XGSetVertexBufferHeader(param_2,0,0,0,uVar1);
+  XGOffsetResourceAddress(uVar1,uVar2);
+  return uVar2;
 }
 
 
@@ -77,51 +100,103 @@ void R_LocateIndexBufferData(undefined8 param_1,undefined8 param_2,undefined8 pa
 
 // 0828C0830  Load_IndexBuffer  (gfx_d3d/r_buffers.cpp:91)
 
-void Load_IndexBuffer(void)
+void Load_IndexBuffer(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined8 uVar1;
+  
+  uVar1 = FUN_82a8cfdc();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821e0ca8,0x5e,0,0xffffffff82000bdc,0xffffffff821e0d40);
+  }
+  XGSetIndexBufferHeader((param_3 & 0x7fffffff) << 1,0,1,0,0,uVar1);
+  XGOffsetResourceAddress(uVar1,param_2);
+  return;
 }
 
 
 // 0828C0958  R_AllocDynamicIndexBuffer  (gfx_d3d/r_buffers.cpp:102)
 
-void R_AllocDynamicIndexBuffer(void)
+undefined8 R_AllocDynamicIndexBuffer(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined8 uVar1;
+  undefined8 uVar2;
+  
+  uVar1 = FUN_82a8cfdc();
+  uVar2 = R_AllocPhysicalBuffer(param_2,param_3);
+  XGSetIndexBufferHeader(param_2,0,1,0,0,uVar1);
+  XGOffsetResourceAddress(uVar1,uVar2);
+  return uVar2;
 }
 
 
 // 0828C08A8  R_AllocStaticIndexBuffer  (gfx_d3d/r_buffers.cpp:108)
 
-void R_AllocStaticIndexBuffer(void)
+undefined8 R_AllocStaticIndexBuffer(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined8 uVar1;
+  undefined8 uVar2;
+  
+  uVar1 = FUN_82a8cfdc();
+  uVar2 = R_AllocPhysicalBuffer(param_2,param_3);
+  XGSetIndexBufferHeader(param_2,0,1,0,0,uVar1);
+  XGOffsetResourceAddress(uVar1,uVar2);
+  return uVar2;
 }
 
 
 // 0828C09B0  R_InitDynamicVertexBufferState  (gfx_d3d/r_buffers.cpp:1215)
 
-void R_InitDynamicVertexBufferState(void)
+void R_InitDynamicVertexBufferState(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  undefined4 *_Dst;
+  ulonglong uVar1;
+  
+  _Dst = (undefined4 *)FUN_82a8cfd0();
+  memset(_Dst,0,0x2c);
+  if (_Dst == (undefined4 *)0x0) {
+    MyAssertHandler(0xffffffff821e0ca8,0x4c9,0,0xffffffff82000bdc,0xffffffff821e0d74);
+  }
+  _Dst[1] = (int)param_2;
+  *_Dst = 0;
+  uVar1 = R_AllocPhysicalBuffer(param_2,0xffffffff821e0d5c);
+  XGSetVertexBufferHeader(param_2,0,0,0,_Dst + 2);
+  XGOffsetResourceAddress(_Dst + 2,uVar1);
+  if ((uVar1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821e0ca8,0x4ff,1,0xffffffff82000bdc,0xffffffff821e0d4c);
+  }
+  _Dst[10] = (int)uVar1;
+  return;
 }
 
 
 // 0828C0A80  R_InitDynamicIndices  (gfx_d3d/r_buffers.cpp:1332)
 
-void R_InitDynamicIndices(void)
+void R_InitDynamicIndices(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  undefined4 *puVar2;
+  ulonglong uVar1;
+  longlong lVar3;
+  
+  puVar2 = (undefined4 *)FUN_82a8cfd0();
+  if (puVar2 == (undefined4 *)0x0) {
+    MyAssertHandler(0xffffffff821e0ca8,0x539,0,0xffffffff82000bdc,0xffffffff821e0da0);
+  }
+  puVar2[1] = (int)param_2;
+  *puVar2 = 0;
+  lVar3 = (param_2 & 0x7fffffff) << 1;
+  uVar1 = R_AllocPhysicalBuffer(lVar3,0xffffffff821e0d88);
+  XGSetIndexBufferHeader(lVar3,0,1,0,0,puVar2 + 2);
+  XGOffsetResourceAddress(puVar2 + 2,uVar1);
+  if ((uVar1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821e0ca8,0x553,1,0xffffffff82000bdc,0xffffffff821e0d78);
+  }
+  puVar2[10] = (int)uVar1;
+  return;
 }
 
 
@@ -135,10 +210,9 @@ void R_CreateDynamicBuffers(void)
   
   FUN_82a8cfc0();
   puVar2 = &DAT_84515d5c;
-  while( true ) {
+  do {
     memset(puVar2 + -8,0,0x2c);
     if (puVar2 == (undefined *)0x8) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff821e0ca8,0x4c9,0,0xffffffff82000bdc,0xffffffff821e0d74);
     }
     *(undefined4 *)(puVar2 + -8) = 0;
@@ -146,15 +220,13 @@ void R_CreateDynamicBuffers(void)
     uVar1 = R_AllocPhysicalBuffer(0x370000,0xffffffff821e0d5c);
     XGSetVertexBufferHeader(0x370000,0,0,0,puVar2);
     XGOffsetResourceAddress(puVar2,uVar1);
-    if ((uVar1 & 0xffffffff) == 0) break;
+    if ((uVar1 & 0xffffffff) == 0) {
+      MyAssertHandler(0xffffffff821e0ca8,0x4ff,1,0xffffffff82000bdc,0xffffffff821e0d4c);
+    }
     *(int *)(puVar2 + 0x20) = (int)uVar1;
     puVar2 = puVar2 + 0x2c;
-    if (puVar2 == (undefined *)0x84515db4) {
-      return;
-    }
-  }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff821e0ca8,0x4ff,1,0xffffffff82000bdc,0xffffffff821e0d4c);
+  } while (puVar2 != (undefined *)0x84515db4);
+  return;
 }
 
 
@@ -193,7 +265,207 @@ void SortVerticesByDistanceToOrigin(void *param_1,size_t param_2,int param_3)
 void R_CreateParticleCloudBuffer(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  float fVar1;
+  undefined4 uVar2;
+  undefined4 uVar3;
+  ushort uVar4;
+  void *_Base;
+  undefined2 *puVar5;
+  undefined2 *puVar6;
+  void *pvVar7;
+  int iVar8;
+  uint uVar9;
+  undefined4 *puVar10;
+  int iVar11;
+  int iVar12;
+  undefined4 *puVar13;
+  undefined4 *puVar14;
+  int iVar15;
+  ushort *puVar16;
+  longlong lVar17;
+  double dVar18;
+  double dVar19;
+  double dVar20;
+  double dVar21;
+  double dVar22;
+  double dVar23;
+  double dVar24;
+  double dVar25;
+  double dVar26;
+  int local_1c0;
+  ushort local_1b8 [12];
+  ushort local_1a0 [18];
+  void *local_17c;
+  undefined4 uStack_174;
+  undefined4 local_170 [24];
+  longlong local_110;
+  longlong local_108;
+  longlong local_100;
+  longlong local_f8;
+  longlong local_f0;
+  longlong local_e8;
+  
   __savegprlr();
+  FUN_82a8d424();
+  dVar23 = 1.0;
+  local_170[0] = 0;
+  local_170[1] = 0;
+  local_170[2] = 0;
+  local_170[3] = 0x3f800000;
+  local_170[4] = 0x3f800000;
+  local_170[5] = 0;
+  local_170[6] = 0x3f800000;
+  local_170[7] = 0x3f800000;
+  local_1b8[0] = 0;
+  local_170[8] = 0;
+  local_1b8[1] = 1;
+  local_170[9] = 0;
+  local_1b8[2] = 2;
+  local_170[10] = 0x3f800000;
+  local_1b8[3] = 2;
+  local_170[0xb] = 0;
+  local_1b8[4] = 1;
+  local_170[0xc] = 0;
+  local_1b8[5] = 3;
+  local_170[0xd] = 0x3eaaa64c;
+  local_1a0[0] = 0;
+  local_170[0xe] = 0x3f800000;
+  local_1a0[1] = 2;
+  local_170[0xf] = 0x3eaaa64c;
+  local_1a0[2] = 1;
+  local_170[0x10] = 0;
+  local_1a0[3] = 1;
+  local_170[0x11] = 0x3f2aacda;
+  local_1a0[4] = 2;
+  local_170[0x12] = 0x3f800000;
+  local_1a0[5] = 3;
+  local_170[0x13] = 0x3f2aacda;
+  local_1a0[6] = 2;
+  local_170[0x14] = 0;
+  local_1a0[7] = 4;
+  local_170[0x15] = 0x3f800000;
+  local_1a0[8] = 3;
+  local_170[0x16] = 0x3f800000;
+  local_1a0[9] = 3;
+  local_170[0x17] = 0x3f800000;
+  local_1a0[10] = 4;
+  local_1a0[0xb] = 5;
+  local_1a0[0xc] = 4;
+  local_1a0[0xd] = 6;
+  local_1a0[0xe] = 5;
+  local_1a0[0xf] = 5;
+  local_1a0[0x10] = 6;
+  local_1a0[0x11] = 7;
+  _Base = (void *)R_AllocPhysicalBuffer(0x14000,0xffffffff821e0eec);
+  XGSetVertexBufferHeader(0x14000,0,0,0,0xffffffff847d4964);
+  XGOffsetResourceAddress(0xffffffff847d4964,_Base);
+  puVar13 = (undefined4 *)((int)_Base + -4);
+  puVar5 = (undefined2 *)R_AllocPhysicalBuffer(0x3000,0xffffffff821e0ed4);
+  XGSetIndexBufferHeader(0x3000,0,1,0,0,0xffffffff847d4984);
+  XGOffsetResourceAddress(0xffffffff847d4984,puVar5);
+  puVar6 = (undefined2 *)R_AllocPhysicalBuffer(0x9000,0xffffffff821e0eb4);
+  XGSetIndexBufferHeader(0x9000,0,1,0,0,0xffffffff847d49c4);
+  XGOffsetResourceAddress(0xffffffff847d49c4,puVar6);
+  pvVar7 = (void *)R_AllocPhysicalBuffer(0x28000,0xffffffff821e0e98);
+  local_17c = pvVar7;
+  XGSetVertexBufferHeader(0x28000,0,0,0,0xffffffff847d49a4);
+  XGOffsetResourceAddress(0xffffffff847d49a4,pvVar7);
+  local_1c0 = 0;
+  dVar18 = 0.125;
+  dVar21 = 0.25;
+  dVar22 = 3.0518509447574615e-05;
+  puVar14 = (undefined4 *)((int)pvVar7 + -4);
+  do {
+    local_f8 = (longlong)local_1c0;
+    iVar11 = 0;
+    iVar12 = local_1c0 << 7;
+    dVar19 = (double)local_f8;
+    do {
+      local_f0 = (longlong)iVar11;
+      iVar15 = 0;
+      dVar20 = (double)local_f0;
+      do {
+        iVar8 = rand();
+        local_108 = (longlong)iVar8;
+        dVar26 = (double)(float)((double)(float)((double)local_108 * dVar22 + dVar19) * dVar21 -
+                                dVar23);
+        iVar8 = rand();
+        local_110 = (longlong)iVar8;
+        dVar25 = (double)(float)((double)(float)((double)local_110 * dVar22 + dVar20) * dVar21 -
+                                dVar23);
+        iVar8 = rand();
+        lVar17 = 4;
+        local_100 = (longlong)iVar8;
+        local_e8 = (longlong)iVar15;
+        puVar10 = &uStack_174;
+        fVar1 = (float)((double)(float)((double)(longlong)iVar8 * dVar22 + (double)(longlong)iVar15)
+                        * dVar18 - dVar23);
+        dVar24 = (double)fVar1;
+        do {
+          uVar2 = puVar10[1];
+          puVar13[1] = (float)dVar26;
+          puVar13[2] = (float)dVar25;
+          puVar13[3] = fVar1;
+          puVar10 = puVar10 + 2;
+          uVar3 = *puVar10;
+          puVar13[4] = uVar2;
+          puVar13 = puVar13 + 5;
+          *puVar13 = uVar3;
+          lVar17 = lVar17 + -1;
+        } while (lVar17 != 0);
+        iVar8 = (iVar15 + iVar12) * 4;
+        puVar16 = local_1b8;
+        lVar17 = 6;
+        do {
+          uVar4 = *puVar16;
+          uVar9 = (uint)uVar4 + iVar8;
+          *puVar5 = (short)uVar9;
+          if ((uint)uVar4 + iVar8 != (uVar9 & 0xffff)) {
+            MyAssertHandler(0xffffffff821e0ca8,0x67e,0,0xffffffff82000bdc,0xffffffff821e0da8);
+          }
+          lVar17 = lVar17 + -1;
+          puVar5 = puVar5 + 1;
+          puVar16 = puVar16 + 1;
+        } while (lVar17 != 0);
+        puVar10 = local_170 + 7;
+        lVar17 = 8;
+        do {
+          uVar2 = puVar10[1];
+          puVar14[1] = (float)dVar26;
+          puVar14[2] = (float)dVar25;
+          puVar14[3] = (float)dVar24;
+          puVar10 = puVar10 + 2;
+          uVar3 = *puVar10;
+          puVar14[4] = uVar2;
+          puVar14 = puVar14 + 5;
+          *puVar14 = uVar3;
+          lVar17 = lVar17 + -1;
+        } while (lVar17 != 0);
+        iVar8 = (iVar15 + iVar12) * 8;
+        puVar16 = local_1a0;
+        lVar17 = 0x12;
+        do {
+          uVar4 = *puVar16;
+          uVar9 = (uint)uVar4 + iVar8;
+          *puVar6 = (short)uVar9;
+          if ((uint)uVar4 + iVar8 != (uVar9 & 0xffff)) {
+            MyAssertHandler(0xffffffff821e0ca8,0x68e,0,0xffffffff82000bdc,0xffffffff821e0e18);
+          }
+          lVar17 = lVar17 + -1;
+          puVar6 = puVar6 + 1;
+          puVar16 = puVar16 + 1;
+        } while (lVar17 != 0);
+        iVar15 = iVar15 + 1;
+      } while (iVar15 != 0x10);
+      iVar11 = iVar11 + 1;
+      iVar12 = iVar12 + 0x10;
+    } while (iVar11 != 8);
+    local_1c0 = local_1c0 + 1;
+  } while (local_1c0 != 8);
+  qsort(_Base,0x400,0x50,SortVerticesByDistanceToOrigin_CompareFunc);
+  qsort(local_17c,0x400,0xa0,SortVerticesByDistanceToOrigin_CompareFunc);
+  FUN_82a8d470();
+  __restgprlr();
+  return;
 }
 

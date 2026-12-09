@@ -18,7 +18,6 @@ void LUI_DataBinding_Init(void)
   lVar2 = 0x12;
   do {
     if (*(int *)(pbVar5 + -7) != iVar3) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff8201f7a8,0x89,0,0xffffffff82000fd4,0xffffffff8201f770,
                       0xffffffff8201f74c);
     }
@@ -42,7 +41,6 @@ void LUI_DataBinding_Init(void)
     pbVar5 = pbVar5 + 0x14;
   } while (lVar2 != 0);
   if (0xc0 < (uVar4 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8201f7a8,0x99,0,0xffffffff8201f71c,uVar4,0xc0);
   }
   return;
@@ -51,11 +49,36 @@ void LUI_DataBinding_Init(void)
 
 // 0823620E0  LUI_DataBinding_UpdateCache  (LUI/LUI_DataBinding.cpp:158)
 
-void LUI_DataBinding_UpdateCache(void)
+void * LUI_DataBinding_UpdateCache(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  short sVar1;
+  void *pvVar2;
+  longlong lVar3;
+  short *psVar4;
+  
+  pvVar2 = (void *)FUN_82a8cfd0();
+  if (pvVar2 == (void *)0x0) {
+    psVar4 = &DAT_82b082c4;
+    lVar3 = 0x12;
+    do {
+      if (*psVar4 != 0) {
+        if (*(int *)(psVar4 + -2) == 0) {
+          pvVar2 = (void *)MyAssertHandler(0xffffffff8201f7a8,0xab,0,0xffffffff82000bdc,
+                                           0xffffffff8201f7fc);
+        }
+        sVar1 = *psVar4;
+        *psVar4 = sVar1 + -1;
+        if ((short)(sVar1 + -1) == 0) {
+          pvVar2 = memset(*(void **)(psVar4 + -2),0,
+                          (uint)*(byte *)((int)psVar4 + -5) * (uint)*(byte *)(psVar4 + -3) * 8);
+        }
+      }
+      lVar3 = lVar3 + -1;
+      psVar4 = psVar4 + 10;
+    } while (lVar3 != 0);
+  }
+  return pvVar2;
 }
 
 
@@ -65,7 +88,6 @@ longlong GetDataBindInfo(ulonglong param_1)
 
 {
   if (0x12 < (param_1 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8201f7a8,0xb6,0,0xffffffff8201f808,param_1,0x13);
   }
   return (param_1 + (param_1 & 0x3fffffff) * 4 & 0x3fffffff) * 4 + -0x7d4f7d60;
@@ -74,11 +96,24 @@ longlong GetDataBindInfo(ulonglong param_1)
 
 // 082362210  GetCacheInstance  (LUI/LUI_DataBinding.cpp:188)
 
-void GetCacheInstance(void)
+ulonglong GetCacheInstance(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar1;
+  int iVar3;
+  ulonglong uVar2;
+  
+  iVar3 = FUN_82a8cfdc();
+  if (0x12 < (param_2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff8201f7a8,0xb6,0,0xffffffff8201f808,param_2,0x13);
+  }
+  iVar1 = (int)((param_2 + (param_2 & 0x3fffffff) * 4 & 0xffffffff) << 2);
+  uVar2 = (ulonglong)*(uint *)(&DAT_82b082ac + iVar1);
+  if (uVar2 != 0) {
+    uVar2 = ((longlong)(int)(uint)(byte)(&DAT_82b082ab)[iVar1] * (longlong)iVar3 +
+             (param_3 & 0xffff) & 0x1fffffff) * 8 + uVar2;
+  }
+  return uVar2;
 }
 
 
@@ -97,21 +132,125 @@ void _dynamic_initializer_for__COSINE_MELEE_ORIENT_ANGLE__(void)
 
 // 082362298  LUI_DataBinding_GetIndexForName  (LUI/LUI_DataBinding.cpp:199)
 
-void LUI_DataBinding_GetIndexForName(void)
+undefined4 LUI_DataBinding_GetIndexForName(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  undefined8 uVar1;
+  int iVar2;
+  int iVar3;
+  ulonglong uVar4;
+  undefined **ppuVar5;
+  
+  uVar1 = FUN_82a8cfd4();
+  ppuVar5 = &PTR_s_Unknown_82b082a0;
+  iVar3 = 0;
+  uVar4 = 0;
+  do {
+    iVar2 = I_strcmp(*ppuVar5,uVar1);
+    if (iVar2 == 0) {
+      return (&DAT_82b082a4)[iVar3 * 5];
+    }
+    uVar4 = uVar4 + 0x14;
+    iVar3 = iVar3 + 1;
+    ppuVar5 = ppuVar5 + 5;
+  } while ((uVar4 & 0xffffffff) < 0x17c);
+  return 0;
+}
+
+
+// 082362310  LUI_DataBinding_GetInt_Internal  (LUI/LUI_DataBinding.cpp:362)
+
+undefined8
+LUI_DataBinding_GetInt_Internal
+          (undefined8 param_1,undefined4 param_2,undefined2 param_3,undefined4 *param_4)
+
+{
+  undefined4 uVar2;
+  undefined8 uVar1;
+  
+  *param_4 = 0;
+  switch(param_2) {
+  case 1:
+    uVar2 = CG_GetPlayerClipAmmoCount(param_1,1);
+    *param_4 = uVar2;
+    return 1;
+  case 2:
+    uVar2 = CG_GetPlayerClipAmmoCount(param_1,0);
+    *param_4 = uVar2;
+    return 1;
+  case 3:
+    uVar2 = Game_GetPlayerMaxClipAmmo();
+    *param_4 = uVar2;
+    return 1;
+  case 4:
+    uVar2 = CG_GetPlayerWeaponAmmoStock();
+    *param_4 = uVar2;
+    return 1;
+  case 5:
+    uVar2 = CG_GetOffHandPrimaryAmmo();
+    *param_4 = uVar2;
+    return 1;
+  case 6:
+    uVar2 = CG_GetOffHandSecondaryAmmo();
+    *param_4 = uVar2;
+    return 1;
+  case 7:
+    uVar1 = Game_GetWeaponAltModeAmmo(param_1,param_4);
+    return uVar1;
+  case 8:
+    uVar2 = Game_GetPlayerWeaponClass();
+    *param_4 = uVar2;
+    return 1;
+  case 9:
+    uVar1 = Game_GetPlayerStance(param_1,param_4);
+    return uVar1;
+  case 10:
+    uVar1 = Game_GetPlayerMelee(param_1,param_4);
+    return uVar1;
+  case 0xb:
+    uVar1 = Game_GetPlayerActionSlotAmmo(param_1,param_3,param_4);
+    return uVar1;
+  default:
+    return 0;
+  case 0xd:
+    uVar1 = Game_GetPlayerActionSlotActive(param_1,param_3,param_4);
+    return uVar1;
+  case 0x10:
+    uVar1 = Engine_IsGamepadEnabled(param_1,param_4);
+    return uVar1;
+  case 0x11:
+    uVar2 = Friends_GetNumOnlineFriends();
+    *param_4 = uVar2;
+    return 1;
+  case 0x12:
+    uVar1 = Game_IsShowingSubtitles(param_1,param_4);
+    return uVar1;
+  }
 }
 
 
 // 082362588  LUI_DataBinding_CacheInt  (LUI/LUI_DataBinding.cpp:477)
 
-void LUI_DataBinding_CacheInt(void)
+void LUI_DataBinding_CacheInt
+               (undefined8 param_1,ulonglong param_2,undefined8 param_3,undefined4 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int iVar1;
+  undefined8 uVar2;
+  undefined1 *puVar3;
+  
+  uVar2 = FUN_82a8cfd8();
+  if (0x12 < (param_2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff8201f7a8,0xb6,0,0xffffffff8201f808,param_2,0x13);
+  }
+  iVar1 = (int)((param_2 + (param_2 & 0x3fffffff) * 4 & 0xffffffff) << 2);
+  puVar3 = (undefined1 *)GetCacheInstance(uVar2,param_2,param_3);
+  if (puVar3 != (undefined1 *)0x0) {
+    *(undefined4 *)(puVar3 + 4) = param_4;
+    *puVar3 = 1;
+    *(undefined2 *)(&DAT_82b082b0 + iVar1) = *(undefined2 *)(&DAT_82b082a8 + iVar1);
+  }
+  return;
 }
 
 
@@ -134,11 +273,33 @@ undefined8 LUI_DataBinding_GetCachedInt(void)
 
 // 082362688  LUI_DataBinding_GetInt  (LUI/LUI_DataBinding.cpp:503)
 
-void LUI_DataBinding_GetInt(void)
+undefined8
+LUI_DataBinding_GetInt
+          (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+          undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
+  bool bVar1;
+  char *pcVar2;
+  char cVar3;
+  
   FUN_82a8cfd8();
+  pcVar2 = (char *)GetCacheInstance(param_2,param_3,param_4);
+  if ((pcVar2 == (char *)0x0) || (*pcVar2 == '\0')) {
+    bVar1 = false;
+  }
+  else {
+    bVar1 = true;
+    *(undefined4 *)param_5 = *(undefined4 *)(pcVar2 + 4);
+  }
+  if (!bVar1) {
+    cVar3 = LUI_DataBinding_GetInt_Internal(param_2,param_3,param_4,param_5);
+    if (cVar3 == '\0') {
+      return 0;
+    }
+    LUI_DataBinding_CacheInt(param_2,param_3,param_4,*(undefined4 *)param_5);
+  }
+  return 1;
 }
 
 
@@ -167,5 +328,14 @@ LUI_DataBinding_GetMaterial
   uVar2 = CG_GetOffhandPrimaryMaterial();
   *param_5 = uVar2;
   return 1;
+}
+
+
+// 0823627E0  LUI_DataBinding_GetString  (LUI/LUI_DataBinding.cpp:536)
+
+undefined8 LUI_DataBinding_GetString(void)
+
+{
+  return 0;
 }
 

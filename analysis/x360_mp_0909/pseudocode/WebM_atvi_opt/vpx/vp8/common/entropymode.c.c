@@ -26,11 +26,28 @@ char vp8_mv_cont(short *param_1,short *param_2)
 
 // 082B462F0  vp8_init_mbmode_probs  (WebM_atvi_opt/vpx/vp8/common/entropymode.c:195)
 
-void vp8_init_mbmode_probs(void)
+void * vp8_init_mbmode_probs(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  longlong lVar1;
+  void *pvVar2;
+  undefined1 auStack_50 [80];
+  
+  lVar1 = FUN_82c7e528();
+  vp8_tree_probs_from_distribution
+            (5,0xffffffff84dbb560,0xffffffff8227372c,lVar1 + 0x67e4,auStack_50,0xffffffff82273594,
+             0x100,1);
+  vp8_tree_probs_from_distribution
+            (5,0xffffffff84dbb6e0,0xffffffff82273734,lVar1 + 0x6355,auStack_50,0xffffffff82273580,
+             0x100,1);
+  vp8_tree_probs_from_distribution
+            (4,0xffffffff84dbb680,0xffffffff8227373c,lVar1 + 0x67e8,auStack_50,0xffffffff822735a8,
+             0x100,1);
+  vp8_tree_probs_from_distribution
+            (4,0xffffffff84dbb680,0xffffffff8227373c,lVar1 + 0x6359,auStack_50,0xffffffff822735b8,
+             0x100,1);
+  pvVar2 = vpx_memcpy((void *)((int)lVar1 + 0x67eb),&DAT_822735f0,3);
+  return pvVar2;
 }
 
 
@@ -55,6 +72,35 @@ void vp8_default_bmode_probs(undefined8 param_1)
   vp8_tree_probs_from_distribution
             (10,0xffffffff84dbb620,0xffffffff82273718,param_1,auStack_50,0xffffffff822735c8,0x100,1)
   ;
+  return;
+}
+
+
+// 082B46450  vp8_kf_default_bmode_probs  (WebM_atvi_opt/vpx/vp8/common/entropymode.c:242)
+
+void vp8_kf_default_bmode_probs(void)
+
+{
+  longlong lVar1;
+  ulonglong uVar2;
+  longlong lVar3;
+  longlong lVar4;
+  undefined1 auStack_80 [128];
+  
+  lVar1 = FUN_82c7e520();
+  lVar3 = 0;
+  do {
+    lVar4 = 0;
+    do {
+      uVar2 = lVar3 + lVar4;
+      vp8_tree_probs_from_distribution
+                (10,0xffffffff84dbb620,0xffffffff82273718,uVar2 + (uVar2 & 0x1fffffff) * 8 + lVar1,
+                 auStack_80,(uVar2 + (uVar2 & 0x3fffffff) * 4 & 0x1fffffff) * 8 + -0x7dd8c730,0x100,
+                 1);
+      lVar4 = lVar4 + 1;
+    } while ((int)lVar4 < 10);
+    lVar3 = lVar3 + 10;
+  } while ((int)lVar3 < 100);
   return;
 }
 

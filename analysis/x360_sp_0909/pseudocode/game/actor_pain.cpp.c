@@ -6,7 +6,6 @@ bool Actor_InPain(int param_1)
 
 {
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8206c570,0xe,0,0xffffffff82000bdc,0xffffffff82002ad4);
   }
   return *(int *)((*(int *)(param_1 + 0xf70) + 0x3d0) * 4 + param_1) == 7;
@@ -19,7 +18,6 @@ bool Actor_InFlashbanged(int param_1)
 
 {
   if (param_1 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8206c570,0x19,0,0xffffffff82000bdc,0xffffffff82002ad4);
   }
   return *(int *)((*(int *)(param_1 + 0xf70) + 0x3d0) * 4 + param_1) == 8;
@@ -32,7 +30,6 @@ undefined8 Actor_Pain_Start(undefined4 *param_1)
 
 {
   if (param_1 == (undefined4 *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8206c570,0x27,0,0xffffffff82000bdc,0xffffffff82002ad4);
   }
   param_1[0x417] = DAT_83828770;
@@ -53,11 +50,40 @@ void Actor_Pain_Finish(void)
 
 // 0825470B8  Actor_Pain_Think  (game/actor_pain.cpp:67)
 
-void Actor_Pain_Think(void)
+undefined8 Actor_Pain_Think(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int *piVar2;
+  int iVar3;
+  undefined8 uVar1;
+  
+  piVar2 = (int *)FUN_82a8cfdc();
+  if (piVar2 == (int *)0x0) {
+    MyAssertHandler(0xffffffff8206c570,0x46,0,0xffffffff82000bdc,0xffffffff82002ad4);
+  }
+  if (*piVar2 == 0) {
+    MyAssertHandler(0xffffffff8206c570,0x47,0,0xffffffff82000bdc,0xffffffff82006580);
+  }
+  piVar2[0x585] = (int)&DAT_82068168;
+  if ((piVar2[0x417] < DAT_83828770) && (iVar3 = Actor_IsAnimScriptAlive(piVar2), iVar3 == 0)) {
+    Actor_PopState(piVar2);
+    uVar1 = 1;
+  }
+  else {
+    iVar3 = EntHandle__isDefined((ulonglong)(uint)piVar2[1] + 0x34);
+    if (iVar3 != 0) {
+      if (499 < DAT_83828770 - piVar2[0x417]) {
+        Actor_BroadcastTeamEvent(piVar2[1],6);
+        EntHandle__setEnt((ulonglong)(uint)piVar2[1] + 0x34,0);
+      }
+    }
+    Actor_PreThink(piVar2);
+    Actor_SetOrientMode(piVar2,2);
+    Actor_AnimPain(piVar2);
+    Actor_PostThink(piVar2);
+    uVar1 = 0;
+  }
+  return uVar1;
 }
 
 
@@ -67,7 +93,6 @@ undefined8 Actor_Flashbanged_Start(ulonglong param_1)
 
 {
   if ((param_1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8206c570,0x69,0,0xffffffff82000bdc,0xffffffff82002ad4);
   }
   Actor_ClearPath(param_1);
@@ -77,11 +102,30 @@ undefined8 Actor_Flashbanged_Start(ulonglong param_1)
 
 // 082547240  Actor_Flashbanged_Think  (game/actor_pain.cpp:118)
 
-void Actor_Flashbanged_Think(void)
+bool Actor_Flashbanged_Think(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int *piVar1;
+  int iVar2;
+  
+  piVar1 = (int *)FUN_82a8cfdc();
+  if (piVar1 == (int *)0x0) {
+    MyAssertHandler(0xffffffff8206c570,0x79,0,0xffffffff82000bdc,0xffffffff82002ad4);
+  }
+  if (*piVar1 == 0) {
+    MyAssertHandler(0xffffffff8206c570,0x7a,0,0xffffffff82000bdc,0xffffffff82006580);
+  }
+  piVar1[0x585] = (int)"flashbanged";
+  iVar2 = Actor_IsAnimScriptAlive(piVar1);
+  if (iVar2 != 0) {
+    Actor_SetOrientMode(piVar1,2);
+    Actor_AnimFlashBanged(piVar1);
+    Actor_PostThink(piVar1);
+  }
+  else {
+    Actor_PopState();
+  }
+  return iVar2 == 0;
 }
 
 

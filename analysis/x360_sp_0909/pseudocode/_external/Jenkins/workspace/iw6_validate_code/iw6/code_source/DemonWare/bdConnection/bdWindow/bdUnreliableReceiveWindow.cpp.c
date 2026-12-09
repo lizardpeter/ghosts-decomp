@@ -14,12 +14,65 @@ undefined4 * bdUnreliableReceiveWindow__bdUnreliableReceiveWindow(undefined4 *pa
 }
 
 
-// 082AB0488  bdUnreliableReceiveWindow::getNextToRead  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdWindow/bdUnreliableReceiveWindow.cpp:38)
+// 082AB05F8  bdUnreliableReceiveWindow::add  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdWindow/bdUnreliableReceiveWindow.cpp:24)
 
-void bdUnreliableReceiveWindow__getNextToRead(void)
+undefined8 bdUnreliableReceiveWindow__add(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar1;
+  undefined2 uVar2;
+  char cVar3;
+  undefined4 *puVar4;
+  undefined4 local_30 [12];
+  
+  iVar1 = FUN_82a8cfd8();
+  puVar4 = (undefined4 *)(iVar1 + 4);
+  uVar2 = bdDataChunk__getSequenceNumber(*(undefined4 *)param_2);
+  bdSequenceNumber__bdSequenceNumber(local_30,puVar4,uVar2,0x10);
+  cVar3 = bdSequenceNumber__operator>(local_30,puVar4);
+  if (cVar3 != '\0') {
+    bdLinkedList<bdReference<bdRemoteTask>_>__insertAfter
+              (iVar1 + 8,*(undefined4 *)(iVar1 + 0xc),param_2);
+    *puVar4 = local_30[0];
+  }
+  bdReference<bdTaskByteBuffer>___bdReference<bdTaskByteBuffer>(param_2);
+  return 1;
+}
+
+
+// 082AB0488  bdUnreliableReceiveWindow::getNextToRead  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdWindow/bdUnreliableReceiveWindow.cpp:38)
+
+undefined4 * bdUnreliableReceiveWindow__getNextToRead(undefined8 param_1,longlong param_2)
+
+{
+  undefined4 *puVar2;
+  undefined8 uVar1;
+  
+  puVar2 = (undefined4 *)FUN_82a8cfdc();
+  *puVar2 = 0;
+  if (*(int *)((int)param_2 + 0x10) != 0) {
+    uVar1 = bdQueue<bdUnicastConnection::bdControlChunkStore>__peek(param_2 + 8);
+    bdReference<bdMessage>__operator_(puVar2,uVar1);
+    bdQueue<bdReference<bdDataChunk>_>__dequeue(param_2 + 8);
+  }
+  return puVar2;
+}
+
+
+// 082AB0530  bdUnreliableReceiveWindow::reset  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdWindow/bdUnreliableReceiveWindow.cpp:52)
+
+void bdUnreliableReceiveWindow__reset(int param_1)
+
+{
+  undefined4 local_20 [2];
+  
+  bdUserGroups__bdUserGroups(local_20,0xffffffffffffffff);
+  *(undefined4 *)(param_1 + 4) = local_20[0];
+  if (*(int *)(param_1 + 0x10) != 0) {
+    do {
+      bdQueue<bdReference<bdDataChunk>_>__dequeue(param_1 + 8);
+    } while (*(int *)(param_1 + 0x10) != 0);
+  }
+  return;
 }
 

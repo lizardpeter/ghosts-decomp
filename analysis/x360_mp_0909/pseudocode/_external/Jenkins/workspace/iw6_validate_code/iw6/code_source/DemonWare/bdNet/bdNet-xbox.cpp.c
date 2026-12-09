@@ -5,8 +5,58 @@
 void bdNetImpl__stop(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  undefined4 *puVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  bool bVar5;
+  double dVar6;
+  double dVar7;
+  undefined1 auStack_40 [64];
+  
+  iVar2 = FUN_82c7e528();
+  iVar4 = iVar2 + 0xd8;
+  bdConnectionStore__startShutdown(iVar4,0);
+  bdStopwatch__bdStopwatch(auStack_40);
+  bdStopwatch__start(auStack_40);
+  dVar7 = 1.0;
+  while( true ) {
+    iVar3 = bdConnectionStore__getStatus(iVar4);
+    if (iVar3 != 0) {
+      bdNetImpl__receiveAll(iVar2);
+      bdConnectionStore__dispatchAll(iVar4);
+      bdNetImpl__sendAll(iVar2);
+    }
+    dVar6 = (double)bdStopwatch__getElapsedTimeInSeconds(auStack_40);
+    bVar5 = dVar7 < dVar6;
+    if (bVar5) {
+      bdConnectionStore__startShutdown(iVar4,1);
+    }
+    if (bVar5 || iVar3 == 0) break;
+    bdPlatformTiming__sleep(0x14);
+  }
+  if (*(int **)(iVar2 + 0x120) != (int *)0x0) {
+    (**(code **)(**(int **)(iVar2 + 0x120) + 0xc))();
+    puVar1 = *(undefined4 **)(iVar2 + 0x120);
+    if (puVar1 != (undefined4 *)0x0) {
+      (**(code **)*puVar1)(puVar1,1);
+    }
+    *(undefined4 *)(iVar2 + 0x120) = 0;
+  }
+  if (*(int **)(iVar2 + 0xc) != (int *)0x0) {
+    (**(code **)(**(int **)(iVar2 + 0xc) + 0x1c))();
+    puVar1 = *(undefined4 **)(iVar2 + 0xc);
+    if (puVar1 != (undefined4 *)0x0) {
+      (**(code **)*puVar1)(puVar1,1);
+    }
+    *(undefined4 *)(iVar2 + 0xc) = 0;
+  }
+  bdMutex__lock(iVar2 + 0x22c);
+  memset((void *)(iVar2 + 0x128),0,0x100);
+  *(undefined4 *)(iVar2 + 0x228) = 0;
+  bdMutex__unlock(iVar2 + 0x22c);
+  *(undefined4 *)(iVar2 + 0x124) = 0;
+  return;
 }
 
 
@@ -44,11 +94,43 @@ ulonglong bdNetImpl__receiveAll(longlong param_1)
 
 // 082C6F038  bdNetImpl::registerSecureAddr  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdNet/bdNet-xbox.cpp:202)
 
-void bdNetImpl__registerSecureAddr(void)
+void bdNetImpl__registerSecureAddr(undefined8 param_1,int *param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  int iVar2;
+  bool bVar3;
+  int *piVar4;
+  uint uVar5;
+  
+  iVar2 = FUN_82c7e528();
+  bdMutex__lock(iVar2 + 0x22c);
+  bVar3 = false;
+  uVar5 = 0;
+  if (*(int *)(iVar2 + 0x228) != 0) {
+    piVar4 = (int *)(iVar2 + 0x128);
+    do {
+      if (*piVar4 == *param_2) {
+        iVar1 = uVar5 * 8 + iVar2;
+        bVar3 = true;
+        *(short *)(iVar1 + 300) = *(short *)(iVar1 + 300) + 1;
+        if ((param_3 & 0xff) != 0) {
+          *(undefined1 *)(iVar1 + 0x12e) = 1;
+        }
+        break;
+      }
+      uVar5 = uVar5 + 1;
+      piVar4 = piVar4 + 2;
+    } while (uVar5 < *(uint *)(iVar2 + 0x228));
+  }
+  if ((!bVar3) && (*(uint *)(iVar2 + 0x228) < 0x20)) {
+    *(int *)((*(uint *)(iVar2 + 0x228) + 0x25) * 8 + iVar2) = *param_2;
+    *(undefined2 *)(*(int *)(iVar2 + 0x228) * 8 + iVar2 + 300) = 1;
+    *(char *)(*(int *)(iVar2 + 0x228) * 8 + iVar2 + 0x12e) = (char)param_3;
+    *(int *)(iVar2 + 0x228) = *(int *)(iVar2 + 0x228) + 1;
+  }
+  bdMutex__unlock(iVar2 + 0x22c);
+  return;
 }
 
 
@@ -57,18 +139,75 @@ void bdNetImpl__registerSecureAddr(void)
 void bdArray<bdInetAddr>__clear(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  uint *puVar1;
+  ulonglong uVar2;
+  ulonglong uVar3;
+  
+  puVar1 = (uint *)FUN_82c7e52c();
+  uVar2 = (ulonglong)*puVar1;
+  for (uVar3 = (ulonglong)puVar1[2]; uVar3 != 0; uVar3 = uVar3 - 1) {
+    bdInetAddr___bdInetAddr(uVar2);
+    uVar2 = uVar2 + 0x84;
+  }
+  bdMemory__deallocate(*puVar1);
+  *puVar1 = 0;
+  puVar1[2] = 0;
+  puVar1[1] = 0;
+  return;
 }
 
 
 // 082C6F128  bdNetImpl::unregisterSecureAddr  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdNet/bdNet-xbox.cpp:232)
 
-void bdNetImpl__unregisterSecureAddr(void)
+void bdNetImpl__unregisterSecureAddr(undefined8 param_1,int *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  int iVar2;
+  int iVar4;
+  longlong lVar3;
+  bool bVar5;
+  short sVar6;
+  int *piVar7;
+  ulonglong uVar8;
+  undefined4 *puVar9;
+  
+  iVar4 = FUN_82c7e52c();
+  bdMutex__lock(iVar4 + 0x22c);
+  bVar5 = false;
+  uVar8 = 0;
+  if (*(int *)(iVar4 + 0x228) != 0) {
+    piVar7 = (int *)(iVar4 + 0x128);
+    do {
+      if (*piVar7 == *param_2) {
+        iVar1 = (int)uVar8 * 8 + iVar4;
+        sVar6 = *(short *)(iVar1 + 300) + -1;
+        *(short *)(iVar1 + 300) = sVar6;
+        if ((sVar6 < 1) && (*(char *)(iVar1 + 0x12e) == '\0')) {
+          bVar5 = true;
+          if ((uVar8 & 0xffffffff) != ((ulonglong)*(uint *)(iVar4 + 0x228) - 1 & 0xffffffff)) {
+            iVar1 = (int)(((ulonglong)*(uint *)(iVar4 + 0x228) + 0x24 & 0xffffffff) << 3);
+            iVar2 = (int)((uVar8 + 0x25 & 0xffffffff) << 3);
+            *(undefined4 *)(iVar2 + iVar4) = *(undefined4 *)(iVar1 + iVar4);
+            *(undefined4 *)(iVar2 + iVar4 + 4) = *(undefined4 *)(iVar1 + iVar4 + 4);
+          }
+          puVar9 = (undefined4 *)((*(int *)(iVar4 + 0x228) + 0x24) * 8 + iVar4);
+          *puVar9 = 0;
+          puVar9[1] = 0;
+          *(int *)(iVar4 + 0x228) = *(int *)(iVar4 + 0x228) + -1;
+        }
+        break;
+      }
+      uVar8 = uVar8 + 1;
+      piVar7 = piVar7 + 2;
+    } while ((uVar8 & 0xffffffff) < (ulonglong)*(uint *)(iVar4 + 0x228));
+  }
+  if ((bVar5) && (lVar3 = XNetUnregisterInAddr(*param_2), lVar3 != 0)) {
+    bdLogMessage(1,0xffffffff822afa20,0xffffffff822b9e14,0xffffffff822b9e70,0xffffffff822b9f58,0x107
+                 ,0xffffffff822b9f24);
+  }
+  bdMutex__unlock(iVar4 + 0x22c);
+  return;
 }
 
 

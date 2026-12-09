@@ -2,10 +2,58 @@
 
 // 082A8C460  mp_div_3  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtommath-0.41/bn_mp_div_3.c:21)
 
-void mp_div_3(void)
+undefined8 mp_div_3(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  uint *puVar2;
+  undefined8 uVar1;
+  ulonglong uVar3;
+  longlong lVar4;
+  ulonglong uVar5;
+  ulonglong uVar6;
+  ulonglong uVar7;
+  uint local_30 [2];
+  uint local_28;
+  int local_24;
+  
+  puVar2 = (uint *)FUN_82a8cfdc();
+  uVar1 = mp_init_size(local_30,*puVar2);
+  if ((int)uVar1 == 0) {
+    local_30[0] = *puVar2;
+    uVar7 = 0;
+    local_28 = puVar2[2];
+    uVar3 = (ulonglong)local_30[0] - 1;
+    if (-1 < (longlong)uVar3) {
+      lVar4 = (uVar3 & 0x3fffffff) << 2;
+      do {
+        uVar7 = (ulonglong)*(uint *)((int)lVar4 + puVar2[3]) | uVar7 << 0x1c;
+        if (uVar7 < 3) {
+          uVar6 = 0;
+        }
+        else {
+          uVar6 = uVar7 * 0x5555555 >> 0x1c;
+          uVar7 = uVar6 * -3 + uVar7;
+          if (2 < uVar7) {
+            uVar5 = uVar7 / 3;
+            uVar7 = uVar7 % 3;
+            uVar6 = uVar5 + uVar6;
+          }
+        }
+        uVar3 = uVar3 - 1;
+        *(int *)((int)lVar4 + local_24) = (int)uVar6;
+        lVar4 = lVar4 + -4;
+      } while (-1 < (longlong)uVar3);
+    }
+    if ((param_3 & 0xffffffff) != 0) {
+      *(undefined4 *)param_3 = (int)uVar7;
+    }
+    if ((param_2 & 0xffffffff) != 0) {
+      mp_clamp(local_30);
+      mp_exch(local_30,param_2);
+    }
+    mp_clear(local_30);
+    uVar1 = 0;
+  }
+  return uVar1;
 }
 

@@ -4,6 +4,15 @@
 
 ; 0828F8A68  __stvx  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/xb2sdk/include/xbox/vectorintrinsics.h:104)
 
+; 0828F8A70  TRACK_com_math  (universal/com_math.cpp:189)
+  0828F8A70  3D60821F             lis r11,-0x7de1
+  0828F8A74  3D4082E0             lis r10,-0x7d20
+  0828F8A78  38AB6EF0             addi r5,r11,0x6ef0
+  0828F8A7C  386AFD08             subi r3,r10,0x2f8
+  0828F8A80  38C0000A             li r6,0xa
+  0828F8A84  38800798             li r4,0x798
+  0828F8A88  4BE7B5C0             b 0x82774048
+
 ; 0828F8A90  I_random  (universal/com_math.cpp:200)
   0828F8A90  7D8802A6             mfspr r12,LR
   0828F8A94  9181FFF8             stw r12,-0x8(r1)
@@ -48,6 +57,78 @@
 ; 0828FB158  GaussianRandom  (universal/com_math.cpp:212)
   0828FB158  7D8802A6             mfspr r12,LR
   0828FB15C  483833CD             bl 0x82c7e528
+  0828FB160  3981FFD8             subi r12,r1,0x28
+  0828FB164  4838381D             bl 0x82c7e980
+  0828FB168  9421FF40             stwu r1,-0xc0(r1)
+  0828FB16C  3D60821F             lis r11,-0x7de1
+  0828FB170  3D408200             lis r10,-0x7e00
+  0828FB174  7C7F1B78             or r31,r3,r3
+  0828FB178  7C9C2378             or r28,r4,r4
+  0828FB17C  2B030000             cmplwi cr6,r3,0x0
+  0828FB180  3BCB7160             addi r30,r11,0x7160
+  0828FB184  3BAA0C0C             addi r29,r10,0xc0c
+  0828FB188  409A0020             bne cr6,0x828fb1a8
+  0828FB18C  3D60821F             lis r11,-0x7de1
+  0828FB190  7FA6EB78             or r6,r29,r29
+  0828FB194  38EB733C             addi r7,r11,0x733c
+  0828FB198  7FC3F378             or r3,r30,r30
+  0828FB19C  38A00000             li r5,0x0
+  0828FB1A0  388000D9             li r4,0xd9
+  0828FB1A4  4BFF29BD             bl 0x828edb60
+LAB_828fb1a8:
+  0828FB1A8  2B1C0000             cmplwi cr6,r28,0x0
+  0828FB1AC  409A0020             bne cr6,0x828fb1cc
+  0828FB1B0  3D60821F             lis r11,-0x7de1
+  0828FB1B4  7FA6EB78             or r6,r29,r29
+  0828FB1B8  38EB7338             addi r7,r11,0x7338
+  0828FB1BC  7FC3F378             or r3,r30,r30
+  0828FB1C0  38A00000             li r5,0x0
+  0828FB1C4  388000DA             li r4,0xda
+  0828FB1C8  4BFF2999             bl 0x828edb60
+LAB_828fb1cc:
+  0828FB1CC  3D608200             lis r11,-0x7e00
+  0828FB1D0  3D408200             lis r10,-0x7e00
+  0828FB1D4  3D208204             lis r9,-0x7dfc
+  0828FB1D8  C3AB1214             lfs f29,0x1214(r11)
+  0828FB1DC  C34A2130             lfs f26,0x2130(r10)
+  0828FB1E0  C3692054             lfs f27,0x2054(r9)
+LAB_828fb1e4:
+  0828FB1E4  4838B615             bl 0x82c867f8
+  0828FB1E8  7C6B07B4             extsw r11,r3
+  0828FB1EC  F9610050             std r11,0x50(r1)
+  0828FB1F0  C8010050             lfd f0,0x50(r1)
+  0828FB1F4  FDA0069C             fcfid f13,f0
+  0828FB1F8  FD806818             frsp f12,f13
+  0828FB1FC  ED6C06F2             fmuls f11,f12,f27
+  0828FB200  EFEBEEB8             fmsubs f31,f11,f26,f29
+  0828FB204  4838B5F5             bl 0x82c867f8
+  0828FB208  7C6A07B4             extsw r10,r3
+  0828FB20C  ED5F07F2             fmuls f10,f31,f31
+  0828FB210  F9410058             std r10,0x58(r1)
+  0828FB214  C9210058             lfd f9,0x58(r1)
+  0828FB218  FD004E9C             fcfid f8,f9
+  0828FB21C  FCE04018             frsp f7,f8
+  0828FB220  ECC706F2             fmuls f6,f7,f27
+  0828FB224  EFC6EEB8             fmsubs f30,f6,f26,f29
+  0828FB228  EF9E57BA             fmadds f28,f30,f30,f10
+  0828FB22C  FF1CE800             fcmpu cr6,f28,f29
+  0828FB230  4199FFB4             bgt cr6,0x828fb1e4
+  0828FB234  FC20E090             fmr f1,f28
+  0828FB238  48386D71             bl 0x82c81fa8
+  0828FB23C  FDA00818             frsp f13,f1
+  0828FB240  3D608202             lis r11,-0x7dfe
+  0828FB244  C00B0AB4             lfs f0,0xab4(r11)
+  0828FB248  ED8DE024             fdivs f12,f13,f28
+  0828FB24C  ED6C0032             fmuls f11,f12,f0
+  0828FB250  ED40582C             fsqrts f10,f11
+  0828FB254  ED2A07F2             fmuls f9,f10,f31
+  0828FB258  D13F0000             stfs f9,0x0(r31)
+  0828FB25C  ED0A07B2             fmuls f8,f10,f30
+  0828FB260  D11C0000             stfs f8,0x0(r28)
+  0828FB264  382100C0             addi r1,r1,0xc0
+  0828FB268  3981FFD8             subi r12,r1,0x28
+  0828FB26C  48383761             bl 0x82c7e9cc
+  0828FB270  48383308             b 0x82c7e578
 
 ; 0828F8B28  RandWithSeed  (universal/com_math.cpp:235)
   0828F8B28  3D6041C6             lis r11,0x41c6
@@ -168,14 +249,225 @@
 ; 0828FB408  UniformPointsInCircle  (universal/com_math.cpp:296)
   0828FB408  7D8802A6             mfspr r12,LR
   0828FB40C  48383119             bl 0x82c7e524
+  0828FB410  9421FF70             stwu r1,-0x90(r1)
+  0828FB414  3D60821F             lis r11,-0x7de1
+  0828FB418  3D408200             lis r10,-0x7e00
+  0828FB41C  7C7C1B78             or r28,r3,r3
+  0828FB420  7C9F2378             or r31,r4,r4
+  0828FB424  7CBB2B78             or r27,r5,r5
+  0828FB428  2B040000             cmplwi cr6,r4,0x0
+  0828FB42C  3BCB7160             addi r30,r11,0x7160
+  0828FB430  3BAA0C0C             addi r29,r10,0xc0c
+  0828FB434  409A0020             bne cr6,0x828fb454
+  0828FB438  3D60820D             lis r11,-0x7df3
+  0828FB43C  7FA6EB78             or r6,r29,r29
+  0828FB440  38EB53A0             addi r7,r11,0x53a0
+  0828FB444  7FC3F378             or r3,r30,r30
+  0828FB448  38A00000             li r5,0x0
+  0828FB44C  38800133             li r4,0x133
+  0828FB450  4BFF2711             bl 0x828edb60
+LAB_828fb454:
+  0828FB454  2B1B0008             cmplwi cr6,r27,0x8
+  0828FB458  40980020             bge cr6,0x828fb478
+  0828FB45C  3D60821F             lis r11,-0x7de1
+  0828FB460  7FA6EB78             or r6,r29,r29
+  0828FB464  38EB7354             addi r7,r11,0x7354
+  0828FB468  7FC3F378             or r3,r30,r30
+  0828FB46C  38A00000             li r5,0x0
+  0828FB470  38800134             li r4,0x134
+  0828FB474  4BFF26ED             bl 0x828edb60
+LAB_828fb478:
+  0828FB478  7B8B0020             rldicl r11,r28,0x0,0x20
+  0828FB47C  3D408200             lis r10,-0x7e00
+  0828FB480  F9610050             std r11,0x50(r1)
+  0828FB484  C8010050             lfd f0,0x50(r1)
+  0828FB488  FDA0069C             fcfid f13,f0
+  0828FB48C  3CE08200             lis r7,-0x7e00
+  0828FB490  FD406818             frsp f10,f13
+  0828FB494  C18A1214             lfs f12,0x1214(r10)
+  0828FB498  3D20821F             lis r9,-0x7de1
+  0828FB49C  C16718D4             lfs f11,0x18d4(r7)
+  0828FB4A0  3D00821F             lis r8,-0x7de1
+  0828FB4A4  2B1C0000             cmplwi cr6,r28,0x0
+  0828FB4A8  C0097350             lfs f0,0x7350(r9)
+  0828FB4AC  C1A8734C             lfs f13,0x734c(r8)
+  0828FB4B0  ED4C5024             fdivs f10,f12,f10
+  0828FB4B4  ED8A02F2             fmuls f12,f10,f11
+  0828FB4B8  419A0050             beq cr6,0x828fb508
+  0828FB4BC  3D60821F             lis r11,-0x7de1
+  0828FB4C0  7F8903A6             mtspr CTR,r28
+  0828FB4C4  3D40821F             lis r10,-0x7de1
+  0828FB4C8  3D20821F             lis r9,-0x7de1
+  0828FB4CC  C10B7348             lfs f8,0x7348(r11)
+  0828FB4D0  C12A7344             lfs f9,0x7344(r10)
+  0828FB4D4  C1697340             lfs f11,0x7340(r9)
+LAB_828fb4d8:
+  0828FB4D8  ECE0602C             fsqrts f7,f12
+  0828FB4DC  ECCD0272             fmuls f6,f13,f9
+  0828FB4E0  ECA00232             fmuls f5,f0,f8
+  0828FB4E4  EC870372             fmuls f4,f7,f13
+  0828FB4E8  D09F0000             stfs f4,0x0(r31)
+  0828FB4EC  EC670032             fmuls f3,f7,f0
+  0828FB4F0  D07F0004             stfs f3,0x4(r31)
+  0828FB4F4  ED8C502A             fadds f12,f12,f10
+  0828FB4F8  7FFFDA14             add r31,r31,r27
+  0828FB4FC  EC0032F8             fmsubs f0,f0,f11,f6
+  0828FB500  EDAD2AF8             fmsubs f13,f13,f11,f5
+  0828FB504  4200FFD4             bdnz 0x828fb4d8
+LAB_828fb508:
+  0828FB508  38210090             addi r1,r1,0x90
+  0828FB50C  48383068             b 0x82c7e574
 
 ; 0828FB510  UniformPointsOnHemisphere  (universal/com_math.cpp:333)
   0828FB510  7D8802A6             mfspr r12,LR
   0828FB514  48383011             bl 0x82c7e524
+  0828FB518  9421FF70             stwu r1,-0x90(r1)
+  0828FB51C  3D60821F             lis r11,-0x7de1
+  0828FB520  3D408200             lis r10,-0x7e00
+  0828FB524  7C7E1B78             or r30,r3,r3
+  0828FB528  7C9F2378             or r31,r4,r4
+  0828FB52C  7CBB2B78             or r27,r5,r5
+  0828FB530  2B040000             cmplwi cr6,r4,0x0
+  0828FB534  3BAB7160             addi r29,r11,0x7160
+  0828FB538  3B8A0C0C             addi r28,r10,0xc0c
+  0828FB53C  409A0020             bne cr6,0x828fb55c
+  0828FB540  3D60820D             lis r11,-0x7df3
+  0828FB544  7F86E378             or r6,r28,r28
+  0828FB548  38EB53A0             addi r7,r11,0x53a0
+  0828FB54C  7FA3EB78             or r3,r29,r29
+  0828FB550  38A00000             li r5,0x0
+  0828FB554  38800159             li r4,0x159
+  0828FB558  4BFF2609             bl 0x828edb60
+LAB_828fb55c:
+  0828FB55C  2B1B000C             cmplwi cr6,r27,0xc
+  0828FB560  40980020             bge cr6,0x828fb580
+  0828FB564  3D60821F             lis r11,-0x7de1
+  0828FB568  7F86E378             or r6,r28,r28
+  0828FB56C  38EB7370             addi r7,r11,0x7370
+  0828FB570  7FA3EB78             or r3,r29,r29
+  0828FB574  38A00000             li r5,0x0
+  0828FB578  3880015A             li r4,0x15a
+  0828FB57C  4BFF25E5             bl 0x828edb60
+LAB_828fb580:
+  0828FB580  7BCB0020             rldicl r11,r30,0x0,0x20
+  0828FB584  3D408200             lis r10,-0x7e00
+  0828FB588  F9610050             std r11,0x50(r1)
+  0828FB58C  C8010050             lfd f0,0x50(r1)
+  0828FB590  FDA0069C             fcfid f13,f0
+  0828FB594  3D208200             lis r9,-0x7e00
+  0828FB598  FD606818             frsp f11,f13
+  0828FB59C  C14A1214             lfs f10,0x1214(r10)
+  0828FB5A0  3D008200             lis r8,-0x7e00
+  0828FB5A4  C00918D4             lfs f0,0x18d4(r9)
+  0828FB5A8  2B1E0000             cmplwi cr6,r30,0x0
+  0828FB5AC  FD805090             fmr f12,f10
+  0828FB5B0  C1A812C4             lfs f13,0x12c4(r8)
+  0828FB5B4  ED2A5824             fdivs f9,f10,f11
+  0828FB5B8  EC090032             fmuls f0,f9,f0
+  0828FB5BC  419A005C             beq cr6,0x828fb618
+  0828FB5C0  3D40821F             lis r10,-0x7de1
+  0828FB5C4  7FC903A6             mtspr CTR,r30
+  0828FB5C8  3D20821F             lis r9,-0x7de1
+  0828FB5CC  3D00821F             lis r8,-0x7de1
+  0828FB5D0  397F0008             addi r11,r31,0x8
+  0828FB5D4  C0EA7348             lfs f7,0x7348(r10)
+  0828FB5D8  C1097344             lfs f8,0x7344(r9)
+  0828FB5DC  C1687340             lfs f11,0x7340(r8)
+LAB_828fb5e0:
+  0828FB5E0  ECC0503C             fnmsubs f6,f0,f0,f10
+  0828FB5E4  D00B0000             stfs f0,0x0(r11)
+  0828FB5E8  ECAC0232             fmuls f5,f12,f8
+  0828FB5EC  EC8D01F2             fmuls f4,f13,f7
+  0828FB5F0  EC00482A             fadds f0,f0,f9
+  0828FB5F4  EC60302C             fsqrts f3,f6
+  0828FB5F8  EC430332             fmuls f2,f3,f12
+  0828FB5FC  D04BFFF8             stfs f2,-0x8(r11)
+  0828FB600  EC230372             fmuls f1,f3,f13
+  0828FB604  D02BFFFC             stfs f1,-0x4(r11)
+  0828FB608  EDAD2AF8             fmsubs f13,f13,f11,f5
+  0828FB60C  7D6BDA14             add r11,r11,r27
+  0828FB610  ED8C22F8             fmsubs f12,f12,f11,f4
+  0828FB614  4200FFCC             bdnz 0x828fb5e0
+LAB_828fb618:
+  0828FB618  38210090             addi r1,r1,0x90
+  0828FB61C  48382F58             b 0x82c7e574
 
 ; 0828FB620  UniformPointsOnSphere  (universal/com_math.cpp:373)
   0828FB620  7D8802A6             mfspr r12,LR
   0828FB624  48382F01             bl 0x82c7e524
+  0828FB628  9421FF70             stwu r1,-0x90(r1)
+  0828FB62C  3D60821F             lis r11,-0x7de1
+  0828FB630  3D408200             lis r10,-0x7e00
+  0828FB634  7C7E1B78             or r30,r3,r3
+  0828FB638  7C9F2378             or r31,r4,r4
+  0828FB63C  7CBB2B78             or r27,r5,r5
+  0828FB640  2B040000             cmplwi cr6,r4,0x0
+  0828FB644  3BAB7160             addi r29,r11,0x7160
+  0828FB648  3B8A0C0C             addi r28,r10,0xc0c
+  0828FB64C  409A0020             bne cr6,0x828fb66c
+  0828FB650  3D60820D             lis r11,-0x7df3
+  0828FB654  7F86E378             or r6,r28,r28
+  0828FB658  38EB53A0             addi r7,r11,0x53a0
+  0828FB65C  7FA3EB78             or r3,r29,r29
+  0828FB660  38A00000             li r5,0x0
+  0828FB664  38800181             li r4,0x181
+  0828FB668  4BFF24F9             bl 0x828edb60
+LAB_828fb66c:
+  0828FB66C  2B1B000C             cmplwi cr6,r27,0xc
+  0828FB670  40980020             bge cr6,0x828fb690
+  0828FB674  3D60821F             lis r11,-0x7de1
+  0828FB678  7F86E378             or r6,r28,r28
+  0828FB67C  38EB7370             addi r7,r11,0x7370
+  0828FB680  7FA3EB78             or r3,r29,r29
+  0828FB684  38A00000             li r5,0x0
+  0828FB688  38800182             li r4,0x182
+  0828FB68C  4BFF24D5             bl 0x828edb60
+LAB_828fb690:
+  0828FB690  7BCB0020             rldicl r11,r30,0x0,0x20
+  0828FB694  3D408200             lis r10,-0x7e00
+  0828FB698  F9610050             std r11,0x50(r1)
+  0828FB69C  C8010050             lfd f0,0x50(r1)
+  0828FB6A0  FDA0069C             fcfid f13,f0
+  0828FB6A4  3D208200             lis r9,-0x7e00
+  0828FB6A8  FD406818             frsp f10,f13
+  0828FB6AC  C16A1214             lfs f11,0x1214(r10)
+  0828FB6B0  3D008200             lis r8,-0x7e00
+  0828FB6B4  C18918D4             lfs f12,0x18d4(r9)
+  0828FB6B8  2B1E0000             cmplwi cr6,r30,0x0
+  0828FB6BC  FDA05890             fmr f13,f11
+  0828FB6C0  C00812C4             lfs f0,0x12c4(r8)
+  0828FB6C4  ED2B5024             fdivs f9,f11,f10
+  0828FB6C8  ED890332             fmuls f12,f9,f12
+  0828FB6CC  419A0068             beq cr6,0x828fb734
+  0828FB6D0  3D40821F             lis r10,-0x7de1
+  0828FB6D4  7FC903A6             mtspr CTR,r30
+  0828FB6D8  3D20821F             lis r9,-0x7de1
+  0828FB6DC  3D00821F             lis r8,-0x7de1
+  0828FB6E0  3CE08200             lis r7,-0x7e00
+  0828FB6E4  397F0008             addi r11,r31,0x8
+  0828FB6E8  C0CA7348             lfs f6,0x7348(r10)
+  0828FB6EC  C0E97344             lfs f7,0x7344(r9)
+  0828FB6F0  C1487340             lfs f10,0x7340(r8)
+  0828FB6F4  C1072130             lfs f8,0x2130(r7)
+LAB_828fb6f8:
+  0828FB6F8  ECAC5A38             fmsubs f5,f12,f8,f11
+  0828FB6FC  D0AB0000             stfs f5,0x0(r11)
+  0828FB700  EC8D01F2             fmuls f4,f13,f7
+  0828FB704  EC6001B2             fmuls f3,f0,f6
+  0828FB708  ED8C482A             fadds f12,f12,f9
+  0828FB70C  EC45597C             fnmsubs f2,f5,f5,f11
+  0828FB710  EC20102C             fsqrts f1,f2
+  0828FB714  ECA10372             fmuls f5,f1,f13
+  0828FB718  D0ABFFF8             stfs f5,-0x8(r11)
+  0828FB71C  EC410032             fmuls f2,f1,f0
+  0828FB720  D04BFFFC             stfs f2,-0x4(r11)
+  0828FB724  EC0022B8             fmsubs f0,f0,f10,f4
+  0828FB728  7D6BDA14             add r11,r11,r27
+  0828FB72C  EDAD1AB8             fmsubs f13,f13,f10,f3
+  0828FB730  4200FFC8             bdnz 0x828fb6f8
+LAB_828fb734:
+  0828FB734  38210090             addi r1,r1,0x90
+  0828FB738  48382E3C             b 0x82c7e574
 
 ; 0828FB740  LinearTrack  (universal/com_math.cpp:418)
   0828FB740  EDA11028             fsubs f13,f1,f2
@@ -844,6 +1136,71 @@ LAB_828fbc8c:
   0828FBC98  EBE1FFF0             ld r31,-0x10(r1)
   0828FBC9C  4E800020             blr
 
+; 0828FBCA0  Vec3ProjectionCoords  (universal/com_math.cpp:776)
+  0828FBCA0  C1830000             lfs f12,0x0(r3)
+  0828FBCA4  C0030008             lfs f0,0x8(r3)
+  0828FBCA8  ED6C0332             fmuls f11,f12,f12
+  0828FBCAC  EC000032             fmuls f0,f0,f0
+  0828FBCB0  C1A30004             lfs f13,0x4(r3)
+  0828FBCB4  EDAD0372             fmuls f13,f13,f13
+  0828FBCB8  FF005800             fcmpu cr6,f0,f11
+  0828FBCBC  41980048             blt cr6,0x828fbd04
+  0828FBCC0  FF006800             fcmpu cr6,f0,f13
+  0828FBCC4  41980040             blt cr6,0x828fbd04
+  0828FBCC8  3D608200             lis r11,-0x7e00
+  0828FBCCC  C1A30008             lfs f13,0x8(r3)
+  0828FBCD0  C00B12C4             lfs f0,0x12c4(r11)
+  0828FBCD4  FF0D0000             fcmpu cr6,f13,f0
+  0828FBCD8  40990018             ble cr6,0x828fbcf0
+  0828FBCDC  39600000             li r11,0x0
+  0828FBCE0  39400001             li r10,0x1
+  0828FBCE4  91640000             stw r11,0x0(r4)
+  0828FBCE8  91450000             stw r10,0x0(r5)
+  0828FBCEC  4E800020             blr
+LAB_828fbcf0:
+  0828FBCF0  39600001             li r11,0x1
+  0828FBCF4  39400000             li r10,0x0
+  0828FBCF8  91640000             stw r11,0x0(r4)
+  0828FBCFC  91450000             stw r10,0x0(r5)
+  0828FBD00  4E800020             blr
+LAB_828fbd04:
+  0828FBD04  FF0D5800             fcmpu cr6,f13,f11
+  0828FBD08  41980048             blt cr6,0x828fbd50
+  0828FBD0C  FF0D0000             fcmpu cr6,f13,f0
+  0828FBD10  41980040             blt cr6,0x828fbd50
+  0828FBD14  3D608200             lis r11,-0x7e00
+  0828FBD18  C1A30004             lfs f13,0x4(r3)
+  0828FBD1C  C00B12C4             lfs f0,0x12c4(r11)
+  0828FBD20  FF0D0000             fcmpu cr6,f13,f0
+  0828FBD24  40990018             ble cr6,0x828fbd3c
+  0828FBD28  39600002             li r11,0x2
+  0828FBD2C  39400000             li r10,0x0
+  0828FBD30  91640000             stw r11,0x0(r4)
+  0828FBD34  91450000             stw r10,0x0(r5)
+  0828FBD38  4E800020             blr
+LAB_828fbd3c:
+  0828FBD3C  39600000             li r11,0x0
+  0828FBD40  39400002             li r10,0x2
+  0828FBD44  91640000             stw r11,0x0(r4)
+  0828FBD48  91450000             stw r10,0x0(r5)
+  0828FBD4C  4E800020             blr
+LAB_828fbd50:
+  0828FBD50  3D608200             lis r11,-0x7e00
+  0828FBD54  C00B12C4             lfs f0,0x12c4(r11)
+  0828FBD58  FF0C0000             fcmpu cr6,f12,f0
+  0828FBD5C  40990018             ble cr6,0x828fbd74
+  0828FBD60  39600001             li r11,0x1
+  0828FBD64  39400002             li r10,0x2
+  0828FBD68  91640000             stw r11,0x0(r4)
+  0828FBD6C  91450000             stw r10,0x0(r5)
+  0828FBD70  4E800020             blr
+LAB_828fbd74:
+  0828FBD74  39600002             li r11,0x2
+  0828FBD78  39400001             li r10,0x1
+  0828FBD7C  91640000             stw r11,0x0(r4)
+  0828FBD80  91450000             stw r10,0x0(r5)
+  0828FBD84  4E800020             blr
+
 ; 0828FBD88  Vec2Normalize  (universal/com_math.cpp:828)
   0828FBD88  C1A30004             lfs f13,0x4(r3)
   0828FBD8C  3D608200             lis r11,-0x7e00
@@ -917,14 +1274,196 @@ LAB_828fbc8c:
 ; 0828F8F20  Vec3Rotate  (universal/com_math.cpp:879)
   0828F8F20  7D8802A6             mfspr r12,LR
   0828F8F24  48385609             bl 0x82c7e52c
+  0828F8F28  9421FF90             stwu r1,-0x70(r1)
+  0828F8F2C  7C7F1B78             or r31,r3,r3
+  0828F8F30  7C9E2378             or r30,r4,r4
+  0828F8F34  7CBD2B78             or r29,r5,r5
+  0828F8F38  7F032840             cmplw cr6,r3,r5
+  0828F8F3C  409A0028             bne cr6,0x828f8f64
+  0828F8F40  3D608201             lis r11,-0x7dff
+  0828F8F44  3D408200             lis r10,-0x7e00
+  0828F8F48  3D20821F             lis r9,-0x7de1
+  0828F8F4C  38EB009C             addi r7,r11,0x9c
+  0828F8F50  38CA0C0C             addi r6,r10,0xc0c
+  0828F8F54  38697160             addi r3,r9,0x7160
+  0828F8F58  38A00000             li r5,0x0
+  0828F8F5C  38800370             li r4,0x370
+  0828F8F60  4BFF4C01             bl 0x828edb60
+LAB_828f8f64:
+  0828F8F64  C01E0004             lfs f0,0x4(r30)
+  0828F8F68  C1BF0004             lfs f13,0x4(r31)
+  0828F8F6C  ED800372             fmuls f12,f0,f13
+  0828F8F70  C17E0008             lfs f11,0x8(r30)
+  0828F8F74  C15F0008             lfs f10,0x8(r31)
+  0828F8F78  C13F0000             lfs f9,0x0(r31)
+  0828F8F7C  C11E0000             lfs f8,0x0(r30)
+  0828F8F80  ECEB62BA             fmadds f7,f11,f10,f12
+  0828F8F84  ECC93A3A             fmadds f6,f9,f8,f7
+  0828F8F88  D0DD0000             stfs f6,0x0(r29)
+  0828F8F8C  C0BE000C             lfs f5,0xc(r30)
+  0828F8F90  C09F0000             lfs f4,0x0(r31)
+  0828F8F94  C07E0010             lfs f3,0x10(r30)
+  0828F8F98  C05F0004             lfs f2,0x4(r31)
+  0828F8F9C  C03E0014             lfs f1,0x14(r30)
+  0828F8FA0  C01F0008             lfs f0,0x8(r31)
+  0828F8FA4  EDA10032             fmuls f13,f1,f0
+  0828F8FA8  ED85693A             fmadds f12,f5,f4,f13
+  0828F8FAC  ED6360BA             fmadds f11,f3,f2,f12
+  0828F8FB0  D17D0004             stfs f11,0x4(r29)
+  0828F8FB4  C15E0018             lfs f10,0x18(r30)
+  0828F8FB8  C13F0000             lfs f9,0x0(r31)
+  0828F8FBC  C11E001C             lfs f8,0x1c(r30)
+  0828F8FC0  C0FF0004             lfs f7,0x4(r31)
+  0828F8FC4  C0DE0020             lfs f6,0x20(r30)
+  0828F8FC8  C0BF0008             lfs f5,0x8(r31)
+  0828F8FCC  EC860172             fmuls f4,f6,f5
+  0828F8FD0  EC6A227A             fmadds f3,f10,f9,f4
+  0828F8FD4  EC4819FA             fmadds f2,f8,f7,f3
+  0828F8FD8  D05D0008             stfs f2,0x8(r29)
+  0828F8FDC  38210070             addi r1,r1,0x70
+  0828F8FE0  4838559C             b 0x82c7e57c
 
 ; 0828F8FE8  Vec3RotateTranspose  (universal/com_math.cpp:888)
   0828F8FE8  7D8802A6             mfspr r12,LR
   0828F8FEC  48385541             bl 0x82c7e52c
+  0828F8FF0  9421FF90             stwu r1,-0x70(r1)
+  0828F8FF4  7C7F1B78             or r31,r3,r3
+  0828F8FF8  7C9E2378             or r30,r4,r4
+  0828F8FFC  7CBD2B78             or r29,r5,r5
+  0828F9000  7F032840             cmplw cr6,r3,r5
+  0828F9004  409A0028             bne cr6,0x828f902c
+  0828F9008  3D608201             lis r11,-0x7dff
+  0828F900C  3D408200             lis r10,-0x7e00
+  0828F9010  3D20821F             lis r9,-0x7de1
+  0828F9014  38EB009C             addi r7,r11,0x9c
+  0828F9018  38CA0C0C             addi r6,r10,0xc0c
+  0828F901C  38697160             addi r3,r9,0x7160
+  0828F9020  38A00000             li r5,0x0
+  0828F9024  38800379             li r4,0x379
+  0828F9028  4BFF4B39             bl 0x828edb60
+LAB_828f902c:
+  0828F902C  C01E000C             lfs f0,0xc(r30)
+  0828F9030  C1BF0004             lfs f13,0x4(r31)
+  0828F9034  ED800372             fmuls f12,f0,f13
+  0828F9038  C17E0018             lfs f11,0x18(r30)
+  0828F903C  C15F0008             lfs f10,0x8(r31)
+  0828F9040  C13F0000             lfs f9,0x0(r31)
+  0828F9044  C11E0000             lfs f8,0x0(r30)
+  0828F9048  ECEB62BA             fmadds f7,f11,f10,f12
+  0828F904C  ECC93A3A             fmadds f6,f9,f8,f7
+  0828F9050  D0DD0000             stfs f6,0x0(r29)
+  0828F9054  C0BE0004             lfs f5,0x4(r30)
+  0828F9058  C09F0000             lfs f4,0x0(r31)
+  0828F905C  C07E0010             lfs f3,0x10(r30)
+  0828F9060  C05F0004             lfs f2,0x4(r31)
+  0828F9064  C03E001C             lfs f1,0x1c(r30)
+  0828F9068  C01F0008             lfs f0,0x8(r31)
+  0828F906C  EDA10032             fmuls f13,f1,f0
+  0828F9070  ED85693A             fmadds f12,f5,f4,f13
+  0828F9074  ED6360BA             fmadds f11,f3,f2,f12
+  0828F9078  D17D0004             stfs f11,0x4(r29)
+  0828F907C  C15E0008             lfs f10,0x8(r30)
+  0828F9080  C13F0000             lfs f9,0x0(r31)
+  0828F9084  C11E0014             lfs f8,0x14(r30)
+  0828F9088  C0FF0004             lfs f7,0x4(r31)
+  0828F908C  C0DE0020             lfs f6,0x20(r30)
+  0828F9090  C0BF0008             lfs f5,0x8(r31)
+  0828F9094  EC860172             fmuls f4,f6,f5
+  0828F9098  EC6A227A             fmadds f3,f10,f9,f4
+  0828F909C  EC4819FA             fmadds f2,f8,f7,f3
+  0828F90A0  D05D0008             stfs f2,0x8(r29)
+  0828F90A4  38210070             addi r1,r1,0x70
+  0828F90A8  483854D4             b 0x82c7e57c
 
 ; 0828FBE90  RotationMatrix  (universal/com_math.cpp:897)
   0828FBE90  7D8802A6             mfspr r12,LR
   0828FBE94  48382695             bl 0x82c7e528
+  0828FBE98  DBC1FFC8             stfd f30,-0x38(r1)
+  0828FBE9C  DBE1FFD0             stfd f31,-0x30(r1)
+  0828FBEA0  9421FF70             stwu r1,-0x90(r1)
+  0828FBEA4  3D208200             lis r9,-0x7e00
+  0828FBEA8  C1A30000             lfs f13,0x0(r3)
+  0828FBEAC  3D60821F             lis r11,-0x7de1
+  0828FBEB0  FFE00890             fmr f31,f1
+  0828FBEB4  3D408200             lis r10,-0x7e00
+  0828FBEB8  7C7E1B78             or r30,r3,r3
+  0828FBEBC  7CBF2B78             or r31,r5,r5
+  0828FBEC0  C00912C4             lfs f0,0x12c4(r9)
+  0828FBEC4  3BAB7160             addi r29,r11,0x7160
+  0828FBEC8  3B8A0C0C             addi r28,r10,0xc0c
+  0828FBECC  FF0D0000             fcmpu cr6,f13,f0
+  0828FBED0  409A0038             bne cr6,0x828fbf08
+  0828FBED4  C1A30004             lfs f13,0x4(r3)
+  0828FBED8  FF0D0000             fcmpu cr6,f13,f0
+  0828FBEDC  409A002C             bne cr6,0x828fbf08
+  0828FBEE0  C1A30008             lfs f13,0x8(r3)
+  0828FBEE4  FF0D0000             fcmpu cr6,f13,f0
+  0828FBEE8  409A0020             bne cr6,0x828fbf08
+  0828FBEEC  3D60821F             lis r11,-0x7de1
+  0828FBEF0  7F86E378             or r6,r28,r28
+  0828FBEF4  38EB73A0             addi r7,r11,0x73a0
+  0828FBEF8  7FA3EB78             or r3,r29,r29
+  0828FBEFC  38A00000             li r5,0x0
+  0828FBF00  38800389             li r4,0x389
+  0828FBF04  4BFF1C5D             bl 0x828edb60
+LAB_828fbf08:
+  0828FBF08  D3E10050             stfs f31,0x50(r1)
+  0828FBF0C  81610050             lwz r11,0x50(r1)
+  0828FBF10  3D407F80             lis r10,0x7f80
+  0828FBF14  55690050             rlwinm r9,r11,0x0,0x1,0x8
+  0828FBF18  7F095000             cmpw cr6,r9,r10
+  0828FBF1C  409A0020             bne cr6,0x828fbf3c
+  0828FBF20  3D60821F             lis r11,-0x7de1
+  0828FBF24  7F86E378             or r6,r28,r28
+  0828FBF28  38EB738C             addi r7,r11,0x738c
+  0828FBF2C  7FA3EB78             or r3,r29,r29
+  0828FBF30  38A00000             li r5,0x0
+  0828FBF34  3880038A             li r4,0x38a
+  0828FBF38  4BFF1C29             bl 0x828edb60
+LAB_828fbf3c:
+  0828FBF3C  FC20F890             fmr f1,f31
+  0828FBF40  48382701             bl 0x82c7e640
+  0828FBF44  FFC00818             frsp f30,f1
+  0828FBF48  FC20F890             fmr f1,f31
+  0828FBF4C  483827D5             bl 0x82c7e720
+  0828FBF50  FDA00818             frsp f13,f1
+  0828FBF54  3D608200             lis r11,-0x7e00
+  0828FBF58  C19E0000             lfs f12,0x0(r30)
+  0828FBF5C  C17E0004             lfs f11,0x4(r30)
+  0828FBF60  ED4C07B2             fmuls f10,f12,f30
+  0828FBF64  C13E0008             lfs f9,0x8(r30)
+  0828FBF68  ED0B07B2             fmuls f8,f11,f30
+  0828FBF6C  ECE907B2             fmuls f7,f9,f30
+  0828FBF70  C00B1214             lfs f0,0x1214(r11)
+  0828FBF74  ECC06828             fsubs f6,f0,f13
+  0828FBF78  ECAC01B2             fmuls f5,f12,f6
+  0828FBF7C  EC8B01B2             fmuls f4,f11,f6
+  0828FBF80  EC6901B2             fmuls f3,f9,f6
+  0828FBF84  EC490172             fmuls f2,f9,f5
+  0828FBF88  EC2C0132             fmuls f1,f12,f4
+  0828FBF8C  EC0B00F2             fmuls f0,f11,f3
+  0828FBF90  ED8C697A             fmadds f12,f12,f5,f13
+  0828FBF94  D19F0000             stfs f12,0x0(r31)
+  0828FBF98  ED6B693A             fmadds f11,f11,f4,f13
+  0828FBF9C  D17F0010             stfs f11,0x10(r31)
+  0828FBFA0  ED2968FA             fmadds f9,f9,f3,f13
+  0828FBFA4  D13F0020             stfs f9,0x20(r31)
+  0828FBFA8  ECC8102A             fadds f6,f8,f2
+  0828FBFAC  D0DF0008             stfs f6,0x8(r31)
+  0828FBFB0  ECA13828             fsubs f5,f1,f7
+  0828FBFB4  D0BF0004             stfs f5,0x4(r31)
+  0828FBFB8  EC87082A             fadds f4,f7,f1
+  0828FBFBC  D09F000C             stfs f4,0xc(r31)
+  0828FBFC0  EC605028             fsubs f3,f0,f10
+  0828FBFC4  D07F0014             stfs f3,0x14(r31)
+  0828FBFC8  EC424028             fsubs f2,f2,f8
+  0828FBFCC  D05F0018             stfs f2,0x18(r31)
+  0828FBFD0  EC2A002A             fadds f1,f10,f0
+  0828FBFD4  D03F001C             stfs f1,0x1c(r31)
+  0828FBFD8  38210090             addi r1,r1,0x90
+  0828FBFDC  CBC1FFC8             lfd f30,-0x38(r1)
+  0828FBFE0  CBE1FFD0             lfd f31,-0x30(r1)
+  0828FBFE4  48382594             b 0x82c7e578
 
 ; 0828FBFE8  RotatePointAroundVector  (universal/com_math.cpp:931)
   0828FBFE8  7D8802A6             mfspr r12,LR
@@ -954,10 +1493,34 @@ LAB_828fbc8c:
 ; 082901770  Vec3Basis_LeftHanded  (universal/com_math.cpp:942)
   082901770  7D8802A6             mfspr r12,LR
   082901774  4837CDB9             bl 0x82c7e52c
+  082901778  9421FF90             stwu r1,-0x70(r1)
+  08290177C  7C9E2378             or r30,r4,r4
+  082901780  7CA42B78             or r4,r5,r5
+  082901784  7C7F1B78             or r31,r3,r3
+  082901788  7CBD2B78             or r29,r5,r5
+  08290178C  4BFFAD8D             bl 0x828fc518
+  082901790  7FC5F378             or r5,r30,r30
+  082901794  7FA4EB78             or r4,r29,r29
+  082901798  7FE3FB78             or r3,r31,r31
+  08290179C  4BA2FAB5             bl 0x82331250
+  0829017A0  38210070             addi r1,r1,0x70
+  0829017A4  4837CDD8             b 0x82c7e57c
 
 ; 0829017A8  Vec3Basis_RightHanded  (universal/com_math.cpp:949)
   0829017A8  7D8802A6             mfspr r12,LR
   0829017AC  4837CD81             bl 0x82c7e52c
+  0829017B0  9421FF90             stwu r1,-0x70(r1)
+  0829017B4  7C9E2378             or r30,r4,r4
+  0829017B8  7CA42B78             or r4,r5,r5
+  0829017BC  7C7F1B78             or r31,r3,r3
+  0829017C0  7CBD2B78             or r29,r5,r5
+  0829017C4  4BFFAD55             bl 0x828fc518
+  0829017C8  7FC5F378             or r5,r30,r30
+  0829017CC  7FE4FB78             or r4,r31,r31
+  0829017D0  7FA3EB78             or r3,r29,r29
+  0829017D4  4BA2FA7D             bl 0x82331250
+  0829017D8  38210070             addi r1,r1,0x70
+  0829017DC  4837CDA0             b 0x82c7e57c
 
 ; 0828FC048  vectoyaw  (universal/com_math.cpp:961)
   0828FC048  7D8802A6             mfspr r12,LR
@@ -1535,6 +2098,28 @@ LAB_828fc634:
   0828FC798  ED8401B2             fmuls f12,f4,f6
   0828FC79C  D1810068             stfs f12,0x68(r1)
   0828FC7A0  4BA34AB1             bl 0x82331250
+  0828FC7A4  C17F0004             lfs f11,0x4(r31)
+  0828FC7A8  ED4B02F2             fmuls f10,f11,f11
+  0828FC7AC  C13F0000             lfs f9,0x0(r31)
+  0828FC7B0  C11F0008             lfs f8,0x8(r31)
+  0828FC7B4  ECE9527A             fmadds f7,f9,f9,f10
+  0828FC7B8  ECC83A3A             fmadds f6,f8,f8,f7
+  0828FC7BC  ECA0302C             fsqrts f5,f6
+  0828FC7C0  FC802850             fneg f4,f5
+  0828FC7C4  FC642FEE             fsel f3,f4,f31,f5
+  0828FC7C8  EC5F1824             fdivs f2,f31,f3
+  0828FC7CC  EC2900B2             fmuls f1,f9,f2
+  0828FC7D0  D03F0000             stfs f1,0x0(r31)
+  0828FC7D4  EC0B00B2             fmuls f0,f11,f2
+  0828FC7D8  D01F0004             stfs f0,0x4(r31)
+  0828FC7DC  EDA800B2             fmuls f13,f8,f2
+  0828FC7E0  D1BF0008             stfs f13,0x8(r31)
+  0828FC7E4  38210090             addi r1,r1,0x90
+  0828FC7E8  8181FFF8             lwz r12,-0x8(r1)
+  0828FC7EC  7D8803A6             mtspr LR,r12
+  0828FC7F0  CBE1FFE8             lfd f31,-0x18(r1)
+  0828FC7F4  EBE1FFF0             ld r31,-0x10(r1)
+  0828FC7F8  4E800020             blr
 
 ; 0828FC800  ProjectPointOntoVector  (universal/com_math.cpp:1264)
   0828FC800  C0050004             lfs f0,0x4(r5)
@@ -1581,6 +2166,90 @@ LAB_828fc858:
   0828FC8A0  EC471B3A             fmadds f2,f7,f12,f3
   0828FC8A4  D0460008             stfs f2,0x8(r6)
   0828FC8A8  4E800020             blr
+
+; 0828FC8B0  ProjectPointOntoVectorDir  (universal/com_math.cpp:1285)
+  0828FC8B0  7D8802A6             mfspr r12,LR
+  0828FC8B4  48381C71             bl 0x82c7e524
+  0828FC8B8  9421FF80             stwu r1,-0x80(r1)
+  0828FC8BC  C0050008             lfs f0,0x8(r5)
+  0828FC8C0  3D608200             lis r11,-0x7e00
+  0828FC8C4  ED600032             fmuls f11,f0,f0
+  0828FC8C8  C0250000             lfs f1,0x0(r5)
+  0828FC8CC  C1450004             lfs f10,0x4(r5)
+  0828FC8D0  EC010072             fmuls f0,f1,f1
+  0828FC8D4  3D408204             lis r10,-0x7dfc
+  0828FC8D8  7C7D1B78             or r29,r3,r3
+  0828FC8DC  C1AB1214             lfs f13,0x1214(r11)
+  0828FC8E0  7C9E2378             or r30,r4,r4
+  0828FC8E4  7CBF2B78             or r31,r5,r5
+  0828FC8E8  7CDC3378             or r28,r6,r6
+  0828FC8EC  C18A205C             lfs f12,0x205c(r10)
+  0828FC8F0  7CFB3B78             or r27,r7,r7
+  0828FC8F4  ED2A5ABA             fmadds f9,f10,f10,f11
+  0828FC8F8  ED09002A             fadds f8,f9,f0
+  0828FC8FC  ECE86828             fsubs f7,f8,f13
+  0828FC900  FCC03A10             fabs f6,f7
+  0828FC904  FF066000             fcmpu cr6,f6,f12
+  0828FC908  4198007C             blt cr6,0x828fc984
+  0828FC90C  C1A50008             lfs f13,0x8(r5)
+  0828FC910  FD605090             fmr f11,f10
+  0828FC914  ED8D0372             fmuls f12,f13,f13
+  0828FC918  D9410020             stfd f10,0x20(r1)
+  0828FC91C  FC405090             fmr f2,f10
+  0828FC920  D9A10028             stfd f13,0x28(r1)
+  0828FC924  D8210018             stfd f1,0x18(r1)
+  0828FC928  E8C10028             ld r6,0x28(r1)
+  0828FC92C  E8A10020             ld r5,0x20(r1)
+  0828FC930  3D608205             lis r11,-0x7dfb
+  0828FC934  E8810018             ld r4,0x18(r1)
+  0828FC938  FC606890             fmr f3,f13
+  0828FC93C  386BDAF4             subi r3,r11,0x250c
+  0828FC940  ED4A62BA             fmadds f10,f10,f10,f12
+  0828FC944  ED2A002A             fadds f9,f10,f0
+  0828FC948  EC80482C             fsqrts f4,f9
+  0828FC94C  D8810030             stfd f4,0x30(r1)
+  0828FC950  E8E10030             ld r7,0x30(r1)
+  0828FC954  48042AC5             bl 0x8293f418
+  0828FC958  3D40821F             lis r10,-0x7de1
+  0828FC95C  3D008200             lis r8,-0x7e00
+  0828FC960  3D20820B             lis r9,-0x7df5
+  0828FC964  396A7160             addi r11,r10,0x7160
+  0828FC968  38C81044             addi r6,r8,0x1044
+  0828FC96C  38E9DB1C             subi r7,r9,0x24e4
+  0828FC970  38A00000             li r5,0x0
+  0828FC974  38800509             li r4,0x509
+  0828FC978  7C681B78             or r8,r3,r3
+  0828FC97C  7D635B78             or r3,r11,r11
+  0828FC980  4BFF11E1             bl 0x828edb60
+LAB_828fc984:
+  0828FC984  C01D0004             lfs f0,0x4(r29)
+  0828FC988  C1BE0004             lfs f13,0x4(r30)
+  0828FC98C  ED806828             fsubs f12,f0,f13
+  0828FC990  C17E0000             lfs f11,0x0(r30)
+  0828FC994  C15D0000             lfs f10,0x0(r29)
+  0828FC998  C13F0004             lfs f9,0x4(r31)
+  0828FC99C  ED0A5828             fsubs f8,f10,f11
+  0828FC9A0  C0FF0000             lfs f7,0x0(r31)
+  0828FC9A4  C0DD0008             lfs f6,0x8(r29)
+  0828FC9A8  C0BE0008             lfs f5,0x8(r30)
+  0828FC9AC  EC862828             fsubs f4,f6,f5
+  0828FC9B0  C07F0008             lfs f3,0x8(r31)
+  0828FC9B4  EC4C0272             fmuls f2,f12,f9
+  0828FC9B8  EC27123A             fmadds f1,f7,f8,f2
+  0828FC9BC  EC0408FA             fmadds f0,f4,f3,f1
+  0828FC9C0  EDA7583A             fmadds f13,f7,f0,f11
+  0828FC9C4  D1BC0000             stfs f13,0x0(r28)
+  0828FC9C8  C19F0004             lfs f12,0x4(r31)
+  0828FC9CC  C17E0004             lfs f11,0x4(r30)
+  0828FC9D0  ED405B3A             fmadds f10,f0,f12,f11
+  0828FC9D4  D15C0004             stfs f10,0x4(r28)
+  0828FC9D8  C13F0008             lfs f9,0x8(r31)
+  0828FC9DC  C11E0008             lfs f8,0x8(r30)
+  0828FC9E0  ECE0427A             fmadds f7,f0,f9,f8
+  0828FC9E4  D0FC0008             stfs f7,0x8(r28)
+  0828FC9E8  D01B0000             stfs f0,0x0(r27)
+  0828FC9EC  38210080             addi r1,r1,0x80
+  0828FC9F0  48381B84             b 0x82c7e574
 
 ; 0828FC9F8  PointToLineDistSq  (universal/com_math.cpp:1299)
   0828FC9F8  7D8802A6             mfspr r12,LR
@@ -1893,10 +2562,117 @@ LAB_828fcdc0:
 ; 0828FCDE0  PointToLineDistSqUsingDir  (universal/com_math.cpp:1431)
   0828FCDE0  7D8802A6             mfspr r12,LR
   0828FCDE4  48381749             bl 0x82c7e52c
+  0828FCDE8  9421FF90             stwu r1,-0x70(r1)
+  0828FCDEC  C0050004             lfs f0,0x4(r5)
+  0828FCDF0  3D608200             lis r11,-0x7e00
+  0828FCDF4  ED800032             fmuls f12,f0,f0
+  0828FCDF8  C1650000             lfs f11,0x0(r5)
+  0828FCDFC  C1450008             lfs f10,0x8(r5)
+  0828FCE00  3D408204             lis r10,-0x7dfc
+  0828FCE04  7C7E1B78             or r30,r3,r3
+  0828FCE08  7C9D2378             or r29,r4,r4
+  0828FCE0C  C00B1214             lfs f0,0x1214(r11)
+  0828FCE10  7CBF2B78             or r31,r5,r5
+  0828FCE14  C1AA205C             lfs f13,0x205c(r10)
+  0828FCE18  ED2B62FA             fmadds f9,f11,f11,f12
+  0828FCE1C  ED0A4ABA             fmadds f8,f10,f10,f9
+  0828FCE20  ECE80028             fsubs f7,f8,f0
+  0828FCE24  FCC03A10             fabs f6,f7
+  0828FCE28  FF066800             fcmpu cr6,f6,f13
+  0828FCE2C  41980028             blt cr6,0x828fce54
+  0828FCE30  3D60820B             lis r11,-0x7df5
+  0828FCE34  3D408200             lis r10,-0x7e00
+  0828FCE38  3D20821F             lis r9,-0x7de1
+  0828FCE3C  38EBDB1C             subi r7,r11,0x24e4
+  0828FCE40  38CA0C0C             addi r6,r10,0xc0c
+  0828FCE44  38697160             addi r3,r9,0x7160
+  0828FCE48  38A00000             li r5,0x0
+  0828FCE4C  3880059A             li r4,0x59a
+  0828FCE50  4BFF0D11             bl 0x828edb60
+LAB_828fce54:
+  0828FCE54  C01E0000             lfs f0,0x0(r30)
+  0828FCE58  C1BD0000             lfs f13,0x0(r29)
+  0828FCE5C  ED806828             fsubs f12,f0,f13
+  0828FCE60  C17F0000             lfs f11,0x0(r31)
+  0828FCE64  C15E0004             lfs f10,0x4(r30)
+  0828FCE68  C13D0004             lfs f9,0x4(r29)
+  0828FCE6C  ED0A4828             fsubs f8,f10,f9
+  0828FCE70  C0FF0004             lfs f7,0x4(r31)
+  0828FCE74  C0DE0008             lfs f6,0x8(r30)
+  0828FCE78  C0BD0008             lfs f5,0x8(r29)
+  0828FCE7C  EC862828             fsubs f4,f6,f5
+  0828FCE80  C07F0008             lfs f3,0x8(r31)
+  0828FCE84  EC4B0332             fmuls f2,f11,f12
+  0828FCE88  EC27123A             fmadds f1,f7,f8,f2
+  0828FCE8C  EC03093E             fnmadds f0,f3,f4,f1
+  0828FCE90  EDA3203A             fmadds f13,f3,f0,f4
+  0828FCE94  ED8B603A             fmadds f12,f11,f0,f12
+  0828FCE98  ED67403A             fmadds f11,f7,f0,f8
+  0828FCE9C  ED4D0372             fmuls f10,f13,f13
+  0828FCEA0  ED2C533A             fmadds f9,f12,f12,f10
+  0828FCEA4  EC2B4AFA             fmadds f1,f11,f11,f9
+  0828FCEA8  38210070             addi r1,r1,0x70
+  0828FCEAC  483816D0             b 0x82c7e57c
 
 ; 0828FCEB0  PointOnLineClosestToPoint  (universal/com_math.cpp:1444)
   0828FCEB0  7D8802A6             mfspr r12,LR
   0828FCEB4  48381675             bl 0x82c7e528
+  0828FCEB8  9421FF80             stwu r1,-0x80(r1)
+  0828FCEBC  C0050004             lfs f0,0x4(r5)
+  0828FCEC0  3D608200             lis r11,-0x7e00
+  0828FCEC4  ED800032             fmuls f12,f0,f0
+  0828FCEC8  C1650000             lfs f11,0x0(r5)
+  0828FCECC  C1450008             lfs f10,0x8(r5)
+  0828FCED0  3D408204             lis r10,-0x7dfc
+  0828FCED4  7C7D1B78             or r29,r3,r3
+  0828FCED8  7C9E2378             or r30,r4,r4
+  0828FCEDC  C00B1214             lfs f0,0x1214(r11)
+  0828FCEE0  7CBF2B78             or r31,r5,r5
+  0828FCEE4  7CDC3378             or r28,r6,r6
+  0828FCEE8  C1AA205C             lfs f13,0x205c(r10)
+  0828FCEEC  ED2B62FA             fmadds f9,f11,f11,f12
+  0828FCEF0  ED0A4ABA             fmadds f8,f10,f10,f9
+  0828FCEF4  ECE80028             fsubs f7,f8,f0
+  0828FCEF8  FCC03A10             fabs f6,f7
+  0828FCEFC  FF066800             fcmpu cr6,f6,f13
+  0828FCF00  41980028             blt cr6,0x828fcf28
+  0828FCF04  3D60820B             lis r11,-0x7df5
+  0828FCF08  3D408200             lis r10,-0x7e00
+  0828FCF0C  3D20821F             lis r9,-0x7de1
+  0828FCF10  38EBDB1C             subi r7,r11,0x24e4
+  0828FCF14  38CA0C0C             addi r6,r10,0xc0c
+  0828FCF18  38697160             addi r3,r9,0x7160
+  0828FCF1C  38A00000             li r5,0x0
+  0828FCF20  388005A8             li r4,0x5a8
+  0828FCF24  4BFF0C3D             bl 0x828edb60
+LAB_828fcf28:
+  0828FCF28  C01D0004             lfs f0,0x4(r29)
+  0828FCF2C  C1BE0004             lfs f13,0x4(r30)
+  0828FCF30  ED806828             fsubs f12,f0,f13
+  0828FCF34  C17E0000             lfs f11,0x0(r30)
+  0828FCF38  C15D0000             lfs f10,0x0(r29)
+  0828FCF3C  C13F0004             lfs f9,0x4(r31)
+  0828FCF40  ED0A5828             fsubs f8,f10,f11
+  0828FCF44  C0FF0000             lfs f7,0x0(r31)
+  0828FCF48  C0DD0008             lfs f6,0x8(r29)
+  0828FCF4C  C0BE0008             lfs f5,0x8(r30)
+  0828FCF50  EC862828             fsubs f4,f6,f5
+  0828FCF54  C07F0008             lfs f3,0x8(r31)
+  0828FCF58  EC4C0272             fmuls f2,f12,f9
+  0828FCF5C  EC27123A             fmadds f1,f7,f8,f2
+  0828FCF60  EC2408FA             fmadds f1,f4,f3,f1
+  0828FCF64  EC07587A             fmadds f0,f7,f1,f11
+  0828FCF68  D01C0000             stfs f0,0x0(r28)
+  0828FCF6C  C1BF0004             lfs f13,0x4(r31)
+  0828FCF70  C19E0004             lfs f12,0x4(r30)
+  0828FCF74  ED61637A             fmadds f11,f1,f13,f12
+  0828FCF78  D17C0004             stfs f11,0x4(r28)
+  0828FCF7C  C15F0008             lfs f10,0x8(r31)
+  0828FCF80  C13E0008             lfs f9,0x8(r30)
+  0828FCF84  ED014ABA             fmadds f8,f1,f10,f9
+  0828FCF88  D11C0008             stfs f8,0x8(r28)
+  0828FCF8C  38210080             addi r1,r1,0x80
+  0828FCF90  483815E8             b 0x82c7e578
 
 ; 0828FCF98  ClosestApproachOfTwoLines  (universal/com_math.cpp:1462)
   0828FCF98  7D8802A6             mfspr r12,LR
@@ -2105,6 +2881,126 @@ LAB_828f92d8:
 ; 0828F93A8  MatrixMultiply  (universal/com_math.cpp:1561)
   0828F93A8  7D8802A6             mfspr r12,LR
   0828F93AC  48385179             bl 0x82c7e524
+  0828F93B0  9421FF80             stwu r1,-0x80(r1)
+  0828F93B4  3D60821F             lis r11,-0x7de1
+  0828F93B8  3D408200             lis r10,-0x7e00
+  0828F93BC  7C7F1B78             or r31,r3,r3
+  0828F93C0  7C9E2378             or r30,r4,r4
+  0828F93C4  7CBD2B78             or r29,r5,r5
+  0828F93C8  7F051840             cmplw cr6,r5,r3
+  0828F93CC  3B8B7160             addi r28,r11,0x7160
+  0828F93D0  3B6A0C0C             addi r27,r10,0xc0c
+  0828F93D4  409A0020             bne cr6,0x828f93f4
+  0828F93D8  3D60821F             lis r11,-0x7de1
+  0828F93DC  7F66DB78             or r6,r27,r27
+  0828F93E0  38EB71DC             addi r7,r11,0x71dc
+  0828F93E4  7F83E378             or r3,r28,r28
+  0828F93E8  38A00000             li r5,0x0
+  0828F93EC  3880061A             li r4,0x61a
+  0828F93F0  4BFF4771             bl 0x828edb60
+LAB_828f93f4:
+  0828F93F4  7F1DF040             cmplw cr6,r29,r30
+  0828F93F8  409A0020             bne cr6,0x828f9418
+  0828F93FC  3D60821F             lis r11,-0x7de1
+  0828F9400  7F66DB78             or r6,r27,r27
+  0828F9404  38EB71D0             addi r7,r11,0x71d0
+  0828F9408  7F83E378             or r3,r28,r28
+  0828F940C  38A00000             li r5,0x0
+  0828F9410  3880061B             li r4,0x61b
+  0828F9414  4BFF474D             bl 0x828edb60
+LAB_828f9418:
+  0828F9418  C01E0018             lfs f0,0x18(r30)
+  0828F941C  C1BF0008             lfs f13,0x8(r31)
+  0828F9420  ED800372             fmuls f12,f0,f13
+  0828F9424  C17F0000             lfs f11,0x0(r31)
+  0828F9428  C15E0000             lfs f10,0x0(r30)
+  0828F942C  C13E000C             lfs f9,0xc(r30)
+  0828F9430  C11F0004             lfs f8,0x4(r31)
+  0828F9434  ECEB62BA             fmadds f7,f11,f10,f12
+  0828F9438  ECC93A3A             fmadds f6,f9,f8,f7
+  0828F943C  D0DD0000             stfs f6,0x0(r29)
+  0828F9440  C0BF0000             lfs f5,0x0(r31)
+  0828F9444  C09E0004             lfs f4,0x4(r30)
+  0828F9448  C07F0004             lfs f3,0x4(r31)
+  0828F944C  C05E0010             lfs f2,0x10(r30)
+  0828F9450  C03F0008             lfs f1,0x8(r31)
+  0828F9454  C01E001C             lfs f0,0x1c(r30)
+  0828F9458  EDA10032             fmuls f13,f1,f0
+  0828F945C  ED85693A             fmadds f12,f5,f4,f13
+  0828F9460  ED6360BA             fmadds f11,f3,f2,f12
+  0828F9464  D17D0004             stfs f11,0x4(r29)
+  0828F9468  C15F0000             lfs f10,0x0(r31)
+  0828F946C  C13E0008             lfs f9,0x8(r30)
+  0828F9470  C11F0004             lfs f8,0x4(r31)
+  0828F9474  C0FE0014             lfs f7,0x14(r30)
+  0828F9478  C0DF0008             lfs f6,0x8(r31)
+  0828F947C  C0BE0020             lfs f5,0x20(r30)
+  0828F9480  EC860172             fmuls f4,f6,f5
+  0828F9484  EC6A227A             fmadds f3,f10,f9,f4
+  0828F9488  EC4819FA             fmadds f2,f8,f7,f3
+  0828F948C  D05D0008             stfs f2,0x8(r29)
+  0828F9490  C03F000C             lfs f1,0xc(r31)
+  0828F9494  C01E0000             lfs f0,0x0(r30)
+  0828F9498  C1BE000C             lfs f13,0xc(r30)
+  0828F949C  C19F0010             lfs f12,0x10(r31)
+  0828F94A0  C17E0018             lfs f11,0x18(r30)
+  0828F94A4  C15F0014             lfs f10,0x14(r31)
+  0828F94A8  ED2B02B2             fmuls f9,f11,f10
+  0828F94AC  ED01483A             fmadds f8,f1,f0,f9
+  0828F94B0  ECED433A             fmadds f7,f13,f12,f8
+  0828F94B4  D0FD000C             stfs f7,0xc(r29)
+  0828F94B8  C0DF000C             lfs f6,0xc(r31)
+  0828F94BC  C0BE0004             lfs f5,0x4(r30)
+  0828F94C0  C09F0010             lfs f4,0x10(r31)
+  0828F94C4  C07E0010             lfs f3,0x10(r30)
+  0828F94C8  C05F0014             lfs f2,0x14(r31)
+  0828F94CC  C03E001C             lfs f1,0x1c(r30)
+  0828F94D0  EC020072             fmuls f0,f2,f1
+  0828F94D4  EDA6017A             fmadds f13,f6,f5,f0
+  0828F94D8  ED8468FA             fmadds f12,f4,f3,f13
+  0828F94DC  D19D0010             stfs f12,0x10(r29)
+  0828F94E0  C17F000C             lfs f11,0xc(r31)
+  0828F94E4  C15E0008             lfs f10,0x8(r30)
+  0828F94E8  C13F0010             lfs f9,0x10(r31)
+  0828F94EC  C11E0014             lfs f8,0x14(r30)
+  0828F94F0  C0FF0014             lfs f7,0x14(r31)
+  0828F94F4  C0DE0020             lfs f6,0x20(r30)
+  0828F94F8  ECA701B2             fmuls f5,f7,f6
+  0828F94FC  EC8B2ABA             fmadds f4,f11,f10,f5
+  0828F9500  EC69223A             fmadds f3,f9,f8,f4
+  0828F9504  D07D0014             stfs f3,0x14(r29)
+  0828F9508  C05E0018             lfs f2,0x18(r30)
+  0828F950C  C03F0020             lfs f1,0x20(r31)
+  0828F9510  C01F0018             lfs f0,0x18(r31)
+  0828F9514  C1BE0000             lfs f13,0x0(r30)
+  0828F9518  C19F001C             lfs f12,0x1c(r31)
+  0828F951C  C17E000C             lfs f11,0xc(r30)
+  0828F9520  ED4C02F2             fmuls f10,f12,f11
+  0828F9524  ED22507A             fmadds f9,f2,f1,f10
+  0828F9528  ED004B7A             fmadds f8,f0,f13,f9
+  0828F952C  D11D0018             stfs f8,0x18(r29)
+  0828F9530  C0FF0020             lfs f7,0x20(r31)
+  0828F9534  C0DE001C             lfs f6,0x1c(r30)
+  0828F9538  C0BF0018             lfs f5,0x18(r31)
+  0828F953C  C09E0004             lfs f4,0x4(r30)
+  0828F9540  C07F001C             lfs f3,0x1c(r31)
+  0828F9544  C05E0010             lfs f2,0x10(r30)
+  0828F9548  EC2300B2             fmuls f1,f3,f2
+  0828F954C  EC0709BA             fmadds f0,f7,f6,f1
+  0828F9550  EDA5013A             fmadds f13,f5,f4,f0
+  0828F9554  D1BD001C             stfs f13,0x1c(r29)
+  0828F9558  C19F001C             lfs f12,0x1c(r31)
+  0828F955C  C17E0014             lfs f11,0x14(r30)
+  0828F9560  ED4C02F2             fmuls f10,f12,f11
+  0828F9564  C13F0020             lfs f9,0x20(r31)
+  0828F9568  C11E0020             lfs f8,0x20(r30)
+  0828F956C  C0FF0018             lfs f7,0x18(r31)
+  0828F9570  C0DE0008             lfs f6,0x8(r30)
+  0828F9574  ECA9523A             fmadds f5,f9,f8,f10
+  0828F9578  EC8729BA             fmadds f4,f7,f6,f5
+  0828F957C  D09D0020             stfs f4,0x20(r29)
+  0828F9580  38210080             addi r1,r1,0x80
+  0828F9584  48384FF0             b 0x82c7e574
 
 ; 0828FD100  MatrixMultiplyEquals  (universal/com_math.cpp:1589)
   0828FD100  7D8802A6             mfspr r12,LR
@@ -2180,14 +3076,372 @@ LAB_828f92d8:
 ; 0828F9588  MatrixMultiply34  (universal/com_math.cpp:1617)
   0828F9588  7D8802A6             mfspr r12,LR
   0828F958C  48384F99             bl 0x82c7e524
+  0828F9590  9421FF80             stwu r1,-0x80(r1)
+  0828F9594  3D60821F             lis r11,-0x7de1
+  0828F9598  3D408200             lis r10,-0x7e00
+  0828F959C  7C7F1B78             or r31,r3,r3
+  0828F95A0  7C9E2378             or r30,r4,r4
+  0828F95A4  7CBD2B78             or r29,r5,r5
+  0828F95A8  7F032840             cmplw cr6,r3,r5
+  0828F95AC  3B8B7160             addi r28,r11,0x7160
+  0828F95B0  3B6A0C0C             addi r27,r10,0xc0c
+  0828F95B4  409A0020             bne cr6,0x828f95d4
+  0828F95B8  3D608203             lis r11,-0x7dfd
+  0828F95BC  7F66DB78             or r6,r27,r27
+  0828F95C0  38EB3F34             addi r7,r11,0x3f34
+  0828F95C4  7F83E378             or r3,r28,r28
+  0828F95C8  38A00000             li r5,0x0
+  0828F95CC  38800652             li r4,0x652
+  0828F95D0  4BFF4591             bl 0x828edb60
+LAB_828f95d4:
+  0828F95D4  7F1EE840             cmplw cr6,r30,r29
+  0828F95D8  409A0020             bne cr6,0x828f95f8
+  0828F95DC  3D608204             lis r11,-0x7dfc
+  0828F95E0  7F66DB78             or r6,r27,r27
+  0828F95E4  38EB1850             addi r7,r11,0x1850
+  0828F95E8  7F83E378             or r3,r28,r28
+  0828F95EC  38A00000             li r5,0x0
+  0828F95F0  38800653             li r4,0x653
+  0828F95F4  4BFF456D             bl 0x828edb60
+LAB_828f95f8:
+  0828F95F8  C01F0008             lfs f0,0x8(r31)
+  0828F95FC  C1BE0020             lfs f13,0x20(r30)
+  0828F9600  ED800372             fmuls f12,f0,f13
+  0828F9604  C17F0000             lfs f11,0x0(r31)
+  0828F9608  C15E0000             lfs f10,0x0(r30)
+  0828F960C  C13E0010             lfs f9,0x10(r30)
+  0828F9610  C11F0004             lfs f8,0x4(r31)
+  0828F9614  ECEB62BA             fmadds f7,f11,f10,f12
+  0828F9618  ECC93A3A             fmadds f6,f9,f8,f7
+  0828F961C  D0DD0000             stfs f6,0x0(r29)
+  0828F9620  C0BF0000             lfs f5,0x0(r31)
+  0828F9624  C09E0004             lfs f4,0x4(r30)
+  0828F9628  C07F0004             lfs f3,0x4(r31)
+  0828F962C  C05E0014             lfs f2,0x14(r30)
+  0828F9630  C03F0008             lfs f1,0x8(r31)
+  0828F9634  C01E0024             lfs f0,0x24(r30)
+  0828F9638  EDA10032             fmuls f13,f1,f0
+  0828F963C  ED85693A             fmadds f12,f5,f4,f13
+  0828F9640  ED6360BA             fmadds f11,f3,f2,f12
+  0828F9644  D17D0004             stfs f11,0x4(r29)
+  0828F9648  C15F0000             lfs f10,0x0(r31)
+  0828F964C  C13E0008             lfs f9,0x8(r30)
+  0828F9650  C11F0004             lfs f8,0x4(r31)
+  0828F9654  C0FE0018             lfs f7,0x18(r30)
+  0828F9658  C0DF0008             lfs f6,0x8(r31)
+  0828F965C  C0BE0028             lfs f5,0x28(r30)
+  0828F9660  EC860172             fmuls f4,f6,f5
+  0828F9664  EC6A227A             fmadds f3,f10,f9,f4
+  0828F9668  EC4819FA             fmadds f2,f8,f7,f3
+  0828F966C  D05D0008             stfs f2,0x8(r29)
+  0828F9670  C03F0000             lfs f1,0x0(r31)
+  0828F9674  C01E000C             lfs f0,0xc(r30)
+  0828F9678  C1BF0004             lfs f13,0x4(r31)
+  0828F967C  C19E001C             lfs f12,0x1c(r30)
+  0828F9680  C17F000C             lfs f11,0xc(r31)
+  0828F9684  C15F0008             lfs f10,0x8(r31)
+  0828F9688  C13E002C             lfs f9,0x2c(r30)
+  0828F968C  ED0A0272             fmuls f8,f10,f9
+  0828F9690  ECE1403A             fmadds f7,f1,f0,f8
+  0828F9694  ECCD3B3A             fmadds f6,f13,f12,f7
+  0828F9698  ECA6582A             fadds f5,f6,f11
+  0828F969C  D0BD000C             stfs f5,0xc(r29)
+  0828F96A0  C09F0010             lfs f4,0x10(r31)
+  0828F96A4  C07E0000             lfs f3,0x0(r30)
+  0828F96A8  C05E0010             lfs f2,0x10(r30)
+  0828F96AC  C03F0014             lfs f1,0x14(r31)
+  0828F96B0  C01E0020             lfs f0,0x20(r30)
+  0828F96B4  C1BF0018             lfs f13,0x18(r31)
+  0828F96B8  ED800372             fmuls f12,f0,f13
+  0828F96BC  ED6460FA             fmadds f11,f4,f3,f12
+  0828F96C0  ED42587A             fmadds f10,f2,f1,f11
+  0828F96C4  D15D0010             stfs f10,0x10(r29)
+  0828F96C8  C13F0010             lfs f9,0x10(r31)
+  0828F96CC  C11E0004             lfs f8,0x4(r30)
+  0828F96D0  C0FF0014             lfs f7,0x14(r31)
+  0828F96D4  C0DE0014             lfs f6,0x14(r30)
+  0828F96D8  C0BF0018             lfs f5,0x18(r31)
+  0828F96DC  C09E0024             lfs f4,0x24(r30)
+  0828F96E0  EC650132             fmuls f3,f5,f4
+  0828F96E4  EC491A3A             fmadds f2,f9,f8,f3
+  0828F96E8  EC2711BA             fmadds f1,f7,f6,f2
+  0828F96EC  D03D0014             stfs f1,0x14(r29)
+  0828F96F0  C01F0010             lfs f0,0x10(r31)
+  0828F96F4  C1BE0008             lfs f13,0x8(r30)
+  0828F96F8  C19F0014             lfs f12,0x14(r31)
+  0828F96FC  C17E0018             lfs f11,0x18(r30)
+  0828F9700  C15F0018             lfs f10,0x18(r31)
+  0828F9704  C13E0028             lfs f9,0x28(r30)
+  0828F9708  ED0A0272             fmuls f8,f10,f9
+  0828F970C  ECE0437A             fmadds f7,f0,f13,f8
+  0828F9710  ECCC3AFA             fmadds f6,f12,f11,f7
+  0828F9714  D0DD0018             stfs f6,0x18(r29)
+  0828F9718  C05F0010             lfs f2,0x10(r31)
+  0828F971C  C03E000C             lfs f1,0xc(r30)
+  0828F9720  C0BE002C             lfs f5,0x2c(r30)
+  0828F9724  C09F0018             lfs f4,0x18(r31)
+  0828F9728  EC650132             fmuls f3,f5,f4
+  0828F972C  C01F0014             lfs f0,0x14(r31)
+  0828F9730  ED62187A             fmadds f11,f2,f1,f3
+  0828F9734  C1BE001C             lfs f13,0x1c(r30)
+  0828F9738  C19F001C             lfs f12,0x1c(r31)
+  0828F973C  ED405B7A             fmadds f10,f0,f13,f11
+  0828F9740  ED2A602A             fadds f9,f10,f12
+  0828F9744  D13D001C             stfs f9,0x1c(r29)
+  0828F9748  C11E0020             lfs f8,0x20(r30)
+  0828F974C  C0FF0028             lfs f7,0x28(r31)
+  0828F9750  C0DF0020             lfs f6,0x20(r31)
+  0828F9754  C0BE0000             lfs f5,0x0(r30)
+  0828F9758  C09E0010             lfs f4,0x10(r30)
+  0828F975C  C07F0024             lfs f3,0x24(r31)
+  0828F9760  EC4400F2             fmuls f2,f4,f3
+  0828F9764  EC2811FA             fmadds f1,f8,f7,f2
+  0828F9768  EC06097A             fmadds f0,f6,f5,f1
+  0828F976C  D01D0020             stfs f0,0x20(r29)
+  0828F9770  C0FF0020             lfs f7,0x20(r31)
+  0828F9774  C0DE0004             lfs f6,0x4(r30)
+  0828F9778  C17F0024             lfs f11,0x24(r31)
+  0828F977C  C15E0014             lfs f10,0x14(r30)
+  0828F9780  ED2B02B2             fmuls f9,f11,f10
+  0828F9784  C1BF0028             lfs f13,0x28(r31)
+  0828F9788  C19E0024             lfs f12,0x24(r30)
+  0828F978C  ED0D4B3A             fmadds f8,f13,f12,f9
+  0828F9790  ECA741BA             fmadds f5,f7,f6,f8
+  0828F9794  D0BD0024             stfs f5,0x24(r29)
+  0828F9798  C19E0028             lfs f12,0x28(r30)
+  0828F979C  C05E0008             lfs f2,0x8(r30)
+  0828F97A0  C03F0024             lfs f1,0x24(r31)
+  0828F97A4  C01E0018             lfs f0,0x18(r30)
+  0828F97A8  EDA10032             fmuls f13,f1,f0
+  0828F97AC  C07F0020             lfs f3,0x20(r31)
+  0828F97B0  C09F0028             lfs f4,0x28(r31)
+  0828F97B4  ED646B3A             fmadds f11,f4,f12,f13
+  0828F97B8  ED4358BA             fmadds f10,f3,f2,f11
+  0828F97BC  D15D0028             stfs f10,0x28(r29)
+  0828F97C0  C13F0028             lfs f9,0x28(r31)
+  0828F97C4  C11E002C             lfs f8,0x2c(r30)
+  0828F97C8  C05F0020             lfs f2,0x20(r31)
+  0828F97CC  C03E000C             lfs f1,0xc(r30)
+  0828F97D0  C0FF002C             lfs f7,0x2c(r31)
+  0828F97D4  C0DF0024             lfs f6,0x24(r31)
+  0828F97D8  C0BE001C             lfs f5,0x1c(r30)
+  0828F97DC  EC860172             fmuls f4,f6,f5
+  0828F97E0  EC69223A             fmadds f3,f9,f8,f4
+  0828F97E4  EC02187A             fmadds f0,f2,f1,f3
+  0828F97E8  EDA0382A             fadds f13,f0,f7
+  0828F97EC  D1BD002C             stfs f13,0x2c(r29)
+  0828F97F0  38210080             addi r1,r1,0x80
+  0828F97F4  48384D80             b 0x82c7e574
 
 ; 0828F97F8  MatrixMultiply43  (universal/com_math.cpp:1644)
   0828F97F8  7D8802A6             mfspr r12,LR
   0828F97FC  48384D29             bl 0x82c7e524
+  0828F9800  9421FF80             stwu r1,-0x80(r1)
+  0828F9804  3D60821F             lis r11,-0x7de1
+  0828F9808  3D408200             lis r10,-0x7e00
+  0828F980C  7C7E1B78             or r30,r3,r3
+  0828F9810  7C9F2378             or r31,r4,r4
+  0828F9814  7CBD2B78             or r29,r5,r5
+  0828F9818  7F032840             cmplw cr6,r3,r5
+  0828F981C  3B8B7160             addi r28,r11,0x7160
+  0828F9820  3B6A0C0C             addi r27,r10,0xc0c
+  0828F9824  409A0020             bne cr6,0x828f9844
+  0828F9828  3D608203             lis r11,-0x7dfd
+  0828F982C  7F66DB78             or r6,r27,r27
+  0828F9830  38EB3F34             addi r7,r11,0x3f34
+  0828F9834  7F83E378             or r3,r28,r28
+  0828F9838  38A00000             li r5,0x0
+  0828F983C  3880066D             li r4,0x66d
+  0828F9840  4BFF4321             bl 0x828edb60
+LAB_828f9844:
+  0828F9844  7F1FE840             cmplw cr6,r31,r29
+  0828F9848  409A0020             bne cr6,0x828f9868
+  0828F984C  3D608204             lis r11,-0x7dfc
+  0828F9850  7F66DB78             or r6,r27,r27
+  0828F9854  38EB1850             addi r7,r11,0x1850
+  0828F9858  7F83E378             or r3,r28,r28
+  0828F985C  38A00000             li r5,0x0
+  0828F9860  3880066E             li r4,0x66e
+  0828F9864  4BFF42FD             bl 0x828edb60
+LAB_828f9868:
+  0828F9868  C01F0018             lfs f0,0x18(r31)
+  0828F986C  C1BE0008             lfs f13,0x8(r30)
+  0828F9870  ED800372             fmuls f12,f0,f13
+  0828F9874  C17E0000             lfs f11,0x0(r30)
+  0828F9878  C15F0000             lfs f10,0x0(r31)
+  0828F987C  C13F000C             lfs f9,0xc(r31)
+  0828F9880  C11E0004             lfs f8,0x4(r30)
+  0828F9884  ECEB62BA             fmadds f7,f11,f10,f12
+  0828F9888  ECC93A3A             fmadds f6,f9,f8,f7
+  0828F988C  D0DD0000             stfs f6,0x0(r29)
+  0828F9890  C0BE000C             lfs f5,0xc(r30)
+  0828F9894  C09F0000             lfs f4,0x0(r31)
+  0828F9898  C07F000C             lfs f3,0xc(r31)
+  0828F989C  C05E0010             lfs f2,0x10(r30)
+  0828F98A0  C03F0018             lfs f1,0x18(r31)
+  0828F98A4  C01E0014             lfs f0,0x14(r30)
+  0828F98A8  EDA10032             fmuls f13,f1,f0
+  0828F98AC  ED85693A             fmadds f12,f5,f4,f13
+  0828F98B0  ED6360BA             fmadds f11,f3,f2,f12
+  0828F98B4  D17D000C             stfs f11,0xc(r29)
+  0828F98B8  C15E0018             lfs f10,0x18(r30)
+  0828F98BC  C13F0000             lfs f9,0x0(r31)
+  0828F98C0  C11F000C             lfs f8,0xc(r31)
+  0828F98C4  C0FE001C             lfs f7,0x1c(r30)
+  0828F98C8  C0DF0018             lfs f6,0x18(r31)
+  0828F98CC  C0BE0020             lfs f5,0x20(r30)
+  0828F98D0  EC860172             fmuls f4,f6,f5
+  0828F98D4  EC6A227A             fmadds f3,f10,f9,f4
+  0828F98D8  EC4819FA             fmadds f2,f8,f7,f3
+  0828F98DC  D05D0018             stfs f2,0x18(r29)
+  0828F98E0  C03E0000             lfs f1,0x0(r30)
+  0828F98E4  C01F0004             lfs f0,0x4(r31)
+  0828F98E8  C1BE0004             lfs f13,0x4(r30)
+  0828F98EC  C19F0010             lfs f12,0x10(r31)
+  0828F98F0  C17E0008             lfs f11,0x8(r30)
+  0828F98F4  C15F001C             lfs f10,0x1c(r31)
+  0828F98F8  ED2B02B2             fmuls f9,f11,f10
+  0828F98FC  ED01483A             fmadds f8,f1,f0,f9
+  0828F9900  ECED433A             fmadds f7,f13,f12,f8
+  0828F9904  D0FD0004             stfs f7,0x4(r29)
+  0828F9908  C0DE000C             lfs f6,0xc(r30)
+  0828F990C  C0BF0004             lfs f5,0x4(r31)
+  0828F9910  C09E0010             lfs f4,0x10(r30)
+  0828F9914  C07F0010             lfs f3,0x10(r31)
+  0828F9918  C05E0014             lfs f2,0x14(r30)
+  0828F991C  C03F001C             lfs f1,0x1c(r31)
+  0828F9920  EC020072             fmuls f0,f2,f1
+  0828F9924  EDA6017A             fmadds f13,f6,f5,f0
+  0828F9928  ED8468FA             fmadds f12,f4,f3,f13
+  0828F992C  D19D0010             stfs f12,0x10(r29)
+  0828F9930  C17E0018             lfs f11,0x18(r30)
+  0828F9934  C15F0004             lfs f10,0x4(r31)
+  0828F9938  C13E001C             lfs f9,0x1c(r30)
+  0828F993C  C11F0010             lfs f8,0x10(r31)
+  0828F9940  C0FE0020             lfs f7,0x20(r30)
+  0828F9944  C0DF001C             lfs f6,0x1c(r31)
+  0828F9948  ECA701B2             fmuls f5,f7,f6
+  0828F994C  EC8B2ABA             fmadds f4,f11,f10,f5
+  0828F9950  EC69223A             fmadds f3,f9,f8,f4
+  0828F9954  D07D001C             stfs f3,0x1c(r29)
+  0828F9958  C05F0020             lfs f2,0x20(r31)
+  0828F995C  C03E0008             lfs f1,0x8(r30)
+  0828F9960  C01F0014             lfs f0,0x14(r31)
+  0828F9964  C1BE0004             lfs f13,0x4(r30)
+  0828F9968  C19F0008             lfs f12,0x8(r31)
+  0828F996C  C17E0000             lfs f11,0x0(r30)
+  0828F9970  ED4C02F2             fmuls f10,f12,f11
+  0828F9974  ED22507A             fmadds f9,f2,f1,f10
+  0828F9978  ED004B7A             fmadds f8,f0,f13,f9
+  0828F997C  D11D0008             stfs f8,0x8(r29)
+  0828F9980  C0FF0020             lfs f7,0x20(r31)
+  0828F9984  C0DE0014             lfs f6,0x14(r30)
+  0828F9988  C0BF0008             lfs f5,0x8(r31)
+  0828F998C  C09E000C             lfs f4,0xc(r30)
+  0828F9990  C07F0014             lfs f3,0x14(r31)
+  0828F9994  C05E0010             lfs f2,0x10(r30)
+  0828F9998  EC2300B2             fmuls f1,f3,f2
+  0828F999C  EC0709BA             fmadds f0,f7,f6,f1
+  0828F99A0  EDA5013A             fmadds f13,f5,f4,f0
+  0828F99A4  D1BD0014             stfs f13,0x14(r29)
+  0828F99A8  C19F0014             lfs f12,0x14(r31)
+  0828F99AC  C17E001C             lfs f11,0x1c(r30)
+  0828F99B0  ED4C02F2             fmuls f10,f12,f11
+  0828F99B4  C13F0020             lfs f9,0x20(r31)
+  0828F99B8  C11E0020             lfs f8,0x20(r30)
+  0828F99BC  C0FF0008             lfs f7,0x8(r31)
+  0828F99C0  C0DE0018             lfs f6,0x18(r30)
+  0828F99C4  ECA9523A             fmadds f5,f9,f8,f10
+  0828F99C8  EC8729BA             fmadds f4,f7,f6,f5
+  0828F99CC  D09D0020             stfs f4,0x20(r29)
+  0828F99D0  C07E0028             lfs f3,0x28(r30)
+  0828F99D4  C15F000C             lfs f10,0xc(r31)
+  0828F99D8  C05F0024             lfs f2,0x24(r31)
+  0828F99DC  C03E0024             lfs f1,0x24(r30)
+  0828F99E0  C17F0000             lfs f11,0x0(r31)
+  0828F99E4  C01F0018             lfs f0,0x18(r31)
+  0828F99E8  C1BE002C             lfs f13,0x2c(r30)
+  0828F99EC  ED800372             fmuls f12,f0,f13
+  0828F99F0  ED2162FA             fmadds f9,f1,f11,f12
+  0828F99F4  ED0A48FA             fmadds f8,f10,f3,f9
+  0828F99F8  ECE8102A             fadds f7,f8,f2
+  0828F99FC  D0FD0024             stfs f7,0x24(r29)
+  0828F9A00  C01E0024             lfs f0,0x24(r30)
+  0828F9A04  C1BF0028             lfs f13,0x28(r31)
+  0828F9A08  C09F0004             lfs f4,0x4(r31)
+  0828F9A0C  C0DE0028             lfs f6,0x28(r30)
+  0828F9A10  C0BF0010             lfs f5,0x10(r31)
+  0828F9A14  C07F001C             lfs f3,0x1c(r31)
+  0828F9A18  C05E002C             lfs f2,0x2c(r30)
+  0828F9A1C  EC2200F2             fmuls f1,f2,f3
+  0828F9A20  ED80093A             fmadds f12,f0,f4,f1
+  0828F9A24  ED66617A             fmadds f11,f6,f5,f12
+  0828F9A28  ED4B682A             fadds f10,f11,f13
+  0828F9A2C  D15D0028             stfs f10,0x28(r29)
+  0828F9A30  C07F0008             lfs f3,0x8(r31)
+  0828F9A34  C05E0024             lfs f2,0x24(r30)
+  0828F9A38  C03F002C             lfs f1,0x2c(r31)
+  0828F9A3C  C13F0020             lfs f9,0x20(r31)
+  0828F9A40  C11E002C             lfs f8,0x2c(r30)
+  0828F9A44  C0FE0028             lfs f7,0x28(r30)
+  0828F9A48  C0DF0014             lfs f6,0x14(r31)
+  0828F9A4C  ECA601F2             fmuls f5,f6,f7
+  0828F9A50  EC892A3A             fmadds f4,f9,f8,f5
+  0828F9A54  EC0320BA             fmadds f0,f3,f2,f4
+  0828F9A58  EDA0082A             fadds f13,f0,f1
+  0828F9A5C  D1BD002C             stfs f13,0x2c(r29)
+  0828F9A60  38210080             addi r1,r1,0x80
+  0828F9A64  48384B10             b 0x82c7e574
 
 ; 0828FD218  MatrixMultiply44  (universal/com_math.cpp:1668)
   0828FD218  7D8802A6             mfspr r12,LR
   0828FD21C  48381309             bl 0x82c7e524
+  0828FD220  9421FF80             stwu r1,-0x80(r1)
+  0828FD224  5469073E             rlwinm r9,r3,0x0,0x1c,0x1f
+  0828FD228  3D60821F             lis r11,-0x7de1
+  0828FD22C  3D408200             lis r10,-0x7e00
+  0828FD230  7C7F1B78             or r31,r3,r3
+  0828FD234  7C9E2378             or r30,r4,r4
+  0828FD238  7CBD2B78             or r29,r5,r5
+  0828FD23C  2B090000             cmplwi cr6,r9,0x0
+  0828FD240  3B8B7160             addi r28,r11,0x7160
+  0828FD244  3B6A0C0C             addi r27,r10,0xc0c
+  0828FD248  419A0020             beq cr6,0x828fd268
+  0828FD24C  3D60821F             lis r11,-0x7de1
+  0828FD250  7F66DB78             or r6,r27,r27
+  0828FD254  38EB7424             addi r7,r11,0x7424
+  0828FD258  7F83E378             or r3,r28,r28
+  0828FD25C  38A00000             li r5,0x0
+  0828FD260  38800689             li r4,0x689
+  0828FD264  4BFF08FD             bl 0x828edb60
+LAB_828fd268:
+  0828FD268  57CB073E             rlwinm r11,r30,0x0,0x1c,0x1f
+  0828FD26C  2B0B0000             cmplwi cr6,r11,0x0
+  0828FD270  419A0020             beq cr6,0x828fd290
+  0828FD274  3D60821F             lis r11,-0x7de1
+  0828FD278  7F66DB78             or r6,r27,r27
+  0828FD27C  38EB740C             addi r7,r11,0x740c
+  0828FD280  7F83E378             or r3,r28,r28
+  0828FD284  38A00000             li r5,0x0
+  0828FD288  3880068A             li r4,0x68a
+  0828FD28C  4BFF08D5             bl 0x828edb60
+LAB_828fd290:
+  0828FD290  57AB073E             rlwinm r11,r29,0x0,0x1c,0x1f
+  0828FD294  2B0B0000             cmplwi cr6,r11,0x0
+  0828FD298  419A0020             beq cr6,0x828fd2b8
+  0828FD29C  3D60821F             lis r11,-0x7de1
+  0828FD2A0  7F66DB78             or r6,r27,r27
+  0828FD2A4  38EB73F4             addi r7,r11,0x73f4
+  0828FD2A8  7F83E378             or r3,r28,r28
+  0828FD2AC  38A00000             li r5,0x0
+  0828FD2B0  3880068B             li r4,0x68b
+  0828FD2B4  4BFF08AD             bl 0x828edb60
+LAB_828fd2b8:
+  0828FD2B8  39200010             li r9,0x10
+  0828FD2BC  13E0F8C7             vcmpequd v31,v0,v31
+  0828FD2C0  39400020             li r10,0x20
+  0828FD2C4  13C0F0C7             vcmpequd v30,v0,v30
+  0828FD2C8  39600030             li r11,0x30
 
 ; 0828F9A68  MatrixTranspose  (universal/com_math.cpp:1722)
   0828F9A68  7D8802A6             mfspr r12,LR
@@ -2237,10 +3491,176 @@ LAB_828f9ab0:
 ; 0828FD380  MatrixTranspose44  (universal/com_math.cpp:1739)
   0828FD380  7D8802A6             mfspr r12,LR
   0828FD384  483811A5             bl 0x82c7e528
+  0828FD388  9421FF80             stwu r1,-0x80(r1)
+  0828FD38C  5469073E             rlwinm r9,r3,0x0,0x1c,0x1f
+  0828FD390  3D60821F             lis r11,-0x7de1
+  0828FD394  3D408200             lis r10,-0x7e00
+  0828FD398  7C7F1B78             or r31,r3,r3
+  0828FD39C  7C9E2378             or r30,r4,r4
+  0828FD3A0  2B090000             cmplwi cr6,r9,0x0
+  0828FD3A4  3BAB7160             addi r29,r11,0x7160
+  0828FD3A8  3B8A0C0C             addi r28,r10,0xc0c
+  0828FD3AC  419A0020             beq cr6,0x828fd3cc
+  0828FD3B0  3D60821F             lis r11,-0x7de1
+  0828FD3B4  7F86E378             or r6,r28,r28
+  0828FD3B8  38EB743C             addi r7,r11,0x743c
+  0828FD3BC  7FA3EB78             or r3,r29,r29
+  0828FD3C0  38A00000             li r5,0x0
+  0828FD3C4  388006CE             li r4,0x6ce
+  0828FD3C8  4BFF0799             bl 0x828edb60
+LAB_828fd3cc:
+  0828FD3CC  57CB073E             rlwinm r11,r30,0x0,0x1c,0x1f
+  0828FD3D0  2B0B0000             cmplwi cr6,r11,0x0
+  0828FD3D4  419A0020             beq cr6,0x828fd3f4
+  0828FD3D8  3D60821F             lis r11,-0x7de1
+  0828FD3DC  7F86E378             or r6,r28,r28
+  0828FD3E0  38EB73F4             addi r7,r11,0x73f4
+  0828FD3E4  7FA3EB78             or r3,r29,r29
+  0828FD3E8  38A00000             li r5,0x0
+  0828FD3EC  388006CF             li r4,0x6cf
+  0828FD3F0  4BFF0771             bl 0x828edb60
+LAB_828fd3f4:
+  0828FD3F4  39200010             li r9,0x10
+  0828FD3F8  13E0F8C7             vcmpequd v31,v0,v31
+  0828FD3FC  39400020             li r10,0x20
+  0828FD400  39600030             li r11,0x30
+  0828FD404  13DF48C7             vcmpequd v30,v31,v9
+  0828FD408  13BF50C7             vcmpequd v29,v31,v10
+  0828FD40C  139F58C7             vcmpequd v28,v31,v11
 
 ; 0828F9B10  MatrixInverse  (universal/com_math.cpp:1780)
   0828F9B10  7D8802A6             mfspr r12,LR
   0828F9B14  48384A15             bl 0x82c7e528
+  0828F9B18  DBE1FFD0             stfd f31,-0x30(r1)
+  0828F9B1C  9421FF80             stwu r1,-0x80(r1)
+  0828F9B20  3D60821F             lis r11,-0x7de1
+  0828F9B24  3D408200             lis r10,-0x7e00
+  0828F9B28  7C7F1B78             or r31,r3,r3
+  0828F9B2C  7C9E2378             or r30,r4,r4
+  0828F9B30  7F032040             cmplw cr6,r3,r4
+  0828F9B34  3BAB7160             addi r29,r11,0x7160
+  0828F9B38  3B8A0C0C             addi r28,r10,0xc0c
+  0828F9B3C  409A0020             bne cr6,0x828f9b5c
+  0828F9B40  3D608201             lis r11,-0x7dff
+  0828F9B44  7F86E378             or r6,r28,r28
+  0828F9B48  38EB009C             addi r7,r11,0x9c
+  0828F9B4C  7FA3EB78             or r3,r29,r29
+  0828F9B50  38A00000             li r5,0x0
+  0828F9B54  388006F7             li r4,0x6f7
+  0828F9B58  4BFF4009             bl 0x828edb60
+LAB_828f9b5c:
+  0828F9B5C  C01F001C             lfs f0,0x1c(r31)
+  0828F9B60  3D608200             lis r11,-0x7e00
+  0828F9B64  C1BF0008             lfs f13,0x8(r31)
+  0828F9B68  ED8D0032             fmuls f12,f13,f0
+  0828F9B6C  C17F0020             lfs f11,0x20(r31)
+  0828F9B70  C15F0014             lfs f10,0x14(r31)
+  0828F9B74  C13F0004             lfs f9,0x4(r31)
+  0828F9B78  ED0A0032             fmuls f8,f10,f0
+  0828F9B7C  C0FF0010             lfs f7,0x10(r31)
+  0828F9B80  C0DF000C             lfs f6,0xc(r31)
+  0828F9B84  ECAD01F2             fmuls f5,f13,f7
+  0828F9B88  C09F0000             lfs f4,0x0(r31)
+  0828F9B8C  C07F0018             lfs f3,0x18(r31)
+  0828F9B90  C00B12C4             lfs f0,0x12c4(r11)
+  0828F9B94  EC4962F8             fmsubs f2,f9,f11,f12
+  0828F9B98  EC2742F8             fmsubs f1,f7,f11,f8
+  0828F9B9C  EDA92AB8             fmsubs f13,f9,f10,f5
+  0828F9BA0  ED8201B2             fmuls f12,f2,f6
+  0828F9BA4  ED616138             fmsubs f11,f1,f4,f12
+  0828F9BA8  EFED58FA             fmadds f31,f13,f3,f11
+  0828F9BAC  FF1F0000             fcmpu cr6,f31,f0
+  0828F9BB0  409A0020             bne cr6,0x828f9bd0
+  0828F9BB4  3D60821F             lis r11,-0x7de1
+  0828F9BB8  7F86E378             or r6,r28,r28
+  0828F9BBC  38EB71E8             addi r7,r11,0x71e8
+  0828F9BC0  7FA3EB78             or r3,r29,r29
+  0828F9BC4  38A00000             li r5,0x0
+  0828F9BC8  388006FB             li r4,0x6fb
+  0828F9BCC  4BFF3F95             bl 0x828edb60
+LAB_828f9bd0:
+  0828F9BD0  C01F0014             lfs f0,0x14(r31)
+  0828F9BD4  3D608200             lis r11,-0x7e00
+  0828F9BD8  C1BF001C             lfs f13,0x1c(r31)
+  0828F9BDC  ED800372             fmuls f12,f0,f13
+  0828F9BE0  C17F0010             lfs f11,0x10(r31)
+  0828F9BE4  C15F0020             lfs f10,0x20(r31)
+  0828F9BE8  C00B1214             lfs f0,0x1214(r11)
+  0828F9BEC  ED20F824             fdivs f9,f0,f31
+  0828F9BF0  ED0B62B8             fmsubs f8,f11,f10,f12
+  0828F9BF4  ECE80272             fmuls f7,f8,f9
+  0828F9BF8  D0FE0000             stfs f7,0x0(r30)
+  0828F9BFC  C0DF0020             lfs f6,0x20(r31)
+  0828F9C00  C0BF0004             lfs f5,0x4(r31)
+  0828F9C04  C09F001C             lfs f4,0x1c(r31)
+  0828F9C08  C07F0008             lfs f3,0x8(r31)
+  0828F9C0C  EC4400F2             fmuls f2,f4,f3
+  0828F9C10  EC261178             fmsubs f1,f6,f5,f2
+  0828F9C14  EC010272             fmuls f0,f1,f9
+  0828F9C18  FDA00050             fneg f13,f0
+  0828F9C1C  D1BE0004             stfs f13,0x4(r30)
+  0828F9C20  C19F0014             lfs f12,0x14(r31)
+  0828F9C24  C17F0004             lfs f11,0x4(r31)
+  0828F9C28  C15F0010             lfs f10,0x10(r31)
+  0828F9C2C  C11F0008             lfs f8,0x8(r31)
+  0828F9C30  ECEA0232             fmuls f7,f10,f8
+  0828F9C34  ECCC3AF8             fmsubs f6,f12,f11,f7
+  0828F9C38  ECA60272             fmuls f5,f6,f9
+  0828F9C3C  D0BE0008             stfs f5,0x8(r30)
+  0828F9C40  C09F000C             lfs f4,0xc(r31)
+  0828F9C44  C07F0020             lfs f3,0x20(r31)
+  0828F9C48  C05F0018             lfs f2,0x18(r31)
+  0828F9C4C  C03F0014             lfs f1,0x14(r31)
+  0828F9C50  EC020072             fmuls f0,f2,f1
+  0828F9C54  EDA400F8             fmsubs f13,f4,f3,f0
+  0828F9C58  ED8D0272             fmuls f12,f13,f9
+  0828F9C5C  FD606050             fneg f11,f12
+  0828F9C60  D17E000C             stfs f11,0xc(r30)
+  0828F9C64  C15F0020             lfs f10,0x20(r31)
+  0828F9C68  C11F0000             lfs f8,0x0(r31)
+  0828F9C6C  C0FF0018             lfs f7,0x18(r31)
+  0828F9C70  C0DF0008             lfs f6,0x8(r31)
+  0828F9C74  ECA701B2             fmuls f5,f7,f6
+  0828F9C78  EC8A2A38             fmsubs f4,f10,f8,f5
+  0828F9C7C  EC640272             fmuls f3,f4,f9
+  0828F9C80  D07E0010             stfs f3,0x10(r30)
+  0828F9C84  C05F0014             lfs f2,0x14(r31)
+  0828F9C88  C03F0000             lfs f1,0x0(r31)
+  0828F9C8C  C01F000C             lfs f0,0xc(r31)
+  0828F9C90  C1BF0008             lfs f13,0x8(r31)
+  0828F9C94  ED800372             fmuls f12,f0,f13
+  0828F9C98  ED626078             fmsubs f11,f2,f1,f12
+  0828F9C9C  ED4B0272             fmuls f10,f11,f9
+  0828F9CA0  FD005050             fneg f8,f10
+  0828F9CA4  D11E0014             stfs f8,0x14(r30)
+  0828F9CA8  C0FF000C             lfs f7,0xc(r31)
+  0828F9CAC  C0DF001C             lfs f6,0x1c(r31)
+  0828F9CB0  C0BF0018             lfs f5,0x18(r31)
+  0828F9CB4  C09F0010             lfs f4,0x10(r31)
+  0828F9CB8  EC650132             fmuls f3,f5,f4
+  0828F9CBC  EC4719B8             fmsubs f2,f7,f6,f3
+  0828F9CC0  EC220272             fmuls f1,f2,f9
+  0828F9CC4  D03E0018             stfs f1,0x18(r30)
+  0828F9CC8  C01F0000             lfs f0,0x0(r31)
+  0828F9CCC  C1BF001C             lfs f13,0x1c(r31)
+  0828F9CD0  C19F0018             lfs f12,0x18(r31)
+  0828F9CD4  C17F0004             lfs f11,0x4(r31)
+  0828F9CD8  ED4C02F2             fmuls f10,f12,f11
+  0828F9CDC  ED005378             fmsubs f8,f0,f13,f10
+  0828F9CE0  ECE80272             fmuls f7,f8,f9
+  0828F9CE4  FCC03850             fneg f6,f7
+  0828F9CE8  D0DE001C             stfs f6,0x1c(r30)
+  0828F9CEC  C0BF0010             lfs f5,0x10(r31)
+  0828F9CF0  C09F0000             lfs f4,0x0(r31)
+  0828F9CF4  C07F000C             lfs f3,0xc(r31)
+  0828F9CF8  C05F0004             lfs f2,0x4(r31)
+  0828F9CFC  EC2300B2             fmuls f1,f3,f2
+  0828F9D00  EC050938             fmsubs f0,f5,f4,f1
+  0828F9D04  EDA00272             fmuls f13,f0,f9
+  0828F9D08  D1BE0020             stfs f13,0x20(r30)
+  0828F9D0C  38210080             addi r1,r1,0x80
+  0828F9D10  CBE1FFD0             lfd f31,-0x30(r1)
+  0828F9D14  48384864             b 0x82c7e578
 
 ; 0828FD448  MatrixInverseOrthogonal43  (universal/com_math.cpp:1811)
   0828FD448  7D8802A6             mfspr r12,LR
@@ -2269,26 +3689,268 @@ LAB_828f9ab0:
   0828FD4A4  ECE05028             fsubs f7,f0,f10
   0828FD4A8  D0E10054             stfs f7,0x54(r1)
   0828FD4AC  4BB2EE7D             bl 0x8242c328
+  0828FD4B0  38210080             addi r1,r1,0x80
+  0828FD4B4  8181FFF8             lwz r12,-0x8(r1)
+  0828FD4B8  7D8803A6             mtspr LR,r12
+  0828FD4BC  EBC1FFE8             ld r30,-0x18(r1)
+  0828FD4C0  EBE1FFF0             ld r31,-0x10(r1)
+  0828FD4C4  4E800020             blr
 
 ; 0828FD4C8  MatrixInverse44  (universal/com_math.cpp:1822)
   0828FD4C8  7D8802A6             mfspr r12,LR
   0828FD4CC  48381059             bl 0x82c7e524
+  0828FD4D0  9421FEE0             stwu r1,-0x120(r1)
+  0828FD4D4  5469073E             rlwinm r9,r3,0x0,0x1c,0x1f
+  0828FD4D8  3D60821F             lis r11,-0x7de1
+  0828FD4DC  3D408200             lis r10,-0x7e00
+  0828FD4E0  7C7F1B78             or r31,r3,r3
+  0828FD4E4  7C9E2378             or r30,r4,r4
+  0828FD4E8  2B090000             cmplwi cr6,r9,0x0
+  0828FD4EC  3BAB7160             addi r29,r11,0x7160
+  0828FD4F0  3B8A0C0C             addi r28,r10,0xc0c
+  0828FD4F4  419A0020             beq cr6,0x828fd514
+  0828FD4F8  3D60821F             lis r11,-0x7de1
+  0828FD4FC  7F86E378             or r6,r28,r28
+  0828FD500  38EB746C             addi r7,r11,0x746c
+  0828FD504  7FA3EB78             or r3,r29,r29
+  0828FD508  38A00000             li r5,0x0
+  0828FD50C  38800721             li r4,0x721
+  0828FD510  4BFF0651             bl 0x828edb60
+LAB_828fd514:
+  0828FD514  57CB073E             rlwinm r11,r30,0x0,0x1c,0x1f
+  0828FD518  2B0B0000             cmplwi cr6,r11,0x0
+  0828FD51C  419A0020             beq cr6,0x828fd53c
+  0828FD520  3D60821F             lis r11,-0x7de1
+  0828FD524  7F86E378             or r6,r28,r28
+  0828FD528  38EB7454             addi r7,r11,0x7454
+  0828FD52C  7FA3EB78             or r3,r29,r29
+  0828FD530  38A00000             li r5,0x0
+  0828FD534  38800722             li r4,0x722
+  0828FD538  4BFF0629             bl 0x828edb60
+LAB_828fd53c:
+  0828FD53C  3BA00030             li r29,0x30
+  0828FD540  13E0F8C7             vcmpequd v31,v0,v31
+  0828FD544  39610090             addi r11,r1,0x90
+  0828FD548  39410060             addi r10,r1,0x60
+  0828FD54C  39210070             addi r9,r1,0x70
+  0828FD550  39010080             addi r8,r1,0x80
+  0828FD554  13DFE8C7             vcmpequd v30,v31,v29
+  0828FD558  3B600010             li r27,0x10
 
 ; 0828FD5D8  MatrixTransformVector44  (universal/com_math.cpp:1930)
   0828FD5D8  7D8802A6             mfspr r12,LR
   0828FD5DC  48380F49             bl 0x82c7e524
+  0828FD5E0  9421FF80             stwu r1,-0x80(r1)
+  0828FD5E4  5469073E             rlwinm r9,r3,0x0,0x1c,0x1f
+  0828FD5E8  3D60821F             lis r11,-0x7de1
+  0828FD5EC  3D408200             lis r10,-0x7e00
+  0828FD5F0  7C7C1B78             or r28,r3,r3
+  0828FD5F4  7C9F2378             or r31,r4,r4
+  0828FD5F8  7CBB2B78             or r27,r5,r5
+  0828FD5FC  2B090000             cmplwi cr6,r9,0x0
+  0828FD600  3BCB7160             addi r30,r11,0x7160
+  0828FD604  3BAA0C0C             addi r29,r10,0xc0c
+  0828FD608  419A0020             beq cr6,0x828fd628
+  0828FD60C  3D60821F             lis r11,-0x7de1
+  0828FD610  7FA6EB78             or r6,r29,r29
+  0828FD614  38EB7484             addi r7,r11,0x7484
+  0828FD618  7FC3F378             or r3,r30,r30
+  0828FD61C  38A00000             li r5,0x0
+  0828FD620  3880078F             li r4,0x78f
+  0828FD624  4BFF053D             bl 0x828edb60
+LAB_828fd628:
+  0828FD628  57EB073E             rlwinm r11,r31,0x0,0x1c,0x1f
+  0828FD62C  2B0B0000             cmplwi cr6,r11,0x0
+  0828FD630  419A0020             beq cr6,0x828fd650
+  0828FD634  3D60821F             lis r11,-0x7de1
+  0828FD638  7FA6EB78             or r6,r29,r29
+  0828FD63C  38EB746C             addi r7,r11,0x746c
+  0828FD640  7FC3F378             or r3,r30,r30
+  0828FD644  38A00000             li r5,0x0
+  0828FD648  38800790             li r4,0x790
+  0828FD64C  4BFF0515             bl 0x828edb60
+LAB_828fd650:
+  0828FD650  576B073E             rlwinm r11,r27,0x0,0x1c,0x1f
+  0828FD654  2B0B0000             cmplwi cr6,r11,0x0
+  0828FD658  419A0020             beq cr6,0x828fd678
+  0828FD65C  3D60821F             lis r11,-0x7de1
+  0828FD660  7FA6EB78             or r6,r29,r29
+  0828FD664  38EB73F4             addi r7,r11,0x73f4
+  0828FD668  7FC3F378             or r3,r30,r30
+  0828FD66C  38A00000             li r5,0x0
+  0828FD670  38800791             li r4,0x791
+  0828FD674  4BFF04ED             bl 0x828edb60
+LAB_828fd678:
+  0828FD678  39600010             li r11,0x10
+  0828FD67C  13E0F8C7             vcmpequd v31,v0,v31
+  0828FD680  39400020             li r10,0x20
+  0828FD684  13C0E0C7             vcmpequd v30,v0,v28
+  0828FD688  39200030             li r9,0x30
+  0828FD68C  13BF58C7             vcmpequd v29,v31,v11
+  0828FD690  139F50C7             vcmpequd v28,v31,v10
+  0828FD694  137F48C7             vcmpequd v27,v31,v9
 
 ; 0828F9D18  MatrixTransposeTransformVector  (universal/com_math.cpp:1967)
   0828F9D18  7D8802A6             mfspr r12,LR
   0828F9D1C  48384811             bl 0x82c7e52c
+  0828F9D20  9421FF90             stwu r1,-0x70(r1)
+  0828F9D24  7C7F1B78             or r31,r3,r3
+  0828F9D28  7C9E2378             or r30,r4,r4
+  0828F9D2C  7CBD2B78             or r29,r5,r5
+  0828F9D30  7F032840             cmplw cr6,r3,r5
+  0828F9D34  409A0028             bne cr6,0x828f9d5c
+  0828F9D38  3D608203             lis r11,-0x7dfd
+  0828F9D3C  3D408200             lis r10,-0x7e00
+  0828F9D40  3D20821F             lis r9,-0x7de1
+  0828F9D44  38EB3F34             addi r7,r11,0x3f34
+  0828F9D48  38CA0C0C             addi r6,r10,0xc0c
+  0828F9D4C  38697160             addi r3,r9,0x7160
+  0828F9D50  38A00000             li r5,0x0
+  0828F9D54  388007B0             li r4,0x7b0
+  0828F9D58  4BFF3E09             bl 0x828edb60
+LAB_828f9d5c:
+  0828F9D5C  C01E0004             lfs f0,0x4(r30)
+  0828F9D60  C1BF0004             lfs f13,0x4(r31)
+  0828F9D64  ED800372             fmuls f12,f0,f13
+  0828F9D68  C17E0008             lfs f11,0x8(r30)
+  0828F9D6C  C15F0008             lfs f10,0x8(r31)
+  0828F9D70  C13F0000             lfs f9,0x0(r31)
+  0828F9D74  C11E0000             lfs f8,0x0(r30)
+  0828F9D78  ECEB62BA             fmadds f7,f11,f10,f12
+  0828F9D7C  ECC93A3A             fmadds f6,f9,f8,f7
+  0828F9D80  D0DD0000             stfs f6,0x0(r29)
+  0828F9D84  C0BE000C             lfs f5,0xc(r30)
+  0828F9D88  C09F0000             lfs f4,0x0(r31)
+  0828F9D8C  C07E0010             lfs f3,0x10(r30)
+  0828F9D90  C05F0004             lfs f2,0x4(r31)
+  0828F9D94  C03E0014             lfs f1,0x14(r30)
+  0828F9D98  C01F0008             lfs f0,0x8(r31)
+  0828F9D9C  EDA10032             fmuls f13,f1,f0
+  0828F9DA0  ED85693A             fmadds f12,f5,f4,f13
+  0828F9DA4  ED6360BA             fmadds f11,f3,f2,f12
+  0828F9DA8  D17D0004             stfs f11,0x4(r29)
+  0828F9DAC  C15E0018             lfs f10,0x18(r30)
+  0828F9DB0  C13F0000             lfs f9,0x0(r31)
+  0828F9DB4  C11E001C             lfs f8,0x1c(r30)
+  0828F9DB8  C0FF0004             lfs f7,0x4(r31)
+  0828F9DBC  C0DE0020             lfs f6,0x20(r30)
+  0828F9DC0  C0BF0008             lfs f5,0x8(r31)
+  0828F9DC4  EC860172             fmuls f4,f6,f5
+  0828F9DC8  EC6A227A             fmadds f3,f10,f9,f4
+  0828F9DCC  EC4819FA             fmadds f2,f8,f7,f3
+  0828F9DD0  D05D0008             stfs f2,0x8(r29)
+  0828F9DD4  38210070             addi r1,r1,0x70
+  0828F9DD8  483847A4             b 0x82c7e57c
 
 ; 0828F9DE0  MatrixTransformVector43  (universal/com_math.cpp:1981)
   0828F9DE0  7D8802A6             mfspr r12,LR
   0828F9DE4  48384749             bl 0x82c7e52c
+  0828F9DE8  9421FF90             stwu r1,-0x70(r1)
+  0828F9DEC  7C7E1B78             or r30,r3,r3
+  0828F9DF0  7C9F2378             or r31,r4,r4
+  0828F9DF4  7CBD2B78             or r29,r5,r5
+  0828F9DF8  7F032840             cmplw cr6,r3,r5
+  0828F9DFC  409A0028             bne cr6,0x828f9e24
+  0828F9E00  3D608203             lis r11,-0x7dfd
+  0828F9E04  3D408200             lis r10,-0x7e00
+  0828F9E08  3D20821F             lis r9,-0x7de1
+  0828F9E0C  38EB3F34             addi r7,r11,0x3f34
+  0828F9E10  38CA0C0C             addi r6,r10,0xc0c
+  0828F9E14  38697160             addi r3,r9,0x7160
+  0828F9E18  38A00000             li r5,0x0
+  0828F9E1C  388007BE             li r4,0x7be
+  0828F9E20  4BFF3D41             bl 0x828edb60
+LAB_828f9e24:
+  0828F9E24  C01F000C             lfs f0,0xc(r31)
+  0828F9E28  C1BE0004             lfs f13,0x4(r30)
+  0828F9E2C  ED800372             fmuls f12,f0,f13
+  0828F9E30  C17F0018             lfs f11,0x18(r31)
+  0828F9E34  C15E0008             lfs f10,0x8(r30)
+  0828F9E38  C13E0000             lfs f9,0x0(r30)
+  0828F9E3C  C11F0000             lfs f8,0x0(r31)
+  0828F9E40  C0FF0024             lfs f7,0x24(r31)
+  0828F9E44  ECCB62BA             fmadds f6,f11,f10,f12
+  0828F9E48  ECA9323A             fmadds f5,f9,f8,f6
+  0828F9E4C  EC85382A             fadds f4,f5,f7
+  0828F9E50  D09D0000             stfs f4,0x0(r29)
+  0828F9E54  C07F0004             lfs f3,0x4(r31)
+  0828F9E58  C05E0000             lfs f2,0x0(r30)
+  0828F9E5C  C03F0010             lfs f1,0x10(r31)
+  0828F9E60  C01E0004             lfs f0,0x4(r30)
+  0828F9E64  C1BF0028             lfs f13,0x28(r31)
+  0828F9E68  C19F001C             lfs f12,0x1c(r31)
+  0828F9E6C  C17E0008             lfs f11,0x8(r30)
+  0828F9E70  ED4C02F2             fmuls f10,f12,f11
+  0828F9E74  ED2350BA             fmadds f9,f3,f2,f10
+  0828F9E78  ED01483A             fmadds f8,f1,f0,f9
+  0828F9E7C  ECE8682A             fadds f7,f8,f13
+  0828F9E80  D0FD0004             stfs f7,0x4(r29)
+  0828F9E84  C0DF0008             lfs f6,0x8(r31)
+  0828F9E88  C0BE0000             lfs f5,0x0(r30)
+  0828F9E8C  C09F0014             lfs f4,0x14(r31)
+  0828F9E90  C07E0004             lfs f3,0x4(r30)
+  0828F9E94  C05F002C             lfs f2,0x2c(r31)
+  0828F9E98  C03F0020             lfs f1,0x20(r31)
+  0828F9E9C  C01E0008             lfs f0,0x8(r30)
+  0828F9EA0  EDA10032             fmuls f13,f1,f0
+  0828F9EA4  ED86697A             fmadds f12,f6,f5,f13
+  0828F9EA8  ED6460FA             fmadds f11,f4,f3,f12
+  0828F9EAC  ED4B102A             fadds f10,f11,f2
+  0828F9EB0  D15D0008             stfs f10,0x8(r29)
+  0828F9EB4  38210070             addi r1,r1,0x70
+  0828F9EB8  483846C4             b 0x82c7e57c
 
 ; 0828FD6E0  MatrixTransposeTransformVector43  (universal/com_math.cpp:1995)
   0828FD6E0  7D8802A6             mfspr r12,LR
   0828FD6E4  48380E49             bl 0x82c7e52c
+  0828FD6E8  9421FF90             stwu r1,-0x70(r1)
+  0828FD6EC  7C7E1B78             or r30,r3,r3
+  0828FD6F0  7C9F2378             or r31,r4,r4
+  0828FD6F4  7CBD2B78             or r29,r5,r5
+  0828FD6F8  7F032840             cmplw cr6,r3,r5
+  0828FD6FC  409A0028             bne cr6,0x828fd724
+  0828FD700  3D608203             lis r11,-0x7dfd
+  0828FD704  3D408200             lis r10,-0x7e00
+  0828FD708  3D20821F             lis r9,-0x7de1
+  0828FD70C  38EB3F34             addi r7,r11,0x3f34
+  0828FD710  38CA0C0C             addi r6,r10,0xc0c
+  0828FD714  38697160             addi r3,r9,0x7160
+  0828FD718  38A00000             li r5,0x0
+  0828FD71C  388007CE             li r4,0x7ce
+  0828FD720  4BFF0441             bl 0x828edb60
+LAB_828fd724:
+  0828FD724  C01E0004             lfs f0,0x4(r30)
+  0828FD728  C1BF0028             lfs f13,0x28(r31)
+  0828FD72C  ED806828             fsubs f12,f0,f13
+  0828FD730  C17E0008             lfs f11,0x8(r30)
+  0828FD734  C15F002C             lfs f10,0x2c(r31)
+  0828FD738  C13F0004             lfs f9,0x4(r31)
+  0828FD73C  ED0B5028             fsubs f8,f11,f10
+  0828FD740  C0FE0000             lfs f7,0x0(r30)
+  0828FD744  C0DF0024             lfs f6,0x24(r31)
+  0828FD748  C0BF0008             lfs f5,0x8(r31)
+  0828FD74C  EC873028             fsubs f4,f7,f6
+  0828FD750  C07F0000             lfs f3,0x0(r31)
+  0828FD754  EC490332             fmuls f2,f9,f12
+  0828FD758  EC25123A             fmadds f1,f5,f8,f2
+  0828FD75C  EC03093A             fmadds f0,f3,f4,f1
+  0828FD760  D01D0000             stfs f0,0x0(r29)
+  0828FD764  C1BF0014             lfs f13,0x14(r31)
+  0828FD768  C17F000C             lfs f11,0xc(r31)
+  0828FD76C  C15F0010             lfs f10,0x10(r31)
+  0828FD770  ED2A0332             fmuls f9,f10,f12
+  0828FD774  ECED4A3A             fmadds f7,f13,f8,f9
+  0828FD778  ECCB393A             fmadds f6,f11,f4,f7
+  0828FD77C  D0DD0004             stfs f6,0x4(r29)
+  0828FD780  C0BF0020             lfs f5,0x20(r31)
+  0828FD784  C07F0018             lfs f3,0x18(r31)
+  0828FD788  C05F001C             lfs f2,0x1c(r31)
+  0828FD78C  EC220332             fmuls f1,f2,f12
+  0828FD790  EC050A3A             fmadds f0,f5,f8,f1
+  0828FD794  EDA3013A             fmadds f13,f3,f4,f0
+  0828FD798  D1BD0008             stfs f13,0x8(r29)
+  0828FD79C  38210070             addi r1,r1,0x70
+  0828FD7A0  48380DDC             b 0x82c7e57c
 
 ; 0828F9EC0  MatrixTransformVector43Equals  (universal/com_math.cpp:2012)
   0828F9EC0  C0030008             lfs f0,0x8(r3)
@@ -2636,9 +4298,121 @@ LAB_828fda6c:
   0828FDAE0  EBE1FFF0             ld r31,-0x10(r1)
   0828FDAE4  4E800020             blr
 
+; 0828FDAE8  QuatNlerp  (universal/com_math.cpp:2154)
+  0828FDAE8  C1A30004             lfs f13,0x4(r3)
+  0828FDAEC  3D608200             lis r11,-0x7e00
+  0828FDAF0  C0040004             lfs f0,0x4(r4)
+  0828FDAF4  3D408200             lis r10,-0x7e00
+  0828FDAF8  ED800372             fmuls f12,f0,f13
+  0828FDAFC  C1430008             lfs f10,0x8(r3)
+  0828FDB00  C1640008             lfs f11,0x8(r4)
+  0828FDB04  C1230000             lfs f9,0x0(r3)
+  0828FDB08  C1040000             lfs f8,0x0(r4)
+  0828FDB0C  C0E3000C             lfs f7,0xc(r3)
+  0828FDB10  C0C4000C             lfs f6,0xc(r4)
+  0828FDB14  C00B1214             lfs f0,0x1214(r11)
+  0828FDB18  C1AA1210             lfs f13,0x1210(r10)
+  0828FDB1C  ECA00828             fsubs f5,f0,f1
+  0828FDB20  EC8B62BA             fmadds f4,f11,f10,f12
+  0828FDB24  EC690172             fmuls f3,f9,f5
+  0828FDB28  EC48227A             fmadds f2,f8,f9,f4
+  0828FDB2C  ED8711BA             fmadds f12,f7,f6,f2
+  0828FDB30  FD6C682E             fsel f11,f12,f0,f13
+  0828FDB34  ED4B0072             fmuls f10,f11,f1
+  0828FDB38  ED281ABA             fmadds f9,f8,f10,f3
+  0828FDB3C  D1260000             stfs f9,0x0(r6)
+  0828FDB40  C1040004             lfs f8,0x4(r4)
+  0828FDB44  C0E30004             lfs f7,0x4(r3)
+  0828FDB48  ECC501F2             fmuls f6,f5,f7
+  0828FDB4C  EC8832BA             fmadds f4,f8,f10,f6
+  0828FDB50  D0860004             stfs f4,0x4(r6)
+  0828FDB54  C0640008             lfs f3,0x8(r4)
+  0828FDB58  C0430008             lfs f2,0x8(r3)
+  0828FDB5C  EC2500B2             fmuls f1,f5,f2
+  0828FDB60  EC030ABA             fmadds f0,f3,f10,f1
+  0828FDB64  D0060008             stfs f0,0x8(r6)
+  0828FDB68  C1A3000C             lfs f13,0xc(r3)
+  0828FDB6C  7CC33378             or r3,r6,r6
+  0828FDB70  C184000C             lfs f12,0xc(r4)
+  0828FDB74  ED6A0332             fmuls f11,f10,f12
+  0828FDB78  ED4D597A             fmadds f10,f13,f5,f11
+  0828FDB7C  D146000C             stfs f10,0xc(r6)
+  0828FDB80  48004138             b 0x82901cb8
+
 ; 0828FDB88  QuatSlerp  (universal/com_math.cpp:2168)
   0828FDB88  7D8802A6             mfspr r12,LR
   0828FDB8C  483809A1             bl 0x82c7e52c
+  0828FDB90  DBA1FFC8             stfd f29,-0x38(r1)
+  0828FDB94  DBC1FFD0             stfd f30,-0x30(r1)
+  0828FDB98  DBE1FFD8             stfd f31,-0x28(r1)
+  0828FDB9C  9421FF70             stwu r1,-0x90(r1)
+  0828FDBA0  C0030004             lfs f0,0x4(r3)
+  0828FDBA4  3D608200             lis r11,-0x7e00
+  0828FDBA8  C1A40004             lfs f13,0x4(r4)
+  0828FDBAC  3D408200             lis r10,-0x7e00
+  0828FDBB0  ED600372             fmuls f11,f0,f13
+  0828FDBB4  C1430008             lfs f10,0x8(r3)
+  0828FDBB8  C1240008             lfs f9,0x8(r4)
+  0828FDBBC  FFC00890             fmr f30,f1
+  0828FDBC0  C103000C             lfs f8,0xc(r3)
+  0828FDBC4  3D20821F             lis r9,-0x7de1
+  0828FDBC8  C0E4000C             lfs f7,0xc(r4)
+  0828FDBCC  7C7F1B78             or r31,r3,r3
+  0828FDBD0  C0C30000             lfs f6,0x0(r3)
+  0828FDBD4  7C9E2378             or r30,r4,r4
+  0828FDBD8  C0A40000             lfs f5,0x0(r4)
+  0828FDBDC  7CDD3378             or r29,r6,r6
+  0828FDBE0  C00B1214             lfs f0,0x1214(r11)
+  0828FDBE4  C1AA1210             lfs f13,0x1210(r10)
+  0828FDBE8  C189749C             lfs f12,0x749c(r9)
+  0828FDBEC  EC8A5A7A             fmadds f4,f10,f9,f11
+  0828FDBF0  EC67223A             fmadds f3,f7,f8,f4
+  0828FDBF4  EC46197A             fmadds f2,f6,f5,f3
+  0828FDBF8  FFA2682E             fsel f29,f2,f0,f13
+  0828FDBFC  EC3D00B2             fmuls f1,f29,f2
+  0828FDC00  FF016000             fcmpu cr6,f1,f12
+  0828FDC04  4099000C             ble cr6,0x828fdc10
+  0828FDC08  EFE0F028             fsubs f31,f0,f30
+  0828FDC0C  48000028             b 0x828fdc34
+LAB_828fdc10:
+  0828FDC10  48383AD1             bl 0x82c816e0
+  0828FDC14  FC000818             frsp f0,f1
+  0828FDC18  EFC007B2             fmuls f30,f0,f30
+  0828FDC1C  EC20F028             fsubs f1,f0,f30
+  0828FDC20  48380A21             bl 0x82c7e640
+  0828FDC24  FFE00818             frsp f31,f1
+  0828FDC28  FC20F090             fmr f1,f30
+  0828FDC2C  48380A15             bl 0x82c7e640
+  0828FDC30  FFC00818             frsp f30,f1
+LAB_828fdc34:
+  0828FDC34  EC1E0772             fmuls f0,f30,f29
+  0828FDC38  C1BE0000             lfs f13,0x0(r30)
+  0828FDC3C  C19F0000             lfs f12,0x0(r31)
+  0828FDC40  7FA3EB78             or r3,r29,r29
+  0828FDC44  ED6D0032             fmuls f11,f13,f0
+  0828FDC48  ED4C5FFA             fmadds f10,f12,f31,f11
+  0828FDC4C  D15D0000             stfs f10,0x0(r29)
+  0828FDC50  C13F0004             lfs f9,0x4(r31)
+  0828FDC54  C11E0004             lfs f8,0x4(r30)
+  0828FDC58  ECE00232             fmuls f7,f0,f8
+  0828FDC5C  ECC93FFA             fmadds f6,f9,f31,f7
+  0828FDC60  D0DD0004             stfs f6,0x4(r29)
+  0828FDC64  C0BF0008             lfs f5,0x8(r31)
+  0828FDC68  C09E0008             lfs f4,0x8(r30)
+  0828FDC6C  EC600132             fmuls f3,f0,f4
+  0828FDC70  EC451FFA             fmadds f2,f5,f31,f3
+  0828FDC74  D05D0008             stfs f2,0x8(r29)
+  0828FDC78  C03E000C             lfs f1,0xc(r30)
+  0828FDC7C  C1BF000C             lfs f13,0xc(r31)
+  0828FDC80  ED9F0372             fmuls f12,f31,f13
+  0828FDC84  ED61603A             fmadds f11,f1,f0,f12
+  0828FDC88  D17D000C             stfs f11,0xc(r29)
+  0828FDC8C  4800402D             bl 0x82901cb8
+  0828FDC90  38210090             addi r1,r1,0x90
+  0828FDC94  CBA1FFC8             lfd f29,-0x38(r1)
+  0828FDC98  CBC1FFD0             lfd f30,-0x30(r1)
+  0828FDC9C  CBE1FFD8             lfd f31,-0x28(r1)
+  0828FDCA0  483808DC             b 0x82c7e57c
 
 ; 0828FA0B8  QuatEigenTrace  (universal/com_math.cpp:2211)
   0828FA0B8  C0030008             lfs f0,0x8(r3)
@@ -2772,6 +4546,149 @@ LAB_828fa250:
   0828FA2A0  EBE1FFF0             ld r31,-0x10(r1)
   0828FA2A4  4E800020             blr
 
+; 0828FDCA8  MatrixToAngleAxis  (universal/com_math.cpp:2293)
+  0828FDCA8  7D8802A6             mfspr r12,LR
+  0828FDCAC  9181FFF8             stw r12,-0x8(r1)
+  0828FDCB0  FBC1FFE8             std r30,-0x18(r1)
+  0828FDCB4  FBE1FFF0             std r31,-0x10(r1)
+  0828FDCB8  DBC1FFD8             stfd f30,-0x28(r1)
+  0828FDCBC  DBE1FFE0             stfd f31,-0x20(r1)
+  0828FDCC0  9421FF80             stwu r1,-0x80(r1)
+  0828FDCC4  C003001C             lfs f0,0x1c(r3)
+  0828FDCC8  3D608200             lis r11,-0x7e00
+  0828FDCCC  C1A30014             lfs f13,0x14(r3)
+  0828FDCD0  3D408200             lis r10,-0x7e00
+  0828FDCD4  ED8D0028             fsubs f12,f13,f0
+  0828FDCD8  D1840000             stfs f12,0x0(r4)
+  0828FDCDC  C1630018             lfs f11,0x18(r3)
+  0828FDCE0  3D208201             lis r9,-0x7dff
+  0828FDCE4  C1430008             lfs f10,0x8(r3)
+  0828FDCE8  ED2B5028             fsubs f9,f11,f10
+  0828FDCEC  D1240004             stfs f9,0x4(r4)
+  0828FDCF0  EC890272             fmuls f4,f9,f9
+  0828FDCF4  C0E30004             lfs f7,0x4(r3)
+  0828FDCF8  FD004890             fmr f8,f9
+  0828FDCFC  C0C3000C             lfs f6,0xc(r3)
+  0828FDD00  ECA73028             fsubs f5,f7,f6
+  0828FDD04  D0A40008             stfs f5,0x8(r4)
+  0828FDD08  ED4C233A             fmadds f10,f12,f12,f4
+  0828FDD0C  C0630000             lfs f3,0x0(r3)
+  0828FDD10  FC406090             fmr f2,f12
+  0828FDD14  C0030020             lfs f0,0x20(r3)
+  0828FDD18  7C9F2378             or r31,r4,r4
+  0828FDD1C  C0230010             lfs f1,0x10(r3)
+  0828FDD20  EDA1002A             fadds f13,f1,f0
+  0828FDD24  ED6D182A             fadds f11,f13,f3
+  0828FDD28  C3EB1214             lfs f31,0x1214(r11)
+  0828FDD2C  EFC5517A             fmadds f30,f5,f5,f10
+  0828FDD30  C18A18D4             lfs f12,0x18d4(r10)
+  0828FDD34  C1A9F7D0             lfs f13,-0x830(r9)
+  0828FDD38  7CBE2B78             or r30,r5,r5
+  0828FDD3C  ED2BF828             fsubs f9,f11,f31
+  0828FDD40  FF1E6800             fcmpu cr6,f30,f13
+  0828FDD44  EC090332             fmuls f0,f9,f12
+  0828FDD48  4099004C             ble cr6,0x828fdd94
+  0828FDD4C  ED80F828             fsubs f12,f0,f31
+  0828FDD50  3D608200             lis r11,-0x7e00
+  0828FDD54  C1AB1210             lfs f13,0x1210(r11)
+  0828FDD58  ED6D0028             fsubs f11,f13,f0
+  0828FDD5C  FD4C07EE             fsel f10,f12,f31,f0
+  0828FDD60  FC2B536E             fsel f1,f11,f13,f10
+  0828FDD64  4838397D             bl 0x82c816e0
+  0828FDD68  FD200818             frsp f9,f1
+  0828FDD6C  D13E0000             stfs f9,0x0(r30)
+  0828FDD70  ED00F02C             fsqrts f8,f30
+  0828FDD74  C0FF0000             lfs f7,0x0(r31)
+  0828FDD78  C0DF0004             lfs f6,0x4(r31)
+  0828FDD7C  C0BF0008             lfs f5,0x8(r31)
+  0828FDD80  EC9F4024             fdivs f4,f31,f8
+  0828FDD84  EC670132             fmuls f3,f7,f4
+  0828FDD88  EC460132             fmuls f2,f6,f4
+  0828FDD8C  EC240172             fmuls f1,f4,f5
+  0828FDD90  48000104             b 0x828fde94
+LAB_828fdd94:
+  0828FDD94  3D608200             lis r11,-0x7e00
+  0828FDD98  C1AB12C4             lfs f13,0x12c4(r11)
+  0828FDD9C  FF006800             fcmpu cr6,f0,f13
+  0828FDDA0  40990018             ble cr6,0x828fddb8
+  0828FDDA4  D1BF0000             stfs f13,0x0(r31)
+  0828FDDA8  D1BF0004             stfs f13,0x4(r31)
+  0828FDDAC  D1BF0008             stfs f13,0x8(r31)
+  0828FDDB0  D1BE0000             stfs f13,0x0(r30)
+  0828FDDB4  480000EC             b 0x828fdea0
+LAB_828fddb8:
+  0828FDDB8  3D608200             lis r11,-0x7e00
+  0828FDDBC  C00B23A0             lfs f0,0x23a0(r11)
+  0828FDDC0  D01E0000             stfs f0,0x0(r30)
+  0828FDDC4  C0030000             lfs f0,0x0(r3)
+  0828FDDC8  C1A30010             lfs f13,0x10(r3)
+  0828FDDCC  FF006800             fcmpu cr6,f0,f13
+  0828FDDD0  C1630020             lfs f11,0x20(r3)
+  0828FDDD4  40990034             ble cr6,0x828fde08
+  0828FDDD8  FF005800             fcmpu cr6,f0,f11
+  0828FDDDC  4099005C             ble cr6,0x828fde38
+  0828FDDE0  EC006828             fsubs f0,f0,f13
+  0828FDDE4  EDA05828             fsubs f13,f0,f11
+  0828FDDE8  ED6DF82A             fadds f11,f13,f31
+  0828FDDEC  ED4B0332             fmuls f10,f11,f12
+  0828FDDF0  D15F0000             stfs f10,0x0(r31)
+  0828FDDF4  C1230004             lfs f9,0x4(r3)
+  0828FDDF8  D13F0004             stfs f9,0x4(r31)
+  0828FDDFC  C1030008             lfs f8,0x8(r3)
+  0828FDE00  D11F0008             stfs f8,0x8(r31)
+  0828FDE04  48000058             b 0x828fde5c
+LAB_828fde08:
+  0828FDE08  FF0D5800             fcmpu cr6,f13,f11
+  0828FDE0C  4099002C             ble cr6,0x828fde38
+  0828FDE10  EC0D0028             fsubs f0,f13,f0
+  0828FDE14  EDA05828             fsubs f13,f0,f11
+  0828FDE18  ED6DF82A             fadds f11,f13,f31
+  0828FDE1C  ED4B0332             fmuls f10,f11,f12
+  0828FDE20  D15F0004             stfs f10,0x4(r31)
+  0828FDE24  C1230004             lfs f9,0x4(r3)
+  0828FDE28  D13F0000             stfs f9,0x0(r31)
+  0828FDE2C  C1030014             lfs f8,0x14(r3)
+  0828FDE30  D11F0008             stfs f8,0x8(r31)
+  0828FDE34  48000028             b 0x828fde5c
+LAB_828fde38:
+  0828FDE38  EC0B0028             fsubs f0,f11,f0
+  0828FDE3C  EDA06828             fsubs f13,f0,f13
+  0828FDE40  ED6DF82A             fadds f11,f13,f31
+  0828FDE44  ED4B0332             fmuls f10,f11,f12
+  0828FDE48  D15F0008             stfs f10,0x8(r31)
+  0828FDE4C  C1230008             lfs f9,0x8(r3)
+  0828FDE50  D13F0000             stfs f9,0x0(r31)
+  0828FDE54  C1030014             lfs f8,0x14(r3)
+  0828FDE58  D11F0004             stfs f8,0x4(r31)
+LAB_828fde5c:
+  0828FDE5C  C01F0004             lfs f0,0x4(r31)
+  0828FDE60  EDA00032             fmuls f13,f0,f0
+  0828FDE64  C19F0000             lfs f12,0x0(r31)
+  0828FDE68  C17F0008             lfs f11,0x8(r31)
+  0828FDE6C  FD405890             fmr f10,f11
+  0828FDE70  ED2C6B3A             fmadds f9,f12,f12,f13
+  0828FDE74  ED0B4AFA             fmadds f8,f11,f11,f9
+  0828FDE78  ECE0402C             fsqrts f7,f8
+  0828FDE7C  FCC03850             fneg f6,f7
+  0828FDE80  FCA63FEE             fsel f5,f6,f31,f7
+  0828FDE84  EC9F2824             fdivs f4,f31,f5
+  0828FDE88  EC6C0132             fmuls f3,f12,f4
+  0828FDE8C  EC400132             fmuls f2,f0,f4
+  0828FDE90  EC2402F2             fmuls f1,f4,f11
+LAB_828fde94:
+  0828FDE94  D03F0008             stfs f1,0x8(r31)
+  0828FDE98  D05F0004             stfs f2,0x4(r31)
+  0828FDE9C  D07F0000             stfs f3,0x0(r31)
+LAB_828fdea0:
+  0828FDEA0  38210080             addi r1,r1,0x80
+  0828FDEA4  8181FFF8             lwz r12,-0x8(r1)
+  0828FDEA8  7D8803A6             mtspr LR,r12
+  0828FDEAC  CBC1FFD8             lfd f30,-0x28(r1)
+  0828FDEB0  CBE1FFE0             lfd f31,-0x20(r1)
+  0828FDEB4  EBC1FFE8             ld r30,-0x18(r1)
+  0828FDEB8  EBE1FFF0             ld r31,-0x10(r1)
+  0828FDEBC  4E800020             blr
+
 ; 0828FDEC0  AngleAxisToQuat  (universal/com_math.cpp:2364)
   0828FDEC0  7D8802A6             mfspr r12,LR
   0828FDEC4  9181FFF8             stw r12,-0x8(r1)
@@ -2848,6 +4765,45 @@ LAB_828fa250:
   0828FDFD8  CBE1FFE8             lfd f31,-0x18(r1)
   0828FDFDC  EBE1FFF0             ld r31,-0x10(r1)
   0828FDFE0  4E800020             blr
+
+; 0828FDFE8  MatrixRotationY  (universal/com_math.cpp:2402)
+  0828FDFE8  7D8802A6             mfspr r12,LR
+  0828FDFEC  9181FFF8             stw r12,-0x8(r1)
+  0828FDFF0  FBE1FFF0             std r31,-0x10(r1)
+  0828FDFF4  DBC1FFE0             stfd f30,-0x20(r1)
+  0828FDFF8  DBE1FFE8             stfd f31,-0x18(r1)
+  0828FDFFC  9421FF90             stwu r1,-0x70(r1)
+  0828FE000  3D608200             lis r11,-0x7e00
+  0828FE004  7C7F1B78             or r31,r3,r3
+  0828FE008  C00B1DE8             lfs f0,0x1de8(r11)
+  0828FE00C  EFE10032             fmuls f31,f1,f0
+  0828FE010  FC20F890             fmr f1,f31
+  0828FE014  4838062D             bl 0x82c7e640
+  0828FE018  FFC00818             frsp f30,f1
+  0828FE01C  FC20F890             fmr f1,f31
+  0828FE020  48380701             bl 0x82c7e720
+  0828FE024  3D408200             lis r10,-0x7e00
+  0828FE028  FD800818             frsp f12,f1
+  0828FE02C  3D208200             lis r9,-0x7e00
+  0828FE030  FD60F050             fneg f11,f30
+  0828FE034  D19F0000             stfs f12,0x0(r31)
+  0828FE038  D3DF0008             stfs f30,0x8(r31)
+  0828FE03C  D17F0018             stfs f11,0x18(r31)
+  0828FE040  C00A12C4             lfs f0,0x12c4(r10)
+  0828FE044  C1A91214             lfs f13,0x1214(r9)
+  0828FE048  D01F0004             stfs f0,0x4(r31)
+  0828FE04C  D01F000C             stfs f0,0xc(r31)
+  0828FE050  D1BF0010             stfs f13,0x10(r31)
+  0828FE054  D01F0014             stfs f0,0x14(r31)
+  0828FE058  D01F001C             stfs f0,0x1c(r31)
+  0828FE05C  D19F0020             stfs f12,0x20(r31)
+  0828FE060  38210070             addi r1,r1,0x70
+  0828FE064  8181FFF8             lwz r12,-0x8(r1)
+  0828FE068  7D8803A6             mtspr LR,r12
+  0828FE06C  CBC1FFE0             lfd f30,-0x20(r1)
+  0828FE070  CBE1FFE8             lfd f31,-0x18(r1)
+  0828FE074  EBE1FFF0             ld r31,-0x10(r1)
+  0828FE078  4E800020             blr
 
 ; 0828FE080  MatrixRotationZ  (universal/com_math.cpp:2426)
   0828FE080  7D8802A6             mfspr r12,LR
@@ -2977,22 +4933,353 @@ LAB_828fa384:
 ; 0828FA3F0  InfinitePerspectiveMatrix  (universal/com_math.cpp:2475)
   0828FA3F0  7D8802A6             mfspr r12,LR
   0828FA3F4  48384139             bl 0x82c7e52c
+  0828FA3F8  DBA1FFC8             stfd f29,-0x38(r1)
+  0828FA3FC  DBC1FFD0             stfd f30,-0x30(r1)
+  0828FA400  DBE1FFD8             stfd f31,-0x28(r1)
+  0828FA404  9421FF70             stwu r1,-0x90(r1)
+  0828FA408  3D60821F             lis r11,-0x7de1
+  0828FA40C  FFC00890             fmr f30,f1
+  0828FA410  3D408200             lis r10,-0x7e00
+  0828FA414  FFA01090             fmr f29,f2
+  0828FA418  FFE01890             fmr f31,f3
+  0828FA41C  7CDF3378             or r31,r6,r6
+  0828FA420  2B060000             cmplwi cr6,r6,0x0
+  0828FA424  3BCB7160             addi r30,r11,0x7160
+  0828FA428  3BAA0C0C             addi r29,r10,0xc0c
+  0828FA42C  409A0020             bne cr6,0x828fa44c
+  0828FA430  3D608200             lis r11,-0x7e00
+  0828FA434  7FA6EB78             or r6,r29,r29
+  0828FA438  38EB20E4             addi r7,r11,0x20e4
+  0828FA43C  7FC3F378             or r3,r30,r30
+  0828FA440  38A00000             li r5,0x0
+  0828FA444  388009B0             li r4,0x9b0
+  0828FA448  4BFF3719             bl 0x828edb60
+LAB_828fa44c:
+  0828FA44C  3D608200             lis r11,-0x7e00
+  0828FA450  C00B12C4             lfs f0,0x12c4(r11)
+  0828FA454  FF1F0000             fcmpu cr6,f31,f0
+  0828FA458  41990020             bgt cr6,0x828fa478
+  0828FA45C  3D60821F             lis r11,-0x7de1
+  0828FA460  7FA6EB78             or r6,r29,r29
+  0828FA464  38EB722C             addi r7,r11,0x722c
+  0828FA468  7FC3F378             or r3,r30,r30
+  0828FA46C  38A00000             li r5,0x0
+  0828FA470  388009B1             li r4,0x9b1
+  0828FA474  4BFF36ED             bl 0x828edb60
+LAB_828fa478:
+  0828FA478  38A00040             li r5,0x40
+  0828FA47C  38800000             li r4,0x0
+  0828FA480  7FE3FB78             or r3,r31,r31
+  0828FA484  4838456D             bl 0x82c7e9f0
+  0828FA488  3D608200             lis r11,-0x7e00
+  0828FA48C  D3FF0038             stfs f31,0x38(r31)
+  0828FA490  C00B1214             lfs f0,0x1214(r11)
+  0828FA494  EDA0F024             fdivs f13,f0,f30
+  0828FA498  D1BF0000             stfs f13,0x0(r31)
+  0828FA49C  ED80E824             fdivs f12,f0,f29
+  0828FA4A0  D19F0014             stfs f12,0x14(r31)
+  0828FA4A4  D01F002C             stfs f0,0x2c(r31)
+  0828FA4A8  38210090             addi r1,r1,0x90
+  0828FA4AC  CBA1FFC8             lfd f29,-0x38(r1)
+  0828FA4B0  CBC1FFD0             lfd f30,-0x30(r1)
+  0828FA4B4  CBE1FFD8             lfd f31,-0x28(r1)
+  0828FA4B8  483840C4             b 0x82c7e57c
 
 ; 0828FA4C0  OrthographicMatrix  (universal/com_math.cpp:2509)
   0828FA4C0  7D8802A6             mfspr r12,LR
   0828FA4C4  48384069             bl 0x82c7e52c
+  0828FA4C8  3981FFE0             subi r12,r1,0x20
+  0828FA4CC  483844BD             bl 0x82c7e988
+  0828FA4D0  9421FF70             stwu r1,-0x90(r1)
+  0828FA4D4  3D60821F             lis r11,-0x7de1
+  0828FA4D8  FFC00890             fmr f30,f1
+  0828FA4DC  3D408200             lis r10,-0x7e00
+  0828FA4E0  FFA01090             fmr f29,f2
+  0828FA4E4  FF801890             fmr f28,f3
+  0828FA4E8  7CDD3378             or r29,r6,r6
+  0828FA4EC  2B060000             cmplwi cr6,r6,0x0
+  0828FA4F0  3BEB7160             addi r31,r11,0x7160
+  0828FA4F4  3BCA0C0C             addi r30,r10,0xc0c
+  0828FA4F8  409A0020             bne cr6,0x828fa518
+  0828FA4FC  3D608200             lis r11,-0x7e00
+  0828FA500  7FC6F378             or r6,r30,r30
+  0828FA504  38EB20E4             addi r7,r11,0x20e4
+  0828FA508  7FE3FB78             or r3,r31,r31
+  0828FA50C  38A00000             li r5,0x0
+  0828FA510  388009CE             li r4,0x9ce
+  0828FA514  4BFF364D             bl 0x828edb60
+LAB_828fa518:
+  0828FA518  3D608200             lis r11,-0x7e00
+  0828FA51C  C3EB12C4             lfs f31,0x12c4(r11)
+  0828FA520  FF1EF800             fcmpu cr6,f30,f31
+  0828FA524  409A0020             bne cr6,0x828fa544
+  0828FA528  3D60821F             lis r11,-0x7de1
+  0828FA52C  7FC6F378             or r6,r30,r30
+  0828FA530  38EB7250             addi r7,r11,0x7250
+  0828FA534  7FE3FB78             or r3,r31,r31
+  0828FA538  38A00000             li r5,0x0
+  0828FA53C  388009CF             li r4,0x9cf
+  0828FA540  4BFF3621             bl 0x828edb60
+LAB_828fa544:
+  0828FA544  FF1DF800             fcmpu cr6,f29,f31
+  0828FA548  409A0020             bne cr6,0x828fa568
+  0828FA54C  3D60821F             lis r11,-0x7de1
+  0828FA550  7FC6F378             or r6,r30,r30
+  0828FA554  38EB7244             addi r7,r11,0x7244
+  0828FA558  7FE3FB78             or r3,r31,r31
+  0828FA55C  38A00000             li r5,0x0
+  0828FA560  388009D0             li r4,0x9d0
+  0828FA564  4BFF35FD             bl 0x828edb60
+LAB_828fa568:
+  0828FA568  FF1CF800             fcmpu cr6,f28,f31
+  0828FA56C  409A0020             bne cr6,0x828fa58c
+  0828FA570  3D60821F             lis r11,-0x7de1
+  0828FA574  7FC6F378             or r6,r30,r30
+  0828FA578  38EB7238             addi r7,r11,0x7238
+  0828FA57C  7FE3FB78             or r3,r31,r31
+  0828FA580  38A00000             li r5,0x0
+  0828FA584  388009D1             li r4,0x9d1
+  0828FA588  4BFF35D9             bl 0x828edb60
+LAB_828fa58c:
+  0828FA58C  38A00040             li r5,0x40
+  0828FA590  38800000             li r4,0x0
+  0828FA594  7FA3EB78             or r3,r29,r29
+  0828FA598  48384459             bl 0x82c7e9f0
+  0828FA59C  3D608200             lis r11,-0x7e00
+  0828FA5A0  3D408200             lis r10,-0x7e00
+  0828FA5A4  3D208200             lis r9,-0x7e00
+  0828FA5A8  3D008200             lis r8,-0x7e00
+  0828FA5AC  C00B2130             lfs f0,0x2130(r11)
+  0828FA5B0  C1AA64F0             lfs f13,0x64f0(r10)
+  0828FA5B4  ED60F024             fdivs f11,f0,f30
+  0828FA5B8  ED40E824             fdivs f10,f0,f29
+  0828FA5BC  C18918D4             lfs f12,0x18d4(r9)
+  0828FA5C0  C0081214             lfs f0,0x1214(r8)
+  0828FA5C4  ED2DE024             fdivs f9,f13,f28
+  0828FA5C8  D17D0000             stfs f11,0x0(r29)
+  0828FA5CC  D15D0014             stfs f10,0x14(r29)
+  0828FA5D0  D13D0028             stfs f9,0x28(r29)
+  0828FA5D4  D19D0038             stfs f12,0x38(r29)
+  0828FA5D8  D01D003C             stfs f0,0x3c(r29)
+  0828FA5DC  38210090             addi r1,r1,0x90
+  0828FA5E0  3981FFE0             subi r12,r1,0x20
+  0828FA5E4  483843F1             bl 0x82c7e9d4
+  0828FA5E8  48383F94             b 0x82c7e57c
 
 ; 0828FA5F0  MatrixForViewer  (universal/com_math.cpp:2530)
   0828FA5F0  7D8802A6             mfspr r12,LR
   0828FA5F4  48383F31             bl 0x82c7e524
+  0828FA5F8  9421FF80             stwu r1,-0x80(r1)
+  0828FA5FC  3D60821F             lis r11,-0x7de1
+  0828FA600  3D408200             lis r10,-0x7e00
+  0828FA604  7C7E1B78             or r30,r3,r3
+  0828FA608  7C9D2378             or r29,r4,r4
+  0828FA60C  7CBF2B78             or r31,r5,r5
+  0828FA610  2B050000             cmplwi cr6,r5,0x0
+  0828FA614  3B8B7160             addi r28,r11,0x7160
+  0828FA618  3B6A0C0C             addi r27,r10,0xc0c
+  0828FA61C  409A0020             bne cr6,0x828fa63c
+  0828FA620  3D608200             lis r11,-0x7e00
+  0828FA624  7F66DB78             or r6,r27,r27
+  0828FA628  38EB20E4             addi r7,r11,0x20e4
+  0828FA62C  7F83E378             or r3,r28,r28
+  0828FA630  38A00000             li r5,0x0
+  0828FA634  388009E3             li r4,0x9e3
+  0828FA638  4BFF3529             bl 0x828edb60
+LAB_828fa63c:
+  0828FA63C  2B1E0000             cmplwi cr6,r30,0x0
+  0828FA640  409A0020             bne cr6,0x828fa660
+  0828FA644  3D608203             lis r11,-0x7dfd
+  0828FA648  7F66DB78             or r6,r27,r27
+  0828FA64C  38EB6A10             addi r7,r11,0x6a10
+  0828FA650  7F83E378             or r3,r28,r28
+  0828FA654  38A00000             li r5,0x0
+  0828FA658  388009E4             li r4,0x9e4
+  0828FA65C  4BFF3505             bl 0x828edb60
+LAB_828fa660:
+  0828FA660  2B1D0000             cmplwi cr6,r29,0x0
+  0828FA664  409A0020             bne cr6,0x828fa684
+  0828FA668  3D608205             lis r11,-0x7dfb
+  0828FA66C  7F66DB78             or r6,r27,r27
+  0828FA670  38EBEAC8             subi r7,r11,0x1538
+  0828FA674  7F83E378             or r3,r28,r28
+  0828FA678  38A00000             li r5,0x0
+  0828FA67C  388009E5             li r4,0x9e5
+  0828FA680  4BFF34E1             bl 0x828edb60
+LAB_828fa684:
+  0828FA684  C01D000C             lfs f0,0xc(r29)
+  0828FA688  3D608200             lis r11,-0x7e00
+  0828FA68C  FDA00050             fneg f13,f0
+  0828FA690  D1BF0000             stfs f13,0x0(r31)
+  0828FA694  C19D0010             lfs f12,0x10(r29)
+  0828FA698  FD606050             fneg f11,f12
+  0828FA69C  D17F0010             stfs f11,0x10(r31)
+  0828FA6A0  FD405890             fmr f10,f11
+  0828FA6A4  C13D0014             lfs f9,0x14(r29)
+  0828FA6A8  FD004850             fneg f8,f9
+  0828FA6AC  D11F0020             stfs f8,0x20(r31)
+  0828FA6B0  FCC06890             fmr f6,f13
+  0828FA6B4  C0FE0000             lfs f7,0x0(r30)
+  0828FA6B8  3D408200             lis r10,-0x7e00
+  0828FA6BC  C0BE0008             lfs f5,0x8(r30)
+  0828FA6C0  C09E0004             lfs f4,0x4(r30)
+  0828FA6C4  EC6402F2             fmuls f3,f4,f11
+  0828FA6C8  EC471B7A             fmadds f2,f7,f13,f3
+  0828FA6CC  C00B12C4             lfs f0,0x12c4(r11)
+  0828FA6D0  C1AA1214             lfs f13,0x1214(r10)
+  0828FA6D4  EC28117E             fnmadds f1,f8,f5,f2
+  0828FA6D8  D03F0030             stfs f1,0x30(r31)
+  0828FA6DC  C19D0018             lfs f12,0x18(r29)
+  0828FA6E0  FCA06090             fmr f5,f12
+  0828FA6E4  D19F0004             stfs f12,0x4(r31)
+  0828FA6E8  C17D001C             lfs f11,0x1c(r29)
+  0828FA6EC  FC605890             fmr f3,f11
+  0828FA6F0  D17F0014             stfs f11,0x14(r31)
+  0828FA6F4  C15D0020             lfs f10,0x20(r29)
+  0828FA6F8  D15F0024             stfs f10,0x24(r31)
+  0828FA6FC  C13E0000             lfs f9,0x0(r30)
+  0828FA700  C11E0004             lfs f8,0x4(r30)
+  0828FA704  C0FE0008             lfs f7,0x8(r30)
+  0828FA708  ECCA01F2             fmuls f6,f10,f7
+  0828FA70C  EC89333A             fmadds f4,f9,f12,f6
+  0828FA710  EC4B223E             fnmadds f2,f11,f8,f4
+  0828FA714  D05F0034             stfs f2,0x34(r31)
+  0828FA718  C03D0000             lfs f1,0x0(r29)
+  0828FA71C  FD000890             fmr f8,f1
+  0828FA720  D03F0008             stfs f1,0x8(r31)
+  0828FA724  C19D0004             lfs f12,0x4(r29)
+  0828FA728  FCA06090             fmr f5,f12
+  0828FA72C  D19F0018             stfs f12,0x18(r31)
+  0828FA730  C17D0008             lfs f11,0x8(r29)
+  0828FA734  D17F0028             stfs f11,0x28(r31)
+  0828FA738  C15E0008             lfs f10,0x8(r30)
+  0828FA73C  ED2B02B2             fmuls f9,f11,f10
+  0828FA740  C0FE0000             lfs f7,0x0(r30)
+  0828FA744  ECC149FA             fmadds f6,f1,f7,f9
+  0828FA748  C09E0004             lfs f4,0x4(r30)
+  0828FA74C  EC64333E             fnmadds f3,f4,f12,f6
+  0828FA750  D01F000C             stfs f0,0xc(r31)
+  0828FA754  D01F001C             stfs f0,0x1c(r31)
+  0828FA758  D01F002C             stfs f0,0x2c(r31)
+  0828FA75C  D1BF003C             stfs f13,0x3c(r31)
+  0828FA760  D07F0038             stfs f3,0x38(r31)
+  0828FA764  38210080             addi r1,r1,0x80
+  0828FA768  48383E0C             b 0x82c7e574
 
 ; 0828FA770  MatrixForViewerNoOrigin  (universal/com_math.cpp:2558)
   0828FA770  7D8802A6             mfspr r12,LR
   0828FA774  48383DB5             bl 0x82c7e528
+  0828FA778  9421FF80             stwu r1,-0x80(r1)
+  0828FA77C  3D60821F             lis r11,-0x7de1
+  0828FA780  3D408200             lis r10,-0x7e00
+  0828FA784  7C7E1B78             or r30,r3,r3
+  0828FA788  7C9F2378             or r31,r4,r4
+  0828FA78C  2B040000             cmplwi cr6,r4,0x0
+  0828FA790  3BAB7160             addi r29,r11,0x7160
+  0828FA794  3B8A0C0C             addi r28,r10,0xc0c
+  0828FA798  409A0020             bne cr6,0x828fa7b8
+  0828FA79C  3D608200             lis r11,-0x7e00
+  0828FA7A0  7F86E378             or r6,r28,r28
+  0828FA7A4  38EB20E4             addi r7,r11,0x20e4
+  0828FA7A8  7FA3EB78             or r3,r29,r29
+  0828FA7AC  38A00000             li r5,0x0
+  0828FA7B0  388009FF             li r4,0x9ff
+  0828FA7B4  4BFF33AD             bl 0x828edb60
+LAB_828fa7b8:
+  0828FA7B8  2B1E0000             cmplwi cr6,r30,0x0
+  0828FA7BC  409A0020             bne cr6,0x828fa7dc
+  0828FA7C0  3D608205             lis r11,-0x7dfb
+  0828FA7C4  7F86E378             or r6,r28,r28
+  0828FA7C8  38EBEAC8             subi r7,r11,0x1538
+  0828FA7CC  7FA3EB78             or r3,r29,r29
+  0828FA7D0  38A00000             li r5,0x0
+  0828FA7D4  38800A00             li r4,0xa00
+  0828FA7D8  4BFF3389             bl 0x828edb60
+LAB_828fa7dc:
+  0828FA7DC  C01E000C             lfs f0,0xc(r30)
+  0828FA7E0  3D608200             lis r11,-0x7e00
+  0828FA7E4  FDA00050             fneg f13,f0
+  0828FA7E8  D1BF0000             stfs f13,0x0(r31)
+  0828FA7EC  C19E0010             lfs f12,0x10(r30)
+  0828FA7F0  FD606050             fneg f11,f12
+  0828FA7F4  D17F0010             stfs f11,0x10(r31)
+  0828FA7F8  3D408200             lis r10,-0x7e00
+  0828FA7FC  C15E0014             lfs f10,0x14(r30)
+  0828FA800  FD205050             fneg f9,f10
+  0828FA804  C00B12C4             lfs f0,0x12c4(r11)
+  0828FA808  D13F0020             stfs f9,0x20(r31)
+  0828FA80C  D01F0030             stfs f0,0x30(r31)
+  0828FA810  C11E0018             lfs f8,0x18(r30)
+  0828FA814  D11F0004             stfs f8,0x4(r31)
+  0828FA818  C0FE001C             lfs f7,0x1c(r30)
+  0828FA81C  D0FF0014             stfs f7,0x14(r31)
+  0828FA820  C0DE0020             lfs f6,0x20(r30)
+  0828FA824  D0DF0024             stfs f6,0x24(r31)
+  0828FA828  D01F0034             stfs f0,0x34(r31)
+  0828FA82C  C0BE0000             lfs f5,0x0(r30)
+  0828FA830  D0BF0008             stfs f5,0x8(r31)
+  0828FA834  C09E0004             lfs f4,0x4(r30)
+  0828FA838  D09F0018             stfs f4,0x18(r31)
+  0828FA83C  C07E0008             lfs f3,0x8(r30)
+  0828FA840  C1AA1214             lfs f13,0x1214(r10)
+  0828FA844  D07F0028             stfs f3,0x28(r31)
+  0828FA848  D01F0038             stfs f0,0x38(r31)
+  0828FA84C  D01F000C             stfs f0,0xc(r31)
+  0828FA850  D01F001C             stfs f0,0x1c(r31)
+  0828FA854  D01F002C             stfs f0,0x2c(r31)
+  0828FA858  D1BF003C             stfs f13,0x3c(r31)
+  0828FA85C  38210080             addi r1,r1,0x80
+  0828FA860  48383D18             b 0x82c7e578
 
 ; 0828FE118  AnglesSubtract  (universal/com_math.cpp:2593)
   0828FE118  7D8802A6             mfspr r12,LR
   0828FE11C  48380411             bl 0x82c7e52c
+  0828FE120  3981FFE0             subi r12,r1,0x20
+  0828FE124  48380865             bl 0x82c7e988
+  0828FE128  9421FF70             stwu r1,-0x90(r1)
+  0828FE12C  C0030000             lfs f0,0x0(r3)
+  0828FE130  3D608200             lis r11,-0x7e00
+  0828FE134  C1A40000             lfs f13,0x0(r4)
+  0828FE138  3D408200             lis r10,-0x7e00
+  0828FE13C  ED806828             fsubs f12,f0,f13
+  0828FE140  7C7F1B78             or r31,r3,r3
+  0828FE144  7C9E2378             or r30,r4,r4
+  0828FE148  7CBD2B78             or r29,r5,r5
+  0828FE14C  C3EB1FD0             lfs f31,0x1fd0(r11)
+  0828FE150  C3CA18D4             lfs f30,0x18d4(r10)
+  0828FE154  EF8C07F2             fmuls f28,f12,f31
+  0828FE158  EC3CF02A             fadds f1,f28,f30
+  0828FE15C  483806A5             bl 0x82c7e800
+  0828FE160  FD600818             frsp f11,f1
+  0828FE164  3D208200             lis r9,-0x7e00
+  0828FE168  C3A91FCC             lfs f29,0x1fcc(r9)
+  0828FE16C  ED5C5828             fsubs f10,f28,f11
+  0828FE170  ED2A0772             fmuls f9,f10,f29
+  0828FE174  D13D0000             stfs f9,0x0(r29)
+  0828FE178  C11F0004             lfs f8,0x4(r31)
+  0828FE17C  C0FE0004             lfs f7,0x4(r30)
+  0828FE180  ECC83828             fsubs f6,f8,f7
+  0828FE184  EF8607F2             fmuls f28,f6,f31
+  0828FE188  EC3CF02A             fadds f1,f28,f30
+  0828FE18C  48380675             bl 0x82c7e800
+  0828FE190  FCA00818             frsp f5,f1
+  0828FE194  EC9C2828             fsubs f4,f28,f5
+  0828FE198  EC640772             fmuls f3,f4,f29
+  0828FE19C  D07D0004             stfs f3,0x4(r29)
+  0828FE1A0  C03E0008             lfs f1,0x8(r30)
+  0828FE1A4  C05F0008             lfs f2,0x8(r31)
+  0828FE1A8  EC020828             fsubs f0,f2,f1
+  0828FE1AC  EFE007F2             fmuls f31,f0,f31
+  0828FE1B0  EC3FF02A             fadds f1,f31,f30
+  0828FE1B4  4838064D             bl 0x82c7e800
+  0828FE1B8  FDA00818             frsp f13,f1
+  0828FE1BC  ED9F6828             fsubs f12,f31,f13
+  0828FE1C0  ED6C0772             fmuls f11,f12,f29
+  0828FE1C4  D17D0008             stfs f11,0x8(r29)
+  0828FE1C8  38210090             addi r1,r1,0x90
+  0828FE1CC  3981FFE0             subi r12,r1,0x20
+  0828FE1D0  48380805             bl 0x82c7e9d4
+  0828FE1D4  483803A8             b 0x82c7e57c
 
 ; 0828FE1D8  AngleNormalize360  (universal/com_math.cpp:2608)
   0828FE1D8  7D8802A6             mfspr r12,LR
@@ -3081,6 +5368,64 @@ LAB_828fa8a4:
 ; 0828FA8C0  PointInBounds2D  (universal/com_math.cpp:2658)
   0828FA8C0  7D8802A6             mfspr r12,LR
   0828FA8C4  48383C61             bl 0x82c7e524
+  0828FA8C8  9421FF80             stwu r1,-0x80(r1)
+  0828FA8CC  3D60821F             lis r11,-0x7de1
+  0828FA8D0  3D408200             lis r10,-0x7e00
+  0828FA8D4  7C7D1B78             or r29,r3,r3
+  0828FA8D8  7C9C2378             or r28,r4,r4
+  0828FA8DC  7CBB2B78             or r27,r5,r5
+  0828FA8E0  2B030000             cmplwi cr6,r3,0x0
+  0828FA8E4  3BEB7160             addi r31,r11,0x7160
+  0828FA8E8  3BCA0C0C             addi r30,r10,0xc0c
+  0828FA8EC  409A0020             bne cr6,0x828fa90c
+  0828FA8F0  3D608202             lis r11,-0x7dfe
+  0828FA8F4  7FC6F378             or r6,r30,r30
+  0828FA8F8  38EBF808             subi r7,r11,0x7f8
+  0828FA8FC  7FE3FB78             or r3,r31,r31
+  0828FA900  38A00000             li r5,0x0
+  0828FA904  38800A63             li r4,0xa63
+  0828FA908  4BFF3259             bl 0x828edb60
+LAB_828fa90c:
+  0828FA90C  2B1C0000             cmplwi cr6,r28,0x0
+  0828FA910  409A0020             bne cr6,0x828fa930
+  0828FA914  3D608204             lis r11,-0x7dfc
+  0828FA918  7FC6F378             or r6,r30,r30
+  0828FA91C  38EB772C             addi r7,r11,0x772c
+  0828FA920  7FE3FB78             or r3,r31,r31
+  0828FA924  38A00000             li r5,0x0
+  0828FA928  38800A64             li r4,0xa64
+  0828FA92C  4BFF3235             bl 0x828edb60
+LAB_828fa930:
+  0828FA930  2B1B0000             cmplwi cr6,r27,0x0
+  0828FA934  409A0020             bne cr6,0x828fa954
+  0828FA938  3D608204             lis r11,-0x7dfc
+  0828FA93C  7FC6F378             or r6,r30,r30
+  0828FA940  38EB7724             addi r7,r11,0x7724
+  0828FA944  7FE3FB78             or r3,r31,r31
+  0828FA948  38A00000             li r5,0x0
+  0828FA94C  38800A65             li r4,0xa65
+  0828FA950  4BFF3211             bl 0x828edb60
+LAB_828fa954:
+  0828FA954  C01D0000             lfs f0,0x0(r29)
+  0828FA958  C1BC0000             lfs f13,0x0(r28)
+  0828FA95C  FF006800             fcmpu cr6,f0,f13
+  0828FA960  41980030             blt cr6,0x828fa990
+  0828FA964  C1BB0000             lfs f13,0x0(r27)
+  0828FA968  FF006800             fcmpu cr6,f0,f13
+  0828FA96C  41990024             bgt cr6,0x828fa990
+  0828FA970  C01D0004             lfs f0,0x4(r29)
+  0828FA974  C1BC0004             lfs f13,0x4(r28)
+  0828FA978  FF006800             fcmpu cr6,f0,f13
+  0828FA97C  41980014             blt cr6,0x828fa990
+  0828FA980  C1BB0004             lfs f13,0x4(r27)
+  0828FA984  38600001             li r3,0x1
+  0828FA988  FF006800             fcmpu cr6,f0,f13
+  0828FA98C  40990008             ble cr6,0x828fa994
+LAB_828fa990:
+  0828FA990  38600000             li r3,0x0
+LAB_828fa994:
+  0828FA994  38210080             addi r1,r1,0x80
+  0828FA998  48383BDC             b 0x82c7e574
 
 ; 0828FA9A0  BoundsOverlap2D  (universal/com_math.cpp:2672)
   0828FA9A0  C0030000             lfs f0,0x0(r3)
@@ -3156,6 +5501,22 @@ LAB_828faa8c:
   0828FAA9C  D0060004             stfs f0,0x4(r6)
   0828FAAA0  4E800020             blr
 
+; 0828FAAA8  AxisClear  (universal/com_math.cpp:2711)
+  0828FAAA8  3D608200             lis r11,-0x7e00
+  0828FAAAC  3D408200             lis r10,-0x7e00
+  0828FAAB0  C1AB1214             lfs f13,0x1214(r11)
+  0828FAAB4  C00A12C4             lfs f0,0x12c4(r10)
+  0828FAAB8  D1A30000             stfs f13,0x0(r3)
+  0828FAABC  D0030004             stfs f0,0x4(r3)
+  0828FAAC0  D0030008             stfs f0,0x8(r3)
+  0828FAAC4  D003000C             stfs f0,0xc(r3)
+  0828FAAC8  D1A30010             stfs f13,0x10(r3)
+  0828FAACC  D0030014             stfs f0,0x14(r3)
+  0828FAAD0  D0030018             stfs f0,0x18(r3)
+  0828FAAD4  D003001C             stfs f0,0x1c(r3)
+  0828FAAD8  D1A30020             stfs f13,0x20(r3)
+  0828FAADC  4E800020             blr
+
 ; 0828FE2B0  AxisCopy  (universal/com_math.cpp:2730)
   0828FE2B0  C0030000             lfs f0,0x0(r3)
   0828FE2B4  D0040000             stfs f0,0x0(r4)
@@ -3225,6 +5586,105 @@ LAB_828fab28:
 ; 0828FE300  AxisRandomAroundForward  (universal/com_math.cpp:2756)
   0828FE300  7D8802A6             mfspr r12,LR
   0828FE304  48380221             bl 0x82c7e524
+  0828FE308  9421FF30             stwu r1,-0xd0(r1)
+  0828FE30C  3D60821F             lis r11,-0x7de1
+  0828FE310  3D408200             lis r10,-0x7e00
+  0828FE314  7C7E1B78             or r30,r3,r3
+  0828FE318  7C9F2378             or r31,r4,r4
+  0828FE31C  7CBB2B78             or r27,r5,r5
+  0828FE320  2B030000             cmplwi cr6,r3,0x0
+  0828FE324  3BAB7160             addi r29,r11,0x7160
+  0828FE328  3B8A0C0C             addi r28,r10,0xc0c
+  0828FE32C  409A0020             bne cr6,0x828fe34c
+  0828FE330  3D60820D             lis r11,-0x7df3
+  0828FE334  7F86E378             or r6,r28,r28
+  0828FE338  38EB6E1C             addi r7,r11,0x6e1c
+  0828FE33C  7FA3EB78             or r3,r29,r29
+  0828FE340  38A00000             li r5,0x0
+  0828FE344  38800AC8             li r4,0xac8
+  0828FE348  4BFEF819             bl 0x828edb60
+LAB_828fe34c:
+  0828FE34C  2B1F0000             cmplwi cr6,r31,0x0
+  0828FE350  409A0020             bne cr6,0x828fe370
+  0828FE354  3D608202             lis r11,-0x7dfe
+  0828FE358  7F86E378             or r6,r28,r28
+  0828FE35C  38EBFB88             subi r7,r11,0x478
+  0828FE360  7FA3EB78             or r3,r29,r29
+  0828FE364  38A00000             li r5,0x0
+  0828FE368  38800AC9             li r4,0xac9
+  0828FE36C  4BFEF7F5             bl 0x828edb60
+LAB_828fe370:
+  0828FE370  2B1B0000             cmplwi cr6,r27,0x0
+  0828FE374  409A0020             bne cr6,0x828fe394
+  0828FE378  3D608202             lis r11,-0x7dfe
+  0828FE37C  7F86E378             or r6,r28,r28
+  0828FE380  38EB410C             addi r7,r11,0x410c
+  0828FE384  7FA3EB78             or r3,r29,r29
+  0828FE388  38A00000             li r5,0x0
+  0828FE38C  38800ACA             li r4,0xaca
+  0828FE390  4BFEF7D1             bl 0x828edb60
+LAB_828fe394:
+  0828FE394  C01E0008             lfs f0,0x8(r30)
+  0828FE398  FDA00050             fneg f13,f0
+  0828FE39C  C19E0000             lfs f12,0x0(r30)
+  0828FE3A0  C15E0004             lfs f10,0x4(r30)
+  0828FE3A4  FD606090             fmr f11,f12
+  0828FE3A8  FD205050             fneg f9,f10
+  0828FE3AC  ED0C0372             fmuls f8,f12,f13
+  0828FE3B0  ECEA433A             fmadds f7,f10,f12,f8
+  0828FE3B4  ECC03A7E             fnmadds f6,f0,f9,f7
+  0828FE3B8  ECAC69BA             fmadds f5,f12,f6,f13
+  0828FE3BC  D0A10058             stfs f5,0x58(r1)
+  0828FE3C0  EC8A61BA             fmadds f4,f10,f6,f12
+  0828FE3C4  D081005C             stfs f4,0x5c(r1)
+  0828FE3C8  EC6049BA             fmadds f3,f0,f6,f9
+  0828FE3CC  D0610060             stfs f3,0x60(r1)
+  0828FE3D0  48388429             bl 0x82c867f8
+  0828FE3D4  7C6B07B4             extsw r11,r3
+  0828FE3D8  3D408204             lis r10,-0x7dfc
+  0828FE3DC  F9610050             std r11,0x50(r1)
+  0828FE3E0  C8410050             lfd f2,0x50(r1)
+  0828FE3E4  FC20169C             fcfid f1,f2
+  0828FE3E8  3D208200             lis r9,-0x7e00
+  0828FE3EC  FD600818             frsp f11,f1
+  0828FE3F0  C00A2054             lfs f0,0x2054(r10)
+  0828FE3F4  C1A91FCC             lfs f13,0x1fcc(r9)
+  0828FE3F8  3D008200             lis r8,-0x7e00
+  0828FE3FC  38A10070             addi r5,r1,0x70
+  0828FE400  7FC3F378             or r3,r30,r30
+  0828FE404  C1881DE8             lfs f12,0x1de8(r8)
+  0828FE408  ED4B0032             fmuls f10,f11,f0
+  0828FE40C  ED2A0372             fmuls f9,f10,f13
+  0828FE410  EC290332             fmuls f1,f9,f12
+  0828FE414  4BFFDA7D             bl 0x828fbe90
+  0828FE418  7FE5FB78             or r5,r31,r31
+  0828FE41C  38810070             addi r4,r1,0x70
+  0828FE420  38610058             addi r3,r1,0x58
+  0828FE424  4BFFAAFD             bl 0x828f8f20
+  0828FE428  C11F0004             lfs f8,0x4(r31)
+  0828FE42C  ECE80232             fmuls f7,f8,f8
+  0828FE430  C0DF0000             lfs f6,0x0(r31)
+  0828FE434  C0BF0008             lfs f5,0x8(r31)
+  0828FE438  3CE08200             lis r7,-0x7e00
+  0828FE43C  7F65DB78             or r5,r27,r27
+  0828FE440  7FE4FB78             or r4,r31,r31
+  0828FE444  7FC3F378             or r3,r30,r30
+  0828FE448  C0071214             lfs f0,0x1214(r7)
+  0828FE44C  EC8639BA             fmadds f4,f6,f6,f7
+  0828FE450  EC65217A             fmadds f3,f5,f5,f4
+  0828FE454  EC40182C             fsqrts f2,f3
+  0828FE458  FC201050             fneg f1,f2
+  0828FE45C  FDA1102E             fsel f13,f1,f0,f2
+  0828FE460  ED806824             fdivs f12,f0,f13
+  0828FE464  ED660332             fmuls f11,f6,f12
+  0828FE468  D17F0000             stfs f11,0x0(r31)
+  0828FE46C  ED480332             fmuls f10,f8,f12
+  0828FE470  D15F0004             stfs f10,0x4(r31)
+  0828FE474  ED250332             fmuls f9,f5,f12
+  0828FE478  D13F0008             stfs f9,0x8(r31)
+  0828FE47C  4BA32DD5             bl 0x82331250
+  0828FE480  382100D0             addi r1,r1,0xd0
+  0828FE484  483800F0             b 0x82c7e574
 
 ; 0828FAB88  AxisTransformVector  (universal/com_math.cpp:2778)
   0828FAB88  C0030018             lfs f0,0x18(r3)
@@ -3464,9 +5924,684 @@ LAB_828fe71c:
   0828FE734  EBE1FFF0             ld r31,-0x10(r1)
   0828FE738  4E800020             blr
 
+; 0828FAC60  IntersectPlanes  (universal/com_math.cpp:2908)
+  0828FAC60  81630000             lwz r11,0x0(r3)
+  0828FAC64  3D40821F             lis r10,-0x7de1
+  0828FAC68  81230008             lwz r9,0x8(r3)
+  0828FAC6C  81030004             lwz r8,0x4(r3)
+  0828FAC70  C18B0004             lfs f12,0x4(r11)
+  0828FAC74  C1690008             lfs f11,0x8(r9)
+  0828FAC78  C00B0008             lfs f0,0x8(r11)
+  0828FAC7C  ED2C02F2             fmuls f9,f12,f11
+  0828FAC80  C1480004             lfs f10,0x4(r8)
+  0828FAC84  ED0002B2             fmuls f8,f0,f10
+  0828FAC88  C0E90004             lfs f7,0x4(r9)
+  0828FAC8C  C0C80008             lfs f6,0x8(r8)
+  0828FAC90  ECA601F2             fmuls f5,f6,f7
+  0828FAC94  C0880000             lfs f4,0x0(r8)
+  0828FAC98  C0690000             lfs f3,0x0(r9)
+  0828FAC9C  C04B0000             lfs f2,0x0(r11)
+  0828FACA0  C9AA7260             lfd f13,0x7260(r10)
+  0828FACA4  EC2049F8             fmsubs f1,f0,f7,f9
+  0828FACA8  EC0C41B8             fmsubs f0,f12,f6,f8
+  0828FACAC  ED8A2AF8             fmsubs f12,f10,f11,f5
+  0828FACB0  ED610132             fmuls f11,f1,f4
+  0828FACB4  ED4000F2             fmuls f10,f0,f3
+  0828FACB8  ED2C00B2             fmuls f9,f12,f2
+  0828FACBC  FD0A582A             fadd f8,f10,f11
+  0828FACC0  FC08482A             fadd f0,f8,f9
+  0828FACC4  FCE00210             fabs f7,f0
+  0828FACC8  FF076800             fcmpu cr6,f7,f13
+  0828FACCC  4098000C             bge cr6,0x828facd8
+  0828FACD0  38600000             li r3,0x0
+  0828FACD4  4E800020             blr
+LAB_828facd8:
+  0828FACD8  81430008             lwz r10,0x8(r3)
+  0828FACDC  C16B0004             lfs f11,0x4(r11)
+  0828FACE0  81230004             lwz r9,0x4(r3)
+  0828FACE4  C18B0008             lfs f12,0x8(r11)
+  0828FACE8  3D008200             lis r8,-0x7e00
+  0828FACEC  C14B000C             lfs f10,0xc(r11)
+  0828FACF0  38600001             li r3,0x1
+  0828FACF4  C12A0008             lfs f9,0x8(r10)
+  0828FACF8  C1090004             lfs f8,0x4(r9)
+  0828FACFC  ECEB0272             fmuls f7,f11,f9
+  0828FAD00  ECCC0232             fmuls f6,f12,f8
+  0828FAD04  C9A82128             lfd f13,0x2128(r8)
+  0828FAD08  C0AA0004             lfs f5,0x4(r10)
+  0828FAD0C  FC0D0024             fdiv f0,f13,f0
+  0828FAD10  C0890008             lfs f4,0x8(r9)
+  0828FAD14  EC640172             fmuls f3,f4,f5
+  0828FAD18  C049000C             lfs f2,0xc(r9)
+  0828FAD1C  C02A000C             lfs f1,0xc(r10)
+  0828FAD20  EDAC3978             fmsubs f13,f12,f5,f7
+  0828FAD24  ED8B3138             fmsubs f12,f11,f4,f6
+  0828FAD28  ED681A78             fmsubs f11,f8,f9,f3
+  0828FAD2C  ED2D00B2             fmuls f9,f13,f2
+  0828FAD30  ED0C0072             fmuls f8,f12,f1
+  0828FAD34  ECEB02B2             fmuls f7,f11,f10
+  0828FAD38  FCC8482A             fadd f6,f8,f9
+  0828FAD3C  FCA6382A             fadd f5,f6,f7
+  0828FAD40  FC850032             fmul f4,f5,f0
+  0828FAD44  FC602018             frsp f3,f4
+  0828FAD48  D0640000             stfs f3,0x0(r4)
+  0828FAD4C  C04B0000             lfs f2,0x0(r11)
+  0828FAD50  C0290008             lfs f1,0x8(r9)
+  0828FAD54  C18A0008             lfs f12,0x8(r10)
+  0828FAD58  C1A90000             lfs f13,0x0(r9)
+  0828FAD5C  C16A000C             lfs f11,0xc(r10)
+  0828FAD60  C149000C             lfs f10,0xc(r9)
+  0828FAD64  C12B000C             lfs f9,0xc(r11)
+  0828FAD68  C10A0000             lfs f8,0x0(r10)
+  0828FAD6C  C0EB0008             lfs f7,0x8(r11)
+  0828FAD70  ECC801F2             fmuls f6,f8,f7
+  0828FAD74  ECA20072             fmuls f5,f2,f1
+  0828FAD78  EC623338             fmsubs f3,f2,f12,f6
+  0828FAD7C  EC8D0332             fmuls f4,f13,f12
+  0828FAD80  EC4D29F8             fmsubs f2,f13,f7,f5
+  0828FAD84  EDA302B2             fmuls f13,f3,f10
+  0828FAD88  EC282078             fmsubs f1,f8,f1,f4
+  0828FAD8C  ED8202F2             fmuls f12,f2,f11
+  0828FAD90  ED610272             fmuls f11,f1,f9
+  0828FAD94  FD4C682A             fadd f10,f12,f13
+  0828FAD98  FD2A582A             fadd f9,f10,f11
+  0828FAD9C  FD090032             fmul f8,f9,f0
+  0828FADA0  FCE04018             frsp f7,f8
+  0828FADA4  D0E40004             stfs f7,0x4(r4)
+  0828FADA8  C0AB0004             lfs f5,0x4(r11)
+  0828FADAC  C0C90000             lfs f6,0x0(r9)
+  0828FADB0  C0890004             lfs f4,0x4(r9)
+  0828FADB4  C06A0000             lfs f3,0x0(r10)
+  0828FADB8  C029000C             lfs f1,0xc(r9)
+  0828FADBC  C04A000C             lfs f2,0xc(r10)
+  0828FADC0  C1AB000C             lfs f13,0xc(r11)
+  0828FADC4  C18A0004             lfs f12,0x4(r10)
+  0828FADC8  C16B0000             lfs f11,0x0(r11)
+  0828FADCC  ED4B0332             fmuls f10,f11,f12
+  0828FADD0  ED260172             fmuls f9,f6,f5
+  0828FADD4  ECE35178             fmsubs f7,f3,f5,f10
+  0828FADD8  ED030132             fmuls f8,f3,f4
+  0828FADDC  ECAB4938             fmsubs f5,f11,f4,f9
+  0828FADE0  EC670072             fmuls f3,f7,f1
+  0828FADE4  EC864338             fmsubs f4,f6,f12,f8
+  0828FADE8  EC4500B2             fmuls f2,f5,f2
+  0828FADEC  EC240372             fmuls f1,f4,f13
+  0828FADF0  FDA2182A             fadd f13,f2,f3
+  0828FADF4  FD8D082A             fadd f12,f13,f1
+  0828FADF8  FD6C0032             fmul f11,f12,f0
+  0828FADFC  FD405818             frsp f10,f11
+  0828FAE00  D1440008             stfs f10,0x8(r4)
+  0828FAE04  4E800020             blr
+
+; 0828FE740  SnapPointToIntersectingPlanes  (universal/com_math.cpp:2941)
+  0828FE740  7D8802A6             mfspr r12,LR
+  0828FE744  4837FDE1             bl 0x82c7e524
+  0828FE748  3981FFD0             subi r12,r1,0x30
+  0828FE74C  4838023D             bl 0x82c7e988
+  0828FE750  9421FF40             stwu r1,-0xc0(r1)
+  0828FE754  3D608200             lis r11,-0x7e00
+  0828FE758  FFC00890             fmr f30,f1
+  0828FE75C  39410060             addi r10,r1,0x60
+  0828FE760  FFE01090             fmr f31,f2
+  0828FE764  7C7B1B78             or r27,r3,r3
+  0828FE768  7C9E2378             or r30,r4,r4
+  0828FE76C  7C9F2378             or r31,r4,r4
+  0828FE770  C00B1214             lfs f0,0x1214(r11)
+  0828FE774  3D608200             lis r11,-0x7e00
+  0828FE778  7F845050             subf r28,r4,r10
+  0828FE77C  EFA00824             fdivs f29,f0,f1
+  0828FE780  3BA00003             li r29,0x3
+  0828FE784  C38B18D4             lfs f28,0x18d4(r11)
+LAB_828fe788:
+  0828FE788  C01F0000             lfs f0,0x0(r31)
+  0828FE78C  EDBD0032             fmuls f13,f29,f0
+  0828FE790  EC2DE02A             fadds f1,f13,f28
+  0828FE794  4838006D             bl 0x82c7e800
+  0828FE798  FD800818             frsp f12,f1
+  0828FE79C  C01F0000             lfs f0,0x0(r31)
+  0828FE7A0  FD60601E             fctiwz f11,f12
+  0828FE7A4  D9610050             stfd f11,0x50(r1)
+  0828FE7A8  81610054             lwz r11,0x54(r1)
+  0828FE7AC  7D6A07B4             extsw r10,r11
+  0828FE7B0  F9410058             std r10,0x58(r1)
+  0828FE7B4  C9410058             lfd f10,0x58(r1)
+  0828FE7B8  FD20569C             fcfid f9,f10
+  0828FE7BC  FD004818             frsp f8,f9
+  0828FE7C0  EDA807B2             fmuls f13,f8,f30
+  0828FE7C4  ECED0028             fsubs f7,f13,f0
+  0828FE7C8  FCC03A10             fabs f6,f7
+  0828FE7CC  FF06F800             fcmpu cr6,f6,f31
+  0828FE7D0  4098000C             bge cr6,0x828fe7dc
+  0828FE7D4  7DBCFD2E             stfsx f13,r28,r31
+  0828FE7D8  48000008             b 0x828fe7e0
+LAB_828fe7dc:
+  0828FE7DC  7C1CFD2E             stfsx f0,r28,r31
+LAB_828fe7e0:
+  0828FE7E0  37BDFFFF             subic. r29,r29,0x1
+  0828FE7E4  3BFF0004             addi r31,r31,0x4
+  0828FE7E8  4082FFA0             bne 0x828fe788
+  0828FE7EC  C01E0000             lfs f0,0x0(r30)
+  0828FE7F0  C1010060             lfs f8,0x60(r1)
+  0828FE7F4  C0E10068             lfs f7,0x68(r1)
+  0828FE7F8  FF080000             fcmpu cr6,f8,f0
+  0828FE7FC  C0C10064             lfs f6,0x64(r1)
+  0828FE800  409A001C             bne cr6,0x828fe81c
+  0828FE804  C01E0004             lfs f0,0x4(r30)
+  0828FE808  FF060000             fcmpu cr6,f6,f0
+  0828FE80C  409A0010             bne cr6,0x828fe81c
+  0828FE810  C01E0008             lfs f0,0x8(r30)
+  0828FE814  FF070000             fcmpu cr6,f7,f0
+  0828FE818  419A0168             beq cr6,0x828fe980
+LAB_828fe81c:
+  0828FE81C  817B0000             lwz r11,0x0(r27)
+  0828FE820  3D408200             lis r10,-0x7e00
+  0828FE824  FD80F890             fmr f12,f31
+  0828FE828  C00B0000             lfs f0,0x0(r11)
+  0828FE82C  ED680032             fmuls f11,f8,f0
+  0828FE830  C14B0004             lfs f10,0x4(r11)
+  0828FE834  C12B0008             lfs f9,0x8(r11)
+  0828FE838  C0AB000C             lfs f5,0xc(r11)
+  0828FE83C  C1AA12C4             lfs f13,0x12c4(r10)
+  0828FE840  EC8A59BA             fmadds f4,f10,f6,f11
+  0828FE844  EC6921FA             fmadds f3,f9,f7,f4
+  0828FE848  EC432828             fsubs f2,f3,f5
+  0828FE84C  FC001210             fabs f0,f2
+  0828FE850  FF006800             fcmpu cr6,f0,f13
+  0828FE854  40990008             ble cr6,0x828fe85c
+  0828FE858  FDA00090             fmr f13,f0
+LAB_828fe85c:
+  0828FE85C  817B0000             lwz r11,0x0(r27)
+  0828FE860  C17E0000             lfs f11,0x0(r30)
+  0828FE864  C15E0004             lfs f10,0x4(r30)
+  0828FE868  C13E0008             lfs f9,0x8(r30)
+  0828FE86C  C00B0000             lfs f0,0x0(r11)
+  0828FE870  ECAB0032             fmuls f5,f11,f0
+  0828FE874  C08B0004             lfs f4,0x4(r11)
+  0828FE878  C06B0008             lfs f3,0x8(r11)
+  0828FE87C  C04B000C             lfs f2,0xc(r11)
+  0828FE880  EC242ABA             fmadds f1,f4,f10,f5
+  0828FE884  EC030A7A             fmadds f0,f3,f9,f1
+  0828FE888  ECA01028             fsubs f5,f0,f2
+  0828FE88C  FC002A10             fabs f0,f5
+  0828FE890  FF1F0000             fcmpu cr6,f31,f0
+  0828FE894  40980008             bge cr6,0x828fe89c
+  0828FE898  FD800090             fmr f12,f0
+LAB_828fe89c:
+  0828FE89C  817B0004             lwz r11,0x4(r27)
+  0828FE8A0  C00B0000             lfs f0,0x0(r11)
+  0828FE8A4  ECA80032             fmuls f5,f8,f0
+  0828FE8A8  C08B0004             lfs f4,0x4(r11)
+  0828FE8AC  C06B0008             lfs f3,0x8(r11)
+  0828FE8B0  C04B000C             lfs f2,0xc(r11)
+  0828FE8B4  EC2429BA             fmadds f1,f4,f6,f5
+  0828FE8B8  EC0309FA             fmadds f0,f3,f7,f1
+  0828FE8BC  ECA01028             fsubs f5,f0,f2
+  0828FE8C0  FC002A10             fabs f0,f5
+  0828FE8C4  FF0D0000             fcmpu cr6,f13,f0
+  0828FE8C8  40980008             bge cr6,0x828fe8d0
+  0828FE8CC  FDA00090             fmr f13,f0
+LAB_828fe8d0:
+  0828FE8D0  817B0004             lwz r11,0x4(r27)
+  0828FE8D4  C00B0000             lfs f0,0x0(r11)
+  0828FE8D8  ECAB0032             fmuls f5,f11,f0
+  0828FE8DC  C08B0004             lfs f4,0x4(r11)
+  0828FE8E0  C06B0008             lfs f3,0x8(r11)
+  0828FE8E4  C04B000C             lfs f2,0xc(r11)
+  0828FE8E8  EC242ABA             fmadds f1,f4,f10,f5
+  0828FE8EC  EC030A7A             fmadds f0,f3,f9,f1
+  0828FE8F0  ECA01028             fsubs f5,f0,f2
+  0828FE8F4  FC002A10             fabs f0,f5
+  0828FE8F8  FF0C0000             fcmpu cr6,f12,f0
+  0828FE8FC  40980008             bge cr6,0x828fe904
+  0828FE900  FD800090             fmr f12,f0
+LAB_828fe904:
+  0828FE904  817B0008             lwz r11,0x8(r27)
+  0828FE908  C00B0000             lfs f0,0x0(r11)
+  0828FE90C  ECA80032             fmuls f5,f8,f0
+  0828FE910  C08B0004             lfs f4,0x4(r11)
+  0828FE914  C06B0008             lfs f3,0x8(r11)
+  0828FE918  C04B000C             lfs f2,0xc(r11)
+  0828FE91C  EC2429BA             fmadds f1,f4,f6,f5
+  0828FE920  EC0309FA             fmadds f0,f3,f7,f1
+  0828FE924  ECA01028             fsubs f5,f0,f2
+  0828FE928  FC002A10             fabs f0,f5
+  0828FE92C  FF0D0000             fcmpu cr6,f13,f0
+  0828FE930  40980008             bge cr6,0x828fe938
+  0828FE934  FDA00090             fmr f13,f0
+LAB_828fe938:
+  0828FE938  817B0008             lwz r11,0x8(r27)
+  0828FE93C  C00B0000             lfs f0,0x0(r11)
+  0828FE940  ED6B0032             fmuls f11,f11,f0
+  0828FE944  C0AB0004             lfs f5,0x4(r11)
+  0828FE948  C08B0008             lfs f4,0x8(r11)
+  0828FE94C  C06B000C             lfs f3,0xc(r11)
+  0828FE950  EC455ABA             fmadds f2,f5,f10,f11
+  0828FE954  EC24127A             fmadds f1,f4,f9,f2
+  0828FE958  EC011828             fsubs f0,f1,f3
+  0828FE95C  FC000210             fabs f0,f0
+  0828FE960  FF0C0000             fcmpu cr6,f12,f0
+  0828FE964  40980008             bge cr6,0x828fe96c
+  0828FE968  FD800090             fmr f12,f0
+LAB_828fe96c:
+  0828FE96C  FF0D6000             fcmpu cr6,f13,f12
+  0828FE970  40980010             bge cr6,0x828fe980
+  0828FE974  D11E0000             stfs f8,0x0(r30)
+  0828FE978  D0DE0004             stfs f6,0x4(r30)
+  0828FE97C  D0FE0008             stfs f7,0x8(r30)
+LAB_828fe980:
+  0828FE980  382100C0             addi r1,r1,0xc0
+  0828FE984  3981FFD0             subi r12,r1,0x30
+  0828FE988  4838004D             bl 0x82c7e9d4
+  0828FE98C  4837FBE8             b 0x82c7e574
+
 ; 0828FE990  SnapPointToPlanes  (universal/com_math.cpp:2980)
   0828FE990  7D8802A6             mfspr r12,LR
   0828FE994  4837FB8D             bl 0x82c7e520
+  0828FE998  3981FFC8             subi r12,r1,0x38
+  0828FE99C  4837FFED             bl 0x82c7e988
+  0828FE9A0  9421FF30             stwu r1,-0xd0(r1)
+  0828FE9A4  7C7A1B78             or r26,r3,r3
+  0828FE9A8  FF800890             fmr f28,f1
+  0828FE9AC  7C9B2378             or r27,r4,r4
+  0828FE9B0  FFE01090             fmr f31,f2
+  0828FE9B4  7CBF2B78             or r31,r5,r5
+  0828FE9B8  39400000             li r10,0x0
+  0828FE9BC  2F040004             cmpwi cr6,r4,0x4
+  0828FE9C0  419801AC             blt cr6,0x828feb6c
+  0828FE9C4  3924FFFD             subi r9,r4,0x3
+  0828FE9C8  39630018             addi r11,r3,0x18
+LAB_828fe9cc:
+  0828FE9CC  C00BFFEC             lfs f0,-0x14(r11)
+  0828FE9D0  C1BF0004             lfs f13,0x4(r31)
+  0828FE9D4  ED2D0032             fmuls f9,f13,f0
+  0828FE9D8  C18BFFE8             lfs f12,-0x18(r11)
+  0828FE9DC  C17F0000             lfs f11,0x0(r31)
+  0828FE9E0  C15F0008             lfs f10,0x8(r31)
+  0828FE9E4  C10BFFF0             lfs f8,-0x10(r11)
+  0828FE9E8  C0EBFFF4             lfs f7,-0xc(r11)
+  0828FE9EC  ECCB4B3A             fmadds f6,f11,f12,f9
+  0828FE9F0  ECAA323A             fmadds f5,f10,f8,f6
+  0828FE9F4  EC053828             fsubs f0,f5,f7
+  0828FE9F8  FF00F800             fcmpu cr6,f0,f31
+  0828FE9FC  41990034             bgt cr6,0x828fea30
+  0828FEA00  FD20F850             fneg f9,f31
+  0828FEA04  FF004800             fcmpu cr6,f0,f9
+  0828FEA08  41980028             blt cr6,0x828fea30
+  0828FEA0C  FC000050             fneg f0,f0
+  0828FEA10  ED805B3A             fmadds f12,f0,f12,f11
+  0828FEA14  D19F0000             stfs f12,0x0(r31)
+  0828FEA18  C16BFFEC             lfs f11,-0x14(r11)
+  0828FEA1C  ED206AFA             fmadds f9,f0,f11,f13
+  0828FEA20  D13F0004             stfs f9,0x4(r31)
+  0828FEA24  C10BFFF0             lfs f8,-0x10(r11)
+  0828FEA28  ECE0523A             fmadds f7,f0,f8,f10
+  0828FEA2C  D0FF0008             stfs f7,0x8(r31)
+LAB_828fea30:
+  0828FEA30  C00BFFFC             lfs f0,-0x4(r11)
+  0828FEA34  C1BF0004             lfs f13,0x4(r31)
+  0828FEA38  ED2D0032             fmuls f9,f13,f0
+  0828FEA3C  C18BFFF8             lfs f12,-0x8(r11)
+  0828FEA40  C17F0000             lfs f11,0x0(r31)
+  0828FEA44  C15F0008             lfs f10,0x8(r31)
+  0828FEA48  C10B0000             lfs f8,0x0(r11)
+  0828FEA4C  C0EB0004             lfs f7,0x4(r11)
+  0828FEA50  ECCB4B3A             fmadds f6,f11,f12,f9
+  0828FEA54  ECAA323A             fmadds f5,f10,f8,f6
+  0828FEA58  EC053828             fsubs f0,f5,f7
+  0828FEA5C  FF00F800             fcmpu cr6,f0,f31
+  0828FEA60  41990034             bgt cr6,0x828fea94
+  0828FEA64  FD20F850             fneg f9,f31
+  0828FEA68  FF004800             fcmpu cr6,f0,f9
+  0828FEA6C  41980028             blt cr6,0x828fea94
+  0828FEA70  FC000050             fneg f0,f0
+  0828FEA74  ED805B3A             fmadds f12,f0,f12,f11
+  0828FEA78  D19F0000             stfs f12,0x0(r31)
+  0828FEA7C  C16BFFFC             lfs f11,-0x4(r11)
+  0828FEA80  ED206AFA             fmadds f9,f0,f11,f13
+  0828FEA84  D13F0004             stfs f9,0x4(r31)
+  0828FEA88  C10B0000             lfs f8,0x0(r11)
+  0828FEA8C  ECE0523A             fmadds f7,f0,f8,f10
+  0828FEA90  D0FF0008             stfs f7,0x8(r31)
+LAB_828fea94:
+  0828FEA94  C00B000C             lfs f0,0xc(r11)
+  0828FEA98  C1BF0004             lfs f13,0x4(r31)
+  0828FEA9C  ED2D0032             fmuls f9,f13,f0
+  0828FEAA0  C18B0008             lfs f12,0x8(r11)
+  0828FEAA4  C17F0000             lfs f11,0x0(r31)
+  0828FEAA8  C15F0008             lfs f10,0x8(r31)
+  0828FEAAC  C10B0010             lfs f8,0x10(r11)
+  0828FEAB0  C0EB0014             lfs f7,0x14(r11)
+  0828FEAB4  ECCB4B3A             fmadds f6,f11,f12,f9
+  0828FEAB8  ECAA323A             fmadds f5,f10,f8,f6
+  0828FEABC  EC053828             fsubs f0,f5,f7
+  0828FEAC0  FF00F800             fcmpu cr6,f0,f31
+  0828FEAC4  41990034             bgt cr6,0x828feaf8
+  0828FEAC8  FD20F850             fneg f9,f31
+  0828FEACC  FF004800             fcmpu cr6,f0,f9
+  0828FEAD0  41980028             blt cr6,0x828feaf8
+  0828FEAD4  FC000050             fneg f0,f0
+  0828FEAD8  ED805B3A             fmadds f12,f0,f12,f11
+  0828FEADC  D19F0000             stfs f12,0x0(r31)
+  0828FEAE0  C16B000C             lfs f11,0xc(r11)
+  0828FEAE4  ED206AFA             fmadds f9,f0,f11,f13
+  0828FEAE8  D13F0004             stfs f9,0x4(r31)
+  0828FEAEC  C10B0010             lfs f8,0x10(r11)
+  0828FEAF0  ECE0523A             fmadds f7,f0,f8,f10
+  0828FEAF4  D0FF0008             stfs f7,0x8(r31)
+LAB_828feaf8:
+  0828FEAF8  C00B001C             lfs f0,0x1c(r11)
+  0828FEAFC  C1BF0004             lfs f13,0x4(r31)
+  0828FEB00  ED2D0032             fmuls f9,f13,f0
+  0828FEB04  C18B0018             lfs f12,0x18(r11)
+  0828FEB08  C17F0000             lfs f11,0x0(r31)
+  0828FEB0C  C15F0008             lfs f10,0x8(r31)
+  0828FEB10  C10B0020             lfs f8,0x20(r11)
+  0828FEB14  C0EB0024             lfs f7,0x24(r11)
+  0828FEB18  ECCB4B3A             fmadds f6,f11,f12,f9
+  0828FEB1C  ECAA323A             fmadds f5,f10,f8,f6
+  0828FEB20  EC053828             fsubs f0,f5,f7
+  0828FEB24  FF00F800             fcmpu cr6,f0,f31
+  0828FEB28  41990034             bgt cr6,0x828feb5c
+  0828FEB2C  FD20F850             fneg f9,f31
+  0828FEB30  FF004800             fcmpu cr6,f0,f9
+  0828FEB34  41980028             blt cr6,0x828feb5c
+  0828FEB38  FC000050             fneg f0,f0
+  0828FEB3C  ED805B3A             fmadds f12,f0,f12,f11
+  0828FEB40  D19F0000             stfs f12,0x0(r31)
+  0828FEB44  C16B001C             lfs f11,0x1c(r11)
+  0828FEB48  ED206AFA             fmadds f9,f0,f11,f13
+  0828FEB4C  D13F0004             stfs f9,0x4(r31)
+  0828FEB50  C10B0020             lfs f8,0x20(r11)
+  0828FEB54  ECE0523A             fmadds f7,f0,f8,f10
+  0828FEB58  D0FF0008             stfs f7,0x8(r31)
+LAB_828feb5c:
+  0828FEB5C  394A0004             addi r10,r10,0x4
+  0828FEB60  396B0040             addi r11,r11,0x40
+  0828FEB64  7F0A4800             cmpw cr6,r10,r9
+  0828FEB68  4198FE64             blt cr6,0x828fe9cc
+LAB_828feb6c:
+  0828FEB6C  7F0AD800             cmpw cr6,r10,r27
+  0828FEB70  40980084             bge cr6,0x828febf4
+  0828FEB74  554B2036             rlwinm r11,r10,0x4,0x0,0x1b
+  0828FEB78  7D4AD850             subf r10,r10,r27
+  0828FEB7C  7D6BD214             add r11,r11,r26
+  0828FEB80  396B0004             addi r11,r11,0x4
+  0828FEB84  7D4903A6             mtspr CTR,r10
+LAB_828feb88:
+  0828FEB88  C00B0000             lfs f0,0x0(r11)
+  0828FEB8C  C1BF0004             lfs f13,0x4(r31)
+  0828FEB90  ED2D0032             fmuls f9,f13,f0
+  0828FEB94  C18BFFFC             lfs f12,-0x4(r11)
+  0828FEB98  C17F0000             lfs f11,0x0(r31)
+  0828FEB9C  C15F0008             lfs f10,0x8(r31)
+  0828FEBA0  C10B0004             lfs f8,0x4(r11)
+  0828FEBA4  C0EB0008             lfs f7,0x8(r11)
+  0828FEBA8  ECCB4B3A             fmadds f6,f11,f12,f9
+  0828FEBAC  ECAA323A             fmadds f5,f10,f8,f6
+  0828FEBB0  EC053828             fsubs f0,f5,f7
+  0828FEBB4  FF00F800             fcmpu cr6,f0,f31
+  0828FEBB8  41990034             bgt cr6,0x828febec
+  0828FEBBC  FD20F850             fneg f9,f31
+  0828FEBC0  FF004800             fcmpu cr6,f0,f9
+  0828FEBC4  41980028             blt cr6,0x828febec
+  0828FEBC8  FC000050             fneg f0,f0
+  0828FEBCC  ED805B3A             fmadds f12,f0,f12,f11
+  0828FEBD0  D19F0000             stfs f12,0x0(r31)
+  0828FEBD4  C16B0000             lfs f11,0x0(r11)
+  0828FEBD8  ED206AFA             fmadds f9,f0,f11,f13
+  0828FEBDC  D13F0004             stfs f9,0x4(r31)
+  0828FEBE0  C10B0004             lfs f8,0x4(r11)
+  0828FEBE4  ECE0523A             fmadds f7,f0,f8,f10
+  0828FEBE8  D0FF0008             stfs f7,0x8(r31)
+LAB_828febec:
+  0828FEBEC  396B0010             addi r11,r11,0x10
+  0828FEBF0  4200FF98             bdnz 0x828feb88
+LAB_828febf4:
+  0828FEBF4  3D608200             lis r11,-0x7e00
+  0828FEBF8  39410060             addi r10,r1,0x60
+  0828FEBFC  7FFEFB78             or r30,r31,r31
+  0828FEC00  7F9F5050             subf r28,r31,r10
+  0828FEC04  3BA00003             li r29,0x3
+  0828FEC08  C00B1214             lfs f0,0x1214(r11)
+  0828FEC0C  3D608200             lis r11,-0x7e00
+  0828FEC10  EFC0E024             fdivs f30,f0,f28
+  0828FEC14  C3AB18D4             lfs f29,0x18d4(r11)
+LAB_828fec18:
+  0828FEC18  C01E0000             lfs f0,0x0(r30)
+  0828FEC1C  EDBE0032             fmuls f13,f30,f0
+  0828FEC20  EC2DE82A             fadds f1,f13,f29
+  0828FEC24  4837FBDD             bl 0x82c7e800
+  0828FEC28  FD800818             frsp f12,f1
+  0828FEC2C  C01E0000             lfs f0,0x0(r30)
+  0828FEC30  FD60601E             fctiwz f11,f12
+  0828FEC34  D9610050             stfd f11,0x50(r1)
+  0828FEC38  81610054             lwz r11,0x54(r1)
+  0828FEC3C  7D6A07B4             extsw r10,r11
+  0828FEC40  F9410058             std r10,0x58(r1)
+  0828FEC44  C9410058             lfd f10,0x58(r1)
+  0828FEC48  FD20569C             fcfid f9,f10
+  0828FEC4C  FD004818             frsp f8,f9
+  0828FEC50  EDA80732             fmuls f13,f8,f28
+  0828FEC54  ECED0028             fsubs f7,f13,f0
+  0828FEC58  FCC03A10             fabs f6,f7
+  0828FEC5C  FF06F800             fcmpu cr6,f6,f31
+  0828FEC60  4098000C             bge cr6,0x828fec6c
+  0828FEC64  7DBCF52E             stfsx f13,r28,r30
+  0828FEC68  48000008             b 0x828fec70
+LAB_828fec6c:
+  0828FEC6C  7C1CF52E             stfsx f0,r28,r30
+LAB_828fec70:
+  0828FEC70  37BDFFFF             subic. r29,r29,0x1
+  0828FEC74  3BDE0004             addi r30,r30,0x4
+  0828FEC78  4082FFA0             bne 0x828fec18
+  0828FEC7C  C01F0000             lfs f0,0x0(r31)
+  0828FEC80  C1210060             lfs f9,0x60(r1)
+  0828FEC84  C1010068             lfs f8,0x68(r1)
+  0828FEC88  FF090000             fcmpu cr6,f9,f0
+  0828FEC8C  C0E10064             lfs f7,0x64(r1)
+  0828FEC90  409A001C             bne cr6,0x828fecac
+  0828FEC94  C01F0004             lfs f0,0x4(r31)
+  0828FEC98  FF070000             fcmpu cr6,f7,f0
+  0828FEC9C  409A0010             bne cr6,0x828fecac
+  0828FECA0  C01F0008             lfs f0,0x8(r31)
+  0828FECA4  FF080000             fcmpu cr6,f8,f0
+  0828FECA8  419A01E4             beq cr6,0x828fee8c
+LAB_828fecac:
+  0828FECAC  3D608200             lis r11,-0x7e00
+  0828FECB0  39400000             li r10,0x0
+  0828FECB4  2F1B0004             cmpwi cr6,r27,0x4
+  0828FECB8  C14B12C4             lfs f10,0x12c4(r11)
+  0828FECBC  4198014C             blt cr6,0x828fee08
+  0828FECC0  393BFFFD             subi r9,r27,0x3
+  0828FECC4  397A0018             addi r11,r26,0x18
+LAB_828fecc8:
+  0828FECC8  C00BFFE8             lfs f0,-0x18(r11)
+  0828FECCC  ED800272             fmuls f12,f0,f9
+  0828FECD0  C16BFFEC             lfs f11,-0x14(r11)
+  0828FECD4  C0CBFFF0             lfs f6,-0x10(r11)
+  0828FECD8  EC060232             fmuls f0,f6,f8
+  0828FECDC  C1ABFFF4             lfs f13,-0xc(r11)
+  0828FECE0  ED8B61FA             fmadds f12,f11,f7,f12
+  0828FECE4  ECA0602A             fadds f5,f0,f12
+  0828FECE8  EC856828             fsubs f4,f5,f13
+  0828FECEC  FD602210             fabs f11,f4
+  0828FECF0  FF0A5800             fcmpu cr6,f10,f11
+  0828FECF4  40980008             bge cr6,0x828fecfc
+  0828FECF8  FD405890             fmr f10,f11
+LAB_828fecfc:
+  0828FECFC  EC00602A             fadds f0,f0,f12
+  0828FED00  EDA06828             fsubs f13,f0,f13
+  0828FED04  FC006A10             fabs f0,f13
+  0828FED08  FF1F0000             fcmpu cr6,f31,f0
+  0828FED0C  40980008             bge cr6,0x828fed14
+  0828FED10  FFE00090             fmr f31,f0
+LAB_828fed14:
+  0828FED14  C00BFFF8             lfs f0,-0x8(r11)
+  0828FED18  ED800272             fmuls f12,f0,f9
+  0828FED1C  C16BFFFC             lfs f11,-0x4(r11)
+  0828FED20  C0CB0000             lfs f6,0x0(r11)
+  0828FED24  EC060232             fmuls f0,f6,f8
+  0828FED28  C1AB0004             lfs f13,0x4(r11)
+  0828FED2C  ED8B61FA             fmadds f12,f11,f7,f12
+  0828FED30  ECAC002A             fadds f5,f12,f0
+  0828FED34  EC856828             fsubs f4,f5,f13
+  0828FED38  FD602210             fabs f11,f4
+  0828FED3C  FF0A5800             fcmpu cr6,f10,f11
+  0828FED40  40980008             bge cr6,0x828fed48
+  0828FED44  FD405890             fmr f10,f11
+LAB_828fed48:
+  0828FED48  EC0C002A             fadds f0,f12,f0
+  0828FED4C  EDA06828             fsubs f13,f0,f13
+  0828FED50  FC006A10             fabs f0,f13
+  0828FED54  FF1F0000             fcmpu cr6,f31,f0
+  0828FED58  40980008             bge cr6,0x828fed60
+  0828FED5C  FFE00090             fmr f31,f0
+LAB_828fed60:
+  0828FED60  C00B0008             lfs f0,0x8(r11)
+  0828FED64  ED800272             fmuls f12,f0,f9
+  0828FED68  C16B000C             lfs f11,0xc(r11)
+  0828FED6C  C0CB0010             lfs f6,0x10(r11)
+  0828FED70  EC060232             fmuls f0,f6,f8
+  0828FED74  C1AB0014             lfs f13,0x14(r11)
+  0828FED78  ED8B61FA             fmadds f12,f11,f7,f12
+  0828FED7C  ECA0602A             fadds f5,f0,f12
+  0828FED80  EC856828             fsubs f4,f5,f13
+  0828FED84  FD602210             fabs f11,f4
+  0828FED88  FF0A5800             fcmpu cr6,f10,f11
+  0828FED8C  40980008             bge cr6,0x828fed94
+  0828FED90  FD405890             fmr f10,f11
+LAB_828fed94:
+  0828FED94  EC00602A             fadds f0,f0,f12
+  0828FED98  EDA06828             fsubs f13,f0,f13
+  0828FED9C  FC006A10             fabs f0,f13
+  0828FEDA0  FF1F0000             fcmpu cr6,f31,f0
+  0828FEDA4  40980008             bge cr6,0x828fedac
+  0828FEDA8  FFE00090             fmr f31,f0
+LAB_828fedac:
+  0828FEDAC  C00B0018             lfs f0,0x18(r11)
+  0828FEDB0  ED800272             fmuls f12,f0,f9
+  0828FEDB4  C16B001C             lfs f11,0x1c(r11)
+  0828FEDB8  C0CB0020             lfs f6,0x20(r11)
+  0828FEDBC  EC060232             fmuls f0,f6,f8
+  0828FEDC0  C1AB0024             lfs f13,0x24(r11)
+  0828FEDC4  ED8B61FA             fmadds f12,f11,f7,f12
+  0828FEDC8  ECA0602A             fadds f5,f0,f12
+  0828FEDCC  EC856828             fsubs f4,f5,f13
+  0828FEDD0  FD602210             fabs f11,f4
+  0828FEDD4  FF0A5800             fcmpu cr6,f10,f11
+  0828FEDD8  40980008             bge cr6,0x828fede0
+  0828FEDDC  FD405890             fmr f10,f11
+LAB_828fede0:
+  0828FEDE0  EC00602A             fadds f0,f0,f12
+  0828FEDE4  EDA06828             fsubs f13,f0,f13
+  0828FEDE8  FC006A10             fabs f0,f13
+  0828FEDEC  FF1F0000             fcmpu cr6,f31,f0
+  0828FEDF0  40980008             bge cr6,0x828fedf8
+  0828FEDF4  FFE00090             fmr f31,f0
+LAB_828fedf8:
+  0828FEDF8  394A0004             addi r10,r10,0x4
+  0828FEDFC  396B0040             addi r11,r11,0x40
+  0828FEE00  7F0A4800             cmpw cr6,r10,r9
+  0828FEE04  4198FEC4             blt cr6,0x828fecc8
+LAB_828fee08:
+  0828FEE08  7F0AD800             cmpw cr6,r10,r27
+  0828FEE0C  4098006C             bge cr6,0x828fee78
+  0828FEE10  554B2036             rlwinm r11,r10,0x4,0x0,0x1b
+  0828FEE14  7D4AD850             subf r10,r10,r27
+  0828FEE18  7D6BD214             add r11,r11,r26
+  0828FEE1C  396B0008             addi r11,r11,0x8
+  0828FEE20  7D4903A6             mtspr CTR,r10
+LAB_828fee24:
+  0828FEE24  C00BFFF8             lfs f0,-0x8(r11)
+  0828FEE28  ED800272             fmuls f12,f0,f9
+  0828FEE2C  C16BFFFC             lfs f11,-0x4(r11)
+  0828FEE30  C0CB0000             lfs f6,0x0(r11)
+  0828FEE34  EC060232             fmuls f0,f6,f8
+  0828FEE38  C1AB0004             lfs f13,0x4(r11)
+  0828FEE3C  ED8B61FA             fmadds f12,f11,f7,f12
+  0828FEE40  ECAC002A             fadds f5,f12,f0
+  0828FEE44  EC856828             fsubs f4,f5,f13
+  0828FEE48  FD602210             fabs f11,f4
+  0828FEE4C  FF0A5800             fcmpu cr6,f10,f11
+  0828FEE50  40980008             bge cr6,0x828fee58
+  0828FEE54  FD405890             fmr f10,f11
+LAB_828fee58:
+  0828FEE58  EC0C002A             fadds f0,f12,f0
+  0828FEE5C  EDA06828             fsubs f13,f0,f13
+  0828FEE60  FC006A10             fabs f0,f13
+  0828FEE64  FF1F0000             fcmpu cr6,f31,f0
+  0828FEE68  40980008             bge cr6,0x828fee70
+  0828FEE6C  FFE00090             fmr f31,f0
+LAB_828fee70:
+  0828FEE70  396B0010             addi r11,r11,0x10
+  0828FEE74  4200FFB0             bdnz 0x828fee24
+LAB_828fee78:
+  0828FEE78  FF0AF800             fcmpu cr6,f10,f31
+  0828FEE7C  40980010             bge cr6,0x828fee8c
+  0828FEE80  D13F0000             stfs f9,0x0(r31)
+  0828FEE84  D0FF0004             stfs f7,0x4(r31)
+  0828FEE88  D11F0008             stfs f8,0x8(r31)
+LAB_828fee8c:
+  0828FEE8C  382100D0             addi r1,r1,0xd0
+  0828FEE90  3981FFC8             subi r12,r1,0x38
+  0828FEE94  4837FB41             bl 0x82c7e9d4
+  0828FEE98  4837F6D8             b 0x82c7e570
+
+; 0828FEEA0  ProjectedWindingContainsCoplanarPoint  (universal/com_math.cpp:3027)
+  0828FEEA0  FBC1FFF0             std r30,-0x10(r1)
+  0828FEEA4  FBE1FFF8             std r31,-0x8(r1)
+  0828FEEA8  3964FFFF             subi r11,r4,0x1
+  0828FEEAC  3BC00000             li r30,0x0
+  0828FEEB0  2F040000             cmpwi cr6,r4,0x0
+  0828FEEB4  40990098             ble cr6,0x828fef4c
+  0828FEEB8  54C9103A             rlwinm r9,r6,0x2,0x0,0x1d
+  0828FEEBC  54AA103A             rlwinm r10,r5,0x2,0x0,0x1d
+  0828FEEC0  5568083C             rlwinm r8,r11,0x1,0x0,0x1e
+  0828FEEC4  3BE00000             li r31,0x0
+  0828FEEC8  7D6B4214             add r11,r11,r8
+  0828FEECC  7D893C2E             lfsx f12,r9,r7
+  0828FEED0  7CCA1A14             add r6,r10,r3
+  0828FEED4  7DAA3C2E             lfsx f13,r10,r7
+  0828FEED8  3CE08200             lis r7,-0x7e00
+  0828FEEDC  556B103A             rlwinm r11,r11,0x2,0x0,0x1d
+  0828FEEE0  7D091A14             add r8,r9,r3
+  0828FEEE4  C00712C4             lfs f0,0x12c4(r7)
+LAB_828feee8:
+  0828FEEE8  7CEB5214             add r7,r11,r10
+  0828FEEEC  C1680000             lfs f11,0x0(r8)
+  0828FEEF0  7CAB4A14             add r5,r11,r9
+  0828FEEF4  C1460000             lfs f10,0x0(r6)
+  0828FEEF8  7D271C2E             lfsx f9,r7,r3
+  0828FEEFC  7CEB5214             add r7,r11,r10
+  0828FEF00  7D051C2E             lfsx f8,r5,r3
+  0828FEF04  7D6B4A14             add r11,r11,r9
+  0828FEF08  ECEB4028             fsubs f7,f11,f8
+  0828FEF0C  ECC95028             fsubs f6,f9,f10
+  0828FEF10  7CA71C2E             lfsx f5,r7,r3
+  0828FEF14  EC8D2828             fsubs f4,f13,f5
+  0828FEF18  7C6B1C2E             lfsx f3,r11,r3
+  0828FEF1C  EC4C1828             fsubs f2,f12,f3
+  0828FEF20  EC2401F2             fmuls f1,f4,f7
+  0828FEF24  ED6209BA             fmadds f11,f2,f6,f1
+  0828FEF28  FF0B0000             fcmpu cr6,f11,f0
+  0828FEF2C  41980030             blt cr6,0x828fef5c
+  0828FEF30  3BDE0001             addi r30,r30,0x1
+  0828FEF34  7FEBFB78             or r11,r31,r31
+  0828FEF38  3BFF000C             addi r31,r31,0xc
+  0828FEF3C  3908000C             addi r8,r8,0xc
+  0828FEF40  38C6000C             addi r6,r6,0xc
+  0828FEF44  7F1E2000             cmpw cr6,r30,r4
+  0828FEF48  4198FFA0             blt cr6,0x828feee8
+LAB_828fef4c:
+  0828FEF4C  38600001             li r3,0x1
+  0828FEF50  EBC1FFF0             ld r30,-0x10(r1)
+  0828FEF54  EBE1FFF8             ld r31,-0x8(r1)
+  0828FEF58  4E800020             blr
+LAB_828fef5c:
+  0828FEF5C  38600000             li r3,0x0
+  0828FEF60  EBC1FFF0             ld r30,-0x10(r1)
+  0828FEF64  EBE1FFF8             ld r31,-0x8(r1)
+  0828FEF68  4E800020             blr
 
 ; 0828FEF70  ProjectedWindingContainsCoplanarPointEpsilon  (universal/com_math.cpp:3050)
   0828FEF70  FBC1FFF0             std r30,-0x10(r1)
@@ -3748,6 +6883,207 @@ LAB_828ff37c:
 ; 0828FF388  PlaneFromPoints  (universal/com_math.cpp:3125)
   0828FF388  7D8802A6             mfspr r12,LR
   0828FF38C  4837F19D             bl 0x82c7e528
+  0828FF390  3981FFD8             subi r12,r1,0x28
+  0828FF394  4837F5E5             bl 0x82c7e978
+  0828FF398  9421FF20             stwu r1,-0xe0(r1)
+  0828FF39C  7CBD2B78             or r29,r5,r5
+  0828FF3A0  C0040000             lfs f0,0x0(r4)
+  0828FF3A4  7C9E2378             or r30,r4,r4
+  0828FF3A8  C1A40004             lfs f13,0x4(r4)
+  0828FF3AC  C1460000             lfs f10,0x0(r6)
+  0828FF3B0  7C7F1B78             or r31,r3,r3
+  0828FF3B4  C0E60004             lfs f7,0x4(r6)
+  0828FF3B8  EFAA0028             fsubs f29,f10,f0
+  0828FF3BC  C0C60008             lfs f6,0x8(r6)
+  0828FF3C0  EF476828             fsubs f26,f7,f13
+  0828FF3C4  C17D0000             lfs f11,0x0(r29)
+  0828FF3C8  7C651B78             or r5,r3,r3
+  0828FF3CC  C19E0008             lfs f12,0x8(r30)
+  0828FF3D0  EFCB0028             fsubs f30,f11,f0
+  0828FF3D4  C13D0004             lfs f9,0x4(r29)
+  0828FF3D8  EF266028             fsubs f25,f6,f12
+  0828FF3DC  C11D0008             lfs f8,0x8(r29)
+  0828FF3E0  EF896828             fsubs f28,f9,f13
+  0828FF3E4  EF686028             fsubs f27,f8,f12
+  0828FF3E8  D3C10050             stfs f30,0x50(r1)
+  0828FF3EC  D3A10060             stfs f29,0x60(r1)
+  0828FF3F0  38810050             addi r4,r1,0x50
+  0828FF3F4  D3810054             stfs f28,0x54(r1)
+  0828FF3F8  38610060             addi r3,r1,0x60
+  0828FF3FC  D3610058             stfs f27,0x58(r1)
+  0828FF400  7CDC3378             or r28,r6,r6
+  0828FF404  D3410064             stfs f26,0x64(r1)
+  0828FF408  D3210068             stfs f25,0x68(r1)
+  0828FF40C  4BA31E45             bl 0x82331250
+  0828FF410  C0BF0004             lfs f5,0x4(r31)
+  0828FF414  EC850172             fmuls f4,f5,f5
+  0828FF418  C07F0000             lfs f3,0x0(r31)
+  0828FF41C  C05F0008             lfs f2,0x8(r31)
+  0828FF420  3D608200             lis r11,-0x7e00
+  0828FF424  C00B2130             lfs f0,0x2130(r11)
+  0828FF428  EC2320FA             fmadds f1,f3,f3,f4
+  0828FF42C  EFE208BA             fmadds f31,f2,f2,f1
+  0828FF430  FF1F0000             fcmpu cr6,f31,f0
+  0828FF434  409800E4             bge cr6,0x828ff518
+  0828FF438  3D608200             lis r11,-0x7e00
+  0828FF43C  C00B12C4             lfs f0,0x12c4(r11)
+  0828FF440  FF1F0000             fcmpu cr6,f31,f0
+  0828FF444  409A0018             bne cr6,0x828ff45c
+LAB_828ff448:
+  0828FF448  38600000             li r3,0x0
+  0828FF44C  382100E0             addi r1,r1,0xe0
+  0828FF450  3981FFD8             subi r12,r1,0x28
+  0828FF454  4837F571             bl 0x82c7e9c4
+  0828FF458  4837F120             b 0x82c7e578
+LAB_828ff45c:
+  0828FF45C  EC1D0772             fmuls f0,f29,f29
+  0828FF460  3D608204             lis r11,-0x7dfc
+  0828FF464  EDBB06F2             fmuls f13,f27,f27
+  0828FF468  C30B56D8             lfs f24,0x56d8(r11)
+  0828FF46C  ED99067A             fmadds f12,f25,f25,f0
+  0828FF470  ED7E6FBA             fmadds f11,f30,f30,f13
+  0828FF474  ED5A66BA             fmadds f10,f26,f26,f12
+  0828FF478  ED3C5F3A             fmadds f9,f28,f28,f11
+  0828FF47C  ED0A0272             fmuls f8,f10,f9
+  0828FF480  ECE80632             fmuls f7,f8,f24
+  0828FF484  FF1F3800             fcmpu cr6,f31,f7
+  0828FF488  41990090             bgt cr6,0x828ff518
+  0828FF48C  C01D0000             lfs f0,0x0(r29)
+  0828FF490  7FE5FB78             or r5,r31,r31
+  0828FF494  C1BD0004             lfs f13,0x4(r29)
+  0828FF498  38810050             addi r4,r1,0x50
+  0828FF49C  C19D0008             lfs f12,0x8(r29)
+  0828FF4A0  38610060             addi r3,r1,0x60
+  0828FF4A4  C17C0000             lfs f11,0x0(r28)
+  0828FF4A8  C15C0004             lfs f10,0x4(r28)
+  0828FF4AC  EFCB0028             fsubs f30,f11,f0
+  0828FF4B0  C13C0008             lfs f9,0x8(r28)
+  0828FF4B4  EFAA6828             fsubs f29,f10,f13
+  0828FF4B8  C11E0000             lfs f8,0x0(r30)
+  0828FF4BC  EF896028             fsubs f28,f9,f12
+  0828FF4C0  C0FE0004             lfs f7,0x4(r30)
+  0828FF4C4  EF680028             fsubs f27,f8,f0
+  0828FF4C8  C0DE0008             lfs f6,0x8(r30)
+  0828FF4CC  EF476828             fsubs f26,f7,f13
+  0828FF4D0  EF266028             fsubs f25,f6,f12
+  0828FF4D4  D3C10050             stfs f30,0x50(r1)
+  0828FF4D8  D3A10054             stfs f29,0x54(r1)
+  0828FF4DC  D3810058             stfs f28,0x58(r1)
+  0828FF4E0  D3610060             stfs f27,0x60(r1)
+  0828FF4E4  D3410064             stfs f26,0x64(r1)
+  0828FF4E8  D3210068             stfs f25,0x68(r1)
+  0828FF4EC  4BA31D65             bl 0x82331250
+  0828FF4F0  ECBB06F2             fmuls f5,f27,f27
+  0828FF4F4  EC9C0732             fmuls f4,f28,f28
+  0828FF4F8  EC792E7A             fmadds f3,f25,f25,f5
+  0828FF4FC  EC5E27BA             fmadds f2,f30,f30,f4
+  0828FF500  EC3A1EBA             fmadds f1,f26,f26,f3
+  0828FF504  EC1D177A             fmadds f0,f29,f29,f2
+  0828FF508  EDA10032             fmuls f13,f1,f0
+  0828FF50C  ED8D0632             fmuls f12,f13,f24
+  0828FF510  FF1F6000             fcmpu cr6,f31,f12
+  0828FF514  4099FF34             ble cr6,0x828ff448
+LAB_828ff518:
+  0828FF518  EDA0F82C             fsqrts f13,f31
+  0828FF51C  3D608200             lis r11,-0x7e00
+  0828FF520  C19F0000             lfs f12,0x0(r31)
+  0828FF524  38600001             li r3,0x1
+  0828FF528  C17F0004             lfs f11,0x4(r31)
+  0828FF52C  C15F0008             lfs f10,0x8(r31)
+  0828FF530  C00B1214             lfs f0,0x1214(r11)
+  0828FF534  ED206824             fdivs f9,f0,f13
+  0828FF538  ED0C0272             fmuls f8,f12,f9
+  0828FF53C  D11F0000             stfs f8,0x0(r31)
+  0828FF540  ECEB0272             fmuls f7,f11,f9
+  0828FF544  D0FF0004             stfs f7,0x4(r31)
+  0828FF548  ECCA0272             fmuls f6,f10,f9
+  0828FF54C  D0DF0008             stfs f6,0x8(r31)
+  0828FF550  C0BE0004             lfs f5,0x4(r30)
+  0828FF554  C09E0008             lfs f4,0x8(r30)
+  0828FF558  C07E0000             lfs f3,0x0(r30)
+  0828FF55C  EC430232             fmuls f2,f3,f8
+  0828FF560  EC2511FA             fmadds f1,f5,f7,f2
+  0828FF564  EC06093A             fmadds f0,f6,f4,f1
+  0828FF568  D01F000C             stfs f0,0xc(r31)
+  0828FF56C  382100E0             addi r1,r1,0xe0
+  0828FF570  3981FFD8             subi r12,r1,0x28
+  0828FF574  4837F451             bl 0x82c7e9c4
+  0828FF578  4837F000             b 0x82c7e578
+
+; 0828FF580  ProjectPointOnPlane  (universal/com_math.cpp:3202)
+  0828FF580  7D8802A6             mfspr r12,LR
+  0828FF584  4837EFA9             bl 0x82c7e52c
+  0828FF588  9421FF90             stwu r1,-0x70(r1)
+  0828FF58C  C0040008             lfs f0,0x8(r4)
+  0828FF590  3D608200             lis r11,-0x7e00
+  0828FF594  ED600032             fmuls f11,f0,f0
+  0828FF598  C0240000             lfs f1,0x0(r4)
+  0828FF59C  C1440004             lfs f10,0x4(r4)
+  0828FF5A0  EC010072             fmuls f0,f1,f1
+  0828FF5A4  3D408204             lis r10,-0x7dfc
+  0828FF5A8  7C7E1B78             or r30,r3,r3
+  0828FF5AC  C1AB1214             lfs f13,0x1214(r11)
+  0828FF5B0  7C9F2378             or r31,r4,r4
+  0828FF5B4  7CBD2B78             or r29,r5,r5
+  0828FF5B8  C18A205C             lfs f12,0x205c(r10)
+  0828FF5BC  ED2A5ABA             fmadds f9,f10,f10,f11
+  0828FF5C0  ED09002A             fadds f8,f9,f0
+  0828FF5C4  ECE86828             fsubs f7,f8,f13
+  0828FF5C8  FCC03A10             fabs f6,f7
+  0828FF5CC  FF066000             fcmpu cr6,f6,f12
+  0828FF5D0  4198007C             blt cr6,0x828ff64c
+  0828FF5D4  C1A40008             lfs f13,0x8(r4)
+  0828FF5D8  FD605090             fmr f11,f10
+  0828FF5DC  ED8D0372             fmuls f12,f13,f13
+  0828FF5E0  D9410020             stfd f10,0x20(r1)
+  0828FF5E4  FC405090             fmr f2,f10
+  0828FF5E8  D9A10028             stfd f13,0x28(r1)
+  0828FF5EC  D8210018             stfd f1,0x18(r1)
+  0828FF5F0  E8C10028             ld r6,0x28(r1)
+  0828FF5F4  E8A10020             ld r5,0x20(r1)
+  0828FF5F8  3D608205             lis r11,-0x7dfb
+  0828FF5FC  E8810018             ld r4,0x18(r1)
+  0828FF600  FC606890             fmr f3,f13
+  0828FF604  386BDAF4             subi r3,r11,0x250c
+  0828FF608  ED4A62BA             fmadds f10,f10,f10,f12
+  0828FF60C  ED2A002A             fadds f9,f10,f0
+  0828FF610  EC80482C             fsqrts f4,f9
+  0828FF614  D8810030             stfd f4,0x30(r1)
+  0828FF618  E8E10030             ld r7,0x30(r1)
+  0828FF61C  4803FDFD             bl 0x8293f418
+  0828FF620  3D40821F             lis r10,-0x7de1
+  0828FF624  3D008200             lis r8,-0x7e00
+  0828FF628  3D20821F             lis r9,-0x7de1
+  0828FF62C  396A7160             addi r11,r10,0x7160
+  0828FF630  38C81044             addi r6,r8,0x1044
+  0828FF634  38E974A0             addi r7,r9,0x74a0
+  0828FF638  38A00000             li r5,0x0
+  0828FF63C  38800C85             li r4,0xc85
+  0828FF640  7C681B78             or r8,r3,r3
+  0828FF644  7D635B78             or r3,r11,r11
+  0828FF648  4BFEE519             bl 0x828edb60
+LAB_828ff64c:
+  0828FF64C  C01E0000             lfs f0,0x0(r30)
+  0828FF650  C1BF0000             lfs f13,0x0(r31)
+  0828FF654  ED800372             fmuls f12,f0,f13
+  0828FF658  C17E0004             lfs f11,0x4(r30)
+  0828FF65C  C15F0004             lfs f10,0x4(r31)
+  0828FF660  C13E0008             lfs f9,0x8(r30)
+  0828FF664  C11F0008             lfs f8,0x8(r31)
+  0828FF668  ECEB62BA             fmadds f7,f11,f10,f12
+  0828FF66C  ECC93A3E             fnmadds f6,f9,f8,f7
+  0828FF670  ECAD01BA             fmadds f5,f13,f6,f0
+  0828FF674  D0BD0000             stfs f5,0x0(r29)
+  0828FF678  C09E0004             lfs f4,0x4(r30)
+  0828FF67C  C07F0004             lfs f3,0x4(r31)
+  0828FF680  EC4620FA             fmadds f2,f6,f3,f4
+  0828FF684  D05D0004             stfs f2,0x4(r29)
+  0828FF688  C03F0008             lfs f1,0x8(r31)
+  0828FF68C  C01E0008             lfs f0,0x8(r30)
+  0828FF690  EDA6007A             fmadds f13,f6,f1,f0
+  0828FF694  D1BD0008             stfs f13,0x8(r29)
+  0828FF698  38210070             addi r1,r1,0x70
+  0828FF69C  4837EEE0             b 0x82c7e57c
 
 ; 0828FF6A0  Intersect2DPlanes  (universal/com_math.cpp:3264)
   0828FF6A0  C1A50000             lfs f13,0x0(r5)
@@ -3787,6 +7123,104 @@ LAB_828ff6d8:
 ; 0828FF718  IsPosInsideArc  (universal/com_math.cpp:3313)
   0828FF718  7D8802A6             mfspr r12,LR
   0828FF71C  4837EE0D             bl 0x82c7e528
+  0828FF720  3981FFD8             subi r12,r1,0x28
+  0828FF724  4837F261             bl 0x82c7e984
+  0828FF728  9421FF50             stwu r1,-0xb0(r1)
+  0828FF72C  3D60821F             lis r11,-0x7de1
+  0828FF730  FFC00890             fmr f30,f1
+  0828FF734  3D408200             lis r10,-0x7e00
+  0828FF738  FFE01090             fmr f31,f2
+  0828FF73C  7C7F1B78             or r31,r3,r3
+  0828FF740  FF601890             fmr f27,f3
+  0828FF744  7CBE2B78             or r30,r5,r5
+  0828FF748  FF802090             fmr f28,f4
+  0828FF74C  FFA02890             fmr f29,f5
+  0828FF750  2B030000             cmplwi cr6,r3,0x0
+  0828FF754  3BAB7160             addi r29,r11,0x7160
+  0828FF758  3B8A0C0C             addi r28,r10,0xc0c
+  0828FF75C  409A0020             bne cr6,0x828ff77c
+  0828FF760  3D608200             lis r11,-0x7e00
+  0828FF764  7F86E378             or r6,r28,r28
+  0828FF768  38EB1E4C             addi r7,r11,0x1e4c
+  0828FF76C  7FA3EB78             or r3,r29,r29
+  0828FF770  38A00000             li r5,0x0
+  0828FF774  38800CF7             li r4,0xcf7
+  0828FF778  4BFEE3E9             bl 0x828edb60
+LAB_828ff77c:
+  0828FF77C  2B1E0000             cmplwi cr6,r30,0x0
+  0828FF780  409A0020             bne cr6,0x828ff7a0
+  0828FF784  3D60821F             lis r11,-0x7de1
+  0828FF788  7F86E378             or r6,r28,r28
+  0828FF78C  38EB74BC             addi r7,r11,0x74bc
+  0828FF790  7FA3EB78             or r3,r29,r29
+  0828FF794  38A00000             li r5,0x0
+  0828FF798  38800CF8             li r4,0xcf8
+  0828FF79C  4BFEE3C5             bl 0x828edb60
+LAB_828ff7a0:
+  0828FF7A0  C01F0004             lfs f0,0x4(r31)
+  0828FF7A4  3D608200             lis r11,-0x7e00
+  0828FF7A8  C1BE0004             lfs f13,0x4(r30)
+  0828FF7AC  ED7F07F2             fmuls f11,f31,f31
+  0828FF7B0  ED406828             fsubs f10,f0,f13
+  0828FF7B4  C13F0000             lfs f9,0x0(r31)
+  0828FF7B8  C11E0000             lfs f8,0x0(r30)
+  0828FF7BC  ECE94028             fsubs f7,f9,f8
+  0828FF7C0  C01F0008             lfs f0,0x8(r31)
+  0828FF7C4  C18B1214             lfs f12,0x1214(r11)
+  0828FF7C8  C1BE0008             lfs f13,0x8(r30)
+  0828FF7CC  ECC06828             fsubs f6,f0,f13
+  0828FF7D0  D0C10058             stfs f6,0x58(r1)
+  0828FF7D4  ECAA02B2             fmuls f5,f10,f10
+  0828FF7D8  EC8729FA             fmadds f4,f7,f7,f5
+  0828FF7DC  EC60202C             fsqrts f3,f4
+  0828FF7E0  FC401850             fneg f2,f3
+  0828FF7E4  EC23F028             fsubs f1,f3,f30
+  0828FF7E8  FD221B2E             fsel f9,f2,f12,f3
+  0828FF7EC  ED010072             fmuls f8,f1,f1
+  0828FF7F0  ECCC4824             fdivs f6,f12,f9
+  0828FF7F4  FF085800             fcmpu cr6,f8,f11
+  0828FF7F8  ECA601F2             fmuls f5,f6,f7
+  0828FF7FC  D0A10050             stfs f5,0x50(r1)
+  0828FF800  EC8602B2             fmuls f4,f6,f10
+  0828FF804  D0810054             stfs f4,0x54(r1)
+  0828FF808  41990078             bgt cr6,0x828ff880
+  0828FF80C  ED8DE828             fsubs f12,f13,f29
+  0828FF810  FF006000             fcmpu cr6,f0,f12
+  0828FF814  4198006C             blt cr6,0x828ff880
+  0828FF818  EDADE82A             fadds f13,f13,f29
+  0828FF81C  FF006800             fcmpu cr6,f0,f13
+  0828FF820  41990060             bgt cr6,0x828ff880
+  0828FF824  38610050             addi r3,r1,0x50
+  0828FF828  4BFFC821             bl 0x828fc048
+  0828FF82C  4BFFE9AD             bl 0x828fe1d8
+  0828FF830  FF1BE000             fcmpu cr6,f27,f28
+  0828FF834  40980028             bge cr6,0x828ff85c
+  0828FF838  FF01E000             fcmpu cr6,f1,f28
+  0828FF83C  40980044             bge cr6,0x828ff880
+  0828FF840  FF01D800             fcmpu cr6,f1,f27
+  0828FF844  4099003C             ble cr6,0x828ff880
+  0828FF848  38600001             li r3,0x1
+  0828FF84C  382100B0             addi r1,r1,0xb0
+  0828FF850  3981FFD8             subi r12,r1,0x28
+  0828FF854  4837F17D             bl 0x82c7e9d0
+  0828FF858  4837ED20             b 0x82c7e578
+LAB_828ff85c:
+  0828FF85C  FF01E000             fcmpu cr6,f1,f28
+  0828FF860  4198000C             blt cr6,0x828ff86c
+  0828FF864  FF01D800             fcmpu cr6,f1,f27
+  0828FF868  40990018             ble cr6,0x828ff880
+LAB_828ff86c:
+  0828FF86C  38600001             li r3,0x1
+  0828FF870  382100B0             addi r1,r1,0xb0
+  0828FF874  3981FFD8             subi r12,r1,0x28
+  0828FF878  4837F159             bl 0x82c7e9d0
+  0828FF87C  4837ECFC             b 0x82c7e578
+LAB_828ff880:
+  0828FF880  38600000             li r3,0x0
+  0828FF884  382100B0             addi r1,r1,0xb0
+  0828FF888  3981FFD8             subi r12,r1,0x28
+  0828FF88C  4837F145             bl 0x82c7e9d0
+  0828FF890  4837ECE8             b 0x82c7e578
 
 ; 0828FAE10  Q_rint  (universal/com_math.cpp:3363)
   0828FAE10  7D8802A6             mfspr r12,LR
@@ -3842,6 +7276,85 @@ LAB_828ff8e8:
 ; 0828FF918  VectorRotateAngles  (universal/com_math.cpp:3408)
   0828FF918  7D8802A6             mfspr r12,LR
   0828FF91C  4837EC0D             bl 0x82c7e528
+  0828FF920  3981FFD8             subi r12,r1,0x28
+  0828FF924  4837F061             bl 0x82c7e984
+  0828FF928  9421FF20             stwu r1,-0xe0(r1)
+  0828FF92C  39200001             li r9,0x1
+  0828FF930  C0030000             lfs f0,0x0(r3)
+  0828FF934  39400002             li r10,0x2
+  0828FF938  C1A30004             lfs f13,0x4(r3)
+  0828FF93C  39600000             li r11,0x0
+  0828FF940  91210070             stw r9,0x70(r1)
+  0828FF944  91410074             stw r10,0x74(r1)
+  0828FF948  C1830008             lfs f12,0x8(r3)
+  0828FF94C  91410078             stw r10,0x78(r1)
+  0828FF950  3D408200             lis r10,-0x7e00
+  0828FF954  9161007C             stw r11,0x7c(r1)
+  0828FF958  D1A10064             stfs f13,0x64(r1)
+  0828FF95C  91610080             stw r11,0x80(r1)
+  0828FF960  3D60821F             lis r11,-0x7de1
+  0828FF964  91210084             stw r9,0x84(r1)
+  0828FF968  3D208200             lis r9,-0x7e00
+  0828FF96C  D1810068             stfs f12,0x68(r1)
+  0828FF970  7C9D2378             or r29,r4,r4
+  0828FF974  C3EA23A0             lfs f31,0x23a0(r10)
+  0828FF978  7CBC2B78             or r28,r5,r5
+  0828FF97C  D0010060             stfs f0,0x60(r1)
+  0828FF980  FD600090             fmr f11,f0
+  0828FF984  CBCB74C8             lfd f30,0x74c8(r11)
+  0828FF988  3BC10074             addi r30,r1,0x74
+  0828FF98C  C3A912C4             lfs f29,0x12c4(r9)
+  0828FF990  3BE00003             li r31,0x3
+  0828FF994  D0010050             stfs f0,0x50(r1)
+  0828FF998  D1A10054             stfs f13,0x54(r1)
+  0828FF99C  D1810058             stfs f12,0x58(r1)
+LAB_828ff9a0:
+  0828FF9A0  C01D0000             lfs f0,0x0(r29)
+  0828FF9A4  FF00E800             fcmpu cr6,f0,f29
+  0828FF9A8  419A0074             beq cr6,0x828ffa1c
+  0828FF9AC  EC0007F2             fmuls f0,f0,f31
+  0828FF9B0  FF8007B2             fmul f28,f0,f30
+  0828FF9B4  FC20E090             fmr f1,f28
+  0828FF9B8  4837EC89             bl 0x82c7e640
+  0828FF9BC  FF600890             fmr f27,f1
+  0828FF9C0  FC20E090             fmr f1,f28
+  0828FF9C4  4837ED5D             bl 0x82c7e720
+  0828FF9C8  817E0000             lwz r11,0x0(r30)
+  0828FF9CC  39410060             addi r10,r1,0x60
+  0828FF9D0  813EFFFC             lwz r9,-0x4(r30)
+  0828FF9D4  38C10060             addi r6,r1,0x60
+  0828FF9D8  5568103A             rlwinm r8,r11,0x2,0x0,0x1d
+  0828FF9DC  5527103A             rlwinm r7,r9,0x2,0x0,0x1d
+  0828FF9E0  38A10050             addi r5,r1,0x50
+  0828FF9E4  38810050             addi r4,r1,0x50
+  0828FF9E8  7DA8542E             lfsx f13,r8,r10
+  0828FF9EC  FD8D06F2             fmul f12,f13,f27
+  0828FF9F0  7D67342E             lfsx f11,r7,r6
+  0828FF9F4  FD4D0072             fmul f10,f13,f1
+  0828FF9F8  FD2B6078             fmsub f9,f11,f1,f12
+  0828FF9FC  FD0B56FA             fmadd f8,f11,f27,f10
+  0828FFA00  FCE04818             frsp f7,f9
+  0828FFA04  7CE72D2E             stfsx f7,r7,r5
+  0828FFA08  FCC04018             frsp f6,f8
+  0828FFA0C  7CC8252E             stfsx f6,r8,r4
+  0828FFA10  C1810058             lfs f12,0x58(r1)
+  0828FFA14  C1A10054             lfs f13,0x54(r1)
+  0828FFA18  C1610050             lfs f11,0x50(r1)
+LAB_828ffa1c:
+  0828FFA1C  D1610060             stfs f11,0x60(r1)
+  0828FFA20  37FFFFFF             subic. r31,r31,0x1
+  0828FFA24  D1A10064             stfs f13,0x64(r1)
+  0828FFA28  3BBD0004             addi r29,r29,0x4
+  0828FFA2C  D1810068             stfs f12,0x68(r1)
+  0828FFA30  3BDE0008             addi r30,r30,0x8
+  0828FFA34  4082FF6C             bne 0x828ff9a0
+  0828FFA38  D17C0000             stfs f11,0x0(r28)
+  0828FFA3C  D1BC0004             stfs f13,0x4(r28)
+  0828FFA40  D19C0008             stfs f12,0x8(r28)
+  0828FFA44  382100E0             addi r1,r1,0xe0
+  0828FFA48  3981FFD8             subi r12,r1,0x28
+  0828FFA4C  4837EF85             bl 0x82c7e9d0
+  0828FFA50  4837EB28             b 0x82c7e578
 
 ; 0828FFA58  VectorRotateAnglesAroundPoint  (universal/com_math.cpp:3446)
   0828FFA58  7D8802A6             mfspr r12,LR
@@ -3936,6 +7449,37 @@ LAB_828ff8e8:
   0828FFBB0  FBE1FFF0             std r31,-0x10(r1)
   0828FFBB4  3981FFF0             subi r12,r1,0x10
   0828FFBB8  4837EDCD             bl 0x82c7e984
+  0828FFBBC  9421FF70             stwu r1,-0x90(r1)
+  0828FFBC0  FFE00890             fmr f31,f1
+  0828FFBC4  7C7F1B78             or r31,r3,r3
+  0828FFBC8  FFC01090             fmr f30,f2
+  0828FFBCC  FC201090             fmr f1,f2
+  0828FFBD0  4837EA71             bl 0x82c7e640
+  0828FFBD4  FFA00818             frsp f29,f1
+  0828FFBD8  FC20F090             fmr f1,f30
+  0828FFBDC  4837EB45             bl 0x82c7e720
+  0828FFBE0  FF800818             frsp f28,f1
+  0828FFBE4  FC20F090             fmr f1,f30
+  0828FFBE8  4837EA59             bl 0x82c7e640
+  0828FFBEC  FF600818             frsp f27,f1
+  0828FFBF0  FC20F090             fmr f1,f30
+  0828FFBF4  4837EB2D             bl 0x82c7e720
+  0828FFBF8  FC000818             frsp f0,f1
+  0828FFBFC  EDBB07F2             fmuls f13,f27,f31
+  0828FFC00  D1BF0008             stfs f13,0x8(r31)
+  0828FFC04  ED800732             fmuls f12,f0,f28
+  0828FFC08  ED600772             fmuls f11,f0,f29
+  0828FFC0C  ED4C07F2             fmuls f10,f12,f31
+  0828FFC10  D15F0000             stfs f10,0x0(r31)
+  0828FFC14  ED2B07F2             fmuls f9,f11,f31
+  0828FFC18  D13F0004             stfs f9,0x4(r31)
+  0828FFC1C  38210090             addi r1,r1,0x90
+  0828FFC20  3981FFF0             subi r12,r1,0x10
+  0828FFC24  4837EDAD             bl 0x82c7e9d0
+  0828FFC28  8181FFF8             lwz r12,-0x8(r1)
+  0828FFC2C  7D8803A6             mtspr LR,r12
+  0828FFC30  EBE1FFF0             ld r31,-0x10(r1)
+  0828FFC34  4E800020             blr
 
 ; 0828FFC38  PitchForYawOnNormal  (universal/com_math.cpp:3501)
   0828FFC38  7D8802A6             mfspr r12,LR
@@ -4007,6 +7551,45 @@ LAB_828ffd10:
 ; 0828FFD30  NearestPitchAndYawOnPlane  (universal/com_math.cpp:3531)
   0828FFD30  7D8802A6             mfspr r12,LR
   0828FFD34  4837E7F9             bl 0x82c7e52c
+  0828FFD38  9421FF70             stwu r1,-0x90(r1)
+  0828FFD3C  3D608200             lis r11,-0x7e00
+  0828FFD40  C1A40000             lfs f13,0x0(r4)
+  0828FFD44  7C7E1B78             or r30,r3,r3
+  0828FFD48  7C9F2378             or r31,r4,r4
+  0828FFD4C  7CBD2B78             or r29,r5,r5
+  0828FFD50  C00B12C4             lfs f0,0x12c4(r11)
+  0828FFD54  FF0D0000             fcmpu cr6,f13,f0
+  0828FFD58  409A0040             bne cr6,0x828ffd98
+  0828FFD5C  C1A40004             lfs f13,0x4(r4)
+  0828FFD60  FF0D0000             fcmpu cr6,f13,f0
+  0828FFD64  409A0034             bne cr6,0x828ffd98
+  0828FFD68  C1A40008             lfs f13,0x8(r4)
+  0828FFD6C  FF0D0000             fcmpu cr6,f13,f0
+  0828FFD70  409A0028             bne cr6,0x828ffd98
+  0828FFD74  3D60821F             lis r11,-0x7de1
+  0828FFD78  3D408200             lis r10,-0x7e00
+  0828FFD7C  3D20821F             lis r9,-0x7de1
+  0828FFD80  38EB74D0             addi r7,r11,0x74d0
+  0828FFD84  38CA0C0C             addi r6,r10,0xc0c
+  0828FFD88  38697160             addi r3,r9,0x7160
+  0828FFD8C  38A00000             li r5,0x0
+  0828FFD90  38800DCF             li r4,0xdcf
+  0828FFD94  4BFEDDCD             bl 0x828edb60
+LAB_828ffd98:
+  0828FFD98  38C00000             li r6,0x0
+  0828FFD9C  38A00000             li r5,0x0
+  0828FFDA0  38810050             addi r4,r1,0x50
+  0828FFDA4  7FC3F378             or r3,r30,r30
+  0828FFDA8  48001A79             bl 0x82901820
+  0828FFDAC  38A10060             addi r5,r1,0x60
+  0828FFDB0  7FE4FB78             or r4,r31,r31
+  0828FFDB4  38610050             addi r3,r1,0x50
+  0828FFDB8  4BFFF7C9             bl 0x828ff580
+  0828FFDBC  7FA4EB78             or r4,r29,r29
+  0828FFDC0  38610060             addi r3,r1,0x60
+  0828FFDC4  4BFFC455             bl 0x828fc218
+  0828FFDC8  38210090             addi r1,r1,0x90
+  0828FFDCC  4837E7B0             b 0x82c7e57c
 
 ; 0828FAE40  GetRandSeed  (universal/com_math.cpp:3555)
   0828FAE40  3D6082E0             lis r11,-0x7d20
@@ -4055,18 +7638,540 @@ LAB_828ffd10:
 ; 0828FFDD0  MatrixTransformVectorQuatTrans  (universal/com_math.cpp:3590)
   0828FFDD0  7D8802A6             mfspr r12,LR
   0828FFDD4  4837E74D             bl 0x82c7e520
+  0828FFDD8  DBC1FFB8             stfd f30,-0x48(r1)
+  0828FFDDC  DBE1FFC0             stfd f31,-0x40(r1)
+  0828FFDE0  9421FF60             stwu r1,-0xa0(r1)
+  0828FFDE4  C0040000             lfs f0,0x0(r4)
+  0828FFDE8  3FA07F80             lis r29,0x7f80
+  0828FFDEC  D0010050             stfs f0,0x50(r1)
+  0828FFDF0  81610050             lwz r11,0x50(r1)
+  0828FFDF4  55690050             rlwinm r9,r11,0x0,0x1,0x8
+  0828FFDF8  3D60821F             lis r11,-0x7de1
+  0828FFDFC  3D408200             lis r10,-0x7e00
+  0828FFE00  7C7E1B78             or r30,r3,r3
+  0828FFE04  7C9F2378             or r31,r4,r4
+  0828FFE08  7CBC2B78             or r28,r5,r5
+  0828FFE0C  7F09E800             cmpw cr6,r9,r29
+  0828FFE10  3B6B72D8             addi r27,r11,0x72d8
+  0828FFE14  3B4A0C0C             addi r26,r10,0xc0c
+  0828FFE18  419A004C             beq cr6,0x828ffe64
+  0828FFE1C  C0040004             lfs f0,0x4(r4)
+  0828FFE20  D0010050             stfs f0,0x50(r1)
+  0828FFE24  81610050             lwz r11,0x50(r1)
+  0828FFE28  556A0050             rlwinm r10,r11,0x0,0x1,0x8
+  0828FFE2C  7F0AE800             cmpw cr6,r10,r29
+  0828FFE30  419A0034             beq cr6,0x828ffe64
+  0828FFE34  C0040008             lfs f0,0x8(r4)
+  0828FFE38  D0010050             stfs f0,0x50(r1)
+  0828FFE3C  81610050             lwz r11,0x50(r1)
+  0828FFE40  556A0050             rlwinm r10,r11,0x0,0x1,0x8
+  0828FFE44  7F0AE800             cmpw cr6,r10,r29
+  0828FFE48  419A001C             beq cr6,0x828ffe64
+  0828FFE4C  C004000C             lfs f0,0xc(r4)
+  0828FFE50  D0010050             stfs f0,0x50(r1)
+  0828FFE54  81610050             lwz r11,0x50(r1)
+  0828FFE58  556A0050             rlwinm r10,r11,0x0,0x1,0x8
+  0828FFE5C  7F0AE800             cmpw cr6,r10,r29
+  0828FFE60  409A0020             bne cr6,0x828ffe80
+LAB_828ffe64:
+  0828FFE64  3D608205             lis r11,-0x7dfb
+  0828FFE68  7F46D378             or r6,r26,r26
+  0828FFE6C  38EBD5B8             subi r7,r11,0x2a48
+  0828FFE70  7F63DB78             or r3,r27,r27
+  0828FFE74  38A00000             li r5,0x0
+  0828FFE78  388002D9             li r4,0x2d9
+  0828FFE7C  4BFEDCE5             bl 0x828edb60
+LAB_828ffe80:
+  0828FFE80  C01F001C             lfs f0,0x1c(r31)
+  0828FFE84  D0010050             stfs f0,0x50(r1)
+  0828FFE88  81610050             lwz r11,0x50(r1)
+  0828FFE8C  556A0050             rlwinm r10,r11,0x0,0x1,0x8
+  0828FFE90  7F0AE800             cmpw cr6,r10,r29
+  0828FFE94  409A0020             bne cr6,0x828ffeb4
+  0828FFE98  3D608205             lis r11,-0x7dfb
+  0828FFE9C  7F46D378             or r6,r26,r26
+  0828FFEA0  38EBD59C             subi r7,r11,0x2a64
+  0828FFEA4  7F63DB78             or r3,r27,r27
+  0828FFEA8  38A00000             li r5,0x0
+  0828FFEAC  388002DA             li r4,0x2da
+  0828FFEB0  4BFEDCB1             bl 0x828edb60
+LAB_828ffeb4:
+  0828FFEB4  C1BF0008             lfs f13,0x8(r31)
+  0828FFEB8  3D608200             lis r11,-0x7e00
+  0828FFEBC  C19F001C             lfs f12,0x1c(r31)
+  0828FFEC0  C17F0004             lfs f11,0x4(r31)
+  0828FFEC4  ED4D0332             fmuls f10,f13,f12
+  0828FFEC8  C13F0000             lfs f9,0x0(r31)
+  0828FFECC  ED0B0332             fmuls f8,f11,f12
+  0828FFED0  ECE90332             fmuls f7,f9,f12
+  0828FFED4  C0DF000C             lfs f6,0xc(r31)
+  0828FFED8  C0BE0008             lfs f5,0x8(r30)
+  0828FFEDC  C00B1214             lfs f0,0x1214(r11)
+  0828FFEE0  C09E0000             lfs f4,0x0(r30)
+  0828FFEE4  C07E0004             lfs f3,0x4(r30)
+  0828FFEE8  C05F0010             lfs f2,0x10(r31)
+  0828FFEEC  EC2D02B2             fmuls f1,f13,f10
+  0828FFEF0  EFC60232             fmuls f30,f6,f8
+  0828FFEF4  ED8B0232             fmuls f12,f11,f8
+  0828FFEF8  EFED01F2             fmuls f31,f13,f7
+  0828FFEFC  ED4602B2             fmuls f10,f6,f10
+  0828FFF00  ECC601F2             fmuls f6,f6,f7
+  0828FFF04  EDAD0232             fmuls f13,f13,f8
+  0828FFF08  ED6B01F2             fmuls f11,f11,f7
+  0828FFF0C  ED2901F2             fmuls f9,f9,f7
+  0828FFF10  ED01602A             fadds f8,f1,f12
+  0828FFF14  ECFEF82A             fadds f7,f30,f31
+  0828FFF18  EFFFF028             fsubs f31,f31,f30
+  0828FFF1C  EFCB5028             fsubs f30,f11,f10
+  0828FFF20  EC21482A             fadds f1,f1,f9
+  0828FFF24  ED6A582A             fadds f11,f10,f11
+  0828FFF28  ED8C482A             fadds f12,f12,f9
+  0828FFF2C  ED4D3028             fsubs f10,f13,f6
+  0828FFF30  ED004028             fsubs f8,f0,f8
+  0828FFF34  ECE501F2             fmuls f7,f5,f7
+  0828FFF38  ED2D302A             fadds f9,f13,f6
+  0828FFF3C  ECC00828             fsubs f6,f0,f1
+  0828FFF40  ECA06028             fsubs f5,f0,f12
+  0828FFF44  EC843A3A             fmadds f4,f4,f8,f7
+  0828FFF48  EC6327BA             fmadds f3,f3,f30,f4
+  0828FFF4C  EC43102A             fadds f2,f3,f2
+  0828FFF50  D05C0000             stfs f2,0x0(r28)
+  0828FFF54  C03E0000             lfs f1,0x0(r30)
+  0828FFF58  C01E0004             lfs f0,0x4(r30)
+  0828FFF5C  C1BF0014             lfs f13,0x14(r31)
+  0828FFF60  C19E0008             lfs f12,0x8(r30)
+  0828FFF64  ED4C02B2             fmuls f10,f12,f10
+  0828FFF68  ED0152FA             fmadds f8,f1,f11,f10
+  0828FFF6C  ECE041BA             fmadds f7,f0,f6,f8
+  0828FFF70  ECC7682A             fadds f6,f7,f13
+  0828FFF74  D0DC0004             stfs f6,0x4(r28)
+  0828FFF78  C09E0000             lfs f4,0x0(r30)
+  0828FFF7C  C07E0004             lfs f3,0x4(r30)
+  0828FFF80  C05F0018             lfs f2,0x18(r31)
+  0828FFF84  C03E0008             lfs f1,0x8(r30)
+  0828FFF88  EC010172             fmuls f0,f1,f5
+  0828FFF8C  EDA407FA             fmadds f13,f4,f31,f0
+  0828FFF90  ED836A7A             fmadds f12,f3,f9,f13
+  0828FFF94  ED6C102A             fadds f11,f12,f2
+  0828FFF98  D17C0008             stfs f11,0x8(r28)
+  0828FFF9C  382100A0             addi r1,r1,0xa0
+  0828FFFA0  CBC1FFB8             lfd f30,-0x48(r1)
+  0828FFFA4  CBE1FFC0             lfd f31,-0x40(r1)
+  0828FFFA8  4837E5C8             b 0x82c7e570
 
 ; 0828FFFB0  AxisComponentsToQuat  (universal/com_math.cpp:3596)
   0828FFFB0  7D8802A6             mfspr r12,LR
   0828FFFB4  4837E579             bl 0x82c7e52c
+  0828FFFB8  3981FFE0             subi r12,r1,0x20
+  0828FFFBC  4837E9CD             bl 0x82c7e988
+  0828FFFC0  9421FF30             stwu r1,-0xd0(r1)
+  0828FFFC4  C0050008             lfs f0,0x8(r5)
+  0828FFFC8  3D408200             lis r10,-0x7e00
+  0828FFFCC  C1A30000             lfs f13,0x0(r3)
+  0828FFFD0  3D60821F             lis r11,-0x7de1
+  0828FFFD4  ED4D002A             fadds f10,f13,f0
+  0828FFFD8  C1240008             lfs f9,0x8(r4)
+  0828FFFDC  C1050004             lfs f8,0x4(r5)
+  0828FFFE0  7CDF3378             or r31,r6,r6
+  0828FFFE4  C1840004             lfs f12,0x4(r4)
+  0828FFFE8  ECE94028             fsubs f7,f9,f8
+  0828FFFEC  C3EA1214             lfs f31,0x1214(r10)
+  0828FFFF0  3BAB7160             addi r29,r11,0x7160
+  0828FFFF4  C0C50000             lfs f6,0x0(r5)
+  0828FFFF8  C0A30008             lfs f5,0x8(r3)
+  0828FFFFC  EC662828             fsubs f3,f6,f5
+  082900000  C0430004             lfs f2,0x4(r3)
+  082900004  C0240000             lfs f1,0x0(r4)
+  082900008  ED620828             fsubs f11,f2,f1
+  08290000C  D0E10050             stfs f7,0x50(r1)
+  082900010  D0610054             stfs f3,0x54(r1)
+  082900014  ED4A602A             fadds f10,f10,f12
+  082900018  D1610058             stfs f11,0x58(r1)
+  08290001C  EFA701F2             fmuls f29,f7,f7
+  082900020  EF8300F2             fmuls f28,f3,f3
+  082900024  EC8B02F2             fmuls f4,f11,f11
+  082900028  ED4AF82A             fadds f10,f10,f31
+  08290002C  D141005C             stfs f10,0x5c(r1)
+  082900030  ED4AEABA             fmadds f10,f10,f10,f29
+  082900034  ED4AE02A             fadds f10,f10,f28
+  082900038  EFCA202A             fadds f30,f10,f4
+  08290003C  FF1EF800             fcmpu cr6,f30,f31
+  082900040  4198000C             blt cr6,0x8290004c
+  082900044  3BC00000             li r30,0x0
+  082900048  480000EC             b 0x82900134
+LAB_8290004c:
+  08290004C  ED406028             fsubs f10,f0,f12
+  082900050  D161006C             stfs f11,0x6c(r1)
+  082900054  ED65302A             fadds f11,f5,f6
+  082900058  D1610060             stfs f11,0x60(r1)
+  08290005C  ED28482A             fadds f9,f8,f9
+  082900060  D1210064             stfs f9,0x64(r1)
+  082900064  ECAA6828             fsubs f5,f10,f13
+  082900068  ED0B02F2             fmuls f8,f11,f11
+  08290006C  ECC90272             fmuls f6,f9,f9
+  082900070  ED45F82A             fadds f10,f5,f31
+  082900074  D1410068             stfs f10,0x68(r1)
+  082900078  ED4A42BA             fmadds f10,f10,f10,f8
+  08290007C  ECAA302A             fadds f5,f10,f6
+  082900080  EFC5202A             fadds f30,f5,f4
+  082900084  FF1EF800             fcmpu cr6,f30,f31
+  082900088  4198000C             blt cr6,0x82900094
+  08290008C  3BC00001             li r30,0x1
+  082900090  480000A4             b 0x82900134
+LAB_82900094:
+  082900094  ED4D6028             fsubs f10,f13,f12
+  082900098  D1610078             stfs f11,0x78(r1)
+  08290009C  ED61102A             fadds f11,f1,f2
+  0829000A0  D0E1007C             stfs f7,0x7c(r1)
+  0829000A4  D1610074             stfs f11,0x74(r1)
+  0829000A8  ECAA0028             fsubs f5,f10,f0
+  0829000AC  ECEB02F2             fmuls f7,f11,f11
+  0829000B0  ED45F82A             fadds f10,f5,f31
+  0829000B4  D1410070             stfs f10,0x70(r1)
+  0829000B8  EC8A3ABA             fmadds f4,f10,f10,f7
+  0829000BC  EC44402A             fadds f2,f4,f8
+  0829000C0  EFC2E82A             fadds f30,f2,f29
+  0829000C4  FF1EF800             fcmpu cr6,f30,f31
+  0829000C8  4198000C             blt cr6,0x829000d4
+  0829000CC  3BC00002             li r30,0x2
+  0829000D0  48000064             b 0x82900134
+LAB_829000d4:
+  0829000D4  EDAC6828             fsubs f13,f12,f13
+  0829000D8  D1610080             stfs f11,0x80(r1)
+  0829000DC  D1210088             stfs f9,0x88(r1)
+  0829000E0  D061008C             stfs f3,0x8c(r1)
+  0829000E4  ED8D0028             fsubs f12,f13,f0
+  0829000E8  EC0CF82A             fadds f0,f12,f31
+  0829000EC  D0010084             stfs f0,0x84(r1)
+  0829000F0  ED60383A             fmadds f11,f0,f0,f7
+  0829000F4  ED4B302A             fadds f10,f11,f6
+  0829000F8  EFCAE02A             fadds f30,f10,f28
+  0829000FC  FF1EF800             fcmpu cr6,f30,f31
+  082900100  40980030             bge cr6,0x82900130
+  082900104  DBC10038             stfd f30,0x38(r1)
+  082900108  E9010038             ld r8,0x38(r1)
+  08290010C  3D60821F             lis r11,-0x7de1
+  082900110  FC20F090             fmr f1,f30
+  082900114  3D40821F             lis r10,-0x7de1
+  082900118  38EB7518             addi r7,r11,0x7518
+  08290011C  38CA7500             addi r6,r10,0x7500
+  082900120  7FA3EB78             or r3,r29,r29
+  082900124  38A00000             li r5,0x0
+  082900128  38800E3C             li r4,0xe3c
+  08290012C  4BFEDA35             bl 0x828edb60
+LAB_82900130:
+  082900130  3BC00003             li r30,0x3
+LAB_82900134:
+  082900134  3D608200             lis r11,-0x7e00
+  082900138  C00B12C4             lfs f0,0x12c4(r11)
+  08290013C  FF1E0000             fcmpu cr6,f30,f0
+  082900140  409A0024             bne cr6,0x82900164
+  082900144  3D60821F             lis r11,-0x7de1
+  082900148  3D408200             lis r10,-0x7e00
+  08290014C  38EB74F4             addi r7,r11,0x74f4
+  082900150  38CA0C0C             addi r6,r10,0xc0c
+  082900154  7FA3EB78             or r3,r29,r29
+  082900158  38A00000             li r5,0x0
+  08290015C  38800E41             li r4,0xe41
+  082900160  4BFEDA01             bl 0x828edb60
+LAB_82900164:
+  082900164  EC00F02C             fsqrts f0,f30
+  082900168  57CA2036             rlwinm r10,r30,0x4,0x0,0x1b
+  08290016C  39610050             addi r11,r1,0x50
+  082900170  7D6A5A14             add r11,r10,r11
+  082900174  C1AB0000             lfs f13,0x0(r11)
+  082900178  C18B0004             lfs f12,0x4(r11)
+  08290017C  C16B0008             lfs f11,0x8(r11)
+  082900180  C14B000C             lfs f10,0xc(r11)
+  082900184  ED3F0024             fdivs f9,f31,f0
+  082900188  ED0D0272             fmuls f8,f13,f9
+  08290018C  D11F0000             stfs f8,0x0(r31)
+  082900190  ECEC0272             fmuls f7,f12,f9
+  082900194  D0FF0004             stfs f7,0x4(r31)
+  082900198  ECCB0272             fmuls f6,f11,f9
+  08290019C  D0DF0008             stfs f6,0x8(r31)
+  0829001A0  ECAA0272             fmuls f5,f10,f9
+  0829001A4  D0BF000C             stfs f5,0xc(r31)
+  0829001A8  382100D0             addi r1,r1,0xd0
+  0829001AC  3981FFE0             subi r12,r1,0x20
+  0829001B0  4837E825             bl 0x82c7e9d4
+  0829001B4  4837E3C8             b 0x82c7e57c
 
 ; 0829001B8  AxisToQuat  (universal/com_math.cpp:3657)
   0829001B8  7D8802A6             mfspr r12,LR
   0829001BC  4837E371             bl 0x82c7e52c
+  0829001C0  3981FFE0             subi r12,r1,0x20
+  0829001C4  4837E7C5             bl 0x82c7e988
+  0829001C8  9421FF30             stwu r1,-0xd0(r1)
+  0829001CC  C0030020             lfs f0,0x20(r3)
+  0829001D0  3D408200             lis r10,-0x7e00
+  0829001D4  C1A30000             lfs f13,0x0(r3)
+  0829001D8  3D60821F             lis r11,-0x7de1
+  0829001DC  ED4D002A             fadds f10,f13,f0
+  0829001E0  C1230014             lfs f9,0x14(r3)
+  0829001E4  C103001C             lfs f8,0x1c(r3)
+  0829001E8  7C9F2378             or r31,r4,r4
+  0829001EC  C1830010             lfs f12,0x10(r3)
+  0829001F0  ECE94028             fsubs f7,f9,f8
+  0829001F4  C3EA1214             lfs f31,0x1214(r10)
+  0829001F8  3BAB7160             addi r29,r11,0x7160
+  0829001FC  C0C30018             lfs f6,0x18(r3)
+  082900200  C0A30008             lfs f5,0x8(r3)
+  082900204  EC662828             fsubs f3,f6,f5
+  082900208  C0430004             lfs f2,0x4(r3)
+  08290020C  C023000C             lfs f1,0xc(r3)
+  082900210  ED620828             fsubs f11,f2,f1
+  082900214  D0E10050             stfs f7,0x50(r1)
+  082900218  D0610054             stfs f3,0x54(r1)
+  08290021C  ED4A602A             fadds f10,f10,f12
+  082900220  D1610058             stfs f11,0x58(r1)
+  082900224  EFA701F2             fmuls f29,f7,f7
+  082900228  EF8300F2             fmuls f28,f3,f3
+  08290022C  EC8B02F2             fmuls f4,f11,f11
+  082900230  ED4AF82A             fadds f10,f10,f31
+  082900234  D141005C             stfs f10,0x5c(r1)
+  082900238  ED4AEABA             fmadds f10,f10,f10,f29
+  08290023C  ED4AE02A             fadds f10,f10,f28
+  082900240  EFCA202A             fadds f30,f10,f4
+  082900244  FF1EF800             fcmpu cr6,f30,f31
+  082900248  4198000C             blt cr6,0x82900254
+  08290024C  3BC00000             li r30,0x0
+  082900250  480000EC             b 0x8290033c
+LAB_82900254:
+  082900254  ED406028             fsubs f10,f0,f12
+  082900258  D161006C             stfs f11,0x6c(r1)
+  08290025C  ED65302A             fadds f11,f5,f6
+  082900260  D1610060             stfs f11,0x60(r1)
+  082900264  ED28482A             fadds f9,f8,f9
+  082900268  D1210064             stfs f9,0x64(r1)
+  08290026C  ECAA6828             fsubs f5,f10,f13
+  082900270  ED0B02F2             fmuls f8,f11,f11
+  082900274  ECC90272             fmuls f6,f9,f9
+  082900278  ED45F82A             fadds f10,f5,f31
+  08290027C  D1410068             stfs f10,0x68(r1)
+  082900280  ED4A42BA             fmadds f10,f10,f10,f8
+  082900284  ECAA302A             fadds f5,f10,f6
+  082900288  EFC5202A             fadds f30,f5,f4
+  08290028C  FF1EF800             fcmpu cr6,f30,f31
+  082900290  4198000C             blt cr6,0x8290029c
+  082900294  3BC00001             li r30,0x1
+  082900298  480000A4             b 0x8290033c
+LAB_8290029c:
+  08290029C  ED4D6028             fsubs f10,f13,f12
+  0829002A0  D1610078             stfs f11,0x78(r1)
+  0829002A4  ED61102A             fadds f11,f1,f2
+  0829002A8  D0E1007C             stfs f7,0x7c(r1)
+  0829002AC  D1610074             stfs f11,0x74(r1)
+  0829002B0  ECAA0028             fsubs f5,f10,f0
+  0829002B4  ECEB02F2             fmuls f7,f11,f11
+  0829002B8  ED45F82A             fadds f10,f5,f31
+  0829002BC  D1410070             stfs f10,0x70(r1)
+  0829002C0  EC8A3ABA             fmadds f4,f10,f10,f7
+  0829002C4  EC44402A             fadds f2,f4,f8
+  0829002C8  EFC2E82A             fadds f30,f2,f29
+  0829002CC  FF1EF800             fcmpu cr6,f30,f31
+  0829002D0  4198000C             blt cr6,0x829002dc
+  0829002D4  3BC00002             li r30,0x2
+  0829002D8  48000064             b 0x8290033c
+LAB_829002dc:
+  0829002DC  EDAC6828             fsubs f13,f12,f13
+  0829002E0  D1610080             stfs f11,0x80(r1)
+  0829002E4  D1210088             stfs f9,0x88(r1)
+  0829002E8  D061008C             stfs f3,0x8c(r1)
+  0829002EC  ED8D0028             fsubs f12,f13,f0
+  0829002F0  EC0CF82A             fadds f0,f12,f31
+  0829002F4  D0010084             stfs f0,0x84(r1)
+  0829002F8  ED60383A             fmadds f11,f0,f0,f7
+  0829002FC  ED4B302A             fadds f10,f11,f6
+  082900300  EFCAE02A             fadds f30,f10,f28
+  082900304  FF1EF800             fcmpu cr6,f30,f31
+  082900308  40980030             bge cr6,0x82900338
+  08290030C  DBC10038             stfd f30,0x38(r1)
+  082900310  E9010038             ld r8,0x38(r1)
+  082900314  3D60821F             lis r11,-0x7de1
+  082900318  FC20F090             fmr f1,f30
+  08290031C  3D40821F             lis r10,-0x7de1
+  082900320  38EB7518             addi r7,r11,0x7518
+  082900324  38CA7500             addi r6,r10,0x7500
+  082900328  7FA3EB78             or r3,r29,r29
+  08290032C  38A00000             li r5,0x0
+  082900330  38800E3C             li r4,0xe3c
+  082900334  4BFED82D             bl 0x828edb60
+LAB_82900338:
+  082900338  3BC00003             li r30,0x3
+LAB_8290033c:
+  08290033C  3D608200             lis r11,-0x7e00
+  082900340  C00B12C4             lfs f0,0x12c4(r11)
+  082900344  FF1E0000             fcmpu cr6,f30,f0
+  082900348  409A0024             bne cr6,0x8290036c
+  08290034C  3D60821F             lis r11,-0x7de1
+  082900350  3D408200             lis r10,-0x7e00
+  082900354  38EB74F4             addi r7,r11,0x74f4
+  082900358  38CA0C0C             addi r6,r10,0xc0c
+  08290035C  7FA3EB78             or r3,r29,r29
+  082900360  38A00000             li r5,0x0
+  082900364  38800E41             li r4,0xe41
+  082900368  4BFED7F9             bl 0x828edb60
+LAB_8290036c:
+  08290036C  EC00F02C             fsqrts f0,f30
+  082900370  57CA2036             rlwinm r10,r30,0x4,0x0,0x1b
+  082900374  39610050             addi r11,r1,0x50
+  082900378  7D6A5A14             add r11,r10,r11
+  08290037C  C1AB0000             lfs f13,0x0(r11)
+  082900380  C18B0004             lfs f12,0x4(r11)
+  082900384  C16B0008             lfs f11,0x8(r11)
+  082900388  C14B000C             lfs f10,0xc(r11)
+  08290038C  ED3F0024             fdivs f9,f31,f0
+  082900390  ED090372             fmuls f8,f9,f13
+  082900394  D11F0000             stfs f8,0x0(r31)
+  082900398  ECEC0272             fmuls f7,f12,f9
+  08290039C  D0FF0004             stfs f7,0x4(r31)
+  0829003A0  ECCB0272             fmuls f6,f11,f9
+  0829003A4  D0DF0008             stfs f6,0x8(r31)
+  0829003A8  ECAA0272             fmuls f5,f10,f9
+  0829003AC  D0BF000C             stfs f5,0xc(r31)
+  0829003B0  382100D0             addi r1,r1,0xd0
+  0829003B4  3981FFE0             subi r12,r1,0x20
+  0829003B8  4837E61D             bl 0x82c7e9d4
+  0829003BC  4837E1C0             b 0x82c7e57c
 
 ; 0829003C0  Axis4ToQuat  (universal/com_math.cpp:3663)
   0829003C0  7D8802A6             mfspr r12,LR
   0829003C4  4837E169             bl 0x82c7e52c
+  0829003C8  3981FFE0             subi r12,r1,0x20
+  0829003CC  4837E5BD             bl 0x82c7e988
+  0829003D0  9421FF30             stwu r1,-0xd0(r1)
+  0829003D4  C0030028             lfs f0,0x28(r3)
+  0829003D8  3D408200             lis r10,-0x7e00
+  0829003DC  C1A30000             lfs f13,0x0(r3)
+  0829003E0  3D60821F             lis r11,-0x7de1
+  0829003E4  ED4D002A             fadds f10,f13,f0
+  0829003E8  C1230018             lfs f9,0x18(r3)
+  0829003EC  C1030024             lfs f8,0x24(r3)
+  0829003F0  7C9F2378             or r31,r4,r4
+  0829003F4  C1830014             lfs f12,0x14(r3)
+  0829003F8  ECE94028             fsubs f7,f9,f8
+  0829003FC  C3EA1214             lfs f31,0x1214(r10)
+  082900400  3BAB7160             addi r29,r11,0x7160
+  082900404  C0C30020             lfs f6,0x20(r3)
+  082900408  C0A30008             lfs f5,0x8(r3)
+  08290040C  EC662828             fsubs f3,f6,f5
+  082900410  C0430004             lfs f2,0x4(r3)
+  082900414  C0230010             lfs f1,0x10(r3)
+  082900418  ED620828             fsubs f11,f2,f1
+  08290041C  D0E10050             stfs f7,0x50(r1)
+  082900420  D0610054             stfs f3,0x54(r1)
+  082900424  ED4A602A             fadds f10,f10,f12
+  082900428  D1610058             stfs f11,0x58(r1)
+  08290042C  EFA701F2             fmuls f29,f7,f7
+  082900430  EF8300F2             fmuls f28,f3,f3
+  082900434  EC8B02F2             fmuls f4,f11,f11
+  082900438  ED4AF82A             fadds f10,f10,f31
+  08290043C  D141005C             stfs f10,0x5c(r1)
+  082900440  ED4AEABA             fmadds f10,f10,f10,f29
+  082900444  ED4AE02A             fadds f10,f10,f28
+  082900448  EFCA202A             fadds f30,f10,f4
+  08290044C  FF1EF800             fcmpu cr6,f30,f31
+  082900450  4198000C             blt cr6,0x8290045c
+  082900454  3BC00000             li r30,0x0
+  082900458  480000EC             b 0x82900544
+LAB_8290045c:
+  08290045C  ED406028             fsubs f10,f0,f12
+  082900460  D161006C             stfs f11,0x6c(r1)
+  082900464  ED65302A             fadds f11,f5,f6
+  082900468  D1610060             stfs f11,0x60(r1)
+  08290046C  ED28482A             fadds f9,f8,f9
+  082900470  D1210064             stfs f9,0x64(r1)
+  082900474  ECAA6828             fsubs f5,f10,f13
+  082900478  ED0B02F2             fmuls f8,f11,f11
+  08290047C  ECC90272             fmuls f6,f9,f9
+  082900480  ED45F82A             fadds f10,f5,f31
+  082900484  D1410068             stfs f10,0x68(r1)
+  082900488  ED4A42BA             fmadds f10,f10,f10,f8
+  08290048C  ECAA302A             fadds f5,f10,f6
+  082900490  EFC5202A             fadds f30,f5,f4
+  082900494  FF1EF800             fcmpu cr6,f30,f31
+  082900498  4198000C             blt cr6,0x829004a4
+  08290049C  3BC00001             li r30,0x1
+  0829004A0  480000A4             b 0x82900544
+LAB_829004a4:
+  0829004A4  ED4D6028             fsubs f10,f13,f12
+  0829004A8  D1610078             stfs f11,0x78(r1)
+  0829004AC  ED61102A             fadds f11,f1,f2
+  0829004B0  D0E1007C             stfs f7,0x7c(r1)
+  0829004B4  D1610074             stfs f11,0x74(r1)
+  0829004B8  ECAA0028             fsubs f5,f10,f0
+  0829004BC  ECEB02F2             fmuls f7,f11,f11
+  0829004C0  ED45F82A             fadds f10,f5,f31
+  0829004C4  D1410070             stfs f10,0x70(r1)
+  0829004C8  EC8A3ABA             fmadds f4,f10,f10,f7
+  0829004CC  EC44402A             fadds f2,f4,f8
+  0829004D0  EFC2E82A             fadds f30,f2,f29
+  0829004D4  FF1EF800             fcmpu cr6,f30,f31
+  0829004D8  4198000C             blt cr6,0x829004e4
+  0829004DC  3BC00002             li r30,0x2
+  0829004E0  48000064             b 0x82900544
+LAB_829004e4:
+  0829004E4  EDAC6828             fsubs f13,f12,f13
+  0829004E8  D1610080             stfs f11,0x80(r1)
+  0829004EC  D1210088             stfs f9,0x88(r1)
+  0829004F0  D061008C             stfs f3,0x8c(r1)
+  0829004F4  ED8D0028             fsubs f12,f13,f0
+  0829004F8  EC0CF82A             fadds f0,f12,f31
+  0829004FC  D0010084             stfs f0,0x84(r1)
+  082900500  ED60383A             fmadds f11,f0,f0,f7
+  082900504  ED4B302A             fadds f10,f11,f6
+  082900508  EFCAE02A             fadds f30,f10,f28
+  08290050C  FF1EF800             fcmpu cr6,f30,f31
+  082900510  40980030             bge cr6,0x82900540
+  082900514  DBC10038             stfd f30,0x38(r1)
+  082900518  E9010038             ld r8,0x38(r1)
+  08290051C  3D60821F             lis r11,-0x7de1
+  082900520  FC20F090             fmr f1,f30
+  082900524  3D40821F             lis r10,-0x7de1
+  082900528  38EB7518             addi r7,r11,0x7518
+  08290052C  38CA7500             addi r6,r10,0x7500
+  082900530  7FA3EB78             or r3,r29,r29
+  082900534  38A00000             li r5,0x0
+  082900538  38800E3C             li r4,0xe3c
+  08290053C  4BFED625             bl 0x828edb60
+LAB_82900540:
+  082900540  3BC00003             li r30,0x3
+LAB_82900544:
+  082900544  3D608200             lis r11,-0x7e00
+  082900548  C00B12C4             lfs f0,0x12c4(r11)
+  08290054C  FF1E0000             fcmpu cr6,f30,f0
+  082900550  409A0024             bne cr6,0x82900574
+  082900554  3D60821F             lis r11,-0x7de1
+  082900558  3D408200             lis r10,-0x7e00
+  08290055C  38EB74F4             addi r7,r11,0x74f4
+  082900560  38CA0C0C             addi r6,r10,0xc0c
+  082900564  7FA3EB78             or r3,r29,r29
+  082900568  38A00000             li r5,0x0
+  08290056C  38800E41             li r4,0xe41
+  082900570  4BFED5F1             bl 0x828edb60
+LAB_82900574:
+  082900574  EC00F02C             fsqrts f0,f30
+  082900578  57CA2036             rlwinm r10,r30,0x4,0x0,0x1b
+  08290057C  39610050             addi r11,r1,0x50
+  082900580  7D6A5A14             add r11,r10,r11
+  082900584  C1AB0000             lfs f13,0x0(r11)
+  082900588  C18B0004             lfs f12,0x4(r11)
+  08290058C  C16B0008             lfs f11,0x8(r11)
+  082900590  C14B000C             lfs f10,0xc(r11)
+  082900594  ED3F0024             fdivs f9,f31,f0
+  082900598  ED090372             fmuls f8,f9,f13
+  08290059C  D11F0000             stfs f8,0x0(r31)
+  0829005A0  ECEC0272             fmuls f7,f12,f9
+  0829005A4  D0FF0004             stfs f7,0x4(r31)
+  0829005A8  ECCB0272             fmuls f6,f11,f9
+  0829005AC  D0DF0008             stfs f6,0x8(r31)
+  0829005B0  ECAA0272             fmuls f5,f10,f9
+  0829005B4  D0BF000C             stfs f5,0xc(r31)
+  0829005B8  382100D0             addi r1,r1,0xd0
+  0829005BC  3981FFE0             subi r12,r1,0x20
+  0829005C0  4837E415             bl 0x82c7e9d4
+  0829005C4  4837DFB8             b 0x82c7e57c
 
 ; 0829005C8  QuatLerp  (universal/com_math.cpp:3669)
   0829005C8  C0030004             lfs f0,0x4(r3)
@@ -4141,6 +8246,98 @@ LAB_82900654:
 ; 0829006D8  SinCosDeg  (universal/com_math.cpp:3687)
   0829006D8  7D8802A6             mfspr r12,LR
   0829006DC  4837DE4D             bl 0x82c7e528
+  0829006E0  DBE1FFD0             stfd f31,-0x30(r1)
+  0829006E4  9421FF80             stwu r1,-0x80(r1)
+  0829006E8  3D60821F             lis r11,-0x7de1
+  0829006EC  FFE00890             fmr f31,f1
+  0829006F0  3D408200             lis r10,-0x7e00
+  0829006F4  7C9F2378             or r31,r4,r4
+  0829006F8  7CBE2B78             or r30,r5,r5
+  0829006FC  2B040000             cmplwi cr6,r4,0x0
+  082900700  3BAB7160             addi r29,r11,0x7160
+  082900704  3B8A0C0C             addi r28,r10,0xc0c
+  082900708  409A0020             bne cr6,0x82900728
+  08290070C  3D608204             lis r11,-0x7dfc
+  082900710  7F86E378             or r6,r28,r28
+  082900714  38EB305C             addi r7,r11,0x305c
+  082900718  7FA3EB78             or r3,r29,r29
+  08290071C  38A00000             li r5,0x0
+  082900720  38800E68             li r4,0xe68
+  082900724  4BFED43D             bl 0x828edb60
+LAB_82900728:
+  082900728  2B1E0000             cmplwi cr6,r30,0x0
+  08290072C  409A0020             bne cr6,0x8290074c
+  082900730  3D60820B             lis r11,-0x7df5
+  082900734  7F86E378             or r6,r28,r28
+  082900738  38EBD07C             subi r7,r11,0x2f84
+  08290073C  7FA3EB78             or r3,r29,r29
+  082900740  38A00000             li r5,0x0
+  082900744  38800E69             li r4,0xe69
+  082900748  4BFED419             bl 0x828edb60
+LAB_8290074c:
+  08290074C  3D608200             lis r11,-0x7e00
+  082900750  C00B12C4             lfs f0,0x12c4(r11)
+  082900754  FF1F0000             fcmpu cr6,f31,f0
+  082900758  40980010             bge cr6,0x82900768
+  08290075C  3D608200             lis r11,-0x7e00
+  082900760  C1AB1FCC             lfs f13,0x1fcc(r11)
+  082900764  EFFF682A             fadds f31,f31,f13
+LAB_82900768:
+  082900768  FF1F0000             fcmpu cr6,f31,f0
+  08290076C  409A0020             bne cr6,0x8290078c
+  082900770  3D608200             lis r11,-0x7e00
+  082900774  C1AB1214             lfs f13,0x1214(r11)
+  082900778  D1BE0000             stfs f13,0x0(r30)
+  08290077C  D01F0000             stfs f0,0x0(r31)
+  082900780  38210080             addi r1,r1,0x80
+  082900784  CBE1FFD0             lfd f31,-0x30(r1)
+  082900788  4837DDF0             b 0x82c7e578
+LAB_8290078c:
+  08290078C  3D608200             lis r11,-0x7e00
+  082900790  C1AB1CA4             lfs f13,0x1ca4(r11)
+  082900794  FF1F6800             fcmpu cr6,f31,f13
+  082900798  409A0020             bne cr6,0x829007b8
+  08290079C  3D608200             lis r11,-0x7e00
+  0829007A0  D01E0000             stfs f0,0x0(r30)
+  0829007A4  C00B1214             lfs f0,0x1214(r11)
+  0829007A8  D01F0000             stfs f0,0x0(r31)
+  0829007AC  38210080             addi r1,r1,0x80
+  0829007B0  CBE1FFD0             lfd f31,-0x30(r1)
+  0829007B4  4837DDC4             b 0x82c7e578
+LAB_829007b8:
+  0829007B8  3D608200             lis r11,-0x7e00
+  0829007BC  C1AB2388             lfs f13,0x2388(r11)
+  0829007C0  FF1F6800             fcmpu cr6,f31,f13
+  0829007C4  409A0020             bne cr6,0x829007e4
+  0829007C8  3D608200             lis r11,-0x7e00
+  0829007CC  C1AB1210             lfs f13,0x1210(r11)
+  0829007D0  D1BE0000             stfs f13,0x0(r30)
+  0829007D4  D01F0000             stfs f0,0x0(r31)
+  0829007D8  38210080             addi r1,r1,0x80
+  0829007DC  CBE1FFD0             lfd f31,-0x30(r1)
+  0829007E0  4837DD98             b 0x82c7e578
+LAB_829007e4:
+  0829007E4  3D608205             lis r11,-0x7dfb
+  0829007E8  C1ABCD14             lfs f13,-0x32ec(r11)
+  0829007EC  FF1F6800             fcmpu cr6,f31,f13
+  0829007F0  409A0020             bne cr6,0x82900810
+  0829007F4  3D608200             lis r11,-0x7e00
+  0829007F8  D01E0000             stfs f0,0x0(r30)
+  0829007FC  C00B1210             lfs f0,0x1210(r11)
+  082900800  D01F0000             stfs f0,0x0(r31)
+  082900804  38210080             addi r1,r1,0x80
+  082900808  CBE1FFD0             lfd f31,-0x30(r1)
+  08290080C  4837DD6C             b 0x82c7e578
+LAB_82900810:
+  082900810  3D608200             lis r11,-0x7e00
+  082900814  7FC5F378             or r5,r30,r30
+  082900818  7FE4FB78             or r4,r31,r31
+  08290081C  C00B1DE8             lfs f0,0x1de8(r11)
+  082900820  EC3F0032             fmuls f1,f31,f0
+  082900824  4BA5A905             bl 0x8235b128
+  082900828  38210080             addi r1,r1,0x80
+  08290082C  CBE1FFD0             lfd f31,-0x30(r1)
+  082900830  4837DD48             b 0x82c7e578
 
 ; 0828FAEE0  FudgeFloat  (universal/com_math.cpp:3724)
   0828FAEE0  D021FFF0             stfs f1,-0x10(r1)
@@ -4171,10 +8368,219 @@ LAB_828faf10:
   082900840  FBE1FFF0             std r31,-0x10(r1)
   082900844  3981FFF0             subi r12,r1,0x10
   082900848  4837E13D             bl 0x82c7e984
+  08290084C  9421FF70             stwu r1,-0x90(r1)
+  082900850  3D408200             lis r10,-0x7e00
+  082900854  FFE00890             fmr f31,f1
+  082900858  3D60821F             lis r11,-0x7de1
+  08290085C  FFC01090             fmr f30,f2
+  082900860  FFA01890             fmr f29,f3
+  082900864  3BEB7160             addi r31,r11,0x7160
+  082900868  C38A12C4             lfs f28,0x12c4(r10)
+  08290086C  FF02E000             fcmpu cr6,f2,f28
+  082900870  41990030             bgt cr6,0x829008a0
+  082900874  D8410038             stfd f2,0x38(r1)
+  082900878  E9010038             ld r8,0x38(r1)
+  08290087C  3D60821F             lis r11,-0x7de1
+  082900880  FC201090             fmr f1,f2
+  082900884  3D40821F             lis r10,-0x7de1
+  082900888  38EB758C             addi r7,r11,0x758c
+  08290088C  38CA7574             addi r6,r10,0x7574
+  082900890  7FE3FB78             or r3,r31,r31
+  082900894  38A00000             li r5,0x0
+  082900898  38800EA9             li r4,0xea9
+  08290089C  4BFED2C5             bl 0x828edb60
+LAB_829008a0:
+  0829008A0  FF1DE000             fcmpu cr6,f29,f28
+  0829008A4  41990030             bgt cr6,0x829008d4
+  0829008A8  DBA10038             stfd f29,0x38(r1)
+  0829008AC  E9010038             ld r8,0x38(r1)
+  0829008B0  3D60821F             lis r11,-0x7de1
+  0829008B4  FC20E890             fmr f1,f29
+  0829008B8  3D40821F             lis r10,-0x7de1
+  0829008BC  38EB7564             addi r7,r11,0x7564
+  0829008C0  38CA7550             addi r6,r10,0x7550
+  0829008C4  7FE3FB78             or r3,r31,r31
+  0829008C8  38A00000             li r5,0x0
+  0829008CC  38800EAA             li r4,0xeaa
+  0829008D0  4BFED291             bl 0x828edb60
+LAB_829008d4:
+  0829008D4  3D608200             lis r11,-0x7e00
+  0829008D8  3D408200             lis r10,-0x7e00
+  0829008DC  C00B1214             lfs f0,0x1214(r11)
+  0829008E0  EF80F024             fdivs f28,f0,f30
+  0829008E4  C36A18D4             lfs f27,0x18d4(r10)
+  0829008E8  EC1C06F2             fmuls f0,f28,f27
+  0829008EC  FF1D0000             fcmpu cr6,f29,f0
+  0829008F0  4198004C             blt cr6,0x8290093c
+  0829008F4  DBC10020             stfd f30,0x20(r1)
+  0829008F8  E8A10020             ld r5,0x20(r1)
+  0829008FC  DBA10018             stfd f29,0x18(r1)
+  082900900  3D608205             lis r11,-0x7dfb
+  082900904  FC20E890             fmr f1,f29
+  082900908  386BDB7C             subi r3,r11,0x2484
+  08290090C  FC40F090             fmr f2,f30
+  082900910  E8810018             ld r4,0x18(r1)
+  082900914  4803EB05             bl 0x8293f418
+  082900918  3D40821F             lis r10,-0x7de1
+  08290091C  3D208200             lis r9,-0x7e00
+  082900920  7C681B78             or r8,r3,r3
+  082900924  38EA7530             addi r7,r10,0x7530
+  082900928  38C91044             addi r6,r9,0x1044
+  08290092C  38A00000             li r5,0x0
+  082900930  38800EAB             li r4,0xeab
+  082900934  7FE3FB78             or r3,r31,r31
+  082900938  4BFED229             bl 0x828edb60
+LAB_8290093c:
+  08290093C  D3E10050             stfs f31,0x50(r1)
+  082900940  81410050             lwz r10,0x50(r1)
+  082900944  554B053E             rlwinm r11,r10,0x0,0x14,0x1f
+  082900948  2F0B0004             cmpwi cr6,r11,0x4
+  08290094C  4199000C             bgt cr6,0x82900958
+  082900950  7D6B5050             subf r11,r11,r10
+  082900954  48000018             b 0x8290096c
+LAB_82900958:
+  082900958  212B1000             subfic r9,r11,0x1000
+  08290095C  2F090004             cmpwi cr6,r9,0x4
+  082900960  41990014             bgt cr6,0x82900974
+  082900964  7D6B5050             subf r11,r11,r10
+  082900968  396B1000             addi r11,r11,0x1000
+LAB_8290096c:
+  08290096C  91610050             stw r11,0x50(r1)
+  082900970  C3E10050             lfs f31,0x50(r1)
+LAB_82900974:
+  082900974  EC3FDFBA             fmadds f1,f31,f30,f27
+  082900978  4837DE89             bl 0x82c7e800
+  08290097C  FC000818             frsp f0,f1
+  082900980  FDA0001E             fctiwz f13,f0
+  082900984  D9A10050             stfd f13,0x50(r1)
+  082900988  81610054             lwz r11,0x54(r1)
+  08290098C  7D6A07B4             extsw r10,r11
+  082900990  F9410050             std r10,0x50(r1)
+  082900994  C9810050             lfd f12,0x50(r1)
+  082900998  FD60669C             fcfid f11,f12
+  08290099C  FD405818             frsp f10,f11
+  0829009A0  EC2A0732             fmuls f1,f10,f28
+  0829009A4  ED21F828             fsubs f9,f1,f31
+  0829009A8  FD004A10             fabs f8,f9
+  0829009AC  FF08E800             fcmpu cr6,f8,f29
+  0829009B0  40990008             ble cr6,0x829009b8
+  0829009B4  FC20F890             fmr f1,f31
+LAB_829009b8:
+  0829009B8  38210090             addi r1,r1,0x90
+  0829009BC  3981FFF0             subi r12,r1,0x10
+  0829009C0  4837E011             bl 0x82c7e9d0
+  0829009C4  8181FFF8             lwz r12,-0x8(r1)
+  0829009C8  7D8803A6             mtspr LR,r12
+  0829009CC  EBE1FFF0             ld r31,-0x10(r1)
+  0829009D0  4E800020             blr
 
 ; 0829009D8  CullBoxFromCone  (universal/com_math.cpp:3772)
   0829009D8  7D8802A6             mfspr r12,LR
   0829009DC  4837DB51             bl 0x82c7e52c
+  0829009E0  3981FFE0             subi r12,r1,0x20
+  0829009E4  4837DFA1             bl 0x82c7e984
+  0829009E8  9421FF60             stwu r1,-0xa0(r1)
+  0829009EC  3D608200             lis r11,-0x7e00
+  0829009F0  FFE00890             fmr f31,f1
+  0829009F4  7C7D1B78             or r29,r3,r3
+  0829009F8  7C9E2378             or r30,r4,r4
+  0829009FC  7CDF3378             or r31,r6,r6
+  082900A00  C3CB12C4             lfs f30,0x12c4(r11)
+  082900A04  FF01F000             fcmpu cr6,f1,f30
+  082900A08  40980028             bge cr6,0x82900a30
+  082900A0C  3D60821F             lis r11,-0x7de1
+  082900A10  3D408200             lis r10,-0x7e00
+  082900A14  3D20821F             lis r9,-0x7de1
+  082900A18  38EB75A0             addi r7,r11,0x75a0
+  082900A1C  38CA0C0C             addi r6,r10,0xc0c
+  082900A20  38697160             addi r3,r9,0x7160
+  082900A24  38A00000             li r5,0x0
+  082900A28  38800EC9             li r4,0xec9
+  082900A2C  4BFED135             bl 0x828edb60
+LAB_82900a30:
+  082900A30  3D608200             lis r11,-0x7e00
+  082900A34  C1BF0000             lfs f13,0x0(r31)
+  082900A38  3D408200             lis r10,-0x7e00
+  082900A3C  C19D0000             lfs f12,0x0(r29)
+  082900A40  ED2D6028             fsubs f9,f13,f12
+  082900A44  C01E0000             lfs f0,0x0(r30)
+  082900A48  C11E0004             lfs f8,0x4(r30)
+  082900A4C  C07F000C             lfs f3,0xc(r31)
+  082900A50  C18B1214             lfs f12,0x1214(r11)
+  082900A54  C1AA1210             lfs f13,0x1210(r10)
+  082900A58  FD606B2E             fsel f11,f0,f12,f13
+  082900A5C  C0DE0008             lfs f6,0x8(r30)
+  082900A60  FC886B2E             fsel f4,f8,f12,f13
+  082900A64  C15F0004             lfs f10,0x4(r31)
+  082900A68  C03D0004             lfs f1,0x4(r29)
+  082900A6C  FDA66B2E             fsel f13,f6,f12,f13
+  082900A70  C05F0010             lfs f2,0x10(r31)
+  082900A74  ECEA0828             fsubs f7,f10,f1
+  082900A78  FD404090             fmr f10,f8
+  082900A7C  C03F0014             lfs f1,0x14(r31)
+  082900A80  EFA00272             fmuls f29,f0,f9
+  082900A84  C39D0008             lfs f28,0x8(r29)
+  082900A88  C0BF0008             lfs f5,0x8(r31)
+  082900A8C  ECA5E028             fsubs f5,f5,f28
+  082900A90  FF803090             fmr f28,f6
+  082900A94  ED6B00F2             fmuls f11,f11,f3
+  082900A98  EC8400B2             fmuls f4,f4,f2
+  082900A9C  EF6D0072             fmuls f27,f13,f1
+  082900AA0  EDA8E9FA             fmadds f13,f8,f7,f29
+  082900AA4  ED6002F2             fmuls f11,f0,f11
+  082900AA8  EDA6697A             fmadds f13,f6,f5,f13
+  082900AAC  ED4A593A             fmadds f10,f10,f4,f11
+  082900AB0  EC8656FA             fmadds f4,f6,f27,f10
+  082900AB4  FF0D2000             fcmpu cr6,f13,f4
+  082900AB8  41980018             blt cr6,0x82900ad0
+  082900ABC  38600001             li r3,0x1
+  082900AC0  382100A0             addi r1,r1,0xa0
+  082900AC4  3981FFE0             subi r12,r1,0x20
+  082900AC8  4837DF09             bl 0x82c7e9d0
+  082900ACC  4837DAB0             b 0x82c7e57c
+LAB_82900ad0:
+  082900AD0  FD406850             fneg f10,f13
+  082900AD4  EC8D0372             fmuls f4,f13,f13
+  082900AD8  EFBF07F2             fmuls f29,f31,f31
+  082900ADC  EDA83ABA             fmadds f13,f8,f10,f7
+  082900AE0  ED662ABA             fmadds f11,f6,f10,f5
+  082900AE4  ED8CE828             fsubs f12,f12,f29
+  082900AE8  ED404ABA             fmadds f10,f0,f10,f9
+  082900AEC  EF8D0372             fmuls f28,f13,f13
+  082900AF0  EF640332             fmuls f27,f4,f12
+  082900AF4  EC8BE2FA             fmadds f4,f11,f11,f28
+  082900AF8  EC8A22BA             fmadds f4,f10,f10,f4
+  082900AFC  EFBD0132             fmuls f29,f29,f4
+  082900B00  FF1DD800             fcmpu cr6,f29,f27
+  082900B04  40990058             ble cr6,0x82900b5c
+  082900B08  ED8C0132             fmuls f12,f12,f4
+  082900B0C  38600001             li r3,0x1
+  082900B10  EC80602C             fsqrts f4,f12
+  082900B14  ED9F2024             fdivs f12,f31,f4
+  082900B18  ED4A033A             fmadds f10,f10,f12,f0
+  082900B1C  ED0D433A             fmadds f8,f13,f12,f8
+  082900B20  ECCB333A             fmadds f6,f11,f12,f6
+  082900B24  EC8902B2             fmuls f4,f9,f10
+  082900B28  EC6302B2             fmuls f3,f3,f10
+  082900B2C  EC420232             fmuls f2,f2,f8
+  082900B30  EC2101B2             fmuls f1,f1,f6
+  082900B34  EC07223A             fmadds f0,f7,f8,f4
+  082900B38  FDA01A10             fabs f13,f3
+  082900B3C  FD801210             fabs f12,f2
+  082900B40  FD600A10             fabs f11,f1
+  082900B44  ED4501BA             fmadds f10,f5,f6,f0
+  082900B48  ED2A6828             fsubs f9,f10,f13
+  082900B4C  ED096028             fsubs f8,f9,f12
+  082900B50  ECE85828             fsubs f7,f8,f11
+  082900B54  FF07F000             fcmpu cr6,f7,f30
+  082900B58  40980008             bge cr6,0x82900b60
+LAB_82900b5c:
+  082900B5C  38600000             li r3,0x0
+LAB_82900b60:
+  082900B60  382100A0             addi r1,r1,0xa0
+  082900B64  3981FFE0             subi r12,r1,0x20
+  082900B68  4837DE69             bl 0x82c7e9d0
+  082900B6C  4837DA10             b 0x82c7e57c
 
 ; 082900B70  CullBoxFromSphere  (universal/com_math.cpp:3831)
   082900B70  C0030004             lfs f0,0x4(r3)
@@ -4213,26 +8619,571 @@ LAB_828faf10:
 ; 082900BF0  PointInsideCone  (universal/com_math.cpp:3846)
   082900BF0  7D8802A6             mfspr r12,LR
   082900BF4  4837D939             bl 0x82c7e52c
+  082900BF8  DBC1FFD0             stfd f30,-0x30(r1)
+  082900BFC  DBE1FFD8             stfd f31,-0x28(r1)
+  082900C00  9421FF80             stwu r1,-0x80(r1)
+  082900C04  C0040008             lfs f0,0x8(r4)
+  082900C08  FFE00890             fmr f31,f1
+  082900C0C  ED600032             fmuls f11,f0,f0
+  082900C10  C0240000             lfs f1,0x0(r4)
+  082900C14  C1440004             lfs f10,0x4(r4)
+  082900C18  EC010072             fmuls f0,f1,f1
+  082900C1C  3D608200             lis r11,-0x7e00
+  082900C20  FFC01090             fmr f30,f2
+  082900C24  3D408204             lis r10,-0x7dfc
+  082900C28  7C7E1B78             or r30,r3,r3
+  082900C2C  7C9F2378             or r31,r4,r4
+  082900C30  7CFD3B78             or r29,r7,r7
+  082900C34  C1AB1214             lfs f13,0x1214(r11)
+  082900C38  C18A205C             lfs f12,0x205c(r10)
+  082900C3C  ED2A5ABA             fmadds f9,f10,f10,f11
+  082900C40  ED09002A             fadds f8,f9,f0
+  082900C44  ECE86828             fsubs f7,f8,f13
+  082900C48  FCC03A10             fabs f6,f7
+  082900C4C  FF066000             fcmpu cr6,f6,f12
+  082900C50  4198007C             blt cr6,0x82900ccc
+  082900C54  C1A40008             lfs f13,0x8(r4)
+  082900C58  FD605090             fmr f11,f10
+  082900C5C  ED8D0372             fmuls f12,f13,f13
+  082900C60  D9410020             stfd f10,0x20(r1)
+  082900C64  FC405090             fmr f2,f10
+  082900C68  D9A10028             stfd f13,0x28(r1)
+  082900C6C  D8210018             stfd f1,0x18(r1)
+  082900C70  E8C10028             ld r6,0x28(r1)
+  082900C74  E8A10020             ld r5,0x20(r1)
+  082900C78  3D608205             lis r11,-0x7dfb
+  082900C7C  E8810018             ld r4,0x18(r1)
+  082900C80  FC606890             fmr f3,f13
+  082900C84  386BDAF4             subi r3,r11,0x250c
+  082900C88  ED4A62BA             fmadds f10,f10,f10,f12
+  082900C8C  ED2A002A             fadds f9,f10,f0
+  082900C90  EC80482C             fsqrts f4,f9
+  082900C94  D8810030             stfd f4,0x30(r1)
+  082900C98  E8E10030             ld r7,0x30(r1)
+  082900C9C  4803E77D             bl 0x8293f418
+  082900CA0  3D40821F             lis r10,-0x7de1
+  082900CA4  3D008200             lis r8,-0x7e00
+  082900CA8  3D208205             lis r9,-0x7dfb
+  082900CAC  396A7160             addi r11,r10,0x7160
+  082900CB0  38C81044             addi r6,r8,0x1044
+  082900CB4  38E9B65C             subi r7,r9,0x49a4
+  082900CB8  38A00000             li r5,0x0
+  082900CBC  38800F0A             li r4,0xf0a
+  082900CC0  7C681B78             or r8,r3,r3
+  082900CC4  7D635B78             or r3,r11,r11
+  082900CC8  4BFECE99             bl 0x828edb60
+LAB_82900ccc:
+  082900CCC  C1BE0004             lfs f13,0x4(r30)
+  082900CD0  C01D0004             lfs f0,0x4(r29)
+  082900CD4  EC006828             fsubs f0,f0,f13
+  082900CD8  C19D0000             lfs f12,0x0(r29)
+  082900CDC  C17E0000             lfs f11,0x0(r30)
+  082900CE0  C15F0004             lfs f10,0x4(r31)
+  082900CE4  EDAC5828             fsubs f13,f12,f11
+  082900CE8  C13D0008             lfs f9,0x8(r29)
+  082900CEC  C11E0008             lfs f8,0x8(r30)
+  082900CF0  C0FF0000             lfs f7,0x0(r31)
+  082900CF4  ED894028             fsubs f12,f9,f8
+  082900CF8  C0DF0008             lfs f6,0x8(r31)
+  082900CFC  ECA002B2             fmuls f5,f0,f10
+  082900D00  EC872B7A             fmadds f4,f7,f13,f5
+  082900D04  ED6C21BA             fmadds f11,f12,f6,f4
+  082900D08  FF0BF000             fcmpu cr6,f11,f30
+  082900D0C  40990018             ble cr6,0x82900d24
+  082900D10  38600000             li r3,0x0
+  082900D14  38210080             addi r1,r1,0x80
+  082900D18  CBC1FFD0             lfd f30,-0x30(r1)
+  082900D1C  CBE1FFD8             lfd f31,-0x28(r1)
+  082900D20  4837D85C             b 0x82c7e57c
+LAB_82900d24:
+  082900D24  ED8C0332             fmuls f12,f12,f12
+  082900D28  39600001             li r11,0x1
+  082900D2C  ED6B02F2             fmuls f11,f11,f11
+  082900D30  ED4D637A             fmadds f10,f13,f13,f12
+  082900D34  ED20503A             fmadds f9,f0,f0,f10
+  082900D38  ED0907F2             fmuls f8,f9,f31
+  082900D3C  ECE807F2             fmuls f7,f8,f31
+  082900D40  FF0B3800             fcmpu cr6,f11,f7
+  082900D44  41990008             bgt cr6,0x82900d4c
+  082900D48  39600000             li r11,0x0
+LAB_82900d4c:
+  082900D4C  5563063E             rlwinm r3,r11,0x0,0x18,0x1f
+  082900D50  38210080             addi r1,r1,0x80
+  082900D54  CBC1FFD0             lfd f30,-0x30(r1)
+  082900D58  CBE1FFD8             lfd f31,-0x28(r1)
+  082900D5C  4837D820             b 0x82c7e57c
 
 ; 082900D60  CullBoxFromConicSectionOfSphere  (universal/com_math.cpp:3866)
   082900D60  7D8802A6             mfspr r12,LR
   082900D64  4837D7C9             bl 0x82c7e52c
+  082900D68  3981FFE0             subi r12,r1,0x20
+  082900D6C  4837DC19             bl 0x82c7e984
+  082900D70  9421FF60             stwu r1,-0xa0(r1)
+  082900D74  3D608200             lis r11,-0x7e00
+  082900D78  FFE00890             fmr f31,f1
+  082900D7C  7C7E1B78             or r30,r3,r3
+  082900D80  FFA01090             fmr f29,f2
+  082900D84  7C9D2378             or r29,r4,r4
+  082900D88  7CFF3B78             or r31,r7,r7
+  082900D8C  C3CB12C4             lfs f30,0x12c4(r11)
+  082900D90  FF01F000             fcmpu cr6,f1,f30
+  082900D94  40980028             bge cr6,0x82900dbc
+  082900D98  3D60821F             lis r11,-0x7de1
+  082900D9C  3D408200             lis r10,-0x7e00
+  082900DA0  3D20821F             lis r9,-0x7de1
+  082900DA4  38EB75A0             addi r7,r11,0x75a0
+  082900DA8  38CA0C0C             addi r6,r10,0xc0c
+  082900DAC  38697160             addi r3,r9,0x7160
+  082900DB0  38A00000             li r5,0x0
+  082900DB4  38800F28             li r4,0xf28
+  082900DB8  4BFECDA9             bl 0x828edb60
+LAB_82900dbc:
+  082900DBC  C01F0004             lfs f0,0x4(r31)
+  082900DC0  EDBD0772             fmuls f13,f29,f29
+  082900DC4  C19E0004             lfs f12,0x4(r30)
+  082900DC8  ED206028             fsubs f9,f0,f12
+  082900DCC  C17F0008             lfs f11,0x8(r31)
+  082900DD0  C15E0008             lfs f10,0x8(r30)
+  082900DD4  ED0B5028             fsubs f8,f11,f10
+  082900DD8  C0DE0000             lfs f6,0x0(r30)
+  082900DDC  C0FF0000             lfs f7,0x0(r31)
+  082900DE0  C07F0010             lfs f3,0x10(r31)
+  082900DE4  ECE73028             fsubs f7,f7,f6
+  082900DE8  C05F0014             lfs f2,0x14(r31)
+  082900DEC  C03F000C             lfs f1,0xc(r31)
+  082900DF0  FCA04A10             fabs f5,f9
+  082900DF4  FC804210             fabs f4,f8
+  082900DF8  FC003A10             fabs f0,f7
+  082900DFC  ED851828             fsubs f12,f5,f3
+  082900E00  ED641028             fsubs f11,f4,f2
+  082900E04  ED400828             fsubs f10,f0,f1
+  082900E08  FCCCF32E             fsel f6,f12,f12,f30
+  082900E0C  FCABF2EE             fsel f5,f11,f11,f30
+  082900E10  FC8AF2AE             fsel f4,f10,f10,f30
+  082900E14  EC0601B2             fmuls f0,f6,f6
+  082900E18  ED85017A             fmadds f12,f5,f5,f0
+  082900E1C  ED64613A             fmadds f11,f4,f4,f12
+  082900E20  FF0B6800             fcmpu cr6,f11,f13
+  082900E24  40990018             ble cr6,0x82900e3c
+LAB_82900e28:
+  082900E28  38600001             li r3,0x1
+  082900E2C  382100A0             addi r1,r1,0xa0
+  082900E30  3981FFE0             subi r12,r1,0x20
+  082900E34  4837DB9D             bl 0x82c7e9d0
+  082900E38  4837D744             b 0x82c7e57c
+LAB_82900e3c:
+  082900E3C  3D608200             lis r11,-0x7e00
+  082900E40  C01D0000             lfs f0,0x0(r29)
+  082900E44  3D408200             lis r10,-0x7e00
+  082900E48  ED6001F2             fmuls f11,f0,f7
+  082900E4C  C0DD0004             lfs f6,0x4(r29)
+  082900E50  C0BD0008             lfs f5,0x8(r29)
+  082900E54  FD403090             fmr f10,f6
+  082900E58  FC802890             fmr f4,f5
+  082900E5C  C18B1214             lfs f12,0x1214(r11)
+  082900E60  C1AA1210             lfs f13,0x1210(r10)
+  082900E64  FFA06B2E             fsel f29,f0,f12,f13
+  082900E68  FF866B2E             fsel f28,f6,f12,f13
+  082900E6C  FDA56B2E             fsel f13,f5,f12,f13
+  082900E70  ED665A7A             fmadds f11,f6,f9,f11
+  082900E74  EFBD0072             fmuls f29,f29,f1
+  082900E78  EF9C00F2             fmuls f28,f28,f3
+  082900E7C  EF6D00B2             fmuls f27,f13,f2
+  082900E80  EDA55A3A             fmadds f13,f5,f8,f11
+  082900E84  ED600772             fmuls f11,f0,f29
+  082900E88  ED4A5F3A             fmadds f10,f10,f28,f11
+  082900E8C  EC8456FA             fmadds f4,f4,f27,f10
+  082900E90  FF0D2000             fcmpu cr6,f13,f4
+  082900E94  4098FF94             bge cr6,0x82900e28
+  082900E98  FD406850             fneg f10,f13
+  082900E9C  EC8D0372             fmuls f4,f13,f13
+  082900EA0  EFBF07F2             fmuls f29,f31,f31
+  082900EA4  EDA64ABA             fmadds f13,f6,f10,f9
+  082900EA8  ED6542BA             fmadds f11,f5,f10,f8
+  082900EAC  ED8CE828             fsubs f12,f12,f29
+  082900EB0  ED403ABA             fmadds f10,f0,f10,f7
+  082900EB4  EF8D0372             fmuls f28,f13,f13
+  082900EB8  EF640332             fmuls f27,f4,f12
+  082900EBC  EC8BE2FA             fmadds f4,f11,f11,f28
+  082900EC0  EC8A22BA             fmadds f4,f10,f10,f4
+  082900EC4  EFBD0132             fmuls f29,f29,f4
+  082900EC8  FF1DD800             fcmpu cr6,f29,f27
+  082900ECC  40990058             ble cr6,0x82900f24
+  082900ED0  ED8C0132             fmuls f12,f12,f4
+  082900ED4  38600001             li r3,0x1
+  082900ED8  EC80602C             fsqrts f4,f12
+  082900EDC  ED9F2024             fdivs f12,f31,f4
+  082900EE0  ED4A033A             fmadds f10,f10,f12,f0
+  082900EE4  ECCD333A             fmadds f6,f13,f12,f6
+  082900EE8  ECAB2B3A             fmadds f5,f11,f12,f5
+  082900EEC  EC8A01F2             fmuls f4,f10,f7
+  082900EF0  EC2102B2             fmuls f1,f1,f10
+  082900EF4  EC0301B2             fmuls f0,f3,f6
+  082900EF8  EDA20172             fmuls f13,f2,f5
+  082900EFC  ED86227A             fmadds f12,f6,f9,f4
+  082900F00  FD600A10             fabs f11,f1
+  082900F04  FD400210             fabs f10,f0
+  082900F08  FD206A10             fabs f9,f13
+  082900F0C  ED05623A             fmadds f8,f5,f8,f12
+  082900F10  ECE85828             fsubs f7,f8,f11
+  082900F14  ECC75028             fsubs f6,f7,f10
+  082900F18  ECA64828             fsubs f5,f6,f9
+  082900F1C  FF05F000             fcmpu cr6,f5,f30
+  082900F20  40980008             bge cr6,0x82900f28
+LAB_82900f24:
+  082900F24  38600000             li r3,0x0
+LAB_82900f28:
+  082900F28  382100A0             addi r1,r1,0xa0
+  082900F2C  3981FFE0             subi r12,r1,0x20
+  082900F30  4837DAA1             bl 0x82c7e9d0
+  082900F34  4837D648             b 0x82c7e57c
 
 ; 082900F38  CullSphereFromCone  (universal/com_math.cpp:3935)
   082900F38  7D8802A6             mfspr r12,LR
   082900F3C  4837D5F1             bl 0x82c7e52c
+  082900F40  DBC1FFD0             stfd f30,-0x30(r1)
+  082900F44  DBE1FFD8             stfd f31,-0x28(r1)
+  082900F48  9421FF80             stwu r1,-0x80(r1)
+  082900F4C  3D608200             lis r11,-0x7e00
+  082900F50  FFC00890             fmr f30,f1
+  082900F54  7C7F1B78             or r31,r3,r3
+  082900F58  FFE01090             fmr f31,f2
+  082900F5C  7C9E2378             or r30,r4,r4
+  082900F60  7CDD3378             or r29,r6,r6
+  082900F64  C00B12C4             lfs f0,0x12c4(r11)
+  082900F68  FF010000             fcmpu cr6,f1,f0
+  082900F6C  40980028             bge cr6,0x82900f94
+  082900F70  3D60821F             lis r11,-0x7de1
+  082900F74  3D408200             lis r10,-0x7e00
+  082900F78  3D20821F             lis r9,-0x7de1
+  082900F7C  38EB75A0             addi r7,r11,0x75a0
+  082900F80  38CA0C0C             addi r6,r10,0xc0c
+  082900F84  38697160             addi r3,r9,0x7160
+  082900F88  38A00000             li r5,0x0
+  082900F8C  38800F68             li r4,0xf68
+  082900F90  4BFECBD1             bl 0x828edb60
+LAB_82900f94:
+  082900F94  C01D0004             lfs f0,0x4(r29)
+  082900F98  38600001             li r3,0x1
+  082900F9C  C1BF0004             lfs f13,0x4(r31)
+  082900FA0  EDA06828             fsubs f13,f0,f13
+  082900FA4  C15F0000             lfs f10,0x0(r31)
+  082900FA8  C19D0000             lfs f12,0x0(r29)
+  082900FAC  C17E0004             lfs f11,0x4(r30)
+  082900FB0  ED8C5028             fsubs f12,f12,f10
+  082900FB4  C11D0008             lfs f8,0x8(r29)
+  082900FB8  C0FF0008             lfs f7,0x8(r31)
+  082900FBC  C13E0000             lfs f9,0x0(r30)
+  082900FC0  ED483828             fsubs f10,f8,f7
+  082900FC4  C11E0008             lfs f8,0x8(r30)
+  082900FC8  ECCB0372             fmuls f6,f11,f13
+  082900FCC  ECA9333A             fmadds f5,f9,f12,f6
+  082900FD0  EC082ABA             fmadds f0,f8,f10,f5
+  082900FD4  FF00F800             fcmpu cr6,f0,f31
+  082900FD8  4098004C             bge cr6,0x82901024
+  082900FDC  FCC00050             fneg f6,f0
+  082900FE0  3D608200             lis r11,-0x7e00
+  082900FE4  ECBE07B2             fmuls f5,f30,f30
+  082900FE8  C0EB1214             lfs f7,0x1214(r11)
+  082900FEC  EC8961BA             fmadds f4,f9,f6,f12
+  082900FF0  EC2B69BA             fmadds f1,f11,f6,f13
+  082900FF4  EC6851BA             fmadds f3,f8,f6,f10
+  082900FF8  EC472828             fsubs f2,f7,f5
+  082900FFC  EDA40132             fmuls f13,f4,f4
+  082901000  ED80102C             fsqrts f12,f2
+  082901004  ED6368FA             fmadds f11,f3,f3,f13
+  082901008  ED4CF838             fmsubs f10,f12,f0,f31
+  08290100C  ED21587A             fmadds f9,f1,f1,f11
+  082901010  ED0A02B2             fmuls f8,f10,f10
+  082901014  ECE90172             fmuls f7,f9,f5
+  082901018  FF074000             fcmpu cr6,f7,f8
+  08290101C  40980008             bge cr6,0x82901024
+  082901020  38600000             li r3,0x0
+LAB_82901024:
+  082901024  38210080             addi r1,r1,0x80
+  082901028  CBC1FFD0             lfd f30,-0x30(r1)
+  08290102C  CBE1FFD8             lfd f31,-0x28(r1)
+  082901030  4837D54C             b 0x82c7e57c
 
 ; 082901038  DistanceFromConeToPoint  (universal/com_math.cpp:3969)
   082901038  7D8802A6             mfspr r12,LR
   08290103C  4837D4F1             bl 0x82c7e52c
+  082901040  DBC1FFD0             stfd f30,-0x30(r1)
+  082901044  DBE1FFD8             stfd f31,-0x28(r1)
+  082901048  9421FF80             stwu r1,-0x80(r1)
+  08290104C  3D608200             lis r11,-0x7e00
+  082901050  FFE00890             fmr f31,f1
+  082901054  7C7F1B78             or r31,r3,r3
+  082901058  7C9E2378             or r30,r4,r4
+  08290105C  7CDD3378             or r29,r6,r6
+  082901060  C3CB12C4             lfs f30,0x12c4(r11)
+  082901064  FF01F000             fcmpu cr6,f1,f30
+  082901068  40980028             bge cr6,0x82901090
+  08290106C  3D60821F             lis r11,-0x7de1
+  082901070  3D408200             lis r10,-0x7e00
+  082901074  3D20821F             lis r9,-0x7de1
+  082901078  38EB75A0             addi r7,r11,0x75a0
+  08290107C  38CA0C0C             addi r6,r10,0xc0c
+  082901080  38697160             addi r3,r9,0x7160
+  082901084  38A00000             li r5,0x0
+  082901088  38800F89             li r4,0xf89
+  08290108C  4BFECAD5             bl 0x828edb60
+LAB_82901090:
+  082901090  C1BF0004             lfs f13,0x4(r31)
+  082901094  3D608200             lis r11,-0x7e00
+  082901098  C01D0004             lfs f0,0x4(r29)
+  08290109C  EC006828             fsubs f0,f0,f13
+  0829010A0  C13E0004             lfs f9,0x4(r30)
+  0829010A4  C11D0000             lfs f8,0x0(r29)
+  0829010A8  C0FF0000             lfs f7,0x0(r31)
+  0829010AC  EDA83828             fsubs f13,f8,f7
+  0829010B0  C16B1214             lfs f11,0x1214(r11)
+  0829010B4  C0DE0000             lfs f6,0x0(r30)
+  0829010B8  EC5F5FFC             fnmsubs f2,f31,f31,f11
+  0829010BC  C0BD0008             lfs f5,0x8(r29)
+  0829010C0  C09F0008             lfs f4,0x8(r31)
+  0829010C4  ED852028             fsubs f12,f5,f4
+  0829010C8  C07E0008             lfs f3,0x8(r30)
+  0829010CC  EC290032             fmuls f1,f9,f0
+  0829010D0  ED40102C             fsqrts f10,f2
+  0829010D4  ED660B7A             fmadds f11,f6,f13,f1
+  0829010D8  ED635B3A             fmadds f11,f3,f12,f11
+  0829010DC  FD005850             fneg f8,f11
+  0829010E0  ECEB07F2             fmuls f7,f11,f31
+  0829010E4  ECA9023A             fmadds f5,f9,f8,f0
+  0829010E8  EC83623A             fmadds f4,f3,f8,f12
+  0829010EC  EC666A3A             fmadds f3,f6,f8,f13
+  0829010F0  EC450172             fmuls f2,f5,f5
+  0829010F4  EC24113A             fmadds f1,f4,f4,f2
+  0829010F8  ED2308FA             fmadds f9,f3,f3,f1
+  0829010FC  ED20482C             fsqrts f9,f9
+  082901100  ED0A0272             fmuls f8,f10,f9
+  082901104  FF083800             fcmpu cr6,f8,f7
+  082901108  40980024             bge cr6,0x8290112c
+  08290110C  EDAD0372             fmuls f13,f13,f13
+  082901110  ED8C6B3A             fmadds f12,f12,f12,f13
+  082901114  ED60603A             fmadds f11,f0,f0,f12
+  082901118  EC20582C             fsqrts f1,f11
+  08290111C  38210080             addi r1,r1,0x80
+  082901120  CBC1FFD0             lfd f30,-0x30(r1)
+  082901124  CBE1FFD8             lfd f31,-0x28(r1)
+  082901128  4837D454             b 0x82c7e57c
+LAB_8290112c:
+  08290112C  EC0907F2             fmuls f0,f9,f31
+  082901130  EDAA02FA             fmadds f13,f10,f11,f0
+  082901134  FD806850             fneg f12,f13
+  082901138  FC2C6FAE             fsel f1,f12,f30,f13
+  08290113C  38210080             addi r1,r1,0x80
+  082901140  CBC1FFD0             lfd f30,-0x30(r1)
+  082901144  CBE1FFD8             lfd f31,-0x28(r1)
+  082901148  4837D434             b 0x82c7e57c
 
 ; 082901150  DistanceFromConicSectionOfSphereToPoint  (universal/com_math.cpp:4000)
   082901150  7D8802A6             mfspr r12,LR
   082901154  4837D3D9             bl 0x82c7e52c
+  082901158  DBA1FFC8             stfd f29,-0x38(r1)
+  08290115C  DBC1FFD0             stfd f30,-0x30(r1)
+  082901160  DBE1FFD8             stfd f31,-0x28(r1)
+  082901164  9421FF70             stwu r1,-0x90(r1)
+  082901168  3D608200             lis r11,-0x7e00
+  08290116C  FFE00890             fmr f31,f1
+  082901170  7C7F1B78             or r31,r3,r3
+  082901174  FFA01090             fmr f29,f2
+  082901178  7C9E2378             or r30,r4,r4
+  08290117C  7CFD3B78             or r29,r7,r7
+  082901180  C3CB12C4             lfs f30,0x12c4(r11)
+  082901184  FF01F000             fcmpu cr6,f1,f30
+  082901188  40980028             bge cr6,0x829011b0
+  08290118C  3D60821F             lis r11,-0x7de1
+  082901190  3D408200             lis r10,-0x7e00
+  082901194  3D20821F             lis r9,-0x7de1
+  082901198  38EB75A0             addi r7,r11,0x75a0
+  08290119C  38CA0C0C             addi r6,r10,0xc0c
+  0829011A0  38697160             addi r3,r9,0x7160
+  0829011A4  38A00000             li r5,0x0
+  0829011A8  38800FAD             li r4,0xfad
+  0829011AC  4BFEC9B5             bl 0x828edb60
+LAB_829011b0:
+  0829011B0  C01D0004             lfs f0,0x4(r29)
+  0829011B4  3D608200             lis r11,-0x7e00
+  0829011B8  C17F0008             lfs f11,0x8(r31)
+  0829011BC  C1BF0004             lfs f13,0x4(r31)
+  0829011C0  C19D0008             lfs f12,0x8(r29)
+  0829011C4  EDA06828             fsubs f13,f0,f13
+  0829011C8  ED8C5828             fsubs f12,f12,f11
+  0829011CC  C15D0000             lfs f10,0x0(r29)
+  0829011D0  C13F0000             lfs f9,0x0(r31)
+  0829011D4  C0DE0004             lfs f6,0x4(r30)
+  0829011D8  ED6A4828             fsubs f11,f10,f9
+  0829011DC  C0BE0000             lfs f5,0x0(r30)
+  0829011E0  C09E0008             lfs f4,0x8(r30)
+  0829011E4  C0EB1214             lfs f7,0x1214(r11)
+  0829011E8  ED1F3FFC             fnmsubs f8,f31,f31,f7
+  0829011EC  EC660372             fmuls f3,f6,f13
+  0829011F0  EC4C0332             fmuls f2,f12,f12
+  0829011F4  ED20402C             fsqrts f9,f8
+  0829011F8  EC051AFA             fmadds f0,f5,f11,f3
+  0829011FC  EC2B12FA             fmadds f1,f11,f11,f2
+  082901200  EC04033A             fmadds f0,f4,f12,f0
+  082901204  EC6D0B7A             fmadds f3,f13,f13,f1
+  082901208  FF00F000             fcmpu cr6,f0,f30
+  08290120C  ED40183C             fnmsubs f10,f0,f0,f3
+  082901210  ED00502C             fsqrts f8,f10
+  082901214  41990054             bgt cr6,0x82901268
+  082901218  ED4807F2             fmuls f10,f8,f31
+  08290121C  EC49503A             fmadds f2,f9,f0,f10
+  082901220  FF02F000             fcmpu cr6,f2,f30
+  082901224  41990044             bgt cr6,0x82901268
+  082901228  EC1D0772             fmuls f0,f29,f29
+  08290122C  FF030000             fcmpu cr6,f3,f0
+  082901230  4098001C             bge cr6,0x8290124c
+  082901234  FC20F090             fmr f1,f30
+  082901238  38210090             addi r1,r1,0x90
+  08290123C  CBA1FFC8             lfd f29,-0x38(r1)
+  082901240  CBC1FFD0             lfd f30,-0x30(r1)
+  082901244  CBE1FFD8             lfd f31,-0x28(r1)
+  082901248  4837D334             b 0x82c7e57c
+LAB_8290124c:
+  08290124C  EC00182C             fsqrts f0,f3
+  082901250  EC20E828             fsubs f1,f0,f29
+  082901254  38210090             addi r1,r1,0x90
+  082901258  CBA1FFC8             lfd f29,-0x38(r1)
+  08290125C  CBC1FFD0             lfd f30,-0x30(r1)
+  082901260  CBE1FFD8             lfd f31,-0x28(r1)
+  082901264  4837D318             b 0x82c7e57c
+LAB_82901268:
+  082901268  ED4007F2             fmuls f10,f0,f31
+  08290126C  ED495238             fmsubs f10,f9,f8,f10
+  082901270  FF0AF000             fcmpu cr6,f10,f30
+  082901274  4199001C             bgt cr6,0x82901290
+  082901278  EC20182C             fsqrts f1,f3
+  08290127C  38210090             addi r1,r1,0x90
+  082901280  CBA1FFC8             lfd f29,-0x38(r1)
+  082901284  CBC1FFD0             lfd f30,-0x30(r1)
+  082901288  CBE1FFD8             lfd f31,-0x28(r1)
+  08290128C  4837D2F0             b 0x82c7e57c
+LAB_82901290:
+  082901290  EC7D5028             fsubs f3,f29,f10
+  082901294  FC43EAAE             fsel f2,f3,f10,f29
+  082901298  EC224024             fdivs f1,f2,f8
+  08290129C  ED4207F2             fmuls f10,f2,f31
+  0829012A0  ED210272             fmuls f9,f1,f9
+  0829012A4  ED074828             fsubs f8,f7,f9
+  0829012A8  ECE9503A             fmadds f7,f9,f0,f10
+  0829012AC  EC6C0232             fmuls f3,f12,f8
+  0829012B0  EC4B0232             fmuls f2,f11,f8
+  0829012B4  EC2D0232             fmuls f1,f13,f8
+  0829012B8  EC0419FA             fmadds f0,f4,f7,f3
+  0829012BC  EDA511FA             fmadds f13,f5,f7,f2
+  0829012C0  ED8609FA             fmadds f12,f6,f7,f1
+  0829012C4  ED600032             fmuls f11,f0,f0
+  0829012C8  ED4D5B7A             fmadds f10,f13,f13,f11
+  0829012CC  ED2C533A             fmadds f9,f12,f12,f10
+  0829012D0  EC20482C             fsqrts f1,f9
+  0829012D4  38210090             addi r1,r1,0x90
+  0829012D8  CBA1FFC8             lfd f29,-0x38(r1)
+  0829012DC  CBC1FFD0             lfd f30,-0x30(r1)
+  0829012E0  CBE1FFD8             lfd f31,-0x28(r1)
+  0829012E4  4837D298             b 0x82c7e57c
 
 ; 0829012E8  ClosestPointOnConicSectionOfSphereToPoint  (universal/com_math.cpp:4060)
   0829012E8  7D8802A6             mfspr r12,LR
   0829012EC  4837D23D             bl 0x82c7e528
+  0829012F0  DBA1FFC0             stfd f29,-0x40(r1)
+  0829012F4  DBC1FFC8             stfd f30,-0x38(r1)
+  0829012F8  DBE1FFD0             stfd f31,-0x30(r1)
+  0829012FC  9421FF70             stwu r1,-0x90(r1)
+  082901300  3D608200             lis r11,-0x7e00
+  082901304  FFE00890             fmr f31,f1
+  082901308  7C7F1B78             or r31,r3,r3
+  08290130C  FFA01090             fmr f29,f2
+  082901310  7C9C2378             or r28,r4,r4
+  082901314  7CFD3B78             or r29,r7,r7
+  082901318  7D1E4378             or r30,r8,r8
+  08290131C  C3CB12C4             lfs f30,0x12c4(r11)
+  082901320  FF01F000             fcmpu cr6,f1,f30
+  082901324  40980028             bge cr6,0x8290134c
+  082901328  3D60821F             lis r11,-0x7de1
+  08290132C  3D408200             lis r10,-0x7e00
+  082901330  3D20821F             lis r9,-0x7de1
+  082901334  38EB75A0             addi r7,r11,0x75a0
+  082901338  38CA0C0C             addi r6,r10,0xc0c
+  08290133C  38697160             addi r3,r9,0x7160
+  082901340  38A00000             li r5,0x0
+  082901344  38800FE9             li r4,0xfe9
+  082901348  4BFEC819             bl 0x828edb60
+LAB_8290134c:
+  08290134C  C01D0008             lfs f0,0x8(r29)
+  082901350  3D608200             lis r11,-0x7e00
+  082901354  C19F0008             lfs f12,0x8(r31)
+  082901358  C0DD0000             lfs f6,0x0(r29)
+  08290135C  ED806028             fsubs f12,f0,f12
+  082901360  C0FF0000             lfs f7,0x0(r31)
+  082901364  EDA63828             fsubs f13,f6,f7
+  082901368  C15C0000             lfs f10,0x0(r28)
+  08290136C  C13D0004             lfs f9,0x4(r29)
+  082901370  C11F0004             lfs f8,0x4(r31)
+  082901374  ED694028             fsubs f11,f9,f8
+  082901378  C00B1214             lfs f0,0x1214(r11)
+  08290137C  C0BC0004             lfs f5,0x4(r28)
+  082901380  EC7F07FC             fnmsubs f3,f31,f31,f0
+  082901384  C09C0008             lfs f4,0x8(r28)
+  082901388  EC2C0332             fmuls f1,f12,f12
+  08290138C  EC4A0372             fmuls f2,f10,f13
+  082901390  ED20182C             fsqrts f9,f3
+  082901394  EC0D0B7A             fmadds f0,f13,f13,f1
+  082901398  ED0512FA             fmadds f8,f5,f11,f2
+  08290139C  ED4B02FA             fmadds f10,f11,f11,f0
+  0829013A0  EC04433A             fmadds f0,f4,f12,f8
+  0829013A4  ECA0503C             fnmsubs f5,f0,f0,f10
+  0829013A8  FF00F000             fcmpu cr6,f0,f30
+  0829013AC  ED00282C             fsqrts f8,f5
+  0829013B0  41990070             bgt cr6,0x82901420
+  0829013B4  ECA807F2             fmuls f5,f8,f31
+  0829013B8  EC89283A             fmadds f4,f9,f0,f5
+  0829013BC  FF04F000             fcmpu cr6,f4,f30
+  0829013C0  41990060             bgt cr6,0x82901420
+  0829013C4  EC1D0772             fmuls f0,f29,f29
+  0829013C8  FF0A0000             fcmpu cr6,f10,f0
+  0829013CC  40980018             bge cr6,0x829013e4
+  0829013D0  D0DE0000             stfs f6,0x0(r30)
+  0829013D4  C01D0004             lfs f0,0x4(r29)
+  0829013D8  D01E0004             stfs f0,0x4(r30)
+  0829013DC  C1BD0008             lfs f13,0x8(r29)
+  0829013E0  48000060             b 0x82901440
+LAB_829013e4:
+  0829013E4  EC00502C             fsqrts f0,f10
+  0829013E8  ED5D0024             fdivs f10,f29,f0
+  0829013EC  ED2D3ABA             fmadds f9,f13,f10,f7
+  0829013F0  D13E0000             stfs f9,0x0(r30)
+  0829013F4  C11F0004             lfs f8,0x4(r31)
+  0829013F8  ECEA42FA             fmadds f7,f10,f11,f8
+  0829013FC  D0FE0004             stfs f7,0x4(r30)
+  082901400  C0DF0008             lfs f6,0x8(r31)
+  082901404  ECAA333A             fmadds f5,f10,f12,f6
+  082901408  D0BE0008             stfs f5,0x8(r30)
+  08290140C  38210090             addi r1,r1,0x90
+  082901410  CBA1FFC0             lfd f29,-0x40(r1)
+  082901414  CBC1FFC8             lfd f30,-0x38(r1)
+  082901418  CBE1FFD0             lfd f31,-0x30(r1)
+  08290141C  4837D15C             b 0x82c7e578
+LAB_82901420:
+  082901420  EC0007F2             fmuls f0,f0,f31
+  082901424  EDA90238             fmsubs f13,f9,f8,f0
+  082901428  FF0DF000             fcmpu cr6,f13,f30
+  08290142C  41990018             bgt cr6,0x82901444
+  082901430  D0FE0000             stfs f7,0x0(r30)
+  082901434  C01F0004             lfs f0,0x4(r31)
+  082901438  D01E0004             stfs f0,0x4(r30)
+  08290143C  C1BF0008             lfs f13,0x8(r31)
+LAB_82901440:
+  082901440  D1BE0008             stfs f13,0x8(r30)
+LAB_82901444:
+  082901444  38210090             addi r1,r1,0x90
+  082901448  CBA1FFC0             lfd f29,-0x40(r1)
+  08290144C  CBC1FFC8             lfd f30,-0x38(r1)
+  082901450  CBE1FFD0             lfd f31,-0x30(r1)
+  082901454  4837D124             b 0x82c7e578
 
 ; 0828FAF30  TanHalfAngles  (universal/com_math.cpp:4122)
   0828FAF30  7D8802A6             mfspr r12,LR
@@ -4269,6 +9220,58 @@ LAB_828faf10:
 ; 0828FAFA8  TrajectoryCalculateInitialVelocity  (universal/com_math.cpp:4139)
   0828FAFA8  7D8802A6             mfspr r12,LR
   0828FAFAC  4838357D             bl 0x82c7e528
+  0828FAFB0  DBE1FFD0             stfd f31,-0x30(r1)
+  0828FAFB4  9421FF80             stwu r1,-0x80(r1)
+  0828FAFB8  3D608200             lis r11,-0x7e00
+  0828FAFBC  FFE00890             fmr f31,f1
+  0828FAFC0  7C7F1B78             or r31,r3,r3
+  0828FAFC4  7C9E2378             or r30,r4,r4
+  0828FAFC8  7CBD2B78             or r29,r5,r5
+  0828FAFCC  7CFC3B78             or r28,r7,r7
+  0828FAFD0  C00B12C4             lfs f0,0x12c4(r11)
+  0828FAFD4  FF010000             fcmpu cr6,f1,f0
+  0828FAFD8  41990028             bgt cr6,0x828fb000
+  0828FAFDC  3D60821F             lis r11,-0x7de1
+  0828FAFE0  3D408200             lis r10,-0x7e00
+  0828FAFE4  3D20821F             lis r9,-0x7de1
+  0828FAFE8  38EB7268             addi r7,r11,0x7268
+  0828FAFEC  38CA0C0C             addi r6,r10,0xc0c
+  0828FAFF0  38697160             addi r3,r9,0x7160
+  0828FAFF4  38A00000             li r5,0x0
+  0828FAFF8  38801033             li r4,0x1033
+  0828FAFFC  4BFF2B65             bl 0x828edb60
+LAB_828fb000:
+  0828FB000  ED9F07F2             fmuls f12,f31,f31
+  0828FB004  3D608200             lis r11,-0x7e00
+  0828FB008  C17E0000             lfs f11,0x0(r30)
+  0828FB00C  3D408200             lis r10,-0x7e00
+  0828FB010  C15F0000             lfs f10,0x0(r31)
+  0828FB014  ED2B5028             fsubs f9,f11,f10
+  0828FB018  C11D0000             lfs f8,0x0(r29)
+  0828FB01C  C1AB18D4             lfs f13,0x18d4(r11)
+  0828FB020  C00A1214             lfs f0,0x1214(r10)
+  0828FB024  ECE0F824             fdivs f7,f0,f31
+  0828FB028  ECCC0372             fmuls f6,f12,f13
+  0828FB02C  ECA849BC             fnmsubs f5,f8,f6,f9
+  0828FB030  EC8501F2             fmuls f4,f5,f7
+  0828FB034  D09C0000             stfs f4,0x0(r28)
+  0828FB038  C07D0004             lfs f3,0x4(r29)
+  0828FB03C  C05E0004             lfs f2,0x4(r30)
+  0828FB040  C03F0004             lfs f1,0x4(r31)
+  0828FB044  EC020828             fsubs f0,f2,f1
+  0828FB048  EDA301BC             fnmsubs f13,f3,f6,f0
+  0828FB04C  ED8D01F2             fmuls f12,f13,f7
+  0828FB050  D19C0004             stfs f12,0x4(r28)
+  0828FB054  C17D0008             lfs f11,0x8(r29)
+  0828FB058  C15E0008             lfs f10,0x8(r30)
+  0828FB05C  C13F0008             lfs f9,0x8(r31)
+  0828FB060  ED0A4828             fsubs f8,f10,f9
+  0828FB064  ECCB41BC             fnmsubs f6,f11,f6,f8
+  0828FB068  ECA601F2             fmuls f5,f6,f7
+  0828FB06C  D0BC0008             stfs f5,0x8(r28)
+  0828FB070  38210080             addi r1,r1,0x80
+  0828FB074  CBE1FFD0             lfd f31,-0x30(r1)
+  0828FB078  48383500             b 0x82c7e578
 
 ; 082901458  TrajectoryCalculateMinimumVelocity  (universal/com_math.cpp:4157)
   082901458  C0040004             lfs f0,0x4(r4)

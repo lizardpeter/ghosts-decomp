@@ -64,6 +64,13 @@ LAB_8276d79c:
   08276D7B4  38A00000             li r5,0x0
   08276D7B8  38800033             li r4,0x33
   08276D7BC  481803A5             bl 0x828edb60
+  08276D7C0  3D2083CE             lis r9,-0x7c32
+  08276D7C4  81698928             lwz r11,-0x76d8(r9)
+  08276D7C8  806B0010             lwz r3,0x10(r11)
+  08276D7CC  38210060             addi r1,r1,0x60
+  08276D7D0  8181FFF8             lwz r12,-0x8(r1)
+  08276D7D4  7D8803A6             mtspr LR,r12
+  08276D7D8  4E800020             blr
 
 ; 08276D7E0  Live_HowManyPlayersCanWeHost  (qcommon/console_mp.cpp:73)
   08276D7E0  7D8802A6             mfspr r12,LR

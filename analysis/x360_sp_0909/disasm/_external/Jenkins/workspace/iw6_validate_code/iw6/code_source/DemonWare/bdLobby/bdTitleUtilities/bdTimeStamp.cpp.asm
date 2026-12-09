@@ -22,6 +22,22 @@
 ; 082A6BDF8  bdTimeStamp::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdTitleUtilities/bdTimeStamp.cpp:18)
   082A6BDF8  7D8802A6             mfspr r12,LR
   082A6BDFC  480211E1             bl 0x82a8cfdc
+  082A6BE00  3BE1FF90             subi r31,r1,0x70
+  082A6BE04  9421FF90             stwu r1,-0x70(r1)
+  082A6BE08  7C9E2378             or r30,r4,r4
+  082A6BE0C  909F008C             stw r4,0x8c(r31)
+  082A6BE10  38830004             addi r4,r3,0x4
+  082A6BE14  807E0000             lwz r3,0x0(r30)
+  082A6BE18  4BFF6981             bl 0x82a62798
+  082A6BE1C  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  082A6BE20  314BFFFF             subic r10,r11,0x1
+  082A6BE24  7D6A5910             subfe r11,r10,r11
+  082A6BE28  557D063E             rlwinm r29,r11,0x0,0x18,0x1f
+  082A6BE2C  7FC3F378             or r3,r30,r30
+  082A6BE30  4BE350B1             bl 0x828a0ee0
+  082A6BE34  7FA3EB78             or r3,r29,r29
+  082A6BE38  383F0070             addi r1,r31,0x70
+  082A6BE3C  480211F0             b 0x82a8d02c
 
 ; 082A6BDE8  bdTimeStamp::sizeOf  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdTitleUtilities/bdTimeStamp.cpp:25)
   082A6BDE8  38600008             li r3,0x8

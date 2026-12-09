@@ -12,21 +12,143 @@ void TRACK_cg_camerashake(void)
 
 // 08236A400  CG_UpdateCameraShake  (cgame/cg_camerashake.cpp:75)
 
-void CG_UpdateCameraShake(void)
+void CG_UpdateCameraShake(undefined8 param_1,int param_2,uint *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  undefined8 uVar4;
+  int iVar5;
+  longlong lVar6;
+  float *pfVar7;
+  double dVar8;
+  double dVar9;
+  double dVar10;
+  double dVar11;
+  double dVar12;
+  
   FUN_82a8cfd0();
+  uVar4 = FUN_82a8d434();
+  if ((param_3[1] & 0x7f800000) == 0x7f800000) {
+    MyAssertHandler(0xffffffff82020a30,0x57,0,0xffffffff82000bdc,0xffffffff82020b18);
+  }
+  if ((param_3[2] & 0x7f800000) == 0x7f800000) {
+    MyAssertHandler(0xffffffff82020a30,0x58,0,0xffffffff82000bdc,0xffffffff82020b00);
+  }
+  if (param_3[0xb] == 0xffffffff) {
+    pfVar7 = (float *)(param_3 + 3);
+  }
+  else {
+    iVar5 = CG_GetEntity(uVar4);
+    if (iVar5 == 0) goto LAB_8236a67c;
+    pfVar7 = (float *)(iVar5 + 0x10);
+  }
+  lVar6 = (ulonglong)*(uint *)(param_2 + 0x164c0) - (ulonglong)*param_3;
+  if (-1 < lVar6) {
+    dVar8 = (double)(float)param_3[1];
+    dVar9 = (double)(longlong)(int)lVar6;
+    if (dVar8 <= dVar9) goto LAB_8236a67c;
+    dVar10 = 0.0;
+    if (dVar8 <= 0.0) {
+      MyAssertHandler(0xffffffff82020a30,0x79,0,0xffffffff82020acc,0xffffffff82020ae8,dVar8);
+    }
+    dVar12 = 1.0;
+    dVar8 = dVar12;
+    if (dVar10 < (double)(float)param_3[2]) {
+      fVar1 = *(float *)(param_2 + 0x217ac) - pfVar7[2];
+      fVar2 = *(float *)(param_2 + 0x217a4) - *pfVar7;
+      fVar3 = *(float *)(param_2 + 0x217a8) - pfVar7[1];
+      dVar8 = (double)(1.0 - (float)((double)SQRT(fVar3 * fVar3 + fVar2 * fVar2 + fVar1 * fVar1) /
+                                    (double)(float)param_3[2]));
+    }
+    dVar8 = (double)ClampFloat(dVar8,dVar10,0x3ff0000000000000);
+    dVar11 = (double)(float)((double)(float)param_3[1] - (double)(float)param_3[0xd]);
+    if ((double)(float)param_3[0xc] <= dVar9) {
+      if (dVar9 <= dVar11) goto LAB_8236a634;
+      if ((double)(float)param_3[0xd] == dVar10) {
+        MyAssertHandler(0xffffffff82020a30,0x9a,0,0xffffffff82000bdc,0xffffffff82020aa0);
+      }
+      dVar9 = dVar12 - (double)((float)(dVar9 - dVar11) / (float)param_3[0xd]);
+    }
+    else {
+      if ((double)(float)param_3[0xc] == dVar10) {
+        MyAssertHandler(0xffffffff82020a30,0x95,0,0xffffffff82000bdc,0xffffffff82020ab8);
+      }
+      dVar9 = dVar9 / (double)(float)param_3[0xc];
+    }
+    dVar12 = (double)(float)dVar9;
+    if (dVar10 < dVar12) {
+LAB_8236a634:
+      if (dVar10 <= dVar8) {
+        param_3[6] = (uint)(float)(dVar12 * dVar8);
+        param_3[7] = (uint)(float)dVar12;
+        FUN_82a8d480(1);
+        return;
+      }
+      param_3[6] = (uint)(float)(dVar8 / dVar12);
+      param_3[7] = (uint)(float)dVar12;
+      FUN_82a8d480(1);
+      return;
+    }
+  }
+LAB_8236a67c:
+  FUN_82a8d480(0);
+  return;
 }
 
 
 // 08236A078  CG_AddToShakeSlot  (cgame/cg_camerashake.cpp:177)
 
-void CG_AddToShakeSlot(void)
+void * CG_AddToShakeSlot(undefined8 param_1,void *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar1;
+  void *pvVar2;
+  int *piVar3;
+  int iVar4;
+  double dVar5;
+  
+  iVar1 = FUN_82a8cfdc();
+  pvVar2 = (void *)CG_GetLocalClientGlobals();
+  iVar1 = iVar1 * 0xf4;
+  iVar4 = 0;
+  piVar3 = (int *)(&DAT_82c6b018 + iVar1);
+  do {
+    if ((*(int *)((int)pvVar2 + 0x164c0) < *piVar3) ||
+       ((float)(longlong)*piVar3 + (float)piVar3[1] <=
+        (float)(longlong)*(int *)((int)pvVar2 + 0x164c0))) goto LAB_8236a190;
+    iVar4 = iVar4 + 1;
+    piVar3 = piVar3 + 0xf;
+  } while (iVar4 < 4);
+  dVar5 = (double)*(float *)((int)param_2 + 0x18);
+  if (iVar4 != 4) {
+    pvVar2 = (void *)MyAssertHandler(0xffffffff82020a30,199,0,0xffffffff82000bdc,0xffffffff82020a84)
+    ;
+  }
+  if ((double)*(float *)(&DAT_82c6b030 + iVar1) < dVar5) {
+    iVar4 = 0;
+    dVar5 = (double)*(float *)(&DAT_82c6b030 + iVar1);
+  }
+  if ((double)*(float *)(&DAT_82c6b06c + iVar1) < dVar5) {
+    iVar4 = 1;
+    dVar5 = (double)*(float *)(&DAT_82c6b06c + iVar1);
+  }
+  if ((double)*(float *)(&DAT_82c6b0a8 + iVar1) < dVar5) {
+    iVar4 = 2;
+    dVar5 = (double)*(float *)(&DAT_82c6b0a8 + iVar1);
+  }
+  if (dVar5 <= (double)*(float *)(&DAT_82c6b0e4 + iVar1)) {
+    if (iVar4 == 4) {
+      return pvVar2;
+    }
+  }
+  else {
+    iVar4 = 3;
+  }
+LAB_8236a190:
+  pvVar2 = memcpy((int *)((int)(&DAT_82c6b018 + iVar1) + iVar4 * 0xf * 4),param_2,0x3c);
+  return pvVar2;
 }
 
 
@@ -63,11 +185,10 @@ void CG_SetupCameraShake(undefined8 param_1,double param_2,double param_3,undefi
   int in_stack_0000008c;
   
   uVar2 = FUN_82a8cfcc();
+  dVar4 = extraout_f1;
   if (param_6 < 1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82020a30,0xe2,0,0xffffffff82000bdc,0xffffffff82020b30);
   }
-  dVar4 = extraout_f1;
   iVar3 = CG_GetLocalClientGlobals(uVar2);
   param_5[6] = 0;
   param_5[7] = 0;
@@ -102,11 +223,42 @@ void CG_SetupCameraShake(undefined8 param_1,double param_2,double param_3,undefi
 
 // 08236A7E8  CG_StartShakeCamera  (cgame/cg_camerashake.cpp:269)
 
-void CG_StartShakeCamera(void)
+void CG_StartShakeCamera(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4
+                        ,undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8
+                        )
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 uVar1;
+  undefined8 uVar2;
+  double extraout_f1;
+  undefined8 uVar3;
+  double dVar4;
+  double dVar5;
+  undefined2 uStack_aa;
+  undefined1 auStack_a0 [160];
+  
   FUN_82a8cfd0();
+  uVar1 = FUN_82a8d438();
+  uVar3 = 0;
+  dVar5 = extraout_f1;
+  if (extraout_f1 <= 0.0) {
+    MyAssertHandler(0xffffffff82020a30,0x114,0,0xffffffff82000bdc,0xffffffff82020b4c);
+  }
+  if ((int)param_5 < 1) {
+    MyAssertHandler(0xffffffff82020a30,0x115,0,0xffffffff82000bdc,0xffffffff82020b30);
+  }
+  uVar2 = CG_GetLocalClientGlobals(uVar1);
+  dVar4 = 100.0;
+  if (100.0 <= dVar5) {
+    MyAssertHandler(0xffffffff82020a30,0x11a,0,0xffffffff82000bdc,0xffffffff82020b40);
+  }
+  uStack_aa = (undefined2)(int)(dVar5 * dVar4);
+  CG_SetupCameraShake(param_2,uVar3,(double)(longlong)(int)param_5,uVar1,auStack_a0,param_5,
+                      0xffffffffffffffff,param_6,param_8,uStack_aa,uStack_aa);
+  CG_UpdateCameraShake(uVar1,uVar2,auStack_a0);
+  CG_AddToShakeSlot(uVar1,auStack_a0);
+  FUN_82a8d484();
+  return;
 }
 
 
@@ -126,11 +278,10 @@ void CG_StartShakeCameraWithControls
   undefined1 auStack_b0 [176];
   
   uVar1 = FUN_82a8cfc4();
+  uVar3 = extraout_f1;
   if ((int)param_5 < 1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82020a30,300,0,0xffffffff82000bdc,0xffffffff82020b30);
   }
-  uVar3 = extraout_f1;
   uVar2 = CG_GetLocalClientGlobals(uVar1);
   CG_SetupCameraShake(uVar3,param_2,param_3,uVar1,auStack_b0,param_5,param_6,param_7,
                       in_stack_0000007e,param_9,param_10);
@@ -162,7 +313,6 @@ void CG_StartShakeCameraAllWithControls
   if (0 < iVar3) {
     do {
       if ((int)uVar1 < 1) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff82020a30,300,0,0xffffffff82000bdc,0xffffffff82020b30);
       }
       uVar2 = CG_GetLocalClientGlobals(lVar4);
@@ -179,12 +329,48 @@ void CG_StartShakeCameraAllWithControls
 
 // 08236AB68  CG_StartShakeCameraAll  (cgame/cg_camerashake.cpp:329)
 
-void CG_StartShakeCameraAll(void)
+void CG_StartShakeCameraAll
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5)
 
 {
+  int iVar2;
+  undefined8 uVar1;
+  longlong lVar3;
+  double dVar4;
+  double dVar5;
+  double dVar6;
+  double dVar7;
+  undefined1 auStack_d0 [208];
+  
   FUN_82a8cfb8();
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8d434();
+  dVar4 = (double)FUN_82a8d434();
+  lVar3 = 0;
+  iVar2 = CL_GetLocalClientActiveCount();
+  if (0 < iVar2) {
+    dVar5 = 100.0;
+    dVar7 = 0.0;
+    dVar6 = (double)(longlong)(int)param_4;
+    do {
+      if (dVar4 <= dVar7) {
+        MyAssertHandler(0xffffffff82020a30,0x114,0,0xffffffff82000bdc,0xffffffff82020b4c);
+      }
+      if ((int)param_4 < 1) {
+        MyAssertHandler(0xffffffff82020a30,0x115,0,0xffffffff82000bdc,0xffffffff82020b30);
+      }
+      uVar1 = CG_GetLocalClientGlobals(lVar3);
+      if (dVar5 <= dVar4) {
+        MyAssertHandler(0xffffffff82020a30,0x11a,0,0xffffffff82000bdc,0xffffffff82020b40);
+      }
+      CG_SetupCameraShake(param_2,dVar7,dVar6,lVar3,auStack_d0,param_4,0xffffffffffffffff,param_5);
+      CG_UpdateCameraShake(lVar3,uVar1,auStack_d0);
+      CG_AddToShakeSlot(lVar3,auStack_d0);
+      lVar3 = lVar3 + 1;
+      iVar2 = CL_GetLocalClientActiveCount();
+    } while ((int)lVar3 < iVar2);
+  }
+  FUN_82a8d480();
+  return;
 }
 
 
@@ -268,10 +454,131 @@ void CG_CalculateShakeValues(int param_1,float *param_2)
 
 // 08236AD40  CG_ShakeCamera  (cgame/cg_camerashake.cpp:414)
 
+/* WARNING: Removing unreachable block (ram,0x8236ae10) */
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
+
 void CG_ShakeCamera(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  undefined4 *puVar5;
+  undefined4 *puVar6;
+  undefined *puVar7;
+  longlong lVar8;
+  longlong lVar9;
+  double dVar10;
+  double dVar11;
+  double dVar12;
+  double dVar13;
+  double dVar14;
+  double dVar15;
+  undefined4 auStack_94 [3];
+  undefined8 local_88;
+  undefined8 local_80;
+  undefined4 uStack_74;
+  undefined1 local_70 [8];
+  undefined8 local_68;
+  undefined8 local_60;
+  
   FUN_82a8cfd4();
+  iVar1 = FUN_82a8d434();
+  iVar2 = CG_GetLocalClientGlobals();
+  local_88 = 0;
+  local_80 = 0;
+  iVar4 = iVar1 * 0xf4;
+  puVar7 = &DAT_82c6b018 + iVar4;
+  local_68 = 0;
+  local_60 = 0;
+  dVar15 = 0.0;
+  dVar14 = 0.0;
+  lVar8 = 4;
+  dVar13 = 0.0;
+  dVar11 = (double)((float)(longlong)*(int *)(iVar2 + 0x164c0) * 0.0016666667);
+  do {
+    iVar3 = CG_UpdateCameraShake(iVar1,iVar2,puVar7);
+    if (iVar3 != 0) {
+      CG_CalculateShakeValues(puVar7,local_70);
+      dVar10 = dVar13;
+      if ((float)(dVar13 - dVar14) < 0.0) {
+        dVar10 = dVar14;
+      }
+      if ((float)(dVar10 - dVar15) < 0.0) {
+        dVar10 = dVar15;
+      }
+      dVar12 = 0.0;
+      if ((float)(0.0 - (double)local_68._0_4_) < 0.0) {
+        dVar12 = (double)local_68._0_4_;
+      }
+      if (dVar10 < dVar12) {
+        puVar5 = auStack_94;
+        puVar6 = &uStack_74;
+        lVar9 = 6;
+        do {
+          puVar6 = puVar6 + 1;
+          puVar5 = puVar5 + 1;
+          *puVar5 = *puVar6;
+          lVar9 = lVar9 + -1;
+        } while (lVar9 != 0);
+        dVar15 = (double)local_88._0_4_;
+        dVar14 = 0.0;
+        dVar13 = 0.0;
+      }
+    }
+    iVar3 = DAT_82c7d4cc;
+    lVar8 = lVar8 + -1;
+    puVar7 = puVar7 + 0x3c;
+  } while (lVar8 != 0);
+  if (((0.0 < dVar13) || (0.0 < dVar14)) || (0.0 < dVar15)) {
+    if (DAT_82c7d4cc == 0) {
+      MyAssertHandler(0xffffffff82000dc8,0x192,0,0xffffffff82000bdc,0xffffffff82000e24);
+    }
+    if (*(char *)(iVar3 + 0x10) == '\0') {
+      dVar12 = 3.1415927410125732;
+      dVar10 = sin((double)((float)((double)local_88._4_4_ * dVar11) * 3.1415927 +
+                           *(float *)(&DAT_82c6b108 + iVar4)));
+      *(float *)(iVar2 + 0x26314) =
+           (float)((double)(float)dVar10 * dVar13 + (double)*(float *)(iVar2 + 0x26314));
+      dVar13 = sin((double)(float)((double)(float)((double)local_80._0_4_ * dVar11) * dVar12 +
+                                  (double)*(float *)(&DAT_82c6b108 + iVar4)));
+      *(float *)(iVar2 + 0x26318) =
+           (float)((double)(float)dVar13 * dVar14 + (double)*(float *)(iVar2 + 0x26318));
+      dVar11 = sin((double)(float)((double)(float)((double)local_80._4_4_ * dVar11) * dVar12 +
+                                  (double)*(float *)(&DAT_82c6b108 + iVar4)));
+      *(float *)(iVar2 + 0x2631c) =
+           (float)((double)(float)dVar11 * dVar15 + (double)*(float *)(iVar2 + 0x2631c));
+    }
+    FUN_82a8d480();
+  }
+  else {
+    dVar11 = (double)I_crandom();
+    *(float *)(&DAT_82c6b108 + iVar4) = (float)(dVar11 * 3.1415927410125732);
+    FUN_82a8d480();
+  }
+  return;
+}
+
+
+// 08236A3C0  CG_ArchiveCameraShake  (cgame/cg_camerashake.cpp:470)
+
+void CG_ArchiveCameraShake(longlong param_1,undefined8 param_2)
+
+{
+  MemFile_ArchiveData(param_2,0xf4,param_1 * 0xf4 + -0x7d394fe8);
+  return;
+}
+
+
+// 08236A3E0  CG_ClearCameraShakes  (cgame/cg_camerashake.cpp:479)
+
+void * CG_ClearCameraShakes(int param_1)
+
+{
+  void *pvVar1;
+  
+  pvVar1 = memset(&DAT_82c6b018 + param_1 * 0xf4,0,0xf0);
+  return pvVar1;
 }
 

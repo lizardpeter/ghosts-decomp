@@ -2,11 +2,29 @@
 
 // 08254CE88  CL_GetClientState  (client_mp/cl_ui_mp.cpp:37)
 
-void CL_GetClientState(void)
+void CL_GetClientState(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined4 *puVar1;
+  ulonglong uVar2;
+  int iVar3;
+  undefined4 uVar4;
+  
+  uVar2 = FUN_82c7e52c();
+  iVar3 = CL_GetLocalClientConnection();
+  puVar1 = (undefined4 *)param_2;
+  puVar1[1] = *(undefined4 *)(iVar3 + 0x20);
+  if (1 < (uVar2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff8200b010,0x54f,0,0xffffffff82000ff8,uVar2,2);
+  }
+  *puVar1 = (&DAT_830d7764)[(int)uVar2 * 0x77];
+  I_strncpyz(param_2 + 0x10,0xffffffff8303f888,0x400);
+  I_strncpyz(param_2 + 0x410,iVar3 + 0x24,0x400);
+  uVar4 = CL_StreamSync_Connect_GetLoadValue(uVar2);
+  puVar1[2] = uVar4;
+  uVar4 = CL_StreamSync_Connect_GetWaitValue(uVar2);
+  puVar1[3] = uVar4;
+  return;
 }
 
 
@@ -16,7 +34,6 @@ bool CL_AllowPopup(ulonglong param_1)
 
 {
   if (1 < (param_1 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8200b010,0x54f,0,0xffffffff82000ff8,param_1,2);
   }
   return (&DAT_830d7764)[(int)param_1 * 0x77] == 0xb;
@@ -65,11 +82,57 @@ undefined8 LAN_WaitServerResponse(void)
 
 // 08254D008  LAN_GetServerInfo  (client_mp/cl_ui_mp.cpp:174)
 
-void LAN_GetServerInfo(void)
+void LAN_GetServerInfo(undefined8 param_1,longlong param_2,ulonglong param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar2;
+  undefined8 uVar1;
+  undefined1 local_430 [1072];
+  
+  iVar2 = FUN_82c7e528();
+  local_430[0] = 0;
+  if (((iVar2 == 0) && (-1 < (int)param_2)) && ((int)param_2 < 0x10)) {
+    param_2 = param_2 * 0xd8;
+    if (param_2 + -0x7cfc0628 != 0) {
+      if ((param_3 & 0xffffffff) == 0) {
+        return;
+      }
+      *(undefined1 *)param_3 = 0;
+      Info_SetValueForKey(local_430,0xffffffff820718e0,param_2 + -0x7cfc05be);
+      Info_SetValueForKey(local_430,0xffffffff82020d20,param_2 + -0x7cfc059e);
+      iVar2 = (int)(param_2 + -0x7cfc0628);
+      uVar1 = va(0xffffffff82004e64,*(undefined1 *)(iVar2 + 0x59));
+      Info_SetValueForKey(local_430,0xffffffff820255e8,uVar1);
+      uVar1 = va(0xffffffff82004e64,*(undefined1 *)(iVar2 + 0x5a));
+      Info_SetValueForKey(local_430,0xffffffff8205bd3c,uVar1);
+      uVar1 = va(0xffffffff82004e64,*(undefined2 *)(iVar2 + 0x68));
+      Info_SetValueForKey(local_430,0xffffffff820260d4,uVar1);
+      uVar1 = va(0xffffffff82004e64,*(undefined2 *)(iVar2 + 100));
+      Info_SetValueForKey(local_430,0xffffffff820718c8,uVar1);
+      uVar1 = va(0xffffffff82004e64,*(undefined2 *)(iVar2 + 0x66));
+      Info_SetValueForKey(local_430,0xffffffff820718c0,uVar1);
+      Info_SetValueForKey(local_430,0xffffffff820718d8,param_2 + -0x7cfc057e);
+      Info_SetValueForKey(local_430,0xffffffff8206ed1c,param_2 + -0x7cfc0566);
+      uVar1 = va(0xffffffff82004e64,*(undefined1 *)(iVar2 + 0x58));
+      Info_SetValueForKey(local_430,0xffffffff820718d0,uVar1);
+      uVar1 = va(0xffffffff82004e64,*(undefined1 *)(iVar2 + 0x5c));
+      Info_SetValueForKey(local_430,0xffffffff820718bc,uVar1);
+      uVar1 = va(0xffffffff82004e64,*(undefined1 *)(iVar2 + 0x5d));
+      Info_SetValueForKey(local_430,0xffffffff820718b8,uVar1);
+      uVar1 = va(0xffffffff82004e64,*(undefined1 *)(iVar2 + 0x5e));
+      Info_SetValueForKey(local_430,0xffffffff820718b4,uVar1);
+      uVar1 = va(0xffffffff82004e64,*(undefined1 *)(iVar2 + 0x5f));
+      Info_SetValueForKey(local_430,0xffffffff820718b0,uVar1);
+      uVar1 = va(0xffffffff82004e64,*(undefined1 *)(iVar2 + 0x60));
+      Info_SetValueForKey(local_430,0xffffffff8201cd5c,uVar1);
+      I_strncpyz(param_3,local_430,param_4);
+      return;
+    }
+  }
+  if ((param_3 & 0xffffffff) != 0) {
+    *(undefined1 *)param_3 = 0;
+  }
+  return;
 }
 
 
@@ -112,11 +175,29 @@ longlong LAN_GetServerPtr(int param_1,longlong param_2)
 
 // 08254D2E0  LAN_CleanHostname  (client_mp/cl_ui_mp.cpp:344)
 
-void LAN_CleanHostname(void)
+void LAN_CleanHostname(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  byte bVar1;
+  byte *pbVar2;
+  int iVar3;
+  undefined1 *puVar4;
+  
+  pbVar2 = (byte *)FUN_82c7e52c();
+  puVar4 = (undefined1 *)param_2;
+  bVar1 = *pbVar2;
+  while (bVar1 != 0) {
+    iVar3 = isalpha((uint)bVar1);
+    if (iVar3 != 0) {
+      *(byte *)param_2 = bVar1;
+      param_2 = param_2 + 1;
+    }
+    puVar4 = (undefined1 *)param_2;
+    pbVar2 = pbVar2 + 1;
+    bVar1 = *pbVar2;
+  }
+  *puVar4 = 0;
+  return;
 }
 
 
@@ -141,11 +222,75 @@ void LAN_CompareHostname(undefined8 param_1,undefined8 param_2)
 
 // 08254D3A0  LAN_CompareServers  (client_mp/cl_ui_mp.cpp:382)
 
-void LAN_CompareServers(void)
+longlong LAN_CompareServers(undefined8 param_1,ulonglong param_2,int param_3,int param_4,int param_5
+                           )
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  bool bVar1;
+  int iVar5;
+  longlong lVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  undefined1 *puVar6;
+  undefined1 *puVar7;
+  
+  iVar5 = FUN_82c7e528();
+  if (((iVar5 == 0) && (-1 < param_4)) && (param_4 < 0x10)) {
+    puVar6 = &DAT_8303f9d8 + param_4 * 0xd8;
+LAB_8254d3ec:
+    if ((param_5 < 0) || (0xf < param_5)) goto LAB_8254d40c;
+    puVar7 = &DAT_8303f9d8 + param_5 * 0xd8;
+  }
+  else {
+    puVar6 = (undefined1 *)0x0;
+    if (iVar5 == 0) goto LAB_8254d3ec;
+LAB_8254d40c:
+    puVar7 = (undefined1 *)0x0;
+  }
+  if ((puVar6 == (undefined1 *)0x0) || (puVar7 == (undefined1 *)0x0)) {
+    return 0;
+  }
+  lVar2 = 0;
+  if (4 < (param_2 & 0xffffffff)) goto LAB_8254d4f8;
+  bVar1 = (int)param_2 != 0;
+  if (param_2 == 1 && bVar1) {
+    uVar3 = UI_GetMapDisplayName(puVar7 + 0x8a);
+    uVar4 = UI_GetMapDisplayName(puVar6 + 0x8a);
+    lVar2 = I_stricmp(uVar4,uVar3);
+    iVar5 = (int)lVar2;
+    goto joined_r0x8254d4b8;
+  }
+  if (param_2 == 2 && bVar1) {
+    lVar2 = (ulonglong)(byte)puVar6[0x59] - (ulonglong)(byte)puVar7[0x59];
+    if (lVar2 != 0) goto LAB_8254d4f8;
+LAB_8254d4bc:
+    param_3 = 0;
+  }
+  else {
+    if (param_2 == 3 && bVar1) {
+      uVar3 = UI_GetGameTypeDisplayName(puVar7 + 0xc2);
+      uVar4 = UI_GetGameTypeDisplayName(puVar6 + 0xc2);
+      lVar2 = I_stricmp(uVar4,uVar3);
+      iVar5 = (int)lVar2;
+joined_r0x8254d4b8:
+      if (iVar5 != 0) goto LAB_8254d4f8;
+      goto LAB_8254d4bc;
+    }
+    if (!bVar1) {
+      lVar2 = LAN_CompareHostname(puVar6 + 0x6a,puVar7 + 0x6a);
+      iVar5 = (int)lVar2;
+      goto joined_r0x8254d4b8;
+    }
+  }
+  lVar2 = (longlong)*(short *)(puVar6 + 0x68) - (longlong)*(short *)(puVar7 + 0x68);
+  if ((lVar2 == 0) && (lVar2 = I_stricmp(puVar6 + 0xc2,puVar7 + 0xc2), (int)lVar2 == 0)) {
+    lVar2 = LAN_CompareHostname(puVar6 + 0x6a,puVar7 + 0x6a);
+  }
+LAB_8254d4f8:
+  if (param_3 != 0) {
+    lVar2 = -lVar2;
+  }
+  return lVar2;
 }
 
 
@@ -386,11 +531,9 @@ CL_GetClientNameAndClanTagColorize
   
   uVar3 = FUN_82c7e510();
   if ((param_3 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82073c68,0x378,0,0xffffffff82000c0c,0xffffffff8203149c);
   }
   if ((param_5 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82073c68,0x379,0,0xffffffff82000c0c,0xffffffff82073c58);
   }
   _Dest = (char *)param_3;
@@ -445,7 +588,6 @@ LAB_8254de98:
         I_strncpyz(param_3,uVar3,param_4);
         iVar4 = Lobby_GetMember(param_2);
         if (iVar4 == 0) {
-                    /* WARNING: Subroutine does not return */
           MyAssertHandler(0xffffffff82073c68,0x38e,0,0xffffffff82000c0c,0xffffffff82073c4c);
         }
         if ((*(char *)(iVar4 + 0x68) == '\0') || (*(char *)(iVar4 + 0x74) != '\0')) {
@@ -506,6 +648,16 @@ LAB_8254dc98:
 }
 
 
+// 08254DEB8  CL_GetClientNameAndClanTag  (client_mp/cl_ui_mp.cpp:1021)
+
+void CL_GetClientNameAndClanTag(void)
+
+{
+  CL_GetClientNameAndClanTagColorize();
+  return;
+}
+
+
 // 08254DEC0  CL_GetAgentName  (client_mp/cl_ui_mp.cpp:1028)
 
 undefined8
@@ -527,11 +679,9 @@ CL_GetAgentName(undefined8 param_1,int param_2,undefined8 param_3,ulonglong para
   
   uVar4 = FUN_82c7e518();
   if ((param_4 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82073c68,0x409,0,0xffffffff82000c0c,0xffffffff8203149c);
   }
   if ((int)param_5 < 1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82073c68,0x40a,0,0xffffffff82000c0c,0xffffffff82073cbc);
   }
   *(undefined1 *)param_4 = 0;
@@ -548,18 +698,12 @@ CL_GetAgentName(undefined8 param_1,int param_2,undefined8 param_3,ulonglong para
         trapWord(5,(ulonglong)uVar1 &
                    ~(((uVar6 & 0x7fffffff) << 1 | (uVar6 & 0xffffffff) >> 0x1f) - 1),0xffff);
         if (*(int *)(iVar2 + *(int *)(iVar5 + 0xdc14)) == param_2) {
-          if (*(int *)(iVar3 + 0x84) == 0) {
-            if (((int)param_3 != 0x7ff) &&
-               (iVar5 = CL_GetClientNameAndClanTagColorize
-                                  (uVar4,param_3,auStack_490,0x20,auStack_468,10,0x37), iVar5 != 0))
-            {
-              Com_sprintf(param_4,param_5,0xffffffff82073c44,auStack_490);
+          if (*(int *)(iVar3 + 0x84) != 0) {
+            Com_Memset(auStack_490,0,0x28);
+            lVar7 = (ulonglong)*(uint *)(iVar3 + 0x84) + 0x198;
+            if (0xd71 < (int)lVar7) {
+              MyAssertHandler(0xffffffff82073bb8,0x32b,0,0xffffffff82000c0c,0xffffffff82010228);
             }
-            return 1;
-          }
-          Com_Memset(auStack_490,0,0x28);
-          lVar7 = (ulonglong)*(uint *)(iVar3 + 0x84) + 0x198;
-          if ((int)lVar7 < 0xd72) {
             uVar4 = CL_GetConfigString(lVar7);
             I_strncpyz(auStack_450,uVar4,0x400);
             local_51 = 0;
@@ -567,8 +711,12 @@ CL_GetAgentName(undefined8 param_1,int param_2,undefined8 param_3,ulonglong para
             UI_ReplaceConversions(uVar4,auStack_490,param_4,param_5);
             return 1;
           }
-                    /* WARNING: Subroutine does not return */
-          MyAssertHandler(0xffffffff82073bb8,0x32b,0,0xffffffff82000c0c,0xffffffff82010228);
+          if (((int)param_3 != 0x7ff) &&
+             (iVar5 = CL_GetClientNameAndClanTagColorize
+                                (uVar4,param_3,auStack_490,0x20,auStack_468,10,0x37), iVar5 != 0)) {
+            Com_sprintf(param_4,param_5,0xffffffff82073c44,auStack_490);
+          }
+          return 1;
         }
         lVar7 = lVar7 + 1;
       } while ((int)lVar7 < *(int *)(iVar5 + 0x3010));
@@ -584,7 +732,6 @@ bool CL_LocalClientIsInGame(ulonglong param_1)
 
 {
   if (1 < (param_1 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff8200b010,0x54f,0,0xffffffff82000ff8,param_1,2);
   }
   return (&DAT_830d7764)[(int)param_1 * 0x77] == 0xb;

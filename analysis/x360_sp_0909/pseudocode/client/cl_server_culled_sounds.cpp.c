@@ -2,11 +2,22 @@
 
 // 082418FA8  CL_CopySoundInfoOrientation  (client/cl_server_culled_sounds.cpp:12)
 
-void CL_CopySoundInfoOrientation(void)
+void CL_CopySoundInfoOrientation(undefined8 param_1,undefined4 *param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  uint uVar1;
+  int iVar2;
+  
+  uVar1 = FUN_82a8cfd8();
+  if (0x400 < uVar1) {
+    MyAssertHandler(0xffffffff82045580,0xd,0,0xffffffff82045638,uVar1,0x401);
+  }
+  iVar2 = uVar1 * 0x1c;
+  AnglesToAxis(iVar2 + -0x7d19b7a4,param_3);
+  *param_2 = *(undefined4 *)(&DAT_82e64850 + iVar2);
+  param_2[1] = *(undefined4 *)(&DAT_82e64854 + iVar2);
+  param_2[2] = *(undefined4 *)(&DAT_82e64858 + iVar2);
+  return;
 }
 
 
@@ -16,7 +27,6 @@ longlong CL_GetClientSoundInfo(ulonglong param_1)
 
 {
   if (0x400 < (param_1 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82045580,0x16,0,0xffffffff820455e0,param_1,0x401);
   }
   return param_1 * 0x1c + -0x7d19b7b0;

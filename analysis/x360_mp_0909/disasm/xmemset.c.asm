@@ -3,3 +3,98 @@
 ; 082BD9750  XMemSet  (<external>/xenon/xdknov12/core/private/flash/corelibs/xrtl/xmemset.c:31)
   082BD9750  7D8802A6             mfspr r12,LR
   082BD9754  480A4DD9             bl 0x82c7e52c
+  082BD9758  9421FF80             stwu r1,-0x80(r1)
+  082BD975C  7C7D1B78             or r29,r3,r3
+  082BD9760  7C9E2378             or r30,r4,r4
+  082BD9764  7CBF2B78             or r31,r5,r5
+  082BD9768  7DAD6B78             or r13,r13,r13
+  082BD976C  7FAAEB78             or r10,r29,r29
+  082BD9770  2B1F0010             cmplwi cr6,r31,0x10
+  082BD9774  40980028             bge cr6,0x82bd979c
+  082BD9778  39600000             li r11,0x0
+  082BD977C  2B1F0000             cmplwi cr6,r31,0x0
+  082BD9780  419A0180             beq cr6,0x82bd9900
+  082BD9784  7FCA0774             extsb r10,r30
+  082BD9788  7FE903A6             mtspr CTR,r31
+LAB_82bd978c:
+  082BD978C  7D4BE9AE             stbx r10,r11,r29
+  082BD9790  396B0001             addi r11,r11,0x1
+  082BD9794  4200FFF8             bdnz 0x82bd978c
+  082BD9798  48000168             b 0x82bd9900
+LAB_82bd979c:
+  082BD979C  7D7D00D0             neg r11,r29
+  082BD97A0  1004030C             vspltisb v0,0x4
+  082BD97A4  7DA0F00C             lvsl v13,r0,r30
+  082BD97A8  7D692670             srawi r9,r11,0x4
+  082BD97AC  7FC82670             srawi r8,r30,0x4
+  082BD97B0  556B073F             rlwinm. r11,r11,0x0,0x1c,0x1f
+  082BD97B4  7D80400C             lvsl v12,r0,r8
+  082BD97B8  5529077E             rlwinm r9,r9,0x0,0x1d,0x1f
+  082BD97BC  100C0104             vslb v0,v12,v0
+  082BD97C0  100D0484             vor v0,v13,v0
+  082BD97C4  1000020C             vspltb v0,v0,0x0
+  082BD97C8  41820010             beq 0x82bd97d8
+LAB_82bd97d8:
+  082BD97D8  57EBE13E             rlwinm r11,r31,0x1c,0x4,0x1f
+  082BD97DC  7F0B4840             cmplw cr6,r11,r9
+  082BD97E0  40980008             bge cr6,0x82bd97e8
+  082BD97E4  7D695B78             or r9,r11,r11
+LAB_82bd97e8:
+  082BD97E8  3D6082E1             lis r11,-0x7d1f
+  082BD97EC  2B090000             cmplwi cr6,r9,0x0
+  082BD97F0  80CBAC74             lwz r6,-0x538c(r11)
+  082BD97F4  419A0014             beq cr6,0x82bd9808
+  082BD97F8  7D2903A6             mtspr CTR,r9
+LAB_82bd9808:
+  082BD9808  552B2036             rlwinm r11,r9,0x4,0x0,0x1b
+  082BD980C  57C9063F             rlwinm. r9,r30,0x0,0x18,0x1f
+  082BD9810  7CEBF850             subf r7,r11,r31
+  082BD9814  54EBC9FE             rlwinm r11,r7,0x19,0x7,0x1f
+  082BD9818  40820020             bne 0x82bd9838
+  082BD981C  2B0B0000             cmplwi cr6,r11,0x0
+  082BD9820  419A00B4             beq cr6,0x82bd98d4
+  082BD9824  7D6903A6             mtspr CTR,r11
+LAB_82bd9828:
+  082BD9828  7C2057EC             dcbzl 0,r10
+  082BD982C  394A0080             addi r10,r10,0x80
+  082BD9830  4200FFF8             bdnz 0x82bd9828
+  082BD9834  480000A0             b 0x82bd98d4
+LAB_82bd9838:
+  082BD9838  2B0B0004             cmplwi cr6,r11,0x4
+  082BD983C  7D685B78             or r8,r11,r11
+  082BD9840  41980008             blt cr6,0x82bd9848
+  082BD9844  39000004             li r8,0x4
+LAB_82bd9848:
+  082BD9848  39200000             li r9,0x0
+  082BD984C  2B080000             cmplwi cr6,r8,0x0
+  082BD9850  419A0018             beq cr6,0x82bd9868
+  082BD9854  7D0903A6             mtspr CTR,r8
+LAB_82bd9858:
+  082BD9858  55283830             rlwinm r8,r9,0x7,0x0,0x18
+  082BD985C  7C2857EC             dcbzl r8,r10
+  082BD9860  39290001             addi r9,r9,0x1
+  082BD9864  4200FFF4             bdnz 0x82bd9858
+LAB_82bd9868:
+  082BD9868  39200000             li r9,0x0
+  082BD986C  2B0B0000             cmplwi cr6,r11,0x0
+  082BD9870  419A0064             beq cr6,0x82bd98d4
+  082BD9874  7D6903A6             mtspr CTR,r11
+  082BD9878  39090004             addi r8,r9,0x4
+  082BD987C  7F085840             cmplw cr6,r8,r11
+  082BD9880  4098000C             bge cr6,0x82bd988c
+  082BD9884  39000200             li r8,0x200
+  082BD9888  7C2857EC             dcbzl r8,r10
+LAB_82bd988c:
+  082BD988C  39000010             li r8,0x10
+LAB_82bd98d4:
+  082BD98D4  556B3830             rlwinm r11,r11,0x7,0x0,0x18
+  082BD98D8  7D6B3850             subf r11,r11,r7
+  082BD98DC  2B0B0010             cmplwi cr6,r11,0x10
+  082BD98E0  4198001C             blt cr6,0x82bd98fc
+  082BD98E4  5569E13E             rlwinm r9,r11,0x1c,0x4,0x1f
+  082BD98E8  7D2903A6             mtspr CTR,r9
+LAB_82bd9900:
+  082BD9900  7DCE7378             or r14,r14,r14
+  082BD9904  7FA3EB78             or r3,r29,r29
+  082BD9908  38210080             addi r1,r1,0x80
+  082BD990C  480A4C70             b 0x82c7e57c

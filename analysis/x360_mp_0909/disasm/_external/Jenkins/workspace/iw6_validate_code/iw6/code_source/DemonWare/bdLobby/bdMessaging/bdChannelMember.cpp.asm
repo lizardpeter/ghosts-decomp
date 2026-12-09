@@ -30,6 +30,35 @@
 ; 082C6DC70  bdChannelMember::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdMessaging/bdChannelMember.cpp:24)
   082C6DC70  7D8802A6             mfspr r12,LR
   082C6DC74  480108B9             bl 0x82c7e52c
+  082C6DC78  3BE1FF90             subi r31,r1,0x70
+  082C6DC7C  9421FF90             stwu r1,-0x70(r1)
+  082C6DC80  7C7E1B78             or r30,r3,r3
+  082C6DC84  909F008C             stw r4,0x8c(r31)
+  082C6DC88  7C9D2378             or r29,r4,r4
+  082C6DC8C  38830008             addi r4,r3,0x8
+  082C6DC90  807D0000             lwz r3,0x0(r29)
+  082C6DC94  4BFE0205             bl 0x82c4de98
+  082C6DC98  546B063E             rlwinm r11,r3,0x0,0x18,0x1f
+  082C6DC9C  314BFFFF             subic r10,r11,0x1
+  082C6DCA0  7D6A5910             subfe r11,r10,r11
+  082C6DCA4  556B063F             rlwinm. r11,r11,0x0,0x18,0x1f
+  082C6DCA8  41820020             beq 0x82c6dcc8
+  082C6DCAC  38A00040             li r5,0x40
+  082C6DCB0  807D0000             lwz r3,0x0(r29)
+  082C6DCB4  389E0010             addi r4,r30,0x10
+  082C6DCB8  4BFE02B1             bl 0x82c4df68
+  082C6DCBC  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082C6DCC0  39600001             li r11,0x1
+  082C6DCC4  40820008             bne 0x82c6dccc
+LAB_82c6dcc8:
+  082C6DCC8  39600000             li r11,0x0
+LAB_82c6dccc:
+  082C6DCCC  557E063E             rlwinm r30,r11,0x0,0x18,0x1f
+  082C6DCD0  7FA3EB78             or r3,r29,r29
+  082C6DCD4  4B6E2E65             bl 0x82350b38
+  082C6DCD8  7FC3F378             or r3,r30,r30
+  082C6DCDC  383F0070             addi r1,r31,0x70
+  082C6DCE0  4801089C             b 0x82c7e57c
 
 ; 082C6DC08  bdChannelMember::sizeOf  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdMessaging/bdChannelMember.cpp:35)
   082C6DC08  38600058             li r3,0x58

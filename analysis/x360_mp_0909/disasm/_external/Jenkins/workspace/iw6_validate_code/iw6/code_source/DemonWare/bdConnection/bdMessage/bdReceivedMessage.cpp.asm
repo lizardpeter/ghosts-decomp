@@ -3,6 +3,50 @@
 ; 082C9FDF8  bdReceivedMessage::bdReceivedMessage  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdMessage/bdReceivedMessage.cpp:18)
   082C9FDF8  7D8802A6             mfspr r12,LR
   082C9FDFC  4BFDE731             bl 0x82c7e52c
+  082C9FE00  3BE1FF80             subi r31,r1,0x80
+  082C9FE04  9421FF80             stwu r1,-0x80(r1)
+  082C9FE08  7C7E1B78             or r30,r3,r3
+  082C9FE0C  90BF00A4             stw r5,0xa4(r31)
+  082C9FE10  7CBD2B78             or r29,r5,r5
+  082C9FE14  81640000             lwz r11,0x0(r4)
+  082C9FE18  2B0B0000             cmplwi cr6,r11,0x0
+  082C9FE1C  91630000             stw r11,0x0(r3)
+  082C9FE20  419A0028             beq cr6,0x82c9fe48
+  082C9FE24  917F0050             stw r11,0x50(r31)
+  082C9FE28  396B0004             addi r11,r11,0x4
+LAB_82c9fe2c:
+  082C9FE2C  7D2000A6             mfmsr r9
+  082C9FE30  7DA10164             mtmsrd r13,1
+  082C9FE34  7D405828             lwarx r10,0,r11
+  082C9FE38  394A0001             addi r10,r10,0x1
+  082C9FE3C  7D40592D             stwcx. r10,0,r11
+  082C9FE40  7D210164             mtmsrd r9,1
+  082C9FE44  4082FFE8             bne 0x82c9fe2c
+LAB_82c9fe48:
+  082C9FE48  817D0000             lwz r11,0x0(r29)
+  082C9FE4C  395E0004             addi r10,r30,0x4
+  082C9FE50  915F0050             stw r10,0x50(r31)
+  082C9FE54  2B0B0000             cmplwi cr6,r11,0x0
+  082C9FE58  917E0004             stw r11,0x4(r30)
+  082C9FE5C  419A0028             beq cr6,0x82c9fe84
+  082C9FE60  917F0050             stw r11,0x50(r31)
+  082C9FE64  396B0004             addi r11,r11,0x4
+LAB_82c9fe68:
+  082C9FE68  7D2000A6             mfmsr r9
+  082C9FE6C  7DA10164             mtmsrd r13,1
+  082C9FE70  7D405828             lwarx r10,0,r11
+  082C9FE74  394A0001             addi r10,r10,0x1
+  082C9FE78  7D40592D             stwcx. r10,0,r11
+  082C9FE7C  7D210164             mtmsrd r9,1
+  082C9FE80  4082FFE8             bne 0x82c9fe68
+LAB_82c9fe84:
+  082C9FE84  7C832378             or r3,r4,r4
+  082C9FE88  4BFFB339             bl 0x82c9b1c0
+  082C9FE8C  7FA3EB78             or r3,r29,r29
+  082C9FE90  4BFF8E69             bl 0x82c98cf8
+  082C9FE94  7FC3F378             or r3,r30,r30
+  082C9FE98  383F0080             addi r1,r31,0x80
+  082C9FE9C  4BFDE6E0             b 0x82c7e57c
 
 ; 082C9FED0  bdReceivedMessage::~bdReceivedMessage  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdConnection/bdMessage/bdReceivedMessage.cpp:22)
   082C9FED0  7D8802A6             mfspr r12,LR

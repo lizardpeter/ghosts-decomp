@@ -43,11 +43,55 @@ undefined8 db_inflateEnd(int param_1)
 
 // 082985988  db_inflateInit2_  (db_zlib/db_inflate.c:91)
 
-void db_inflateInit2_(void)
+undefined8 db_inflateInit2_(undefined8 param_1,uint param_2,ulonglong param_3,int param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  int iVar2;
+  int iVar3;
+  undefined8 uVar1;
+  
+  iVar2 = FUN_82a8cfdc();
+  if ((((param_3 & 0xffffffff) == 0) || (*(char *)param_3 != '1')) || (param_4 != 0x30)) {
+    return 0xfffffffffffffffa;
+  }
+  if (iVar2 == 0) {
+LAB_82985aa8:
+    uVar1 = 0xfffffffffffffffe;
+  }
+  else {
+    *(undefined4 *)(iVar2 + 0x18) = 0;
+    if (*(int *)(iVar2 + 0x20) == 0) {
+      *(undefined4 *)(iVar2 + 0x28) = 0;
+      *(code **)(iVar2 + 0x20) = db_zcalloc;
+    }
+    if (*(int *)(iVar2 + 0x24) == 0) {
+      *(code **)(iVar2 + 0x24) = db_zcfree;
+    }
+    iVar3 = (**(code **)(iVar2 + 0x20))(*(undefined4 *)(iVar2 + 0x28),1,0x14);
+    *(int *)(iVar2 + 0x1c) = iVar3;
+    if (iVar3 != 0) {
+      *(undefined4 *)(iVar3 + 0x10) = 0;
+      *(undefined4 *)(*(int *)(iVar2 + 0x1c) + 8) = 0;
+      if ((int)param_2 < 0) {
+        param_2 = -param_2;
+        *(undefined4 *)(*(int *)(iVar2 + 0x1c) + 8) = 1;
+      }
+      if (((int)param_2 < 8) || (0xf < (int)param_2)) {
+        db_inflateEnd(iVar2);
+        goto LAB_82985aa8;
+      }
+      *(uint *)(*(int *)(iVar2 + 0x1c) + 0xc) = param_2;
+      iVar3 = db_inflate_blocks_new(iVar2,0,1 << (param_2 & 0x3f));
+      *(int *)(*(int *)(iVar2 + 0x1c) + 0x10) = iVar3;
+      if (iVar3 != 0) {
+        db_inflateReset(iVar2);
+        return 0;
+      }
+      db_inflateEnd();
+    }
+    uVar1 = 0xfffffffffffffffc;
+  }
+  return uVar1;
 }
 
 

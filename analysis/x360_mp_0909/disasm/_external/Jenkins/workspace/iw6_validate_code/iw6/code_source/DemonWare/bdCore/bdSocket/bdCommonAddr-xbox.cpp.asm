@@ -3,6 +3,50 @@
 ; 082CA7880  bdCommonAddr::bdCommonAddr  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdSocket/bdCommonAddr-xbox.cpp:39)
   082CA7880  7D8802A6             mfspr r12,LR
   082CA7884  4BFD6CA5             bl 0x82c7e528
+  082CA7888  9421FF80             stwu r1,-0x80(r1)
+  082CA788C  7C7F1B78             or r31,r3,r3
+  082CA7890  3D60822C             lis r11,-0x7dd4
+  082CA7894  3BC00000             li r30,0x0
+  082CA7898  396B0984             addi r11,r11,0x984
+  082CA789C  93C30004             stw r30,0x4(r3)
+  082CA78A0  7C9D2378             or r29,r4,r4
+  082CA78A4  917F0000             stw r11,0x0(r31)
+  082CA78A8  7CA42B78             or r4,r5,r5
+  082CA78AC  38630008             addi r3,r3,0x8
+  082CA78B0  38A00024             li r5,0x24
+  082CA78B4  7CDC3378             or r28,r6,r6
+  082CA78B8  4BFD7299             bl 0x82c7eb50
+  082CA78BC  39400006             li r10,0x6
+  082CA78C0  B39F002C             sth r28,0x2c(r31)
+  082CA78C4  7FCBF378             or r11,r30,r30
+  082CA78C8  93DF0030             stw r30,0x30(r31)
+  082CA78CC  393F0012             addi r9,r31,0x12
+  082CA78D0  9BDF0038             stb r30,0x38(r31)
+  082CA78D4  93DF0034             stw r30,0x34(r31)
+  082CA78D8  7D4903A6             mtspr CTR,r10
+LAB_82ca78dc:
+  082CA78DC  3D400100             lis r10,0x100
+  082CA78E0  811F0034             lwz r8,0x34(r31)
+  082CA78E4  7CE958AE             lbzx r7,r9,r11
+  082CA78E8  396B0001             addi r11,r11,0x1
+  082CA78EC  614A0193             ori r10,r10,0x193
+  082CA78F0  7D4851D6             mullw r10,r8,r10
+  082CA78F4  7CEA5278             xor r10,r7,r10
+  082CA78F8  915F0034             stw r10,0x34(r31)
+  082CA78FC  4200FFE0             bdnz 0x82ca78dc
+  082CA7900  817D0000             lwz r11,0x0(r29)
+  082CA7904  554A003E             rlwinm r10,r10,0x0,0x0,0x1f
+  082CA7908  816B0034             lwz r11,0x34(r11)
+  082CA790C  7F0B5040             cmplw cr6,r11,r10
+  082CA7910  409A000C             bne cr6,0x82ca791c
+  082CA7914  39600001             li r11,0x1
+  082CA7918  997F0038             stb r11,0x38(r31)
+LAB_82ca791c:
+  082CA791C  7FA3EB78             or r3,r29,r29
+  082CA7920  4BFB0E41             bl 0x82c58760
+  082CA7924  7FE3FB78             or r3,r31,r31
+  082CA7928  38210080             addi r1,r1,0x80
+  082CA792C  4BFD6C4C             b 0x82c7e578
 
 ; 082CA7818  bdCommonAddr::getHash  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdSocket/bdCommonAddr-xbox.cpp:75)
   082CA7818  80630034             lwz r3,0x34(r3)

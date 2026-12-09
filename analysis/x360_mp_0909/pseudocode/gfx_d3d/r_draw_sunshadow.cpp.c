@@ -33,7 +33,6 @@ void R_DrawSunShadowMapCallback(undefined8 param_1,undefined8 param_2)
   if (iVar5 == DAT_84af7688) {
     R_GPU_BeginTimer(uVar8 + 2);
     if (iVar5 != DAT_84af7688) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82246940,0x5a,0,0xffffffff82000c0c,0xffffffff82246998);
     }
     R_ClearScreen(0,iStack0000001c,0xb0,0xffffffff8225f6e0);
@@ -45,36 +44,66 @@ void R_DrawSunShadowMapCallback(undefined8 param_1,undefined8 param_2)
     R_ChangeDepthRange(iStack0000001c,0xffffffffffffffff);
   }
   iStack00000018 = (int)((ulonglong)param_2 >> 0x20);
-  if (*(int *)(&DAT_00001b14 + iStack00000018) == 0x29) {
-    *(uint *)(&DAT_00001b14 + iStack00000018) = uVar1 + 0x13;
-    R_DrawSurfs_Unsorted(param_2,(ulonglong)uVar2);
-    R_EndDrawList(param_2);
-    if (iVar5 == DAT_84af7688) {
-      R_GPU_BeginTimer(uVar8 + 2);
-      if (*(int *)(DAT_84a7d528 + 0x10) == 1) {
-        puVar7 = &local_70;
-        local_70 = 0;
-        local_6c = 0;
-        local_68 = uVar3;
-        local_64 = uVar3;
-      }
-      R_ResolveShadowmap(iStack0000001c,puVar7,0,(longlong)(int)uVar3 * (longlong)(int)uVar1);
-      R_GPU_EndTimer();
-    }
-    R_HW_DisableScissor(iStack0000001c);
-    return;
+  if (*(int *)(&DAT_00001b14 + iStack00000018) != 0x29) {
+    MyAssertHandler(0xffffffff82245158,0x597,0,0xffffffff82000c0c,0xffffffff8224543c);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff82245158,0x597,0,0xffffffff82000c0c,0xffffffff8224543c);
+  *(uint *)(&DAT_00001b14 + iStack00000018) = uVar1 + 0x13;
+  R_DrawSurfs_Unsorted(param_2,(ulonglong)uVar2);
+  R_EndDrawList(param_2);
+  if (iVar5 == DAT_84af7688) {
+    R_GPU_BeginTimer(uVar8 + 2);
+    if (*(int *)(DAT_84a7d528 + 0x10) == 1) {
+      puVar7 = &local_70;
+      local_70 = 0;
+      local_6c = 0;
+      local_68 = uVar3;
+      local_64 = uVar3;
+    }
+    R_ResolveShadowmap(iStack0000001c,puVar7,0,(longlong)(int)uVar3 * (longlong)(int)uVar1);
+    R_GPU_EndTimer();
+  }
+  R_HW_DisableScissor(iStack0000001c);
+  return;
 }
 
 
 // 082A74C98  R_DrawSunShadowMap  (gfx_d3d/r_draw_sunshadow.cpp:232)
 
-void R_DrawSunShadowMap(void)
+void R_DrawSunShadowMap(undefined8 param_1,undefined4 param_2,longlong param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  undefined4 uVar1;
+  undefined4 uVar2;
+  int iVar3;
+  longlong lVar4;
+  undefined4 local_1b90;
+  int local_1b8c;
+  undefined4 local_1b88;
+  undefined4 local_1b84;
+  undefined4 local_1b80;
+  uint local_1b7c;
+  undefined1 auStack_1b70 [6804];
+  undefined1 local_dc;
+  undefined4 local_50;
+  
+  iVar3 = FUN_82c7e520();
+  Sys_ProfBeginNamedEvent(0xffffffffffffffff,0xffffffff822469ac);
+  R_InitCmdBufSourceState(auStack_1b70,iVar3 + 0x350,0);
+  local_dc = 2;
+  uVar1 = *(undefined4 *)(iVar3 + 0xcbc);
+  uVar2 = *(undefined4 *)(iVar3 + 0xcb4);
+  R_SetRenderTargetSize(auStack_1b70,uVar1);
+  R_SetViewportValues(auStack_1b70,0,0,uVar2,uVar2);
+  local_1b7c = *(uint *)(iVar3 + 0xc84);
+  local_1b90 = (undefined4)param_3;
+  lVar4 = param_3 * 0x160 + (ulonglong)local_1b7c;
+  local_1b8c = (int)lVar4 + 0x2740;
+  local_50 = 6;
+  local_1b88 = param_2;
+  local_1b84 = uVar2;
+  local_1b80 = uVar1;
+  R_DrawCall(0xffffffff82a74ae8,&local_1b90,auStack_1b70,iVar3 + 0x180,lVar4 + 0x2750,param_4);
+  Sys_ProfEndNamedEvent();
+  return;
 }
 

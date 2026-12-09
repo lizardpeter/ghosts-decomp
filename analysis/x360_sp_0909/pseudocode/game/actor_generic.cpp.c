@@ -11,21 +11,53 @@ void Actor_Generic_Finish(void)
 
 // 08252C248  Actor_Generic_Suspend  (game/actor_generic.cpp:22)
 
-void Actor_Generic_Suspend(void)
+void Actor_Generic_Suspend(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  int iVar1;
+  int iVar2;
+  
+  iVar2 = FUN_82a8cfd4();
+  if (5 < *(uint *)(iVar2 + 0xf70)) {
+    MyAssertHandler(0xffffffff8206a668,0x19,0,0xffffffff82065ab0,*(uint *)(iVar2 + 0xf70),6);
+  }
+  iVar1 = *(int *)((*(int *)(iVar2 + 0xf70) + 0x3d0) * 4 + iVar2);
+  if ((iVar1 < 1) || (0xb < iVar1)) {
+    MyAssertHandler(0xffffffff8206a668,0x1a,0,0xffffffff82065a38,0xffffffff8206a608);
+  }
+  if (*(int *)((&PTR_DAT_82b0b06c)[*(int *)(iVar2 + 0xf34)] +
+              *(int *)((*(int *)(iVar2 + 0xf70) + 0x3d0) * 4 + iVar2) * 0x1c + 4) == 0) {
+    MyAssertHandler(0xffffffff8206a668,0x1b,0,0xffffffff82065a38,0xffffffff8206a5c0);
+  }
+  (**(code **)((&PTR_DAT_82b0b06c)[*(int *)(iVar2 + 0xf34)] +
+              *(int *)((*(int *)(iVar2 + 0xf70) + 0x3d0) * 4 + iVar2) * 0x1c + 4))(iVar2,param_2);
+  return;
 }
 
 
 // 08252C368  Actor_Generic_Resume  (game/actor_generic.cpp:39)
 
-void Actor_Generic_Resume(void)
+void Actor_Generic_Resume(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  int iVar1;
+  int iVar2;
+  
+  iVar2 = FUN_82a8cfd4();
+  if (4 < *(uint *)(iVar2 + 0xf70)) {
+    MyAssertHandler(0xffffffff8206a668,0x2a,0,0xffffffff8206a708,*(uint *)(iVar2 + 0xf70),5);
+  }
+  iVar1 = *(int *)((*(int *)(iVar2 + 0xf70) + 0x3d0) * 4 + iVar2);
+  if ((iVar1 < 1) || (0xb < iVar1)) {
+    MyAssertHandler(0xffffffff8206a668,0x2b,0,0xffffffff82065a38,0xffffffff8206a608);
+  }
+  if (*(int *)((&PTR_DAT_82b0b06c)[*(int *)(iVar2 + 0xf34)] +
+              *(int *)((*(int *)(iVar2 + 0xf70) + 0x3d0) * 4 + iVar2) * 0x1c) == 0) {
+    MyAssertHandler(0xffffffff8206a668,0x2c,0,0xffffffff82065a38,0xffffffff8206a6c0);
+  }
+  (**(code **)((&PTR_DAT_82b0b06c)[*(int *)(iVar2 + 0xf34)] +
+              *(int *)((*(int *)(iVar2 + 0xf70) + 0x3d0) * 4 + iVar2) * 0x1c))(iVar2,param_2);
+  return;
 }
 
 

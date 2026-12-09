@@ -5,8 +5,52 @@
 void DynEnt_WriteSaveGame(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  ulonglong uVar1;
+  int *piVar2;
+  undefined4 *puVar3;
+  ulonglong uVar4;
+  ushort *puVar5;
+  ulonglong uVar6;
+  char local_40;
+  char local_3f [63];
+  
+  uVar1 = FUN_82a8cfd0();
+  if ((uVar1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82006140,0x1c,0,0xffffffff82000bdc,0xffffffff82001174);
+  }
+  uVar4 = 0;
+  puVar5 = &DAT_83b58344;
+  puVar3 = &DAT_83b58350;
+  do {
+    MemFile_WriteData(uVar1,2,puVar5);
+    if ((ulonglong)*puVar5 != 0) {
+      MemFile_WriteData(uVar1,(ulonglong)*puVar5 << 5,*puVar3);
+      uVar6 = 0;
+      if (*puVar5 != 0) {
+        do {
+          piVar2 = (int *)DynEnt_GetClientEntity(uVar6,uVar4);
+          local_40 = '\x01' - (*piVar2 == 0);
+          MemFile_WriteData(uVar1,1,&local_40);
+          if (local_40 != '\0') {
+            Phys_ObjSave(*piVar2,uVar1);
+          }
+          local_3f[0] = '\x01' - (piVar2[3] == 0);
+          MemFile_WriteData(uVar1,1,local_3f);
+          if (local_3f[0] != '\0') {
+            Hinge_Save(piVar2[3],uVar1);
+          }
+          MemFile_WriteData(uVar1,2,piVar2 + 1);
+          MemFile_WriteData(uVar1,2,(int)piVar2 + 6);
+          MemFile_WriteData(uVar1,2,piVar2 + 2);
+          uVar6 = uVar6 + 1;
+        } while ((uVar6 & 0xffffffff) < (ulonglong)*puVar5);
+      }
+    }
+    uVar4 = uVar4 + 1;
+    puVar3 = puVar3 + 1;
+    puVar5 = puVar5 + 1;
+  } while ((uVar4 & 0xffffffff) < 2);
+  return;
 }
 
 
@@ -16,7 +60,6 @@ undefined2 DynEnt_GetEntityCount(uint param_1)
 
 {
   if (1 < param_1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82006040,0x30,0,0xffffffff8200609c,param_1,2);
   }
   return (&DAT_83b58344)[param_1];
@@ -25,11 +68,23 @@ undefined2 DynEnt_GetEntityCount(uint param_1)
 
 // 0822B2DC8  DynEnt_GetEntityDef  (DynEntity/dynentity_load_obj.h:69)
 
-void DynEnt_GetEntityDef(void)
+longlong DynEnt_GetEntityDef(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  ulonglong uVar1;
+  undefined8 uVar2;
+  
+  uVar1 = FUN_82a8cfd8();
+  if (1 < (param_2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff82006040,0x30,0,0xffffffff8200609c,param_2,2);
+  }
+  if ((ulonglong)*(ushort *)((int)&DAT_83b58344 + (int)((param_2 & 0xffffffff) << 1)) <=
+      (uVar1 & 0xffffffff)) {
+    uVar2 = DynEnt_GetEntityCount(param_2);
+    MyAssertHandler(0xffffffff82006040,0x46,0,0xffffffff820060d8,uVar1,uVar2);
+  }
+  return (ulonglong)*(uint *)((int)&DAT_83b58348 + (int)((param_2 & 0xffffffff) << 2)) + uVar1 * 100
+  ;
 }
 
 
@@ -54,7 +109,6 @@ void DynEnt_ReadSaveGame(void)
   
   uVar1 = FUN_82a8cfa4();
   if ((uVar1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82006140,0x53,0,0xffffffff82000bdc,0xffffffff82001174);
   }
   puVar6 = &DAT_83b58344;
@@ -70,11 +124,9 @@ void DynEnt_ReadSaveGame(void)
           puVar2 = (undefined4 *)DynEnt_GetClientEntity(uVar8,uVar7);
           iVar3 = DynEnt_GetEntityDef(uVar8,uVar7);
           if ((puVar2[4] != 0) && (*(int *)(iVar3 + 0x20) == 0)) {
-                    /* WARNING: Subroutine does not return */
             MyAssertHandler(0xffffffff82006140,0x66,0,0xffffffff82000bdc,0xffffffff8200619c);
           }
           if (((*(ushort *)(puVar2 + 1) & 4) != 0) && ((*(ushort *)(puVar2 + 1) & 2) == 0)) {
-                    /* WARNING: Subroutine does not return */
             MyAssertHandler(0xffffffff82006140,0x68,0,0xffffffff82000bdc,0xffffffff820061bc);
           }
           MemFile_ReadData(uVar1,1,&local_b0);
@@ -107,7 +159,6 @@ void DynEnt_ReadSaveGame(void)
           MemFile_ReadData(uVar1,2,(int)puVar2 + 6);
           MemFile_ReadData(uVar1,2,puVar2 + 2);
           if (puVar2[4] != *(int *)(iVar3 + 0x20)) {
-                    /* WARNING: Subroutine does not return */
             MyAssertHandler(0xffffffff82006140,0x89,0,0xffffffff82000fd4,0xffffffff82006248,
                             0xffffffff820061e8);
           }
@@ -122,20 +173,29 @@ void DynEnt_ReadSaveGame(void)
     uVar7 = uVar7 + 1;
     puVar5 = puVar5 + 1;
     puVar6 = puVar6 + 1;
-    if (1 < (uVar7 & 0xffffffff)) {
-      FUN_82a8cff4();
-      return;
-    }
-  } while( true );
+  } while ((uVar7 & 0xffffffff) < 2);
+  return;
 }
 
 
 // 0822B2E70  DynEnt_GetClientEntity  (DynEntity/dynentity_load_obj.h:96)
 
-void DynEnt_GetClientEntity(void)
+longlong DynEnt_GetClientEntity(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  ulonglong uVar1;
+  undefined8 uVar2;
+  
+  uVar1 = FUN_82a8cfd8();
+  if (1 < (param_2 & 0xffffffff)) {
+    MyAssertHandler(0xffffffff82006040,0x30,0,0xffffffff8200609c,param_2,2);
+  }
+  if ((ulonglong)*(ushort *)((int)&DAT_83b58344 + (int)((param_2 & 0xffffffff) << 1)) <=
+      (uVar1 & 0xffffffff)) {
+    uVar2 = DynEnt_GetEntityCount(param_2);
+    MyAssertHandler(0xffffffff82006040,0x61,0,0xffffffff820060d8,uVar1,uVar2);
+  }
+  return (ulonglong)*(uint *)((int)&DAT_83b58358 + (int)((param_2 & 0xffffffff) << 2)) +
+         (uVar1 + (uVar1 & 0x7fffffff) * 2 & 0x1fffffff) * 8;
 }
 

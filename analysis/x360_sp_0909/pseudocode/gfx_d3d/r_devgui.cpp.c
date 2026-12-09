@@ -8,3 +8,15 @@ void TRACK_r_devgui(void)
   return;
 }
 
+
+// 0828C9050  R_CreateDevGui  (gfx_d3d/r_devgui.cpp:16)
+
+void R_CreateDevGui(void)
+
+{
+  Cbuf_InsertText(0,0xffffffff821e2e68);
+  Cbuf_InsertText(0,0xffffffff821e2e50);
+  RB_ProfileDevGui();
+  return;
+}
+

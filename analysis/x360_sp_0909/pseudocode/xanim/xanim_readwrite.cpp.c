@@ -73,12 +73,10 @@ void XAnimLoadAnimTree(undefined8 param_1,ulonglong param_2)
   
   piVar1 = (int *)FUN_82a8cfcc();
   if (piVar1 == (int *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821a6700,0x33,0,0xffffffff82000bdc,0xffffffff8201ff60);
   }
   if (*piVar1 != 0) {
     if (*(short *)(*piVar1 + 0x10) != 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff821a6700,0x38,0,0xffffffff82000bdc,0xffffffff821a4344);
     }
     MemFile_ReadData(param_2,2,&local_50);
@@ -93,11 +91,9 @@ void XAnimLoadAnimTree(undefined8 param_1,ulonglong param_2)
       uVar3 = Scr_ReadString(param_2);
       puVar2[2] = uVar3;
       if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff821a66a8,0xf6,0,0xffffffff82000bdc,0xffffffff82001174);
       }
       if (*(int *)((int)param_2 + 0x20) == 0) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff821a66a8,0xf7,0,0xffffffff82000bdc,0xffffffff8200115c);
       }
       (**(code **)((int)param_2 + 0x20))(param_2,0x20,puVar2 + 0x10);
@@ -120,33 +116,28 @@ void XAnimSaveAnimTree_r(undefined8 param_1,undefined8 param_2,undefined8 param_
   
   uVar2 = FUN_82a8cfcc();
   if ((uVar2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821a6700,0x49,0,0xffffffff82000bdc,0xffffffff82023d80);
   }
   iVar3 = GetAnimInfo(param_3);
-  if (iVar3 != 0) {
-    if (*(char *)(iVar3 + 0x14) == '\0') {
-                    /* WARNING: Subroutine does not return */
-      MyAssertHandler(0xffffffff821a6700,0x4e,0,0xffffffff82000bdc,0xffffffff821a3e60);
-    }
-    local_50[0] = *(undefined2 *)(iVar3 + 0x10);
-    MemFile_WriteData(param_2,2,local_50);
-    XAnimSaveAnimInfo(iVar3,param_2);
-    sVar1 = *(short *)(iVar3 + 0xc);
-    while( true ) {
-      if (sVar1 == 0) {
-        return;
-      }
-      iVar3 = GetAnimInfo(sVar1);
-      if (iVar3 == 0) break;
-      XAnimSaveAnimTree_r(uVar2,param_2,sVar1);
-      sVar1 = *(short *)(iVar3 + 10);
-    }
-                    /* WARNING: Subroutine does not return */
-    MyAssertHandler(0xffffffff821a6700,0x57,0,0xffffffff82000bdc,0xffffffff82030c7c);
+  if (iVar3 == 0) {
+    MyAssertHandler(0xffffffff821a6700,0x4c,0,0xffffffff82000bdc,0xffffffff82030c7c);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff821a6700,0x4c,0,0xffffffff82000bdc,0xffffffff82030c7c);
+  if (*(char *)(iVar3 + 0x14) == '\0') {
+    MyAssertHandler(0xffffffff821a6700,0x4e,0,0xffffffff82000bdc,0xffffffff821a3e60);
+  }
+  local_50[0] = *(undefined2 *)(iVar3 + 0x10);
+  MemFile_WriteData(param_2,2,local_50);
+  XAnimSaveAnimInfo(iVar3,param_2);
+  sVar1 = *(short *)(iVar3 + 0xc);
+  while (sVar1 != 0) {
+    iVar3 = GetAnimInfo(sVar1);
+    if (iVar3 == 0) {
+      MyAssertHandler(0xffffffff821a6700,0x57,0,0xffffffff82000bdc,0xffffffff82030c7c);
+    }
+    XAnimSaveAnimTree_r(uVar2,param_2,sVar1);
+    sVar1 = *(short *)(iVar3 + 10);
+  }
+  return;
 }
 
 
@@ -159,7 +150,6 @@ void XAnimSaveAnimTree(int *param_1,undefined8 param_2)
   undefined2 local_20 [4];
   
   if (param_1 == (int *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821a6700,0x61,0,0xffffffff82000bdc,0xffffffff8201ff60);
   }
   iVar1 = *param_1;
@@ -176,20 +166,57 @@ void XAnimSaveAnimTree(int *param_1,undefined8 param_2)
 
 // 0827CBC78  XAnimReadSimpleAnimTree  (xanim/xanim_readwrite.cpp:109)
 
-void XAnimReadSimpleAnimTree(void)
+void XAnimReadSimpleAnimTree(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  ulonglong uVar1;
+  undefined8 uVar2;
+  
+  uVar1 = FUN_82a8cfd8();
+  if ((uVar1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821a6700,0x71,0,0xffffffff82000bdc,0xffffffff8201ff60);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821a6700,0x72,0,0xffffffff82000bdc,0xffffffff82001174);
+  }
+  MemFile_ReadCString(param_2);
+  uVar2 = XAnimCreateSimpleTree();
+  DObjSetTree(uVar1,uVar2);
+  return;
 }
 
 
 // 0827CBD08  XAnimWriteSimpleAnimTree  (xanim/xanim_readwrite.cpp:125)
 
-void XAnimWriteSimpleAnimTree(void)
+void XAnimWriteSimpleAnimTree(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  int *piVar1;
+  
+  piVar1 = (int *)FUN_82a8cfd8();
+  if (piVar1 == (int *)0x0) {
+    MyAssertHandler(0xffffffff821a6700,0x81,0,0xffffffff82000bdc,0xffffffff8201ff60);
+  }
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821a6700,0x82,0,0xffffffff82000bdc,0xffffffff82001174);
+  }
+  piVar1 = (int *)*piVar1;
+  if (piVar1 == (int *)0x0) {
+    MyAssertHandler(0xffffffff821a6700,0x85,0,0xffffffff82000bdc,0xffffffff82023d80);
+  }
+  if (*piVar1 == 0) {
+    MyAssertHandler(0xffffffff821a6700,0x87,0,0xffffffff82000bdc,0xffffffff82023d74);
+  }
+  if (*(int *)*piVar1 != 2) {
+    MyAssertHandler(0xffffffff821a6700,0x88,0,0xffffffff82000bdc,0xffffffff821a6780);
+  }
+  if (*(short *)(*piVar1 + 0xc) != 1) {
+    MyAssertHandler(0xffffffff821a6700,0x89,0,0xffffffff82000bdc,0xffffffff821a3cc4);
+  }
+  if (*(short *)(*piVar1 + 0x14) != 0) {
+    MyAssertHandler(0xffffffff821a6700,0x8a,0,0xffffffff82000bdc,0xffffffff821a6758);
+  }
+  MemFile_WriteCString(param_2,**(undefined4 **)(*piVar1 + 0x18));
+  return;
 }
 

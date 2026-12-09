@@ -122,6 +122,42 @@ LAB_82afae68:
   082AFAE9C  7CBA2B78             or r26,r5,r5
   082AFAEA0  7CD93378             or r25,r6,r6
   082AFAEA4  4BC94A9D             bl 0x8278f940
+  082AFAEA8  38A00000             li r5,0x0
+  082AFAEAC  389E0350             addi r4,r30,0x350
+  082AFAEB0  38610060             addi r3,r1,0x60
+  082AFAEB4  4BFD0255             bl 0x82acb108
+  082AFAEB8  39400002             li r10,0x2
+  082AFAEBC  1D7A01D0             mulli r11,r26,0x1d0
+  082AFAEC0  99411AF4             stb r10,0x1af4(r1)
+  082AFAEC4  38610060             addi r3,r1,0x60
+  082AFAEC8  839E0C84             lwz r28,0xc84(r30)
+  082AFAECC  7FEBE214             add r31,r11,r28
+  082AFAED0  3BBF2B00             addi r29,r31,0x2b00
+  082AFAED4  809F2CB8             lwz r4,0x2cb8(r31)
+  082AFAED8  4BFCBE51             bl 0x82ac6d28
+  082AFAEDC  38A00000             li r5,0x0
+  082AFAEE0  80FF2B5C             lwz r7,0x2b5c(r31)
+  082AFAEE4  38800000             li r4,0x0
+  082AFAEE8  80DF2B58             lwz r6,0x2b58(r31)
+  082AFAEEC  38610060             addi r3,r1,0x60
+  082AFAEF0  4BFCBC79             bl 0x82ac6b68
+  082AFAEF4  39200007             li r9,0x7
+  082AFAEF8  93410050             stw r26,0x50(r1)
+  082AFAEFC  3C6082B0             lis r3,-0x7d50
+  082AFAF00  93A10054             stw r29,0x54(r1)
+  082AFAF04  7F28CB78             or r8,r25,r25
+  082AFAF08  93610058             stw r27,0x58(r1)
+  082AFAF0C  38FD0060             addi r7,r29,0x60
+  082AFAF10  9381005C             stw r28,0x5c(r1)
+  082AFAF14  38DE0180             addi r6,r30,0x180
+  082AFAF18  91211B80             stw r9,0x1b80(r1)
+  082AFAF1C  38A10060             addi r5,r1,0x60
+  082AFAF20  38810050             addi r4,r1,0x50
+  082AFAF24  3863ACE0             subi r3,r3,0x5320
+  082AFAF28  4BFCECB9             bl 0x82ac9be0
+  082AFAF2C  4BC94A1D             bl 0x8278f948
+  082AFAF30  38211BD0             addi r1,r1,0x1bd0
+  082AFAF34  48183638             b 0x82c7e56c
 
 ; 082AFAF38  RB_SpotShadowMap  (gfx_d3d/rb_spotshadow.cpp:476)
   082AFAF38  7D8802A6             mfspr r12,LR
@@ -150,6 +186,43 @@ LAB_82afae68:
 ; 082AFAF90  RB_SpotShadowMaps  (gfx_d3d/rb_spotshadow.cpp:652)
   082AFAF90  7D8802A6             mfspr r12,LR
   082AFAF94  48183595             bl 0x82c7e528
+  082AFAF98  9421FF70             stwu r1,-0x90(r1)
+  082AFAF9C  7C7D1B78             or r29,r3,r3
+  082AFAFA0  7C9C2378             or r28,r4,r4
+  082AFAFA4  2B030000             cmplwi cr6,r3,0x0
+  082AFAFA8  409A0028             bne cr6,0x82afafd0
+  082AFAFAC  3D608201             lis r11,-0x7dff
+  082AFAFB0  3D408200             lis r10,-0x7e00
+  082AFAFB4  3D208227             lis r9,-0x7dd9
+  082AFAFB8  38EBAED8             subi r7,r11,0x5128
+  082AFAFBC  38CA0C0C             addi r6,r10,0xc0c
+  082AFAFC0  38698888             subi r3,r9,0x7778
+  082AFAFC4  38A00000             li r5,0x0
+  082AFAFC8  3880028F             li r4,0x28f
+  082AFAFCC  4BDF2B95             bl 0x828edb60
+LAB_82afafd0:
+  082AFAFD0  817D2AF0             lwz r11,0x2af0(r29)
+  082AFAFD4  3BE00000             li r31,0x0
+  082AFAFD8  2B0B0000             cmplwi cr6,r11,0x0
+  082AFAFDC  4099003C             ble cr6,0x82afb018
+  082AFAFE0  3BDC39B8             addi r30,r28,0x39b8
+LAB_82afafe4:
+  082AFAFE4  38810050             addi r4,r1,0x50
+  082AFAFE8  7FA3EB78             or r3,r29,r29
+  082AFAFEC  4BFEBA2D             bl 0x82ae6a18
+  082AFAFF0  38C10050             addi r6,r1,0x50
+  082AFAFF4  7FE5FB78             or r5,r31,r31
+  082AFAFF8  7FC4F378             or r4,r30,r30
+  082AFAFFC  7F83E378             or r3,r28,r28
+  082AFB000  4BFFFE79             bl 0x82afae78
+  082AFB004  817D2AF0             lwz r11,0x2af0(r29)
+  082AFB008  3BFF0001             addi r31,r31,0x1
+  082AFB00C  3BDE01F8             addi r30,r30,0x1f8
+  082AFB010  7F1F5840             cmplw cr6,r31,r11
+  082AFB014  4198FFD0             blt cr6,0x82afafe4
+LAB_82afb018:
+  082AFB018  38210090             addi r1,r1,0x90
+  082AFB01C  4818355C             b 0x82c7e578
 
 ; 082AFB020  RB_SetSpotShadowOverlayScaleAndBias  (gfx_d3d/rb_spotshadow.cpp:691)
   082AFB020  7D8802A6             mfspr r12,LR

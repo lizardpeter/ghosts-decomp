@@ -92,6 +92,11 @@ LAB_82a00ae4:
   082A00B74  38600001             li r3,0x1
   082A00B78  480C2464             b 0x82ac2fdc
 
+; 082A00B80  XNetUnregisterInAddr  (<external>/xenon/xdknov12/core/private/flash/xam/net/dll/xnetapi.cpp:157)
+  082A00B80  7C641B78             or r4,r3,r3
+  082A00B84  38600001             li r3,0x1
+  082A00B88  480C2464             b 0x82ac2fec
+
 ; 082A00B90  XNetXnAddrToMachineId  (<external>/xenon/xdknov12/core/private/flash/xam/net/dll/xnetapi.cpp:157)
   082A00B90  7C852378             or r5,r4,r4
   082A00B94  7C641B78             or r4,r3,r3
@@ -120,6 +125,35 @@ LAB_82a00ae4:
 ; 082A00BE0  XNetQosLookup  (<external>/xenon/xdknov12/core/private/flash/xam/net/dll/xnetapi.cpp:157)
   082A00BE0  7D8802A6             mfspr r12,LR
   082A00BE4  4808C3F5             bl 0x82a8cfd8
+  082A00BE8  9421FF60             stwu r1,-0xa0(r1)
+  082A00BEC  7D4B5378             or r11,r10,r10
+  082A00BF0  83E1010C             lwz r31,0x10c(r1)
+  082A00BF4  7D2A4B78             or r10,r9,r9
+  082A00BF8  83C10104             lwz r30,0x104(r1)
+  082A00BFC  7D094378             or r9,r8,r8
+  082A00C00  83A100FC             lwz r29,0xfc(r1)
+  082A00C04  7CE83B78             or r8,r7,r7
+  082A00C08  838100F4             lwz r28,0xf4(r1)
+  082A00C0C  7CC73378             or r7,r6,r6
+  082A00C10  91610054             stw r11,0x54(r1)
+  082A00C14  7CA62B78             or r6,r5,r5
+  082A00C18  93E10074             stw r31,0x74(r1)
+  082A00C1C  7C852378             or r5,r4,r4
+  082A00C20  93C1006C             stw r30,0x6c(r1)
+  082A00C24  7C641B78             or r4,r3,r3
+  082A00C28  93A10064             stw r29,0x64(r1)
+  082A00C2C  38600001             li r3,0x1
+  082A00C30  9381005C             stw r28,0x5c(r1)
+  082A00C34  480C2409             bl 0x82ac303c
+  082A00C38  382100A0             addi r1,r1,0xa0
+  082A00C3C  4808C3EC             b 0x82a8d028
+
+; 082A00C40  XNetQosServiceLookup  (<external>/xenon/xdknov12/core/private/flash/xam/net/dll/xnetapi.cpp:157)
+  082A00C40  7CA62B78             or r6,r5,r5
+  082A00C44  7C852378             or r5,r4,r4
+  082A00C48  7C641B78             or r4,r3,r3
+  082A00C4C  38600001             li r3,0x1
+  082A00C50  480C23FC             b 0x82ac304c
 
 ; 082A00C58  XNetQosRelease  (<external>/xenon/xdknov12/core/private/flash/xam/net/dll/xnetapi.cpp:157)
   082A00C58  7C641B78             or r4,r3,r3

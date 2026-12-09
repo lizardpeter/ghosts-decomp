@@ -16,8 +16,94 @@ void CG_CompassRegisterNetworkDvars(void)
 void CG_CompassRegisterDvars(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  float fVar1;
+  int iVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  double dVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  undefined8 uVar8;
+  
   FUN_82a8cfd8();
+  FUN_82a8d434();
+  DAT_82c79204 = Dvar_RegisterBool(0xffffffff82022008,1,0x40,0xffffffff82022010);
+  uVar8 = 0x47efffffe0000000;
+  uVar7 = 0;
+  DAT_82c79200 = Dvar_RegisterFloat(0x3ff0000000000000,0,0x47efffffe0000000,0xffffffff82021fe4);
+  uVar3 = 0x3f1a36e2e0000000;
+  DAT_82c791f8 = Dvar_RegisterFloat(0x3f1a36e2e0000000,0x3f1a36e2e0000000,uVar8,0xffffffff82021fd4);
+  DAT_82c791f4 = Dvar_RegisterFloat(uVar3,uVar3,uVar8,0xffffffff82021f10);
+  uVar6 = 0x3f847ae140000000;
+  DAT_82c791f0 = Dvar_RegisterFloat(0x4000000000000000,0x3f847ae140000000,0x4024000000000000,
+                                    0xffffffff82021ef4);
+  DAT_82c791ec = Dvar_RegisterBool(0xffffffff82021e24,1,4,0xffffffff82021e38);
+  DAT_82c791fc = Dvar_RegisterFloat(0x40ab580000000000,uVar3,uVar8,0xffffffff82020e9c);
+  uVar3 = 0x4032c00000000000;
+  DAT_82c791e8 = Dvar_RegisterFloat(0x4032c00000000000,uVar7,uVar8,0xffffffff82021dd8);
+  DAT_82c791e4 = Dvar_RegisterFloat(uVar3,uVar7,uVar8,0xffffffff82021dc0);
+  DAT_82c791e0 = Dvar_RegisterFloat(uVar3,uVar7,uVar8,0xffffffff82021d7c);
+  DAT_82c791dc = Dvar_RegisterFloat(uVar3,uVar7,uVar8,0xffffffff82021d68);
+  DAT_82c791d8 = Dvar_RegisterVec3(0x4087200000000000,0x40ac0c0000000000,0x4079000000000000,uVar7,
+                                   uVar8,0xffffffff82021cdc);
+  DAT_82c791d4 = Dvar_RegisterFloat(0x4042800000000000,uVar7,uVar8,0xffffffff82021c94);
+  DAT_82c791d0 = Dvar_RegisterBool(0xffffffff82021c70,1,0,0xffffffff82021c80);
+  DAT_82c791cc = Dvar_RegisterFloat(0x3feb333340000000,uVar6,0x3ff0000000000000,0xffffffff82021c18);
+  uVar4 = 0x404e000000000000;
+  uVar3 = 0x4010000000000000;
+  DAT_82c791c8 = Dvar_RegisterFloat(0x4010000000000000,uVar6,0x404e000000000000,0xffffffff82021bfc);
+  DAT_82c791c4 = Dvar_RegisterFloat(uVar3,uVar6,uVar4,0xffffffff82021b5c);
+  DAT_82c791c0 = Dvar_RegisterFloat(0x4000000000000000,0x3fb99999a0000000,uVar4,0xffffffff82021b40);
+  DAT_82c791bc = Dvar_RegisterFloat(0x3fd99999a0000000,uVar6,0x4024000000000000,0xffffffff82021a90);
+  iVar2 = R_IsHiDef();
+  if (iVar2 == 0) {
+    fVar1 = 25.0;
+  }
+  else {
+    fVar1 = 17.5;
+  }
+  dVar5 = (double)fVar1;
+  DAT_82c791b8 = Dvar_RegisterFloat(dVar5,uVar7,uVar8,0xffffffff82021a4c);
+  DAT_82c791b4 = Dvar_RegisterFloat(dVar5,uVar7,uVar8,0xffffffff82021a2c);
+  uVar4 = 0x4034000000000000;
+  DAT_82c791b0 = Dvar_RegisterFloat(0x4034000000000000,uVar7,uVar8,0xffffffff820219e0);
+  DAT_82c791ac = Dvar_RegisterFloat(uVar4,uVar7,uVar8,0xffffffff820219c4);
+  DAT_82c791a8 = Dvar_RegisterFloat(0x4000000000000000,uVar7,uVar8,0xffffffff82021958);
+  DAT_82c791a4 = Dvar_RegisterFloat(0x4014000000000000,uVar7,uVar8,0xffffffff82021938);
+  DAT_82c791a0 = Dvar_RegisterFloat(0x40a0000000000000,uVar7,uVar8,0xffffffff82021870);
+  DAT_82c7919c = Dvar_RegisterFloat(0x3ff0000000000000,uVar7,0xffffffff82021814);
+  DAT_82c79198 = Dvar_RegisterInt(0xffffffff820217c4,10,0,0x14,0,0xffffffff820217e0);
+  DAT_82c79194 = Dvar_RegisterInt(0xffffffff82021768,10000,0,0x7fffffff,0,0xffffffff82021784);
+  DAT_82c79190 = Dvar_RegisterFloat(0x4054000000000000,uVar7,uVar8,0xffffffff820216f8);
+  uVar3 = 0x3ee4f8b580000000;
+  DAT_82c7918c = Dvar_RegisterFloat(0x3fd3333340000000,0x3ee4f8b580000000,uVar8,0xffffffff820216d8);
+  DAT_82c79188 = Dvar_RegisterFloat(0x4032000000000000,uVar3,uVar8,0xffffffff82021680);
+  DAT_82c79184 = Dvar_RegisterBool(0xffffffff82021600,1,0,0xffffffff82021620);
+  uVar3 = 0x4030000000000000;
+  DAT_82c79180 = Dvar_RegisterFloat(0x4030000000000000,uVar7,uVar8,0xffffffff820215b8);
+  DAT_82c7917c = Dvar_RegisterFloat(uVar3,uVar7,uVar8,0xffffffff8202159c);
+  DAT_82c79178 = Dvar_RegisterFloat(0x4020000000000000,uVar6,uVar8,0xffffffff8202150c);
+  DAT_82c79174 = Dvar_RegisterFloat(0x4000000000000000,uVar6,uVar8,0xffffffff82021488);
+  DAT_82c79170 = Dvar_RegisterFloat(0x4024000000000000,uVar6,uVar8,0xffffffff8202146c);
+  DAT_82c7916c = Dvar_RegisterFloat(0xc051800000000000,0xc7efffffe0000000,uVar7,0xffffffff82021390);
+  DAT_82c79168 = Dvar_RegisterFloat(0x4051800000000000,uVar7,uVar8,0xffffffff82021370);
+  DAT_82c79164 = Dvar_RegisterFloat(0x407f400000000000,uVar7,uVar8,0xffffffff820212b0);
+  DAT_82c79160 = Dvar_RegisterFloat(0x4059000000000000,uVar7,uVar8,0xffffffff8202122c);
+  DAT_82c7915c = Dvar_RegisterFloat(0x4061800000000000,uVar7,uVar8,0xffffffff820211b0);
+  DAT_82c79158 = Dvar_RegisterBool(0xffffffff82021194,0,4,0xffffffff82021148);
+  DAT_82c79154 = Dvar_RegisterBool(0xffffffff820210e8,0,0x44,0xffffffff82021100);
+  DAT_82c79150 = Dvar_RegisterBool(0xffffffff8202108c,0,0x44,0xffffffff820210ac);
+  DAT_82c7914c = Dvar_RegisterBool(0xffffffff82021064,0,0,0xffffffff82021074);
+  DAT_82c79148 = Dvar_RegisterFloat(0x3fc3333340000000,uVar6,0x4024000000000000,0xffffffff82021044);
+  uVar3 = 0x402e000000000000;
+  DAT_82c79144 = Dvar_RegisterFloat(0x402e000000000000,uVar7,uVar8,0xffffffff82020f94);
+  DAT_82c79140 = Dvar_RegisterFloat(uVar3,uVar7,uVar8,0xffffffff82020f7c);
+  DAT_82c7913c = Dvar_RegisterFloat(uVar4,uVar7,uVar8,0xffffffff82020f34);
+  DAT_82c79138 = Dvar_RegisterFloat(uVar4,uVar7,uVar8,0xffffffff82020f1c);
+  DAT_82c79134 = Dvar_RegisterFloat(0x4000000000000000,uVar7,uVar8,0xffffffff82020eb0);
+  CG_MotionTrackerRegisterDvars();
+  FUN_82a8d480();
+  return;
 }
 
 
@@ -71,15 +157,12 @@ void CG_ApplySplitScreenCompassScale
   
   iVar2 = FUN_82a8cfc8();
   if ((param_4 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82022040,0x119,0,0xffffffff82000bdc,0xffffffff8200b8b0);
   }
   if ((param_5 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82022040,0x11a,0,0xffffffff82000bdc,0xffffffff8202061c);
   }
   if (DAT_82c7d728 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82022040,0x11b,0,0xffffffff82000bdc,0xffffffff82022020);
   }
   if ((iVar2 == 0) && (cVar3 = CL_IsRenderingSplitScreen(), cVar3 != '\0')) {
@@ -109,104 +192,103 @@ CG_WorldPosToCompass
   float fVar2;
   float fVar3;
   float fVar4;
-  float fVar5;
-  int iVar6;
-  float fVar7;
-  int iVar9;
-  undefined8 uVar8;
-  float *pfVar10;
+  int iVar5;
+  float fVar6;
+  int iVar8;
+  undefined8 uVar7;
+  float *pfVar9;
+  double dVar10;
+  double dVar11;
+  double dVar12;
   
-  iVar9 = FUN_82a8cfc0();
+  iVar8 = FUN_82a8cfc0();
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82022040,0x137,0,0xffffffff82000bdc,0xffffffff82002684);
   }
   if ((param_3 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82022040,0x138,0,0xffffffff82000bdc,0xffffffff8202225c);
   }
   if ((param_5 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82022040,0x139,0,0xffffffff82000bdc,0xffffffff8202224c);
   }
   if ((param_6 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82022040,0x13a,0,0xffffffff82000bdc,0xffffffff820025e4);
   }
-  iVar6 = (int)param_3;
-  pfVar10 = (float *)param_6;
-  if (iVar9 == 0) {
+  dVar11 = 0.0;
+  dVar12 = 0.5;
+  iVar5 = (int)param_3;
+  pfVar9 = (float *)param_6;
+  if (iVar8 == 0) {
     if ((param_4 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82022040,0x13e,0,0xffffffff82000bdc,0xffffffff82022244);
     }
-    if ((double)*(float *)(DAT_82c791fc + 0x10) < 0.0) {
-                    /* WARNING: Subroutine does not return */
+    if ((double)*(float *)(DAT_82c791fc + 0x10) < dVar11) {
       MyAssertHandler(0xffffffff82022040,0x140,0,0xffffffff820221ec,0xffffffff82022218,
                       (double)*(float *)(DAT_82c791fc + 0x10));
     }
-    fVar1 = *(float *)(iVar6 + 0xc);
-    fVar5 = fVar1 / *(float *)(DAT_82c791fc + 0x10);
+    dVar10 = (double)*(float *)(iVar5 + 0xc);
+    fVar1 = (float)(dVar10 / (double)*(float *)(DAT_82c791fc + 0x10));
     fVar2 = ((float *)param_4)[1];
     fVar3 = *(float *)param_4;
-    fVar4 = (pfVar10[1] - ((float *)param_5)[1]) * fVar5;
-    fVar5 = (*pfVar10 - *(float *)param_5) * fVar5;
-    fVar7 = fVar2 * fVar5 - fVar3 * fVar4;
-    fVar2 = -(fVar3 * fVar5 - -(fVar2 * fVar4));
+    fVar4 = (pfVar9[1] - ((float *)param_5)[1]) * fVar1;
+    fVar1 = (*pfVar9 - *(float *)param_5) * fVar1;
+    fVar6 = fVar2 * fVar1 - fVar3 * fVar4;
+    fVar1 = -(fVar3 * fVar1 - -(fVar2 * fVar4));
   }
   else {
-    if (iVar9 != 1) {
-                    /* WARNING: Subroutine does not return */
+    if (iVar8 != 1) {
       MyAssertHandler(0xffffffff82022040,0x14c,0,0xffffffff82000bdc,0xffffffff82022198);
     }
-    iVar9 = (int)param_2;
-    fVar1 = *(float *)(iVar6 + 0xc);
-    fVar2 = pfVar10[1] - *(float *)(iVar9 + 0x2d480);
-    fVar3 = *pfVar10 - *(float *)(iVar9 + 0x2d47c);
-    fVar7 = *(float *)(iVar6 + 8) *
-            ((*(float *)(iVar9 + 0x2d474) * fVar3 - *(float *)(iVar9 + 0x2d470) * fVar2) /
-             *(float *)(iVar9 + 0x2d484) - 0.5);
-    fVar2 = fVar1 * (-(*(float *)(iVar9 + 0x2d470) * fVar3 - -(*(float *)(iVar9 + 0x2d474) * fVar2))
-                     / *(float *)(iVar9 + 0x2d488) - 0.5);
+    iVar8 = (int)param_2;
+    dVar10 = (double)*(float *)(iVar5 + 0xc);
+    fVar1 = pfVar9[1] - *(float *)(iVar8 + 0x2d480);
+    fVar2 = *pfVar9 - *(float *)(iVar8 + 0x2d47c);
+    fVar6 = *(float *)(iVar5 + 8) *
+            (float)((double)((*(float *)(iVar8 + 0x2d474) * fVar2 -
+                             *(float *)(iVar8 + 0x2d470) * fVar1) / *(float *)(iVar8 + 0x2d484)) -
+                   dVar12);
+    fVar1 = (float)(dVar10 * (double)(float)((double)(-(*(float *)(iVar8 + 0x2d470) * fVar2 -
+                                                       -(*(float *)(iVar8 + 0x2d474) * fVar1)) /
+                                                     *(float *)(iVar8 + 0x2d488)) - dVar12));
   }
-  uVar8 = 0;
-  if ((((param_8 & 0xffffffff) == 0) || (*(float *)(iVar6 + 8) < 0.0)) || (fVar1 < 0.0))
-  goto LAB_8236dd80;
-  pfVar10 = (float *)param_8;
-  *pfVar10 = fVar7;
-  pfVar10[1] = fVar2;
-  fVar1 = *(float *)(iVar6 + 8) * 0.5;
-  if (fVar7 <= fVar1) {
-    if (fVar7 < *(float *)(iVar6 + 8) * -0.5) {
-      *pfVar10 = -(fVar1 / fVar7) * fVar7;
-      pfVar10[1] = -(fVar1 / fVar7) * fVar2;
+  uVar7 = 0;
+  if ((((param_8 & 0xffffffff) == 0) || ((double)*(float *)(iVar5 + 8) < dVar11)) ||
+     (dVar10 < dVar11)) goto LAB_8236dd80;
+  pfVar9 = (float *)param_8;
+  *pfVar9 = fVar6;
+  pfVar9[1] = fVar1;
+  fVar2 = (float)((double)*(float *)(iVar5 + 8) * dVar12);
+  if (fVar6 <= fVar2) {
+    if (fVar6 < (float)((double)*(float *)(iVar5 + 8) * -0.5)) {
+      *pfVar9 = -(fVar2 / fVar6) * fVar6;
+      pfVar9[1] = -(fVar2 / fVar6) * fVar1;
       goto LAB_8236dd20;
     }
   }
   else {
-    *pfVar10 = (fVar1 / fVar7) * fVar7;
-    pfVar10[1] = (fVar1 / fVar7) * fVar2;
+    *pfVar9 = (fVar2 / fVar6) * fVar6;
+    pfVar9[1] = (fVar2 / fVar6) * fVar1;
 LAB_8236dd20:
-    uVar8 = 1;
+    uVar7 = 1;
   }
-  fVar3 = *(float *)(iVar6 + 0xc) * 0.5;
-  fVar1 = pfVar10[1];
-  if (fVar1 <= fVar3) {
-    if (*(float *)(iVar6 + 0xc) * -0.5 <= fVar1) goto LAB_8236dd80;
-    *pfVar10 = *pfVar10 * -(fVar3 / fVar1);
-    pfVar10[1] = fVar1 * -(fVar3 / fVar1);
+  fVar2 = (float)((double)*(float *)(iVar5 + 0xc) * dVar12);
+  fVar3 = pfVar9[1];
+  if (fVar3 <= fVar2) {
+    if ((float)((double)*(float *)(iVar5 + 0xc) * -0.5) <= fVar3) goto LAB_8236dd80;
+    *pfVar9 = *pfVar9 * -(fVar2 / fVar3);
+    pfVar9[1] = fVar3 * -(fVar2 / fVar3);
   }
   else {
-    *pfVar10 = *pfVar10 * (fVar3 / fVar1);
-    pfVar10[1] = fVar1 * (fVar3 / fVar1);
+    *pfVar9 = *pfVar9 * (fVar2 / fVar3);
+    pfVar9[1] = fVar3 * (fVar2 / fVar3);
   }
-  uVar8 = 1;
+  uVar7 = 1;
 LAB_8236dd80:
   if ((param_7 & 0xffffffff) != 0) {
-    *(float *)param_7 = fVar7;
-    ((float *)param_7)[1] = fVar2;
+    *(float *)param_7 = fVar6;
+    ((float *)param_7)[1] = fVar1;
   }
-  return uVar8;
+  return uVar7;
 }
 
 
@@ -234,114 +316,136 @@ void CG_CompassCalcDimensions
   
   iVar6 = FUN_82a8cfc0();
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82022040,0x182,0,0xffffffff82000bdc,0xffffffff82002684);
   }
   if ((param_3 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82022040,0x183,0,0xffffffff82000bdc,0xffffffff82022114);
   }
   if ((param_4 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82022040,0x184,0,0xffffffff82000bdc,0xffffffff82020604);
   }
-  if ((param_5 & 0xffffffff) != 0) {
-    if ((param_6 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
-      MyAssertHandler(0xffffffff82022040,0x186,0,0xffffffff82000bdc,0xffffffff820182ec);
+  if ((param_5 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82022040,0x185,0,0xffffffff82000bdc,0xffffffff820182f0);
+  }
+  if ((param_6 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82022040,0x186,0,0xffffffff82000bdc,0xffffffff820182ec);
+  }
+  if ((param_7 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82022040,0x187,0,0xffffffff82000bdc,0xffffffff8200b8b0);
+  }
+  if ((param_8 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82022040,0x188,0,0xffffffff82000bdc,0xffffffff8202061c);
+  }
+  pfVar8 = (float *)param_5;
+  pfVar9 = (float *)param_6;
+  pfVar10 = (float *)param_7;
+  pfVar11 = (float *)param_8;
+  pfVar7 = (float *)param_4;
+  if (iVar6 == 0) {
+    *pfVar8 = *pfVar7;
+    *pfVar9 = pfVar7[1];
+    iVar6 = DAT_82c79200;
+    *pfVar10 = pfVar7[2] * *(float *)(DAT_82c79200 + 0x10);
+    *pfVar11 = pfVar7[3] * *(float *)(iVar6 + 0x10);
+    CG_ApplySplitScreenCompassScale(0,param_5,param_6,param_7,param_8);
+    if ((*pfVar10 <= 0.0) || (*pfVar11 <= 0.0)) {
+      Com_Error(0,0xffffffff820220e8);
     }
-    if ((param_7 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
-      MyAssertHandler(0xffffffff82022040,0x187,0,0xffffffff82000bdc,0xffffffff8200b8b0);
+  }
+  else {
+    dVar14 = 0.0;
+    if ((pfVar7[2] <= 0.0) || (pfVar7[3] <= 0.0)) {
+      Com_Error(0,0xffffffff820220e8);
     }
-    if ((param_8 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
-      MyAssertHandler(0xffffffff82022040,0x188,0,0xffffffff82000bdc,0xffffffff8202061c);
+    if ((double)pfVar7[2] == dVar14) {
+      MyAssertHandler(0xffffffff82022040,0x1a7,0,0xffffffff82000bdc,0xffffffff820220e0);
     }
-    pfVar8 = (float *)param_5;
-    pfVar9 = (float *)param_6;
-    pfVar10 = (float *)param_7;
-    pfVar11 = (float *)param_8;
-    pfVar7 = (float *)param_4;
-    if (iVar6 == 0) {
-      *pfVar8 = *pfVar7;
-      *pfVar9 = pfVar7[1];
-      iVar6 = DAT_82c79200;
-      *pfVar10 = pfVar7[2] * *(float *)(DAT_82c79200 + 0x10);
-      *pfVar11 = pfVar7[3] * *(float *)(iVar6 + 0x10);
-      CG_ApplySplitScreenCompassScale(0,param_5,param_6,param_7,param_8);
-      if ((*pfVar10 <= 0.0) || (*pfVar11 <= 0.0)) {
-        Com_Error(0,0xffffffff820220e8);
-      }
+    if ((double)pfVar7[3] == dVar14) {
+      MyAssertHandler(0xffffffff82022040,0x1a8,0,0xffffffff82000bdc,0xffffffff820220d8);
+    }
+    pfVar12 = (float *)((int)param_2 + 0x2d484);
+    if ((double)*pfVar12 == dVar14) {
+      MyAssertHandler(0xffffffff82022040,0x1a9,0,0xffffffff82000bdc,0xffffffff820220b4);
+    }
+    pfVar13 = (float *)((int)param_2 + 0x2d488);
+    if ((double)*pfVar13 == dVar14) {
+      MyAssertHandler(0xffffffff82022040,0x1aa,0,0xffffffff82000bdc,0xffffffff82022090);
+    }
+    fVar2 = pfVar7[2] / pfVar7[3];
+    fVar3 = *pfVar12 / *pfVar13;
+    fVar4 = *(float *)param_3 + *pfVar7;
+    fVar5 = ((float *)param_3)[1] + pfVar7[1];
+    if (fVar3 <= fVar2) {
+      fVar2 = (fVar3 / fVar2) * pfVar7[2];
+      *pfVar8 = -(fVar2 * 0.5 - (pfVar7[2] * 0.5 + fVar4));
+      *pfVar9 = fVar5;
+      *pfVar10 = fVar2;
+      *pfVar11 = pfVar7[3];
     }
     else {
-      dVar14 = 0.0;
-      if ((pfVar7[2] <= 0.0) || (pfVar7[3] <= 0.0)) {
-        Com_Error(0,0xffffffff820220e8);
-      }
-      if ((double)pfVar7[2] == dVar14) {
-                    /* WARNING: Subroutine does not return */
-        MyAssertHandler(0xffffffff82022040,0x1a7,0,0xffffffff82000bdc,0xffffffff820220e0);
-      }
-      if ((double)pfVar7[3] == dVar14) {
-                    /* WARNING: Subroutine does not return */
-        MyAssertHandler(0xffffffff82022040,0x1a8,0,0xffffffff82000bdc,0xffffffff820220d8);
-      }
-      pfVar12 = (float *)((int)param_2 + 0x2d484);
-      if ((double)*pfVar12 == dVar14) {
-                    /* WARNING: Subroutine does not return */
-        MyAssertHandler(0xffffffff82022040,0x1a9,0,0xffffffff82000bdc,0xffffffff820220b4);
-      }
-      pfVar13 = (float *)((int)param_2 + 0x2d488);
-      if ((double)*pfVar13 == dVar14) {
-                    /* WARNING: Subroutine does not return */
-        MyAssertHandler(0xffffffff82022040,0x1aa,0,0xffffffff82000bdc,0xffffffff82022090);
-      }
-      fVar2 = pfVar7[2] / pfVar7[3];
-      fVar3 = *pfVar12 / *pfVar13;
-      fVar4 = *(float *)param_3 + *pfVar7;
-      fVar5 = ((float *)param_3)[1] + pfVar7[1];
-      if (fVar3 <= fVar2) {
-        fVar2 = (fVar3 / fVar2) * pfVar7[2];
-        *pfVar8 = -(fVar2 * 0.5 - (pfVar7[2] * 0.5 + fVar4));
-        *pfVar9 = fVar5;
-        *pfVar10 = fVar2;
-        *pfVar11 = pfVar7[3];
-      }
-      else {
-        fVar1 = pfVar7[3];
-        *pfVar8 = fVar4;
-        fVar2 = (fVar2 / fVar3) * fVar1;
-        *pfVar9 = -(fVar2 * 0.5 - (fVar1 * 0.5 + fVar5));
-        *pfVar10 = pfVar7[2];
-        *pfVar11 = fVar2;
-      }
-      fVar2 = *(float *)(DAT_82c79134 + 0x10);
-      if (*pfVar10 * 0.25 < *(float *)(DAT_82c79134 + 0x10)) {
-        fVar2 = *pfVar10 * 0.25;
-      }
-      if (*pfVar11 * 0.25 < fVar2) {
-        fVar2 = *pfVar11 * 0.25;
-      }
-      *pfVar8 = *pfVar8 + fVar2;
-      *pfVar9 = *pfVar9 + fVar2;
-      *pfVar10 = *pfVar10 - fVar2 * 2.0;
-      *pfVar11 = *pfVar11 - fVar2 * 2.0;
+      fVar1 = pfVar7[3];
+      *pfVar8 = fVar4;
+      fVar2 = (fVar2 / fVar3) * fVar1;
+      *pfVar9 = -(fVar2 * 0.5 - (fVar1 * 0.5 + fVar5));
+      *pfVar10 = pfVar7[2];
+      *pfVar11 = fVar2;
     }
-    return;
+    fVar2 = *(float *)(DAT_82c79134 + 0x10);
+    if (*pfVar10 * 0.25 < *(float *)(DAT_82c79134 + 0x10)) {
+      fVar2 = *pfVar10 * 0.25;
+    }
+    if (*pfVar11 * 0.25 < fVar2) {
+      fVar2 = *pfVar11 * 0.25;
+    }
+    *pfVar8 = *pfVar8 + fVar2;
+    *pfVar9 = *pfVar9 + fVar2;
+    *pfVar10 = *pfVar10 - fVar2 * 2.0;
+    *pfVar11 = *pfVar11 - fVar2 * 2.0;
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff82022040,0x185,0,0xffffffff82000bdc,0xffffffff820182f0);
+  return;
 }
 
 
 // 08236DDA0  CG_FadeCompass  (cgame/cg_compass.cpp:472)
 
-void CG_FadeCompass(void)
+undefined8 CG_FadeCompass(undefined8 param_1,undefined8 param_2,int param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined8 uVar1;
+  double dVar2;
+  
+  uVar1 = FUN_82a8cfdc();
+  if (param_3 == 0) {
+    dVar2 = floor((double)(*(float *)(DAT_82d70b6c + 0x10) * 1000.0 + 0.5));
+    uVar1 = CG_FadeHudMenu(uVar1,DAT_82d70b6c,param_2,(int)dVar2);
+  }
+  else {
+    uVar1 = 0x3ff0000000000000;
+  }
+  return uVar1;
+}
+
+
+// 08236DE20  Compass_GetIconFadeAlpha  (cgame/cg_compass.cpp:481)
+
+double Compass_GetIconFadeAlpha(undefined8 param_1)
+
+{
+  float fVar1;
+  char cVar2;
+  double dVar3;
+  double dVar4;
+  
+  dVar3 = (double)CG_FadeCompass();
+  cVar2 = CG_ClientHasAntiJammer(param_1);
+  if (cVar2 == '\0') {
+    dVar4 = (double)CG_GetRadarJamLevel(param_1);
+    fVar1 = (float)(1.0 - dVar4);
+  }
+  else {
+    fVar1 = 1.0;
+  }
+  return (double)(float)((double)fVar1 * dVar3);
 }
 
 
@@ -407,7 +511,6 @@ void CG_CompassDrawPlayerNorthCoord
   FUN_82a8cfc8();
   uVar3 = FUN_82a8d424();
   if ((int)param_2 != 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82022040,0x21a,0,0xffffffff82000bdc,0xffffffff82022274);
   }
   iVar6 = CG_GetLocalClientGlobals(uVar3);
@@ -488,7 +591,6 @@ void CG_CompassDrawPlayerEastCoord
   uVar3 = FUN_82a8d42c();
   iVar6 = CG_GetLocalClientGlobals();
   if ((int)param_2 != 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82022040,0x252,0,0xffffffff82000bdc,0xffffffff82022274);
   }
   dVar7 = (double)CG_FadeCompass(uVar3,*(undefined4 *)(iVar6 + 0x2d4b0),param_2);
@@ -562,61 +664,60 @@ void CG_CompassDrawPlayerNCoordScroll
   
   FUN_82a8cfc0();
   uVar4 = FUN_82a8d428();
-  if ((int)param_2 == 0) {
-    iVar7 = CG_GetLocalClientGlobals(uVar4);
-    dVar8 = (double)CG_FadeCompass(uVar4,*(undefined4 *)(iVar7 + 0x2d4b0),param_2);
-    *(float *)(param_7 + 0xc) = (float)dVar8;
-    if (dVar8 != 0.0) {
-      CG_CompassCalcDimensions(param_2,iVar7,param_3,param_4,local_a8,&local_b8,&local_b0,local_c0);
-      dVar14 = 1.0;
-      fVar3 = 1.0 / *(float *)(DAT_82c791d8 + 0x18);
-      dVar12 = (double)local_b8._0_4_;
-      dVar11 = (double)local_c0[0];
-      dVar13 = (double)(float)((double)(*(float *)(DAT_82c791d8 + 0x18) /
-                                       *(float *)(DAT_82c791fc + 0x10)) * dVar11);
-      fVar3 = *(float *)(DAT_82c791fc + 0x10) * fVar3 * 0.5 +
-              (*(float *)(iVar7 + 0x2d474) * *(float *)(iVar7 + 0x217a8) +
-              *(float *)(iVar7 + 0x217a4) * *(float *)(iVar7 + 0x2d470)) * fVar3 +
-              *(float *)(DAT_82c791d8 + 0x14);
-      dVar8 = (double)fVar3;
-      local_b8 = (longlong)(int)fVar3;
-      dVar9 = (double)(1.0 - (float)(dVar8 - (double)local_b8));
-      dVar15 = -(double)(float)(dVar9 * dVar13 - dVar12);
-      dVar8 = (double)(float)(dVar9 + dVar8);
-      iVar7 = R_TextWidth(0xffffffff8202229c,2,param_5);
-      dVar10 = (double)local_b0._0_4_;
-      dVar9 = (double)(float)(dVar10 / (double)(longlong)iVar7);
-      local_b0 = (longlong)iVar7;
-      iVar7 = R_TextHeight(param_5);
-      local_b0 = (longlong)iVar7;
-      for (; dVar15 < (double)(float)((double)(float)((double)local_b0 * dVar9) + dVar12);
-          dVar15 = (double)(float)(dVar15 + dVar13)) {
-        dVar8 = (double)(float)(dVar8 - dVar14);
-      }
-      dVar9 = (double)(float)(dVar12 + dVar11);
-      if (dVar15 < dVar9) {
-        dVar11 = (double)local_a8[0]._0_4_;
-        do {
-          uVar1 = (uint)dVar8;
-          local_a8[0] = (longlong)(int)uVar1;
-          uVar2 = (int)uVar1 / 100 + ((int)uVar1 >> 0x1f);
-          uVar5 = va(0xffffffff82022298,
-                     (ulonglong)uVar1 + ((longlong)(int)uVar2 + (ulonglong)(uVar2 >> 0x1f)) * -100);
-          iVar7 = R_TextWidth(uVar5,10,param_5);
-          local_b0 = (longlong)iVar7;
-          dVar12 = (double)(float)(dVar10 / (double)local_b0);
-          uVar6 = ScrPlace_GetActivePlacement(uVar4);
-          CL_DrawText(dVar11,dVar15,dVar12,dVar12,uVar6,uVar5,0x28,param_5);
-          dVar15 = (double)(float)(dVar15 + dVar13);
-          dVar8 = (double)(float)(dVar8 - dVar14);
-        } while (dVar15 < dVar9);
-      }
-    }
-    FUN_82a8d474();
-    return;
+  if ((int)param_2 != 0) {
+    MyAssertHandler(0xffffffff82022040,0x288,0,0xffffffff82000bdc,0xffffffff82022274);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff82022040,0x288,0,0xffffffff82000bdc,0xffffffff82022274);
+  iVar7 = CG_GetLocalClientGlobals(uVar4);
+  dVar8 = (double)CG_FadeCompass(uVar4,*(undefined4 *)(iVar7 + 0x2d4b0),param_2);
+  *(float *)(param_7 + 0xc) = (float)dVar8;
+  if (dVar8 != 0.0) {
+    CG_CompassCalcDimensions(param_2,iVar7,param_3,param_4,local_a8,&local_b8,&local_b0,local_c0);
+    dVar14 = 1.0;
+    fVar3 = 1.0 / *(float *)(DAT_82c791d8 + 0x18);
+    dVar12 = (double)local_b8._0_4_;
+    dVar11 = (double)local_c0[0];
+    dVar13 = (double)(float)((double)(*(float *)(DAT_82c791d8 + 0x18) /
+                                     *(float *)(DAT_82c791fc + 0x10)) * dVar11);
+    fVar3 = *(float *)(DAT_82c791fc + 0x10) * fVar3 * 0.5 +
+            (*(float *)(iVar7 + 0x2d474) * *(float *)(iVar7 + 0x217a8) +
+            *(float *)(iVar7 + 0x217a4) * *(float *)(iVar7 + 0x2d470)) * fVar3 +
+            *(float *)(DAT_82c791d8 + 0x14);
+    dVar8 = (double)fVar3;
+    local_b8 = (longlong)(int)fVar3;
+    dVar9 = (double)(1.0 - (float)(dVar8 - (double)local_b8));
+    dVar15 = -(double)(float)(dVar9 * dVar13 - dVar12);
+    dVar8 = (double)(float)(dVar9 + dVar8);
+    iVar7 = R_TextWidth(0xffffffff8202229c,2,param_5);
+    dVar10 = (double)local_b0._0_4_;
+    dVar9 = (double)(float)(dVar10 / (double)(longlong)iVar7);
+    local_b0 = (longlong)iVar7;
+    iVar7 = R_TextHeight(param_5);
+    local_b0 = (longlong)iVar7;
+    for (; dVar15 < (double)(float)((double)(float)((double)local_b0 * dVar9) + dVar12);
+        dVar15 = (double)(float)(dVar15 + dVar13)) {
+      dVar8 = (double)(float)(dVar8 - dVar14);
+    }
+    dVar9 = (double)(float)(dVar12 + dVar11);
+    if (dVar15 < dVar9) {
+      dVar11 = (double)local_a8[0]._0_4_;
+      do {
+        uVar1 = (uint)dVar8;
+        local_a8[0] = (longlong)(int)uVar1;
+        uVar2 = (int)uVar1 / 100 + ((int)uVar1 >> 0x1f);
+        uVar5 = va(0xffffffff82022298,
+                   (ulonglong)uVar1 + ((longlong)(int)uVar2 + (ulonglong)(uVar2 >> 0x1f)) * -100);
+        iVar7 = R_TextWidth(uVar5,10,param_5);
+        local_b0 = (longlong)iVar7;
+        dVar12 = (double)(float)(dVar10 / (double)local_b0);
+        uVar6 = ScrPlace_GetActivePlacement(uVar4);
+        CL_DrawText(dVar11,dVar15,dVar12,dVar12,uVar6,uVar5,0x28,param_5);
+        dVar15 = (double)(float)(dVar15 + dVar13);
+        dVar8 = (double)(float)(dVar8 - dVar14);
+      } while (dVar15 < dVar9);
+    }
+  }
+  FUN_82a8d474();
+  return;
 }
 
 
@@ -650,62 +751,61 @@ void CG_CompassDrawPlayerECoordScroll
   
   FUN_82a8cfbc();
   uVar4 = FUN_82a8d42c();
-  if ((int)param_2 == 0) {
-    iVar7 = CG_GetLocalClientGlobals(uVar4);
-    dVar10 = (double)CG_FadeCompass(uVar4,*(undefined4 *)(iVar7 + 0x2d4b0),param_2);
-    *(float *)(param_7 + 0xc) = (float)dVar10;
-    if (dVar10 != 0.0) {
-      CG_CompassCalcDimensions(param_2,iVar7,param_3,param_4,&local_b8,local_a8,local_c0,&local_b0);
-      dVar14 = (double)local_b8._0_4_;
-      dVar13 = (double)local_c0[0];
-      fVar3 = 1.0 / *(float *)(DAT_82c791d8 + 0x18);
-      dVar16 = (double)(float)((double)(*(float *)(DAT_82c791d8 + 0x18) /
-                                       *(float *)(DAT_82c791fc + 0x10)) * dVar13);
-      fVar3 = -(*(float *)(DAT_82c791fc + 0x10) * fVar3 * 0.5 -
-               ((*(float *)(iVar7 + 0x217a8) * -*(float *)(iVar7 + 0x2d470) +
-                *(float *)(iVar7 + 0x217a4) * *(float *)(iVar7 + 0x2d474)) * fVar3 +
-               *(float *)(DAT_82c791d8 + 0x10)));
-      uVar1 = (uint)fVar3;
-      uVar9 = (ulonglong)uVar1;
-      local_b8 = (longlong)(int)uVar1;
-      dVar10 = -(double)(float)((double)(fVar3 - (float)local_b8) * dVar16 - dVar14);
-      iVar7 = R_TextHeight(param_5);
-      dVar11 = (double)local_b0._0_4_;
-      dVar15 = (double)(float)(dVar11 / (double)(longlong)iVar7);
-      local_b0 = (longlong)iVar7;
-      iVar7 = R_TextWidth(0xffffffff8202229c,2,param_5);
-      local_b0 = (longlong)iVar7;
-      dVar12 = (double)(float)((double)local_b0 * dVar15);
-      cVar8 = CL_IsRenderingSplitScreen();
-      if (cVar8 == '\0') {
-        dVar2 = (double)*(float *)(DAT_82c79200 + 0x10) * (double)*(float *)(DAT_82c791d4 + 0x10);
-      }
-      else {
-        dVar2 = (double)(*(float *)(DAT_82c7d728 + 0x10) * *(float *)(DAT_82c79200 + 0x10)) *
-                (double)*(float *)(DAT_82c791d4 + 0x10);
-      }
-      for (; dVar10 < (double)(float)(dVar2 + dVar14); dVar10 = (double)(float)(dVar10 + dVar16)) {
-        uVar9 = uVar9 + 1;
-      }
-      dVar12 = (double)(float)((double)(float)(dVar14 + dVar13) - dVar12);
-      if (dVar10 < dVar12) {
-        dVar11 = (double)(float)((double)local_a8[0] + dVar11);
-        do {
-          uVar1 = (int)uVar9 / 100 + ((int)uVar9 >> 0x1f);
-          uVar5 = va(0xffffffff82022298,
-                     uVar9 + ((longlong)(int)uVar1 + (ulonglong)(uVar1 >> 0x1f)) * -100);
-          uVar6 = ScrPlace_GetActivePlacement(uVar4);
-          CL_DrawText(dVar10,dVar11,dVar15,dVar15,uVar6,uVar5,0x28,param_5);
-          dVar10 = (double)(float)(dVar10 + dVar16);
-          uVar9 = uVar9 + 1;
-        } while (dVar10 < dVar12);
-      }
-    }
-    FUN_82a8d478();
-    return;
+  if ((int)param_2 != 0) {
+    MyAssertHandler(0xffffffff82022040,0x2c6,0,0xffffffff82000bdc,0xffffffff82022274);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff82022040,0x2c6,0,0xffffffff82000bdc,0xffffffff82022274);
+  iVar7 = CG_GetLocalClientGlobals(uVar4);
+  dVar10 = (double)CG_FadeCompass(uVar4,*(undefined4 *)(iVar7 + 0x2d4b0),param_2);
+  *(float *)(param_7 + 0xc) = (float)dVar10;
+  if (dVar10 != 0.0) {
+    CG_CompassCalcDimensions(param_2,iVar7,param_3,param_4,&local_b8,local_a8,local_c0,&local_b0);
+    dVar14 = (double)local_b8._0_4_;
+    dVar13 = (double)local_c0[0];
+    fVar3 = 1.0 / *(float *)(DAT_82c791d8 + 0x18);
+    dVar16 = (double)(float)((double)(*(float *)(DAT_82c791d8 + 0x18) /
+                                     *(float *)(DAT_82c791fc + 0x10)) * dVar13);
+    fVar3 = -(*(float *)(DAT_82c791fc + 0x10) * fVar3 * 0.5 -
+             ((*(float *)(iVar7 + 0x217a8) * -*(float *)(iVar7 + 0x2d470) +
+              *(float *)(iVar7 + 0x217a4) * *(float *)(iVar7 + 0x2d474)) * fVar3 +
+             *(float *)(DAT_82c791d8 + 0x10)));
+    uVar1 = (uint)fVar3;
+    uVar9 = (ulonglong)uVar1;
+    local_b8 = (longlong)(int)uVar1;
+    dVar10 = -(double)(float)((double)(fVar3 - (float)local_b8) * dVar16 - dVar14);
+    iVar7 = R_TextHeight(param_5);
+    dVar11 = (double)local_b0._0_4_;
+    dVar15 = (double)(float)(dVar11 / (double)(longlong)iVar7);
+    local_b0 = (longlong)iVar7;
+    iVar7 = R_TextWidth(0xffffffff8202229c,2,param_5);
+    local_b0 = (longlong)iVar7;
+    dVar12 = (double)(float)((double)local_b0 * dVar15);
+    cVar8 = CL_IsRenderingSplitScreen();
+    if (cVar8 == '\0') {
+      dVar2 = (double)*(float *)(DAT_82c79200 + 0x10) * (double)*(float *)(DAT_82c791d4 + 0x10);
+    }
+    else {
+      dVar2 = (double)(*(float *)(DAT_82c7d728 + 0x10) * *(float *)(DAT_82c79200 + 0x10)) *
+              (double)*(float *)(DAT_82c791d4 + 0x10);
+    }
+    for (; dVar10 < (double)(float)(dVar2 + dVar14); dVar10 = (double)(float)(dVar10 + dVar16)) {
+      uVar9 = uVar9 + 1;
+    }
+    dVar12 = (double)(float)((double)(float)(dVar14 + dVar13) - dVar12);
+    if (dVar10 < dVar12) {
+      dVar11 = (double)(float)((double)local_a8[0] + dVar11);
+      do {
+        uVar1 = (int)uVar9 / 100 + ((int)uVar9 >> 0x1f);
+        uVar5 = va(0xffffffff82022298,
+                   uVar9 + ((longlong)(int)uVar1 + (ulonglong)(uVar1 >> 0x1f)) * -100);
+        uVar6 = ScrPlace_GetActivePlacement(uVar4);
+        CL_DrawText(dVar10,dVar11,dVar15,dVar15,uVar6,uVar5,0x28,param_5);
+        dVar10 = (double)(float)(dVar10 + dVar16);
+        uVar9 = uVar9 + 1;
+      } while (dVar10 < dVar12);
+    }
+  }
+  FUN_82a8d478();
+  return;
 }
 
 
@@ -753,12 +853,10 @@ void CG_CompassDrawPlayerMap
     local_88 = param_6[2];
     local_84 = fVar1;
     if (*pfVar4 == 0.0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82022040,0x315,0,0xffffffff82000bdc,0xffffffff820222c8);
     }
     pfVar5 = (float *)(iVar3 + 0x2d488);
-    if (*pfVar5 == 0.0) {
-                    /* WARNING: Subroutine does not return */
+    if ((double)*pfVar5 == dVar6) {
       MyAssertHandler(0xffffffff82022040,0x316,0,0xffffffff82000bdc,0xffffffff820222a0);
     }
     if ((int)param_2 == 0) {
@@ -792,7 +890,6 @@ void CG_CompassDrawPlayerMap
       return;
     }
     if ((int)param_2 != 1) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82022040,0x33a,0,0xffffffff82000bdc,0xffffffff82022198);
     }
     CG_CompassCalcDimensions(param_2,iVar3,param_3,param_4,&local_a0,&local_9c,&local_98,&local_94);
@@ -807,11 +904,36 @@ void CG_CompassDrawPlayerMap
 
 // 08236CE28  CG_CompassDrawSimple  (cgame/cg_compass.cpp:840)
 
-void CG_CompassDrawSimple(void)
+void CG_CompassDrawSimple(undefined8 param_1,float *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 uVar1;
+  int iVar2;
+  double dVar3;
+  double dVar4;
+  double dVar5;
+  double dVar6;
+  double dVar7;
+  double dVar8;
+  
   FUN_82a8cfd4();
+  uVar1 = FUN_82a8d430();
+  iVar2 = CG_GetLocalClientGlobals();
+  dVar8 = 0.0;
+  dVar7 = dVar8;
+  if (*(char *)(DAT_82c791d0 + 0x10) != '\0') {
+    dVar7 = -(double)(*(float *)(iVar2 + 0x26318) - *(float *)(iVar2 + 0x2d46c));
+  }
+  dVar6 = (double)*param_2;
+  dVar5 = (double)param_2[1];
+  dVar4 = (double)param_2[2];
+  dVar3 = (double)param_2[3];
+  ScrPlace_GetActivePlacement(uVar1);
+  CL_DrawStretchPicRotatedST
+            (dVar6,dVar5,dVar4,dVar3,0x3fe0000000000000,0x3fe0000000000000,0x3fe0000000000000,
+             0x3fe0000000000000,dVar8,0x3ff0000000000000,dVar8,0x3ff0000000000000,dVar7);
+  FUN_82a8d47c();
+  return;
 }
 
 
@@ -829,34 +951,30 @@ void CG_CompassCalcLocationSelectorQuads
   float *pfVar5;
   float *pfVar6;
   double extraout_f1;
+  double dVar7;
   
   pfVar2 = (float *)FUN_82a8cfc8();
+  dVar7 = extraout_f1;
   if (pfVar2 == (float *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82022040,0x360,0,0xffffffff82000bdc,0xffffffff8202214c);
   }
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82022040,0x361,0,0xffffffff82000bdc,0xffffffff82022140);
   }
   if ((param_3 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82022040,0x362,0,0xffffffff82000bdc,0xffffffff82022138);
   }
   if ((param_4 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82022040,0x363,0,0xffffffff82000bdc,0xffffffff82022130);
   }
   if ((param_5 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82022040,0x364,0,0xffffffff82000bdc,0xffffffff82022128);
   }
   if ((param_6 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82022040,0x365,0,0xffffffff82000bdc,0xffffffff82022120);
   }
   pfVar3 = (float *)param_2;
-  fVar1 = (float)(1.0 / extraout_f1);
+  fVar1 = (float)(1.0 / dVar7);
   pfVar4 = (float *)param_3;
   *pfVar4 = (*pfVar2 - *pfVar3) * fVar1 + 0.5;
   pfVar4[1] = (pfVar2[1] - pfVar3[1]) * fVar1 + 0.5;
@@ -928,25 +1046,20 @@ void CG_CompassDrawPlayerMapLocationSelector
   FUN_82a8cfc4();
   uVar2 = FUN_82a8d424();
   if ((param_3 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82022040,0x39a,0,0xffffffff82000bdc,0xffffffff82022114);
   }
   if ((param_4 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82022040,0x39b,0,0xffffffff82000bdc,0xffffffff82020604);
   }
   if ((int)param_2 != 1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82022040,0x39d,0,0xffffffff82000bdc,0xffffffff82022198);
   }
   iVar4 = CG_GetLocalClientGlobals(uVar2);
   dVar13 = 0.0;
   if (*(float *)(iVar4 + 0x2d484) == 0.0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82022040,0x3a1,0,0xffffffff82000bdc,0xffffffff820220b4);
   }
-  if (*(float *)(iVar4 + 0x2d488) == 0.0) {
-                    /* WARNING: Subroutine does not return */
+  if ((double)*(float *)(iVar4 + 0x2d488) == dVar13) {
     MyAssertHandler(0xffffffff82022040,0x3a2,0,0xffffffff82000bdc,0xffffffff82022090);
   }
   puVar5 = (uint *)(iVar4 + 0x16714);
@@ -954,7 +1067,6 @@ void CG_CompassDrawPlayerMapLocationSelector
     CG_CompassCalcDimensions(param_2,iVar4,param_3,param_4,&local_b0,&local_ac,&local_a8,local_a4);
     uVar1 = *puVar5 & 3;
     if (2 < uVar1) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82022040,0x3aa,0,0xffffffff8202215c,uVar1,3);
     }
     uVar3 = CL_GetConfigString(uVar1 + 0x842);
@@ -1060,17 +1172,17 @@ void CG_CompassDrawPlayer
   FUN_82a8cfcc();
   uVar2 = FUN_82a8d430();
   iVar3 = CG_GetLocalClientGlobals();
-  dVar6 = (double)CG_FadeCompass(uVar2,*(undefined4 *)(iVar3 + 0x2d4b0),param_2);
+  dVar7 = (double)CG_FadeCompass(uVar2,*(undefined4 *)(iVar3 + 0x2d4b0),param_2);
   cVar4 = CG_ClientHasAntiJammer(uVar2);
   if (cVar4 == '\0') {
-    dVar8 = (double)CG_GetRadarJamLevel(uVar2);
-    fVar1 = (float)(1.0 - dVar8);
+    dVar9 = (double)CG_GetRadarJamLevel(uVar2);
+    fVar1 = (float)(1.0 - dVar9);
   }
   else {
     fVar1 = 1.0;
   }
-  dVar8 = 0.0;
-  fVar1 = (float)((double)fVar1 * dVar6) * (float)param_5[3];
+  dVar9 = 0.0;
+  fVar1 = (float)((double)fVar1 * dVar7) * (float)param_5[3];
   if (fVar1 != 0.0) {
     local_a0 = *param_5;
     local_9c = param_5[1];
@@ -1079,55 +1191,54 @@ void CG_CompassDrawPlayer
     CG_CompassCalcDimensions(param_2,iVar3,param_3,param_4,&local_90,&local_8c,&local_88,local_84);
     iVar5 = (int)param_2;
     dVar13 = 0.5;
-    dVar7 = (double)(local_88 * 0.5 + local_90);
-    dVar6 = (double)(local_84[0] * 0.5 + local_8c);
+    dVar8 = (double)(local_88 * 0.5 + local_90);
+    dVar7 = (double)(local_84[0] * 0.5 + local_8c);
     if (iVar5 == 1) {
-      local_a8 = (float)dVar8;
-      local_a4 = (float)dVar8;
-      dVar11 = (double)*(float *)(DAT_82c79138 + 0x10);
-      dVar12 = (double)*(float *)(DAT_82c7913c + 0x10);
-      dVar10 = dVar8;
+      local_a8 = (float)dVar9;
+      local_a4 = (float)dVar9;
+      dVar10 = (double)*(float *)(DAT_82c79138 + 0x10);
+      dVar11 = (double)*(float *)(DAT_82c7913c + 0x10);
       CG_WorldPosToCompass(1,iVar3,&local_90,0,iVar3 + 0x164f0,iVar3 + 0x164f0,0,&local_a8);
-      dVar8 = (double)local_a8;
-      dVar9 = (double)local_a4;
+      dVar6 = (double)local_a8;
+      dVar12 = (double)local_a4;
     }
     else {
+      dVar6 = dVar9;
       if (iVar5 != 0) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff82022040,0x43c,0,0xffffffff82000bdc,0xffffffff82022274);
+        dVar6 = dVar9;
       }
       local_b0[0] = *(float *)(DAT_82c791e0 + 0x10) * *(float *)(DAT_82c79200 + 0x10);
-      dVar10 = (double)local_b0[0];
+      dVar12 = (double)local_b0[0];
       local_a8 = *(float *)(DAT_82c791dc + 0x10) * *(float *)(DAT_82c79200 + 0x10);
       dVar9 = (double)local_a8;
       if (DAT_82c7d724 == 0) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff82022040,0x442,0,0xffffffff82000bdc,0xffffffff820221bc);
       }
       cVar4 = CL_IsRenderingSplitScreen();
       if (cVar4 != '\0') {
-        local_b0[0] = (float)((double)*(float *)(DAT_82c7d724 + 0x10) * dVar10);
+        local_b0[0] = (float)((double)*(float *)(DAT_82c7d724 + 0x10) * dVar12);
         local_a8 = (float)((double)*(float *)(DAT_82c7d724 + 0x10) * dVar9);
       }
       CG_ApplySplitScreenCompassScale(param_2,0,0,local_b0,&local_a8);
-      dVar12 = (double)local_b0[0];
-      dVar11 = (double)local_a8;
-      dVar9 = dVar8;
-      dVar10 = dVar8;
+      dVar11 = (double)local_b0[0];
+      dVar10 = (double)local_a8;
+      dVar12 = dVar6;
+      dVar9 = dVar6;
     }
-    dVar8 = (double)(float)(-(double)(float)(dVar12 * dVar13 - dVar7) + dVar8);
-    dVar6 = (double)(float)(-(double)(float)(dVar11 * dVar13 - dVar6) + dVar9);
+    dVar8 = (double)(float)(-(double)(float)(dVar11 * dVar13 - dVar8) + dVar6);
+    dVar7 = (double)(float)(-(double)(float)(dVar10 * dVar13 - dVar7) + dVar12);
     if ((iVar5 != 0) || (*(char *)(DAT_82c791d0 + 0x10) == '\0')) {
-      dVar9 = (double)((*(float *)(iVar3 + 0x2d46c) - *(float *)(iVar3 + 0x26318)) * 0.0027777778);
-      dVar7 = floor((double)(float)(dVar9 + dVar13));
-      dVar10 = (double)((float)(dVar9 - (double)(float)dVar7) * 360.0);
+      dVar6 = (double)((*(float *)(iVar3 + 0x2d46c) - *(float *)(iVar3 + 0x26318)) * 0.0027777778);
+      dVar9 = floor((double)(float)(dVar6 + dVar13));
+      dVar9 = (double)((float)(dVar6 - (double)(float)dVar9) * 360.0);
     }
     CL_ControllerIndexFromClientNum(uVar2);
     if (DAT_82c87e68 != 0) {
       Material_IsDefault();
     }
     ScrPlace_GetActivePlacement(uVar2);
-    CG_DrawRotatedPic(dVar8,dVar6,dVar12,dVar11,dVar10);
+    CG_DrawRotatedPic(dVar8,dVar7,dVar11,dVar10,dVar9);
   }
   FUN_82a8d47c();
   return;
@@ -1164,7 +1275,6 @@ void CG_CompassDrawBorder
   FUN_82a8cfcc();
   uVar1 = FUN_82a8d414();
   if ((int)param_2 != 1) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82022040,0x466,0,0xffffffff82000bdc,0xffffffff82022198);
   }
   dVar12 = 0.0;
@@ -1213,23 +1323,120 @@ void CG_CompassDrawBorder
 }
 
 
-// 08236D570  CalcCompassPointerSize  (cgame/cg_compass.cpp:1183)
+// 08236F408  CG_CompassUpYawVector  (cgame/cg_compass.cpp:1174)
 
-void CalcCompassPointerSize(void)
+void CG_CompassUpYawVector(int param_1,undefined4 *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd0();
+  if (*(char *)(DAT_82c791d0 + 0x10) != '\0') {
+    YawVectors2D((double)*(float *)(param_1 + 0x26318),param_1,param_2,0);
+    return;
+  }
+  *param_2 = *(undefined4 *)(param_1 + 0x2d470);
+  param_2[1] = *(undefined4 *)(param_1 + 0x2d474);
+  return;
+}
+
+
+// 08236D570  CalcCompassPointerSize  (cgame/cg_compass.cpp:1183)
+
+void CalcCompassPointerSize(undefined8 param_1,ulonglong param_2,ulonglong param_3)
+
+{
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  char cVar5;
+  float *pfVar6;
+  float *pfVar7;
+  
+  iVar4 = FUN_82a8cfd0();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82022040,0x4a0,0,0xffffffff82000bdc,0xffffffff8200b8b0);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82022040,0x4a1,0,0xffffffff82000bdc,0xffffffff8202061c);
+  }
+  if (DAT_82c7d724 == 0) {
+    MyAssertHandler(0xffffffff82022040,0x4a3,0,0xffffffff82000bdc,0xffffffff820221bc);
+  }
+  iVar3 = DAT_82c79200;
+  iVar2 = DAT_82c791b4;
+  iVar1 = DAT_82c7917c;
+  pfVar6 = (float *)param_2;
+  pfVar7 = (float *)param_3;
+  if (iVar4 == 0) {
+    *pfVar6 = *(float *)(DAT_82c791b8 + 0x10) * *(float *)(DAT_82c79200 + 0x10);
+    *pfVar7 = *(float *)(iVar2 + 0x10) * *(float *)(iVar3 + 0x10);
+  }
+  else {
+    *pfVar6 = *(float *)(DAT_82c79180 + 0x10);
+    *pfVar7 = *(float *)(iVar1 + 0x10);
+  }
+  cVar5 = CL_IsRenderingSplitScreen();
+  iVar1 = DAT_82c7d724;
+  if ((cVar5 != '\0') && (iVar4 == 0)) {
+    *pfVar6 = *(float *)(DAT_82c7d724 + 0x10) * *pfVar6;
+    *pfVar7 = *(float *)(iVar1 + 0x10) * *pfVar7;
+    CG_ApplySplitScreenCompassScale(0,0,0,param_2,param_3);
+  }
+  return;
 }
 
 
 // 08236F450  DrawTickerTapeObjectivePing  (cgame/cg_compass.cpp:1218)
 
-void DrawTickerTapeObjectivePing(void)
+void DrawTickerTapeObjectivePing
+               (undefined8 param_1,double param_2,double param_3,undefined8 param_4,int param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
+  float fVar1;
+  undefined8 uVar2;
+  int iVar3;
+  int *piVar4;
+  double dVar5;
+  double dVar6;
+  double dVar7;
+  
   FUN_82a8cfd0();
+  uVar2 = FUN_82a8d430();
+  iVar3 = CG_GetLocalClientGlobals();
+  if (-1 < *(int *)(param_5 + 0x464)) {
+    piVar4 = (int *)(iVar3 + 0x164c0);
+    if (*piVar4 < *(int *)(DAT_82c79194 + 0x10) + *(int *)(param_5 + 0x464)) {
+      dVar5 = 0.0;
+      dVar6 = (double)(float)((double)(longlong)*(int *)(DAT_82c79194 + 0x10) /
+                             (double)(longlong)*(int *)(DAT_82c79198 + 0x10));
+      if (dVar6 <= 0.0) {
+        MyAssertHandler(0xffffffff82022040,0x4d6,0,0xffffffff82000bdc,0xffffffff82022328);
+      }
+      if (*piVar4 < *(int *)(param_5 + 0x464)) {
+        MyAssertHandler(0xffffffff82022040,0x4d7,0,0xffffffff82000bdc,0xffffffff82022300);
+      }
+      dVar7 = (double)(longlong)(*piVar4 - *(int *)(param_5 + 0x464));
+      CG_MenuShowNotify(uVar2,2);
+      iVar3 = 0;
+      for (; dVar6 < dVar7; dVar7 = (double)(float)(dVar7 - dVar6)) {
+        iVar3 = iVar3 + 1;
+      }
+      if (dVar7 < dVar5) {
+        MyAssertHandler(0xffffffff82022040,0x4e3,0,0xffffffff82000bdc,0xffffffff820222f0);
+      }
+      dVar5 = 0.5;
+      fVar1 = *(float *)(DAT_82c79190 + 0x10) * (float)(dVar7 / dVar6);
+      if (iVar3 != 0) {
+        fVar1 = fVar1 * 0.5;
+      }
+      dVar7 = (double)(*(float *)(DAT_82c79200 + 0x10) * fVar1);
+      CG_ObjectiveIcon(*(undefined4 *)(param_5 + 0x46c),1);
+      dVar6 = -(double)(float)(dVar7 * dVar5 - param_3);
+      ScrPlace_GetActivePlacement(uVar2);
+      UI_DrawHandlePic(-(double)(float)(dVar7 * dVar5 - param_2),dVar6,dVar7,dVar7);
+    }
+  }
+  FUN_82a8d47c();
+  return;
 }
 
 
@@ -1252,21 +1459,60 @@ void NearTargetTextColor(int param_1,float *param_2)
 
 // 08236F6A8  CG_BuildCompassDistanceString  (cgame/cg_compass.cpp:1296)
 
-void CG_BuildCompassDistanceString(void)
+void CG_BuildCompassDistanceString(undefined8 param_1,ulonglong param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd8();
+  double dVar1;
+  
+  dVar1 = (double)FUN_82a8cfd8();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82022040,0x511,0,0xffffffff82000bdc,0xffffffff8201af24);
+  }
+  if ((int)param_3 < 1) {
+    MyAssertHandler(0xffffffff82022040,0x512,0,0xffffffff82000bdc,0xffffffff82022340);
+  }
+  if ((double)*(float *)(DAT_82c79170 + 0x10) <= dVar1) {
+    Com_sprintf(param_2,param_3,0xffffffff82022334,(int)dVar1);
+  }
+  else {
+    Com_sprintf(param_2,param_3,0xffffffff82022338,
+                (double)((float)(longlong)(int)(dVar1 * 10.0) * 0.1));
+  }
+  return;
 }
 
 
 // 08236F7B8  DrawIconDistanceText  (cgame/cg_compass.cpp:1308)
 
-void DrawIconDistanceText(void)
+void DrawIconDistanceText
+               (undefined8 param_1,double param_2,double param_3,double param_4,undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 uVar1;
+  undefined8 uVar2;
+  int iVar3;
+  ulonglong in_r8;
+  undefined8 in_r10;
+  undefined8 extraout_f1;
+  undefined8 uVar4;
+  double dVar5;
+  undefined1 auStack_90 [144];
+  
   FUN_82a8cfd8();
+  uVar1 = FUN_82a8d434();
+  uVar2 = uVar1;
+  uVar4 = extraout_f1;
+  if ((in_r8 & 0xffffffff) == 0) {
+    uVar2 = MyAssertHandler(0xffffffff82022040,0x524,0,0xffffffff82000bdc,0xffffffff82020604);
+  }
+  CG_BuildCompassDistanceString(uVar4,uVar2,auStack_90,0x40);
+  iVar3 = UI_TextWidth(param_5,auStack_90,0x14,in_r10);
+  dVar5 = -(double)(float)((double)(longlong)iVar3 * 0.5 - param_2);
+  uVar2 = ScrPlace_GetActivePlacement(uVar1);
+  UI_DrawTextNoSnap(dVar5,(double)((float)(param_3 + param_4) + 2.0),param_5,uVar2,auStack_90,
+                    0x7fffffff,in_r10);
+  FUN_82a8d480();
+  return;
 }
 
 
@@ -1292,15 +1538,14 @@ void DrawNearObjectiveText
   undefined4 local_64;
   
   uVar2 = FUN_82a8cfcc();
+  dVar6 = extraout_f1;
   if ((param_3 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82022040,0x53e);
   }
   local_70 = *param_5;
   local_6c = param_5[1];
   local_68 = param_5[2];
   local_64 = param_5[3];
-  dVar6 = extraout_f1;
   cVar5 = Con_IsGameMessageWindowActive(uVar2,2);
   if (cVar5 == '\0') {
     if (dVar6 <= (double)*(float *)(DAT_82c79168 + 0x10)) {
@@ -1376,98 +1621,97 @@ void CG_CompassDrawTickertape
   
   FUN_82a8cfa8();
   uVar3 = __savefpr();
-  if ((int)param_2 == 0) {
-    uVar13 = extraout_f1;
-    iVar4 = CG_GetLocalClientGlobals(uVar3);
-    dVar8 = (double)CG_FadeCompass(uVar3,*(undefined4 *)(iVar4 + 0x2d4b0),param_2);
-    dVar26 = 0.0;
-    if (dVar8 != 0.0) {
-      puVar1 = (undefined4 *)param_6;
-      if ((double)(float)puVar1[3] < dVar8) {
-        dVar8 = (double)(float)puVar1[3];
-      }
-      local_130 = *puVar1;
-      local_12c = puVar1[1];
-      local_128 = puVar1[2];
-      local_124 = (float)dVar8;
-      dVar27 = -(double)(*(float *)(iVar4 + 0x26318) - *(float *)(iVar4 + 0x2d46c));
-      dVar17 = 0.5;
-      fVar2 = *(float *)(DAT_82c791cc + 0x10) * 0.5;
-      dVar19 = (double)((float)(dVar27 * 0.0027777778450399637) - fVar2);
-      dVar18 = (double)(fVar2 + (float)(dVar27 * 0.0027777778450399637));
-      CG_CompassCalcDimensions
-                (param_2,iVar4,param_3,param_4,&local_150,&local_14c,&local_148,&local_144);
-      ScrPlace_GetActivePlacement(uVar3);
-      dVar15 = (double)local_150;
-      dVar24 = (double)local_14c;
-      dVar14 = (double)local_148;
-      dVar22 = (double)local_144;
-      dVar21 = 1.0;
-      CL_DrawStretchPic(dVar15,dVar24,dVar14,dVar22,dVar19,dVar26,dVar18,0x3ff0000000000000);
-      if (in_stack_0000005f != '\0') {
-        CalcCompassPointerSize(param_2,&local_148,&local_144);
-        dVar23 = (double)(float)(dVar22 * dVar17 + dVar24);
-        dVar16 = (double)(*(float *)(DAT_82c791cc + 0x10) * 180.0);
-        dVar20 = (double)local_144;
-        dVar24 = -(double)(float)(dVar20 * dVar17 - dVar23);
-        uVar9 = AngleNormalize360(-dVar27);
-        dVar27 = (double)local_148;
-        dVar18 = 3.4028234663852886e+38;
-        lVar5 = 0x20;
-        dVar22 = 57.2957763671875;
-        piVar7 = (int *)(iVar4 + 0x2d4c0);
-        local_144 = 2.0;
-        dVar19 = dVar26;
-        do {
-          if (*piVar7 == 4) {
-            lVar6 = 0;
-            do {
-              CG_GetObjectiveOrigin(uVar3,piVar7,lVar6,&local_140);
-              local_124 = (float)dVar8;
-              if ((((double)local_140 != dVar19) || ((double)local_13c != dVar19)) ||
-                 ((double)local_138 != dVar19)) {
-                dVar12 = (double)(float)((double)local_140 - (double)*(float *)(iVar4 + 0x217a4));
-                dVar10 = (double)(float)((double)local_13c - (double)*(float *)(iVar4 + 0x217a8));
-                dVar25 = (double)(SQRT((float)(dVar10 * dVar10 + (double)(float)(dVar12 * dVar12)))
-                                 * 0.0254);
-                if (dVar25 < dVar18) {
-                  dVar26 = (double)(float)((double)*(float *)(iVar4 + 0x217ac) - (double)local_138);
-                  dVar18 = dVar25;
-                }
-                dVar10 = atan2(dVar10,dVar12);
-                uVar11 = AngleNormalize360((double)((float)((double)(float)dVar10 * dVar22) -
-                                                   *(float *)(iVar4 + 0x2d46c)));
-                dVar12 = (double)AngleDelta(uVar11,uVar9);
-                dVar12 = -dVar12;
-                dVar10 = dVar19;
-                if ((-dVar16 <= dVar12) && (dVar10 = dVar21, dVar12 <= dVar16)) {
-                  dVar10 = (double)((float)(dVar12 + dVar16) / (float)(dVar16 * (double)local_144));
-                }
-                CG_ObjectiveIcon(piVar7[0x11b],0);
-                dVar10 = (double)(float)(dVar10 * dVar14 + dVar15);
-                ScrPlace_GetActivePlacement(uVar3);
-                CL_DrawStretchPic(-(double)(float)(dVar27 * dVar17 - dVar10),dVar24,dVar27,dVar20,
-                                  dVar19,dVar19,dVar21,dVar21);
-                local_124 = (float)dVar8;
-                DrawIconDistanceText(dVar25,dVar10,dVar23,dVar20,uVar13,uVar3);
-                DrawTickerTapeObjectivePing(dVar8,dVar10,dVar23,uVar3,piVar7,param_6);
+  uVar13 = extraout_f1;
+  if ((int)param_2 != 0) {
+    MyAssertHandler(0xffffffff82022040,0x573,0,0xffffffff82000bdc,0xffffffff82022274);
+  }
+  iVar4 = CG_GetLocalClientGlobals(uVar3);
+  dVar8 = (double)CG_FadeCompass(uVar3,*(undefined4 *)(iVar4 + 0x2d4b0),param_2);
+  dVar26 = 0.0;
+  if (dVar8 != 0.0) {
+    puVar1 = (undefined4 *)param_6;
+    if ((double)(float)puVar1[3] < dVar8) {
+      dVar8 = (double)(float)puVar1[3];
+    }
+    local_130 = *puVar1;
+    local_12c = puVar1[1];
+    local_128 = puVar1[2];
+    local_124 = (float)dVar8;
+    dVar27 = -(double)(*(float *)(iVar4 + 0x26318) - *(float *)(iVar4 + 0x2d46c));
+    dVar17 = 0.5;
+    fVar2 = *(float *)(DAT_82c791cc + 0x10) * 0.5;
+    dVar19 = (double)((float)(dVar27 * 0.0027777778450399637) - fVar2);
+    dVar18 = (double)(fVar2 + (float)(dVar27 * 0.0027777778450399637));
+    CG_CompassCalcDimensions
+              (param_2,iVar4,param_3,param_4,&local_150,&local_14c,&local_148,&local_144);
+    ScrPlace_GetActivePlacement(uVar3);
+    dVar15 = (double)local_150;
+    dVar24 = (double)local_14c;
+    dVar14 = (double)local_148;
+    dVar22 = (double)local_144;
+    dVar21 = 1.0;
+    CL_DrawStretchPic(dVar15,dVar24,dVar14,dVar22,dVar19,dVar26,dVar18,0x3ff0000000000000);
+    if (in_stack_0000005f != '\0') {
+      CalcCompassPointerSize(param_2,&local_148,&local_144);
+      dVar23 = (double)(float)(dVar22 * dVar17 + dVar24);
+      dVar16 = (double)(*(float *)(DAT_82c791cc + 0x10) * 180.0);
+      dVar20 = (double)local_144;
+      dVar24 = -(double)(float)(dVar20 * dVar17 - dVar23);
+      uVar9 = AngleNormalize360(-dVar27);
+      dVar27 = (double)local_148;
+      dVar18 = 3.4028234663852886e+38;
+      lVar5 = 0x20;
+      dVar22 = 57.2957763671875;
+      piVar7 = (int *)(iVar4 + 0x2d4c0);
+      local_144 = 2.0;
+      dVar19 = dVar26;
+      do {
+        if (*piVar7 == 4) {
+          lVar6 = 0;
+          do {
+            CG_GetObjectiveOrigin(uVar3,piVar7,lVar6,&local_140);
+            local_124 = (float)dVar8;
+            if ((((double)local_140 != dVar19) || ((double)local_13c != dVar19)) ||
+               ((double)local_138 != dVar19)) {
+              dVar12 = (double)(float)((double)local_140 - (double)*(float *)(iVar4 + 0x217a4));
+              dVar10 = (double)(float)((double)local_13c - (double)*(float *)(iVar4 + 0x217a8));
+              dVar25 = (double)(SQRT((float)(dVar10 * dVar10 + (double)(float)(dVar12 * dVar12))) *
+                               0.0254);
+              if (dVar25 < dVar18) {
+                dVar26 = (double)(float)((double)*(float *)(iVar4 + 0x217ac) - (double)local_138);
+                dVar18 = dVar25;
               }
-              lVar6 = lVar6 + 1;
-            } while ((int)lVar6 < 8);
-          }
-          lVar5 = lVar5 + -1;
-          piVar7 = piVar7 + 0x13e;
-        } while (lVar5 != 0);
-        if (dVar18 <= (double)*(float *)(DAT_82c79178 + 0x10)) {
-          DrawNearObjectiveText(dVar26,uVar3,iVar4,param_4);
+              dVar10 = atan2(dVar10,dVar12);
+              uVar11 = AngleNormalize360((double)((float)((double)(float)dVar10 * dVar22) -
+                                                 *(float *)(iVar4 + 0x2d46c)));
+              dVar12 = (double)AngleDelta(uVar11,uVar9);
+              dVar12 = -dVar12;
+              dVar10 = dVar19;
+              if ((-dVar16 <= dVar12) && (dVar10 = dVar21, dVar12 <= dVar16)) {
+                dVar10 = (double)((float)(dVar12 + dVar16) / (float)(dVar16 * (double)local_144));
+              }
+              CG_ObjectiveIcon(piVar7[0x11b],0);
+              dVar10 = (double)(float)(dVar10 * dVar14 + dVar15);
+              ScrPlace_GetActivePlacement(uVar3);
+              CL_DrawStretchPic(-(double)(float)(dVar27 * dVar17 - dVar10),dVar24,dVar27,dVar20,
+                                dVar19,dVar19,dVar21,dVar21);
+              local_124 = (float)dVar8;
+              DrawIconDistanceText(dVar25,dVar10,dVar23,dVar20,uVar13,uVar3);
+              DrawTickerTapeObjectivePing(dVar8,dVar10,dVar23,uVar3,piVar7,param_6);
+            }
+            lVar6 = lVar6 + 1;
+          } while ((int)lVar6 < 8);
         }
+        lVar5 = lVar5 + -1;
+        piVar7 = piVar7 + 0x13e;
+      } while (lVar5 != 0);
+      if (dVar18 <= (double)*(float *)(DAT_82c79178 + 0x10)) {
+        DrawNearObjectiveText(dVar26,uVar3,iVar4,param_4);
       }
     }
-    __restfpr();
-    return;
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff82022040,0x573,0,0xffffffff82000bdc,0xffffffff82022274);
+  __restfpr();
+  return;
 }
 
 
@@ -1490,43 +1734,42 @@ double DistanceToNearestGoal(undefined8 param_1,ulonglong param_2)
   float local_68;
   
   iVar2 = FUN_82a8cfc8();
-  if (iVar2 != 0) {
-    bVar1 = false;
-    piVar4 = (int *)(iVar2 + 0x2d4c0);
-    dVar9 = 9999999.0;
-    dVar7 = 0.0;
-    lVar3 = 0x20;
-    dVar8 = dVar7;
-    do {
-      if (*piVar4 == 4) {
-        lVar5 = 0;
-        do {
-          CG_GetObjectiveOrigin(*(undefined4 *)(iVar2 + 4),piVar4,lVar5,&local_70);
-          if (((((double)local_70 != dVar8) || ((double)local_6c != dVar8)) ||
-              ((double)local_68 != dVar8)) &&
-             (dVar6 = (double)Vec2Distance(&local_70,iVar2 + 0x217a4), dVar6 < dVar9)) {
-            bVar1 = true;
-            dVar7 = (double)(*(float *)(iVar2 + 0x217ac) - local_68);
-            dVar9 = dVar6;
-          }
-          lVar5 = lVar5 + 1;
-        } while ((int)lVar5 < 8);
-      }
-      lVar3 = lVar3 + -1;
-      piVar4 = piVar4 + 0x13e;
-    } while (lVar3 != 0);
-    if (bVar1) {
-      if ((param_2 & 0xffffffff) != 0) {
-        *(float *)param_2 = (float)dVar7;
-      }
-    }
-    else {
-      dVar9 = -1.0;
-    }
-    return dVar9;
+  if (iVar2 == 0) {
+    MyAssertHandler(0xffffffff82022040,0x615,0,0xffffffff82000bdc,0xffffffff82002684);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff82022040,0x615,0,0xffffffff82000bdc,0xffffffff82002684);
+  bVar1 = false;
+  piVar4 = (int *)(iVar2 + 0x2d4c0);
+  dVar9 = 9999999.0;
+  dVar7 = 0.0;
+  lVar3 = 0x20;
+  dVar8 = dVar7;
+  do {
+    if (*piVar4 == 4) {
+      lVar5 = 0;
+      do {
+        CG_GetObjectiveOrigin(*(undefined4 *)(iVar2 + 4),piVar4,lVar5,&local_70);
+        if (((((double)local_70 != dVar8) || ((double)local_6c != dVar8)) ||
+            ((double)local_68 != dVar8)) &&
+           (dVar6 = (double)Vec2Distance(&local_70,iVar2 + 0x217a4), dVar6 < dVar9)) {
+          bVar1 = true;
+          dVar7 = (double)(*(float *)(iVar2 + 0x217ac) - local_68);
+          dVar9 = dVar6;
+        }
+        lVar5 = lVar5 + 1;
+      } while ((int)lVar5 < 8);
+    }
+    lVar3 = lVar3 + -1;
+    piVar4 = piVar4 + 0x13e;
+  } while (lVar3 != 0);
+  if (bVar1) {
+    if ((param_2 & 0xffffffff) != 0) {
+      *(float *)param_2 = (float)dVar7;
+    }
+  }
+  else {
+    dVar9 = -1.0;
+  }
+  return dVar9;
 }
 
 
@@ -1535,8 +1778,17 @@ double DistanceToNearestGoal(undefined8 param_1,ulonglong param_2)
 void CG_GetHudAlphaCompass(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfdc();
+  undefined4 uVar1;
+  undefined8 uVar2;
+  int iVar3;
+  double dVar4;
+  
+  uVar2 = FUN_82a8cfdc();
+  iVar3 = CG_GetLocalClientGlobals();
+  uVar1 = *(undefined4 *)(iVar3 + 0x2d4b0);
+  dVar4 = floor((double)(*(float *)(DAT_82d70b6c + 0x10) * 1000.0 + 0.5));
+  CG_FadeHudMenu(uVar2,DAT_82d70b6c,uVar1,(int)dVar4);
+  return;
 }
 
 
@@ -1628,12 +1880,233 @@ void CG_CompassDrawGoalDistance
 }
 
 
-// 082370210  CG_CompassDrawPlayerPointers_SP  (cgame/cg_compass.cpp:1849)
+// 08236D8F8  CalcCompassFriendlySize  (cgame/cg_compass.cpp:1670)
 
-void CG_CompassDrawPlayerPointers_SP(void)
+void CalcCompassFriendlySize(undefined8 param_1,ulonglong param_2,ulonglong param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  char cVar5;
+  float *pfVar6;
+  float *pfVar7;
+  
+  iVar4 = FUN_82a8cfd0();
+  if ((param_2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82022040,0x687,0,0xffffffff82000bdc,0xffffffff8200b8b0);
+  }
+  if ((param_3 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82022040,0x688,0,0xffffffff82000bdc,0xffffffff8202061c);
+  }
+  if (DAT_82c7d724 == 0) {
+    MyAssertHandler(0xffffffff82022040,0x68a,0,0xffffffff82000bdc,0xffffffff820221bc);
+  }
+  iVar3 = DAT_82c79200;
+  iVar2 = DAT_82c791e4;
+  iVar1 = DAT_82c79140;
+  pfVar6 = (float *)param_2;
+  pfVar7 = (float *)param_3;
+  if (iVar4 == 0) {
+    *pfVar6 = *(float *)(DAT_82c791e8 + 0x10) * *(float *)(DAT_82c79200 + 0x10);
+    *pfVar7 = *(float *)(iVar2 + 0x10) * *(float *)(iVar3 + 0x10);
+  }
+  else {
+    *pfVar6 = *(float *)(DAT_82c79144 + 0x10);
+    *pfVar7 = *(float *)(iVar1 + 0x10);
+  }
+  cVar5 = CL_IsRenderingSplitScreen();
+  iVar1 = DAT_82c7d724;
+  if ((cVar5 != '\0') && (iVar4 == 0)) {
+    *pfVar6 = *(float *)(DAT_82c7d724 + 0x10) * *pfVar6;
+    *pfVar7 = *(float *)(iVar1 + 0x10) * *pfVar7;
+    CG_ApplySplitScreenCompassScale(0,0,0,param_2,param_3);
+  }
+  return;
+}
+
+
+// 082370210  CG_CompassDrawPlayerPointers_SP  (cgame/cg_compass.cpp:1849)
+
+void CG_CompassDrawPlayerPointers_SP
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5,undefined4 *param_6)
+
+{
+  float fVar1;
+  float fVar2;
+  undefined8 uVar3;
+  int iVar5;
+  undefined8 uVar4;
+  longlong lVar6;
+  longlong lVar7;
+  int *piVar8;
+  double dVar9;
+  double dVar10;
+  double dVar11;
+  double dVar12;
+  double dVar13;
+  double dVar14;
+  double dVar15;
+  double dVar16;
+  double dVar17;
+  double dVar18;
+  double dVar19;
+  double dVar20;
+  double dVar21;
+  double dVar22;
+  double dVar23;
+  double dVar24;
+  double dVar25;
+  double dVar26;
+  double dVar27;
+  double dVar28;
+  float local_180;
+  float local_17c;
+  float local_178;
+  float local_174;
+  float local_170;
+  float local_16c;
+  float local_168;
+  float local_164;
+  undefined4 local_160;
+  undefined4 local_15c;
+  undefined4 local_150;
+  undefined4 local_14c;
+  undefined4 local_148;
+  float local_144;
+  float local_140;
+  float local_13c;
+  float local_138;
+  float local_134 [77];
+  
   __savegprlr();
+  uVar3 = __savefpr();
+  iVar5 = CG_GetLocalClientGlobals();
+  dVar10 = (double)CG_FadeCompass(uVar3,*(undefined4 *)(iVar5 + 0x2d4b0),param_2);
+  dVar22 = 0.0;
+  if (dVar10 != 0.0) {
+    uVar4 = CG_CompassCalcDimensions
+                      (param_2,iVar5,param_3,param_4,&local_140,&local_13c,&local_138,local_134);
+    dVar18 = 0.5;
+    dVar17 = (double)local_140;
+    dVar14 = (double)local_13c;
+    dVar13 = (double)(float)((double)local_138 * 0.5 + dVar17);
+    dVar12 = (double)(float)((double)local_134[0] * 0.5 + dVar14);
+    if (*(char *)(DAT_82c791d0 + 0x10) == '\0') {
+      local_160 = *(undefined4 *)(iVar5 + 0x2d470);
+      local_15c = *(undefined4 *)(iVar5 + 0x2d474);
+    }
+    else {
+      YawVectors2D((double)*(float *)(iVar5 + 0x26318),uVar4,&local_160,0);
+    }
+    lVar6 = 0x20;
+    piVar8 = (int *)(iVar5 + 0x2d4c0);
+    dVar19 = 1.0;
+    do {
+      if (*piVar8 == 4) {
+        lVar7 = 0;
+        do {
+          CG_GetObjectiveOrigin2D(*(undefined4 *)(iVar5 + 4),piVar8,lVar7,&local_168);
+          if (((double)local_168 != dVar22) || ((double)local_164 != dVar22)) {
+            fVar1 = (float)((double)local_168 - (double)*(float *)(iVar5 + 0x217a4));
+            local_150 = *param_6;
+            local_14c = param_6[1];
+            local_148 = param_6[2];
+            fVar2 = (float)((double)local_164 - (double)*(float *)(iVar5 + 0x217a8));
+            fVar1 = SQRT(fVar2 * fVar2 + fVar1 * fVar1);
+            fVar2 = *(float *)(DAT_82c791a0 + 0x10);
+            if ((*(float *)(DAT_82c791a0 + 0x10) < fVar1) ||
+               (fVar2 = *(float *)(DAT_82c791fc + 0x10), fVar1 < *(float *)(DAT_82c791fc + 0x10))) {
+              fVar1 = fVar2;
+            }
+            dVar27 = dVar22;
+            if ((double)(*(float *)(DAT_82c791a0 + 0x10) - *(float *)(DAT_82c791fc + 0x10)) !=
+                dVar22) {
+              dVar27 = (double)(float)((double)*(float *)(DAT_82c7919c + 0x10) - dVar19) *
+                       (double)((fVar1 - *(float *)(DAT_82c791fc + 0x10)) /
+                               (*(float *)(DAT_82c791a0 + 0x10) - *(float *)(DAT_82c791fc + 0x10)))
+                       + dVar19;
+            }
+            local_144 = (float)dVar27;
+            local_178 = (float)dVar22;
+            local_174 = (float)dVar22;
+            CG_WorldPosToCompass
+                      (param_2,iVar5,&local_140,&local_160,iVar5 + 0x217a4,&local_168,&local_170,
+                       &local_178);
+            local_170 = (float)((double)local_170 + dVar13);
+            dVar23 = (double)local_170;
+            local_16c = (float)((double)local_16c + dVar12);
+            dVar28 = (double)local_16c;
+            dVar16 = (double)(float)((double)local_178 + dVar13);
+            dVar15 = (double)(float)((double)local_174 + dVar12);
+            CalcCompassPointerSize(param_2,&local_180,&local_17c);
+            CG_ObjectiveIcon(piVar8[0x11b],0);
+            dVar27 = (double)local_144;
+            if (dVar10 < (double)local_144) {
+              local_144 = (float)dVar10;
+              dVar27 = dVar10;
+            }
+            dVar26 = (double)local_180;
+            dVar21 = (double)(float)(dVar26 * dVar18);
+            dVar25 = (double)local_17c;
+            dVar20 = (double)(float)(dVar25 * dVar18);
+            dVar11 = (double)((float)(dVar17 - (double)(float)(dVar23 - dVar21)) *
+                             (float)(dVar19 / dVar26));
+            dVar9 = dVar22;
+            if (dVar22 < dVar11) {
+              dVar9 = dVar11;
+            }
+            dVar11 = (double)((float)(dVar14 - (double)(float)(dVar28 - dVar20)) *
+                             (float)(dVar19 / dVar25));
+            if (dVar9 < dVar11) {
+              dVar9 = dVar11;
+            }
+            dVar24 = (double)(float)((double)local_138 + dVar17);
+            dVar11 = (double)((float)((double)(float)((double)(float)(dVar23 - dVar21) + dVar26) -
+                                     dVar24) * (float)(dVar19 / dVar26));
+            if (dVar9 < dVar11) {
+              dVar9 = dVar11;
+            }
+            dVar11 = (double)((float)((double)(float)((double)(float)(dVar28 - dVar20) + dVar25) -
+                                     (double)(float)((double)local_134[0] + dVar14)) *
+                             (float)(dVar19 / dVar25));
+            if (dVar9 < dVar11) {
+              dVar9 = dVar11;
+            }
+            if (dVar19 < dVar9) {
+              dVar9 = dVar19;
+            }
+            if ((dVar18 < (double)(float)(dVar19 - dVar9)) &&
+               (*(char *)(DAT_82c79184 + 0x10) != '\0')) {
+              local_144 = (float)((double)(float)((double)(float)(dVar19 - dVar9) - dVar18) * dVar27
+                                 ) * 2.0;
+              if ((dVar14 <= dVar28) && (dVar28 <= (double)(float)((double)local_134[0] + dVar14)))
+              {
+                ScrPlace_GetActivePlacement(uVar3);
+                UI_DrawHandlePic(dVar17,(double)(float)(dVar28 - dVar19),(double)local_138,
+                                 0x4000000000000000);
+              }
+              if ((dVar17 <= dVar23) && (dVar23 <= dVar24)) {
+                ScrPlace_GetActivePlacement(uVar3);
+                CG_DrawVLine(dVar23,dVar14,0x4000000000000000,(double)local_134[0]);
+              }
+              local_144 = (float)dVar27;
+            }
+            ScrPlace_GetActivePlacement(uVar3);
+            UI_DrawHandlePic((double)(float)(dVar16 - dVar21),(double)(float)(dVar15 - dVar20),
+                             dVar26,dVar25);
+          }
+          lVar7 = lVar7 + 1;
+        } while ((int)lVar7 < 8);
+      }
+      lVar6 = lVar6 + -1;
+      piVar8 = piVar8 + 0x13e;
+    } while (lVar6 != 0);
+  }
+  __restfpr();
+  __restgprlr();
+  return;
 }
 

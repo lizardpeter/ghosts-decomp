@@ -28,11 +28,17 @@ void GetLobbyMemberName(undefined8 param_1,undefined8 param_2)
 
 // 0828CB8F0  GetLobbyMemberStat  (ui_mp/ui_party.cpp:29)
 
-void GetLobbyMemberStat(void)
+void GetLobbyMemberStat(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 uVar1;
+  undefined8 uVar2;
+  
   FUN_82c7e52c();
+  uVar1 = CL_ControllerIndexFromClientNum();
+  uVar2 = Lobby_GetPartyData();
+  PartyUI_GetMemberStat(uVar2,uVar1,param_2,param_3);
+  return;
 }
 
 
@@ -107,7 +113,6 @@ void IsLobbyMemberAway(undefined8 param_1,undefined8 param_2)
   
   cVar3 = Lobby_IsInLobby();
   if (cVar3 == '\0') {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821ee510,0x3e,0,0xffffffff82000c0c,0xffffffff82078484);
   }
   uVar1 = CL_ControllerIndexFromClientNum(param_1);
@@ -119,11 +124,26 @@ void IsLobbyMemberAway(undefined8 param_1,undefined8 param_2)
 
 // 0828CBAD0  GetLobbyMemberPartyIcon  (ui_mp/ui_party.cpp:68)
 
-void GetLobbyMemberPartyIcon(void)
+void GetLobbyMemberPartyIcon(undefined8 param_1,undefined8 param_2,undefined4 *param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 uVar1;
+  undefined8 uVar2;
+  int iVar3;
+  undefined4 uVar4;
+  
   FUN_82c7e52c();
+  uVar1 = CL_ControllerIndexFromClientNum();
+  uVar2 = Lobby_GetPartyData();
+  iVar3 = PartyUI_ShowMemberPrivatePartyHostIcon(uVar2,uVar1,param_2);
+  if (iVar3 == 0) {
+    *param_3 = 0;
+  }
+  else {
+    uVar4 = Material_RegisterHandle(0xffffffff821ee560,7);
+    *param_3 = uVar4;
+  }
+  return;
 }
 
 
@@ -144,11 +164,17 @@ void IsHeadsetPresentForLobbyMember(undefined8 param_1,undefined8 param_2)
 
 // 0828CBB78  GetLobbyMemberRankIcon  (ui_mp/ui_party.cpp:96)
 
-void GetLobbyMemberRankIcon(void)
+void GetLobbyMemberRankIcon(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 uVar1;
+  undefined8 uVar2;
+  
   FUN_82c7e52c();
+  uVar1 = CL_ControllerIndexFromClientNum();
+  uVar2 = Lobby_GetPartyData();
+  PartyUI_MemberRankIcon(uVar2,uVar1,param_2,param_3);
+  return;
 }
 
 
@@ -205,11 +231,18 @@ void GetPartyMemberXuid(undefined8 param_1,undefined8 param_2)
 
 // 0828CBC88  IsPartyMemberAway  (ui_mp/ui_party.cpp:125)
 
-void IsPartyMemberAway(void)
+void IsPartyMemberAway(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined8 uVar1;
+  
+  uVar1 = FUN_82c7e52c();
+  if (DAT_830f5614 == 0) {
+    MyAssertHandler(0xffffffff821ee510,0x7e,0,0xffffffff82000c0c,0xffffffff82079134);
+  }
+  uVar1 = CL_ControllerIndexFromClientNum(uVar1);
+  PartyUI_IsMemberSlotAway(0xffffffff830f3f38,uVar1,param_2);
+  return;
 }
 
 
@@ -310,7 +343,6 @@ undefined8 GetTeam(double param_1,undefined8 param_2,undefined8 param_3,int *par
   int iVar3;
   
   if (param_4 == (int *)0x0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821ee510,0xbd,0,0xffffffff82000c0c,0xffffffff82049a14);
   }
   if (param_1 == 27.0) {
@@ -367,101 +399,172 @@ void GetTeamMemberCount(undefined8 param_1)
 
 // 0828CC000  GetTeamMemberXuid  (ui_mp/ui_party.cpp:237)
 
-void GetTeamMemberXuid(void)
+void GetTeamMemberXuid(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 uVar1;
+  undefined8 uVar2;
+  
   FUN_82c7e52c();
+  uVar1 = CL_ControllerIndexFromClientNum();
+  uVar2 = Lobby_GetPartyData();
+  PartyUI_GetTeamMemberXuid(uVar2,uVar1,param_2,param_3);
+  return;
 }
 
 
 // 0828CC038  GetTeamMemberName  (ui_mp/ui_party.cpp:243)
 
-void GetTeamMemberName(void)
+void GetTeamMemberName(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 uVar1;
+  undefined8 uVar2;
+  
   FUN_82c7e52c();
+  uVar1 = CL_ControllerIndexFromClientNum();
+  uVar2 = Lobby_GetPartyData();
+  PartyUI_GetTeamMemberName(uVar2,uVar1,param_2,param_3);
+  return;
 }
 
 
 // 0828CC070  GetTeamMemberStat  (ui_mp/ui_party.cpp:249)
 
-void GetTeamMemberStat(void)
+void GetTeamMemberStat(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 uVar1;
+  undefined8 uVar2;
+  
   FUN_82c7e528();
+  uVar1 = CL_ControllerIndexFromClientNum();
+  uVar2 = Lobby_GetPartyData();
+  PartyUI_GetTeamMemberStat(uVar2,uVar1,param_2,param_3,param_4);
+  return;
 }
 
 
 // 0828CC0B0  GetTeamMemberSkill  (ui_mp/ui_party.cpp:255)
 
-void GetTeamMemberSkill(void)
+void GetTeamMemberSkill(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 uVar1;
+  undefined8 uVar2;
+  
   FUN_82c7e52c();
+  uVar1 = CL_ControllerIndexFromClientNum();
+  uVar2 = Lobby_GetPartyData();
+  PartyUI_GetTeamMemberSkill(uVar2,uVar1,param_2,param_3);
+  return;
 }
 
 
 // 0828CC0E8  IsTeamMemberTalking  (ui_mp/ui_party.cpp:262)
 
-void IsTeamMemberTalking(void)
+void IsTeamMemberTalking(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 uVar1;
+  undefined8 uVar2;
+  
   FUN_82c7e52c();
+  uVar1 = CL_ControllerIndexFromClientNum();
+  uVar2 = Lobby_GetPartyData();
+  PartyUI_IsTeamMemberTalking(uVar2,uVar1,param_2,param_3);
+  return;
 }
 
 
 // 0828CC120  IsTeamMemberMuted  (ui_mp/ui_party.cpp:268)
 
-void IsTeamMemberMuted(void)
+void IsTeamMemberMuted(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 uVar1;
+  undefined8 uVar2;
+  
   FUN_82c7e52c();
+  uVar1 = CL_ControllerIndexFromClientNum();
+  uVar2 = Lobby_GetPartyData();
+  PartyUI_IsTeamMemberMuted(uVar2,uVar1,param_2,param_3);
+  return;
 }
 
 
 // 0828CC158  IsHeadsetPresentForTeamMember  (ui_mp/ui_party.cpp:274)
 
-void IsHeadsetPresentForTeamMember(void)
+void IsHeadsetPresentForTeamMember(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 uVar1;
+  undefined8 uVar2;
+  
   FUN_82c7e52c();
+  uVar1 = CL_ControllerIndexFromClientNum();
+  uVar2 = Lobby_GetPartyData();
+  PartyUI_TeamMemberHasHeadset(uVar2,uVar1,param_2,param_3);
+  return;
 }
 
 
 // 0828CC190  GetTeamMemberRankIcon  (ui_mp/ui_party.cpp:281)
 
-void GetTeamMemberRankIcon(void)
+void GetTeamMemberRankIcon
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 uVar1;
+  undefined8 uVar2;
+  
   FUN_82c7e528();
+  uVar1 = CL_ControllerIndexFromClientNum();
+  uVar2 = Lobby_GetPartyData();
+  PartyUI_TeamMemberRankIcon(uVar2,uVar1,param_2,param_3,param_4);
+  return;
 }
 
 
 // 0828CC1D0  GetTeamMemberRank  (ui_mp/ui_party.cpp:287)
 
-void GetTeamMemberRank(void)
+void GetTeamMemberRank(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 uVar1;
+  undefined8 uVar2;
+  
   FUN_82c7e52c();
+  uVar1 = CL_ControllerIndexFromClientNum();
+  uVar2 = Lobby_GetPartyData();
+  PartyUI_TeamMemberRank(uVar2,uVar1,param_2,param_3);
+  return;
 }
 
 
 // 0828CC208  GetTeamMembersPartyIcon  (ui_mp/ui_party.cpp:293)
 
-void GetTeamMembersPartyIcon(void)
+void GetTeamMembersPartyIcon
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined4 *param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined8 uVar1;
+  undefined8 uVar2;
+  int iVar3;
+  undefined4 uVar4;
+  
   FUN_82c7e528();
+  uVar1 = CL_ControllerIndexFromClientNum();
+  uVar2 = Lobby_GetPartyData();
+  iVar3 = PartyUI_ShowTeamMemberPrivatePartyHostIcon(uVar2,uVar1,param_2,param_3);
+  if (iVar3 == 0) {
+    *param_4 = 0;
+  }
+  else {
+    uVar4 = Material_RegisterHandle(0xffffffff821ee560,7);
+    *param_4 = uVar4;
+  }
+  return;
 }
 
 

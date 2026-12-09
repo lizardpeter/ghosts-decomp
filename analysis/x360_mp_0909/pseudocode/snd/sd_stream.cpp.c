@@ -37,7 +37,7 @@ void * SD_StreamInit(void)
     *piVar3 = iVar2;
     lVar6 = lVar6 + -1;
   } while (lVar6 != 0);
-  puVar5 = (undefined4 *)0x843550f0;
+  puVar5 = &DAT_843550f0;
   lVar6 = 0x10;
   do {
     puVar5 = puVar5 + 0x15;
@@ -121,8 +121,8 @@ longlong SD_StreamFindBufferInCache(int param_1,int param_2,int param_3)
   if (*puVar6 != 0) {
     return lVar5;
   }
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff821e2910,0x5e,0,0xffffffff82000c0c,0xffffffff821e29fc);
+  return lVar5;
 }
 
 
@@ -155,7 +155,6 @@ longlong SD_StreamFindFreeBuffer(void)
       uVar1 = *puVar6;
       *piVar8 = 0;
       if (uVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff821e2910,0x1a8,0,0xffffffff82000c0c,0xffffffff821e2998);
       }
       do {
@@ -203,13 +202,118 @@ longlong SD_StreamFindFreeBuffer(void)
 }
 
 
-// 0828948D8  SD_StreamBufferReadPrimed  (snd/sd_stream.cpp:194)
+// 082894770  SD_StreamReadCallback  (snd/sd_stream.cpp:149)
 
-void SD_StreamBufferReadPrimed(void)
+void SD_StreamReadCallback
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  bool bVar1;
+  uint *puVar2;
+  uint uVar3;
+  char in_RESERVE;
+  byte in_cr0;
+  
+  uVar3 = FUN_82c7e524();
+  puVar2 = (uint *)param_4;
+  if (puVar2[0x1a] != uVar3) {
+    MyAssertHandler(0xffffffff821e2910,0x96,0,0xffffffff82000c0c,0xffffffff821e28f4);
+  }
+  if (((7 < (param_2 & 0xffffffff)) || (bVar1 = (int)param_2 != 0, param_2 == 1 && bVar1)) ||
+     (param_2 == 2 && bVar1)) goto LAB_82894884;
+  if (param_2 != 3 || !bVar1) {
+    if (param_2 == 4 && bVar1) goto LAB_82894884;
+    if (param_2 != 5 || !bVar1) {
+      if (param_2 != 6 || !bVar1) {
+        if (!bVar1) {
+          MyAssertHandler(0xffffffff821e2910,0x9b,0,0xffffffff821e28dc);
+          goto LAB_82894884;
+        }
+        if ((ulonglong)puVar2[0x15] != (param_3 & 0xffffffff)) {
+          MyAssertHandler(0xffffffff821e2910,0xa1,0,0xffffffff82000c0c,0xffffffff821e28b8);
+        }
+      }
+      if ((ulonglong)puVar2[0x15] < (param_3 & 0xffffffff)) {
+        MyAssertHandler(0xffffffff821e2910,0xa3,0,0xffffffff82000c0c,0xffffffff821e2894);
+      }
+      puVar2[0x15] = (uint)param_3;
+      uVar3 = Sys_Milliseconds();
+      puVar2[0x18] = uVar3;
+      sync(1);
+      puVar2[0x1c] = 1;
+      goto LAB_82894884;
+    }
+  }
+  uVar3 = Sys_Milliseconds();
+  puVar2[0x18] = uVar3;
+  puVar2[0x1d] = 1;
+LAB_82894884:
+  do {
+    if (in_RESERVE != '\0') {
+      uVar3 = storeWordConditionalIndexed((ulonglong)*puVar2 - 1,0,param_4);
+      *puVar2 = uVar3;
+      in_cr0 = 2;
+    }
+  } while (!(bool)(in_cr0 >> 1 & 1));
+  do {
+    if (in_RESERVE != '\0') {
+      DAT_843550ec = storeWordConditionalIndexed((ulonglong)DAT_843550ec - 1,0,0xffffffff843550ec);
+      in_cr0 = 2;
+    }
+  } while (!(bool)(in_cr0 >> 1 & 1));
+  puVar2[0x1a] = 0;
+  return;
+}
+
+
+// 0828948D8  SD_StreamBufferReadPrimed  (snd/sd_stream.cpp:194)
+
+ulonglong SD_StreamBufferReadPrimed(undefined8 param_1,uint param_2,uint param_3,ulonglong param_4)
+
+{
+  uint uVar1;
+  ulonglong uVar2;
+  uint *puVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  char in_RESERVE;
+  byte in_cr0;
+  
+  uVar2 = FUN_82c7e520();
+  if ((param_4 & 0xffffffff) == 0) {
+    uVar4 = 0xc3;
+    uVar5 = 0xffffffff8200cfdc;
+  }
+  else {
+    if ((param_4 & 0xffffffff) < 0x10001) goto LAB_82894944;
+    uVar4 = 0xc4;
+    uVar5 = 0xffffffff821e2978;
+  }
+  MyAssertHandler(0xffffffff821e2910,uVar4,0,0xffffffff82000c0c,uVar5);
+LAB_82894944:
+  if ((uVar2 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821e2910,0xc5,0,0xffffffff82000c0c,0xffffffff82015fa0);
+  }
+  puVar3 = (uint *)uVar2;
+  if (*puVar3 != 0) {
+    MyAssertHandler(0xffffffff821e2910,0xc6,0,0xffffffff82000c0c,0xffffffff821e2960);
+  }
+  puVar3[0x13] = param_2;
+  puVar3[0x14] = param_2;
+  puVar3[0x1c] = 1;
+  puVar3[0x1d] = 0;
+  puVar3[0x1e] = 1;
+  puVar3[0x12] = 0xffffffff;
+  puVar3[0x1b] = param_3;
+  puVar3[0x15] = (uint)param_4;
+  do {
+    if (in_RESERVE != '\0') {
+      uVar1 = storeWordConditionalIndexed((ulonglong)*puVar3 + 1,0,uVar2);
+      *puVar3 = uVar1;
+      in_cr0 = 2;
+    }
+  } while (!(bool)(in_cr0 >> 1 & 1));
+  return uVar2;
 }
 
 
@@ -230,61 +334,165 @@ int SD_StreamBufferReadPrimedCopy
     uVar4 = 0xffffffff8200cfdc;
   }
   else {
-    if ((param_4 & 0xffffffff) < 0x10001) {
-      uVar3 = CacheFileNameHash(uVar1);
-      if ((int)uVar3 == -1) {
-                    /* WARNING: Subroutine does not return */
-        MyAssertHandler(0xffffffff821e2910,0xdf,0,0xffffffff82000c0c,0xffffffff821e2b5c);
-      }
-      iVar2 = SD_StreamFindBufferInCache(uVar3,param_2,0);
-      if (iVar2 == 0) {
-        iVar2 = SD_StreamFindFreeBuffer();
-        if (iVar2 != 0) {
-          if ((uVar1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
-            MyAssertHandler(0xffffffff821e2910,0xf2,0,0xffffffff82000c0c,0xffffffff8200d6a0);
-          }
-          CacheFileNameCopy(uVar1,iVar2 + 4);
-          *(int *)(iVar2 + 0x48) = (int)uVar3;
-          *(int *)(iVar2 + 0x4c) = (int)param_2;
-          *(int *)(iVar2 + 0x50) = (int)param_2;
-          *(size_t *)(iVar2 + 0x54) = (size_t)param_4;
-          *(undefined4 *)(iVar2 + 0x70) = 1;
-          *(undefined4 *)(iVar2 + 0x74) = 0;
-          memcpy(*(void **)(iVar2 + 0x6c),param_3,(size_t)param_4);
-        }
-      }
-      else {
-        uVar3 = CacheFileNameGetDebugName(uVar1);
-        Com_Printf(9,0xffffffff821e2b48,uVar3,param_2);
-      }
-      return iVar2;
-    }
+    if ((param_4 & 0xffffffff) < 0x10001) goto LAB_8289538c;
     uVar3 = 0xdb;
     uVar4 = 0xffffffff821e2978;
   }
-                    /* WARNING: Subroutine does not return */
   MyAssertHandler(0xffffffff821e2910,uVar3,0,0xffffffff82000c0c,uVar4);
+LAB_8289538c:
+  uVar3 = CacheFileNameHash(uVar1);
+  if ((int)uVar3 == -1) {
+    MyAssertHandler(0xffffffff821e2910,0xdf,0,0xffffffff82000c0c,0xffffffff821e2b5c);
+  }
+  iVar2 = SD_StreamFindBufferInCache(uVar3,param_2,0);
+  if (iVar2 == 0) {
+    iVar2 = SD_StreamFindFreeBuffer();
+    if (iVar2 != 0) {
+      if ((uVar1 & 0xffffffff) == 0) {
+        MyAssertHandler(0xffffffff821e2910,0xf2,0,0xffffffff82000c0c,0xffffffff8200d6a0);
+      }
+      CacheFileNameCopy(uVar1,iVar2 + 4);
+      *(int *)(iVar2 + 0x48) = (int)uVar3;
+      *(int *)(iVar2 + 0x4c) = (int)param_2;
+      *(int *)(iVar2 + 0x50) = (int)param_2;
+      *(size_t *)(iVar2 + 0x54) = (size_t)param_4;
+      *(undefined4 *)(iVar2 + 0x70) = 1;
+      *(undefined4 *)(iVar2 + 0x74) = 0;
+      memcpy(*(void **)(iVar2 + 0x6c),param_3,(size_t)param_4);
+    }
+  }
+  else {
+    uVar3 = CacheFileNameGetDebugName(uVar1);
+    Com_Printf(9,0xffffffff821e2b48,uVar3,param_2);
+  }
+  return iVar2;
 }
 
 
 // 082895488  SD_StreamBufferRead  (snd/sd_stream.cpp:268)
 
-void SD_StreamBufferRead(void)
+ulonglong SD_StreamBufferRead(undefined8 param_1,undefined8 param_2,undefined8 param_3,
+                             ulonglong param_4,undefined8 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e500();
+  uint *puVar1;
+  ulonglong uVar2;
+  undefined8 uVar3;
+  ulonglong uVar4;
+  uint uVar5;
+  char cVar6;
+  undefined8 in_MSR;
+  char in_RESERVE;
+  byte in_cr0;
+  int in_stack_00000054;
+  
+  uVar2 = FUN_82c7e500();
+  va(0xffffffff821e2bc4,uVar2);
+  if ((param_4 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff821e2910,0x111,0,0xffffffff82000c0c,0xffffffff8200cfdc);
+  }
+  uVar3 = CacheFileNameHash(uVar2);
+  if ((uint)uVar3 == 0xffffffff) {
+    MyAssertHandler(0xffffffff821e2910,0x115,0,0xffffffff82000c0c,0xffffffff821e2b5c);
+  }
+  if ((in_stack_00000054 != 0) ||
+     (uVar4 = SD_StreamFindBufferInCache(uVar3,param_3,0), (uVar4 & 0xffffffff) == 0)) {
+    uVar4 = SD_StreamFindFreeBuffer();
+    if ((uVar4 & 0xffffffff) == 0) {
+      uVar3 = CacheFileNameGetDebugName(uVar2);
+      Com_Printf(9,0xffffffff821e2b98,uVar3);
+      uVar4 = 0;
+    }
+    else {
+      if ((uVar2 & 0xffffffff) == 0) {
+        MyAssertHandler(0xffffffff821e2910,300,0,0xffffffff82000c0c,0xffffffff8200d6a0);
+      }
+      CacheFileNameCopy(uVar2,uVar4 + 4);
+      puVar1 = (uint *)uVar4;
+      puVar1[0x12] = (uint)uVar3;
+      puVar1[0x13] = (uint)param_3;
+      puVar1[0x14] = (uint)param_3;
+      puVar1[0x15] = (uint)param_4;
+      puVar1[0x1c] = 0;
+      puVar1[0x1d] = 0;
+      puVar1[0x16] = (uint)param_2;
+      uVar5 = Sys_Milliseconds();
+      puVar1[0x17] = uVar5;
+      puVar1[0x18] = 0;
+      do {
+        if (in_RESERVE != '\0') {
+          uVar5 = storeWordConditionalIndexed((ulonglong)*puVar1 + 1,0,uVar4);
+          *puVar1 = uVar5;
+          in_cr0 = 2;
+        }
+      } while (!(bool)(in_cr0 >> 1 & 1));
+      do {
+        if (in_RESERVE != '\0') {
+          DAT_843550ec = storeWordConditionalIndexed
+                                   ((ulonglong)DAT_843550ec + 1,0,0xffffffff843550ec);
+          in_cr0 = 2;
+        }
+      } while (!(bool)(in_cr0 >> 1 & 1));
+      if (puVar1[0x1a] != 0) {
+        MyAssertHandler(0xffffffff821e2910,0x13d,0,0xffffffff82000c0c,0xffffffff821e2b80,in_MSR);
+      }
+      cVar6 = Stream_AddRequest(uVar2,param_5,param_3,param_4,puVar1[0x1b],param_2,2,
+                                0xffffffff82894770);
+      if (cVar6 == '\0') {
+        uVar5 = Sys_Milliseconds();
+        puVar1[0x18] = uVar5;
+        puVar1[0x1d] = 1;
+        do {
+          if (in_RESERVE != '\0') {
+            uVar5 = storeWordConditionalIndexed((ulonglong)*puVar1 - 1,0,uVar4);
+            *puVar1 = uVar5;
+            in_cr0 = 2;
+          }
+        } while (!(bool)(in_cr0 >> 1 & 1));
+        do {
+          if (in_RESERVE != '\0') {
+            DAT_843550ec = storeWordConditionalIndexed
+                                     ((ulonglong)DAT_843550ec - 1,0,0xffffffff843550ec);
+            in_cr0 = 2;
+          }
+        } while (!(bool)(in_cr0 >> 1 & 1));
+      }
+    }
+  }
+  return uVar4;
 }
 
 
 // 0828949E8  SD_StreamBufferPreload  (snd/sd_stream.cpp:355)
 
-void SD_StreamBufferPreload(void)
+void SD_StreamBufferPreload
+               (undefined8 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+               undefined4 param_5)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  undefined8 uVar1;
+  int *piVar2;
+  ulonglong uVar3;
+  int iVar4;
+  
+  uVar1 = FUN_82c7e520();
+  iVar4 = 0;
+  uVar3 = 0;
+  piVar2 = &DAT_84355144;
+  do {
+    if (*piVar2 != -1) {
+      CacheFileNameCopy(uVar1,(int)&DAT_84355100 + iVar4 * 0x54);
+      (&DAT_84355150)[iVar4 * 0x15] = param_2;
+      (&DAT_84355148)[iVar4 * 0x15] = param_3;
+      (&DAT_8435514c)[iVar4 * 0x15] = param_4;
+      (&DAT_84355144)[iVar4 * 0x15] = param_5;
+      return;
+    }
+    uVar3 = uVar3 + 0x54;
+    iVar4 = iVar4 + 1;
+    piVar2 = piVar2 + 0x15;
+  } while ((uVar3 & 0xffffffff) < 0x540);
+  return;
 }
 
 
@@ -293,8 +501,151 @@ void SD_StreamBufferPreload(void)
 void SD_StreamUpdatePreload(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  uint uVar1;
+  uint uVar2;
+  uint uVar3;
+  uint *puVar4;
+  undefined8 uVar5;
+  ulonglong uVar6;
+  uint uVar7;
+  char cVar10;
+  uint uVar8;
+  int iVar9;
+  longlong lVar11;
+  uint *puVar12;
+  uint *puVar13;
+  undefined8 in_MSR;
+  char in_RESERVE;
+  byte in_cr0;
+  undefined1 auStack_e0 [4];
+  undefined4 local_dc;
+  undefined4 local_d4;
+  undefined4 local_cc;
+  undefined4 local_c4;
+  uint *local_bc;
+  undefined4 local_b4;
+  undefined4 local_ac;
+  uint *local_a4;
+  uint local_a0;
+  
   __savegprlr();
+  local_a0 = 0x10;
+  puVar12 = &DAT_84355150;
+  do {
+    uVar8 = puVar12[-3];
+    puVar13 = puVar12 + -0x14;
+    if (uVar8 != 0xffffffff) {
+      if (*puVar12 < 200) {
+        *puVar12 = 0;
+      }
+      uVar1 = puVar12[-1];
+      uVar2 = puVar12[-2];
+      uVar3 = *puVar12;
+      va(0xffffffff821e2bc4,puVar13,uVar2,uVar1);
+      if (uVar1 == 0) {
+        MyAssertHandler(0xffffffff821e2910,0x111,0,0xffffffff82000c0c,0xffffffff8200cfdc);
+      }
+      uVar5 = CacheFileNameHash(puVar13);
+      if ((uint)uVar5 == 0xffffffff) {
+        MyAssertHandler(0xffffffff821e2910,0x115,0,0xffffffff82000c0c,0xffffffff821e2b5c);
+      }
+      uVar6 = SD_StreamFindBufferInCache(uVar5,uVar2,0);
+      if ((uVar6 & 0xffffffff) == 0) {
+        uVar6 = SD_StreamFindFreeBuffer();
+        if ((uVar6 & 0xffffffff) != 0) {
+          CacheFileNameCopy(puVar13,uVar6 + 4);
+          puVar4 = (uint *)uVar6;
+          puVar4[0x12] = (uint)uVar5;
+          puVar4[0x13] = uVar2;
+          puVar4[0x14] = uVar2;
+          puVar4[0x15] = uVar1;
+          puVar4[0x1c] = 0;
+          puVar4[0x1d] = 0;
+          puVar4[0x16] = uVar3 >> 1;
+          uVar7 = Sys_Milliseconds();
+          puVar4[0x17] = uVar7;
+          puVar4[0x18] = 0;
+          do {
+            if (in_RESERVE != '\0') {
+              uVar7 = storeWordConditionalIndexed((ulonglong)*puVar4 + 1,0,uVar6);
+              *puVar4 = uVar7;
+              in_cr0 = 2;
+            }
+          } while (!(bool)(in_cr0 >> 1 & 1));
+          do {
+            if (in_RESERVE != '\0') {
+              DAT_843550ec = storeWordConditionalIndexed
+                                       ((ulonglong)DAT_843550ec + 1,0,0xffffffff843550ec);
+              in_cr0 = 2;
+            }
+          } while (!(bool)(in_cr0 >> 1 & 1));
+          if (puVar4[0x1a] != 0) {
+            MyAssertHandler(0xffffffff821e2910,0x13d,0,0xffffffff82000c0c,0xffffffff821e2b80,in_MSR)
+            ;
+          }
+          local_ac = 0;
+          local_b4 = 0;
+          local_c4 = 0;
+          local_cc = 0;
+          local_d4 = 0;
+          local_dc = 0;
+          local_bc = puVar4;
+          local_a4 = puVar4 + 0x1a;
+          cVar10 = Stream_AddRequest(puVar13,uVar8,uVar2,uVar1,puVar4[0x1b],uVar3 >> 1,2,
+                                     0xffffffff82894770);
+          if (cVar10 == '\0') {
+            uVar8 = Sys_Milliseconds();
+            puVar4[0x18] = uVar8;
+            puVar4[0x1d] = 1;
+            do {
+              if (in_RESERVE != '\0') {
+                uVar8 = storeWordConditionalIndexed((ulonglong)*puVar4 - 1,0,uVar6);
+                *puVar4 = uVar8;
+                in_cr0 = 2;
+              }
+            } while (!(bool)(in_cr0 >> 1 & 1));
+            do {
+              if (in_RESERVE != '\0') {
+                DAT_843550ec = storeWordConditionalIndexed
+                                         ((ulonglong)DAT_843550ec - 1,0,0xffffffff843550ec);
+                in_cr0 = 2;
+              }
+            } while (!(bool)(in_cr0 >> 1 & 1));
+          }
+          goto LAB_828959dc;
+        }
+        uVar5 = CacheFileNameGetDebugName();
+        Com_Printf(9,0xffffffff821e2b98,uVar5);
+        memcpy(auStack_e0,puVar12 + -8,0x14);
+        Com_Printf(9,0xffffffff821e2bd8,*(undefined8 *)puVar13,*(undefined8 *)(puVar12 + -0x12),
+                   *(undefined8 *)(puVar12 + -0x10),*(undefined8 *)(puVar12 + -0xe),
+                   *(undefined8 *)(puVar12 + -0xc),*(undefined8 *)(puVar12 + -10));
+      }
+      else {
+LAB_828959dc:
+        if (*(int *)((int)uVar6 + 0x7c) == 0) {
+          iVar9 = Sys_Milliseconds();
+          *(uint *)((int)uVar6 + 0x7c) = iVar9 + *puVar12 + 1000;
+        }
+        else {
+          SD_StreamBufferFree(uVar6);
+        }
+      }
+      *puVar12 = 0;
+      puVar12[-2] = 0;
+      puVar12[-1] = 0;
+      puVar12[-3] = 0xffffffff;
+      sync(1);
+    }
+    puVar12 = puVar12 + 0x15;
+    lVar11 = (ulonglong)local_a0 - 1;
+    in_cr0 = (lVar11 == 0) << 1;
+    local_a0 = (uint)lVar11;
+    if (lVar11 == 0) {
+      __restgprlr();
+      return;
+    }
+  } while( true );
 }
 
 
@@ -310,7 +661,6 @@ void SD_StreamBufferFree(undefined8 param_1)
   
   puVar2 = (uint *)param_1;
   if (*puVar2 == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff821e2910,0x1a8,0,0xffffffff82000c0c,0xffffffff821e2998);
   }
   do {
@@ -329,21 +679,109 @@ void SD_StreamBufferFree(undefined8 param_1)
 
 // 082894B28  SD_StreamBufferReady  (snd/sd_stream.cpp:438)
 
-void SD_StreamBufferReady(void)
+bool SD_StreamBufferReady(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int *piVar1;
+  bool bVar2;
+  
+  piVar1 = (int *)FUN_82c7e52c();
+  bVar2 = false;
+  if (piVar1 != (int *)0x0) {
+    if (*piVar1 == 0) {
+      MyAssertHandler(0xffffffff821e2910,0x1bc,0,0xffffffff82000c0c,0xffffffff821e29fc);
+    }
+    if ((piVar1[0x1e] == 0) && (piVar1[0x12] == -1)) {
+      MyAssertHandler(0xffffffff821e2910,0x1c0,0,0xffffffff82000c0c,0xffffffff821e29d0);
+    }
+    if (piVar1[0x1b] == 0) {
+      MyAssertHandler(0xffffffff821e2910,0x1c2,0,0xffffffff82000c0c,0xffffffff820dd1b0);
+    }
+    if ((piVar1[0x1c] != 0) && (piVar1[0x1d] != 0)) {
+      MyAssertHandler(0xffffffff821e2910,0x1c3,0,0xffffffff82000c0c,0xffffffff821e29ac);
+    }
+    if (piVar1[0x1d] == 0) {
+      bVar2 = piVar1[0x1c] != 0;
+    }
+    else {
+      bVar2 = false;
+    }
+  }
+  return bVar2;
 }
 
 
 // 082894C48  SD_StreamBufferError  (snd/sd_stream.cpp:458)
 
-void SD_StreamBufferError(void)
+bool SD_StreamBufferError(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int *piVar1;
+  bool bVar2;
+  
+  piVar1 = (int *)FUN_82c7e52c();
+  bVar2 = false;
+  if (piVar1 != (int *)0x0) {
+    if (*piVar1 == 0) {
+      MyAssertHandler(0xffffffff821e2910,0x1d0,0,0xffffffff82000c0c,0xffffffff821e29fc);
+    }
+    if ((piVar1[0x1e] == 0) && (piVar1[0x12] == -1)) {
+      MyAssertHandler(0xffffffff821e2910,0x1d4,0,0xffffffff82000c0c,0xffffffff821e29d0);
+    }
+    if (piVar1[0x1b] == 0) {
+      MyAssertHandler(0xffffffff821e2910,0x1d6,0,0xffffffff82000c0c,0xffffffff820dd1b0);
+    }
+    if ((piVar1[0x1c] != 0) && (piVar1[0x1d] != 0)) {
+      MyAssertHandler(0xffffffff821e2910,0x1d7,0,0xffffffff82000c0c,0xffffffff821e29ac);
+    }
+    bVar2 = piVar1[0x1d] != 0;
+  }
+  return bVar2;
+}
+
+
+// 082894D48  SD_StreamAllocate  (snd/sd_stream.cpp:480)
+
+int * SD_StreamAllocate(undefined8 param_1,int param_2,int param_3)
+
+{
+  undefined8 uVar1;
+  int *piVar2;
+  
+  uVar1 = FUN_82c7e520();
+  piVar2 = &DAT_8434f704;
+  do {
+    if (*piVar2 == 0) {
+      if (piVar2[0x51] != 0) {
+        MyAssertHandler(0xffffffff821e2910,0x1e7,0,0xffffffff82000c0c,0xffffffff821e2a90);
+      }
+      if (piVar2[0x53] != 0) {
+        MyAssertHandler(0xffffffff821e2910,0x1e8,0,0xffffffff82000c0c,0xffffffff821e2a78);
+      }
+      if (piVar2[0x54] != 0) {
+        MyAssertHandler(0xffffffff821e2910,0x1e9,0,0xffffffff82000c0c,0xffffffff821e2a60);
+      }
+      if (piVar2[0x55] != 0) {
+        MyAssertHandler(0xffffffff821e2910,0x1ea,0,0xffffffff82000c0c,0xffffffff821e2a38);
+      }
+      if (piVar2[0x56] != 0) {
+        MyAssertHandler(0xffffffff821e2910,0x1eb,0,0xffffffff82000c0c,0xffffffff821e2a10);
+      }
+      *piVar2 = 1;
+      StreamFileNameGetCacheName(uVar1,piVar2 + 1);
+      piVar2[0x20] = 0;
+      Com_Memset(piVar2 + 0x13,0,0x30);
+      piVar2[0x58] = param_2;
+      piVar2[0x57] = 0;
+      piVar2[0x52] = 0;
+      piVar2[0x59] = param_3;
+      piVar2[0x12] = -1;
+      return piVar2;
+    }
+    piVar2 = piVar2 + 0x5a;
+  } while ((int)piVar2 < -0x7bcacdec);
+  Com_PrintError(9,0xffffffff821e2aa8);
+  return (int *)0x0;
 }
 
 
@@ -367,7 +805,6 @@ void SD_StreamFree(void)
     puVar1 = (uint *)puVar5[-1];
     if (ZEXT48(puVar1) != 0) {
       if (*puVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff821e2910,0x1a8,0,0xffffffff82000c0c,0xffffffff821e2998);
       }
       do {

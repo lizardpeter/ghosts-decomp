@@ -52,14 +52,197 @@ LAB_82ca8f6c:
 ; 082CA8C18  bdCypherAES::init  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdCrypto/bdCypherAES.cpp:28)
   082CA8C18  7D8802A6             mfspr r12,LR
   082CA8C1C  4BFD5909             bl 0x82c7e524
+  082CA8C20  9421FF70             stwu r1,-0x90(r1)
+  082CA8C24  7C7D1B78             or r29,r3,r3
+  082CA8C28  7C9C2378             or r28,r4,r4
+  082CA8C2C  7CBF2B78             or r31,r5,r5
+  082CA8C30  3B600000             li r27,0x0
+  082CA8C34  2B050010             cmplwi cr6,r5,0x10
+  082CA8C38  419A0038             beq cr6,0x82ca8c70
+  082CA8C3C  2B050018             cmplwi cr6,r5,0x18
+  082CA8C40  419A0030             beq cr6,0x82ca8c70
+  082CA8C44  2B050020             cmplwi cr6,r5,0x20
+  082CA8C48  419A0028             beq cr6,0x82ca8c70
+  082CA8C4C  3D40822C             lis r10,-0x7dd4
+  082CA8C50  3D00822C             lis r8,-0x7dd4
+  082CA8C54  3D60822C             lis r11,-0x7dd4
+  082CA8C58  38EA14B4             addi r7,r10,0x14b4
+  082CA8C5C  38C81450             addi r6,r8,0x1450
+  082CA8C60  392B1400             addi r9,r11,0x1400
+  082CA8C64  7CAA2B78             or r10,r5,r5
+  082CA8C68  3900003E             li r8,0x3e
+  082CA8C6C  48000088             b 0x82ca8cf4
+LAB_82ca8c70:
+  082CA8C70  3D60822D             lis r11,-0x7dd3
+  082CA8C74  396BC610             subi r11,r11,0x39f0
+  082CA8C78  886B0004             lbz r3,0x4(r11)
+  082CA8C7C  4800238D             bl 0x82cab008
+  082CA8C80  7C7E1B78             or r30,r3,r3
+  082CA8C84  2F03FFFF             cmpwi cr6,r3,-0x1
+  082CA8C88  419A0088             beq cr6,0x82ca8d10
+  082CA8C8C  38A0000F             li r5,0xf
+  082CA8C90  9B610050             stb r27,0x50(r1)
+  082CA8C94  38800000             li r4,0x0
+  082CA8C98  38610051             addi r3,r1,0x51
+  082CA8C9C  4BFD5D55             bl 0x82c7e9f0
+  082CA8CA0  391D0008             addi r8,r29,0x8
+  082CA8CA4  38E00000             li r7,0x0
+  082CA8CA8  7FE6FB78             or r6,r31,r31
+  082CA8CAC  7F85E378             or r5,r28,r28
+  082CA8CB0  38810050             addi r4,r1,0x50
+  082CA8CB4  7FC3F378             or r3,r30,r30
+  082CA8CB8  48002299             bl 0x82caaf50
+  082CA8CBC  2C030000             cmpwi r3,0x0
+  082CA8CC0  40820010             bne 0x82ca8cd0
+  082CA8CC4  93FD0004             stw r31,0x4(r29)
+  082CA8CC8  3B600001             li r27,0x1
+  082CA8CCC  48000078             b 0x82ca8d44
+LAB_82ca8cd0:
+  082CA8CD0  48000C21             bl 0x82ca98f0
+  082CA8CD4  3D00822C             lis r8,-0x7dd4
+  082CA8CD8  3D60822C             lis r11,-0x7dd4
+  082CA8CDC  3CC0822C             lis r6,-0x7dd4
+  082CA8CE0  38E814B4             addi r7,r8,0x14b4
+  082CA8CE4  7C6A1B78             or r10,r3,r3
+  082CA8CE8  392B1374             addi r9,r11,0x1374
+  082CA8CEC  38C61450             addi r6,r6,0x1450
+  082CA8CF0  39000034             li r8,0x34
+LAB_82ca8cf4:
+  082CA8CF4  3C80822B             lis r4,-0x7dd5
+  082CA8CF8  3CA0822C             lis r5,-0x7dd4
+  082CA8CFC  3884FA8C             subi r4,r4,0x574
+  082CA8D00  38A513F0             addi r5,r5,0x13f0
+  082CA8D04  38600002             li r3,0x2
+  082CA8D08  4BFC6F21             bl 0x82c6fc28
+  082CA8D0C  48000038             b 0x82ca8d44
+LAB_82ca8d10:
+  082CA8D10  3D00822C             lis r8,-0x7dd4
+  082CA8D14  3D60822C             lis r11,-0x7dd4
+  082CA8D18  3D40822C             lis r10,-0x7dd4
+  082CA8D1C  3CA0822C             lis r5,-0x7dd4
+  082CA8D20  3C80822B             lis r4,-0x7dd5
+  082CA8D24  38C81450             addi r6,r8,0x1450
+  082CA8D28  392B13D4             addi r9,r11,0x13d4
+  082CA8D2C  38EA14B4             addi r7,r10,0x14b4
+  082CA8D30  38A513F0             addi r5,r5,0x13f0
+  082CA8D34  3884FA8C             subi r4,r4,0x574
+  082CA8D38  39000039             li r8,0x39
+  082CA8D3C  38600002             li r3,0x2
+  082CA8D40  4BFC6EE9             bl 0x82c6fc28
+LAB_82ca8d44:
+  082CA8D44  7F63DB78             or r3,r27,r27
+  082CA8D48  38210090             addi r1,r1,0x90
+  082CA8D4C  4BFD5828             b 0x82c7e574
 
 ; 082CA8D50  bdCypherAES::encrypt  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdCrypto/bdCypherAES.cpp:71)
   082CA8D50  7D8802A6             mfspr r12,LR
   082CA8D54  4BFD57D1             bl 0x82c7e524
+  082CA8D58  9421FF80             stwu r1,-0x80(r1)
+  082CA8D5C  7C6B1B78             or r11,r3,r3
+  082CA8D60  7C832378             or r3,r4,r4
+  082CA8D64  3BEB0008             addi r31,r11,0x8
+  082CA8D68  7CBE2B78             or r30,r5,r5
+  082CA8D6C  38800010             li r4,0x10
+  082CA8D70  7FE5FB78             or r5,r31,r31
+  082CA8D74  7CDD3378             or r29,r6,r6
+  082CA8D78  7CFC3B78             or r28,r7,r7
+  082CA8D7C  3B600000             li r27,0x0
+  082CA8D80  48003279             bl 0x82cabff8
+  082CA8D84  2C030000             cmpwi r3,0x0
+  082CA8D88  40820044             bne 0x82ca8dcc
+  082CA8D8C  7FE6FB78             or r6,r31,r31
+  082CA8D90  7F85E378             or r5,r28,r28
+  082CA8D94  7FA4EB78             or r4,r29,r29
+  082CA8D98  7FC3F378             or r3,r30,r30
+  082CA8D9C  480030ED             bl 0x82cabe88
+  082CA8DA0  2C030000             cmpwi r3,0x0
+  082CA8DA4  4082000C             bne 0x82ca8db0
+  082CA8DA8  3B600001             li r27,0x1
+  082CA8DAC  4800005C             b 0x82ca8e08
+LAB_82ca8db0:
+  082CA8DB0  48000B41             bl 0x82ca98f0
+  082CA8DB4  3D00822C             lis r8,-0x7dd4
+  082CA8DB8  3D60822C             lis r11,-0x7dd4
+  082CA8DBC  38E814C8             addi r7,r8,0x14c8
+  082CA8DC0  392B13AC             addi r9,r11,0x13ac
+  082CA8DC4  39000058             li r8,0x58
+  082CA8DC8  4800001C             b 0x82ca8de4
+LAB_82ca8dcc:
+  082CA8DCC  48000B25             bl 0x82ca98f0
+  082CA8DD0  3D00822C             lis r8,-0x7dd4
+  082CA8DD4  3D60822C             lis r11,-0x7dd4
+  082CA8DD8  38E814C8             addi r7,r8,0x14c8
+  082CA8DDC  392B1390             addi r9,r11,0x1390
+  082CA8DE0  3900005D             li r8,0x5d
+LAB_82ca8de4:
+  082CA8DE4  3CC0822C             lis r6,-0x7dd4
+  082CA8DE8  3CA0822C             lis r5,-0x7dd4
+  082CA8DEC  3C80822B             lis r4,-0x7dd5
+  082CA8DF0  7C6A1B78             or r10,r3,r3
+  082CA8DF4  38C61450             addi r6,r6,0x1450
+  082CA8DF8  38A513F0             addi r5,r5,0x13f0
+  082CA8DFC  3884FA8C             subi r4,r4,0x574
+  082CA8E00  38600002             li r3,0x2
+  082CA8E04  4BFC6E25             bl 0x82c6fc28
+LAB_82ca8e08:
+  082CA8E08  7F63DB78             or r3,r27,r27
+  082CA8E0C  38210080             addi r1,r1,0x80
+  082CA8E10  4BFD5764             b 0x82c7e574
 
 ; 082CA8E18  bdCypherAES::decrypt  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdCore/bdCrypto/bdCypherAES.cpp:102)
   082CA8E18  7D8802A6             mfspr r12,LR
   082CA8E1C  4BFD5709             bl 0x82c7e524
+  082CA8E20  9421FF80             stwu r1,-0x80(r1)
+  082CA8E24  7C6B1B78             or r11,r3,r3
+  082CA8E28  7C832378             or r3,r4,r4
+  082CA8E2C  3BEB0008             addi r31,r11,0x8
+  082CA8E30  7CBE2B78             or r30,r5,r5
+  082CA8E34  38800010             li r4,0x10
+  082CA8E38  7FE5FB78             or r5,r31,r31
+  082CA8E3C  7CDD3378             or r29,r6,r6
+  082CA8E40  7CFC3B78             or r28,r7,r7
+  082CA8E44  3B600000             li r27,0x0
+  082CA8E48  480031B1             bl 0x82cabff8
+  082CA8E4C  2C030000             cmpwi r3,0x0
+  082CA8E50  40820044             bne 0x82ca8e94
+  082CA8E54  7FE6FB78             or r6,r31,r31
+  082CA8E58  7F85E378             or r5,r28,r28
+  082CA8E5C  7FA4EB78             or r4,r29,r29
+  082CA8E60  7FC3F378             or r3,r30,r30
+  082CA8E64  480031ED             bl 0x82cac050
+  082CA8E68  2C030000             cmpwi r3,0x0
+  082CA8E6C  4082000C             bne 0x82ca8e78
+  082CA8E70  3B600001             li r27,0x1
+  082CA8E74  4800005C             b 0x82ca8ed0
+LAB_82ca8e78:
+  082CA8E78  48000A79             bl 0x82ca98f0
+  082CA8E7C  3D00822C             lis r8,-0x7dd4
+  082CA8E80  3D60822C             lis r11,-0x7dd4
+  082CA8E84  38E814F8             addi r7,r8,0x14f8
+  082CA8E88  392B14E0             addi r9,r11,0x14e0
+  082CA8E8C  39000077             li r8,0x77
+  082CA8E90  4800001C             b 0x82ca8eac
+LAB_82ca8e94:
+  082CA8E94  48000A5D             bl 0x82ca98f0
+  082CA8E98  3D00822C             lis r8,-0x7dd4
+  082CA8E9C  3D60822C             lis r11,-0x7dd4
+  082CA8EA0  38E814F8             addi r7,r8,0x14f8
+  082CA8EA4  392B1390             addi r9,r11,0x1390
+  082CA8EA8  3900007C             li r8,0x7c
+LAB_82ca8eac:
+  082CA8EAC  3CC0822C             lis r6,-0x7dd4
+  082CA8EB0  3CA0822C             lis r5,-0x7dd4
+  082CA8EB4  3C80822B             lis r4,-0x7dd5
+  082CA8EB8  7C6A1B78             or r10,r3,r3
+  082CA8EBC  38C61450             addi r6,r6,0x1450
+  082CA8EC0  38A513F0             addi r5,r5,0x13f0
+  082CA8EC4  3884FA8C             subi r4,r4,0x574
+  082CA8EC8  38600002             li r3,0x2
+  082CA8ECC  4BFC6D5D             bl 0x82c6fc28
+LAB_82ca8ed0:
+  082CA8ED0  7F63DB78             or r3,r27,r27
+  082CA8ED4  38210080             addi r1,r1,0x80
+  082CA8ED8  4BFD569C             b 0x82c7e574
 
 ; 082CA8FB0  bdCypherAES::`scalar_deleting_destructor'  (line unknown)
   082CA8FB0  7D8802A6             mfspr r12,LR

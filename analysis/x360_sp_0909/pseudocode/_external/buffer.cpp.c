@@ -27,13 +27,212 @@ void LEAPCORE__CBuffer___CBuffer(int param_1)
 }
 
 
-// 082A51EC8  LEAPCORE::CBuffer::Merge  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/buffer.cpp:208)
+// 082A523D8  LEAPCORE::CBuffer::Create  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/buffer.cpp:89)
 
-void LEAPCORE__CBuffer__Merge(void)
+longlong LEAPCORE__CBuffer__Create
+                   (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+                   undefined8 param_5,undefined4 *param_6)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82a8cfd4();
+  undefined8 uVar1;
+  undefined4 *puVar2;
+  longlong lVar3;
+  
+  uVar1 = FUN_82a8cfcc();
+  puVar2 = (undefined4 *)CMemoryHelper__New(0xffffffff84839630,0x44,0x20970006,0);
+  if (puVar2 == (undefined4 *)0x0) {
+    puVar2 = (undefined4 *)0x0;
+  }
+  else {
+    puVar2[8] = 0;
+    *puVar2 = &PTR_CCriticalSectionLock___scalar_deleting_destructor__822217b0;
+    puVar2[9] = 0;
+    puVar2[10] = 0;
+    puVar2[0xb] = 0;
+    puVar2[0xc] = 0x7fffffff;
+    puVar2[0xd] = 0;
+    puVar2[0xe] = 0;
+    puVar2[0xf] = 0;
+    puVar2[0x10] = 0xffffffff;
+  }
+  if (puVar2 == (undefined4 *)0x0) {
+    lVar3 = -0x7ff8fff2;
+  }
+  else {
+    lVar3 = LEAPCORE__CBuffer__Initialize(puVar2,uVar1,param_2,param_3,param_4,param_5);
+    if (lVar3 < 0) {
+      LEAPCORE__CBuffer___CBuffer(puVar2);
+      operator_delete(puVar2);
+    }
+    else {
+      *param_6 = puVar2;
+    }
+  }
+  return lVar3;
+}
+
+
+// 082A520E8  LEAPCORE::CBuffer::Initialize  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/buffer.cpp:137)
+
+undefined8
+LEAPCORE__CBuffer__Initialize
+          (undefined8 param_1,undefined8 param_2,ulonglong param_3,ulonglong param_4,
+          ulonglong param_5,int param_6)
+
+{
+  bool bVar1;
+  int *piVar3;
+  undefined8 uVar2;
+  int iVar4;
+  undefined4 uVar5;
+  longlong lVar6;
+  ulonglong uVar7;
+  int iVar8;
+  uint uVar9;
+  int iVar10;
+  ulonglong uVar11;
+  int iVar12;
+  char in_RESERVE;
+  byte bVar13;
+  
+  piVar3 = (int *)FUN_82a8cfcc();
+  uVar2 = (**(code **)(*piVar3 + 4))();
+  if (-1 < (int)uVar2) {
+    iVar4 = XAudio2WaveHelp__AllocateWaveFormatCopy(param_2);
+    piVar3[0xb] = iVar4;
+    if (iVar4 != 0) {
+      lVar6 = param_5 * 0xc;
+      if (0x15555555 < (param_5 & 0xffffffff)) {
+        lVar6 = -1;
+      }
+      iVar4 = CMemoryHelper__New(0xffffffff84839630,lVar6,0x20970006,0);
+      bVar13 = (iVar4 == 0) << 1;
+      piVar3[0xe] = iVar4;
+      if (iVar4 != 0) {
+        piVar3[0xf] = param_6;
+        trapDoubleWordImmediate(6,param_4 & 0xffffffff,0);
+        uVar9 = (uint)*(ushort *)((int)param_2 + 0xc) *
+                (int)(((ulonglong)*(uint *)((int)param_2 + 4) * (param_3 & 0xffffffff)) /
+                     (param_4 & 0xffffffff));
+        piVar3[0xd] = uVar9;
+        uVar11 = (ulonglong)*(ushort *)(piVar3[0xb] + 0xc);
+        if (((uVar11 < 0x10) || (bVar1 = (uVar11 - 1 & uVar11) == 0, bVar13 = bVar1 << 1, !bVar1))
+           || (uVar7 = uVar11, uVar11 == 0)) {
+          uVar7 = 0x10;
+        }
+        trapWord(6,uVar7,0);
+        iVar4 = uVar9 * 2 - (int)(uVar9 / uVar7) * (int)uVar7;
+        if (((uVar11 < 0x10) || (bVar1 = (uVar11 - 1 & uVar11) == 0, bVar13 = bVar1 << 1, !bVar1))
+           || (uVar11 == 0)) {
+          uVar11 = 0x10;
+        }
+        uVar5 = CMemoryHelper__New(0xffffffff84839630,(longlong)iVar4 * (longlong)(int)param_5,
+                                   0x20970006,uVar11);
+        *(undefined4 *)piVar3[0xe] = uVar5;
+        if (*(int *)piVar3[0xe] != 0) {
+          if ((param_5 & 0xffffffff) != 0) {
+            iVar12 = 0;
+            iVar10 = 0;
+            do {
+              iVar8 = iVar10 + *(int *)piVar3[0xe];
+              iVar10 = iVar10 + iVar4;
+              *(int *)(iVar12 + piVar3[0xe]) = iVar8;
+              *(undefined4 *)(iVar12 + piVar3[0xe] + 4) = 0;
+              iVar8 = iVar12 + piVar3[0xe];
+              iVar12 = iVar12 + 0xc;
+              trapWord(6,(ulonglong)*(ushort *)(piVar3[0xb] + 0xc),0);
+              *(uint *)(iVar8 + 8) = (uint)piVar3[0xd] / (uint)*(ushort *)(piVar3[0xb] + 0xc);
+              param_5 = param_5 - 1;
+            } while (param_5 != 0);
+          }
+          do {
+            uVar11 = (ulonglong)DAT_84844528;
+            if (in_RESERVE != '\0') {
+              DAT_84844528 = storeWordConditionalIndexed(uVar11 + 1,0,0xffffffff84844528);
+              bVar13 = 2;
+            }
+          } while (!(bool)(bVar13 >> 1 & 1));
+          piVar3[0xc] = (int)(uVar11 + 1);
+          return 0;
+        }
+      }
+    }
+    uVar2 = 0xffffffff8007000e;
+  }
+  return uVar2;
+}
+
+
+// 082A51EC8  LEAPCORE::CBuffer::Merge  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/buffer.cpp:208)
+
+void LEAPCORE__CBuffer__Merge(undefined8 param_1,ulonglong param_2)
+
+{
+  ulonglong uVar1;
+  int iVar2;
+  code *pcVar3;
+  int iVar4;
+  ulonglong uVar5;
+  longlong lVar6;
+  longlong lVar7;
+  double dVar8;
+  float local_70 [4];
+  undefined4 local_60;
+  undefined4 local_5c;
+  float *local_58;
+  undefined4 local_54;
+  undefined4 local_50;
+  uint local_4c;
+  undefined4 local_48;
+  undefined4 local_44;
+  undefined4 local_40;
+  undefined4 local_3c;
+  
+  iVar2 = FUN_82a8cfd4();
+  if (*(int *)(iVar2 + 0x3c) != 0) {
+    *(undefined4 *)(iVar2 + 0x40) = 0xffffffff;
+    if ((param_2 & 0xffffffff) != 0) {
+      iVar4 = 0;
+      uVar1 = 0;
+      do {
+        uVar5 = uVar1;
+        if (*(int *)(iVar4 + *(int *)(iVar2 + 0x38) + 4) != 0) {
+          *(int *)(iVar2 + 0x40) = (int)uVar5;
+          break;
+        }
+        iVar4 = iVar4 + 0xc;
+        uVar1 = uVar5 + 1;
+      } while ((uVar5 + 1 & 0xffffffff) < (param_2 & 0xffffffff));
+      uVar5 = uVar5 + 1;
+      if ((uVar5 & 0xffffffff) < (param_2 & 0xffffffff)) {
+        lVar7 = uVar5 * 0xc;
+        lVar6 = param_2 - uVar5;
+        dVar8 = 1.0;
+        do {
+          iVar4 = (int)lVar7;
+          if (*(int *)(iVar4 + *(int *)(iVar2 + 0x38) + 4) != 0) {
+            pcVar3 = (code *)OAPIPELINE__GetOptimalMatrixMixFunction(7,1,1,7);
+            local_70[0] = (float)dVar8;
+            local_58 = local_70;
+            local_60 = *(undefined4 *)(iVar4 + *(int *)(iVar2 + 0x38));
+            local_5c = *(undefined4 *)(*(int *)(iVar2 + 0x40) * 0xc + *(int *)(iVar2 + 0x38));
+            local_4c = *(uint *)(iVar2 + 0x34) >> 2;
+            local_54 = 0;
+            local_50 = 7;
+            local_48 = 1;
+            local_44 = 1;
+            local_40 = 1;
+            local_3c = 1;
+            (*pcVar3)(&local_60);
+            *(undefined4 *)(iVar4 + *(int *)(iVar2 + 0x38) + 4) = 0;
+          }
+          lVar6 = lVar6 + -1;
+          lVar7 = lVar7 + 0xc;
+        } while (lVar6 != 0);
+      }
+    }
+  }
+  return;
 }
 
 
@@ -60,6 +259,24 @@ void LEAPCORE__CBuffer__DecrementUserCount(int *param_1)
   uVar1 = param_1[9];
   param_1[9] = (int)((ulonglong)uVar1 - 1);
   if (((ulonglong)uVar1 - 1 == 0) && (param_1[10] != 0)) {
+    LEAPCORE__CBuffer___CBuffer(param_1);
+    operator_delete(param_1);
+  }
+  else {
+    (**(code **)(*param_1 + 0x14))(param_1);
+  }
+  return;
+}
+
+
+// 082A52360  LEAPCORE::CBuffer::MarkDestroyed  (<external>/xenon/xdknov12/core/private/xdk/xtl/audio/xaudio2/leap/core/buffer.cpp:333)
+
+void LEAPCORE__CBuffer__MarkDestroyed(int *param_1)
+
+{
+  (**(code **)(*param_1 + 8))();
+  param_1[10] = 1;
+  if (param_1[9] == 0) {
     LEAPCORE__CBuffer___CBuffer(param_1);
     operator_delete(param_1);
   }

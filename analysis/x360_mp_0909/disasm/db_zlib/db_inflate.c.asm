@@ -80,6 +80,90 @@ LAB_82b1e26c:
 ; 082B1E288  db_inflateInit2_  (db_zlib/db_inflate.c:91)
   082B1E288  7D8802A6             mfspr r12,LR
   082B1E28C  481602A1             bl 0x82c7e52c
+  082B1E290  9421FF90             stwu r1,-0x70(r1)
+  082B1E294  7C7F1B78             or r31,r3,r3
+  082B1E298  7C9E2378             or r30,r4,r4
+  082B1E29C  2B050000             cmplwi cr6,r5,0x0
+  082B1E2A0  419A0114             beq cr6,0x82b1e3b4
+  082B1E2A4  89650000             lbz r11,0x0(r5)
+  082B1E2A8  2B0B0031             cmplwi cr6,r11,0x31
+  082B1E2AC  409A0108             bne cr6,0x82b1e3b4
+  082B1E2B0  2B060030             cmplwi cr6,r6,0x30
+  082B1E2B4  409A0100             bne cr6,0x82b1e3b4
+  082B1E2B8  2B030000             cmplwi cr6,r3,0x0
+  082B1E2BC  419A00EC             beq cr6,0x82b1e3a8
+  082B1E2C0  81630020             lwz r11,0x20(r3)
+  082B1E2C4  3BA00000             li r29,0x0
+  082B1E2C8  93A30018             stw r29,0x18(r3)
+  082B1E2CC  2B0B0000             cmplwi cr6,r11,0x0
+  082B1E2D0  409A0014             bne cr6,0x82b1e2e4
+  082B1E2D4  3D6082B2             lis r11,-0x7d4e
+  082B1E2D8  93A30028             stw r29,0x28(r3)
+  082B1E2DC  394BF530             subi r10,r11,0xad0
+  082B1E2E0  91430020             stw r10,0x20(r3)
+LAB_82b1e2e4:
+  082B1E2E4  817F0024             lwz r11,0x24(r31)
+  082B1E2E8  2B0B0000             cmplwi cr6,r11,0x0
+  082B1E2EC  409A0010             bne cr6,0x82b1e2fc
+  082B1E2F0  3D6082B2             lis r11,-0x7d4e
+  082B1E2F4  394BF588             subi r10,r11,0xa78
+  082B1E2F8  915F0024             stw r10,0x24(r31)
+LAB_82b1e2fc:
+  082B1E2FC  817F0020             lwz r11,0x20(r31)
+  082B1E300  38A00014             li r5,0x14
+  082B1E304  38800001             li r4,0x1
+  082B1E308  807F0028             lwz r3,0x28(r31)
+  082B1E30C  7D6903A6             mtspr CTR,r11
+  082B1E310  4E800421             bctrl
+  082B1E314  2B030000             cmplwi cr6,r3,0x0
+  082B1E318  907F001C             stw r3,0x1c(r31)
+  082B1E31C  419A0068             beq cr6,0x82b1e384
+  082B1E320  93A30010             stw r29,0x10(r3)
+  082B1E324  39600001             li r11,0x1
+  082B1E328  815F001C             lwz r10,0x1c(r31)
+  082B1E32C  2F1E0000             cmpwi cr6,r30,0x0
+  082B1E330  93AA0008             stw r29,0x8(r10)
+  082B1E334  40980010             bge cr6,0x82b1e344
+  082B1E338  815F001C             lwz r10,0x1c(r31)
+  082B1E33C  7FDE00D0             neg r30,r30
+  082B1E340  916A0008             stw r11,0x8(r10)
+LAB_82b1e344:
+  082B1E344  2F1E0008             cmpwi cr6,r30,0x8
+  082B1E348  41980058             blt cr6,0x82b1e3a0
+  082B1E34C  2F1E000F             cmpwi cr6,r30,0xf
+  082B1E350  41990050             bgt cr6,0x82b1e3a0
+  082B1E354  815F001C             lwz r10,0x1c(r31)
+  082B1E358  38800000             li r4,0x0
+  082B1E35C  7D65F030             slw r5,r11,r30
+  082B1E360  93CA000C             stw r30,0xc(r10)
+  082B1E364  7FE3FB78             or r3,r31,r31
+  082B1E368  4BFFE649             bl 0x82b1c9b0
+  082B1E36C  813F001C             lwz r9,0x1c(r31)
+  082B1E370  2B030000             cmplwi cr6,r3,0x0
+  082B1E374  90690010             stw r3,0x10(r9)
+  082B1E378  7FE3FB78             or r3,r31,r31
+  082B1E37C  409A0014             bne cr6,0x82b1e390
+  082B1E380  4BFFFE71             bl 0x82b1e1f0
+LAB_82b1e384:
+  082B1E384  3860FFFC             li r3,-0x4
+  082B1E388  38210070             addi r1,r1,0x70
+  082B1E38C  481601F0             b 0x82c7e57c
+LAB_82b1e390:
+  082B1E390  4BFFFDD9             bl 0x82b1e168
+  082B1E394  38600000             li r3,0x0
+  082B1E398  38210070             addi r1,r1,0x70
+  082B1E39C  481601E0             b 0x82c7e57c
+LAB_82b1e3a0:
+  082B1E3A0  7FE3FB78             or r3,r31,r31
+  082B1E3A4  4BFFFE4D             bl 0x82b1e1f0
+LAB_82b1e3a8:
+  082B1E3A8  3860FFFE             li r3,-0x2
+  082B1E3AC  38210070             addi r1,r1,0x70
+  082B1E3B0  481601CC             b 0x82c7e57c
+LAB_82b1e3b4:
+  082B1E3B4  3860FFFA             li r3,-0x6
+  082B1E3B8  38210070             addi r1,r1,0x70
+  082B1E3BC  481601C0             b 0x82c7e57c
 
 ; 082B1E3C0  db_inflateInit_  (db_zlib/db_inflate.c:149)
   082B1E3C0  7CA62B78             or r6,r5,r5

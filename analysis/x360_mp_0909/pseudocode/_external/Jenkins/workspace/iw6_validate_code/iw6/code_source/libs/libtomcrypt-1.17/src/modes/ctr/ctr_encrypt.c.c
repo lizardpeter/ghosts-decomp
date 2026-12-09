@@ -2,10 +2,100 @@
 
 // 082CAD858  ctr_encrypt  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/libs/libtomcrypt-1.17/src/modes/ctr/ctr_encrypt.c:30)
 
-void ctr_encrypt(void)
+undefined8 ctr_encrypt(undefined8 param_1,longlong param_2,ulonglong param_3,longlong param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  uint uVar1;
+  uint uVar2;
+  byte *pbVar3;
+  longlong lVar4;
+  undefined8 uVar5;
+  int *piVar6;
+  char cVar7;
+  int iVar9;
+  ulonglong uVar8;
+  
+  lVar4 = FUN_82c7e520();
+  piVar6 = (int *)param_4;
+  uVar5 = cipher_is_valid(*piVar6);
+  if ((int)uVar5 != 0) {
+    return uVar5;
+  }
+  uVar1 = piVar6[1];
+  if (((((int)uVar1 < 1) || (0x80 < (int)uVar1)) || (uVar2 = piVar6[2], (int)uVar2 < 0)) ||
+     ((0x80 < (int)uVar2 || ((uVar1 & 3) != 0)))) {
+    return 0x10;
+  }
+  if ((uVar2 == uVar1) &&
+     ((*(code **)(&DAT_84dba2e0 + *piVar6 * 0x60) != (code *)0x0 &&
+      ((ulonglong)uVar1 <= (param_3 & 0xffffffff))))) {
+    uVar5 = (**(code **)(&DAT_84dba2e0 + *piVar6 * 0x60))
+                      (lVar4,param_2,(param_3 & 0xffffffff) / (ulonglong)uVar1,param_4 + 0x14,
+                       piVar6[3],param_4 + 0x114);
+    if ((int)uVar5 != 0) {
+      return uVar5;
+    }
+    param_3 = param_3 - (longlong)(int)((param_3 & 0xffffffff) / (ulonglong)(uint)piVar6[1]) *
+                        (longlong)piVar6[1];
+  }
+  do {
+    while( true ) {
+      if ((param_3 & 0xffffffff) == 0) {
+        return 0;
+      }
+      pbVar3 = (byte *)lVar4;
+      if (piVar6[2] == piVar6[1]) break;
+      if (piVar6[2] == 0) goto LAB_82cada0c;
+LAB_82cada68:
+      param_3 = param_3 - 1;
+      lVar4 = lVar4 + 1;
+      *(byte *)param_2 = *(byte *)((int)piVar6 + piVar6[2] + 0x94) ^ *pbVar3;
+      param_2 = param_2 + 1;
+      piVar6[2] = piVar6[2] + 1;
+    }
+    if (piVar6[3] == 0) {
+      iVar9 = 0;
+      if (0 < piVar6[4]) {
+        do {
+          cVar7 = *(char *)((int)piVar6 + iVar9 + 0x14) + '\x01';
+          *(char *)((int)piVar6 + iVar9 + 0x14) = cVar7;
+          if (cVar7 != '\0') break;
+          iVar9 = iVar9 + 1;
+        } while (iVar9 < piVar6[4]);
+      }
+    }
+    else {
+      iVar9 = piVar6[1] + -1;
+      if (piVar6[4] <= iVar9) {
+        do {
+          cVar7 = *(char *)((int)piVar6 + iVar9 + 0x14) + '\x01';
+          *(char *)((int)piVar6 + iVar9 + 0x14) = cVar7;
+          if (cVar7 != '\0') break;
+          iVar9 = iVar9 + -1;
+        } while (piVar6[4] <= iVar9);
+      }
+    }
+    uVar5 = (**(code **)(&DAT_84dba2bc + *piVar6 * 0x60))
+                      (param_4 + 0x14,param_4 + 0x94,param_4 + 0x114);
+    if ((int)uVar5 != 0) {
+      return uVar5;
+    }
+    piVar6[2] = 0;
+LAB_82cada0c:
+    if ((param_3 & 0xffffffff) < (ulonglong)(uint)piVar6[1]) goto LAB_82cada68;
+    iVar9 = 0;
+    if (0 < piVar6[1]) {
+      do {
+        *(uint *)((byte *)param_2 + iVar9) =
+             *(uint *)((int)piVar6 + iVar9 + 0x94) ^ *(uint *)(pbVar3 + iVar9);
+        iVar9 = iVar9 + 4;
+      } while (iVar9 < piVar6[1]);
+    }
+    uVar8 = (ulonglong)(uint)piVar6[1];
+    lVar4 = uVar8 + lVar4;
+    param_2 = uVar8 + param_2;
+    param_3 = param_3 - uVar8;
+    piVar6[2] = piVar6[1];
+  } while( true );
 }
 

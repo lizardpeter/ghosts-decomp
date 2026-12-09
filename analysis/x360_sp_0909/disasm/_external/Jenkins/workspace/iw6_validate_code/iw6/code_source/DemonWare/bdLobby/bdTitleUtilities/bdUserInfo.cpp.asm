@@ -28,6 +28,32 @@
 ; 082A6D6E0  bdUserInfo::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdTitleUtilities/bdUserInfo.cpp:22)
   082A6D6E0  7D8802A6             mfspr r12,LR
   082A6D6E4  4801F8F9             bl 0x82a8cfdc
+  082A6D6E8  3BE1FF90             subi r31,r1,0x70
+  082A6D6EC  9421FF90             stwu r1,-0x70(r1)
+  082A6D6F0  7C7E1B78             or r30,r3,r3
+  082A6D6F4  909F008C             stw r4,0x8c(r31)
+  082A6D6F8  7C9D2378             or r29,r4,r4
+  082A6D6FC  38830008             addi r4,r3,0x8
+  082A6D700  807D0000             lwz r3,0x0(r29)
+  082A6D704  4BFF5165             bl 0x82a62868
+  082A6D708  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082A6D70C  41820020             beq 0x82a6d72c
+  082A6D710  38A00040             li r5,0x40
+  082A6D714  807D0000             lwz r3,0x0(r29)
+  082A6D718  389E0010             addi r4,r30,0x10
+  082A6D71C  4BFF521D             bl 0x82a62938
+  082A6D720  546B063F             rlwinm. r11,r3,0x0,0x18,0x1f
+  082A6D724  39600001             li r11,0x1
+  082A6D728  40820008             bne 0x82a6d730
+LAB_82a6d72c:
+  082A6D72C  39600000             li r11,0x0
+LAB_82a6d730:
+  082A6D730  557E063E             rlwinm r30,r11,0x0,0x18,0x1f
+  082A6D734  7FA3EB78             or r3,r29,r29
+  082A6D738  4BE337A9             bl 0x828a0ee0
+  082A6D73C  7FC3F378             or r3,r30,r30
+  082A6D740  383F0070             addi r1,r31,0x70
+  082A6D744  4801F8E8             b 0x82a8d02c
 
 ; 082A6D678  bdUserInfo::sizeOf  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdTitleUtilities/bdUserInfo.cpp:30)
   082A6D678  38600050             li r3,0x50

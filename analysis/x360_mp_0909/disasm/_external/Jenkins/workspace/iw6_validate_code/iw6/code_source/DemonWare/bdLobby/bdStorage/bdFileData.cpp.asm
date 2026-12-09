@@ -23,6 +23,19 @@
 ; 082C59460  bdFileData::bdFileData  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdStorage/bdFileData.cpp:20)
   082C59460  7D8802A6             mfspr r12,LR
   082C59464  480250C9             bl 0x82c7e52c
+  082C59468  9421FF90             stwu r1,-0x70(r1)
+  082C5946C  7C7F1B78             or r31,r3,r3
+  082C59470  7C9E2378             or r30,r4,r4
+  082C59474  7CBD2B78             or r29,r5,r5
+  082C59478  4BFF7161             bl 0x82c505d8
+  082C5947C  3D60822B             lis r11,-0x7dd5
+  082C59480  93DF0004             stw r30,0x4(r31)
+  082C59484  93BF0008             stw r29,0x8(r31)
+  082C59488  7FE3FB78             or r3,r31,r31
+  082C5948C  396B33D0             addi r11,r11,0x33d0
+  082C59490  917F0000             stw r11,0x0(r31)
+  082C59494  38210070             addi r1,r1,0x70
+  082C59498  480250E4             b 0x82c7e57c
 
 ; 082C594A0  bdFileData::~bdFileData  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdStorage/bdFileData.cpp:24)
   082C594A0  3D60822B             lis r11,-0x7dd5
@@ -33,6 +46,21 @@
 ; 082C59518  bdFileData::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdStorage/bdFileData.cpp:28)
   082C59518  7D8802A6             mfspr r12,LR
   082C5951C  48025011             bl 0x82c7e52c
+  082C59520  3BE1FF90             subi r31,r1,0x70
+  082C59524  9421FF90             stwu r1,-0x70(r1)
+  082C59528  7C6B1B78             or r11,r3,r3
+  082C5952C  909F008C             stw r4,0x8c(r31)
+  082C59530  7C9E2378             or r30,r4,r4
+  082C59534  38A30008             addi r5,r3,0x8
+  082C59538  80640000             lwz r3,0x0(r4)
+  082C5953C  808B0004             lwz r4,0x4(r11)
+  082C59540  4BFF4AC1             bl 0x82c4e000
+  082C59544  7C7D1B78             or r29,r3,r3
+  082C59548  7FC3F378             or r3,r30,r30
+  082C5954C  4B6F75ED             bl 0x82350b38
+  082C59550  7FA3EB78             or r3,r29,r29
+  082C59554  383F0070             addi r1,r31,0x70
+  082C59558  48025024             b 0x82c7e57c
 
 ; 082C594B0  bdFileData::sizeOf  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdStorage/bdFileData.cpp:35)
   082C594B0  3860000C             li r3,0xc

@@ -22,51 +22,131 @@ void Material_Alloc(undefined8 param_1)
 
 // 082A93958  Load_CreateMaterialVertexShader  (gfx_d3d/r_material.cpp:833)
 
-void Load_CreateMaterialVertexShader(void)
+void Load_CreateMaterialVertexShader(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  ulonglong uVar1;
+  
+  uVar1 = FUN_82c7e524();
+  if (DAT_84af7688 == 0) {
+    MyAssertHandler(0xffffffff82253f98,0x342,0,0xffffffff82000c0c,0xffffffff82251804);
+  }
+  if ((uVar1 & 0xffffffff) != (param_2 + 4U & 0xffffffff)) {
+    MyAssertHandler(0xffffffff82253f98,0x343,0,0xffffffff82000c0c,0xffffffff82253f74);
+  }
+  XGRegisterVertexShader(*(undefined4 *)(param_2 + 4U),*(undefined4 *)((int)param_2 + 8));
+  return;
 }
 
 
 // 082A939E8  Load_CreateMaterialPixelShader  (gfx_d3d/r_material.cpp:846)
 
-void Load_CreateMaterialPixelShader(void)
+void Load_CreateMaterialPixelShader(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e524();
+  ulonglong uVar1;
+  undefined4 *puVar2;
+  
+  uVar1 = FUN_82c7e524();
+  if (DAT_84af7688 == 0) {
+    MyAssertHandler(0xffffffff82253f98,0x34f,0,0xffffffff82000c0c,0xffffffff82251804);
+  }
+  if ((uVar1 & 0xffffffff) != (param_2 + 4U & 0xffffffff)) {
+    MyAssertHandler(0xffffffff82253f98,0x350,0,0xffffffff82000c0c,0xffffffff82253f74);
+  }
+  puVar2 = (undefined4 *)(param_2 + 4U);
+  if (*(short *)((int)param_2 + 0xe) == 0) {
+    *puVar2 = 0;
+  }
+  else {
+    XGRegisterPixelShader(*puVar2,*(undefined4 *)((int)param_2 + 8));
+  }
+  return;
 }
 
 
 // 082A93A98  Load_BindVertexShader  (gfx_d3d/r_material.cpp:1661)
 
-void Load_BindVertexShader(void)
+void Load_BindVertexShader(undefined8 param_1,ulonglong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  int iVar1;
+  int iVar2;
+  ulonglong uVar3;
+  ulonglong uVar4;
+  uint uVar5;
+  int iVar6;
+  undefined4 local_50;
+  undefined4 local_4c;
+  undefined4 local_48;
+  
+  uVar3 = FUN_82c7e520();
+  uVar5 = 0;
+  uVar4 = param_2;
+  do {
+    uVar4 = uVar4 + 4;
+    if ((uVar4 & 0xffffffff) == (uVar3 & 0xffffffff)) break;
+    uVar5 = uVar5 + 1;
+  } while (uVar5 < 0x1a);
+  if (uVar5 == 0x1a) {
+    MyAssertHandler(0xffffffff82253f98,0x68b,0,0xffffffff82000c0c,0xffffffff82253ff8);
+  }
+  iVar6 = uVar5 * 4;
+  iVar1 = ((int *)param_2)[uVar5 + 1];
+  if (iVar1 != 0) {
+    iVar2 = *(int *)param_2;
+    if (iVar2 == 0) {
+      MyAssertHandler(0xffffffff82253f98,0x693,0,0xffffffff82000c0c,0xffffffff82253fec);
+    }
+    iVar2 = *(int *)(iVar6 + iVar2 + 4);
+    if (iVar2 != 0) {
+      iVar1 = *(int *)(iVar1 + 4);
+      if (iVar1 == 0) {
+        MyAssertHandler(0xffffffff82253f98,0x699,0,0xffffffff82000c0c,0xffffffff82045d70);
+      }
+      local_50 = *(undefined4 *)(iVar6 + -0x7d1fad10);
+      local_4c = *(undefined4 *)(&DAT_82244fa0 + iVar6);
+      local_48 = *(undefined4 *)(&DAT_82e05358 + iVar6);
+      D3DVertexShader_Bind(iVar1,0,iVar2,&local_50,0);
+    }
+  }
+  return;
 }
 
 
 // 082A93BC0  Material_FindTechniqueSet_FastFile  (gfx_d3d/r_material.cpp:1756)
 
-void Material_FindTechniqueSet_FastFile(void)
+undefined8 Material_FindTechniqueSet_FastFile(undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined8 uVar1;
+  undefined8 uVar2;
+  int iVar3;
+  
+  uVar1 = FUN_82c7e52c();
+  uVar2 = DB_FindXAssetHeader(7,uVar1,1);
+  if ((param_2 == 0) && (iVar3 = DB_IsXAssetDefault(7,uVar1), iVar3 != 0)) {
+    return 0;
+  }
+  return uVar2;
 }
 
 
 // 082A93C18  Material_FindTechniqueSet  (gfx_d3d/r_material.cpp:1768)
 
-void Material_FindTechniqueSet(void)
+undefined8 Material_FindTechniqueSet(undefined8 param_1,int param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  undefined8 uVar1;
+  undefined8 uVar2;
+  int iVar3;
+  
+  uVar1 = FUN_82c7e52c();
+  uVar2 = DB_FindXAssetHeader(7,uVar1,1);
+  if ((param_2 == 0) && (iVar3 = DB_IsXAssetDefault(7,uVar1), iVar3 != 0)) {
+    return 0;
+  }
+  return uVar2;
 }
 
 
@@ -105,11 +185,27 @@ bool Material_TransientDirtySortFinished(void)
 
 // 082A93CC8  Material_IsDefault  (gfx_d3d/r_material.cpp:2353)
 
-void Material_IsDefault(void)
+bool Material_IsDefault(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  int iVar1;
+  bool bVar2;
+  
+  iVar1 = FUN_82c7e528();
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff82253f98,0x932,0,0xffffffff82000c0c,0xffffffff82010338);
+  }
+  if (DAT_84aefcb4 == 0) {
+    MyAssertHandler(0xffffffff82253f98,0x933,0,0xffffffff82000c0c,0xffffffff82254014);
+  }
+  if ((*(int *)(iVar1 + 0x50) == *(int *)(DAT_84aefcb4 + 0x50)) &&
+     (*(int *)(iVar1 + 0x54) == *(int *)(DAT_84aefcb4 + 0x54))) {
+    bVar2 = *(int *)(DAT_84aefcb4 + 0x4c) == *(int *)(iVar1 + 0x4c);
+  }
+  else {
+    bVar2 = false;
+  }
+  return bVar2;
 }
 
 
@@ -186,11 +282,25 @@ void std___Push_heap<MaterialMemory_*,int,MaterialMemory,bool_(__cdecl*)(Materia
 
 // 082A93DB8  Material_RegisterHandle  (gfx_d3d/r_material.cpp:2500)
 
-void Material_RegisterHandle(void)
+ulonglong Material_RegisterHandle(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e528();
+  char *pcVar2;
+  ulonglong uVar1;
+  
+  pcVar2 = (char *)FUN_82c7e528();
+  if (pcVar2 == (char *)0x0) {
+    MyAssertHandler(0xffffffff82253f98,0x9c7,0,0xffffffff82000c0c,0xffffffff82000c10);
+  }
+  uVar1 = (ulonglong)DAT_84aefcb4;
+  if (uVar1 == 0) {
+    MyAssertHandler(0xffffffff82253f98,0x9c8,0,0xffffffff82000c0c,0xffffffff82254014);
+    uVar1 = (ulonglong)DAT_84aefcb4;
+  }
+  if (*pcVar2 != '\0') {
+    uVar1 = DB_FindXAssetHeader(5,pcVar2,1);
+  }
+  return uVar1;
 }
 
 
@@ -264,21 +374,70 @@ void std___Adjust_heap<MaterialMemory_*,int,MaterialMemory,bool_(__cdecl*)(Mater
 
 // 082A93E58  Material_RegisterRawImage  (gfx_d3d/r_material.cpp:2591)
 
-void Material_RegisterRawImage(void)
+int Material_RegisterRawImage(void)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  int iVar1;
+  
+  iVar1 = FUN_82c7e52c();
+  if (iVar1 == 0) {
+    MyAssertHandler(0xffffffff82253f98,0xa22,0,0xffffffff82000c0c,0xffffffff82000c10);
+  }
+  if (DAT_84aefcb4 == 0) {
+    MyAssertHandler(0xffffffff82253f98,0xa23,0,0xffffffff82000c0c,0xffffffff82254014);
+  }
+  return DAT_84aefcb4;
+}
+
+
+// 082A93ED8  R_GetMaterialMemory  (gfx_d3d/r_material.cpp:2615)
+
+undefined4 R_GetMaterialMemory(int param_1)
+
+{
+  int iVar1;
+  int iVar2;
+  
+  if (DAT_84aefcf4 != 0) {
+    iVar1 = 0;
+    if (0 < *(int *)(DAT_84aefcf4 + 0x31c)) {
+      iVar2 = 0;
+      do {
+        if (param_1 == *(int *)(iVar2 + *(int *)(DAT_84aefcf4 + 800))) {
+          return *(undefined4 *)(iVar1 * 8 + *(int *)(DAT_84aefcf4 + 800) + 4);
+        }
+        iVar1 = iVar1 + 1;
+        iVar2 = iVar2 + 8;
+      } while (iVar1 < *(int *)(DAT_84aefcf4 + 0x31c));
+    }
+  }
+  return 0;
 }
 
 
 // 082A93F38  R_GetMaterialList  (gfx_d3d/r_material.cpp:2633)
 
-void R_GetMaterialList(void)
+void R_GetMaterialList(undefined8 param_1,uint *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  uint uVar1;
+  uint uVar2;
+  uint uVar3;
+  uint *puVar4;
+  
+  uVar2 = FUN_82c7e52c();
+  puVar4 = param_2;
+  uVar3 = R_GetMaterialMemory();
+  if (uVar3 != 0) {
+    if (0x139f < *puVar4) {
+      MyAssertHandler(0xffffffff82253f98,0xa53,0,0xffffffff82000c0c,0xffffffff82254028);
+    }
+    uVar1 = *param_2;
+    param_2[uVar1 * 2 + 1] = uVar2;
+    param_2[uVar1 * 2 + 2] = uVar3;
+    *param_2 = *param_2 + 1;
+  }
+  return;
 }
 
 
@@ -331,7 +490,6 @@ void R_MaterialList_f(void)
     do {
       puVar1 = (undefined4 *)((int *)lVar6)[-1];
       if (puVar1 == (undefined4 *)0x0) {
-                    /* WARNING: Subroutine does not return */
         MyAssertHandler(0xffffffff82253f98,0xa79,0,0xffffffff82000c0c,0xffffffff82010338);
       }
       iVar2 = *(int *)lVar6;
@@ -362,13 +520,142 @@ void R_MaterialList_f(void)
 }
 
 
+// 082A94C20  std::_Make_heap<MaterialMemory_*,int,MaterialMemory,bool_(__cdecl*)(MaterialMemory_const_&,MaterialMemory_const_&)>  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/xb2sdk/include/xbox/algorithm:2658)
+
+void std___Make_heap<MaterialMemory_*,int,MaterialMemory,bool_(__cdecl*)(MaterialMemory_const_&,MaterialMemory_const_&)>
+               (undefined8 param_1,int param_2,undefined8 param_3)
+
+{
+  uint uVar1;
+  int iVar2;
+  int iVar3;
+  longlong lVar4;
+  longlong lVar5;
+  char cVar6;
+  longlong lVar7;
+  ulonglong uVar8;
+  int iVar9;
+  ulonglong uVar10;
+  ulonglong uVar11;
+  ulonglong uVar12;
+  ulonglong uVar13;
+  undefined8 local_50 [10];
+  
+  lVar4 = FUN_82c7e518();
+  iVar2 = (int)lVar4;
+  uVar1 = param_2 - iVar2 >> 3;
+  uVar10 = (longlong)(param_2 - iVar2 >> 4) + (ulonglong)((int)uVar1 < 0 && (uVar1 & 1) != 0);
+  if (0 < (longlong)uVar10) {
+    uVar8 = (uVar10 + 1 & 0x7fffffff) << 1;
+    lVar7 = (uVar10 & 0x1fffffff) * 8 + lVar4;
+    do {
+      lVar7 = lVar7 + -8;
+      local_50[0] = *(undefined8 *)lVar7;
+      uVar8 = uVar8 - 2;
+      uVar10 = uVar10 - 1;
+      iVar9 = (int)uVar8;
+      uVar13 = uVar8;
+      uVar11 = uVar10;
+      while (uVar12 = uVar13, iVar9 < (int)uVar1) {
+        lVar5 = (uVar12 & 0x1fffffff) * 8 + lVar4;
+        cVar6 = (*(code *)param_3)(lVar5,lVar5 + -8);
+        if (cVar6 != '\0') {
+          uVar12 = uVar12 - 1;
+        }
+        iVar9 = (int)((uVar12 & 0xffffffff) << 3);
+        iVar3 = (int)((uVar11 & 0xffffffff) << 3);
+        uVar13 = (uVar12 + 1 & 0x7fffffff) << 1;
+        *(undefined4 *)(iVar3 + iVar2) = *(undefined4 *)(iVar9 + iVar2);
+        *(undefined4 *)(iVar3 + iVar2 + 4) = *(undefined4 *)(iVar9 + iVar2 + 4);
+        iVar9 = (int)uVar13;
+        uVar11 = uVar12;
+      }
+      if ((uint)uVar12 == uVar1) {
+        iVar3 = (int)((uVar11 & 0xffffffff) << 3);
+        iVar9 = uVar1 * 8 + iVar2;
+        uVar11 = (longlong)(int)uVar1 - 1;
+        *(undefined4 *)(iVar3 + iVar2) = *(undefined4 *)(iVar9 + -8);
+        *(undefined4 *)(iVar3 + iVar2 + 4) = *(undefined4 *)(iVar9 + -4);
+      }
+      std___Push_heap<MaterialMemory_*,int,MaterialMemory,bool_(__cdecl*)(MaterialMemory_const_&,MaterialMemory_const_&)>
+                (lVar4,uVar11,uVar10,local_50,param_3);
+    } while (0 < (int)uVar10);
+  }
+  return;
+}
+
+
+// 082A95240  std::_Sort_heap<MaterialMemory_*,bool_(__cdecl*)(MaterialMemory_const_&,MaterialMemory_const_&)>  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/xb2sdk/include/xbox/algorithm:2700)
+
+void std___Sort_heap<MaterialMemory_*,bool_(__cdecl*)(MaterialMemory_const_&,MaterialMemory_const_&)>
+               (undefined8 param_1,longlong param_2,undefined8 param_3)
+
+{
+  longlong lVar1;
+  longlong lVar2;
+  undefined8 *puVar3;
+  undefined8 local_30 [6];
+  
+  lVar1 = FUN_82c7e52c();
+  lVar2 = param_2 - lVar1;
+  if (8 < (int)((uint)lVar2 & 0xfffffff8)) {
+    param_2 = param_2 + -8;
+    do {
+      puVar3 = (undefined8 *)param_2;
+      local_30[0] = *puVar3;
+      *(undefined4 *)puVar3 = *(undefined4 *)lVar1;
+      *(undefined4 *)((int)puVar3 + 4) = ((undefined4 *)lVar1)[1];
+      std___Adjust_heap<MaterialMemory_*,int,MaterialMemory,bool_(__cdecl*)(MaterialMemory_const_&,MaterialMemory_const_&)>
+                (lVar1,0,(int)lVar2 + -8 >> 3,local_30,param_3);
+      param_2 = param_2 + -8;
+      lVar2 = (param_2 - lVar1) + 8;
+    } while (8 < (int)((uint)lVar2 & 0xfffffff8));
+  }
+  return;
+}
+
+
 // 082A93FD8  R_Material2DList_f  (gfx_d3d/r_material.cpp:2705)
 
 void R_Material2DList_f(void)
 
 {
-                    /* WARNING: Subroutine does not return */
+  undefined4 *puVar2;
+  undefined8 uVar1;
+  longlong lVar3;
+  undefined2 *puVar4;
+  uint uVar5;
+  
   FUN_82c7e508();
+  Com_Printf(8,0xffffffff8206eb38);
+  lVar3 = 0;
+  uVar5 = 0;
+  if (DAT_84aefc8c != 0) {
+    puVar4 = &DAT_84aed480;
+    if (DAT_84aefc8c == 0) {
+      MyAssertHandler(0xffffffff82011ff0,0x746,0,0xffffffff82012040,0);
+      puVar4 = &DAT_84aed480;
+    }
+    do {
+      puVar2 = (undefined4 *)DB_GetMaterialAtIndex(*puVar4);
+      if (puVar2 == (undefined4 *)0x0) {
+        MyAssertHandler(0xffffffff82253f98,0xa9c,0,0xffffffff82000c0c,0xffffffff82010338);
+      }
+      if (*(char *)((int)puVar2 + 5) == '6') {
+        Com_Printf(8,0xffffffff822540c8,*puVar2);
+        lVar3 = lVar3 + 1;
+      }
+      uVar5 = uVar5 + 1;
+      puVar4 = puVar4 + 1;
+    } while (uVar5 < DAT_84aefc8c);
+  }
+  Com_Printf(8,0xffffffff8206eb38);
+  Com_Printf(8,0xffffffff822540ac,lVar3,DAT_84aefc8c);
+  Com_Printf(8,0xffffffff82254084,0xfff,4000);
+  uVar1 = Material_GetSortIndexHighwatermark();
+  Com_Printf(8,0xffffffff82254064,uVar1);
+  Com_Printf(8,0xffffffff821f7668);
+  return;
 }
 
 
@@ -380,7 +667,6 @@ undefined4 Material_GetName(ulonglong param_1)
   undefined4 *puVar1;
   
   if ((param_1 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82253f98,0xad5,0,0xffffffff82000c0c,0xffffffff82006258);
   }
   puVar1 = (undefined4 *)Material_FromHandle(param_1);
@@ -398,32 +684,50 @@ char * Material_GetNameWithoutPrefix(ulonglong param_1)
   undefined4 *puVar3;
   char *pcVar4;
   
-  if ((param_1 & 0xffffffff) != 0) {
-    puVar3 = (undefined4 *)Material_FromHandle(param_1);
-    pcVar2 = (char *)*puVar3;
-    cVar1 = *pcVar2;
-    pcVar4 = pcVar2;
-    while (cVar1 != '\0') {
-      if (cVar1 == '/') {
-        pcVar4 = pcVar2 + 1;
-      }
-      pcVar2 = pcVar2 + 1;
-      cVar1 = *pcVar2;
-    }
-    return pcVar4;
+  if ((param_1 & 0xffffffff) == 0) {
+    MyAssertHandler(0xffffffff82253f98,0xade,0,0xffffffff82000c0c,0xffffffff82006258);
   }
-                    /* WARNING: Subroutine does not return */
-  MyAssertHandler(0xffffffff82253f98,0xade,0,0xffffffff82000c0c,0xffffffff82006258);
+  puVar3 = (undefined4 *)Material_FromHandle(param_1);
+  pcVar2 = (char *)*puVar3;
+  cVar1 = *pcVar2;
+  pcVar4 = pcVar2;
+  while (cVar1 != '\0') {
+    if (cVar1 == '/') {
+      pcVar4 = pcVar2 + 1;
+    }
+    pcVar2 = pcVar2 + 1;
+    cVar1 = *pcVar2;
+  }
+  return pcVar4;
 }
 
 
 // 082A94228  Material_LoadBuiltIn  (gfx_d3d/r_material.cpp:2812)
 
-void Material_LoadBuiltIn(void)
+void Material_LoadBuiltIn(undefined8 param_1,longlong param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  int iVar1;
+  undefined4 uVar2;
+  undefined4 *puVar3;
+  
+  iVar1 = FUN_82c7e520();
+  if (0 < (int)param_2) {
+    puVar3 = (undefined4 *)(iVar1 + 4);
+    do {
+      if (*(int *)*puVar3 != 0) {
+        MyAssertHandler(0xffffffff82253f98,0xb01,0,0xffffffff82000c0c,0xffffffff822540d0);
+      }
+      uVar2 = DB_FindXAssetHeader(5,puVar3[-1],1);
+      *(undefined4 *)*puVar3 = uVar2;
+      if (*(int *)*puVar3 == 0) {
+        Com_Error(0,0xffffffff822540f8,puVar3[-1]);
+      }
+      param_2 = param_2 + -1;
+      puVar3 = puVar3 + 2;
+    } while (param_2 != 0);
+  }
+  return;
 }
 
 
@@ -458,7 +762,6 @@ void Material_Init(void)
   do {
     puVar1 = (undefined4 *)DB_GetMaterialAtIndex(lVar2);
     if (puVar1 == (undefined4 *)0x0) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82253f98,0xb7d,0,0xffffffff82000c0c,0xffffffff82254118);
     }
     memcpy(puVar1,DAT_84af0018,0x60);
@@ -484,13 +787,46 @@ void Material_FinishLoading(void)
 }
 
 
-// 082A94450  IsValidMaterialHandle  (gfx_d3d/r_material.cpp:3167)
+// 082A94438  ValidMaterialCallback  (gfx_d3d/r_material.cpp:3156)
 
-void IsValidMaterialHandle(void)
+void ValidMaterialCallback(int param_1,undefined1 *param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  if (*(int *)(param_2 + 4) != param_1) {
+    return;
+  }
+  *param_2 = 1;
+  return;
+}
+
+
+// 082A94450  IsValidMaterialHandle  (gfx_d3d/r_material.cpp:3167)
+
+undefined8 IsValidMaterialHandle(void)
+
+{
+  undefined4 *puVar2;
+  ulonglong uVar1;
+  undefined8 uVar3;
+  char local_30 [4];
+  undefined4 *local_2c;
+  
+  puVar2 = (undefined4 *)FUN_82c7e52c();
+  local_30[0] = '\0';
+  local_2c = puVar2;
+  DB_EnumXAssets(5,0xffffffff82a94438,local_30,1);
+  uVar1 = Material_FromHandle(puVar2);
+  if ((uVar1 & 3) != 0) {
+    MyAssertHandler(0xffffffff82253f98,0xc67,0,0xffffffff82000c0c,0xffffffff82254170);
+  }
+  if (local_30[0] == '\0') {
+    MyAssertHandler(0xffffffff82253f98,0xc68,0,0xffffffff82000c0c,0xffffffff82254150);
+  }
+  if (((puVar2 == (undefined4 *)0x0) || ((char *)*puVar2 == (char *)0x0)) ||
+     (uVar3 = 1, *(char *)*puVar2 == '\0')) {
+    uVar3 = 0;
+  }
+  return uVar3;
 }
 
 
@@ -501,70 +837,66 @@ void Material_Process2DTextureCoordsForAtlasing
                ulonglong param_5)
 
 {
-  int iVar2;
-  undefined8 uVar1;
-  ulonglong uVar3;
-  ulonglong uVar4;
+  uint uVar1;
+  uint uVar2;
+  int iVar4;
+  undefined8 uVar3;
   ulonglong uVar5;
+  ulonglong uVar6;
+  ulonglong uVar7;
+  ulonglong uVar8;
   float local_70;
   float local_6c;
   float local_68;
   float local_64 [25];
   
-  iVar2 = FUN_82c7e510();
+  iVar4 = FUN_82c7e510();
   if ((param_2 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82253f98,0xc73,0,0xffffffff82000c0c,0xffffffff82208428);
   }
   if ((param_3 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82253f98,0xc74,0,0xffffffff82000c0c,0xffffffff8220842c);
   }
   if ((param_4 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82253f98,0xc75,0,0xffffffff82000c0c,0xffffffff821f75b8);
   }
   if ((param_5 & 0xffffffff) == 0) {
-                    /* WARNING: Subroutine does not return */
     MyAssertHandler(0xffffffff82253f98,0xc76,0,0xffffffff82000c0c,0xffffffff821f75b4);
   }
-  if ((iVar2 != 0) && ((*(char *)(iVar2 + 7) != '\x01' || (*(char *)(iVar2 + 6) != '\x01')))) {
+  if ((iVar4 != 0) && ((*(char *)(iVar4 + 7) != '\x01' || (*(char *)(iVar4 + 6) != '\x01')))) {
     if (*(int *)(DAT_84a7d3d8 + 0x10) < 1) {
-                    /* WARNING: Subroutine does not return */
       MyAssertHandler(0xffffffff82253f98,0xc7d,0,0xffffffff82000c0c,0xffffffff82254274);
     }
-    if (*(char *)(iVar2 + 7) == '\0') {
-                    /* WARNING: Subroutine does not return */
+    if (*(char *)(iVar4 + 7) == '\0') {
       MyAssertHandler(0xffffffff82253f98,0xc7e,0,0xffffffff82000c0c,0xffffffff82254248);
     }
-    if (*(char *)(iVar2 + 6) == '\0') {
-                    /* WARNING: Subroutine does not return */
+    if (*(char *)(iVar4 + 6) == '\0') {
       MyAssertHandler(0xffffffff82253f98,0xc7f,0,0xffffffff82000c0c,0xffffffff82254220);
     }
-    if (((*(char *)(iVar2 + 7) != '\0') && (*(char *)(iVar2 + 6) != '\0')) &&
+    uVar2 = DAT_84aed3cc;
+    if (((*(char *)(iVar4 + 7) != '\0') && (*(char *)(iVar4 + 6) != '\0')) &&
        (0 < *(int *)(DAT_84a7d3d8 + 0x10))) {
-      uVar4 = (ulonglong)*(uint *)(DAT_84a7d3d8 + 0x10);
-      if (uVar4 == 0) {
-                    /* WARNING: Subroutine does not return */
+      uVar1 = *(uint *)(DAT_84a7d3d8 + 0x10);
+      uVar7 = (ulonglong)uVar1;
+      uVar6 = (ulonglong)DAT_84aed3cc;
+      if (uVar7 == 0) {
         MyAssertHandler(0xffffffff82253f98,0xc92,0,0xffffffff82000c0c,0xffffffff8225421c);
       }
-      uVar5 = (longlong)(int)(uint)*(byte *)(iVar2 + 6) * (longlong)(int)(uint)*(byte *)(iVar2 + 7);
-      if (uVar5 == 0) {
-                    /* WARNING: Subroutine does not return */
+      uVar8 = (longlong)(int)(uint)*(byte *)(iVar4 + 6) * (longlong)(int)(uint)*(byte *)(iVar4 + 7);
+      if (uVar8 == 0) {
         MyAssertHandler(0xffffffff82253f98,0xc94,0,0xffffffff82000c0c,0xffffffff82254210);
       }
-      uVar3 = (uVar5 * 1000) / uVar4;
-      trapWord(6,uVar4,0);
-      trapWord(6,uVar3,0);
-      uVar3 = ((longlong)(int)(DAT_84aed3cc - (int)(DAT_84aed3cc / uVar3) * (int)uVar3) *
-               (longlong)(int)*(uint *)(DAT_84a7d3d8 + 0x10) & 0xffffffffU) / 1000;
-      if (uVar5 <= uVar3) {
-        uVar1 = va(0xffffffff822541dc,uVar3,(ulonglong)DAT_84aed3cc,uVar4,uVar5);
-                    /* WARNING: Subroutine does not return */
-        MyAssertHandler(0xffffffff82253f98,0xc99,0,0xffffffff82001044,0xffffffff822541c4,uVar1);
+      uVar5 = (uVar8 * 1000) / uVar7;
+      trapWord(6,uVar7,0);
+      trapWord(6,uVar5,0);
+      uVar5 = ((longlong)(int)(uVar2 - (int)(uVar6 / uVar5) * (int)uVar5) * (longlong)(int)uVar1 &
+              0xffffffffU) / 1000;
+      if (uVar8 <= uVar5) {
+        uVar3 = va(0xffffffff822541dc,uVar5,uVar6,uVar7,uVar8);
+        MyAssertHandler(0xffffffff82253f98,0xc99,0,0xffffffff82001044,0xffffffff822541c4,uVar3);
       }
       TextureAtlas_GetCoords_ByIndex
-                (uVar3,*(undefined1 *)(iVar2 + 7),*(undefined1 *)(iVar2 + 6),&local_6c,&local_70,
+                (uVar5,*(undefined1 *)(iVar4 + 7),*(undefined1 *)(iVar4 + 6),&local_6c,&local_70,
                  local_64,&local_68);
       *(float *)param_2 = *(float *)param_2 * local_70 + local_6c;
       *(float *)param_3 = *(float *)param_3 * local_70 + local_6c;
@@ -659,14 +991,82 @@ void std___Insertion_sort1<MaterialMemory_*,bool_(__cdecl*)(MaterialMemory_const
 }
 
 
+// 082A94D28  std::_Med3<MaterialMemory_*,bool_(__cdecl*)(MaterialMemory_const_&,MaterialMemory_const_&)>  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/xb2sdk/include/xbox/algorithm:3683)
+
+void std___Med3<MaterialMemory_*,bool_(__cdecl*)(MaterialMemory_const_&,MaterialMemory_const_&)>
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,code *param_4)
+
+{
+  undefined8 *puVar1;
+  char cVar2;
+  undefined8 *puVar3;
+  undefined8 *puVar4;
+  undefined8 uVar5;
+  
+  puVar1 = (undefined8 *)FUN_82c7e528();
+  cVar2 = (*param_4)(param_2,puVar1);
+  puVar3 = (undefined8 *)param_2;
+  if (cVar2 != '\0') {
+    uVar5 = *puVar3;
+    *(undefined4 *)puVar3 = *(undefined4 *)puVar1;
+    *(undefined4 *)((int)puVar3 + 4) = *(undefined4 *)((int)puVar1 + 4);
+    *puVar1 = uVar5;
+  }
+  cVar2 = (*param_4)(param_3,param_2);
+  if (cVar2 != '\0') {
+    puVar4 = (undefined8 *)param_3;
+    uVar5 = *puVar4;
+    *(undefined4 *)puVar4 = *(undefined4 *)puVar3;
+    *(undefined4 *)((int)puVar4 + 4) = *(undefined4 *)((int)puVar3 + 4);
+    *puVar3 = uVar5;
+  }
+  cVar2 = (*param_4)(param_2,puVar1);
+  if (cVar2 != '\0') {
+    uVar5 = *puVar3;
+    *(undefined4 *)puVar3 = *(undefined4 *)puVar1;
+    *(undefined4 *)((int)puVar3 + 4) = *(undefined4 *)((int)puVar1 + 4);
+    *puVar1 = uVar5;
+  }
+  return;
+}
+
+
 // 082A94DE8  std::_Median<MaterialMemory_*,bool_(__cdecl*)(MaterialMemory_const_&,MaterialMemory_const_&)>  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/xb2sdk/include/xbox/algorithm:3695)
 
 void std___Median<MaterialMemory_*,bool_(__cdecl*)(MaterialMemory_const_&,MaterialMemory_const_&)>
-               (void)
+               (undefined8 param_1,longlong param_2,longlong param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  int iVar1;
+  ulonglong uVar2;
+  longlong lVar3;
+  uint uVar5;
+  ulonglong uVar4;
+  longlong lVar6;
+  
+  lVar3 = FUN_82c7e520();
+  iVar1 = (int)param_3 - (int)lVar3 >> 3;
+  if (iVar1 < 0x29) {
+    std___Med3<MaterialMemory_*,bool_(__cdecl*)(MaterialMemory_const_&,MaterialMemory_const_&)>
+              (lVar3,param_2,param_3);
+  }
+  else {
+    uVar5 = iVar1 + 1;
+    uVar4 = (longlong)((int)uVar5 >> 3) + (ulonglong)((int)uVar5 < 0 && (uVar5 & 7) != 0);
+    uVar2 = uVar4 & 0x1fffffff;
+    uVar4 = uVar4 & 0xfffffff;
+    lVar6 = uVar2 * 8 + lVar3;
+    std___Med3<MaterialMemory_*,bool_(__cdecl*)(MaterialMemory_const_&,MaterialMemory_const_&)>
+              (lVar3,lVar6,uVar4 * 0x10 + lVar3);
+    std___Med3<MaterialMemory_*,bool_(__cdecl*)(MaterialMemory_const_&,MaterialMemory_const_&)>
+              (param_2 + uVar2 * -8,param_2,uVar2 * 8 + param_2,param_4);
+    lVar3 = param_3 + uVar2 * -8;
+    std___Med3<MaterialMemory_*,bool_(__cdecl*)(MaterialMemory_const_&,MaterialMemory_const_&)>
+              (param_3 + uVar4 * -0x10,lVar3,param_3,param_4);
+    std___Med3<MaterialMemory_*,bool_(__cdecl*)(MaterialMemory_const_&,MaterialMemory_const_&)>
+              (lVar6,param_2,lVar3,param_4);
+  }
+  return;
 }
 
 
@@ -821,10 +1221,61 @@ std___Unguarded_partition<MaterialMemory_*,bool_(__cdecl*)(MaterialMemory_const_
 // 082A952C0  std::_Sort<MaterialMemory_*,int,bool_(__cdecl*)(MaterialMemory_const_&,MaterialMemory_const_&)>  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/xb2sdk/include/xbox/algorithm:3771)
 
 void std___Sort<MaterialMemory_*,int,bool_(__cdecl*)(MaterialMemory_const_&,MaterialMemory_const_&)>
-               (void)
+               (undefined8 param_1,ulonglong param_2,ulonglong param_3,undefined8 param_4)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e520();
+  ulonglong uVar1;
+  int iVar2;
+  ulonglong uVar3;
+  ulonglong uVar4;
+  int iVar5;
+  uint local_40;
+  uint local_3c;
+  
+  uVar1 = FUN_82c7e520();
+  iVar2 = (int)param_2 - (int)uVar1;
+  do {
+    iVar2 = iVar2 >> 3;
+    if (iVar2 < 0x21) {
+LAB_82a95378:
+      if (1 < iVar2) {
+        std___Insertion_sort1<MaterialMemory_*,bool_(__cdecl*)(MaterialMemory_const_&,MaterialMemory_const_&),MaterialMemory>
+                  (uVar1,param_2,param_4,0);
+      }
+      return;
+    }
+    iVar5 = (int)param_3;
+    if (iVar5 < 1) {
+      if (0x20 < iVar2) {
+        if (1 < iVar2) {
+          std___Make_heap<MaterialMemory_*,int,MaterialMemory,bool_(__cdecl*)(MaterialMemory_const_&,MaterialMemory_const_&)>
+                    (uVar1,param_2,param_4,0,0);
+        }
+        std___Sort_heap<MaterialMemory_*,bool_(__cdecl*)(MaterialMemory_const_&,MaterialMemory_const_&)>
+                  (uVar1,param_2,param_4);
+        return;
+      }
+      goto LAB_82a95378;
+    }
+    std___Unguarded_partition<MaterialMemory_*,bool_(__cdecl*)(MaterialMemory_const_&,MaterialMemory_const_&)>
+              (&local_40,uVar1,param_2,param_4);
+    param_3 = (longlong)(iVar5 >> 1) + (ulonglong)(iVar5 < 0 && (param_3 & 1) != 0);
+    param_3 = (longlong)((int)param_3 >> 1) + (ulonglong)((int)param_3 < 0 && (param_3 & 1) != 0) +
+              param_3;
+    uVar4 = (ulonglong)local_3c;
+    uVar3 = (ulonglong)local_40;
+    if ((int)(local_40 - (int)uVar1 & 0xfffffff8) < (int)((int)param_2 - local_3c & 0xfffffff8)) {
+      std___Sort<MaterialMemory_*,int,bool_(__cdecl*)(MaterialMemory_const_&,MaterialMemory_const_&)>
+                (uVar1,uVar3,param_3,param_4);
+      uVar1 = uVar4;
+      uVar3 = param_2;
+    }
+    else {
+      std___Sort<MaterialMemory_*,int,bool_(__cdecl*)(MaterialMemory_const_&,MaterialMemory_const_&)>
+                (uVar4,param_2,param_3,param_4);
+    }
+    iVar2 = (int)uVar3 - (int)uVar1;
+    param_2 = uVar3;
+  } while( true );
 }
 

@@ -54,10 +54,103 @@ LAB_82bf079c:
 ; 082BF07A8  PacketProcessorSubmit  (<external>/xenon/xdknov12/core/private/xdk/xtl/xhv2/packets.c:117)
   082BF07A8  7D8802A6             mfspr r12,LR
   082BF07AC  4808DD7D             bl 0x82c7e528
+  082BF07B0  9421FF80             stwu r1,-0x80(r1)
+  082BF07B4  83E30000             lwz r31,0x0(r3)
+  082BF07B8  7C7E1B78             or r30,r3,r3
+  082BF07BC  7C9D2378             or r29,r4,r4
+  082BF07C0  3B800000             li r28,0x0
+  082BF07C4  2B1F0000             cmplwi cr6,r31,0x0
+  082BF07C8  419A005C             beq cr6,0x82bf0824
+  082BF07CC  81630004             lwz r11,0x4(r3)
+  082BF07D0  7F1F5840             cmplw cr6,r31,r11
+  082BF07D4  409A0008             bne cr6,0x82bf07dc
+  082BF07D8  93830004             stw r28,0x4(r3)
+LAB_82bf07dc:
+  082BF07DC  817F0004             lwz r11,0x4(r31)
+  082BF07E0  38A00008             li r5,0x8
+  082BF07E4  38800000             li r4,0x0
+  082BF07E8  7FE3FB78             or r3,r31,r31
+  082BF07EC  917E0000             stw r11,0x0(r30)
+  082BF07F0  939F0004             stw r28,0x4(r31)
+  082BF07F4  4BFE8F5D             bl 0x82bd9750
+  082BF07F8  39400103             li r10,0x103
+  082BF07FC  939D0004             stw r28,0x4(r29)
+  082BF0800  397E0008             addi r11,r30,0x8
+  082BF0804  915D0000             stw r10,0x0(r29)
+  082BF0808  93BF0000             stw r29,0x0(r31)
+  082BF080C  939F0004             stw r28,0x4(r31)
+  082BF0810  815E000C             lwz r10,0xc(r30)
+  082BF0814  2B0A0000             cmplwi cr6,r10,0x0
+  082BF0818  419A0018             beq cr6,0x82bf0830
+  082BF081C  93EA0004             stw r31,0x4(r10)
+  082BF0820  48000014             b 0x82bf0834
+LAB_82bf0824:
+  082BF0824  3F808007             lis r28,-0x7ff9
+  082BF0828  639C007A             ori r28,r28,0x7a
+  082BF082C  4800000C             b 0x82bf0838
+LAB_82bf0830:
+  082BF0830  93EB0000             stw r31,0x0(r11)
+LAB_82bf0834:
+  082BF0834  93EB0004             stw r31,0x4(r11)
+LAB_82bf0838:
+  082BF0838  7F83E378             or r3,r28,r28
+  082BF083C  38210080             addi r1,r1,0x80
+  082BF0840  4808DD38             b 0x82c7e578
 
 ; 082BF0930  PacketProcessorCreate  (<external>/xenon/xdknov12/core/private/xdk/xtl/xhv2/packets.c:219)
   082BF0930  7D8802A6             mfspr r12,LR
   082BF0934  4808DBF1             bl 0x82c7e524
+  082BF0938  9421FF80             stwu r1,-0x80(r1)
+  082BF093C  7C9B2378             or r27,r4,r4
+  082BF0940  3C80618A             lis r4,0x618a
+  082BF0944  7C7E1B78             or r30,r3,r3
+  082BF0948  38600014             li r3,0x14
+  082BF094C  60848005             ori r4,r4,0x8005
+  082BF0950  3B800000             li r28,0x0
+  082BF0954  4BD49065             bl 0x829399b8
+  082BF0958  7C7F1B79             or. r31,r3,r3
+  082BF095C  40820028             bne 0x82bf0984
+LAB_82bf0960:
+  082BF0960  3F808007             lis r28,-0x7ff9
+  082BF0964  7FE3FB78             or r3,r31,r31
+  082BF0968  639C000E             ori r28,r28,0xe
+  082BF096C  4BFFFEDD             bl 0x82bf0848
+  082BF0970  3BE00000             li r31,0x0
+LAB_82bf0974:
+  082BF0974  93FB0000             stw r31,0x0(r27)
+  082BF0978  7F83E378             or r3,r28,r28
+  082BF097C  38210080             addi r1,r1,0x80
+  082BF0980  4808DBF4             b 0x82c7e574
+LAB_82bf0984:
+  082BF0984  57DD1838             rlwinm r29,r30,0x3,0x0,0x1c
+  082BF0988  3C80618A             lis r4,0x618a
+  082BF098C  7FA3EB78             or r3,r29,r29
+  082BF0990  60840003             ori r4,r4,0x3
+  082BF0994  4BD49025             bl 0x829399b8
+  082BF0998  28030000             cmplwi r3,0x0
+  082BF099C  907F0010             stw r3,0x10(r31)
+  082BF09A0  4182FFC0             beq 0x82bf0960
+  082BF09A4  2B1E0000             cmplwi cr6,r30,0x0
+  082BF09A8  419AFFCC             beq cr6,0x82bf0974
+  082BF09AC  7FC903A6             mtspr CTR,r30
+  082BF09B0  7FAAEB78             or r10,r29,r29
+LAB_82bf09b4:
+  082BF09B4  817F0010             lwz r11,0x10(r31)
+  082BF09B8  394AFFF8             subi r10,r10,0x8
+  082BF09BC  39200000             li r9,0x0
+  082BF09C0  7D6B5214             add r11,r11,r10
+  082BF09C4  912B0004             stw r9,0x4(r11)
+  082BF09C8  813F0004             lwz r9,0x4(r31)
+  082BF09CC  2B090000             cmplwi cr6,r9,0x0
+  082BF09D0  419A000C             beq cr6,0x82bf09dc
+  082BF09D4  91690004             stw r11,0x4(r9)
+  082BF09D8  48000008             b 0x82bf09e0
+LAB_82bf09dc:
+  082BF09DC  917F0000             stw r11,0x0(r31)
+LAB_82bf09e0:
+  082BF09E0  917F0004             stw r11,0x4(r31)
+  082BF09E4  4200FFD0             bdnz 0x82bf09b4
+  082BF09E8  4BFFFF8C             b 0x82bf0974
 
 ; 082BF0848  PacketProcessorDestroy  (<external>/xenon/xdknov12/core/private/xdk/xtl/xhv2/packets.c:290)
   082BF0848  7D8802A6             mfspr r12,LR

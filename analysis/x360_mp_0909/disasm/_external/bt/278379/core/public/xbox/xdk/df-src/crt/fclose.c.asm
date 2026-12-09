@@ -50,3 +50,44 @@ LAB_82c82edc:
 ; 082C82DB8  _fclose_nolock  (<external>/bt/278379/core/public/xbox/xdk/df-src/crt/fclose.c:85)
   082C82DB8  7D8802A6             mfspr r12,LR
   082C82DBC  4BFFB771             bl 0x82c7e52c
+  082C82DC0  9421FF90             stwu r1,-0x70(r1)
+  082C82DC4  7C7F1B78             or r31,r3,r3
+  082C82DC8  3BC0FFFF             li r30,-0x1
+  082C82DCC  2B030000             cmplwi cr6,r3,0x0
+  082C82DD0  409A001C             bne cr6,0x82c82dec
+  082C82DD4  48003465             bl 0x82c86238
+  082C82DD8  39600016             li r11,0x16
+  082C82DDC  91630000             stw r11,0x0(r3)
+  082C82DE0  48007B21             bl 0x82c8a900
+  082C82DE4  3860FFFF             li r3,-0x1
+  082C82DE8  48000064             b 0x82c82e4c
+LAB_82c82dec:
+  082C82DEC  817F000C             lwz r11,0xc(r31)
+  082C82DF0  3BA00000             li r29,0x0
+  082C82DF4  716B0083             andi. r11,r11,0x83
+  082C82DF8  2C0B0000             cmpwi r11,0x0
+  082C82DFC  41820048             beq 0x82c82e44
+  082C82E00  7FE3FB78             or r3,r31,r31
+  082C82E04  48000D45             bl 0x82c83b48
+  082C82E08  7C7E1B78             or r30,r3,r3
+  082C82E0C  7FE3FB78             or r3,r31,r31
+  082C82E10  4800C191             bl 0x82c8efa0
+  082C82E14  7FE3FB78             or r3,r31,r31
+  082C82E18  48009761             bl 0x82c8c578
+  082C82E1C  4800C025             bl 0x82c8ee40
+  082C82E20  2C030000             cmpwi r3,0x0
+  082C82E24  4080000C             bge 0x82c82e30
+  082C82E28  3BC0FFFF             li r30,-0x1
+  082C82E2C  48000018             b 0x82c82e44
+LAB_82c82e30:
+  082C82E30  807F001C             lwz r3,0x1c(r31)
+  082C82E34  2B030000             cmplwi cr6,r3,0x0
+  082C82E38  419A000C             beq cr6,0x82c82e44
+  082C82E3C  4BCECD2D             bl 0x8296fb68
+  082C82E40  93BF001C             stw r29,0x1c(r31)
+LAB_82c82e44:
+  082C82E44  7FC3F378             or r3,r30,r30
+  082C82E48  93BF000C             stw r29,0xc(r31)
+LAB_82c82e4c:
+  082C82E4C  38210070             addi r1,r1,0x70
+  082C82E50  4BFFB72C             b 0x82c7e57c

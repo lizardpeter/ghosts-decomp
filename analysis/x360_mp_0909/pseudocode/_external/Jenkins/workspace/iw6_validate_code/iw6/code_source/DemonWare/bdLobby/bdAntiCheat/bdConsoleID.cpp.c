@@ -60,11 +60,17 @@ LAB_82c6eb50:
 
 // 082C6ECB0  bdConsoleID::deserialize  (<external>/Jenkins/workspace/iw6_validate_code/iw6/code_source/DemonWare/bdLobby/bdAntiCheat/bdConsoleID.cpp:40)
 
-void bdConsoleID__deserialize(void)
+undefined8 bdConsoleID__deserialize(undefined8 param_1,undefined8 param_2)
 
 {
-                    /* WARNING: Subroutine does not return */
-  FUN_82c7e52c();
+  longlong lVar1;
+  undefined8 uVar2;
+  undefined1 local_30 [48];
+  
+  lVar1 = FUN_82c7e52c();
+  uVar2 = bdByteBuffer__readBlob(*(undefined4 *)param_2,lVar1 + 4,local_30);
+  bdReference<bdByteBuffer>___bdReference<bdByteBuffer>(param_2);
+  return uVar2;
 }
 
 
