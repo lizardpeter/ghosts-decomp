@@ -1,10 +1,14 @@
-// Pre-analysis script for every build: check the JVM heap actually available (abort below 8 GB), and run
-// the analyzers that have exhausted the heap on these binaries with a single thread.
+// Pre-analysis script for every build: check the JVM heap actually available (abort below 8 GB), run the
+// analyzers that have exhausted the heap on these binaries with a single thread, and turn off the analyzers a
+// build names in target.toml (`ghidra_disable_analyzers`, passed here as arguments).
 //
 // On BO1 (black-ops-1-decomp) the larger builds ran out of heap inside the x86 constant-propagation analyzer
 // within minutes; after that the program database is unusable for every later step.
 //@category IW6
+import java.util.Arrays;
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
 
 import ghidra.app.util.headless.HeadlessScript;
 
@@ -21,6 +25,16 @@ public class PrepAnalysis extends HeadlessScript {
 		}
 
 		Map<String, String> options = getCurrentAnalysisOptionsAndValues(currentProgram);
+		Set<String> disable = new HashSet<>(Arrays.asList(getScriptArgs()));
+		for (String name : disable) {
+			if (!options.containsKey(name)) {
+				printerr("no analyzer named '" + name + "' to disable; aborting");
+				setHeadlessContinuationOption(HeadlessContinuationOption.ABORT_AND_DELETE);
+				return;
+			}
+			setAnalysisOption(currentProgram, name, "false");
+			println("disabled analyzer: " + name);
+		}
 		for (Map.Entry<String, String> e : options.entrySet()) {
 			String name = e.getKey();
 			if (name.contains("Constant Reference Analyzer") || name.contains("Decompiler Switch Analysis")

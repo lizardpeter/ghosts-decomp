@@ -102,10 +102,18 @@ also holds the "fast server" and demo builds and the default launch images (not 
   - Its PDB importer stops on an Xbox GPU register struct (`ArrayIndexOutOfBoundsException` in
     `DefaultCompositeMember.isGoodAlignment`, on big-endian bitfields) and drops the whole PDB.
   - It has no exception-directory (.pdata) support for PowerPC, which is where it normally gets function bounds.
-  So these builds run with `ghidra_pdb = false` and `ghidra_seed_functions = true`: tools/ghidra/SeedFunctions.java
-  creates and names every PDB function from analysis/<build>/pdb/functions.tsv before analysis. Types come from
-  analysis/<build>/pdb/types.h (resymc), not Ghidra. A first run without seeding found 22,199 of the SP client's
-  36,070 functions, unnamed.
+  - Its "Non-Returning Functions - Discovered" analyzer misreads PowerPC returns. It marked 38 functions no-return,
+    among them `__savegprlr` and its entry points (the register-save chain nearly every prologue calls: each
+    entry falls through to the next before the shared `blr`), `sprintf`, `Vec3Cross` and `MatrixTransformVector`
+    (whose returns sit past undecodable VMX128 code). Its flow repair then cleared the code after every call to
+    them: in the MP client 2,995 seeded functions lost their bodies and were deleted, and 12,555 more were cut
+    below 90% of their PDB size.
+  So these builds run with `ghidra_pdb = false` (and the PDB withheld from the import folder, where Ghidra would
+  find it by GUID and load it anyway), `ghidra_seed_functions = true` (tools/ghidra/SeedFunctions.java creates
+  and names every PDB function from analysis/<build>/pdb/functions.tsv before analysis) and
+  `ghidra_disable_analyzers = ["Non-Returning Functions - Discovered"]`; the known no-return names (exit, abort,
+  longjmp...) still apply. Types come from analysis/<build>/pdb/types.h (resymc), not Ghidra. Without seeding, a
+  first run found 22,199 of the SP client's 36,070 functions, unnamed.
   Stock Ghidra does not decode the Xenon-only VMX128 instructions, so functions using them disassemble only partly.
 - `locals.tsv` is empty for these builds, as for the x64 servers: tools/pdb/extract.py reads only 32-bit x86
   frame records.

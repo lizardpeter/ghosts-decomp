@@ -21,6 +21,13 @@ The Xbox One server was analysed **blind** (Ghidra without its PDB, `ghidra_pdb 
 PS4 server, then scored against its own PDB/MAP names (`tools/match/validate.py`; folded functions count as
 correct when their name sets intersect).
 
+**That analysis was not fully blind.** Ghidra finds a PDB by its GUID in the import folder and loads it on its own,
+so the October run of `iw6_ds_xb3` applied its PDB anyway (17,583 of its 18,152 functions carry PDB names). The
+matcher reads no names from the target side, so the names did not leak into matching; the PDB's function bounds
+did, and the Store build has no such bounds, so the precision below is somewhat optimistic. The pipeline now moves
+the PDB out of the import folder for `ghidra_pdb = false` builds; the table below stands until `iw6_ds_xb3` is
+re-analysed and re-scored.
+
 | method | correct | wrong | precision |
 |---|---:|---:|---:|
 | string | 1,407 | 3 | 99.8% |

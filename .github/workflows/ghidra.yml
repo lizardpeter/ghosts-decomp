@@ -90,6 +90,11 @@ jobs:
           # ghidra_pdb = false analyses a symbol build blind (as a matcher ground-truth pair); its PDB tables still
           # come from tools/pdb/extract.py
           usepdb=$(python3 -c "import tomllib; b=[b for b in tomllib.load(open('target.toml','rb'))['build'] if b['id']=='${{ matrix.build }}'][0]; print(b.get('ghidra_pdb', True))")
+          if [ -f /tmp/in/${{ matrix.build }}.pdb ] && [ "$usepdb" != "True" ]; then
+            # Ghidra finds a PDB by GUID in the import folder and applies it on its own, so a build analysed
+            # without its PDB must not have it there
+            mkdir -p /tmp/pdb-withheld && mv /tmp/in/${{ matrix.build }}.pdb /tmp/pdb-withheld/
+          fi
           if [ -f /tmp/in/${{ matrix.build }}.pdb ] && [ "$usepdb" = "True" ]; then
             pdbargs=(-preScript PrepPdb.java /tmp/in/${{ matrix.build }}.pdb
                      -postScript ApplyPdbNames.java "$GITHUB_WORKSPACE/analysis/${{ matrix.build }}/pdb/locals.tsv")
@@ -101,6 +106,8 @@ jobs:
           # ghidra_seed_functions: create the PDB's functions from tools/pdb/extract.py's table before analysis,
           # for builds whose PDB Ghidra's importer cannot load (tools/ghidra/SeedFunctions.java)
           seed=$(python3 -c "import tomllib; b=[b for b in tomllib.load(open('target.toml','rb'))['build'] if b['id']=='${{ matrix.build }}'][0]; print(b.get('ghidra_seed_functions', False))")
+          # ghidra_disable_analyzers: analyzers turned off for this build (PrepAnalysis.java)
+          mapfile -t disable < <(python3 -c "import tomllib; b=[b for b in tomllib.load(open('target.toml','rb'))['build'] if b['id']=='${{ matrix.build }}'][0]; print('\n'.join(b.get('ghidra_disable_analyzers', [])))" | sed '/^$/d')
           seedargs=()
           if [ "$seed" = "True" ]; then
             seedargs=(-preScript SeedFunctions.java "$GITHUB_WORKSPACE/analysis/${{ matrix.build }}/pdb/functions.tsv")
@@ -109,7 +116,7 @@ jobs:
             -import /tmp/in/${{ matrix.build }}.exe \
             "${langargs[@]}" \
             -scriptPath tools/ghidra \
-            -preScript PrepAnalysis.java \
+            -preScript PrepAnalysis.java "${disable[@]}" \
             "${seedargs[@]}" \
             "${pdbargs[@]}" \
             -postScript ExportAll.java /tmp/raw \
