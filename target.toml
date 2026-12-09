@@ -112,7 +112,7 @@ map = { key = "ghosts/Ghosts/Call of Duty - Ghosts Xbox 360 Server/iw6_ds.map", 
 [[build]]
 id = "x360_mp_0909"
 kind = "reference"
-analyze = true
+analyze = false
 timestamp = "2013-09-08T15:24:33Z"
 original_name = "2-iw6mp.exe"
 ghidra_language = "PowerPC:BE:64:A2ALT-32addr"  # Ghidra has no PE opinion for machine 0x1F2: name it
@@ -131,7 +131,7 @@ map = { key = "ghosts/exes/[X360] Call of Duty Ghosts [2013-09-09] (PE+MAP+PDB)/
 [[build]]
 id = "x360_sp_0909"
 kind = "reference"
-analyze = true
+analyze = false
 timestamp = "2013-09-08T15:24:52Z"
 original_name = "1-iw6sp.exe"
 ghidra_language = "PowerPC:BE:64:A2ALT-32addr"  # Ghidra has no PE opinion for machine 0x1F2: name it

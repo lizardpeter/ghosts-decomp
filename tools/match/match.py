@@ -461,21 +461,30 @@ HEADER = "target_va\tref_build\tref_va\tref_name\tsource\tmethod\tconfidence\tev
 def merge(tgt_id):
     """match/functions.tsv: every reference's pairs (match/<reference>.tsv), the references taken in target.toml
     order. A target function keeps the pair from the first reference that matched it; a later reference only
-    fills functions nothing earlier matched, and a disagreement (same function, a different name) is listed in
-    match/conflicts.tsv rather than resolved."""
+    fills functions nothing earlier matched, and never with a name an earlier reference gave another function.
+    Disagreements (same function, another name; same name, another function) are listed in match/conflicts.tsv
+    rather than resolved."""
     import tomllib
     out = ROOT / "analysis" / tgt_id / "match"
     order = [b["id"] for b in tomllib.load(open(ROOT / "target.toml", "rb"))["build"]]
     refs = sorted((p for p in out.glob("*.tsv") if p.stem in order and p.stem != tgt_id),
                   key=lambda p: order.index(p.stem))
     rows, conflicts = {}, []
+    named = {}  # name -> target function, from the references already merged
     for p in refs:
+        mine = {}
         for r in read_tsv(p):
-            t = r["target_va"]
-            if t not in rows:
+            t, name = r["target_va"], r["ref_name"]
+            if t in rows:
+                if name != rows[t]["ref_name"]:
+                    conflicts.append((t, rows[t], r))
+            elif name in named and named[name] != t:
+                conflicts.append((t, rows[named[name]], r))  # an earlier reference put this name elsewhere
+            else:
                 rows[t] = r
-            elif r["ref_name"] != rows[t]["ref_name"]:
-                conflicts.append((t, rows[t], r))
+                mine.setdefault(name, t)
+        for name, t in mine.items():
+            named.setdefault(name, t)
     cols = HEADER.rstrip("\n").split("\t")
     with open(out / "functions.tsv", "w", newline="\n") as f:
         f.write(HEADER)

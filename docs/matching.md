@@ -79,18 +79,23 @@ builds inline. A string unique to such a helper on the 360 then belongs to its c
 the PS4 server and the Store build. Across architectures the matcher therefore refuses a pair whose target is more
 than 2.5 times the reference's size, whatever the method.
 
-First measurement, MP client against the Store build, on the first Ghidra run, whose 360 call graph was damaged
-(docs/retail-builds.md), so propagation is weak; to be redone on the corrected run:
+Measured with the corrected Ghidra run (all but 3 PDB functions kept, docs/retail-builds.md):
 
-| | pairs |
-|---|---:|
-| 360 MP client → Store, all methods | 1,458 |
-| Store functions the PS4 server had not matched | 932 (474 in LUI, 87 client_mp, 80 social, 45 ui) |
-| matched by both references | 548 before the size cap: 482 agree (88%) |
+| | MP: Store MP ← x360_mp_0909 | SP: Store SP ← x360_sp_0909 |
+|---|---:|---:|
+| pairs | 3,494 of 23,249 (string 860, named 703, callee 994, caller 930, constant 7) | 2,614 of 18,812 (string 739, named 451, callee 749, caller 671, constant 4) |
+| new beyond the PS4 server | 1,936 (LUI 695, client_mp 263, social 145, cgame 134, cgame_mp 87, ui 79) | all: no other SP reference |
+| merged match/functions.tsv | 7,403 (5,467 PS4 + 1,936 360), 122 conflicts | 2,614 |
 
-The disagreements are mostly the inlining case above, or a 360 helper's name against its caller's; the merge keeps
-the PS4 server's name for them. Unlike the Xbox One server, the 360 clients have no blind run, so their precision on
-functions only they cover is estimated from this overlap.
+Where both references matched the same Store MP function they agree on 1,436 of 1,545 (92.9%): string 469/484,
+named 80/88, callee 446/486, caller 436/482. The disagreements are mostly the inlining case above, or a 360
+helper's name against its caller's; the merge keeps the PS4 server's name for them, and refuses a 360 name the PS4
+server already gave to another function. The 360 clients have no blind run, so their precision on functions only
+they cover is estimated from this overlap.
+
+Decorated names: tools/symbols.py takes a matched function's decorated name from the reference MAP, and the 360's
+are 32-bit MSVC manglings (no `__ptr64` `E` qualifiers), so a C++ function with pointer parameters matched only
+through a 360 client gets a symbol the x64 reconstruction will not ask for. C names are the same on both.
 
 ## Next
 
