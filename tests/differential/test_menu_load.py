@@ -341,3 +341,31 @@ CASES = [
     case(_sym("Load_MenuList"), 0x4870, _make(0x18, _menu_list, "varMenuList")),
     case(_sym("Load_MenuListPtr"), 0x4980, _handle("varMenuListPtr", "varMenuList")),
 ]
+
+# The server build has the same code for these (the cases, run against it, pass; the loaders it inlines are not faked there): they run against both builds
+SHARED_WITH_PS4 = {
+    "?Load_ConditionalScriptPtr@@YAX_N@Z",
+    "?Load_ExpressionString@@YAX_N@Z",
+    "?Load_ExpressionSupportingDataPtr@@YAX_N@Z",
+    "?Load_ItemKeyHandler@@YAX_N@Z",
+    "?Load_MenuEventHandlerSet@@YAX_N@Z",
+    "?Load_MenuEventHandlerSetPtr@@YAX_N@Z",
+    "?Load_MenuListPtr@@YAX_N@Z",
+    "?Load_SetLocalVarData@@YAX_N@Z",
+    "?Load_SetLocalVarDataPtr@@YAX_N@Z",
+    "?Load_Statement@@YAX_N@Z",
+    "?Load_StatementPtr@@YAX_N@Z",
+    "?Load_UIFunctionList@@YAX_N@Z",
+    "?Load_XString@@YAX_N@Z",
+    "?Load_XStringArray@@YAX_N_K@Z",
+    "?Load_editFieldDef_ptr@@YAX_N@Z",
+    "?Load_itemDefData_t@@YAX_N@Z",
+    "?Load_listBoxDef_t@@YAX_N@Z",
+    "?Load_menuData_t@@YAX_N@Z",
+    "?Load_menuDef_ptr@@YAX_N@Z",
+    "?Load_menuDef_t@@YAX_N@Z",
+    "?Load_newsTickerDef_ptr@@YAX_N@Z",
+    "?Load_textScrollDef_ptr@@YAX_N@Z",
+    "?Load_windowDef_t@@YAX_N@Z",
+}
+CASES += [{**c, "build": "iw6_ds_ps4"} for c in CASES if c["symbol"] in SHARED_WITH_PS4]

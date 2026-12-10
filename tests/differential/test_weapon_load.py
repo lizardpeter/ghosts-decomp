@@ -197,3 +197,21 @@ CASES = [
     case("?Load_VehicleDef@@YAX_N@Z", 0x8960, _body("varVehicleDef", "VehicleDef", 0x610)),
     case("?Load_VehicleDefPtr@@YAX_N@Z", 0x9150, _handle_ptr("varVehicleDefPtr", "varVehicleDef")),
 ]
+
+# The server build has the same code for these (the cases, run against it, pass; the loaders it inlines are not faked there): they run against both builds
+SHARED_WITH_PS4 = {
+    "?Load_ADSOverlay@@YAX_N@Z",
+    "?Load_AttProjectile@@YAX_N@Z",
+    "?Load_AttRumbles@@YAX_N@Z",
+    "?Load_VehicleDef@@YAX_N@Z",
+    "?Load_VehicleDefPtr@@YAX_N@Z",
+    "?Load_VehiclePhysDef@@YAX_N@Z",
+    "?Load_WeaponAttachment@@YAX_N@Z",
+    "?Load_WeaponAttachmentPtr@@YAX_N@Z",
+    "?Load_WeaponAttachmentPtrArray@@YAX_N_K@Z",
+    "?Load_WeaponCompleteDef@@YAX_N@Z",
+    "?Load_WeaponCompleteDefPtr@@YAX_N@Z",
+    "?Load_WeaponDef@@YAX_N@Z",
+    "?Load_XAnimPartsPtrArray@@YAX_N_K@Z",
+}
+CASES += [{**c, "build": "iw6_ds_ps4"} for c in CASES if c["symbol"] in SHARED_WITH_PS4]

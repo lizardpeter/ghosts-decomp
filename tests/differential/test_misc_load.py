@@ -438,3 +438,34 @@ CASES += [
     case("?Load_AddonMapEnts@@YAX_N@Z", 0xA100, _addon),
     _ptr_case("AddonMapEnts", 0xA370),
 ]
+
+# The server build has the same code for these (the cases, run against it, pass; the loaders it inlines are not faked there): they run against both builds
+SHARED_WITH_PS4 = {
+    "?Load_AddonMapEnts@@YAX_N@Z",
+    "?Load_AddonMapEntsPtr@@YAX_N@Z",
+    "?Load_ComputeShader@@YAX_N@Z",
+    "?Load_ComputeShaderPtr@@YAX_N@Z",
+    "?Load_EquipSoundSetMoveTypesArray@@YAX_N_K@Z",
+    "?Load_EquipmentChanceRattleTypesArray@@YAX_N_K@Z",
+    "?Load_EquipmentSoundSetArray@@YAX_N_K@Z",
+    "?Load_EquipmentSoundTable@@YAX_N@Z",
+    "?Load_EquipmentSoundTablePtr@@YAX_N@Z",
+    "?Load_LeaderboardDef@@YAX_N@Z",
+    "?Load_LeaderboardDefPtr@@YAX_N@Z",
+    "?Load_LuaFile@@YAX_N@Z",
+    "?Load_LuaFilePtr@@YAX_N@Z",
+    "?Load_ReverbPreset@@YAX_N@Z",
+    "?Load_ReverbPresetPtr@@YAX_N@Z",
+    "?Load_SndDriverGlobals@@YAX_N@Z",
+    "?Load_SndDriverGlobalsPtr@@YAX_N@Z",
+    "?Load_StructuredDataDefSet@@YAX_N@Z",
+    "?Load_StructuredDataDefSetPtr@@YAX_N@Z",
+    "?Load_VectorField@@YAX_N@Z",
+    "?Load_VectorFieldPtr@@YAX_N@Z",
+    "?Load_VehicleTrack@@YAX_N@Z",
+    "?Load_VehicleTrackPtr@@YAX_N@Z",
+    "?Load_VehicleTrackSegment@@YAX_N@Z",
+    "?Load_VehicleTrackSegmentArray@@YAX_N_K@Z",
+    "?Load_VehicleTrackSegment_ptrArray@@YAX_N_K@Z",
+}
+CASES += [{**c, "build": "iw6_ds_ps4"} for c in CASES if c["symbol"] in SHARED_WITH_PS4]

@@ -202,3 +202,15 @@ CASES = [
     case("?Load_XAnimParts@@YAX_N@Z", 0xD040, _parts),
     case("?Load_XAnimPartsPtr@@YAX_N@Z", 0xD3D0, _parts_ptr),
 ]
+
+# The server build has the same code for these (the cases, run against it, pass; the loaders it inlines are not faked there): they run against both builds
+SHARED_WITH_PS4 = {
+    "?Load_XAnimDeltaPart@@YAX_N@Z",
+    "?Load_XAnimDeltaPartQuatDataFrames2@@YAX_N@Z",
+    "?Load_XAnimDeltaPartQuatDataFrames@@YAX_N@Z",
+    "?Load_XAnimDynamicFrames@@YAX_N@Z",
+    "?Load_XAnimIndices@@YAX_N@Z",
+    "?Load_XAnimPartTrans@@YAX_N@Z",
+    "?Load_XAnimPartsPtr@@YAX_N@Z",
+}
+CASES += [{**c, "build": "iw6_ds_ps4"} for c in CASES if c["symbol"] in SHARED_WITH_PS4]

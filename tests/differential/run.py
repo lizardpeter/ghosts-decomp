@@ -125,6 +125,7 @@ def main():
                 explicit[case["symbol"]] = case
 
     results, failed = [], 0
+    skipped_fakes = set()
     for sym in sorted(exported, key=lambda s: mapsyms.get(s, 0)):
         if only and only not in sym:
             continue
@@ -149,6 +150,13 @@ def main():
                 # a faked function that is also reconstructed is reached at the reconstruction's own copy when the
                 # reconstruction calls it: fake both
                 wanted = {**case.get("fakes", {}), **(inp.get("fakes", {}) if isinstance(inp, dict) else {})}
+                # a case shared between builds may fake a function this build doesn't have as its own (the PS4
+                # server inlines some loaders the Store build calls): its original never calls it, so there is
+                # nothing to fake; the reconstruction's own copy, if it has one, runs for real
+                for s in sorted(set(wanted) - set(mapsyms) - skipped_fakes):
+                    skipped_fakes.add(s)
+                    print(f"note: {BUILD} has no {s}; its fake is not used")
+                wanted = {s: fn for s, fn in wanted.items() if s in mapsyms}
                 fakes = {mapsyms[s]: fn for s, fn in wanted.items()}
                 fakes.update({recon.exports[s]: fn for s, fn in wanted.items() if s in recon.exports})
                 # an observed function that is also reconstructed is reached at the reconstruction's own copy

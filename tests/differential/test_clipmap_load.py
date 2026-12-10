@@ -182,3 +182,12 @@ CASES = [
     case("?Load_cLeafBrushNodeLeaf_t@@YAX_N@Z", 0xF7D0, _leaf),
     case("?Load_ClipInfo@@YAX_N@Z", 0xB360, _clip_info),
 ]
+
+# The server build has the same code for these (the cases, run against it, pass; the loaders it inlines are not faked there): they run against both builds
+SHARED_WITH_PS4 = {
+    "?Load_ClientTriggers@@YAX_N@Z",
+    "?Load_MapTriggers@@YAX_N@Z",
+    "?Load_cbrush_t@@YAX_N@Z",
+    "?Load_cbrushside_t@@YAX_N@Z",
+}
+CASES += [{**c, "build": "iw6_ds_ps4"} for c in CASES if c["symbol"] in SHARED_WITH_PS4]

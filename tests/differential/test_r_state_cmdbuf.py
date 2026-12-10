@@ -705,3 +705,18 @@ CASES = [
     _case("?R_TextureFromCodeError@@YAXPEAUGfxCmdBufSourceState@@I@Z", "void", _inputs(_texture_error_input, 57, 30),
           fakes={"?Com_Error@@YAXW4errorParm_t@@PEBDZZ": _texture_error_fake}),
 ]
+
+
+# The server build has the same code for these (its cases, run against it, pass): they run against both builds
+SHARED_WITH_PS4 = {
+    "?R_ClearAllStreamSources@@YAXPEAUGfxCmdBufPrimState@@@Z",
+    "?R_ChangeDepthRange@@YAXPEAUGfxCmdBufState@@W4GfxDepthRangeType@@@Z",
+    "?R_ClearScreenInternal@@YAXPEAUGfxCmdBufState@@EQEBMMEPEBUGfxViewport@@@Z",
+    "?R_DrawIndexedPrimitive@@YAXPEAUGfxCmdBufPrimState@@PEBUGfxDrawPrimArgs@@@Z",
+    "?R_DrawInstancedIndexedPrimitive@@YAXPEAUGfxCmdBufPrimState@@PEBUGfxDrawPrimArgs@@I@Z",
+    "?R_HW_DisableScissor2D@@YAXPEAUGfxCmdBufState@@@Z",
+    "?R_HW_SetScissor@@YAXPEAUGfxCmdBufState@@PEBUGfxViewport@@@Z",
+    "?R_SetPrimType@@YAXPEAUGfxCmdBufPrimState@@I@Z",
+    "?R_SetViewportAndScissorSeparate@@YAXPEAUGfxCmdBufState@@PEBUGfxViewport@@1@Z",
+}
+CASES += [{**c, "build": "iw6_ds_ps4"} for c in CASES if c["symbol"] in SHARED_WITH_PS4]

@@ -60,3 +60,10 @@ CASES = [
     case("?Load_Font@@YAX_N@Z", 0xCE20, _font),
     case("?Load_FontHandle@@YAX_N@Z", 0xCF50, _handle),
 ]
+
+# The server build has the same code for these (the cases, run against it, pass; the loaders it inlines are not faked there): they run against both builds
+SHARED_WITH_PS4 = {
+    "?Load_Font@@YAX_N@Z",
+    "?Load_FontHandle@@YAX_N@Z",
+}
+CASES += [{**c, "build": "iw6_ds_ps4"} for c in CASES if c["symbol"] in SHARED_WITH_PS4]

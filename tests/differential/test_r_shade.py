@@ -327,3 +327,13 @@ CASES = [
     _case("?R_UpdateVertexDecl@@YAXPEAUGfxCmdBufState@@@Z", "void", _inputs(_vertex_decl_input, 42, 200),
           fakes={COM_ERROR: _com_error}),
 ]
+
+
+# The server build has the same code for these (its cases, run against it, pass): they run against both builds
+SHARED_WITH_PS4 = {
+    "?R_SetHullAndDomainShaders@@YAXPEAUGfxCmdBufState@@PEBUMaterialHullShader@@PEBUMaterialDomainShader@@@Z",
+    "?R_SetPixelShader@@YAXPEAUGfxCmdBufState@@PEBUMaterialPixelShader@@@Z",
+    "?R_SetVertexShader@@YAXPEAUGfxCmdBufState@@PEBUMaterialVertexShader@@@Z",
+    "?R_UpdateVertexDecl@@YAXPEAUGfxCmdBufState@@@Z",
+}
+CASES += [{**c, "build": "iw6_ds_ps4"} for c in CASES if c["symbol"] in SHARED_WITH_PS4]

@@ -1020,3 +1020,163 @@ iw6mp64_MSStore_ship	140622650	matches	src/gfx_d3d/r_draw_xmodel.cpp	differentia
 iw6mp64_MSStore_ship	14068FA60	matches	src/gfx_d3d/rb_tess.cpp	differential test against the Store build (emulated, COM model)
 iw6mp64_MSStore_ship	1406137E0	matches	src/gfx_d3d/r_draw_bsp.cpp	differential test against the Store build (emulated, COM model)
 iw6_ds_ps4	1402D5C50	matches	src/gfx_d3d/r_draw_bsp.cpp	differential test against the PS4 build (emulated, COM model)
+iw6_ds_ps4	1402F9B00	compiles	src/gfx_d3d/r_shade.cpp	the server build's version differs from the Store build's, which src follows: with the Store cases (tests/differential/test_r_state_cmdbuf.py) the first difference is the call: the server binds the index buffer (IASetIndexBuffer, R16_UINT) where the Store build first maps it (Map)
+iw6_ds_ps4	1402FAB70	compiles	src/gfx_d3d/r_shade.cpp	untestable in the server build: its cases (tests/differential/test_rb_shade.py) are built on the Store build's tess layout and Store-only callees, and the original faults on every auto input; src follows the Store build and matches there
+iw6_ds_ps4	1402FAC50	compiles	src/gfx_d3d/r_shade.cpp	untestable in the server build: the original faults on every input of the Store cases (tests/differential/test_r_shade.py), whose material and state layouts are the Store build's; src follows the Store build and matches there
+iw6_ds_ps4	1402FAD90	compiles	src/gfx_d3d/r_shade.cpp	the server build's version differs from the Store build's, which src follows: with the Store cases (tests/differential/test_r_shade.py) the first difference is the per-object constant buffer VSSetConstantBuffers binds: the server's constant buffer table is laid out differently
+iw6_ds_ps4	1402FAE90	compiles	src/gfx_d3d/r_shade.cpp	the server's DxGlobals has the sampler table 8 bytes earlier (dx+0x3360 against the Store build's +0x3368), so with the Store cases (tests/differential/test_r_shade.py) VSSetSamplers binds the next sampler; src follows the Store build and matches there
+iw6_ds_ps4	1402FCB50	compiles	src/gfx_d3d/r_state.cpp	the server build's version differs from the Store build's, which src follows: with the Store cases (tests/differential/test_r_state_cmdbuf.py) the first difference is the mutex WaitForSingleObject waits on: the server's DxGlobals keeps it at another offset
+iw6_ds_ps4	1402FCF10	compiles	src/gfx_d3d/r_state.cpp	the server's DxGlobals has the sampler table 8 bytes earlier (dx+0x3360 against the Store build's +0x3368), so with the Store cases (tests/differential/test_r_state_cmdbuf.py) DSSetSamplers binds the next sampler; src follows the Store build and matches there
+iw6_ds_ps4	1402FDB40	compiles	src/gfx_d3d/r_state.cpp	the server build's version differs from the Store build's, which src follows: with the Store cases (tests/differential/test_r_state_cmdbuf.py) the first difference is the number of calls (4 in the server, 6 in the Store build's code): the server sets fewer state objects
+iw6_ds_ps4	1402FDDC0	compiles	src/gfx_d3d/r_state.cpp	the server build's version differs from the Store build's, which src follows: with the Store cases (tests/differential/test_r_state_cmdbuf.py) the first difference is the stream stride IASetVertexBuffers is given (0 in the server, the mesh's stride in the Store build's code): GfxMeshData is laid out differently
+iw6_ds_ps4	1402FE010	compiles	src/gfx_d3d/r_state.cpp	the server build's version differs from the Store build's, which src follows: with the Store cases (tests/differential/test_r_state_cmdbuf.py) the first difference is the call: the server binds samplers (context slot 26) where the Store build sets the render targets (OMSetRenderTargets, slot 33); its render targets have one surface and no multisampled pair
+iw6_ds_ps4	1402FE110	compiles	src/gfx_d3d/r_state.cpp	the server build's version differs from the Store build's, which src follows: with the Store cases (tests/differential/test_r_state_cmdbuf.py) the first difference is the calls (2 in the server, none in the Store build's code for the same suite): the render target suites differ
+iw6_ds_ps4	1402FE290	compiles	src/gfx_d3d/r_state.cpp	the server build's version differs from the Store build's, which src follows: with the Store cases (tests/differential/test_r_state_cmdbuf.py) the first difference is a state call the Store build's code makes and the server's does not: the state bits are applied differently
+iw6_ds_ps4	1402FE5E0	compiles	src/gfx_d3d/r_state.cpp	the server's DxGlobals has the sampler table 8 bytes earlier (dx+0x3360 against the Store build's +0x3368), so with the Store cases (tests/differential/test_r_state_cmdbuf.py) VSSetSamplers binds the next samplers; src follows the Store build and matches there
+iw6_ds_ps4	1402FE730	compiles	src/gfx_d3d/r_state.cpp	the server's DxGlobals has the sampler table 8 bytes earlier (dx+0x3360 against the Store build's +0x3368), so with the Store cases (tests/differential/test_r_state_cmdbuf.py) VSSetSamplers binds the next samplers; src follows the Store build and matches there
+iw6_ds_ps4	1402FED50	compiles	src/gfx_d3d/r_state_utils.cpp	the server's DxGlobals has the sampler table 8 bytes earlier (dx+0x3360 against the Store build's +0x3368), so with the Store cases (tests/differential/test_r_state_cmdbuf.py) the VSSetSamplers default samplers differ; src follows the Store build and matches there
+iw6_ds_ps4	14030EB00	compiles	src/gfx_d3d/rb_shade.cpp	untestable in the server build: its cases are built on the Store build's tess layout and Store-only callees (tests/differential/test_r_states.py, test_rb_shade.py), and the original faults on every auto input; src follows the Store build and matches there
+iw6_ds_ps4	14030EBB0	compiles	src/gfx_d3d/rb_shade.cpp	untestable in the server build: its cases are built on the Store build's tess layout and Store-only callees (tests/differential/test_r_states.py, test_rb_shade.py), and the original faults on every auto input; src follows the Store build and matches there
+iw6_ds_ps4	14030EC20	compiles	src/gfx_d3d/rb_shade.cpp	untestable in the server build: its cases are built on the Store build's tess layout and Store-only callees (sub_14068D2A0; tests/differential/test_rb_shade.py), and the original faults on every auto input; src follows the Store build and matches there
+iw6_ds_ps4	14030EC60	compiles	src/gfx_d3d/rb_shade.cpp	untestable in the server build: the auto inputs can't make a GfxCmdBufContext passed by value, and its cases are built on the Store build's tess layout and Store-only callees (tests/differential/test_rb_shade.py); src follows the Store build and matches there
+iw6_ds_ps4	1402F9A70	matches	src/gfx_d3d/r_shade.cpp	differential test against the PS4 build (emulated, COM model): the Store cases run against it too
+iw6_ds_ps4	1402FA910	matches	src/gfx_d3d/r_shade.cpp	differential test against the PS4 build (emulated, COM model): the Store cases run against it too
+iw6_ds_ps4	1402FAC10	matches	src/gfx_d3d/r_shade.cpp	differential test against the PS4 build (emulated, COM model): the Store cases run against it too
+iw6_ds_ps4	1402FB090	matches	src/gfx_d3d/r_shade.cpp	differential test against the PS4 build (emulated, COM model): the Store cases run against it too
+iw6_ds_ps4	1402FC080	matches	src/gfx_d3d/r_state.cpp	differential test against the PS4 build (emulated, COM model): the Store cases run against it too
+iw6_ds_ps4	1402FC320	matches	src/gfx_d3d/r_state.cpp	differential test against the PS4 build (emulated, COM model): the Store cases run against it too
+iw6_ds_ps4	1402FC490	matches	src/gfx_d3d/r_state.cpp	differential test against the PS4 build (emulated, COM model): the Store cases run against it too
+iw6_ds_ps4	1402FCCB0	matches	src/gfx_d3d/r_state.cpp	differential test against the PS4 build (emulated, COM model): the Store cases run against it too
+iw6_ds_ps4	1402FCD00	matches	src/gfx_d3d/r_state.cpp	differential test against the PS4 build (emulated, COM model): the Store cases run against it too
+iw6_ds_ps4	1402FD9A0	matches	src/gfx_d3d/r_state.cpp	differential test against the PS4 build (emulated, COM model): the Store cases run against it too
+iw6_ds_ps4	1402FDA80	matches	src/gfx_d3d/r_state.cpp	differential test against the PS4 build (emulated, COM model): the Store cases run against it too
+iw6_ds_ps4	1402FDF20	matches	src/gfx_d3d/r_state.cpp	differential test against the PS4 build (emulated, COM model): the Store cases run against it too
+iw6_ds_ps4	1402FE4E0	matches	src/gfx_d3d/r_state.cpp	differential test against the PS4 build (emulated, COM model): the Store cases run against it too
+iw6_ds_ps4	1400B0950	compiles	src/xanim/xanim_load_db.cpp	the server build's asset layout differs from the Store build's, which src follows: with the Store cases (tests/differential/test_misc_asset_load.py) the first difference is call 5: the server calls ('Load_Stream', 0, 0x303008, 112) where the Store build's code calls ('Load_AnimationAimSet', 0, 0x303008, 0x3030e8)
+iw6_ds_ps4	1400B1030	compiles	src/qcommon/cm_load_db.cpp	the server build's asset layout differs from the Store build's, which src follows: with the Store cases (tests/differential/test_clipmap_load.py) the first difference is the stream globals written (the same calls, different values): the member sizes differ
+iw6_ds_ps4	1400B29C0	compiles	src/ui/ui_menu_load_db.cpp	untestable in the server build: the original faults on every input of the Store cases (tests/differential/test_menu_load.py), whose asset layouts are the Store build's; src follows the Store build and matches there
+iw6_ds_ps4	1400B33F0	compiles	src/effectscore/fx_load_db.cpp	the server build's asset layout differs from the Store build's, which src follows: with the Store cases (tests/differential/test_fx_load.py) the first difference is call 0: the server calls ('Load_FxElemVisualsArray', 1, 2, 0x303008, 0x303008) where the Store build's code calls ('Load_Stream', 1, 0x303008, 48)
+iw6_ds_ps4	1400B34C0	compiles	src/effectscore/fx_load_db.cpp	the server build's asset layout differs from the Store build's, which src follows: with the Store cases (tests/differential/test_fx_load.py) the first difference is call 0: the server calls ('Load_Stream', 1, 0x303000, 1) where the Store build's code calls ('DB_ConvertOffsetToPointer', 0x300000, 0xd091ba4e3a628a64)
+iw6_ds_ps4	1400B36F0	compiles	src/effectscore/fx_load_db.cpp	the server build's asset layout differs from the Store build's, which src follows: with the Store cases (tests/differential/test_fx_load.py) the first difference is call 0: the server calls ('Load_XString', 1, 0x300000) where the Store build's code calls ('Load_MaterialHandle', 1, 0x300000)
+iw6_ds_ps4	1400B37A0	compiles	src/effectscore/fx_load_db.cpp	the server build's asset layout differs from the Store build's, which src follows: with the Store cases (tests/differential/test_fx_load.py) the first difference is call 1: the server calls ('Load_MaterialHandle', 0, 0x300000) where the Store build's code calls ('Load_GfxLightDefPtr', 0, 0x300000)
+iw6_ds_ps4	1400B3C20	compiles	src/effectscore/fx_world_load_db.cpp	the server build's asset layout differs from the Store build's, which src follows: with the Store cases (tests/differential/test_misc_asset_load.py) the first difference is the stream globals written (the same calls, different values): the member sizes differ
+iw6_ds_ps4	1400B4980	compiles	src/database/db_misc_load_db.cpp	the server build's asset layout differs from the Store build's, which src follows: with the Store cases (tests/differential/test_misc_load.py) the first difference is the number of calls (3 in the server, 2 in the Store build's code)
+iw6_ds_ps4	1400B60A0	compiles	src/qcommon/cm_load_db.cpp	the server build's asset layout differs from the Store build's, which src follows: with the Store cases (tests/differential/test_clipmap_load.py) the first difference is the number of calls (358968 in the server, 245608 in the Store build's code)
+iw6_ds_ps4	1400B76D0	compiles	src/ui/ui_menu_load_db.cpp	the server build's asset layout differs from the Store build's, which src follows: with the Store cases (tests/differential/test_menu_load.py) the first difference is call 4: the server calls ('Load_Stream', 0, 0x303008, 8) where the Store build's code calls ('Load_menuDef_ptr', 0, 0x303008, 0x303028)
+iw6_ds_ps4	1400BA790	compiles	src/database/db_misc_load_db.cpp	the server build's asset layout differs from the Store build's, which src follows: with the Store cases (tests/differential/test_misc_load.py) the first difference is the number of calls (333322 in the server, 230760 in the Store build's code)
+iw6_ds_ps4	1400BF640	compiles	src/xanim/xanim_load_db.cpp	the server build's asset layout differs from the Store build's, which src follows: with the Store cases (tests/differential/test_xanim_load.py) the first difference is the stream globals written (the same calls, different values): the member sizes differ
+iw6_ds_ps4	1400BF6C0	compiles	src/xanim/xanim_load_db.cpp	the server build's asset layout differs from the Store build's, which src follows: with the Store cases (tests/differential/test_xanim_load.py) the first difference is the stream globals written (the same calls, different values): the member sizes differ
+iw6_ds_ps4	1400BF740	compiles	src/xanim/xanim_load_db.cpp	the server build's asset layout differs from the Store build's, which src follows: with the Store cases (tests/differential/test_xanim_load.py) the first difference is the stream globals written (the same calls, different values): the member sizes differ
+iw6_ds_ps4	1400BF970	compiles	src/xanim/xanim_load_db.cpp	the server build's asset layout differs from the Store build's, which src follows: with the Store cases (tests/differential/test_xanim_load.py) the first difference is call 4: the server calls ('Load_Stream', 1, 0x30300c, 0) where the Store build's code calls ('Load_scr_string_tArray', 1, 0, 0x30300c)
+iw6_ds_ps4	1400C2FA0	compiles	src/ui/ui_menu_load_db.cpp	the server build's asset layout differs from the Store build's, which src follows: with the Store cases (tests/differential/test_menu_load.py) the first difference is call 32: the server calls ('Load_StatementPtr', 0, 0x3001a8, 0x30322c) where the Store build's code calls ('Load_Stream', 0, 0x3001a8, 8)
+iw6_ds_ps4	1400C3D90	compiles	src/ui/ui_menu_load_db.cpp	the server build's asset layout differs from the Store build's, which src follows: with the Store cases (tests/differential/test_menu_load.py) the first difference is call 2: the server calls ('Load_Stream', 0, 0x30300c, 256) where the Store build's code calls ('Load_XStringArray', 0, 32, 0x30300c, 0x303294)
+iw6_ds_ps4	1400AFD10	matches	src/bgame/bg_weapons_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400AFD90	matches	src/database/db_misc_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400AFF50	matches	src/database/db_misc_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400B00B0	matches	src/xanim/xanim_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400B02C0	matches	src/xanim/xanim_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400B0600	matches	src/xanim/xanim_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400B0780	matches	src/xanim/xanim_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400B0A60	matches	src/bgame/bg_weapons_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400B0BE0	matches	src/bgame/bg_weapons_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400B0D70	matches	src/qcommon/cm_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400B1530	matches	src/gfx_d3d/r_postfx_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400B15C0	matches	src/gfx_d3d/r_postfx_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400B1690	matches	src/gfx_d3d/r_postfx_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400B17B0	matches	src/gfx_d3d/r_postfx_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400B1B40	matches	src/database/db_misc_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400B1C00	matches	src/database/db_misc_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400B1CD0	matches	src/ui/ui_menu_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400B2150	matches	src/database/db_misc_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400B22A0	matches	src/database/db_misc_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400B2410	matches	src/database/db_misc_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400B24C0	matches	src/database/db_misc_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400B27A0	matches	src/database/db_misc_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400B2940	matches	src/ui/ui_menu_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400B2AC0	matches	src/ui/ui_menu_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400B2BD0	matches	src/gfx_d3d/r_font_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400B2D00	matches	src/gfx_d3d/r_font_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400B2DD0	matches	src/effectscore/fx_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400B2EB0	matches	src/effectscore/fx_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400B2F80	matches	src/effectscore/fx_world_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400B3120	matches	src/effectscore/fx_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400B3930	matches	src/effectscore/fx_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400B40D0	matches	src/effectscore/fx_world_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400B4220	matches	src/effectscore/fx_world_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400B42F0	matches	src/effectscore/fx_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400B4480	matches	src/effectscore/fx_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400B4550	matches	src/effectscore/fx_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400B4610	matches	src/effectscore/fx_world_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400B46B0	matches	src/effectscore/fx_world_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400B4780	matches	src/effectscore/fx_world_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400B4CE0	matches	src/effectscore/fx_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400B4DD0	matches	src/effectscore/fx_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400B5450	matches	src/effectscore/fx_world_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400B5520	matches	src/effectscore/fx_world_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400B56D0	matches	src/ui/ui_menu_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400B58D0	matches	src/database/db_misc_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400B59A0	matches	src/database/db_misc_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400B5BE0	matches	src/universal/com_stringtable_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400B5CD0	matches	src/universal/com_stringtable_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400B5F00	matches	src/database/db_misc_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400B5FD0	matches	src/database/db_misc_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400B63A0	matches	src/qcommon/cm_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400B7600	matches	src/ui/ui_menu_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400B7670	matches	src/ui/ui_menu_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400B77A0	matches	src/ui/ui_menu_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400B87C0	matches	src/database/db_misc_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400B8850	matches	src/database/db_misc_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400B98A0	matches	src/ui/ui_menu_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400B9930	matches	src/ui/ui_menu_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400B9AF0	matches	src/database/db_misc_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400B9BC0	matches	src/database/db_misc_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400BA1C0	matches	src/ui/ui_menu_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400BA240	matches	src/ui/ui_menu_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400BA510	matches	src/universal/com_stringtable_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400BA6C0	matches	src/universal/com_stringtable_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400BA920	matches	src/database/db_misc_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400BA9F0	matches	src/database/db_misc_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400BAD20	matches	src/effectscore/fx_world_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400BAE50	matches	src/effectscore/fx_world_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400BAFD0	matches	src/gfx_d3d/r_postfx_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400BB060	matches	src/gfx_d3d/r_postfx_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400BB130	matches	src/bgame/bg_tracer_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400BB1D0	matches	src/bgame/bg_tracer_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400BB2A0	matches	src/ui/ui_menu_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400BB350	matches	src/database/db_misc_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400BB450	matches	src/database/db_misc_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400BB520	matches	src/bgame/bg_weapons_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400BBD00	matches	src/bgame/bg_weapons_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400BBDD0	matches	src/bgame/bg_weapons_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400BBED0	matches	src/database/db_misc_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400BBFC0	matches	src/database/db_misc_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400BC140	matches	src/database/db_misc_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400BC290	matches	src/database/db_misc_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400BC430	matches	src/database/db_misc_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400BC4F0	matches	src/bgame/bg_weapons_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400BCD00	matches	src/bgame/bg_weapons_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400BCDD0	matches	src/bgame/bg_weapons_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400BCEF0	matches	src/bgame/bg_weapons_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400BD580	matches	src/bgame/bg_weapons_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400BD650	matches	src/bgame/bg_weapons_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400BF2C0	matches	src/xanim/xanim_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400BF440	matches	src/xanim/xanim_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400BF4E0	matches	src/xanim/xanim_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400BF580	matches	src/xanim/xanim_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400BF7C0	matches	src/xanim/xanim_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400BF8D0	matches	src/xanim/xanim_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400BFCE0	matches	src/xanim/xanim_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400BFDB0	matches	src/bgame/bg_weapons_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400C1270	matches	src/ui/ui_menu_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400C12E0	matches	src/ui/ui_menu_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400C1E90	matches	src/qcommon/cm_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400C1F60	matches	src/qcommon/cm_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400C2CC0	matches	src/ui/ui_menu_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400C2DF0	matches	src/ui/ui_menu_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400C3640	matches	src/ui/ui_menu_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400C36F0	matches	src/ui/ui_menu_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400C3AB0	matches	src/ui/ui_menu_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400C3CA0	matches	src/ui/ui_menu_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400C3F40	matches	src/ui/ui_menu_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400C4950	matches	src/ui/ui_menu_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
+iw6_ds_ps4	1400C49B0	matches	src/ui/ui_menu_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too

@@ -210,3 +210,30 @@ CASES = [
     case("?Load_AnimationClass@@YAX_N@Z", 0xA550, _anim_class),
     case("?Load_AnimationClassPtr@@YAX_N@Z", 0xA880, _handle_ptr("varAnimationClassPtr", "varAnimationClass")),
 ]
+
+# The server build has the same code for these (the cases, run against it, pass; the loaders it inlines are not faked there): they run against both builds
+SHARED_WITH_PS4 = {
+    "?Load_AnimationAimSet@@YAX_N@Z",
+    "?Load_AnimationClass@@YAX_N@Z",
+    "?Load_AnimationClassPtr@@YAX_N@Z",
+    "?Load_AnimationStateArray@@YAX_N_K@Z",
+    "?Load_Colorization@@YAX_N@Z",
+    "?Load_ColorizationPtr@@YAX_N@Z",
+    "?Load_ColorizationSet@@YAX_N@Z",
+    "?Load_ColorizationSetPtr@@YAX_N@Z",
+    "?Load_FxEffectDefHandleArray@@YAX_N_K@Z",
+    "?Load_FxImpactTable@@YAX_N@Z",
+    "?Load_FxImpactTablePtr@@YAX_N@Z",
+    "?Load_FxWorld@@YAX_N@Z",
+    "?Load_FxWorldPtr@@YAX_N@Z",
+    "?Load_G_GlassData@@YAX_N@Z",
+    "?Load_GlassWorld@@YAX_N@Z",
+    "?Load_GlassWorldPtr@@YAX_N@Z",
+    "?Load_SurfaceFxTable@@YAX_N@Z",
+    "?Load_SurfaceFxTablePtr@@YAX_N@Z",
+    "?Load_ToneMapping@@YAX_N@Z",
+    "?Load_ToneMappingPtr@@YAX_N@Z",
+    "?Load_TracerDef@@YAX_N@Z",
+    "?Load_TracerDefPtr@@YAX_N@Z",
+}
+CASES += [{**c, "build": "iw6_ds_ps4"} for c in CASES if c["symbol"] in SHARED_WITH_PS4]
