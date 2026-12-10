@@ -51,3 +51,34 @@ void R_ReleaseWorld(int isReset)
 		s_world.draw.indexBuffer = nullptr;
 	}
 }
+
+extern unsigned long long unk_14A37D5B8[3];
+extern int unk_14A346A94;
+extern unsigned long long unk_14A37D5D0[2];
+extern unsigned long long unk_14B89E280[8];
+bool sub_14046F520();  // WaitForSingleObject(146B625A0, 0) == WAIT_OBJECT_0; the result is unused here
+void DB_SyncXAssets();
+
+// Store 140600CB0 (name unknown; R_Shutdown's world part): unless restarting, syncs the asset database first; then
+// R_ReleaseWorld (inlined) and the world's per-frame state is cleared: rgp.world, the draw constants and the globals
+// R_Shutdown clears again after it
+void sub_140600CB0(int isRestart)
+{
+	int i;
+
+	if (!isRestart)
+	{
+		sub_14046F520();
+		DB_SyncXAssets();
+	}
+	R_ReleaseWorld(isRestart);
+	for (i = 0; i < 8; ++i)
+		unk_14B89E280[i] = 0;
+	unk_14A34B558 = nullptr;
+	unk_14A37D5B8[0] = 0;
+	unk_14A37D5B8[1] = 0;
+	unk_14A37D5B8[2] = 0;
+	unk_14A346A94 = 0;
+	unk_14A37D5D0[0] = 0;
+	unk_14A37D5D0[1] = 0;
+}

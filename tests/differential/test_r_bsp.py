@@ -1,10 +1,11 @@
-"""Differential cases for the world's device buffers against the Store build: R_ReleaseWorld (gfx_d3d/r_bsp.cpp)
-and R_UnloadWorld (gfx_d3d/r_init.cpp).
+"""Differential cases for the world's device buffers against the Store build: R_ReleaseWorld and sub_140600CB0
+(gfx_d3d/r_bsp.cpp) and R_UnloadWorld (gfx_d3d/r_init.cpp).
 
 s_world.draw's vertex, layer and index buffers are COM model objects (com.py) or NULL, its vertex count and layer
 data size zero or not; rgp.world (unk_14A34B558) and dx.deviceLost vary. The callees are faked and record their
 arguments (R_FreeStaticVertexBuffer, the accounting sub_1401B0000, the lighting releases, Sys_Error), so the
-releases, their order and the cleared fields are compared.
+releases, their order and the cleared fields are compared. For sub_140600CB0 the database sync and the wait before
+it are faked and recorded too, and the globals it clears (g_drawConsts and others) hold junk first.
 """
 import random
 import struct
@@ -36,6 +37,8 @@ FAKES = {
     "?R_ReleaseSModelVertexLighting@@YAXXZ": _rec("R_ReleaseSModelVertexLighting"),
     "?R_FreeStaticVertexBuffer@@YAXPEAUID3D11Buffer@@@Z": _rec("R_FreeStaticVertexBuffer"),
     "?sub_1401B0000@@YAXPEAUID3D11Buffer@@@Z": _rec("sub_1401B0000"),
+    "?sub_14046F520@@YA_NXZ": _rec("sub_14046F520"),
+    "?DB_SyncXAssets@@YAXXZ": _rec("DB_SyncXAssets"),
     "?Sys_Error@@YAXPEBDZZ": lambda mu: M["m"].observed.append(("Sys_Error", M["m"].read_cstr(mu.reg_read(UC_X86_REG_RCX)))),
 }
 
@@ -62,6 +65,8 @@ def _world(r, with_reset):
         w.u64(base + INDEX_BUFFER, objs[2])
         w.u64(va("unk_14A34B558"), 0x5F1230 if world else 0)
         w.write(va("dx") + DX_DEVICE_LOST, bytes([lost]))
+        for name, size in (("unk_14B89E280", 0x40), ("unk_14A37D5B8", 0x18), ("unk_14A346A94", 4), ("unk_14A37D5D0", 0x10)):
+            w.write(va(name), junk[:size])
     return {"args": args, "setup": setup}
 
 
@@ -74,4 +79,5 @@ def case(symbol, seed, with_reset):
 CASES = [
     case("?R_ReleaseWorld@@YAXH@Z", 0x6B0, True),
     case("?R_UnloadWorld@@YAXXZ", 0x2AD0, False),
+    case("?sub_140600CB0@@YAXH@Z", 0xCB0, True),
 ]

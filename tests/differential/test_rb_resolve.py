@@ -7,9 +7,15 @@ resource or NULL. ResolveSubresource on dx.immediateContext and the Release of t
 sub_14067B450 does the same from a target passed by pointer (its multisampled colour view) on a context passed in.
 sub_1406050B0: FinishCommandList on the entry's deferred context hands out a model command list, written into the
 entry, which is passed by pointer and compared after the call.
+sub_14067D8B0: one of s_backEndData's two buffers, a list index whose recorded count is zero or not and whose
+command list is a model object, the immediate context lock's state and r_flushAfterExecute (a dvar with the bool
+set or not); sub_14066C9C0 is faked and records its arguments, so ExecuteCommandList, the Flush, the Release and
+the cleared list are compared.
 """
 import random
 import struct
+
+from unicorn.x86_const import UC_X86_REG_RCX, UC_X86_REG_RDX
 
 from com import ComModel
 from syms import va
@@ -34,7 +40,8 @@ def _model(w, fmt):
         call.out_object(1, LIST)
         return 0
 
-    sigs = {(VIEW, 7 * 8): "p", (VIEW, 8 * 8): "p", (RES, 2 * 8): "", (CTX, 57 * 8): "pipii", (CTX, 114 * 8): "ip"}
+    sigs = {(VIEW, 7 * 8): "p", (VIEW, 8 * 8): "p", (RES, 2 * 8): "", (CTX, 57 * 8): "pipii", (CTX, 114 * 8): "ip",
+            (CTX, 58 * 8): "pi", (CTX, 111 * 8): "", (LIST, 2 * 8): ""}
     results = {(VIEW, 7 * 8): lambda call: call.out_object(0, RES) and None, (VIEW, 8 * 8): get_desc,
                (CTX, 114 * 8): finish}
     model = ComModel(sigs, results)
@@ -86,9 +93,39 @@ def _finish_input(r):
     return {"args": [entry], "setup": setup}
 
 
-def case(symbol, seed, make, n):
+DATA_SIZE, DYNAMIC, COUNTS, LISTS = 0x645080, 0x1508E0, 0x448, 0x550
+
+
+def _rec_list(mu):
+    M["m"].observed.append(("sub_14066C9C0", mu.reg_read(UC_X86_REG_RCX), mu.reg_read(UC_X86_REG_RDX) & 0xFFFFFFFF))
+    return 0
+
+
+def _execute_input(r):
+    frame = r.randrange(2)
+    index = r.choice([0, 13, 16, 49, 50, 64, r.randrange(65)])
+    count = r.choice([0, 0, 1, r.randrange(1, 4000)])
+    flush = r.choice([0, 1, 1])
+    lock = (r.getrandbits(64), r.choice((0, 0, 1, 2)), r.getrandbits(32))
+    data = va("s_backEndData") + frame * DATA_SIZE
+
+    def setup(w):
+        M["m"] = w.m
+        model = _model(w, 0)
+        dx = va("dx")
+        w.u64(dx + DX_CONTEXT, model.new(CTX))
+        w.u64(dx + 0x3B68, lock[0])  # immediateContextMutex
+        w.u32(dx + 0x18, lock[1])    # immediateContextLockCount
+        w.u32(dx + 0x1C, lock[2])    # immediateContextThreadId
+        w.u32(data + DYNAMIC + COUNTS + 4 * index, count)
+        w.u64(data + DYNAMIC + LISTS + 0x18 * index + 8, model.new(LIST))
+        w.u64(va("r_flushAfterExecute"), w.alloc(bytes(0x10) + bytes([flush]) + bytes(0x2F)))
+    return {"args": [data, index], "setup": setup}
+
+
+def case(symbol, seed, make, n, ret="void", fakes=None):
     r = random.Random(seed)
-    return {"symbol": symbol, "build": STORE, "ret": "void", "inputs": [make(r) for _ in range(n)]}
+    return {"symbol": symbol, "build": STORE, "ret": ret, "fakes": fakes or {}, "inputs": [make(r) for _ in range(n)]}
 
 
 CASES = [
@@ -96,4 +133,6 @@ CASES = [
     case("?sub_14067B450@@YAXPEAUID3D11DeviceContext@@PEAUGfxRenderTarget@@PEAUGfxImage@@@Z", 0xB450,
          _resolve_ms_input, 120),
     case("?sub_1406050B0@@YAXPEAUGfxDeferredContext@@@Z", 0x50B0, _finish_input, 40),
+    case("?sub_14067D8B0@@YA_NPEAUGfxBackEndData@@I@Z", 0xD8B0, _execute_input, 120, ret="char",
+         fakes={"?sub_14066C9C0@@YAXPEAUGfxBackEndData@@I@Z": _rec_list}),
 ]

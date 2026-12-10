@@ -1011,3 +1011,12 @@ iw6_ds_ps4	1402E25E0	compiles	src/gfx_d3d/r_init.cpp	the server build's R_Unload
 iw6_ds_ps4	1402F7360	compiles	src/gfx_d3d/r_rendertarget.cpp	the server's Direct3D image and render target back end is stubbed or differs (server GfxImage is 0x38 bytes, one surface per render target, no multisampled depth views or second scene image set, Image_Release a folded stub); src follows the Store build and matches there
 iw6_ds_ps4	14030AC70	compiles	src/gfx_d3d/rb_backend.cpp	untestable in the server build (its renderer has no device, and the original faults on every auto input); tested against the Store build (tests/differential/test_rb_backend.py), where src matches
 iw6_ds_ps4	14030ACA0	compiles	src/gfx_d3d/rb_backend.cpp	untestable in the server build: the auto inputs can't make a GfxCmdBufContext passed by value; tested against the Store build (tests/differential/test_rb_resolve.py), where src matches
+iw6mp64_MSStore_ship	14067D8B0	matches	src/gfx_d3d/rb_backend.cpp	differential test against the Store build (emulated, COM model)
+iw6mp64_MSStore_ship	140600CB0	matches	src/gfx_d3d/r_bsp.cpp	differential test against the Store build (emulated, COM model)
+iw6mp64_MSStore_ship	1406033C0	matches	src/gfx_d3d/r_cinematic.cpp	differential test against the Store build (emulated, COM model)
+iw6mp64_MSStore_ship	14061B810	matches	src/gfx_d3d/r_draw_bsp.cpp	differential test against the Store build (emulated, COM model)
+iw6_ds_ps4	1402D5B70	matches	src/gfx_d3d/r_draw_bsp.cpp	differential test against the PS4 build (emulated, COM model)
+iw6mp64_MSStore_ship	140622650	matches	src/gfx_d3d/r_draw_xmodel.cpp	differential test against the Store build (emulated, COM model)
+iw6mp64_MSStore_ship	14068FA60	matches	src/gfx_d3d/rb_tess.cpp	differential test against the Store build (emulated, COM model)
+iw6mp64_MSStore_ship	1406137E0	matches	src/gfx_d3d/r_draw_bsp.cpp	differential test against the Store build (emulated, COM model)
+iw6_ds_ps4	1402D5C50	matches	src/gfx_d3d/r_draw_bsp.cpp	differential test against the PS4 build (emulated, COM model)

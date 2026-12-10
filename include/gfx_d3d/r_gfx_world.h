@@ -9,6 +9,7 @@
 
 #include "database/db_stream_api.h"
 #include "gfx_d3d/r_image.h"
+#include "gfx_d3d/r_material.h"  // GfxDrawSurf
 
 struct Material;
 struct XModel;
@@ -312,11 +313,6 @@ struct GfxStaticModelDrawInst  // 0xB0 on PC (0x90 in the servers)
 	float groundLighting[4];                            // +0x40
 	GfxStaticModelVertexLightingInfo vertexLightingInfo; // +0x50
 	unsigned char rest[0x28];                           // +0x88
-};
-
-struct GfxDrawSurf  // 0x10
-{
-	unsigned char bytes[0x10];
 };
 
 struct GfxWorldDpvsStatic  // 0x118 on PC (0xE0 in the servers)
