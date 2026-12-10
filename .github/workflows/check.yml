@@ -48,14 +48,6 @@ jobs:
       - name: Enhanced build tests
         if: steps.recon.outputs.any == '1'
         run: IW6_ORIGINALS=.work/originals python3 tests/enhanced/run.py
-      - name: Vulkan device and shader converter
-        run: |
-          sudo apt-get install -y -q clang lld mesa-vulkan-drivers libvulkan1 libvulkan-dev vulkan-tools vulkan-validationlayers glslang-tools spirv-tools >/dev/null
-          pip install -q numpy
-          python3 tests/vulkan/run.py
-          # the shader converter against the reference interpreter, on generated shaders (the game's are game data)
-          python3 tests/vulkan/synthetic.py .work/synthetic-shaders
-          python3 tests/vulkan/test_shaders.py .work/synthetic-shaders --work .work/shader-tests
       - name: Experimental offline integration
         if: steps.recon.outputs.any == '1'
         run: |
@@ -86,6 +78,21 @@ jobs:
           python3 tools/renderer/d3d11_calls.py --build iw6mp64_MSStore_ship >/dev/null
           git diff --exit-code -- STATUS.md analysis/graph analysis/*/renderer || {
             echo "::error::generated files are stale: run tools/status.py, tools/graph/sync.py and tools/renderer/d3d11_calls.py"; exit 1; }
+
+  vulkan:
+    # its own job: it needs no game files, and a failure elsewhere shouldn't hide it
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Vulkan device and shader converter
+        run: |
+          sudo apt-get update -q >/dev/null
+          sudo apt-get install -y -q clang lld mesa-vulkan-drivers libvulkan1 libvulkan-dev vulkan-tools vulkan-validationlayers glslang-tools spirv-tools >/dev/null
+          pip install -q numpy
+          python3 tests/vulkan/run.py
+          # the shader converter against the reference interpreter, on generated shaders (the game's are game data)
+          python3 tests/vulkan/synthetic.py .work/synthetic-shaders
+          python3 tests/vulkan/test_shaders.py .work/synthetic-shaders --work .work/shader-tests
 
   launchers:
     runs-on: windows-latest
