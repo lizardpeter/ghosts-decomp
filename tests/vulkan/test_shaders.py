@@ -35,6 +35,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools" / "shaders"))
 import sm4  # noqa: E402
+import tessellation  # noqa: E402
 
 SENTINEL = np.float32(-12345.0)
 # No device rounds log2, exp2, sin, cos, rsq and sqrt exactly, and one may fuse or reorder mad, dot and div. What that
@@ -99,13 +100,44 @@ def shader_seed(f):
         return int(hashlib.sha1(tail.encode()).hexdigest(), 16)
 
 
-def case_bytes(path, constants, inputs, textures):
-    """One case as shader_runner reads it."""
+def case_bytes(path, constants, inputs, textures, tess=None, harness=()):
+    """One case as shader_runner reads it (tess: a hull or domain shader's control points, patch constants and raw
+    buffer words; harness: its harness modules)."""
     mask = sum(1 << r for r in constants)
     parts = [struct.pack("<I", len(path)), path, struct.pack("<I", mask)]
     for reg in sorted(constants):
         parts += [struct.pack("<I", len(constants[reg])), constants[reg].tobytes()]
-    return b"".join(parts) + inputs.tobytes() + textures.tobytes()
+    parts += [inputs.tobytes(), textures.tobytes(), struct.pack("<I", 1 if tess else 0)]
+    if tess:
+        cp, pc, raw = tess
+        parts += [cp.tobytes(), pc.tobytes(), raw.tobytes()]
+        for h in harness:
+            b = str(h.resolve()).encode() if str(h) != "." else b""
+            parts += [struct.pack("<I", len(b)), b]
+    return b"".join(parts)
+
+
+def read_results(path):
+    """shader_runner's results: per case (status, float32 [rows, 4])."""
+    data, out, at = path.read_bytes(), [], 0
+    while at < len(data):
+        status, rows = struct.unpack_from("<II", data, at)
+        at += 8
+        out.append((status, np.frombuffer(data, dtype=np.float32, count=rows * 4, offset=at).reshape(rows, 4)))
+        at += rows * 16
+    return out
+
+
+def component_key(stage, row):
+    """What a result row is, across runs and lanes: the output register (and component), not the pixel, patch or
+    domain point it was for."""
+    if stage == "ps":
+        return row // 4
+    if stage == "hs":
+        return row % tessellation.HULL_ROWS
+    if stage == "ds":
+        return row % tessellation.DOMAIN_ROWS
+    return row
 
 
 def expected(shader, constants, inputs, textures, function_error=0.0, arithmetic_error=0.0, variant=0):
@@ -146,6 +178,17 @@ def expected(shader, constants, inputs, textures, function_error=0.0, arithmetic
             values[row] = out[0].view(np.float32)
             mask[row] = [bool(run.written[reg] >> c & 1) for c in range(4)]
     return values, mask
+
+
+def make_reference(sh, constants, inputs, textures, tess):
+    """reference(function_error, arithmetic_error, variant[, points]) -> (values, mask) in the runner's rows."""
+    consts = {r: constants[r] for r in sh.constant_buffers}
+    tex = {r: textures[r] for r in sh.textures}
+    if sh.stage == "hs":
+        return lambda fe, ae, v: tessellation.hull(sh, consts, tex, *tess, fe, ae, v)
+    if sh.stage == "ds":
+        return lambda fe, ae, v, points: tessellation.domain(sh, consts, tex, *tess, points, fe, ae, v)
+    return lambda fe, ae, v: expected(sh, constants, inputs, textures, fe, ae, v)
 
 
 def agree(got, want, low, high, runs):
@@ -221,18 +264,41 @@ def main():
         for seed in range(args.seeds):
             for f in shaders:
                 # per shader and run, so a shader's inputs don't depend on which others are tested
-                rng = np.random.default_rng([seed, shader_seed(f)])
-                constants, inputs, textures = make_inputs(rng, seed, shaders[f].constant_buffers)
+                sh = shaders[f]
+                tess, harness = None, ()
+                for attempt in range(8 if sh.stage == "hs" and seed % 2 else 1):
+                    rng = np.random.default_rng([seed, shader_seed(f)] + ([attempt] if attempt else []))
+                    constants, inputs, textures = make_inputs(rng, seed, sh.constant_buffers)
+                    if sh.stage in ("hs", "ds"):
+                        tess = tessellation.make_inputs(rng, seed, sh, inputs[0])
+                        harness = tessellation.harness(sh, args.work)
+                    if attempt % 2:
+                        # constants as small whole-number bits: an offset or a flag the shader reads as an integer
+                        # (the subdivision hull shader finds its patch's factors in a raw buffer at such an offset)
+                        constants = {r: rng.integers(0, 4, size=v.shape).astype(np.uint32).view(np.float32)
+                                     for r, v in constants.items()}
+                    reference_fn = make_reference(sh, constants, inputs, textures, tess)
+                    if sh.stage != "hs" or not seed % 2:
+                        break
+                    # Hull shaders cull most random patches before computing anything else. On the game-like runs,
+                    # draw again (up to 8 times) until a patch is tessellated; the reference picks the inputs, both
+                    # sides then run on them.
+                    try:
+                        first = reference_fn(0, 0, 0)[0]
+                    except sm4.Unsupported:
+                        break
+                    if first[0, 0] == 1 or first[tessellation.HULL_ROWS, 0] == 1:
+                        break
                 try:
-                    reference = (expected(shaders[f], constants, inputs, textures),
-                                 expected(shaders[f], constants, inputs, textures, FUNCTION_ERROR, ARITHMETIC_ERROR),
-                                 expected(shaders[f], constants, inputs, textures, -FUNCTION_ERROR, -ARITHMETIC_ERROR),
-                                 expected(shaders[f], constants, inputs, textures, variant=1))
+                    # a domain shader's reference needs the domain points the device evaluated: after the run
+                    reference = None if sh.stage == "ds" else tuple(
+                        reference_fn(*a) for a in ((0, 0, 0), (FUNCTION_ERROR, ARITHMETIC_ERROR, 0),
+                                                   (-FUNCTION_ERROR, -ARITHMETIC_ERROR, 0), (0, 0, 1)))
                 except sm4.Unsupported as e:
                     reference_failed.setdefault(f.name, str(e))
                     continue
-                out.write(case_bytes(str(f.resolve()).encode(), constants, inputs, textures))
-                cases.append((f, (constants, inputs, textures), reference))
+                out.write(case_bytes(str(f.resolve()).encode(), constants, inputs, textures, tess, harness))
+                cases.append((f, reference_fn, reference))
         out.seek(4)
         out.write(struct.pack("<I", len(cases)))
     r = subprocess.run([args.work / "shader_runner", args.work / "cases.bin", args.work / "results.bin", args.work / "passthrough.spv"],
@@ -240,13 +306,32 @@ def main():
     if r.returncode:
         print(r.stderr[-2000:])
         sys.exit("shader_runner failed")
-    results = np.frombuffer((args.work / "results.bin").read_bytes(), dtype=np.dtype([("status", "<u4"), ("values", "<f4", (32, 4))]))
+    results = read_results(args.work / "results.bin")
     mismatched, not_run, compared, skipped, written, covered, undefined = {}, 0, 0, 0, {}, {}, {}
-    for (f, (constants, inputs, textures), ((want, mask), (up, _), (down, _), (other, _))), res in zip(cases, results):
-        if res["status"]:
+    for (f, reference_fn, reference), (status, got) in zip(cases, results):
+        if status:
             not_run += 1
             continue
-        got = res["values"]
+        stage = shaders[f].stage
+        if stage == "ds":
+            points = np.ascontiguousarray(got[0::tessellation.DOMAIN_ROWS, :3])
+            if not len(points):
+                mismatched.setdefault(f.name, "the device evaluated no domain points")
+                continue
+            edge_error = tessellation.edge_points(shaders[f].domain, points)
+            if edge_error:
+                mismatched.setdefault(f.name, edge_error)
+                continue
+            try:
+                reference = tuple(reference_fn(*a, points=points) for a in (
+                    (0, 0, 0), (FUNCTION_ERROR, ARITHMETIC_ERROR, 0), (-FUNCTION_ERROR, -ARITHMETIC_ERROR, 0), (0, 0, 1)))
+            except sm4.Unsupported as e:
+                reference_failed.setdefault(f.name, str(e))
+                continue
+        (want, mask), (up, _), (down, _), (other, _) = reference
+        if got.shape != want.shape:
+            mismatched.setdefault(f.name, f"the device gave {len(got)} rows, the reference {len(want)}")
+            continue
         with np.errstate(all="ignore"):
             low, high = np.minimum(np.minimum(want, up), down), np.maximum(np.maximum(want, up), down)
             # undefined: not finite, or depending on a choice Direct3D leaves to the implementation
@@ -258,29 +343,28 @@ def main():
         finite = mask & defined & conditioned
         skipped += int(mask.sum() - finite.sum())
         for row, c in zip(*np.nonzero(mask & ~defined)):
-            undefined.setdefault(f.name, set()).add((row // (4 if shaders[f].stage == "ps" else 1) if shaders[f].stage == "ps" else row, c))
-        lanes = 4 if shaders[f].stage == "ps" else 1
+            undefined.setdefault(f.name, set()).add((component_key(stage, row), c))
         for row, c in zip(*np.nonzero(mask)):
-            written.setdefault(f.name, set()).add((row // lanes if lanes == 4 else row, c))
+            written.setdefault(f.name, set()).add((component_key(stage, row), c))
         for row, c in zip(*np.nonzero(finite)):
-            covered.setdefault(f.name, set()).add((row // lanes if lanes == 4 else row, c))
+            covered.setdefault(f.name, set()).add((component_key(stage, row), c))
         mask = finite
         bad = [(row, c) for row, c in zip(*np.nonzero(mask)) if not agree(got[row, c], want[row, c], low[row, c], high[row, c], (want[row, c], up[row, c], down[row, c]))]
         if bad:
             # A disagreement counts only where the reference is stable: noise functions (frac(sin(x) * 42178) < k)
             # flip on an error far below what the span above shows. Push the same results a hundred times harder; a
             # component that moves then is ill-conditioned on these inputs and is skipped, not compared.
-            far = [expected(shaders[f], constants, inputs, textures, sign * 100 * FUNCTION_ERROR, sign * 100 * ARITHMETIC_ERROR)[0]
-                   for sign in (1, -1)]
+            far = [reference_fn(sign * 100 * FUNCTION_ERROR, sign * 100 * ARITHMETIC_ERROR, 0,
+                                **({"points": points} if stage == "ds" else {}))[0] for sign in (1, -1)]
             with np.errstate(all="ignore"):
                 moved = np.maximum(np.abs(far[0] - want), np.abs(far[1] - want))
                 unstable = ~(moved <= ILL_CONDITIONED * np.maximum(np.abs(want), 1e-3))
             for row, c in [b for b in bad if unstable[b]]:
                 mask[row, c] = False
-                covered[f.name].discard((row // lanes if lanes == 4 else row, c))
+                covered[f.name].discard((component_key(stage, row), c))
                 skipped += 1
             bad = [b for b in bad if not unstable[b]]
-            recovered = {(row // lanes if lanes == 4 else row, c) for row, c in zip(*np.nonzero(mask))}
+            recovered = {(component_key(stage, row), c) for row, c in zip(*np.nonzero(mask))}
             covered[f.name] |= recovered
         compared += int(mask.sum())
         if bad and f.name not in mismatched:

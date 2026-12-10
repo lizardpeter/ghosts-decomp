@@ -6,13 +6,25 @@
 //
 // cases.bin: u32 'T6SC', u32 count, then per case
 //   u32 pathLength, path, u32 bufferMask, per set bit n (constant buffer cb<n>, n < 14): u32 rows, float [rows][4];
-//   float inputs[3][16][4] (the input registers' values; per pixel in x; per pixel in y), float textures[32][4]
+//   float inputs[3][16][4] (the input registers' values; per pixel in x; per pixel in y), float textures[32][4],
+//   u32 tessellation (1 for a hull or domain shader, then: float controlPoints[2][32][16][4] (patch, control point,
+//   register), float patchConstants[2][32][4], u32 raw[4][64] (raw buffers t0..t3), and three harness module paths,
+//   each u32 length + path: hull: vertex, evaluation; domain: vertex, control, the evaluation shader that captures the
+//   domain points)
 // A constant buffer is bound with exactly its rows, and the device reads 0 past them (robustBufferAccess2), as
 // Direct3D defines out-of-range constant reads.
-// results.bin: per case u32 status (0 ran, 1 not compiled, 2 not run: reason on stderr), float values[32][4]
+// results.bin: per case u32 status (0 ran, 1 not compiled, 2 not run: reason on stderr), u32 rows, float values[rows][4]
+//   (32 rows for a vertex or pixel shader)
 //   pixel shader: values[o * 4 + pixel] for output register o and pixels (0,0) (1,0) (0,1) (1,1) of a 4x4 target
 //     cleared to -12345 (what a discarded pixel keeps); position input (x + .5, y + .5, .5, 2)
 //   vertex shader: values[0] the position, values[1 + o] output register o, captured with transform feedback
+//   hull shader: two patches (primitive ids 0 and 1) of the case's control points, per patch HULL_ROWS rows: [0].x 1
+//     when the patch was tessellated (0: culled), [1] TessLevelOuter, [2] TessLevelInner, [3 + n] patch constant n,
+//     [35 + 32 cp + n] register n of output control point cp, as the harness evaluation shader read them
+//   domain shader: one patch (patch 0's control points and constants), tessellated in point mode by the harness
+//     control shader's levels; per domain point DOMAIN_ROWS rows: [0] its TessCoord (from a first draw with the
+//     harness evaluation shader: the same tessellation gives the points in the same order), [1] the position, [2 + o]
+//     output register o
 //
 // Pixel shaders are drawn with a full-target triangle whose vertex shader (passthrough_vs.spv, built from
 // tests/vulkan/passthrough.vert) gives every input register the case's value, changing across the target by the
@@ -212,6 +224,8 @@ void InitVulkan()
 	deviceInfo.enabledExtensionCount = 2;
 	VkPhysicalDeviceFeatures base = {};
 	base.robustBufferAccess = VK_TRUE;  // robustBufferAccess2 requires it
+	base.tessellationShader = VK_TRUE;
+	base.vertexPipelineStoresAndAtomics = VK_TRUE;  // the hull shader test's evaluation shader writes what it reads
 	deviceInfo.pEnabledFeatures = &base;
 	deviceInfo.ppEnabledExtensionNames = extensions;
 	CHECK(vkCreateDevice(physical, &deviceInfo, nullptr, &device));
@@ -229,10 +243,10 @@ void InitVulkan()
 	cmdInfo.commandBufferCount = 1;
 	CHECK(vkAllocateCommandBuffers(device, &cmdInfo, &cmd));
 	const VkDescriptorPoolSize sizes[] = {{VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER, 32}, {VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE, 64},
-	                                      {VK_DESCRIPTOR_TYPE_SAMPLER, 64}};
+	                                      {VK_DESCRIPTOR_TYPE_SAMPLER, 64}, {VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, 16}};
 	VkDescriptorPoolCreateInfo descriptorInfo = {VK_STRUCTURE_TYPE_DESCRIPTOR_POOL_CREATE_INFO};
 	descriptorInfo.maxSets = 8;
-	descriptorInfo.poolSizeCount = 3;
+	descriptorInfo.poolSizeCount = 4;
 	descriptorInfo.pPoolSizes = sizes;
 	CHECK(vkCreateDescriptorPool(device, &descriptorInfo, nullptr, &descriptorPool));
 	VkSamplerCreateInfo sampler = {VK_STRUCTURE_TYPE_SAMPLER_CREATE_INFO};
@@ -309,24 +323,238 @@ std::vector<uint32_t> WithTransformFeedback(const uint32_t *words, uint32_t coun
 	return out;
 }
 
+// Adds execution modes to a shader's entry point (the domain shader test's tessellator setup, which in the game comes
+// from the hull shader).
+std::vector<uint32_t> WithExecutionModes(const std::vector<uint32_t> &words, const std::vector<uint32_t> &modes)
+{
+	uint32_t entry = 0;
+	size_t at = 0;
+	for (size_t i = 5; i < words.size();)
+	{
+		const uint32_t op = words[i] & 0xFFFF, length = words[i] >> 16;
+		if (op == 15)  // OpEntryPoint
+		{
+			entry = words[i + 2];
+			at = i + length;
+			break;
+		}
+		i += length;
+	}
+	std::vector<uint32_t> out(words.begin(), words.begin() + at);
+	for (uint32_t mode : modes)
+		out.insert(out.end(), {(3u << 16) | 16, entry, mode});
+	out.insert(out.end(), words.begin() + at, words.end());
+	return out;
+}
+
+std::vector<uint32_t> ReadWords(const std::string &path)
+{
+	FILE *f = fopen(path.c_str(), "rb");
+	if (!f)
+	{
+		fprintf(stderr, "%s: cannot open\n", path.c_str());
+		exit(2);
+	}
+	std::vector<uint32_t> words;
+	uint32_t chunk[4096];
+	for (size_t n; (n = fread(chunk, 4, 4096, f)) > 0;)
+		words.insert(words.end(), chunk, chunk + n);
+	fclose(f);
+	return words;
+}
+
 struct Case
 {
 	std::string path;
 	std::vector<float> constants[14];  // rows * 4 floats
 	float inputs[3][16][4];
 	float textures[32][4];
+	uint32_t tessellation;
+	struct
+	{
+		float controlPoints[2][32][16][4];
+		float patchConstants[2][32][4];
+	} tessData;
+	uint32_t raw[4][64];
+	std::string harness[3];
 };
 
 struct Result
 {
 	uint32_t status;
-	float values[32][4];
+	std::vector<float> values;  // rows * 4
 };
+
+const uint32_t HULL_ROWS = 3 + 32 + 32 * 32, DOMAIN_ROWS = 18, MAX_POINTS = 512;
 
 Image targets[8];
 Buffer constantBuffers[14], inputBuffer, readback, vertexBuffer;
+Buffer tessBuffer, hullResults, rawBuffers[4], coordFeedback, domainFeedback;
 VkShaderModule passthrough;
 std::vector<uint8_t> arenaMemory(16u << 20);
+
+std::vector<std::pair<std::string, VkShaderModule>> harnessModules;
+
+VkShaderModule Harness(const std::string &path, bool capture)
+{
+	const std::string key = path + (capture ? "#capture" : "");
+	for (auto &entry : harnessModules)
+		if (entry.first == key)
+			return entry.second;
+	std::vector<uint32_t> words = ReadWords(path);
+	if (capture)
+		words = WithTransformFeedback(words.data(), uint32_t(words.size()));
+	const VkShaderModule module = Module(words.data(), words.size());
+	harnessModules.push_back({key, module});
+	return module;
+}
+
+VkPipeline TessellationPipeline(VkShaderModule vertex, VkShaderModule control, VkShaderModule evaluation,
+                                uint32_t controlPoints, VkPipelineLayout layout)
+{
+	VkPipelineShaderStageCreateInfo stages[3] = {};
+	const VkShaderStageFlagBits bits[3] = {VK_SHADER_STAGE_VERTEX_BIT, VK_SHADER_STAGE_TESSELLATION_CONTROL_BIT,
+	                                       VK_SHADER_STAGE_TESSELLATION_EVALUATION_BIT};
+	const VkShaderModule modules[3] = {vertex, control, evaluation};
+	for (uint32_t i = 0; i < 3; ++i)
+	{
+		stages[i].sType = VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO;
+		stages[i].stage = bits[i];
+		stages[i].module = modules[i];
+		stages[i].pName = "main";
+	}
+	VkPipelineVertexInputStateCreateInfo vertexInput = {VK_STRUCTURE_TYPE_PIPELINE_VERTEX_INPUT_STATE_CREATE_INFO};
+	VkPipelineInputAssemblyStateCreateInfo assembly = {VK_STRUCTURE_TYPE_PIPELINE_INPUT_ASSEMBLY_STATE_CREATE_INFO};
+	assembly.topology = VK_PRIMITIVE_TOPOLOGY_PATCH_LIST;
+	VkPipelineTessellationStateCreateInfo tessellation = {VK_STRUCTURE_TYPE_PIPELINE_TESSELLATION_STATE_CREATE_INFO};
+	tessellation.patchControlPoints = controlPoints;
+	const VkViewport viewport = {0, 0, 4, 4, 0, 1};
+	const VkRect2D scissor = {{0, 0}, {4, 4}};
+	VkPipelineViewportStateCreateInfo viewportState = {VK_STRUCTURE_TYPE_PIPELINE_VIEWPORT_STATE_CREATE_INFO};
+	viewportState.viewportCount = 1;
+	viewportState.pViewports = &viewport;
+	viewportState.scissorCount = 1;
+	viewportState.pScissors = &scissor;
+	VkPipelineRasterizationStateCreateInfo raster = {VK_STRUCTURE_TYPE_PIPELINE_RASTERIZATION_STATE_CREATE_INFO};
+	raster.rasterizerDiscardEnable = VK_TRUE;
+	raster.polygonMode = VK_POLYGON_MODE_FILL;
+	raster.lineWidth = 1;
+	VkPipelineMultisampleStateCreateInfo multisample = {VK_STRUCTURE_TYPE_PIPELINE_MULTISAMPLE_STATE_CREATE_INFO};
+	multisample.rasterizationSamples = VK_SAMPLE_COUNT_1_BIT;
+	VkPipelineRenderingCreateInfo rendering = {VK_STRUCTURE_TYPE_PIPELINE_RENDERING_CREATE_INFO};
+	VkGraphicsPipelineCreateInfo info = {VK_STRUCTURE_TYPE_GRAPHICS_PIPELINE_CREATE_INFO};
+	info.pNext = &rendering;
+	info.stageCount = 3;
+	info.pStages = stages;
+	info.pVertexInputState = &vertexInput;
+	info.pInputAssemblyState = &assembly;
+	info.pTessellationState = &tessellation;
+	info.pViewportState = &viewportState;
+	info.pRasterizationState = &raster;
+	info.pMultisampleState = &multisample;
+	info.layout = layout;
+	VkPipeline pipeline = VK_NULL_HANDLE;
+	if (vkCreateGraphicsPipelines(device, VK_NULL_HANDLE, 1, &info, nullptr, &pipeline) != VK_SUCCESS)
+		return VK_NULL_HANDLE;
+	return pipeline;
+}
+
+// Hull shader: the harness vertex shader feeds two patches of the case's control points; the converted shader is the
+// control shader; the harness evaluation shader writes the tessellation levels, patch constants and output control
+// points it reads to hullResults. Domain shader: the harness control shader sets one patch's control points,
+// constants and levels; a first draw captures the domain points (harness evaluation shader), a second the converted
+// shader's outputs, both in point mode with transform feedback.
+bool RunTessellation(const Case &c, const gfxvk::ShaderResult &shader, VkPipelineLayout layout, VkDescriptorSet *sets,
+                     Result &result)
+{
+	const gfxvk::ShaderInterface &info = shader.info;
+	const bool hull = info.stage == gfxvk::SHADER_STAGE_HULL;
+	std::vector<uint32_t> words(shader.words, shader.words + shader.wordCount);
+	if (!hull)
+	{
+		// the setup a hull shader would give: equal spacing, clockwise, and point mode so each domain point is
+		// evaluated and captured once
+		words = WithExecutionModes(words, {1, 4, 10});
+		words = WithTransformFeedback(words.data(), uint32_t(words.size()));
+	}
+	const VkShaderModule converted = Module(words.data(), words.size());
+	const uint32_t controlPoints = info.inputControlPoints;
+	VkPipeline pipelines[2] = {};
+	if (hull)
+		pipelines[0] = TessellationPipeline(Harness(c.harness[0], false), converted, Harness(c.harness[1], false),
+		                                    controlPoints, layout);
+	else
+	{
+		pipelines[0] = TessellationPipeline(Harness(c.harness[0], false), Harness(c.harness[1], false),
+		                                    Harness(c.harness[2], true), controlPoints, layout);
+		pipelines[1] = TessellationPipeline(Harness(c.harness[0], false), Harness(c.harness[1], false), converted,
+		                                    controlPoints, layout);
+	}
+	const bool ran = pipelines[0] && (hull || pipelines[1]);
+	if (!ran)
+		fprintf(stderr, "%s: pipeline creation failed\n", c.path.c_str());
+	const VkDeviceSize feedbackSize = VkDeviceSize(MAX_POINTS) * 17 * 16;
+	if (ran)
+	{
+		memset(hullResults.mapped, 0, 2 * HULL_ROWS * 16);
+		memset(coordFeedback.mapped, 0xFF, feedbackSize);
+		memset(domainFeedback.mapped, 0xFF, feedbackSize);
+		VkRenderingInfo renderingInfo = {VK_STRUCTURE_TYPE_RENDERING_INFO};
+		renderingInfo.renderArea = {{0, 0}, {4, 4}};
+		renderingInfo.layerCount = 1;
+		vkCmdBeginRendering(cmd, &renderingInfo);
+		for (uint32_t pass = 0; pass < (hull ? 1u : 2u); ++pass)
+		{
+			vkCmdBindPipeline(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, pipelines[pass]);
+			vkCmdBindDescriptorSets(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, layout, 0, 3, sets, 0, nullptr);
+			vkCmdPushConstants(cmd, layout, VK_SHADER_STAGE_VERTEX_BIT, 0, 4, &controlPoints);
+			if (hull)
+				vkCmdDraw(cmd, 2 * controlPoints, 1, 0, 0);
+			else
+			{
+				const VkDeviceSize zero = 0;
+				BindTransformFeedbackBuffers(cmd, 0, 1, pass ? &domainFeedback.buffer : &coordFeedback.buffer, &zero,
+				                             &feedbackSize);
+				BeginTransformFeedback(cmd, 0, 0, nullptr, nullptr);
+				vkCmdDraw(cmd, controlPoints, 1, 0, 0);
+				EndTransformFeedback(cmd, 0, 0, nullptr, nullptr);
+			}
+		}
+		vkCmdEndRendering(cmd);
+	}
+	Submit();
+	result.status = ran ? 0 : 2;
+	if (ran && hull)
+	{
+		result.values.resize(2 * HULL_ROWS * 4);
+		memcpy(result.values.data(), hullResults.mapped, 2 * HULL_ROWS * 16);
+	}
+	else if (ran)
+	{
+		const float *coords = static_cast<const float *>(coordFeedback.mapped);
+		const float *outputs = static_cast<const float *>(domainFeedback.mapped);
+		uint32_t points = 0;
+		while (points < MAX_POINTS)
+		{
+			uint32_t bits;
+			memcpy(&bits, coords + points * 17 * 4 + 4, 4);  // the coordinate is the harness's location 0: row 1
+			if (bits == 0xFFFFFFFFu)
+				break;
+			++points;
+		}
+		result.values.resize(size_t(points) * DOMAIN_ROWS * 4);
+		for (uint32_t p = 0; p < points; ++p)
+		{
+			memcpy(&result.values[p * DOMAIN_ROWS * 4], coords + p * 17 * 4 + 4, 16);
+			memcpy(&result.values[p * DOMAIN_ROWS * 4 + 4], outputs + p * 17 * 4, 17 * 16);
+		}
+	}
+	for (VkPipeline pipeline : pipelines)
+		if (pipeline)
+			vkDestroyPipeline(device, pipeline, nullptr);
+	vkDestroyShaderModule(device, converted, nullptr);
+	return ran;
+}
 
 bool Run(const Case &c, Result &result)
 {
@@ -343,7 +571,7 @@ bool Run(const Case &c, Result &result)
 	fclose(f);
 
 	gfxvk::Arena arena = {arenaMemory.data(), arenaMemory.size(), 0};
-	const gfxvk::ShaderBindings bindings = {0, 0, 1, 0, 1, 32};
+	const gfxvk::ShaderBindings bindings = {0, 0, 1, 0, 1, 32, 1, 64};
 	gfxvk::ShaderResult shader;
 	if (!gfxvk::DxbcToSpirv(dxbc.data(), dxbc.size(), bindings, arena, shader))
 	{
@@ -353,7 +581,7 @@ bool Run(const Case &c, Result &result)
 	}
 	const gfxvk::ShaderInterface &info = shader.info;
 	const bool vertex = info.stage == gfxvk::SHADER_STAGE_VERTEX;
-	if (info.inputRegisters >> 16 || info.outputRegisters >> (vertex ? 16 : 8))
+	if (info.inputRegisters >> 16 || info.outputRegisters >> (info.stage == gfxvk::SHADER_STAGE_PIXEL ? 8 : 16))
 	{
 		fprintf(stderr, "%s: more registers than the runner provides\n", c.path.c_str());
 		result.status = 2;
@@ -379,8 +607,28 @@ bool Run(const Case &c, Result &result)
 			set1.push_back({i, VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE, 1, VK_SHADER_STAGE_ALL_GRAPHICS, nullptr});
 		if (info.samplers & (1u << i))
 			set1.push_back({32 + i, VK_DESCRIPTOR_TYPE_SAMPLER, 1, VK_SHADER_STAGE_ALL_GRAPHICS, nullptr});
+		if (info.rawBuffers & (1u << i))
+			set1.push_back({64 + i, VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, 1, VK_SHADER_STAGE_ALL_GRAPHICS, nullptr});
 	}
-	const VkDescriptorSetLayoutBinding set2 = {0, VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER, 1, VK_SHADER_STAGE_VERTEX_BIT, nullptr};
+	if (info.rawBuffers >> 4)
+	{
+		fprintf(stderr, "%s: a raw buffer past t3\n", c.path.c_str());
+		result.status = 2;
+		return false;
+	}
+	const bool tess = info.stage == gfxvk::SHADER_STAGE_HULL || info.stage == gfxvk::SHADER_STAGE_DOMAIN;
+	if (tess != (c.tessellation != 0))
+	{
+		fprintf(stderr, "%s: the case's tessellation data does not fit the shader's stage\n", c.path.c_str());
+		result.status = 2;
+		return false;
+	}
+	// set 2: 0 the passthrough vertex shader's values; 1 the tessellation harness's control points and constants,
+	// 2 what the hull shader test's evaluation shader writes
+	const VkDescriptorSetLayoutBinding set2[3] = {
+		{0, VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER, 1, VK_SHADER_STAGE_VERTEX_BIT, nullptr},
+		{1, VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, 1, VK_SHADER_STAGE_ALL_GRAPHICS, nullptr},
+		{2, VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, 1, VK_SHADER_STAGE_ALL_GRAPHICS, nullptr}};
 	VkDescriptorSetLayout layouts[3];
 	VkDescriptorSetLayoutCreateInfo layoutInfo = {VK_STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_CREATE_INFO};
 	layoutInfo.bindingCount = uint32_t(set0.size());
@@ -389,12 +637,15 @@ bool Run(const Case &c, Result &result)
 	layoutInfo.bindingCount = uint32_t(set1.size());
 	layoutInfo.pBindings = set1.data();
 	CHECK(vkCreateDescriptorSetLayout(device, &layoutInfo, nullptr, &layouts[1]));
-	layoutInfo.bindingCount = 1;
-	layoutInfo.pBindings = &set2;
+	layoutInfo.bindingCount = 3;
+	layoutInfo.pBindings = set2;
 	CHECK(vkCreateDescriptorSetLayout(device, &layoutInfo, nullptr, &layouts[2]));
+	const VkPushConstantRange pushRange = {VK_SHADER_STAGE_VERTEX_BIT, 0, 4};  // the harness vertex shader's patch size
 	VkPipelineLayoutCreateInfo pipelineLayoutInfo = {VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO};
 	pipelineLayoutInfo.setLayoutCount = 3;
 	pipelineLayoutInfo.pSetLayouts = layouts;
+	pipelineLayoutInfo.pushConstantRangeCount = 1;
+	pipelineLayoutInfo.pPushConstantRanges = &pushRange;
 	VkPipelineLayout pipelineLayout;
 	CHECK(vkCreatePipelineLayout(device, &pipelineLayoutInfo, nullptr, &pipelineLayout));
 
@@ -403,6 +654,12 @@ bool Run(const Case &c, Result &result)
 		if (!c.constants[i].empty())
 			memcpy(constantBuffers[i].mapped, c.constants[i].data(), c.constants[i].size() * sizeof(float));
 	memcpy(inputBuffer.mapped, c.inputs, sizeof(c.inputs));
+	if (tess)
+	{
+		memcpy(tessBuffer.mapped, &c.tessData, sizeof(c.tessData));
+		for (uint32_t i = 0; i < 4; ++i)
+			memcpy(rawBuffers[i].mapped, c.raw[i], sizeof(c.raw[i]));
+	}
 	memcpy(vertexBuffer.mapped, c.inputs[0], sizeof(c.inputs[0]));
 
 	CHECK(vkResetDescriptorPool(device, descriptorPool, 0));
@@ -421,7 +678,7 @@ bool Run(const Case &c, Result &result)
 	Image textures[32] = {};
 	std::vector<VkWriteDescriptorSet> writes;
 	std::vector<VkDescriptorImageInfo> imageInfos(64);
-	std::vector<VkDescriptorBufferInfo> bufferInfos(16);
+	std::vector<VkDescriptorBufferInfo> bufferInfos(24);
 	writes.reserve(80);
 	for (uint32_t i = 0; i < 32; ++i)
 	{
@@ -495,7 +752,43 @@ bool Run(const Case &c, Result &result)
 	inputWrite.descriptorType = VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER;
 	inputWrite.pBufferInfo = &bufferInfos[14];
 	writes.push_back(inputWrite);
+	bufferInfos[15] = {tessBuffer.buffer, 0, VK_WHOLE_SIZE};
+	bufferInfos[16] = {hullResults.buffer, 0, VK_WHOLE_SIZE};
+	for (uint32_t i = 0; i < 2; ++i)
+	{
+		VkWriteDescriptorSet w = {VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET};
+		w.dstSet = sets[2];
+		w.dstBinding = 1 + i;
+		w.descriptorCount = 1;
+		w.descriptorType = VK_DESCRIPTOR_TYPE_STORAGE_BUFFER;
+		w.pBufferInfo = &bufferInfos[15 + i];
+		writes.push_back(w);
+	}
+	for (uint32_t i = 0; i < 4; ++i)
+		if (info.rawBuffers & (1u << i))
+		{
+			bufferInfos[17 + i] = {rawBuffers[i].buffer, 0, sizeof(c.raw[i])};
+			VkWriteDescriptorSet w = {VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET};
+			w.dstSet = sets[1];
+			w.dstBinding = 64 + i;
+			w.descriptorCount = 1;
+			w.descriptorType = VK_DESCRIPTOR_TYPE_STORAGE_BUFFER;
+			w.pBufferInfo = &bufferInfos[17 + i];
+			writes.push_back(w);
+		}
 	vkUpdateDescriptorSets(device, uint32_t(writes.size()), writes.data(), 0, nullptr);
+
+	if (tess)
+	{
+		const bool ran = RunTessellation(c, shader, pipelineLayout, sets, result);
+		vkDestroyPipelineLayout(device, pipelineLayout, nullptr);
+		for (VkDescriptorSetLayout layout : layouts)
+			vkDestroyDescriptorSetLayout(device, layout, nullptr);
+		for (Image &texture : textures)
+			if (texture.image)
+				Destroy(texture);
+		return ran;
+	}
 
 	// pipeline
 	std::vector<uint32_t> patched;
@@ -631,8 +924,9 @@ bool Run(const Case &c, Result &result)
 	}
 	memset(readback.mapped, 0, 32 * 16);
 	Submit();
+	result.values.assign(32 * 4, 0.0f);
 	if (ran)
-		memcpy(result.values, readback.mapped, sizeof(result.values));
+		memcpy(result.values.data(), readback.mapped, 32 * 16);
 	result.status = ran ? 0 : 2;
 
 	if (ran)
@@ -670,6 +964,12 @@ int main(int argc, char **argv)
 	inputBuffer = MakeBuffer(sizeof(Case::inputs), VK_BUFFER_USAGE_UNIFORM_BUFFER_BIT);
 	vertexBuffer = MakeBuffer(256, VK_BUFFER_USAGE_VERTEX_BUFFER_BIT);
 	readback = MakeBuffer(32 * 16, VK_BUFFER_USAGE_TRANSFER_DST_BIT | VK_BUFFER_USAGE_TRANSFORM_FEEDBACK_BUFFER_BIT_EXT);
+	tessBuffer = MakeBuffer(sizeof(Case::tessData), VK_BUFFER_USAGE_STORAGE_BUFFER_BIT);
+	hullResults = MakeBuffer(2 * HULL_ROWS * 16, VK_BUFFER_USAGE_STORAGE_BUFFER_BIT);
+	for (Buffer &b : rawBuffers)
+		b = MakeBuffer(sizeof(Case::raw[0]), VK_BUFFER_USAGE_STORAGE_BUFFER_BIT);
+	coordFeedback = MakeBuffer(MAX_POINTS * 17 * 16, VK_BUFFER_USAGE_TRANSFORM_FEEDBACK_BUFFER_BIT_EXT);
+	domainFeedback = MakeBuffer(MAX_POINTS * 17 * 16, VK_BUFFER_USAGE_TRANSFORM_FEEDBACK_BUFFER_BIT_EXT);
 	{
 		FILE *f = fopen(argv[3], "rb");
 		if (!f)
@@ -703,11 +1003,27 @@ int main(int argc, char **argv)
 			if (rows && fread(c.constants[b].data(), 16, rows, in) != rows)
 				return 2;
 		}
-		if (!ReadValue(in, c.inputs) || !ReadValue(in, c.textures))
+		if (!ReadValue(in, c.inputs) || !ReadValue(in, c.textures) || !ReadValue(in, c.tessellation) || c.tessellation > 1)
 			return 2;
+		if (c.tessellation)
+		{
+			if (!ReadValue(in, c.tessData) || !ReadValue(in, c.raw))
+				return 2;
+			for (std::string &path : c.harness)
+			{
+				if (!ReadValue(in, length) || length > 4096)
+					return 2;
+				path.resize(length);
+				if (length && fread(&path[0], 1, length, in) != length)
+					return 2;
+			}
+		}
 		Result result = {};
 		ran += Run(c, result);
-		fwrite(&result, sizeof(result), 1, out);
+		const uint32_t rows = uint32_t(result.values.size() / 4);
+		fwrite(&result.status, 4, 1, out);
+		fwrite(&rows, 4, 1, out);
+		fwrite(result.values.data(), 16, rows, out);
 	}
 	fclose(out);
 	fprintf(stderr, "%u of %u cases ran\n", ran, count);

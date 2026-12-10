@@ -1,9 +1,10 @@
-// enhanced/gfx_vk/dxbc_spirv.cpp: shader model 4 bytecode to SPIR-V 1.6 (enhanced/include/enhanced/gfx_vk/dxbc_spirv.h).
+// enhanced/gfx_vk/dxbc_spirv.cpp: shader model 4 and 5 bytecode to SPIR-V 1.6 (enhanced/include/enhanced/gfx_vk/dxbc_spirv.h).
 //
-// What the game's shaders use was measured on the Store zones (tools/shaders/dxbc_census.py,
-// docs/vulkan-renderer.md "Shaders"): vs_4_0 and ps_4_0 only, 2D / 2DMS / 3D / cube float textures, default and
-// comparison samplers, constant buffers indexed by constants, one immediate constant buffer, indexable temps, if / loop.
-// Everything in that set is compiled exactly; anything outside it is an error naming the instruction, never a guess.
+// Taken from lizardpeter/black-ops-2-decomp (shader model 4: vs_4_0, ps_4_0) and extended to what Ghosts' technique
+// sets use, measured on the Store zones (tools/shaders/census.py, docs/vulkan.md "Shaders"): vs_5_0, ps_5_0, hs_5_0 and
+// ds_5_0; 2D / 2D array / 2DMS / 3D / cube float textures, raw buffers, default and comparison samplers, constant
+// buffers, one immediate constant buffer, indexable temps, if / loop. Everything in that set is compiled exactly;
+// anything outside it is an error naming the instruction, never a guess.
 //
 // Register model. Shader model 4 registers are untyped 4 x 32-bit: instructions say how to read them. Temps are
 // uint vectors here and each read is a bitcast to the instruction's type, so integer bit patterns never pass through
@@ -52,6 +53,8 @@ enum : u32
 	OpBranchConditional = 250, OpReturn = 253, OpDemoteToHelperInvocation = 5380,
 	OpImageQueryLod = 105, OpConvertFToU = 109, OpISub = 130, OpDPdxFine = 210, OpDPdyFine = 211,
 	OpDPdxCoarse = 213, OpDPdyCoarse = 214,
+	OpFunctionCall = 57, OpFOrdGreaterThan = 186, OpControlBarrier = 224, OpArrayLength = 68,
+	OpTypeRuntimeArray = 29, OpFunctionParameter = 55,
 };
 enum : u32
 {
@@ -64,13 +67,25 @@ enum : u32
 {
 	DecBlock = 2, DecArrayStride = 6, DecBuiltIn = 11, DecNoPerspective = 13, DecFlat = 14, DecCentroid = 16,
 	DecSample = 17, DecInvariant = 18, DecLocation = 30, DecBinding = 33, DecDescriptorSet = 34, DecOffset = 35,
-	DecNoContraction = 42,
+	DecNoContraction = 42, DecPatch = 15, DecNonWritable = 24,
 };
-enum : u32 { ScUniformConstant = 0, ScInput = 1, ScUniform = 2, ScOutput = 3, ScPrivate = 6, ScFunction = 7 };
+enum : u32
+{
+	ScUniformConstant = 0, ScInput = 1, ScUniform = 2, ScOutput = 3, ScPrivate = 6, ScFunction = 7, ScStorageBuffer = 12,
+};
 enum : u32
 {
 	BuiltInPosition = 0, BuiltInFragCoord = 15, BuiltInSampleMask = 20, BuiltInInstanceIndex = 43,
-	BuiltInBaseInstance = 4425,
+	BuiltInBaseInstance = 4425, BuiltInPrimitiveId = 7, BuiltInInvocationId = 8, BuiltInTessLevelOuter = 11,
+	BuiltInTessLevelInner = 12, BuiltInTessCoord = 13,
+};
+// execution models and the tessellation execution modes
+enum : u32 { ExecVertex = 0, ExecTessControl = 1, ExecTessEvaluation = 2, ExecFragment = 4 };
+enum : u32
+{
+	ModeSpacingEqual = 1, ModeSpacingFractionalEven = 2, ModeSpacingFractionalOdd = 3, ModeVertexOrderCw = 4,
+	ModeVertexOrderCcw = 5, ModeOriginUpperLeft = 7, ModePointMode = 10, ModeTriangles = 22, ModeQuads = 24,
+	ModeIsolines = 25, ModeOutputVertices = 26,
 };
 enum : u32 { ImgBias = 1, ImgLod = 2, ImgGrad = 4, ImgConstOffset = 8, ImgSample = 0x40 };
 
@@ -94,16 +109,31 @@ enum : u32
 	// shader model 4.1 and 5 (Ghosts)
 	OP_FTOU = 28, OP_LOD = 108, OP_DERIV_RTX_COARSE = 122, OP_DERIV_RTX_FINE = 123, OP_DERIV_RTY_COARSE = 124,
 	OP_DERIV_RTY_FINE = 125, OP_F32TOF16 = 130, OP_F16TOF32 = 131, OP_UBFE = 138, OP_BFI = 140,
+	// hull and domain shaders
+	OP_HS_DECLS = 113, OP_HS_CONTROL_POINT_PHASE = 114, OP_HS_FORK_PHASE = 115, OP_HS_JOIN_PHASE = 116,
+	OP_DCL_INPUT_CONTROL_POINT_COUNT = 147, OP_DCL_OUTPUT_CONTROL_POINT_COUNT = 148, OP_DCL_TESS_DOMAIN = 149,
+	OP_DCL_TESS_PARTITIONING = 150, OP_DCL_TESS_OUTPUT_PRIMITIVE = 151, OP_DCL_HS_MAX_TESSFACTOR = 152,
+	OP_DCL_HS_FORK_PHASE_INSTANCE_COUNT = 153, OP_DCL_HS_JOIN_PHASE_INSTANCE_COUNT = 154,
+	OP_DCL_RESOURCE_RAW = 161, OP_LD_RAW = 165,
 };
 enum : u32
 {
 	OT_TEMP = 0, OT_INPUT = 1, OT_OUTPUT = 2, OT_INDEXABLE_TEMP = 3, OT_IMMEDIATE32 = 4, OT_SAMPLER = 6,
 	OT_RESOURCE = 7, OT_CONSTANT_BUFFER = 8, OT_IMMEDIATE_CONSTANT_BUFFER = 9, OT_NULL = 13,
 	OT_OUTPUT_COVERAGE_MASK = 15,
+	OT_INPUT_PRIMITIVEID = 11, OT_OUTPUT_CONTROL_POINT_ID = 22, OT_INPUT_FORK_INSTANCE_ID = 23,
+	OT_INPUT_JOIN_INSTANCE_ID = 24, OT_INPUT_CONTROL_POINT = 25, OT_OUTPUT_CONTROL_POINT = 26,
+	OT_INPUT_PATCH_CONSTANT = 27, OT_INPUT_DOMAIN_POINT = 28,
 };
 enum : u32 { SEL_MASK = 0, SEL_SWIZZLE = 1, SEL_SELECT1 = 2 };
 enum : u32 { MOD_NONE = 0, MOD_NEG = 1, MOD_ABS = 2, MOD_ABSNEG = 3 };
-enum : u32 { NAME_POSITION = 1, NAME_INSTANCE_ID = 8 };
+enum : u32
+{
+	NAME_POSITION = 1, NAME_INSTANCE_ID = 8,
+	// tessellation factors (D3D11_SB_NAME): quad edges u=0, v=0, u=1, v=1, inside u, v; triangle edges u=0, v=0,
+	// w=0, inside; line detail, density
+	NAME_FINAL_QUAD_U_EQ_0_EDGE = 11, NAME_FINAL_LINE_DENSITY = 22,
+};
 enum : u32 { CUSTOMDATA_IMMEDIATE_CONSTANT_BUFFER = 3 };
 enum { MAX_OPERANDS = 8, MAX_TEMPS = 64, MAX_INDEXABLE = 8, MAX_NEST = 64 };
 
@@ -223,8 +253,8 @@ struct Compiler
 	u32 interfaceIds[128];
 	u32 interfaceCount;
 
-	bool vertex;
-	bool derivativeControl, imageQuery, drawParameters;  // capabilities the module needs
+	bool vertex, pixel, hull, domain;  // the stage
+	bool derivativeControl, imageQuery, drawParameters, tessellation;  // capabilities the module needs
 	u32 sampleMaskVar;  // oMask: Output int[1], BuiltIn SampleMask
 	u32 tempCount;
 	u32 tempVar[MAX_TEMPS];
@@ -233,6 +263,25 @@ struct Compiler
 	BaseType inputType[32];
 	bool inputIsPosition[32];
 	u32 outputVar[32];
+	u32 rawVar[32];  // t<n> raw buffers: StorageBuffer { uint[] }
+
+	// ---- hull and domain shaders ----
+	// Control points: Input (hull: and Output) arrays of float4, one variable per register, Location = register.
+	u32 cpInputVar[32], cpOutputVar[32];
+	u32 cpInputCount, cpOutputCount;
+	// Patch constants. Hull: the fork / join phases' o<n> are Private float4 registers (patchReg), copied to the Patch
+	// outputs (patchVar) and the tessellation factor built-ins once every phase has run. Domain: patchVar are the Patch
+	// inputs.
+	u32 patchReg[32], patchVar[32];
+	struct { u8 reg, component, name; } factors[8];
+	u32 factorCount;
+	u32 tessOuterVar, tessInnerVar, tessCoordVar, invocationIdVar, primitiveIdVar;
+	u32 forkInstanceVar;  // Private uint: vForkInstanceID / vJoinInstanceID of the instance running
+	// phases: 0 declarations (hs_decls), 1 control point, 2 fork, 3 join. Each phase is a function of its own.
+	u32 phase;
+	u32 phaseFunction[64], phaseKind[64], phaseInstances[64];
+	u32 phaseCount;
+	Words functions;  // finished phase functions
 	u32 cbVar[14];
 	u32 texVar[32], texType[32];
 	u32 sampVar[32];
@@ -415,7 +464,7 @@ struct Compiler
 	{
 		const u32 id = NewId();
 		Emit(body, op, Type(result, a.count), id, a.id, b.id);
-		if (exact && vertex)
+		if (exact && !pixel)
 			Emit(decorations, OpDecorate, id, DecNoContraction);
 		return {id, result, a.count};
 	}
@@ -578,6 +627,18 @@ struct Compiler
 		return true;
 	}
 
+	// Register <o.index[1]> of control point <o.index[0]> in one of the per-register arrays of `count` control points.
+	// A computed control point index outside the patch reads zero, like a computed constant buffer index.
+	bool ControlPoint(const Instruction &in, const Operand &o, const u32 *vars, u32 count, u32 storage, Value &out)
+	{
+		if (o.dimension != 2 || o.index[1].relative >= 0)
+			return Fail("control point register at a computed index", in.offset);
+		const u32 reg = o.index[1].immediate;
+		if (reg >= 32 || !vars[reg])
+			return Fail("undeclared control point register", in.offset);
+		return Element(in, o, 0, vars[reg], count, storage, T_FLOAT, false, out);
+	}
+
 	// The operand's register as a whole (four components, or one for a scalar register), in its own type.
 	bool Whole(const Instruction &in, const Operand &o, Value &out)
 	{
@@ -593,8 +654,67 @@ struct Compiler
 			out = {id, T_UINT, 4};
 			return true;
 		}
+		case OT_INPUT_CONTROL_POINT:
+			return ControlPoint(in, o, cpInputVar, cpInputCount, ScInput, out);
+		case OT_OUTPUT_CONTROL_POINT:
+			if (!hull || phase < 2)
+				return Fail("output control point read outside a fork or join phase", in.offset);
+			return ControlPoint(in, o, cpOutputVar, cpOutputCount, ScOutput, out);
+		case OT_INPUT_PATCH_CONSTANT:
+		{
+			if (o.dimension != 1 || o.index[0].relative >= 0 || reg >= 32)
+				return Fail("patch constant at a computed index", in.offset);
+			const u32 var = hull ? patchReg[reg] : patchVar[reg];
+			if (!var || (hull && phase != 3))
+				return Fail("undeclared patch constant", in.offset);
+			const u32 id = NewId();
+			Emit(body, OpLoad, Type(T_FLOAT, 4), id, var);
+			out = {id, T_FLOAT, 4};
+			return true;
+		}
+		case OT_INPUT_DOMAIN_POINT:
+		{
+			if (!tessCoordVar)
+				return Fail("undeclared domain point", in.offset);
+			const u32 coord = NewId(), id = NewId();
+			Emit(body, OpLoad, Type(T_FLOAT, 3), coord, tessCoordVar);
+			Push(body, (9u << 16) | OpVectorShuffle);
+			Push(body, Type(T_FLOAT, 4));
+			Push(body, id);
+			Push(body, coord);
+			Push(body, Splat(T_FLOAT, 3, 0));
+			for (u32 i = 0; i < 4; ++i)
+				Push(body, i);
+			out = {id, T_FLOAT, 4};
+			return true;
+		}
+		case OT_OUTPUT_CONTROL_POINT_ID:
+			if (!hull || phase != 1)
+				return Fail("output control point id outside the control point phase", in.offset);
+			out = Cast(ScalarRegister(InvocationId(), T_INT), T_UINT);
+			return true;
+		case OT_INPUT_PRIMITIVEID:
+		{
+			if (!primitiveIdVar)
+				return Fail("undeclared primitive id", in.offset);
+			const u32 id = NewId();
+			Emit(body, OpLoad, Scalar(T_INT), id, primitiveIdVar);
+			out = Cast(ScalarRegister(id, T_INT), T_UINT);
+			return true;
+		}
+		case OT_INPUT_FORK_INSTANCE_ID: case OT_INPUT_JOIN_INSTANCE_ID:
+		{
+			if (!hull || phase != (o.type == OT_INPUT_FORK_INSTANCE_ID ? 2u : 3u))
+				return Fail("fork or join instance id outside its phase", in.offset);
+			const u32 id = NewId();
+			Emit(body, OpLoad, Scalar(T_UINT), id, forkInstanceVar);
+			out = ScalarRegister(id, T_UINT);
+			return true;
+		}
 		case OT_INPUT:
 		{
+			if (hull && phase == 1 && o.dimension == 2)  // the control point phase's v[cp][reg]
+				return ControlPoint(in, o, cpInputVar, cpInputCount, ScInput, out);
 			if (reg >= 32 || !inputVar[reg])
 				return Fail("undeclared input register", in.offset);
 			const u32 id = NewId();
@@ -732,6 +852,23 @@ struct Compiler
 			if (reg >= tempCount)
 				return Fail("temp register out of range", in.offset);
 			variable = tempVar[reg];
+		}
+		else if (dest.type == OT_OUTPUT && hull)
+		{
+			if (dest.dimension != 1 || dest.index[0].relative >= 0 || reg >= 32)
+				return Fail("output register at a computed index", in.offset);
+			type = T_FLOAT;
+			if (phase == 1)  // this invocation's output control point
+			{
+				if (!cpOutputVar[reg])
+					return Fail("undeclared output register", in.offset);
+				variable = NewId();
+				Emit(body, OpAccessChain, Pointer(ScOutput, Type(T_FLOAT, 4)), variable, cpOutputVar[reg], InvocationId());
+			}
+			else if (phase >= 2 && patchReg[reg])
+				variable = patchReg[reg];
+			else
+				return Fail("undeclared output register", in.offset);
 		}
 		else if (dest.type == OT_OUTPUT)
 		{
@@ -961,7 +1098,7 @@ struct Compiler
 		inputVar[reg] = Global(ScInput, Type(type, 4));
 		inputType[reg] = type;
 		Emit(decorations, OpDecorate, inputVar[reg], DecLocation, reg);
-		if (!vertex)
+		if (pixel)
 		{
 			// D3D10_SB_INTERPOLATION_MODE: 1 constant, 2 linear, 3 centroid, 4 noperspective, 5 noperspective
 			// centroid, 6 sample, 7 noperspective sample
@@ -1093,6 +1230,369 @@ struct Compiler
 		return true;
 	}
 
+	// ---- hull and domain shaders ----
+	u32 ArrayOf(u32 element, u32 count)
+	{
+		const u32 id = NewId();
+		Emit(globals, OpTypeArray, id, element, Constant(T_UINT, count));
+		return id;
+	}
+
+	u32 BuiltIn(u32 storage, u32 type, u32 builtIn, bool patch = false)
+	{
+		const u32 id = Global(storage, type);
+		Emit(decorations, OpDecorate, id, DecBuiltIn, builtIn);
+		if (patch)
+			Emit(decorations, OpDecorate, id, DecPatch);
+		return id;
+	}
+
+	// Locations: control point register n at n, patch constant register n at PATCH_LOCATIONS + n. Validators differ on
+	// whether Patch variables have a location space of their own (spirv-val: yes; glslang's linker: no), so the two
+	// never overlap; each stage works the numbers out from its own registers alone.
+	static const u32 PATCH_LOCATIONS = 16;
+
+	// Control point register <reg> of the input patch: Input float4[cpInputCount] at Location reg.
+	bool DeclareControlPointInput(u32 reg)
+	{
+		if (reg >= PATCH_LOCATIONS)
+			return Fail("control point register past 15", 0);
+		if (cpInputVar[reg])
+			return true;
+		if (!cpInputCount)
+			return Fail("control point input before its count", 0);
+		cpInputVar[reg] = Global(ScInput, ArrayOf(Type(T_FLOAT, 4), cpInputCount));
+		Emit(decorations, OpDecorate, cpInputVar[reg], DecLocation, reg);
+		iface.inputRegisters |= 1u << reg;
+		iface.inputComponentType[reg] = 3;
+		return true;
+	}
+
+	// Control point register <reg> of the hull shader's output patch: Output float4[cpOutputCount] at Location reg.
+	bool DeclareControlPointOutput(u32 reg)
+	{
+		if (reg >= PATCH_LOCATIONS)
+			return Fail("control point register past 15", 0);
+		if (cpOutputVar[reg])
+			return true;
+		if (!cpOutputCount)
+			return Fail("control point output before its count", 0);
+		cpOutputVar[reg] = Global(ScOutput, ArrayOf(Type(T_FLOAT, 4), cpOutputCount));
+		Emit(decorations, OpDecorate, cpOutputVar[reg], DecLocation, reg);
+		iface.outputRegisters |= 1u << reg;
+		return true;
+	}
+
+	// Patch constant register <reg>. Hull: a Private float4 the fork and join phases write and read, and the Patch
+	// output it is copied to. Domain: the Patch input.
+	bool DeclarePatchConstant(u32 reg)
+	{
+		if (reg >= 32)
+			return Fail("patch constant register out of range", 0);
+		if (hull && !patchReg[reg])
+		{
+			patchReg[reg] = Global(ScPrivate, Type(T_FLOAT, 4));
+		}
+		return true;
+	}
+
+	bool DeclarePatchData(u32 reg)
+	{
+		if (!DeclarePatchConstant(reg))
+			return false;
+		if (patchVar[reg])
+			return true;
+		if (reg >= 32 - PATCH_LOCATIONS)
+			return Fail("patch constant register past 15", 0);
+		patchVar[reg] = Global(hull ? ScOutput : ScInput, Type(T_FLOAT, 4));
+		Emit(decorations, OpDecorate, patchVar[reg], DecLocation, PATCH_LOCATIONS + reg);
+		Emit(decorations, OpDecorate, patchVar[reg], DecPatch);
+		iface.patchConstants |= 1u << reg;
+		return true;
+	}
+
+	// A fork or join phase output that is a tessellation factor: component <component> of patch register <reg>.
+	bool DeclareFactor(u32 reg, u32 mask, u32 name)
+	{
+		if (!DeclarePatchConstant(reg))
+			return false;
+		if (Popcount(mask) != 1)
+			return Fail("tessellation factor declared on more than one component", 0);
+		if (factorCount == 8)
+			return Fail("too many tessellation factors", 0);
+		u32 component = 0;
+		while (!(mask & (1u << component)))
+			++component;
+		for (u32 i = 0; i < factorCount; ++i)
+			if (factors[i].name == name)
+				return Fail("tessellation factor declared twice", 0);
+		factors[factorCount++] = {u8(reg), u8(component), u8(name)};
+		if (!tessOuterVar)
+		{
+			tessOuterVar = BuiltIn(ScOutput, ArrayOf(Scalar(T_FLOAT), 4), BuiltInTessLevelOuter, true);
+			tessInnerVar = BuiltIn(ScOutput, ArrayOf(Scalar(T_FLOAT), 2), BuiltInTessLevelInner, true);
+		}
+		return true;
+	}
+
+	u32 InvocationId()
+	{
+		if (!invocationIdVar)
+			invocationIdVar = BuiltIn(ScInput, Scalar(T_INT), BuiltInInvocationId);
+		const u32 id = NewId();
+		Emit(body, OpLoad, Scalar(T_INT), id, invocationIdVar);
+		return id;
+	}
+
+	// a scalar system value as a register: x, then zeros
+	Value ScalarRegister(u32 scalar, BaseType type)
+	{
+		const u32 zero = Constant(type, 0), id = NewId();
+		Emit(body, OpCompositeConstruct, Type(type, 4), id, scalar, zero, zero, zero);
+		return {id, type, 4};
+	}
+
+	// t<reg> as a raw buffer: a read-only storage buffer of uint (ByteAddressBuffer).
+	bool DeclareRawBuffer(u32 reg)
+	{
+		if (reg >= 32)
+			return Fail("raw buffer register out of range", 0);
+		if (rawVar[reg])
+			return true;
+		const u32 array = NewId(), block = NewId();
+		Emit(globals, OpTypeRuntimeArray, array, Scalar(T_UINT));
+		Emit(decorations, OpDecorate, array, DecArrayStride, 4);
+		Emit(globals, OpTypeStruct, block, array);
+		Emit(decorations, OpDecorate, block, DecBlock);
+		Emit(decorations, OpMemberDecorate, block, 0, DecOffset, 0);
+		Emit(decorations, OpMemberDecorate, block, 0, DecNonWritable);
+		rawVar[reg] = Global(ScStorageBuffer, block);
+		Emit(decorations, OpDecorate, rawVar[reg], DecDescriptorSet, bindings.bufferSet);
+		Emit(decorations, OpDecorate, rawVar[reg], DecBinding, bindings.bufferBinding + reg);
+		iface.rawBuffers |= 1u << reg;
+		return true;
+	}
+
+	// The hull shader's entry point: the control point phase (or a pass-through) for this invocation's control point;
+	// then, once every invocation has written its control point, invocation 0 runs the fork and join phases and
+	// writes the patch constants and the tessellation factors.
+	bool HullMain(const u8 *inputTypes)
+	{
+		if (!cpInputCount || !cpOutputCount || !iface.tessDomain || !iface.tessPartitioning || !iface.tessOutput)
+			return Fail("hull shader without its control point counts or tessellator setup", 0);
+		if (iface.tessPartitioning == SHADER_PARTITION_POW2)
+			return Fail("pow2 partitioning (no Vulkan spacing rounds to powers of two)", 0);
+		if ((iface.tessDomain == SHADER_DOMAIN_ISOLINE) != (iface.tessOutput == SHADER_OUTPUT_LINE) &&
+			iface.tessOutput != SHADER_OUTPUT_POINT)
+			return Fail("tessellator output primitive for the domain", 0);
+		locals.count = body.count = 0;
+		terminated = false;
+		u32 cpPhase = 0;
+		bool patchPhases = false;
+		for (u32 i = 0; i < phaseCount; ++i)
+		{
+			if (phaseKind[i] == 1)
+				cpPhase = phaseFunction[i];
+			patchPhases |= phaseKind[i] >= 2;
+		}
+		if (cpPhase)
+		{
+			const u32 id = NewId();
+			Emit(body, OpFunctionCall, typeVoid, id, cpPhase);
+		}
+		else
+		{
+			// no control point phase: the input control points pass through (Direct3D requires the counts to match),
+			// every register of the input signature
+			if (cpInputCount != cpOutputCount)
+				return Fail("pass-through hull shader with different control point counts", 0);
+			for (u32 reg = 0; reg < 32; ++reg)
+			{
+				if (!inputTypes[reg])
+					continue;
+				if (!DeclareControlPointInput(reg) || !DeclareControlPointOutput(reg))
+					return false;
+				const u32 invocation = InvocationId();
+				const u32 from = NewId(), value = NewId(), to = NewId();
+				Emit(body, OpAccessChain, Pointer(ScInput, Type(T_FLOAT, 4)), from, cpInputVar[reg], invocation);
+				Emit(body, OpLoad, Type(T_FLOAT, 4), value, from);
+				Emit(body, OpAccessChain, Pointer(ScOutput, Type(T_FLOAT, 4)), to, cpOutputVar[reg], invocation);
+				Emit(body, OpStore, to, value);
+			}
+		}
+		if (patchPhases)
+		{
+			Emit(body, OpControlBarrier, Constant(T_UINT, 2), Constant(T_UINT, 4), Constant(T_UINT, 0));  // workgroup
+			const u32 first = NewId(), taken = NewId(), next = NewId();
+			Emit(body, OpIEqual, Scalar(T_BOOL), first, InvocationId(), Constant(T_INT, 0));
+			Emit(body, OpSelectionMerge, next, 0);
+			Emit(body, OpBranchConditional, first, taken, next);
+			Label(taken);
+			for (u32 i = 0; i < phaseCount; ++i)
+			{
+				if (phaseKind[i] < 2)
+					continue;
+				for (u32 instance = 0; instance < phaseInstances[i]; ++instance)
+				{
+					if (forkInstanceVar)
+						Emit(body, OpStore, forkInstanceVar, Constant(T_UINT, instance));
+					const u32 id = NewId();
+					Emit(body, OpFunctionCall, typeVoid, id, phaseFunction[i]);
+				}
+			}
+			for (u32 reg = 0; reg < 32; ++reg)
+				if (patchVar[reg])
+				{
+					const u32 value = NewId();
+					Emit(body, OpLoad, Type(T_FLOAT, 4), value, patchReg[reg]);
+					Emit(body, OpStore, patchVar[reg], value);
+				}
+			// factors, clamped to the declared maximum (64 when none is declared); a NaN stays a NaN (the patch is
+			// culled, in Direct3D and Vulkan alike)
+			float maxFactor = iface.maxTessFactor ? iface.maxTessFactor : 64.0f;
+			u32 maxBits;
+			memcpy(&maxBits, &maxFactor, 4);
+			for (u32 i = 0; i < factorCount; ++i)
+			{
+				static const u8 outer[12] = {0, 1, 2, 3, 0xFF, 0xFF, 0, 1, 2, 0xFF, 1, 0};  // names 11..22
+				static const u8 inner[12] = {0xFF, 0xFF, 0xFF, 0xFF, 0, 1, 0xFF, 0xFF, 0xFF, 0, 0xFF, 0xFF};
+				const u32 k = factors[i].name - NAME_FINAL_QUAD_U_EQ_0_EDGE;
+				const bool isOuter = outer[k] != 0xFF;
+				const u32 reg = factors[i].reg;
+				const u32 vec = NewId(), f = NewId(), above = NewId(), clamped = NewId(), to = NewId();
+				Emit(body, OpLoad, Type(T_FLOAT, 4), vec, patchReg[reg]);
+				Emit(body, OpCompositeExtract, Scalar(T_FLOAT), f, vec, factors[i].component);
+				Emit(body, OpFOrdGreaterThan, Scalar(T_BOOL), above, f, Constant(T_FLOAT, maxBits));
+				Emit(body, OpSelect, Scalar(T_FLOAT), clamped, above, Constant(T_FLOAT, maxBits), f);
+				Emit(body, OpAccessChain, Pointer(ScOutput, Scalar(T_FLOAT)), to, isOuter ? tessOuterVar : tessInnerVar,
+				     Constant(T_INT, isOuter ? outer[k] : inner[k]));
+				Emit(body, OpStore, to, clamped);
+			}
+			Branch(next);
+			Label(next);
+		}
+		Emit(body, OpReturn);
+		terminated = true;
+		return true;
+	}
+
+	// dcl_input / dcl_output in a hull or domain shader
+	bool DeclareTessellationIO(bool input, const Operand &o, bool named, u32 name, u32 offset)
+	{
+		if (hull && phase == 0)
+			return Fail("input or output declared outside a phase", offset);
+		if (!input)
+		{
+			if (o.type != OT_OUTPUT || o.dimension != 1)
+				return Fail("output declaration operand", offset);
+			const u32 reg = o.index[0].immediate;
+			if (domain)
+			{
+				if (named && name != NAME_POSITION)
+					return Fail("domain shader system-value output other than the position", offset);
+				return DeclareOutput(reg, named);
+			}
+			if (phase == 1)
+				return named ? Fail("system-value output control point", offset) : DeclareControlPointOutput(reg);
+			if (!named)
+				return DeclarePatchData(reg);
+			if (name < NAME_FINAL_QUAD_U_EQ_0_EDGE || name > NAME_FINAL_LINE_DENSITY)
+				return Fail("patch constant system value other than a tessellation factor", offset);
+			return DeclareFactor(reg, o.mask, name);
+		}
+		switch (o.type)
+		{
+		case OT_INPUT:
+			if (!hull || phase != 1 || o.dimension != 2 || named)
+				return Fail("input declaration operand", offset);
+			return DeclareControlPointInput(o.index[1].immediate);
+		case OT_INPUT_CONTROL_POINT:
+			if (o.dimension != 2 || named)
+				return Fail("input control point declaration", offset);
+			return DeclareControlPointInput(o.index[1].immediate);
+		case OT_OUTPUT_CONTROL_POINT:
+			if (!hull || phase < 2 || o.dimension != 2 || named)
+				return Fail("output control point declaration", offset);
+			return DeclareControlPointOutput(o.index[1].immediate);
+		case OT_OUTPUT_CONTROL_POINT_ID:
+			if (!hull || phase != 1)
+				return Fail("output control point id outside the control point phase", offset);
+			return true;
+		case OT_INPUT_PRIMITIVEID:
+			if (!primitiveIdVar)
+				primitiveIdVar = BuiltIn(ScInput, Scalar(T_INT), BuiltInPrimitiveId);
+			return true;
+		case OT_INPUT_FORK_INSTANCE_ID: case OT_INPUT_JOIN_INSTANCE_ID:
+			if (!hull || phase != (o.type == OT_INPUT_FORK_INSTANCE_ID ? 2u : 3u))
+				return Fail("fork or join instance id outside its phase", offset);
+			if (!forkInstanceVar)
+				forkInstanceVar = Global(ScPrivate, Scalar(T_UINT));
+			return true;
+		case OT_INPUT_PATCH_CONSTANT:
+			if (o.dimension != 1)
+				return Fail("patch constant declaration", offset);
+			if (hull)
+			{
+				// a join phase reads what the fork phases wrote
+				if (phase != 3 || !patchReg[o.index[0].immediate & 31])
+					return Fail("patch constant read before it is written", offset);
+				return true;
+			}
+			if (named)
+				return Fail("domain shader reads a tessellation factor", offset);
+			return DeclarePatchData(o.index[0].immediate);
+		case OT_INPUT_DOMAIN_POINT:
+			if (!domain)
+				return Fail("domain point outside a domain shader", offset);
+			if (!tessCoordVar)
+				tessCoordVar = BuiltIn(ScInput, Type(T_FLOAT, 3), BuiltInTessCoord);
+			return true;
+		}
+		return Fail("input declaration operand", offset);
+	}
+
+	// Phases. Each control point, fork or join phase is a function: its temps are its own, `ret` returns from it.
+	void FinishFunction()
+	{
+		if (!phaseCount || phaseKind[phaseCount - 1] == 0)
+			return;
+		if (scopeCount)
+		{
+			Fail("unclosed if or loop", 0);
+			return;
+		}
+		if (!terminated)
+			Emit(body, OpReturn);
+		Emit(functions, OpFunction, typeVoid, phaseFunction[phaseCount - 1], 0, typeFunction);
+		Emit(functions, OpLabel, NewId());
+		Words *const parts[2] = {&locals, &body};
+		for (Words *w : parts)
+			for (u32 i = 0; i < w->count; ++i)
+				Push(functions, w->data[i]);
+		Emit(functions, OpFunctionEnd);
+		locals.count = body.count = 0;
+	}
+
+	bool BeginPhase(u32 kind)
+	{
+		FinishFunction();
+		if (phaseCount == 64)
+			return Fail("too many phases", 0);
+		if (kind == 1 && phaseCount && phaseKind[phaseCount - 1] != 0)
+			return Fail("control point phase after a fork or join phase", 0);
+		if (kind == 2 && phaseCount && phaseKind[phaseCount - 1] == 3)
+			return Fail("fork phase after a join phase", 0);
+		phase = kind;
+		phaseKind[phaseCount] = kind;
+		phaseInstances[phaseCount] = 1;
+		phaseFunction[phaseCount] = kind ? NewId() : 0;
+		++phaseCount;
+		tempCount = 0;
+		memset(indexable, 0, sizeof(indexable));
+		terminated = false;
+		return true;
+	}
+
 	bool DeclareSampler(u32 reg, bool comparison)
 	{
 		if (reg >= 32)
@@ -1178,8 +1678,8 @@ struct Compiler
 			return false;
 		const bool compare = opcode == OP_SAMPLE_C || opcode == OP_SAMPLE_C_LZ;
 		const bool implicit = opcode == OP_SAMPLE || opcode == OP_SAMPLE_B || opcode == OP_SAMPLE_C;
-		if (implicit && vertex)
-			return Fail("implicit-derivative sample in a vertex shader", in.offset);
+		if (implicit && !pixel)
+			return Fail("implicit-derivative sample outside a pixel shader", in.offset);
 		if (in.hasOffsets && iface.textureDim[texture] == SHADER_TEX_CUBE)
 			return Fail("texel offset on a cube texture", in.offset);
 		const u32 coords = CoordinateCount(texture);
@@ -1309,8 +1809,8 @@ struct Compiler
 		// lod dest, coordinate, texture, sampler: x the clamped level of detail, y the unclamped one, z and w 0
 		if (!Needs(in, 4))
 			return false;
-		if (vertex)
-			return Fail("lod in a vertex shader", in.offset);
+		if (!pixel)
+			return Fail("lod outside a pixel shader", in.offset);
 		const Operand &dest = in.operands[0];
 		const u32 texture = in.operands[2].index[0].immediate, sampler = in.operands[3].index[0].immediate;
 		const u32 combined = SampledImage(in, texture, sampler);
@@ -1369,7 +1869,7 @@ struct Compiler
 			const Value a = Leading(in, 1, width, T_FLOAT), b = Leading(in, 2, width, T_FLOAT);
 			const u32 id = NewId();
 			Emit(body, OpDot, Scalar(T_FLOAT), id, a.id, b.id);
-			if (vertex)
+			if (!pixel)
 				Emit(decorations, OpDecorate, id, DecNoContraction);
 			return Write(in, dest, {id, T_FLOAT, 1});
 		}
@@ -1398,7 +1898,7 @@ struct Compiler
 		case OP_DERIV_RTX: case OP_DERIV_RTY:
 		case OP_DERIV_RTX_COARSE: case OP_DERIV_RTY_COARSE: case OP_DERIV_RTX_FINE: case OP_DERIV_RTY_FINE:
 		{
-			if (!Needs(in, 2) || (vertex && Fail("derivative in a vertex shader", in.offset)))
+			if (!Needs(in, 2) || (!pixel && Fail("derivative outside a pixel shader", in.offset)))
 				return false;
 			if (!n)
 				return true;
@@ -1767,6 +2267,49 @@ struct Compiler
 			Label(next);
 			return true;
 		}
+		case OP_LD_RAW:
+		{
+			// ld_raw dest, byte address, t#: the words at address / 4 + c (c the resource swizzle's component for each
+			// destination component); a word past the buffer's end reads 0 (Direct3D's rule for out-of-range reads).
+			if (!Needs(in, 3))
+				return false;
+			const Operand &resource = in.operands[2];
+			const u32 reg = resource.index[0].immediate;
+			if (resource.type != OT_RESOURCE || resource.dimension != 1 || resource.index[0].relative >= 0 || reg >= 32 ||
+				!rawVar[reg])
+				return Fail("ld_raw from something not declared as a raw buffer", in.offset);
+			if (!n)
+				return true;
+			u8 components[4];
+			const u32 count = ComponentsForMask(resource, DestMask(dest), components);
+			const Value address = Scalar(in, 1, T_UINT);
+			const Value base = Binary(OpShiftRightLogical, T_UINT, address, {Constant(T_UINT, 2), T_UINT, 1});
+			const u32 length = NewId(), words = NewId();
+			Emit(body, OpArrayLength, Scalar(T_UINT), length, rawVar[reg], 0);
+			Emit(locals, OpVariable, Pointer(ScFunction, Type(T_UINT, 4)), words, ScFunction);
+			Emit(body, OpStore, words, Splat(T_UINT, 4, 0));
+			for (u32 i = 0; i < count; ++i)
+			{
+				const Value index = Binary(OpIAdd, T_UINT, base, {Constant(T_UINT, components[i]), T_UINT, 1});
+				const u32 inside = NewId(), taken = NewId(), next = NewId();
+				Emit(body, OpULessThan, Scalar(T_BOOL), inside, index.id, length);
+				Emit(body, OpSelectionMerge, next, 0);
+				Emit(body, OpBranchConditional, inside, taken, next);
+				Label(taken);
+				const u32 pointer = NewId(), word = NewId(), slot = NewId();
+				Emit(body, OpAccessChain, Pointer(ScStorageBuffer, Scalar(T_UINT)), pointer, rawVar[reg], Constant(T_INT, 0),
+				     index.id);
+				Emit(body, OpLoad, Scalar(T_UINT), word, pointer);
+				Emit(body, OpAccessChain, Pointer(ScFunction, Scalar(T_UINT)), slot, words, Constant(T_INT, i));
+				Emit(body, OpStore, slot, word);
+				Branch(next);
+				Label(next);
+			}
+			const u32 loaded = NewId();
+			Emit(body, OpLoad, Type(T_UINT, 4), loaded, words);
+			static const u8 leading[4] = {0, 1, 2, 3};
+			return Write(in, dest, Shuffle({loaded, T_UINT, 4}, leading, count));
+		}
 		case OP_RET:
 			Emit(body, OpReturn);
 			terminated = true;
@@ -1786,7 +2329,7 @@ struct Compiler
 		}
 		case OP_DISCARD:
 		{
-			if (!Needs(in, 1) || (vertex && Fail("discard in a vertex shader", in.offset)))
+			if (!Needs(in, 1) || (!pixel && Fail("discard outside a pixel shader", in.offset)))
 				return false;
 			const Value condition = Condition(in, 0);
 			const u32 taken = NewId(), next = NewId();
@@ -1898,7 +2441,7 @@ bool DxbcToSpirv(const void *dxbcData, size_t size, const ShaderBindings &bindin
 	c->arena = &arena;
 	c->bindings = bindings;
 	c->nextId = 1;
-	Words *const sections[4] = {&c->decorations, &c->globals, &c->locals, &c->body};
+	Words *const sections[5] = {&c->decorations, &c->globals, &c->locals, &c->body, &c->functions};
 	for (Words *w : sections)
 	{
 		w->arena = &arena;
@@ -1907,13 +2450,20 @@ bool DxbcToSpirv(const void *dxbcData, size_t size, const ShaderBindings &bindin
 	const u32 version = tokens[0];
 	const u32 program = version >> 16;
 	const u32 major = (version >> 4) & 0xF;
-	if ((program != 0 && program != 1) || (major != 4 && major != 5) || tokens[1] > tokenCount || tokens[1] < 2)
+	// D3D10_SB_TOKENIZED_PROGRAM_TYPE: 0 pixel, 1 vertex, 2 geometry, 3 hull, 4 domain, 5 compute
+	if (program == 2 || program > 4 || (major != 4 && major != 5) || (program >= 3 && major != 5) ||
+		tokens[1] > tokenCount || tokens[1] < 2)
 	{
-		result.error = "not a vs_4_x/5_x or ps_4_x/5_x shader";
+		result.error = "not a vertex, pixel, hull or domain shader of shader model 4 or 5";
 		return false;
 	}
 	c->vertex = program == 1;
-	c->iface.stage = c->vertex ? SHADER_STAGE_VERTEX : SHADER_STAGE_PIXEL;
+	c->pixel = program == 0;
+	c->hull = program == 3;
+	c->domain = program == 4;
+	c->tessellation = c->hull || c->domain;
+	c->iface.stage = c->vertex ? SHADER_STAGE_VERTEX : c->pixel ? SHADER_STAGE_PIXEL : c->hull ? SHADER_STAGE_HULL
+	                                                                                    : SHADER_STAGE_DOMAIN;
 	const u32 *begin = tokens + 2, *end = tokens + tokens[1];
 
 	c->glsl = c->NewId();
@@ -1970,9 +2520,25 @@ bool DxbcToSpirv(const void *dxbcData, size_t size, const ShaderBindings &bindin
 			continue;
 		}
 		const u32 length = (token >> 24) & 0x7F;
-		const bool declaration = opcode >= OP_DCL_RESOURCE && opcode <= OP_DCL_GLOBAL_FLAGS;
+		if (opcode >= OP_HS_DECLS && opcode <= OP_HS_JOIN_PHASE)
+		{
+			if (!c->hull || length != 1)
+				c->Fail("hull shader phase outside a hull shader", offset);
+			else
+				c->BeginPhase(opcode - OP_HS_DECLS);
+			t += 1;
+			continue;
+		}
+		const bool declaration = (opcode >= OP_DCL_RESOURCE && opcode <= OP_DCL_GLOBAL_FLAGS) ||
+		                         (opcode >= OP_DCL_INPUT_CONTROL_POINT_COUNT && opcode <= OP_DCL_HS_JOIN_PHASE_INSTANCE_COUNT) ||
+		                         opcode == OP_DCL_RESOURCE_RAW;
 		if (!declaration)
 		{
+			if (c->hull && c->phase == 0)
+			{
+				c->Fail("hull shader code outside a phase", offset);
+				break;
+			}
 			Instruction in;
 			if (!c->ParseInstruction(tokens, t, end, in))
 				break;
@@ -1987,6 +2553,62 @@ bool DxbcToSpirv(const void *dxbcData, size_t size, const ShaderBindings &bindin
 		{
 		case OP_DCL_GLOBAL_FLAGS:
 			break;  // refactoring allowed: no effect here
+		case OP_DCL_INPUT_CONTROL_POINT_COUNT: case OP_DCL_OUTPUT_CONTROL_POINT_COUNT:
+		{
+			const u32 count = (token >> 11) & 0x3F;
+			if (!c->tessellation || length != 1 || !count || count > 32 ||
+				(opcode == OP_DCL_OUTPUT_CONTROL_POINT_COUNT && !c->hull))
+			{
+				c->Fail("control point count", offset);
+				break;
+			}
+			if (opcode == OP_DCL_INPUT_CONTROL_POINT_COUNT)
+				c->cpInputCount = c->iface.inputControlPoints = u8(count);
+			else
+				c->cpOutputCount = c->iface.outputControlPoints = u8(count);
+			break;
+		}
+		case OP_DCL_TESS_DOMAIN:
+			if (!c->tessellation || length != 1 || ((token >> 11) & 3) == 0)
+				c->Fail("tessellator domain", offset);
+			else
+				c->iface.tessDomain = ShaderTessDomain((token >> 11) & 3);
+			break;
+		case OP_DCL_TESS_PARTITIONING:
+			if (!c->hull || length != 1 || ((token >> 11) & 7) == 0 || ((token >> 11) & 7) > 4)
+				c->Fail("tessellator partitioning", offset);
+			else
+				c->iface.tessPartitioning = ShaderTessPartitioning((token >> 11) & 7);
+			break;
+		case OP_DCL_TESS_OUTPUT_PRIMITIVE:
+			if (!c->hull || length != 1 || ((token >> 11) & 7) == 0 || ((token >> 11) & 7) > 4)
+				c->Fail("tessellator output primitive", offset);
+			else
+				c->iface.tessOutput = ShaderTessOutput((token >> 11) & 7);
+			break;
+		case OP_DCL_HS_MAX_TESSFACTOR:
+		{
+			float factor;
+			memcpy(&factor, t + 1, 4);
+			if (!c->hull || length != 2 || !(factor >= 1.0f && factor <= 64.0f))
+				c->Fail("maximum tessellation factor", offset);
+			else
+				c->iface.maxTessFactor = factor;
+			break;
+		}
+		case OP_DCL_HS_FORK_PHASE_INSTANCE_COUNT: case OP_DCL_HS_JOIN_PHASE_INSTANCE_COUNT:
+			if (!c->hull || length != 2 || !t[1] || t[1] > 128 ||
+				c->phase != (opcode == OP_DCL_HS_FORK_PHASE_INSTANCE_COUNT ? 2u : 3u))
+				c->Fail("phase instance count", offset);
+			else
+				c->phaseInstances[c->phaseCount - 1] = t[1];
+			break;
+		case OP_DCL_RESOURCE_RAW:
+			if (length != 3 || ((t[1] >> 12) & 0xFF) != OT_RESOURCE || ((t[1] >> 20) & 3) != 1)
+				c->Fail("raw buffer declaration", offset);
+			else
+				c->DeclareRawBuffer(t[2]);
+			break;
 		case OP_DCL_TEMPS:
 		{
 			c->tempCount = t[1];
@@ -2052,6 +2674,11 @@ bool DxbcToSpirv(const void *dxbcData, size_t size, const ShaderBindings &bindin
 				break;
 			}
 			const u32 name = named ? t[length - 1] : 0;
+			if (c->tessellation)
+			{
+				c->DeclareTessellationIO(opcode != OP_DCL_OUTPUT && opcode != OP_DCL_OUTPUT_SIV, o, named, name, offset);
+				break;
+			}
 			if (opcode == OP_DCL_INPUT_SGV && name == NAME_INSTANCE_ID && c->vertex && o.type == OT_INPUT &&
 				o.dimension == 1)
 			{
@@ -2095,10 +2722,24 @@ bool DxbcToSpirv(const void *dxbcData, size_t size, const ShaderBindings &bindin
 		}
 		t += length;
 	}
-	if (!c->failed && c->scopeCount)
-		c->Fail("unclosed if or loop", tokens[1]);
-	if (!c->failed && !c->terminated)
-		Emit(c->body, OpReturn);
+	if (c->hull)
+	{
+		if (!c->failed)
+			c->FinishFunction();
+		if (!c->failed)
+			c->HullMain(inputTypes);
+	}
+	else
+	{
+		if (!c->failed && c->scopeCount)
+			c->Fail("unclosed if or loop", tokens[1]);
+		if (!c->failed && !c->terminated)
+			Emit(c->body, OpReturn);
+	}
+	if (!c->failed && c->tessellation && !c->iface.tessDomain)
+		c->Fail("tessellator domain not declared", 0);
+	if (!c->failed && c->domain && !c->cpInputCount)
+		c->Fail("domain shader without an input control point count", 0);
 	if (c->failed)
 	{
 		result.error = c->error ? c->error : "out of arena memory";
@@ -2122,17 +2763,39 @@ bool DxbcToSpirv(const void *dxbcData, size_t size, const ShaderBindings &bindin
 		Emit(out, OpCapability, 50);  // ImageQuery
 	if (c->drawParameters)
 		Emit(out, OpCapability, 4427);  // DrawParameters
+	if (c->tessellation)
+		Emit(out, OpCapability, 3);  // Tessellation
 	Emit(out, OpExtInstImport, c->glsl, 0x4C534C47u, 0x6474732Eu, 0x3035342Eu, 0u);  // "GLSL.std.450"
 	Emit(out, OpMemoryModel, 0, 1);
 	Push(out, ((5 + c->interfaceCount) << 16) | OpEntryPoint);
-	Push(out, c->vertex ? 0 : 4);
+	Push(out, c->vertex ? ExecVertex : c->pixel ? ExecFragment : c->hull ? ExecTessControl : ExecTessEvaluation);
 	Push(out, entry);
 	Push(out, 0x6E69616Du);  // "main"
 	Push(out, 0);
 	for (u32 i = 0; i < c->interfaceCount; ++i)
 		Push(out, c->interfaceIds[i]);
-	if (!c->vertex)
-		Emit(out, OpExecutionMode, entry, 7);  // OriginUpperLeft
+	if (c->pixel)
+		Emit(out, OpExecutionMode, entry, ModeOriginUpperLeft);
+	if (c->tessellation)
+	{
+		const ShaderTessDomain d = c->iface.tessDomain;
+		Emit(out, OpExecutionMode, entry, d == SHADER_DOMAIN_TRI ? ModeTriangles : d == SHADER_DOMAIN_QUAD ? ModeQuads
+		                                                                                                  : ModeIsolines);
+	}
+	if (c->hull)
+	{
+		// partitioning and output primitive are the hull shader's, as in Direct3D
+		Emit(out, OpExecutionMode, entry, ModeOutputVertices, c->cpOutputCount);
+		const ShaderTessPartitioning p = c->iface.tessPartitioning;
+		Emit(out, OpExecutionMode, entry, p == SHADER_PARTITION_FRACTIONAL_ODD ? ModeSpacingFractionalOdd
+		                                  : p == SHADER_PARTITION_FRACTIONAL_EVEN ? ModeSpacingFractionalEven
+		                                                                          : ModeSpacingEqual);
+		const ShaderTessOutput o = c->iface.tessOutput;
+		if (o == SHADER_OUTPUT_TRIANGLE_CW || o == SHADER_OUTPUT_TRIANGLE_CCW)
+			Emit(out, OpExecutionMode, entry, o == SHADER_OUTPUT_TRIANGLE_CW ? ModeVertexOrderCw : ModeVertexOrderCcw);
+		else if (o == SHADER_OUTPUT_POINT)
+			Emit(out, OpExecutionMode, entry, ModePointMode);
+	}
 	for (u32 section = 0; section < 2; ++section)
 		for (u32 i = 0; i < sections[section]->count; ++i)
 			Push(out, sections[section]->data[i]);
@@ -2142,6 +2805,8 @@ bool DxbcToSpirv(const void *dxbcData, size_t size, const ShaderBindings &bindin
 		for (u32 i = 0; i < sections[section]->count; ++i)
 			Push(out, sections[section]->data[i]);
 	Emit(out, OpFunctionEnd);
+	for (u32 i = 0; i < c->functions.count; ++i)  // a hull shader's phases
+		Push(out, c->functions.data[i]);
 	if (c->failed)
 	{
 		result.error = "out of arena memory";

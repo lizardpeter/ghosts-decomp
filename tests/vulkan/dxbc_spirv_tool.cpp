@@ -15,7 +15,7 @@ int main(int argc, char **argv)
 	if (argc < 3)
 		return 2;
 	std::vector<uint8_t> memory(16u << 20);
-	const gfxvk::ShaderBindings bindings = {0, 0, 1, 0, 1, 32};
+	const gfxvk::ShaderBindings bindings = {0, 0, 1, 0, 1, 32, 1, 64};
 	int failures = 0;
 	for (int i = 2; i < argc; ++i)
 	{
@@ -43,7 +43,8 @@ int main(int argc, char **argv)
 		if (!o || fwrite(result.words, 4, result.wordCount, o) != result.wordCount)
 			return 2;
 		fclose(o);
-		printf("ok %s %s %u\n", name.c_str(), result.info.stage == gfxvk::SHADER_STAGE_VERTEX ? "vs" : "ps", result.wordCount);
+		static const char *const stages[] = {"vs", "ps", "hs", "ds"};
+		printf("ok %s %s %u\n", name.c_str(), stages[result.info.stage], result.wordCount);
 	}
 	return failures ? 1 : 0;
 }

@@ -26,14 +26,27 @@ DCL_INPUT_SIV DCL_INPUT_PS DCL_INPUT_PS_SGV DCL_INPUT_PS_SIV DCL_OUTPUT DCL_OUTP
 DCL_INDEXABLE_TEMP DCL_GLOBAL_FLAGS RESERVED0 LOD GATHER4 SAMPLE_POS SAMPLE_INFO RESERVED1 HS_DECLS
 HS_CONTROL_POINT_PHASE HS_FORK_PHASE HS_JOIN_PHASE EMIT_STREAM CUT_STREAM EMITTHENCUT_STREAM INTERFACE_CALL BUFINFO
 DERIV_RTX_COARSE DERIV_RTX_FINE DERIV_RTY_COARSE DERIV_RTY_FINE GATHER4_C GATHER4_PO GATHER4_PO_C RCP F32TOF16 F16TOF32
-UADDC USUBB COUNTBITS FIRSTBIT_HI FIRSTBIT_LO FIRSTBIT_SHI UBFE IBFE BFI""".split()
+UADDC USUBB COUNTBITS FIRSTBIT_HI FIRSTBIT_LO FIRSTBIT_SHI UBFE IBFE BFI BFREV SWAPC DCL_STREAM DCL_FUNCTION_BODY
+DCL_FUNCTION_TABLE DCL_INTERFACE DCL_INPUT_CONTROL_POINT_COUNT DCL_OUTPUT_CONTROL_POINT_COUNT DCL_TESS_DOMAIN
+DCL_TESS_PARTITIONING DCL_TESS_OUTPUT_PRIMITIVE DCL_HS_MAX_TESSFACTOR DCL_HS_FORK_PHASE_INSTANCE_COUNT
+DCL_HS_JOIN_PHASE_INSTANCE_COUNT DCL_THREAD_GROUP DCL_UAV_TYPED DCL_UAV_RAW DCL_UAV_STRUCTURED DCL_TGSM_RAW
+DCL_TGSM_STRUCTURED DCL_RESOURCE_RAW DCL_RESOURCE_STRUCTURED LD_UAV_TYPED STORE_UAV_TYPED LD_RAW""".split()
 assert OPCODES.index("DERIV_RTX_COARSE") == 122 and OPCODES.index("BFI") == 140
+assert OPCODES.index("DCL_INPUT_CONTROL_POINT_COUNT") == 147 and OPCODES.index("LD_RAW") == 165
 OPERAND_TYPES = """TEMP INPUT OUTPUT INDEXABLE_TEMP IMMEDIATE32 IMMEDIATE64 SAMPLER RESOURCE CONSTANT_BUFFER
-IMMEDIATE_CONSTANT_BUFFER LABEL INPUT_PRIMITIVEID OUTPUT_DEPTH NULL RASTERIZER OUTPUT_COVERAGE_MASK""".split()
+IMMEDIATE_CONSTANT_BUFFER LABEL INPUT_PRIMITIVEID OUTPUT_DEPTH NULL RASTERIZER OUTPUT_COVERAGE_MASK STREAM FUNCTION_BODY
+FUNCTION_TABLE INTERFACE FUNCTION_INPUT FUNCTION_OUTPUT OUTPUT_CONTROL_POINT_ID INPUT_FORK_INSTANCE_ID
+INPUT_JOIN_INSTANCE_ID INPUT_CONTROL_POINT OUTPUT_CONTROL_POINT INPUT_PATCH_CONSTANT INPUT_DOMAIN_POINT""".split()
+assert OPERAND_TYPES.index("INPUT_DOMAIN_POINT") == 28
 NAMED_DECLARATIONS = {"DCL_INPUT_SGV", "DCL_INPUT_SIV", "DCL_INPUT_PS_SGV", "DCL_INPUT_PS_SIV", "DCL_OUTPUT_SGV",
                       "DCL_OUTPUT_SIV"}
 OPERAND_DECLARATIONS = NAMED_DECLARATIONS | {"DCL_INPUT", "DCL_INPUT_PS", "DCL_OUTPUT", "DCL_RESOURCE", "DCL_SAMPLER",
-                                             "DCL_CONSTANT_BUFFER"}
+                                             "DCL_CONSTANT_BUFFER", "DCL_RESOURCE_RAW"}
+# D3D11_SB_NAME tessellation factors: (outer or inner, index) in Vulkan's TessLevelOuter / TessLevelInner, which order
+# the edges the same way (u = 0, v = 0, u = 1, v = 1; triangles u = 0, v = 0, w = 0)
+FACTOR_NAMES = {11: ("outer", 0), 12: ("outer", 1), 13: ("outer", 2), 14: ("outer", 3), 15: ("inner", 0),
+                16: ("inner", 1), 17: ("outer", 0), 18: ("outer", 1), 19: ("outer", 2), 20: ("inner", 0),
+                21: ("outer", 1), 22: ("outer", 0)}
 
 
 class Unsupported(Exception):
@@ -130,8 +143,24 @@ class Instruction:
     __slots__ = ("name", "token", "offset", "operands", "saturate", "nonzero", "offsets", "extra")
 
 
-class Shader:
-    """A decoded vs_4_0 / ps_4_0 shader: declarations and code."""
+class Phase:
+    """What one program runs: a vertex, pixel or domain shader's code, or one phase of a hull shader (kind "cp",
+    "fork", "join"); its registers are its own."""
+
+    def __init__(self, kind):
+        self.kind = kind
+        self.temps = 0
+        self.indexable = {}
+        self.input_decls = {}
+        self.output_decls = {}
+        self.code = []
+        self.instances = 1
+        self.factors = []  # fork / join: (register, component, D3D11_SB_NAME)
+
+
+class Shader(Phase):
+    """A decoded vertex, pixel, hull or domain shader: declarations and code. A hull shader's code is in its phases
+    (self.phases); the others' in the shader itself."""
 
     def __init__(self, dxbc: bytes):
         c = chunks(dxbc)
@@ -139,13 +168,25 @@ class Shader:
         if code is None:
             raise Unsupported("no SHEX or SHDR chunk")
         t = struct.unpack(f"<{len(code) // 4}I", code)
-        self.stage = {0: "ps", 1: "vs"}.get(t[0] >> 16)
-        if self.stage is None or t[0] >> 4 & 0xF not in (4, 5):
-            raise Unsupported("not vs / ps 4_x or 5_x")
+        self.stage = {0: "ps", 1: "vs", 3: "hs", 4: "ds"}.get(t[0] >> 16)
+        major = t[0] >> 4 & 0xF
+        if self.stage is None or major not in (4, 5) or (self.stage in ("hs", "ds") and major != 5):
+            raise Unsupported("not a vertex, pixel, hull or domain shader of shader model 4 or 5")
+        super().__init__("main")
         self.inputs = signature(c[b"ISGN"]) if b"ISGN" in c else []
         self.outputs = signature(c[b"OSGN"]) if b"OSGN" in c else []
-        self.temps = 0
-        self.indexable = {}
+        self.phases = []         # hull shader phases
+        self.cp_inputs = 0       # tessellation: input / output control point counts, domain, setup
+        self.cp_outputs = 0
+        self.domain = None       # "isoline", "tri", "quad"
+        self.partitioning = None
+        self.output_primitive = None
+        self.max_tess_factor = 64.0
+        self.cp_input_regs = set()   # control point registers read (hull: input patch; domain: the patch)
+        self.cp_output_regs = {}     # hull: output control point register -> mask written by the control point phase
+        self.patch_regs = {}         # hull: patch constant register -> mask (factors not counted); domain: read
+        self.raw_buffers = set()
+        self.reads_primitive_id = False
         self.constant_buffers = {}
         self.textures = {}       # reg -> dimension
         self.samplers = {}       # reg -> comparison?
@@ -168,6 +209,15 @@ class Shader:
                 i += length
                 continue
             length = token >> 24 & 0x7F
+            if name in ("HS_DECLS", "HS_CONTROL_POINT_PHASE", "HS_FORK_PHASE", "HS_JOIN_PHASE"):
+                if self.stage != "hs":
+                    raise Unsupported("hull shader phase outside a hull shader")
+                if name != "HS_DECLS":
+                    self.phases.append(Phase({"HS_CONTROL_POINT_PHASE": "cp", "HS_FORK_PHASE": "fork",
+                                              "HS_JOIN_PHASE": "join"}[name]))
+                i += length
+                continue
+            target = self.phases[-1] if self.phases else self
             ins = Instruction()
             ins.name, ins.token, ins.offset = name, token, i
             ins.saturate, ins.nonzero = bool(token >> 13 & 1), bool(token >> 18 & 1)
@@ -187,21 +237,74 @@ class Shader:
                         o, j = _operand(t, j)
                         ins.operands.append(o)
                     ins.extra = t[i + length - 1]
-                self._declare(ins, t, i)
+                self._declare(ins, t, i, target)
                 self.declarations.append(ins)
             else:
+                if self.stage == "hs" and not self.phases:
+                    raise Unsupported("hull shader code outside a phase")
                 while j < i + length:
                     o, j = _operand(t, j)
                     ins.operands.append(o)
-                self.code.append(ins)
+                target.code.append(ins)
             i += length
+        if self.stage == "hs" and (not self.cp_inputs or not self.cp_outputs or not self.domain):
+            raise Unsupported("hull shader without its control point counts or domain")
+        if self.stage == "hs" and not any(p.kind == "cp" for p in self.phases):
+            # no control point phase: the input control points pass through, every register of the input signature
+            if self.cp_inputs != self.cp_outputs:
+                raise Unsupported("pass-through hull shader with different control point counts")
+            for e in self.inputs:
+                self.cp_output_regs[e["register"]] = 0xF
 
-    def _declare(self, ins, t, i):
+    def _declare(self, ins, t, i, target):
         name, token = ins.name, ins.token
+        tess = self.stage in ("hs", "ds")
         if name == "DCL_TEMPS":
-            self.temps = t[i + 1]
+            target.temps = t[i + 1]
         elif name == "DCL_INDEXABLE_TEMP":
-            self.indexable[t[i + 1]] = t[i + 2]
+            target.indexable[t[i + 1]] = t[i + 2]
+        elif name in ("DCL_INPUT_CONTROL_POINT_COUNT", "DCL_OUTPUT_CONTROL_POINT_COUNT") and tess:
+            setattr(self, "cp_inputs" if name == "DCL_INPUT_CONTROL_POINT_COUNT" else "cp_outputs", token >> 11 & 0x3F)
+        elif name == "DCL_TESS_DOMAIN" and tess:
+            self.domain = {1: "isoline", 2: "tri", 3: "quad"}[token >> 11 & 3]
+        elif name == "DCL_TESS_PARTITIONING" and self.stage == "hs":
+            self.partitioning = token >> 11 & 7
+            if self.partitioning == 2:
+                raise Unsupported("pow2 partitioning")
+        elif name == "DCL_TESS_OUTPUT_PRIMITIVE" and self.stage == "hs":
+            self.output_primitive = token >> 11 & 7
+        elif name == "DCL_HS_MAX_TESSFACTOR" and self.stage == "hs":
+            self.max_tess_factor = float(np.array([t[i + 1]], dtype=np.uint32).view(np.float32)[0])
+        elif name in ("DCL_HS_FORK_PHASE_INSTANCE_COUNT", "DCL_HS_JOIN_PHASE_INSTANCE_COUNT"):
+            target.instances = t[i + 1]
+        elif name == "DCL_RESOURCE_RAW":
+            self.raw_buffers.add(ins.operands[0].indices[0][0])
+        elif tess and name in ("DCL_INPUT", "DCL_INPUT_SIV", "DCL_INPUT_SGV"):
+            o = ins.operands[0]
+            if o.type in ("INPUT_CONTROL_POINT", "INPUT") and len(o.indices) == 2:
+                self.cp_input_regs.add(o.indices[1][0])
+            elif o.type == "INPUT_PATCH_CONSTANT":
+                if name != "DCL_INPUT":
+                    raise Unsupported("domain shader reads a tessellation factor")
+                if self.stage == "ds":
+                    self.patch_regs[o.indices[0][0]] = 0xF
+            elif o.type == "INPUT_PRIMITIVEID":
+                self.reads_primitive_id = True
+            elif o.type not in ("OUTPUT_CONTROL_POINT", "OUTPUT_CONTROL_POINT_ID", "INPUT_FORK_INSTANCE_ID",
+                                "INPUT_JOIN_INSTANCE_ID", "INPUT_DOMAIN_POINT"):
+                raise Unsupported(f"input declaration {o.type}")
+        elif self.stage == "hs" and name in ("DCL_OUTPUT", "DCL_OUTPUT_SIV"):
+            o = ins.operands[0]
+            reg, mask = o.indices[0][0], o.dest_mask()
+            target.output_decls[reg] = {"position": False, "mask": mask}
+            if target.kind == "cp":
+                self.cp_output_regs[reg] = self.cp_output_regs.get(reg, 0) | mask
+            elif name == "DCL_OUTPUT_SIV":
+                if ins.extra not in FACTOR_NAMES:
+                    raise Unsupported("patch constant system value other than a tessellation factor")
+                target.factors.append((reg, (mask & -mask).bit_length() - 1, ins.extra))
+            else:
+                self.patch_regs[reg] = self.patch_regs.get(reg, 0) | mask
         elif name == "DCL_CONSTANT_BUFFER":
             self.constant_buffers[ins.operands[0].indices[0][0]] = ins.operands[0].indices[1][0]
         elif name == "DCL_RESOURCE":
@@ -244,7 +347,7 @@ class Interpreter:
     """
     MAX_ITERATIONS = 4096
 
-    def __init__(self, shader: Shader, lanes: int, function_error=0.0, arithmetic_error=0.0, variant=0):
+    def __init__(self, shader: Shader, lanes: int, function_error=0.0, arithmetic_error=0.0, variant=0, phase=None):
         """function_error / arithmetic_error: a relative error added to every result of the functions no device
         rounds exactly (log, exp, rsq, sqrt, sin, cos) / of the operations a device may evaluate in another order or
         fused (dot products, mad, div). Running with +e and -e shows how far a correct device's result can be from
@@ -253,6 +356,7 @@ class Interpreter:
         # a NaN converted to half precision, the row a coarse derivative is taken from, the unclamped level of
         # detail). A result that differs between variant 0 and 1 depends on that choice and is not compared.
         self.s, self.P, self.variant = shader, lanes, variant
+        self.p = phase or shader  # the code run: the shader's, or one hull shader phase
         self.function_error, self.arithmetic_error = np.float32(function_error), np.float32(arithmetic_error)
 
     def _inexact(self, r, error):
@@ -261,15 +365,21 @@ class Interpreter:
         r = np.asarray(r, dtype=np.float32)
         return np.where(np.isfinite(r), r + error * (np.abs(r) + np.float32(1e-3)), r).astype(np.float32)
 
-    def run(self, inputs, constants, textures):
-        s, P = self.s, self.P
-        self.temps = np.zeros((P, max(s.temps, 1), 4), dtype=np.uint32)
-        self.indexable = {r: np.zeros((P, n, 4), dtype=np.uint32) for r, n in s.indexable.items()}
+    def run(self, inputs, constants, textures, tess=None):
+        """tess (hull and domain shaders): "cp_in" {register: uint32 [control points, 4]} the input patch;
+        "cp_out" the hull shader's output control points (fork and join phases); "patch" {register: uint32 [4]}
+        patch constants (domain shader; join phase); "domain" float32 [P, 3] the domain points; "primitive" the
+        patch's primitive id; "instance" the fork or join instance; "raw" {register: uint32 array} raw buffers. In
+        a control point phase lane i is output control point i."""
+        s, p, P = self.s, self.p, self.P
+        self.tess = tess or {}
+        self.temps = np.zeros((P, max(p.temps, 1), 4), dtype=np.uint32)
+        self.indexable = {r: np.zeros((P, n, 4), dtype=np.uint32) for r, n in p.indexable.items()}
         self.inputs = {r: np.ascontiguousarray(v).view(np.uint32).reshape(P, 4) for r, v in inputs.items()}
         self.constants = {r: np.ascontiguousarray(v, dtype=np.float32).view(np.uint32) for r, v in constants.items()}
         self.textures = {r: np.array(v, dtype=np.float32) for r, v in textures.items()}
-        self.outputs = {r: np.zeros((P, 4), dtype=np.uint32) for r in s.output_decls}
-        self.written = {r: 0 for r in s.output_decls}
+        self.outputs = {r: np.zeros((P, 4), dtype=np.uint32) for r in p.output_decls}
+        self.written = {r: 0 for r in p.output_decls}
         self.discarded = np.zeros(P, dtype=bool)
         self.coverage = np.full(P, 0xFFFFFFFF, dtype=np.uint32)  # oMask as last written
         if s.instance_id is not None:  # SV_InstanceID counts from 0 in every draw
@@ -278,11 +388,11 @@ class Interpreter:
         self.scopes = []
         pc, steps = 0, 0
         with np.errstate(all="ignore"):
-            while pc < len(s.code):
+            while pc < len(p.code):
                 steps += 1
                 if steps > 1_000_000:
                     raise Unsupported("shader does not terminate on these inputs")
-                pc = self._step(s.code[pc], pc)
+                pc = self._step(p.code[pc], pc)
         # a single-sample target keeps a pixel whose coverage mask has bit 0 set
         self.discarded |= (self.coverage & 1) == 0
         return self
@@ -306,8 +416,27 @@ class Interpreter:
         t = o.type
         if t == "TEMP":
             return self.temps[:, o.indices[0][0], :]
+        if t == "INPUT" and len(o.indices) == 2 or t in ("INPUT_CONTROL_POINT", "OUTPUT_CONTROL_POINT"):
+            # register indices[1] of control point indices[0]; a computed index outside the patch is undefined
+            patch = self.tess["cp_out" if t == "OUTPUT_CONTROL_POINT" else "cp_in"][o.indices[1][0]]
+            idx = self._index(o.indices[0])
+            ok = (idx >= 0) & (idx < len(patch))
+            out = np.full((P, 4), 0x7FC00000, dtype=np.uint32)
+            out[ok] = patch[idx[ok]]
+            return out
         if t == "INPUT":
             return self.inputs[o.indices[0][0]]
+        if t == "INPUT_PATCH_CONSTANT":
+            return np.tile(self.tess["patch"][o.indices[0][0]], (P, 1))
+        if t == "INPUT_DOMAIN_POINT":
+            d = np.zeros((P, 4), dtype=np.float32)
+            d[:, :3] = self.tess["domain"]
+            return d.view(np.uint32)
+        if t in ("INPUT_PRIMITIVEID", "OUTPUT_CONTROL_POINT_ID", "INPUT_FORK_INSTANCE_ID", "INPUT_JOIN_INSTANCE_ID"):
+            out = np.zeros((P, 4), dtype=np.uint32)
+            out[:, 0] = (np.arange(P) if t == "OUTPUT_CONTROL_POINT_ID"
+                         else self.tess["primitive" if t == "INPUT_PRIMITIVEID" else "instance"])
+            return out
         if t == "CONSTANT_BUFFER":
             cb = self.constants[o.indices[0][0]]
             idx = self._index(o.indices[1])
@@ -588,6 +717,18 @@ class Interpreter:
             self._write(ins, d, self._src(ins, 1).view(np.int32).astype(f32))
         elif n == "UTOF":
             self._write(ins, d, self._src(ins, 1).astype(f32))
+        elif n == "LD_RAW":
+            # the words at address / 4 + c, c the resource swizzle's component for each written component; a word
+            # past the buffer's end reads 0
+            buf = self.tess["raw"][ops[2].indices[0][0]]
+            base = self._read(ops[1], ops[1].leading(1))[:, 0].astype(np.int64) >> 2
+            comps = ops[2].comps_for_mask(d.dest_mask())
+            r = np.zeros((P, len(comps)), dtype=np.uint32)
+            for k, c in enumerate(comps):
+                idx = base + c
+                ok = idx < len(buf)
+                r[ok, k] = buf[idx[ok]]
+            self._write(ins, d, r)
         elif n == "FTOU":
             a = _f(self._src(ins, 1, True)).astype(np.float64)
             r = np.where(np.isnan(a), 0, np.clip(np.trunc(a), 0.0, 4294967295.0)).astype(np.uint64)

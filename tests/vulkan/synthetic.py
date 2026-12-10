@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes small pixel shaders, as DXBC, for what the game's shaders don't reach with random inputs.
+"""Writes small pixel and hull shaders, as DXBC, for what the game's shaders don't reach with random inputs.
 
     python3 tests/vulkan/synthetic.py <out-dir>
     python3 tests/vulkan/test_shaders.py <out-dir>
@@ -7,8 +7,9 @@
 The game's shaders exercise most conversions on random inputs (tests/vulkan/test_shaders.py over the extracted
 shaders), but a few cases never show there: the game's `bfi` only inserts values that fit, its `oMask` comes from an
 alpha dither that random inputs always discard, its coarse derivatives feed only that dither, and `lod`'s result is
-used in ways that hide a swapped component. Each shader here puts one of those straight into its outputs, where the
-comparison sees it. They are generated, not game data, so CI runs them.
+used in ways that hide a swapped component; its hull shaders give equal factors to most edges, never exceed their
+declared maximum and read raw buffers without a swizzle. Each shader here puts one of those straight into its
+outputs, where the comparison sees it. They are generated, not game data, so CI runs them.
 
 An integer result whose bits read as a float NaN or infinity is skipped like an undefined float (the comparison
 can't tell the two apart), so the values here are chosen to stay clear of those patterns.
@@ -22,7 +23,7 @@ import sys
 from pathlib import Path
 
 # opcodes
-ADD, FTOU, ITOF, LT, MOV, MOVC, MUL, RET = 0, 28, 43, 49, 54, 55, 56, 62
+ADD, FTOU, ITOF, LT, MAD, MOV, MOVC, MUL, RET = 0, 28, 43, 49, 50, 54, 55, 56, 62
 DCL_RESOURCE, DCL_SAMPLER, DCL_INPUT_PS, DCL_OUTPUT, DCL_TEMPS = 88, 90, 98, 101, 104
 LOD = 108
 DERIV_RTX_COARSE, DERIV_RTX_FINE, DERIV_RTY_COARSE, DERIV_RTY_FINE = 122, 123, 124, 125
@@ -111,11 +112,87 @@ SHADERS = {
 }
 
 
+# hull shaders
+HS_DECLS, HS_CONTROL_POINT_PHASE, HS_FORK_PHASE = 113, 114, 115
+DCL_INPUT, DCL_OUTPUT_SIV, ISHL, LD_RAW = 95, 103, 41, 165
+DCL_IN_CP, DCL_OUT_CP, DCL_DOMAIN, DCL_PARTITIONING, DCL_PRIMITIVE, DCL_MAX_FACTOR, DCL_RESOURCE_RAW = (
+    147, 148, 149, 150, 151, 152, 161)
+INPUT_PRIMITIVEID, OUTPUT_CONTROL_POINT_ID, OUTPUT_CONTROL_POINT = 11, 22, 26
+
+
+def cp_reg(kind, cp, r, mask=0xF, swizzle=None, relative=None):
+    """A two-dimensional control point register [cp][r]; cp a relative temp's x when `relative` is given."""
+    sel = (0, mask) if swizzle is None else (1, sum("xyzw".index(c) << (2 * k) for k, c in enumerate(swizzle)))
+    token = 2 | sel[0] << 2 | sel[1] << 4 | kind << 12 | 2 << 20
+    if relative is None:
+        return [token, cp, r]
+    return [token | 2 << 22, 2 | 2 << 2 | 0 << 4 | TEMP << 12 | 1 << 20, relative, r]  # [r<relative>.x][r]
+
+
+def scalar(kind):
+    return [1 | kind << 12]
+
+
+def container(tokens):
+    tokens[1] = len(tokens)
+    shex = struct.pack(f"<{len(tokens)}I", *tokens)
+    chunk = b"SHEX" + struct.pack("<I", len(shex)) + shex
+    return b"DXBC" + bytes(16) + struct.pack("<III", 1, 36 + len(chunk), 1) + struct.pack("<I", 36) + chunk
+
+
+def hull_shader(quad):
+    """Three (four) control points; the control point phase doubles each input control point's register 0 (reading
+    it at the output control point id); the fork phase computes every edge and inside factor from a different output
+    control point component (1 + 8 v^2, past the declared maximum for some inputs), and fills two patch constants
+    from a raw buffer: at a constant address with a swizzle, and at an address from the primitive id."""
+    n = 4 if quad else 3
+    max_factor = 5.5 if quad else 7.25
+    t = [3 << 16 | 5 << 4, 0]  # hs_5_0
+    t += op(HS_DECLS)
+    t += op(DCL_IN_CP, extra=n << 11) + op(DCL_OUT_CP, extra=n << 11)
+    t += op(DCL_DOMAIN, extra=(3 if quad else 2) << 11) + op(DCL_PARTITIONING, extra=1 << 11)
+    t += op(DCL_PRIMITIVE, extra=3 << 11)
+    t += [DCL_MAX_FACTOR | 2 << 24, struct.unpack("<I", struct.pack("<f", max_factor))[0]]
+    t += op(DCL_RESOURCE_RAW, [0 | RESOURCE << 12 | 1 << 20, 0])
+    # control point phase
+    t += op(HS_CONTROL_POINT_PHASE)
+    t += op(DCL_INPUT, scalar(OUTPUT_CONTROL_POINT_ID))
+    t += op(DCL_INPUT, cp_reg(INPUT, n, 0))
+    t += op(DCL_OUTPUT, o(0))
+    t += op(DCL_TEMPS, [1])
+    t += op(MOV, r(0, 1), scalar(OUTPUT_CONTROL_POINT_ID))
+    t += op(MUL, o(0), cp_reg(INPUT, 0, 0, swizzle="xyzw", relative=0), imm(2.0, 2.0, 2.0, 2.0))
+    t += op(RET)
+    # fork phase
+    t += op(HS_FORK_PHASE)
+    t += op(DCL_INPUT, cp_reg(OUTPUT_CONTROL_POINT, n, 0))
+    t += op(DCL_INPUT, scalar(INPUT_PRIMITIVEID))
+    names = [11, 12, 13, 14, 15, 16] if quad else [17, 18, 19, 20]
+    for k, name in enumerate(names):
+        t += op(DCL_OUTPUT_SIV, o(k, 1), [name])
+    t += op(DCL_OUTPUT, o(len(names))) + op(DCL_OUTPUT, o(len(names) + 1))
+    t += op(DCL_TEMPS, [2])
+    for k in range(len(names)):
+        src = cp_reg(OUTPUT_CONTROL_POINT, k % n, 0, swizzle="xyzw"[k % 4] * 4)
+        t += op(MUL, r(0, 1), src, src)
+        t += op(MAD, o(k, 1), rs(0, "xxxx"), imm(8.0, 8.0, 8.0, 8.0), imm(1.0, 1.0, 1.0, 1.0))
+    raw = lambda swz: [2 | 1 << 2 | sum("xyzw".index(c) << (2 * i) for i, c in enumerate(swz)) << 4 | RESOURCE << 12 | 1 << 20, 0]
+    t += op(LD_RAW, o(len(names)), imm(4, 4, 4, 4), raw("yzwx"))
+    t += op(ISHL, r(1, 1), scalar(INPUT_PRIMITIVEID), imm(3, 3, 3, 3))
+    t += op(LD_RAW, o(len(names) + 1), rs(1, "xxxx"), raw("wzyx"))
+    t += op(RET)
+    return container(t)
+
+
+SHADERS["hull_tri"] = hull_shader(False)
+SHADERS["hull_quad"] = hull_shader(True)
+
+
 def main():
     out = Path(sys.argv[1] if len(sys.argv) > 1 else "build/synthetic-shaders")
     out.mkdir(parents=True, exist_ok=True)
     for name, data in SHADERS.items():
-        (out / f"pixel_{name}.dxbc").write_bytes(data)
+        (out / (f"{name}.dxbc" if name.startswith("hull_") else f"pixel_{name}.dxbc")).write_bytes(data)
     print(f"{len(SHADERS)} shaders in {out}")
 
 

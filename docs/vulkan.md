@@ -82,6 +82,22 @@ shaders: the `SHEX` chunk, extended opcode tokens, `ftou`, `lod`, coarse and fin
 shifts and masks: SPIR-V's bit-field instructions leave the cases past bit 31 undefined), `SV_InstanceID`
 (`InstanceIndex - BaseInstance`), `oMask`, and 2D array textures.
 
+### Hull and domain shaders
+
+Ghosts tessellates displaced and subdivided surfaces: 429 triangle hull shaders from one family (three control points
+passed through, one fork phase computing the factors after frustum and back-face tests), one quad subdivision hull
+shader (sixteen control points, a control-point phase, factors and edge flags from raw buffers), and 1,323 domain
+shaders. How they become Vulkan's two tessellation stages (`enhanced/gfx_vk/dxbc_spirv.cpp`):
+
+| Direct3D | Vulkan |
+| --- | --- |
+| Hull shader: control-point, fork and join phases | One tessellation control shader. Each phase is a function with its own registers. Every invocation runs the control-point phase for its own output control point (or copies its input control point when there is no such phase); after a barrier, invocation 0 runs each fork and join phase instance in turn. |
+| Patch constants (the fork phases' `o#`) | Private registers while the phases run, then copied to `Patch` outputs at location 16 + n. Control-point registers are at location n: the two never share a location, because not every validator gives `Patch` variables a location space of their own (spirv-val does, glslang's linker doesn't). |
+| `SV_TessFactor`, `SV_InsideTessFactor` | `TessLevelOuter` / `TessLevelInner`, in the same edge order (u = 0, v = 0, then w = 0 or u = 1, v = 1; [Microsoft](https://learn.microsoft.com/en-us/windows/win32/direct3dhlsl/sv-tessfactor)), clamped to `dcl_hs_max_tessfactor`. |
+| Domain, partitioning, output primitive | Execution modes: the domain on both stages, spacing and winding on the control shader, as Direct3D declares them on the hull shader. Integer partitioning is `SpacingEqual`; pow2 partitioning (no Vulkan equivalent) is refused, and the game doesn't use it. |
+| `vDomain`, `vPrim`, `vOutputControlPointID`, `vForkInstanceID` | `TessCoord`, `PrimitiveId`, `InvocationId`, the instance the entry point is running. |
+| `ld_raw` on a raw buffer (`ByteAddressBuffer`) | A read-only storage buffer of uint; a word past its end reads 0, as in Direct3D. |
+
 ## What exists, and how it was checked
 
 **The boundary map** (`tools/renderer/d3d11_calls.py`, above).
@@ -109,8 +125,9 @@ swap chain, shaders and set layouts, state objects, pipeline cache, and `GfxDevi
   again making the other choice: a NaN's half-precision bits, the row a coarse derivative uses, the unclamped level
   of detail). A run whose loop doesn't end on its inputs isn't given to the device. Integer bits computed from
   inexact float arithmetic must fall within what the perturbed reference runs span.
-- **Result: all 7,550 agree on the device,** none undecided; 625,332 components compared, 1,244 skipped.
-- `tests/vulkan/synthetic.py` writes five small shaders for what random inputs don't reach in the game's shaders
+- **Result: all 7,550 agree on the device,** none undecided; 625,780 components compared (the synthetic shaders
+  included), 1,244 skipped.
+- `tests/vulkan/synthetic.py` writes five small pixel shaders for what random inputs don't reach in the game's shaders
   (coarse and fine derivatives, `oMask`, `lod`, `bfi` / `ubfe` past bit 31 and with width 0, half-precision edge
   values). They are generated, not game data, so CI runs them with the device test.
 - Twelve deliberate mistakes in the new conversions, on 57 game shaders that use them plus the synthetic ones:
@@ -122,16 +139,47 @@ swap chain, shaders and set layouts, state objects, pipeline cache, and `GfxDevi
   `PackHalf2x16`, whose rounding Vulkan leaves to the implementation (lavapipe truncates, so it agreed there; a GPU
   rounding to nearest would not). The conversion is now done on the bits.
 
+**Hull and domain shaders.**
+- All 1,753 convert, and every result passes `spirv-val`.
+- The same test runs them on lavapipe. A hull shader is the control shader between a harness vertex shader
+  (`tests/vulkan/tess_vertex.vert`, two patches of the case's control points) and a harness evaluation shader
+  that writes what it receives (levels, patch constants, output control points) to a buffer. A domain shader is the
+  evaluation shader behind a harness control shader that gives it one patch and fixed, uneven levels, in point mode;
+  a first draw captures the domain points, so the reference runs at the points the device evaluated
+  (`tests/vulkan/tessellation.py`).
+- The reference interpreter runs the phases as Direct3D defines them: the control-point phase once per output
+  control point, each fork and join instance in turn, the levels clamped to the declared maximum, and the patch
+  culled when an edge factor is not above 0.
+- Random control points are culled by every Ghosts hull shader before it computes anything. On two of the four runs
+  the control points get values like the game's: clip-space positions inside the frustum in registers named for
+  them, and small whole numbers in integer registers (a nonzero flag zeroes an edge). When both patches are still
+  culled, the inputs are drawn again (up to eight times, alternating with constants as small whole-number bits, which
+  the subdivision shader reads as an offset), the reference choosing; both sides then run on the inputs chosen. A
+  shader with every patch culled in every run would stay undecided.
+- Each domain shader run also checks the device's tessellator against Direct3D's factor order: on the uneven
+  levels, the edge with u = 0 must have outer level 0 + 1 points, and so on.
+- **Result: all 1,753 agree on the device,** none undecided; 1,911,335 components compared, 280,225 skipped.
+- Two synthetic hull shaders (triangle and quad) put what the game's shaders don't reach into the outputs: each
+  factor from a different control point (so a swapped edge shows), factors past the declared maximum, raw buffer
+  reads with a swizzle and at an address from the primitive id, a control-point phase reading its input at the
+  output control point id.
+- Nine deliberate mistakes in the tessellation conversion: eight caught (triangle edges 0 and 1 swapped, quad inside
+  factors swapped, pass-through copying control point 0, the control-point phase writing control point 0, u and v
+  of the domain point swapped, `ld_raw` ignoring the swizzle, the primitive id read as 0, the clamp at 64 instead of
+  the declared maximum). The ninth, no barrier between the control-point and fork phases, gives the right answer
+  on lavapipe, which runs a patch's invocations together; no Ghosts fork phase reads output control points.
+
 **Not done or not checked:**
 - **No game function calls the Vulkan device yet,** and none can until the whole boundary has one.
 - The device has only run on the software driver, never on a GPU or on Windows.
-- Hull and domain shaders (430 and 1,323) don't convert yet: the hull shader's control-point, fork and join phases
-  become one tessellation control shader. The game uses `ubfe` and `f16tof32` only there; the synthetic shaders run
-  them already.
+- The triangle winding (`output_triangle_cw` as `VertexOrderCw`, with Vulkan's default upper-left domain origin) is
+  not checked: the tests discard rasterization.
+- Converted hull and domain shaders have not been run through `GfxDevice` yet (only through the test runner). The
+  device already has the stages and binds a raw buffer with `SetBuffer` at its `t` slot (binding 32 + n, a storage
+  buffer), which is where the converter puts it when given `bufferBinding = textureBinding`.
 
 ## The work, in order
 
-1. **Hull and domain shaders** in the converter, and the reference interpreter for them.
-2. **Rebuild the rest of the boundary in `src/`,** verified function by function: 86 functions to go.
-3. **The enhanced versions of the device-layer functions,** each calling `GfxDevice`.
-4. **Switch-over,** behind a setting until it matches: the main menu first, then a map.
+1. **Rebuild the rest of the boundary in `src/`,** verified function by function: 86 functions to go.
+2. **The enhanced versions of the device-layer functions,** each calling `GfxDevice`.
+3. **Switch-over,** behind a setting until it matches: the main menu first, then a map.
