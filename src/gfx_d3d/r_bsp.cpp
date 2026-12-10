@@ -12,8 +12,8 @@ extern GfxWorld s_world;
 extern void *unk_14A34B558;  // rgp.world
 
 void R_ResetModelLighting();
-void sub_14063ECE0();  // the servers' R_ReleaseStaticConstantBuffers, by its place here
-void sub_1406652E0();  // the servers' R_ReleaseSModelVertexLighting, by its place here
+void R_ReleaseStaticConstantBuffers();  // gfx_d3d/r_model_lighting.cpp
+void R_ReleaseSModelVertexLighting();   // gfx_d3d/r_staticmodel.cpp
 void R_FreeStaticVertexBuffer(ID3D11Buffer *vb);
 void sub_1401B0000(ID3D11Buffer *buffer);  // r_buffers.cpp: takes a buffer out of the video memory total
 
@@ -25,9 +25,9 @@ void R_ReleaseWorld(int isReset)
 	if (unk_14A34B558)
 	{
 		R_ResetModelLighting();
-		sub_14063ECE0();
+		R_ReleaseStaticConstantBuffers();
 		if (!isReset)
-			sub_1406652E0();
+			R_ReleaseSModelVertexLighting();
 	}
 	if (dx.deviceLost)
 	{

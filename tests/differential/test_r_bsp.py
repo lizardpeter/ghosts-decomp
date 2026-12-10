@@ -32,8 +32,8 @@ def _rec(name):
 
 FAKES = {
     "?R_ResetModelLighting@@YAXXZ": _rec("R_ResetModelLighting"),
-    "?sub_14063ECE0@@YAXXZ": _rec("sub_14063ECE0"),
-    "?sub_1406652E0@@YAXXZ": _rec("sub_1406652E0"),
+    "?R_ReleaseStaticConstantBuffers@@YAXXZ": _rec("R_ReleaseStaticConstantBuffers"),
+    "?R_ReleaseSModelVertexLighting@@YAXXZ": _rec("R_ReleaseSModelVertexLighting"),
     "?R_FreeStaticVertexBuffer@@YAXPEAUID3D11Buffer@@@Z": _rec("R_FreeStaticVertexBuffer"),
     "?sub_1401B0000@@YAXPEAUID3D11Buffer@@@Z": _rec("sub_1401B0000"),
     "?Sys_Error@@YAXPEBDZZ": lambda mu: M["m"].observed.append(("Sys_Error", M["m"].read_cstr(mu.reg_read(UC_X86_REG_RCX)))),

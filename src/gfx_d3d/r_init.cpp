@@ -359,8 +359,8 @@ void sub_1401AAE90();
 void sub_140683F70();
 void sub_140634FC0();
 void sub_140600CB0(int isRestart);
-void sub_14063ECE0();
-void sub_1406652E0();
+void R_ReleaseStaticConstantBuffers();
+void R_ReleaseSModelVertexLighting();
 void sub_140316750();
 void sub_14018F210();
 void sub_140460B90();
@@ -1858,9 +1858,9 @@ void R_Shutdown(int destroyWindow, int isRestart)
 	sub_140634FC0();
 	sub_140600CB0(isRestart);
 	R_ResetModelLighting();
-	sub_14063ECE0();
+	R_ReleaseStaticConstantBuffers();
 	if (!isRestart)
-		sub_1406652E0();
+		R_ReleaseSModelVertexLighting();
 	unk_14A34B558 = nullptr;
 	unk_14A37D5B8[0] = 0;
 	unk_14A37D5B8[1] = 0;

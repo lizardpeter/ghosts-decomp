@@ -953,7 +953,7 @@ def _shutdown_inputs(seed, n=200):
                 w.u64(va(name), dvar(w, 1))
 
         fakes = void_fakes("?R_SyncRenderThread@@YAXXZ", "sub_1401AAE90", "sub_140683F70", "sub_140634FC0",
-                           "?R_ResetModelLighting@@YAXXZ", "sub_14063ECE0", "sub_1406652E0",
+                           "?R_ResetModelLighting@@YAXXZ", "R_ReleaseStaticConstantBuffers", "R_ReleaseSModelVertexLighting",
                            "?R_UnlockSkinnedCache@@YAXXZ", "sub_140316750", "sub_14018F210", "sub_140460B90",
                            "?DB_ShutdownXAssets@@YAXXZ", "sub_140603D50", "sub_14064D7E0", "sub_14062EB40",
                            "sub_140605130")
