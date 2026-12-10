@@ -834,7 +834,7 @@ RASTERIZERS, SAMPLERS = 0x2660, 0x3368
 
 
 def _shutdown_zone_state(mu):
-    """sub_140632700(zone): like the PS4 server's R_ShutdownZoneState, it clears the zone's state counts."""
+    """R_ShutdownZoneState(zone): clears the zone's state counts (its own cases are in test_r_zone_state.py)."""
     zone = arg(mu, 0) & 0xFF
     CURRENT["m"]._emulated_write(dx(DS_COUNTS + 4 * zone), bytes(4))
     CURRENT["m"]._emulated_write(dx(BLEND_COUNTS + 4 * zone), bytes(4))
@@ -897,14 +897,14 @@ def _release_inputs(seed, n=150):
 
         fakes = dict(FENCE_FAKES)
         fakes.update(void_fakes("?R_ShutdownSubDomainRangeConstantBuffers@@YAXXZ", "sub_1401B7160", "sub_140640830",
-                                "sub_1401AB230", "sub_1406513F0", "sub_14063F200", "sub_1401B1390", "sub_14062C5C0",
+                                "sub_1401AB230", "R_ShutdownRenderTargets", "sub_14063F200", "sub_1401B1390", "sub_14062C5C0",
                                 "sub_1401A9990", "sub_14068F3B0", "sub_1401B7F00", "R_DestroyDynamicBuffers", "R_DestroyParticleCloudBuffer",
-                                "sub_14064D450", "sub_14068DB60", "sub_14068C170", "sub_140663EA0", "sub_140663EB0",
+                                "R_ShutdownRenderBuffers", "sub_14068DB60", "RB_FreeOcclusionQueries", "sub_140663EA0", "sub_140663EB0",
                                 "sub_140663D60"))
         fakes.update({
             "?R_ReleaseBuffer@@YAJPEAUID3D11Buffer@@@Z": fake("R_ReleaseBuffer", "q"),
             "?sub_1401B0000@@YAXPEAUID3D11Buffer@@@Z": fake("sub_1401B0000", "q"),
-            "?sub_140632700@@YAXE@Z": fake("sub_140632700", "b", _shutdown_zone_state),
+            "?R_ShutdownZoneState@@YAXE@Z": fake("R_ShutdownZoneState", "b", _shutdown_zone_state),
         })
         out.append({"args": [r.getrandbits(32), reset], "setup": setup, "fakes": fakes})
     return out

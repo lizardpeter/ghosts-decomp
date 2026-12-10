@@ -435,6 +435,22 @@ def _occlusion_create_input(r, seed):
     return {"args": [], "setup": setup}
 
 
+def _occlusion_free_input(r, seed):
+    """Every slot an object (whose Release returns varying counts) or NULL; the rest of each entry junk."""
+    def setup(w):
+        rr = random.Random(seed)
+        counts = [rr.choice((0, 1, 3)) for _ in range(16)]
+        model = _install(w, {(QUERY, 2 * 8): ""}, {(QUERY, 2 * 8): lambda call: counts[len(w.m.observed) % 16]})
+        fill = rr.choice((0.0, 0.3, 0.9, 1.0))
+        array = bytearray(rr.getrandbits(8) for _ in range(32 * 0x58))
+        for i in range(32):
+            for k in range(4):
+                q = model.new(QUERY) if rr.random() < fill else 0
+                array[i * 0x58 + 0x28 + 8 * k:i * 0x58 + 0x30 + 8 * k] = struct.pack("<Q", q)
+        w.write(va("occlusionQueryArray"), bytes(array))
+    return {"args": [], "setup": setup}
+
+
 def _swap_fence_input(r, seed):
     flag = r.choice((0, 1, 1))  # a bool
 
@@ -661,6 +677,7 @@ CASES = [
           observe={"?Material_BuildVertexDecl@@YAPEAUID3D11InputLayout@@PEBUMaterialStreamRouting@@IPEBU"
                    "GfxVertexDeclSources@@PEBUMaterialVertexShader@@@Z": "qiqq"}),
     _case("?sub_14068BC80@@YAXXZ", "void", _inputs(_occlusion_create_input, 0xBC80, 25), observe=CRITSECT_OBSERVE),
+    _case("?RB_FreeOcclusionQueries@@YAXXZ", "void", _inputs(_occlusion_free_input, 0xC170, 25), observe=CRITSECT_OBSERVE),
     _case("?R_FinishGpuFence@@YAXXZ", "void", _inputs(_swap_fence_input, 0xBE70, 60)),
     # the Store build inlines the lock here (its imports are logged)
     _case("?sub_14067D210@@YAXPEAPEAUID3D11Query@@@Z", "void", _inputs(_insert_fence_input, 0xD210, 60)),

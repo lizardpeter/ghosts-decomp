@@ -83,9 +83,12 @@ enum D3D11ContextSlot : unsigned int
 	CTX_RSSetViewports = 44,
 	CTX_RSSetScissorRects = 45,
 	CTX_CopySubresourceRegion = 46,
+	CTX_CopyResource = 47,
 	CTX_UpdateSubresource = 48,
 	CTX_ClearRenderTargetView = 50,
 	CTX_ClearDepthStencilView = 53,
+	CTX_ResolveSubresource = 57,
+	CTX_ExecuteCommandList = 58,
 	CTX_HSSetShaderResources = 59,
 	CTX_HSSetShader = 60,
 	CTX_HSSetConstantBuffers = 62,
@@ -96,6 +99,7 @@ enum D3D11ContextSlot : unsigned int
 	CTX_OMGetRenderTargets = 89,
 	CTX_ClearState = 110,
 	CTX_Flush = 111,
+	CTX_FinishCommandList = 114,
 };
 
 // Device children: ID3D11Resource / ID3D11View / ID3D11Asynchronous (7), ID3D11Buffer::GetDesc and

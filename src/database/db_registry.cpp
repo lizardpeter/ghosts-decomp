@@ -81,3 +81,57 @@ void sub_1403723B0(GfxImage *image)
 {
 	sub_14062E430(image, &image->picmip);
 }
+
+// ---- removing a zone's device objects -----------------------------------------------------------------------------
+//
+// DB_ReleaseXAssetHandler (Store 140993B00, by asset type; PS4 1405D30C0) holds these for the shader and vertex
+// declaration types: each hands the header to the type's resource release in gfx_d3d/r_material.cpp (a jump in the
+// Store build, 140369660-1403696B0; one folded body in the servers', database/db_registry.cpp:2806/2846).
+struct ComputeShader;
+struct MaterialVertexShader;
+struct MaterialHullShader;
+struct MaterialDomainShader;
+struct MaterialPixelShader;
+struct MaterialVertexDeclaration;
+void Material_ReleaseComputeShaderResources(ComputeShader *shader);
+void Material_ReleaseVertexShaderResources(MaterialVertexShader *shader);
+void Material_ReleaseHullShaderResources(MaterialHullShader *shader);
+void Material_ReleaseDomainShaderResources(MaterialDomainShader *shader);
+void Material_ReleasePixelShaderResources(MaterialPixelShader *shader);
+void Material_ReleaseVertexDeclResources(MaterialVertexDeclaration *decl);
+
+// Store 140369660
+void DB_RemoveComputeShader(XAssetHeader header)
+{
+	Material_ReleaseComputeShaderResources(static_cast<ComputeShader *>(header.data));
+}
+
+// Store 140369670
+void DB_RemoveVertexShader(XAssetHeader header)
+{
+	Material_ReleaseVertexShaderResources(static_cast<MaterialVertexShader *>(header.data));
+}
+
+// Store 140369680
+void DB_RemoveHullShader(XAssetHeader header)
+{
+	Material_ReleaseHullShaderResources(static_cast<MaterialHullShader *>(header.data));
+}
+
+// Store 140369690
+void DB_RemoveDomainShader(XAssetHeader header)
+{
+	Material_ReleaseDomainShaderResources(static_cast<MaterialDomainShader *>(header.data));
+}
+
+// Store 1403696A0
+void DB_RemovePixelShader(XAssetHeader header)
+{
+	Material_ReleasePixelShaderResources(static_cast<MaterialPixelShader *>(header.data));
+}
+
+// Store 1403696B0
+void DB_RemoveVertexDecl(XAssetHeader header)
+{
+	Material_ReleaseVertexDeclResources(static_cast<MaterialVertexDeclaration *>(header.data));
+}

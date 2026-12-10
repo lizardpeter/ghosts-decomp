@@ -302,6 +302,57 @@ ID3D11DepthStencilView *Image_GetDepthStencilRenderTarget(unsigned int imageProg
 	return surface;
 }
 
+void sub_1401B0060(GfxImage *image);  // takes the image's texture size off the tracked texture memory (14A385390)
+void sub_1401AC0E0(ID3D11ShaderResourceView **view);  // *view = NULL
+
+// Store 14062B470 (Image_Release(GfxImage *), gfx_d3d/r_image.cpp in the servers' PDBs, where it is stubbed):
+// untracks the texture, clears the image's texture and views before releasing them, and zeroes its card memory
+void Image_Release(GfxImage *image)
+{
+	ID3D11ShaderResourceView *shaderView;
+	ID3D11ShaderResourceView *shaderViewAlternate;
+	ID3D11Resource *basemap;
+
+	if (image->texture.basemap.resource)
+		sub_1401B0060(image);
+	shaderView = image->texture.shaderView;
+	shaderViewAlternate = image->texture.shaderViewAlternate;
+	sub_1401AC0E0(&image->texture.shaderView);
+	sub_1401AC0E0(&image->texture.shaderViewAlternate);
+	basemap = image->texture.basemap.resource;
+	image->texture.basemap.resource = nullptr;
+	if (shaderView)
+		ComCall<unsigned int>(shaderView, UNK_Release);
+	if (shaderViewAlternate)
+		ComCall<unsigned int>(shaderViewAlternate, UNK_Release);
+	if (basemap)
+		ComCall<unsigned int>(basemap, UNK_Release);
+	image->cardMemory.platform[0] = 0;
+	image->cardMemory.platform[1] = 0;
+}
+
+// Store 14062B500 (name unknown): Image_Release's clearing and releases alone, without the tracking or the card
+// memory; the image streaming code calls it before putting the texture of another stream level in place
+void sub_14062B500(GfxImage *image)
+{
+	ID3D11ShaderResourceView *shaderView;
+	ID3D11ShaderResourceView *shaderViewAlternate;
+	ID3D11Resource *basemap;
+
+	shaderView = image->texture.shaderView;
+	shaderViewAlternate = image->texture.shaderViewAlternate;
+	sub_1401AC0E0(&image->texture.shaderView);
+	sub_1401AC0E0(&image->texture.shaderViewAlternate);
+	basemap = image->texture.basemap.resource;
+	image->texture.basemap.resource = nullptr;
+	if (shaderView)
+		ComCall<unsigned int>(shaderView, UNK_Release);
+	if (shaderViewAlternate)
+		ComCall<unsigned int>(shaderViewAlternate, UNK_Release);
+	if (basemap)
+		ComCall<unsigned int>(basemap, UNK_Release);
+}
+
 // Store 14062B580 (name unknown): uploads stream level `picmip` of the image from `data` into `texture`, made by
 // sub_14062B110: every face and mip level when picmip is not 0 or the level has one mip, else only as many mips as
 // the full image has

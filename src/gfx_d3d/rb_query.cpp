@@ -77,6 +77,25 @@ void sub_1401AB1C0();
 
 // R_UnlockImmediateContext is inline in gfx_d3d/r_dx.h.
 
+// Store 14068C170 (RB_FreeOcclusionQueries, PS4 PDB gfx_d3d/rb_query.cpp:559): releases every occlusion query and
+// clears its slot, under the occlusion query lock.
+void RB_FreeOcclusionQueries()
+{
+	Sys_EnterCriticalSection(CRITSECT_OCCLUSION_QUERY_STORE);
+	for (int queryIndex = 0; queryIndex < 32; queryIndex++)
+	{
+		for (int gpuIndex = 0; gpuIndex < 4; gpuIndex++)
+		{
+			if (occlusionQueryArray[queryIndex].query[gpuIndex])
+			{
+				ComCall<unsigned long>(occlusionQueryArray[queryIndex].query[gpuIndex], UNK_Release);
+				occlusionQueryArray[queryIndex].query[gpuIndex] = nullptr;
+			}
+		}
+	}
+	Sys_LeaveCriticalSection(CRITSECT_OCCLUSION_QUERY_STORE);
+}
+
 // Store 14068BC80 (name unknown): creates the four occlusion queries of every occlusionQueryArray entry; a query
 // that fails to create stays NULL.
 void sub_14068BC80()

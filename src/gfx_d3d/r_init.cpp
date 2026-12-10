@@ -279,7 +279,8 @@ struct GfxBackEndDynamicData
 	GfxComputeCmdBuf computeCmdBuf;             // 0x370
 	char unk_388[0x390 - 0x388];
 	ID3D11DeviceContext *computeContext;        // 0x390
-	char unk_398[0x550 - 0x398];
+	unsigned long long unk_398;                 // 0x398: cleared by R_ShutdownRenderBuffers
+	char unk_3A0[0x550 - 0x3A0];
 	struct
 	{
 		ID3D11DeviceContext *context;
@@ -305,6 +306,8 @@ void R_SetQuadMesh(GfxQuadMeshData *quadMesh, float x, float y, float width, flo
                    float s1, float t1, unsigned int color);
 void R_InitBatchedQuadMesh(GfxMeshData *mesh, int quadCount);
 void *sub_14066A480(unsigned int size, const char *name);  // jumps to Z_VirtualAllocInternal(size)
+void sub_14066A630(void *ptr);                     // jumps to VirtualFree(ptr, 0, MEM_RELEASE)
+void R_DestroyDynamicVertexBufferState(GfxVertexBufferState *vb);
 void sub_1401ACD10(GfxComputeCmdBuf *cmdBuf, void *data, unsigned int size);
 
 // R_ReleaseForShutdownOrReset
@@ -313,9 +316,9 @@ void R_ShutdownSubDomainRangeConstantBuffers();
 void sub_1401B0000(ID3D11Buffer *buffer);        // takes the buffer's size off the tracked buffer memory
 void sub_1401B7160();
 void sub_140640830();
-void sub_140632700(unsigned char zoneIndex);     // releases a zone's depth-stencil and blend states (the PS4's R_ShutdownZoneState?)
+void R_ShutdownZoneState(unsigned char zone);    // this file
 void sub_1401AB230();
-void sub_1406513F0();
+void R_ShutdownRenderTargets();                   // gfx_d3d/r_rendertarget.cpp
 void sub_14063F200();
 void sub_1401B1390();
 void sub_14062C5C0();
@@ -324,9 +327,9 @@ void sub_14068F3B0();
 void sub_1401B7F00();
 void R_DestroyDynamicBuffers();
 void R_DestroyParticleCloudBuffer();
-void sub_14064D450();
+void R_ShutdownRenderBuffers();
 void sub_14068DB60();
-void sub_14068C170();
+void RB_FreeOcclusionQueries();
 void sub_140663EA0();
 void sub_140663EB0();
 void sub_140663D60();
@@ -1618,6 +1621,75 @@ void R_InitRenderBuffers()
 		R_InitDynamicMesh(&unk_14B076500[i].flareMesh, 0x1200, 0x24000, 0x30);
 }
 
+// Inlined into R_ShutdownRenderBuffers once per mesh (name unknown)
+static void R_ShutdownDynamicMesh(GfxMeshData *mesh)
+{
+	if (mesh->ib)
+	{
+		sub_1401B0000(mesh->ib);
+		ComCall<unsigned int>(mesh->ib, UNK_Release);
+		mesh->ib = nullptr;
+	}
+	R_DestroyDynamicVertexBufferState(&mesh->vb);
+}
+
+// Store 14064D450 (PS4 PDB R_ShutdownRenderBuffers, gfx_d3d/r_rendercmds.cpp:890): releases what
+// R_InitRenderBuffers made. The Store build also frees each data set's compute command memory and releases its
+// compute context; the worker contexts are released without being cleared, as on the PS4
+void R_ShutdownRenderBuffers()
+{
+	int dataIndex;
+	int meshIndex;
+	int contextIndex;
+	int viewIndex;
+	int i;
+	int j;
+	int k;
+
+	for (dataIndex = 0; dataIndex < 2; ++dataIndex)
+	{
+		GfxBackEndDynamicData *data = &unk_14A4FEAE0[dataIndex];
+		data->unk_398 = 0;
+		for (meshIndex = 0; meshIndex < 6; ++meshIndex)
+			R_ShutdownDynamicMesh(&data->mesh[meshIndex]);
+		for (contextIndex = 0; contextIndex < 65; ++contextIndex)
+			ComCall<unsigned int>(data->workerContexts[contextIndex].context, UNK_Release);
+	}
+	for (dataIndex = 0; dataIndex < 2; ++dataIndex)
+	{
+		GfxBackEndDynamicData *data = &unk_14A4FEAE0[dataIndex];
+		sub_14066A630(data->computeCmdBuf.data);
+		if (data->computeContext)
+		{
+			ComCall<unsigned int>(data->computeContext, UNK_Release);
+			data->computeContext = nullptr;
+		}
+	}
+	unk_14A385398 = nullptr;
+	for (viewIndex = 0; viewIndex < 6; ++viewIndex)
+		R_ShutdownDynamicMesh(&gfxMeshGlob.fullSceneViewMesh[viewIndex].meshData);
+	R_ShutdownDynamicMesh(&gfxMeshGlob.spotShadowViewMeshSmall.meshData);
+	R_ShutdownDynamicMesh(&gfxMeshGlob.spotShadowViewMeshLarge.meshData);
+	for (i = 0; i < 6; ++i)
+	{
+		for (j = 0; j < 4; ++j)
+			R_ShutdownDynamicMesh(&gfxMeshGlob.spotShadowBatchedQuadMesh[i][j]);
+	}
+	for (i = 0; i < 6; ++i)
+	{
+		for (j = 0; j < 2; ++j)
+		{
+			for (k = 0; k < 9; ++k)
+			{
+				R_ShutdownDynamicMesh(&gfxMeshGlob.sunShadowBatchedQuadMesh[i][j][k]);
+				R_ShutdownDynamicMesh(&gfxMeshGlob.sunShadowCacheQuadMesh[i][j][k].meshData);
+			}
+		}
+	}
+	for (i = 0; i < 2; ++i)
+		R_ShutdownDynamicMesh(&unk_14B076500[i].flareMesh);
+}
+
 // PS4 PDB R_ShutdownConstantBuffers (gfx_d3d/r_init.cpp:1852), inlined into R_ReleaseForShutdownOrReset
 static void R_ShutdownConstantBuffers()
 {
@@ -1643,6 +1715,28 @@ static void R_ShutdownConstantBuffers()
 	dx.smodelLightingOrAmbientConstantBuffer = nullptr;
 }
 
+// Store 140632700 (PS4 PDB R_ShutdownZoneState(unsigned char), gfx_d3d/r_init.cpp:2262): releases a zone's
+// depth-stencil and blend states, clearing its count and table first
+void R_ShutdownZoneState(unsigned char zone)
+{
+	unsigned int count;
+	const GfxZoneTableEntry *table;
+	unsigned int stateIndex;
+
+	count = dx.depthStencilStateCounts[zone];
+	table = dx.depthStencilStateTables[zone];
+	dx.depthStencilStateCounts[zone] = 0;
+	dx.depthStencilStateTables[zone] = nullptr;
+	for (stateIndex = 0; stateIndex < count; ++stateIndex)
+		ComCall<unsigned int>(table[stateIndex].depthStencilState, UNK_Release);
+	count = dx.blendStateCounts[zone];
+	table = dx.blendStateTables[zone];
+	dx.blendStateCounts[zone] = 0;
+	dx.blendStateTables[zone] = nullptr;
+	for (stateIndex = 0; stateIndex < count; ++stateIndex)
+		ComCall<unsigned int>(table[stateIndex].blendState, UNK_Release);
+}
+
 // PS4 PDB R_ShutdownStateTables (gfx_d3d/r_init.cpp:2290), inlined into R_ReleaseForShutdownOrReset
 static void R_ShutdownStateTables()
 {
@@ -1653,7 +1747,7 @@ static void R_ShutdownStateTables()
 	sub_140640830();
 	depthStencilStateCount = dx.depthStencilStateCounts[0];
 	blendStateCount = dx.blendStateCounts[0];
-	sub_140632700(0);
+	R_ShutdownZoneState(0);
 	memset(dx.defaultDepthStencilStates, 0, sizeof(GfxZoneTableEntry) * depthStencilStateCount);
 	memset(dx.defaultDepthStencilStateBits, 0, sizeof(dx.defaultDepthStencilStateBits[0]) * depthStencilStateCount);
 	memset(dx.defaultBlendStates, 0, sizeof(GfxZoneTableEntry) * blendStateCount);
@@ -1689,7 +1783,7 @@ void R_ReleaseForShutdownOrReset(unsigned int frontEndFrameCount, int resetOnly)
 	R_ShutdownConstantBuffers();
 	R_ShutdownStateTables();
 	sub_1401AB230();
-	sub_1406513F0();
+	R_ShutdownRenderTargets();
 	if (!resetOnly)
 	{
 		sub_14063F200();
@@ -1702,7 +1796,7 @@ void R_ReleaseForShutdownOrReset(unsigned int frontEndFrameCount, int resetOnly)
 	R_DestroyDynamicBuffers();
 	R_DestroyParticleCloudBuffer();
 	if (!g_allocateMinimalResources)
-		sub_14064D450();
+		R_ShutdownRenderBuffers();
 	if (dx.flushGpuFence)
 	{
 		R_LockImmediateContext();
@@ -1728,7 +1822,7 @@ void R_ReleaseForShutdownOrReset(unsigned int frontEndFrameCount, int resetOnly)
 	if (!g_allocateMinimalResources && !resetOnly)
 	{
 		sub_14068DB60();
-		sub_14068C170();
+		RB_FreeOcclusionQueries();
 	}
 	if (gfxAssets.pixelCountQuery && !resetOnly)
 	{
@@ -2075,3 +2169,40 @@ static_assert(sizeof(DXGI_ADAPTER_DESC) == 0x130, "DXGI_ADAPTER_DESC");
 static_assert(__builtin_offsetof(DXGI_ADAPTER_DESC, DedicatedVideoMemory) == 0x110, "DXGI_ADAPTER_DESC");
 static_assert(__builtin_offsetof(DXGI_ADAPTER_DESC, SharedSystemMemory) == 0x120, "DXGI_ADAPTER_DESC");
 // ==== END images ====
+
+// ---- the world (gfx_d3d/r_init.cpp:6602) -------------------------------------------------------------------------
+
+#include "gfx_d3d/r_gfx_world.h"
+
+extern GfxWorld s_world;  // gfx_d3d/r_bsp.cpp
+void Sys_Error(const char *fmt, ...);
+void R_FreeStaticVertexBuffer(ID3D11Buffer *vb);
+void sub_1401B0000(ID3D11Buffer *buffer);  // r_buffers.cpp: takes a buffer out of the video memory total
+
+// Store 140632AD0 (R_UnloadWorld, PS4 PDB gfx_d3d/r_init.cpp:6602): an error while a world is in use; otherwise
+// the world's vertex, layer and index buffers are released and its vertex counts cleared.
+void R_UnloadWorld()
+{
+	if (unk_14A34B558)
+		Sys_Error("Cannot unload bsp while it is in use");
+	if (s_world.draw.vertexCount)
+	{
+		if (s_world.draw.vd.worldVb)
+			R_FreeStaticVertexBuffer(s_world.draw.vd.worldVb);
+		s_world.draw.vd.worldVb = nullptr;
+	}
+	if (s_world.draw.vertexLayerDataSize)
+	{
+		if (s_world.draw.vld.layerVb)
+			R_FreeStaticVertexBuffer(s_world.draw.vld.layerVb);
+		s_world.draw.vld.layerVb = nullptr;
+	}
+	s_world.draw.vertexCount = 0;
+	s_world.draw.vertexLayerDataSize = 0;
+	if (s_world.draw.indexBuffer)
+	{
+		sub_1401B0000(s_world.draw.indexBuffer);
+		ComCall<unsigned long>(s_world.draw.indexBuffer, UNK_Release);
+		s_world.draw.indexBuffer = nullptr;
+	}
+}

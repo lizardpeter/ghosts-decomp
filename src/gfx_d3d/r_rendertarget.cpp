@@ -7,6 +7,8 @@
 // The Store build's GfxRenderTarget has a second image-and-surface pair, the multisampled one (GFX_MSAA_STATE_ON),
 // and its render target ids are one higher than the servers' from R_RENDERTARGET_LETTERBOX_FRAME_BUFFER on.
 
+#include <string.h>
+
 #include "gfx_d3d/com_call.h"
 #include "gfx_d3d/r_dx.h"
 #include "gfx_d3d/r_image.h"
@@ -52,6 +54,10 @@ void R_InitFullscreenRenderTargetImage(int imageProgType, FullscreenType screenT
                                        unsigned long long imageFlagsArg, DXGI_FORMAT format, RenderTargetUsage usage,
                                        GfxRenderTarget *renderTarget);
 void R_ShareRenderTarget(GfxRenderTargetId idFrom, GfxRenderTargetId idTo);
+void Image_Release(GfxImage *image);  // gfx_d3d/r_image.cpp
+
+// the Store build's render target count (R_ShutdownRenderTargets clears 0x78F0 bytes of gfxRenderTargets)
+#define R_RENDERTARGET_COUNT 387
 
 // gfx_d3d/r_rendertarget.cpp:688, inlined in the Store build
 static DXGI_FORMAT R_MakeNonTypelessFormat(DXGI_FORMAT format)
@@ -476,6 +482,49 @@ void R_ShareRenderTarget(GfxRenderTargetId idFrom, GfxRenderTargetId idTo)
 	}
 	for (int msaaState = 0; msaaState < GFX_MSAA_STATE_COUNT; msaaState++)
 		gfxRenderTargets[idTo].imageAndSurfaces[msaaState].surface.depthStencil = nullptr;
+}
+
+// Store 1406513F0 (gfx_d3d/r_rendertarget.cpp:4957 in the servers' PDBs): releases every render target's views
+// and images and clears the table, then the shared depth views (the depth-stencil surfaces are cleared without a
+// release, as on the PS4) and the scene image sets in use (two with MSAA)
+void R_ShutdownRenderTargets()
+{
+	int renderTargetIndex;
+	int msaaState;
+	unsigned int setIndex;
+
+	for (renderTargetIndex = 0; renderTargetIndex < R_RENDERTARGET_COUNT; ++renderTargetIndex)
+	{
+		for (msaaState = 0; msaaState < GFX_MSAA_STATE_COUNT; ++msaaState)
+		{
+			GfxImageAndSurface *imageAndSurface = &gfxRenderTargets[renderTargetIndex].imageAndSurfaces[msaaState];
+			if (imageAndSurface->surface.color)
+				ComCall<unsigned int>(imageAndSurface->surface.color, UNK_Release);
+			if (imageAndSurface->surface.depthStencil)
+				ComCall<unsigned int>(imageAndSurface->surface.depthStencil, UNK_Release);
+			if (imageAndSurface->surface.colorGamma)
+				ComCall<unsigned int>(imageAndSurface->surface.colorGamma, UNK_Release);
+			if (imageAndSurface->image)
+				Image_Release(imageAndSurface->image);
+		}
+	}
+	memset(gfxRenderTargets, 0, sizeof(GfxRenderTarget) * R_RENDERTARGET_COUNT);
+	unk_14A3852C8 = nullptr;
+	if (unk_14A3852D0)
+		ComCall<unsigned int>(unk_14A3852D0, UNK_Release);
+	unk_14A3852D0 = nullptr;
+	unk_14A3852D8 = nullptr;
+	if (unk_14A3852E0)
+	{
+		ComCall<unsigned int>(unk_14A3852E0, UNK_Release);
+		unk_14A3852E0 = nullptr;
+	}
+	for (setIndex = 0; setIndex < (unk_14A3852BC != 0) + 1u; ++setIndex)
+	{
+		Image_Release(unk_14A385350[setIndex].rawFloatZImage);
+		Image_Release(unk_14A385350[setIndex].rawStencilImage);
+		Image_Release(unk_14A385350[setIndex].rawPipFloatZImage);
+	}
 }
 
 static_assert(sizeof(GfxRenderTarget) == 0x50, "GfxRenderTarget (Store)");
