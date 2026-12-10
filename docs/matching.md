@@ -55,6 +55,38 @@ There is no ground truth for the Store build, so precision is estimated two ways
   `G_GetPlayerViewOrigin`, `Dvar_RegisterFloat`, `BG_GetPlayerEyePosition`, `BG_GetPlayerDamage`, a DemonWare
   `bdHashMap::next`): all 6 consistent (parameter counts and types, structure, and the matched callees agree).
 
+**Measured against hand identifications.** `records/names.tsv` holds the Store functions identified by hand, many
+confirmed by differential tests; they are a ground truth the estimates above lacked. Before they were used as
+anchors, the PS4 server's Store pairs agreed with them on 134 of 160 (83.8%: string 8/9, callee 51/60, caller
+75/91), and the 360 MP client's on 39 of 50 (78%). The structural checks that hold on the server pair let through
+wrong propagations on the Store build (one: `Load_MenuList` named a function the zone-loader tests show to be
+`Load_GfxImage`).
+
+So the matcher now starts from those records (method `record`): a named Store function anchors matching when the
+reference has exactly one function of that name, and propagation runs from the anchors too. Scored on held-out
+records (anchor on half by address hash, score on the other half, both ways):
+
+| reference | correct | string | callee, matched-neighbour signature | callee, only unmatched | caller, signature | caller, only unmatched |
+|---|---:|---:|---:|---:|---:|---:|
+| PS4 server | 323/363 (89%) | 8/9 | 83/89 (93%) | 87/106 (82%) | 78/83 (94%) | 67/76 (88%) |
+| 360 MP client | 140/182 (77%) | 9/11 | 45/49 (92%) | 38/58 (66%) | 14/21 (67%) | 33/42 (79%) |
+
+The weak rule ("the only unmatched callee/caller") is where the errors are, and more so from the 360 client, whose
+inlining differs most. Treat callee/caller pairs as leads until something else confirms them.
+
+Anything a test relies on must have its identity in records/names.tsv, not only in the matcher's output, which
+any change to the matcher regenerates: re-running it with anchors moved `Sys_LoadingKeepAlive`'s name off its tested
+address, and dropped `Omnvar_GetDef` and seven other functions the jump tests fake, so the suite could not even
+start, and lost three passing tests (`Vec3RotateTranspose`, `VectorAngleMultiply`, `YawVectors`). Recorded there
+now: the 43 Store functions whose differential tests pass but whose identity came only from the matcher (method
+`differential-test`; 19 of them recorded `matches`), and the 128 functions the Store tests fake or observe by name with the
+same gap (method `test-dependency`; a fake at the wrong address would leave the original calling real code and the
+test failing).
+
+tools/build_recon.py writes each export's original address into build/<id>/recon.symbols.tsv and
+tests/differential/run.py takes addresses from there, so the tests use exactly the resolution the link used,
+including names only a foreign reference supplies (below).
+
 Why coverage is lower than on the server pair: the Store build is a client (renderer, UI, Lua/LUI and client game
 code the server lacks), compiled by VS2019 with LTCG (more inlining, different code shape), and the server
 registers few named commands (315 against the client's 1,144).
@@ -92,9 +124,13 @@ helper's name against its caller's; the merge keeps the PS4 server's name for th
 server already gave to another function. The 360 clients have no blind run, so their precision on functions only
 they cover is estimated from this overlap.
 
-Decorated names: tools/symbols.py takes a matched function's decorated name from the reference MAP, and the 360's
-are 32-bit MSVC manglings (no `__ptr64` `E` qualifiers), so a C++ function with pointer parameters matched only
-through a 360 client gets a symbol the x64 reconstruction will not ask for. C names are the same on both.
+Decorated names: the 360's are 32-bit MSVC manglings (no `__ptr64` qualifiers, 32-bit `size_t`), so
+tools/symbols.py never makes them symbols of an x64 build. `symbols.foreign_names` resolves the x64 symbols a link
+asks for instead: each is demangled and compared with the demangled 360 names, exactly or with 32- and 64-bit
+integers equated, and resolves only when the 360 client has exactly one function of that signature. On the
+11,728 functions the MP client shares with the PS4 server the signatures agree that way for 96.4% (93.2% exactly;
+the rest changed parameters before release and stay unresolved). Tested on 199 Store functions only the 360 match
+names, with x64 names from the PS4 MAP: 185 resolved, all to the right address. C names are the same on both.
 
 ## Next
 

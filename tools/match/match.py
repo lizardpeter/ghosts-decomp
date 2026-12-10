@@ -18,6 +18,8 @@ one matched; disagreements go to match/conflicts.tsv):
   target_va  ref_build  ref_va  ref_name  source  method  confidence  evidence
 
 Methods, in the order they run:
+  record     records/names.tsv: a target function already identified by hand, when the reference has exactly one
+             function of that name (anchors propagation; not structurally checked)
   string     the pair are the only functions in their builds referencing a given string
              (several such strings strengthen the match; conflicting candidates are dropped)
   constant   the same with distinctive numeric immediates (at least two shared, each unique on both sides)
@@ -338,13 +340,26 @@ def main():
     def accept(t, r, method, conf, ev):
         if t in match or r in matched_ref:
             return False
-        if cross_arch and ref.fn[r]["size"] and tgt.fn[t]["size"] > 2.5 * ref.fn[r]["size"]:
+        if method != "record" and cross_arch and ref.fn[r]["size"] and tgt.fn[t]["size"] > 2.5 * ref.fn[r]["size"]:
             return False
-        if method != "string" and not compatible(t, r):
+        if method not in ("string", "record") and not compatible(t, r):
             return False
         match[t] = (r, method, conf, ev)
         matched_ref[r] = t
         return True
+
+    # 0. records/names.tsv: functions already identified in the target by hand (authored, each with its method and
+    # evidence) anchor the matching when the reference has exactly one function of that name; propagation then
+    # starts from them as well
+    ref_by_name = collections.defaultdict(list)
+    for va, f in ref.fn.items():
+        ref_by_name[f["name"]].append(va)
+    for rec in read_tsv(ROOT / "records" / "names.tsv"):
+        if rec["build"] != tgt_id or rec["kind"] != "function" or rec["method"] == "unnamed":
+            continue
+        t, cands = int(rec["va"], 16), ref_by_name.get(rec["name"], [])
+        if t in tgt.fn and len(cands) == 1:
+            accept(t, cands[0], "record", 1.0, f"records/names.tsv ({rec['method']})")
 
     # 1. unique strings
     votes = collections.defaultdict(lambda: collections.defaultdict(list))  # tgt -> ref -> [strings]

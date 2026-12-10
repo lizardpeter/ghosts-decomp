@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Compile the reconstruction into one x64 Windows DLL, hybrid-linked against the original exe.
 
-    python3 tools/build_recon.py                 # -> build/recon.dll, build/recon.symbols.tsv, build/hybrid.tsv
+    python3 tools/build_recon.py                 # -> build/recon.dll, build/recon.symbols.tsv (symbol, source, original va), build/hybrid.tsv
     python3 tools/build_recon.py --build <id>    # the same against another build -> build/<id>/
     python3 tools/build_recon.py --build <id> --enhanced   # the enhanced build -> build/<id>/enhanced/
 
@@ -190,7 +190,9 @@ def main():
         defined |= {p[2] for p in nm(obj, "--defined-only", "--extern-only") if len(p) == 3}
     undefined = sorted({p[-1] for o in objs + env_objs for p in nm(o, "--undefined-only")} - defined)
 
-    table = symbols.table(build)
+    table = dict(symbols.table(build))
+    if not reference:
+        table.update(symbols.foreign_names(build, set(undefined) | set(exports)))
     orig = {k: (va, kind == "function") for k, (va, kind) in table.items() if not k.startswith("iw6s@")}
     statics = {k: va for k, (va, kind) in table.items() if k.startswith("iw6s@")}
     # Only functions that exist in the original are exported (and tested). Anything else defined in src/
@@ -314,7 +316,10 @@ def main():
         *(["/force:multiple", f"/map:{BUILD / 'recon.map'}"] if enhanced else []),
         *[f"/export:{e}" for e in exports],  # x64: no leading underscore on C names
         *objs, *env_objs, BUILD / "hybrid.obj", *import_libs, quiet_duplicates=enhanced)
-    (BUILD / "recon.symbols.tsv").write_text("symbol\tsource\n" + "\n".join(rows) + "\n")
+    # the original address each export was resolved to: the build's own record of its resolution, which includes
+    # names only a foreign reference identifies (symbols.foreign_names), so tests read addresses from here
+    rows = [f"{r}\t{orig[r.split(chr(9))[0]][0]:09X}" if r.split("\t")[0] in orig else f"{r}\t" for r in rows]
+    (BUILD / "recon.symbols.tsv").write_text("symbol\tsource\tva\n" + "\n".join(rows) + "\n")
     unresolved = sum(1 for h in hybrid if "\tunresolved" in h)
     if unresolved and reference:
         print(f"note: {unresolved} symbol(s) not in {build} (trap; build/hybrid.tsv):",

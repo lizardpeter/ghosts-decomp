@@ -105,6 +105,10 @@ def read_tsv(path):
 def main():
     only = sys.argv[sys.argv.index("-k") + 1] if "-k" in sys.argv else None
     mapsyms = {name: va for name, (va, kind) in symbols.table(BUILD).items()}
+    linked = read_tsv(OUT / "recon.symbols.tsv")
+    exported = [r["symbol"] for r in linked]
+    # the build's own resolution of each export (it can name functions only a foreign reference identifies)
+    mapsyms.update({r["symbol"]: int(r["va"], 16) for r in linked if r.get("va")})
     recon = Image(OUT / "recon.dll")
     m = Machine(Image(original_exe(BUILD)), recon)
 
@@ -120,7 +124,6 @@ def main():
             if case.get("build", BUILD) == BUILD:
                 explicit[case["symbol"]] = case
 
-    exported = [r["symbol"] for r in read_tsv(OUT / "recon.symbols.tsv")]
     results, failed = [], 0
     for sym in sorted(exported, key=lambda s: mapsyms.get(s, 0)):
         if only and only not in sym:
