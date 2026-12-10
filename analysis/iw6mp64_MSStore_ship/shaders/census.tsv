@@ -1,0 +1,437 @@
+kind	item	stage	shaders
+stage	ds_5_0	ds_5_0	1323
+stage	hs_5_0	hs_5_0	430
+stage	ps_5_0	ps_5_0	5033
+stage	vs_5_0	vs_5_0	2517
+largest	constant buffer float4s	ds_5_0	49
+largest	constant buffer float4s	hs_5_0	3072
+largest	constant buffer float4s	ps_5_0	48
+largest	constant buffer float4s	vs_5_0	512
+largest	temps	ds_5_0	21
+largest	temps	hs_5_0	18
+largest	temps	ps_5_0	26
+largest	temps	vs_5_0	9
+declaration	dcl_constantbuffer cb#[n].xyzw, dynamicIndexed	hs_5_0	429
+declaration	dcl_constantbuffer cb#[n].xyzw, dynamicIndexed	ps_5_0	133
+declaration	dcl_constantbuffer cb#[n].xyzw, dynamicIndexed	vs_5_0	109
+declaration	dcl_constantbuffer cb#[n].xyzw, immediateIndexed	ds_5_0	1323
+declaration	dcl_constantbuffer cb#[n].xyzw, immediateIndexed	hs_5_0	430
+declaration	dcl_constantbuffer cb#[n].xyzw, immediateIndexed	ps_5_0	5031
+declaration	dcl_constantbuffer cb#[n].xyzw, immediateIndexed	vs_5_0	2515
+declaration	dcl_globalFlags refactoringAllowed	ds_5_0	1323
+declaration	dcl_globalFlags refactoringAllowed	hs_5_0	430
+declaration	dcl_globalFlags refactoringAllowed	ps_5_0	4548
+declaration	dcl_globalFlags refactoringAllowed	vs_5_0	2517
+declaration	dcl_globalFlags refactoringAllowed | forceEarlyDepthStencil	ps_5_0	485
+declaration	dcl_hs_max_tessfactor l(..)	hs_5_0	430
+declaration	dcl_immediateConstantBuffer { { 1, 0, 0, 0 }, { 0, 1, 0, 0 }, { 0, 0, 1, 0 }, { 0, 0, 0, 1 } }	ps_5_0	132
+declaration	dcl_indexableTemp x#[#], 4	hs_5_0	430
+declaration	dcl_input v#.w	vs_5_0	343
+declaration	dcl_input v#.x	vs_5_0	1458
+declaration	dcl_input v#.xy	vs_5_0	2230
+declaration	dcl_input v#.xyw	vs_5_0	18
+declaration	dcl_input v#.xyz	vs_5_0	2503
+declaration	dcl_input v#.xyzw	vs_5_0	2468
+declaration	dcl_input v#.zw	vs_5_0	145
+declaration	dcl_input v#[#].x	hs_5_0	1
+declaration	dcl_input v#[#].xy	hs_5_0	1
+declaration	dcl_input v#[#].xyzw	hs_5_0	1
+declaration	dcl_input vDomain.xy	ds_5_0	1323
+declaration	dcl_input vOutputControlPointID	hs_5_0	1
+declaration	dcl_input vPrim	hs_5_0	1
+declaration	dcl_input vicp[16][0].xyz	ds_5_0	8
+declaration	dcl_input vicp[16][1].xy	ds_5_0	8
+declaration	dcl_input vicp[16][1].z	ds_5_0	4
+declaration	dcl_input vicp[16][2].x	ds_5_0	2
+declaration	dcl_input vicp[16][2].xyz	ds_5_0	4
+declaration	dcl_input vicp[3][0].xyz	hs_5_0	429
+declaration	dcl_input vicp[3][0].xyzw	ds_5_0	1315
+declaration	dcl_input vicp[3][10].x	ds_5_0	6
+declaration	dcl_input vicp[3][10].xy	ds_5_0	13
+declaration	dcl_input vicp[3][10].xyz	ds_5_0	16
+declaration	dcl_input vicp[3][10].xyzw	ds_5_0	75
+declaration	dcl_input vicp[3][10].xyzw	hs_5_0	8
+declaration	dcl_input vicp[3][11].x	ds_5_0	15
+declaration	dcl_input vicp[3][11].xy	ds_5_0	8
+declaration	dcl_input vicp[3][11].xyz	ds_5_0	14
+declaration	dcl_input vicp[3][11].xyzw	ds_5_0	29
+declaration	dcl_input vicp[3][11].xyzw	hs_5_0	2
+declaration	dcl_input vicp[3][12].x	ds_5_0	7
+declaration	dcl_input vicp[3][12].xyzw	ds_5_0	7
+declaration	dcl_input vicp[3][13].x	ds_5_0	4
+declaration	dcl_input vicp[3][1].w	ds_5_0	2
+declaration	dcl_input vicp[3][1].w	hs_5_0	350
+declaration	dcl_input vicp[3][1].x	ds_5_0	1177
+declaration	dcl_input vicp[3][1].x	hs_5_0	388
+declaration	dcl_input vicp[3][1].xy	ds_5_0	69
+declaration	dcl_input vicp[3][1].xyzw	ds_5_0	69
+declaration	dcl_input vicp[3][1].y	ds_5_0	224
+declaration	dcl_input vicp[3][1].y	hs_5_0	46
+declaration	dcl_input vicp[3][1].z	ds_5_0	1106
+declaration	dcl_input vicp[3][1].z	hs_5_0	20
+declaration	dcl_input vicp[3][1].zw	ds_5_0	48
+declaration	dcl_input vicp[3][2].xy	ds_5_0	555
+declaration	dcl_input vicp[3][2].xy	hs_5_0	38
+declaration	dcl_input vicp[3][2].xyz	ds_5_0	95
+declaration	dcl_input vicp[3][2].xyz	hs_5_0	19
+declaration	dcl_input vicp[3][2].xyzw	ds_5_0	643
+declaration	dcl_input vicp[3][2].xyzw	hs_5_0	117
+declaration	dcl_input vicp[3][2].zw	ds_5_0	190
+declaration	dcl_input vicp[3][2].zw	hs_5_0	18
+declaration	dcl_input vicp[3][3].w	ds_5_0	110
+declaration	dcl_input vicp[3][3].x	ds_5_0	817
+declaration	dcl_input vicp[3][3].x	hs_5_0	8
+declaration	dcl_input vicp[3][3].xy	ds_5_0	86
+declaration	dcl_input vicp[3][3].xyz	ds_5_0	112
+declaration	dcl_input vicp[3][3].xyz	hs_5_0	8
+declaration	dcl_input vicp[3][3].xyzw	ds_5_0	153
+declaration	dcl_input vicp[3][3].xyzw	hs_5_0	37
+declaration	dcl_input vicp[3][3].y	ds_5_0	776
+declaration	dcl_input vicp[3][3].z	ds_5_0	571
+declaration	dcl_input vicp[3][3].zw	ds_5_0	125
+declaration	dcl_input vicp[3][4].x	ds_5_0	79
+declaration	dcl_input vicp[3][4].x	hs_5_0	8
+declaration	dcl_input vicp[3][4].xy	ds_5_0	103
+declaration	dcl_input vicp[3][4].xy	hs_5_0	24
+declaration	dcl_input vicp[3][4].xyzw	ds_5_0	969
+declaration	dcl_input vicp[3][4].xyzw	hs_5_0	173
+declaration	dcl_input vicp[3][4].zw	ds_5_0	29
+declaration	dcl_input vicp[3][5].x	ds_5_0	104
+declaration	dcl_input vicp[3][5].x	hs_5_0	11
+declaration	dcl_input vicp[3][5].xy	ds_5_0	293
+declaration	dcl_input vicp[3][5].xy	hs_5_0	27
+declaration	dcl_input vicp[3][5].xyzw	ds_5_0	408
+declaration	dcl_input vicp[3][5].xyzw	hs_5_0	206
+declaration	dcl_input vicp[3][5].zw	ds_5_0	20
+declaration	dcl_input vicp[3][6].x	ds_5_0	206
+declaration	dcl_input vicp[3][6].xy	ds_5_0	125
+declaration	dcl_input vicp[3][6].xyz	ds_5_0	26
+declaration	dcl_input vicp[3][6].xyzw	ds_5_0	481
+declaration	dcl_input vicp[3][6].xyzw	hs_5_0	271
+declaration	dcl_input vicp[3][6].y	ds_5_0	4
+declaration	dcl_input vicp[3][6].zw	ds_5_0	33
+declaration	dcl_input vicp[3][7].x	ds_5_0	53
+declaration	dcl_input vicp[3][7].xy	ds_5_0	163
+declaration	dcl_input vicp[3][7].xyz	ds_5_0	94
+declaration	dcl_input vicp[3][7].xyzw	ds_5_0	605
+declaration	dcl_input vicp[3][7].xyzw	hs_5_0	178
+declaration	dcl_input vicp[3][7].yz	ds_5_0	4
+declaration	dcl_input vicp[3][7].zw	ds_5_0	8
+declaration	dcl_input vicp[3][8].x	ds_5_0	51
+declaration	dcl_input vicp[3][8].xy	ds_5_0	106
+declaration	dcl_input vicp[3][8].xyz	ds_5_0	102
+declaration	dcl_input vicp[3][8].xyzw	ds_5_0	444
+declaration	dcl_input vicp[3][8].xyzw	hs_5_0	78
+declaration	dcl_input vicp[3][9].x	ds_5_0	41
+declaration	dcl_input vicp[3][9].xy	ds_5_0	118
+declaration	dcl_input vicp[3][9].xyz	ds_5_0	49
+declaration	dcl_input vicp[3][9].xyzw	ds_5_0	143
+declaration	dcl_input vicp[3][9].xyzw	hs_5_0	24
+declaration	dcl_input vpc[10].xy	ds_5_0	42
+declaration	dcl_input vpc[10].xyzw	ds_5_0	227
+declaration	dcl_input vpc[11].xy	ds_5_0	42
+declaration	dcl_input vpc[11].xyzw	ds_5_0	227
+declaration	dcl_input vpc[12].xy	ds_5_0	102
+declaration	dcl_input vpc[12].xyzw	ds_5_0	25
+declaration	dcl_input vpc[13].xy	ds_5_0	102
+declaration	dcl_input vpc[13].xyzw	ds_5_0	25
+declaration	dcl_input vpc[14].xy	ds_5_0	102
+declaration	dcl_input vpc[14].xyzw	ds_5_0	25
+declaration	dcl_input vpc[4].xyz	ds_5_0	1315
+declaration	dcl_input vpc[5].xyz	ds_5_0	1315
+declaration	dcl_input vpc[6].xy	ds_5_0	86
+declaration	dcl_input vpc[6].xyzw	ds_5_0	214
+declaration	dcl_input vpc[7].xy	ds_5_0	86
+declaration	dcl_input vpc[7].xyzw	ds_5_0	214
+declaration	dcl_input vpc[8].xy	ds_5_0	86
+declaration	dcl_input vpc[8].xyzw	ds_5_0	214
+declaration	dcl_input vpc[9].xy	ds_5_0	42
+declaration	dcl_input vpc[9].xyzw	ds_5_0	227
+declaration	dcl_input_control_point_count 16	ds_5_0	8
+declaration	dcl_input_control_point_count 16	hs_5_0	1
+declaration	dcl_input_control_point_count 3	ds_5_0	1315
+declaration	dcl_input_control_point_count 3	hs_5_0	429
+declaration	dcl_input_ps linear centroid v#.w	ps_5_0	2
+declaration	dcl_input_ps linear centroid v#.x	ps_5_0	1740
+declaration	dcl_input_ps linear centroid v#.xy	ps_5_0	2277
+declaration	dcl_input_ps linear centroid v#.xyw	ps_5_0	14
+declaration	dcl_input_ps linear centroid v#.xyz	ps_5_0	4979
+declaration	dcl_input_ps linear centroid v#.xyzw	ps_5_0	5002
+declaration	dcl_input_ps linear centroid v#.yz	ps_5_0	525
+declaration	dcl_input_ps linear centroid v#.yzw	ps_5_0	769
+declaration	dcl_input_ps linear centroid v#.z	ps_5_0	1
+declaration	dcl_input_ps linear centroid v#.zw	ps_5_0	857
+declaration	dcl_input_ps linear v#.xy	ps_5_0	12
+declaration	dcl_input_ps linear v#.xyw	ps_5_0	4
+declaration	dcl_input_ps linear v#.xyz	ps_5_0	13
+declaration	dcl_input_ps linear v#.xyzw	ps_5_0	10
+declaration	dcl_input_ps_siv linear noperspective centroid v#.w, position	ps_5_0	17
+declaration	dcl_input_ps_siv linear noperspective v#.w, position	ps_5_0	1
+declaration	dcl_input_sgv v#.x, instance_id	vs_5_0	851
+declaration	dcl_output o#.w	vs_5_0	495
+declaration	dcl_output o#.x	ds_5_0	35
+declaration	dcl_output o#.x	hs_5_0	1
+declaration	dcl_output o#.x	vs_5_0	807
+declaration	dcl_output o#.xy	ds_5_0	649
+declaration	dcl_output o#.xy	hs_5_0	90
+declaration	dcl_output o#.xy	vs_5_0	1405
+declaration	dcl_output o#.xyz	ds_5_0	1013
+declaration	dcl_output o#.xyz	hs_5_0	429
+declaration	dcl_output o#.xyz	vs_5_0	1441
+declaration	dcl_output o#.xyzw	ds_5_0	1183
+declaration	dcl_output o#.xyzw	hs_5_0	148
+declaration	dcl_output o#.xyzw	ps_5_0	5033
+declaration	dcl_output o#.xyzw	vs_5_0	2358
+declaration	dcl_output o#.y	vs_5_0	645
+declaration	dcl_output o#.yz	ds_5_0	18
+declaration	dcl_output o#.yz	vs_5_0	77
+declaration	dcl_output o#.yzw	ds_5_0	17
+declaration	dcl_output o#.yzw	vs_5_0	21
+declaration	dcl_output o#.z	vs_5_0	603
+declaration	dcl_output o#.zw	ds_5_0	188
+declaration	dcl_output o#.zw	vs_5_0	401
+declaration	dcl_output oMask	ps_5_0	320
+declaration	dcl_output_control_point_count 16	hs_5_0	1
+declaration	dcl_output_control_point_count 3	hs_5_0	429
+declaration	dcl_output_siv o#.x, finalQuadUInsideTessFactor	hs_5_0	1
+declaration	dcl_output_siv o#.x, finalQuadUeq0EdgeTessFactor	hs_5_0	1
+declaration	dcl_output_siv o#.x, finalQuadUeq1EdgeTessFactor	hs_5_0	1
+declaration	dcl_output_siv o#.x, finalQuadVInsideTessFactor	hs_5_0	1
+declaration	dcl_output_siv o#.x, finalQuadVeq0EdgeTessFactor	hs_5_0	1
+declaration	dcl_output_siv o#.x, finalQuadVeq1EdgeTessFactor	hs_5_0	1
+declaration	dcl_output_siv o#.x, finalTriInsideTessFactor	hs_5_0	429
+declaration	dcl_output_siv o#.x, finalTriUeq0EdgeTessFactor	hs_5_0	429
+declaration	dcl_output_siv o#.x, finalTriVeq0EdgeTessFactor	hs_5_0	429
+declaration	dcl_output_siv o#.x, finalTriWeq0EdgeTessFactor	hs_5_0	429
+declaration	dcl_output_siv o#.xyzw, position	ds_5_0	1323
+declaration	dcl_output_siv o#.xyzw, position	vs_5_0	1755
+declaration	dcl_resource_raw t#	hs_5_0	1
+declaration	dcl_resource_texture2d (float,float,float,float) t#	ds_5_0	1315
+declaration	dcl_resource_texture2d (float,float,float,float) t#	ps_5_0	5032
+declaration	dcl_resource_texture2d (float,float,float,float) t#	vs_5_0	1374
+declaration	dcl_resource_texture2darray (float,float,float,float) t#	ps_5_0	2
+declaration	dcl_resource_texture3d (float,float,float,float) t#	ps_5_0	873
+declaration	dcl_resource_texturecube (float,float,float,float) t#	ps_5_0	3373
+declaration	dcl_sampler s#, mode_comparison	ps_5_0	2327
+declaration	dcl_sampler s#, mode_default	ds_5_0	1315
+declaration	dcl_sampler s#, mode_default	ps_5_0	5032
+declaration	dcl_sampler s#, mode_default	vs_5_0	1374
+declaration	dcl_temps 1	ps_5_0	8
+declaration	dcl_temps 1	vs_5_0	5
+declaration	dcl_temps 10	ds_5_0	138
+declaration	dcl_temps 10	ps_5_0	544
+declaration	dcl_temps 11	ps_5_0	528
+declaration	dcl_temps 12	ds_5_0	74
+declaration	dcl_temps 12	ps_5_0	506
+declaration	dcl_temps 13	ds_5_0	80
+declaration	dcl_temps 13	ps_5_0	276
+declaration	dcl_temps 14	ds_5_0	177
+declaration	dcl_temps 14	ps_5_0	269
+declaration	dcl_temps 15	ds_5_0	54
+declaration	dcl_temps 15	ps_5_0	151
+declaration	dcl_temps 16	ds_5_0	10
+declaration	dcl_temps 16	hs_5_0	27
+declaration	dcl_temps 16	ps_5_0	98
+declaration	dcl_temps 17	ds_5_0	548
+declaration	dcl_temps 17	hs_5_0	16
+declaration	dcl_temps 17	ps_5_0	23
+declaration	dcl_temps 18	ds_5_0	84
+declaration	dcl_temps 18	hs_5_0	386
+declaration	dcl_temps 18	ps_5_0	13
+declaration	dcl_temps 19	ps_5_0	16
+declaration	dcl_temps 2	ps_5_0	16
+declaration	dcl_temps 2	vs_5_0	757
+declaration	dcl_temps 20	ds_5_0	8
+declaration	dcl_temps 20	ps_5_0	12
+declaration	dcl_temps 21	ds_5_0	4
+declaration	dcl_temps 21	ps_5_0	24
+declaration	dcl_temps 22	ps_5_0	27
+declaration	dcl_temps 23	ps_5_0	5
+declaration	dcl_temps 24	ps_5_0	1
+declaration	dcl_temps 25	ps_5_0	5
+declaration	dcl_temps 26	ps_5_0	2
+declaration	dcl_temps 3	hs_5_0	1
+declaration	dcl_temps 3	ps_5_0	56
+declaration	dcl_temps 3	vs_5_0	411
+declaration	dcl_temps 4	ps_5_0	336
+declaration	dcl_temps 4	vs_5_0	1159
+declaration	dcl_temps 5	ps_5_0	372
+declaration	dcl_temps 5	vs_5_0	80
+declaration	dcl_temps 6	ds_5_0	2
+declaration	dcl_temps 6	hs_5_0	1
+declaration	dcl_temps 6	ps_5_0	237
+declaration	dcl_temps 6	vs_5_0	66
+declaration	dcl_temps 7	ds_5_0	67
+declaration	dcl_temps 7	ps_5_0	501
+declaration	dcl_temps 7	vs_5_0	21
+declaration	dcl_temps 8	ds_5_0	29
+declaration	dcl_temps 8	ps_5_0	527
+declaration	dcl_temps 8	vs_5_0	12
+declaration	dcl_temps 9	ds_5_0	48
+declaration	dcl_temps 9	ps_5_0	479
+declaration	dcl_temps 9	vs_5_0	6
+declaration	dcl_tessellator_domain domain_quad	ds_5_0	8
+declaration	dcl_tessellator_domain domain_quad	hs_5_0	1
+declaration	dcl_tessellator_domain domain_tri	ds_5_0	1315
+declaration	dcl_tessellator_domain domain_tri	hs_5_0	429
+declaration	dcl_tessellator_output_primitive output_triangle_cw	hs_5_0	430
+declaration	dcl_tessellator_partitioning partitioning_integer	hs_5_0	430
+instruction	add	ds_5_0	1323
+instruction	add	hs_5_0	429
+instruction	add	ps_5_0	5012
+instruction	add	vs_5_0	2511
+instruction	add_sat	hs_5_0	429
+instruction	add_sat	ps_5_0	1040
+instruction	add_sat	vs_5_0	6
+instruction	and	ds_5_0	1317
+instruction	and	hs_5_0	430
+instruction	and	ps_5_0	1601
+instruction	bfi	ps_5_0	320
+instruction	bfi	vs_5_0	547
+instruction	breakc_nz	ps_5_0	133
+instruction	breakc_z	ps_5_0	42
+instruction	deriv_rtx_coarse	ps_5_0	1358
+instruction	deriv_rty_coarse	ps_5_0	1358
+instruction	discard_nz	ps_5_0	494
+instruction	discard_z	ps_5_0	320
+instruction	div	ds_5_0	1321
+instruction	div	hs_5_0	429
+instruction	div	ps_5_0	4560
+instruction	div	vs_5_0	2427
+instruction	div_sat	ps_5_0	2426
+instruction	dp2	hs_5_0	155
+instruction	dp2	ps_5_0	3909
+instruction	dp3	ds_5_0	1321
+instruction	dp3	hs_5_0	429
+instruction	dp3	ps_5_0	4986
+instruction	dp3	vs_5_0	2492
+instruction	dp3_sat	ds_5_0	1315
+instruction	dp3_sat	ps_5_0	4913
+instruction	dp3_sat	vs_5_0	1303
+instruction	dp4	ds_5_0	1323
+instruction	dp4	hs_5_0	429
+instruction	dp4	ps_5_0	2331
+instruction	dp4	vs_5_0	2515
+instruction	else	hs_5_0	429
+instruction	else	ps_5_0	132
+instruction	else	vs_5_0	1
+instruction	endif	hs_5_0	429
+instruction	endif	ps_5_0	2177
+instruction	endif	vs_5_0	1
+instruction	endloop	ps_5_0	175
+instruction	eq	ds_5_0	69
+instruction	eq	hs_5_0	16
+instruction	eq	ps_5_0	525
+instruction	eq	vs_5_0	117
+instruction	exp	ds_5_0	354
+instruction	exp	ps_5_0	4737
+instruction	exp	vs_5_0	496
+instruction	f16tof32	ds_5_0	873
+instruction	f32tof16	vs_5_0	517
+instruction	frc	ps_5_0	3
+instruction	ftoi	vs_5_0	18
+instruction	ftou	hs_5_0	429
+instruction	ftou	vs_5_0	646
+instruction	ge	hs_5_0	429
+instruction	ge	ps_5_0	4345
+instruction	ge	vs_5_0	2134
+instruction	hs_control_point_phase	hs_5_0	1
+instruction	hs_decls	hs_5_0	430
+instruction	hs_fork_phase	hs_5_0	430
+instruction	iadd	hs_5_0	430
+instruction	iadd	ps_5_0	471
+instruction	iadd	vs_5_0	1814
+instruction	ieq	hs_5_0	1
+instruction	ieq	vs_5_0	1
+instruction	if_nz	hs_5_0	429
+instruction	if_nz	ps_5_0	2177
+instruction	if_nz	vs_5_0	1
+instruction	if_z	hs_5_0	429
+instruction	ilt	ps_5_0	42
+instruction	imad	vs_5_0	646
+instruction	imul	hs_5_0	429
+instruction	imul	ps_5_0	1
+instruction	ishl	hs_5_0	430
+instruction	ishl	vs_5_0	496
+instruction	itof	ps_5_0	132
+instruction	itof	vs_5_0	1814
+instruction	ld_raw	hs_5_0	1
+instruction	lod	ps_5_0	42
+instruction	log	ds_5_0	1315
+instruction	log	ps_5_0	4737
+instruction	log	vs_5_0	2134
+instruction	loop	ps_5_0	175
+instruction	lt	ds_5_0	1315
+instruction	lt	hs_5_0	429
+instruction	lt	ps_5_0	372
+instruction	lt	vs_5_0	1824
+instruction	mad	ds_5_0	1323
+instruction	mad	hs_5_0	430
+instruction	mad	ps_5_0	5024
+instruction	mad	vs_5_0	2497
+instruction	mad_sat	ds_5_0	8
+instruction	mad_sat	ps_5_0	3992
+instruction	mad_sat	vs_5_0	61
+instruction	max	ds_5_0	1315
+instruction	max	hs_5_0	429
+instruction	max	ps_5_0	4455
+instruction	max	vs_5_0	1421
+instruction	max_sat	ds_5_0	346
+instruction	max_sat	vs_5_0	441
+instruction	min	ds_5_0	1315
+instruction	min	hs_5_0	429
+instruction	min	ps_5_0	3254
+instruction	mov	ds_5_0	1323
+instruction	mov	hs_5_0	430
+instruction	mov	ps_5_0	5004
+instruction	mov	vs_5_0	2517
+instruction	mov_sat	ds_5_0	1315
+instruction	mov_sat	ps_5_0	2090
+instruction	mov_sat	vs_5_0	839
+instruction	movc	ds_5_0	1028
+instruction	movc	hs_5_0	430
+instruction	movc	ps_5_0	4447
+instruction	movc	vs_5_0	2143
+instruction	mul	ds_5_0	1323
+instruction	mul	hs_5_0	429
+instruction	mul	ps_5_0	5031
+instruction	mul	vs_5_0	2497
+instruction	mul_sat	ds_5_0	8
+instruction	mul_sat	hs_5_0	413
+instruction	mul_sat	ps_5_0	3329
+instruction	mul_sat	vs_5_0	698
+instruction	ne	hs_5_0	429
+instruction	ne	ps_5_0	2709
+instruction	ne	vs_5_0	1
+instruction	not	hs_5_0	429
+instruction	or	hs_5_0	429
+instruction	or	vs_5_0	405
+instruction	ret	ds_5_0	1323
+instruction	ret	hs_5_0	430
+instruction	ret	ps_5_0	5033
+instruction	ret	vs_5_0	2517
+instruction	round_ne	vs_5_0	18
+instruction	round_ni	hs_5_0	429
+instruction	rsq	ds_5_0	1321
+instruction	rsq	hs_5_0	429
+instruction	rsq	ps_5_0	4957
+instruction	rsq	vs_5_0	2471
+instruction	sample	ps_5_0	5032
+instruction	sample_c_lz	ps_5_0	2327
+instruction	sample_l	ds_5_0	1315
+instruction	sample_l	ps_5_0	3417
+instruction	sample_l	vs_5_0	1374
+instruction	sincos	ps_5_0	7
+instruction	sincos	vs_5_0	167
+instruction	sqrt	ds_5_0	1321
+instruction	sqrt	hs_5_0	429
+instruction	sqrt	ps_5_0	4851
+instruction	sqrt	vs_5_0	1385
+instruction	ubfe	ds_5_0	1179
+instruction	ubfe	hs_5_0	403
+instruction	uge	hs_5_0	429
+instruction	ult	hs_5_0	429
+instruction	ushr	ds_5_0	1047
+instruction	ushr	hs_5_0	1
+instruction	utof	ds_5_0	1179
+instruction	utof	hs_5_0	430

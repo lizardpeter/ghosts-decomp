@@ -165,6 +165,10 @@ def main():
                 continue
             if rel.parts[0] == "offline" and not offline:
                 continue
+            # The native Vulkan device (docs/vulkan.md): nothing calls it until switch-over, so it is not linked
+            # into the game DLL yet; tests/vulkan builds it, for this machine and for the game's target.
+            if rel.parts[0] == "gfx_vk":
+                continue
             obj = BUILD / "obj" / "enhanced" / rel.with_suffix(".obj")
             obj.parent.mkdir(parents=True, exist_ok=True)
             run("clang++", "-std=c++17", f"-I{ROOT / 'enhanced' / 'include'}", *CFLAGS, "-c", src, "-o", obj)

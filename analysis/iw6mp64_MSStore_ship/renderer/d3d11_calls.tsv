@@ -1,0 +1,569 @@
+function	name	offset	interface	slot	method	argc	typed_by	arity_fits	object
+140186520	FUN_140186520	2047	device	5	CreateTexture2D	3	global		
+140186520	FUN_140186520	2130	context	14	Map	5	global	yes	
+140186520	FUN_140186520	2416	context	15	Unmap	2	global	yes	
+140186520	FUN_140186520	2510	context	47	CopyResource	2	global	yes	
+1401A99E0	FUN_1401a99e0	833	context	14	Map	5	global	yes	
+1401A99E0	FUN_1401a99e0	2793	context	15	Unmap	2	global	yes	
+1401AAB70	FUN_1401aab70	649	device	23	CreateSamplerState	2	global		
+1401AAD20	FUN_1401aad20	273	swapchain	12	GetDesc	1	global		
+1401AC380	FUN_1401ac380	343	device	8	CreateUnorderedAccessView	3	global		
+1401AC3F0	FUN_1401ac3f0	345	device	7	CreateShaderResourceView	3	global		
+1401AC4D0	FUN_1401ac4d0	335	device	8	CreateUnorderedAccessView	3	global		
+1401AC540	FUN_1401ac540	335	device	7	CreateShaderResourceView	3	global		
+1401ACAD0	FUN_1401acad0	1420	context	58	ExecuteCommandList	2	global	yes	
+1401ACAD0	FUN_1401acad0	1544	context	111	Flush		global		
+1401B0F00	FUN_1401b0f00	486	context	14	Map	5	global	yes	
+1401B0F00	FUN_1401b0f00	8258	context	15	Unmap	2	global	yes	
+140343DA0	FUN_140343da0	998	unknown	0	QueryInterface	1			
+140343DA0	FUN_140343da0	1962	unknown	0	QueryInterface	1			
+140343DA0	FUN_140343da0	2070	unknown	1	AddRef	0			
+140343DA0	FUN_140343da0	2317	unknown	1	AddRef	0			
+140343DA0	FUN_140343da0	2900	unknown	0	QueryInterface	1			
+140514C10	FUN_140514c10	842	device	5	CreateTexture2D	3	global		
+140514C10	FUN_140514c10	924	context	14	Map	5	global	yes	
+140514C10	FUN_140514c10	3224	context	15	Unmap	2	global	yes	
+140514C10	FUN_140514c10	3295	context	47	CopyResource	2	global	yes	
+140514F40	FUN_140514f40	1096	device	5	CreateTexture2D	3	global		
+140514F40	FUN_140514f40	1267	context	14	Map	5	global	yes	
+140514F40	FUN_140514f40	2125	context	15	Unmap	2	global	yes	
+140514F40	FUN_140514f40	2193	context	47	CopyResource	2	global	yes	
+1406006B0	FUN_1406006b0	554	unknown	2	Release				DAT_14a0bf0c0
+140600CB0	FUN_140600cb0	708	unknown	2	Release				DAT_14a0bf0c0
+140601620	FUN_140601620	414	device	3	CreateBuffer	3	global		
+140601750	FUN_140601750	471	device	3	CreateBuffer	3	global		
+140601810	FUN_140601810	339	device	3	CreateBuffer	3	global		
+140601890	FUN_140601890	406	device	3	CreateBuffer	3	global		
+140601890	FUN_140601890	620	context	14	Map	5	global	yes	
+140601890	FUN_140601890	808	unknown	10	slot10	1			
+140601890	FUN_140601890	869	unknown	2	Release	0			
+140601970	FUN_140601970	458	device	3	CreateBuffer	3	global		
+140601A00	FUN_140601a00	394	device	3	CreateBuffer	3	global		
+140601A00	FUN_140601a00	594	context	14	Map	5	global	yes	
+140601AD0	FUN_140601ad0	457	device	3	CreateBuffer	3	global		
+140601B60	FUN_140601b60	136	device	3	CreateBuffer	3	global		
+140601BC0	FUN_140601bc0	691	device	3	CreateBuffer	3	global		
+140601BC0	FUN_140601bc0	1367	device	3	CreateBuffer	3	global		
+140601D70	FUN_140601d70	315	device	3	CreateBuffer	3	global		
+140601E00	FUN_140601e00	5711	context	15	Unmap	2	global	yes	
+140601E00	FUN_140601e00	5782	context	15	Unmap	2	global	yes	
+140601E00	FUN_140601e00	5853	context	15	Unmap	2	global	yes	
+140601E00	FUN_140601e00	5924	context	15	Unmap	2	global	yes	
+140602360	FUN_140602360	187	unknown	2	Release				DAT_14a107b50
+140602360	FUN_140602360	368	unknown	2	Release				
+140602360	FUN_140602360	595	unknown	2	Release				
+140602360	FUN_140602360	822	unknown	2	Release				
+140602360	FUN_140602360	1057	unknown	2	Release				
+140602360	FUN_140602360	1319	unknown	2	Release				DAT_14a2c7508
+140602360	FUN_140602360	1446	unknown	2	Release				DAT_14a2c7528
+140602360	FUN_140602360	1573	unknown	2	Release				DAT_14a2c7520
+140602360	FUN_140602360	1721	unknown	2	Release				DAT_14a2c7518
+1406024D0	FUN_1406024d0	124	unknown	2	Release				
+1406024D0	FUN_1406024d0	283	unknown	2	Release				
+1406024D0	FUN_1406024d0	448	unknown	2	Release				
+1406024D0	FUN_1406024d0	619	unknown	2	Release				
+140602550	FUN_140602550	175	unknown	2	Release	0			
+140602550	FUN_140602550	361	unknown	2	Release	0			
+140602550	FUN_140602550	547	unknown	2	Release	0			
+140602550	FUN_140602550	733	unknown	2	Release	0			
+140602600	FUN_140602600	246	unknown	2	Release	0			
+140602620	FUN_140602620	98	unknown	10	slot10	1			
+140602640	FUN_140602640	556	device	3	CreateBuffer	3	global		
+140602760	FUN_140602760	206	context	14	Map	5	arg<-14063CD30	yes	
+1406027B0	FUN_1406027b0	206	context	14	Map	5	arg<-14063CD30	yes	
+140602800	FUN_140602800	115	unknown	10	slot10	1			
+140602800	FUN_140602800	175	unknown	2	Release	0			
+140602840	FUN_140602840	246	context	15	Unmap	2	arg<-14063D050	yes	
+140602850	FUN_140602850	246	context	15	Unmap	2	arg<-14063D050	yes	
+1406033C0	FUN_1406033c0	324	context	14	Map	5	global	yes	
+1406033C0	FUN_1406033c0	500	context	15	Unmap	2	global	yes	
+140603980	FUN_140603980	559	context	14	Map	5	global	yes	
+140603980	FUN_140603980	769	context	14	Map	5	global	yes	
+140603980	FUN_140603980	979	context	14	Map	5	global	yes	
+140603980	FUN_140603980	1239	context	14	Map	5	global	yes	
+1406047C0	FUN_1406047c0	418	context	15	Unmap	2	global	yes	
+1406047C0	FUN_1406047c0	545	context	15	Unmap	1	local<-global	no	
+1406047C0	FUN_1406047c0	652	context	15	Unmap	1	local<-global	no	
+1406047C0	FUN_1406047c0	774	context	15	Unmap	1	global	no	
+1406047C0	FUN_1406047c0	1033	context	47	CopyResource	2	global	yes	
+1406047C0	FUN_1406047c0	1134	context	47	CopyResource	2	global	yes	
+1406047C0	FUN_1406047c0	1235	context	47	CopyResource	2	global	yes	
+1406047C0	FUN_1406047c0	1387	context	47	CopyResource	2	global	yes	
+1406050B0	FUN_1406050b0	229	context	114	FinishCommandList	2	slots	yes	
+140613550	FUN_140613550	1498	unknown	8	slot8	3			
+140613550	FUN_140613550	1743	unknown	8	slot8	3			
+140613550	FUN_140613550	2014	unknown	8	slot8	3			
+1406137E0	FUN_1406137e0	2435	context	18	IASetVertexBuffers	5	slots	yes	
+1406175F0	FUN_1406175f0	1020	unknown	19	slot19	2			
+1406175F0	FUN_1406175f0	1552	context	8	PSSetShaderResources	3	slots	yes	
+1406175F0	FUN_1406175f0	1636	context	14	Map	5	slots	yes	
+1406175F0	FUN_1406175f0	1757	context	14	Map	5	slots	yes	
+1406175F0	FUN_1406175f0	4689	context	15	Unmap	2	slots	yes	
+1406175F0	FUN_1406175f0	4748	context	15	Unmap	2	slots	yes	
+1406175F0	FUN_1406175f0	4807	context	20	DrawIndexedInstanced	5	slots	yes	
+1406178B0	FUN_1406178b0	1210	unknown	19	slot19	2			
+1406178B0	FUN_1406178b0	1505	context	14	Map	5	slots	yes	
+1406178B0	FUN_1406178b0	14105	context	15	Unmap	2	slots	yes	
+1406178B0	FUN_1406178b0	14164	context	20	DrawIndexedInstanced	5	slots	yes	
+140617D10	FUN_140617d10	1007	unknown	19	slot19	2			
+140617D10	FUN_140617d10	1272	context	14	Map	5	slots	yes	
+140617D10	FUN_140617d10	1393	context	14	Map	5	slots	yes	
+140617D10	FUN_140617d10	4366	context	15	Unmap	2	slots	yes	
+140617D10	FUN_140617d10	4425	context	15	Unmap	2	slots	yes	
+140617D10	FUN_140617d10	4484	context	20	DrawIndexedInstanced	5	slots	yes	
+140617F40	FUN_140617f40	1441	unknown	8	slot8	3			
+140617F40	FUN_140617f40	1706	unknown	8	slot8	3			
+140617F40	FUN_140617f40	1985	unknown	8	slot8	3			
+140617F40	FUN_140617f40	2185	unknown	7	slot7	3			
+1406185F0	FUN_1406185f0	1250	unknown	8	slot8	3			
+1406185F0	FUN_1406185f0	1451	context	7	VSSetConstantBuffers	3	slots	yes	
+1406185F0	FUN_1406185f0	1513	context	62	HSSetConstantBuffers	3	slots	yes	
+1406185F0	FUN_1406185f0	1576	context	66	DSSetConstantBuffers	3	slots	yes	
+140618870	FUN_140618870	1250	unknown	8	slot8	3			
+140618870	FUN_140618870	1451	context	7	VSSetConstantBuffers	3	slots	yes	
+140618870	FUN_140618870	1513	context	62	HSSetConstantBuffers	3	slots	yes	
+140618870	FUN_140618870	1576	context	66	DSSetConstantBuffers	3	slots	yes	
+140618AF0	FUN_140618af0	1250	unknown	8	slot8	3			
+140618AF0	FUN_140618af0	1451	context	7	VSSetConstantBuffers	3	slots	yes	
+140618AF0	FUN_140618af0	1513	context	62	HSSetConstantBuffers	3	slots	yes	
+140618AF0	FUN_140618af0	1576	context	66	DSSetConstantBuffers	3	slots	yes	
+140618D70	FUN_140618d70	1589	unknown	8	slot8	3			
+140618D70	FUN_140618d70	1841	context	8	PSSetShaderResources	3	slots	yes	
+140618D70	FUN_140618d70	2127	context	8	PSSetShaderResources	3	slots	yes	
+140618D70	FUN_140618d70	2363	context	7	VSSetConstantBuffers	3	slots	yes	
+140618D70	FUN_140618d70	2422	context	62	HSSetConstantBuffers	3	slots	yes	
+140618D70	FUN_140618d70	2482	context	66	DSSetConstantBuffers	3	slots	yes	
+140619690	FUN_140619690	758	context	19	IASetIndexBuffer	3	slots	yes	
+140619690	FUN_140619690	1162	context	7	VSSetConstantBuffers	3	slots	yes	
+140619690	FUN_140619690	1573	context	7	VSSetConstantBuffers	3	slots	yes	
+140619690	FUN_140619690	2082	context	19	IASetIndexBuffer	3	slots	yes	
+140619690	FUN_140619690	2909	unknown	8	slot8	3			
+140619690	FUN_140619690	3064	context	7	VSSetConstantBuffers	3	slots	yes	
+140619690	FUN_140619690	3478	context	7	VSSetConstantBuffers	3	slots	yes	
+140619690	FUN_140619690	4115	context	19	IASetIndexBuffer	3	slots	yes	
+140619690	FUN_140619690	4519	context	7	VSSetConstantBuffers	3	slots	yes	
+140619690	FUN_140619690	4930	context	7	VSSetConstantBuffers	3	slots	yes	
+140619AC0	FUN_140619ac0	1457	unknown	8	slot8	3			
+140619AC0	FUN_140619ac0	1642	unknown	7	slot7	3			
+140619AC0	FUN_140619ac0	2678	unknown	7	slot7	3			
+140619AC0	FUN_140619ac0	3980	unknown	8	slot8	3			
+140619AC0	FUN_140619ac0	4173	unknown	7	slot7	3			
+140619AC0	FUN_140619ac0	5693	unknown	8	slot8	3			
+140619AC0	FUN_140619ac0	5894	unknown	7	slot7	3			
+14061A050	FUN_14061a050	1085	context	7	VSSetConstantBuffers	3	slots	yes	
+14061A050	FUN_14061a050	1176	context	62	HSSetConstantBuffers	3	slots	yes	
+14061A050	FUN_14061a050	1268	context	66	DSSetConstantBuffers	3	slots	yes	
+14061A320	FUN_14061a320	604	context	19	IASetIndexBuffer	3	slots	yes	
+14061A320	FUN_14061a320	1144	context	18	IASetVertexBuffers	5	slots	yes	
+14061A320	FUN_14061a320	1696	context	8	PSSetShaderResources	3	slots	yes	
+14061A320	FUN_14061a320	1967	context	8	PSSetShaderResources	3	slots	yes	
+14061A320	FUN_14061a320	2246	context	8	PSSetShaderResources	3	slots	yes	
+14061A320	FUN_14061a320	2448	context	7	VSSetConstantBuffers	3	slots	yes	
+14061A320	FUN_14061a320	2811	context	18	IASetVertexBuffers	5	slots	yes	
+14061A5D0	FUN_14061a5d0	634	unknown	19	slot19	2			
+14061A5D0	FUN_14061a5d0	1336	context	8	PSSetShaderResources	3	slots	yes	
+14061A5D0	FUN_14061a5d0	1544	context	18	IASetVertexBuffers	5	slots	yes	
+14061A5D0	FUN_14061a5d0	1727	unknown	7	slot7	3			
+14061A5D0	FUN_14061a5d0	2124	context	18	IASetVertexBuffers	5	slots	yes	
+14061B810	FUN_14061b810	1039	context	18	IASetVertexBuffers	5	slots	yes	
+14061C2B0	FUN_14061c2b0	2271	unknown	8	slot8	2			
+14061C2B0	FUN_14061c2b0	5248	unknown	7	slot7	3			
+14061C2B0	FUN_14061c2b0	5319	unknown	14	slot14	5			
+14061C2B0	FUN_14061c2b0	5987	unknown	15	slot15	0			
+14061C750	FUN_14061c750	4711	unknown	7	slot7	3			
+14061C750	FUN_14061c750	4784	unknown	14	slot14	5			
+14061C750	FUN_14061c750	5452	unknown	15	slot15	0			
+14061CB60	FUN_14061cb60	4340	unknown	7	slot7	3			
+14061CB60	FUN_14061cb60	4411	unknown	14	slot14	5			
+14061CB60	FUN_14061cb60	5078	unknown	15	slot15	0			
+14061CE90	FUN_14061ce90	4871	unknown	7	slot7	3			
+14061CE90	FUN_14061ce90	4944	unknown	14	slot14	5			
+14061CE90	FUN_14061ce90	5623	unknown	15	slot15	0			
+14061D2B0	FUN_14061d2b0	2867	context	8	PSSetShaderResources	2	slots	no	
+14061D2B0	FUN_14061d2b0	6959	context	7	VSSetConstantBuffers	3	slots	yes	
+14061D2B0	FUN_14061d2b0	7138	context	62	HSSetConstantBuffers	3	slots	yes	
+14061D2B0	FUN_14061d2b0	7211	context	66	DSSetConstantBuffers	3	slots	yes	
+14061D2B0	FUN_14061d2b0	7298	context	14	Map	5	slots	yes	
+14061D2B0	FUN_14061d2b0	8044	context	15	Unmap	2	slots	yes	
+14061D820	FUN_14061d820	6341	context	7	VSSetConstantBuffers	3	slots	yes	
+14061D820	FUN_14061d820	6518	context	62	HSSetConstantBuffers	3	slots	yes	
+14061D820	FUN_14061d820	6589	context	66	DSSetConstantBuffers	3	slots	yes	
+14061D820	FUN_14061d820	6674	context	14	Map	5	slots	yes	
+14061D820	FUN_14061d820	7418	context	15	Unmap	2	slots	yes	
+14061DCE0	FUN_14061dce0	5846	context	7	VSSetConstantBuffers	3	slots	yes	
+14061DCE0	FUN_14061dce0	6029	context	62	HSSetConstantBuffers	3	slots	yes	
+14061DCE0	FUN_14061dce0	6102	context	66	DSSetConstantBuffers	3	slots	yes	
+14061DCE0	FUN_14061dce0	6189	context	14	Map	5	slots	yes	
+14061DCE0	FUN_14061dce0	6935	context	15	Unmap	2	slots	yes	
+14061E0D0	FUN_14061e0d0	6509	context	7	VSSetConstantBuffers	3	slots	yes	
+14061E0D0	FUN_14061e0d0	6686	context	62	HSSetConstantBuffers	3	slots	yes	
+14061E0D0	FUN_14061e0d0	6757	context	66	DSSetConstantBuffers	3	slots	yes	
+14061E0D0	FUN_14061e0d0	6842	context	14	Map	5	slots	yes	
+14061E0D0	FUN_14061e0d0	7597	context	15	Unmap	2	slots	yes	
+1406203E0	FUN_1406203e0	4143	unknown	7	slot7	3			
+1406203E0	FUN_1406203e0	4215	unknown	14	slot14	5			
+1406203E0	FUN_1406203e0	5125	unknown	15	slot15	0			
+1406207A0	FUN_1406207a0	2218	context	8	PSSetShaderResources	3	slots	yes	
+1406207A0	FUN_1406207a0	5128	context	7	VSSetConstantBuffers	3	slots	yes	
+1406207A0	FUN_1406207a0	5200	context	14	Map	5	slots	yes	
+1406207A0	FUN_1406207a0	5881	context	15	Unmap	0	slots	no	
+140621E70	FUN_140621e70	4095	unknown	7	slot7	3			
+140621E70	FUN_140621e70	4167	unknown	14	slot14	5			
+140621E70	FUN_140621e70	5143	unknown	15	slot15	0			
+140622250	FUN_140622250	3741	unknown	7	slot7	3			
+140622250	FUN_140622250	3812	unknown	14	slot14	5			
+140622250	FUN_140622250	4787	unknown	15	slot15	0			
+140622650	FUN_140622650	228	unknown	19	slot19	2			
+140622650	FUN_140622650	1264	unknown	18	slot18	5			
+14062AB70	FUN_14062ab70	246	context	46	CopySubresourceRegion	8	global	yes	
+14062AC10	FUN_14062ac10	656	device	4	CreateTexture1D	3	global		
+14062AC10	FUN_14062ac10	778	device	7	CreateShaderResourceView	3	global		
+14062ACD0	FUN_14062acd0	1104	device	5	CreateTexture2D	3	global		
+14062ACD0	FUN_14062acd0	1728	device	7	CreateShaderResourceView	3	global		
+14062AE30	FUN_14062ae30	912	device	6	CreateTexture3D	3	global		
+14062AE30	FUN_14062ae30	1103	device	7	CreateShaderResourceView	3	global		
+14062AF40	FUN_14062af40	805	device	5	CreateTexture2D	3	global		
+14062AF40	FUN_14062af40	927	device	7	CreateShaderResourceView	3	global		
+14062B020	FUN_14062b020	818	device	5	CreateTexture2D	3	global		
+14062B020	FUN_14062b020	973	device	7	CreateShaderResourceView	3	global		
+14062B110	FUN_14062b110	2001	device	5	CreateTexture2D	3	global		
+14062B110	FUN_14062b110	2898	device	6	CreateTexture3D	3	global		
+14062B110	FUN_14062b110	3118	device	7	CreateShaderResourceView	3	global		
+14062B310	FUN_14062b310	335	device	9	CreateRenderTargetView	3	global		
+14062B360	FUN_14062b360	318	device	10	CreateDepthStencilView	3	global		
+14062B470	FUN_14062b470	388	unknown	2	Release	0			
+14062B470	FUN_14062b470	470	unknown	2	Release	0			
+14062B470	FUN_14062b470	552	unknown	2	Release	0			
+14062B500	FUN_14062b500	340	unknown	2	Release	0			
+14062B500	FUN_14062b500	422	unknown	2	Release	0			
+14062B500	FUN_14062b500	504	unknown	2	Release	0			
+14062B580	FUN_14062b580	2932	context	48	UpdateSubresource	6	global	yes	
+14062B840	FUN_14062b840	295	unknown	10	slot10	1			
+14062B840	FUN_14062b840	563	unknown	10	slot10	1			
+14062B840	FUN_14062b840	1046	unknown	8	slot8	1			
+14062B840	FUN_14062b840	1235	device	7	CreateShaderResourceView	3	global		
+14062BA80	FUN_14062ba80	4409	device	5	CreateTexture2D	3	global		
+14062BA80	FUN_14062ba80	5464	device	6	CreateTexture3D	3	global		
+14062BA80	FUN_14062ba80	5748	device	7	CreateShaderResourceView	3	global		
+14062BED0	FUN_14062bed0	1873	unknown	10	slot10	1			
+14062CE00	FUN_14062ce00	4088	unknown	7	slot7	0			DAT_14a346a08
+14062CE00	FUN_14062ce00	4157	context	29	GetData	4	global	yes	
+14062CE00	FUN_14062ce00	4257	context	28	End	1	global	yes	
+14062DFF0	FUN_14062dff0	358	unknown	7	slot7	0			DAT_14a346a08
+14062DFF0	FUN_14062dff0	423	context	29	GetData	4	global	yes	
+14062EEF0	FUN_14062eef0	2856	unknown	7	slot7	2			DAT_14a37d640
+14062EEF0	FUN_14062eef0	3338	unknown	7	slot7	2			
+14062EEF0	FUN_14062eef0	3585	unknown	7	slot7	1			
+14062EEF0	FUN_14062eef0	3747	unknown	2	Release				DAT_14a37d650
+14062EEF0	FUN_14062eef0	3869	unknown	2	Release				DAT_14a37d648
+14062EEF0	FUN_14062eef0	4147	unknown	2	Release				
+14062EEF0	FUN_14062eef0	4250	unknown	7	slot7	2			
+14062EEF0	FUN_14062eef0	4412	unknown	2	Release				
+14062EEF0	FUN_14062eef0	4487	unknown	7	slot7				DAT_14a37d640
+14062F420	FUN_14062f420	1067	unknown	8	slot8	1			DAT_14a37d648
+14062F420	FUN_14062f420	1331	device	30	CheckMultisampleQualityLevels	3	global		
+14062F420	FUN_14062f420	1835	unknown	10	slot10	3			DAT_14a37d640
+14062F420	FUN_14062f420	1930	unknown	8	slot8	2			DAT_14a37d640
+14062F420	FUN_14062f420	2427	unknown	8	slot8	1			DAT_14a37d648
+14062F700	FUN_14062f700	1324	device	24	CreateQuery	2	global		
+14062F700	FUN_14062f700	1532	device	24	CreateQuery	2	global		
+14062F700	FUN_14062f700	1915	device	24	CreateQuery	2	global		
+14062F930	FUN_14062f930	3122	swapchain	10	SetFullscreenState	2	global		
+14062FC90	FUN_14062fc90	653	unknown	7	slot7	1			DAT_14a37d650
+14062FC90	FUN_14062fc90	1067	unknown	8	slot8	4			DAT_14a37d650
+14062FC90	FUN_14062fc90	1452	unknown	8	slot8	4			DAT_14a37d650
+140630360	FUN_140630360	620	unknown	10	slot10	1			
+140630360	FUN_140630360	1590	unknown	1	AddRef				
+140630A70	FUN_140630a70	2785	device	20	CreateBlendState	2	global		
+140630CA0	FUN_140630ca0	163	device	0	QueryInterface	2	global		
+140630CA0	FUN_140630ca0	236	unknown	7	slot7	1			
+140630CA0	FUN_140630ca0	297	unknown	8	slot8	1			
+140630CA0	FUN_140630ca0	364	unknown	2	Release				
+140630CA0	FUN_140630ca0	403	unknown	2	Release				
+140630D20	FUN_140630d20	214	device	0	QueryInterface	2	global		
+140630D20	FUN_140630d20	287	unknown	7	slot7	1			
+140630D20	FUN_140630d20	348	unknown	8	slot8	1			
+140630D20	FUN_140630d20	415	unknown	2	Release				
+140630D20	FUN_140630d20	454	unknown	2	Release				
+1406310F0	FUN_1406310f0	1080	device	22	CreateRasterizerState	2	global		
+1406312D0	FUN_1406312d0	791	unknown	10	slot10	1			
+1406312D0	FUN_1406312d0	977	unknown	1	AddRef	0			
+140631850	FUN_140631850	4558	unknown	7	slot7	2			
+140631850	FUN_140631850	4731	unknown	7	slot7	1			
+140631850	FUN_140631850	4896	unknown	2	Release				
+140631850	FUN_140631850	5191	unknown	2	Release				
+140631850	FUN_140631850	5388	unknown	2	Release				
+140631850	FUN_140631850	5478	unknown	7	slot7	2			
+140631A80	FUN_140631a80	1341	unknown	10	slot10	6			DAT_14a37d640
+140631A80	FUN_140631a80	1707	unknown	8	slot8	2			DAT_14a37d640
+140631DA0	FUN_140631da0	471	unknown	11	slot11	2			
+140631DA0	FUN_140631da0	591	unknown	10	slot10				
+140631DA0	FUN_140631da0	651	unknown	2	Release				
+140631DA0	FUN_140631da0	726	unknown	2	Release				
+140631DA0	FUN_140631da0	1574	unknown	2	Release				DAT_14a37d668
+140631DA0	FUN_140631da0	1683	unknown	2	Release				DAT_14a37d670
+140631DA0	FUN_140631da0	2094	unknown	2	Release				
+140631DA0	FUN_140631da0	3262	unknown	2	Release				DAT_14a385318
+140631DA0	FUN_140631da0	3433	unknown	2	Release				
+140631DA0	FUN_140631da0	3755	unknown	2	Release				DAT_14a346a98
+140631DA0	FUN_140631da0	3944	unknown	2	Release				
+1406322A0	FUN_1406322a0	2027	context	110	ClearState		global		
+1406322A0	FUN_1406322a0	2074	context	111	Flush		global		
+1406322A0	FUN_1406322a0	2121	context	2	Release		global		
+1406322A0	FUN_1406322a0	2474	device	2	Release		global		
+1406322A0	FUN_1406322a0	2609	unknown	2	Release				DAT_14a37d650
+1406322A0	FUN_1406322a0	2744	unknown	2	Release				DAT_14a37d648
+1406322A0	FUN_1406322a0	2879	unknown	2	Release				DAT_14a37d640
+140632700	FUN_140632700	431	unknown	2	Release				
+140632700	FUN_140632700	790	unknown	2	Release				
+140632AD0	FUN_140632ad0	536	unknown	2	Release				DAT_14a0bf0c0
+14063AC20	FUN_14063ac20	155	device	18	CreateComputeShader	4	global		
+14063AD10	FUN_14063ad10	231	device	17	CreateDomainShader	4	global		
+14063AD70	FUN_14063ad70	231	device	16	CreateHullShader	4	global		
+14063ADD0	FUN_14063add0	291	device	15	CreatePixelShader	4	global		
+14063AE60	FUN_14063ae60	291	device	12	CreateVertexShader	4	global		
+14063B660	FUN_14063b660	118	unknown	2	Release				
+14063B690	FUN_14063b690	118	unknown	2	Release				
+14063B6C0	FUN_14063b6c0	118	unknown	2	Release				
+14063B6F0	FUN_14063b6f0	118	unknown	2	Release				
+14063B720	FUN_14063b720	118	unknown	2	Release				
+14063B750	FUN_14063b750	118	unknown	2	Release				
+14063B870	FUN_14063b870	118	unknown	2	Release				
+14063B8A0	FUN_14063b8a0	118	unknown	2	Release				
+14063B8D0	FUN_14063b8d0	219	unknown	2	Release				
+14063B920	FUN_14063b920	219	unknown	2	Release				
+14063B970	FUN_14063b970	118	unknown	2	Release				
+14063B9A0	FUN_14063b9a0	118	unknown	2	Release				
+14063BA50	FUN_14063ba50	158	device	18	CreateComputeShader	4	global		
+14063BAA0	FUN_14063baa0	234	device	17	CreateDomainShader	4	global		
+14063BB10	FUN_14063bb10	234	device	16	CreateHullShader	4	global		
+14063BB80	FUN_14063bb80	294	device	15	CreatePixelShader	4	global		
+14063BC10	FUN_14063bc10	294	device	12	CreateVertexShader	4	global		
+14063DCB0	FUN_14063dcb0	719	context	14	Map	5	global	yes	
+14063DCB0	FUN_14063dcb0	2315	context	15	Unmap	2	global	yes	
+14063DCB0	FUN_14063dcb0	2406	context	47	CopyResource	2	global	yes	
+14063E390	FUN_14063e390	3694	context	48	UpdateSubresource	6	global	yes	
+14064C860	FUN_14064c860	1963	device	27	CreateDeferredContext	2	global		
+14064C860	FUN_14064c860	2234	device	27	CreateDeferredContext	2	global		
+14064D450	FUN_14064d450	283	unknown	2	Release				
+14064D450	FUN_14064d450	441	unknown	2	Release				
+14064D450	FUN_14064d450	609	unknown	2	Release				
+14064D450	FUN_14064d450	782	unknown	2	Release				
+14064D450	FUN_14064d450	955	unknown	2	Release				
+14064D450	FUN_14064d450	1128	unknown	2	Release				
+14064D450	FUN_14064d450	1304	unknown	2	Release				
+14064D450	FUN_14064d450	1638	unknown	2	Release				
+14064D450	FUN_14064d450	1922	unknown	2	Release				
+14064D450	FUN_14064d450	2166	unknown	2	Release				DAT_14a386f78
+14064D450	FUN_14064d450	2347	unknown	2	Release				DAT_14a386fd8
+14064D450	FUN_14064d450	2591	unknown	2	Release				
+14064D450	FUN_14064d450	3005	unknown	2	Release				
+14064D450	FUN_14064d450	3184	unknown	2	Release				
+14064D450	FUN_14064d450	3615	unknown	2	Release				
+14064E3A0	FUN_14064e3a0	760	device	5	CreateTexture2D	3	global		
+14064E3A0	FUN_14064e3a0	981	device	10	CreateDepthStencilView	3	global		
+14064E3A0	FUN_14064e3a0	1240	device	7	CreateShaderResourceView	3	global		
+14064E3A0	FUN_14064e3a0	1325	unknown	2	Release				
+14064F360	FUN_14064f360	381	unknown	7	slot7	1			
+14064F360	FUN_14064f360	593	device	7	CreateShaderResourceView	3	global		
+14064F360	FUN_14064f360	680	unknown	2	Release				
+14064F420	FUN_14064f420	497	swapchain	9	GetBuffer	3	global		
+14064F420	FUN_14064f420	582	device	9	CreateRenderTargetView	3	global		
+14064F420	FUN_14064f420	663	unknown	8	slot8	1			
+14064F420	FUN_14064f420	1178	device	9	CreateRenderTargetView	3	global		
+14064F420	FUN_14064f420	2193	unknown	2	Release				
+14064F420	FUN_14064f420	2320	unknown	7	slot7	1			DAT_14b07f700
+14064F420	FUN_14064f420	2442	unknown	8	slot8	1			DAT_14b07f658
+14064F720	FUN_14064f720	879	unknown	1	AddRef				DAT_14a3852c8
+14064F720	FUN_14064f720	1191	unknown	1	AddRef				DAT_14a3852d8
+14064F850	FUN_14064f850	1120	unknown	1	AddRef				DAT_14b07f700
+14064F850	FUN_14064f850	1197	unknown	1	AddRef				DAT_14b07f700
+1406502B0	FUN_1406502b0	1126	device	5	CreateTexture2D	3	global		
+1406502B0	FUN_1406502b0	1348	device	10	CreateDepthStencilView	3	global		
+1406502B0	FUN_1406502b0	1472	unknown	2	Release				
+1406502B0	FUN_1406502b0	2347	unknown	1	AddRef				
+1406502B0	FUN_1406502b0	2605	unknown	1	AddRef				
+140650700	FUN_140650700	819	unknown	7	slot7	1			
+140650700	FUN_140650700	915	device	9	CreateRenderTargetView	3	global		
+140650700	FUN_140650700	1080	device	7	CreateShaderResourceView	3	global		
+140650700	FUN_140650700	1167	unknown	2	Release				
+140650810	FUN_140650810	526	device	10	CreateDepthStencilView	3	global		
+1406509D0	FUN_1406509d0	5604	unknown	1	AddRef				DAT_14a3852c8
+140651310	FUN_140651310	1476	unknown	1	AddRef				
+140651310	FUN_140651310	1583	unknown	1	AddRef				
+1406513F0	FUN_1406513f0	296	unknown	2	Release				
+1406513F0	FUN_1406513f0	416	unknown	2	Release				
+1406513F0	FUN_1406513f0	533	unknown	2	Release				
+1406513F0	FUN_1406513f0	904	unknown	2	Release				DAT_14a3852d0
+1406513F0	FUN_1406513f0	1050	unknown	2	Release				DAT_14a3852e0
+14065BE70	FUN_14065be70	180	unknown	7	slot7	0			DAT_14a385318
+14065BE70	FUN_14065be70	245	context	29	GetData	4	global	yes	
+14065BED0	FUN_14065bed0	1436	device	21	CreateDepthStencilState	2	global		
+14065C000	FUN_14065c000	1574	unknown	33	slot33	2			
+14065C2D0	FUN_14065c2d0	359	context	60	HSSetShader	3	slots	yes	
+14065C2D0	FUN_14065c2d0	668	unknown	64	slot64	1			
+14065C2D0	FUN_14065c2d0	761	unknown	64	slot64	3			
+14065C360	FUN_14065c360	579	unknown	19	slot19	2			
+14065CCE0	FUN_14065cce0	229	unknown	9	slot9	3			
+14065CD30	FUN_14065cd30	480	context	7	VSSetConstantBuffers	3	slots	yes	
+14065CD30	FUN_14065cd30	567	context	16	PSSetConstantBuffers	3	slots	yes	
+14065CD30	FUN_14065cd30	864	context	62	HSSetConstantBuffers	3	slots	yes	
+14065CD30	FUN_14065cd30	952	context	66	DSSetConstantBuffers	3	slots	yes	
+14065D160	FUN_14065d160	117	context	11	VSSetShader	3	slots	yes	
+14065D300	FUN_14065d300	967	context	9	PSSetShader	3	slots	yes	
+14065D300	FUN_14065d300	1356	context	60	HSSetShader	3	slots	yes	
+14065D300	FUN_14065d300	1540	context	64	DSSetShader	3	slots	yes	
+14065D300	FUN_14065d300	2439	context	59	HSSetShaderResources	3	slots	yes	
+14065D300	FUN_14065d300	2819	context	7	VSSetConstantBuffers	3	slots	yes	
+14065D300	FUN_14065d300	3020	context	62	HSSetConstantBuffers	3	slots	yes	
+14065D300	FUN_14065d300	3222	context	66	DSSetConstantBuffers	3	slots	yes	
+14065D300	FUN_14065d300	3424	context	16	PSSetConstantBuffers	3	slots	yes	
+14065D5A0	FUN_14065d5a0	1093	context	14	Map	5	slots	yes	
+14065D5A0	FUN_14065d5a0	1268	context	15	Unmap	2	slots	yes	
+14065D6A0	FUN_14065d6a0	760	context	7	VSSetConstantBuffers	3	slots	yes	
+14065D6A0	FUN_14065d6a0	845	context	16	PSSetConstantBuffers	3	slots	yes	
+14065D6A0	FUN_14065d6a0	1173	context	62	HSSetConstantBuffers	3	slots	yes	
+14065D6A0	FUN_14065d6a0	1261	context	66	DSSetConstantBuffers	3	slots	yes	
+14065D6A0	FUN_14065d6a0	2032	context	14	Map	5	slots	yes	
+14065D6A0	FUN_14065d6a0	2204	context	15	Unmap	2	slots	yes	
+14065D870	FUN_14065d870	731	context	7	VSSetConstantBuffers	3	slots	yes	
+14065D870	FUN_14065d870	816	context	16	PSSetConstantBuffers	3	slots	yes	
+14065D870	FUN_14065d870	1144	context	62	HSSetConstantBuffers	3	slots	yes	
+14065D870	FUN_14065d870	1232	context	66	DSSetConstantBuffers	3	slots	yes	
+14065D870	FUN_14065d870	1867	context	14	Map	5	slots	yes	
+14065D870	FUN_14065d870	2038	context	15	Unmap	2	slots	yes	
+14065DA20	FUN_14065da20	1093	context	14	Map	5	slots	yes	
+14065DA20	FUN_14065da20	1268	context	15	Unmap	2	slots	yes	
+14065DB20	FUN_14065db20	1093	context	14	Map	5	slots	yes	
+14065DB20	FUN_14065db20	1268	context	15	Unmap	2	slots	yes	
+14065DC20	FUN_14065dc20	275	context	17	IASetInputLayout	1	slots	yes	
+14065DC20	FUN_14065dc20	435	context	11	VSSetShader	3	slots	yes	
+14065DC20	FUN_14065dc20	786	context	17	IASetInputLayout	1	slots	yes	
+14065DC20	FUN_14065dc20	1291	context	11	VSSetShader	3	slots	yes	
+14065FDD0	FUN_14065fdd0	502	context	16	PSSetConstantBuffers	3	slots	yes	
+14065FE60	FUN_14065fe60	608	unknown	2	Release				
+14065FE60	FUN_14065fe60	958	device	23	CreateSamplerState	2	global		
+14065FE60	FUN_14065fe60	2004	device	23	CreateSamplerState	2	global		
+1406600C0	FUN_1406600c0	1183	context	44	RSSetViewports	2	slots	yes	
+140660A30	FUN_140660a30	977	context	18	IASetVertexBuffers	5	slots	yes	
+140660EE0	FUN_140660ee0	228	context	63	DSSetShaderResources	3	slots	yes	
+140660F20	FUN_140660f20	288	context	89	OMGetRenderTargets	3	slots	yes	
+140660F20	FUN_140660f20	421	context	50	ClearRenderTargetView	2	slots	yes	
+140660F20	FUN_140660f20	498	context	89	OMGetRenderTargets		slots		
+140660F20	FUN_140660f20	602	context	50	ClearRenderTargetView	2	slots	yes	
+140660F20	FUN_140660f20	735	context	53	ClearDepthStencilView	4	slots	yes	
+140660F20	FUN_140660f20	858	unknown	2	Release	0			
+140660F20	FUN_140660f20	946	unknown	2	Release				
+140661470	FUN_140661470	1157	context	19	IASetIndexBuffer	3	slots	yes	
+140661470	FUN_140661470	1898	context	18	IASetVertexBuffers	5	slots	yes	
+1406616D0	FUN_1406616d0	541	context	12	DrawIndexed	3	slots	yes	
+140661720	FUN_140661720	394	context	20	DrawIndexedInstanced	5	slots	yes	
+140661780	FUN_140661780	2537	context	44	RSSetViewports	2	slots	yes	
+140661780	FUN_140661780	2935	context	45	RSSetScissorRects	2	slots	yes	
+140661B00	FUN_140661b00	890	context	26	VSSetSamplers		slots		
+140661B00	FUN_140661b00	1584	context	65	DSSetSamplers		slots		
+140661B00	FUN_140661b00	2279	context	10	PSSetSamplers		slots		
+140661B00	FUN_140661b00	3119	context	25	VSSetShaderResources	3	slots	yes	
+140661B00	FUN_140661b00	3998	context	63	DSSetShaderResources	3	slots	yes	
+140661B00	FUN_140661b00	4879	context	8	PSSetShaderResources	3	slots	yes	
+140662700	FUN_140662700	357	context	45	RSSetScissorRects	2	slots	yes	
+140662780	FUN_140662780	357	context	45	RSSetScissorRects	2	slots	yes	
+140662940	FUN_140662940	497	context	45	RSSetScissorRects	2	slots	yes	
+140662A00	FUN_140662a00	83	context	43	RSSetState	1	slots	yes	
+140662A00	FUN_140662a00	177	context	35	OMSetBlendState	3	slots	yes	
+140662A00	FUN_140662a00	333	context	36	OMSetDepthStencilState	2	slots	yes	
+140662CD0	FUN_140662cd0	225	unknown	19	slot19	2			
+140662CD0	FUN_140662cd0	1263	unknown	18	slot18	5			
+140662ED0	FUN_140662ed0	348	unknown	24	slot24				
+140663020	FUN_140663020	1953	unknown	33	slot33	2			
+140663210	FUN_140663210	2079	unknown	33	slot33	3			
+140663410	FUN_140663410	611	context	43	RSSetState	1	slots	yes	
+140663410	FUN_140663410	1318	context	36	OMSetDepthStencilState	2	slots	yes	
+140663410	FUN_140663410	1705	context	35	OMSetBlendState	3	slots	yes	
+140663BE0	FUN_140663be0	1112	context	44	RSSetViewports	2	slots	yes	
+140663D90	FUN_140663d90	162	context	19	IASetIndexBuffer	3	slots	yes	
+140663D90	FUN_140663d90	1106	context	18	IASetVertexBuffers	5	slots	yes	
+140663F00	FUN_140663f00	325	context	25	VSSetShaderResources	3	slots	yes	
+140663F00	FUN_140663f00	644	context	63	DSSetShaderResources	3	slots	yes	
+140663F00	FUN_140663f00	948	context	8	PSSetShaderResources	3	slots	yes	
+140664940	FUN_140664940	992	context	11	VSSetShader	3	slots	yes	
+140664940	FUN_140664940	1039	context	60	HSSetShader	3	slots	yes	
+140664940	FUN_140664940	1087	context	64	DSSetShader	3	slots	yes	
+140664940	FUN_140664940	1135	context	9	PSSetShader	3	slots	yes	
+140664940	FUN_140664940	1850	context	26	VSSetSamplers	3	slots	yes	
+140664940	FUN_140664940	2576	context	65	DSSetSamplers	3	slots	yes	
+140664940	FUN_140664940	3303	context	10	PSSetSamplers	3	slots	yes	
+140664940	FUN_140664940	4278	context	7	VSSetConstantBuffers	3	slots	yes	
+140664940	FUN_140664940	4504	context	7	VSSetConstantBuffers	3	slots	yes	
+140665180	FUN_140665180	680	device	11	CreateInputLayout	3	global		
+14066ABE0	FUN_14066abe0	11848	context	14	Map	5	global	yes	
+14066ABE0	FUN_14066abe0	12208	context	15	Unmap	2	global	yes	
+14066ABE0	FUN_14066abe0	12271	unknown	7	slot7	1			
+14066ABE0	FUN_14066abe0	12421	context	46	CopySubresourceRegion	8	global	yes	
+14066ABE0	FUN_14066abe0	12557	unknown	2	Release				
+14066ABE0	FUN_14066abe0	12596	context	54	GenerateMips	1	global	yes	
+140670450	FUN_140670450	1841	unknown	89	slot89	3			DAT_14bad0460
+140670450	FUN_140670450	1973	context	50	ClearRenderTargetView	2	slots	yes	
+140670450	FUN_140670450	2097	context	53	ClearDepthStencilView	4	slots	yes	
+140670450	FUN_140670450	2270	unknown	2	Release	0			
+140670450	FUN_140670450	2377	unknown	2	Release				
+140670450	FUN_140670450	2974	unknown	19	slot19	2			DAT_14bad0460
+140670A10	FUN_140670a10	830	context	14	Map	5	global	yes	
+140670A10	FUN_140670a10	2567	context	15	Unmap	2	global	yes	
+140670A10	FUN_140670a10	3555	context	46	CopySubresourceRegion	8	slots	yes	
+140675C50	FUN_140675c50	591	unknown	11	slot11	2			
+140675C50	FUN_140675c50	1405	device	39	GetDeviceRemovedReason		global		
+140675C50	FUN_140675c50	2990	unknown	7	slot7	0			DAT_14a385398
+140675C50	FUN_140675c50	3055	context	29	GetData	4	global	yes	
+140675C50	FUN_140675c50	3147	context	28	End	1	global	yes	
+1406790E0	FUN_1406790e0	48	context	28	End	1	global	yes	
+140679260	FUN_140679260	190	unknown	7	slot7	1			
+140679260	FUN_140679260	382	unknown	8	slot8	1			
+140679260	FUN_140679260	571	context	57	ResolveSubresource	5	global	yes	
+140679260	FUN_140679260	663	unknown	2	Release				
+14067B450	FUN_14067b450	215	unknown	7	slot7	1			
+14067B450	FUN_14067b450	268	unknown	8	slot8	1			
+14067B450	FUN_14067b450	318	context	57	ResolveSubresource	5	slots	yes	
+14067B450	FUN_14067b450	398	unknown	2	Release				
+14067B4D0	FUN_14067b4d0	3912	context	47	CopyResource	2	global	yes	
+14067B4D0	FUN_14067b4d0	4131	context	47	CopyResource	2	global	yes	
+14067D210	FUN_14067d210	651	unknown	7	slot7	0			
+14067D210	FUN_14067d210	702	context	29	GetData	4	global	yes	
+14067D210	FUN_14067d210	794	context	28	End	1	global	yes	
+14067D8B0	FUN_14067d8b0	406	context	58	ExecuteCommandList	2	global	yes	
+14067D8B0	FUN_14067d8b0	551	context	111	Flush		global		
+14067D8B0	FUN_14067d8b0	598	unknown	2	Release				
+14067D9A0	FUN_14067d9a0	462	context	89	OMGetRenderTargets	3	slots	yes	
+14067D9A0	FUN_14067d9a0	607	context	50	ClearRenderTargetView	2	slots	yes	
+14067D9A0	FUN_14067d9a0	787	context	53	ClearDepthStencilView	4	slots	yes	
+14067D9A0	FUN_14067d9a0	965	unknown	2	Release	0			
+14067D9A0	FUN_14067d9a0	1112	unknown	2	Release				
+14068BC80	FUN_14068bc80	415	device	24	CreateQuery	2	global		
+14068BE20	FUN_14068be20	1414	context	7	VSSetConstantBuffers	0	local<-global	no	
+14068BE20	FUN_14068be20	1481	context	29	GetData	4	global	yes	
+14068BE20	FUN_14068be20	2422	context	7	VSSetConstantBuffers	0	local<-global	no	
+14068BE20	FUN_14068be20	2487	context	29	GetData	4	global	yes	
+14068BE20	FUN_14068be20	3880	context	27	Begin	1	local<-global	yes	
+14068BE20	FUN_14068be20	4020	context	28	End	1	global	yes	
+14068C170	FUN_14068c170	303	unknown	2	Release				
+14068C260	FUN_14068c260	112	unknown	7	slot7				
+14068C260	FUN_14068c260	156	context	29	GetData	4	global	yes	
+14068D190	FUN_14068d190	178	context	64	DSSetShader	3	global	yes	
+14068D1D0	FUN_14068d1d0	178	context	60	HSSetShader	3	global	yes	
+14068D210	FUN_14068d210	178	context	9	PSSetShader	3	global	yes	
+14068D240	FUN_14068d240	178	context	17	IASetInputLayout	1	global	yes	
+14068D270	FUN_14068d270	178	context	11	VSSetShader	3	global	yes	
+14068D420	FUN_14068d420	2007	context	18	IASetVertexBuffers	5	slots	yes	
+14068E830	FUN_14068e830	1727	unknown	0	QueryInterface	2			
+14068E830	FUN_14068e830	2248	unknown	1	AddRef	4			
+14068FA60	FUN_14068fa60	555	unknown	19	slot19	2			
+14068FEA0	FUN_14068fea0	1878	context	14	Map	5	slots	yes	
+14068FEA0	FUN_14068fea0	3815	context	15	Unmap	2	slots	yes	
+140693CB0	FUN_140693cb0	1932	device	24	CreateQuery	2	global		
+140693CB0	FUN_140693cb0	2019	context	28	End	1	global	yes	
+140693CB0	FUN_140693cb0	2100	context	29	GetData	4	global	yes	
+140693CB0	FUN_140693cb0	2622	context	29	GetData	4	global	yes	
+1406967E0	FUN_1406967e0	489	device	5	CreateTexture2D	3	global		
+1406967E0	FUN_1406967e0	574	context	47	CopyResource	2	arg<-140675C50	yes	
+1406967E0	FUN_1406967e0	723	context	14	Map	5	arg<-140675C50	yes	
+1406967E0	FUN_1406967e0	903	context	15	Unmap	2	arg<-140675C50	yes	

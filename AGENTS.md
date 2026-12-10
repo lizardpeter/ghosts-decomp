@@ -29,6 +29,10 @@ analysis/<build>/    GENERATED per build
   disasm/<group>.asm   disassembly, same grouping
   pdb/ map/            symbol tables from a reference build's PDB / linker MAP
   match/               reference -> target identifications with evidence and confidence
+  renderer/            every Direct3D 11 / DXGI call and the function it is in (tools/renderer): the functions a
+                       native Vulkan renderer must replace (docs/vulkan.md)
+  shaders/             what the game's shaders use (tools/shaders/census.py); the shaders themselves are game data,
+                       extracted to .work/shaders, never committed
   logs/                pipeline logs
 records/             AUTHORED small facts; the only input to the graph besides analysis/
   functions.tsv        status of each reconstructed function, per build
@@ -36,9 +40,12 @@ records/             AUTHORED small facts; the only input to the graph besides a
   bugs.tsv             everything worth fixing, for the enhanced build
 src/ include/        AUTHORED faithful reconstruction, mirroring the original source tree
 enhanced/            AUTHORED (once needed) overrides for the enhanced build, same layout as src/
+  gfx_vk/              the enhanced build's native Vulkan device and DXBC -> SPIR-V converter (docs/vulkan.md);
+                       not linked until switch-over
 tests/               differential tests (x64 Unicorn harness)
+  vulkan/              the Vulkan device and converted shaders run on a real Vulkan driver (lavapipe in CI)
 docs/<topic>.md      method notes and per-build findings. Topic names, never dates.
-tools/               pipeline scripts (unpack/, ghidra/, pdb/, match/, graph/, recon/)
+tools/               pipeline scripts (unpack/, ghidra/, pdb/, match/, graph/, recon/, renderer/, shaders/)
 ```
 
 Folder and file names describe *what*, never *when*. Dates belong in commit messages.
