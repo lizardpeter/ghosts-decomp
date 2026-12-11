@@ -136,3 +136,81 @@ CASES = [
     case("?sub_14067D8B0@@YA_NPEAUGfxBackEndData@@I@Z", 0xD8B0, _execute_input, 120, ret="char",
          fakes={"?sub_14066C9C0@@YAXPEAUGfxBackEndData@@I@Z": _rec_list}),
 ]
+
+
+# ---- sub_14067D9A0: bind a render target on the back end's state and clear it --------------------------------------
+
+def _rec_set_target(mu):
+    source, state = struct.unpack("<QQ", bytes(mu.mem_read(mu.reg_read(UC_X86_REG_RCX), 16)))
+    M["m"].observed.append(("R_SetRenderTarget", source, state, mu.reg_read(UC_X86_REG_RDX) & 0xFFFFFFFF))
+    return 0
+
+
+def _clear_target_input(r):
+    import d3dctx
+    target = r.choice([1, 3, 6, 13, 72, r.randrange(387)])
+    flags = r.choice([0, 1, 2, 3, 4, 5, 6, 7, 0x10, 0x17, r.getrandbits(32)])
+    color = struct.pack("<4I", *(r.getrandbits(32) for _ in range(4)))
+    depth = r.choice((0.0, 1.0, r.uniform(-2, 2)))
+    stencil = r.getrandbits(8)
+    rtv_on, dsv_on = r.random() < 0.7, r.random() < 0.7
+
+    def setup(w):
+        model = d3dctx.install(w)
+        rtv, dsv = model.new(d3dctx.VIEW), model.new(d3dctx.VIEW)
+        model.bound_rtv = rtv if rtv_on else 0
+        model.bound_dsv = dsv if dsv_on else 0
+        w.u64(va("gfxCmdBufState"), model.ctx)
+        M["m"] = w.m
+    return {"args": [target, flags, color, ("f", depth), stencil], "setup": setup}
+
+
+CASES += [case("?sub_14067D9A0@@YAXW4GfxRenderTargetId@@IPEBMME@Z", 0xD9A0, _clear_target_input, 200,
+               fakes={"?R_SetRenderTarget@@YAXUGfxCmdBufContext@@W4GfxRenderTargetId@@@Z": _rec_set_target})]
+
+
+# ---- sub_1406967E0: the frame read back instead of presented --------------------------------------------------------
+
+DEVICE = "ID3D11Device"
+
+
+def _readback_input(r):
+    import d3dctx
+    desc = struct.pack("<5I", r.randrange(1, 4096), r.randrange(1, 4096), r.choice([1, 1, 3]), 1,
+                       r.choice([28, 29, 87, 91, 10, 24])) + struct.pack("<2I", r.choice([1, 4]), 0) + \
+        struct.pack("<4I", r.choice([0, 1]), r.choice([0x20, 0x28, 0xA8]), r.getrandbits(32), r.getrandbits(32))
+    staged = r.random() < 0.4
+    create_fails = r.random() < 0.1
+    handles = (r.getrandbits(32), r.getrandbits(32))
+    stale = r.getrandbits(48)
+
+    def get_desc(call):
+        call.write(call.arg(0), desc)
+
+    def create(call):
+        M["m"].observed.append(("CreateTexture2D.desc", bytes(call.mu.mem_read(call.arg(0), 0x2C)), call.arg(1)))
+        if create_fails:
+            return 0x8007000E
+        call.out_object(2, d3dctx.RES)
+        return 0
+
+    def setup(w):
+        M["m"] = w.m
+        model = d3dctx.install(w, extra_sigs={(d3dctx.VIEW, 7 * 8): "p", (d3dctx.RES, 10 * 8): "p",
+                                              (DEVICE, 5 * 8): "ppp", (DEVICE, 2 * 8): ""},
+                               extra_results={(d3dctx.VIEW, 7 * 8): lambda call: call.out_object(0, d3dctx.RES) and None,
+                                              (d3dctx.RES, 10 * 8): get_desc, (DEVICE, 5 * 8): create})
+        M["rtv"] = model.new(d3dctx.VIEW)
+        for name in ("SetEvent", "WaitForSingleObject"):
+            w.m.on_import(f"kernel32.dll!{name}", lambda mu, name=name: M["m"].observed.append(
+                (name, mu.reg_read(UC_X86_REG_RCX), mu.reg_read(UC_X86_REG_RDX) & 0xFFFFFFFF)))
+        w.u64(va("dx") + 0x08, model.new(DEVICE))
+        w.u64(va("unk_14BAD7080"), model.new(d3dctx.RES) if staged else 0)
+        w.u64(va("unk_14BAD7070"), handles[0])
+        w.u64(va("unk_14BAD7078"), handles[1])
+        w.u64(va("unk_14BAD7090"), stale)
+    return {"args": [OBJECTS, OBJECTS + 0x40], "setup": setup}
+
+
+CASES += [case("?sub_1406967E0@@YAXPEAUID3D11DeviceContext@@PEAUID3D11RenderTargetView@@@Z", 0x67E0,
+               _readback_input, 150)]

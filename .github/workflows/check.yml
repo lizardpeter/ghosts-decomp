@@ -24,7 +24,7 @@ jobs:
         if: steps.recon.outputs.any == '1'
         run: |
           sudo apt-get install -y -q clang lld llvm >/dev/null
-          pip install -q unicorn==2.1.4 pefile  # the harness hooks rdtsc through unicorn_py3 internals
+          pip install -q unicorn==2.1.4 pefile numpy  # the harness hooks rdtsc through unicorn_py3 internals; tools/fastfile decodes lightmaps with numpy
       - name: Fetch the reference exe
         if: steps.recon.outputs.any == '1'
         run: |

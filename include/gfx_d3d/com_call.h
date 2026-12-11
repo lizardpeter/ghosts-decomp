@@ -102,14 +102,15 @@ enum D3D11ContextSlot : unsigned int
 	CTX_FinishCommandList = 114,
 };
 
-// Device children: ID3D11Resource / ID3D11View / ID3D11Asynchronous (7), ID3D11Buffer::GetDesc and
-// ID3D11RenderTargetView::GetDesc
+// Device children: ID3D11Resource / ID3D11View / ID3D11Asynchronous (7), ID3D11Buffer::GetDesc,
+// ID3D11Texture2D::GetDesc and ID3D11RenderTargetView::GetDesc
 enum D3D11ChildSlot : unsigned int
 {
 	VIEW_GetResource = 7,
 	ASYNC_GetDataSize = 7,
 	RTV_GetDesc = 8,
 	BUF_GetDesc = 10,
+	TEX2D_GetDesc = 10,
 };
 
 // IDXGIFactory

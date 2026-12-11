@@ -7,6 +7,8 @@
 #include "gfx_d3d/r_dx.h"
 #include "gfx_d3d/r_image.h"
 #include "gfx_d3d/r_state.h"
+#include "gfx_d3d/r_buffers.h"
+#include "gfx_d3d/r_dxgi.h"
 #include "qcommon/dvar.h"
 
 struct ID3D11CommandList;
@@ -21,6 +23,17 @@ struct GfxDeferredContext
 };
 
 extern GfxRenderTarget gfxRenderTargets[];
+extern GfxCmdBufSourceState gfxCmdBufSourceState;
+extern GfxCmdBufState gfxCmdBufState;
+void R_SetRenderTarget(GfxCmdBufContext context, GfxRenderTargetId newTargetId);  // gfx_d3d/r_state.cpp
+extern "C" int SetEvent(void *event);
+
+// The frame read back instead of presented (sub_1406967E0): the staging copy, its mapped pixels and the two events
+// that hand them to the thread reading them
+extern void *unk_14BAD7070;               // set when the pixels are mapped
+extern void *unk_14BAD7078;               // waited on before unmapping
+extern ID3D11Texture2D *unk_14BAD7080;    // the staging copy, made on first use
+extern void *unk_14BAD7090;               // the mapped pixels
 extern const dvar_t *r_flushAfterExecute;  // gfx_d3d/r_dvars.cpp: "Whether to Flush after ExecuteCommandList."
 
 void sub_14066C9C0(GfxBackEndData *data, unsigned int index);  // points the thread's draw state at the list's
@@ -56,6 +69,60 @@ bool sub_14067D8B0(GfxBackEndData *data, unsigned int index)
 	list->commandList = nullptr;
 	R_UnlockImmediateContext();
 	return false;
+}
+
+// Store 14067D9A0 (name unknown): binds a render target on the back end's own state and clears what it bound:
+// the colour view when flags has 4, depth and stencil (flags & 3, D3D11_CLEAR_DEPTH and _STENCIL) when the target
+// has a depth view. 14067CF90 calls it under the immediate context lock, once for each surface it clears
+void sub_14067D9A0(GfxRenderTargetId renderTargetId, unsigned int flags, const float *color, float depth,
+                   unsigned char stencil)
+{
+	GfxCmdBufContext context;
+	ID3D11DeviceContext *device;
+	ID3D11RenderTargetView *renderTargetView;
+	ID3D11DepthStencilView *depthStencilView;
+
+	context.source = &gfxCmdBufSourceState;
+	context.state = &gfxCmdBufState;
+	R_SetRenderTarget(context, renderTargetId);
+	device = gfxCmdBufState.prim.device;
+	ComCall<void>(device, CTX_OMGetRenderTargets, 1u, &renderTargetView, &depthStencilView);
+	if ((flags & 4) && renderTargetView)
+		ComCall<void>(device, CTX_ClearRenderTargetView, renderTargetView, color);
+	if ((flags & 3) && depthStencilView)
+		ComCall<void>(device, CTX_ClearDepthStencilView, depthStencilView, flags & 3, depth, stencil);
+	if (renderTargetView)
+		ComCall<unsigned int>(renderTargetView, UNK_Release);
+	if (depthStencilView)
+		ComCall<unsigned int>(depthStencilView, UNK_Release);
+}
+
+// Store 1406967E0 (name unknown): RB_SwapBuffers' alternative to Present when 14A37D568 is set. Copies the render
+// target's texture into a CPU-readable staging copy (made on first use from the texture's description), maps it,
+// hands the pixels over (unk_14BAD7090, then the event unk_14BAD7070) and waits for unk_14BAD7078 before unmapping
+void sub_1406967E0(ID3D11DeviceContext *context, ID3D11RenderTargetView *renderTargetView)
+{
+	ID3D11Texture2D *texture;
+	D3D11_MAPPED_SUBRESOURCE mapped;
+	D3D11_TEXTURE2D_DESC desc;
+
+	ComCall<void>(renderTargetView, VIEW_GetResource, &texture);
+	if (!unk_14BAD7080)
+	{
+		ComCall<void>(texture, TEX2D_GetDesc, &desc);
+		desc.Usage = D3D11_USAGE_STAGING;
+		desc.BindFlags = 0;
+		desc.CPUAccessFlags = D3D11_CPU_ACCESS_READ;
+		ComCall<HRESULT>(dx.d3d11device, DEV_CreateTexture2D, &desc, (const void *)nullptr, &unk_14BAD7080);
+	}
+	ComCall<void>(context, CTX_CopyResource, unk_14BAD7080, texture);
+	ComCall<unsigned int>(texture, UNK_Release);
+	texture = nullptr;
+	ComCall<HRESULT>(context, CTX_Map, unk_14BAD7080, 0u, D3D11_MAP_READ, 0u, &mapped);
+	unk_14BAD7090 = mapped.pData;
+	SetEvent(unk_14BAD7070);
+	WaitForSingleObject(unk_14BAD7078, 0xFFFFFFFF);
+	ComCall<void>(context, CTX_Unmap, unk_14BAD7080, 0u);
 }
 
 // Store 140679260 (PS4 PDB R_Resolve(GfxCmdBufContext, GfxImage *), gfx_d3d/rb_backend.cpp:1978): resolves the
