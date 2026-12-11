@@ -1182,3 +1182,7 @@ iw6_ds_ps4	1400C4950	matches	src/ui/ui_menu_load_db.cpp	differential test agains
 iw6_ds_ps4	1400C49B0	matches	src/ui/ui_menu_load_db.cpp	differential test against the PS4 build (emulated): the Store cases run against it too
 iw6mp64_MSStore_ship	14067D9A0	matches	src/gfx_d3d/rb_backend.cpp	differential test against the Store build (emulated, COM model)
 iw6mp64_MSStore_ship	1406967E0	matches	src/gfx_d3d/rb_backend.cpp	differential test against the Store build (emulated, COM model)
+iw6mp64_MSStore_ship	14062B840	matches	src/gfx_d3d/r_image.cpp	differential test against the Store build (emulated, COM model)
+iw6mp64_MSStore_ship	140603980	matches	src/gfx_d3d/r_cinematic.cpp	differential test against the Store build (emulated, COM model)
+iw6mp64_MSStore_ship	1406047C0	matches	src/gfx_d3d/r_cinematic.cpp	differential test against the Store build (emulated, COM model)
+iw6mp64_MSStore_ship	1406312D0	matches	src/gfx_d3d/r_state.cpp	differential test against the Store build (emulated, COM model)

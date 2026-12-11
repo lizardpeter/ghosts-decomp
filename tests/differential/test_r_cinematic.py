@@ -50,3 +50,47 @@ def case(symbol, seed, n=150):
 
 
 CASES = [case("?sub_1406033C0@@YAXPEAUID3D11Resource@@HHH@Z", 0x33C0)]
+
+
+# ---- sub_140603980 and sub_1406047C0: the Bink frames' planes mapped and unmapped -------------------------------------
+
+FRAME_BUFFERS, FRAME_IMAGES, SAMPLED = "unk_14A2C7E60", "unk_14A2C7F38", "unk_14A2C8288"
+IMAGE, FRAME_SIZE = 0x68, 0x1A8
+
+
+def _frames_input(r):
+    import d3dctx
+    total = r.choice([0, 1, 2, 2, 2])
+    frame_num = r.choice([0, 1, 1])
+    alpha = [r.choice([0, 1]) for _ in range(2)]
+    map_fails = r.random() < 0.15
+    lock = (r.getrandbits(64), r.choice((0, 0, 1, 2)), r.getrandbits(32))
+    planes = bytes(r.getrandbits(8) for _ in range(0xC0))
+    sizes = struct.pack("<5I", *(r.getrandbits(12) for _ in range(5)))
+
+    def setup(w):
+        model = d3dctx.install(w)
+        model.map_result = 0x80070057 if map_fails else 0
+        w.u64(va("dx") + DX_CONTEXT, model.ctx)
+        dx = va("dx")
+        w.u64(dx + 0x3B68, lock[0])
+        w.u32(dx + 0x18, lock[1])
+        w.u32(dx + 0x1C, lock[2])
+        fb = va(FRAME_BUFFERS)
+        w.write(fb, struct.pack("<i", total) + sizes[:16] + struct.pack("<I", frame_num) + planes)
+        for f in range(2):
+            base = va(FRAME_IMAGES) + f * FRAME_SIZE
+            for p in range(4):
+                w.u64(base + p * IMAGE, model.new(d3dctx.RES))
+            w.write(base + 4 * IMAGE, bytes([alpha[f]]))
+        for p in range(4):
+            w.u64(va(SAMPLED) + p * IMAGE, model.new(d3dctx.RES))
+    return {"args": [], "setup": setup}
+
+
+def _frames_case(symbol, seed, n=150):
+    r = random.Random(seed)
+    return {"symbol": symbol, "build": STORE, "ret": "void", "inputs": [_frames_input(r) for _ in range(n)]}
+
+
+CASES += [_frames_case("?sub_140603980@@YAXXZ", 0x3980), _frames_case("?sub_1406047C0@@YAXXZ", 0x47C0)]

@@ -353,6 +353,62 @@ void sub_14062B500(GfxImage *image)
 		ComCall<unsigned int>(basemap, UNK_Release);
 }
 
+// Store 14062B840 (name unknown): makes the image's shader view the sRGB or the linear one. The wanted view format is
+// the base map's in its sRGB form (R_MakeSRGBFormat) or, for linear, its TYPELESS formats made UNORM (R8G8B8A8 and
+// BC1-3: a narrower R_MakeNonTypelessFormat, inline); if the current view has another format, the alternate view
+// (made on first use with the wanted format) and the current one change places. Only 2D and 3D images are handled
+void sub_14062B840(GfxImage *image, bool srgb)
+{
+	D3D11_TEXTURE2D_DESC desc2D;
+	D3D11_TEXTURE3D_DESC desc3D;
+	D3D11_SHADER_RESOURCE_VIEW_DESC viewDesc;
+	DXGI_FORMAT format;
+	DXGI_FORMAT viewFormat;
+	ID3D11Resource *basemap;
+	ID3D11ShaderResourceView *alternate;
+
+	if (image->mapType == MAPTYPE_2D)
+	{
+		ComCall<void>(image->texture.basemap.resource, TEX2D_GetDesc, &desc2D);
+		format = desc2D.Format;
+	}
+	else if (image->mapType == MAPTYPE_3D)
+	{
+		ComCall<void>(image->texture.basemap.resource, TEX3D_GetDesc, &desc3D);
+		format = desc3D.Format;
+	}
+	else
+	{
+		return;
+	}
+	if (srgb)
+		viewFormat = R_MakeSRGBFormat(format);
+	else if (format == DXGI_FORMAT_R8G8B8A8_TYPELESS)
+		viewFormat = DXGI_FORMAT_R8G8B8A8_UNORM;
+	else if (format == DXGI_FORMAT_BC1_TYPELESS)
+		viewFormat = DXGI_FORMAT_BC1_UNORM;
+	else if (format == DXGI_FORMAT_BC2_TYPELESS)
+		viewFormat = DXGI_FORMAT_BC2_UNORM;
+	else if (format == DXGI_FORMAT_BC3_TYPELESS)
+		viewFormat = DXGI_FORMAT_BC3_UNORM;
+	else
+		viewFormat = format;
+	basemap = image->texture.basemap.resource;
+	ComCall<void>(image->texture.shaderView, SRV_GetDesc, &viewDesc);
+	if (viewDesc.Format == viewFormat)
+		return;
+	alternate = image->texture.shaderViewAlternate;
+	if (!alternate)
+	{
+		viewDesc.Format = viewFormat;
+		ComCall<HRESULT>(dx.d3d11device, DEV_CreateShaderResourceView, basemap, &viewDesc,
+		                 &image->texture.shaderViewAlternate);
+		alternate = image->texture.shaderViewAlternate;
+	}
+	image->texture.shaderViewAlternate = image->texture.shaderView;
+	image->texture.shaderView = alternate;
+}
+
 // Store 14062B580 (name unknown): uploads stream level `picmip` of the image from `data` into `texture`, made by
 // sub_14062B110: every face and mip level when picmip is not 0 or the level has one mip, else only as many mips as
 // the full image has

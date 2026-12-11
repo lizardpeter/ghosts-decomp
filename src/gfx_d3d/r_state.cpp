@@ -228,6 +228,59 @@ void sub_1406314C0(unsigned char zoneIndex, GfxZoneTableEntry *table, const unsi
 	dx.depthStencilStateCounts[zoneIndex] = count;
 }
 
+HRESULT R_CreateBufferInternal(const D3D11_BUFFER_DESC *pDesc, const D3D11_SUBRESOURCE_DATA *pInitialData,
+                               ID3D11Buffer **ppBuffer);
+
+// Store 1406312D0 (name unknown; Load_CreateConstantBufferTable, 14063AC60, calls it with the zone's index): fills a
+// zone's constant buffer table for one of the three stages, one buffer per size. A buffer of the same ByteWidth in
+// any of the stage's first 80 zones is shared (AddRef); otherwise a dynamic, CPU-written constant buffer is created
+// (and stored whatever R_CreateBufferInternal returns). Both loop counters are bytes, as in the original
+void sub_1406312D0(unsigned int stage, unsigned char zoneIndex, GfxZoneTableEntry *table, const unsigned int *sizes,
+                   unsigned int count)
+{
+	GfxZoneTableEntry *entry;
+	unsigned int remaining;
+	unsigned int size;
+	unsigned char searchZone;
+	unsigned char bufferIndex;
+	ID3D11Buffer *buffer;
+	D3D11_BUFFER_DESC desc;
+
+	entry = table;
+	for (remaining = count; remaining; --remaining)
+	{
+		size = *sizes;
+		for (searchZone = 0; searchZone < 80; ++searchZone)
+		{
+			if (!dx.constantBufferCounts[stage][searchZone])
+				continue;
+			for (bufferIndex = 0; bufferIndex < dx.constantBufferCounts[stage][searchZone]; ++bufferIndex)
+			{
+				ComCall<void>(dx.constantBufferTables[stage][searchZone][bufferIndex].buffer, BUF_GetDesc, &desc);
+				if (desc.ByteWidth == size)
+				{
+					buffer = dx.constantBufferTables[stage][searchZone][bufferIndex].buffer;
+					ComCall<unsigned int>(buffer, UNK_AddRef);
+					goto found;
+				}
+			}
+		}
+		desc.StructureByteStride = 0;
+		desc.Usage = (D3D11_USAGE)D3D11_USAGE_DYNAMIC;
+		desc.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
+		desc.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;
+		desc.MiscFlags = 0;
+		desc.ByteWidth = size;
+		R_CreateBufferInternal(&desc, nullptr, &buffer);
+	found:
+		++sizes;
+		entry->buffer = buffer;
+		++entry;
+	}
+	dx.constantBufferCounts[stage][zoneIndex] = count;
+	dx.constantBufferTables[stage][zoneIndex] = table;
+}
+
 // gfx_d3d/r_setstate_d3d.h:562 (xb3 PDB), inlined. rasterBits: bit 5 solid (else wireframe), bits 3-4 cull;
 // polygonOffset bits 4-5: 0..2 times the r_polygonOffset dvars, or 3 for the shadow maps' sm_polygonOffset dvars.
 static ID3D11RasterizerState *R_HW_CreateRasterizerState(unsigned int rasterBits, unsigned int polygonOffset)

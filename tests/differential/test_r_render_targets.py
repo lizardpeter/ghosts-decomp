@@ -95,3 +95,50 @@ CASES = [
          {"?sub_1401B0060@@YAXPEAUGfxImage@@@Z": _rec("sub_1401B0060")}),
     case("?sub_14062B500@@YAXPEAUGfxImage@@@Z", 0xB500, _image_input, 150, {}),
 ]
+
+
+# ---- sub_14062B840: an image's sRGB or linear shader view -----------------------------------------------------------
+
+VIEW, DEVICE = "ID3D11View", "ID3D11Device"
+FORMATS = (27, 28, 29, 70, 71, 72, 73, 74, 75, 76, 77, 78, 87, 91, 10, 2, 24)
+
+
+def _srgb_input(r):
+    map_type = r.choice([3, 3, 4, 4, 2, 5, 0])
+    format = r.choice(FORMATS)
+    view_format = r.choice(FORMATS + (format, format))
+    view_tail = bytes(r.getrandbits(8) for _ in range(0x24))
+    alternate_on = r.random() < 0.5
+    srgb = r.choice([0, 1])
+    # objects: the base map, the view, then the alternate view if there is one
+    image = bytearray(r.getrandbits(8) for _ in range(IMAGE_SIZE))
+    struct.pack_into("<3Q", image, 0, OBJECTS, OBJECTS + 0x40, OBJECTS + 0x80 if alternate_on else 0)
+    image[0x1C] = map_type
+
+    def get_desc(call):
+        # D3D11_TEXTURE2D_DESC is 0x2C bytes, D3D11_TEXTURE3D_DESC 0x24: the format is at +0x10 in both
+        size = 0x2C if map_type == 3 else 0x24
+        call.write(call.arg(0), (struct.pack("<4II", 64, 64, 1, 1, format) + bytes(0x1C))[:size])
+
+    def view_desc(call):
+        call.write(call.arg(0), struct.pack("<I", view_format) + view_tail)
+
+    def create(call):
+        M["m"].observed.append(("CreateShaderResourceView", call.arg(0), bytes(call.mu.mem_read(call.arg(1), 0x28))))
+        call.out_object(2, VIEW)
+        return 0
+
+    def setup(w):
+        M["m"] = w.m
+        model = ComModel({(RES, 10 * 8): "p", (VIEW, 8 * 8): "p", (DEVICE, 7 * 8): "ppp"},
+                         {(RES, 10 * 8): get_desc, (VIEW, 8 * 8): view_desc, (DEVICE, 7 * 8): create})
+        model.install(w.m)
+        model.new(RES)
+        model.new(VIEW)
+        if alternate_on:
+            model.new(VIEW)
+        w.u64(va("dx") + 0x08, model.new(DEVICE))
+    return {"args": [bytes(image), srgb], "setup": setup}
+
+
+CASES += [case("?sub_14062B840@@YAXPEAUGfxImage@@_N@Z", 0xB840, _srgb_input, 300, {})]

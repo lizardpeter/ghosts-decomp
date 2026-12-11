@@ -103,14 +103,17 @@ enum D3D11ContextSlot : unsigned int
 };
 
 // Device children: ID3D11Resource / ID3D11View / ID3D11Asynchronous (7), ID3D11Buffer::GetDesc,
-// ID3D11Texture2D::GetDesc and ID3D11RenderTargetView::GetDesc
+// ID3D11Texture2D::GetDesc and ID3D11Texture3D::GetDesc, ID3D11RenderTargetView::GetDesc and
+// ID3D11ShaderResourceView::GetDesc
 enum D3D11ChildSlot : unsigned int
 {
 	VIEW_GetResource = 7,
 	ASYNC_GetDataSize = 7,
 	RTV_GetDesc = 8,
+	SRV_GetDesc = 8,
 	BUF_GetDesc = 10,
 	TEX2D_GetDesc = 10,
+	TEX3D_GetDesc = 10,
 };
 
 // IDXGIFactory
