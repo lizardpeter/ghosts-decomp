@@ -5,35 +5,13 @@
 
 #include "gfx_d3d/com_call.h"
 #include "gfx_d3d/r_buffers.h"
+#include "gfx_d3d/r_scene.h"
 #include "gfx_d3d/r_state.h"
 #include "gfx_d3d/r_xsurface.h"
 
 void R_SetStreamSource(GfxCmdBufPrimState *primState, ID3D11Buffer *vb, unsigned int vertexOffset,
                        unsigned int vertexStride, unsigned int vertexCount);  // gfx_d3d/r_draw_bsp.cpp
 void R_DrawIndexedPrimitive(GfxCmdBufPrimState *primState, const GfxDrawPrimArgs *args);
-
-struct DObjAnimMat;
-
-// A model surface skinned into the frame's skinned vertex cache (PS4 PDB GfxModelBaseSurface and
-// GfxModelSkinnedSurface; the Store build's xsurf is at the same +0x28)
-struct GfxModelBaseSurface
-{
-	int skinnedCachedOffset;  // byte offset of the surface's vertices in the skinned cache
-	unsigned short gfxEntIndex;
-	unsigned short lightingHandle;
-	DObjAnimMat *modelBasePoseMat;
-	unsigned char modelBoneIndex;
-	unsigned char modelBoneCount;
-	float ambientColor[4];
-	unsigned short motionblurSurf;
-};
-
-struct GfxModelSkinnedSurface
-{
-	GfxModelBaseSurface base;
-	const XSurface *xsurf;
-};
-static_assert(__builtin_offsetof(GfxModelSkinnedSurface, xsurf) == 0x28, "GfxModelSkinnedSurface");
 
 // The back end data's skinned cache vertex buffer (R_ToggleSmpFrame points it at this frame's pool entry), and
 // whether the frame skins with compute shaders (r_useComputeSkinning, or r_subdiv with async compute), which fill the

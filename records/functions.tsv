@@ -1191,3 +1191,7 @@ iw6mp64_MSStore_ship	1406185F0	matches	src/gfx_d3d/r_draw_staticmodel.cpp	differ
 iw6mp64_MSStore_ship	140618870	matches	src/gfx_d3d/r_draw_staticmodel.cpp	differential test against the Store build (emulated, COM model)
 iw6mp64_MSStore_ship	140618AF0	matches	src/gfx_d3d/r_draw_staticmodel.cpp	differential test against the Store build (emulated, COM model)
 iw6mp64_MSStore_ship	140618D70	matches	src/gfx_d3d/r_draw_staticmodel.cpp	differential test against the Store build (emulated, COM model)
+iw6mp64_MSStore_ship	14061D2B0	matches	src/gfx_d3d/r_draw_xmodel.cpp	differential test against the Store build (emulated, COM model)
+iw6mp64_MSStore_ship	14061D820	matches	src/gfx_d3d/r_draw_xmodel.cpp	differential test against the Store build (emulated, COM model)
+iw6mp64_MSStore_ship	14061DCE0	matches	src/gfx_d3d/r_draw_xmodel.cpp	differential test against the Store build (emulated, COM model)
+iw6mp64_MSStore_ship	14061E0D0	matches	src/gfx_d3d/r_draw_xmodel.cpp	differential test against the Store build (emulated, COM model)

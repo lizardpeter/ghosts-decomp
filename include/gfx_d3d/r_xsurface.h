@@ -122,6 +122,17 @@ static_assert(sizeof(XRigidVertList) == 0x10, "XRigidVertList");
 
 // ---- subdivision surfaces (Store only) ---------------------------------------------------------------------------
 
+// A rigid vertex list's part of one subdivision level (Store only; names from how the model draws use them): its
+// faces (6 indices each, drawn as 2 triangles) and its regular patches (16 indices each)
+struct XSurfaceSubdivRigidVertList
+{
+	int faceOffset;
+	int faceCount;
+	int regularPatchOffset;
+	int regularPatchCount;
+};
+static_assert(sizeof(XSurfaceSubdivRigidVertList) == 0x10, "XSurfaceSubdivRigidVertList (Store only)");
+
 // One level of a subdivision surface. Store only: no server has the type; the names of the arrays are the debug
 // names of the buffers sub_1401B4100 creates from them, the counts are named after what they size.
 struct XSurfaceSubdivLevel
