@@ -44,12 +44,13 @@ struct GfxPlacement
 };
 
 // One rigidly placed piece of a model surface. The servers have the piece's triangle range here; the Store build has
-// the piece's rigid vertex list in each subdivision level, or -1 for the whole level
+// the piece's rigid vertex list instead (in the surface's rigidVertLists, or in a subdivision level's), -1 for the
+// whole surface or level
 struct GfxModelRigidChildSurface
 {
 	GfxPlacement placement;
-	short subdivRigidVertList;  // +0x1C Store only (the servers' triOffset)
-	unsigned short unk_1E;      // +0x1E not read by the draws (the servers' triCount)
+	short rigidVertList;     // +0x1C Store only (the servers' triOffset)
+	unsigned short unk_1E;   // +0x1E not read by the draws (the servers' triCount)
 };
 static_assert(sizeof(GfxModelRigidChildSurface) == 0x20, "GfxModelRigidChildSurface");
 

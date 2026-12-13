@@ -1,20 +1,24 @@
-"""Differential cases for the subdivided rigid model draws (gfx_d3d/r_draw_xmodel.cpp) against the Store build:
-sub_14061D820, sub_14061DCE0, sub_14061D2B0 and sub_14061E0D0.
+"""Differential cases for the rigid model draws (gfx_d3d/r_draw_xmodel.cpp) against the Store build, in their three
+forms: the pieces' triangles (R_DrawXModelUnlitNoPrepass, R_DrawXModelUnlitNoPrepassNoGfxEnt, R_DrawXModelLitNoPrepass,
+R_DrawXModelAmbientNoPrepass), the subdivision cache's faces (sub_14061C750, sub_14061CB60, sub_14061C2B0,
+sub_14061CE90) and the tessellated patches (sub_14061D820, sub_14061DCE0, sub_14061D2B0, sub_14061E0D0).
 
 The draw stream is passed by pointer and compared after the call. Its draw surface iterator, the draw surfaces, the
 model surfaces in the back end's surfsBuffer, its entities and the surfaces' subdivision levels live in s_backEndData,
-so every write the draws make there (the iterator's advance) is compared; the context is the game's
-gfxCmdBufSourceState and gfxCmdBufState, whose prim device is the d3dctx model context. Map hands out a block and
-Unmap logs the constants written into it: the world matrix's four columns always, and the lighting row for the two
-draws that set it (sub_14061D820 and sub_14061DCE0 copy it from an uninitialized local, bug B0087, so their fifth row
-is not compared). Quaternions, origins and scales are random floats, unit quaternions and special values, and
+so every write the draws make there (the iterator's advance) is compared. The tessellated draws take the context (the
+game's gfxCmdBufSourceState and gfxCmdBufState), the others gfxCmdBufState alone; its prim device is the d3dctx model
+context. Map hands out a block and Unmap logs the constants written into it: the world matrix's four columns always,
+and the lighting row for the draws that set it (the lit and ambient draws; the others copy it from an uninitialized
+local, bug B0087, so their fifth row is not compared). Quaternions, origins and scales are random floats, unit quaternions and special values, and
 g_keepXYZ is usually the real mask but sometimes random bits, so the matrix arithmetic is checked lane by lane.
 
-Groups vary in length and in what ends them: the iterator's end, the second word, the masked first word (bits 16-29,
-the reflection probe and custom index, are free in the lit draw's group but not the others') and the entity checks.
+Groups vary in length and in what ends them: the iterator's end, the second word, the masked first word (flipped bits
+include the reflection probe and custom index, which one group mask lets vary and the other does not) and the entity
+checks.
 The XSurface subdivision helpers are faked: the last level and each level's primitive count come from the case, and
-every call is recorded with its arguments, as are R_DrawIndexedPrimitive and R_SetModelLightingCoords (which writes
-values made from its handle).
+every call is recorded with its arguments, as are sub_140622650 (the triangle draws' stream setup),
+R_DrawIndexedPrimitive and R_SetModelLightingCoords (which writes values made from its handle). The triangle draws read
+the surface's triangle count and rigid vertex lists, the cache draws the last level's faces and the piece's faces in it.
 """
 import random
 import struct
@@ -88,6 +92,8 @@ FAKES = {
     "?sub_1401B6260@@YAXUGfxCmdBufContext@@PEBUXSurface@@IEH@Z": _prepare,
     "?R_DrawIndexedPrimitive@@YAXPEAUGfxCmdBufPrimState@@PEBUGfxDrawPrimArgs@@@Z": _draw,
     "?R_SetModelLightingCoords@@YAXIPEAM@Z": _lighting,
+    "?sub_140622650@@YAXPEAUGfxCmdBufPrimState@@PEBUXSurface@@@Z": _rec("sub_140622650", 2),
+    "?sub_1401B7020@@YAXPEAUGfxCmdBufPrimState@@PEBUXSurface@@HPEBUGfxStaticModelDrawInst@@@Z": _rec("sub_1401B7020", 4),
 }
 
 
@@ -104,10 +110,11 @@ def _quat(r):
     return [_float(r) for _ in range(4)]
 
 
-def _input(r, lit):
+def _input(r, form):
     data = va("s_backEndData")
     at = {"iter": data + 0x10000, "surfs": data + 0x10100, "xsurf": data + 0x11000, "subdiv": data + 0x11400,
-          "levels": data + 0x11800, "lists": data + 0x12000, "probes": data + 0x12800, "draw": data + 0x12C00}
+          "levels": data + 0x11800, "lists": data + 0x12000, "probes": data + 0x12800, "draw": data + 0x12C00,
+          "rigid": data + 0x12400}
     n_xsurfs, n_levels, n_probes, n_ents = 2, 4, 4, 4
     ents = []
     for i in range(n_ents):
@@ -162,8 +169,10 @@ def _input(r, lit):
     for _ in range(n_xsurfs * n_levels):
         lv = bytearray(r.getrandbits(8) for _ in range(LEVEL))
         struct.pack_into("<Q", lv, 0, at["lists"])
-        struct.pack_into("<I", lv, 0xC, r.choice([0, 3, 40, r.getrandbits(16)]))
+        struct.pack_into("<II", lv, 0x8, *[r.choice([0, 3, 40, r.getrandbits(16)]) for _ in range(2)])
         levels += lv
+    rigid = b"".join(struct.pack("<HHHHQ", *[r.getrandbits(16) for _ in range(4)], 0) for _ in range(4))
+    tri_counts = [r.choice([0, 1, 12, r.getrandbits(16)]) for _ in range(n_xsurfs)]
     lists = b"".join(struct.pack("<iiii", *[r.choice([0, 1, 5, 30, r.getrandbits(16)]) for _ in range(4)])
                      for _ in range(4))
 
@@ -180,11 +189,14 @@ def _input(r, lit):
         for i in range(n_xsurfs):
             xs = bytearray(0x100)
             xs[7] = n_levels
+            struct.pack_into("<H", xs, 4, tri_counts[i])
+            struct.pack_into("<Q", xs, 0x40, at["rigid"])
             struct.pack_into("<Q", xs, 0x80, at["subdiv"] + 0x40 * i)
             w.write(at["xsurf"] + 0x100 * i, bytes(xs))
             w.write(at["subdiv"] + 0x40 * i, struct.pack("<Q", at["levels"] + LEVEL * n_levels * i))
         w.write(at["levels"], bytes(levels))
         w.write(at["lists"], lists)
+        w.write(at["rigid"], rigid)
         w.write(at["probes"], b"".join(struct.pack("<QQQ", 0, views[i], 0) for i in range(n_probes)))
         draw = bytearray(0xB0)
         struct.pack_into("<Q", draw, 0x18, at["probes"])
@@ -195,8 +207,11 @@ def _input(r, lit):
         w.u64(state + 0xEE0, r_junk[0])
         w.u64(state + 0xEE8, r_junk[1])
     r_junk = [r.choice([0, r.getrandbits(47)]) for _ in range(2)]
-    context = struct.pack("<QQ", va("gfxCmdBufSourceState"), va("gfxCmdBufState"))
-    return {"args": [bytes(stream), context], "setup": setup}
+    if form == "tess":
+        second = struct.pack("<QQ", va("gfxCmdBufSourceState"), va("gfxCmdBufState"))  # the context, by value
+    else:
+        second = va("gfxCmdBufState")
+    return {"args": [bytes(stream), second], "setup": setup}
 
 
 def _unmap(call):
@@ -208,9 +223,9 @@ def _unmap(call):
                             bytes(call.mu.mem_read(block + 0x50, 0x10)) if block else None))
 
 
-def case(symbol, seed, lighting, lit=False, n=200):
+def case(symbol, seed, form, lighting, n=200):
     r = random.Random(seed)
-    inputs = [_input(r, lit) for _ in range(n)]
+    inputs = [_input(r, form) for _ in range(n)]
     for inp in inputs:
         inner = inp["setup"]
 
@@ -221,10 +236,20 @@ def case(symbol, seed, lighting, lit=False, n=200):
     return {"symbol": symbol, "build": STORE, "ret": "void", "fakes": FAKES, "inputs": inputs}
 
 
-SIG = "@@YAXPEAUGfxXModelDrawStream@@UGfxCmdBufContext@@@Z"
+TESS = "@@YAXPEAUGfxXModelDrawStream@@UGfxCmdBufContext@@@Z"
+CACHE = "@@YAXPEAUGfxXModelDrawStream@@PEAUGfxCmdBufState@@@Z"
+NAMED = "@@YAXPEIAUGfxXModelDrawStream@@PEIAUGfxCmdBufState@@@Z"
 CASES = [
-    case("?sub_14061D820" + SIG, 0xD820, lighting=False),
-    case("?sub_14061DCE0" + SIG, 0xDCE0, lighting=False),
-    case("?sub_14061D2B0" + SIG, 0xD2B0, lighting=True, lit=True),
-    case("?sub_14061E0D0" + SIG, 0xE0D0, lighting=True),
+    case("?R_DrawXModelUnlitNoPrepass" + NAMED, 0x1E70, "tris", lighting=False),
+    case("?R_DrawXModelUnlitNoPrepassNoGfxEnt" + NAMED, 0x2250, "tris", lighting=False),
+    case("?R_DrawXModelLitNoPrepass" + NAMED, 0x07A0, "tris", lighting=True),
+    case("?R_DrawXModelAmbientNoPrepass" + NAMED, 0x03E0, "tris", lighting=True),
+    case("?sub_14061C750" + CACHE, 0xC750, "faces", lighting=False),
+    case("?sub_14061CB60" + CACHE, 0xCB60, "faces", lighting=False),
+    case("?sub_14061C2B0" + CACHE, 0xC2B0, "faces", lighting=True),
+    case("?sub_14061CE90" + CACHE, 0xCE90, "faces", lighting=True),
+    case("?sub_14061D820" + TESS, 0xD820, "tess", lighting=False),
+    case("?sub_14061DCE0" + TESS, 0xDCE0, "tess", lighting=False),
+    case("?sub_14061D2B0" + TESS, 0xD2B0, "tess", lighting=True),
+    case("?sub_14061E0D0" + TESS, 0xE0D0, "tess", lighting=True),
 ]
