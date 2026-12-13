@@ -31,7 +31,7 @@ is in two address ranges, `140340000`-`140370000` and `140600000`-`140690000`.
 | Functions that call Direct3D or DXGI | 207 |
 | Their code | 87,108 bytes |
 | Calls | 568: 255 on a device context, 79 on the device, 3 on the swap chain, 231 on other objects (mostly `Release`) |
-| Rebuilt and verified so far (`--progress`) | 158 functions (76.3%), 43,630 bytes (50.1%), 379 calls (66.7%) |
+| Rebuilt and verified so far (`--progress`) | 163 functions (78.7%), 47,100 bytes (54.1%), 400 calls (70.4%) |
 
 Much more of the boundary is already rebuilt than in BO3 (11.6% there), because the frame, present and state work
 (docs/frame.md, docs/renderer.md) went through these functions first.
@@ -180,6 +180,6 @@ swap chain, shaders and set layouts, state objects, pipeline cache, and `GfxDevi
 
 ## The work, in order
 
-1. **Rebuild the rest of the boundary in `src/`,** verified function by function: 49 functions to go.
+1. **Rebuild the rest of the boundary in `src/`,** verified function by function: 44 functions to go.
 2. **The enhanced versions of the device-layer functions,** each calling `GfxDevice`.
 3. **Switch-over,** behind a setting until it matches: the main menu first, then a map.
