@@ -349,9 +349,16 @@ extern const dvar_t *r_nvidiaGPU;
 extern const dvar_t *r_nvidiaGPUCount;
 extern bool unk_14A37D581;
 extern void *unk_14A34B558;
-extern unsigned long long unk_14A37D5B8[3];
+// The loaded world's pointers R_Shutdown clears; in the servers these are r_init.cpp's g_worldDpvsPlanes, g_worldDpvs,
+// g_worldAabbTrees, g_worldPlanes and g_worldDraw, in that order
+struct GfxWorldDpvsStatic;
+struct GfxWorldDraw;
+extern unsigned long long unk_14A37D5B8;
+extern GfxWorldDpvsStatic *g_worldDpvs;
+extern unsigned long long unk_14A37D5C8;
 extern int unk_14A346A94;
-extern unsigned long long unk_14A37D5D0[2];
+extern unsigned long long unk_14A37D5D0;
+extern GfxWorldDraw *g_worldDraw;
 extern unsigned long long unk_14B89E280[8];
 void DB_LoadXAssets(XZoneInfo *zoneInfo, unsigned int zoneCount, DBSyncMode syncMode);
 void DB_ShutdownXAssets();
@@ -1862,12 +1869,12 @@ void R_Shutdown(int destroyWindow, int isRestart)
 	if (!isRestart)
 		R_ReleaseSModelVertexLighting();
 	unk_14A34B558 = nullptr;
-	unk_14A37D5B8[0] = 0;
-	unk_14A37D5B8[1] = 0;
-	unk_14A37D5B8[2] = 0;
+	unk_14A37D5B8 = 0;
+	g_worldDpvs = nullptr;
+	unk_14A37D5C8 = 0;
 	unk_14A346A94 = 0;
-	unk_14A37D5D0[0] = 0;
-	unk_14A37D5D0[1] = 0;
+	unk_14A37D5D0 = 0;
+	g_worldDraw = nullptr;
 	for (i = 0; i < 8; ++i)
 		unk_14B89E280[i] = 0;
 	R_UnlockSkinnedCache();
