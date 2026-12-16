@@ -1227,3 +1227,4 @@ iw6mp64_MSStore_ship	140661780	matches	src/gfx_d3d/r_state.cpp	differential test
 iw6_ds_ps4	1402FCD60	compiles	src/gfx_d3d/r_state.cpp	the server build passes the viewport to RSSetViewports as integers converted to float and back, and its R_UpdateViewport only clears the dirty flag (no code constants); src follows the Store build and matches there
 iw6mp64_MSStore_ship	14063E390	matches	src/gfx_d3d/r_model_lighting.cpp	differential test against the Store build (emulated, COM model)
 iw6_ds_ps4	1402EB230	compiles	src/gfx_d3d/r_model_lighting.cpp	the server build's GfxStaticModelDrawInst is 0x90 bytes (lightingHandle +0x7C, flags +0x80, lightmap info +0x68) where the Store build's is 0xB0 (+0x9C, +0xA0, +0x88); src follows the Store build and matches there
+iw6mp64_MSStore_ship	14063DCB0	matches	src/gfx_d3d/r_model_lighting.cpp	differential test against the Store build (emulated, COM model)

@@ -1,4 +1,5 @@
-"""Differential cases for R_AllocStaticModelLighting (gfx_d3d/r_model_lighting.cpp) against the Store build.
+"""Differential cases for R_AllocStaticModelLighting and the lighting image update sub_14063DCB0
+(gfx_d3d/r_model_lighting.cpp) against the Store build (the update's notes are further down).
 
 The draw instance is passed by pointer and compared after the call (its lighting handle). smodelLightGlob starts
 with random counts: handles still unassigned, or all assigned with a stack of freeable handles some of which were used
@@ -83,3 +84,92 @@ def case(seed, n=400):
 
 
 CASES = [case(0xE390)]
+
+
+# ---- sub_14063DCB0, the lighting image update ----------------------------------------------------------------------
+#
+# The updates are passed by pointer (random texels, a mix of kinds, some zero). modelLightGlob's update buffer lives
+# in s_backEndData, so the texel blocks the faked writer sub_140680790 puts there (bytes made from the texel) are
+# compared, as are the toggled image index and the row ranges; the other image's range starts random, empty or wide.
+# Map hands out a zeroed block with a row pitch of 0x100 and a depth pitch of 0x1000, and Unmap logs all four slices
+# of it, so the rows copied are compared byte for byte; CopyResource and the lock are logged.
+
+from unicorn.x86_const import UC_X86_REG_RCX, UC_X86_REG_RDX
+
+ROW, DEPTH = 0x100, 0x1000
+UPDATE = 0x78
+
+
+def _writer(mu):
+    update, dest = mu.reg_read(UC_X86_REG_RCX), mu.reg_read(UC_X86_REG_RDX)
+    texel, kind = struct.unpack("<HB", bytes(mu.mem_read(update, 3)))
+    M["m"].observed.append(("sub_140680790", texel, kind, dest - M["buffer"]))
+    mu.mem_write(dest, bytes((texel * 7 + i) & 0xFF for i in range(0x20)))
+    return 0
+
+
+def _pitches(mu):
+    M["m"].observed.append(("sub_140685880", mu.reg_read(UC_X86_REG_RCX) & 0xFFFFFFFF,
+                            mu.reg_read(UC_X86_REG_RDX) & 0xFFFFFFFF))
+    return 0
+
+
+def _image_map(call):
+    block = call.model.alloc(bytes(4 * DEPTH), call.mu)
+    call.model.mapped[call.arg(0)] = block
+    call.mu.mem_write(call.arg(4), struct.pack("<QII", block, ROW, DEPTH))
+    return 0
+
+
+def _image_unmap(call):
+    block = call.model.mapped.pop(call.arg(0), None)
+    M["m"].observed.append(("ctx", "Unmap.data", bytes(call.mu.mem_read(block, 4 * DEPTH)) if block else None))
+
+
+UPDATE_FAKES = {"?sub_140680790@@YAXPEBUGfxModelLightingUpdate@@PEAE@Z": _writer,
+                "?sub_140685880@@YAXHH@Z": _pitches}
+
+
+def _update_input(r):
+    count = r.choice([0, 1, 2, 5, r.randrange(1, 20)])
+    updates = bytearray(r.getrandbits(8) for _ in range(UPDATE * max(count, 1)))
+    for i in range(count):
+        struct.pack_into("<HB", updates, UPDATE * i, r.randrange(0, 512), r.choice([0, 1, 1, 2, r.getrandbits(8)]))
+    current = r.choice([0, 1])
+    height = r.choice([16, 4, 12])
+    other = r.choice([(height, -1), (0, 12), (r.randrange(0, 8), r.randrange(0, 12)), (5, 2)])
+    lock = (r.getrandbits(64), r.choice((0, 0, 1, 2)), r.getrandbits(32))
+    buffer_bytes = bytes(r.getrandbits(8) for _ in range(4 * DEPTH))
+
+    def setup(w):
+        M["m"] = w.m
+        model = d3dctx.install(w, extra_results={(d3dctx.CTX, 14 * 8): _image_map, (d3dctx.CTX, 15 * 8): _image_unmap})
+        dx = va("dx")
+        w.u64(dx + 0x10, model.ctx)
+        w.u64(dx + 0x3B68, lock[0])
+        w.u32(dx + 0x18, lock[1])
+        w.u32(dx + 0x1C, lock[2])
+        glob = va("modelLightGlob")
+        images = [w.alloc(struct.pack("<Q", model.new(d3dctx.RES)) + bytes(0x28)) for _ in range(3)]
+        buffer = va("s_backEndData") + 0x20000
+        M["buffer"] = buffer
+        w.write(buffer, buffer_bytes)
+        w.u32(glob + 0x10, height)
+        w.u64(glob + 0x18, images[0])
+        w.write(glob + 0x20, struct.pack("<QQ", images[1], images[2]))
+        rows = [0, 0, 0, 0]
+        rows[current ^ 1], rows[2 + (current ^ 1)] = other
+        w.write(glob + 0x30, struct.pack("<iiii", rows[0], rows[1], rows[2], rows[3]))
+        w.u64(glob + 0x40, buffer)
+        w.u32(glob + 0x48, current ^ 1)  # toggled to `current`
+        w.write(glob + 0xD0, bytes(16))
+    return {"args": [bytes(updates), count], "setup": setup}
+
+
+def update_case(seed, n=300):
+    r = random.Random(seed)
+    return {"symbol": "?sub_14063DCB0@@YAXPEBUGfxModelLightingUpdate@@I@Z", "build": STORE, "ret": "void",
+            "fakes": UPDATE_FAKES, "inputs": [_update_input(r) for _ in range(n)]}
+
+
+CASES += [update_case(0xDCB0)]
