@@ -129,3 +129,150 @@ void R_SetStreamsForBspSurface(GfxCmdBufPrimState *primState, const srfTriangles
 	R_SetDoubleStreamSource(primState, g_worldDraw->vd.worldVb, vertexOffset0, 0x2C, g_worldDraw->vld.layerVb,
 	                        tris->vertexLayerData, g_layerDataStride[primState->vertDeclType], tris->vertexCount);
 }
+
+// ---- lit world triangles --------------------------------------------------------------------------------------------
+
+struct GfxBspSurfIter
+{
+	const unsigned int *current;
+	const unsigned int *end;
+	const unsigned int *mark;
+};
+
+// PS4 PDB GfxTrianglesDrawStream (the same layout in the Store build)
+struct GfxTrianglesDrawStream
+{
+	const void *viewProjectionMatrix;
+	const void *projectionMatrix;
+	float viewOrigin[3];
+	int needSubdomain;
+	GfxBspSurfIter *bspSurfIter;
+	const GfxTexture *reflectionProbeTexture;
+	const GfxTexture *lightmapPrimaryTexture;
+	const GfxTexture *lightmapSecondaryTexture;
+	unsigned int customSamplerFlags;
+};
+static_assert(__builtin_offsetof(GfxTrianglesDrawStream, customSamplerFlags) == 0x40, "GfxTrianglesDrawStream");
+
+// The draw of one run of surfaces (the PS4's R_GetDrawStreamSubdomainLevel and the indexed or instanced draw, out of
+// line in the Store build)
+void sub_140613320(GfxTrianglesDrawStream *drawStream, GfxCmdBufPrimState *primState, const GfxSurface *surf,
+                   unsigned int count, int primCount);
+
+extern void *unk_14A34B558;  // rgp.world
+
+// Store 140613550 (PS4 R_DrawTrianglesLit, gfx_d3d/r_draw_bsp.cpp:701): the iterator's runs of world surfaces, each
+// a header (the count of surfaces after the first, bit 16 for the list's end) and the first surface's index. Where the
+// surface's lightmap and probe change, the reflection probe (slot 1, customSamplerFlags & 1), secondary (slot 3, & 4)
+// and primary (slot 2, & 2) lightmaps are bound when they changed, their caches dropped when the pass samples none;
+// the vertex streams are set when the first vertex changes, then the run's triangles drawn. The PS4 server binds no
+// textures
+void R_DrawTrianglesLit(GfxTrianglesDrawStream *__restrict drawStream, GfxCmdBufContext context)
+{
+	unsigned int customSamplerFlags;
+	unsigned int useReflectionProbe;
+	unsigned int useLightmapSecondary;
+	unsigned int useLightmapPrimary;
+	const GfxTexture *reflectionProbeTexture;
+	const GfxTexture *lightmapPrimaryTexture;
+	const GfxTexture *lightmapSecondaryTexture;
+	const GfxTexture *reflectionProbeTextures;
+	const GfxTexture *lightmapSecondaryTextures;
+	const GfxTexture *lightmapPrimaryTextures;
+	const GfxTexture *texture;
+	GfxBspSurfIter *bspSurfIter;
+	GfxCmdBufState *state;
+	ID3D11DeviceContext *device;
+	unsigned int header;
+	unsigned int surfIndex;
+	unsigned int count;
+	unsigned short lastLaf;
+	unsigned int lastFirstVertex;
+	const GfxSurface *surfaces;
+	const GfxSurface *surf;
+	const GfxSurface *lastSurf;
+	unsigned long long laf;
+	int indexCount;
+
+	customSamplerFlags = drawStream->customSamplerFlags;
+	reflectionProbeTexture = drawStream->reflectionProbeTexture;
+	lightmapPrimaryTexture = drawStream->lightmapPrimaryTexture;
+	lightmapSecondaryTexture = drawStream->lightmapSecondaryTexture;
+	useReflectionProbe = customSamplerFlags & 1;
+	useLightmapPrimary = customSamplerFlags & 2;
+	useLightmapSecondary = customSamplerFlags & 4;
+	bspSurfIter = drawStream->bspSurfIter;
+	state = context.state;
+	device = state->prim.device;
+	reflectionProbeTextures = g_worldDraw->reflectionProbeTextures;
+	lightmapSecondaryTextures = g_worldDraw->lightmapSecondaryTextures;
+	lightmapPrimaryTextures = g_worldDraw->lightmapPrimaryTextures;
+	lastLaf = 0xFF20;
+	lastFirstVertex = 0xFFFFFFFF;
+	header = *bspSurfIter->current;
+	do
+	{
+		count = header & 0xFFFF;
+		bspSurfIter->current++;
+		surfIndex = *bspSurfIter->current;
+		bspSurfIter->current++;
+		surfaces = ((const GfxWorld *)unk_14A34B558)->dpvs.surfaces;
+		surf = &surfaces[surfIndex];
+		laf = surf->laf;
+		if ((unsigned short)laf != lastLaf)
+		{
+			lastLaf = (unsigned short)laf;
+			if (!useReflectionProbe)
+			{
+				reflectionProbeTexture = nullptr;
+			}
+			else
+			{
+				texture = &reflectionProbeTextures[(laf >> 8) & 0xFF];
+				if (reflectionProbeTexture != texture)
+				{
+					reflectionProbeTexture = texture;
+					ComCall<void>(device, CTX_PSSetShaderResources, 1u, 1u, &texture->shaderView);
+				}
+			}
+			if (!useLightmapSecondary)
+			{
+				lightmapSecondaryTexture = nullptr;
+			}
+			else
+			{
+				texture = &lightmapSecondaryTextures[laf & 0xFF];
+				if (lightmapSecondaryTexture != texture)
+				{
+					lightmapSecondaryTexture = texture;
+					ComCall<void>(device, CTX_PSSetShaderResources, 3u, 1u, &texture->shaderView);
+				}
+			}
+			if (!useLightmapPrimary)
+			{
+				lightmapPrimaryTexture = nullptr;
+			}
+			else
+			{
+				texture = &lightmapPrimaryTextures[laf & 0xFF];
+				if (lightmapPrimaryTexture != texture)
+				{
+					lightmapPrimaryTexture = texture;
+					ComCall<void>(device, CTX_PSSetShaderResources, 2u, 1u, &texture->shaderView);
+				}
+			}
+		}
+		lastSurf = &((const GfxWorld *)unk_14A34B558)->dpvs.surfaces[surfIndex + count];
+		indexCount = (int)(3 * lastSurf->triCount - surf->baseIndex + lastSurf->baseIndex);
+		if (lastFirstVertex != surf->firstVertex)
+		{
+			lastFirstVertex = surf->firstVertex;
+			R_SetStreamsForBspSurface(&state->prim, (const srfTriangles_t *)surf);
+		}
+		sub_140613320(drawStream, &state->prim, surf, count, indexCount / 3);
+		header = *bspSurfIter->current;
+	} while (!((header >> 16) & 1));
+	drawStream->reflectionProbeTexture = reflectionProbeTexture;
+	drawStream->lightmapPrimaryTexture = lightmapPrimaryTexture;
+	drawStream->lightmapSecondaryTexture = lightmapSecondaryTexture;
+}
