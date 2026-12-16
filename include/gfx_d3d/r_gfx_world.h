@@ -306,14 +306,33 @@ struct GfxStaticModelVertexLightingInfo  // 0x38 on PC (0x18 in the servers)
 	unsigned int numLightingValues;                // +0x34
 };
 
+struct GfxStaticModelLightmapInfo
+{
+	float offset[2];
+	float scale[2];
+	unsigned int lightmapIndex;
+};
+
 struct GfxStaticModelDrawInst  // 0xB0 on PC (0x90 in the servers)
 {
 	float placement[13];                                // origin, axis[3][3], scale
 	XModel *model;                                      // +0x38
 	float groundLighting[4];                            // +0x40
 	GfxStaticModelVertexLightingInfo vertexLightingInfo; // +0x50
-	unsigned char rest[0x28];                           // +0x88
+	GfxStaticModelLightmapInfo modelLightmapInfo;       // +0x88
+	unsigned short lightingHandle;                      // +0x9C
+	unsigned short cullDist;
+	unsigned short flags;                               // +0xA0
+	unsigned short staticModelId;
+	unsigned short primaryLightEnvIndex;
+	unsigned char reflectionProbeIndex;                 // +0xA6
+	unsigned char firstMtlSkinIndex;
+	unsigned char sunShadowFlags;                       // +0xA8
+	unsigned char pad[7];
 };
+static_assert(sizeof(GfxStaticModelDrawInst) == 0xB0, "GfxStaticModelDrawInst");
+static_assert(__builtin_offsetof(GfxStaticModelDrawInst, lightingHandle) == 0x9C, "GfxStaticModelDrawInst");
+static_assert(__builtin_offsetof(GfxStaticModelDrawInst, reflectionProbeIndex) == 0xA6, "GfxStaticModelDrawInst");
 
 struct GfxWorldDpvsStatic  // 0x118 on PC (0xE0 in the servers)
 {

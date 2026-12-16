@@ -131,12 +131,12 @@ SIGS = {(CTX, slot * 8): sig for slot, (sig, _) in CONTEXT_METHODS.items()}
 SIGS.update({(VIEW, 2 * 8): "", (RES, 2 * 8): "", (STATE, 2 * 8): ""})  # Release
 
 
-def install(w, extra_sigs=None, extra_results=None):
-    """A model with a context object (model.ctx) as the current machine's COM model."""
+def install(w, extra_sigs=None, extra_results=None, dumps=None):
+    """A model with a context object (model.ctx) as the current machine's COM model; dumps as ComModel's."""
     M["m"] = w.m
     results = {(CTX, slot * 8): fn for slot, fn in DETAIL.items()}
     results.update(extra_results or {})
-    model = ComModel({**SIGS, **(extra_sigs or {})}, results)
+    model = ComModel({**SIGS, **(extra_sigs or {})}, results, dumps)
     model.mapped, model.map_result = {}, 0
     model.bound_rtv = model.bound_dsv = 0
     model.install(w.m)
