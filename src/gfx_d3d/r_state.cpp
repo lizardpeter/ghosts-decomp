@@ -1155,4 +1155,21 @@ void R_UpdateViewport(GfxCmdBufSourceState *source, const GfxViewport *viewport)
 	offset[0] = (float)x * invWidth + halfWidth;
 	source->constVersions[CONST_CLIP_SPACE_LOOKUP_OFFSET]++;
 }
+
+void R_Set3D(GfxCmdBufSourceState *source);  // gfx_d3d/r_state_utils.cpp
+
+// Store 140661780 (PS4 R_DrawSurfs_Viewport, gfx_d3d/r_state.cpp:3846; R_GetViewport, the viewport and scissor set
+// and R_UpdateViewport are inline): switches to the 3D view and, when the viewport is dirty, sets the viewport and
+// a scissor rectangle of the same size
+void R_DrawSurfs_Viewport(GfxCmdBufContext context)
+{
+	GfxViewport viewport;
+
+	R_Set3D(context.source);
+	if (!(context.source->flags & GFX_SOURCE_VIEWPORT_IS_DIRTY))
+		return;
+	R_GetViewport(context.source, &viewport);
+	R_SetViewportAndScissorSeparate(context.state, &viewport, &viewport);
+	R_UpdateViewport(context.source, &viewport);
+}
 // ==== END per-frame ====

@@ -1,5 +1,8 @@
 """Differential cases for the Store build's tessellation buffer (gfx_d3d/rb_shade.cpp), R_SetVertexData
-(gfx_d3d/r_shade.cpp) and the viewport functions R_GetViewport and R_UpdateViewport (gfx_d3d/r_state.cpp).
+(gfx_d3d/r_shade.cpp) and the viewport functions R_GetViewport, R_UpdateViewport and R_DrawSurfs_Viewport
+(gfx_d3d/r_state.cpp). R_DrawSurfs_Viewport runs the game's R_Set3D on a source whose view mode and 3D view
+parameters are random, and sets the viewport and scissor on gfxCmdBufState, which starts with them equal to the new
+ones, one field off, or random.
 
 The back end draws `tess` with its own state (gfxCmdBufState) on a model context (d3dctx.py). Callees that are
 tested on their own elsewhere are faked where their inputs would need a whole material system (the pass setup in
@@ -80,6 +83,28 @@ def _update_viewport_input(r, seed):
         w.write(_source_va() + 0x2CFC, bytes([rr.getrandbits(8)]))
         w.write(_source_va() + 0x2900, bytes(rr.getrandbits(8) for _ in range(0x246)))
     return {"args": [_source_va(), vp], "setup": setup}
+
+
+def _draw_surfs_viewport_input(r, seed):
+    def setup(w):
+        rr = random.Random(seed)
+        model = _install(w)
+        _source_viewport(w, rr)
+        w.write(va("g_drawConsts") + 0x60, struct.pack("<f", rr.choice(SCALES)))
+        w.write(_source_va() + 0x2CFC, bytes([rr.getrandbits(8)]))
+        w.write(_source_va() + 0x2900, bytes(rr.getrandbits(8) for _ in range(0x246)))
+        w.u64(_source_va() + 0x2C28, w.alloc(bytes(rr.getrandbits(8) for _ in range(0x400))))
+        st = _new_state(model)
+        k = rr.random()
+        vp = list(struct.unpack("<4i", bytes(w.m.mu.mem_read(_source_va() + 0x2CC0, 16)))) if k < 0.5 else \
+            [rr.randrange(-50, 2000) for _ in range(4)]
+        if 0.25 <= k < 0.5:
+            vp[rr.randrange(4)] += 1
+        _put(st, 0x2354, "4i", *vp)
+        _put(st, 0x2344, "4i", *(vp if rr.random() < 0.6 else [rr.randrange(-50, 2000) for _ in range(4)]))
+        _put(st, 0x1BB8, "II", rr.getrandbits(32), rr.getrandbits(32))
+        w.write(_state_va(), bytes(st))
+    return {"args": [struct.pack("<QQ", _source_va(), _state_va())], "setup": setup}
 
 
 # ---- RB_SetTessTechnique, RB_TessOverflow, RB_EndTessSurface ---------------------------------------------------------
@@ -241,6 +266,7 @@ CASES = [
     _case("?R_GetViewport@@YAXPEBUGfxCmdBufSourceState@@PEAUGfxViewport@@@Z", "void", _inputs(_get_viewport_input, 62, 200)),
     _case("?R_UpdateViewport@@YAXPEAUGfxCmdBufSourceState@@PEBUGfxViewport@@@Z", "void",
           _inputs(_update_viewport_input, 63, 150)),
+    _case("?R_DrawSurfs_Viewport@@YAXUGfxCmdBufContext@@@Z", "void", _inputs(_draw_surfs_viewport_input, 69, 300)),
     _case("?RB_SetTessTechnique@@YAXPEBUMaterial@@W4MaterialTechniqueType@@W4GfxPrimStatsTarget@@@Z", "void",
           _material_args(_inputs(_set_tess_technique_input, 64, 120)), fakes={FLUSH: _flush_fake}),
     _case("?RB_TessOverflow@@YAXXZ", "void", _inputs(_overflow_input, 65, 30), fakes={FLUSH: _flush_fake}),
