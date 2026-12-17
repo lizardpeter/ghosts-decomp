@@ -1248,3 +1248,4 @@ iw6mp64_MSStore_ship	140186520	matches	src/cgame/cg_watermark.cpp	differential t
 iw6mp64_MSStore_ship	1405149C0	matches	include/gfx_d3d/r_dx.h	differential test against the Store build (emulated, automatic inputs); header inline, the linker kept one out-of-line copy with R_LockImmediateContextWithPump inlined
 iw6_ds_ps4	140005740	matches	include/gfx_d3d/r_dx.h	differential test (emulated, automatic inputs); header inline (r_globals_d3d.h:584), the linker kept one out-of-line copy
 iw6_ds_ps4	1400057B0	matches	include/gfx_d3d/r_dx.h	differential test (emulated, automatic inputs); header inline (r_globals_d3d.h:613), the linker kept one out-of-line copy
+iw6mp64_MSStore_ship	140514F40	matches	src/ui/ui_playlists.cpp	differential test against the Store build (emulated, COM model; the decoder, Image_Register and the lock as logged fakes; the cleared mapping compared whole)

@@ -10,7 +10,10 @@
 #include "gfx_d3d/r_dxgi.h"
 #include "gfx_d3d/r_image.h"
 
-extern "C" float log10f(float x);
+extern "C" {
+float log10f(float x);
+void *memset(void *dest, int value, unsigned long long size);
+}
 
 #define POPULATION_GRAPH_SIZE 256
 #define POPULATION_GRAPH_SHIFT 7        // columns are drawn 7 to the left, wrapping
@@ -89,4 +92,55 @@ bool sub_140514C10(const unsigned char *population)
 	ComCall<unsigned int>(staging, UNK_Release);
 	R_UnlockImmediateContext();
 	return true;
+}
+
+// The image decoder the Store build links (name unknown; its info, scratch-buffer and decode entry points)
+int sub_140699D30(const void *data, int dataSize, int *width, int *height, int *components);
+void sub_14069A6E0(void *scratch, int scratchSize);  // hands the decoder a scratch buffer unless it has one
+void sub_140699D10();                                // takes the scratch buffer back
+void *sub_14069A620(const void *data, int dataSize, void *dest, int destWidth, int destHeight, int destX, int destY,
+                    int bytesPerPixel, unsigned int destPitch, int unknown1, int unknown2, void (*callback1)(),
+                    void (*callback2)());
+void sub_140514F30();  // the decoder callbacks 140514F40 passes (names unknown)
+void sub_140514A60();
+
+// Store 140514F40 (name unknown; called from 1401B8C65, 1401B8E86, 140447B24, 1404494C3 and 14050A229): decodes an
+// image file in memory into the named image when it fits, centred horizontally when its aspect ratio differs, through
+// a cleared, CPU-written staging copy of the image's texture. Returns whether the decoder produced the image
+bool sub_140514F40(const char *imageName, const void *data, int dataSize, void *scratch, int scratchSize)
+{
+	GfxImage *image;
+	int width;
+	int height;
+	int components;
+	D3D11_TEXTURE2D_DESC desc;
+	ID3D11Texture2D *staging;
+	D3D11_MAPPED_SUBRESOURCE mapped;
+	int destX;
+	void *decoded;
+
+	image = Image_Register(imageName, 0, 3);
+	if (!sub_140699D30(data, dataSize, &width, &height, &components) || width > image->width ||
+	    height > image->height)
+		return false;
+	R_LockImmediateContextWithPumpOnMain();
+	ComCall<void>(image->texture.basemap.map, TEX2D_GetDesc, &desc);
+	desc.Usage = D3D11_USAGE_STAGING;
+	desc.BindFlags = 0;
+	desc.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;
+	ComCall<HRESULT>(dx.d3d11device, DEV_CreateTexture2D, &desc, (const void *)nullptr, &staging);
+	ComCall<HRESULT>(dx.immediateContext, CTX_Map, (ID3D11Resource *)staging, 0u, D3D11_MAP_WRITE, 0u, &mapped);
+	memset(mapped.pData, 0, image->height * mapped.RowPitch);
+	sub_14069A6E0(scratch, scratchSize);
+	destX = 0;
+	if ((float)image->width / (float)image->height != (float)width / (float)height)
+		destX = ((int)((float)height / (float)image->height * (float)image->width) - width) / 2;
+	decoded = sub_14069A620(data, dataSize, mapped.pData, image->width, image->height, destX, 0, 4, mapped.RowPitch, 1,
+	                        0, sub_140514F30, sub_140514A60);
+	sub_140699D10();
+	ComCall<void>(dx.immediateContext, CTX_Unmap, (ID3D11Resource *)staging, 0u);
+	ComCall<void>(dx.immediateContext, CTX_CopyResource, image->texture.basemap.resource, (ID3D11Resource *)staging);
+	ComCall<unsigned int>(staging, UNK_Release);
+	R_UnlockImmediateContext();
+	return decoded != nullptr;
 }
