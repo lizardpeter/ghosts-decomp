@@ -1232,3 +1232,4 @@ iw6mp64_MSStore_ship	1401AAD20	matches	src/gfx_d3d/r_state.cpp	differential test
 iw6mp64_MSStore_ship	1401ACAD0	matches	src/gfx_d3d/r_compute.cpp	differential test against the Store build (emulated, COM model; R_ProcessWorkerCmdsWithTimeout and sub_1401AC700 as logged fakes)
 iw6mp64_MSStore_ship	14062BED0	matches	src/gfx_d3d/r_image.cpp	differential test against the Store build (emulated, COM model; DB_EnumXAssets_FastFile and the sort as logged fakes)
 iw6mp64_MSStore_ship	140631850	matches	src/gfx_d3d/r_init.cpp	differential test against the Store build (emulated, COM model; user32 and AGS imports modelled)
+iw6mp64_MSStore_ship	14068FEA0	matches	src/gfx_d3d/rb_tess.cpp	differential test against the Store build (emulated, COM model; R_ClearDomainTexture and R_SetDomainTexture as logged fakes; inputs keep the slots it reads initialized)
