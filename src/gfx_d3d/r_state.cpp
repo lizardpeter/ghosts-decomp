@@ -420,6 +420,50 @@ void sub_1401AAB70()
 		ComCall<long>(dx.d3d11device, DEV_CreateSamplerState, (const D3D11_SAMPLER_DESC *)&desc, &unk_1430D5C28);
 	}
 }
+
+#include "gfx_d3d/r_dxgi.h"
+#include "gfx_d3d/r_image.h"
+
+// NVIDIA GameWorks multi-resolution shading (GFSDK_MultiRes.win64.dll): the library's object, whose table holds
+// start-up (0), configure (1), shut-down (2) and set-depth (4)
+extern void *unk_1430D5C58;
+extern IDXGISwapChain *unk_14A385300;  // the window's swap chain
+extern ID3D11Resource *unk_14A385308;  // the scene's depth-stencil texture
+extern GfxRenderTarget gfxRenderTargets[];
+
+#define R_RENDERTARGET_FLOAT_Z 7  // the Store build's id (6 in the servers, which lack the letterbox target)
+
+// What the multi-resolution configure call is given (the library's layout; only these are written)
+struct MultiResConfig
+{
+	unsigned int width;
+	unsigned int height;
+	DXGI_FORMAT format;
+	unsigned int unk_0C;
+	unsigned int unk_10;
+};
+
+// Store 1401AAD20 (name unknown; one of the GameWorks start-ups sub_1401AB1C0 runs on a reset): restarts multi-res
+// shading on the device for the scene's size and format, and hands it the float depth target's texture when the
+// scene has a depth-stencil texture. The swap chain's description is read and not used.
+void sub_1401AAD20()
+{
+	DXGI_SWAP_CHAIN_DESC swapChainDesc;
+	MultiResConfig config;
+
+	ComCall<void>(unk_1430D5C58, 2);
+	ComCall<void>(unk_1430D5C58, 0, dx.d3d11device);
+	ComCall<long>(unk_14A385300, SWAPCHAIN_GetDesc, &swapChainDesc);
+	config.format = gfxRenderTargets[R_RENDERTARGET_SCENE].format;
+	config.width = vidConfig.sceneWidth;
+	config.height = vidConfig.sceneHeight;
+	config.unk_0C = 1;
+	config.unk_10 = 0;
+	ComCall<void>(unk_1430D5C58, 1, dx.d3d11device, &config);
+	if (unk_14A385308)
+		ComCall<void>(unk_1430D5C58, 4, dx.d3d11device,
+		              gfxRenderTargets[R_RENDERTARGET_FLOAT_Z].imageAndSurfaces[0].image->texture.basemap.resource);
+}
 // ==== END states ====
 
 // ==== BEGIN per-frame ====

@@ -341,6 +341,33 @@ def _apex_input(r, seed):
     return {"args": [], "setup": setup}
 
 
+# The multi-resolution shading restart: the library object and the swap chain are COM model objects; its configure
+# call's 0x14 bytes are logged, the scene size, the scene target's format, the float Z target's texture and whether
+# the scene has a depth-stencil texture are random.
+MULTIRES_SIGS = {(UNK, 0): "p", (UNK, 8): "pp", (UNK, 0x10): "", (UNK, 0x20): "pp", ("IDXGISwapChain", 12 * 8): "p"}
+
+
+def _multires_input(r, seed):
+    size = (r.getrandbits(32), r.getrandbits(32))
+    fmt = r.getrandbits(32)
+    has_depth = r.random() < 0.6
+
+    def setup(w):
+        M["m"] = w.m
+        model = ComModel(MULTIRES_SIGS, {}, {(UNK, 8): {1: 0x14}})
+        model.install(w.m)
+        w.u64(_dx(0x08), model.new(DEV))
+        w.u64(va("unk_1430D5C58"), model.new(UNK))
+        w.u64(va("unk_14A385300"), model.new("IDXGISwapChain"))
+        w.u64(va("unk_14A385308"), model.new("ID3D11Resource") if has_depth else 0)
+        w.u32(va("vidConfig"), size[0])
+        w.u32(va("vidConfig") + 4, size[1])
+        targets = va("gfxRenderTargets")
+        w.u32(targets + 3 * 0x50 + 0x48, fmt)
+        w.u64(targets + 7 * 0x50, w.alloc(struct.pack("<Q", model.new("ID3D11Resource")) + bytes(0x40)))
+    return {"args": [], "setup": setup}
+
+
 # ---- r_shader.cpp -------------------------------------------------------------------------------------------------
 
 SHADER_SLOTS = {"compute": 18, "domain": 17, "hull": 16, "pixel": 15, "vertex": 12}
@@ -664,6 +691,7 @@ CASES = [
     _case("?sub_140662850@@YAXPEAUD3D11_SAMPLER_DESC@@I@Z", "void", _inputs(_sampler_desc_input, 0x2850, 300)),
     _case("?sub_14065FE60@@YAXXZ", "void", _inputs(_samplers_input, 0xFE60, 25)),
     _case("?sub_1401AAB70@@YAXXZ", "void", _inputs(_apex_input, 0xAB70, 40)),
+    _case("?sub_1401AAD20@@YAXXZ", "void", _inputs(_multires_input, 0xAD20, 60)),
     *[_case(sym, "void", _inputs(lambda r, s, k=kind, rl=reload: _shader_input(r, s, k, rl),
                                  0x3A00 + 16 * list(SHADER_SLOTS).index(kind) + reload, 120),
             observe={"?Sys_TempPriorityAtLeastNormalBegin@@YAXPEAUTempPriority@@@Z": "",
