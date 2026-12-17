@@ -1239,3 +1239,7 @@ iw6mp64_MSStore_ship	1401A9990	matches	src/gfx_d3d/rb_daltonize.cpp	differential
 iw6_ds_ps4	140013C50	compiles	src/gfx_d3d/rb_daltonize.cpp	the server build rounds each channel with floorf where the Store build widens it and calls floor; src follows the Store build and matches there
 iw6_ds_ps4	140013BB0	compiles	src/gfx_d3d/rb_daltonize.cpp	the server build allocates image program 0x18 where the Store build's is 0x1A (two programs more before it), and creates the texture through its stubbed loader; src follows the Store build and matches there
 iw6_ds_ps4	140013C20	matches	src/gfx_d3d/rb_daltonize.cpp	differential test against the server build (emulated, automatic inputs)
+iw6mp64_MSStore_ship	1401B0F00	matches	src/gfx_d3d/r_macroclut.cpp	differential test against the Store build (emulated, COM model; R_Macroclut_Gen_LowMidHighColorize as a logged fake that fills its destination)
+iw6mp64_MSStore_ship	1401B06E0	matches	src/gfx_d3d/r_macroclut.cpp	differential test against the Store build (emulated; R_Macroclut_Generate as a logged fake)
+iw6_ds_ps4	140014F10	matches	src/gfx_d3d/r_macroclut.cpp	differential test against the server build (emulated, COM model; the same cases as the Store build's)
+iw6_ds_ps4	1400146D0	matches	src/gfx_d3d/r_macroclut.cpp	differential test against the server build (emulated; the same cases as the Store build's)
