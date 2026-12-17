@@ -10,6 +10,7 @@
 #include "gfx_d3d/com_call.h"
 #include "gfx_d3d/r_dx.h"
 #include "gfx_d3d/r_image.h"
+#include "gfx_d3d/r_state_d3d11.h"
 #include "qcommon/cmd.h"
 #include "qcommon/dvar.h"
 #include "qcommon/qcommon.h"
@@ -828,5 +829,146 @@ void R_ImageList_f()
 			break;
 		}
 	}
+}
+// ==== END images ====
+
+// ==== BEGIN images ====
+// The image streaming update (Store build only; names unknown). The streaming code queues copies of pixel data,
+// and per image a request to move to a larger (1) or smaller (2) stream level, flagging the image's pool index in a
+// bit set; this runs the copies and the flagged requests on the render thread.
+extern "C" void Com_Memcpy(void *dest, const void *src, const unsigned int count);  // universal/com_shared.cpp
+
+#define STREAM_IMAGE_COUNT 0x18A0
+#define STREAM_REQUEST_LOAD 1    // up to the requested level, keeping the smaller levels' mips already on the card
+#define STREAM_REQUEST_DROP 2    // down to the level below the given one
+
+struct GfxStreamCopy  // 0x18
+{
+	void *dest;
+	const void *src;
+	unsigned long long size;
+};
+
+struct GfxStreamRequest  // 0xC
+{
+	int type;
+	unsigned int imageIndex;
+	unsigned int level;
+};
+
+extern GfxStreamCopy unk_14A344280[0x100];                       // the queued copies
+extern unsigned int unk_14A345A80[STREAM_IMAGE_COUNT / 32];      // images with a request, most significant bit first
+extern GfxStreamRequest unk_14A345D94[];                         // the requests
+extern int unk_14A346994;                                        // their count
+extern unsigned int unk_14A3469A0;                               // name unknown; cleared with the copy count
+extern unsigned int unk_14A3469A4;                               // the queued copies' count
+extern int unk_14A3469B0;                                        // pixel memory was freed since the last fence
+extern int unk_14A346A00;                                        // set while unk_14A346A08 is in flight
+extern ID3D11Query *unk_14A346A08;
+GfxImage *sub_14036CC40(unsigned int imageIndex);  // the image pool's entry (145A48648 + index * 0x68)
+void sub_14062DCD0(GfxImage *image);               // frees the image's streamed pixel data (loadDef), sets 14A3469B0
+void sub_140377580();                              // name unknown: the streaming code's next requests
+
+// Store 14062CE00 (name unknown; called from 14062D4BA, 14062DFBB and 140670D6C): under the immediate context lock,
+// runs the queued copies, then for each flagged image its request: a load creates the texture at the requested
+// level (sub_14062B110), copies the mips the current texture already has into it, uploads the new level's pixels
+// (sub_14062B580), releases the old texture and frees the pixel data; a drop creates the texture one level down
+// and copies its mips from the current one. Each request found is removed (the last moved into its place). With
+// pixel memory freed it ends the next fence query and waits for it (so the memory isn't reused before the GPU is
+// done) and marks it in flight for sub_14062DFF0
+void sub_14062CE00()
+{
+	unsigned int copyIndex;
+	unsigned int wordIndex;
+	unsigned int bits;
+	unsigned int bit;
+	unsigned int imageIndex;
+	GfxImage *image;
+	int requestIndex;
+	unsigned int level;
+	unsigned int levelCount;
+	const unsigned char *data;
+	GfxTexture texture;
+	ID3D11Query *fence;
+
+	R_LockImmediateContextWithPumpOnMain();
+	for (copyIndex = 0; copyIndex < unk_14A3469A4; copyIndex++)
+		Com_Memcpy(unk_14A344280[copyIndex].dest, unk_14A344280[copyIndex].src,
+		           (unsigned int)unk_14A344280[copyIndex].size);
+	for (wordIndex = 0; wordIndex < STREAM_IMAGE_COUNT; wordIndex += 32)
+	{
+		bits = unk_14A345A80[wordIndex / 32];
+		unk_14A345A80[wordIndex / 32] = 0;
+		while (bits && (bit = __builtin_clz(bits)) < 32)
+		{
+			bits &= ~(0x80000000u >> bit);
+			imageIndex = wordIndex + bit;
+			image = sub_14036CC40(imageIndex);
+			for (requestIndex = 0; requestIndex < unk_14A346994; requestIndex++)
+			{
+				if (unk_14A345D94[requestIndex].imageIndex == imageIndex)
+					break;
+			}
+			if (requestIndex >= unk_14A346994)
+				continue;
+			if (unk_14A345D94[requestIndex].type == STREAM_REQUEST_LOAD)
+			{
+				data = (const unsigned char *)image->loadDef;
+				level = unk_14A345D94[requestIndex].level;
+				if (image->texture.basemap.resource)
+					sub_1401B0060(image);
+				sub_14062B110(image, level, &texture);
+				if (level && image->texture.basemap.resource)
+					sub_14062AB70(&texture, 1, image, 0, image->levelCount - 1);
+				sub_14062B580(&texture, image, level, data);
+				sub_14062B500(image);
+				image->texture = texture;
+				sub_14062DCD0(image);
+			}
+			else if (unk_14A345D94[requestIndex].type == STREAM_REQUEST_DROP)
+			{
+				level = unk_14A345D94[requestIndex].level - 1;
+				levelCount = image->streamLevels[level].cardMemoryAndLevelCount >> 26;
+				sub_1401B0060(image);
+				sub_14062B110(image, level, &texture);
+				sub_14062AB70(&texture, 0, image, 1, levelCount);
+				sub_14062B500(image);
+				image->texture = texture;
+			}
+			if (requestIndex == unk_14A346994 - 1)
+			{
+				unk_14A345D94[requestIndex].type = 0;
+				unk_14A345D94[requestIndex].imageIndex = 0;
+				unk_14A345D94[requestIndex].level = 0;
+			}
+			else
+			{
+				unk_14A345D94[requestIndex] = unk_14A345D94[unk_14A346994 - 1];
+				unk_14A345D94[unk_14A346994 - 1].type = 0;
+				unk_14A345D94[unk_14A346994 - 1].imageIndex = 0;
+				unk_14A345D94[unk_14A346994 - 1].level = 0;
+			}
+			unk_14A346994--;
+		}
+	}
+	unk_14A3469A0 = 0;
+	unk_14A3469A4 = 0;
+	sub_140377580();
+	if (unk_14A3469B0)
+	{
+		unk_14A3469B0 = 0;
+		unk_14A346A00 = 1;
+		R_LockImmediateContextWithPumpOnMain();
+		unk_14A346A08 = dx.fencePool[dx.nextFence];
+		dx.nextFence = (dx.nextFence + 1) & 31;
+		do
+		{
+			fence = unk_14A346A08;
+			ComCall<unsigned int>(fence, ASYNC_GetDataSize);
+		} while (ComCall<long>(dx.immediateContext, CTX_GetData, fence, (void *)nullptr, 0u, 0u) == S_FALSE);
+		ComCall<void>(dx.immediateContext, CTX_End, unk_14A346A08);
+		R_UnlockImmediateContext();
+	}
+	R_UnlockImmediateContext();
 }
 // ==== END images ====
