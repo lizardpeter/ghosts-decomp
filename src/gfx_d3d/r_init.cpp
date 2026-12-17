@@ -113,7 +113,6 @@ struct NV_GET_CURRENT_SLI_STATE
 extern "C" int NvAPI_D3D_GetCurrentSLIState(void *pDevice, NV_GET_CURRENT_SLI_STATE *pSliState);
 
 extern bool unk_14A37D580;  // set when the device is created (name unknown)
-#define WAIT_TIMEOUT 0x102
 #define WM_USER 0x0400
 #define SW_SHOW 5
 

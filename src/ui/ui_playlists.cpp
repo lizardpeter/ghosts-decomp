@@ -20,7 +20,6 @@ extern "C" float log10f(float x);
 #define POPULATION_COLOR_BAR 0xFEFFFFFF
 
 GfxImage *Image_Register(const char *imageName, unsigned char semantic, int imageTrack);  // gfx_d3d/r_image.cpp
-void R_LockImmediateContextWithPumpOnMain();  // gfx_d3d/r_globals_d3d.h
 void sub_140536260(void *dest, int value, unsigned long long size);  // a memset (name unknown)
 
 // Store 140514C10 (name unknown; 140514A70 calls it with the population data): when the image is 256x256, copies its

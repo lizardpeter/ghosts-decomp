@@ -125,4 +125,30 @@ static inline void R_UnlockImmediateContext()
 		dx.immediateContextThreadId = 0xFFFFFFFF;
 	ReleaseMutex(dx.immediateContextMutex);
 }
+
+// PS4 PDB gfx_d3d/r_globals_d3d.h:584 and :613: the lock taken on the main thread keeps the window responsive, waiting
+// a millisecond at a time and pumping the messages (Sys_LoadingKeepAlive) in between. The Store build has
+// R_LockImmediateContextWithPumpOnMain out of line (1405149C0) with R_LockImmediateContextWithPump inlined into it,
+// and inlines both elsewhere
+bool Sys_IsMainThread();      // qcommon/threads.h
+void Sys_LoadingKeepAlive();  // win32/win_main.cpp
+
+#define WAIT_TIMEOUT 0x102
+
+inline void R_LockImmediateContextWithPump()
+{
+	while (WaitForSingleObject(dx.immediateContextMutex, 1) == WAIT_TIMEOUT)
+		Sys_LoadingKeepAlive();
+	if (dx.immediateContextLockCount == 0)
+		dx.immediateContextThreadId = GetCurrentThreadId();
+	++dx.immediateContextLockCount;
+}
+
+inline void R_LockImmediateContextWithPumpOnMain()
+{
+	if (Sys_IsMainThread())
+		R_LockImmediateContextWithPump();
+	else
+		R_LockImmediateContext();
+}
 // ==== END device ====

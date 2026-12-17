@@ -53,7 +53,6 @@ void Sleep(unsigned long dwMilliseconds);
 }
 
 void Sys_CheckQuitRequest();
-void R_LockImmediateContextWithPumpOnMain();
 long R_CreateBufferInternal(const D3D11_BUFFER_DESC *desc, const D3D11_SUBRESOURCE_DATA *initialData,
                             ID3D11Buffer **buffer);
 void R_BuildSubDomainRangeConstantBuffers();

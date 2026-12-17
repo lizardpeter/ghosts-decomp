@@ -1244,3 +1244,7 @@ iw6mp64_MSStore_ship	1401B06E0	matches	src/gfx_d3d/r_macroclut.cpp	differential 
 iw6_ds_ps4	140014F10	matches	src/gfx_d3d/r_macroclut.cpp	differential test against the server build (emulated, COM model; the same cases as the Store build's)
 iw6_ds_ps4	1400146D0	matches	src/gfx_d3d/r_macroclut.cpp	differential test against the server build (emulated; the same cases as the Store build's)
 iw6mp64_MSStore_ship	140514C10	matches	src/ui/ui_playlists.cpp	differential test against the Store build (emulated, COM model; every pixel of the mapped staging texture compared; Image_Register and the lock as logged fakes)
+iw6mp64_MSStore_ship	140186520	matches	src/cgame/cg_watermark.cpp	differential test against the Store build (emulated, COM model; the console id lookup, Image_Register, the drawing and the thread checks as logged fakes)
+iw6mp64_MSStore_ship	1405149C0	matches	include/gfx_d3d/r_dx.h	differential test against the Store build (emulated, automatic inputs); header inline, the linker kept one out-of-line copy with R_LockImmediateContextWithPump inlined
+iw6_ds_ps4	140005740	matches	include/gfx_d3d/r_dx.h	differential test (emulated, automatic inputs); header inline (r_globals_d3d.h:584), the linker kept one out-of-line copy
+iw6_ds_ps4	1400057B0	matches	include/gfx_d3d/r_dx.h	differential test (emulated, automatic inputs); header inline (r_globals_d3d.h:613), the linker kept one out-of-line copy
