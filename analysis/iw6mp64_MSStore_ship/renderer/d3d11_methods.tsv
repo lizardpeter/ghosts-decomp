@@ -69,8 +69,8 @@ device	39	GetDeviceRemovedReason	1	1
 swapchain	9	GetBuffer	1	1
 swapchain	10	SetFullscreenState	1	1
 swapchain	12	GetDesc	1	1
-unknown	0	QueryInterface	4	2
-unknown	1	AddRef	14	9
+unknown	0	QueryInterface	1	1
+unknown	1	AddRef	12	8
 unknown	2	Release	103	46
 unknown	7	slot7	36	27
 unknown	8	slot8	28	18

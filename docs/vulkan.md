@@ -24,14 +24,15 @@ context is `GfxCmdBufState.prim.device`, at offset 0.
 
 `tools/renderer/d3d11_calls.py` finds every Direct3D and DXGI call in the Store build and the function it is in
 (`analysis/iw6mp64_MSStore_ship/renderer/`, generated; the tool's header says how objects are typed). The renderer
-is in two address ranges, `140340000`-`140370000` and `140600000`-`140690000`.
+is in two address ranges, `1403488B0`-`140370000` and `140600000`-`140690000`. Below `1403488B0` is client
+and online code, whose virtual calls (scalar deleting destructors at slot 0) only look like `IUnknown` ones.
 
 | | |
 | --- | ---: |
-| Functions that call Direct3D or DXGI | 207 |
-| Their code | 87,108 bytes |
-| Calls | 568: 255 on a device context, 79 on the device, 3 on the swap chain, 231 on other objects (mostly `Release`) |
-| Rebuilt and verified so far (`--progress`) | 206 functions (99.5%), 86,578 bytes (99.4%), 563 calls (99.1%) |
+| Functions that call Direct3D or DXGI | 206 |
+| Their code | 86,578 bytes |
+| Calls | 563: 255 on a device context, 79 on the device, 3 on the swap chain, 226 on other objects (mostly `Release`) |
+| Rebuilt and verified so far (`--progress`) | 206 functions (100%), 86,578 bytes (100%), 563 calls (100%) |
 
 Much more of the boundary is already rebuilt than in BO3 (11.6% there), because the frame, present and state work
 (docs/frame.md, docs/renderer.md) went through these functions first.
@@ -170,7 +171,8 @@ swap chain, shaders and set layouts, state objects, pipeline cache, and `GfxDevi
   on lavapipe, which runs a patch's invocations together; no Ghosts fork phase reads output control points.
 
 **Not done or not checked:**
-- **No game function calls the Vulkan device yet,** and none can until the whole boundary has one.
+- **No game function calls the Vulkan device yet:** the boundary is rebuilt in `src/`, but none of it has an
+  enhanced version that calls `GfxDevice`.
 - The device has only run on the software driver, never on a GPU or on Windows.
 - The triangle winding (`output_triangle_cw` as `VertexOrderCw`, with Vulkan's default upper-left domain origin) is
   not checked: the tests discard rasterization.
@@ -180,6 +182,6 @@ swap chain, shaders and set layouts, state objects, pipeline cache, and `GfxDevi
 
 ## The work, in order
 
-1. **Rebuild the rest of the boundary in `src/`,** verified function by function: 44 functions to go.
+1. **Rebuild the rest of the boundary in `src/`,** verified function by function: done (all 206, `--progress`).
 2. **The enhanced versions of the device-layer functions,** each calling `GfxDevice`.
 3. **Switch-over,** behind a setting until it matches: the main menu first, then a map.

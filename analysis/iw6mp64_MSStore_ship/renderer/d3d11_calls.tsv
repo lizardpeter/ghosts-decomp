@@ -15,11 +15,6 @@ function	name	offset	interface	slot	method	argc	typed_by	arity_fits	object
 1401ACAD0	FUN_1401acad0	1544	context	111	Flush		global		
 1401B0F00	FUN_1401b0f00	486	context	14	Map	5	global	yes	
 1401B0F00	FUN_1401b0f00	8258	context	15	Unmap	2	global	yes	
-140343DA0	FUN_140343da0	998	unknown	0	QueryInterface	1			
-140343DA0	FUN_140343da0	1962	unknown	0	QueryInterface	1			
-140343DA0	FUN_140343da0	2070	unknown	1	AddRef	0			
-140343DA0	FUN_140343da0	2317	unknown	1	AddRef	0			
-140343DA0	FUN_140343da0	2900	unknown	0	QueryInterface	1			
 140514C10	FUN_140514c10	842	device	5	CreateTexture2D	3	global		
 140514C10	FUN_140514c10	924	context	14	Map	5	global	yes	
 140514C10	FUN_140514c10	3224	context	15	Unmap	2	global	yes	

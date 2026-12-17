@@ -9,7 +9,6 @@ function	name	calls	typed_calls	interfaces	methods
 1401AC540	FUN_1401ac540	1	1	device	device.CreateShaderResourceView:1
 1401ACAD0	FUN_1401acad0	2	2	context	context.ExecuteCommandList:1 context.Flush:1
 1401B0F00	FUN_1401b0f00	2	2	context	context.Map:1 context.Unmap:1
-140343DA0	FUN_140343da0	5	0	unknown	unknown.AddRef:2 unknown.QueryInterface:3
 140514C10	FUN_140514c10	4	4	context,device	context.CopyResource:1 context.Map:1 context.Unmap:1 device.CreateTexture2D:1
 140514F40	FUN_140514f40	4	4	context,device	context.CopyResource:1 context.Map:1 context.Unmap:1 device.CreateTexture2D:1
 1406006B0	FUN_1406006b0	1	0	unknown	unknown.Release:1

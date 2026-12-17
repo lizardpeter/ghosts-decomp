@@ -93,8 +93,10 @@ MAKES = {("device", "CreateDeferredContext"): "context", ("device", "GetImmediat
 
 # The renderer's code in the Store build (docs/vulkan.md). Outside it only typed objects are reported.
 # The renderer's own code: the asset loaders that create its resources (gfx_d3d's *_load_db.cpp and r_*.cpp
-# creation functions, 140340000-140370000) and the back end (140600000-140690000). From the matched sources.
-RENDERER_RANGES = {"iw6mp64_MSStore_ship": [(0x140340000, 0x140370000), (0x140600000, 0x140690000)],
+# creation functions, from the first database/ object at 1403488B0 to 140370000) and the back end
+# (140600000-140690000). From the matched sources. Below 1403488B0 is client and online code
+# (client/splitscreen.cpp at 140345180): its scalar deleting destructor calls, slot 0 with one argument, are not COM.
+RENDERER_RANGES = {"iw6mp64_MSStore_ship": [(0x1403488B0, 0x140370000), (0x140600000, 0x140690000)],
                    "iw6sp64_MSStore_ship": []}
 # Where a backend state keeps the context it draws with (docs/vulkan.md).
 # DxGlobals `dx` (records/names.tsv) and the fields that hold the interfaces: d3d11device, immediateContext and
