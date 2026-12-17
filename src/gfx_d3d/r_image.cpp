@@ -5,10 +5,14 @@
 // for the texture creation functions, from Black Ops' r_image.cpp (Image_Create2DTexture_PC and friends, the D3D9
 // ancestors); the rest are unknown.
 
+#include "database/db_local.h"
+#include "database/xasset_type.h"
 #include "gfx_d3d/com_call.h"
 #include "gfx_d3d/r_dx.h"
 #include "gfx_d3d/r_image.h"
+#include "qcommon/cmd.h"
 #include "qcommon/dvar.h"
+#include "qcommon/qcommon.h"
 
 #define IW6_SOURCE "gfx_d3d/r_image.cpp"
 #include <iw6_static.h>
@@ -758,3 +762,71 @@ unsigned int sub_14062D6A0(const GfxImage *image)
 	} while (count < 4);
 	return count;
 }
+
+// ==== BEGIN images ====
+// The "imagelist" command (registered by 1406050D0). The Store build keeps the list's gathering, sort and the
+// texture descriptions it reads, but its prints are compiled out, so nothing is shown.
+#define IMAGE_PROG_COUNT 0x19E
+#define IMAGE_LIST_MAX 0x2000
+
+struct ImageList  // R_GetImageList's list in the other IW engines
+{
+	unsigned int count;
+	GfxImage *image[IMAGE_LIST_MAX];
+};
+
+// database/db_registry.cpp (Store 14036BED0, called through the thunk 140534BB0)
+void DB_EnumXAssets_FastFile(XAssetType type, void (*func)(XAssetHeader header, void *data), const void *inData,
+                             bool includeOverride);
+void R_AddImageToList(XAssetHeader header, void *data);  // Store 14062BEB0: list->image[list->count++] = image
+bool imagesort(GfxImage *image1, GfxImage *image2);      // Store 14062C5E0: cardMemory.platform[0] ascending
+// Store 14062A800: std::_Sort<GfxImage **, int, bool (*)(GfxImage *, GfxImage *)>, what std::sort(first, last,
+// imagesort) calls with the element count as its ideal
+void sub_14062A800(GfxImage **first, GfxImage **last, int ideal, bool (*pred)(GfxImage *, GfxImage *));
+
+// Store 14062BED0 (the "imagelist" command): the loaded images, with the code images when its argument is "all",
+// sorted; then each 2D, cube or 3D texture's description is read (and dropped with the prints)
+void R_ImageList_f()
+{
+	ImageList imageList;
+	D3D11_TEXTURE2D_DESC desc2D;
+	D3D11_TEXTURE3D_DESC desc3D;
+	unsigned int imageIndex;
+	GfxImage *image;
+
+	if (Cmd_Argc() == 2 && !I_stricmp(Cmd_Argv(1), "all"))
+	{
+		imageList.count = 0;
+		DB_EnumXAssets_FastFile(ASSET_TYPE_IMAGE, R_AddImageToList, &imageList, true);
+		for (imageIndex = 0; imageIndex < IMAGE_PROG_COUNT; ++imageIndex)
+		{
+			if (imageList.count >= IMAGE_LIST_MAX)
+				break;
+			if (g_imageProgs[imageIndex].mapType)
+				imageList.image[imageList.count++] = &g_imageProgs[imageIndex];
+		}
+	}
+	else
+	{
+		imageList.count = 0;
+		DB_EnumXAssets_FastFile(ASSET_TYPE_IMAGE, R_AddImageToList, &imageList, true);
+	}
+	sub_14062A800(imageList.image, &imageList.image[imageList.count], imageList.count, imagesort);
+	for (imageIndex = 0; imageIndex < imageList.count; ++imageIndex)
+	{
+		image = imageList.image[imageIndex];
+		if (!image->texture.basemap.resource)
+			continue;
+		switch (image->mapType)
+		{
+		case MAPTYPE_2D:
+		case MAPTYPE_CUBE:
+			ComCall<void>(image->texture.basemap.map, TEX2D_GetDesc, &desc2D);
+			break;
+		case MAPTYPE_3D:
+			ComCall<void>(image->texture.basemap.volmap, TEX3D_GetDesc, &desc3D);
+			break;
+		}
+	}
+}
+// ==== END images ====

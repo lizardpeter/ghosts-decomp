@@ -1230,3 +1230,4 @@ iw6_ds_ps4	1402EB230	compiles	src/gfx_d3d/r_model_lighting.cpp	the server build'
 iw6mp64_MSStore_ship	14063DCB0	matches	src/gfx_d3d/r_model_lighting.cpp	differential test against the Store build (emulated, COM model)
 iw6mp64_MSStore_ship	1401AAD20	matches	src/gfx_d3d/r_state.cpp	differential test against the Store build (emulated, COM model)
 iw6mp64_MSStore_ship	1401ACAD0	matches	src/gfx_d3d/r_compute.cpp	differential test against the Store build (emulated, COM model; R_ProcessWorkerCmdsWithTimeout and sub_1401AC700 as logged fakes)
+iw6mp64_MSStore_ship	14062BED0	matches	src/gfx_d3d/r_image.cpp	differential test against the Store build (emulated, COM model; DB_EnumXAssets_FastFile and the sort as logged fakes)
