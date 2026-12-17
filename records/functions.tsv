@@ -1249,3 +1249,5 @@ iw6mp64_MSStore_ship	1405149C0	matches	include/gfx_d3d/r_dx.h	differential test 
 iw6_ds_ps4	140005740	matches	include/gfx_d3d/r_dx.h	differential test (emulated, automatic inputs); header inline (r_globals_d3d.h:584), the linker kept one out-of-line copy
 iw6_ds_ps4	1400057B0	matches	include/gfx_d3d/r_dx.h	differential test (emulated, automatic inputs); header inline (r_globals_d3d.h:613), the linker kept one out-of-line copy
 iw6mp64_MSStore_ship	140514F40	matches	src/ui/ui_playlists.cpp	differential test against the Store build (emulated, COM model; the decoder, Image_Register and the lock as logged fakes; the cleared mapping compared whole)
+iw6mp64_MSStore_ship	14064F850	matches	src/gfx_d3d/r_rendertarget.cpp	differential test against the Store build (emulated; the render target initializers as logged fakes, the AddRefs on a COM model view)
+iw6_ds_ps4	1402F5060	compiles	src/gfx_d3d/r_rendertarget.cpp	the server build's image programs are two lower and its render target ids one or two lower, and it inlines R_InitRenderTargetImage for its first three targets; src follows the Store build and matches there

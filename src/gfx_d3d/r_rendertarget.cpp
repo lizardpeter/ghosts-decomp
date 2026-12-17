@@ -12,6 +12,7 @@
 #include "gfx_d3d/com_call.h"
 #include "gfx_d3d/r_dx.h"
 #include "gfx_d3d/r_image.h"
+#include "qcommon/dvar.h"
 
 #define IW6_SOURCE "gfx_d3d/r_rendertarget.cpp"
 #include <iw6_static.h>
@@ -33,6 +34,7 @@ struct MultisampledRenderTargetDef
 
 extern GfxRenderTarget gfxRenderTargets[];
 extern bool g_allocateMinimalResources;
+extern const dvar_t *r_nvidiaGPU;  // gfx_d3d/r_dvars.cpp
 IW6_STATIC const char *s_renderTargetNames[] IW6_AT("", "s_renderTargetNames");
 extern const MultisampledRenderTargetDef unk_1408A9070[12];  // name unknown
 extern "C" const GUID IID_ID3D11Texture2D;  // dxguid
@@ -525,6 +527,111 @@ void R_ShutdownRenderTargets()
 		Image_Release(unk_14A385350[setIndex].rawStencilImage);
 		Image_Release(unk_14A385350[setIndex].rawPipFloatZImage);
 	}
+}
+
+// A scene-relative render target size: never below one texel
+static inline unsigned short R_RenderTargetSize(int size)
+{
+	return (unsigned short)(size < 2 ? 1 : size);
+}
+
+// Store 14064F850 (gfx_d3d/r_rendertarget.cpp:3850): the post-effect targets. The frame buffer ping-pong and, unless
+// vidConfig.omitRTFlags has 2, the SMAA edge (R8G8 on non-NVIDIA cards) and blend targets, which share the scene's
+// depth-stencil surface; the HDR post-effect targets at a quarter of the scene; the scene ping-pong at the scene
+// size; and the HDR scene's mip chains (R16G16B16A16 at half to an eighth, R11G11B10 from a quarter to 1/128) with
+// their temporaries. The servers' build inlines R_InitRenderTargetImage for the first three
+void R_InitHDRPostFXRenderTargets()
+{
+	unsigned char omitRTFlags = vidConfig.omitRTFlags;
+	int mip;
+
+	R_InitRenderTargetImage(0x24, R_RenderTargetSize(vidConfig.sceneWidth), R_RenderTargetSize(vidConfig.sceneHeight),
+	                        0, DXGI_FORMAT_R8G8B8A8_UNORM, RENDERTARGET_USAGE_TYPELESS,
+	                        &gfxRenderTargets[R_RENDERTARGET_FRAME_BUFFER_PINGPONG]);
+	if (!(omitRTFlags & 2))
+	{
+		R_InitRenderTargetImage(0x25, R_RenderTargetSize(vidConfig.sceneWidth),
+		                        R_RenderTargetSize(vidConfig.sceneHeight), 0,
+		                        r_nvidiaGPU->current.enabled ? DXGI_FORMAT_R8G8B8A8_UNORM : DXGI_FORMAT_R8G8_UNORM,
+		                        RENDERTARGET_USAGE_TEXTURE, &gfxRenderTargets[R_RENDERTARGET_SMAA_EDGES]);
+		R_InitRenderTargetImage(0x26, R_RenderTargetSize(vidConfig.sceneWidth),
+		                        R_RenderTargetSize(vidConfig.sceneHeight), 0, DXGI_FORMAT_R8G8B8A8_UNORM,
+		                        RENDERTARGET_USAGE_TEXTURE, &gfxRenderTargets[R_RENDERTARGET_SMAA_BLEND]);
+		gfxRenderTargets[R_RENDERTARGET_SMAA_EDGES].imageAndSurfaces[GFX_MSAA_STATE_OFF].surface.depthStencil =
+			gfxRenderTargets[R_RENDERTARGET_SCENE].imageAndSurfaces[GFX_MSAA_STATE_OFF].surface.depthStencil;
+		ComCall<unsigned long>(
+			gfxRenderTargets[R_RENDERTARGET_SCENE].imageAndSurfaces[GFX_MSAA_STATE_OFF].surface.depthStencil,
+			UNK_AddRef);
+		gfxRenderTargets[R_RENDERTARGET_SMAA_BLEND].imageAndSurfaces[GFX_MSAA_STATE_OFF].surface.depthStencil =
+			gfxRenderTargets[R_RENDERTARGET_SCENE].imageAndSurfaces[GFX_MSAA_STATE_OFF].surface.depthStencil;
+		ComCall<unsigned long>(
+			gfxRenderTargets[R_RENDERTARGET_SCENE].imageAndSurfaces[GFX_MSAA_STATE_OFF].surface.depthStencil,
+			UNK_AddRef);
+	}
+	R_InitRenderTargetImage(0x27, R_RenderTargetSize((int)vidConfig.sceneWidth >> 2),
+	                        R_RenderTargetSize((int)vidConfig.sceneHeight >> 2), 0, DXGI_FORMAT_R16G16B16A16_FLOAT,
+	                        RENDERTARGET_USAGE_TEXTURE, &gfxRenderTargets[R_RENDERTARGET_HDR_POSTFX_0]);
+	R_InitRenderTargetImage(0x28, R_RenderTargetSize((int)vidConfig.sceneWidth >> 2),
+	                        R_RenderTargetSize((int)vidConfig.sceneHeight >> 2), 0, DXGI_FORMAT_R16G16B16A16_FLOAT,
+	                        RENDERTARGET_USAGE_TEXTURE, &gfxRenderTargets[R_RENDERTARGET_HDR_POSTFX_1]);
+	R_InitRenderTargetImage(0x29, R_RenderTargetSize((int)vidConfig.sceneWidth >> 2),
+	                        R_RenderTargetSize((int)vidConfig.sceneHeight >> 2), 0, DXGI_FORMAT_R16G16B16A16_FLOAT,
+	                        RENDERTARGET_USAGE_TEXTURE, &gfxRenderTargets[R_RENDERTARGET_HDR_PINGPONG]);
+	R_InitRenderTargetImage(0x2A, R_RenderTargetSize((int)vidConfig.sceneWidth >> 2),
+	                        R_RenderTargetSize((int)vidConfig.sceneHeight >> 2), 0, DXGI_FORMAT_R11G11B10_FLOAT,
+	                        RENDERTARGET_USAGE_TEXTURE, &gfxRenderTargets[R_RENDERTARGET_HDR_POSTFX_FP32_0]);
+	R_InitRenderTargetImage(0x2B, R_RenderTargetSize((int)vidConfig.sceneWidth >> 2),
+	                        R_RenderTargetSize((int)vidConfig.sceneHeight >> 2), 0, DXGI_FORMAT_R11G11B10_FLOAT,
+	                        RENDERTARGET_USAGE_TEXTURE, &gfxRenderTargets[R_RENDERTARGET_HDR_POSTFX_FP32_1]);
+	R_InitFullscreenRenderTargetImage(0xF, FULLSCREEN_SCENE, 0, unk_14A3852BC ? IMG_FLAG_MULTISAMPLE : 0,
+	                                  DXGI_FORMAT_R16G16B16A16_FLOAT, RENDERTARGET_USAGE_RENDER,
+	                                  &gfxRenderTargets[R_RENDERTARGET_SCENE_PINGPONG]);
+	R_ShareRenderTarget(R_RENDERTARGET_SCENE_PINGPONG, R_RENDERTARGET_SCENE_PINGPONG_NODEPTH);
+	R_InitRenderTargetImage(0x2C, R_RenderTargetSize(vidConfig.sceneWidth), R_RenderTargetSize(vidConfig.sceneHeight),
+	                        0, DXGI_FORMAT_R16G16_FLOAT, RENDERTARGET_USAGE_TEXTURE,
+	                        &gfxRenderTargets[R_RENDERTARGET_SCENE_R16G16F]);
+	R_InitRenderTargetImage(0x2D, R_RenderTargetSize((int)vidConfig.sceneWidth >> 1),
+	                        R_RenderTargetSize((int)vidConfig.sceneHeight >> 1), 0, DXGI_FORMAT_R16_FLOAT,
+	                        RENDERTARGET_USAGE_TEXTURE, &gfxRenderTargets[R_RENDERTARGET_SCENE_R16F_MIP1_PING]);
+	R_InitRenderTargetImage(0x2E, R_RenderTargetSize((int)vidConfig.sceneWidth >> 1),
+	                        R_RenderTargetSize((int)vidConfig.sceneHeight >> 1), 0, DXGI_FORMAT_R16_FLOAT,
+	                        RENDERTARGET_USAGE_TEXTURE, &gfxRenderTargets[R_RENDERTARGET_SCENE_R16F_MIP1_PONG]);
+	R_InitRenderTargetImage(0x2F, R_RenderTargetSize(vidConfig.sceneWidth), R_RenderTargetSize(vidConfig.sceneHeight),
+	                        0, DXGI_FORMAT_R16G16B16A16_FLOAT, RENDERTARGET_USAGE_TEXTURE_WITH_MIPS,
+	                        &gfxRenderTargets[R_RENDERTARGET_HDR_SCENE_MIPMAP]);
+	for (mip = 0; mip < 4; mip++)
+		R_InitRenderTargetImageMipmap(0x30 + mip, &gfxRenderTargets[R_RENDERTARGET_HDR_SCENE_MIP0 + mip],
+		                              gfxRenderTargets[R_RENDERTARGET_HDR_SCENE_MIPMAP].imageAndSurfaces[0].image,
+		                              DXGI_FORMAT_R16G16B16A16_FLOAT, mip);
+	R_InitRenderTargetImage(0x34, R_RenderTargetSize((int)vidConfig.sceneWidth >> 1),
+	                        R_RenderTargetSize((int)vidConfig.sceneHeight >> 1), 0, DXGI_FORMAT_R16G16B16A16_FLOAT,
+	                        RENDERTARGET_USAGE_TEXTURE, &gfxRenderTargets[R_RENDERTARGET_HDR_SCENE_MIP1_TEMP]);
+	R_InitRenderTargetImage(0x35, R_RenderTargetSize((int)vidConfig.sceneWidth >> 2),
+	                        R_RenderTargetSize((int)vidConfig.sceneHeight >> 2), 0, DXGI_FORMAT_R16G16B16A16_FLOAT,
+	                        RENDERTARGET_USAGE_TEXTURE, &gfxRenderTargets[R_RENDERTARGET_HDR_SCENE_MIP2_TEMP]);
+	R_InitRenderTargetImage(0x36, R_RenderTargetSize((int)vidConfig.sceneWidth >> 3),
+	                        R_RenderTargetSize((int)vidConfig.sceneHeight >> 3), 0, DXGI_FORMAT_R16G16B16A16_FLOAT,
+	                        RENDERTARGET_USAGE_TEXTURE, &gfxRenderTargets[R_RENDERTARGET_HDR_SCENE_MIP3_TEMP]);
+	R_InitRenderTargetImage(0x38, R_RenderTargetSize((int)vidConfig.sceneWidth >> 2),
+	                        R_RenderTargetSize((int)vidConfig.sceneHeight >> 2), 0, DXGI_FORMAT_R11G11B10_FLOAT,
+	                        RENDERTARGET_USAGE_TEXTURE, &gfxRenderTargets[R_RENDERTARGET_GLARE_MIP1_PING]);
+	R_InitRenderTargetImage(0x39, R_RenderTargetSize((int)vidConfig.sceneWidth >> 2),
+	                        R_RenderTargetSize((int)vidConfig.sceneHeight >> 2), 0, DXGI_FORMAT_R11G11B10_FLOAT,
+	                        RENDERTARGET_USAGE_TEXTURE, &gfxRenderTargets[R_RENDERTARGET_GLARE_MIP1_PONG]);
+	R_InitRenderTargetImage(0x3A, R_RenderTargetSize((int)vidConfig.sceneWidth >> 2),
+	                        R_RenderTargetSize((int)vidConfig.sceneHeight >> 2), 0, DXGI_FORMAT_R11G11B10_FLOAT,
+	                        RENDERTARGET_USAGE_TEXTURE_WITH_MIPS,
+	                        &gfxRenderTargets[R_RENDERTARGET_HDR_SCENE_R11G11B10_MIPMAP]);
+	for (mip = 0; mip < 6; mip++)
+		R_InitRenderTargetImageMipmap(
+			0x3B + mip, &gfxRenderTargets[R_RENDERTARGET_HDR_SCENE_R11G11B10_MIP2 + mip],
+			gfxRenderTargets[R_RENDERTARGET_HDR_SCENE_R11G11B10_MIPMAP].imageAndSurfaces[0].image,
+			DXGI_FORMAT_R11G11B10_FLOAT, mip);
+	for (mip = 0; mip < 6; mip++)
+		R_InitRenderTargetImage(0x41 + mip, R_RenderTargetSize((int)vidConfig.sceneWidth >> (mip + 2)),
+		                        R_RenderTargetSize((int)vidConfig.sceneHeight >> (mip + 2)), 0,
+		                        DXGI_FORMAT_R11G11B10_FLOAT, RENDERTARGET_USAGE_TEXTURE,
+		                        &gfxRenderTargets[R_RENDERTARGET_HDR_SCENE_R11G11B10_MIP2_TEMP + mip]);
 }
 
 static_assert(sizeof(GfxRenderTarget) == 0x50, "GfxRenderTarget (Store)");
