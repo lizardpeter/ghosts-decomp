@@ -87,6 +87,7 @@ enum D3D11ContextSlot : unsigned int
 	CTX_UpdateSubresource = 48,
 	CTX_ClearRenderTargetView = 50,
 	CTX_ClearDepthStencilView = 53,
+	CTX_GenerateMips = 54,
 	CTX_ResolveSubresource = 57,
 	CTX_ExecuteCommandList = 58,
 	CTX_HSSetShaderResources = 59,

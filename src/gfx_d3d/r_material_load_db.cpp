@@ -423,7 +423,7 @@ void Load_water_t(bool atStreamStart)
 	}
 	varGfxImagePtr = &varwater_t->image;
 	Load_GfxImagePtr(false);
-	varGfxImagePtr = &varwater_t->imageAlt;
+	varGfxImagePtr = &varwater_t->stagingImage;
 	Load_GfxImagePtr(false);
 }
 

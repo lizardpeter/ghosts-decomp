@@ -845,17 +845,27 @@ static_assert(sizeof(MaterialTechniqueSet) == 0xCF0, "MaterialTechniqueSet (Stor
 
 // ---- water (TS_WATER_MAP textures) --------------------------------------------------------------------------------
 
-struct water_t  // 0x58 in the Store build; only what the loader reads is spelled out
+struct WaterWritable  // 0x4 (PS4 PDB)
 {
-	unsigned char unknown_00[8];
+	float floatTime;
+};
+
+struct water_t  // 0x58 (PS4 PDB layout, the same in the Store build)
+{
+	WaterWritable writable;
 	float *H0X;    // M * N floats each
 	float *H0Y;
 	float *wTerm;
 	int M;
 	int N;
-	unsigned char unknown_28[0x20];
+	float Lx;
+	float Lz;
+	float gravity;
+	float windvel;
+	float winddir[2];
+	float amplitude;
 	GfxImage *image;
-	GfxImage *imageAlt;  // name unknown
+	GfxImage *stagingImage;
 };
 static_assert(sizeof(water_t) == 0x58, "water_t (Store build)");
 static_assert(__builtin_offsetof(water_t, M) == 0x20, "water_t");
