@@ -31,7 +31,7 @@ is in two address ranges, `140340000`-`140370000` and `140600000`-`140690000`.
 | Functions that call Direct3D or DXGI | 207 |
 | Their code | 87,108 bytes |
 | Calls | 568: 255 on a device context, 79 on the device, 3 on the swap chain, 231 on other objects (mostly `Release`) |
-| Rebuilt and verified so far (`--progress`) | 194 functions (93.7%), 73,427 bytes (84.3%), 522 calls (91.9%) |
+| Rebuilt and verified so far (`--progress`) | 195 functions (94.2%), 74,196 bytes (85.2%), 526 calls (92.6%) |
 
 Much more of the boundary is already rebuilt than in BO3 (11.6% there), because the frame, present and state work
 (docs/frame.md, docs/renderer.md) went through these functions first.

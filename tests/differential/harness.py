@@ -187,7 +187,7 @@ CRT_IMPORTS = {
     "sqrt": _sqrt(False), "sqrtf": _sqrt(True),
     "atan2": _atan2(False), "atan2f": _atan2(True),
     **{name + suffix: _unary(getattr(math, name), suffix == "f")
-       for name in ("tan", "sin", "cos", "atan", "asin", "acos", "exp", "log") for suffix in ("", "f")},
+       for name in ("tan", "sin", "cos", "atan", "asin", "acos", "exp", "log", "log10") for suffix in ("", "f")},
 }
 
 

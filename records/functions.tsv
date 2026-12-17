@@ -1243,3 +1243,4 @@ iw6mp64_MSStore_ship	1401B0F00	matches	src/gfx_d3d/r_macroclut.cpp	differential 
 iw6mp64_MSStore_ship	1401B06E0	matches	src/gfx_d3d/r_macroclut.cpp	differential test against the Store build (emulated; R_Macroclut_Generate as a logged fake)
 iw6_ds_ps4	140014F10	matches	src/gfx_d3d/r_macroclut.cpp	differential test against the server build (emulated, COM model; the same cases as the Store build's)
 iw6_ds_ps4	1400146D0	matches	src/gfx_d3d/r_macroclut.cpp	differential test against the server build (emulated; the same cases as the Store build's)
+iw6mp64_MSStore_ship	140514C10	matches	src/ui/ui_playlists.cpp	differential test against the Store build (emulated, COM model; every pixel of the mapped staging texture compared; Image_Register and the lock as logged fakes)
