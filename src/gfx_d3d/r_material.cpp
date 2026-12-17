@@ -184,3 +184,106 @@ void Material_ReleaseAll()
 	DB_EnumXAssetsForLostDevice(ASSET_TYPE_DOMAINSHADER, Material_ReleaseDomainShader, nullptr);
 	DB_EnumXAssetsForLostDevice(ASSET_TYPE_PIXELSHADER, Material_ReleasePixelShader, nullptr);
 }
+
+// ==== BEGIN states ====
+// The shader prewarm queue (names unknown): technique sets queued as they load (140693C40 and its neighbours) are
+// bound pass by pass on the back end's state, so the driver compiles their shaders before they are first drawn.
+#include "gfx_d3d/r_dx.h"
+#include "gfx_d3d/r_state.h"
+#include "gfx_d3d/r_state_d3d11.h"
+#include "qcommon/dvar.h"
+#include "qcommon/qcommon.h"
+#include "qcommon/threads.h"
+
+#define PREWARM_QUEUE_SIZE 0x900
+#define PREWARM_TIME_BUDGET_MSEC 5
+#define TECHSET_FLAG_PREWARMED 0x1
+#define TECHSET_FLAG_UNKNOWN2 0x2       // with dvar 14A2E2590 zero, its techniques with a stage config of 1 are skipped
+#define TECHNIQUE_FLAG_PREWARMED 0x8000
+
+extern MaterialTechniqueSet *unk_14BAD2830[PREWARM_QUEUE_SIZE];  // the queue (name unknown)
+extern unsigned int unk_14BAD7030;                                // its head
+extern unsigned int unk_14BAD7034;                                // its tail
+extern const dvar_t *unk_14A2E2590;                               // name unknown
+extern const dvar_t *r_rendererInUse;
+extern const GfxCmdBufContext gfxCmdBufContext;  // {&gfxCmdBufSourceState, &gfxCmdBufState}
+void R_SetVertexShader(GfxCmdBufState *state, const MaterialVertexShader *vertexShader);  // gfx_d3d/r_shade.cpp
+void R_SetPixelShader(GfxCmdBufState *state, const MaterialPixelShader *pixelShader);     // gfx_d3d/r_shade.cpp
+bool sub_14063CD00(const MaterialTechnique *technique);  // a pass has stage config 1 (name unknown)
+
+// Store 140693CB0 (name unknown; 14069407F calls it): for at most about 5 ms, takes technique sets off the queue and
+// binds the shaders of every pass of each technique not prewarmed yet (built for r_rendererInUse), marking sets and
+// techniques done. After each set, while any technique has been counted, an event query is ended and waited on
+// (dropping the immediate context lock for 10 ms at a time) so the driver finishes the work. Returns the number of
+// techniques counted
+int sub_140693CB0()
+{
+	int startTime;
+	int prewarmed;
+	MaterialTechniqueSet *techniqueSet;
+	MaterialTechnique *technique;
+	ID3D11Query *query;
+	D3D11_QUERY_DESC queryDesc;
+	unsigned int done;
+	unsigned int passIndex;
+	int techType;
+
+	startTime = Sys_Milliseconds();
+	prewarmed = 0;
+	if (unk_14BAD7030 == unk_14BAD7034)
+		return 0;
+	do
+	{
+		techniqueSet = unk_14BAD2830[unk_14BAD7030 % PREWARM_QUEUE_SIZE];
+		if (!(techniqueSet->flags & TECHSET_FLAG_PREWARMED))
+		{
+			techniqueSet->flags |= TECHSET_FLAG_PREWARMED;
+			for (techType = 0; techType < TECHNIQUE_COUNT; techType++)
+			{
+				technique = techniqueSet->techniques[techType];
+				if (!technique || (technique->flags & TECHNIQUE_FLAG_PREWARMED))
+					continue;
+				technique->flags |= TECHNIQUE_FLAG_PREWARMED;
+				if (!unk_14A2E2590->current.integer && (techniqueSet->flags & TECHSET_FLAG_UNKNOWN2) &&
+				    sub_14063CD00(technique))
+					continue;
+				if (!technique->passCount)
+					continue;
+				if (technique->passArray[0].pixelShader->prog.loadDef.loadForRenderer ==
+				    (unsigned int)r_rendererInUse->current.integer)
+				{
+					passIndex = 0;
+					do
+					{
+						R_SetVertexShader(gfxCmdBufContext.state, technique->passArray[passIndex].vertexShader);
+						if (technique->passArray[passIndex].hullShader && technique->passArray[passIndex].domainShader)
+							R_SetHullAndDomainShaders(gfxCmdBufContext.state, technique->passArray[passIndex].hullShader,
+							                          technique->passArray[passIndex].domainShader);
+						R_SetPixelShader(gfxCmdBufContext.state, technique->passArray[passIndex].pixelShader);
+						passIndex++;
+					} while (passIndex < technique->passCount);
+				}
+				prewarmed++;
+			}
+			if (prewarmed)
+			{
+				queryDesc.Query = 0;  // D3D11_QUERY_EVENT
+				queryDesc.MiscFlags = 0;
+				ComCall<HRESULT>(dx.d3d11device, DEV_CreateQuery, &queryDesc, &query);
+				ComCall<void>(dx.immediateContext, CTX_End, query);
+				while (ComCall<HRESULT>(dx.immediateContext, CTX_GetData, query, &done, 4u, 0u))
+				{
+					R_UnlockImmediateContext();
+					Sys_Sleep(10);
+					R_LockImmediateContext();
+				}
+				ComCall<unsigned int>(query, UNK_Release);
+			}
+			if ((unsigned int)(Sys_Milliseconds() - startTime) > PREWARM_TIME_BUDGET_MSEC)
+				return prewarmed;
+		}
+		++unk_14BAD7030;
+	} while (unk_14BAD7030 != unk_14BAD7034);
+	return prewarmed;
+}
+// ==== END states ====
