@@ -88,3 +88,89 @@ CASES = [case("?R_InitHDRPostFXRenderTargets@@YAXXZ", 0xF850, _input, 120, fakes
         _rec("R_InitRenderTargetImageMipmap"),
     "?R_ShareRenderTarget@@YAXW4GfxRenderTargetId@@0@Z": _rec("R_ShareRenderTarget"),
 })]
+
+
+# ---- R_InitRenderTargets_PC: every render target, then the driver hints ---------------------------------------------
+
+HINT_END = 75
+
+
+def _rec_simple(name, sig, result=0):
+    """A fake logging its integer arguments (i 32-bit, w 16-bit, q 64-bit, r render target) and returning result."""
+    def run(mu):
+        regs = [mu.reg_read(r) for r in (UC_X86_REG_RCX, UC_X86_REG_RDX, UC_X86_REG_R8, UC_X86_REG_R9)]
+        vals = []
+        for i, c in enumerate(sig):
+            v = regs[i] if i < 4 else _stack(mu, i)
+            vals.append(v & 0xFFFFFFFF if c == "i" else v & 0xFFFF if c == "w" else _rt(v) if c == "r" else v)
+        M["m"].observed.append((name, *vals))
+        return result() if callable(result) else result
+    return run
+
+
+def _pc_input(r):
+    minimal = r.random() < 0.15
+    width = r.choice([1920, 1280, 1366, 3840, 1, 0, 19, 39, 41, r.randrange(1, 5000)])
+    height = r.choice([1080, 720, 768, 2160, 1, 0, 19, 21, r.randrange(1, 5000)])
+    display = (r.choice([1920, 1, 0, 2560]), r.choice([1080, 1, 0, 1440]))
+    omit = r.choice([0, 0, 4, 8, 1, 9, 0xF, 0xFF])
+    tiles = (r.choice([256, 512, 1024, 0x8001]), r.choice([128, 256, 0x4001]))
+    msaa = r.choice([0, 0, 2, 4])
+    depth = r.random() < 0.4
+    hinted = {i: (r.random() < 0.7, r.random() < 0.8, r.random() < 0.8) for i in range(HINT_END + 2)
+              for _ in [0] if r.random() < 0.6}
+    images = {i: r.getrandbits(40) << 4 for i in hinted}
+
+    def setup(w):
+        M["m"] = w.m
+        model = ComModel({(VIEW, 1 * 8): "", (VIEW, 2 * 8): ""}, {})
+        model.install(w.m)
+        vc = va("vidConfig")
+        w.u32(vc, width)
+        w.u32(vc + 4, height)
+        w.u32(vc + 8, display[0])
+        w.u32(vc + 0xC, display[1])
+        w.write(vc + 0x10, bytes([omit]))
+        w.write(vc + 0x12, struct.pack("<HH", tiles[1], tiles[0]))
+        w.write(va("g_allocateMinimalResources"), bytes([minimal]))
+        w.u32(va("unk_14A3852BC"), msaa)
+        w.u64(va("unk_14A3852C8"), model.new(VIEW) if depth else 0)
+        rts = va("gfxRenderTargets")
+        for i, (color, image, resource) in hinted.items():
+            for state in range(2):
+                img = w.alloc(struct.pack("<Q", (images[i] + state * 0x40) if resource else 0) + bytes(0x60))
+                w.u64(rts + i * RT_SIZE + state * 0x20, img if image else 0)
+                w.u64(rts + i * RT_SIZE + state * 0x20 + 8, 0x7700 + i if color else 0)
+    return {"args": [], "setup": setup}
+
+
+_counter = {"n": 0}
+
+
+def _next_image():
+    _counter["n"] += 1
+    return 0x6600_0000 + 0x100 * _counter["n"]
+
+
+def _reset_counter(fn):
+    def run(mu):
+        _counter["n"] = 0
+        return fn(mu)
+    return run
+
+
+CASES += [case("?R_InitRenderTargets_PC@@YAXXZ", 0x509D0, _pc_input, 120, fakes={
+    "?R_InitFrameBufferRenderTarget@@YA?AW4DXGI_FORMAT@@XZ": _reset_counter(_rec_simple("R_InitFrameBufferRenderTarget", "", 87)),
+    "?R_InitRenderTargetImage@@YAXHGG_KW4DXGI_FORMAT@@W4RenderTargetUsage@@PEAUGfxRenderTarget@@@Z":
+        _rec("R_InitRenderTargetImage"),
+    "?R_InitFullscreenRenderTargetImage@@YAXHW4FullscreenType@@H_KW4DXGI_FORMAT@@W4RenderTargetUsage@@PEAUGfxRenderTarget@@@Z":
+        _rec("R_InitFullscreenRenderTargetImage"),
+    "?R_InitDepthOrStencilViewImage@@YAPEAUGfxImage@@HPEAUGfxRenderTarget@@W4DXGI_FORMAT@@W4GfxMSAAState@@@Z":
+        _rec_simple("R_InitDepthOrStencilViewImage", "irii", _next_image),
+    "?R_InitHDRPostFXRenderTargets@@YAXXZ": _rec_simple("R_InitHDRPostFXRenderTargets", ""),
+    "?R_InitPIPRenderTargets@@YAXGG@Z": _rec_simple("R_InitPIPRenderTargets", "ww"),
+    "?R_CreateDepthStencilSurface@@YAPEAUID3D11DepthStencilView@@IPEAPEAUID3D11ShaderResourceView@@@Z":
+        _rec_simple("R_CreateDepthStencilSurface", "iq", 0x5D5D0),
+    "?sub_140631780@@YA_NPEAUID3D11Device@@PEAUID3D11Buffer@@@Z": _rec_simple("sub_140631780", "qq", 1),
+    "?sub_1406316F0@@YA_NPEAUID3D11Device@@PEAUID3D11Resource@@@Z": _rec_simple("sub_1406316F0", "qq", 1),
+})]

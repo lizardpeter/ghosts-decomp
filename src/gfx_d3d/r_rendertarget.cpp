@@ -634,6 +634,154 @@ void R_InitHDRPostFXRenderTargets()
 		                        &gfxRenderTargets[R_RENDERTARGET_HDR_SCENE_R11G11B10_MIP2_TEMP + mip]);
 }
 
+// Store 140631780 and 1406316F0 (names unknown): with an NVIDIA card and r_nvidiaSLIHint-like dvar 14A2E1F30 set,
+// hint the driver about a resource (two driver-extension calls each, the second with different flags). 140631780 is
+// declared on a buffer for its other caller, R_InitDynamicVertexBufferState
+bool sub_140631780(ID3D11Device *device, ID3D11Buffer *buffer);
+bool sub_1406316F0(ID3D11Device *device, ID3D11Resource *resource);
+
+// The driver hint for each of a render target's resolved and multisampled images that has a colour view
+static inline void R_HintRenderTargetImages(GfxRenderTarget *renderTarget, bool (*hint)(ID3D11Device *, ID3D11Resource *))
+{
+	for (int msaaState = 0; msaaState < GFX_MSAA_STATE_COUNT; msaaState++)
+	{
+		GfxImageAndSurface *imageAndSurface = &renderTarget->imageAndSurfaces[msaaState];
+		if (imageAndSurface->surface.color && imageAndSurface->image && imageAndSurface->image->texture.basemap.resource)
+			hint(dx.d3d11device, imageAndSurface->image->texture.basemap.resource);
+	}
+}
+
+static bool R_HintRenderTargetImage(ID3D11Device *device, ID3D11Resource *resource)
+{
+	return sub_140631780(device, (ID3D11Buffer *)resource);
+}
+
+// Store 1406509D0 (gfx_d3d/r_rendertarget.cpp:4116): every render target but the cached shadows'. With
+// g_allocateMinimalResources only the frame buffer. Then the driver hints: 140631780 for every target up to 75, and
+// 1406316F0 again for the frame buffer, the dynamic iris targets and the Store build's target 74. The servers' build
+// inlines R_InitRenderTargetImage for several targets and has neither the velocity targets' block nor target 74
+void R_InitRenderTargets_PC()
+{
+	DXGI_FORMAT frameBufferFormat = R_InitFrameBufferRenderTarget();
+	unsigned char omitRTFlags;
+	int msaaState;
+	int msaaStateCount;
+	unsigned long long imageFlags;
+	GfxRenderTarget *renderTarget;
+
+	if (!g_allocateMinimalResources)
+	{
+		omitRTFlags = vidConfig.omitRTFlags;
+		if (!(omitRTFlags & 4))
+		{
+			// the scene velocity targets (R_InitMotionBlurHQRenderTargets, inlined)
+			R_InitFullscreenRenderTargetImage(0x4D, FULLSCREEN_SCENE, 0, unk_14A3852BC ? IMG_FLAG_MULTISAMPLE : 0,
+			                                  DXGI_FORMAT_R11G11B10_FLOAT, RENDERTARGET_USAGE_RENDER,
+			                                  &gfxRenderTargets[R_RENDERTARGET_SCENE_VELOCITY]);
+			int tileWidth = (int)vidConfig.sceneWidth / 20;
+			int tileHeight = (int)vidConfig.sceneHeight / 20;
+			R_InitRenderTargetImage(0x4E, (unsigned short)tileWidth, (unsigned short)vidConfig.sceneHeight, 0,
+			                        DXGI_FORMAT_R11G11B10_FLOAT, RENDERTARGET_USAGE_RENDER,
+			                        &gfxRenderTargets[R_RENDERTARGET_SCENE_VELOCITY_PASS0_TEMP]);
+			R_InitRenderTargetImage(0x4F, (unsigned short)tileWidth, (unsigned short)tileHeight, 0,
+			                        DXGI_FORMAT_R11G11B10_FLOAT, RENDERTARGET_USAGE_RENDER,
+			                        &gfxRenderTargets[R_RENDERTARGET_SCENE_VELOCITY_PASS0]);
+			R_InitRenderTargetImage(0x50, (unsigned short)tileWidth, (unsigned short)tileHeight, 0,
+			                        DXGI_FORMAT_R11G11B10_FLOAT, RENDERTARGET_USAGE_RENDER,
+			                        &gfxRenderTargets[R_RENDERTARGET_SCENE_VELOCITY_PASS1]);
+		}
+		R_InitRenderTargetImage(0, vidConfig.shadowTileResLarge, (unsigned short)(vidConfig.shadowTileResLarge * 2), 0,
+		                        DXGI_FORMAT_D32_FLOAT_S8X24_UINT, RENDERTARGET_USAGE_DEPTH,
+		                        &gfxRenderTargets[R_RENDERTARGET_SHADOWMAP_LARGE]);
+		R_InitRenderTargetImage(1, vidConfig.shadowTileResSmall, (unsigned short)(vidConfig.shadowTileResSmall << 2), 0,
+		                        DXGI_FORMAT_D32_FLOAT_S8X24_UINT, RENDERTARGET_USAGE_DEPTH,
+		                        &gfxRenderTargets[R_RENDERTARGET_SHADOWMAP_SMALL]);
+		msaaStateCount = (unk_14A3852BC != 0) + 1;
+		for (msaaState = 0; msaaState != msaaStateCount; msaaState++)
+		{
+			unk_14A385350[msaaState].rawFloatZImage = R_InitDepthOrStencilViewImage(
+				msaaState != GFX_MSAA_STATE_ON ? 0x13 : 0x19B, &gfxRenderTargets[R_RENDERTARGET_SCENE],
+				DXGI_FORMAT_R32_FLOAT_X8X24_TYPELESS, (GfxMSAAState)msaaState);
+			unk_14A385350[msaaState].rawStencilImage = R_InitDepthOrStencilViewImage(
+				msaaState != GFX_MSAA_STATE_ON ? 0x14 : 0x19C, &gfxRenderTargets[R_RENDERTARGET_SCENE],
+				DXGI_FORMAT_X32_TYPELESS_G8X24_UINT, (GfxMSAAState)msaaState);
+		}
+		R_InitRenderTargetImage(2, R_RenderTargetSize(vidConfig.sceneWidth), R_RenderTargetSize(vidConfig.sceneHeight),
+		                        0, DXGI_FORMAT_R32_FLOAT, RENDERTARGET_USAGE_TYPELESS,
+		                        &gfxRenderTargets[R_RENDERTARGET_FLOAT_Z]);
+		R_InitRenderTargetImage(0xE, R_RenderTargetSize(vidConfig.sceneWidth),
+		                        R_RenderTargetSize(vidConfig.sceneHeight), 0, DXGI_FORMAT_R16G16B16A16_FLOAT,
+		                        RENDERTARGET_USAGE_TYPELESS, &gfxRenderTargets[R_RENDERTARGET_RESOLVED_POST_SUN]);
+		R_InitRenderTargetImage(0x12, R_RenderTargetSize(vidConfig.displayWidth),
+		                        R_RenderTargetSize(vidConfig.displayHeight), 0, frameBufferFormat,
+		                        RENDERTARGET_USAGE_TEXTURE, &gfxRenderTargets[0]);
+		if (!(omitRTFlags & 8))
+		{
+			R_InitRenderTargetImage(0x22, R_RenderTargetSize(vidConfig.sceneWidth),
+			                        R_RenderTargetSize(vidConfig.sceneHeight), 0, DXGI_FORMAT_R8_UNORM,
+			                        RENDERTARGET_USAGE_TEXTURE, &gfxRenderTargets[R_RENDERTARGET_SSAO_LUMINANCE]);
+			imageFlags = unk_14A3852BC ? IMG_FLAG_MULTISAMPLE : 0;
+			if (unk_14A3852BC && (omitRTFlags & 1))
+				imageFlags |= 0x100000000ull;
+			R_InitFullscreenRenderTargetImage(0x23, FULLSCREEN_SCENE, 0, imageFlags, DXGI_FORMAT_R8_UNORM,
+			                                  RENDERTARGET_USAGE_TEXTURE,
+			                                  &gfxRenderTargets[R_RENDERTARGET_SSAO_LUMINANCE_VBLUR]);
+		}
+		R_InitRenderTargetImage(4, R_RenderTargetSize((int)vidConfig.sceneWidth >> 2),
+		                        R_RenderTargetSize((int)vidConfig.sceneHeight >> 2), 0, frameBufferFormat,
+		                        RENDERTARGET_USAGE_TYPELESS, &gfxRenderTargets[R_RENDERTARGET_POST_EFFECT_0]);
+		R_InitRenderTargetImage(5, R_RenderTargetSize((int)vidConfig.sceneWidth >> 2),
+		                        R_RenderTargetSize((int)vidConfig.sceneHeight >> 2), 0, frameBufferFormat,
+		                        RENDERTARGET_USAGE_TYPELESS, &gfxRenderTargets[R_RENDERTARGET_POST_EFFECT_1]);
+		R_InitRenderTargetImage(6, R_RenderTargetSize((int)vidConfig.sceneWidth >> 2),
+		                        R_RenderTargetSize((int)vidConfig.sceneHeight >> 2), 0, frameBufferFormat,
+		                        RENDERTARGET_USAGE_TYPELESS, &gfxRenderTargets[R_RENDERTARGET_PINGPONG_0]);
+		R_InitRenderTargetImage(7, R_RenderTargetSize((int)vidConfig.sceneWidth >> 2),
+		                        R_RenderTargetSize((int)vidConfig.sceneHeight >> 2), 0, frameBufferFormat,
+		                        RENDERTARGET_USAGE_TYPELESS, &gfxRenderTargets[R_RENDERTARGET_PINGPONG_1]);
+		R_InitHDRPostFXRenderTargets();
+		R_InitRenderTargetImage(0x47, R_RenderTargetSize((int)vidConfig.sceneWidth >> 1),
+		                        R_RenderTargetSize((int)vidConfig.sceneHeight >> 1), 0, DXGI_FORMAT_R8_UNORM,
+		                        RENDERTARGET_USAGE_TYPELESS, &gfxRenderTargets[R_RENDERTARGET_DEPTH_BLUR_0]);
+		R_InitRenderTargetImage(0x48, R_RenderTargetSize((int)vidConfig.sceneWidth >> 1),
+		                        R_RenderTargetSize((int)vidConfig.sceneHeight >> 1), 0, DXGI_FORMAT_R8_UNORM,
+		                        RENDERTARGET_USAGE_TYPELESS, &gfxRenderTargets[R_RENDERTARGET_DEPTH_BLUR_1]);
+		R_InitPIPRenderTargets(0x200, 0x200);
+		R_InitRenderTargetImage(0xC, R_RenderTargetSize(vidConfig.sceneWidth), R_RenderTargetSize(vidConfig.sceneHeight),
+		                        0, DXGI_FORMAT_R16G16B16A16_FLOAT, RENDERTARGET_USAGE_TEXTURE,
+		                        &gfxRenderTargets[R_RENDERTARGET_STORE_20]);
+		for (int i = 0; i < 4; i++)  // the scene luminance chain: 64, 16, 4 and 1 texels square
+			R_InitRenderTargetImage(0x49 + i, (unsigned short)(0x40 >> 2 * i), (unsigned short)(0x40 >> 2 * i), 0,
+			                        DXGI_FORMAT_R16_FLOAT, RENDERTARGET_USAGE_RENDER,
+			                        &gfxRenderTargets[R_RENDERTARGET_SCENE_LUMINANCE_64 + i]);
+		for (int i = 0; i < 4; i++)
+			R_InitRenderTargetImage(0x52 + i, 2, 1, 0, DXGI_FORMAT_R16_FLOAT, RENDERTARGET_USAGE_RENDER,
+			                        &gfxRenderTargets[R_RENDERTARGET_DYNAMIC_IRIS_EXPOSURE_0 + i]);
+		R_InitRenderTargetImage(0x56, R_RenderTargetSize(vidConfig.sceneWidth), R_RenderTargetSize(vidConfig.sceneHeight),
+		                        0, DXGI_FORMAT_R16G16B16A16_FLOAT, RENDERTARGET_USAGE_RENDER,
+		                        &gfxRenderTargets[R_RENDERTARGET_STORE_74]);
+		if (unk_14A3852C8)
+		{
+			ComCall<unsigned long>(unk_14A3852C8, UNK_AddRef);
+		}
+		else
+		{
+			unk_14A3852C8 = R_CreateDepthStencilSurface(0, &unk_14A3852D0);
+		}
+		gfxRenderTargets[R_RENDERTARGET_STORE_74].imageAndSurfaces[GFX_MSAA_STATE_OFF].surface.depthStencil =
+			unk_14A3852C8;
+	}
+	for (renderTarget = gfxRenderTargets; renderTarget < &gfxRenderTargets[R_RENDERTARGET_STORE_DRIVER_HINT_END];
+	     renderTarget++)
+		R_HintRenderTargetImages(renderTarget, R_HintRenderTargetImage);
+	R_HintRenderTargetImages(&gfxRenderTargets[0], sub_1406316F0);
+	R_HintRenderTargetImages(&gfxRenderTargets[R_RENDERTARGET_DYNAMIC_IRIS_EXPOSURE_0], sub_1406316F0);
+	R_HintRenderTargetImages(&gfxRenderTargets[R_RENDERTARGET_DYNAMIC_IRIS_EXPOSURE_1], sub_1406316F0);
+	R_HintRenderTargetImages(&gfxRenderTargets[R_RENDERTARGET_DYNAMIC_IRIS_EXPOSURE_0_PIP], sub_1406316F0);
+	R_HintRenderTargetImages(&gfxRenderTargets[R_RENDERTARGET_DYNAMIC_IRIS_EXPOSURE_1_PIP], sub_1406316F0);
+	R_HintRenderTargetImages(&gfxRenderTargets[R_RENDERTARGET_STORE_74], sub_1406316F0);
+}
+
 static_assert(sizeof(GfxRenderTarget) == 0x50, "GfxRenderTarget (Store)");
 static_assert(__builtin_offsetof(GfxRenderTarget, width) == 0x40, "GfxRenderTarget (Store)");
 static_assert(__builtin_offsetof(GfxRenderTarget, format) == 0x48, "GfxRenderTarget (Store)");
