@@ -322,7 +322,7 @@ void R_ShutdownRenderTargets();                   // gfx_d3d/r_rendertarget.cpp
 void sub_14063F200();
 void sub_1401B1390();
 void sub_14062C5C0();
-void sub_1401A9990();
+void R_ShutdownDaltonize();  // gfx_d3d/rb_daltonize.cpp
 void sub_14068F3B0();
 void sub_1401B7F00();
 void R_DestroyDynamicBuffers();
@@ -1797,7 +1797,7 @@ void R_ReleaseForShutdownOrReset(unsigned int frontEndFrameCount, int resetOnly)
 		sub_1401B1390();
 	}
 	sub_14062C5C0();
-	sub_1401A9990();
+	R_ShutdownDaltonize();
 	sub_14068F3B0();
 	sub_1401B7F00();
 	R_DestroyDynamicBuffers();

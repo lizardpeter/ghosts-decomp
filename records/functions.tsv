@@ -1233,3 +1233,9 @@ iw6mp64_MSStore_ship	1401ACAD0	matches	src/gfx_d3d/r_compute.cpp	differential te
 iw6mp64_MSStore_ship	14062BED0	matches	src/gfx_d3d/r_image.cpp	differential test against the Store build (emulated, COM model; DB_EnumXAssets_FastFile and the sort as logged fakes)
 iw6mp64_MSStore_ship	140631850	matches	src/gfx_d3d/r_init.cpp	differential test against the Store build (emulated, COM model; user32 and AGS imports modelled)
 iw6mp64_MSStore_ship	14068FEA0	matches	src/gfx_d3d/rb_tess.cpp	differential test against the Store build (emulated, COM model; R_ClearDomainTexture and R_SetDomainTexture as logged fakes; inputs keep the slots it reads initialized)
+iw6mp64_MSStore_ship	1401A99E0	matches	src/gfx_d3d/rb_daltonize.cpp	differential test against the Store build (emulated, COM model; every texel of the mapped table compared, R_DaltonizeColor the original's)
+iw6mp64_MSStore_ship	1401A9920	matches	src/gfx_d3d/rb_daltonize.cpp	differential test against the Store build (emulated; Image_AllocProg and Image_SetupAndLoad as logged fakes)
+iw6mp64_MSStore_ship	1401A9990	matches	src/gfx_d3d/rb_daltonize.cpp	differential test against the Store build (emulated; Image_Release as a logged fake)
+iw6_ds_ps4	140013C50	compiles	src/gfx_d3d/rb_daltonize.cpp	the server build rounds each channel with floorf where the Store build widens it and calls floor; src follows the Store build and matches there
+iw6_ds_ps4	140013BB0	compiles	src/gfx_d3d/rb_daltonize.cpp	the server build allocates image program 0x18 where the Store build's is 0x1A (two programs more before it), and creates the texture through its stubbed loader; src follows the Store build and matches there
+iw6_ds_ps4	140013C20	matches	src/gfx_d3d/rb_daltonize.cpp	differential test against the server build (emulated, automatic inputs)

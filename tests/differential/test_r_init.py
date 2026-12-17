@@ -898,7 +898,7 @@ def _release_inputs(seed, n=150):
         fakes = dict(FENCE_FAKES)
         fakes.update(void_fakes("?R_ShutdownSubDomainRangeConstantBuffers@@YAXXZ", "sub_1401B7160", "sub_140640830",
                                 "sub_1401AB230", "R_ShutdownRenderTargets", "sub_14063F200", "sub_1401B1390", "sub_14062C5C0",
-                                "sub_1401A9990", "sub_14068F3B0", "sub_1401B7F00", "R_DestroyDynamicBuffers", "R_DestroyParticleCloudBuffer",
+                                "R_ShutdownDaltonize", "sub_14068F3B0", "sub_1401B7F00", "R_DestroyDynamicBuffers", "R_DestroyParticleCloudBuffer",
                                 "R_ShutdownRenderBuffers", "sub_14068DB60", "RB_FreeOcclusionQueries", "sub_140663EA0", "sub_140663EB0",
                                 "sub_140663D60"))
         fakes.update({

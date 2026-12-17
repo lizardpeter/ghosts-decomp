@@ -401,11 +401,12 @@ class Machine:
             mu.reg_write(UC_X86_REG_RSP, rsp + 8)
             mu.reg_write(UC_X86_REG_RIP, ret)
 
-    def call(self, va, args, ret="int", setup=None, fakes=None, observe=None):
+    def call(self, va, args, ret="int", setup=None, fakes=None, observe=None, limit=2_000_000):
         """args: ints, floats ('f', x), doubles ('d', x), or bytes (passed by pointer, read back after).
         ret: int (32-bit), int64, char, short, float, double, void, or cstr (a returned char pointer, compared as
         the string it points to: a string literal lives at different addresses in the original and the
         reconstruction).
+        limit: the most instructions the call may run (a case's "instruction_limit").
 
         Returns (return value, [buffer contents after the call], {address: byte} written in mapped images,
         [observed calls]).
@@ -455,7 +456,7 @@ class Machine:
         mu.reg_write(UC_X86_REG_MXCSR, 0x1F80)  # all SSE exceptions masked, round to nearest
         self._journal = {}
         try:
-            mu.emu_start(va, SENTINEL, count=2_000_000)
+            mu.emu_start(va, SENTINEL, count=limit)
             fault = None
         except UcError as e:
             fault = f"fault: {e} at {mu.reg_read(UC_X86_REG_RIP):#x}"

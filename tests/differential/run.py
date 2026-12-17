@@ -164,10 +164,11 @@ def main():
                 observe = {mapsyms[s]: spec for s, spec in case.get("observe", {}).items()}
                 observe.update({recon.exports[s]: spec for s, spec in case.get("observe", {}).items()
                                 if s in recon.exports})
-                want = m.call(va, args, case["ret"], setup, fakes, observe)
+                limit = case.get("instruction_limit", 2_000_000)
+                want = m.call(va, args, case["ret"], setup, fakes, observe, limit)
                 if isinstance(want[0], str) and want[0].startswith("fault"):
                     continue  # the original itself crashes on this input: not a usable case
-                got = m.call(target, args, case["ret"], setup, fakes, observe)
+                got = m.call(target, args, case["ret"], setup, fakes, observe, limit)
                 got = (*got[:3], [tuple(canonical_code(x, m, recon, recon_to_orig) if isinstance(x, int) else x
                                         for x in c) for c in got[3]])
                 used += 1
