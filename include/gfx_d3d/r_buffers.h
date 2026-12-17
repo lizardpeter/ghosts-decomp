@@ -46,6 +46,16 @@ struct D3D11_MAPPED_SUBRESOURCE
 };
 static_assert(sizeof(D3D11_MAPPED_SUBRESOURCE) == 0x10, "D3D11_MAPPED_SUBRESOURCE");  // R_LockIndexBuffer: pData at +0
 
+struct D3D11_BOX
+{
+	unsigned int left;
+	unsigned int top;
+	unsigned int front;
+	unsigned int right;
+	unsigned int bottom;
+	unsigned int back;
+};
+
 // ---- game structures ----------------------------------------------------------------------------------------
 
 // A dynamic vertex buffer. The Store build's is 0x30 bytes, the servers' 0x18: R_InitDynamicVertexBufferState adds

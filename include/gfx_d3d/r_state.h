@@ -227,10 +227,13 @@ struct GfxCmdBufSourceState
 	int renderTargetHeight;                       // 0x2CE8
 	unsigned char unknown2CEC[0x2CFC - 0x2CEC];   // scene lights
 	unsigned char flags;                          // 0x2CFC: bit 0 viewportIsDirty, bit 4 noPrepass (xb3 bitfields)
-	unsigned char unknown2CFD[0x2D10 - 0x2CFD];
+	unsigned char unknown2CFD[3];
+	float pixelAspect;                            // 0x2D00
+	unsigned char unknown2D04[0x2D10 - 0x2D04];
 };
 static_assert(sizeof(GfxCmdBufSourceState) == 0x2D10, "GfxCmdBufSourceState (Store build)");
 static_assert(__builtin_offsetof(GfxCmdBufSourceState, input.data) == 0x2698, "GfxCmdBufSourceState");
+static_assert(__builtin_offsetof(GfxCmdBufSourceState, pixelAspect) == 0x2D00, "GfxCmdBufSourceState");
 static_assert(__builtin_offsetof(GfxCmdBufSourceState, renderTargetHeight) == 0x2CE8, "GfxCmdBufSourceState");
 static_assert(__builtin_offsetof(GfxCmdBufSourceState, input.renderTargetSuites) == 0x267C, "GfxCmdBufSourceState");
 
@@ -297,9 +300,20 @@ static_assert(__builtin_offsetof(materialCommands_t, indexCount) == 0x22A948, "m
 
 extern materialCommands_t tess;  // 14B8A0780
 
-enum GfxPrimStatsTarget  // xb3 PDB; not used by the Store build's code
+enum GfxPrimStatsTarget  // xb3 PDB
 {
-	GFX_PRIM_STATS_HUD = 0x7,
+	GFX_PRIM_STATS_WORLD = 0x0,
+	GFX_PRIM_STATS_SMODELRIGID = 0x1,
+	GFX_PRIM_STATS_XMODELRIGID = 0x2,
+	GFX_PRIM_STATS_XMODELSKINNED = 0x3,
+	GFX_PRIM_STATS_BMODEL = 0x4,
+	GFX_PRIM_STATS_COUNT_GEO = 0x5,
+	GFX_PRIM_STATS_FX = 0x5,
+	GFX_PRIM_STATS_HUD = 0x6,
+	GFX_PRIM_STATS_DEBUG = 0x7,
+	GFX_PRIM_STATS_CODE = 0x8,
+	GFX_PRIM_STATS_COUNT = 0x9,
+	GFX_PRIM_STATS_INVALID = 0xA,
 };
 
 // ---- gfx_d3d/r_state.h inlines ------------------------------------------------------------------------------------
