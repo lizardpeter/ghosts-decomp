@@ -2213,3 +2213,132 @@ void R_UnloadWorld()
 		s_world.draw.indexBuffer = nullptr;
 	}
 }
+
+// ==== BEGIN device ====
+// AMD CrossFire detection through the AMD GPU Services library (amd_ags64.dll, its 2.x interface)
+#define AGS_SUCCESS 1
+#define DISPLAY_DEVICE_ATTACHED_TO_DESKTOP 0x1
+#define ENUM_CURRENT_SETTINGS ((unsigned int)-1)
+#define MONITOR_DEFAULTTONULL 0
+#define CROSSFIRE_MAX_DISPLAYS 16
+
+struct DISPLAY_DEVICEA  // 0x1A8
+{
+	unsigned int cb;
+	char DeviceName[32];
+	char DeviceString[128];
+	unsigned int StateFlags;
+	char DeviceID[128];
+	char DeviceKey[128];
+};
+static_assert(sizeof(DISPLAY_DEVICEA) == 0x1A8, "DISPLAY_DEVICEA");
+
+struct DEVMODEA  // 0x9C: the display fields of the union
+{
+	char dmDeviceName[32];
+	unsigned short dmSpecVersion;
+	unsigned short dmDriverVersion;
+	unsigned short dmSize;
+	unsigned short dmDriverExtra;
+	unsigned int dmFields;
+	POINT dmPosition;
+	unsigned int dmDisplayOrientation;
+	unsigned int dmDisplayFixedOutput;
+	short dmColor;
+	short dmDuplex;
+	short dmYResolution;
+	short dmTTOption;
+	short dmCollate;
+	char dmFormName[32];
+	unsigned short dmLogPixels;
+	unsigned int dmBitsPerPel;
+	unsigned int dmPelsWidth;
+	unsigned int dmPelsHeight;
+	unsigned int dmDisplayFlags;
+	unsigned int dmDisplayFrequency;
+	unsigned int dmICMMethod;
+	unsigned int dmICMIntent;
+	unsigned int dmMediaType;
+	unsigned int dmDitherType;
+	unsigned int dmReserved1;
+	unsigned int dmReserved2;
+	unsigned int dmPanningWidth;
+	unsigned int dmPanningHeight;
+};
+static_assert(__builtin_offsetof(DEVMODEA, dmPosition) == 0x2C, "DEVMODEA");
+static_assert(sizeof(DEVMODEA) == 0x9C, "DEVMODEA");
+
+extern "C" {
+BOOL EnumDisplayDevicesA(const char *lpDevice, unsigned int iDevNum, DISPLAY_DEVICEA *lpDisplayDevice,
+                         unsigned int dwFlags);
+BOOL EnumDisplaySettingsExA(const char *lpszDeviceName, unsigned int iModeNum, DEVMODEA *lpDevMode,
+                            unsigned int dwFlags);
+int agsInit();
+int agsDeInit();
+int agsCrossfireGetGPUCount(int displayIndex, int *numGPUs);
+}
+
+// Store 140631850 (name unknown): whether the adapter drives a display that AGS reports more than one CrossFire GPU
+// behind. The first 16 display devices attached to the desktop give the monitor at their position, by display
+// index; each of the adapter's outputs whose monitor is one of them asks AGS for that display's GPU count
+bool sub_140631850(IDXGIAdapter *adapter)
+{
+	DISPLAY_DEVICEA displayDevice;
+	DEVMODEA devMode;
+	HMONITOR monitors[CROSSFIRE_MAX_DISPLAYS];
+	IDXGIOutput *output;
+	DXGI_OUTPUT_DESC outputDesc;
+	unsigned int displayCount;
+	unsigned int displayIndex;
+	unsigned int outputIndex;
+	int numGPUs;
+	bool crossfire;
+
+	if (agsInit() != AGS_SUCCESS)
+		return false;
+	crossfire = false;
+	memset(displayDevice.DeviceName, 0, sizeof(displayDevice) - sizeof(displayDevice.cb));
+	displayDevice.cb = sizeof(displayDevice);
+	displayCount = 0;
+	memset(&devMode, 0, sizeof(devMode));
+	devMode.dmSize = sizeof(devMode);
+	for (displayIndex = 0; displayIndex != CROSSFIRE_MAX_DISPLAYS; ++displayIndex)
+	{
+		if (!EnumDisplayDevicesA(nullptr, displayIndex, &displayDevice, 0))
+			break;
+		if ((displayDevice.StateFlags & DISPLAY_DEVICE_ATTACHED_TO_DESKTOP) &&
+		    EnumDisplaySettingsExA(displayDevice.DeviceName, ENUM_CURRENT_SETTINGS, &devMode, 0))
+		{
+			if ((int)displayCount < (int)(displayIndex + 1))
+				displayCount = displayIndex + 1;
+			monitors[displayIndex] = MonitorFromPoint(devMode.dmPosition, MONITOR_DEFAULTTONULL);
+		}
+		else
+		{
+			monitors[displayIndex] = nullptr;
+		}
+	}
+	for (outputIndex = 0; ComCall<HRESULT>(adapter, ADAPTER_EnumOutputs, outputIndex, &output) != DXGI_ERROR_NOT_FOUND;
+	     ++outputIndex)
+	{
+		crossfire = false;
+		ComCall<HRESULT>(output, OUTPUT_GetDesc, &outputDesc);
+		if (!outputDesc.Monitor)
+			continue;
+		for (displayIndex = 0; displayIndex != displayCount; ++displayIndex)
+		{
+			if (outputDesc.Monitor == monitors[displayIndex] &&
+			    agsCrossfireGetGPUCount(displayIndex, &numGPUs) == AGS_SUCCESS && numGPUs > 1)
+			{
+				crossfire = true;
+				ComCall<unsigned int>(output, UNK_Release);
+				goto done;
+			}
+		}
+		ComCall<unsigned int>(output, UNK_Release);
+	}
+done:
+	agsDeInit();
+	return crossfire;
+}
+// ==== END device ====
