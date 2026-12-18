@@ -180,8 +180,31 @@ swap chain, shaders and set layouts, state objects, pipeline cache, and `GfxDevi
   device already has the stages and binds a raw buffer with `SetBuffer` at its `t` slot (binding 32 + n, a storage
   buffer), which is where the converter puts it when given `bufferBinding = textureBinding`.
 
+## The Vulkan build
+
+`tools/build_recon.py --build iw6mp64_MSStore_ship --enhanced --vulkan` links `enhanced/gfx_vk/` into its own DLL
+(`build/iw6mp64_MSStore_ship/enhanced-vulkan/`), with `IW6_VULKAN` defined. Its functions replace the faithful ones
+and, since its objects link first, the Direct3D enhancements in `enhanced/gfx_d3d/` (flip model, frame latency) too.
+Until it draws the whole game it is a second build: the enhanced build people run (`--enhanced` alone) is Direct3D 11
+and doesn't change, because a renderer can't be half one API and half the other. At switch-over it becomes the
+enhanced build and the Direct3D-only enhancements are retired (black-ops-2-decomp did the same).
+
+The engine keeps the renderer's objects where it kept the Direct3D ones (`enhanced/gfx_vk/vk_renderer.h`):
+`dx.d3d11device` holds `&gfxVk`, `dx.immediateContext` (and a backend state's `prim.device`) the `GfxDevice` that records
+on that context, `dx.windows[0].swapChain` `&gfxVk.swap`. Each Vulkan version keeps the engine-side state the faithful
+function keeps, line for line, and replaces only the Direct3D work.
+
+`tests/vulkan/engine.py` runs the Vulkan build's engine-side functions in the differential tests' emulator, with the
+renderer's entry points faked and logged (the emulator has no Vulkan), and checks what they leave in the engine's
+state; the renderer itself runs on a real driver in `tests/vulkan/run.py`. `R_CreateDevice`: 3 tests, and the 7
+deliberate mistakes tried (v-sync on, MSAA left on, r_multiGPU on, the second AMD vendor id missed, deviceLost,
+the swap chain slot or the created flag not set) all fail them.
+
 ## The work, in order
 
 1. **Rebuild the rest of the boundary in `src/`,** verified function by function: done (all 206, `--progress`).
-2. **The enhanced versions of the device-layer functions,** each calling `GfxDevice`.
+2. **The enhanced versions of the device-layer functions,** each calling `GfxDevice`, in `enhanced/gfx_vk/` in files
+   named after the original source files, under the original names (black-ops-2-decomp's layout). Done so far:
+   `R_CreateDevice` (`enhanced/gfx_vk/r_init.cpp`). Next: the rest of start-up to the main menu (the frame, present,
+   resource creation, the 2D path), since the Vulkan build has no Direct3D device to fall back on.
 3. **Switch-over,** behind a setting until it matches: the main menu first, then a map.

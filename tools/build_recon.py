@@ -9,6 +9,8 @@
 
     python3 tools/build_recon.py --build iw6mp64_MSStore_ship --direct   # legacy alias for --enhanced
 
+    python3 tools/build_recon.py --build iw6mp64_MSStore_ship --enhanced --vulkan  # the Vulkan build -> build/<id>/enhanced-vulkan/
+
   The default links against the reference build (MAP + PDB). Another build (the Store build) resolves names
   through tools/symbols.py: records/names.tsv and the matcher's identifications.
 
@@ -30,6 +32,13 @@ src/ function of the same decorated name everywhere, calls from src/ included: e
 the linker keeps the first definition (/force:multiple; any other duplicate is caught by the faithful build,
 which links without it). enhanced/ functions are exported whether or not the original has them, for
 tests/enhanced/.
+
+--vulkan (with --enhanced, the Store build only) also links enhanced/gfx_vk/, the native Vulkan renderer
+(docs/vulkan.md), with IW6_VULKAN defined for every enhanced/ source, into its own directory. Its versions of the
+renderer's functions replace the Direct3D ones as any enhanced/ function does, the Direct3D enhancements of
+enhanced/gfx_d3d/ included (gfx_vk/ objects link first). Until the Vulkan renderer draws the
+whole game this is a second build: the enhanced build people run (--enhanced alone) stays Direct3D 11 and doesn't
+change, because a renderer can't be half one API and half the other. Lineage: black-ops-2-decomp's --vulkan.
 
 This is the `compiles` gate. It is not byte matching: that needs the original VC11 (VS2012) x64 compiler.
 
@@ -141,10 +150,14 @@ def main():
     direct = canonical and build == "iw6mp64_MSStore_ship"
     offline = offline_only or direct
     enhanced = canonical or offline
+    vulkan = "--vulkan" in sys.argv
+    if vulkan and (build != "iw6mp64_MSStore_ship" or not canonical):
+        sys.exit("--vulkan requires --build iw6mp64_MSStore_ship and --enhanced")
     if offline and build != "iw6mp64_MSStore_ship":
         sys.exit("offline/vendor-detached builds support only the pinned Store build")
     reference = symbols.has_map(build)
-    BUILD = out_dir(build) / ("offline" if offline_only else "enhanced") if enhanced else out_dir(build)
+    BUILD = (out_dir(build) / ("offline" if offline_only else "enhanced-vulkan" if vulkan else "enhanced")
+             if enhanced else out_dir(build))
     BUILD.mkdir(parents=True, exist_ok=True)
     objs, sources = [], []
     for src in sorted((ROOT / "src").rglob("*.cpp")):
@@ -165,16 +178,20 @@ def main():
                 continue
             if rel.parts[0] == "offline" and not offline:
                 continue
-            # The native Vulkan device (docs/vulkan.md): nothing calls it until switch-over, so it is not linked
-            # into the game DLL yet; tests/vulkan builds it, for this machine and for the game's target.
-            if rel.parts[0] == "gfx_vk":
+            # The native Vulkan renderer (docs/vulkan.md): linked only into the Vulkan build (--vulkan) until
+            # switch-over; tests/vulkan builds it for this machine and for the game's target either way.
+            if rel.parts[0] == "gfx_vk" and not vulkan:
                 continue
             obj = BUILD / "obj" / "enhanced" / rel.with_suffix(".obj")
             obj.parent.mkdir(parents=True, exist_ok=True)
-            run("clang++", "-std=c++17", f"-I{ROOT / 'enhanced' / 'include'}", *CFLAGS, "-c", src, "-o", obj)
+            run("clang++", "-std=c++17", f"-I{ROOT / 'enhanced' / 'include'}", *CFLAGS,
+                *(["-DIW6_VULKAN"] if vulkan else []), "-c", src, "-o", obj)
             enhanced_objs.append(obj)
             enhanced_defs |= {p[2] for p in nm(obj, "--defined-only", "--extern-only") if len(p) == 3 and p[1] in ("T", "t")}
-        objs = enhanced_objs + objs  # first definition wins: enhanced/ replaces src/
+        # first definition wins: enhanced/ replaces src/, and in the Vulkan build gfx_vk/ also replaces the Direct3D
+        # enhancements (enhanced/gfx_d3d/: flip model, frame latency) of the functions it has its own versions of
+        enhanced_objs.sort(key=lambda o: o.relative_to(BUILD / "obj" / "enhanced").parts[0] != "gfx_vk")
+        objs = enhanced_objs + objs
         sources = enhanced_objs + sources
 
     # build environment: the MSVC float marker
