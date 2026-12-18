@@ -39,10 +39,11 @@ void (*gfxVkStrayCall)(u32 slot, const void *object, const void *caller) = Defau
 
 template <u32 Slot, bool Counted> static long long Stray(void *self)
 {
+	(void)Counted;  // the two tables differ only in what they tell GfxVkObject_AddRef and _Release
 	if (Slot == 1)
-		return Counted ? GfxVkObject_AddRef(self) : 1;
+		return GfxVkObject_AddRef(self);
 	if (Slot == 2)
-		return Counted ? GfxVkObject_Release(self) : 1;
+		return GfxVkObject_Release(self);
 	gfxVkStrayCall(Slot, self, __builtin_return_address(0));
 	return (long long)(int)0x80004001;  // E_NOTIMPL
 }
@@ -86,11 +87,31 @@ GfxVkObject *GfxVkObject_Of(const void *pointer, GfxVkObjectType type)
 	return object;
 }
 
+// What a pointer handed back to the renderer is, by its table: 1 an object, 2 a singleton, 0 neither (reported).
+static int Kind(void *pointer, u32 slot, const void *caller)
+{
+	void *const *table = *(void *const *const *)pointer;
+	if (table == gfxVkObjectTable)
+		return 1;
+	if (table == gfxVkSingletonTable)
+		return 2;
+	gfxVkStrayCall(slot, pointer, caller);
+	return 0;
+}
+
 u32 GfxVkObject_AddRef(void *pointer)
 {
 	if (!pointer)
 		return 0;
-	return __atomic_add_fetch(&((GfxVkObject *)pointer)->refs, 1, __ATOMIC_ACQ_REL);
+	switch (Kind(pointer, 1, __builtin_return_address(0)))
+	{
+	case 1:
+		return __atomic_add_fetch(&((GfxVkObject *)pointer)->refs, 1, __ATOMIC_ACQ_REL);
+	case 2:
+		return 1;
+	default:
+		return 0;
+	}
 }
 
 // The frame each released object waits for is kept in its `refs` field once the count is zero: no reference
@@ -99,6 +120,21 @@ u32 GfxVkObject_Release(void *pointer)
 {
 	if (!pointer)
 		return 0;
+	switch (Kind(pointer, 2, __builtin_return_address(0)))
+	{
+	case 1:
+		break;
+	case 2:
+	{
+		GfxVkSingleton *singleton = (GfxVkSingleton *)pointer;
+		if (!singleton->release)
+			return 1;
+		singleton->release(singleton);
+		return 0;
+	}
+	default:
+		return 0;
+	}
 	GfxVkObject *object = (GfxVkObject *)pointer;
 	const u32 refs = __atomic_sub_fetch(&object->refs, 1, __ATOMIC_ACQ_REL);
 	if (refs)

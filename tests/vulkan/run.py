@@ -50,13 +50,21 @@ def main():
                     f"-I{OUT}",
                     *[ROOT / "enhanced" / "gfx_vk" / s for s in SOURCES],
                     HERE / "platform_host.cpp", HERE / "test_device.cpp", "-ldl", "-o", exe], check=True)
+    subprocess.run([sys.executable, HERE / "engine_shaders.py", OUT / "engine_shaders.h"], check=True)
+    engine = OUT / "test_engine"
+    subprocess.run(["clang++", "-std=c++17", "-O1", "-g", "-Wall", "-Werror", "-fno-exceptions", "-DIW6_VULKAN",
+                    f"-I{ROOT / 'include'}", f"-I{ROOT / 'enhanced' / 'include'}", f"-I{ROOT / 'enhanced' / 'gfx_vk'}",
+                    f"-I{OUT}",
+                    *[ROOT / "enhanced" / "gfx_vk" / s for s in [*SOURCES, "vk_engine.cpp"]],
+                    HERE / "platform_host.cpp", HERE / "test_engine.cpp", "-ldl", "-o", engine], check=True)
     if validation:
         layers = subprocess.run(["vulkaninfo", "--summary"], capture_output=True, text=True).stdout
         if "VK_LAYER_KHRONOS_validation" not in layers:
             sys.exit("the Khronos validation layer is not installed (vulkan-validationlayers), or pass --no-validation")
     failed = False
-    for mode in ("offscreen", "objects", "swapchain"):
-        r = subprocess.run([exe, mode], capture_output=True, text=True)
+    for mode in ("offscreen", "objects", "swapchain", "engine", "engine-swapchain"):
+        command = {"engine": [engine], "engine-swapchain": [engine, "swapchain"]}.get(mode, [exe, mode])
+        r = subprocess.run(command, capture_output=True, text=True)
         out = r.stdout + r.stderr
         print(out.rstrip())
         messages = [l for l in out.splitlines() if "VUID" in l or "Validation Error" in l or "Validation Warning" in l]

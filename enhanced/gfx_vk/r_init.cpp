@@ -1265,17 +1265,17 @@ void R_Shutdown(int destroyWindow, int isRestart)
 		}
 		if (dx.dxgiOutput)
 		{
-			VkRelease(dx.dxgiOutput);
+			ComCall<unsigned long>(dx.dxgiOutput, UNK_Release);  // DXGI's (R_ChooseAdapter)
 			dx.dxgiOutput = nullptr;
 		}
 		if (dx.dxgiAdapter)
 		{
-			VkRelease(dx.dxgiAdapter);
+			ComCall<unsigned long>(dx.dxgiAdapter, UNK_Release);  // DXGI's (R_ChooseAdapter)
 			dx.dxgiAdapter = nullptr;
 		}
 		if (dx.dxgiFactory)
 		{
-			VkRelease(dx.dxgiFactory);
+			ComCall<unsigned long>(dx.dxgiFactory, UNK_Release);  // DXGI's (R_ChooseAdapter)
 			dx.dxgiFactory = nullptr;
 		}
 		sub_14064D7E0();

@@ -21,7 +21,7 @@ struct ID3D11DepthStencilView;
 // worker's deferred one (dx.cmdBuf contexts), each with its command list.
 struct GfxVkEngineContext
 {
-	void *const *table;  // gfxVkSingletonTable (vk_objects.h)
+	GfxVkSingleton head;  // a singleton (vk_objects.h); a deferred context's Release frees it
 	GfxVkCmdList *list;
 	bool immediate;
 	// what OMSetRenderTargets last bound, each with a reference held, for OMGetRenderTargets
@@ -186,11 +186,13 @@ unsigned int VkQueryDataSize(const void *query);
 // no exclusive fullscreen: the Vulkan build's fullscreen is the borderless window the engine sizes to the display.
 // IDXGISwapChain::GetBuffer(0): the back buffer texture, with a reference for the caller.
 HRESULT VkSwapChainGetBuffer(IDXGISwapChain *swapChain, void **texture);
-// IDXGISwapChain::Present: submits and presents the frame, then begins the next. DXGI_ERROR_DEVICE_REMOVED on a
-// device error (its description in gfxVk.error).
+// IDXGISwapChain::Present: submits and presents the frame, then begins the next; a sync interval other than the
+// swap chain's v-sync makes it again with the other present mode. DXGI_ERROR_DEVICE_REMOVED on a device error (its
+// description in gfxVk.error). A window resized, minimized or otherwise out of date is not an error: the swap chain
+// is made again (vk_device.h).
 HRESULT VkSwapChainPresent(IDXGISwapChain *swapChain, unsigned int syncInterval);
-// A new swap chain for the window at its new size (the device reset's IDXGIFactory::CreateSwapChain): the back
-// buffer is dropped, to be made again at that size by the next GetBuffer.
+// A new swap chain for the window at its new size (the device reset's IDXGIFactory::CreateSwapChain), made at the
+// start of the next frame: the back buffer is dropped, to be made again at that size by the next GetBuffer.
 HRESULT VkSwapChainRecreate(unsigned int width, unsigned int height, unsigned int syncInterval);
 // What the engine releases (window->swapChain) when it shuts the swap chain down: the renderer's own back buffer
 // reference goes; the swap chain itself stays with the device.

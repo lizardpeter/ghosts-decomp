@@ -106,8 +106,15 @@ GfxVkShader *GfxVkShader_Create(GfxVkStage stage, const u32 *spirv, u32 wordCoun
 	return shader;
 }
 
+static void ForgetPipelines(u32 shaderId);
+
+// The shader's pipelines go with it: the cache is keyed by shader ids, which are never reused, so without this every
+// map's pipelines would stay until the table is full. Called once the GPU is done with the shader (a renderer object
+// is destroyed after the frame it was released in has finished), so with its pipelines too.
 void GfxVkShader_Destroy(GfxVkShader *shader)
 {
+	if (shader->stage != GFXVK_CS)
+		ForgetPipelines(shader->id);
 	if (shader->computePipeline)
 		vk.DestroyPipeline(gfxVk.device, shader->computePipeline, nullptr);
 	if (shader->computeLayout)
@@ -337,6 +344,52 @@ const GfxVkPipeline *GfxVkPipeline_Get(const GfxVkPipelineKey *key, const GfxVkS
 	}
 	__atomic_clear(&s_pipelineLock, __ATOMIC_RELEASE);
 	return found;
+}
+
+// Every pipeline that uses the shader is destroyed, and the rest are put back in the table from scratch (open
+// addressing: a hole would cut another entry's probe sequence short).
+static void ForgetPipelines(u32 shaderId)
+{
+	while (__atomic_test_and_set(&s_pipelineLock, __ATOMIC_ACQUIRE))
+		;
+	bool removed = false;
+	for (u32 i = 0; i < PIPELINE_TABLE; i++)
+	{
+		GfxVkPipeline *entry = s_pipelines[i];
+		if (!entry)
+			continue;
+		bool uses = false;
+		for (u32 stage = 0; stage < GFXVK_GRAPHICS_STAGES; stage++)
+			uses |= entry->key.shaders[stage] == shaderId;
+		if (!uses)
+			continue;
+		vk.DestroyPipeline(gfxVk.device, entry->pipeline, nullptr);
+		vk.DestroyPipelineLayout(gfxVk.device, entry->layout, nullptr);
+		GfxVkPlatform_Free(entry);
+		s_pipelines[i] = nullptr;
+		s_pipelineCount--;
+		removed = true;
+	}
+	if (removed)
+	{
+		static GfxVkPipeline *kept[PIPELINE_TABLE];  // under the lock
+		u32 count = 0;
+		for (u32 i = 0; i < PIPELINE_TABLE; i++)
+		{
+			if (s_pipelines[i])
+				kept[count++] = s_pipelines[i];
+			s_pipelines[i] = nullptr;
+		}
+		const u32 mask = PIPELINE_TABLE - 1;
+		for (u32 i = 0; i < count; i++)
+		{
+			u32 slot = HashKey(&kept[i]->key) & mask;
+			while (s_pipelines[slot])
+				slot = (slot + 1) & mask;
+			s_pipelines[slot] = kept[i];
+		}
+	}
+	__atomic_clear(&s_pipelineLock, __ATOMIC_RELEASE);
 }
 
 u32 GfxVkPipelines_Count()

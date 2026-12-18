@@ -8,16 +8,29 @@
 #define E_INVALIDARG_VK ((HRESULT)0x80070057)
 #define E_FAIL_VK ((HRESULT)0x80004005)
 
-GfxVkEngineContext gfxVkImmediateContext = {gfxVkSingletonTable};
-GfxVkSingleton gfxVkEngineDevice = {gfxVkSingletonTable};
-GfxVkSingleton gfxVkEngineSwapChain = {gfxVkSingletonTable};
+GfxVkEngineContext gfxVkImmediateContext = {{gfxVkSingletonTable, nullptr}};
+GfxVkSingleton gfxVkEngineDevice = {gfxVkSingletonTable, nullptr};
+GfxVkSingleton gfxVkEngineSwapChain = {gfxVkSingletonTable, nullptr};
+
+// A worker's context, when the engine releases it (R_ReleaseForShutdownOrReset): the views it still binds, its
+// command list (only recorded ops, nothing the GPU uses) and itself.
+static void ReleaseDeferredContext(GfxVkSingleton *singleton)
+{
+	GfxVkEngineContext *context = reinterpret_cast<GfxVkEngineContext *>(singleton);
+	for (int i = 0; i < 8; i++)
+		VkRelease(context->boundColor[i]);
+	VkRelease(context->boundDepth);
+	GfxVkCmdList_Destroy(context->list);
+	GfxVkPlatform_Free(context);
+}
 
 GfxVkEngineContext *GfxVk_CreateDeferredContext()
 {
 	GfxVkEngineContext *context = (GfxVkEngineContext *)GfxVkPlatform_Alloc(sizeof(GfxVkEngineContext));
 	if (!context)
 		return nullptr;
-	context->table = gfxVkSingletonTable;
+	context->head.table = gfxVkSingletonTable;
+	context->head.release = ReleaseDeferredContext;
 	context->list = GfxVkCmdList_Create();
 	if (!context->list)
 	{
@@ -29,7 +42,7 @@ GfxVkEngineContext *GfxVk_CreateDeferredContext()
 
 bool GfxVk_CreateImmediateContext()
 {
-	gfxVkImmediateContext.table = gfxVkSingletonTable;
+	gfxVkImmediateContext.head.table = gfxVkSingletonTable;
 	gfxVkImmediateContext.immediate = true;
 	gfxVkImmediateContext.list = GfxVkCmdList_Create();
 	if (!gfxVkImmediateContext.list)
@@ -867,7 +880,6 @@ unsigned int VkQueryDataSize(const void *query)
 
 // ---- the swap chain ---------------------------------------------------------------------------------------------
 static GfxVkTextureObject *s_backBuffer;  // the renderer's reference; the engine holds its own through its views
-static bool s_vsync;
 
 static void DropBackBuffer()
 {
@@ -883,8 +895,9 @@ HRESULT VkSwapChainGetBuffer(IDXGISwapChain *swapChain, void **texture)
 	{
 		GfxVkTextureDesc desc = {};
 		desc.dimension = 2;
-		desc.width = gfxVk.swap.extent.width;
-		desc.height = gfxVk.swap.extent.height;
+		// the engine's size (what R_CreateDevice or the reset asked for); Present scales it to the window's
+		desc.width = gfxVk.swap.requestWidth;
+		desc.height = gfxVk.swap.requestHeight;
 		desc.depth = 1;
 		desc.mipLevels = 1;
 		desc.arraySize = 1;
@@ -909,7 +922,9 @@ HRESULT VkSwapChainGetBuffer(IDXGISwapChain *swapChain, void **texture)
 HRESULT VkSwapChainPresent(IDXGISwapChain *swapChain, unsigned int syncInterval)
 {
 	(void)swapChain;
-	(void)syncInterval;  // v-sync is chosen when the swap chain is made (R_CreateDevice, a reset)
+	// r_vsync changed: the swap chain is made again with the other present mode before the next frame
+	if ((syncInterval != 0) != gfxVk.swap.vsync)
+		GfxVk_RequestSwapChain(gfxVk.swap.requestWidth, gfxVk.swap.requestHeight, syncInterval != 0);
 	if (!GfxVkFrame_Present(VkImmediateList()))
 		return (HRESULT)0x887A0005;  // DXGI_ERROR_DEVICE_REMOVED
 	return 0;
@@ -918,9 +933,8 @@ HRESULT VkSwapChainPresent(IDXGISwapChain *swapChain, unsigned int syncInterval)
 HRESULT VkSwapChainRecreate(unsigned int width, unsigned int height, unsigned int syncInterval)
 {
 	DropBackBuffer();
-	s_vsync = syncInterval != 0;
-	GfxVk_WaitSubmitted();
-	return GfxVk_ResizeSwapChain(width, height, s_vsync) ? 0 : (HRESULT)0x887A0005;
+	GfxVk_RequestSwapChain(width, height, syncInterval != 0);  // made at the start of the next frame
+	return 0;
 }
 
 void VkSwapChainRelease(IDXGISwapChain *swapChain)

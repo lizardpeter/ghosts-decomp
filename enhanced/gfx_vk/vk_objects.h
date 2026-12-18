@@ -41,7 +41,9 @@ enum GfxVkObjectType : u32
 // called Direct3D are rewritten not to call through it (enhanced/gfx_vk/), so a call that lands here comes from
 // engine code that still talks to Direct3D. Slots 1 and 2 (IUnknown's AddRef and Release) keep an object's
 // reference count, which has Direct3D's meaning; every other slot is reported with its caller through
-// gfxVkStrayCall and returns E_NOTIMPL. The device, swap chain and contexts are not counted (1 and 2 return 1).
+// gfxVkStrayCall and returns E_NOTIMPL. The table also tells what a pointer is: GfxVkObject_AddRef and _Release
+// accept the objects (gfxVkObjectTable) and the singletons (gfxVkSingletonTable), and report anything else (a
+// Direct3D or DXGI object handed to the renderer) as a stray call.
 #define GFXVK_STRAY_SLOTS 128
 extern void *const gfxVkObjectTable[GFXVK_STRAY_SLOTS];
 extern void *const gfxVkSingletonTable[GFXVK_STRAY_SLOTS];
@@ -49,11 +51,13 @@ extern void *const gfxVkSingletonTable[GFXVK_STRAY_SLOTS];
 // default GfxVk_SetError).
 extern void (*gfxVkStrayCall)(u32 slot, const void *object, const void *caller);
 
-// The device and swap chain pointers the engine keeps (dx.d3d11device, dx.windows[0].swapChain): nothing but the
-// table.
+// The device, swap chain and context pointers the engine keeps (dx.d3d11device, dx.windows[0].swapChain, the
+// contexts): not counted. AddRef returns 1; Release calls release if there is one (a worker's deferred context is
+// freed by the engine's one Release) and returns 0, else returns 1.
 struct GfxVkSingleton
 {
-	void *const *table;
+	void *const *table;  // gfxVkSingletonTable
+	void (*release)(GfxVkSingleton *singleton);
 };
 
 struct GfxVkObject
@@ -67,8 +71,8 @@ struct GfxVkObject
 // The object behind an engine pointer, or null when the pointer is null or is not an object of that type (a wrong
 // type is reported with GfxVk_SetError: it means the engine passed something the renderer didn't make).
 GfxVkObject *GfxVkObject_Of(const void *pointer, GfxVkObjectType type);
-u32 GfxVkObject_AddRef(void *object);
-u32 GfxVkObject_Release(void *object);  // null is allowed and returns 0
+u32 GfxVkObject_AddRef(void *object);   // an object or a singleton; null is allowed and returns 0
+u32 GfxVkObject_Release(void *object);  // an object or a singleton; null is allowed and returns 0
 // Destroys every released object whose frame has been submitted: called after each submit.
 void GfxVkObjects_CollectReleased();
 // Objects alive per type (tests, and the leak report at shutdown).

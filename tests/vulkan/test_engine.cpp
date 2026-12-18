@@ -1,0 +1,406 @@
+// The Vulkan build's renderer as the engine's device-layer functions use it (enhanced/gfx_vk/vk_engine.h), on a real
+// Vulkan implementation: tests/vulkan/run.py builds it with the renderer and runs it under the Khronos validation
+// layer, failing on any validation message.
+//
+// Everything goes through what the engine calls: Direct3D 11 descriptions, shader model 5 bytecode
+// (tests/vulkan/engine_shaders.py), the context calls on the immediate context and on a worker's deferred one, Map
+// with WRITE_DISCARD on a dynamic constant buffer from both, a staging copy mapped for reading, an event query, the
+// frame's present. Each frame draws a full-screen triangle on the immediate context and, from a deferred context
+// whose list is executed after it, the same triangle with other constants on the right half (the scissor rectangle);
+// the result is read back and checked pixel by pixel. Then: the renderer's objects answer Direct3D's AddRef and
+// Release through their tables and report any other call, a foreign pointer handed to Release is reported, a
+// released deferred context is freed, and everything released is destroyed: objects, memory, and the pipelines
+// built for the released shaders.
+#include <stdio.h>
+#include <string.h>
+
+#include "vk_engine.h"
+
+#include "engine_shaders.h"
+
+static int s_failures;
+
+#define CHECK(condition, ...) \
+	do \
+	{ \
+		if (!(condition)) \
+		{ \
+			s_failures++; \
+			printf("FAIL %s:%d: ", __FILE__, __LINE__); \
+			printf(__VA_ARGS__); \
+			printf("\n"); \
+		} \
+	} while (0)
+
+enum
+{
+	SIZE = 64,
+	// Direct3D 11's values, as the engine passes them
+	FORMAT_R32G32B32A32_FLOAT = 2,
+	FORMAT_R8G8B8A8_UNORM = 28,
+	FORMAT_R24G8_TYPELESS = 44,
+	FORMAT_D24_UNORM_S8_UINT = 45,
+	USAGE_DEFAULT = 0,
+	USAGE_IMMUTABLE = 1,
+	USAGE_DYNAMIC = 2,
+	USAGE_STAGING = 3,
+	BIND_VERTEX_BUFFER = 0x1,
+	BIND_CONSTANT_BUFFER = 0x4,
+	BIND_SHADER_RESOURCE = 0x8,
+	BIND_RENDER_TARGET = 0x20,
+	BIND_DEPTH_STENCIL = 0x40,
+	CPU_ACCESS_WRITE = 0x10000,
+	CPU_ACCESS_READ = 0x20000,
+	MAP_READ = 1,
+	MAP_WRITE_DISCARD = 4,
+	DSV_DIMENSION_TEXTURE2D = 3,
+	TOPOLOGY_TRIANGLELIST = 4,
+	FILL_SOLID = 3,
+	CULL_NONE = 1,
+	COMPARISON_NEVER = 1,
+	ADDRESS_CLAMP = 3,
+	QUERY_EVENT = 0,
+};
+
+struct Vertex
+{
+	float position[4];
+	float color[4];
+};
+
+static u32 s_strays;
+static u32 s_straySlot;
+
+static void CountStray(u32 slot, const void *object, const void *caller)
+{
+	(void)object;
+	(void)caller;
+	s_strays++;
+	s_straySlot = slot;
+}
+
+struct Scene
+{
+	void *target, *depth, *texture, *staging;
+	ID3D11RenderTargetView *targetView;
+	ID3D11DepthStencilView *depthView;
+	ID3D11ShaderResourceView *textureView;
+	ID3D11Buffer *vertices, *constants;
+	void *vs, *ps;
+	ID3D11InputLayout *layout;
+	ID3D11RasterizerState *solid, *scissored;
+	ID3D11BlendState *blend;
+	ID3D11DepthStencilState *noDepth;
+	ID3D11SamplerState *sampler;
+	ID3D11Query *event;
+};
+
+static bool Create(Scene *s)
+{
+	bool ok = true;
+	D3D11_TEXTURE2D_DESC t = {};
+	t.Width = t.Height = SIZE;
+	t.MipLevels = t.ArraySize = 1;
+	t.Format = (DXGI_FORMAT)FORMAT_R8G8B8A8_UNORM;
+	t.SampleDesc.Count = 1;
+	t.Usage = (D3D11_USAGE)USAGE_DEFAULT;
+	t.BindFlags = BIND_RENDER_TARGET | BIND_SHADER_RESOURCE;
+	ok &= VkCreateTexture2D(&t, nullptr, &s->target) >= 0;
+	ok &= VkCreateRenderTargetView(s->target, nullptr, &s->targetView) >= 0;
+
+	t.Format = (DXGI_FORMAT)FORMAT_R24G8_TYPELESS;
+	t.BindFlags = BIND_DEPTH_STENCIL | BIND_SHADER_RESOURCE;
+	ok &= VkCreateTexture2D(&t, nullptr, &s->depth) >= 0;
+	D3D11_DEPTH_STENCIL_VIEW_DESC dv = {};
+	dv.Format = (DXGI_FORMAT)FORMAT_D24_UNORM_S8_UINT;
+	dv.ViewDimension = DSV_DIMENSION_TEXTURE2D;
+	ok &= VkCreateDepthStencilView(s->depth, &dv, &s->depthView) >= 0;
+
+	t.Format = (DXGI_FORMAT)FORMAT_R8G8B8A8_UNORM;
+	t.Usage = (D3D11_USAGE)USAGE_STAGING;
+	t.BindFlags = 0;
+	t.CPUAccessFlags = CPU_ACCESS_READ;
+	ok &= VkCreateTexture2D(&t, nullptr, &s->staging) >= 0;
+
+	// a 2x2 texture of (0, 0, 64, 0): the pixel shader adds it, so its blue shows sampling worked
+	u8 texels[2 * 2 * 4] = {};
+	for (int i = 0; i < 4; i++)
+		texels[i * 4 + 2] = 64;
+	D3D11_SUBRESOURCE_DATA data = {texels, 2 * 4, 0};
+	t.Width = t.Height = 2;
+	t.Usage = (D3D11_USAGE)USAGE_IMMUTABLE;
+	t.BindFlags = BIND_SHADER_RESOURCE;
+	t.CPUAccessFlags = 0;
+	ok &= VkCreateTexture2D(&t, &data, &s->texture) >= 0;
+	ok &= VkCreateShaderResourceView(s->texture, nullptr, &s->textureView) >= 0;
+
+	// a triangle over the whole target, white
+	const Vertex vertices[3] = {
+		{{-1, -1, 0, 1}, {1, 1, 1, 1}}, {{-1, 3, 0, 1}, {1, 1, 1, 1}}, {{3, -1, 0, 1}, {1, 1, 1, 1}}};
+	D3D11_BUFFER_DESC b = {sizeof(vertices), (D3D11_USAGE)USAGE_IMMUTABLE, BIND_VERTEX_BUFFER, 0, 0, 0};
+	D3D11_SUBRESOURCE_DATA vdata = {vertices, 0, 0};
+	ok &= VkCreateBuffer(&b, &vdata, &s->vertices) >= 0;
+	D3D11_BUFFER_DESC c = {16, (D3D11_USAGE)USAGE_DYNAMIC, BIND_CONSTANT_BUFFER, CPU_ACCESS_WRITE, 0, 0};
+	ok &= VkCreateBuffer(&c, nullptr, &s->constants) >= 0;
+
+	ok &= VkCreateShader(GFXVK_VS, engineVertexShader, sizeof(engineVertexShader), &s->vs) >= 0;
+	ok &= VkCreateShader(GFXVK_PS, enginePixelShader, sizeof(enginePixelShader), &s->ps) >= 0;
+	const D3D11_INPUT_ELEMENT_DESC elements[2] = {
+		{"POSITION", 0, FORMAT_R32G32B32A32_FLOAT, 0, 0, 0, 0}, {"COLOR", 0, FORMAT_R32G32B32A32_FLOAT, 0, 16, 0, 0}};
+	ok &= VkCreateInputLayout(elements, 2, engineVertexShader, sizeof(engineVertexShader), &s->layout) >= 0;
+
+	D3D11_RASTERIZER_DESC r = {};
+	r.FillMode = FILL_SOLID;
+	r.CullMode = CULL_NONE;
+	r.DepthClipEnable = 1;
+	ok &= VkCreateRasterizerState(&r, &s->solid) >= 0;
+	r.ScissorEnable = 1;
+	ok &= VkCreateRasterizerState(&r, &s->scissored) >= 0;
+	D3D11_BLEND_DESC bl = {};
+	bl.RenderTarget[0].SrcBlend = bl.RenderTarget[0].SrcBlendAlpha = 2;    // ONE
+	bl.RenderTarget[0].DestBlend = bl.RenderTarget[0].DestBlendAlpha = 1;  // ZERO
+	bl.RenderTarget[0].BlendOp = bl.RenderTarget[0].BlendOpAlpha = 1;      // ADD
+	bl.RenderTarget[0].RenderTargetWriteMask = 0xF;
+	ok &= VkCreateBlendState(&bl, &s->blend) >= 0;
+	D3D11_DEPTH_STENCIL_DESC d = {};
+	d.DepthFunc = 8;  // ALWAYS
+	ok &= VkCreateDepthStencilState(&d, &s->noDepth) >= 0;
+	D3D11_SAMPLER_DESC sm = {};
+	sm.AddressU = sm.AddressV = sm.AddressW = ADDRESS_CLAMP;
+	sm.ComparisonFunc = COMPARISON_NEVER;
+	sm.MaxLOD = 1000.0f;
+	ok &= VkCreateSamplerState(&sm, &s->sampler) >= 0;
+	D3D11_QUERY_DESC q = {QUERY_EVENT, 0};
+	ok &= VkCreateQuery(&q, &s->event) >= 0;
+	return ok;
+}
+
+// Each the engine's last reference. A texture can still be held by its views until they are destroyed, a frame's
+// worth after their own release (the GPU may still read through them): main checks every object is gone after that.
+static void Release(Scene *s)
+{
+	void *all[] = {s->targetView, s->depthView, s->textureView, s->target, s->depth, s->texture, s->staging,
+		s->vertices, s->constants, s->vs, s->ps, s->layout, s->solid, s->scissored, s->blend, s->noDepth, s->sampler,
+		s->event};
+	for (u32 i = 0; i < sizeof(all) / sizeof(all[0]); i++)
+		VkRelease(all[i]);
+}
+
+static void Constants(ID3D11DeviceContext *context, Scene *s, float r, float g)
+{
+	D3D11_MAPPED_SUBRESOURCE mapped = {};
+	CHECK(VkMap(context, s->constants, 0, MAP_WRITE_DISCARD, &mapped) >= 0 && mapped.pData, "Map WRITE_DISCARD");
+	const float values[4] = {r, g, 0, 1};
+	if (mapped.pData)
+		memcpy(mapped.pData, values, sizeof(values));
+	VkUnmap(context, s->constants, 0);
+}
+
+// What the engine binds for a draw, through the same calls its device-layer functions make.
+static void Draw(ID3D11DeviceContext *context, Scene *s, bool scissored)
+{
+	GfxVkCmdList *list = VkList(context);
+	VkSetRenderTargets(context, 1, &s->targetView, s->depthView);
+	const D3D11_VIEWPORT viewport = {0, 0, SIZE, SIZE, 0, 1};
+	VkSetViewports(context, 1, &viewport);
+	const D3D11_RECT rect = {SIZE / 2, 0, SIZE, SIZE};
+	VkSetScissorRects(context, 1, &rect);
+	GfxVkCmd_SetRasterizer(list, VkObject<GfxVkRasterizerObject>(scissored ? s->scissored : s->solid,
+		GFXVK_OBJECT_RASTERIZER));
+	GfxVkCmd_SetBlend(list, VkObject<GfxVkBlendObject>(s->blend, GFXVK_OBJECT_BLEND));
+	GfxVkCmd_SetDepthStencil(list, VkObject<GfxVkDepthStencilObject>(s->noDepth, GFXVK_OBJECT_DEPTH_STENCIL), 0);
+	GfxVkCmd_SetShader(list, GFXVK_VS, VkShaderOf(s->vs));
+	GfxVkCmd_SetShader(list, GFXVK_PS, VkShaderOf(s->ps));
+	GfxVkCmd_SetInputLayout(list, VkObject<GfxVkInputLayoutObject>(s->layout, GFXVK_OBJECT_INPUT_LAYOUT));
+	GfxVkCmd_SetTopology(list, TOPOLOGY_TRIANGLELIST);
+	const unsigned int stride = sizeof(Vertex), offset = 0;
+	VkSetVertexBuffers(context, 0, 1, &s->vertices, &stride, &offset);
+	VkSetConstantBuffers(context, GFXVK_PS, 0, 1, &s->constants);
+	VkSetShaderResources(context, GFXVK_PS, 0, 1, &s->textureView);
+	VkSetSamplers(context, GFXVK_PS, 0, 1, &s->sampler);
+	GfxVkCmd_Draw(list, 3, 1, 0, 0);
+}
+
+static void CheckPixel(const u8 *row0, u32 pitch, u32 x, u32 y, u8 r, u8 g, u8 b, u8 a, const char *what)
+{
+	const u8 *p = row0 + y * pitch + x * 4;
+	CHECK(p[0] == r && p[1] == g && p[2] == b && p[3] == a, "%s at (%u, %u): got %u %u %u %u, expected %u %u %u %u",
+		what, x, y, p[0], p[1], p[2], p[3], r, g, b, a);
+}
+
+static void Frame(Scene *s, ID3D11DeviceContext *deferred, u32 frame)
+{
+	ID3D11DeviceContext *immediate = reinterpret_cast<ID3D11DeviceContext *>(&gfxVkImmediateContext);
+	const float clear[4] = {0, 0, 0, 0};
+	GfxVkCmd_ClearColor(VkImmediateList(), VkViewOf(s->targetView), clear);
+	GfxVkCmd_ClearDepthStencil(VkImmediateList(), VkViewOf(s->depthView), 3, 1.0f, 0);
+
+	// the immediate context: red
+	Constants(immediate, s, 1, 0);
+	Draw(immediate, s, false);
+
+	// a worker: green on the right half, its own constants in the same dynamic buffer
+	Constants(deferred, s, 0, 1);
+	Draw(deferred, s, true);
+	ID3D11CommandList *list = nullptr;
+	CHECK(VkFinishCommandList(deferred, 0, &list) >= 0 && list, "FinishCommandList");
+	VkExecuteCommandList(immediate, list, 0);
+	CHECK(VkRelease(list) == 0, "the finished list still referenced");
+
+	// read back mid-frame, after an event query
+	GfxVkCmd_CopyResource(VkImmediateList(), VkResource(s->staging), VkResource(s->target));
+	GfxVkCmd_EndQuery(VkImmediateList(), VkObject<GfxVkQueryObject>(s->event, GFXVK_OBJECT_QUERY));
+	int done = 0;
+	CHECK(VkGetData(immediate, s->event, &done, sizeof(done), 0) == 0 && done, "the event query once waited for");
+	D3D11_MAPPED_SUBRESOURCE mapped = {};
+	CHECK(VkMap(immediate, s->staging, 0, MAP_READ, &mapped) >= 0 && mapped.pData, "Map READ of the staging copy");
+	if (mapped.pData)
+	{
+		char what[32];
+		snprintf(what, sizeof(what), "frame %u", frame);
+		const u8 *pixels = (const u8 *)mapped.pData;
+		CheckPixel(pixels, mapped.RowPitch, 5, 5, 255, 0, 64, 255, what);
+		CheckPixel(pixels, mapped.RowPitch, SIZE / 2 - 1, SIZE - 1, 255, 0, 64, 255, what);
+		CheckPixel(pixels, mapped.RowPitch, SIZE / 2, 0, 0, 255, 64, 255, what);
+		CheckPixel(pixels, mapped.RowPitch, SIZE - 1, SIZE - 1, 0, 255, 64, 255, what);
+	}
+	VkUnmap(immediate, s->staging, 0);
+
+	// what the engine reads back of its targets: the views it bound, each with a reference
+	ID3D11RenderTargetView *color = nullptr;
+	ID3D11DepthStencilView *depth = nullptr;
+	VkGetRenderTargets(immediate, 1, &color, &depth);
+	CHECK(color == s->targetView && depth == s->depthView, "OMGetRenderTargets");
+	VkRelease(color);
+	VkRelease(depth);
+
+	CHECK(VkSwapChainPresent(GfxVk_EngineSwapChain(), 0) == 0, "present: %s", gfxVk.error);
+}
+
+// The engine's back buffer on a swap chain (a headless surface): the engine draws into the renderer's back buffer,
+// Present blits it onto the swap chain image; r_vsync changing the sync interval, and a device reset asking for a
+// new size, make the swap chain again at the next frame (and the back buffer at the new size).
+static int SwapChain()
+{
+	GfxVkInitParms parms = {};
+	parms.validation = true;
+	parms.surfaceExtension = "VK_EXT_headless_surface";
+	parms.width = 640;
+	parms.height = 360;
+	if (!GfxVk_Init(&parms) || !GfxVk_CreateImmediateContext())
+	{
+		printf("FAIL init: %s\n", gfxVk.error);
+		return 1;
+	}
+	IDXGISwapChain *swapChain = GfxVk_EngineSwapChain();
+	for (u32 round = 0; round < 3; round++)
+	{
+		void *backBuffer = nullptr;
+		CHECK(VkSwapChainGetBuffer(swapChain, &backBuffer) == 0 && backBuffer, "GetBuffer");
+		D3D11_TEXTURE2D_DESC desc = {};
+		VkTexture2DGetDesc(backBuffer, &desc);
+		const u32 width = round == 2 ? 800 : 640, height = round == 2 ? 450 : 360;
+		CHECK(desc.Width == width && desc.Height == height && desc.Format == FORMAT_R8G8B8A8_UNORM,
+			"round %u: the back buffer is %ux%u format %d", round, desc.Width, desc.Height, (int)desc.Format);
+		// the engine's two views of it (R_InitFrameBufferRenderTarget): as it is, and sRGB
+		ID3D11RenderTargetView *color = nullptr, *gamma = nullptr;
+		CHECK(VkCreateRenderTargetView(backBuffer, nullptr, &color) >= 0, "the back buffer's view");
+		D3D11_RENDER_TARGET_VIEW_DESC srgb = {};
+		VkRenderTargetViewGetDesc(color, &srgb);
+		CHECK(srgb.Format == FORMAT_R8G8B8A8_UNORM, "the back buffer view's format %d", (int)srgb.Format);
+		srgb.Format = (DXGI_FORMAT)(FORMAT_R8G8B8A8_UNORM + 1);  // R8G8B8A8_UNORM_SRGB
+		CHECK(VkCreateRenderTargetView(backBuffer, &srgb, &gamma) >= 0, "the back buffer's sRGB view");
+		for (u32 frame = 0; frame < 2 * GFXVK_FRAMES; frame++)
+		{
+			const float clear[4] = {0.25f, 0.5f, 0.75f, 1};
+			GfxVkCmd_ClearColor(VkImmediateList(), VkViewOf(frame & 1 ? gamma : color), clear);
+			// round 1 turns v-sync on with the sync interval, as RB_SwapBuffers passes r_vsync
+			CHECK(VkSwapChainPresent(swapChain, round == 1 ? 1 : 0) == 0, "present: %s", gfxVk.error);
+			CHECK(GfxVk_BackBuffer(), "no swap chain image after present %u", frame);
+		}
+		if (round == 1)
+			CHECK(gfxVk.swap.presentMode == VK_PRESENT_MODE_FIFO_KHR, "a sync interval of 1 did not make a FIFO swap chain");
+		// what R_ReleaseForShutdownOrReset and R_ResetDevice do
+		VkRelease(color);
+		VkRelease(gamma);
+		VkRelease(backBuffer);
+		VkSwapChainRelease(swapChain);
+		if (round == 1)
+		{
+			CHECK(VkSwapChainRecreate(800, 450, 1) == 0, "the reset's swap chain");
+			CHECK(VkSwapChainPresent(swapChain, 1) == 0, "present: %s", gfxVk.error);
+			CHECK(gfxVk.swap.extent.width == 800 && gfxVk.swap.extent.height == 450, "the reset's size: %ux%u",
+				gfxVk.swap.extent.width, gfxVk.swap.extent.height);
+		}
+	}
+	for (u32 frame = 0; frame < 4 * GFXVK_FRAMES; frame++)
+		VkSwapChainPresent(swapChain, 0);
+	for (u32 type = 0; type < GFXVK_OBJECT_TYPES; type++)
+		CHECK(GfxVkObjects_Live((GfxVkObjectType)type) == 0, "%u objects of type %u still live",
+			GfxVkObjects_Live((GfxVkObjectType)type), type);
+	GfxVk_Shutdown();
+	printf(s_failures ? "%d failure(s)\n" : "engine swapchain: ok\n", s_failures);
+	return s_failures ? 1 : 0;
+}
+
+int main(int argc, char **argv)
+{
+	if (argc > 1 && !strcmp(argv[1], "swapchain"))
+		return SwapChain();
+	GfxVkInitParms parms = {};
+	parms.validation = true;
+	if (!GfxVk_Init(&parms) || !GfxVk_CreateImmediateContext())
+	{
+		printf("FAIL init: %s\n", gfxVk.error);
+		return 1;
+	}
+	gfxVkStrayCall = CountStray;
+	const u64 baseline = GfxVkMemory_BytesInUse();
+
+	Scene scene = {};
+	CHECK(Create(&scene), "creating the scene: %s", gfxVk.error);
+	ID3D11DeviceContext *deferred = nullptr;
+	CHECK(VkCreateDeferredContext(0, &deferred) >= 0 && deferred, "CreateDeferredContext");
+	if (s_failures)
+	{
+		printf("%d failure(s)\n", s_failures);
+		return 1;
+	}
+	for (u32 frame = 0; frame < 3 * GFXVK_FRAMES; frame++)
+		Frame(&scene, deferred, frame);
+
+	// Direct3D's IUnknown through an object's table: AddRef and Release count, anything else is reported
+	typedef unsigned long (*Counting)(void *);
+	void *const *table = *(void *const *const *)scene.vertices;
+	CHECK(((Counting)table[1])(scene.vertices) == 2, "AddRef through the table");
+	CHECK(((Counting)table[2])(scene.vertices) == 1, "Release through the table");
+	typedef long (*Call)(void *);
+	CHECK(((Call)table[7])(scene.vertices) == (long)(int)0x80004001 && s_strays == 1 && s_straySlot == 7,
+		"a Direct3D call through the table reported (%u, slot %u)", s_strays, s_straySlot);
+	// a pointer that isn't the renderer's
+	void *const foreignTable[3] = {};
+	const void *foreign = foreignTable;
+	CHECK(VkRelease(&foreign) == 0 && s_strays == 2 && s_straySlot == 2, "Release of a foreign pointer reported");
+	// the singletons aren't counted; a deferred context is freed by its Release
+	CHECK(VkAddRef(GfxVk_EngineDevice()) == 1 && VkRelease(GfxVk_EngineDevice()) == 1, "the device is not counted");
+	CHECK(VkRelease(deferred) == 0, "the deferred context's Release");
+
+	// one pipeline per rasterizer state; they go with their shaders
+	CHECK(GfxVkPipelines_Count() == 2, "pipelines: %u, expected 2", GfxVkPipelines_Count());
+	VkSetRenderTargets(reinterpret_cast<ID3D11DeviceContext *>(&gfxVkImmediateContext), 0, nullptr, nullptr);
+	Release(&scene);
+	// a view's texture is released when the view is destroyed, a frame's worth later: two rounds
+	for (u32 frame = 0; frame < 4 * GFXVK_FRAMES; frame++)
+		CHECK(VkSwapChainPresent(GfxVk_EngineSwapChain(), 0) == 0, "present: %s", gfxVk.error);
+	for (u32 type = 0; type < GFXVK_OBJECT_TYPES; type++)
+		CHECK(GfxVkObjects_Live((GfxVkObjectType)type) == 0, "%u objects of type %u still live",
+			GfxVkObjects_Live((GfxVkObjectType)type), type);
+	CHECK(GfxVkPipelines_Count() == 0, "pipelines left after their shaders: %u", GfxVkPipelines_Count());
+	const u64 after = GfxVkMemory_BytesInUse();
+	CHECK(after == baseline, "memory in use after everything was released: %llu, at the start %llu",
+		(unsigned long long)after, (unsigned long long)baseline);
+
+	GfxVk_Shutdown();
+	printf(s_failures ? "%d failure(s)\n" : "engine: ok\n", s_failures);
+	return s_failures ? 1 : 0;
+}

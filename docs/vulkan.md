@@ -171,8 +171,6 @@ swap chain, shaders and set layouts, state objects, pipeline cache, and `GfxDevi
   on lavapipe, which runs a patch's invocations together; no Ghosts fork phase reads output control points.
 
 **Not done or not checked:**
-- **No game function calls the Vulkan device yet:** the boundary is rebuilt in `src/`, but none of it has an
-  enhanced version that calls `GfxDevice`.
 - The device has only run on the software driver, never on a GPU or on Windows.
 - The triangle winding (`output_triangle_cw` as `VertexOrderCw`, with Vulkan's default upper-left domain origin) is
   not checked: the tests discard rasterization.
@@ -210,8 +208,12 @@ repo, then checked and finished by hand where the call has no one-to-one counter
   exclusive fullscreen: fullscreen is the borderless window the engine sizes to the display, so `RB_SwapBuffers`
   always presents itself and never hands the present to `MainWndProc` (whose `WM_USER` branch calls the swap chain
   and so is never posted), and `R_ReleaseForShutdownOrReset` and `R_CreateGameWindow` have no fullscreen state to
-  leave. A device reset makes the swap chain again at the window's size. V-sync is chosen when the swap chain is
-  made (off, the game's default); `r_vsync` changes don't reach it yet.
+  leave. A device reset asks for the swap chain again at the window's size, and a sync interval that differs from
+  the swap chain's v-sync (`r_vsync`) for one with the other present mode; either is made at the start of the next
+  frame. A window that is resized, minimized or otherwise out of date is not an error: the swap chain is made again
+  before the next acquire (once more if the acquire itself finds it out of date), and a frame without an image (a
+  minimized window) is drawn and submitted but not presented. The engine's back buffer keeps the engine's size;
+  the blit scales it to the window's.
 - **Adapters and displays** still come from DXGI, which is how Windows lists them: `R_ChooseAdapter` keeps its DXGI
   enumeration and only loses the Direct3D feature-level probe, `R_EnumDisplayModes` is the faithful one, and the
   adapter memory queries (140630CA0, 140630D20) describe the adapter `R_ChooseAdapter` picked. No Direct3D object is
@@ -226,11 +228,24 @@ repo, then checked and finished by hand where the call has no one-to-one counter
   calls on `dx`'s own fields, so an indexed `dx.windows[i].swapChain` escapes it; the stray-call table is the net
   for anything else.
 
+A shader's pipelines are destroyed with it (the cache is keyed by shader ids, which aren't reused, so they would
+otherwise pile up map after map until the table is full).
+
 Known gaps, each to close before switch-over: occlusion queries always report "visible"; compute and geometry
 shaders aren't converted (a compute shader object is made without a pipeline and its dispatches do nothing); no
-MSAA; instance step rates above 1 are ignored; shader pipelines aren't freed on a map change; the GameWorks effects
-are off. None of it has run on Windows or a real GPU yet: the emulator tests check the engine side and lavapipe the
+MSAA; instance step rates above 1 are ignored; the GameWorks effects are off. None of it has run on Windows or a real GPU yet: the emulator tests check the engine side and lavapipe the
 renderer, but loading into the game can only be tried on a Windows PC.
+
+`tests/vulkan/test_engine.cpp` (run by `tests/vulkan/run.py` on lavapipe under the validation layer) drives the
+renderer the way the engine's functions do, through `vk_engine.h` only: Direct3D 11 descriptions, shader model 5
+bytecode (`tests/vulkan/engine_shaders.py`), Map with WRITE_DISCARD on a dynamic constant buffer from the immediate
+context and from a worker's deferred one whose finished list is executed after it, a scissored draw, an event query,
+a staging copy mapped for reading and checked pixel by pixel over several frames, OMGetRenderTargets; Direct3D's
+AddRef and Release through an object's table and the report of any other call or of a foreign pointer; every object,
+byte of memory and pipeline gone once released. A second mode puts the engine's back buffer on a swap chain (a
+headless surface) with both its views, turns v-sync on through the sync interval and asks for a new size as a reset
+does. Four deliberate mistakes in `vk_engine.cpp` (scissor rectangle's left and top swapped, constant buffers bound
+to the wrong stage, a finished list not executed, the worker's ops moved the wrong way) all fail it.
 
 `tests/vulkan/engine.py` runs the Vulkan build's engine-side functions in the differential tests' emulator, with the
 renderer's entry points faked and logged (the emulator has no Vulkan), and checks what they leave in the engine's

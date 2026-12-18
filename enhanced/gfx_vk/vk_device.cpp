@@ -379,7 +379,7 @@ VkCommandBuffer GfxVk_SubmitMidFrame()
 	VkSubmitInfo2 submit = {VK_STRUCTURE_TYPE_SUBMIT_INFO_2};
 	submit.commandBufferInfoCount = 1;
 	submit.pCommandBufferInfos = &cmd;
-	if (gfxVk.hasSwapChain && !frame->acquireWaited)
+	if (gfxVk.swap.imageAcquired && !frame->acquireWaited)
 	{
 		submit.waitSemaphoreInfoCount = 1;
 		submit.pWaitSemaphoreInfos = &wait;
@@ -699,14 +699,31 @@ static VkPresentModeKHR PickPresentMode(bool vsync)
 	return mailbox ? VK_PRESENT_MODE_MAILBOX_KHR : VK_PRESENT_MODE_FIFO_KHR;
 }
 
+void GfxVk_RequestSwapChain(u32 width, u32 height, bool vsync)
+{
+	gfxVk.swap.requestWidth = width;
+	gfxVk.swap.requestHeight = height;
+	gfxVk.swap.vsync = vsync;
+	gfxVk.swap.remake = true;
+}
+
 bool GfxVk_ResizeSwapChain(u32 width, u32 height, bool vsync)
 {
 	GfxVkSwapChain *swap = &gfxVk.swap;
+	swap->requestWidth = width;
+	swap->requestHeight = height;
+	swap->vsync = vsync;
+	swap->remake = false;
 	vk.DeviceWaitIdle(gfxVk.device);
 	VkSurfaceCapabilitiesKHR caps;
 	VkResult result = vk.GetPhysicalDeviceSurfaceCapabilitiesKHR(gfxVk.gpu, swap->surface, &caps);
 	if (result != VK_SUCCESS)
 		return Fail("vkGetPhysicalDeviceSurfaceCapabilitiesKHR", result);
+	if (caps.currentExtent.width == 0 || caps.currentExtent.height == 0)
+	{
+		swap->remake = true;  // minimized: there is nothing to present to until the window has a size again
+		return true;
+	}
 	VkSurfaceFormatKHR formats[64];
 	u32 formatCount = 64;
 	vk.GetPhysicalDeviceSurfaceFormatsKHR(gfxVk.gpu, swap->surface, &formatCount, formats);
@@ -801,7 +818,7 @@ static bool CreateSwapChain(const GfxVkInitParms *parms)
 
 GfxVkImage *GfxVk_BackBuffer()
 {
-	return gfxVk.hasSwapChain ? &gfxVk.swap.images[gfxVk.swap.current] : nullptr;
+	return gfxVk.swap.imageAcquired ? &gfxVk.swap.images[gfxVk.swap.current] : nullptr;
 }
 
 // ---- the null resources ------------------------------------------------------------------------------------
@@ -899,6 +916,38 @@ void GfxVk_Shutdown()
 }
 
 // ---- frames ------------------------------------------------------------------------------------------------
+// The frame's swap chain image, the swap chain made again first when it must be (asked for, out of date or
+// suboptimal). Out of date at the acquire, it is made again and the acquire tried once more; a frame without an image
+// (the window minimized, or still out of date) is drawn and submitted but not presented.
+static void AcquireImage()
+{
+	GfxVkSwapChain *swap = &gfxVk.swap;
+	for (int attempt = 0; attempt < 2; attempt++)
+	{
+		if ((swap->remake || !swap->swapchain)
+			&& !GfxVk_ResizeSwapChain(swap->requestWidth, swap->requestHeight, swap->vsync))
+			return;
+		if (!swap->swapchain || swap->remake)
+			return;  // minimized
+		const VkResult result = vk.AcquireNextImageKHR(gfxVk.device, swap->swapchain, ~0ull,
+			swap->acquired[gfxVk.frame], VK_NULL_HANDLE, &swap->current);
+		if (result == VK_SUCCESS || result == VK_SUBOPTIMAL_KHR)
+		{
+			swap->imageAcquired = true;
+			swap->remake = result == VK_SUBOPTIMAL_KHR;  // presented this frame, made again for the next
+			// its previous contents are not kept
+			swap->images[swap->current].layout = VK_IMAGE_LAYOUT_UNDEFINED;
+			return;
+		}
+		if (result != VK_ERROR_OUT_OF_DATE_KHR)
+		{
+			GfxVk_SetError("vkAcquireNextImageKHR", result);
+			return;
+		}
+		swap->remake = true;
+	}
+}
+
 VkCommandBuffer GfxVk_BeginFrame()
 {
 	gfxVk.frame = (gfxVk.frame + 1) % GFXVK_FRAMES;
@@ -921,22 +970,17 @@ VkCommandBuffer GfxVk_BeginFrame()
 	VkCommandBufferBeginInfo begin = {VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO};
 	begin.flags = VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT;
 	vk.BeginCommandBuffer(frame->cmd, &begin);
+	gfxVk.swap.imageAcquired = false;
 	if (gfxVk.hasSwapChain)
-	{
-		VkResult result = vk.AcquireNextImageKHR(gfxVk.device, gfxVk.swap.swapchain, ~0ull,
-			gfxVk.swap.acquired[gfxVk.frame], VK_NULL_HANDLE, &gfxVk.swap.current);
-		if (result != VK_SUCCESS && result != VK_SUBOPTIMAL_KHR)
-			GfxVk_SetError("vkAcquireNextImageKHR", result);
-		// its previous contents are not kept
-		gfxVk.swap.images[gfxVk.swap.current].layout = VK_IMAGE_LAYOUT_UNDEFINED;
-	}
+		AcquireImage();
 	return frame->cmd;
 }
 
 bool GfxVk_EndFrame()
 {
 	GfxVkFrame *frame = &gfxVk.frames[gfxVk.frame];
-	if (gfxVk.hasSwapChain)
+	const bool presenting = gfxVk.swap.imageAcquired;
+	if (presenting)
 		GfxVkImage_Transition(frame->cmd, GfxVk_BackBuffer(), VK_IMAGE_LAYOUT_PRESENT_SRC_KHR);
 	VkResult result = vk.EndCommandBuffer(frame->cmd);
 	if (result != VK_SUCCESS)
@@ -952,7 +996,7 @@ bool GfxVk_EndFrame()
 	VkSubmitInfo2 submit = {VK_STRUCTURE_TYPE_SUBMIT_INFO_2};
 	submit.commandBufferInfoCount = 1;
 	submit.pCommandBufferInfos = &cmd;
-	if (gfxVk.hasSwapChain)
+	if (presenting)
 	{
 		submit.waitSemaphoreInfoCount = frame->acquireWaited ? 0 : 1;
 		submit.pWaitSemaphoreInfos = &wait;
@@ -966,7 +1010,7 @@ bool GfxVk_EndFrame()
 		return Fail("vkQueueSubmit2", result);
 	frame->submitted = true;
 	gfxVk.submittedFrame = gfxVk.frameNumber;
-	if (gfxVk.hasSwapChain)
+	if (presenting)
 	{
 		VkPresentInfoKHR present = {VK_STRUCTURE_TYPE_PRESENT_INFO_KHR};
 		present.waitSemaphoreCount = 1;
@@ -977,7 +1021,10 @@ bool GfxVk_EndFrame()
 		Lock(&s_queueLock);
 		result = vk.QueuePresentKHR(gfxVk.queue, &present);
 		Unlock(&s_queueLock);
-		if (result != VK_SUCCESS && result != VK_SUBOPTIMAL_KHR)
+		gfxVk.swap.imageAcquired = false;
+		if (result == VK_ERROR_OUT_OF_DATE_KHR || result == VK_SUBOPTIMAL_KHR)
+			gfxVk.swap.remake = true;  // the window changed: made again before the next acquire
+		else if (result != VK_SUCCESS)
 			return Fail("vkQueuePresentKHR", result);
 	}
 	return true;

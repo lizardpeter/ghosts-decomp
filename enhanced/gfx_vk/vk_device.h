@@ -167,6 +167,13 @@ struct GfxVkSwapChain
 	// One per swap chain image, not per frame: the presentation engine can hold a present's semaphore until that
 	// image is acquired again, which is not when the frame slot comes round.
 	VkSemaphore rendered[GFXVK_MAX_SWAP_IMAGES];
+	// The swap chain's life: the size and v-sync last asked for (what it is made again with), whether this frame
+	// has an image (none while the window is minimized, or when the swap chain went out of date), and whether it
+	// must be made again before the next frame's acquire (asked for, out of date or suboptimal, or not made yet).
+	u32 requestWidth, requestHeight;
+	bool vsync;
+	bool imageAcquired;
+	bool remake;
 };
 
 struct GfxVkInitParms
@@ -213,7 +220,12 @@ void GfxVk_Shutdown();
 VkCommandBuffer GfxVk_BeginFrame();
 // Submits the frame; with a swap chain, presents it.
 bool GfxVk_EndFrame();
+// Makes the swap chain again now (between frames: nothing acquired). A minimized window (no extent) leaves it to be
+// made at the next frame that has one.
 bool GfxVk_ResizeSwapChain(u32 width, u32 height, bool vsync);
+// Asks for the swap chain to be made again at the start of the next frame (any time, e.g. in mid-frame).
+void GfxVk_RequestSwapChain(u32 width, u32 height, bool vsync);
+// The swap chain image this frame presents, or null (no swap chain, or no image this frame).
 GfxVkImage *GfxVk_BackBuffer();
 void GfxVk_SetError(const char *what, int result);
 // Submits the frame recorded so far and waits for it; recording goes on in the returned command buffer.
