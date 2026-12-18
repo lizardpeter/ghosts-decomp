@@ -455,3 +455,187 @@ void R_TessTrianglesList(const GfxDrawListArgs *__restrict listArgs, GfxBspSurfI
 		R_DrawBspSurfs(bspSurfIter, context, listInfo, flags);
 	R_SetPrimType(&state->prim, PRIM_TRIANGLE_LIST);
 }
+
+// ==== R_TessParticleCloudList, R_TessSparkSurfList ====
+// A particle cloud's placement and parameters (xb3 PDB GfxParticleCloud; only what the draws read): flags bits 0-1
+// halve the particle count from 1024, bit 2 makes it a spark cloud with two more placements after it
+struct GfxParticleCloud  // 0x50
+{
+	GfxScaledPlacement placement;
+	unsigned char unknown20[0x28];
+	unsigned int flags;  // +0x48
+	unsigned int pad4C;
+};
+static_assert(sizeof(GfxParticleCloud) == 0x50, "GfxParticleCloud");
+
+// A spark surface's draw (Store layout, name unknown; PS4 GfxSparkSurf...): its triangle count, first vertex in the
+// spark vertex buffer and particle cloud
+struct GfxSparkDraw  // 0x70
+{
+	int triCount;
+	unsigned char unknown04[0xC];
+	int baseVertex;  // +0x10
+	unsigned char unknown14[4];
+	GfxParticleCloud cloud;  // +0x18
+	unsigned char unknown68[8];
+};
+static_assert(sizeof(GfxSparkDraw) == 0x70, "GfxSparkDraw");
+
+// The cloud and spark surface iterators: four-byte draw surfaces, the cloud or spark index in bits 16 and up
+struct GfxCloudSurfIter
+{
+	const unsigned int *current;
+	const unsigned int *end;
+};
+struct GfxSparkSurfIter
+{
+	const unsigned int *current;
+	const unsigned int *end;
+};
+
+#define BACKEND_CLOUD_DATA 0x540100       // GfxParticleCloud[], by a cloud surface's bits 16-23
+#define BACKEND_SPARK_DATA 0x53E500       // GfxSparkDraw[], by a spark surface's bits 16-31
+#define BACKEND_SPARK_VB 0x150A90         // the spark mesh's vertex buffer
+#define BACKEND_SPARK_VERT_SIZE 0x150AB8  // and its vertex size
+#define VERTDECL_PARTICLE_CLOUD 0xF8      // what the Store build stores (VERTDECL_POS_TEX in the PS4)
+
+void R_SetParticleCloudConstants(GfxCmdBufSourceState *source, const GfxParticleCloud *cloud, int index);
+void R_ChangeObjectScaledPlacementRemote(GfxCmdBufSourceState *source, const GfxScaledPlacement *placement);
+void R_ChangeObjectPlacementAlternate(GfxCmdBufSourceState *source, const GfxScaledPlacement *placement,
+	unsigned int index);
+
+// Store 1406911B0 (PS4 PDB R_TessParticleCloudList, rb_tess.cpp:1453): draws one particle cloud (or spark cloud,
+// with its two extra placements as objects 1 and 2) as 1024 >> (flags & 3) quads (sparks: three quads each) from
+// g_drawConsts' cloud buffers. The Store build drops the forceNoDepthHack check.
+void R_TessParticleCloudList(const GfxDrawListArgs *__restrict listArgs, GfxCloudSurfIter *__restrict cloudSurfIter)
+{
+	const GfxCmdBufContext context = listArgs->context;
+	GfxCmdBufSourceState *source = context.source;
+	GfxCmdBufState *state = context.state;
+	const unsigned int packed = *cloudSurfIter->current++;
+	const GfxParticleCloud *cloud =
+		(const GfxParticleCloud *)((const char *)source->input.data + BACKEND_CLOUD_DATA) + (unsigned char)(packed >> 16);
+
+	R_SetParticleCloudConstants(source, cloud, 0);
+	if (cloud->flags & 4)
+	{
+		R_SetParticleCloudConstants(source, cloud + 1, 1);
+		R_SetParticleCloudConstants(source, cloud + 2, 2);
+	}
+	sub_14065DA20(context);
+	R_ChangeDepthHackNearClip(source, 0);
+	state->prim.vertDeclType = VERTDECL_PARTICLE_CLOUD;
+	R_UpdateVertexDecl(state);
+	const GfxDepthRangeType depthRangeType = source->cameraView ? GFX_DEPTH_RANGE_SCENE : GFX_DEPTH_RANGE_FULL;
+	if (depthRangeType != state->depthRangeType)
+		R_ChangeDepthRange(state, depthRangeType);
+	const unsigned int flags = cloud->flags;
+	const int particleCount = 0x400 >> (flags & 3);
+	ID3D11Buffer *vertexBuffer;
+	unsigned int vertexCount;
+	int trianglesPerParticle;
+	if (flags & 4)
+	{
+		if (state->prim.indexBuffer != g_drawConsts.particleCloudSparkIndexBuffer)
+		{
+			state->prim.indexBuffer = g_drawConsts.particleCloudSparkIndexBuffer;
+			ComCall<void>(state->prim.device, CTX_IASetIndexBuffer, g_drawConsts.particleCloudSparkIndexBuffer, 0x39u,
+			              0u);
+		}
+		vertexBuffer = g_drawConsts.particleCloudSparkVertexBuffer;
+		vertexCount = particleCount * 8;
+		trianglesPerParticle = 6;
+	}
+	else
+	{
+		if (state->prim.indexBuffer != g_drawConsts.particleCloudIndexBuffer)
+		{
+			state->prim.indexBuffer = g_drawConsts.particleCloudIndexBuffer;
+			ComCall<void>(state->prim.device, CTX_IASetIndexBuffer, g_drawConsts.particleCloudIndexBuffer, 0x39u, 0u);
+		}
+		vertexBuffer = g_drawConsts.particleCloudVertexBuffer;
+		vertexCount = particleCount * 4;
+		trianglesPerParticle = 2;
+	}
+	R_SetStreamSource(&state->prim, vertexBuffer, 0, 0x14, vertexCount);
+	if (source->objectPlacement[0] != &cloud->placement.base)
+	{
+		source->objectPlacement[0] = &cloud->placement.base;
+		R_ChangeObjectScaledPlacementRemote(source, &cloud->placement);
+	}
+	if (cloud->flags & 4)
+	{
+		if (source->objectPlacement[1] != &cloud[1].placement.base)
+		{
+			source->objectPlacement[1] = &cloud[1].placement.base;
+			R_ChangeObjectPlacementAlternate(source, &cloud[1].placement, 1);
+		}
+		if (source->objectPlacement[2] != &cloud[2].placement.base)
+		{
+			source->objectPlacement[2] = &cloud[2].placement.base;
+			R_ChangeObjectPlacementAlternate(source, &cloud[2].placement, 2);
+		}
+	}
+	R_SetupPassPerObjectArgs(context);
+	R_SetupPassPerPrimArgs(context);
+	GfxDrawPrimArgs args;
+	args.primCount = trianglesPerParticle * particleCount;
+	args.baseIndex = 0;
+	args.vertIndexBase = 0;
+	R_DrawIndexedPrimitive(&state->prim, &args);
+}
+
+// Store 1406913F0 (PS4 PDB R_TessSparkSurfList, rb_tess.cpp:532): draws a run of spark surfaces with the same low 16
+// bits, each from the spark mesh's vertex buffer at its first vertex with its cloud's constants. The Store build sets
+// the cloud constants (R_SetParticleCloudConstants) where the PS4 builds the cloud's 2D axes, and drops the
+// forceNoDepthHack check.
+void R_TessSparkSurfList(const GfxDrawListArgs *__restrict listArgs, GfxSparkSurfIter *__restrict sparkSurfIter)
+{
+	const GfxCmdBufContext context = listArgs->context;
+	GfxCmdBufSourceState *source = context.source;
+	GfxCmdBufState *state = context.state;
+	const GfxScaledPlacement *identity = (const GfxScaledPlacement *)g_drawConsts.identityPlacement;
+
+	sub_14065DA20(context);
+	if (source->objectPlacement[0] != &identity->base)
+	{
+		source->objectPlacement[0] = &identity->base;
+		R_ChangeObjectScaledPlacement(source, identity);
+	}
+	R_ChangeDepthHackNearClip(source, 0);
+	state->prim.vertDeclType = VERTDECL_PARTICLE_CLOUD;
+	R_UpdateVertexDecl(state);
+	const GfxDepthRangeType depthRangeType = source->cameraView ? GFX_DEPTH_RANGE_SCENE : GFX_DEPTH_RANGE_FULL;
+	if (depthRangeType != state->depthRangeType)
+		R_ChangeDepthRange(state, depthRangeType);
+	const char *data = (const char *)source->input.data;
+	const unsigned int first = *sparkSurfIter->current;
+	unsigned int packed = first;
+	for (;;)
+	{
+		const GfxSparkDraw *spark = (const GfxSparkDraw *)(data + BACKEND_SPARK_DATA) + (unsigned short)(packed >> 16);
+		if (state->prim.indexBuffer != g_drawConsts.particleCloudSparkIndexBuffer)
+		{
+			state->prim.indexBuffer = g_drawConsts.particleCloudSparkIndexBuffer;
+			ComCall<void>(state->prim.device, CTX_IASetIndexBuffer, g_drawConsts.particleCloudSparkIndexBuffer, 0x39u,
+			              0u);
+		}
+		const unsigned int vertSize = *(const unsigned int *)(data + BACKEND_SPARK_VERT_SIZE);
+		R_SetStreams(&state->prim, *(ID3D11Buffer *const *)(data + BACKEND_SPARK_VB), vertSize * spark->baseVertex,
+		             vertSize);
+		R_SetParticleCloudConstants(source, &spark->cloud, 0);
+		R_SetupPassPerObjectArgs(context);
+		R_SetupPassPerPrimArgs(context);
+		GfxDrawPrimArgs args;
+		args.primCount = spark->triCount;
+		args.baseIndex = 0;
+		args.vertIndexBase = 0;
+		R_DrawIndexedPrimitive(&state->prim, &args);
+		++sparkSurfIter->current;
+		if (sparkSurfIter->current == sparkSurfIter->end)
+			break;
+		packed = *sparkSurfIter->current;
+		if ((unsigned short)packed != (unsigned short)first)
+			break;
+	}
+}
