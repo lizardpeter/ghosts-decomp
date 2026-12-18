@@ -231,9 +231,17 @@ repo, then checked and finished by hand where the call has no one-to-one counter
 A shader's pipelines are destroyed with it (the cache is keyed by shader ids, which aren't reused, so they would
 otherwise pile up map after map until the table is full).
 
-Known gaps, each to close before switch-over: occlusion queries always report "visible"; compute and geometry
-shaders aren't converted (a compute shader object is made without a pipeline and its dispatches do nothing); no
-MSAA; instance step rates above 1 are ignored; the GameWorks effects are off. None of it has run on Windows or a real GPU yet: the emulator tests check the engine side and lavapipe the
+Known gaps, each to close before switch-over:
+- **Compute shaders aren't converted** (a compute shader object is made without a pipeline and its dispatches do
+  nothing). The game has 38, in `code_post_gfx_mp` (31 more in `patch_code_post_gfx`), all loaded by name at start-up
+  (14063B250): GPU skinning (`cs_skinning.hlsl`, used while `r_useComputeSkinning` is on, its default) and Catmull-Clark
+  subdivision (`subdiv.hlsl`, `r_subdiv`, on by default). Until they convert, skinned models and subdivision surfaces
+  are wrong in the Vulkan build; `r_useComputeSkinning 0` and `r_subdiv 0` take the game's own paths without compute
+  (skinning on the CPU, surfaces unsubdivided). Converting them needs those zones' shaders extracted
+  (`tools/shaders/extract.py`) to test against, as the other stages were.
+- Occlusion queries always report "visible" (the engine draws what it would otherwise have culled); no MSAA; no
+  geometry shaders (the game has none); instance step rates above 1 are ignored (the game's input layouts use
+  none); the GameWorks effects are off. None of it has run on Windows or a real GPU yet: the emulator tests check the engine side and lavapipe the
 renderer, but loading into the game can only be tried on a Windows PC.
 
 `tests/vulkan/test_engine.cpp` (run by `tests/vulkan/run.py` on lavapipe under the validation layer) drives the
