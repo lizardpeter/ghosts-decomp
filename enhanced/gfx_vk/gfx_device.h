@@ -139,17 +139,36 @@ struct GfxVkStageBindings
 	bool dirty;
 };
 
+// A render target or depth-stencil view: one mip of one or more layers of an image.
+struct GfxVkTarget
+{
+	GfxVkImage *image;
+	VkImageView view;
+	u32 mip, firstLayer, layerCount;
+	VkImageAspectFlags aspect;     // depth-stencil views: the aspects the image has
+	VkFormat format;               // the view's format when it differs from the image's (a typeless image)
+};
+
 class GfxDevice
 {
 public:
 	// Recording. One device records one command buffer at a time (the render thread's, or a worker's own).
 	void Begin(VkCommandBuffer commands);
 	void End();
+	// Records into another command buffer keeping what is bound (the engine's contexts keep their state from frame
+	// to frame): everything is set again at the next draw.
+	void Continue(VkCommandBuffer commands);
+	// Unbinds everything, as ID3D11DeviceContext::ClearState does.
+	void ResetState();
 
-	void SetRenderTargets(u32 colorCount, GfxVkImage *const *color, GfxVkImage *depth);
+	void SetRenderTargets(u32 colorCount, const GfxVkTarget *color, const GfxVkTarget *depth);
+	void SetRenderTargets(u32 colorCount, GfxVkImage *const *color, GfxVkImage *depth);  // whole images
+	void ClearColor(const GfxVkTarget *target, const float *rgba);
+	void ClearDepthStencil(const GfxVkTarget *target, bool clearDepth, float depth, bool clearStencil, u8 stencil);
 	void ClearColor(GfxVkImage *image, const float *rgba);
 	void ClearDepthStencil(GfxVkImage *image, bool clearDepth, float depth, bool clearStencil, u8 stencil);
 	void SetViewport(const int *rect, float minDepth, float maxDepth);
+	void SetViewport(float x, float y, float width, float height, float minDepth, float maxDepth);
 	void SetScissor(const int *rect);
 	void SetRenderStates(const GfxVkBlendState *blend, const GfxVkDepthStencilState *depthStencil,
 		const GfxVkRasterizerState *rasterizer, u8 stencilRef);
@@ -166,6 +185,7 @@ public:
 	bool UploadConstants(u32 stageMask, u32 slot, const void *data, u32 size);
 	void SetSampler(GfxVkStage stage, u32 slot, VkSampler sampler);
 	void SetTexture(GfxVkStage stage, u32 slot, GfxVkImage *image, VkImageView view);
+	void SetTexture(GfxVkStage stage, u32 slot, const GfxVkView *view);  // an image view or a buffer range
 	void SetBuffer(GfxVkStage stage, u32 slot, GfxVkBuffer *buffer, VkDeviceSize offset, VkDeviceSize range);
 	void SetUnorderedTexture(GfxVkStage stage, u32 slot, GfxVkImage *image, VkImageView view);
 	void SetUnorderedBuffer(GfxVkStage stage, u32 slot, GfxVkBuffer *buffer, VkDeviceSize offset,
@@ -178,9 +198,16 @@ public:
 
 	u32 drawCount, dispatchCount, pipelineBinds, descriptorSets, renderPasses;
 
+	// Ends the render pass in progress, for commands recorded outside one (copies, resolves, queries' resets); the
+	// next draw begins it again, keeping what was drawn.
+	void EndRendering();
+	VkCommandBuffer Commands() const { return cmd; }
+	// The images other commands changed (a copy into a texture shaders read): their layouts are checked at the
+	// next draw.
+	void ImagesChanged() { imagesDirty = true; }
+
 private:
 	bool BeginRendering();
-	void EndRendering();
 	bool PrepareImages(u32 firstStage, u32 stageCount);
 	bool BindDescriptors(u32 firstStage, u32 stageCount, VkPipelineBindPoint bindPoint, VkPipelineLayout layout);
 	bool FlushDraw();
@@ -188,8 +215,8 @@ private:
 	VkCommandBuffer cmd;
 	bool rendering;
 	u32 colorCount;
-	GfxVkImage *color[GFXVK_MAX_COLOR_TARGETS];
-	GfxVkImage *depth;
+	GfxVkTarget color[GFXVK_MAX_COLOR_TARGETS];
+	GfxVkTarget depth;             // depth.image null: none
 
 	const GfxVkShader *shaders[GFXVK_STAGES];
 	const GfxVkVertexLayout *vertexLayout;

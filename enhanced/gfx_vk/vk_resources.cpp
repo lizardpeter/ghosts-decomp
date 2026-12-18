@@ -59,12 +59,22 @@ static VkImageAspectFlags AspectOf(VkFormat format)
 VkImageView GfxVkImage_CreateView(GfxVkImage *image, VkImageViewType type, u32 firstMip, u32 mipCount,
 	u32 firstLayer, u32 layerCount)
 {
+	const VkComponentMapping identity = {VK_COMPONENT_SWIZZLE_IDENTITY, VK_COMPONENT_SWIZZLE_IDENTITY,
+		VK_COMPONENT_SWIZZLE_IDENTITY, VK_COMPONENT_SWIZZLE_IDENTITY};
+	return GfxVkImage_CreateViewEx(image, type, image->format, image->aspect, identity, firstMip, mipCount,
+		firstLayer, layerCount);
+}
+
+VkImageView GfxVkImage_CreateViewEx(GfxVkImage *image, VkImageViewType type, VkFormat format,
+	VkImageAspectFlags aspect, VkComponentMapping swizzle, u32 firstMip, u32 mipCount, u32 firstLayer,
+	u32 layerCount)
+{
 	VkImageViewCreateInfo info = {VK_STRUCTURE_TYPE_IMAGE_VIEW_CREATE_INFO};
 	info.image = image->image;
 	info.viewType = type;
-	info.format = image->format;
-	// a view shaders sample reads depth only; attachments use both aspects through the image's own view
-	info.subresourceRange.aspectMask = image->aspect;
+	info.format = format;
+	info.components = swizzle;
+	info.subresourceRange.aspectMask = aspect;
 	info.subresourceRange.baseMipLevel = firstMip;
 	info.subresourceRange.levelCount = mipCount;
 	info.subresourceRange.baseArrayLayer = firstLayer;
@@ -80,7 +90,8 @@ bool GfxVkImage_Create(GfxVkImage *image, const GfxVkImageParms *parms)
 {
 	memset(image, 0, sizeof(*image));
 	VkImageCreateInfo info = {VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO};
-	info.imageType = parms->depth > 1 ? VK_IMAGE_TYPE_3D : VK_IMAGE_TYPE_2D;
+	const u32 dimension = parms->dimension ? parms->dimension : parms->depth > 1 ? 3 : 2;
+	info.imageType = dimension == 1 ? VK_IMAGE_TYPE_1D : dimension == 3 ? VK_IMAGE_TYPE_3D : VK_IMAGE_TYPE_2D;
 	info.format = parms->format;
 	info.extent.width = parms->width;
 	info.extent.height = parms->height;
@@ -94,6 +105,8 @@ bool GfxVkImage_Create(GfxVkImage *image, const GfxVkImageParms *parms)
 	info.initialLayout = VK_IMAGE_LAYOUT_UNDEFINED;
 	if (parms->cube)
 		info.flags |= VK_IMAGE_CREATE_CUBE_COMPATIBLE_BIT;
+	if (parms->mutableFormat)
+		info.flags |= VK_IMAGE_CREATE_MUTABLE_FORMAT_BIT;
 	VkResult result = vk.CreateImage(gfxVk.device, &info, nullptr, &image->image);
 	if (result != VK_SUCCESS)
 	{
@@ -123,7 +136,10 @@ bool GfxVkImage_Create(GfxVkImage *image, const GfxVkImageParms *parms)
 	image->usage = parms->usage;
 	image->layout = VK_IMAGE_LAYOUT_UNDEFINED;
 	image->ownsImage = true;
-	const VkImageViewType type = parms->depth > 1 ? VK_IMAGE_VIEW_TYPE_3D
+	image->type = info.imageType;
+	image->flags = info.flags;
+	const VkImageViewType type = dimension == 3 ? VK_IMAGE_VIEW_TYPE_3D
+		: dimension == 1 ? (parms->arrayLayers > 1 ? VK_IMAGE_VIEW_TYPE_1D_ARRAY : VK_IMAGE_VIEW_TYPE_1D)
 		: parms->cube ? (parms->arrayLayers > 6 ? VK_IMAGE_VIEW_TYPE_CUBE_ARRAY : VK_IMAGE_VIEW_TYPE_CUBE)
 		: parms->arrayLayers > 1 ? VK_IMAGE_VIEW_TYPE_2D_ARRAY : VK_IMAGE_VIEW_TYPE_2D;
 	image->view = GfxVkImage_CreateView(image, type, 0, parms->mipLevels, 0, parms->arrayLayers);
@@ -168,17 +184,49 @@ static LayoutUse UseOf(VkImageLayout layout)
 			| VK_PIPELINE_STAGE_2_CLEAR_BIT, VK_ACCESS_2_TRANSFER_WRITE_BIT};
 	case VK_IMAGE_LAYOUT_PRESENT_SRC_KHR:
 		return {VK_PIPELINE_STAGE_2_NONE, VK_ACCESS_2_NONE};
-	default:  // GENERAL: read and written by shaders (storage images), cleared and copied
-		return {shaders | VK_PIPELINE_STAGE_2_COPY_BIT | VK_PIPELINE_STAGE_2_CLEAR_BIT,
+	default:  // GENERAL: everything: attachments that shaders also read, storage images, copies and clears
+		return {shaders | depth | VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT | VK_PIPELINE_STAGE_2_COPY_BIT
+			| VK_PIPELINE_STAGE_2_BLIT_BIT | VK_PIPELINE_STAGE_2_RESOLVE_BIT | VK_PIPELINE_STAGE_2_CLEAR_BIT,
 			VK_ACCESS_2_SHADER_READ_BIT | VK_ACCESS_2_SHADER_WRITE_BIT | VK_ACCESS_2_TRANSFER_READ_BIT
-			| VK_ACCESS_2_TRANSFER_WRITE_BIT};
+			| VK_ACCESS_2_TRANSFER_WRITE_BIT | VK_ACCESS_2_COLOR_ATTACHMENT_READ_BIT
+			| VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT | VK_ACCESS_2_DEPTH_STENCIL_ATTACHMENT_READ_BIT
+			| VK_ACCESS_2_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT};
 	}
+}
+
+static bool IsAttachment(const GfxVkImage *image)
+{
+	return (image->usage & (VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | VK_IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT)) != 0;
+}
+
+VkImageLayout GfxVkImage_ReadLayout(const GfxVkImage *image)
+{
+	if (IsAttachment(image))
+		return VK_IMAGE_LAYOUT_GENERAL;
+	return image->aspect & VK_IMAGE_ASPECT_DEPTH_BIT ? VK_IMAGE_LAYOUT_DEPTH_STENCIL_READ_ONLY_OPTIMAL
+		: VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL;
+}
+
+VkImageLayout GfxVkImage_AttachmentLayout(const GfxVkImage *image)
+{
+	return IsAttachment(image) ? VK_IMAGE_LAYOUT_GENERAL
+		: image->aspect & VK_IMAGE_ASPECT_DEPTH_BIT ? VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL
+		: VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL;
 }
 
 void GfxVkImage_Transition(VkCommandBuffer cmd, GfxVkImage *image, VkImageLayout layout)
 {
-	if (image->layout == layout)
+	GfxVkImage_Access(cmd, image, layout, true);
+}
+
+void GfxVkImage_Access(VkCommandBuffer cmd, GfxVkImage *image, VkImageLayout layout, bool write)
+{
+	if (image->layout == layout && !image->lastWrote && !(write && image->lastRead))
+	{
+		image->lastRead |= !write;
+		image->lastWrote |= write;
 		return;
+	}
 	const LayoutUse from = UseOf(image->layout);
 	const LayoutUse to = UseOf(layout);
 	VkImageMemoryBarrier2 barrier = {VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER_2};
@@ -199,6 +247,8 @@ void GfxVkImage_Transition(VkCommandBuffer cmd, GfxVkImage *image, VkImageLayout
 	dependency.pImageMemoryBarriers = &barrier;
 	vk.CmdPipelineBarrier2(cmd, &dependency);
 	image->layout = layout;
+	image->lastWrote = write;
+	image->lastRead = !write;
 }
 
 VkSampler GfxVkSampler_Create(const VkSamplerCreateInfo *info)

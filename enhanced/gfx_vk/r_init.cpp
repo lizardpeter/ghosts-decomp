@@ -31,7 +31,7 @@ GfxDevice gfxVkImmediate;
 // tests/vulkan/engine_r_init.py relies on these offsets
 static_assert(__builtin_offsetof(GfxVkContext, properties) + __builtin_offsetof(VkPhysicalDeviceProperties, vendorID) ==
               0x30, "GfxVkContext::properties.vendorID");
-static_assert(__builtin_offsetof(GfxVkContext, swap) == 0x758, "GfxVkContext::swap");  // the test checks the pointer
+static_assert(__builtin_offsetof(GfxVkContext, swap) == 0x768, "GfxVkContext::swap");  // the test checks the pointer
 
 // Store 14062F420, Vulkan. The faithful one creates the Direct3D 11 device and immediate context on the chosen
 // adapter, picks the MSAA sample count, makes the window's swap chain and checks for SLI / CrossFire. Here:

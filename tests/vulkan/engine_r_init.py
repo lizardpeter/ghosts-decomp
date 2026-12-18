@@ -21,7 +21,7 @@ SET_INT = "?Dvar_SetInt@@YAXPEBUdvar_t@@H@Z"
 SET_BOOL = "?Dvar_SetBool@@YAXPEBUdvar_t@@_N@Z"
 CLEAR_7D70 = "?sub_1401B0030@@YAXXZ"
 VENDOR_ID = 0x30          # GfxVkContext::properties.vendorID (static_asserts in enhanced/gfx_vk/r_init.cpp)
-SWAP = 0x758              # GfxVkContext::swap
+SWAP = 0x768              # GfxVkContext::swap
 DX = {"device": 0x08, "context": 0x10, "featureLevel": 0x38, "mutex": 0x3B68, "multiSample": 0x7C9C,
       "lost": 0x7CC8, "swapChain": 0x7CE0}
 HWND = 0x10010

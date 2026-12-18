@@ -14,10 +14,19 @@ enum
 	GFXVK_FRAMES = 2,                    // frames the CPU may be ahead of the GPU: one being recorded, one in flight
 	GFXVK_MEMORY_BLOCK = 64 << 20,       // device memory is taken from the driver in blocks of this size
 	GFXVK_MAX_BLOCKS = 512,
-	GFXVK_UPLOAD_RING = 32 << 20,        // per frame: constants and dynamic vertex data
+	GFXVK_UPLOAD_RING = 64 << 20,        // per frame: constants, and data written into resources by the frame
 	GFXVK_MAX_COLOR_TARGETS = 8,
 	GFXVK_MAX_SWAP_IMAGES = 8,
 };
+
+// ---- locks ------------------------------------------------------------------------------------------------------
+struct GfxVkLock
+{
+	volatile char held;
+};
+
+void GfxVkLock_Take(GfxVkLock *lock);
+void GfxVkLock_Give(GfxVkLock *lock);
 
 // ---- memory ------------------------------------------------------------------------------------------------
 struct GfxVkAllocation
@@ -58,6 +67,11 @@ struct GfxVkImage
 	VkImageLayout layout;          // what the whole image is in, as of the commands recorded so far
 	GfxVkAllocation allocation;
 	bool ownsImage;                // false for swap chain images
+	// What the commands recorded so far last did with it, for the barrier the next use needs when the layout
+	// doesn't change (an attachment image stays in GENERAL: see GfxVkImage_ReadLayout).
+	bool lastWrote, lastRead;
+	VkImageType type;
+	VkImageCreateFlags flags;
 };
 
 struct GfxVkImageParms
@@ -68,15 +82,19 @@ struct GfxVkImageParms
 	VkSampleCountFlagBits samples;
 	VkImageUsageFlags usage;
 	bool cube;
+	u32 dimension;                 // 1, 2 or 3; 0: 3 when depth > 1, else 2
+	bool mutableFormat;            // views may use other formats of the same size (typeless resources)
 };
 
-// What a shader slot holds: an image, or a range of a buffer (the engine's GfxTexture and GfxBuffer each carry one).
+// What a shader slot holds: an image (and the mips and layers the view covers), or a range of a buffer.
 struct GfxVkView
 {
 	GfxVkImage *image;
 	VkImageView imageView;
 	GfxVkBuffer *buffer;
 	VkDeviceSize offset, range;
+	VkBuffer vkBuffer;             // a buffer range by handle (a dynamic buffer's current copy)
+	u32 firstMip, mipCount, firstLayer, layerCount;
 };
 
 bool GfxVkBuffer_Create(GfxVkBuffer *buffer, VkDeviceSize size, VkBufferUsageFlags usage, bool hostVisible);
@@ -85,7 +103,19 @@ bool GfxVkImage_Create(GfxVkImage *image, const GfxVkImageParms *parms);
 void GfxVkImage_Destroy(GfxVkImage *image);          // deferred likewise
 VkImageView GfxVkImage_CreateView(GfxVkImage *image, VkImageViewType type, u32 firstMip, u32 mipCount,
 	u32 firstLayer, u32 layerCount);
-void GfxVkImage_Transition(VkCommandBuffer cmd, GfxVkImage *image, VkImageLayout layout);
+// A view in another format of a mutable-format image, of some aspects, with a component mapping.
+VkImageView GfxVkImage_CreateViewEx(GfxVkImage *image, VkImageViewType type, VkFormat format,
+	VkImageAspectFlags aspect, VkComponentMapping swizzle, u32 firstMip, u32 mipCount, u32 firstLayer,
+	u32 layerCount);
+// Moves the image to `layout` for the next commands, waiting for what was recorded before. The barrier is also
+// recorded without a layout change when the last use wrote it or this one writes after a read.
+void GfxVkImage_Access(VkCommandBuffer cmd, GfxVkImage *image, VkImageLayout layout, bool write);
+void GfxVkImage_Transition(VkCommandBuffer cmd, GfxVkImage *image, VkImageLayout layout);  // a write access
+// The layouts an image is read by shaders in and drawn into: an image that can be an attachment stays in GENERAL
+// for both, so one mip or layer can be drawn into while shaders read another (the engine's mip chains and cube
+// faces), which an image-wide layout couldn't allow.
+VkImageLayout GfxVkImage_ReadLayout(const GfxVkImage *image);
+VkImageLayout GfxVkImage_AttachmentLayout(const GfxVkImage *image);
 VkSampler GfxVkSampler_Create(const VkSamplerCreateInfo *info);
 
 // ---- the per-frame upload ring --------------------------------------------------------------------------------
@@ -120,6 +150,7 @@ struct GfxVkFrame
 	GfxVkRetired *retired;
 	u32 retiredCount, retiredCapacity;
 	bool submitted;
+	bool acquireWaited;           // a submission in mid-frame already waited for the swap chain image
 };
 
 struct GfxVkSwapChain
@@ -162,6 +193,8 @@ struct GfxVkContext
 	GfxVkFrame frames[GFXVK_FRAMES];
 	u32 frame;                    // the frame being recorded
 	u64 frameNumber;
+	u64 submittedFrame;           // the last frame submitted
+	u64 completedFrame;           // every frame up to this one has finished on the GPU
 	GfxVkSwapChain swap;
 	bool hasSwapChain;
 	GfxVkImage nullImage;         // what an unbound texture slot reads: one transparent black texel
@@ -183,3 +216,9 @@ bool GfxVk_EndFrame();
 bool GfxVk_ResizeSwapChain(u32 width, u32 height, bool vsync);
 GfxVkImage *GfxVk_BackBuffer();
 void GfxVk_SetError(const char *what, int result);
+// Submits the frame recorded so far and waits for it; recording goes on in the returned command buffer.
+VkCommandBuffer GfxVk_SubmitMidFrame();
+// Waits for every frame submitted.
+void GfxVk_WaitSubmitted();
+// Records commands into a command buffer of their own, submits it and waits for it; any thread.
+bool GfxVk_Submit(void (*record)(VkCommandBuffer cmd, void *context), void *context);

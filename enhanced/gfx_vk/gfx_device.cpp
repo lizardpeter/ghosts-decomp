@@ -15,6 +15,33 @@ void GfxDevice::Begin(VkCommandBuffer commands)
 		bindings[i].dirty = true;
 }
 
+void GfxDevice::Continue(VkCommandBuffer commands)
+{
+	cmd = commands;
+	rendering = false;
+	pipeline = nullptr;
+	boundPipeline = VK_NULL_HANDLE;
+	boundLayout = VK_NULL_HANDLE;
+	pipelineDirty = viewportDirty = scissorDirty = stencilDirty = topologyDirty = true;
+	vertexDirty = indexDirty = imagesDirty = true;
+	for (u32 i = 0; i < GFXVK_STAGES; i++)
+		bindings[i].dirty = true;
+}
+
+void GfxDevice::ResetState()
+{
+	EndRendering();
+	const VkCommandBuffer commands = cmd;
+	const u32 draws = drawCount, dispatches = dispatchCount, binds = pipelineBinds, sets = descriptorSets,
+		passes = renderPasses;
+	Begin(commands);
+	drawCount = draws;
+	dispatchCount = dispatches;
+	pipelineBinds = binds;
+	descriptorSets = sets;
+	renderPasses = passes;
+}
+
 void GfxDevice::End()
 {
 	EndRendering();
@@ -22,20 +49,50 @@ void GfxDevice::End()
 }
 
 // ---- targets -----------------------------------------------------------------------------------------------
-void GfxDevice::SetRenderTargets(u32 count, GfxVkImage *const *images, GfxVkImage *depthImage)
+static bool SameTarget(const GfxVkTarget *a, const GfxVkTarget *b)
 {
-	bool same = count == colorCount && depthImage == depth;
+	return a->image == b->image && a->view == b->view;
+}
+
+static GfxVkTarget WholeImage(GfxVkImage *image)
+{
+	GfxVkTarget target = {};
+	if (image)
+	{
+		target.image = image;
+		target.view = image->view;
+		target.layerCount = 1;
+		target.aspect = image->aspect;
+	}
+	return target;
+}
+
+void GfxDevice::SetRenderTargets(u32 count, const GfxVkTarget *targets, const GfxVkTarget *depthTarget)
+{
+	const GfxVkTarget none = {};
+	if (!depthTarget)
+		depthTarget = &none;
+	bool same = count == colorCount && SameTarget(depthTarget, &depth);
 	for (u32 i = 0; same && i < count; i++)
-		same = images[i] == color[i];
+		same = SameTarget(&targets[i], &color[i]);
 	if (same)
 		return;
 	EndRendering();
 	colorCount = count;
 	for (u32 i = 0; i < GFXVK_MAX_COLOR_TARGETS; i++)
-		color[i] = i < count ? images[i] : nullptr;
-	depth = depthImage;
+		color[i] = i < count ? targets[i] : none;
+	depth = *depthTarget;
 	pipelineDirty = true;  // the formats are part of the pipeline
 	imagesDirty = true;    // a target may be bound as a texture
+}
+
+void GfxDevice::SetRenderTargets(u32 count, GfxVkImage *const *images, GfxVkImage *depthImage)
+{
+	GfxVkTarget targets[GFXVK_MAX_COLOR_TARGETS];
+	for (u32 i = 0; i < count; i++)
+		targets[i] = WholeImage(images[i]);
+	const GfxVkTarget depthTarget = WholeImage(depthImage);
+	SetRenderTargets(count, targets, &depthTarget);
 }
 
 void GfxDevice::EndRendering()
@@ -47,51 +104,64 @@ void GfxDevice::EndRendering()
 	}
 }
 
+static u32 MipExtent(u32 extent, u32 mip)
+{
+	const u32 e = extent >> mip;
+	return e ? e : 1;
+}
+
 bool GfxDevice::BeginRendering()
 {
 	if (rendering)
 		return true;
 	VkRenderingAttachmentInfo colorInfo[GFXVK_MAX_COLOR_TARGETS];
 	VkExtent2D area = {0xFFFFFFFF, 0xFFFFFFFF};
+	u32 layers = 0xFFFFFFFF;
 	for (u32 i = 0; i < colorCount; i++)
 	{
-		GfxVkImage_Transition(cmd, color[i], VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL);
+		GfxVkImage *image = color[i].image;
+		const VkImageLayout layout = GfxVkImage_AttachmentLayout(image);
+		GfxVkImage_Access(cmd, image, layout, true);
 		memset(&colorInfo[i], 0, sizeof(colorInfo[i]));
 		colorInfo[i].sType = VK_STRUCTURE_TYPE_RENDERING_ATTACHMENT_INFO;
-		colorInfo[i].imageView = color[i]->view;
-		colorInfo[i].imageLayout = VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL;
+		colorInfo[i].imageView = color[i].view;
+		colorInfo[i].imageLayout = layout;
 		colorInfo[i].loadOp = VK_ATTACHMENT_LOAD_OP_LOAD;
 		colorInfo[i].storeOp = VK_ATTACHMENT_STORE_OP_STORE;
-		if (color[i]->extent.width < area.width)
-			area.width = color[i]->extent.width;
-		if (color[i]->extent.height < area.height)
-			area.height = color[i]->extent.height;
+		area.width = area.width < MipExtent(image->extent.width, color[i].mip) ? area.width
+			: MipExtent(image->extent.width, color[i].mip);
+		area.height = area.height < MipExtent(image->extent.height, color[i].mip) ? area.height
+			: MipExtent(image->extent.height, color[i].mip);
+		layers = layers < color[i].layerCount ? layers : color[i].layerCount;
 	}
 	VkRenderingAttachmentInfo depthInfo = {VK_STRUCTURE_TYPE_RENDERING_ATTACHMENT_INFO};
-	if (depth)
+	if (depth.image)
 	{
-		GfxVkImage_Transition(cmd, depth, VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL);
-		depthInfo.imageView = depth->view;
-		depthInfo.imageLayout = VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL;
+		const VkImageLayout layout = GfxVkImage_AttachmentLayout(depth.image);
+		GfxVkImage_Access(cmd, depth.image, layout, true);
+		depthInfo.imageView = depth.view;
+		depthInfo.imageLayout = layout;
 		depthInfo.loadOp = VK_ATTACHMENT_LOAD_OP_LOAD;
 		depthInfo.storeOp = VK_ATTACHMENT_STORE_OP_STORE;
-		if (depth->extent.width < area.width)
-			area.width = depth->extent.width;
-		if (depth->extent.height < area.height)
-			area.height = depth->extent.height;
+		area.width = area.width < MipExtent(depth.image->extent.width, depth.mip) ? area.width
+			: MipExtent(depth.image->extent.width, depth.mip);
+		area.height = area.height < MipExtent(depth.image->extent.height, depth.mip) ? area.height
+			: MipExtent(depth.image->extent.height, depth.mip);
+		layers = layers < depth.layerCount ? layers : depth.layerCount;
 	}
-	if (!colorCount && !depth)
+	if (!colorCount && !depth.image)
 	{
 		GfxVk_SetError("a draw with no render target", 0);
 		return false;
 	}
 	VkRenderingInfo info = {VK_STRUCTURE_TYPE_RENDERING_INFO};
 	info.renderArea.extent = area;
-	info.layerCount = 1;
+	info.layerCount = layers ? layers : 1;
 	info.colorAttachmentCount = colorCount;
 	info.pColorAttachments = colorInfo;
-	info.pDepthAttachment = depth ? &depthInfo : nullptr;
-	info.pStencilAttachment = depth && (depth->aspect & VK_IMAGE_ASPECT_STENCIL_BIT) ? &depthInfo : nullptr;
+	info.pDepthAttachment = depth.image && (depth.image->aspect & VK_IMAGE_ASPECT_DEPTH_BIT) ? &depthInfo : nullptr;
+	info.pStencilAttachment = depth.image && (depth.image->aspect & VK_IMAGE_ASPECT_STENCIL_BIT) ? &depthInfo
+		: nullptr;
 	vk.CmdBeginRendering(cmd, &info);
 	rendering = true;
 	renderPasses++;
@@ -101,22 +171,26 @@ bool GfxDevice::BeginRendering()
 }
 
 // Direct3D clears a view whether or not it is bound, so these stand apart from the render pass: any pass in
-// progress is ended (the next draw resumes it, keeping what was drawn).
-void GfxDevice::ClearColor(GfxVkImage *image, const float *rgba)
+// progress is ended (the next draw resumes it, keeping what was drawn). A view clears its own mip and layers.
+void GfxDevice::ClearColor(const GfxVkTarget *target, const float *rgba)
 {
 	EndRendering();
-	GfxVkImage_Transition(cmd, image, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL);
+	GfxVkImage *image = target->image;
+	const VkImageLayout layout = image->layout == VK_IMAGE_LAYOUT_GENERAL ? VK_IMAGE_LAYOUT_GENERAL
+		: VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL;
+	GfxVkImage_Access(cmd, image, layout, true);
 	VkClearColorValue value;
 	memcpy(value.float32, rgba, sizeof(value.float32));
-	VkImageSubresourceRange range = {VK_IMAGE_ASPECT_COLOR_BIT, 0, VK_REMAINING_MIP_LEVELS, 0,
-		VK_REMAINING_ARRAY_LAYERS};
-	vk.CmdClearColorImage(cmd, image->image, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, &value, 1, &range);
+	VkImageSubresourceRange range = {VK_IMAGE_ASPECT_COLOR_BIT, target->mip, 1, target->firstLayer,
+		target->layerCount};
+	vk.CmdClearColorImage(cmd, image->image, layout, &value, 1, &range);
 	imagesDirty = true;
 }
 
-void GfxDevice::ClearDepthStencil(GfxVkImage *image, bool clearDepth, float depthValue, bool clearStencil,
+void GfxDevice::ClearDepthStencil(const GfxVkTarget *target, bool clearDepth, float depthValue, bool clearStencil,
 	u8 stencil)
 {
+	GfxVkImage *image = target->image;
 	VkImageAspectFlags aspects = 0;
 	if (clearDepth)
 		aspects |= VK_IMAGE_ASPECT_DEPTH_BIT;
@@ -126,10 +200,42 @@ void GfxDevice::ClearDepthStencil(GfxVkImage *image, bool clearDepth, float dept
 	if (!aspects)
 		return;
 	EndRendering();
-	GfxVkImage_Transition(cmd, image, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL);
+	const VkImageLayout layout = image->layout == VK_IMAGE_LAYOUT_GENERAL ? VK_IMAGE_LAYOUT_GENERAL
+		: VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL;
+	GfxVkImage_Access(cmd, image, layout, true);
+	VkClearDepthStencilValue value = {depthValue, stencil};
+	VkImageSubresourceRange range = {aspects, target->mip, 1, target->firstLayer, target->layerCount};
+	vk.CmdClearDepthStencilImage(cmd, image->image, layout, &value, 1, &range);
+	imagesDirty = true;
+}
+
+void GfxDevice::ClearColor(GfxVkImage *image, const float *rgba)
+{
+	EndRendering();
+	GfxVkImage_Access(cmd, image, image->layout == VK_IMAGE_LAYOUT_GENERAL ? VK_IMAGE_LAYOUT_GENERAL
+		: VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, true);
+	VkClearColorValue value;
+	memcpy(value.float32, rgba, sizeof(value.float32));
+	VkImageSubresourceRange range = {VK_IMAGE_ASPECT_COLOR_BIT, 0, VK_REMAINING_MIP_LEVELS, 0,
+		VK_REMAINING_ARRAY_LAYERS};
+	vk.CmdClearColorImage(cmd, image->image, image->layout, &value, 1, &range);
+	imagesDirty = true;
+}
+
+void GfxDevice::ClearDepthStencil(GfxVkImage *image, bool clearDepth, float depthValue, bool clearStencil,
+	u8 stencil)
+{
+	EndRendering();
+	VkImageAspectFlags aspects = (clearDepth ? VK_IMAGE_ASPECT_DEPTH_BIT : 0)
+		| (clearStencil ? VK_IMAGE_ASPECT_STENCIL_BIT : 0);
+	aspects &= image->aspect;
+	if (!aspects)
+		return;
+	GfxVkImage_Access(cmd, image, image->layout == VK_IMAGE_LAYOUT_GENERAL ? VK_IMAGE_LAYOUT_GENERAL
+		: VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, true);
 	VkClearDepthStencilValue value = {depthValue, stencil};
 	VkImageSubresourceRange range = {aspects, 0, VK_REMAINING_MIP_LEVELS, 0, VK_REMAINING_ARRAY_LAYERS};
-	vk.CmdClearDepthStencilImage(cmd, image->image, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, &value, 1, &range);
+	vk.CmdClearDepthStencilImage(cmd, image->image, image->layout, &value, 1, &range);
 	imagesDirty = true;
 }
 
@@ -142,6 +248,17 @@ void GfxDevice::SetViewport(const int *rect, float minDepth, float maxDepth)
 	viewport.y = (float)rect[1] + (float)rect[3];
 	viewport.width = (float)rect[2];
 	viewport.height = -(float)rect[3];
+	viewport.minDepth = minDepth;
+	viewport.maxDepth = maxDepth;
+	viewportDirty = true;
+}
+
+void GfxDevice::SetViewport(float x, float y, float width, float height, float minDepth, float maxDepth)
+{
+	viewport.x = x;
+	viewport.y = y + height;
+	viewport.width = width;
+	viewport.height = -height;
 	viewport.minDepth = minDepth;
 	viewport.maxDepth = maxDepth;
 	viewportDirty = true;
@@ -284,11 +401,26 @@ void GfxDevice::SetSampler(GfxVkStage stage, u32 slot, VkSampler sampler)
 static void SetView(GfxVkView *view, GfxVkImage *image, VkImageView imageView, GfxVkBuffer *buffer,
 	VkDeviceSize offset, VkDeviceSize range)
 {
+	memset(view, 0, sizeof(*view));
 	view->image = image;
 	view->imageView = imageView;
 	view->buffer = buffer;
+	view->vkBuffer = buffer ? buffer->buffer : VK_NULL_HANDLE;
 	view->offset = offset;
 	view->range = range;
+	view->mipCount = view->layerCount = 0xFFFFFFFF;
+}
+
+void GfxDevice::SetTexture(GfxVkStage stage, u32 slot, const GfxVkView *view)
+{
+	if (!SlotInRange("texture slot out of range", slot, GFXVK_RESOURCE_SLOTS))
+		return;
+	if (view)
+		bindings[stage].resources[slot] = *view;
+	else
+		memset(&bindings[stage].resources[slot], 0, sizeof(GfxVkView));
+	bindings[stage].dirty = true;
+	imagesDirty = true;
 }
 
 void GfxDevice::SetTexture(GfxVkStage stage, u32 slot, GfxVkImage *image, VkImageView view)
@@ -326,20 +458,33 @@ void GfxDevice::SetUnorderedBuffer(GfxVkStage stage, u32 slot, GfxVkBuffer *buff
 	bindings[stage].dirty = true;
 }
 
-static bool IsTarget(const GfxVkImage *image, GfxVkImage *const *color, u32 colorCount, const GfxVkImage *depth)
+// Whether a view's mips and layers include the target's. Direct3D unbinds a shader view of a subresource that is
+// bound as a target; a view of other mips or layers of the same image stays readable.
+static bool Overlaps(const GfxVkView *view, const GfxVkTarget *target)
 {
-	if (image == depth)
+	if (view->image != target->image)
+		return false;
+	if (target->mip < view->firstMip || (view->mipCount != 0xFFFFFFFF && target->mip >= view->firstMip + view->mipCount))
+		return false;
+	const u32 viewEnd = view->layerCount == 0xFFFFFFFF ? 0xFFFFFFFF : view->firstLayer + view->layerCount;
+	return target->firstLayer < viewEnd && view->firstLayer < target->firstLayer + target->layerCount;
+}
+
+static bool IsTarget(const GfxVkView *view, const GfxVkTarget *color, u32 colorCount, const GfxVkTarget *depth)
+{
+	if (!view->image)
+		return false;
+	if (depth->image && Overlaps(view, depth))
 		return true;
 	for (u32 i = 0; i < colorCount; i++)
-		if (color[i] == image)
+		if (Overlaps(view, &color[i]))
 			return true;
 	return false;
 }
 
 static VkImageLayout ReadLayout(const GfxVkImage *image)
 {
-	return image->aspect & VK_IMAGE_ASPECT_DEPTH_BIT ? VK_IMAGE_LAYOUT_DEPTH_STENCIL_READ_ONLY_OPTIMAL
-		: VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL;
+	return GfxVkImage_ReadLayout(image);
 }
 
 // Puts every image the stages' shaders can reach into the layout they read it in. Vulkan allows no layout change
@@ -357,24 +502,32 @@ bool GfxDevice::PrepareImages(u32 firstStage, u32 stageCount)
 		{
 			const u32 binding = shader->bindings[i].binding;
 			const VkDescriptorType type = shader->bindings[i].type;
-			GfxVkImage *image = nullptr;
+			const GfxVkView *view = nullptr;
 			VkImageLayout layout = VK_IMAGE_LAYOUT_GENERAL;
+			bool write = false;
 			if (type == VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE)
 			{
-				image = bindings[stage].resources[binding - GFXVK_BINDING_RESOURCE].image;
-				if (image)
-					layout = ReadLayout(image);
+				view = &bindings[stage].resources[binding - GFXVK_BINDING_RESOURCE];
+				if (view->image)
+					layout = ReadLayout(view->image);
 			}
 			else if (type == VK_DESCRIPTOR_TYPE_STORAGE_IMAGE)
 			{
-				image = bindings[stage].unordered[binding - GFXVK_BINDING_UNORDERED].image;
+				view = &bindings[stage].unordered[binding - GFXVK_BINDING_UNORDERED];
+				write = true;
 			}
-			if (!image || image->layout == layout)
+			if (!view || !view->image)
 				continue;
-			if (graphics && IsTarget(image, color, colorCount, depth))
+			if (graphics && IsTarget(view, color, colorCount, &depth))
 				continue;
+			GfxVkImage *image = view->image;
+			if (image->layout == layout && !image->lastWrote && !(write && image->lastRead))
+			{
+				image->lastRead |= !write;
+				continue;
+			}
 			EndRendering();
-			GfxVkImage_Transition(cmd, image, layout);
+			GfxVkImage_Access(cmd, image, layout, write);
 		}
 	}
 	return true;
@@ -445,7 +598,7 @@ bool GfxDevice::BindDescriptors(u32 firstStage, u32 stageCount, VkPipelineBindPo
 				const GfxVkView *view = sampled ? &b->resources[binding - GFXVK_BINDING_RESOURCE]
 					: &b->unordered[binding - GFXVK_BINDING_UNORDERED];
 				const GfxVkImage *image = view->image;
-				if (image && graphics && IsTarget(image, color, colorCount, depth))
+				if (image && graphics && IsTarget(view, color, colorCount, &depth))
 					image = nullptr;
 				if (image)
 				{
@@ -463,9 +616,9 @@ bool GfxDevice::BindDescriptors(u32 firstStage, u32 stageCount, VkPipelineBindPo
 				const GfxVkView *view = binding >= GFXVK_BINDING_UNORDERED
 					? &b->unordered[binding - GFXVK_BINDING_UNORDERED]
 					: &b->resources[binding - GFXVK_BINDING_RESOURCE];
-				if (view->buffer)
+				if (view->vkBuffer)
 				{
-					buffers[i].buffer = view->buffer->buffer;
+					buffers[i].buffer = view->vkBuffer;
 					buffers[i].offset = view->offset;
 					buffers[i].range = view->range ? view->range : VK_WHOLE_SIZE;
 				}
@@ -482,6 +635,13 @@ bool GfxDevice::BindDescriptors(u32 firstStage, u32 stageCount, VkPipelineBindPo
 		descriptorSets++;
 	}
 	return true;
+}
+
+// The format a target view renders in: the image's, unless the view reinterprets a mutable-format image (kept with
+// the view by the object layer in the image's format field otherwise).
+static u32 TargetFormat(const GfxVkTarget *target)
+{
+	return target->format ? target->format : target->image->format;
 }
 
 // ---- drawing -----------------------------------------------------------------------------------------------
@@ -506,9 +666,10 @@ bool GfxDevice::FlushDraw()
 		key.patchControlPoints = shaders[GFXVK_HS] ? shaders[GFXVK_HS]->patchControlPoints : 0;
 		key.colorCount = colorCount;
 		for (u32 i = 0; i < colorCount; i++)
-			key.colorFormats[i] = color[i]->format;
-		key.depthFormat = depth ? depth->format : VK_FORMAT_UNDEFINED;
-		key.samples = colorCount ? color[0]->samples : depth ? depth->samples : VK_SAMPLE_COUNT_1_BIT;
+			key.colorFormats[i] = TargetFormat(&color[i]);
+		key.depthFormat = depth.image ? depth.image->format : VK_FORMAT_UNDEFINED;
+		key.samples = colorCount ? color[0].image->samples : depth.image ? depth.image->samples
+			: VK_SAMPLE_COUNT_1_BIT;
 		pipeline = GfxVkPipeline_Get(&key, shaders, vertexLayout, blend, depthStencil, rasterizer);
 		if (!pipeline)
 			return false;
@@ -616,12 +777,13 @@ bool GfxDevice::Dispatch(u32 x, u32 y, u32 z)
 void GfxDevice::CopyImageToBuffer(GfxVkImage *image, GfxVkBuffer *buffer)
 {
 	EndRendering();
-	GfxVkImage_Transition(cmd, image, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL);
+	GfxVkImage_Access(cmd, image, image->layout == VK_IMAGE_LAYOUT_GENERAL ? VK_IMAGE_LAYOUT_GENERAL
+		: VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, false);
 	VkBufferImageCopy region = {};
 	region.imageSubresource.aspectMask = image->aspect & VK_IMAGE_ASPECT_DEPTH_BIT ? VK_IMAGE_ASPECT_DEPTH_BIT
 		: VK_IMAGE_ASPECT_COLOR_BIT;
 	region.imageSubresource.layerCount = 1;
 	region.imageExtent = image->extent;
-	vk.CmdCopyImageToBuffer(cmd, image->image, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, buffer->buffer, 1, &region);
+	vk.CmdCopyImageToBuffer(cmd, image->image, image->layout, buffer->buffer, 1, &region);
 	imagesDirty = true;
 }

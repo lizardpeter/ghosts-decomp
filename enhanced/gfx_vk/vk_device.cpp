@@ -8,21 +8,30 @@
 GfxVkContext gfxVk;
 
 // ---- small things ------------------------------------------------------------------------------------------
-struct GfxVkLock
-{
-	volatile char held;
-};
-
-static void Lock(GfxVkLock *lock)
+void GfxVkLock_Take(GfxVkLock *lock)
 {
 	while (__atomic_test_and_set(&lock->held, __ATOMIC_ACQUIRE))
 		;
 }
 
-static void Unlock(GfxVkLock *lock)
+void GfxVkLock_Give(GfxVkLock *lock)
 {
 	__atomic_clear(&lock->held, __ATOMIC_RELEASE);
 }
+
+static void Lock(GfxVkLock *lock)
+{
+	GfxVkLock_Take(lock);
+}
+
+static void Unlock(GfxVkLock *lock)
+{
+	GfxVkLock_Give(lock);
+}
+
+// vkQueueSubmit2 and vkQueuePresentKHR on the one queue: the render thread's frames and other threads' one-off
+// uploads (GfxVk_Submit)
+static GfxVkLock s_queueLock;
 
 void GfxVk_SetError(const char *what, int result)
 {
@@ -332,17 +341,112 @@ void GfxVkImage_Destroy(GfxVkImage *image)
 }
 
 // ---- the upload ring ---------------------------------------------------------------------------------------
+// Taken from any thread that records for the frame (the render thread and the workers' command lists).
+static GfxVkLock s_uploadLock;
+
 bool GfxVkUpload_Alloc(VkDeviceSize size, VkDeviceSize alignment, GfxVkUpload *out)
 {
+	Lock(&s_uploadLock);
 	GfxVkFrame *frame = &gfxVk.frames[gfxVk.frame];
 	VkDeviceSize start = AlignUp(frame->uploadUsed, alignment ? alignment : 1);
 	if (start + size > frame->upload.size)
+	{
+		Unlock(&s_uploadLock);
 		return Fail("the frame's upload ring is full");
+	}
 	frame->uploadUsed = start + size;
+	Unlock(&s_uploadLock);
 	out->buffer = frame->upload.buffer;
 	out->offset = start;
 	out->data = (char *)frame->upload.allocation.mapped + start;
 	return true;
+}
+
+// ---- waiting for the GPU in mid-frame ---------------------------------------------------------------------------
+// Submits what the frame has recorded so far and waits for it, then goes on recording the same frame in the same
+// command buffer (its pool reset: everything it held has finished). The frame's upload ring and descriptor sets
+// are kept: commands recorded since may still use them. The first submission of a frame waits for its swap chain
+// image, as the frame's own would.
+VkCommandBuffer GfxVk_SubmitMidFrame()
+{
+	GfxVkFrame *frame = &gfxVk.frames[gfxVk.frame];
+	vk.EndCommandBuffer(frame->cmd);
+	VkCommandBufferSubmitInfo cmd = {VK_STRUCTURE_TYPE_COMMAND_BUFFER_SUBMIT_INFO};
+	cmd.commandBuffer = frame->cmd;
+	VkSemaphoreSubmitInfo wait = {VK_STRUCTURE_TYPE_SEMAPHORE_SUBMIT_INFO};
+	wait.semaphore = gfxVk.swap.acquired[gfxVk.frame];
+	wait.stageMask = VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT;
+	VkSubmitInfo2 submit = {VK_STRUCTURE_TYPE_SUBMIT_INFO_2};
+	submit.commandBufferInfoCount = 1;
+	submit.pCommandBufferInfos = &cmd;
+	if (gfxVk.hasSwapChain && !frame->acquireWaited)
+	{
+		submit.waitSemaphoreInfoCount = 1;
+		submit.pWaitSemaphoreInfos = &wait;
+		frame->acquireWaited = true;
+	}
+	Lock(&s_queueLock);
+	VkResult result = vk.QueueSubmit2(gfxVk.queue, 1, &submit, frame->fence);
+	Unlock(&s_queueLock);
+	if (result == VK_SUCCESS)
+		vk.WaitForFences(gfxVk.device, 1, &frame->fence, VK_TRUE, ~0ull);
+	else
+		Fail("vkQueueSubmit2", result);
+	vk.ResetFences(gfxVk.device, 1, &frame->fence);
+	vk.ResetCommandPool(gfxVk.device, frame->pool, 0);
+	VkCommandBufferBeginInfo begin = {VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO};
+	begin.flags = VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT;
+	vk.BeginCommandBuffer(frame->cmd, &begin);
+	return frame->cmd;
+}
+
+// Waits for every frame submitted so far.
+void GfxVk_WaitSubmitted()
+{
+	for (u32 i = 0; i < GFXVK_FRAMES; i++)
+		if (gfxVk.frames[i].submitted)
+			vk.WaitForFences(gfxVk.device, 1, &gfxVk.frames[i].fence, VK_TRUE, ~0ull);
+}
+
+// ---- one-off submissions -------------------------------------------------------------------------------------
+// A command buffer of its own, submitted and waited for: what a resource's initial contents need when it is made,
+// from whatever thread makes it (zone loading), outside the frames.
+bool GfxVk_Submit(void (*record)(VkCommandBuffer cmd, void *context), void *context)
+{
+	VkCommandPoolCreateInfo poolInfo = {VK_STRUCTURE_TYPE_COMMAND_POOL_CREATE_INFO};
+	poolInfo.flags = VK_COMMAND_POOL_CREATE_TRANSIENT_BIT;
+	poolInfo.queueFamilyIndex = gfxVk.queueFamily;
+	VkCommandPool pool;
+	VkResult result = vk.CreateCommandPool(gfxVk.device, &poolInfo, nullptr, &pool);
+	if (result != VK_SUCCESS)
+		return Fail("vkCreateCommandPool", result);
+	VkCommandBufferAllocateInfo alloc = {VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO};
+	alloc.commandPool = pool;
+	alloc.level = VK_COMMAND_BUFFER_LEVEL_PRIMARY;
+	alloc.commandBufferCount = 1;
+	VkCommandBuffer cmd;
+	vk.AllocateCommandBuffers(gfxVk.device, &alloc, &cmd);
+	VkCommandBufferBeginInfo begin = {VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO};
+	begin.flags = VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT;
+	vk.BeginCommandBuffer(cmd, &begin);
+	record(cmd, context);
+	vk.EndCommandBuffer(cmd);
+	VkFenceCreateInfo fenceInfo = {VK_STRUCTURE_TYPE_FENCE_CREATE_INFO};
+	VkFence fence;
+	vk.CreateFence(gfxVk.device, &fenceInfo, nullptr, &fence);
+	VkCommandBufferSubmitInfo cmdInfo = {VK_STRUCTURE_TYPE_COMMAND_BUFFER_SUBMIT_INFO};
+	cmdInfo.commandBuffer = cmd;
+	VkSubmitInfo2 submit = {VK_STRUCTURE_TYPE_SUBMIT_INFO_2};
+	submit.commandBufferInfoCount = 1;
+	submit.pCommandBufferInfos = &cmdInfo;
+	Lock(&s_queueLock);
+	result = vk.QueueSubmit2(gfxVk.queue, 1, &submit, fence);
+	Unlock(&s_queueLock);
+	if (result == VK_SUCCESS)
+		vk.WaitForFences(gfxVk.device, 1, &fence, VK_TRUE, ~0ull);
+	vk.DestroyFence(gfxVk.device, fence, nullptr);
+	vk.DestroyCommandPool(gfxVk.device, pool, nullptr);
+	return result == VK_SUCCESS || Fail("vkQueueSubmit2", result);
 }
 
 // ---- start-up ----------------------------------------------------------------------------------------------
@@ -806,10 +910,14 @@ VkCommandBuffer GfxVk_BeginFrame()
 		vk.ResetFences(gfxVk.device, 1, &frame->fence);
 		frame->submitted = false;
 	}
+	// every frame up to this slot's previous one has finished
+	if (gfxVk.frameNumber > GFXVK_FRAMES)
+		gfxVk.completedFrame = gfxVk.frameNumber - GFXVK_FRAMES;
 	DestroyRetired(frame);
 	vk.ResetCommandPool(gfxVk.device, frame->pool, 0);
 	vk.ResetDescriptorPool(gfxVk.device, frame->descriptors, 0);
 	frame->uploadUsed = 0;
+	frame->acquireWaited = false;
 	VkCommandBufferBeginInfo begin = {VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO};
 	begin.flags = VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT;
 	vk.BeginCommandBuffer(frame->cmd, &begin);
@@ -846,15 +954,18 @@ bool GfxVk_EndFrame()
 	submit.pCommandBufferInfos = &cmd;
 	if (gfxVk.hasSwapChain)
 	{
-		submit.waitSemaphoreInfoCount = 1;
+		submit.waitSemaphoreInfoCount = frame->acquireWaited ? 0 : 1;
 		submit.pWaitSemaphoreInfos = &wait;
 		submit.signalSemaphoreInfoCount = 1;
 		submit.pSignalSemaphoreInfos = &signal;
 	}
+	Lock(&s_queueLock);
 	result = vk.QueueSubmit2(gfxVk.queue, 1, &submit, frame->fence);
+	Unlock(&s_queueLock);
 	if (result != VK_SUCCESS)
 		return Fail("vkQueueSubmit2", result);
 	frame->submitted = true;
+	gfxVk.submittedFrame = gfxVk.frameNumber;
 	if (gfxVk.hasSwapChain)
 	{
 		VkPresentInfoKHR present = {VK_STRUCTURE_TYPE_PRESENT_INFO_KHR};
@@ -863,7 +974,9 @@ bool GfxVk_EndFrame()
 		present.swapchainCount = 1;
 		present.pSwapchains = &gfxVk.swap.swapchain;
 		present.pImageIndices = &gfxVk.swap.current;
+		Lock(&s_queueLock);
 		result = vk.QueuePresentKHR(gfxVk.queue, &present);
+		Unlock(&s_queueLock);
 		if (result != VK_SUCCESS && result != VK_SUBOPTIMAL_KHR)
 			return Fail("vkQueuePresentKHR", result);
 	}

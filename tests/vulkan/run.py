@@ -18,7 +18,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 OUT = ROOT / "build" / "vulkan-tests"
-SOURCES = ["vk_api.cpp", "vk_device.cpp", "vk_resources.cpp", "vk_pipeline.cpp", "gfx_device.cpp"]
+SOURCES = ["vk_api.cpp", "vk_device.cpp", "vk_resources.cpp", "vk_pipeline.cpp", "gfx_device.cpp", "vk_format.cpp",
+           "vk_objects.cpp", "vk_cmdlist.cpp", "dxbc_spirv.cpp"]
 
 
 def compile_for_game():
@@ -45,7 +46,8 @@ def main():
                        check=True)
     exe = OUT / "test_device"
     subprocess.run(["clang++", "-std=c++17", "-O1", "-g", "-Wall", "-Werror", "-fno-exceptions",
-                    f"-I{ROOT / 'include'}", f"-I{ROOT / 'enhanced' / 'gfx_vk'}", f"-I{OUT}",
+                    f"-I{ROOT / 'include'}", f"-I{ROOT / 'enhanced' / 'include'}", f"-I{ROOT / 'enhanced' / 'gfx_vk'}",
+                    f"-I{OUT}",
                     *[ROOT / "enhanced" / "gfx_vk" / s for s in SOURCES],
                     HERE / "platform_host.cpp", HERE / "test_device.cpp", "-ldl", "-o", exe], check=True)
     if validation:
@@ -53,7 +55,7 @@ def main():
         if "VK_LAYER_KHRONOS_validation" not in layers:
             sys.exit("the Khronos validation layer is not installed (vulkan-validationlayers), or pass --no-validation")
     failed = False
-    for mode in ("offscreen", "swapchain"):
+    for mode in ("offscreen", "objects", "swapchain"):
         r = subprocess.run([exe, mode], capture_output=True, text=True)
         out = r.stdout + r.stderr
         print(out.rstrip())

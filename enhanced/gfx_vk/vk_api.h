@@ -16,7 +16,8 @@
 #define GFXVK_INSTANCE_FUNCTIONS(X) \
 	X(DestroyInstance) X(EnumeratePhysicalDevices) X(GetPhysicalDeviceProperties) X(GetPhysicalDeviceFeatures2) \
 	X(GetPhysicalDeviceQueueFamilyProperties) X(GetPhysicalDeviceMemoryProperties) \
-	X(EnumerateDeviceExtensionProperties) X(CreateDevice) X(GetDeviceProcAddr)
+	X(EnumerateDeviceExtensionProperties) X(CreateDevice) X(GetDeviceProcAddr) \
+	X(GetPhysicalDeviceFormatProperties)
 
 // VK_KHR_surface: only an instance made for a window has these
 #define GFXVK_SURFACE_FUNCTIONS(X) \
@@ -25,7 +26,7 @@
 
 #define GFXVK_DEVICE_FUNCTIONS(X) \
 	X(DestroyDevice) X(GetDeviceQueue) X(DeviceWaitIdle) X(QueueSubmit2) \
-	X(AllocateMemory) X(FreeMemory) X(MapMemory) \
+	X(AllocateMemory) X(FreeMemory) X(MapMemory) X(FlushMappedMemoryRanges) X(InvalidateMappedMemoryRanges) \
 	X(CreateBuffer) X(DestroyBuffer) X(GetBufferMemoryRequirements) X(BindBufferMemory) \
 	X(CreateBufferView) X(DestroyBufferView) \
 	X(CreateImage) X(DestroyImage) X(GetImageMemoryRequirements) X(BindImageMemory) \
@@ -46,7 +47,7 @@
 	X(CmdDispatch) X(CmdDispatchIndirect) \
 	X(CmdCopyBuffer) X(CmdCopyImage) X(CmdCopyBufferToImage) X(CmdCopyImageToBuffer) X(CmdBlitImage) \
 	X(CmdResolveImage) X(CmdClearColorImage) X(CmdClearDepthStencilImage) X(CmdClearAttachments) \
-	X(CmdFillBuffer) \
+	X(CmdFillBuffer) X(CmdUpdateBuffer) \
 	X(CreateQueryPool) X(DestroyQueryPool) X(CmdBeginQuery) X(CmdEndQuery) X(CmdResetQueryPool) \
 	X(GetQueryPoolResults)
 
