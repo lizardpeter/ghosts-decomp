@@ -194,7 +194,10 @@ struct XSurfaceSubdivInfo
 {
 	XSurfaceSubdivLevel *levels;  // XSurface::subdivLevelCount entries; always inline when non-null
 	unsigned int flags;           // +0x08
-	unsigned char unknown0C[0x14];  // +0x0C not read by the loader or sub_1401B4100
+	unsigned char unknown0C[0xC];   // +0x0C not read by the loader or sub_1401B4100
+	unsigned int instanceCacheOffset;  // +0x18 where the surface's vertices start in a static model instance's own
+	                                   // subdivision cache (sub_1401B7020); not read by the loader
+	unsigned char unknown1C[4];     // +0x1C
 	GfxSubdivCache cache;         // +0x20
 };
 static_assert(sizeof(XSurfaceSubdivInfo) == 0x38, "XSurfaceSubdivInfo (Store only)");

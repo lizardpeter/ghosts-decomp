@@ -196,7 +196,8 @@ struct GfxCmdBufSourceState
 	GfxCmdBufInput input;                         // 0x1200
 	unsigned char unknown26A0[0x2900 - 0x26A0];   // viewParms, eyeOffset, shadowLookupMatrix
 	unsigned short constVersions[291];            // 0x2900
-	unsigned char unknown2B46[0x2C84 - 0x2B46];   // matrixVersions, ..., cameraView
+	unsigned char unknown2B46[0x2C80 - 0x2B46];   // matrixVersions, ...
+	int cameraView;                               // 0x2C80 (the xb3 PDB's order: just before viewMode)
 	int viewMode;                                 // 0x2C84 (GfxViewMode)
 	unsigned char unknown2C88[0x2CC0 - 0x2C88];   // sceneDef
 	GfxViewport sceneViewport;                    // 0x2CC0
