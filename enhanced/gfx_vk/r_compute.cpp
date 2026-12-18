@@ -2,7 +2,9 @@
 // "The Vulkan build"). Each is the faithful function (src/gfx_d3d/r_compute.cpp, with its notes) with what it asked of
 // Direct3D done through the renderer instead (vk_engine.h); the engine-side work is unchanged. Vulkan build only.
 #if defined(IW6_VULKAN)
+#include "database/db_misc_assets.h"
 #include "gfx_d3d/com_call.h"
+#include "gfx_d3d/r_buffers.h"
 #include "gfx_d3d/r_dx.h"
 #include "gfx_d3d/r_image.h"
 #include "gfx_d3d/r_rendercmds.h"
@@ -119,6 +121,102 @@ void sub_1401AC700(ComputeCmdBufState *computeState, GfxComputeCmdList *list, co
 #define BACKEND_ASYNC_COMPUTE(data) (*((const bool *)(data) + 0x150C68))
 #define BACKEND_COMPUTE_CONTEXT(data) (*(ID3D11DeviceContext *const *)((const char *)(data) + 0x150C70))
 #define BACKEND_COMPUTE_CMDS(data) ((GfxComputeCmdList *)((const char *)(data) + 0x150C50))
+
+// ---- the compute command helpers (src/gfx_d3d/r_compute.cpp has the faithful ones and their notes) ----
+static_assert(__builtin_offsetof(GfxCmdBufState, computeShader) == 0x2338, "GfxCmdBufState::computeShader");
+
+static inline ID3D11DeviceContext *R_ComputeContext(const ComputeCmdBufState *computeState)
+{
+	return computeState->refGfxState ? computeState->refGfxState->prim.device : computeState->device;
+}
+
+// Store 1401AC0F0, Vulkan
+void *sub_1401AC0F0(const ComputeCmdBufState *computeState, unsigned int slot, ID3D11Buffer *buffer)
+{
+	D3D11_MAPPED_SUBRESOURCE mapped;
+	ID3D11DeviceContext *const context = R_ComputeContext(computeState);
+	VkSetConstantBuffers(context, GFXVK_CS, slot, 1u, &buffer);
+	VkMap(context, buffer, 0u, D3D11_MAP_WRITE_DISCARD, &mapped);
+	return mapped.pData;
+}
+
+// Store 1401AC1F0, Vulkan: the compute stage's unordered access slots from startSlot emptied (Direct3D has 8; a
+// count past them is cut there)
+void sub_1401AC1F0(const ComputeCmdBufState *computeState, unsigned int startSlot, unsigned int count)
+{
+	GfxVkCmdList *list = VkList(R_ComputeContext(computeState));
+	for (unsigned int i = 0; i < count && startSlot + i < GFXVK_UNORDERED_SLOTS; i++)
+		GfxVkCmd_SetUnorderedAccess(list, GFXVK_CS, startSlot + i, nullptr);
+}
+
+// Store 1401AC5E0, Vulkan
+void sub_1401AC5E0(ID3D11ShaderResourceView **view)
+{
+	if (*view)
+	{
+		VkRelease(*view);
+		*view = nullptr;
+	}
+}
+
+// Store 1401AC610, Vulkan
+void sub_1401AC610(ID3D11UnorderedAccessView **view)
+{
+	if (*view)
+	{
+		VkRelease(*view);
+		*view = nullptr;
+	}
+}
+
+// Store 1401AC640, Vulkan
+void sub_1401AC640(const ComputeCmdBufState *computeState, unsigned int x, unsigned int y, unsigned int z)
+{
+	GfxVkCmd_Dispatch(VkList(R_ComputeContext(computeState)), x, y, z);
+}
+
+// Store 1401AC6E0, Vulkan
+void sub_1401AC6E0(const ComputeCmdBufState *computeState, ID3D11Buffer *buffer)
+{
+	VkUnmap(R_ComputeContext(computeState), buffer, 0u);
+}
+
+// Store 1401ACD50, Vulkan
+void sub_1401ACD50(const ComputeCmdBufState *computeState, unsigned int startSlot, unsigned int count,
+	ID3D11UnorderedAccessView *const *views)
+{
+	GfxVkCmdList *list = VkList(R_ComputeContext(computeState));
+	for (unsigned int i = 0; i < count && startSlot + i < GFXVK_UNORDERED_SLOTS; i++)
+		GfxVkCmd_SetUnorderedAccess(list, GFXVK_CS, startSlot + i, views ? VkViewOf(views[i]) : nullptr);
+}
+
+// Store 1401ACD90, Vulkan
+void sub_1401ACD90(ComputeCmdBufState *computeState, const ComputeShader *shader)
+{
+	ID3D11DeviceContext *context;
+	if (computeState->refGfxState)
+	{
+		if (computeState->refGfxState->computeShader == shader)
+			return;
+		context = computeState->refGfxState->prim.device;
+		computeState->refGfxState->computeShader = shader;
+	}
+	else
+	{
+		if (computeState->computeShader == shader)
+			return;
+		computeState->computeShader = shader;
+		context = computeState->device;
+	}
+	GfxVkCmd_SetShader(VkList(context), GFXVK_CS, VkShaderOf(shader->prog.cs));
+}
+
+// Store 1401ACDD0, Vulkan
+void sub_1401ACDD0(const ComputeCmdBufState *computeState, unsigned int startSlot, unsigned int count,
+	ID3D11ShaderResourceView *const *views)
+{
+	VkSetShaderResources(R_ComputeContext(computeState), GFXVK_CS, startSlot, count, views);
+}
 
 // Store 1401ACAD0 (name unknown; its only caller is 14067BAD0): runs the frame's compute commands under the
 // immediate context lock. With asynchronous compute it waits (R_ProcessWorkerCmdsWithTimeout) for the deferred

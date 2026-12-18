@@ -6,7 +6,15 @@
 
 extern "C" void *memset(void *dst, int c, unsigned long long n);
 
-void sub_1401ABDC0(GfxCmdBufState *state);  // binds hull shader constant buffer 5 (middleware, near the APEX code)
+extern ID3D11Buffer *unk_1430D60B8;
+
+#include "vk_engine.h"
+
+// Store 1401ABDC0, Vulkan (src/gfx_d3d/r_state_utils.cpp)
+void sub_1401ABDC0(GfxCmdBufState *state)
+{
+	VkSetConstantBuffers(state->prim.device, GFXVK_HS, 5u, 1u, &unk_1430D60B8);
+}
 
 #include "vk_engine.h"
 

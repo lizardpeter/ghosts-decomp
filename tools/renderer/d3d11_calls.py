@@ -93,11 +93,34 @@ MAKES = {("device", "CreateDeferredContext"): "context", ("device", "GetImmediat
 
 # The renderer's code in the Store build (docs/vulkan.md). Outside it only typed objects are reported.
 # The renderer's own code: the asset loaders that create its resources (gfx_d3d's *_load_db.cpp and r_*.cpp
-# creation functions, from the first database/ object at 1403488B0 to 140370000) and the back end
-# (140600000-140690000). From the matched sources. Below 1403488B0 is client and online code
-# (client/splitscreen.cpp at 140345180): its scalar deleting destructor calls, slot 0 with one argument, are not COM.
-RENDERER_RANGES = {"iw6mp64_MSStore_ship": [(0x1403488B0, 0x140370000), (0x140600000, 0x140690000)],
+# creation functions, from the first database/ object at 1403488B0 to 140370000), the back end (140600000-1406A0000:
+# its last draw helpers and the frame capture run to 140696900), and the Store build's additions linked with the
+# middleware at 1401A9000-1401B8000 (the GameWorks glue, the compute command helpers 1401AC0F0-1401ACDD0, texture
+# memory accounting 1401AFEA0, the subdivision draws). From the matched sources. Below 1403488B0 is client and online
+# code (client/splitscreen.cpp at 140345180): its scalar deleting destructor calls, slot 0 with one argument, are not
+# COM.
+RENDERER_RANGES = {"iw6mp64_MSStore_ship": [(0x1401A9000, 0x1401B8000), (0x1403488B0, 0x140370000),
+                                            (0x140600000, 0x1406A0000)],
                    "iw6sp64_MSStore_ship": []}
+# Functions in those ranges whose COM-shaped calls are not Direct3D, each read: the GameWorks libraries' own objects
+# (APEX scenes and module at 1430D5630 / 1430D5C48, MultiRes 1430D5C58, PSM 1430D5C50 / 1430D7200 / 1430D7218,
+# HairWorks 1430D5C60) and a C++ object's scalar deleting destructor. Left out of the boundary.
+NOT_DIRECT3D = {"iw6mp64_MSStore_ship": {
+    0x1401AA5E0: "APEX scenes (1430D5C38 list)", 0x1401AA6E0: "APEX scenes (1430D5630)",
+    0x1401AA830: "APEX scenes (1430D5630)", 0x1401AA890: "APEX scenes (1430D5630)",
+    0x1401AA8F0: "APEX scenes and module (1430D5C28, 1430D5C48)", 0x1401AAC80: "APEX scenes (1430D5630)",
+    0x1401AAD10: "MultiRes (1430D5C58) Release", 0x1401AB770: "a scalar deleting destructor (slot 3, 1)",
+    0x1401ADB50: "PSM (1430D7200, 1430D7218)", 0x1401AE0D0: "PSM (1430D7218)",
+    0x1401AE150: "PSM (1430D5C50, 1430D7200, 1430D7218)", 0x1401AE680: "HairWorks (1430D5C60)",
+    0x1401AEF60: "HairWorks", 0x1401AF0A0: "HairWorks", 0x1401AF1E0: "HairWorks", 0x1401AF530: "HairWorks",
+    0x1401AF5D0: "HairWorks", 0x1401AF860: "HairWorks", 0x1401AF960: "HairWorks", 0x1401AFAC0: "HairWorks"}}
+# Direct3D code the Vulkan build never reaches, with why: kept in the boundary, counted apart by --progress.
+UNREACHABLE = {"iw6mp64_MSStore_ship": {
+    0x1401AAB70: "APEX start-up: the Vulkan build loads no GameWorks library (sub_1401AAEF0)",
+    0x1401AAD20: "MultiRes start-up: no GameWorks library loaded",
+    0x1401ACEB0: "HairWorks drawing: no GameWorks library loaded",
+    0x1401ADC50: "PSM drawing: no GameWorks library loaded",
+    0x140631850: "AMD CrossFire check (AGS): only the faithful R_CreateDevice calls it"}}
 # Where a backend state keeps the context it draws with (docs/vulkan.md).
 # DxGlobals `dx` (records/names.tsv) and the fields that hold the interfaces: d3d11device, immediateContext and
 # windows[0].swapChain (include/gfx_d3d/r_dx.h).
@@ -268,10 +291,18 @@ def progress(build):
         open(os.path.join(ROOT, "analysis", build, "functions.tsv")), delimiter="\t")}
     done = {r["va"] for r in csv.DictReader(open(os.path.join(ROOT, "records", "functions.tsv")), delimiter="\t")
             if r["build"] == build and r["status"] in ("matches", "integrated")}
+    unreachable = {"%09X" % va: why for va, why in UNREACHABLE.get(build, {}).items()}
     total = sum(size[r["function"]] for r in rows)
     rebuilt = [r for r in rows if r["function"] in done]
     calls = sum(int(r["calls"]) for r in rows)
     print("%s: %d functions on the Direct3D boundary, %d bytes of code, %d calls" % (build, len(rows), total, calls))
+    gone = [r for r in rows if r["function"] in unreachable and r["function"] not in done]
+    if gone:
+        print("not rebuilt, never reached by the Vulkan build: %d functions, %d bytes (%s)" % (
+            len(gone), sum(size[r["function"]] for r in gone), ", ".join(r["function"] for r in gone)))
+    left = [r for r in rows if r["function"] not in done and r["function"] not in unreachable]
+    if left:
+        print("left to rebuild: " + " ".join(r["function"] for r in left))
     print("rebuilt and verified: %d functions (%.1f%%), %d bytes (%.1f%%), %d calls (%.1f%%)" % (
         len(rebuilt), 100.0 * len(rebuilt) / len(rows), sum(size[r["function"]] for r in rebuilt),
         100.0 * sum(size[r["function"]] for r in rebuilt) / total, sum(int(r["calls"]) for r in rebuilt),
@@ -412,6 +443,8 @@ def main():
                     "object"])
         for va in sorted(functions):
             fn = functions[va]
+            if va in NOT_DIRECT3D.get(build, {}):
+                continue
             for pos, iface, slot, method, argc, how, fits, obj in fn.calls:
                 w.writerow(["%09X" % va, fn.name, pos, iface, slot, method, argc, how, fits, obj])
                 per_fn.setdefault(va, []).append((iface, method))

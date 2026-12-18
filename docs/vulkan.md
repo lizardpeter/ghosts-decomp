@@ -24,15 +24,17 @@ context is `GfxCmdBufState.prim.device`, at offset 0.
 
 `tools/renderer/d3d11_calls.py` finds every Direct3D and DXGI call in the Store build and the function it is in
 (`analysis/iw6mp64_MSStore_ship/renderer/`, generated; the tool's header says how objects are typed). The renderer
-is in two address ranges, `1403488B0`-`140370000` and `140600000`-`140690000`. Below `1403488B0` is client
-and online code, whose virtual calls (scalar deleting destructors at slot 0) only look like `IUnknown` ones.
+is in three address ranges, `1401A9000`-`1401B8000` (the Store build's additions linked with the middleware),
+`1403488B0`-`140370000` and `140600000`-`1406A0000`. Below `1403488B0` is client and online code, whose virtual calls
+(scalar deleting destructors at slot 0) only look like `IUnknown` ones; in the first range, the GameWorks libraries'
+own objects are left out by name (see "The boundary grew" below).
 
 | | |
 | --- | ---: |
-| Functions that call Direct3D or DXGI | 206 |
-| Their code | 86,578 bytes |
-| Calls | 563: 255 on a device context, 79 on the device, 3 on the swap chain, 226 on other objects (mostly `Release`) |
-| Rebuilt and verified so far (`--progress`) | 206 functions (100%), 86,578 bytes (100%), 563 calls (100%) |
+| Functions that call Direct3D or DXGI | 233 (4 of them never reached by the Vulkan build) |
+| Their code | 100,216 bytes |
+| Calls | 685: 312 on a device context, 79 on the device, 3 on the swap chain, 291 on other objects (mostly `Release`) |
+| Rebuilt and verified so far (`--progress`) | 217 functions (93.1%), 87,410 bytes (87.2%), 600 calls (87.6%) |
 
 Much more of the boundary is already rebuilt than in BO3 (11.6% there), because the frame, present and state work
 (docs/frame.md, docs/renderer.md) went through these functions first.
@@ -255,12 +257,17 @@ Known gaps, each to close before switch-over:
   uses (below). The game's own compute shaders haven't been converted or run yet: they are in those zones, which this
   session couldn't reach (`tools/shaders/extract.py`, then the same comparison as the other stages). Typed UAVs and
   append / consume counters are refused by name if a shader uses them.
-- **The engine's compute and subdivision code isn't all on the boundary yet.** The boundary map only types calls
-  outside `dx` in the renderer's address ranges, and two more areas hold device-layer code: 1401A9000-1401B8000 (the
-  compute command helpers 1401AC0F0-1401ACDD0, subdivision draws 1401ABDC0, 1401B32B0, 1401B6170-1401B7020, and the
-  GameWorks glue, unreachable without the libraries) and 140690000-1406A0000 (draw helpers 140690180-140692CA0).
-  Until they have Vulkan versions, reaching them stops the game with the stray-call error; `r_useComputeSkinning 0`
-  and `r_subdiv 0` keep the first area out of the frame.
+- **The boundary grew.** The map first covered only the renderer's main address ranges; reading what lies outside
+  them found more device-layer code reached in ordinary frames: the compute command helpers (1401AC0F0-1401ACDD0),
+  the texture memory accounting every image creation and release goes through (1401AFEA0), hull shader constant
+  buffer 5 in R_InitCmdBufState (1401ABDC0), the subdivision draws (1401B32B0, 1401B6170-1401B7020) and more back end
+  draw helpers (140690180-140692CA0, the frame capture's 140696900). `tools/renderer/d3d11_calls.py` now includes
+  1401A9000-1401B8000 and runs the back end to 1406A0000, leaves out the functions there whose calls are the
+  GameWorks libraries' own objects (`NOT_DIRECT3D`, each read), and counts apart the Direct3D code the Vulkan build
+  never reaches (`UNREACHABLE`: the GameWorks start-ups and HairWorks / PSM drawing, the CrossFire check). The
+  compute helpers, 1401ABDC0 and 1401AFEA0 are rebuilt, verified and have Vulkan versions; the rest are
+  `--progress`'s "left to rebuild". Reaching one of them in the Vulkan build stops the game with the stray-call
+  error naming it.
 - Occlusion queries always report "visible" (the engine draws what it would otherwise have culled); no MSAA; no
   geometry shaders (the game has none); instance step rates above 1 are ignored (the game's input layouts use
   none); the GameWorks effects are off. None of it has run on Windows or a real GPU yet: the emulator tests check the engine side and lavapipe the

@@ -7,7 +7,18 @@
 
 extern "C" void *memset(void *dst, int c, unsigned long long n);
 
-void sub_1401ABDC0(GfxCmdBufState *state);  // binds hull shader constant buffer 5 (middleware, near the APEX code)
+#include "gfx_d3d/com_call.h"
+
+// Hull shader constant buffer 5's buffer (name unknown), among the GameWorks globals (1430D5C28-1430D60B0): null
+// unless that middleware made one
+extern ID3D11Buffer *unk_1430D60B8;
+
+// Store 1401ABDC0 (name unknown; with the GameWorks code at 1401AAxxx): HSSetConstantBuffers(5, 1, &unk_1430D60B8) on
+// the state's context
+void sub_1401ABDC0(GfxCmdBufState *state)
+{
+	ComCall<void>(state->prim.device, CTX_HSSetConstantBuffers, 5u, 1u, &unk_1430D60B8);
+}
 
 // Store 140664940 (xb3 PDB gfx_d3d/r_state_utils.cpp): clears the cache for prim.device, then puts the context in a
 // known state to match it: default rasterizer/blend/depth states, triangle lists, no shaders, every sampler slot

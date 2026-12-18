@@ -1,14 +1,34 @@
 function	name	calls	typed_calls	interfaces	methods
 140186520	FUN_140186520	4	4	context,device	context.CopyResource:1 context.Map:1 context.Unmap:1 device.CreateTexture2D:1
 1401A99E0	FUN_1401a99e0	2	2	context	context.Map:1 context.Unmap:1
-1401AAB70	FUN_1401aab70	1	1	device	device.CreateSamplerState:1
-1401AAD20	FUN_1401aad20	1	1	swapchain	swapchain.GetDesc:1
-1401AC380	FUN_1401ac380	1	1	device	device.CreateUnorderedAccessView:1
-1401AC3F0	FUN_1401ac3f0	1	1	device	device.CreateShaderResourceView:1
-1401AC4D0	FUN_1401ac4d0	1	1	device	device.CreateUnorderedAccessView:1
-1401AC540	FUN_1401ac540	1	1	device	device.CreateShaderResourceView:1
-1401ACAD0	FUN_1401acad0	2	2	context	context.ExecuteCommandList:1 context.Flush:1
+1401AAB70	FUN_1401aab70	2	1	device,unknown	device.CreateSamplerState:1 unknown.slot26:1
+1401AAD20	FUN_1401aad20	5	1	swapchain,unknown	swapchain.GetDesc:1 unknown.AddRef:1 unknown.QueryInterface:1 unknown.Release:1 unknown.slot4:1
+1401ABDC0	FUN_1401abdc0	1	1	context	context.HSSetConstantBuffers:1
+1401AC0F0	FUN_1401ac0f0	4	4	context	context.CSSetConstantBuffers:2 context.Map:2
+1401AC1F0	FUN_1401ac1f0	2	0	unknown	unknown.slot68:2
+1401AC380	FUN_1401ac380	2	1	device,unknown	device.CreateUnorderedAccessView:1 unknown.slot10:1
+1401AC3F0	FUN_1401ac3f0	2	1	device,unknown	device.CreateShaderResourceView:1 unknown.slot10:1
+1401AC4D0	FUN_1401ac4d0	2	1	device,unknown	device.CreateUnorderedAccessView:1 unknown.slot10:1
+1401AC540	FUN_1401ac540	2	1	device,unknown	device.CreateShaderResourceView:1 unknown.slot10:1
+1401AC5E0	FUN_1401ac5e0	1	0	unknown	unknown.Release:1
+1401AC610	FUN_1401ac610	1	0	unknown	unknown.Release:1
+1401AC640	FUN_1401ac640	2	0	unknown	unknown.slot41:2
+1401AC6E0	FUN_1401ac6e0	2	1	context,unknown	context.Unmap:1 unknown.slot15:1
+1401ACAD0	FUN_1401acad0	4	3	context,unknown	context.ExecuteCommandList:1 context.FinishCommandList:1 context.Flush:1 unknown.Release:1
+1401ACD50	FUN_1401acd50	2	0	unknown	unknown.slot68:2
+1401ACD90	FUN_1401acd90	1	1	context	context.CSSetShader:1
+1401ACDD0	FUN_1401acdd0	2	0	unknown	unknown.slot67:2
+1401ACEB0	FUN_1401aceb0	31	23	context,unknown	context.Draw:2 context.IASetIndexBuffer:1 context.Map:4 context.PSGetSamplers:1 context.PSSetConstantBuffers:1 context.PSSetSamplers:2 context.RSGetScissorRects:1 context.RSGetViewports:1 context.RSSetScissorRects:5 context.Unmap:4 context.VSSetConstantBuffers:1 unknown.Release:1 unknown.slot5:1 unknown.slot6:1 unknown.slot7:2 unknown.slot8:3
+1401ADC50	FUN_1401adc50	29	18	context,unknown	context.DSGetShader:1 context.DSSetShader:1 context.HSGetShader:1 context.HSSetShader:1 context.IASetIndexBuffer:1 context.Map:1 context.OMGetRenderTargets:1 context.OMSetRenderTargets:1 context.PSGetShader:1 context.PSSetConstantBuffers:1 context.PSSetShader:1 context.RSGetViewports:1 context.RSSetViewports:2 context.Unmap:1 context.VSGetShader:1 context.VSSetConstantBuffers:1 context.VSSetShader:1 unknown.AddRef:1 unknown.Release:6 unknown.slot4:3 unknown.slot7:1
+1401AFEA0	FUN_1401afea0	4	0	unknown	unknown.slot10:3 unknown.slot7:1
 1401B0F00	FUN_1401b0f00	2	2	context	context.Map:1 context.Unmap:1
+1401B32B0	FUN_1401b32b0	3	3	context	context.Map:1 context.PSSetConstantBuffers:1 context.Unmap:1
+1401B6170	FUN_1401b6170	1	1	context	context.IASetVertexBuffers:1
+1401B6260	FUN_1401b6260	3	3	context	context.HSSetConstantBuffers:1 context.Map:1 context.Unmap:1
+1401B6B40	FUN_1401b6b40	3	0	unknown	unknown.slot19:1 unknown.slot25:1 unknown.slot59:1
+1401B6D80	FUN_1401b6d80	1	0	unknown	unknown.slot19:1
+1401B6FB0	FUN_1401b6fb0	2	0	unknown	unknown.slot19:1 unknown.slot59:1
+1401B7020	FUN_1401b7020	1	0	unknown	unknown.slot19:1
 140514C10	FUN_140514c10	4	4	context,device	context.CopyResource:1 context.Map:1 context.Unmap:1 device.CreateTexture2D:1
 140514F40	FUN_140514f40	4	4	context,device	context.CopyResource:1 context.Map:1 context.Unmap:1 device.CreateTexture2D:1
 1406006B0	FUN_1406006b0	1	0	unknown	unknown.Release:1
@@ -203,5 +223,12 @@ function	name	calls	typed_calls	interfaces	methods
 14068E830	FUN_14068e830	2	0	unknown	unknown.AddRef:1 unknown.QueryInterface:1
 14068FA60	FUN_14068fa60	1	0	unknown	unknown.slot19:1
 14068FEA0	FUN_14068fea0	2	2	context	context.Map:1 context.Unmap:1
-140693CB0	FUN_140693cb0	4	4	context,device	context.End:1 context.GetData:2 device.CreateQuery:1
-1406967E0	FUN_1406967e0	4	4	context,device	context.CopyResource:1 context.Map:1 context.Unmap:1 device.CreateTexture2D:1
+140690180	FUN_140690180	1	0	unknown	unknown.slot19:1
+1406911B0	FUN_1406911b0	2	0	unknown	unknown.slot19:2
+1406913F0	FUN_1406913f0	2	0	unknown	unknown.slot18:1 unknown.slot19:1
+140691A00	FUN_140691a00	1	0	unknown	unknown.slot19:1
+140692450	FUN_140692450	3	0	unknown	unknown.slot19:2 unknown.slot25:1
+140692CA0	FUN_140692ca0	1	1	context	context.VSSetShaderResources:1
+140693CB0	FUN_140693cb0	5	4	context,device,unknown	context.End:1 context.GetData:2 device.CreateQuery:1 unknown.Release:1
+1406967E0	FUN_1406967e0	7	4	context,device,unknown	context.CopyResource:1 context.Map:1 context.Unmap:1 device.CreateTexture2D:1 unknown.Release:1 unknown.slot10:1 unknown.slot7:1
+140696900	FUN_140696900	1	0	unknown	unknown.Release:1

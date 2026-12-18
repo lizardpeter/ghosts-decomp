@@ -79,6 +79,7 @@ enum D3D11ContextSlot : unsigned int
 	CTX_OMSetRenderTargets = 33,
 	CTX_OMSetBlendState = 35,
 	CTX_OMSetDepthStencilState = 36,
+	CTX_Dispatch = 41,
 	CTX_RSSetState = 43,
 	CTX_RSSetViewports = 44,
 	CTX_RSSetScissorRects = 45,
@@ -97,6 +98,10 @@ enum D3D11ContextSlot : unsigned int
 	CTX_DSSetShader = 64,
 	CTX_DSSetSamplers = 65,
 	CTX_DSSetConstantBuffers = 66,
+	CTX_CSSetShaderResources = 67,
+	CTX_CSSetUnorderedAccessViews = 68,
+	CTX_CSSetShader = 69,
+	CTX_CSSetConstantBuffers = 71,
 	CTX_OMGetRenderTargets = 89,
 	CTX_ClearState = 110,
 	CTX_Flush = 111,
@@ -109,10 +114,12 @@ enum D3D11ContextSlot : unsigned int
 enum D3D11ChildSlot : unsigned int
 {
 	VIEW_GetResource = 7,
+	RES_GetType = 7,
 	ASYNC_GetDataSize = 7,
 	RTV_GetDesc = 8,
 	SRV_GetDesc = 8,
 	BUF_GetDesc = 10,
+	TEX1D_GetDesc = 10,
 	TEX2D_GetDesc = 10,
 	TEX3D_GetDesc = 10,
 };

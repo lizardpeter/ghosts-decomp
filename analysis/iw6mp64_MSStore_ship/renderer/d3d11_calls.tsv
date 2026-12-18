@@ -5,16 +5,123 @@ function	name	offset	interface	slot	method	argc	typed_by	arity_fits	object
 140186520	FUN_140186520	2510	context	47	CopyResource	2	global	yes	
 1401A99E0	FUN_1401a99e0	833	context	14	Map	5	global	yes	
 1401A99E0	FUN_1401a99e0	2793	context	15	Unmap	2	global	yes	
+1401AAB70	FUN_1401aab70	288	unknown	26	slot26	2			DAT_1430d5c48
 1401AAB70	FUN_1401aab70	649	device	23	CreateSamplerState	2	global		
+1401AAD20	FUN_1401aad20	171	unknown	2	Release				DAT_1430d5c58
+1401AAD20	FUN_1401aad20	213	unknown	0	QueryInterface	1			DAT_1430d5c58
 1401AAD20	FUN_1401aad20	273	swapchain	12	GetDesc	1	global		
+1401AAD20	FUN_1401aad20	437	unknown	1	AddRef	2			DAT_1430d5c58
+1401AAD20	FUN_1401aad20	543	unknown	4	slot4	2			DAT_1430d5c58
+1401ABDC0	FUN_1401abdc0	229	context	62	HSSetConstantBuffers	3	slots	yes	
+1401AC0F0	FUN_1401ac0f0	396	context	71	CSSetConstantBuffers	3	slots	yes	
+1401AC0F0	FUN_1401ac0f0	461	context	14	Map	5	slots	yes	
+1401AC0F0	FUN_1401ac0f0	592	context	71	CSSetConstantBuffers	3	slots	yes	
+1401AC0F0	FUN_1401ac0f0	656	context	14	Map	5	slots	yes	
+1401AC1F0	FUN_1401ac1f0	120	unknown	68	slot68				
+1401AC1F0	FUN_1401ac1f0	190	unknown	68	slot68				
+1401AC380	FUN_1401ac380	209	unknown	10	slot10	1			
 1401AC380	FUN_1401ac380	343	device	8	CreateUnorderedAccessView	3	global		
+1401AC3F0	FUN_1401ac3f0	209	unknown	10	slot10	1			
 1401AC3F0	FUN_1401ac3f0	345	device	7	CreateShaderResourceView	3	global		
+1401AC4D0	FUN_1401ac4d0	218	unknown	10	slot10				
 1401AC4D0	FUN_1401ac4d0	335	device	8	CreateUnorderedAccessView	3	global		
+1401AC540	FUN_1401ac540	218	unknown	10	slot10				
 1401AC540	FUN_1401ac540	335	device	7	CreateShaderResourceView	3	global		
+1401AC5E0	FUN_1401ac5e0	112	unknown	2	Release				
+1401AC610	FUN_1401ac610	112	unknown	2	Release				
+1401AC640	FUN_1401ac640	286	unknown	41	slot41				
+1401AC640	FUN_1401ac640	522	unknown	41	slot41				
+1401AC6E0	FUN_1401ac6e0	305	unknown	15	slot15				
+1401AC6E0	FUN_1401ac6e0	540	context	15	Unmap	2	slots	yes	
+1401ACAD0	FUN_1401acad0	1295	context	114	FinishCommandList	2	slots	yes	
 1401ACAD0	FUN_1401acad0	1420	context	58	ExecuteCommandList	2	global	yes	
 1401ACAD0	FUN_1401acad0	1544	context	111	Flush		global		
+1401ACAD0	FUN_1401acad0	1595	unknown	2	Release				
+1401ACD50	FUN_1401acd50	120	unknown	68	slot68				
+1401ACD50	FUN_1401acd50	190	unknown	68	slot68				
+1401ACD90	FUN_1401acd90	615	context	69	CSSetShader	3	slots	yes	
+1401ACDD0	FUN_1401acdd0	286	unknown	67	slot67				
+1401ACDD0	FUN_1401acdd0	522	unknown	67	slot67				
+1401ACEB0	FUN_1401aceb0	3024	context	19	IASetIndexBuffer	3	slots	yes	
+1401ACEB0	FUN_1401aceb0	3164	context	7	VSSetConstantBuffers	3	slots	yes	
+1401ACEB0	FUN_1401aceb0	3254	context	16	PSSetConstantBuffers	3	slots	yes	
+1401ACEB0	FUN_1401aceb0	3379	context	75	PSGetSamplers	3	slots	yes	
+1401ACEB0	FUN_1401aceb0	3464	context	10	PSSetSamplers	3	slots	yes	
+1401ACEB0	FUN_1401aceb0	3579	context	96	RSGetScissorRects	2	slots	yes	
+1401ACEB0	FUN_1401aceb0	6096	context	14	Map	5	slots	yes	
+1401ACEB0	FUN_1401aceb0	6456	context	15	Unmap	2	slots	yes	
+1401ACEB0	FUN_1401aceb0	6543	context	13	Draw	2	slots	yes	
+1401ACEB0	FUN_1401aceb0	6677	unknown	6	slot6	1			DAT_1430d5c58
+1401ACEB0	FUN_1401aceb0	6744	unknown	5	slot5				DAT_1430d5c58
+1401ACEB0	FUN_1401aceb0	6790	context	95	RSGetViewports	2	slots	yes	
+1401ACEB0	FUN_1401aceb0	7390	context	14	Map	5	slots	yes	
+1401ACEB0	FUN_1401aceb0	8746	context	15	Unmap	2	slots	yes	
+1401ACEB0	FUN_1401aceb0	9826	context	45	RSSetScissorRects	2	slots	yes	
+1401ACEB0	FUN_1401aceb0	10272	unknown	8	slot8	4			DAT_1430d5c58
+1401ACEB0	FUN_1401aceb0	10470	context	45	RSSetScissorRects	2	slots	yes	
+1401ACEB0	FUN_1401aceb0	10596	context	14	Map	5	slots	yes	
+1401ACEB0	FUN_1401aceb0	12121	context	15	Unmap	2	slots	yes	
+1401ACEB0	FUN_1401aceb0	12570	unknown	8	slot8	4			DAT_1430d5c58
+1401ACEB0	FUN_1401aceb0	12717	context	45	RSSetScissorRects	2	slots	yes	
+1401ACEB0	FUN_1401aceb0	13024	unknown	7	slot7	2			DAT_1430d5c58
+1401ACEB0	FUN_1401aceb0	13133	context	14	Map	5	slots	yes	
+1401ACEB0	FUN_1401aceb0	14702	context	15	Unmap	2	slots	yes	
+1401ACEB0	FUN_1401aceb0	14793	context	13	Draw	2	slots	yes	
+1401ACEB0	FUN_1401aceb0	15104	context	45	RSSetScissorRects	2	slots	yes	
+1401ACEB0	FUN_1401aceb0	15615	unknown	8	slot8	4			DAT_1430d5c58
+1401ACEB0	FUN_1401aceb0	15715	context	45	RSSetScissorRects	2	slots	yes	
+1401ACEB0	FUN_1401aceb0	15986	unknown	7	slot7	2			DAT_1430d5c58
+1401ACEB0	FUN_1401aceb0	16076	context	10	PSSetSamplers	3	slots	yes	
+1401ACEB0	FUN_1401aceb0	16162	unknown	2	Release				
+1401ADC50	FUN_1401adc50	1322	unknown	4	slot4	1			DAT_1430d7200
+1401ADC50	FUN_1401adc50	1814	context	19	IASetIndexBuffer	2	slots	no	
+1401ADC50	FUN_1401adc50	1944	context	7	VSSetConstantBuffers	3	slots	yes	
+1401ADC50	FUN_1401adc50	2032	context	16	PSSetConstantBuffers	3	slots	yes	
+1401ADC50	FUN_1401adc50	2199	context	89	OMGetRenderTargets	3	slots	yes	
+1401ADC50	FUN_1401adc50	2290	context	98	HSGetShader	3	slots	yes	
+1401ADC50	FUN_1401adc50	2373	context	102	DSGetShader	3	slots	yes	
+1401ADC50	FUN_1401adc50	2456	context	76	VSGetShader	3	slots	yes	
+1401ADC50	FUN_1401adc50	2539	context	74	PSGetShader	3	slots	yes	
+1401ADC50	FUN_1401adc50	2644	context	95	RSGetViewports	2	slots	yes	
+1401ADC50	FUN_1401adc50	2934	unknown	4	slot4	3			DAT_1430d5c50
+1401ADC50	FUN_1401adc50	3042	unknown	1	AddRef	1			DAT_1430d7200
+1401ADC50	FUN_1401adc50	3250	context	44	RSSetViewports	2	slots	yes	
+1401ADC50	FUN_1401adc50	3331	context	14	Map	5	slots	yes	
+1401ADC50	FUN_1401adc50	3531	context	15	Unmap	2	slots	yes	
+1401ADC50	FUN_1401adc50	3614	unknown	7	slot7	3			DAT_1430d5c50
+1401ADC50	FUN_1401adc50	3697	unknown	4	slot4	3			DAT_1430d5c50
+1401ADC50	FUN_1401adc50	3801	context	33	OMSetRenderTargets	3	slots	yes	
+1401ADC50	FUN_1401adc50	3974	unknown	2	Release				
+1401ADC50	FUN_1401adc50	4141	unknown	2	Release				
+1401ADC50	FUN_1401adc50	4183	context	60	HSSetShader	3	slots	yes	
+1401ADC50	FUN_1401adc50	4305	unknown	2	Release				
+1401ADC50	FUN_1401adc50	4347	context	64	DSSetShader	3	slots	yes	
+1401ADC50	FUN_1401adc50	4469	unknown	2	Release				
+1401ADC50	FUN_1401adc50	4511	context	11	VSSetShader	3	slots	yes	
+1401ADC50	FUN_1401adc50	4632	unknown	2	Release				
+1401ADC50	FUN_1401adc50	4674	context	9	PSSetShader	3	slots	yes	
+1401ADC50	FUN_1401adc50	4795	unknown	2	Release				
+1401ADC50	FUN_1401adc50	4837	context	44	RSSetViewports	2	slots	yes	
+1401AFEA0	FUN_1401afea0	524	unknown	7	slot7	1			
+1401AFEA0	FUN_1401afea0	610	unknown	10	slot10	1			
+1401AFEA0	FUN_1401afea0	819	unknown	10	slot10	1			
+1401AFEA0	FUN_1401afea0	1035	unknown	10	slot10	1			
 1401B0F00	FUN_1401b0f00	486	context	14	Map	5	global	yes	
 1401B0F00	FUN_1401b0f00	8258	context	15	Unmap	2	global	yes	
+1401B32B0	FUN_1401b32b0	220	context	14	Map	5	slots	yes	
+1401B32B0	FUN_1401b32b0	1221	context	15	Unmap	2	slots	yes	
+1401B32B0	FUN_1401b32b0	1306	context	16	PSSetConstantBuffers	3	slots	yes	
+1401B6170	FUN_1401b6170	1121	context	18	IASetVertexBuffers	5	slots	yes	
+1401B6260	FUN_1401b6260	875	context	62	HSSetConstantBuffers	3	slots	yes	
+1401B6260	FUN_1401b6260	936	context	14	Map	5	slots	yes	
+1401B6260	FUN_1401b6260	1237	context	15	Unmap	2	slots	yes	
+1401B6B40	FUN_1401b6b40	1198	unknown	59	slot59	3			
+1401B6B40	FUN_1401b6b40	1393	unknown	19	slot19	2			
+1401B6B40	FUN_1401b6b40	2324	unknown	25	slot25	3			
+1401B6D80	FUN_1401b6d80	651	unknown	19	slot19	2			
+1401B6FB0	FUN_1401b6fb0	221	unknown	59	slot59	3			
+1401B6FB0	FUN_1401b6fb0	410	unknown	19	slot19	2			
+1401B7020	FUN_1401b7020	505	unknown	19	slot19	2			
 140514C10	FUN_140514c10	842	device	5	CreateTexture2D	3	global		
 140514C10	FUN_140514c10	924	context	14	Map	5	global	yes	
 140514C10	FUN_140514c10	3224	context	15	Unmap	2	global	yes	
@@ -554,11 +661,26 @@ function	name	offset	interface	slot	method	argc	typed_by	arity_fits	object
 14068FA60	FUN_14068fa60	555	unknown	19	slot19	2			
 14068FEA0	FUN_14068fea0	1878	context	14	Map	5	slots	yes	
 14068FEA0	FUN_14068fea0	3815	context	15	Unmap	2	slots	yes	
+140690180	FUN_140690180	2102	unknown	19	slot19	2			
+1406911B0	FUN_1406911b0	1157	unknown	19	slot19	2			
+1406911B0	FUN_1406911b0	1394	unknown	19	slot19	2			
+1406913F0	FUN_1406913f0	1059	unknown	19	slot19	2			
+1406913F0	FUN_1406913f0	2206	unknown	18	slot18	5			
+140691A00	FUN_140691a00	1158	unknown	19	slot19	2			
+140692450	FUN_140692450	3002	unknown	19	slot19	2			
+140692450	FUN_140692450	7999	unknown	25	slot25	3			
+140692450	FUN_140692450	9039	unknown	19	slot19	2			
+140692CA0	FUN_140692ca0	8459	context	25	VSSetShaderResources	3	slots	yes	
 140693CB0	FUN_140693cb0	1932	device	24	CreateQuery	2	global		
 140693CB0	FUN_140693cb0	2019	context	28	End	1	global	yes	
 140693CB0	FUN_140693cb0	2100	context	29	GetData	4	global	yes	
 140693CB0	FUN_140693cb0	2622	context	29	GetData	4	global	yes	
+140693CB0	FUN_140693cb0	2721	unknown	2	Release				
+1406967E0	FUN_1406967e0	297	unknown	7	slot7	1			
+1406967E0	FUN_1406967e0	381	unknown	10	slot10	1			
 1406967E0	FUN_1406967e0	489	device	5	CreateTexture2D	3	global		
 1406967E0	FUN_1406967e0	574	context	47	CopyResource	2	arg<-140675C50	yes	
+1406967E0	FUN_1406967e0	646	unknown	2	Release				
 1406967E0	FUN_1406967e0	723	context	14	Map	5	arg<-140675C50	yes	
 1406967E0	FUN_1406967e0	903	context	15	Unmap	2	arg<-140675C50	yes	
+140696900	FUN_140696900	48	unknown	2	Release				DAT_14bad7080

@@ -307,6 +307,49 @@ ID3D11DepthStencilView *Image_GetDepthStencilRenderTarget(unsigned int imageProg
 	return surface;
 }
 
+// Store 1401AFD20 (name unknown): the bytes a texture of this format and size takes, every mip and array slice
+unsigned long long sub_1401AFD20(DXGI_FORMAT format, unsigned int width, unsigned int height, unsigned int depth,
+	unsigned int mipLevels, unsigned int arraySize);
+
+// D3D11_RESOURCE_DIMENSION
+enum
+{
+	D3D11_RESOURCE_DIMENSION_TEXTURE1D = 2,
+	D3D11_RESOURCE_DIMENSION_TEXTURE2D = 3,
+	D3D11_RESOURCE_DIMENSION_TEXTURE3D = 4,
+};
+
+// Store 1401AFEA0 (name unknown; with the GameWorks code, but called for every image: sub_1401B0040 adds what it
+// returns to the tracked texture memory at 14A385390, sub_1401B0060 takes it off): the size of the image's texture in
+// bytes, from its type (ID3D11Resource::GetType) and description; 0 without a texture or for a buffer
+unsigned long long sub_1401AFEA0(const GfxImage *image)
+{
+	int dimension;
+	ID3D11Resource *resource = image->texture.basemap.resource;
+	if (!resource)
+		return 0;
+	ComCall<void>(resource, RES_GetType, &dimension);
+	if (dimension == D3D11_RESOURCE_DIMENSION_TEXTURE1D)
+	{
+		D3D11_TEXTURE1D_DESC desc;
+		ComCall<void>(image->texture.basemap.linemap, TEX1D_GetDesc, &desc);
+		return sub_1401AFD20(desc.Format, desc.Width, 1u, 1u, desc.MipLevels, desc.ArraySize);
+	}
+	if (dimension == D3D11_RESOURCE_DIMENSION_TEXTURE2D)
+	{
+		D3D11_TEXTURE2D_DESC desc;
+		ComCall<void>(image->texture.basemap.map, TEX2D_GetDesc, &desc);
+		return sub_1401AFD20(desc.Format, desc.Width, desc.Height, 1u, desc.MipLevels, desc.ArraySize);
+	}
+	if (dimension == D3D11_RESOURCE_DIMENSION_TEXTURE3D)
+	{
+		D3D11_TEXTURE3D_DESC desc;
+		ComCall<void>(image->texture.basemap.volmap, TEX3D_GetDesc, &desc);
+		return sub_1401AFD20(desc.Format, desc.Width, desc.Height, desc.Depth, desc.MipLevels, 1u);
+	}
+	return 0;
+}
+
 void sub_1401B0060(GfxImage *image);  // takes the image's texture size off the tracked texture memory (14A385390)
 void sub_1401AC0E0(ID3D11ShaderResourceView **view);  // *view = NULL
 

@@ -5,7 +5,9 @@
 // retail build doesn't use).
 
 // ==== BEGIN images ====
+#include "database/db_misc_assets.h"
 #include "gfx_d3d/com_call.h"
+#include "gfx_d3d/r_buffers.h"
 #include "gfx_d3d/r_dx.h"
 #include "gfx_d3d/r_image.h"
 #include "gfx_d3d/r_rendercmds.h"
@@ -115,6 +117,109 @@ extern const dvar_t *r_flushAfterExecute;  // gfx_d3d/r_dvars.cpp: "Whether to F
 int sub_1401AC230();  // the asynchronous compute commands have finished: !backEndData[0x150C6B] (name unknown)
 // Store 1401AC700 (name unknown): runs each stage's commands, from its head on
 void sub_1401AC700(ComputeCmdBufState *computeState, GfxComputeCmdList *list, const unsigned int *heads);
+
+// ---- the compute command helpers ----
+// Each takes the ComputeCmdBufState its commands run with: the draw state's context when refGfxState is set (the
+// frame's compute commands on gfxCmdBufState, sub_1401ACAD0), else its own (a worker's deferred context).
+static_assert(__builtin_offsetof(GfxCmdBufState, computeShader) == 0x2338, "GfxCmdBufState::computeShader");
+
+static inline ID3D11DeviceContext *R_ComputeContext(const ComputeCmdBufState *computeState)
+{
+	return computeState->refGfxState ? computeState->refGfxState->prim.device : computeState->device;
+}
+
+// What CSSetUnorderedAccessViews unbinds with (zeroed; name unknown)
+extern ID3D11UnorderedAccessView *const unk_1430D6170[8];
+
+// Store 1401AC0F0 (name unknown): binds a constant buffer to the compute shader's slot and maps it with
+// WRITE_DISCARD; returns where to write it
+void *sub_1401AC0F0(const ComputeCmdBufState *computeState, unsigned int slot, ID3D11Buffer *buffer)
+{
+	D3D11_MAPPED_SUBRESOURCE mapped;
+	ID3D11DeviceContext *const context = R_ComputeContext(computeState);
+	ComCall<void>(context, CTX_CSSetConstantBuffers, slot, 1u, &buffer);
+	ComCall<long>(context, CTX_Map, buffer, 0u, D3D11_MAP_WRITE_DISCARD, 0u, &mapped);
+	return mapped.pData;
+}
+
+// Store 1401AC1F0 (name unknown): unbinds count unordered access views from startSlot
+void sub_1401AC1F0(const ComputeCmdBufState *computeState, unsigned int startSlot, unsigned int count)
+{
+	ComCall<void>(R_ComputeContext(computeState), CTX_CSSetUnorderedAccessViews, startSlot, count, unk_1430D6170,
+	              (const unsigned int *)nullptr);
+}
+
+// Store 1401AC5E0 (name unknown): releases a view and clears the pointer. The third of three such functions
+// (1401AC5B0 drops a buffer); the Xbox One server MAP has R_DestroyComputeBuffer and R_DestroyComputeBufferView next to
+// each other (140014710, 140014740), which these two may be. Its callers' views are shader resource views.
+void sub_1401AC5E0(ID3D11ShaderResourceView **view)
+{
+	if (*view)
+	{
+		ComCall<unsigned long>(*view, UNK_Release);
+		*view = nullptr;
+	}
+}
+
+// Store 1401AC610 (name unknown): the same code, for the unordered access views of the same callers (the compiler
+// kept a copy per pointer type)
+void sub_1401AC610(ID3D11UnorderedAccessView **view)
+{
+	if (*view)
+	{
+		ComCall<unsigned long>(*view, UNK_Release);
+		*view = nullptr;
+	}
+}
+
+// Store 1401AC640 (name unknown): Dispatch
+void sub_1401AC640(const ComputeCmdBufState *computeState, unsigned int x, unsigned int y, unsigned int z)
+{
+	ComCall<void>(R_ComputeContext(computeState), CTX_Dispatch, x, y, z);
+}
+
+// Store 1401AC6E0 (name unknown): unmaps what sub_1401AC0F0 mapped
+void sub_1401AC6E0(const ComputeCmdBufState *computeState, ID3D11Buffer *buffer)
+{
+	ComCall<void>(R_ComputeContext(computeState), CTX_Unmap, buffer, 0u);
+}
+
+// Store 1401ACD50 (name unknown): binds count unordered access views from startSlot
+void sub_1401ACD50(const ComputeCmdBufState *computeState, unsigned int startSlot, unsigned int count,
+	ID3D11UnorderedAccessView *const *views)
+{
+	ComCall<void>(R_ComputeContext(computeState), CTX_CSSetUnorderedAccessViews, startSlot, count, views,
+	              (const unsigned int *)nullptr);
+}
+
+// Store 1401ACD90 (name unknown): sets the compute shader unless it is already the one set (kept in the draw state's
+// computeShader, or the compute state's own)
+void sub_1401ACD90(ComputeCmdBufState *computeState, const ComputeShader *shader)
+{
+	ID3D11DeviceContext *context;
+	if (computeState->refGfxState)
+	{
+		if (computeState->refGfxState->computeShader == shader)
+			return;
+		context = computeState->refGfxState->prim.device;
+		computeState->refGfxState->computeShader = shader;
+	}
+	else
+	{
+		if (computeState->computeShader == shader)
+			return;
+		computeState->computeShader = shader;
+		context = computeState->device;
+	}
+	ComCall<void>(context, CTX_CSSetShader, shader->prog.cs, (void *const *)nullptr, 0u);
+}
+
+// Store 1401ACDD0 (name unknown): binds count shader resource views from startSlot
+void sub_1401ACDD0(const ComputeCmdBufState *computeState, unsigned int startSlot, unsigned int count,
+	ID3D11ShaderResourceView *const *views)
+{
+	ComCall<void>(R_ComputeContext(computeState), CTX_CSSetShaderResources, startSlot, count, views);
+}
 
 #define BACKEND_ASYNC_COMPUTE(data) (*((const bool *)(data) + 0x150C68))
 #define BACKEND_COMPUTE_CONTEXT(data) (*(ID3D11DeviceContext *const *)((const char *)(data) + 0x150C70))

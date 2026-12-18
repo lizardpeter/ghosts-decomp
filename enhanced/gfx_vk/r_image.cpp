@@ -769,4 +769,28 @@ void sub_14062CE00()
 	R_UnlockImmediateContext();
 }
 // ==== END images ====
+
+// Store 1401AFEA0, Vulkan (src/gfx_d3d/r_image.cpp): the texture's size from the renderer object's description, the
+// mip count as Direct3D's GetDesc reports it (the whole chain counted when it was asked for with 0)
+unsigned long long sub_1401AFD20(DXGI_FORMAT format, unsigned int width, unsigned int height, unsigned int depth,
+	unsigned int mipLevels, unsigned int arraySize);
+
+unsigned long long sub_1401AFEA0(const GfxImage *image)
+{
+	const GfxVkTextureObject *texture = VkTextureOf(image->texture.basemap.resource);
+	if (!texture)
+		return 0;
+	const GfxVkTextureDesc *d = &texture->desc;
+	const unsigned int mips = GfxVkTextureObject_MipCount(d);
+	switch (d->dimension)
+	{
+	case 1:
+		return sub_1401AFD20((DXGI_FORMAT)d->format, d->width, 1u, 1u, mips, d->arraySize);
+	case 2:
+		return sub_1401AFD20((DXGI_FORMAT)d->format, d->width, d->height, 1u, mips, d->arraySize);
+	case 3:
+		return sub_1401AFD20((DXGI_FORMAT)d->format, d->width, d->height, d->depth, mips, 1u);
+	}
+	return 0;
+}
 #endif
