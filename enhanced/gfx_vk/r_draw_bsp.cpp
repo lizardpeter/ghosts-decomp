@@ -51,18 +51,6 @@ void R_SetStreamSource(GfxCmdBufPrimState *primState, ID3D11Buffer *vb, unsigned
 		VkSetVertexBuffers(primState->device, firstStream, lastStream - firstStream + 1, &primState->streamBuffers[firstStream], &primState->streamStrides[firstStream], &primState->streamOffsets[firstStream]);
 }
 
-// A world surface's triangles (PS4 PDB srfTriangles_t; GfxSurface starts with the same fields)
-struct srfTriangles_t
-{
-	unsigned int vertexLayerData;  // byte offset of the surface's layer data in the layer vertex buffer
-	unsigned int firstVertex;
-	float maxEdgeLength;
-	unsigned short vertexCount;
-	unsigned short triCount;
-	unsigned int baseIndex;
-};
-static_assert(sizeof(srfTriangles_t) == 0x14, "srfTriangles_t");
-
 extern const int g_layerDataStride[];  // per MaterialVertexDeclType: 0 when the declaration has no layer
 extern GfxWorldDraw *g_worldDraw;     // gfx_d3d/r_init.cpp: the drawn world's GfxWorldDraw
 

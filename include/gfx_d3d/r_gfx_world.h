@@ -274,6 +274,18 @@ struct GfxStaticModelInst  // 0x24
 	unsigned char bytes[0x24];
 };
 
+// A world surface's triangles (PS4 PDB srfTriangles_t; GfxSurface starts with the same fields)
+struct srfTriangles_t
+{
+	unsigned int vertexLayerData;  // byte offset of the surface's layer data in the layer vertex buffer
+	unsigned int firstVertex;
+	float maxEdgeLength;
+	unsigned short vertexCount;
+	unsigned short triCount;
+	unsigned int baseIndex;
+};
+static_assert(sizeof(srfTriangles_t) == 0x14, "srfTriangles_t");
+
 struct GfxSurface  // 0x28
 {
 	unsigned int vertexLayerData;

@@ -34,7 +34,7 @@ own objects are left out by name (see "The boundary grew" below).
 | Functions that call Direct3D or DXGI | 233 (4 of them never reached by the Vulkan build) |
 | Their code | 100,216 bytes |
 | Calls | 685: 312 on a device context, 79 on the device, 3 on the swap chain, 291 on other objects (mostly `Release`) |
-| Rebuilt and verified so far (`--progress`) | 224 functions (96.1%), 89,466 bytes (89.3%), 614 calls (89.6%) |
+| Rebuilt and verified so far (`--progress`) | 225 functions (96.6%), 90,734 bytes (90.5%), 615 calls (89.8%) |
 
 Much more of the boundary is already rebuilt than in BO3 (11.6% there), because the frame, present and state work
 (docs/frame.md, docs/renderer.md) went through these functions first.
@@ -267,8 +267,9 @@ Known gaps, each to close before switch-over:
   never reaches (`UNREACHABLE`: the GameWorks start-ups and HairWorks / PSM drawing, the CrossFire check). The
   compute helpers, 1401ABDC0, 1401AFEA0 and the subdivision draws (gfx_d3d/r_subdiv.cpp's drawing part: the
   tessellation constants, the patch and face bindings for static, rigid and skinned surfaces, pixel shader constant
-  buffer 10) are rebuilt, verified and have Vulkan versions; the back end's tessellated list draws (140690180, the
-  Store's R_TessBModel, and its neighbours) and 140696900 are `--progress`'s "left to rebuild". Reaching one of them in the Vulkan build stops the game with the stray-call
+  buffer 10) and R_TessBModel (140690180, rb_tessTable's brush model draw) are rebuilt, verified and have Vulkan
+  versions; the other tessellated list draws (1406911B0-140692CA0) and 140696900 are
+  `--progress`'s "left to rebuild". Reaching one of them in the Vulkan build stops the game with the stray-call
   error naming it.
 - Occlusion queries always report "visible" (the engine draws what it would otherwise have culled); no MSAA; no
   geometry shaders (the game has none); instance step rates above 1 are ignored (the game's input layouts use

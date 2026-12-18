@@ -194,9 +194,16 @@ struct GfxCmdBufSourceState
 {
 	unsigned char matrices[0x1200];               // GfxCodeMatrices
 	GfxCmdBufInput input;                         // 0x1200
-	unsigned char unknown26A0[0x2900 - 0x26A0];   // viewParms, eyeOffset, shadowLookupMatrix
+	unsigned char unknown26A0[0x26E0 - 0x26A0];   // viewParms.viewMatrix
+	float projectionMatrix[4][4];                 // 0x26E0 viewParms.projectionMatrix
+	float viewProjectionMatrix[4][4];             // 0x2720 viewParms.viewProjectionMatrix
+	unsigned char unknown2760[0x27A0 - 0x2760];   // viewParms.inverseViewProjectionMatrix
+	float cameraOrigin[3];                        // 0x27A0 viewParms.camera.origin
+	unsigned char unknown27AC[0x2900 - 0x27AC];   // the rest of viewParms.camera, eyeOffset, shadowLookupMatrix
 	unsigned short constVersions[291];            // 0x2900
-	unsigned char unknown2B46[0x2C80 - 0x2B46];   // matrixVersions, ...
+	unsigned char unknown2B46[0x2C10 - 0x2B46];   // matrixVersions, ...
+	const struct GfxPlacement *objectPlacement[3];  // 0x2C10 (0x28F0 in the xb3 server)
+	unsigned char unknown2C28[0x2C80 - 0x2C28];   // skinnedPlacement, objectPlacementPrevFrame, ...
 	int cameraView;                               // 0x2C80 (the xb3 PDB's order: just before viewMode)
 	int viewMode;                                 // 0x2C84 (GfxViewMode)
 	unsigned char unknown2C88[0x2CC0 - 0x2C88];   // sceneDef
@@ -216,6 +223,9 @@ struct GfxCmdBufSourceState
 };
 static_assert(sizeof(GfxCmdBufSourceState) == 0x2D10, "GfxCmdBufSourceState (Store build)");
 static_assert(__builtin_offsetof(GfxCmdBufSourceState, input.data) == 0x2698, "GfxCmdBufSourceState");
+static_assert(__builtin_offsetof(GfxCmdBufSourceState, cameraOrigin) == 0x27A0, "GfxCmdBufSourceState");
+static_assert(__builtin_offsetof(GfxCmdBufSourceState, objectPlacement) == 0x2C10, "GfxCmdBufSourceState");
+static_assert(__builtin_offsetof(GfxCmdBufSourceState, cameraView) == 0x2C80, "GfxCmdBufSourceState");
 static_assert(__builtin_offsetof(GfxCmdBufSourceState, pixelAspect) == 0x2D00, "GfxCmdBufSourceState");
 static_assert(__builtin_offsetof(GfxCmdBufSourceState, renderTargetHeight) == 0x2CE8, "GfxCmdBufSourceState");
 static_assert(__builtin_offsetof(GfxCmdBufSourceState, input.renderTargetSuites) == 0x267C, "GfxCmdBufSourceState");

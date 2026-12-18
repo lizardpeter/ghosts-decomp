@@ -190,3 +190,213 @@ void sub_14068FEA0(const GfxDomainLayers *layers, GfxCmdBufContext context)
 		ComCall<void>(context.state->prim.device, CTX_Unmap, (ID3D11Resource *)constantBuffer->vsConstantBuffer, 0u);
 }
 // ==== END states ====
+
+// ==== R_TessBModel ====
+#include <xmmintrin.h>
+
+#include "gfx_d3d/r_gfx_world.h"
+#include "qcommon/dvar.h"
+
+struct Bounds;
+struct GfxMatrix
+{
+	float m[4][4];
+};
+
+// What a draw list function is handed (xb3 PDB GfxDrawListArgs)
+struct GfxDrawListArgs
+{
+	GfxCmdBufContext context;
+	const struct GfxDrawListInfo *listInfo;
+	int baseTechType;  // MaterialTechniqueType
+};
+static_assert(sizeof(GfxDrawListArgs) == 0x20, "GfxDrawListArgs");
+
+// A brush model surface in the back end's surfsBuffer (xb3 PDB BModelSurface); a draw surface's low 16 bits are its
+// offset there in 4-byte units
+struct BModelSurface
+{
+	const GfxPlacement *placement;
+	const GfxSurface *surf;
+	const GfxPlacement *prevPlacement;
+};
+static_assert(sizeof(BModelSurface) == 0x18, "BModelSurface");
+
+#define TECHNIQUE_LIGHT_SPOT_SHADOW_CUCOLORIS 7   // the base technique that sets the lightmap and probe per object
+#define TECHNIQUE_MOTION_BLUR_VELOCITY 100        // the velocity technique: last frame's world matrix too
+#define VERTDECL_WORLD 13
+#define PRIM_TRIANGLE_LIST 4
+#define PRIM_PATCH_LIST_3 0x23                     // D3D11_PRIMITIVE_TOPOLOGY_3_CONTROL_POINT_PATCHLIST
+#define MOTIONBLUR_PARMS 63                        // CONST_SRC_CODE_MODEL_MOTIONBLUR_VELOCITY_PARMS
+
+extern const __m128 g_keepXYZ;                 // universal/com_vector4_const.cpp
+extern GfxWorldDraw *g_worldDraw;              // gfx_d3d/r_init.cpp
+extern GfxWorldDpvsStatic *g_worldDpvs;        // gfx_d3d/r_init.cpp
+extern void *unk_14A34B558;                    // rgp.world
+extern const dvar_t *r_mbModelVelocityScalar;  // gfx_d3d/r_subdiv.cpp
+
+void R_ChangeDepthHackNearClip(GfxCmdBufSourceState *source, unsigned int depthHackFlags);
+void R_SetPrimType(GfxCmdBufPrimState *primState, unsigned int primType);
+void sub_14065DA20(GfxCmdBufContext context);  // R_SetupPassCriticalPixelShaderArgs
+void R_UpdateVertexDecl(GfxCmdBufState *state);
+void R_ChangeDepthRange(GfxCmdBufState *state, GfxDepthRangeType depthRangeType);
+void R_SetupPassPerObjectArgs(GfxCmdBufContext context);
+void R_SetupPassPerPrimArgs(GfxCmdBufContext context);
+void R_SetLightmap(GfxCmdBufContext context, unsigned int lmapIndex);
+void R_SetReflectionProbe(GfxCmdBufContext context, unsigned int reflectionProbeIndex);
+void R_ChangeObjectPlacementRemote(GfxCmdBufSourceState *source, const GfxPlacement *placement);
+GfxMatrix *R_GetPrevFrameWorldMatrix(GfxCmdBufSourceState *source);
+GfxMatrix *R_GetActiveWorldMatrix(GfxCmdBufSourceState *source);
+unsigned int R_GetSubdomainLevelBModel(const GfxMatrix *const worldMatrix, const GfxMatrix *const viewProjectionMatrix,
+	const GfxMatrix *const projectionMatrix, const float *const viewOrigin, const Bounds *bounds, float maxEdgeLength);
+unsigned int R_GetSubdomainInstanceCount(unsigned int subdomainLevel);
+void R_SetStreamsForBspSurface(GfxCmdBufPrimState *primState, const srfTriangles_t *__restrict tris);
+void R_DrawInstancedIndexedPrimitive(GfxCmdBufPrimState *primState, const GfxDrawPrimArgs *args,
+	unsigned int instanceCount);
+
+static const __m128 s_one = {1.0f, 1.0f, 1.0f, 1.0f};
+static const __m128 s_unit = {0.0f, 0.0f, 0.0f, 1.0f};
+
+// PS4 PDB R_UpdatePrevFrameWorldMatrixFromPlacement (rb_tess.cpp), inline in the Store build: last frame's world
+// matrix from its placement (the quaternion's rotation as DirectXMath's XMMatrixRotationQuaternion builds it, the
+// origin as the last row)
+static inline void R_UpdatePrevFrameWorldMatrixFromPlacement(GfxCmdBufSourceState *source,
+	const GfxPlacement *placement)
+{
+	const __m128 keep = g_keepXYZ;
+	const __m128 quat = _mm_loadu_ps(placement->quat);
+	const __m128 origin = _mm_add_ps(_mm_and_ps(_mm_loadu_ps(placement->origin), keep), s_unit);
+	const __m128 quat2 = _mm_add_ps(quat, quat);
+	const __m128 quatSq = _mm_mul_ps(quat2, quat);
+	__m128 r0 = _mm_sub_ps(_mm_and_ps(s_one, keep), _mm_and_ps(_mm_shuffle_ps(quatSq, quatSq, 0xC1), keep));
+	r0 = _mm_sub_ps(r0, _mm_and_ps(_mm_shuffle_ps(quatSq, quatSq, 0xDA), keep));
+	const __m128 v0 = _mm_mul_ps(_mm_shuffle_ps(quat2, quat2, 0xE6), _mm_shuffle_ps(quat, quat, 0xD0));
+	const __m128 v1 = _mm_mul_ps(_mm_shuffle_ps(quat2, quat2, 0xC9), _mm_shuffle_ps(quat, quat, 0xFF));
+	const __m128 r1 = _mm_add_ps(v1, v0);
+	const __m128 r2 = _mm_sub_ps(v0, v1);
+	__m128 t = _mm_shuffle_ps(r1, r2, 0x49);
+	t = _mm_shuffle_ps(t, t, 0x78);
+	__m128 axisX = _mm_shuffle_ps(r0, t, 0x4C);
+	axisX = _mm_shuffle_ps(axisX, axisX, 0x78);
+	__m128 axisY = _mm_shuffle_ps(r0, t, 0xED);
+	axisY = _mm_shuffle_ps(axisY, axisY, 0x72);
+	__m128 axisZ = _mm_shuffle_ps(r1, r2, 0xA0);
+	axisZ = _mm_shuffle_ps(axisZ, axisZ, 0x88);
+	axisZ = _mm_shuffle_ps(axisZ, r0, 0xE4);
+	GfxMatrix *matrix = R_GetPrevFrameWorldMatrix(source);
+	_mm_storeu_ps(matrix->m[0], axisX);
+	_mm_storeu_ps(matrix->m[1], axisY);
+	_mm_storeu_ps(matrix->m[2], axisZ);
+	_mm_storeu_ps(matrix->m[3], origin);
+}
+
+// Store 140690180 (PS4 PDB R_TessBModel, rb_tess.cpp:4520; rb_tessTable's SF_BMODEL): draws a run of brush model
+// surfaces with the same second word and sort key bits: world vertex declaration, the world index buffer, each
+// surface's placement, streams and triangles; with a hull shader, patches tessellated at the level its bounds and
+// edge length give. The Store build drops the PS4's forceNoDepthHack check and for the velocity technique also sets
+// the model motion blur constant (r_mbModelVelocityScalar, 0, 0, 0).
+void R_TessBModel(const GfxDrawListArgs *__restrict listArgs, GfxDrawSurfIter *__restrict drawSurfIter)
+{
+	const int baseTechType = listArgs->baseTechType;
+	const GfxCmdBufContext context = listArgs->context;
+	GfxCmdBufSourceState *source = context.source;
+	GfxCmdBufState *state = context.state;
+	const GfxBackEndData *data = source->input.data;
+	const MaterialHullShader *hullShader = state->pass->hullShader;
+
+	R_ChangeDepthHackNearClip(source, 0);
+	R_SetPrimType(&state->prim, state->pass->hullShader ? PRIM_PATCH_LIST_3 : PRIM_TRIANGLE_LIST);
+	sub_14065DA20(context);
+	if (state->technique->flags & 8)
+		state->prim.vertDeclType = state->material->techniqueSet->worldVertFormat + VERTDECL_WORLD;
+	else
+		state->prim.vertDeclType = VERTDECL_WORLD;
+	R_UpdateVertexDecl(state);
+	const GfxDepthRangeType depthRangeType = source->cameraView ? GFX_DEPTH_RANGE_SCENE : GFX_DEPTH_RANGE_FULL;
+	if (depthRangeType != state->depthRangeType)
+		R_ChangeDepthRange(state, depthRangeType);
+	if (baseTechType != TECHNIQUE_LIGHT_SPOT_SHADOW_CUCOLORIS)
+		R_SetupPassPerObjectArgs(context);
+
+	const GfxDrawSurf first = *drawSurfIter->current;
+	unsigned long long lastP1 = ~0ull;
+	unsigned long long lastObject = ~0ull;
+	ID3D11Buffer *indexBuffer = g_worldDraw->indexBuffer;
+	if (state->prim.indexBuffer != indexBuffer)
+	{
+		state->prim.indexBuffer = indexBuffer;
+		ComCall<void>(state->prim.device, CTX_IASetIndexBuffer, indexBuffer, 0x39u, 0u);
+	}
+	const unsigned long long groupKey = first.packed[0] & 0xFFFFFFFFC1000000ull;
+	unsigned long long p0 = first.packed[0];
+	unsigned long long p1 = first.packed[1];
+	for (;;)
+	{
+		if (baseTechType == TECHNIQUE_LIGHT_SPOT_SHADOW_CUCOLORIS)
+		{
+			const unsigned long long object = p0 & ~0xFFFFull;
+			if (p1 != lastP1 || object != lastObject)
+			{
+				R_SetLightmap(context, (unsigned int)(p0 >> 25) & 0x1F);
+				R_SetReflectionProbe(context, (unsigned char)(p0 >> 16));
+				R_SetupPassPerObjectArgs(context);
+				lastObject = object;
+				lastP1 = p1;
+			}
+		}
+		const BModelSurface *bmodelSurf =
+			(const BModelSurface *)(BACKEND_SURFS_BUFFER(data) + (unsigned long long)(p0 & 0xFFFF) * 4);
+		const GfxPlacement *placement = bmodelSurf->placement;
+		if (source->objectPlacement[0] != placement)
+		{
+			source->objectPlacement[0] = placement;
+			R_ChangeObjectPlacementRemote(source, placement);
+		}
+		if (baseTechType == TECHNIQUE_MOTION_BLUR_VELOCITY)
+		{
+			const float scale = r_mbModelVelocityScalar->current.value;
+			float *parms = source->input.consts[MOTIONBLUR_PARMS];
+			if (parms[0] != scale || parms[1] != 0.0f || parms[2] != 0.0f || parms[3] != 0.0f)
+			{
+				parms[0] = scale;
+				parms[1] = 0.0f;
+				parms[2] = 0.0f;
+				parms[3] = 0.0f;
+				++source->constVersions[MOTIONBLUR_PARMS];
+			}
+			R_UpdatePrevFrameWorldMatrixFromPlacement(source, bmodelSurf->prevPlacement);
+		}
+		const srfTriangles_t *tris = (const srfTriangles_t *)bmodelSurf->surf;
+		const unsigned short triCount = tris->triCount;
+		R_SetStreamsForBspSurface(&state->prim, tris);
+		R_SetupPassPerPrimArgs(context);
+		GfxDrawPrimArgs args;
+		args.primCount = triCount;
+		args.baseIndex = (int)tris->baseIndex;
+		args.vertIndexBase = 0;
+		if (!hullShader)
+		{
+			R_DrawIndexedPrimitive(&state->prim, &args);
+		}
+		else
+		{
+			const unsigned int surfIndex = (unsigned int)((const GfxSurface *)tris - g_worldDpvs->surfaces);
+			const GfxSurfaceBounds *bounds = &((GfxWorld *)unk_14A34B558)->dpvs.surfacesBounds[surfIndex];
+			const unsigned int level = R_GetSubdomainLevelBModel(R_GetActiveWorldMatrix(source),
+				(const GfxMatrix *)source->viewProjectionMatrix, (const GfxMatrix *)source->projectionMatrix,
+				source->cameraOrigin, (const Bounds *)bounds, tris->maxEdgeLength);
+			if (level)
+				R_DrawInstancedIndexedPrimitive(&state->prim, &args, R_GetSubdomainInstanceCount(level));
+			else
+				R_DrawIndexedPrimitive(&state->prim, &args);
+		}
+		++drawSurfIter->current;
+		if (drawSurfIter->current == drawSurfIter->end)
+			break;
+		p0 = drawSurfIter->current->packed[0];
+		p1 = drawSurfIter->current->packed[1];
+		if (p1 != first.packed[1] || (p0 & 0xFFFFFFFFC1000000ull) != groupKey)
+			break;
+	}
+	R_SetPrimType(&state->prim, PRIM_TRIANGLE_LIST);
+}
