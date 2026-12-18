@@ -43,6 +43,12 @@ struct GfxPlacement
 	float origin[3];
 };
 
+struct GfxScaledPlacement  // 0x20
+{
+	GfxPlacement base;
+	float scale;
+};
+
 // One rigidly placed piece of a model surface. The servers have the piece's triangle range here; the Store build has
 // the piece's rigid vertex list instead (in the surface's rigidVertLists, or in a subdivision level's), -1 for the
 // whole surface or level

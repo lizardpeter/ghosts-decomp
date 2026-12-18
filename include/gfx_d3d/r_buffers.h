@@ -115,10 +115,11 @@ static_assert(__builtin_offsetof(GfxBuffers, reactiveMotionCbPool) == 0xC0, "Gfx
 static_assert(__builtin_offsetof(GfxBuffers, dynamicVertexBufferPool) == 0x1BF9C0, "GfxBuffers (Store build)");
 static_assert(__builtin_offsetof(GfxBuffers, dynamicVertexBuffer) == 0x1BF9F0, "GfxBuffers (Store build)");
 
-// Only the particle cloud buffers are used here (the servers' layout up to them; Store: g_drawConsts 14B89E280).
+// The servers' layout up to the particle cloud buffers (Store: g_drawConsts 14B89E280).
 struct GfxDrawConsts
 {
-	unsigned char outdoorLookupMatrixAndIdentityPlacement[0x60];
+	float outdoorLookupMatrix[4][4];
+	unsigned char identityPlacement[0x20];  // GfxScaledPlacement (gfx_d3d/r_scene.h): the identity, scale 1
 	float scaleViewport;  // R_GetViewport: the 3D viewport is shrunk about its centre by this
 	unsigned char unknown64[4];
 	ID3D11Buffer *particleCloudVertexBuffer;

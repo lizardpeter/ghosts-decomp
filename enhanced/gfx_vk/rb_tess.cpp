@@ -399,4 +399,59 @@ void R_TessBModel(const GfxDrawListArgs *__restrict listArgs, GfxDrawSurfIter *_
 	}
 	R_SetPrimType(&state->prim, PRIM_TRIANGLE_LIST);
 }
+
+// ==== R_TessTrianglesList ====
+struct GfxBspSurfIter;
+struct GfxDrawListInfo;
+
+void R_ChangeObjectScaledPlacement(GfxCmdBufSourceState *source, const GfxScaledPlacement *placement);
+void R_DrawBspSurfs(GfxBspSurfIter *__restrict bspSurfIter, GfxCmdBufContext context,
+	const GfxDrawListInfo *__restrict listInfo, int flags);
+void R_DrawBspSurfsLit(GfxBspSurfIter *__restrict bspSurfIter, GfxCmdBufContext context,
+	const GfxDrawListInfo *__restrict listInfo, int flags);
+
+// Store 140691A00, Vulkan (src/gfx_d3d/rb_tess.cpp; PS4 PDB R_TessTrianglesList, rb_tess.cpp:4420): draws a list of world surfaces: patches when the
+// pass has a hull shader, the identity placement, world vertex declaration and index buffer, the pass's per-object and
+// per-primitive arguments, then R_DrawBspSurfsLit for the lit technique or R_DrawBspSurfs. As in R_TessBModel the
+// Store build drops the forceNoDepthHack check.
+void R_TessTrianglesList(const GfxDrawListArgs *__restrict listArgs, GfxBspSurfIter *__restrict bspSurfIter,
+	int flags)
+{
+	const GfxDrawListInfo *listInfo = listArgs->listInfo;
+	const int baseTechType = listArgs->baseTechType;
+	const GfxCmdBufContext context = listArgs->context;
+	GfxCmdBufSourceState *source = context.source;
+	GfxCmdBufState *state = context.state;
+	const GfxScaledPlacement *identity = (const GfxScaledPlacement *)g_drawConsts.identityPlacement;
+
+	R_SetPrimType(&state->prim, state->pass->hullShader ? PRIM_PATCH_LIST_3 : PRIM_TRIANGLE_LIST);
+	sub_14065DA20(context);
+	if (source->objectPlacement[0] != &identity->base)
+	{
+		source->objectPlacement[0] = &identity->base;
+		R_ChangeObjectScaledPlacement(source, identity);
+	}
+	R_ChangeDepthHackNearClip(source, 0);
+	if (state->technique->flags & 8)
+		state->prim.vertDeclType = state->material->techniqueSet->worldVertFormat + VERTDECL_WORLD;
+	else
+		state->prim.vertDeclType = VERTDECL_WORLD;
+	R_UpdateVertexDecl(state);
+	const GfxDepthRangeType depthRangeType = source->cameraView ? GFX_DEPTH_RANGE_SCENE : GFX_DEPTH_RANGE_FULL;
+	if (depthRangeType != state->depthRangeType)
+		R_ChangeDepthRange(state, depthRangeType);
+	ID3D11Buffer *indexBuffer = g_worldDraw->indexBuffer;
+	if (state->prim.indexBuffer != indexBuffer)
+	{
+		state->prim.indexBuffer = indexBuffer;
+		GfxVkCmd_SetIndexBuffer(VkList(state->prim.device), VkBufferOf(indexBuffer), 0x39u, 0u);
+	}
+	R_SetupPassPerObjectArgs(context);
+	R_SetupPassPerPrimArgs(context);
+	if (baseTechType == TECHNIQUE_LIGHT_SPOT_SHADOW_CUCOLORIS)
+		R_DrawBspSurfsLit(bspSurfIter, context, listInfo, flags);
+	else
+		R_DrawBspSurfs(bspSurfIter, context, listInfo, flags);
+	R_SetPrimType(&state->prim, PRIM_TRIANGLE_LIST);
+}
 #endif
