@@ -216,3 +216,21 @@ struct D3D11_BUFFER_DESC
 	unsigned int MiscFlags;
 	unsigned int StructureByteStride;
 };
+
+struct D3D11_VIEWPORT
+{
+	float TopLeftX;
+	float TopLeftY;
+	float Width;
+	float Height;
+	float MinDepth;
+	float MaxDepth;
+};
+
+struct D3D11_RECT
+{
+	long left;
+	long top;
+	long right;
+	long bottom;
+};

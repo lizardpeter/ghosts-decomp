@@ -763,6 +763,13 @@ static const GfxVkBlendState *s_blend;
 static const GfxVkDepthStencilState *s_depthStencil;
 static const GfxVkRasterizerState *s_rasterizer;
 static u32 s_stencilRef;
+static int s_scissor[4];  // the context's scissor rectangle, in force when the rasterizer state enables the test
+
+static void ApplyScissor()
+{
+	static const int everything[4] = {0, 0, 32767, 32767};
+	s_device.SetScissor(s_rasterizer && s_rasterizer->scissorTest ? s_scissor : everything);
+}
 
 GfxDevice *GfxVkFrame_Device()
 {
@@ -804,6 +811,7 @@ static void ApplyStates()
 	s_device.SetRenderStates(s_blend ? s_blend : s_defaultBlend,
 		s_depthStencil ? s_depthStencil : s_defaultDepthStencil, s_rasterizer ? s_rasterizer : s_defaultRasterizer,
 		(u8)s_stencilRef);
+	ApplyScissor();
 }
 
 static GfxVkTarget Resolved(const GfxVkTarget *target)
@@ -824,6 +832,7 @@ static void ResetBindings()
 	s_depthStencil = nullptr;
 	s_rasterizer = nullptr;
 	s_stencilRef = 0;
+	memset(s_scissor, 0, sizeof(s_scissor));
 	ApplyStates();
 }
 
@@ -918,7 +927,8 @@ static void Replay(const u8 *data, u32 used)
 			break;
 		}
 		case OP_SCISSOR:
-			s_device.SetScissor(((const ScissorOp *)payload)->rect);
+			memcpy(s_scissor, ((const ScissorOp *)payload)->rect, sizeof(s_scissor));
+			ApplyScissor();
 			break;
 		case OP_BLEND:
 			s_blend = (const GfxVkBlendState *)((const StateOp *)payload)->state;
@@ -1124,10 +1134,34 @@ static void WaitFor(GfxVkCmdList *immediate, u64 submission)
 	s_completedSubmission = s_submission - 1;
 }
 
+static GfxVkImage *s_presentImage;
+
+void GfxVkFrame_SetPresentImage(GfxVkImage *image)
+{
+	s_presentImage = image;
+}
+
+// The engine's back buffer onto the swap chain image (a blit: the swap chain's format may differ).
+static void BlitToSwapChain(VkCommandBuffer cmd, GfxVkImage *source, GfxVkImage *swapImage)
+{
+	GfxVkImage_Access(cmd, source, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, false);
+	GfxVkImage_Access(cmd, swapImage, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, true);
+	VkImageBlit region = {};
+	region.srcSubresource.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
+	region.srcSubresource.layerCount = 1;
+	region.srcOffsets[1] = {(int)source->extent.width, (int)source->extent.height, 1};
+	region.dstSubresource = region.srcSubresource;
+	region.dstOffsets[1] = {(int)swapImage->extent.width, (int)swapImage->extent.height, 1};
+	vk.CmdBlitImage(cmd, source->image, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, swapImage->image,
+		VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &region, VK_FILTER_LINEAR);
+}
+
 bool GfxVkFrame_Present(GfxVkCmdList *immediate)
 {
 	GfxVkFrame_Flush(immediate);
 	s_device.EndRendering();
+	if (s_presentImage && GfxVk_BackBuffer())
+		BlitToSwapChain(s_device.Commands(), s_presentImage, GfxVk_BackBuffer());
 	s_frameSubmission[gfxVk.frame] = s_submission++;
 	const bool ok = GfxVk_EndFrame();
 	BeginFrame();

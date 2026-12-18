@@ -1,0 +1,224 @@
+// enhanced/gfx_vk/r_material.cpp: gfx_d3d/r_material.cpp's device-layer functions for the Vulkan renderer (docs/vulkan.md,
+// "The Vulkan build"). Each is the faithful function (src/gfx_d3d/r_material.cpp, with its notes) with what it asked of
+// Direct3D done through the renderer instead (vk_engine.h); the engine-side work is unchanged. Vulkan build only.
+#if defined(IW6_VULKAN)
+#include "database/db_misc_assets.h"
+#include "database/xasset_type.h"
+#include "gfx_d3d/com_call.h"
+#include "gfx_d3d/r_buffers.h"
+#include "gfx_d3d/r_material.h"
+
+// database/db_registry.cpp (Store 140534BC0): calls fn on every loaded asset of the type
+void DB_EnumXAssetsForLostDevice(XAssetType type, void (*fn)(XAssetHeader header, void *data), void *data);
+
+// ---- releasing the device objects (a lost device, a zone unload) --------------------------------------------------
+//
+// PS4 PDB gfx_d3d/r_material.cpp:1939/2001/2040/2068/2227. The servers fold the five shader releasers into one
+// body (and the five *Resources into another); the Store build keeps each, in name order (14063B660-14063B9A0):
+// each Material_Release<X> registered with DB_EnumXAssetsForLostDevice repeats its <X>Resources' body.
+
+#include "vk_engine.h"
+
+// Store 14063B690: the compute shader's object, released and cleared (also DB_RemoveComputeShader's body)
+void Material_ReleaseComputeShaderResources(ComputeShader *shader)
+{
+	if (shader->prog.cs)
+	{
+		VkRelease(shader->prog.cs);
+		shader->prog.cs = nullptr;
+	}
+}
+
+// Store 14063B6F0
+void Material_ReleaseDomainShaderResources(MaterialDomainShader *shader)
+{
+	if (shader->prog.ds)
+	{
+		VkRelease(shader->prog.ds);
+		shader->prog.ds = nullptr;
+	}
+}
+
+// Store 14063B750
+void Material_ReleaseHullShaderResources(MaterialHullShader *shader)
+{
+	if (shader->prog.hs)
+	{
+		VkRelease(shader->prog.hs);
+		shader->prog.hs = nullptr;
+	}
+}
+
+// Store 14063B8A0
+void Material_ReleasePixelShaderResources(MaterialPixelShader *shader)
+{
+	if (shader->prog.ps)
+	{
+		VkRelease(shader->prog.ps);
+		shader->prog.ps = nullptr;
+	}
+}
+
+// Store 14063B9A0
+void Material_ReleaseVertexShaderResources(MaterialVertexShader *shader)
+{
+	if (shader->prog.vs)
+	{
+		VkRelease(shader->prog.vs);
+		shader->prog.vs = nullptr;
+	}
+}
+
+// Store 14063B920: every input layout the declaration built (one per vertex declaration type)
+void Material_ReleaseVertexDeclResources(MaterialVertexDeclaration *decl)
+{
+	for (int i = 0; i < VERTEXDECL_TYPE_COUNT; i++)
+	{
+		if (decl->routing.decl[i])
+		{
+			VkRelease(decl->routing.decl[i]);
+			decl->routing.decl[i] = nullptr;
+		}
+	}
+}
+
+// Store 14063B660, 14063B6C0, 14063B720, 14063B870, 14063B970, 14063B8D0: the DB_EnumXAssetsForLostDevice callbacks
+void Material_ReleaseComputeShader(XAssetHeader header, void *data)
+{
+	(void)data;
+	Material_ReleaseComputeShaderResources(header.computeShader);
+}
+
+void Material_ReleaseDomainShader(XAssetHeader header, void *data)
+{
+	(void)data;
+	Material_ReleaseDomainShaderResources(header.domainShader);
+}
+
+void Material_ReleaseHullShader(XAssetHeader header, void *data)
+{
+	(void)data;
+	Material_ReleaseHullShaderResources(header.hullShader);
+}
+
+void Material_ReleasePixelShader(XAssetHeader header, void *data)
+{
+	(void)data;
+	Material_ReleasePixelShaderResources(header.pixelShader);
+}
+
+void Material_ReleaseVertexShader(XAssetHeader header, void *data)
+{
+	(void)data;
+	Material_ReleaseVertexShaderResources(header.vertexShader);
+}
+
+void Material_ReleaseVertexDecl(XAssetHeader header, void *data)
+{
+	(void)data;
+	Material_ReleaseVertexDeclResources(header.vertexDecl);
+}
+
+// ==== BEGIN states ====
+// The shader prewarm queue (names unknown): technique sets queued as they load (140693C40 and its neighbours) are
+// bound pass by pass on the back end's state, so the driver compiles their shaders before they are first drawn.
+#include "gfx_d3d/r_dx.h"
+#include "gfx_d3d/r_state.h"
+#include "gfx_d3d/r_state_d3d11.h"
+#include "qcommon/dvar.h"
+#include "qcommon/qcommon.h"
+#include "qcommon/threads.h"
+
+#define PREWARM_QUEUE_SIZE 0x900
+#define PREWARM_TIME_BUDGET_MSEC 5
+#define TECHSET_FLAG_PREWARMED 0x1
+#define TECHSET_FLAG_UNKNOWN2 0x2       // with dvar 14A2E2590 zero, its techniques with a stage config of 1 are skipped
+#define TECHNIQUE_FLAG_PREWARMED 0x8000
+
+extern MaterialTechniqueSet *unk_14BAD2830[PREWARM_QUEUE_SIZE];  // the queue (name unknown)
+extern unsigned int unk_14BAD7030;                                // its head
+extern unsigned int unk_14BAD7034;                                // its tail
+extern const dvar_t *unk_14A2E2590;                               // name unknown
+extern const dvar_t *r_rendererInUse;
+extern const GfxCmdBufContext gfxCmdBufContext;  // {&gfxCmdBufSourceState, &gfxCmdBufState}
+void R_SetVertexShader(GfxCmdBufState *state, const MaterialVertexShader *vertexShader);  // gfx_d3d/r_shade.cpp
+void R_SetPixelShader(GfxCmdBufState *state, const MaterialPixelShader *pixelShader);     // gfx_d3d/r_shade.cpp
+bool sub_14063CD00(const MaterialTechnique *technique);  // a pass has stage config 1 (name unknown)
+
+// Store 140693CB0 (name unknown; 14069407F calls it): for at most about 5 ms, takes technique sets off the queue and
+// binds the shaders of every pass of each technique not prewarmed yet (built for r_rendererInUse), marking sets and
+// techniques done. After each set, while any technique has been counted, an event query is ended and waited on
+// (dropping the immediate context lock for 10 ms at a time) so the driver finishes the work. Returns the number of
+// techniques counted
+int sub_140693CB0()
+{
+	int startTime;
+	int prewarmed;
+	MaterialTechniqueSet *techniqueSet;
+	MaterialTechnique *technique;
+	ID3D11Query *query;
+	D3D11_QUERY_DESC queryDesc;
+	unsigned int done;
+	unsigned int passIndex;
+	int techType;
+
+	startTime = Sys_Milliseconds();
+	prewarmed = 0;
+	if (unk_14BAD7030 == unk_14BAD7034)
+		return 0;
+	do
+	{
+		techniqueSet = unk_14BAD2830[unk_14BAD7030 % PREWARM_QUEUE_SIZE];
+		if (!(techniqueSet->flags & TECHSET_FLAG_PREWARMED))
+		{
+			techniqueSet->flags |= TECHSET_FLAG_PREWARMED;
+			for (techType = 0; techType < TECHNIQUE_COUNT; techType++)
+			{
+				technique = techniqueSet->techniques[techType];
+				if (!technique || (technique->flags & TECHNIQUE_FLAG_PREWARMED))
+					continue;
+				technique->flags |= TECHNIQUE_FLAG_PREWARMED;
+				if (!unk_14A2E2590->current.integer && (techniqueSet->flags & TECHSET_FLAG_UNKNOWN2) &&
+				    sub_14063CD00(technique))
+					continue;
+				if (!technique->passCount)
+					continue;
+				if (technique->passArray[0].pixelShader->prog.loadDef.loadForRenderer ==
+				    (unsigned int)r_rendererInUse->current.integer)
+				{
+					passIndex = 0;
+					do
+					{
+						R_SetVertexShader(gfxCmdBufContext.state, technique->passArray[passIndex].vertexShader);
+						if (technique->passArray[passIndex].hullShader && technique->passArray[passIndex].domainShader)
+							R_SetHullAndDomainShaders(gfxCmdBufContext.state, technique->passArray[passIndex].hullShader,
+							                          technique->passArray[passIndex].domainShader);
+						R_SetPixelShader(gfxCmdBufContext.state, technique->passArray[passIndex].pixelShader);
+						passIndex++;
+					} while (passIndex < technique->passCount);
+				}
+				prewarmed++;
+			}
+			if (prewarmed)
+			{
+				queryDesc.Query = 0;  // D3D11_QUERY_EVENT
+				queryDesc.MiscFlags = 0;
+				VkCreateQuery(&queryDesc, &query);
+				GfxVkCmd_EndQuery(VkList(dx.immediateContext), VkObject<GfxVkQueryObject>(query, GFXVK_OBJECT_QUERY));
+				while (VkGetData(dx.immediateContext, query, &done, 4u, 0u))
+				{
+					R_UnlockImmediateContext();
+					Sys_Sleep(10);
+					R_LockImmediateContext();
+				}
+				VkRelease(query);
+			}
+			if ((unsigned int)(Sys_Milliseconds() - startTime) > PREWARM_TIME_BUDGET_MSEC)
+				return prewarmed;
+		}
+		++unk_14BAD7030;
+	} while (unk_14BAD7030 != unk_14BAD7034);
+	return prewarmed;
+}
+// ==== END states ====
+#endif

@@ -2547,3 +2547,10 @@ iw6mp64_MSStore_ship	14A37D5A8	data	?unk_14A37D5A8@@3JC	unk_14A37D5A8	gfx_d3d/rb
 iw6mp64_MSStore_ship	14A2ED208	data	?unk_14A2ED208@@3JC	unk_14A2ED208	gfx_d3d/r_image.cpp	unnamed	0	name unknown: the image streaming update's state: sub_140670A10 runs sub_14062CE00 only after a lock cmpxchg from 1 to 2, and stores 0 after it
 iw6mp64_MSStore_ship	14BACB588	data	?unk_14BACB588@@3JC	unk_14BACB588	qcommon/threads.cpp	unnamed	0	name unknown: a count of threads waiting for critical section 0x2B; sub_140670A10 hands it over (sub_14046F660, wait for 0, lock inc, sub_14046F720, lock dec) when it is set
 iw6mp64_MSStore_ship	140BCB000	data	?unk_140BCB000@@3HA	unk_140BCB000	gfx_d3d/rb_backend.cpp	unnamed	0	name unknown: cleared by sub_140670A10 before the critical section hand-over and set to 1 after it
+iw6mp64_MSStore_ship	1430D60A8	data	?unk_1430D60A8@@3HA	unk_1430D60A8	gfx_d3d/r_state.cpp	unnamed	0	name unknown: an int: 1401AAEF0 has looked for the GameWorks libraries (it runs once until 1401AB230 clears it)
+iw6mp64_MSStore_ship	1430D5C78	data	?unk_1430D5C78@@3PEBUdvar_t@@EB	unk_1430D5C78	gfx_d3d/r_state.cpp	unnamed	0	name unknown: the cl_loadApexDLL dvar, registered by 1401AAEF0
+iw6mp64_MSStore_ship	1430D6088	data	?unk_1430D6088@@3PEBUdvar_t@@EB	unk_1430D6088	gfx_d3d/r_state.cpp	unnamed	0	name unknown: the cl_loadNVMRDLL dvar, registered by 1401AAEF0
+iw6mp64_MSStore_ship	1430D6080	data	?unk_1430D6080@@3PEBUdvar_t@@EB	unk_1430D6080	gfx_d3d/r_state.cpp	unnamed	0	name unknown: the cl_loadNVPSMDLL dvar, registered by 1401AAEF0
+iw6mp64_MSStore_ship	1430D6090	data	?unk_1430D6090@@3PEBUdvar_t@@EB	unk_1430D6090	gfx_d3d/r_state.cpp	unnamed	0	name unknown: the cl_loadHairDLL dvar, registered by 1401AAEF0
+iw6mp64_MSStore_ship	1430D6098	data	?unk_1430D6098@@3PEBUdvar_t@@EB	unk_1430D6098	gfx_d3d/r_state.cpp	unnamed	0	name unknown: the cl_loadHBAODLL dvar, registered by 1401AAEF0
+iw6mp64_MSStore_ship	1430D60A0	data	?unk_1430D60A0@@3PEBUdvar_t@@EB	unk_1430D60A0	gfx_d3d/r_state.cpp	unnamed	0	name unknown: the cl_loadTXAADLL dvar, registered by 1401AAEF0

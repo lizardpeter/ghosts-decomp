@@ -3,6 +3,7 @@
 #include <string.h>
 
 #include "enhanced/gfx_vk/dxbc_spirv.h"
+#include "vk_cmdlist.h"
 #include "vk_objects.h"
 #include "vk_platform.h"
 
@@ -19,11 +20,43 @@ static const u32 OBJECT_SIZE[GFXVK_OBJECT_TYPES] = {
 	sizeof(GfxVkShaderObject),
 	sizeof(GfxVkInputLayoutObject),
 	sizeof(GfxVkQueryObject),
+	sizeof(GfxVkCommandListObject),
 };
 
 static volatile u32 s_live[GFXVK_OBJECT_TYPES];
 static GfxVkLock s_deadLock;
 static GfxVkObject *s_dead;          // released, newest first
+
+// ---- stray calls ------------------------------------------------------------------------------------------------
+static void DefaultStrayCall(u32 slot, const void *object, const void *caller)
+{
+	(void)object;
+	(void)caller;
+	GfxVk_SetError("a Direct3D call on a renderer object", (int)slot);
+}
+
+void (*gfxVkStrayCall)(u32 slot, const void *object, const void *caller) = DefaultStrayCall;
+
+template <u32 Slot, bool Counted> static long long Stray(void *self)
+{
+	if (Slot == 1)
+		return Counted ? GfxVkObject_AddRef(self) : 1;
+	if (Slot == 2)
+		return Counted ? GfxVkObject_Release(self) : 1;
+	gfxVkStrayCall(Slot, self, __builtin_return_address(0));
+	return (long long)(int)0x80004001;  // E_NOTIMPL
+}
+
+#define STRAY4(c, n) (void *)&Stray<(n), c>, (void *)&Stray<(n) + 1, c>, (void *)&Stray<(n) + 2, c>, \
+	(void *)&Stray<(n) + 3, c>
+#define STRAY16(c, n) STRAY4(c, n), STRAY4(c, (n) + 4), STRAY4(c, (n) + 8), STRAY4(c, (n) + 12)
+#define STRAY128(c) STRAY16(c, 0), STRAY16(c, 16), STRAY16(c, 32), STRAY16(c, 48), STRAY16(c, 64), \
+	STRAY16(c, 80), STRAY16(c, 96), STRAY16(c, 112)
+void *const gfxVkObjectTable[GFXVK_STRAY_SLOTS] = {STRAY128(true)};
+void *const gfxVkSingletonTable[GFXVK_STRAY_SLOTS] = {STRAY128(false)};
+#undef STRAY128
+#undef STRAY16
+#undef STRAY4
 
 static void *NewObject(GfxVkObjectType type)
 {
@@ -33,6 +66,7 @@ static void *NewObject(GfxVkObjectType type)
 		GfxVk_SetError("out of memory for a renderer object", (int)type);
 		return nullptr;
 	}
+	object->table = gfxVkObjectTable;
 	object->type = type;
 	object->refs = 1;
 	__atomic_add_fetch(&s_live[type], 1, __ATOMIC_RELAXED);
@@ -469,7 +503,8 @@ GfxVkTextureObject *GfxVkTextureObject_Create(const GfxVkTextureDesc *desc, cons
 		parms.arrayLayers = desc->dimension == 3 ? 1 : desc->arraySize;
 		parms.samples = desc->samples > 1 ? (VkSampleCountFlagBits)desc->samples : VK_SAMPLE_COUNT_1_BIT;
 		parms.cube = (desc->misc & GFXVK_MISC_TEXTURECUBE) != 0;
-		parms.mutableFormat = info->typeless || info->kind == GFXVK_FORMAT_DEPTH;
+		parms.mutableFormat = info->typeless || info->kind == GFXVK_FORMAT_DEPTH
+			|| (desc->misc & GFXVK_MISC_MUTABLE_FORMAT) != 0;
 		parms.usage = VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_TRANSFER_SRC_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT;
 		if (desc->bind & GFXVK_BIND_RENDER_TARGET)
 			parms.usage |= VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT;
@@ -947,6 +982,21 @@ GfxVkQueryObject *GfxVkQueryObject_Create(u32 kind)
 	return query;
 }
 
+// ---- finished command lists ----------------------------------------------------------------------------------------
+GfxVkCommandListObject *GfxVkCommandListObject_Create()
+{
+	GfxVkCommandListObject *object = (GfxVkCommandListObject *)NewObject(GFXVK_OBJECT_COMMAND_LIST);
+	if (!object)
+		return nullptr;
+	object->list = GfxVkCmdList_Create();
+	if (!object->list)
+	{
+		GfxVkObject_Release(object);
+		return nullptr;
+	}
+	return object;
+}
+
 // ---- destruction ------------------------------------------------------------------------------------------------
 static void DestroyObject(GfxVkObject *object)
 {
@@ -967,6 +1017,9 @@ static void DestroyObject(GfxVkObject *object)
 		break;
 	case GFXVK_OBJECT_SHADER:
 		DestroyShader((GfxVkShaderObject *)object);
+		break;
+	case GFXVK_OBJECT_COMMAND_LIST:
+		GfxVkCmdList_Destroy(((GfxVkCommandListObject *)object)->list);
 		break;
 	default:  // state objects and layouts are shared and kept; queries own nothing
 		break;

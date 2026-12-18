@@ -190,21 +190,59 @@ and doesn't change, because a renderer can't be half one API and half the other.
 enhanced build and the Direct3D-only enhancements are retired (black-ops-2-decomp did the same).
 
 The engine keeps the renderer's objects where it kept the Direct3D ones (`enhanced/gfx_vk/vk_renderer.h`):
-`dx.d3d11device` holds `&gfxVk`, `dx.immediateContext` (and a backend state's `prim.device`) the `GfxDevice` that records
-on that context, `dx.windows[0].swapChain` `&gfxVk.swap`. Each Vulkan version keeps the engine-side state the faithful
-function keeps, line for line, and replaces only the Direct3D work.
+`dx.d3d11device` holds `&gfxVkEngineDevice`, `dx.immediateContext` `&gfxVkImmediateContext` (a worker's deferred
+context is a `GfxVkEngineContext` of its own, `vk_engine.h`), `dx.windows[0].swapChain` `&gfxVkEngineSwapChain`, and
+every buffer, texture, view, state object, shader, input layout, query and finished command list is a renderer
+object (`vk_objects.h`). Each of these begins with a table where a Direct3D object keeps its interface table. The
+engine's code is rewritten so that nothing calls through it, so a call that lands there is engine code that still
+talks to Direct3D: slots 1 and 2 (`AddRef`, `Release`) keep the object's reference count, which has Direct3D's
+meaning, and any other slot is a fatal error naming the slot and the caller's address (`R_VkStrayCall`). A missed
+function shows up as that error, not as a crash somewhere else.
+
+Each Vulkan version keeps the engine-side state the faithful function keeps, line for line, and replaces only the
+Direct3D work with the renderer's (`vk_engine.h`: the context calls, object creation, descriptions). Most were
+written by turning each `ComCall` of the faithful source into its renderer call, with a script kept outside the
+repo, then checked and finished by hand where the call has no one-to-one counterpart:
+
+- **The swap chain.** The engine draws into a back buffer of the renderer's own, an R8G8B8A8_UNORM texture at the
+  swap chain's size whose views may also be sRGB (`R_InitFrameBufferRenderTarget` makes both views); `Present`
+  copies it onto the swap chain image with a blit, which also converts to the swap chain's format. There is no
+  exclusive fullscreen: fullscreen is the borderless window the engine sizes to the display, so `RB_SwapBuffers`
+  always presents itself and never hands the present to `MainWndProc` (whose `WM_USER` branch calls the swap chain
+  and so is never posted), and `R_ReleaseForShutdownOrReset` and `R_CreateGameWindow` have no fullscreen state to
+  leave. A device reset makes the swap chain again at the window's size. V-sync is chosen when the swap chain is
+  made (off, the game's default); `r_vsync` changes don't reach it yet.
+- **Adapters and displays** still come from DXGI, which is how Windows lists them: `R_ChooseAdapter` keeps its DXGI
+  enumeration and only loses the Direct3D feature-level probe, `R_EnumDisplayModes` is the faithful one, and the
+  adapter memory queries (140630CA0, 140630D20) describe the adapter `R_ChooseAdapter` picked. No Direct3D object is
+  made. `GfxVk_Init` picks the Vulkan device itself.
+- **NVIDIA's libraries.** The GameWorks libraries (APEX particles, MultiRes, PSM, HairWorks, HBAO+, TXAA) all draw
+  with Direct3D themselves, so the Vulkan `sub_1401AAEF0` registers their load dvars and loads none; every user checks
+  the handle, so their start-ups (`sub_1401AAB70`, `sub_1401AAD20`, faithful) are never reached. NVAPI's four
+  Direct3D entry points (`enhanced/gfx_vk/nvapi.cpp`) report "not supported", which every caller already handles.
+  `sub_140631850` (AMD CrossFire through AGS) is only called by the faithful `R_CreateDevice`.
+- **Found outside the boundary's address ranges:** `MainWndProc`'s swap chain calls (above) and 140696900 (releases
+  the frame capture's staging copy; `enhanced/gfx_vk/rb_backend.cpp`). `tools/renderer/d3d11_calls.py` only types
+  calls on `dx`'s own fields, so an indexed `dx.windows[i].swapChain` escapes it; the stray-call table is the net
+  for anything else.
+
+Known gaps, each to close before switch-over: occlusion queries always report "visible"; compute and geometry
+shaders aren't converted (a compute shader object is made without a pipeline and its dispatches do nothing); no
+MSAA; instance step rates above 1 are ignored; shader pipelines aren't freed on a map change; the GameWorks effects
+are off. None of it has run on Windows or a real GPU yet: the emulator tests check the engine side and lavapipe the
+renderer, but loading into the game can only be tried on a Windows PC.
 
 `tests/vulkan/engine.py` runs the Vulkan build's engine-side functions in the differential tests' emulator, with the
 renderer's entry points faked and logged (the emulator has no Vulkan), and checks what they leave in the engine's
-state; the renderer itself runs on a real driver in `tests/vulkan/run.py`. `R_CreateDevice`: 3 tests, and the 7
+state; the renderer itself runs on a real driver in `tests/vulkan/run.py`. `R_CreateDevice`: 4 tests, and the 7
 deliberate mistakes tried (v-sync on, MSAA left on, r_multiGPU on, the second AMD vendor id missed, deviceLost,
 the swap chain slot or the created flag not set) all fail them.
 
 ## The work, in order
 
 1. **Rebuild the rest of the boundary in `src/`,** verified function by function: done (all 206, `--progress`).
-2. **The enhanced versions of the device-layer functions,** each calling `GfxDevice`, in `enhanced/gfx_vk/` in files
-   named after the original source files, under the original names (black-ops-2-decomp's layout). Done so far:
-   `R_CreateDevice` (`enhanced/gfx_vk/r_init.cpp`). Next: the rest of start-up to the main menu (the frame, present,
-   resource creation, the 2D path), since the Vulkan build has no Direct3D device to fall back on.
+2. **The enhanced versions of the device-layer functions,** each calling the renderer, in `enhanced/gfx_vk/` in files
+   named after the original source files, under the original names (black-ops-2-decomp's layout): done for the
+   whole boundary (above for how), and the Vulkan build links. Next: running it on Windows, start-up to the main
+   menu and then a map, fixing what that turns up, and engine tests for the hand-written parts.
 3. **Switch-over,** behind a setting until it matches: the main menu first, then a map.

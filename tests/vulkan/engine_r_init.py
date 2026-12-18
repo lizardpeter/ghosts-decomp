@@ -1,10 +1,13 @@
 """R_CreateDevice in the Vulkan build (enhanced/gfx_vk/r_init.cpp).
 
 What must hold:
-- GfxVk_Init gets the window from the window parameters, the display size, no validation and no v-sync;
-- a renderer that can't start is a fatal error (Com_Error with ERR_FATAL), as a missing DX11 adapter is;
-- the engine's Direct3D slots hold the renderer's objects: dx.d3d11device &gfxVk, dx.immediateContext the render
-  thread's GfxDevice, dx.windows[0].swapChain &gfxVk.swap (enhanced/gfx_vk/vk_renderer.h);
+- GfxVk_Init gets the window from the window parameters, the display size, no validation and no v-sync; then the
+  immediate context is made (GfxVk_CreateImmediateContext);
+- a renderer that can't start, or whose immediate context can't be made, is a fatal error (Com_Error with
+  ERR_FATAL), as a missing DX11 adapter is;
+- the engine's Direct3D slots hold the renderer's objects: dx.d3d11device &gfxVkEngineDevice, dx.immediateContext
+  &gfxVkImmediateContext, dx.windows[0].swapChain &gfxVkEngineSwapChain (enhanced/gfx_vk/vk_renderer.h), and a
+  stray Direct3D call on one of them is reported fatally (gfxVkStrayCall);
 - the feature level is 11_0, there is no MSAA, r_rendererInUse is set to 2 then 0 as the faithful code does,
   r_amdGPU only for AMD's PCI vendor ids, r_multiGPU off;
 - the immediate context's mutex is created, the device-created flag set and deviceLost cleared; it returns true.
@@ -16,18 +19,18 @@ from syms import va
 from win32_display import MUTEX, Display
 
 GFXVK_INIT = "?GfxVk_Init@@YA_NPEBUGfxVkInitParms@@@Z"
+IMMEDIATE = "?GfxVk_CreateImmediateContext@@YA_NXZ"
 COM_ERROR = "?Com_Error@@YAXW4errorParm_t@@PEBDZZ"
 SET_INT = "?Dvar_SetInt@@YAXPEBUdvar_t@@H@Z"
 SET_BOOL = "?Dvar_SetBool@@YAXPEBUdvar_t@@_N@Z"
 CLEAR_7D70 = "?sub_1401B0030@@YAXXZ"
 VENDOR_ID = 0x30          # GfxVkContext::properties.vendorID (static_asserts in enhanced/gfx_vk/r_init.cpp)
-SWAP = 0x768              # GfxVkContext::swap
 DX = {"device": 0x08, "context": 0x10, "featureLevel": 0x38, "mutex": 0x3B68, "multiSample": 0x7C9C,
       "lost": 0x7CC8, "swapChain": 0x7CE0}
 HWND = 0x10010
 
 
-def _run(env, vendor, init_ok, size=(2560, 1440)):
+def _run(env, vendor, init_ok, size=(2560, 1440), immediate_ok=True):
     calls = []
     gfxvk = env.data("gfxVk")
 
@@ -56,7 +59,11 @@ def _run(env, vendor, init_ok, size=(2560, 1440)):
     parms = bytearray(0x40)
     struct.pack_into("<Q", parms, 0, HWND)
     struct.pack_into("<ii", parms, 0x2C, *size)
-    fakes = {GFXVK_INIT: init, COM_ERROR: logged("Com_Error", (UC_X86_REG_RCX,)),
+    def immediate(mu):
+        calls.append(("GfxVk_CreateImmediateContext",))
+        return 1 if immediate_ok else 0
+
+    fakes = {GFXVK_INIT: init, IMMEDIATE: immediate, COM_ERROR: logged("Com_Error", (UC_X86_REG_RCX,)),
              SET_INT: logged("Dvar_SetInt", (UC_X86_REG_RCX, UC_X86_REG_RDX)),
              SET_BOOL: logged("Dvar_SetBool", (UC_X86_REG_RCX, UC_X86_REG_RDX)),
              CLEAR_7D70: logged("sub_1401B0030", ())}
@@ -83,9 +90,11 @@ def test_create_device(env):
     assert calls[0] == ("GfxVk_Init", HWND, 0, 2560, 1440, False, False), calls[0]
     assert not any(c[0] == "Com_Error" for c in calls), calls
     dx = va("dx")
-    assert _u64(writes, dx + DX["device"]) == gfxvk
-    assert _u64(writes, dx + DX["context"]) == env.data("gfxVkImmediate")
-    assert _u64(writes, dx + DX["swapChain"]) == gfxvk + SWAP
+    assert calls[1] == ("GfxVk_CreateImmediateContext",), calls[1]
+    assert _u64(writes, dx + DX["device"]) == env.data("gfxVkEngineDevice")
+    assert _u64(writes, dx + DX["context"]) == env.data("gfxVkImmediateContext")
+    assert _u64(writes, dx + DX["swapChain"]) == env.data("gfxVkEngineSwapChain")
+    assert _u64(writes, env.data("gfxVkStrayCall")), "the stray-call report isn't set"
     assert _u32(writes, dx + DX["featureLevel"]) == 0xB000
     assert _u32(writes, dx + DX["multiSample"]) == 0
     assert writes.get(dx + DX["lost"]) == b"\0"
@@ -108,3 +117,10 @@ def test_init_failure_is_fatal(env):
     errors = [c for c in calls if c[0] == "Com_Error"]
     assert errors and errors[0][1] == 0, calls  # ERR_FATAL
     assert calls.index(errors[0]) == 1, calls   # before anything else is set up
+
+
+def test_immediate_context_failure_is_fatal(env):
+    ret, writes, calls, observed, gfxvk = _run(env, 0x10DE, True, immediate_ok=False)
+    errors = [c for c in calls if c[0] == "Com_Error"]
+    assert errors and errors[0][1] == 0, calls
+    assert calls.index(errors[0]) == 2, calls

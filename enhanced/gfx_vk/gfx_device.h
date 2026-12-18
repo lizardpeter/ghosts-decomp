@@ -87,6 +87,7 @@ struct GfxVkRasterizerState
 	bool frontCounterClockwise;
 	bool depthClip;                // false: depth clamp
 	float depthBias, depthBiasClamp, slopeScaledDepthBias;
+	bool scissorTest;              // false: the scissor rectangle is ignored (the replay sets the whole target)
 };
 
 struct GfxVkVertexLayout

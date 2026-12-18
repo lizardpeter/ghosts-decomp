@@ -43,24 +43,6 @@ enum GfxRenderTargetSuiteId
 	R_RENDERTARGET_SUITE_POST_OPAQUE = 1,
 };
 
-struct D3D11_VIEWPORT
-{
-	float TopLeftX;
-	float TopLeftY;
-	float Width;
-	float Height;
-	float MinDepth;
-	float MaxDepth;
-};
-
-struct D3D11_RECT
-{
-	long left;
-	long top;
-	long right;
-	long bottom;
-};
-
 struct GfxViewport
 {
 	int x;
@@ -322,6 +304,14 @@ enum GfxPrimStatsTarget  // xb3 PDB
 // colour view (the sRGB one when the state asks for gamma writes and the format has one) and its depth view, unless
 // the same pair is bound already. Floating-point formats (R16G16B16A16_FLOAT, R11G11B10_FLOAT, R16_FLOAT) have no sRGB
 // view, so gamma writes are ignored for them.
+#if defined(IW6_VULKAN)
+// the Vulkan build's versions of the context calls these inline functions make (enhanced/gfx_vk/vk_engine.cpp)
+void VkSetRenderTargets(ID3D11DeviceContext *context, unsigned int count, ID3D11RenderTargetView *const *views,
+	ID3D11DepthStencilView *depth);
+void VkSetVertexBuffers(ID3D11DeviceContext *context, unsigned int first, unsigned int count,
+	ID3D11Buffer *const *buffers, const unsigned int *strides, const unsigned int *offsets);
+#endif
+
 static inline void R_HW_SetRenderTarget(GfxCmdBufState *state, int newTargetId)
 {
 	if (newTargetId == R_RENDERTARGET_NONE_STORE)
@@ -346,7 +336,11 @@ static inline void R_HW_SetRenderTarget(GfxCmdBufState *state, int newTargetId)
 		if (depthStencil == old->depthStencil && color == (wasSrgb ? old->colorGamma : old->color))
 			return;
 	}
+#if defined(IW6_VULKAN)
+	VkSetRenderTargets(device, 1u, &color, depthStencil);  // enhanced/gfx_vk/vk_engine.h
+#else
 	ComCall<void>(device, CTX_OMSetRenderTargets, 1u, &color, depthStencil);
+#endif
 }
 
 // The three vertex streams: stream 0 is (buffer0, offset0, stride0), the other two are cleared; the changed ones (and
@@ -374,8 +368,14 @@ static inline void R_SetStreams(GfxCmdBufPrimState *prim, ID3D11Buffer *buffer0,
 		}
 	}
 	if (first != 3)
+#if defined(IW6_VULKAN)
+		VkSetVertexBuffers(prim->device, first, last - first + 1, (ID3D11Buffer *const *)&prim->streamBuffers[first],
+		                   (const unsigned int *)&prim->streamStrides[first],
+		                   (const unsigned int *)&prim->streamOffsets[first]);
+#else
 		ComCall<void>(prim->device, CTX_IASetVertexBuffers, first, last - first + 1,
 		              (ID3D11Buffer *const *)&prim->streamBuffers[first],
 		              (const unsigned int *)&prim->streamStrides[first],
 		              (const unsigned int *)&prim->streamOffsets[first]);
+#endif
 }

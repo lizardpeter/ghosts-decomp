@@ -31,11 +31,34 @@ enum GfxVkObjectType : u32
 	GFXVK_OBJECT_SHADER,
 	GFXVK_OBJECT_INPUT_LAYOUT,
 	GFXVK_OBJECT_QUERY,
+	GFXVK_OBJECT_COMMAND_LIST,
 	GFXVK_OBJECT_TYPES,
+};
+
+// ---- calls through a renderer object as if it were a Direct3D one -------------------------------------------
+// Every pointer the renderer hands the engine (the objects below, the contexts, the device and the swap chain)
+// begins where a Direct3D object keeps its interface table, with one of these tables. The engine's functions that
+// called Direct3D are rewritten not to call through it (enhanced/gfx_vk/), so a call that lands here comes from
+// engine code that still talks to Direct3D. Slots 1 and 2 (IUnknown's AddRef and Release) keep an object's
+// reference count, which has Direct3D's meaning; every other slot is reported with its caller through
+// gfxVkStrayCall and returns E_NOTIMPL. The device, swap chain and contexts are not counted (1 and 2 return 1).
+#define GFXVK_STRAY_SLOTS 128
+extern void *const gfxVkObjectTable[GFXVK_STRAY_SLOTS];
+extern void *const gfxVkSingletonTable[GFXVK_STRAY_SLOTS];
+// Reports a stray call (the Vulkan build sets it to a fatal error naming the slot and the caller's address; by
+// default GfxVk_SetError).
+extern void (*gfxVkStrayCall)(u32 slot, const void *object, const void *caller);
+
+// The device and swap chain pointers the engine keeps (dx.d3d11device, dx.windows[0].swapChain): nothing but the
+// table.
+struct GfxVkSingleton
+{
+	void *const *table;
 };
 
 struct GfxVkObject
 {
+	void *const *table;  // gfxVkObjectTable
 	GfxVkObjectType type;
 	volatile u32 refs;
 	GfxVkObject *nextDead;  // the list of objects waiting for their frame to be submitted
@@ -75,6 +98,9 @@ enum
 	GFXVK_MISC_TEXTURECUBE = 0x4,
 	GFXVK_MISC_RAW_VIEWS = 0x20,
 	GFXVK_MISC_STRUCTURED = 0x40,
+	// the renderer's own, past Direct3D's flags: views may use other formats of the class (the back buffer's sRGB
+	// view)
+	GFXVK_MISC_MUTABLE_FORMAT = 0x40000000,
 
 	GFXVK_MAP_READ = 1,
 	GFXVK_MAP_WRITE = 2,
@@ -324,3 +350,15 @@ struct GfxVkQueryObject
 };
 
 GfxVkQueryObject *GfxVkQueryObject_Create(u32 kind);
+
+// ---- finished command lists -------------------------------------------------------------------------------------
+struct GfxVkCmdList;
+
+// A worker's finished list (FinishCommandList), until it is executed and released.
+struct GfxVkCommandListObject
+{
+	GfxVkObject object;
+	GfxVkCmdList *list;
+};
+
+GfxVkCommandListObject *GfxVkCommandListObject_Create();

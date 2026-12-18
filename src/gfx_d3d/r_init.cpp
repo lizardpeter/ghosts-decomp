@@ -20,7 +20,9 @@
 #include "gfx_d3d/com_call.h"
 #include "gfx_d3d/r_dx.h"
 #include "gfx_d3d/r_image.h"
+#include "gfx_d3d/r_buffers.h"
 #include "gfx_d3d/r_init.h"
+#include "gfx_d3d/r_state_d3d11.h"
 #include "qcommon/dvar.h"
 #include "qcommon/qcommon.h"
 
@@ -178,13 +180,6 @@ extern GfxAssets gfxAssets;
 
 // R_CreateForInitOrReset: D3D11_BUFFER_DESC is in gfx_d3d/r_dxgi.h
 struct D3D11_SUBRESOURCE_DATA;
-struct D3D11_QUERY_DESC
-{
-	int Query;
-	unsigned int MiscFlags;
-};
-#define D3D11_QUERY_EVENT 0
-#define D3D11_QUERY_OCCLUSION 1
 HRESULT R_CreateBufferInternal(const D3D11_BUFFER_DESC *desc, const D3D11_SUBRESOURCE_DATA *initialData,
                                ID3D11Buffer **buffer);
 void R_BuildSubDomainRangeConstantBuffers();
@@ -225,11 +220,7 @@ void sub_1406466E0();
 void sub_140550190();
 void sub_140632660();                             // this file
 
-// R_InitRenderBuffers (Store layouts: GfxVertexBufferState is 0x30 bytes, the servers' 0x18)
-struct GfxVertexBufferState
-{
-	unsigned char opaque[0x30];
-};
+// R_InitRenderBuffers (Store layouts: GfxVertexBufferState, gfx_d3d/r_buffers.h, is 0x30 bytes, the servers' 0x18)
 
 struct GfxMeshData
 {

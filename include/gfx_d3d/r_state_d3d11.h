@@ -8,6 +8,7 @@
 #pragma once
 
 #include "gfx_d3d/r_dx.h"
+#include "gfx_d3d/r_dxgi.h"  // D3D11_USAGE, D3D11_BIND_FLAG, D3D11_CPU_ACCESS_FLAG
 
 struct ID3D11BlendState;
 struct ID3D11DepthStencilState;
@@ -121,9 +122,6 @@ struct D3D11_INPUT_ELEMENT_DESC
 #define D3D11_COMPARISON_GREATER 5
 #define D3D11_QUERY_EVENT 0
 #define D3D11_QUERY_OCCLUSION 1
-#define D3D11_USAGE_DYNAMIC 2
-#define D3D11_BIND_CONSTANT_BUFFER 0x4
-#define D3D11_CPU_ACCESS_WRITE 0x10000
 #define D3D11_FLOAT32_MAX 3.402823466e+38f
 #define S_FALSE 1
 

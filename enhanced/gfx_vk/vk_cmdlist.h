@@ -80,6 +80,8 @@ void GfxVkFrame_Flush(GfxVkCmdList *immediate);
 // Flushes, submits and presents the frame, then begins the next (which waits for the GPU to finish the frame
 // GFXVK_FRAMES before it and destroys what was released by then). False with GfxVk_SetError on a device error.
 bool GfxVkFrame_Present(GfxVkCmdList *immediate);
+// The image Present copies onto the swap chain image (the engine's back buffer, vk_engine.cpp), or null for none.
+void GfxVkFrame_SetPresentImage(GfxVkImage *image);
 // Starts the first frame (after GfxVk_Init).
 void GfxVkFrame_Start();
 // The device the frame is replayed through (its statistics, and tests).
